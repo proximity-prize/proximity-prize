@@ -1,8 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.CpBoost62
 import ProximityPrize.SubmissionBinaryLower.CompanionOddNq64
-
 set_option linter.all false
-
+set_option Elab.async false
 section UnitCompanionCaseNq63
 open ProximityPrize.SubmissionBinaryLower.IntSum67
 set_option autoImplicit false

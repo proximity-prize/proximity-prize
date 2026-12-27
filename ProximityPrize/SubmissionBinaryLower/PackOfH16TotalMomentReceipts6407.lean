@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.TotalDegreeColumns6407
-
 set_option linter.all false
-
+set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407TotalDegree
 open B6401QuotInterp B6402SeedCoordinates
 open scoped Classical BigOperators

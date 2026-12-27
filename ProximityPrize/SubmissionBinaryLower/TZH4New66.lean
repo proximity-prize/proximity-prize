@@ -1,7 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.FarkasCore
 import ProximityPrize.SubmissionBinaryLower.GroupOfThirdGlobal6438
-
 set_option linter.all false
+set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower
 set_option maxRecDepth 8000
 private noncomputable def fr0:FQ.R:=.le (.k 0) (.add (.sub (.v 0) (.v 1)) (.v 3))

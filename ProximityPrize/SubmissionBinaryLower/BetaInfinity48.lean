@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.BetaKOne42
-
 set_option linter.all false
-
+set_option Elab.async false
 section
 section
 namespace ProximityPrize.SubmissionBinaryLower.BetaKernel.NativeTypes

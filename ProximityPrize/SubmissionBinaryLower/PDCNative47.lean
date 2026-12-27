@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.PriceFacts50
-
 set_option linter.all false
-
+set_option Elab.async false
 section UnitPDCGlobal47
 namespace ProximityPrize.SubmissionBinaryLower.FifthJet.Trial
 set_option maxHeartbeats 2600000
@@ -704,7 +703,7 @@ theorem globalC47 {t:F} (hc:Coordinate d t) (ht:t≠0) (htv:p.ord t= -1)
   (a:p.lb (e*d.d1 J+J*d.d1 e) (-P)) (b:p.lb (e*d.d2 J+J*d.d2 e) (-P))
   (c:p.lb (e*d.d3 J+J*d.d3 e) (-P)) (r:p.lb (e*d.d4 J+J*d.d4 e) (-P)):
   let A:=e*d.d1 J+J*d.d1 e
-  p.lb (jetC47 s u A) (-24*P+2*min 0 (p.ord (u/g s u)-4*p.ord u)):=by
+  p.lb (jetC47 s u A) (-24*P):=by
  obtain ⟨e1,e2,e3,_⟩:=p.jet_bounds d hc ht (Or.inr htv) e (-z) den
  obtain ⟨B,C,D⟩:=p.coeff_lb d den (e1.weaken (by omega)) (e2.weaken (by omega))
   (e3.weaken (by omega)) a b c r
@@ -713,20 +712,39 @@ theorem globalC47 {t:F} (hc:Coordinate d t) (ht:t≠0) (htv:p.ord t= -1)
  obtain ⟨q1,q2,q3,q4⟩:=jet_lowers s u d J e p hu hg a B C D den g1' g2' g3' g4'
   (j₁:= -P) (j₂:= -3*P) (j₃:= -4*P) (j₄:= -7*P) (by omega)
  let A:=e*d.d1 J+J*d.d1 e
- let l:=min 0 (p.ord (u/g s u)-4*p.ord u)
- have hl:l≤0:=min_le_left _ _
- have one:p.lb (1:F) 0:=Or.inr (one_zero p).ge
- have fv:p.lb (u/g s u) (p.ord (u/g s u)):=Or.inr (le_refl _)
+ let l:ℤ:=0
+ have hl:l≤0:=le_rfl
  have z4:p.lb (A^7*y4 s u/g s u) (-7*P+l):=by
-  rw[fourth45 _ _ _ un hg]
-  have v:=(one.weaken (m:=min 0 (p.ord (u/g s u))) (by omega)).add (fv.weaken (by omega))
-  exact (q4.weaken (by omega)).add ((((a.power 3 (by decide)).mul
-   ((a.div un).power 4 (by decide))).mul v).weaken (by omega))
+  let w:=A^7*y4 s u/g s u
+  by_cases hn:w=0
+  ·exact Or.inl hn
+  right
+  change -7*P+0≤p.ord w
+  by_contra! bad
+  let m:=p.ord w
+  have mw:p.lb w m:=Or.inr le_rfl
+  obtain ⟨b5,b6⟩:=tail45 s u d J e p hc ht (Or.inr htv) hu un hg a B den mw
+   (x:=m-P) (y:=m-3*P) (by omega)
+  have hh:=reduced45 s u A hg
+  simp only [jet45,zero,mul_zero,zero_div] at hh
+  have hw:w^3=A*t2 s u A*w*(A^10*y6 s u/g s u)+
+    A^2*t2 s u A*(A^8*y5 s u/g s u)^2+A^3*(t3 s u A)^2*(A^10*y6 s u/g s u):=by
+   unfold w
+   linear_combination hh+CharTwo.two_eq_zero (R:=F)*(A^7*y4 s u/g s u)^3
+  have paid:p.lb (w^3) (2*m-7*P):=by
+   rw[hw]
+   refine Place.lb.add (Place.lb.add ?_ ?_) ?_
+   ·exact (((a.mul q2).mul mw).mul b6).weaken (by omega)
+   ·exact (((a.power 2 (by decide)).mul q2).mul (b5.power 2 (by decide))).weaken (by omega)
+   ·exact (((a.power 3 (by decide)).mul (q3.power 2 (by decide))).mul b6).weaken (by omega)
+  have hord:=paid.resolve_left (pow_ne_zero 3 hn)
+  rw[p.pow hn] at hord
+  omega
  obtain ⟨y5,y6⟩:=tail45 s u d J e p hc ht (Or.inr htv) hu un hg a B den z4
   (x:= -8*P+l) (y:= -10*P+l) (by omega)
  have y7:=y7tail s u d J e p hc ht (Or.inr htv) hu un hg den y6 (x:= -11*P+l) (by omega)
  apply directC47 p s u A un hg ns zero
- exact globalOrd47 p s u A un an (P:=P) (d:=l) (a.resolve_left an) u0 hl q1 q2 q3 z4 y5 y6 y7
+ simpa only [l,mul_zero,add_zero] using globalOrd47 p s u A un an (P:=P) (d:=l) (a.resolve_left an) u0 hl q1 q2 q3 z4 y5 y6 y7
 theorem multipleC47 {t:F} (hc:Coordinate d t) (ht:t≠0) (htv:p.ord t=1)
   (hu:e*u=J) (un:u≠0) (hg:g s u≠0)
   (ns: ∀ z:F,z^2≠u) (zero:tri45 s u=0) (an:e*d.d1 J+J*d.d1 e≠0)
@@ -1572,7 +1590,7 @@ theorem global_jetC47 (p:Place E)
   (cap: ∀ i:ℕ,((e*hasseDeriv i J+J*hasseDeriv i e).natDegree:ℤ)≤P):
   let A:=φ ((J*e).derivative)
   let u:=φ J/φ e
-  p.lb (jetC47 s u A) (-24*P+2*min 0 (p.ord (u/g s u)-4*p.ord u)):=by
+  p.lb (jetC47 s u A) (-24*P):=by
  have xn:φ (X:F[X])≠0:=
   (_root_.map_ne_zero_iff (algebraMap F[X] E) (IsFractionRing.injective F[X] E)).mpr X_ne_zero
  have xt:p.ord (φ X) = -1:=by rw[infty,natDegree_X];norm_num
@@ -1679,7 +1697,7 @@ variable {F:Type*} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "E" => FractionRing F[X]
 local notation "φ" => algebraMap F[X] E
 def Trial.ExtraC47 (J e:F[X]) (f:E) (H Z Y δ:ℤ):Prop:=
- ∃ v:E,v≠0∧4*H*spatialDegree v≤24*(8*Z+Y)+8*max 0 δ ∧
+ ∃ v:E,v≠0∧4*H*spatialDegree v≤24*(8*Z+Y) ∧
   ∀ x:F,TableC47 (J.rootMultiplicity x:ℤ) (e.rootMultiplicity x:ℤ)
    (ord x f) (ord x (f+1)) (ord x v)
 theorem Trial.native_certificateC47 (J e:F[X]) (hJ:J≠0) (he:e≠0)
@@ -1731,22 +1749,8 @@ theorem Trial.native_certificateC47 (J e:F[X]) (hJ:J≠0) (he:e≠0)
  refine ⟨jetC47 s u A,cn,?_,?_⟩
  ·have q1:=N.global_jetC47 (infinity F) rational_square_parity ip s J e
    (hx J hJ) (hx e he) hg ns tzero hn P hp deg cap'
-  have high: -24*P+2*min 0 ((infinity F).ord (u/g s u)-4*(infinity F).ord u)
-    ≤ -spatialDegree (jetC47 s u A):=q1.resolve_left cn
-  have uf:u/g s u=f:=by rw[←hs];exact div_div_cancel₀ un
-  have us:(infinity F).ord u = -(J.natDegree:ℤ)+(e.natDegree:ℤ):=by
-   unfold u
-   rw[(infinity F).div (hx J hJ) (hx e he),ip,ip];omega
-  rw[uf,us] at high
-  change -24*P+2*min 0 (-spatialDegree f-4*(-(J.natDegree:ℤ)+(e.natDegree:ℤ)))
-   ≤ -spatialDegree (jetC47 s u A) at high
-  rcases le_total (0:ℤ) (-spatialDegree f-4*(-(J.natDegree:ℤ)+(e.natDegree:ℤ))) with v|v
-  ·rw[min_eq_left v] at high
-   linarith only[mul_le_mul_of_nonneg_left high hh.le,cost,
-    le_max_left (0:ℤ) (H*(spatialDegree f-4*((J.natDegree:ℤ)-(e.natDegree:ℤ))))]
-  ·rw[min_eq_right v] at high
-   linarith only[mul_le_mul_of_nonneg_left high hh.le,cost,
-    le_max_right (0:ℤ) (H*(spatialDegree f-4*((J.natDegree:ℤ)-(e.natDegree:ℤ))))]
+  have high: -24*P ≤ -spatialDegree (jetC47 s u A):=q1.resolve_left cn
+  linarith only[mul_le_mul_of_nonneg_left high hh.le,cost]
  ·intro x
   rw[←ep x J,←ep x e]
   exact N.finite_jetC47 (finite x) rational_square_parity x (ep x)

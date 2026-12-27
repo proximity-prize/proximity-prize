@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceOddLocal6407
-
 set_option linter.all false
-
+set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 section
 open Polynomial

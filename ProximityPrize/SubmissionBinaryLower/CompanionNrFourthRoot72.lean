@@ -2,11 +2,12 @@ import ProximityPrize.SubmissionBinaryLower.IntSum67
 import ProximityPrize.SubmissionBinaryLower.CompanionNr66
 import ProximityPrize.SubmissionBinaryLower.CompanionNrFourthRoot70
 import ProximityPrize.SubmissionBinaryLower.CompanionNrFourthRoot71
-import ProximityPrize.SubmissionBinaryLower.CompanionNr64
-import ProximityPrize.SubmissionBinaryLower.CompanionNrRoot70
+import ProximityPrize.SubmissionBinaryLower.CompanionNrRoot67
+import ProximityPrize.SubmissionBinaryLower.CompanionNqFourthRoot72
 import ProximityPrize.SubmissionBinaryLower.CompanionNrFourthRoot69
 import ProximityPrize.SubmissionBinaryLower.CompanionEb64
 import ProximityPrize.SubmissionBinaryLower.CpBoost62
+set_option linter.all false
 set_option Elab.async false
 set_option autoImplicit false
 set_option linter.unusedVariables false

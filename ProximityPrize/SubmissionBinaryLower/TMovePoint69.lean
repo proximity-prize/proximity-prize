@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.Res53
-import ProximityPrize.SubmissionBinaryLower.TMoveShape69
+import ProximityPrize.SubmissionBinaryLower.TFrame70
 set_option linter.all false
+set_option Elab.async false
 set_option maxHeartbeats 1500000
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open AstraLog6430 B6430Wall1R B6407NativePlace

@@ -1,8 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfAlphaWallRows6436
 import Mathlib.Tactic.Linarith
-
 set_option linter.all false
-
+set_option Elab.async false
 section UnitGroupOfAlphaCost39
 section
 namespace ProximityPrize.SubmissionBinaryLower.FifthJet

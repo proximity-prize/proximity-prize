@@ -1,11 +1,10 @@
 import ProximityPrize.SubmissionBinaryLower.BoostArithmeticR62
-import ProximityPrize.SubmissionBinaryLower.BoostArithmeticQ62
-import ProximityPrize.SubmissionBinaryLower.BoostArithmeticI62
 import ProximityPrize.SubmissionBinaryLower.BoostArithmeticK62
+
+
 import ProximityPrize.SubmissionBinaryLower.CpBonus61
-
 set_option linter.all false
-
+set_option Elab.async false
 open ProximityPrize.SubmissionBinaryLower.IntSum67
 set_option linter.unusedVariables false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60

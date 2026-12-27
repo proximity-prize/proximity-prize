@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.Line60
-
 set_option linter.all false
-
+set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.Affine60
 open Polynomial
 open scoped BigOperators Classical
@@ -11,7 +10,7 @@ noncomputable section
 local notation (priority := high) "X" => Polynomial.X
 section
 def levelG68 (F n j r reg n3:ℕ):ℕ:=
- (9635279905*1000000000000+1088771*F+2720813530000000*n+
+ (9635279908*1000000000000+1088771*F+2720813530000000*n+
   10882610560000000*j+211847510000000*r-
   848706220000000*reg-1220575820000000*n3)/1000000000000
 def crateG68 (F n j r reg n3:ℕ):Box:=⟨1048575,levelG68 F n j r reg n3,18378,364799000,by decide⟩
@@ -19,23 +18,23 @@ structure RangeG68 (F n j r k reg n3 n1:ℕ):Prop where
  n0:n≤15000
  joint:j≤10000
  motion:r≤k
- extra:k≤10666
+ extra:k≤10933
  many:reg+n3≤2097152
  joint1:j≤n1
- defic:levelG68 F n j r reg n3+2950*n+8900*(n1-j)≤12950*1477140+299000000
+ defic:levelG68 F n j r reg n3+2950*n+8900*(n1-j)≤12950*1477060+299000000
 theorem ceilingG68 {F n j r k reg n3 n1:ℕ} (h:RangeG68 F n j r k reg n3 n1):levelG68 F n j r reg n3≤21500000000:=by
  have:=h.defic
  omega
 private theorem level_boundsG68 (F n j r reg n3:ℕ) (h56:reg+n3≤2097152):
  let L:=levelG68 F n j r reg n3
  1000000000000*L+848706220000000*reg+1220575820000000*n3 ≤
-   9635279905*1000000000000+1088771*F+2720813530000000*n+
+   9635279908*1000000000000+1088771*F+2720813530000000*n+
    10882610560000000*j+211847510000000*r ∧
- 9635279905*1000000000000+1088771*F+2720813530000000*n+
+ 9635279908*1000000000000+1088771*F+2720813530000000*n+
    10882610560000000*j+211847510000000*r <
    1000000000000*(L+1)+848706220000000*reg+1220575820000000*n3:=by
  dsimp only
- set S:=9635279905*1000000000000+1088771*F+2720813530000000*n+
+ set S:=9635279908*1000000000000+1088771*F+2720813530000000*n+
    10882610560000000*j+211847510000000*r
  have hs:848706220000000*reg+1220575820000000*n3≤S:=by dsimp only[S];linarith only[h56]
  have eq:S-848706220000000*reg-1220575820000000*n3+848706220000000*reg+1220575820000000*n3=S:=by
@@ -93,12 +92,12 @@ theorem directBoundG68 {w n m v db dt du ix back j l g reg a h q F E:ℕ}
  (ps:TermsG68 ((w:ℤ)-5242874) n m v db dt du ix back j l g)
  (wf:5242874≤w)
  (shape:reg+n+m+v=2097152)
- (sm:15*(db+dt+ix)+10*n+8*dt+ix≤160000) (few:n≤15000)
+ (sm:150*db+230*dt+90*n+183*ix≤1640000) (few:n≤15000)
  (jt:j≤dt) (jm:j≤m) (sl:h≤4*ix) (gg:q≤dt)
  (money:F+20000000*(back-(du+9*dt))+10000^2*(20*db+9*du+19*dt+6*q+9*h)+
     3050000000*n+1420000000*m+2580250000*j+820250000*n ≤
     10000^2*(4*w+5*(w-1048574)-20*1048575+20*ix)+3870250000*2097152+3229750000*v)
- (earned:10000*(w-1048574+4*(a+dt+ix))+34750*1477140+9500*v ≤
+ (earned:10000*(w-1048574+4*(a+dt+ix))+34750*1477060+9500*v ≤
     E+10000*(4*db+du+4*dt+q+h)+34750*(l+j)) (degree:db≤g+a):
  RangeG68 F n j db (db+dt+ix) reg v m ∧
  5*levelG68 F n j db reg v<E+5*(10000*l+20000*j+2790*g):=by
@@ -114,17 +113,17 @@ theorem directBoundG68 {w n m v db dt du ix back j l g reg a h q F E:ℕ}
   push_cast at h1
   linarith only[h1,h0]
  have hloZ:(1000000000000:ℤ)*(levelG68 F n j db reg v:ℤ)+848706220000000*reg+1220575820000000*v ≤
-   9635279905*1000000000000+1088771*F+2720813530000000*n+
+   9635279908*1000000000000+1088771*F+2720813530000000*n+
    10882610560000000*j+211847510000000*db:=by exact_mod_cast hlo
  have hshZ:(reg:ℤ)+n+m+v=2097152:=by exact_mod_cast shape
  refine ⟨⟨few,by clear * - sm jt;omega,by clear * - sm;omega,by clear * - sm;omega,h56,jm,?_⟩,?_⟩
  ·have hmZ:((m-j:ℕ):ℤ)=(m:ℤ)-j:=by clear * - jm;omega
   have hq0:(0:ℤ)≤q:=by positivity
   have hh0:(0:ℤ)≤h:=by positivity
-  have:(levelG68 F n j db reg v:ℤ)+2950*n+8900*((m-j:ℕ):ℤ)≤12950*1477140+299000000:=by
+  have:(levelG68 F n j db reg v:ℤ)+2950*n+8900*((m-j:ℕ):ℤ)≤12950*1477060+299000000:=by
    linarith only[p2,hmon,hbk,hloZ,hshZ,hmZ,hq0,hh0]
   exact_mod_cast this
- ·have hearn:10000*((w:ℤ)-1048574+4*(a+dt+ix))+34750*1477140+9500*v ≤
+ ·have hearn:10000*((w:ℤ)-1048574+4*(a+dt+ix))+34750*1477060+9500*v ≤
      E+10000*(4*db+du+4*dt+q+h)+34750*(l+j):=by
    have h0:((w-1048574:ℕ):ℤ)=(w:ℤ)-1048574:=by clear * - wf;omega
    have h1:=Int.ofNat_le.mpr earned
@@ -542,8 +541,8 @@ include w in
 theorem rebateG68 (a:Graph47 D U P S r t u g ix loss) (ct:ChartNative47 D)
  (pay:AccountG68 D r t u ix) (lowG:∀j∈Z₀,D.k j=0) (eq:Z₀.card=D.n0) {i:K} (hi:i∈U) (l k:ℕ)
  (lk:l≤D.n0) (kg:k≤r.natDegree) (deg:r.natDegree≤k+(S i).natDegree)
- (ok:1477140≤good D P S t i Z₀+l+Tloss47 D t)
- (no:¬shade49 D r t u ix (1921+l+Tloss47 D t) k 510):
+ (ok:1477060≤good D P S t i Z₀+l+Tloss47 D t)
+ (no:¬shade49 D r t u ix (2001+l+Tloss47 D t) k 510):
  b.RoomG68 M∧5*(b.boxG68 M).W<b.rewardG68 M i+5*(10000*l+20000*Tloss47 D t+2790*k):=by
  have ps:=pay.work a.tn _ _ lk kg no
  have money:=b.left49 w ct
@@ -567,12 +566,12 @@ open B6407IntFarkas (CapWitness)
 open B6407NativeLabelAssembly P64LineOrder P64Caps.Weighted BCHKSSubstitutionVanish
 open B6407HybridP64 (linePow)
 def capG68 (q:ℕ):CapWitness:=
- ⟨true,1143,9489656190,145,114,428451,11727155214,(if q=1 then 21214714252 else 36566940480),0,0⟩
+ ⟨true,1143,9489656190,145,114,428371,11729341767,(if q=1 then 21216900805 else 36570220310),0,0⟩
 theorem deficitG68 {W:ℕ} {T z0 z1:Finset I} (v:I→ℕ)
  (disj:Disjoint z0 z1)
- (h:W+2950*z0.card+8900*z1.card≤12950*1477140+299000000)
+ (h:W+2950*z0.card+8900*z1.card≤12950*1477060+299000000)
  (k0:∀i∈z0,10000≤v i) (k1:∀i∈z1,4050≤v i) (k2:∀i:I,i∉z0→i∉z1→12950≤v i):
- (W:ℤ)-(∑i∈T,(v i:ℤ))+2*(6475:ℤ)*((T.card:ℤ)-1477140)≤299000000:=by
+ (W:ℤ)-(∑i∈T,(v i:ℤ))+2*(6475:ℤ)*((T.card:ℤ)-1477060)≤299000000:=by
  have lb (i:I):12950≤v i+(if i∈z0 then 2950 else 0)+(if i∈z1 then 8900 else 0):=by
   by_cases h0:i∈z0
   ·have h1:i∉z1:=Finset.disjoint_left.mp disj h0
@@ -604,7 +603,7 @@ theorem payG68 {u₀ u₁:I→ K} {q:ℕ} (hq:q=1∨q=2)
  have sz:weightedSupportDegree Q wY≤21500000000:=wt.trans (ceilingG68 ok)
  have debt:=ok.defic
  have h1c:=oneLive_card60 D t
- have hd:weightedSupportDegree Q wY+2950*z0.card+8900*(oneLive60 D t).card≤12950*1477140+299000000:=by
+ have hd:weightedSupportDegree Q wY+2950*z0.card+8900*(oneLive60 D t).card≤12950*1477060+299000000:=by
   rw[z0c]
   change weightedSupportDegree Q wY≤levelG68 _ _ _ _ _ _ at wt
   clear * - wt debt h1c

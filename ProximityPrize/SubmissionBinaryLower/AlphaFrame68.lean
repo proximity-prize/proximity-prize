@@ -1,8 +1,7 @@
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
-
 set_option linter.all false
-
+set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 set_option maxHeartbeats 1800000
 structure AlphaCompanionOrderRows (o g a h y m k Q loss R T θ g₁ z d₂ Z piBound zd i e:ℤ):Prop where

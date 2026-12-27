@@ -1,15 +1,14 @@
-import ProximityPrize.SubmissionBinaryLower.LocalPay71ScoreCaseP32x60x824
-import ProximityPrize.SubmissionBinaryLower.BranchP32variationi0b268
-import ProximityPrize.SubmissionBinaryLower.StableP3263
+import ProximityPrize.SubmissionBinaryLower.JoinPrices73moreae306400
+import ProximityPrize.SubmissionBinaryLower.LocalPay71PriceProofF6463x64
+import ProximityPrize.SubmissionBinaryLower.BranchA32Cert0x66
+import ProximityPrize.SubmissionBinaryLower.AlignPay73
 import ProximityPrize.SubmissionBinaryLower.LocalPay71ScoreCaseP32x60x828p2r0
 import ProximityPrize.SubmissionBinaryLower.LocalPay71PriceProofG25663x97y0r12
-import ProximityPrize.SubmissionBinaryLower.BranchF32Cert0x66
 import ProximityPrize.SubmissionBinaryLower.AffineLocal7x68
 import ProximityPrize.SubmissionBinaryLower.PointP3263
 import ProximityPrize.SubmissionBinaryLower.Price60
-
 set_option linter.all false
-
+set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower
 private noncomputable def fr0:FQ.R:=.lt (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 14072809312 (.sub (.v 0) (.v 1))) (.mul 9990687148 (.v 1))) (.mul (-23887214711) (.v 2))) (.mul 5840446282 (.v 3))) (.mul 6378281561 (.sub (.v 4) (.v 5)))) (.mul (-3434276745) (.v 6))) (.mul (-3599992132) (.sub (.v 7) (.v 5)))) (.mul 364867523 (.v 8))) (.mul 463051179 (.v 9))) (.mul 2120 (.v 10))) (.mul 261139767 (.v 11))) (.mul 112097999 (.v 12))) (.mul 324925093 (.v 13))) (.k 0)
 private noncomputable def fr1:FQ.R:=.le (.k 0) (.v 0)
@@ -941,7 +940,7 @@ open B6430Wall1R B6430Wall1R.Point39 BetaKernel.Table
 set_option maxHeartbeats 12000000
 set_option maxRecDepth 7000
 theorem activeP32y60 {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
- (gate:StableGuard63 x z) (fit65:Fits60 x z) (low:x 4+x 5≤19000) (crs3:1000000*x 1+2244772*x 4+1122289*x 5-1101832*x 6-109671*z<281067000000) (mv:Move48 x z ee db dt du ix sl back) (u0:du≤db) (ri:wall1RowI x) (le:lossE x)
+ (gate:StableGuard63 x z) (fit65:Fits60 x z) (low:x 4+x 5≤19000) (crs3:1000000*x 1+2244772*x 4+1122289*x 5-1101832*x 6-109671*z<281528000000) (mv:Move48 x z ee db dt du ix sl back) (u0:du≤db) (ri:wall1RowI x) (le:lossE x)
  (w:Witness53 .p 32 db (2*dt+du) back dt (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z)):
  Price60 (x 1) (x 4) (x 5) (x 6) db dt du ix back:=by
   have b:=mv.base53
@@ -988,35 +987,53 @@ theorem activeP32y60 {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
     rcases band.layer32 rfl with layer|layer|layer
     ·linarith only[b.tn,gate.short41b,b.n3,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.dn,b.un,b.ixn,b.r6,band.cap,band.cc,band.xx,fee,dt0,layer,zrow35,zrow76,zrow532]
     ·linarith only[b.hz,b.n1,b.n3,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.op1,b.dn,b.tn,b.un,b.ixn,b.r6,band.cap,band.cc,band.xx,p2,new1,fee,layer]
-    ·linarith only[b.hz,b.n1,b.n3,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.op1,b.dn,b.tn,b.un,b.ixn,b.r6,band.cc,band.xx,p2,new0,new1,fee,layer]
+    ·have paySB73P32x1018n0:=prices ⟨48595782181440,48595782181440,-81784100749184,13465480935724,27426569438868,-40892050374592,-12067777119508,0,4561084674908,81784100749184,743952391168,1096001290560,-13132816848238,0,855670904869,751417289778,1242646893238⟩ ⟨by decide,by decide,by decide,SB73P32x1018n0⟩
+     norm_num[Line53.total,Line53.offset] at paySB73P32x1018n0
+     linarith only[fee,zrow76,new0,new1,db0,dt0,du0,ix0,layer,gate.short41b,b.n3,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.p17,b.r6,band.cc,band.xx,paySB73P32x1018n0]
    ·rw[max_eq_right cut] at fee
     rcases band.layer32 rfl with layer|layer|layer
     ·linarith only[b.tn,gate.short41b,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.dn,b.un,band.cap,band.cc,band.xx,fee,mn,dt0,cut,layer,zrow35,zrow76,zrow532]
     ·linarith only[b.hz,b.n1,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.op1,b.dn,b.tn,b.un,mn,band.cap,band.cc,band.xx,p2,new1,fee,cut,layer]
-    ·linarith only[b.hz,b.n1,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.op1,b.dn,b.tn,b.un,mn,band.cc,band.xx,p2,new0,new1,fee,cut,layer]
+    ·have cc73:=band.cutAll73 (by decide)
+     norm_num at cc73
+     have paySB73P32x1018n0:=prices ⟨48595782181440,48595782181440,-81784100749184,13465480935724,27426569438868,-40892050374592,-12067777119508,0,4561084674908,81784100749184,743952391168,1096001290560,-13132816848238,0,855670904869,751417289778,1242646893238⟩ ⟨by decide,by decide,by decide,SB73P32x1018n0⟩
+     norm_num[Line53.total,Line53.offset] at paySB73P32x1018n0
+     linarith only[fee,zrow76,mn,new0,new1,db0,dt0,du0,cut,layer,gate.short41b,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,band.xx,cc73,paySB73P32x1018n0]
   intro j l g jn jt jo ln lm gn gm failure
   refine ⟨?_,?_⟩
   ·rcases le_total (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) 0 with cut|cut
    ·rw[max_eq_left cut] at fee
     rcases band.layer32 rfl with layer|layer|layer
-    ·have aff68_0:=prices ⟨1911556461,1807671952,-1698183330,461997758,940991410,1402973168,-414035670,0,156487125,5000,25524905,37608918,-450570322,100,29357377,25780519,42634210⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact cashP32x68p95578096ce⟩
-     norm_num[Line53.total,Line53.offset] at aff68_0
-     left;linarith only[b.tn,b.n0,b.n1,b.p8,b.p9,b.p14,b.p15,b.p16,b.p17,b.dn,b.sn,b.ht,b.hb,b.r0,b.r6,band.cap,band.cc,band.xx,u0,fee,p2,jn,lm,gm,failure,layer,gate.cross15,aff68_0]
+    ·left;rcases band.joint32x71 rfl with extra73_0a0|extra73_0a1|⟨extra73_0a2c0,extra73_0a2c1⟩|extra73_0a3
+     ·linarith only[u0,fee,zrow35,jn,jt,jo,ln,lm,gm,failure,cut,gate.short41b,b.n3,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.un,b.r6,band.cc,band.xx,band.cap,extra73_0a0]
+     ·linarith only[layer,extra73_0a1]
+     ·linarith only[u0,fee,zrow35,jn,jt,jo,ln,lm,gm,failure,cut,gate.short41b,b.n3,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.un,b.r6,band.cc,band.xx,band.cap,extra73_0a2c0]
+     ·linarith only[low,crs3,le,fee,zrow308,zrow76,new0,jn,jo,ln,gn,gm,failure,layer,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.ht,b.r6,band.cc,band.xx,extra73_0a3]
     ·left;linarith only[b.n1,b.n3,b.p9,b.p10,b.p14,b.p15,b.p16,b.p17,b.op1,b.ht,b.r0,b.r4,b.r6,u0,band.cap,band.cc,band.xx,p2,new1,jn,ln,gn,gm,failure,fee,layer]
     ·rcases band.earlyLine32 rfl with mass70|mass70|mass70
-     ·left;linarith only[b.tn,b.n0,b.n1,b.p8,b.p10,b.p15,b.p16,b.dn,b.sn,b.ha,b.ixn,b.r0,b.r6,fit65.variation,band.cc,band.xx,u0,fee,mn,p2,new0,jn,ln,gm,failure,layer,mass70,b.n3,b.p9,b.p11,b.r4,jo,gn,lm,jt]
+     ·left;have paySB73P32x1018n0:=prices ⟨48595782181440,48595782181440,-81784100749184,13465480935724,27426569438868,-40892050374592,-12067777119508,0,4561084674908,81784100749184,743952391168,1096001290560,-13132816848238,0,855670904869,751417289778,1242646893238⟩ ⟨by decide,by decide,by decide,SB73P32x1018n0⟩
+      norm_num[Line53.total,Line53.offset] at paySB73P32x1018n0
+      linarith only[u0,fee,zrow307,jn,jo,ln,lm,failure,layer,mass70,gate.crossFour68,b.n3,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.un,b.sn,b.ht,b.ha,b.r6,band.cc,band.xx,paySB73P32x1018n0]
      ·right;right;left;linarith only[b.n1,b.n3,b.p8,b.p9,b.p10,b.p15,b.p16,b.tn,b.ixn,b.r0,b.r6,band.cc,band.xx,u0,fee,mn,new1,jn,lm,gn,gm,failure,layer,gate.short41b,mass70,b.n0,b.p11,b.r4,jo,ln,jt]
      ·have p71P32y60x455q0:=prices ⟨1933399889,1800386943,-1691291443,448730729,948587164,-1397301894,-460499907,0,153713378,1699873056,25421791,37457009,-378947661,100,2360968,36022828,43573551⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact pay71PriceCaseP32y60x455q0⟩
       norm_num[Line53.total,Line53.offset] at p71P32y60x455q0
       right;right;left;linarith only[b.n1,b.n3,b.p8,b.p9,b.p10,b.p15,b.p16,b.tn,b.ixn,b.r0,b.r6,gate.short41b,band.cc,band.xx,u0,fee,mn,new1,jn,lm,gn,gm,failure,mass70,p71P32y60x455q0]
    ·rw[max_eq_right cut] at fee
     rcases band.layer32 rfl with layer|layer|layer
-    ·have aff68_0:=prices ⟨1911556461,1807671952,-1698183330,461997758,940991410,1402973168,-414035670,0,156487125,5000,25524905,37608918,-450570322,100,29357377,25780519,42634210⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact cashP32x68p95578096ce⟩
-     norm_num[Line53.total,Line53.offset] at aff68_0
-     left;linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p15,b.sn,b.ht,b.ha,b.r0,band.cap,band.cc,band.xx,u0,fee,mn,p2,jn,lm,gn,gm,failure,cut,layer,gate.cross15,aff68_0]
+    ·left;have cc73:=band.cutAll73 (by decide)
+     norm_num at cc73
+     rcases band.joint32x71 rfl with extra73_0a0|extra73_0a1|⟨extra73_0a2c0,extra73_0a2c1⟩|extra73_0a3
+     ·linarith only[crs3,u0,fee,zrow35,zrow532,mn,jn,jt,jo,ln,lm,gm,failure,cut,b.p8,b.p10,b.p11,b.p15,b.un,b.sn,b.ht,b.ha,band.xx,band.cap,cc73,extra73_0a0]
+     ·linarith only[layer,extra73_0a1]
+     ·linarith only[crs3,u0,fee,zrow35,zrow532,mn,jn,jt,jo,ln,lm,gm,failure,cut,b.p8,b.p10,b.p11,b.p15,b.un,b.sn,b.ht,b.ha,band.xx,band.cap,cc73,extra73_0a2c0]
+     ·linarith only[crs3,u0,ri,fee,zrow76,mn,new0,jn,ln,gm,failure,cut,layer,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.un,b.sn,b.ht,b.ha,band.xx,cc73,extra73_0a3]
     ·left;linarith only[b.tn,b.n1,b.n3,b.p8,b.p9,b.p10,b.p15,b.op1,b.dn,b.ht,b.ixn,b.r0,u0,mn,band.cap,band.cc,band.xx,p2,new1,jn,ln,gm,failure,fee,cut,layer]
     ·rcases band.earlyLine32 rfl with mass70|mass70|mass70
-     ·left;linarith only[b.n0,b.n1,b.p9,b.p15,b.sn,b.hb,b.ixn,b.r4,fit65.variation,band.cc,band.xx,u0,fee,mn,p2,new0,jn,ln,gn,gm,failure,cut,layer,mass70,b.n3,b.p8,b.p10,b.p11,b.p16,b.r0,b.r6,jo,lm,jt]
+     ·left;have cc73:=band.cutAll73 (by decide)
+      norm_num at cc73
+      have paySB73P32x1018n0:=prices ⟨48595782181440,48595782181440,-81784100749184,13465480935724,27426569438868,-40892050374592,-12067777119508,0,4561084674908,81784100749184,743952391168,1096001290560,-13132816848238,0,855670904869,751417289778,1242646893238⟩ ⟨by decide,by decide,by decide,SB73P32x1018n0⟩
+      norm_num[Line53.total,Line53.offset] at paySB73P32x1018n0
+      linarith only[u0,fee,mn,jn,jo,ln,lm,gm,failure,cut,layer,mass70,b.n3,b.p8,b.p11,b.p15,b.un,b.sn,b.ha,b.hb,b.hm,band.xx,cc73,paySB73P32x1018n0]
      ·right;right;left;linarith only[b.n1,b.n3,b.p10,b.p15,b.tn,b.sn,b.ha,b.ixn,b.r4,gate.short41b,band.cc,band.xx,u0,fee,mn,new1,jn,lm,gn,gm,failure,cut,layer,mass70]
      ·have p71P32y60x455q0:=prices ⟨1933399889,1800386943,-1691291443,448730729,948587164,-1397301894,-460499907,0,153713378,1699873056,25421791,37457009,-378947661,100,2360968,36022828,43573551⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact pay71PriceCaseP32y60x455q0⟩
       norm_num[Line53.total,Line53.offset] at p71P32y60x455q0

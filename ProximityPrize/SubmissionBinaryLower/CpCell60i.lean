@@ -1,8 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.CpTree60iPart5
 import ProximityPrize.SubmissionBinaryLower.CpPrior60
-
 set_option linter.all false
-
+set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60
 section
 set_option maxRecDepth 11000

@@ -2,9 +2,8 @@ import ProximityPrize.SubmissionBinaryLower.FarkasCore
 import ProximityPrize.SubmissionBinaryLower.CompatibleRows67
 import ProximityPrize.SubmissionBinaryLower.AffineZero68
 import ProximityPrize.SubmissionBinaryLower.Extra53
-
 set_option linter.all false
-
+set_option Elab.async false
 section
 set_option linter.all false
 set_option maxHeartbeats 8000000

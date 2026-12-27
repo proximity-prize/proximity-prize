@@ -6,9 +6,8 @@ import ProximityPrize.SubmissionBinaryLower.CompanionHaX67
 import ProximityPrize.SubmissionBinaryLower.CompanionEight67
 import ProximityPrize.SubmissionBinaryLower.CompanionEbFlat67
 import ProximityPrize.SubmissionBinaryLower.CompanionQaFlat67
-
 set_option linter.all false
-
+set_option Elab.async false
 section UnitCompanionNs65
 open ProximityPrize.SubmissionBinaryLower.IntSum67
 set_option autoImplicit false

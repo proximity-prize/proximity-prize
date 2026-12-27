@@ -1,3 +1,7 @@
+import ProximityPrize.SubmissionBinaryLower.ExtraTilted73Part3
+import ProximityPrize.SubmissionBinaryLower.ExtraTilted73Part2
+import ProximityPrize.SubmissionBinaryLower.ExtraTilted73Part1
+import ProximityPrize.SubmissionBinaryLower.ExtraTilted73Part0
 import ProximityPrize.SubmissionBinaryLower.ExtraTilted72Part2
 import ProximityPrize.SubmissionBinaryLower.ExtraTilted72Part1
 import ProximityPrize.SubmissionBinaryLower.ExtraTilted72Part0
@@ -9,7 +13,6 @@ import ProximityPrize.SubmissionBinaryLower.TiltedRows69Part1
 import ProximityPrize.SubmissionBinaryLower.TiltedRows69Part2
 set_option linter.all false
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6410TiltedT3
 open B6401Params
 open B6401ContactKerD B6407IntSmallCerts
@@ -37,7 +40,7 @@ def Recovery {E:Type*} [Fintype E] (WF:ℕ) (k:E→ℕ) (fits:Finset E):Prop:=
  (∃ (d2 dg d1 ds mode:ℕ) (l u:ℚ),Covers d2 dg d1 ds mode l u ∧
   ∃ r:E→ℕ,∃ g:ℚ,l≤(WF:ℚ)/wY∧(WF:ℚ)/wY≤u ∧
   (dg:ℚ)≤g∧g≤top d2 dg d1 ((WF:ℚ)/wY)∧Profile d2 dg d1 ds mode k r fits ((WF:ℚ)/wY) g) ∨
- ((1141:ℚ)/500≤(WF:ℚ)/wY∧(WF:ℚ)/wY≤29/10∧T2Profile k fits ((WF:ℚ)/wY))
+ ((1140:ℚ)/500≤(WF:ℚ)/wY∧(WF:ℚ)/wY≤29/10∧T2Profile k fits ((WF:ℚ)/wY))
 theorem t2_recovery_of_row {E:Type*} [Fintype E] (c:T2Cert) (W_F d1 d2:ℕ)
   (k:E→ℕ) (Az:Finset E)
   (recover:t2RecoveryRow c=true)
@@ -51,7 +54,7 @@ theorem t2_recovery_of_row {E:Type*} [Fintype E] (c:T2Cert) (W_F d1 d2:ℕ)
   Recovery W_F k Az:=by
  simp only[t2RecoveryRow,Bool.and_eq_true,beq_iff_eq] at recover
  have e1:c.d1=1:=by clear * - recover;tauto
- have loN:c.cLoNum=1141:=by clear * - recover;tauto
+ have loN:c.cLoNum=1140:=by clear * - recover;tauto
  have loD:c.cLoDen=500:=by clear * - recover;tauto
  have hiN:c.cHiNum=29:=by clear * - recover;tauto
  have hiD:c.cHiDen=10:=by clear * - recover;tauto
@@ -85,7 +88,7 @@ theorem recovery_of_row {E:Type*} [Fintype E] (c:T3Cert) (W_F d2 dg d1:ℕ)
     ((c.dg:ℚ)*((W_F:ℚ)/(wY:ℚ)-(dStarEff:ℚ))+(dStarEff:ℚ)*cgVal)*(wY:ℚ)):
   Recovery W_F k Az:=by
  simp only[recoveryRow,Bool.or_eq_true_iff] at recover
- rcases recover with tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag
+ rcases recover with tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag
  ·simp only[recovery0,Bool.and_eq_true,beq_iff_eq] at tag
   have e2:c.d2=6:=by clear * - tag;tauto
   have eg:c.dg=6:=by clear * - tag;tauto
@@ -1167,6 +1170,98 @@ theorem recovery_of_row {E:Type*} [Fintype E] (c:T3Cert) (W_F d2 dg d1:ℕ)
    ·have b:=hrf0 hasStar
     rw[eg,star,mode] at b
     simpa only [Bool.false_eq_true,show (0==3)=false by decide,↓reduceIte,Nat.cast_ofNat] using b
+ ·simp only[recovery47,Bool.and_eq_true,beq_iff_eq] at tag
+  have e2:c.d2=4:=by clear * - tag;tauto
+  have eg:c.dg=4:=by clear * - tag;tauto
+  have e1:c.d1=6:=by clear * - tag;tauto
+  have hasStar:c.hasDStar=true:=by clear * - tag;tauto
+  have star:c.dStar=7:=by clear * - tag;tauto
+  have mode:c.mode=0:=by clear * - tag;tauto
+  have loN:c.cLoNum=71:=by clear * - tag;tauto
+  have loD:c.cLoDen=10:=by clear * - tag;tauto
+  have hiN:c.cHiNum=1979:=by clear * - tag;tauto
+  have hiD:c.cHiDen=100:=by clear * - tag;tauto
+  refine Or.inl ⟨_,_,_,_,_,_,_,coverX47_cover,rr,cgVal,?_,?_,?_,?_,?_⟩
+  ·simpa only [loN,loD,Nat.cast_ofNat] using hc_lo
+  ·simpa only [hiN,hiD,Nat.cast_ofNat] using hc_hi
+  ·simpa only [←hcdg,eg,Nat.cast_ofNat] using hcg_lo
+  ·simpa only [←hcd2,←hcdg,←hcd1,e2,eg,e1,top,Nat.cast_ofNat] using hcg_hi
+  ·refine ⟨hrr_le,hAz,hg_sum,hh1_sum,hh2_sum,?_,?_,?_,?_⟩
+   ·simpa only [←hcd2,←hcdg,←hcd1,e2,eg,e1,Nat.cast_ofNat] using hlcg_sum
+   ·simpa only [←hcd1,←hcdg,e1,eg] using hlch1_sum
+   ·simpa only [←hcd2,←hcdg,e2,eg] using hlch2_sum
+   ·have b:=hrf0 hasStar
+    rw[eg,star,mode] at b
+    simpa only [Bool.false_eq_true,show (0==3)=false by decide,↓reduceIte,Nat.cast_ofNat] using b
+ ·simp only[recovery48,Bool.and_eq_true,beq_iff_eq] at tag
+  have e2:c.d2=8:=by clear * - tag;tauto
+  have eg:c.dg=4:=by clear * - tag;tauto
+  have e1:c.d1=8:=by clear * - tag;tauto
+  have hasStar:c.hasDStar=true:=by clear * - tag;tauto
+  have star:c.dStar=10:=by clear * - tag;tauto
+  have mode:c.mode=0:=by clear * - tag;tauto
+  have loN:c.cLoNum=21:=by clear * - tag;tauto
+  have loD:c.cLoDen=2:=by clear * - tag;tauto
+  have hiN:c.cHiNum=1979:=by clear * - tag;tauto
+  have hiD:c.cHiDen=100:=by clear * - tag;tauto
+  refine Or.inl ⟨_,_,_,_,_,_,_,coverX48_cover,rr,cgVal,?_,?_,?_,?_,?_⟩
+  ·simpa only [loN,loD,Nat.cast_ofNat] using hc_lo
+  ·simpa only [hiN,hiD,Nat.cast_ofNat] using hc_hi
+  ·simpa only [←hcdg,eg,Nat.cast_ofNat] using hcg_lo
+  ·simpa only [←hcd2,←hcdg,←hcd1,e2,eg,e1,top,Nat.cast_ofNat] using hcg_hi
+  ·refine ⟨hrr_le,hAz,hg_sum,hh1_sum,hh2_sum,?_,?_,?_,?_⟩
+   ·simpa only [←hcd2,←hcdg,←hcd1,e2,eg,e1,Nat.cast_ofNat] using hlcg_sum
+   ·simpa only [←hcd1,←hcdg,e1,eg] using hlch1_sum
+   ·simpa only [←hcd2,←hcdg,e2,eg] using hlch2_sum
+   ·have b:=hrf0 hasStar
+    rw[eg,star,mode] at b
+    simpa only [Bool.false_eq_true,show (0==3)=false by decide,↓reduceIte,Nat.cast_ofNat] using b
+ ·simp only[recovery49,Bool.and_eq_true,beq_iff_eq] at tag
+  have e2:c.d2=10:=by clear * - tag;tauto
+  have eg:c.dg=6:=by clear * - tag;tauto
+  have e1:c.d1=9:=by clear * - tag;tauto
+  have hasStar:c.hasDStar=true:=by clear * - tag;tauto
+  have star:c.dStar=12:=by clear * - tag;tauto
+  have mode:c.mode=0:=by clear * - tag;tauto
+  have loN:c.cLoNum=1203:=by clear * - tag;tauto
+  have loD:c.cLoDen=100:=by clear * - tag;tauto
+  have hiN:c.cHiNum=1979:=by clear * - tag;tauto
+  have hiD:c.cHiDen=100:=by clear * - tag;tauto
+  refine Or.inl ⟨_,_,_,_,_,_,_,coverX49_cover,rr,cgVal,?_,?_,?_,?_,?_⟩
+  ·simpa only [loN,loD,Nat.cast_ofNat] using hc_lo
+  ·simpa only [hiN,hiD,Nat.cast_ofNat] using hc_hi
+  ·simpa only [←hcdg,eg,Nat.cast_ofNat] using hcg_lo
+  ·simpa only [←hcd2,←hcdg,←hcd1,e2,eg,e1,top,Nat.cast_ofNat] using hcg_hi
+  ·refine ⟨hrr_le,hAz,hg_sum,hh1_sum,hh2_sum,?_,?_,?_,?_⟩
+   ·simpa only [←hcd2,←hcdg,←hcd1,e2,eg,e1,Nat.cast_ofNat] using hlcg_sum
+   ·simpa only [←hcd1,←hcdg,e1,eg] using hlch1_sum
+   ·simpa only [←hcd2,←hcdg,e2,eg] using hlch2_sum
+   ·have b:=hrf0 hasStar
+    rw[eg,star,mode] at b
+    simpa only [Bool.false_eq_true,show (0==3)=false by decide,↓reduceIte,Nat.cast_ofNat] using b
+ ·simp only[recovery50,Bool.and_eq_true,beq_iff_eq] at tag
+  have e2:c.d2=10:=by clear * - tag;tauto
+  have eg:c.dg=10:=by clear * - tag;tauto
+  have e1:c.d1=12:=by clear * - tag;tauto
+  have hasStar:c.hasDStar=true:=by clear * - tag;tauto
+  have star:c.dStar=13:=by clear * - tag;tauto
+  have mode:c.mode=1:=by clear * - tag;tauto
+  have loN:c.cLoNum=13631473:=by clear * - tag;tauto
+  have loD:c.cLoDen=1048575:=by clear * - tag;tauto
+  have hiN:c.cHiNum=45088721:=by clear * - tag;tauto
+  have hiD:c.cHiDen=2796200:=by clear * - tag;tauto
+  refine Or.inl ⟨_,_,_,_,_,_,_,coverX50_cover,rr,cgVal,?_,?_,?_,?_,?_⟩
+  ·simpa only [loN,loD,Nat.cast_ofNat] using hc_lo
+  ·simpa only [hiN,hiD,Nat.cast_ofNat] using hc_hi
+  ·simpa only [←hcdg,eg,Nat.cast_ofNat] using hcg_lo
+  ·simpa only [←hcd2,←hcdg,←hcd1,e2,eg,e1,top,Nat.cast_ofNat] using hcg_hi
+  ·refine ⟨hrr_le,hAz,hg_sum,hh1_sum,hh2_sum,?_,?_,?_,?_⟩
+   ·simpa only [←hcd2,←hcdg,←hcd1,e2,eg,e1,Nat.cast_ofNat] using hlcg_sum
+   ·simpa only [←hcd1,←hcdg,e1,eg] using hlch1_sum
+   ·simpa only [←hcd2,←hcdg,e2,eg] using hlch2_sum
+   ·have b:=hrf0 hasStar
+    rw[eg,star,mode] at b
+    simpa only [Bool.false_eq_true,show (1==3)=false by decide,↓reduceIte,Nat.cast_ofNat] using b
 namespace T2Intervals
 /- The six intervals use the same rank inequality.  Only the endpoints, the
    height allowance and the two weight bounds depend on the interval. -/
@@ -1418,22 +1513,22 @@ theorem labels_of_t2_recovery (v : Window) (ok : Checks v) {u₀ u₁:I→K} (f:
  exact B6410ArkLib.card_le_of_biPoly_pow u₀ u₁ 1 le_rfl R _ _ ne rb cap S P Az deg
   (fun z hz=> zero z _ _ (deg z hz) (many z hz) (matchP z hz) (onF z hz) (nonzero z hz))
   many (fun z hz i hi=> by simpa only [pow_one] using matchP z hz i hi) bad
-def interval0 : Window := ⟨1141/500,239/100,124138616,1021429260,2506095,80350707187/6747591108722688⟩
+def interval0 : Window := ⟨1140/500,298/125,124150532,1021238590,2499803,80355628495/6746331537211392⟩
 private theorem ok0 : Checks interval0 := by
   constructor <;> decide +kernel
-def interval1 : Window := ⟨239/100,5/2,123792587,1017164416,2621438,2807272901465/235179609925091328⟩
+def interval1 : Window := ⟨298/125,2489/1000,123820229,1016974542,2609904,2807672466575/235135708966158336⟩
 private theorem ok1 : Checks interval1 := by
   constructor <;> decide +kernel
-def interval2 : Window := ⟨5/2,13/5,123478016,1017164416,2726295,798700073639/67194174264311808⟩
+def interval2 : Window := ⟨2489/1000,13/5,123471056,1016974542,2726295,5590702839293/470271417932316672⟩
 private theorem ok2 : Checks interval2 := by
   constructor <;> decide +kernel
-def interval3 : Window := ⟨13/5,27/10,123163442,1017164416,2831153,11163932126737/940718439700365312⟩
+def interval3 : Window := ⟨13/5,27/10,123156482,1016974542,2831153,11163536774377/940542835864633344⟩
 private theorem ok3 : Checks interval3 := by
   constructor <;> decide +kernel
-def interval4 : Window := ⟨27/10,14/5,122848871,1017164416,2936010,11146063389487/940718439700365312⟩
+def interval4 : Window := ⟨27/10,14/5,122841911,1016974542,2936010,11145668037127/940542835864633344⟩
 private theorem ok4 : Checks interval4 := by
   constructor <;> decide +kernel
-def interval5 : Window := ⟨14/5,29/10,122534297,1017164416,3040868,154159512753/13065533884727296⟩
+def interval5 : Window := ⟨14/5,29/10,122527337,1016974542,3040868,1048667439/88864591446016⟩
 private theorem ok5 : Checks interval5 := by
   constructor <;> decide +kernel
 end T2Intervals
@@ -1445,7 +1540,7 @@ theorem t2Priced:
   t2Degree≤99950∧t2Height<2^192 :=
  ⟨T2Intervals.ok0.price,T2Intervals.ok0.degree,T2Intervals.ok0.height⟩
 theorem from_t2_recovery {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F≤197)
-  (S:Finset I) (lo:(1141:ℚ)/500≤(f.WF:ℚ)/wY) (hi:(f.WF:ℚ)/wY≤239/100)
+  (S:Finset I) (lo:(1140:ℚ)/500≤(f.WF:ℚ)/wY) (hi:(f.WF:ℚ)/wY≤298/125)
   (geom:T2Profile f.k S ((f.WF:ℚ)/wY)):
   ∃ R:BiPoly (Polynomial K),R≠0∧R.natDegree≤t2Degree ∧
    (∀ j a,((R.coeff j).coeff a).natDegree≤t2Height) ∧
@@ -1463,7 +1558,7 @@ theorem t2Priced:
   t2Degree≤99950∧t2Height<2^192 :=
  ⟨T2Intervals.ok1.price,T2Intervals.ok1.degree,T2Intervals.ok1.height⟩
 theorem from_t2_recovery {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F≤197)
-  (S:Finset I) (lo:(239:ℚ)/100≤(f.WF:ℚ)/wY) (hi:(f.WF:ℚ)/wY≤5/2)
+  (S:Finset I) (lo:(298:ℚ)/125≤(f.WF:ℚ)/wY) (hi:(f.WF:ℚ)/wY≤2489/1000)
   (geom:T2Profile f.k S ((f.WF:ℚ)/wY)):
   ∃ R:BiPoly (Polynomial K),R≠0∧R.natDegree≤t2Degree ∧
    (∀ j a,((R.coeff j).coeff a).natDegree≤t2Height) ∧
@@ -1481,7 +1576,7 @@ theorem t2Priced:
   t2Degree≤99950∧t2Height<2^192 :=
  ⟨T2Intervals.ok2.price,T2Intervals.ok2.degree,T2Intervals.ok2.height⟩
 theorem from_t2_recovery {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F≤197)
-  (S:Finset I) (lo:(5:ℚ)/2≤(f.WF:ℚ)/wY) (hi:(f.WF:ℚ)/wY≤13/5)
+  (S:Finset I) (lo:(2489:ℚ)/1000≤(f.WF:ℚ)/wY) (hi:(f.WF:ℚ)/wY≤13/5)
   (geom:T2Profile f.k S ((f.WF:ℚ)/wY)):
   ∃ R:BiPoly (Polynomial K),R≠0∧R.natDegree≤t2Degree ∧
    (∀ j a,((R.coeff j).coeff a).natDegree≤t2Height) ∧
@@ -1546,7 +1641,7 @@ theorem from_t2_recovery {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F
  exact T2Intervals.from_t2_recovery _ T2Intervals.ok5 f seed S lo hi geom
 end Sector5
 theorem labels_of_t2_recovery {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F≤197)
-  (fits:Finset I) (lo:(1141:ℚ)/500≤(f.WF:ℚ)/wY) (hi:(f.WF:ℚ)/wY≤29/10)
+  (fits:Finset I) (lo:(1140:ℚ)/500≤(f.WF:ℚ)/wY) (hi:(f.WF:ℚ)/wY≤29/10)
   (geom:T2Profile f.k fits ((f.WF:ℚ)/wY))
   (S:Finset K) (P:K→K[X]) (Az:K→Finset I)
   (deg: ∀ z∈S,(P z).natDegree≤wY) (many: ∀ z∈S,A≤(Az z).card)
@@ -1554,9 +1649,9 @@ theorem labels_of_t2_recovery {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 
   (onF: ∀ z∈S,evalContact (evalZContact f.F z) (P z)=0)
   (nonzero: ∀ z∈S,triEval (f.F.coeff 1) z (P z)≠0) (bad: ∀ z∈S,BadOn6407 u₀ u₁ (Az z)):
   (S.card:ℚ)≤5000000000000000000:=by
- rcases le_total ((f.WF:ℚ)/wY) (239/100) with cut0 | cut0
+ rcases le_total ((f.WF:ℚ)/wY) (298/125) with cut0 | cut0
  ·exact T2Intervals.labels_of_t2_recovery _ T2Intervals.ok0 f seed fits lo cut0 geom S P Az deg many matchP onF nonzero bad
- rcases le_total ((f.WF:ℚ)/wY) (5/2) with cut1 | cut1
+ rcases le_total ((f.WF:ℚ)/wY) (2489/1000) with cut1 | cut1
  ·exact T2Intervals.labels_of_t2_recovery _ T2Intervals.ok1 f seed fits cut0 cut1 geom S P Az deg many matchP onF nonzero bad
  rcases le_total ((f.WF:ℚ)/wY) (13/5) with cut2 | cut2
  ·exact T2Intervals.labels_of_t2_recovery _ T2Intervals.ok2 f seed fits cut1 cut2 geom S P Az deg many matchP onF nonzero bad

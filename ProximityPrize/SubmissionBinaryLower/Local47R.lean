@@ -1,8 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionCuts6430
 import Mathlib.Tactic.IntervalCases
-
 set_option linter.all false
-
+set_option Elab.async false
 set_option maxHeartbeats 6000000
 set_option maxRecDepth 6800
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32

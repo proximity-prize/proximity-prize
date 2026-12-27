@@ -3,6 +3,7 @@ import ProximityPrize.SubmissionBinaryLower.CompanionNs70
 import ProximityPrize.SubmissionBinaryLower.CompanionNs71
 import ProximityPrize.SubmissionBinaryLower.CompanionCharge67
 import ProximityPrize.SubmissionBinaryLower.CpBoost62
+set_option linter.all false
 set_option Elab.async false
 set_option autoImplicit false
 set_option linter.unusedVariables false

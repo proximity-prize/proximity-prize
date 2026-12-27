@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.ScoreBands69
 set_option linter.all false
+set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 open B6430Wall1R B6430Wall1R.Point39
 set_option maxHeartbeats 2700000
@@ -17,7 +18,7 @@ theorem rangeJoin70 {P:ℤ} {z y j c x:ℚ} (band:Band53 P z y j c x)
  ·rcases band.price128 h with a|⟨r,_,b⟩|⟨r,_,b⟩|⟨r,_,b⟩|⟨r,_,b⟩|⟨r,_,b⟩|⟨r,_,b,_⟩|⟨r,b,_⟩|a
   ·rcases band.p128 h with t|⟨r,_,v,w⟩|⟨r,_⟩|⟨r,_⟩|⟨r,_⟩|r
    ·exact .inl t
-   ·exact .inr (.inl ⟨r,(band.envelope128 h).1 r,v,w⟩)
+   ·exact .inr (.inl ⟨r,by linarith only[(band.envelope128 h).1 r],v,w⟩)
    all_goals linarith only[a,r]
   ·exact .inr (.inr (.inl ⟨by linarith only[r],by linarith only[r,b]⟩))
   ·exact .inr (.inr (.inl ⟨by linarith only[r],by linarith only[r,b]⟩))

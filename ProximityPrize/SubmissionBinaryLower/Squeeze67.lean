@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.Root67
-
 set_option linter.all false
-
+set_option Elab.async false
 section UnitMinor67
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 5000

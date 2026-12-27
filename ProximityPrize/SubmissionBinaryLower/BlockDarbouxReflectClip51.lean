@@ -1,8 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.BlockDarbouxReflectBox51
 import ProximityPrize.SubmissionBinaryLower.BlockDarbouxMotionPrice44
-
 set_option linter.all false
-
+set_option Elab.async false
 section EarlierProof
 section
 namespace ProximityPrize.SubmissionBinaryLower.Darboux51

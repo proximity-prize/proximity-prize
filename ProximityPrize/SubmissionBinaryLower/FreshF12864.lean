@@ -1,8 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.AffineZero68
 import ProximityPrize.SubmissionBinaryLower.FarkasCore
-
 set_option linter.all false
-
+set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower
 private noncomputable def fr0:FQ.R:=.lt (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 186878661 (.sub (.v 0) (.v 1))) (.mul 174679378 (.v 1))) (.mul (-164059230) (.v 2))) (.mul 38677442 (.v 3))) (.mul 96880393 (.sub (.v 4) (.v 5)))) (.mul (-69617485) (.v 6))) (.mul (-9998628) (.sub (.v 7) (.v 5)))) (.mul 31514509 (.v 8))) (.mul 2466274 (.v 9))) (.mul 37147963 (.v 10))) (.mul 4741 (.v 11))) (.mul 4436303 (.v 12))) (.mul 1750803 (.v 13))) (.k 0)
 private noncomputable def fr1:FQ.R:=.le (.k 0) (.v 8)

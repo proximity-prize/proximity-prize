@@ -1,1744 +1,305 @@
+import ProximityPrize.SubmissionBinaryLower.FarkasCore
+import ProximityPrize.SubmissionBinaryLower.BandChoice73
+import ProximityPrize.SubmissionBinaryLower.LocalBands73
 import ProximityPrize.SubmissionBinaryLower.AffineZero68
 import ProximityPrize.SubmissionBinaryLower.Extra53
+set_option linter.all false
 set_option Elab.async false
-
+section ProofsLocalPay72PriceProofG12863x348
+set_option linter.all false
+set_option Elab.async false
+namespace ProximityPrize.SubmissionBinaryLower
 section
-set_option linter.all false
-
-namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
-set_option autoImplicit false
-set_option maxHeartbeats 49000000
-set_option maxRecDepth 7200
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
-theorem pay72PriceProofG12863x311:MixRules62 .psi 128 ⟨25037099071,3000,-29999997000,4483480467,17221138210,-21704602677,-3651019766,0,544725284,30000005000,599030425,873060253,-9348075716,8197469427,967888010,0,0⟩ 912754946:=by
- constructor
- ·intro k r e w a H c b v i p T u z L xT yT yW h lev hb0 hz cost mix
-  norm_num[Level53] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
-  simp only[Zero,TSpec62,psiSpec] at mix
-  change Zero45 _ _ _ _ _ at cost
-  rcases cost with ⟨z0x0,z0x1,z0x2,z0x3⟩|⟨z0x0,z0x1⟩|⟨z0x0,z0x1⟩|⟨z0x0,z0x1⟩|⟨z0x0,z0x1⟩
-  ·rcases mix with ⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3,d0x4⟩|⟨d0x0,d0x1⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1⟩
-   ·rcases h.zeros60 with ⟨d1x0,d1x1⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩
-    ·rcases splitGap53 h.modT (by decide) (0) with d2x0|d2x0
-     ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.bi,h.cz,h.pay.pos,uk,ez,ezr,z0x0,z0x1,d0x3,d1x0,d2x0]
-     ·rcases step53 k (-1) with d3x0|d3x0
-      ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.q.hr,h.so,h.cz,h.pay.pos,un,ezr,z0x0,z0x1,d0x3,d2x0,d3x0]
-      ·rcases step53 r (0) with d4x0|d4x0
-       ·linarith only[h.q.hc,h.q.hi,h.bi,h.cz,h.pay.pos,re,un,ezr,z0x0,z0x1,d0x3,d2x0,d3x0,d4x0]
-       ·linarith only[h.q.hc,h.q.hv.1,h.bi,h.cz,h.pay.pos,ez,ezr,erz,z0x0,z0x1,d0x3,d2x0,d3x0,d4x0]
-    ·rcases step53 k (-1) with d2x0|d2x0
-     ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.q.hr,h.so,h.cz,h.pay.pos,ut,ez,z0x0,z0x1,d0x3,d1x0,d2x0]
-     ·rcases step53 r (0) with d3x0|d3x0
-      ·linarith only[h.q.hc,h.q.hi,h.bi,h.cz,h.pay.pos,h.pay.pole.1,re,un,ezr,z0x0,z0x1,d0x3,d2x0,d3x0]
-      ·linarith only[h.q.hc,h.q.he.2,h.bi,h.cz,h.pay.pos,ut,ez,ezr,erz,z0x0,z0x1,d0x3,d1x0,d3x0]
-    ·linarith only[h.q.hc,h.q.hi,h.bi,h.cz,h.pay.pos,ut,ez,ezr,erz,z0x0,z0x1,d0x3,d1x0,d1x1,d1x2]
-    ·linarith only[h.q.hc,h.q.hi,h.bi,h.cz,h.pay.pos,ut,ez,ezr,erz,z0x0,z0x1,d0x3,d1x0,d1x1,d1x2]
-    ·linarith only[h.q.hc,h.q.hi,h.bi,h.cz,h.pay.pos,ut,ez,ezr,erz,z0x0,z0x1,d0x3,d1x0,d1x1,d1x2]
-    ·linarith only[h.q.hc,h.q.hv.1,h.bi,h.cz,h.pay.pos,ut,ez,erz,z0x0,z0x1,d0x3,d1x0,d1x1,d1x2,d1x3]
-    ·linarith only[h.q.hc,h.q.hv.1,h.bi,h.so,h.cz,h.pay.pos,ut,ez,z0x0,z0x1,d0x3,d1x0,d1x1,d1x2,d1x3]
-   ·linarith only[h.q.hc,h.q.hv.2,h.bi,h.so,h.pay.pos,h.pay.pole.1,re,un,ez,ezr,z0x0,z0x1,d0x3,d0x4]
-   ·linarith only[z0x0,d0x0]
-   ·linarith only[z0x0,d0x0]
-   ·linarith only[z0x0,d0x0]
-   ·linarith only[z0x0,d0x0]
-   ·linarith only[z0x0,d0x0]
-   ·linarith only[z0x0,d0x0]
-  ·rcases h.fix with d0x0|⟨d0x0,d0x1,d0x2⟩
-   ·rcases mix with ⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3,d1x4⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1⟩
-    ·linarith only[z0x0,d1x0]
-    ·linarith only[z0x0,d1x0]
-    ·rcases h.zeros60 with ⟨d2x0,d2x1⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3⟩
-     ·linarith only[d0x0,d2x0]
-     ·linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,rb,ez,z0x0,d0x0,d1x1,d2x1]
-     ·rcases h.zero67plus with d3x0|d3x0|d3x0|d3x0|⟨d3x0,d3x1⟩|d3x0|d3x0|d3x0
-      ·linarith only[d0x0,d3x0]
-      ·linarith only[d2x1,d3x0]
-      ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,ut,erz,z0x0,d0x0,d1x1,d2x3,d3x0]
-      ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hr,h.bi,h.cz,h.limit,ut,ez,erz,z0x0,d0x0,d1x1,d3x0]
-      ·linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,h.pay.pole.1,un,ezr,erz,z0x0,d1x1,d3x0]
-      ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,ut,erz,z0x0,d0x0,d1x1,d2x2,d3x0]
-      ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,d0x0,d1x1,d3x0]
-      ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,d0x0,d1x1,d3x0]
-     ·rcases h.zero67plus with d3x0|d3x0|d3x0|d3x0|⟨d3x0,d3x1⟩|d3x0|d3x0|d3x0
-      ·linarith only[d0x0,d3x0]
-      ·linarith only[d2x1,d3x0]
-      ·linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.pay.pole.1,un,ezr,erz,z0x0,d1x1,d2x3,d3x0]
-      ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,d0x0,d1x1,d3x0]
-      ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,d0x0,d1x1,d3x1]
-      ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,ut,erz,z0x0,d0x0,d1x1,d2x3,d3x0]
-      ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,d0x0,d1x1,d3x0]
-      ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,d0x0,d1x1,d3x0]
-     ·linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.q.hv.2,h.bi,h.cz,re,ut,erz,hz.hw,z0x0,d0x0,d1x1,d2x2,d2x3]
-     ·rcases h.noGPay with d3x0|⟨d3x0,d3x1⟩|d3x0
-      ·linarith only[h.q.he.1,h.q.hv.1,h.q.hv.2,h.b0,h.so,az,hz.hw,z0x0,d3x0]
-      ·linarith only[d0x0,d3x0]
-      ·rcases h.zero67 with d4x0|d4x0|d4x0|⟨d4x0,d4x1⟩|d4x0|d4x0|d4x0
-       ·linarith only[d0x0,d4x0]
-       ·linarith only[d2x1,d4x0]
-       ·rcases h.zero67plus with d5x0|d5x0|d5x0|d5x0|⟨d5x0,d5x1⟩|d5x0|d5x0|d5x0
-        ·linarith only[d0x0,d5x0]
-        ·linarith only[d2x1,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.pay.pole.1,un,ezr,z0x0,d1x1,d2x3,d4x0,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,d0x0,d1x1,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hr,h.bi,h.cz,h.limit,ut,ez,erz,z0x0,d0x0,d1x1,d5x1]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,ut,erz,z0x0,d0x0,d1x1,d2x3,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,d0x0,d1x1,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,d0x0,d1x1,d5x0]
-       ·rcases h.zero67plus with d5x0|d5x0|d5x0|d5x0|⟨d5x0,d5x1⟩|d5x0|d5x0|d5x0
-        ·linarith only[d0x0,d5x0]
-        ·linarith only[d2x1,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.hv.2,h.q.hr,h.bi,h.cz,h.pay.pole.1,un,ez,ezr,z0x0,d1x1,d2x3,d4x0,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hr,h.bi,h.cz,h.limit,ut,ez,erz,z0x0,d0x0,d1x1,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,d0x0,d1x1,d5x0,d5x1]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,ut,erz,z0x0,d0x0,d1x1,d2x3,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,d0x0,d1x1,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,d0x0,d1x1,d5x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,ut,erz,z0x0,d0x0,d1x1,d2x3,d4x0]
-       ·rcases h.zero67plus with d5x0|d5x0|d5x0|d5x0|⟨d5x0,d5x1⟩|d5x0|d5x0|d5x0
-        ·linarith only[d0x0,d5x0]
-        ·linarith only[d2x1,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.hv.2,h.q.hr,h.bi,h.cz,h.pay.pole.1,un,ez,ezr,z0x0,d1x1,d2x3,d4x0,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,d0x0,d1x1,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,d0x0,d1x1,d5x0,d5x1]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,ut,erz,z0x0,d0x0,d1x1,d2x3,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,d0x0,d1x1,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,d0x0,d1x1,d5x0]
-       ·rcases h.zero67plus with d5x0|d5x0|d5x0|d5x0|⟨d5x0,d5x1⟩|d5x0|d5x0|d5x0
-        ·linarith only[d0x0,d5x0]
-        ·linarith only[d2x1,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.hv.2,h.q.hr,h.bi,h.cz,h.pay.pole.1,un,ez,ezr,z0x0,d1x1,d2x3,d4x0,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,d0x0,d1x1,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,d0x0,d1x1,d5x0,d5x1]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,ut,erz,z0x0,d0x0,d1x1,d2x3,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,d0x0,d1x1,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,d0x0,d1x1,d5x0]
-     ·rcases h.noGPay with d3x0|⟨d3x0,d3x1⟩|d3x0
-      ·linarith only[h.q.he.1,h.q.hv.1,h.q.hv.2,h.b0,h.so,az,hz.hw,z0x0,d3x0]
-      ·linarith only[d0x0,d3x0]
-      ·rcases h.zero67 with d4x0|d4x0|d4x0|⟨d4x0,d4x1⟩|d4x0|d4x0|d4x0
-       ·linarith only[d0x0,d4x0]
-       ·linarith only[d2x1,d4x0]
-       ·rcases h.zero67plus with d5x0|d5x0|d5x0|d5x0|⟨d5x0,d5x1⟩|d5x0|d5x0|d5x0
-        ·linarith only[d0x0,d5x0]
-        ·linarith only[d2x1,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hr,h.bi,h.cz,h.pay.pole.1,un,ez,ezr,z0x0,d1x1,d2x3,d4x0,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,d0x0,d1x1,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hr,h.bi,h.cz,h.limit,ut,ez,ezr,erz,z0x0,d0x0,d1x1,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,ut,erz,z0x0,d0x0,d1x1,d2x3,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,d0x0,d1x1,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,d0x0,d1x1,d5x0]
-       ·rcases h.zero67plus with d5x0|d5x0|d5x0|d5x0|⟨d5x0,d5x1⟩|d5x0|d5x0|d5x0
-        ·linarith only[d0x0,d5x0]
-        ·linarith only[d2x1,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.hv.2,h.q.hr,h.bi,h.cz,h.pay.pole.1,un,ez,ezr,z0x0,d1x1,d2x3,d4x1,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hr,h.bi,h.cz,h.limit,ut,ez,erz,z0x0,d0x0,d1x1,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,d0x0,d1x1,d5x1]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,ut,erz,z0x0,d0x0,d1x1,d2x3,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,d0x0,d1x1,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,d0x0,d1x1,d5x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,ut,erz,z0x0,d0x0,d1x1,d2x3,d4x0]
-       ·rcases h.zero67plus with d5x0|d5x0|d5x0|d5x0|⟨d5x0,d5x1⟩|d5x0|d5x0|d5x0
-        ·linarith only[d0x0,d5x0]
-        ·linarith only[d2x1,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.hv.2,h.q.hr,h.bi,h.cz,h.pay.pole.1,un,ez,ezr,z0x0,d1x1,d2x3,d4x0,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,d0x0,d1x1,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,d0x0,d1x1,d5x1]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,ut,erz,z0x0,d0x0,d1x1,d2x3,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,d0x0,d1x1,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,d0x0,d1x1,d5x0]
-       ·rcases h.zero67plus with d5x0|d5x0|d5x0|d5x0|⟨d5x0,d5x1⟩|d5x0|d5x0|d5x0
-        ·linarith only[d0x0,d5x0]
-        ·linarith only[d2x1,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.hv.2,h.q.hr,h.bi,h.cz,h.pay.pole.1,un,ez,ezr,z0x0,d1x1,d2x3,d4x0,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,d0x0,d1x1,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,d0x0,d1x1,d5x1]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,ut,erz,z0x0,d0x0,d1x1,d2x3,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,d0x0,d1x1,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,d0x0,d1x1,d5x0]
-    ·linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,ut,rb,ez,erz,z0x0,d0x0,d1x1,d1x2]
-    ·linarith only[z0x0,d1x0]
-    ·linarith only[z0x0,d1x0]
-    ·linarith only[z0x0,d1x0]
-    ·linarith only[z0x0,d1x0]
-   ·rcases h.cash67 with d1x0|⟨d1x0,d1x1⟩
-    ·linarith only[d0x0,d1x0]
-    ·rcases mix with ⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3,d2x4⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·rcases splitGap53 h.modT (by decide) (66) with d3x0|d3x0
-      ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,av,ezr,erz,z0x0,d1x1,d2x1,d3x0]
-      ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.q.ha,h.bi,h.cz,h.pay.floor,ezr,erz,z0x0,d2x1,d3x0]
-     ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.pay.floor,av,ezr,erz,z0x0,d1x1,d2x1,d2x2]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-  ·rcases h.noGPay with d0x0|⟨d0x0,d0x1⟩|d0x0
-   ·linarith only[h.q.he.1,h.q.hv.1,h.q.hv.2,h.b0,h.so,az,hz.hw,z0x0,d0x0]
-   ·rcases h.cash67 with d1x0|⟨d1x0,d1x1⟩
-    ·linarith only[d0x0,d1x0]
-    ·rcases mix with ⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3,d2x4⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.q.hv.2,h.bi,h.cz,h.pay.floor,un,ez,ezr,az,hz.hw,z0x0,d1x1,d2x1]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-   ·rcases h.zeros60 with ⟨d1x0,d1x1⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩
-    ·rcases h.cash67 with d2x0|⟨d2x0,d2x1⟩
-     ·linarith only[d1x0,d2x0]
-     ·rcases mix with ⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3,d3x4⟩|⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2⟩|⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2⟩|⟨d3x0,d3x1,d3x2⟩|⟨d3x0,d3x1⟩
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.q.hv.2,h.bi,h.cz,un,ezr,erz,az,hz.hw,z0x0,d0x0,d2x1,d3x1]
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[z0x0,d3x0]
-    ·rcases mix with ⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3,d2x4⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,ez,z0x0,d0x0,d1x0,d1x1,d2x1]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-    ·rcases mix with ⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3,d2x4⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,d1x0,d1x3,d2x1]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-    ·rcases mix with ⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3,d2x4⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.q.hv.2,h.bi,h.cz,h.limit,h.pay.pole.1,un,ez,ezr,erz,z0x0,d1x3,d2x1]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-    ·rcases mix with ⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3,d2x4⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,ut,ez,erz,z0x0,d1x0,d1x2,d1x3,d2x1]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-    ·rcases mix with ⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3,d2x4⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.q.hv.2,h.bi,h.cz,h.limit,h.pay.pole.1,un,ez,ezr,z0x0,d0x0,d1x3,d2x1]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-    ·rcases mix with ⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3,d2x4⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,ez,z0x0,d0x0,d1x0,d1x3,d2x1]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-  ·rcases h.noGPay with d0x0|⟨d0x0,d0x1⟩|d0x0
-   ·linarith only[h.q.he.1,h.q.hv.1,h.q.hv.2,h.b0,h.so,az,hz.hw,z0x0,d0x0]
-   ·rcases h.cash67 with d1x0|⟨d1x0,d1x1⟩
-    ·linarith only[d0x0,d1x0]
-    ·rcases mix with ⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3,d2x4⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.q.hv.2,h.bi,h.cz,h.pay.floor,un,ez,ezr,az,hz.hw,z0x0,d1x1,d2x1]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-   ·rcases h.zeros60 with ⟨d1x0,d1x1⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩
-    ·rcases h.cash67 with d2x0|⟨d2x0,d2x1⟩
-     ·linarith only[d1x0,d2x0]
-     ·rcases mix with ⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3,d3x4⟩|⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2⟩|⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2⟩|⟨d3x0,d3x1,d3x2⟩|⟨d3x0,d3x1⟩
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.q.hv.2,h.bi,h.cz,un,ezr,erz,az,hz.hw,z0x0,d0x0,d2x1,d3x1]
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[z0x0,d3x0]
-    ·rcases mix with ⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3,d2x4⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,ez,z0x0,d0x0,d1x0,d1x1,d2x1]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-    ·rcases mix with ⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3,d2x4⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,d1x0,d1x3,d2x1]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-    ·rcases mix with ⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3,d2x4⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.q.hv.2,h.bi,h.cz,h.limit,h.pay.pole.1,un,ez,ezr,erz,z0x0,d1x3,d2x1]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-    ·rcases mix with ⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3,d2x4⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,ut,ez,erz,z0x0,d1x0,d1x2,d1x3,d2x1]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-    ·rcases mix with ⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3,d2x4⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.q.hv.2,h.bi,h.cz,h.limit,h.pay.pole.1,un,ez,ezr,z0x0,d0x0,d1x3,d2x1]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-    ·rcases mix with ⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3,d2x4⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,ez,z0x0,d0x0,d1x0,d1x3,d2x1]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-  ·rcases mix with ⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3,d0x4⟩|⟨d0x0,d0x1⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1⟩
-   ·linarith only[z0x0,d0x0]
-   ·linarith only[z0x0,d0x0]
-   ·linarith only[z0x0,d0x0]
-   ·linarith only[z0x0,d0x0]
-   ·linarith only[z0x0,d0x0]
-   ·linarith only[h.q.hc,h.q.hL,h.q.hv.2,h.bi,h.cz,h.pay.pos,ut,uv,uk,ez,kz,kwz,z0x0,d0x2]
-   ·linarith only[h.q.hc,h.q.hL,h.q.hv.2,h.bi,h.pay.pos,ut,uv,uk,ez,kz,kwz,z0x0,d0x1,d0x2]
-   ·linarith only[h.q.hc,h.q.hL,h.q.hv.2,h.bi,h.cz,h.pay.pos,ut,uv,uk,ez,kz,kwz,d0x0,d0x1]
- ·intro k r e w a H G c b v i p T u z L xT yT yW h lev hb0 hg ie hw hf hp cost mix
-  norm_num[Level53] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  obtain ⟨ef,gr,her,lf⟩:=h.outside hg hw hf
-  simp only[TSpec62,psiSpec] at mix
-  obtain ⟨cost,more⟩:=cost
-  rcases cost with ⟨z0x0,z0x1⟩|⟨z0x0,z0x1⟩|⟨z0x0,z0x1,z0x2⟩|⟨z0x0,z0x1,z0x2⟩|⟨z0x0,z0x1⟩
-  ·rcases hf with d0x0|d0x0
-   ·rcases costs53 mix hp with ⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1⟩
-    ·linarith only[h.q.hL,h.q.hi,h.q.hv.2,h.bi,h.cz,h.pay.pos,h.pay.floor,ut,uv,av,uk,cm,hg,ie,d0x0,d1x1]
-    ·linarith only[h.q.hL,h.q.he.2,h.q.hv.1,h.bi,h.so,h.cz,h.pay.pos,um,ut,cm,hg,ie,z0x0,d0x0,d1x2]
-    ·linarith only[z0x0,d1x0]
-    ·linarith only[z0x0,d1x0]
-   ·rcases costs53 mix hp with ⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1⟩
-    ·linarith only[h.q.hL,h.q.he.2,h.q.hv.1,h.q.ha,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,cm,hg,ie,z0x0,d0x0,d1x1]
-    ·linarith only[h.q.hL,h.q.he.2,h.q.hv.1,h.q.ha,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,cm,hg,ie,z0x0,d0x0,d1x2]
-    ·linarith only[z0x0,d1x0]
-    ·linarith only[z0x0,d1x0]
-  ·rcases hf with d0x0|d0x0
-   ·rcases h.far1 hg more z0x0 with d1x0|d1x0
-    ·rcases costs53 mix hp with ⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[h.q.hL,h.q.he.2,h.q.hv.1,h.bi,h.so,h.cz,h.pay.pos,um,ut,cm,hg,ie,z0x0,d0x0,d2x2]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-    ·rcases h.bucket hg with d2x0|⟨d2x0,d2x1⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1⟩
-     ·linarith only[d1x0,d2x0]
-     ·rcases costs53 mix hp with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2⟩|⟨d3x0,d3x1,d3x2⟩|⟨d3x0,d3x1⟩
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[h.q.hL,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.cz,h.pay.pos,um,ut,ie,z0x0,d0x0,d1x0,d2x1,d3x2]
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[z0x0,d3x0]
-     ·rcases costs53 mix hp with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2⟩|⟨d3x0,d3x1,d3x2⟩|⟨d3x0,d3x1⟩
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[h.q.hL,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.cz,h.pay.pos,um,ut,ie,z0x0,d0x0,d2x0,d2x1,d3x2]
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[z0x0,d3x0]
-     ·rcases costs53 mix hp with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2⟩|⟨d3x0,d3x1,d3x2⟩|⟨d3x0,d3x1⟩
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[h.q.hL,h.q.he.2,h.q.hv.1,h.bi,h.so,h.cz,h.pay.pos,um,ut,ie,z0x0,d0x0,d2x0,d2x1,d3x2]
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[z0x0,d3x0]
-   ·rcases h.far1 hg more z0x0 with d1x0|d1x0
-    ·rcases costs53 mix hp with ⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[h.q.hL,h.q.he.2,h.q.hv.1,h.q.ha,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,cm,hg,ie,z0x0,d0x0,d2x2]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-    ·rcases h.bucket hg with d2x0|⟨d2x0,d2x1⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1⟩
-     ·linarith only[d1x0,d2x0]
-     ·rcases costs53 mix hp with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2⟩|⟨d3x0,d3x1,d3x2⟩|⟨d3x0,d3x1⟩
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[h.q.hL,h.q.hv.1,h.q.hv.2,h.q.ha,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,ie,z0x0,d0x0,d1x0,d2x1,d3x2]
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[z0x0,d3x0]
-     ·rcases costs53 mix hp with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2⟩|⟨d3x0,d3x1,d3x2⟩|⟨d3x0,d3x1⟩
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[h.q.hL,h.q.hv.1,h.q.hv.2,h.q.ha,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,ie,z0x0,d0x0,d2x0,d2x1,d3x2]
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[z0x0,d3x0]
-     ·rcases costs53 mix hp with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2⟩|⟨d3x0,d3x1,d3x2⟩|⟨d3x0,d3x1⟩
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[h.q.hL,h.q.he.2,h.q.hv.1,h.q.ha,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,ie,z0x0,d0x0,d2x0,d2x1,d3x2]
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[z0x0,d3x0]
-  ·rcases id hp with d0x0|⟨d0x0,d0x1⟩|d0x0
-   ·linarith only[z0x0,d0x0]
-   ·rcases costs53 mix hp with ⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1⟩
-    ·linarith only[z0x0,d1x0]
-    ·linarith only[z0x0,d1x1]
-    ·linarith only[h.q.hi,h.bi,h.cz,h.pay.pos,um,ut,uv,cm,hg,ie,ef,gr,z0x0,d0x1,d1x2]
-    ·linarith only[d0x0,d1x0]
-   ·rcases costs53 mix hp with ⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1⟩
-    ·linarith only[d0x0,d1x0]
-    ·linarith only[d0x0,d1x1]
-    ·linarith only[d0x0,d1x0]
-    ·linarith only[h.q.hL,h.q.hi,h.q.hv.2,h.bi,h.cz,h.pay.floor,ut,uv,av,cm,ie,gr,her,hw,d0x0,d1x1]
-  ·rcases costs53 mix hp with ⟨d0x0,d0x1⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1⟩
-   ·linarith only[z0x0,d0x0]
-   ·linarith only[z0x0,d0x1]
-   ·linarith only[z0x0,d0x0]
-   ·linarith only[h.q.hL,h.q.hi,h.q.hv.2,h.bi,h.cz,h.pay.floor,ut,uv,av,cm,ie,gr,her,hw,z0x0,d0x1]
-  ·rcases costs53 mix hp with ⟨d0x0,d0x1⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1⟩
-   ·linarith only[z0x0,d0x0]
-   ·linarith only[z0x0,d0x1]
-   ·linarith only[z0x0,d0x0]
-   ·linarith only[h.q.hL,h.q.hi,h.q.hv.2,h.bi,h.cz,h.pay.floor,ut,uv,av,cm,ie,gr,her,hw,z0x0,d0x1]
- ·intro k r e w a H G c b v i p T u z L xT yT yW h lev hg ie hk hs hv hL hX cost mix
-  norm_num[Level53] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have rv:2*v≤r:=by have :=h.q.hv;have :=h.q.hr;by_cases t:v=1<;>[have :=hv t;skip]<;>omega
-  obtain ⟨R,nu2,lmu2,xmu2,nuq2,rest2,eqn2⟩:=mix
-  obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
-  rcases h.step hg with g0x0|g0x0
-  ·specialize eqn2 g0x0
-   simp only[TSpec62,psiSpec] at eqn2
-   specialize eqn g0x0
-   simp only[Mode53.spec,gSpec45,pSpec45] at eqn
-   rcases eqn with ⟨wax0,wax1⟩|⟨wax0,wax1,wax2,wax3⟩|⟨wax0,wax1,wax2,wax3⟩|⟨wax0,wax1,wax2⟩
-   ·rcases nu2 with d0x0|d0x0
-    ·rcases nu with d1x0|d1x0
-     ·rcases eqn2 with ⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2⟩
-      ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.q.ha,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,hL,d0x0,d2x0,d2x1]
-      ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.q.ha,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax0,d1x0,d2x1,d2x3]
-      ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.q.ha,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax0,d1x0,d2x1,d2x3]
-      ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.q.ha,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax0,d1x0,d2x0,d2x2]
-     ·rcases eqn2 with ⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2⟩
-      ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.cz,h.pay.pos,um,ut,hg,ie,hk,hL,wax0,d1x0,d2x1]
-      ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.cz,h.pay.pos,um,ut,hg,ie,hk,wax0,d1x0,d2x1,d2x3]
-      ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.cz,h.pay.pos,um,ut,hg,ie,hk,wax0,d1x0,d2x1,d2x3]
-      ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.cz,h.pay.pos,um,ut,hg,ie,hk,wax0,d1x0,d2x0,d2x2]
-    ·rcases nearDiv53 nuq2 with d1x0|⟨d1x0,d1x1⟩
-     ·rcases nu with d2x0|d2x0
-      ·rcases eqn2 with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2⟩
-       ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.cz,h.pay.pos,um,ut,hg,ie,hk,hL,d0x0,d3x0,d3x1]
-       ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.q.ha,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax0,d2x0,d3x1,d3x3]
-       ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.q.ha,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax0,d2x0,d3x1,d3x3]
-       ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.q.ha,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax0,d2x0,d3x0,d3x2]
-      ·rcases eqn2 with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2⟩
-       ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.cz,h.pay.pos,um,ut,hg,ie,hk,hL,d0x0,d3x0,d3x1]
-       ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.cz,h.pay.pos,um,ut,hg,ie,hk,wax0,d2x0,d3x1,d3x3]
-       ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.cz,h.pay.pos,um,ut,hg,ie,hk,wax0,d2x0,d3x1,d3x3]
-       ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.cz,h.pay.pos,um,ut,hg,ie,hk,wax0,d2x0,d3x0,d3x2]
-     ·rcases nu with d2x0|d2x0
-      ·rcases eqn2 with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2⟩
-       ·linarith only[hg,d1x1,d3x0]
-       ·linarith only[hg,d1x1,d3x0]
-       ·linarith only[hg,d1x1,d3x0]
-       ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.q.ha,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax0,d1x0,d2x0,d3x2]
-      ·rcases eqn2 with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2⟩
-       ·linarith only[hg,d1x1,d3x0]
-       ·linarith only[hg,d1x1,d3x0]
-       ·linarith only[hg,d1x1,d3x0]
-       ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.cz,h.pay.pos,um,ut,hg,ie,hk,wax0,d1x0,d2x0,d3x2]
-   ·rcases nu2 with d0x0|d0x0
-    ·rcases nu with d1x0|d1x0
-     ·rcases eqn2 with ⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2⟩
-      ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.q.ha,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax1,d0x0,d2x0,d2x1]
-      ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.q.ha,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax1,d0x0,d2x0,d2x3]
-      ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.q.ha,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax0,wax1,d1x0,d2x3]
-      ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.q.ha,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax0,d1x0,d2x0,d2x2]
-     ·rcases eqn2 with ⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2⟩
-      ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.q.ha,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax1,d0x0,d2x0,d2x1]
-      ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.cz,h.pay.pos,um,ut,hg,ie,hk,wax0,wax1,d1x0,d2x3]
-      ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.cz,h.pay.pos,um,ut,hg,ie,hk,wax0,wax1,d1x0,d2x3]
-      ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.cz,h.pay.pos,um,ut,hg,ie,hk,wax0,d1x0,d2x0,d2x2]
-    ·rcases nearDiv53 nuq2 with d1x0|⟨d1x0,d1x1⟩
-     ·rcases nu with d2x0|d2x0
-      ·rcases eqn2 with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2⟩
-       ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.cz,h.pay.pos,um,ut,hg,ie,hk,wax1,d0x0,d3x0,d3x1]
-       ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.cz,h.pay.pos,um,ut,hg,ie,hk,wax1,d0x0,d3x0,d3x3]
-       ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.q.ha,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax0,wax1,d2x0,d3x3]
-       ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.q.ha,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax0,d2x0,d3x0,d3x2]
-      ·rcases eqn2 with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2⟩
-       ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.cz,h.pay.pos,um,ut,hg,ie,hk,wax1,d0x0,d3x0,d3x1]
-       ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.cz,h.pay.pos,um,ut,hg,ie,hk,wax1,d0x0,d3x0,d3x3]
-       ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.cz,h.pay.pos,um,ut,hg,ie,hk,wax0,wax1,d2x0,d3x3]
-       ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.cz,h.pay.pos,um,ut,hg,ie,hk,wax0,d2x0,d3x0,d3x2]
-     ·rcases nu with d2x0|d2x0
-      ·rcases eqn2 with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2⟩
-       ·linarith only[hg,d1x1,d3x0]
-       ·linarith only[hg,d1x1,d3x0]
-       ·linarith only[hg,d1x1,d3x0]
-       ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.q.ha,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax0,d1x0,d2x0,d3x2]
-      ·rcases eqn2 with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2⟩
-       ·linarith only[hg,d1x1,d3x0]
-       ·linarith only[hg,d1x1,d3x0]
-       ·linarith only[hg,d1x1,d3x0]
-       ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.cz,h.pay.pos,um,ut,hg,ie,hk,wax0,d1x0,d2x0,d3x2]
-   ·rcases nu2 with d0x0|d0x0
-    ·rcases nu with d1x0|d1x0
-     ·rcases eqn2 with ⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2⟩
-      ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.q.ha,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax1,d0x0,d2x0,d2x1]
-      ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.q.ha,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax1,d0x0,d2x0,d2x3]
-      ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.q.ha,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax1,d0x0,d2x0,d2x3]
-      ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.q.ha,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax0,d1x0,d2x0,d2x2]
-     ·rcases eqn2 with ⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2⟩
-      ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.q.ha,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax1,d0x0,d2x0,d2x1]
-      ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.q.ha,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax1,d0x0,d2x0,d2x3]
-      ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.q.ha,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax1,d0x0,d2x0,d2x3]
-      ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.cz,h.pay.pos,um,ut,hg,ie,hk,wax0,d1x0,d2x0,d2x2]
-    ·rcases nearDiv53 nuq2 with d1x0|⟨d1x0,d1x1⟩
-     ·rcases nu with d2x0|d2x0
-      ·rcases eqn2 with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2⟩
-       ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.cz,h.pay.pos,um,ut,hg,ie,hk,wax1,d0x0,d3x0,d3x1]
-       ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.cz,h.pay.pos,um,ut,hg,ie,hk,wax1,d0x0,d3x0,d3x3]
-       ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.q.ha,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax0,wax1,d2x0,d3x3]
-       ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.q.ha,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax0,d2x0,d3x0,d3x2]
-      ·rcases eqn2 with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2⟩
-       ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.cz,h.pay.pos,um,ut,hg,ie,hk,wax1,d0x0,d3x0,d3x1]
-       ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.cz,h.pay.pos,um,ut,hg,ie,hk,wax1,d0x0,d3x0,d3x3]
-       ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.cz,h.pay.pos,um,ut,ie,hk,g0x0,wax1,d0x0,d1x0,d3x3]
-       ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.cz,h.pay.pos,um,ut,ie,hk,g0x0,d0x0,d1x0,d3x0,d3x2]
-     ·rcases nu with d2x0|d2x0
-      ·rcases eqn2 with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2⟩
-       ·linarith only[hg,d1x1,d3x0]
-       ·linarith only[hg,d1x1,d3x0]
-       ·linarith only[hg,d1x1,d3x0]
-       ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.q.ha,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax0,d1x0,d2x0,d3x2]
-      ·rcases eqn2 with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2⟩
-       ·linarith only[hg,d1x1,d3x0]
-       ·linarith only[hg,d1x1,d3x0]
-       ·linarith only[hg,d1x1,d3x0]
-       ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.cz,h.pay.pos,um,ut,hg,ie,hk,wax0,d1x0,d2x0,d3x2]
-   ·rcases nu2 with d0x0|d0x0
-    ·rcases nu with d1x0|d1x0
-     ·rcases eqn2 with ⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2⟩
-      ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.q.ha,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax0,d0x0,d2x0,d2x1]
-      ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.q.ha,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax0,d0x0,d2x0,d2x3]
-      ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.q.ha,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax0,d0x0,d2x0,d2x3]
-      ·linarith only[h.q.hc,h.q.hr,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,re,ut,av,ur,ie,hs,lmu2,g0x0,d0x0,d2x2]
-     ·rcases eqn2 with ⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2⟩
-      ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.q.ha,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax0,d0x0,d2x0,d2x1]
-      ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.q.ha,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax0,d0x0,d2x0,d2x3]
-      ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.q.ha,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax0,d0x0,d2x0,d2x3]
-      ·linarith only[h.q.hc,h.q.hr,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,re,ut,av,ur,ie,hs,lmu2,g0x0,d0x0,d2x2]
-    ·rcases nu with d1x0|d1x0
-     ·rcases eqn2 with ⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2⟩
-      ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.cz,h.pay.pos,um,ut,hg,ie,hk,wax0,d0x0,d2x0,d2x1]
-      ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.cz,h.pay.pos,um,ut,hg,ie,hk,wax0,d0x0,d2x0,d2x3]
-      ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.cz,h.pay.pos,um,ut,hg,ie,hk,wax0,d0x0,d2x0,d2x3]
-      ·linarith only[h.q.hc,h.q.hr,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,re,ut,av,ur,ie,hs,lmu,g0x0,d1x0,d2x2]
-     ·rcases eqn2 with ⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2⟩
-      ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.cz,h.pay.pos,um,ut,hg,ie,hk,wax0,d0x0,d2x0,d2x1]
-      ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.cz,h.pay.pos,um,ut,hg,ie,hk,wax0,d0x0,d2x0,d2x3]
-      ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.cz,h.pay.pos,um,ut,hg,ie,hk,wax0,d0x0,d2x0,d2x3]
-      ·linarith only[h.q.hc,h.q.hr,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,re,ur,ie,hs,rv,g0x0,wax0,d2x2]
-  ·have y2:=rest2 (by omega)
-   simp only[TSpec62,psiSpec] at y2
-   have y:=rest (by omega)
-   simp only[Mode53.spec,gSpec45,pSpec45] at y
-   rcases nu2 with d0x0|d0x0
-   ·linarith only[h.q.he.2,h.q.hv.1,h.q.ha,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,cm,ie,hk,hL,lmu2,g0x0,y2,d0x0]
-   ·linarith only[h.q.hv.2,h.bi,h.so,h.cz,h.pay.pos,re,ut,uk,ue,cm,ie,hk,lmu2,g0x0,y2,d0x0]
- ·intro k r e w a H G c b v i p T u z L xT yT yW h lev hb0 high cost restY mainY
-  norm_num[Level53] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have hg:=high.hi
-  have ie:=high.src
-  have hw:r+1≤w:=high.hw
-  obtain ⟨lm,la,lb⟩:=h.peak high
-  obtain ⟨rest,hb2,hb3,one,se⟩:=cost
-  rcases h.bucket hg with g0x0|⟨g0x0,g0x1⟩|⟨g0x0,g0x1⟩|⟨g0x0,g0x1⟩
-  ·have extra:=mainY g0x0
-   simp only[Main,TSpec62,psiSpec] at extra
-   specialize one g0x0
-   simp only[Main,Mode53.spec,gSpec45,pSpec45] at one
-   rcases one with ⟨wax0,wax1,wax2,wax3⟩|⟨wax0,wax1,wax2⟩|⟨wax0,wax1,wax2⟩|⟨wax0,wax1⟩|⟨wax0,wax1,wax2,wax3⟩|⟨wax0,wax1,wax2⟩|⟨wax0,wax1,wax2,_⟩|⟨wax0,wax1⟩
-   ·linarith only[h.q.hv.1,h.q.hv.2,h.q.ha,h.b0,h.so,hg,hw,high.eq,wax0]
-   ·linarith only[h.q.hv.1,h.q.hv.2,h.q.ha,h.b0,h.so,hg,hw,high.eq,wax0]
-   ·rcases extra with ⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1,d0x2,_⟩|⟨d0x0,d0x1⟩
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
-    ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.so,h.cz,h.pay.pos,ut,av,hg,ie,la,hw,high.eq,wax0,wax1,d0x2]
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
-   ·rcases extra with ⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1,d0x2,_⟩|⟨d0x0,d0x1⟩
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
-    ·rcases splitGap53 h.q.hp (by decide) (57) with d1x0|d1x0
-     ·linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.q.ha,h.bi,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,la,high.eq,wax0,d0x1,d1x0]
-     ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hi,h.bi,h.so,h.cz,h.pay.pos,ut,av,ie,high.eq,g0x0,wax0,d0x1,d1x0]
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
-   ·rcases extra with ⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1,d0x2,_⟩|⟨d0x0,d0x1⟩
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
-    ·linarith only[h.q.hc,h.q.hv.1,h.q.ha,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,la,high.eq,wax0,wax1,d0x3]
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
-   ·rcases extra with ⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1,d0x2,_⟩|⟨d0x0,d0x1⟩
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
-    ·rcases step53 r (89) with d1x0|d1x0
-     ·linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.q.hv.2,h.q.ha,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,la,high.eq,wax0,d0x2,d1x0]
-     ·rcases h.vCases with d2x0|⟨d2x0,d2x1,d2x2,d2x3,d2x4,d2x5⟩
-      ·rcases h.uCases with d3x0|⟨d3x0,d3x1,d3x2,d3x3,d3x4⟩
-       ·rcases step53 a (0) with d4x0|d4x0
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hi,h.bi,h.cz,h.pay.pos,h.pay.pole.1,high.eq,g0x0,wax0,d0x2,d1x0,d2x0,d3x0,d4x0]
-        ·rcases step53 e (0) with d5x0|d5x0
-         ·rcases step53 k (83) with d6x0|d6x0
-          ·linarith only[h.q.hv.1,h.b0,h.so,ie,wax0,d1x0,d5x0,d6x0]
-          ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hi,h.bi,h.cz,h.pay.pos,h.pay.pole.1,hg,high.eq,wax0,d0x2,d2x0,d3x0,d4x0,d6x0]
-         ·rcases h.highCash64 high with ⟨d6x0,d6x1⟩|d6x0|⟨d6x0,d6x1,d6x2,d6x3⟩|⟨d6x0,d6x1,d6x2,d6x3⟩
-          ·rcases splitGap53 h.q.hp (by decide) (44) with d7x0|d7x0
-           ·linarith only[h.q.he.2,d1x0,d7x0]
-           ·linarith only[h.q.hc,h.q.hL,h.q.hv.2,h.bi,h.so,h.cz,h.pay.pos,g0x0,wax0,d0x2,d2x0,d3x0,d5x0,d6x0,d7x0]
-          ·linarith only[h.q.hc,h.q.hL,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,high.eq,g0x0,wax0,d0x2,d1x0,d2x0,d3x0,d5x0,d6x0]
-          ·linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,hg,high.eq,wax0,d0x2,d3x0,d5x0,d6x1]
-          ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hv.1,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,h.pay.floor,hg,high.eq,wax0,d0x2,d3x0,d6x2]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.cz,h.pay.pos,um,hg,ie,high.eq,wax0,d0x2,d3x1,d3x2]
-      ·linarith only[h.q.hc,h.q.hL,h.q.hv.2,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,hg,ie,high.eq,wax0,d0x2,d2x0,d2x1,d2x5]
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
-   ·rcases h.mains60 high with ⟨d0x0,d0x1⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3,d0x4⟩|⟨d0x0,d0x1,d0x2,d0x3,d0x4⟩
-    ·rcases h.cash67 with d1x0|⟨d1x0,d1x1⟩
-     ·linarith only[d0x0,d1x0]
-     ·rcases extra with ⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2,_⟩|⟨d2x0,d2x1⟩
-      ·linarith only[wax0,d2x0]
-      ·linarith only[wax0,d2x0]
-      ·linarith only[wax0,d2x0]
-      ·linarith only[wax0,d2x0]
-      ·linarith only[wax0,d2x0]
-      ·linarith only[wax0,d2x0]
-      ·rcases splitGap53 h.modT (by decide) (46) with d3x0|d3x0
-       ·linarith only[h.q.hc,h.q.hv.1,h.bi,h.cz,h.pay.floor,av,ie,lm,high.eq,high.w2,g0x0,wax0,wax1,d1x1,d2x2,d3x0]
-       ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.bi,h.cz,h.pay.floor,av,ie,lm,high.eq,high.w2,g0x0,wax0,wax1,d2x2,d3x0]
-      ·linarith only[wax0,d2x0]
-    ·rcases extra with ⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2,_⟩|⟨d1x0,d1x1⟩
-     ·linarith only[wax0,d1x0]
-     ·linarith only[wax0,d1x0]
-     ·linarith only[wax0,d1x0]
-     ·linarith only[wax0,d1x0]
-     ·linarith only[wax0,d1x0]
-     ·linarith only[wax0,d1x0]
-     ·rcases step53 p (373) with d2x0|d2x0
-      ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.bi,h.cz,ut,ie,high.eq,g0x0,wax0,wax1,d0x0,d0x2,d0x3,d1x2,d2x0]
-      ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.q.ha,h.bi,h.cz,ut,ie,lm,high.w2,g0x0,wax0,wax1,d0x0,d1x2,d2x0]
-     ·linarith only[wax0,d1x0]
-    ·rcases extra with ⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2,_⟩|⟨d1x0,d1x1⟩
-     ·linarith only[wax0,d1x0]
-     ·linarith only[wax0,d1x0]
-     ·linarith only[wax0,d1x0]
-     ·linarith only[wax0,d1x0]
-     ·linarith only[wax0,d1x0]
-     ·linarith only[wax0,d1x0]
-     ·rcases h.vCases with d2x0|⟨d2x0,d2x1,d2x2,d2x3,d2x4,d2x5⟩
-      ·linarith only[h.q.hc,h.q.he.2,h.q.ha,h.bi,h.cz,ut,lm,high.eq,g0x0,wax0,wax1,d0x0,d0x1,d0x3,d1x2,d2x0]
-      ·linarith only[h.q.he.2,h.q.hi,high.w2,d0x2,d2x0,d2x1]
-     ·linarith only[wax0,d1x0]
-    ·rcases extra with ⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2,_⟩|⟨d1x0,d1x1⟩
-     ·linarith only[wax0,d1x0]
-     ·linarith only[wax0,d1x0]
-     ·linarith only[wax0,d1x0]
-     ·linarith only[wax0,d1x0]
-     ·linarith only[wax0,d1x0]
-     ·linarith only[wax0,d1x0]
-     ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.bi,h.cz,ut,ie,lm,high.eq,g0x0,wax0,wax1,d0x0,d0x1,d0x3,d1x2]
-     ·linarith only[wax0,d1x0]
-    ·rcases extra with ⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2,_⟩|⟨d1x0,d1x1⟩
-     ·linarith only[wax0,d1x0]
-     ·linarith only[wax0,d1x0]
-     ·linarith only[wax0,d1x0]
-     ·linarith only[wax0,d1x0]
-     ·linarith only[wax0,d1x0]
-     ·linarith only[wax0,d1x0]
-     ·linarith only[h.q.hc,h.q.hv.1,h.q.hv.2,h.bi,h.cz,ut,ie,lm,high.eq,g0x0,wax0,wax1,d0x0,d0x1,d0x3,d1x2]
-     ·linarith only[wax0,d1x0]
-   ·rcases se g0x0 wax0 with ⟨eq7,y7⟩|ge8
-    ·simp only at y7
-     rcases h.mains60 high with ⟨d0x0,d0x1⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3,d0x4⟩|⟨d0x0,d0x1,d0x2,d0x3,d0x4⟩
-     ·rcases h.cash67 with d1x0|⟨d1x0,d1x1⟩
-      ·linarith only[d0x0,d1x0]
-      ·rcases extra with ⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2,_⟩|⟨d2x0,d2x1⟩
-       ·linarith only[wax0,d2x0]
-       ·linarith only[wax0,d2x0]
-       ·linarith only[wax0,d2x0]
-       ·linarith only[wax0,d2x0]
-       ·linarith only[wax0,d2x0]
-       ·linarith only[wax0,d2x0]
-       ·linarith only[wax0,d2x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.q.hv.2,h.bi,h.cz,h.pay.floor,av,ie,lm,high.eq,high.w2,g0x0,wax0,d1x1,d2x1]
-     ·rcases extra with ⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2,_⟩|⟨d1x0,d1x1⟩
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.q.hv.2,h.bi,h.cz,ut,ie,high.eq,high.w2,g0x0,wax0,d0x0,d0x2,d0x3,d1x1]
-     ·rcases extra with ⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2,_⟩|⟨d1x0,d1x1⟩
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.bi,h.cz,ut,ie,lm,high.eq,high.w2,g0x0,wax0,d0x0,d0x1,d0x3,d1x1]
-     ·rcases extra with ⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2,_⟩|⟨d1x0,d1x1⟩
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.q.hv.2,h.bi,h.cz,ut,ie,lm,high.eq,g0x0,wax0,d0x0,d0x1,d0x3,d1x1]
-     ·rcases extra with ⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2,_⟩|⟨d1x0,d1x1⟩
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.q.hv.2,h.bi,h.cz,ut,ie,lm,high.eq,g0x0,wax0,d0x0,d0x1,d0x3,d1x1]
-    ·rcases h.mains60 high with ⟨d0x0,d0x1⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3,d0x4⟩|⟨d0x0,d0x1,d0x2,d0x3,d0x4⟩
-     ·rcases h.cash67 with d1x0|⟨d1x0,d1x1⟩
-      ·linarith only[d0x0,d1x0]
-      ·rcases extra with ⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2,_⟩|⟨d2x0,d2x1⟩
-       ·linarith only[ge8,d2x0]
-       ·linarith only[ge8,d2x0]
-       ·linarith only[ge8,d2x0]
-       ·linarith only[ge8,d2x0]
-       ·linarith only[ge8,d2x0]
-       ·linarith only[ge8,d2x0]
-       ·linarith only[ge8,d2x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.q.hv.2,h.bi,h.cz,h.pay.floor,av,ie,lm,high.eq,high.w2,g0x0,ge8,d1x1,d2x1]
-     ·rcases extra with ⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2,_⟩|⟨d1x0,d1x1⟩
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.q.hv.2,h.bi,h.cz,ut,ie,high.eq,high.w2,g0x0,ge8,d0x0,d0x2,d0x3,d1x1]
-     ·rcases extra with ⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2,_⟩|⟨d1x0,d1x1⟩
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.bi,h.cz,ut,ie,lm,high.eq,high.w2,g0x0,ge8,d0x0,d0x1,d0x3,d1x1]
-     ·rcases extra with ⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2,_⟩|⟨d1x0,d1x1⟩
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.q.hv.2,h.bi,h.cz,ut,ie,lm,high.eq,g0x0,ge8,d0x0,d0x1,d0x3,d1x1]
-     ·rcases extra with ⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2,_⟩|⟨d1x0,d1x1⟩
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hv.1,h.bi,h.cz,ut,ie,lm,high.eq,g0x0,ge8,d0x0,d0x1,d0x3,d1x1]
-  ·have y:=rest (by omega)
-   simp only[Mode53.spec,gSpec45,pSpec45] at y
-   have y2:=restY (by omega)
-   simp only[TSpec62,psiSpec] at y2
-   rcases hb2 g0x0 with d0x0|⟨d0x0,d0x1⟩|d0x0
-   ·linarith only[h.q.hL,h.q.hv.1,h.q.ha,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,ie,la,high.eq,g0x0,g0x1,y2,d0x0]
-   ·linarith only[h.q.hv.1,h.q.ha,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,ie,la,high.eq,g0x0,g0x1,y2,d0x0,d0x1]
-   ·rcases h.mains60 high with ⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3,d1x4⟩|⟨d1x0,d1x1,d1x2,d1x3,d1x4⟩
-    ·rcases h.cash67 with d2x0|⟨d2x0,d2x1⟩
-     ·linarith only[d1x0,d2x0]
-     ·rcases splitGap53 h.q.hp (by decide) (84) with d3x0|d3x0
-      ·linarith only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.q.ha,lm,g0x0,d3x0]
-      ·rcases h.uCases with d4x0|⟨d4x0,d4x1,d4x2,d4x3,d4x4⟩
-       ·rcases splitGap53 h.modT (by decide) (23) with d5x0|d5x0
-        ·rcases step53 w (341) with d6x0|d6x0
-         ·linarith only[h.q.hL,h.q.he.1,h.q.hi,h.q.ha,h.bi,h.cz,un,av,high.eq,g0x0,g0x1,y2,d0x0,d2x1,d5x0,d6x0]
-         ·linarith only[h.q.hL,h.bi,h.cz,h.pay.floor,ie,lm,high.eq,high.w2,g0x0,g0x1,y2,d0x0,d2x1,d4x0,d5x0,d6x0]
-        ·rcases h.vCases with d6x0|⟨d6x0,d6x1,d6x2,d6x3,d6x4,d6x5⟩
-         ·rcases step53 a (0) with d7x0|d7x0
-          ·rcases step53 w (341) with d8x0|d8x0
-           ·linarith only[h.q.hL,h.q.ha,h.bi,h.cz,h.pay.floor,ie,high.eq,g0x0,g0x1,y2,d0x0,d2x1,d4x0,d5x0,d6x0,d8x0]
-           ·linarith only[h.q.hv.1,ie,lm,high.eq,g0x0,d3x0,d7x0,d8x0]
-          ·rcases splitGap53 h.modT (by decide) (24) with d8x0|d8x0
-           ·rcases step53 e (0) with d9x0|d9x0
-            ·linarith only[h.q.hL,h.q.hv.1,h.bi,h.cz,h.pay.floor,ie,lm,high.eq,g0x0,g0x1,y2,d0x0,d4x0,d5x0,d7x0,d9x0]
-            ·linarith only[h.q.hL,h.q.hv.2,h.bi,h.cz,lm,high.eq,g0x0,g0x1,y2,d0x0,d2x1,d3x0,d4x0,d6x0,d8x0,d9x0]
-           ·rcases step53 k (180) with d9x0|d9x0
-            ·linarith only[h.q.hv.1,h.q.hv.2,ie,lm,high.eq,g0x0,d0x0,d9x0]
-            ·linarith only[h.q.hL,h.bi,h.cz,h.pay.floor,ie,lm,high.eq,g0x0,g0x1,y2,d2x1,d3x0,d4x0,d6x0,d7x0,d9x0]
-         ·linarith only[un,d5x0,d6x4]
-       ·rcases splitGap53 h.q.hp (by decide) (85) with d5x0|d5x0
-        ·linarith only[h.q.he.2,h.q.hv.1,h.q.hv.2,lm,g0x0,d4x2,d5x0]
-        ·linarith only[h.q.hL,h.bi,h.cz,h.pay.floor,um,uv,ie,lm,high.eq,g0x0,g0x1,y2,d0x0,d2x1,d4x2,d5x0]
-    ·rcases splitGap53 h.q.hp (by decide) (84) with d2x0|d2x0
-     ·linarith only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.q.ha,lm,g0x0,d2x0]
-     ·rcases h.vCases with d3x0|⟨d3x0,d3x1,d3x2,d3x3,d3x4,d3x5⟩
-      ·rcases step53 r (170) with d4x0|d4x0
-       ·linarith only[h.q.ha,high.eq,g0x0,d1x1,d2x0,d4x0]
-       ·rcases step53 p (158) with d5x0|d5x0
-        ·linarith only[h.q.hL,h.q.he.2,h.q.hv.1,h.q.hv.2,h.bi,h.cz,ut,high.eq,g0x0,g0x1,y2,d0x0,d1x0,d1x1,d1x3,d5x0]
-        ·rcases step53 e (0) with d6x0|d6x0
-         ·linarith only[h.q.hL,h.bi,h.cz,ut,ie,high.eq,g0x0,g0x1,y2,d0x0,d1x0,d1x1,d1x3,d3x0,d4x0,d6x0]
-         ·linarith only[h.q.hL,h.q.hv.2,h.bi,h.cz,ut,high.eq,g0x0,g0x1,y2,d0x0,d1x0,d1x2,d3x0,d4x0,d5x0,d6x0]
-      ·linarith only[h.q.hL,h.q.hv.2,h.bi,h.cz,h.pay.pole.1,ie,high.eq,high.w2,g0x0,g0x1,y2,d0x0,d1x3,d3x0,d3x1,d3x5]
-    ·rcases h.vCases with d2x0|⟨d2x0,d2x1,d2x2,d2x3,d2x4,d2x5⟩
-     ·linarith only[h.q.hL,h.q.he.2,h.q.ha,h.bi,h.cz,ut,lm,high.eq,g0x0,g0x1,y2,d0x0,d1x0,d1x1,d1x3,d2x0]
-     ·linarith only[h.q.he.2,h.q.hi,high.w2,d1x2,d2x0,d2x1]
-    ·linarith only[h.q.hL,h.q.hv.1,h.q.hv.2,h.bi,h.cz,ut,ie,lm,high.eq,g0x0,g0x1,y2,d0x0,d1x0,d1x1,d1x3]
-    ·linarith only[h.q.hL,h.q.he.2,h.q.hv.1,h.bi,h.cz,ut,ie,lm,high.eq,g0x0,g0x1,y2,d0x0,d1x0,d1x1,d1x3]
-  ·have y:=rest (by omega)
-   simp only[Mode53.spec,gSpec45,pSpec45] at y
-   have y2:=restY (by omega)
-   simp only[TSpec62,psiSpec] at y2
-   rcases hb3 g0x0 with d0x0|⟨d0x0,d0x1,d0x2⟩|d0x0
-   ·linarith only[h.q.hL,h.q.hv.1,h.q.ha,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,ie,la,high.eq,g0x0,g0x1,y2,d0x0]
-   ·linarith only[h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,un,av,ie,lm,la,high.w2,g0x0,g0x1,y2,d0x0,d0x1]
-   ·linarith only[h.q.hL,h.q.hv.1,h.q.hv.2,h.bi,h.cz,h.pay.pole.1,h.pay.floor,av,ie,lm,high.eq,high.w2,g0x0,g0x1,y2,d0x0]
-  ·have y:=rest (by omega)
-   simp only[Mode53.spec,gSpec45,pSpec45] at y
-   have y2:=restY (by omega)
-   simp only[TSpec62,psiSpec] at y2
-   linarith only[h.q.hL,h.q.hv.1,h.q.hv.2,h.q.ha,h.bi,h.cz,h.pay.pos,h.pay.pole.1,av,ie,lm,la,high.w2,g0x0,g0x1,y2]
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
+set_option maxHeartbeats 40000000
+set_option maxRecDepth 8000
+private noncomputable def lp91164c1f59r0:FQ.R:=.le (.v 0) (.k 0)
+private noncomputable def lp91164c1f59r1:FQ.R:=.le (.k 2) (.v 0)
+private noncomputable def lp91164c1f59r2:FQ.R:=.le (.mul (2) (.k 128)) (.v 0)
+private noncomputable def lp91164c1f59r3:FQ.R:=.eq (.v 0) (.k 128)
+private noncomputable def lp91164c1f59r4:FQ.R:=.le (.k 128) (.v 0)
+private noncomputable def lp91164c1f59r5:FQ.R:=.le (.mul (4) (.v 0)) (.v 1)
+private noncomputable def lp91164c1f59r6:FQ.R:=.le (.v 1) (.k 128)
+private noncomputable def lp91164c1f59r7:FQ.R:=.le (.v 1) (.mul (2) (.k 128))
+private noncomputable def lp91164c1f59r8:FQ.R:=.le (.v 1) (.mul (3) (.k 128))
+private noncomputable def lp91164c1f59r9:FQ.R:=.le (.add (.sub (.v 0) (.mul (2) (.v 1))) (.k 1)) (.v 2)
+private noncomputable def lp91164c1f59r10:FQ.R:=.le (.v 2) (.sub (.v 0) (.mul (2) (.v 1)))
+private noncomputable def lp91164c1f59r11:FQ.R:=.le (.mul (2) (.k 128)) (.mul (4) (.add (.sub (.v 0) (.v 1)) (.v 2)))
+private noncomputable def lp91164c1f59r12:FQ.R:=.le (.mul (4) (.add (.sub (.v 0) (.v 1)) (.v 2))) (.k 128)
+private noncomputable def lp91164c1f59r13:FQ.R:=.eq (.mul (4) (.add (.sub (.v 0) (.v 1)) (.v 2))) (.mul (2) (.k 128))
+private noncomputable def lp91164c1f59r14:FQ.R:=.le (.mul (3) (.k 128)) (.mul (4) (.add (.sub (.v 0) (.v 1)) (.v 2)))
+private noncomputable def lp91164c1f59r15:FQ.R:=.le (.v 0) (.k 1)
+private noncomputable def lp91164c1f59r16:FQ.R:=.le (.k 0) (.v 1)
+private noncomputable def lp91164c1f59r17:FQ.R:=.le (.v 2) (.sub (.add (.mul (2) (.v 3)) (.v 1)) (.mul (4) (.v 4)))
+private noncomputable def lp91164c1f59r18:FQ.R:=.le (.sub (.add (.add (.sub (.mul (2) (.v 3)) (.v 2)) (.k 1)) (.v 0)) (.v 5)) (.sub (.add (.mul (3) (.v 0)) (.v 4)) (.mul (2) (.v 1)))
+private noncomputable def lp91164c1f59r19:FQ.R:=.eq (.v 4) (.k 1)
+private noncomputable def lp91164c1f59r20:FQ.R:=.eq (.v 5) (.k 1)
+private noncomputable def lp91164c1f59r21:FQ.R:=.le (.k 0) (.v 0)
+private noncomputable def lp91164c1f59r22:FQ.R:=.le (.add (.v 1) (.v 0)) (.k 1)
+private noncomputable def lp91164c1f59r23:FQ.R:=.le (.k 0) (.v 2)
+private noncomputable def lp91164c1f59r24:FQ.R:=.le (.neg (.v 1)) (.v 3)
+private noncomputable def lp91164c1f59r25:FQ.R:=.le (.add (.add (.sub (.sub (.sub (.mul (8) (.v 3)) (.mul (4) (.v 4))) (.k 34)) (.mul (31) (.v 1))) (.v 2)) (.v 5)) (.v 6)
+private noncomputable def lp91164c1f59r26:FQ.R:=.le (.add (.v 1) (.v 0)) (.v 5)
+private noncomputable def lp91164c1f59r27:FQ.R:=.le (.v 6) (.k 5069)
+private noncomputable def lp91164c1f59r28:FQ.R:=.le (.v 4) (.neg (.k 1286))
+private noncomputable def lp91164c1f59r29:FQ.R:=.le (.add (.v 2) (.v 1)) (.k 1)
+private noncomputable def lp91164c1f59r30:FQ.R:=.le (.k 0) (.v 3)
+private noncomputable def lp91164c1f59r31:FQ.R:=.le (.add (.sub (.mul (4) (.v 1)) (.mul (3) (.v 2))) (.v 3)) (.sub (.mul (2) (.v 4)) (.v 5))
+private noncomputable def lp91164c1f59r32:FQ.R:=.le (.sub (.mul (2) (.v 5)) (.mul (2) (.v 2))) (.v 6)
+private noncomputable def lp91164c1f59r33:FQ.R:=.le (.v 5) (.add (.v 7) (.v 2))
+private noncomputable def lp91164c1f59r34:FQ.R:=.eq (.mul (4) (.add (.sub (.v 4) (.v 7)) (.v 5))) (.k 128)
+private noncomputable def lp91164c1f59r35:FQ.R:=.le (.add (.add (.sub (.mul (8) (.v 4)) (.mul (4) (.v 5))) (.v 6)) (.v 0)) (.sub (.add (.k 34) (.mul (31) (.v 2))) (.k 1))
+private noncomputable def lp91164c1f59r36:FQ.R:=.eq (.mul (4) (.add (.sub (.v 4) (.v 7)) (.v 5))) (.mul (2) (.k 128))
+private noncomputable def lp91164c1f59r37:FQ.R:=.le (.mul (3) (.k 128)) (.mul (4) (.add (.sub (.v 4) (.v 7)) (.v 5)))
+private noncomputable def lp91164c1f59r38:FQ.R:=.le (.add (.sub (.mul (4) (.v 0)) (.mul (3) (.v 1))) (.v 3)) (.sub (.mul (2) (.v 4)) (.v 5))
+private noncomputable def lp91164c1f59r39:FQ.R:=.le (.k 128) (.v 6)
+private noncomputable def lp91164c1f59r40:FQ.R:=.le (.add (.v 7) (.k 1)) (.v 5)
+private noncomputable def lp91164c1f59r41:FQ.R:=.eq (.v 5) (.sub (.add (.mul (2) (.v 6)) (.v 2)) (.v 7))
+private noncomputable def lp91164c1f59r42:FQ.R:=.eq (.mul (4) (.add (.sub (.v 4) (.v 7)) (.v 5))) (.mul (0) (.k 128))
+private noncomputable def lp91164c1f59r43:FQ.R:=.eq (.mul (4) (.add (.sub (.v 4) (.v 7)) (.v 5))) (.mul (1) (.k 128))
+private noncomputable def lp91164c1f59r44:FQ.R:=.le (.k 128) (.v 7)
+private noncomputable def lp91164c1f59r45:FQ.R:=.le (.sub (.mul (2) (.v 7)) (.v 1)) (.v 8)
+private noncomputable def lp91164c1f59r46:FQ.R:=.le (.v 6) (.k 5073)
+private noncomputable def lp91164c1f59r47:FQ.R:=.le (.mul (128) (.add (.neg (.k 49)) (.k 1))) (.mul (4) (.add (.sub (.v 3) (.v 8)) (.v 4)))
+private noncomputable def lp91164c1f59r48:FQ.R:=.eq (.v 3) (.sub (.add (.mul (2) (.v 4)) (.v 5)) (.v 6))
+private noncomputable def lp91164c1f59r49:FQ.R:=.eq (.v 4) (.k 128)
+private noncomputable def lp91164c1f59r50:FQ.R:=.eq (.mul (4) (.add (.sub (.v 7) (.v 6)) (.v 3))) (.mul (6) (.k 128))
+private noncomputable def lp91164c1f59r51:FQ.R:=.le (.k 0) (.sub (.add (.sub (.mul (2) (.v 6)) (.v 3)) (.v 0)) (.v 5))
+private noncomputable def lp91164c1f59r52:FQ.R:=.le (.sub (.sub (.sub (.sub (.add (.mul (5) (.add (.add (.sub (.mul (8) (.v 7)) (.mul (4) (.v 3))) (.v 5)) (.v 0))) (.mul (15) (.v 0))) (.mul (42) (.v 2))) (.k 31)) (.mul (15) (.v 5))) (.mul (20) (.sub (.add (.add (.sub (.mul (2) (.v 6)) (.v 3)) (.k 1)) (.v 0)) (.v 5)))) (.mul (2) (.v 8))
+private noncomputable def lp91164c1f59r53:FQ.R:=.le (.sub (.v 6) (.v 0)) (.mul (2) (.k 42))
+private noncomputable def lp91164c1f59r54:FQ.R:=.le (.v 8) (.k 373)
+private noncomputable def lp91164c1f59r55:FQ.R:=.le (.add (.v 0) (.v 1)) (.k 1)
+private noncomputable def lp91164c1f59r56:FQ.R:=.le (.add (.v 0) (.v 1)) (.v 2)
+private noncomputable def lp91164c1f59r57:FQ.R:=.le (.sub (.sub (.sub (.sub (.add (.mul (5) (.add (.add (.sub (.mul (8) (.v 7)) (.mul (4) (.v 3))) (.v 5)) (.v 2))) (.mul (15) (.v 2))) (.mul (42) (.v 0))) (.k 31)) (.mul (15) (.v 5))) (.mul (20) (.sub (.add (.add (.sub (.mul (2) (.v 6)) (.v 3)) (.k 1)) (.v 2)) (.v 5)))) (.mul (2) (.v 8))
+private noncomputable def lp91164c1f59r58:FQ.R:=.le (.mul (2) (.add (.k 42) (.k 1))) (.sub (.v 6) (.v 2))
+private noncomputable def lp91164c1f59r59:FQ.R:=.le (.v 8) (.k 399)
+private noncomputable def lp91164c1f59r60:FQ.R:=.eq (.v 1) (.k 1)
+private noncomputable def lp91164c1f59r61:FQ.R:=.lt (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul (30000003000) (.sub (.v 0) (.v 1))) (.mul (30000003000) (.v 1))) (.mul (-29999997000) (.v 2))) (.mul (2840075964) (.v 3))) (.mul (19753986191) (.sub (.v 4) (.v 5)))) (.mul (-8033693843) (.v 6))) (.mul (2840067964) (.sub (.v 7) (.v 5)))) (.mul (30000000000) (.v 8))) (.mul (1129702808) (.v 9))) (.mul (10709880527) (.v 10))) (.mul (30000000100) (.v 11))) (.mul (1202760811) (.v 12))) (.mul (916439842) (.v 13))) (.mul (208656744) (.v 14))) (.mul (517381728) (.v 15))) (.k 0)
+private noncomputable def lp91164c1f59r62:FQ.R:=.le (.k 0) (.v 8)
+private noncomputable def lp91164c1f59r63:FQ.R:=.le (.k 0) (.v 6)
+private noncomputable def lp91164c1f59r64:FQ.R:=.le (.k 0) (.v 4)
+private noncomputable def lp91164c1f59r65:FQ.R:=.le (.k 0) (.v 11)
+private noncomputable def lp91164c1f59r66:FQ.R:=.le (.k 0) (.v 9)
+private noncomputable def lp91164c1f59r67:FQ.R:=.le (.k 0) (.v 10)
+private noncomputable def lp91164c1f59r68:FQ.R:=.le (.k 0) (.v 5)
+private noncomputable def lp91164c1f59r69:FQ.R:=.le (.add (.add (.v 6) (.mul (2) (.v 2))) (.mul (2) (.v 5))) (.v 4)
+private noncomputable def lp91164c1f59r70:FQ.R:=.le (.mul (2) (.v 2)) (.add (.v 3) (.v 0))
+private noncomputable def lp91164c1f59r71:FQ.R:=.le (.k 0) (.add (.add (.v 3) (.v 7)) (.v 0))
+private noncomputable def lp91164c1f59r72:FQ.R:=.le (.k 0) (.v 12)
+private noncomputable def lp91164c1f59r73:FQ.R:=.le (.k 0) (.v 13)
+private noncomputable def lp91164c1f59r74:FQ.R:=.le (.k 0) (.v 14)
+private noncomputable def lp91164c1f59r75:FQ.R:=.le (.k 0) (.v 15)
+private noncomputable def lp91164c1f59r76:FQ.R:=.le (.k 128) (.v 11)
+private noncomputable def lp91164c1f59r77:FQ.R:=.le (.mul (-6) (.k 128)) (.v 15)
+private noncomputable def lp91164c1f59r78:FQ.R:=.le (.neg (.k 128)) (.v 12)
+private noncomputable def lp91164c1f59r79:FQ.R:=.le (.v 6) (.k 1)
+private noncomputable def lp91164c1f59r80:FQ.R:=.le (.mul (2) (.v 5)) (.v 10)
+private noncomputable def lp91164c1f59r81:FQ.R:=.le (.v 5) (.add (.v 3) (.v 0))
+private noncomputable def lp91164c1f59r82:FQ.R:=.le (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.neg (.k 128))
+private noncomputable def lp91164c1f59r83:FQ.R:=.le (.mul (3) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7)))) (.v 14)
+private noncomputable def lp91164c1f59r84:FQ.R:=.le (.neg (.k 128)) (.v 13)
+private noncomputable def lp91164c1f59r85:FQ.R:=.le (.mul (-4) (.k 128)) (.v 15)
+private noncomputable def lp91164c1f59r86:FQ.R:=.le (.k 0) (.v 7)
+private noncomputable def lp91164c1f59r87:FQ.R:=.le (.add (.v 2) (.v 5)) (.k 1)
+private noncomputable def lp91164c1f59r88:FQ.R:=.le (.add (.add (.v 6) (.v 0)) (.v 2)) (.k 1)
+private noncomputable def lp91164c1f59r89:FQ.R:=.le (.v 7) (.neg (.k 1))
+private noncomputable def lp91164c1f59r90:FQ.R:=.le (.v 2) (.add (.v 3) (.v 7))
+private noncomputable def lp91164c1f59r91:FQ.R:=.le (.mul (-2) (.k 128)) (.v 13)
+private noncomputable def lp91164c1f59r92:FQ.R:=.le (.add (.v 0) (.v 2)) (.k 1)
+private noncomputable def lp91164c1f59r93:FQ.R:=.le (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (-2) (.k 128))
+private noncomputable def lp91164c1f59r94:FQ.R:=.le (.add (.mul (-6) (.k 128)) (.mul (0) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))))) (.v 15)
+private noncomputable def lp91164c1f59r95:FQ.R:=.le (.add (.add (.sub (.sub (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.k 34)) (.mul (31) (.v 0))) (.v 16)) (.v 6)) (.v 9)
+private noncomputable def lp91164c1f59r96:FQ.R:=.le (.sub (.mul (2) (.v 7)) (.mul (2) (.v 0))) (.v 16)
+private noncomputable def lp91164c1f59r97:FQ.R:=.le (.v 7) (.add (.v 4) (.v 0))
+private noncomputable def lp91164c1f59r98:FQ.R:=.eq (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.k 128)
+private noncomputable def lp91164c1f59r99:FQ.R:=.le (.mul (-4) (.k 128)) (.v 14)
+private noncomputable def lp91164c1f59r100:FQ.R:=.le (.add (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 16)) (.v 6))) (.mul (18) (.v 10))) (.mul (10) (.v 5))) (.v 9)
+private noncomputable def lp91164c1f59r101:FQ.R:=.le (.sub (.add (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 16)) (.v 6))) (.mul (40) (.v 4))) (.mul (10) (.v 16))) (.k 2)) (.mul (3) (.add (.add (.v 9) (.k 34)) (.mul (31) (.v 0))))
+private noncomputable def lp91164c1f59r102:FQ.R:=.le (.v 16) (.add (.add (.mul (2) (.v 4)) (.v 0)) (.k 1))
+private noncomputable def lp91164c1f59r103:FQ.R:=.le (.v 3) (.sub (.v 16) (.mul (2) (.v 7)))
+private noncomputable def lp91164c1f59r104:FQ.R:=.le (.add (.v 6) (.mul (2) (.v 2))) (.add (.sub (.v 4) (.v 7)) (.v 0))
+private noncomputable def lp91164c1f59r105:FQ.R:=.le (.add (.v 4) (.mul (2) (.v 7))) (.mul (2) (.v 16))
+private noncomputable def lp91164c1f59r106:FQ.R:=.le (.sub (.sub (.sub (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 16)) (.v 6))) (.mul (42) (.v 0))) (.k 16)) (.mul (15) (.v 16))) (.mul (20) (.sub (.add (.k 3) (.v 2)) (.mul (2) (.v 0))))) (.mul (2) (.v 9))
+private noncomputable def lp91164c1f59r107:FQ.R:=.le (.v 16) (.k 1)
+private noncomputable def lp91164c1f59r108:FQ.R:=.le (.v 10) (.k 0)
+private noncomputable def lp91164c1f59r109:FQ.R:=.le (.k 0) (.add (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 16)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 21)) (.mul (15) (.v 16))) (.mul (20) (.sub (.add (.mul (3) (.sub (.k 1) (.v 6))) (.v 2)) (.mul (2) (.v 0)))))
+private noncomputable def lp91164c1f59r110:FQ.R:=.le (.k 0) (.add (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 16)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 21)) (.mul (15) (.v 16))) (.mul (20) (.sub (.add (.add (.v 16) (.mul (3) (.sub (.k 1) (.v 6)))) (.v 6)) (.mul (4) (.v 7)))))
+private noncomputable def lp91164c1f59r111:FQ.R:=.le (.k 0) (.add (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 16)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 21)) (.mul (15) (.v 16))) (.mul (20) (.sub (.add (.add (.mul (2) (.sub (.k 1) (.v 6))) (.v 4)) (.k 1)) (.mul (2) (.v 7)))))
+private noncomputable def lp91164c1f59r112:FQ.R:=.le (.k 0) (.add (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 16)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 21)) (.mul (15) (.v 16))) (.mul (20) (.add (.sub (.add (.sub (.mul (3) (.v 4)) (.mul (2) (.v 16))) (.mul (2) (.sub (.k 1) (.v 6)))) (.v 6)) (.k 1))))
+private noncomputable def lp91164c1f59r113:FQ.R:=.le (.k 0) (.add (.mul (6) (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 16)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 21)) (.mul (15) (.v 16)))) (.mul (20) (.add (.add (.sub (.add (.add (.sub (.neg (.v 16)) (.mul (12) (.v 7))) (.mul (8) (.v 4))) (.mul (10) (.sub (.k 1) (.v 6)))) (.mul (3) (.v 6))) (.v 0)) (.k 8))))
+private noncomputable def lp91164c1f59r114:FQ.R:=.le (.k 0) (.add (.mul (12) (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 16)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 21)) (.mul (15) (.v 16)))) (.mul (20) (.add (.sub (.add (.add (.sub (.mul (-4) (.v 16)) (.mul (20) (.v 7))) (.mul (16) (.v 4))) (.mul (19) (.sub (.k 1) (.v 6)))) (.mul (7) (.v 6))) (.k 16))))
+private noncomputable def lp91164c1f59r115:FQ.R:=.le (.sub (.sub (.sub (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 16)) (.v 6))) (.mul (42) (.v 0))) (.k 16)) (.mul (15) (.v 16))) (.mul (20) (.sub (.add (.v 16) (.k 3)) (.mul (4) (.v 7))))) (.mul (2) (.v 9))
+private noncomputable def lp91164c1f59r116:FQ.R:=.le (.k 0) (.add (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 16)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 31)) (.mul (15) (.v 16))) (.mul (20) (.sub (.add (.mul (3) (.sub (.k 1) (.v 6))) (.v 2)) (.mul (2) (.v 0)))))
+private noncomputable def lp91164c1f59r117:FQ.R:=.le (.k 0) (.add (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 16)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 31)) (.mul (15) (.v 16))) (.mul (20) (.sub (.add (.add (.v 16) (.mul (3) (.sub (.k 1) (.v 6)))) (.v 6)) (.mul (4) (.v 7)))))
+private noncomputable def lp91164c1f59r118:FQ.R:=.le (.k 0) (.add (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 16)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 31)) (.mul (15) (.v 16))) (.mul (20) (.sub (.add (.add (.mul (2) (.sub (.k 1) (.v 6))) (.v 4)) (.k 1)) (.mul (2) (.v 7)))))
+private noncomputable def lp91164c1f59r119:FQ.R:=.le (.k 0) (.add (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 16)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 31)) (.mul (15) (.v 16))) (.mul (20) (.add (.sub (.add (.sub (.mul (3) (.v 4)) (.mul (2) (.v 16))) (.mul (2) (.sub (.k 1) (.v 6)))) (.v 6)) (.k 1))))
+private noncomputable def lp91164c1f59r120:FQ.R:=.le (.k 0) (.add (.mul (6) (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 16)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 31)) (.mul (15) (.v 16)))) (.mul (20) (.add (.add (.sub (.add (.add (.sub (.neg (.v 16)) (.mul (12) (.v 7))) (.mul (8) (.v 4))) (.mul (10) (.sub (.k 1) (.v 6)))) (.mul (3) (.v 6))) (.v 0)) (.k 8))))
+private noncomputable def lp91164c1f59r121:FQ.R:=.le (.k 0) (.add (.mul (12) (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 16)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 31)) (.mul (15) (.v 16)))) (.mul (20) (.add (.sub (.add (.add (.sub (.mul (-4) (.v 16)) (.mul (20) (.v 7))) (.mul (16) (.v 4))) (.mul (19) (.sub (.k 1) (.v 6)))) (.mul (7) (.v 6))) (.k 16))))
+private noncomputable def lp91164c1f59r122:FQ.R:=.le (.sub (.sub (.sub (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 16)) (.v 6))) (.mul (42) (.v 0))) (.k 16)) (.mul (15) (.v 16))) (.mul (20) (.add (.sub (.mul (3) (.v 4)) (.mul (2) (.v 16))) (.k 3)))) (.mul (2) (.v 9))
+private noncomputable def lp91164c1f59r123:FQ.R:=.le (.sub (.sub (.sub (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 16)) (.v 6))) (.mul (42) (.v 0))) (.k 16)) (.mul (15) (.v 16))) (.mul (10) (.add (.sub (.sub (.mul (7) (.v 16)) (.mul (12) (.v 7))) (.mul (4) (.v 4))) (.k 3)))) (.mul (2) (.v 9))
+private noncomputable def lp91164c1f59r124:FQ.R:=.le (.sub (.sub (.sub (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 16)) (.v 6))) (.mul (42) (.v 0))) (.k 16)) (.mul (15) (.v 16))) (.mul (20) (.add (.sub (.sub (.mul (3) (.v 16)) (.mul (5) (.v 7))) (.mul (2) (.v 4))) (.k 1)))) (.mul (2) (.v 9))
+private noncomputable def lp91164c1f59r125:FQ.R:=.le (.v 5) (.k 1)
+private noncomputable def lp91164c1f59r126:FQ.R:=.le (.sub (.mul (5) (.sub (.sub (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.k 34)) (.mul (31) (.v 0)))) (.mul (40) (.v 4))) (.mul (3) (.add (.add (.v 9) (.mul (8) (.v 10))) (.mul (4) (.v 5))))
+private noncomputable def lp91164c1f59r127:FQ.R:=.le (.k 0) (.v 16)
+private noncomputable def lp91164c1f59r128:FQ.R:=.le (.add (.v 2) (.mul (3) (.v 5))) (.v 16)
+private noncomputable def lp91164c1f59r129:FQ.R:=.eq (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (2) (.k 128))
+private noncomputable def lp91164c1f59r130:FQ.R:=.le (.mul (-8) (.k 128)) (.v 14)
+private noncomputable def lp91164c1f59r131:FQ.R:=.le (.k 2) (.v 10)
+private noncomputable def lp91164c1f59r132:FQ.R:=.le (.sub (.add (.add (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 16)) (.v 6))) (.mul (4) (.v 10))) (.mul (10) (.v 5))) (.mul (48) (.v 0))) (.k 28)) (.v 9)
+private noncomputable def lp91164c1f59r133:FQ.R:=.le (.mul (2) (.v 5)) (.add (.v 4) (.v 0))
+private noncomputable def lp91164c1f59r134:FQ.R:=.le (.mul (3) (.k 128)) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7)))
+private noncomputable def lp91164c1f59r135:FQ.R:=.le (.mul (-12) (.k 128)) (.v 14)
+private noncomputable def lp91164c1f59r136:FQ.R:=.lt (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul (30000003000) (.sub (.v 0) (.v 1))) (.mul (30000003000) (.v 1))) (.mul (-29999997000) (.v 2))) (.mul (2840075964) (.v 3))) (.mul (19753986191) (.sub (.v 4) (.v 5)))) (.mul (-8033693843) (.v 6))) (.mul (2840067964) (.sub (.v 7) (.v 5)))) (.mul (30000000000) (.v 8))) (.mul (30000005000) (.v 6))) (.mul (1129702808) (.v 9))) (.mul (10709880527) (.v 10))) (.mul (-17198993390) (.v 11))) (.mul (30000000100) (.v 12))) (.mul (1202760811) (.v 13))) (.mul (916439842) (.v 14))) (.mul (208656744) (.v 15))) (.mul (517381728) (.v 16))) (.k 0)
+private noncomputable def lp91164c1f59r137:FQ.R:=.le (.mul (-2) (.k 128)) (.v 14)
+private noncomputable def lp91164c1f59r138:FQ.R:=.le (.sub (.v 11) (.k 128)) (.v 8)
+private noncomputable def lp91164c1f59r139:FQ.R:=.le (.add (.v 0) (.v 2)) (.v 6)
+private noncomputable def lp91164c1f59r140:FQ.R:=.le (.add (.sub (.mul (5) (.sub (.sub (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.k 34)) (.mul (31) (.v 0)))) (.mul (40) (.v 4))) (.k 66)) (.mul (3) (.add (.add (.v 9) (.mul (8) (.v 10))) (.mul (4) (.v 5))))
+private noncomputable def lp91164c1f59r141:FQ.R:=.le (.add (.mul (-12) (.k 128)) (.mul (3) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))))) (.v 15)
+private noncomputable def lp91164c1f59r142:FQ.R:=.le (.sub (.mul (2) (.v 11)) (.v 0)) (.v 4)
+private noncomputable def lp91164c1f59r143:FQ.R:=.le (.add (.mul (-6) (.k 128)) (.mul (0) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))))) (.v 16)
+private noncomputable def lp91164c1f59r144:FQ.R:=.le (.v 5) (.k 0)
+private noncomputable def lp91164c1f59r145:FQ.R:=.le (.v 7) (.neg (.k 1286))
+private noncomputable def lp91164c1f59r146:FQ.R:=.le (.mul (128) (.add (.neg (.k 49)) (.k 1))) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7)))
+private noncomputable def lp91164c1f59r147:FQ.R:=.le (.add (.sub (.mul (4) (.v 2)) (.mul (3) (.v 0))) (.v 1)) (.sub (.mul (2) (.v 3)) (.v 7))
+private noncomputable def lp91164c1f59r148:FQ.R:=.le (.mul (-12) (.k 128)) (.v 15)
+private noncomputable def lp91164c1f59r149:FQ.R:=.le (.mul (-6) (.k 128)) (.v 16)
+private noncomputable def lp91164c1f59r150:FQ.R:=.le (.mul (2) (.k 128)) (.v 11)
+private noncomputable def lp91164c1f59r151:FQ.R:=.eq (.v 8) (.v 11)
+private noncomputable def lp91164c1f59r152:FQ.R:=.eq (.v 11) (.mul (3) (.k 128))
+private noncomputable def lp91164c1f59r153:FQ.R:=.le (.mul (2) (.v 11)) (.mul (3) (.v 8))
+private noncomputable def lp91164c1f59r154:FQ.R:=.le (.mul (4) (.k 128)) (.v 11)
+private noncomputable def lp91164c1f59r155:FQ.R:=.le (.mul (4) (.k 128)) (.v 8)
+private noncomputable def lp91164c1f59r156:FQ.R:=.le (.mul (2) (.k 128)) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7)))
+private noncomputable def lp91164c1f59r157:FQ.R:=.le (.sub (.mul (3) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7)))) (.mul (15) (.k 128))) (.v 15)
+private noncomputable def lp91164c1f59r158:FQ.R:=.eq (.v 3) (.sub (.v 4) (.v 7))
+private noncomputable def lp91164c1f59r159:FQ.R:=.le (.mul (2) (.v 2)) (.v 4)
+private noncomputable def lp91164c1f59r160:FQ.R:=.eq (.v 11) (.k 128)
+private noncomputable def lp91164c1f59r161:FQ.R:=.le (.mul (4) (.k 128)) (.v 13)
+private noncomputable def lp91164c1f59r162:FQ.R:=.le (.mul (3) (.k 128)) (.v 14)
+private noncomputable def lp91164c1f59r163:FQ.R:=.le (.mul (9) (.k 128)) (.v 15)
+private noncomputable def lp91164c1f59r164:FQ.R:=.le (.mul (15) (.k 128)) (.v 16)
+private noncomputable def lp91164c1f59r165:FQ.R:=.eq (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (5) (.k 128))
+private noncomputable def lp91164c1f59r166:FQ.R:=.le (.mul (0) (.k 128)) (.v 15)
+private noncomputable def lp91164c1f59r167:FQ.R:=.le (.mul (-2) (.k 128)) (.v 16)
+private noncomputable def lp91164c1f59r168:FQ.R:=.le (.add (.k 89) (.k 1)) (.v 4)
+private noncomputable def lp91164c1f59r169:FQ.R:=.le (.v 2) (.k 0)
+private noncomputable def lp91164c1f59r170:FQ.R:=.le (.k 0) (.v 17)
+private noncomputable def lp91164c1f59r171:FQ.R:=.le (.add (.add (.sub (.sub (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.k 34)) (.mul (31) (.v 0))) (.v 17)) (.v 6)) (.v 9)
+private noncomputable def lp91164c1f59r172:FQ.R:=.le (.add (.neg (.k 1286)) (.k 1)) (.v 7)
+private noncomputable def lp91164c1f59r173:FQ.R:=.le (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (128) (.neg (.k 49)))
+private noncomputable def lp91164c1f59r174:FQ.R:=.le (.add (.v 2) (.mul (3) (.v 5))) (.v 17)
+private noncomputable def lp91164c1f59r175:FQ.R:=.le (.neg (.v 0)) (.v 3)
+private noncomputable def lp91164c1f59r176:FQ.R:=.le (.v 9) (.k 5073)
+private noncomputable def lp91164c1f59r177:FQ.R:=.le (.add (.k 5069) (.k 1)) (.v 9)
+private noncomputable def lp91164c1f59r178:FQ.R:=.eq (.v 2) (.k 1)
+private noncomputable def lp91164c1f59r179:FQ.R:=.eq (.v 17) (.k 1)
+private noncomputable def lp91164c1f59r180:FQ.R:=.le (.k 3) (.v 17)
+private noncomputable def lp91164c1f59r181:FQ.R:=.le (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.k 0)
+private noncomputable def lp91164c1f59r182:FQ.R:=.le (.add (.mul (2) (.v 11)) (.v 17)) (.add (.v 7) (.v 4))
+private noncomputable def lp91164c1f59r183:FQ.R:=.le (.v 11) (.v 4)
+private noncomputable def lp91164c1f59r184:FQ.R:=.le (.add (.k 128) (.v 6)) (.v 4)
+private noncomputable def lp91164c1f59r185:FQ.R:=.le (.v 7) (.v 4)
+private noncomputable def lp91164c1f59r186:FQ.R:=.le (.mul (5) (.k 128)) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7)))
+private noncomputable def lp91164c1f59r187:FQ.R:=.le (.mul (7) (.k 128)) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7)))
+private noncomputable def lp91164c1f59r188:FQ.R:=.le (.neg (.k 128)) (.v 14)
+private noncomputable def lp91164c1f59r189:FQ.R:=.le (.mul (-5) (.k 128)) (.v 15)
+private noncomputable def lp91164c1f59r190:FQ.R:=.le (.sub (.mul (4) (.v 11)) (.mul (2) (.add (.v 4) (.v 0)))) (.v 17)
+private noncomputable def lp91164c1f59r191:FQ.R:=.le (.v 17) (.k 128)
+private noncomputable def lp91164c1f59r192:FQ.R:=.le (.mul (2) (.k 128)) (.v 13)
+private noncomputable def lp91164c1f59r193:FQ.R:=.le (.mul (2) (.k 128)) (.v 15)
+private noncomputable def lp91164c1f59r194:FQ.R:=.le (.v 17) (.mul (2) (.k 128))
+private noncomputable def lp91164c1f59r195:FQ.R:=.le (.mul (0) (.k 128)) (.v 16)
+private noncomputable def lp91164c1f59r196:FQ.R:=.le (.k 128) (.v 14)
+private noncomputable def lp91164c1f59r197:FQ.R:=.le (.v 17) (.sub (.mul (4) (.v 11)) (.k 128))
+private noncomputable def lp91164c1f59r198:FQ.R:=.le (.mul (3) (.k 128)) (.v 16)
+private noncomputable def lp91164c1f59r199:FQ.R:=.le (.add (.v 4) (.k 1)) (.v 7)
+private noncomputable def lp91164c1f59r200:FQ.R:=.eq (.v 7) (.sub (.add (.mul (2) (.v 11)) (.v 17)) (.v 4))
+private noncomputable def lp91164c1f59r201:FQ.R:=.le (.mul (-9) (.k 128)) (.v 15)
+private noncomputable def lp91164c1f59r202:FQ.R:=.eq (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (3) (.k 128))
+private noncomputable def lp91164c1f59r203:FQ.R:=.eq (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (4) (.k 128))
+private noncomputable def lp91164c1f59r204:FQ.R:=.le (.mul (-3) (.k 128)) (.v 15)
+private noncomputable def lp91164c1f59r205:FQ.R:=.le (.v 4) (.k 89)
+private noncomputable def lp91164c1f59r206:FQ.R:=.ge (.mul (2) (.sub (.mul (3) (.v 4)) (.mul (2) (.v 11)))) (.add (.mul (3) (.sub (.v 17) (.v 0))) (.v 6))
+private noncomputable def lp91164c1f59r207:FQ.R:=.le (.v 7) (.sub (.add (.mul (2) (.v 4)) (.v 0)) (.mul (4) (.v 2)))
+private noncomputable def lp91164c1f59r208:FQ.R:=.eq (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (6) (.k 128))
+private noncomputable def lp91164c1f59r209:FQ.R:=.le (.add (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 17)) (.v 6))) (.mul (18) (.v 10))) (.mul (10) (.v 5))) (.v 9)
+private noncomputable def lp91164c1f59r210:FQ.R:=.le (.sub (.add (.add (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 17)) (.v 6))) (.mul (4) (.v 10))) (.mul (10) (.v 5))) (.mul (48) (.v 0))) (.k 28)) (.v 9)
+private noncomputable def lp91164c1f59r211:FQ.R:=.le (.sub (.add (.mul (3) (.v 6)) (.v 2)) (.mul (2) (.v 0))) (.sub (.add (.add (.sub (.mul (2) (.v 4)) (.v 7)) (.k 1)) (.v 6)) (.v 17))
+private noncomputable def lp91164c1f59r212:FQ.R:=.le (.sub (.v 4) (.v 6)) (.mul (2) (.k 42))
+private noncomputable def lp91164c1f59r213:FQ.R:=.le (.add (.k 373) (.k 1)) (.v 9)
+private noncomputable def lp91164c1f59r214:FQ.R:=.le (.k 0) (.sub (.add (.sub (.mul (2) (.v 4)) (.v 7)) (.v 6)) (.v 17))
+private noncomputable def lp91164c1f59r215:FQ.R:=.le (.sub (.sub (.sub (.sub (.add (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 17)) (.v 6))) (.mul (15) (.v 6))) (.mul (42) (.v 0))) (.k 31)) (.mul (15) (.v 17))) (.mul (20) (.sub (.add (.add (.sub (.mul (2) (.v 4)) (.v 7)) (.k 1)) (.v 6)) (.v 17)))) (.mul (2) (.v 9))
+private noncomputable def lp91164c1f59r216:FQ.R:=.le (.mul (2) (.add (.k 42) (.k 1))) (.sub (.v 4) (.v 6))
+private noncomputable def lp91164c1f59r217:FQ.R:=.le (.v 9) (.k 399)
+private noncomputable def lp91164c1f59r218:FQ.R:=.le (.add (.k 399) (.k 1)) (.v 9)
+private noncomputable def lp91164c1f59r219:FQ.R:=.le (.mul (5) (.v 7)) (.add (.add (.sub (.add (.mul (4) (.v 11)) (.mul (4) (.v 4))) (.mul (2) (.v 6))) (.mul (5) (.v 0))) (.k 2))
+private noncomputable def lp91164c1f59r220:FQ.R:=.le (.k 2) (.sub (.add (.mul (3) (.v 6)) (.v 2)) (.mul (2) (.v 0)))
+private noncomputable def lp91164c1f59r221:FQ.R:=.le (.sub (.sub (.sub (.sub (.add (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 17)) (.v 6))) (.mul (15) (.v 6))) (.mul (42) (.v 0))) (.k 31)) (.mul (15) (.v 17))) (.mul (20) (.sub (.add (.mul (3) (.v 6)) (.v 2)) (.mul (2) (.v 0))))) (.mul (2) (.v 9))
+private noncomputable def lp91164c1f59r222:FQ.R:=.le (.sub (.add (.add (.sub (.mul (2) (.v 4)) (.v 7)) (.k 1)) (.v 6)) (.v 17)) (.k 0)
+private noncomputable def lp91164c1f59r223:FQ.R:=.le (.sub (.sub (.add (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 17)) (.v 6))) (.mul (35) (.v 6))) (.k 25)) (.mul (21) (.v 0))) (.v 9)
+private noncomputable def lp91164c1f59r224:FQ.R:=.le (.mul (-8) (.k 128)) (.v 15)
+private noncomputable def lp91164c1f59r225:FQ.R:=.le (.mul (8) (.k 128)) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7)))
+private noncomputable def lp91164c1f59r226:FQ.R:=.eq (.v 11) (.mul (2) (.k 128))
+private noncomputable def lp91164c1f59r227:FQ.R:=.le (.mul (-4) (.k 128)) (.v 16)
+private noncomputable def lp91164c1f59r228:FQ.R:=.le (.mul (4) (.sub (.sub (.add (.v 17) (.mul (2) (.v 11))) (.v 7)) (.v 4))) (.v 18)
+private noncomputable def lp91164c1f59r229:FQ.R:=.le (.v 18) (.k 128)
+private noncomputable def lp91164c1f59r230:FQ.R:=.le (.v 18) (.mul (2) (.k 128))
+private noncomputable def lp91164c1f59r231:FQ.R:=.le (.v 18) (.mul (3) (.k 128))
+private noncomputable def lp91164c1f59r232:FQ.R:=.le (.sub (.v 18) (.k 128)) (.v 13)
+private noncomputable def lp91164c1f59r233:FQ.R:=.le (.sub (.v 18) (.mul (2) (.k 128))) (.v 14)
+private noncomputable def lp91164c1f59r234:FQ.R:=.le (.sub (.v 17) (.k 128)) (.v 13)
+private noncomputable def lp91164c1f59r235:FQ.R:=.le (.sub (.v 17) (.mul (2) (.k 128))) (.v 14)
+private noncomputable def lp91164c1f59r236:FQ.R:=.le (.add (.mul (-4) (.k 128)) (.mul (2) (.v 17))) (.v 16)
+private noncomputable def lp91164c1f59r237:FQ.R:=.le (.add (.mul (-3) (.k 128)) (.mul (3) (.v 18))) (.v 15)
+private noncomputable def lp91164c1f59r238:FQ.R:=.le (.sub (.mul (4) (.v 11)) (.mul (2) (.add (.v 4) (.v 0)))) (.v 18)
+private noncomputable def lp91164c1f59r239:FQ.R:=.le (.mul (4) (.v 11)) (.v 13)
+private noncomputable def lp91164c1f59r240:FQ.R:=.le (.mul (4) (.v 11)) (.v 17)
+private noncomputable def lp91164c1f59r241:FQ.R:=.le (.mul (3) (.v 7)) (.sub (.add (.mul (2) (.v 4)) (.mul (3) (.v 0))) (.mul (4) (.v 2)))
+private noncomputable def lp91164c1f59r242:FQ.R:=.le (.add (.mul (-4) (.k 128)) (.mul (2) (.v 18))) (.v 16)
+private noncomputable def lp91164c1f59r243:FQ.R:=.le (.add (.mul (-3) (.k 128)) (.mul (3) (.v 19))) (.v 15)
+private noncomputable def lp91164c1f59r244:FQ.R:=.le (.mul (4) (.sub (.sub (.add (.v 17) (.mul (2) (.v 11))) (.v 7)) (.v 4))) (.v 19)
+private noncomputable def lp91164c1f59r245:FQ.R:=.le (.sub (.sub (.mul (2) (.v 7)) (.v 4)) (.mul (6) (.v 0))) (.mul (4) (.v 3))
+private noncomputable def lp91164c1f59r246:FQ.R:=.le (.sub (.mul (4) (.v 11)) (.mul (2) (.add (.v 4) (.v 0)))) (.v 19)
+private noncomputable def lp91164c1f59r247:FQ.R:=.le (.add (.mul (-4) (.k 128)) (.mul (2) (.v 19))) (.v 16)
+private noncomputable def lp91164c1f59r248:FQ.R:=.le (.v 19) (.sub (.mul (4) (.v 11)) (.k 128))
+private noncomputable def lp91164c1f59r249:FQ.R:=.le (.mul (4) (.v 11)) (.v 19)
+@[reducible] private noncomputable def lp91164c1f59c0:List FQ.C:=[⟨[lp91164c1f59r0,lp91164c1f59r1],[1,1]⟩,⟨[lp91164c1f59r1,lp91164c1f59r0],[1,1]⟩,⟨[lp91164c1f59r2,lp91164c1f59r3],[1,1]⟩]
+private theorem lp91164c1f59k0:FQ.allOk 1 lp91164c1f59c0=true:=by decide +kernel
+@[reducible] private noncomputable def lp91164c1f59c1:List FQ.C:=[⟨[lp91164c1f59r4,lp91164c1f59r5,lp91164c1f59r6],[4,1,1]⟩,⟨[lp91164c1f59r4,lp91164c1f59r5,lp91164c1f59r7],[4,1,1]⟩,⟨[lp91164c1f59r4,lp91164c1f59r5,lp91164c1f59r8],[4,1,1]⟩]
+private theorem lp91164c1f59k1:FQ.allOk 2 lp91164c1f59c1=true:=by decide +kernel
+@[reducible] private noncomputable def lp91164c1f59c2:List FQ.C:=[⟨[lp91164c1f59r9,lp91164c1f59r10],[1,1]⟩,⟨[lp91164c1f59r11,lp91164c1f59r12],[1,1]⟩,⟨[lp91164c1f59r13,lp91164c1f59r14],[1,1]⟩,⟨[lp91164c1f59r14,lp91164c1f59r13],[1,1]⟩]
+private theorem lp91164c1f59k2:FQ.allOk 3 lp91164c1f59c2=true:=by decide +kernel
+@[reducible] private noncomputable def lp91164c1f59c3:List FQ.C:=[⟨[lp91164c1f59r15,lp91164c1f59r16,lp91164c1f59r17,lp91164c1f59r18,lp91164c1f59r19,lp91164c1f59r20],[2,1,1,1,-3,1]⟩]
+private theorem lp91164c1f59k3:FQ.allOk 6 lp91164c1f59c3=true:=by decide +kernel
+@[reducible] private noncomputable def lp91164c1f59c4:List FQ.C:=[⟨[lp91164c1f59r21,lp91164c1f59r22,lp91164c1f59r23,lp91164c1f59r24,lp91164c1f59r25,lp91164c1f59r26,lp91164c1f59r27,lp91164c1f59r28],[39,38,1,8,1,1,1,4]⟩]
+private theorem lp91164c1f59k4:FQ.allOk 7 lp91164c1f59c4=true:=by decide +kernel
+@[reducible] private noncomputable def lp91164c1f59c5:List FQ.C:=[⟨[lp91164c1f59r21,lp91164c1f59r16,lp91164c1f59r29,lp91164c1f59r30,lp91164c1f59r31,lp91164c1f59r32,lp91164c1f59r33,lp91164c1f59r34,lp91164c1f59r35],[1,51,43,2,2,1,4,-1,1]⟩,⟨[lp91164c1f59r21,lp91164c1f59r16,lp91164c1f59r29,lp91164c1f59r30,lp91164c1f59r31,lp91164c1f59r32,lp91164c1f59r33,lp91164c1f59r36,lp91164c1f59r35],[1,51,43,2,2,1,4,-1,1]⟩,⟨[lp91164c1f59r21,lp91164c1f59r16,lp91164c1f59r29,lp91164c1f59r30,lp91164c1f59r31,lp91164c1f59r32,lp91164c1f59r33,lp91164c1f59r37,lp91164c1f59r35],[1,51,43,2,2,1,4,1,1]⟩,⟨[lp91164c1f59r21,lp91164c1f59r22,lp91164c1f59r23,lp91164c1f59r30,lp91164c1f59r38,lp91164c1f59r39,lp91164c1f59r40,lp91164c1f59r41,lp91164c1f59r42],[14,6,1,2,2,2,5,-1,1]⟩,⟨[lp91164c1f59r21,lp91164c1f59r22,lp91164c1f59r23,lp91164c1f59r30,lp91164c1f59r38,lp91164c1f59r39,lp91164c1f59r40,lp91164c1f59r41,lp91164c1f59r43],[14,6,1,2,2,2,5,-1,1]⟩]
+private theorem lp91164c1f59k5:FQ.allOk 8 lp91164c1f59c5=true:=by decide +kernel
+@[reducible] private noncomputable def lp91164c1f59c6:List FQ.C:=[⟨[lp91164c1f59r21,lp91164c1f59r22,lp91164c1f59r23,lp91164c1f59r25,lp91164c1f59r44,lp91164c1f59r26,lp91164c1f59r45,lp91164c1f59r28,lp91164c1f59r46,lp91164c1f59r47],[39,38,1,1,16,1,8,12,1,2]⟩,⟨[lp91164c1f59r15,lp91164c1f59r16,lp91164c1f59r29,lp91164c1f59r48,lp91164c1f59r49,lp91164c1f59r50,lp91164c1f59r51,lp91164c1f59r52,lp91164c1f59r53,lp91164c1f59r54],[20,42,42,25,50,-10,15,1,5,2]⟩,⟨[lp91164c1f59r55,lp91164c1f59r56,lp91164c1f59r48,lp91164c1f59r49,lp91164c1f59r50,lp91164c1f59r57,lp91164c1f59r58,lp91164c1f59r59,lp91164c1f59r60,lp91164c1f59r20],[2,40,40,80,-10,1,40,2,-42,30]⟩]
+private theorem lp91164c1f59k6:FQ.allOk 9 lp91164c1f59c6=true:=by decide +kernel
+@[reducible] private noncomputable def lp91164c1f59c7:List FQ.C:=[⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r63,lp91164c1f59r21,lp91164c1f59r64,lp91164c1f59r65,lp91164c1f59r66,lp91164c1f59r67,lp91164c1f59r68,lp91164c1f59r69,lp91164c1f59r70,lp91164c1f59r71,lp91164c1f59r72,lp91164c1f59r73,lp91164c1f59r74,lp91164c1f59r75],[1,30000000000,6966296657,27159927036,4753995691,30000000100,1129702808,10709880527,7405926845,14999990500,8000,2840067964,1202760811,916439842,208656744,517381728]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r63,lp91164c1f59r21,lp91164c1f59r64,lp91164c1f59r66,lp91164c1f59r67,lp91164c1f59r68,lp91164c1f59r69,lp91164c1f59r70,lp91164c1f59r71,lp91164c1f59r72,lp91164c1f59r73,lp91164c1f59r74,lp91164c1f59r76,lp91164c1f59r77],[1,30000000000,6966296657,27159927036,4753995691,1129702808,10709880527,7405926845,14999990500,8000,2840067964,1202760811,916439842,208656744,30000000100,517381728]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r79,lp91164c1f59r21,lp91164c1f59r65,lp91164c1f59r66,lp91164c1f59r67,lp91164c1f59r80,lp91164c1f59r81,lp91164c1f59r70,lp91164c1f59r82,lp91164c1f59r83,lp91164c1f59r84,lp91164c1f59r85,lp91164c1f59r86],[4,120000000000,4811043244,32134775372,29623763380,120000000400,4518811232,12839541108,29999981000,30376254620,59999994000,17250105263,834626976,3665759368,2069526912,90376216620]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r79,lp91164c1f59r21,lp91164c1f59r65,lp91164c1f59r66,lp91164c1f59r80,lp91164c1f59r87,lp91164c1f59r88,lp91164c1f59r82,lp91164c1f59r83,lp91164c1f59r84,lp91164c1f59r85,lp91164c1f59r89,lp91164c1f59r90],[4,120000000000,4811043244,7208208396,144926578976,120000000400,4518811232,42839522108,4697172404,24926566976,17250105263,834626976,3665759368,2069526912,32000,90376248620]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r21,lp91164c1f59r92,lp91164c1f59r66,lp91164c1f59r80,lp91164c1f59r87,lp91164c1f59r88,lp91164c1f59r70,lp91164c1f59r71,lp91164c1f59r82,lp91164c1f59r83,lp91164c1f59r76,lp91164c1f59r77],[4,120000000000,4811043244,3665759368,144926514976,83167976224,4518811232,42839522108,4697172404,32134775372,32000,90376216620,17250105263,834626976,120000000400,2069526912]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r21,lp91164c1f59r92,lp91164c1f59r65,lp91164c1f59r66,lp91164c1f59r80,lp91164c1f59r87,lp91164c1f59r88,lp91164c1f59r70,lp91164c1f59r71,lp91164c1f59r83,lp91164c1f59r93,lp91164c1f59r94],[4,120000000000,4811043244,3665759368,144926514976,83167976224,120000000400,4518811232,42839522108,4697172404,32134775372,32000,90376216620,834626976,17250105263,2069526912]⟩]
+private theorem lp91164c1f59k7:FQ.allOk 16 lp91164c1f59c7=true:=by decide +kernel
+@[reducible] private noncomputable def lp91164c1f59c8:List FQ.C:=[⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r23,lp91164c1f59r92,lp91164c1f59r64,lp91164c1f59r65,lp91164c1f59r95,lp91164c1f59r69,lp91164c1f59r96,lp91164c1f59r97,lp91164c1f59r98,lp91164c1f59r99,lp91164c1f59r85,lp91164c1f59r100],[18,540000000000,21649694598,16495917156,68364768238,276052255871,516458032351,130547544726,540000001800,9624770017,149797084760,63174172652,631741870520,-139128687142,3755821392,9312871104,10709880527]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r23,lp91164c1f59r92,lp91164c1f59r64,lp91164c1f59r65,lp91164c1f59r69,lp91164c1f59r96,lp91164c1f59r97,lp91164c1f59r98,lp91164c1f59r99,lp91164c1f59r85,lp91164c1f59r101,lp91164c1f59r100],[54,1620000000000,64949083794,49487751468,224343844748,1059151248021,1780368577461,160648153770,1620000005400,449391254280,305019758160,1895225611560,-455885141494,11267464176,27938613312,9624770017,32129641581]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r64,lp91164c1f59r65,lp91164c1f59r102,lp91164c1f59r67,lp91164c1f59r80,lp91164c1f59r88,lp91164c1f59r69,lp91164c1f59r98,lp91164c1f59r99,lp91164c1f59r85,lp91164c1f59r101,lp91164c1f59r103],[6,180000000000,7216564866,5498639052,118993858526,43681167954,180000000600,101673300720,20578109193,43681173969,131798005008,24100988496,-60745266346,1251940464,3104290368,2259405616,135564384960]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r65,lp91164c1f59r67,lp91164c1f59r68,lp91164c1f59r69,lp91164c1f59r104,lp91164c1f59r97,lp91164c1f59r98,lp91164c1f59r99,lp91164c1f59r85,lp91164c1f59r105,lp91164c1f59r106,lp91164c1f59r107],[1,30000000000,1202760811,916439842,15439075717,30000000100,10709880527,15062374139,18828214147,1820298393,27050001799,-6358533031,208656744,517381728,2510396024,564851404,10669306088]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r23,lp91164c1f59r92,lp91164c1f59r65,lp91164c1f59r102,lp91164c1f59r95,lp91164c1f59r80,lp91164c1f59r104,lp91164c1f59r98,lp91164c1f59r99,lp91164c1f59r85,lp91164c1f59r108,lp91164c1f59r109],[36,1080000000000,43299389196,32991834312,1947598701072,1337560677368,384095043228,1080000003600,203346481380,4010,406692974790,1220079248460,-228907177086,7511642784,18625742208,21137275818,20334648539]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r64,lp91164c1f59r65,lp91164c1f59r102,lp91164c1f59r67,lp91164c1f59r68,lp91164c1f59r88,lp91164c1f59r69,lp91164c1f59r98,lp91164c1f59r99,lp91164c1f59r85,lp91164c1f59r110,lp91164c1f59r111],[1,30000000000,1202760811,916439842,26422240801,4455939639,30000000100,11297032080,10709880527,2385154797,5020788048,12489604476,-6358533031,208656744,517381728,282425902,282425502]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r65,lp91164c1f59r67,lp91164c1f59r80,lp91164c1f59r88,lp91164c1f59r69,lp91164c1f59r104,lp91164c1f59r97,lp91164c1f59r98,lp91164c1f59r99,lp91164c1f59r85,lp91164c1f59r105,lp91164c1f59r112],[2,60000000000,2405521622,1832879684,81087055802,60000000200,4474216929,16945544125,21338612176,5648510030,13682180882,20208919358,-12717066062,417313488,1034763456,16945542120,1129702808]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r64,lp91164c1f59r65,lp91164c1f59r102,lp91164c1f59r67,lp91164c1f59r80,lp91164c1f59r88,lp91164c1f59r69,lp91164c1f59r97,lp91164c1f59r98,lp91164c1f59r99,lp91164c1f59r85,lp91164c1f59r113],[6,180000000000,7216564866,5498639052,186776027006,9790083714,180000000600,22594056160,54469193433,9790089729,64015836528,57992072736,67782216480,-38151198186,1251940464,3104290368,564851404]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r92,lp91164c1f59r64,lp91164c1f59r65,lp91164c1f59r102,lp91164c1f59r67,lp91164c1f59r80,lp91164c1f59r69,lp91164c1f59r97,lp91164c1f59r98,lp91164c1f59r99,lp91164c1f59r85,lp91164c1f59r114],[6,180000000000,7216564866,5498639052,122760190478,64015836528,9790083714,180000000600,11297028080,54469193433,9790089729,57992072736,90376272640,-38151198186,1251940464,3104290368,282425702]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r64,lp91164c1f59r65,lp91164c1f59r67,lp91164c1f59r68,lp91164c1f59r69,lp91164c1f59r97,lp91164c1f59r98,lp91164c1f59r99,lp91164c1f59r85,lp91164c1f59r115,lp91164c1f59r116,lp91164c1f59r107],[5,150000000000,6013804055,4582199210,169768999155,9726478215,150000000500,53549402635,80962874505,96966572640,119247540720,-31792665155,1043283720,2586908640,627599006,2196658014,40794550320]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r23,lp91164c1f59r65,lp91164c1f59r102,lp91164c1f59r80,lp91164c1f59r88,lp91164c1f59r104,lp91164c1f59r98,lp91164c1f59r99,lp91164c1f59r85,lp91164c1f59r108,lp91164c1f59r115,lp91164c1f59r109],[8,240000000000,9622086488,7331518736,518154139335,297235659744,240000000800,45188120340,90376216620,85354440684,271128705840,-50868264248,1669253952,4139053824,4697172404,401,4518810831]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r23,lp91164c1f59r64,lp91164c1f59r65,lp91164c1f59r102,lp91164c1f59r80,lp91164c1f59r88,lp91164c1f59r104,lp91164c1f59r98,lp91164c1f59r99,lp91164c1f59r85,lp91164c1f59r108,lp91164c1f59r111],[2,60000000000,2405521622,1832879684,61756380890,6526762496,22594052150,60000000200,11297028080,22594054155,21338612176,22594072160,-12717066062,417313488,1034763456,1174293101,1129702808]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r92,lp91164c1f59r64,lp91164c1f59r65,lp91164c1f59r67,lp91164c1f59r80,lp91164c1f59r69,lp91164c1f59r104,lp91164c1f59r98,lp91164c1f59r99,lp91164c1f59r85,lp91164c1f59r115,lp91164c1f59r112],[2,60000000000,2405521622,1832879684,39978644486,10041584096,31505947438,60000000200,1210839691,20208921363,2385132792,22594072160,-12717066062,417313488,1034763456,564851404,564851404]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r23,lp91164c1f59r64,lp91164c1f59r65,lp91164c1f59r102,lp91164c1f59r80,lp91164c1f59r88,lp91164c1f59r104,lp91164c1f59r98,lp91164c1f59r99,lp91164c1f59r85,lp91164c1f59r108,lp91164c1f59r113],[6,180000000000,7216564866,5498639052,196566170750,19580287488,67782156450,180000000600,22594056160,67782162465,64015836528,67782216480,-38151198186,1251940464,3104290368,3522879303,564851404]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r23,lp91164c1f59r64,lp91164c1f59r65,lp91164c1f59r102,lp91164c1f59r80,lp91164c1f59r88,lp91164c1f59r104,lp91164c1f59r98,lp91164c1f59r99,lp91164c1f59r85,lp91164c1f59r108,lp91164c1f59r114],[6,180000000000,7216564866,5498639052,219160226910,64768399808,67782156450,180000000600,11297028080,67782162465,64015836528,90376272640,-38151198186,1251940464,3104290368,3522879303,282425702]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r64,lp91164c1f59r65,lp91164c1f59r67,lp91164c1f59r68,lp91164c1f59r69,lp91164c1f59r97,lp91164c1f59r98,lp91164c1f59r99,lp91164c1f59r85,lp91164c1f59r117,lp91164c1f59r118,lp91164c1f59r107],[5,150000000000,6013804055,4582199210,119559233885,75626218635,150000000500,53549402635,37029714225,74999992500,31381220160,-31792665155,1043283720,2586908640,627599006,2196658014,40794550320]⟩]
+private theorem lp91164c1f59k8:FQ.allOk 17 lp91164c1f59c8=true:=by decide +kernel
+@[reducible] private noncomputable def lp91164c1f59c9:List FQ.C:=[⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r23,lp91164c1f59r65,lp91164c1f59r102,lp91164c1f59r80,lp91164c1f59r88,lp91164c1f59r104,lp91164c1f59r98,lp91164c1f59r99,lp91164c1f59r85,lp91164c1f59r108,lp91164c1f59r117,lp91164c1f59r109],[8,240000000000,9622086488,7331518736,518154149360,297235659744,240000000800,45188120340,90376216620,85354440684,271128705840,-50868264248,1669253952,4139053824,4697172404,401,4518810831]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r92,lp91164c1f59r64,lp91164c1f59r65,lp91164c1f59r102,lp91164c1f59r67,lp91164c1f59r80,lp91164c1f59r69,lp91164c1f59r97,lp91164c1f59r98,lp91164c1f59r99,lp91164c1f59r85,lp91164c1f59r111],[2,60000000000,2405521622,1832879684,37154387466,21338612176,3263361238,60000000200,11297028080,18156397811,3263363243,19330690912,22594072160,-12717066062,417313488,1034763456,1129702808]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r92,lp91164c1f59r64,lp91164c1f59r65,lp91164c1f59r67,lp91164c1f59r68,lp91164c1f59r69,lp91164c1f59r97,lp91164c1f59r98,lp91164c1f59r99,lp91164c1f59r85,lp91164c1f59r117,lp91164c1f59r112],[1,30000000000,1202760811,916439842,27049964793,5020792048,4455937639,30000000100,10709880527,2385150797,12489602476,11297036080,-6358533031,208656744,517381728,282425702,282425702]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r92,lp91164c1f59r64,lp91164c1f59r65,lp91164c1f59r102,lp91164c1f59r67,lp91164c1f59r80,lp91164c1f59r69,lp91164c1f59r97,lp91164c1f59r98,lp91164c1f59r99,lp91164c1f59r85,lp91164c1f59r113],[6,180000000000,7216564866,5498639052,122760190478,64015836528,9790083714,180000000600,22594056160,54469193433,9790089729,57992072736,67782216480,-38151198186,1251940464,3104290368,564851404]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r92,lp91164c1f59r64,lp91164c1f59r65,lp91164c1f59r67,lp91164c1f59r68,lp91164c1f59r69,lp91164c1f59r97,lp91164c1f59r98,lp91164c1f59r99,lp91164c1f59r85,lp91164c1f59r115,lp91164c1f59r119],[1,30000000000,1202760811,916439842,19989322243,5020792048,4455937639,30000000100,10709880527,2385150797,12489602476,11297036080,-6358533031,208656744,517381728,282425702,282425702]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r64,lp91164c1f59r65,lp91164c1f59r67,lp91164c1f59r68,lp91164c1f59r69,lp91164c1f59r97,lp91164c1f59r98,lp91164c1f59r99,lp91164c1f59r85,lp91164c1f59r115,lp91164c1f59r120,lp91164c1f59r107],[65,1950000000000,78179452715,59568589730,1383250233765,939207681975,1950000006500,696142234255,481386284925,974999902500,320089541520,-413304647015,13562688360,33629812320,10355445092,4393316028,486395993880]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r92,lp91164c1f59r64,lp91164c1f59r65,lp91164c1f59r102,lp91164c1f59r67,lp91164c1f59r68,lp91164c1f59r69,lp91164c1f59r98,lp91164c1f59r99,lp91164c1f59r85,lp91164c1f59r110,lp91164c1f59r111],[1,30000000000,1202760811,916439842,21401452753,5020788048,4455939639,30000000100,11297032080,10709880527,2385154797,12489604476,-6358533031,208656744,517381728,282425902,282425502]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r92,lp91164c1f59r64,lp91164c1f59r65,lp91164c1f59r67,lp91164c1f59r68,lp91164c1f59r69,lp91164c1f59r97,lp91164c1f59r98,lp91164c1f59r99,lp91164c1f59r85,lp91164c1f59r115,lp91164c1f59r112],[1,30000000000,1202760811,916439842,19989322243,5020792048,4455937639,30000000100,10709880527,2385150797,12489602476,11297036080,-6358533031,208656744,517381728,282425702,282425702]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r64,lp91164c1f59r65,lp91164c1f59r67,lp91164c1f59r80,lp91164c1f59r69,lp91164c1f59r104,lp91164c1f59r98,lp91164c1f59r99,lp91164c1f59r85,lp91164c1f59r115,lp91164c1f59r121,lp91164c1f59r107],[70,2100000000000,84193256770,64150788940,1432203042150,1410237822570,2100000007000,569562554225,180129082665,610662812760,439337082240,-445097312170,14605972080,36216720960,13179702112,2196658014,483257383920]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r23,lp91164c1f59r65,lp91164c1f59r102,lp91164c1f59r80,lp91164c1f59r88,lp91164c1f59r104,lp91164c1f59r98,lp91164c1f59r99,lp91164c1f59r85,lp91164c1f59r108,lp91164c1f59r121,lp91164c1f59r109],[48,1440000000000,57732518928,43989112416,3108924944280,1783414118864,1440000004800,271128641840,542257299720,512126692224,1626772267120,-305209585488,10015523712,24834322944,28183034424,401,27112862580]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r64,lp91164c1f59r65,lp91164c1f59r67,lp91164c1f59r80,lp91164c1f59r88,lp91164c1f59r69,lp91164c1f59r104,lp91164c1f59r98,lp91164c1f59r99,lp91164c1f59r85,lp91164c1f59r115,lp91164c1f59r112],[2,60000000000,2405521622,1832879684,50020228582,31505947438,60000000200,1210839691,20208921363,10041584096,2385132792,22594072160,-12717066062,417313488,1034763456,564851404,564851404]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r23,lp91164c1f59r92,lp91164c1f59r64,lp91164c1f59r65,lp91164c1f59r102,lp91164c1f59r80,lp91164c1f59r104,lp91164c1f59r98,lp91164c1f59r99,lp91164c1f59r85,lp91164c1f59r108,lp91164c1f59r114],[6,180000000000,7216564866,5498639052,155144390382,64768399808,64015836528,67782156450,180000000600,11297028080,67782162465,90376272640,-38151198186,1251940464,3104290368,3522879303,282425702]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r23,lp91164c1f59r64,lp91164c1f59r65,lp91164c1f59r80,lp91164c1f59r88,lp91164c1f59r104,lp91164c1f59r98,lp91164c1f59r99,lp91164c1f59r85,lp91164c1f59r108,lp91164c1f59r105,lp91164c1f59r122],[2,60000000000,2405521622,1832879684,44810838770,29120818656,5648510030,60000000200,22594054155,21338612176,33891100240,-12717066062,417313488,1034763456,1174293101,16945542120,1129702808]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r23,lp91164c1f59r64,lp91164c1f59r65,lp91164c1f59r80,lp91164c1f59r104,lp91164c1f59r98,lp91164c1f59r99,lp91164c1f59r85,lp91164c1f59r108,lp91164c1f59r123,lp91164c1f59r116,lp91164c1f59r107],[10,300000000000,12027608110,9164398420,437445849980,126779812680,213386101710,300000001000,112970270775,263599041680,-63585330310,2086567440,5173817280,5871465505,627599006,5020915034,100417070820]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r23,lp91164c1f59r92,lp91164c1f59r65,lp91164c1f59r102,lp91164c1f59r80,lp91164c1f59r104,lp91164c1f59r98,lp91164c1f59r99,lp91164c1f59r85,lp91164c1f59r108,lp91164c1f59r123,lp91164c1f59r109],[4,120000000000,4811043244,3665759368,216399808223,148617769722,42677220342,120000000400,22594084230,45188108310,135564320840,-25434132124,834626976,2069526912,2348586202,401,2259405215]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r23,lp91164c1f59r92,lp91164c1f59r64,lp91164c1f59r65,lp91164c1f59r102,lp91164c1f59r80,lp91164c1f59r104,lp91164c1f59r98,lp91164c1f59r99,lp91164c1f59r85,lp91164c1f59r108,lp91164c1f59r111],[2,60000000000,2405521622,1832879684,40417768714,6526762496,21338612176,22594052150,60000000200,11297028080,22594054155,22594072160,-12717066062,417313488,1034763456,1174293101,1129702808]⟩]
+private theorem lp91164c1f59k9:FQ.allOk 17 lp91164c1f59c9=true:=by decide +kernel
+@[reducible] private noncomputable def lp91164c1f59c10:List FQ.C:=[⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r23,lp91164c1f59r64,lp91164c1f59r65,lp91164c1f59r80,lp91164c1f59r88,lp91164c1f59r104,lp91164c1f59r98,lp91164c1f59r99,lp91164c1f59r85,lp91164c1f59r108,lp91164c1f59r123,lp91164c1f59r112],[22,660000000000,26460737842,20161676524,831830068870,218655752496,248534573650,660000002200,248534595705,200833649696,338911018400,-139887726682,4590448368,11382398016,12917224111,3389108424,9037622464]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r64,lp91164c1f59r65,lp91164c1f59r67,lp91164c1f59r80,lp91164c1f59r69,lp91164c1f59r104,lp91164c1f59r98,lp91164c1f59r99,lp91164c1f59r85,lp91164c1f59r123,lp91164c1f59r118,lp91164c1f59r107],[10,300000000000,12027608110,9164398420,223428492620,226566857710,300000001000,81366079175,25732726095,87237544680,62762440320,-63585330310,2086567440,5173817280,627599006,5020915034,100417070820]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r23,lp91164c1f59r92,lp91164c1f59r65,lp91164c1f59r102,lp91164c1f59r80,lp91164c1f59r104,lp91164c1f59r98,lp91164c1f59r99,lp91164c1f59r85,lp91164c1f59r108,lp91164c1f59r117,lp91164c1f59r109],[8,240000000000,9622086488,7331518736,432799708676,297235659744,85354440684,240000000800,45188120340,90376216620,271128705840,-50868264248,1669253952,4139053824,4697172404,401,4518810831]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r23,lp91164c1f59r92,lp91164c1f59r64,lp91164c1f59r65,lp91164c1f59r80,lp91164c1f59r104,lp91164c1f59r98,lp91164c1f59r99,lp91164c1f59r85,lp91164c1f59r108,lp91164c1f59r123,lp91164c1f59r112],[22,660000000000,26460737842,20161676524,630996419174,218655752496,200833649696,248534573650,660000002200,248534595705,338911018400,-139887726682,4590448368,11382398016,12917224111,3389108424,9037622464]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r23,lp91164c1f59r92,lp91164c1f59r64,lp91164c1f59r65,lp91164c1f59r102,lp91164c1f59r80,lp91164c1f59r104,lp91164c1f59r98,lp91164c1f59r99,lp91164c1f59r85,lp91164c1f59r108,lp91164c1f59r113],[6,180000000000,7216564866,5498639052,132550334222,19580287488,64015836528,67782156450,180000000600,22594056160,67782162465,67782216480,-38151198186,1251940464,3104290368,3522879303,564851404]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r23,lp91164c1f59r92,lp91164c1f59r64,lp91164c1f59r65,lp91164c1f59r80,lp91164c1f59r104,lp91164c1f59r98,lp91164c1f59r99,lp91164c1f59r85,lp91164c1f59r108,lp91164c1f59r123,lp91164c1f59r119],[22,660000000000,26460737842,20161676524,630996419174,218655752496,200833649696,248534573650,660000002200,248534595705,338911018400,-139887726682,4590448368,11382398016,12917224111,3389108424,9037622464]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r64,lp91164c1f59r65,lp91164c1f59r67,lp91164c1f59r80,lp91164c1f59r69,lp91164c1f59r104,lp91164c1f59r98,lp91164c1f59r99,lp91164c1f59r85,lp91164c1f59r123,lp91164c1f59r120,lp91164c1f59r107],[250,7500000000000,300690202750,229109960500,5861862642370,5162079939350,7500000025000,2435825182095,241644949655,2582611819720,1167387805280,-1589633257750,52164186000,129345432000,20710890184,20083660136,2460217620160]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r23,lp91164c1f59r65,lp91164c1f59r102,lp91164c1f59r80,lp91164c1f59r88,lp91164c1f59r104,lp91164c1f59r98,lp91164c1f59r99,lp91164c1f59r85,lp91164c1f59r108,lp91164c1f59r120,lp91164c1f59r109],[24,720000000000,28866259464,21994556208,1554462456100,891707027352,720000002400,135564328940,271128649860,256063346112,813386117520,-152604792744,5007761856,12417161472,14091517212,401,13556431290]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r64,lp91164c1f59r65,lp91164c1f59r67,lp91164c1f59r80,lp91164c1f59r69,lp91164c1f59r104,lp91164c1f59r98,lp91164c1f59r99,lp91164c1f59r85,lp91164c1f59r123,lp91164c1f59r121,lp91164c1f59r107],[130,3900000000000,156358905430,119137179460,2979884129570,2844950849550,3900000013000,1057759029275,334525439235,1134088080840,815911724160,-826609294030,27125376720,67259624640,13179702112,5020915034,1255212770320]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r64,lp91164c1f59r65,lp91164c1f59r67,lp91164c1f59r68,lp91164c1f59r69,lp91164c1f59r97,lp91164c1f59r98,lp91164c1f59r99,lp91164c1f59r85,lp91164c1f59r124,lp91164c1f59r116,lp91164c1f59r107],[15,450000000000,18041412165,13746597630,543824942795,48007404825,450000001500,160648207905,255440603635,297175707980,382846582400,-95377995465,3129851160,7760725920,1255198012,7217573048,160039591320]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r23,lp91164c1f59r92,lp91164c1f59r65,lp91164c1f59r102,lp91164c1f59r80,lp91164c1f59r104,lp91164c1f59r98,lp91164c1f59r99,lp91164c1f59r85,lp91164c1f59r108,lp91164c1f59r124,lp91164c1f59r109],[4,120000000000,4811043244,3665759368,216399816243,148617789772,42677224352,120000000400,22594080220,45188108310,135564328860,-25434132124,834626976,2069526912,2348586202,401,2259405215]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r23,lp91164c1f59r92,lp91164c1f59r64,lp91164c1f59r65,lp91164c1f59r80,lp91164c1f59r104,lp91164c1f59r98,lp91164c1f59r99,lp91164c1f59r85,lp91164c1f59r108,lp91164c1f59r124,lp91164c1f59r112],[10,300000000000,12027608110,9164398420,295289325230,145604093280,106693060880,112970260750,300000001000,112970270775,169455501200,-63585330310,2086567440,5173817280,5871465505,1694554212,3953959828]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r64,lp91164c1f59r65,lp91164c1f59r67,lp91164c1f59r68,lp91164c1f59r69,lp91164c1f59r97,lp91164c1f59r98,lp91164c1f59r99,lp91164c1f59r85,lp91164c1f59r124,lp91164c1f59r118,lp91164c1f59r107],[15,450000000000,18041412165,13746597630,327297751355,264534596265,450000001500,160648207905,111089142675,224999977500,94143660480,-95377995465,3129851160,7760725920,1255198012,7217573048,160039591320]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r92,lp91164c1f59r64,lp91164c1f59r65,lp91164c1f59r67,lp91164c1f59r80,lp91164c1f59r69,lp91164c1f59r97,lp91164c1f59r98,lp91164c1f59r99,lp91164c1f59r85,lp91164c1f59r124,lp91164c1f59r112],[10,300000000000,12027608110,9164398420,222487278590,106693060880,16316806190,300000001000,90781989055,16316816215,96653454560,169455501200,-63585330310,2086567440,5173817280,1694554212,3953959828]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r92,lp91164c1f59r64,lp91164c1f59r65,lp91164c1f59r67,lp91164c1f59r80,lp91164c1f59r69,lp91164c1f59r97,lp91164c1f59r98,lp91164c1f59r99,lp91164c1f59r85,lp91164c1f59r124,lp91164c1f59r119],[10,300000000000,12027608110,9164398420,222487278590,106693060880,16316806190,300000001000,90781989055,16316816215,96653454560,169455501200,-63585330310,2086567440,5173817280,1694554212,3953959828]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r64,lp91164c1f59r65,lp91164c1f59r67,lp91164c1f59r80,lp91164c1f59r69,lp91164c1f59r104,lp91164c1f59r98,lp91164c1f59r99,lp91164c1f59r85,lp91164c1f59r124,lp91164c1f59r120,lp91164c1f59r107],[190,5700000000000,228524554090,174123569980,4314181554950,4254554996850,5700000019000,1834658426245,200218873885,1946216270840,903783444160,-1208121275890,39644781360,98302528320,20710890184,14435146096,2027168156720]⟩]
+private theorem lp91164c1f59k10:FQ.allOk 17 lp91164c1f59c10=true:=by decide +kernel
+@[reducible] private noncomputable def lp91164c1f59c11:List FQ.C:=[⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r64,lp91164c1f59r65,lp91164c1f59r67,lp91164c1f59r80,lp91164c1f59r69,lp91164c1f59r104,lp91164c1f59r98,lp91164c1f59r99,lp91164c1f59r85,lp91164c1f59r124,lp91164c1f59r121,lp91164c1f59r107],[50,1500000000000,60138040550,45821992100,1103021792930,1195594189150,1500000005000,406830395875,128663630475,436187723400,313812201600,-317926651550,10432837200,25869086400,6589851056,1804393262,533465304400]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r23,lp91164c1f59r92,lp91164c1f59r95,lp91164c1f59r125,lp91164c1f59r80,lp91164c1f59r126,lp91164c1f59r104,lp91164c1f59r96,lp91164c1f59r98,lp91164c1f59r99,lp91164c1f59r76,lp91164c1f59r77],[54,1620000000000,64949083794,49487751468,786259942983,3572108935510,2751949964530,6015,1283490739794,90301983522,20334648539,1220079404490,6015,-241687522934,11267464176,1620000005400,27938613312]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r127,lp91164c1f59r65,lp91164c1f59r128,lp91164c1f59r104,lp91164c1f59r96,lp91164c1f59r97,lp91164c1f59r129,lp91164c1f59r130,lp91164c1f59r131,lp91164c1f59r100,lp91164c1f59r132,lp91164c1f59r77],[6,180000000000,7216564866,5498639052,64391886107,11297026075,180000000600,22594052150,78702964925,6015,327990081925,-72042282426,1251940464,8370183488,2055445163,4722771685,3104290368]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r64,lp91164c1f59r65,lp91164c1f59r102,lp91164c1f59r67,lp91164c1f59r80,lp91164c1f59r88,lp91164c1f59r69,lp91164c1f59r129,lp91164c1f59r130,lp91164c1f59r101,lp91164c1f59r103,lp91164c1f59r77],[6,180000000000,7216564866,5498639052,118993858526,43681167954,180000000600,101673300720,20578109193,43681173969,131798005008,24100988496,-60745266346,1251940464,2259405616,135564384960,3104290368]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r65,lp91164c1f59r102,lp91164c1f59r80,lp91164c1f59r88,lp91164c1f59r104,lp91164c1f59r97,lp91164c1f59r129,lp91164c1f59r130,lp91164c1f59r101,lp91164c1f59r108,lp91164c1f59r106,lp91164c1f59r77],[12,360000000000,14433129732,10997278104,249284743127,360000001200,67782144420,135564324930,128031697116,183766289892,222926792928,-76302392362,2503880928,802,7045758606,6778215645,6208580736]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r92,lp91164c1f59r64,lp91164c1f59r65,lp91164c1f59r102,lp91164c1f59r67,lp91164c1f59r68,lp91164c1f59r69,lp91164c1f59r129,lp91164c1f59r130,lp91164c1f59r101,lp91164c1f59r115,lp91164c1f59r77],[3,90000000000,3608282433,2749319526,18074829599,20710874184,21840583977,90000000300,28242586200,32129641581,1506954351,34644558408,-17192762413,625970232,376567336,1129703208,1552145184]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r23,lp91164c1f59r64,lp91164c1f59r65,lp91164c1f59r80,lp91164c1f59r88,lp91164c1f59r104,lp91164c1f59r129,lp91164c1f59r130,lp91164c1f59r108,lp91164c1f59r105,lp91164c1f59r122,lp91164c1f59r77],[2,60000000000,2405521622,1832879684,44810838770,29120818656,5648510030,60000000200,22594054155,21338612176,33891100240,-12717066062,417313488,1174293101,16945542120,1129702808,1034763456]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r92,lp91164c1f59r64,lp91164c1f59r65,lp91164c1f59r102,lp91164c1f59r67,lp91164c1f59r80,lp91164c1f59r69,lp91164c1f59r129,lp91164c1f59r130,lp91164c1f59r101,lp91164c1f59r123,lp91164c1f59r77],[30,900000000000,36082824330,27493195260,48949588390,455643447600,116732551050,900000003000,440584311120,204563834685,116732581125,222178231200,-156864914690,6259702320,6778215248,6778219248,15521451840]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r92,lp91164c1f59r64,lp91164c1f59r65,lp91164c1f59r102,lp91164c1f59r67,lp91164c1f59r80,lp91164c1f59r69,lp91164c1f59r129,lp91164c1f59r130,lp91164c1f59r101,lp91164c1f59r124,lp91164c1f59r77],[6,180000000000,7216564866,5498639052,6965659658,97906908768,26735619834,180000000600,101673300720,37523657313,26735625849,41046536616,-32502686146,1251940464,1129702408,1694554812,3104290368]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r64,lp91164c1f59r65,lp91164c1f59r133,lp91164c1f59r104,lp91164c1f59r96,lp91164c1f59r97,lp91164c1f59r134,lp91164c1f59r135,lp91164c1f59r131,lp91164c1f59r100,lp91164c1f59r132,lp91164c1f59r77],[96,2880000000000,115465037856,87978224832,1211022594912,542257251600,2880000009600,542257251600,1439999856000,542257347840,3982574390400,1152676518816,20031047424,292081300858,21590096533,86861373035,49668645888]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r64,lp91164c1f59r65,lp91164c1f59r102,lp91164c1f59r67,lp91164c1f59r80,lp91164c1f59r88,lp91164c1f59r69,lp91164c1f59r134,lp91164c1f59r135,lp91164c1f59r101,lp91164c1f59r103,lp91164c1f59r77],[6,180000000000,7216564866,5498639052,118993858526,43681167954,180000000600,101673300720,20578109193,43681173969,131798005008,24100988496,60745266346,1251940464,2259405616,135564384960,3104290368]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r65,lp91164c1f59r102,lp91164c1f59r80,lp91164c1f59r88,lp91164c1f59r104,lp91164c1f59r97,lp91164c1f59r134,lp91164c1f59r135,lp91164c1f59r101,lp91164c1f59r108,lp91164c1f59r106,lp91164c1f59r77],[12,360000000000,14433129732,10997278104,249284743127,360000001200,67782144420,135564324930,128031697116,183766289892,222926792928,76302392362,2503880928,802,7045758606,6778215645,6208580736]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r92,lp91164c1f59r64,lp91164c1f59r65,lp91164c1f59r102,lp91164c1f59r67,lp91164c1f59r68,lp91164c1f59r69,lp91164c1f59r134,lp91164c1f59r135,lp91164c1f59r101,lp91164c1f59r115,lp91164c1f59r77],[3,90000000000,3608282433,2749319526,18074829599,20710874184,21840583977,90000000300,28242586200,32129641581,1506954351,34644558408,17192762413,625970232,376567336,1129703208,1552145184]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r23,lp91164c1f59r92,lp91164c1f59r64,lp91164c1f59r65,lp91164c1f59r80,lp91164c1f59r104,lp91164c1f59r134,lp91164c1f59r135,lp91164c1f59r108,lp91164c1f59r105,lp91164c1f59r122,lp91164c1f59r77],[2,60000000000,2405521622,1832879684,23472226594,29120818656,21338612176,5648510030,60000000200,22594054155,33891100240,12717066062,417313488,1174293101,16945542120,1129702808,1034763456]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r92,lp91164c1f59r64,lp91164c1f59r65,lp91164c1f59r102,lp91164c1f59r67,lp91164c1f59r80,lp91164c1f59r69,lp91164c1f59r134,lp91164c1f59r135,lp91164c1f59r101,lp91164c1f59r123,lp91164c1f59r77],[30,900000000000,36082824330,27493195260,48949588390,455643447600,116732551050,900000003000,440584311120,204563834685,116732581125,222178231200,156864914690,6259702320,6778215248,6778219248,15521451840]⟩,⟨[lp91164c1f59r61,lp91164c1f59r62,lp91164c1f59r78,lp91164c1f59r91,lp91164c1f59r63,lp91164c1f59r92,lp91164c1f59r64,lp91164c1f59r65,lp91164c1f59r102,lp91164c1f59r67,lp91164c1f59r80,lp91164c1f59r69,lp91164c1f59r134,lp91164c1f59r135,lp91164c1f59r101,lp91164c1f59r124,lp91164c1f59r77],[6,180000000000,7216564866,5498639052,6965659658,97906908768,26735619834,180000000600,101673300720,37523657313,26735625849,41046536616,32502686146,1251940464,1129702408,1694554812,3104290368]⟩]
+private theorem lp91164c1f59k11:FQ.allOk 17 lp91164c1f59c11=true:=by decide +kernel
+@[reducible] private noncomputable def lp91164c1f59c12:List FQ.C:=[⟨[lp91164c1f59r136,lp91164c1f59r84,lp91164c1f59r137,lp91164c1f59r23,lp91164c1f59r92,lp91164c1f59r72,lp91164c1f59r67,lp91164c1f59r138,lp91164c1f59r76,lp91164c1f59r139,lp91164c1f59r140,lp91164c1f59r141,lp91164c1f59r142,lp91164c1f59r143,lp91164c1f59r144,lp91164c1f59r145,lp91164c1f59r146],[3,3608282433,2749319526,62886121705,86987179234,90000000300,5016774189,90000000000,173967392760,65898933471,1129702808,625970232,67782186465,1552145184,81338596161,67782192480,15304995749]⟩,⟨[lp91164c1f59r136,lp91164c1f59r84,lp91164c1f59r21,lp91164c1f59r16,lp91164c1f59r147,lp91164c1f59r72,lp91164c1f59r66,lp91164c1f59r67,lp91164c1f59r80,lp91164c1f59r87,lp91164c1f59r138,lp91164c1f59r76,lp91164c1f59r139,lp91164c1f59r98,lp91164c1f59r148,lp91164c1f59r142,lp91164c1f59r74,lp91164c1f59r149],[3,3608282433,88116748006,8000,8000,90000000300,3389108424,10289073113,21840568468,24101025529,90000000000,173967360760,65898933471,-2130052973,625970232,67782170465,2749319526,1552145184]⟩,⟨[lp91164c1f59r136,lp91164c1f59r84,lp91164c1f59r137,lp91164c1f59r21,lp91164c1f59r16,lp91164c1f59r147,lp91164c1f59r72,lp91164c1f59r66,lp91164c1f59r67,lp91164c1f59r80,lp91164c1f59r87,lp91164c1f59r139,lp91164c1f59r98,lp91164c1f59r148,lp91164c1f59r142,lp91164c1f59r150,lp91164c1f59r151,lp91164c1f59r149],[3,3608282433,2749319526,88116748006,8000,8000,90000000300,3389108424,10289073113,21840568468,24101025529,65898933471,-2130052973,625970232,67782170465,173967360760,-90000000000,1552145184]⟩,⟨[lp91164c1f59r136,lp91164c1f59r84,lp91164c1f59r137,lp91164c1f59r21,lp91164c1f59r16,lp91164c1f59r147,lp91164c1f59r72,lp91164c1f59r66,lp91164c1f59r67,lp91164c1f59r80,lp91164c1f59r87,lp91164c1f59r139,lp91164c1f59r98,lp91164c1f59r148,lp91164c1f59r142,lp91164c1f59r152,lp91164c1f59r153,lp91164c1f59r149],[3,3608282433,2749319526,88116748006,8000,8000,90000000300,3389108424,10289073113,21840568468,24101025529,65898933471,-2130052973,625970232,67782170465,-143967360760,30000000000,1552145184]⟩,⟨[lp91164c1f59r136,lp91164c1f59r84,lp91164c1f59r137,lp91164c1f59r21,lp91164c1f59r16,lp91164c1f59r147,lp91164c1f59r72,lp91164c1f59r66,lp91164c1f59r67,lp91164c1f59r80,lp91164c1f59r87,lp91164c1f59r139,lp91164c1f59r98,lp91164c1f59r148,lp91164c1f59r142,lp91164c1f59r154,lp91164c1f59r155,lp91164c1f59r149],[3,3608282433,2749319526,88116748006,8000,8000,90000000300,3389108424,10289073113,21840568468,24101025529,65898933471,-2130052973,625970232,67782170465,83967360760,90000000000,1552145184]⟩,⟨[lp91164c1f59r136,lp91164c1f59r137,lp91164c1f59r21,lp91164c1f59r16,lp91164c1f59r147,lp91164c1f59r72,lp91164c1f59r66,lp91164c1f59r67,lp91164c1f59r80,lp91164c1f59r87,lp91164c1f59r138,lp91164c1f59r76,lp91164c1f59r139,lp91164c1f59r156,lp91164c1f59r157,lp91164c1f59r73,lp91164c1f59r149,lp91164c1f59r142],[3,2749319526,88116748006,8000,8000,90000000300,3389108424,10289073113,21840568468,24101025529,90000000000,173967360760,65898933471,4007963669,625970232,3608282433,1552145184,67782170465]⟩,⟨[lp91164c1f59r136,lp91164c1f59r62,lp91164c1f59r21,lp91164c1f59r16,lp91164c1f59r147,lp91164c1f59r72,lp91164c1f59r66,lp91164c1f59r67,lp91164c1f59r68,lp91164c1f59r133,lp91164c1f59r139,lp91164c1f59r158,lp91164c1f59r159,lp91164c1f59r160,lp91164c1f59r161,lp91164c1f59r162,lp91164c1f59r163,lp91164c1f59r164],[6,180000000000,200334521541,16000,16000,180000000600,6778216848,64259283162,87362305872,111463315401,131797866942,-17040423784,24101025529,103193960340,7216564866,5498639052,1251940464,3104290368]⟩,⟨[lp91164c1f59r136,lp91164c1f59r62,lp91164c1f59r84,lp91164c1f59r63,lp91164c1f59r21,lp91164c1f59r16,lp91164c1f59r147,lp91164c1f59r72,lp91164c1f59r66,lp91164c1f59r67,lp91164c1f59r160,lp91164c1f59r165,lp91164c1f59r74,lp91164c1f59r166,lp91164c1f59r167,lp91164c1f59r168,lp91164c1f59r169,lp91164c1f59r144],[3,90000000000,3608282433,65898933471,89999985000,8000,8000,90000000300,3389108424,32129641581,51596980170,-2130052973,2749319526,625970232,1552145184,67782170465,89999959000,67782162465]⟩]
+private theorem lp91164c1f59k12:FQ.allOk 17 lp91164c1f59c12=true:=by decide +kernel
+@[reducible] private noncomputable def lp91164c1f59c13:List FQ.C:=[⟨[lp91164c1f59r136,lp91164c1f59r84,lp91164c1f59r137,lp91164c1f59r23,lp91164c1f59r92,lp91164c1f59r170,lp91164c1f59r72,lp91164c1f59r67,lp91164c1f59r171,lp91164c1f59r68,lp91164c1f59r81,lp91164c1f59r138,lp91164c1f59r76,lp91164c1f59r139,lp91164c1f59r141,lp91164c1f59r143,lp91164c1f59r172,lp91164c1f59r173],[4,4811043244,3665759368,26609886668,54225818808,4518811232,120000000400,42839522108,4518811232,36150521856,126526738476,120000000000,51204026440,92384055860,834626976,2069526912,72300971692,17250105263]⟩,⟨[lp91164c1f59r136,lp91164c1f59r84,lp91164c1f59r137,lp91164c1f59r23,lp91164c1f59r92,lp91164c1f59r72,lp91164c1f59r67,lp91164c1f59r171,lp91164c1f59r80,lp91164c1f59r174,lp91164c1f59r81,lp91164c1f59r138,lp91164c1f59r76,lp91164c1f59r139,lp91164c1f59r141,lp91164c1f59r142,lp91164c1f59r143,lp91164c1f59r146],[2,2405521622,1832879684,15564348950,27112909404,60000000200,15771257019,2259405616,5648504035,2259405616,27112883392,60000000000,97902984912,46192027930,417313488,36150485846,1034763456,412568830]⟩,⟨[lp91164c1f59r136,lp91164c1f59r84,lp91164c1f59r137,lp91164c1f59r23,lp91164c1f59r92,lp91164c1f59r170,lp91164c1f59r175,lp91164c1f59r72,lp91164c1f59r67,lp91164c1f59r171,lp91164c1f59r138,lp91164c1f59r76,lp91164c1f59r139,lp91164c1f59r141,lp91164c1f59r143,lp91164c1f59r144,lp91164c1f59r176,lp91164c1f59r173],[4,4811043244,3665759368,731544360665,741085049882,22594054155,271128681860,120000000400,42839522108,22594054155,120000000000,51204026440,110459298783,834626976,2069526912,90376216620,18075242923,17250105263]⟩,⟨[lp91164c1f59r136,lp91164c1f59r84,lp91164c1f59r137,lp91164c1f59r23,lp91164c1f59r92,lp91164c1f59r170,lp91164c1f59r175,lp91164c1f59r72,lp91164c1f59r67,lp91164c1f59r171,lp91164c1f59r138,lp91164c1f59r76,lp91164c1f59r139,lp91164c1f59r140,lp91164c1f59r141,lp91164c1f59r143,lp91164c1f59r144,lp91164c1f59r173],[48,57732518928,43989112416,1006177871090,1391794785539,6015,1084515031560,1440000004800,80268435144,6015,1440000000000,614448317280,1054382941551,18075242923,10015523712,24834322944,1301417514516,26248833926]⟩,⟨[lp91164c1f59r136,lp91164c1f59r84,lp91164c1f59r137,lp91164c1f59r170,lp91164c1f59r175,lp91164c1f59r72,lp91164c1f59r67,lp91164c1f59r171,lp91164c1f59r138,lp91164c1f59r76,lp91164c1f59r139,lp91164c1f59r141,lp91164c1f59r143,lp91164c1f59r177,lp91164c1f59r144,lp91164c1f59r172,lp91164c1f59r169,lp91164c1f59r173],[76,91409821636,69649427992,58744504004,2187104755812,2280000007600,813950920052,58744504004,2280000000000,972876502360,1728184151936,15857912544,39321011328,27112909404,1717148115780,1482170099764,551815620064,327751999997]⟩,⟨[lp91164c1f59r136,lp91164c1f59r84,lp91164c1f59r137,lp91164c1f59r170,lp91164c1f59r175,lp91164c1f59r72,lp91164c1f59r67,lp91164c1f59r171,lp91164c1f59r138,lp91164c1f59r76,lp91164c1f59r139,lp91164c1f59r141,lp91164c1f59r142,lp91164c1f59r143,lp91164c1f59r177,lp91164c1f59r144,lp91164c1f59r169,lp91164c1f59r146],[19,22852455409,17412356998,14686126001,176233664012,570000001900,203487730013,14686126001,570000000000,984304175472,432046037984,3964478136,370542524941,9830252832,6778227351,429287028945,137953905016,10697631236]⟩,⟨[lp91164c1f59r136,lp91164c1f59r84,lp91164c1f59r137,lp91164c1f59r92,lp91164c1f59r72,lp91164c1f59r67,lp91164c1f59r171,lp91164c1f59r81,lp91164c1f59r138,lp91164c1f59r76,lp91164c1f59r139,lp91164c1f59r140,lp91164c1f59r141,lp91164c1f59r142,lp91164c1f59r143,lp91164c1f59r144,lp91164c1f59r178,lp91164c1f59r179],[2,2405521622,1832879684,35570570419,60000000200,16468935094,1640552371,32063709352,60000000000,78099681072,45573174685,206284415,417313488,26248833926,1034763456,15599811938,-21143751104,-1640552371]⟩,⟨[lp91164c1f59r136,lp91164c1f59r84,lp91164c1f59r137,lp91164c1f59r23,lp91164c1f59r92,lp91164c1f59r72,lp91164c1f59r171,lp91164c1f59r125,lp91164c1f59r81,lp91164c1f59r138,lp91164c1f59r76,lp91164c1f59r139,lp91164c1f59r140,lp91164c1f59r141,lp91164c1f59r142,lp91164c1f59r143,lp91164c1f59r131,lp91164c1f59r180],[2,2405521622,1832879684,21143751104,35570570419,60000000200,1640552371,15599811938,32063709352,60000000000,78099681072,45573174685,206284415,417313488,26248833926,1034763456,16468935094,1640552371]⟩,⟨[lp91164c1f59r136,lp91164c1f59r84,lp91164c1f59r137,lp91164c1f59r63,lp91164c1f59r21,lp91164c1f59r170,lp91164c1f59r16,lp91164c1f59r147,lp91164c1f59r72,lp91164c1f59r66,lp91164c1f59r67,lp91164c1f59r174,lp91164c1f59r138,lp91164c1f59r76,lp91164c1f59r139,lp91164c1f59r181,lp91164c1f59r141,lp91164c1f59r182,lp91164c1f59r143],[2,2405521622,1832879684,35145843332,41673900796,12050165416,9037628062,9037628062,60000000200,2259405616,21419761054,15062702770,60000000000,79827749592,8786778982,1846835585,417313488,27112868186,1034763456]⟩,⟨[lp91164c1f59r136,lp91164c1f59r84,lp91164c1f59r63,lp91164c1f59r21,lp91164c1f59r170,lp91164c1f59r16,lp91164c1f59r147,lp91164c1f59r72,lp91164c1f59r66,lp91164c1f59r67,lp91164c1f59r174,lp91164c1f59r138,lp91164c1f59r76,lp91164c1f59r139,lp91164c1f59r98,lp91164c1f59r148,lp91164c1f59r182,lp91164c1f59r74,lp91164c1f59r149],[2,2405521622,35145843332,41673900796,12050165416,9037628062,9037628062,60000000200,2259405616,21419761054,15062702770,60000000000,79827749592,8786778982,3098776049,417313488,27112868186,1832879684,1034763456]⟩,⟨[lp91164c1f59r136,lp91164c1f59r84,lp91164c1f59r137,lp91164c1f59r63,lp91164c1f59r21,lp91164c1f59r170,lp91164c1f59r16,lp91164c1f59r147,lp91164c1f59r72,lp91164c1f59r66,lp91164c1f59r67,lp91164c1f59r174,lp91164c1f59r139,lp91164c1f59r98,lp91164c1f59r148,lp91164c1f59r182,lp91164c1f59r150,lp91164c1f59r151,lp91164c1f59r149],[2,2405521622,1832879684,35145843332,41673900796,12050165416,9037628062,9037628062,60000000200,2259405616,21419761054,15062702770,8786778982,3098776049,417313488,27112868186,79827749592,-60000000000,1034763456]⟩,⟨[lp91164c1f59r136,lp91164c1f59r84,lp91164c1f59r137,lp91164c1f59r63,lp91164c1f59r21,lp91164c1f59r170,lp91164c1f59r16,lp91164c1f59r147,lp91164c1f59r72,lp91164c1f59r66,lp91164c1f59r67,lp91164c1f59r174,lp91164c1f59r139,lp91164c1f59r98,lp91164c1f59r148,lp91164c1f59r182,lp91164c1f59r152,lp91164c1f59r153,lp91164c1f59r149],[2,2405521622,1832879684,35145843332,41673900796,12050165416,9037628062,9037628062,60000000200,2259405616,21419761054,15062702770,8786778982,3098776049,417313488,27112868186,-59827749592,20000000000,1034763456]⟩,⟨[lp91164c1f59r136,lp91164c1f59r84,lp91164c1f59r137,lp91164c1f59r63,lp91164c1f59r21,lp91164c1f59r170,lp91164c1f59r16,lp91164c1f59r147,lp91164c1f59r72,lp91164c1f59r66,lp91164c1f59r67,lp91164c1f59r174,lp91164c1f59r139,lp91164c1f59r98,lp91164c1f59r148,lp91164c1f59r182,lp91164c1f59r154,lp91164c1f59r155,lp91164c1f59r149],[2,2405521622,1832879684,35145843332,41673900796,12050165416,9037628062,9037628062,60000000200,2259405616,21419761054,15062702770,8786778982,3098776049,417313488,27112868186,19827749592,60000000000,1034763456]⟩,⟨[lp91164c1f59r136,lp91164c1f59r137,lp91164c1f59r63,lp91164c1f59r21,lp91164c1f59r16,lp91164c1f59r147,lp91164c1f59r72,lp91164c1f59r66,lp91164c1f59r67,lp91164c1f59r68,lp91164c1f59r174,lp91164c1f59r138,lp91164c1f59r76,lp91164c1f59r183,lp91164c1f59r157,lp91164c1f59r129,lp91164c1f59r73,lp91164c1f59r149,lp91164c1f59r182],[1,916439842,21966311157,17142858000,4285715000,4285715000,30000000100,1129702808,10709880527,15977356845,12857137000,30000000000,39680775765,1165495155,208656744,806868277,1202760811,517381728,12857137000]⟩,⟨[lp91164c1f59r136,lp91164c1f59r84,lp91164c1f59r137,lp91164c1f59r21,lp91164c1f59r72,lp91164c1f59r67,lp91164c1f59r171,lp91164c1f59r80,lp91164c1f59r174,lp91164c1f59r138,lp91164c1f59r76,lp91164c1f59r139,lp91164c1f59r183,lp91164c1f59r184,lp91164c1f59r185,lp91164c1f59r157,lp91164c1f59r134,lp91164c1f59r149],[2,2405521622,1832879684,47699020288,60000000200,2214815323,2259405616,19204945731,2259405616,60000000000,50203938612,57740588384,24601925392,11548560454,27112883392,417313488,7190789678,1034763456]⟩,⟨[lp91164c1f59r136,lp91164c1f59r84,lp91164c1f59r137,lp91164c1f59r21,lp91164c1f59r72,lp91164c1f59r67,lp91164c1f59r171,lp91164c1f59r80,lp91164c1f59r174,lp91164c1f59r138,lp91164c1f59r76,lp91164c1f59r139,lp91164c1f59r183,lp91164c1f59r184,lp91164c1f59r185,lp91164c1f59r186,lp91164c1f59r85,lp91164c1f59r149],[2,2405521622,1832879684,47699020288,60000000200,2214815323,2259405616,19204945731,2259405616,60000000000,50203938612,57740588384,24601925392,11548560454,27112883392,5938849214,417313488,1034763456]⟩]
+private theorem lp91164c1f59k13:FQ.allOk 18 lp91164c1f59c13=true:=by decide +kernel
+@[reducible] private noncomputable def lp91164c1f59c14:List FQ.C:=[⟨[lp91164c1f59r136,lp91164c1f59r84,lp91164c1f59r137,lp91164c1f59r21,lp91164c1f59r72,lp91164c1f59r67,lp91164c1f59r171,lp91164c1f59r80,lp91164c1f59r174,lp91164c1f59r138,lp91164c1f59r76,lp91164c1f59r139,lp91164c1f59r183,lp91164c1f59r184,lp91164c1f59r185,lp91164c1f59r187,lp91164c1f59r148,lp91164c1f59r149],[2,2405521622,1832879684,47699020288,60000000200,2214815323,2259405616,19204945731,2259405616,60000000000,50203938612,57740588384,24601925392,11548560454,27112883392,5938849214,417313488,1034763456]⟩,⟨[lp91164c1f59r136,lp91164c1f59r62,lp91164c1f59r21,lp91164c1f59r16,lp91164c1f59r147,lp91164c1f59r72,lp91164c1f59r66,lp91164c1f59r67,lp91164c1f59r80,lp91164c1f59r87,lp91164c1f59r76,lp91164c1f59r139,lp91164c1f59r158,lp91164c1f59r73,lp91164c1f59r188,lp91164c1f59r189,lp91164c1f59r190,lp91164c1f59r191,lp91164c1f59r167],[6,180000000000,176233496012,16000,16000,180000000600,6778216848,20578146226,43681136936,48202051058,167934721520,131797866942,-17040423784,7216564866,5498639052,1251940464,67782170465,67782170465,3104290368]⟩,⟨[lp91164c1f59r136,lp91164c1f59r62,lp91164c1f59r21,lp91164c1f59r16,lp91164c1f59r147,lp91164c1f59r72,lp91164c1f59r66,lp91164c1f59r67,lp91164c1f59r80,lp91164c1f59r87,lp91164c1f59r76,lp91164c1f59r139,lp91164c1f59r158,lp91164c1f59r192,lp91164c1f59r74,lp91164c1f59r193,lp91164c1f59r190,lp91164c1f59r194,lp91164c1f59r195],[6,180000000000,176233496012,16000,16000,180000000600,6778216848,20578146226,43681136936,48202051058,167934721520,131797866942,-17040423784,7216564866,5498639052,1251940464,67782170465,67782170465,3104290368]⟩,⟨[lp91164c1f59r136,lp91164c1f59r62,lp91164c1f59r21,lp91164c1f59r16,lp91164c1f59r147,lp91164c1f59r72,lp91164c1f59r66,lp91164c1f59r67,lp91164c1f59r80,lp91164c1f59r87,lp91164c1f59r139,lp91164c1f59r158,lp91164c1f59r160,lp91164c1f59r192,lp91164c1f59r196,lp91164c1f59r163,lp91164c1f59r190,lp91164c1f59r197,lp91164c1f59r198],[6,180000000000,176233496012,16000,16000,180000000600,6778216848,20578146226,43681136936,48202051058,131797866942,-17040423784,103193960340,7216564866,5498639052,1251940464,67782170465,67782170465,3104290368]⟩,⟨[lp91164c1f59r136,lp91164c1f59r62,lp91164c1f59r137,lp91164c1f59r23,lp91164c1f59r170,lp91164c1f59r16,lp91164c1f59r147,lp91164c1f59r72,lp91164c1f59r66,lp91164c1f59r67,lp91164c1f59r174,lp91164c1f59r76,lp91164c1f59r139,lp91164c1f59r199,lp91164c1f59r200,lp91164c1f59r129,lp91164c1f59r73,lp91164c1f59r201,lp91164c1f59r149],[2,60000000000,1832879684,137572168836,24853456104,34644209438,34644209438,60000000200,2259405616,21419761054,15062702770,45434330968,43932622314,64016453440,-39916158874,15902066737,2405521622,417313488,1034763456]⟩,⟨[lp91164c1f59r136,lp91164c1f59r62,lp91164c1f59r84,lp91164c1f59r137,lp91164c1f59r63,lp91164c1f59r21,lp91164c1f59r170,lp91164c1f59r16,lp91164c1f59r147,lp91164c1f59r72,lp91164c1f59r66,lp91164c1f59r67,lp91164c1f59r174,lp91164c1f59r76,lp91164c1f59r139,lp91164c1f59r200,lp91164c1f59r202,lp91164c1f59r77,lp91164c1f59r195],[2,60000000000,2405521622,1832879684,35145843332,41673900796,12050165416,9037628062,9037628062,60000000200,2259405616,21419761054,15062702770,19827749592,8786778982,-27112868186,3098776049,417313488,1034763456]⟩,⟨[lp91164c1f59r136,lp91164c1f59r62,lp91164c1f59r63,lp91164c1f59r21,lp91164c1f59r170,lp91164c1f59r16,lp91164c1f59r147,lp91164c1f59r72,lp91164c1f59r66,lp91164c1f59r67,lp91164c1f59r174,lp91164c1f59r76,lp91164c1f59r139,lp91164c1f59r200,lp91164c1f59r203,lp91164c1f59r73,lp91164c1f59r188,lp91164c1f59r204,lp91164c1f59r198],[2,60000000000,35145843332,41673900796,12050165416,9037628062,9037628062,60000000200,2259405616,21419761054,15062702770,19827749592,8786778982,-27112868186,3098776049,2405521622,1832879684,417313488,1034763456]⟩,⟨[lp91164c1f59r136,lp91164c1f59r62,lp91164c1f59r84,lp91164c1f59r23,lp91164c1f59r170,lp91164c1f59r16,lp91164c1f59r147,lp91164c1f59r72,lp91164c1f59r66,lp91164c1f59r67,lp91164c1f59r174,lp91164c1f59r76,lp91164c1f59r139,lp91164c1f59r200,lp91164c1f59r165,lp91164c1f59r74,lp91164c1f59r166,lp91164c1f59r167,lp91164c1f59r205],[2,60000000000,2405521622,137572168836,88869909544,34644209438,34644209438,60000000200,2259405616,21419761054,15062702770,173467237848,43932622314,-103932612314,15902066737,1832879684,417313488,1034763456,128032906880]⟩,⟨[lp91164c1f59r136,lp91164c1f59r62,lp91164c1f59r84,lp91164c1f59r63,lp91164c1f59r21,lp91164c1f59r16,lp91164c1f59r147,lp91164c1f59r72,lp91164c1f59r66,lp91164c1f59r125,lp91164c1f59r76,lp91164c1f59r200,lp91164c1f59r165,lp91164c1f59r74,lp91164c1f59r166,lp91164c1f59r167,lp91164c1f59r169,lp91164c1f59r131,lp91164c1f59r180],[2,60000000000,2405521622,43932622314,32887121814,9037628062,9037628062,60000000200,2259405616,45188108310,19827749592,-27112868186,3098776049,1832879684,417313488,1034763456,23849481752,21419761054,27112868186]⟩,⟨[lp91164c1f59r136,lp91164c1f59r62,lp91164c1f59r84,lp91164c1f59r21,lp91164c1f59r16,lp91164c1f59r147,lp91164c1f59r72,lp91164c1f59r66,lp91164c1f59r67,lp91164c1f59r76,lp91164c1f59r139,lp91164c1f59r200,lp91164c1f59r165,lp91164c1f59r74,lp91164c1f59r166,lp91164c1f59r167,lp91164c1f59r178,lp91164c1f59r179,lp91164c1f59r144],[2,60000000000,2405521622,76819744128,9037628062,9037628062,60000000200,2259405616,21419761054,19827749592,43932622314,-27112868186,3098776049,1832879684,417313488,1034763456,-20083140562,-27112868186,45188108310]⟩,⟨[lp91164c1f59r136,lp91164c1f59r62,lp91164c1f59r137,lp91164c1f59r63,lp91164c1f59r21,lp91164c1f59r72,lp91164c1f59r174,lp91164c1f59r139,lp91164c1f59r206,lp91164c1f59r200,lp91164c1f59r207,lp91164c1f59r160,lp91164c1f59r208,lp91164c1f59r73,lp91164c1f59r85,lp91164c1f59r209,lp91164c1f59r210,lp91164c1f59r149],[42,1260000000000,38490473364,1560485883684,347402869668,1260000004200,158158365050,469208048750,869871274160,2688693047110,158158365050,2620258719960,-504295976982,50515954062,8763583248,18573207885,28874310051,21730032576]⟩,⟨[lp91164c1f59r136,lp91164c1f59r62,lp91164c1f59r137,lp91164c1f59r170,lp91164c1f59r72,lp91164c1f59r80,lp91164c1f59r76,lp91164c1f59r206,lp91164c1f59r200,lp91164c1f59r207,lp91164c1f59r208,lp91164c1f59r73,lp91164c1f59r85,lp91164c1f59r108,lp91164c1f59r211,lp91164c1f59r149,lp91164c1f59r212,lp91164c1f59r213],[2,60000000000,1832879684,59999990000,60000000200,22594054155,45952224040,8245167574,-23684770262,12105069246,-1420037982,2405521622,417313488,1174293101,11579717016,1034763456,75337223920,2259405616]⟩,⟨[lp91164c1f59r136,lp91164c1f59r62,lp91164c1f59r137,lp91164c1f59r72,lp91164c1f59r80,lp91164c1f59r139,lp91164c1f59r200,lp91164c1f59r160,lp91164c1f59r208,lp91164c1f59r73,lp91164c1f59r85,lp91164c1f59r108,lp91164c1f59r214,lp91164c1f59r215,lp91164c1f59r149,lp91164c1f59r216,lp91164c1f59r217,lp91164c1f59r169],[62,1860000000000,56819270204,1860000006200,700415678805,1271535283104,1864009455800,4794356501780,-789624860562,74571170282,12936718128,36403086131,1118405772680,74560368312,32077667136,1028029764050,79079162528,588464530896]⟩,⟨[lp91164c1f59r136,lp91164c1f59r62,lp91164c1f59r137,lp91164c1f59r63,lp91164c1f59r21,lp91164c1f59r72,lp91164c1f59r80,lp91164c1f59r139,lp91164c1f59r200,lp91164c1f59r160,lp91164c1f59r208,lp91164c1f59r73,lp91164c1f59r85,lp91164c1f59r108,lp91164c1f59r214,lp91164c1f59r149,lp91164c1f59r216,lp91164c1f59r218],[2,60000000000,1832879684,29120736624,120000000000,60000000200,22594054155,59999994000,8000,34398002780,-1420037982,2405521622,417313488,1174293101,8000,1034763456,45188116310,2259405616]⟩,⟨[lp91164c1f59r136,lp91164c1f59r62,lp91164c1f59r137,lp91164c1f59r79,lp91164c1f59r72,lp91164c1f59r80,lp91164c1f59r206,lp91164c1f59r200,lp91164c1f59r219,lp91164c1f59r160,lp91164c1f59r208,lp91164c1f59r73,lp91164c1f59r85,lp91164c1f59r108,lp91164c1f59r220,lp91164c1f59r221,lp91164c1f59r169,lp91164c1f59r149],[6,180000000000,5498639052,20711008240,180000000600,67782162465,79079192510,203346493290,12030,193570225000,-38151198186,7216564866,1251940464,3522879303,32007918264,3389108424,279790068744,3104290368]⟩,⟨[lp91164c1f59r136,lp91164c1f59r62,lp91164c1f59r137,lp91164c1f59r63,lp91164c1f59r23,lp91164c1f59r72,lp91164c1f59r80,lp91164c1f59r139,lp91164c1f59r206,lp91164c1f59r200,lp91164c1f59r160,lp91164c1f59r208,lp91164c1f59r73,lp91164c1f59r85,lp91164c1f59r108,lp91164c1f59r222,lp91164c1f59r223,lp91164c1f59r149],[2,60000000000,1832879684,56485101048,96902947116,60000000200,22594054155,156902941116,56485143060,158158405110,124774224760,-24014094142,2405521622,417313488,1174293101,22594052150,2259405616,1034763456]⟩]
+private theorem lp91164c1f59k14:FQ.allOk 18 lp91164c1f59c14=true:=by decide +kernel
+@[reducible] private noncomputable def lp91164c1f59c15:List FQ.C:=[⟨[lp91164c1f59r136,lp91164c1f59r62,lp91164c1f59r84,lp91164c1f59r137,lp91164c1f59r63,lp91164c1f59r21,lp91164c1f59r72,lp91164c1f59r174,lp91164c1f59r139,lp91164c1f59r206,lp91164c1f59r200,lp91164c1f59r207,lp91164c1f59r160,lp91164c1f59r187,lp91164c1f59r224,lp91164c1f59r209,lp91164c1f59r210,lp91164c1f59r149],[42,1260000000000,50515954062,38490473364,1560485883684,347402869668,1260000004200,158158365050,469208048750,869871274160,2688693047110,158158365050,2620258719960,504295976982,8763583248,18573207885,28874310051,21730032576]⟩,⟨[lp91164c1f59r136,lp91164c1f59r62,lp91164c1f59r84,lp91164c1f59r137,lp91164c1f59r63,lp91164c1f59r23,lp91164c1f59r72,lp91164c1f59r80,lp91164c1f59r139,lp91164c1f59r200,lp91164c1f59r207,lp91164c1f59r160,lp91164c1f59r187,lp91164c1f59r224,lp91164c1f59r108,lp91164c1f59r214,lp91164c1f59r215,lp91164c1f59r149],[6,180000000000,7216564866,5498639052,79079078504,177738576508,180000000600,67782162465,41421740348,45188132330,79079204540,193570225000,38151198186,1251940464,3522879303,11297048090,3389108424,3104290368]⟩,⟨[lp91164c1f59r136,lp91164c1f59r62,lp91164c1f59r84,lp91164c1f59r137,lp91164c1f59r79,lp91164c1f59r72,lp91164c1f59r80,lp91164c1f59r206,lp91164c1f59r200,lp91164c1f59r219,lp91164c1f59r160,lp91164c1f59r187,lp91164c1f59r224,lp91164c1f59r108,lp91164c1f59r220,lp91164c1f59r221,lp91164c1f59r169,lp91164c1f59r149],[6,180000000000,7216564866,5498639052,20711008240,180000000600,67782162465,79079192510,203346493290,12030,193570225000,38151198186,1251940464,3522879303,32007918264,3389108424,279790068744,3104290368]⟩,⟨[lp91164c1f59r136,lp91164c1f59r62,lp91164c1f59r84,lp91164c1f59r137,lp91164c1f59r63,lp91164c1f59r23,lp91164c1f59r72,lp91164c1f59r80,lp91164c1f59r139,lp91164c1f59r206,lp91164c1f59r200,lp91164c1f59r160,lp91164c1f59r187,lp91164c1f59r224,lp91164c1f59r108,lp91164c1f59r222,lp91164c1f59r223,lp91164c1f59r149],[2,60000000000,2405521622,1832879684,56485101048,96902947116,60000000200,22594054155,156902941116,56485143060,158158405110,124774224760,24014094142,417313488,1174293101,22594052150,2259405616,1034763456]⟩,⟨[lp91164c1f59r136,lp91164c1f59r62,lp91164c1f59r84,lp91164c1f59r137,lp91164c1f59r63,lp91164c1f59r21,lp91164c1f59r72,lp91164c1f59r174,lp91164c1f59r139,lp91164c1f59r206,lp91164c1f59r200,lp91164c1f59r207,lp91164c1f59r160,lp91164c1f59r148,lp91164c1f59r225,lp91164c1f59r209,lp91164c1f59r210,lp91164c1f59r149],[42,1260000000000,50515954062,38490473364,1560485883684,347402869668,1260000004200,158158365050,469208048750,869871274160,2688693047110,158158365050,2620258719960,8763583248,504295976982,18573207885,28874310051,21730032576]⟩,⟨[lp91164c1f59r136,lp91164c1f59r62,lp91164c1f59r84,lp91164c1f59r137,lp91164c1f59r63,lp91164c1f59r23,lp91164c1f59r72,lp91164c1f59r80,lp91164c1f59r139,lp91164c1f59r200,lp91164c1f59r207,lp91164c1f59r160,lp91164c1f59r148,lp91164c1f59r225,lp91164c1f59r108,lp91164c1f59r214,lp91164c1f59r215,lp91164c1f59r149],[6,180000000000,7216564866,5498639052,79079078504,177738576508,180000000600,67782162465,41421740348,45188132330,79079204540,193570225000,1251940464,38151198186,3522879303,11297048090,3389108424,3104290368]⟩,⟨[lp91164c1f59r136,lp91164c1f59r62,lp91164c1f59r84,lp91164c1f59r137,lp91164c1f59r79,lp91164c1f59r72,lp91164c1f59r80,lp91164c1f59r206,lp91164c1f59r200,lp91164c1f59r219,lp91164c1f59r160,lp91164c1f59r148,lp91164c1f59r225,lp91164c1f59r108,lp91164c1f59r220,lp91164c1f59r221,lp91164c1f59r169,lp91164c1f59r149],[6,180000000000,7216564866,5498639052,20711008240,180000000600,67782162465,79079192510,203346493290,12030,193570225000,1251940464,38151198186,3522879303,32007918264,3389108424,279790068744,3104290368]⟩,⟨[lp91164c1f59r136,lp91164c1f59r62,lp91164c1f59r84,lp91164c1f59r137,lp91164c1f59r63,lp91164c1f59r23,lp91164c1f59r72,lp91164c1f59r80,lp91164c1f59r139,lp91164c1f59r206,lp91164c1f59r200,lp91164c1f59r160,lp91164c1f59r148,lp91164c1f59r225,lp91164c1f59r108,lp91164c1f59r222,lp91164c1f59r223,lp91164c1f59r149],[2,60000000000,2405521622,1832879684,56485101048,96902947116,60000000200,22594054155,156902941116,56485143060,158158405110,124774224760,417313488,24014094142,1174293101,22594052150,2259405616,1034763456]⟩,⟨[lp91164c1f59r136,lp91164c1f59r84,lp91164c1f59r137,lp91164c1f59r63,lp91164c1f59r21,lp91164c1f59r23,lp91164c1f59r170,lp91164c1f59r16,lp91164c1f59r147,lp91164c1f59r72,lp91164c1f59r66,lp91164c1f59r67,lp91164c1f59r174,lp91164c1f59r200,lp91164c1f59r207,lp91164c1f59r226,lp91164c1f59r151,lp91164c1f59r204,lp91164c1f59r227],[3,3608282433,2749319526,65898933471,61725786917,11610039919,5680143928,4260113946,4260113946,90000000300,3389108424,32129641581,22594054155,-28274198083,15493880245,-94951415996,-90000000000,625970232,1552145184]⟩,⟨[lp91164c1f59r136,lp91164c1f59r84,lp91164c1f59r137,lp91164c1f59r63,lp91164c1f59r21,lp91164c1f59r23,lp91164c1f59r170,lp91164c1f59r16,lp91164c1f59r147,lp91164c1f59r72,lp91164c1f59r66,lp91164c1f59r67,lp91164c1f59r174,lp91164c1f59r200,lp91164c1f59r207,lp91164c1f59r152,lp91164c1f59r153,lp91164c1f59r204,lp91164c1f59r227],[3,3608282433,2749319526,65898933471,61725786917,11610039919,5680143928,4260113946,4260113946,90000000300,3389108424,32129641581,22594054155,-28274198083,15493880245,-64951415996,30000000000,625970232,1552145184]⟩,⟨[lp91164c1f59r136,lp91164c1f59r84,lp91164c1f59r137,lp91164c1f59r63,lp91164c1f59r21,lp91164c1f59r23,lp91164c1f59r170,lp91164c1f59r16,lp91164c1f59r147,lp91164c1f59r72,lp91164c1f59r66,lp91164c1f59r67,lp91164c1f59r174,lp91164c1f59r200,lp91164c1f59r207,lp91164c1f59r154,lp91164c1f59r155,lp91164c1f59r204,lp91164c1f59r227],[3,3608282433,2749319526,65898933471,61725786917,11610039919,5680143928,4260113946,4260113946,90000000300,3389108424,32129641581,22594054155,-28274198083,15493880245,4951415996,90000000000,625970232,1552145184]⟩]
+private theorem lp91164c1f59k15:FQ.allOk 18 lp91164c1f59c15=true:=by decide +kernel
+@[reducible] private noncomputable def lp91164c1f59c16:List FQ.C:=[⟨[lp91164c1f59r136,lp91164c1f59r62,lp91164c1f59r63,lp91164c1f59r21,lp91164c1f59r170,lp91164c1f59r16,lp91164c1f59r147,lp91164c1f59r72,lp91164c1f59r66,lp91164c1f59r67,lp91164c1f59r174,lp91164c1f59r76,lp91164c1f59r139,lp91164c1f59r158,lp91164c1f59r73,lp91164c1f59r188,lp91164c1f59r189,lp91164c1f59r228,lp91164c1f59r229,lp91164c1f59r167],[4,120000000000,70291686664,83347801592,24100330832,18075256124,18075256124,120000000400,4518811232,42839522108,30125405540,39655499184,17573557964,24790208392,4811043244,3665759368,834626976,13556434093,13556434093,2069526912]⟩,⟨[lp91164c1f59r136,lp91164c1f59r62,lp91164c1f59r63,lp91164c1f59r21,lp91164c1f59r170,lp91164c1f59r16,lp91164c1f59r147,lp91164c1f59r72,lp91164c1f59r66,lp91164c1f59r67,lp91164c1f59r174,lp91164c1f59r76,lp91164c1f59r139,lp91164c1f59r158,lp91164c1f59r192,lp91164c1f59r74,lp91164c1f59r193,lp91164c1f59r228,lp91164c1f59r230,lp91164c1f59r195],[4,120000000000,70291686664,83347801592,24100330832,18075256124,18075256124,120000000400,4518811232,42839522108,30125405540,39655499184,17573557964,24790208392,4811043244,3665759368,834626976,13556434093,13556434093,2069526912]⟩,⟨[lp91164c1f59r136,lp91164c1f59r62,lp91164c1f59r63,lp91164c1f59r21,lp91164c1f59r170,lp91164c1f59r16,lp91164c1f59r147,lp91164c1f59r72,lp91164c1f59r66,lp91164c1f59r67,lp91164c1f59r174,lp91164c1f59r76,lp91164c1f59r139,lp91164c1f59r158,lp91164c1f59r192,lp91164c1f59r196,lp91164c1f59r163,lp91164c1f59r228,lp91164c1f59r231,lp91164c1f59r198],[4,120000000000,70291686664,83347801592,24100330832,18075256124,18075256124,120000000400,4518811232,42839522108,30125405540,39655499184,17573557964,24790208392,4811043244,3665759368,834626976,13556434093,13556434093,2069526912]⟩,⟨[lp91164c1f59r136,lp91164c1f59r62,lp91164c1f59r63,lp91164c1f59r21,lp91164c1f59r64,lp91164c1f59r16,lp91164c1f59r147,lp91164c1f59r72,lp91164c1f59r66,lp91164c1f59r67,lp91164c1f59r68,lp91164c1f59r174,lp91164c1f59r139,lp91164c1f59r158,lp91164c1f59r232,lp91164c1f59r233,lp91164c1f59r160,lp91164c1f59r163,lp91164c1f59r228,lp91164c1f59r164],[3,90000000000,35236592755,95231917880,25398157405,8476810612,8476810612,90000000300,3389108424,32129641581,8509061043,25430407836,30662340716,8433393332,3608282433,2749319526,736164498,625970232,6357601959,1552145184]⟩,⟨[lp91164c1f59r136,lp91164c1f59r21,lp91164c1f59r16,lp91164c1f59r147,lp91164c1f59r72,lp91164c1f59r66,lp91164c1f59r67,lp91164c1f59r80,lp91164c1f59r87,lp91164c1f59r138,lp91164c1f59r139,lp91164c1f59r158,lp91164c1f59r234,lp91164c1f59r235,lp91164c1f59r150,lp91164c1f59r236,lp91164c1f59r237,lp91164c1f59r190,lp91164c1f59r197,lp91164c1f59r238],[6,176233496012,16000,16000,180000000600,6778216848,20578146226,43681136936,48202051058,180000000000,131797866942,-17040423784,7216564866,5498639052,167524463844,3104290368,1251940464,64026349073,45102564419,3755821392]⟩,⟨[lp91164c1f59r136,lp91164c1f59r21,lp91164c1f59r16,lp91164c1f59r147,lp91164c1f59r72,lp91164c1f59r66,lp91164c1f59r67,lp91164c1f59r68,lp91164c1f59r133,lp91164c1f59r138,lp91164c1f59r139,lp91164c1f59r158,lp91164c1f59r159,lp91164c1f59r235,lp91164c1f59r150,lp91164c1f59r236,lp91164c1f59r237,lp91164c1f59r239,lp91164c1f59r240,lp91164c1f59r238],[6,200334521541,16000,16000,180000000600,6778216848,64259283162,72339020304,103951672617,180000000000,131797866942,-17040423784,24101025529,5498639052,167524463844,3104290368,1251940464,7216564866,11707219788,3755821392]⟩]
+private theorem lp91164c1f59k16:FQ.allOk 19 lp91164c1f59c16=true:=by decide +kernel
+@[reducible] private noncomputable def lp91164c1f59c17:List FQ.C:=[⟨[lp91164c1f59r136,lp91164c1f59r63,lp91164c1f59r21,lp91164c1f59r170,lp91164c1f59r16,lp91164c1f59r147,lp91164c1f59r72,lp91164c1f59r66,lp91164c1f59r67,lp91164c1f59r174,lp91164c1f59r138,lp91164c1f59r139,lp91164c1f59r241,lp91164c1f59r188,lp91164c1f59r232,lp91164c1f59r233,lp91164c1f59r150,lp91164c1f59r242,lp91164c1f59r243,lp91164c1f59r228,lp91164c1f59r244],[4,70291686664,83347801592,24100330832,5680151928,5680151928,120000000400,4518811232,42839522108,30125405540,120000000000,17573557964,12395104196,1563303271,4811043244,2102456097,159655499184,2069526912,834626976,11052553165,2503880928]⟩,⟨[lp91164c1f59r136,lp91164c1f59r63,lp91164c1f59r21,lp91164c1f59r245,lp91164c1f59r16,lp91164c1f59r147,lp91164c1f59r72,lp91164c1f59r66,lp91164c1f59r67,lp91164c1f59r68,lp91164c1f59r174,lp91164c1f59r138,lp91164c1f59r158,lp91164c1f59r159,lp91164c1f59r232,lp91164c1f59r233,lp91164c1f59r150,lp91164c1f59r242,lp91164c1f59r243,lp91164c1f59r228,lp91164c1f59r246],[15,329494667355,241982971500,102584919,62874152342,62874152342,450000001500,16945542120,160648207905,228802727295,189237846540,450000000000,83557504900,4632749546,18041412165,13746597630,608049006150,7760725920,3129851160,47309461635,9389553480]⟩,⟨[lp91164c1f59r136,lp91164c1f59r63,lp91164c1f59r21,lp91164c1f59r72,lp91164c1f59r66,lp91164c1f59r67,lp91164c1f59r68,lp91164c1f59r174,lp91164c1f59r138,lp91164c1f59r139,lp91164c1f59r158,lp91164c1f59r241,lp91164c1f59r232,lp91164c1f59r233,lp91164c1f59r150,lp91164c1f59r247,lp91164c1f59r237,lp91164c1f59r246,lp91164c1f59r248,lp91164c1f59r228],[6,105527518502,114628711670,180000000600,6778216848,64259283162,62087978790,65884101240,180000000000,26270348440,-17040455784,21961383080,7216564866,5498639052,233408565084,3104290368,1251940464,12878752765,6670172029,16471025310]⟩,⟨[lp91164c1f59r136,lp91164c1f59r63,lp91164c1f59r21,lp91164c1f59r72,lp91164c1f59r66,lp91164c1f59r67,lp91164c1f59r68,lp91164c1f59r174,lp91164c1f59r133,lp91164c1f59r138,lp91164c1f59r158,lp91164c1f59r241,lp91164c1f59r159,lp91164c1f59r232,lp91164c1f59r233,lp91164c1f59r150,lp91164c1f59r247,lp91164c1f59r237,lp91164c1f59r249,lp91164c1f59r228],[3,65898933471,50746768725,90000000300,3389108424,32129641581,43666320705,32942050620,6311165655,90000000000,-8520227892,10980691540,6567587110,3608282433,2749319526,116704282542,1552145184,625970232,3104290368,8235512655]⟩]
+private theorem lp91164c1f59k17:FQ.allOk 20 lp91164c1f59c17=true:=by decide +kernel
 end
-
-section
-set_option linter.all false
-
-namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
-set_option autoImplicit false
-set_option maxHeartbeats 49000000
-set_option maxRecDepth 7200
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
-theorem pay71PriceProofG12863x189hh0u0r1:MixRules62 .psi 128 ⟨3011892738,2600947939,-3258174469,579315896,2055243867,-2634559363,-463904892,0,30000000000,4365491133,65281437,96809596,-1113686091,10,109956181,0,2443975⟩ 108644299:=by
- constructor
- ·intro k r e w a H c b v i p T u z L xT yT yW h lev hb0 hz cost mix
-  norm_num[Level53] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
-  simp only[Zero,TSpec62,psiSpec] at mix
-  change Zero45 _ _ _ _ _ at cost
-  rcases cost with ⟨z0x0,z0x1,z0x2,z0x3⟩|⟨z0x0,z0x1⟩|⟨z0x0,z0x1⟩|⟨z0x0,z0x1⟩|⟨z0x0,z0x1⟩
-  ·rcases mix with ⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3,d0x4⟩|⟨d0x0,d0x1⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1⟩
-   ·linarith only[h.q.hc,h.q.hi,h.q.hs,h.bi,h.cz,h.pay.pos,h.pay.pole.1,un,ue,ezr,erz,z0x0,z0x1,z0x3,d0x3]
-   ·linarith only[h.q.hc,h.q.hi,h.q.hs,h.bi,h.pay.pos,h.pay.pole.1,un,ue,ezr,erz,z0x0,z0x1,z0x3,d0x3,d0x4]
-   ·linarith only[z0x0,d0x0]
-   ·linarith only[z0x0,d0x0]
-   ·linarith only[z0x0,d0x0]
-   ·linarith only[z0x0,d0x0]
-   ·linarith only[z0x0,d0x0]
-   ·linarith only[z0x0,d0x0]
-  ·rcases h.fix with d0x0|⟨d0x0,d0x1,d0x2⟩
-   ·rcases mix with ⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3,d1x4⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1⟩
-    ·linarith only[z0x0,d1x0]
-    ·linarith only[z0x0,d1x0]
-    ·rcases h.zeros60 with ⟨d2x0,d2x1⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3⟩
-     ·linarith only[d0x0,d2x0]
-     ·linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.q.hv.2,h.bi,h.cz,h.limit,ut,rb,ez,ezr,z0x0,z0x1,d0x0,d1x1,d2x1]
-     ·rcases h.zero67plus with d3x0|d3x0|d3x0|d3x0|⟨d3x0,d3x1⟩|d3x0|d3x0|d3x0
-      ·linarith only[d0x0,d3x0]
-      ·linarith only[d2x1,d3x0]
-      ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hr,h.bi,h.cz,ut,erz,z0x0,z0x1,d0x0,d1x1,d2x2,d2x3,d3x0]
-      ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,z0x1,d0x0,d1x1,d3x0]
-      ·linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,h.pay.pole.1,un,ezr,erz,z0x0,z0x1,d1x1,d3x0]
-      ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,ut,erz,z0x0,z0x1,d0x0,d1x1,d2x2,d3x0]
-      ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,z0x1,d0x0,d1x1,d3x0]
-      ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hr,h.bi,h.cz,h.limit,ut,ez,erz,z0x0,z0x1,d0x0,d1x1,d3x0]
-     ·rcases h.zero66 with d3x0|d3x0|d3x0|d3x0
-      ·linarith only[d0x0,d3x0]
-      ·linarith only[d2x1,d3x0]
-      ·rcases h.zero67plus with d4x0|d4x0|d4x0|d4x0|⟨d4x0,d4x1⟩|d4x0|d4x0|d4x0
-       ·linarith only[d0x0,d4x0]
-       ·linarith only[d2x1,d4x0]
-       ·rcases h.zero67 with d5x0|d5x0|d5x0|⟨d5x0,d5x1⟩|d5x0|d5x0|d5x0
-        ·linarith only[d0x0,d5x0]
-        ·linarith only[d2x1,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hr,h.bi,h.cz,ut,erz,hz.hw,z0x0,z0x1,d0x0,d1x1,d2x3,d4x0,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.hr,h.bi,h.cz,ut,ezr,erz,z0x0,z0x1,d0x0,d1x1,d2x3,d3x0,d4x0,d5x1]
-        ·linarith only[h.q.hc,h.q.hL,h.q.hr,h.bi,h.cz,ut,ezr,erz,z0x0,z0x1,d0x0,d1x1,d2x3,d3x0,d4x0,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.hr,h.bi,h.cz,ut,ezr,erz,z0x0,z0x1,d0x0,d1x1,d2x3,d3x0,d4x0,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.hr,h.bi,h.cz,ut,ezr,erz,z0x0,z0x1,d0x0,d1x1,d2x3,d3x0,d4x0,d5x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,hz.hw,z0x0,z0x1,d0x0,d1x1,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,h.pay.pole.1,un,ezr,erz,z0x0,z0x1,d1x1,d3x0,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,ut,erz,z0x0,z0x1,d0x0,d1x1,d2x3,d3x0,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,z0x1,d0x0,d1x1,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,z0x1,d0x0,d1x1,d4x0]
-      ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hi,h.q.hv.1,h.bi,h.cz,h.pay.pole.1,un,ezr,erz,z0x0,z0x1,d1x1,d2x3,d3x0]
-     ·linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,ut,ez,erz,z0x0,z0x1,d0x0,d1x1,d2x2,d2x3]
-     ·rcases h.noGPay with d3x0|⟨d3x0,d3x1⟩|d3x0
-      ·linarith only[h.q.he.1,h.q.hv.1,h.q.hv.2,h.b0,h.so,az,hz.hw,z0x0,d3x0]
-      ·linarith only[d0x0,d3x0]
-      ·rcases h.zero67 with d4x0|d4x0|d4x0|⟨d4x0,d4x1⟩|d4x0|d4x0|d4x0
-       ·linarith only[d0x0,d4x0]
-       ·linarith only[d2x1,d4x0]
-       ·rcases h.zero67plus with d5x0|d5x0|d5x0|d5x0|⟨d5x0,d5x1⟩|d5x0|d5x0|d5x0
-        ·linarith only[d0x0,d5x0]
-        ·linarith only[d2x1,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hr,h.bi,h.cz,ut,erz,z0x0,z0x1,d0x0,d1x1,d2x3,d4x0,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hr,h.bi,h.cz,h.limit,ut,ez,erz,z0x0,z0x1,d0x0,d1x1,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hr,h.bi,h.cz,h.limit,ut,ez,erz,z0x0,z0x1,d0x0,d1x1,d5x1]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hr,h.bi,h.cz,ut,ez,erz,z0x0,z0x1,d0x0,d1x1,d2x3,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hr,h.bi,h.cz,h.limit,ut,ez,erz,z0x0,z0x1,d0x0,d1x1,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hr,h.bi,h.cz,h.limit,ut,ez,erz,z0x0,z0x1,d0x0,d1x1,d5x0]
-       ·rcases h.zero67plus with d5x0|d5x0|d5x0|d5x0|⟨d5x0,d5x1⟩|d5x0|d5x0|d5x0
-        ·linarith only[d0x0,d5x0]
-        ·linarith only[d2x1,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.hr,h.bi,h.cz,re,ut,ezr,erz,z0x0,z0x1,d0x0,d1x1,d2x3,d4x1,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hr,h.bi,h.cz,h.limit,ut,ez,erz,z0x0,z0x1,d0x0,d1x1,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,z0x1,d0x0,d1x1,d5x1]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,ut,erz,z0x0,z0x1,d0x0,d1x1,d2x3,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,z0x1,d0x0,d1x1,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,z0x1,d0x0,d1x1,d5x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,ut,erz,z0x0,z0x1,d0x0,d1x1,d2x3,d4x0]
-       ·rcases h.zero67plus with d5x0|d5x0|d5x0|d5x0|⟨d5x0,d5x1⟩|d5x0|d5x0|d5x0
-        ·linarith only[d0x0,d5x0]
-        ·linarith only[d2x1,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.hr,h.bi,h.cz,re,ut,ezr,erz,z0x0,z0x1,d0x0,d1x1,d2x3,d4x0,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hr,h.bi,h.cz,h.limit,ut,ez,erz,z0x0,z0x1,d0x0,d1x1,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,z0x1,d0x0,d1x1,d5x1]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,ut,erz,z0x0,z0x1,d0x0,d1x1,d2x3,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,z0x1,d0x0,d1x1,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,z0x1,d0x0,d1x1,d5x0]
-       ·rcases h.zero67plus with d5x0|d5x0|d5x0|d5x0|⟨d5x0,d5x1⟩|d5x0|d5x0|d5x0
-        ·linarith only[d0x0,d5x0]
-        ·linarith only[d2x1,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.hr,h.bi,h.cz,re,ut,ezr,erz,z0x0,z0x1,d0x0,d1x1,d2x3,d4x0,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hr,h.bi,h.cz,h.limit,ut,ez,erz,z0x0,z0x1,d0x0,d1x1,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,z0x1,d0x0,d1x1,d5x1]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,ut,erz,z0x0,z0x1,d0x0,d1x1,d2x3,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,z0x1,d0x0,d1x1,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,z0x1,d0x0,d1x1,d5x0]
-     ·rcases h.noGPay with d3x0|⟨d3x0,d3x1⟩|d3x0
-      ·linarith only[h.q.he.1,h.q.hv.1,h.q.hv.2,h.b0,h.so,az,hz.hw,z0x0,d3x0]
-      ·linarith only[d0x0,d3x0]
-      ·rcases h.zero67 with d4x0|d4x0|d4x0|⟨d4x0,d4x1⟩|d4x0|d4x0|d4x0
-       ·linarith only[d0x0,d4x0]
-       ·linarith only[d2x1,d4x0]
-       ·rcases h.zero67plus with d5x0|d5x0|d5x0|d5x0|⟨d5x0,d5x1⟩|d5x0|d5x0|d5x0
-        ·linarith only[d0x0,d5x0]
-        ·linarith only[d2x1,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hr,h.bi,h.cz,ut,erz,z0x0,z0x1,d0x0,d1x1,d2x3,d4x0,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hr,h.bi,h.cz,h.limit,ut,ez,erz,z0x0,z0x1,d0x0,d1x1,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hr,h.bi,h.cz,h.limit,ut,ez,erz,z0x0,z0x1,d0x0,d1x1,d5x1]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hr,h.bi,h.cz,ut,ez,erz,z0x0,z0x1,d0x0,d1x1,d2x3,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hr,h.bi,h.cz,h.limit,ut,ez,erz,z0x0,z0x1,d0x0,d1x1,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hr,h.bi,h.cz,h.limit,ut,ez,erz,z0x0,z0x1,d0x0,d1x1,d5x0]
-       ·rcases h.zero67plus with d5x0|d5x0|d5x0|d5x0|⟨d5x0,d5x1⟩|d5x0|d5x0|d5x0
-        ·linarith only[d0x0,d5x0]
-        ·linarith only[d2x1,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.hr,h.bi,h.cz,re,ut,ezr,erz,z0x0,z0x1,d0x0,d1x1,d2x3,d4x1,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hr,h.bi,h.cz,h.limit,ut,ez,erz,z0x0,z0x1,d0x0,d1x1,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,z0x1,d0x0,d1x1,d5x1]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,ut,erz,z0x0,z0x1,d0x0,d1x1,d2x3,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,z0x1,d0x0,d1x1,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,z0x1,d0x0,d1x1,d5x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,ut,erz,z0x0,z0x1,d0x0,d1x1,d2x3,d4x0]
-       ·rcases h.zero67plus with d5x0|d5x0|d5x0|d5x0|⟨d5x0,d5x1⟩|d5x0|d5x0|d5x0
-        ·linarith only[d0x0,d5x0]
-        ·linarith only[d2x1,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.hr,h.bi,h.cz,re,ut,ezr,erz,z0x0,z0x1,d0x0,d1x1,d2x3,d4x0,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hr,h.bi,h.cz,h.limit,ut,ez,erz,z0x0,z0x1,d0x0,d1x1,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,z0x1,d0x0,d1x1,d5x1]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,ut,erz,z0x0,z0x1,d0x0,d1x1,d2x3,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,z0x1,d0x0,d1x1,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,z0x1,d0x0,d1x1,d5x0]
-       ·rcases h.zero67plus with d5x0|d5x0|d5x0|d5x0|⟨d5x0,d5x1⟩|d5x0|d5x0|d5x0
-        ·linarith only[d0x0,d5x0]
-        ·linarith only[d2x1,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.hr,h.bi,h.cz,re,ut,ezr,erz,z0x0,z0x1,d0x0,d1x1,d2x3,d4x0,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hr,h.bi,h.cz,h.limit,ut,ez,erz,z0x0,z0x1,d0x0,d1x1,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,z0x1,d0x0,d1x1,d5x1]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,ut,erz,z0x0,z0x1,d0x0,d1x1,d2x3,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,z0x1,d0x0,d1x1,d5x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,z0x1,d0x0,d1x1,d5x0]
-    ·linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,ut,rb,ez,erz,z0x0,z0x1,d0x0,d1x1,d1x2]
-    ·linarith only[z0x0,d1x0]
-    ·linarith only[z0x0,d1x0]
-    ·linarith only[z0x0,d1x0]
-    ·linarith only[z0x0,d1x0]
-   ·rcases h.cash67 with d1x0|⟨d1x0,d1x1⟩
-    ·linarith only[d0x0,d1x0]
-    ·rcases mix with ⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3,d2x4⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.q.ha,h.bi,h.cz,h.pay.floor,ezr,erz,z0x0,z0x1,d1x1,d2x1]
-     ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.q.ha,h.bi,h.pay.floor,ezr,erz,z0x0,z0x1,d1x1,d2x1,d2x2]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-  ·rcases h.noGPay with d0x0|⟨d0x0,d0x1⟩|d0x0
-   ·linarith only[h.q.he.1,h.q.hv.1,h.q.hv.2,h.b0,h.so,az,hz.hw,z0x0,d0x0]
-   ·rcases h.cash67 with d1x0|⟨d1x0,d1x1⟩
-    ·linarith only[d0x0,d1x0]
-    ·rcases mix with ⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3,d2x4⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.q.ha,h.bi,h.cz,h.pay.floor,ezr,erz,z0x0,z0x1,d1x1,d2x1]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-   ·rcases h.zeros60 with ⟨d1x0,d1x1⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩
-    ·rcases h.cash67 with d2x0|⟨d2x0,d2x1⟩
-     ·linarith only[d1x0,d2x0]
-     ·rcases mix with ⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3,d3x4⟩|⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2⟩|⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2⟩|⟨d3x0,d3x1,d3x2⟩|⟨d3x0,d3x1⟩
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.ha,h.bi,h.cz,av,ez,ezr,erz,z0x0,z0x1,d0x0,d2x1,d3x1]
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[z0x0,d3x0]
-    ·rcases mix with ⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3,d2x4⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hv.1,h.bi,h.cz,h.limit,h.pay.pole.1,un,ez,ezr,z0x0,z0x1,d0x0,d1x1,d2x1]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-    ·rcases mix with ⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3,d2x4⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,z0x1,d1x0,d1x3,d2x1]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-    ·rcases mix with ⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3,d2x4⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hv.1,h.bi,h.cz,h.limit,h.pay.pole.1,un,ez,ezr,erz,z0x0,z0x1,d1x3,d2x1]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-    ·rcases mix with ⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3,d2x4⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,ut,ez,erz,z0x0,z0x1,d1x0,d1x2,d1x3,d2x1]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-    ·rcases mix with ⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3,d2x4⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hi,h.bi,h.cz,h.limit,h.pay.pole.1,un,ez,ezr,z0x0,z0x1,d0x0,d1x3,d2x1]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-    ·rcases mix with ⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3,d2x4⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hi,h.bi,h.cz,h.limit,h.pay.pole.1,un,ez,ezr,z0x0,z0x1,d0x0,d1x3,d2x1]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-  ·rcases h.noGPay with d0x0|⟨d0x0,d0x1⟩|d0x0
-   ·linarith only[h.q.he.1,h.q.hv.1,h.q.hv.2,h.b0,h.so,az,hz.hw,z0x0,d0x0]
-   ·rcases h.cash67 with d1x0|⟨d1x0,d1x1⟩
-    ·linarith only[d0x0,d1x0]
-    ·rcases mix with ⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3,d2x4⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hr,h.q.ha,h.bi,h.cz,h.pay.floor,ez,ezr,erz,z0x0,z0x1,d1x1,d2x1]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-   ·rcases h.zeros60 with ⟨d1x0,d1x1⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩
-    ·rcases h.cash67 with d2x0|⟨d2x0,d2x1⟩
-     ·linarith only[d1x0,d2x0]
-     ·rcases mix with ⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3,d3x4⟩|⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2⟩|⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2⟩|⟨d3x0,d3x1,d3x2⟩|⟨d3x0,d3x1⟩
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.ha,h.bi,h.cz,av,ezr,erz,z0x0,z0x1,d0x0,d2x1,d3x1]
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[z0x0,d3x0]
-    ·rcases mix with ⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3,d2x4⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hv.1,h.bi,h.cz,h.limit,h.pay.pole.1,un,ez,ezr,z0x0,z0x1,d0x0,d1x1,d2x1]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-    ·rcases mix with ⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3,d2x4⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,h.limit,ut,erz,z0x0,z0x1,d1x0,d1x3,d2x1]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-    ·rcases mix with ⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3,d2x4⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hv.1,h.bi,h.cz,h.limit,h.pay.pole.1,un,ez,ezr,erz,z0x0,z0x1,d1x3,d2x1]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-    ·rcases mix with ⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3,d2x4⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,ut,ez,erz,z0x0,z0x1,d1x0,d1x2,d1x3,d2x1]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-    ·rcases mix with ⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3,d2x4⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hi,h.bi,h.cz,h.limit,h.pay.pole.1,un,ez,ezr,z0x0,z0x1,d0x0,d1x3,d2x1]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-    ·rcases mix with ⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3,d2x4⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hi,h.bi,h.cz,h.limit,h.pay.pole.1,un,ez,ezr,z0x0,z0x1,d0x0,d1x3,d2x1]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-  ·rcases mix with ⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3,d0x4⟩|⟨d0x0,d0x1⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1⟩
-   ·linarith only[z0x0,d0x0]
-   ·linarith only[z0x0,d0x0]
-   ·linarith only[z0x0,d0x0]
-   ·linarith only[z0x0,d0x0]
-   ·linarith only[z0x0,d0x0]
-   ·linarith only[h.q.hc,h.q.hL,h.q.hi,h.bi,h.cz,h.pay.pos,ut,uv,uk,ez,kz,kwz,z0x0,z0x1,d0x2]
-   ·linarith only[h.q.hc,h.q.hL,h.q.hi,h.bi,h.pay.pos,ut,uv,uk,ez,kz,kwz,z0x0,z0x1,d0x1,d0x2]
-   ·linarith only[h.q.hc,h.q.hL,h.q.hi,h.bi,h.cz,h.pay.pos,ut,uv,uk,ez,kz,kwz,z0x1,d0x0,d0x1]
- ·intro k r e w a H G c b v i p T u z L xT yT yW h lev hb0 hg ie hw hf hp cost mix
-  norm_num[Level53] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  obtain ⟨ef,gr,her,lf⟩:=h.outside hg hw hf
-  simp only[TSpec62,psiSpec] at mix
-  obtain ⟨cost,more⟩:=cost
-  rcases cost with ⟨z0x0,z0x1⟩|⟨z0x0,z0x1⟩|⟨z0x0,z0x1,z0x2⟩|⟨z0x0,z0x1,z0x2⟩|⟨z0x0,z0x1⟩
-  ·rcases hf with d0x0|d0x0
-   ·rcases costs53 mix hp with ⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1⟩
-    ·linarith only[h.q.hL,h.q.he.2,h.q.hi,h.bi,h.cz,h.pay.pos,h.pay.pole.1,h.pay.floor,uv,av,uk,cm,hg,ie,z0x1,d0x0,d1x1]
-    ·linarith only[h.q.hL,h.q.hi,h.bi,h.so,h.cz,h.pay.pos,um,ut,uv,cm,hg,ie,z0x0,z0x1,d0x0,d1x2]
-    ·linarith only[z0x0,d1x0]
-    ·linarith only[z0x0,d1x0]
-   ·rcases costs53 mix hp with ⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1⟩
-    ·linarith only[h.q.hL,h.q.hi,h.q.hv.1,h.q.ha,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,cm,hg,ie,z0x0,z0x1,d0x0,d1x1]
-    ·linarith only[h.q.hL,h.q.he.1,h.q.hi,h.q.hv.1,h.q.ha,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,cm,hg,z0x0,z0x1,d0x0,d1x2]
-    ·linarith only[z0x0,d1x0]
-    ·linarith only[z0x0,d1x0]
-  ·rcases hf with d0x0|d0x0
-   ·rcases h.far1 hg more z0x0 with d1x0|d1x0
-    ·rcases costs53 mix hp with ⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[h.q.hL,h.q.hi,h.bi,h.so,h.cz,h.pay.pos,um,ut,uv,cm,hg,ie,z0x0,z0x1,d0x0,d2x2]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-    ·rcases h.bucket hg with d2x0|⟨d2x0,d2x1⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1⟩
-     ·linarith only[d1x0,d2x0]
-     ·rcases costs53 mix hp with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2⟩|⟨d3x0,d3x1,d3x2⟩|⟨d3x0,d3x1⟩
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[h.q.hL,h.q.hi,h.bi,h.so,h.cz,h.pay.pos,um,ut,uv,ie,z0x0,z0x1,d0x0,d1x0,d2x1,d3x2]
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[z0x0,d3x0]
-     ·rcases costs53 mix hp with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2⟩|⟨d3x0,d3x1,d3x2⟩|⟨d3x0,d3x1⟩
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[h.q.hL,h.q.hi,h.bi,h.so,h.cz,h.pay.pos,um,ut,uv,ie,z0x0,z0x1,d0x0,d2x0,d2x1,d3x2]
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[z0x0,d3x0]
-     ·rcases costs53 mix hp with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2⟩|⟨d3x0,d3x1,d3x2⟩|⟨d3x0,d3x1⟩
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[h.q.hL,h.q.hi,h.bi,h.so,h.cz,h.pay.pos,um,ut,uv,ie,z0x0,z0x1,d0x0,d2x0,d2x1,d3x2]
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[z0x0,d3x0]
-   ·rcases h.far1 hg more z0x0 with d1x0|d1x0
-    ·rcases costs53 mix hp with ⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[h.q.hL,h.q.he.1,h.q.hi,h.q.hv.1,h.q.ha,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,cm,hg,z0x0,z0x1,d0x0,d2x2]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-    ·rcases h.bucket hg with d2x0|⟨d2x0,d2x1⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1⟩
-     ·linarith only[d1x0,d2x0]
-     ·rcases costs53 mix hp with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2⟩|⟨d3x0,d3x1,d3x2⟩|⟨d3x0,d3x1⟩
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[h.q.hL,h.q.he.1,h.q.hi,h.q.hv.1,h.q.ha,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,z0x0,z0x1,d0x0,d1x0,d2x1,d3x2]
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[z0x0,d3x0]
-     ·rcases costs53 mix hp with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2⟩|⟨d3x0,d3x1,d3x2⟩|⟨d3x0,d3x1⟩
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[h.q.hL,h.q.he.1,h.q.hi,h.q.hv.1,h.q.ha,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,z0x0,z0x1,d0x0,d2x0,d2x1,d3x2]
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[z0x0,d3x0]
-     ·rcases costs53 mix hp with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2⟩|⟨d3x0,d3x1,d3x2⟩|⟨d3x0,d3x1⟩
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[h.q.hL,h.q.he.1,h.q.hi,h.q.hv.1,h.q.ha,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,z0x0,z0x1,d0x0,d2x0,d2x1,d3x2]
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[z0x0,d3x0]
-  ·rcases id hp with d0x0|⟨d0x0,d0x1⟩|d0x0
-   ·linarith only[z0x0,d0x0]
-   ·rcases costs53 mix hp with ⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1⟩
-    ·linarith only[z0x0,d1x0]
-    ·linarith only[z0x0,d1x1]
-    ·linarith only[h.q.hi,h.bi,h.so,h.cz,h.pay.pos,um,ut,cm,hg,ie,gr,her,z0x2,d0x0,d0x1,d1x2]
-    ·linarith only[d0x0,d1x0]
-   ·rcases costs53 mix hp with ⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1⟩
-    ·linarith only[d0x0,d1x0]
-    ·linarith only[d0x0,d1x1]
-    ·linarith only[d0x0,d1x0]
-    ·linarith only[h.q.hL,h.q.hi,h.bi,h.cz,h.pay.floor,ut,uv,av,cm,hg,ie,gr,her,hw,z0x2,d0x0,d1x1]
-  ·rcases costs53 mix hp with ⟨d0x0,d0x1⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1⟩
-   ·linarith only[z0x0,d0x0]
-   ·linarith only[z0x0,d0x1]
-   ·linarith only[z0x0,d0x0]
-   ·linarith only[h.q.hL,h.q.hi,h.bi,h.cz,h.pay.floor,ut,uv,av,cm,hg,ie,gr,her,hw,z0x0,z0x2,d0x1]
-  ·rcases costs53 mix hp with ⟨d0x0,d0x1⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1⟩
-   ·linarith only[z0x0,d0x0]
-   ·linarith only[z0x0,d0x1]
-   ·linarith only[z0x0,d0x0]
-   ·linarith only[h.q.hL,h.q.hi,h.bi,h.cz,h.pay.floor,ut,uv,av,cm,hg,ie,gr,her,hw,z0x0,z0x1,d0x1]
- ·intro k r e w a H G c b v i p T u z L xT yT yW h lev hg ie hk hs hv hL hX cost mix
-  norm_num[Level53] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have rv:2*v≤r:=by have :=h.q.hv;have :=h.q.hr;by_cases t:v=1<;>[have :=hv t;skip]<;>omega
-  obtain ⟨R,nu2,lmu2,xmu2,nuq2,rest2,eqn2⟩:=mix
-  obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
-  rcases h.step hg with g0x0|g0x0
-  ·specialize eqn2 g0x0
-   simp only[TSpec62,psiSpec] at eqn2
-   specialize eqn g0x0
-   simp only[Mode53.spec,gSpec45,pSpec45] at eqn
-   rcases eqn with ⟨wax0,wax1⟩|⟨wax0,wax1,wax2,wax3⟩|⟨wax0,wax1,wax2,wax3⟩|⟨wax0,wax1,wax2⟩
-   ·rcases nu2 with d0x0|d0x0
-    ·rcases nu with d1x0|d1x0
-     ·rcases eqn2 with ⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2⟩
-      ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.hv.1,h.q.ha,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,hk,hs,hL,wax1,d0x0,d2x0,d2x1]
-      ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.hv.1,h.q.ha,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,hk,hs,wax0,wax1,d1x0,d2x1,d2x3]
-      ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.hv.1,h.q.ha,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,hk,hs,wax0,wax1,d1x0,d2x1,d2x3]
-      ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.hv.1,h.q.ha,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,hk,hs,wax0,wax1,d1x0,d2x0,d2x2]
-     ·rcases eqn2 with ⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2⟩
-      ·linarith only[h.q.hc,h.q.hi,h.bi,h.so,h.cz,h.pay.pos,um,ut,uv,hg,ie,hs,hL,wax0,wax1,d1x0,d2x1]
-      ·linarith only[h.q.hc,h.q.hi,h.bi,h.so,h.cz,h.pay.pos,um,ut,uv,hg,ie,hs,wax0,wax1,d1x0,d2x1,d2x3]
-      ·linarith only[h.q.hc,h.q.hi,h.bi,h.so,h.cz,h.pay.pos,um,ut,uv,hg,ie,hs,wax0,wax1,d1x0,d2x1,d2x3]
-      ·linarith only[h.q.hc,h.q.hi,h.bi,h.so,h.cz,h.pay.pos,um,ut,uv,hg,ie,hs,wax0,wax1,d1x0,d2x0,d2x2]
-    ·rcases nearDiv53 nuq2 with d1x0|⟨d1x0,d1x1⟩
-     ·rcases nu with d2x0|d2x0
-      ·rcases eqn2 with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2⟩
-       ·linarith only[h.q.hc,h.q.hi,h.bi,h.so,h.cz,h.pay.pos,um,ut,uv,hg,ie,hs,hL,wax1,d0x0,d3x0,d3x1]
-       ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.hv.1,h.q.ha,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,hk,hs,wax0,wax1,d2x0,d3x1,d3x3]
-       ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.hv.1,h.q.ha,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,hk,hs,wax0,wax1,d2x0,d3x1,d3x3]
-       ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.hv.1,h.q.ha,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,hk,hs,wax0,wax1,d2x0,d3x0,d3x2]
-      ·rcases eqn2 with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2⟩
-       ·linarith only[h.q.hc,h.q.hi,h.bi,h.so,h.cz,h.pay.pos,um,ut,uv,hg,ie,hs,hL,wax1,d0x0,d3x0,d3x1]
-       ·linarith only[h.q.hc,h.q.hi,h.bi,h.so,h.cz,h.pay.pos,um,ut,uv,hg,ie,hs,wax0,wax1,d2x0,d3x1,d3x3]
-       ·linarith only[h.q.hc,h.q.hi,h.bi,h.so,h.cz,h.pay.pos,um,ut,uv,hg,ie,hs,wax0,wax1,d2x0,d3x1,d3x3]
-       ·linarith only[h.q.hc,h.q.hi,h.bi,h.so,h.cz,h.pay.pos,um,ut,uv,hg,ie,hs,wax0,wax1,d2x0,d3x0,d3x2]
-     ·rcases nu with d2x0|d2x0
-      ·rcases eqn2 with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2⟩
-       ·linarith only[hg,d1x1,d3x0]
-       ·linarith only[hg,d1x1,d3x0]
-       ·linarith only[hg,d1x1,d3x0]
-       ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.hv.1,h.q.ha,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,hk,hs,wax0,wax1,d1x0,d2x0,d3x2]
-      ·rcases eqn2 with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2⟩
-       ·linarith only[hg,d1x1,d3x0]
-       ·linarith only[hg,d1x1,d3x0]
-       ·linarith only[hg,d1x1,d3x0]
-       ·linarith only[h.q.hc,h.q.hi,h.bi,h.so,h.cz,h.pay.pos,um,ut,uv,hg,ie,hs,wax0,wax1,d1x0,d2x0,d3x2]
-   ·rcases nu2 with d0x0|d0x0
-    ·rcases nu with d1x0|d1x0
-     ·rcases eqn2 with ⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2⟩
-      ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.hv.1,h.q.ha,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,hk,hs,wax1,wax3,d0x0,d2x0,d2x1]
-      ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.hv.1,h.q.ha,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,hk,hs,wax1,wax3,d0x0,d2x0,d2x3]
-      ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.hv.1,h.q.ha,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,hk,hs,wax0,wax1,wax3,d1x0,d2x3]
-      ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.hv.1,h.q.ha,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,hk,hs,wax0,wax3,d1x0,d2x0,d2x2]
-     ·rcases eqn2 with ⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2⟩
-      ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.hv.1,h.q.ha,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,hk,hs,wax1,wax3,d0x0,d2x0,d2x1]
-      ·linarith only[h.q.hc,h.q.hi,h.bi,h.so,h.cz,h.pay.pos,um,ut,uv,hg,ie,hs,wax0,wax1,wax3,d1x0,d2x3]
-      ·linarith only[h.q.hc,h.q.hi,h.bi,h.so,h.cz,h.pay.pos,um,ut,uv,hg,ie,hs,wax0,wax1,wax3,d1x0,d2x3]
-      ·linarith only[h.q.hc,h.q.hi,h.bi,h.so,h.cz,h.pay.pos,um,ut,uv,hg,ie,hs,wax0,wax3,d1x0,d2x0,d2x2]
-    ·rcases nearDiv53 nuq2 with d1x0|⟨d1x0,d1x1⟩
-     ·rcases nu with d2x0|d2x0
-      ·rcases eqn2 with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2⟩
-       ·linarith only[h.q.hc,h.q.hi,h.bi,h.so,h.cz,h.pay.pos,um,ut,uv,hg,ie,hs,wax1,wax3,d0x0,d3x0,d3x1]
-       ·linarith only[h.q.hc,h.q.hi,h.bi,h.so,h.cz,h.pay.pos,um,ut,uv,hg,ie,hs,wax1,wax3,d0x0,d3x0,d3x3]
-       ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.hv.1,h.q.ha,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,hk,hs,wax0,wax1,wax3,d2x0,d3x3]
-       ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.hv.1,h.q.ha,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,hk,hs,wax0,wax3,d2x0,d3x0,d3x2]
-      ·rcases eqn2 with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2⟩
-       ·linarith only[h.q.hc,h.q.hi,h.bi,h.so,h.cz,h.pay.pos,um,ut,uv,hg,ie,hs,wax1,wax3,d0x0,d3x0,d3x1]
-       ·linarith only[h.q.hc,h.q.hi,h.bi,h.so,h.cz,h.pay.pos,um,ut,uv,hg,ie,hs,wax1,wax3,d0x0,d3x0,d3x3]
-       ·linarith only[h.q.hc,h.q.hi,h.bi,h.so,h.cz,h.pay.pos,um,ut,uv,hg,ie,hs,wax0,wax1,wax3,d2x0,d3x3]
-       ·linarith only[h.q.hc,h.q.hi,h.bi,h.so,h.cz,h.pay.pos,um,ut,uv,hg,ie,hs,wax0,wax3,d2x0,d3x0,d3x2]
-     ·rcases nu with d2x0|d2x0
-      ·rcases eqn2 with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2⟩
-       ·linarith only[hg,d1x1,d3x0]
-       ·linarith only[hg,d1x1,d3x0]
-       ·linarith only[hg,d1x1,d3x0]
-       ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.hv.1,h.q.ha,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,hk,hs,wax0,wax3,d1x0,d2x0,d3x2]
-      ·rcases eqn2 with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2⟩
-       ·linarith only[hg,d1x1,d3x0]
-       ·linarith only[hg,d1x1,d3x0]
-       ·linarith only[hg,d1x1,d3x0]
-       ·linarith only[h.q.hc,h.q.hi,h.bi,h.so,h.cz,h.pay.pos,um,ut,uv,hg,ie,hs,wax0,wax3,d1x0,d2x0,d3x2]
-   ·rcases nu2 with d0x0|d0x0
-    ·rcases nu with d1x0|d1x0
-     ·rcases eqn2 with ⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2⟩
-      ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.hv.1,h.q.ha,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,hk,hs,wax1,wax3,d0x0,d2x0,d2x1]
-      ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.hv.1,h.q.ha,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,hk,hs,wax1,wax3,d0x0,d2x0,d2x3]
-      ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.hv.1,h.q.ha,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,hk,hs,wax1,wax3,d0x0,d2x0,d2x3]
-      ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.hv.1,h.q.ha,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,hk,hs,wax0,wax3,d1x0,d2x0,d2x2]
-     ·rcases eqn2 with ⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2⟩
-      ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.hv.1,h.q.ha,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,hk,hs,wax1,wax3,d0x0,d2x0,d2x1]
-      ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.hv.1,h.q.ha,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,hk,hs,wax1,wax3,d0x0,d2x0,d2x3]
-      ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.hv.1,h.q.ha,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,hk,hs,wax1,wax3,d0x0,d2x0,d2x3]
-      ·linarith only[h.q.hc,h.q.hi,h.bi,h.so,h.cz,h.pay.pos,um,ut,uv,hg,ie,hs,wax0,wax3,d1x0,d2x0,d2x2]
-    ·rcases nearDiv53 nuq2 with d1x0|⟨d1x0,d1x1⟩
-     ·rcases nu with d2x0|d2x0
-      ·rcases eqn2 with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2⟩
-       ·linarith only[h.q.hc,h.q.hi,h.bi,h.so,h.cz,h.pay.pos,um,ut,uv,hg,ie,hs,wax1,wax3,d0x0,d3x0,d3x1]
-       ·linarith only[h.q.hc,h.q.hi,h.bi,h.so,h.cz,h.pay.pos,um,ut,uv,hg,ie,hs,wax1,wax3,d0x0,d3x0,d3x3]
-       ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.hv.1,h.q.ha,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,hk,hs,wax0,wax1,wax3,d2x0,d3x3]
-       ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.hv.1,h.q.ha,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,hk,hs,wax0,wax3,d2x0,d3x0,d3x2]
-      ·rcases eqn2 with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2⟩
-       ·linarith only[h.q.hc,h.q.hi,h.bi,h.so,h.cz,h.pay.pos,um,ut,uv,hg,ie,hs,wax1,wax3,d0x0,d3x0,d3x1]
-       ·linarith only[h.q.hc,h.q.hi,h.bi,h.so,h.cz,h.pay.pos,um,ut,uv,hg,ie,hs,wax1,wax3,d0x0,d3x0,d3x3]
-       ·linarith only[h.q.hc,h.q.hi,h.bi,h.so,h.cz,h.pay.pos,um,ut,uv,ie,hs,g0x0,wax1,wax3,d0x0,d1x0,d3x3]
-       ·linarith only[h.q.hc,h.q.hi,h.bi,h.so,h.cz,h.pay.pos,um,ut,uv,ie,hs,g0x0,wax3,d0x0,d1x0,d3x0,d3x2]
-     ·rcases nu with d2x0|d2x0
-      ·rcases eqn2 with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2⟩
-       ·linarith only[hg,d1x1,d3x0]
-       ·linarith only[hg,d1x1,d3x0]
-       ·linarith only[hg,d1x1,d3x0]
-       ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.hv.1,h.q.ha,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,hk,hs,wax0,wax3,d1x0,d2x0,d3x2]
-      ·rcases eqn2 with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2⟩
-       ·linarith only[hg,d1x1,d3x0]
-       ·linarith only[hg,d1x1,d3x0]
-       ·linarith only[hg,d1x1,d3x0]
-       ·linarith only[h.q.hc,h.q.hi,h.bi,h.so,h.cz,h.pay.pos,um,ut,uv,hg,ie,hs,wax0,wax3,d1x0,d2x0,d3x2]
-   ·rcases nu2 with d0x0|d0x0
-    ·rcases nu with d1x0|d1x0
-     ·rcases eqn2 with ⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2⟩
-      ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.hv.1,h.q.ha,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,hk,hs,wax0,wax2,d0x0,d2x0,d2x1]
-      ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.hv.1,h.q.ha,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,hk,hs,wax0,wax2,d0x0,d2x0,d2x3]
-      ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.hv.1,h.q.ha,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,hk,hs,wax0,wax2,d0x0,d2x0,d2x3]
-      ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.ha,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,ur,ie,hs,rv,lmu2,g0x0,wax2,d0x0,d2x2]
-     ·rcases eqn2 with ⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2⟩
-      ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.hv.1,h.q.ha,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,hk,hs,wax0,wax2,d0x0,d2x0,d2x1]
-      ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.hv.1,h.q.ha,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,hk,hs,wax0,wax2,d0x0,d2x0,d2x3]
-      ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.hv.1,h.q.ha,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,hk,hs,wax0,wax2,d0x0,d2x0,d2x3]
-      ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.ha,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,ur,ie,hs,rv,lmu2,g0x0,wax2,d0x0,d2x2]
-    ·rcases nu with d1x0|d1x0
-     ·rcases eqn2 with ⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2⟩
-      ·linarith only[h.q.hc,h.q.hi,h.bi,h.so,h.cz,h.pay.pos,um,ut,uv,hg,ie,hs,wax0,wax2,d0x0,d2x0,d2x1]
-      ·linarith only[h.q.hc,h.q.hi,h.bi,h.so,h.cz,h.pay.pos,um,ut,uv,hg,ie,hs,wax0,wax2,d0x0,d2x0,d2x3]
-      ·linarith only[h.q.hc,h.q.hi,h.bi,h.so,h.cz,h.pay.pos,um,ut,uv,hg,ie,hs,wax0,wax2,d0x0,d2x0,d2x3]
-      ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.ha,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,ur,ie,hs,rv,lmu,g0x0,wax2,d1x0,d2x2]
-     ·rcases eqn2 with ⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2⟩
-      ·linarith only[h.q.hc,h.q.hi,h.bi,h.so,h.cz,h.pay.pos,um,ut,uv,hg,ie,hs,wax0,wax2,d0x0,d2x0,d2x1]
-      ·linarith only[h.q.hc,h.q.hi,h.bi,h.so,h.cz,h.pay.pos,um,ut,uv,hg,ie,hs,wax0,wax2,d0x0,d2x0,d2x3]
-      ·linarith only[h.q.hc,h.q.hi,h.bi,h.so,h.cz,h.pay.pos,um,ut,uv,hg,ie,hs,wax0,wax2,d0x0,d2x0,d2x3]
-      ·linarith only[h.q.hc,h.q.hi,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,un,ur,ie,hs,rv,g0x0,wax0,wax2,d2x2]
-  ·have y2:=rest2 (by omega)
-   simp only[TSpec62,psiSpec] at y2
-   have y:=rest (by omega)
-   simp only[Mode53.spec,gSpec45,pSpec45] at y
-   rcases nu2 with d0x0|d0x0
-   ·rcases nu with d1x0|d1x0
-    ·linarith only[h.q.he.1,h.q.hi,h.q.hv.1,h.q.ha,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,cm,hs,hL,lmu2,g0x0,y2,y,d0x0,d1x0]
-    ·linarith only[h.q.he.1,h.q.hi,h.q.hv.1,h.q.ha,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,cm,hs,lmu2,lmu,g0x0,y2,y,d0x0,d1x0]
-   ·rcases nearDiv53 nuq2 with d1x0|⟨d1x0,d1x1⟩
-    ·rcases nu with d2x0|d2x0
-     ·linarith only[h.q.he.1,h.q.hi,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,ut,av,cm,ie,hs,lmu,g0x0,y2,y,d0x0,d1x0,d2x0]
-     ·linarith only[h.q.hi,h.bi,h.so,h.cz,h.pay.pos,um,ut,uv,cm,ie,hs,lmu2,g0x0,y2,y,d0x0,d1x0,d2x0]
-    ·rcases nu with d2x0|d2x0
-     ·linarith only[h.q.he.1,h.q.hi,h.q.hr,h.q.ha,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,ur,cm,ie,hs,lmu,g0x0,y2,y,d1x1,d2x0]
-     ·linarith only[h.q.hi,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,un,ur,cm,ie,hs,rv,g0x0,y2,y,d1x0,d1x1,d2x0]
- ·intro k r e w a H G c b v i p T u z L xT yT yW h lev hb0 high cost restY mainY
-  norm_num[Level53] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have hg:=high.hi
-  have ie:=high.src
-  have hw:r+1≤w:=high.hw
-  obtain ⟨lm,la,lb⟩:=h.peak high
-  obtain ⟨rest,hb2,hb3,one,se⟩:=cost
-  rcases h.bucket hg with g0x0|⟨g0x0,g0x1⟩|⟨g0x0,g0x1⟩|⟨g0x0,g0x1⟩
-  ·have extra:=mainY g0x0
-   simp only[Main,TSpec62,psiSpec] at extra
-   specialize one g0x0
-   simp only[Main,Mode53.spec,gSpec45,pSpec45] at one
-   rcases one with ⟨wax0,wax1,wax2,wax3⟩|⟨wax0,wax1,wax2⟩|⟨wax0,wax1,wax2⟩|⟨wax0,wax1⟩|⟨wax0,wax1,wax2,wax3⟩|⟨wax0,wax1,wax2⟩|⟨wax0,wax1,wax2,_⟩|⟨wax0,wax1⟩
-   ·linarith only[h.q.hv.1,h.q.hv.2,h.q.ha,h.b0,h.so,hg,hw,high.eq,wax0]
-   ·linarith only[h.q.hv.1,h.q.hv.2,h.q.ha,h.b0,h.so,hg,hw,high.eq,wax0]
-   ·rcases extra with ⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1,d0x2,_⟩|⟨d0x0,d0x1⟩
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
-    ·linarith only[h.q.hc,h.q.hv.1,h.q.ha,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hw,high.eq,wax0,wax1,wax2,d0x2]
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
-   ·rcases extra with ⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1,d0x2,_⟩|⟨d0x0,d0x1⟩
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
-    ·rcases splitGap53 h.q.hp (by decide) (57) with d1x0|d1x0
-     ·linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.q.ha,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,high.eq,wax0,wax1,d0x1,d1x0]
-     ·rcases h.uCases with d2x0|⟨d2x0,d2x1,d2x2,d2x3,d2x4⟩
-      ·rcases h.highCash64 high with ⟨d3x0,d3x1⟩|d3x0|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩
-       ·rcases splitGap53 h.modT (by decide) (0) with d4x0|d4x0
-        ·linarith only[d2x0,d3x0,d4x0]
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hi,h.bi,h.so,h.cz,h.pay.pos,ie,g0x0,wax0,wax1,d0x1,d1x0,d2x0,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hi,h.bi,h.cz,h.pay.pos,h.pay.pole.1,ie,high.eq,g0x0,wax0,wax1,d0x1,d1x0,d2x0,d3x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,hg,ie,high.eq,wax0,wax1,d0x1,d2x0,d3x1]
-       ·linarith only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.b0,h.so,hg,hw,high.eq,wax0,d3x2]
-      ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,um,uv,hg,high.eq,wax0,wax1,d0x1,d2x1,d2x2]
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
-   ·rcases extra with ⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1,d0x2,_⟩|⟨d0x0,d0x1⟩
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
-    ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.hv.1,h.q.ha,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,high.eq,wax0,wax1,wax3,d0x3]
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
-   ·rcases extra with ⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1,d0x2,_⟩|⟨d0x0,d0x1⟩
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
-    ·rcases step53 r (89) with d1x0|d1x0
-     ·linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.q.ha,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,high.eq,wax0,wax2,d0x2,d1x0]
-     ·rcases h.uCases with d2x0|⟨d2x0,d2x1,d2x2,d2x3,d2x4⟩
-      ·rcases h.vCases with d3x0|⟨d3x0,d3x1,d3x2,d3x3,d3x4,d3x5⟩
-       ·rcases step53 a (0) with d4x0|d4x0
-        ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hi,h.bi,h.cz,h.pay.pos,h.pay.pole.1,high.eq,g0x0,wax0,wax2,d0x2,d1x0,d2x0,d3x0,d4x0]
-        ·rcases step53 k (83) with d5x0|d5x0
-         ·linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,ie,g0x0,wax0,wax2,d0x2,d1x0,d2x0,d5x0]
-         ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hi,h.bi,h.cz,h.pay.pos,h.pay.pole.1,hg,high.eq,wax0,wax2,d0x2,d2x0,d3x0,d4x0,d5x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,hg,ie,high.eq,wax0,wax2,d0x2,d2x0,d3x0,d3x1]
-      ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,um,uv,hg,high.eq,wax0,wax2,d0x2,d2x1,d2x2]
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
-   ·rcases h.mains60 high with ⟨d0x0,d0x1⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3,d0x4⟩|⟨d0x0,d0x1,d0x2,d0x3,d0x4⟩
-    ·rcases h.cash67 with d1x0|⟨d1x0,d1x1⟩
-     ·linarith only[d0x0,d1x0]
-     ·rcases extra with ⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2,_⟩|⟨d2x0,d2x1⟩
-      ·linarith only[wax0,d2x0]
-      ·linarith only[wax0,d2x0]
-      ·linarith only[wax0,d2x0]
-      ·linarith only[wax0,d2x0]
-      ·linarith only[wax0,d2x0]
-      ·linarith only[wax0,d2x0]
-      ·rcases splitGap53 h.q.hp (by decide) (42) with d3x0|d3x0
-       ·linarith only[h.q.hc,h.q.he.2,h.q.hv.1,h.bi,h.cz,h.pay.floor,av,ie,lm,high.w2,g0x0,wax0,wax1,wax2,d1x1,d2x2,d3x0]
-       ·rcases h.uCases with d4x0|⟨d4x0,d4x1,d4x2,d4x3,d4x4⟩
-        ·rcases splitGap53 h.modT (by decide) (42) with d5x0|d5x0
-         ·rcases step53 p (146) with d6x0|d6x0
-          ·rcases step53 a (1) with d7x0|d7x0
-           ·linarith only[h.q.he.1,h.q.hi,un,high.eq,g0x0,wax0,d1x1,d3x0,d5x0,d6x0,d7x0]
-           ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (0) with d8x0|d8x0
-            ·linarith only[ay,d7x0,d8x0]
-            ·rcases step53 k (106) with d9x0|d9x0
-             ·linarith only[h.q.hv.1,un,ie,lm,high.eq,high.w5,g0x0,wax0,d1x1,d5x0,d6x0,d9x0]
-             ·linarith only[h.q.hc,h.q.hi,h.bi,h.cz,ie,high.eq,high.w5,g0x0,wax0,wax1,wax2,d1x1,d2x2,d4x0,d5x0,d6x0,d9x0]
-          ·rcases step53 k (106) with d7x0|d7x0
-           ·linarith only[h.q.hc,h.q.hv.1,h.bi,h.cz,ie,high.eq,high.w5,g0x0,wax0,wax1,wax2,d1x1,d2x2,d3x0,d4x0,d5x0,d7x0]
-           ·linarith only[h.q.hc,h.q.hi,h.bi,h.cz,ie,high.eq,high.w2,g0x0,wax0,wax1,wax2,d1x1,d2x2,d3x0,d4x0,d5x0,d7x0]
-         ·rcases step53 k (106) with d6x0|d6x0
-          ·linarith only[h.q.hc,h.q.hv.1,h.bi,h.cz,h.pay.floor,ie,high.eq,high.w5,g0x0,wax0,wax1,wax2,d1x1,d2x2,d3x0,d4x0,d6x0]
-          ·rcases h.vCases with d7x0|⟨d7x0,d7x1,d7x2,d7x3,d7x4,d7x5⟩
-           ·rcases step53 T (174) with d8x0|d8x0
-            ·rcases splitGap53 h.modT (by decide) (43) with d9x0|d9x0
-             ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.bi,h.cz,high.eq,g0x0,wax0,wax1,wax2,d1x1,d2x2,d3x0,d4x0,d6x0,d7x0,d9x0]
-             ·linarith only[un,d8x0,d9x0]
-            ·rcases splitGap53 h.modT (by decide) (43) with d9x0|d9x0
-             ·linarith only[d4x0,d8x0,d9x0]
-             ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.bi,h.cz,h.pay.floor,high.eq,g0x0,wax0,wax1,wax2,d2x2,d3x0,d4x0,d6x0,d7x0,d9x0]
-           ·linarith only[un,d5x0,d7x4]
-        ·rcases splitGap53 h.q.hp (by decide) (43) with d5x0|d5x0
-         ·rcases step53 T (180) with d6x0|d6x0
-          ·rcases splitGap53 h.modT (by decide) (44) with d7x0|d7x0
-           ·linarith only[h.q.hc,h.bi,h.cz,uv,ie,lm,high.eq,g0x0,wax0,wax1,wax2,d1x1,d2x2,d4x0,d4x2,d5x0,d7x0]
-           ·linarith only[d4x0,d6x0,d7x0]
-          ·rcases step53 r (86) with d7x0|d7x0
-           ·linarith only[h.q.hv.1,hg,ie,lm,d3x0,d4x2,d7x0]
-           ·linarith only[h.q.hc,h.q.hv.2,h.bi,h.cz,h.pay.floor,uv,lm,high.eq,g0x0,wax0,wax1,wax2,d1x1,d2x2,d4x0,d5x0,d7x0]
-         ·linarith only[h.q.hc,h.q.he.1,h.bi,h.cz,h.pay.floor,uv,ie,high.eq,high.w5,g0x0,wax0,wax1,wax2,d1x1,d2x2,d4x0,d5x0]
-      ·linarith only[wax0,d2x0]
-    ·rcases extra with ⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2,_⟩|⟨d1x0,d1x1⟩
-     ·linarith only[wax0,d1x0]
-     ·linarith only[wax0,d1x0]
-     ·linarith only[wax0,d1x0]
-     ·linarith only[wax0,d1x0]
-     ·linarith only[wax0,d1x0]
-     ·linarith only[wax0,d1x0]
-     ·rcases splitGap53 h.q.hp (by decide) (42) with d2x0|d2x0
-      ·rcases step53 p (373) with d3x0|d3x0
-       ·linarith only[h.q.he.2,h.q.hv.1,h.q.hv.2,high.eq,g0x0,wax0,d0x1,d0x3,d2x0,d3x0]
-       ·linarith only[h.q.hc,h.q.he.2,h.q.hv.1,h.q.ha,h.bi,h.cz,ut,hg,lm,high.w2,wax0,wax1,wax2,d0x0,d1x2,d2x0,d3x0]
-      ·rcases h.vCases with d3x0|⟨d3x0,d3x1,d3x2,d3x3,d3x4,d3x5⟩
-       ·rcases step53 p (399) with d4x0|d4x0
-        ·linarith only[h.q.hc,h.bi,h.cz,ut,ie,high.eq,g0x0,wax0,wax1,wax2,d0x0,d0x1,d0x3,d1x2,d2x0,d3x0,d4x0]
-        ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.bi,h.cz,ut,high.eq,g0x0,wax0,wax1,wax2,d0x0,d0x1,d1x2,d2x0,d3x0,d4x0]
-       ·linarith only[h.q.hc,h.q.hi,h.bi,h.cz,h.pay.pole.1,ie,high.eq,g0x0,wax0,wax1,wax2,d0x3,d1x2,d2x0,d3x0,d3x1,d3x5]
-     ·linarith only[wax0,d1x0]
-    ·rcases extra with ⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2,_⟩|⟨d1x0,d1x1⟩
-     ·linarith only[wax0,d1x0]
-     ·linarith only[wax0,d1x0]
-     ·linarith only[wax0,d1x0]
-     ·linarith only[wax0,d1x0]
-     ·linarith only[wax0,d1x0]
-     ·linarith only[wax0,d1x0]
-     ·rcases h.vCases with d2x0|⟨d2x0,d2x1,d2x2,d2x3,d2x4,d2x5⟩
-      ·linarith only[h.q.hc,h.q.hi,h.q.ha,h.bi,h.cz,ut,lm,high.eq,g0x0,wax0,wax1,wax2,d0x0,d0x1,d0x3,d1x2,d2x0]
-      ·linarith only[h.q.he.2,h.q.hi,high.w2,d0x2,d2x0,d2x1]
-     ·linarith only[wax0,d1x0]
-    ·rcases extra with ⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2,_⟩|⟨d1x0,d1x1⟩
-     ·linarith only[wax0,d1x0]
-     ·linarith only[wax0,d1x0]
-     ·linarith only[wax0,d1x0]
-     ·linarith only[wax0,d1x0]
-     ·linarith only[wax0,d1x0]
-     ·linarith only[wax0,d1x0]
-     ·linarith only[h.q.hc,h.q.he.1,h.q.hv.1,h.bi,h.cz,ut,ie,lm,high.eq,g0x0,wax0,wax1,wax2,d0x0,d0x1,d0x3,d1x2]
-     ·linarith only[wax0,d1x0]
-    ·rcases extra with ⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2,_⟩|⟨d1x0,d1x1⟩
-     ·linarith only[wax0,d1x0]
-     ·linarith only[wax0,d1x0]
-     ·linarith only[wax0,d1x0]
-     ·linarith only[wax0,d1x0]
-     ·linarith only[wax0,d1x0]
-     ·linarith only[wax0,d1x0]
-     ·linarith only[h.q.hc,h.q.he.1,h.q.hv.1,h.bi,h.cz,ut,ie,lm,high.eq,g0x0,wax0,wax1,wax2,d0x0,d0x1,d0x3,d1x2]
-     ·linarith only[wax0,d1x0]
-   ·rcases se g0x0 wax0 with ⟨eq7,y7⟩|ge8
-    ·simp only at y7
-     rcases h.mains60 high with ⟨d0x0,d0x1⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3,d0x4⟩|⟨d0x0,d0x1,d0x2,d0x3,d0x4⟩
-     ·rcases h.cash67 with d1x0|⟨d1x0,d1x1⟩
-      ·linarith only[d0x0,d1x0]
-      ·rcases extra with ⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2,_⟩|⟨d2x0,d2x1⟩
-       ·linarith only[wax0,d2x0]
-       ·linarith only[wax0,d2x0]
-       ·linarith only[wax0,d2x0]
-       ·linarith only[wax0,d2x0]
-       ·linarith only[wax0,d2x0]
-       ·linarith only[wax0,d2x0]
-       ·linarith only[wax0,d2x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hi,h.bi,h.cz,h.pay.floor,av,ie,lm,high.eq,high.w2,g0x0,wax0,y7,d1x1,d2x1]
-     ·rcases extra with ⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2,_⟩|⟨d1x0,d1x1⟩
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.bi,h.cz,ut,ie,high.eq,high.w2,g0x0,wax0,y7,d0x0,d0x1,d0x3,d1x1]
-     ·rcases extra with ⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2,_⟩|⟨d1x0,d1x1⟩
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[h.q.hc,h.q.hL,h.q.hi,h.bi,h.cz,ut,ie,lm,high.w2,high.w5,g0x0,wax0,y7,d0x0,d0x1,d0x3,d1x1]
-     ·rcases extra with ⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2,_⟩|⟨d1x0,d1x1⟩
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.bi,h.cz,ut,ie,lm,high.eq,g0x0,wax0,y7,d0x0,d0x1,d0x3,d1x1]
-     ·rcases extra with ⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2,_⟩|⟨d1x0,d1x1⟩
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.bi,h.cz,ut,ie,lm,high.eq,g0x0,wax0,y7,d0x0,d0x1,d0x3,d1x1]
-    ·rcases h.mains60 high with ⟨d0x0,d0x1⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3,d0x4⟩|⟨d0x0,d0x1,d0x2,d0x3,d0x4⟩
-     ·rcases h.cash67 with d1x0|⟨d1x0,d1x1⟩
-      ·linarith only[d0x0,d1x0]
-      ·rcases extra with ⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2,_⟩|⟨d2x0,d2x1⟩
-       ·linarith only[ge8,d2x0]
-       ·linarith only[ge8,d2x0]
-       ·linarith only[ge8,d2x0]
-       ·linarith only[ge8,d2x0]
-       ·linarith only[ge8,d2x0]
-       ·linarith only[ge8,d2x0]
-       ·linarith only[ge8,d2x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hi,h.bi,h.cz,h.pay.floor,av,ie,lm,high.eq,high.w2,g0x0,wax1,ge8,d1x1,d2x1]
-     ·rcases extra with ⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2,_⟩|⟨d1x0,d1x1⟩
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.bi,h.cz,ut,ie,high.eq,high.w2,g0x0,wax1,ge8,d0x0,d0x1,d0x3,d1x1]
-     ·rcases extra with ⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2,_⟩|⟨d1x0,d1x1⟩
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[h.q.hc,h.q.hL,h.q.hi,h.bi,h.cz,ut,ie,lm,high.w2,high.w5,g0x0,wax1,ge8,d0x0,d0x1,d0x3,d1x1]
-     ·rcases extra with ⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2,_⟩|⟨d1x0,d1x1⟩
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.bi,h.cz,ut,ie,lm,high.eq,g0x0,wax1,ge8,d0x0,d0x1,d0x3,d1x1]
-     ·rcases extra with ⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2,_⟩|⟨d1x0,d1x1⟩
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hv.1,h.bi,h.cz,ut,ie,lm,high.eq,g0x0,wax1,ge8,d0x0,d0x1,d0x3,d1x1]
-  ·have y:=rest (by omega)
-   simp only[Mode53.spec,gSpec45,pSpec45] at y
-   have y2:=restY (by omega)
-   simp only[TSpec62,psiSpec] at y2
-   linarith only[h.q.hL,h.q.he.1,h.q.hi,h.q.hv.1,h.q.ha,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,high.eq,high.w2,g0x0,g0x1,y,y2]
-  ·have y:=rest (by omega)
-   simp only[Mode53.spec,gSpec45,pSpec45] at y
-   have y2:=restY (by omega)
-   simp only[TSpec62,psiSpec] at y2
-   linarith only[h.q.hL,h.q.he.1,h.q.hi,h.q.hv.1,h.q.ha,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,high.eq,high.w2,g0x0,g0x1,y,y2]
-  ·have y:=rest (by omega)
-   simp only[Mode53.spec,gSpec45,pSpec45] at y
-   have y2:=restY (by omega)
-   simp only[TSpec62,psiSpec] at y2
-   linarith only[h.q.hL,h.q.he.1,h.q.hi,h.q.ha,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,lm,high.eq,high.w2,g0x0,g0x1,y,y2]
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
-end
-
-set_option linter.all false
-
+end ProximityPrize.SubmissionBinaryLower
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 set_option autoImplicit false
 set_option maxHeartbeats 49000000
@@ -1753,331 +314,211 @@ theorem pay72PriceProofG12863x348:MixRules62 .aux 128 ⟨30000003000,30000003000
   obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
   obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
-  simp only[Zero,TSpec62,auxSpec] at mix
   change Zero45 _ _ _ _ _ at cost
   rcases cost with ⟨z0x0,z0x1,z0x2,z0x3⟩|⟨z0x0,z0x1⟩|⟨z0x0,z0x1⟩|⟨z0x0,z0x1⟩|⟨z0x0,z0x1⟩
-  ·rcases mix with ⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3,d0x4⟩|⟨d0x0,d0x1⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1⟩
-   ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.hr,h.cz,h.pay.pos,h.pay.pole.1,un,ezr,kz,kwz,z0x1,z0x2,z0x3,d0x3]
-   ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.hr,h.pay.pos,h.pay.pole.1,un,ezr,kz,kwz,z0x1,z0x2,z0x3,d0x3,d0x4]
-   ·linarith only[z0x0,d0x0]
-   ·linarith only[z0x0,d0x0]
-   ·linarith only[z0x0,d0x0]
-   ·linarith only[z0x0,d0x0]
-   ·linarith only[z0x0,d0x0]
-   ·linarith only[z0x0,d0x0]
-  ·rcases mix with ⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3,d0x4⟩|⟨d0x0,d0x1⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1⟩
-   ·linarith only[z0x0,d0x0]
-   ·linarith only[z0x0,d0x0]
+  ·have fee73:=pickZero73_0 (by decide) z0x0 mix
+   try simp only[TSpec62,auxSpec] at fee73
+   rcases fee73 with ⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3,d0x4⟩
+   ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp91164c1f59k7 0 ζ h.q.hc h.q.he.1 h.q.hi h.q.hr h.cz h.pay.pos h.pay.pole.1 un ezr kz kwz z0x1 z0x2 z0x3 d0x3
+   ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp91164c1f59k7 1 ζ h.q.hc h.q.he.1 h.q.hi h.q.hr h.pay.pos h.pay.pole.1 un ezr kz kwz z0x1 z0x2 z0x3 d0x3 d0x4
+  ·have fee73:=pickZero73_1 (by decide) z0x0 mix
+   try simp only[TSpec62,auxSpec] at fee73
+   rcases fee73 with ⟨d0x0,d0x1⟩|⟨d0x0,d0x1,d0x2⟩
    ·rcases h.noGPay with d1x0|⟨d1x0,d1x1⟩|d1x0
-    ·linarith only[h.q.he.1,h.q.hv.1,h.q.hv.2,h.b0,h.so,az,hz.hw,z0x0,d1x0]
-    ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.cz,h.pay.floor,ezr,az,hz.hw,z0x0,z0x1,d0x1,d1x1]
+    ·exact False.elim (FQ.f8 lp91164c1f59k5 0 h.q.he.1 h.q.hv.1 h.q.hv.2 h.b0 h.so az hz.hw z0x0 d1x0)
+    ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k8 0 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.cz h.pay.floor ezr az hz.hw z0x0 z0x1 d0x1 d1x1
     ·rcases h.zeros60 with ⟨d2x0,d2x1⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3⟩
-     ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.cz,ezr,az,hz.hw,z0x0,z0x1,d0x1,d1x0,d2x1]
-     ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hr,h.cz,h.limit,h.pay.pole.1,ut,ez,ezr,z0x0,z0x1,d0x1,d1x0,d2x1]
+     ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k8 1 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.cz ezr az hz.hw z0x0 z0x1 d0x1 d1x0 d2x1
+     ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k8 2 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hr h.cz h.limit h.pay.pole.1 ut ez ezr z0x0 z0x1 d0x1 d1x0 d2x1
      ·rcases h.zero67plus with d3x0|d3x0|d3x0|d3x0|⟨d3x0,d3x1⟩|d3x0|d3x0|d3x0
-      ·linarith only[d2x0,d3x0]
-      ·linarith only[d2x1,d3x0]
-      ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.cz,h.pay.pole.1,un,ezr,erz,hz.hw,z0x0,z0x1,d0x1,d2x2,d2x3,d3x0]
-      ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hv.2,h.cz,h.limit,h.pay.floor,ut,erz,z0x0,z0x1,d0x1,d2x0,d3x0]
-      ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hr,h.cz,h.limit,h.pay.pole.1,un,ez,ezr,z0x0,z0x1,d0x1,d3x0,d3x1]
-      ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.cz,h.pay.pole.1,ut,ez,ezr,erz,hz.hw,z0x0,z0x1,d0x1,d2x2,d3x0]
-      ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hr,h.cz,h.limit,h.pay.pole.1,ut,ez,ezr,hz.hw,z0x0,z0x1,d0x1,d3x0]
-      ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.2,h.q.hr,h.cz,h.limit,h.pay.pole.1,ut,ezr,hz.hw,z0x0,z0x1,d0x1,d3x0]
+      ·exact False.elim (FQ.f1 lp91164c1f59k0 0 d2x0 d3x0)
+      ·exact False.elim (FQ.f3 lp91164c1f59k2 0 d2x1 d3x0)
+      ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k8 3 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.cz h.pay.pole.1 un ezr erz hz.hw z0x0 z0x1 d0x1 d2x2 d2x3 d3x0
+      ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k8 4 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.q.hv.2 h.cz h.limit h.pay.floor ut erz z0x0 z0x1 d0x1 d2x0 d3x0
+      ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k8 5 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hr h.cz h.limit h.pay.pole.1 un ez ezr z0x0 z0x1 d0x1 d3x0 d3x1
+      ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k8 6 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.cz h.pay.pole.1 ut ez ezr erz hz.hw z0x0 z0x1 d0x1 d2x2 d3x0
+      ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k8 7 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hr h.cz h.limit h.pay.pole.1 ut ez ezr hz.hw z0x0 z0x1 d0x1 d3x0
+      ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k8 8 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.2 h.q.hr h.cz h.limit h.pay.pole.1 ut ezr hz.hw z0x0 z0x1 d0x1 d3x0
      ·rcases h.zero67 with d3x0|d3x0|d3x0|⟨d3x0,d3x1⟩|d3x0|d3x0|d3x0
-      ·linarith only[d2x0,d3x0]
-      ·linarith only[d2x1,d3x0]
+      ·exact False.elim (FQ.f1 lp91164c1f59k0 0 d2x0 d3x0)
+      ·exact False.elim (FQ.f3 lp91164c1f59k2 0 d2x1 d3x0)
       ·rcases h.zero67plus with d4x0|d4x0|d4x0|d4x0|⟨d4x0,d4x1⟩|d4x0|d4x0|d4x0
-       ·linarith only[d2x0,d4x0]
-       ·linarith only[d2x1,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hr,h.cz,h.pay.pole.1,un,ezr,hz.hw,z0x0,z0x1,d0x1,d2x3,d3x0,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.cz,h.limit,ut,ez,erz,z0x0,z0x1,d0x1,d2x0,d2x3,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hr,h.cz,h.limit,ut,ez,erz,z0x0,z0x1,d0x1,d2x0,d4x1]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.2,h.q.hr,h.cz,h.pay.pole.1,ut,ezr,erz,z0x0,z0x1,d0x1,d2x3,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hr,h.cz,h.limit,ut,ez,erz,z0x0,z0x1,d0x1,d2x0,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hr,h.cz,h.limit,ut,ez,erz,z0x0,z0x1,d0x1,d2x0,d4x0]
+       ·exact False.elim (FQ.f1 lp91164c1f59k0 0 d2x0 d4x0)
+       ·exact False.elim (FQ.f3 lp91164c1f59k2 0 d2x1 d4x0)
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k8 9 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hr h.cz h.pay.pole.1 un ezr hz.hw z0x0 z0x1 d0x1 d2x3 d3x0 d4x0
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k8 10 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.cz h.limit ut ez erz z0x0 z0x1 d0x1 d2x0 d2x3 d4x0
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k8 11 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.q.hr h.cz h.limit ut ez erz z0x0 z0x1 d0x1 d2x0 d4x1
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k8 12 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.2 h.q.hr h.cz h.pay.pole.1 ut ezr erz z0x0 z0x1 d0x1 d2x3 d4x0
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k8 13 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.q.hr h.cz h.limit ut ez erz z0x0 z0x1 d0x1 d2x0 d4x0
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k8 14 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.q.hr h.cz h.limit ut ez erz z0x0 z0x1 d0x1 d2x0 d4x0
       ·rcases h.zero67plus with d4x0|d4x0|d4x0|d4x0|⟨d4x0,d4x1⟩|d4x0|d4x0|d4x0
-       ·linarith only[d2x0,d4x0]
-       ·linarith only[d2x1,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hr,h.cz,h.pay.pole.1,un,ezr,hz.hw,z0x0,z0x1,d0x1,d3x0,d3x1,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.cz,h.limit,ut,ez,erz,z0x0,z0x1,d0x1,d2x0,d3x0,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.2,h.q.hr,h.cz,h.limit,h.pay.pole.1,ut,ezr,hz.hw,z0x0,z0x1,d0x1,d4x1]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.2,h.q.hr,h.cz,h.pay.pole.1,un,ezr,hz.hw,z0x0,z0x1,d0x1,d3x0,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.2,h.q.hr,h.cz,h.limit,h.pay.pole.1,ut,ezr,hz.hw,z0x0,z0x1,d0x1,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hr,h.cz,h.limit,ut,ez,erz,z0x0,z0x1,d0x1,d2x0,d4x0]
-      ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.2,h.q.hr,h.cz,h.pay.pole.1,un,ezr,hz.hw,z0x0,z0x1,d0x1,d2x3,d3x0]
+       ·exact False.elim (FQ.f1 lp91164c1f59k0 0 d2x0 d4x0)
+       ·exact False.elim (FQ.f3 lp91164c1f59k2 0 d2x1 d4x0)
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k8 15 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hr h.cz h.pay.pole.1 un ezr hz.hw z0x0 z0x1 d0x1 d3x0 d3x1 d4x0
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k9 0 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.cz h.limit ut ez erz z0x0 z0x1 d0x1 d2x0 d3x0 d4x0
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k9 1 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.2 h.q.hr h.cz h.limit h.pay.pole.1 ut ezr hz.hw z0x0 z0x1 d0x1 d4x1
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k9 2 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.2 h.q.hr h.cz h.pay.pole.1 un ezr hz.hw z0x0 z0x1 d0x1 d3x0 d4x0
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k9 3 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.2 h.q.hr h.cz h.limit h.pay.pole.1 ut ezr hz.hw z0x0 z0x1 d0x1 d4x0
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k8 14 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.q.hr h.cz h.limit ut ez erz z0x0 z0x1 d0x1 d2x0 d4x0
+      ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k9 4 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.2 h.q.hr h.cz h.pay.pole.1 un ezr hz.hw z0x0 z0x1 d0x1 d2x3 d3x0
       ·rcases h.zero67plus with d4x0|d4x0|d4x0|d4x0|⟨d4x0,d4x1⟩|d4x0|d4x0|d4x0
-       ·linarith only[d2x0,d4x0]
-       ·linarith only[d2x1,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hr,h.cz,h.pay.pole.1,un,ezr,hz.hw,z0x0,z0x1,d0x1,d2x3,d3x0,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.cz,h.limit,ut,ez,erz,z0x0,z0x1,d0x1,d2x0,d2x3,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.2,h.q.hr,h.cz,h.limit,h.pay.pole.1,un,ezr,z0x0,z0x1,d0x1,d4x0,d4x1]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.2,h.q.hr,h.cz,h.pay.pole.1,un,ezr,hz.hw,z0x0,z0x1,d0x1,d2x3,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.2,h.q.hr,h.cz,h.limit,h.pay.pole.1,ut,ezr,hz.hw,z0x0,z0x1,d0x1,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hr,h.cz,h.limit,ut,ez,erz,z0x0,z0x1,d0x1,d2x0,d4x0]
+       ·exact False.elim (FQ.f1 lp91164c1f59k0 0 d2x0 d4x0)
+       ·exact False.elim (FQ.f3 lp91164c1f59k2 0 d2x1 d4x0)
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k9 5 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hr h.cz h.pay.pole.1 un ezr hz.hw z0x0 z0x1 d0x1 d2x3 d3x0 d4x0
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k8 10 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.cz h.limit ut ez erz z0x0 z0x1 d0x1 d2x0 d2x3 d4x0
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k9 6 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.2 h.q.hr h.cz h.limit h.pay.pole.1 un ezr z0x0 z0x1 d0x1 d4x0 d4x1
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k9 7 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.2 h.q.hr h.cz h.pay.pole.1 un ezr hz.hw z0x0 z0x1 d0x1 d2x3 d4x0
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k9 3 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.2 h.q.hr h.cz h.limit h.pay.pole.1 ut ezr hz.hw z0x0 z0x1 d0x1 d4x0
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k8 14 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.q.hr h.cz h.limit ut ez erz z0x0 z0x1 d0x1 d2x0 d4x0
       ·rcases h.zero67plus with d4x0|d4x0|d4x0|d4x0|⟨d4x0,d4x1⟩|d4x0|d4x0|d4x0
-       ·linarith only[d2x0,d4x0]
-       ·linarith only[d2x1,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hr,h.cz,h.pay.pole.1,ut,ezr,erz,z0x0,z0x1,d0x1,d2x3,d3x0,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.cz,h.limit,ut,ez,erz,z0x0,z0x1,d0x1,d2x0,d3x0,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hr,h.cz,h.limit,ut,ez,erz,z0x0,z0x1,d0x1,d2x0,d4x1]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hr,h.cz,h.pay.pole.1,ut,ez,ezr,erz,z0x0,z0x1,d0x1,d2x3,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hr,h.cz,h.limit,ut,ez,erz,z0x0,z0x1,d0x1,d2x0,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.cz,h.limit,ut,erz,z0x0,z0x1,d0x1,d2x0,d4x0]
-     ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hr,h.cz,ut,ez,erz,z0x0,z0x1,d0x1,d2x0,d2x2,d2x3]
+       ·exact False.elim (FQ.f1 lp91164c1f59k0 0 d2x0 d4x0)
+       ·exact False.elim (FQ.f3 lp91164c1f59k2 0 d2x1 d4x0)
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k9 8 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hr h.cz h.pay.pole.1 ut ezr erz z0x0 z0x1 d0x1 d2x3 d3x0 d4x0
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k9 9 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.cz h.limit ut ez erz z0x0 z0x1 d0x1 d2x0 d3x0 d4x0
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k8 11 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.q.hr h.cz h.limit ut ez erz z0x0 z0x1 d0x1 d2x0 d4x1
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k9 10 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hr h.cz h.pay.pole.1 ut ez ezr erz z0x0 z0x1 d0x1 d2x3 d4x0
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k8 13 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.q.hr h.cz h.limit ut ez erz z0x0 z0x1 d0x1 d2x0 d4x0
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k9 11 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.cz h.limit ut erz z0x0 z0x1 d0x1 d2x0 d4x0
+     ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k9 12 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.q.hr h.cz ut ez erz z0x0 z0x1 d0x1 d2x0 d2x2 d2x3
      ·rcases h.zero67 with d3x0|d3x0|d3x0|⟨d3x0,d3x1⟩|d3x0|d3x0|d3x0
-      ·linarith only[d2x0,d3x0]
-      ·linarith only[d2x1,d3x0]
+      ·exact False.elim (FQ.f1 lp91164c1f59k0 0 d2x0 d3x0)
+      ·exact False.elim (FQ.f3 lp91164c1f59k2 0 d2x1 d3x0)
       ·rcases h.zero67plus with d4x0|d4x0|d4x0|d4x0|⟨d4x0,d4x1⟩|d4x0|d4x0|d4x0
-       ·linarith only[d2x0,d4x0]
-       ·linarith only[d2x1,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hr,h.cz,ut,erz,z0x0,z0x1,d0x1,d2x0,d2x3,d3x0,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hv.2,h.cz,h.limit,ut,erz,z0x0,z0x1,d0x1,d2x0,d2x3,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.cz,h.limit,ut,erz,z0x0,z0x1,d0x1,d2x0,d4x1]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hr,h.cz,ut,ez,erz,z0x0,z0x1,d0x1,d2x0,d2x3,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hr,h.cz,h.limit,ut,ez,erz,z0x0,z0x1,d0x1,d2x0,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hr,h.cz,h.limit,ut,ez,erz,z0x0,z0x1,d0x1,d2x0,d4x0]
+       ·exact False.elim (FQ.f1 lp91164c1f59k0 0 d2x0 d4x0)
+       ·exact False.elim (FQ.f3 lp91164c1f59k2 0 d2x1 d4x0)
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k9 13 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.q.hr h.cz ut erz z0x0 z0x1 d0x1 d2x0 d2x3 d3x0 d4x0
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k9 14 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.q.hv.2 h.cz h.limit ut erz z0x0 z0x1 d0x1 d2x0 d2x3 d4x0
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k9 15 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.cz h.limit ut erz z0x0 z0x1 d0x1 d2x0 d4x1
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k10 0 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.q.hr h.cz ut ez erz z0x0 z0x1 d0x1 d2x0 d2x3 d4x0
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k8 13 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.q.hr h.cz h.limit ut ez erz z0x0 z0x1 d0x1 d2x0 d4x0
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k8 14 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.q.hr h.cz h.limit ut ez erz z0x0 z0x1 d0x1 d2x0 d4x0
       ·rcases h.zero67plus with d4x0|d4x0|d4x0|d4x0|⟨d4x0,d4x1⟩|d4x0|d4x0|d4x0
-       ·linarith only[d2x0,d4x0]
-       ·linarith only[d2x1,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hr,h.cz,h.pay.pole.1,ut,ezr,erz,z0x0,z0x1,d0x1,d2x3,d3x1,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hv.2,h.cz,h.limit,ut,erz,z0x0,z0x1,d0x1,d2x0,d3x0,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.cz,h.limit,ut,erz,z0x0,z0x1,d0x1,d2x0,d4x1]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.cz,ut,erz,z0x0,z0x1,d0x1,d2x0,d2x3,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.cz,h.limit,ut,erz,z0x0,z0x1,d0x1,d2x0,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.cz,h.limit,ut,erz,z0x0,z0x1,d0x1,d2x0,d4x0]
-      ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.cz,ut,erz,z0x0,z0x1,d0x1,d2x0,d2x3,d3x0]
+       ·exact False.elim (FQ.f1 lp91164c1f59k0 0 d2x0 d4x0)
+       ·exact False.elim (FQ.f3 lp91164c1f59k2 0 d2x1 d4x0)
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k10 1 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hr h.cz h.pay.pole.1 ut ezr erz z0x0 z0x1 d0x1 d2x3 d3x1 d4x0
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k10 2 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.q.hv.2 h.cz h.limit ut erz z0x0 z0x1 d0x1 d2x0 d3x0 d4x0
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k9 15 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.cz h.limit ut erz z0x0 z0x1 d0x1 d2x0 d4x1
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k10 3 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.cz ut erz z0x0 z0x1 d0x1 d2x0 d2x3 d4x0
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k10 4 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.cz h.limit ut erz z0x0 z0x1 d0x1 d2x0 d4x0
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k9 11 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.cz h.limit ut erz z0x0 z0x1 d0x1 d2x0 d4x0
+      ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k10 5 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.cz ut erz z0x0 z0x1 d0x1 d2x0 d2x3 d3x0
       ·rcases h.zero67plus with d4x0|d4x0|d4x0|d4x0|⟨d4x0,d4x1⟩|d4x0|d4x0|d4x0
-       ·linarith only[d2x0,d4x0]
-       ·linarith only[d2x1,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hr,h.cz,h.pay.pole.1,ut,ezr,erz,z0x0,z0x1,d0x1,d2x3,d3x0,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.cz,h.limit,ut,ez,erz,z0x0,z0x1,d0x1,d2x0,d3x0,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.cz,h.limit,ut,erz,z0x0,z0x1,d0x1,d2x0,d4x1]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.cz,ut,erz,z0x0,z0x1,d0x1,d2x0,d2x3,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.cz,h.limit,ut,erz,z0x0,z0x1,d0x1,d2x0,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.cz,h.limit,ut,erz,z0x0,z0x1,d0x1,d2x0,d4x0]
+       ·exact False.elim (FQ.f1 lp91164c1f59k0 0 d2x0 d4x0)
+       ·exact False.elim (FQ.f3 lp91164c1f59k2 0 d2x1 d4x0)
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k10 6 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hr h.cz h.pay.pole.1 ut ezr erz z0x0 z0x1 d0x1 d2x3 d3x0 d4x0
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k10 7 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.cz h.limit ut ez erz z0x0 z0x1 d0x1 d2x0 d3x0 d4x0
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k9 15 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.cz h.limit ut erz z0x0 z0x1 d0x1 d2x0 d4x1
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k10 3 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.cz ut erz z0x0 z0x1 d0x1 d2x0 d2x3 d4x0
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k10 4 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.cz h.limit ut erz z0x0 z0x1 d0x1 d2x0 d4x0
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k9 11 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.cz h.limit ut erz z0x0 z0x1 d0x1 d2x0 d4x0
       ·rcases h.zero67plus with d4x0|d4x0|d4x0|d4x0|⟨d4x0,d4x1⟩|d4x0|d4x0|d4x0
-       ·linarith only[d2x0,d4x0]
-       ·linarith only[d2x1,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hr,h.cz,h.pay.pole.1,ut,ezr,erz,z0x0,z0x1,d0x1,d2x3,d3x0,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.cz,h.limit,ut,ez,erz,z0x0,z0x1,d0x1,d2x0,d3x0,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.cz,h.limit,ut,erz,z0x0,z0x1,d0x1,d2x0,d4x1]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.cz,ut,erz,z0x0,z0x1,d0x1,d2x0,d2x3,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.cz,h.limit,ut,erz,z0x0,z0x1,d0x1,d2x0,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.cz,h.limit,ut,erz,z0x0,z0x1,d0x1,d2x0,d4x0]
+       ·exact False.elim (FQ.f1 lp91164c1f59k0 0 d2x0 d4x0)
+       ·exact False.elim (FQ.f3 lp91164c1f59k2 0 d2x1 d4x0)
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k10 8 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hr h.cz h.pay.pole.1 ut ezr erz z0x0 z0x1 d0x1 d2x3 d3x0 d4x0
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k9 9 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.cz h.limit ut ez erz z0x0 z0x1 d0x1 d2x0 d3x0 d4x0
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k9 15 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.cz h.limit ut erz z0x0 z0x1 d0x1 d2x0 d4x1
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k10 3 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.cz ut erz z0x0 z0x1 d0x1 d2x0 d2x3 d4x0
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k10 4 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.cz h.limit ut erz z0x0 z0x1 d0x1 d2x0 d4x0
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k9 11 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.cz h.limit ut erz z0x0 z0x1 d0x1 d2x0 d4x0
      ·rcases h.zero67 with d3x0|d3x0|d3x0|⟨d3x0,d3x1⟩|d3x0|d3x0|d3x0
-      ·linarith only[d2x0,d3x0]
-      ·linarith only[d2x1,d3x0]
+      ·exact False.elim (FQ.f1 lp91164c1f59k0 0 d2x0 d3x0)
+      ·exact False.elim (FQ.f3 lp91164c1f59k2 0 d2x1 d3x0)
       ·rcases h.zero67plus with d4x0|d4x0|d4x0|d4x0|⟨d4x0,d4x1⟩|d4x0|d4x0|d4x0
-       ·linarith only[d2x0,d4x0]
-       ·linarith only[d2x1,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hr,h.cz,h.pay.pole.1,un,ezr,hz.hw,z0x0,z0x1,d0x1,d2x3,d3x0,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hv.2,h.cz,h.limit,ut,erz,z0x0,z0x1,d0x1,d2x0,d2x3,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hr,h.cz,h.limit,ut,ez,erz,z0x0,z0x1,d0x1,d2x0,d4x1]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.cz,ut,erz,z0x0,z0x1,d0x1,d2x0,d2x3,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hr,h.cz,h.limit,ut,ez,erz,z0x0,z0x1,d0x1,d2x0,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hr,h.cz,h.limit,ut,ez,erz,z0x0,z0x1,d0x1,d2x0,d4x0]
+       ·exact False.elim (FQ.f1 lp91164c1f59k0 0 d2x0 d4x0)
+       ·exact False.elim (FQ.f3 lp91164c1f59k2 0 d2x1 d4x0)
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k10 9 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hr h.cz h.pay.pole.1 un ezr hz.hw z0x0 z0x1 d0x1 d2x3 d3x0 d4x0
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k10 10 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.q.hv.2 h.cz h.limit ut erz z0x0 z0x1 d0x1 d2x0 d2x3 d4x0
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k8 11 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.q.hr h.cz h.limit ut ez erz z0x0 z0x1 d0x1 d2x0 d4x1
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k10 11 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.cz ut erz z0x0 z0x1 d0x1 d2x0 d2x3 d4x0
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k8 13 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.q.hr h.cz h.limit ut ez erz z0x0 z0x1 d0x1 d2x0 d4x0
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k8 14 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.q.hr h.cz h.limit ut ez erz z0x0 z0x1 d0x1 d2x0 d4x0
       ·rcases h.zero67plus with d4x0|d4x0|d4x0|d4x0|⟨d4x0,d4x1⟩|d4x0|d4x0|d4x0
-       ·linarith only[d2x0,d4x0]
-       ·linarith only[d2x1,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hr,h.cz,h.pay.pole.1,un,ezr,hz.hw,z0x0,z0x1,d0x1,d2x3,d3x1,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.cz,h.limit,ut,ez,erz,z0x0,z0x1,d0x1,d2x0,d3x0,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.2,h.q.hr,h.cz,h.limit,h.pay.pole.1,un,ezr,z0x0,z0x1,d0x1,d4x0,d4x1]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.2,h.q.hr,h.cz,h.pay.pole.1,ut,ezr,hz.hw,z0x0,z0x1,d0x1,d2x3,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.cz,h.limit,ut,erz,z0x0,z0x1,d0x1,d2x0,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.cz,h.limit,ut,erz,z0x0,z0x1,d0x1,d2x0,d4x0]
-      ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.2,h.q.hr,h.cz,h.pay.pole.1,ut,ezr,hz.hw,z0x0,z0x1,d0x1,d2x3,d3x0]
+       ·exact False.elim (FQ.f1 lp91164c1f59k0 0 d2x0 d4x0)
+       ·exact False.elim (FQ.f3 lp91164c1f59k2 0 d2x1 d4x0)
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k10 12 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hr h.cz h.pay.pole.1 un ezr hz.hw z0x0 z0x1 d0x1 d2x3 d3x1 d4x0
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k9 0 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.cz h.limit ut ez erz z0x0 z0x1 d0x1 d2x0 d3x0 d4x0
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k9 6 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.2 h.q.hr h.cz h.limit h.pay.pole.1 un ezr z0x0 z0x1 d0x1 d4x0 d4x1
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k10 13 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.2 h.q.hr h.cz h.pay.pole.1 ut ezr hz.hw z0x0 z0x1 d0x1 d2x3 d4x0
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k10 4 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.cz h.limit ut erz z0x0 z0x1 d0x1 d2x0 d4x0
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k9 11 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.cz h.limit ut erz z0x0 z0x1 d0x1 d2x0 d4x0
+      ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k10 14 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.2 h.q.hr h.cz h.pay.pole.1 ut ezr hz.hw z0x0 z0x1 d0x1 d2x3 d3x0
       ·rcases h.zero67plus with d4x0|d4x0|d4x0|d4x0|⟨d4x0,d4x1⟩|d4x0|d4x0|d4x0
-       ·linarith only[d2x0,d4x0]
-       ·linarith only[d2x1,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hr,h.cz,h.pay.pole.1,ut,ezr,erz,z0x0,z0x1,d0x1,d2x3,d3x0,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.cz,h.limit,ut,ez,erz,z0x0,z0x1,d0x1,d2x0,d3x0,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.cz,h.limit,ut,erz,z0x0,z0x1,d0x1,d2x0,d4x1]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.2,h.q.hr,h.cz,h.pay.pole.1,ut,ezr,hz.hw,z0x0,z0x1,d0x1,d2x3,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.cz,h.limit,ut,erz,z0x0,z0x1,d0x1,d2x0,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.cz,h.limit,ut,erz,z0x0,z0x1,d0x1,d2x0,d4x0]
+       ·exact False.elim (FQ.f1 lp91164c1f59k0 0 d2x0 d4x0)
+       ·exact False.elim (FQ.f3 lp91164c1f59k2 0 d2x1 d4x0)
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k10 15 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hr h.cz h.pay.pole.1 ut ezr erz z0x0 z0x1 d0x1 d2x3 d3x0 d4x0
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k10 7 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.cz h.limit ut ez erz z0x0 z0x1 d0x1 d2x0 d3x0 d4x0
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k9 15 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.cz h.limit ut erz z0x0 z0x1 d0x1 d2x0 d4x1
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k10 13 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.2 h.q.hr h.cz h.pay.pole.1 ut ezr hz.hw z0x0 z0x1 d0x1 d2x3 d4x0
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k10 4 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.cz h.limit ut erz z0x0 z0x1 d0x1 d2x0 d4x0
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k9 11 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.cz h.limit ut erz z0x0 z0x1 d0x1 d2x0 d4x0
       ·rcases h.zero67plus with d4x0|d4x0|d4x0|d4x0|⟨d4x0,d4x1⟩|d4x0|d4x0|d4x0
-       ·linarith only[d2x0,d4x0]
-       ·linarith only[d2x1,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hr,h.cz,h.pay.pole.1,ut,ezr,erz,z0x0,z0x1,d0x1,d2x3,d3x0,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.cz,h.limit,ut,ez,erz,z0x0,z0x1,d0x1,d2x0,d3x0,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.cz,h.limit,ut,erz,z0x0,z0x1,d0x1,d2x0,d4x1]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.cz,ut,erz,z0x0,z0x1,d0x1,d2x0,d2x3,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.cz,h.limit,ut,erz,z0x0,z0x1,d0x1,d2x0,d4x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.cz,h.limit,ut,erz,z0x0,z0x1,d0x1,d2x0,d4x0]
-   ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hv.2,h.pay.floor,um,ut,rb,erz,az,z0x0,z0x1,d0x1,d0x2]
-   ·linarith only[z0x0,d0x0]
-   ·linarith only[z0x0,d0x0]
-   ·linarith only[z0x0,d0x0]
-   ·linarith only[z0x0,d0x0]
-  ·rcases h.noGPay with d0x0|⟨d0x0,d0x1⟩|d0x0
-   ·linarith only[h.q.he.1,h.q.hv.1,h.q.hv.2,h.b0,h.so,az,hz.hw,z0x0,d0x0]
+       ·exact False.elim (FQ.f1 lp91164c1f59k0 0 d2x0 d4x0)
+       ·exact False.elim (FQ.f3 lp91164c1f59k2 0 d2x1 d4x0)
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k11 0 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hr h.cz h.pay.pole.1 ut ezr erz z0x0 z0x1 d0x1 d2x3 d3x0 d4x0
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k9 9 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.cz h.limit ut ez erz z0x0 z0x1 d0x1 d2x0 d3x0 d4x0
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k9 15 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.cz h.limit ut erz z0x0 z0x1 d0x1 d2x0 d4x1
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k10 11 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.cz ut erz z0x0 z0x1 d0x1 d2x0 d2x3 d4x0
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k10 4 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.cz h.limit ut erz z0x0 z0x1 d0x1 d2x0 d4x0
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k9 11 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.cz h.limit ut erz z0x0 z0x1 d0x1 d2x0 d4x0
+   ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k11 1 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.q.hv.2 h.pay.floor um ut rb erz az z0x0 z0x1 d0x1 d0x2
+  ·have fee73:=pickZero73_2 (by decide) z0x0 mix
+   try simp only[TSpec62,auxSpec] at fee73
+   rcases h.noGPay with d0x0|⟨d0x0,d0x1⟩|d0x0
+   ·exact False.elim (FQ.f8 lp91164c1f59k5 1 h.q.he.1 h.q.hv.1 h.q.hv.2 h.b0 h.so az hz.hw z0x0 d0x0)
    ·rcases h.cash67 with d1x0|⟨d1x0,d1x1⟩
-    ·linarith only[d0x0,d1x0]
-    ·rcases mix with ⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3,d2x4⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.ha,h.cz,av,erz,az,hz.hw,z0x0,z0x1,d0x0,d0x1,d1x1,d2x1]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
+    ·exact False.elim (FQ.f1 lp91164c1f59k0 1 d0x0 d1x0)
+    ·rcases fee73 with ⟨d2x0,d2x1⟩
+     ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k11 2 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.ha h.cz av erz az hz.hw z0x0 z0x1 d0x0 d0x1 d1x1 d2x1
    ·rcases h.zeros60 with ⟨d1x0,d1x1⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩
     ·rcases h.cash67 with d2x0|⟨d2x0,d2x1⟩
-     ·linarith only[d1x0,d2x0]
-     ·rcases mix with ⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3,d3x4⟩|⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2⟩|⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2⟩|⟨d3x0,d3x1,d3x2⟩|⟨d3x0,d3x1⟩
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.ha,h.cz,av,erz,az,hz.hw,z0x0,z0x1,d1x0,d1x1,d2x1,d3x1]
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[z0x0,d3x0]
-    ·rcases mix with ⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3,d2x4⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hr,h.cz,h.limit,h.pay.pole.1,ut,ez,ezr,z0x0,z0x1,d0x0,d1x1,d2x1]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-    ·rcases mix with ⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3,d2x4⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.cz,h.limit,ut,ez,erz,hz.hw,z0x0,z0x1,d0x0,d1x0,d1x3,d2x1]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-    ·rcases mix with ⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3,d2x4⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.2,h.q.hr,h.cz,h.limit,h.pay.pole.1,un,ezr,z0x0,z0x1,d0x0,d1x3,d2x1]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-    ·rcases mix with ⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3,d2x4⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hr,h.cz,ut,ez,erz,z0x0,z0x1,d1x0,d1x2,d1x3,d2x1]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-    ·rcases mix with ⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3,d2x4⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.2,h.q.hr,h.cz,h.limit,h.pay.pole.1,ut,ezr,z0x0,z0x1,d0x0,d1x3,d2x1]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-    ·rcases mix with ⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3,d2x4⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.2,h.q.hr,h.cz,h.limit,h.pay.pole.1,ut,ezr,z0x0,z0x1,d0x0,d1x3,d2x1]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-  ·rcases h.noGPay with d0x0|⟨d0x0,d0x1⟩|d0x0
-   ·linarith only[h.q.he.1,h.q.hv.1,h.q.hv.2,h.b0,h.so,az,hz.hw,z0x0,d0x0]
+     ·exact False.elim (FQ.f1 lp91164c1f59k0 1 d1x0 d2x0)
+     ·rcases fee73 with ⟨d3x0,d3x1⟩
+      ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k11 2 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.ha h.cz av erz az hz.hw z0x0 z0x1 d1x0 d1x1 d2x1 d3x1
+    ·rcases fee73 with ⟨d2x0,d2x1⟩
+     ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k11 3 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hr h.cz h.limit h.pay.pole.1 ut ez ezr z0x0 z0x1 d0x0 d1x1 d2x1
+    ·rcases fee73 with ⟨d2x0,d2x1⟩
+     ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k11 4 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.cz h.limit ut ez erz hz.hw z0x0 z0x1 d0x0 d1x0 d1x3 d2x1
+    ·rcases fee73 with ⟨d2x0,d2x1⟩
+     ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k11 5 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.2 h.q.hr h.cz h.limit h.pay.pole.1 un ezr z0x0 z0x1 d0x0 d1x3 d2x1
+    ·rcases fee73 with ⟨d2x0,d2x1⟩
+     ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k11 6 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.q.hr h.cz ut ez erz z0x0 z0x1 d1x0 d1x2 d1x3 d2x1
+    ·rcases fee73 with ⟨d2x0,d2x1⟩
+     ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k11 7 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.2 h.q.hr h.cz h.limit h.pay.pole.1 ut ezr z0x0 z0x1 d0x0 d1x3 d2x1
+    ·rcases fee73 with ⟨d2x0,d2x1⟩
+     ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k11 8 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.2 h.q.hr h.cz h.limit h.pay.pole.1 ut ezr z0x0 z0x1 d0x0 d1x3 d2x1
+  ·have fee73:=pickZero73_3 (by decide) z0x0 mix
+   try simp only[TSpec62,auxSpec] at fee73
+   rcases h.noGPay with d0x0|⟨d0x0,d0x1⟩|d0x0
+   ·exact False.elim (FQ.f8 lp91164c1f59k5 2 h.q.he.1 h.q.hv.1 h.q.hv.2 h.b0 h.so az hz.hw z0x0 d0x0)
    ·rcases h.cash67 with d1x0|⟨d1x0,d1x1⟩
-    ·linarith only[d0x0,d1x0]
-    ·rcases mix with ⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3,d2x4⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hr,h.cz,ur,erz,az,hz.hw,z0x0,z0x1,d0x0,d0x1,d1x1,d2x1]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
+    ·exact False.elim (FQ.f1 lp91164c1f59k0 1 d0x0 d1x0)
+    ·rcases fee73 with ⟨d2x0,d2x1⟩
+     ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k11 9 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hr h.cz ur erz az hz.hw z0x0 z0x1 d0x0 d0x1 d1x1 d2x1
    ·rcases h.zeros60 with ⟨d1x0,d1x1⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩
     ·rcases h.cash67 with d2x0|⟨d2x0,d2x1⟩
-     ·linarith only[d1x0,d2x0]
-     ·rcases mix with ⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3,d3x4⟩|⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2⟩|⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2⟩|⟨d3x0,d3x1,d3x2⟩|⟨d3x0,d3x1⟩
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hr,h.cz,ur,erz,az,hz.hw,z0x0,z0x1,d1x0,d1x1,d2x1,d3x1]
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[z0x0,d3x0]
-    ·rcases mix with ⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3,d2x4⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hr,h.cz,h.limit,h.pay.pole.1,ut,ez,ezr,z0x0,z0x1,d0x0,d1x1,d2x1]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-    ·rcases mix with ⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3,d2x4⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.cz,h.limit,ut,ez,erz,hz.hw,z0x0,z0x1,d0x0,d1x0,d1x3,d2x1]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-    ·rcases mix with ⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3,d2x4⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.2,h.q.hr,h.cz,h.limit,h.pay.pole.1,un,ezr,z0x0,z0x1,d0x0,d1x3,d2x1]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-    ·rcases mix with ⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3,d2x4⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.cz,ut,erz,z0x0,z0x1,d1x0,d1x2,d1x3,d2x1]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-    ·rcases mix with ⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3,d2x4⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.2,h.q.hr,h.cz,h.limit,h.pay.pole.1,ut,ezr,z0x0,z0x1,d0x0,d1x3,d2x1]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-    ·rcases mix with ⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3,d2x4⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.2,h.q.hr,h.cz,h.limit,h.pay.pole.1,ut,ezr,z0x0,z0x1,d0x0,d1x3,d2x1]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
-  ·rcases mix with ⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3,d0x4⟩|⟨d0x0,d0x1⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1⟩
-   ·linarith only[z0x0,d0x0]
-   ·linarith only[z0x0,d0x0]
-   ·linarith only[z0x0,d0x0]
-   ·linarith only[z0x0,d0x0]
-   ·linarith only[z0x0,d0x0]
+     ·exact False.elim (FQ.f1 lp91164c1f59k0 1 d1x0 d2x0)
+     ·rcases fee73 with ⟨d3x0,d3x1⟩
+      ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k11 9 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hr h.cz ur erz az hz.hw z0x0 z0x1 d1x0 d1x1 d2x1 d3x1
+    ·rcases fee73 with ⟨d2x0,d2x1⟩
+     ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k11 10 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hr h.cz h.limit h.pay.pole.1 ut ez ezr z0x0 z0x1 d0x0 d1x1 d2x1
+    ·rcases fee73 with ⟨d2x0,d2x1⟩
+     ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k11 11 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.cz h.limit ut ez erz hz.hw z0x0 z0x1 d0x0 d1x0 d1x3 d2x1
+    ·rcases fee73 with ⟨d2x0,d2x1⟩
+     ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k11 12 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.2 h.q.hr h.cz h.limit h.pay.pole.1 un ezr z0x0 z0x1 d0x0 d1x3 d2x1
+    ·rcases fee73 with ⟨d2x0,d2x1⟩
+     ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k11 13 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.cz ut erz z0x0 z0x1 d1x0 d1x2 d1x3 d2x1
+    ·rcases fee73 with ⟨d2x0,d2x1⟩
+     ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k11 14 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.2 h.q.hr h.cz h.limit h.pay.pole.1 ut ezr z0x0 z0x1 d0x0 d1x3 d2x1
+    ·rcases fee73 with ⟨d2x0,d2x1⟩
+     ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k11 15 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.2 h.q.hr h.cz h.limit h.pay.pole.1 ut ezr z0x0 z0x1 d0x0 d1x3 d2x1
+  ·have fee73:=pickZero73_4 (by decide) z0x0 mix
+   try simp only[TSpec62,auxSpec] at fee73
+   rcases fee73 with ⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1⟩
    ·rcases h.neg hz with d1x0|⟨d1x0,d1x1⟩
-    ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hi,h.cz,h.pay.pos,h.pay.pole.1,ut,uk,kz,z0x0,z0x1,d0x1,d0x2,d1x0]
-    ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hi,h.cz,h.pay.pos,ut,uv,ez,z0x0,z0x1,d0x1,d0x2,d1x0,d1x1]
-   ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.hi,h.q.hv.2,h.pay.pos,ut,uv,ez,kz,kwz,z0x0,z0x1,d0x1,d0x2]
-   ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.hi,h.q.hv.2,h.cz,h.pay.pos,ut,uv,ez,kz,kwz,z0x1,d0x0,d0x1]
+    ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp91164c1f59k7 2 ζ h.q.hc h.q.hL h.q.he.2 h.q.hi h.cz h.pay.pos h.pay.pole.1 ut uk kz z0x0 z0x1 d0x1 d0x2 d1x0
+    ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp91164c1f59k7 3 ζ h.q.hc h.q.hL h.q.he.2 h.q.hi h.cz h.pay.pos ut uv ez z0x0 z0x1 d0x1 d0x2 d1x0 d1x1
+   ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp91164c1f59k7 4 ζ h.q.hc h.q.hL h.q.hX h.q.hi h.q.hv.2 h.pay.pos ut uv ez kz kwz z0x0 z0x1 d0x1 d0x2
+   ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp91164c1f59k7 5 ζ h.q.hc h.q.hL h.q.hX h.q.hi h.q.hv.2 h.cz h.pay.pos ut uv ez kz kwz z0x1 d0x0 d0x1
  ·intro k r e w a H G c b v i p T u z L xT yT yW h lev hb0 hg ie hw hf hp cost mix
   norm_num[Level53] at lev
   subst H
@@ -2087,271 +528,140 @@ theorem pay72PriceProofG12863x348:MixRules62 .aux 128 ⟨30000003000,30000003000
   simp only[TSpec62,auxSpec] at mix
   obtain ⟨cost,more⟩:=cost
   rcases cost with ⟨z0x0,z0x1⟩|⟨z0x0,z0x1⟩|⟨z0x0,z0x1,z0x2⟩|⟨z0x0,z0x1,z0x2⟩|⟨z0x0,z0x1⟩
-  ·rcases hf with d0x0|d0x0
-   ·rcases costs53 mix hp with ⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1⟩
+  ·have fee73:=LocalBands73.low mix z0x0
+   rcases hf with d0x0|d0x0
+   ·rcases fee73 with ⟨d1x0,d1x1⟩
     ·rcases step53 p (5069) with d2x0|d2x0
      ·rcases step53 w (-1286) with d3x0|d3x0
-      ·linarith only[h.q.hv.1,h.q.hv.2,h.q.ha,h.q.hK,h.pay.floor,ie,d2x0,d3x0]
+      ·exact False.elim (FQ.f7 lp91164c1f59k4 0 h.q.hv.1 h.q.hv.2 h.q.ha h.q.hK h.pay.floor ie d2x0 d3x0)
       ·rcases splitMultiple53 hb0 (by decide) (-49) with d4x0|d4x0
-       ·linarith only[h.q.hL,h.q.hX,h.q.hv.1,h.q.hv.2,h.q.ha,h.cz,h.pay.pole.1,h.pay.floor,un,uk,cm,hg,ie,z0x1,d1x1,d3x0,d4x0]
-       ·linarith only[h.q.hL,h.q.hX,h.q.hv.1,h.q.hv.2,h.cz,h.pay.pole.1,h.pay.floor,ut,av,uk,cm,hg,ie,z0x1,d0x0,d1x1,d4x0]
+       ·exact Int.not_lt.mp fun ζ=>FQ.f18 lp91164c1f59k13 0 ζ h.q.hL h.q.hX h.q.hv.1 h.q.hv.2 h.q.ha h.cz h.pay.pole.1 h.pay.floor un uk cm hg ie z0x1 d1x1 d3x0 d4x0
+       ·exact Int.not_lt.mp fun ζ=>FQ.f18 lp91164c1f59k13 1 ζ h.q.hL h.q.hX h.q.hv.1 h.q.hv.2 h.cz h.pay.pole.1 h.pay.floor ut av uk cm hg ie z0x1 d0x0 d1x1 d4x0
      ·rcases h.uCases with d3x0|⟨d3x0,d3x1,d3x2,d3x3,d3x4⟩
       ·rcases step53 w (-1286) with d4x0|d4x0
        ·rcases step53 p (5073) with d5x0|d5x0
         ·rcases splitMultiple53 hb0 (by decide) (-49) with d6x0|d6x0
-         ·linarith only[h.q.hL,h.q.hX,h.q.hv.1,h.q.hv.2,h.q.ha,h.q.hK,h.cz,h.pay.pole.1,h.pay.floor,cm,hg,ie,z0x1,d1x1,d3x0,d5x0,d6x0]
-         ·linarith only[h.q.hv.1,h.q.hv.2,h.q.ha,h.pay.floor,hg,ie,d0x0,d4x0,d5x0,d6x0]
+         ·exact Int.not_lt.mp fun ζ=>FQ.f18 lp91164c1f59k13 2 ζ h.q.hL h.q.hX h.q.hv.1 h.q.hv.2 h.q.ha h.q.hK h.cz h.pay.pole.1 h.pay.floor cm hg ie z0x1 d1x1 d3x0 d5x0 d6x0
+         ·exact False.elim (FQ.f9 lp91164c1f59k6 0 h.q.hv.1 h.q.hv.2 h.q.ha h.pay.floor hg ie d0x0 d4x0 d5x0 d6x0)
         ·rcases splitMultiple53 hb0 (by decide) (-49) with d6x0|d6x0
-         ·linarith only[h.q.hL,h.q.hX,h.q.hv.1,h.q.hv.2,h.q.ha,h.q.hK,h.cz,h.pay.pole.1,h.pay.floor,cm,hg,ie,lf,z0x1,d1x1,d3x0,d6x0]
-         ·linarith only[h.q.hL,h.q.hX,h.q.hv.1,h.q.hv.2,h.cz,h.pay.pole.1,cm,hg,ie,lf,z0x1,d0x0,d1x1,d3x0,d4x0,d6x0]
+         ·exact Int.not_lt.mp fun ζ=>FQ.f18 lp91164c1f59k13 3 ζ h.q.hL h.q.hX h.q.hv.1 h.q.hv.2 h.q.ha h.q.hK h.cz h.pay.pole.1 h.pay.floor cm hg ie lf z0x1 d1x1 d3x0 d6x0
+         ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k12 0 ζ h.q.hL h.q.hX h.q.hv.1 h.q.hv.2 h.cz h.pay.pole.1 cm hg ie lf z0x1 d0x0 d1x1 d3x0 d4x0 d6x0
        ·rcases h.vCases with d5x0|⟨d5x0,d5x1,d5x2,d5x3,d5x4,d5x5⟩
         ·rcases splitMultiple53 hb0 (by decide) (-49) with d6x0|d6x0
-         ·linarith only[h.q.hL,h.q.hX,h.q.ha,h.q.hK,h.cz,h.pay.pole.1,h.pay.floor,cm,hg,ie,z0x1,d1x1,d2x0,d3x0,d4x0,d5x0,d6x0]
-         ·linarith only[h.q.hL,h.q.hX,h.q.ha,h.q.hK,h.cz,h.pay.pole.1,h.pay.floor,cm,hg,ie,z0x1,d0x0,d1x1,d2x0,d3x0,d5x0,d6x0]
-        ·linarith only[h.q.hL,h.q.hX,h.q.hv.2,h.cz,h.pay.pole.1,h.pay.floor,uk,cm,hg,ie,lf,z0x1,d0x0,d1x1,d3x0,d5x0,d5x1]
-      ·linarith only[h.q.hL,h.q.hX,h.q.hv.1,h.q.hv.2,h.cz,h.pay.floor,um,uk,cm,hg,ie,lf,z0x1,d0x0,d1x1,d3x1,d3x2]
-    ·linarith only[h.q.hL,h.q.hX,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,ut,uv,cm,hg,ie,z0x1,d0x0,d1x0,d1x2]
-    ·linarith only[z0x0,d1x0]
-    ·linarith only[z0x0,d1x0]
-   ·rcases costs53 mix hp with ⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1⟩
-    ·linarith only[h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.q.ha,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,cm,hg,ie,z0x0,z0x1,d0x0,d1x1]
-    ·linarith only[h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.q.ha,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,cm,hg,ie,z0x0,z0x1,d0x0,d1x2]
-    ·linarith only[z0x0,d1x0]
-    ·linarith only[z0x0,d1x0]
-  ·rcases hf with d0x0|d0x0
+         ·exact Int.not_lt.mp fun ζ=>FQ.f18 lp91164c1f59k13 4 ζ h.q.hL h.q.hX h.q.ha h.q.hK h.cz h.pay.pole.1 h.pay.floor cm hg ie z0x1 d1x1 d2x0 d3x0 d4x0 d5x0 d6x0
+         ·exact Int.not_lt.mp fun ζ=>FQ.f18 lp91164c1f59k13 5 ζ h.q.hL h.q.hX h.q.ha h.q.hK h.cz h.pay.pole.1 h.pay.floor cm hg ie z0x1 d0x0 d1x1 d2x0 d3x0 d5x0 d6x0
+        ·exact Int.not_lt.mp fun ζ=>FQ.f18 lp91164c1f59k13 6 ζ h.q.hL h.q.hX h.q.hv.2 h.cz h.pay.pole.1 h.pay.floor uk cm hg ie lf z0x1 d0x0 d1x1 d3x0 d5x0 d5x1
+      ·exact Int.not_lt.mp fun ζ=>FQ.f18 lp91164c1f59k13 7 ζ h.q.hL h.q.hX h.q.hv.1 h.q.hv.2 h.cz h.pay.floor um uk cm hg ie lf z0x1 d0x0 d1x1 d3x1 d3x2
+   ·rcases fee73 with ⟨d1x0,d1x1⟩
+    ·exact Int.not_lt.mp fun ζ=>FQ.f18 lp91164c1f59k13 8 ζ h.q.hL h.q.hX h.q.he.1 h.q.hi h.q.ha h.b0 h.so h.cz h.pay.pos h.pay.pole.1 av cm hg ie z0x0 z0x1 d0x0 d1x1
+  ·have fee73:=LocalBands73.one mix z0x0 (by decide)
+   rcases hf with d0x0|d0x0
    ·rcases h.far1 hg more z0x0 with d1x0|d1x0
-    ·rcases costs53 mix hp with ⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[h.q.hL,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,ut,uv,cm,hg,ie,z0x0,z0x1,d0x0,d1x0,d2x2]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
+    ·rcases fee73 with ⟨d2x0,d2x1,d2x2⟩
+     ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k12 1 ζ h.q.hL h.q.hi h.b0 h.so h.cz h.pay.pos h.pay.pole.1 ut uv cm hg ie z0x0 z0x1 d0x0 d1x0 d2x2
     ·rcases h.bucket hg with d2x0|⟨d2x0,d2x1⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1⟩
-     ·linarith only[d1x0,d2x0]
-     ·rcases costs53 mix hp with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2⟩|⟨d3x0,d3x1,d3x2⟩|⟨d3x0,d3x1⟩
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[h.q.hL,h.q.hX,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,ut,uv,ie,z0x0,z0x1,d0x0,d1x0,d2x1,d3x2]
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[z0x0,d3x0]
-     ·rcases costs53 mix hp with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2⟩|⟨d3x0,d3x1,d3x2⟩|⟨d3x0,d3x1⟩
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[h.q.hL,h.q.hX,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,ut,uv,ie,z0x0,z0x1,d0x0,d2x0,d2x1,d3x2]
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[z0x0,d3x0]
-     ·rcases costs53 mix hp with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2⟩|⟨d3x0,d3x1,d3x2⟩|⟨d3x0,d3x1⟩
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[h.q.hL,h.q.hX,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,ut,uv,ie,z0x0,z0x1,d0x0,d2x0,d2x1,d3x2]
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[z0x0,d3x0]
+     ·exact False.elim (FQ.f1 lp91164c1f59k0 2 d1x0 d2x0)
+     ·rcases fee73 with ⟨d3x0,d3x1,d3x2⟩
+      ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k12 2 ζ h.q.hL h.q.hX h.q.hi h.b0 h.so h.cz h.pay.pos h.pay.pole.1 ut uv ie z0x0 z0x1 d0x0 d1x0 d2x1 d3x2
+     ·rcases fee73 with ⟨d3x0,d3x1,d3x2⟩
+      ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k12 3 ζ h.q.hL h.q.hX h.q.hi h.b0 h.so h.cz h.pay.pos h.pay.pole.1 ut uv ie z0x0 z0x1 d0x0 d2x0 d2x1 d3x2
+     ·rcases fee73 with ⟨d3x0,d3x1,d3x2⟩
+      ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k12 4 ζ h.q.hL h.q.hX h.q.hi h.b0 h.so h.cz h.pay.pos h.pay.pole.1 ut uv ie z0x0 z0x1 d0x0 d2x0 d2x1 d3x2
    ·rcases h.far1 hg more z0x0 with d1x0|d1x0
-    ·rcases costs53 mix hp with ⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[h.q.hL,h.q.he.1,h.q.hi,h.q.ha,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,cm,hg,ie,z0x0,z0x1,d0x0,d1x0,d2x2]
-     ·linarith only[z0x0,d2x0]
-     ·linarith only[z0x0,d2x0]
+    ·rcases fee73 with ⟨d2x0,d2x1,d2x2⟩
+     ·exact Int.not_lt.mp fun ζ=>FQ.f18 lp91164c1f59k13 9 ζ h.q.hL h.q.he.1 h.q.hi h.q.ha h.b0 h.so h.cz h.pay.pos h.pay.pole.1 av cm hg ie z0x0 z0x1 d0x0 d1x0 d2x2
     ·rcases h.bucket hg with d2x0|⟨d2x0,d2x1⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1⟩
-     ·linarith only[d1x0,d2x0]
-     ·rcases costs53 mix hp with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2⟩|⟨d3x0,d3x1,d3x2⟩|⟨d3x0,d3x1⟩
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.q.ha,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,ie,z0x0,z0x1,d0x0,d1x0,d2x1,d3x2]
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[z0x0,d3x0]
-     ·rcases costs53 mix hp with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2⟩|⟨d3x0,d3x1,d3x2⟩|⟨d3x0,d3x1⟩
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.q.ha,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,ie,z0x0,z0x1,d0x0,d2x0,d2x1,d3x2]
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[z0x0,d3x0]
-     ·rcases costs53 mix hp with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2⟩|⟨d3x0,d3x1,d3x2⟩|⟨d3x0,d3x1⟩
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.q.ha,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,ie,z0x0,z0x1,d0x0,d2x0,d2x1,d3x2]
-      ·linarith only[z0x0,d3x0]
-      ·linarith only[z0x0,d3x0]
-  ·rcases id hp with d0x0|⟨d0x0,d0x1⟩|d0x0
-   ·linarith only[z0x0,d0x0]
-   ·rcases costs53 mix hp with ⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1⟩
-    ·linarith only[z0x0,d1x0]
-    ·linarith only[z0x0,d1x1]
+     ·exact False.elim (FQ.f1 lp91164c1f59k0 2 d1x0 d2x0)
+     ·rcases fee73 with ⟨d3x0,d3x1,d3x2⟩
+      ·exact Int.not_lt.mp fun ζ=>FQ.f18 lp91164c1f59k13 10 ζ h.q.hL h.q.hX h.q.he.1 h.q.hi h.q.ha h.b0 h.so h.cz h.pay.pos h.pay.pole.1 av ie z0x0 z0x1 d0x0 d1x0 d2x1 d3x2
+     ·rcases fee73 with ⟨d3x0,d3x1,d3x2⟩
+      ·exact Int.not_lt.mp fun ζ=>FQ.f18 lp91164c1f59k13 11 ζ h.q.hL h.q.hX h.q.he.1 h.q.hi h.q.ha h.b0 h.so h.cz h.pay.pos h.pay.pole.1 av ie z0x0 z0x1 d0x0 d2x0 d2x1 d3x2
+     ·rcases fee73 with ⟨d3x0,d3x1,d3x2⟩
+      ·exact Int.not_lt.mp fun ζ=>FQ.f18 lp91164c1f59k13 12 ζ h.q.hL h.q.hX h.q.he.1 h.q.hi h.q.ha h.b0 h.so h.cz h.pay.pos h.pay.pole.1 av ie z0x0 z0x1 d0x0 d2x0 d2x1 d3x2
+  ·have fee73:=LocalBands73.middle mix z0x0 (by decide) hp
+   rcases id hp with d0x0|⟨d0x0,d0x1⟩|d0x0
+   ·exact False.elim (FQ.f3 lp91164c1f59k2 1 z0x0 d0x0)
+   ·rcases fee73 with ⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1⟩
     ·rcases hf with d2x0|d2x0
-     ·linarith only[h.q.hX,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,ut,uv,cm,hg,ie,z0x0,z0x2,d0x1,d1x2,d2x0]
-     ·linarith only[h.q.hX,h.q.he.1,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,un,av,cm,hg,gr,z0x2,d0x0,d0x1,d1x2,d2x0]
-    ·linarith only[d0x0,d1x0]
-   ·rcases costs53 mix hp with ⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1⟩
-    ·linarith only[d0x0,d1x0]
-    ·linarith only[d0x0,d1x1]
-    ·linarith only[d0x0,d1x0]
-    ·linarith only[h.q.hL,h.q.hX,h.q.hi,h.cz,h.pay.pole.1,h.pay.floor,ut,av,cm,hg,ie,gr,her,hw,z0x2,d0x0,d1x1]
-  ·rcases costs53 mix hp with ⟨d0x0,d0x1⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1⟩
-   ·linarith only[z0x0,d0x0]
-   ·linarith only[z0x0,d0x1]
-   ·linarith only[z0x0,d0x0]
-   ·linarith only[h.q.hL,h.q.hX,h.q.hi,h.cz,h.pay.pole.1,h.pay.floor,ut,av,cm,hg,ie,gr,her,hw,z0x0,z0x2,d0x1]
-  ·rcases costs53 mix hp with ⟨d0x0,d0x1⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1⟩
-   ·linarith only[z0x0,d0x0]
-   ·linarith only[z0x0,d0x1]
-   ·linarith only[z0x0,d0x0]
-   ·linarith only[h.q.hL,h.q.hX,h.q.hi,h.cz,h.pay.pole.1,h.pay.floor,ut,av,cm,hg,ie,gr,her,hw,z0x0,z0x1,d0x1]
+     ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k12 5 ζ h.q.hX h.q.hi h.b0 h.so h.cz h.pay.pos h.pay.pole.1 ut uv cm hg ie z0x0 z0x2 d0x1 d1x2 d2x0
+     ·exact Int.not_lt.mp fun ζ=>FQ.f18 lp91164c1f59k13 13 ζ h.q.hX h.q.he.1 h.q.hi h.b0 h.so h.cz h.pay.pos h.pay.pole.1 un av cm hg gr z0x2 d0x0 d0x1 d1x2 d2x0
+    ·exact False.elim (FQ.f3 lp91164c1f59k2 2 d0x0 d1x0)
+   ·rcases fee73 with ⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1⟩
+    ·exact False.elim (FQ.f3 lp91164c1f59k2 3 d0x0 d1x0)
+    ·exact Int.not_lt.mp fun ζ=>FQ.f18 lp91164c1f59k13 14 ζ h.q.hL h.q.hX h.q.hi h.cz h.pay.pole.1 h.pay.floor ut av cm hg ie gr her hw z0x2 d0x0 d1x1
+  ·have fee73:=LocalBands73.high mix z0x0 (by decide) (by decide)
+   rcases fee73 with ⟨d0x0,d0x1⟩
+   ·exact Int.not_lt.mp fun ζ=>FQ.f18 lp91164c1f59k13 15 ζ h.q.hL h.q.hX h.q.hi h.cz h.pay.pole.1 h.pay.floor ut av cm hg ie gr her hw z0x0 z0x2 d0x1
+  ·have fee73:=LocalBands73.high mix z0x0 (by decide) (by decide)
+   rcases fee73 with ⟨d0x0,d0x1⟩
+   ·exact Int.not_lt.mp fun ζ=>FQ.f18 lp91164c1f59k14 0 ζ h.q.hL h.q.hX h.q.hi h.cz h.pay.pole.1 h.pay.floor ut av cm hg ie gr her hw z0x0 z0x1 d0x1
  ·intro k r e w a H G c b v i p T u z L xT yT yW h lev hg ie hk hs hv hL hX cost mix
   norm_num[Level53] at lev
   subst H
   obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
   have rv:2*v≤r:=by have :=h.q.hv;have :=h.q.hr;by_cases t:v=1<;>[have :=hv t;skip]<;>omega
-  obtain ⟨R,nu2,lmu2,xmu2,nuq2,rest2,eqn2⟩:=mix
-  obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
   rcases h.step hg with g0x0|g0x0
-  ·specialize eqn2 g0x0
-   simp only[TSpec62,auxSpec] at eqn2
-   specialize eqn g0x0
-   simp only[Mode53.spec,gSpec45,pSpec45] at eqn
-   rcases eqn with ⟨wax0,wax1⟩|⟨wax0,wax1,wax2,wax3⟩|⟨wax0,wax1,wax2,wax3⟩|⟨wax0,wax1,wax2⟩
-   ·rcases nu2 with d0x0|d0x0
-    ·rcases nu with d1x0|d1x0
-     ·rcases eqn2 with ⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2⟩
-      ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.ha,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,hL,hX,wax1,d0x0,d2x0,d2x1]
-      ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.ha,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax0,wax1,d1x0,d2x1,d2x2,d2x3]
-      ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.ha,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax0,wax1,d1x0,d2x1,d2x2,d2x3]
-      ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.ha,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax0,wax1,d1x0,d2x0,d2x1,d2x2]
-     ·rcases eqn2 with ⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2⟩
-      ·linarith only[h.q.hc,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,ut,uv,hg,ie,hk,hL,hX,wax0,wax1,d1x0,d2x1]
-      ·linarith only[h.q.hc,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,ut,uv,hg,ie,hk,wax0,wax1,d1x0,d2x1,d2x2,d2x3]
-      ·linarith only[h.q.hc,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,ut,uv,hg,ie,hk,wax0,wax1,d1x0,d2x1,d2x2,d2x3]
-      ·linarith only[h.q.hc,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,ut,uv,hg,ie,hk,wax0,wax1,d1x0,d2x0,d2x1,d2x2]
-    ·rcases nearDiv53 nuq2 with d1x0|⟨d1x0,d1x1⟩
-     ·rcases nu with d2x0|d2x0
-      ·rcases eqn2 with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2⟩
-       ·linarith only[h.q.hc,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,ut,uv,hg,ie,hk,hL,hX,wax1,d0x0,d3x0,d3x1]
-       ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.ha,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax0,wax1,d2x0,d3x1,d3x2,d3x3]
-       ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.ha,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax0,wax1,d2x0,d3x1,d3x2,d3x3]
-       ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.ha,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax0,wax1,d2x0,d3x0,d3x1,d3x2]
-      ·rcases eqn2 with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2⟩
-       ·linarith only[h.q.hc,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,ut,uv,hg,ie,hk,hL,hX,wax1,d0x0,d3x0,d3x1]
-       ·linarith only[h.q.hc,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,ut,uv,hg,ie,hk,wax0,wax1,d2x0,d3x1,d3x2,d3x3]
-       ·linarith only[h.q.hc,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,ut,uv,hg,ie,hk,wax0,wax1,d2x0,d3x1,d3x2,d3x3]
-       ·linarith only[h.q.hc,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,ut,uv,hg,ie,hk,wax0,wax1,d2x0,d3x0,d3x1,d3x2]
-     ·rcases nu with d2x0|d2x0
-      ·rcases eqn2 with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2⟩
-       ·linarith only[hg,d1x1,d3x0]
-       ·linarith only[hg,d1x1,d3x0]
-       ·linarith only[hg,d1x1,d3x0]
-       ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.ha,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax0,wax1,d1x0,d2x0,d3x1,d3x2]
-      ·rcases eqn2 with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2⟩
-       ·linarith only[hg,d1x1,d3x0]
-       ·linarith only[hg,d1x1,d3x0]
-       ·linarith only[hg,d1x1,d3x0]
-       ·linarith only[h.q.hc,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,ut,uv,hg,ie,hk,wax0,wax1,d1x0,d2x0,d3x1,d3x2]
-   ·rcases nu2 with d0x0|d0x0
-    ·rcases nu with d1x0|d1x0
-     ·rcases eqn2 with ⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2⟩
-      ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.ha,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax1,wax2,wax3,d0x0,d2x0,d2x1]
-      ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.ha,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax1,wax2,wax3,d0x0,d2x0,d2x3]
-      ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.ha,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax0,wax1,wax3,d1x0,d2x2,d2x3]
-      ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.ha,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax0,wax3,d1x0,d2x0,d2x1,d2x2]
-     ·rcases eqn2 with ⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2⟩
-      ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.ha,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax1,wax2,wax3,d0x0,d2x0,d2x1]
-      ·linarith only[h.q.hc,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,ut,uv,hg,ie,hk,wax0,wax1,wax2,wax3,d1x0,d2x3]
-      ·linarith only[h.q.hc,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,ut,uv,hg,ie,hk,wax0,wax1,wax3,d1x0,d2x2,d2x3]
-      ·linarith only[h.q.hc,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,ut,uv,hg,ie,hk,wax0,wax3,d1x0,d2x0,d2x1,d2x2]
-    ·rcases nearDiv53 nuq2 with d1x0|⟨d1x0,d1x1⟩
-     ·rcases nu with d2x0|d2x0
-      ·rcases eqn2 with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2⟩
-       ·linarith only[h.q.hc,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,ut,uv,hg,ie,hk,wax1,wax2,wax3,d0x0,d3x0,d3x1]
-       ·linarith only[h.q.hc,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,ut,uv,hg,ie,hk,wax1,wax2,wax3,d0x0,d3x0,d3x3]
-       ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.ha,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax0,wax1,wax3,d2x0,d3x2,d3x3]
-       ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.ha,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax0,wax3,d2x0,d3x0,d3x1,d3x2]
-      ·rcases eqn2 with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2⟩
-       ·linarith only[h.q.hc,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,ut,uv,hg,ie,hk,wax1,wax2,wax3,d0x0,d3x0,d3x1]
-       ·linarith only[h.q.hc,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,ut,uv,hg,ie,hk,wax1,wax2,wax3,d0x0,d3x0,d3x3]
-       ·linarith only[h.q.hc,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,ut,uv,hg,ie,hk,wax0,wax1,wax3,d2x0,d3x2,d3x3]
-       ·linarith only[h.q.hc,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,ut,uv,hg,ie,hk,wax0,wax3,d2x0,d3x0,d3x1,d3x2]
-     ·rcases nu with d2x0|d2x0
-      ·rcases eqn2 with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2⟩
-       ·linarith only[hg,d1x1,d3x0]
-       ·linarith only[hg,d1x1,d3x0]
-       ·linarith only[hg,d1x1,d3x0]
-       ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.ha,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax0,wax3,d1x0,d2x0,d3x1,d3x2]
-      ·rcases eqn2 with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2⟩
-       ·linarith only[hg,d1x1,d3x0]
-       ·linarith only[hg,d1x1,d3x0]
-       ·linarith only[hg,d1x1,d3x0]
-       ·linarith only[h.q.hc,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,ut,uv,hg,ie,hk,wax0,wax3,d1x0,d2x0,d3x1,d3x2]
-   ·rcases nu2 with d0x0|d0x0
-    ·rcases nu with d1x0|d1x0
-     ·rcases eqn2 with ⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2⟩
-      ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.ha,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax1,wax2,wax3,d0x0,d2x0,d2x1]
-      ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.ha,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax1,wax2,wax3,d0x0,d2x0,d2x3]
-      ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.ha,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax1,wax2,wax3,d0x0,d2x0,d2x3]
-      ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.ha,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax0,wax3,d1x0,d2x0,d2x1,d2x2]
-     ·rcases nearDiv53 nuq2 with d2x0|⟨d2x0,d2x1⟩
-      ·rcases eqn2 with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2⟩
-       ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.ha,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax1,wax2,wax3,d0x0,d3x0,d3x1]
-       ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.ha,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax1,wax2,wax3,d0x0,d3x0,d3x3]
-       ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.ha,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,ie,hk,g0x0,wax1,wax2,wax3,d0x0,d2x0,d3x3]
-       ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.ha,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,ie,hk,g0x0,wax3,d0x0,d2x0,d3x0,d3x1,d3x2]
-      ·rcases eqn2 with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2⟩
-       ·linarith only[hg,d2x1,d3x0]
-       ·linarith only[hg,d2x1,d3x0]
-       ·linarith only[hg,d2x1,d3x0]
-       ·linarith only[h.q.hc,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,ut,uv,hg,ie,hk,wax0,wax3,d1x0,d2x0,d3x1,d3x2]
-    ·rcases nearDiv53 nuq2 with d1x0|⟨d1x0,d1x1⟩
-     ·rcases nu with d2x0|d2x0
-      ·rcases eqn2 with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2⟩
-       ·linarith only[h.q.hc,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,ut,uv,hg,ie,hk,wax1,wax2,wax3,d0x0,d3x0,d3x1]
-       ·linarith only[h.q.hc,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,ut,uv,hg,ie,hk,wax1,wax2,wax3,d0x0,d3x0,d3x3]
-       ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.ha,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax0,wax1,wax2,wax3,d2x0,d3x3]
-       ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.ha,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax0,wax3,d2x0,d3x0,d3x1,d3x2]
-      ·rcases eqn2 with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2⟩
-       ·linarith only[h.q.hc,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,ut,uv,hg,ie,hk,wax1,wax2,wax3,d0x0,d3x0,d3x1]
-       ·linarith only[h.q.hc,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,ut,uv,hg,ie,hk,wax1,wax2,wax3,d0x0,d3x0,d3x3]
-       ·linarith only[h.q.hc,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,ut,uv,ie,hk,g0x0,wax1,wax2,wax3,d0x0,d1x0,d3x3]
-       ·linarith only[h.q.hc,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,ut,uv,ie,hk,g0x0,wax3,d0x0,d1x0,d3x0,d3x1,d3x2]
-     ·rcases nu with d2x0|d2x0
-      ·rcases eqn2 with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2⟩
-       ·linarith only[hg,d1x1,d3x0]
-       ·linarith only[hg,d1x1,d3x0]
-       ·linarith only[hg,d1x1,d3x0]
-       ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.ha,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax0,wax3,d1x0,d2x0,d3x1,d3x2]
-      ·rcases eqn2 with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2⟩
-       ·linarith only[hg,d1x1,d3x0]
-       ·linarith only[hg,d1x1,d3x0]
-       ·linarith only[hg,d1x1,d3x0]
-       ·linarith only[h.q.hc,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,ut,uv,hg,ie,hk,wax0,wax3,d1x0,d2x0,d3x1,d3x2]
-   ·rcases nu2 with d0x0|d0x0
-    ·rcases nu with d1x0|d1x0
-     ·rcases eqn2 with ⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2⟩
-      ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.ha,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax0,wax1,wax2,d0x0,d2x0,d2x1]
-      ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.ha,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax0,wax1,wax2,d0x0,d2x0,d2x3]
-      ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.ha,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax0,wax1,wax2,d0x0,d2x0,d2x3]
-      ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.hr,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,un,av,ie,hk,lmu2,xmu2,g0x0,wax2,d0x0,d2x2]
-     ·rcases eqn2 with ⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2⟩
-      ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.ha,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax0,wax1,wax2,d0x0,d2x0,d2x1]
-      ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.ha,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax0,wax1,wax2,d0x0,d2x0,d2x3]
-      ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.ha,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hk,wax0,wax1,wax2,d0x0,d2x0,d2x3]
-      ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.hr,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,un,av,ie,hk,lmu2,xmu2,g0x0,wax2,d0x0,d2x2]
-    ·rcases nu with d1x0|d1x0
-     ·rcases eqn2 with ⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2⟩
-      ·linarith only[h.q.hc,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,ut,uv,hg,ie,hk,wax0,wax1,wax2,d0x0,d2x0,d2x1]
-      ·linarith only[h.q.hc,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,ut,uv,hg,ie,hk,wax0,wax1,wax2,d0x0,d2x0,d2x3]
-      ·linarith only[h.q.hc,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,ut,uv,hg,ie,hk,wax0,wax1,wax2,d0x0,d2x0,d2x3]
-      ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.hr,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,un,av,ie,hk,lmu,xmu,g0x0,wax2,d1x0,d2x2]
-     ·rcases eqn2 with ⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2⟩
-      ·linarith only[h.q.hc,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,ut,uv,hg,ie,hk,wax0,wax1,wax2,d0x0,d2x0,d2x1]
-      ·linarith only[h.q.hc,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,ut,uv,hg,ie,hk,wax0,wax1,wax2,d0x0,d2x0,d2x3]
-      ·linarith only[h.q.hc,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,ut,uv,hg,ie,hk,wax0,wax1,wax2,d0x0,d2x0,d2x3]
-      ·linarith only[h.q.hc,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,un,ur,ie,hk,rv,g0x0,wax0,wax1,wax2,d2x2]
-  ·have y2:=rest2 (by omega)
+  ·obtain ⟨M,nu,lmu,xmu,nuq,eqn⟩:=commonBands73 (by decide) g0x0 cost mix mix (by decide) (by decide) (by decide)
+   simp only[TSpec62,auxSpec,Mode53.spec,gSpec45,pSpec45] at eqn
+   rcases eqn with ⟨⟨wax0,wax1⟩,mixCell,_⟩|⟨⟨wax0,wax1,wax2,wax3⟩,mixCell,_⟩|⟨⟨wax0,wax1,wax2,wax3⟩,mixCell,_⟩|⟨⟨wax0,wax1,wax2⟩,mixCell,_⟩
+   ·rcases nu with d0x0|d0x0
+    ·have d1x0:=d0x0
+     obtain ⟨d2x0,d2x1⟩:=mixCell
+     exact Int.not_lt.mp fun ζ=>FQ.f19 lp91164c1f59k16 0 ζ h.q.hc h.q.he.1 h.q.hi h.q.ha h.b0 h.so h.cz h.pay.pos h.pay.pole.1 av hg ie hk hL hX wax1 d0x0 d2x0 d2x1
+    ·rcases nearDiv53 nuq with d1x0|⟨d1x0,d1x1⟩
+     ·have d2x0:=d0x0
+      obtain ⟨d3x0,d3x1⟩:=mixCell
+      exact Int.not_lt.mp fun ζ=>FQ.f18 lp91164c1f59k14 1 ζ h.q.hc h.q.hi h.b0 h.so h.cz h.pay.pos h.pay.pole.1 ut uv hg ie hk hL hX wax1 d0x0 d3x0 d3x1
+     ·have d2x0:=d0x0
+      obtain ⟨d3x0,d3x1⟩:=mixCell
+      exact False.elim (FQ.f2 lp91164c1f59k1 0 hg d1x1 d3x0)
+   ·rcases nu with d0x0|d0x0
+    ·have d1x0:=d0x0
+     obtain ⟨d2x0,d2x1,d2x2,d2x3⟩:=mixCell
+     exact Int.not_lt.mp fun ζ=>FQ.f19 lp91164c1f59k16 1 ζ h.q.hc h.q.he.1 h.q.hi h.q.ha h.b0 h.so h.cz h.pay.pos h.pay.pole.1 av hg ie hk wax1 wax2 wax3 d0x0 d2x0 d2x3
+    ·rcases nearDiv53 nuq with d1x0|⟨d1x0,d1x1⟩
+     ·have d2x0:=d0x0
+      obtain ⟨d3x0,d3x1,d3x2,d3x3⟩:=mixCell
+      exact Int.not_lt.mp fun ζ=>FQ.f18 lp91164c1f59k14 2 ζ h.q.hc h.q.hi h.b0 h.so h.cz h.pay.pos h.pay.pole.1 ut uv hg ie hk wax1 wax2 wax3 d0x0 d3x0 d3x3
+     ·have d2x0:=d0x0
+      obtain ⟨d3x0,d3x1,d3x2,d3x3⟩:=mixCell
+      exact False.elim (FQ.f2 lp91164c1f59k1 1 hg d1x1 d3x0)
+   ·rcases nu with d0x0|d0x0
+    ·have d1x0:=d0x0
+     obtain ⟨d2x0,d2x1,d2x2,d2x3⟩:=mixCell
+     exact Int.not_lt.mp fun ζ=>FQ.f19 lp91164c1f59k16 2 ζ h.q.hc h.q.he.1 h.q.hi h.q.ha h.b0 h.so h.cz h.pay.pos h.pay.pole.1 av hg ie hk wax1 wax2 wax3 d0x0 d2x0 d2x3
+    ·rcases nearDiv53 nuq with d1x0|⟨d1x0,d1x1⟩
+     ·have d2x0:=d0x0
+      obtain ⟨d3x0,d3x1,d3x2,d3x3⟩:=mixCell
+      exact Int.not_lt.mp fun ζ=>FQ.f18 lp91164c1f59k14 3 ζ h.q.hc h.q.hi h.b0 h.so h.cz h.pay.pos h.pay.pole.1 ut uv ie hk g0x0 wax1 wax2 wax3 d0x0 d1x0 d3x3
+     ·have d2x0:=d0x0
+      obtain ⟨d3x0,d3x1,d3x2,d3x3⟩:=mixCell
+      exact False.elim (FQ.f2 lp91164c1f59k1 2 hg d1x1 d3x0)
+   ·rcases nu with d0x0|d0x0
+    ·have d1x0:=d0x0
+     obtain ⟨d2x0,d2x1,d2x2⟩:=mixCell
+     exact Int.not_lt.mp fun ζ=>FQ.f19 lp91164c1f59k16 3 ζ h.q.hc h.q.he.1 h.q.hi h.q.hr h.b0 h.so h.cz h.pay.pos h.pay.pole.1 un av ie hk lmu xmu g0x0 wax2 d0x0 d2x2
+    ·have d1x0:=d0x0
+     obtain ⟨d2x0,d2x1,d2x2⟩:=mixCell
+     exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k12 6 ζ h.q.hc h.q.hi h.b0 h.so h.cz h.pay.pos h.pay.pole.1 un ur ie hk rv g0x0 wax0 wax1 wax2 d2x2
+  ·obtain ⟨R,nu2,lmu2,xmu2,nuq2,rest2,eqn2⟩:=mix
+   obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
+   have y2:=rest2 (by omega)
    simp only[TSpec62,auxSpec] at y2
    have y:=rest (by omega)
    simp only[Mode53.spec,gSpec45,pSpec45] at y
    rcases nu2 with d0x0|d0x0
    ·rcases nu with d1x0|d1x0
-    ·linarith only[h.q.he.1,h.q.hi,h.q.ha,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,cm,ie,hs,hX,lmu2,xmu2,g0x0,y2,y,d0x0,d1x0]
-    ·linarith only[h.q.he.1,h.q.hi,h.q.hs,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,un,av,cm,hk,rv,lmu2,xmu2,g0x0,y2,y,d0x0,d1x0]
+    ·exact Int.not_lt.mp fun ζ=>FQ.f20 lp91164c1f59k17 0 ζ h.q.he.1 h.q.hi h.q.ha h.b0 h.so h.cz h.pay.pos h.pay.pole.1 av cm ie hs hX lmu2 xmu2 g0x0 y2 y d0x0 d1x0
+    ·exact Int.not_lt.mp fun ζ=>FQ.f20 lp91164c1f59k17 1 ζ h.q.he.1 h.q.hi h.q.hs h.b0 h.so h.cz h.pay.pos h.pay.pole.1 un av cm hk rv lmu2 xmu2 g0x0 y2 y d0x0 d1x0
    ·rcases nearDiv53 nuq2 with d1x0|⟨d1x0,d1x1⟩
     ·rcases nu with d2x0|d2x0
-     ·linarith only[h.q.he.1,h.q.hi,h.cz,h.pay.pos,h.pay.pole.1,un,av,cm,ie,hk,hs,lmu,xmu,g0x0,y2,y,d0x0,d1x0,d2x0]
-     ·linarith only[h.q.hi,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,ut,uv,cm,ie,hk,lmu2,xmu2,g0x0,y2,y,d0x0,d1x0,d2x0]
+     ·exact Int.not_lt.mp fun ζ=>FQ.f20 lp91164c1f59k17 2 ζ h.q.he.1 h.q.hi h.cz h.pay.pos h.pay.pole.1 un av cm ie hk hs lmu xmu g0x0 y2 y d0x0 d1x0 d2x0
+     ·exact Int.not_lt.mp fun ζ=>FQ.f19 lp91164c1f59k16 4 ζ h.q.hi h.b0 h.so h.cz h.pay.pos h.pay.pole.1 ut uv cm ie hk lmu2 xmu2 g0x0 y2 y d0x0 d1x0 d2x0
     ·rcases nu with d2x0|d2x0
-     ·linarith only[h.q.he.1,h.q.hi,h.cz,h.pay.pos,h.pay.pole.1,un,av,ur,cm,hk,hs,rv,lmu,xmu,g0x0,y2,y,d1x1,d2x0]
-     ·linarith only[h.q.hi,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,un,ur,cm,ie,hk,rv,xmu2,g0x0,y2,y,d1x0,d1x1,d2x0]
+     ·exact Int.not_lt.mp fun ζ=>FQ.f20 lp91164c1f59k17 3 ζ h.q.he.1 h.q.hi h.cz h.pay.pos h.pay.pole.1 un av ur cm hk hs rv lmu xmu g0x0 y2 y d1x1 d2x0
+     ·exact Int.not_lt.mp fun ζ=>FQ.f19 lp91164c1f59k16 5 ζ h.q.hi h.b0 h.so h.cz h.pay.pos h.pay.pole.1 un ur cm ie hk rv xmu2 g0x0 y2 y d1x0 d1x1 d2x0
  ·intro k r e w a H G c b v i p T u z L xT yT yW h lev hb0 high cost restY mainY
   norm_num[Level53] at lev
   subst H
@@ -2363,228 +673,2474 @@ theorem pay72PriceProofG12863x348:MixRules62 .aux 128 ⟨30000003000,30000003000
   obtain ⟨lm,la,lb⟩:=h.peak high
   obtain ⟨rest,hb2,hb3,one,se⟩:=cost
   rcases h.bucket hg with g0x0|⟨g0x0,g0x1⟩|⟨g0x0,g0x1⟩|⟨g0x0,g0x1⟩
-  ·have extra:=mainY g0x0
-   simp only[Main,TSpec62,auxSpec] at extra
-   specialize one g0x0
-   simp only[Main,Mode53.spec,gSpec45,pSpec45] at one
-   rcases one with ⟨wax0,wax1,wax2,wax3⟩|⟨wax0,wax1,wax2⟩|⟨wax0,wax1,wax2⟩|⟨wax0,wax1⟩|⟨wax0,wax1,wax2,wax3⟩|⟨wax0,wax1,wax2⟩|⟨wax0,wax1,wax2,_⟩|⟨wax0,wax1⟩
-   ·linarith only[h.q.hv.1,h.q.hv.2,h.q.ha,h.b0,h.so,hg,hw,high.eq,wax0]
-   ·linarith only[h.q.hv.1,h.q.hv.2,h.q.ha,h.b0,h.so,hg,hw,high.eq,wax0]
-   ·rcases extra with ⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1,d0x2,_⟩|⟨d0x0,d0x1⟩
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
-    ·linarith only[h.q.hc,h.q.hX,h.q.hv.1,h.q.ha,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,hw,high.eq,wax0,wax1,wax2,d0x2]
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
-   ·rcases extra with ⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1,d0x2,_⟩|⟨d0x0,d0x1⟩
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
-    ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.q.ha,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,high.eq,wax0,wax1,d0x1]
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
-   ·rcases extra with ⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1,d0x2,_⟩|⟨d0x0,d0x1⟩
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
-    ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.ha,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,high.eq,wax0,wax1,wax2,wax3,d0x3]
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
-   ·rcases extra with ⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1,d0x2,_⟩|⟨d0x0,d0x1⟩
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
+  ·have both73:=mainBands73 (by decide) (one g0x0) (mainY g0x0) (mainY g0x0)
+   simp only[TSpec62,auxSpec,Mode53.spec,gSpec45,pSpec45] at both73
+   rcases both73 with ⟨⟨wax0,wax1,wax2,wax3⟩,fee73,_⟩|⟨⟨wax0,wax1,wax2⟩,fee73,_⟩|⟨⟨wax0,wax1,wax2⟩,fee73,_⟩|⟨⟨wax0,wax1⟩,fee73,_⟩|⟨⟨wax0,wax1,wax2,wax3⟩,fee73,_⟩|⟨⟨wax0,wax1,wax2⟩,fee73,_⟩|⟨⟨wax0,wax1,wax2,_⟩,fee73,_⟩|⟨⟨wax0,wax1⟩,fee73,_⟩
+   ·exact False.elim (FQ.f8 lp91164c1f59k5 3 h.q.hv.1 h.q.hv.2 h.q.ha h.b0 h.so hg hw high.eq wax0)
+   ·exact False.elim (FQ.f8 lp91164c1f59k5 4 h.q.hv.1 h.q.hv.2 h.q.ha h.b0 h.so hg hw high.eq wax0)
+   ·rcases fee73 with ⟨d0x0,d0x1,d0x2⟩
+    ·exact Int.not_lt.mp fun ζ=>FQ.f18 lp91164c1f59k14 4 ζ h.q.hc h.q.hX h.q.hv.1 h.q.ha h.b0 h.so h.cz h.pay.pos h.pay.pole.1 av hg ie hw high.eq wax0 wax1 wax2 d0x2
+   ·rcases fee73 with ⟨d0x0,d0x1⟩
+    ·exact Int.not_lt.mp fun ζ=>FQ.f18 lp91164c1f59k14 5 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hi h.q.ha h.b0 h.so h.cz h.pay.pos h.pay.pole.1 av hg ie high.eq wax0 wax1 d0x1
+   ·rcases fee73 with ⟨d0x0,d0x1,d0x2,d0x3⟩
+    ·exact Int.not_lt.mp fun ζ=>FQ.f18 lp91164c1f59k14 6 ζ h.q.hc h.q.he.1 h.q.hi h.q.ha h.b0 h.so h.cz h.pay.pos h.pay.pole.1 av hg ie high.eq wax0 wax1 wax2 wax3 d0x3
+   ·rcases fee73 with ⟨d0x0,d0x1,d0x2⟩
     ·rcases step53 r (89) with d1x0|d1x0
-     ·linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.q.ha,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,hg,ie,high.eq,wax0,wax1,wax2,d0x2,d1x0]
+     ·exact Int.not_lt.mp fun ζ=>FQ.f18 lp91164c1f59k14 7 ζ h.q.hc h.q.hL h.q.hv.1 h.q.ha h.b0 h.so h.cz h.pay.pos h.pay.pole.1 av hg ie high.eq wax0 wax1 wax2 d0x2 d1x0
      ·rcases h.vCases with d2x0|⟨d2x0,d2x1,d2x2,d2x3,d2x4,d2x5⟩
       ·rcases h.uCases with d3x0|⟨d3x0,d3x1,d3x2,d3x3,d3x4⟩
-       ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,g0x0,wax0,wax1,wax2,d0x2,d1x0,d2x0,d3x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,um,hg,high.eq,wax0,wax1,wax2,d0x2,d2x0,d3x1,d3x2]
-      ·linarith only[h.q.hc,h.q.hL,h.q.hi,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,hg,ie,high.eq,wax0,wax1,wax2,d0x2,d2x0,d2x1,d2x5]
-    ·linarith only[wax0,d0x0]
-    ·linarith only[wax0,d0x0]
+       ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp91164c1f59k12 7 ζ h.q.hc h.q.hL h.q.he.1 h.q.hi h.b0 h.so h.cz h.pay.pos h.pay.pole.1 g0x0 wax0 wax1 wax2 d0x2 d1x0 d2x0 d3x0
+       ·exact Int.not_lt.mp fun ζ=>FQ.f18 lp91164c1f59k14 8 ζ h.q.hc h.q.hL h.q.he.1 h.q.hi h.b0 h.so h.cz h.pay.pos um hg high.eq wax0 wax1 wax2 d0x2 d2x0 d3x1 d3x2
+      ·exact Int.not_lt.mp fun ζ=>FQ.f18 lp91164c1f59k14 9 ζ h.q.hc h.q.hL h.q.hi h.b0 h.so h.cz h.pay.pos h.pay.pole.1 hg ie high.eq wax0 wax1 wax2 d0x2 d2x0 d2x1 d2x5
    ·rcases h.mains60 high with ⟨d0x0,d0x1⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3,d0x4⟩|⟨d0x0,d0x1,d0x2,d0x3,d0x4⟩
     ·rcases h.cash67 with d1x0|⟨d1x0,d1x1⟩
-     ·linarith only[d0x0,d1x0]
-     ·rcases extra with ⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2,_⟩|⟨d2x0,d2x1⟩
-      ·linarith only[wax0,d2x0]
-      ·linarith only[wax0,d2x0]
-      ·linarith only[wax0,d2x0]
-      ·linarith only[wax0,d2x0]
-      ·linarith only[wax0,d2x0]
-      ·linarith only[wax0,d2x0]
-      ·linarith only[h.q.hc,h.q.hX,h.q.he.1,h.q.hi,h.cz,av,ie,lm,high.eq,high.w2,g0x0,wax0,wax1,wax2,d0x1,d1x1,d2x2]
-      ·linarith only[wax0,d2x0]
-    ·rcases extra with ⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2,_⟩|⟨d1x0,d1x1⟩
-     ·linarith only[wax0,d1x0]
-     ·linarith only[wax0,d1x0]
-     ·linarith only[wax0,d1x0]
-     ·linarith only[wax0,d1x0]
-     ·linarith only[wax0,d1x0]
-     ·linarith only[wax0,d1x0]
+     ·exact False.elim (FQ.f1 lp91164c1f59k0 1 d0x0 d1x0)
+     ·rcases fee73 with ⟨d2x0,d2x1,d2x2,_⟩
+      ·exact Int.not_lt.mp fun ζ=>FQ.f18 lp91164c1f59k14 10 ζ h.q.hc h.q.hX h.q.he.1 h.q.hi h.cz av ie lm high.eq high.w2 g0x0 wax0 wax1 wax2 d0x1 d1x1 d2x2
+    ·rcases fee73 with ⟨d1x0,d1x1,d1x2,_⟩
      ·rcases splitGap53 h.q.hp (by decide) (42) with d2x0|d2x0
       ·rcases step53 p (373) with d3x0|d3x0
-       ·linarith only[h.q.he.2,h.q.hv.1,h.q.hv.2,high.eq,g0x0,wax0,d0x1,d0x3,d2x0,d3x0]
-       ·linarith only[h.q.hc,h.q.hX,h.q.ha,h.cz,ut,hg,lm,high.eq,high.w2,wax0,wax1,wax2,d0x0,d0x2,d1x2,d2x0,d3x0]
+       ·exact False.elim (FQ.f9 lp91164c1f59k6 1 h.q.he.2 h.q.hv.1 h.q.hv.2 high.eq g0x0 wax0 d0x1 d0x3 d2x0 d3x0)
+       ·exact Int.not_lt.mp fun ζ=>FQ.f18 lp91164c1f59k14 11 ζ h.q.hc h.q.hX h.q.ha h.cz ut hg lm high.eq high.w2 wax0 wax1 wax2 d0x0 d0x2 d1x2 d2x0 d3x0
       ·rcases step53 p (399) with d3x0|d3x0
        ·rcases h.vCases with d4x0|⟨d4x0,d4x1,d4x2,d4x3,d4x4,d4x5⟩
-        ·linarith only[h.q.hc,h.q.hX,h.cz,ut,ie,high.eq,g0x0,wax0,wax1,wax2,d0x0,d0x1,d0x3,d1x2,d2x0,d3x0,d4x0]
-        ·linarith only[h.q.hv.2,ie,high.eq,g0x0,wax0,d0x3,d2x0,d3x0,d4x0,d4x1]
-       ·linarith only[h.q.hc,h.q.hX,h.q.he.1,h.q.hi,h.cz,ut,ie,high.eq,g0x0,wax0,wax1,wax2,d0x0,d0x1,d1x2,d2x0,d3x0]
-     ·linarith only[wax0,d1x0]
+        ·exact Int.not_lt.mp fun ζ=>FQ.f18 lp91164c1f59k14 12 ζ h.q.hc h.q.hX h.cz ut ie high.eq g0x0 wax0 wax1 wax2 d0x0 d0x1 d0x3 d1x2 d2x0 d3x0 d4x0
+        ·exact False.elim (FQ.f9 lp91164c1f59k6 2 h.q.hv.2 ie high.eq g0x0 wax0 d0x3 d2x0 d3x0 d4x0 d4x1)
+       ·exact Int.not_lt.mp fun ζ=>FQ.f18 lp91164c1f59k14 13 ζ h.q.hc h.q.hX h.q.he.1 h.q.hi h.cz ut ie high.eq g0x0 wax0 wax1 wax2 d0x0 d0x1 d1x2 d2x0 d3x0
     ·rcases h.vCases with d1x0|⟨d1x0,d1x1,d1x2,d1x3,d1x4,d1x5⟩
-     ·rcases extra with ⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2,_⟩|⟨d2x0,d2x1⟩
-      ·linarith only[wax0,d2x0]
-      ·linarith only[wax0,d2x0]
-      ·linarith only[wax0,d2x0]
-      ·linarith only[wax0,d2x0]
-      ·linarith only[wax0,d2x0]
-      ·linarith only[wax0,d2x0]
-      ·linarith only[h.q.hc,h.q.hX,h.q.he.2,h.cz,ut,lm,high.eq,high.w5,g0x0,wax0,wax1,wax2,d0x0,d0x1,d0x3,d1x0,d2x2]
-      ·linarith only[wax0,d2x0]
-     ·linarith only[h.q.he.2,h.q.hi,high.w2,d0x2,d1x0,d1x1]
-    ·rcases extra with ⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2,_⟩|⟨d1x0,d1x1⟩
-     ·linarith only[wax0,d1x0]
-     ·linarith only[wax0,d1x0]
-     ·linarith only[wax0,d1x0]
-     ·linarith only[wax0,d1x0]
-     ·linarith only[wax0,d1x0]
-     ·linarith only[wax0,d1x0]
-     ·linarith only[h.q.hc,h.q.hX,h.q.he.1,h.q.hv.1,h.cz,ut,ie,lm,high.eq,g0x0,wax0,wax1,wax2,d0x0,d0x1,d0x3,d1x2]
-     ·linarith only[wax0,d1x0]
-    ·rcases extra with ⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2,_⟩|⟨d1x0,d1x1⟩
-     ·linarith only[wax0,d1x0]
-     ·linarith only[wax0,d1x0]
-     ·linarith only[wax0,d1x0]
-     ·linarith only[wax0,d1x0]
-     ·linarith only[wax0,d1x0]
-     ·linarith only[wax0,d1x0]
-     ·linarith only[h.q.hc,h.q.hX,h.q.he.1,h.q.hv.1,h.cz,ut,ie,lm,high.eq,g0x0,wax0,wax1,wax2,d0x0,d0x1,d0x3,d1x2]
-     ·linarith only[wax0,d1x0]
+     ·rcases fee73 with ⟨d2x0,d2x1,d2x2,_⟩
+      ·exact Int.not_lt.mp fun ζ=>FQ.f18 lp91164c1f59k14 14 ζ h.q.hc h.q.hX h.q.he.2 h.cz ut lm high.eq high.w5 g0x0 wax0 wax1 wax2 d0x0 d0x1 d0x3 d1x0 d2x2
+     ·exact False.elim (FQ.f6 lp91164c1f59k3 0 h.q.he.2 h.q.hi high.w2 d0x2 d1x0 d1x1)
+    ·rcases fee73 with ⟨d1x0,d1x1,d1x2,_⟩
+     ·exact Int.not_lt.mp fun ζ=>FQ.f18 lp91164c1f59k14 15 ζ h.q.hc h.q.hX h.q.he.1 h.q.hv.1 h.cz ut ie lm high.eq g0x0 wax0 wax1 wax2 d0x0 d0x1 d0x3 d1x2
+    ·rcases fee73 with ⟨d1x0,d1x1,d1x2,_⟩
+     ·exact Int.not_lt.mp fun ζ=>FQ.f18 lp91164c1f59k14 15 ζ h.q.hc h.q.hX h.q.he.1 h.q.hv.1 h.cz ut ie lm high.eq g0x0 wax0 wax1 wax2 d0x0 d0x1 d0x3 d1x2
    ·rcases se g0x0 wax0 with ⟨eq7,y7⟩|ge8
     ·simp only at y7
      rcases h.mains60 high with ⟨d0x0,d0x1⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3,d0x4⟩|⟨d0x0,d0x1,d0x2,d0x3,d0x4⟩
      ·rcases h.cash67 with d1x0|⟨d1x0,d1x1⟩
-      ·linarith only[d0x0,d1x0]
-      ·rcases extra with ⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2,_⟩|⟨d2x0,d2x1⟩
-       ·linarith only[wax0,d2x0]
-       ·linarith only[wax0,d2x0]
-       ·linarith only[wax0,d2x0]
-       ·linarith only[wax0,d2x0]
-       ·linarith only[wax0,d2x0]
-       ·linarith only[wax0,d2x0]
-       ·linarith only[wax0,d2x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.cz,av,ie,lm,high.eq,high.w2,g0x0,wax0,y7,d0x1,d1x1,d2x1]
-     ·rcases extra with ⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2,_⟩|⟨d1x0,d1x1⟩
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.cz,ut,ie,high.eq,high.w2,g0x0,wax0,y7,d0x0,d0x1,d0x3,d1x1]
+      ·exact False.elim (FQ.f1 lp91164c1f59k0 1 d0x0 d1x0)
+      ·rcases fee73 with ⟨d2x0,d2x1⟩
+       ·exact Int.not_lt.mp fun ζ=>FQ.f18 lp91164c1f59k15 0 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hi h.cz av ie lm high.eq high.w2 g0x0 wax0 y7 d0x1 d1x1 d2x1
+     ·rcases fee73 with ⟨d1x0,d1x1⟩
+      ·exact Int.not_lt.mp fun ζ=>FQ.f18 lp91164c1f59k15 1 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.cz ut ie high.eq high.w2 g0x0 wax0 y7 d0x0 d0x1 d0x3 d1x1
      ·rcases h.vCases with d1x0|⟨d1x0,d1x1,d1x2,d1x3,d1x4,d1x5⟩
-      ·rcases extra with ⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2,_⟩|⟨d2x0,d2x1⟩
-       ·linarith only[wax0,d2x0]
-       ·linarith only[wax0,d2x0]
-       ·linarith only[wax0,d2x0]
-       ·linarith only[wax0,d2x0]
-       ·linarith only[wax0,d2x0]
-       ·linarith only[wax0,d2x0]
-       ·linarith only[wax0,d2x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.2,h.cz,ut,lm,high.eq,high.w5,g0x0,wax0,y7,d0x0,d0x1,d0x3,d1x0,d2x1]
-      ·linarith only[h.q.he.2,h.q.hi,high.w2,d0x2,d1x0,d1x1]
-     ·rcases extra with ⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2,_⟩|⟨d1x0,d1x1⟩
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.cz,ut,ie,lm,high.eq,g0x0,wax0,y7,d0x0,d0x1,d0x3,d1x1]
-     ·rcases extra with ⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2,_⟩|⟨d1x0,d1x1⟩
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[wax0,d1x0]
-      ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.cz,ut,ie,lm,high.eq,g0x0,wax0,y7,d0x0,d0x1,d0x3,d1x1]
+      ·rcases fee73 with ⟨d2x0,d2x1⟩
+       ·exact Int.not_lt.mp fun ζ=>FQ.f18 lp91164c1f59k15 2 ζ h.q.hc h.q.hL h.q.hX h.q.he.2 h.cz ut lm high.eq high.w5 g0x0 wax0 y7 d0x0 d0x1 d0x3 d1x0 d2x1
+      ·exact False.elim (FQ.f6 lp91164c1f59k3 0 h.q.he.2 h.q.hi high.w2 d0x2 d1x0 d1x1)
+     ·rcases fee73 with ⟨d1x0,d1x1⟩
+      ·exact Int.not_lt.mp fun ζ=>FQ.f18 lp91164c1f59k15 3 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.cz ut ie lm high.eq g0x0 wax0 y7 d0x0 d0x1 d0x3 d1x1
+     ·rcases fee73 with ⟨d1x0,d1x1⟩
+      ·exact Int.not_lt.mp fun ζ=>FQ.f18 lp91164c1f59k15 3 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.cz ut ie lm high.eq g0x0 wax0 y7 d0x0 d0x1 d0x3 d1x1
     ·rcases h.mains60 high with ⟨d0x0,d0x1⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3,d0x4⟩|⟨d0x0,d0x1,d0x2,d0x3,d0x4⟩
      ·rcases h.cash67 with d1x0|⟨d1x0,d1x1⟩
-      ·linarith only[d0x0,d1x0]
-      ·rcases extra with ⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2,_⟩|⟨d2x0,d2x1⟩
-       ·linarith only[ge8,d2x0]
-       ·linarith only[ge8,d2x0]
-       ·linarith only[ge8,d2x0]
-       ·linarith only[ge8,d2x0]
-       ·linarith only[ge8,d2x0]
-       ·linarith only[ge8,d2x0]
-       ·linarith only[ge8,d2x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.cz,av,ie,lm,high.eq,high.w2,g0x0,wax1,ge8,d0x1,d1x1,d2x1]
-     ·rcases extra with ⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2,_⟩|⟨d1x0,d1x1⟩
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.cz,ut,ie,high.eq,high.w2,g0x0,wax1,ge8,d0x0,d0x1,d0x3,d1x1]
+      ·exact False.elim (FQ.f1 lp91164c1f59k0 1 d0x0 d1x0)
+      ·rcases fee73 with ⟨d2x0,d2x1⟩
+       ·exact Int.not_lt.mp fun ζ=>FQ.f18 lp91164c1f59k15 4 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hi h.cz av ie lm high.eq high.w2 g0x0 wax1 ge8 d0x1 d1x1 d2x1
+     ·rcases fee73 with ⟨d1x0,d1x1⟩
+      ·exact Int.not_lt.mp fun ζ=>FQ.f18 lp91164c1f59k15 5 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.cz ut ie high.eq high.w2 g0x0 wax1 ge8 d0x0 d0x1 d0x3 d1x1
      ·rcases h.vCases with d1x0|⟨d1x0,d1x1,d1x2,d1x3,d1x4,d1x5⟩
-      ·rcases extra with ⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2⟩|⟨d2x0,d2x1,d2x2,_⟩|⟨d2x0,d2x1⟩
-       ·linarith only[ge8,d2x0]
-       ·linarith only[ge8,d2x0]
-       ·linarith only[ge8,d2x0]
-       ·linarith only[ge8,d2x0]
-       ·linarith only[ge8,d2x0]
-       ·linarith only[ge8,d2x0]
-       ·linarith only[ge8,d2x0]
-       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.2,h.cz,ut,lm,high.eq,high.w5,g0x0,wax1,ge8,d0x0,d0x1,d0x3,d1x0,d2x1]
-      ·linarith only[h.q.he.2,h.q.hi,high.w2,d0x2,d1x0,d1x1]
-     ·rcases extra with ⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2,_⟩|⟨d1x0,d1x1⟩
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.cz,ut,ie,lm,high.eq,g0x0,wax1,ge8,d0x0,d0x1,d0x3,d1x1]
-     ·rcases extra with ⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1,d1x2,_⟩|⟨d1x0,d1x1⟩
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[ge8,d1x0]
-      ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.cz,ut,ie,lm,high.eq,g0x0,wax1,ge8,d0x0,d0x1,d0x3,d1x1]
+      ·rcases fee73 with ⟨d2x0,d2x1⟩
+       ·exact Int.not_lt.mp fun ζ=>FQ.f18 lp91164c1f59k15 6 ζ h.q.hc h.q.hL h.q.hX h.q.he.2 h.cz ut lm high.eq high.w5 g0x0 wax1 ge8 d0x0 d0x1 d0x3 d1x0 d2x1
+      ·exact False.elim (FQ.f6 lp91164c1f59k3 0 h.q.he.2 h.q.hi high.w2 d0x2 d1x0 d1x1)
+     ·rcases fee73 with ⟨d1x0,d1x1⟩
+      ·exact Int.not_lt.mp fun ζ=>FQ.f18 lp91164c1f59k15 7 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.cz ut ie lm high.eq g0x0 wax1 ge8 d0x0 d0x1 d0x3 d1x1
+     ·rcases fee73 with ⟨d1x0,d1x1⟩
+      ·exact Int.not_lt.mp fun ζ=>FQ.f18 lp91164c1f59k15 7 ζ h.q.hc h.q.hL h.q.hX h.q.he.1 h.q.hv.1 h.cz ut ie lm high.eq g0x0 wax1 ge8 d0x0 d0x1 d0x3 d1x1
   ·have y:=rest (by omega)
    simp only[Mode53.spec,gSpec45,pSpec45] at y
    have y2:=restY (by omega)
    simp only[TSpec62,auxSpec] at y2
-   linarith only[h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.q.hv.1,h.q.ha,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,high.eq,high.w2,g0x0,g0x1,y,y2]
+   exact Int.not_lt.mp fun ζ=>FQ.f18 lp91164c1f59k15 8 ζ h.q.hL h.q.hX h.q.he.1 h.q.hi h.q.hv.1 h.q.ha h.b0 h.so h.cz h.pay.pos h.pay.pole.1 av high.eq high.w2 g0x0 g0x1 y y2
   ·have y:=rest (by omega)
    simp only[Mode53.spec,gSpec45,pSpec45] at y
    have y2:=restY (by omega)
    simp only[TSpec62,auxSpec] at y2
-   linarith only[h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.q.hv.1,h.q.ha,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,high.eq,high.w2,g0x0,g0x1,y,y2]
+   exact Int.not_lt.mp fun ζ=>FQ.f18 lp91164c1f59k15 9 ζ h.q.hL h.q.hX h.q.he.1 h.q.hi h.q.hv.1 h.q.ha h.b0 h.so h.cz h.pay.pos h.pay.pole.1 av high.eq high.w2 g0x0 g0x1 y y2
   ·have y:=rest (by omega)
    simp only[Mode53.spec,gSpec45,pSpec45] at y
    have y2:=restY (by omega)
    simp only[TSpec62,auxSpec] at y2
-   linarith only[h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.q.hv.1,h.q.ha,h.b0,h.so,h.cz,h.pay.pos,h.pay.pole.1,av,high.eq,high.w2,g0x0,g0x1,y,y2]
+   exact Int.not_lt.mp fun ζ=>FQ.f18 lp91164c1f59k15 10 ζ h.q.hL h.q.hX h.q.he.1 h.q.hi h.q.hv.1 h.q.ha h.b0 h.so h.cz h.pay.pos h.pay.pole.1 av high.eq high.w2 g0x0 g0x1 y y2
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
+end ProofsLocalPay72PriceProofG12863x348
+
+section ProofsLocalPay72PriceProofG12863x311
+set_option linter.all false
+set_option Elab.async false
+namespace ProximityPrize.SubmissionBinaryLower
+section
+set_option maxHeartbeats 40000000
+set_option maxRecDepth 8000
+private noncomputable def lp0361fc0bber0:FQ.R:=.le (.v 0) (.k 0)
+private noncomputable def lp0361fc0bber1:FQ.R:=.le (.k 2) (.v 0)
+private noncomputable def lp0361fc0bber2:FQ.R:=.le (.mul (2) (.k 128)) (.v 0)
+private noncomputable def lp0361fc0bber3:FQ.R:=.eq (.v 0) (.k 128)
+private noncomputable def lp0361fc0bber4:FQ.R:=.le (.k 128) (.v 0)
+private noncomputable def lp0361fc0bber5:FQ.R:=.le (.mul (4) (.v 0)) (.v 1)
+private noncomputable def lp0361fc0bber6:FQ.R:=.le (.v 1) (.k 128)
+private noncomputable def lp0361fc0bber7:FQ.R:=.le (.v 1) (.mul (2) (.k 128))
+private noncomputable def lp0361fc0bber8:FQ.R:=.le (.v 1) (.mul (3) (.k 128))
+private noncomputable def lp0361fc0bber9:FQ.R:=.le (.v 0) (.k 1)
+private noncomputable def lp0361fc0bber10:FQ.R:=.le (.add (.k 89) (.k 1)) (.v 1)
+private noncomputable def lp0361fc0bber11:FQ.R:=.le (.sub (.v 1) (.v 0)) (.mul (2) (.k 44))
+private noncomputable def lp0361fc0bber12:FQ.R:=.le (.k 0) (.v 0)
+private noncomputable def lp0361fc0bber13:FQ.R:=.le (.mul (4) (.add (.k 23) (.k 1))) (.sub (.v 1) (.mul (2) (.v 0)))
+private noncomputable def lp0361fc0bber14:FQ.R:=.le (.v 1) (.k 0)
+private noncomputable def lp0361fc0bber15:FQ.R:=.le (.add (.sub (.v 0) (.mul (2) (.v 1))) (.k 1)) (.v 2)
+private noncomputable def lp0361fc0bber16:FQ.R:=.le (.v 2) (.sub (.v 0) (.mul (2) (.v 1)))
+private noncomputable def lp0361fc0bber17:FQ.R:=.le (.mul (2) (.k 128)) (.mul (4) (.add (.sub (.v 0) (.v 1)) (.v 2)))
+private noncomputable def lp0361fc0bber18:FQ.R:=.le (.mul (4) (.add (.sub (.v 0) (.v 1)) (.v 2))) (.k 128)
+private noncomputable def lp0361fc0bber19:FQ.R:=.eq (.mul (4) (.add (.sub (.v 0) (.v 1)) (.v 2))) (.mul (2) (.k 128))
+private noncomputable def lp0361fc0bber20:FQ.R:=.le (.mul (3) (.k 128)) (.mul (4) (.add (.sub (.v 0) (.v 1)) (.v 2)))
+private noncomputable def lp0361fc0bber21:FQ.R:=.eq (.v 1) (.sub (.add (.mul (2) (.v 2)) (.v 0)) (.v 3))
+private noncomputable def lp0361fc0bber22:FQ.R:=.eq (.v 2) (.mul (2) (.k 128))
+private noncomputable def lp0361fc0bber23:FQ.R:=.le (.k 0) (.sub (.add (.sub (.mul (2) (.v 3)) (.v 1)) (.v 4)) (.v 0))
+private noncomputable def lp0361fc0bber24:FQ.R:=.le (.mul (2) (.add (.k 84) (.k 1))) (.sub (.v 3) (.v 4))
+private noncomputable def lp0361fc0bber25:FQ.R:=.le (.v 3) (.k 170)
+private noncomputable def lp0361fc0bber26:FQ.R:=.le (.k 0) (.v 1)
+private noncomputable def lp0361fc0bber27:FQ.R:=.le (.v 2) (.sub (.add (.mul (2) (.v 3)) (.v 1)) (.mul (4) (.v 4)))
+private noncomputable def lp0361fc0bber28:FQ.R:=.le (.sub (.add (.add (.sub (.mul (2) (.v 3)) (.v 2)) (.k 1)) (.v 0)) (.v 5)) (.sub (.add (.mul (3) (.v 0)) (.v 4)) (.mul (2) (.v 1)))
+private noncomputable def lp0361fc0bber29:FQ.R:=.eq (.v 4) (.k 1)
+private noncomputable def lp0361fc0bber30:FQ.R:=.eq (.v 5) (.k 1)
+private noncomputable def lp0361fc0bber31:FQ.R:=.le (.add (.v 2) (.v 1)) (.k 1)
+private noncomputable def lp0361fc0bber32:FQ.R:=.le (.k 0) (.v 3)
+private noncomputable def lp0361fc0bber33:FQ.R:=.ge (.mul (2) (.sub (.mul (3) (.v 4)) (.mul (2) (.v 5)))) (.add (.mul (3) (.sub (.v 3) (.v 2))) (.v 0))
+private noncomputable def lp0361fc0bber34:FQ.R:=.eq (.v 5) (.mul (2) (.k 128))
+private noncomputable def lp0361fc0bber35:FQ.R:=.le (.sub (.v 4) (.v 0)) (.mul (2) (.k 84))
+private noncomputable def lp0361fc0bber36:FQ.R:=.ge (.mul (2) (.sub (.mul (3) (.v 3)) (.mul (2) (.v 4)))) (.add (.mul (3) (.sub (.v 5) (.v 2))) (.v 0))
+private noncomputable def lp0361fc0bber37:FQ.R:=.eq (.v 4) (.mul (2) (.k 128))
+private noncomputable def lp0361fc0bber38:FQ.R:=.le (.k 3) (.v 5)
+private noncomputable def lp0361fc0bber39:FQ.R:=.le (.sub (.v 3) (.v 0)) (.mul (2) (.k 85))
+private noncomputable def lp0361fc0bber40:FQ.R:=.le (.add (.sub (.mul (4) (.v 0)) (.mul (3) (.v 2))) (.v 1)) (.sub (.mul (2) (.v 3)) (.v 4))
+private noncomputable def lp0361fc0bber41:FQ.R:=.le (.add (.v 2) (.v 0)) (.v 5)
+private noncomputable def lp0361fc0bber42:FQ.R:=.eq (.mul (4) (.add (.sub (.v 3) (.v 6)) (.v 4))) (.mul (5) (.k 128))
+private noncomputable def lp0361fc0bber43:FQ.R:=.le (.add (.k 89) (.k 1)) (.v 6)
+private noncomputable def lp0361fc0bber44:FQ.R:=.le (.v 5) (.k 0)
+private noncomputable def lp0361fc0bber45:FQ.R:=.le (.v 3) (.k 83)
+private noncomputable def lp0361fc0bber46:FQ.R:=.le (.add (.v 1) (.v 0)) (.v 2)
+private noncomputable def lp0361fc0bber47:FQ.R:=.ge (.mul (2) (.sub (.mul (3) (.v 3)) (.mul (2) (.v 4)))) (.add (.mul (3) (.sub (.v 5) (.v 1))) (.v 2))
+private noncomputable def lp0361fc0bber48:FQ.R:=.eq (.v 6) (.sub (.add (.mul (2) (.v 4)) (.v 5)) (.v 3))
+private noncomputable def lp0361fc0bber49:FQ.R:=.le (.mul (2) (.add (.k 84) (.k 1))) (.sub (.v 3) (.v 2))
+private noncomputable def lp0361fc0bber50:FQ.R:=.le (.add (.k 341) (.k 1)) (.v 6)
+private noncomputable def lp0361fc0bber51:FQ.R:=.le (.add (.sub (.mul (4) (.v 1)) (.mul (3) (.v 2))) (.v 3)) (.sub (.mul (2) (.v 4)) (.v 5))
+private noncomputable def lp0361fc0bber52:FQ.R:=.le (.sub (.mul (2) (.v 5)) (.mul (2) (.v 2))) (.v 6)
+private noncomputable def lp0361fc0bber53:FQ.R:=.le (.v 5) (.add (.v 7) (.v 2))
+private noncomputable def lp0361fc0bber54:FQ.R:=.eq (.mul (4) (.add (.sub (.v 4) (.v 7)) (.v 5))) (.k 128)
+private noncomputable def lp0361fc0bber55:FQ.R:=.le (.add (.add (.sub (.mul (8) (.v 4)) (.mul (4) (.v 5))) (.v 6)) (.v 0)) (.sub (.add (.k 34) (.mul (31) (.v 2))) (.k 1))
+private noncomputable def lp0361fc0bber56:FQ.R:=.eq (.mul (4) (.add (.sub (.v 4) (.v 7)) (.v 5))) (.mul (2) (.k 128))
+private noncomputable def lp0361fc0bber57:FQ.R:=.le (.mul (3) (.k 128)) (.mul (4) (.add (.sub (.v 4) (.v 7)) (.v 5)))
+private noncomputable def lp0361fc0bber58:FQ.R:=.le (.add (.v 1) (.v 0)) (.k 1)
+private noncomputable def lp0361fc0bber59:FQ.R:=.le (.k 0) (.v 2)
+private noncomputable def lp0361fc0bber60:FQ.R:=.le (.add (.sub (.mul (4) (.v 0)) (.mul (3) (.v 1))) (.v 3)) (.sub (.mul (2) (.v 4)) (.v 5))
+private noncomputable def lp0361fc0bber61:FQ.R:=.le (.k 128) (.v 6)
+private noncomputable def lp0361fc0bber62:FQ.R:=.le (.add (.v 7) (.k 1)) (.v 5)
+private noncomputable def lp0361fc0bber63:FQ.R:=.eq (.v 5) (.sub (.add (.mul (2) (.v 6)) (.v 2)) (.v 7))
+private noncomputable def lp0361fc0bber64:FQ.R:=.eq (.mul (4) (.add (.sub (.v 4) (.v 7)) (.v 5))) (.mul (0) (.k 128))
+private noncomputable def lp0361fc0bber65:FQ.R:=.eq (.mul (4) (.add (.sub (.v 4) (.v 7)) (.v 5))) (.mul (1) (.k 128))
+private noncomputable def lp0361fc0bber66:FQ.R:=.le (.mul (11) (.k 128)) (.mul (4) (.add (.sub (.v 7) (.v 3)) (.v 6)))
+private noncomputable def lp0361fc0bber67:FQ.R:=.le (.v 7) (.k 180)
+private noncomputable def lp0361fc0bber68:FQ.R:=.lt (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul (25037099071) (.sub (.v 0) (.v 1))) (.mul (3000) (.v 1))) (.mul (-29999997000) (.v 2))) (.mul (4483480467) (.v 3))) (.mul (17221138210) (.sub (.v 4) (.v 5)))) (.mul (-21704602677) (.v 6))) (.mul (-3651019766) (.sub (.v 7) (.v 5)))) (.mul (544725284) (.v 8))) (.mul (599030425) (.v 9))) (.mul (873060253) (.v 10))) (.mul (8197469427) (.v 11))) (.mul (967888010) (.v 12))) (.mul (912754946) (.v 13))) (.k 0)
+private noncomputable def lp0361fc0bber69:FQ.R:=.le (.k 0) (.v 8)
+private noncomputable def lp0361fc0bber70:FQ.R:=.le (.add (.v 0) (.v 2)) (.k 1)
+private noncomputable def lp0361fc0bber71:FQ.R:=.le (.v 1) (.v 0)
+private noncomputable def lp0361fc0bber72:FQ.R:=.le (.k 0) (.v 11)
+private noncomputable def lp0361fc0bber73:FQ.R:=.le (.k 0) (.v 9)
+private noncomputable def lp0361fc0bber74:FQ.R:=.le (.v 5) (.add (.v 3) (.v 0))
+private noncomputable def lp0361fc0bber75:FQ.R:=.le (.add (.add (.v 6) (.v 0)) (.v 2)) (.k 1)
+private noncomputable def lp0361fc0bber76:FQ.R:=.le (.add (.add (.v 6) (.mul (2) (.v 2))) (.mul (2) (.v 5))) (.v 4)
+private noncomputable def lp0361fc0bber77:FQ.R:=.eq (.add (.sub (.v 3) (.v 4)) (.v 7)) (.k 0)
+private noncomputable def lp0361fc0bber78:FQ.R:=.le (.k 0) (.v 12)
+private noncomputable def lp0361fc0bber79:FQ.R:=.le (.k 0) (.v 13)
+private noncomputable def lp0361fc0bber80:FQ.R:=.le (.k 2) (.v 10)
+private noncomputable def lp0361fc0bber81:FQ.R:=.le (.sub (.v 10) (.mul (2) (.v 5))) (.mul (4) (.k 0))
+private noncomputable def lp0361fc0bber82:FQ.R:=.le (.k 0) (.v 4)
+private noncomputable def lp0361fc0bber83:FQ.R:=.le (.add (.sub (.mul (4) (.v 2)) (.mul (3) (.v 0))) (.v 1)) (.sub (.mul (2) (.v 3)) (.v 7))
+private noncomputable def lp0361fc0bber84:FQ.R:=.le (.k 0) (.v 5)
+private noncomputable def lp0361fc0bber85:FQ.R:=.le (.mul (4) (.add (.k 0) (.k 1))) (.sub (.v 10) (.mul (2) (.v 5)))
+private noncomputable def lp0361fc0bber86:FQ.R:=.le (.v 3) (.neg (.k 1))
+private noncomputable def lp0361fc0bber87:FQ.R:=.le (.v 6) (.v 4)
+private noncomputable def lp0361fc0bber88:FQ.R:=.le (.add (.neg (.k 1)) (.k 1)) (.v 3)
+private noncomputable def lp0361fc0bber89:FQ.R:=.le (.v 4) (.k 0)
+private noncomputable def lp0361fc0bber90:FQ.R:=.le (.add (.v 6) (.mul (2) (.v 2))) (.add (.sub (.v 4) (.v 7)) (.v 0))
+private noncomputable def lp0361fc0bber91:FQ.R:=.le (.add (.k 0) (.k 1)) (.v 4)
+private noncomputable def lp0361fc0bber92:FQ.R:=.le (.mul (2) (.v 5)) (.v 10)
+private noncomputable def lp0361fc0bber93:FQ.R:=.le (.v 10) (.k 0)
+private noncomputable def lp0361fc0bber94:FQ.R:=.le (.k 0) (.v 10)
+private noncomputable def lp0361fc0bber95:FQ.R:=.le (.v 6) (.k 1)
+private noncomputable def lp0361fc0bber96:FQ.R:=.le (.k 128) (.v 11)
+private noncomputable def lp0361fc0bber97:FQ.R:=.le (.mul (0) (.k 128)) (.v 13)
+private noncomputable def lp0361fc0bber98:FQ.R:=.le (.neg (.k 128)) (.v 12)
+private noncomputable def lp0361fc0bber99:FQ.R:=.le (.sub (.mul (5) (.sub (.sub (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.k 34)) (.mul (31) (.v 0)))) (.mul (40) (.v 4))) (.mul (3) (.add (.add (.v 9) (.mul (8) (.v 10))) (.mul (4) (.v 5))))
+private noncomputable def lp0361fc0bber100:FQ.R:=.eq (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.k 128)
+private noncomputable def lp0361fc0bber101:FQ.R:=.le (.add (.v 2) (.v 5)) (.k 1)
+private noncomputable def lp0361fc0bber102:FQ.R:=.le (.mul (2) (.v 2)) (.add (.v 3) (.v 0))
+private noncomputable def lp0361fc0bber103:FQ.R:=.le (.k 0) (.add (.add (.v 3) (.v 7)) (.v 0))
+private noncomputable def lp0361fc0bber104:FQ.R:=.le (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.neg (.k 128))
+private noncomputable def lp0361fc0bber105:FQ.R:=.le (.mul (-2) (.k 128)) (.v 13)
+private noncomputable def lp0361fc0bber106:FQ.R:=.le (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (-2) (.k 128))
+private noncomputable def lp0361fc0bber107:FQ.R:=.le (.add (.mul (-6) (.k 128)) (.mul (1) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))))) (.v 13)
+private noncomputable def lp0361fc0bber108:FQ.R:=.le (.add (.sub (.v 14) (.mul (2) (.v 7))) (.k 1)) (.v 3)
+private noncomputable def lp0361fc0bber109:FQ.R:=.le (.add (.v 4) (.mul (2) (.v 7))) (.mul (2) (.v 14))
+private noncomputable def lp0361fc0bber110:FQ.R:=.le (.sub (.sub (.sub (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6))) (.mul (42) (.v 0))) (.k 16)) (.mul (15) (.v 14))) (.mul (10) (.add (.sub (.sub (.mul (7) (.v 14)) (.mul (12) (.v 7))) (.mul (4) (.v 4))) (.k 3)))) (.mul (2) (.v 9))
+private noncomputable def lp0361fc0bber111:FQ.R:=.le (.sub (.sub (.sub (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6))) (.mul (42) (.v 0))) (.k 16)) (.mul (15) (.v 14))) (.mul (20) (.add (.sub (.sub (.mul (3) (.v 14)) (.mul (5) (.v 7))) (.mul (2) (.v 4))) (.k 1)))) (.mul (2) (.v 9))
+private noncomputable def lp0361fc0bber112:FQ.R:=.le (.v 14) (.add (.add (.mul (2) (.v 4)) (.v 0)) (.k 1))
+private noncomputable def lp0361fc0bber113:FQ.R:=.le (.mul (-3) (.k 128)) (.v 13)
+private noncomputable def lp0361fc0bber114:FQ.R:=.le (.v 3) (.sub (.v 14) (.mul (2) (.v 7)))
+private noncomputable def lp0361fc0bber115:FQ.R:=.le (.k 0) (.v 6)
+private noncomputable def lp0361fc0bber116:FQ.R:=.le (.sub (.sub (.sub (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6))) (.mul (42) (.v 0))) (.k 16)) (.mul (15) (.v 14))) (.mul (20) (.sub (.add (.k 3) (.v 2)) (.mul (2) (.v 0))))) (.mul (2) (.v 9))
+private noncomputable def lp0361fc0bber117:FQ.R:=.le (.v 14) (.k 1)
+private noncomputable def lp0361fc0bber118:FQ.R:=.le (.k 0) (.add (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 21)) (.mul (15) (.v 14))) (.mul (20) (.sub (.add (.mul (3) (.sub (.k 1) (.v 6))) (.v 2)) (.mul (2) (.v 0)))))
+private noncomputable def lp0361fc0bber119:FQ.R:=.le (.k 0) (.add (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 21)) (.mul (15) (.v 14))) (.mul (20) (.sub (.add (.add (.v 14) (.mul (3) (.sub (.k 1) (.v 6)))) (.v 6)) (.mul (4) (.v 7)))))
+private noncomputable def lp0361fc0bber120:FQ.R:=.le (.k 0) (.add (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 21)) (.mul (15) (.v 14))) (.mul (20) (.add (.sub (.add (.sub (.mul (3) (.v 4)) (.mul (2) (.v 14))) (.mul (2) (.sub (.k 1) (.v 6)))) (.v 6)) (.k 1))))
+private noncomputable def lp0361fc0bber121:FQ.R:=.le (.k 0) (.add (.mul (6) (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 21)) (.mul (15) (.v 14)))) (.mul (20) (.add (.add (.sub (.add (.add (.sub (.neg (.v 14)) (.mul (12) (.v 7))) (.mul (8) (.v 4))) (.mul (10) (.sub (.k 1) (.v 6)))) (.mul (3) (.v 6))) (.v 0)) (.k 8))))
+private noncomputable def lp0361fc0bber122:FQ.R:=.le (.k 0) (.add (.mul (12) (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 21)) (.mul (15) (.v 14)))) (.mul (20) (.add (.sub (.add (.add (.sub (.mul (-4) (.v 14)) (.mul (20) (.v 7))) (.mul (16) (.v 4))) (.mul (19) (.sub (.k 1) (.v 6)))) (.mul (7) (.v 6))) (.k 16))))
+private noncomputable def lp0361fc0bber123:FQ.R:=.le (.sub (.sub (.sub (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6))) (.mul (42) (.v 0))) (.k 16)) (.mul (15) (.v 14))) (.mul (20) (.sub (.add (.v 14) (.k 3)) (.mul (4) (.v 7))))) (.mul (2) (.v 9))
+private noncomputable def lp0361fc0bber124:FQ.R:=.le (.k 0) (.add (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 21)) (.mul (15) (.v 14))) (.mul (20) (.sub (.add (.add (.mul (2) (.sub (.k 1) (.v 6))) (.v 4)) (.k 1)) (.mul (2) (.v 7)))))
+private noncomputable def lp0361fc0bber125:FQ.R:=.le (.v 7) (.add (.v 4) (.v 0))
+private noncomputable def lp0361fc0bber126:FQ.R:=.le (.sub (.sub (.sub (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6))) (.mul (42) (.v 0))) (.k 16)) (.mul (15) (.v 14))) (.mul (20) (.add (.sub (.mul (3) (.v 4)) (.mul (2) (.v 14))) (.k 3)))) (.mul (2) (.v 9))
+private noncomputable def lp0361fc0bber127:FQ.R:=.le (.k 0) (.add (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 31)) (.mul (15) (.v 14))) (.mul (20) (.sub (.add (.mul (3) (.sub (.k 1) (.v 6))) (.v 2)) (.mul (2) (.v 0)))))
+private noncomputable def lp0361fc0bber128:FQ.R:=.le (.k 0) (.add (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 31)) (.mul (15) (.v 14))) (.mul (20) (.sub (.add (.add (.v 14) (.mul (3) (.sub (.k 1) (.v 6)))) (.v 6)) (.mul (4) (.v 7)))))
+private noncomputable def lp0361fc0bber129:FQ.R:=.le (.k 0) (.add (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 31)) (.mul (15) (.v 14))) (.mul (20) (.add (.sub (.add (.sub (.mul (3) (.v 4)) (.mul (2) (.v 14))) (.mul (2) (.sub (.k 1) (.v 6)))) (.v 6)) (.k 1))))
+private noncomputable def lp0361fc0bber130:FQ.R:=.le (.k 0) (.add (.mul (6) (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 31)) (.mul (15) (.v 14)))) (.mul (20) (.add (.add (.sub (.add (.add (.sub (.neg (.v 14)) (.mul (12) (.v 7))) (.mul (8) (.v 4))) (.mul (10) (.sub (.k 1) (.v 6)))) (.mul (3) (.v 6))) (.v 0)) (.k 8))))
+private noncomputable def lp0361fc0bber131:FQ.R:=.le (.k 0) (.add (.mul (12) (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 31)) (.mul (15) (.v 14)))) (.mul (20) (.add (.sub (.add (.add (.sub (.mul (-4) (.v 14)) (.mul (20) (.v 7))) (.mul (16) (.v 4))) (.mul (19) (.sub (.k 1) (.v 6)))) (.mul (7) (.v 6))) (.k 16))))
+private noncomputable def lp0361fc0bber132:FQ.R:=.le (.k 0) (.add (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 31)) (.mul (15) (.v 14))) (.mul (20) (.sub (.add (.add (.mul (2) (.sub (.k 1) (.v 6))) (.v 4)) (.k 1)) (.mul (2) (.v 7)))))
+private noncomputable def lp0361fc0bber133:FQ.R:=.le (.add (.v 2) (.mul (3) (.v 5))) (.v 14)
+private noncomputable def lp0361fc0bber134:FQ.R:=.le (.sub (.add (.add (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6))) (.mul (4) (.v 10))) (.mul (10) (.v 5))) (.mul (48) (.v 0))) (.k 28)) (.v 9)
+private noncomputable def lp0361fc0bber135:FQ.R:=.le (.sub (.v 10) (.mul (2) (.v 5))) (.mul (4) (.k 66))
+private noncomputable def lp0361fc0bber136:FQ.R:=.le (.k 0) (.v 14)
+private noncomputable def lp0361fc0bber137:FQ.R:=.le (.add (.add (.sub (.sub (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.k 34)) (.mul (31) (.v 0))) (.v 14)) (.v 6)) (.v 9)
+private noncomputable def lp0361fc0bber138:FQ.R:=.le (.mul (4) (.add (.k 66) (.k 1))) (.sub (.v 10) (.mul (2) (.v 5)))
+private noncomputable def lp0361fc0bber139:FQ.R:=.le (.sub (.mul (2) (.v 7)) (.mul (2) (.v 0))) (.v 14)
+private noncomputable def lp0361fc0bber140:FQ.R:=.eq (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (2) (.k 128))
+private noncomputable def lp0361fc0bber141:FQ.R:=.le (.mul (-6) (.k 128)) (.v 13)
+private noncomputable def lp0361fc0bber142:FQ.R:=.le (.sub (.add (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6))) (.mul (40) (.v 4))) (.mul (10) (.v 14))) (.k 2)) (.mul (3) (.add (.add (.v 9) (.k 34)) (.mul (31) (.v 0))))
+private noncomputable def lp0361fc0bber143:FQ.R:=.le (.mul (3) (.k 128)) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7)))
+private noncomputable def lp0361fc0bber144:FQ.R:=.lt (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul (25037099071) (.sub (.v 0) (.v 1))) (.mul (3000) (.v 1))) (.mul (-29999997000) (.v 2))) (.mul (4483480467) (.v 3))) (.mul (17221138210) (.sub (.v 4) (.v 5)))) (.mul (-21704602677) (.v 6))) (.mul (-3651019766) (.sub (.v 7) (.v 5)))) (.mul (544725284) (.v 8))) (.mul (30000005000) (.v 6))) (.mul (599030425) (.v 9))) (.mul (873060253) (.v 10))) (.mul (-9348075716) (.v 11))) (.mul (8197469427) (.v 12))) (.mul (967888010) (.v 13))) (.mul (912754946) (.v 14))) (.k 0)
+private noncomputable def lp0361fc0bber145:FQ.R:=.le (.neg (.k 128)) (.v 13)
+private noncomputable def lp0361fc0bber146:FQ.R:=.le (.v 5) (.k 1)
+private noncomputable def lp0361fc0bber147:FQ.R:=.le (.sub (.v 11) (.k 128)) (.v 8)
+private noncomputable def lp0361fc0bber148:FQ.R:=.le (.add (.v 0) (.v 2)) (.v 6)
+private noncomputable def lp0361fc0bber149:FQ.R:=.le (.sub (.mul (2) (.v 11)) (.v 0)) (.v 4)
+private noncomputable def lp0361fc0bber150:FQ.R:=.le (.mul (-6) (.k 128)) (.v 14)
+private noncomputable def lp0361fc0bber151:FQ.R:=.le (.mul (2) (.k 128)) (.v 11)
+private noncomputable def lp0361fc0bber152:FQ.R:=.eq (.v 8) (.v 11)
+private noncomputable def lp0361fc0bber153:FQ.R:=.eq (.v 11) (.mul (3) (.k 128))
+private noncomputable def lp0361fc0bber154:FQ.R:=.le (.mul (2) (.v 11)) (.mul (3) (.v 8))
+private noncomputable def lp0361fc0bber155:FQ.R:=.le (.mul (4) (.k 128)) (.v 11)
+private noncomputable def lp0361fc0bber156:FQ.R:=.le (.mul (4) (.k 128)) (.v 8)
+private noncomputable def lp0361fc0bber157:FQ.R:=.le (.v 6) (.sub (.add (.sub (.sub (.add (.sub (.mul (2) (.v 3)) (.v 7)) (.mul (4) (.v 0))) (.mul (4) (.v 2))) (.v 1)) (.v 4)) (.v 7))
+private noncomputable def lp0361fc0bber158:FQ.R:=.le (.v 11) (.v 4)
+private noncomputable def lp0361fc0bber159:FQ.R:=.le (.mul (2) (.k 128)) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7)))
+private noncomputable def lp0361fc0bber160:FQ.R:=.le (.mul (2) (.v 5)) (.add (.v 4) (.v 0))
+private noncomputable def lp0361fc0bber161:FQ.R:=.le (.mul (3) (.v 7)) (.sub (.add (.mul (2) (.v 4)) (.mul (3) (.v 0))) (.mul (4) (.v 2)))
+private noncomputable def lp0361fc0bber162:FQ.R:=.le (.mul (2) (.v 2)) (.v 4)
+private noncomputable def lp0361fc0bber163:FQ.R:=.eq (.v 11) (.k 128)
+private noncomputable def lp0361fc0bber164:FQ.R:=.le (.mul (4) (.k 128)) (.v 13)
+private noncomputable def lp0361fc0bber165:FQ.R:=.le (.mul (6) (.k 128)) (.v 14)
+private noncomputable def lp0361fc0bber166:FQ.R:=.eq (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (5) (.k 128))
+private noncomputable def lp0361fc0bber167:FQ.R:=.le (.mul (0) (.k 128)) (.v 14)
+private noncomputable def lp0361fc0bber168:FQ.R:=.le (.v 2) (.k 0)
+private noncomputable def lp0361fc0bber169:FQ.R:=.le (.add (.k 0) (.k 1)) (.v 6)
+private noncomputable def lp0361fc0bber170:FQ.R:=.le (.mul (2) (.add (.k 44) (.k 1))) (.sub (.v 4) (.v 6))
+private noncomputable def lp0361fc0bber171:FQ.R:=.le (.add (.add (.sub (.sub (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.k 34)) (.mul (31) (.v 0))) (.v 15)) (.v 6)) (.v 9)
+private noncomputable def lp0361fc0bber172:FQ.R:=.le (.add (.v 2) (.mul (3) (.v 5))) (.v 15)
+private noncomputable def lp0361fc0bber173:FQ.R:=.le (.add (.mul (-6) (.k 128)) (.mul (1) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))))) (.v 14)
+private noncomputable def lp0361fc0bber174:FQ.R:=.le (.k 0) (.v 15)
+private noncomputable def lp0361fc0bber175:FQ.R:=.le (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.k 0)
+private noncomputable def lp0361fc0bber176:FQ.R:=.le (.add (.mul (2) (.v 11)) (.v 15)) (.add (.v 7) (.v 4))
+private noncomputable def lp0361fc0bber177:FQ.R:=.le (.add (.k 128) (.v 6)) (.v 4)
+private noncomputable def lp0361fc0bber178:FQ.R:=.le (.v 7) (.v 4)
+private noncomputable def lp0361fc0bber179:FQ.R:=.le (.mul (5) (.k 128)) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7)))
+private noncomputable def lp0361fc0bber180:FQ.R:=.le (.mul (7) (.k 128)) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7)))
+private noncomputable def lp0361fc0bber181:FQ.R:=.eq (.v 3) (.sub (.v 4) (.v 7))
+private noncomputable def lp0361fc0bber182:FQ.R:=.le (.sub (.mul (4) (.v 11)) (.mul (2) (.add (.v 4) (.v 0)))) (.v 15)
+private noncomputable def lp0361fc0bber183:FQ.R:=.le (.v 15) (.k 128)
+private noncomputable def lp0361fc0bber184:FQ.R:=.le (.mul (-4) (.k 128)) (.v 14)
+private noncomputable def lp0361fc0bber185:FQ.R:=.le (.mul (2) (.k 128)) (.v 13)
+private noncomputable def lp0361fc0bber186:FQ.R:=.le (.v 15) (.mul (2) (.k 128))
+private noncomputable def lp0361fc0bber187:FQ.R:=.le (.v 15) (.sub (.mul (4) (.v 11)) (.k 128))
+private noncomputable def lp0361fc0bber188:FQ.R:=.le (.add (.v 6) (.v 5)) (.add (.v 4) (.v 0))
+private noncomputable def lp0361fc0bber189:FQ.R:=.le (.sub (.v 15) (.k 128)) (.v 13)
+private noncomputable def lp0361fc0bber190:FQ.R:=.le (.add (.mul (-2) (.k 128)) (.mul (2) (.v 15))) (.v 14)
+private noncomputable def lp0361fc0bber191:FQ.R:=.le (.add (.v 6) (.v 1)) (.add (.add (.sub (.sub (.add (.sub (.mul (2) (.v 3)) (.v 7)) (.mul (3) (.v 0))) (.mul (4) (.v 2))) (.v 1)) (.v 15)) (.v 0))
+private noncomputable def lp0361fc0bber192:FQ.R:=.le (.add (.v 4) (.k 1)) (.v 7)
+private noncomputable def lp0361fc0bber193:FQ.R:=.eq (.v 7) (.sub (.add (.mul (2) (.v 11)) (.v 15)) (.v 4))
+private noncomputable def lp0361fc0bber194:FQ.R:=.eq (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (3) (.k 128))
+private noncomputable def lp0361fc0bber195:FQ.R:=.le (.sub (.v 4) (.v 6)) (.mul (2) (.k 57))
+private noncomputable def lp0361fc0bber196:FQ.R:=.le (.mul (2) (.add (.k 57) (.k 1))) (.sub (.v 4) (.v 6))
+private noncomputable def lp0361fc0bber197:FQ.R:=.eq (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (4) (.k 128))
+private noncomputable def lp0361fc0bber198:FQ.R:=.le (.mul (-2) (.k 128)) (.v 14)
+private noncomputable def lp0361fc0bber199:FQ.R:=.le (.v 4) (.k 89)
+private noncomputable def lp0361fc0bber200:FQ.R:=.le (.add (.k 89) (.k 1)) (.v 4)
+private noncomputable def lp0361fc0bber201:FQ.R:=.le (.v 15) (.k 0)
+private noncomputable def lp0361fc0bber202:FQ.R:=.le (.add (.k 0) (.k 1)) (.v 15)
+private noncomputable def lp0361fc0bber203:FQ.R:=.le (.add (.k 83) (.k 1)) (.v 3)
+private noncomputable def lp0361fc0bber204:FQ.R:=.le (.v 15) (.k 1)
+private noncomputable def lp0361fc0bber205:FQ.R:=.le (.k 2) (.v 15)
+private noncomputable def lp0361fc0bber206:FQ.R:=.le (.sub (.add (.add (.sub (.mul (2) (.v 4)) (.v 7)) (.k 1)) (.v 6)) (.v 15)) (.sub (.add (.mul (3) (.v 6)) (.v 2)) (.mul (2) (.v 0)))
+private noncomputable def lp0361fc0bber207:FQ.R:=.le (.k 3) (.v 15)
+private noncomputable def lp0361fc0bber208:FQ.R:=.eq (.v 2) (.k 1)
+private noncomputable def lp0361fc0bber209:FQ.R:=.eq (.v 15) (.k 1)
+private noncomputable def lp0361fc0bber210:FQ.R:=.ge (.mul (2) (.sub (.mul (3) (.v 4)) (.mul (2) (.v 11)))) (.add (.mul (3) (.sub (.v 15) (.v 0))) (.v 6))
+private noncomputable def lp0361fc0bber211:FQ.R:=.le (.v 7) (.sub (.add (.mul (2) (.v 4)) (.v 0)) (.mul (4) (.v 2)))
+private noncomputable def lp0361fc0bber212:FQ.R:=.eq (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (6) (.k 128))
+private noncomputable def lp0361fc0bber213:FQ.R:=.le (.sub (.add (.add (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 15)) (.v 6))) (.mul (4) (.v 10))) (.mul (10) (.v 5))) (.mul (48) (.v 0))) (.k 28)) (.v 9)
+private noncomputable def lp0361fc0bber214:FQ.R:=.le (.mul (-3) (.k 128)) (.v 14)
+private noncomputable def lp0361fc0bber215:FQ.R:=.le (.sub (.v 10) (.mul (2) (.v 5))) (.mul (4) (.k 46))
+private noncomputable def lp0361fc0bber216:FQ.R:=.le (.mul (4) (.add (.k 46) (.k 1))) (.sub (.v 10) (.mul (2) (.v 5)))
+private noncomputable def lp0361fc0bber217:FQ.R:=.le (.sub (.add (.mul (3) (.v 6)) (.v 2)) (.mul (2) (.v 0))) (.sub (.add (.add (.sub (.mul (2) (.v 4)) (.v 7)) (.k 1)) (.v 6)) (.v 15))
+private noncomputable def lp0361fc0bber218:FQ.R:=.le (.sub (.sub (.sub (.sub (.add (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 15)) (.v 6))) (.mul (15) (.v 6))) (.mul (42) (.v 0))) (.k 31)) (.mul (15) (.v 15))) (.mul (20) (.sub (.add (.add (.sub (.mul (2) (.v 4)) (.v 7)) (.k 1)) (.v 6)) (.v 15)))) (.mul (2) (.v 9))
+private noncomputable def lp0361fc0bber219:FQ.R:=.le (.v 9) (.k 373)
+private noncomputable def lp0361fc0bber220:FQ.R:=.le (.add (.k 373) (.k 1)) (.v 9)
+private noncomputable def lp0361fc0bber221:FQ.R:=.le (.k 2) (.sub (.add (.mul (3) (.v 6)) (.v 2)) (.mul (2) (.v 0)))
+private noncomputable def lp0361fc0bber222:FQ.R:=.le (.sub (.sub (.sub (.sub (.add (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 15)) (.v 6))) (.mul (15) (.v 6))) (.mul (42) (.v 0))) (.k 31)) (.mul (15) (.v 15))) (.mul (20) (.sub (.add (.mul (3) (.v 6)) (.v 2)) (.mul (2) (.v 0))))) (.mul (2) (.v 9))
+private noncomputable def lp0361fc0bber223:FQ.R:=.le (.sub (.add (.add (.sub (.mul (2) (.v 4)) (.v 7)) (.k 1)) (.v 6)) (.v 15)) (.k 0)
+private noncomputable def lp0361fc0bber224:FQ.R:=.le (.sub (.sub (.add (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 15)) (.v 6))) (.mul (35) (.v 6))) (.k 25)) (.mul (21) (.v 0))) (.v 9)
+private noncomputable def lp0361fc0bber225:FQ.R:=.le (.mul (8) (.k 128)) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7)))
+private noncomputable def lp0361fc0bber226:FQ.R:=.eq (.v 11) (.mul (2) (.k 128))
+private noncomputable def lp0361fc0bber227:FQ.R:=.le (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (9) (.k 128))
+private noncomputable def lp0361fc0bber228:FQ.R:=.eq (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (10) (.k 128))
+private noncomputable def lp0361fc0bber229:FQ.R:=.le (.mul (11) (.k 128)) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7)))
+private noncomputable def lp0361fc0bber230:FQ.R:=.le (.sub (.v 10) (.mul (2) (.v 5))) (.mul (4) (.k 23))
+private noncomputable def lp0361fc0bber231:FQ.R:=.le (.v 7) (.k 341)
+private noncomputable def lp0361fc0bber232:FQ.R:=.le (.add (.k 341) (.k 1)) (.v 7)
+private noncomputable def lp0361fc0bber233:FQ.R:=.le (.mul (4) (.add (.k 23) (.k 1))) (.sub (.v 10) (.mul (2) (.v 5)))
+private noncomputable def lp0361fc0bber234:FQ.R:=.le (.v 6) (.k 0)
+private noncomputable def lp0361fc0bber235:FQ.R:=.le (.mul (2) (.add (.k 84) (.k 1))) (.sub (.v 4) (.v 6))
+private noncomputable def lp0361fc0bber236:FQ.R:=.le (.sub (.v 10) (.mul (2) (.v 5))) (.mul (4) (.k 24))
+private noncomputable def lp0361fc0bber237:FQ.R:=.le (.add (.k 180) (.k 1)) (.v 3)
+private noncomputable def lp0361fc0bber238:FQ.R:=.le (.mul (2) (.add (.k 85) (.k 1))) (.sub (.v 4) (.v 6))
+private noncomputable def lp0361fc0bber239:FQ.R:=.le (.k 0) (.sub (.add (.sub (.mul (2) (.v 4)) (.v 7)) (.v 6)) (.v 15))
+private noncomputable def lp0361fc0bber240:FQ.R:=.le (.v 9) (.k 158)
+private noncomputable def lp0361fc0bber241:FQ.R:=.le (.add (.k 170) (.k 1)) (.v 4)
+private noncomputable def lp0361fc0bber242:FQ.R:=.le (.add (.k 158) (.k 1)) (.v 9)
+private noncomputable def lp0361fc0bber243:FQ.R:=.le (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (15) (.k 128))
+private noncomputable def lp0361fc0bber244:FQ.R:=.eq (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (16) (.k 128))
+private noncomputable def lp0361fc0bber245:FQ.R:=.le (.mul (17) (.k 128)) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7)))
+private noncomputable def lp0361fc0bber246:FQ.R:=.le (.mul (4) (.sub (.sub (.add (.v 15) (.mul (2) (.v 11))) (.v 7)) (.v 4))) (.v 16)
+private noncomputable def lp0361fc0bber247:FQ.R:=.le (.v 16) (.k 128)
+private noncomputable def lp0361fc0bber248:FQ.R:=.le (.v 16) (.mul (2) (.k 128))
+private noncomputable def lp0361fc0bber249:FQ.R:=.le (.v 16) (.mul (3) (.k 128))
+private noncomputable def lp0361fc0bber250:FQ.R:=.le (.sub (.v 16) (.k 128)) (.v 13)
+private noncomputable def lp0361fc0bber251:FQ.R:=.le (.add (.mul (-2) (.k 128)) (.mul (2) (.v 16))) (.v 14)
+@[reducible] private noncomputable def lp0361fc0bbec0:List FQ.C:=[⟨[lp0361fc0bber0,lp0361fc0bber1],[1,1]⟩,⟨[lp0361fc0bber1,lp0361fc0bber0],[1,1]⟩,⟨[lp0361fc0bber2,lp0361fc0bber3],[1,1]⟩]
+private theorem lp0361fc0bbek0:FQ.allOk 1 lp0361fc0bbec0=true:=by decide +kernel
+@[reducible] private noncomputable def lp0361fc0bbec1:List FQ.C:=[⟨[lp0361fc0bber4,lp0361fc0bber5,lp0361fc0bber6],[4,1,1]⟩,⟨[lp0361fc0bber4,lp0361fc0bber5,lp0361fc0bber7],[4,1,1]⟩,⟨[lp0361fc0bber4,lp0361fc0bber5,lp0361fc0bber8],[4,1,1]⟩,⟨[lp0361fc0bber9,lp0361fc0bber10,lp0361fc0bber11],[1,1,1]⟩,⟨[lp0361fc0bber12,lp0361fc0bber13,lp0361fc0bber14],[2,1,1]⟩]
+private theorem lp0361fc0bbek1:FQ.allOk 2 lp0361fc0bbec1=true:=by decide +kernel
+@[reducible] private noncomputable def lp0361fc0bbec2:List FQ.C:=[⟨[lp0361fc0bber15,lp0361fc0bber16],[1,1]⟩,⟨[lp0361fc0bber17,lp0361fc0bber18],[1,1]⟩,⟨[lp0361fc0bber19,lp0361fc0bber20],[1,1]⟩,⟨[lp0361fc0bber20,lp0361fc0bber19],[1,1]⟩]
+private theorem lp0361fc0bbek2:FQ.allOk 3 lp0361fc0bbec2=true:=by decide +kernel
+@[reducible] private noncomputable def lp0361fc0bbec3:List FQ.C:=[⟨[lp0361fc0bber12,lp0361fc0bber21,lp0361fc0bber22,lp0361fc0bber23,lp0361fc0bber24,lp0361fc0bber25],[2,-1,-2,1,1,4]⟩]
+private theorem lp0361fc0bbek3:FQ.allOk 5 lp0361fc0bbec3=true:=by decide +kernel
+@[reducible] private noncomputable def lp0361fc0bbec4:List FQ.C:=[⟨[lp0361fc0bber9,lp0361fc0bber26,lp0361fc0bber27,lp0361fc0bber28,lp0361fc0bber29,lp0361fc0bber30],[2,1,1,1,-3,1]⟩,⟨[lp0361fc0bber9,lp0361fc0bber26,lp0361fc0bber31,lp0361fc0bber32,lp0361fc0bber33,lp0361fc0bber34,lp0361fc0bber35],[5,3,3,3,1,-4,6]⟩,⟨[lp0361fc0bber9,lp0361fc0bber26,lp0361fc0bber31,lp0361fc0bber36,lp0361fc0bber37,lp0361fc0bber38,lp0361fc0bber39],[5,3,3,1,-4,3,6]⟩]
+private theorem lp0361fc0bbek4:FQ.allOk 6 lp0361fc0bbec4=true:=by decide +kernel
+@[reducible] private noncomputable def lp0361fc0bbec5:List FQ.C:=[⟨[lp0361fc0bber12,lp0361fc0bber26,lp0361fc0bber40,lp0361fc0bber41,lp0361fc0bber42,lp0361fc0bber43,lp0361fc0bber44,lp0361fc0bber45],[28,4,4,12,-1,4,12,12]⟩,⟨[lp0361fc0bber12,lp0361fc0bber46,lp0361fc0bber47,lp0361fc0bber48,lp0361fc0bber37,lp0361fc0bber49,lp0361fc0bber44,lp0361fc0bber50],[3,3,1,8,12,2,5,8]⟩]
+private theorem lp0361fc0bbek5:FQ.allOk 7 lp0361fc0bbec5=true:=by decide +kernel
+@[reducible] private noncomputable def lp0361fc0bbec6:List FQ.C:=[⟨[lp0361fc0bber12,lp0361fc0bber26,lp0361fc0bber31,lp0361fc0bber32,lp0361fc0bber51,lp0361fc0bber52,lp0361fc0bber53,lp0361fc0bber54,lp0361fc0bber55],[1,51,43,2,2,1,4,-1,1]⟩,⟨[lp0361fc0bber12,lp0361fc0bber26,lp0361fc0bber31,lp0361fc0bber32,lp0361fc0bber51,lp0361fc0bber52,lp0361fc0bber53,lp0361fc0bber56,lp0361fc0bber55],[1,51,43,2,2,1,4,-1,1]⟩,⟨[lp0361fc0bber12,lp0361fc0bber26,lp0361fc0bber31,lp0361fc0bber32,lp0361fc0bber51,lp0361fc0bber52,lp0361fc0bber53,lp0361fc0bber57,lp0361fc0bber55],[1,51,43,2,2,1,4,1,1]⟩,⟨[lp0361fc0bber12,lp0361fc0bber58,lp0361fc0bber59,lp0361fc0bber32,lp0361fc0bber60,lp0361fc0bber61,lp0361fc0bber62,lp0361fc0bber63,lp0361fc0bber64],[14,6,1,2,2,2,5,-1,1]⟩,⟨[lp0361fc0bber12,lp0361fc0bber58,lp0361fc0bber59,lp0361fc0bber32,lp0361fc0bber60,lp0361fc0bber61,lp0361fc0bber62,lp0361fc0bber63,lp0361fc0bber65],[14,6,1,2,2,2,5,-1,1]⟩,⟨[lp0361fc0bber12,lp0361fc0bber58,lp0361fc0bber46,lp0361fc0bber47,lp0361fc0bber48,lp0361fc0bber37,lp0361fc0bber66,lp0361fc0bber67],[12,8,4,4,12,8,3,12]⟩]
+private theorem lp0361fc0bbek6:FQ.allOk 8 lp0361fc0bbec6=true:=by decide +kernel
+@[reducible] private noncomputable def lp0361fc0bbec7:List FQ.C:=[⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber71,lp0361fc0bber72,lp0361fc0bber73,lp0361fc0bber74,lp0361fc0bber75,lp0361fc0bber76,lp0361fc0bber77,lp0361fc0bber78,lp0361fc0bber79,lp0361fc0bber80,lp0361fc0bber81],[2,1089450568,10549474242,26000,50074192142,16394938854,1198060850,16269000466,16268968466,27140236888,7302039532,1935776020,1825509892,23450739183,21704618677]⟩,⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber82,lp0361fc0bber83,lp0361fc0bber72,lp0361fc0bber73,lp0361fc0bber84,lp0361fc0bber76,lp0361fc0bber77,lp0361fc0bber78,lp0361fc0bber79,lp0361fc0bber85,lp0361fc0bber86],[1,544725284,163631781780,50074189142,16902611838,25037096071,8197469427,599030425,31585207416,21704602677,-21386076305,967888010,912754946,873060253,66976787980]⟩,⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber12,lp0361fc0bber71,lp0361fc0bber72,lp0361fc0bber73,lp0361fc0bber87,lp0361fc0bber84,lp0361fc0bber76,lp0361fc0bber77,lp0361fc0bber78,lp0361fc0bber79,lp0361fc0bber85,lp0361fc0bber88,lp0361fc0bber89],[1,544725284,3000,25037096071,8197469427,599030425,6704604177,18175999062,14999998500,3651019766,967888010,912754946,873060253,8134500233,8134484233]⟩,⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber59,lp0361fc0bber71,lp0361fc0bber72,lp0361fc0bber73,lp0361fc0bber75,lp0361fc0bber76,lp0361fc0bber90,lp0361fc0bber77,lp0361fc0bber78,lp0361fc0bber79,lp0361fc0bber85,lp0361fc0bber88,lp0361fc0bber91],[1,544725284,5512908000,25037096071,8197469427,599030425,7896300354,5911998969,7896303354,-4245283588,967888010,912754946,873060253,238196879,7658119475]⟩,⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber82,lp0361fc0bber83,lp0361fc0bber72,lp0361fc0bber73,lp0361fc0bber92,lp0361fc0bber75,lp0361fc0bber77,lp0361fc0bber78,lp0361fc0bber79,lp0361fc0bber93,lp0361fc0bber86],[1,544725284,120222576426,28369586465,38607214515,25037096071,8197469427,599030425,6785059222,21704602677,-21386076305,967888010,912754946,5911998969,66976787980]⟩,⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber12,lp0361fc0bber71,lp0361fc0bber72,lp0361fc0bber73,lp0361fc0bber94,lp0361fc0bber87,lp0361fc0bber84,lp0361fc0bber76,lp0361fc0bber77,lp0361fc0bber78,lp0361fc0bber79,lp0361fc0bber88,lp0361fc0bber89],[1,544725284,3000,25037096071,8197469427,599030425,873060253,6704604177,16429878556,14999998500,3651019766,967888010,912754946,8134500233,8134484233]⟩,⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber95,lp0361fc0bber71,lp0361fc0bber72,lp0361fc0bber73,lp0361fc0bber92,lp0361fc0bber75,lp0361fc0bber76,lp0361fc0bber90,lp0361fc0bber77,lp0361fc0bber78,lp0361fc0bber79,lp0361fc0bber93,lp0361fc0bber91],[2,1089450568,5274711121,50074192142,16394938854,1198060850,7973619143,16268994466,5596499301,16269000466,-8966960934,1935776020,1825509892,6227498637,21543737587]⟩,⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber70,lp0361fc0bber71,lp0361fc0bber83,lp0361fc0bber73,lp0361fc0bber94,lp0361fc0bber87,lp0361fc0bber84,lp0361fc0bber75,lp0361fc0bber76,lp0361fc0bber77,lp0361fc0bber78,lp0361fc0bber96,lp0361fc0bber97],[3,1634175852,39000,66976787980,8134500233,1797091275,2619180759,28248356264,482643270,16268952466,20596499301,2818559065,2903664030,24592408281,2738264838]⟩,⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber98,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber82,lp0361fc0bber71,lp0361fc0bber92,lp0361fc0bber99,lp0361fc0bber75,lp0361fc0bber90,lp0361fc0bber100,lp0361fc0bber93,lp0361fc0bber96,lp0361fc0bber97],[12,6536703408,11614656120,735542777888,593706204968,19074119328,300445152852,95797440864,2396121700,19073927328,241381304796,-37411658401,142827638628,98369633124,10953059352]⟩,⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber98,lp0361fc0bber70,lp0361fc0bber71,lp0361fc0bber72,lp0361fc0bber73,lp0361fc0bber92,lp0361fc0bber101,lp0361fc0bber74,lp0361fc0bber75,lp0361fc0bber102,lp0361fc0bber103,lp0361fc0bber104,lp0361fc0bber105],[6,3268351704,5807328060,78000,150222576426,49184816562,3594182550,5238361518,31348753466,39595234162,130227616062,9211767236,81420710664,25831707315,5476529676]⟩,⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber98,lp0361fc0bber70,lp0361fc0bber71,lp0361fc0bber73,lp0361fc0bber92,lp0361fc0bber101,lp0361fc0bber74,lp0361fc0bber75,lp0361fc0bber102,lp0361fc0bber103,lp0361fc0bber104,lp0361fc0bber96,lp0361fc0bber97],[6,3268351704,5807328060,78000,150222576426,3594182550,5238361518,31348753466,39595234162,130227616062,9211767236,81420710664,25831707315,49184816562,5476529676]⟩,⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber98,lp0361fc0bber70,lp0361fc0bber71,lp0361fc0bber72,lp0361fc0bber73,lp0361fc0bber92,lp0361fc0bber101,lp0361fc0bber74,lp0361fc0bber75,lp0361fc0bber102,lp0361fc0bber103,lp0361fc0bber106,lp0361fc0bber107],[6,3268351704,5807328060,78000,150222576426,49184816562,3594182550,5238361518,31348753466,39595234162,130227616062,9211767236,81420710664,20355177639,5476529676]⟩]
+private theorem lp0361fc0bbek7:FQ.allOk 14 lp0361fc0bbec7=true:=by decide +kernel
+@[reducible] private noncomputable def lp0361fc0bbec8:List FQ.C:=[⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber12,lp0361fc0bber71,lp0361fc0bber72,lp0361fc0bber73,lp0361fc0bber92,lp0361fc0bber75,lp0361fc0bber76,lp0361fc0bber90,lp0361fc0bber77,lp0361fc0bber78,lp0361fc0bber79,lp0361fc0bber93,lp0361fc0bber108,lp0361fc0bber109],[1,544725284,5274711121,25037096071,8197469427,599030425,6624165132,13409208354,160894090,8134500233,22334968241,967888010,912754946,5751104879,26818448708,13409224354]⟩,⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber59,lp0361fc0bber71,lp0361fc0bber72,lp0361fc0bber73,lp0361fc0bber92,lp0361fc0bber75,lp0361fc0bber90,lp0361fc0bber77,lp0361fc0bber78,lp0361fc0bber79,lp0361fc0bber93,lp0361fc0bber108,lp0361fc0bber109,lp0361fc0bber110],[87,47391099708,67536292335,2178227358177,713179840149,41244436553,590300152314,1044708782353,816413624491,1971137808627,84206256870,79409680302,514343910303,2578624817696,1071888200408,5435605211]⟩,⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber59,lp0361fc0bber71,lp0361fc0bber83,lp0361fc0bber72,lp0361fc0bber73,lp0361fc0bber92,lp0361fc0bber75,lp0361fc0bber77,lp0361fc0bber78,lp0361fc0bber79,lp0361fc0bber93,lp0361fc0bber108,lp0361fc0bber109,lp0361fc0bber111],[201,109489782084,2222240383296,3998996629010,1033459681261,1647691354827,22715482295,1363796903622,4118401055252,8199398600015,194545490010,183463744146,1188311792769,8987451473960,2784157157205,48844816565]⟩,⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber98,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber82,lp0361fc0bber71,lp0361fc0bber72,lp0361fc0bber112,lp0361fc0bber92,lp0361fc0bber99,lp0361fc0bber75,lp0361fc0bber100,lp0361fc0bber93,lp0361fc0bber113,lp0361fc0bber114],[3,1634175852,2903664030,63195042074,88081225043,4768529832,75111288213,24592408281,60345326199,23949360216,599030425,65113808031,-24439246150,35706909657,2738264838,60345326199]⟩,⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber98,lp0361fc0bber115,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber82,lp0361fc0bber71,lp0361fc0bber72,lp0361fc0bber92,lp0361fc0bber90,lp0361fc0bber100,lp0361fc0bber93,lp0361fc0bber113,lp0361fc0bber116,lp0361fc0bber117],[4,2178901136,3871552040,23593545474,171699860496,106817761632,30319256776,100148384284,32789877708,27140236888,104421651932,-16464088967,23647995876,3651019784,1198060850,11980608500]⟩,⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber98,lp0361fc0bber115,lp0361fc0bber59,lp0361fc0bber82,lp0361fc0bber71,lp0361fc0bber72,lp0361fc0bber112,lp0361fc0bber92,lp0361fc0bber75,lp0361fc0bber90,lp0361fc0bber100,lp0361fc0bber93,lp0361fc0bber113,lp0361fc0bber118],[4,2178901136,3871552040,196304653856,183680468996,6358039776,100148384284,32789877708,11980608500,27140236888,118798370132,104421651932,-16464088967,23647995876,3651019784,1198060850]⟩,⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber98,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber82,lp0361fc0bber71,lp0361fc0bber72,lp0361fc0bber112,lp0361fc0bber94,lp0361fc0bber84,lp0361fc0bber76,lp0361fc0bber90,lp0361fc0bber100,lp0361fc0bber113,lp0361fc0bber119],[4,2178901136,3871552040,76590335548,94837153132,11980672500,100148384284,32789877708,35941825500,3492241012,30319128776,42299801276,8576783932,-16464088967,3651019784,1198060850]⟩,⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber98,lp0361fc0bber115,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber82,lp0361fc0bber71,lp0361fc0bber72,lp0361fc0bber92,lp0361fc0bber90,lp0361fc0bber100,lp0361fc0bber93,lp0361fc0bber113,lp0361fc0bber109,lp0361fc0bber120],[4,2178901136,3871552040,41564458224,135758034996,118798370132,12348344026,100148384284,32789877708,27140236888,68479826432,-16464088967,23647995876,3651019784,17970912750,1198060850]⟩,⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber98,lp0361fc0bber115,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber82,lp0361fc0bber71,lp0361fc0bber72,lp0361fc0bber112,lp0361fc0bber92,lp0361fc0bber90,lp0361fc0bber100,lp0361fc0bber93,lp0361fc0bber113,lp0361fc0bber121],[12,6536703408,11614656120,28848506672,335390453988,356395110396,90957770328,300445152852,98369633124,23961217000,81420710664,169497653796,-49392266901,70943987628,10953059352,599030425]⟩,⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber98,lp0361fc0bber115,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber82,lp0361fc0bber71,lp0361fc0bber72,lp0361fc0bber112,lp0361fc0bber92,lp0361fc0bber90,lp0361fc0bber100,lp0361fc0bber93,lp0361fc0bber113,lp0361fc0bber122],[24,13073406816,23229312240,105619447344,766625775976,712790220792,181915540656,600890305704,196739266248,23961217000,162841421328,386917741592,-98784533802,141887975256,21906118704,599030425]⟩,⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber98,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber82,lp0361fc0bber71,lp0361fc0bber72,lp0361fc0bber94,lp0361fc0bber84,lp0361fc0bber76,lp0361fc0bber90,lp0361fc0bber100,lp0361fc0bber113,lp0361fc0bber123,lp0361fc0bber117],[4,2178901136,3871552040,100551552548,58895327632,53912802250,100148384284,32789877708,3492241012,90222171276,72251322526,8576783932,-16464088967,3651019784,1198060850,35941825500]⟩,⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber98,lp0361fc0bber115,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber82,lp0361fc0bber71,lp0361fc0bber72,lp0361fc0bber112,lp0361fc0bber92,lp0361fc0bber90,lp0361fc0bber100,lp0361fc0bber93,lp0361fc0bber113,lp0361fc0bber118],[4,2178901136,3871552040,77506283724,183680468996,118798370132,6358039776,100148384284,32789877708,11980608500,27140236888,104421651932,-16464088967,23647995876,3651019784,1198060850]⟩,⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber98,lp0361fc0bber115,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber82,lp0361fc0bber71,lp0361fc0bber72,lp0361fc0bber112,lp0361fc0bber92,lp0361fc0bber90,lp0361fc0bber100,lp0361fc0bber93,lp0361fc0bber113,lp0361fc0bber124],[4,2178901136,3871552040,5622632724,111796817996,118798370132,30319256776,100148384284,32789877708,11980608500,27140236888,56499217932,-16464088967,23647995876,3651019784,1198060850]⟩,⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber98,lp0361fc0bber115,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber82,lp0361fc0bber71,lp0361fc0bber72,lp0361fc0bber92,lp0361fc0bber90,lp0361fc0bber100,lp0361fc0bber93,lp0361fc0bber113,lp0361fc0bber123,lp0361fc0bber120],[4,2178901136,3871552040,2627480599,99816209496,106817761632,42299865276,100148384284,32789877708,27140236888,56499217932,-16464088967,23647995876,3651019784,599030425,599030425]⟩,⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber98,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber71,lp0361fc0bber72,lp0361fc0bber87,lp0361fc0bber92,lp0361fc0bber90,lp0361fc0bber125,lp0361fc0bber100,lp0361fc0bber93,lp0361fc0bber113,lp0361fc0bber109,lp0361fc0bber126],[4,2178901136,3871552040,135757906996,118798370132,100148384284,32789877708,12348344026,27140236888,68479762432,64000,-16464088967,23647995876,3651019784,17970912750,1198060850]⟩,⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber98,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber82,lp0361fc0bber71,lp0361fc0bber72,lp0361fc0bber94,lp0361fc0bber84,lp0361fc0bber76,lp0361fc0bber100,lp0361fc0bber113,lp0361fc0bber110,lp0361fc0bber127,lp0361fc0bber117],[120,65367034080,116146561200,1283781180930,1116099810320,3104239150085,3004451528520,983696331240,104767230360,2335995047670,1982204630475,-493922669010,109530593520,26105412983,9836412517,2186797163810]⟩]
+private theorem lp0361fc0bbek8:FQ.allOk 15 lp0361fc0bbec8=true:=by decide +kernel
+@[reducible] private noncomputable def lp0361fc0bbec9:List FQ.C:=[⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber98,lp0361fc0bber115,lp0361fc0bber59,lp0361fc0bber82,lp0361fc0bber71,lp0361fc0bber72,lp0361fc0bber112,lp0361fc0bber92,lp0361fc0bber75,lp0361fc0bber90,lp0361fc0bber100,lp0361fc0bber93,lp0361fc0bber113,lp0361fc0bber124],[4,2178901136,3871552040,124421002856,111796817996,30319256776,100148384284,32789877708,11980608500,27140236888,118798370132,56499217932,-16464088967,23647995876,3651019784,1198060850]⟩,⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber98,lp0361fc0bber115,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber82,lp0361fc0bber71,lp0361fc0bber72,lp0361fc0bber92,lp0361fc0bber90,lp0361fc0bber100,lp0361fc0bber93,lp0361fc0bber113,lp0361fc0bber110,lp0361fc0bber120],[44,23967912496,42587072440,259529000214,1385512908456,1270840245952,333511824536,1101632227124,360688654788,298542605768,717336265252,-181104978637,260127954636,40161217624,3594182550,9584486800]⟩,⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber98,lp0361fc0bber70,lp0361fc0bber82,lp0361fc0bber71,lp0361fc0bber72,lp0361fc0bber94,lp0361fc0bber84,lp0361fc0bber75,lp0361fc0bber76,lp0361fc0bber100,lp0361fc0bber113,lp0361fc0bber110,lp0361fc0bber128,lp0361fc0bber117],[40,21789011360,38715520400,289221906845,1084769704900,1001483842840,327898777080,34922410120,154009705240,213963530155,348407221500,-164640889670,36510197840,2144195983,9836412517,466628054150]⟩,⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber98,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber82,lp0361fc0bber71,lp0361fc0bber72,lp0361fc0bber112,lp0361fc0bber92,lp0361fc0bber90,lp0361fc0bber100,lp0361fc0bber93,lp0361fc0bber113,lp0361fc0bber119,lp0361fc0bber124],[40,21789011360,38715520400,977402361860,1159870537700,331305731380,1001483842840,327898777080,147919248620,271402368880,508765852080,-164640889670,236479958760,36510197840,1405658181,10574950319]⟩,⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber98,lp0361fc0bber115,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber82,lp0361fc0bber71,lp0361fc0bber72,lp0361fc0bber92,lp0361fc0bber90,lp0361fc0bber100,lp0361fc0bber93,lp0361fc0bber113,lp0361fc0bber110,lp0361fc0bber129],[44,23967912496,42587072440,259529000214,1385512908456,1270840245952,333511824536,1101632227124,360688654788,298542605768,717336265252,-181104978637,260127954636,40161217624,3594182550,9584486800]⟩,⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber98,lp0361fc0bber70,lp0361fc0bber82,lp0361fc0bber71,lp0361fc0bber72,lp0361fc0bber94,lp0361fc0bber84,lp0361fc0bber75,lp0361fc0bber76,lp0361fc0bber100,lp0361fc0bber113,lp0361fc0bber110,lp0361fc0bber130,lp0361fc0bber117],[480,261468136320,464586244800,2290293380100,13902513585330,12017806114080,3934785324960,419068921440,1651388212540,3944660114240,4082522532830,-1975690676040,438122374080,84748826898,9836412517,7173362652520]⟩,⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber98,lp0361fc0bber70,lp0361fc0bber82,lp0361fc0bber71,lp0361fc0bber72,lp0361fc0bber94,lp0361fc0bber84,lp0361fc0bber75,lp0361fc0bber76,lp0361fc0bber100,lp0361fc0bber113,lp0361fc0bber110,lp0361fc0bber131,lp0361fc0bber117],[1040,566514295360,1006603530400,4470481697700,30564751331480,26038579913840,8525368204080,907982663120,4004252336240,8612339664300,9058587759000,-4280663131420,949265143840,193458870796,9836412517,15870166164360]⟩,⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber98,lp0361fc0bber115,lp0361fc0bber82,lp0361fc0bber71,lp0361fc0bber72,lp0361fc0bber94,lp0361fc0bber84,lp0361fc0bber75,lp0361fc0bber76,lp0361fc0bber100,lp0361fc0bber113,lp0361fc0bber111,lp0361fc0bber127,lp0361fc0bber117],[100,54472528400,96788801000,242892774145,3426337935260,2503709607100,819746942700,87306025300,615790759120,1104119261820,986401301760,-411602224175,91275494600,26105412983,3846108267,1865839991480]⟩,⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber98,lp0361fc0bber115,lp0361fc0bber82,lp0361fc0bber71,lp0361fc0bber72,lp0361fc0bber112,lp0361fc0bber92,lp0361fc0bber75,lp0361fc0bber76,lp0361fc0bber90,lp0361fc0bber100,lp0361fc0bber93,lp0361fc0bber113,lp0361fc0bber119],[4,2178901136,3871552040,56541985358,50275840274,100148384284,32789877708,35941825500,23135603386,94837153132,4004633502,8576783932,-16464088967,19643362374,3651019784,1198060850]⟩,⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber98,lp0361fc0bber115,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber82,lp0361fc0bber71,lp0361fc0bber72,lp0361fc0bber92,lp0361fc0bber90,lp0361fc0bber100,lp0361fc0bber93,lp0361fc0bber113,lp0361fc0bber111,lp0361fc0bber120],[4,2178901136,3871552040,25390636749,135758034996,118798370132,30319256776,100148384284,32789877708,27140236888,68479826432,-16464088967,23647995876,3651019784,359418255,838642595]⟩,⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber98,lp0361fc0bber70,lp0361fc0bber82,lp0361fc0bber71,lp0361fc0bber72,lp0361fc0bber94,lp0361fc0bber84,lp0361fc0bber75,lp0361fc0bber76,lp0361fc0bber100,lp0361fc0bber113,lp0361fc0bber111,lp0361fc0bber132,lp0361fc0bber117],[20,10894505680,19357760200,53706699185,662190937450,500741921420,163949388540,17461205060,77004852620,197886019315,174203610750,-82320444835,18255098920,4708268161,1282036089,342399132160]⟩,⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber98,lp0361fc0bber115,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber82,lp0361fc0bber71,lp0361fc0bber72,lp0361fc0bber92,lp0361fc0bber90,lp0361fc0bber100,lp0361fc0bber93,lp0361fc0bber113,lp0361fc0bber111,lp0361fc0bber129],[4,2178901136,3871552040,25390636749,135758034996,118798370132,30319256776,100148384284,32789877708,27140236888,68479826432,-16464088967,23647995876,3651019784,359418255,838642595]⟩,⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber98,lp0361fc0bber70,lp0361fc0bber82,lp0361fc0bber71,lp0361fc0bber72,lp0361fc0bber94,lp0361fc0bber84,lp0361fc0bber75,lp0361fc0bber76,lp0361fc0bber100,lp0361fc0bber113,lp0361fc0bber111,lp0361fc0bber130,lp0361fc0bber117],[40,21789011360,38715520400,120233759260,1311561514010,1001483842840,327898777080,34922410120,145462797980,391498585000,344133767870,-164640889670,36510197840,9416536322,427345363,676251357060]⟩,⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber98,lp0361fc0bber70,lp0361fc0bber82,lp0361fc0bber71,lp0361fc0bber72,lp0361fc0bber94,lp0361fc0bber84,lp0361fc0bber75,lp0361fc0bber76,lp0361fc0bber100,lp0361fc0bber113,lp0361fc0bber111,lp0361fc0bber131,lp0361fc0bber117],[800,435780227200,774310408000,2173908689180,26487637498000,20029676856800,6557975541600,698448202400,3080194104800,7889800050820,6968144430000,-3292817793400,730203956800,193458870796,3846108267,13695965286400]⟩,⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber98,lp0361fc0bber115,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber82,lp0361fc0bber71,lp0361fc0bber72,lp0361fc0bber133,lp0361fc0bber76,lp0361fc0bber90,lp0361fc0bber100,lp0361fc0bber134,lp0361fc0bber113,lp0361fc0bber135],[4,2178901136,3871552040,104748462150,312444598548,61291449332,3077078350,100148384284,32789877708,11980608500,3280961426,176305302932,-28444697467,2396121700,3651019784,6092245788]⟩,⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber98,lp0361fc0bber115,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber82,lp0361fc0bber136,lp0361fc0bber71,lp0361fc0bber72,lp0361fc0bber137,lp0361fc0bber76,lp0361fc0bber90,lp0361fc0bber100,lp0361fc0bber113,lp0361fc0bber138],[4,2178901136,3871552040,517168200,185450148448,135571222032,21047991100,2396121700,100148384284,32789877708,2396121700,23647995876,61291461332,-9275723867,3651019784,3492241012]⟩]
+private theorem lp0361fc0bbek9:FQ.allOk 15 lp0361fc0bbec9=true:=by decide +kernel
+@[reducible] private noncomputable def lp0361fc0bbec10:List FQ.C:=[⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber98,lp0361fc0bber115,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber82,lp0361fc0bber71,lp0361fc0bber137,lp0361fc0bber133,lp0361fc0bber76,lp0361fc0bber90,lp0361fc0bber100,lp0361fc0bber134,lp0361fc0bber96,lp0361fc0bber97],[4,2178901136,3871552040,36210697035,228676218963,108506354189,16784631373,100148384284,1523061447,5888362712,13942391555,103198353476,-16260205891,873060253,32789877708,3651019784]⟩,⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber98,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber71,lp0361fc0bber72,lp0361fc0bber137,lp0361fc0bber84,lp0361fc0bber75,lp0361fc0bber76,lp0361fc0bber139,lp0361fc0bber125,lp0361fc0bber140,lp0361fc0bber134,lp0361fc0bber141],[4,2178901136,3871552040,73513862893,70080054545,100148384284,32789877708,1523061447,39457625458,38426299644,42503748352,5888362712,91421628052,-16260205891,873060253,3651019784]⟩,⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber98,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber71,lp0361fc0bber72,lp0361fc0bber84,lp0361fc0bber76,lp0361fc0bber90,lp0361fc0bber139,lp0361fc0bber125,lp0361fc0bber140,lp0361fc0bber142,lp0361fc0bber134,lp0361fc0bber141],[4,2178901136,3871552040,160520205161,120690845765,100148384284,32789877708,15088642306,30319256776,49595416922,11980608500,41826211130,-18290954487,507687149,873060253,3651019784]⟩,⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber98,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber82,lp0361fc0bber71,lp0361fc0bber72,lp0361fc0bber112,lp0361fc0bber92,lp0361fc0bber75,lp0361fc0bber140,lp0361fc0bber142,lp0361fc0bber93,lp0361fc0bber114,lp0361fc0bber141],[3,1634175852,2903664030,17069699349,44951034443,22739442582,75111288213,24592408281,51359869824,20355177666,62118655906,-24439246150,599030425,17735996907,60345326199,2738264838]⟩,⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber98,lp0361fc0bber115,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber82,lp0361fc0bber71,lp0361fc0bber72,lp0361fc0bber112,lp0361fc0bber92,lp0361fc0bber90,lp0361fc0bber140,lp0361fc0bber93,lp0361fc0bber116,lp0361fc0bber141],[4,2178901136,3871552040,23593545474,183680468996,118798370132,6358039776,100148384284,32789877708,11980608500,27140236888,104421651932,-16464088967,23647995876,1198060850,3651019784]⟩,⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber98,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber71,lp0361fc0bber72,lp0361fc0bber112,lp0361fc0bber94,lp0361fc0bber84,lp0361fc0bber75,lp0361fc0bber76,lp0361fc0bber90,lp0361fc0bber140,lp0361fc0bber123,lp0361fc0bber141],[4,2178901136,3871552040,100551680548,76866304382,100148384284,32789877708,35941825500,3492241012,54280473776,17970848750,54280473776,8576783932,-16464088967,1198060850,3651019784]⟩,⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber98,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber82,lp0361fc0bber71,lp0361fc0bber72,lp0361fc0bber92,lp0361fc0bber75,lp0361fc0bber90,lp0361fc0bber140,lp0361fc0bber93,lp0361fc0bber109,lp0361fc0bber126,lp0361fc0bber141],[4,2178901136,3871552040,135758034996,106450090106,12348344026,100148384284,32789877708,27140236888,12348280026,68479826432,-16464088967,23647995876,17970912750,1198060850,3651019784]⟩,⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber98,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber71,lp0361fc0bber72,lp0361fc0bber112,lp0361fc0bber94,lp0361fc0bber84,lp0361fc0bber75,lp0361fc0bber76,lp0361fc0bber140,lp0361fc0bber142,lp0361fc0bber110,lp0361fc0bber141],[300,163417585200,290366403000,4444498665330,5059263460195,7511128821300,2459240828100,4532533720410,261918075900,476852983200,3837345788735,2273944258200,-1136442547355,19672825034,60345326199,273826483800]⟩,⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber98,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber82,lp0361fc0bber71,lp0361fc0bber72,lp0361fc0bber112,lp0361fc0bber92,lp0361fc0bber75,lp0361fc0bber140,lp0361fc0bber142,lp0361fc0bber93,lp0361fc0bber111,lp0361fc0bber141],[80,43578022720,77431040800,52889807980,829917258375,606385135520,2002967685680,655797554160,1369596528640,542804737760,1622972309605,-316461418450,2564072178,472959917520,20115108733,73020395680]⟩,⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber98,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber71,lp0361fc0bber72,lp0361fc0bber137,lp0361fc0bber84,lp0361fc0bber75,lp0361fc0bber76,lp0361fc0bber139,lp0361fc0bber125,lp0361fc0bber143,lp0361fc0bber134,lp0361fc0bber141],[4,2178901136,3871552040,73513862893,70080054545,100148384284,32789877708,1523061447,39457625458,38426299644,42503748352,5888362712,91421628052,16260205891,873060253,3651019784]⟩,⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber98,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber71,lp0361fc0bber72,lp0361fc0bber84,lp0361fc0bber76,lp0361fc0bber90,lp0361fc0bber139,lp0361fc0bber125,lp0361fc0bber143,lp0361fc0bber142,lp0361fc0bber134,lp0361fc0bber141],[4,2178901136,3871552040,160520205161,120690845765,100148384284,32789877708,15088642306,30319256776,49595416922,11980608500,41826211130,18290954487,507687149,873060253,3651019784]⟩,⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber98,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber82,lp0361fc0bber71,lp0361fc0bber72,lp0361fc0bber112,lp0361fc0bber92,lp0361fc0bber75,lp0361fc0bber143,lp0361fc0bber142,lp0361fc0bber93,lp0361fc0bber114,lp0361fc0bber141],[3,1634175852,2903664030,17069699349,44951034443,22739442582,75111288213,24592408281,51359869824,20355177666,62118655906,24439246150,599030425,17735996907,60345326199,2738264838]⟩,⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber98,lp0361fc0bber115,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber82,lp0361fc0bber71,lp0361fc0bber72,lp0361fc0bber112,lp0361fc0bber92,lp0361fc0bber90,lp0361fc0bber143,lp0361fc0bber93,lp0361fc0bber116,lp0361fc0bber141],[4,2178901136,3871552040,23593545474,183680468996,118798370132,6358039776,100148384284,32789877708,11980608500,27140236888,104421651932,16464088967,23647995876,1198060850,3651019784]⟩,⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber98,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber71,lp0361fc0bber72,lp0361fc0bber112,lp0361fc0bber94,lp0361fc0bber84,lp0361fc0bber75,lp0361fc0bber76,lp0361fc0bber90,lp0361fc0bber143,lp0361fc0bber123,lp0361fc0bber141],[4,2178901136,3871552040,100551680548,76866304382,100148384284,32789877708,35941825500,3492241012,54280473776,17970848750,54280473776,8576783932,16464088967,1198060850,3651019784]⟩,⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber98,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber82,lp0361fc0bber71,lp0361fc0bber72,lp0361fc0bber92,lp0361fc0bber75,lp0361fc0bber90,lp0361fc0bber143,lp0361fc0bber93,lp0361fc0bber109,lp0361fc0bber126,lp0361fc0bber141],[4,2178901136,3871552040,135758034996,106450090106,12348344026,100148384284,32789877708,27140236888,12348280026,68479826432,16464088967,23647995876,17970912750,1198060850,3651019784]⟩,⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber98,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber71,lp0361fc0bber72,lp0361fc0bber112,lp0361fc0bber94,lp0361fc0bber84,lp0361fc0bber75,lp0361fc0bber76,lp0361fc0bber143,lp0361fc0bber142,lp0361fc0bber110,lp0361fc0bber141],[300,163417585200,290366403000,4444498665330,5059263460195,7511128821300,2459240828100,4532533720410,261918075900,476852983200,3837345788735,2273944258200,1136442547355,19672825034,60345326199,273826483800]⟩]
+private theorem lp0361fc0bbek10:FQ.allOk 15 lp0361fc0bbec10=true:=by decide +kernel
+@[reducible] private noncomputable def lp0361fc0bbec11:List FQ.C:=[⟨[lp0361fc0bber68,lp0361fc0bber69,lp0361fc0bber98,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber82,lp0361fc0bber71,lp0361fc0bber72,lp0361fc0bber112,lp0361fc0bber92,lp0361fc0bber75,lp0361fc0bber143,lp0361fc0bber142,lp0361fc0bber93,lp0361fc0bber111,lp0361fc0bber141],[80,43578022720,77431040800,52889807980,829917258375,606385135520,2002967685680,655797554160,1369596528640,542804737760,1622972309605,316461418450,2564072178,472959917520,20115108733,73020395680]⟩,⟨[lp0361fc0bber144,lp0361fc0bber145,lp0361fc0bber95,lp0361fc0bber59,lp0361fc0bber71,lp0361fc0bber83,lp0361fc0bber78,lp0361fc0bber73,lp0361fc0bber146,lp0361fc0bber92,lp0361fc0bber147,lp0361fc0bber96,lp0361fc0bber148,lp0361fc0bber100,lp0361fc0bber149,lp0361fc0bber150],[12,11614656120,160910560248,30607427852,267907151920,32538000932,98369633124,7188365100,141887975256,10476723036,6536703408,285118639336,260455388124,2818559065,195379422260,10953059352]⟩,⟨[lp0361fc0bber144,lp0361fc0bber145,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber71,lp0361fc0bber83,lp0361fc0bber78,lp0361fc0bber73,lp0361fc0bber146,lp0361fc0bber92,lp0361fc0bber148,lp0361fc0bber100,lp0361fc0bber149,lp0361fc0bber151,lp0361fc0bber152,lp0361fc0bber150],[12,11614656120,30607427852,160910560248,267907151920,32538000932,98369633124,7188365100,141887975256,10476723036,99544827876,2818559065,195379422260,285118639336,-6536703408,10953059352]⟩,⟨[lp0361fc0bber144,lp0361fc0bber145,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber71,lp0361fc0bber83,lp0361fc0bber78,lp0361fc0bber73,lp0361fc0bber146,lp0361fc0bber92,lp0361fc0bber148,lp0361fc0bber100,lp0361fc0bber149,lp0361fc0bber153,lp0361fc0bber154,lp0361fc0bber150],[12,11614656120,30607427852,160910560248,267907151920,32538000932,98369633124,7188365100,141887975256,10476723036,99544827876,2818559065,195379422260,-282939738200,2178901136,10953059352]⟩,⟨[lp0361fc0bber144,lp0361fc0bber145,lp0361fc0bber95,lp0361fc0bber59,lp0361fc0bber71,lp0361fc0bber83,lp0361fc0bber78,lp0361fc0bber73,lp0361fc0bber146,lp0361fc0bber92,lp0361fc0bber148,lp0361fc0bber100,lp0361fc0bber149,lp0361fc0bber155,lp0361fc0bber156,lp0361fc0bber150],[12,11614656120,160910560248,30607427852,267907151920,32538000932,98369633124,7188365100,141887975256,10476723036,260455388124,2818559065,195379422260,278581935928,6536703408,10953059352]⟩,⟨[lp0361fc0bber144,lp0361fc0bber12,lp0361fc0bber71,lp0361fc0bber78,lp0361fc0bber73,lp0361fc0bber146,lp0361fc0bber92,lp0361fc0bber101,lp0361fc0bber147,lp0361fc0bber96,lp0361fc0bber148,lp0361fc0bber157,lp0361fc0bber158,lp0361fc0bber159,lp0361fc0bber79,lp0361fc0bber150],[8,33825241652,184027768102,65579755416,4792243400,2300228418,6984482024,92291755086,4357802272,54403144562,82632219050,16269000466,124829948018,832460701,7743104080,7302039568]⟩,⟨[lp0361fc0bber144,lp0361fc0bber69,lp0361fc0bber82,lp0361fc0bber71,lp0361fc0bber83,lp0361fc0bber78,lp0361fc0bber73,lp0361fc0bber94,lp0361fc0bber87,lp0361fc0bber160,lp0361fc0bber148,lp0361fc0bber161,lp0361fc0bber162,lp0361fc0bber163,lp0361fc0bber164,lp0361fc0bber165],[12,6536703408,22512662007,273544270050,26900882802,98369633124,7188365100,10476723036,52588966782,81420710664,152133794658,5637118130,38857082807,112176908592,11614656120,10953059352]⟩,⟨[lp0361fc0bber144,lp0361fc0bber69,lp0361fc0bber145,lp0361fc0bber70,lp0361fc0bber71,lp0361fc0bber83,lp0361fc0bber78,lp0361fc0bber73,lp0361fc0bber163,lp0361fc0bber166,lp0361fc0bber167,lp0361fc0bber168,lp0361fc0bber44,lp0361fc0bber169,lp0361fc0bber80,lp0361fc0bber170],[12,6536703408,11614656120,65075965864,267907151920,32538000932,98369633124,7188365100,112176908592,2818559065,10953059352,164771994408,162841421328,294924250136,10476723036,195379422260]⟩]
+private theorem lp0361fc0bbek11:FQ.allOk 15 lp0361fc0bbec11=true:=by decide +kernel
+@[reducible] private noncomputable def lp0361fc0bbec12:List FQ.C:=[⟨[lp0361fc0bber144,lp0361fc0bber145,lp0361fc0bber12,lp0361fc0bber70,lp0361fc0bber71,lp0361fc0bber78,lp0361fc0bber73,lp0361fc0bber171,lp0361fc0bber92,lp0361fc0bber101,lp0361fc0bber172,lp0361fc0bber74,lp0361fc0bber147,lp0361fc0bber96,lp0361fc0bber148,lp0361fc0bber149,lp0361fc0bber173],[2,1935776020,9211767011,36030194061,50074192142,16394938854,1198060841,9,1746120506,7378995275,9,16269000574,1089450568,36673772840,16590804655,27140236852,1825509892]⟩,⟨[lp0361fc0bber144,lp0361fc0bber145,lp0361fc0bber95,lp0361fc0bber59,lp0361fc0bber174,lp0361fc0bber71,lp0361fc0bber83,lp0361fc0bber78,lp0361fc0bber73,lp0361fc0bber94,lp0361fc0bber172,lp0361fc0bber147,lp0361fc0bber96,lp0361fc0bber148,lp0361fc0bber175,lp0361fc0bber176,lp0361fc0bber173],[12,11614656120,43682906892,123963786080,62947179580,228831267468,71613885384,98369633124,7188365100,10476723036,54280473776,6536703408,128815101528,143227734768,11403441939,117227653356,10953059352]⟩,⟨[lp0361fc0bber144,lp0361fc0bber145,lp0361fc0bber95,lp0361fc0bber59,lp0361fc0bber174,lp0361fc0bber71,lp0361fc0bber83,lp0361fc0bber78,lp0361fc0bber73,lp0361fc0bber94,lp0361fc0bber172,lp0361fc0bber147,lp0361fc0bber96,lp0361fc0bber148,lp0361fc0bber100,lp0361fc0bber176,lp0361fc0bber150],[12,11614656120,43682906892,123963786080,62947179580,228831267468,71613885384,98369633124,7188365100,10476723036,54280473776,6536703408,128815101528,143227734768,22356501291,117227653356,10953059352]⟩,⟨[lp0361fc0bber144,lp0361fc0bber145,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber174,lp0361fc0bber71,lp0361fc0bber83,lp0361fc0bber78,lp0361fc0bber73,lp0361fc0bber94,lp0361fc0bber172,lp0361fc0bber148,lp0361fc0bber100,lp0361fc0bber176,lp0361fc0bber151,lp0361fc0bber152,lp0361fc0bber150],[12,11614656120,123963786080,43682906892,62947179580,228831267468,71613885384,98369633124,7188365100,10476723036,54280473776,99544827876,22356501291,117227653356,128815101528,-6536703408,10953059352]⟩,⟨[lp0361fc0bber144,lp0361fc0bber145,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber174,lp0361fc0bber71,lp0361fc0bber83,lp0361fc0bber78,lp0361fc0bber73,lp0361fc0bber94,lp0361fc0bber172,lp0361fc0bber148,lp0361fc0bber100,lp0361fc0bber176,lp0361fc0bber153,lp0361fc0bber154,lp0361fc0bber150],[12,11614656120,123963786080,43682906892,62947179580,228831267468,71613885384,98369633124,7188365100,10476723036,54280473776,99544827876,22356501291,117227653356,-126636200392,2178901136,10953059352]⟩,⟨[lp0361fc0bber144,lp0361fc0bber145,lp0361fc0bber95,lp0361fc0bber59,lp0361fc0bber174,lp0361fc0bber71,lp0361fc0bber83,lp0361fc0bber78,lp0361fc0bber73,lp0361fc0bber94,lp0361fc0bber172,lp0361fc0bber148,lp0361fc0bber100,lp0361fc0bber176,lp0361fc0bber155,lp0361fc0bber156,lp0361fc0bber150],[12,11614656120,43682906892,123963786080,62947179580,228831267468,71613885384,98369633124,7188365100,10476723036,54280473776,143227734768,22356501291,117227653356,122278398120,6536703408,10953059352]⟩,⟨[lp0361fc0bber144,lp0361fc0bber145,lp0361fc0bber12,lp0361fc0bber70,lp0361fc0bber71,lp0361fc0bber78,lp0361fc0bber171,lp0361fc0bber92,lp0361fc0bber101,lp0361fc0bber172,lp0361fc0bber147,lp0361fc0bber148,lp0361fc0bber158,lp0361fc0bber177,lp0361fc0bber178,lp0361fc0bber143,lp0361fc0bber150],[4,3871552040,3216478948,32435923408,100148384284,32789877708,2396121700,3492241012,40107626652,2396121700,2178901136,45060316240,35213401728,9482585248,61291461332,9275723867,3651019784]⟩,⟨[lp0361fc0bber144,lp0361fc0bber145,lp0361fc0bber12,lp0361fc0bber70,lp0361fc0bber71,lp0361fc0bber78,lp0361fc0bber171,lp0361fc0bber92,lp0361fc0bber101,lp0361fc0bber172,lp0361fc0bber147,lp0361fc0bber148,lp0361fc0bber158,lp0361fc0bber177,lp0361fc0bber178,lp0361fc0bber179,lp0361fc0bber150],[4,3871552040,3216478948,32435923408,100148384284,32789877708,2396121700,3492241012,40107626652,2396121700,2178901136,45060316240,35213401728,9482585248,61291461332,9275723867,3651019784]⟩,⟨[lp0361fc0bber144,lp0361fc0bber145,lp0361fc0bber12,lp0361fc0bber70,lp0361fc0bber71,lp0361fc0bber78,lp0361fc0bber171,lp0361fc0bber92,lp0361fc0bber101,lp0361fc0bber172,lp0361fc0bber147,lp0361fc0bber148,lp0361fc0bber158,lp0361fc0bber177,lp0361fc0bber178,lp0361fc0bber180,lp0361fc0bber150],[4,3871552040,3216478948,32435923408,100148384284,32789877708,2396121700,3492241012,40107626652,2396121700,2178901136,45060316240,35213401728,9482585248,61291461332,9275723867,3651019784]⟩,⟨[lp0361fc0bber144,lp0361fc0bber69,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber71,lp0361fc0bber83,lp0361fc0bber78,lp0361fc0bber73,lp0361fc0bber146,lp0361fc0bber92,lp0361fc0bber96,lp0361fc0bber148,lp0361fc0bber181,lp0361fc0bber79,lp0361fc0bber182,lp0361fc0bber183,lp0361fc0bber184],[6,3268351704,15303713926,80455280124,133953575960,16269000466,49184816562,3594182550,70943987628,5238361518,139290967964,49772413938,5637118130,5807328060,48844855565,48844855565,5476529676]⟩,⟨[lp0361fc0bber144,lp0361fc0bber69,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber71,lp0361fc0bber83,lp0361fc0bber78,lp0361fc0bber73,lp0361fc0bber146,lp0361fc0bber92,lp0361fc0bber96,lp0361fc0bber148,lp0361fc0bber181,lp0361fc0bber185,lp0361fc0bber182,lp0361fc0bber186,lp0361fc0bber167],[6,3268351704,15303713926,80455280124,133953575960,16269000466,49184816562,3594182550,70943987628,5238361518,139290967964,49772413938,5637118130,5807328060,48844855565,48844855565,5476529676]⟩,⟨[lp0361fc0bber144,lp0361fc0bber69,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber71,lp0361fc0bber83,lp0361fc0bber78,lp0361fc0bber73,lp0361fc0bber146,lp0361fc0bber92,lp0361fc0bber148,lp0361fc0bber181,lp0361fc0bber163,lp0361fc0bber185,lp0361fc0bber182,lp0361fc0bber187,lp0361fc0bber167],[6,3268351704,15303713926,80455280124,133953575960,16269000466,49184816562,3594182550,70943987628,5238361518,49772413938,5637118130,56088454296,5807328060,48844855565,48844855565,5476529676]⟩,⟨[lp0361fc0bber144,lp0361fc0bber70,lp0361fc0bber71,lp0361fc0bber83,lp0361fc0bber78,lp0361fc0bber73,lp0361fc0bber87,lp0361fc0bber92,lp0361fc0bber74,lp0361fc0bber188,lp0361fc0bber147,lp0361fc0bber148,lp0361fc0bber181,lp0361fc0bber189,lp0361fc0bber151,lp0361fc0bber190,lp0361fc0bber182],[1,3230266822,22938895028,2098201043,8197469427,599030425,97422849,873060253,1839897104,9984100834,544725284,18376926006,1552818723,967888010,2370241176,912754946,2793397902]⟩,⟨[lp0361fc0bber144,lp0361fc0bber69,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber83,lp0361fc0bber78,lp0361fc0bber73,lp0361fc0bber92,lp0361fc0bber172,lp0361fc0bber96,lp0361fc0bber148,lp0361fc0bber191,lp0361fc0bber192,lp0361fc0bber193,lp0361fc0bber140,lp0361fc0bber79,lp0361fc0bber150],[12,6536703408,752577727512,132650851152,54648759068,98369633124,7188365100,10476723036,47295991752,228211468696,222443024768,122898196892,264832676440,-170194188644,75323036579,11614656120,10953059352]⟩,⟨[lp0361fc0bber144,lp0361fc0bber69,lp0361fc0bber145,lp0361fc0bber59,lp0361fc0bber174,lp0361fc0bber71,lp0361fc0bber78,lp0361fc0bber73,lp0361fc0bber94,lp0361fc0bber172,lp0361fc0bber96,lp0361fc0bber148,lp0361fc0bber191,lp0361fc0bber193,lp0361fc0bber194,lp0361fc0bber184,lp0361fc0bber195],[6,3268351704,5807328060,75947382286,321810180,73953527960,49184816562,3594182550,5238361518,27140236888,75104688306,76269030466,38134524233,-65596571301,12342041416,5476529676,11637907705]⟩,⟨[lp0361fc0bber144,lp0361fc0bber69,lp0361fc0bber145,lp0361fc0bber115,lp0361fc0bber12,lp0361fc0bber71,lp0361fc0bber83,lp0361fc0bber78,lp0361fc0bber73,lp0361fc0bber92,lp0361fc0bber172,lp0361fc0bber148,lp0361fc0bber193,lp0361fc0bber163,lp0361fc0bber194,lp0361fc0bber184,lp0361fc0bber196],[12,6536703408,11614656120,96606951032,22884019152,252141821336,48303331516,98369633124,7188365100,10476723036,47295991752,119490646184,-47295991752,17584925088,10701224357,10953059352,116552769340]⟩]
+private theorem lp0361fc0bbek12:FQ.allOk 16 lp0361fc0bbec12=true:=by decide +kernel
+@[reducible] private noncomputable def lp0361fc0bbec13:List FQ.C:=[⟨[lp0361fc0bber144,lp0361fc0bber69,lp0361fc0bber59,lp0361fc0bber174,lp0361fc0bber71,lp0361fc0bber83,lp0361fc0bber78,lp0361fc0bber73,lp0361fc0bber94,lp0361fc0bber172,lp0361fc0bber96,lp0361fc0bber148,lp0361fc0bber191,lp0361fc0bber193,lp0361fc0bber197,lp0361fc0bber79,lp0361fc0bber198],[12,6536703408,123963786080,19264272688,185148360576,27930978492,98369633124,7188365100,10476723036,54280473776,122278398120,143227734768,43682906892,-117227653356,22356501291,11614656120,10953059352]⟩,⟨[lp0361fc0bber144,lp0361fc0bber69,lp0361fc0bber145,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber174,lp0361fc0bber78,lp0361fc0bber73,lp0361fc0bber94,lp0361fc0bber172,lp0361fc0bber96,lp0361fc0bber148,lp0361fc0bber191,lp0361fc0bber193,lp0361fc0bber166,lp0361fc0bber167,lp0361fc0bber199],[6,3268351704,5807328060,297807966166,25338856275,74275338140,49184816562,3594182550,5238361518,27140236888,296965272186,124883702151,75111288213,-176526863241,30830423406,5476529676,196521727605]⟩,⟨[lp0361fc0bber144,lp0361fc0bber69,lp0361fc0bber145,lp0361fc0bber115,lp0361fc0bber12,lp0361fc0bber71,lp0361fc0bber78,lp0361fc0bber73,lp0361fc0bber94,lp0361fc0bber193,lp0361fc0bber163,lp0361fc0bber166,lp0361fc0bber167,lp0361fc0bber200,lp0361fc0bber168,lp0361fc0bber44,lp0361fc0bber201],[4,2178901136,3871552040,33181609292,12000,100148384284,32789877708,2396121700,3492241012,32538000932,102468304728,-4483480467,3651019784,119356475640,119999988000,54280473776,32538000932]⟩,⟨[lp0361fc0bber144,lp0361fc0bber69,lp0361fc0bber145,lp0361fc0bber115,lp0361fc0bber12,lp0361fc0bber71,lp0361fc0bber78,lp0361fc0bber73,lp0361fc0bber94,lp0361fc0bber96,lp0361fc0bber193,lp0361fc0bber166,lp0361fc0bber167,lp0361fc0bber168,lp0361fc0bber44,lp0361fc0bber202,lp0361fc0bber203],[1,544725284,967888010,8295402323,3000,25037096071,8197469427,599030425,873060253,4222042728,-6785059222,2609019747,912754946,29999997000,13570118444,6785059222,14919559455]⟩,⟨[lp0361fc0bber144,lp0361fc0bber69,lp0361fc0bber145,lp0361fc0bber71,lp0361fc0bber83,lp0361fc0bber78,lp0361fc0bber73,lp0361fc0bber94,lp0361fc0bber193,lp0361fc0bber163,lp0361fc0bber166,lp0361fc0bber167,lp0361fc0bber200,lp0361fc0bber168,lp0361fc0bber44,lp0361fc0bber169,lp0361fc0bber204],[4,2178901136,3871552040,100148378284,6000,32789877708,2396121700,3492241012,32537982932,102468268728,-4483477467,3651019784,119356445640,119999964000,54280473776,33181609292,32537982932]⟩,⟨[lp0361fc0bber144,lp0361fc0bber69,lp0361fc0bber145,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber71,lp0361fc0bber83,lp0361fc0bber78,lp0361fc0bber73,lp0361fc0bber94,lp0361fc0bber96,lp0361fc0bber193,lp0361fc0bber166,lp0361fc0bber167,lp0361fc0bber44,lp0361fc0bber169,lp0361fc0bber205],[4,2178901136,3871552040,23227770768,47742578256,76277089156,23871295128,32789877708,2396121700,3492241012,40759466040,-39075884452,7452167097,3651019784,54280473776,33181609292,39075884452]⟩,⟨[lp0361fc0bber144,lp0361fc0bber69,lp0361fc0bber145,lp0361fc0bber95,lp0361fc0bber59,lp0361fc0bber26,lp0361fc0bber83,lp0361fc0bber78,lp0361fc0bber73,lp0361fc0bber94,lp0361fc0bber171,lp0361fc0bber96,lp0361fc0bber193,lp0361fc0bber166,lp0361fc0bber167,lp0361fc0bber44,lp0361fc0bber206],[84,45756923856,81302592840,7813368718872,6006863603744,1096598231932,3199714301896,688587431868,16513358024,73337061252,33805197676,7691138956184,-4238188658164,1438093665789,76671415464,1139889949296,4271993855840]⟩,⟨[lp0361fc0bber144,lp0361fc0bber69,lp0361fc0bber145,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber71,lp0361fc0bber83,lp0361fc0bber78,lp0361fc0bber73,lp0361fc0bber146,lp0361fc0bber96,lp0361fc0bber148,lp0361fc0bber193,lp0361fc0bber166,lp0361fc0bber167,lp0361fc0bber80,lp0361fc0bber207],[4,2178901136,3871552040,23227770768,14560968964,76277089156,23871295128,32789877708,2396121700,54280473776,40759466040,33181609292,-39075884452,7452167097,3651019784,3492241012,39075884452]⟩,⟨[lp0361fc0bber144,lp0361fc0bber69,lp0361fc0bber145,lp0361fc0bber70,lp0361fc0bber71,lp0361fc0bber83,lp0361fc0bber78,lp0361fc0bber73,lp0361fc0bber94,lp0361fc0bber96,lp0361fc0bber148,lp0361fc0bber193,lp0361fc0bber166,lp0361fc0bber167,lp0361fc0bber208,lp0361fc0bber209,lp0361fc0bber44],[4,2178901136,3871552040,14560968964,76277089156,23871295128,32789877708,2396121700,3492241012,40759466040,33181609292,-39075884452,7452167097,3651019784,-23227770768,-39075884452,54280473776]⟩,⟨[lp0361fc0bber144,lp0361fc0bber69,lp0361fc0bber59,lp0361fc0bber71,lp0361fc0bber78,lp0361fc0bber171,lp0361fc0bber172,lp0361fc0bber148,lp0361fc0bber210,lp0361fc0bber193,lp0361fc0bber211,lp0361fc0bber163,lp0361fc0bber212,lp0361fc0bber79,lp0361fc0bber213,lp0361fc0bber214,lp0361fc0bber215],[2028,1104702875952,5524012751928,50775230831988,16624467997956,364678705608,7426252608560,45190603606664,23752074008552,68445423104164,3436787613176,60840447726168,-11504031970905,1962876884280,850154996292,1851067030488,1630053792084]⟩,⟨[lp0361fc0bber144,lp0361fc0bber69,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber71,lp0361fc0bber78,lp0361fc0bber171,lp0361fc0bber172,lp0361fc0bber148,lp0361fc0bber210,lp0361fc0bber193,lp0361fc0bber211,lp0361fc0bber163,lp0361fc0bber212,lp0361fc0bber79,lp0361fc0bber214,lp0361fc0bber216],[12,6536703408,349608150996,283384998764,300445152852,98369633124,7188365100,47295991752,163436293984,56703101008,130001676372,53872707624,145367857304,-27827171601,11614656120,10953059352,10476723036]⟩,⟨[lp0361fc0bber144,lp0361fc0bber69,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber71,lp0361fc0bber78,lp0361fc0bber92,lp0361fc0bber148,lp0361fc0bber193,lp0361fc0bber163,lp0361fc0bber212,lp0361fc0bber79,lp0361fc0bber93,lp0361fc0bber217,lp0361fc0bber218,lp0361fc0bber214,lp0361fc0bber219],[20,10894505680,5781839266044,2797169811704,500741921420,163949388540,135701184440,2445082278380,1845081858380,3877125231080,-727912144755,19357760200,118239979380,1139587115960,70549474242,18255098920,129118339984]⟩,⟨[lp0361fc0bber144,lp0361fc0bber69,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber174,lp0361fc0bber71,lp0361fc0bber78,lp0361fc0bber92,lp0361fc0bber148,lp0361fc0bber210,lp0361fc0bber211,lp0361fc0bber163,lp0361fc0bber212,lp0361fc0bber79,lp0361fc0bber93,lp0361fc0bber214,lp0361fc0bber220],[4,2178901136,53561241082,6603870588,10871236422,100148384284,32789877708,27140236888,36805354766,3623745474,32538000932,22897320968,-4483480467,3871552040,23647995876,3651019784,2396121700]⟩,⟨[lp0361fc0bber144,lp0361fc0bber69,lp0361fc0bber95,lp0361fc0bber174,lp0361fc0bber71,lp0361fc0bber78,lp0361fc0bber92,lp0361fc0bber210,lp0361fc0bber193,lp0361fc0bber163,lp0361fc0bber212,lp0361fc0bber79,lp0361fc0bber93,lp0361fc0bber221,lp0361fc0bber222,lp0361fc0bber214,lp0361fc0bber168],[12,6536703408,473539448894,9537059664,300445152852,98369633124,81420710664,119581280320,313264955796,260381698904,-49392266901,11614656120,70943987628,182966085030,3594182550,10953059352,614849700030]⟩,⟨[lp0361fc0bber144,lp0361fc0bber69,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber71,lp0361fc0bber78,lp0361fc0bber92,lp0361fc0bber148,lp0361fc0bber210,lp0361fc0bber193,lp0361fc0bber163,lp0361fc0bber212,lp0361fc0bber79,lp0361fc0bber93,lp0361fc0bber223,lp0361fc0bber224,lp0361fc0bber214],[12,6536703408,465845291052,122844844864,300445152852,98369633124,81420710664,703000410188,224963207984,619873679124,452071434904,-85334092401,11614656120,70943987628,90957770328,7188365100,10953059352]⟩,⟨[lp0361fc0bber144,lp0361fc0bber69,lp0361fc0bber145,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber71,lp0361fc0bber78,lp0361fc0bber171,lp0361fc0bber172,lp0361fc0bber148,lp0361fc0bber210,lp0361fc0bber193,lp0361fc0bber211,lp0361fc0bber163,lp0361fc0bber180,lp0361fc0bber213,lp0361fc0bber150],[12,6536703408,11614656120,184599763179,135837816007,300445152852,98369633124,4569184341,45549871246,217566029670,100356113658,273183557864,36411502564,257119569688,48780617673,2619180759,10953059352]⟩]
+private theorem lp0361fc0bbek13:FQ.allOk 16 lp0361fc0bbec13=true:=by decide +kernel
+@[reducible] private noncomputable def lp0361fc0bbec14:List FQ.C:=[⟨[lp0361fc0bber144,lp0361fc0bber69,lp0361fc0bber145,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber71,lp0361fc0bber78,lp0361fc0bber92,lp0361fc0bber148,lp0361fc0bber193,lp0361fc0bber211,lp0361fc0bber163,lp0361fc0bber180,lp0361fc0bber93,lp0361fc0bber217,lp0361fc0bber218,lp0361fc0bber150],[12,6536703408,11614656120,551029075988,180529143208,300445152852,98369633124,81420710664,175865967188,74102395156,129118339984,260381698904,49392266901,70943987628,38160569656,3594182550,10953059352]⟩,⟨[lp0361fc0bber144,lp0361fc0bber69,lp0361fc0bber145,lp0361fc0bber95,lp0361fc0bber71,lp0361fc0bber78,lp0361fc0bber92,lp0361fc0bber148,lp0361fc0bber210,lp0361fc0bber193,lp0361fc0bber211,lp0361fc0bber163,lp0361fc0bber180,lp0361fc0bber93,lp0361fc0bber221,lp0361fc0bber222,lp0361fc0bber150],[12,6536703408,11614656120,290842688100,300445152852,98369633124,81420710664,355856461924,110044220656,294190836468,19074119328,260381698904,49392266901,70943987628,269324236,3594182550,10953059352]⟩,⟨[lp0361fc0bber144,lp0361fc0bber69,lp0361fc0bber145,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber71,lp0361fc0bber78,lp0361fc0bber92,lp0361fc0bber148,lp0361fc0bber210,lp0361fc0bber193,lp0361fc0bber163,lp0361fc0bber180,lp0361fc0bber93,lp0361fc0bber223,lp0361fc0bber224,lp0361fc0bber150],[12,6536703408,11614656120,465845291052,122844844864,300445152852,98369633124,81420710664,703000410188,224963207984,619873679124,452071434904,85334092401,70943987628,90957770328,7188365100,10953059352]⟩,⟨[lp0361fc0bber144,lp0361fc0bber69,lp0361fc0bber145,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber71,lp0361fc0bber78,lp0361fc0bber171,lp0361fc0bber172,lp0361fc0bber148,lp0361fc0bber210,lp0361fc0bber193,lp0361fc0bber211,lp0361fc0bber163,lp0361fc0bber225,lp0361fc0bber213,lp0361fc0bber150],[12,6536703408,11614656120,184599763179,135837816007,300445152852,98369633124,4569184341,45549871246,217566029670,100356113658,273183557864,36411502564,257119569688,48780617673,2619180759,10953059352]⟩,⟨[lp0361fc0bber144,lp0361fc0bber69,lp0361fc0bber145,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber71,lp0361fc0bber78,lp0361fc0bber92,lp0361fc0bber148,lp0361fc0bber193,lp0361fc0bber211,lp0361fc0bber163,lp0361fc0bber225,lp0361fc0bber93,lp0361fc0bber217,lp0361fc0bber218,lp0361fc0bber150],[12,6536703408,11614656120,551029075988,180529143208,300445152852,98369633124,81420710664,175865967188,74102395156,129118339984,260381698904,49392266901,70943987628,38160569656,3594182550,10953059352]⟩,⟨[lp0361fc0bber144,lp0361fc0bber69,lp0361fc0bber145,lp0361fc0bber95,lp0361fc0bber71,lp0361fc0bber78,lp0361fc0bber92,lp0361fc0bber148,lp0361fc0bber210,lp0361fc0bber193,lp0361fc0bber211,lp0361fc0bber163,lp0361fc0bber225,lp0361fc0bber93,lp0361fc0bber221,lp0361fc0bber222,lp0361fc0bber150],[12,6536703408,11614656120,290842688100,300445152852,98369633124,81420710664,355856461924,110044220656,294190836468,19074119328,260381698904,49392266901,70943987628,269324236,3594182550,10953059352]⟩,⟨[lp0361fc0bber144,lp0361fc0bber69,lp0361fc0bber145,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber71,lp0361fc0bber78,lp0361fc0bber92,lp0361fc0bber148,lp0361fc0bber210,lp0361fc0bber193,lp0361fc0bber163,lp0361fc0bber225,lp0361fc0bber93,lp0361fc0bber223,lp0361fc0bber224,lp0361fc0bber150],[12,6536703408,11614656120,465845291052,122844844864,300445152852,98369633124,81420710664,703000410188,224963207984,619873679124,452071434904,85334092401,70943987628,90957770328,7188365100,10953059352]⟩,⟨[lp0361fc0bber144,lp0361fc0bber69,lp0361fc0bber145,lp0361fc0bber95,lp0361fc0bber59,lp0361fc0bber71,lp0361fc0bber78,lp0361fc0bber92,lp0361fc0bber148,lp0361fc0bber210,lp0361fc0bber193,lp0361fc0bber163,lp0361fc0bber225,lp0361fc0bber93,lp0361fc0bber223,lp0361fc0bber224,lp0361fc0bber150],[12,6536703408,11614656120,122844844864,465845291052,300445152852,98369633124,81420710664,825845255052,224963207984,619873679124,452071434904,85334092401,70943987628,90957770328,7188365100,10953059352]⟩,⟨[lp0361fc0bber144,lp0361fc0bber145,lp0361fc0bber59,lp0361fc0bber174,lp0361fc0bber71,lp0361fc0bber83,lp0361fc0bber78,lp0361fc0bber73,lp0361fc0bber94,lp0361fc0bber172,lp0361fc0bber148,lp0361fc0bber191,lp0361fc0bber193,lp0361fc0bber226,lp0361fc0bber152,lp0361fc0bber198,lp0361fc0bber227],[12,11614656120,123963786080,19264272688,185148360576,27930978492,98369633124,7188365100,10476723036,54280473776,143227734768,43682906892,-117227653356,-128815101528,-6536703408,10953059352,22356501291]⟩,⟨[lp0361fc0bber144,lp0361fc0bber59,lp0361fc0bber174,lp0361fc0bber71,lp0361fc0bber83,lp0361fc0bber78,lp0361fc0bber73,lp0361fc0bber94,lp0361fc0bber172,lp0361fc0bber148,lp0361fc0bber191,lp0361fc0bber193,lp0361fc0bber226,lp0361fc0bber152,lp0361fc0bber198,lp0361fc0bber228,lp0361fc0bber79],[12,123963786080,19264272688,185148360576,27930978492,98369633124,7188365100,10476723036,54280473776,143227734768,43682906892,-117227653356,-128815101528,-6536703408,10953059352,22356501291,11614656120]⟩,⟨[lp0361fc0bber144,lp0361fc0bber145,lp0361fc0bber115,lp0361fc0bber12,lp0361fc0bber174,lp0361fc0bber71,lp0361fc0bber78,lp0361fc0bber84,lp0361fc0bber172,lp0361fc0bber193,lp0361fc0bber226,lp0361fc0bber152,lp0361fc0bber198,lp0361fc0bber229,lp0361fc0bber213,lp0361fc0bber230,lp0361fc0bber231],[4,3871552040,45162217792,115013853600,74643963208,100148384284,32789877708,317496215648,119999988000,-182663342708,-330113283688,-2178901136,3651019784,28444697467,2396121700,6092245788,358968645640]⟩,⟨[lp0361fc0bber144,lp0361fc0bber145,lp0361fc0bber71,lp0361fc0bber78,lp0361fc0bber171,lp0361fc0bber148,lp0361fc0bber210,lp0361fc0bber193,lp0361fc0bber211,lp0361fc0bber226,lp0361fc0bber152,lp0361fc0bber198,lp0361fc0bber229,lp0361fc0bber213,lp0361fc0bber44,lp0361fc0bber230,lp0361fc0bber232],[1148,1111135435480,28742586289508,9410694902196,157045412836,27995722168592,15662347313632,49797294929052,1611068596852,47051446899512,-625344626032,1047842678008,6907264870341,530641515064,12512666602696,1120292889812,8346921400548]⟩,⟨[lp0361fc0bber144,lp0361fc0bber145,lp0361fc0bber174,lp0361fc0bber71,lp0361fc0bber78,lp0361fc0bber171,lp0361fc0bber148,lp0361fc0bber193,lp0361fc0bber226,lp0361fc0bber152,lp0361fc0bber198,lp0361fc0bber229,lp0361fc0bber213,lp0361fc0bber44,lp0361fc0bber233,lp0361fc0bber168,lp0361fc0bber231],[332,321338819320,10389109380152,8312315895572,2721559849764,160176071392,3107759791168,-10035423160220,-17148133977016,-180848794288,303034642072,1079501318625,38702029708,3848163256000,135047885164,6852239212832,16980311876760]⟩,⟨[lp0361fc0bber144,lp0361fc0bber145,lp0361fc0bber59,lp0361fc0bber71,lp0361fc0bber78,lp0361fc0bber171,lp0361fc0bber148,lp0361fc0bber210,lp0361fc0bber193,lp0361fc0bber226,lp0361fc0bber152,lp0361fc0bber198,lp0361fc0bber229,lp0361fc0bber44,lp0361fc0bber233,lp0361fc0bber202,lp0361fc0bber234],[12,11614656120,113757682560,300445152852,98369633124,7188365100,473757646560,83639454820,183874383996,138831153896,-6536703408,10953059352,27827171601,141887975256,10476723036,74232345564,283384998764]⟩,⟨[lp0361fc0bber144,lp0361fc0bber145,lp0361fc0bber70,lp0361fc0bber71,lp0361fc0bber78,lp0361fc0bber210,lp0361fc0bber193,lp0361fc0bber226,lp0361fc0bber152,lp0361fc0bber198,lp0361fc0bber229,lp0361fc0bber213,lp0361fc0bber235,lp0361fc0bber44,lp0361fc0bber168,lp0361fc0bber236,lp0361fc0bber169],[4,3871552040,49310840832,100148384284,32789877708,54774898144,176305302932,168724415016,-2178901136,3651019784,28444697467,2396121700,30319256776,42503748352,70689147168,6092245788,130256372712]⟩,⟨[lp0361fc0bber144,lp0361fc0bber145,lp0361fc0bber71,lp0361fc0bber78,lp0361fc0bber171,lp0361fc0bber148,lp0361fc0bber210,lp0361fc0bber193,lp0361fc0bber226,lp0361fc0bber152,lp0361fc0bber198,lp0361fc0bber213,lp0361fc0bber235,lp0361fc0bber44,lp0361fc0bber168,lp0361fc0bber202,lp0361fc0bber237],[32,30972416320,801187074272,262319021664,12184491576,464876167833,140804054043,305260239296,329011476244,-17431209088,29208158272,6984482024,11512337758,364398969968,495123736167,164258824529,520326588512]⟩]
+private theorem lp0361fc0bbek14:FQ.allOk 16 lp0361fc0bbec14=true:=by decide +kernel
+@[reducible] private noncomputable def lp0361fc0bbec15:List FQ.C:=[⟨[lp0361fc0bber144,lp0361fc0bber145,lp0361fc0bber71,lp0361fc0bber78,lp0361fc0bber171,lp0361fc0bber146,lp0361fc0bber101,lp0361fc0bber148,lp0361fc0bber210,lp0361fc0bber193,lp0361fc0bber226,lp0361fc0bber152,lp0361fc0bber198,lp0361fc0bber229,lp0361fc0bber213,lp0361fc0bber207,lp0361fc0bber238],[32,30972416320,801187074272,262319021664,12184491576,259520175185,104878794783,855121109217,270885701171,825586827808,849338064756,-17431209088,29208158272,130081647128,6984482024,34177177401,271675632014]⟩,⟨[lp0361fc0bber144,lp0361fc0bber145,lp0361fc0bber95,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber71,lp0361fc0bber78,lp0361fc0bber92,lp0361fc0bber193,lp0361fc0bber226,lp0361fc0bber152,lp0361fc0bber198,lp0361fc0bber229,lp0361fc0bber93,lp0361fc0bber239,lp0361fc0bber218,lp0361fc0bber240],[20,19357760200,973679069500,2363077918164,2963077858164,500741921420,163949388540,135701184440,1845081858380,3866230725400,-10894505680,18255098920,727912144755,118239979380,1139587115960,70549474242,129118339984]⟩,⟨[lp0361fc0bber144,lp0361fc0bber145,lp0361fc0bber71,lp0361fc0bber78,lp0361fc0bber92,lp0361fc0bber148,lp0361fc0bber193,lp0361fc0bber226,lp0361fc0bber152,lp0361fc0bber198,lp0361fc0bber229,lp0361fc0bber93,lp0361fc0bber239,lp0361fc0bber218,lp0361fc0bber168,lp0361fc0bber241,lp0361fc0bber234],[4,3871552040,100148384284,32789877708,27140236888,50318543700,46220521716,127654445160,-2178901136,3651019784,16464088967,23647995876,34239913216,1198060850,69681444300,64559169992,51376847624]⟩,⟨[lp0361fc0bber144,lp0361fc0bber145,lp0361fc0bber70,lp0361fc0bber71,lp0361fc0bber78,lp0361fc0bber92,lp0361fc0bber193,lp0361fc0bber226,lp0361fc0bber152,lp0361fc0bber198,lp0361fc0bber229,lp0361fc0bber93,lp0361fc0bber217,lp0361fc0bber168,lp0361fc0bber241,lp0361fc0bber242,lp0361fc0bber169],[4,3871552040,32537988932,100148384284,32789877708,27140236888,16269000466,67751402660,-2178901136,3651019784,4483480467,23647995876,16269000466,71192998602,70549474242,2396121700,65719610224]⟩,⟨[lp0361fc0bber144,lp0361fc0bber145,lp0361fc0bber70,lp0361fc0bber71,lp0361fc0bber78,lp0361fc0bber94,lp0361fc0bber148,lp0361fc0bber193,lp0361fc0bber211,lp0361fc0bber226,lp0361fc0bber152,lp0361fc0bber198,lp0361fc0bber229,lp0361fc0bber218,lp0361fc0bber208,lp0361fc0bber209,lp0361fc0bber44],[12,11614656120,218689712864,300445152852,98369633124,10476723036,99544827876,74102395156,167278909640,253844995496,-6536703408,10953059352,49392266901,3594182550,-627350215300,38160569656,162841421328]⟩,⟨[lp0361fc0bber144,lp0361fc0bber145,lp0361fc0bber95,lp0361fc0bber174,lp0361fc0bber71,lp0361fc0bber78,lp0361fc0bber92,lp0361fc0bber210,lp0361fc0bber193,lp0361fc0bber226,lp0361fc0bber152,lp0361fc0bber198,lp0361fc0bber229,lp0361fc0bber93,lp0361fc0bber221,lp0361fc0bber222,lp0361fc0bber168],[12,11614656120,473539448894,9537059664,300445152852,98369633124,81420710664,119581280320,313264955796,253844995496,-6536703408,10953059352,49392266901,70943987628,182966085030,3594182550,614849700030]⟩,⟨[lp0361fc0bber144,lp0361fc0bber145,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber71,lp0361fc0bber78,lp0361fc0bber92,lp0361fc0bber148,lp0361fc0bber210,lp0361fc0bber193,lp0361fc0bber226,lp0361fc0bber152,lp0361fc0bber198,lp0361fc0bber229,lp0361fc0bber93,lp0361fc0bber223,lp0361fc0bber224],[12,11614656120,465845291052,122844844864,300445152852,98369633124,81420710664,703000410188,224963207984,619873679124,445534731496,-6536703408,10953059352,85334092401,70943987628,90957770328,7188365100]⟩,⟨[lp0361fc0bber144,lp0361fc0bber145,lp0361fc0bber95,lp0361fc0bber59,lp0361fc0bber71,lp0361fc0bber78,lp0361fc0bber92,lp0361fc0bber148,lp0361fc0bber210,lp0361fc0bber193,lp0361fc0bber226,lp0361fc0bber152,lp0361fc0bber198,lp0361fc0bber229,lp0361fc0bber93,lp0361fc0bber223,lp0361fc0bber224],[12,11614656120,122844844864,465845291052,300445152852,98369633124,81420710664,825845255052,224963207984,619873679124,445534731496,-6536703408,10953059352,85334092401,70943987628,90957770328,7188365100]⟩,⟨[lp0361fc0bber144,lp0361fc0bber145,lp0361fc0bber59,lp0361fc0bber174,lp0361fc0bber71,lp0361fc0bber83,lp0361fc0bber78,lp0361fc0bber73,lp0361fc0bber94,lp0361fc0bber172,lp0361fc0bber148,lp0361fc0bber191,lp0361fc0bber193,lp0361fc0bber153,lp0361fc0bber154,lp0361fc0bber198,lp0361fc0bber243],[12,11614656120,123963786080,19264272688,185148360576,27930978492,98369633124,7188365100,10476723036,54280473776,143227734768,43682906892,-117227653356,-126636200392,2178901136,10953059352,22356501291]⟩,⟨[lp0361fc0bber144,lp0361fc0bber71,lp0361fc0bber83,lp0361fc0bber78,lp0361fc0bber73,lp0361fc0bber94,lp0361fc0bber84,lp0361fc0bber172,lp0361fc0bber148,lp0361fc0bber210,lp0361fc0bber191,lp0361fc0bber211,lp0361fc0bber153,lp0361fc0bber154,lp0361fc0bber198,lp0361fc0bber244,lp0361fc0bber79],[96,1898096687208,14992926636,786957064992,57506920800,83813784288,305662625034,536131331886,1302050139618,260455712124,245235804486,225829002,-179269997936,17431209088,87624474816,22510834353,92917248960]⟩,⟨[lp0361fc0bber144,lp0361fc0bber145,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber71,lp0361fc0bber78,lp0361fc0bber94,lp0361fc0bber171,lp0361fc0bber172,lp0361fc0bber148,lp0361fc0bber210,lp0361fc0bber193,lp0361fc0bber211,lp0361fc0bber153,lp0361fc0bber154,lp0361fc0bber198,lp0361fc0bber245],[12,11614656120,307701258852,283384998764,300445152852,98369633124,10476723036,7188365100,54280473776,170420776008,63687583032,143970640420,39903743576,141010055032,2178901136,10953059352,27827171601]⟩,⟨[lp0361fc0bber144,lp0361fc0bber145,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber174,lp0361fc0bber71,lp0361fc0bber78,lp0361fc0bber73,lp0361fc0bber94,lp0361fc0bber172,lp0361fc0bber148,lp0361fc0bber210,lp0361fc0bber191,lp0361fc0bber211,lp0361fc0bber155,lp0361fc0bber156,lp0361fc0bber198],[6,5807328060,13329008704,938844948,2617059146,123321693624,49184816562,3594182550,5238361518,27140236888,77625434484,14402579145,13450441401,8455677195,1521862284,3268351704,5476529676]⟩]
+private theorem lp0361fc0bbek15:FQ.allOk 16 lp0361fc0bbec15=true:=by decide +kernel
+@[reducible] private noncomputable def lp0361fc0bbec16:List FQ.C:=[⟨[lp0361fc0bber144,lp0361fc0bber69,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber174,lp0361fc0bber71,lp0361fc0bber83,lp0361fc0bber78,lp0361fc0bber73,lp0361fc0bber94,lp0361fc0bber172,lp0361fc0bber96,lp0361fc0bber148,lp0361fc0bber181,lp0361fc0bber79,lp0361fc0bber246,lp0361fc0bber247,lp0361fc0bber184],[12,6536703408,123963786080,43682906892,62947179580,228831267468,71613885384,98369633124,7188365100,10476723036,54280473776,122278398120,99544827876,89426005164,11614656120,29306913339,29306913339,10953059352]⟩,⟨[lp0361fc0bber144,lp0361fc0bber69,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber174,lp0361fc0bber71,lp0361fc0bber83,lp0361fc0bber78,lp0361fc0bber73,lp0361fc0bber94,lp0361fc0bber172,lp0361fc0bber96,lp0361fc0bber148,lp0361fc0bber181,lp0361fc0bber185,lp0361fc0bber246,lp0361fc0bber248,lp0361fc0bber167],[12,6536703408,123963786080,43682906892,62947179580,228831267468,71613885384,98369633124,7188365100,10476723036,54280473776,122278398120,99544827876,89426005164,11614656120,29306913339,29306913339,10953059352]⟩,⟨[lp0361fc0bber144,lp0361fc0bber69,lp0361fc0bber59,lp0361fc0bber70,lp0361fc0bber174,lp0361fc0bber71,lp0361fc0bber83,lp0361fc0bber78,lp0361fc0bber73,lp0361fc0bber94,lp0361fc0bber172,lp0361fc0bber96,lp0361fc0bber148,lp0361fc0bber181,lp0361fc0bber185,lp0361fc0bber246,lp0361fc0bber249,lp0361fc0bber167],[12,6536703408,123963786080,43682906892,62947179580,228831267468,71613885384,98369633124,7188365100,10476723036,54280473776,122278398120,99544827876,89426005164,11614656120,29306913339,29306913339,10953059352]⟩,⟨[lp0361fc0bber144,lp0361fc0bber69,lp0361fc0bber82,lp0361fc0bber71,lp0361fc0bber83,lp0361fc0bber78,lp0361fc0bber73,lp0361fc0bber94,lp0361fc0bber87,lp0361fc0bber92,lp0361fc0bber172,lp0361fc0bber160,lp0361fc0bber148,lp0361fc0bber161,lp0361fc0bber250,lp0361fc0bber163,lp0361fc0bber246,lp0361fc0bber165],[6,3268351704,45887955753,136772135025,13450441401,49184816562,3594182550,1508371885,10949837638,3729989633,23229312240,2136397339,60722251576,10561663145,5807328060,9629829816,5807328060,5476529676]⟩,⟨[lp0361fc0bber144,lp0361fc0bber95,lp0361fc0bber59,lp0361fc0bber174,lp0361fc0bber71,lp0361fc0bber83,lp0361fc0bber78,lp0361fc0bber73,lp0361fc0bber94,lp0361fc0bber172,lp0361fc0bber147,lp0361fc0bber148,lp0361fc0bber181,lp0361fc0bber79,lp0361fc0bber250,lp0361fc0bber151,lp0361fc0bber251,lp0361fc0bber246],[12,43682906892,123963786080,62947179580,228831267468,71613885384,98369633124,7188365100,10476723036,54280473776,6536703408,143227734768,89426005164,4213861485,7400794635,128815101528,10953059352,29306913339]⟩]
+private theorem lp0361fc0bbek16:FQ.allOk 17 lp0361fc0bbec16=true:=by decide +kernel
+end
+end ProximityPrize.SubmissionBinaryLower
+namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
+set_option autoImplicit false
+set_option maxHeartbeats 49000000
+set_option maxRecDepth 7200
+set_option linter.unusedVariables false
+set_option linter.unusedSimpArgs false
+theorem pay72PriceProofG12863x311:MixRules62 .psi 128 ⟨25037099071,3000,-29999997000,4483480467,17221138210,-21704602677,-3651019766,0,544725284,30000005000,599030425,873060253,-9348075716,8197469427,967888010,0,0⟩ 912754946:=by
+ constructor
+ ·intro k r e w a H c b v i p T u z L xT yT yW h lev hb0 hz cost mix
+  norm_num[Level53] at lev
+  subst H
+  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
+  change Zero45 _ _ _ _ _ at cost
+  rcases cost with ⟨z0x0,z0x1,z0x2,z0x3⟩|⟨z0x0,z0x1⟩|⟨z0x0,z0x1⟩|⟨z0x0,z0x1⟩|⟨z0x0,z0x1⟩
+  ·have fee73:=pickZero73_0 (by decide) z0x0 mix
+   try simp only[TSpec62,psiSpec] at fee73
+   rcases fee73 with ⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3,d0x4⟩
+   ·rcases h.zeros60 with ⟨d1x0,d1x1⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩
+    ·rcases splitGap53 h.modT (by decide) (0) with d2x0|d2x0
+     ·exact Int.not_lt.mp fun ζ=>FQ.f14 lp0361fc0bbek7 0 ζ h.q.hc h.q.hv.1 h.q.hv.2 h.bi h.cz h.pay.pos uk ez ezr z0x0 z0x1 d0x3 d1x0 d2x0
+     ·rcases step53 k (-1) with d3x0|d3x0
+      ·exact Int.not_lt.mp fun ζ=>FQ.f14 lp0361fc0bbek7 1 ζ h.q.hc h.q.hv.1 h.q.hv.2 h.q.hr h.so h.cz h.pay.pos un ezr z0x0 z0x1 d0x3 d2x0 d3x0
+      ·rcases step53 r (0) with d4x0|d4x0
+       ·exact Int.not_lt.mp fun ζ=>FQ.f14 lp0361fc0bbek7 2 ζ h.q.hc h.q.hi h.bi h.cz h.pay.pos re un ezr z0x0 z0x1 d0x3 d2x0 d3x0 d4x0
+       ·exact Int.not_lt.mp fun ζ=>FQ.f14 lp0361fc0bbek7 3 ζ h.q.hc h.q.hv.1 h.bi h.cz h.pay.pos ez ezr erz z0x0 z0x1 d0x3 d2x0 d3x0 d4x0
+    ·rcases step53 k (-1) with d2x0|d2x0
+     ·exact Int.not_lt.mp fun ζ=>FQ.f14 lp0361fc0bbek7 4 ζ h.q.hc h.q.hv.1 h.q.hv.2 h.q.hr h.so h.cz h.pay.pos ut ez z0x0 z0x1 d0x3 d1x0 d2x0
+     ·rcases step53 r (0) with d3x0|d3x0
+      ·exact Int.not_lt.mp fun ζ=>FQ.f14 lp0361fc0bbek7 5 ζ h.q.hc h.q.hi h.bi h.cz h.pay.pos h.pay.pole.1 re un ezr z0x0 z0x1 d0x3 d2x0 d3x0
+      ·exact Int.not_lt.mp fun ζ=>FQ.f14 lp0361fc0bbek7 6 ζ h.q.hc h.q.he.2 h.bi h.cz h.pay.pos ut ez ezr erz z0x0 z0x1 d0x3 d1x0 d3x0
+    ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek8 0 ζ h.q.hc h.q.hi h.bi h.cz h.pay.pos ut ez ezr erz z0x0 z0x1 d0x3 d1x0 d1x1 d1x2
+    ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek8 0 ζ h.q.hc h.q.hi h.bi h.cz h.pay.pos ut ez ezr erz z0x0 z0x1 d0x3 d1x0 d1x1 d1x2
+    ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek8 0 ζ h.q.hc h.q.hi h.bi h.cz h.pay.pos ut ez ezr erz z0x0 z0x1 d0x3 d1x0 d1x1 d1x2
+    ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek8 1 ζ h.q.hc h.q.hv.1 h.bi h.cz h.pay.pos ut ez erz z0x0 z0x1 d0x3 d1x0 d1x1 d1x2 d1x3
+    ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek8 2 ζ h.q.hc h.q.hv.1 h.bi h.so h.cz h.pay.pos ut ez z0x0 z0x1 d0x3 d1x0 d1x1 d1x2 d1x3
+   ·exact Int.not_lt.mp fun ζ=>FQ.f14 lp0361fc0bbek7 7 ζ h.q.hc h.q.hv.2 h.bi h.so h.pay.pos h.pay.pole.1 re un ez ezr z0x0 z0x1 d0x3 d0x4
+  ·have fee73:=pickZero73_1 (by decide) z0x0 mix
+   try simp only[TSpec62,psiSpec] at fee73
+   rcases h.fix with d0x0|⟨d0x0,d0x1,d0x2⟩
+   ·rcases fee73 with ⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2⟩
+    ·rcases h.zeros60 with ⟨d2x0,d2x1⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3⟩
+     ·exact False.elim (FQ.f1 lp0361fc0bbek0 0 d0x0 d2x0)
+     ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek8 3 ζ h.q.hc h.q.hL h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz h.limit ut rb ez z0x0 d0x0 d1x1 d2x1
+     ·rcases h.zero67plus with d3x0|d3x0|d3x0|d3x0|⟨d3x0,d3x1⟩|d3x0|d3x0|d3x0
+      ·exact False.elim (FQ.f1 lp0361fc0bbek0 0 d0x0 d3x0)
+      ·exact False.elim (FQ.f3 lp0361fc0bbek2 0 d2x1 d3x0)
+      ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek8 4 ζ h.q.hc h.q.hL h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz ut erz z0x0 d0x0 d1x1 d2x3 d3x0
+      ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek8 5 ζ h.q.hc h.q.hL h.q.he.1 h.q.hv.1 h.q.hr h.bi h.cz h.limit ut ez erz z0x0 d0x0 d1x1 d3x0
+      ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek8 6 ζ h.q.hc h.q.hL h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz h.limit h.pay.pole.1 un ezr erz z0x0 d1x1 d3x0
+      ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek8 7 ζ h.q.hc h.q.hL h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz ut erz z0x0 d0x0 d1x1 d2x2 d3x0
+      ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek8 8 ζ h.q.hc h.q.hL h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz h.limit ut erz z0x0 d0x0 d1x1 d3x0
+      ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek8 9 ζ h.q.hc h.q.hL h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz h.limit ut erz z0x0 d0x0 d1x1 d3x0
+     ·rcases h.zero67plus with d3x0|d3x0|d3x0|d3x0|⟨d3x0,d3x1⟩|d3x0|d3x0|d3x0
+      ·exact False.elim (FQ.f1 lp0361fc0bbek0 0 d0x0 d3x0)
+      ·exact False.elim (FQ.f3 lp0361fc0bbek2 0 d2x1 d3x0)
+      ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek8 10 ζ h.q.hc h.q.hL h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz h.pay.pole.1 un ezr erz z0x0 d1x1 d2x3 d3x0
+      ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek8 11 ζ h.q.hc h.q.hL h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz h.limit ut erz z0x0 d0x0 d1x1 d3x0
+      ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek8 12 ζ h.q.hc h.q.hL h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz h.limit ut erz z0x0 d0x0 d1x1 d3x1
+      ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek8 13 ζ h.q.hc h.q.hL h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz ut erz z0x0 d0x0 d1x1 d2x3 d3x0
+      ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek8 8 ζ h.q.hc h.q.hL h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz h.limit ut erz z0x0 d0x0 d1x1 d3x0
+      ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek8 9 ζ h.q.hc h.q.hL h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz h.limit ut erz z0x0 d0x0 d1x1 d3x0
+     ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek8 14 ζ h.q.hc h.q.hL h.q.hv.1 h.q.hv.2 h.bi h.cz re ut erz hz.hw z0x0 d0x0 d1x1 d2x2 d2x3
+     ·rcases h.noGPay with d3x0|⟨d3x0,d3x1⟩|d3x0
+      ·exact False.elim (FQ.f8 lp0361fc0bbek6 0 h.q.he.1 h.q.hv.1 h.q.hv.2 h.b0 h.so az hz.hw z0x0 d3x0)
+      ·exact False.elim (FQ.f1 lp0361fc0bbek0 0 d0x0 d3x0)
+      ·rcases h.zero67 with d4x0|d4x0|d4x0|⟨d4x0,d4x1⟩|d4x0|d4x0|d4x0
+       ·exact False.elim (FQ.f1 lp0361fc0bbek0 0 d0x0 d4x0)
+       ·exact False.elim (FQ.f3 lp0361fc0bbek2 0 d2x1 d4x0)
+       ·rcases h.zero67plus with d5x0|d5x0|d5x0|d5x0|⟨d5x0,d5x1⟩|d5x0|d5x0|d5x0
+        ·exact False.elim (FQ.f1 lp0361fc0bbek0 0 d0x0 d5x0)
+        ·exact False.elim (FQ.f3 lp0361fc0bbek2 0 d2x1 d5x0)
+        ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek8 15 ζ h.q.hc h.q.hL h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz h.pay.pole.1 un ezr z0x0 d1x1 d2x3 d4x0 d5x0
+        ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek8 11 ζ h.q.hc h.q.hL h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz h.limit ut erz z0x0 d0x0 d1x1 d5x0
+        ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek9 0 ζ h.q.hc h.q.hL h.q.he.1 h.q.hv.1 h.q.hr h.bi h.cz h.limit ut ez erz z0x0 d0x0 d1x1 d5x1
+        ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek9 1 ζ h.q.hc h.q.hL h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz ut erz z0x0 d0x0 d1x1 d2x3 d5x0
+        ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek8 8 ζ h.q.hc h.q.hL h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz h.limit ut erz z0x0 d0x0 d1x1 d5x0
+        ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek8 9 ζ h.q.hc h.q.hL h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz h.limit ut erz z0x0 d0x0 d1x1 d5x0
+       ·rcases h.zero67plus with d5x0|d5x0|d5x0|d5x0|⟨d5x0,d5x1⟩|d5x0|d5x0|d5x0
+        ·exact False.elim (FQ.f1 lp0361fc0bbek0 0 d0x0 d5x0)
+        ·exact False.elim (FQ.f3 lp0361fc0bbek2 0 d2x1 d5x0)
+        ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek9 2 ζ h.q.hc h.q.hL h.q.hv.2 h.q.hr h.bi h.cz h.pay.pole.1 un ez ezr z0x0 d1x1 d2x3 d4x0 d5x0
+        ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek8 5 ζ h.q.hc h.q.hL h.q.he.1 h.q.hv.1 h.q.hr h.bi h.cz h.limit ut ez erz z0x0 d0x0 d1x1 d5x0
+        ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek9 3 ζ h.q.hc h.q.hL h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz h.limit ut erz z0x0 d0x0 d1x1 d5x0 d5x1
+        ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek9 1 ζ h.q.hc h.q.hL h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz ut erz z0x0 d0x0 d1x1 d2x3 d5x0
+        ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek8 8 ζ h.q.hc h.q.hL h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz h.limit ut erz z0x0 d0x0 d1x1 d5x0
+        ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek8 9 ζ h.q.hc h.q.hL h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz h.limit ut erz z0x0 d0x0 d1x1 d5x0
+       ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek9 4 ζ h.q.hc h.q.hL h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz ut erz z0x0 d0x0 d1x1 d2x3 d4x0
+       ·rcases h.zero67plus with d5x0|d5x0|d5x0|d5x0|⟨d5x0,d5x1⟩|d5x0|d5x0|d5x0
+        ·exact False.elim (FQ.f1 lp0361fc0bbek0 0 d0x0 d5x0)
+        ·exact False.elim (FQ.f3 lp0361fc0bbek2 0 d2x1 d5x0)
+        ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek9 5 ζ h.q.hc h.q.hL h.q.hv.2 h.q.hr h.bi h.cz h.pay.pole.1 un ez ezr z0x0 d1x1 d2x3 d4x0 d5x0
+        ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek8 11 ζ h.q.hc h.q.hL h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz h.limit ut erz z0x0 d0x0 d1x1 d5x0
+        ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek9 3 ζ h.q.hc h.q.hL h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz h.limit ut erz z0x0 d0x0 d1x1 d5x0 d5x1
+        ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek9 1 ζ h.q.hc h.q.hL h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz ut erz z0x0 d0x0 d1x1 d2x3 d5x0
+        ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek8 8 ζ h.q.hc h.q.hL h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz h.limit ut erz z0x0 d0x0 d1x1 d5x0
+        ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek8 9 ζ h.q.hc h.q.hL h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz h.limit ut erz z0x0 d0x0 d1x1 d5x0
+       ·rcases h.zero67plus with d5x0|d5x0|d5x0|d5x0|⟨d5x0,d5x1⟩|d5x0|d5x0|d5x0
+        ·exact False.elim (FQ.f1 lp0361fc0bbek0 0 d0x0 d5x0)
+        ·exact False.elim (FQ.f3 lp0361fc0bbek2 0 d2x1 d5x0)
+        ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek9 6 ζ h.q.hc h.q.hL h.q.hv.2 h.q.hr h.bi h.cz h.pay.pole.1 un ez ezr z0x0 d1x1 d2x3 d4x0 d5x0
+        ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek8 11 ζ h.q.hc h.q.hL h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz h.limit ut erz z0x0 d0x0 d1x1 d5x0
+        ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek9 3 ζ h.q.hc h.q.hL h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz h.limit ut erz z0x0 d0x0 d1x1 d5x0 d5x1
+        ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek9 1 ζ h.q.hc h.q.hL h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz ut erz z0x0 d0x0 d1x1 d2x3 d5x0
+        ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek8 8 ζ h.q.hc h.q.hL h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz h.limit ut erz z0x0 d0x0 d1x1 d5x0
+        ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek8 9 ζ h.q.hc h.q.hL h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz h.limit ut erz z0x0 d0x0 d1x1 d5x0
+     ·rcases h.noGPay with d3x0|⟨d3x0,d3x1⟩|d3x0
+      ·exact False.elim (FQ.f8 lp0361fc0bbek6 0 h.q.he.1 h.q.hv.1 h.q.hv.2 h.b0 h.so az hz.hw z0x0 d3x0)
+      ·exact False.elim (FQ.f1 lp0361fc0bbek0 0 d0x0 d3x0)
+      ·rcases h.zero67 with d4x0|d4x0|d4x0|⟨d4x0,d4x1⟩|d4x0|d4x0|d4x0
+       ·exact False.elim (FQ.f1 lp0361fc0bbek0 0 d0x0 d4x0)
+       ·exact False.elim (FQ.f3 lp0361fc0bbek2 0 d2x1 d4x0)
+       ·rcases h.zero67plus with d5x0|d5x0|d5x0|d5x0|⟨d5x0,d5x1⟩|d5x0|d5x0|d5x0
+        ·exact False.elim (FQ.f1 lp0361fc0bbek0 0 d0x0 d5x0)
+        ·exact False.elim (FQ.f3 lp0361fc0bbek2 0 d2x1 d5x0)
+        ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek9 7 ζ h.q.hc h.q.hL h.q.he.1 h.q.hr h.bi h.cz h.pay.pole.1 un ez ezr z0x0 d1x1 d2x3 d4x0 d5x0
+        ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek8 11 ζ h.q.hc h.q.hL h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz h.limit ut erz z0x0 d0x0 d1x1 d5x0
+        ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek9 8 ζ h.q.hc h.q.hL h.q.he.1 h.q.hr h.bi h.cz h.limit ut ez ezr erz z0x0 d0x0 d1x1 d5x0
+        ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek9 9 ζ h.q.hc h.q.hL h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz ut erz z0x0 d0x0 d1x1 d2x3 d5x0
+        ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek8 8 ζ h.q.hc h.q.hL h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz h.limit ut erz z0x0 d0x0 d1x1 d5x0
+        ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek8 9 ζ h.q.hc h.q.hL h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz h.limit ut erz z0x0 d0x0 d1x1 d5x0
+       ·rcases h.zero67plus with d5x0|d5x0|d5x0|d5x0|⟨d5x0,d5x1⟩|d5x0|d5x0|d5x0
+        ·exact False.elim (FQ.f1 lp0361fc0bbek0 0 d0x0 d5x0)
+        ·exact False.elim (FQ.f3 lp0361fc0bbek2 0 d2x1 d5x0)
+        ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek9 10 ζ h.q.hc h.q.hL h.q.hv.2 h.q.hr h.bi h.cz h.pay.pole.1 un ez ezr z0x0 d1x1 d2x3 d4x1 d5x0
+        ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek8 5 ζ h.q.hc h.q.hL h.q.he.1 h.q.hv.1 h.q.hr h.bi h.cz h.limit ut ez erz z0x0 d0x0 d1x1 d5x0
+        ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek8 12 ζ h.q.hc h.q.hL h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz h.limit ut erz z0x0 d0x0 d1x1 d5x1
+        ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek9 9 ζ h.q.hc h.q.hL h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz ut erz z0x0 d0x0 d1x1 d2x3 d5x0
+        ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek8 8 ζ h.q.hc h.q.hL h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz h.limit ut erz z0x0 d0x0 d1x1 d5x0
+        ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek8 9 ζ h.q.hc h.q.hL h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz h.limit ut erz z0x0 d0x0 d1x1 d5x0
+       ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek9 11 ζ h.q.hc h.q.hL h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz ut erz z0x0 d0x0 d1x1 d2x3 d4x0
+       ·rcases h.zero67plus with d5x0|d5x0|d5x0|d5x0|⟨d5x0,d5x1⟩|d5x0|d5x0|d5x0
+        ·exact False.elim (FQ.f1 lp0361fc0bbek0 0 d0x0 d5x0)
+        ·exact False.elim (FQ.f3 lp0361fc0bbek2 0 d2x1 d5x0)
+        ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek9 12 ζ h.q.hc h.q.hL h.q.hv.2 h.q.hr h.bi h.cz h.pay.pole.1 un ez ezr z0x0 d1x1 d2x3 d4x0 d5x0
+        ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek8 11 ζ h.q.hc h.q.hL h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz h.limit ut erz z0x0 d0x0 d1x1 d5x0
+        ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek8 12 ζ h.q.hc h.q.hL h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz h.limit ut erz z0x0 d0x0 d1x1 d5x1
+        ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek9 9 ζ h.q.hc h.q.hL h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz ut erz z0x0 d0x0 d1x1 d2x3 d5x0
+        ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek8 8 ζ h.q.hc h.q.hL h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz h.limit ut erz z0x0 d0x0 d1x1 d5x0
+        ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek8 9 ζ h.q.hc h.q.hL h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz h.limit ut erz z0x0 d0x0 d1x1 d5x0
+       ·rcases h.zero67plus with d5x0|d5x0|d5x0|d5x0|⟨d5x0,d5x1⟩|d5x0|d5x0|d5x0
+        ·exact False.elim (FQ.f1 lp0361fc0bbek0 0 d0x0 d5x0)
+        ·exact False.elim (FQ.f3 lp0361fc0bbek2 0 d2x1 d5x0)
+        ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek9 13 ζ h.q.hc h.q.hL h.q.hv.2 h.q.hr h.bi h.cz h.pay.pole.1 un ez ezr z0x0 d1x1 d2x3 d4x0 d5x0
+        ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek8 11 ζ h.q.hc h.q.hL h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz h.limit ut erz z0x0 d0x0 d1x1 d5x0
+        ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek8 12 ζ h.q.hc h.q.hL h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz h.limit ut erz z0x0 d0x0 d1x1 d5x1
+        ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek9 9 ζ h.q.hc h.q.hL h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz ut erz z0x0 d0x0 d1x1 d2x3 d5x0
+        ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek8 8 ζ h.q.hc h.q.hL h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz h.limit ut erz z0x0 d0x0 d1x1 d5x0
+        ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek8 9 ζ h.q.hc h.q.hL h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz h.limit ut erz z0x0 d0x0 d1x1 d5x0
+    ·exact Int.not_lt.mp fun ζ=>FQ.f14 lp0361fc0bbek7 8 ζ h.q.hc h.q.hL h.q.hv.1 h.q.hv.2 h.q.hr h.bi ut rb ez erz z0x0 d0x0 d1x1 d1x2
+   ·rcases h.cash67 with d1x0|⟨d1x0,d1x1⟩
+    ·exact False.elim (FQ.f1 lp0361fc0bbek0 1 d0x0 d1x0)
+    ·rcases fee73 with ⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2⟩
+     ·rcases splitGap53 h.modT (by decide) (66) with d3x0|d3x0
+      ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek9 14 ζ h.q.hc h.q.hL h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz av ezr erz z0x0 d1x1 d2x1 d3x0
+      ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek9 15 ζ h.q.hc h.q.hL h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.q.ha h.bi h.cz h.pay.floor ezr erz z0x0 d2x1 d3x0
+     ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek10 0 ζ h.q.hc h.q.hL h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.pay.floor av ezr erz z0x0 d1x1 d2x1 d2x2
+  ·have fee73:=pickZero73_2 (by decide) z0x0 mix
+   try simp only[TSpec62,psiSpec] at fee73
+   rcases h.noGPay with d0x0|⟨d0x0,d0x1⟩|d0x0
+   ·exact False.elim (FQ.f8 lp0361fc0bbek6 1 h.q.he.1 h.q.hv.1 h.q.hv.2 h.b0 h.so az hz.hw z0x0 d0x0)
+   ·rcases h.cash67 with d1x0|⟨d1x0,d1x1⟩
+    ·exact False.elim (FQ.f1 lp0361fc0bbek0 1 d0x0 d1x0)
+    ·rcases fee73 with ⟨d2x0,d2x1⟩
+     ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek10 1 ζ h.q.hc h.q.hL h.q.hv.1 h.q.hv.2 h.bi h.cz h.pay.floor un ez ezr az hz.hw z0x0 d1x1 d2x1
+   ·rcases h.zeros60 with ⟨d1x0,d1x1⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩
+    ·rcases h.cash67 with d2x0|⟨d2x0,d2x1⟩
+     ·exact False.elim (FQ.f1 lp0361fc0bbek0 1 d1x0 d2x0)
+     ·rcases fee73 with ⟨d3x0,d3x1⟩
+      ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek10 2 ζ h.q.hc h.q.hL h.q.hv.1 h.q.hv.2 h.bi h.cz un ezr erz az hz.hw z0x0 d0x0 d2x1 d3x1
+    ·rcases fee73 with ⟨d2x0,d2x1⟩
+     ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek10 3 ζ h.q.hc h.q.hL h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz h.limit ut ez z0x0 d0x0 d1x0 d1x1 d2x1
+    ·rcases fee73 with ⟨d2x0,d2x1⟩
+     ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek10 4 ζ h.q.hc h.q.hL h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz h.limit ut erz z0x0 d1x0 d1x3 d2x1
+    ·rcases fee73 with ⟨d2x0,d2x1⟩
+     ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek10 5 ζ h.q.hc h.q.hL h.q.hv.1 h.q.hv.2 h.bi h.cz h.limit h.pay.pole.1 un ez ezr erz z0x0 d1x3 d2x1
+    ·rcases fee73 with ⟨d2x0,d2x1⟩
+     ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek10 6 ζ h.q.hc h.q.hL h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz ut ez erz z0x0 d1x0 d1x2 d1x3 d2x1
+    ·rcases fee73 with ⟨d2x0,d2x1⟩
+     ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek10 7 ζ h.q.hc h.q.hL h.q.hv.1 h.q.hv.2 h.bi h.cz h.limit h.pay.pole.1 un ez ezr z0x0 d0x0 d1x3 d2x1
+    ·rcases fee73 with ⟨d2x0,d2x1⟩
+     ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek10 8 ζ h.q.hc h.q.hL h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz h.limit ut ez z0x0 d0x0 d1x0 d1x3 d2x1
+  ·have fee73:=pickZero73_3 (by decide) z0x0 mix
+   try simp only[TSpec62,psiSpec] at fee73
+   rcases h.noGPay with d0x0|⟨d0x0,d0x1⟩|d0x0
+   ·exact False.elim (FQ.f8 lp0361fc0bbek6 2 h.q.he.1 h.q.hv.1 h.q.hv.2 h.b0 h.so az hz.hw z0x0 d0x0)
+   ·rcases h.cash67 with d1x0|⟨d1x0,d1x1⟩
+    ·exact False.elim (FQ.f1 lp0361fc0bbek0 1 d0x0 d1x0)
+    ·rcases fee73 with ⟨d2x0,d2x1⟩
+     ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek10 9 ζ h.q.hc h.q.hL h.q.hv.1 h.q.hv.2 h.bi h.cz h.pay.floor un ez ezr az hz.hw z0x0 d1x1 d2x1
+   ·rcases h.zeros60 with ⟨d1x0,d1x1⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩
+    ·rcases h.cash67 with d2x0|⟨d2x0,d2x1⟩
+     ·exact False.elim (FQ.f1 lp0361fc0bbek0 1 d1x0 d2x0)
+     ·rcases fee73 with ⟨d3x0,d3x1⟩
+      ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek10 10 ζ h.q.hc h.q.hL h.q.hv.1 h.q.hv.2 h.bi h.cz un ezr erz az hz.hw z0x0 d0x0 d2x1 d3x1
+    ·rcases fee73 with ⟨d2x0,d2x1⟩
+     ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek10 11 ζ h.q.hc h.q.hL h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz h.limit ut ez z0x0 d0x0 d1x0 d1x1 d2x1
+    ·rcases fee73 with ⟨d2x0,d2x1⟩
+     ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek10 12 ζ h.q.hc h.q.hL h.q.he.1 h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz h.limit ut erz z0x0 d1x0 d1x3 d2x1
+    ·rcases fee73 with ⟨d2x0,d2x1⟩
+     ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek10 13 ζ h.q.hc h.q.hL h.q.hv.1 h.q.hv.2 h.bi h.cz h.limit h.pay.pole.1 un ez ezr erz z0x0 d1x3 d2x1
+    ·rcases fee73 with ⟨d2x0,d2x1⟩
+     ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek10 14 ζ h.q.hc h.q.hL h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz ut ez erz z0x0 d1x0 d1x2 d1x3 d2x1
+    ·rcases fee73 with ⟨d2x0,d2x1⟩
+     ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek10 15 ζ h.q.hc h.q.hL h.q.hv.1 h.q.hv.2 h.bi h.cz h.limit h.pay.pole.1 un ez ezr z0x0 d0x0 d1x3 d2x1
+    ·rcases fee73 with ⟨d2x0,d2x1⟩
+     ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek11 0 ζ h.q.hc h.q.hL h.q.hv.1 h.q.hv.2 h.q.hr h.bi h.cz h.limit ut ez z0x0 d0x0 d1x0 d1x3 d2x1
+  ·have fee73:=pickZero73_4 (by decide) z0x0 mix
+   try simp only[TSpec62,psiSpec] at fee73
+   rcases fee73 with ⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1,d0x2⟩|⟨d0x0,d0x1⟩
+   ·exact Int.not_lt.mp fun ζ=>FQ.f14 lp0361fc0bbek7 9 ζ h.q.hc h.q.hL h.q.hv.2 h.bi h.cz h.pay.pos ut uv uk ez kz kwz z0x0 d0x2
+   ·exact Int.not_lt.mp fun ζ=>FQ.f14 lp0361fc0bbek7 10 ζ h.q.hc h.q.hL h.q.hv.2 h.bi h.pay.pos ut uv uk ez kz kwz z0x0 d0x1 d0x2
+   ·exact Int.not_lt.mp fun ζ=>FQ.f14 lp0361fc0bbek7 11 ζ h.q.hc h.q.hL h.q.hv.2 h.bi h.cz h.pay.pos ut uv uk ez kz kwz d0x0 d0x1
+ ·intro k r e w a H G c b v i p T u z L xT yT yW h lev hb0 hg ie hw hf hp cost mix
+  norm_num[Level53] at lev
+  subst H
+  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨ef,gr,her,lf⟩:=h.outside hg hw hf
+  simp only[TSpec62,psiSpec] at mix
+  obtain ⟨cost,more⟩:=cost
+  rcases cost with ⟨z0x0,z0x1⟩|⟨z0x0,z0x1⟩|⟨z0x0,z0x1,z0x2⟩|⟨z0x0,z0x1,z0x2⟩|⟨z0x0,z0x1⟩
+  ·have fee73:=LocalBands73.low mix z0x0
+   rcases hf with d0x0|d0x0
+   ·rcases fee73 with ⟨d1x0,d1x1⟩
+    ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek12 0 ζ h.q.hL h.q.hi h.q.hv.2 h.bi h.cz h.pay.pos h.pay.floor ut uv av uk cm hg ie d0x0 d1x1
+   ·rcases fee73 with ⟨d1x0,d1x1⟩
+    ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek12 1 ζ h.q.hL h.q.he.2 h.q.hv.1 h.q.ha h.bi h.so h.cz h.pay.pos h.pay.pole.1 av cm hg ie z0x0 d0x0 d1x1
+  ·have fee73:=LocalBands73.one mix z0x0 (by decide)
+   rcases hf with d0x0|d0x0
+   ·rcases h.far1 hg more z0x0 with d1x0|d1x0
+    ·rcases fee73 with ⟨d2x0,d2x1,d2x2⟩
+     ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek11 1 ζ h.q.hL h.q.he.2 h.q.hv.1 h.bi h.so h.cz h.pay.pos um ut cm hg ie z0x0 d0x0 d2x2
+    ·rcases h.bucket hg with d2x0|⟨d2x0,d2x1⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1⟩
+     ·exact False.elim (FQ.f1 lp0361fc0bbek0 2 d1x0 d2x0)
+     ·rcases fee73 with ⟨d3x0,d3x1,d3x2⟩
+      ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek11 2 ζ h.q.hL h.q.hv.1 h.q.hv.2 h.bi h.so h.cz h.pay.pos um ut ie z0x0 d0x0 d1x0 d2x1 d3x2
+     ·rcases fee73 with ⟨d3x0,d3x1,d3x2⟩
+      ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek11 3 ζ h.q.hL h.q.hv.1 h.q.hv.2 h.bi h.so h.cz h.pay.pos um ut ie z0x0 d0x0 d2x0 d2x1 d3x2
+     ·rcases fee73 with ⟨d3x0,d3x1,d3x2⟩
+      ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek11 4 ζ h.q.hL h.q.he.2 h.q.hv.1 h.bi h.so h.cz h.pay.pos um ut ie z0x0 d0x0 d2x0 d2x1 d3x2
+   ·rcases h.far1 hg more z0x0 with d1x0|d1x0
+    ·rcases fee73 with ⟨d2x0,d2x1,d2x2⟩
+     ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek12 2 ζ h.q.hL h.q.he.2 h.q.hv.1 h.q.ha h.bi h.so h.cz h.pay.pos h.pay.pole.1 av cm hg ie z0x0 d0x0 d2x2
+    ·rcases h.bucket hg with d2x0|⟨d2x0,d2x1⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1⟩
+     ·exact False.elim (FQ.f1 lp0361fc0bbek0 2 d1x0 d2x0)
+     ·rcases fee73 with ⟨d3x0,d3x1,d3x2⟩
+      ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek12 3 ζ h.q.hL h.q.hv.1 h.q.hv.2 h.q.ha h.bi h.so h.cz h.pay.pos h.pay.pole.1 av ie z0x0 d0x0 d1x0 d2x1 d3x2
+     ·rcases fee73 with ⟨d3x0,d3x1,d3x2⟩
+      ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek12 4 ζ h.q.hL h.q.hv.1 h.q.hv.2 h.q.ha h.bi h.so h.cz h.pay.pos h.pay.pole.1 av ie z0x0 d0x0 d2x0 d2x1 d3x2
+     ·rcases fee73 with ⟨d3x0,d3x1,d3x2⟩
+      ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek12 5 ζ h.q.hL h.q.he.2 h.q.hv.1 h.q.ha h.bi h.so h.cz h.pay.pos h.pay.pole.1 av ie z0x0 d0x0 d2x0 d2x1 d3x2
+  ·have fee73:=LocalBands73.middle mix z0x0 (by decide) hp
+   rcases id hp with d0x0|⟨d0x0,d0x1⟩|d0x0
+   ·exact False.elim (FQ.f3 lp0361fc0bbek2 1 z0x0 d0x0)
+   ·rcases fee73 with ⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1⟩
+    ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek11 5 ζ h.q.hi h.bi h.cz h.pay.pos um ut uv cm hg ie ef gr z0x0 d0x1 d1x2
+    ·exact False.elim (FQ.f3 lp0361fc0bbek2 2 d0x0 d1x0)
+   ·rcases fee73 with ⟨d1x0,d1x1,d1x2⟩|⟨d1x0,d1x1⟩
+    ·exact False.elim (FQ.f3 lp0361fc0bbek2 3 d0x0 d1x0)
+    ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek12 6 ζ h.q.hL h.q.hi h.q.hv.2 h.bi h.cz h.pay.floor ut uv av cm ie gr her hw d0x0 d1x1
+  ·have fee73:=LocalBands73.high mix z0x0 (by decide) (by decide)
+   rcases fee73 with ⟨d0x0,d0x1⟩
+   ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek12 7 ζ h.q.hL h.q.hi h.q.hv.2 h.bi h.cz h.pay.floor ut uv av cm ie gr her hw z0x0 d0x1
+  ·have fee73:=LocalBands73.high mix z0x0 (by decide) (by decide)
+   rcases fee73 with ⟨d0x0,d0x1⟩
+   ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek12 8 ζ h.q.hL h.q.hi h.q.hv.2 h.bi h.cz h.pay.floor ut uv av cm ie gr her hw z0x0 d0x1
+ ·intro k r e w a H G c b v i p T u z L xT yT yW h lev hg ie hk hs hv hL hX cost mix
+  norm_num[Level53] at lev
+  subst H
+  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have rv:2*v≤r:=by have :=h.q.hv;have :=h.q.hr;by_cases t:v=1<;>[have :=hv t;skip]<;>omega
+  rcases h.step hg with g0x0|g0x0
+  ·obtain ⟨M,nu,lmu,xmu,nuq,eqn⟩:=commonBands73 (by decide) g0x0 cost mix mix (by decide) (by decide) (by decide)
+   simp only[TSpec62,psiSpec,Mode53.spec,gSpec45,pSpec45] at eqn
+   rcases eqn with ⟨⟨wax0,wax1⟩,mixCell,_⟩|⟨⟨wax0,wax1,wax2,wax3⟩,mixCell,_⟩|⟨⟨wax0,wax1,wax2,wax3⟩,mixCell,_⟩|⟨⟨wax0,wax1,wax2⟩,mixCell,_⟩
+   ·rcases nu with d0x0|d0x0
+    ·have d1x0:=d0x0
+     obtain ⟨d2x0,d2x1⟩:=mixCell
+     exact Int.not_lt.mp fun ζ=>FQ.f17 lp0361fc0bbek16 0 ζ h.q.hc h.q.hv.1 h.q.hv.2 h.q.ha h.bi h.so h.cz h.pay.pos h.pay.pole.1 av hg ie hk hL d0x0 d2x0 d2x1
+    ·rcases nearDiv53 nuq with d1x0|⟨d1x0,d1x1⟩
+     ·have d2x0:=d0x0
+      obtain ⟨d3x0,d3x1⟩:=mixCell
+      exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek12 9 ζ h.q.hc h.q.hv.1 h.q.hv.2 h.bi h.so h.cz h.pay.pos um ut hg ie hk hL d0x0 d3x0 d3x1
+     ·have d2x0:=d0x0
+      obtain ⟨d3x0,d3x1⟩:=mixCell
+      exact False.elim (FQ.f2 lp0361fc0bbek1 0 hg d1x1 d3x0)
+   ·rcases nu with d0x0|d0x0
+    ·have d1x0:=d0x0
+     obtain ⟨d2x0,d2x1,d2x2,d2x3⟩:=mixCell
+     exact Int.not_lt.mp fun ζ=>FQ.f17 lp0361fc0bbek16 1 ζ h.q.hc h.q.hv.1 h.q.hv.2 h.q.ha h.bi h.so h.cz h.pay.pos h.pay.pole.1 av hg ie hk wax1 d0x0 d2x0 d2x3
+    ·rcases nearDiv53 nuq with d1x0|⟨d1x0,d1x1⟩
+     ·have d2x0:=d0x0
+      obtain ⟨d3x0,d3x1,d3x2,d3x3⟩:=mixCell
+      exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek12 10 ζ h.q.hc h.q.hv.1 h.q.hv.2 h.bi h.so h.cz h.pay.pos um ut hg ie hk wax1 d0x0 d3x0 d3x3
+     ·have d2x0:=d0x0
+      obtain ⟨d3x0,d3x1,d3x2,d3x3⟩:=mixCell
+      exact False.elim (FQ.f2 lp0361fc0bbek1 1 hg d1x1 d3x0)
+   ·rcases nu with d0x0|d0x0
+    ·have d1x0:=d0x0
+     obtain ⟨d2x0,d2x1,d2x2,d2x3⟩:=mixCell
+     exact Int.not_lt.mp fun ζ=>FQ.f17 lp0361fc0bbek16 2 ζ h.q.hc h.q.hv.1 h.q.hv.2 h.q.ha h.bi h.so h.cz h.pay.pos h.pay.pole.1 av hg ie hk wax1 d0x0 d2x0 d2x3
+    ·rcases nearDiv53 nuq with d1x0|⟨d1x0,d1x1⟩
+     ·have d2x0:=d0x0
+      obtain ⟨d3x0,d3x1,d3x2,d3x3⟩:=mixCell
+      exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek12 11 ζ h.q.hc h.q.hv.1 h.q.hv.2 h.bi h.so h.cz h.pay.pos um ut ie hk g0x0 wax1 d0x0 d1x0 d3x3
+     ·have d2x0:=d0x0
+      obtain ⟨d3x0,d3x1,d3x2,d3x3⟩:=mixCell
+      exact False.elim (FQ.f2 lp0361fc0bbek1 2 hg d1x1 d3x0)
+   ·rcases nu with d0x0|d0x0
+    ·have d1x0:=d0x0
+     obtain ⟨d2x0,d2x1,d2x2⟩:=mixCell
+     exact Int.not_lt.mp fun ζ=>FQ.f17 lp0361fc0bbek16 3 ζ h.q.hc h.q.hr h.bi h.so h.cz h.pay.pos h.pay.pole.1 re ut av ur ie hs lmu g0x0 d0x0 d2x2
+    ·have d1x0:=d0x0
+     obtain ⟨d2x0,d2x1,d2x2⟩:=mixCell
+     exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek11 6 ζ h.q.hc h.q.hr h.bi h.so h.cz h.pay.pos h.pay.pole.1 re ur ie hs rv g0x0 wax0 d2x2
+  ·obtain ⟨R,nu2,lmu2,xmu2,nuq2,rest2,eqn2⟩:=mix
+   obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
+   have y2:=rest2 (by omega)
+   simp only[TSpec62,psiSpec] at y2
+   have y:=rest (by omega)
+   simp only[Mode53.spec,gSpec45,pSpec45] at y
+   rcases nu2 with d0x0|d0x0
+   ·exact Int.not_lt.mp fun ζ=>FQ.f17 lp0361fc0bbek16 4 ζ h.q.he.2 h.q.hv.1 h.q.ha h.bi h.so h.cz h.pay.pos h.pay.pole.1 av cm ie hk hL lmu2 g0x0 y2 d0x0
+   ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek12 12 ζ h.q.hv.2 h.bi h.so h.cz h.pay.pos re ut uk ue cm ie hk lmu2 g0x0 y2 d0x0
+ ·intro k r e w a H G c b v i p T u z L xT yT yW h lev hb0 high cost restY mainY
+  norm_num[Level53] at lev
+  subst H
+  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have hg:=high.hi
+  have ie:=high.src
+  have hw:r+1≤w:=high.hw
+  obtain ⟨lm,la,lb⟩:=h.peak high
+  obtain ⟨rest,hb2,hb3,one,se⟩:=cost
+  rcases h.bucket hg with g0x0|⟨g0x0,g0x1⟩|⟨g0x0,g0x1⟩|⟨g0x0,g0x1⟩
+  ·have both73:=mainBands73 (by decide) (one g0x0) (mainY g0x0) (mainY g0x0)
+   simp only[TSpec62,psiSpec,Mode53.spec,gSpec45,pSpec45] at both73
+   rcases both73 with ⟨⟨wax0,wax1,wax2,wax3⟩,fee73,_⟩|⟨⟨wax0,wax1,wax2⟩,fee73,_⟩|⟨⟨wax0,wax1,wax2⟩,fee73,_⟩|⟨⟨wax0,wax1⟩,fee73,_⟩|⟨⟨wax0,wax1,wax2,wax3⟩,fee73,_⟩|⟨⟨wax0,wax1,wax2⟩,fee73,_⟩|⟨⟨wax0,wax1,wax2,_⟩,fee73,_⟩|⟨⟨wax0,wax1⟩,fee73,_⟩
+   ·exact False.elim (FQ.f8 lp0361fc0bbek6 3 h.q.hv.1 h.q.hv.2 h.q.ha h.b0 h.so hg hw high.eq wax0)
+   ·exact False.elim (FQ.f8 lp0361fc0bbek6 4 h.q.hv.1 h.q.hv.2 h.q.ha h.b0 h.so hg hw high.eq wax0)
+   ·rcases fee73 with ⟨d0x0,d0x1,d0x2⟩
+    ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek12 13 ζ h.q.hc h.q.hv.1 h.q.hv.2 h.so h.cz h.pay.pos ut av hg ie la hw high.eq wax0 wax1 d0x2
+   ·rcases fee73 with ⟨d0x0,d0x1⟩
+    ·rcases splitGap53 h.q.hp (by decide) (57) with d1x0|d1x0
+     ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek12 14 ζ h.q.hc h.q.hL h.q.hv.1 h.q.ha h.bi h.cz h.pay.pos h.pay.pole.1 av hg ie la high.eq wax0 d0x1 d1x0
+     ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek12 15 ζ h.q.hc h.q.hL h.q.he.1 h.q.hi h.bi h.so h.cz h.pay.pos ut av ie high.eq g0x0 wax0 d0x1 d1x0
+   ·rcases fee73 with ⟨d0x0,d0x1,d0x2,d0x3⟩
+    ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek13 0 ζ h.q.hc h.q.hv.1 h.q.ha h.bi h.so h.cz h.pay.pos h.pay.pole.1 av hg ie la high.eq wax0 wax1 d0x3
+   ·rcases fee73 with ⟨d0x0,d0x1,d0x2⟩
+    ·rcases step53 r (89) with d1x0|d1x0
+     ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek13 1 ζ h.q.hc h.q.hL h.q.hv.1 h.q.hv.2 h.q.ha h.cz h.pay.pos h.pay.pole.1 av hg ie la high.eq wax0 d0x2 d1x0
+     ·rcases h.vCases with d2x0|⟨d2x0,d2x1,d2x2,d2x3,d2x4,d2x5⟩
+      ·rcases h.uCases with d3x0|⟨d3x0,d3x1,d3x2,d3x3,d3x4⟩
+       ·rcases step53 a (0) with d4x0|d4x0
+        ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek13 2 ζ h.q.hc h.q.hL h.q.he.1 h.q.hi h.bi h.cz h.pay.pos h.pay.pole.1 high.eq g0x0 wax0 d0x2 d1x0 d2x0 d3x0 d4x0
+        ·rcases step53 e (0) with d5x0|d5x0
+         ·rcases step53 k (83) with d6x0|d6x0
+          ·exact False.elim (FQ.f7 lp0361fc0bbek5 0 h.q.hv.1 h.b0 h.so ie wax0 d1x0 d5x0 d6x0)
+          ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek13 3 ζ h.q.hc h.q.hL h.q.he.1 h.q.hi h.bi h.cz h.pay.pos h.pay.pole.1 hg high.eq wax0 d0x2 d2x0 d3x0 d4x0 d6x0
+         ·rcases h.highCash64 high with ⟨d6x0,d6x1⟩|d6x0|⟨d6x0,d6x1,d6x2,d6x3⟩|⟨d6x0,d6x1,d6x2,d6x3⟩
+          ·rcases splitGap53 h.q.hp (by decide) (44) with d7x0|d7x0
+           ·exact False.elim (FQ.f2 lp0361fc0bbek1 3 h.q.he.2 d1x0 d7x0)
+           ·exact Int.not_lt.mp fun ζ=>FQ.f15 lp0361fc0bbek11 7 ζ h.q.hc h.q.hL h.q.hv.2 h.bi h.so h.cz h.pay.pos g0x0 wax0 d0x2 d2x0 d3x0 d5x0 d6x0 d7x0
+          ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek13 4 ζ h.q.hc h.q.hL h.bi h.so h.cz h.pay.pos h.pay.pole.1 high.eq g0x0 wax0 d0x2 d1x0 d2x0 d3x0 d5x0 d6x0
+          ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek13 5 ζ h.q.hc h.q.hL h.q.hv.1 h.q.hv.2 h.bi h.so h.cz h.pay.pos h.pay.pole.1 hg high.eq wax0 d0x2 d3x0 d5x0 d6x1
+          ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek13 6 ζ h.q.hc h.q.hL h.q.he.2 h.q.hv.1 h.b0 h.so h.cz h.pay.pos h.pay.pole.1 h.pay.floor hg high.eq wax0 d0x2 d3x0 d6x2
+       ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek13 7 ζ h.q.hc h.q.hL h.q.hv.1 h.q.hv.2 h.bi h.so h.cz h.pay.pos um hg ie high.eq wax0 d0x2 d3x1 d3x2
+      ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek13 8 ζ h.q.hc h.q.hL h.q.hv.2 h.bi h.so h.cz h.pay.pos h.pay.pole.1 hg ie high.eq wax0 d0x2 d2x0 d2x1 d2x5
+   ·rcases h.mains60 high with ⟨d0x0,d0x1⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3,d0x4⟩|⟨d0x0,d0x1,d0x2,d0x3,d0x4⟩
+    ·rcases h.cash67 with d1x0|⟨d1x0,d1x1⟩
+     ·exact False.elim (FQ.f1 lp0361fc0bbek0 1 d0x0 d1x0)
+     ·rcases fee73 with ⟨d2x0,d2x1,d2x2,_⟩
+      ·rcases splitGap53 h.modT (by decide) (46) with d3x0|d3x0
+       ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek13 9 ζ h.q.hc h.q.hv.1 h.bi h.cz h.pay.floor av ie lm high.eq high.w2 g0x0 wax0 wax1 d1x1 d2x2 d3x0
+       ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek13 10 ζ h.q.hc h.q.hv.1 h.q.hv.2 h.bi h.cz h.pay.floor av ie lm high.eq high.w2 g0x0 wax0 wax1 d2x2 d3x0
+    ·rcases fee73 with ⟨d1x0,d1x1,d1x2,_⟩
+     ·rcases step53 p (373) with d2x0|d2x0
+      ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek13 11 ζ h.q.hc h.q.hv.1 h.q.hv.2 h.bi h.cz ut ie high.eq g0x0 wax0 wax1 d0x0 d0x2 d0x3 d1x2 d2x0
+      ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek13 12 ζ h.q.hc h.q.hv.1 h.q.hv.2 h.q.ha h.bi h.cz ut ie lm high.w2 g0x0 wax0 wax1 d0x0 d1x2 d2x0
+    ·rcases fee73 with ⟨d1x0,d1x1,d1x2,_⟩
+     ·rcases h.vCases with d2x0|⟨d2x0,d2x1,d2x2,d2x3,d2x4,d2x5⟩
+      ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek13 13 ζ h.q.hc h.q.he.2 h.q.ha h.bi h.cz ut lm high.eq g0x0 wax0 wax1 d0x0 d0x1 d0x3 d1x2 d2x0
+      ·exact False.elim (FQ.f6 lp0361fc0bbek4 0 h.q.he.2 h.q.hi high.w2 d0x2 d2x0 d2x1)
+    ·rcases fee73 with ⟨d1x0,d1x1,d1x2,_⟩
+     ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek13 14 ζ h.q.hc h.q.hv.1 h.q.hv.2 h.bi h.cz ut ie lm high.eq g0x0 wax0 wax1 d0x0 d0x1 d0x3 d1x2
+    ·rcases fee73 with ⟨d1x0,d1x1,d1x2,_⟩
+     ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek13 14 ζ h.q.hc h.q.hv.1 h.q.hv.2 h.bi h.cz ut ie lm high.eq g0x0 wax0 wax1 d0x0 d0x1 d0x3 d1x2
+   ·rcases se g0x0 wax0 with ⟨eq7,y7⟩|ge8
+    ·simp only at y7
+     rcases h.mains60 high with ⟨d0x0,d0x1⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3,d0x4⟩|⟨d0x0,d0x1,d0x2,d0x3,d0x4⟩
+     ·rcases h.cash67 with d1x0|⟨d1x0,d1x1⟩
+      ·exact False.elim (FQ.f1 lp0361fc0bbek0 1 d0x0 d1x0)
+      ·rcases fee73 with ⟨d2x0,d2x1⟩
+       ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek13 15 ζ h.q.hc h.q.hL h.q.hv.1 h.q.hv.2 h.bi h.cz h.pay.floor av ie lm high.eq high.w2 g0x0 wax0 d1x1 d2x1
+     ·rcases fee73 with ⟨d1x0,d1x1⟩
+      ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek14 0 ζ h.q.hc h.q.hL h.q.hv.1 h.q.hv.2 h.bi h.cz ut ie high.eq high.w2 g0x0 wax0 d0x0 d0x2 d0x3 d1x1
+     ·rcases fee73 with ⟨d1x0,d1x1⟩
+      ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek14 1 ζ h.q.hc h.q.hL h.q.he.2 h.bi h.cz ut ie lm high.eq high.w2 g0x0 wax0 d0x0 d0x1 d0x3 d1x1
+     ·rcases fee73 with ⟨d1x0,d1x1⟩
+      ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek14 2 ζ h.q.hc h.q.hL h.q.hv.1 h.q.hv.2 h.bi h.cz ut ie lm high.eq g0x0 wax0 d0x0 d0x1 d0x3 d1x1
+     ·rcases fee73 with ⟨d1x0,d1x1⟩
+      ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek14 2 ζ h.q.hc h.q.hL h.q.hv.1 h.q.hv.2 h.bi h.cz ut ie lm high.eq g0x0 wax0 d0x0 d0x1 d0x3 d1x1
+    ·rcases h.mains60 high with ⟨d0x0,d0x1⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3,d0x4⟩|⟨d0x0,d0x1,d0x2,d0x3,d0x4⟩
+     ·rcases h.cash67 with d1x0|⟨d1x0,d1x1⟩
+      ·exact False.elim (FQ.f1 lp0361fc0bbek0 1 d0x0 d1x0)
+      ·rcases fee73 with ⟨d2x0,d2x1⟩
+       ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek14 3 ζ h.q.hc h.q.hL h.q.hv.1 h.q.hv.2 h.bi h.cz h.pay.floor av ie lm high.eq high.w2 g0x0 ge8 d1x1 d2x1
+     ·rcases fee73 with ⟨d1x0,d1x1⟩
+      ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek14 4 ζ h.q.hc h.q.hL h.q.hv.1 h.q.hv.2 h.bi h.cz ut ie high.eq high.w2 g0x0 ge8 d0x0 d0x2 d0x3 d1x1
+     ·rcases fee73 with ⟨d1x0,d1x1⟩
+      ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek14 5 ζ h.q.hc h.q.hL h.q.he.2 h.bi h.cz ut ie lm high.eq high.w2 g0x0 ge8 d0x0 d0x1 d0x3 d1x1
+     ·rcases fee73 with ⟨d1x0,d1x1⟩
+      ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek14 6 ζ h.q.hc h.q.hL h.q.hv.1 h.q.hv.2 h.bi h.cz ut ie lm high.eq g0x0 ge8 d0x0 d0x1 d0x3 d1x1
+     ·rcases fee73 with ⟨d1x0,d1x1⟩
+      ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek14 7 ζ h.q.hc h.q.hL h.q.he.2 h.q.hv.1 h.bi h.cz ut ie lm high.eq g0x0 ge8 d0x0 d0x1 d0x3 d1x1
+  ·have y:=rest (by omega)
+   simp only[Mode53.spec,gSpec45,pSpec45] at y
+   have y2:=restY (by omega)
+   simp only[TSpec62,psiSpec] at y2
+   rcases hb2 g0x0 with d0x0|⟨d0x0,d0x1⟩|d0x0
+   ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek14 8 ζ h.q.hL h.q.hv.1 h.q.ha h.bi h.so h.cz h.pay.pos h.pay.pole.1 av ie la high.eq g0x0 g0x1 y2 d0x0
+   ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek14 9 ζ h.q.hv.1 h.q.ha h.bi h.so h.cz h.pay.pos h.pay.pole.1 av ie la high.eq g0x0 g0x1 y2 d0x0 d0x1
+   ·rcases h.mains60 high with ⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3,d1x4⟩|⟨d1x0,d1x1,d1x2,d1x3,d1x4⟩
+    ·rcases h.cash67 with d2x0|⟨d2x0,d2x1⟩
+     ·exact False.elim (FQ.f1 lp0361fc0bbek0 1 d1x0 d2x0)
+     ·rcases splitGap53 h.q.hp (by decide) (84) with d3x0|d3x0
+      ·exact False.elim (FQ.f6 lp0361fc0bbek4 1 h.q.he.2 h.q.hv.1 h.q.hv.2 h.q.ha lm g0x0 d3x0)
+      ·rcases h.uCases with d4x0|⟨d4x0,d4x1,d4x2,d4x3,d4x4⟩
+       ·rcases splitGap53 h.modT (by decide) (23) with d5x0|d5x0
+        ·rcases step53 w (341) with d6x0|d6x0
+         ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek14 10 ζ h.q.hL h.q.he.1 h.q.hi h.q.ha h.bi h.cz un av high.eq g0x0 g0x1 y2 d0x0 d2x1 d5x0 d6x0
+         ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek14 11 ζ h.q.hL h.bi h.cz h.pay.floor ie lm high.eq high.w2 g0x0 g0x1 y2 d0x0 d2x1 d4x0 d5x0 d6x0
+        ·rcases h.vCases with d6x0|⟨d6x0,d6x1,d6x2,d6x3,d6x4,d6x5⟩
+         ·rcases step53 a (0) with d7x0|d7x0
+          ·rcases step53 w (341) with d8x0|d8x0
+           ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek14 12 ζ h.q.hL h.q.ha h.bi h.cz h.pay.floor ie high.eq g0x0 g0x1 y2 d0x0 d2x1 d4x0 d5x0 d6x0 d8x0
+           ·exact False.elim (FQ.f7 lp0361fc0bbek5 1 h.q.hv.1 ie lm high.eq g0x0 d3x0 d7x0 d8x0)
+          ·rcases splitGap53 h.modT (by decide) (24) with d8x0|d8x0
+           ·rcases step53 e (0) with d9x0|d9x0
+            ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek14 13 ζ h.q.hL h.q.hv.1 h.bi h.cz h.pay.floor ie lm high.eq g0x0 g0x1 y2 d0x0 d4x0 d5x0 d7x0 d9x0
+            ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek14 14 ζ h.q.hL h.q.hv.2 h.bi h.cz lm high.eq g0x0 g0x1 y2 d0x0 d2x1 d3x0 d4x0 d6x0 d8x0 d9x0
+           ·rcases step53 k (180) with d9x0|d9x0
+            ·exact False.elim (FQ.f8 lp0361fc0bbek6 5 h.q.hv.1 h.q.hv.2 ie lm high.eq g0x0 d0x0 d9x0)
+            ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek14 15 ζ h.q.hL h.bi h.cz h.pay.floor ie lm high.eq g0x0 g0x1 y2 d2x1 d3x0 d4x0 d6x0 d7x0 d9x0
+         ·exact False.elim (FQ.f2 lp0361fc0bbek1 4 un d5x0 d6x4)
+       ·rcases splitGap53 h.q.hp (by decide) (85) with d5x0|d5x0
+        ·exact False.elim (FQ.f6 lp0361fc0bbek4 2 h.q.he.2 h.q.hv.1 h.q.hv.2 lm g0x0 d4x2 d5x0)
+        ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek15 0 ζ h.q.hL h.bi h.cz h.pay.floor um uv ie lm high.eq g0x0 g0x1 y2 d0x0 d2x1 d4x2 d5x0
+    ·rcases splitGap53 h.q.hp (by decide) (84) with d2x0|d2x0
+     ·exact False.elim (FQ.f6 lp0361fc0bbek4 1 h.q.he.2 h.q.hv.1 h.q.hv.2 h.q.ha lm g0x0 d2x0)
+     ·rcases h.vCases with d3x0|⟨d3x0,d3x1,d3x2,d3x3,d3x4,d3x5⟩
+      ·rcases step53 r (170) with d4x0|d4x0
+       ·exact False.elim (FQ.f5 lp0361fc0bbek3 0 h.q.ha high.eq g0x0 d1x1 d2x0 d4x0)
+       ·rcases step53 p (158) with d5x0|d5x0
+        ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek15 1 ζ h.q.hL h.q.he.2 h.q.hv.1 h.q.hv.2 h.bi h.cz ut high.eq g0x0 g0x1 y2 d0x0 d1x0 d1x1 d1x3 d5x0
+        ·rcases step53 e (0) with d6x0|d6x0
+         ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek15 2 ζ h.q.hL h.bi h.cz ut ie high.eq g0x0 g0x1 y2 d0x0 d1x0 d1x1 d1x3 d3x0 d4x0 d6x0
+         ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek15 3 ζ h.q.hL h.q.hv.2 h.bi h.cz ut high.eq g0x0 g0x1 y2 d0x0 d1x0 d1x2 d3x0 d4x0 d5x0 d6x0
+      ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek15 4 ζ h.q.hL h.q.hv.2 h.bi h.cz h.pay.pole.1 ie high.eq high.w2 g0x0 g0x1 y2 d0x0 d1x3 d3x0 d3x1 d3x5
+    ·rcases h.vCases with d2x0|⟨d2x0,d2x1,d2x2,d2x3,d2x4,d2x5⟩
+     ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek15 5 ζ h.q.hL h.q.he.2 h.q.ha h.bi h.cz ut lm high.eq g0x0 g0x1 y2 d0x0 d1x0 d1x1 d1x3 d2x0
+     ·exact False.elim (FQ.f6 lp0361fc0bbek4 0 h.q.he.2 h.q.hi high.w2 d1x2 d2x0 d2x1)
+    ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek15 6 ζ h.q.hL h.q.hv.1 h.q.hv.2 h.bi h.cz ut ie lm high.eq g0x0 g0x1 y2 d0x0 d1x0 d1x1 d1x3
+    ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek15 7 ζ h.q.hL h.q.he.2 h.q.hv.1 h.bi h.cz ut ie lm high.eq g0x0 g0x1 y2 d0x0 d1x0 d1x1 d1x3
+  ·have y:=rest (by omega)
+   simp only[Mode53.spec,gSpec45,pSpec45] at y
+   have y2:=restY (by omega)
+   simp only[TSpec62,psiSpec] at y2
+   rcases hb3 g0x0 with d0x0|⟨d0x0,d0x1,d0x2⟩|d0x0
+   ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek15 8 ζ h.q.hL h.q.hv.1 h.q.ha h.bi h.so h.cz h.pay.pos h.pay.pole.1 av ie la high.eq g0x0 g0x1 y2 d0x0
+   ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek15 9 ζ h.bi h.so h.cz h.pay.pos h.pay.pole.1 un av ie lm la high.w2 g0x0 g0x1 y2 d0x0 d0x1
+   ·exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek15 10 ζ h.q.hL h.q.hv.1 h.q.hv.2 h.bi h.cz h.pay.pole.1 h.pay.floor av ie lm high.eq high.w2 g0x0 g0x1 y2 d0x0
+  ·have y:=rest (by omega)
+   simp only[Mode53.spec,gSpec45,pSpec45] at y
+   have y2:=restY (by omega)
+   simp only[TSpec62,psiSpec] at y2
+   exact Int.not_lt.mp fun ζ=>FQ.f16 lp0361fc0bbek15 11 ζ h.q.hL h.q.hv.1 h.q.hv.2 h.q.ha h.bi h.cz h.pay.pos h.pay.pole.1 av ie lm la high.w2 g0x0 g0x1 y2
+end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
+end ProofsLocalPay72PriceProofG12863x311
+
+section ProofsLocalPay71PriceProofG12863x201
+set_option linter.all false
+set_option Elab.async false
+namespace ProximityPrize.SubmissionBinaryLower
+section
+set_option maxHeartbeats 40000000
+set_option maxRecDepth 8000
+private noncomputable def lp2572d9c7d2r0:FQ.R:=.le (.v 0) (.k 0)
+private noncomputable def lp2572d9c7d2r1:FQ.R:=.le (.k 2) (.v 0)
+private noncomputable def lp2572d9c7d2r2:FQ.R:=.le (.mul (2) (.k 128)) (.v 0)
+private noncomputable def lp2572d9c7d2r3:FQ.R:=.eq (.v 0) (.k 128)
+private noncomputable def lp2572d9c7d2r4:FQ.R:=.le (.k 128) (.v 0)
+private noncomputable def lp2572d9c7d2r5:FQ.R:=.le (.mul (4) (.v 0)) (.v 1)
+private noncomputable def lp2572d9c7d2r6:FQ.R:=.le (.v 1) (.k 128)
+private noncomputable def lp2572d9c7d2r7:FQ.R:=.le (.v 1) (.mul (2) (.k 128))
+private noncomputable def lp2572d9c7d2r8:FQ.R:=.le (.v 1) (.mul (3) (.k 128))
+private noncomputable def lp2572d9c7d2r9:FQ.R:=.le (.k 2) (.v 1)
+private noncomputable def lp2572d9c7d2r10:FQ.R:=.le (.sub (.v 1) (.mul (2) (.v 0))) (.mul (4) (.k 0))
+private noncomputable def lp2572d9c7d2r11:FQ.R:=.le (.v 0) (.add (.k 1) (.sub (.v 0) (.v 1)))
+private noncomputable def lp2572d9c7d2r12:FQ.R:=.le (.add (.k 1) (.k 1)) (.v 0)
+private noncomputable def lp2572d9c7d2r13:FQ.R:=.le (.sub (.v 0) (.v 1)) (.mul (2) (.k 0))
+private noncomputable def lp2572d9c7d2r14:FQ.R:=.le (.k 0) (.v 0)
+private noncomputable def lp2572d9c7d2r15:FQ.R:=.le (.v 1) (.k 174)
+private noncomputable def lp2572d9c7d2r16:FQ.R:=.le (.mul (4) (.add (.k 43) (.k 1))) (.sub (.v 1) (.mul (2) (.v 0)))
+private noncomputable def lp2572d9c7d2r17:FQ.R:=.le (.add (.k 174) (.k 1)) (.v 1)
+private noncomputable def lp2572d9c7d2r18:FQ.R:=.le (.sub (.v 1) (.mul (2) (.v 0))) (.mul (4) (.k 43))
+private noncomputable def lp2572d9c7d2r19:FQ.R:=.le (.k 1) (.v 0)
+private noncomputable def lp2572d9c7d2r20:FQ.R:=.le (.v 1) (.k 180)
+private noncomputable def lp2572d9c7d2r21:FQ.R:=.le (.mul (4) (.add (.k 44) (.k 1))) (.sub (.v 1) (.mul (2) (.v 0)))
+private noncomputable def lp2572d9c7d2r22:FQ.R:=.le (.add (.sub (.v 0) (.mul (2) (.v 1))) (.k 1)) (.v 2)
+private noncomputable def lp2572d9c7d2r23:FQ.R:=.le (.v 2) (.sub (.v 0) (.mul (2) (.v 1)))
+private noncomputable def lp2572d9c7d2r24:FQ.R:=.le (.mul (2) (.k 128)) (.mul (4) (.add (.sub (.v 0) (.v 1)) (.v 2)))
+private noncomputable def lp2572d9c7d2r25:FQ.R:=.le (.mul (4) (.add (.sub (.v 0) (.v 1)) (.v 2))) (.k 128)
+private noncomputable def lp2572d9c7d2r26:FQ.R:=.eq (.mul (4) (.add (.sub (.v 0) (.v 1)) (.v 2))) (.mul (2) (.k 128))
+private noncomputable def lp2572d9c7d2r27:FQ.R:=.le (.mul (3) (.k 128)) (.mul (4) (.add (.sub (.v 0) (.v 1)) (.v 2)))
+private noncomputable def lp2572d9c7d2r28:FQ.R:=.le (.k 128) (.v 1)
+private noncomputable def lp2572d9c7d2r29:FQ.R:=.le (.add (.v 2) (.v 0)) (.v 3)
+private noncomputable def lp2572d9c7d2r30:FQ.R:=.ge (.mul (2) (.sub (.mul (3) (.v 4)) (.mul (2) (.v 1)))) (.add (.mul (3) (.sub (.v 5) (.v 2))) (.v 3))
+private noncomputable def lp2572d9c7d2r31:FQ.R:=.le (.mul (2) (.add (.k 42) (.k 1))) (.sub (.v 4) (.v 3))
+private noncomputable def lp2572d9c7d2r32:FQ.R:=.le (.k 3) (.v 5)
+private noncomputable def lp2572d9c7d2r33:FQ.R:=.le (.v 4) (.k 86)
+private noncomputable def lp2572d9c7d2r34:FQ.R:=.le (.v 0) (.k 1)
+private noncomputable def lp2572d9c7d2r35:FQ.R:=.le (.k 0) (.v 1)
+private noncomputable def lp2572d9c7d2r36:FQ.R:=.le (.v 2) (.sub (.add (.mul (2) (.v 3)) (.v 1)) (.mul (4) (.v 4)))
+private noncomputable def lp2572d9c7d2r37:FQ.R:=.le (.sub (.add (.add (.sub (.mul (2) (.v 3)) (.v 2)) (.k 1)) (.v 0)) (.v 5)) (.sub (.add (.mul (3) (.v 0)) (.v 4)) (.mul (2) (.v 1)))
+private noncomputable def lp2572d9c7d2r38:FQ.R:=.eq (.v 4) (.k 1)
+private noncomputable def lp2572d9c7d2r39:FQ.R:=.eq (.v 5) (.k 1)
+private noncomputable def lp2572d9c7d2r40:FQ.R:=.le (.add (.v 2) (.v 1)) (.k 1)
+private noncomputable def lp2572d9c7d2r41:FQ.R:=.le (.k 0) (.v 3)
+private noncomputable def lp2572d9c7d2r42:FQ.R:=.le (.add (.sub (.mul (4) (.v 1)) (.mul (3) (.v 2))) (.v 3)) (.sub (.mul (2) (.v 4)) (.v 5))
+private noncomputable def lp2572d9c7d2r43:FQ.R:=.le (.sub (.mul (2) (.v 5)) (.mul (2) (.v 2))) (.v 6)
+private noncomputable def lp2572d9c7d2r44:FQ.R:=.le (.v 5) (.add (.v 7) (.v 2))
+private noncomputable def lp2572d9c7d2r45:FQ.R:=.eq (.mul (4) (.add (.sub (.v 4) (.v 7)) (.v 5))) (.k 128)
+private noncomputable def lp2572d9c7d2r46:FQ.R:=.le (.add (.add (.sub (.mul (8) (.v 4)) (.mul (4) (.v 5))) (.v 6)) (.v 0)) (.sub (.add (.k 34) (.mul (31) (.v 2))) (.k 1))
+private noncomputable def lp2572d9c7d2r47:FQ.R:=.eq (.mul (4) (.add (.sub (.v 4) (.v 7)) (.v 5))) (.mul (2) (.k 128))
+private noncomputable def lp2572d9c7d2r48:FQ.R:=.le (.mul (3) (.k 128)) (.mul (4) (.add (.sub (.v 4) (.v 7)) (.v 5)))
+private noncomputable def lp2572d9c7d2r49:FQ.R:=.le (.add (.v 1) (.v 0)) (.k 1)
+private noncomputable def lp2572d9c7d2r50:FQ.R:=.le (.k 0) (.v 2)
+private noncomputable def lp2572d9c7d2r51:FQ.R:=.le (.add (.sub (.mul (4) (.v 0)) (.mul (3) (.v 1))) (.v 3)) (.sub (.mul (2) (.v 4)) (.v 5))
+private noncomputable def lp2572d9c7d2r52:FQ.R:=.le (.k 128) (.v 6)
+private noncomputable def lp2572d9c7d2r53:FQ.R:=.le (.add (.v 7) (.k 1)) (.v 5)
+private noncomputable def lp2572d9c7d2r54:FQ.R:=.eq (.v 5) (.sub (.add (.mul (2) (.v 6)) (.v 2)) (.v 7))
+private noncomputable def lp2572d9c7d2r55:FQ.R:=.eq (.mul (4) (.add (.sub (.v 4) (.v 7)) (.v 5))) (.mul (0) (.k 128))
+private noncomputable def lp2572d9c7d2r56:FQ.R:=.eq (.mul (4) (.add (.sub (.v 4) (.v 7)) (.v 5))) (.mul (1) (.k 128))
+private noncomputable def lp2572d9c7d2r57:FQ.R:=.eq (.mul (4) (.add (.sub (.v 4) (.v 7)) (.v 5))) (.mul (3) (.k 128))
+private noncomputable def lp2572d9c7d2r58:FQ.R:=.le (.v 4) (.k 69)
+private noncomputable def lp2572d9c7d2r59:FQ.R:=.eq (.v 5) (.sub (.add (.mul (2) (.v 6)) (.v 8)) (.v 7))
+private noncomputable def lp2572d9c7d2r60:FQ.R:=.le (.sub (.add (.add (.sub (.mul (2) (.v 7)) (.v 5)) (.k 1)) (.v 0)) (.v 8)) (.sub (.add (.mul (3) (.v 0)) (.v 1)) (.mul (2) (.v 2)))
+private noncomputable def lp2572d9c7d2r61:FQ.R:=.eq (.v 3) (.sub (.add (.mul (2) (.v 4)) (.v 5)) (.v 6))
+private noncomputable def lp2572d9c7d2r62:FQ.R:=.eq (.v 4) (.k 128)
+private noncomputable def lp2572d9c7d2r63:FQ.R:=.eq (.mul (4) (.add (.sub (.v 7) (.v 6)) (.v 3))) (.mul (6) (.k 128))
+private noncomputable def lp2572d9c7d2r64:FQ.R:=.le (.k 0) (.sub (.add (.sub (.mul (2) (.v 6)) (.v 3)) (.v 0)) (.v 5))
+private noncomputable def lp2572d9c7d2r65:FQ.R:=.le (.sub (.sub (.sub (.sub (.add (.mul (5) (.add (.add (.sub (.mul (8) (.v 7)) (.mul (4) (.v 3))) (.v 5)) (.v 0))) (.mul (15) (.v 0))) (.mul (42) (.v 2))) (.k 31)) (.mul (15) (.v 5))) (.mul (20) (.sub (.add (.add (.sub (.mul (2) (.v 6)) (.v 3)) (.k 1)) (.v 0)) (.v 5)))) (.mul (2) (.v 8))
+private noncomputable def lp2572d9c7d2r66:FQ.R:=.le (.sub (.v 6) (.v 0)) (.mul (2) (.k 42))
+private noncomputable def lp2572d9c7d2r67:FQ.R:=.le (.v 8) (.k 373)
+private noncomputable def lp2572d9c7d2r68:FQ.R:=.le (.sub (.add (.add (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 7)) (.mul (4) (.v 3))) (.v 5)) (.v 0))) (.mul (4) (.v 8))) (.mul (10) (.v 2))) (.mul (48) (.v 1))) (.k 28)) (.v 9)
+private noncomputable def lp2572d9c7d2r69:FQ.R:=.le (.mul (2) (.add (.k 42) (.k 1))) (.sub (.v 6) (.v 0))
+private noncomputable def lp2572d9c7d2r70:FQ.R:=.le (.sub (.v 8) (.mul (2) (.v 2))) (.mul (4) (.k 42))
+private noncomputable def lp2572d9c7d2r71:FQ.R:=.le (.v 9) (.k 146)
+private noncomputable def lp2572d9c7d2r72:FQ.R:=.le (.v 5) (.k 1)
+private noncomputable def lp2572d9c7d2r73:FQ.R:=.ge (.mul (2) (.sub (.mul (3) (.v 4)) (.mul (2) (.v 5)))) (.add (.mul (3) (.sub (.v 6) (.v 2))) (.v 3))
+private noncomputable def lp2572d9c7d2r74:FQ.R:=.eq (.v 7) (.sub (.add (.mul (2) (.v 5)) (.v 6)) (.v 4))
+private noncomputable def lp2572d9c7d2r75:FQ.R:=.le (.mul (5) (.v 7)) (.add (.add (.sub (.add (.mul (4) (.v 5)) (.mul (4) (.v 4))) (.mul (2) (.v 3))) (.mul (5) (.v 2))) (.k 2))
+private noncomputable def lp2572d9c7d2r76:FQ.R:=.eq (.v 5) (.k 128)
+private noncomputable def lp2572d9c7d2r77:FQ.R:=.eq (.mul (4) (.add (.sub (.v 8) (.v 4)) (.v 7))) (.mul (6) (.k 128))
+private noncomputable def lp2572d9c7d2r78:FQ.R:=.le (.sub (.add (.add (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 8)) (.mul (4) (.v 7))) (.v 6)) (.v 3))) (.mul (4) (.v 9))) (.mul (10) (.v 1))) (.mul (48) (.v 2))) (.k 28)) (.v 10)
+private noncomputable def lp2572d9c7d2r79:FQ.R:=.le (.sub (.v 9) (.mul (2) (.v 1))) (.mul (4) (.k 42))
+private noncomputable def lp2572d9c7d2r80:FQ.R:=.le (.v 10) (.k 146)
+private noncomputable def lp2572d9c7d2r81:FQ.R:=.le (.v 8) (.k 106)
+private noncomputable def lp2572d9c7d2r82:FQ.R:=.lt (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul (24119753800) (.sub (.v 0) (.v 1))) (.mul (22821408159) (.v 1))) (.mul (-25096510666) (.v 2))) (.mul (4911151660) (.v 3))) (.mul (15563350517) (.sub (.v 4) (.v 5)))) (.mul (-20474486177) (.v 6))) (.mul (-3754668539) (.sub (.v 7) (.v 5)))) (.mul (567838602) (.v 8))) (.mul (456632531) (.v 9))) (.mul (677170546) (.v 10))) (.mul (100) (.v 11))) (.mul (840560609) (.v 12))) (.mul (59803153) (.v 13))) (.mul (759257675) (.v 14))) (.k 0)
+private noncomputable def lp2572d9c7d2r83:FQ.R:=.le (.k 0) (.v 8)
+private noncomputable def lp2572d9c7d2r84:FQ.R:=.le (.sub (.sub (.mul (2) (.v 7)) (.v 4)) (.mul (6) (.v 0))) (.mul (4) (.v 3))
+private noncomputable def lp2572d9c7d2r85:FQ.R:=.le (.v 1) (.v 0)
+private noncomputable def lp2572d9c7d2r86:FQ.R:=.le (.k 0) (.v 11)
+private noncomputable def lp2572d9c7d2r87:FQ.R:=.le (.k 0) (.v 9)
+private noncomputable def lp2572d9c7d2r88:FQ.R:=.le (.k 0) (.v 10)
+private noncomputable def lp2572d9c7d2r89:FQ.R:=.le (.k 0) (.v 5)
+private noncomputable def lp2572d9c7d2r90:FQ.R:=.le (.add (.v 6) (.v 5)) (.add (.v 4) (.v 0))
+private noncomputable def lp2572d9c7d2r91:FQ.R:=.le (.add (.add (.v 6) (.mul (2) (.v 2))) (.mul (2) (.v 5))) (.v 4)
+private noncomputable def lp2572d9c7d2r92:FQ.R:=.le (.add (.v 6) (.mul (2) (.v 2))) (.add (.sub (.v 4) (.v 7)) (.v 0))
+private noncomputable def lp2572d9c7d2r93:FQ.R:=.eq (.add (.sub (.v 3) (.v 4)) (.v 7)) (.k 0)
+private noncomputable def lp2572d9c7d2r94:FQ.R:=.le (.k 0) (.v 12)
+private noncomputable def lp2572d9c7d2r95:FQ.R:=.le (.k 0) (.v 13)
+private noncomputable def lp2572d9c7d2r96:FQ.R:=.le (.k 0) (.v 14)
+private noncomputable def lp2572d9c7d2r97:FQ.R:=.le (.k 128) (.v 11)
+private noncomputable def lp2572d9c7d2r98:FQ.R:=.le (.mul (0) (.k 128)) (.v 14)
+private noncomputable def lp2572d9c7d2r99:FQ.R:=.le (.neg (.k 128)) (.v 12)
+private noncomputable def lp2572d9c7d2r100:FQ.R:=.le (.add (.v 0) (.v 2)) (.k 1)
+private noncomputable def lp2572d9c7d2r101:FQ.R:=.le (.k 0) (.v 4)
+private noncomputable def lp2572d9c7d2r102:FQ.R:=.le (.mul (2) (.v 5)) (.v 10)
+private noncomputable def lp2572d9c7d2r103:FQ.R:=.le (.sub (.mul (5) (.sub (.sub (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.k 34)) (.mul (31) (.v 0)))) (.mul (40) (.v 4))) (.mul (3) (.add (.add (.v 9) (.mul (8) (.v 10))) (.mul (4) (.v 5))))
+private noncomputable def lp2572d9c7d2r104:FQ.R:=.le (.add (.add (.v 6) (.v 0)) (.v 2)) (.k 1)
+private noncomputable def lp2572d9c7d2r105:FQ.R:=.eq (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.k 128)
+private noncomputable def lp2572d9c7d2r106:FQ.R:=.le (.mul (-4) (.k 128)) (.v 13)
+private noncomputable def lp2572d9c7d2r107:FQ.R:=.le (.v 10) (.k 0)
+private noncomputable def lp2572d9c7d2r108:FQ.R:=.le (.add (.v 2) (.v 5)) (.k 1)
+private noncomputable def lp2572d9c7d2r109:FQ.R:=.le (.v 5) (.add (.v 3) (.v 0))
+private noncomputable def lp2572d9c7d2r110:FQ.R:=.le (.mul (2) (.v 2)) (.add (.v 3) (.v 0))
+private noncomputable def lp2572d9c7d2r111:FQ.R:=.le (.k 0) (.add (.add (.v 3) (.v 7)) (.v 0))
+private noncomputable def lp2572d9c7d2r112:FQ.R:=.le (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.neg (.k 128))
+private noncomputable def lp2572d9c7d2r113:FQ.R:=.le (.mul (3) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7)))) (.v 13)
+private noncomputable def lp2572d9c7d2r114:FQ.R:=.le (.mul (-2) (.k 128)) (.v 14)
+private noncomputable def lp2572d9c7d2r115:FQ.R:=.le (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (-2) (.k 128))
+private noncomputable def lp2572d9c7d2r116:FQ.R:=.le (.add (.mul (-6) (.k 128)) (.mul (1) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))))) (.v 14)
+private noncomputable def lp2572d9c7d2r117:FQ.R:=.le (.v 15) (.add (.add (.mul (2) (.v 4)) (.v 0)) (.k 1))
+private noncomputable def lp2572d9c7d2r118:FQ.R:=.le (.mul (-3) (.k 128)) (.v 14)
+private noncomputable def lp2572d9c7d2r119:FQ.R:=.le (.v 3) (.sub (.v 15) (.mul (2) (.v 7)))
+private noncomputable def lp2572d9c7d2r120:FQ.R:=.le (.k 0) (.v 6)
+private noncomputable def lp2572d9c7d2r121:FQ.R:=.le (.add (.v 4) (.mul (2) (.v 7))) (.mul (2) (.v 15))
+private noncomputable def lp2572d9c7d2r122:FQ.R:=.le (.sub (.sub (.sub (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 15)) (.v 6))) (.mul (42) (.v 0))) (.k 16)) (.mul (15) (.v 15))) (.mul (20) (.sub (.add (.k 3) (.v 2)) (.mul (2) (.v 0))))) (.mul (2) (.v 9))
+private noncomputable def lp2572d9c7d2r123:FQ.R:=.le (.v 15) (.k 1)
+private noncomputable def lp2572d9c7d2r124:FQ.R:=.le (.k 0) (.add (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 15)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 21)) (.mul (15) (.v 15))) (.mul (20) (.sub (.add (.mul (3) (.sub (.k 1) (.v 6))) (.v 2)) (.mul (2) (.v 0)))))
+private noncomputable def lp2572d9c7d2r125:FQ.R:=.le (.k 0) (.add (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 15)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 21)) (.mul (15) (.v 15))) (.mul (20) (.sub (.add (.add (.v 15) (.mul (3) (.sub (.k 1) (.v 6)))) (.v 6)) (.mul (4) (.v 7)))))
+private noncomputable def lp2572d9c7d2r126:FQ.R:=.le (.k 0) (.add (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 15)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 21)) (.mul (15) (.v 15))) (.mul (20) (.sub (.add (.add (.mul (2) (.sub (.k 1) (.v 6))) (.v 4)) (.k 1)) (.mul (2) (.v 7)))))
+private noncomputable def lp2572d9c7d2r127:FQ.R:=.le (.k 0) (.add (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 15)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 21)) (.mul (15) (.v 15))) (.mul (20) (.add (.sub (.add (.sub (.mul (3) (.v 4)) (.mul (2) (.v 15))) (.mul (2) (.sub (.k 1) (.v 6)))) (.v 6)) (.k 1))))
+private noncomputable def lp2572d9c7d2r128:FQ.R:=.le (.k 0) (.add (.mul (6) (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 15)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 21)) (.mul (15) (.v 15)))) (.mul (20) (.add (.add (.sub (.add (.add (.sub (.neg (.v 15)) (.mul (12) (.v 7))) (.mul (8) (.v 4))) (.mul (10) (.sub (.k 1) (.v 6)))) (.mul (3) (.v 6))) (.v 0)) (.k 8))))
+private noncomputable def lp2572d9c7d2r129:FQ.R:=.le (.k 0) (.add (.mul (12) (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 15)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 21)) (.mul (15) (.v 15)))) (.mul (20) (.add (.sub (.add (.add (.sub (.mul (-4) (.v 15)) (.mul (20) (.v 7))) (.mul (16) (.v 4))) (.mul (19) (.sub (.k 1) (.v 6)))) (.mul (7) (.v 6))) (.k 16))))
+private noncomputable def lp2572d9c7d2r130:FQ.R:=.le (.v 7) (.add (.v 4) (.v 0))
+private noncomputable def lp2572d9c7d2r131:FQ.R:=.le (.sub (.sub (.sub (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 15)) (.v 6))) (.mul (42) (.v 0))) (.k 16)) (.mul (15) (.v 15))) (.mul (20) (.sub (.add (.v 15) (.k 3)) (.mul (4) (.v 7))))) (.mul (2) (.v 9))
+private noncomputable def lp2572d9c7d2r132:FQ.R:=.le (.k 0) (.add (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 15)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 31)) (.mul (15) (.v 15))) (.mul (20) (.sub (.add (.mul (3) (.sub (.k 1) (.v 6))) (.v 2)) (.mul (2) (.v 0)))))
+private noncomputable def lp2572d9c7d2r133:FQ.R:=.le (.v 6) (.k 0)
+private noncomputable def lp2572d9c7d2r134:FQ.R:=.le (.k 0) (.add (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 15)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 31)) (.mul (15) (.v 15))) (.mul (20) (.sub (.add (.add (.mul (2) (.sub (.k 1) (.v 6))) (.v 4)) (.k 1)) (.mul (2) (.v 7)))))
+private noncomputable def lp2572d9c7d2r135:FQ.R:=.le (.k 0) (.add (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 15)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 31)) (.mul (15) (.v 15))) (.mul (20) (.add (.sub (.add (.sub (.mul (3) (.v 4)) (.mul (2) (.v 15))) (.mul (2) (.sub (.k 1) (.v 6)))) (.v 6)) (.k 1))))
+private noncomputable def lp2572d9c7d2r136:FQ.R:=.le (.k 0) (.add (.mul (6) (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 15)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 31)) (.mul (15) (.v 15)))) (.mul (20) (.add (.add (.sub (.add (.add (.sub (.neg (.v 15)) (.mul (12) (.v 7))) (.mul (8) (.v 4))) (.mul (10) (.sub (.k 1) (.v 6)))) (.mul (3) (.v 6))) (.v 0)) (.k 8))))
+private noncomputable def lp2572d9c7d2r137:FQ.R:=.le (.k 0) (.add (.mul (12) (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 15)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 31)) (.mul (15) (.v 15)))) (.mul (20) (.add (.sub (.add (.add (.sub (.mul (-4) (.v 15)) (.mul (20) (.v 7))) (.mul (16) (.v 4))) (.mul (19) (.sub (.k 1) (.v 6)))) (.mul (7) (.v 6))) (.k 16))))
+private noncomputable def lp2572d9c7d2r138:FQ.R:=.le (.v 15) (.mul (2) (.v 4))
+private noncomputable def lp2572d9c7d2r139:FQ.R:=.le (.v 6) (.v 4)
+private noncomputable def lp2572d9c7d2r140:FQ.R:=.le (.k 0) (.add (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 15)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 31)) (.mul (15) (.v 15))) (.mul (20) (.sub (.add (.add (.v 15) (.mul (3) (.sub (.k 1) (.v 6)))) (.v 6)) (.mul (4) (.v 7)))))
+private noncomputable def lp2572d9c7d2r141:FQ.R:=.le (.sub (.sub (.sub (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 15)) (.v 6))) (.mul (42) (.v 0))) (.k 16)) (.mul (15) (.v 15))) (.mul (20) (.add (.sub (.mul (3) (.v 4)) (.mul (2) (.v 15))) (.k 3)))) (.mul (2) (.v 9))
+private noncomputable def lp2572d9c7d2r142:FQ.R:=.le (.sub (.sub (.sub (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 15)) (.v 6))) (.mul (42) (.v 0))) (.k 16)) (.mul (15) (.v 15))) (.mul (10) (.add (.sub (.sub (.mul (7) (.v 15)) (.mul (12) (.v 7))) (.mul (4) (.v 4))) (.k 3)))) (.mul (2) (.v 9))
+private noncomputable def lp2572d9c7d2r143:FQ.R:=.le (.sub (.sub (.sub (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 15)) (.v 6))) (.mul (42) (.v 0))) (.k 16)) (.mul (15) (.v 15))) (.mul (20) (.add (.sub (.sub (.mul (3) (.v 15)) (.mul (5) (.v 7))) (.mul (2) (.v 4))) (.k 1)))) (.mul (2) (.v 9))
+private noncomputable def lp2572d9c7d2r144:FQ.R:=.le (.add (.add (.sub (.sub (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.k 34)) (.mul (31) (.v 0))) (.v 15)) (.v 6)) (.v 9)
+private noncomputable def lp2572d9c7d2r145:FQ.R:=.le (.add (.v 2) (.mul (3) (.v 5))) (.v 15)
+private noncomputable def lp2572d9c7d2r146:FQ.R:=.le (.sub (.add (.add (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 15)) (.v 6))) (.mul (4) (.v 10))) (.mul (10) (.v 5))) (.mul (48) (.v 0))) (.k 28)) (.v 9)
+private noncomputable def lp2572d9c7d2r147:FQ.R:=.le (.sub (.mul (2) (.v 7)) (.mul (2) (.v 0))) (.v 15)
+private noncomputable def lp2572d9c7d2r148:FQ.R:=.eq (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (2) (.k 128))
+private noncomputable def lp2572d9c7d2r149:FQ.R:=.le (.mul (-8) (.k 128)) (.v 13)
+private noncomputable def lp2572d9c7d2r150:FQ.R:=.le (.mul (-6) (.k 128)) (.v 14)
+private noncomputable def lp2572d9c7d2r151:FQ.R:=.le (.sub (.add (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 15)) (.v 6))) (.mul (40) (.v 4))) (.mul (10) (.v 15))) (.k 2)) (.mul (3) (.add (.add (.v 9) (.k 34)) (.mul (31) (.v 0))))
+private noncomputable def lp2572d9c7d2r152:FQ.R:=.le (.v 6) (.k 1)
+private noncomputable def lp2572d9c7d2r153:FQ.R:=.le (.mul (3) (.k 128)) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7)))
+private noncomputable def lp2572d9c7d2r154:FQ.R:=.le (.mul (-12) (.k 128)) (.v 13)
+private noncomputable def lp2572d9c7d2r155:FQ.R:=.lt (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul (24119753800) (.sub (.v 0) (.v 1))) (.mul (22821408159) (.v 1))) (.mul (-25096510666) (.v 2))) (.mul (4911151660) (.v 3))) (.mul (15563350517) (.sub (.v 4) (.v 5)))) (.mul (-20474486177) (.v 6))) (.mul (-3754668539) (.sub (.v 7) (.v 5)))) (.mul (567838602) (.v 8))) (.mul (30000005000) (.v 6))) (.mul (456632531) (.v 9))) (.mul (677170546) (.v 10))) (.mul (-8456010864) (.v 11))) (.mul (100) (.v 12))) (.mul (840560609) (.v 13))) (.mul (59803153) (.v 14))) (.mul (759257675) (.v 15))) (.k 0)
+private noncomputable def lp2572d9c7d2r156:FQ.R:=.le (.neg (.k 128)) (.v 13)
+private noncomputable def lp2572d9c7d2r157:FQ.R:=.le (.add (.sub (.mul (4) (.v 2)) (.mul (3) (.v 0))) (.v 1)) (.sub (.mul (2) (.v 3)) (.v 7))
+private noncomputable def lp2572d9c7d2r158:FQ.R:=.le (.sub (.v 11) (.k 128)) (.v 8)
+private noncomputable def lp2572d9c7d2r159:FQ.R:=.le (.add (.v 0) (.v 2)) (.v 6)
+private noncomputable def lp2572d9c7d2r160:FQ.R:=.le (.add (.mul (-12) (.k 128)) (.mul (3) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))))) (.v 14)
+private noncomputable def lp2572d9c7d2r161:FQ.R:=.le (.sub (.mul (2) (.v 11)) (.v 0)) (.v 4)
+private noncomputable def lp2572d9c7d2r162:FQ.R:=.le (.add (.mul (-6) (.k 128)) (.mul (1) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))))) (.v 15)
+private noncomputable def lp2572d9c7d2r163:FQ.R:=.le (.mul (-12) (.k 128)) (.v 14)
+private noncomputable def lp2572d9c7d2r164:FQ.R:=.le (.mul (-6) (.k 128)) (.v 15)
+private noncomputable def lp2572d9c7d2r165:FQ.R:=.le (.mul (2) (.k 128)) (.v 11)
+private noncomputable def lp2572d9c7d2r166:FQ.R:=.eq (.v 8) (.v 11)
+private noncomputable def lp2572d9c7d2r167:FQ.R:=.eq (.v 11) (.mul (3) (.k 128))
+private noncomputable def lp2572d9c7d2r168:FQ.R:=.le (.mul (2) (.v 11)) (.mul (3) (.v 8))
+private noncomputable def lp2572d9c7d2r169:FQ.R:=.le (.mul (4) (.k 128)) (.v 11)
+private noncomputable def lp2572d9c7d2r170:FQ.R:=.le (.mul (4) (.k 128)) (.v 8)
+private noncomputable def lp2572d9c7d2r171:FQ.R:=.le (.v 6) (.sub (.add (.sub (.sub (.add (.sub (.mul (2) (.v 3)) (.v 7)) (.mul (4) (.v 0))) (.mul (4) (.v 2))) (.v 1)) (.v 4)) (.v 7))
+private noncomputable def lp2572d9c7d2r172:FQ.R:=.le (.v 11) (.v 4)
+private noncomputable def lp2572d9c7d2r173:FQ.R:=.le (.add (.k 128) (.v 6)) (.v 4)
+private noncomputable def lp2572d9c7d2r174:FQ.R:=.le (.mul (2) (.k 128)) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7)))
+private noncomputable def lp2572d9c7d2r175:FQ.R:=.le (.sub (.mul (3) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7)))) (.mul (15) (.k 128))) (.v 14)
+private noncomputable def lp2572d9c7d2r176:FQ.R:=.le (.mul (2) (.v 5)) (.add (.v 4) (.v 0))
+private noncomputable def lp2572d9c7d2r177:FQ.R:=.le (.mul (3) (.v 7)) (.sub (.add (.mul (2) (.v 4)) (.mul (3) (.v 0))) (.mul (4) (.v 2)))
+private noncomputable def lp2572d9c7d2r178:FQ.R:=.le (.mul (2) (.v 2)) (.v 4)
+private noncomputable def lp2572d9c7d2r179:FQ.R:=.eq (.v 11) (.k 128)
+private noncomputable def lp2572d9c7d2r180:FQ.R:=.le (.mul (4) (.k 128)) (.v 13)
+private noncomputable def lp2572d9c7d2r181:FQ.R:=.le (.mul (9) (.k 128)) (.v 14)
+private noncomputable def lp2572d9c7d2r182:FQ.R:=.le (.mul (6) (.k 128)) (.v 15)
+private noncomputable def lp2572d9c7d2r183:FQ.R:=.eq (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (3) (.k 128))
+private noncomputable def lp2572d9c7d2r184:FQ.R:=.le (.mul (-4) (.k 128)) (.v 15)
+private noncomputable def lp2572d9c7d2r185:FQ.R:=.le (.mul (2) (.add (.k 57) (.k 1))) (.sub (.v 4) (.v 6))
+private noncomputable def lp2572d9c7d2r186:FQ.R:=.le (.v 5) (.k 0)
+private noncomputable def lp2572d9c7d2r187:FQ.R:=.le (.mul (4) (.add (.k 0) (.k 1))) (.sub (.v 10) (.mul (2) (.v 5)))
+private noncomputable def lp2572d9c7d2r188:FQ.R:=.le (.v 7) (.k 141)
+private noncomputable def lp2572d9c7d2r189:FQ.R:=.le (.add (.k 141) (.k 1)) (.v 7)
+private noncomputable def lp2572d9c7d2r190:FQ.R:=.eq (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (5) (.k 128))
+private noncomputable def lp2572d9c7d2r191:FQ.R:=.le (.mul (0) (.k 128)) (.v 15)
+private noncomputable def lp2572d9c7d2r192:FQ.R:=.le (.add (.k 89) (.k 1)) (.v 4)
+private noncomputable def lp2572d9c7d2r193:FQ.R:=.le (.v 3) (.k 83)
+private noncomputable def lp2572d9c7d2r194:FQ.R:=.le (.k 0) (.v 16)
+private noncomputable def lp2572d9c7d2r195:FQ.R:=.le (.add (.v 2) (.mul (3) (.v 5))) (.v 16)
+private noncomputable def lp2572d9c7d2r196:FQ.R:=.le (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.k 0)
+private noncomputable def lp2572d9c7d2r197:FQ.R:=.le (.add (.mul (2) (.v 11)) (.v 16)) (.add (.v 7) (.v 4))
+private noncomputable def lp2572d9c7d2r198:FQ.R:=.le (.add (.add (.sub (.sub (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.k 34)) (.mul (31) (.v 0))) (.v 16)) (.v 6)) (.v 9)
+private noncomputable def lp2572d9c7d2r199:FQ.R:=.le (.v 7) (.v 4)
+private noncomputable def lp2572d9c7d2r200:FQ.R:=.le (.mul (5) (.k 128)) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7)))
+private noncomputable def lp2572d9c7d2r201:FQ.R:=.le (.mul (-4) (.k 128)) (.v 14)
+private noncomputable def lp2572d9c7d2r202:FQ.R:=.le (.mul (7) (.k 128)) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7)))
+private noncomputable def lp2572d9c7d2r203:FQ.R:=.le (.mul (-5) (.k 128)) (.v 14)
+private noncomputable def lp2572d9c7d2r204:FQ.R:=.le (.sub (.mul (4) (.v 11)) (.mul (2) (.add (.v 4) (.v 0)))) (.v 16)
+private noncomputable def lp2572d9c7d2r205:FQ.R:=.le (.v 16) (.k 128)
+private noncomputable def lp2572d9c7d2r206:FQ.R:=.le (.mul (2) (.k 128)) (.v 13)
+private noncomputable def lp2572d9c7d2r207:FQ.R:=.le (.mul (2) (.k 128)) (.v 14)
+private noncomputable def lp2572d9c7d2r208:FQ.R:=.le (.v 16) (.mul (2) (.k 128))
+private noncomputable def lp2572d9c7d2r209:FQ.R:=.le (.v 16) (.sub (.mul (4) (.v 11)) (.k 128))
+private noncomputable def lp2572d9c7d2r210:FQ.R:=.le (.add (.v 6) (.v 1)) (.add (.add (.sub (.sub (.add (.sub (.mul (2) (.v 3)) (.v 7)) (.mul (3) (.v 0))) (.mul (4) (.v 2))) (.v 1)) (.v 16)) (.v 0))
+private noncomputable def lp2572d9c7d2r211:FQ.R:=.le (.add (.v 4) (.k 1)) (.v 7)
+private noncomputable def lp2572d9c7d2r212:FQ.R:=.eq (.v 7) (.sub (.add (.mul (2) (.v 11)) (.v 16)) (.v 4))
+private noncomputable def lp2572d9c7d2r213:FQ.R:=.le (.mul (-9) (.k 128)) (.v 14)
+private noncomputable def lp2572d9c7d2r214:FQ.R:=.le (.sub (.v 4) (.v 6)) (.mul (2) (.k 57))
+private noncomputable def lp2572d9c7d2r215:FQ.R:=.le (.add (.k 69) (.k 1)) (.v 3)
+private noncomputable def lp2572d9c7d2r216:FQ.R:=.le (.v 16) (.k 1)
+private noncomputable def lp2572d9c7d2r217:FQ.R:=.le (.k 2) (.v 16)
+private noncomputable def lp2572d9c7d2r218:FQ.R:=.le (.k 2) (.v 10)
+private noncomputable def lp2572d9c7d2r219:FQ.R:=.le (.k 3) (.v 16)
+private noncomputable def lp2572d9c7d2r220:FQ.R:=.eq (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (4) (.k 128))
+private noncomputable def lp2572d9c7d2r221:FQ.R:=.le (.mul (-2) (.k 128)) (.v 15)
+private noncomputable def lp2572d9c7d2r222:FQ.R:=.le (.v 4) (.k 89)
+private noncomputable def lp2572d9c7d2r223:FQ.R:=.le (.v 2) (.k 0)
+private noncomputable def lp2572d9c7d2r224:FQ.R:=.le (.v 16) (.k 0)
+private noncomputable def lp2572d9c7d2r225:FQ.R:=.le (.add (.k 0) (.k 1)) (.v 16)
+private noncomputable def lp2572d9c7d2r226:FQ.R:=.le (.add (.k 83) (.k 1)) (.v 3)
+private noncomputable def lp2572d9c7d2r227:FQ.R:=.eq (.v 2) (.k 1)
+private noncomputable def lp2572d9c7d2r228:FQ.R:=.eq (.v 16) (.k 1)
+private noncomputable def lp2572d9c7d2r229:FQ.R:=.ge (.mul (2) (.sub (.mul (3) (.v 4)) (.mul (2) (.v 11)))) (.add (.mul (3) (.sub (.v 16) (.v 0))) (.v 6))
+private noncomputable def lp2572d9c7d2r230:FQ.R:=.le (.v 7) (.sub (.add (.mul (2) (.v 4)) (.v 0)) (.mul (4) (.v 2)))
+private noncomputable def lp2572d9c7d2r231:FQ.R:=.eq (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (6) (.k 128))
+private noncomputable def lp2572d9c7d2r232:FQ.R:=.le (.sub (.add (.add (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 16)) (.v 6))) (.mul (4) (.v 10))) (.mul (10) (.v 5))) (.mul (48) (.v 0))) (.k 28)) (.v 9)
+private noncomputable def lp2572d9c7d2r233:FQ.R:=.le (.mul (-3) (.k 128)) (.v 15)
+private noncomputable def lp2572d9c7d2r234:FQ.R:=.le (.sub (.v 4) (.v 6)) (.mul (2) (.k 42))
+private noncomputable def lp2572d9c7d2r235:FQ.R:=.le (.sub (.v 10) (.mul (2) (.v 5))) (.mul (4) (.k 42))
+private noncomputable def lp2572d9c7d2r236:FQ.R:=.le (.add (.k 106) (.k 1)) (.v 3)
+private noncomputable def lp2572d9c7d2r237:FQ.R:=.le (.mul (5) (.v 7)) (.add (.add (.sub (.add (.mul (4) (.v 11)) (.mul (4) (.v 4))) (.mul (2) (.v 6))) (.mul (5) (.v 0))) (.k 2))
+private noncomputable def lp2572d9c7d2r238:FQ.R:=.le (.mul (2) (.add (.k 42) (.k 1))) (.sub (.v 4) (.v 6))
+private noncomputable def lp2572d9c7d2r239:FQ.R:=.le (.v 3) (.k 106)
+private noncomputable def lp2572d9c7d2r240:FQ.R:=.le (.sub (.v 10) (.mul (2) (.v 5))) (.mul (4) (.k 43))
+private noncomputable def lp2572d9c7d2r241:FQ.R:=.le (.mul (4) (.add (.k 43) (.k 1))) (.sub (.v 10) (.mul (2) (.v 5)))
+private noncomputable def lp2572d9c7d2r242:FQ.R:=.le (.sub (.v 4) (.v 6)) (.mul (2) (.k 43))
+private noncomputable def lp2572d9c7d2r243:FQ.R:=.le (.sub (.v 10) (.mul (2) (.v 5))) (.mul (4) (.k 44))
+private noncomputable def lp2572d9c7d2r244:FQ.R:=.le (.add (.k 180) (.k 1)) (.v 10)
+private noncomputable def lp2572d9c7d2r245:FQ.R:=.le (.add (.k 86) (.k 1)) (.v 4)
+private noncomputable def lp2572d9c7d2r246:FQ.R:=.le (.mul (2) (.add (.k 43) (.k 1))) (.sub (.v 4) (.v 6))
+private noncomputable def lp2572d9c7d2r247:FQ.R:=.le (.sub (.add (.mul (3) (.v 6)) (.v 2)) (.mul (2) (.v 0))) (.sub (.add (.add (.sub (.mul (2) (.v 4)) (.v 7)) (.k 1)) (.v 6)) (.v 16))
+private noncomputable def lp2572d9c7d2r248:FQ.R:=.le (.add (.k 373) (.k 1)) (.v 9)
+private noncomputable def lp2572d9c7d2r249:FQ.R:=.le (.k 0) (.sub (.add (.sub (.mul (2) (.v 4)) (.v 7)) (.v 6)) (.v 16))
+private noncomputable def lp2572d9c7d2r250:FQ.R:=.le (.sub (.sub (.sub (.sub (.add (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 16)) (.v 6))) (.mul (15) (.v 6))) (.mul (42) (.v 0))) (.k 31)) (.mul (15) (.v 16))) (.mul (20) (.sub (.add (.add (.sub (.mul (2) (.v 4)) (.v 7)) (.k 1)) (.v 6)) (.v 16)))) (.mul (2) (.v 9))
+private noncomputable def lp2572d9c7d2r251:FQ.R:=.le (.v 9) (.k 399)
+private noncomputable def lp2572d9c7d2r252:FQ.R:=.le (.add (.k 399) (.k 1)) (.v 9)
+private noncomputable def lp2572d9c7d2r253:FQ.R:=.le (.k 2) (.sub (.add (.mul (3) (.v 6)) (.v 2)) (.mul (2) (.v 0)))
+private noncomputable def lp2572d9c7d2r254:FQ.R:=.le (.sub (.sub (.sub (.sub (.add (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 16)) (.v 6))) (.mul (15) (.v 6))) (.mul (42) (.v 0))) (.k 31)) (.mul (15) (.v 16))) (.mul (20) (.sub (.add (.mul (3) (.v 6)) (.v 2)) (.mul (2) (.v 0))))) (.mul (2) (.v 9))
+private noncomputable def lp2572d9c7d2r255:FQ.R:=.le (.sub (.add (.add (.sub (.mul (2) (.v 4)) (.v 7)) (.k 1)) (.v 6)) (.v 16)) (.k 0)
+private noncomputable def lp2572d9c7d2r256:FQ.R:=.le (.sub (.sub (.add (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 16)) (.v 6))) (.mul (35) (.v 6))) (.k 25)) (.mul (21) (.v 0))) (.v 9)
+private noncomputable def lp2572d9c7d2r257:FQ.R:=.le (.mul (-8) (.k 128)) (.v 14)
+private noncomputable def lp2572d9c7d2r258:FQ.R:=.le (.mul (8) (.k 128)) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7)))
+private noncomputable def lp2572d9c7d2r259:FQ.R:=.eq (.v 11) (.mul (2) (.k 128))
+private noncomputable def lp2572d9c7d2r260:FQ.R:=.le (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (9) (.k 128))
+private noncomputable def lp2572d9c7d2r261:FQ.R:=.eq (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (10) (.k 128))
+private noncomputable def lp2572d9c7d2r262:FQ.R:=.le (.mul (11) (.k 128)) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7)))
+private noncomputable def lp2572d9c7d2r263:FQ.R:=.le (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (15) (.k 128))
+private noncomputable def lp2572d9c7d2r264:FQ.R:=.eq (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (16) (.k 128))
+private noncomputable def lp2572d9c7d2r265:FQ.R:=.le (.mul (17) (.k 128)) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7)))
+private noncomputable def lp2572d9c7d2r266:FQ.R:=.le (.mul (4) (.sub (.sub (.add (.v 16) (.mul (2) (.v 11))) (.v 7)) (.v 4))) (.v 17)
+private noncomputable def lp2572d9c7d2r267:FQ.R:=.le (.v 17) (.k 128)
+private noncomputable def lp2572d9c7d2r268:FQ.R:=.le (.v 17) (.mul (2) (.k 128))
+private noncomputable def lp2572d9c7d2r269:FQ.R:=.le (.v 17) (.mul (3) (.k 128))
+private noncomputable def lp2572d9c7d2r270:FQ.R:=.le (.sub (.v 17) (.k 128)) (.v 13)
+private noncomputable def lp2572d9c7d2r271:FQ.R:=.le (.sub (.v 16) (.k 128)) (.v 13)
+private noncomputable def lp2572d9c7d2r272:FQ.R:=.le (.add (.mul (-2) (.k 128)) (.mul (2) (.v 16))) (.v 15)
+private noncomputable def lp2572d9c7d2r273:FQ.R:=.le (.add (.mul (-3) (.k 128)) (.mul (3) (.v 17))) (.v 14)
+private noncomputable def lp2572d9c7d2r274:FQ.R:=.le (.sub (.mul (4) (.v 11)) (.mul (2) (.add (.v 4) (.v 0)))) (.v 17)
+private noncomputable def lp2572d9c7d2r275:FQ.R:=.le (.mul (4) (.v 11)) (.v 13)
+private noncomputable def lp2572d9c7d2r276:FQ.R:=.eq (.v 3) (.sub (.v 4) (.v 7))
+private noncomputable def lp2572d9c7d2r277:FQ.R:=.le (.add (.mul (-2) (.k 128)) (.mul (2) (.v 17))) (.v 15)
+private noncomputable def lp2572d9c7d2r278:FQ.R:=.le (.add (.mul (-3) (.k 128)) (.mul (3) (.v 18))) (.v 14)
+private noncomputable def lp2572d9c7d2r279:FQ.R:=.le (.mul (4) (.sub (.sub (.add (.v 16) (.mul (2) (.v 11))) (.v 7)) (.v 4))) (.v 18)
+private noncomputable def lp2572d9c7d2r280:FQ.R:=.le (.sub (.v 18) (.k 128)) (.v 13)
+private noncomputable def lp2572d9c7d2r281:FQ.R:=.le (.sub (.mul (4) (.v 11)) (.mul (2) (.add (.v 4) (.v 0)))) (.v 18)
+private noncomputable def lp2572d9c7d2r282:FQ.R:=.le (.add (.mul (-2) (.k 128)) (.mul (2) (.v 18))) (.v 15)
+private noncomputable def lp2572d9c7d2r283:FQ.R:=.le (.v 18) (.sub (.mul (4) (.v 11)) (.k 128))
+@[reducible] private noncomputable def lp2572d9c7d2c0:List FQ.C:=[⟨[lp2572d9c7d2r0,lp2572d9c7d2r1],[1,1]⟩,⟨[lp2572d9c7d2r1,lp2572d9c7d2r0],[1,1]⟩,⟨[lp2572d9c7d2r2,lp2572d9c7d2r3],[1,1]⟩]
+private theorem lp2572d9c7d2k0:FQ.allOk 1 lp2572d9c7d2c0=true:=by decide +kernel
+@[reducible] private noncomputable def lp2572d9c7d2c1:List FQ.C:=[⟨[lp2572d9c7d2r4,lp2572d9c7d2r5,lp2572d9c7d2r6],[4,1,1]⟩,⟨[lp2572d9c7d2r4,lp2572d9c7d2r5,lp2572d9c7d2r7],[4,1,1]⟩,⟨[lp2572d9c7d2r4,lp2572d9c7d2r5,lp2572d9c7d2r8],[4,1,1]⟩,⟨[lp2572d9c7d2r0,lp2572d9c7d2r9,lp2572d9c7d2r10],[2,1,1]⟩,⟨[lp2572d9c7d2r11,lp2572d9c7d2r12,lp2572d9c7d2r13],[1,1,1]⟩,⟨[lp2572d9c7d2r14,lp2572d9c7d2r15,lp2572d9c7d2r16],[2,1,1]⟩,⟨[lp2572d9c7d2r0,lp2572d9c7d2r17,lp2572d9c7d2r18],[2,1,1]⟩,⟨[lp2572d9c7d2r19,lp2572d9c7d2r20,lp2572d9c7d2r21],[2,1,1]⟩]
+private theorem lp2572d9c7d2k1:FQ.allOk 2 lp2572d9c7d2c1=true:=by decide +kernel
+@[reducible] private noncomputable def lp2572d9c7d2c2:List FQ.C:=[⟨[lp2572d9c7d2r22,lp2572d9c7d2r23],[1,1]⟩,⟨[lp2572d9c7d2r24,lp2572d9c7d2r25],[1,1]⟩,⟨[lp2572d9c7d2r26,lp2572d9c7d2r27],[1,1]⟩,⟨[lp2572d9c7d2r27,lp2572d9c7d2r26],[1,1]⟩]
+private theorem lp2572d9c7d2k2:FQ.allOk 3 lp2572d9c7d2c2=true:=by decide +kernel
+@[reducible] private noncomputable def lp2572d9c7d2c3:List FQ.C:=[⟨[lp2572d9c7d2r14,lp2572d9c7d2r28,lp2572d9c7d2r29,lp2572d9c7d2r30,lp2572d9c7d2r31,lp2572d9c7d2r32,lp2572d9c7d2r33],[3,4,3,1,2,3,8]⟩,⟨[lp2572d9c7d2r34,lp2572d9c7d2r35,lp2572d9c7d2r36,lp2572d9c7d2r37,lp2572d9c7d2r38,lp2572d9c7d2r39],[2,1,1,1,-3,1]⟩]
+private theorem lp2572d9c7d2k3:FQ.allOk 6 lp2572d9c7d2c3=true:=by decide +kernel
+@[reducible] private noncomputable def lp2572d9c7d2c4:List FQ.C:=[⟨[lp2572d9c7d2r14,lp2572d9c7d2r35,lp2572d9c7d2r40,lp2572d9c7d2r41,lp2572d9c7d2r42,lp2572d9c7d2r43,lp2572d9c7d2r44,lp2572d9c7d2r45,lp2572d9c7d2r46],[1,51,43,2,2,1,4,-1,1]⟩,⟨[lp2572d9c7d2r14,lp2572d9c7d2r35,lp2572d9c7d2r40,lp2572d9c7d2r41,lp2572d9c7d2r42,lp2572d9c7d2r43,lp2572d9c7d2r44,lp2572d9c7d2r47,lp2572d9c7d2r46],[1,51,43,2,2,1,4,-1,1]⟩,⟨[lp2572d9c7d2r14,lp2572d9c7d2r35,lp2572d9c7d2r40,lp2572d9c7d2r41,lp2572d9c7d2r42,lp2572d9c7d2r43,lp2572d9c7d2r44,lp2572d9c7d2r48,lp2572d9c7d2r46],[1,51,43,2,2,1,4,1,1]⟩,⟨[lp2572d9c7d2r14,lp2572d9c7d2r49,lp2572d9c7d2r50,lp2572d9c7d2r41,lp2572d9c7d2r51,lp2572d9c7d2r52,lp2572d9c7d2r53,lp2572d9c7d2r54,lp2572d9c7d2r55],[14,6,1,2,2,2,5,-1,1]⟩,⟨[lp2572d9c7d2r14,lp2572d9c7d2r49,lp2572d9c7d2r50,lp2572d9c7d2r41,lp2572d9c7d2r51,lp2572d9c7d2r52,lp2572d9c7d2r53,lp2572d9c7d2r54,lp2572d9c7d2r56],[14,6,1,2,2,2,5,-1,1]⟩,⟨[lp2572d9c7d2r14,lp2572d9c7d2r49,lp2572d9c7d2r50,lp2572d9c7d2r41,lp2572d9c7d2r51,lp2572d9c7d2r52,lp2572d9c7d2r54,lp2572d9c7d2r57,lp2572d9c7d2r58],[56,24,4,8,8,8,-4,-1,20]⟩]
+private theorem lp2572d9c7d2k4:FQ.allOk 8 lp2572d9c7d2c4=true:=by decide +kernel
+@[reducible] private noncomputable def lp2572d9c7d2c5:List FQ.C:=[⟨[lp2572d9c7d2r34,lp2572d9c7d2r35,lp2572d9c7d2r40,lp2572d9c7d2r41,lp2572d9c7d2r42,lp2572d9c7d2r52,lp2572d9c7d2r53,lp2572d9c7d2r59,lp2572d9c7d2r57,lp2572d9c7d2r60],[4,8,2,2,2,4,2,-2,1,2]⟩,⟨[lp2572d9c7d2r34,lp2572d9c7d2r35,lp2572d9c7d2r40,lp2572d9c7d2r61,lp2572d9c7d2r62,lp2572d9c7d2r63,lp2572d9c7d2r64,lp2572d9c7d2r65,lp2572d9c7d2r66,lp2572d9c7d2r67],[20,42,42,25,50,-10,15,1,5,2]⟩]
+private theorem lp2572d9c7d2k5:FQ.allOk 9 lp2572d9c7d2c5=true:=by decide +kernel
+@[reducible] private noncomputable def lp2572d9c7d2c6:List FQ.C:=[⟨[lp2572d9c7d2r14,lp2572d9c7d2r35,lp2572d9c7d2r50,lp2572d9c7d2r61,lp2572d9c7d2r62,lp2572d9c7d2r63,lp2572d9c7d2r68,lp2572d9c7d2r69,lp2572d9c7d2r70,lp2572d9c7d2r71,lp2572d9c7d2r72],[105,48,2,60,120,-10,1,100,4,1,55]⟩]
+private theorem lp2572d9c7d2k6:FQ.allOk 10 lp2572d9c7d2c6=true:=by decide +kernel
+@[reducible] private noncomputable def lp2572d9c7d2c7:List FQ.C:=[⟨[lp2572d9c7d2r14,lp2572d9c7d2r35,lp2572d9c7d2r29,lp2572d9c7d2r73,lp2572d9c7d2r74,lp2572d9c7d2r75,lp2572d9c7d2r76,lp2572d9c7d2r77,lp2572d9c7d2r78,lp2572d9c7d2r79,lp2572d9c7d2r80,lp2572d9c7d2r81],[292,16,292,92,316,80,584,-139,8,32,8,236]⟩]
+private theorem lp2572d9c7d2k7:FQ.allOk 11 lp2572d9c7d2c7=true:=by decide +kernel
+@[reducible] private noncomputable def lp2572d9c7d2c8:List FQ.C:=[⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r14,lp2572d9c7d2r84,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r87,lp2572d9c7d2r88,lp2572d9c7d2r89,lp2572d9c7d2r90,lp2572d9c7d2r91,lp2572d9c7d2r92,lp2572d9c7d2r93,lp2572d9c7d2r94,lp2572d9c7d2r95,lp2572d9c7d2r96],[1,567838602,6229357116,3200,1298345641,100,456632531,677170546,3882457534,7926230844,3882454334,8665800999,-4911138860,840560609,59803153,759257675]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r14,lp2572d9c7d2r84,lp2572d9c7d2r85,lp2572d9c7d2r87,lp2572d9c7d2r88,lp2572d9c7d2r89,lp2572d9c7d2r90,lp2572d9c7d2r91,lp2572d9c7d2r92,lp2572d9c7d2r93,lp2572d9c7d2r94,lp2572d9c7d2r95,lp2572d9c7d2r97,lp2572d9c7d2r98],[1,567838602,6229357116,3200,1298345641,456632531,677170546,3882457534,7926230844,3882454334,8665800999,-4911138860,840560609,59803153,100,759257675]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r50,lp2572d9c7d2r100,lp2572d9c7d2r101,lp2572d9c7d2r85,lp2572d9c7d2r102,lp2572d9c7d2r103,lp2572d9c7d2r104,lp2572d9c7d2r92,lp2572d9c7d2r105,lp2572d9c7d2r106,lp2572d9c7d2r107,lp2572d9c7d2r97,lp2572d9c7d2r98],[3,1703515806,2521681827,87210523201,47681184211,8028094074,3895036923,20452818153,456632531,8028046074,53395412457,-8249689055,179409459,29380487259,300,2277773025]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r14,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r87,lp2572d9c7d2r102,lp2572d9c7d2r108,lp2572d9c7d2r109,lp2572d9c7d2r104,lp2572d9c7d2r110,lp2572d9c7d2r111,lp2572d9c7d2r112,lp2572d9c7d2r113,lp2572d9c7d2r114],[12,6814063224,10086727308,273856705908,15580147692,1200,5479590372,8126046552,32796263452,92655827180,245693834124,11334015208,141704183736,44537138043,717637836,9111092100]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r14,lp2572d9c7d2r85,lp2572d9c7d2r87,lp2572d9c7d2r102,lp2572d9c7d2r108,lp2572d9c7d2r109,lp2572d9c7d2r104,lp2572d9c7d2r110,lp2572d9c7d2r111,lp2572d9c7d2r112,lp2572d9c7d2r113,lp2572d9c7d2r97,lp2572d9c7d2r98],[12,6814063224,10086727308,273856705908,15580147692,5479590372,8126046552,32796263452,92655827180,245693834124,11334015208,141704183736,44537138043,717637836,1200,9111092100]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r14,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r87,lp2572d9c7d2r102,lp2572d9c7d2r108,lp2572d9c7d2r109,lp2572d9c7d2r104,lp2572d9c7d2r110,lp2572d9c7d2r111,lp2572d9c7d2r113,lp2572d9c7d2r115,lp2572d9c7d2r116],[12,6814063224,10086727308,273856705908,15580147692,1200,5479590372,8126046552,32796263452,92655827180,245693834124,11334015208,141704183736,717637836,35426045943,9111092100]⟩]
+private theorem lp2572d9c7d2k8:FQ.allOk 15 lp2572d9c7d2c8=true:=by decide +kernel
+@[reducible] private noncomputable def lp2572d9c7d2c9:List FQ.C:=[⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r100,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r117,lp2572d9c7d2r102,lp2572d9c7d2r108,lp2572d9c7d2r103,lp2572d9c7d2r104,lp2572d9c7d2r91,lp2572d9c7d2r105,lp2572d9c7d2r106,lp2572d9c7d2r107,lp2572d9c7d2r118,lp2572d9c7d2r119],[12,6814063224,10086727308,9255463312,15580147692,1200,213581649828,42650669186,14096454260,1826530124,213581457828,32112376296,-86394168677,717637836,78361345610,9111092100,213581649828]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r120,lp2572d9c7d2r50,lp2572d9c7d2r101,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r102,lp2572d9c7d2r92,lp2572d9c7d2r105,lp2572d9c7d2r106,lp2572d9c7d2r107,lp2572d9c7d2r118,lp2572d9c7d2r121,lp2572d9c7d2r122,lp2572d9c7d2r123],[2,1135677204,1681121218,6063741557,30133430560,14484774839,2596691282,200,11808681978,44729551256,-7021901140,119606306,10454340886,1518515350,20501,456632531,4566366312]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r120,lp2572d9c7d2r50,lp2572d9c7d2r100,lp2572d9c7d2r101,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r117,lp2572d9c7d2r102,lp2572d9c7d2r92,lp2572d9c7d2r105,lp2572d9c7d2r106,lp2572d9c7d2r107,lp2572d9c7d2r118,lp2572d9c7d2r124],[2,1135677204,1681121218,26612246454,34699878876,4566366312,5352062716,2596691282,200,4566325310,11808681978,44729592258,-7021901140,119606306,10454340886,1518515350,456632531]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r120,lp2572d9c7d2r50,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r117,lp2572d9c7d2r88,lp2572d9c7d2r89,lp2572d9c7d2r91,lp2572d9c7d2r92,lp2572d9c7d2r105,lp2572d9c7d2r106,lp2572d9c7d2r118,lp2572d9c7d2r125,lp2572d9c7d2r126],[10,5678386020,8405606090,45663208090,112861273760,12983456410,1000,45663458110,6771705460,72423976700,95255398240,86657791970,-35109505700,598031530,7592576750,1141591578,1141571077]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r120,lp2572d9c7d2r50,lp2572d9c7d2r100,lp2572d9c7d2r101,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r102,lp2572d9c7d2r92,lp2572d9c7d2r105,lp2572d9c7d2r106,lp2572d9c7d2r107,lp2572d9c7d2r118,lp2572d9c7d2r121,lp2572d9c7d2r127],[2,1135677204,1681121218,12913270524,16434577636,4566366312,7635225371,2596691282,200,11808681978,31030616328,-7021901140,119606306,10454340886,1518515350,6849487965,456632531]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r120,lp2572d9c7d2r50,lp2572d9c7d2r100,lp2572d9c7d2r101,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r117,lp2572d9c7d2r102,lp2572d9c7d2r92,lp2572d9c7d2r105,lp2572d9c7d2r106,lp2572d9c7d2r107,lp2572d9c7d2r118,lp2572d9c7d2r128],[12,6814063224,10086727308,4418418184,43811562096,27398197872,86908280016,15580147692,1200,18265301240,70852091868,158785746108,-42131406840,717637836,62726045316,9111092100,456632531]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r120,lp2572d9c7d2r50,lp2572d9c7d2r100,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r117,lp2572d9c7d2r88,lp2572d9c7d2r89,lp2572d9c7d2r91,lp2572d9c7d2r92,lp2572d9c7d2r105,lp2572d9c7d2r106,lp2572d9c7d2r118,lp2572d9c7d2r129],[24,13628126448,20173454616,219183998880,508317449216,54796395744,31160295384,2400,18265301240,16252093104,64224752592,173816560032,354102094696,-84262813680,1435275672,18222184200,456632531]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r120,lp2572d9c7d2r101,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r102,lp2572d9c7d2r92,lp2572d9c7d2r130,lp2572d9c7d2r105,lp2572d9c7d2r106,lp2572d9c7d2r107,lp2572d9c7d2r118,lp2572d9c7d2r131,lp2572d9c7d2r132,lp2572d9c7d2r123],[40,22713544080,33622424360,230908675885,289695906800,51933825640,4000,236173639560,593256514510,301333690570,-140438022800,2392126120,209086817720,30370307000,20501,9132630119,91326916220]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r120,lp2572d9c7d2r100,lp2572d9c7d2r101,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r117,lp2572d9c7d2r102,lp2572d9c7d2r92,lp2572d9c7d2r130,lp2572d9c7d2r105,lp2572d9c7d2r106,lp2572d9c7d2r107,lp2572d9c7d2r118,lp2572d9c7d2r124],[2,1135677204,1681121218,9262307016,4566366312,5352062716,2596691282,200,4566325310,11808681978,27379652820,17349939438,-7021901140,119606306,10454340886,1518515350,456632531]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r101,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r117,lp2572d9c7d2r102,lp2572d9c7d2r91,lp2572d9c7d2r92,lp2572d9c7d2r105,lp2572d9c7d2r106,lp2572d9c7d2r107,lp2572d9c7d2r118,lp2572d9c7d2r133,lp2572d9c7d2r125,lp2572d9c7d2r126],[10,5678386020,8405606090,56430636880,12983456410,1000,45663458110,20218648530,38824761360,86657791970,-35109505700,598031530,13446943070,7592576750,10767428790,1141591578,1141571077]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r50,lp2572d9c7d2r100,lp2572d9c7d2r101,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r102,lp2572d9c7d2r92,lp2572d9c7d2r105,lp2572d9c7d2r106,lp2572d9c7d2r107,lp2572d9c7d2r118,lp2572d9c7d2r131,lp2572d9c7d2r133,lp2572d9c7d2r127],[4,2271354408,3362242436,5471203412,82004,38102077292,5193382564,400,23617363956,52928582036,-14043802280,239212612,20908681772,3037030700,456632531,3854573467,456632531]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r120,lp2572d9c7d2r50,lp2572d9c7d2r100,lp2572d9c7d2r101,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r117,lp2572d9c7d2r102,lp2572d9c7d2r92,lp2572d9c7d2r105,lp2572d9c7d2r106,lp2572d9c7d2r107,lp2572d9c7d2r118,lp2572d9c7d2r129],[24,13628126448,20173454616,45367438848,160684329152,54796395744,173816560032,31160295384,2400,18265301240,141704183736,354102094696,-84262813680,1435275672,125452090632,18222184200,456632531]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r50,lp2572d9c7d2r101,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r102,lp2572d9c7d2r92,lp2572d9c7d2r105,lp2572d9c7d2r106,lp2572d9c7d2r107,lp2572d9c7d2r118,lp2572d9c7d2r131,lp2572d9c7d2r133,lp2572d9c7d2r134,lp2572d9c7d2r123],[40,22713544080,33622424360,54709574000,472348509180,51933825640,4000,236173639560,529285000320,-140438022800,2392126120,209086817720,30370307000,20501,15715440685,9132630119,91326916220]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r100,lp2572d9c7d2r101,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r117,lp2572d9c7d2r102,lp2572d9c7d2r92,lp2572d9c7d2r105,lp2572d9c7d2r106,lp2572d9c7d2r107,lp2572d9c7d2r118,lp2572d9c7d2r133,lp2572d9c7d2r125,lp2572d9c7d2r126],[50,28391930100,42028030450,77649522720,398627468480,64917282050,5000,150667767830,295217049450,588588005290,-175547528500,2990157650,261358522150,37962883750,92661905310,1825481754,9590331521]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r50,lp2572d9c7d2r100,lp2572d9c7d2r101,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r102,lp2572d9c7d2r92,lp2572d9c7d2r105,lp2572d9c7d2r106,lp2572d9c7d2r107,lp2572d9c7d2r118,lp2572d9c7d2r131,lp2572d9c7d2r133,lp2572d9c7d2r135],[4,2271354408,3362242436,5471203412,82004,38102077292,5193382564,400,23617363956,52928582036,-14043802280,239212612,20908681772,3037030700,456632531,3854573467,456632531]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r101,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r102,lp2572d9c7d2r91,lp2572d9c7d2r92,lp2572d9c7d2r105,lp2572d9c7d2r106,lp2572d9c7d2r107,lp2572d9c7d2r118,lp2572d9c7d2r131,lp2572d9c7d2r133,lp2572d9c7d2r136,lp2572d9c7d2r123],[260,147638036520,218545758340,2974092521600,337569866660,26000,1530282170260,4846486880,3257699899700,-912847148200,15548819780,1354217828300,197406995500,4566448316,211461754060,9132630119,502298654240]⟩]
+private theorem lp2572d9c7d2k9:FQ.allOk 16 lp2572d9c7d2c9=true:=by decide +kernel
+@[reducible] private noncomputable def lp2572d9c7d2c10:List FQ.C:=[⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r50,lp2572d9c7d2r101,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r102,lp2572d9c7d2r92,lp2572d9c7d2r105,lp2572d9c7d2r106,lp2572d9c7d2r107,lp2572d9c7d2r118,lp2572d9c7d2r131,lp2572d9c7d2r133,lp2572d9c7d2r137,lp2572d9c7d2r123],[560,317989617120,470713941040,765934036000,6247573923760,727073558960,56000,3306430953840,7409990004480,-1966132319200,33489765680,2927215448080,425184298000,18265547252,311342470780,9132630119,913271622320]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r50,lp2572d9c7d2r100,lp2572d9c7d2r101,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r117,lp2572d9c7d2r102,lp2572d9c7d2r92,lp2572d9c7d2r105,lp2572d9c7d2r106,lp2572d9c7d2r107,lp2572d9c7d2r118,lp2572d9c7d2r133,lp2572d9c7d2r126],[2,1135677204,1681121218,7301927016,4566366312,14484713336,2596691282,200,4566325310,11808681978,26464291018,-7021901140,119606306,10454340886,1518515350,785705406,456632531]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r120,lp2572d9c7d2r50,lp2572d9c7d2r101,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r102,lp2572d9c7d2r92,lp2572d9c7d2r105,lp2572d9c7d2r106,lp2572d9c7d2r107,lp2572d9c7d2r118,lp2572d9c7d2r131,lp2572d9c7d2r138,lp2572d9c7d2r132],[40,22713544080,33622424360,532242366455,602667381140,107042074360,51933825640,4000,236173639560,894590205080,-140438022800,2392126120,209086817720,30370307000,20501,91326916220,9132630119]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r50,lp2572d9c7d2r101,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r139,lp2572d9c7d2r102,lp2572d9c7d2r92,lp2572d9c7d2r105,lp2572d9c7d2r106,lp2572d9c7d2r107,lp2572d9c7d2r118,lp2572d9c7d2r138,lp2572d9c7d2r140,lp2572d9c7d2r134],[40,22713544080,33622424360,54709574000,273979748580,51933825640,4000,15714928160,236173639560,529285000320,-140438022800,2392126120,209086817720,30370307000,91326916220,20501,9132630119]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r50,lp2572d9c7d2r101,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r102,lp2572d9c7d2r91,lp2572d9c7d2r92,lp2572d9c7d2r105,lp2572d9c7d2r106,lp2572d9c7d2r107,lp2572d9c7d2r118,lp2572d9c7d2r131,lp2572d9c7d2r138,lp2572d9c7d2r135],[80,45427088160,67244848720,263607211930,684947923895,103867651280,8000,395253247155,77094031965,1058570000640,-280876045600,4784252240,341079603475,60740614000,9132671121,1230060,9132630119]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r50,lp2572d9c7d2r101,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r102,lp2572d9c7d2r91,lp2572d9c7d2r92,lp2572d9c7d2r105,lp2572d9c7d2r106,lp2572d9c7d2r107,lp2572d9c7d2r118,lp2572d9c7d2r131,lp2572d9c7d2r138,lp2572d9c7d2r136],[260,147638036520,218545758340,422923508120,1758033459060,337569866660,26000,1318820416200,216308240940,3257699899700,-912847148200,15548819780,1142756074240,197406995500,4566448316,502298654240,9132630119]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r120,lp2572d9c7d2r50,lp2572d9c7d2r101,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r102,lp2572d9c7d2r92,lp2572d9c7d2r105,lp2572d9c7d2r106,lp2572d9c7d2r107,lp2572d9c7d2r118,lp2572d9c7d2r121,lp2572d9c7d2r138,lp2572d9c7d2r137],[24,13628126448,20173454616,8836344344,32825744400,155551012780,31160295384,2400,141704183736,317571000192,-84262813680,1435275672,125452090632,18222184200,18265547252,54796395744,456632531]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r50,lp2572d9c7d2r101,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r102,lp2572d9c7d2r104,lp2572d9c7d2r91,lp2572d9c7d2r92,lp2572d9c7d2r105,lp2572d9c7d2r106,lp2572d9c7d2r107,lp2572d9c7d2r118,lp2572d9c7d2r121,lp2572d9c7d2r141],[2,1135677204,1681121218,22572231754,4566398312,2596691282,200,8739854919,4566366312,3068827059,31030616328,-7021901140,119606306,7385513827,1518515350,6849487965,456632531]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r120,lp2572d9c7d2r50,lp2572d9c7d2r101,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r102,lp2572d9c7d2r92,lp2572d9c7d2r105,lp2572d9c7d2r106,lp2572d9c7d2r107,lp2572d9c7d2r118,lp2572d9c7d2r142,lp2572d9c7d2r132,lp2572d9c7d2r123],[80,45427088160,67244848720,1064486475495,1205335992340,579391813600,103867651280,8000,472347279120,1789181230200,-280876045600,4784252240,418173635440,60740614000,20501,18265280739,182654447470]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r120,lp2572d9c7d2r50,lp2572d9c7d2r101,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r117,lp2572d9c7d2r102,lp2572d9c7d2r104,lp2572d9c7d2r92,lp2572d9c7d2r105,lp2572d9c7d2r106,lp2572d9c7d2r107,lp2572d9c7d2r118,lp2572d9c7d2r124],[2,1135677204,1681121218,31178612766,34699878876,5352062716,2596691282,200,4566325310,11808681978,4566366312,44729592258,-7021901140,119606306,10454340886,1518515350,456632531]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r120,lp2572d9c7d2r50,lp2572d9c7d2r101,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r117,lp2572d9c7d2r102,lp2572d9c7d2r104,lp2572d9c7d2r92,lp2572d9c7d2r105,lp2572d9c7d2r106,lp2572d9c7d2r107,lp2572d9c7d2r118,lp2572d9c7d2r126],[2,1135677204,1681121218,3780660906,7301927016,14484713336,2596691282,200,4566325310,11808681978,4566366312,26464291018,-7021901140,119606306,10454340886,1518515350,456632531]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r120,lp2572d9c7d2r50,lp2572d9c7d2r101,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r102,lp2572d9c7d2r104,lp2572d9c7d2r92,lp2572d9c7d2r105,lp2572d9c7d2r106,lp2572d9c7d2r107,lp2572d9c7d2r118,lp2572d9c7d2r142,lp2572d9c7d2r127],[22,12492449244,18492333398,103232661651,139683426206,159331846696,28563604102,2200,129895501758,36531053502,327637803678,-77240912540,1315669366,114997749746,16703668850,1369897593,3653060248]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r120,lp2572d9c7d2r50,lp2572d9c7d2r101,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r117,lp2572d9c7d2r102,lp2572d9c7d2r104,lp2572d9c7d2r92,lp2572d9c7d2r105,lp2572d9c7d2r106,lp2572d9c7d2r107,lp2572d9c7d2r118,lp2572d9c7d2r128],[12,6814063224,10086727308,31816616056,43811562096,86908280016,15580147692,1200,18265301240,70852091868,27398197872,158785746108,-42131406840,717637836,62726045316,9111092100,456632531]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r120,lp2572d9c7d2r50,lp2572d9c7d2r101,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r117,lp2572d9c7d2r102,lp2572d9c7d2r104,lp2572d9c7d2r92,lp2572d9c7d2r105,lp2572d9c7d2r106,lp2572d9c7d2r107,lp2572d9c7d2r118,lp2572d9c7d2r129],[24,13628126448,20173454616,100163834592,160684329152,173816560032,31160295384,2400,18265301240,141704183736,54796395744,354102094696,-84262813680,1435275672,125452090632,18222184200,456632531]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r50,lp2572d9c7d2r101,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r139,lp2572d9c7d2r102,lp2572d9c7d2r92,lp2572d9c7d2r105,lp2572d9c7d2r106,lp2572d9c7d2r107,lp2572d9c7d2r118,lp2572d9c7d2r142,lp2572d9c7d2r134,lp2572d9c7d2r123],[80,45427088160,67244848720,109419148000,913267059535,103867651280,8000,31430368845,472347279120,1058570000640,-280876045600,4784252240,418173635440,60740614000,20501,18265280739,182654447470]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r50,lp2572d9c7d2r101,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r117,lp2572d9c7d2r102,lp2572d9c7d2r104,lp2572d9c7d2r92,lp2572d9c7d2r105,lp2572d9c7d2r106,lp2572d9c7d2r107,lp2572d9c7d2r118,lp2572d9c7d2r125,lp2572d9c7d2r126],[20,11356772040,16811212180,10008255060,157449336380,25966912820,2000,58265456120,118086819780,33061460100,239438504140,-70219011400,1196063060,104543408860,15185153500,630110151,3936215159]⟩]
+private theorem lp2572d9c7d2k10:FQ.allOk 16 lp2572d9c7d2c10=true:=by decide +kernel
+@[reducible] private noncomputable def lp2572d9c7d2c11:List FQ.C:=[⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r120,lp2572d9c7d2r50,lp2572d9c7d2r100,lp2572d9c7d2r101,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r102,lp2572d9c7d2r92,lp2572d9c7d2r105,lp2572d9c7d2r106,lp2572d9c7d2r107,lp2572d9c7d2r118,lp2572d9c7d2r142,lp2572d9c7d2r127],[22,12492449244,18492333398,66701608149,139683426206,36531053502,159331846696,28563604102,2200,129895501758,327637803678,-77240912540,1315669366,114997749746,16703668850,1369897593,3653060248]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r120,lp2572d9c7d2r50,lp2572d9c7d2r100,lp2572d9c7d2r101,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r102,lp2572d9c7d2r92,lp2572d9c7d2r105,lp2572d9c7d2r106,lp2572d9c7d2r107,lp2572d9c7d2r118,lp2572d9c7d2r142,lp2572d9c7d2r135],[22,12492449244,18492333398,66701608149,139683426206,36531053502,159331846696,28563604102,2200,129895501758,327637803678,-77240912540,1315669366,114997749746,16703668850,1369897593,3653060248]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r101,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r139,lp2572d9c7d2r102,lp2572d9c7d2r91,lp2572d9c7d2r92,lp2572d9c7d2r105,lp2572d9c7d2r106,lp2572d9c7d2r107,lp2572d9c7d2r118,lp2572d9c7d2r142,lp2572d9c7d2r136,lp2572d9c7d2r123],[500,283919301000,420280304500,5502434713780,649172820500,50000,287227032620,2928799717220,23370777280,6250756889220,-1755475285000,29901576500,2590214444220,379628837500,4566448316,18265280739,1095927094840]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r50,lp2572d9c7d2r101,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r139,lp2572d9c7d2r102,lp2572d9c7d2r92,lp2572d9c7d2r105,lp2572d9c7d2r106,lp2572d9c7d2r107,lp2572d9c7d2r118,lp2572d9c7d2r142,lp2572d9c7d2r137,lp2572d9c7d2r123],[1040,590552146080,874183033360,1422448924000,11781145370260,1350279466640,104000,134615583900,6140514628560,13761410008320,-3651388592800,62195279120,5436257260720,789627982000,18265547252,18265280739,2191855009720]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r50,lp2572d9c7d2r100,lp2572d9c7d2r101,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r117,lp2572d9c7d2r102,lp2572d9c7d2r104,lp2572d9c7d2r92,lp2572d9c7d2r105,lp2572d9c7d2r106,lp2572d9c7d2r107,lp2572d9c7d2r118,lp2572d9c7d2r126],[2,1135677204,1681121218,7301927016,3780660906,14484713336,2596691282,200,4566325310,11808681978,785705406,26464291018,-7021901140,119606306,10454340886,1518515350,456632531]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r120,lp2572d9c7d2r50,lp2572d9c7d2r101,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r102,lp2572d9c7d2r92,lp2572d9c7d2r105,lp2572d9c7d2r106,lp2572d9c7d2r107,lp2572d9c7d2r118,lp2572d9c7d2r143,lp2572d9c7d2r132,lp2572d9c7d2r123],[60,34070316120,50433636540,798364420975,904001686740,434544270220,77900738460,6000,354260459340,1341885717640,-210657034200,3588189180,313630226580,45555460500,20501,13698955429,136990989360]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r120,lp2572d9c7d2r50,lp2572d9c7d2r101,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r102,lp2572d9c7d2r104,lp2572d9c7d2r92,lp2572d9c7d2r105,lp2572d9c7d2r106,lp2572d9c7d2r107,lp2572d9c7d2r118,lp2572d9c7d2r143,lp2572d9c7d2r127],[20,11356772040,16811212180,113150976675,164345776360,144847133360,25966912820,2000,118086819780,45663663120,310306163280,-70219011400,1196063060,104543408860,15185153500,1369897593,3196427717]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r50,lp2572d9c7d2r101,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r139,lp2572d9c7d2r102,lp2572d9c7d2r92,lp2572d9c7d2r105,lp2572d9c7d2r106,lp2572d9c7d2r107,lp2572d9c7d2r118,lp2572d9c7d2r143,lp2572d9c7d2r134,lp2572d9c7d2r123],[60,34070316120,50433636540,82064361000,684950474035,77900738460,6000,23572904765,354260459340,793927500480,-210657034200,3588189180,313630226580,45555460500,20501,13698955429,136990989360]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r120,lp2572d9c7d2r50,lp2572d9c7d2r100,lp2572d9c7d2r101,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r102,lp2572d9c7d2r92,lp2572d9c7d2r105,lp2572d9c7d2r106,lp2572d9c7d2r107,lp2572d9c7d2r118,lp2572d9c7d2r143,lp2572d9c7d2r127],[20,11356772040,16811212180,67487313555,164345776360,45663663120,144847133360,25966912820,2000,118086819780,310306163280,-70219011400,1196063060,104543408860,15185153500,1369897593,3196427717]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r120,lp2572d9c7d2r50,lp2572d9c7d2r100,lp2572d9c7d2r101,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r102,lp2572d9c7d2r92,lp2572d9c7d2r105,lp2572d9c7d2r106,lp2572d9c7d2r107,lp2572d9c7d2r118,lp2572d9c7d2r143,lp2572d9c7d2r135],[20,11356772040,16811212180,67487313555,164345776360,45663663120,144847133360,25966912820,2000,118086819780,310306163280,-70219011400,1196063060,104543408860,15185153500,1369897593,3196427717]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r101,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r139,lp2572d9c7d2r102,lp2572d9c7d2r91,lp2572d9c7d2r92,lp2572d9c7d2r105,lp2572d9c7d2r106,lp2572d9c7d2r107,lp2572d9c7d2r118,lp2572d9c7d2r143,lp2572d9c7d2r136,lp2572d9c7d2r123],[380,215778668760,319413031420,4223861706980,493371343580,38000,249344393340,2229540943740,14108632080,4754228394460,-1334161216600,22725198140,1972216136260,288517916500,4566448316,13698955429,867609599280]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r50,lp2572d9c7d2r101,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r139,lp2572d9c7d2r102,lp2572d9c7d2r92,lp2572d9c7d2r105,lp2572d9c7d2r106,lp2572d9c7d2r107,lp2572d9c7d2r118,lp2572d9c7d2r143,lp2572d9c7d2r137,lp2572d9c7d2r123],[800,454270881600,672448487200,1094191480000,9223999356660,1038676512800,80000,222979027340,4723472791200,10585700006400,-2808760456000,47842522400,4181736354400,607406140000,18265547252,13698955429,1826546524800]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r120,lp2572d9c7d2r50,lp2572d9c7d2r100,lp2572d9c7d2r101,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r144,lp2572d9c7d2r145,lp2572d9c7d2r91,lp2572d9c7d2r92,lp2572d9c7d2r105,lp2572d9c7d2r106,lp2572d9c7d2r146,lp2572d9c7d2r118],[2,1135677204,1681121218,12575894428,55052184361,463078283,7832592958,2596691282,200,574679789,2267606154,6714346382,44542914246,-6990788138,119606306,338585273,1518515350]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r120,lp2572d9c7d2r50,lp2572d9c7d2r100,lp2572d9c7d2r101,lp2572d9c7d2r85,lp2572d9c7d2r144,lp2572d9c7d2r145,lp2572d9c7d2r91,lp2572d9c7d2r92,lp2572d9c7d2r105,lp2572d9c7d2r106,lp2572d9c7d2r146,lp2572d9c7d2r97,lp2572d9c7d2r98],[2,1135677204,1681121218,12575894428,55052184361,463078283,7832592958,2596691282,574679789,2267606154,6714346382,44542914246,-6990788138,119606306,338585273,200,1518515350]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r50,lp2572d9c7d2r101,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r144,lp2572d9c7d2r104,lp2572d9c7d2r91,lp2572d9c7d2r92,lp2572d9c7d2r147,lp2572d9c7d2r130,lp2572d9c7d2r148,lp2572d9c7d2r149,lp2572d9c7d2r146,lp2572d9c7d2r150],[2,1135677204,1681121218,26706632785,8966396035,2596691282,200,574679789,463078283,10115755613,28102532304,2267606154,11905169634,-6990788138,119606306,338585273,1518515350]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r120,lp2572d9c7d2r50,lp2572d9c7d2r100,lp2572d9c7d2r101,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r91,lp2572d9c7d2r92,lp2572d9c7d2r147,lp2572d9c7d2r148,lp2572d9c7d2r149,lp2572d9c7d2r151,lp2572d9c7d2r146,lp2572d9c7d2r150],[6,3407031612,5043363654,35475633631,165343231095,15181549785,13106873169,7790073846,600,30347266839,120023105814,13698975930,-23271083570,358818918,574679789,1015755819,4555546050]⟩]
+private theorem lp2572d9c7d2k11:FQ.allOk 16 lp2572d9c7d2c11=true:=by decide +kernel
+@[reducible] private noncomputable def lp2572d9c7d2c12:List FQ.C:=[⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r152,lp2572d9c7d2r14,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r117,lp2572d9c7d2r88,lp2572d9c7d2r89,lp2572d9c7d2r104,lp2572d9c7d2r91,lp2572d9c7d2r148,lp2572d9c7d2r149,lp2572d9c7d2r151,lp2572d9c7d2r119,lp2572d9c7d2r150],[12,6814063224,10086727308,22311335528,45147466368,15580147692,1200,186183697968,8126046552,32112376296,127341567960,86908280016,-86394168677,717637836,1826530124,213581649828,9111092100]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r120,lp2572d9c7d2r50,lp2572d9c7d2r100,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r117,lp2572d9c7d2r102,lp2572d9c7d2r91,lp2572d9c7d2r92,lp2572d9c7d2r148,lp2572d9c7d2r149,lp2572d9c7d2r107,lp2572d9c7d2r122,lp2572d9c7d2r150],[2,1135677204,1681121218,11415845275,45404004308,4566366312,2596691282,200,4566325310,6456619262,5352062716,44729592258,-7021901140,119606306,5102278170,456632531,1518515350]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r152,lp2572d9c7d2r14,lp2572d9c7d2r50,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r117,lp2572d9c7d2r88,lp2572d9c7d2r89,lp2572d9c7d2r91,lp2572d9c7d2r92,lp2572d9c7d2r148,lp2572d9c7d2r149,lp2572d9c7d2r131,lp2572d9c7d2r150],[2,1135677204,1681121218,6849455965,4566284308,13439686136,2596691282,200,13698975930,1354341092,23617363956,23617363956,8198989778,-7021901140,119606306,456632531,1518515350]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r50,lp2572d9c7d2r101,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r102,lp2572d9c7d2r104,lp2572d9c7d2r91,lp2572d9c7d2r92,lp2572d9c7d2r148,lp2572d9c7d2r149,lp2572d9c7d2r107,lp2572d9c7d2r121,lp2572d9c7d2r141,lp2572d9c7d2r150],[2,1135677204,1681121218,22572231754,4566398312,2596691282,200,8739854919,4566366312,3068827059,31030616328,-7021901140,119606306,7385513827,6849487965,456632531,1518515350]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r152,lp2572d9c7d2r14,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r117,lp2572d9c7d2r88,lp2572d9c7d2r89,lp2572d9c7d2r104,lp2572d9c7d2r91,lp2572d9c7d2r148,lp2572d9c7d2r149,lp2572d9c7d2r151,lp2572d9c7d2r142,lp2572d9c7d2r150],[100,56783860200,84056060900,156263678035,910183010970,129834564100,10000,1373546108210,67717054600,267603135800,1061179733000,724235666800,-334317871230,5980315300,3355437154,17798470819,75925767500]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r152,lp2572d9c7d2r14,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r117,lp2572d9c7d2r88,lp2572d9c7d2r89,lp2572d9c7d2r104,lp2572d9c7d2r91,lp2572d9c7d2r148,lp2572d9c7d2r149,lp2572d9c7d2r151,lp2572d9c7d2r143,lp2572d9c7d2r150],[240,136281264480,201734546160,357234356465,1970857576500,311602953840,24000,3723673959360,162520931040,642247525920,2546831359200,1738165600320,-837959832590,14352756720,933660842,53395412457,182221842000]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r50,lp2572d9c7d2r101,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r144,lp2572d9c7d2r104,lp2572d9c7d2r91,lp2572d9c7d2r92,lp2572d9c7d2r147,lp2572d9c7d2r130,lp2572d9c7d2r153,lp2572d9c7d2r154,lp2572d9c7d2r146,lp2572d9c7d2r150],[2,1135677204,1681121218,26706632785,8966396035,2596691282,200,574679789,463078283,10115755613,28102532304,2267606154,11905169634,6990788138,119606306,338585273,1518515350]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r120,lp2572d9c7d2r50,lp2572d9c7d2r100,lp2572d9c7d2r101,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r91,lp2572d9c7d2r92,lp2572d9c7d2r147,lp2572d9c7d2r153,lp2572d9c7d2r154,lp2572d9c7d2r151,lp2572d9c7d2r146,lp2572d9c7d2r150],[6,3407031612,5043363654,35475633631,165343231095,15181549785,13106873169,7790073846,600,30347266839,120023105814,13698975930,23271083570,358818918,574679789,1015755819,4555546050]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r152,lp2572d9c7d2r14,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r117,lp2572d9c7d2r88,lp2572d9c7d2r89,lp2572d9c7d2r104,lp2572d9c7d2r91,lp2572d9c7d2r153,lp2572d9c7d2r154,lp2572d9c7d2r151,lp2572d9c7d2r119,lp2572d9c7d2r150],[12,6814063224,10086727308,22311335528,45147466368,15580147692,1200,186183697968,8126046552,32112376296,127341567960,86908280016,86394168677,717637836,1826530124,213581649828,9111092100]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r120,lp2572d9c7d2r50,lp2572d9c7d2r100,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r117,lp2572d9c7d2r102,lp2572d9c7d2r91,lp2572d9c7d2r92,lp2572d9c7d2r153,lp2572d9c7d2r154,lp2572d9c7d2r107,lp2572d9c7d2r122,lp2572d9c7d2r150],[2,1135677204,1681121218,11415845275,45404004308,4566366312,2596691282,200,4566325310,6456619262,5352062716,44729592258,7021901140,119606306,5102278170,456632531,1518515350]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r152,lp2572d9c7d2r14,lp2572d9c7d2r50,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r117,lp2572d9c7d2r88,lp2572d9c7d2r89,lp2572d9c7d2r91,lp2572d9c7d2r92,lp2572d9c7d2r153,lp2572d9c7d2r154,lp2572d9c7d2r131,lp2572d9c7d2r150],[2,1135677204,1681121218,6849455965,4566284308,13439686136,2596691282,200,13698975930,1354341092,23617363956,23617363956,8198989778,7021901140,119606306,456632531,1518515350]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r50,lp2572d9c7d2r101,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r139,lp2572d9c7d2r102,lp2572d9c7d2r104,lp2572d9c7d2r92,lp2572d9c7d2r153,lp2572d9c7d2r154,lp2572d9c7d2r107,lp2572d9c7d2r121,lp2572d9c7d2r141,lp2572d9c7d2r150],[2,1135677204,1681121218,16434577636,4566398312,2596691282,200,3068827059,11808681978,4566366312,31030616328,7021901140,119606306,10454340886,6849487965,456632531,1518515350]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r152,lp2572d9c7d2r14,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r117,lp2572d9c7d2r88,lp2572d9c7d2r89,lp2572d9c7d2r104,lp2572d9c7d2r91,lp2572d9c7d2r153,lp2572d9c7d2r154,lp2572d9c7d2r151,lp2572d9c7d2r142,lp2572d9c7d2r150],[100,56783860200,84056060900,156263678035,910183010970,129834564100,10000,1373546108210,67717054600,267603135800,1061179733000,724235666800,334317871230,5980315300,3355437154,17798470819,75925767500]⟩,⟨[lp2572d9c7d2r82,lp2572d9c7d2r83,lp2572d9c7d2r99,lp2572d9c7d2r152,lp2572d9c7d2r14,lp2572d9c7d2r85,lp2572d9c7d2r86,lp2572d9c7d2r117,lp2572d9c7d2r88,lp2572d9c7d2r89,lp2572d9c7d2r104,lp2572d9c7d2r91,lp2572d9c7d2r153,lp2572d9c7d2r154,lp2572d9c7d2r151,lp2572d9c7d2r143,lp2572d9c7d2r150],[240,136281264480,201734546160,357234356465,1970857576500,311602953840,24000,3723673959360,162520931040,642247525920,2546831359200,1738165600320,837959832590,14352756720,933660842,53395412457,182221842000]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r156,lp2572d9c7d2r152,lp2572d9c7d2r14,lp2572d9c7d2r85,lp2572d9c7d2r157,lp2572d9c7d2r94,lp2572d9c7d2r87,lp2572d9c7d2r102,lp2572d9c7d2r108,lp2572d9c7d2r109,lp2572d9c7d2r158,lp2572d9c7d2r97,lp2572d9c7d2r159,lp2572d9c7d2r160,lp2572d9c7d2r161,lp2572d9c7d2r162],[1,840560609,13782471135,25654895940,1298345638,3,100,456632531,677170546,1788520696,8665820190,567838602,15729191700,23307989958,59803153,11808681981,759257675]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r156,lp2572d9c7d2r14,lp2572d9c7d2r35,lp2572d9c7d2r157,lp2572d9c7d2r94,lp2572d9c7d2r87,lp2572d9c7d2r72,lp2572d9c7d2r102,lp2572d9c7d2r108,lp2572d9c7d2r158,lp2572d9c7d2r97,lp2572d9c7d2r159,lp2572d9c7d2r105,lp2572d9c7d2r163,lp2572d9c7d2r161,lp2572d9c7d2r164],[2,1681121218,20564327426,3180522184,5777213466,200,913265062,12875551950,1354341092,8033129822,1135677204,43012810320,19051037646,433030903,119606306,29394577422,1518515350]⟩]
+private theorem lp2572d9c7d2k12:FQ.allOk 16 lp2572d9c7d2c12=true:=by decide +kernel
+@[reducible] private noncomputable def lp2572d9c7d2c13:List FQ.C:=[⟨[lp2572d9c7d2r155,lp2572d9c7d2r156,lp2572d9c7d2r14,lp2572d9c7d2r35,lp2572d9c7d2r157,lp2572d9c7d2r94,lp2572d9c7d2r87,lp2572d9c7d2r72,lp2572d9c7d2r102,lp2572d9c7d2r108,lp2572d9c7d2r159,lp2572d9c7d2r105,lp2572d9c7d2r163,lp2572d9c7d2r161,lp2572d9c7d2r165,lp2572d9c7d2r166,lp2572d9c7d2r164],[2,1681121218,20564327426,3180522184,5777213466,200,913265062,12875551950,1354341092,8033129822,19051037646,433030903,119606306,29394577422,43012810320,-1135677204,1518515350]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r156,lp2572d9c7d2r14,lp2572d9c7d2r35,lp2572d9c7d2r157,lp2572d9c7d2r94,lp2572d9c7d2r87,lp2572d9c7d2r72,lp2572d9c7d2r102,lp2572d9c7d2r108,lp2572d9c7d2r159,lp2572d9c7d2r105,lp2572d9c7d2r163,lp2572d9c7d2r161,lp2572d9c7d2r167,lp2572d9c7d2r168,lp2572d9c7d2r164],[2,1681121218,20564327426,3180522184,5777213466,200,913265062,12875551950,1354341092,8033129822,19051037646,433030903,119606306,29394577422,-42634251252,378559068,1518515350]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r156,lp2572d9c7d2r14,lp2572d9c7d2r35,lp2572d9c7d2r157,lp2572d9c7d2r94,lp2572d9c7d2r87,lp2572d9c7d2r72,lp2572d9c7d2r102,lp2572d9c7d2r108,lp2572d9c7d2r159,lp2572d9c7d2r105,lp2572d9c7d2r163,lp2572d9c7d2r161,lp2572d9c7d2r169,lp2572d9c7d2r170,lp2572d9c7d2r164],[2,1681121218,20564327426,3180522184,5777213466,200,913265062,12875551950,1354341092,8033129822,19051037646,433030903,119606306,29394577422,41877133116,1135677204,1518515350]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r14,lp2572d9c7d2r35,lp2572d9c7d2r94,lp2572d9c7d2r87,lp2572d9c7d2r72,lp2572d9c7d2r102,lp2572d9c7d2r158,lp2572d9c7d2r97,lp2572d9c7d2r159,lp2572d9c7d2r171,lp2572d9c7d2r172,lp2572d9c7d2r173,lp2572d9c7d2r174,lp2572d9c7d2r175,lp2572d9c7d2r95,lp2572d9c7d2r164],[8,255076992544,6944875270,800,3653060248,83634727088,5417364368,4542708816,10785985372,131445523736,17331640398,73891363468,37909732754,2591758793,478425224,6724484872,6074061400]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r83,lp2572d9c7d2r120,lp2572d9c7d2r14,lp2572d9c7d2r85,lp2572d9c7d2r94,lp2572d9c7d2r87,lp2572d9c7d2r88,lp2572d9c7d2r102,lp2572d9c7d2r109,lp2572d9c7d2r176,lp2572d9c7d2r177,lp2572d9c7d2r178,lp2572d9c7d2r179,lp2572d9c7d2r180,lp2572d9c7d2r181,lp2572d9c7d2r182],[3,1703515806,28576556469,33421478328,3895036923,300,1369897593,730501713,1301009925,14733454980,9045285552,3754668539,30135428921,25368032592,2521681827,179409459,2277773025]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r83,lp2572d9c7d2r156,lp2572d9c7d2r120,lp2572d9c7d2r14,lp2572d9c7d2r85,lp2572d9c7d2r94,lp2572d9c7d2r87,lp2572d9c7d2r159,lp2572d9c7d2r179,lp2572d9c7d2r183,lp2572d9c7d2r150,lp2572d9c7d2r184,lp2572d9c7d2r185,lp2572d9c7d2r186,lp2572d9c7d2r187,lp2572d9c7d2r188],[1,567838602,840560609,4903510334,47917918825,1298345641,100,456632531,25096510666,8456010864,-1227787915,59803153,759257675,20474502177,10454340886,677170546,8665820199]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r83,lp2572d9c7d2r156,lp2572d9c7d2r120,lp2572d9c7d2r50,lp2572d9c7d2r35,lp2572d9c7d2r157,lp2572d9c7d2r94,lp2572d9c7d2r87,lp2572d9c7d2r159,lp2572d9c7d2r179,lp2572d9c7d2r183,lp2572d9c7d2r150,lp2572d9c7d2r184,lp2572d9c7d2r186,lp2572d9c7d2r187,lp2572d9c7d2r189],[4,2271354408,3362242436,11734077430,89777972614,35755621790,40949004354,400,1826530124,26367997862,33824043456,15563350517,239212612,3037030700,41817363544,2708682184,88183732266]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r83,lp2572d9c7d2r156,lp2572d9c7d2r50,lp2572d9c7d2r35,lp2572d9c7d2r157,lp2572d9c7d2r94,lp2572d9c7d2r87,lp2572d9c7d2r88,lp2572d9c7d2r159,lp2572d9c7d2r179,lp2572d9c7d2r190,lp2572d9c7d2r98,lp2572d9c7d2r191,lp2572d9c7d2r192,lp2572d9c7d2r186,lp2572d9c7d2r193],[6,3407031612,5043363654,175736229926,59500471400,67290545246,600,2739795186,4063023276,57153112938,50736065184,-11190633503,358818918,4555546050,138142637114,70852091868,149876714544]⟩]
+private theorem lp2572d9c7d2k13:FQ.allOk 16 lp2572d9c7d2c13=true:=by decide +kernel
+@[reducible] private noncomputable def lp2572d9c7d2c14:List FQ.C:=[⟨[lp2572d9c7d2r155,lp2572d9c7d2r156,lp2572d9c7d2r120,lp2572d9c7d2r14,lp2572d9c7d2r50,lp2572d9c7d2r194,lp2572d9c7d2r35,lp2572d9c7d2r157,lp2572d9c7d2r94,lp2572d9c7d2r87,lp2572d9c7d2r88,lp2572d9c7d2r195,lp2572d9c7d2r158,lp2572d9c7d2r97,lp2572d9c7d2r196,lp2572d9c7d2r160,lp2572d9c7d2r197,lp2572d9c7d2r162],[5,4202803045,47627594115,33177801872,10759872804,24410729503,22648594171,29140322376,500,2283162655,3385852730,19681136630,2839193010,48742870956,3737885943,299015765,44091866133,3796288375]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r156,lp2572d9c7d2r120,lp2572d9c7d2r14,lp2572d9c7d2r50,lp2572d9c7d2r194,lp2572d9c7d2r35,lp2572d9c7d2r157,lp2572d9c7d2r94,lp2572d9c7d2r87,lp2572d9c7d2r88,lp2572d9c7d2r195,lp2572d9c7d2r158,lp2572d9c7d2r97,lp2572d9c7d2r105,lp2572d9c7d2r163,lp2572d9c7d2r197,lp2572d9c7d2r164],[5,4202803045,47627594115,33177801872,10759872804,24410729503,22648594171,29140322376,500,2283162655,3385852730,19681136630,2839193010,48742870956,8431221613,299015765,44091866133,3796288375]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r156,lp2572d9c7d2r120,lp2572d9c7d2r14,lp2572d9c7d2r50,lp2572d9c7d2r194,lp2572d9c7d2r35,lp2572d9c7d2r157,lp2572d9c7d2r94,lp2572d9c7d2r87,lp2572d9c7d2r88,lp2572d9c7d2r195,lp2572d9c7d2r105,lp2572d9c7d2r163,lp2572d9c7d2r197,lp2572d9c7d2r165,lp2572d9c7d2r166,lp2572d9c7d2r164],[5,4202803045,47627594115,33177801872,10759872804,24410729503,22648594171,29140322376,500,2283162655,3385852730,19681136630,8431221613,299015765,44091866133,48742870956,-2839193010,3796288375]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r156,lp2572d9c7d2r120,lp2572d9c7d2r14,lp2572d9c7d2r50,lp2572d9c7d2r194,lp2572d9c7d2r35,lp2572d9c7d2r157,lp2572d9c7d2r94,lp2572d9c7d2r87,lp2572d9c7d2r88,lp2572d9c7d2r195,lp2572d9c7d2r105,lp2572d9c7d2r163,lp2572d9c7d2r197,lp2572d9c7d2r167,lp2572d9c7d2r168,lp2572d9c7d2r164],[5,4202803045,47627594115,33177801872,10759872804,24410729503,22648594171,29140322376,500,2283162655,3385852730,19681136630,8431221613,299015765,44091866133,-47796473286,946397670,3796288375]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r156,lp2572d9c7d2r120,lp2572d9c7d2r14,lp2572d9c7d2r50,lp2572d9c7d2r194,lp2572d9c7d2r35,lp2572d9c7d2r157,lp2572d9c7d2r94,lp2572d9c7d2r87,lp2572d9c7d2r88,lp2572d9c7d2r195,lp2572d9c7d2r105,lp2572d9c7d2r163,lp2572d9c7d2r197,lp2572d9c7d2r169,lp2572d9c7d2r170,lp2572d9c7d2r164],[5,4202803045,47627594115,33177801872,10759872804,24410729503,22648594171,29140322376,500,2283162655,3385852730,19681136630,8431221613,299015765,44091866133,45903677946,2839193010,3796288375]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r156,lp2572d9c7d2r152,lp2572d9c7d2r14,lp2572d9c7d2r85,lp2572d9c7d2r94,lp2572d9c7d2r198,lp2572d9c7d2r102,lp2572d9c7d2r108,lp2572d9c7d2r195,lp2572d9c7d2r158,lp2572d9c7d2r159,lp2572d9c7d2r172,lp2572d9c7d2r173,lp2572d9c7d2r199,lp2572d9c7d2r175,lp2572d9c7d2r153,lp2572d9c7d2r164],[1,840560609,3479303896,24221234540,1298345641,100,456632531,677170546,9084443293,456632531,567838602,15555434842,7888172262,2093979592,14145410571,59803153,2320462436,759257675]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r156,lp2572d9c7d2r152,lp2572d9c7d2r14,lp2572d9c7d2r85,lp2572d9c7d2r94,lp2572d9c7d2r198,lp2572d9c7d2r102,lp2572d9c7d2r108,lp2572d9c7d2r195,lp2572d9c7d2r158,lp2572d9c7d2r159,lp2572d9c7d2r172,lp2572d9c7d2r173,lp2572d9c7d2r199,lp2572d9c7d2r200,lp2572d9c7d2r201,lp2572d9c7d2r164],[1,840560609,3479303896,24221234540,1298345641,100,456632531,677170546,9084443293,456632531,567838602,15555434842,7888172262,2093979592,14145410571,2141052977,59803153,759257675]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r156,lp2572d9c7d2r152,lp2572d9c7d2r14,lp2572d9c7d2r85,lp2572d9c7d2r94,lp2572d9c7d2r198,lp2572d9c7d2r102,lp2572d9c7d2r108,lp2572d9c7d2r195,lp2572d9c7d2r158,lp2572d9c7d2r159,lp2572d9c7d2r172,lp2572d9c7d2r173,lp2572d9c7d2r199,lp2572d9c7d2r202,lp2572d9c7d2r163,lp2572d9c7d2r164],[1,840560609,3479303896,24221234540,1298345641,100,456632531,677170546,9084443293,456632531,567838602,15555434842,7888172262,2093979592,14145410571,2141052977,59803153,759257675]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r83,lp2572d9c7d2r120,lp2572d9c7d2r14,lp2572d9c7d2r35,lp2572d9c7d2r157,lp2572d9c7d2r94,lp2572d9c7d2r87,lp2572d9c7d2r102,lp2572d9c7d2r108,lp2572d9c7d2r97,lp2572d9c7d2r159,lp2572d9c7d2r177,lp2572d9c7d2r95,lp2572d9c7d2r203,lp2572d9c7d2r204,lp2572d9c7d2r205,lp2572d9c7d2r184],[2,1135677204,12875551950,7688775476,2314460378,4911151660,200,913265062,1354341092,20908681772,41877133116,6175485696,866061806,1681121218,119606306,14697288711,14697288711,1518515350]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r83,lp2572d9c7d2r120,lp2572d9c7d2r14,lp2572d9c7d2r35,lp2572d9c7d2r157,lp2572d9c7d2r94,lp2572d9c7d2r87,lp2572d9c7d2r102,lp2572d9c7d2r108,lp2572d9c7d2r97,lp2572d9c7d2r159,lp2572d9c7d2r177,lp2572d9c7d2r206,lp2572d9c7d2r207,lp2572d9c7d2r204,lp2572d9c7d2r208,lp2572d9c7d2r191],[2,1135677204,12875551950,7688775476,2314460378,4911151660,200,913265062,1354341092,20908681772,41877133116,6175485696,866061806,1681121218,119606306,14697288711,14697288711,1518515350]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r83,lp2572d9c7d2r120,lp2572d9c7d2r14,lp2572d9c7d2r35,lp2572d9c7d2r157,lp2572d9c7d2r94,lp2572d9c7d2r87,lp2572d9c7d2r102,lp2572d9c7d2r108,lp2572d9c7d2r159,lp2572d9c7d2r177,lp2572d9c7d2r179,lp2572d9c7d2r206,lp2572d9c7d2r181,lp2572d9c7d2r204,lp2572d9c7d2r209,lp2572d9c7d2r191],[2,1135677204,12875551950,7688775476,2314460378,4911151660,200,913265062,1354341092,20908681772,6175485696,866061806,16912021728,1681121218,119606306,14697288711,14697288711,1518515350]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r83,lp2572d9c7d2r50,lp2572d9c7d2r35,lp2572d9c7d2r157,lp2572d9c7d2r94,lp2572d9c7d2r87,lp2572d9c7d2r102,lp2572d9c7d2r195,lp2572d9c7d2r97,lp2572d9c7d2r159,lp2572d9c7d2r210,lp2572d9c7d2r211,lp2572d9c7d2r212,lp2572d9c7d2r148,lp2572d9c7d2r95,lp2572d9c7d2r213,lp2572d9c7d2r164],[6,3407031612,244807548483,107663108185,19127908461,600,2739795186,4063023276,20908681772,87406571930,105315749723,48162636785,80805395987,-69071318557,26278545133,5043363654,358818918,4555546050]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r83,lp2572d9c7d2r156,lp2572d9c7d2r50,lp2572d9c7d2r35,lp2572d9c7d2r94,lp2572d9c7d2r87,lp2572d9c7d2r88,lp2572d9c7d2r89,lp2572d9c7d2r195,lp2572d9c7d2r97,lp2572d9c7d2r210,lp2572d9c7d2r212,lp2572d9c7d2r183,lp2572d9c7d2r150,lp2572d9c7d2r184,lp2572d9c7d2r214,lp2572d9c7d2r215],[8,4542708816,6724484872,77522748276,86092250072,800,3653060248,5417364368,161540953788,85336803204,199504534696,48239507600,-133576310804,28843537879,478425224,6074061400,124443658184,58184349596]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r83,lp2572d9c7d2r156,lp2572d9c7d2r120,lp2572d9c7d2r14,lp2572d9c7d2r85,lp2572d9c7d2r94,lp2572d9c7d2r87,lp2572d9c7d2r88,lp2572d9c7d2r159,lp2572d9c7d2r212,lp2572d9c7d2r179,lp2572d9c7d2r183,lp2572d9c7d2r150,lp2572d9c7d2r184,lp2572d9c7d2r185,lp2572d9c7d2r186,lp2572d9c7d2r216],[1,567838602,840560609,13569330533,47917918825,1298345641,100,456632531,677170546,25096510666,8665820199,25787651262,-1227787915,59803153,759257675,29140322376,11808681978,8665820199]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r83,lp2572d9c7d2r156,lp2572d9c7d2r120,lp2572d9c7d2r14,lp2572d9c7d2r35,lp2572d9c7d2r157,lp2572d9c7d2r94,lp2572d9c7d2r87,lp2572d9c7d2r88,lp2572d9c7d2r97,lp2572d9c7d2r159,lp2572d9c7d2r212,lp2572d9c7d2r183,lp2572d9c7d2r150,lp2572d9c7d2r184,lp2572d9c7d2r186,lp2572d9c7d2r217],[5,2839193010,4202803045,38706330289,42099065698,22648594171,29140322376,500,2283162655,3385852730,45903677946,8921263826,-44091866133,8431221613,299015765,3796288375,59043409890,44091866133]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r83,lp2572d9c7d2r156,lp2572d9c7d2r120,lp2572d9c7d2r14,lp2572d9c7d2r35,lp2572d9c7d2r157,lp2572d9c7d2r94,lp2572d9c7d2r87,lp2572d9c7d2r72,lp2572d9c7d2r108,lp2572d9c7d2r97,lp2572d9c7d2r212,lp2572d9c7d2r183,lp2572d9c7d2r150,lp2572d9c7d2r184,lp2572d9c7d2r218,lp2572d9c7d2r219],[5,2839193010,4202803045,47627594115,33177801872,22648594171,29140322376,500,2283162655,50122146064,8921263826,45903677946,-44091866133,8431221613,299015765,3796288375,3385852730,44091866133]⟩]
+private theorem lp2572d9c7d2k14:FQ.allOk 17 lp2572d9c7d2c14=true:=by decide +kernel
+@[reducible] private noncomputable def lp2572d9c7d2c15:List FQ.C:=[⟨[lp2572d9c7d2r155,lp2572d9c7d2r83,lp2572d9c7d2r120,lp2572d9c7d2r14,lp2572d9c7d2r50,lp2572d9c7d2r35,lp2572d9c7d2r157,lp2572d9c7d2r94,lp2572d9c7d2r87,lp2572d9c7d2r102,lp2572d9c7d2r195,lp2572d9c7d2r97,lp2572d9c7d2r210,lp2572d9c7d2r212,lp2572d9c7d2r220,lp2572d9c7d2r95,lp2572d9c7d2r118,lp2572d9c7d2r221],[15,8517579030,222886676314,19529511647,25507912952,147949676482,7417073159,1500,6849487965,10157558190,52271704430,137711033838,80003893969,-132275598399,25293664839,12608409135,897047295,11388865125]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r83,lp2572d9c7d2r156,lp2572d9c7d2r50,lp2572d9c7d2r35,lp2572d9c7d2r157,lp2572d9c7d2r94,lp2572d9c7d2r87,lp2572d9c7d2r88,lp2572d9c7d2r89,lp2572d9c7d2r195,lp2572d9c7d2r97,lp2572d9c7d2r159,lp2572d9c7d2r212,lp2572d9c7d2r190,lp2572d9c7d2r98,lp2572d9c7d2r191,lp2572d9c7d2r222],[6,3407031612,5043363654,325612944470,59500471400,67290545246,600,2739795186,4063023276,378778051764,149876714544,249017363904,57153112938,-149876714544,26278545133,358818918,4555546050,161610791974]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r83,lp2572d9c7d2r156,lp2572d9c7d2r120,lp2572d9c7d2r14,lp2572d9c7d2r85,lp2572d9c7d2r94,lp2572d9c7d2r87,lp2572d9c7d2r88,lp2572d9c7d2r212,lp2572d9c7d2r179,lp2572d9c7d2r190,lp2572d9c7d2r98,lp2572d9c7d2r191,lp2572d9c7d2r192,lp2572d9c7d2r186,lp2572d9c7d2r223,lp2572d9c7d2r224],[1,567838602,840560609,9525518823,22821408159,1298345641,100,456632531,677170546,8665820199,25787651262,-1227787915,59803153,759257675,29140322376,11808681978,25096510666,8665820199]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r83,lp2572d9c7d2r156,lp2572d9c7d2r120,lp2572d9c7d2r14,lp2572d9c7d2r85,lp2572d9c7d2r94,lp2572d9c7d2r87,lp2572d9c7d2r88,lp2572d9c7d2r97,lp2572d9c7d2r212,lp2572d9c7d2r190,lp2572d9c7d2r98,lp2572d9c7d2r191,lp2572d9c7d2r186,lp2572d9c7d2r223,lp2572d9c7d2r225,lp2572d9c7d2r226],[1,567838602,840560609,9525518823,22821408159,1298345641,100,456632531,677170546,3352671114,-5904340989,2414752382,59803153,759257675,11808681978,25096510666,5904340989,14570161188]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r83,lp2572d9c7d2r156,lp2572d9c7d2r14,lp2572d9c7d2r35,lp2572d9c7d2r157,lp2572d9c7d2r94,lp2572d9c7d2r87,lp2572d9c7d2r88,lp2572d9c7d2r97,lp2572d9c7d2r159,lp2572d9c7d2r212,lp2572d9c7d2r190,lp2572d9c7d2r98,lp2572d9c7d2r191,lp2572d9c7d2r186,lp2572d9c7d2r227,lp2572d9c7d2r228],[5,2839193010,4202803045,80805395987,22648594171,29140322376,500,2283162655,3385852730,45903677946,47627594115,-44091866133,8431221613,299015765,3796288375,59043409890,-38706330289,-44091866133]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r83,lp2572d9c7d2r156,lp2572d9c7d2r120,lp2572d9c7d2r14,lp2572d9c7d2r35,lp2572d9c7d2r157,lp2572d9c7d2r94,lp2572d9c7d2r87,lp2572d9c7d2r72,lp2572d9c7d2r108,lp2572d9c7d2r97,lp2572d9c7d2r212,lp2572d9c7d2r190,lp2572d9c7d2r98,lp2572d9c7d2r191,lp2572d9c7d2r218,lp2572d9c7d2r219],[5,2839193010,4202803045,47627594115,33177801872,22648594171,29140322376,500,2283162655,50122146064,8921263826,45903677946,-44091866133,8431221613,299015765,3796288375,3385852730,44091866133]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r83,lp2572d9c7d2r194,lp2572d9c7d2r85,lp2572d9c7d2r94,lp2572d9c7d2r198,lp2572d9c7d2r195,lp2572d9c7d2r159,lp2572d9c7d2r229,lp2572d9c7d2r212,lp2572d9c7d2r230,lp2572d9c7d2r179,lp2572d9c7d2r231,lp2572d9c7d2r95,lp2572d9c7d2r201,lp2572d9c7d2r232,lp2572d9c7d2r233,lp2572d9c7d2r234],[24,13628126448,131024068104,31160295384,2400,6896157468,80926044904,190295778556,212160067327,451741362821,82773608131,257786717070,-83889457656,20173454616,1435275672,4063023276,18222184200,277688014371]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r83,lp2572d9c7d2r120,lp2572d9c7d2r14,lp2572d9c7d2r85,lp2572d9c7d2r94,lp2572d9c7d2r212,lp2572d9c7d2r179,lp2572d9c7d2r231,lp2572d9c7d2r95,lp2572d9c7d2r201,lp2572d9c7d2r232,lp2572d9c7d2r233,lp2572d9c7d2r223,lp2572d9c7d2r186,lp2572d9c7d2r235,lp2572d9c7d2r71,lp2572d9c7d2r236],[10,5678386020,154298598120,795030816534,12983456410,1000,59043409890,202646928420,53669228765,8405606090,598031530,11808681978,7592576750,250965106660,80926044904,40463022452,7242356668,736135710780]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r83,lp2572d9c7d2r50,lp2572d9c7d2r85,lp2572d9c7d2r94,lp2572d9c7d2r159,lp2572d9c7d2r212,lp2572d9c7d2r237,lp2572d9c7d2r179,lp2572d9c7d2r231,lp2572d9c7d2r95,lp2572d9c7d2r201,lp2572d9c7d2r232,lp2572d9c7d2r233,lp2572d9c7d2r238,lp2572d9c7d2r186,lp2572d9c7d2r235,lp2572d9c7d2r239],[8,4542708816,717125913356,10386765128,800,917897998684,18265301240,255163231172,1124831614080,-297745725957,6724484872,478425224,3653060248,6074061400,313102084516,76328606592,9194876624,1005571280628]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r83,lp2572d9c7d2r120,lp2572d9c7d2r14,lp2572d9c7d2r85,lp2572d9c7d2r94,lp2572d9c7d2r212,lp2572d9c7d2r179,lp2572d9c7d2r231,lp2572d9c7d2r95,lp2572d9c7d2r201,lp2572d9c7d2r232,lp2572d9c7d2r233,lp2572d9c7d2r238,lp2572d9c7d2r223,lp2572d9c7d2r186,lp2572d9c7d2r235,lp2572d9c7d2r236],[1,567838602,19051038146,44739769647,1298345641,100,2283162655,13022336174,2651039126,840560609,59803153,456632531,759257675,7242356668,25096510666,9541075824,1149359578,33780609404]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r83,lp2572d9c7d2r50,lp2572d9c7d2r85,lp2572d9c7d2r94,lp2572d9c7d2r198,lp2572d9c7d2r159,lp2572d9c7d2r212,lp2572d9c7d2r237,lp2572d9c7d2r179,lp2572d9c7d2r231,lp2572d9c7d2r95,lp2572d9c7d2r201,lp2572d9c7d2r232,lp2572d9c7d2r233,lp2572d9c7d2r238,lp2572d9c7d2r186,lp2572d9c7d2r239],[16,9085417632,935429769860,20773530256,1600,4597438312,1336973940516,18140849232,337922525644,1523267974864,-393778845975,13448969744,956850448,2708682184,12148122800,490579738828,161852089808,1351410163484]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r83,lp2572d9c7d2r120,lp2572d9c7d2r14,lp2572d9c7d2r85,lp2572d9c7d2r94,lp2572d9c7d2r212,lp2572d9c7d2r179,lp2572d9c7d2r231,lp2572d9c7d2r95,lp2572d9c7d2r201,lp2572d9c7d2r232,lp2572d9c7d2r233,lp2572d9c7d2r238,lp2572d9c7d2r223,lp2572d9c7d2r186,lp2572d9c7d2r236,lp2572d9c7d2r240],[1,567838602,19051038146,44739769647,1298345641,100,2283162655,13022336174,2651039126,840560609,59803153,456632531,759257675,7242356668,25096510666,9541075824,33780609404,1149359578]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r83,lp2572d9c7d2r120,lp2572d9c7d2r14,lp2572d9c7d2r85,lp2572d9c7d2r94,lp2572d9c7d2r198,lp2572d9c7d2r212,lp2572d9c7d2r179,lp2572d9c7d2r231,lp2572d9c7d2r95,lp2572d9c7d2r201,lp2572d9c7d2r233,lp2572d9c7d2r238,lp2572d9c7d2r223,lp2572d9c7d2r186,lp2572d9c7d2r236,lp2572d9c7d2r241],[1,567838602,20877568270,8665799698,1298345641,100,456632531,456632531,9369275926,1281141533,840560609,59803153,759257675,10895416916,25096510666,10454340886,13688778040,677170546]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r83,lp2572d9c7d2r85,lp2572d9c7d2r94,lp2572d9c7d2r72,lp2572d9c7d2r159,lp2572d9c7d2r229,lp2572d9c7d2r212,lp2572d9c7d2r179,lp2572d9c7d2r231,lp2572d9c7d2r95,lp2572d9c7d2r201,lp2572d9c7d2r232,lp2572d9c7d2r233,lp2572d9c7d2r223,lp2572d9c7d2r219,lp2572d9c7d2r242,lp2572d9c7d2r243],[8,4542708816,10386765128,800,76328606592,36137922627,131352026601,288510176472,119260333452,-46352905800,6724484872,478425224,3653060248,6074061400,164634162701,123811204571,189683555798,9194876624]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r83,lp2572d9c7d2r85,lp2572d9c7d2r94,lp2572d9c7d2r198,lp2572d9c7d2r72,lp2572d9c7d2r229,lp2572d9c7d2r212,lp2572d9c7d2r179,lp2572d9c7d2r231,lp2572d9c7d2r95,lp2572d9c7d2r201,lp2572d9c7d2r232,lp2572d9c7d2r233,lp2572d9c7d2r223,lp2572d9c7d2r242,lp2572d9c7d2r244,lp2572d9c7d2r245],[105,59623053210,136326292305,10500,32877480729,1089222257430,700118278448,2208576991203,2504562009334,-345362042793,88258863945,6279331065,15068935026,79722055875,2635133619930,1808519910722,10827167226,2831987206694]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r83,lp2572d9c7d2r120,lp2572d9c7d2r14,lp2572d9c7d2r85,lp2572d9c7d2r94,lp2572d9c7d2r198,lp2572d9c7d2r72,lp2572d9c7d2r212,lp2572d9c7d2r237,lp2572d9c7d2r179,lp2572d9c7d2r231,lp2572d9c7d2r95,lp2572d9c7d2r201,lp2572d9c7d2r232,lp2572d9c7d2r233,lp2572d9c7d2r223,lp2572d9c7d2r246],[10,5678386020,328829901516,9022639355,12983456410,1000,2873398945,101157556130,11338030770,42275308092,276337402548,-34953940690,8405606090,598031530,1692926365,7592576750,250965106660,137686066332]⟩]
+private theorem lp2572d9c7d2k15:FQ.allOk 17 lp2572d9c7d2c15=true:=by decide +kernel
+@[reducible] private noncomputable def lp2572d9c7d2c16:List FQ.C:=[⟨[lp2572d9c7d2r155,lp2572d9c7d2r83,lp2572d9c7d2r50,lp2572d9c7d2r194,lp2572d9c7d2r85,lp2572d9c7d2r94,lp2572d9c7d2r102,lp2572d9c7d2r97,lp2572d9c7d2r229,lp2572d9c7d2r230,lp2572d9c7d2r231,lp2572d9c7d2r95,lp2572d9c7d2r201,lp2572d9c7d2r107,lp2572d9c7d2r247,lp2572d9c7d2r233,lp2572d9c7d2r234,lp2572d9c7d2r248],[11,6246224622,6916077448,155711467560,14281802051,1100,64947750879,70902106584,40979556522,62551224195,-13505667065,9246166699,657834683,57498874873,32772797994,8351834425,211305859563,5022957841]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r83,lp2572d9c7d2r85,lp2572d9c7d2r94,lp2572d9c7d2r102,lp2572d9c7d2r159,lp2572d9c7d2r212,lp2572d9c7d2r179,lp2572d9c7d2r231,lp2572d9c7d2r95,lp2572d9c7d2r201,lp2572d9c7d2r107,lp2572d9c7d2r249,lp2572d9c7d2r250,lp2572d9c7d2r233,lp2572d9c7d2r238,lp2572d9c7d2r223,lp2572d9c7d2r251],[62,35205993324,80497429742,6200,366069141318,439608270462,1372530650169,3269333973906,-517678940330,52114757758,3707795486,324084567466,930974560569,44155608960,47073975850,780000664005,1116375390830,60000000998]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r83,lp2572d9c7d2r120,lp2572d9c7d2r14,lp2572d9c7d2r85,lp2572d9c7d2r94,lp2572d9c7d2r102,lp2572d9c7d2r212,lp2572d9c7d2r179,lp2572d9c7d2r231,lp2572d9c7d2r95,lp2572d9c7d2r201,lp2572d9c7d2r107,lp2572d9c7d2r249,lp2572d9c7d2r233,lp2572d9c7d2r238,lp2572d9c7d2r223,lp2572d9c7d2r252],[2,1135677204,42668401602,45642816318,2596691282,200,11808681978,8665820199,34243662126,-2455575830,1681121218,119606306,10454340886,8665820199,1518515350,32283184155,50193021332,913265062]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r83,lp2572d9c7d2r14,lp2572d9c7d2r85,lp2572d9c7d2r94,lp2572d9c7d2r88,lp2572d9c7d2r159,lp2572d9c7d2r212,lp2572d9c7d2r179,lp2572d9c7d2r231,lp2572d9c7d2r95,lp2572d9c7d2r201,lp2572d9c7d2r250,lp2572d9c7d2r233,lp2572d9c7d2r238,lp2572d9c7d2r227,lp2572d9c7d2r228,lp2572d9c7d2r186],[2,1135677204,122061233654,2596691282,200,1354341092,95596983638,35596941638,88105905004,-7021901140,1681121218,119606306,456632531,1518515350,76545945992,-45403962306,31030616328,23617363956]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r83,lp2572d9c7d2r14,lp2572d9c7d2r194,lp2572d9c7d2r85,lp2572d9c7d2r94,lp2572d9c7d2r102,lp2572d9c7d2r229,lp2572d9c7d2r212,lp2572d9c7d2r179,lp2572d9c7d2r231,lp2572d9c7d2r95,lp2572d9c7d2r201,lp2572d9c7d2r107,lp2572d9c7d2r253,lp2572d9c7d2r254,lp2572d9c7d2r233,lp2572d9c7d2r223],[18,10221094836,43476737258,24084282222,23370221538,1800,106278137802,155915846778,402566330322,333677469084,-63197110260,15130090962,1076456754,94089067974,54329158144,4109692779,13666638150,588260205712]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r83,lp2572d9c7d2r120,lp2572d9c7d2r50,lp2572d9c7d2r85,lp2572d9c7d2r94,lp2572d9c7d2r102,lp2572d9c7d2r159,lp2572d9c7d2r229,lp2572d9c7d2r212,lp2572d9c7d2r179,lp2572d9c7d2r231,lp2572d9c7d2r95,lp2572d9c7d2r201,lp2572d9c7d2r107,lp2572d9c7d2r255,lp2572d9c7d2r256,lp2572d9c7d2r233],[3,1703515806,48265259737,29810061198,3895036923,300,17713022967,105099593196,48265322740,129918386181,92143513994,-17382339675,2521681827,179409459,15681511329,21727070004,1369897593,2277773025]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r83,lp2572d9c7d2r156,lp2572d9c7d2r120,lp2572d9c7d2r14,lp2572d9c7d2r85,lp2572d9c7d2r94,lp2572d9c7d2r198,lp2572d9c7d2r195,lp2572d9c7d2r159,lp2572d9c7d2r229,lp2572d9c7d2r212,lp2572d9c7d2r230,lp2572d9c7d2r179,lp2572d9c7d2r202,lp2572d9c7d2r257,lp2572d9c7d2r232,lp2572d9c7d2r164],[6,3407031612,5043363654,44166776268,48395895189,7790073846,600,1724039367,20231511226,63213822802,43424667670,116845310246,16783432492,110728014996,20972364414,358818918,1015755819,4555546050]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r83,lp2572d9c7d2r156,lp2572d9c7d2r120,lp2572d9c7d2r14,lp2572d9c7d2r50,lp2572d9c7d2r85,lp2572d9c7d2r94,lp2572d9c7d2r102,lp2572d9c7d2r212,lp2572d9c7d2r230,lp2572d9c7d2r179,lp2572d9c7d2r202,lp2572d9c7d2r257,lp2572d9c7d2r107,lp2572d9c7d2r249,lp2572d9c7d2r250,lp2572d9c7d2r164],[6,3407031612,5043363654,40607209946,19392707048,89421108004,7790073846,600,35426045934,30244878922,60000043000,111225823028,21065703420,358818918,31363022658,16545902992,1369897593,4555546050]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r83,lp2572d9c7d2r156,lp2572d9c7d2r14,lp2572d9c7d2r85,lp2572d9c7d2r94,lp2572d9c7d2r102,lp2572d9c7d2r159,lp2572d9c7d2r229,lp2572d9c7d2r230,lp2572d9c7d2r237,lp2572d9c7d2r179,lp2572d9c7d2r202,lp2572d9c7d2r257,lp2572d9c7d2r107,lp2572d9c7d2r253,lp2572d9c7d2r254,lp2572d9c7d2r164],[12,6814063224,10086727308,59552000323,15580147692,1200,70852091868,75646338305,9132650620,71489905838,39377529542,222451646056,42131406840,717637836,62726045316,5651929945,2739795186,9111092100]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r83,lp2572d9c7d2r156,lp2572d9c7d2r120,lp2572d9c7d2r50,lp2572d9c7d2r85,lp2572d9c7d2r94,lp2572d9c7d2r102,lp2572d9c7d2r159,lp2572d9c7d2r229,lp2572d9c7d2r212,lp2572d9c7d2r179,lp2572d9c7d2r202,lp2572d9c7d2r257,lp2572d9c7d2r107,lp2572d9c7d2r255,lp2572d9c7d2r256,lp2572d9c7d2r164],[3,1703515806,2521681827,48265259737,29810061198,3895036923,300,17713022967,105099593196,48265322740,129918386181,92143513994,17382339675,179409459,15681511329,21727070004,1369897593,2277773025]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r83,lp2572d9c7d2r156,lp2572d9c7d2r120,lp2572d9c7d2r14,lp2572d9c7d2r85,lp2572d9c7d2r94,lp2572d9c7d2r198,lp2572d9c7d2r195,lp2572d9c7d2r159,lp2572d9c7d2r229,lp2572d9c7d2r212,lp2572d9c7d2r230,lp2572d9c7d2r179,lp2572d9c7d2r163,lp2572d9c7d2r258,lp2572d9c7d2r232,lp2572d9c7d2r164],[6,3407031612,5043363654,44166776268,48395895189,7790073846,600,1724039367,20231511226,63213822802,43424667670,116845310246,16783432492,110728014996,358818918,20972364414,1015755819,4555546050]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r83,lp2572d9c7d2r156,lp2572d9c7d2r120,lp2572d9c7d2r14,lp2572d9c7d2r50,lp2572d9c7d2r85,lp2572d9c7d2r94,lp2572d9c7d2r102,lp2572d9c7d2r212,lp2572d9c7d2r230,lp2572d9c7d2r179,lp2572d9c7d2r163,lp2572d9c7d2r258,lp2572d9c7d2r107,lp2572d9c7d2r249,lp2572d9c7d2r250,lp2572d9c7d2r164],[6,3407031612,5043363654,40607209946,19392707048,89421108004,7790073846,600,35426045934,30244878922,60000043000,111225823028,358818918,21065703420,31363022658,16545902992,1369897593,4555546050]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r83,lp2572d9c7d2r156,lp2572d9c7d2r14,lp2572d9c7d2r85,lp2572d9c7d2r94,lp2572d9c7d2r102,lp2572d9c7d2r159,lp2572d9c7d2r229,lp2572d9c7d2r230,lp2572d9c7d2r237,lp2572d9c7d2r179,lp2572d9c7d2r163,lp2572d9c7d2r258,lp2572d9c7d2r107,lp2572d9c7d2r253,lp2572d9c7d2r254,lp2572d9c7d2r164],[12,6814063224,10086727308,59552000323,15580147692,1200,70852091868,75646338305,9132650620,71489905838,39377529542,222451646056,717637836,42131406840,62726045316,5651929945,2739795186,9111092100]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r83,lp2572d9c7d2r156,lp2572d9c7d2r120,lp2572d9c7d2r50,lp2572d9c7d2r85,lp2572d9c7d2r94,lp2572d9c7d2r102,lp2572d9c7d2r159,lp2572d9c7d2r229,lp2572d9c7d2r212,lp2572d9c7d2r179,lp2572d9c7d2r163,lp2572d9c7d2r258,lp2572d9c7d2r107,lp2572d9c7d2r255,lp2572d9c7d2r256,lp2572d9c7d2r164],[3,1703515806,2521681827,48265259737,29810061198,3895036923,300,17713022967,105099593196,48265322740,129918386181,92143513994,179409459,17382339675,15681511329,21727070004,1369897593,2277773025]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r156,lp2572d9c7d2r120,lp2572d9c7d2r14,lp2572d9c7d2r50,lp2572d9c7d2r35,lp2572d9c7d2r157,lp2572d9c7d2r94,lp2572d9c7d2r87,lp2572d9c7d2r102,lp2572d9c7d2r195,lp2572d9c7d2r210,lp2572d9c7d2r212,lp2572d9c7d2r259,lp2572d9c7d2r166,lp2572d9c7d2r118,lp2572d9c7d2r221,lp2572d9c7d2r260],[15,12608409135,222886676314,19529511647,25507912952,147949676482,7417073159,1500,6849487965,10157558190,52271704430,80003893969,-132275598399,-146228612868,-8517579030,897047295,11388865125,25293664839]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r120,lp2572d9c7d2r14,lp2572d9c7d2r50,lp2572d9c7d2r35,lp2572d9c7d2r157,lp2572d9c7d2r94,lp2572d9c7d2r87,lp2572d9c7d2r102,lp2572d9c7d2r195,lp2572d9c7d2r210,lp2572d9c7d2r212,lp2572d9c7d2r259,lp2572d9c7d2r166,lp2572d9c7d2r118,lp2572d9c7d2r221,lp2572d9c7d2r261,lp2572d9c7d2r95],[15,222886676314,19529511647,25507912952,147949676482,7417073159,1500,6849487965,10157558190,52271704430,80003893969,-132275598399,-146228612868,-8517579030,897047295,11388865125,25293664839,12608409135]⟩]
+private theorem lp2572d9c7d2k16:FQ.allOk 17 lp2572d9c7d2c16=true:=by decide +kernel
+@[reducible] private noncomputable def lp2572d9c7d2c17:List FQ.C:=[⟨[lp2572d9c7d2r155,lp2572d9c7d2r156,lp2572d9c7d2r120,lp2572d9c7d2r14,lp2572d9c7d2r85,lp2572d9c7d2r94,lp2572d9c7d2r198,lp2572d9c7d2r195,lp2572d9c7d2r159,lp2572d9c7d2r229,lp2572d9c7d2r212,lp2572d9c7d2r230,lp2572d9c7d2r259,lp2572d9c7d2r166,lp2572d9c7d2r118,lp2572d9c7d2r221,lp2572d9c7d2r262,lp2572d9c7d2r232],[6,5043363654,44166776268,48395895189,7790073846,600,1724039367,20231511226,63213822802,43424667670,116845310246,16783432492,107320983384,-3407031612,358818918,4555546050,20972364414,1015755819]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r156,lp2572d9c7d2r120,lp2572d9c7d2r14,lp2572d9c7d2r50,lp2572d9c7d2r85,lp2572d9c7d2r94,lp2572d9c7d2r102,lp2572d9c7d2r212,lp2572d9c7d2r230,lp2572d9c7d2r259,lp2572d9c7d2r166,lp2572d9c7d2r118,lp2572d9c7d2r221,lp2572d9c7d2r262,lp2572d9c7d2r107,lp2572d9c7d2r249,lp2572d9c7d2r250],[6,5043363654,40607209946,19392707048,89421108004,7790073846,600,35426045934,30244878922,60000043000,107818791416,-3407031612,358818918,4555546050,21065703420,31363022658,16545902992,1369897593]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r156,lp2572d9c7d2r14,lp2572d9c7d2r85,lp2572d9c7d2r94,lp2572d9c7d2r102,lp2572d9c7d2r159,lp2572d9c7d2r229,lp2572d9c7d2r230,lp2572d9c7d2r237,lp2572d9c7d2r259,lp2572d9c7d2r166,lp2572d9c7d2r118,lp2572d9c7d2r221,lp2572d9c7d2r262,lp2572d9c7d2r107,lp2572d9c7d2r253,lp2572d9c7d2r254],[12,10086727308,59552000323,15580147692,1200,70852091868,75646338305,9132650620,71489905838,39377529542,215637582832,-6814063224,717637836,9111092100,42131406840,62726045316,5651929945,2739795186]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r156,lp2572d9c7d2r120,lp2572d9c7d2r50,lp2572d9c7d2r85,lp2572d9c7d2r94,lp2572d9c7d2r102,lp2572d9c7d2r159,lp2572d9c7d2r229,lp2572d9c7d2r212,lp2572d9c7d2r259,lp2572d9c7d2r166,lp2572d9c7d2r118,lp2572d9c7d2r221,lp2572d9c7d2r262,lp2572d9c7d2r107,lp2572d9c7d2r255,lp2572d9c7d2r256],[3,2521681827,48265259737,29810061198,3895036923,300,17713022967,105099593196,48265322740,129918386181,90439998188,-1703515806,179409459,2277773025,17382339675,15681511329,21727070004,1369897593]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r156,lp2572d9c7d2r120,lp2572d9c7d2r14,lp2572d9c7d2r50,lp2572d9c7d2r35,lp2572d9c7d2r157,lp2572d9c7d2r94,lp2572d9c7d2r87,lp2572d9c7d2r102,lp2572d9c7d2r195,lp2572d9c7d2r210,lp2572d9c7d2r212,lp2572d9c7d2r167,lp2572d9c7d2r168,lp2572d9c7d2r118,lp2572d9c7d2r221,lp2572d9c7d2r263],[15,12608409135,222886676314,19529511647,25507912952,147949676482,7417073159,1500,6849487965,10157558190,52271704430,80003893969,-132275598399,-143389419858,2839193010,897047295,11388865125,25293664839]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r120,lp2572d9c7d2r14,lp2572d9c7d2r157,lp2572d9c7d2r94,lp2572d9c7d2r87,lp2572d9c7d2r88,lp2572d9c7d2r89,lp2572d9c7d2r195,lp2572d9c7d2r229,lp2572d9c7d2r212,lp2572d9c7d2r230,lp2572d9c7d2r167,lp2572d9c7d2r168,lp2572d9c7d2r118,lp2572d9c7d2r221,lp2572d9c7d2r264,lp2572d9c7d2r95],[42,478514264008,453915316998,54530516922,4200,19178566302,28441162932,89485039656,195149894244,78442473442,40177526082,160195371510,105838133828,7949740428,2511732426,31888822350,-24301833969,35303545578]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r156,lp2572d9c7d2r120,lp2572d9c7d2r85,lp2572d9c7d2r94,lp2572d9c7d2r88,lp2572d9c7d2r198,lp2572d9c7d2r102,lp2572d9c7d2r195,lp2572d9c7d2r159,lp2572d9c7d2r229,lp2572d9c7d2r212,lp2572d9c7d2r230,lp2572d9c7d2r167,lp2572d9c7d2r168,lp2572d9c7d2r118,lp2572d9c7d2r221,lp2572d9c7d2r265],[3,2521681827,17670880160,3895036923,300,1949590176,1369897593,81921462,11754067670,26823002696,14547428794,33258116305,9178115408,32558872822,567838602,179409459,2277773025,6423158931]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r156,lp2572d9c7d2r120,lp2572d9c7d2r14,lp2572d9c7d2r50,lp2572d9c7d2r35,lp2572d9c7d2r157,lp2572d9c7d2r94,lp2572d9c7d2r87,lp2572d9c7d2r102,lp2572d9c7d2r195,lp2572d9c7d2r210,lp2572d9c7d2r212,lp2572d9c7d2r230,lp2572d9c7d2r169,lp2572d9c7d2r170,lp2572d9c7d2r118,lp2572d9c7d2r221],[3,2521681827,31087380682,30885811491,32081491752,5982514780,4855903277,300,1369897593,2031511638,10454340886,2510824213,-12965165099,16862443226,562297606,1703515806,179409459,2277773025]⟩]
+private theorem lp2572d9c7d2k17:FQ.allOk 17 lp2572d9c7d2c17=true:=by decide +kernel
+@[reducible] private noncomputable def lp2572d9c7d2c18:List FQ.C:=[⟨[lp2572d9c7d2r155,lp2572d9c7d2r83,lp2572d9c7d2r120,lp2572d9c7d2r14,lp2572d9c7d2r50,lp2572d9c7d2r194,lp2572d9c7d2r35,lp2572d9c7d2r157,lp2572d9c7d2r94,lp2572d9c7d2r87,lp2572d9c7d2r88,lp2572d9c7d2r195,lp2572d9c7d2r97,lp2572d9c7d2r177,lp2572d9c7d2r95,lp2572d9c7d2r203,lp2572d9c7d2r266,lp2572d9c7d2r267,lp2572d9c7d2r184],[20,11356772040,190510376460,132711207488,43039491216,97642918012,23144603780,49111516600,2000,9132650620,13543410920,78724546520,183614711784,67449772904,16811212180,1196063060,44091866133,44091866133,15185153500]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r83,lp2572d9c7d2r120,lp2572d9c7d2r14,lp2572d9c7d2r50,lp2572d9c7d2r194,lp2572d9c7d2r35,lp2572d9c7d2r157,lp2572d9c7d2r94,lp2572d9c7d2r87,lp2572d9c7d2r88,lp2572d9c7d2r195,lp2572d9c7d2r97,lp2572d9c7d2r177,lp2572d9c7d2r206,lp2572d9c7d2r207,lp2572d9c7d2r266,lp2572d9c7d2r268,lp2572d9c7d2r191],[20,11356772040,190510376460,132711207488,43039491216,97642918012,23144603780,49111516600,2000,9132650620,13543410920,78724546520,183614711784,67449772904,16811212180,1196063060,44091866133,44091866133,15185153500]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r83,lp2572d9c7d2r120,lp2572d9c7d2r14,lp2572d9c7d2r50,lp2572d9c7d2r194,lp2572d9c7d2r35,lp2572d9c7d2r157,lp2572d9c7d2r94,lp2572d9c7d2r87,lp2572d9c7d2r88,lp2572d9c7d2r195,lp2572d9c7d2r97,lp2572d9c7d2r177,lp2572d9c7d2r206,lp2572d9c7d2r181,lp2572d9c7d2r266,lp2572d9c7d2r269,lp2572d9c7d2r191],[20,11356772040,190510376460,132711207488,43039491216,97642918012,23144603780,49111516600,2000,9132650620,13543410920,78724546520,183614711784,67449772904,16811212180,1196063060,44091866133,44091866133,15185153500]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r83,lp2572d9c7d2r120,lp2572d9c7d2r14,lp2572d9c7d2r84,lp2572d9c7d2r85,lp2572d9c7d2r94,lp2572d9c7d2r87,lp2572d9c7d2r88,lp2572d9c7d2r195,lp2572d9c7d2r109,lp2572d9c7d2r176,lp2572d9c7d2r177,lp2572d9c7d2r178,lp2572d9c7d2r270,lp2572d9c7d2r179,lp2572d9c7d2r181,lp2572d9c7d2r266,lp2572d9c7d2r182],[9,5110547418,85729669407,93920061405,8785717383,11685110769,900,4109692779,6094534914,30260181924,9057495408,3220048311,15493588003,66817031029,7565045481,15583733928,538228377,7565045481,6833319075]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r14,lp2572d9c7d2r35,lp2572d9c7d2r157,lp2572d9c7d2r94,lp2572d9c7d2r87,lp2572d9c7d2r72,lp2572d9c7d2r102,lp2572d9c7d2r108,lp2572d9c7d2r158,lp2572d9c7d2r159,lp2572d9c7d2r177,lp2572d9c7d2r271,lp2572d9c7d2r165,lp2572d9c7d2r272,lp2572d9c7d2r273,lp2572d9c7d2r204,lp2572d9c7d2r209,lp2572d9c7d2r274],[2,20564327426,2314460378,4911151660,200,913265062,12875551950,1354341092,8033129822,1135677204,19051037646,866061806,1681121218,4531538820,1518515350,119606306,14338469793,9620317875,358818918]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r14,lp2572d9c7d2r85,lp2572d9c7d2r157,lp2572d9c7d2r94,lp2572d9c7d2r87,lp2572d9c7d2r88,lp2572d9c7d2r89,lp2572d9c7d2r109,lp2572d9c7d2r90,lp2572d9c7d2r158,lp2572d9c7d2r159,lp2572d9c7d2r177,lp2572d9c7d2r165,lp2572d9c7d2r272,lp2572d9c7d2r273,lp2572d9c7d2r204,lp2572d9c7d2r275,lp2572d9c7d2r274],[5,102776853702,5141160328,1350567877,500,2283162655,3385852730,12033533939,21854622546,49222321283,2839193010,96849915398,5807591606,11328847050,3796288375,299015765,7592576750,4202803045,897047295]⟩]
+private theorem lp2572d9c7d2k18:FQ.allOk 18 lp2572d9c7d2c18=true:=by decide +kernel
+@[reducible] private noncomputable def lp2572d9c7d2c19:List FQ.C:=[⟨[lp2572d9c7d2r155,lp2572d9c7d2r120,lp2572d9c7d2r14,lp2572d9c7d2r50,lp2572d9c7d2r194,lp2572d9c7d2r35,lp2572d9c7d2r157,lp2572d9c7d2r94,lp2572d9c7d2r87,lp2572d9c7d2r88,lp2572d9c7d2r195,lp2572d9c7d2r158,lp2572d9c7d2r276,lp2572d9c7d2r95,lp2572d9c7d2r270,lp2572d9c7d2r165,lp2572d9c7d2r277,lp2572d9c7d2r278,lp2572d9c7d2r266,lp2572d9c7d2r279],[20,190510376460,132711207488,43039491216,97642918012,90594376684,116561289504,2000,9132650620,13543410920,78724546520,11356772040,134899545808,6677842227,10133369953,194971483824,15185153500,1196063060,40503676953,3588189180]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r120,lp2572d9c7d2r14,lp2572d9c7d2r50,lp2572d9c7d2r194,lp2572d9c7d2r35,lp2572d9c7d2r157,lp2572d9c7d2r94,lp2572d9c7d2r87,lp2572d9c7d2r88,lp2572d9c7d2r195,lp2572d9c7d2r158,lp2572d9c7d2r177,lp2572d9c7d2r270,lp2572d9c7d2r280,lp2572d9c7d2r165,lp2572d9c7d2r277,lp2572d9c7d2r278,lp2572d9c7d2r266,lp2572d9c7d2r281],[2,19051037646,12507938780,2777585184,8619518848,2314460378,4911151660,200,913265062,1354341092,7872454652,1135677204,6363386306,1085962675,595158543,21023512320,1518515350,119606306,4122993375,953977461]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r120,lp2572d9c7d2r14,lp2572d9c7d2r35,lp2572d9c7d2r157,lp2572d9c7d2r94,lp2572d9c7d2r87,lp2572d9c7d2r88,lp2572d9c7d2r89,lp2572d9c7d2r195,lp2572d9c7d2r158,lp2572d9c7d2r159,lp2572d9c7d2r177,lp2572d9c7d2r270,lp2572d9c7d2r165,lp2572d9c7d2r282,lp2572d9c7d2r273,lp2572d9c7d2r281,lp2572d9c7d2r283,lp2572d9c7d2r266],[6,33018934342,44993569024,6943381134,14733454980,600,2739795186,4063023276,2585753028,24479281632,3407031612,24134178596,10757945962,5043363654,38073898092,4555546050,358818918,23692464773,14581372673,6119820408]⟩,⟨[lp2572d9c7d2r155,lp2572d9c7d2r120,lp2572d9c7d2r14,lp2572d9c7d2r101,lp2572d9c7d2r35,lp2572d9c7d2r157,lp2572d9c7d2r94,lp2572d9c7d2r87,lp2572d9c7d2r88,lp2572d9c7d2r89,lp2572d9c7d2r195,lp2572d9c7d2r158,lp2572d9c7d2r177,lp2572d9c7d2r178,lp2572d9c7d2r270,lp2572d9c7d2r165,lp2572d9c7d2r282,lp2572d9c7d2r273,lp2572d9c7d2r281,lp2572d9c7d2r266],[3,28576556469,25011067887,8547828024,3471690567,7366727490,300,1369897593,2031511638,1292876514,12239640816,1703515806,5378972981,6033544649,2521681827,19036949046,2277773025,179409459,4555546050,3059910204]⟩]
+private theorem lp2572d9c7d2k19:FQ.allOk 19 lp2572d9c7d2c19=true:=by decide +kernel
+end
+end ProximityPrize.SubmissionBinaryLower
+namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
+set_option autoImplicit false
+set_option maxHeartbeats 49000000
+set_option maxRecDepth 7200
+set_option linter.unusedVariables false
+set_option linter.unusedSimpArgs false
+end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
+end ProofsLocalPay71PriceProofG12863x201
+
+section ProofsLocalPay72PriceProofG12863x334
+set_option linter.all false
+set_option Elab.async false
+namespace ProximityPrize.SubmissionBinaryLower
+section
+set_option maxHeartbeats 40000000
+set_option maxRecDepth 8000
+private noncomputable def lp8c226f580fr0:FQ.R:=.le (.v 0) (.k 0)
+private noncomputable def lp8c226f580fr1:FQ.R:=.le (.k 2) (.v 0)
+private noncomputable def lp8c226f580fr2:FQ.R:=.le (.mul (2) (.k 128)) (.v 0)
+private noncomputable def lp8c226f580fr3:FQ.R:=.eq (.v 0) (.k 128)
+private noncomputable def lp8c226f580fr4:FQ.R:=.le (.k 128) (.v 0)
+private noncomputable def lp8c226f580fr5:FQ.R:=.le (.mul (4) (.v 0)) (.v 1)
+private noncomputable def lp8c226f580fr6:FQ.R:=.le (.v 1) (.k 128)
+private noncomputable def lp8c226f580fr7:FQ.R:=.le (.v 1) (.mul (2) (.k 128))
+private noncomputable def lp8c226f580fr8:FQ.R:=.le (.v 1) (.mul (3) (.k 128))
+private noncomputable def lp8c226f580fr9:FQ.R:=.le (.v 0) (.k 1)
+private noncomputable def lp8c226f580fr10:FQ.R:=.le (.k 2) (.v 1)
+private noncomputable def lp8c226f580fr11:FQ.R:=.le (.sub (.v 1) (.v 0)) (.mul (2) (.k 0))
+private noncomputable def lp8c226f580fr12:FQ.R:=.le (.add (.k 115) (.k 1)) (.v 1)
+private noncomputable def lp8c226f580fr13:FQ.R:=.le (.sub (.v 1) (.v 0)) (.mul (2) (.k 57))
+private noncomputable def lp8c226f580fr14:FQ.R:=.le (.add (.sub (.v 0) (.mul (2) (.v 1))) (.k 1)) (.v 2)
+private noncomputable def lp8c226f580fr15:FQ.R:=.le (.v 2) (.sub (.v 0) (.mul (2) (.v 1)))
+private noncomputable def lp8c226f580fr16:FQ.R:=.le (.mul (2) (.k 128)) (.mul (4) (.add (.sub (.v 0) (.v 1)) (.v 2)))
+private noncomputable def lp8c226f580fr17:FQ.R:=.le (.mul (4) (.add (.sub (.v 0) (.v 1)) (.v 2))) (.k 128)
+private noncomputable def lp8c226f580fr18:FQ.R:=.eq (.mul (4) (.add (.sub (.v 0) (.v 1)) (.v 2))) (.mul (2) (.k 128))
+private noncomputable def lp8c226f580fr19:FQ.R:=.le (.mul (3) (.k 128)) (.mul (4) (.add (.sub (.v 0) (.v 1)) (.v 2)))
+private noncomputable def lp8c226f580fr20:FQ.R:=.le (.k 2) (.sub (.add (.mul (3) (.v 0)) (.v 1)) (.mul (2) (.v 2)))
+private noncomputable def lp8c226f580fr21:FQ.R:=.le (.v 1) (.k 0)
+private noncomputable def lp8c226f580fr22:FQ.R:=.le (.add (.k 0) (.k 1)) (.v 2)
+private noncomputable def lp8c226f580fr23:FQ.R:=.le (.v 1) (.v 2)
+private noncomputable def lp8c226f580fr24:FQ.R:=.le (.k 2) (.sub (.add (.mul (3) (.v 0)) (.v 3)) (.mul (2) (.v 2)))
+private noncomputable def lp8c226f580fr25:FQ.R:=.le (.v 3) (.k 0)
+private noncomputable def lp8c226f580fr26:FQ.R:=.le (.add (.k 0) (.k 1)) (.v 1)
+private noncomputable def lp8c226f580fr27:FQ.R:=.eq (.v 1) (.sub (.add (.mul (2) (.v 0)) (.v 2)) (.v 3))
+private noncomputable def lp8c226f580fr28:FQ.R:=.eq (.mul (4) (.add (.sub (.v 4) (.v 3)) (.v 1))) (.mul (3) (.k 128))
+private noncomputable def lp8c226f580fr29:FQ.R:=.eq (.v 2) (.k 1)
+private noncomputable def lp8c226f580fr30:FQ.R:=.le (.k 4) (.sub (.mul (2) (.v 4)) (.v 1))
+private noncomputable def lp8c226f580fr31:FQ.R:=.le (.v 3) (.k 116)
+private noncomputable def lp8c226f580fr32:FQ.R:=.le (.k 0) (.v 0)
+private noncomputable def lp8c226f580fr33:FQ.R:=.eq (.v 1) (.sub (.add (.mul (2) (.v 2)) (.v 0)) (.v 3))
+private noncomputable def lp8c226f580fr34:FQ.R:=.eq (.v 2) (.mul (2) (.k 128))
+private noncomputable def lp8c226f580fr35:FQ.R:=.le (.k 0) (.sub (.add (.sub (.mul (2) (.v 3)) (.v 1)) (.v 4)) (.v 0))
+private noncomputable def lp8c226f580fr36:FQ.R:=.le (.mul (2) (.add (.k 84) (.k 1))) (.sub (.v 3) (.v 4))
+private noncomputable def lp8c226f580fr37:FQ.R:=.le (.v 3) (.k 170)
+private noncomputable def lp8c226f580fr38:FQ.R:=.eq (.v 0) (.sub (.add (.mul (2) (.v 1)) (.v 2)) (.v 3))
+private noncomputable def lp8c226f580fr39:FQ.R:=.eq (.v 1) (.mul (2) (.k 128))
+private noncomputable def lp8c226f580fr40:FQ.R:=.le (.mul (11) (.k 128)) (.mul (4) (.add (.sub (.v 4) (.v 3)) (.v 0)))
+private noncomputable def lp8c226f580fr41:FQ.R:=.le (.v 2) (.k 0)
+private noncomputable def lp8c226f580fr42:FQ.R:=.le (.v 4) (.k 181)
+private noncomputable def lp8c226f580fr43:FQ.R:=.le (.add (.k 170) (.k 1)) (.v 3)
+private noncomputable def lp8c226f580fr44:FQ.R:=.le (.add (.add (.v 1) (.v 2)) (.v 0)) (.k 1)
+private noncomputable def lp8c226f580fr45:FQ.R:=.le (.k 0) (.add (.add (.v 3) (.v 4)) (.v 2))
+private noncomputable def lp8c226f580fr46:FQ.R:=.le (.mul (4) (.add (.sub (.v 3) (.v 5)) (.v 4))) (.mul (-2) (.k 128))
+private noncomputable def lp8c226f580fr47:FQ.R:=.le (.sub (.v 5) (.v 1)) (.mul (2) (.k 31))
+private noncomputable def lp8c226f580fr48:FQ.R:=.le (.k 0) (.v 1)
+private noncomputable def lp8c226f580fr49:FQ.R:=.le (.v 2) (.sub (.add (.mul (2) (.v 3)) (.v 1)) (.mul (4) (.v 4)))
+private noncomputable def lp8c226f580fr50:FQ.R:=.le (.sub (.add (.add (.sub (.mul (2) (.v 3)) (.v 2)) (.k 1)) (.v 0)) (.v 5)) (.sub (.add (.mul (3) (.v 0)) (.v 4)) (.mul (2) (.v 1)))
+private noncomputable def lp8c226f580fr51:FQ.R:=.eq (.v 4) (.k 1)
+private noncomputable def lp8c226f580fr52:FQ.R:=.eq (.v 5) (.k 1)
+private noncomputable def lp8c226f580fr53:FQ.R:=.le (.add (.v 2) (.v 1)) (.k 1)
+private noncomputable def lp8c226f580fr54:FQ.R:=.le (.k 0) (.v 3)
+private noncomputable def lp8c226f580fr55:FQ.R:=.ge (.mul (2) (.sub (.mul (3) (.v 4)) (.mul (2) (.v 5)))) (.add (.mul (3) (.sub (.v 3) (.v 2))) (.v 0))
+private noncomputable def lp8c226f580fr56:FQ.R:=.eq (.v 5) (.mul (2) (.k 128))
+private noncomputable def lp8c226f580fr57:FQ.R:=.le (.sub (.v 4) (.v 0)) (.mul (2) (.k 84))
+private noncomputable def lp8c226f580fr58:FQ.R:=.ge (.mul (2) (.sub (.mul (3) (.v 1)) (.mul (2) (.v 2)))) (.add (.mul (3) (.sub (.v 0) (.v 3))) (.v 4))
+private noncomputable def lp8c226f580fr59:FQ.R:=.eq (.v 5) (.sub (.add (.mul (2) (.v 2)) (.v 0)) (.v 1))
+private noncomputable def lp8c226f580fr60:FQ.R:=.le (.v 5) (.sub (.add (.mul (2) (.v 1)) (.v 3)) (.mul (4) (.v 6)))
+private noncomputable def lp8c226f580fr61:FQ.R:=.le (.k 2) (.sub (.add (.mul (3) (.v 4)) (.v 6)) (.mul (2) (.v 3)))
+private noncomputable def lp8c226f580fr62:FQ.R:=.le (.v 1) (.k 170)
+private noncomputable def lp8c226f580fr63:FQ.R:=.le (.add (.sub (.mul (4) (.v 1)) (.mul (3) (.v 2))) (.v 3)) (.sub (.mul (2) (.v 4)) (.v 5))
+private noncomputable def lp8c226f580fr64:FQ.R:=.le (.sub (.mul (2) (.v 5)) (.mul (2) (.v 2))) (.v 6)
+private noncomputable def lp8c226f580fr65:FQ.R:=.le (.v 5) (.add (.v 7) (.v 2))
+private noncomputable def lp8c226f580fr66:FQ.R:=.eq (.mul (4) (.add (.sub (.v 4) (.v 7)) (.v 5))) (.k 128)
+private noncomputable def lp8c226f580fr67:FQ.R:=.le (.add (.add (.sub (.mul (8) (.v 4)) (.mul (4) (.v 5))) (.v 6)) (.v 0)) (.sub (.add (.k 34) (.mul (31) (.v 2))) (.k 1))
+private noncomputable def lp8c226f580fr68:FQ.R:=.eq (.mul (4) (.add (.sub (.v 4) (.v 7)) (.v 5))) (.mul (2) (.k 128))
+private noncomputable def lp8c226f580fr69:FQ.R:=.le (.mul (3) (.k 128)) (.mul (4) (.add (.sub (.v 4) (.v 7)) (.v 5)))
+private noncomputable def lp8c226f580fr70:FQ.R:=.le (.add (.v 1) (.v 0)) (.k 1)
+private noncomputable def lp8c226f580fr71:FQ.R:=.le (.k 0) (.v 2)
+private noncomputable def lp8c226f580fr72:FQ.R:=.le (.add (.sub (.mul (4) (.v 0)) (.mul (3) (.v 1))) (.v 3)) (.sub (.mul (2) (.v 4)) (.v 5))
+private noncomputable def lp8c226f580fr73:FQ.R:=.le (.k 128) (.v 6)
+private noncomputable def lp8c226f580fr74:FQ.R:=.le (.add (.v 7) (.k 1)) (.v 5)
+private noncomputable def lp8c226f580fr75:FQ.R:=.eq (.v 5) (.sub (.add (.mul (2) (.v 6)) (.v 2)) (.v 7))
+private noncomputable def lp8c226f580fr76:FQ.R:=.eq (.mul (4) (.add (.sub (.v 4) (.v 7)) (.v 5))) (.mul (0) (.k 128))
+private noncomputable def lp8c226f580fr77:FQ.R:=.eq (.mul (4) (.add (.sub (.v 4) (.v 7)) (.v 5))) (.mul (1) (.k 128))
+private noncomputable def lp8c226f580fr78:FQ.R:=.le (.add (.sub (.mul (4) (.v 0)) (.mul (3) (.v 3))) (.v 2)) (.sub (.mul (2) (.v 4)) (.v 5))
+private noncomputable def lp8c226f580fr79:FQ.R:=.eq (.v 5) (.sub (.add (.mul (2) (.v 6)) (.v 1)) (.v 7))
+private noncomputable def lp8c226f580fr80:FQ.R:=.eq (.mul (4) (.add (.sub (.v 4) (.v 7)) (.v 5))) (.mul (3) (.k 128))
+private noncomputable def lp8c226f580fr81:FQ.R:=.le (.v 7) (.k 115)
+private noncomputable def lp8c226f580fr82:FQ.R:=.le (.v 7) (.k 114)
+private noncomputable def lp8c226f580fr83:FQ.R:=.le (.add (.sub (.mul (4) (.v 0)) (.mul (3) (.v 1))) (.v 2)) (.sub (.mul (2) (.v 3)) (.v 4))
+private noncomputable def lp8c226f580fr84:FQ.R:=.le (.k 128) (.v 5)
+private noncomputable def lp8c226f580fr85:FQ.R:=.eq (.v 4) (.sub (.add (.mul (2) (.v 5)) (.v 6)) (.v 7))
+private noncomputable def lp8c226f580fr86:FQ.R:=.eq (.mul (4) (.add (.sub (.v 3) (.v 7)) (.v 4))) (.mul (3) (.k 128))
+private noncomputable def lp8c226f580fr87:FQ.R:=.le (.add (.k 0) (.k 1)) (.v 6)
+private noncomputable def lp8c226f580fr88:FQ.R:=.le (.k 3) (.v 6)
+private noncomputable def lp8c226f580fr89:FQ.R:=.ge (.mul (2) (.sub (.mul (3) (.v 0)) (.mul (2) (.v 1)))) (.add (.mul (3) (.sub (.v 2) (.v 3))) (.v 4))
+private noncomputable def lp8c226f580fr90:FQ.R:=.eq (.v 5) (.sub (.add (.mul (2) (.v 1)) (.v 2)) (.v 0))
+private noncomputable def lp8c226f580fr91:FQ.R:=.le (.mul (11) (.k 128)) (.mul (4) (.add (.sub (.v 6) (.v 0)) (.v 5)))
+private noncomputable def lp8c226f580fr92:FQ.R:=.le (.k 2) (.sub (.add (.mul (3) (.v 4)) (.v 7)) (.mul (2) (.v 3)))
+private noncomputable def lp8c226f580fr93:FQ.R:=.le (.v 7) (.k 0)
+private noncomputable def lp8c226f580fr94:FQ.R:=.le (.v 6) (.k 181)
+private noncomputable def lp8c226f580fr95:FQ.R:=.le (.sub (.v 5) (.v 6)) (.v 5)
+private noncomputable def lp8c226f580fr96:FQ.R:=.le (.k 128) (.v 7)
+private noncomputable def lp8c226f580fr97:FQ.R:=.eq (.v 4) (.sub (.add (.mul (2) (.v 7)) (.v 5)) (.v 8))
+private noncomputable def lp8c226f580fr98:FQ.R:=.eq (.mul (4) (.add (.sub (.v 3) (.v 8)) (.v 4))) (.mul (3) (.k 128))
+private noncomputable def lp8c226f580fr99:FQ.R:=.le (.v 8) (.k 115)
+private noncomputable def lp8c226f580fr100:FQ.R:=.le (.mul (2) (.add (.k 0) (.k 1))) (.sub (.v 5) (.v 6))
+private noncomputable def lp8c226f580fr101:FQ.R:=.eq (.v 5) (.sub (.add (.mul (2) (.v 6)) (.v 8)) (.v 7))
+private noncomputable def lp8c226f580fr102:FQ.R:=.le (.sub (.add (.add (.sub (.mul (2) (.v 7)) (.v 5)) (.k 1)) (.v 0)) (.v 8)) (.sub (.add (.mul (3) (.v 0)) (.v 1)) (.mul (2) (.v 2)))
+private noncomputable def lp8c226f580fr103:FQ.R:=.eq (.v 1) (.sub (.add (.mul (2) (.v 2)) (.v 3)) (.v 4))
+private noncomputable def lp8c226f580fr104:FQ.R:=.le (.mul (11) (.k 128)) (.mul (4) (.add (.sub (.v 5) (.v 4)) (.v 1)))
+private noncomputable def lp8c226f580fr105:FQ.R:=.le (.sub (.sub (.sub (.sub (.add (.mul (5) (.add (.add (.sub (.mul (8) (.v 5)) (.mul (4) (.v 1))) (.v 3)) (.v 0))) (.mul (15) (.v 0))) (.mul (42) (.v 6))) (.k 31)) (.mul (15) (.v 3))) (.mul (20) (.sub (.add (.mul (3) (.v 0)) (.v 7)) (.mul (2) (.v 6))))) (.mul (2) (.v 8))
+private noncomputable def lp8c226f580fr106:FQ.R:=.le (.v 6) (.k 0)
+private noncomputable def lp8c226f580fr107:FQ.R:=.le (.add (.k 181) (.k 1)) (.v 5)
+private noncomputable def lp8c226f580fr108:FQ.R:=.le (.v 8) (.k 192)
+private noncomputable def lp8c226f580fr109:FQ.R:=.le (.v 1) (.k 341)
+private noncomputable def lp8c226f580fr110:FQ.R:=.lt (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul (29671865192) (.sub (.v 0) (.v 1))) (.mul (27962190160) (.v 1))) (.mul (-29999997000) (.v 2))) (.mul (5733882935) (.v 3))) (.mul (18923144641) (.sub (.v 4) (.v 5)))) (.mul (-24657011577) (.v 6))) (.mul (-4136983897) (.sub (.v 7) (.v 5)))) (.mul (433870982) (.v 8))) (.mul (583591736) (.v 9))) (.mul (1652593792) (.v 10))) (.mul (100) (.v 11))) (.mul (1052636805) (.v 12))) (.mul (1034245976) (.v 13))) (.k 0)
+private noncomputable def lp8c226f580fr111:FQ.R:=.le (.k 0) (.v 8)
+private noncomputable def lp8c226f580fr112:FQ.R:=.le (.sub (.sub (.mul (2) (.v 7)) (.v 4)) (.mul (6) (.v 0))) (.mul (4) (.v 3))
+private noncomputable def lp8c226f580fr113:FQ.R:=.le (.v 1) (.v 0)
+private noncomputable def lp8c226f580fr114:FQ.R:=.le (.k 0) (.v 11)
+private noncomputable def lp8c226f580fr115:FQ.R:=.le (.k 0) (.v 9)
+private noncomputable def lp8c226f580fr116:FQ.R:=.le (.k 0) (.v 10)
+private noncomputable def lp8c226f580fr117:FQ.R:=.le (.k 0) (.v 5)
+private noncomputable def lp8c226f580fr118:FQ.R:=.le (.add (.v 6) (.v 5)) (.add (.v 4) (.v 0))
+private noncomputable def lp8c226f580fr119:FQ.R:=.le (.add (.add (.v 6) (.mul (2) (.v 2))) (.mul (2) (.v 5))) (.v 4)
+private noncomputable def lp8c226f580fr120:FQ.R:=.le (.add (.v 6) (.mul (2) (.v 2))) (.add (.sub (.v 4) (.v 7)) (.v 0))
+private noncomputable def lp8c226f580fr121:FQ.R:=.eq (.add (.sub (.v 3) (.v 4)) (.v 7)) (.k 0)
+private noncomputable def lp8c226f580fr122:FQ.R:=.le (.k 0) (.v 12)
+private noncomputable def lp8c226f580fr123:FQ.R:=.le (.k 0) (.v 13)
+private noncomputable def lp8c226f580fr124:FQ.R:=.le (.k 128) (.v 11)
+private noncomputable def lp8c226f580fr125:FQ.R:=.le (.mul (0) (.k 128)) (.v 13)
+private noncomputable def lp8c226f580fr126:FQ.R:=.le (.neg (.k 128)) (.v 12)
+private noncomputable def lp8c226f580fr127:FQ.R:=.le (.add (.v 0) (.v 2)) (.k 1)
+private noncomputable def lp8c226f580fr128:FQ.R:=.le (.k 0) (.v 4)
+private noncomputable def lp8c226f580fr129:FQ.R:=.le (.mul (2) (.v 5)) (.v 10)
+private noncomputable def lp8c226f580fr130:FQ.R:=.le (.sub (.mul (5) (.sub (.sub (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.k 34)) (.mul (31) (.v 0)))) (.mul (40) (.v 4))) (.mul (3) (.add (.add (.v 9) (.mul (8) (.v 10))) (.mul (4) (.v 5))))
+private noncomputable def lp8c226f580fr131:FQ.R:=.le (.add (.add (.v 6) (.v 0)) (.v 2)) (.k 1)
+private noncomputable def lp8c226f580fr132:FQ.R:=.eq (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.k 128)
+private noncomputable def lp8c226f580fr133:FQ.R:=.le (.v 10) (.k 0)
+private noncomputable def lp8c226f580fr134:FQ.R:=.le (.add (.v 2) (.v 5)) (.k 1)
+private noncomputable def lp8c226f580fr135:FQ.R:=.le (.v 5) (.add (.v 3) (.v 0))
+private noncomputable def lp8c226f580fr136:FQ.R:=.le (.mul (2) (.v 2)) (.add (.v 3) (.v 0))
+private noncomputable def lp8c226f580fr137:FQ.R:=.le (.k 0) (.add (.add (.v 3) (.v 7)) (.v 0))
+private noncomputable def lp8c226f580fr138:FQ.R:=.le (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.neg (.k 128))
+private noncomputable def lp8c226f580fr139:FQ.R:=.le (.mul (-2) (.k 128)) (.v 13)
+private noncomputable def lp8c226f580fr140:FQ.R:=.le (.v 6) (.k 1)
+private noncomputable def lp8c226f580fr141:FQ.R:=.le (.neg (.v 0)) (.v 3)
+private noncomputable def lp8c226f580fr142:FQ.R:=.le (.add (.mul (-6) (.k 128)) (.mul (1) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))))) (.v 13)
+private noncomputable def lp8c226f580fr143:FQ.R:=.le (.mul (2) (.add (.k 31) (.k 1))) (.sub (.v 4) (.v 6))
+private noncomputable def lp8c226f580fr144:FQ.R:=.le (.k 2) (.v 10)
+private noncomputable def lp8c226f580fr145:FQ.R:=.le (.v 5) (.k 0)
+private noncomputable def lp8c226f580fr146:FQ.R:=.le (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (-2) (.k 128))
+private noncomputable def lp8c226f580fr147:FQ.R:=.eq (.v 6) (.k 0)
+private noncomputable def lp8c226f580fr148:FQ.R:=.le (.v 14) (.add (.add (.mul (2) (.v 4)) (.v 0)) (.k 1))
+private noncomputable def lp8c226f580fr149:FQ.R:=.le (.mul (-3) (.k 128)) (.v 13)
+private noncomputable def lp8c226f580fr150:FQ.R:=.le (.v 3) (.sub (.v 14) (.mul (2) (.v 7)))
+private noncomputable def lp8c226f580fr151:FQ.R:=.le (.k 0) (.v 6)
+private noncomputable def lp8c226f580fr152:FQ.R:=.le (.add (.v 4) (.mul (2) (.v 7))) (.mul (2) (.v 14))
+private noncomputable def lp8c226f580fr153:FQ.R:=.le (.sub (.sub (.sub (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6))) (.mul (42) (.v 0))) (.k 16)) (.mul (15) (.v 14))) (.mul (20) (.sub (.add (.k 3) (.v 2)) (.mul (2) (.v 0))))) (.mul (2) (.v 9))
+private noncomputable def lp8c226f580fr154:FQ.R:=.le (.v 14) (.k 1)
+private noncomputable def lp8c226f580fr155:FQ.R:=.le (.k 0) (.add (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 21)) (.mul (15) (.v 14))) (.mul (20) (.sub (.add (.mul (3) (.sub (.k 1) (.v 6))) (.v 2)) (.mul (2) (.v 0)))))
+private noncomputable def lp8c226f580fr156:FQ.R:=.le (.k 0) (.add (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 21)) (.mul (15) (.v 14))) (.mul (20) (.sub (.add (.add (.v 14) (.mul (3) (.sub (.k 1) (.v 6)))) (.v 6)) (.mul (4) (.v 7)))))
+private noncomputable def lp8c226f580fr157:FQ.R:=.le (.k 0) (.add (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 21)) (.mul (15) (.v 14))) (.mul (20) (.sub (.add (.add (.mul (2) (.sub (.k 1) (.v 6))) (.v 4)) (.k 1)) (.mul (2) (.v 7)))))
+private noncomputable def lp8c226f580fr158:FQ.R:=.le (.k 0) (.add (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 21)) (.mul (15) (.v 14))) (.mul (20) (.add (.sub (.add (.sub (.mul (3) (.v 4)) (.mul (2) (.v 14))) (.mul (2) (.sub (.k 1) (.v 6)))) (.v 6)) (.k 1))))
+private noncomputable def lp8c226f580fr159:FQ.R:=.le (.k 0) (.add (.mul (6) (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 21)) (.mul (15) (.v 14)))) (.mul (20) (.add (.add (.sub (.add (.add (.sub (.neg (.v 14)) (.mul (12) (.v 7))) (.mul (8) (.v 4))) (.mul (10) (.sub (.k 1) (.v 6)))) (.mul (3) (.v 6))) (.v 0)) (.k 8))))
+private noncomputable def lp8c226f580fr160:FQ.R:=.le (.k 0) (.add (.mul (12) (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 21)) (.mul (15) (.v 14)))) (.mul (20) (.add (.sub (.add (.add (.sub (.mul (-4) (.v 14)) (.mul (20) (.v 7))) (.mul (16) (.v 4))) (.mul (19) (.sub (.k 1) (.v 6)))) (.mul (7) (.v 6))) (.k 16))))
+private noncomputable def lp8c226f580fr161:FQ.R:=.le (.v 7) (.add (.v 4) (.v 0))
+private noncomputable def lp8c226f580fr162:FQ.R:=.le (.sub (.sub (.sub (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6))) (.mul (42) (.v 0))) (.k 16)) (.mul (15) (.v 14))) (.mul (20) (.sub (.add (.v 14) (.k 3)) (.mul (4) (.v 7))))) (.mul (2) (.v 9))
+private noncomputable def lp8c226f580fr163:FQ.R:=.le (.k 0) (.add (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 31)) (.mul (15) (.v 14))) (.mul (20) (.sub (.add (.mul (3) (.sub (.k 1) (.v 6))) (.v 2)) (.mul (2) (.v 0)))))
+private noncomputable def lp8c226f580fr164:FQ.R:=.le (.k 0) (.add (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 31)) (.mul (15) (.v 14))) (.mul (20) (.sub (.add (.add (.mul (2) (.sub (.k 1) (.v 6))) (.v 4)) (.k 1)) (.mul (2) (.v 7)))))
+private noncomputable def lp8c226f580fr165:FQ.R:=.le (.k 0) (.add (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 31)) (.mul (15) (.v 14))) (.mul (20) (.add (.sub (.add (.sub (.mul (3) (.v 4)) (.mul (2) (.v 14))) (.mul (2) (.sub (.k 1) (.v 6)))) (.v 6)) (.k 1))))
+private noncomputable def lp8c226f580fr166:FQ.R:=.le (.k 0) (.add (.mul (6) (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 31)) (.mul (15) (.v 14)))) (.mul (20) (.add (.add (.sub (.add (.add (.sub (.neg (.v 14)) (.mul (12) (.v 7))) (.mul (8) (.v 4))) (.mul (10) (.sub (.k 1) (.v 6)))) (.mul (3) (.v 6))) (.v 0)) (.k 8))))
+private noncomputable def lp8c226f580fr167:FQ.R:=.le (.k 0) (.add (.mul (12) (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 31)) (.mul (15) (.v 14)))) (.mul (20) (.add (.sub (.add (.add (.sub (.mul (-4) (.v 14)) (.mul (20) (.v 7))) (.mul (16) (.v 4))) (.mul (19) (.sub (.k 1) (.v 6)))) (.mul (7) (.v 6))) (.k 16))))
+private noncomputable def lp8c226f580fr168:FQ.R:=.le (.v 14) (.mul (2) (.v 4))
+private noncomputable def lp8c226f580fr169:FQ.R:=.le (.v 6) (.v 4)
+private noncomputable def lp8c226f580fr170:FQ.R:=.le (.k 0) (.add (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 31)) (.mul (15) (.v 14))) (.mul (20) (.sub (.add (.add (.v 14) (.mul (3) (.sub (.k 1) (.v 6)))) (.v 6)) (.mul (4) (.v 7)))))
+private noncomputable def lp8c226f580fr171:FQ.R:=.le (.sub (.sub (.sub (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6))) (.mul (42) (.v 0))) (.k 16)) (.mul (15) (.v 14))) (.mul (20) (.add (.sub (.mul (3) (.v 4)) (.mul (2) (.v 14))) (.k 3)))) (.mul (2) (.v 9))
+private noncomputable def lp8c226f580fr172:FQ.R:=.le (.sub (.sub (.sub (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6))) (.mul (42) (.v 0))) (.k 16)) (.mul (15) (.v 14))) (.mul (10) (.add (.sub (.sub (.mul (7) (.v 14)) (.mul (12) (.v 7))) (.mul (4) (.v 4))) (.k 3)))) (.mul (2) (.v 9))
+private noncomputable def lp8c226f580fr173:FQ.R:=.le (.sub (.sub (.sub (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6))) (.mul (42) (.v 0))) (.k 16)) (.mul (15) (.v 14))) (.mul (20) (.add (.sub (.sub (.mul (3) (.v 14)) (.mul (5) (.v 7))) (.mul (2) (.v 4))) (.k 1)))) (.mul (2) (.v 9))
+private noncomputable def lp8c226f580fr174:FQ.R:=.le (.k 0) (.v 14)
+private noncomputable def lp8c226f580fr175:FQ.R:=.le (.add (.add (.sub (.sub (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.k 34)) (.mul (31) (.v 0))) (.v 14)) (.v 6)) (.v 9)
+private noncomputable def lp8c226f580fr176:FQ.R:=.le (.mul (2) (.v 5)) (.add (.v 4) (.v 0))
+private noncomputable def lp8c226f580fr177:FQ.R:=.le (.sub (.add (.add (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6))) (.mul (4) (.v 10))) (.mul (10) (.v 5))) (.mul (48) (.v 0))) (.k 28)) (.v 9)
+private noncomputable def lp8c226f580fr178:FQ.R:=.le (.sub (.mul (2) (.v 7)) (.mul (2) (.v 0))) (.v 14)
+private noncomputable def lp8c226f580fr179:FQ.R:=.eq (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (2) (.k 128))
+private noncomputable def lp8c226f580fr180:FQ.R:=.le (.mul (-6) (.k 128)) (.v 13)
+private noncomputable def lp8c226f580fr181:FQ.R:=.le (.sub (.add (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6))) (.mul (40) (.v 4))) (.mul (10) (.v 14))) (.k 2)) (.mul (3) (.add (.add (.v 9) (.k 34)) (.mul (31) (.v 0))))
+private noncomputable def lp8c226f580fr182:FQ.R:=.le (.mul (3) (.k 128)) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7)))
+private noncomputable def lp8c226f580fr183:FQ.R:=.le (.k 1) (.v 5)
+private noncomputable def lp8c226f580fr184:FQ.R:=.le (.k 3) (.v 14)
+private noncomputable def lp8c226f580fr185:FQ.R:=.lt (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul (29671865192) (.sub (.v 0) (.v 1))) (.mul (27962190160) (.v 1))) (.mul (-29999997000) (.v 2))) (.mul (5733882935) (.v 3))) (.mul (18923144641) (.sub (.v 4) (.v 5)))) (.mul (-24657011577) (.v 6))) (.mul (-4136983897) (.sub (.v 7) (.v 5)))) (.mul (433870982) (.v 8))) (.mul (5000) (.v 6))) (.mul (583591736) (.v 9))) (.mul (1652593792) (.v 10))) (.mul (-10416017080) (.v 11))) (.mul (100) (.v 12))) (.mul (1052636805) (.v 13))) (.mul (1034245976) (.v 14))) (.k 0)
+private noncomputable def lp8c226f580fr186:FQ.R:=.le (.neg (.k 128)) (.v 13)
+private noncomputable def lp8c226f580fr187:FQ.R:=.le (.add (.sub (.mul (4) (.v 2)) (.mul (3) (.v 0))) (.v 1)) (.sub (.mul (2) (.v 3)) (.v 7))
+private noncomputable def lp8c226f580fr188:FQ.R:=.le (.sub (.v 11) (.k 128)) (.v 8)
+private noncomputable def lp8c226f580fr189:FQ.R:=.le (.sub (.mul (2) (.v 11)) (.v 0)) (.v 4)
+private noncomputable def lp8c226f580fr190:FQ.R:=.le (.mul (-6) (.k 128)) (.v 14)
+private noncomputable def lp8c226f580fr191:FQ.R:=.le (.mul (2) (.k 128)) (.v 11)
+private noncomputable def lp8c226f580fr192:FQ.R:=.eq (.v 8) (.v 11)
+private noncomputable def lp8c226f580fr193:FQ.R:=.eq (.v 11) (.mul (3) (.k 128))
+private noncomputable def lp8c226f580fr194:FQ.R:=.le (.mul (2) (.v 11)) (.mul (3) (.v 8))
+private noncomputable def lp8c226f580fr195:FQ.R:=.le (.mul (4) (.k 128)) (.v 11)
+private noncomputable def lp8c226f580fr196:FQ.R:=.le (.mul (4) (.k 128)) (.v 8)
+private noncomputable def lp8c226f580fr197:FQ.R:=.le (.v 11) (.v 4)
+private noncomputable def lp8c226f580fr198:FQ.R:=.le (.add (.k 128) (.v 6)) (.v 4)
+private noncomputable def lp8c226f580fr199:FQ.R:=.eq (.v 3) (.sub (.v 4) (.v 7))
+private noncomputable def lp8c226f580fr200:FQ.R:=.eq (.v 11) (.k 128)
+private noncomputable def lp8c226f580fr201:FQ.R:=.le (.mul (4) (.k 128)) (.v 13)
+private noncomputable def lp8c226f580fr202:FQ.R:=.le (.mul (6) (.k 128)) (.v 14)
+private noncomputable def lp8c226f580fr203:FQ.R:=.le (.mul (3) (.v 7)) (.sub (.add (.mul (2) (.v 4)) (.mul (3) (.v 0))) (.mul (4) (.v 2)))
+private noncomputable def lp8c226f580fr204:FQ.R:=.le (.add (.k 0) (.k 1)) (.v 7)
+private noncomputable def lp8c226f580fr205:FQ.R:=.le (.mul (2) (.add (.k 0) (.k 1))) (.sub (.v 4) (.v 6))
+private noncomputable def lp8c226f580fr206:FQ.R:=.eq (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (3) (.k 128))
+private noncomputable def lp8c226f580fr207:FQ.R:=.le (.mul (-4) (.k 128)) (.v 14)
+private noncomputable def lp8c226f580fr208:FQ.R:=.le (.mul (2) (.add (.k 57) (.k 1))) (.sub (.v 4) (.v 6))
+private noncomputable def lp8c226f580fr209:FQ.R:=.le (.add (.add (.sub (.sub (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.k 34)) (.mul (31) (.v 0))) (.v 15)) (.v 6)) (.v 9)
+private noncomputable def lp8c226f580fr210:FQ.R:=.le (.add (.v 2) (.mul (3) (.v 5))) (.v 15)
+private noncomputable def lp8c226f580fr211:FQ.R:=.le (.add (.mul (-6) (.k 128)) (.mul (1) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))))) (.v 14)
+private noncomputable def lp8c226f580fr212:FQ.R:=.le (.k 0) (.v 15)
+private noncomputable def lp8c226f580fr213:FQ.R:=.le (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.k 0)
+private noncomputable def lp8c226f580fr214:FQ.R:=.le (.add (.mul (2) (.v 11)) (.v 15)) (.add (.v 7) (.v 4))
+private noncomputable def lp8c226f580fr215:FQ.R:=.le (.v 7) (.v 4)
+private noncomputable def lp8c226f580fr216:FQ.R:=.le (.mul (5) (.k 128)) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7)))
+private noncomputable def lp8c226f580fr217:FQ.R:=.le (.mul (7) (.k 128)) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7)))
+private noncomputable def lp8c226f580fr218:FQ.R:=.le (.sub (.mul (4) (.v 11)) (.mul (2) (.add (.v 4) (.v 0)))) (.v 15)
+private noncomputable def lp8c226f580fr219:FQ.R:=.le (.v 15) (.k 128)
+private noncomputable def lp8c226f580fr220:FQ.R:=.le (.mul (2) (.k 128)) (.v 13)
+private noncomputable def lp8c226f580fr221:FQ.R:=.le (.v 15) (.mul (2) (.k 128))
+private noncomputable def lp8c226f580fr222:FQ.R:=.le (.mul (0) (.k 128)) (.v 14)
+private noncomputable def lp8c226f580fr223:FQ.R:=.le (.v 15) (.sub (.mul (4) (.v 11)) (.k 128))
+private noncomputable def lp8c226f580fr224:FQ.R:=.le (.mul (2) (.v 2)) (.v 4)
+private noncomputable def lp8c226f580fr225:FQ.R:=.le (.sub (.v 15) (.k 128)) (.v 13)
+private noncomputable def lp8c226f580fr226:FQ.R:=.le (.add (.mul (-2) (.k 128)) (.mul (2) (.v 15))) (.v 14)
+private noncomputable def lp8c226f580fr227:FQ.R:=.le (.add (.v 6) (.v 1)) (.add (.add (.sub (.sub (.add (.sub (.mul (2) (.v 3)) (.v 7)) (.mul (3) (.v 0))) (.mul (4) (.v 2))) (.v 1)) (.v 15)) (.v 0))
+private noncomputable def lp8c226f580fr228:FQ.R:=.le (.add (.v 4) (.k 1)) (.v 7)
+private noncomputable def lp8c226f580fr229:FQ.R:=.eq (.v 7) (.sub (.add (.mul (2) (.v 11)) (.v 15)) (.v 4))
+private noncomputable def lp8c226f580fr230:FQ.R:=.le (.add (.k 0) (.k 1)) (.v 0)
+private noncomputable def lp8c226f580fr231:FQ.R:=.le (.add (.k 114) (.k 1)) (.v 4)
+private noncomputable def lp8c226f580fr232:FQ.R:=.le (.v 15) (.k 0)
+private noncomputable def lp8c226f580fr233:FQ.R:=.le (.add (.k 115) (.k 1)) (.v 4)
+private noncomputable def lp8c226f580fr234:FQ.R:=.le (.v 15) (.k 1)
+private noncomputable def lp8c226f580fr235:FQ.R:=.le (.k 2) (.v 15)
+private noncomputable def lp8c226f580fr236:FQ.R:=.le (.v 5) (.k 1)
+private noncomputable def lp8c226f580fr237:FQ.R:=.le (.k 3) (.v 15)
+private noncomputable def lp8c226f580fr238:FQ.R:=.eq (.v 15) (.k 1)
+private noncomputable def lp8c226f580fr239:FQ.R:=.le (.add (.k 116) (.k 1)) (.v 4)
+private noncomputable def lp8c226f580fr240:FQ.R:=.eq (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (4) (.k 128))
+private noncomputable def lp8c226f580fr241:FQ.R:=.le (.mul (-2) (.k 128)) (.v 14)
+private noncomputable def lp8c226f580fr242:FQ.R:=.eq (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (5) (.k 128))
+private noncomputable def lp8c226f580fr243:FQ.R:=.le (.sub (.v 4) (.v 6)) (.mul (2) (.k 44))
+private noncomputable def lp8c226f580fr244:FQ.R:=.le (.mul (2) (.add (.k 44) (.k 1))) (.sub (.v 4) (.v 6))
+private noncomputable def lp8c226f580fr245:FQ.R:=.ge (.mul (2) (.sub (.mul (3) (.v 4)) (.mul (2) (.v 11)))) (.add (.mul (3) (.sub (.v 15) (.v 0))) (.v 6))
+private noncomputable def lp8c226f580fr246:FQ.R:=.le (.v 7) (.sub (.add (.mul (2) (.v 4)) (.v 0)) (.mul (4) (.v 2)))
+private noncomputable def lp8c226f580fr247:FQ.R:=.eq (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (6) (.k 128))
+private noncomputable def lp8c226f580fr248:FQ.R:=.le (.sub (.add (.add (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 15)) (.v 6))) (.mul (4) (.v 10))) (.mul (10) (.v 5))) (.mul (48) (.v 0))) (.k 28)) (.v 9)
+private noncomputable def lp8c226f580fr249:FQ.R:=.le (.mul (-3) (.k 128)) (.v 14)
+private noncomputable def lp8c226f580fr250:FQ.R:=.le (.k 0) (.sub (.add (.sub (.mul (2) (.v 4)) (.v 7)) (.v 6)) (.v 15))
+private noncomputable def lp8c226f580fr251:FQ.R:=.le (.sub (.add (.mul (3) (.v 6)) (.v 2)) (.mul (2) (.v 0))) (.sub (.add (.add (.sub (.mul (2) (.v 4)) (.v 7)) (.k 1)) (.v 6)) (.v 15))
+private noncomputable def lp8c226f580fr252:FQ.R:=.le (.sub (.sub (.sub (.sub (.add (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 15)) (.v 6))) (.mul (15) (.v 6))) (.mul (42) (.v 0))) (.k 31)) (.mul (15) (.v 15))) (.mul (20) (.sub (.add (.add (.sub (.mul (2) (.v 4)) (.v 7)) (.k 1)) (.v 6)) (.v 15)))) (.mul (2) (.v 9))
+private noncomputable def lp8c226f580fr253:FQ.R:=.le (.v 9) (.k 373)
+private noncomputable def lp8c226f580fr254:FQ.R:=.le (.add (.k 373) (.k 1)) (.v 9)
+private noncomputable def lp8c226f580fr255:FQ.R:=.le (.k 2) (.sub (.add (.mul (3) (.v 6)) (.v 2)) (.mul (2) (.v 0)))
+private noncomputable def lp8c226f580fr256:FQ.R:=.le (.sub (.sub (.sub (.sub (.add (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 15)) (.v 6))) (.mul (15) (.v 6))) (.mul (42) (.v 0))) (.k 31)) (.mul (15) (.v 15))) (.mul (20) (.sub (.add (.mul (3) (.v 6)) (.v 2)) (.mul (2) (.v 0))))) (.mul (2) (.v 9))
+private noncomputable def lp8c226f580fr257:FQ.R:=.le (.add (.v 0) (.v 2)) (.v 6)
+private noncomputable def lp8c226f580fr258:FQ.R:=.le (.sub (.add (.add (.sub (.mul (2) (.v 4)) (.v 7)) (.k 1)) (.v 6)) (.v 15)) (.k 0)
+private noncomputable def lp8c226f580fr259:FQ.R:=.le (.sub (.sub (.add (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 15)) (.v 6))) (.mul (35) (.v 6))) (.k 25)) (.mul (21) (.v 0))) (.v 9)
+private noncomputable def lp8c226f580fr260:FQ.R:=.le (.mul (8) (.k 128)) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7)))
+private noncomputable def lp8c226f580fr261:FQ.R:=.eq (.v 11) (.mul (2) (.k 128))
+private noncomputable def lp8c226f580fr262:FQ.R:=.le (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (9) (.k 128))
+private noncomputable def lp8c226f580fr263:FQ.R:=.eq (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (10) (.k 128))
+private noncomputable def lp8c226f580fr264:FQ.R:=.le (.mul (11) (.k 128)) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7)))
+private noncomputable def lp8c226f580fr265:FQ.R:=.le (.add (.k 181) (.k 1)) (.v 3)
+private noncomputable def lp8c226f580fr266:FQ.R:=.le (.v 9) (.k 158)
+private noncomputable def lp8c226f580fr267:FQ.R:=.le (.add (.k 0) (.k 1)) (.v 15)
+private noncomputable def lp8c226f580fr268:FQ.R:=.le (.add (.k 158) (.k 1)) (.v 9)
+private noncomputable def lp8c226f580fr269:FQ.R:=.le (.mul (2) (.add (.k 84) (.k 1))) (.sub (.v 4) (.v 6))
+private noncomputable def lp8c226f580fr270:FQ.R:=.le (.add (.k 341) (.k 1)) (.v 7)
+private noncomputable def lp8c226f580fr271:FQ.R:=.le (.add (.k 192) (.k 1)) (.v 9)
+private noncomputable def lp8c226f580fr272:FQ.R:=.le (.add (.k 170) (.k 1)) (.v 4)
+private noncomputable def lp8c226f580fr273:FQ.R:=.le (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (15) (.k 128))
+private noncomputable def lp8c226f580fr274:FQ.R:=.eq (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (16) (.k 128))
+private noncomputable def lp8c226f580fr275:FQ.R:=.le (.mul (17) (.k 128)) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7)))
+private noncomputable def lp8c226f580fr276:FQ.R:=.le (.mul (4) (.sub (.sub (.add (.v 15) (.mul (2) (.v 11))) (.v 7)) (.v 4))) (.v 16)
+private noncomputable def lp8c226f580fr277:FQ.R:=.le (.v 16) (.k 128)
+private noncomputable def lp8c226f580fr278:FQ.R:=.le (.v 16) (.mul (2) (.k 128))
+private noncomputable def lp8c226f580fr279:FQ.R:=.le (.v 16) (.mul (3) (.k 128))
+private noncomputable def lp8c226f580fr280:FQ.R:=.le (.sub (.v 16) (.k 128)) (.v 13)
+private noncomputable def lp8c226f580fr281:FQ.R:=.le (.add (.mul (-2) (.k 128)) (.mul (2) (.v 16))) (.v 14)
+@[reducible] private noncomputable def lp8c226f580fc0:List FQ.C:=[⟨[lp8c226f580fr0,lp8c226f580fr1],[1,1]⟩,⟨[lp8c226f580fr1,lp8c226f580fr0],[1,1]⟩,⟨[lp8c226f580fr2,lp8c226f580fr3],[1,1]⟩]
+private theorem lp8c226f580fk0:FQ.allOk 1 lp8c226f580fc0=true:=by decide +kernel
+@[reducible] private noncomputable def lp8c226f580fc1:List FQ.C:=[⟨[lp8c226f580fr4,lp8c226f580fr5,lp8c226f580fr6],[4,1,1]⟩,⟨[lp8c226f580fr4,lp8c226f580fr5,lp8c226f580fr7],[4,1,1]⟩,⟨[lp8c226f580fr4,lp8c226f580fr5,lp8c226f580fr8],[4,1,1]⟩,⟨[lp8c226f580fr9,lp8c226f580fr10,lp8c226f580fr11],[1,1,1]⟩,⟨[lp8c226f580fr9,lp8c226f580fr12,lp8c226f580fr13],[1,1,1]⟩]
+private theorem lp8c226f580fk1:FQ.allOk 2 lp8c226f580fc1=true:=by decide +kernel
+@[reducible] private noncomputable def lp8c226f580fc2:List FQ.C:=[⟨[lp8c226f580fr14,lp8c226f580fr15],[1,1]⟩,⟨[lp8c226f580fr16,lp8c226f580fr17],[1,1]⟩,⟨[lp8c226f580fr18,lp8c226f580fr19],[1,1]⟩,⟨[lp8c226f580fr19,lp8c226f580fr18],[1,1]⟩,⟨[lp8c226f580fr9,lp8c226f580fr20,lp8c226f580fr21,lp8c226f580fr22],[3,1,1,2]⟩]
+private theorem lp8c226f580fk2:FQ.allOk 3 lp8c226f580fc2=true:=by decide +kernel
+@[reducible] private noncomputable def lp8c226f580fc3:List FQ.C:=[⟨[lp8c226f580fr9,lp8c226f580fr23,lp8c226f580fr24,lp8c226f580fr25,lp8c226f580fr26],[3,2,1,1,2]⟩]
+private theorem lp8c226f580fk3:FQ.allOk 4 lp8c226f580fc3=true:=by decide +kernel
+@[reducible] private noncomputable def lp8c226f580fc4:List FQ.C:=[⟨[lp8c226f580fr4,lp8c226f580fr27,lp8c226f580fr28,lp8c226f580fr29,lp8c226f580fr30,lp8c226f580fr31],[12,-6,1,-6,2,10]⟩,⟨[lp8c226f580fr32,lp8c226f580fr33,lp8c226f580fr34,lp8c226f580fr35,lp8c226f580fr36,lp8c226f580fr37],[2,-1,-2,1,1,4]⟩,⟨[lp8c226f580fr38,lp8c226f580fr39,lp8c226f580fr40,lp8c226f580fr41,lp8c226f580fr42,lp8c226f580fr43],[4,8,1,4,4,8]⟩]
+private theorem lp8c226f580fk4:FQ.allOk 5 lp8c226f580fc4=true:=by decide +kernel
+@[reducible] private noncomputable def lp8c226f580fc5:List FQ.C:=[⟨[lp8c226f580fr32,lp8c226f580fr44,lp8c226f580fr45,lp8c226f580fr46,lp8c226f580fr47],[4,4,4,1,4]⟩,⟨[lp8c226f580fr9,lp8c226f580fr48,lp8c226f580fr49,lp8c226f580fr50,lp8c226f580fr51,lp8c226f580fr52],[2,1,1,1,-3,1]⟩,⟨[lp8c226f580fr9,lp8c226f580fr48,lp8c226f580fr53,lp8c226f580fr54,lp8c226f580fr55,lp8c226f580fr56,lp8c226f580fr57],[5,3,3,3,1,-4,6]⟩]
+private theorem lp8c226f580fk5:FQ.allOk 6 lp8c226f580fc5=true:=by decide +kernel
+@[reducible] private noncomputable def lp8c226f580fc6:List FQ.C:=[⟨[lp8c226f580fr32,lp8c226f580fr58,lp8c226f580fr59,lp8c226f580fr60,lp8c226f580fr34,lp8c226f580fr61,lp8c226f580fr25,lp8c226f580fr62],[37,12,-1,1,-50,4,29,75]⟩]
+private theorem lp8c226f580fk6:FQ.allOk 7 lp8c226f580fc6=true:=by decide +kernel
+@[reducible] private noncomputable def lp8c226f580fc7:List FQ.C:=[⟨[lp8c226f580fr32,lp8c226f580fr48,lp8c226f580fr53,lp8c226f580fr54,lp8c226f580fr63,lp8c226f580fr64,lp8c226f580fr65,lp8c226f580fr66,lp8c226f580fr67],[1,51,43,2,2,1,4,-1,1]⟩,⟨[lp8c226f580fr32,lp8c226f580fr48,lp8c226f580fr53,lp8c226f580fr54,lp8c226f580fr63,lp8c226f580fr64,lp8c226f580fr65,lp8c226f580fr68,lp8c226f580fr67],[1,51,43,2,2,1,4,-1,1]⟩,⟨[lp8c226f580fr32,lp8c226f580fr48,lp8c226f580fr53,lp8c226f580fr54,lp8c226f580fr63,lp8c226f580fr64,lp8c226f580fr65,lp8c226f580fr69,lp8c226f580fr67],[1,51,43,2,2,1,4,1,1]⟩,⟨[lp8c226f580fr32,lp8c226f580fr70,lp8c226f580fr71,lp8c226f580fr54,lp8c226f580fr72,lp8c226f580fr73,lp8c226f580fr74,lp8c226f580fr75,lp8c226f580fr76],[14,6,1,2,2,2,5,-1,1]⟩,⟨[lp8c226f580fr32,lp8c226f580fr70,lp8c226f580fr71,lp8c226f580fr54,lp8c226f580fr72,lp8c226f580fr73,lp8c226f580fr74,lp8c226f580fr75,lp8c226f580fr77],[14,6,1,2,2,2,5,-1,1]⟩,⟨[lp8c226f580fr32,lp8c226f580fr48,lp8c226f580fr71,lp8c226f580fr78,lp8c226f580fr73,lp8c226f580fr79,lp8c226f580fr80,lp8c226f580fr81,lp8c226f580fr25],[8,6,2,2,12,-6,1,10,6]⟩,⟨[lp8c226f580fr32,lp8c226f580fr70,lp8c226f580fr71,lp8c226f580fr54,lp8c226f580fr72,lp8c226f580fr73,lp8c226f580fr75,lp8c226f580fr80,lp8c226f580fr82],[14,6,6,2,2,12,-6,1,10]⟩,⟨[lp8c226f580fr32,lp8c226f580fr70,lp8c226f580fr71,lp8c226f580fr83,lp8c226f580fr84,lp8c226f580fr85,lp8c226f580fr86,lp8c226f580fr81,lp8c226f580fr87],[14,6,2,2,12,-6,1,10,6]⟩,⟨[lp8c226f580fr32,lp8c226f580fr70,lp8c226f580fr71,lp8c226f580fr83,lp8c226f580fr84,lp8c226f580fr85,lp8c226f580fr86,lp8c226f580fr81,lp8c226f580fr88],[14,6,2,2,12,-6,1,10,6]⟩,⟨[lp8c226f580fr89,lp8c226f580fr90,lp8c226f580fr39,lp8c226f580fr91,lp8c226f580fr92,lp8c226f580fr93,lp8c226f580fr25,lp8c226f580fr94],[12,36,24,9,4,4,28,36]⟩]
+private theorem lp8c226f580fk7:FQ.allOk 8 lp8c226f580fc7=true:=by decide +kernel
+@[reducible] private noncomputable def lp8c226f580fc8:List FQ.C:=[⟨[lp8c226f580fr32,lp8c226f580fr70,lp8c226f580fr71,lp8c226f580fr83,lp8c226f580fr95,lp8c226f580fr96,lp8c226f580fr97,lp8c226f580fr98,lp8c226f580fr99,lp8c226f580fr100],[14,6,2,2,6,12,-6,1,10,6]⟩,⟨[lp8c226f580fr9,lp8c226f580fr48,lp8c226f580fr53,lp8c226f580fr54,lp8c226f580fr63,lp8c226f580fr73,lp8c226f580fr74,lp8c226f580fr101,lp8c226f580fr80,lp8c226f580fr102],[4,8,2,2,2,4,2,-2,1,2]⟩,⟨[lp8c226f580fr9,lp8c226f580fr103,lp8c226f580fr34,lp8c226f580fr104,lp8c226f580fr105,lp8c226f580fr93,lp8c226f580fr106,lp8c226f580fr107,lp8c226f580fr108,lp8c226f580fr109],[80,-20,-40,5,2,40,4,60,4,80]⟩]
+private theorem lp8c226f580fk8:FQ.allOk 9 lp8c226f580fc8=true:=by decide +kernel
+@[reducible] private noncomputable def lp8c226f580fc9:List FQ.C:=[⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr32,lp8c226f580fr112,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr115,lp8c226f580fr116,lp8c226f580fr117,lp8c226f580fr118,lp8c226f580fr119,lp8c226f580fr120,lp8c226f580fr121,lp8c226f580fr122,lp8c226f580fr123],[5,2169354910,42171551255,15999,8548375160,500,2917958680,8262968960,25645770333,48285065385,25645754334,49354238166,-28669350679,5263184025,5171229880]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr32,lp8c226f580fr112,lp8c226f580fr113,lp8c226f580fr115,lp8c226f580fr116,lp8c226f580fr117,lp8c226f580fr118,lp8c226f580fr119,lp8c226f580fr120,lp8c226f580fr121,lp8c226f580fr122,lp8c226f580fr124,lp8c226f580fr125],[5,2169354910,42171551255,15999,8548375160,2917958680,8262968960,25645770333,48285065385,25645754334,49354238166,-28669350679,5263184025,500,5171229880]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr71,lp8c226f580fr127,lp8c226f580fr128,lp8c226f580fr113,lp8c226f580fr129,lp8c226f580fr130,lp8c226f580fr131,lp8c226f580fr120,lp8c226f580fr132,lp8c226f580fr133,lp8c226f580fr124,lp8c226f580fr125],[12,5206451784,12631641660,441817886272,247421292724,37371912288,20516100384,102723166128,2334366944,37371720300,258512418624,-40545318245,138916847280,1200,12410951712]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr32,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr115,lp8c226f580fr129,lp8c226f580fr134,lp8c226f580fr135,lp8c226f580fr131,lp8c226f580fr136,lp8c226f580fr137,lp8c226f580fr138,lp8c226f580fr139],[12,5206451784,12631641660,335546089932,20516100384,1200,7003100832,19831125504,34252792316,103518885604,295884138924,14931516380,177433928928,56769433923,12410951712]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr32,lp8c226f580fr113,lp8c226f580fr115,lp8c226f580fr129,lp8c226f580fr134,lp8c226f580fr135,lp8c226f580fr131,lp8c226f580fr136,lp8c226f580fr137,lp8c226f580fr138,lp8c226f580fr124,lp8c226f580fr125],[12,5206451784,12631641660,335546089932,20516100384,7003100832,19831125504,34252792316,103518885604,295884138924,14931516380,177433928928,56769433923,1200,12410951712]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr140,lp8c226f580fr32,lp8c226f580fr141,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr115,lp8c226f580fr129,lp8c226f580fr137,lp8c226f580fr142,lp8c226f580fr41,lp8c226f580fr133,lp8c226f580fr143],[1,433870982,1052636805,9870850840,18091323321,9870866832,1709675032,100,583591736,7393080372,7,1034245976,29999997000,5740486580,14786160737]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr140,lp8c226f580fr32,lp8c226f580fr141,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr115,lp8c226f580fr137,lp8c226f580fr142,lp8c226f580fr41,lp8c226f580fr144,lp8c226f580fr145,lp8c226f580fr143],[1,433870982,1052636805,9870850840,18091323321,9870866832,1709675032,100,583591736,7,1034245976,29999997000,1652593792,14786160744,14786160737]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr32,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr115,lp8c226f580fr116,lp8c226f580fr136,lp8c226f580fr137,lp8c226f580fr146,lp8c226f580fr142,lp8c226f580fr29,lp8c226f580fr145,lp8c226f580fr147],[4,1735483928,4210547220,13220650336,6838700128,400,2334366944,6610375168,39483467328,59144642976,14786160737,4136983904,41033053344,59144642976,98628046308]⟩]
+private theorem lp8c226f580fk9:FQ.allOk 14 lp8c226f580fc9=true:=by decide +kernel
+@[reducible] private noncomputable def lp8c226f580fc10:List FQ.C:=[⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr127,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr148,lp8c226f580fr129,lp8c226f580fr134,lp8c226f580fr130,lp8c226f580fr131,lp8c226f580fr119,lp8c226f580fr132,lp8c226f580fr133,lp8c226f580fr149,lp8c226f580fr150],[12,5206451784,12631641660,26280786388,20516100384,1200,258512418624,65119690640,463126400,2334366944,258512226636,37371912288,-105173422901,101313371792,12410951712,258512418624]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr151,lp8c226f580fr71,lp8c226f580fr128,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr129,lp8c226f580fr120,lp8c226f580fr132,lp8c226f580fr133,lp8c226f580fr149,lp8c226f580fr152,lp8c226f580fr153,lp8c226f580fr154],[4,1735483928,4210547220,16722264748,75685129952,35801096464,6838700128,400,29572321488,109514393696,-17405717655,22961946320,4136983904,40976,1167183472,11671916672]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr151,lp8c226f580fr71,lp8c226f580fr127,lp8c226f580fr128,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr148,lp8c226f580fr129,lp8c226f580fr120,lp8c226f580fr132,lp8c226f580fr133,lp8c226f580fr149,lp8c226f580fr155],[4,1735483928,4210547220,69245602940,87357210528,11671916672,12457304096,6838700128,400,11671834720,29572321488,109514475648,-17405717655,22961946320,4136983904,1167183472]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr151,lp8c226f580fr71,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr148,lp8c226f580fr116,lp8c226f580fr117,lp8c226f580fr119,lp8c226f580fr120,lp8c226f580fr132,lp8c226f580fr149,lp8c226f580fr156,lp8c226f580fr157],[20,8677419640,21052736100,116718257420,269561996320,34193500640,2000,116718756960,33051875840,179005687200,237364451040,197416517120,-87028588275,20684919520,2917979168,2917938192]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr151,lp8c226f580fr71,lp8c226f580fr127,lp8c226f580fr128,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr129,lp8c226f580fr120,lp8c226f580fr132,lp8c226f580fr133,lp8c226f580fr149,lp8c226f580fr152,lp8c226f580fr158],[4,1735483928,4210547220,34230098780,40669871648,11671916672,18293221456,6838700128,400,29572321488,74498971488,-17405717655,22961946320,4136983904,17507752080,1167183472]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr151,lp8c226f580fr71,lp8c226f580fr127,lp8c226f580fr128,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr148,lp8c226f580fr129,lp8c226f580fr120,lp8c226f580fr132,lp8c226f580fr133,lp8c226f580fr149,lp8c226f580fr159],[12,5206451784,12631641660,9315618580,51978606624,35015750016,107402920608,20516100384,1200,23343669440,88716964464,188481410304,-52217152965,68885838960,12410951712,583591736]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr151,lp8c226f580fr71,lp8c226f580fr127,lp8c226f580fr128,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr148,lp8c226f580fr129,lp8c226f580fr120,lp8c226f580fr132,lp8c226f580fr133,lp8c226f580fr149,lp8c226f580fr160],[12,5206451784,12631641660,32659288020,98665945504,35015750016,107402920608,20516100384,1200,11671834720,88716964464,211825079744,-52217152965,68885838960,12410951712,291795868]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr151,lp8c226f580fr128,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr129,lp8c226f580fr120,lp8c226f580fr161,lp8c226f580fr132,lp8c226f580fr133,lp8c226f580fr149,lp8c226f580fr162,lp8c226f580fr163,lp8c226f580fr154],[20,8677419640,21052736100,157014216640,179005687200,34193500640,2000,147861607440,358359041160,189212517560,-87028588275,114809731600,20684919520,10244,5835907116,58359378480]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr128,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr148,lp8c226f580fr129,lp8c226f580fr119,lp8c226f580fr120,lp8c226f580fr132,lp8c226f580fr133,lp8c226f580fr149,lp8c226f580fr106,lp8c226f580fr156,lp8c226f580fr157],[20,8677419640,21052736100,134780998160,34193500640,2000,116718756960,45278154560,102583452880,197416517120,-87028588275,12226278720,20684919520,18062740740,2917979168,2917938192]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr71,lp8c226f580fr127,lp8c226f580fr128,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr129,lp8c226f580fr120,lp8c226f580fr132,lp8c226f580fr133,lp8c226f580fr149,lp8c226f580fr162,lp8c226f580fr106,lp8c226f580fr158],[4,1735483928,4210547220,5654367488,81952,47472808256,6838700128,400,29572321488,62827136768,-17405717655,22961946320,4136983904,583591736,3703364060,583591736]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr71,lp8c226f580fr128,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr129,lp8c226f580fr120,lp8c226f580fr132,lp8c226f580fr133,lp8c226f580fr149,lp8c226f580fr162,lp8c226f580fr106,lp8c226f580fr164,lp8c226f580fr154],[20,8677419640,21052736100,28270608160,295723829520,34193500640,2000,147861607440,314135274080,-87028588275,114809731600,20684919520,10244,3927692760,5835907116,58359378480]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr127,lp8c226f580fr128,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr148,lp8c226f580fr129,lp8c226f580fr120,lp8c226f580fr132,lp8c226f580fr133,lp8c226f580fr149,lp8c226f580fr106,lp8c226f580fr156,lp8c226f580fr157],[100,43387098200,105263680500,205166905760,981655349440,170967503200,10000,378426879040,739308037200,1397416397120,-435142941375,574048658000,103424597600,192897156580,4331550552,24848036248]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr71,lp8c226f580fr127,lp8c226f580fr128,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr129,lp8c226f580fr120,lp8c226f580fr132,lp8c226f580fr133,lp8c226f580fr149,lp8c226f580fr162,lp8c226f580fr106,lp8c226f580fr165],[4,1735483928,4210547220,5654367488,81952,47472808256,6838700128,400,29572321488,62827136768,-17405717655,22961946320,4136983904,583591736,3703364060,583591736]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr128,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr129,lp8c226f580fr119,lp8c226f580fr120,lp8c226f580fr132,lp8c226f580fr133,lp8c226f580fr149,lp8c226f580fr162,lp8c226f580fr106,lp8c226f580fr166,lp8c226f580fr154],[20,8677419640,21052736100,282924177680,34193500640,2000,144040274240,3821333200,296178636800,-87028588275,110988398400,20684919520,448926176,11329257860,897831864,49381059840]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr71,lp8c226f580fr128,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr129,lp8c226f580fr120,lp8c226f580fr132,lp8c226f580fr133,lp8c226f580fr149,lp8c226f580fr162,lp8c226f580fr106,lp8c226f580fr167,lp8c226f580fr154],[140,60741937480,147369152700,197894257120,1953348664320,239354504480,14000,1035031252080,2198946918560,-609200117925,803668121200,144794436640,5835978824,56673384900,2917953558,291797507040]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr71,lp8c226f580fr127,lp8c226f580fr128,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr148,lp8c226f580fr129,lp8c226f580fr120,lp8c226f580fr132,lp8c226f580fr133,lp8c226f580fr149,lp8c226f580fr106,lp8c226f580fr157],[4,1735483928,4210547220,17326202208,11671916672,35800973536,6838700128,400,11671834720,29572321488,62827136768,-17405717655,22961946320,4136983904,785405380,1167183472]⟩]
+private theorem lp8c226f580fk10:FQ.allOk 15 lp8c226f580fc10=true:=by decide +kernel
+@[reducible] private noncomputable def lp8c226f580fc11:List FQ.C:=[⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr151,lp8c226f580fr71,lp8c226f580fr128,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr129,lp8c226f580fr120,lp8c226f580fr132,lp8c226f580fr133,lp8c226f580fr149,lp8c226f580fr162,lp8c226f580fr168,lp8c226f580fr163],[20,8677419640,21052736100,346226734200,378425035120,62286930240,34193500640,2000,147861607440,547571558720,-87028588275,114809731600,20684919520,10244,58359378480,5835907116]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr71,lp8c226f580fr128,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr169,lp8c226f580fr129,lp8c226f580fr120,lp8c226f580fr132,lp8c226f580fr133,lp8c226f580fr149,lp8c226f580fr168,lp8c226f580fr170,lp8c226f580fr164],[20,8677419640,21052736100,28270608160,175077635900,34193500640,2000,3927436660,147861607440,314135274080,-87028588275,114809731600,20684919520,58359378480,10244,5835907116]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr71,lp8c226f580fr128,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr129,lp8c226f580fr120,lp8c226f580fr132,lp8c226f580fr133,lp8c226f580fr149,lp8c226f580fr152,lp8c226f580fr162,lp8c226f580fr168,lp8c226f580fr165],[60,26032258920,63158208300,84811824480,638022588960,102580501920,6000,443584822320,942405822240,-261085764825,344429194800,62054758560,49379894800,7519394036,24690869360,9988358044]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr71,lp8c226f580fr128,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr129,lp8c226f580fr119,lp8c226f580fr120,lp8c226f580fr132,lp8c226f580fr133,lp8c226f580fr149,lp8c226f580fr162,lp8c226f580fr168,lp8c226f580fr166],[20,8677419640,21052736100,22658515720,172832800140,34193500640,2000,132711016380,15150591060,296178636800,-87028588275,99659140540,20684919520,448926176,49381059840,897831864]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr151,lp8c226f580fr71,lp8c226f580fr128,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr129,lp8c226f580fr120,lp8c226f580fr132,lp8c226f580fr133,lp8c226f580fr149,lp8c226f580fr152,lp8c226f580fr168,lp8c226f580fr167],[12,5206451784,12631641660,9315372724,16962364896,95730962960,20516100384,1200,88716964464,188481164448,-52217152965,68885838960,12410951712,11671957648,35015750016,291795868]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr71,lp8c226f580fr128,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr169,lp8c226f580fr129,lp8c226f580fr131,lp8c226f580fr120,lp8c226f580fr132,lp8c226f580fr133,lp8c226f580fr149,lp8c226f580fr152,lp8c226f580fr171],[4,1735483928,4210547220,40669871648,11671980668,6838700128,400,6621240788,29572321488,11671916672,74498971488,-17405717655,22961946320,4136983904,17507752080,1167183472]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr151,lp8c226f580fr71,lp8c226f580fr128,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr129,lp8c226f580fr120,lp8c226f580fr132,lp8c226f580fr133,lp8c226f580fr149,lp8c226f580fr172,lp8c226f580fr163,lp8c226f580fr154],[20,8677419640,21052736100,346227169570,378425342440,179005687200,34193500640,2000,147861607440,547571763600,-87028588275,114809731600,20684919520,5122,5835912238,58359532140]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr151,lp8c226f580fr71,lp8c226f580fr128,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr148,lp8c226f580fr129,lp8c226f580fr131,lp8c226f580fr120,lp8c226f580fr132,lp8c226f580fr133,lp8c226f580fr149,lp8c226f580fr155],[4,1735483928,4210547220,80917519612,87357210528,12457304096,6838700128,400,11671834720,29572321488,11671916672,109514475648,-17405717655,22961946320,4136983904,1167183472]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr151,lp8c226f580fr71,lp8c226f580fr128,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr148,lp8c226f580fr129,lp8c226f580fr131,lp8c226f580fr120,lp8c226f580fr132,lp8c226f580fr133,lp8c226f580fr149,lp8c226f580fr157],[4,1735483928,4210547220,10886511292,17326202208,35800973536,6838700128,400,11671834720,29572321488,11671916672,62827136768,-17405717655,22961946320,4136983904,1167183472]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr151,lp8c226f580fr71,lp8c226f580fr128,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr129,lp8c226f580fr131,lp8c226f580fr120,lp8c226f580fr132,lp8c226f580fr133,lp8c226f580fr149,lp8c226f580fr172,lp8c226f580fr158],[44,19090323208,46316019420,277321392932,342322075648,393810708896,75225701408,4400,325295536368,93375579232,784473182208,-191462894205,252581409520,45506822944,3501550416,9337467776]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr151,lp8c226f580fr71,lp8c226f580fr128,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr148,lp8c226f580fr129,lp8c226f580fr131,lp8c226f580fr120,lp8c226f580fr132,lp8c226f580fr133,lp8c226f580fr149,lp8c226f580fr159],[12,5206451784,12631641660,44331368596,51978606624,107402920608,20516100384,1200,23343669440,88716964464,35015750016,188481410304,-52217152965,68885838960,12410951712,583591736]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr151,lp8c226f580fr71,lp8c226f580fr128,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr148,lp8c226f580fr129,lp8c226f580fr131,lp8c226f580fr120,lp8c226f580fr132,lp8c226f580fr133,lp8c226f580fr149,lp8c226f580fr160],[12,5206451784,12631641660,67675038036,98665945504,107402920608,20516100384,1200,11671834720,88716964464,35015750016,211825079744,-52217152965,68885838960,12410951712,291795868]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr71,lp8c226f580fr128,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr169,lp8c226f580fr129,lp8c226f580fr120,lp8c226f580fr132,lp8c226f580fr133,lp8c226f580fr149,lp8c226f580fr172,lp8c226f580fr164,lp8c226f580fr154],[20,8677419640,21052736100,28270608160,291796367250,34193500640,2000,3927564710,147861607440,314135274080,-87028588275,114809731600,20684919520,5122,5835912238,58359532140]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr151,lp8c226f580fr128,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr148,lp8c226f580fr129,lp8c226f580fr131,lp8c226f580fr120,lp8c226f580fr132,lp8c226f580fr133,lp8c226f580fr149,lp8c226f580fr156,lp8c226f580fr157],[100,43387098200,105263680500,12269749180,981655349440,170967503200,10000,378426879040,739308037200,205166905760,1397416397120,-435142941375,574048658000,103424597600,4331550552,24848036248]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr151,lp8c226f580fr71,lp8c226f580fr127,lp8c226f580fr128,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr129,lp8c226f580fr120,lp8c226f580fr132,lp8c226f580fr133,lp8c226f580fr149,lp8c226f580fr172,lp8c226f580fr158],[44,19090323208,46316019420,183945813700,342322075648,93375579232,393810708896,75225701408,4400,325295536368,784473182208,-191462894205,252581409520,45506822944,3501550416,9337467776]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr151,lp8c226f580fr71,lp8c226f580fr127,lp8c226f580fr128,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr129,lp8c226f580fr120,lp8c226f580fr132,lp8c226f580fr133,lp8c226f580fr149,lp8c226f580fr172,lp8c226f580fr165],[44,19090323208,46316019420,183945813700,342322075648,93375579232,393810708896,75225701408,4400,325295536368,784473182208,-191462894205,252581409520,45506822944,3501550416,9337467776]⟩]
+private theorem lp8c226f580fk11:FQ.allOk 15 lp8c226f580fc11=true:=by decide +kernel
+@[reducible] private noncomputable def lp8c226f580fc12:List FQ.C:=[⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr128,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr169,lp8c226f580fr129,lp8c226f580fr119,lp8c226f580fr120,lp8c226f580fr132,lp8c226f580fr133,lp8c226f580fr149,lp8c226f580fr172,lp8c226f580fr166,lp8c226f580fr154],[500,216935491000,526318402500,7032293130540,854837516000,50000,130596546660,3583049808960,113490377040,7386508872960,-2175714706875,2756752912960,517122988000,5836040288,23343648952,1400629181120]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr151,lp8c226f580fr71,lp8c226f580fr128,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr129,lp8c226f580fr120,lp8c226f580fr132,lp8c226f580fr133,lp8c226f580fr149,lp8c226f580fr172,lp8c226f580fr167,lp8c226f580fr154],[20,8677419640,21052736100,2806180180,28270608160,286745605440,34193500640,2000,147861607440,314135274080,-87028588275,114809731600,20684919520,448921448,448916326,53870368880]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr151,lp8c226f580fr71,lp8c226f580fr128,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr129,lp8c226f580fr120,lp8c226f580fr132,lp8c226f580fr133,lp8c226f580fr149,lp8c226f580fr173,lp8c226f580fr163,lp8c226f580fr154],[60,26032258920,63158208300,1038681073340,1135275720000,537017471360,102580501920,6000,443584822320,1642715085920,-261085764825,344429194800,62054758560,20488,17507731592,175078750080]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr151,lp8c226f580fr71,lp8c226f580fr128,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr129,lp8c226f580fr131,lp8c226f580fr120,lp8c226f580fr132,lp8c226f580fr133,lp8c226f580fr149,lp8c226f580fr173,lp8c226f580fr158],[20,8677419640,21052736100,150725192900,203349358240,179004867680,34193500640,2000,147861607440,58359583360,372494857440,-87028588275,114809731600,20684919520,1750775208,4085142152]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr71,lp8c226f580fr128,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr169,lp8c226f580fr129,lp8c226f580fr120,lp8c226f580fr132,lp8c226f580fr133,lp8c226f580fr149,lp8c226f580fr173,lp8c226f580fr164,lp8c226f580fr154],[60,26032258920,63158208300,84811824480,875389281020,102580501920,6000,11782822180,443584822320,942405822240,-261085764825,344429194800,62054758560,20488,17507731592,175078750080]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr71,lp8c226f580fr127,lp8c226f580fr128,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr148,lp8c226f580fr129,lp8c226f580fr131,lp8c226f580fr120,lp8c226f580fr132,lp8c226f580fr133,lp8c226f580fr149,lp8c226f580fr157],[4,1735483928,4210547220,17326202208,10886511292,35800973536,6838700128,400,11671834720,29572321488,785405380,62827136768,-17405717655,22961946320,4136983904,1167183472]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr151,lp8c226f580fr71,lp8c226f580fr127,lp8c226f580fr128,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr129,lp8c226f580fr120,lp8c226f580fr132,lp8c226f580fr133,lp8c226f580fr149,lp8c226f580fr173,lp8c226f580fr158],[20,8677419640,21052736100,92365609540,203349358240,58359583360,179004867680,34193500640,2000,147861607440,372494857440,-87028588275,114809731600,20684919520,1750775208,4085142152]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr151,lp8c226f580fr71,lp8c226f580fr127,lp8c226f580fr128,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr129,lp8c226f580fr120,lp8c226f580fr132,lp8c226f580fr133,lp8c226f580fr149,lp8c226f580fr173,lp8c226f580fr165],[20,8677419640,21052736100,92365609540,203349358240,58359583360,179004867680,34193500640,2000,147861607440,372494857440,-87028588275,114809731600,20684919520,1750775208,4085142152]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr128,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr169,lp8c226f580fr129,lp8c226f580fr119,lp8c226f580fr120,lp8c226f580fr132,lp8c226f580fr133,lp8c226f580fr149,lp8c226f580fr173,lp8c226f580fr166,lp8c226f580fr154],[380,164870973160,400001985900,5398234349860,649676512160,38000,138938449420,2727786687040,81583854320,5618415575680,-1653543177225,2099801046080,393013470880,5836040288,17507731592,1108832083840]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr71,lp8c226f580fr128,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr169,lp8c226f580fr129,lp8c226f580fr120,lp8c226f580fr132,lp8c226f580fr133,lp8c226f580fr149,lp8c226f580fr173,lp8c226f580fr167,lp8c226f580fr154],[100,43387098200,105263680500,141353040800,1473571911360,170967503200,10000,5048260640,739308037200,1570676370400,-435142941375,574048658000,103424597600,2917989412,2188466449,291797916800]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr151,lp8c226f580fr32,lp8c226f580fr71,lp8c226f580fr128,lp8c226f580fr174,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr175,lp8c226f580fr176,lp8c226f580fr120,lp8c226f580fr132,lp8c226f580fr177,lp8c226f580fr149],[4,1735483928,4210547220,57137068476,1908569744,173640757344,2056322000,8944742112,6838700128,400,681773152,21309352528,146820372672,-23623367159,1652593792,4136983904]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr151,lp8c226f580fr32,lp8c226f580fr71,lp8c226f580fr128,lp8c226f580fr174,lp8c226f580fr113,lp8c226f580fr175,lp8c226f580fr176,lp8c226f580fr120,lp8c226f580fr132,lp8c226f580fr177,lp8c226f580fr124,lp8c226f580fr125],[4,1735483928,4210547220,57137068476,1908569744,173640757344,2056322000,8944742112,6838700128,681773152,21309352528,146820372672,-23623367159,1652593792,400,4136983904]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr71,lp8c226f580fr128,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr175,lp8c226f580fr176,lp8c226f580fr118,lp8c226f580fr120,lp8c226f580fr178,lp8c226f580fr161,lp8c226f580fr179,lp8c226f580fr177,lp8c226f580fr180],[4,1735483928,4210547220,51732341416,18037236480,6838700128,400,681773152,19400782784,3817139488,85866164708,8944742112,43064723740,-23623367159,1652593792,4136983904]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr71,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr169,lp8c226f580fr176,lp8c226f580fr119,lp8c226f580fr120,lp8c226f580fr178,lp8c226f580fr161,lp8c226f580fr179,lp8c226f580fr181,lp8c226f580fr177,lp8c226f580fr180],[12,5206451784,12631641660,88423042520,20516100384,1200,43474863024,53291211168,10636846416,213574656844,35015504160,173218008500,-73597194085,681773152,4957781376,12410951712]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr140,lp8c226f580fr32,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr148,lp8c226f580fr116,lp8c226f580fr117,lp8c226f580fr131,lp8c226f580fr119,lp8c226f580fr179,lp8c226f580fr181,lp8c226f580fr150,lp8c226f580fr180],[12,5206451784,12631641660,31615260812,40147364448,20516100384,1200,223496914464,19831125504,37371912288,145194122784,107402920608,-105173422901,2334366944,258512418624,12410951712]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr151,lp8c226f580fr71,lp8c226f580fr127,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr148,lp8c226f580fr129,lp8c226f580fr119,lp8c226f580fr120,lp8c226f580fr179,lp8c226f580fr133,lp8c226f580fr153,lp8c226f580fr180],[4,1735483928,4210547220,29179650796,112271818720,11671916672,6838700128,400,11671834720,17115017392,12457304096,109514475648,-17405717655,10504642224,1167183472,4136983904]⟩]
+private theorem lp8c226f580fk12:FQ.allOk 15 lp8c226f580fc12=true:=by decide +kernel
+@[reducible] private noncomputable def lp8c226f580fc13:List FQ.C:=[⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr140,lp8c226f580fr32,lp8c226f580fr71,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr148,lp8c226f580fr116,lp8c226f580fr117,lp8c226f580fr119,lp8c226f580fr120,lp8c226f580fr179,lp8c226f580fr162,lp8c226f580fr180],[4,1735483928,4210547220,17507688084,11671752768,30568893728,6838700128,400,35015504160,6610375168,59144642976,59144642976,16139797888,-17405717655,1167183472,4136983904]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr71,lp8c226f580fr128,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr129,lp8c226f580fr131,lp8c226f580fr119,lp8c226f580fr120,lp8c226f580fr179,lp8c226f580fr133,lp8c226f580fr152,lp8c226f580fr171,lp8c226f580fr180],[4,1735483928,4210547220,53912353224,11671980668,6838700128,400,22951080700,11671916672,6621240788,74498971488,-17405717655,16340705532,17507752080,1167183472,4136983904]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr140,lp8c226f580fr32,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr148,lp8c226f580fr116,lp8c226f580fr117,lp8c226f580fr131,lp8c226f580fr119,lp8c226f580fr179,lp8c226f580fr181,lp8c226f580fr172,lp8c226f580fr180],[100,43387098200,105263680500,227556004180,980842416960,170967503200,10000,1647047271680,165259379200,311432602400,1209951023200,895024338400,-409686657215,5091256832,21542701552,103424597600]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr140,lp8c226f580fr32,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr148,lp8c226f580fr116,lp8c226f580fr117,lp8c226f580fr131,lp8c226f580fr119,lp8c226f580fr179,lp8c226f580fr181,lp8c226f580fr173,lp8c226f580fr180],[60,26032258920,63158208300,131147927120,523877345520,102580501920,6000,1117484572320,99155627520,186859561440,725970613920,537014603040,-256583345105,900483944,16157026164,62054758560]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr71,lp8c226f580fr128,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr175,lp8c226f580fr176,lp8c226f580fr118,lp8c226f580fr120,lp8c226f580fr178,lp8c226f580fr161,lp8c226f580fr182,lp8c226f580fr177,lp8c226f580fr180],[4,1735483928,4210547220,51732341416,18037236480,6838700128,400,681773152,19400782784,3817139488,85866164708,8944742112,43064723740,23623367159,1652593792,4136983904]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr71,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr169,lp8c226f580fr176,lp8c226f580fr119,lp8c226f580fr120,lp8c226f580fr178,lp8c226f580fr161,lp8c226f580fr182,lp8c226f580fr181,lp8c226f580fr177,lp8c226f580fr180],[12,5206451784,12631641660,88423042520,20516100384,1200,43474863024,53291211168,10636846416,213574656844,35015504160,173218008500,73597194085,681773152,4957781376,12410951712]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr140,lp8c226f580fr32,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr148,lp8c226f580fr116,lp8c226f580fr117,lp8c226f580fr131,lp8c226f580fr119,lp8c226f580fr182,lp8c226f580fr181,lp8c226f580fr150,lp8c226f580fr180],[12,5206451784,12631641660,31615260812,40147364448,20516100384,1200,223496914464,19831125504,37371912288,145194122784,107402920608,105173422901,2334366944,258512418624,12410951712]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr151,lp8c226f580fr71,lp8c226f580fr127,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr148,lp8c226f580fr129,lp8c226f580fr119,lp8c226f580fr120,lp8c226f580fr182,lp8c226f580fr133,lp8c226f580fr153,lp8c226f580fr180],[4,1735483928,4210547220,29179650796,112271818720,11671916672,6838700128,400,11671834720,17115017392,12457304096,109514475648,17405717655,10504642224,1167183472,4136983904]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr140,lp8c226f580fr32,lp8c226f580fr71,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr148,lp8c226f580fr116,lp8c226f580fr117,lp8c226f580fr119,lp8c226f580fr120,lp8c226f580fr182,lp8c226f580fr162,lp8c226f580fr180],[4,1735483928,4210547220,17507688084,11671752768,30568893728,6838700128,400,35015504160,6610375168,59144642976,59144642976,16139797888,17405717655,1167183472,4136983904]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr71,lp8c226f580fr128,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr169,lp8c226f580fr129,lp8c226f580fr131,lp8c226f580fr120,lp8c226f580fr182,lp8c226f580fr133,lp8c226f580fr152,lp8c226f580fr171,lp8c226f580fr180],[4,1735483928,4210547220,40669871648,11671980668,6838700128,400,6621240788,29572321488,11671916672,74498971488,17405717655,22961946320,17507752080,1167183472,4136983904]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr140,lp8c226f580fr32,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr148,lp8c226f580fr116,lp8c226f580fr117,lp8c226f580fr131,lp8c226f580fr119,lp8c226f580fr182,lp8c226f580fr181,lp8c226f580fr172,lp8c226f580fr180],[100,43387098200,105263680500,227556004180,980842416960,170967503200,10000,1647047271680,165259379200,311432602400,1209951023200,895024338400,409686657215,5091256832,21542701552,103424597600]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr140,lp8c226f580fr32,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr148,lp8c226f580fr116,lp8c226f580fr117,lp8c226f580fr131,lp8c226f580fr119,lp8c226f580fr182,lp8c226f580fr181,lp8c226f580fr173,lp8c226f580fr180],[60,26032258920,63158208300,131147927120,523877345520,102580501920,6000,1117484572320,99155627520,186859561440,725970613920,537014603040,256583345105,900483944,16157026164,62054758560]⟩,⟨[lp8c226f580fr110,lp8c226f580fr111,lp8c226f580fr126,lp8c226f580fr140,lp8c226f580fr32,lp8c226f580fr113,lp8c226f580fr114,lp8c226f580fr115,lp8c226f580fr135,lp8c226f580fr137,lp8c226f580fr146,lp8c226f580fr142,lp8c226f580fr41,lp8c226f580fr183,lp8c226f580fr184,lp8c226f580fr177],[4,1735483928,4210547220,90365077348,26441400672,6838700128,400,681773152,138639094848,26092767136,14786160737,4136983904,119999988000,96020389792,8262968960,1652593792]⟩,⟨[lp8c226f580fr185,lp8c226f580fr186,lp8c226f580fr140,lp8c226f580fr32,lp8c226f580fr48,lp8c226f580fr187,lp8c226f580fr122,lp8c226f580fr115,lp8c226f580fr116,lp8c226f580fr117,lp8c226f580fr134,lp8c226f580fr188,lp8c226f580fr124,lp8c226f580fr132,lp8c226f580fr189,lp8c226f580fr190],[4,4210547220,98628026308,6898194688,6322455648,13161155776,400,2334366944,6610375168,8210721920,67355364896,1735483928,104683013112,846694953,72305798752,4136983904]⟩,⟨[lp8c226f580fr185,lp8c226f580fr186,lp8c226f580fr140,lp8c226f580fr32,lp8c226f580fr48,lp8c226f580fr187,lp8c226f580fr122,lp8c226f580fr115,lp8c226f580fr116,lp8c226f580fr117,lp8c226f580fr134,lp8c226f580fr132,lp8c226f580fr189,lp8c226f580fr191,lp8c226f580fr192,lp8c226f580fr190],[4,4210547220,98628026308,6898194688,6322455648,13161155776,400,2334366944,6610375168,8210721920,67355364896,846694953,72305798752,104683013112,-1735483928,4136983904]⟩,⟨[lp8c226f580fr185,lp8c226f580fr186,lp8c226f580fr140,lp8c226f580fr32,lp8c226f580fr48,lp8c226f580fr187,lp8c226f580fr122,lp8c226f580fr115,lp8c226f580fr116,lp8c226f580fr117,lp8c226f580fr134,lp8c226f580fr132,lp8c226f580fr189,lp8c226f580fr193,lp8c226f580fr194,lp8c226f580fr190],[12,12631641660,295884078924,20694584064,18967366944,39483467328,1200,7003100832,19831125504,24632165760,202066094688,2540084859,216917396256,-312313555408,1735483928,12410951712]⟩]
+private theorem lp8c226f580fk13:FQ.allOk 15 lp8c226f580fc13=true:=by decide +kernel
+@[reducible] private noncomputable def lp8c226f580fc14:List FQ.C:=[⟨[lp8c226f580fr185,lp8c226f580fr186,lp8c226f580fr140,lp8c226f580fr32,lp8c226f580fr48,lp8c226f580fr187,lp8c226f580fr122,lp8c226f580fr115,lp8c226f580fr116,lp8c226f580fr117,lp8c226f580fr134,lp8c226f580fr132,lp8c226f580fr189,lp8c226f580fr195,lp8c226f580fr196,lp8c226f580fr190],[4,4210547220,98628026308,6898194688,6322455648,13161155776,400,2334366944,6610375168,8210721920,67355364896,846694953,72305798752,102947529184,1735483928,4136983904]⟩,⟨[lp8c226f580fr185,lp8c226f580fr140,lp8c226f580fr32,lp8c226f580fr48,lp8c226f580fr187,lp8c226f580fr122,lp8c226f580fr115,lp8c226f580fr116,lp8c226f580fr117,lp8c226f580fr134,lp8c226f580fr188,lp8c226f580fr197,lp8c226f580fr198,lp8c226f580fr179,lp8c226f580fr123,lp8c226f580fr190],[4,66250811948,79203993440,6322455648,13161155776,400,2334366944,6610375168,8210721920,67355364896,1735483928,39928584392,32377214360,846694953,4210547220,4136983904]⟩,⟨[lp8c226f580fr185,lp8c226f580fr111,lp8c226f580fr32,lp8c226f580fr113,lp8c226f580fr122,lp8c226f580fr115,lp8c226f580fr116,lp8c226f580fr169,lp8c226f580fr135,lp8c226f580fr118,lp8c226f580fr199,lp8c226f580fr200,lp8c226f580fr201,lp8c226f580fr202,lp8c226f580fr41,lp8c226f580fr93],[1,433870982,13176029416,1709675032,100,583591736,1652593792,9870866832,20999,14786139745,-5733861936,10416017080,1052636805,1034245976,29999997000,9870845833]⟩,⟨[lp8c226f580fr185,lp8c226f580fr111,lp8c226f580fr140,lp8c226f580fr71,lp8c226f580fr48,lp8c226f580fr187,lp8c226f580fr122,lp8c226f580fr115,lp8c226f580fr116,lp8c226f580fr169,lp8c226f580fr203,lp8c226f580fr200,lp8c226f580fr201,lp8c226f580fr202,lp8c226f580fr204,lp8c226f580fr145],[6,2603225892,118687334774,57374939536,6943598613,17201648805,600,3501550416,9915562752,29254704688,42142081579,62496102480,6315820830,6205475856,118805990160,88716964464]⟩,⟨[lp8c226f580fr185,lp8c226f580fr111,lp8c226f580fr140,lp8c226f580fr32,lp8c226f580fr113,lp8c226f580fr122,lp8c226f580fr115,lp8c226f580fr135,lp8c226f580fr176,lp8c226f580fr199,lp8c226f580fr200,lp8c226f580fr201,lp8c226f580fr202,lp8c226f580fr41,lp8c226f580fr183,lp8c226f580fr144],[1,433870982,24657006577,3305162584,1709675032,100,583591736,9870866832,14786160744,4136983897,10416017080,1052636805,1034245976,29999997000,24657027576,1652593792]⟩,⟨[lp8c226f580fr185,lp8c226f580fr111,lp8c226f580fr140,lp8c226f580fr32,lp8c226f580fr48,lp8c226f580fr187,lp8c226f580fr122,lp8c226f580fr115,lp8c226f580fr116,lp8c226f580fr203,lp8c226f580fr200,lp8c226f580fr201,lp8c226f580fr202,lp8c226f580fr29,lp8c226f580fr145,lp8c226f580fr205],[2,867741964,13161113778,39601996720,2314532871,5733882935,200,1167183472,3305187584,846694953,20832034160,2105273610,2068491952,33677682448,29572321488,36152899376]⟩,⟨[lp8c226f580fr185,lp8c226f580fr111,lp8c226f580fr186,lp8c226f580fr140,lp8c226f580fr32,lp8c226f580fr48,lp8c226f580fr187,lp8c226f580fr122,lp8c226f580fr115,lp8c226f580fr200,lp8c226f580fr206,lp8c226f580fr207,lp8c226f580fr41,lp8c226f580fr145,lp8c226f580fr144,lp8c226f580fr208],[4,1735483928,4210547220,26322227556,79203993440,6322455648,13161155776,400,2334366944,41664068320,846694953,4136983904,67355364896,59144642976,6610375168,72305798752]⟩]
+private theorem lp8c226f580fk14:FQ.allOk 15 lp8c226f580fc14=true:=by decide +kernel
+@[reducible] private noncomputable def lp8c226f580fc15:List FQ.C:=[⟨[lp8c226f580fr185,lp8c226f580fr186,lp8c226f580fr140,lp8c226f580fr32,lp8c226f580fr141,lp8c226f580fr113,lp8c226f580fr122,lp8c226f580fr115,lp8c226f580fr116,lp8c226f580fr209,lp8c226f580fr117,lp8c226f580fr134,lp8c226f580fr210,lp8c226f580fr188,lp8c226f580fr124,lp8c226f580fr189,lp8c226f580fr211],[4,4210547220,98628026301,13220650063,39483467412,6838700128,400,2334366937,6610375168,7,60855345038,119999987993,7,1735483928,78360701504,59144642948,4136983904]⟩,⟨[lp8c226f580fr185,lp8c226f580fr186,lp8c226f580fr140,lp8c226f580fr32,lp8c226f580fr71,lp8c226f580fr212,lp8c226f580fr48,lp8c226f580fr187,lp8c226f580fr122,lp8c226f580fr115,lp8c226f580fr116,lp8c226f580fr210,lp8c226f580fr188,lp8c226f580fr124,lp8c226f580fr213,lp8c226f580fr214,lp8c226f580fr211],[20,21052736100,493140131540,179102570944,51020775488,118342991296,103918076992,138111577632,2000,11671834720,33051875840,98574404960,8677419640,234191870552,19701454621,216917396256,20684919520]⟩,⟨[lp8c226f580fr185,lp8c226f580fr186,lp8c226f580fr140,lp8c226f580fr32,lp8c226f580fr71,lp8c226f580fr212,lp8c226f580fr48,lp8c226f580fr187,lp8c226f580fr122,lp8c226f580fr115,lp8c226f580fr116,lp8c226f580fr210,lp8c226f580fr188,lp8c226f580fr124,lp8c226f580fr132,lp8c226f580fr214,lp8c226f580fr190],[20,21052736100,493140131540,179102570944,51020775488,118342991296,103918076992,138111577632,2000,11671834720,33051875840,98574404960,8677419640,234191870552,40386374141,216917396256,20684919520]⟩,⟨[lp8c226f580fr185,lp8c226f580fr186,lp8c226f580fr140,lp8c226f580fr32,lp8c226f580fr71,lp8c226f580fr212,lp8c226f580fr48,lp8c226f580fr187,lp8c226f580fr122,lp8c226f580fr115,lp8c226f580fr116,lp8c226f580fr210,lp8c226f580fr132,lp8c226f580fr214,lp8c226f580fr191,lp8c226f580fr192,lp8c226f580fr190],[20,21052736100,493140131540,179102570944,51020775488,118342991296,103918076992,138111577632,2000,11671834720,33051875840,98574404960,40386374141,216917396256,234191870552,-8677419640,20684919520]⟩,⟨[lp8c226f580fr185,lp8c226f580fr186,lp8c226f580fr140,lp8c226f580fr32,lp8c226f580fr71,lp8c226f580fr212,lp8c226f580fr48,lp8c226f580fr187,lp8c226f580fr122,lp8c226f580fr115,lp8c226f580fr116,lp8c226f580fr210,lp8c226f580fr132,lp8c226f580fr214,lp8c226f580fr193,lp8c226f580fr194,lp8c226f580fr190],[60,63158208300,1479420394620,537307712832,153062326464,355028973888,311754230976,414334732896,6000,35015504160,99155627520,295723214880,121159122423,650752188768,-693898192016,8677419640,62054758560]⟩,⟨[lp8c226f580fr185,lp8c226f580fr186,lp8c226f580fr140,lp8c226f580fr32,lp8c226f580fr71,lp8c226f580fr212,lp8c226f580fr48,lp8c226f580fr187,lp8c226f580fr122,lp8c226f580fr115,lp8c226f580fr116,lp8c226f580fr210,lp8c226f580fr132,lp8c226f580fr214,lp8c226f580fr195,lp8c226f580fr196,lp8c226f580fr190],[20,21052736100,493140131540,179102570944,51020775488,118342991296,103918076992,138111577632,2000,11671834720,33051875840,98574404960,40386374141,216917396256,225514450912,8677419640,20684919520]⟩,⟨[lp8c226f580fr185,lp8c226f580fr186,lp8c226f580fr140,lp8c226f580fr32,lp8c226f580fr127,lp8c226f580fr113,lp8c226f580fr122,lp8c226f580fr116,lp8c226f580fr209,lp8c226f580fr134,lp8c226f580fr210,lp8c226f580fr188,lp8c226f580fr197,lp8c226f580fr198,lp8c226f580fr215,lp8c226f580fr182,lp8c226f580fr190],[4,4210547220,86415068556,105007464288,65524078912,6838700128,400,6610375168,2334366944,52141542144,2334366944,1735483928,39928584392,9878590808,67495870656,10402616823,4136983904]⟩,⟨[lp8c226f580fr185,lp8c226f580fr186,lp8c226f580fr140,lp8c226f580fr32,lp8c226f580fr127,lp8c226f580fr113,lp8c226f580fr122,lp8c226f580fr116,lp8c226f580fr209,lp8c226f580fr134,lp8c226f580fr210,lp8c226f580fr188,lp8c226f580fr197,lp8c226f580fr198,lp8c226f580fr215,lp8c226f580fr216,lp8c226f580fr190],[4,4210547220,86415068556,105007464288,65524078912,6838700128,400,6610375168,2334366944,52141542144,2334366944,1735483928,39928584392,9878590808,67495870656,10402616823,4136983904]⟩,⟨[lp8c226f580fr185,lp8c226f580fr186,lp8c226f580fr140,lp8c226f580fr32,lp8c226f580fr127,lp8c226f580fr113,lp8c226f580fr122,lp8c226f580fr116,lp8c226f580fr209,lp8c226f580fr134,lp8c226f580fr210,lp8c226f580fr188,lp8c226f580fr197,lp8c226f580fr198,lp8c226f580fr215,lp8c226f580fr217,lp8c226f580fr190],[4,4210547220,86415068556,105007464288,65524078912,6838700128,400,6610375168,2334366944,52141542144,2334366944,1735483928,39928584392,9878590808,67495870656,10402616823,4136983904]⟩,⟨[lp8c226f580fr185,lp8c226f580fr111,lp8c226f580fr140,lp8c226f580fr32,lp8c226f580fr127,lp8c226f580fr48,lp8c226f580fr187,lp8c226f580fr122,lp8c226f580fr115,lp8c226f580fr116,lp8c226f580fr134,lp8c226f580fr124,lp8c226f580fr203,lp8c226f580fr123,lp8c226f580fr218,lp8c226f580fr219,lp8c226f580fr207],[2,867741964,49314013154,7554458304,4105360960,2314532871,5733882935,200,1167183472,3305187584,29572321488,51473764592,846694953,2105273610,18076449688,18076449688,2068491952]⟩,⟨[lp8c226f580fr185,lp8c226f580fr111,lp8c226f580fr140,lp8c226f580fr32,lp8c226f580fr127,lp8c226f580fr48,lp8c226f580fr187,lp8c226f580fr122,lp8c226f580fr115,lp8c226f580fr116,lp8c226f580fr134,lp8c226f580fr124,lp8c226f580fr203,lp8c226f580fr220,lp8c226f580fr218,lp8c226f580fr221,lp8c226f580fr222],[2,867741964,49314013154,7554458304,4105360960,2314532871,5733882935,200,1167183472,3305187584,29572321488,51473764592,846694953,2105273610,18076449688,18076449688,2068491952]⟩,⟨[lp8c226f580fr185,lp8c226f580fr111,lp8c226f580fr140,lp8c226f580fr32,lp8c226f580fr127,lp8c226f580fr48,lp8c226f580fr187,lp8c226f580fr122,lp8c226f580fr115,lp8c226f580fr116,lp8c226f580fr134,lp8c226f580fr203,lp8c226f580fr200,lp8c226f580fr220,lp8c226f580fr218,lp8c226f580fr223,lp8c226f580fr222],[2,867741964,49314013154,7554458304,4105360960,2314532871,5733882935,200,1167183472,3305187584,29572321488,846694953,20832034160,2105273610,18076449688,18076449688,2068491952]⟩,⟨[lp8c226f580fr185,lp8c226f580fr111,lp8c226f580fr140,lp8c226f580fr32,lp8c226f580fr48,lp8c226f580fr187,lp8c226f580fr122,lp8c226f580fr115,lp8c226f580fr116,lp8c226f580fr203,lp8c226f580fr200,lp8c226f580fr201,lp8c226f580fr218,lp8c226f580fr202,lp8c226f580fr29,lp8c226f580fr145,lp8c226f580fr223],[2,867741964,49314013154,3449097344,2314532871,5733882935,200,1167183472,3305187584,846694953,20832034160,2105273610,18076449688,2068491952,33677682448,29572321488,18076449688]⟩,⟨[lp8c226f580fr185,lp8c226f580fr140,lp8c226f580fr32,lp8c226f580fr48,lp8c226f580fr187,lp8c226f580fr122,lp8c226f580fr115,lp8c226f580fr129,lp8c226f580fr134,lp8c226f580fr118,lp8c226f580fr188,lp8c226f580fr203,lp8c226f580fr224,lp8c226f580fr225,lp8c226f580fr191,lp8c226f580fr226,lp8c226f580fr218],[2,37107002298,14910470836,2314532871,5733882935,200,1167183472,3305187584,10754935464,12207010856,867741964,846694953,11461373492,2105273610,5004737860,2068491952,6242257514]⟩,⟨[lp8c226f580fr185,lp8c226f580fr111,lp8c226f580fr140,lp8c226f580fr71,lp8c226f580fr48,lp8c226f580fr187,lp8c226f580fr122,lp8c226f580fr115,lp8c226f580fr129,lp8c226f580fr210,lp8c226f580fr124,lp8c226f580fr227,lp8c226f580fr228,lp8c226f580fr229,lp8c226f580fr179,lp8c226f580fr123,lp8c226f580fr190],[12,5206451784,208338248460,43945997760,156535247360,1959686816,1200,7003100832,19831125504,45923892640,141947241248,87545830464,16596426752,-133469723104,27551109835,12631641660,12410951712]⟩,⟨[lp8c226f580fr185,lp8c226f580fr111,lp8c226f580fr186,lp8c226f580fr140,lp8c226f580fr113,lp8c226f580fr122,lp8c226f580fr115,lp8c226f580fr116,lp8c226f580fr117,lp8c226f580fr210,lp8c226f580fr229,lp8c226f580fr200,lp8c226f580fr206,lp8c226f580fr207,lp8c226f580fr230,lp8c226f580fr231,lp8c226f580fr232],[4,1735483928,4210547220,98628026308,6838700128,400,2334366944,6610375168,300855321024,119999988000,39483467328,120631002976,-5733882935,4136983904,111848760640,138111577632,159483455328]⟩]
+private theorem lp8c226f580fk15:FQ.allOk 16 lp8c226f580fc15=true:=by decide +kernel
+@[reducible] private noncomputable def lp8c226f580fc16:List FQ.C:=[⟨[lp8c226f580fr185,lp8c226f580fr111,lp8c226f580fr186,lp8c226f580fr32,lp8c226f580fr113,lp8c226f580fr122,lp8c226f580fr115,lp8c226f580fr116,lp8c226f580fr229,lp8c226f580fr200,lp8c226f580fr206,lp8c226f580fr207,lp8c226f580fr233,lp8c226f580fr41,lp8c226f580fr145,lp8c226f580fr234,lp8c226f580fr208],[4,1735483928,4210547220,111848760640,6838700128,400,2334366944,6610375168,39483467328,120631002976,-5733882935,4136983904,39483551324,119999988000,59144642976,39483467328,98628026308]⟩,⟨[lp8c226f580fr185,lp8c226f580fr111,lp8c226f580fr186,lp8c226f580fr140,lp8c226f580fr32,lp8c226f580fr48,lp8c226f580fr187,lp8c226f580fr122,lp8c226f580fr115,lp8c226f580fr116,lp8c226f580fr124,lp8c226f580fr229,lp8c226f580fr206,lp8c226f580fr207,lp8c226f580fr41,lp8c226f580fr145,lp8c226f580fr235],[20,8677419640,21052736100,493140131540,179102570944,103918076992,138111577632,2000,11671834720,33051875840,225514450912,-216917396256,40386374141,20684919520,47553629472,295723214880,216917396256]⟩,⟨[lp8c226f580fr185,lp8c226f580fr111,lp8c226f580fr186,lp8c226f580fr140,lp8c226f580fr32,lp8c226f580fr48,lp8c226f580fr187,lp8c226f580fr122,lp8c226f580fr115,lp8c226f580fr236,lp8c226f580fr124,lp8c226f580fr229,lp8c226f580fr206,lp8c226f580fr207,lp8c226f580fr41,lp8c226f580fr144,lp8c226f580fr237],[20,8677419640,21052736100,493140131540,179102570944,103918076992,138111577632,2000,11671834720,295723214880,225514450912,-216917396256,40386374141,20684919520,47553629472,33051875840,216917396256]⟩,⟨[lp8c226f580fr185,lp8c226f580fr111,lp8c226f580fr186,lp8c226f580fr140,lp8c226f580fr32,lp8c226f580fr113,lp8c226f580fr122,lp8c226f580fr115,lp8c226f580fr116,lp8c226f580fr229,lp8c226f580fr200,lp8c226f580fr206,lp8c226f580fr207,lp8c226f580fr29,lp8c226f580fr238,lp8c226f580fr145,lp8c226f580fr239],[4,1735483928,4210547220,98628026308,111848760640,6838700128,400,2334366944,6610375168,39483467328,120631002976,-5733882935,4136983904,119999988000,39483467328,59144642976,138111577632]⟩,⟨[lp8c226f580fr185,lp8c226f580fr111,lp8c226f580fr140,lp8c226f580fr32,lp8c226f580fr71,lp8c226f580fr48,lp8c226f580fr122,lp8c226f580fr115,lp8c226f580fr116,lp8c226f580fr129,lp8c226f580fr210,lp8c226f580fr124,lp8c226f580fr227,lp8c226f580fr229,lp8c226f580fr240,lp8c226f580fr123,lp8c226f580fr241],[20,8677419640,355028553908,40990993312,31252189152,242029654624,2000,11671834720,3398996336,29652879504,78805818624,225514450912,138111577632,-216917396256,40386374141,21052736100,20684919520]⟩,⟨[lp8c226f580fr185,lp8c226f580fr111,lp8c226f580fr186,lp8c226f580fr140,lp8c226f580fr71,lp8c226f580fr48,lp8c226f580fr187,lp8c226f580fr122,lp8c226f580fr115,lp8c226f580fr116,lp8c226f580fr117,lp8c226f580fr210,lp8c226f580fr124,lp8c226f580fr229,lp8c226f580fr242,lp8c226f580fr222,lp8c226f580fr243],[12,5206451784,12631641660,474986649868,352361859392,98171360384,118687460768,1200,7003100832,19831125504,535402012032,237611980320,350231755680,-237611980320,42142081579,12410951712,179102570944]⟩,⟨[lp8c226f580fr185,lp8c226f580fr111,lp8c226f580fr186,lp8c226f580fr140,lp8c226f580fr32,lp8c226f580fr48,lp8c226f580fr187,lp8c226f580fr122,lp8c226f580fr115,lp8c226f580fr116,lp8c226f580fr117,lp8c226f580fr210,lp8c226f580fr124,lp8c226f580fr229,lp8c226f580fr242,lp8c226f580fr222,lp8c226f580fr244],[28,12148387496,29473830540,521032417372,352361859392,111612554432,159483455328,2800,16340568608,46272626176,192185783232,202066094688,112483711136,-202066094688,39604547119,28958887328,169363766784]⟩,⟨[lp8c226f580fr185,lp8c226f580fr111,lp8c226f580fr140,lp8c226f580fr32,lp8c226f580fr113,lp8c226f580fr122,lp8c226f580fr209,lp8c226f580fr134,lp8c226f580fr210,lp8c226f580fr245,lp8c226f580fr229,lp8c226f580fr246,lp8c226f580fr200,lp8c226f580fr247,lp8c226f580fr123,lp8c226f580fr248,lp8c226f580fr249],[20,8677419640,243562625268,116993645888,34193500640,2000,3408865760,81634497184,43819676032,204853795712,615465421664,118636441696,619836002080,-118116835795,21052736100,8262968960,20684919520]⟩,⟨[lp8c226f580fr185,lp8c226f580fr111,lp8c226f580fr71,lp8c226f580fr127,lp8c226f580fr113,lp8c226f580fr122,lp8c226f580fr129,lp8c226f580fr229,lp8c226f580fr200,lp8c226f580fr247,lp8c226f580fr123,lp8c226f580fr133,lp8c226f580fr250,lp8c226f580fr251,lp8c226f580fr252,lp8c226f580fr249,lp8c226f580fr253],[12,5206451784,2357477115084,2362448189192,20516100384,1200,88716964464,1242520850592,2610033906144,-490519908645,12631641660,68885838960,414173700860,355028889892,47331825984,12410951712,87660551136]⟩,⟨[lp8c226f580fr185,lp8c226f580fr111,lp8c226f580fr212,lp8c226f580fr122,lp8c226f580fr129,lp8c226f580fr245,lp8c226f580fr229,lp8c226f580fr200,lp8c226f580fr247,lp8c226f580fr123,lp8c226f580fr133,lp8c226f580fr251,lp8c226f580fr252,lp8c226f580fr249,lp8c226f580fr254,lp8c226f580fr41,lp8c226f580fr21],[1076,466845176632,13391030966800,107600,7954954480272,389497981540,1947467312776,13544577077472,-2641698296815,1132637202180,6176763560080,13070720547656,109928378730,1112848670176,408087950476,19209276224344,1839610334432]⟩,⟨[lp8c226f580fr185,lp8c226f580fr111,lp8c226f580fr140,lp8c226f580fr212,lp8c226f580fr113,lp8c226f580fr122,lp8c226f580fr129,lp8c226f580fr229,lp8c226f580fr200,lp8c226f580fr247,lp8c226f580fr123,lp8c226f580fr133,lp8c226f580fr250,lp8c226f580fr249,lp8c226f580fr254,lp8c226f580fr41,lp8c226f580fr26],[4,1735483928,144665218852,52590917760,118687460768,400,29572321488,-6553725216,28556617888,-5733882935,4210547220,22961946320,46037192544,4136983904,2334366944,119999988000,111848760640]⟩,⟨[lp8c226f580fr185,lp8c226f580fr111,lp8c226f580fr140,lp8c226f580fr32,lp8c226f580fr113,lp8c226f580fr122,lp8c226f580fr116,lp8c226f580fr229,lp8c226f580fr246,lp8c226f580fr200,lp8c226f580fr247,lp8c226f580fr123,lp8c226f580fr252,lp8c226f580fr249,lp8c226f580fr29,lp8c226f580fr238,lp8c226f580fr145],[12,5206451784,295884078924,3682247936,20516100384,1200,19831125504,73713502112,184798916512,272419209184,-52217152965,12631641660,3501550416,12410951712,-379195702048,38697997952,177433928928]⟩,⟨[lp8c226f580fr185,lp8c226f580fr111,lp8c226f580fr140,lp8c226f580fr212,lp8c226f580fr113,lp8c226f580fr122,lp8c226f580fr129,lp8c226f580fr245,lp8c226f580fr229,lp8c226f580fr200,lp8c226f580fr247,lp8c226f580fr123,lp8c226f580fr133,lp8c226f580fr255,lp8c226f580fr256,lp8c226f580fr41,lp8c226f580fr249],[12,5206451784,389083692388,18685956144,20516100384,1200,88716964464,127414962416,328543426944,272419209184,-52217152965,12631641660,68885838960,26850853080,3501550416,456881825400,12410951712]⟩,⟨[lp8c226f580fr185,lp8c226f580fr111,lp8c226f580fr71,lp8c226f580fr127,lp8c226f580fr113,lp8c226f580fr122,lp8c226f580fr129,lp8c226f580fr257,lp8c226f580fr245,lp8c226f580fr229,lp8c226f580fr200,lp8c226f580fr247,lp8c226f580fr123,lp8c226f580fr133,lp8c226f580fr258,lp8c226f580fr259,lp8c226f580fr249],[12,5206451784,169945660512,198827153228,20516100384,1200,88716964464,331118471284,239475596320,646039372512,459168564704,-87232657125,12631641660,68885838960,107402920608,7003100832,12410951712]⟩,⟨[lp8c226f580fr185,lp8c226f580fr111,lp8c226f580fr186,lp8c226f580fr140,lp8c226f580fr32,lp8c226f580fr113,lp8c226f580fr122,lp8c226f580fr209,lp8c226f580fr134,lp8c226f580fr210,lp8c226f580fr245,lp8c226f580fr229,lp8c226f580fr246,lp8c226f580fr200,lp8c226f580fr217,lp8c226f580fr248,lp8c226f580fr190],[20,8677419640,21052736100,243562625268,116993645888,34193500640,2000,3408865760,81634497184,43819676032,204853795712,615465421664,118636441696,619836002080,118116835795,8262968960,20684919520]⟩,⟨[lp8c226f580fr185,lp8c226f580fr111,lp8c226f580fr186,lp8c226f580fr140,lp8c226f580fr71,lp8c226f580fr127,lp8c226f580fr113,lp8c226f580fr122,lp8c226f580fr129,lp8c226f580fr229,lp8c226f580fr246,lp8c226f580fr200,lp8c226f580fr217,lp8c226f580fr133,lp8c226f580fr251,lp8c226f580fr252,lp8c226f580fr190],[12,5206451784,12631641660,218488083020,298117458208,35015750016,20516100384,1200,88716964464,73713502112,146100918560,272419209184,52217152965,68885838960,38697997952,3501550416,12410951712]⟩]
+private theorem lp8c226f580fk16:FQ.allOk 16 lp8c226f580fc16=true:=by decide +kernel
+@[reducible] private noncomputable def lp8c226f580fc17:List FQ.C:=[⟨[lp8c226f580fr185,lp8c226f580fr111,lp8c226f580fr186,lp8c226f580fr140,lp8c226f580fr212,lp8c226f580fr113,lp8c226f580fr122,lp8c226f580fr129,lp8c226f580fr245,lp8c226f580fr229,lp8c226f580fr200,lp8c226f580fr217,lp8c226f580fr133,lp8c226f580fr255,lp8c226f580fr256,lp8c226f580fr41,lp8c226f580fr190],[12,5206451784,12631641660,389083692388,18685956144,20516100384,1200,88716964464,127414962416,328543426944,272419209184,52217152965,68885838960,26850853080,3501550416,456881825400,12410951712]⟩,⟨[lp8c226f580fr185,lp8c226f580fr111,lp8c226f580fr186,lp8c226f580fr71,lp8c226f580fr127,lp8c226f580fr113,lp8c226f580fr122,lp8c226f580fr129,lp8c226f580fr257,lp8c226f580fr245,lp8c226f580fr229,lp8c226f580fr200,lp8c226f580fr217,lp8c226f580fr133,lp8c226f580fr258,lp8c226f580fr259,lp8c226f580fr190],[12,5206451784,12631641660,169945660512,198827153228,20516100384,1200,88716964464,331118471284,239475596320,646039372512,459168564704,87232657125,68885838960,107402920608,7003100832,12410951712]⟩,⟨[lp8c226f580fr185,lp8c226f580fr111,lp8c226f580fr186,lp8c226f580fr140,lp8c226f580fr32,lp8c226f580fr113,lp8c226f580fr122,lp8c226f580fr209,lp8c226f580fr134,lp8c226f580fr210,lp8c226f580fr245,lp8c226f580fr229,lp8c226f580fr246,lp8c226f580fr200,lp8c226f580fr260,lp8c226f580fr248,lp8c226f580fr190],[20,8677419640,21052736100,243562625268,116993645888,34193500640,2000,3408865760,81634497184,43819676032,204853795712,615465421664,118636441696,619836002080,118116835795,8262968960,20684919520]⟩,⟨[lp8c226f580fr185,lp8c226f580fr111,lp8c226f580fr186,lp8c226f580fr140,lp8c226f580fr71,lp8c226f580fr127,lp8c226f580fr113,lp8c226f580fr122,lp8c226f580fr129,lp8c226f580fr229,lp8c226f580fr246,lp8c226f580fr200,lp8c226f580fr260,lp8c226f580fr133,lp8c226f580fr251,lp8c226f580fr252,lp8c226f580fr190],[12,5206451784,12631641660,218488083020,298117458208,35015750016,20516100384,1200,88716964464,73713502112,146100918560,272419209184,52217152965,68885838960,38697997952,3501550416,12410951712]⟩,⟨[lp8c226f580fr185,lp8c226f580fr111,lp8c226f580fr186,lp8c226f580fr140,lp8c226f580fr212,lp8c226f580fr113,lp8c226f580fr122,lp8c226f580fr129,lp8c226f580fr245,lp8c226f580fr229,lp8c226f580fr200,lp8c226f580fr260,lp8c226f580fr133,lp8c226f580fr255,lp8c226f580fr256,lp8c226f580fr41,lp8c226f580fr190],[12,5206451784,12631641660,389083692388,18685956144,20516100384,1200,88716964464,127414962416,328543426944,272419209184,52217152965,68885838960,26850853080,3501550416,456881825400,12410951712]⟩,⟨[lp8c226f580fr185,lp8c226f580fr111,lp8c226f580fr186,lp8c226f580fr140,lp8c226f580fr71,lp8c226f580fr113,lp8c226f580fr122,lp8c226f580fr129,lp8c226f580fr257,lp8c226f580fr245,lp8c226f580fr229,lp8c226f580fr200,lp8c226f580fr260,lp8c226f580fr133,lp8c226f580fr258,lp8c226f580fr259,lp8c226f580fr190],[12,5206451784,12631641660,198827153228,169945660512,20516100384,1200,88716964464,529945624512,239475596320,646039372512,459168564704,87232657125,68885838960,107402920608,7003100832,12410951712]⟩,⟨[lp8c226f580fr185,lp8c226f580fr111,lp8c226f580fr186,lp8c226f580fr71,lp8c226f580fr127,lp8c226f580fr113,lp8c226f580fr122,lp8c226f580fr129,lp8c226f580fr257,lp8c226f580fr245,lp8c226f580fr229,lp8c226f580fr200,lp8c226f580fr260,lp8c226f580fr133,lp8c226f580fr258,lp8c226f580fr259,lp8c226f580fr190],[12,5206451784,12631641660,169945660512,198827153228,20516100384,1200,88716964464,331118471284,239475596320,646039372512,459168564704,87232657125,68885838960,107402920608,7003100832,12410951712]⟩,⟨[lp8c226f580fr185,lp8c226f580fr186,lp8c226f580fr140,lp8c226f580fr32,lp8c226f580fr71,lp8c226f580fr48,lp8c226f580fr122,lp8c226f580fr115,lp8c226f580fr116,lp8c226f580fr129,lp8c226f580fr210,lp8c226f580fr227,lp8c226f580fr229,lp8c226f580fr261,lp8c226f580fr192,lp8c226f580fr241,lp8c226f580fr262],[20,21052736100,355028553908,40990993312,31252189152,242029654624,2000,11671834720,3398996336,29652879504,78805818624,138111577632,-216917396256,-234191870552,-8677419640,20684919520,40386374141]⟩,⟨[lp8c226f580fr185,lp8c226f580fr140,lp8c226f580fr32,lp8c226f580fr71,lp8c226f580fr48,lp8c226f580fr122,lp8c226f580fr115,lp8c226f580fr116,lp8c226f580fr129,lp8c226f580fr210,lp8c226f580fr227,lp8c226f580fr229,lp8c226f580fr261,lp8c226f580fr192,lp8c226f580fr241,lp8c226f580fr263,lp8c226f580fr123],[20,355028553908,40990993312,31252189152,242029654624,2000,11671834720,3398996336,29652879504,78805818624,138111577632,-216917396256,-234191870552,-8677419640,20684919520,40386374141,21052736100]⟩,⟨[lp8c226f580fr185,lp8c226f580fr186,lp8c226f580fr140,lp8c226f580fr32,lp8c226f580fr113,lp8c226f580fr122,lp8c226f580fr209,lp8c226f580fr134,lp8c226f580fr210,lp8c226f580fr245,lp8c226f580fr229,lp8c226f580fr246,lp8c226f580fr261,lp8c226f580fr192,lp8c226f580fr241,lp8c226f580fr264,lp8c226f580fr248],[20,21052736100,243562625268,116993645888,34193500640,2000,3408865760,81634497184,43819676032,204853795712,615465421664,118636441696,611158582440,-8677419640,20684919520,118116835795,8262968960]⟩,⟨[lp8c226f580fr185,lp8c226f580fr186,lp8c226f580fr140,lp8c226f580fr32,lp8c226f580fr212,lp8c226f580fr113,lp8c226f580fr122,lp8c226f580fr129,lp8c226f580fr229,lp8c226f580fr261,lp8c226f580fr192,lp8c226f580fr241,lp8c226f580fr133,lp8c226f580fr251,lp8c226f580fr252,lp8c226f580fr41,lp8c226f580fr265],[3,3157910415,51194432095,24343703476,19119511985,5129025096,300,22179241116,1022657873,31991754040,-1301612946,3102737928,17221459740,11388293818,875387604,78611697182,52217152965]⟩,⟨[lp8c226f580fr185,lp8c226f580fr186,lp8c226f580fr140,lp8c226f580fr71,lp8c226f580fr127,lp8c226f580fr113,lp8c226f580fr122,lp8c226f580fr129,lp8c226f580fr229,lp8c226f580fr261,lp8c226f580fr192,lp8c226f580fr241,lp8c226f580fr264,lp8c226f580fr133,lp8c226f580fr250,lp8c226f580fr252,lp8c226f580fr266],[4,4210547220,355028889892,430796815136,550796803136,6838700128,400,29572321488,414173616864,868275818120,-1735483928,4136983904,163506636215,22961946320,256400863584,15777275328,29220183712]⟩,⟨[lp8c226f580fr185,lp8c226f580fr186,lp8c226f580fr122,lp8c226f580fr129,lp8c226f580fr229,lp8c226f580fr261,lp8c226f580fr192,lp8c226f580fr241,lp8c226f580fr264,lp8c226f580fr133,lp8c226f580fr250,lp8c226f580fr251,lp8c226f580fr252,lp8c226f580fr41,lp8c226f580fr267,lp8c226f580fr268,lp8c226f580fr21],[916,964215313380,91600,6772061620752,1168474709536,11480595244840,-397425819512,947369314016,2314038361115,5258285707280,389497981540,11487658003036,100097916900,15992339248964,11709660444040,334374196376,1566062329312]⟩,⟨[lp8c226f580fr185,lp8c226f580fr186,lp8c226f580fr140,lp8c226f580fr113,lp8c226f580fr122,lp8c226f580fr129,lp8c226f580fr229,lp8c226f580fr261,lp8c226f580fr192,lp8c226f580fr241,lp8c226f580fr264,lp8c226f580fr133,lp8c226f580fr250,lp8c226f580fr269,lp8c226f580fr41,lp8c226f580fr268,lp8c226f580fr26],[4,4210547220,39483383332,118687460768,400,29572321488,19741733664,79412051720,-1735483928,4136983904,5733882935,22961946320,19741733664,78886376640,119999988000,2334366944,111848760640]⟩,⟨[lp8c226f580fr185,lp8c226f580fr186,lp8c226f580fr140,lp8c226f580fr32,lp8c226f580fr113,lp8c226f580fr122,lp8c226f580fr116,lp8c226f580fr229,lp8c226f580fr246,lp8c226f580fr261,lp8c226f580fr192,lp8c226f580fr241,lp8c226f580fr264,lp8c226f580fr252,lp8c226f580fr29,lp8c226f580fr238,lp8c226f580fr145],[12,12631641660,295884078924,3682247936,20516100384,1200,19831125504,73713502112,184798916512,267212757400,-5206451784,12410951712,52217152965,3501550416,-379195702048,38697997952,177433928928]⟩,⟨[lp8c226f580fr185,lp8c226f580fr186,lp8c226f580fr140,lp8c226f580fr32,lp8c226f580fr122,lp8c226f580fr129,lp8c226f580fr245,lp8c226f580fr229,lp8c226f580fr261,lp8c226f580fr192,lp8c226f580fr241,lp8c226f580fr133,lp8c226f580fr256,lp8c226f580fr41,lp8c226f580fr21,lp8c226f580fr265,lp8c226f580fr270],[1,1052636805,30993779310,13083087495,100,7393080372,5335061987,13087227281,14816352712,-433870982,1034245976,5740486580,291795868,35835914360,1709675032,17405717655,3114326024]⟩]
+private theorem lp8c226f580fk17:FQ.allOk 16 lp8c226f580fc17=true:=by decide +kernel
+@[reducible] private noncomputable def lp8c226f580fc18:List FQ.C:=[⟨[lp8c226f580fr185,lp8c226f580fr186,lp8c226f580fr140,lp8c226f580fr32,lp8c226f580fr122,lp8c226f580fr129,lp8c226f580fr245,lp8c226f580fr229,lp8c226f580fr261,lp8c226f580fr192,lp8c226f580fr241,lp8c226f580fr133,lp8c226f580fr41,lp8c226f580fr21,lp8c226f580fr265,lp8c226f580fr271,lp8c226f580fr272],[3,3157910415,69834035834,76604643885,300,22179241116,4136983897,12410951691,38220406088,-1301612946,3102737928,17221459740,89999991000,5129025096,17201648805,1750775208,44358482232]⟩,⟨[lp8c226f580fr185,lp8c226f580fr186,lp8c226f580fr71,lp8c226f580fr127,lp8c226f580fr113,lp8c226f580fr122,lp8c226f580fr129,lp8c226f580fr257,lp8c226f580fr245,lp8c226f580fr229,lp8c226f580fr261,lp8c226f580fr192,lp8c226f580fr241,lp8c226f580fr264,lp8c226f580fr133,lp8c226f580fr258,lp8c226f580fr259],[12,12631641660,169945660512,198827153228,20516100384,1200,88716964464,331118471284,239475596320,646039372512,453962112920,-5206451784,12410951712,87232657125,68885838960,107402920608,7003100832]⟩,⟨[lp8c226f580fr185,lp8c226f580fr186,lp8c226f580fr140,lp8c226f580fr32,lp8c226f580fr71,lp8c226f580fr48,lp8c226f580fr122,lp8c226f580fr115,lp8c226f580fr116,lp8c226f580fr129,lp8c226f580fr210,lp8c226f580fr227,lp8c226f580fr229,lp8c226f580fr193,lp8c226f580fr194,lp8c226f580fr241,lp8c226f580fr273],[60,63158208300,1065085661724,122972979936,93756567456,726088963872,6000,35015504160,10196989008,88958638512,236417455872,414334732896,-650752188768,-693898192016,8677419640,62054758560,121159122423]⟩,⟨[lp8c226f580fr185,lp8c226f580fr140,lp8c226f580fr32,lp8c226f580fr71,lp8c226f580fr48,lp8c226f580fr122,lp8c226f580fr115,lp8c226f580fr116,lp8c226f580fr129,lp8c226f580fr210,lp8c226f580fr227,lp8c226f580fr229,lp8c226f580fr193,lp8c226f580fr194,lp8c226f580fr241,lp8c226f580fr274,lp8c226f580fr123],[60,1065085661724,122972979936,93756567456,726088963872,6000,35015504160,10196989008,88958638512,236417455872,414334732896,-650752188768,-693898192016,8677419640,62054758560,121159122423,63158208300]⟩,⟨[lp8c226f580fr185,lp8c226f580fr186,lp8c226f580fr140,lp8c226f580fr71,lp8c226f580fr127,lp8c226f580fr113,lp8c226f580fr122,lp8c226f580fr116,lp8c226f580fr209,lp8c226f580fr210,lp8c226f580fr245,lp8c226f580fr229,lp8c226f580fr246,lp8c226f580fr193,lp8c226f580fr194,lp8c226f580fr241,lp8c226f580fr275],[12,12631641660,219050740492,15877442208,136178997984,20516100384,1200,19831125504,7003100832,59144642976,69830237600,157349170656,45138441312,156898628016,1735483928,12410951712,31207850469]⟩,⟨[lp8c226f580fr185,lp8c226f580fr186,lp8c226f580fr140,lp8c226f580fr32,lp8c226f580fr48,lp8c226f580fr122,lp8c226f580fr115,lp8c226f580fr116,lp8c226f580fr129,lp8c226f580fr210,lp8c226f580fr245,lp8c226f580fr227,lp8c226f580fr229,lp8c226f580fr246,lp8c226f580fr195,lp8c226f580fr196,lp8c226f580fr241],[42,44210745810,849266154056,415950971994,169016731926,4200,24510852912,21201377424,48207561840,174867875856,65916580543,120411541635,-97529675862,150871457901,21252956536,18222581244,43438330992]⟩]
+private theorem lp8c226f580fk18:FQ.allOk 16 lp8c226f580fc18=true:=by decide +kernel
+@[reducible] private noncomputable def lp8c226f580fc19:List FQ.C:=[⟨[lp8c226f580fr185,lp8c226f580fr111,lp8c226f580fr140,lp8c226f580fr32,lp8c226f580fr71,lp8c226f580fr212,lp8c226f580fr48,lp8c226f580fr187,lp8c226f580fr122,lp8c226f580fr115,lp8c226f580fr116,lp8c226f580fr210,lp8c226f580fr124,lp8c226f580fr203,lp8c226f580fr123,lp8c226f580fr276,lp8c226f580fr277,lp8c226f580fr207],[10,4338709820,246570065770,89551285472,25510387744,59171495648,11572664355,28669414675,1000,5835917360,16525937920,49287202480,112757225456,40386374141,10526368050,27114674532,27114674532,10342459760]⟩,⟨[lp8c226f580fr185,lp8c226f580fr111,lp8c226f580fr140,lp8c226f580fr32,lp8c226f580fr71,lp8c226f580fr212,lp8c226f580fr48,lp8c226f580fr187,lp8c226f580fr122,lp8c226f580fr115,lp8c226f580fr116,lp8c226f580fr210,lp8c226f580fr124,lp8c226f580fr203,lp8c226f580fr220,lp8c226f580fr276,lp8c226f580fr278,lp8c226f580fr222],[10,4338709820,246570065770,89551285472,25510387744,59171495648,11572664355,28669414675,1000,5835917360,16525937920,49287202480,112757225456,40386374141,10526368050,27114674532,27114674532,10342459760]⟩,⟨[lp8c226f580fr185,lp8c226f580fr111,lp8c226f580fr140,lp8c226f580fr32,lp8c226f580fr71,lp8c226f580fr212,lp8c226f580fr48,lp8c226f580fr187,lp8c226f580fr122,lp8c226f580fr115,lp8c226f580fr116,lp8c226f580fr210,lp8c226f580fr124,lp8c226f580fr203,lp8c226f580fr220,lp8c226f580fr276,lp8c226f580fr279,lp8c226f580fr222],[10,4338709820,246570065770,89551285472,25510387744,59171495648,11572664355,28669414675,1000,5835917360,16525937920,49287202480,112757225456,40386374141,10526368050,27114674532,27114674532,10342459760]⟩,⟨[lp8c226f580fr185,lp8c226f580fr111,lp8c226f580fr140,lp8c226f580fr32,lp8c226f580fr48,lp8c226f580fr187,lp8c226f580fr122,lp8c226f580fr115,lp8c226f580fr116,lp8c226f580fr117,lp8c226f580fr210,lp8c226f580fr118,lp8c226f580fr203,lp8c226f580fr224,lp8c226f580fr280,lp8c226f580fr200,lp8c226f580fr276,lp8c226f580fr202],[2,867741964,34210502222,16077391348,2314532871,5733882935,200,1167183472,3305187584,10794472764,8421094440,15103510932,3653726433,7014231044,2105273610,3989845280,2105273610,2068491952]⟩,⟨[lp8c226f580fr185,lp8c226f580fr140,lp8c226f580fr32,lp8c226f580fr71,lp8c226f580fr212,lp8c226f580fr48,lp8c226f580fr187,lp8c226f580fr122,lp8c226f580fr115,lp8c226f580fr116,lp8c226f580fr210,lp8c226f580fr188,lp8c226f580fr203,lp8c226f580fr123,lp8c226f580fr280,lp8c226f580fr191,lp8c226f580fr281,lp8c226f580fr276],[10,246570065770,89551285472,25510387744,59171495648,11572664355,28669414675,1000,5835917360,16525937920,49287202480,4338709820,40386374141,4096613038,6429755012,117095935276,10342459760,27114674532]⟩]
+private theorem lp8c226f580fk19:FQ.allOk 17 lp8c226f580fc19=true:=by decide +kernel
+end
+end ProximityPrize.SubmissionBinaryLower
+namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
+set_option autoImplicit false
+set_option maxHeartbeats 49000000
+set_option maxRecDepth 7200
+set_option linter.unusedVariables false
+set_option linter.unusedSimpArgs false
+end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
+end ProofsLocalPay72PriceProofG12863x334
+
+section ProofsLocalPay71PriceProofG12863x194hh0u0r2
+set_option linter.all false
+set_option Elab.async false
+namespace ProximityPrize.SubmissionBinaryLower
+section
+set_option maxHeartbeats 40000000
+set_option maxRecDepth 8000
+private noncomputable def lpf36b7cc73dr0:FQ.R:=.le (.v 0) (.k 0)
+private noncomputable def lpf36b7cc73dr1:FQ.R:=.le (.k 2) (.v 0)
+private noncomputable def lpf36b7cc73dr2:FQ.R:=.le (.mul (2) (.k 128)) (.v 0)
+private noncomputable def lpf36b7cc73dr3:FQ.R:=.eq (.v 0) (.k 128)
+private noncomputable def lpf36b7cc73dr4:FQ.R:=.le (.k 128) (.v 0)
+private noncomputable def lpf36b7cc73dr5:FQ.R:=.le (.mul (4) (.v 0)) (.v 1)
+private noncomputable def lpf36b7cc73dr6:FQ.R:=.le (.v 1) (.k 128)
+private noncomputable def lpf36b7cc73dr7:FQ.R:=.le (.v 1) (.mul (2) (.k 128))
+private noncomputable def lpf36b7cc73dr8:FQ.R:=.le (.v 1) (.mul (3) (.k 128))
+private noncomputable def lpf36b7cc73dr9:FQ.R:=.le (.k 2) (.v 1)
+private noncomputable def lpf36b7cc73dr10:FQ.R:=.le (.sub (.v 1) (.mul (2) (.v 0))) (.mul (4) (.k 0))
+private noncomputable def lpf36b7cc73dr11:FQ.R:=.le (.v 0) (.add (.k 1) (.sub (.v 0) (.v 1)))
+private noncomputable def lpf36b7cc73dr12:FQ.R:=.le (.add (.k 1) (.k 1)) (.v 0)
+private noncomputable def lpf36b7cc73dr13:FQ.R:=.le (.sub (.v 0) (.v 1)) (.mul (2) (.k 0))
+private noncomputable def lpf36b7cc73dr14:FQ.R:=.le (.k 0) (.v 0)
+private noncomputable def lpf36b7cc73dr15:FQ.R:=.le (.v 1) (.k 174)
+private noncomputable def lpf36b7cc73dr16:FQ.R:=.le (.mul (4) (.add (.k 43) (.k 1))) (.sub (.v 1) (.mul (2) (.v 0)))
+private noncomputable def lpf36b7cc73dr17:FQ.R:=.le (.add (.k 174) (.k 1)) (.v 1)
+private noncomputable def lpf36b7cc73dr18:FQ.R:=.le (.sub (.v 1) (.mul (2) (.v 0))) (.mul (4) (.k 43))
+private noncomputable def lpf36b7cc73dr19:FQ.R:=.le (.k 1) (.v 0)
+private noncomputable def lpf36b7cc73dr20:FQ.R:=.le (.v 1) (.k 180)
+private noncomputable def lpf36b7cc73dr21:FQ.R:=.le (.mul (4) (.add (.k 44) (.k 1))) (.sub (.v 1) (.mul (2) (.v 0)))
+private noncomputable def lpf36b7cc73dr22:FQ.R:=.le (.add (.sub (.v 0) (.mul (2) (.v 1))) (.k 1)) (.v 2)
+private noncomputable def lpf36b7cc73dr23:FQ.R:=.le (.v 2) (.sub (.v 0) (.mul (2) (.v 1)))
+private noncomputable def lpf36b7cc73dr24:FQ.R:=.le (.mul (2) (.k 128)) (.mul (4) (.add (.sub (.v 0) (.v 1)) (.v 2)))
+private noncomputable def lpf36b7cc73dr25:FQ.R:=.le (.mul (4) (.add (.sub (.v 0) (.v 1)) (.v 2))) (.k 128)
+private noncomputable def lpf36b7cc73dr26:FQ.R:=.eq (.mul (4) (.add (.sub (.v 0) (.v 1)) (.v 2))) (.mul (2) (.k 128))
+private noncomputable def lpf36b7cc73dr27:FQ.R:=.le (.mul (3) (.k 128)) (.mul (4) (.add (.sub (.v 0) (.v 1)) (.v 2)))
+private noncomputable def lpf36b7cc73dr28:FQ.R:=.le (.add (.add (.v 1) (.v 2)) (.v 0)) (.k 1)
+private noncomputable def lpf36b7cc73dr29:FQ.R:=.le (.k 0) (.add (.add (.v 3) (.v 4)) (.v 2))
+private noncomputable def lpf36b7cc73dr30:FQ.R:=.le (.mul (4) (.add (.sub (.v 3) (.v 5)) (.v 4))) (.mul (-2) (.k 128))
+private noncomputable def lpf36b7cc73dr31:FQ.R:=.le (.sub (.v 5) (.v 1)) (.mul (2) (.k 31))
+private noncomputable def lpf36b7cc73dr32:FQ.R:=.le (.k 128) (.v 1)
+private noncomputable def lpf36b7cc73dr33:FQ.R:=.le (.add (.v 2) (.v 0)) (.v 3)
+private noncomputable def lpf36b7cc73dr34:FQ.R:=.ge (.mul (2) (.sub (.mul (3) (.v 4)) (.mul (2) (.v 1)))) (.add (.mul (3) (.sub (.v 5) (.v 2))) (.v 3))
+private noncomputable def lpf36b7cc73dr35:FQ.R:=.le (.mul (2) (.add (.k 42) (.k 1))) (.sub (.v 4) (.v 3))
+private noncomputable def lpf36b7cc73dr36:FQ.R:=.le (.k 3) (.v 5)
+private noncomputable def lpf36b7cc73dr37:FQ.R:=.le (.v 4) (.k 86)
+private noncomputable def lpf36b7cc73dr38:FQ.R:=.le (.v 0) (.k 1)
+private noncomputable def lpf36b7cc73dr39:FQ.R:=.le (.k 0) (.v 1)
+private noncomputable def lpf36b7cc73dr40:FQ.R:=.le (.v 2) (.sub (.add (.mul (2) (.v 3)) (.v 1)) (.mul (4) (.v 4)))
+private noncomputable def lpf36b7cc73dr41:FQ.R:=.le (.sub (.add (.add (.sub (.mul (2) (.v 3)) (.v 2)) (.k 1)) (.v 0)) (.v 5)) (.sub (.add (.mul (3) (.v 0)) (.v 4)) (.mul (2) (.v 1)))
+private noncomputable def lpf36b7cc73dr42:FQ.R:=.eq (.v 4) (.k 1)
+private noncomputable def lpf36b7cc73dr43:FQ.R:=.eq (.v 5) (.k 1)
+private noncomputable def lpf36b7cc73dr44:FQ.R:=.le (.add (.v 2) (.v 1)) (.k 1)
+private noncomputable def lpf36b7cc73dr45:FQ.R:=.le (.k 0) (.v 3)
+private noncomputable def lpf36b7cc73dr46:FQ.R:=.le (.add (.sub (.mul (4) (.v 1)) (.mul (3) (.v 2))) (.v 3)) (.sub (.mul (2) (.v 4)) (.v 5))
+private noncomputable def lpf36b7cc73dr47:FQ.R:=.le (.sub (.mul (2) (.v 5)) (.mul (2) (.v 2))) (.v 6)
+private noncomputable def lpf36b7cc73dr48:FQ.R:=.le (.v 5) (.add (.v 7) (.v 2))
+private noncomputable def lpf36b7cc73dr49:FQ.R:=.eq (.mul (4) (.add (.sub (.v 4) (.v 7)) (.v 5))) (.k 128)
+private noncomputable def lpf36b7cc73dr50:FQ.R:=.le (.add (.add (.sub (.mul (8) (.v 4)) (.mul (4) (.v 5))) (.v 6)) (.v 0)) (.sub (.add (.k 34) (.mul (31) (.v 2))) (.k 1))
+private noncomputable def lpf36b7cc73dr51:FQ.R:=.eq (.mul (4) (.add (.sub (.v 4) (.v 7)) (.v 5))) (.mul (2) (.k 128))
+private noncomputable def lpf36b7cc73dr52:FQ.R:=.le (.mul (3) (.k 128)) (.mul (4) (.add (.sub (.v 4) (.v 7)) (.v 5)))
+private noncomputable def lpf36b7cc73dr53:FQ.R:=.le (.add (.v 1) (.v 0)) (.k 1)
+private noncomputable def lpf36b7cc73dr54:FQ.R:=.le (.k 0) (.v 2)
+private noncomputable def lpf36b7cc73dr55:FQ.R:=.le (.add (.sub (.mul (4) (.v 0)) (.mul (3) (.v 1))) (.v 3)) (.sub (.mul (2) (.v 4)) (.v 5))
+private noncomputable def lpf36b7cc73dr56:FQ.R:=.le (.k 128) (.v 6)
+private noncomputable def lpf36b7cc73dr57:FQ.R:=.le (.add (.v 7) (.k 1)) (.v 5)
+private noncomputable def lpf36b7cc73dr58:FQ.R:=.eq (.v 5) (.sub (.add (.mul (2) (.v 6)) (.v 2)) (.v 7))
+private noncomputable def lpf36b7cc73dr59:FQ.R:=.eq (.mul (4) (.add (.sub (.v 4) (.v 7)) (.v 5))) (.mul (0) (.k 128))
+private noncomputable def lpf36b7cc73dr60:FQ.R:=.eq (.mul (4) (.add (.sub (.v 4) (.v 7)) (.v 5))) (.mul (1) (.k 128))
+private noncomputable def lpf36b7cc73dr61:FQ.R:=.eq (.v 5) (.sub (.add (.mul (2) (.v 6)) (.v 8)) (.v 7))
+private noncomputable def lpf36b7cc73dr62:FQ.R:=.eq (.mul (4) (.add (.sub (.v 4) (.v 7)) (.v 5))) (.mul (3) (.k 128))
+private noncomputable def lpf36b7cc73dr63:FQ.R:=.le (.sub (.add (.add (.sub (.mul (2) (.v 7)) (.v 5)) (.k 1)) (.v 0)) (.v 8)) (.sub (.add (.mul (3) (.v 0)) (.v 1)) (.mul (2) (.v 2)))
+private noncomputable def lpf36b7cc73dr64:FQ.R:=.eq (.v 3) (.sub (.add (.mul (2) (.v 4)) (.v 5)) (.v 6))
+private noncomputable def lpf36b7cc73dr65:FQ.R:=.eq (.v 4) (.k 128)
+private noncomputable def lpf36b7cc73dr66:FQ.R:=.eq (.mul (4) (.add (.sub (.v 7) (.v 6)) (.v 3))) (.mul (6) (.k 128))
+private noncomputable def lpf36b7cc73dr67:FQ.R:=.le (.k 0) (.sub (.add (.sub (.mul (2) (.v 6)) (.v 3)) (.v 0)) (.v 5))
+private noncomputable def lpf36b7cc73dr68:FQ.R:=.le (.sub (.sub (.sub (.sub (.add (.mul (5) (.add (.add (.sub (.mul (8) (.v 7)) (.mul (4) (.v 3))) (.v 5)) (.v 0))) (.mul (15) (.v 0))) (.mul (42) (.v 2))) (.k 31)) (.mul (15) (.v 5))) (.mul (20) (.sub (.add (.add (.sub (.mul (2) (.v 6)) (.v 3)) (.k 1)) (.v 0)) (.v 5)))) (.mul (2) (.v 8))
+private noncomputable def lpf36b7cc73dr69:FQ.R:=.le (.sub (.v 6) (.v 0)) (.mul (2) (.k 42))
+private noncomputable def lpf36b7cc73dr70:FQ.R:=.le (.v 8) (.k 373)
+private noncomputable def lpf36b7cc73dr71:FQ.R:=.le (.sub (.add (.add (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 7)) (.mul (4) (.v 3))) (.v 5)) (.v 0))) (.mul (4) (.v 8))) (.mul (10) (.v 2))) (.mul (48) (.v 1))) (.k 28)) (.v 9)
+private noncomputable def lpf36b7cc73dr72:FQ.R:=.le (.mul (2) (.add (.k 42) (.k 1))) (.sub (.v 6) (.v 0))
+private noncomputable def lpf36b7cc73dr73:FQ.R:=.le (.sub (.v 8) (.mul (2) (.v 2))) (.mul (4) (.k 42))
+private noncomputable def lpf36b7cc73dr74:FQ.R:=.le (.v 9) (.k 146)
+private noncomputable def lpf36b7cc73dr75:FQ.R:=.le (.v 5) (.k 1)
+private noncomputable def lpf36b7cc73dr76:FQ.R:=.ge (.mul (2) (.sub (.mul (3) (.v 4)) (.mul (2) (.v 5)))) (.add (.mul (3) (.sub (.v 6) (.v 2))) (.v 3))
+private noncomputable def lpf36b7cc73dr77:FQ.R:=.eq (.v 7) (.sub (.add (.mul (2) (.v 5)) (.v 6)) (.v 4))
+private noncomputable def lpf36b7cc73dr78:FQ.R:=.le (.mul (5) (.v 7)) (.add (.add (.sub (.add (.mul (4) (.v 5)) (.mul (4) (.v 4))) (.mul (2) (.v 3))) (.mul (5) (.v 2))) (.k 2))
+private noncomputable def lpf36b7cc73dr79:FQ.R:=.eq (.v 5) (.k 128)
+private noncomputable def lpf36b7cc73dr80:FQ.R:=.eq (.mul (4) (.add (.sub (.v 8) (.v 4)) (.v 7))) (.mul (6) (.k 128))
+private noncomputable def lpf36b7cc73dr81:FQ.R:=.le (.sub (.add (.add (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 8)) (.mul (4) (.v 7))) (.v 6)) (.v 3))) (.mul (4) (.v 9))) (.mul (10) (.v 1))) (.mul (48) (.v 2))) (.k 28)) (.v 10)
+private noncomputable def lpf36b7cc73dr82:FQ.R:=.le (.sub (.v 9) (.mul (2) (.v 1))) (.mul (4) (.k 42))
+private noncomputable def lpf36b7cc73dr83:FQ.R:=.le (.v 10) (.k 146)
+private noncomputable def lpf36b7cc73dr84:FQ.R:=.le (.v 8) (.k 106)
+private noncomputable def lpf36b7cc73dr85:FQ.R:=.lt (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul (12816883297) (.sub (.v 0) (.v 1))) (.mul (3000) (.v 1))) (.mul (-16299609573) (.v 2))) (.mul (2191376432) (.v 3))) (.mul (8768351966) (.sub (.v 4) (.v 5)))) (.mul (-10959727998) (.v 6))) (.mul (-1936788871) (.sub (.v 7) (.v 5)))) (.mul (379479865) (.v 8))) (.mul (310790159) (.v 9))) (.mul (460887872) (.v 10))) (.mul (10) (.v 11))) (.mul (437276320) (.v 12))) (.mul (484197220) (.v 13))) (.k 0)
+private noncomputable def lpf36b7cc73dr86:FQ.R:=.le (.k 0) (.v 8)
+private noncomputable def lpf36b7cc73dr87:FQ.R:=.le (.v 1) (.v 0)
+private noncomputable def lpf36b7cc73dr88:FQ.R:=.le (.k 0) (.v 11)
+private noncomputable def lpf36b7cc73dr89:FQ.R:=.le (.k 0) (.v 9)
+private noncomputable def lpf36b7cc73dr90:FQ.R:=.le (.v 5) (.add (.v 3) (.v 0))
+private noncomputable def lpf36b7cc73dr91:FQ.R:=.le (.add (.add (.v 6) (.v 0)) (.v 2)) (.k 1)
+private noncomputable def lpf36b7cc73dr92:FQ.R:=.le (.add (.add (.v 6) (.mul (2) (.v 2))) (.mul (2) (.v 5))) (.v 4)
+private noncomputable def lpf36b7cc73dr93:FQ.R:=.le (.add (.v 6) (.mul (2) (.v 2))) (.add (.sub (.v 4) (.v 7)) (.v 0))
+private noncomputable def lpf36b7cc73dr94:FQ.R:=.eq (.add (.sub (.v 3) (.v 4)) (.v 7)) (.k 0)
+private noncomputable def lpf36b7cc73dr95:FQ.R:=.le (.k 0) (.v 12)
+private noncomputable def lpf36b7cc73dr96:FQ.R:=.le (.k 0) (.v 13)
+private noncomputable def lpf36b7cc73dr97:FQ.R:=.le (.k 2) (.v 10)
+private noncomputable def lpf36b7cc73dr98:FQ.R:=.le (.sub (.v 10) (.mul (2) (.v 5))) (.mul (4) (.k 0))
+private noncomputable def lpf36b7cc73dr99:FQ.R:=.le (.k 0) (.v 6)
+private noncomputable def lpf36b7cc73dr100:FQ.R:=.le (.k 0) (.v 4)
+private noncomputable def lpf36b7cc73dr101:FQ.R:=.le (.add (.sub (.mul (4) (.v 2)) (.mul (3) (.v 0))) (.v 1)) (.sub (.mul (2) (.v 3)) (.v 7))
+private noncomputable def lpf36b7cc73dr102:FQ.R:=.le (.mul (4) (.add (.k 0) (.k 1))) (.sub (.v 10) (.mul (2) (.v 5)))
+private noncomputable def lpf36b7cc73dr103:FQ.R:=.le (.v 3) (.neg (.k 1))
+private noncomputable def lpf36b7cc73dr104:FQ.R:=.le (.v 6) (.v 4)
+private noncomputable def lpf36b7cc73dr105:FQ.R:=.le (.k 0) (.v 5)
+private noncomputable def lpf36b7cc73dr106:FQ.R:=.le (.v 4) (.k 0)
+private noncomputable def lpf36b7cc73dr107:FQ.R:=.le (.add (.neg (.k 1)) (.k 1)) (.v 3)
+private noncomputable def lpf36b7cc73dr108:FQ.R:=.le (.add (.k 0) (.k 1)) (.v 4)
+private noncomputable def lpf36b7cc73dr109:FQ.R:=.le (.mul (2) (.v 5)) (.v 10)
+private noncomputable def lpf36b7cc73dr110:FQ.R:=.le (.v 10) (.k 0)
+private noncomputable def lpf36b7cc73dr111:FQ.R:=.le (.k 0) (.v 10)
+private noncomputable def lpf36b7cc73dr112:FQ.R:=.le (.k 128) (.v 11)
+private noncomputable def lpf36b7cc73dr113:FQ.R:=.le (.mul (0) (.k 128)) (.v 13)
+private noncomputable def lpf36b7cc73dr114:FQ.R:=.le (.neg (.k 128)) (.v 12)
+private noncomputable def lpf36b7cc73dr115:FQ.R:=.le (.add (.v 0) (.v 2)) (.k 1)
+private noncomputable def lpf36b7cc73dr116:FQ.R:=.le (.sub (.mul (5) (.sub (.sub (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.k 34)) (.mul (31) (.v 0)))) (.mul (40) (.v 4))) (.mul (3) (.add (.add (.v 9) (.mul (8) (.v 10))) (.mul (4) (.v 5))))
+private noncomputable def lpf36b7cc73dr117:FQ.R:=.eq (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.k 128)
+private noncomputable def lpf36b7cc73dr118:FQ.R:=.le (.add (.v 2) (.v 5)) (.k 1)
+private noncomputable def lpf36b7cc73dr119:FQ.R:=.le (.mul (2) (.v 2)) (.add (.v 3) (.v 0))
+private noncomputable def lpf36b7cc73dr120:FQ.R:=.le (.k 0) (.add (.add (.v 3) (.v 7)) (.v 0))
+private noncomputable def lpf36b7cc73dr121:FQ.R:=.le (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.neg (.k 128))
+private noncomputable def lpf36b7cc73dr122:FQ.R:=.le (.mul (-2) (.k 128)) (.v 13)
+private noncomputable def lpf36b7cc73dr123:FQ.R:=.le (.v 6) (.k 1)
+private noncomputable def lpf36b7cc73dr124:FQ.R:=.le (.add (.mul (-6) (.k 128)) (.mul (1) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))))) (.v 13)
+private noncomputable def lpf36b7cc73dr125:FQ.R:=.le (.v 2) (.k 0)
+private noncomputable def lpf36b7cc73dr126:FQ.R:=.le (.mul (2) (.add (.k 31) (.k 1))) (.sub (.v 4) (.v 6))
+private noncomputable def lpf36b7cc73dr127:FQ.R:=.le (.v 5) (.k 0)
+private noncomputable def lpf36b7cc73dr128:FQ.R:=.le (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (-2) (.k 128))
+private noncomputable def lpf36b7cc73dr129:FQ.R:=.eq (.v 2) (.k 1)
+private noncomputable def lpf36b7cc73dr130:FQ.R:=.eq (.v 6) (.k 0)
+private noncomputable def lpf36b7cc73dr131:FQ.R:=.le (.add (.sub (.v 14) (.mul (2) (.v 7))) (.k 1)) (.v 3)
+private noncomputable def lpf36b7cc73dr132:FQ.R:=.le (.add (.v 4) (.mul (2) (.v 7))) (.mul (2) (.v 14))
+private noncomputable def lpf36b7cc73dr133:FQ.R:=.le (.add (.v 2) (.mul (3) (.v 5))) (.v 14)
+private noncomputable def lpf36b7cc73dr134:FQ.R:=.le (.sub (.sub (.sub (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6))) (.mul (42) (.v 0))) (.k 16)) (.mul (15) (.v 14))) (.mul (10) (.add (.sub (.sub (.mul (7) (.v 14)) (.mul (12) (.v 7))) (.mul (4) (.v 4))) (.k 3)))) (.mul (2) (.v 9))
+private noncomputable def lpf36b7cc73dr135:FQ.R:=.le (.sub (.sub (.sub (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6))) (.mul (42) (.v 0))) (.k 16)) (.mul (15) (.v 14))) (.mul (20) (.add (.sub (.sub (.mul (3) (.v 14)) (.mul (5) (.v 7))) (.mul (2) (.v 4))) (.k 1)))) (.mul (2) (.v 9))
+private noncomputable def lpf36b7cc73dr136:FQ.R:=.le (.v 14) (.add (.add (.mul (2) (.v 4)) (.v 0)) (.k 1))
+private noncomputable def lpf36b7cc73dr137:FQ.R:=.le (.mul (-3) (.k 128)) (.v 13)
+private noncomputable def lpf36b7cc73dr138:FQ.R:=.le (.v 3) (.sub (.v 14) (.mul (2) (.v 7)))
+private noncomputable def lpf36b7cc73dr139:FQ.R:=.le (.sub (.sub (.sub (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6))) (.mul (42) (.v 0))) (.k 16)) (.mul (15) (.v 14))) (.mul (20) (.sub (.add (.k 3) (.v 2)) (.mul (2) (.v 0))))) (.mul (2) (.v 9))
+private noncomputable def lpf36b7cc73dr140:FQ.R:=.le (.v 14) (.k 1)
+private noncomputable def lpf36b7cc73dr141:FQ.R:=.le (.k 0) (.add (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 21)) (.mul (15) (.v 14))) (.mul (20) (.sub (.add (.mul (3) (.sub (.k 1) (.v 6))) (.v 2)) (.mul (2) (.v 0)))))
+private noncomputable def lpf36b7cc73dr142:FQ.R:=.le (.k 0) (.add (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 21)) (.mul (15) (.v 14))) (.mul (20) (.sub (.add (.add (.v 14) (.mul (3) (.sub (.k 1) (.v 6)))) (.v 6)) (.mul (4) (.v 7)))))
+private noncomputable def lpf36b7cc73dr143:FQ.R:=.le (.k 0) (.add (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 21)) (.mul (15) (.v 14))) (.mul (20) (.add (.sub (.add (.sub (.mul (3) (.v 4)) (.mul (2) (.v 14))) (.mul (2) (.sub (.k 1) (.v 6)))) (.v 6)) (.k 1))))
+private noncomputable def lpf36b7cc73dr144:FQ.R:=.le (.k 0) (.add (.mul (6) (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 21)) (.mul (15) (.v 14)))) (.mul (20) (.add (.add (.sub (.add (.add (.sub (.neg (.v 14)) (.mul (12) (.v 7))) (.mul (8) (.v 4))) (.mul (10) (.sub (.k 1) (.v 6)))) (.mul (3) (.v 6))) (.v 0)) (.k 8))))
+private noncomputable def lpf36b7cc73dr145:FQ.R:=.le (.k 0) (.add (.mul (12) (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 21)) (.mul (15) (.v 14)))) (.mul (20) (.add (.sub (.add (.add (.sub (.mul (-4) (.v 14)) (.mul (20) (.v 7))) (.mul (16) (.v 4))) (.mul (19) (.sub (.k 1) (.v 6)))) (.mul (7) (.v 6))) (.k 16))))
+private noncomputable def lpf36b7cc73dr146:FQ.R:=.le (.sub (.sub (.sub (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6))) (.mul (42) (.v 0))) (.k 16)) (.mul (15) (.v 14))) (.mul (20) (.sub (.add (.v 14) (.k 3)) (.mul (4) (.v 7))))) (.mul (2) (.v 9))
+private noncomputable def lpf36b7cc73dr147:FQ.R:=.le (.k 0) (.add (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 21)) (.mul (15) (.v 14))) (.mul (20) (.sub (.add (.add (.mul (2) (.sub (.k 1) (.v 6))) (.v 4)) (.k 1)) (.mul (2) (.v 7)))))
+private noncomputable def lpf36b7cc73dr148:FQ.R:=.le (.sub (.sub (.sub (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6))) (.mul (42) (.v 0))) (.k 16)) (.mul (15) (.v 14))) (.mul (20) (.add (.sub (.mul (3) (.v 4)) (.mul (2) (.v 14))) (.k 3)))) (.mul (2) (.v 9))
+private noncomputable def lpf36b7cc73dr149:FQ.R:=.le (.k 0) (.add (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 31)) (.mul (15) (.v 14))) (.mul (20) (.sub (.add (.mul (3) (.sub (.k 1) (.v 6))) (.v 2)) (.mul (2) (.v 0)))))
+private noncomputable def lpf36b7cc73dr150:FQ.R:=.le (.k 0) (.add (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 31)) (.mul (15) (.v 14))) (.mul (20) (.sub (.add (.add (.v 14) (.mul (3) (.sub (.k 1) (.v 6)))) (.v 6)) (.mul (4) (.v 7)))))
+private noncomputable def lpf36b7cc73dr151:FQ.R:=.le (.k 0) (.add (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 31)) (.mul (15) (.v 14))) (.mul (20) (.add (.sub (.add (.sub (.mul (3) (.v 4)) (.mul (2) (.v 14))) (.mul (2) (.sub (.k 1) (.v 6)))) (.v 6)) (.k 1))))
+private noncomputable def lpf36b7cc73dr152:FQ.R:=.le (.k 0) (.add (.mul (6) (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 31)) (.mul (15) (.v 14)))) (.mul (20) (.add (.add (.sub (.add (.add (.sub (.neg (.v 14)) (.mul (12) (.v 7))) (.mul (8) (.v 4))) (.mul (10) (.sub (.k 1) (.v 6)))) (.mul (3) (.v 6))) (.v 0)) (.k 8))))
+private noncomputable def lpf36b7cc73dr153:FQ.R:=.le (.k 0) (.add (.mul (12) (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 31)) (.mul (15) (.v 14)))) (.mul (20) (.add (.sub (.add (.add (.sub (.mul (-4) (.v 14)) (.mul (20) (.v 7))) (.mul (16) (.v 4))) (.mul (19) (.sub (.k 1) (.v 6)))) (.mul (7) (.v 6))) (.k 16))))
+private noncomputable def lpf36b7cc73dr154:FQ.R:=.le (.k 0) (.add (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 31)) (.mul (15) (.v 14))) (.mul (20) (.sub (.add (.add (.mul (2) (.sub (.k 1) (.v 6))) (.v 4)) (.k 1)) (.mul (2) (.v 7)))))
+private noncomputable def lpf36b7cc73dr155:FQ.R:=.le (.v 7) (.add (.v 4) (.v 0))
+private noncomputable def lpf36b7cc73dr156:FQ.R:=.le (.add (.add (.sub (.sub (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.k 34)) (.mul (31) (.v 0))) (.v 14)) (.v 6)) (.v 9)
+private noncomputable def lpf36b7cc73dr157:FQ.R:=.le (.sub (.add (.add (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6))) (.mul (4) (.v 10))) (.mul (10) (.v 5))) (.mul (48) (.v 0))) (.k 28)) (.v 9)
+private noncomputable def lpf36b7cc73dr158:FQ.R:=.le (.sub (.mul (2) (.v 7)) (.mul (2) (.v 0))) (.v 14)
+private noncomputable def lpf36b7cc73dr159:FQ.R:=.eq (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (2) (.k 128))
+private noncomputable def lpf36b7cc73dr160:FQ.R:=.le (.mul (-6) (.k 128)) (.v 13)
+private noncomputable def lpf36b7cc73dr161:FQ.R:=.le (.sub (.add (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6))) (.mul (40) (.v 4))) (.mul (10) (.v 14))) (.k 2)) (.mul (3) (.add (.add (.v 9) (.k 34)) (.mul (31) (.v 0))))
+private noncomputable def lpf36b7cc73dr162:FQ.R:=.le (.mul (3) (.k 128)) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7)))
+private noncomputable def lpf36b7cc73dr163:FQ.R:=.le (.k 1) (.v 5)
+private noncomputable def lpf36b7cc73dr164:FQ.R:=.le (.k 3) (.v 14)
+private noncomputable def lpf36b7cc73dr165:FQ.R:=.lt (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul (12816883297) (.sub (.v 0) (.v 1))) (.mul (3000) (.v 1))) (.mul (-16299609573) (.v 2))) (.mul (2191376432) (.v 3))) (.mul (8768351966) (.sub (.v 4) (.v 5)))) (.mul (-10959727998) (.v 6))) (.mul (-1936788871) (.sub (.v 7) (.v 5)))) (.mul (379479865) (.v 8))) (.mul (30000000120) (.v 6))) (.mul (310790159) (.v 9))) (.mul (460887872) (.v 10))) (.mul (-4654288401) (.v 11))) (.mul (10) (.v 12))) (.mul (437276320) (.v 13))) (.mul (484197220) (.v 14))) (.k 0)
+private noncomputable def lpf36b7cc73dr166:FQ.R:=.le (.neg (.k 128)) (.v 13)
+private noncomputable def lpf36b7cc73dr167:FQ.R:=.le (.sub (.v 11) (.k 128)) (.v 8)
+private noncomputable def lpf36b7cc73dr168:FQ.R:=.le (.add (.v 0) (.v 2)) (.v 6)
+private noncomputable def lpf36b7cc73dr169:FQ.R:=.le (.sub (.mul (2) (.v 11)) (.v 0)) (.v 4)
+private noncomputable def lpf36b7cc73dr170:FQ.R:=.le (.mul (-6) (.k 128)) (.v 14)
+private noncomputable def lpf36b7cc73dr171:FQ.R:=.le (.mul (2) (.k 128)) (.v 11)
+private noncomputable def lpf36b7cc73dr172:FQ.R:=.eq (.v 8) (.v 11)
+private noncomputable def lpf36b7cc73dr173:FQ.R:=.eq (.v 11) (.mul (3) (.k 128))
+private noncomputable def lpf36b7cc73dr174:FQ.R:=.le (.mul (2) (.v 11)) (.mul (3) (.v 8))
+private noncomputable def lpf36b7cc73dr175:FQ.R:=.le (.mul (4) (.k 128)) (.v 11)
+private noncomputable def lpf36b7cc73dr176:FQ.R:=.le (.mul (4) (.k 128)) (.v 8)
+private noncomputable def lpf36b7cc73dr177:FQ.R:=.le (.v 11) (.v 4)
+private noncomputable def lpf36b7cc73dr178:FQ.R:=.le (.mul (2) (.v 5)) (.add (.v 4) (.v 0))
+private noncomputable def lpf36b7cc73dr179:FQ.R:=.le (.mul (3) (.v 7)) (.sub (.add (.mul (2) (.v 4)) (.mul (3) (.v 0))) (.mul (4) (.v 2)))
+private noncomputable def lpf36b7cc73dr180:FQ.R:=.eq (.v 11) (.k 128)
+private noncomputable def lpf36b7cc73dr181:FQ.R:=.le (.mul (4) (.k 128)) (.v 13)
+private noncomputable def lpf36b7cc73dr182:FQ.R:=.le (.mul (6) (.k 128)) (.v 14)
+private noncomputable def lpf36b7cc73dr183:FQ.R:=.eq (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (3) (.k 128))
+private noncomputable def lpf36b7cc73dr184:FQ.R:=.le (.mul (-4) (.k 128)) (.v 14)
+private noncomputable def lpf36b7cc73dr185:FQ.R:=.le (.mul (2) (.add (.k 57) (.k 1))) (.sub (.v 4) (.v 6))
+private noncomputable def lpf36b7cc73dr186:FQ.R:=.eq (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (5) (.k 128))
+private noncomputable def lpf36b7cc73dr187:FQ.R:=.le (.mul (0) (.k 128)) (.v 14)
+private noncomputable def lpf36b7cc73dr188:FQ.R:=.le (.add (.k 89) (.k 1)) (.v 4)
+private noncomputable def lpf36b7cc73dr189:FQ.R:=.le (.v 3) (.k 83)
+private noncomputable def lpf36b7cc73dr190:FQ.R:=.le (.add (.add (.sub (.sub (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.k 34)) (.mul (31) (.v 0))) (.v 15)) (.v 6)) (.v 9)
+private noncomputable def lpf36b7cc73dr191:FQ.R:=.le (.add (.v 2) (.mul (3) (.v 5))) (.v 15)
+private noncomputable def lpf36b7cc73dr192:FQ.R:=.le (.add (.mul (-6) (.k 128)) (.mul (1) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))))) (.v 14)
+private noncomputable def lpf36b7cc73dr193:FQ.R:=.le (.k 0) (.v 15)
+private noncomputable def lpf36b7cc73dr194:FQ.R:=.le (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.k 0)
+private noncomputable def lpf36b7cc73dr195:FQ.R:=.le (.add (.mul (2) (.v 11)) (.v 15)) (.add (.v 7) (.v 4))
+private noncomputable def lpf36b7cc73dr196:FQ.R:=.le (.v 7) (.v 4)
+private noncomputable def lpf36b7cc73dr197:FQ.R:=.le (.mul (5) (.k 128)) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7)))
+private noncomputable def lpf36b7cc73dr198:FQ.R:=.le (.mul (7) (.k 128)) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7)))
+private noncomputable def lpf36b7cc73dr199:FQ.R:=.le (.sub (.mul (4) (.v 11)) (.mul (2) (.add (.v 4) (.v 0)))) (.v 15)
+private noncomputable def lpf36b7cc73dr200:FQ.R:=.le (.v 15) (.k 128)
+private noncomputable def lpf36b7cc73dr201:FQ.R:=.le (.mul (2) (.k 128)) (.v 13)
+private noncomputable def lpf36b7cc73dr202:FQ.R:=.le (.v 15) (.mul (2) (.k 128))
+private noncomputable def lpf36b7cc73dr203:FQ.R:=.le (.v 15) (.sub (.mul (4) (.v 11)) (.k 128))
+private noncomputable def lpf36b7cc73dr204:FQ.R:=.eq (.v 3) (.sub (.v 4) (.v 7))
+private noncomputable def lpf36b7cc73dr205:FQ.R:=.le (.mul (2) (.v 2)) (.v 4)
+private noncomputable def lpf36b7cc73dr206:FQ.R:=.le (.sub (.v 15) (.k 128)) (.v 13)
+private noncomputable def lpf36b7cc73dr207:FQ.R:=.le (.add (.mul (-2) (.k 128)) (.mul (2) (.v 15))) (.v 14)
+private noncomputable def lpf36b7cc73dr208:FQ.R:=.le (.add (.v 6) (.v 1)) (.add (.add (.sub (.sub (.add (.sub (.mul (2) (.v 3)) (.v 7)) (.mul (3) (.v 0))) (.mul (4) (.v 2))) (.v 1)) (.v 15)) (.v 0))
+private noncomputable def lpf36b7cc73dr209:FQ.R:=.le (.add (.v 4) (.k 1)) (.v 7)
+private noncomputable def lpf36b7cc73dr210:FQ.R:=.eq (.v 7) (.sub (.add (.mul (2) (.v 11)) (.v 15)) (.v 4))
+private noncomputable def lpf36b7cc73dr211:FQ.R:=.le (.sub (.v 4) (.v 6)) (.mul (2) (.k 57))
+private noncomputable def lpf36b7cc73dr212:FQ.R:=.le (.v 15) (.k 1)
+private noncomputable def lpf36b7cc73dr213:FQ.R:=.le (.k 2) (.v 15)
+private noncomputable def lpf36b7cc73dr214:FQ.R:=.le (.k 3) (.v 15)
+private noncomputable def lpf36b7cc73dr215:FQ.R:=.eq (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (4) (.k 128))
+private noncomputable def lpf36b7cc73dr216:FQ.R:=.le (.mul (-2) (.k 128)) (.v 14)
+private noncomputable def lpf36b7cc73dr217:FQ.R:=.le (.v 4) (.k 89)
+private noncomputable def lpf36b7cc73dr218:FQ.R:=.le (.v 15) (.k 0)
+private noncomputable def lpf36b7cc73dr219:FQ.R:=.le (.add (.k 0) (.k 1)) (.v 15)
+private noncomputable def lpf36b7cc73dr220:FQ.R:=.le (.add (.k 83) (.k 1)) (.v 3)
+private noncomputable def lpf36b7cc73dr221:FQ.R:=.le (.v 7) (.sub (.add (.mul (2) (.v 4)) (.v 0)) (.mul (4) (.v 2)))
+private noncomputable def lpf36b7cc73dr222:FQ.R:=.eq (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (6) (.k 128))
+private noncomputable def lpf36b7cc73dr223:FQ.R:=.le (.sub (.add (.add (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 15)) (.v 6))) (.mul (4) (.v 10))) (.mul (10) (.v 5))) (.mul (48) (.v 0))) (.k 28)) (.v 9)
+private noncomputable def lpf36b7cc73dr224:FQ.R:=.le (.mul (-3) (.k 128)) (.v 14)
+private noncomputable def lpf36b7cc73dr225:FQ.R:=.le (.sub (.v 4) (.v 6)) (.mul (2) (.k 42))
+private noncomputable def lpf36b7cc73dr226:FQ.R:=.le (.sub (.v 10) (.mul (2) (.v 5))) (.mul (4) (.k 42))
+private noncomputable def lpf36b7cc73dr227:FQ.R:=.le (.add (.k 106) (.k 1)) (.v 3)
+private noncomputable def lpf36b7cc73dr228:FQ.R:=.le (.mul (5) (.v 7)) (.add (.add (.sub (.add (.mul (4) (.v 11)) (.mul (4) (.v 4))) (.mul (2) (.v 6))) (.mul (5) (.v 0))) (.k 2))
+private noncomputable def lpf36b7cc73dr229:FQ.R:=.le (.mul (2) (.add (.k 42) (.k 1))) (.sub (.v 4) (.v 6))
+private noncomputable def lpf36b7cc73dr230:FQ.R:=.le (.v 3) (.k 106)
+private noncomputable def lpf36b7cc73dr231:FQ.R:=.le (.sub (.v 10) (.mul (2) (.v 5))) (.mul (4) (.k 43))
+private noncomputable def lpf36b7cc73dr232:FQ.R:=.le (.mul (4) (.add (.k 43) (.k 1))) (.sub (.v 10) (.mul (2) (.v 5)))
+private noncomputable def lpf36b7cc73dr233:FQ.R:=.ge (.mul (2) (.sub (.mul (3) (.v 4)) (.mul (2) (.v 11)))) (.add (.mul (3) (.sub (.v 15) (.v 0))) (.v 6))
+private noncomputable def lpf36b7cc73dr234:FQ.R:=.le (.sub (.v 4) (.v 6)) (.mul (2) (.k 43))
+private noncomputable def lpf36b7cc73dr235:FQ.R:=.le (.sub (.v 10) (.mul (2) (.v 5))) (.mul (4) (.k 44))
+private noncomputable def lpf36b7cc73dr236:FQ.R:=.le (.add (.k 86) (.k 1)) (.v 4)
+private noncomputable def lpf36b7cc73dr237:FQ.R:=.le (.mul (2) (.add (.k 43) (.k 1))) (.sub (.v 4) (.v 6))
+private noncomputable def lpf36b7cc73dr238:FQ.R:=.le (.add (.k 373) (.k 1)) (.v 9)
+private noncomputable def lpf36b7cc73dr239:FQ.R:=.le (.k 0) (.sub (.add (.sub (.mul (2) (.v 4)) (.v 7)) (.v 6)) (.v 15))
+private noncomputable def lpf36b7cc73dr240:FQ.R:=.le (.sub (.sub (.sub (.sub (.add (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 15)) (.v 6))) (.mul (15) (.v 6))) (.mul (42) (.v 0))) (.k 31)) (.mul (15) (.v 15))) (.mul (20) (.sub (.add (.add (.sub (.mul (2) (.v 4)) (.v 7)) (.k 1)) (.v 6)) (.v 15)))) (.mul (2) (.v 9))
+private noncomputable def lpf36b7cc73dr241:FQ.R:=.le (.v 9) (.k 399)
+private noncomputable def lpf36b7cc73dr242:FQ.R:=.le (.add (.k 399) (.k 1)) (.v 9)
+private noncomputable def lpf36b7cc73dr243:FQ.R:=.le (.k 2) (.sub (.add (.mul (3) (.v 6)) (.v 2)) (.mul (2) (.v 0)))
+private noncomputable def lpf36b7cc73dr244:FQ.R:=.le (.sub (.sub (.sub (.sub (.add (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 15)) (.v 6))) (.mul (15) (.v 6))) (.mul (42) (.v 0))) (.k 31)) (.mul (15) (.v 15))) (.mul (20) (.sub (.add (.mul (3) (.v 6)) (.v 2)) (.mul (2) (.v 0))))) (.mul (2) (.v 9))
+private noncomputable def lpf36b7cc73dr245:FQ.R:=.le (.sub (.add (.add (.sub (.mul (2) (.v 4)) (.v 7)) (.k 1)) (.v 6)) (.v 15)) (.k 0)
+private noncomputable def lpf36b7cc73dr246:FQ.R:=.le (.sub (.sub (.add (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 15)) (.v 6))) (.mul (35) (.v 6))) (.k 25)) (.mul (21) (.v 0))) (.v 9)
+private noncomputable def lpf36b7cc73dr247:FQ.R:=.le (.mul (8) (.k 128)) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7)))
+private noncomputable def lpf36b7cc73dr248:FQ.R:=.eq (.v 11) (.mul (2) (.k 128))
+private noncomputable def lpf36b7cc73dr249:FQ.R:=.le (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (9) (.k 128))
+private noncomputable def lpf36b7cc73dr250:FQ.R:=.eq (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (10) (.k 128))
+private noncomputable def lpf36b7cc73dr251:FQ.R:=.le (.mul (11) (.k 128)) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7)))
+private noncomputable def lpf36b7cc73dr252:FQ.R:=.le (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (15) (.k 128))
+private noncomputable def lpf36b7cc73dr253:FQ.R:=.le (.mul (17) (.k 128)) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7)))
+private noncomputable def lpf36b7cc73dr254:FQ.R:=.le (.mul (4) (.sub (.sub (.add (.v 15) (.mul (2) (.v 11))) (.v 7)) (.v 4))) (.v 16)
+private noncomputable def lpf36b7cc73dr255:FQ.R:=.le (.v 16) (.k 128)
+private noncomputable def lpf36b7cc73dr256:FQ.R:=.le (.v 16) (.mul (2) (.k 128))
+private noncomputable def lpf36b7cc73dr257:FQ.R:=.le (.v 16) (.mul (3) (.k 128))
+private noncomputable def lpf36b7cc73dr258:FQ.R:=.le (.sub (.v 16) (.k 128)) (.v 13)
+private noncomputable def lpf36b7cc73dr259:FQ.R:=.le (.add (.mul (-2) (.k 128)) (.mul (2) (.v 16))) (.v 14)
+@[reducible] private noncomputable def lpf36b7cc73dc0:List FQ.C:=[⟨[lpf36b7cc73dr0,lpf36b7cc73dr1],[1,1]⟩,⟨[lpf36b7cc73dr1,lpf36b7cc73dr0],[1,1]⟩,⟨[lpf36b7cc73dr2,lpf36b7cc73dr3],[1,1]⟩]
+private theorem lpf36b7cc73dk0:FQ.allOk 1 lpf36b7cc73dc0=true:=by decide +kernel
+@[reducible] private noncomputable def lpf36b7cc73dc1:List FQ.C:=[⟨[lpf36b7cc73dr4,lpf36b7cc73dr5,lpf36b7cc73dr6],[4,1,1]⟩,⟨[lpf36b7cc73dr4,lpf36b7cc73dr5,lpf36b7cc73dr7],[4,1,1]⟩,⟨[lpf36b7cc73dr4,lpf36b7cc73dr5,lpf36b7cc73dr8],[4,1,1]⟩,⟨[lpf36b7cc73dr0,lpf36b7cc73dr9,lpf36b7cc73dr10],[2,1,1]⟩,⟨[lpf36b7cc73dr11,lpf36b7cc73dr12,lpf36b7cc73dr13],[1,1,1]⟩,⟨[lpf36b7cc73dr14,lpf36b7cc73dr15,lpf36b7cc73dr16],[2,1,1]⟩,⟨[lpf36b7cc73dr0,lpf36b7cc73dr17,lpf36b7cc73dr18],[2,1,1]⟩,⟨[lpf36b7cc73dr19,lpf36b7cc73dr20,lpf36b7cc73dr21],[2,1,1]⟩]
+private theorem lpf36b7cc73dk1:FQ.allOk 2 lpf36b7cc73dc1=true:=by decide +kernel
+@[reducible] private noncomputable def lpf36b7cc73dc2:List FQ.C:=[⟨[lpf36b7cc73dr22,lpf36b7cc73dr23],[1,1]⟩,⟨[lpf36b7cc73dr24,lpf36b7cc73dr25],[1,1]⟩,⟨[lpf36b7cc73dr26,lpf36b7cc73dr27],[1,1]⟩,⟨[lpf36b7cc73dr27,lpf36b7cc73dr26],[1,1]⟩]
+private theorem lpf36b7cc73dk2:FQ.allOk 3 lpf36b7cc73dc2=true:=by decide +kernel
+@[reducible] private noncomputable def lpf36b7cc73dc3:List FQ.C:=[⟨[lpf36b7cc73dr14,lpf36b7cc73dr28,lpf36b7cc73dr29,lpf36b7cc73dr30,lpf36b7cc73dr31],[4,4,4,1,4]⟩,⟨[lpf36b7cc73dr14,lpf36b7cc73dr32,lpf36b7cc73dr33,lpf36b7cc73dr34,lpf36b7cc73dr35,lpf36b7cc73dr36,lpf36b7cc73dr37],[3,4,3,1,2,3,8]⟩,⟨[lpf36b7cc73dr38,lpf36b7cc73dr39,lpf36b7cc73dr40,lpf36b7cc73dr41,lpf36b7cc73dr42,lpf36b7cc73dr43],[2,1,1,1,-3,1]⟩]
+private theorem lpf36b7cc73dk3:FQ.allOk 6 lpf36b7cc73dc3=true:=by decide +kernel
+@[reducible] private noncomputable def lpf36b7cc73dc4:List FQ.C:=[⟨[lpf36b7cc73dr14,lpf36b7cc73dr39,lpf36b7cc73dr44,lpf36b7cc73dr45,lpf36b7cc73dr46,lpf36b7cc73dr47,lpf36b7cc73dr48,lpf36b7cc73dr49,lpf36b7cc73dr50],[1,51,43,2,2,1,4,-1,1]⟩,⟨[lpf36b7cc73dr14,lpf36b7cc73dr39,lpf36b7cc73dr44,lpf36b7cc73dr45,lpf36b7cc73dr46,lpf36b7cc73dr47,lpf36b7cc73dr48,lpf36b7cc73dr51,lpf36b7cc73dr50],[1,51,43,2,2,1,4,-1,1]⟩,⟨[lpf36b7cc73dr14,lpf36b7cc73dr39,lpf36b7cc73dr44,lpf36b7cc73dr45,lpf36b7cc73dr46,lpf36b7cc73dr47,lpf36b7cc73dr48,lpf36b7cc73dr52,lpf36b7cc73dr50],[1,51,43,2,2,1,4,1,1]⟩,⟨[lpf36b7cc73dr14,lpf36b7cc73dr53,lpf36b7cc73dr54,lpf36b7cc73dr45,lpf36b7cc73dr55,lpf36b7cc73dr56,lpf36b7cc73dr57,lpf36b7cc73dr58,lpf36b7cc73dr59],[14,6,1,2,2,2,5,-1,1]⟩,⟨[lpf36b7cc73dr14,lpf36b7cc73dr53,lpf36b7cc73dr54,lpf36b7cc73dr45,lpf36b7cc73dr55,lpf36b7cc73dr56,lpf36b7cc73dr57,lpf36b7cc73dr58,lpf36b7cc73dr60],[14,6,1,2,2,2,5,-1,1]⟩]
+private theorem lpf36b7cc73dk4:FQ.allOk 8 lpf36b7cc73dc4=true:=by decide +kernel
+@[reducible] private noncomputable def lpf36b7cc73dc5:List FQ.C:=[⟨[lpf36b7cc73dr38,lpf36b7cc73dr39,lpf36b7cc73dr44,lpf36b7cc73dr45,lpf36b7cc73dr46,lpf36b7cc73dr56,lpf36b7cc73dr57,lpf36b7cc73dr61,lpf36b7cc73dr62,lpf36b7cc73dr63],[4,8,2,2,2,4,2,-2,1,2]⟩,⟨[lpf36b7cc73dr38,lpf36b7cc73dr39,lpf36b7cc73dr44,lpf36b7cc73dr64,lpf36b7cc73dr65,lpf36b7cc73dr66,lpf36b7cc73dr67,lpf36b7cc73dr68,lpf36b7cc73dr69,lpf36b7cc73dr70],[20,42,42,25,50,-10,15,1,5,2]⟩]
+private theorem lpf36b7cc73dk5:FQ.allOk 9 lpf36b7cc73dc5=true:=by decide +kernel
+@[reducible] private noncomputable def lpf36b7cc73dc6:List FQ.C:=[⟨[lpf36b7cc73dr14,lpf36b7cc73dr39,lpf36b7cc73dr54,lpf36b7cc73dr64,lpf36b7cc73dr65,lpf36b7cc73dr66,lpf36b7cc73dr71,lpf36b7cc73dr72,lpf36b7cc73dr73,lpf36b7cc73dr74,lpf36b7cc73dr75],[105,48,2,60,120,-10,1,100,4,1,55]⟩]
+private theorem lpf36b7cc73dk6:FQ.allOk 10 lpf36b7cc73dc6=true:=by decide +kernel
+@[reducible] private noncomputable def lpf36b7cc73dc7:List FQ.C:=[⟨[lpf36b7cc73dr14,lpf36b7cc73dr39,lpf36b7cc73dr33,lpf36b7cc73dr76,lpf36b7cc73dr77,lpf36b7cc73dr78,lpf36b7cc73dr79,lpf36b7cc73dr80,lpf36b7cc73dr81,lpf36b7cc73dr82,lpf36b7cc73dr83,lpf36b7cc73dr84],[292,16,292,92,316,80,584,-139,8,32,8,236]⟩]
+private theorem lpf36b7cc73dk7:FQ.allOk 11 lpf36b7cc73dc7=true:=by decide +kernel
+@[reducible] private noncomputable def lpf36b7cc73dc8:List FQ.C:=[⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr54,lpf36b7cc73dr87,lpf36b7cc73dr88,lpf36b7cc73dr89,lpf36b7cc73dr90,lpf36b7cc73dr91,lpf36b7cc73dr92,lpf36b7cc73dr93,lpf36b7cc73dr94,lpf36b7cc73dr95,lpf36b7cc73dr96,lpf36b7cc73dr97,lpf36b7cc73dr98],[1,379479865,1491684120,12816880297,10,310790159,4128162703,4128162303,6831563095,2600,1936786271,437276320,484197220,5940750771,5479862899]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr99,lpf36b7cc73dr54,lpf36b7cc73dr100,lpf36b7cc73dr101,lpf36b7cc73dr88,lpf36b7cc73dr89,lpf36b7cc73dr91,lpf36b7cc73dr92,lpf36b7cc73dr95,lpf36b7cc73dr94,lpf36b7cc73dr96,lpf36b7cc73dr102,lpf36b7cc73dr103],[2,758959730,35257846543,133022913120,33387099433,25633760594,20,621580318,51267515188,5909787351,874552640,-21760182852,968394440,921775744,68644951176]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr14,lpf36b7cc73dr87,lpf36b7cc73dr88,lpf36b7cc73dr89,lpf36b7cc73dr104,lpf36b7cc73dr105,lpf36b7cc73dr92,lpf36b7cc73dr94,lpf36b7cc73dr95,lpf36b7cc73dr96,lpf36b7cc73dr102,lpf36b7cc73dr106,lpf36b7cc73dr107],[2,758959730,6000,25633760594,20,621580318,5619846423,20779644444,16299609573,3873577742,874552640,968394440,921775744,8256329806,8256330606]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr54,lpf36b7cc73dr87,lpf36b7cc73dr101,lpf36b7cc73dr88,lpf36b7cc73dr89,lpf36b7cc73dr91,lpf36b7cc73dr92,lpf36b7cc73dr93,lpf36b7cc73dr94,lpf36b7cc73dr95,lpf36b7cc73dr96,lpf36b7cc73dr102,lpf36b7cc73dr108],[8,3035838920,14448405795,102032055809,502986567,80,2486321272,32522311857,23639149404,31516362723,-16525038322,3498210560,3873577760,3687102976,31516341923]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr99,lpf36b7cc73dr54,lpf36b7cc73dr100,lpf36b7cc73dr101,lpf36b7cc73dr88,lpf36b7cc73dr89,lpf36b7cc73dr109,lpf36b7cc73dr91,lpf36b7cc73dr95,lpf36b7cc73dr94,lpf36b7cc73dr96,lpf36b7cc73dr110,lpf36b7cc73dr103],[2,758959730,29348059192,121203338418,39296886784,25633760594,20,621580318,6831563095,51267515188,874552640,-21760182852,968394440,5909787351,68644951176]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr14,lpf36b7cc73dr87,lpf36b7cc73dr88,lpf36b7cc73dr89,lpf36b7cc73dr111,lpf36b7cc73dr104,lpf36b7cc73dr105,lpf36b7cc73dr92,lpf36b7cc73dr94,lpf36b7cc73dr95,lpf36b7cc73dr96,lpf36b7cc73dr106,lpf36b7cc73dr107],[2,758959730,6000,25633760594,20,621580318,921775744,5619846423,18936092956,16299609573,3873577742,874552640,968394440,8256329806,8256330606]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr14,lpf36b7cc73dr87,lpf36b7cc73dr88,lpf36b7cc73dr89,lpf36b7cc73dr109,lpf36b7cc73dr91,lpf36b7cc73dr92,lpf36b7cc73dr93,lpf36b7cc73dr94,lpf36b7cc73dr95,lpf36b7cc73dr96,lpf36b7cc73dr110,lpf36b7cc73dr108],[2,758959730,2983368240,25633760594,20,621580318,4408130551,11239692846,2423432544,8256330606,-4382752864,874552640,968394440,3486354807,11239693646]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr54,lpf36b7cc73dr87,lpf36b7cc73dr89,lpf36b7cc73dr90,lpf36b7cc73dr91,lpf36b7cc73dr92,lpf36b7cc73dr93,lpf36b7cc73dr94,lpf36b7cc73dr95,lpf36b7cc73dr112,lpf36b7cc73dr113,lpf36b7cc73dr97,lpf36b7cc73dr98],[1,379479865,1491684120,12816880297,310790159,4128162703,4128162303,6831563095,2600,1936786271,437276320,10,484197220,5940750771,5479862899]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr99,lpf36b7cc73dr54,lpf36b7cc73dr100,lpf36b7cc73dr101,lpf36b7cc73dr89,lpf36b7cc73dr91,lpf36b7cc73dr92,lpf36b7cc73dr95,lpf36b7cc73dr94,lpf36b7cc73dr112,lpf36b7cc73dr113,lpf36b7cc73dr102,lpf36b7cc73dr103],[2,758959730,35257846543,133022913120,33387099433,25633760594,621580318,51267515188,5909787351,874552640,-21760182852,20,968394440,921775744,68644951176]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr14,lpf36b7cc73dr87,lpf36b7cc73dr89,lpf36b7cc73dr104,lpf36b7cc73dr105,lpf36b7cc73dr92,lpf36b7cc73dr94,lpf36b7cc73dr95,lpf36b7cc73dr112,lpf36b7cc73dr113,lpf36b7cc73dr102,lpf36b7cc73dr106,lpf36b7cc73dr107],[2,758959730,6000,25633760594,621580318,5619846423,20779644444,16299609573,3873577742,874552640,20,968394440,921775744,8256329806,8256330606]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr54,lpf36b7cc73dr87,lpf36b7cc73dr101,lpf36b7cc73dr89,lpf36b7cc73dr91,lpf36b7cc73dr92,lpf36b7cc73dr93,lpf36b7cc73dr94,lpf36b7cc73dr95,lpf36b7cc73dr112,lpf36b7cc73dr113,lpf36b7cc73dr102,lpf36b7cc73dr108],[8,3035838920,14448405795,102032055809,502986567,2486321272,32522311857,23639149404,31516362723,-16525038322,3498210560,80,3873577760,3687102976,31516341923]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr99,lpf36b7cc73dr54,lpf36b7cc73dr100,lpf36b7cc73dr101,lpf36b7cc73dr89,lpf36b7cc73dr109,lpf36b7cc73dr91,lpf36b7cc73dr95,lpf36b7cc73dr94,lpf36b7cc73dr112,lpf36b7cc73dr113,lpf36b7cc73dr110,lpf36b7cc73dr103],[2,758959730,29348059192,121203338418,39296886784,25633760594,621580318,6831563095,51267515188,874552640,-21760182852,20,968394440,5909787351,68644951176]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr14,lpf36b7cc73dr87,lpf36b7cc73dr89,lpf36b7cc73dr111,lpf36b7cc73dr104,lpf36b7cc73dr105,lpf36b7cc73dr92,lpf36b7cc73dr94,lpf36b7cc73dr95,lpf36b7cc73dr112,lpf36b7cc73dr113,lpf36b7cc73dr106,lpf36b7cc73dr107],[2,758959730,6000,25633760594,621580318,921775744,5619846423,18936092956,16299609573,3873577742,874552640,20,968394440,8256329806,8256330606]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr14,lpf36b7cc73dr87,lpf36b7cc73dr89,lpf36b7cc73dr109,lpf36b7cc73dr91,lpf36b7cc73dr92,lpf36b7cc73dr93,lpf36b7cc73dr94,lpf36b7cc73dr95,lpf36b7cc73dr112,lpf36b7cc73dr113,lpf36b7cc73dr110,lpf36b7cc73dr108],[2,758959730,2983368240,25633760594,621580318,4408130551,11239692846,2423432544,8256330606,-4382752864,874552640,20,968394440,3486354807,11239693646]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr114,lpf36b7cc73dr54,lpf36b7cc73dr115,lpf36b7cc73dr100,lpf36b7cc73dr87,lpf36b7cc73dr109,lpf36b7cc73dr116,lpf36b7cc73dr91,lpf36b7cc73dr93,lpf36b7cc73dr117,lpf36b7cc73dr110,lpf36b7cc73dr112,lpf36b7cc73dr113],[6,2276879190,2623657920,184738706546,154714185098,3694559490,76901281782,24224171193,621580318,3694557090,62063810898,-9502867828,36376771593,60,2905183320]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr114,lpf36b7cc73dr14,lpf36b7cc73dr87,lpf36b7cc73dr88,lpf36b7cc73dr89,lpf36b7cc73dr109,lpf36b7cc73dr118,lpf36b7cc73dr90,lpf36b7cc73dr91,lpf36b7cc73dr119,lpf36b7cc73dr120,lpf36b7cc73dr121,lpf36b7cc73dr122],[2,758959730,874552640,5200,25633760594,20,621580318,921775744,5935417114,5884157588,21919455996,2372173018,13663126190,4384175983,968394440]⟩]
+private theorem lpf36b7cc73dk8:FQ.allOk 14 lpf36b7cc73dc8=true:=by decide +kernel
+@[reducible] private noncomputable def lpf36b7cc73dc9:List FQ.C:=[⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr114,lpf36b7cc73dr14,lpf36b7cc73dr87,lpf36b7cc73dr89,lpf36b7cc73dr109,lpf36b7cc73dr118,lpf36b7cc73dr90,lpf36b7cc73dr91,lpf36b7cc73dr119,lpf36b7cc73dr120,lpf36b7cc73dr121,lpf36b7cc73dr112,lpf36b7cc73dr113],[2,758959730,874552640,5200,25633760594,621580318,921775744,5935417114,5884157588,21919455996,2372173018,13663126190,4384175983,20,968394440]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr114,lpf36b7cc73dr123,lpf36b7cc73dr87,lpf36b7cc73dr101,lpf36b7cc73dr88,lpf36b7cc73dr89,lpf36b7cc73dr109,lpf36b7cc73dr91,lpf36b7cc73dr120,lpf36b7cc73dr124,lpf36b7cc73dr125,lpf36b7cc73dr110,lpf36b7cc73dr126],[2,758959730,874552640,5200,22881650392,2752110202,20,621580318,6831563095,8256324624,2752110220,968394440,13334453714,5909787351,13663126172]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr114,lpf36b7cc73dr123,lpf36b7cc73dr87,lpf36b7cc73dr101,lpf36b7cc73dr88,lpf36b7cc73dr89,lpf36b7cc73dr91,lpf36b7cc73dr120,lpf36b7cc73dr124,lpf36b7cc73dr125,lpf36b7cc73dr97,lpf36b7cc73dr127,lpf36b7cc73dr126],[1,379479865,437276320,2600,11440825196,1376055101,10,310790159,4128162312,1376055110,484197220,6667226857,460887872,6831563095,6831563086]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr114,lpf36b7cc73dr115,lpf36b7cc73dr87,lpf36b7cc73dr88,lpf36b7cc73dr89,lpf36b7cc73dr111,lpf36b7cc73dr119,lpf36b7cc73dr120,lpf36b7cc73dr128,lpf36b7cc73dr124,lpf36b7cc73dr129,lpf36b7cc73dr127,lpf36b7cc73dr130],[2,758959730,874552640,21919450796,25633760594,20,621580318,921775744,8256330606,13663126190,3415781543,968394440,-5832892862,13663126190,21919455996]⟩]
+private theorem lpf36b7cc73dk9:FQ.allOk 14 lpf36b7cc73dc9=true:=by decide +kernel
+@[reducible] private noncomputable def lpf36b7cc73dc10:List FQ.C:=[⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr14,lpf36b7cc73dr87,lpf36b7cc73dr88,lpf36b7cc73dr89,lpf36b7cc73dr109,lpf36b7cc73dr91,lpf36b7cc73dr92,lpf36b7cc73dr93,lpf36b7cc73dr94,lpf36b7cc73dr95,lpf36b7cc73dr96,lpf36b7cc73dr110,lpf36b7cc73dr131,lpf36b7cc73dr132],[2,758959730,2983368240,25633760594,20,621580318,4408130551,11239692846,2423432544,8256330606,18096634428,874552640,968394440,3486354807,22479387292,11239693646]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr14,lpf36b7cc73dr87,lpf36b7cc73dr88,lpf36b7cc73dr89,lpf36b7cc73dr109,lpf36b7cc73dr133,lpf36b7cc73dr91,lpf36b7cc73dr93,lpf36b7cc73dr94,lpf36b7cc73dr95,lpf36b7cc73dr96,lpf36b7cc73dr110,lpf36b7cc73dr131,lpf36b7cc73dr132],[2,758959730,2983368240,25633760594,20,621580318,5013988687,1211716272,12451409118,9468046878,19308350700,874552640,968394440,4092212943,23691103564,11239693646]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr87,lpf36b7cc73dr101,lpf36b7cc73dr88,lpf36b7cc73dr89,lpf36b7cc73dr109,lpf36b7cc73dr91,lpf36b7cc73dr93,lpf36b7cc73dr94,lpf36b7cc73dr95,lpf36b7cc73dr96,lpf36b7cc73dr110,lpf36b7cc73dr131,lpf36b7cc73dr132,lpf36b7cc73dr134],[98,37189026770,1212808729250,43245539856,980,20390414942,334746591655,673392005678,375493786526,1297213635708,42853079360,47451327560,289579580199,1626817859132,612068516766,5033510320]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr54,lpf36b7cc73dr87,lpf36b7cc73dr101,lpf36b7cc73dr88,lpf36b7cc73dr89,lpf36b7cc73dr109,lpf36b7cc73dr91,lpf36b7cc73dr94,lpf36b7cc73dr95,lpf36b7cc73dr96,lpf36b7cc73dr110,lpf36b7cc73dr131,lpf36b7cc73dr132,lpf36b7cc73dr135],[134,50850301910,596554858806,1368918160344,348543799454,1340,8815398122,457714727365,1386527343772,2767237249468,58595026880,64882427480,395955752517,3020403756128,935668422344,16415241592]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr14,lpf36b7cc73dr87,lpf36b7cc73dr89,lpf36b7cc73dr109,lpf36b7cc73dr91,lpf36b7cc73dr92,lpf36b7cc73dr93,lpf36b7cc73dr94,lpf36b7cc73dr95,lpf36b7cc73dr112,lpf36b7cc73dr113,lpf36b7cc73dr110,lpf36b7cc73dr131,lpf36b7cc73dr132],[2,758959730,2983368240,25633760594,621580318,4408130551,11239692846,2423432544,8256330606,18096634428,874552640,20,968394440,3486354807,22479387292,11239693646]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr14,lpf36b7cc73dr87,lpf36b7cc73dr89,lpf36b7cc73dr109,lpf36b7cc73dr133,lpf36b7cc73dr91,lpf36b7cc73dr93,lpf36b7cc73dr94,lpf36b7cc73dr95,lpf36b7cc73dr112,lpf36b7cc73dr113,lpf36b7cc73dr110,lpf36b7cc73dr131,lpf36b7cc73dr132],[2,758959730,2983368240,25633760594,621580318,5013988687,1211716272,12451409118,9468046878,19308350700,874552640,20,968394440,4092212943,23691103564,11239693646]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr87,lpf36b7cc73dr101,lpf36b7cc73dr89,lpf36b7cc73dr109,lpf36b7cc73dr91,lpf36b7cc73dr93,lpf36b7cc73dr94,lpf36b7cc73dr95,lpf36b7cc73dr112,lpf36b7cc73dr113,lpf36b7cc73dr110,lpf36b7cc73dr131,lpf36b7cc73dr132,lpf36b7cc73dr134],[98,37189026770,1212808729250,43245539856,20390414942,334746591655,673392005678,375493786526,1297213635708,42853079360,980,47451327560,289579580199,1626817859132,612068516766,5033510320]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr54,lpf36b7cc73dr87,lpf36b7cc73dr101,lpf36b7cc73dr89,lpf36b7cc73dr109,lpf36b7cc73dr91,lpf36b7cc73dr94,lpf36b7cc73dr95,lpf36b7cc73dr112,lpf36b7cc73dr113,lpf36b7cc73dr110,lpf36b7cc73dr131,lpf36b7cc73dr132,lpf36b7cc73dr135],[134,50850301910,596554858806,1368918160344,348543799454,8815398122,457714727365,1386527343772,2767237249468,58595026880,1340,64882427480,395955752517,3020403756128,935668422344,16415241592]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr114,lpf36b7cc73dr54,lpf36b7cc73dr115,lpf36b7cc73dr100,lpf36b7cc73dr87,lpf36b7cc73dr88,lpf36b7cc73dr136,lpf36b7cc73dr109,lpf36b7cc73dr116,lpf36b7cc73dr91,lpf36b7cc73dr117,lpf36b7cc73dr110,lpf36b7cc73dr137,lpf36b7cc73dr138],[12,4553758380,5247315840,121222169500,185300748400,7389118980,153802563564,120,124127621796,48448342386,1243160636,131516735976,-50037641105,72753543186,5810366640,124127621796]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr114,lpf36b7cc73dr99,lpf36b7cc73dr54,lpf36b7cc73dr115,lpf36b7cc73dr100,lpf36b7cc73dr87,lpf36b7cc73dr88,lpf36b7cc73dr109,lpf36b7cc73dr93,lpf36b7cc73dr117,lpf36b7cc73dr110,lpf36b7cc73dr137,lpf36b7cc73dr139,lpf36b7cc73dr140],[2,758959730,874552640,6538234945,42517772430,27525314464,7447323010,25633760594,20,6831563095,26903740146,-4203589806,5909787351,968394440,310790159,3107901590]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr114,lpf36b7cc73dr99,lpf36b7cc73dr54,lpf36b7cc73dr100,lpf36b7cc73dr87,lpf36b7cc73dr88,lpf36b7cc73dr136,lpf36b7cc73dr109,lpf36b7cc73dr91,lpf36b7cc73dr93,lpf36b7cc73dr117,lpf36b7cc73dr110,lpf36b7cc73dr137,lpf36b7cc73dr141],[2,758959730,874552640,51157008154,45625674020,1231519830,25633760594,20,3107901590,6831563095,30633216054,26903740146,-4203589806,5909787351,968394440,310790159]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr114,lpf36b7cc73dr54,lpf36b7cc73dr115,lpf36b7cc73dr100,lpf36b7cc73dr87,lpf36b7cc73dr88,lpf36b7cc73dr136,lpf36b7cc73dr111,lpf36b7cc73dr105,lpf36b7cc73dr92,lpf36b7cc73dr93,lpf36b7cc73dr117,lpf36b7cc73dr137,lpf36b7cc73dr142],[2,758959730,874552640,17009696180,24417412874,3107902390,25633760594,20,9323704770,921775744,7447321410,10555223800,2040527426,-4203589806,968394440,310790159]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr114,lpf36b7cc73dr99,lpf36b7cc73dr54,lpf36b7cc73dr115,lpf36b7cc73dr100,lpf36b7cc73dr87,lpf36b7cc73dr88,lpf36b7cc73dr109,lpf36b7cc73dr93,lpf36b7cc73dr117,lpf36b7cc73dr110,lpf36b7cc73dr137,lpf36b7cc73dr132,lpf36b7cc73dr143],[2,758959730,874552640,11200087330,33194067660,30633216054,2785470625,25633760594,20,6831563095,17580035376,-4203589806,5909787351,968394440,4661852385,310790159]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr114,lpf36b7cc73dr99,lpf36b7cc73dr54,lpf36b7cc73dr115,lpf36b7cc73dr100,lpf36b7cc73dr87,lpf36b7cc73dr88,lpf36b7cc73dr136,lpf36b7cc73dr109,lpf36b7cc73dr93,lpf36b7cc73dr117,lpf36b7cc73dr110,lpf36b7cc73dr137,lpf36b7cc73dr144],[12,4553758380,5247315840,17474098540,161869586880,183799296324,44683938060,153802563564,120,12431606360,40989378570,86832802716,-25221538836,35458724106,5810366640,310790159]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr114,lpf36b7cc73dr99,lpf36b7cc73dr54,lpf36b7cc73dr115,lpf36b7cc73dr100,lpf36b7cc73dr87,lpf36b7cc73dr88,lpf36b7cc73dr136,lpf36b7cc73dr109,lpf36b7cc73dr93,lpf36b7cc73dr117,lpf36b7cc73dr110,lpf36b7cc73dr137,lpf36b7cc73dr145],[24,9107516760,10494631680,59811409800,373465599200,367598592648,89367876120,307605127128,240,12431606360,81978757140,198528818152,-50443077672,70917448212,11620733280,310790159]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr114,lpf36b7cc73dr54,lpf36b7cc73dr115,lpf36b7cc73dr100,lpf36b7cc73dr87,lpf36b7cc73dr88,lpf36b7cc73dr111,lpf36b7cc73dr105,lpf36b7cc73dr92,lpf36b7cc73dr93,lpf36b7cc73dr117,lpf36b7cc73dr137,lpf36b7cc73dr146,lpf36b7cc73dr140],[2,758959730,874552640,23225499360,15093708104,13985557955,25633760594,20,921775744,22986829360,18324977775,2040527426,-4203589806,968394440,310790159,9323704770]⟩]
+private theorem lpf36b7cc73dk10:FQ.allOk 15 lpf36b7cc73dc10=true:=by decide +kernel
+@[reducible] private noncomputable def lpf36b7cc73dc11:List FQ.C:=[⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr114,lpf36b7cc73dr99,lpf36b7cc73dr54,lpf36b7cc73dr115,lpf36b7cc73dr100,lpf36b7cc73dr87,lpf36b7cc73dr88,lpf36b7cc73dr136,lpf36b7cc73dr109,lpf36b7cc73dr93,lpf36b7cc73dr117,lpf36b7cc73dr110,lpf36b7cc73dr137,lpf36b7cc73dr141],[2,758959730,874552640,20523792100,45625674020,30633216054,1231519830,25633760594,20,3107901590,6831563095,26903740146,-4203589806,5909787351,968394440,310790159]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr114,lpf36b7cc73dr99,lpf36b7cc73dr54,lpf36b7cc73dr115,lpf36b7cc73dr100,lpf36b7cc73dr87,lpf36b7cc73dr88,lpf36b7cc73dr136,lpf36b7cc73dr109,lpf36b7cc73dr93,lpf36b7cc73dr117,lpf36b7cc73dr110,lpf36b7cc73dr137,lpf36b7cc73dr147],[2,758959730,874552640,1876382560,26978264480,30633216054,7447323010,25633760594,20,3107901590,6831563095,14472133786,-4203589806,5909787351,968394440,310790159]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr114,lpf36b7cc73dr99,lpf36b7cc73dr54,lpf36b7cc73dr115,lpf36b7cc73dr100,lpf36b7cc73dr87,lpf36b7cc73dr88,lpf36b7cc73dr109,lpf36b7cc73dr93,lpf36b7cc73dr117,lpf36b7cc73dr110,lpf36b7cc73dr137,lpf36b7cc73dr146,lpf36b7cc73dr143],[4,1517919460,1749105280,2198814325,47740725780,55050628928,21110449200,51267521188,40,13663126190,28944267572,-8407179612,11819574702,1936788880,310790159,310790159]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr114,lpf36b7cc73dr54,lpf36b7cc73dr115,lpf36b7cc73dr100,lpf36b7cc73dr87,lpf36b7cc73dr88,lpf36b7cc73dr109,lpf36b7cc73dr91,lpf36b7cc73dr93,lpf36b7cc73dr117,lpf36b7cc73dr110,lpf36b7cc73dr137,lpf36b7cc73dr132,lpf36b7cc73dr148],[2,758959730,874552640,33194067660,27847746229,2785470625,25633760594,20,6831563095,2785469825,17580035376,-4203589806,5909787351,968394440,4661852385,310790159]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr114,lpf36b7cc73dr99,lpf36b7cc73dr100,lpf36b7cc73dr87,lpf36b7cc73dr88,lpf36b7cc73dr111,lpf36b7cc73dr105,lpf36b7cc73dr91,lpf36b7cc73dr92,lpf36b7cc73dr117,lpf36b7cc73dr137,lpf36b7cc73dr134,lpf36b7cc73dr149,lpf36b7cc73dr140],[40,15179194600,17491052800,109828521335,618963751410,512675211880,400,18435514880,221569034900,191789754000,247415779350,-84071796120,19367888800,4483956691,1731846489,376035000170]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr114,lpf36b7cc73dr99,lpf36b7cc73dr54,lpf36b7cc73dr100,lpf36b7cc73dr87,lpf36b7cc73dr88,lpf36b7cc73dr136,lpf36b7cc73dr109,lpf36b7cc73dr91,lpf36b7cc73dr93,lpf36b7cc73dr117,lpf36b7cc73dr110,lpf36b7cc73dr137,lpf36b7cc73dr147],[2,758959730,874552640,32509598614,26978264480,7447323010,25633760594,20,3107901590,6831563095,30633216054,14472133786,-4203589806,5909787351,968394440,310790159]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr114,lpf36b7cc73dr99,lpf36b7cc73dr54,lpf36b7cc73dr115,lpf36b7cc73dr100,lpf36b7cc73dr87,lpf36b7cc73dr88,lpf36b7cc73dr109,lpf36b7cc73dr93,lpf36b7cc73dr117,lpf36b7cc73dr110,lpf36b7cc73dr137,lpf36b7cc73dr134,lpf36b7cc73dr143],[22,8348557030,9620079040,71920584395,337163629950,327641671824,81920553110,281971366534,220,75147194045,184056684366,-46239487866,65007660861,10652338840,932370477,2486321272]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr114,lpf36b7cc73dr115,lpf36b7cc73dr100,lpf36b7cc73dr87,lpf36b7cc73dr88,lpf36b7cc73dr111,lpf36b7cc73dr105,lpf36b7cc73dr91,lpf36b7cc73dr92,lpf36b7cc73dr117,lpf36b7cc73dr137,lpf36b7cc73dr134,lpf36b7cc73dr150,lpf36b7cc73dr140],[40,15179194600,17491052800,179102380895,532371426960,512675211880,400,18435514880,117658245560,81961232665,195460384680,-84071796120,19367888800,1020263713,5195539467,237487281050]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr114,lpf36b7cc73dr54,lpf36b7cc73dr115,lpf36b7cc73dr100,lpf36b7cc73dr87,lpf36b7cc73dr88,lpf36b7cc73dr136,lpf36b7cc73dr109,lpf36b7cc73dr93,lpf36b7cc73dr117,lpf36b7cc73dr110,lpf36b7cc73dr137,lpf36b7cc73dr142,lpf36b7cc73dr147],[2,758959730,874552640,22287308080,29695024774,8385514290,25633760594,20,4046092870,6831563095,12595751226,-4203589806,5909787351,968394440,46909564,263880595]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr114,lpf36b7cc73dr99,lpf36b7cc73dr54,lpf36b7cc73dr115,lpf36b7cc73dr100,lpf36b7cc73dr87,lpf36b7cc73dr88,lpf36b7cc73dr109,lpf36b7cc73dr93,lpf36b7cc73dr117,lpf36b7cc73dr110,lpf36b7cc73dr137,lpf36b7cc73dr134,lpf36b7cc73dr151],[22,8348557030,9620079040,71920584395,337163629950,327641671824,81920553110,281971366534,220,75147194045,184056684366,-46239487866,65007660861,10652338840,932370477,2486321272]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr114,lpf36b7cc73dr115,lpf36b7cc73dr100,lpf36b7cc73dr87,lpf36b7cc73dr88,lpf36b7cc73dr111,lpf36b7cc73dr105,lpf36b7cc73dr91,lpf36b7cc73dr92,lpf36b7cc73dr117,lpf36b7cc73dr137,lpf36b7cc73dr134,lpf36b7cc73dr152,lpf36b7cc73dr140],[160,60716778400,69964211200,508587944900,2285351891850,2050700847520,1600,73742059520,435996052460,570303439120,764523073830,-336287184480,77471555200,14472133786,1731846489,1227044562440]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr114,lpf36b7cc73dr115,lpf36b7cc73dr100,lpf36b7cc73dr87,lpf36b7cc73dr88,lpf36b7cc73dr111,lpf36b7cc73dr105,lpf36b7cc73dr91,lpf36b7cc73dr92,lpf36b7cc73dr117,lpf36b7cc73dr137,lpf36b7cc73dr134,lpf36b7cc73dr153,lpf36b7cc73dr140],[1040,394659059600,454767372800,3046044668500,15088586573040,13329555508880,10400,479323386880,3059114384560,3741609284060,5081970001680,-2185866699120,503565108800,99264409076,5195539467,8148974304760]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr114,lpf36b7cc73dr99,lpf36b7cc73dr100,lpf36b7cc73dr87,lpf36b7cc73dr88,lpf36b7cc73dr111,lpf36b7cc73dr105,lpf36b7cc73dr91,lpf36b7cc73dr92,lpf36b7cc73dr117,lpf36b7cc73dr137,lpf36b7cc73dr135,lpf36b7cc73dr149,lpf36b7cc73dr140],[100,37947986500,43727632000,196102061245,1704347862710,1281688029700,1000,46088787200,419403886520,569153518820,551280098010,-210179490300,48419722000,13451870073,2087637877,962507283880]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr114,lpf36b7cc73dr99,lpf36b7cc73dr100,lpf36b7cc73dr87,lpf36b7cc73dr88,lpf36b7cc73dr136,lpf36b7cc73dr109,lpf36b7cc73dr91,lpf36b7cc73dr92,lpf36b7cc73dr93,lpf36b7cc73dr117,lpf36b7cc73dr110,lpf36b7cc73dr137,lpf36b7cc73dr142],[2,758959730,874552640,15912564784,11612750480,25633760594,20,9323704770,4781187385,24417412874,2050375710,2040527426,-4203589806,3859411641,968394440,310790159]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr114,lpf36b7cc73dr99,lpf36b7cc73dr54,lpf36b7cc73dr115,lpf36b7cc73dr100,lpf36b7cc73dr87,lpf36b7cc73dr88,lpf36b7cc73dr109,lpf36b7cc73dr93,lpf36b7cc73dr117,lpf36b7cc73dr110,lpf36b7cc73dr137,lpf36b7cc73dr135,lpf36b7cc73dr143],[20,7589597300,8745526400,70044201835,331940676600,306332160540,74473230100,256337605940,200,68315630950,175800353760,-42035898060,59097873510,9683944400,932370477,2175531113]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr114,lpf36b7cc73dr115,lpf36b7cc73dr100,lpf36b7cc73dr87,lpf36b7cc73dr88,lpf36b7cc73dr111,lpf36b7cc73dr105,lpf36b7cc73dr91,lpf36b7cc73dr92,lpf36b7cc73dr117,lpf36b7cc73dr137,lpf36b7cc73dr135,lpf36b7cc73dr154,lpf36b7cc73dr140],[60,22768791900,26236579200,126011788255,985031235840,769012817820,600,27653272320,176487368340,265583632085,293190577020,-126107694180,29051833200,7236066893,2087637877,527401061280]⟩]
+private theorem lpf36b7cc73dk11:FQ.allOk 15 lpf36b7cc73dc11=true:=by decide +kernel
+@[reducible] private noncomputable def lpf36b7cc73dc12:List FQ.C:=[⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr114,lpf36b7cc73dr99,lpf36b7cc73dr100,lpf36b7cc73dr87,lpf36b7cc73dr88,lpf36b7cc73dr136,lpf36b7cc73dr109,lpf36b7cc73dr91,lpf36b7cc73dr93,lpf36b7cc73dr155,lpf36b7cc73dr117,lpf36b7cc73dr110,lpf36b7cc73dr137,lpf36b7cc73dr141],[2,758959730,874552640,28344171144,1231519830,25633760594,20,3107901590,6831563095,30633216054,4090903136,22812837010,-4203589806,5909787351,968394440,310790159]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr114,lpf36b7cc73dr99,lpf36b7cc73dr54,lpf36b7cc73dr115,lpf36b7cc73dr100,lpf36b7cc73dr87,lpf36b7cc73dr88,lpf36b7cc73dr109,lpf36b7cc73dr93,lpf36b7cc73dr117,lpf36b7cc73dr110,lpf36b7cc73dr137,lpf36b7cc73dr135,lpf36b7cc73dr151],[20,7589597300,8745526400,70044201835,331940676600,306332160540,74473230100,256337605940,200,68315630950,175800353760,-42035898060,59097873510,9683944400,932370477,2175531113]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr114,lpf36b7cc73dr115,lpf36b7cc73dr100,lpf36b7cc73dr87,lpf36b7cc73dr88,lpf36b7cc73dr111,lpf36b7cc73dr105,lpf36b7cc73dr91,lpf36b7cc73dr92,lpf36b7cc73dr117,lpf36b7cc73dr137,lpf36b7cc73dr135,lpf36b7cc73dr152,lpf36b7cc73dr140],[360,136612751400,157419475200,818699865840,5847558278730,4614076906920,3600,165919633920,1017171452500,1572625413740,1738267083350,-756646165080,174310999200,43416401358,2087637877,3122653610140]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr114,lpf36b7cc73dr115,lpf36b7cc73dr100,lpf36b7cc73dr87,lpf36b7cc73dr88,lpf36b7cc73dr111,lpf36b7cc73dr105,lpf36b7cc73dr91,lpf36b7cc73dr92,lpf36b7cc73dr117,lpf36b7cc73dr137,lpf36b7cc73dr135,lpf36b7cc73dr153,lpf36b7cc73dr140],[800,303583892000,349821056000,1694074762580,13133749811200,10253504237600,8000,368710297600,2353164911200,3527197508620,3909207693600,-1681435922400,387357776000,99264409076,2087637877,7032014150400]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr114,lpf36b7cc73dr99,lpf36b7cc73dr54,lpf36b7cc73dr115,lpf36b7cc73dr100,lpf36b7cc73dr87,lpf36b7cc73dr88,lpf36b7cc73dr156,lpf36b7cc73dr133,lpf36b7cc73dr92,lpf36b7cc73dr93,lpf36b7cc73dr117,lpf36b7cc73dr157,lpf36b7cc73dr137],[1,379479865,437276320,4882406369,28533239262,13920258132,2062696310,12816880297,10,195568191,771678031,1682154661,13388301675,-2091200170,115221968,484197220]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr114,lpf36b7cc73dr99,lpf36b7cc73dr54,lpf36b7cc73dr115,lpf36b7cc73dr100,lpf36b7cc73dr87,lpf36b7cc73dr156,lpf36b7cc73dr133,lpf36b7cc73dr92,lpf36b7cc73dr93,lpf36b7cc73dr117,lpf36b7cc73dr157,lpf36b7cc73dr112,lpf36b7cc73dr113],[1,379479865,437276320,4882406369,28533239262,13920258132,2062696310,12816880297,195568191,771678031,1682154661,13388301675,-2091200170,115221968,10,484197220]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr114,lpf36b7cc73dr99,lpf36b7cc73dr54,lpf36b7cc73dr100,lpf36b7cc73dr87,lpf36b7cc73dr88,lpf36b7cc73dr156,lpf36b7cc73dr91,lpf36b7cc73dr92,lpf36b7cc73dr158,lpf36b7cc73dr155,lpf36b7cc73dr159,lpf36b7cc73dr157,lpf36b7cc73dr160],[2,758959730,874552640,13143759745,6599983948,4897070651,25633760594,20,391136382,27840516264,5679343415,1543356062,23689891226,-4182400340,230443936,968394440]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr114,lpf36b7cc73dr99,lpf36b7cc73dr54,lpf36b7cc73dr115,lpf36b7cc73dr100,lpf36b7cc73dr87,lpf36b7cc73dr88,lpf36b7cc73dr133,lpf36b7cc73dr92,lpf36b7cc73dr93,lpf36b7cc73dr159,lpf36b7cc73dr161,lpf36b7cc73dr157,lpf36b7cc73dr160],[1,379479865,437276320,5403921545,31662330318,15484803660,107014400,12816880297,10,1553950795,508745515,14952847203,-2351957758,65189397,115221968,484197220]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr114,lpf36b7cc73dr54,lpf36b7cc73dr115,lpf36b7cc73dr100,lpf36b7cc73dr87,lpf36b7cc73dr88,lpf36b7cc73dr136,lpf36b7cc73dr109,lpf36b7cc73dr91,lpf36b7cc73dr159,lpf36b7cc73dr161,lpf36b7cc73dr110,lpf36b7cc73dr138,lpf36b7cc73dr160],[12,4553758380,5247315840,25498800528,95793182608,44683938060,153802563564,120,105480212256,40989378570,125300932796,-50037641105,1243160636,35458724106,124127621796,5810366640]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr114,lpf36b7cc73dr99,lpf36b7cc73dr54,lpf36b7cc73dr115,lpf36b7cc73dr100,lpf36b7cc73dr87,lpf36b7cc73dr88,lpf36b7cc73dr136,lpf36b7cc73dr109,lpf36b7cc73dr93,lpf36b7cc73dr159,lpf36b7cc73dr110,lpf36b7cc73dr139,lpf36b7cc73dr160],[2,758959730,874552640,6538234945,45625674020,30633216054,1231519830,25633760594,20,3107901590,6831563095,26903740146,-4203589806,5909787351,310790159,968394440]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr114,lpf36b7cc73dr54,lpf36b7cc73dr115,lpf36b7cc73dr87,lpf36b7cc73dr88,lpf36b7cc73dr136,lpf36b7cc73dr111,lpf36b7cc73dr105,lpf36b7cc73dr91,lpf36b7cc73dr92,lpf36b7cc73dr93,lpf36b7cc73dr159,lpf36b7cc73dr146,lpf36b7cc73dr160],[2,758959730,874552640,23225500960,19755561289,25633760594,20,9323704770,921775744,13663126190,4661851585,13663126190,2040527426,-4203589806,310790159,968394440]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr114,lpf36b7cc73dr54,lpf36b7cc73dr115,lpf36b7cc73dr100,lpf36b7cc73dr87,lpf36b7cc73dr88,lpf36b7cc73dr109,lpf36b7cc73dr91,lpf36b7cc73dr93,lpf36b7cc73dr159,lpf36b7cc73dr110,lpf36b7cc73dr132,lpf36b7cc73dr148,lpf36b7cc73dr160],[2,758959730,874552640,33194067660,27847746229,2785470625,25633760594,20,6831563095,2785469825,17580035376,-4203589806,5909787351,4661852385,310790159,968394440]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr114,lpf36b7cc73dr54,lpf36b7cc73dr115,lpf36b7cc73dr87,lpf36b7cc73dr88,lpf36b7cc73dr136,lpf36b7cc73dr111,lpf36b7cc73dr105,lpf36b7cc73dr91,lpf36b7cc73dr92,lpf36b7cc73dr159,lpf36b7cc73dr161,lpf36b7cc73dr134,lpf36b7cc73dr160],[100,37947986500,43727632000,646903250910,877563565215,1281688029700,1000,775562083970,46088787200,61575991500,654568341995,372366150500,-192861025410,3463692978,10343968483,48419722000]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr114,lpf36b7cc73dr54,lpf36b7cc73dr115,lpf36b7cc73dr87,lpf36b7cc73dr88,lpf36b7cc73dr136,lpf36b7cc73dr111,lpf36b7cc73dr105,lpf36b7cc73dr91,lpf36b7cc73dr92,lpf36b7cc73dr159,lpf36b7cc73dr161,lpf36b7cc73dr135,lpf36b7cc73dr160],[240,91075167600,104946316800,1676695423980,2240624146795,3076051271280,2400,2109604245120,110613089280,147782379600,1560620052305,893678761200,-483554397950,4175275754,31031905449,116207332800]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr114,lpf36b7cc73dr99,lpf36b7cc73dr54,lpf36b7cc73dr100,lpf36b7cc73dr87,lpf36b7cc73dr88,lpf36b7cc73dr156,lpf36b7cc73dr91,lpf36b7cc73dr92,lpf36b7cc73dr158,lpf36b7cc73dr155,lpf36b7cc73dr162,lpf36b7cc73dr157,lpf36b7cc73dr160],[2,758959730,874552640,13143759745,6599983948,4897070651,25633760594,20,391136382,27840516264,5679343415,1543356062,23689891226,4182400340,230443936,968394440]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr114,lpf36b7cc73dr99,lpf36b7cc73dr54,lpf36b7cc73dr115,lpf36b7cc73dr100,lpf36b7cc73dr87,lpf36b7cc73dr88,lpf36b7cc73dr133,lpf36b7cc73dr92,lpf36b7cc73dr93,lpf36b7cc73dr162,lpf36b7cc73dr161,lpf36b7cc73dr157,lpf36b7cc73dr160],[1,379479865,437276320,5403921545,31662330318,15484803660,107014400,12816880297,10,1553950795,508745515,14952847203,2351957758,65189397,115221968,484197220]⟩]
+private theorem lpf36b7cc73dk12:FQ.allOk 15 lpf36b7cc73dc12=true:=by decide +kernel
+@[reducible] private noncomputable def lpf36b7cc73dc13:List FQ.C:=[⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr114,lpf36b7cc73dr54,lpf36b7cc73dr115,lpf36b7cc73dr100,lpf36b7cc73dr87,lpf36b7cc73dr88,lpf36b7cc73dr136,lpf36b7cc73dr109,lpf36b7cc73dr91,lpf36b7cc73dr162,lpf36b7cc73dr161,lpf36b7cc73dr110,lpf36b7cc73dr138,lpf36b7cc73dr160],[12,4553758380,5247315840,25498800528,95793182608,44683938060,153802563564,120,105480212256,40989378570,125300932796,50037641105,1243160636,35458724106,124127621796,5810366640]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr114,lpf36b7cc73dr99,lpf36b7cc73dr54,lpf36b7cc73dr115,lpf36b7cc73dr100,lpf36b7cc73dr87,lpf36b7cc73dr88,lpf36b7cc73dr136,lpf36b7cc73dr109,lpf36b7cc73dr93,lpf36b7cc73dr162,lpf36b7cc73dr110,lpf36b7cc73dr139,lpf36b7cc73dr160],[2,758959730,874552640,6538234945,45625674020,30633216054,1231519830,25633760594,20,3107901590,6831563095,26903740146,4203589806,5909787351,310790159,968394440]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr114,lpf36b7cc73dr54,lpf36b7cc73dr115,lpf36b7cc73dr87,lpf36b7cc73dr88,lpf36b7cc73dr136,lpf36b7cc73dr111,lpf36b7cc73dr105,lpf36b7cc73dr91,lpf36b7cc73dr92,lpf36b7cc73dr93,lpf36b7cc73dr162,lpf36b7cc73dr146,lpf36b7cc73dr160],[2,758959730,874552640,23225500960,19755561289,25633760594,20,9323704770,921775744,13663126190,4661851585,13663126190,2040527426,4203589806,310790159,968394440]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr114,lpf36b7cc73dr54,lpf36b7cc73dr115,lpf36b7cc73dr100,lpf36b7cc73dr87,lpf36b7cc73dr88,lpf36b7cc73dr109,lpf36b7cc73dr91,lpf36b7cc73dr93,lpf36b7cc73dr162,lpf36b7cc73dr110,lpf36b7cc73dr132,lpf36b7cc73dr148,lpf36b7cc73dr160],[2,758959730,874552640,33194067660,27847746229,2785470625,25633760594,20,6831563095,2785469825,17580035376,4203589806,5909787351,4661852385,310790159,968394440]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr114,lpf36b7cc73dr54,lpf36b7cc73dr115,lpf36b7cc73dr87,lpf36b7cc73dr88,lpf36b7cc73dr136,lpf36b7cc73dr111,lpf36b7cc73dr105,lpf36b7cc73dr91,lpf36b7cc73dr92,lpf36b7cc73dr162,lpf36b7cc73dr161,lpf36b7cc73dr134,lpf36b7cc73dr160],[100,37947986500,43727632000,646903250910,877563565215,1281688029700,1000,775562083970,46088787200,61575991500,654568341995,372366150500,192861025410,3463692978,10343968483,48419722000]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr114,lpf36b7cc73dr54,lpf36b7cc73dr115,lpf36b7cc73dr87,lpf36b7cc73dr88,lpf36b7cc73dr136,lpf36b7cc73dr111,lpf36b7cc73dr105,lpf36b7cc73dr91,lpf36b7cc73dr92,lpf36b7cc73dr162,lpf36b7cc73dr161,lpf36b7cc73dr135,lpf36b7cc73dr160],[240,91075167600,104946316800,1676695423980,2240624146795,3076051271280,2400,2109604245120,110613089280,147782379600,1560620052305,893678761200,483554397950,4175275754,31031905449,116207332800]⟩,⟨[lpf36b7cc73dr85,lpf36b7cc73dr86,lpf36b7cc73dr114,lpf36b7cc73dr123,lpf36b7cc73dr87,lpf36b7cc73dr88,lpf36b7cc73dr89,lpf36b7cc73dr90,lpf36b7cc73dr91,lpf36b7cc73dr120,lpf36b7cc73dr128,lpf36b7cc73dr124,lpf36b7cc73dr125,lpf36b7cc73dr157,lpf36b7cc73dr163,lpf36b7cc73dr164],[2,758959730,874552640,691337008,25633760594,20,391136382,22082966766,20075899308,9054247470,3415781543,968394440,12523319838,230443936,10724279936,1152219680]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr166,lpf36b7cc73dr14,lpf36b7cc73dr54,lpf36b7cc73dr87,lpf36b7cc73dr101,lpf36b7cc73dr95,lpf36b7cc73dr89,lpf36b7cc73dr75,lpf36b7cc73dr109,lpf36b7cc73dr167,lpf36b7cc73dr112,lpf36b7cc73dr168,lpf36b7cc73dr117,lpf36b7cc73dr169,lpf36b7cc73dr170],[2,874552640,16161093448,16489765906,22881650392,2752110202,20,621580318,11819574702,921775744,758959730,24280855712,38080544244,280366885,16415236392,968394440]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr166,lpf36b7cc73dr99,lpf36b7cc73dr54,lpf36b7cc73dr87,lpf36b7cc73dr101,lpf36b7cc73dr95,lpf36b7cc73dr89,lpf36b7cc73dr75,lpf36b7cc73dr109,lpf36b7cc73dr168,lpf36b7cc73dr117,lpf36b7cc73dr169,lpf36b7cc73dr171,lpf36b7cc73dr172,lpf36b7cc73dr170],[2,874552640,16161093448,328672458,22881650392,2752110202,20,621580318,11819574702,921775744,21919450796,280366885,16415236392,24280855712,-758959730,968394440]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr166,lpf36b7cc73dr99,lpf36b7cc73dr54,lpf36b7cc73dr87,lpf36b7cc73dr101,lpf36b7cc73dr95,lpf36b7cc73dr89,lpf36b7cc73dr75,lpf36b7cc73dr109,lpf36b7cc73dr168,lpf36b7cc73dr117,lpf36b7cc73dr169,lpf36b7cc73dr173,lpf36b7cc73dr174,lpf36b7cc73dr170],[6,2623657920,48483280344,986017374,68644951176,8256330606,60,1864740954,35458724106,2765327232,65758352388,841100655,49245709176,-72083607406,758959730,2905183320]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr166,lpf36b7cc73dr14,lpf36b7cc73dr54,lpf36b7cc73dr87,lpf36b7cc73dr101,lpf36b7cc73dr95,lpf36b7cc73dr89,lpf36b7cc73dr75,lpf36b7cc73dr109,lpf36b7cc73dr168,lpf36b7cc73dr117,lpf36b7cc73dr169,lpf36b7cc73dr175,lpf36b7cc73dr176,lpf36b7cc73dr170],[2,874552640,16161093448,16489765906,22881650392,2752110202,20,621580318,11819574702,921775744,38080544244,280366885,16415236392,23521895982,758959730,968394440]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr99,lpf36b7cc73dr14,lpf36b7cc73dr87,lpf36b7cc73dr101,lpf36b7cc73dr95,lpf36b7cc73dr89,lpf36b7cc73dr75,lpf36b7cc73dr109,lpf36b7cc73dr167,lpf36b7cc73dr112,lpf36b7cc73dr168,lpf36b7cc73dr177,lpf36b7cc73dr159,lpf36b7cc73dr96,lpf36b7cc73dr170],[2,16489765906,16086563934,22881650392,2752110202,20,621580318,11819574702,921775744,758959730,7865619320,21590778338,16415236392,280366885,874552640,968394440]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr86,lpf36b7cc73dr99,lpf36b7cc73dr14,lpf36b7cc73dr100,lpf36b7cc73dr87,lpf36b7cc73dr101,lpf36b7cc73dr95,lpf36b7cc73dr89,lpf36b7cc73dr111,lpf36b7cc73dr178,lpf36b7cc73dr168,lpf36b7cc73dr179,lpf36b7cc73dr180,lpf36b7cc73dr181,lpf36b7cc73dr182],[2,758959730,16489765906,8694267069,9583673297,23442384162,2191376432,20,621580318,921775744,6831563095,21590778338,560733770,9308576802,874552640,968394440]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr86,lpf36b7cc73dr166,lpf36b7cc73dr99,lpf36b7cc73dr14,lpf36b7cc73dr87,lpf36b7cc73dr101,lpf36b7cc73dr95,lpf36b7cc73dr89,lpf36b7cc73dr168,lpf36b7cc73dr180,lpf36b7cc73dr183,lpf36b7cc73dr184,lpf36b7cc73dr185,lpf36b7cc73dr127,lpf36b7cc73dr102],[2,758959730,874552640,32905002298,16086563934,22881650392,2752110202,20,621580318,21590778338,9308576802,280366885,968394440,16415236392,11819574702,921775744]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr86,lpf36b7cc73dr166,lpf36b7cc73dr54,lpf36b7cc73dr87,lpf36b7cc73dr101,lpf36b7cc73dr95,lpf36b7cc73dr89,lpf36b7cc73dr111,lpf36b7cc73dr168,lpf36b7cc73dr180,lpf36b7cc73dr186,lpf36b7cc73dr187,lpf36b7cc73dr188,lpf36b7cc73dr127,lpf36b7cc73dr189],[2,758959730,874552640,81642425586,6593485472,19040275122,20,621580318,921775744,38080544244,9308576802,-3791674345,968394440,32703401312,13663126190,48864494760]⟩]
+private theorem lpf36b7cc73dk13:FQ.allOk 15 lpf36b7cc73dc13=true:=by decide +kernel
+@[reducible] private noncomputable def lpf36b7cc73dc14:List FQ.C:=[⟨[lpf36b7cc73dr165,lpf36b7cc73dr166,lpf36b7cc73dr99,lpf36b7cc73dr14,lpf36b7cc73dr87,lpf36b7cc73dr95,lpf36b7cc73dr89,lpf36b7cc73dr190,lpf36b7cc73dr75,lpf36b7cc73dr109,lpf36b7cc73dr191,lpf36b7cc73dr90,lpf36b7cc73dr167,lpf36b7cc73dr112,lpf36b7cc73dr168,lpf36b7cc73dr169,lpf36b7cc73dr192],[4,1749105280,10962650214,21359536340,51267521188,40,1243160627,9,7126488057,1843551488,9,16512661320,1517919460,37553270544,65198438283,27326252344,1936788880]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr166,lpf36b7cc73dr99,lpf36b7cc73dr54,lpf36b7cc73dr193,lpf36b7cc73dr87,lpf36b7cc73dr101,lpf36b7cc73dr95,lpf36b7cc73dr89,lpf36b7cc73dr111,lpf36b7cc73dr191,lpf36b7cc73dr167,lpf36b7cc73dr112,lpf36b7cc73dr168,lpf36b7cc73dr194,lpf36b7cc73dr195,lpf36b7cc73dr192],[30,13118289600,390153529248,122491426996,79421496578,293979046704,90527362206,300,9323704770,13826636160,68315630950,11384395950,167229998976,181054634412,14302441263,147737127528,14525916600]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr166,lpf36b7cc73dr99,lpf36b7cc73dr54,lpf36b7cc73dr193,lpf36b7cc73dr87,lpf36b7cc73dr101,lpf36b7cc73dr95,lpf36b7cc73dr89,lpf36b7cc73dr111,lpf36b7cc73dr191,lpf36b7cc73dr167,lpf36b7cc73dr112,lpf36b7cc73dr168,lpf36b7cc73dr117,lpf36b7cc73dr195,lpf36b7cc73dr170],[30,13118289600,390153529248,122491426996,79421496578,293979046704,90527362206,300,9323704770,13826636160,68315630950,11384395950,167229998976,181054634412,28828357863,147737127528,14525916600]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr166,lpf36b7cc73dr99,lpf36b7cc73dr54,lpf36b7cc73dr193,lpf36b7cc73dr87,lpf36b7cc73dr101,lpf36b7cc73dr95,lpf36b7cc73dr89,lpf36b7cc73dr111,lpf36b7cc73dr191,lpf36b7cc73dr168,lpf36b7cc73dr117,lpf36b7cc73dr195,lpf36b7cc73dr171,lpf36b7cc73dr172,lpf36b7cc73dr170],[30,13118289600,390153529248,122491426996,79421496578,293979046704,90527362206,300,9323704770,13826636160,68315630950,181054634412,28828357863,147737127528,167229998976,-11384395950,14525916600]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr166,lpf36b7cc73dr99,lpf36b7cc73dr54,lpf36b7cc73dr193,lpf36b7cc73dr87,lpf36b7cc73dr101,lpf36b7cc73dr95,lpf36b7cc73dr89,lpf36b7cc73dr111,lpf36b7cc73dr191,lpf36b7cc73dr168,lpf36b7cc73dr117,lpf36b7cc73dr195,lpf36b7cc73dr173,lpf36b7cc73dr174,lpf36b7cc73dr170],[30,13118289600,390153529248,122491426996,79421496578,293979046704,90527362206,300,9323704770,13826636160,68315630950,181054634412,28828357863,147737127528,-163435200326,3794798650,14525916600]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr166,lpf36b7cc73dr99,lpf36b7cc73dr54,lpf36b7cc73dr193,lpf36b7cc73dr87,lpf36b7cc73dr101,lpf36b7cc73dr95,lpf36b7cc73dr89,lpf36b7cc73dr111,lpf36b7cc73dr191,lpf36b7cc73dr168,lpf36b7cc73dr117,lpf36b7cc73dr195,lpf36b7cc73dr175,lpf36b7cc73dr176,lpf36b7cc73dr170],[30,13118289600,390153529248,122491426996,79421496578,293979046704,90527362206,300,9323704770,13826636160,68315630950,181054634412,28828357863,147737127528,155845603026,11384395950,14525916600]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr166,lpf36b7cc73dr99,lpf36b7cc73dr14,lpf36b7cc73dr87,lpf36b7cc73dr95,lpf36b7cc73dr190,lpf36b7cc73dr75,lpf36b7cc73dr109,lpf36b7cc73dr191,lpf36b7cc73dr167,lpf36b7cc73dr112,lpf36b7cc73dr168,lpf36b7cc73dr177,lpf36b7cc73dr196,lpf36b7cc73dr162,lpf36b7cc73dr170],[1,437276320,3362242867,6354327485,12816880297,10,310790159,4977416874,460887872,310790159,379479865,1313593923,15988819414,5588402459,7857647211,1169424426,484197220]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr166,lpf36b7cc73dr99,lpf36b7cc73dr14,lpf36b7cc73dr87,lpf36b7cc73dr95,lpf36b7cc73dr190,lpf36b7cc73dr75,lpf36b7cc73dr109,lpf36b7cc73dr191,lpf36b7cc73dr167,lpf36b7cc73dr112,lpf36b7cc73dr168,lpf36b7cc73dr177,lpf36b7cc73dr196,lpf36b7cc73dr197,lpf36b7cc73dr170],[1,437276320,3362242867,6354327485,12816880297,10,310790159,4977416874,460887872,310790159,379479865,1313593923,15988819414,5588402459,7857647211,1169424426,484197220]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr166,lpf36b7cc73dr99,lpf36b7cc73dr14,lpf36b7cc73dr87,lpf36b7cc73dr95,lpf36b7cc73dr190,lpf36b7cc73dr75,lpf36b7cc73dr109,lpf36b7cc73dr191,lpf36b7cc73dr167,lpf36b7cc73dr112,lpf36b7cc73dr168,lpf36b7cc73dr177,lpf36b7cc73dr196,lpf36b7cc73dr198,lpf36b7cc73dr170],[1,437276320,3362242867,6354327485,12816880297,10,310790159,4977416874,460887872,310790159,379479865,1313593923,15988819414,5588402459,7857647211,1169424426,484197220]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr86,lpf36b7cc73dr99,lpf36b7cc73dr54,lpf36b7cc73dr87,lpf36b7cc73dr101,lpf36b7cc73dr95,lpf36b7cc73dr89,lpf36b7cc73dr75,lpf36b7cc73dr109,lpf36b7cc73dr112,lpf36b7cc73dr168,lpf36b7cc73dr179,lpf36b7cc73dr96,lpf36b7cc73dr199,lpf36b7cc73dr200,lpf36b7cc73dr184],[1,379479865,7800179839,444703114,11721192081,1095688216,10,310790159,5909787351,460887872,11760947991,11240092283,280366885,437276320,4103809098,4103809098,484197220]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr86,lpf36b7cc73dr99,lpf36b7cc73dr54,lpf36b7cc73dr87,lpf36b7cc73dr101,lpf36b7cc73dr95,lpf36b7cc73dr89,lpf36b7cc73dr75,lpf36b7cc73dr109,lpf36b7cc73dr112,lpf36b7cc73dr168,lpf36b7cc73dr179,lpf36b7cc73dr201,lpf36b7cc73dr199,lpf36b7cc73dr202,lpf36b7cc73dr187],[1,379479865,7800179839,444703114,11721192081,1095688216,10,310790159,5909787351,460887872,11760947991,11240092283,280366885,437276320,4103809098,4103809098,484197220]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr86,lpf36b7cc73dr99,lpf36b7cc73dr54,lpf36b7cc73dr87,lpf36b7cc73dr101,lpf36b7cc73dr95,lpf36b7cc73dr89,lpf36b7cc73dr75,lpf36b7cc73dr109,lpf36b7cc73dr168,lpf36b7cc73dr179,lpf36b7cc73dr180,lpf36b7cc73dr201,lpf36b7cc73dr199,lpf36b7cc73dr203,lpf36b7cc73dr187],[1,379479865,7800179839,444703114,11721192081,1095688216,10,310790159,5909787351,460887872,11240092283,280366885,4654288401,437276320,4103809098,4103809098,484197220]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr99,lpf36b7cc73dr87,lpf36b7cc73dr95,lpf36b7cc73dr89,lpf36b7cc73dr111,lpf36b7cc73dr90,lpf36b7cc73dr178,lpf36b7cc73dr167,lpf36b7cc73dr168,lpf36b7cc73dr204,lpf36b7cc73dr179,lpf36b7cc73dr205,lpf36b7cc73dr206,lpf36b7cc73dr171,lpf36b7cc73dr207,lpf36b7cc73dr199],[1,9858615571,12816880297,10,310790159,460887872,2347257639,2242152728,379479865,9181656551,155881207,593635888,2371704735,437276320,1347874504,484197220,1405670760]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr86,lpf36b7cc73dr54,lpf36b7cc73dr193,lpf36b7cc73dr101,lpf36b7cc73dr95,lpf36b7cc73dr89,lpf36b7cc73dr111,lpf36b7cc73dr191,lpf36b7cc73dr112,lpf36b7cc73dr168,lpf36b7cc73dr208,lpf36b7cc73dr209,lpf36b7cc73dr210,lpf36b7cc73dr159,lpf36b7cc73dr96,lpf36b7cc73dr170],[6,2276879190,298151315780,25501747570,50527339894,60,1864740954,2765327232,13663126190,76777959002,127428603676,13186970944,114022095992,-52351844704,28570090771,2623657920,2905183320]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr86,lpf36b7cc73dr166,lpf36b7cc73dr54,lpf36b7cc73dr193,lpf36b7cc73dr87,lpf36b7cc73dr95,lpf36b7cc73dr89,lpf36b7cc73dr111,lpf36b7cc73dr191,lpf36b7cc73dr112,lpf36b7cc73dr168,lpf36b7cc73dr208,lpf36b7cc73dr210,lpf36b7cc73dr183,lpf36b7cc73dr184,lpf36b7cc73dr211],[12,4553758380,5247315840,241268927380,59648439276,17289888272,120,3729481908,5530654464,27326252380,254610597792,136512639292,68256337646,-155231029302,27554039527,5810366640,160226963818]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr86,lpf36b7cc73dr166,lpf36b7cc73dr99,lpf36b7cc73dr14,lpf36b7cc73dr87,lpf36b7cc73dr95,lpf36b7cc73dr89,lpf36b7cc73dr111,lpf36b7cc73dr168,lpf36b7cc73dr210,lpf36b7cc73dr180,lpf36b7cc73dr183,lpf36b7cc73dr184,lpf36b7cc73dr185,lpf36b7cc73dr127,lpf36b7cc73dr212],[1,379479865,437276320,17828556250,16299612573,12816880297,10,310790159,460887872,16299609573,4128165303,12910619007,-547844108,484197220,15087893701,6831563095,4128165303]⟩]
+private theorem lpf36b7cc73dk14:FQ.allOk 16 lpf36b7cc73dc14=true:=by decide +kernel
+@[reducible] private noncomputable def lpf36b7cc73dc15:List FQ.C:=[⟨[lpf36b7cc73dr165,lpf36b7cc73dr86,lpf36b7cc73dr166,lpf36b7cc73dr99,lpf36b7cc73dr54,lpf36b7cc73dr87,lpf36b7cc73dr101,lpf36b7cc73dr95,lpf36b7cc73dr89,lpf36b7cc73dr111,lpf36b7cc73dr112,lpf36b7cc73dr168,lpf36b7cc73dr210,lpf36b7cc73dr183,lpf36b7cc73dr184,lpf36b7cc73dr127,lpf36b7cc73dr213],[10,3794798650,4372763200,130051176416,18058598682,97993015568,30175787402,100,3107901590,4608878720,51948534342,60351544804,-49245709176,9609452621,4841972200,68315630950,49245709176]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr86,lpf36b7cc73dr166,lpf36b7cc73dr99,lpf36b7cc73dr54,lpf36b7cc73dr87,lpf36b7cc73dr101,lpf36b7cc73dr95,lpf36b7cc73dr89,lpf36b7cc73dr75,lpf36b7cc73dr112,lpf36b7cc73dr168,lpf36b7cc73dr210,lpf36b7cc73dr183,lpf36b7cc73dr184,lpf36b7cc73dr97,lpf36b7cc73dr214],[10,3794798650,4372763200,130051176416,18058598682,97993015568,30175787402,100,3107901590,68315630950,51948534342,60351544804,-49245709176,9609452621,4841972200,4608878720,49245709176]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr86,lpf36b7cc73dr99,lpf36b7cc73dr54,lpf36b7cc73dr193,lpf36b7cc73dr87,lpf36b7cc73dr101,lpf36b7cc73dr95,lpf36b7cc73dr89,lpf36b7cc73dr111,lpf36b7cc73dr191,lpf36b7cc73dr112,lpf36b7cc73dr168,lpf36b7cc73dr210,lpf36b7cc73dr215,lpf36b7cc73dr96,lpf36b7cc73dr216],[30,11384395950,390153529248,122491426996,79421496578,293979046704,90527362206,300,9323704770,13826636160,68315630950,155845603026,181054634412,-147737127528,28828357863,13118289600,14525916600]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr86,lpf36b7cc73dr166,lpf36b7cc73dr123,lpf36b7cc73dr54,lpf36b7cc73dr193,lpf36b7cc73dr101,lpf36b7cc73dr95,lpf36b7cc73dr89,lpf36b7cc73dr111,lpf36b7cc73dr191,lpf36b7cc73dr112,lpf36b7cc73dr168,lpf36b7cc73dr210,lpf36b7cc73dr186,lpf36b7cc73dr187,lpf36b7cc73dr217],[6,2276879190,2623657920,39560912832,377273141444,192271727338,76901281782,60,1864740954,2765327232,13663126190,383943976650,153802545564,-205934853528,35163576243,2905183320,293979046704]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr86,lpf36b7cc73dr166,lpf36b7cc73dr99,lpf36b7cc73dr14,lpf36b7cc73dr87,lpf36b7cc73dr95,lpf36b7cc73dr89,lpf36b7cc73dr111,lpf36b7cc73dr105,lpf36b7cc73dr191,lpf36b7cc73dr210,lpf36b7cc73dr180,lpf36b7cc73dr186,lpf36b7cc73dr187,lpf36b7cc73dr188,lpf36b7cc73dr218],[1,379479865,437276320,19040272122,3000,12816880297,10,310790159,460887872,42067265624,16299609573,4128165303,12910619007,-547844108,484197220,15087893701,20427774876]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr86,lpf36b7cc73dr166,lpf36b7cc73dr99,lpf36b7cc73dr14,lpf36b7cc73dr87,lpf36b7cc73dr95,lpf36b7cc73dr89,lpf36b7cc73dr111,lpf36b7cc73dr112,lpf36b7cc73dr168,lpf36b7cc73dr210,lpf36b7cc73dr186,lpf36b7cc73dr187,lpf36b7cc73dr127,lpf36b7cc73dr219,lpf36b7cc73dr220],[8,3035838920,3498210560,21925300392,130396900584,102535042376,80,2486321272,3687102976,17418197552,130396876584,-27326252380,10705140837,3873577760,54652504760,27326252380,60351574804]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr86,lpf36b7cc73dr166,lpf36b7cc73dr99,lpf36b7cc73dr54,lpf36b7cc73dr87,lpf36b7cc73dr101,lpf36b7cc73dr95,lpf36b7cc73dr89,lpf36b7cc73dr75,lpf36b7cc73dr112,lpf36b7cc73dr168,lpf36b7cc73dr210,lpf36b7cc73dr186,lpf36b7cc73dr187,lpf36b7cc73dr97,lpf36b7cc73dr214],[10,3794798650,4372763200,130051176416,18058598682,97993015568,30175787402,100,3107901590,68315630950,51948534342,60351544804,-49245709176,9609452621,4841972200,4608878720,49245709176]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr86,lpf36b7cc73dr123,lpf36b7cc73dr54,lpf36b7cc73dr87,lpf36b7cc73dr95,lpf36b7cc73dr190,lpf36b7cc73dr191,lpf36b7cc73dr168,lpf36b7cc73dr210,lpf36b7cc73dr221,lpf36b7cc73dr180,lpf36b7cc73dr222,lpf36b7cc73dr96,lpf36b7cc73dr223,lpf36b7cc73dr224,lpf36b7cc73dr225],[3,1138439595,24712513337,176022455802,38450640891,30,586704573,5679343415,45125083718,-3364309322,43529214347,7234246559,-6273600510,1311828960,345665904,1452591660,39023280078]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr86,lpf36b7cc73dr99,lpf36b7cc73dr14,lpf36b7cc73dr87,lpf36b7cc73dr95,lpf36b7cc73dr168,lpf36b7cc73dr210,lpf36b7cc73dr180,lpf36b7cc73dr222,lpf36b7cc73dr96,lpf36b7cc73dr223,lpf36b7cc73dr224,lpf36b7cc73dr127,lpf36b7cc73dr226,lpf36b7cc73dr74,lpf36b7cc73dr227],[8,3035838920,49251552772,392728923432,102535042376,80,130396876584,27326252380,91886811968,24368267027,3498210560,5465250476,3873577760,36347797856,18173898928,2978929204,333614098604]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr86,lpf36b7cc73dr54,lpf36b7cc73dr87,lpf36b7cc73dr95,lpf36b7cc73dr168,lpf36b7cc73dr210,lpf36b7cc73dr228,lpf36b7cc73dr180,lpf36b7cc73dr222,lpf36b7cc73dr96,lpf36b7cc73dr223,lpf36b7cc73dr224,lpf36b7cc73dr229,lpf36b7cc73dr127,lpf36b7cc73dr226,lpf36b7cc73dr230],[4,1517919460,267487989720,51267521188,40,332686428012,6215803180,78471630108,344935280396,-91490896379,1749105280,1243160636,1936788880,93366276128,21152828132,3129091056,307471654348]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr86,lpf36b7cc73dr99,lpf36b7cc73dr14,lpf36b7cc73dr87,lpf36b7cc73dr95,lpf36b7cc73dr168,lpf36b7cc73dr210,lpf36b7cc73dr180,lpf36b7cc73dr222,lpf36b7cc73dr96,lpf36b7cc73dr223,lpf36b7cc73dr224,lpf36b7cc73dr229,lpf36b7cc73dr127,lpf36b7cc73dr226,lpf36b7cc73dr227],[1,379479865,8018274849,31217540205,12816880297,10,16299609573,1553950795,7762189991,1649660314,437276320,310790159,484197220,3723661505,5288207033,782272764,21221624048]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr86,lpf36b7cc73dr54,lpf36b7cc73dr87,lpf36b7cc73dr95,lpf36b7cc73dr190,lpf36b7cc73dr168,lpf36b7cc73dr210,lpf36b7cc73dr228,lpf36b7cc73dr180,lpf36b7cc73dr222,lpf36b7cc73dr96,lpf36b7cc73dr223,lpf36b7cc73dr224,lpf36b7cc73dr229,lpf36b7cc73dr127,lpf36b7cc73dr230],[8,3035838920,365222789652,102535042376,80,1564545528,495619666236,6173424248,98272802916,442672367368,-114337357717,3498210560,921775744,3873577760,140578459180,45434747320,390431025428]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr86,lpf36b7cc73dr99,lpf36b7cc73dr14,lpf36b7cc73dr87,lpf36b7cc73dr95,lpf36b7cc73dr168,lpf36b7cc73dr210,lpf36b7cc73dr180,lpf36b7cc73dr222,lpf36b7cc73dr96,lpf36b7cc73dr223,lpf36b7cc73dr224,lpf36b7cc73dr229,lpf36b7cc73dr127,lpf36b7cc73dr227,lpf36b7cc73dr231],[1,379479865,8018274849,31217540205,12816880297,10,16299609573,1553950795,7762189991,1649660314,437276320,310790159,484197220,3723661505,5288207033,21221624048,782272764]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr86,lpf36b7cc73dr99,lpf36b7cc73dr14,lpf36b7cc73dr87,lpf36b7cc73dr95,lpf36b7cc73dr190,lpf36b7cc73dr168,lpf36b7cc73dr210,lpf36b7cc73dr180,lpf36b7cc73dr222,lpf36b7cc73dr96,lpf36b7cc73dr224,lpf36b7cc73dr229,lpf36b7cc73dr127,lpf36b7cc73dr227,lpf36b7cc73dr232],[1,379479865,9261435485,6665117644,12816880297,10,310790159,16299609573,310790159,5275868719,717289837,437276320,484197220,6209982777,5909787351,7546857052,460887872]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr86,lpf36b7cc73dr87,lpf36b7cc73dr95,lpf36b7cc73dr75,lpf36b7cc73dr118,lpf36b7cc73dr168,lpf36b7cc73dr233,lpf36b7cc73dr210,lpf36b7cc73dr180,lpf36b7cc73dr222,lpf36b7cc73dr96,lpf36b7cc73dr223,lpf36b7cc73dr224,lpf36b7cc73dr214,lpf36b7cc73dr234,lpf36b7cc73dr235],[4,1517919460,51267521188,40,18801262037,2351566095,62846872197,40839531575,91102299372,37463626048,-14622982792,1749105280,1243160636,1936788880,37632098533,60369551046,3129091056]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr86,lpf36b7cc73dr115,lpf36b7cc73dr87,lpf36b7cc73dr95,lpf36b7cc73dr190,lpf36b7cc73dr75,lpf36b7cc73dr118,lpf36b7cc73dr233,lpf36b7cc73dr210,lpf36b7cc73dr180,lpf36b7cc73dr222,lpf36b7cc73dr96,lpf36b7cc73dr223,lpf36b7cc73dr224,lpf36b7cc73dr234,lpf36b7cc73dr236],[3,1138439595,39445740303,38450640891,30,586704573,7584941829,9453088416,12616623644,40164905025,43826180677,-6273600510,1311828960,345665904,1452591660,72052474103,87917095202]⟩]
+private theorem lpf36b7cc73dk15:FQ.allOk 16 lpf36b7cc73dc15=true:=by decide +kernel
+@[reducible] private noncomputable def lpf36b7cc73dc16:List FQ.C:=[⟨[lpf36b7cc73dr165,lpf36b7cc73dr86,lpf36b7cc73dr99,lpf36b7cc73dr87,lpf36b7cc73dr95,lpf36b7cc73dr190,lpf36b7cc73dr75,lpf36b7cc73dr118,lpf36b7cc73dr168,lpf36b7cc73dr210,lpf36b7cc73dr228,lpf36b7cc73dr180,lpf36b7cc73dr222,lpf36b7cc73dr96,lpf36b7cc73dr223,lpf36b7cc73dr224,lpf36b7cc73dr237],[5,1897399325,97607756357,64084401485,50,977840955,12641569715,15755147360,65742900505,3858390155,12616623644,81454716891,-10456000850,2186381600,576109840,2420986100,39057658809]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr86,lpf36b7cc73dr54,lpf36b7cc73dr193,lpf36b7cc73dr87,lpf36b7cc73dr95,lpf36b7cc73dr109,lpf36b7cc73dr112,lpf36b7cc73dr168,lpf36b7cc73dr233,lpf36b7cc73dr221,lpf36b7cc73dr222,lpf36b7cc73dr96,lpf36b7cc73dr110,lpf36b7cc73dr224,lpf36b7cc73dr225,lpf36b7cc73dr238],[8,3035838920,87576234369,52846522833,102535042376,80,27326252380,33227723236,85871821257,17615507611,33025322424,-4382752864,3498210560,23639149404,3873577760,84065863330,2486321272]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr86,lpf36b7cc73dr54,lpf36b7cc73dr87,lpf36b7cc73dr95,lpf36b7cc73dr109,lpf36b7cc73dr168,lpf36b7cc73dr210,lpf36b7cc73dr180,lpf36b7cc73dr222,lpf36b7cc73dr96,lpf36b7cc73dr110,lpf36b7cc73dr239,lpf36b7cc73dr240,lpf36b7cc73dr224,lpf36b7cc73dr229,lpf36b7cc73dr241],[62,23527751630,76041225588,794646578414,620,211778455945,1086617019114,774769079818,1838104040498,-292684716866,27111131840,183203407881,516050697648,25871838217,30020227640,422170845198,32474686576]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr86,lpf36b7cc73dr99,lpf36b7cc73dr14,lpf36b7cc73dr87,lpf36b7cc73dr95,lpf36b7cc73dr109,lpf36b7cc73dr168,lpf36b7cc73dr210,lpf36b7cc73dr180,lpf36b7cc73dr222,lpf36b7cc73dr96,lpf36b7cc73dr110,lpf36b7cc73dr239,lpf36b7cc73dr224,lpf36b7cc73dr229,lpf36b7cc73dr242],[2,758959730,19144451288,32599225146,25633760594,20,6831563095,32599219146,4128165303,17564907408,-1095688216,874552640,5909787351,4128165303,968394440,17791291493,621580318]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr86,lpf36b7cc73dr123,lpf36b7cc73dr193,lpf36b7cc73dr87,lpf36b7cc73dr95,lpf36b7cc73dr109,lpf36b7cc73dr233,lpf36b7cc73dr210,lpf36b7cc73dr180,lpf36b7cc73dr222,lpf36b7cc73dr96,lpf36b7cc73dr110,lpf36b7cc73dr243,lpf36b7cc73dr244,lpf36b7cc73dr224,lpf36b7cc73dr125],[12,4553758380,66092353115,3694559490,153802563564,120,40989378570,61254803302,161422440876,133677129356,-25221538836,5247315840,35458724106,93746927907,1864740954,5810366640,326637061863]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr86,lpf36b7cc73dr99,lpf36b7cc73dr54,lpf36b7cc73dr87,lpf36b7cc73dr95,lpf36b7cc73dr109,lpf36b7cc73dr168,lpf36b7cc73dr233,lpf36b7cc73dr210,lpf36b7cc73dr180,lpf36b7cc73dr222,lpf36b7cc73dr96,lpf36b7cc73dr110,lpf36b7cc73dr245,lpf36b7cc73dr246,lpf36b7cc73dr224],[2,758959730,19112636552,37791855648,25633760594,20,6831563095,70391074794,19112631372,52998472696,38854996706,-7311491396,874552640,5909787351,7447323010,621580318,968394440]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr86,lpf36b7cc73dr166,lpf36b7cc73dr99,lpf36b7cc73dr54,lpf36b7cc73dr87,lpf36b7cc73dr95,lpf36b7cc73dr190,lpf36b7cc73dr191,lpf36b7cc73dr168,lpf36b7cc73dr233,lpf36b7cc73dr210,lpf36b7cc73dr221,lpf36b7cc73dr180,lpf36b7cc73dr198,lpf36b7cc73dr223,lpf36b7cc73dr170],[3,1138439595,1311828960,27318526767,19929335490,38450640891,30,586704573,5679343415,45125083718,13007760026,35658970756,4505934269,33249766611,6273600510,345665904,1452591660]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr86,lpf36b7cc73dr166,lpf36b7cc73dr99,lpf36b7cc73dr54,lpf36b7cc73dr87,lpf36b7cc73dr95,lpf36b7cc73dr109,lpf36b7cc73dr168,lpf36b7cc73dr210,lpf36b7cc73dr221,lpf36b7cc73dr180,lpf36b7cc73dr198,lpf36b7cc73dr110,lpf36b7cc73dr239,lpf36b7cc73dr240,lpf36b7cc73dr170],[6,2276879190,2623657920,32474696936,103735291576,76901281782,60,20494689285,71634223430,19456417136,32474681396,66838564678,12610769418,17729362053,10132712366,932370477,2905183320]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr86,lpf36b7cc73dr166,lpf36b7cc73dr87,lpf36b7cc73dr95,lpf36b7cc73dr109,lpf36b7cc73dr168,lpf36b7cc73dr233,lpf36b7cc73dr210,lpf36b7cc73dr221,lpf36b7cc73dr228,lpf36b7cc73dr180,lpf36b7cc73dr198,lpf36b7cc73dr110,lpf36b7cc73dr243,lpf36b7cc73dr244,lpf36b7cc73dr170],[6,2276879190,2623657920,76901281782,60,20494689285,64245073370,3155600384,143096382,16506820251,12812260761,66838564678,12610769418,17729362053,13827287396,932370477,2905183320]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr86,lpf36b7cc73dr166,lpf36b7cc73dr99,lpf36b7cc73dr54,lpf36b7cc73dr87,lpf36b7cc73dr95,lpf36b7cc73dr109,lpf36b7cc73dr168,lpf36b7cc73dr233,lpf36b7cc73dr210,lpf36b7cc73dr180,lpf36b7cc73dr198,lpf36b7cc73dr110,lpf36b7cc73dr245,lpf36b7cc73dr246,lpf36b7cc73dr170],[2,758959730,874552640,19112636552,37791855648,25633760594,20,6831563095,70391074794,19112631372,52998472696,38854996706,7311491396,5909787351,7447323010,621580318,968394440]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr86,lpf36b7cc73dr166,lpf36b7cc73dr99,lpf36b7cc73dr54,lpf36b7cc73dr87,lpf36b7cc73dr95,lpf36b7cc73dr190,lpf36b7cc73dr191,lpf36b7cc73dr168,lpf36b7cc73dr233,lpf36b7cc73dr210,lpf36b7cc73dr221,lpf36b7cc73dr180,lpf36b7cc73dr247,lpf36b7cc73dr223,lpf36b7cc73dr170],[3,1138439595,1311828960,27318526767,19929335490,38450640891,30,586704573,5679343415,45125083718,13007760026,35658970756,4505934269,33249766611,6273600510,345665904,1452591660]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr86,lpf36b7cc73dr166,lpf36b7cc73dr99,lpf36b7cc73dr54,lpf36b7cc73dr87,lpf36b7cc73dr95,lpf36b7cc73dr109,lpf36b7cc73dr168,lpf36b7cc73dr210,lpf36b7cc73dr221,lpf36b7cc73dr180,lpf36b7cc73dr247,lpf36b7cc73dr110,lpf36b7cc73dr239,lpf36b7cc73dr240,lpf36b7cc73dr170],[6,2276879190,2623657920,32474696936,103735291576,76901281782,60,20494689285,71634223430,19456417136,32474681396,66838564678,12610769418,17729362053,10132712366,932370477,2905183320]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr86,lpf36b7cc73dr166,lpf36b7cc73dr87,lpf36b7cc73dr95,lpf36b7cc73dr109,lpf36b7cc73dr168,lpf36b7cc73dr233,lpf36b7cc73dr210,lpf36b7cc73dr221,lpf36b7cc73dr228,lpf36b7cc73dr180,lpf36b7cc73dr247,lpf36b7cc73dr110,lpf36b7cc73dr243,lpf36b7cc73dr244,lpf36b7cc73dr170],[6,2276879190,2623657920,76901281782,60,20494689285,64245073370,3155600384,143096382,16506820251,12812260761,66838564678,12610769418,17729362053,13827287396,932370477,2905183320]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr86,lpf36b7cc73dr166,lpf36b7cc73dr99,lpf36b7cc73dr54,lpf36b7cc73dr87,lpf36b7cc73dr95,lpf36b7cc73dr109,lpf36b7cc73dr168,lpf36b7cc73dr233,lpf36b7cc73dr210,lpf36b7cc73dr180,lpf36b7cc73dr247,lpf36b7cc73dr110,lpf36b7cc73dr245,lpf36b7cc73dr246,lpf36b7cc73dr170],[2,758959730,874552640,19112636552,37791855648,25633760594,20,6831563095,70391074794,19112631372,52998472696,38854996706,7311491396,5909787351,7447323010,621580318,968394440]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr166,lpf36b7cc73dr99,lpf36b7cc73dr54,lpf36b7cc73dr193,lpf36b7cc73dr87,lpf36b7cc73dr101,lpf36b7cc73dr95,lpf36b7cc73dr89,lpf36b7cc73dr111,lpf36b7cc73dr191,lpf36b7cc73dr168,lpf36b7cc73dr210,lpf36b7cc73dr248,lpf36b7cc73dr172,lpf36b7cc73dr216,lpf36b7cc73dr249],[30,13118289600,390153529248,122491426996,79421496578,293979046704,90527362206,300,9323704770,13826636160,68315630950,181054634412,-147737127528,-167229998976,-11384395950,14525916600,28828357863]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr99,lpf36b7cc73dr54,lpf36b7cc73dr193,lpf36b7cc73dr87,lpf36b7cc73dr101,lpf36b7cc73dr95,lpf36b7cc73dr89,lpf36b7cc73dr111,lpf36b7cc73dr191,lpf36b7cc73dr168,lpf36b7cc73dr210,lpf36b7cc73dr248,lpf36b7cc73dr172,lpf36b7cc73dr216,lpf36b7cc73dr250,lpf36b7cc73dr96],[30,390153529248,122491426996,79421496578,293979046704,90527362206,300,9323704770,13826636160,68315630950,181054634412,-147737127528,-167229998976,-11384395950,14525916600,28828357863,13118289600]⟩]
+private theorem lpf36b7cc73dk16:FQ.allOk 16 lpf36b7cc73dc16=true:=by decide +kernel
+@[reducible] private noncomputable def lpf36b7cc73dc17:List FQ.C:=[⟨[lpf36b7cc73dr165,lpf36b7cc73dr166,lpf36b7cc73dr99,lpf36b7cc73dr54,lpf36b7cc73dr87,lpf36b7cc73dr95,lpf36b7cc73dr190,lpf36b7cc73dr191,lpf36b7cc73dr168,lpf36b7cc73dr233,lpf36b7cc73dr210,lpf36b7cc73dr221,lpf36b7cc73dr248,lpf36b7cc73dr172,lpf36b7cc73dr216,lpf36b7cc73dr251,lpf36b7cc73dr223],[3,1311828960,27318526767,19929335490,38450640891,30,586704573,5679343415,45125083718,13007760026,35658970756,4505934269,32111327016,-1138439595,1452591660,6273600510,345665904]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr166,lpf36b7cc73dr99,lpf36b7cc73dr54,lpf36b7cc73dr87,lpf36b7cc73dr95,lpf36b7cc73dr109,lpf36b7cc73dr168,lpf36b7cc73dr210,lpf36b7cc73dr221,lpf36b7cc73dr248,lpf36b7cc73dr172,lpf36b7cc73dr216,lpf36b7cc73dr251,lpf36b7cc73dr110,lpf36b7cc73dr239,lpf36b7cc73dr240],[6,2623657920,32474696936,103735291576,76901281782,60,20494689285,71634223430,19456417136,32474681396,64561685488,-2276879190,2905183320,12610769418,17729362053,10132712366,932370477]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr166,lpf36b7cc73dr87,lpf36b7cc73dr95,lpf36b7cc73dr109,lpf36b7cc73dr168,lpf36b7cc73dr233,lpf36b7cc73dr210,lpf36b7cc73dr221,lpf36b7cc73dr228,lpf36b7cc73dr248,lpf36b7cc73dr172,lpf36b7cc73dr216,lpf36b7cc73dr251,lpf36b7cc73dr110,lpf36b7cc73dr243,lpf36b7cc73dr244],[6,2623657920,76901281782,60,20494689285,64245073370,3155600384,143096382,16506820251,12812260761,64561685488,-2276879190,2905183320,12610769418,17729362053,13827287396,932370477]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr166,lpf36b7cc73dr99,lpf36b7cc73dr54,lpf36b7cc73dr87,lpf36b7cc73dr95,lpf36b7cc73dr109,lpf36b7cc73dr168,lpf36b7cc73dr233,lpf36b7cc73dr210,lpf36b7cc73dr248,lpf36b7cc73dr172,lpf36b7cc73dr216,lpf36b7cc73dr251,lpf36b7cc73dr110,lpf36b7cc73dr245,lpf36b7cc73dr246],[2,874552640,19112636552,37791855648,25633760594,20,6831563095,70391074794,19112631372,52998472696,38096036976,-758959730,968394440,7311491396,5909787351,7447323010,621580318]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr166,lpf36b7cc73dr99,lpf36b7cc73dr54,lpf36b7cc73dr193,lpf36b7cc73dr87,lpf36b7cc73dr101,lpf36b7cc73dr95,lpf36b7cc73dr89,lpf36b7cc73dr111,lpf36b7cc73dr191,lpf36b7cc73dr168,lpf36b7cc73dr210,lpf36b7cc73dr173,lpf36b7cc73dr174,lpf36b7cc73dr216,lpf36b7cc73dr252],[30,13118289600,390153529248,122491426996,79421496578,293979046704,90527362206,300,9323704770,13826636160,68315630950,181054634412,-147737127528,-163435200326,3794798650,14525916600,28828357863]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr99,lpf36b7cc73dr193,lpf36b7cc73dr87,lpf36b7cc73dr101,lpf36b7cc73dr95,lpf36b7cc73dr89,lpf36b7cc73dr111,lpf36b7cc73dr191,lpf36b7cc73dr168,lpf36b7cc73dr233,lpf36b7cc73dr210,lpf36b7cc73dr221,lpf36b7cc73dr173,lpf36b7cc73dr174,lpf36b7cc73dr216,lpf36b7cc73dr96],[21,286560704143,27484489296,246145033701,23009452536,210,6526593339,9678645312,47820941665,138987386788,25702376369,1801698146,15861415609,-6778770873,2656359055,10168141620,9182802720]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr166,lpf36b7cc73dr99,lpf36b7cc73dr54,lpf36b7cc73dr87,lpf36b7cc73dr95,lpf36b7cc73dr190,lpf36b7cc73dr109,lpf36b7cc73dr191,lpf36b7cc73dr168,lpf36b7cc73dr233,lpf36b7cc73dr210,lpf36b7cc73dr221,lpf36b7cc73dr173,lpf36b7cc73dr174,lpf36b7cc73dr216,lpf36b7cc73dr253],[3,1311828960,7846014175,41706287442,38450640891,30,932370477,1382663616,5909787351,57453834294,7246661626,16762568004,6810373629,17742394977,379479865,1452591660,3508273278]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr166,lpf36b7cc73dr99,lpf36b7cc73dr193,lpf36b7cc73dr87,lpf36b7cc73dr95,lpf36b7cc73dr89,lpf36b7cc73dr111,lpf36b7cc73dr191,lpf36b7cc73dr168,lpf36b7cc73dr233,lpf36b7cc73dr208,lpf36b7cc73dr210,lpf36b7cc73dr221,lpf36b7cc73dr175,lpf36b7cc73dr176,lpf36b7cc73dr216],[21,9182802720,309570156679,4475036760,223135581165,210,6526593339,9678645312,47820941665,138987386788,25702376369,23009452536,1801698146,15861415609,1466052763,7969077165,10168141620]⟩]
+private theorem lpf36b7cc73dk17:FQ.allOk 16 lpf36b7cc73dc17=true:=by decide +kernel
+@[reducible] private noncomputable def lpf36b7cc73dc18:List FQ.C:=[⟨[lpf36b7cc73dr165,lpf36b7cc73dr86,lpf36b7cc73dr99,lpf36b7cc73dr54,lpf36b7cc73dr193,lpf36b7cc73dr87,lpf36b7cc73dr101,lpf36b7cc73dr95,lpf36b7cc73dr89,lpf36b7cc73dr111,lpf36b7cc73dr191,lpf36b7cc73dr112,lpf36b7cc73dr168,lpf36b7cc73dr179,lpf36b7cc73dr96,lpf36b7cc73dr254,lpf36b7cc73dr255,lpf36b7cc73dr184],[15,5692197975,166248406761,90074071361,39710748289,175817881215,16435323240,150,4661852385,6913318080,34157815475,77922801513,119355675069,28828357863,6559144800,18467140941,18467140941,7262958300]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr86,lpf36b7cc73dr99,lpf36b7cc73dr54,lpf36b7cc73dr193,lpf36b7cc73dr87,lpf36b7cc73dr101,lpf36b7cc73dr95,lpf36b7cc73dr89,lpf36b7cc73dr111,lpf36b7cc73dr191,lpf36b7cc73dr112,lpf36b7cc73dr168,lpf36b7cc73dr179,lpf36b7cc73dr201,lpf36b7cc73dr254,lpf36b7cc73dr256,lpf36b7cc73dr187],[15,5692197975,166248406761,90074071361,39710748289,175817881215,16435323240,150,4661852385,6913318080,34157815475,77922801513,119355675069,28828357863,6559144800,18467140941,18467140941,7262958300]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr86,lpf36b7cc73dr99,lpf36b7cc73dr54,lpf36b7cc73dr193,lpf36b7cc73dr87,lpf36b7cc73dr101,lpf36b7cc73dr95,lpf36b7cc73dr89,lpf36b7cc73dr111,lpf36b7cc73dr191,lpf36b7cc73dr112,lpf36b7cc73dr168,lpf36b7cc73dr179,lpf36b7cc73dr201,lpf36b7cc73dr254,lpf36b7cc73dr257,lpf36b7cc73dr187],[15,5692197975,166248406761,90074071361,39710748289,175817881215,16435323240,150,4661852385,6913318080,34157815475,77922801513,119355675069,28828357863,6559144800,18467140941,18467140941,7262958300]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr86,lpf36b7cc73dr99,lpf36b7cc73dr100,lpf36b7cc73dr193,lpf36b7cc73dr87,lpf36b7cc73dr101,lpf36b7cc73dr95,lpf36b7cc73dr89,lpf36b7cc73dr111,lpf36b7cc73dr178,lpf36b7cc73dr168,lpf36b7cc73dr179,lpf36b7cc73dr205,lpf36b7cc73dr258,lpf36b7cc73dr180,lpf36b7cc73dr254,lpf36b7cc73dr182],[12,4553758380,130114934490,20924606895,20989263360,140654304972,13148258592,120,3729481908,5530654464,40989378570,98368330974,10360823740,1595327287,5247315840,13872934092,5247315840,5810366640]⟩,⟨[lpf36b7cc73dr165,lpf36b7cc73dr99,lpf36b7cc73dr54,lpf36b7cc73dr193,lpf36b7cc73dr87,lpf36b7cc73dr101,lpf36b7cc73dr95,lpf36b7cc73dr89,lpf36b7cc73dr111,lpf36b7cc73dr191,lpf36b7cc73dr167,lpf36b7cc73dr168,lpf36b7cc73dr179,lpf36b7cc73dr96,lpf36b7cc73dr258,lpf36b7cc73dr171,lpf36b7cc73dr259,lpf36b7cc73dr254],[15,166248406761,90074071361,39710748289,175817881215,16435323240,150,4661852385,6913318080,34157815475,5692197975,119355675069,28828357863,2617920459,3941224341,83614999488,7262958300,18467140941]⟩]
+private theorem lpf36b7cc73dk18:FQ.allOk 17 lpf36b7cc73dc18=true:=by decide +kernel
+end
+end ProximityPrize.SubmissionBinaryLower
+namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
+set_option autoImplicit false
+set_option maxHeartbeats 49000000
+set_option maxRecDepth 7200
+set_option linter.unusedVariables false
+set_option linter.unusedSimpArgs false
+end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
+end ProofsLocalPay71PriceProofG12863x194hh0u0r2
+
+section ProofsLocalPay71PriceProofG12863x189hh0u0r1
+set_option linter.all false
+set_option Elab.async false
+namespace ProximityPrize.SubmissionBinaryLower
+section
+set_option maxHeartbeats 40000000
+set_option maxRecDepth 8000
+private noncomputable def lp3503083ce2r0:FQ.R:=.le (.v 0) (.k 0)
+private noncomputable def lp3503083ce2r1:FQ.R:=.le (.k 2) (.v 0)
+private noncomputable def lp3503083ce2r2:FQ.R:=.le (.mul (2) (.k 128)) (.v 0)
+private noncomputable def lp3503083ce2r3:FQ.R:=.eq (.v 0) (.k 128)
+private noncomputable def lp3503083ce2r4:FQ.R:=.le (.k 128) (.v 0)
+private noncomputable def lp3503083ce2r5:FQ.R:=.le (.mul (4) (.v 0)) (.v 1)
+private noncomputable def lp3503083ce2r6:FQ.R:=.le (.v 1) (.k 128)
+private noncomputable def lp3503083ce2r7:FQ.R:=.le (.v 1) (.mul (2) (.k 128))
+private noncomputable def lp3503083ce2r8:FQ.R:=.le (.v 1) (.mul (3) (.k 128))
+private noncomputable def lp3503083ce2r9:FQ.R:=.le (.k 2) (.v 1)
+private noncomputable def lp3503083ce2r10:FQ.R:=.le (.sub (.v 1) (.mul (2) (.v 0))) (.mul (4) (.k 0))
+private noncomputable def lp3503083ce2r11:FQ.R:=.le (.v 0) (.add (.k 1) (.sub (.v 0) (.v 1)))
+private noncomputable def lp3503083ce2r12:FQ.R:=.le (.add (.k 1) (.k 1)) (.v 0)
+private noncomputable def lp3503083ce2r13:FQ.R:=.le (.sub (.v 0) (.v 1)) (.mul (2) (.k 0))
+private noncomputable def lp3503083ce2r14:FQ.R:=.le (.k 0) (.v 0)
+private noncomputable def lp3503083ce2r15:FQ.R:=.le (.v 1) (.k 174)
+private noncomputable def lp3503083ce2r16:FQ.R:=.le (.mul (4) (.add (.k 43) (.k 1))) (.sub (.v 1) (.mul (2) (.v 0)))
+private noncomputable def lp3503083ce2r17:FQ.R:=.le (.add (.k 174) (.k 1)) (.v 1)
+private noncomputable def lp3503083ce2r18:FQ.R:=.le (.sub (.v 1) (.mul (2) (.v 0))) (.mul (4) (.k 43))
+private noncomputable def lp3503083ce2r19:FQ.R:=.le (.mul (4) (.add (.k 42) (.k 1))) (.sub (.v 1) (.mul (2) (.v 0)))
+private noncomputable def lp3503083ce2r20:FQ.R:=.le (.v 1) (.k 0)
+private noncomputable def lp3503083ce2r21:FQ.R:=.le (.k 1) (.v 0)
+private noncomputable def lp3503083ce2r22:FQ.R:=.le (.v 1) (.k 180)
+private noncomputable def lp3503083ce2r23:FQ.R:=.le (.mul (4) (.add (.k 44) (.k 1))) (.sub (.v 1) (.mul (2) (.v 0)))
+private noncomputable def lp3503083ce2r24:FQ.R:=.le (.add (.sub (.v 0) (.mul (2) (.v 1))) (.k 1)) (.v 2)
+private noncomputable def lp3503083ce2r25:FQ.R:=.le (.v 2) (.sub (.v 0) (.mul (2) (.v 1)))
+private noncomputable def lp3503083ce2r26:FQ.R:=.le (.mul (2) (.k 128)) (.mul (4) (.add (.sub (.v 0) (.v 1)) (.v 2)))
+private noncomputable def lp3503083ce2r27:FQ.R:=.le (.mul (4) (.add (.sub (.v 0) (.v 1)) (.v 2))) (.k 128)
+private noncomputable def lp3503083ce2r28:FQ.R:=.eq (.mul (4) (.add (.sub (.v 0) (.v 1)) (.v 2))) (.mul (2) (.k 128))
+private noncomputable def lp3503083ce2r29:FQ.R:=.le (.mul (3) (.k 128)) (.mul (4) (.add (.sub (.v 0) (.v 1)) (.v 2)))
+private noncomputable def lp3503083ce2r30:FQ.R:=.le (.k 128) (.v 1)
+private noncomputable def lp3503083ce2r31:FQ.R:=.le (.add (.v 2) (.v 0)) (.v 3)
+private noncomputable def lp3503083ce2r32:FQ.R:=.ge (.mul (2) (.sub (.mul (3) (.v 4)) (.mul (2) (.v 1)))) (.add (.mul (3) (.sub (.v 5) (.v 2))) (.v 3))
+private noncomputable def lp3503083ce2r33:FQ.R:=.le (.mul (2) (.add (.k 42) (.k 1))) (.sub (.v 4) (.v 3))
+private noncomputable def lp3503083ce2r34:FQ.R:=.le (.k 3) (.v 5)
+private noncomputable def lp3503083ce2r35:FQ.R:=.le (.v 4) (.k 86)
+private noncomputable def lp3503083ce2r36:FQ.R:=.le (.v 0) (.k 1)
+private noncomputable def lp3503083ce2r37:FQ.R:=.le (.k 0) (.v 1)
+private noncomputable def lp3503083ce2r38:FQ.R:=.le (.v 2) (.sub (.add (.mul (2) (.v 3)) (.v 1)) (.mul (4) (.v 4)))
+private noncomputable def lp3503083ce2r39:FQ.R:=.le (.sub (.add (.add (.sub (.mul (2) (.v 3)) (.v 2)) (.k 1)) (.v 0)) (.v 5)) (.sub (.add (.mul (3) (.v 0)) (.v 4)) (.mul (2) (.v 1)))
+private noncomputable def lp3503083ce2r40:FQ.R:=.eq (.v 4) (.k 1)
+private noncomputable def lp3503083ce2r41:FQ.R:=.eq (.v 5) (.k 1)
+private noncomputable def lp3503083ce2r42:FQ.R:=.le (.add (.v 2) (.v 1)) (.k 1)
+private noncomputable def lp3503083ce2r43:FQ.R:=.le (.k 0) (.v 3)
+private noncomputable def lp3503083ce2r44:FQ.R:=.le (.add (.sub (.mul (4) (.v 1)) (.mul (3) (.v 2))) (.v 3)) (.sub (.mul (2) (.v 4)) (.v 5))
+private noncomputable def lp3503083ce2r45:FQ.R:=.le (.sub (.mul (2) (.v 5)) (.mul (2) (.v 2))) (.v 6)
+private noncomputable def lp3503083ce2r46:FQ.R:=.le (.v 5) (.add (.v 7) (.v 2))
+private noncomputable def lp3503083ce2r47:FQ.R:=.eq (.mul (4) (.add (.sub (.v 4) (.v 7)) (.v 5))) (.k 128)
+private noncomputable def lp3503083ce2r48:FQ.R:=.le (.add (.add (.sub (.mul (8) (.v 4)) (.mul (4) (.v 5))) (.v 6)) (.v 0)) (.sub (.add (.k 34) (.mul (31) (.v 2))) (.k 1))
+private noncomputable def lp3503083ce2r49:FQ.R:=.eq (.mul (4) (.add (.sub (.v 4) (.v 7)) (.v 5))) (.mul (2) (.k 128))
+private noncomputable def lp3503083ce2r50:FQ.R:=.le (.mul (3) (.k 128)) (.mul (4) (.add (.sub (.v 4) (.v 7)) (.v 5)))
+private noncomputable def lp3503083ce2r51:FQ.R:=.le (.add (.v 1) (.v 0)) (.k 1)
+private noncomputable def lp3503083ce2r52:FQ.R:=.le (.k 0) (.v 2)
+private noncomputable def lp3503083ce2r53:FQ.R:=.le (.add (.sub (.mul (4) (.v 0)) (.mul (3) (.v 1))) (.v 3)) (.sub (.mul (2) (.v 4)) (.v 5))
+private noncomputable def lp3503083ce2r54:FQ.R:=.le (.k 128) (.v 6)
+private noncomputable def lp3503083ce2r55:FQ.R:=.le (.add (.v 7) (.k 1)) (.v 5)
+private noncomputable def lp3503083ce2r56:FQ.R:=.eq (.v 5) (.sub (.add (.mul (2) (.v 6)) (.v 2)) (.v 7))
+private noncomputable def lp3503083ce2r57:FQ.R:=.eq (.mul (4) (.add (.sub (.v 4) (.v 7)) (.v 5))) (.mul (0) (.k 128))
+private noncomputable def lp3503083ce2r58:FQ.R:=.eq (.mul (4) (.add (.sub (.v 4) (.v 7)) (.v 5))) (.mul (1) (.k 128))
+private noncomputable def lp3503083ce2r59:FQ.R:=.eq (.v 5) (.sub (.add (.mul (2) (.v 6)) (.v 8)) (.v 7))
+private noncomputable def lp3503083ce2r60:FQ.R:=.eq (.mul (4) (.add (.sub (.v 4) (.v 7)) (.v 5))) (.mul (3) (.k 128))
+private noncomputable def lp3503083ce2r61:FQ.R:=.le (.sub (.add (.add (.sub (.mul (2) (.v 7)) (.v 5)) (.k 1)) (.v 0)) (.v 8)) (.sub (.add (.mul (3) (.v 0)) (.v 1)) (.mul (2) (.v 2)))
+private noncomputable def lp3503083ce2r62:FQ.R:=.eq (.v 3) (.sub (.add (.mul (2) (.v 4)) (.v 5)) (.v 6))
+private noncomputable def lp3503083ce2r63:FQ.R:=.eq (.v 4) (.k 128)
+private noncomputable def lp3503083ce2r64:FQ.R:=.eq (.mul (4) (.add (.sub (.v 7) (.v 6)) (.v 3))) (.mul (6) (.k 128))
+private noncomputable def lp3503083ce2r65:FQ.R:=.le (.k 0) (.sub (.add (.sub (.mul (2) (.v 6)) (.v 3)) (.v 0)) (.v 5))
+private noncomputable def lp3503083ce2r66:FQ.R:=.le (.sub (.sub (.sub (.sub (.add (.mul (5) (.add (.add (.sub (.mul (8) (.v 7)) (.mul (4) (.v 3))) (.v 5)) (.v 0))) (.mul (15) (.v 0))) (.mul (42) (.v 2))) (.k 31)) (.mul (15) (.v 5))) (.mul (20) (.sub (.add (.add (.sub (.mul (2) (.v 6)) (.v 3)) (.k 1)) (.v 0)) (.v 5)))) (.mul (2) (.v 8))
+private noncomputable def lp3503083ce2r67:FQ.R:=.le (.sub (.v 6) (.v 0)) (.mul (2) (.k 42))
+private noncomputable def lp3503083ce2r68:FQ.R:=.le (.v 8) (.k 373)
+private noncomputable def lp3503083ce2r69:FQ.R:=.le (.sub (.add (.add (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 7)) (.mul (4) (.v 3))) (.v 5)) (.v 0))) (.mul (4) (.v 8))) (.mul (10) (.v 2))) (.mul (48) (.v 1))) (.k 28)) (.v 9)
+private noncomputable def lp3503083ce2r70:FQ.R:=.le (.mul (2) (.add (.k 42) (.k 1))) (.sub (.v 6) (.v 0))
+private noncomputable def lp3503083ce2r71:FQ.R:=.le (.sub (.v 8) (.mul (2) (.v 2))) (.mul (4) (.k 42))
+private noncomputable def lp3503083ce2r72:FQ.R:=.le (.v 9) (.k 146)
+private noncomputable def lp3503083ce2r73:FQ.R:=.le (.v 5) (.k 1)
+private noncomputable def lp3503083ce2r74:FQ.R:=.ge (.mul (2) (.sub (.mul (3) (.v 4)) (.mul (2) (.v 5)))) (.add (.mul (3) (.sub (.v 6) (.v 2))) (.v 3))
+private noncomputable def lp3503083ce2r75:FQ.R:=.eq (.v 7) (.sub (.add (.mul (2) (.v 5)) (.v 6)) (.v 4))
+private noncomputable def lp3503083ce2r76:FQ.R:=.le (.mul (5) (.v 7)) (.add (.add (.sub (.add (.mul (4) (.v 5)) (.mul (4) (.v 4))) (.mul (2) (.v 3))) (.mul (5) (.v 2))) (.k 2))
+private noncomputable def lp3503083ce2r77:FQ.R:=.eq (.v 5) (.k 128)
+private noncomputable def lp3503083ce2r78:FQ.R:=.eq (.mul (4) (.add (.sub (.v 8) (.v 4)) (.v 7))) (.mul (6) (.k 128))
+private noncomputable def lp3503083ce2r79:FQ.R:=.le (.sub (.add (.add (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 8)) (.mul (4) (.v 7))) (.v 6)) (.v 3))) (.mul (4) (.v 9))) (.mul (10) (.v 1))) (.mul (48) (.v 2))) (.k 28)) (.v 10)
+private noncomputable def lp3503083ce2r80:FQ.R:=.le (.sub (.v 9) (.mul (2) (.v 1))) (.mul (4) (.k 42))
+private noncomputable def lp3503083ce2r81:FQ.R:=.le (.v 10) (.k 146)
+private noncomputable def lp3503083ce2r82:FQ.R:=.le (.v 8) (.k 106)
+private noncomputable def lp3503083ce2r83:FQ.R:=.lt (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul (3011892738) (.sub (.v 0) (.v 1))) (.mul (2600947939) (.v 1))) (.mul (-3258174469) (.v 2))) (.mul (579315896) (.v 3))) (.mul (2055243867) (.sub (.v 4) (.v 5)))) (.mul (-2634559363) (.v 6))) (.mul (-463904892) (.sub (.v 7) (.v 5)))) (.mul (30000000000) (.v 8))) (.mul (65281437) (.v 9))) (.mul (96809596) (.v 10))) (.mul (10) (.v 11))) (.mul (109956181) (.v 12))) (.mul (2443975) (.v 13))) (.mul (108644299) (.v 14))) (.k 0)
+private noncomputable def lp3503083ce2r84:FQ.R:=.le (.k 0) (.v 8)
+private noncomputable def lp3503083ce2r85:FQ.R:=.le (.sub (.sub (.mul (2) (.v 7)) (.v 4)) (.mul (6) (.v 0))) (.mul (4) (.v 3))
+private noncomputable def lp3503083ce2r86:FQ.R:=.le (.v 1) (.v 0)
+private noncomputable def lp3503083ce2r87:FQ.R:=.le (.k 0) (.v 11)
+private noncomputable def lp3503083ce2r88:FQ.R:=.le (.k 0) (.v 9)
+private noncomputable def lp3503083ce2r89:FQ.R:=.le (.k 0) (.v 10)
+private noncomputable def lp3503083ce2r90:FQ.R:=.le (.k 0) (.v 5)
+private noncomputable def lp3503083ce2r91:FQ.R:=.le (.add (.v 6) (.v 5)) (.add (.v 4) (.v 0))
+private noncomputable def lp3503083ce2r92:FQ.R:=.le (.add (.add (.v 6) (.mul (2) (.v 2))) (.mul (2) (.v 5))) (.v 4)
+private noncomputable def lp3503083ce2r93:FQ.R:=.le (.add (.v 6) (.mul (2) (.v 2))) (.add (.sub (.v 4) (.v 7)) (.v 0))
+private noncomputable def lp3503083ce2r94:FQ.R:=.eq (.add (.sub (.v 3) (.v 4)) (.v 7)) (.k 0)
+private noncomputable def lp3503083ce2r95:FQ.R:=.le (.k 0) (.v 12)
+private noncomputable def lp3503083ce2r96:FQ.R:=.le (.k 0) (.v 13)
+private noncomputable def lp3503083ce2r97:FQ.R:=.le (.k 0) (.v 14)
+private noncomputable def lp3503083ce2r98:FQ.R:=.le (.k 128) (.v 11)
+private noncomputable def lp3503083ce2r99:FQ.R:=.le (.mul (0) (.k 128)) (.v 14)
+private noncomputable def lp3503083ce2r100:FQ.R:=.le (.neg (.k 128)) (.v 12)
+private noncomputable def lp3503083ce2r101:FQ.R:=.le (.add (.v 0) (.v 2)) (.k 1)
+private noncomputable def lp3503083ce2r102:FQ.R:=.le (.k 0) (.v 4)
+private noncomputable def lp3503083ce2r103:FQ.R:=.le (.mul (2) (.v 5)) (.v 10)
+private noncomputable def lp3503083ce2r104:FQ.R:=.le (.sub (.mul (5) (.sub (.sub (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.k 34)) (.mul (31) (.v 0)))) (.mul (40) (.v 4))) (.mul (3) (.add (.add (.v 9) (.mul (8) (.v 10))) (.mul (4) (.v 5))))
+private noncomputable def lp3503083ce2r105:FQ.R:=.le (.add (.add (.v 6) (.v 0)) (.v 2)) (.k 1)
+private noncomputable def lp3503083ce2r106:FQ.R:=.eq (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.k 128)
+private noncomputable def lp3503083ce2r107:FQ.R:=.le (.mul (-4) (.k 128)) (.v 13)
+private noncomputable def lp3503083ce2r108:FQ.R:=.le (.v 10) (.k 0)
+private noncomputable def lp3503083ce2r109:FQ.R:=.le (.add (.v 2) (.v 5)) (.k 1)
+private noncomputable def lp3503083ce2r110:FQ.R:=.le (.v 5) (.add (.v 3) (.v 0))
+private noncomputable def lp3503083ce2r111:FQ.R:=.le (.mul (2) (.v 2)) (.add (.v 3) (.v 0))
+private noncomputable def lp3503083ce2r112:FQ.R:=.le (.k 0) (.add (.add (.v 3) (.v 7)) (.v 0))
+private noncomputable def lp3503083ce2r113:FQ.R:=.le (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.neg (.k 128))
+private noncomputable def lp3503083ce2r114:FQ.R:=.le (.mul (3) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7)))) (.v 13)
+private noncomputable def lp3503083ce2r115:FQ.R:=.le (.mul (-2) (.k 128)) (.v 14)
+private noncomputable def lp3503083ce2r116:FQ.R:=.le (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (-2) (.k 128))
+private noncomputable def lp3503083ce2r117:FQ.R:=.le (.add (.mul (-6) (.k 128)) (.mul (1) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))))) (.v 14)
+private noncomputable def lp3503083ce2r118:FQ.R:=.le (.v 15) (.add (.add (.mul (2) (.v 4)) (.v 0)) (.k 1))
+private noncomputable def lp3503083ce2r119:FQ.R:=.le (.mul (-3) (.k 128)) (.v 14)
+private noncomputable def lp3503083ce2r120:FQ.R:=.le (.v 3) (.sub (.v 15) (.mul (2) (.v 7)))
+private noncomputable def lp3503083ce2r121:FQ.R:=.le (.k 0) (.v 6)
+private noncomputable def lp3503083ce2r122:FQ.R:=.le (.add (.v 4) (.mul (2) (.v 7))) (.mul (2) (.v 15))
+private noncomputable def lp3503083ce2r123:FQ.R:=.le (.sub (.sub (.sub (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 15)) (.v 6))) (.mul (42) (.v 0))) (.k 16)) (.mul (15) (.v 15))) (.mul (20) (.sub (.add (.k 3) (.v 2)) (.mul (2) (.v 0))))) (.mul (2) (.v 9))
+private noncomputable def lp3503083ce2r124:FQ.R:=.le (.v 15) (.k 1)
+private noncomputable def lp3503083ce2r125:FQ.R:=.le (.k 0) (.add (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 15)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 21)) (.mul (15) (.v 15))) (.mul (20) (.sub (.add (.mul (3) (.sub (.k 1) (.v 6))) (.v 2)) (.mul (2) (.v 0)))))
+private noncomputable def lp3503083ce2r126:FQ.R:=.le (.k 0) (.add (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 15)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 21)) (.mul (15) (.v 15))) (.mul (20) (.sub (.add (.add (.v 15) (.mul (3) (.sub (.k 1) (.v 6)))) (.v 6)) (.mul (4) (.v 7)))))
+private noncomputable def lp3503083ce2r127:FQ.R:=.le (.k 0) (.add (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 15)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 21)) (.mul (15) (.v 15))) (.mul (20) (.add (.sub (.add (.sub (.mul (3) (.v 4)) (.mul (2) (.v 15))) (.mul (2) (.sub (.k 1) (.v 6)))) (.v 6)) (.k 1))))
+private noncomputable def lp3503083ce2r128:FQ.R:=.le (.k 0) (.add (.mul (6) (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 15)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 21)) (.mul (15) (.v 15)))) (.mul (20) (.add (.add (.sub (.add (.add (.sub (.neg (.v 15)) (.mul (12) (.v 7))) (.mul (8) (.v 4))) (.mul (10) (.sub (.k 1) (.v 6)))) (.mul (3) (.v 6))) (.v 0)) (.k 8))))
+private noncomputable def lp3503083ce2r129:FQ.R:=.le (.k 0) (.add (.mul (12) (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 15)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 21)) (.mul (15) (.v 15)))) (.mul (20) (.add (.sub (.add (.add (.sub (.mul (-4) (.v 15)) (.mul (20) (.v 7))) (.mul (16) (.v 4))) (.mul (19) (.sub (.k 1) (.v 6)))) (.mul (7) (.v 6))) (.k 16))))
+private noncomputable def lp3503083ce2r130:FQ.R:=.le (.v 7) (.add (.v 4) (.v 0))
+private noncomputable def lp3503083ce2r131:FQ.R:=.le (.sub (.sub (.sub (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 15)) (.v 6))) (.mul (42) (.v 0))) (.k 16)) (.mul (15) (.v 15))) (.mul (20) (.sub (.add (.v 15) (.k 3)) (.mul (4) (.v 7))))) (.mul (2) (.v 9))
+private noncomputable def lp3503083ce2r132:FQ.R:=.le (.k 0) (.add (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 15)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 31)) (.mul (15) (.v 15))) (.mul (20) (.sub (.add (.mul (3) (.sub (.k 1) (.v 6))) (.v 2)) (.mul (2) (.v 0)))))
+private noncomputable def lp3503083ce2r133:FQ.R:=.le (.v 6) (.k 0)
+private noncomputable def lp3503083ce2r134:FQ.R:=.le (.k 0) (.add (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 15)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 31)) (.mul (15) (.v 15))) (.mul (20) (.sub (.add (.add (.mul (2) (.sub (.k 1) (.v 6))) (.v 4)) (.k 1)) (.mul (2) (.v 7)))))
+private noncomputable def lp3503083ce2r135:FQ.R:=.le (.k 0) (.add (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 15)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 31)) (.mul (15) (.v 15))) (.mul (20) (.add (.sub (.add (.sub (.mul (3) (.v 4)) (.mul (2) (.v 15))) (.mul (2) (.sub (.k 1) (.v 6)))) (.v 6)) (.k 1))))
+private noncomputable def lp3503083ce2r136:FQ.R:=.le (.k 0) (.add (.mul (6) (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 15)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 31)) (.mul (15) (.v 15)))) (.mul (20) (.add (.add (.sub (.add (.add (.sub (.neg (.v 15)) (.mul (12) (.v 7))) (.mul (8) (.v 4))) (.mul (10) (.sub (.k 1) (.v 6)))) (.mul (3) (.v 6))) (.v 0)) (.k 8))))
+private noncomputable def lp3503083ce2r137:FQ.R:=.le (.k 0) (.add (.mul (12) (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 15)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 31)) (.mul (15) (.v 15)))) (.mul (20) (.add (.sub (.add (.add (.sub (.mul (-4) (.v 15)) (.mul (20) (.v 7))) (.mul (16) (.v 4))) (.mul (19) (.sub (.k 1) (.v 6)))) (.mul (7) (.v 6))) (.k 16))))
+private noncomputable def lp3503083ce2r138:FQ.R:=.le (.v 6) (.k 1)
+private noncomputable def lp3503083ce2r139:FQ.R:=.le (.v 15) (.mul (2) (.v 4))
+private noncomputable def lp3503083ce2r140:FQ.R:=.le (.sub (.sub (.sub (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 15)) (.v 6))) (.mul (42) (.v 0))) (.k 16)) (.mul (15) (.v 15))) (.mul (20) (.add (.sub (.mul (3) (.v 4)) (.mul (2) (.v 15))) (.k 3)))) (.mul (2) (.v 9))
+private noncomputable def lp3503083ce2r141:FQ.R:=.le (.sub (.sub (.sub (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 15)) (.v 6))) (.mul (42) (.v 0))) (.k 16)) (.mul (15) (.v 15))) (.mul (10) (.add (.sub (.sub (.mul (7) (.v 15)) (.mul (12) (.v 7))) (.mul (4) (.v 4))) (.k 3)))) (.mul (2) (.v 9))
+private noncomputable def lp3503083ce2r142:FQ.R:=.le (.k 0) (.add (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 15)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 21)) (.mul (15) (.v 15))) (.mul (20) (.sub (.add (.add (.mul (2) (.sub (.k 1) (.v 6))) (.v 4)) (.k 1)) (.mul (2) (.v 7)))))
+private noncomputable def lp3503083ce2r143:FQ.R:=.le (.v 6) (.v 4)
+private noncomputable def lp3503083ce2r144:FQ.R:=.le (.sub (.sub (.sub (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 15)) (.v 6))) (.mul (42) (.v 0))) (.k 16)) (.mul (15) (.v 15))) (.mul (20) (.add (.sub (.sub (.mul (3) (.v 15)) (.mul (5) (.v 7))) (.mul (2) (.v 4))) (.k 1)))) (.mul (2) (.v 9))
+private noncomputable def lp3503083ce2r145:FQ.R:=.le (.k 0) (.v 15)
+private noncomputable def lp3503083ce2r146:FQ.R:=.le (.add (.add (.sub (.sub (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.k 34)) (.mul (31) (.v 0))) (.v 15)) (.v 6)) (.v 9)
+private noncomputable def lp3503083ce2r147:FQ.R:=.le (.sub (.add (.add (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 15)) (.v 6))) (.mul (4) (.v 10))) (.mul (10) (.v 5))) (.mul (48) (.v 0))) (.k 28)) (.v 9)
+private noncomputable def lp3503083ce2r148:FQ.R:=.eq (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (2) (.k 128))
+private noncomputable def lp3503083ce2r149:FQ.R:=.le (.mul (-8) (.k 128)) (.v 13)
+private noncomputable def lp3503083ce2r150:FQ.R:=.le (.mul (-6) (.k 128)) (.v 14)
+private noncomputable def lp3503083ce2r151:FQ.R:=.le (.add (.v 2) (.mul (3) (.v 5))) (.v 15)
+private noncomputable def lp3503083ce2r152:FQ.R:=.le (.sub (.add (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 15)) (.v 6))) (.mul (40) (.v 4))) (.mul (10) (.v 15))) (.k 2)) (.mul (3) (.add (.add (.v 9) (.k 34)) (.mul (31) (.v 0))))
+private noncomputable def lp3503083ce2r153:FQ.R:=.le (.mul (3) (.k 128)) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7)))
+private noncomputable def lp3503083ce2r154:FQ.R:=.le (.mul (-12) (.k 128)) (.v 13)
+private noncomputable def lp3503083ce2r155:FQ.R:=.lt (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul (3011892738) (.sub (.v 0) (.v 1))) (.mul (2600947939) (.v 1))) (.mul (-3258174469) (.v 2))) (.mul (579315896) (.v 3))) (.mul (2055243867) (.sub (.v 4) (.v 5)))) (.mul (-2634559363) (.v 6))) (.mul (-463904892) (.sub (.v 7) (.v 5)))) (.mul (30000000000) (.v 8))) (.mul (4365491133) (.v 6))) (.mul (65281437) (.v 9))) (.mul (96809596) (.v 10))) (.mul (-1113686091) (.v 11))) (.mul (10) (.v 12))) (.mul (109956181) (.v 13))) (.mul (2443975) (.v 14))) (.mul (108644299) (.v 15))) (.k 0)
+private noncomputable def lp3503083ce2r156:FQ.R:=.le (.neg (.k 128)) (.v 13)
+private noncomputable def lp3503083ce2r157:FQ.R:=.le (.add (.sub (.mul (4) (.v 2)) (.mul (3) (.v 0))) (.v 1)) (.sub (.mul (2) (.v 3)) (.v 7))
+private noncomputable def lp3503083ce2r158:FQ.R:=.le (.sub (.v 11) (.k 128)) (.v 8)
+private noncomputable def lp3503083ce2r159:FQ.R:=.le (.add (.v 0) (.v 2)) (.v 6)
+private noncomputable def lp3503083ce2r160:FQ.R:=.le (.mul (-12) (.k 128)) (.v 14)
+private noncomputable def lp3503083ce2r161:FQ.R:=.le (.sub (.mul (2) (.v 11)) (.v 0)) (.v 4)
+private noncomputable def lp3503083ce2r162:FQ.R:=.le (.mul (-6) (.k 128)) (.v 15)
+private noncomputable def lp3503083ce2r163:FQ.R:=.le (.mul (2) (.k 128)) (.v 11)
+private noncomputable def lp3503083ce2r164:FQ.R:=.eq (.v 8) (.v 11)
+private noncomputable def lp3503083ce2r165:FQ.R:=.eq (.v 11) (.mul (3) (.k 128))
+private noncomputable def lp3503083ce2r166:FQ.R:=.le (.mul (2) (.v 11)) (.mul (3) (.v 8))
+private noncomputable def lp3503083ce2r167:FQ.R:=.le (.mul (4) (.k 128)) (.v 11)
+private noncomputable def lp3503083ce2r168:FQ.R:=.le (.mul (4) (.k 128)) (.v 8)
+private noncomputable def lp3503083ce2r169:FQ.R:=.le (.v 11) (.v 4)
+private noncomputable def lp3503083ce2r170:FQ.R:=.le (.add (.k 128) (.v 6)) (.v 4)
+private noncomputable def lp3503083ce2r171:FQ.R:=.le (.sub (.mul (3) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7)))) (.mul (15) (.k 128))) (.v 14)
+private noncomputable def lp3503083ce2r172:FQ.R:=.le (.mul (2) (.v 5)) (.add (.v 4) (.v 0))
+private noncomputable def lp3503083ce2r173:FQ.R:=.le (.mul (3) (.v 7)) (.sub (.add (.mul (2) (.v 4)) (.mul (3) (.v 0))) (.mul (4) (.v 2)))
+private noncomputable def lp3503083ce2r174:FQ.R:=.le (.mul (2) (.v 2)) (.v 4)
+private noncomputable def lp3503083ce2r175:FQ.R:=.eq (.v 11) (.k 128)
+private noncomputable def lp3503083ce2r176:FQ.R:=.le (.mul (4) (.k 128)) (.v 13)
+private noncomputable def lp3503083ce2r177:FQ.R:=.le (.mul (9) (.k 128)) (.v 14)
+private noncomputable def lp3503083ce2r178:FQ.R:=.le (.mul (6) (.k 128)) (.v 15)
+private noncomputable def lp3503083ce2r179:FQ.R:=.eq (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (3) (.k 128))
+private noncomputable def lp3503083ce2r180:FQ.R:=.le (.mul (-4) (.k 128)) (.v 15)
+private noncomputable def lp3503083ce2r181:FQ.R:=.le (.mul (2) (.add (.k 57) (.k 1))) (.sub (.v 4) (.v 6))
+private noncomputable def lp3503083ce2r182:FQ.R:=.le (.v 5) (.k 0)
+private noncomputable def lp3503083ce2r183:FQ.R:=.le (.mul (4) (.add (.k 0) (.k 1))) (.sub (.v 10) (.mul (2) (.v 5)))
+private noncomputable def lp3503083ce2r184:FQ.R:=.eq (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (5) (.k 128))
+private noncomputable def lp3503083ce2r185:FQ.R:=.le (.mul (0) (.k 128)) (.v 15)
+private noncomputable def lp3503083ce2r186:FQ.R:=.le (.add (.k 89) (.k 1)) (.v 4)
+private noncomputable def lp3503083ce2r187:FQ.R:=.le (.v 3) (.k 83)
+private noncomputable def lp3503083ce2r188:FQ.R:=.le (.add (.add (.sub (.sub (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.k 34)) (.mul (31) (.v 0))) (.v 16)) (.v 6)) (.v 9)
+private noncomputable def lp3503083ce2r189:FQ.R:=.le (.add (.v 2) (.mul (3) (.v 5))) (.v 16)
+private noncomputable def lp3503083ce2r190:FQ.R:=.le (.add (.mul (-12) (.k 128)) (.mul (3) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))))) (.v 14)
+private noncomputable def lp3503083ce2r191:FQ.R:=.le (.add (.mul (-6) (.k 128)) (.mul (1) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))))) (.v 15)
+private noncomputable def lp3503083ce2r192:FQ.R:=.le (.k 0) (.v 16)
+private noncomputable def lp3503083ce2r193:FQ.R:=.le (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.k 0)
+private noncomputable def lp3503083ce2r194:FQ.R:=.le (.add (.mul (2) (.v 11)) (.v 16)) (.add (.v 7) (.v 4))
+private noncomputable def lp3503083ce2r195:FQ.R:=.le (.v 7) (.v 4)
+private noncomputable def lp3503083ce2r196:FQ.R:=.le (.mul (5) (.k 128)) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7)))
+private noncomputable def lp3503083ce2r197:FQ.R:=.le (.mul (-4) (.k 128)) (.v 14)
+private noncomputable def lp3503083ce2r198:FQ.R:=.le (.mul (7) (.k 128)) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7)))
+private noncomputable def lp3503083ce2r199:FQ.R:=.le (.mul (-5) (.k 128)) (.v 14)
+private noncomputable def lp3503083ce2r200:FQ.R:=.le (.sub (.mul (4) (.v 11)) (.mul (2) (.add (.v 4) (.v 0)))) (.v 16)
+private noncomputable def lp3503083ce2r201:FQ.R:=.le (.v 16) (.k 128)
+private noncomputable def lp3503083ce2r202:FQ.R:=.le (.mul (2) (.k 128)) (.v 13)
+private noncomputable def lp3503083ce2r203:FQ.R:=.le (.mul (2) (.k 128)) (.v 14)
+private noncomputable def lp3503083ce2r204:FQ.R:=.le (.v 16) (.mul (2) (.k 128))
+private noncomputable def lp3503083ce2r205:FQ.R:=.le (.v 16) (.sub (.mul (4) (.v 11)) (.k 128))
+private noncomputable def lp3503083ce2r206:FQ.R:=.le (.add (.v 4) (.k 1)) (.v 7)
+private noncomputable def lp3503083ce2r207:FQ.R:=.eq (.v 7) (.sub (.add (.mul (2) (.v 11)) (.v 16)) (.v 4))
+private noncomputable def lp3503083ce2r208:FQ.R:=.le (.mul (-9) (.k 128)) (.v 14)
+private noncomputable def lp3503083ce2r209:FQ.R:=.le (.sub (.v 4) (.v 6)) (.mul (2) (.k 57))
+private noncomputable def lp3503083ce2r210:FQ.R:=.le (.v 16) (.k 1)
+private noncomputable def lp3503083ce2r211:FQ.R:=.le (.k 2) (.v 16)
+private noncomputable def lp3503083ce2r212:FQ.R:=.le (.k 2) (.v 10)
+private noncomputable def lp3503083ce2r213:FQ.R:=.le (.k 3) (.v 16)
+private noncomputable def lp3503083ce2r214:FQ.R:=.eq (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (4) (.k 128))
+private noncomputable def lp3503083ce2r215:FQ.R:=.le (.mul (-2) (.k 128)) (.v 15)
+private noncomputable def lp3503083ce2r216:FQ.R:=.le (.v 4) (.k 89)
+private noncomputable def lp3503083ce2r217:FQ.R:=.le (.v 2) (.k 0)
+private noncomputable def lp3503083ce2r218:FQ.R:=.le (.v 16) (.k 0)
+private noncomputable def lp3503083ce2r219:FQ.R:=.le (.add (.k 0) (.k 1)) (.v 16)
+private noncomputable def lp3503083ce2r220:FQ.R:=.le (.add (.k 83) (.k 1)) (.v 3)
+private noncomputable def lp3503083ce2r221:FQ.R:=.eq (.v 2) (.k 1)
+private noncomputable def lp3503083ce2r222:FQ.R:=.eq (.v 16) (.k 1)
+private noncomputable def lp3503083ce2r223:FQ.R:=.ge (.mul (2) (.sub (.mul (3) (.v 4)) (.mul (2) (.v 11)))) (.add (.mul (3) (.sub (.v 16) (.v 0))) (.v 6))
+private noncomputable def lp3503083ce2r224:FQ.R:=.le (.v 7) (.sub (.add (.mul (2) (.v 4)) (.v 0)) (.mul (4) (.v 2)))
+private noncomputable def lp3503083ce2r225:FQ.R:=.eq (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (6) (.k 128))
+private noncomputable def lp3503083ce2r226:FQ.R:=.le (.sub (.add (.add (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 16)) (.v 6))) (.mul (4) (.v 10))) (.mul (10) (.v 5))) (.mul (48) (.v 0))) (.k 28)) (.v 9)
+private noncomputable def lp3503083ce2r227:FQ.R:=.le (.mul (-3) (.k 128)) (.v 15)
+private noncomputable def lp3503083ce2r228:FQ.R:=.le (.sub (.v 4) (.v 6)) (.mul (2) (.k 42))
+private noncomputable def lp3503083ce2r229:FQ.R:=.le (.mul (5) (.v 7)) (.add (.add (.sub (.add (.mul (4) (.v 11)) (.mul (4) (.v 4))) (.mul (2) (.v 6))) (.mul (5) (.v 0))) (.k 2))
+private noncomputable def lp3503083ce2r230:FQ.R:=.le (.sub (.v 10) (.mul (2) (.v 5))) (.mul (4) (.k 42))
+private noncomputable def lp3503083ce2r231:FQ.R:=.le (.add (.k 106) (.k 1)) (.v 3)
+private noncomputable def lp3503083ce2r232:FQ.R:=.le (.mul (2) (.add (.k 42) (.k 1))) (.sub (.v 4) (.v 6))
+private noncomputable def lp3503083ce2r233:FQ.R:=.le (.v 3) (.k 106)
+private noncomputable def lp3503083ce2r234:FQ.R:=.le (.sub (.v 10) (.mul (2) (.v 5))) (.mul (4) (.k 43))
+private noncomputable def lp3503083ce2r235:FQ.R:=.le (.mul (4) (.add (.k 43) (.k 1))) (.sub (.v 10) (.mul (2) (.v 5)))
+private noncomputable def lp3503083ce2r236:FQ.R:=.le (.k 1) (.v 5)
+private noncomputable def lp3503083ce2r237:FQ.R:=.le (.sub (.v 4) (.v 6)) (.mul (2) (.k 43))
+private noncomputable def lp3503083ce2r238:FQ.R:=.le (.sub (.v 10) (.mul (2) (.v 5))) (.mul (4) (.k 44))
+private noncomputable def lp3503083ce2r239:FQ.R:=.le (.add (.k 86) (.k 1)) (.v 4)
+private noncomputable def lp3503083ce2r240:FQ.R:=.le (.mul (2) (.add (.k 43) (.k 1))) (.sub (.v 4) (.v 6))
+private noncomputable def lp3503083ce2r241:FQ.R:=.le (.add (.k 373) (.k 1)) (.v 9)
+private noncomputable def lp3503083ce2r242:FQ.R:=.le (.k 0) (.sub (.add (.sub (.mul (2) (.v 4)) (.v 7)) (.v 6)) (.v 16))
+private noncomputable def lp3503083ce2r243:FQ.R:=.le (.sub (.sub (.sub (.sub (.add (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 16)) (.v 6))) (.mul (15) (.v 6))) (.mul (42) (.v 0))) (.k 31)) (.mul (15) (.v 16))) (.mul (20) (.sub (.add (.add (.sub (.mul (2) (.v 4)) (.v 7)) (.k 1)) (.v 6)) (.v 16)))) (.mul (2) (.v 9))
+private noncomputable def lp3503083ce2r244:FQ.R:=.le (.v 9) (.k 399)
+private noncomputable def lp3503083ce2r245:FQ.R:=.le (.add (.k 399) (.k 1)) (.v 9)
+private noncomputable def lp3503083ce2r246:FQ.R:=.le (.k 2) (.sub (.add (.mul (3) (.v 6)) (.v 2)) (.mul (2) (.v 0)))
+private noncomputable def lp3503083ce2r247:FQ.R:=.le (.sub (.sub (.sub (.sub (.add (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 16)) (.v 6))) (.mul (15) (.v 6))) (.mul (42) (.v 0))) (.k 31)) (.mul (15) (.v 16))) (.mul (20) (.sub (.add (.mul (3) (.v 6)) (.v 2)) (.mul (2) (.v 0))))) (.mul (2) (.v 9))
+private noncomputable def lp3503083ce2r248:FQ.R:=.le (.sub (.add (.add (.sub (.mul (2) (.v 4)) (.v 7)) (.k 1)) (.v 6)) (.v 16)) (.k 0)
+private noncomputable def lp3503083ce2r249:FQ.R:=.le (.sub (.sub (.add (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 16)) (.v 6))) (.mul (35) (.v 6))) (.k 25)) (.mul (21) (.v 0))) (.v 9)
+private noncomputable def lp3503083ce2r250:FQ.R:=.le (.mul (-8) (.k 128)) (.v 14)
+private noncomputable def lp3503083ce2r251:FQ.R:=.le (.mul (8) (.k 128)) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7)))
+private noncomputable def lp3503083ce2r252:FQ.R:=.eq (.v 11) (.mul (2) (.k 128))
+private noncomputable def lp3503083ce2r253:FQ.R:=.eq (.v 3) (.sub (.v 4) (.v 7))
+private noncomputable def lp3503083ce2r254:FQ.R:=.le (.mul (4) (.sub (.sub (.add (.v 16) (.mul (2) (.v 11))) (.v 7)) (.v 4))) (.v 17)
+private noncomputable def lp3503083ce2r255:FQ.R:=.le (.v 17) (.k 128)
+private noncomputable def lp3503083ce2r256:FQ.R:=.le (.v 17) (.mul (2) (.k 128))
+private noncomputable def lp3503083ce2r257:FQ.R:=.le (.v 17) (.mul (3) (.k 128))
+private noncomputable def lp3503083ce2r258:FQ.R:=.le (.sub (.v 17) (.k 128)) (.v 13)
+private noncomputable def lp3503083ce2r259:FQ.R:=.le (.sub (.v 16) (.k 128)) (.v 13)
+private noncomputable def lp3503083ce2r260:FQ.R:=.le (.add (.mul (-2) (.k 128)) (.mul (2) (.v 16))) (.v 15)
+private noncomputable def lp3503083ce2r261:FQ.R:=.le (.add (.mul (-3) (.k 128)) (.mul (3) (.v 17))) (.v 14)
+private noncomputable def lp3503083ce2r262:FQ.R:=.le (.sub (.mul (4) (.v 11)) (.mul (2) (.add (.v 4) (.v 0)))) (.v 17)
+private noncomputable def lp3503083ce2r263:FQ.R:=.le (.mul (4) (.v 11)) (.v 13)
+private noncomputable def lp3503083ce2r264:FQ.R:=.le (.mul (4) (.v 11)) (.v 16)
+private noncomputable def lp3503083ce2r265:FQ.R:=.le (.add (.mul (-2) (.k 128)) (.mul (2) (.v 17))) (.v 15)
+private noncomputable def lp3503083ce2r266:FQ.R:=.le (.add (.mul (-3) (.k 128)) (.mul (3) (.v 18))) (.v 14)
+private noncomputable def lp3503083ce2r267:FQ.R:=.le (.mul (4) (.sub (.sub (.add (.v 16) (.mul (2) (.v 11))) (.v 7)) (.v 4))) (.v 18)
+private noncomputable def lp3503083ce2r268:FQ.R:=.le (.sub (.v 18) (.k 128)) (.v 13)
+private noncomputable def lp3503083ce2r269:FQ.R:=.le (.sub (.mul (4) (.v 11)) (.mul (2) (.add (.v 4) (.v 0)))) (.v 18)
+private noncomputable def lp3503083ce2r270:FQ.R:=.le (.add (.mul (-2) (.k 128)) (.mul (2) (.v 18))) (.v 15)
+private noncomputable def lp3503083ce2r271:FQ.R:=.le (.v 18) (.sub (.mul (4) (.v 11)) (.k 128))
+private noncomputable def lp3503083ce2r272:FQ.R:=.le (.mul (4) (.v 11)) (.v 18)
+@[reducible] private noncomputable def lp3503083ce2c0:List FQ.C:=[⟨[lp3503083ce2r0,lp3503083ce2r1],[1,1]⟩,⟨[lp3503083ce2r1,lp3503083ce2r0],[1,1]⟩,⟨[lp3503083ce2r2,lp3503083ce2r3],[1,1]⟩]
+private theorem lp3503083ce2k0:FQ.allOk 1 lp3503083ce2c0=true:=by decide +kernel
+@[reducible] private noncomputable def lp3503083ce2c1:List FQ.C:=[⟨[lp3503083ce2r4,lp3503083ce2r5,lp3503083ce2r6],[4,1,1]⟩,⟨[lp3503083ce2r4,lp3503083ce2r5,lp3503083ce2r7],[4,1,1]⟩,⟨[lp3503083ce2r4,lp3503083ce2r5,lp3503083ce2r8],[4,1,1]⟩,⟨[lp3503083ce2r0,lp3503083ce2r9,lp3503083ce2r10],[2,1,1]⟩,⟨[lp3503083ce2r11,lp3503083ce2r12,lp3503083ce2r13],[1,1,1]⟩,⟨[lp3503083ce2r14,lp3503083ce2r15,lp3503083ce2r16],[2,1,1]⟩,⟨[lp3503083ce2r0,lp3503083ce2r17,lp3503083ce2r18],[2,1,1]⟩,⟨[lp3503083ce2r14,lp3503083ce2r19,lp3503083ce2r20],[2,1,1]⟩,⟨[lp3503083ce2r21,lp3503083ce2r22,lp3503083ce2r23],[2,1,1]⟩]
+private theorem lp3503083ce2k1:FQ.allOk 2 lp3503083ce2c1=true:=by decide +kernel
+@[reducible] private noncomputable def lp3503083ce2c2:List FQ.C:=[⟨[lp3503083ce2r24,lp3503083ce2r25],[1,1]⟩,⟨[lp3503083ce2r26,lp3503083ce2r27],[1,1]⟩,⟨[lp3503083ce2r28,lp3503083ce2r29],[1,1]⟩,⟨[lp3503083ce2r29,lp3503083ce2r28],[1,1]⟩]
+private theorem lp3503083ce2k2:FQ.allOk 3 lp3503083ce2c2=true:=by decide +kernel
+@[reducible] private noncomputable def lp3503083ce2c3:List FQ.C:=[⟨[lp3503083ce2r14,lp3503083ce2r30,lp3503083ce2r31,lp3503083ce2r32,lp3503083ce2r33,lp3503083ce2r34,lp3503083ce2r35],[3,4,3,1,2,3,8]⟩,⟨[lp3503083ce2r36,lp3503083ce2r37,lp3503083ce2r38,lp3503083ce2r39,lp3503083ce2r40,lp3503083ce2r41],[2,1,1,1,-3,1]⟩]
+private theorem lp3503083ce2k3:FQ.allOk 6 lp3503083ce2c3=true:=by decide +kernel
+@[reducible] private noncomputable def lp3503083ce2c4:List FQ.C:=[⟨[lp3503083ce2r14,lp3503083ce2r37,lp3503083ce2r42,lp3503083ce2r43,lp3503083ce2r44,lp3503083ce2r45,lp3503083ce2r46,lp3503083ce2r47,lp3503083ce2r48],[1,51,43,2,2,1,4,-1,1]⟩,⟨[lp3503083ce2r14,lp3503083ce2r37,lp3503083ce2r42,lp3503083ce2r43,lp3503083ce2r44,lp3503083ce2r45,lp3503083ce2r46,lp3503083ce2r49,lp3503083ce2r48],[1,51,43,2,2,1,4,-1,1]⟩,⟨[lp3503083ce2r14,lp3503083ce2r37,lp3503083ce2r42,lp3503083ce2r43,lp3503083ce2r44,lp3503083ce2r45,lp3503083ce2r46,lp3503083ce2r50,lp3503083ce2r48],[1,51,43,2,2,1,4,1,1]⟩,⟨[lp3503083ce2r14,lp3503083ce2r51,lp3503083ce2r52,lp3503083ce2r43,lp3503083ce2r53,lp3503083ce2r54,lp3503083ce2r55,lp3503083ce2r56,lp3503083ce2r57],[14,6,1,2,2,2,5,-1,1]⟩,⟨[lp3503083ce2r14,lp3503083ce2r51,lp3503083ce2r52,lp3503083ce2r43,lp3503083ce2r53,lp3503083ce2r54,lp3503083ce2r55,lp3503083ce2r56,lp3503083ce2r58],[14,6,1,2,2,2,5,-1,1]⟩]
+private theorem lp3503083ce2k4:FQ.allOk 8 lp3503083ce2c4=true:=by decide +kernel
+@[reducible] private noncomputable def lp3503083ce2c5:List FQ.C:=[⟨[lp3503083ce2r36,lp3503083ce2r37,lp3503083ce2r42,lp3503083ce2r43,lp3503083ce2r44,lp3503083ce2r54,lp3503083ce2r55,lp3503083ce2r59,lp3503083ce2r60,lp3503083ce2r61],[4,8,2,2,2,4,2,-2,1,2]⟩,⟨[lp3503083ce2r36,lp3503083ce2r37,lp3503083ce2r42,lp3503083ce2r62,lp3503083ce2r63,lp3503083ce2r64,lp3503083ce2r65,lp3503083ce2r66,lp3503083ce2r67,lp3503083ce2r68],[20,42,42,25,50,-10,15,1,5,2]⟩]
+private theorem lp3503083ce2k5:FQ.allOk 9 lp3503083ce2c5=true:=by decide +kernel
+@[reducible] private noncomputable def lp3503083ce2c6:List FQ.C:=[⟨[lp3503083ce2r14,lp3503083ce2r37,lp3503083ce2r52,lp3503083ce2r62,lp3503083ce2r63,lp3503083ce2r64,lp3503083ce2r69,lp3503083ce2r70,lp3503083ce2r71,lp3503083ce2r72,lp3503083ce2r73],[105,48,2,60,120,-10,1,100,4,1,55]⟩]
+private theorem lp3503083ce2k6:FQ.allOk 10 lp3503083ce2c6=true:=by decide +kernel
+@[reducible] private noncomputable def lp3503083ce2c7:List FQ.C:=[⟨[lp3503083ce2r14,lp3503083ce2r37,lp3503083ce2r31,lp3503083ce2r74,lp3503083ce2r75,lp3503083ce2r76,lp3503083ce2r77,lp3503083ce2r78,lp3503083ce2r79,lp3503083ce2r80,lp3503083ce2r81,lp3503083ce2r82],[292,16,292,92,316,80,584,-139,8,32,8,236]⟩]
+private theorem lp3503083ce2k7:FQ.allOk 11 lp3503083ce2c7=true:=by decide +kernel
+@[reducible] private noncomputable def lp3503083ce2c8:List FQ.C:=[⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r14,lp3503083ce2r85,lp3503083ce2r86,lp3503083ce2r87,lp3503083ce2r88,lp3503083ce2r89,lp3503083ce2r90,lp3503083ce2r91,lp3503083ce2r92,lp3503083ce2r93,lp3503083ce2r94,lp3503083ce2r95,lp3503083ce2r96,lp3503083ce2r97],[2,60000000000,1104510045,160,821889598,20,130562874,193619192,1171734013,2010944257,1171733853,2086440616,-1158631152,219912362,4887950,217288598]⟩,⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r14,lp3503083ce2r85,lp3503083ce2r86,lp3503083ce2r88,lp3503083ce2r89,lp3503083ce2r90,lp3503083ce2r91,lp3503083ce2r92,lp3503083ce2r93,lp3503083ce2r94,lp3503083ce2r95,lp3503083ce2r96,lp3503083ce2r98,lp3503083ce2r99],[2,60000000000,1104510045,160,821889598,130562874,193619192,1171734013,2010944257,1171733853,2086440616,-1158631152,219912362,4887950,20,217288598]⟩,⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r100,lp3503083ce2r52,lp3503083ce2r101,lp3503083ce2r102,lp3503083ce2r86,lp3503083ce2r103,lp3503083ce2r104,lp3503083ce2r105,lp3503083ce2r93,lp3503083ce2r106,lp3503083ce2r107,lp3503083ce2r108,lp3503083ce2r98,lp3503083ce2r99],[2,60000000000,219912362,9120600842,5670131998,571420470,821889598,1852464723,43520958,571419670,4697699056,-724867528,4887950,2703348523,20,217288598]⟩,⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r100,lp3503083ce2r14,lp3503083ce2r86,lp3503083ce2r87,lp3503083ce2r88,lp3503083ce2r103,lp3503083ce2r109,lp3503083ce2r110,lp3503083ce2r105,lp3503083ce2r111,lp3503083ce2r112,lp3503083ce2r113,lp3503083ce2r114,lp3503083ce2r115],[12,360000000000,1319474172,31211370468,4931337588,120,783377244,1161715152,5330452384,11442185012,31614712356,1076464444,19096067700,6077748501,29327700,1303731588]⟩,⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r100,lp3503083ce2r14,lp3503083ce2r86,lp3503083ce2r88,lp3503083ce2r103,lp3503083ce2r109,lp3503083ce2r110,lp3503083ce2r105,lp3503083ce2r111,lp3503083ce2r112,lp3503083ce2r113,lp3503083ce2r114,lp3503083ce2r98,lp3503083ce2r99],[12,360000000000,1319474172,31211370468,4931337588,783377244,1161715152,5330452384,11442185012,31614712356,1076464444,19096067700,6077748501,29327700,120,1303731588]⟩,⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r100,lp3503083ce2r14,lp3503083ce2r86,lp3503083ce2r87,lp3503083ce2r88,lp3503083ce2r103,lp3503083ce2r109,lp3503083ce2r110,lp3503083ce2r105,lp3503083ce2r111,lp3503083ce2r112,lp3503083ce2r114,lp3503083ce2r116,lp3503083ce2r117],[12,360000000000,1319474172,31211370468,4931337588,120,783377244,1161715152,5330452384,11442185012,31614712356,1076464444,19096067700,29327700,4774016913,1303731588]⟩]
+private theorem lp3503083ce2k8:FQ.allOk 15 lp3503083ce2c8=true:=by decide +kernel
+@[reducible] private noncomputable def lp3503083ce2c9:List FQ.C:=[⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r100,lp3503083ce2r52,lp3503083ce2r101,lp3503083ce2r86,lp3503083ce2r87,lp3503083ce2r118,lp3503083ce2r103,lp3503083ce2r104,lp3503083ce2r105,lp3503083ce2r92,lp3503083ce2r106,lp3503083ce2r107,lp3503083ce2r108,lp3503083ce2r119,lp3503083ce2r120],[2,60000000000,219912362,868043670,1543853412,821889598,20,4697699056,1281044253,43520958,4697698256,571420470,-1899292292,4887950,2131928053,217288598,4697699056]⟩,⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r100,lp3503083ce2r121,lp3503083ce2r52,lp3503083ce2r102,lp3503083ce2r86,lp3503083ce2r87,lp3503083ce2r103,lp3503083ce2r93,lp3503083ce2r106,lp3503083ce2r107,lp3503083ce2r108,lp3503083ce2r119,lp3503083ce2r122,lp3503083ce2r123,lp3503083ce2r124],[2,60000000000,219912362,128621463,2320688330,3275041398,821889598,20,1591338975,5071333004,-942472318,4887950,1397719783,217288598,465997396,65281437,1584809162]⟩,⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r100,lp3503083ce2r121,lp3503083ce2r52,lp3503083ce2r101,lp3503083ce2r102,lp3503083ce2r86,lp3503083ce2r87,lp3503083ce2r118,lp3503083ce2r103,lp3503083ce2r93,lp3503083ce2r106,lp3503083ce2r107,lp3503083ce2r108,lp3503083ce2r119,lp3503083ce2r125],[2,60000000000,219912362,3998280920,5769487076,1584809162,571420470,821889598,20,652814370,1591338975,6003327796,-942472318,4887950,1397719783,217288598,65281437]⟩,⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r100,lp3503083ce2r52,lp3503083ce2r101,lp3503083ce2r102,lp3503083ce2r86,lp3503083ce2r87,lp3503083ce2r118,lp3503083ce2r89,lp3503083ce2r90,lp3503083ce2r92,lp3503083ce2r93,lp3503083ce2r106,lp3503083ce2r107,lp3503083ce2r119,lp3503083ce2r126],[2,60000000000,219912362,384182716,279180422,652815170,821889598,20,1958443110,193619192,1877047610,2529862780,780812836,-942472318,4887950,217288598,65281437]⟩,⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r100,lp3503083ce2r121,lp3503083ce2r52,lp3503083ce2r101,lp3503083ce2r102,lp3503083ce2r86,lp3503083ce2r87,lp3503083ce2r103,lp3503083ce2r93,lp3503083ce2r106,lp3503083ce2r107,lp3503083ce2r108,lp3503083ce2r119,lp3503083ce2r122,lp3503083ce2r127],[2,60000000000,219912362,2039837810,3158229596,1584809162,897827655,821889598,20,1591338975,4044884686,-942472318,4887950,1397719783,217288598,979221555,65281437]⟩,⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r100,lp3503083ce2r121,lp3503083ce2r52,lp3503083ce2r101,lp3503083ce2r102,lp3503083ce2r86,lp3503083ce2r87,lp3503083ce2r118,lp3503083ce2r103,lp3503083ce2r93,lp3503083ce2r106,lp3503083ce2r107,lp3503083ce2r108,lp3503083ce2r119,lp3503083ce2r128],[4,120000000000,439824724,597998980,3705201712,3169618324,3754098420,1643779196,40,870419160,3182677950,6784140632,-1884944636,9775900,2795439566,434577196,21760479]⟩,⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r100,lp3503083ce2r121,lp3503083ce2r52,lp3503083ce2r102,lp3503083ce2r86,lp3503083ce2r87,lp3503083ce2r118,lp3503083ce2r103,lp3503083ce2r105,lp3503083ce2r93,lp3503083ce2r106,lp3503083ce2r107,lp3503083ce2r108,lp3503083ce2r119,lp3503083ce2r129],[8,240000000000,879649448,9276072928,10892080064,7508196840,3287558392,80,870419160,6365355900,6339236648,15309119584,-3769889272,19551800,5590879132,869154392,21760479]⟩,⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r100,lp3503083ce2r121,lp3503083ce2r102,lp3503083ce2r86,lp3503083ce2r87,lp3503083ce2r103,lp3503083ce2r93,lp3503083ce2r130,lp3503083ce2r106,lp3503083ce2r107,lp3503083ce2r108,lp3503083ce2r119,lp3503083ce2r131,lp3503083ce2r124,lp3503083ce2r132],[10,300000000000,1099561810,3122245620,18705193970,4109447990,100,7956694875,18389950705,2306740355,-4712361590,24439750,6988598915,1086442990,116499349,5594058830,209907836]⟩,⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r100,lp3503083ce2r102,lp3503083ce2r86,lp3503083ce2r87,lp3503083ce2r103,lp3503083ce2r92,lp3503083ce2r93,lp3503083ce2r106,lp3503083ce2r107,lp3503083ce2r108,lp3503083ce2r119,lp3503083ce2r131,lp3503083ce2r133,lp3503083ce2r124,lp3503083ce2r134],[10,300000000000,1099561810,18912855965,4109447990,100,3966200150,3990494725,12300377620,-4712361590,24439750,2998104190,1086442990,116499349,3174989460,5594058830,209907836]⟩,⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r100,lp3503083ce2r102,lp3503083ce2r86,lp3503083ce2r87,lp3503083ce2r103,lp3503083ce2r92,lp3503083ce2r93,lp3503083ce2r106,lp3503083ce2r107,lp3503083ce2r108,lp3503083ce2r119,lp3503083ce2r131,lp3503083ce2r133,lp3503083ce2r124,lp3503083ce2r135],[10,300000000000,1099561810,16813777605,4109447990,100,3966200150,3990494725,12300377620,-4712361590,24439750,2998104190,1086442990,221453267,3699759050,3494980470,104953918]⟩,⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r100,lp3503083ce2r102,lp3503083ce2r86,lp3503083ce2r87,lp3503083ce2r103,lp3503083ce2r92,lp3503083ce2r93,lp3503083ce2r106,lp3503083ce2r107,lp3503083ce2r108,lp3503083ce2r119,lp3503083ce2r131,lp3503083ce2r133,lp3503083ce2r124,lp3503083ce2r136],[130,3900000000000,14294303530,233272657385,53422823870,1300,43164288510,60272744865,151508595620,-61260700670,317716750,30579041030,14123758870,1724399373,38126245440,68524608070,419815672]⟩,⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r100,lp3503083ce2r102,lp3503083ce2r86,lp3503083ce2r87,lp3503083ce2r103,lp3503083ce2r92,lp3503083ce2r93,lp3503083ce2r106,lp3503083ce2r107,lp3503083ce2r108,lp3503083ce2r119,lp3503083ce2r131,lp3503083ce2r133,lp3503083ce2r124,lp3503083ce2r137],[70,2100000000000,7696932670,128191835035,28766135930,700,27763401050,27933463075,86102643340,-32986531130,171078250,20986729330,7605100930,1025403279,23274465400,34960255090,104953918]⟩,⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r100,lp3503083ce2r121,lp3503083ce2r101,lp3503083ce2r102,lp3503083ce2r86,lp3503083ce2r87,lp3503083ce2r118,lp3503083ce2r103,lp3503083ce2r93,lp3503083ce2r130,lp3503083ce2r106,lp3503083ce2r107,lp3503083ce2r108,lp3503083ce2r119,lp3503083ce2r125],[2,60000000000,219912362,1113537382,1584809162,571420470,821889598,20,652814370,1591338975,3118584258,2884743538,-942472318,4887950,1397719783,217288598,65281437]⟩,⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r100,lp3503083ce2r101,lp3503083ce2r102,lp3503083ce2r86,lp3503083ce2r87,lp3503083ce2r118,lp3503083ce2r89,lp3503083ce2r90,lp3503083ce2r92,lp3503083ce2r93,lp3503083ce2r106,lp3503083ce2r107,lp3503083ce2r119,lp3503083ce2r133,lp3503083ce2r126],[2,60000000000,219912362,279180422,844906528,821889598,20,1958443110,193619192,1492864894,2337771422,780812836,-942472318,4887950,217288598,192091358,65281437]⟩,⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r100,lp3503083ce2r52,lp3503083ce2r101,lp3503083ce2r102,lp3503083ce2r86,lp3503083ce2r87,lp3503083ce2r103,lp3503083ce2r93,lp3503083ce2r106,lp3503083ce2r107,lp3503083ce2r108,lp3503083ce2r119,lp3503083ce2r131,lp3503083ce2r133,lp3503083ce2r127],[4,120000000000,439824724,2399572972,1863989584,5059727160,1643779196,40,3182677950,6784140632,-1884944636,9775900,2795439566,434577196,65281437,163617785,65281437]⟩,⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r100,lp3503083ce2r121,lp3503083ce2r52,lp3503083ce2r101,lp3503083ce2r102,lp3503083ce2r86,lp3503083ce2r87,lp3503083ce2r118,lp3503083ce2r103,lp3503083ce2r93,lp3503083ce2r106,lp3503083ce2r107,lp3503083ce2r108,lp3503083ce2r119,lp3503083ce2r129],[8,240000000000,879649448,2936836280,10892080064,6339236648,7508196840,3287558392,80,870419160,6365355900,15309119584,-3769889272,19551800,5590879132,869154392,21760479]⟩]
+private theorem lp3503083ce2k9:FQ.allOk 16 lp3503083ce2c9=true:=by decide +kernel
+@[reducible] private noncomputable def lp3503083ce2c10:List FQ.C:=[⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r100,lp3503083ce2r138,lp3503083ce2r14,lp3503083ce2r52,lp3503083ce2r86,lp3503083ce2r87,lp3503083ce2r89,lp3503083ce2r90,lp3503083ce2r92,lp3503083ce2r93,lp3503083ce2r106,lp3503083ce2r107,lp3503083ce2r119,lp3503083ce2r131,lp3503083ce2r139],[2,60000000000,219912362,979220755,1679262688,1410632634,821889598,20,193619192,3182677950,3182677950,780812836,-942472318,4887950,217288598,65281437,1958443110]⟩,⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r100,lp3503083ce2r52,lp3503083ce2r101,lp3503083ce2r102,lp3503083ce2r86,lp3503083ce2r87,lp3503083ce2r103,lp3503083ce2r105,lp3503083ce2r93,lp3503083ce2r106,lp3503083ce2r107,lp3503083ce2r108,lp3503083ce2r119,lp3503083ce2r122,lp3503083ce2r140],[2,60000000000,219912362,3158229596,686982307,897827655,821889598,20,1591338975,897826855,4044884686,-942472318,4887950,1397719783,217288598,979221555,65281437]⟩,⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r100,lp3503083ce2r121,lp3503083ce2r52,lp3503083ce2r102,lp3503083ce2r86,lp3503083ce2r87,lp3503083ce2r103,lp3503083ce2r93,lp3503083ce2r106,lp3503083ce2r107,lp3503083ce2r108,lp3503083ce2r119,lp3503083ce2r141,lp3503083ce2r132,lp3503083ce2r124],[20,600000000000,2199123620,20760416615,16216922360,37410387940,8218895980,200,15913389750,46053356080,-9424723180,48879500,13977197830,2172885980,116499349,536315021,14683098130]⟩,⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r100,lp3503083ce2r121,lp3503083ce2r52,lp3503083ce2r102,lp3503083ce2r86,lp3503083ce2r87,lp3503083ce2r118,lp3503083ce2r103,lp3503083ce2r105,lp3503083ce2r93,lp3503083ce2r106,lp3503083ce2r107,lp3503083ce2r108,lp3503083ce2r119,lp3503083ce2r125],[2,60000000000,219912362,5583090082,5769487076,571420470,821889598,20,652814370,1591338975,1584809162,6003327796,-942472318,4887950,1397719783,217288598,65281437]⟩,⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r100,lp3503083ce2r121,lp3503083ce2r52,lp3503083ce2r102,lp3503083ce2r86,lp3503083ce2r87,lp3503083ce2r118,lp3503083ce2r103,lp3503083ce2r105,lp3503083ce2r93,lp3503083ce2r106,lp3503083ce2r107,lp3503083ce2r108,lp3503083ce2r119,lp3503083ce2r142],[2,60000000000,219912362,1666203862,1852600856,1877049210,821889598,20,652814370,1591338975,1584809162,3392070316,-942472318,4887950,1397719783,217288598,65281437]⟩,⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r100,lp3503083ce2r121,lp3503083ce2r52,lp3503083ce2r102,lp3503083ce2r86,lp3503083ce2r87,lp3503083ce2r103,lp3503083ce2r105,lp3503083ce2r93,lp3503083ce2r106,lp3503083ce2r107,lp3503083ce2r108,lp3503083ce2r119,lp3503083ce2r141,lp3503083ce2r127],[22,660000000000,2419035982,27141236477,28865196226,20647541310,9040785578,220,17504728725,15474457672,42535288436,-10367195498,53767450,15374917613,2390174578,195844311,522251496]⟩,⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r100,lp3503083ce2r121,lp3503083ce2r52,lp3503083ce2r102,lp3503083ce2r86,lp3503083ce2r87,lp3503083ce2r118,lp3503083ce2r103,lp3503083ce2r105,lp3503083ce2r93,lp3503083ce2r106,lp3503083ce2r107,lp3503083ce2r108,lp3503083ce2r119,lp3503083ce2r128],[4,120000000000,439824724,3767617304,3705201712,3754098420,1643779196,40,870419160,3182677950,3169618324,6784140632,-1884944636,9775900,2795439566,434577196,21760479]⟩,⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r100,lp3503083ce2r102,lp3503083ce2r86,lp3503083ce2r87,lp3503083ce2r143,lp3503083ce2r103,lp3503083ce2r92,lp3503083ce2r93,lp3503083ce2r106,lp3503083ce2r107,lp3503083ce2r108,lp3503083ce2r119,lp3503083ce2r141,lp3503083ce2r134,lp3503083ce2r124],[20,600000000000,2199123620,36718203715,8218895980,200,3437495195,7932400300,7980989450,24600755240,-9424723180,48879500,5996208380,2172885980,116499349,536315021,14683098130]⟩,⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r100,lp3503083ce2r121,lp3503083ce2r52,lp3503083ce2r101,lp3503083ce2r102,lp3503083ce2r86,lp3503083ce2r87,lp3503083ce2r118,lp3503083ce2r103,lp3503083ce2r93,lp3503083ce2r106,lp3503083ce2r107,lp3503083ce2r108,lp3503083ce2r119,lp3503083ce2r142],[2,60000000000,219912362,81394700,1852600856,1584809162,1877049210,821889598,20,652814370,1591338975,3392070316,-942472318,4887950,1397719783,217288598,65281437]⟩,⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r100,lp3503083ce2r121,lp3503083ce2r52,lp3503083ce2r101,lp3503083ce2r102,lp3503083ce2r86,lp3503083ce2r87,lp3503083ce2r103,lp3503083ce2r93,lp3503083ce2r106,lp3503083ce2r107,lp3503083ce2r108,lp3503083ce2r119,lp3503083ce2r141,lp3503083ce2r127],[22,660000000000,2419035982,11666778805,28865196226,15474457672,20647541310,9040785578,220,17504728725,42535288436,-10367195498,53767450,15374917613,2390174578,195844311,522251496]⟩,⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r100,lp3503083ce2r121,lp3503083ce2r52,lp3503083ce2r101,lp3503083ce2r102,lp3503083ce2r86,lp3503083ce2r87,lp3503083ce2r103,lp3503083ce2r93,lp3503083ce2r106,lp3503083ce2r107,lp3503083ce2r108,lp3503083ce2r119,lp3503083ce2r141,lp3503083ce2r135],[22,660000000000,2419035982,11666778805,28865196226,15474457672,20647541310,9040785578,220,17504728725,42535288436,-10367195498,53767450,15374917613,2390174578,195844311,522251496]⟩,⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r100,lp3503083ce2r102,lp3503083ce2r86,lp3503083ce2r87,lp3503083ce2r143,lp3503083ce2r103,lp3503083ce2r92,lp3503083ce2r93,lp3503083ce2r106,lp3503083ce2r107,lp3503083ce2r108,lp3503083ce2r119,lp3503083ce2r141,lp3503083ce2r136,lp3503083ce2r124],[250,7500000000000,27489045250,446910458465,102736199750,2500,28220026860,77702402910,121214968965,286056839660,-117809039750,610993750,53500003910,27161074750,1724399373,1072630042,180857151520]⟩,⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r100,lp3503083ce2r102,lp3503083ce2r86,lp3503083ce2r87,lp3503083ce2r143,lp3503083ce2r103,lp3503083ce2r92,lp3503083ce2r93,lp3503083ce2r106,lp3503083ce2r107,lp3503083ce2r108,lp3503083ce2r119,lp3503083ce2r141,lp3503083ce2r137,lp3503083ce2r124],[260,7800000000000,28588607060,474655073190,106845647740,2600,36642712220,103121203900,103752862850,319809818120,-122521401340,635433500,77950708940,28247517740,2050806558,536315021,185517125480]⟩,⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r100,lp3503083ce2r121,lp3503083ce2r52,lp3503083ce2r102,lp3503083ce2r86,lp3503083ce2r87,lp3503083ce2r103,lp3503083ce2r93,lp3503083ce2r106,lp3503083ce2r107,lp3503083ce2r108,lp3503083ce2r119,lp3503083ce2r144,lp3503083ce2r132,lp3503083ce2r124],[30,900000000000,3298685430,26189402590,20830403070,60775555870,12328343970,300,23870084625,66750047140,-14137084770,73319250,20965796745,3259328970,232998698,746222857,23772137430]⟩,⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r100,lp3503083ce2r121,lp3503083ce2r52,lp3503083ce2r102,lp3503083ce2r86,lp3503083ce2r87,lp3503083ce2r103,lp3503083ce2r105,lp3503083ce2r93,lp3503083ce2r106,lp3503083ce2r107,lp3503083ce2r108,lp3503083ce2r119,lp3503083ce2r144,lp3503083ce2r127],[20,600000000000,2199123620,27433475725,31582295960,18770492100,8218895980,200,15913389750,15848091620,40448846860,-9424723180,48879500,13977197830,2172885980,195844311,456970059]⟩,⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r100,lp3503083ce2r102,lp3503083ce2r86,lp3503083ce2r87,lp3503083ce2r143,lp3503083ce2r103,lp3503083ce2r92,lp3503083ce2r93,lp3503083ce2r106,lp3503083ce2r107,lp3503083ce2r108,lp3503083ce2r119,lp3503083ce2r144,lp3503083ce2r134,lp3503083ce2r124],[30,900000000000,3298685430,57116044180,12328343970,300,6612484655,11898600450,11971484175,36901132860,-14137084770,73319250,8994312570,3259328970,232998698,746222857,23772137430]⟩]
+private theorem lp3503083ce2k10:FQ.allOk 16 lp3503083ce2c10=true:=by decide +kernel
+@[reducible] private noncomputable def lp3503083ce2c11:List FQ.C:=[⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r100,lp3503083ce2r121,lp3503083ce2r52,lp3503083ce2r101,lp3503083ce2r102,lp3503083ce2r86,lp3503083ce2r87,lp3503083ce2r103,lp3503083ce2r93,lp3503083ce2r106,lp3503083ce2r107,lp3503083ce2r108,lp3503083ce2r119,lp3503083ce2r144,lp3503083ce2r127],[20,600000000000,2199123620,11585384105,31582295960,15848091620,18770492100,8218895980,200,15913389750,40448846860,-9424723180,48879500,13977197830,2172885980,195844311,456970059]⟩,⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r100,lp3503083ce2r121,lp3503083ce2r52,lp3503083ce2r101,lp3503083ce2r102,lp3503083ce2r86,lp3503083ce2r87,lp3503083ce2r103,lp3503083ce2r93,lp3503083ce2r106,lp3503083ce2r107,lp3503083ce2r108,lp3503083ce2r119,lp3503083ce2r144,lp3503083ce2r135],[20,600000000000,2199123620,11585384105,31582295960,15848091620,18770492100,8218895980,200,15913389750,40448846860,-9424723180,48879500,13977197830,2172885980,195844311,456970059]⟩,⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r100,lp3503083ce2r102,lp3503083ce2r86,lp3503083ce2r87,lp3503083ce2r143,lp3503083ce2r103,lp3503083ce2r92,lp3503083ce2r93,lp3503083ce2r106,lp3503083ce2r107,lp3503083ce2r108,lp3503083ce2r119,lp3503083ce2r144,lp3503083ce2r136,lp3503083ce2r124],[190,5700000000000,20891674390,355516422665,78079511810,1900,33173136150,60433345710,90743856915,218782717640,-89534870210,464355250,42039522470,20642416810,1724399373,746222857,150556870390]⟩,⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r100,lp3503083ce2r102,lp3503083ce2r86,lp3503083ce2r87,lp3503083ce2r143,lp3503083ce2r103,lp3503083ce2r92,lp3503083ce2r93,lp3503083ce2r106,lp3503083ce2r107,lp3503083ce2r108,lp3503083ce2r119,lp3503083ce2r144,lp3503083ce2r137,lp3503083ce2r124],[400,12000000000000,43982472400,766522074780,164377919600,4000,83191643020,158648006000,159619789000,492015104800,-188494463600,977590000,119924167600,43457719600,4101613116,746222857,316961832400]⟩,⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r100,lp3503083ce2r121,lp3503083ce2r52,lp3503083ce2r101,lp3503083ce2r102,lp3503083ce2r145,lp3503083ce2r86,lp3503083ce2r87,lp3503083ce2r146,lp3503083ce2r92,lp3503083ce2r93,lp3503083ce2r106,lp3503083ce2r107,lp3503083ce2r147,lp3503083ce2r119],[2,60000000000,219912362,2381004693,9133734310,998200542,536634701,324182066,821889598,20,82158076,1349314985,5976626368,-938022080,4887950,48404798,217288598]⟩,⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r100,lp3503083ce2r121,lp3503083ce2r52,lp3503083ce2r101,lp3503083ce2r102,lp3503083ce2r145,lp3503083ce2r86,lp3503083ce2r146,lp3503083ce2r92,lp3503083ce2r93,lp3503083ce2r106,lp3503083ce2r107,lp3503083ce2r147,lp3503083ce2r98,lp3503083ce2r99],[2,60000000000,219912362,2381004693,9133734310,998200542,536634701,324182066,821889598,82158076,1349314985,5976626368,-938022080,4887950,48404798,20,217288598]⟩,⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r100,lp3503083ce2r121,lp3503083ce2r52,lp3503083ce2r101,lp3503083ce2r102,lp3503083ce2r145,lp3503083ce2r86,lp3503083ce2r87,lp3503083ce2r146,lp3503083ce2r92,lp3503083ce2r93,lp3503083ce2r148,lp3503083ce2r149,lp3503083ce2r147,lp3503083ce2r150],[2,60000000000,219912362,2381004693,9133734310,998200542,536634701,324182066,821889598,20,82158076,1349314985,5976626368,-938022080,4887950,48404798,217288598]⟩,⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r100,lp3503083ce2r121,lp3503083ce2r52,lp3503083ce2r145,lp3503083ce2r86,lp3503083ce2r87,lp3503083ce2r151,lp3503083ce2r105,lp3503083ce2r92,lp3503083ce2r93,lp3503083ce2r148,lp3503083ce2r149,lp3503083ce2r152,lp3503083ce2r147,lp3503083ce2r150],[3,90000000000,329868543,5955917980,15102503171,201327040,1232834397,30,777894515,2483197725,857130705,9950836464,-1571349272,7331925,41079038,72607197,325932897]⟩,⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r100,lp3503083ce2r138,lp3503083ce2r52,lp3503083ce2r86,lp3503083ce2r87,lp3503083ce2r118,lp3503083ce2r89,lp3503083ce2r90,lp3503083ce2r105,lp3503083ce2r92,lp3503083ce2r148,lp3503083ce2r149,lp3503083ce2r152,lp3503083ce2r120,lp3503083ce2r150],[1,30000000000,109956181,142013412,64093692,410944799,10,2022442343,96809596,285710235,1445218951,938524605,-949646146,2443975,21760479,2348849528,108644299]⟩,⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r100,lp3503083ce2r121,lp3503083ce2r52,lp3503083ce2r101,lp3503083ce2r102,lp3503083ce2r86,lp3503083ce2r87,lp3503083ce2r118,lp3503083ce2r103,lp3503083ce2r93,lp3503083ce2r148,lp3503083ce2r149,lp3503083ce2r108,lp3503083ce2r123,lp3503083ce2r150],[2,60000000000,219912362,1060616255,5769487076,1584809162,571420470,821889598,20,652814370,1591338975,6003327796,-942472318,4887950,1397719783,65281437,217288598]⟩,⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r100,lp3503083ce2r138,lp3503083ce2r52,lp3503083ce2r86,lp3503083ce2r87,lp3503083ce2r118,lp3503083ce2r89,lp3503083ce2r90,lp3503083ce2r105,lp3503083ce2r92,lp3503083ce2r93,lp3503083ce2r148,lp3503083ce2r149,lp3503083ce2r131,lp3503083ce2r150],[2,60000000000,219912362,700040333,1689813056,821889598,20,1958443110,193619192,3182677950,279180422,3182677950,780812836,-942472318,4887950,65281437,217288598]⟩,⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r100,lp3503083ce2r52,lp3503083ce2r101,lp3503083ce2r102,lp3503083ce2r86,lp3503083ce2r87,lp3503083ce2r103,lp3503083ce2r105,lp3503083ce2r93,lp3503083ce2r148,lp3503083ce2r149,lp3503083ce2r108,lp3503083ce2r122,lp3503083ce2r140,lp3503083ce2r150],[2,60000000000,219912362,3158229596,686982307,897827655,821889598,20,1591338975,897826855,4044884686,-942472318,4887950,1397719783,979221555,65281437,217288598]⟩,⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r100,lp3503083ce2r138,lp3503083ce2r14,lp3503083ce2r86,lp3503083ce2r87,lp3503083ce2r118,lp3503083ce2r89,lp3503083ce2r90,lp3503083ce2r105,lp3503083ce2r92,lp3503083ce2r148,lp3503083ce2r149,lp3503083ce2r152,lp3503083ce2r141,lp3503083ce2r150],[75,2250000000000,8246713575,12521970890,48042087480,30820859925,750,134066804265,7260719700,21428267625,103584394425,70389345375,-33054656120,183298125,457611161,1761637146,8148322425]⟩,⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r100,lp3503083ce2r138,lp3503083ce2r14,lp3503083ce2r86,lp3503083ce2r87,lp3503083ce2r118,lp3503083ce2r89,lp3503083ce2r90,lp3503083ce2r105,lp3503083ce2r92,lp3503083ce2r148,lp3503083ce2r149,lp3503083ce2r152,lp3503083ce2r144,lp3503083ce2r150],[30,900000000000,3298685430,4715182165,15693560700,12328343970,300,60673270290,2904287880,8571307050,41433757770,28155738150,-13809074830,73319250,65601988,880818573,3259328970]⟩,⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r100,lp3503083ce2r121,lp3503083ce2r52,lp3503083ce2r102,lp3503083ce2r145,lp3503083ce2r86,lp3503083ce2r87,lp3503083ce2r146,lp3503083ce2r105,lp3503083ce2r92,lp3503083ce2r93,lp3503083ce2r153,lp3503083ce2r154,lp3503083ce2r147,lp3503083ce2r150],[2,60000000000,219912362,3379205235,9133734310,536634701,324182066,821889598,20,82158076,998200542,1349314985,5976626368,938022080,4887950,48404798,217288598]⟩,⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r100,lp3503083ce2r121,lp3503083ce2r52,lp3503083ce2r101,lp3503083ce2r145,lp3503083ce2r86,lp3503083ce2r87,lp3503083ce2r151,lp3503083ce2r92,lp3503083ce2r93,lp3503083ce2r153,lp3503083ce2r154,lp3503083ce2r152,lp3503083ce2r147,lp3503083ce2r150],[3,90000000000,329868543,3472720255,15102503171,2483197725,201327040,1232834397,30,777894515,857130705,9950836464,1571349272,7331925,41079038,72607197,325932897]⟩]
+private theorem lp3503083ce2k11:FQ.allOk 16 lp3503083ce2c11=true:=by decide +kernel
+@[reducible] private noncomputable def lp3503083ce2c12:List FQ.C:=[⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r100,lp3503083ce2r138,lp3503083ce2r52,lp3503083ce2r86,lp3503083ce2r87,lp3503083ce2r118,lp3503083ce2r89,lp3503083ce2r90,lp3503083ce2r105,lp3503083ce2r92,lp3503083ce2r153,lp3503083ce2r154,lp3503083ce2r152,lp3503083ce2r120,lp3503083ce2r150],[1,30000000000,109956181,142013412,64093692,410944799,10,2022442343,96809596,285710235,1445218951,938524605,949646146,2443975,21760479,2348849528,108644299]⟩,⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r100,lp3503083ce2r121,lp3503083ce2r52,lp3503083ce2r101,lp3503083ce2r102,lp3503083ce2r86,lp3503083ce2r87,lp3503083ce2r118,lp3503083ce2r103,lp3503083ce2r93,lp3503083ce2r153,lp3503083ce2r154,lp3503083ce2r108,lp3503083ce2r123,lp3503083ce2r150],[2,60000000000,219912362,1060616255,5769487076,1584809162,571420470,821889598,20,652814370,1591338975,6003327796,942472318,4887950,1397719783,65281437,217288598]⟩,⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r100,lp3503083ce2r138,lp3503083ce2r52,lp3503083ce2r86,lp3503083ce2r87,lp3503083ce2r118,lp3503083ce2r89,lp3503083ce2r90,lp3503083ce2r105,lp3503083ce2r92,lp3503083ce2r93,lp3503083ce2r153,lp3503083ce2r154,lp3503083ce2r131,lp3503083ce2r150],[2,60000000000,219912362,700040333,1689813056,821889598,20,1958443110,193619192,3182677950,279180422,3182677950,780812836,942472318,4887950,65281437,217288598]⟩,⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r100,lp3503083ce2r52,lp3503083ce2r101,lp3503083ce2r102,lp3503083ce2r86,lp3503083ce2r87,lp3503083ce2r103,lp3503083ce2r105,lp3503083ce2r93,lp3503083ce2r153,lp3503083ce2r154,lp3503083ce2r108,lp3503083ce2r122,lp3503083ce2r140,lp3503083ce2r150],[2,60000000000,219912362,3158229596,686982307,897827655,821889598,20,1591338975,897826855,4044884686,942472318,4887950,1397719783,979221555,65281437,217288598]⟩,⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r100,lp3503083ce2r138,lp3503083ce2r14,lp3503083ce2r86,lp3503083ce2r87,lp3503083ce2r118,lp3503083ce2r89,lp3503083ce2r90,lp3503083ce2r105,lp3503083ce2r92,lp3503083ce2r153,lp3503083ce2r154,lp3503083ce2r152,lp3503083ce2r141,lp3503083ce2r150],[75,2250000000000,8246713575,12521970890,48042087480,30820859925,750,134066804265,7260719700,21428267625,103584394425,70389345375,33054656120,183298125,457611161,1761637146,8148322425]⟩,⟨[lp3503083ce2r83,lp3503083ce2r84,lp3503083ce2r100,lp3503083ce2r138,lp3503083ce2r14,lp3503083ce2r86,lp3503083ce2r87,lp3503083ce2r118,lp3503083ce2r89,lp3503083ce2r90,lp3503083ce2r105,lp3503083ce2r92,lp3503083ce2r153,lp3503083ce2r154,lp3503083ce2r152,lp3503083ce2r144,lp3503083ce2r150],[30,900000000000,3298685430,4715182165,15693560700,12328343970,300,60673270290,2904287880,8571307050,41433757770,28155738150,13809074830,73319250,65601988,880818573,3259328970]⟩,⟨[lp3503083ce2r155,lp3503083ce2r156,lp3503083ce2r14,lp3503083ce2r86,lp3503083ce2r157,lp3503083ce2r95,lp3503083ce2r88,lp3503083ce2r73,lp3503083ce2r103,lp3503083ce2r109,lp3503083ce2r158,lp3503083ce2r98,lp3503083ce2r159,lp3503083ce2r106,lp3503083ce2r160,lp3503083ce2r161,lp3503083ce2r162],[3,329868543,5091959838,189613609,1043220788,30,195844311,3784314404,290428788,408844945,90000000000,98293417153,5192795310,87123472,7331925,5817237713,325932897]⟩,⟨[lp3503083ce2r155,lp3503083ce2r156,lp3503083ce2r14,lp3503083ce2r86,lp3503083ce2r157,lp3503083ce2r95,lp3503083ce2r88,lp3503083ce2r73,lp3503083ce2r103,lp3503083ce2r109,lp3503083ce2r159,lp3503083ce2r106,lp3503083ce2r160,lp3503083ce2r161,lp3503083ce2r163,lp3503083ce2r164,lp3503083ce2r162],[3,329868543,5091959838,189613609,1043220788,30,195844311,3784314404,290428788,408844945,5192795310,87123472,7331925,5817237713,98293417153,-90000000000,325932897]⟩,⟨[lp3503083ce2r155,lp3503083ce2r156,lp3503083ce2r14,lp3503083ce2r86,lp3503083ce2r157,lp3503083ce2r95,lp3503083ce2r88,lp3503083ce2r73,lp3503083ce2r103,lp3503083ce2r109,lp3503083ce2r159,lp3503083ce2r106,lp3503083ce2r160,lp3503083ce2r161,lp3503083ce2r165,lp3503083ce2r166,lp3503083ce2r162],[3,329868543,5091959838,189613609,1043220788,30,195844311,3784314404,290428788,408844945,5192795310,87123472,7331925,5817237713,-68293417153,30000000000,325932897]⟩,⟨[lp3503083ce2r155,lp3503083ce2r156,lp3503083ce2r14,lp3503083ce2r86,lp3503083ce2r157,lp3503083ce2r95,lp3503083ce2r88,lp3503083ce2r73,lp3503083ce2r103,lp3503083ce2r109,lp3503083ce2r159,lp3503083ce2r106,lp3503083ce2r160,lp3503083ce2r161,lp3503083ce2r167,lp3503083ce2r168,lp3503083ce2r162],[3,329868543,5091959838,189613609,1043220788,30,195844311,3784314404,290428788,408844945,5192795310,87123472,7331925,5817237713,8293417153,90000000000,325932897]⟩,⟨[lp3503083ce2r155,lp3503083ce2r14,lp3503083ce2r86,lp3503083ce2r157,lp3503083ce2r95,lp3503083ce2r88,lp3503083ce2r73,lp3503083ce2r103,lp3503083ce2r158,lp3503083ce2r98,lp3503083ce2r159,lp3503083ce2r169,lp3503083ce2r170,lp3503083ce2r171,lp3503083ce2r148,lp3503083ce2r96,lp3503083ce2r162],[3,11318042496,189613609,1043220788,30,195844311,4193159349,290428788,90000000000,92067334495,5601640255,5408392768,408844945,7331925,65127697,329868543,325932897]⟩,⟨[lp3503083ce2r155,lp3503083ce2r84,lp3503083ce2r14,lp3503083ce2r86,lp3503083ce2r157,lp3503083ce2r95,lp3503083ce2r88,lp3503083ce2r89,lp3503083ce2r90,lp3503083ce2r172,lp3503083ce2r159,lp3503083ce2r173,lp3503083ce2r174,lp3503083ce2r175,lp3503083ce2r176,lp3503083ce2r177,lp3503083ce2r178],[6,180000000000,10244270733,727721106,1737947688,60,391688622,580857576,12903227112,11225630481,10385590620,348493888,408844945,6682116546,659737086,14663850,651865794]⟩,⟨[lp3503083ce2r155,lp3503083ce2r84,lp3503083ce2r156,lp3503083ce2r121,lp3503083ce2r14,lp3503083ce2r86,lp3503083ce2r157,lp3503083ce2r95,lp3503083ce2r88,lp3503083ce2r159,lp3503083ce2r175,lp3503083ce2r179,lp3503083ce2r150,lp3503083ce2r180,lp3503083ce2r181,lp3503083ce2r182,lp3503083ce2r183],[3,90000000000,329868543,5408392768,11318042496,189613609,1043220788,30,195844311,5601640255,3341058273,87123472,7331925,325932897,5817237713,4193159349,290428788]⟩,⟨[lp3503083ce2r155,lp3503083ce2r84,lp3503083ce2r156,lp3503083ce2r52,lp3503083ce2r37,lp3503083ce2r157,lp3503083ce2r95,lp3503083ce2r88,lp3503083ce2r89,lp3503083ce2r159,lp3503083ce2r175,lp3503083ce2r184,lp3503083ce2r99,lp3503083ce2r185,lp3503083ce2r186,lp3503083ce2r182,lp3503083ce2r187],[3,90000000000,329868543,14389569935,3509990111,4742824508,30,195844311,290428788,5192795310,3341058273,-837777458,7331925,325932897,9516841433,4774016925,11098811160]⟩]
+private theorem lp3503083ce2k12:FQ.allOk 16 lp3503083ce2c12=true:=by decide +kernel
+@[reducible] private noncomputable def lp3503083ce2c13:List FQ.C:=[⟨[lp3503083ce2r155,lp3503083ce2r156,lp3503083ce2r138,lp3503083ce2r14,lp3503083ce2r86,lp3503083ce2r95,lp3503083ce2r88,lp3503083ce2r89,lp3503083ce2r188,lp3503083ce2r109,lp3503083ce2r189,lp3503083ce2r110,lp3503083ce2r158,lp3503083ce2r98,lp3503083ce2r159,lp3503083ce2r190,lp3503083ce2r161,lp3503083ce2r191],[1,109956181,979124525,2676444433,410944799,10,65281436,96809596,1,548118172,1,1043220800,30000000000,32068991851,2710056296,2443975,1591338971,108644299]⟩,⟨[lp3503083ce2r155,lp3503083ce2r156,lp3503083ce2r14,lp3503083ce2r52,lp3503083ce2r192,lp3503083ce2r37,lp3503083ce2r157,lp3503083ce2r95,lp3503083ce2r88,lp3503083ce2r89,lp3503083ce2r189,lp3503083ce2r158,lp3503083ce2r98,lp3503083ce2r159,lp3503083ce2r193,lp3503083ce2r190,lp3503083ce2r194,lp3503083ce2r191],[10,1099561810,25361561774,19454280668,6330012176,3246113112,7355561102,100,652814370,968095960,5304463250,300000000000,312132089942,17309317700,1069728571,24439750,11634475426,1086442990]⟩,⟨[lp3503083ce2r155,lp3503083ce2r156,lp3503083ce2r121,lp3503083ce2r14,lp3503083ce2r52,lp3503083ce2r192,lp3503083ce2r37,lp3503083ce2r157,lp3503083ce2r95,lp3503083ce2r88,lp3503083ce2r89,lp3503083ce2r189,lp3503083ce2r158,lp3503083ce2r98,lp3503083ce2r106,lp3503083ce2r160,lp3503083ce2r194,lp3503083ce2r162],[10,1099561810,17309317700,8052244074,2144962968,6330012176,3246113112,7355561102,100,652814370,968095960,5304463250,300000000000,312132089942,2229490811,24439750,11634475426,1086442990]⟩,⟨[lp3503083ce2r155,lp3503083ce2r156,lp3503083ce2r121,lp3503083ce2r14,lp3503083ce2r52,lp3503083ce2r192,lp3503083ce2r37,lp3503083ce2r157,lp3503083ce2r95,lp3503083ce2r88,lp3503083ce2r89,lp3503083ce2r189,lp3503083ce2r106,lp3503083ce2r160,lp3503083ce2r194,lp3503083ce2r163,lp3503083ce2r164,lp3503083ce2r162],[10,1099561810,17309317700,8052244074,2144962968,6330012176,3246113112,7355561102,100,652814370,968095960,5304463250,2229490811,24439750,11634475426,312132089942,-300000000000,1086442990]⟩,⟨[lp3503083ce2r155,lp3503083ce2r156,lp3503083ce2r121,lp3503083ce2r14,lp3503083ce2r52,lp3503083ce2r192,lp3503083ce2r37,lp3503083ce2r157,lp3503083ce2r95,lp3503083ce2r88,lp3503083ce2r89,lp3503083ce2r189,lp3503083ce2r106,lp3503083ce2r160,lp3503083ce2r194,lp3503083ce2r165,lp3503083ce2r166,lp3503083ce2r162],[10,1099561810,17309317700,8052244074,2144962968,6330012176,3246113112,7355561102,100,652814370,968095960,5304463250,2229490811,24439750,11634475426,-212132089942,100000000000,1086442990]⟩,⟨[lp3503083ce2r155,lp3503083ce2r156,lp3503083ce2r121,lp3503083ce2r14,lp3503083ce2r52,lp3503083ce2r192,lp3503083ce2r37,lp3503083ce2r157,lp3503083ce2r95,lp3503083ce2r88,lp3503083ce2r89,lp3503083ce2r189,lp3503083ce2r106,lp3503083ce2r160,lp3503083ce2r194,lp3503083ce2r167,lp3503083ce2r168,lp3503083ce2r162],[10,1099561810,17309317700,8052244074,2144962968,6330012176,3246113112,7355561102,100,652814370,968095960,5304463250,2229490811,24439750,11634475426,12132089942,300000000000,1086442990]⟩,⟨[lp3503083ce2r155,lp3503083ce2r156,lp3503083ce2r14,lp3503083ce2r86,lp3503083ce2r95,lp3503083ce2r188,lp3503083ce2r103,lp3503083ce2r109,lp3503083ce2r189,lp3503083ce2r158,lp3503083ce2r98,lp3503083ce2r159,lp3503083ce2r169,lp3503083ce2r170,lp3503083ce2r195,lp3503083ce2r171,lp3503083ce2r153,lp3503083ce2r162],[1,109956181,2568240952,410944799,10,65281437,96809596,1201875472,65281437,30000000000,30021722783,1991017560,1135408874,194804353,1826598032,2443975,282723773,108644299]⟩,⟨[lp3503083ce2r155,lp3503083ce2r156,lp3503083ce2r14,lp3503083ce2r86,lp3503083ce2r95,lp3503083ce2r188,lp3503083ce2r103,lp3503083ce2r109,lp3503083ce2r189,lp3503083ce2r158,lp3503083ce2r98,lp3503083ce2r159,lp3503083ce2r169,lp3503083ce2r170,lp3503083ce2r195,lp3503083ce2r196,lp3503083ce2r197,lp3503083ce2r162],[1,109956181,2568240952,410944799,10,65281437,96809596,1201875472,65281437,30000000000,30021722783,1991017560,1135408874,194804353,1826598032,275391848,2443975,108644299]⟩,⟨[lp3503083ce2r155,lp3503083ce2r156,lp3503083ce2r14,lp3503083ce2r86,lp3503083ce2r95,lp3503083ce2r188,lp3503083ce2r103,lp3503083ce2r109,lp3503083ce2r189,lp3503083ce2r158,lp3503083ce2r98,lp3503083ce2r159,lp3503083ce2r169,lp3503083ce2r170,lp3503083ce2r195,lp3503083ce2r198,lp3503083ce2r160,lp3503083ce2r162],[1,109956181,2568240952,410944799,10,65281437,96809596,1201875472,65281437,30000000000,30021722783,1991017560,1135408874,194804353,1826598032,275391848,2443975,108644299]⟩,⟨[lp3503083ce2r155,lp3503083ce2r84,lp3503083ce2r14,lp3503083ce2r86,lp3503083ce2r157,lp3503083ce2r95,lp3503083ce2r88,lp3503083ce2r73,lp3503083ce2r103,lp3503083ce2r109,lp3503083ce2r98,lp3503083ce2r159,lp3503083ce2r173,lp3503083ce2r96,lp3503083ce2r199,lp3503083ce2r200,lp3503083ce2r201,lp3503083ce2r180],[6,180000000000,9835425788,727721106,1737947688,60,391688622,7568628808,580857576,817689890,16586834306,10385590620,348493888,659737086,14663850,5817237713,5817237713,651865794]⟩,⟨[lp3503083ce2r155,lp3503083ce2r84,lp3503083ce2r14,lp3503083ce2r86,lp3503083ce2r157,lp3503083ce2r95,lp3503083ce2r88,lp3503083ce2r73,lp3503083ce2r103,lp3503083ce2r109,lp3503083ce2r98,lp3503083ce2r159,lp3503083ce2r173,lp3503083ce2r202,lp3503083ce2r203,lp3503083ce2r200,lp3503083ce2r204,lp3503083ce2r185],[6,180000000000,9835425788,727721106,1737947688,60,391688622,7568628808,580857576,817689890,16586834306,10385590620,348493888,659737086,14663850,5817237713,5817237713,651865794]⟩,⟨[lp3503083ce2r155,lp3503083ce2r84,lp3503083ce2r14,lp3503083ce2r86,lp3503083ce2r157,lp3503083ce2r95,lp3503083ce2r88,lp3503083ce2r73,lp3503083ce2r103,lp3503083ce2r109,lp3503083ce2r159,lp3503083ce2r173,lp3503083ce2r175,lp3503083ce2r202,lp3503083ce2r177,lp3503083ce2r200,lp3503083ce2r205,lp3503083ce2r185],[6,180000000000,9835425788,727721106,1737947688,60,391688622,7568628808,580857576,817689890,10385590620,348493888,6682116546,659737086,14663850,5817237713,5817237713,651865794]⟩,⟨[lp3503083ce2r155,lp3503083ce2r84,lp3503083ce2r52,lp3503083ce2r192,lp3503083ce2r37,lp3503083ce2r157,lp3503083ce2r95,lp3503083ce2r88,lp3503083ce2r89,lp3503083ce2r189,lp3503083ce2r98,lp3503083ce2r159,lp3503083ce2r206,lp3503083ce2r207,lp3503083ce2r148,lp3503083ce2r96,lp3503083ce2r208,lp3503083ce2r162],[6,180000000000,31961817820,6334163483,7019980222,9485649016,60,391688622,580857576,3182677950,12351566320,10385590620,12680780887,-9516841433,3873850664,659737086,14663850,651865794]⟩,⟨[lp3503083ce2r155,lp3503083ce2r84,lp3503083ce2r156,lp3503083ce2r52,lp3503083ce2r192,lp3503083ce2r37,lp3503083ce2r157,lp3503083ce2r95,lp3503083ce2r88,lp3503083ce2r89,lp3503083ce2r189,lp3503083ce2r98,lp3503083ce2r159,lp3503083ce2r207,lp3503083ce2r179,lp3503083ce2r150,lp3503083ce2r180,lp3503083ce2r209],[16,480000000000,1759298896,26054536714,25344956546,10266093334,16841210118,160,1044502992,1548953536,8487141200,49845218036,2333346546,-33832097746,6103341475,39103600,1738308784,25361561774]⟩,⟨[lp3503083ce2r155,lp3503083ce2r84,lp3503083ce2r156,lp3503083ce2r121,lp3503083ce2r14,lp3503083ce2r86,lp3503083ce2r95,lp3503083ce2r88,lp3503083ce2r89,lp3503083ce2r159,lp3503083ce2r207,lp3503083ce2r175,lp3503083ce2r179,lp3503083ce2r150,lp3503083ce2r180,lp3503083ce2r181,lp3503083ce2r182,lp3503083ce2r210],[1,30000000000,109956181,2150537852,5859122408,410944799,10,65281437,96809596,3258174469,1043220788,3200127667,-144828974,2443975,108644299,3677780551,1591338975,1043220788]⟩,⟨[lp3503083ce2r155,lp3503083ce2r84,lp3503083ce2r156,lp3503083ce2r121,lp3503083ce2r14,lp3503083ce2r37,lp3503083ce2r157,lp3503083ce2r95,lp3503083ce2r88,lp3503083ce2r89,lp3503083ce2r98,lp3503083ce2r159,lp3503083ce2r207,lp3503083ce2r179,lp3503083ce2r150,lp3503083ce2r180,lp3503083ce2r182,lp3503083ce2r211],[10,300000000000,1099561810,14149817418,11211744356,3246113112,7355561102,100,652814370,968095960,12132089942,3159500282,-11634475426,2229490811,24439750,1086442990,15913389750,11634475426]⟩]
+private theorem lp3503083ce2k13:FQ.allOk 17 lp3503083ce2c13=true:=by decide +kernel
+@[reducible] private noncomputable def lp3503083ce2c14:List FQ.C:=[⟨[lp3503083ce2r155,lp3503083ce2r84,lp3503083ce2r156,lp3503083ce2r121,lp3503083ce2r14,lp3503083ce2r37,lp3503083ce2r157,lp3503083ce2r95,lp3503083ce2r88,lp3503083ce2r73,lp3503083ce2r109,lp3503083ce2r98,lp3503083ce2r207,lp3503083ce2r179,lp3503083ce2r150,lp3503083ce2r180,lp3503083ce2r212,lp3503083ce2r213],[10,300000000000,1099561810,17309317700,8052244074,3246113112,7355561102,100,652814370,12753889468,3159500282,12132089942,-11634475426,2229490811,24439750,1086442990,968095960,11634475426]⟩,⟨[lp3503083ce2r155,lp3503083ce2r84,lp3503083ce2r121,lp3503083ce2r14,lp3503083ce2r52,lp3503083ce2r192,lp3503083ce2r37,lp3503083ce2r157,lp3503083ce2r95,lp3503083ce2r88,lp3503083ce2r89,lp3503083ce2r189,lp3503083ce2r98,lp3503083ce2r207,lp3503083ce2r214,lp3503083ce2r96,lp3503083ce2r119,lp3503083ce2r215],[10,300000000000,17309317700,8052244074,2144962968,6330012176,3246113112,7355561102,100,652814370,968095960,5304463250,12132089942,-11634475426,2229490811,1099561810,24439750,1086442990]⟩,⟨[lp3503083ce2r155,lp3503083ce2r84,lp3503083ce2r156,lp3503083ce2r52,lp3503083ce2r192,lp3503083ce2r37,lp3503083ce2r157,lp3503083ce2r95,lp3503083ce2r88,lp3503083ce2r89,lp3503083ce2r189,lp3503083ce2r98,lp3503083ce2r159,lp3503083ce2r207,lp3503083ce2r184,lp3503083ce2r99,lp3503083ce2r185,lp3503083ce2r216],[3,90000000000,329868543,15980908910,9507472185,3509990111,4742824508,30,195844311,290428788,1591338975,18856564047,5192795310,-11098811160,1936925332,7331925,325932897,12680780887]⟩,⟨[lp3503083ce2r155,lp3503083ce2r84,lp3503083ce2r156,lp3503083ce2r121,lp3503083ce2r14,lp3503083ce2r86,lp3503083ce2r95,lp3503083ce2r88,lp3503083ce2r89,lp3503083ce2r207,lp3503083ce2r175,lp3503083ce2r184,lp3503083ce2r99,lp3503083ce2r185,lp3503083ce2r186,lp3503083ce2r182,lp3503083ce2r217,lp3503083ce2r218],[1,30000000000,109956181,1730931770,2600947939,410944799,10,65281437,96809596,1043220788,3200127667,-144828974,2443975,108644299,3677780551,1591338975,3258174469,1043220788]⟩,⟨[lp3503083ce2r155,lp3503083ce2r84,lp3503083ce2r156,lp3503083ce2r121,lp3503083ce2r14,lp3503083ce2r86,lp3503083ce2r95,lp3503083ce2r88,lp3503083ce2r89,lp3503083ce2r98,lp3503083ce2r207,lp3503083ce2r184,lp3503083ce2r99,lp3503083ce2r185,lp3503083ce2r182,lp3503083ce2r217,lp3503083ce2r219,lp3503083ce2r220],[8,240000000000,879649448,13847454160,20807583512,3287558392,80,522251496,774476768,3821223072,-6365355900,2519148759,19551800,869154392,12730711800,26065395752,6365355900,14711122204]⟩,⟨[lp3503083ce2r155,lp3503083ce2r84,lp3503083ce2r156,lp3503083ce2r14,lp3503083ce2r37,lp3503083ce2r157,lp3503083ce2r95,lp3503083ce2r88,lp3503083ce2r89,lp3503083ce2r98,lp3503083ce2r159,lp3503083ce2r207,lp3503083ce2r184,lp3503083ce2r99,lp3503083ce2r185,lp3503083ce2r182,lp3503083ce2r221,lp3503083ce2r222],[10,300000000000,1099561810,25361561774,3246113112,7355561102,100,652814370,968095960,12132089942,17309317700,-11634475426,2229490811,24439750,1086442990,15913389750,-14149817418,-11634475426]⟩,⟨[lp3503083ce2r155,lp3503083ce2r84,lp3503083ce2r156,lp3503083ce2r121,lp3503083ce2r14,lp3503083ce2r37,lp3503083ce2r157,lp3503083ce2r95,lp3503083ce2r88,lp3503083ce2r73,lp3503083ce2r109,lp3503083ce2r98,lp3503083ce2r207,lp3503083ce2r184,lp3503083ce2r99,lp3503083ce2r185,lp3503083ce2r212,lp3503083ce2r213],[10,300000000000,1099561810,17309317700,8052244074,3246113112,7355561102,100,652814370,12753889468,3159500282,12132089942,-11634475426,2229490811,24439750,1086442990,968095960,11634475426]⟩,⟨[lp3503083ce2r155,lp3503083ce2r84,lp3503083ce2r138,lp3503083ce2r52,lp3503083ce2r86,lp3503083ce2r95,lp3503083ce2r188,lp3503083ce2r189,lp3503083ce2r159,lp3503083ce2r223,lp3503083ce2r224,lp3503083ce2r175,lp3503083ce2r225,lp3503083ce2r96,lp3503083ce2r197,lp3503083ce2r226,lp3503083ce2r227,lp3503083ce2r228],[9,270000000000,12767077369,89384677455,3698503191,90,369711342,4047944955,7081028097,863041886,26894818656,6571007275,-4221099360,989605629,21995775,217821591,977798691,23586296385]⟩,⟨[lp3503083ce2r155,lp3503083ce2r84,lp3503083ce2r14,lp3503083ce2r86,lp3503083ce2r95,lp3503083ce2r159,lp3503083ce2r207,lp3503083ce2r229,lp3503083ce2r175,lp3503083ce2r225,lp3503083ce2r96,lp3503083ce2r197,lp3503083ce2r226,lp3503083ce2r227,lp3503083ce2r182,lp3503083ce2r230,lp3503083ce2r72,lp3503083ce2r231],[25,750000000000,335975590777,10273619975,250,81454361725,23549603245,7315732115,104204287225,11416942865,2748904525,61099375,4709920649,2716107475,25523153277,16419442696,3077884724,248547494820]⟩,⟨[lp3503083ce2r155,lp3503083ce2r84,lp3503083ce2r52,lp3503083ce2r86,lp3503083ce2r95,lp3503083ce2r159,lp3503083ce2r207,lp3503083ce2r229,lp3503083ce2r175,lp3503083ce2r225,lp3503083ce2r96,lp3503083ce2r197,lp3503083ce2r226,lp3503083ce2r227,lp3503083ce2r232,lp3503083ce2r182,lp3503083ce2r230,lp3503083ce2r233],[8,240000000000,102665358428,3287558392,80,128730754180,2611257480,34921281900,153817131288,-40765349481,879649448,19551800,522251496,869154392,42429478740,10137255272,1314529216,137536810916]⟩,⟨[lp3503083ce2r155,lp3503083ce2r84,lp3503083ce2r14,lp3503083ce2r86,lp3503083ce2r95,lp3503083ce2r159,lp3503083ce2r207,lp3503083ce2r224,lp3503083ce2r175,lp3503083ce2r225,lp3503083ce2r96,lp3503083ce2r197,lp3503083ce2r226,lp3503083ce2r227,lp3503083ce2r232,lp3503083ce2r182,lp3503083ce2r230,lp3503083ce2r231],[3,90000000000,25666339607,1232834397,30,8725279771,979221555,262310909,5299501383,1016767108,329868543,7331925,195844311,325932897,2553262906,3801470727,492948456,13638788560]⟩,⟨[lp3503083ce2r155,lp3503083ce2r84,lp3503083ce2r52,lp3503083ce2r86,lp3503083ce2r95,lp3503083ce2r188,lp3503083ce2r159,lp3503083ce2r207,lp3503083ce2r229,lp3503083ce2r175,lp3503083ce2r225,lp3503083ce2r96,lp3503083ce2r197,lp3503083ce2r226,lp3503083ce2r227,lp3503083ce2r232,lp3503083ce2r182,lp3503083ce2r233],[8,240000000000,67008753444,3287558392,80,328632304,93074149196,1296728264,22597570500,101893227256,-26346607143,879649448,19551800,193619192,869154392,32734825772,10794519880,90378075292]⟩,⟨[lp3503083ce2r155,lp3503083ce2r84,lp3503083ce2r121,lp3503083ce2r14,lp3503083ce2r86,lp3503083ce2r95,lp3503083ce2r207,lp3503083ce2r175,lp3503083ce2r225,lp3503083ce2r96,lp3503083ce2r197,lp3503083ce2r226,lp3503083ce2r227,lp3503083ce2r232,lp3503083ce2r182,lp3503083ce2r231,lp3503083ce2r217,lp3503083ce2r234],[4,120000000000,11983454240,22937827660,1643779196,40,1305628740,7066001844,1443126447,439824724,9775900,261125748,434577196,3754098420,5068627636,18534799292,13032697876,657264608]⟩,⟨[lp3503083ce2r155,lp3503083ce2r84,lp3503083ce2r121,lp3503083ce2r14,lp3503083ce2r86,lp3503083ce2r95,lp3503083ce2r188,lp3503083ce2r207,lp3503083ce2r175,lp3503083ce2r225,lp3503083ce2r96,lp3503083ce2r197,lp3503083ce2r227,lp3503083ce2r232,lp3503083ce2r182,lp3503083ce2r231,lp3503083ce2r217,lp3503083ce2r235],[4,120000000000,13027957232,2308893568,1643779196,40,261125748,261125748,4976995860,659749203,439824724,9775900,434577196,5843104404,5590879132,7045266380,13032697876,387238384]⟩,⟨[lp3503083ce2r155,lp3503083ce2r84,lp3503083ce2r86,lp3503083ce2r95,lp3503083ce2r109,lp3503083ce2r159,lp3503083ce2r223,lp3503083ce2r207,lp3503083ce2r175,lp3503083ce2r225,lp3503083ce2r96,lp3503083ce2r197,lp3503083ce2r226,lp3503083ce2r227,lp3503083ce2r236,lp3503083ce2r213,lp3503083ce2r237,lp3503083ce2r238],[8,240000000000,3287558392,80,17947890709,8117505043,17997720121,39680856064,16280320372,-6381146752,879649448,19551800,522251496,869154392,7810635437,16923561779,26338926718,1314529216]⟩,⟨[lp3503083ce2r155,lp3503083ce2r84,lp3503083ce2r101,lp3503083ce2r86,lp3503083ce2r95,lp3503083ce2r188,lp3503083ce2r109,lp3503083ce2r223,lp3503083ce2r207,lp3503083ce2r175,lp3503083ce2r225,lp3503083ce2r96,lp3503083ce2r197,lp3503083ce2r226,lp3503083ce2r227,lp3503083ce2r236,lp3503083ce2r237,lp3503083ce2r239],[3,90000000000,1011027714,1232834397,30,123237114,8763495693,2826222151,8964939552,9966048773,-1407033120,329868543,7331925,72607197,325932897,4715550738,8505290560,12306761287]⟩]
+private theorem lp3503083ce2k14:FQ.allOk 17 lp3503083ce2c14=true:=by decide +kernel
+@[reducible] private noncomputable def lp3503083ce2c15:List FQ.C:=[⟨[lp3503083ce2r155,lp3503083ce2r84,lp3503083ce2r121,lp3503083ce2r86,lp3503083ce2r95,lp3503083ce2r188,lp3503083ce2r109,lp3503083ce2r159,lp3503083ce2r207,lp3503083ce2r229,lp3503083ce2r175,lp3503083ce2r225,lp3503083ce2r96,lp3503083ce2r197,lp3503083ce2r226,lp3503083ce2r227,lp3503083ce2r236,lp3503083ce2r240],[5,150000000000,22594518823,2054723995,50,205395190,14605826155,1685046190,810455165,2826222151,18494229389,-2345055200,549780905,12219875,121011995,543221495,7859251230,9162006696]⟩,⟨[lp3503083ce2r155,lp3503083ce2r84,lp3503083ce2r138,lp3503083ce2r52,lp3503083ce2r192,lp3503083ce2r86,lp3503083ce2r95,lp3503083ce2r103,lp3503083ce2r98,lp3503083ce2r223,lp3503083ce2r224,lp3503083ce2r225,lp3503083ce2r96,lp3503083ce2r197,lp3503083ce2r108,lp3503083ce2r227,lp3503083ce2r228,lp3503083ce2r241],[6,180000000000,1902971768,5488252098,9346362906,2465668794,60,4774016925,5779700662,3115454302,6259324728,-868973844,659737086,14663850,4193159349,651865794,15404016690,391688622]⟩,⟨[lp3503083ce2r155,lp3503083ce2r84,lp3503083ce2r86,lp3503083ce2r95,lp3503083ce2r103,lp3503083ce2r159,lp3503083ce2r207,lp3503083ce2r175,lp3503083ce2r225,lp3503083ce2r96,lp3503083ce2r197,lp3503083ce2r108,lp3503083ce2r242,lp3503083ce2r243,lp3503083ce2r227,lp3503083ce2r232,lp3503083ce2r217,lp3503083ce2r244],[62,1860000000000,25478577538,620,49331508225,87516412510,180420311528,429889160698,-68211583228,6817283222,151526450,43329313273,121188124688,5923218684,6735946538,101386767458,114490404568,7798988274]⟩,⟨[lp3503083ce2r155,lp3503083ce2r84,lp3503083ce2r121,lp3503083ce2r14,lp3503083ce2r86,lp3503083ce2r95,lp3503083ce2r103,lp3503083ce2r207,lp3503083ce2r175,lp3503083ce2r225,lp3503083ce2r96,lp3503083ce2r197,lp3503083ce2r108,lp3503083ce2r242,lp3503083ce2r227,lp3503083ce2r232,lp3503083ce2r217,lp3503083ce2r245],[2,60000000000,6644541490,5201895878,821889598,20,1591338975,1043220788,4313813758,-289657948,219912362,4887950,1397719783,1043220788,217288598,4225898738,6516348938,130562874]⟩,⟨[lp3503083ce2r155,lp3503083ce2r84,lp3503083ce2r14,lp3503083ce2r86,lp3503083ce2r95,lp3503083ce2r89,lp3503083ce2r159,lp3503083ce2r207,lp3503083ce2r175,lp3503083ce2r225,lp3503083ce2r96,lp3503083ce2r197,lp3503083ce2r243,lp3503083ce2r227,lp3503083ce2r232,lp3503083ce2r221,lp3503083ce2r222,lp3503083ce2r182],[2,60000000000,15888757646,821889598,20,193619192,13428682122,4697699056,11622770294,-942472318,219912362,4887950,65281437,217288598,9966818582,-6912333184,4044884686,3182677950]⟩,⟨[lp3503083ce2r155,lp3503083ce2r84,lp3503083ce2r14,lp3503083ce2r192,lp3503083ce2r86,lp3503083ce2r95,lp3503083ce2r103,lp3503083ce2r223,lp3503083ce2r207,lp3503083ce2r175,lp3503083ce2r225,lp3503083ce2r96,lp3503083ce2r197,lp3503083ce2r108,lp3503083ce2r246,lp3503083ce2r247,lp3503083ce2r227,lp3503083ce2r217],[18,540000000000,2152666589,2571392115,7397006382,180,14322050775,20825557203,54029950164,44804021154,-8482250862,1979211258,43991550,12579478047,9493670581,587532933,1955597382,79891469683]⟩,⟨[lp3503083ce2r155,lp3503083ce2r84,lp3503083ce2r121,lp3503083ce2r52,lp3503083ce2r86,lp3503083ce2r95,lp3503083ce2r103,lp3503083ce2r159,lp3503083ce2r223,lp3503083ce2r207,lp3503083ce2r175,lp3503083ce2r225,lp3503083ce2r96,lp3503083ce2r197,lp3503083ce2r108,lp3503083ce2r248,lp3503083ce2r249,lp3503083ce2r227],[6,180000000000,13021513570,12135220812,2465668794,60,4774016925,31684267626,13021498066,35391789678,25379703638,-4785860064,659737086,14663850,4193159349,5631147630,391688622,651865794]⟩,⟨[lp3503083ce2r155,lp3503083ce2r84,lp3503083ce2r156,lp3503083ce2r121,lp3503083ce2r14,lp3503083ce2r86,lp3503083ce2r95,lp3503083ce2r188,lp3503083ce2r189,lp3503083ce2r159,lp3503083ce2r223,lp3503083ce2r207,lp3503083ce2r224,lp3503083ce2r175,lp3503083ce2r198,lp3503083ce2r250,lp3503083ce2r226,lp3503083ce2r162],[3,90000000000,329868543,4573603242,1653502695,1232834397,30,123237114,1349314985,4013845394,2908380227,7862098795,1102840757,7431734955,1407033120,7331925,72607197,325932897]⟩,⟨[lp3503083ce2r155,lp3503083ce2r84,lp3503083ce2r156,lp3503083ce2r121,lp3503083ce2r52,lp3503083ce2r86,lp3503083ce2r95,lp3503083ce2r103,lp3503083ce2r159,lp3503083ce2r207,lp3503083ce2r224,lp3503083ce2r175,lp3503083ce2r198,lp3503083ce2r250,lp3503083ce2r108,lp3503083ce2r242,lp3503083ce2r243,lp3503083ce2r162],[6,180000000000,659737086,7798998610,12065642144,2465668794,60,4774016925,418756534,4126278586,7798983106,14934673718,2827416954,14663850,4193159349,2167835476,195844311,651865794]⟩,⟨[lp3503083ce2r155,lp3503083ce2r84,lp3503083ce2r156,lp3503083ce2r14,lp3503083ce2r86,lp3503083ce2r95,lp3503083ce2r103,lp3503083ce2r159,lp3503083ce2r223,lp3503083ce2r224,lp3503083ce2r229,lp3503083ce2r175,lp3503083ce2r198,lp3503083ce2r250,lp3503083ce2r108,lp3503083ce2r246,lp3503083ce2r247,lp3503083ce2r162],[12,360000000000,1319474172,6318491213,4931337588,120,9548033850,12935879051,1305628740,8860430146,5431907326,29869347436,5654833908,29327700,8386318698,1445733567,391688622,1303731588]⟩,⟨[lp3503083ce2r155,lp3503083ce2r84,lp3503083ce2r156,lp3503083ce2r121,lp3503083ce2r52,lp3503083ce2r86,lp3503083ce2r95,lp3503083ce2r103,lp3503083ce2r159,lp3503083ce2r223,lp3503083ce2r207,lp3503083ce2r175,lp3503083ce2r198,lp3503083ce2r250,lp3503083ce2r108,lp3503083ce2r248,lp3503083ce2r249,lp3503083ce2r162],[6,180000000000,659737086,13021513570,12135220812,2465668794,60,4774016925,31684267626,13021498066,35391789678,25379703638,4785860064,14663850,4193159349,5631147630,391688622,651865794]⟩,⟨[lp3503083ce2r155,lp3503083ce2r84,lp3503083ce2r156,lp3503083ce2r121,lp3503083ce2r14,lp3503083ce2r86,lp3503083ce2r95,lp3503083ce2r188,lp3503083ce2r189,lp3503083ce2r159,lp3503083ce2r223,lp3503083ce2r207,lp3503083ce2r224,lp3503083ce2r175,lp3503083ce2r160,lp3503083ce2r251,lp3503083ce2r226,lp3503083ce2r162],[3,90000000000,329868543,4573603242,1653502695,1232834397,30,123237114,1349314985,4013845394,2908380227,7862098795,1102840757,7431734955,7331925,1407033120,72607197,325932897]⟩,⟨[lp3503083ce2r155,lp3503083ce2r84,lp3503083ce2r156,lp3503083ce2r121,lp3503083ce2r52,lp3503083ce2r86,lp3503083ce2r95,lp3503083ce2r103,lp3503083ce2r159,lp3503083ce2r207,lp3503083ce2r224,lp3503083ce2r175,lp3503083ce2r160,lp3503083ce2r251,lp3503083ce2r108,lp3503083ce2r242,lp3503083ce2r243,lp3503083ce2r162],[6,180000000000,659737086,7798998610,12065642144,2465668794,60,4774016925,418756534,4126278586,7798983106,14934673718,14663850,2827416954,4193159349,2167835476,195844311,651865794]⟩,⟨[lp3503083ce2r155,lp3503083ce2r84,lp3503083ce2r156,lp3503083ce2r14,lp3503083ce2r86,lp3503083ce2r95,lp3503083ce2r103,lp3503083ce2r159,lp3503083ce2r223,lp3503083ce2r224,lp3503083ce2r229,lp3503083ce2r175,lp3503083ce2r160,lp3503083ce2r251,lp3503083ce2r108,lp3503083ce2r246,lp3503083ce2r247,lp3503083ce2r162],[12,360000000000,1319474172,6318491213,4931337588,120,9548033850,12935879051,1305628740,8860430146,5431907326,29869347436,29327700,5654833908,8386318698,1445733567,391688622,1303731588]⟩,⟨[lp3503083ce2r155,lp3503083ce2r84,lp3503083ce2r156,lp3503083ce2r121,lp3503083ce2r52,lp3503083ce2r86,lp3503083ce2r95,lp3503083ce2r103,lp3503083ce2r159,lp3503083ce2r223,lp3503083ce2r207,lp3503083ce2r175,lp3503083ce2r160,lp3503083ce2r251,lp3503083ce2r108,lp3503083ce2r248,lp3503083ce2r249,lp3503083ce2r162],[6,180000000000,659737086,13021513570,12135220812,2465668794,60,4774016925,31684267626,13021498066,35391789678,25379703638,14663850,4785860064,4193159349,5631147630,391688622,651865794]⟩,⟨[lp3503083ce2r155,lp3503083ce2r156,lp3503083ce2r121,lp3503083ce2r14,lp3503083ce2r52,lp3503083ce2r192,lp3503083ce2r86,lp3503083ce2r157,lp3503083ce2r95,lp3503083ce2r88,lp3503083ce2r89,lp3503083ce2r189,lp3503083ce2r207,lp3503083ce2r224,lp3503083ce2r252,lp3503083ce2r164,lp3503083ce2r119,lp3503083ce2r215],[3,329868543,5192795310,3835405318,4210674188,115411004,363860553,868973844,30,195844311,290428788,1591338975,-1706749979,2229490811,-90072441685,-90000000000,7331925,325932897]⟩]
+private theorem lp3503083ce2k15:FQ.allOk 17 lp3503083ce2c15=true:=by decide +kernel
+@[reducible] private noncomputable def lp3503083ce2c16:List FQ.C:=[⟨[lp3503083ce2r155,lp3503083ce2r156,lp3503083ce2r121,lp3503083ce2r14,lp3503083ce2r52,lp3503083ce2r192,lp3503083ce2r86,lp3503083ce2r157,lp3503083ce2r95,lp3503083ce2r88,lp3503083ce2r89,lp3503083ce2r189,lp3503083ce2r207,lp3503083ce2r224,lp3503083ce2r165,lp3503083ce2r166,lp3503083ce2r119,lp3503083ce2r215],[3,329868543,5192795310,3835405318,4210674188,115411004,363860553,868973844,30,195844311,290428788,1591338975,-1706749979,2229490811,-60072441685,30000000000,7331925,325932897]⟩,⟨[lp3503083ce2r155,lp3503083ce2r156,lp3503083ce2r121,lp3503083ce2r14,lp3503083ce2r192,lp3503083ce2r86,lp3503083ce2r157,lp3503083ce2r95,lp3503083ce2r88,lp3503083ce2r89,lp3503083ce2r189,lp3503083ce2r223,lp3503083ce2r207,lp3503083ce2r224,lp3503083ce2r167,lp3503083ce2r168,lp3503083ce2r119,lp3503083ce2r215],[6,659737086,11438259167,6618142089,1283490555,727721106,1737947688,60,391688622,580857576,3182677950,1052668547,-1308162864,2353644528,144883370,180000000000,14663850,651865794]⟩]
+private theorem lp3503083ce2k16:FQ.allOk 17 lp3503083ce2c16=true:=by decide +kernel
+@[reducible] private noncomputable def lp3503083ce2c17:List FQ.C:=[⟨[lp3503083ce2r155,lp3503083ce2r84,lp3503083ce2r121,lp3503083ce2r14,lp3503083ce2r52,lp3503083ce2r192,lp3503083ce2r157,lp3503083ce2r95,lp3503083ce2r88,lp3503083ce2r89,lp3503083ce2r189,lp3503083ce2r98,lp3503083ce2r253,lp3503083ce2r173,lp3503083ce2r96,lp3503083ce2r199,lp3503083ce2r254,lp3503083ce2r255,lp3503083ce2r180],[20,600000000000,34618635400,16104488148,4289925936,12660024352,8218895980,200,1305628740,1936191920,10608926500,24264179884,4851474040,6492226224,2199123620,48879500,5817237713,5817237713,2172885980]⟩,⟨[lp3503083ce2r155,lp3503083ce2r84,lp3503083ce2r121,lp3503083ce2r14,lp3503083ce2r52,lp3503083ce2r192,lp3503083ce2r157,lp3503083ce2r95,lp3503083ce2r88,lp3503083ce2r89,lp3503083ce2r189,lp3503083ce2r98,lp3503083ce2r253,lp3503083ce2r173,lp3503083ce2r202,lp3503083ce2r203,lp3503083ce2r254,lp3503083ce2r256,lp3503083ce2r185],[20,600000000000,34618635400,16104488148,4289925936,12660024352,8218895980,200,1305628740,1936191920,10608926500,24264179884,4851474040,6492226224,2199123620,48879500,5817237713,5817237713,2172885980]⟩,⟨[lp3503083ce2r155,lp3503083ce2r84,lp3503083ce2r121,lp3503083ce2r14,lp3503083ce2r52,lp3503083ce2r192,lp3503083ce2r157,lp3503083ce2r95,lp3503083ce2r88,lp3503083ce2r89,lp3503083ce2r189,lp3503083ce2r98,lp3503083ce2r253,lp3503083ce2r173,lp3503083ce2r202,lp3503083ce2r177,lp3503083ce2r254,lp3503083ce2r257,lp3503083ce2r185],[20,600000000000,34618635400,16104488148,4289925936,12660024352,8218895980,200,1305628740,1936191920,10608926500,24264179884,4851474040,6492226224,2199123620,48879500,5817237713,5817237713,2172885980]⟩,⟨[lp3503083ce2r155,lp3503083ce2r84,lp3503083ce2r121,lp3503083ce2r14,lp3503083ce2r192,lp3503083ce2r86,lp3503083ce2r157,lp3503083ce2r95,lp3503083ce2r88,lp3503083ce2r89,lp3503083ce2r172,lp3503083ce2r159,lp3503083ce2r173,lp3503083ce2r174,lp3503083ce2r258,lp3503083ce2r175,lp3503083ce2r177,lp3503083ce2r254,lp3503083ce2r178],[2,60000000000,2541776808,2143868507,879649448,242573702,579315896,20,130562874,193619192,1591338975,920086732,409381112,820737087,219912362,468073286,4887950,219912362,217288598]⟩,⟨[lp3503083ce2r155,lp3503083ce2r14,lp3503083ce2r86,lp3503083ce2r157,lp3503083ce2r95,lp3503083ce2r88,lp3503083ce2r73,lp3503083ce2r103,lp3503083ce2r109,lp3503083ce2r158,lp3503083ce2r159,lp3503083ce2r173,lp3503083ce2r259,lp3503083ce2r163,lp3503083ce2r260,lp3503083ce2r261,lp3503083ce2r200,lp3503083ce2r205,lp3503083ce2r262],[6,9835425788,727721106,1737947688,60,391688622,7568628808,580857576,817689890,180000000000,10385590620,348493888,659737086,181347724350,651865794,14663850,5773246163,3809777489,43991550]⟩,⟨[lp3503083ce2r155,lp3503083ce2r14,lp3503083ce2r86,lp3503083ce2r157,lp3503083ce2r95,lp3503083ce2r88,lp3503083ce2r89,lp3503083ce2r90,lp3503083ce2r172,lp3503083ce2r158,lp3503083ce2r159,lp3503083ce2r173,lp3503083ce2r174,lp3503083ce2r163,lp3503083ce2r260,lp3503083ce2r261,lp3503083ce2r263,lp3503083ce2r264,lp3503083ce2r262],[6,10244270733,727721106,1737947688,60,391688622,580857576,12727260912,11137647381,180000000000,10385590620,348493888,408844945,181347724350,651865794,14663850,659737086,1303731588,43991550]⟩]
+private theorem lp3503083ce2k17:FQ.allOk 18 lp3503083ce2c17=true:=by decide +kernel
+@[reducible] private noncomputable def lp3503083ce2c18:List FQ.C:=[⟨[lp3503083ce2r155,lp3503083ce2r121,lp3503083ce2r14,lp3503083ce2r52,lp3503083ce2r192,lp3503083ce2r86,lp3503083ce2r157,lp3503083ce2r95,lp3503083ce2r88,lp3503083ce2r89,lp3503083ce2r189,lp3503083ce2r158,lp3503083ce2r173,lp3503083ce2r96,lp3503083ce2r258,lp3503083ce2r163,lp3503083ce2r265,lp3503083ce2r266,lp3503083ce2r254,lp3503083ce2r267],[20,34618635400,13678751128,4289925936,12660024352,2425737020,5793158960,200,1305628740,1936191920,10608926500,600000000000,8917963244,874296367,1324827253,624264179884,2172885980,48879500,5670599213,146638500]⟩,⟨[lp3503083ce2r155,lp3503083ce2r121,lp3503083ce2r14,lp3503083ce2r52,lp3503083ce2r192,lp3503083ce2r86,lp3503083ce2r157,lp3503083ce2r95,lp3503083ce2r88,lp3503083ce2r89,lp3503083ce2r189,lp3503083ce2r158,lp3503083ce2r173,lp3503083ce2r258,lp3503083ce2r268,lp3503083ce2r163,lp3503083ce2r265,lp3503083ce2r266,lp3503083ce2r254,lp3503083ce2r269],[2,3461863540,1267955528,229153424,1116123058,242573702,579315896,20,130562874,193619192,1060892650,60000000000,841836532,109676731,110235631,62626257158,217288598,4887950,544253927,124899481]⟩,⟨[lp3503083ce2r155,lp3503083ce2r121,lp3503083ce2r14,lp3503083ce2r86,lp3503083ce2r157,lp3503083ce2r95,lp3503083ce2r88,lp3503083ce2r89,lp3503083ce2r103,lp3503083ce2r189,lp3503083ce2r158,lp3503083ce2r159,lp3503083ce2r173,lp3503083ce2r258,lp3503083ce2r163,lp3503083ce2r270,lp3503083ce2r261,lp3503083ce2r269,lp3503083ce2r271,lp3503083ce2r254],[2,1916814682,1987197146,242573702,579315896,20,130562874,9737489,183881703,938304848,60000000000,1545048858,428932912,219912362,61387546298,217288598,4887950,1157158531,722581335,234576212]⟩,⟨[lp3503083ce2r155,lp3503083ce2r121,lp3503083ce2r14,lp3503083ce2r102,lp3503083ce2r192,lp3503083ce2r86,lp3503083ce2r157,lp3503083ce2r95,lp3503083ce2r88,lp3503083ce2r89,lp3503083ce2r172,lp3503083ce2r158,lp3503083ce2r159,lp3503083ce2r173,lp3503083ce2r258,lp3503083ce2r163,lp3503083ce2r270,lp3503083ce2r261,lp3503083ce2r272,lp3503083ce2r254],[2,978509834,3648480081,722978087,938304848,242573702,579315896,20,130562874,193619192,1591338975,60000000000,2483353706,428932912,219912362,61387546298,217288598,4887950,434577196,234576212]⟩]
+private theorem lp3503083ce2k18:FQ.allOk 19 lp3503083ce2c18=true:=by decide +kernel
+end
+end ProximityPrize.SubmissionBinaryLower
+namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
+set_option autoImplicit false
+set_option maxHeartbeats 49000000
+set_option maxRecDepth 7200
+set_option linter.unusedVariables false
+set_option linter.unusedSimpArgs false
+end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
+end ProofsLocalPay71PriceProofG12863x189hh0u0r1
+
+section ProofsLocalPay71PriceProofG12863x217
+set_option linter.all false
+set_option Elab.async false
+namespace ProximityPrize.SubmissionBinaryLower
+section
+set_option maxHeartbeats 40000000
+set_option maxRecDepth 8000
+private noncomputable def lp7b40cc347ar0:FQ.R:=.le (.v 0) (.k 0)
+private noncomputable def lp7b40cc347ar1:FQ.R:=.le (.k 2) (.v 0)
+private noncomputable def lp7b40cc347ar2:FQ.R:=.le (.mul (2) (.k 128)) (.v 0)
+private noncomputable def lp7b40cc347ar3:FQ.R:=.eq (.v 0) (.k 128)
+private noncomputable def lp7b40cc347ar4:FQ.R:=.le (.k 128) (.v 0)
+private noncomputable def lp7b40cc347ar5:FQ.R:=.le (.mul (4) (.v 0)) (.v 1)
+private noncomputable def lp7b40cc347ar6:FQ.R:=.le (.v 1) (.k 128)
+private noncomputable def lp7b40cc347ar7:FQ.R:=.le (.v 1) (.mul (2) (.k 128))
+private noncomputable def lp7b40cc347ar8:FQ.R:=.le (.v 1) (.mul (3) (.k 128))
+private noncomputable def lp7b40cc347ar9:FQ.R:=.le (.add (.sub (.v 0) (.mul (2) (.v 1))) (.k 1)) (.v 2)
+private noncomputable def lp7b40cc347ar10:FQ.R:=.le (.v 2) (.sub (.v 0) (.mul (2) (.v 1)))
+private noncomputable def lp7b40cc347ar11:FQ.R:=.le (.mul (2) (.k 128)) (.mul (4) (.add (.sub (.v 0) (.v 1)) (.v 2)))
+private noncomputable def lp7b40cc347ar12:FQ.R:=.le (.mul (4) (.add (.sub (.v 0) (.v 1)) (.v 2))) (.k 128)
+private noncomputable def lp7b40cc347ar13:FQ.R:=.eq (.mul (4) (.add (.sub (.v 0) (.v 1)) (.v 2))) (.mul (2) (.k 128))
+private noncomputable def lp7b40cc347ar14:FQ.R:=.le (.mul (3) (.k 128)) (.mul (4) (.add (.sub (.v 0) (.v 1)) (.v 2)))
+private noncomputable def lp7b40cc347ar15:FQ.R:=.le (.k 0) (.v 0)
+private noncomputable def lp7b40cc347ar16:FQ.R:=.le (.add (.add (.v 1) (.v 2)) (.v 0)) (.k 1)
+private noncomputable def lp7b40cc347ar17:FQ.R:=.le (.k 0) (.add (.add (.v 3) (.v 4)) (.v 2))
+private noncomputable def lp7b40cc347ar18:FQ.R:=.le (.mul (4) (.add (.sub (.v 3) (.v 5)) (.v 4))) (.mul (-2) (.k 128))
+private noncomputable def lp7b40cc347ar19:FQ.R:=.le (.sub (.v 5) (.v 1)) (.mul (2) (.k 31))
+private noncomputable def lp7b40cc347ar20:FQ.R:=.le (.v 0) (.k 1)
+private noncomputable def lp7b40cc347ar21:FQ.R:=.le (.k 0) (.v 1)
+private noncomputable def lp7b40cc347ar22:FQ.R:=.le (.v 2) (.sub (.add (.mul (2) (.v 3)) (.v 1)) (.mul (4) (.v 4)))
+private noncomputable def lp7b40cc347ar23:FQ.R:=.le (.sub (.add (.add (.sub (.mul (2) (.v 3)) (.v 2)) (.k 1)) (.v 0)) (.v 5)) (.sub (.add (.mul (3) (.v 0)) (.v 4)) (.mul (2) (.v 1)))
+private noncomputable def lp7b40cc347ar24:FQ.R:=.eq (.v 4) (.k 1)
+private noncomputable def lp7b40cc347ar25:FQ.R:=.eq (.v 5) (.k 1)
+private noncomputable def lp7b40cc347ar26:FQ.R:=.le (.add (.v 2) (.v 1)) (.k 1)
+private noncomputable def lp7b40cc347ar27:FQ.R:=.le (.k 0) (.v 3)
+private noncomputable def lp7b40cc347ar28:FQ.R:=.le (.add (.sub (.mul (4) (.v 1)) (.mul (3) (.v 2))) (.v 3)) (.sub (.mul (2) (.v 4)) (.v 5))
+private noncomputable def lp7b40cc347ar29:FQ.R:=.le (.sub (.mul (2) (.v 5)) (.mul (2) (.v 2))) (.v 6)
+private noncomputable def lp7b40cc347ar30:FQ.R:=.le (.v 5) (.add (.v 7) (.v 2))
+private noncomputable def lp7b40cc347ar31:FQ.R:=.eq (.mul (4) (.add (.sub (.v 4) (.v 7)) (.v 5))) (.k 128)
+private noncomputable def lp7b40cc347ar32:FQ.R:=.le (.add (.add (.sub (.mul (8) (.v 4)) (.mul (4) (.v 5))) (.v 6)) (.v 0)) (.sub (.add (.k 34) (.mul (31) (.v 2))) (.k 1))
+private noncomputable def lp7b40cc347ar33:FQ.R:=.eq (.mul (4) (.add (.sub (.v 4) (.v 7)) (.v 5))) (.mul (2) (.k 128))
+private noncomputable def lp7b40cc347ar34:FQ.R:=.le (.mul (3) (.k 128)) (.mul (4) (.add (.sub (.v 4) (.v 7)) (.v 5)))
+private noncomputable def lp7b40cc347ar35:FQ.R:=.le (.add (.v 1) (.v 0)) (.k 1)
+private noncomputable def lp7b40cc347ar36:FQ.R:=.le (.k 0) (.v 2)
+private noncomputable def lp7b40cc347ar37:FQ.R:=.le (.add (.sub (.mul (4) (.v 0)) (.mul (3) (.v 1))) (.v 3)) (.sub (.mul (2) (.v 4)) (.v 5))
+private noncomputable def lp7b40cc347ar38:FQ.R:=.le (.k 128) (.v 6)
+private noncomputable def lp7b40cc347ar39:FQ.R:=.le (.add (.v 7) (.k 1)) (.v 5)
+private noncomputable def lp7b40cc347ar40:FQ.R:=.eq (.v 5) (.sub (.add (.mul (2) (.v 6)) (.v 2)) (.v 7))
+private noncomputable def lp7b40cc347ar41:FQ.R:=.eq (.mul (4) (.add (.sub (.v 4) (.v 7)) (.v 5))) (.mul (0) (.k 128))
+private noncomputable def lp7b40cc347ar42:FQ.R:=.eq (.mul (4) (.add (.sub (.v 4) (.v 7)) (.v 5))) (.mul (1) (.k 128))
+private noncomputable def lp7b40cc347ar43:FQ.R:=.eq (.mul (4) (.add (.sub (.v 4) (.v 7)) (.v 5))) (.mul (3) (.k 128))
+private noncomputable def lp7b40cc347ar44:FQ.R:=.le (.v 4) (.k 69)
+private noncomputable def lp7b40cc347ar45:FQ.R:=.le (.k 128) (.v 4)
+private noncomputable def lp7b40cc347ar46:FQ.R:=.le (.add (.v 0) (.v 3)) (.add (.add (.sub (.sub (.add (.sub (.mul (2) (.v 5)) (.v 6)) (.mul (3) (.v 7))) (.mul (4) (.v 1))) (.v 3)) (.v 2)) (.v 7))
+private noncomputable def lp7b40cc347ar47:FQ.R:=.eq (.v 6) (.sub (.add (.mul (2) (.v 4)) (.v 2)) (.v 8))
+private noncomputable def lp7b40cc347ar48:FQ.R:=.eq (.mul (4) (.add (.sub (.v 5) (.v 8)) (.v 6))) (.mul (3) (.k 128))
+private noncomputable def lp7b40cc347ar49:FQ.R:=.le (.sub (.v 8) (.v 0)) (.mul (2) (.k 57))
+private noncomputable def lp7b40cc347ar50:FQ.R:=.le (.v 7) (.k 0)
+private noncomputable def lp7b40cc347ar51:FQ.R:=.eq (.v 5) (.sub (.add (.mul (2) (.v 6)) (.v 8)) (.v 7))
+private noncomputable def lp7b40cc347ar52:FQ.R:=.le (.sub (.add (.add (.sub (.mul (2) (.v 7)) (.v 5)) (.k 1)) (.v 0)) (.v 8)) (.sub (.add (.mul (3) (.v 0)) (.v 1)) (.mul (2) (.v 2)))
+private noncomputable def lp7b40cc347ar53:FQ.R:=.eq (.v 3) (.sub (.add (.mul (2) (.v 4)) (.v 5)) (.v 6))
+private noncomputable def lp7b40cc347ar54:FQ.R:=.eq (.v 4) (.k 128)
+private noncomputable def lp7b40cc347ar55:FQ.R:=.eq (.mul (4) (.add (.sub (.v 7) (.v 6)) (.v 3))) (.mul (6) (.k 128))
+private noncomputable def lp7b40cc347ar56:FQ.R:=.le (.k 0) (.sub (.add (.sub (.mul (2) (.v 6)) (.v 3)) (.v 0)) (.v 5))
+private noncomputable def lp7b40cc347ar57:FQ.R:=.le (.sub (.sub (.sub (.sub (.add (.mul (5) (.add (.add (.sub (.mul (8) (.v 7)) (.mul (4) (.v 3))) (.v 5)) (.v 0))) (.mul (15) (.v 0))) (.mul (42) (.v 2))) (.k 31)) (.mul (15) (.v 5))) (.mul (20) (.sub (.add (.add (.sub (.mul (2) (.v 6)) (.v 3)) (.k 1)) (.v 0)) (.v 5)))) (.mul (2) (.v 8))
+private noncomputable def lp7b40cc347ar58:FQ.R:=.le (.sub (.v 6) (.v 0)) (.mul (2) (.k 42))
+private noncomputable def lp7b40cc347ar59:FQ.R:=.le (.v 8) (.k 373)
+private noncomputable def lp7b40cc347ar60:FQ.R:=.lt (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul (29366169488) (.sub (.v 0) (.v 1))) (.mul (29366169488) (.v 1))) (.mul (-29999997000) (.v 2))) (.mul (5409195738) (.v 3))) (.mul (19455161349) (.sub (.v 4) (.v 5)))) (.mul (-24864341086) (.v 6))) (.mul (-4228296577) (.sub (.v 7) (.v 5)))) (.mul (646794100) (.v 8))) (.mul (621681476) (.v 9))) (.mul (1751694716) (.v 10))) (.mul (100) (.v 11))) (.mul (1080633435) (.v 12))) (.mul (1057074142) (.v 13))) (.k 0)
+private noncomputable def lp7b40cc347ar61:FQ.R:=.le (.k 0) (.v 8)
+private noncomputable def lp7b40cc347ar62:FQ.R:=.le (.k 0) (.v 11)
+private noncomputable def lp7b40cc347ar63:FQ.R:=.le (.k 0) (.v 9)
+private noncomputable def lp7b40cc347ar64:FQ.R:=.le (.k 0) (.v 10)
+private noncomputable def lp7b40cc347ar65:FQ.R:=.le (.k 0) (.v 5)
+private noncomputable def lp7b40cc347ar66:FQ.R:=.le (.add (.v 6) (.v 5)) (.add (.v 4) (.v 0))
+private noncomputable def lp7b40cc347ar67:FQ.R:=.le (.add (.add (.v 6) (.mul (2) (.v 2))) (.mul (2) (.v 5))) (.v 4)
+private noncomputable def lp7b40cc347ar68:FQ.R:=.le (.add (.v 6) (.mul (2) (.v 2))) (.add (.sub (.v 4) (.v 7)) (.v 0))
+private noncomputable def lp7b40cc347ar69:FQ.R:=.le (.k 0) (.add (.add (.v 3) (.v 7)) (.v 0))
+private noncomputable def lp7b40cc347ar70:FQ.R:=.eq (.add (.sub (.v 3) (.v 4)) (.v 7)) (.k 0)
+private noncomputable def lp7b40cc347ar71:FQ.R:=.le (.k 0) (.v 12)
+private noncomputable def lp7b40cc347ar72:FQ.R:=.le (.k 0) (.v 13)
+private noncomputable def lp7b40cc347ar73:FQ.R:=.le (.k 128) (.v 11)
+private noncomputable def lp7b40cc347ar74:FQ.R:=.le (.mul (0) (.k 128)) (.v 13)
+private noncomputable def lp7b40cc347ar75:FQ.R:=.le (.neg (.k 128)) (.v 12)
+private noncomputable def lp7b40cc347ar76:FQ.R:=.le (.add (.v 0) (.v 2)) (.k 1)
+private noncomputable def lp7b40cc347ar77:FQ.R:=.le (.mul (2) (.v 5)) (.v 10)
+private noncomputable def lp7b40cc347ar78:FQ.R:=.le (.sub (.mul (5) (.sub (.sub (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.k 34)) (.mul (31) (.v 0)))) (.mul (40) (.v 4))) (.mul (3) (.add (.add (.v 9) (.mul (8) (.v 10))) (.mul (4) (.v 5))))
+private noncomputable def lp7b40cc347ar79:FQ.R:=.le (.add (.add (.v 6) (.v 0)) (.v 2)) (.k 1)
+private noncomputable def lp7b40cc347ar80:FQ.R:=.le (.v 7) (.add (.v 4) (.v 0))
+private noncomputable def lp7b40cc347ar81:FQ.R:=.eq (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.k 128)
+private noncomputable def lp7b40cc347ar82:FQ.R:=.le (.v 10) (.k 0)
+private noncomputable def lp7b40cc347ar83:FQ.R:=.le (.add (.v 2) (.v 5)) (.k 1)
+private noncomputable def lp7b40cc347ar84:FQ.R:=.le (.v 5) (.add (.v 3) (.v 0))
+private noncomputable def lp7b40cc347ar85:FQ.R:=.le (.mul (2) (.v 2)) (.add (.v 3) (.v 0))
+private noncomputable def lp7b40cc347ar86:FQ.R:=.le (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.neg (.k 128))
+private noncomputable def lp7b40cc347ar87:FQ.R:=.le (.mul (-2) (.k 128)) (.v 13)
+private noncomputable def lp7b40cc347ar88:FQ.R:=.le (.v 6) (.k 1)
+private noncomputable def lp7b40cc347ar89:FQ.R:=.le (.neg (.v 0)) (.v 3)
+private noncomputable def lp7b40cc347ar90:FQ.R:=.le (.add (.mul (-6) (.k 128)) (.mul (1) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))))) (.v 13)
+private noncomputable def lp7b40cc347ar91:FQ.R:=.le (.v 2) (.k 0)
+private noncomputable def lp7b40cc347ar92:FQ.R:=.le (.mul (2) (.add (.k 31) (.k 1))) (.sub (.v 4) (.v 6))
+private noncomputable def lp7b40cc347ar93:FQ.R:=.le (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (-2) (.k 128))
+private noncomputable def lp7b40cc347ar94:FQ.R:=.eq (.v 2) (.k 1)
+private noncomputable def lp7b40cc347ar95:FQ.R:=.le (.v 5) (.k 0)
+private noncomputable def lp7b40cc347ar96:FQ.R:=.eq (.v 6) (.k 0)
+private noncomputable def lp7b40cc347ar97:FQ.R:=.le (.v 14) (.add (.add (.mul (2) (.v 4)) (.v 0)) (.k 1))
+private noncomputable def lp7b40cc347ar98:FQ.R:=.le (.mul (-3) (.k 128)) (.v 13)
+private noncomputable def lp7b40cc347ar99:FQ.R:=.le (.v 3) (.sub (.v 14) (.mul (2) (.v 7)))
+private noncomputable def lp7b40cc347ar100:FQ.R:=.le (.k 0) (.v 6)
+private noncomputable def lp7b40cc347ar101:FQ.R:=.le (.k 0) (.v 4)
+private noncomputable def lp7b40cc347ar102:FQ.R:=.le (.sub (.sub (.sub (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6))) (.mul (42) (.v 0))) (.k 16)) (.mul (15) (.v 14))) (.mul (20) (.sub (.add (.k 3) (.v 2)) (.mul (2) (.v 0))))) (.mul (2) (.v 9))
+private noncomputable def lp7b40cc347ar103:FQ.R:=.le (.v 14) (.k 1)
+private noncomputable def lp7b40cc347ar104:FQ.R:=.le (.k 0) (.add (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 21)) (.mul (15) (.v 14))) (.mul (20) (.sub (.add (.mul (3) (.sub (.k 1) (.v 6))) (.v 2)) (.mul (2) (.v 0)))))
+private noncomputable def lp7b40cc347ar105:FQ.R:=.le (.k 0) (.add (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 21)) (.mul (15) (.v 14))) (.mul (20) (.sub (.add (.add (.v 14) (.mul (3) (.sub (.k 1) (.v 6)))) (.v 6)) (.mul (4) (.v 7)))))
+private noncomputable def lp7b40cc347ar106:FQ.R:=.le (.k 0) (.add (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 21)) (.mul (15) (.v 14))) (.mul (20) (.sub (.add (.add (.mul (2) (.sub (.k 1) (.v 6))) (.v 4)) (.k 1)) (.mul (2) (.v 7)))))
+private noncomputable def lp7b40cc347ar107:FQ.R:=.le (.add (.v 4) (.mul (2) (.v 7))) (.mul (2) (.v 14))
+private noncomputable def lp7b40cc347ar108:FQ.R:=.le (.k 0) (.add (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 21)) (.mul (15) (.v 14))) (.mul (20) (.add (.sub (.add (.sub (.mul (3) (.v 4)) (.mul (2) (.v 14))) (.mul (2) (.sub (.k 1) (.v 6)))) (.v 6)) (.k 1))))
+private noncomputable def lp7b40cc347ar109:FQ.R:=.le (.k 0) (.add (.mul (6) (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 21)) (.mul (15) (.v 14)))) (.mul (20) (.add (.add (.sub (.add (.add (.sub (.neg (.v 14)) (.mul (12) (.v 7))) (.mul (8) (.v 4))) (.mul (10) (.sub (.k 1) (.v 6)))) (.mul (3) (.v 6))) (.v 0)) (.k 8))))
+private noncomputable def lp7b40cc347ar110:FQ.R:=.le (.k 0) (.add (.mul (12) (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 21)) (.mul (15) (.v 14)))) (.mul (20) (.add (.sub (.add (.add (.sub (.mul (-4) (.v 14)) (.mul (20) (.v 7))) (.mul (16) (.v 4))) (.mul (19) (.sub (.k 1) (.v 6)))) (.mul (7) (.v 6))) (.k 16))))
+private noncomputable def lp7b40cc347ar111:FQ.R:=.le (.k 0) (.add (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 31)) (.mul (15) (.v 14))) (.mul (20) (.sub (.add (.mul (3) (.sub (.k 1) (.v 6))) (.v 2)) (.mul (2) (.v 0)))))
+private noncomputable def lp7b40cc347ar112:FQ.R:=.le (.v 6) (.k 0)
+private noncomputable def lp7b40cc347ar113:FQ.R:=.le (.sub (.sub (.sub (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6))) (.mul (42) (.v 0))) (.k 16)) (.mul (15) (.v 14))) (.mul (20) (.sub (.add (.v 14) (.k 3)) (.mul (4) (.v 7))))) (.mul (2) (.v 9))
+private noncomputable def lp7b40cc347ar114:FQ.R:=.le (.k 0) (.add (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 31)) (.mul (15) (.v 14))) (.mul (20) (.sub (.add (.add (.mul (2) (.sub (.k 1) (.v 6))) (.v 4)) (.k 1)) (.mul (2) (.v 7)))))
+private noncomputable def lp7b40cc347ar115:FQ.R:=.le (.k 0) (.add (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 31)) (.mul (15) (.v 14))) (.mul (20) (.add (.sub (.add (.sub (.mul (3) (.v 4)) (.mul (2) (.v 14))) (.mul (2) (.sub (.k 1) (.v 6)))) (.v 6)) (.k 1))))
+private noncomputable def lp7b40cc347ar116:FQ.R:=.le (.k 0) (.add (.mul (6) (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 31)) (.mul (15) (.v 14)))) (.mul (20) (.add (.add (.sub (.add (.add (.sub (.neg (.v 14)) (.mul (12) (.v 7))) (.mul (8) (.v 4))) (.mul (10) (.sub (.k 1) (.v 6)))) (.mul (3) (.v 6))) (.v 0)) (.k 8))))
+private noncomputable def lp7b40cc347ar117:FQ.R:=.le (.k 0) (.add (.mul (12) (.add (.add (.add (.sub (.sub (.mul (2) (.v 9)) (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6)))) (.mul (15) (.sub (.k 1) (.v 6)))) (.mul (42) (.v 0))) (.k 31)) (.mul (15) (.v 14)))) (.mul (20) (.add (.sub (.add (.add (.sub (.mul (-4) (.v 14)) (.mul (20) (.v 7))) (.mul (16) (.v 4))) (.mul (19) (.sub (.k 1) (.v 6)))) (.mul (7) (.v 6))) (.k 16))))
+private noncomputable def lp7b40cc347ar118:FQ.R:=.le (.v 14) (.mul (2) (.v 4))
+private noncomputable def lp7b40cc347ar119:FQ.R:=.le (.k 0) (.v 14)
+private noncomputable def lp7b40cc347ar120:FQ.R:=.le (.v 6) (.v 4)
+private noncomputable def lp7b40cc347ar121:FQ.R:=.le (.sub (.sub (.sub (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6))) (.mul (42) (.v 0))) (.k 16)) (.mul (15) (.v 14))) (.mul (20) (.add (.sub (.mul (3) (.v 4)) (.mul (2) (.v 14))) (.k 3)))) (.mul (2) (.v 9))
+private noncomputable def lp7b40cc347ar122:FQ.R:=.le (.sub (.sub (.sub (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6))) (.mul (42) (.v 0))) (.k 16)) (.mul (15) (.v 14))) (.mul (10) (.add (.sub (.sub (.mul (7) (.v 14)) (.mul (12) (.v 7))) (.mul (4) (.v 4))) (.k 3)))) (.mul (2) (.v 9))
+private noncomputable def lp7b40cc347ar123:FQ.R:=.le (.sub (.sub (.sub (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6))) (.mul (42) (.v 0))) (.k 16)) (.mul (15) (.v 14))) (.mul (20) (.add (.sub (.sub (.mul (3) (.v 14)) (.mul (5) (.v 7))) (.mul (2) (.v 4))) (.k 1)))) (.mul (2) (.v 9))
+private noncomputable def lp7b40cc347ar124:FQ.R:=.le (.add (.add (.sub (.sub (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.k 34)) (.mul (31) (.v 0))) (.v 14)) (.v 6)) (.v 9)
+private noncomputable def lp7b40cc347ar125:FQ.R:=.le (.sub (.mul (2) (.v 7)) (.mul (2) (.v 0))) (.v 14)
+private noncomputable def lp7b40cc347ar126:FQ.R:=.le (.sub (.add (.add (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6))) (.mul (4) (.v 10))) (.mul (10) (.v 5))) (.mul (48) (.v 0))) (.k 28)) (.v 9)
+private noncomputable def lp7b40cc347ar127:FQ.R:=.le (.add (.v 2) (.mul (3) (.v 5))) (.v 14)
+private noncomputable def lp7b40cc347ar128:FQ.R:=.le (.mul (2) (.v 5)) (.add (.v 4) (.v 0))
+private noncomputable def lp7b40cc347ar129:FQ.R:=.eq (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (2) (.k 128))
+private noncomputable def lp7b40cc347ar130:FQ.R:=.le (.mul (-6) (.k 128)) (.v 13)
+private noncomputable def lp7b40cc347ar131:FQ.R:=.le (.sub (.add (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6))) (.mul (40) (.v 4))) (.mul (10) (.v 14))) (.k 2)) (.mul (3) (.add (.add (.v 9) (.k 34)) (.mul (31) (.v 0))))
+private noncomputable def lp7b40cc347ar132:FQ.R:=.le (.mul (3) (.k 128)) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7)))
+private noncomputable def lp7b40cc347ar133:FQ.R:=.le (.k 2) (.v 10)
+private noncomputable def lp7b40cc347ar134:FQ.R:=.le (.add (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 14)) (.v 6))) (.mul (18) (.v 10))) (.mul (10) (.v 5))) (.v 9)
+private noncomputable def lp7b40cc347ar135:FQ.R:=.lt (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul (29366169488) (.sub (.v 0) (.v 1))) (.mul (29366169488) (.v 1))) (.mul (-29999997000) (.v 2))) (.mul (5409195738) (.v 3))) (.mul (19455161349) (.sub (.v 4) (.v 5)))) (.mul (-24864341086) (.v 6))) (.mul (-4228296577) (.sub (.v 7) (.v 5)))) (.mul (646794100) (.v 8))) (.mul (30000005000) (.v 6))) (.mul (621681476) (.v 9))) (.mul (1751694716) (.v 10))) (.mul (-10664972593) (.v 11))) (.mul (100) (.v 12))) (.mul (1080633435) (.v 13))) (.mul (1057074142) (.v 14))) (.k 0)
+private noncomputable def lp7b40cc347ar136:FQ.R:=.le (.neg (.k 128)) (.v 13)
+private noncomputable def lp7b40cc347ar137:FQ.R:=.le (.add (.sub (.mul (4) (.v 2)) (.mul (3) (.v 0))) (.v 1)) (.sub (.mul (2) (.v 3)) (.v 7))
+private noncomputable def lp7b40cc347ar138:FQ.R:=.le (.sub (.v 11) (.k 128)) (.v 8)
+private noncomputable def lp7b40cc347ar139:FQ.R:=.le (.add (.v 0) (.v 2)) (.v 6)
+private noncomputable def lp7b40cc347ar140:FQ.R:=.le (.sub (.mul (2) (.v 11)) (.v 0)) (.v 4)
+private noncomputable def lp7b40cc347ar141:FQ.R:=.le (.add (.mul (-6) (.k 128)) (.mul (1) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))))) (.v 14)
+private noncomputable def lp7b40cc347ar142:FQ.R:=.le (.mul (-6) (.k 128)) (.v 14)
+private noncomputable def lp7b40cc347ar143:FQ.R:=.le (.mul (2) (.k 128)) (.v 11)
+private noncomputable def lp7b40cc347ar144:FQ.R:=.eq (.v 8) (.v 11)
+private noncomputable def lp7b40cc347ar145:FQ.R:=.eq (.v 11) (.mul (3) (.k 128))
+private noncomputable def lp7b40cc347ar146:FQ.R:=.le (.mul (2) (.v 11)) (.mul (3) (.v 8))
+private noncomputable def lp7b40cc347ar147:FQ.R:=.le (.mul (4) (.k 128)) (.v 11)
+private noncomputable def lp7b40cc347ar148:FQ.R:=.le (.mul (4) (.k 128)) (.v 8)
+private noncomputable def lp7b40cc347ar149:FQ.R:=.le (.v 6) (.sub (.add (.sub (.sub (.add (.sub (.mul (2) (.v 3)) (.v 7)) (.mul (4) (.v 0))) (.mul (4) (.v 2))) (.v 1)) (.v 4)) (.v 7))
+private noncomputable def lp7b40cc347ar150:FQ.R:=.le (.v 11) (.v 4)
+private noncomputable def lp7b40cc347ar151:FQ.R:=.le (.add (.k 128) (.v 6)) (.v 4)
+private noncomputable def lp7b40cc347ar152:FQ.R:=.le (.mul (2) (.k 128)) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7)))
+private noncomputable def lp7b40cc347ar153:FQ.R:=.le (.mul (3) (.v 7)) (.sub (.add (.mul (2) (.v 4)) (.mul (3) (.v 0))) (.mul (4) (.v 2)))
+private noncomputable def lp7b40cc347ar154:FQ.R:=.le (.mul (2) (.v 2)) (.v 4)
+private noncomputable def lp7b40cc347ar155:FQ.R:=.eq (.v 11) (.k 128)
+private noncomputable def lp7b40cc347ar156:FQ.R:=.le (.mul (4) (.k 128)) (.v 13)
+private noncomputable def lp7b40cc347ar157:FQ.R:=.le (.mul (6) (.k 128)) (.v 14)
+private noncomputable def lp7b40cc347ar158:FQ.R:=.eq (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (3) (.k 128))
+private noncomputable def lp7b40cc347ar159:FQ.R:=.le (.mul (-4) (.k 128)) (.v 14)
+private noncomputable def lp7b40cc347ar160:FQ.R:=.le (.mul (2) (.add (.k 57) (.k 1))) (.sub (.v 4) (.v 6))
+private noncomputable def lp7b40cc347ar161:FQ.R:=.le (.k 0) (.v 15)
+private noncomputable def lp7b40cc347ar162:FQ.R:=.le (.add (.v 2) (.mul (3) (.v 5))) (.v 15)
+private noncomputable def lp7b40cc347ar163:FQ.R:=.le (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.k 0)
+private noncomputable def lp7b40cc347ar164:FQ.R:=.le (.add (.mul (2) (.v 11)) (.v 15)) (.add (.v 7) (.v 4))
+private noncomputable def lp7b40cc347ar165:FQ.R:=.le (.add (.add (.sub (.sub (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.k 34)) (.mul (31) (.v 0))) (.v 15)) (.v 6)) (.v 9)
+private noncomputable def lp7b40cc347ar166:FQ.R:=.le (.v 7) (.v 4)
+private noncomputable def lp7b40cc347ar167:FQ.R:=.le (.mul (5) (.k 128)) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7)))
+private noncomputable def lp7b40cc347ar168:FQ.R:=.le (.mul (7) (.k 128)) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7)))
+private noncomputable def lp7b40cc347ar169:FQ.R:=.le (.sub (.mul (4) (.v 11)) (.mul (2) (.add (.v 4) (.v 0)))) (.v 15)
+private noncomputable def lp7b40cc347ar170:FQ.R:=.le (.v 15) (.k 128)
+private noncomputable def lp7b40cc347ar171:FQ.R:=.le (.mul (2) (.k 128)) (.v 13)
+private noncomputable def lp7b40cc347ar172:FQ.R:=.le (.v 15) (.mul (2) (.k 128))
+private noncomputable def lp7b40cc347ar173:FQ.R:=.le (.mul (0) (.k 128)) (.v 14)
+private noncomputable def lp7b40cc347ar174:FQ.R:=.le (.v 15) (.sub (.mul (4) (.v 11)) (.k 128))
+private noncomputable def lp7b40cc347ar175:FQ.R:=.le (.sub (.v 15) (.k 128)) (.v 13)
+private noncomputable def lp7b40cc347ar176:FQ.R:=.le (.add (.mul (-2) (.k 128)) (.mul (2) (.v 15))) (.v 14)
+private noncomputable def lp7b40cc347ar177:FQ.R:=.le (.add (.v 6) (.v 1)) (.add (.add (.sub (.sub (.add (.sub (.mul (2) (.v 3)) (.v 7)) (.mul (3) (.v 0))) (.mul (4) (.v 2))) (.v 1)) (.v 15)) (.v 0))
+private noncomputable def lp7b40cc347ar178:FQ.R:=.le (.add (.v 4) (.k 1)) (.v 7)
+private noncomputable def lp7b40cc347ar179:FQ.R:=.eq (.v 7) (.sub (.add (.mul (2) (.v 11)) (.v 15)) (.v 4))
+private noncomputable def lp7b40cc347ar180:FQ.R:=.le (.add (.k 69) (.k 1)) (.v 3)
+private noncomputable def lp7b40cc347ar181:FQ.R:=.le (.add (.k 0) (.k 1)) (.v 0)
+private noncomputable def lp7b40cc347ar182:FQ.R:=.le (.v 15) (.k 1)
+private noncomputable def lp7b40cc347ar183:FQ.R:=.le (.k 2) (.v 15)
+private noncomputable def lp7b40cc347ar184:FQ.R:=.le (.v 5) (.k 1)
+private noncomputable def lp7b40cc347ar185:FQ.R:=.le (.k 3) (.v 15)
+private noncomputable def lp7b40cc347ar186:FQ.R:=.eq (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (4) (.k 128))
+private noncomputable def lp7b40cc347ar187:FQ.R:=.le (.mul (-2) (.k 128)) (.v 14)
+private noncomputable def lp7b40cc347ar188:FQ.R:=.eq (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (5) (.k 128))
+private noncomputable def lp7b40cc347ar189:FQ.R:=.le (.v 4) (.k 89)
+private noncomputable def lp7b40cc347ar190:FQ.R:=.le (.add (.k 89) (.k 1)) (.v 4)
+private noncomputable def lp7b40cc347ar191:FQ.R:=.le (.v 15) (.k 0)
+private noncomputable def lp7b40cc347ar192:FQ.R:=.le (.add (.k 0) (.k 1)) (.v 15)
+private noncomputable def lp7b40cc347ar193:FQ.R:=.le (.v 3) (.k 83)
+private noncomputable def lp7b40cc347ar194:FQ.R:=.le (.add (.k 83) (.k 1)) (.v 3)
+private noncomputable def lp7b40cc347ar195:FQ.R:=.eq (.v 15) (.k 1)
+private noncomputable def lp7b40cc347ar196:FQ.R:=.ge (.mul (2) (.sub (.mul (3) (.v 4)) (.mul (2) (.v 11)))) (.add (.mul (3) (.sub (.v 15) (.v 0))) (.v 6))
+private noncomputable def lp7b40cc347ar197:FQ.R:=.le (.v 7) (.sub (.add (.mul (2) (.v 4)) (.v 0)) (.mul (4) (.v 2)))
+private noncomputable def lp7b40cc347ar198:FQ.R:=.eq (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (6) (.k 128))
+private noncomputable def lp7b40cc347ar199:FQ.R:=.le (.sub (.add (.add (.sub (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 15)) (.v 6))) (.mul (4) (.v 10))) (.mul (10) (.v 5))) (.mul (48) (.v 0))) (.k 28)) (.v 9)
+private noncomputable def lp7b40cc347ar200:FQ.R:=.le (.mul (-3) (.k 128)) (.v 14)
+private noncomputable def lp7b40cc347ar201:FQ.R:=.le (.sub (.add (.mul (3) (.v 6)) (.v 2)) (.mul (2) (.v 0))) (.sub (.add (.add (.sub (.mul (2) (.v 4)) (.v 7)) (.k 1)) (.v 6)) (.v 15))
+private noncomputable def lp7b40cc347ar202:FQ.R:=.le (.sub (.v 4) (.v 6)) (.mul (2) (.k 42))
+private noncomputable def lp7b40cc347ar203:FQ.R:=.le (.add (.k 373) (.k 1)) (.v 9)
+private noncomputable def lp7b40cc347ar204:FQ.R:=.le (.k 0) (.sub (.add (.sub (.mul (2) (.v 4)) (.v 7)) (.v 6)) (.v 15))
+private noncomputable def lp7b40cc347ar205:FQ.R:=.le (.sub (.sub (.sub (.sub (.add (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 15)) (.v 6))) (.mul (15) (.v 6))) (.mul (42) (.v 0))) (.k 31)) (.mul (15) (.v 15))) (.mul (20) (.sub (.add (.add (.sub (.mul (2) (.v 4)) (.v 7)) (.k 1)) (.v 6)) (.v 15)))) (.mul (2) (.v 9))
+private noncomputable def lp7b40cc347ar206:FQ.R:=.le (.mul (2) (.add (.k 42) (.k 1))) (.sub (.v 4) (.v 6))
+private noncomputable def lp7b40cc347ar207:FQ.R:=.le (.k 2) (.sub (.add (.mul (3) (.v 6)) (.v 2)) (.mul (2) (.v 0)))
+private noncomputable def lp7b40cc347ar208:FQ.R:=.le (.sub (.sub (.sub (.sub (.add (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 15)) (.v 6))) (.mul (15) (.v 6))) (.mul (42) (.v 0))) (.k 31)) (.mul (15) (.v 15))) (.mul (20) (.sub (.add (.mul (3) (.v 6)) (.v 2)) (.mul (2) (.v 0))))) (.mul (2) (.v 9))
+private noncomputable def lp7b40cc347ar209:FQ.R:=.le (.sub (.add (.add (.sub (.mul (2) (.v 4)) (.v 7)) (.k 1)) (.v 6)) (.v 15)) (.k 0)
+private noncomputable def lp7b40cc347ar210:FQ.R:=.le (.sub (.sub (.add (.mul (5) (.add (.add (.sub (.mul (8) (.v 3)) (.mul (4) (.v 7))) (.v 15)) (.v 6))) (.mul (35) (.v 6))) (.k 25)) (.mul (21) (.v 0))) (.v 9)
+private noncomputable def lp7b40cc347ar211:FQ.R:=.le (.mul (8) (.k 128)) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7)))
+private noncomputable def lp7b40cc347ar212:FQ.R:=.eq (.v 11) (.mul (2) (.k 128))
+private noncomputable def lp7b40cc347ar213:FQ.R:=.le (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (9) (.k 128))
+private noncomputable def lp7b40cc347ar214:FQ.R:=.eq (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (10) (.k 128))
+private noncomputable def lp7b40cc347ar215:FQ.R:=.le (.mul (11) (.k 128)) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7)))
+private noncomputable def lp7b40cc347ar216:FQ.R:=.le (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (15) (.k 128))
+private noncomputable def lp7b40cc347ar217:FQ.R:=.eq (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7))) (.mul (16) (.k 128))
+private noncomputable def lp7b40cc347ar218:FQ.R:=.le (.mul (17) (.k 128)) (.mul (4) (.add (.sub (.v 3) (.v 4)) (.v 7)))
+private noncomputable def lp7b40cc347ar219:FQ.R:=.le (.mul (4) (.sub (.sub (.add (.v 15) (.mul (2) (.v 11))) (.v 7)) (.v 4))) (.v 16)
+private noncomputable def lp7b40cc347ar220:FQ.R:=.le (.v 16) (.k 128)
+private noncomputable def lp7b40cc347ar221:FQ.R:=.le (.v 16) (.mul (2) (.k 128))
+private noncomputable def lp7b40cc347ar222:FQ.R:=.le (.v 16) (.mul (3) (.k 128))
+private noncomputable def lp7b40cc347ar223:FQ.R:=.le (.sub (.v 16) (.k 128)) (.v 13)
+private noncomputable def lp7b40cc347ar224:FQ.R:=.le (.add (.mul (-2) (.k 128)) (.mul (2) (.v 16))) (.v 14)
+@[reducible] private noncomputable def lp7b40cc347ac0:List FQ.C:=[⟨[lp7b40cc347ar0,lp7b40cc347ar1],[1,1]⟩,⟨[lp7b40cc347ar1,lp7b40cc347ar0],[1,1]⟩,⟨[lp7b40cc347ar2,lp7b40cc347ar3],[1,1]⟩]
+private theorem lp7b40cc347ak0:FQ.allOk 1 lp7b40cc347ac0=true:=by decide +kernel
+@[reducible] private noncomputable def lp7b40cc347ac1:List FQ.C:=[⟨[lp7b40cc347ar4,lp7b40cc347ar5,lp7b40cc347ar6],[4,1,1]⟩,⟨[lp7b40cc347ar4,lp7b40cc347ar5,lp7b40cc347ar7],[4,1,1]⟩,⟨[lp7b40cc347ar4,lp7b40cc347ar5,lp7b40cc347ar8],[4,1,1]⟩]
+private theorem lp7b40cc347ak1:FQ.allOk 2 lp7b40cc347ac1=true:=by decide +kernel
+@[reducible] private noncomputable def lp7b40cc347ac2:List FQ.C:=[⟨[lp7b40cc347ar9,lp7b40cc347ar10],[1,1]⟩,⟨[lp7b40cc347ar11,lp7b40cc347ar12],[1,1]⟩,⟨[lp7b40cc347ar13,lp7b40cc347ar14],[1,1]⟩,⟨[lp7b40cc347ar14,lp7b40cc347ar13],[1,1]⟩]
+private theorem lp7b40cc347ak2:FQ.allOk 3 lp7b40cc347ac2=true:=by decide +kernel
+@[reducible] private noncomputable def lp7b40cc347ac3:List FQ.C:=[⟨[lp7b40cc347ar15,lp7b40cc347ar16,lp7b40cc347ar17,lp7b40cc347ar18,lp7b40cc347ar19],[4,4,4,1,4]⟩,⟨[lp7b40cc347ar20,lp7b40cc347ar21,lp7b40cc347ar22,lp7b40cc347ar23,lp7b40cc347ar24,lp7b40cc347ar25],[2,1,1,1,-3,1]⟩]
+private theorem lp7b40cc347ak3:FQ.allOk 6 lp7b40cc347ac3=true:=by decide +kernel
+@[reducible] private noncomputable def lp7b40cc347ac4:List FQ.C:=[⟨[lp7b40cc347ar15,lp7b40cc347ar21,lp7b40cc347ar26,lp7b40cc347ar27,lp7b40cc347ar28,lp7b40cc347ar29,lp7b40cc347ar30,lp7b40cc347ar31,lp7b40cc347ar32],[1,51,43,2,2,1,4,-1,1]⟩,⟨[lp7b40cc347ar15,lp7b40cc347ar21,lp7b40cc347ar26,lp7b40cc347ar27,lp7b40cc347ar28,lp7b40cc347ar29,lp7b40cc347ar30,lp7b40cc347ar33,lp7b40cc347ar32],[1,51,43,2,2,1,4,-1,1]⟩,⟨[lp7b40cc347ar15,lp7b40cc347ar21,lp7b40cc347ar26,lp7b40cc347ar27,lp7b40cc347ar28,lp7b40cc347ar29,lp7b40cc347ar30,lp7b40cc347ar34,lp7b40cc347ar32],[1,51,43,2,2,1,4,1,1]⟩,⟨[lp7b40cc347ar15,lp7b40cc347ar35,lp7b40cc347ar36,lp7b40cc347ar27,lp7b40cc347ar37,lp7b40cc347ar38,lp7b40cc347ar39,lp7b40cc347ar40,lp7b40cc347ar41],[14,6,1,2,2,2,5,-1,1]⟩,⟨[lp7b40cc347ar15,lp7b40cc347ar35,lp7b40cc347ar36,lp7b40cc347ar27,lp7b40cc347ar37,lp7b40cc347ar38,lp7b40cc347ar39,lp7b40cc347ar40,lp7b40cc347ar42],[14,6,1,2,2,2,5,-1,1]⟩,⟨[lp7b40cc347ar15,lp7b40cc347ar35,lp7b40cc347ar36,lp7b40cc347ar27,lp7b40cc347ar37,lp7b40cc347ar38,lp7b40cc347ar40,lp7b40cc347ar43,lp7b40cc347ar44],[56,24,4,8,8,8,-4,-1,20]⟩]
+private theorem lp7b40cc347ak4:FQ.allOk 8 lp7b40cc347ac4=true:=by decide +kernel
+@[reducible] private noncomputable def lp7b40cc347ac5:List FQ.C:=[⟨[lp7b40cc347ar20,lp7b40cc347ar21,lp7b40cc347ar36,lp7b40cc347ar27,lp7b40cc347ar45,lp7b40cc347ar46,lp7b40cc347ar47,lp7b40cc347ar48,lp7b40cc347ar49,lp7b40cc347ar50],[8,8,4,4,12,2,-6,1,10,8]⟩,⟨[lp7b40cc347ar20,lp7b40cc347ar21,lp7b40cc347ar26,lp7b40cc347ar27,lp7b40cc347ar28,lp7b40cc347ar38,lp7b40cc347ar39,lp7b40cc347ar51,lp7b40cc347ar43,lp7b40cc347ar52],[4,8,2,2,2,4,2,-2,1,2]⟩,⟨[lp7b40cc347ar20,lp7b40cc347ar21,lp7b40cc347ar26,lp7b40cc347ar53,lp7b40cc347ar54,lp7b40cc347ar55,lp7b40cc347ar56,lp7b40cc347ar57,lp7b40cc347ar58,lp7b40cc347ar59],[20,42,42,25,50,-10,15,1,5,2]⟩]
+private theorem lp7b40cc347ak5:FQ.allOk 9 lp7b40cc347ac5=true:=by decide +kernel
+@[reducible] private noncomputable def lp7b40cc347ac6:List FQ.C:=[⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar15,lp7b40cc347ar62,lp7b40cc347ar63,lp7b40cc347ar64,lp7b40cc347ar65,lp7b40cc347ar66,lp7b40cc347ar67,lp7b40cc347ar68,lp7b40cc347ar69,lp7b40cc347ar70,lp7b40cc347ar71,lp7b40cc347ar72],[1,646794100,9864318586,100,621681476,1751694716,5362490184,9864342586,5362506185,9637492315,16001,-5409179737,1080633435,1057074142]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar15,lp7b40cc347ar63,lp7b40cc347ar64,lp7b40cc347ar65,lp7b40cc347ar66,lp7b40cc347ar67,lp7b40cc347ar68,lp7b40cc347ar69,lp7b40cc347ar70,lp7b40cc347ar71,lp7b40cc347ar73,lp7b40cc347ar74],[1,646794100,9864318586,621681476,1751694716,5362490184,9864342586,5362506185,9637492315,16001,-5409179737,1080633435,100,1057074142]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar36,lp7b40cc347ar76,lp7b40cc347ar77,lp7b40cc347ar78,lp7b40cc347ar79,lp7b40cc347ar67,lp7b40cc347ar80,lp7b40cc347ar81,lp7b40cc347ar82,lp7b40cc347ar73,lp7b40cc347ar74],[6,3880764600,6483800610,2469812666,16524336638,36381360516,1243362952,132426635004,16759411512,132426731010,-20547423127,55711903068,600,6342444852]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar15,lp7b40cc347ar62,lp7b40cc347ar63,lp7b40cc347ar77,lp7b40cc347ar83,lp7b40cc347ar84,lp7b40cc347ar79,lp7b40cc347ar85,lp7b40cc347ar69,lp7b40cc347ar86,lp7b40cc347ar87],[12,7761529200,12967601220,352393841844,1200,7460177712,21020336592,37230487856,103451216224,298372093032,12198691556,182722377264,58365484047,12684889704]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar15,lp7b40cc347ar63,lp7b40cc347ar77,lp7b40cc347ar83,lp7b40cc347ar84,lp7b40cc347ar79,lp7b40cc347ar85,lp7b40cc347ar69,lp7b40cc347ar86,lp7b40cc347ar73,lp7b40cc347ar74],[12,7761529200,12967601220,352393841844,7460177712,21020336592,37230487856,103451216224,298372093032,12198691556,182722377264,58365484047,1200,12684889704]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar80,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar88,lp7b40cc347ar15,lp7b40cc347ar89,lp7b40cc347ar62,lp7b40cc347ar63,lp7b40cc347ar77,lp7b40cc347ar90,lp7b40cc347ar91,lp7b40cc347ar82,lp7b40cc347ar92],[1,9,646794100,1080633435,9637476314,19728677173,9637492306,100,621681476,7613432386,1057074142,29999997000,5861737670,15226864772]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar15,lp7b40cc347ar62,lp7b40cc347ar63,lp7b40cc347ar64,lp7b40cc347ar85,lp7b40cc347ar69,lp7b40cc347ar93,lp7b40cc347ar90,lp7b40cc347ar94,lp7b40cc347ar95,lp7b40cc347ar96],[4,2587176400,4322533740,18007249604,400,2486725904,7006778864,38549969260,60907459088,15226864781,4228296568,42900049480,60907459088,99457364344]⟩]
+private theorem lp7b40cc347ak6:FQ.allOk 14 lp7b40cc347ac6=true:=by decide +kernel
+@[reducible] private noncomputable def lp7b40cc347ac7:List FQ.C:=[⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar36,lp7b40cc347ar76,lp7b40cc347ar62,lp7b40cc347ar97,lp7b40cc347ar77,lp7b40cc347ar78,lp7b40cc347ar79,lp7b40cc347ar67,lp7b40cc347ar81,lp7b40cc347ar82,lp7b40cc347ar98,lp7b40cc347ar99],[12,7761529200,12967601220,4939625332,33048673276,1200,264853462020,72762721032,2486725904,264853270008,33518823024,-107308211759,111423806136,12684889704,264853462020]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar100,lp7b40cc347ar15,lp7b40cc347ar36,lp7b40cc347ar101,lp7b40cc347ar62,lp7b40cc347ar77,lp7b40cc347ar68,lp7b40cc347ar81,lp7b40cc347ar82,lp7b40cc347ar98,lp7b40cc347ar102,lp7b40cc347ar103],[2,1293588200,2161266870,9955598398,913102834,40718122860,18020100024,200,15226864772,56575873190,-8921412629,11723475340,2114148284,621681476,6216814760]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar100,lp7b40cc347ar36,lp7b40cc347ar76,lp7b40cc347ar101,lp7b40cc347ar62,lp7b40cc347ar97,lp7b40cc347ar77,lp7b40cc347ar68,lp7b40cc347ar81,lp7b40cc347ar82,lp7b40cc347ar98,lp7b40cc347ar104],[2,1293588200,2161266870,37931264818,46021834786,5303711926,5586470504,200,6216814760,15226864772,56575873190,-8921412629,11723475340,2114148284,621681476]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar100,lp7b40cc347ar36,lp7b40cc347ar62,lp7b40cc347ar97,lp7b40cc347ar64,lp7b40cc347ar65,lp7b40cc347ar67,lp7b40cc347ar68,lp7b40cc347ar81,lp7b40cc347ar98,lp7b40cc347ar105,lp7b40cc347ar106],[20,12935882000,21612668700,133467643560,288500104960,2000,115205266860,35033894320,161938943560,233238119500,211011902980,-89214126290,21141482840,2651855963,3564958797]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar100,lp7b40cc347ar36,lp7b40cc347ar76,lp7b40cc347ar101,lp7b40cc347ar62,lp7b40cc347ar77,lp7b40cc347ar68,lp7b40cc347ar81,lp7b40cc347ar82,lp7b40cc347ar98,lp7b40cc347ar107,lp7b40cc347ar108],[2,1293588200,2161266870,19280820538,21154575746,5303711926,8694877884,200,15226864772,37925428910,-8921412629,11723475340,2114148284,9325222140,621681476]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar100,lp7b40cc347ar36,lp7b40cc347ar76,lp7b40cc347ar62,lp7b40cc347ar97,lp7b40cc347ar64,lp7b40cc347ar65,lp7b40cc347ar67,lp7b40cc347ar68,lp7b40cc347ar81,lp7b40cc347ar98,lp7b40cc347ar109],[6,3880764600,6483800610,62168243606,134283438822,15911135778,600,12433629520,10510168296,16759411512,54060300072,95125842450,-26764237887,6342444852,310840738]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar100,lp7b40cc347ar36,lp7b40cc347ar76,lp7b40cc347ar101,lp7b40cc347ar62,lp7b40cc347ar97,lp7b40cc347ar77,lp7b40cc347ar68,lp7b40cc347ar81,lp7b40cc347ar82,lp7b40cc347ar98,lp7b40cc347ar110],[6,3880764600,6483800610,20541573054,51030097718,15911135778,54060300072,600,6216814760,45680594316,107559471970,-26764237887,35170426020,6342444852,155420369]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar100,lp7b40cc347ar15,lp7b40cc347ar101,lp7b40cc347ar62,lp7b40cc347ar77,lp7b40cc347ar68,lp7b40cc347ar80,lp7b40cc347ar81,lp7b40cc347ar82,lp7b40cc347ar98,lp7b40cc347ar111,lp7b40cc347ar103],[2,1293588200,2161266870,17572203388,913102834,18020100024,200,15226864772,36216811760,20359061430,-8921412629,11723475340,2114148284,621681476,6216814760]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar100,lp7b40cc347ar76,lp7b40cc347ar101,lp7b40cc347ar62,lp7b40cc347ar97,lp7b40cc347ar77,lp7b40cc347ar68,lp7b40cc347ar80,lp7b40cc347ar81,lp7b40cc347ar82,lp7b40cc347ar98,lp7b40cc347ar104],[2,1293588200,2161266870,14920347425,5303711926,5586470504,200,6216814760,15226864772,33564955797,23010917393,-8921412629,11723475340,2114148284,621681476]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar101,lp7b40cc347ar62,lp7b40cc347ar97,lp7b40cc347ar77,lp7b40cc347ar67,lp7b40cc347ar68,lp7b40cc347ar81,lp7b40cc347ar82,lp7b40cc347ar98,lp7b40cc347ar112,lp7b40cc347ar105,lp7b40cc347ar106],[20,12935882000,21612668700,144250052480,2000,115205266860,63280580700,88988067020,211011902980,-89214126290,28246686380,21141482840,10782408920,2651855963,3564958797]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar100,lp7b40cc347ar36,lp7b40cc347ar101,lp7b40cc347ar62,lp7b40cc347ar77,lp7b40cc347ar68,lp7b40cc347ar81,lp7b40cc347ar82,lp7b40cc347ar98,lp7b40cc347ar107,lp7b40cc347ar113,lp7b40cc347ar108],[20,12935882000,21612668700,20437567785,52434399680,219541576990,2000,152268647720,326217169840,-89214126290,117234753400,21141482840,13696542510,2651855963,3564958797]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar100,lp7b40cc347ar36,lp7b40cc347ar76,lp7b40cc347ar101,lp7b40cc347ar62,lp7b40cc347ar97,lp7b40cc347ar77,lp7b40cc347ar68,lp7b40cc347ar81,lp7b40cc347ar82,lp7b40cc347ar98,lp7b40cc347ar109],[6,3880764600,6483800610,8107943534,26162838678,15911135778,54060300072,600,12433629520,45680594316,95125842450,-26764237887,35170426020,6342444852,310840738]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar100,lp7b40cc347ar15,lp7b40cc347ar36,lp7b40cc347ar101,lp7b40cc347ar62,lp7b40cc347ar77,lp7b40cc347ar68,lp7b40cc347ar81,lp7b40cc347ar82,lp7b40cc347ar98,lp7b40cc347ar114,lp7b40cc347ar103],[2,1293588200,2161266870,630376258,913102834,3417234300,30453729544,200,15226864772,31708614150,-8921412629,11723475340,2114148284,621681476,6216814760]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar76,lp7b40cc347ar101,lp7b40cc347ar62,lp7b40cc347ar97,lp7b40cc347ar77,lp7b40cc347ar68,lp7b40cc347ar81,lp7b40cc347ar82,lp7b40cc347ar98,lp7b40cc347ar112,lp7b40cc347ar105,lp7b40cc347ar106],[100,64679410000,108063343500,177976134040,988214463460,10000,398050200260,761343238600,1411011782980,-446070631450,586173767000,105707414200,142900111620,4360473113,26723600687]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar15,lp7b40cc347ar36,lp7b40cc347ar101,lp7b40cc347ar62,lp7b40cc347ar77,lp7b40cc347ar68,lp7b40cc347ar81,lp7b40cc347ar82,lp7b40cc347ar98,lp7b40cc347ar113,lp7b40cc347ar112,lp7b40cc347ar115],[2,1293588200,2161266870,913102834,3417234300,24236914784,200,15226864772,31708614150,-8921412629,11723475340,2114148284,310840738,923827432,310840738]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar100,lp7b40cc347ar36,lp7b40cc347ar101,lp7b40cc347ar62,lp7b40cc347ar77,lp7b40cc347ar68,lp7b40cc347ar81,lp7b40cc347ar82,lp7b40cc347ar98,lp7b40cc347ar113,lp7b40cc347ar116,lp7b40cc347ar103],[260,168166466000,280964693100,113714625510,166039958360,3652027978720,26000,1979492420360,3983019589180,-1159783641770,1524051794200,274839276920,3477506258,12890180937,619932425220]⟩]
+private theorem lp7b40cc347ak7:FQ.allOk 15 lp7b40cc347ac7=true:=by decide +kernel
+@[reducible] private noncomputable def lp7b40cc347ac8:List FQ.C:=[⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar100,lp7b40cc347ar36,lp7b40cc347ar101,lp7b40cc347ar62,lp7b40cc347ar77,lp7b40cc347ar68,lp7b40cc347ar81,lp7b40cc347ar82,lp7b40cc347ar98,lp7b40cc347ar113,lp7b40cc347ar117,lp7b40cc347ar103],[560,362204696000,605154723600,463065332340,1468163191040,7627933844560,56000,4263522136160,9134080755520,-2497995536120,3282573095200,591961519520,19388642036,12890180937,1097266498560]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar100,lp7b40cc347ar36,lp7b40cc347ar76,lp7b40cc347ar101,lp7b40cc347ar62,lp7b40cc347ar97,lp7b40cc347ar77,lp7b40cc347ar68,lp7b40cc347ar81,lp7b40cc347ar82,lp7b40cc347ar98,lp7b40cc347ar106],[2,1293588200,2161266870,630376258,8720946226,5303711926,18020100024,200,6216814760,15226864772,31708614150,-8921412629,11723475340,2114148284,621681476]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar100,lp7b40cc347ar15,lp7b40cc347ar36,lp7b40cc347ar101,lp7b40cc347ar62,lp7b40cc347ar77,lp7b40cc347ar68,lp7b40cc347ar81,lp7b40cc347ar82,lp7b40cc347ar98,lp7b40cc347ar118,lp7b40cc347ar111],[2,1293588200,2161266870,37931264818,913102834,40718122860,5586470504,200,15226864772,56575873190,-8921412629,11723475340,2114148284,6216814760,621681476]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar100,lp7b40cc347ar15,lp7b40cc347ar36,lp7b40cc347ar101,lp7b40cc347ar62,lp7b40cc347ar77,lp7b40cc347ar68,lp7b40cc347ar81,lp7b40cc347ar82,lp7b40cc347ar98,lp7b40cc347ar118,lp7b40cc347ar114],[2,1293588200,2161266870,630376258,913102834,3417234300,18020100024,200,15226864772,31708614150,-8921412629,11723475340,2114148284,6216814760,621681476]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar15,lp7b40cc347ar36,lp7b40cc347ar101,lp7b40cc347ar119,lp7b40cc347ar62,lp7b40cc347ar77,lp7b40cc347ar68,lp7b40cc347ar81,lp7b40cc347ar82,lp7b40cc347ar98,lp7b40cc347ar113,lp7b40cc347ar115],[250,161698525000,270158358750,40231659690,574966676620,2900278507520,55429645920,25000,1903358096500,4037482963310,-1115176578625,1465434417500,264268535500,37931264818,39778919682]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar100,lp7b40cc347ar36,lp7b40cc347ar101,lp7b40cc347ar62,lp7b40cc347ar77,lp7b40cc347ar68,lp7b40cc347ar81,lp7b40cc347ar82,lp7b40cc347ar98,lp7b40cc347ar113,lp7b40cc347ar118,lp7b40cc347ar116],[260,168166466000,280964693100,113714625510,166039958360,2412163128280,26000,1979492420360,3983019589180,-1159783641770,1524051794200,274839276920,3477506258,619932425220,12890180937]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar100,lp7b40cc347ar36,lp7b40cc347ar101,lp7b40cc347ar62,lp7b40cc347ar77,lp7b40cc347ar68,lp7b40cc347ar81,lp7b40cc347ar82,lp7b40cc347ar98,lp7b40cc347ar107,lp7b40cc347ar118,lp7b40cc347ar117],[6,3880764600,6483800610,10847252036,15730319904,49213139563,600,45680594316,97865150952,-26764237887,35170426020,6342444852,4847160509,15911135778,155420369]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar36,lp7b40cc347ar101,lp7b40cc347ar62,lp7b40cc347ar120,lp7b40cc347ar77,lp7b40cc347ar79,lp7b40cc347ar68,lp7b40cc347ar81,lp7b40cc347ar82,lp7b40cc347ar98,lp7b40cc347ar107,lp7b40cc347ar121],[2,1293588200,2161266870,21154575746,5303743928,200,3391133956,15226864772,5303711926,37925428910,-8921412629,11723475340,2114148284,9325222140,621681476]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar100,lp7b40cc347ar15,lp7b40cc347ar36,lp7b40cc347ar101,lp7b40cc347ar62,lp7b40cc347ar77,lp7b40cc347ar68,lp7b40cc347ar81,lp7b40cc347ar82,lp7b40cc347ar98,lp7b40cc347ar111,lp7b40cc347ar103],[2,1293588200,2161266870,37931264818,913102834,40718122860,18020100024,200,15226864772,56575873190,-8921412629,11723475340,2114148284,621681476,6216814760]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar100,lp7b40cc347ar62,lp7b40cc347ar97,lp7b40cc347ar64,lp7b40cc347ar65,lp7b40cc347ar79,lp7b40cc347ar67,lp7b40cc347ar68,lp7b40cc347ar80,lp7b40cc347ar81,lp7b40cc347ar98,lp7b40cc347ar106],[2,1293588200,2161266870,1573615071,200,6216814760,3503389432,5586470504,5303711926,18020100024,9328041013,22380573137,-8921412629,2114148284,621681476]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar100,lp7b40cc347ar62,lp7b40cc347ar64,lp7b40cc347ar65,lp7b40cc347ar79,lp7b40cc347ar67,lp7b40cc347ar68,lp7b40cc347ar80,lp7b40cc347ar81,lp7b40cc347ar98,lp7b40cc347ar122,lp7b40cc347ar108],[22,14229470200,23773935570,60827469101,2200,38537283752,61451175544,39690386906,198221100264,111933673283,286595600447,-98135538919,23255631124,1865044428,4973451808]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar100,lp7b40cc347ar62,lp7b40cc347ar97,lp7b40cc347ar64,lp7b40cc347ar65,lp7b40cc347ar79,lp7b40cc347ar67,lp7b40cc347ar68,lp7b40cc347ar80,lp7b40cc347ar81,lp7b40cc347ar98,lp7b40cc347ar109],[6,3880764600,6483800610,10937659973,600,12433629520,10510168296,16759411512,15911135778,54060300072,27984123039,67141719411,-26764237887,6342444852,310840738]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar100,lp7b40cc347ar62,lp7b40cc347ar97,lp7b40cc347ar64,lp7b40cc347ar65,lp7b40cc347ar79,lp7b40cc347ar67,lp7b40cc347ar68,lp7b40cc347ar80,lp7b40cc347ar81,lp7b40cc347ar98,lp7b40cc347ar110],[6,3880764600,6483800610,10937659973,600,6216814760,10510168296,16759411512,15911135778,54060300072,27984123039,79575348931,-26764237887,6342444852,155420369]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar100,lp7b40cc347ar62,lp7b40cc347ar97,lp7b40cc347ar77,lp7b40cc347ar79,lp7b40cc347ar67,lp7b40cc347ar68,lp7b40cc347ar80,lp7b40cc347ar81,lp7b40cc347ar82,lp7b40cc347ar98,lp7b40cc347ar104],[2,1293588200,2161266870,20224059351,200,6216814760,9640394268,5303711926,5586470504,27978485293,28597387897,-8921412629,6137004836,2114148284,621681476]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar100,lp7b40cc347ar101,lp7b40cc347ar62,lp7b40cc347ar97,lp7b40cc347ar77,lp7b40cc347ar79,lp7b40cc347ar68,lp7b40cc347ar81,lp7b40cc347ar82,lp7b40cc347ar98,lp7b40cc347ar105,lp7b40cc347ar106],[100,64679410000,108063343500,35076022420,988214463460,10000,398050200260,761343238600,177976134040,1411011782980,-446070631450,586173767000,105707414200,4360473113,26723600687]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar100,lp7b40cc347ar36,lp7b40cc347ar76,lp7b40cc347ar101,lp7b40cc347ar62,lp7b40cc347ar77,lp7b40cc347ar68,lp7b40cc347ar81,lp7b40cc347ar82,lp7b40cc347ar98,lp7b40cc347ar122,lp7b40cc347ar108],[22,14229470200,23773935570,109511582378,176749000366,39690386906,198221100264,2200,167495512492,398529273730,-98135538919,128958228740,23255631124,1865044428,4973451808]⟩]
+private theorem lp7b40cc347ak8:FQ.allOk 15 lp7b40cc347ac8=true:=by decide +kernel
+@[reducible] private noncomputable def lp7b40cc347ac9:List FQ.C:=[⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar100,lp7b40cc347ar36,lp7b40cc347ar101,lp7b40cc347ar62,lp7b40cc347ar97,lp7b40cc347ar77,lp7b40cc347ar79,lp7b40cc347ar68,lp7b40cc347ar81,lp7b40cc347ar82,lp7b40cc347ar98,lp7b40cc347ar109],[6,3880764600,6483800610,24019079312,26162838678,54060300072,600,12433629520,45680594316,15911135778,95125842450,-26764237887,35170426020,6342444852,310840738]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar100,lp7b40cc347ar36,lp7b40cc347ar101,lp7b40cc347ar62,lp7b40cc347ar97,lp7b40cc347ar77,lp7b40cc347ar79,lp7b40cc347ar68,lp7b40cc347ar81,lp7b40cc347ar82,lp7b40cc347ar98,lp7b40cc347ar110],[6,3880764600,6483800610,36452708832,51030097718,54060300072,600,6216814760,45680594316,15911135778,107559471970,-26764237887,35170426020,6342444852,155420369]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar100,lp7b40cc347ar76,lp7b40cc347ar101,lp7b40cc347ar62,lp7b40cc347ar77,lp7b40cc347ar68,lp7b40cc347ar80,lp7b40cc347ar81,lp7b40cc347ar82,lp7b40cc347ar98,lp7b40cc347ar122,lp7b40cc347ar115],[22,14229470200,23773935570,21137082195,39690386906,198221100264,2200,167495512492,310154773547,88374500183,-98135538919,128958228740,23255631124,1865044428,4973451808]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar100,lp7b40cc347ar36,lp7b40cc347ar101,lp7b40cc347ar62,lp7b40cc347ar77,lp7b40cc347ar68,lp7b40cc347ar81,lp7b40cc347ar82,lp7b40cc347ar98,lp7b40cc347ar122,lp7b40cc347ar116,lp7b40cc347ar103],[500,323397050000,540316717500,298932116550,297907573720,7087330843840,50000,3806716193000,7648953036860,-2230353157250,2930868835000,528537071000,3477506258,25323810457,1291152918920]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar100,lp7b40cc347ar76,lp7b40cc347ar101,lp7b40cc347ar62,lp7b40cc347ar77,lp7b40cc347ar68,lp7b40cc347ar80,lp7b40cc347ar81,lp7b40cc347ar82,lp7b40cc347ar98,lp7b40cc347ar122,lp7b40cc347ar108],[22,14229470200,23773935570,21137082195,39690386906,198221100264,2200,167495512492,310154773547,88374500183,-98135538919,128958228740,23255631124,1865044428,4973451808]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar36,lp7b40cc347ar76,lp7b40cc347ar101,lp7b40cc347ar62,lp7b40cc347ar97,lp7b40cc347ar77,lp7b40cc347ar68,lp7b40cc347ar80,lp7b40cc347ar81,lp7b40cc347ar82,lp7b40cc347ar98,lp7b40cc347ar109],[6,3880764600,6483800610,9946951610,15911135778,54060300072,600,12433629520,45680594316,87017898916,8107943534,-26764237887,35170426020,6342444852,310840738]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar100,lp7b40cc347ar36,lp7b40cc347ar101,lp7b40cc347ar62,lp7b40cc347ar77,lp7b40cc347ar68,lp7b40cc347ar81,lp7b40cc347ar82,lp7b40cc347ar98,lp7b40cc347ar122,lp7b40cc347ar117,lp7b40cc347ar103],[1040,672665864000,1123858772400,1330845495220,2726588783360,14498539574800,104000,7917969681440,16963292831680,-4639134567080,6096207176800,1099357107680,19388642036,25323810457,2564043781160]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar100,lp7b40cc347ar62,lp7b40cc347ar64,lp7b40cc347ar65,lp7b40cc347ar79,lp7b40cc347ar67,lp7b40cc347ar68,lp7b40cc347ar80,lp7b40cc347ar81,lp7b40cc347ar98,lp7b40cc347ar123,lp7b40cc347ar108],[10,6467941000,10806334350,28072723325,1000,17516947160,27932352520,26518559630,90100500120,46640205065,142986939485,-44607063145,10570741420,932522214,2175885166]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar36,lp7b40cc347ar76,lp7b40cc347ar101,lp7b40cc347ar62,lp7b40cc347ar97,lp7b40cc347ar77,lp7b40cc347ar68,lp7b40cc347ar80,lp7b40cc347ar81,lp7b40cc347ar82,lp7b40cc347ar98,lp7b40cc347ar106],[2,1293588200,2161266870,7460193710,5303711926,18020100024,200,6216814760,15226864772,31078237892,630376258,-8921412629,11723475340,2114148284,621681476]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar100,lp7b40cc347ar36,lp7b40cc347ar76,lp7b40cc347ar101,lp7b40cc347ar62,lp7b40cc347ar77,lp7b40cc347ar68,lp7b40cc347ar81,lp7b40cc347ar82,lp7b40cc347ar98,lp7b40cc347ar123,lp7b40cc347ar108],[10,6467941000,10806334350,54440603060,105772878730,26518559630,90100500120,1000,76134323860,189627144550,-44607063145,58617376700,10570741420,932522214,2175885166]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar100,lp7b40cc347ar36,lp7b40cc347ar76,lp7b40cc347ar101,lp7b40cc347ar62,lp7b40cc347ar77,lp7b40cc347ar68,lp7b40cc347ar81,lp7b40cc347ar82,lp7b40cc347ar98,lp7b40cc347ar123,lp7b40cc347ar115],[10,6467941000,10806334350,54440603060,105772878730,26518559630,90100500120,1000,76134323860,189627144550,-44607063145,58617376700,10570741420,932522214,2175885166]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar100,lp7b40cc347ar36,lp7b40cc347ar101,lp7b40cc347ar62,lp7b40cc347ar77,lp7b40cc347ar68,lp7b40cc347ar81,lp7b40cc347ar82,lp7b40cc347ar98,lp7b40cc347ar123,lp7b40cc347ar116,lp7b40cc347ar103],[380,245781758000,410640705300,206323371030,231973766040,5439229536440,38000,2893104306680,5815986313020,-1695068399510,2227460314600,401688173960,3477506258,19106995697,1007705265940]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar100,lp7b40cc347ar36,lp7b40cc347ar101,lp7b40cc347ar62,lp7b40cc347ar77,lp7b40cc347ar68,lp7b40cc347ar81,lp7b40cc347ar82,lp7b40cc347ar98,lp7b40cc347ar123,lp7b40cc347ar117,lp7b40cc347ar103],[800,517435280000,864506748000,896955413780,2097375987200,11451009550400,80000,6090745908800,13048686793600,-3568565051600,4689390136000,845659313600,19388642036,19106995697,2121484770400]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar62,lp7b40cc347ar124,lp7b40cc347ar120,lp7b40cc347ar66,lp7b40cc347ar67,lp7b40cc347ar68,lp7b40cc347ar125,lp7b40cc347ar80,lp7b40cc347ar81,lp7b40cc347ar91,lp7b40cc347ar126,lp7b40cc347ar98],[2,1293588200,2161266870,200,367515594,3540589040,13144015508,4275620228,24021705012,4746752384,42720803458,-12198102637,3405343520,875847358,2114148284]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar124,lp7b40cc347ar120,lp7b40cc347ar66,lp7b40cc347ar67,lp7b40cc347ar68,lp7b40cc347ar125,lp7b40cc347ar80,lp7b40cc347ar81,lp7b40cc347ar91,lp7b40cc347ar126,lp7b40cc347ar73,lp7b40cc347ar74],[2,1293588200,2161266870,367515594,3540589040,13144015508,4275620228,24021705012,4746752384,42720803458,-12198102637,3405343520,875847358,200,2114148284]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar100,lp7b40cc347ar15,lp7b40cc347ar36,lp7b40cc347ar101,lp7b40cc347ar62,lp7b40cc347ar124,lp7b40cc347ar127,lp7b40cc347ar128,lp7b40cc347ar68,lp7b40cc347ar129,lp7b40cc347ar126,lp7b40cc347ar130],[2,1293588200,2161266870,31254083450,9416516102,97218784860,7739220602,200,367515594,4746752384,3727499406,76236013238,-12198102637,875847358,2114148284]⟩]
+private theorem lp7b40cc347ak9:FQ.allOk 15 lp7b40cc347ac9=true:=by decide +kernel
+@[reducible] private noncomputable def lp7b40cc347ac10:List FQ.C:=[⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar100,lp7b40cc347ar15,lp7b40cc347ar36,lp7b40cc347ar101,lp7b40cc347ar62,lp7b40cc347ar127,lp7b40cc347ar128,lp7b40cc347ar68,lp7b40cc347ar129,lp7b40cc347ar131,lp7b40cc347ar126,lp7b40cc347ar130],[2,1293588200,2161266870,34439218598,8681484914,104569096740,4064064662,200,6216814760,1522405842,79176137990,-12688123429,122505198,875847358,2114148284]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar88,lp7b40cc347ar15,lp7b40cc347ar62,lp7b40cc347ar97,lp7b40cc347ar64,lp7b40cc347ar65,lp7b40cc347ar79,lp7b40cc347ar67,lp7b40cc347ar129,lp7b40cc347ar131,lp7b40cc347ar99,lp7b40cc347ar130],[12,7761529200,12967601220,34059099656,37334715036,1200,227552573460,21020336592,33518823024,143758763712,108120600144,-107308211759,2486725904,264853462020,12684889704]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar100,lp7b40cc347ar36,lp7b40cc347ar76,lp7b40cc347ar62,lp7b40cc347ar97,lp7b40cc347ar77,lp7b40cc347ar67,lp7b40cc347ar68,lp7b40cc347ar129,lp7b40cc347ar82,lp7b40cc347ar102,lp7b40cc347ar130],[2,1293588200,2161266870,15542068902,57194775794,5303711926,200,6216814760,9640394268,5586470504,56575873190,-8921412629,6137004836,621681476,2114148284]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar88,lp7b40cc347ar15,lp7b40cc347ar36,lp7b40cc347ar62,lp7b40cc347ar97,lp7b40cc347ar64,lp7b40cc347ar65,lp7b40cc347ar67,lp7b40cc347ar68,lp7b40cc347ar129,lp7b40cc347ar113,lp7b40cc347ar130],[2,1293588200,2161266870,9325190138,7129917594,14590175308,200,18650444280,3503389432,30453729544,30453729544,6841355110,-8921412629,621681476,2114148284]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar36,lp7b40cc347ar101,lp7b40cc347ar62,lp7b40cc347ar120,lp7b40cc347ar77,lp7b40cc347ar79,lp7b40cc347ar68,lp7b40cc347ar129,lp7b40cc347ar82,lp7b40cc347ar107,lp7b40cc347ar121,lp7b40cc347ar130],[2,1293588200,2161266870,21154575746,5303743928,200,3391133956,15226864772,5303711926,37925428910,-8921412629,11723475340,9325222140,621681476,2114148284]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar88,lp7b40cc347ar15,lp7b40cc347ar62,lp7b40cc347ar97,lp7b40cc347ar64,lp7b40cc347ar65,lp7b40cc347ar79,lp7b40cc347ar67,lp7b40cc347ar129,lp7b40cc347ar131,lp7b40cc347ar122,lp7b40cc347ar130],[60,38807646000,64838006100,148224376445,583953768210,6000,1005336136290,105101682960,167594115120,718793818560,540603000720,-249616474940,3605180786,13242673101,63424448520]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar88,lp7b40cc347ar15,lp7b40cc347ar62,lp7b40cc347ar97,lp7b40cc347ar64,lp7b40cc347ar65,lp7b40cc347ar79,lp7b40cc347ar67,lp7b40cc347ar129,lp7b40cc347ar131,lp7b40cc347ar123,lp7b40cc347ar130],[16,10348705600,17290134960,38055092263,138064107388,1600,303403431280,28027115456,44691764032,191678351616,144160800192,-69507209562,372818294,4414224367,16913186272]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar100,lp7b40cc347ar15,lp7b40cc347ar36,lp7b40cc347ar101,lp7b40cc347ar119,lp7b40cc347ar62,lp7b40cc347ar124,lp7b40cc347ar128,lp7b40cc347ar68,lp7b40cc347ar132,lp7b40cc347ar126,lp7b40cc347ar130],[2,1293588200,2161266870,31254083450,2296387526,92472032476,619092026,4746752384,200,367515594,10847627982,76236013238,12198102637,875847358,2114148284]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar100,lp7b40cc347ar15,lp7b40cc347ar36,lp7b40cc347ar119,lp7b40cc347ar62,lp7b40cc347ar127,lp7b40cc347ar128,lp7b40cc347ar68,lp7b40cc347ar132,lp7b40cc347ar131,lp7b40cc347ar126,lp7b40cc347ar130],[6,3880764600,6483800610,103317655794,13852260756,305579160896,8128129324,600,10522314956,16759411512,237528413970,38064370287,367515594,2627542074,6342444852]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar88,lp7b40cc347ar15,lp7b40cc347ar62,lp7b40cc347ar97,lp7b40cc347ar64,lp7b40cc347ar65,lp7b40cc347ar79,lp7b40cc347ar67,lp7b40cc347ar132,lp7b40cc347ar131,lp7b40cc347ar99,lp7b40cc347ar130],[12,7761529200,12967601220,34059099656,37334715036,1200,227552573460,21020336592,33518823024,143758763712,108120600144,107308211759,2486725904,264853462020,12684889704]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar100,lp7b40cc347ar36,lp7b40cc347ar76,lp7b40cc347ar62,lp7b40cc347ar97,lp7b40cc347ar77,lp7b40cc347ar67,lp7b40cc347ar68,lp7b40cc347ar132,lp7b40cc347ar82,lp7b40cc347ar102,lp7b40cc347ar130],[2,1293588200,2161266870,15542068902,57194775794,5303711926,200,6216814760,9640394268,5586470504,56575873190,8921412629,6137004836,621681476,2114148284]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar88,lp7b40cc347ar15,lp7b40cc347ar36,lp7b40cc347ar62,lp7b40cc347ar97,lp7b40cc347ar64,lp7b40cc347ar65,lp7b40cc347ar67,lp7b40cc347ar68,lp7b40cc347ar132,lp7b40cc347ar113,lp7b40cc347ar130],[2,1293588200,2161266870,9325190138,7129917594,14590175308,200,18650444280,3503389432,30453729544,30453729544,6841355110,8921412629,621681476,2114148284]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar36,lp7b40cc347ar76,lp7b40cc347ar101,lp7b40cc347ar62,lp7b40cc347ar120,lp7b40cc347ar77,lp7b40cc347ar68,lp7b40cc347ar132,lp7b40cc347ar82,lp7b40cc347ar107,lp7b40cc347ar121,lp7b40cc347ar130],[2,1293588200,2161266870,21154575746,5303711926,32002,200,8694845882,15226864772,37925428910,8921412629,11723475340,9325222140,621681476,2114148284]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar88,lp7b40cc347ar15,lp7b40cc347ar62,lp7b40cc347ar97,lp7b40cc347ar64,lp7b40cc347ar65,lp7b40cc347ar79,lp7b40cc347ar67,lp7b40cc347ar132,lp7b40cc347ar131,lp7b40cc347ar122,lp7b40cc347ar130],[60,38807646000,64838006100,148224376445,583953768210,6000,1005336136290,105101682960,167594115120,718793818560,540603000720,249616474940,3605180786,13242673101,63424448520]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar88,lp7b40cc347ar15,lp7b40cc347ar62,lp7b40cc347ar97,lp7b40cc347ar64,lp7b40cc347ar65,lp7b40cc347ar79,lp7b40cc347ar67,lp7b40cc347ar132,lp7b40cc347ar131,lp7b40cc347ar123,lp7b40cc347ar130],[16,10348705600,17290134960,38055092263,138064107388,1600,303403431280,28027115456,44691764032,191678351616,144160800192,69507209562,372818294,4414224367,16913186272]⟩,⟨[lp7b40cc347ar60,lp7b40cc347ar61,lp7b40cc347ar75,lp7b40cc347ar88,lp7b40cc347ar15,lp7b40cc347ar62,lp7b40cc347ar63,lp7b40cc347ar127,lp7b40cc347ar84,lp7b40cc347ar69,lp7b40cc347ar93,lp7b40cc347ar90,lp7b40cc347ar91,lp7b40cc347ar133,lp7b40cc347ar134],[340,219909994000,367415367900,8342088520100,636316623220,34000,189014212012,111787449140,4618196776780,4729984225920,1294283506385,359405208280,10088211530860,193141386536,22357489828]⟩]
+private theorem lp7b40cc347ak10:FQ.allOk 15 lp7b40cc347ac10=true:=by decide +kernel
+@[reducible] private noncomputable def lp7b40cc347ac11:List FQ.C:=[⟨[lp7b40cc347ar135,lp7b40cc347ar136,lp7b40cc347ar15,lp7b40cc347ar89,lp7b40cc347ar21,lp7b40cc347ar137,lp7b40cc347ar71,lp7b40cc347ar63,lp7b40cc347ar64,lp7b40cc347ar65,lp7b40cc347ar83,lp7b40cc347ar138,lp7b40cc347ar73,lp7b40cc347ar139,lp7b40cc347ar140,lp7b40cc347ar141],[1,1080633435,9637476306,9637492288,9,9,100,621681476,1751694716,9637468278,24864333050,646794100,20435551069,5135663914,15226864781,1057074142]⟩,⟨[lp7b40cc347ar135,lp7b40cc347ar136,lp7b40cc347ar15,lp7b40cc347ar21,lp7b40cc347ar137,lp7b40cc347ar71,lp7b40cc347ar63,lp7b40cc347ar64,lp7b40cc347ar77,lp7b40cc347ar83,lp7b40cc347ar138,lp7b40cc347ar73,lp7b40cc347ar139,lp7b40cc347ar81,lp7b40cc347ar140,lp7b40cc347ar142],[3,3241900305,19274936630,9637492315,9637492315,300,1865044428,436301989,4818782159,36043029998,1940382300,80581637783,15406991742,761849354,55318086631,3171222426]⟩,⟨[lp7b40cc347ar135,lp7b40cc347ar136,lp7b40cc347ar15,lp7b40cc347ar21,lp7b40cc347ar137,lp7b40cc347ar71,lp7b40cc347ar63,lp7b40cc347ar64,lp7b40cc347ar77,lp7b40cc347ar83,lp7b40cc347ar139,lp7b40cc347ar81,lp7b40cc347ar140,lp7b40cc347ar143,lp7b40cc347ar144,lp7b40cc347ar142],[3,3241900305,19274936630,9637492315,9637492315,300,1865044428,436301989,4818782159,36043029998,15406991742,761849354,55318086631,80581637783,-1940382300,3171222426]⟩,⟨[lp7b40cc347ar135,lp7b40cc347ar136,lp7b40cc347ar15,lp7b40cc347ar21,lp7b40cc347ar137,lp7b40cc347ar71,lp7b40cc347ar63,lp7b40cc347ar64,lp7b40cc347ar77,lp7b40cc347ar83,lp7b40cc347ar139,lp7b40cc347ar81,lp7b40cc347ar140,lp7b40cc347ar145,lp7b40cc347ar146,lp7b40cc347ar142],[3,3241900305,19274936630,9637492315,9637492315,300,1865044428,436301989,4818782159,36043029998,15406991742,761849354,55318086631,-79934843683,646794100,3171222426]⟩,⟨[lp7b40cc347ar135,lp7b40cc347ar136,lp7b40cc347ar15,lp7b40cc347ar21,lp7b40cc347ar137,lp7b40cc347ar71,lp7b40cc347ar63,lp7b40cc347ar64,lp7b40cc347ar77,lp7b40cc347ar83,lp7b40cc347ar139,lp7b40cc347ar81,lp7b40cc347ar140,lp7b40cc347ar147,lp7b40cc347ar148,lp7b40cc347ar142],[3,3241900305,19274936630,9637492315,9637492315,300,1865044428,436301989,4818782159,36043029998,15406991742,761849354,55318086631,78641255483,1940382300,3171222426]⟩,⟨[lp7b40cc347ar135,lp7b40cc347ar15,lp7b40cc347ar21,lp7b40cc347ar71,lp7b40cc347ar63,lp7b40cc347ar77,lp7b40cc347ar83,lp7b40cc347ar138,lp7b40cc347ar73,lp7b40cc347ar139,lp7b40cc347ar149,lp7b40cc347ar150,lp7b40cc347ar151,lp7b40cc347ar152,lp7b40cc347ar72,lp7b40cc347ar142],[8,226941652144,19274984630,800,4973451808,14013557728,93787802720,5174352800,52192536044,69112234760,19274984630,132337963988,8751938818,1180899161,8645067480,8456593136]⟩,⟨[lp7b40cc347ar135,lp7b40cc347ar61,lp7b40cc347ar100,lp7b40cc347ar15,lp7b40cc347ar101,lp7b40cc347ar21,lp7b40cc347ar137,lp7b40cc347ar71,lp7b40cc347ar63,lp7b40cc347ar64,lp7b40cc347ar128,lp7b40cc347ar153,lp7b40cc347ar154,lp7b40cc347ar155,lp7b40cc347ar156,lp7b40cc347ar157],[3,1940382300,15406991742,36345734361,6752778603,8113793607,8113793607,300,1865044428,5255084148,22840297158,1523698708,25725010870,31994917779,3241900305,3171222426]⟩,⟨[lp7b40cc347ar135,lp7b40cc347ar61,lp7b40cc347ar136,lp7b40cc347ar100,lp7b40cc347ar15,lp7b40cc347ar21,lp7b40cc347ar137,lp7b40cc347ar71,lp7b40cc347ar63,lp7b40cc347ar139,lp7b40cc347ar155,lp7b40cc347ar158,lp7b40cc347ar159,lp7b40cc347ar160,lp7b40cc347ar95,lp7b40cc347ar133],[3,1940382300,3241900305,19275056633,110636053259,9637492315,9637492315,300,1865044428,51450021740,31994917779,761849354,3171222426,55318086631,45680594316,5255084148]⟩]
+private theorem lp7b40cc347ak11:FQ.allOk 15 lp7b40cc347ac11=true:=by decide +kernel
+@[reducible] private noncomputable def lp7b40cc347ac12:List FQ.C:=[⟨[lp7b40cc347ar135,lp7b40cc347ar136,lp7b40cc347ar100,lp7b40cc347ar15,lp7b40cc347ar36,lp7b40cc347ar161,lp7b40cc347ar21,lp7b40cc347ar137,lp7b40cc347ar71,lp7b40cc347ar63,lp7b40cc347ar64,lp7b40cc347ar162,lp7b40cc347ar138,lp7b40cc347ar73,lp7b40cc347ar163,lp7b40cc347ar164,lp7b40cc347ar141],[30,32419003050,154069917420,259951795404,80313123368,179639872066,207011096412,207011096412,3000,18650444280,52550841480,152268647720,19403823000,363271684782,31224355911,331908519786,31712224260]⟩,⟨[lp7b40cc347ar135,lp7b40cc347ar136,lp7b40cc347ar100,lp7b40cc347ar15,lp7b40cc347ar36,lp7b40cc347ar161,lp7b40cc347ar21,lp7b40cc347ar137,lp7b40cc347ar71,lp7b40cc347ar63,lp7b40cc347ar64,lp7b40cc347ar162,lp7b40cc347ar138,lp7b40cc347ar73,lp7b40cc347ar81,lp7b40cc347ar164,lp7b40cc347ar142],[30,32419003050,154069917420,259951795404,80313123368,179639872066,207011096412,207011096412,3000,18650444280,52550841480,152268647720,19403823000,363271684782,62936580171,331908519786,31712224260]⟩,⟨[lp7b40cc347ar135,lp7b40cc347ar136,lp7b40cc347ar100,lp7b40cc347ar15,lp7b40cc347ar36,lp7b40cc347ar161,lp7b40cc347ar21,lp7b40cc347ar137,lp7b40cc347ar71,lp7b40cc347ar63,lp7b40cc347ar64,lp7b40cc347ar162,lp7b40cc347ar81,lp7b40cc347ar164,lp7b40cc347ar143,lp7b40cc347ar144,lp7b40cc347ar142],[30,32419003050,154069917420,259951795404,80313123368,179639872066,207011096412,207011096412,3000,18650444280,52550841480,152268647720,62936580171,331908519786,363271684782,-19403823000,31712224260]⟩,⟨[lp7b40cc347ar135,lp7b40cc347ar136,lp7b40cc347ar100,lp7b40cc347ar15,lp7b40cc347ar36,lp7b40cc347ar161,lp7b40cc347ar21,lp7b40cc347ar137,lp7b40cc347ar71,lp7b40cc347ar63,lp7b40cc347ar64,lp7b40cc347ar162,lp7b40cc347ar81,lp7b40cc347ar164,lp7b40cc347ar145,lp7b40cc347ar146,lp7b40cc347ar142],[30,32419003050,154069917420,259951795404,80313123368,179639872066,207011096412,207011096412,3000,18650444280,52550841480,152268647720,62936580171,331908519786,-356803743782,6467941000,31712224260]⟩,⟨[lp7b40cc347ar135,lp7b40cc347ar136,lp7b40cc347ar100,lp7b40cc347ar15,lp7b40cc347ar36,lp7b40cc347ar161,lp7b40cc347ar21,lp7b40cc347ar137,lp7b40cc347ar71,lp7b40cc347ar63,lp7b40cc347ar64,lp7b40cc347ar162,lp7b40cc347ar81,lp7b40cc347ar164,lp7b40cc347ar147,lp7b40cc347ar148,lp7b40cc347ar142],[30,32419003050,154069917420,259951795404,80313123368,179639872066,207011096412,207011096412,3000,18650444280,52550841480,152268647720,62936580171,331908519786,343867861782,19403823000,31712224260]⟩,⟨[lp7b40cc347ar135,lp7b40cc347ar136,lp7b40cc347ar15,lp7b40cc347ar71,lp7b40cc347ar64,lp7b40cc347ar165,lp7b40cc347ar65,lp7b40cc347ar83,lp7b40cc347ar162,lp7b40cc347ar138,lp7b40cc347ar139,lp7b40cc347ar150,lp7b40cc347ar151,lp7b40cc347ar166,lp7b40cc347ar132,lp7b40cc347ar142],[2,2161266870,37146698994,200,3503389432,1243362952,15074378830,41798019518,1243362952,1293588200,16958611530,20036356986,5443920750,34195340054,5191323773,2114148284]⟩,⟨[lp7b40cc347ar135,lp7b40cc347ar136,lp7b40cc347ar15,lp7b40cc347ar71,lp7b40cc347ar64,lp7b40cc347ar165,lp7b40cc347ar65,lp7b40cc347ar83,lp7b40cc347ar162,lp7b40cc347ar138,lp7b40cc347ar139,lp7b40cc347ar150,lp7b40cc347ar151,lp7b40cc347ar166,lp7b40cc347ar167,lp7b40cc347ar142],[2,2161266870,37146698994,200,3503389432,1243362952,15074378830,41798019518,1243362952,1293588200,16958611530,20036356986,5443920750,34195340054,5191323773,2114148284]⟩,⟨[lp7b40cc347ar135,lp7b40cc347ar136,lp7b40cc347ar15,lp7b40cc347ar71,lp7b40cc347ar64,lp7b40cc347ar165,lp7b40cc347ar65,lp7b40cc347ar83,lp7b40cc347ar162,lp7b40cc347ar138,lp7b40cc347ar139,lp7b40cc347ar150,lp7b40cc347ar151,lp7b40cc347ar166,lp7b40cc347ar168,lp7b40cc347ar142],[2,2161266870,37146698994,200,3503389432,1243362952,15074378830,41798019518,1243362952,1293588200,16958611530,20036356986,5443920750,34195340054,5191323773,2114148284]⟩,⟨[lp7b40cc347ar135,lp7b40cc347ar61,lp7b40cc347ar15,lp7b40cc347ar21,lp7b40cc347ar137,lp7b40cc347ar71,lp7b40cc347ar63,lp7b40cc347ar64,lp7b40cc347ar77,lp7b40cc347ar83,lp7b40cc347ar73,lp7b40cc347ar139,lp7b40cc347ar153,lp7b40cc347ar72,lp7b40cc347ar169,lp7b40cc347ar170,lp7b40cc347ar159],[6,3880764600,38549873260,16227587214,16227587214,600,3730088856,872603978,9637564318,72086059996,157282510966,30813983484,3047397416,6483800610,55318086631,55318086631,6342444852]⟩,⟨[lp7b40cc347ar135,lp7b40cc347ar61,lp7b40cc347ar15,lp7b40cc347ar21,lp7b40cc347ar137,lp7b40cc347ar71,lp7b40cc347ar63,lp7b40cc347ar64,lp7b40cc347ar77,lp7b40cc347ar83,lp7b40cc347ar73,lp7b40cc347ar139,lp7b40cc347ar153,lp7b40cc347ar171,lp7b40cc347ar169,lp7b40cc347ar172,lp7b40cc347ar173],[6,3880764600,38549873260,16227587214,16227587214,600,3730088856,872603978,9637564318,72086059996,157282510966,30813983484,3047397416,6483800610,55318086631,55318086631,6342444852]⟩,⟨[lp7b40cc347ar135,lp7b40cc347ar61,lp7b40cc347ar15,lp7b40cc347ar21,lp7b40cc347ar137,lp7b40cc347ar71,lp7b40cc347ar63,lp7b40cc347ar64,lp7b40cc347ar77,lp7b40cc347ar83,lp7b40cc347ar139,lp7b40cc347ar153,lp7b40cc347ar155,lp7b40cc347ar171,lp7b40cc347ar169,lp7b40cc347ar174,lp7b40cc347ar173],[6,3880764600,38549873260,16227587214,16227587214,600,3730088856,872603978,9637564318,72086059996,30813983484,3047397416,63989835558,6483800610,55318086631,55318086631,6342444852]⟩,⟨[lp7b40cc347ar135,lp7b40cc347ar100,lp7b40cc347ar15,lp7b40cc347ar21,lp7b40cc347ar137,lp7b40cc347ar71,lp7b40cc347ar63,lp7b40cc347ar77,lp7b40cc347ar128,lp7b40cc347ar138,lp7b40cc347ar139,lp7b40cc347ar153,lp7b40cc347ar154,lp7b40cc347ar175,lp7b40cc347ar143,lp7b40cc347ar176,lp7b40cc347ar169],[3,1085336616,36753783321,8113793607,8113793607,300,1865044428,5255084148,17585213010,1940382300,14321655126,1523698708,18564183307,3241900305,8282845149,3171222426,9584345157]⟩,⟨[lp7b40cc347ar135,lp7b40cc347ar61,lp7b40cc347ar36,lp7b40cc347ar21,lp7b40cc347ar137,lp7b40cc347ar71,lp7b40cc347ar63,lp7b40cc347ar77,lp7b40cc347ar162,lp7b40cc347ar73,lp7b40cc347ar139,lp7b40cc347ar177,lp7b40cc347ar178,lp7b40cc347ar179,lp7b40cc347ar129,lp7b40cc347ar72,lp7b40cc347ar142],[6,3880764600,207011096418,125739143842,12268189766,600,3730088856,10510168296,23446950680,96375019878,87549460522,56735477038,69003618804,-80182427718,26388039795,6483800610,6342444852]⟩,⟨[lp7b40cc347ar135,lp7b40cc347ar61,lp7b40cc347ar136,lp7b40cc347ar76,lp7b40cc347ar161,lp7b40cc347ar71,lp7b40cc347ar63,lp7b40cc347ar77,lp7b40cc347ar162,lp7b40cc347ar73,lp7b40cc347ar139,lp7b40cc347ar179,lp7b40cc347ar158,lp7b40cc347ar159,lp7b40cc347ar180,lp7b40cc347ar181],[12,7761529200,12967601220,251478095672,44467287272,1200,7460177712,21020336592,46893901360,54742706148,61627966968,-91361188632,35525186889,12684889704,207011096412,665500096496]⟩,⟨[lp7b40cc347ar135,lp7b40cc347ar61,lp7b40cc347ar136,lp7b40cc347ar100,lp7b40cc347ar15,lp7b40cc347ar71,lp7b40cc347ar63,lp7b40cc347ar64,lp7b40cc347ar139,lp7b40cc347ar179,lp7b40cc347ar155,lp7b40cc347ar158,lp7b40cc347ar159,lp7b40cc347ar160,lp7b40cc347ar95,lp7b40cc347ar182],[2,1293588200,2161266870,19275032632,118732332976,200,1243362952,3503389432,59999994000,19274984630,59879914446,-2704597869,2114148284,69003698804,30453729544,19274984630]⟩,⟨[lp7b40cc347ar135,lp7b40cc347ar61,lp7b40cc347ar136,lp7b40cc347ar100,lp7b40cc347ar15,lp7b40cc347ar21,lp7b40cc347ar137,lp7b40cc347ar71,lp7b40cc347ar63,lp7b40cc347ar64,lp7b40cc347ar73,lp7b40cc347ar139,lp7b40cc347ar179,lp7b40cc347ar158,lp7b40cc347ar159,lp7b40cc347ar95,lp7b40cc347ar183],[10,6467941000,10806334350,27371464356,110635773252,69003698804,69003698804,1000,6216814760,17516947160,114622620594,23985174784,-110636173262,20978860057,10570741420,152268647720,110636173262]⟩]
+private theorem lp7b40cc347ak12:FQ.allOk 16 lp7b40cc347ac12=true:=by decide +kernel
+@[reducible] private noncomputable def lp7b40cc347ac13:List FQ.C:=[⟨[lp7b40cc347ar135,lp7b40cc347ar61,lp7b40cc347ar136,lp7b40cc347ar100,lp7b40cc347ar15,lp7b40cc347ar21,lp7b40cc347ar137,lp7b40cc347ar71,lp7b40cc347ar63,lp7b40cc347ar184,lp7b40cc347ar83,lp7b40cc347ar73,lp7b40cc347ar179,lp7b40cc347ar158,lp7b40cc347ar159,lp7b40cc347ar133,lp7b40cc347ar185],[10,6467941000,10806334350,51356639140,86650598468,69003698804,69003698804,1000,6216814760,128283472936,23985174784,114622620594,-110636173262,20978860057,10570741420,17516947160,110636173262]⟩,⟨[lp7b40cc347ar135,lp7b40cc347ar61,lp7b40cc347ar100,lp7b40cc347ar15,lp7b40cc347ar36,lp7b40cc347ar21,lp7b40cc347ar71,lp7b40cc347ar63,lp7b40cc347ar64,lp7b40cc347ar77,lp7b40cc347ar162,lp7b40cc347ar73,lp7b40cc347ar177,lp7b40cc347ar179,lp7b40cc347ar186,lp7b40cc347ar72,lp7b40cc347ar187],[10,6467941000,120360337944,17646899664,17647299674,138007397608,1000,6216814760,3831334987,13685612173,41632474458,114622620594,69003698804,-110636173262,20978860057,10806334350,10570741420]⟩,⟨[lp7b40cc347ar135,lp7b40cc347ar61,lp7b40cc347ar136,lp7b40cc347ar36,lp7b40cc347ar21,lp7b40cc347ar137,lp7b40cc347ar71,lp7b40cc347ar63,lp7b40cc347ar64,lp7b40cc347ar65,lp7b40cc347ar162,lp7b40cc347ar73,lp7b40cc347ar139,lp7b40cc347ar179,lp7b40cc347ar188,lp7b40cc347ar173,lp7b40cc347ar189],[2,1293588200,2161266870,92004905074,23001222268,23001222268,200,1243362952,3503389432,118732316978,49728682174,78127419162,10271327828,-49728682174,8796013265,2114148284,46002412536]⟩,⟨[lp7b40cc347ar135,lp7b40cc347ar61,lp7b40cc347ar136,lp7b40cc347ar100,lp7b40cc347ar15,lp7b40cc347ar71,lp7b40cc347ar63,lp7b40cc347ar64,lp7b40cc347ar179,lp7b40cc347ar155,lp7b40cc347ar188,lp7b40cc347ar173,lp7b40cc347ar190,lp7b40cc347ar91,lp7b40cc347ar95,lp7b40cc347ar191],[2,1293588200,2161266870,10271327828,58732338976,200,1243362952,3503389432,19274984630,59879914446,-2704597869,2114148284,69003698804,59999994000,30453729544,19274984630]⟩,⟨[lp7b40cc347ar135,lp7b40cc347ar61,lp7b40cc347ar136,lp7b40cc347ar36,lp7b40cc347ar21,lp7b40cc347ar137,lp7b40cc347ar71,lp7b40cc347ar63,lp7b40cc347ar64,lp7b40cc347ar73,lp7b40cc347ar139,lp7b40cc347ar179,lp7b40cc347ar173,lp7b40cc347ar190,lp7b40cc347ar95,lp7b40cc347ar192,lp7b40cc347ar193],[1,646794100,1080633435,21138111450,11500611134,11500611134,100,621681476,1751694716,3879656521,5135663914,-7272314557,1057074142,12182846792,15226864772,7272314557,17592026530]⟩,⟨[lp7b40cc347ar135,lp7b40cc347ar61,lp7b40cc347ar136,lp7b40cc347ar100,lp7b40cc347ar15,lp7b40cc347ar71,lp7b40cc347ar63,lp7b40cc347ar64,lp7b40cc347ar73,lp7b40cc347ar179,lp7b40cc347ar188,lp7b40cc347ar173,lp7b40cc347ar91,lp7b40cc347ar95,lp7b40cc347ar192,lp7b40cc347ar194],[4,2587176400,4322533740,20542655656,117464677952,400,2486725904,7006778864,18247568716,-30453729544,11841728963,4228296568,119999988000,60907459088,30453729544,69003698804]⟩,⟨[lp7b40cc347ar135,lp7b40cc347ar61,lp7b40cc347ar136,lp7b40cc347ar100,lp7b40cc347ar15,lp7b40cc347ar21,lp7b40cc347ar137,lp7b40cc347ar71,lp7b40cc347ar63,lp7b40cc347ar184,lp7b40cc347ar73,lp7b40cc347ar179,lp7b40cc347ar188,lp7b40cc347ar173,lp7b40cc347ar91,lp7b40cc347ar133,lp7b40cc347ar185],[10,6467941000,10806334350,51356639140,86650598468,69003698804,69003698804,1000,6216814760,152268647720,114622620594,-110636173262,20978860057,10570741420,23985174784,17516947160,110636173262]⟩,⟨[lp7b40cc347ar135,lp7b40cc347ar61,lp7b40cc347ar136,lp7b40cc347ar15,lp7b40cc347ar21,lp7b40cc347ar137,lp7b40cc347ar71,lp7b40cc347ar63,lp7b40cc347ar64,lp7b40cc347ar73,lp7b40cc347ar139,lp7b40cc347ar179,lp7b40cc347ar188,lp7b40cc347ar173,lp7b40cc347ar94,lp7b40cc347ar195,lp7b40cc347ar95],[10,6467941000,10806334350,138007237608,69003698804,69003698804,1000,6216814760,17516947160,114622620594,51356639140,-110636173262,20978860057,10570741420,-27371464356,-110636173262,152268647720]⟩,⟨[lp7b40cc347ar135,lp7b40cc347ar61,lp7b40cc347ar100,lp7b40cc347ar15,lp7b40cc347ar71,lp7b40cc347ar165,lp7b40cc347ar162,lp7b40cc347ar139,lp7b40cc347ar196,lp7b40cc347ar179,lp7b40cc347ar197,lp7b40cc347ar155,lp7b40cc347ar198,lp7b40cc347ar72,lp7b40cc347ar199,lp7b40cc347ar200],[2,1293588200,12311485414,37440374716,200,367515594,7231751988,26781358812,24074764014,69739292438,6496720800,64509474006,-12198102637,2161266870,875847358,2114148284]⟩,⟨[lp7b40cc347ar135,lp7b40cc347ar61,lp7b40cc347ar161,lp7b40cc347ar71,lp7b40cc347ar77,lp7b40cc347ar73,lp7b40cc347ar196,lp7b40cc347ar179,lp7b40cc347ar197,lp7b40cc347ar198,lp7b40cc347ar72,lp7b40cc347ar82,lp7b40cc347ar201,lp7b40cc347ar200,lp7b40cc347ar202,lp7b40cc347ar203],[8,5174352800,157829417384,800,60907459088,65454225678,24524109681,-26338783849,45520417877,-10818391476,8645067480,46893901360,57918304492,8456593136,181446029977,4973451808]⟩,⟨[lp7b40cc347ar135,lp7b40cc347ar61,lp7b40cc347ar15,lp7b40cc347ar71,lp7b40cc347ar77,lp7b40cc347ar139,lp7b40cc347ar179,lp7b40cc347ar155,lp7b40cc347ar198,lp7b40cc347ar72,lp7b40cc347ar82,lp7b40cc347ar204,lp7b40cc347ar201,lp7b40cc347ar205,lp7b40cc347ar200,lp7b40cc347ar206],[2,1293588200,68840286373,200,15226864772,52072852463,25179529215,71689003616,-8921412629,2161266870,11723475340,11035572918,7927141537,621681476,2114148284,36982814479]⟩,⟨[lp7b40cc347ar135,lp7b40cc347ar61,lp7b40cc347ar88,lp7b40cc347ar161,lp7b40cc347ar71,lp7b40cc347ar77,lp7b40cc347ar196,lp7b40cc347ar179,lp7b40cc347ar155,lp7b40cc347ar198,lp7b40cc347ar72,lp7b40cc347ar82,lp7b40cc347ar207,lp7b40cc347ar208,lp7b40cc347ar91,lp7b40cc347ar200],[6,3880764600,14638132735,8379705756,600,45680594316,65585923202,169727619570,141101381890,-26764237887,6483800610,35170426020,12145420767,1865044428,229446291327,6342444852]⟩,⟨[lp7b40cc347ar135,lp7b40cc347ar61,lp7b40cc347ar100,lp7b40cc347ar36,lp7b40cc347ar71,lp7b40cc347ar77,lp7b40cc347ar139,lp7b40cc347ar196,lp7b40cc347ar179,lp7b40cc347ar155,lp7b40cc347ar198,lp7b40cc347ar72,lp7b40cc347ar82,lp7b40cc347ar209,lp7b40cc347ar210,lp7b40cc347ar200],[2,1293588200,28180898224,31078436054,200,15226864772,91078430054,41233382346,111896861774,80190139350,-15138227389,2161266870,11723475340,18020100024,1243362952,2114148284]⟩,⟨[lp7b40cc347ar135,lp7b40cc347ar61,lp7b40cc347ar136,lp7b40cc347ar100,lp7b40cc347ar15,lp7b40cc347ar71,lp7b40cc347ar165,lp7b40cc347ar162,lp7b40cc347ar139,lp7b40cc347ar196,lp7b40cc347ar179,lp7b40cc347ar197,lp7b40cc347ar155,lp7b40cc347ar168,lp7b40cc347ar199,lp7b40cc347ar142],[2,1293588200,2161266870,12311485414,37440374716,200,367515594,7231751988,26781358812,24074764014,69739292438,6496720800,64509474006,12198102637,875847358,2114148284]⟩,⟨[lp7b40cc347ar135,lp7b40cc347ar61,lp7b40cc347ar136,lp7b40cc347ar100,lp7b40cc347ar15,lp7b40cc347ar36,lp7b40cc347ar71,lp7b40cc347ar77,lp7b40cc347ar179,lp7b40cc347ar197,lp7b40cc347ar155,lp7b40cc347ar168,lp7b40cc347ar82,lp7b40cc347ar204,lp7b40cc347ar205,lp7b40cc347ar142],[6,3880764600,6483800610,10908654598,23899521994,115862533832,600,45680594316,38555773166,73965628958,141101381890,26764237887,35170426020,19905328886,1865044428,6342444852]⟩,⟨[lp7b40cc347ar135,lp7b40cc347ar61,lp7b40cc347ar136,lp7b40cc347ar88,lp7b40cc347ar161,lp7b40cc347ar71,lp7b40cc347ar77,lp7b40cc347ar196,lp7b40cc347ar179,lp7b40cc347ar155,lp7b40cc347ar168,lp7b40cc347ar82,lp7b40cc347ar207,lp7b40cc347ar208,lp7b40cc347ar91,lp7b40cc347ar142],[6,3880764600,6483800610,14638132735,8379705756,600,45680594316,65585923202,169727619570,141101381890,26764237887,35170426020,12145420767,1865044428,229446291327,6342444852]⟩]
+private theorem lp7b40cc347ak13:FQ.allOk 16 lp7b40cc347ac13=true:=by decide +kernel
+@[reducible] private noncomputable def lp7b40cc347ac14:List FQ.C:=[⟨[lp7b40cc347ar135,lp7b40cc347ar61,lp7b40cc347ar136,lp7b40cc347ar100,lp7b40cc347ar36,lp7b40cc347ar71,lp7b40cc347ar77,lp7b40cc347ar139,lp7b40cc347ar196,lp7b40cc347ar179,lp7b40cc347ar155,lp7b40cc347ar168,lp7b40cc347ar82,lp7b40cc347ar209,lp7b40cc347ar210,lp7b40cc347ar142],[2,1293588200,2161266870,28180898224,31078436054,200,15226864772,91078430054,41233382346,111896861774,80190139350,15138227389,11723475340,18020100024,1243362952,2114148284]⟩,⟨[lp7b40cc347ar135,lp7b40cc347ar61,lp7b40cc347ar136,lp7b40cc347ar100,lp7b40cc347ar15,lp7b40cc347ar71,lp7b40cc347ar165,lp7b40cc347ar162,lp7b40cc347ar139,lp7b40cc347ar196,lp7b40cc347ar179,lp7b40cc347ar197,lp7b40cc347ar155,lp7b40cc347ar211,lp7b40cc347ar199,lp7b40cc347ar142],[2,1293588200,2161266870,12311485414,37440374716,200,367515594,7231751988,26781358812,24074764014,69739292438,6496720800,64509474006,12198102637,875847358,2114148284]⟩,⟨[lp7b40cc347ar135,lp7b40cc347ar61,lp7b40cc347ar136,lp7b40cc347ar100,lp7b40cc347ar15,lp7b40cc347ar36,lp7b40cc347ar71,lp7b40cc347ar77,lp7b40cc347ar179,lp7b40cc347ar197,lp7b40cc347ar155,lp7b40cc347ar211,lp7b40cc347ar82,lp7b40cc347ar204,lp7b40cc347ar205,lp7b40cc347ar142],[6,3880764600,6483800610,10908654598,23899521994,115862533832,600,45680594316,38555773166,73965628958,141101381890,26764237887,35170426020,19905328886,1865044428,6342444852]⟩,⟨[lp7b40cc347ar135,lp7b40cc347ar61,lp7b40cc347ar136,lp7b40cc347ar88,lp7b40cc347ar161,lp7b40cc347ar71,lp7b40cc347ar77,lp7b40cc347ar196,lp7b40cc347ar179,lp7b40cc347ar155,lp7b40cc347ar211,lp7b40cc347ar82,lp7b40cc347ar207,lp7b40cc347ar208,lp7b40cc347ar91,lp7b40cc347ar142],[6,3880764600,6483800610,14638132735,8379705756,600,45680594316,65585923202,169727619570,141101381890,26764237887,35170426020,12145420767,1865044428,229446291327,6342444852]⟩,⟨[lp7b40cc347ar135,lp7b40cc347ar61,lp7b40cc347ar136,lp7b40cc347ar100,lp7b40cc347ar36,lp7b40cc347ar71,lp7b40cc347ar77,lp7b40cc347ar139,lp7b40cc347ar196,lp7b40cc347ar179,lp7b40cc347ar155,lp7b40cc347ar211,lp7b40cc347ar82,lp7b40cc347ar209,lp7b40cc347ar210,lp7b40cc347ar142],[2,1293588200,2161266870,28180898224,31078436054,200,15226864772,91078430054,41233382346,111896861774,80190139350,15138227389,11723475340,18020100024,1243362952,2114148284]⟩,⟨[lp7b40cc347ar135,lp7b40cc347ar136,lp7b40cc347ar100,lp7b40cc347ar15,lp7b40cc347ar36,lp7b40cc347ar21,lp7b40cc347ar71,lp7b40cc347ar63,lp7b40cc347ar64,lp7b40cc347ar77,lp7b40cc347ar162,lp7b40cc347ar177,lp7b40cc347ar179,lp7b40cc347ar212,lp7b40cc347ar144,lp7b40cc347ar187,lp7b40cc347ar213],[10,10806334350,120360337944,17646899664,17647299674,138007397608,1000,6216814760,3831334987,13685612173,41632474458,69003698804,-110636173262,-121090561594,-6467941000,10570741420,20978860057]⟩,⟨[lp7b40cc347ar135,lp7b40cc347ar100,lp7b40cc347ar15,lp7b40cc347ar36,lp7b40cc347ar21,lp7b40cc347ar71,lp7b40cc347ar63,lp7b40cc347ar64,lp7b40cc347ar77,lp7b40cc347ar162,lp7b40cc347ar177,lp7b40cc347ar179,lp7b40cc347ar212,lp7b40cc347ar144,lp7b40cc347ar187,lp7b40cc347ar214,lp7b40cc347ar72],[10,120360337944,17646899664,17647299674,138007397608,1000,6216814760,3831334987,13685612173,41632474458,69003698804,-110636173262,-121090561594,-6467941000,10570741420,20978860057,10806334350]⟩,⟨[lp7b40cc347ar135,lp7b40cc347ar136,lp7b40cc347ar100,lp7b40cc347ar15,lp7b40cc347ar71,lp7b40cc347ar165,lp7b40cc347ar162,lp7b40cc347ar139,lp7b40cc347ar196,lp7b40cc347ar179,lp7b40cc347ar197,lp7b40cc347ar212,lp7b40cc347ar144,lp7b40cc347ar187,lp7b40cc347ar215,lp7b40cc347ar199],[2,2161266870,12311485414,37440374716,200,367515594,7231751988,26781358812,24074764014,69739292438,6496720800,63215885806,-1293588200,2114148284,12198102637,875847358]⟩,⟨[lp7b40cc347ar135,lp7b40cc347ar136,lp7b40cc347ar100,lp7b40cc347ar15,lp7b40cc347ar36,lp7b40cc347ar71,lp7b40cc347ar77,lp7b40cc347ar179,lp7b40cc347ar197,lp7b40cc347ar212,lp7b40cc347ar144,lp7b40cc347ar187,lp7b40cc347ar215,lp7b40cc347ar82,lp7b40cc347ar204,lp7b40cc347ar205],[6,6483800610,10908654598,23899521994,115862533832,600,45680594316,38555773166,73965628958,137220617290,-3880764600,6342444852,26764237887,35170426020,19905328886,1865044428]⟩,⟨[lp7b40cc347ar135,lp7b40cc347ar136,lp7b40cc347ar88,lp7b40cc347ar161,lp7b40cc347ar71,lp7b40cc347ar77,lp7b40cc347ar196,lp7b40cc347ar179,lp7b40cc347ar212,lp7b40cc347ar144,lp7b40cc347ar187,lp7b40cc347ar215,lp7b40cc347ar82,lp7b40cc347ar207,lp7b40cc347ar208,lp7b40cc347ar91],[6,6483800610,14638132735,8379705756,600,45680594316,65585923202,169727619570,137220617290,-3880764600,6342444852,26764237887,35170426020,12145420767,1865044428,229446291327]⟩,⟨[lp7b40cc347ar135,lp7b40cc347ar136,lp7b40cc347ar100,lp7b40cc347ar36,lp7b40cc347ar71,lp7b40cc347ar77,lp7b40cc347ar139,lp7b40cc347ar196,lp7b40cc347ar179,lp7b40cc347ar212,lp7b40cc347ar144,lp7b40cc347ar187,lp7b40cc347ar215,lp7b40cc347ar82,lp7b40cc347ar209,lp7b40cc347ar210],[2,2161266870,28180898224,31078436054,200,15226864772,91078430054,41233382346,111896861774,78896551150,-1293588200,2114148284,15138227389,11723475340,18020100024,1243362952]⟩,⟨[lp7b40cc347ar135,lp7b40cc347ar136,lp7b40cc347ar100,lp7b40cc347ar15,lp7b40cc347ar36,lp7b40cc347ar21,lp7b40cc347ar71,lp7b40cc347ar63,lp7b40cc347ar64,lp7b40cc347ar77,lp7b40cc347ar162,lp7b40cc347ar177,lp7b40cc347ar179,lp7b40cc347ar145,lp7b40cc347ar146,lp7b40cc347ar187,lp7b40cc347ar216],[30,32419003050,361081013832,52940698992,52941899022,414022192824,3000,18650444280,11494004961,41056836519,124897423374,207011096412,-331908519786,-356803743782,6467941000,31712224260,62936580171]⟩,⟨[lp7b40cc347ar135,lp7b40cc347ar100,lp7b40cc347ar15,lp7b40cc347ar71,lp7b40cc347ar63,lp7b40cc347ar64,lp7b40cc347ar77,lp7b40cc347ar162,lp7b40cc347ar196,lp7b40cc347ar179,lp7b40cc347ar197,lp7b40cc347ar145,lp7b40cc347ar146,lp7b40cc347ar187,lp7b40cc347ar217,lp7b40cc347ar72],[42,322891442518,643159668738,4200,26110621992,31974176652,41597001420,185444772528,107193558130,136135901862,268638775368,273316185310,9055117400,44397113964,-56796555249,45386604270]⟩,⟨[lp7b40cc347ar135,lp7b40cc347ar136,lp7b40cc347ar100,lp7b40cc347ar161,lp7b40cc347ar71,lp7b40cc347ar64,lp7b40cc347ar165,lp7b40cc347ar162,lp7b40cc347ar139,lp7b40cc347ar196,lp7b40cc347ar179,lp7b40cc347ar197,lp7b40cc347ar145,lp7b40cc347ar146,lp7b40cc347ar187,lp7b40cc347ar218],[42,45386604270,8661638216,11173353330,4200,73571178072,26110621992,213176106808,492391142536,259244274372,579493984970,138608156164,551829486558,9055117400,44397113964,109017799233]⟩,⟨[lp7b40cc347ar135,lp7b40cc347ar136,lp7b40cc347ar100,lp7b40cc347ar15,lp7b40cc347ar36,lp7b40cc347ar161,lp7b40cc347ar21,lp7b40cc347ar137,lp7b40cc347ar71,lp7b40cc347ar63,lp7b40cc347ar64,lp7b40cc347ar162,lp7b40cc347ar179,lp7b40cc347ar197,lp7b40cc347ar147,lp7b40cc347ar148,lp7b40cc347ar187],[3,3241900305,15406991742,42778267586,41597488428,1180899161,8113793607,8113793607,300,1865044428,5255084148,15226864772,-16407763933,20978860057,820610087,1940382300,3171222426]⟩]
+private theorem lp7b40cc347ak14:FQ.allOk 16 lp7b40cc347ac14=true:=by decide +kernel
+@[reducible] private noncomputable def lp7b40cc347ac15:List FQ.C:=[⟨[lp7b40cc347ar135,lp7b40cc347ar61,lp7b40cc347ar100,lp7b40cc347ar15,lp7b40cc347ar36,lp7b40cc347ar161,lp7b40cc347ar21,lp7b40cc347ar137,lp7b40cc347ar71,lp7b40cc347ar63,lp7b40cc347ar64,lp7b40cc347ar162,lp7b40cc347ar73,lp7b40cc347ar153,lp7b40cc347ar72,lp7b40cc347ar219,lp7b40cc347ar220,lp7b40cc347ar159],[60,38807646000,308139834840,519903590808,160626246736,359279744132,162275872140,162275872140,6000,37300888560,105101682960,304537295440,687735723564,251746320684,64838006100,165954259893,165954259893,63424448520]⟩,⟨[lp7b40cc347ar135,lp7b40cc347ar61,lp7b40cc347ar100,lp7b40cc347ar15,lp7b40cc347ar36,lp7b40cc347ar161,lp7b40cc347ar21,lp7b40cc347ar137,lp7b40cc347ar71,lp7b40cc347ar63,lp7b40cc347ar64,lp7b40cc347ar162,lp7b40cc347ar73,lp7b40cc347ar153,lp7b40cc347ar171,lp7b40cc347ar219,lp7b40cc347ar221,lp7b40cc347ar173],[60,38807646000,308139834840,519903590808,160626246736,359279744132,162275872140,162275872140,6000,37300888560,105101682960,304537295440,687735723564,251746320684,64838006100,165954259893,165954259893,63424448520]⟩,⟨[lp7b40cc347ar135,lp7b40cc347ar61,lp7b40cc347ar100,lp7b40cc347ar15,lp7b40cc347ar36,lp7b40cc347ar161,lp7b40cc347ar21,lp7b40cc347ar137,lp7b40cc347ar71,lp7b40cc347ar63,lp7b40cc347ar64,lp7b40cc347ar162,lp7b40cc347ar73,lp7b40cc347ar153,lp7b40cc347ar171,lp7b40cc347ar219,lp7b40cc347ar222,lp7b40cc347ar173],[60,38807646000,308139834840,519903590808,160626246736,359279744132,162275872140,162275872140,6000,37300888560,105101682960,304537295440,687735723564,251746320684,64838006100,165954259893,165954259893,63424448520]⟩,⟨[lp7b40cc347ar135,lp7b40cc347ar61,lp7b40cc347ar100,lp7b40cc347ar15,lp7b40cc347ar161,lp7b40cc347ar21,lp7b40cc347ar137,lp7b40cc347ar71,lp7b40cc347ar63,lp7b40cc347ar77,lp7b40cc347ar162,lp7b40cc347ar128,lp7b40cc347ar153,lp7b40cc347ar154,lp7b40cc347ar223,lp7b40cc347ar155,lp7b40cc347ar219,lp7b40cc347ar157],[12,7761529200,61627966968,117412084563,49950927942,32455174428,32455174428,1200,7460177712,21020336592,1919476938,67461636633,23384929792,67360035091,12967601220,24238861356,12967601220,12684889704]⟩,⟨[lp7b40cc347ar135,lp7b40cc347ar100,lp7b40cc347ar15,lp7b40cc347ar36,lp7b40cc347ar161,lp7b40cc347ar21,lp7b40cc347ar137,lp7b40cc347ar71,lp7b40cc347ar63,lp7b40cc347ar64,lp7b40cc347ar162,lp7b40cc347ar138,lp7b40cc347ar153,lp7b40cc347ar72,lp7b40cc347ar223,lp7b40cc347ar143,lp7b40cc347ar224,lp7b40cc347ar219],[60,308139834840,519903590808,160626246736,359279744132,162275872140,162275872140,6000,37300888560,105101682960,304537295440,38807646000,251746320684,25732643247,39105362853,726543369564,63424448520,165954259893]⟩]
+private theorem lp7b40cc347ak15:FQ.allOk 17 lp7b40cc347ac15=true:=by decide +kernel
+end
+end ProximityPrize.SubmissionBinaryLower
+namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
+set_option autoImplicit false
+set_option maxHeartbeats 49000000
+set_option maxRecDepth 7200
+set_option linter.unusedVariables false
+set_option linter.unusedSimpArgs false
+end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
+end ProofsLocalPay71PriceProofG12863x217

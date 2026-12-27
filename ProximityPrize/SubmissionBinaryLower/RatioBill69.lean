@@ -2,6 +2,7 @@ import ProximityPrize.SubmissionBinaryLower.LightAccount72
 import ProximityPrize.SubmissionBinaryLower.LogAccount72
 import ProximityPrize.SubmissionBinaryLower.CapsBilling65
 set_option linter.all false
+set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open AlphaTerminalLog6430
 

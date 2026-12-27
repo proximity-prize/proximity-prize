@@ -1,9 +1,8 @@
 import Mathlib.Algebra.Order.Ring.Abs
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
-
 set_option linter.all false
-
+set_option Elab.async false
 /-! Bounded positional representation of integer linear forms. -/
 namespace ProximityPrize.SubmissionBinaryLower.IntSum69
 open Int.Internal.Linear

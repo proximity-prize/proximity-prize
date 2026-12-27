@@ -1,8 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.B6401KerD2
 import ProximityPrize.SubmissionBinaryLower.Binary6407Table4KPart5
-
 set_option linter.all false
-
+set_option Elab.async false
 section UnitGroupOfBinary6407IntSmallCertsPart2
 section
 section

@@ -1,8 +1,7 @@
 import Mathlib.FieldTheory.IsAlgClosed.Basic
 import ProximityPrize.SubmissionBinaryLower.Binary6407Table4Common
-
 set_option linter.all false
-
+set_option Elab.async false
 section
 set_option maxHeartbeats 800000
 namespace ProximityPrize.SubmissionBinaryLower

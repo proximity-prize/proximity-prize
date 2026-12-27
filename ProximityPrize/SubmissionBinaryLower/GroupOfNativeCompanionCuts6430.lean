@@ -5,9 +5,8 @@ import ProximityPrize.SubmissionBinaryLower.AlphaScalar682
 import ProximityPrize.SubmissionBinaryLower.AlphaScalar683
 import ProximityPrize.SubmissionBinaryLower.AlphaScalar684
 import ProximityPrize.SubmissionBinaryLower.AlphaScalar685
-
 set_option linter.all false
-
+set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 set_option maxHeartbeats 1800000
 namespace AlphaCompanionOrderRows

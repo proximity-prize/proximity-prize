@@ -4,9 +4,8 @@ import ProximityPrize.SubmissionBinaryLower.AlphaCut682
 import ProximityPrize.SubmissionBinaryLower.AlphaCut683
 import ProximityPrize.SubmissionBinaryLower.AlphaCut684
 import Mathlib.Tactic.IntervalCases
-
 set_option linter.all false
-
+set_option Elab.async false
 section
 section
 set_option maxHeartbeats 3200000

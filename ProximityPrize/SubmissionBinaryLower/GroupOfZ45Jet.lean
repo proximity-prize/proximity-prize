@@ -1,8 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.NarrowStart67
 import ProximityPrize.SubmissionBinaryLower.Z43Native
-
 set_option linter.all false
-
+set_option Elab.async false
 section
 section
 set_option maxHeartbeats 1500000

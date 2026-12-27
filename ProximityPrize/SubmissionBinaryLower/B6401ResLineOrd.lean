@@ -1,9 +1,8 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfB6401KerDOrders
 import ProximityPrize.SubmissionBinaryLower.ProtocolBridge6410
 import ProximityPrize.SubmissionBinaryLower.P64C7ProfileArithmetic
-
 set_option linter.all false
-
+set_option Elab.async false
 set_option maxHeartbeats 2400000
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6401ResLineOrd

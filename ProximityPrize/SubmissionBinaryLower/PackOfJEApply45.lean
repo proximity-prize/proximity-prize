@@ -1,48 +1,14 @@
-import ProximityPrize.SubmissionBinaryLower.PointP1665
-import ProximityPrize.SubmissionBinaryLower.Extra53
+import ProximityPrize.SubmissionBinaryLower.FastF73
 import ProximityPrize.SubmissionBinaryLower.DropHasse72
 import ProximityPrize.SubmissionBinaryLower.PoleBonus72
 import ProximityPrize.SubmissionBinaryLower.Charge32Extra71
 import ProximityPrize.SubmissionBinaryLower.FlatJoint71
+import ProximityPrize.SubmissionBinaryLower.HeightBill65
 import ProximityPrize.SubmissionBinaryLower.Special53
 import ProximityPrize.SubmissionBinaryLower.PEMoveP48
 import ProximityPrize.SubmissionBinaryLower.WallLaw67
+set_option linter.all false
 set_option Elab.async false
-
-section
-set_option linter.all false
-
-
-
-namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
-set_option maxHeartbeats 1600000
-set_option maxRecDepth 8000
-variable {db dt back δ R z K U y low b v a:ℚ}
-/- The second valuation is summed on the same sites as the first.
-   Its coefficients of the three degrees discarded below are nonpositive. -/
-theorem ledgerF65_of (h:Witness53 .f 16 db dt back δ R z K U y low b v a)
-    (db0:0≤db) (dt0:0≤dt) (δ0:0≤δ):
-    ledgerF65 R z K U y low b v:=by
- obtain ⟨j,c,x,S,band,fee,all⟩:=h
- have row:=all ⟨600496274,300248277,-281846351,100000200,132931248,-232930848,-48721459,0,31234555,160425736,0,42104884,-89588448,16708008,9382748,0,1735250⟩ ⟨by decide,by decide,by decide,pointF1665⟩
- norm_num[Line53.total,Line53.offset] at row
- simp only[Fee53] at fee
- unfold ledgerF65
- linarith only[db0,dt0,δ0,band.cap,band.cc,band.xx,fee,row]
-theorem ledgerP65_of (h:Witness53 .p 16 db dt back δ R z K U y low b v a)
-    (db0:0≤db) (dt0:0≤dt) (δ0:0≤δ):
-    ledgerP65 R z K U y low b v a:=by
- obtain ⟨j,c,x,S,band,fee,all⟩:=h
- have row:=all ⟨560588055,280249196,-263977135,100000200,118268338,-218267938,-71822490,5514864,17966444,160792812,0,23222914,-57733685,15812170,5450237,3166738,4405429⟩ ⟨by decide,by decide,by decide,pointP1665⟩
- norm_num[Line53.total,Line53.offset] at row
- simp only[Fee53] at fee
- unfold ledgerP65
- linarith only[db0,dt0,δ0,band.cap,band.cc,band.xx,fee,row]
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
-end
-
-set_option linter.all false
-
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 section
@@ -74,7 +40,7 @@ theorem native_terminal_wall1_window_global_P45
   (q2:q ^ 2=(D.gj 2*D.gj 1).derivative) (r2:r ^ 2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
    (planeMap Ndom) ^ 3*R ^ 4+(planeMap Ndom) ^ 4*T ^ 4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<518751)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<520856)
   (cap:∀ i,D.k i≤3)
   (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -97,8 +63,11 @@ theorem native_terminal_wall1_window_global_P45
   let nLow:ℚ:=((D.n0+D.n1:ℕ):ℤ)
   let nOne:ℚ:=(D.n1:ℤ)
   let nThree:ℚ:=(D.n3:ℤ)
+  (((2^j:ℕ):ℤ)=128 →
+   Point39.WitnessSp73 .f 128 (cut.natDegree:ℚ) (pole.natDegree:ℚ) (rebate49 D cut pole:ℚ) (T₀.natDegree:ℚ) degR zDen degK degU degY nLow nOne nThree (((D.gj 2).natDegree:ℚ)-((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ)) (poleBoost72 T₀) (AlphaTerminalLog6430.total71 A B)) ∧
+  (((2^j:ℕ):ℤ)≠128 →
   Point39.Witness53 .f 16 (cut.natDegree:ℚ) (pole.natDegree:ℚ) (rebate49 D cut pole:ℚ) (T₀.natDegree:ℚ) degR zDen degK degU degY nLow nOne nThree (((D.gj 2).natDegree:ℚ)-((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ)) ∨
-  Point39.Extra53 (cut.natDegree:ℚ) (pole.natDegree:ℚ) (rebate49 D cut pole:ℚ) (T₀.natDegree:ℚ) degR zDen degK degU degY nLow nOne nThree (((D.gj 2).natDegree:ℚ)-((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ)) (poleBoost72 T₀):=by
+  Point39.ExtraSp73 (cut.natDegree:ℚ) (pole.natDegree:ℚ) (rebate49 D cut pole:ℚ) (T₀.natDegree:ℚ) degR zDen degK degU degY nLow nOne nThree (((D.gj 2).natDegree:ℚ)-((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ)) (poleBoost72 T₀)):=by
  let H:ℤ:=((2 ^ j:ℕ):ℤ)
  let JL:=J.map jK
  let eL:=e.map jK
@@ -253,6 +222,12 @@ theorem native_terminal_wall1_window_global_P45
      (orderOneCredit D x) (alphaThreeCredit D x) (squarePolarAllowance D x) (refund49 D cut pole x:ℤ)
      (2*ord x ds) (ord x zV) (H*ord x log) (H*(ord x Rexpr-|ord x root|)) (H*ord x Wg)
      (if 0<ord x gV then ord x yV else 0)) ∧
+   (∀(p':ℤ) (d':Point39.Line53) (u73:ℤ),Point39.Level53 p' H → 0≤d'.n → 0≤d'.p → 0≤d'.l → Point39.RulesSp73 .f p' d' u73 →
+    0≤d'.val (ord x kV-2*ord x dc-ord x dp) (2*ord x dV+ord x yV-ord x dc-ord x dp-ord x ds)
+     (ord x yV) (ord x gV-ord x rV+ord x dc-ord x ds) (ord x (ext lead)-odd x-d'.offset*ord x dp) (ord x gV) (terminalDerivativeCharge j J x)
+     (orderOneCredit D x) (alphaThreeCredit D x) (squarePolarAllowance D x) (refund49 D cut pole x:ℤ)
+     (2*ord x ds) (ord x zV) (H*ord x log) (H*(ord x Rexpr-|ord x root|)) (H*ord x Wg)
+     (if 0<ord x gV then ord x yV else 0)+u73*AlphaTerminalLog6430.credit71 A B x) ∧
    (∀(p':ℤ) (d':Point39.Line53),Point39.Level53 p' H → Point39.EligibleB72 .f p' d' →
     0≤d'.val (ord x kV-2*ord x dc-ord x dp) (2*ord x dV+ord x yV-ord x dc-ord x dp-ord x ds)
      (ord x yV) (ord x gV-ord x rV+ord x dc-ord x ds) (ord x (ext lead)-odd x-d'.offset*ord x dp) (ord x gV) (terminalDerivativeCharge j J x)
@@ -474,22 +449,41 @@ theorem native_terminal_wall1_window_global_P45
      lev valid
     unfold Point39.Line53.atSite at value
     exact value
-   ·intro p' d' lev eligible
-    have valid:=eligible.2.2.2
-    have direct:=data.direct53 p0 bn qn p2 q2 r2 Tn norm width cap primitive x atSite cut pole pr
-    have ticket:=data.ticket53 p2 q2 r2 cut pole x atSite pr bn qn direct
-    obtain ⟨hH,h16,_,_⟩:=H_properties j level
-    have value:= (moved x m kind atSite pr).localB72 (m:=.f) (S:=ord x Wg) pr
-     one0 one (fun eq => zero_site47 (eq ▸ atSite)) hs (Int.natCast_nonneg _) ticket
-     hH h16 hGdiv hzdiv hc_eq hb_eq hΛ_lo hΛ_ev hh_lo hh_unit hh_4 hh_mod1
-     (Point39.condenseP45 gloc lowg) (fun _ => hh_pole) (fun _ => AlphaTerminalLog6430.negative_pole48 data x m pr)
-     (by
-      intro h1 h2 h3
-      obtain ⟨w,z,wt,jt,yt,xt,uv,_,_,fresh,_⟩:=hnearAll h1 h2 h3
-      exact ⟨w,z,wt,jt,yt,xt,uv,fresh⟩)
-     lev valid
-    unfold Point39.Line53.atSite at value
-    exact value
+   ·constructor
+    ·intro p' d' u73 lev hn73 hp73 hl73 valid
+     have direct:=data.direct53 p0 bn qn p2 q2 r2 Tn norm width cap primitive x atSite cut pole pr
+     have ticket:=data.ticket53 p2 q2 r2 cut pole x atSite pr bn qn direct
+     obtain ⟨hH,h16,_,_⟩:=H_properties j level
+     have value:= (moved x m kind atSite pr).localSp73 (m:=.f) (S:=ord x Wg) pr
+      one0 one (fun eq => zero_site47 (eq ▸ atSite)) hs (Int.natCast_nonneg _) ticket
+      hH h16 hGdiv hzdiv hc_eq hb_eq hΛ_lo hΛ_ev hh_lo hh_unit hh_4 hh_mod1
+      (Point39.condenseP45 gloc lowg) (fun _ => hh_pole) (fun _ => AlphaTerminalLog6430.negative_pole48 data x m pr)
+      (by
+       intro h1 h2 h3
+       obtain ⟨w,z,wt,jt,yt,xt,uv,_,_,fresh,_⟩:=hnearAll h1 h2 h3
+       exact ⟨w,z,wt,jt,yt,xt,uv,fresh⟩)
+      (by rw[extended_polynomial_order];omega) (by rw[extended_polynomial_order];omega)
+      (by rw[extended_polynomial_order];omega) lev valid
+     unfold Point39.Line53.atSite at value
+     unfold AlphaTerminalLog6430.credit71
+     rw[hδ_eq,hv_eq]
+     exact value
+    ·intro p' d' lev eligible
+     have valid:=eligible.2.2.2
+     have direct:=data.direct53 p0 bn qn p2 q2 r2 Tn norm width cap primitive x atSite cut pole pr
+     have ticket:=data.ticket53 p2 q2 r2 cut pole x atSite pr bn qn direct
+     obtain ⟨hH,h16,_,_⟩:=H_properties j level
+     have value:= (moved x m kind atSite pr).localB72 (m:=.f) (S:=ord x Wg) pr
+      one0 one (fun eq => zero_site47 (eq ▸ atSite)) hs (Int.natCast_nonneg _) ticket
+      hH h16 hGdiv hzdiv hc_eq hb_eq hΛ_lo hΛ_ev hh_lo hh_unit hh_4 hh_mod1
+      (Point39.condenseP45 gloc lowg) (fun _ => hh_pole) (fun _ => AlphaTerminalLog6430.negative_pole48 data x m pr)
+      (by
+       intro h1 h2 h3
+       obtain ⟨w,z,wt,jt,yt,xt,uv,_,_,fresh,_⟩:=hnearAll h1 h2 h3
+       exact ⟨w,z,wt,jt,yt,xt,uv,fresh⟩)
+      lev valid
+     unfold Point39.Line53.atSite at value
+     exact value
   intro t' P' Q' qp rg sp vz val plus
   have zv:t'= -512 → (data.pointNumbers x m).secondDenominator=0:=by
    intro h
@@ -540,12 +534,6 @@ theorem native_terminal_wall1_window_global_P45
   rw[natDegree_map_eq_of_injective hjK]
   exact_mod_cast dg
  let U:ℤ:=spatialDegree A.P+spatialDegree B.next+((alphaY (C A.eta) B.num B.den).natDegree:ℤ)
- have heq:H*(spatialDegree root-4*((JL.natDegree:ℤ)-(eL.natDegree:ℤ))) =
-   8*(B.den.natDegree:ℤ)+2*spatialDegree (nativeDeterminantValue p q r)-4*U-4*spatialDegree R:=by
-  unfold U
-  unfold kV dV yV gV rV at hroot_sum
-  linarith only[hroot_sum,numL,denL,hdK,hdD,hdR,hdY,hdG]
- rw[heq] at capG
  rw[mul_assoc] at capG
  have capF72:=capG
  replace capG:4*(H*spatialDegree Wg)≤24*(8*(B.den.natDegree:ℤ)+Y41)+
@@ -571,7 +559,7 @@ theorem native_terminal_wall1_window_global_P45
  have bsum:(∑x∈sites,(refund49 D cut pole x:ℤ))+25*(∑x∈sites,max (2*ord x ds-2) 0)≤
     (rebate49 D cut pole:ℤ)+(poleBoost72 T₀:ℤ):=by
   exact add_le_add rec49 (by rw[Finset.mul_sum];exact poleBoost_sum72 T₀ tn sites)
- have claim:=Point39.aggregateB72 bsum (m:=.f) (db:=(cut.natDegree:ℤ)) (dt:=(pole.natDegree:ℤ))
+ have claim:=Point39.aggregateSp73 (sp:=AlphaTerminalLog6430.total71 A B) bsum (m:=.f) (db:=(cut.natDegree:ℤ)) (dt:=(pole.natDegree:ℤ))
   (δ:=(T₀.natDegree:ℤ)) (R:=spatialDegree R) (U:=U) (b:=(D.n1:ℤ)) (v:=(D.n3:ℤ))
   (a:=(((D.gj 2).natDegree:ℤ)-((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ))) (S:=H*spatialDegree Wg) caps extraFlat71 (by positivity) mn hc_cap hsum_R_mul dz dy dc'
   (dvd_mul_right _ _) hdK hlow_sum rec49 hlog_le0 (by
@@ -594,8 +582,18 @@ theorem native_terminal_wall1_window_global_P45
     osum,asum] at total
    rw[hdG,hdY,hdR,hdD] at total
    exact total) (by
+   intro p' d' u73 lev hn73 hp73 hl73 valid
+   have total:=Finset.sum_nonneg (s:=sites) (fun x hx=>(hpoint x hx).1.2.1 p' d' u73 lev hn73 hp73 hl73 valid)
+   simp only[Point39.Line53.val,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,
+    terminal_sum_degree zV sites hsub_z,terminal_sum_degree gV sites hsub_g,terminal_sum_degree rV sites hsub_r,
+    terminal_sum_degree kV sites hsub_k,terminal_sum_degree dV sites hsub_d,terminal_sum_degree yV sites hsub_y,
+    terminal_sum_degree log sites hsub_log,terminal_sum_degree Wg sites hsub_Wg,terminal_sum_degree dc sites hsub_dc,
+    hdC,terminal_sum_degree dp sites hsub_dp,hdP,terminal_sum_degree ds sites hsub_ds,hdS,hone_sum,hth_sum,hdZ,
+    osum,asum,AlphaTerminalLog6430.sum_credit71 A B sites hsub_g] at total
+   rw[hdG,hdY,hdR,hdD] at total
+   exact total) (by
    intro p' d' lev eligible
-   have total:=Finset.sum_nonneg (s:=sites) (fun x hx=>(hpoint x hx).1.2 p' d' lev eligible)
+   have total:=Finset.sum_nonneg (s:=sites) (fun x hx=>(hpoint x hx).1.2.2 p' d' lev eligible)
    simp only[Point39.Line53.val,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,
     terminal_sum_degree zV sites hsub_z,terminal_sum_degree gV sites hsub_g,terminal_sum_degree rV sites hsub_r,
     terminal_sum_degree kV sites hsub_k,terminal_sum_degree dV sites hsub_d,terminal_sum_degree yV sites hsub_y,
@@ -604,6 +602,19 @@ theorem native_terminal_wall1_window_global_P45
     osum,asum] at total
    rw[hdG,hdY,hdR,hdD] at total
    exact total)
+ dsimp only
+ constructor
+ ·intro e128
+  have heq:min H 2048=128:=by change H=128 at e128;omega
+  rw[heq] at claim
+  unfold U at claim
+  push_cast at claim ⊢
+  exact claim
+ intro avoid128
+ change H≠128 at avoid128
+ have basic73:=claim.plainB
+ clear claim
+ have claim:=basic73
  have paid:=Point39.beginP53 t H (spatialDegree R) (B.den.natDegree:ℤ)
    (spatialDegree (nativeDeterminantValue p q r)) U ((alphaY (C A.eta) B.num B.den).natDegree:ℤ)
    ((D.n0+D.n1:ℕ):ℤ) (D.n1:ℤ) (D.n3:ℤ) _ _ _ _ _ _ _ _ (cut.natDegree:ℤ) (pole.natDegree:ℤ) (rebate49 D cut pole:ℤ) (by positivity) (by positivity) hdK hc_cap hlog_le0 hsum_R_mul hlow_sum
@@ -625,7 +636,6 @@ theorem native_terminal_wall1_window_global_P45
     have w:=claim
     rw[heq] at w
     exact Point39.ledgerF65_of w.plain (by positivity) (by positivity) (by positivity))
- dsimp only
  rcases paid with src|lo
  ·left
   have heq:min H 2048=16:=by omega
@@ -637,7 +647,7 @@ theorem native_terminal_wall1_window_global_P45
  right
  have levels:=(Point39.choose53 j H rfl lo).1
  right
- refine ⟨.f,min H 2048,by decide,levels,(fun h=>by cases h),?_⟩
+ refine ⟨.f,min H 2048,by decide,levels,(fun _=>by omega),(fun h=>by cases h),?_⟩
  unfold U at claim
  push_cast at claim ⊢
  exact ⟨claim.plain, fun _ => claim⟩

@@ -1,8 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfGradedShearLine6407
 import Mathlib.Algebra.BigOperators.Intervals
-
 set_option linter.all false
-
+set_option Elab.async false
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6407HomogeneousShear
 section

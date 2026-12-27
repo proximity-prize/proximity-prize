@@ -1,9 +1,8 @@
 import ProximityPrize.SubmissionBinaryLower.PrefixLatticeBudget6407
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.Algebra.Polynomial.Taylor
-
 set_option linter.all false
-
+set_option Elab.async false
 section
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
