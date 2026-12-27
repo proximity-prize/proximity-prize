@@ -24,13 +24,20 @@ def EdgeRange70 (H y m:ℤ):Prop :=
    (H=512 ∧ 4096≤y) ∨
    (H=1024 ∧ 2048≤y ∧ y≤2048 ∧ 1*m≤1+0*y) ∨
    (1024≤H ∧ 4096≤y)
-structure EdgeLedger70 (x:ℕ→ℚ) (h H y m:ℤ) (db dp:ℕ) : Prop where
+structure EdgeLedger70 (x:ℕ→ℚ) (h H y m:ℤ) (db dp:ℕ) (fund:ℚ) : Prop where
  due: ∀ q:EdgeRate70,q.Good h →
    ∃ i b v k r e w g a z0 c d bn:ℤ,∃ z:ℚ,
    Account x z i b v k r e w g a z0 c ∧
    d≤ -h ∧
    8*(bn:ℚ)≤6*(x 18-x 19)+yDegree x ∧
    q.due db dp≤q.k*k+q.r*(2*r+e)+q.e*e+q.g*g+q.i*i+q.v*v+q.d*d+q.m*m+q.c*c+q.x*bn
+ due72: ∀ (q:EdgeRate70) (p:ℤ),q.Good72 p h →
+   ∃ i b v k r e w g a z0 c d bn cash:ℤ,∃ z:ℚ,
+   Account x z i b v k r e w g a z0 c ∧
+   d≤ -h ∧
+   8*(bn:ℚ)≤6*(x 18-x 19)+yDegree x ∧
+   (cash:ℚ)≤fund ∧
+   q.due db dp≤q.k*k+q.r*(2*r+e)+q.e*e+q.g*g+q.i*i+q.v*v+q.d*d+q.m*m+q.c*c+q.x*bn+p*cash
  yd:(y:ℚ)=yDegree x
  hh:H=4*h
  ht:2*H≤y

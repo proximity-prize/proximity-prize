@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.EvenLocal72
 import ProximityPrize.SubmissionBinaryLower.Root67
 import ProximityPrize.SubmissionBinaryLower.PayD53
 
@@ -53,15 +54,16 @@ theorem evenSite {kind:TerminalSiteKind} {n:TerminalPointNumbers} {b c P:ℤ}
   exact Or.inr ⟨we,wu,pay,gp⟩
  obtain ⟨one,_,ww,_⟩:=corner
  omega
-def EvenRow47 (A0 A1 V D0 U F W AA C0:ℤ) (x:ℕ→ℚ) (z cost:ℚ):Prop:=
+def EvenRow47 (A0 A1 V D0 U F W AA C0 GG:ℤ) (x:ℕ→ℚ) (z cost:ℚ):Prop:=
  V*x 6-A0*(x 4+x 5)+A1*x 5≤D0*(x 10/2)+U*uDegree x-W*(qDegree x-x 14)-
-  F*yDegree x+AA*(x 8-z)+C0*((qDegree x-524288)+yDegree x/4)+cost
+  F*yDegree x+AA*(x 8-z)+C0*((qDegree x-524288)+yDegree x/4)+cost-GG*qDegree x
 abbrev EvenSmall51 (x:ℕ→ℚ) (z:ℚ):Prop:=
- (yDegree x ≤ 13520 ∧ EvenRow47 11472 0 11038 4829 4204 3354 5454 967 1875 x z
-    (4038*((2097152+199*yDegree x)/448))) ∨
- (13520 ≤ yDegree x ∧ EvenRow47 11472 0 11038 4829 4204 6533 5454 967 1875 x z
-    (7217*((2097152+133*yDegree x)/320))) ∨
- (31600 ≤ yDegree x ∧ EvenRow47 365 (-70) 410 176 163 287 189 13 39 x z 0)
+ EvenRow47 5 (-1) 6 2 3 2 3 0 2 0 x z 0 ∨
+ (yDegree x ≤ 13520 ∧ EvenRow47 49 (-5) 53 28 15 12 21 5 7 5 x z
+    (16*((2097152+199*yDegree x)/448))) ∨
+ (13520 ≤ yDegree x ∧ EvenRow47 49 (-5) 53 28 15 31 21 5 7 5 x z
+    (35*((2097152+133*yDegree x)/320))) ∨
+ (31600 ≤ yDegree x ∧ EvenRow47 23 (-3) 26 13 8 12 10 1 2 2 x z 0)
 theorem even_floor47 (input:NativeInputs A r) (j:ℕ) (J e:K[X])
   (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j)):
   let x:=terminalCoordinates A B r
@@ -84,30 +86,32 @@ def EvenPowers47 (data:A.TerminalData B r) (j:ℕ):Prop:=
   ((2^j:ℕ):ℤ)∣2*(n.secondDenominator+n.determinantRoot-
    (2*n.terminalDenominator+n.finalSource)+(n.secondNumerator-n.firstDirection))
 theorem even_global47 (data:A.TerminalData B r) (input:NativeInputs A r)
-  (j:ℕ) (level:((2^j:ℕ):ℤ)=8∨16≤((2^j:ℕ):ℤ))
+  (level:((2^4:ℕ):ℤ)=8∨16≤((2^4:ℕ):ℤ))
   (J e:K[X]) (Jn:J≠0) (en:e≠0) (df:(J*e).derivative≠0)
-  (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j))
-  (hpower:EvenPowers47 data j)
-  (A0 A1 V D0 U F W AA C0:ℤ)
+  (gPow:A.secondG B=J^(2^4)) (dPow:B.den=e^(2^4))
+  (hpower:EvenPowers47 data 4)
+  (f:EL) (fn:f≠0) (hf:rho data=f^8) (active:Bool) (flag:active=true ↔ rationalDerivative f≠0)
+  (A0 A1 V D0 U F W AA C0 GG DD:ℤ) (hD:0≤DD) (off:active=false → DD=0)
   (hA:0≤A0) (hC:0≤C0)
   (M:ℤ) (cost:ℚ)
   (mb:∀sites:Finset L,(M:ℚ)*B6444Jet.Mass (A.secondG B) (alphaY (C A.eta) B.num B.den) sites ≤ cost)
-  (pay: ∀ {i b v k t y w a G c:ℤ},
-    AstraLog6430.EvenSite47 ((2^j:ℕ):ℤ) i b v k t y w a G c →
-     V*v-A0*i+A1*b≤D0*k+U*t-W*w-F*y+AA*(a-a%2)+C0*c+M*(if 0<G then y else 0)):
-  EvenRow47 A0 A1 V D0 U F W AA C0 (terminalCoordinates A B r)
+  (pay: ∀ {i b v k t y w a G c Ld:ℤ},
+    EvenSlot72 active i b v k t y w a G c Ld →
+     V*v-A0*i+A1*b≤D0*k+U*t-W*w-F*y+AA*(a-a%2)+C0*c+M*(if 0<G then y else 0)-GG*G+DD*Ld):
+  EvenRow47 A0 A1 V D0 U F W AA C0 GG (terminalCoordinates A B r)
    ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ) cost:=by
- let H:=((2^j:ℕ):ℤ)
+ let H:=((2^4:ℕ):ℤ)
  let g:=ext (planeMap (A.secondG B))
  let rv:=ext R
  let k:=ext A.terminalK
  let d:=ext (A.terminalD B)
  let y:=ext (A.terminalY B)
  let lead:=planeMap (D.gj 2)
- let sites:Finset L:=
+ let logf:=rationalDerivative f/f
+ let sites:Finset L:= terminalSupport logf ∪ (
   ((((terminalSupport g ∪ terminalSupport rv) ∪ (terminalSupport k ∪ terminalSupport d)) ∪
    (terminalSupport y ∪ (alphaThreeSites D ∪ orderOneSites D))) ∪ terminalSupport (ext lead)) ∪
-   ((D.gj 2).map jK).roots.toFinset
+   ((D.gj 2).map jK).roots.toFinset)
  have sg:terminalSupport g ⊆ sites:=by intro x hx;simp[sites,hx]
  have sr:terminalSupport rv ⊆ sites:=by intro x hx;simp[sites,hx]
  have sk:terminalSupport k ⊆ sites:=by intro x hx;simp[sites,hx]
@@ -118,7 +122,7 @@ theorem even_global47 (data:A.TerminalData B r) (input:NativeInputs A r)
  have sa:terminalSupport (ext lead) ⊆ sites:=by intro x hx;simp[sites,hx]
  let odd (x:L):=ord x (ext lead)%2
  have osum:(∑ x∈sites,odd x)=((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ):=by
-  have h:=reduced_leading_degree_eq_odd_sum jK (D.gj 2) D.g2_ne_zero sites Finset.subset_union_right
+  have h:=reduced_leading_degree_eq_odd_sum jK (D.gj 2) D.g2_ne_zero sites (Finset.subset_union_right.trans Finset.subset_union_right)
   rw[h,Nat.cast_sum]
   apply Finset.sum_congr rfl
   intro x _
@@ -130,24 +134,24 @@ theorem even_global47 (data:A.TerminalData B r) (input:NativeInputs A r)
  have hpoint (x:L) (_:x∈sites):
    V*alphaThreeCredit D x-A0*squarePolarAllowance D x+A1*orderOneCredit D x ≤
     D0*ord x k+U*(2*ord x d+ord x y)-W*(ord x g-ord x rv)-F*ord x y +
-    AA*(ord x (ext lead)-odd x)+C0*terminalDerivativeCharge j J x+M*(if 0<ord x g then ord x y else 0):=by
+    AA*(ord x (ext lead)-odd x)+C0*terminalDerivativeCharge 4 J x+M*(if 0<ord x g then ord x y else 0)-GG*ord x g+DD*ord x logf:=by
   obtain ⟨kind,atSite⟩:=exists_terminalSiteAt D input.cap x
   obtain ⟨m,pr⟩:=data.point_rows input.p0 input.bn input.qn input.p2 input.q2 input.r2
    input.Tn input.norm input.width input.cap input.primitive x atSite
   obtain ⟨_,ai,av⟩:=atSite.site_values
   let n:=data.pointNumbers x m
   change TerminalPointRows kind n at pr
-  have hg:=terminal_power_order j J Jn x
-  have hz:=terminal_power_order j e en x
+  have hg:=terminal_power_order 4 J Jn x
+  have hz:=terminal_power_order 4 e en x
   dsimp only at hg hz
   rw[← gPow] at hg
   rw[← dPow] at hz
   have hGdiv:H∣n.secondNumerator:=Int.dvd_iff_emod_eq_zero.mpr hg.2.1
   have hzdiv:H∣n.secondDenominator:=Int.dvd_iff_emod_eq_zero.mpr hz.2.1
-  have hc:terminalDerivativeCharge j J x=n.secondNumerator-H*((n.secondNumerator/H)%2):=by
-   change terminalDerivativeCharge j J x =
+  have hc:terminalDerivativeCharge 4 J x=n.secondNumerator-H*((n.secondNumerator/H)%2):=by
+   change terminalDerivativeCharge 4 J x =
     ord x (ext (planeMap (A.secondG B)))-H*(ord x (ext (planeMap (A.secondG B)))/H % 2)
-   have hd':((2^j:ℕ):ℤ)∣ord x (ext (planeMap (A.secondG B))):=hGdiv
+   have hd':((2^4:ℕ):ℤ)∣ord x (ext (planeMap (A.secondG B))):=hGdiv
    dsimp only[H]
    rw[hg.2.2.1,mul_sub,Int.mul_ediv_cancel' hd']
   have km:H∣2*(n.determinantRoot-(2*n.terminalDenominator+n.finalSource)+
@@ -160,14 +164,39 @@ theorem even_global47 (data:A.TerminalData B r) (input:NativeInputs A r)
     (n.secondNumerator-n.firstDirection))-2*n.secondDenominator by ring]
    exact dvd_sub h (dvd_mul_of_dvd_right hzdiv 2)
   rw[ai,av]
-  exact pay (evenSite pr (arithmetic_site data input atSite pr) level hGdiv hc km)
+  have es:=evenSite pr (arithmetic_site data input atSite pr) level hGdiv hc km
+  refine pay ⟨es,pr.second_numerator_nonneg,hc,?_⟩
+  split
+  ·rename_i act
+   rw[←ai,←av]
+   exact ⟨_,_,_,T60.flex_frame false data input 4 3 (by decide) (by decide) (by simp)
+    J e Jn en gPow dPow f (flag.mp act) hf x⟩
+  ·rename_i inactive
+   have df0:rationalDerivative f=0:=by by_contra ne;exact inactive (flag.mpr ne)
+   have fe:= (ratModel_root_relations f fn).2.2.2.2.2.1 df0 x
+   have hr:=rho_order data x m pr
+   dsimp only at hr
+   rw[hf,ord_pow x fn] at hr
+   push_cast at hr
+   change 16 ∣ n.secondDenominator at hzdiv
+   change 8*ord x f=n.secondDenominator+n.determinantRoot-
+    (2*n.terminalDenominator+n.finalSource)+(n.secondNumerator-n.firstDirection) at hr
+   change 16 ∣ n.determinantRoot-(2*n.terminalDenominator+n.finalSource)+(n.secondNumerator-n.firstDirection)
+   clear * - hzdiv hr fe
+   omega
+ have logs:DD*(∑ x∈sites,ord x logf)≤0:=by
+  by_cases act:active=true
+  ·rw[terminal_sum_degree logf sites Finset.subset_union_left]
+   exact mul_nonpos_of_nonneg_of_nonpos hD ((terminal_log_degree fn (flag.mp act)).trans (by decide))
+  rw[off (Bool.eq_false_iff.mpr act)]
+  simp
  have sum:=Finset.sum_le_sum hpoint
  simp only[Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,
   terminal_sum_degree g sites sg,terminal_sum_degree rv sites sr,terminal_sum_degree k sites sk,
   terminal_sum_degree d sites sd,terminal_sum_degree y sites sy,sum_three_credit D input.cap sites sv,
   sum_one_credit D sites sb,osum,asum] at sum
  have low:=mul_le_mul_of_nonneg_left (sum_allowance_le D sites) hA
- have charge:=mul_le_mul_of_nonneg_left (second_ratio_even_root_cap_tight A B j J e Jn en df gPow dPow sites) hC
+ have charge:=mul_le_mul_of_nonneg_left (second_ratio_even_root_cap_tight A B 4 J e Jn en df gPow dPow sites) hC
  obtain ⟨hg,hk,hy,hr,hd⟩:=wall1_global_degrees data input.bn input.qn input.q2 input.width
  change spatialDegree g=_ at hg
  change 2*spatialDegree k=_ at hk
@@ -184,9 +213,9 @@ theorem even_global47 (data:A.TerminalData B r) (input:NativeInputs A r)
    4*W*(524288+(B.den.natDegree:ℤ)-spatialDegree R)-
    4*F*(alphaY (C A.eta) B.num B.den).natDegree+
    4*AA*(((D.gj 2).natDegree:ℤ)-((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ))+
-   C0*(4*(B.den.natDegree:ℤ)+(alphaY (C A.eta) B.num B.den).natDegree)+4*M*hits:=by
+   C0*(4*(B.den.natDegree:ℤ)+(alphaY (C A.eta) B.num B.den).natDegree)+4*M*hits-4*GG*(524288+(B.den.natDegree:ℤ)):=by
   unfold hits
-  linarith only[sum,low,charge,congrArg (D0*·) hk,congrArg (U*·) hd]
+  linarith only[sum,low,charge,logs,congrArg (D0*·) hk,congrArg (U*·) hd]
  have qRow:=Int.cast_le (R:=ℚ).mpr row
  push_cast at qRow
  rw[denominator_coordinate (A:=A) (B:=B) (r:=r),
@@ -204,8 +233,8 @@ set_option maxHeartbeats 2000000
 set_option maxRecDepth 8000
 theorem even_cut47 {x:ℕ→ℚ} {z:ℚ} (row:DegreeRows x)
   (hz:z≤x 8)
-  (short39:1000*x 1+1302*(2*x 4+x 5)≤314720000+1197*x 6)
-  (tight42:1000*x 1+1317*(x 4+x 5)≤317739000+1145*x 6)
+  (short39:1000*x 1+1300*(2*x 4+x 5)≤315250000+1197*x 6)
+  (tight42:1000*x 1+1317*(x 4+x 5)≤318450000+1145*x 6)
   (cf:StableGuard63 x z) (e8:eighthGuard64 x z) (nx:0≤x 20)
   (cases:(wall1RowIII x∧lossEven72 x∧wall1Correction x∧EvenSmall51 x z)):
   terminalPrices x z:=by
@@ -239,14 +268,17 @@ theorem even_cut47 {x:ℕ→ℚ} {z:ℚ} (row:DegreeRows x)
   obtain ⟨objD,objL,objE⟩:=fail
   rcases disj with cc | ⟨c,p,bb⟩
   ·unfold EvenSmall51 EvenRow47 qDegree uDegree yDegree at row
-   rcases row with ⟨hy,hrow⟩|⟨hy,hrow⟩|⟨hy,hrow⟩
-   ·linarith only[n0,n3,p8,p9,p10,p11,p13,p15,p16,odd,le,cc,hy,hrow,c4,cf.cross3]
-   ·linarith only[n0,n3,p8,p9,p10,p11,p13,p15,p16,odd,le,cc,hy,hrow,c4,cf.cross3]
-   ·linarith only[cf.short41b,cf.cross13,cf.cross15,n0,n3,p8,p9,p10,p11,p13,p15,p16,odd,cc,hy,hrow]
+   rcases row with hrow|⟨hy,hrow⟩|⟨hy,hrow⟩|⟨hy,hrow⟩
+   ·linarith only[n0,n1,p8,p9,p10,p11,p13,p14,p15,p16,odd,cc,cf.wr72,hrow]
+   ·linarith only[c4,n0,n1,n3,p8,p9,p10,p11,p13,p14,p15,p16,odd,cc,cf.cross3,hrow]
+   ·linarith only[c4,n0,n1,n3,p8,p9,p10,p11,p13,p15,p16,odd,cc,hy,cf.cross3,hrow]
+   ·linarith only[c4,n0,n1,n3,p9,p10,p11,p13,p15,p16,p17,cc,hy,cf.short41b,hrow]
   ·unfold terminalSmall.Predicate33 at c
    unfold terminalSmall.Predicate35 at p
    unfold EvenSmall51 EvenRow47 qDegree uDegree yDegree at row
-   rcases row with ⟨hy,hrow⟩|⟨hy,hrow⟩|⟨hy,hrow⟩
-   ·linarith only[n0,n3,p8,p9,p10,p11,p12,p13,p15,p16,p17,le,c,p,bb,hy,hrow,c4,cf.cross3]
-   ·linarith only[n0,n3,p8,p9,p10,p11,p12,p13,p15,p16,p17,le,c,p,bb,hy,hrow,c4,cf.cross3]
-   ·linarith only[cf.short41b,cf.cross13,cf.cross15,n0,n3,p9,p10,p11,p12,p13,p15,p16,c,p,bb,hy,hrow]
+   rcases row with hrow|⟨hy,hrow⟩|⟨hy,hrow⟩|⟨hy,hrow⟩
+   ·linarith only[n0,n1,p8,p9,p11,p12,p14,p16,odd,c,p,bb,cf.wr72,hrow]
+   ·linarith only[c4,n0,n1,n3,p8,p9,p10,p13,p14,p15,p16,p17,c,p,bb,cf.cross3,hrow]
+   ·linarith only[c4,n0,n1,n3,p9,p10,p11,p13,p15,p16,p17,c,p,bb,hy,cf.cross3,hrow]
+   ·linarith only[c4,n0,n1,n3,p9,p10,p11,p15,p16,p17,c,p,bb,hy,cf.short41b,hrow]
+end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
