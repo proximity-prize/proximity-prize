@@ -3,6 +3,7 @@ import ProximityPrize.SubmissionBinaryLower.BoostArithmeticQ62
 import ProximityPrize.SubmissionBinaryLower.BoostArithmeticI62
 import ProximityPrize.SubmissionBinaryLower.BoostArithmeticK62
 import ProximityPrize.SubmissionBinaryLower.CpBonus61
+set_option Elab.async false
 
 set_option linter.all false
 

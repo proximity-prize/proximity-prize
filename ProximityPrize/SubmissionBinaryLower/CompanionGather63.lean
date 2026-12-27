@@ -14,24 +14,29 @@ import ProximityPrize.SubmissionBinaryLower.CompanionNqFourthRoot68
 import ProximityPrize.SubmissionBinaryLower.CompanionNrFlat68
 import ProximityPrize.SubmissionBinaryLower.CompanionPbPlus67
 import ProximityPrize.SubmissionBinaryLower.CompanionHaXPlus67
-import ProximityPrize.SubmissionBinaryLower.CompanionEa64
+import ProximityPrize.SubmissionBinaryLower.CompanionEa66
 import ProximityPrize.SubmissionBinaryLower.CompanionPb66
 import ProximityPrize.SubmissionBinaryLower.CompanionNr66
 import ProximityPrize.SubmissionBinaryLower.CompanionNq66
 import ProximityPrize.SubmissionBinaryLower.CompanionQa65
-import ProximityPrize.SubmissionBinaryLower.CompanionEb64
+import ProximityPrize.SubmissionBinaryLower.CompanionEa65
+import ProximityPrize.SubmissionBinaryLower.CompanionEb65
 import ProximityPrize.SubmissionBinaryLower.CompanionHaX65
 import ProximityPrize.SubmissionBinaryLower.CompanionFourM65
 import ProximityPrize.SubmissionBinaryLower.CompanionFourU65
-import ProximityPrize.SubmissionBinaryLower.CompanionEight67
+import ProximityPrize.SubmissionBinaryLower.CompanionEightF64
+import ProximityPrize.SubmissionBinaryLower.CompanionEightB64
+import ProximityPrize.SubmissionBinaryLower.CompanionEightQ64
 import ProximityPrize.SubmissionBinaryLower.CompanionHaX64
 import ProximityPrize.SubmissionBinaryLower.CompanionFourM64
+import ProximityPrize.SubmissionBinaryLower.CompanionEa64
 import ProximityPrize.SubmissionBinaryLower.CompanionHb64
 import ProximityPrize.SubmissionBinaryLower.CompanionFourM63
 import ProximityPrize.SubmissionBinaryLower.CompanionFourU63
 import ProximityPrize.SubmissionBinaryLower.CompanionHb63
 import ProximityPrize.SubmissionBinaryLower.CompanionQb63
 import ProximityPrize.SubmissionBinaryLower.CompanionTilt63
+set_option Elab.async false
 
 set_option linter.all false
 
@@ -524,7 +529,7 @@ theorem collect63 {D:KerD45Data} {s:KerD45Syzygy D}
     (Rn:R≠0) (Tn:T≠0) (Φn:A.secondPhi B≠0)
     (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
      (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<516681)
+    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<518751)
     (cap: ∀ i,D.k i≤3)
     (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
      D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -693,7 +698,7 @@ theorem collect63 {D:KerD45Data} {s:KerD45Syzygy D}
      0≤grade64 c flag active (val x) (-ord x (ext u)) (pole x) (ord x (ext a)) (ord x (ext B.next))
       (ord x (ext A.layer.next)) (odd x) (squarePolarAllowance D x) (b x) (ord x (ext den))
       (ord x (ext A.P)) (ord x (ext R)) (alphaThreeCredit D x) (ord x (ext T)) (ord x v) (ord x w) (ord x extra) (fee64 D x):=by
-    obtain ⟨e,m,π₀,me,_,rw₀⟩:=site64 A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive x j
+    obtain ⟨e,m,π₀,me,_,_,rw₀⟩:=site64 A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive x j
     rw[pn]
     refine charge64 rw₀ (prior A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive x j) ?_ (by unfold fee64;split <;> decide) ?_
     ·dsimp only[val]
@@ -712,7 +717,7 @@ theorem collect63 {D:KerD45Data} {s:KerD45Syzygy D}
      0≤grade65 c flag active (val x) (-ord x (ext u)) (pole x) (ord x (ext a)) (ord x (ext B.next))
       (ord x (ext A.layer.next)) (odd x) (squarePolarAllowance D x) (b x) (ord x (ext den))
       (ord x (ext A.P)) (ord x (ext R)) (alphaThreeCredit D x) (ord x (ext T)) (ord x v) (ord x w) (ord x extra) (fee64 D x):=by
-    obtain ⟨e,m,π₀,me,_,rw₀⟩:=site64 A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive x j
+    obtain ⟨e,m,π₀,me,_,_,rw₀⟩:=site64 A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive x j
     rw[pn]
     refine charge65 rw₀ (prior A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive x j) ?_ (by unfold fee64;split <;> decide) ?_
     ·dsimp only[val]
@@ -731,7 +736,7 @@ theorem collect63 {D:KerD45Data} {s:KerD45Syzygy D}
      0≤grade66 c flag active (val x) (-ord x (ext u)) (pole x) (ord x (ext a)) (ord x (ext B.next))
       (ord x (ext A.layer.next)) (odd x) (squarePolarAllowance D x) (b x) (ord x (ext den))
       (ord x (ext A.P)) (ord x (ext R)) (alphaThreeCredit D x) (ord x (ext T)) (ord x v) (ord x w) (ord x extra) (fee64 D x):=by
-    obtain ⟨e,m,π₀,me,local66,rw₀⟩:=site64 A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive x j
+    obtain ⟨e,m,π₀,me,local66,_,rw₀⟩:=site64 A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive x j
     rw[pn]
     refine charge66 rw₀ (prior A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive x j) ?_ local66 (by unfold fee64;split <;> decide) ?_
     ·dsimp only[val]
@@ -750,7 +755,7 @@ theorem collect63 {D:KerD45Data} {s:KerD45Syzygy D}
      0≤grade66b c flag active (val x) (-ord x (ext u)) (pole x) (ord x (ext a)) (ord x (ext B.next))
       (ord x (ext A.layer.next)) (odd x) (squarePolarAllowance D x) (b x) (ord x (ext den))
       (ord x (ext A.P)) (ord x (ext R)) (alphaThreeCredit D x) (ord x (ext T)) (ord x v) (ord x w) (ord x extra) (fee64 D x):=by
-    obtain ⟨e,m,π₀,me,local66,rw₀⟩:=site64 A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive x j
+    obtain ⟨e,m,π₀,me,local66,_,rw₀⟩:=site64 A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive x j
     rw[pn]
     refine charge66b rw₀ (prior A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive x j) ?_ local66 (by unfold fee64;split <;> decide) ?_
     ·dsimp only[val]
@@ -769,7 +774,7 @@ theorem collect63 {D:KerD45Data} {s:KerD45Syzygy D}
      0≤grade67b c flag active (val x) (-ord x (ext u)) (pole x) (ord x (ext a)) (ord x (ext B.next))
       (ord x (ext A.layer.next)) (odd x) (squarePolarAllowance D x) (b x) (ord x (ext den))
       (ord x (ext A.P)) (ord x (ext R)) (alphaThreeCredit D x) (ord x (ext T)) (ord x v) (ord x w) (ord x extra) (fee64 D x):=by
-    obtain ⟨e,m,π₀,me,local66,rw₀⟩:=site64 A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive x j
+    obtain ⟨e,m,π₀,me,local66,_,rw₀⟩:=site64 A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive x j
     rw[pn]
     refine charge67b rw₀ (prior A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive x j) ?_ local66 (by unfold fee64;split <;> decide) ?_
     ·dsimp only[val]
@@ -789,7 +794,7 @@ theorem collect63 {D:KerD45Data} {s:KerD45Syzygy D}
       0≤grade67 c flag flat (val x) (-ord x (ext u)) (pole x) (ord x (ext a)) (ord x (ext B.next))
        (ord x (ext A.layer.next)) (odd x) (squarePolarAllowance D x) (b x) (ord x (ext den))
        (ord x (ext A.P)) (ord x (ext R)) (alphaThreeCredit D x) (ord x (ext T)) (ord x v) (ord x w) (ord x extra) (ord x charge):=by
-     obtain ⟨e,m,π₀,me,local66,rw₀⟩:=site64 A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive x j
+     obtain ⟨e,m,π₀,me,local66,_,rw₀⟩:=site64 A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive x j
      rw[pn]
      refine charge67 (active:=active) rw₀ (prior A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive x j) ?_ local66 ?_ (at67 x).1 (show 0≤fee64 D x by unfold fee64;split <;> decide) ?_
      ·dsimp only[val]
@@ -811,7 +816,7 @@ theorem collect63 {D:KerD45Data} {s:KerD45Syzygy D}
        0≤grade68 c flag flat pure (val x) (-ord x (ext u)) (pole x) (ord x (ext a)) (ord x (ext B.next))
         (ord x (ext A.layer.next)) (odd x) (squarePolarAllowance D x) (b x) (ord x (ext den))
         (ord x (ext A.P)) (ord x (ext R)) (alphaThreeCredit D x) (ord x (ext T)) (ord x v) (ord x w) (ord x extra) (ord x charge):=by
-      obtain ⟨e,m,π₀,me,local66,rw₀⟩:=site64 A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive x j
+      obtain ⟨e,m,π₀,me,local66,_,rw₀⟩:=site64 A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive x j
       rw[pn]
       refine charge68 (active:=active) rw₀ (prior A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive x j) ?_ local66 ?_ ⟨(at67 x).1,fun e=>((at67 x).2 (Or.inl e)).1⟩ (show 0≤fee64 D x by unfold fee64;split <;> decide) ?_
       ·dsimp only[val]
@@ -833,7 +838,7 @@ theorem collect63 {D:KerD45Data} {s:KerD45Syzygy D}
         0≤grade69 c flag flat pure fine even (val x) (-ord x (ext u)) (pole x) (ord x (ext a)) (ord x (ext B.next))
          (ord x (ext A.layer.next)) (odd x) (squarePolarAllowance D x) (b x) (ord x (ext den))
          (ord x (ext A.P)) (ord x (ext R)) (alphaThreeCredit D x) (ord x (ext T)) (ord x v) (ord x w) (ord x extra) (ord x charge) (fee64 D x) (ord x cost2):=by
-       obtain ⟨e,m,π₀,me,local66,rw₀⟩:=site64 A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive x j
+       obtain ⟨e,m,π₀,me,local66,_,rw₀⟩:=site64 A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive x j
        rw[pn]
        refine charge69 (active:=active) rw₀ (prior A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive x j) ?_ local66 ?_ (at67 x) (show 0≤fee64 D x by unfold fee64;split <;> decide) ?_ (at2 x)
        ·dsimp only[val]
@@ -855,7 +860,7 @@ theorem collect63 {D:KerD45Data} {s:KerD45Syzygy D}
          0≤grade70 c flag flat pure fine even (val x) (-ord x (ext u)) (pole x) (ord x (ext a)) (ord x (ext B.next))
           (ord x (ext A.layer.next)) (odd x) (squarePolarAllowance D x) (b x) (ord x (ext den))
           (ord x (ext A.P)) (ord x (ext R)) (alphaThreeCredit D x) (ord x (ext T)) (ord x v) (ord x w) (ord x extra) (ord x charge) (fee64 D x) (ord x cost2):=by
-        obtain ⟨e,m,π₀,me,local66,rw₀⟩:=site64 A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive x j
+        obtain ⟨e,m,π₀,me,local66,_,rw₀⟩:=site64 A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive x j
         rw[pn]
         refine charge70 (active:=active) rw₀ (prior A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive x j) ?_ local66 ?_ (at67 x) (show 0≤fee64 D x by unfold fee64;split <;> decide) ?_ (at2 x)
         ·dsimp only[val]
@@ -877,9 +882,9 @@ theorem collect63 {D:KerD45Data} {s:KerD45Syzygy D}
          0≤grade71 c flag flat pure fine even alt (val x) (-ord x (ext u)) (pole x) (ord x (ext a)) (ord x (ext B.next))
           (ord x (ext A.layer.next)) (odd x) (squarePolarAllowance D x) (b x) (ord x (ext den))
           (ord x (ext A.P)) (ord x (ext R)) (alphaThreeCredit D x) (ord x (ext T)) (ord x v) (ord x w) (ord x extra) (ord x charge) (fee64 D x) (ord x cost2):=by
-        obtain ⟨e,m,π₀,me,local66,rw₀⟩:=site64 A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive x j
+        obtain ⟨e,m,π₀,me,local66,hard72,rw₀⟩:=site64 A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive x j
         rw[pn]
-        refine charge71 (active:=active) rw₀ (prior A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive x j) ?_ local66 ?_ (at67 x) (show 0≤fee64 D x by unfold fee64;split <;> decide) ?_ (at2 x)
+        refine charge71 (active:=active) rw₀ (prior A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive x j) ?_ local66 ?_ (at67 x) hard72 (show 0≤fee64 D x by unfold fee64;split <;> decide) ?_ (at2 x)
         ·dsimp only[val]
          rw[sub_add_cancel]
          exact info x

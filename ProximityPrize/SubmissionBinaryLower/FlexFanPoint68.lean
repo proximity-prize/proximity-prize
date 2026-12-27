@@ -1,6 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.FlexFanInputs68
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 section
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 4600
@@ -151,8 +151,8 @@ theorem heavyQuote62 {d w b D:ℕ} (hd:D≤d) (dp:0<d) (q:(D=1∧d=1∧w≤4)∨
   (fd:f.natDegree≤5) (fp:f.map (evalRingHom 0)≠0)
   (pay:∀i,X^(a i)∣form f 5 (P i) (Q i))
   (peak:Prop) (test:d=1→¬peak→Trial f 5 P Q p 4∨Trial H 4 P Q p 3) (third:d=3→Trial f 5 P Q p 4):
-  scope60 h B e P Q a p 0≤(if d=1∧peak then (if e=14 then 273/8 else 37) else (if e=13 then 45/2 else if e=14 then 21 else 27)*(d:ℝ))-
-    (if 3≤d then (if e=13 then 45/2 else if e=14 then 21 else 27)/3*4 else if d=2∧w=2 then (if e=13 then 45/2 else if e=14 then 21 else 27) else 0):=by
+  scope60 h B e P Q a p 0≤(if d=1∧peak then (if e=14 then 37 else 37) else (if e=13 then 21 else if e=14 then 21 else 27)*(d:ℝ))-
+    (if 3≤d then (if e=13 then 21 else if e=14 then 21 else 27)/3*4 else if d=2∧w=2 then (if e=13 then 21 else if e=14 then 21 else 27) else 0):=by
  obtain ⟨_,eq,rc⟩:=v.reduce fac
  have pos (i:I):0<capW a p 0 1 i:=by unfold capW;omega
  have pm (i:I):p i≤capW a p 0 1 i:=by unfold capW capV;omega
@@ -178,12 +178,12 @@ theorem heavyQuote62 {d w b D:ℕ} (hd:D≤d) (dp:0<d) (q:(D=1∧d=1∧w≤4)∨
    have h:=paid (zFlex60 e/Fintype.card I) 1
    rw[dz] at h
    interval_cases e<;>norm_num[zFlex60,etaFlex60,big] at h hr ⊢<;>linarith only[h,b4,hr,rn,ar,hz]
-  have h:=paid (zFlex60 e/Fintype.card I) (if e=13 then 3/2 else if e=14 then 393/250 else 89/50)
+  have h:=paid (zFlex60 e/Fintype.card I) (if e=13 then 3/2 else if e=14 then 1623/1000 else 89/50)
   rw[dz] at h
   have h4:A≤4:=hu.trans (by exact_mod_cast l)
   interval_cases e<;>norm_num[zFlex60,etaFlex60,big] at h hr ⊢<;>linarith only[h,h4,ar,hz,hr,tu]
  rcases l with ⟨rfl,rfl⟩|l
- ·have h:=paid (zFlex60 e/Fintype.card I) (if e=13 then 221/100 else 139/50)
+ ·have h:=paid (zFlex60 e/Fintype.card I) (if e=13 then 221/100 else if e=14 then 2623/1000 else 139/50)
   rw[dz] at h
   interval_cases e<;>norm_num[zFlex60,etaFlex60] at h hu hr ⊢<;>linarith only[h,hu,ar,hz,hr,tu]
  obtain ⟨l,not2⟩:=l
@@ -211,7 +211,14 @@ theorem heavyQuote62 {d w b D:ℕ} (hd:D≤d) (dp:0<d) (q:(D=1∧d=1∧w≤4)∨
   have hi14:(if e=14 then (4:ℝ) else 3)≤D:=by split<;>exact_mod_cast (by omega)
   interval_cases e<;>norm_num[zFlex60,etaFlex60] at h ⊢<;> (first | linarith only[h,ar,hr,dr,dt,dn3,rn] | (rw[if_pos rfl] at hi14;linarith only[h,ar,hr,dr,dt,dn3,rn,hi14]))
  rw[if_neg dl]
- interval_cases e<;>norm_num[zFlex60,etaFlex60] at h ⊢<;>linarith only[h,ar,hr,dr,dt,nn,rn]
+ by_cases he:e=14
+ ·have hl:D=2:=by omega
+  subst D e
+  have b:=paid (zFlex60 14/Fintype.card I) (2623/1000)
+  rw[dz] at b
+  norm_num[zFlex60,etaFlex60] at b hr ⊢
+  linarith only[b,ar,hr,tu,rn,hz]
+ interval_cases e<;>norm_num[zFlex60,etaFlex60] at h ⊢<;> (first | contradiction | linarith only[h,ar,hr,dr,dt,nn,rn])
 /-- A reduced direction outside the cubic contact locus has a trial of order two. -/
 theorem slopeTwo63 {a b c:L[X]} {x:L} (src:h=C a*X^4+C b*X^2+C c)
  (thin:X^1∣b→¬X^3∣h.eval (C x)):

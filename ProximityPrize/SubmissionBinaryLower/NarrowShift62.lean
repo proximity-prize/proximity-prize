@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.NarrowPrefix67
 import ProximityPrize.SubmissionBinaryLower.WallMass12868
+set_option Elab.async false
 
 set_option linter.all false
 

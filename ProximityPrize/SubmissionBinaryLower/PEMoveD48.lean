@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.EDApplyFast47
 import ProximityPrize.SubmissionBinaryLower.ScoreSiteE32x60
 import ProximityPrize.SubmissionBinaryLower.PEMoveP48
+set_option Elab.async false
 
 set_option linter.all false
 
@@ -62,17 +63,17 @@ theorem Point39.validLower16_64:ValidED47 16 3 (dSpec47 3) ⟨15272,17768,10804,
    omega
   norm_num[FarED47] at hY
   rcases hY with ⟨zax0,zax1⟩|⟨zax0,zax1⟩
-  ·rcases hfar (by clear * - zax0;omega) with d0x0|d0x0
+  ·rcases hfar (by clear * - zax0;omega) with q0|q0
    ·linarith
    ·linarith
-  ·rcases parity with d0x0|⟨d0x0,d0x1⟩|d0x0
-   ·rcases hcase with d1x0|d1x0
+  ·rcases parity with q0|⟨q0,q4⟩|q0
+   ·rcases hcase with q1|q1
     ·linarith
     ·linarith
-   ·rcases hcase with d1x0|d1x0
+   ·rcases hcase with q1|q1
     ·linarith
     ·linarith
-   ·rcases hcase with d1x0|d1x0
+   ·rcases hcase with q1|q1
     ·linarith
     ·linarith
  ·intro K r w G e v i a H c L xT yT b z q range b0 bi so src hz hG hkw hs3 hv3 hL0 hX0 hN
@@ -95,24 +96,24 @@ theorem Point39.validLower16_64:ValidED47 16 3 (dSpec47 3) ⟨15272,17768,10804,
   ·specialize eqn g0x0
    simp only[dSpec47] at eqn
    rcases eqn with ⟨wax0,wax1⟩|⟨wax0,wax1,wax2,wax3⟩|⟨wax0,wax1,wax2,wax3⟩|⟨wax0,wax1,wax2⟩
-   ·rcases nu with d0x0|d0x0
+   ·rcases nu with q0|q0
     ·linarith
     ·linarith
-   ·rcases nu with d0x0|d0x0
+   ·rcases nu with q0|q0
     ·linarith
     ·linarith
-   ·rcases nu with d0x0|d0x0
+   ·rcases nu with q0|q0
     ·linarith
     ·linarith
    ·linarith
   ·have y:=rest (by omega)
    simp only[dSpec47] at y
-   rcases nu with d0x0|d0x0
+   rcases nu with q0|q0
    ·linarith
    ·linarith
   ·have y:=rest (by omega)
    simp only[dSpec47] at y
-   rcases nu with d0x0|d0x0
+   rcases nu with q0|q0
    ·linarith
    ·linarith
  ·intro K r w G e v i a H c L xT yT b z q range b0 bi so src sv hz hmc hw hwr h2r h5 hmt hmt2 hmt3 ht h7
@@ -136,41 +137,41 @@ theorem Point39.validLower16_64:ValidED47 16 3 (dSpec47 3) ⟨15272,17768,10804,
    ·rcases (show w≤16 ∨ 17≤w from by omega) with gap0|gap0
     ·linarith only[g0x0,gap0,ha,hw,hwr]
     ·linarith only[b0,g0x0,gap0,hc,he1u,hv0,hvi,so,wax0,wax1,wax2]
-   ·rcases splitGap53 hp (by decide) (6) with d0x0|d0x0
+   ·rcases splitGap53 hp (by decide) (6) with q0|q0
     ·linarith
-    ·rcases step53 K (8) with d1x0|d1x0
+    ·rcases step53 K (8) with q1|q1
      ·linarith
      ·rcases (show w≤17 ∨ 18≤w from by omega) with gap0|gap0
       ·linarith only[b0,ext,g0x0,gap0,hL,ha,hc,hi,hwr,ie,wax0,wax1]
-      ·linarith only[b0,d1x0,ext,g0x0,gap0,hL,hc,hi,hwr,so,wax0,wax1]
-   ·rcases splitGap53 hp (by decide) (5) with d0x0|d0x0
+      ·linarith only[b0,q1,ext,g0x0,gap0,hL,hc,hi,hwr,so,wax0,wax1]
+   ·rcases splitGap53 hp (by decide) (5) with q0|q0
     ·linarith
-    ·rcases step53 i (0) with d1x0|d1x0
-     ·rcases splitGap53 hp (by decide) (6) with d2x0|d2x0
+    ·rcases step53 i (0) with q1|q1
+     ·rcases splitGap53 hp (by decide) (6) with q2|q2
       ·linarith
       ·linarith
      ·linarith
-   ·rcases step53 r (10) with d0x0|d0x0
+   ·rcases step53 r (10) with q0|q0
     ·linarith
-    ·rcases step53 w (21) with d1x0|d1x0
-     ·rcases splitGap53 hp (by decide) (5) with d2x0|d2x0
-      ·rcases step53 i (0) with d3x0|d3x0
+    ·rcases step53 w (21) with q1|q1
+     ·rcases splitGap53 hp (by decide) (5) with q2|q2
+      ·rcases step53 i (0) with q3|q3
        ·linarith
        ·linarith
-      ·rcases vcase with d3x0|⟨d3x0,d3x1,d3x2,d3x3⟩
+      ·rcases vcase with q3|⟨q3,q6,q7,q8⟩
        ·linarith
        ·linarith
-     ·rcases step53 (3*r-2*G) (2) with d2x0|d2x0
+     ·rcases step53 (3*r-2*G) (2) with q2|q2
       ·linarith
-      ·rcases splitGap53 hp (by decide) (5) with d3x0|d3x0
+      ·rcases splitGap53 hp (by decide) (5) with q3|q3
        ·linarith
        ·linarith
    ·linarith
    ·rcases h7 g0x0 wax0 with ⟨eq7,y7⟩|ge8
-    ·rcases vcase with d0x0|⟨d0x0,d0x1,d0x2,d0x3⟩
+    ·rcases vcase with q0|⟨q0,q4,q5,q9⟩
      ·rcases (show w≤21 ∨ 22≤w from by omega) with gap0|gap0
-      ·linarith only[d0x0,g0x0,gap0,hL,ha,hc,he1u,hi,hwr,wax0,y7]
-      ·linarith only[d0x0,g0x0,gap0,hL,hc,he0,hi,hwr,hy3,wax0,y7]
+      ·linarith only[q0,g0x0,gap0,hL,ha,hc,he1u,hi,hwr,wax0,y7]
+      ·linarith only[q0,g0x0,gap0,hL,hc,he0,hi,hwr,hy3,wax0,y7]
      ·linarith
     ·linarith
   ·have y:=hmt (by omega)
@@ -178,7 +179,7 @@ theorem Point39.validLower16_64:ValidED47 16 3 (dSpec47 3) ⟨15272,17768,10804,
    linarith
   ·have y:=hmt (by omega)
    simp only[dSpec47] at y
-   rcases hmt3 g0x0 with ⟨d0x0,_⟩|⟨d0x0,d0x1,d0x2⟩|d0x0
+   rcases hmt3 g0x0 with ⟨q0,_⟩|⟨q0,q4,q5⟩|q0
    ·linarith
    ·linarith
    ·linarith
@@ -239,17 +240,17 @@ theorem Point39.validUpper16_64:ValidED47 16 3 (dSpec47 3) ⟨35617,43779,23175,
    omega
   norm_num[FarED47] at hY
   rcases hY with ⟨zax0,zax1⟩|⟨zax0,zax1⟩
-  ·rcases hfar (by clear * - zax0;omega) with d0x0|d0x0
+  ·rcases hfar (by clear * - zax0;omega) with q0|q0
    ·linarith
    ·linarith
-  ·rcases parity with d0x0|⟨d0x0,d0x1⟩|d0x0
-   ·rcases hcase with d1x0|d1x0
+  ·rcases parity with q0|⟨q0,q4⟩|q0
+   ·rcases hcase with q1|q1
     ·linarith
     ·linarith
-   ·rcases hcase with d1x0|d1x0
+   ·rcases hcase with q1|q1
     ·linarith
     ·linarith
-   ·rcases hcase with d1x0|d1x0
+   ·rcases hcase with q1|q1
     ·linarith
     ·linarith
  ·intro K r w G e v i a H c L xT yT b z q range b0 bi so src hz hG hkw hs3 hv3 hL0 hX0 hN
@@ -272,13 +273,13 @@ theorem Point39.validUpper16_64:ValidED47 16 3 (dSpec47 3) ⟨35617,43779,23175,
   ·specialize eqn g0x0
    simp only[dSpec47] at eqn
    rcases eqn with ⟨wax0,wax1⟩|⟨wax0,wax1,wax2,wax3⟩|⟨wax0,wax1,wax2,wax3⟩|⟨wax0,wax1,wax2⟩
-   ·rcases nu with d0x0|d0x0
+   ·rcases nu with q0|q0
     ·linarith
     ·linarith
-   ·rcases nu with d0x0|d0x0
+   ·rcases nu with q0|q0
     ·linarith
     ·linarith
-   ·rcases nu with d0x0|d0x0
+   ·rcases nu with q0|q0
     ·linarith
     ·linarith
    ·rcases (show v≤0 ∨ 1≤v from by omega) with gap0|gap0
@@ -295,12 +296,12 @@ theorem Point39.validUpper16_64:ValidED47 16 3 (dSpec47 3) ⟨35617,43779,23175,
      ·linarith only[b0,g0x0,gap1,hc,he1u,hi,hs3,ie,so,wax0,wax2]
   ·have y:=rest (by omega)
    simp only[dSpec47] at y
-   rcases nu with d0x0|d0x0
+   rcases nu with q0|q0
    ·linarith
    ·linarith
   ·have y:=rest (by omega)
    simp only[dSpec47] at y
-   rcases nu with d0x0|d0x0
+   rcases nu with q0|q0
    ·linarith
    ·linarith
  ·intro K r w G e v i a H c L xT yT b z q range b0 bi so src sv hz hmc hw hwr h2r h5 hmt hmt2 hmt3 ht h7
@@ -322,36 +323,36 @@ theorem Point39.validUpper16_64:ValidED47 16 3 (dSpec47 3) ⟨35617,43779,23175,
    ·linarith
    ·linarith
    ·linarith
-   ·rcases splitGap53 hp (by decide) (6) with d0x0|d0x0
+   ·rcases splitGap53 hp (by decide) (6) with q0|q0
     ·linarith
-    ·rcases step53 K (8) with d1x0|d1x0
+    ·rcases step53 K (8) with q1|q1
      ·linarith
      ·linarith
-   ·rcases splitGap53 hp (by decide) (5) with d0x0|d0x0
+   ·rcases splitGap53 hp (by decide) (5) with q0|q0
     ·linarith
-    ·rcases step53 i (0) with d1x0|d1x0
-     ·rcases splitGap53 hp (by decide) (6) with d2x0|d2x0
+    ·rcases step53 i (0) with q1|q1
+     ·rcases splitGap53 hp (by decide) (6) with q2|q2
       ·linarith
       ·linarith
      ·linarith
-   ·rcases step53 r (10) with d0x0|d0x0
+   ·rcases step53 r (10) with q0|q0
     ·linarith
-    ·rcases step53 w (21) with d1x0|d1x0
-     ·rcases splitGap53 hp (by decide) (5) with d2x0|d2x0
-      ·rcases step53 i (0) with d3x0|d3x0
+    ·rcases step53 w (21) with q1|q1
+     ·rcases splitGap53 hp (by decide) (5) with q2|q2
+      ·rcases step53 i (0) with q3|q3
        ·linarith
        ·linarith
-      ·rcases vcase with d3x0|⟨d3x0,d3x1,d3x2,d3x3⟩
+      ·rcases vcase with q3|⟨q3,q6,q7,q8⟩
        ·linarith
        ·linarith
-     ·rcases step53 (3*r-2*G) (2) with d2x0|d2x0
+     ·rcases step53 (3*r-2*G) (2) with q2|q2
       ·linarith
-      ·rcases splitGap53 hp (by decide) (5) with d3x0|d3x0
+      ·rcases splitGap53 hp (by decide) (5) with q3|q3
        ·linarith
        ·linarith
    ·linarith
    ·rcases h7 g0x0 wax0 with ⟨eq7,y7⟩|ge8
-    ·rcases vcase with d0x0|⟨d0x0,d0x1,d0x2,d0x3⟩
+    ·rcases vcase with q0|⟨q0,q4,q5,q9⟩
      ·linarith
      ·linarith
     ·linarith
@@ -368,16 +369,16 @@ theorem Point39.validUpper16_64:ValidED47 16 3 (dSpec47 3) ⟨35617,43779,23175,
      linarith only[g0x0,g0x1,gap0,hL,he1u,hi,hwr,hy,mCase,va64,y]
   ·have y:=hmt (by omega)
    simp only[dSpec47] at y
-   rcases hmt3 g0x0 with ⟨d0x0,_⟩|⟨d0x0,d0x1,d0x2⟩|d0x0
+   rcases hmt3 g0x0 with ⟨q0,_⟩|⟨q0,q4,q5⟩|q0
    ·linarith
    ·rcases (show r-e≤30 ∨ 32≤r-e from by clear * - hp;omega) with gap0|gap0
     ·linarith only[g0x0,gap0,ha,he1u,hv0,hvi,hy3]
     ·rcases (show v≤0 ∨ 1≤v from by omega) with gap1|gap1
      ·rcases (show w≤64 ∨ 65≤w from by omega) with gap2|gap2
-      ·linarith only[d0x0,d0x1,g0x0,g0x1,gap0,gap1,gap2,hi,y]
-      ·linarith only[b0,d0x0,d0x1,g0x0,g0x1,gap0,gap2,he1u,hv0,so,y]
+      ·linarith only[q0,q4,g0x0,g0x1,gap0,gap1,gap2,hi,y]
+      ·linarith only[b0,q0,q4,g0x0,g0x1,gap0,gap2,he1u,hv0,so,y]
      ·obtain ⟨va64,vw64,vr64⟩:=hv1 (by clear * - hi hvi gap1;omega)
-      linarith only[d0x0,d0x1,g0x0,g0x1,gap1,he1u,hi,hwr,hy,va64,y]
+      linarith only[q0,q4,g0x0,g0x1,gap1,he1u,hi,hwr,hy,va64,y]
    ·linarith
   ·have y:=hmt (by omega)
    simp only[dSpec47] at y

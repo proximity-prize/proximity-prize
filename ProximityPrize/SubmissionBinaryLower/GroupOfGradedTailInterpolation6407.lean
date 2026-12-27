@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfWeightedResultant
+set_option Elab.async false
 
 set_option linter.all false
 

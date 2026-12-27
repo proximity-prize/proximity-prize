@@ -1,7 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.BetaLocal9aStep63
+set_option Elab.async false
 
 set_option linter.all false
-set_option Elab.async false
 
 namespace ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
 open B6407NativePlace.Jet60

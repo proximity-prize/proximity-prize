@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.JGrid53
 import ProximityPrize.SubmissionBinaryLower.TZH4New66
+set_option Elab.async false
 
 set_option linter.all false
 

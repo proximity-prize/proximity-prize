@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfTerminalJetRank9144
 set_option Elab.async false
+set_option linter.all false
 set_option maxHeartbeats 1200000
 namespace ProximityPrize.SubmissionBinaryLower.B6444Jet
 open Polynomial

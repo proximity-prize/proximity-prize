@@ -1,11 +1,14 @@
+import ProximityPrize.SubmissionBinaryLower.ExtraTilted72Part2
+import ProximityPrize.SubmissionBinaryLower.ExtraTilted72Part1
+import ProximityPrize.SubmissionBinaryLower.ExtraTilted72Part0
 import ProximityPrize.SubmissionBinaryLower.ExtraTilted71Part2
 import ProximityPrize.SubmissionBinaryLower.ExtraTilted71Part1
 import ProximityPrize.SubmissionBinaryLower.ExtraTilted71Part0
 import ProximityPrize.SubmissionBinaryLower.TiltedRows69Part0
 import ProximityPrize.SubmissionBinaryLower.TiltedRows69Part1
 import ProximityPrize.SubmissionBinaryLower.TiltedRows69Part2
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6410TiltedT3
 open B6401Params
@@ -82,7 +85,7 @@ theorem recovery_of_row {E:Type*} [Fintype E] (c:T3Cert) (W_F d2 dg d1:ℕ)
     ((c.dg:ℚ)*((W_F:ℚ)/(wY:ℚ)-(dStarEff:ℚ))+(dStarEff:ℚ)*cgVal)*(wY:ℚ)):
   Recovery W_F k Az:=by
  simp only[recoveryRow,Bool.or_eq_true_iff] at recover
- rcases recover with tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag
+ rcases recover with tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag | tag
  ·simp only[recovery0,Bool.and_eq_true,beq_iff_eq] at tag
   have e2:c.d2=6:=by clear * - tag;tauto
   have eg:c.dg=6:=by clear * - tag;tauto
@@ -1095,6 +1098,75 @@ theorem recovery_of_row {E:Type*} [Fintype E] (c:T3Cert) (W_F d2 dg d1:ℕ)
    ·have b:=hrf0 hasStar
     rw[eg,star,mode] at b
     simpa only [Bool.false_eq_true,show (0==3)=false by decide,↓reduceIte,Nat.cast_ofNat] using b
+ ·simp only[recovery44,Bool.and_eq_true,beq_iff_eq] at tag
+  have e2:c.d2=8:=by clear * - tag;tauto
+  have eg:c.dg=6:=by clear * - tag;tauto
+  have e1:c.d1=10:=by clear * - tag;tauto
+  have hasStar:c.hasDStar=true:=by clear * - tag;tauto
+  have star:c.dStar=11:=by clear * - tag;tauto
+  have mode:c.mode=0:=by clear * - tag;tauto
+  have loN:c.cLoNum=577:=by clear * - tag;tauto
+  have loD:c.cLoDen=50:=by clear * - tag;tauto
+  have hiN:c.cHiNum=26633801:=by clear * - tag;tauto
+  have hiD:c.cHiDen=2236960:=by clear * - tag;tauto
+  refine Or.inl ⟨_,_,_,_,_,_,_,coverX44_cover,rr,cgVal,?_,?_,?_,?_,?_⟩
+  ·simpa only [loN,loD,Nat.cast_ofNat] using hc_lo
+  ·simpa only [hiN,hiD,Nat.cast_ofNat] using hc_hi
+  ·simpa only [←hcdg,eg,Nat.cast_ofNat] using hcg_lo
+  ·simpa only [←hcd2,←hcdg,←hcd1,e2,eg,e1,top,Nat.cast_ofNat] using hcg_hi
+  ·refine ⟨hrr_le,hAz,hg_sum,hh1_sum,hh2_sum,?_,?_,?_,?_⟩
+   ·simpa only [←hcd2,←hcdg,←hcd1,e2,eg,e1,Nat.cast_ofNat] using hlcg_sum
+   ·simpa only [←hcd1,←hcdg,e1,eg] using hlch1_sum
+   ·simpa only [←hcd2,←hcdg,e2,eg] using hlch2_sum
+   ·have b:=hrf0 hasStar
+    rw[eg,star,mode] at b
+    simpa only [Bool.false_eq_true,show (0==3)=false by decide,↓reduceIte,Nat.cast_ofNat] using b
+ ·simp only[recovery45,Bool.and_eq_true,beq_iff_eq] at tag
+  have e2:c.d2=10:=by clear * - tag;tauto
+  have eg:c.dg=10:=by clear * - tag;tauto
+  have e1:c.d1=11:=by clear * - tag;tauto
+  have hasStar:c.hasDStar=true:=by clear * - tag;tauto
+  have star:c.dStar=12:=by clear * - tag;tauto
+  have mode:c.mode=1:=by clear * - tag;tauto
+  have loN:c.cLoNum=631:=by clear * - tag;tauto
+  have loD:c.cLoDen=50:=by clear * - tag;tauto
+  have hiN:c.cHiNum=229637897:=by clear * - tag;tauto
+  have hiD:c.cHiDen=16777200:=by clear * - tag;tauto
+  refine Or.inl ⟨_,_,_,_,_,_,_,coverX45_cover,rr,cgVal,?_,?_,?_,?_,?_⟩
+  ·simpa only [loN,loD,Nat.cast_ofNat] using hc_lo
+  ·simpa only [hiN,hiD,Nat.cast_ofNat] using hc_hi
+  ·simpa only [←hcdg,eg,Nat.cast_ofNat] using hcg_lo
+  ·simpa only [←hcd2,←hcdg,←hcd1,e2,eg,e1,top,Nat.cast_ofNat] using hcg_hi
+  ·refine ⟨hrr_le,hAz,hg_sum,hh1_sum,hh2_sum,?_,?_,?_,?_⟩
+   ·simpa only [←hcd2,←hcdg,←hcd1,e2,eg,e1,Nat.cast_ofNat] using hlcg_sum
+   ·simpa only [←hcd1,←hcdg,e1,eg] using hlch1_sum
+   ·simpa only [←hcd2,←hcdg,e2,eg] using hlch2_sum
+   ·have b:=hrf0 hasStar
+    rw[eg,star,mode] at b
+    simpa only [Bool.false_eq_true,show (1==3)=false by decide,↓reduceIte,Nat.cast_ofNat] using b
+ ·simp only[recovery46,Bool.and_eq_true,beq_iff_eq] at tag
+  have e2:c.d2=12:=by clear * - tag;tauto
+  have eg:c.dg=10:=by clear * - tag;tauto
+  have e1:c.d1=13:=by clear * - tag;tauto
+  have hasStar:c.hasDStar=true:=by clear * - tag;tauto
+  have star:c.dStar=14:=by clear * - tag;tauto
+  have mode:c.mode=0:=by clear * - tag;tauto
+  have loN:c.cLoNum=14680048:=by clear * - tag;tauto
+  have loD:c.cLoDen=1048575:=by clear * - tag;tauto
+  have hiN:c.cHiNum=82837421:=by clear * - tag;tauto
+  have hiD:c.cHiDen=4194300:=by clear * - tag;tauto
+  refine Or.inl ⟨_,_,_,_,_,_,_,coverX46_cover,rr,cgVal,?_,?_,?_,?_,?_⟩
+  ·simpa only [loN,loD,Nat.cast_ofNat] using hc_lo
+  ·simpa only [hiN,hiD,Nat.cast_ofNat] using hc_hi
+  ·simpa only [←hcdg,eg,Nat.cast_ofNat] using hcg_lo
+  ·simpa only [←hcd2,←hcdg,←hcd1,e2,eg,e1,top,Nat.cast_ofNat] using hcg_hi
+  ·refine ⟨hrr_le,hAz,hg_sum,hh1_sum,hh2_sum,?_,?_,?_,?_⟩
+   ·simpa only [←hcd2,←hcdg,←hcd1,e2,eg,e1,Nat.cast_ofNat] using hlcg_sum
+   ·simpa only [←hcd1,←hcdg,e1,eg] using hlch1_sum
+   ·simpa only [←hcd2,←hcdg,e2,eg] using hlch2_sum
+   ·have b:=hrf0 hasStar
+    rw[eg,star,mode] at b
+    simpa only [Bool.false_eq_true,show (0==3)=false by decide,↓reduceIte,Nat.cast_ofNat] using b
 namespace T2Intervals
 /- The six intervals use the same rank inequality.  Only the endpoints, the
    height allowance and the two weight bounds depend on the interval. -/
@@ -1346,22 +1418,22 @@ theorem labels_of_t2_recovery (v : Window) (ok : Checks v) {u₀ u₁:I→K} (f:
  exact B6410ArkLib.card_le_of_biPoly_pow u₀ u₁ 1 le_rfl R _ _ ne rb cap S P Az deg
   (fun z hz=> zero z _ _ (deg z hz) (many z hz) (matchP z hz) (onF z hz) (nonzero z hz))
   many (fun z hz i hi=> by simpa only [pow_one] using matchP z hz i hi) bad
-def interval0 : Window := ⟨1141/500,239/100,124145576,1021619929,2506095,401767908335/33744253368139776⟩
+def interval0 : Window := ⟨1141/500,239/100,124138616,1021429260,2506095,80350707187/6747591108722688⟩
 private theorem ok0 : Checks interval0 := by
   constructor <;> decide +kernel
-def interval1 : Window := ⟨239/100,5/2,123799547,1017354290,2621438,561474701653/47044702176804864⟩
+def interval1 : Window := ⟨239/100,5/2,123792587,1017164416,2621438,2807272901465/235179609925091328⟩
 private theorem ok1 : Checks interval1 := by
   constructor <;> decide +kernel
-def interval2 : Window := ⟨5/2,13/5,123484976,1017354290,2726295,5591098191653/470447021768048640⟩
+def interval2 : Window := ⟨5/2,13/5,123478016,1017164416,2726295,798700073639/67194174264311808⟩
 private theorem ok2 : Checks interval2 := by
   constructor <;> decide +kernel
-def interval3 : Window := ⟨13/5,27/10,123170402,1017354290,2831153,11164327479097/940894043536097280⟩
+def interval3 : Window := ⟨13/5,27/10,123163442,1017164416,2831153,11163932126737/940718439700365312⟩
 private theorem ok3 : Checks interval3 := by
   constructor <;> decide +kernel
-def interval4 : Window := ⟨27/10,14/5,122855831,1017354290,2936010,11146458741847/940894043536097280⟩
+def interval4 : Window := ⟨27/10,14/5,122848871,1017164416,2936010,11146063389487/940718439700365312⟩
 private theorem ok4 : Checks interval4 := by
   constructor <;> decide +kernel
-def interval5 : Window := ⟨14/5,29/10,122541257,1017354290,3040868,154164911973/13067972826890240⟩
+def interval5 : Window := ⟨14/5,29/10,122534297,1017164416,3040868,154159512753/13065533884727296⟩
 private theorem ok5 : Checks interval5 := by
   constructor <;> decide +kernel
 end T2Intervals

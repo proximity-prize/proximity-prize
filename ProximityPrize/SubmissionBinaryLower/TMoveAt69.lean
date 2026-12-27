@@ -3,6 +3,7 @@ import ProximityPrize.SubmissionBinaryLower.TShiftPoint70
 import ProximityPrize.SubmissionBinaryLower.TMovePoint69
 import ProximityPrize.SubmissionBinaryLower.TSharp68
 import ProximityPrize.SubmissionBinaryLower.TLongCaps68
+set_option Elab.async false
 set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open AlphaTerminalLog6430
@@ -155,10 +156,10 @@ theorem moving_at71 (data:A.TerminalData B r) (input:NativeInputs A r)
     (f:EL) (df:rationalDerivative f≠0) (hf:rho data=f^((2:ℕ)^6)) (x:L) :
     let g:=ord x (ext (planeMap (A.secondG B)))
     let y:=ord x (ext (A.terminalY B))
-    83*ord x (ext (planeMap cut))+52*ord x (ext (planeMap pole))≤
-      26*ord x (ext A.terminalK)+26*(2*ord x (ext (A.terminalD B))+y)-52*y-
-      5*(g-ord x (ext R))-26*g+31*squarePolarAllowance D x-
-      104*alphaThreeCredit D x+26*(64*ord x (rationalDerivative f/f))+160*(if 0<g then y else 0)+(refund49 D cut pole x:ℤ):=by
+    166*ord x (ext (planeMap cut))+104*ord x (ext (planeMap pole))≤
+      52*ord x (ext A.terminalK)+52*(2*ord x (ext (A.terminalD B))+y)-104*y-
+      10*(g-ord x (ext R))-52*g+92*squarePolarAllowance D x-
+      208*alphaThreeCredit D x+52*(64*ord x (rationalDerivative f/f))+320*(if 0<g then y else 0)+(refund49 D cut pole x:ℤ):=by
  obtain ⟨kind,site⟩:=exists_terminalSiteAt D input.cap x
  obtain ⟨m,pr⟩:=data.point_rows input.p0 input.bn input.qn input.p2 input.q2 input.r2
   input.Tn input.norm input.width input.cap input.primitive x site
@@ -251,7 +252,66 @@ theorem shifted_at70 (data:A.TerminalData B r) (input:NativeInputs A r)
   ft node sh (near_site70 data x df hf pr)
  dsimp only[NativeAlphaData.TerminalData.pointNumbers] at val
  exact val
+set_option maxHeartbeats 600000 in
+theorem shifted_at72 (data:A.TerminalData B r) (input:NativeInputs A r)
+    (cut pole T₀:K[X]) (hs:TSupport51 data cut pole T₀)
+    (j l:ℕ) (rate:LongRate70) (price:ℤ) (paid:rate.Good72 price j l) (hl:1≤l) (hj:l+3≤j) (J e:K[X]) (Jn:J≠0) (en:e≠0)
+    (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j))
+    (f:EL) (df:rationalDerivative f≠0) (hf:rho data=f^((2:ℕ)^l)) (x:L) :
+    let g:=ord x (ext (planeMap (A.secondG B)))
+    let y:=ord x (ext (A.terminalY B))
+    rate.due (ord x (ext (planeMap cut))) (ord x (ext (planeMap pole))) ≤
+    rate.value (ord x (ext A.terminalK)) (2*ord x (ext (A.terminalD B))+y) y
+      (g-ord x (ext R)) g (squarePolarAllowance D x) (alphaThreeCredit D x)
+      ((2:ℤ)^l*ord x (rationalDerivative f/f))+price*(refund49 D cut pole x:ℤ):=by
+ obtain ⟨kind,site⟩:=exists_terminalSiteAt D input.cap x
+ obtain ⟨m,pr⟩:=data.point_rows input.p0 input.bn input.qn input.p2 input.q2 input.r2
+  input.Tn input.norm input.width input.cap input.primitive x site
+ obtain ⟨_,ai,av⟩:=site.site_values
+ have ft:=at_frame data input j l (by clear * - hj;omega) (.inl hj) J e Jn en gPow dPow f df hf x
+ have node:=source_at_zero67 data input x
+ rw[ai,av] at ft node
+ dsimp only
+ rw[ai,av]
+ have sh:=sharp_at68 data input x
+ have floor:=data.paypoint49 input.p2 input.q2 input.r2 cut pole x site pr
+ have val:=shifted_point72 (j:=j) (l:=l) (b:=orderOneCredit D x) (u:=ord x f)
+  (n:=ord x (f+1)) (D:=ord x (rationalDerivative f/f)) rate price paid hl pr (hs x m kind site pr) (Int.natCast_nonneg _) floor hj
+  ft node sh (near_site70 data x df hf pr)
+ dsimp only[NativeAlphaData.TerminalData.pointNumbers] at val
+ exact val
 set_option maxHeartbeats 300000 in
+theorem edge_at72 (data:A.TerminalData B r) (input:NativeInputs A r)
+    (cut pole T₀:K[X]) (hs:TSupport51 data cut pole T₀)
+    (j l:ℕ) (rate:EdgeRate70) (price:ℤ) (paid:rate.Good72 price ((2:ℤ)^l)) (hl:2≤l) (hj:l+2=j) (J e:K[X]) (Jn:J≠0) (en:e≠0)
+    (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j))
+    (f:EL) (df:rationalDerivative f≠0) (hf:rho data=f^((2:ℕ)^l)) (x:L) {c ex:ℤ}
+    (bonus:EdgeBonus70 ((2:ℤ)^l) (ord x (ext (planeMap (A.secondG B))))
+     (ord x (ext (planeMap B.den))) (ord x f) (ord x (f+1)) (ord x (rationalDerivative f/f)) c ex) :
+    let g:=ord x (ext (planeMap (A.secondG B)))
+    let y:=ord x (ext (A.terminalY B))
+    rate.due (ord x (ext (planeMap cut))) (ord x (ext (planeMap pole))) ≤
+    rate.value (squarePolarAllowance D x) (alphaThreeCredit D x)
+      (ord x (ext A.terminalK)) (2*ord x (ext (A.terminalD B))+y) y
+      g c ex
+      ((2:ℤ)^l*ord x (rationalDerivative f/f))+price*(refund49 D cut pole x:ℤ):=by
+ obtain ⟨kind,site⟩:=exists_terminalSiteAt D input.cap x
+ obtain ⟨m,pr⟩:=data.point_rows input.p0 input.bn input.qn input.p2 input.q2 input.r2
+  input.Tn input.norm input.width input.cap input.primitive x site
+ obtain ⟨_,ai,av⟩:=site.site_values
+ have ft:=flex_frame true data input j l (by omega) (by omega) (fun _ => by omega) J e Jn en gPow dPow f df hf x
+ have node:=source_at_zero67 data input x
+ rw[ai,av] at ft node
+ dsimp only
+ rw[ai,av]
+ have sh:=sharp_at68 data input x
+ have floor:=data.paypoint49 input.p2 input.q2 input.r2 cut pole x site pr
+ have val:=edge_shift72 (j:=j) (l:=l) (b:=orderOneCredit D x) (u:=ord x f)
+  (n:=ord x (f+1)) (D:=ord x (rationalDerivative f/f)) rate price paid hl pr (hs x m kind site pr) (Int.natCast_nonneg _) floor hj
+  ft bonus node sh (near_site70 data x df hf pr)
+ dsimp only[NativeAlphaData.TerminalData.pointNumbers] at val
+ exact val
+set_option maxHeartbeats 600000 in
 theorem edge_at70 (data:A.TerminalData B r) (input:NativeInputs A r)
     (cut pole T₀:K[X]) (hs:TSupport51 data cut pole T₀)
     (j l:ℕ) (rate:EdgeRate70) (paid:rate.Good ((2:ℤ)^l)) (hl:2≤l) (hj:l+2=j) (J e:K[X]) (Jn:J≠0) (en:e≠0)

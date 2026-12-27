@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.GradedShearResultant6407
 import ProximityPrize.SubmissionBinaryLower.Narrow61Base
+set_option Elab.async false
 
 set_option linter.all false
 

@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Order.Ring.Abs
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+set_option Elab.async false
 
 set_option linter.all false
 

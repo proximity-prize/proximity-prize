@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.BetaMarkedRate70
 import ProximityPrize.SubmissionBinaryLower.BetaLocal9aStep63
+set_option Elab.async false
 
 set_option linter.all false
 
@@ -33,7 +34,7 @@ private theorem long_fee68 {l k:ℕ} {a H ρ τ y t φ i m:ℤ}
  omega
 theorem c10b_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 0 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:1≤l∧l≤2):
- 433*(a%2)≤441*(8*a+20*ρ-8*τ)+688*H-216*a+326*y-771*τ+844*max 0 (τ-4)+399*φ+9137:=by
+ 445*(a%2)≤444*(8*a+20*ρ-8*τ)+667*H-219*a+331*y-746*τ+823*max 0 (τ-4)+399*φ+9056:=by
  have j:=jl;have jl:l≤2:=j.2
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide);obtain ⟨d,pol⟩:=s.z rfl;have hy:=s.node (by decide)
@@ -60,7 +61,7 @@ theorem c10b_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  clear * - big ha ht mh hy pol pl;omega
 theorem c10b_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 1 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:1≤l∧l≤2):
- 433*(a%2)≤441*(8*a+20*ρ-8*τ)+688*H-216*a+326*y-771*τ+844*(if τ=8 then τ else max 0 (τ-4))+399*φ+4567+48*i:=by
+ 445*(a%2)≤444*(8*a+20*ρ-8*τ)+667*H-219*a+331*y-746*τ+823*(if τ=8 then τ else max 0 (τ-4))+399*φ+4527+116*i:=by
  have j:=jl;have jl:l≤2:=j.2
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide);obtain ⟨d,pol,pos,first,tr⟩:=s.o rfl;have hy:=s.node (by decide)
@@ -106,7 +107,7 @@ theorem c10b_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  clear * - hn pay big ha ht mh hy pol pl;omega
 theorem c10b_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 2 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:1≤l∧l≤2):
- 433*(a%2)≤441*(8*a+20*ρ-8*τ)+688*H-216*a+326*y-771*τ+844*(if τ=8 then τ else max 0 (τ-4))+399*φ+48*i:=by
+ 445*(a%2)≤444*(8*a+20*ρ-8*τ)+667*H-219*a+331*y-746*τ+823*(if τ=8 then τ else max 0 (τ-4))+399*φ+116*i:=by
  have j:=jl;have jl:l≤2:=j.2
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide);obtain ⟨d,pol,pos,mi,tr,no4⟩:=s.d rfl;have hy:=s.node (by decide)
@@ -193,7 +194,7 @@ theorem c10b_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  by_cases hp:τ=0 <;> grind -ring
 theorem c10b_3 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 3 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:1≤l∧l≤2):
- 433*(a%2)≤441*(8*a+20*ρ-8*τ)+688*H-216*a+326*y-771*τ+844*max 0 (τ-4)+399*φ-4504:=by
+ 445*(a%2)≤444*(8*a+20*ρ-8*τ)+667*H-219*a+331*y-746*τ+823*max 0 (τ-4)+399*φ-4506:=by
  have j:=jl;have jl:l≤2:=j.2
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide);obtain ⟨d,sim,tr⟩:=s.tri rfl;have hy:=s.node (by decide)
@@ -218,7 +219,7 @@ theorem c10b_3 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  rcases (show τ=12∨τ=16∨τ=20 by omega) with rfl|rfl|rfl <;> omega
 theorem c10b_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 4 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:1≤l∧l≤2):
- 433*(a%2)≤441*(8*a+20*ρ-8*τ)+688*H-216*a+326*y-771*τ+844*(if τ=8 then τ else max 0 (τ-4))+399*φ:=by
+ 445*(a%2)≤444*(8*a+20*ρ-8*τ)+667*H-219*a+331*y-746*τ+823*(if τ=8 then τ else max 0 (τ-4))+399*φ:=by
  have j:=jl;have jl:l≤2:=j.2
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide);obtain ⟨⟨yl,yh⟩,yu,d,do0,pol,pos,mi,tr1,tr2⟩:=s.out rfl
@@ -298,7 +299,7 @@ theorem c10b_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  have h8:8≤τ:=by omega
  omega
 theorem cert10b {h:ℤ} {l:ℕ} (level:h=4) (jl:1≤l∧l≤2):
- Check65 ⟨441000,688000,-216000,326000,-771000,844000,399000⟩ marked70 h l:=by
+ Check65 ⟨444000,667000,-219000,331000,-746000,823000,399000⟩ marked70 h l:=by
  intro k a H ρ τ y t φ i m row dv
  have hi:=row.nn
  have hm:=row.mn
@@ -316,7 +317,7 @@ theorem pay10b {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
  (invoice:∀ (p:Mix) (r:Rate),Check65 p r h l→
     r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
  (level:h=4) (jl:1≤l∧l≤2) (infty:3*A+8*R+S-8*U≤3*W-8):
- Rate.paid marked70 4298900 W n0 n1 v den E i m:=by
+ Rate.paid marked70 4293300 W n0 n1 v den E i m:=by
  have data:=invoice _ _ (cert10b level jl)
  obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
  unfold Rate.paid;simp only[Rate.total,Mix.eval] at data

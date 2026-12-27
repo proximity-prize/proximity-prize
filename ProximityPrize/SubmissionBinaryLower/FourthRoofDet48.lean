@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.FourthRoofWr48
+set_option Elab.async false
 
 set_option linter.all false
 

@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.BlockInfClear51
 import ProximityPrize.SubmissionBinaryLower.TollShape68
+set_option Elab.async false
 
 set_option linter.all false
 
@@ -538,8 +539,8 @@ def margin51 (q:ℕ) (W WF:ℤ) (H n₀ n₁ n₃ nᵣ nₑ M dt o d e β:ℕ):�
  gate2ExactMargin q (W+11000*e) WF H n₀ n₁ n₃ nᵣ nₑ M dt o d
     + 2*taper51 q H M dt β-tester51 q H e β
 def Pressure51 (t n₀ n₁ n₃ L M dt B o d e β:ℕ):Prop:=
- 31433948000000+121346492*n₃+5354925618*o+530317571*d <
- 100000000*t+43179212*n₀+125922957*n₁+753957200*L+230893104*M+190563209*dt+91946*B+
+ 31486910000000+121346492*n₃+5453247159*o+542499863*d <
+ 100000000*t+129726556*n₀+125922957*n₁+513058680*L+230893104*M+190563209*dt+91946*B+
   (if β=0 then 226998501*e+15568551*dt+41550565*M else 204274803*e)
 theorem interpolate51 (q:ℕ) (W WF:ℤ) (H n₀ n₁ n₃ nᵣ nₑ M dt o d e β:ℕ)
   (hp:0<q) (hl:5*q≤ H) (hi:H≤42*q)
@@ -565,7 +566,7 @@ theorem ep51_1_5
   (t n₀ n₁ n₃ nᵣ nₑ L M dt B o d e β:ℕ)
   (part:n₀+n₁+n₃+nᵣ+nₑ=2097152)
   (bl:β≤1) (pass:Pressure51 t n₀ n₁ n₃ L M dt B o d e β):
-  0 < margin51 1 (7200*A48-1+382*(nᵣ:ℤ)+8200*L+1400*n₃+12322*M+8800*dt+B)
+  0 < margin51 1 (7200*A48-1+382*(nᵣ:ℤ)+5580*L+1400*n₃+12322*M+8800*dt+B)
     ((t:ℤ)+5242874) (5*1) n₀ n₁ n₃ nᵣ nₑ M dt o d e β:=by
  have nr:(nᵣ:ℤ)=2097152-(n₀:ℤ)-n₁-n₃-nₑ:=by omega
  rcases (show β=0∨β=1 by omega) with rfl|rfl <;>
@@ -583,7 +584,7 @@ theorem ep51_1_42
   (t n₀ n₁ n₃ nᵣ nₑ L M dt B o d e β:ℕ)
   (part:n₀+n₁+n₃+nᵣ+nₑ=2097152)
   (bl:β≤1) (pass:Pressure51 t n₀ n₁ n₃ L M dt B o d e β):
-  0 < margin51 1 (7200*A48-1+382*(nᵣ:ℤ)+8200*L+1400*n₃+12322*M+8800*dt+B)
+  0 < margin51 1 (7200*A48-1+382*(nᵣ:ℤ)+5580*L+1400*n₃+12322*M+8800*dt+B)
     ((t:ℤ)+5242874) (42*1) n₀ n₁ n₃ nᵣ nₑ M dt o d e β:=by
  have nr:(nᵣ:ℤ)=2097152-(n₀:ℤ)-n₁-n₃-nₑ:=by omega
  rcases (show β=0∨β=1 by omega) with rfl|rfl <;>
@@ -603,7 +604,7 @@ theorem ep51_2_5
   (t n₀ n₁ n₃ nᵣ nₑ L M dt B o d e β:ℕ)
   (part:n₀+n₁+n₃+nᵣ+nₑ=2097152)
   (bl:β≤1) (pass:Pressure51 t n₀ n₁ n₃ L M dt B o d e β):
-  0 < margin51 2 (7200*A48-1+382*(nᵣ:ℤ)+8200*L+1400*n₃+12322*M+8800*dt+B)
+  0 < margin51 2 (7200*A48-1+382*(nᵣ:ℤ)+5580*L+1400*n₃+12322*M+8800*dt+B)
     ((t:ℤ)+5242874) (5*2) n₀ n₁ n₃ nᵣ nₑ M dt o d e β:=by
  have nr:(nᵣ:ℤ)=2097152-(n₀:ℤ)-n₁-n₃-nₑ:=by omega
  rcases (show β=0∨β=1 by omega) with rfl|rfl <;>
@@ -621,7 +622,7 @@ theorem ep51_2_42
   (t n₀ n₁ n₃ nᵣ nₑ L M dt B o d e β:ℕ)
   (part:n₀+n₁+n₃+nᵣ+nₑ=2097152)
   (bl:β≤1) (pass:Pressure51 t n₀ n₁ n₃ L M dt B o d e β):
-  0 < margin51 2 (7200*A48-1+382*(nᵣ:ℤ)+8200*L+1400*n₃+12322*M+8800*dt+B)
+  0 < margin51 2 (7200*A48-1+382*(nᵣ:ℤ)+5580*L+1400*n₃+12322*M+8800*dt+B)
     ((t:ℤ)+5242874) (42*2) n₀ n₁ n₃ nᵣ nₑ M dt o d e β:=by
  have nr:(nᵣ:ℤ)=2097152-(n₀:ℤ)-n₁-n₃-nₑ:=by omega
  rcases (show β=0∨β=1 by omega) with rfl|rfl <;>
@@ -639,7 +640,7 @@ end
 section
 variable {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q)
 def Allowance (U:Finset I) (S:Finset K) (P:K→ K[X]) (t:K[X]) (p:Data f U S P t) (β:ℕ):Prop:=
-  (Fintype.card (p.Charge 2200 10789 (470000000*q+2200*mixed q f.F) 7700 9761):ℤ)
+  (Fintype.card (p.Charge 2200 10789 (470000000*q+2200*mixed q f.F) 6390 9761):ℤ)
    + taper51 q (mixed q f.F) U.card t.natDegree β ≤
    slot q (mixed q f.F) (count f.k 0) U.card t.natDegree
 theorem positive51 (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (U:Finset I) (L dt B o d e β:ℕ) (bl:β≤1)
@@ -648,7 +649,7 @@ theorem positive51 (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (U:Finset I) (L dt B o 
   (pass:Pressure51 (f.WF-5242874) (count f.k 0) (count f.k 1) (count f.k 3) L U.card dt B o d e β):
   0< margin51 q ((gate2Weight f U L+8800*dt+B:ℕ):ℤ) f.WF (mixed q f.F)
    (count f.k 0) (count f.k 1) (count f.k 3) (regular f).card nₑ U.card dt o d e β:=by
- have W:((gate2Weight f U L+8800*dt+B:ℕ):ℤ)=7200*A48-1+382*((regular f).card:ℤ)+8200*L+
+ have W:((gate2Weight f U L+8800*dt+B:ℕ):ℤ)=7200*A48-1+382*((regular f).card:ℤ)+5580*L+
    1400*(count f.k 3:ℤ)+12322*U.card+8800*dt+B:=by
   have hc:(three f).card=count f.k 3:=rfl
   unfold gate2Weight A48

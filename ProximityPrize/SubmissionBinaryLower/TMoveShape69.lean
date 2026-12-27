@@ -1,5 +1,6 @@
-import ProximityPrize.SubmissionBinaryLower.TLongArc69
+import ProximityPrize.SubmissionBinaryLower.TLongNarrow68
 import ProximityPrize.SubmissionBinaryLower.ScoreSiteE32x60
+set_option Elab.async false
 
 set_option linter.all false
 set_option maxHeartbeats 1200000
@@ -88,7 +89,7 @@ theorem moving_shape71 {i b k r e w g a z u n D t y F c m h d₁:ℤ}
   (ho:64*u=z+k-r+w) (lo:-(u%2)≤D)
   (near:0<g → c<g → 0<a+2*g-w-r →
     u=0 ∧ n-n%2≤D ∧ min (a+2*g-w-r) (g+d₁-c)≤64*n) {cash:ℤ} (pos:0≤cash) (floor:8*k-4*w-34-31*i+a+e≤cash) :
-  0≤26*k+26*r-52*e-5*w-26*g+31*i+0*b+26*(64*D)+160*(if 0<g then e else 0)+cash:=by
+  0≤52*k+52*r-104*e-10*w-52*g+92*i+0*b+52*(64*D)+320*(if 0<g then e else 0)+cash:=by
  have il:=s.low
  have el:=s.src
  have ⟨rn,kn,_⟩:=s.basic gn

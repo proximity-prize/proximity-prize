@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.CpNative60
+set_option Elab.async false
 
 set_option linter.all false
 
@@ -756,7 +757,7 @@ theorem payu0x8hi {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
  (invoice:∀ (p:Mix) (r:Rate),Check p r h l→
     r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
  (level:8∣h) (jl:l=0):
- Rate.paid tall 4061000 W n0 n1 v den E i m:=by
+ Rate.paid tall 4066110 W n0 n1 v den E i m:=by
  have data:=invoice _ _ (certu0x8hi level jl)
  obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
  unfold Rate.paid;simp only[Rate.total,Mix.eval] at data
@@ -881,7 +882,7 @@ theorem payu1x8hi {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
  (invoice:∀ (p:Mix) (r:Rate),Check p r h l→
     r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
  (level:8∣h) (jl:l=1):
- Rate.paid tall 4061000 W n0 n1 v den E i m:=by
+ Rate.paid tall 4066110 W n0 n1 v den E i m:=by
  have data:=invoice _ _ (certu1x8hi level jl)
  obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
  unfold Rate.paid;simp only[Rate.total,Mix.eval] at data
@@ -915,7 +916,7 @@ private theorem highFee2Q64 {l:ℕ} {a H ρ τ y t φ:ℤ} (big:8≤τ)
  omega
 theorem cu2x8hi_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 0 l a H ρ τ y t φ i m) (dv:8∣τ) (jl:l=2):
- 820235*(a%2)≤475950*(8*a+20*ρ-8*τ)+381912*H-189512*a+412779*y-253410*τ+700096*φ+7150963+148118*i+912788*m:=by
+ 820235*(a%2)≤475950*(8*a+20*ρ-8*τ)+390686*H-198286*a+409854*y-258528*τ+700095*φ+7150963+148118*i+912788*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide)
  obtain ⟨d,pol⟩:=s.z rfl
@@ -947,7 +948,7 @@ theorem cu2x8hi_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  omega
 theorem cu2x8hi_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 1 l a H ρ τ y t φ i m) (dv:8∣τ) (jl:l=2):
- 820235*(a%2)≤475950*(8*a+20*ρ-8*τ)+381912*H-189512*a+412779*y-253410*τ+700096*φ+3537954+148118*i+912788*m:=by
+ 820235*(a%2)≤475950*(8*a+20*ρ-8*τ)+390686*H-198286*a+409854*y-258528*τ+700095*φ+3537954+148118*i+912788*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide)
  obtain ⟨d,pol,pos,first,tr⟩:=s.o rfl
@@ -1017,7 +1018,7 @@ theorem cu2x8hi_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  omega
 theorem cu2x8hi_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 2 l a H ρ τ y t φ i m) (dv:8∣τ) (jl:l=2):
- 820235*(a%2)+(if 1≤a then 72680 else 0)≤475950*(8*a+20*ρ-8*τ)+381912*H-189512*a+412779*y-253410*τ+700096*φ+148118*i+912788*m:=by
+ 820235*(a%2)+(if 1≤a then 72680 else 0)≤475950*(8*a+20*ρ-8*τ)+390686*H-198286*a+409854*y-258528*τ+700095*φ+148118*i+912788*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  obtain ⟨d,pol,pos,tr1,tr2,tr3⟩:=s.d rfl
@@ -1060,7 +1061,12 @@ theorem cu2x8hi_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
    · have am:a≤11:=by clear * - ha tt mh hn mn hy weak no ab paid hH de;omega
      have res:a%10=3:=by clear * - de az hy;omega
      have span:a=3:=by clear * - am ha res;omega
-     clear * - span ha tt mh hn mn hy weak no ab paid hH de sz pl he pay
+     have fee72:=law.two jl
+     unfold root1 fee64 levelBudget64 at fee72
+     have pay72:4≤H∧(H=4→3≤φ)∧(H=8→2≤φ):=by
+      clear * - hH span tt de hy fee72
+      omega
+     clear * - span tt hn mn hy weak no de sz pay pay72
      rcases span with rfl;omega
    · have am:a≤14:=by clear * - ha tt mh hn mn hy weak no ab paid hH de;omega
      have res:a%10=1:=by clear * - de az hy;omega
@@ -1087,7 +1093,7 @@ theorem cu2x8hi_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  omega
 theorem cu2x8hi_3 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 3 l a H ρ τ y t φ i m) (dv:8∣τ) (jl:l=2):
- 820235*(a%2)≤475950*(8*a+20*ρ-8*τ)+381912*H-189512*a+412779*y-253410*τ+700096*φ-3881740:=by
+ 820235*(a%2)≤475950*(8*a+20*ρ-8*τ)+390686*H-198286*a+409854*y-258528*τ+700095*φ-3881740:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  obtain ⟨d,sim,tr⟩:=s.tri rfl
@@ -1116,7 +1122,7 @@ theorem cu2x8hi_3 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  omega
 theorem cu2x8hi_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 4 l a H ρ τ y t φ i m) (dv:8∣τ) (jl:l=2):
- 820235*(a%2)≤475950*(8*a+20*ρ-8*τ)+381912*H-189512*a+412779*y-253410*τ+700096*φ:=by
+ 820235*(a%2)≤475950*(8*a+20*ρ-8*τ)+390686*H-198286*a+409854*y-258528*τ+700095*φ:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  obtain ⟨⟨yl,yh⟩,yu,d,do0,pol,pos,mi,tr1,tr2⟩:=s.out rfl
@@ -1184,7 +1190,7 @@ theorem cu2x8hi_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
    · have am:a≤1:=by clear * - ha tt mh hn mn hy weak no ab paid hH de;omega
      have res:a%10=8:=by clear * - de az hy;omega
      clear * - ha am res;omega
-   · have am:a≤0:=by clear * - ha tt mh hn mn hy weak no ab paid hH de;omega
+   · have am:a≤5:=by clear * - ha tt mh hn mn hy weak no ab paid hH de;omega
      have res:a%10=6:=by clear * - de az hy;omega
      clear * - ha am res;omega
    · have am:a≤0:=by clear * - ha tt mh hn mn hy weak no ab paid hH de;omega
@@ -1194,7 +1200,7 @@ theorem cu2x8hi_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  clear * - ha tt mh hn mn hy weak no big ge16 pol ab paid
  omega
 theorem certu2x8hi {h:ℤ} {l:ℕ} (level:8∣h) (jl:l=2):
- Check ⟨475950,381912,-189512,412779,-253410,0,700096⟩ tall h l:=by
+ Check ⟨475950,390686,-198286,409854,-258528,0,700095⟩ tall h l:=by
  intro k a H ρ τ y t φ i m row dv
  have hi:=row.nn;have hm:=row.mn;have cap:=row.kind
  have dw:=dvd_trans level dv
@@ -1209,7 +1215,7 @@ theorem payu2x8hi {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
  (invoice:∀ (p:Mix) (r:Rate),Check p r h l→
     r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
  (level:8∣h) (jl:l=2):
- Rate.paid tall 4061000 W n0 n1 v den E i m:=by
+ Rate.paid tall 4066110 W n0 n1 v den E i m:=by
  have data:=invoice _ _ (certu2x8hi level jl)
  obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
  unfold Rate.paid;simp only[Rate.total,Mix.eval] at data
@@ -1461,7 +1467,7 @@ theorem payhigh8L34 {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
  (invoice:∀ (p:Mix) (r:Rate),Check p r h l→
     r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
  (level:h=8) (jl:3≤l∧l≤4):
- Rate.paid tall 4061000 W n0 n1 v den E i m:=by
+ Rate.paid tall 4066110 W n0 n1 v den E i m:=by
  have data:=invoice _ _ (certhigh8L34 level jl)
  obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
  unfold Rate.paid;simp only[Rate.total,Mix.eval] at data
@@ -1728,7 +1734,7 @@ theorem payhigh16L34 {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
  (invoice:∀ (p:Mix) (r:Rate),Check p r h l→
     r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
  (level:h=16) (jl:3≤l∧l≤4):
- Rate.paid tall 4061000 W n0 n1 v den E i m:=by
+ Rate.paid tall 4066110 W n0 n1 v den E i m:=by
  have data:=invoice _ _ (certhigh16L34 level jl)
  obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
  unfold Rate.paid;simp only[Rate.total,Mix.eval] at data

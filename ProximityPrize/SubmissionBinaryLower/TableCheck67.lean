@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.Binary6410PointSurplus
 import ProximityPrize.SubmissionBinaryLower.KeyLookup68
+set_option Elab.async false
 
 set_option linter.all false
 

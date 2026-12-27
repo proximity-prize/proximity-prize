@@ -1,6 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.MassCancelG69
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 section
 set_option maxHeartbeats 6200000
 set_option maxRecDepth 6400

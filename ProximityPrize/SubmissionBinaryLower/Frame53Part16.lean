@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.LinearFacts68
 import Mathlib.Tactic
+set_option Elab.async false
 
 set_option linter.all false
 

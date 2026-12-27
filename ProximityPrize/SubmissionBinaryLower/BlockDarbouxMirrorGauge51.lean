@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.BlockDarbouxNativeFour51
 import ProximityPrize.SubmissionBinaryLower.FourthPoleTaper48
+set_option Elab.async false
 
 set_option linter.all false
 

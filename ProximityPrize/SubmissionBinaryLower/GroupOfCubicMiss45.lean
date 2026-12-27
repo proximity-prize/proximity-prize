@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfB6401KerDOrders
+set_option Elab.async false
 
 set_option linter.all false
 

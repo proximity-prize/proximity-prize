@@ -1,8 +1,8 @@
 import ProximityPrize.SubmissionBinaryLower.LLBill69
 import ProximityPrize.SubmissionBinaryLower.Bare69
 import ProximityPrize.SubmissionBinaryLower.Price60
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open AlphaTerminalLog6430 B6430Wall1R BetaKernel.Table
 set_option maxHeartbeats 3600000
@@ -51,12 +51,13 @@ theorem LLFit69Arc {x:ℕ→ℚ} {z:ℚ}
 theorem LLPrice69Arc {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
  (gate:StableGuard63 x z) (fit:FitsBare69 x z)
  (mv:MoveBare69 x z ee db dt du ix sl back) (bound:du≤db)
- (pay:LLArc70 x db (2*dt+du)) :
+ (pay:LLArc70 x db (2*dt+du))
+ {cash:ℚ} (paid:cash≤back) (paid72:62*db+40*(2*dt+du)≤19*(x 10/2)+21*uDegree x-40*yDegree x-3*(qDegree x-x 14)-21*qDegree x+38*(x 4+x 5)-49*x 6+21*(-16)+46*((yDegree x+44)/2)+1*cash) :
  Price60 (x 1) (x 4) (x 5) (x 6) db dt du ix back := by
  have base:=mv.core
  obtain ⟨ye,ll,paid71⟩:=pay
  unfold yDegree at ye
- unfold qDegree uDegree yDegree at ll paid71
+ unfold qDegree uDegree yDegree at ll paid71 paid72
  have div:=cut_disjunction base.row
  obtain ⟨n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,_,_,_,s⟩:=base.row
  unfold terminalSmall.Predicate0 at n0;unfold terminalSmall.Predicate1 at n1;unfold terminalSmall.Predicate2 at n3
@@ -66,20 +67,20 @@ theorem LLPrice69Arc {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
  unfold terminalSmall.Predicate17 at p17
  rcases div with cc|⟨c,p,bb⟩
  ·refine ⟨?_,?_,?_,?_⟩
-  ·linarith only[n0,n1,n3,p9,p14,p15,p17,gate.cross15,ye,mv.dn,mv.un,mv.sn,mv.ht,mv.ha,mv.hb,mv.hm,ll]
+  ·linarith only[mv.tn,n0,n1,n3,p9,p14,p15,p17,gate.cross15,ye,mv.dn,mv.un,mv.sn,mv.ht,mv.ha,mv.hb,mv.hm,ll]
   ·linarith only[n1,n3,p8,p9,p10,p11,p14,p15,p17,gate.short41b,ye,mv.dn,mv.tn,mv.un,ll]
-  ·intro eqdb eqdt eqdu eqix;linarith only[n0,n1,n3,p8,p9,p10,p11,p14,p15,p17,ye,mv.dn,mv.tn,mv.un,mv.bn,ll]
+  ·intro eqdb eqdt eqdu eqix;left;linarith only[n0,n1,n3,p8,p9,p10,p11,p14,p15,p17,ye,mv.dn,mv.tn,mv.un,mv.bn,ll]
   ·intro j l g jn hn jn1 ln l1 gn gd hbad
    constructor
-   ·right;left;linarith only[gate.short41b,gate.crossFour68,mv.dn,mv.un,mv.sn,mv.ht,mv.ha,ye,ll,n3,p8,p9,p13,p14,p15,p16,cc,l1,gn,hbad,mv.floor71,mv.roof.ldet,mv.roof.lbs,paid71]
+   ·left;linarith only[n0,n1,n3,p8,p9,p13,p14,p15,p16,cc,jn,ln,gn,gd,hbad,mv.sn,mv.hb,bound,mv.roof.low,mv.roof.ldet,ye,paid71,paid72,paid]
    ·linarith only[fit.range,mv.dn,mv.tn,mv.un,mv.bn,ye,ll,n0,n3,p9,p14,p15,p17,jn,l1,gn,hbad,mv.roof.lbs,mv.roof.lk]
  ·unfold terminalSmall.Predicate33 at c;unfold terminalSmall.Predicate35 at p
   refine ⟨?_,?_,?_,?_⟩
-  ·linarith only[n0,n1,n3,p11,p13,p14,p15,p16,c,p,bb,gate.short41b,ye,mv.dn,mv.un,mv.sn,mv.ha,mv.hb,mv.roof.low,ll]
+  ·linarith only[mv.tn,n0,n1,n3,p11,p13,p14,p15,p16,c,p,bb,gate.short41b,ye,mv.dn,mv.un,mv.sn,mv.ha,mv.hb,mv.roof.low,ll]
   ·linarith only[n1,n3,p9,p10,p11,p13,p14,p15,p16,c,p,bb,gate.short41b,ye,mv.dn,mv.tn,mv.un,ll]
-  ·intro eqdb eqdt eqdu eqix;linarith only[n0,n1,n3,p9,p10,p11,p13,p14,p15,p16,c,p,bb,ye,mv.dn,mv.tn,mv.un,mv.bn,ll]
+  ·intro eqdb eqdt eqdu eqix;left;linarith only[n0,n1,n3,p9,p10,p11,p13,p14,p15,p16,c,p,bb,ye,mv.dn,mv.tn,mv.un,mv.bn,ll]
   ·intro j l g jn hn jn1 ln l1 gn gd hbad
    constructor
-   ·right;left;linarith only[gate.short41b,gate.crossFour68,mv.dn,mv.un,mv.sn,mv.ht,mv.ha,ye,ll,n3,p9,p13,p14,p15,p16,c,p,bb,l1,gn,hbad,mv.floor71,mv.roof.ldet,mv.roof.lbs,paid71]
+   ·left;linarith only[n0,n1,n3,p9,p13,p14,p15,p16,c,p,bb,jn,ln,gn,gd,hbad,mv.sn,mv.hb,bound,mv.roof.low,mv.roof.ldet,ye,paid71,paid72,paid]
    ·linarith only[fit.range,mv.dn,mv.tn,mv.un,mv.bn,ye,ll,n0,n3,p9,p14,p15,p16,c,bb,jn,l1,gn,hbad,mv.roof.ldet,mv.roof.lbs,mv.roof.lk,mv.roof.lq]
 end ProximityPrize.SubmissionBinaryLower.T60

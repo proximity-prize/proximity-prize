@@ -6,8 +6,8 @@ import ProximityPrize.SubmissionBinaryLower.LongDueWide70
 import ProximityPrize.SubmissionBinaryLower.LongDueBroad70
 import ProximityPrize.SubmissionBinaryLower.LLBill69
 import ProximityPrize.SubmissionBinaryLower.Bare69
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open AlphaTerminalLog6430 B6430Wall1R BetaKernel.Table
 set_option maxHeartbeats 3600000
@@ -58,10 +58,10 @@ theorem LLFit69 {x:ℕ→ℚ} {z:ℚ}
  {cash:ℚ} (pay:LLBill69 x z 0 0 0 cash) : FitsBare69 x z := by
  rcases pay with pay|pay|pay|pay|pay|pay|pay
  ·exact LLFit69Narrow base gate pay
- ·exact LLFit69Short base gate pay
- ·exact LLFit69Arc base gate pay
- ·exact LLFit69Low base gate pay
- ·exact LLFit69Deep base gate pay
+ ·exact LLFit69Short base gate pay.1
+ ·exact LLFit69Arc base gate pay.1
+ ·exact LLFit69Low base gate pay.1
+ ·exact LLFit69Deep base gate pay.1
  ·exact LLFit69Wide base gate pay
  ·exact LLFit69Broad base gate pay
 end ProximityPrize.SubmissionBinaryLower.T60

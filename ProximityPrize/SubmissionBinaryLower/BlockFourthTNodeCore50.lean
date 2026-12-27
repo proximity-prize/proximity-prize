@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.FourthPoleTaper48
 import ProximityPrize.SubmissionBinaryLower.DarbouxM4Lift51
 import ProximityPrize.SubmissionBinaryLower.BlockFourthTJetInput50
+set_option Elab.async false
 
 set_option linter.all false
 

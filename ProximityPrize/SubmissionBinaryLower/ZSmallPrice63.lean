@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.ZGlobal60
 import ProximityPrize.SubmissionBinaryLower.LevelFlat71
+set_option Elab.async false
 set_option linter.all false
 
 

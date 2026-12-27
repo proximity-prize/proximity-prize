@@ -1,4 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.Pole69
+set_option Elab.async false
 
 set_option linter.all false
 
@@ -96,7 +97,7 @@ theorem earn60 (e:ℕ) (lo:13≤e) (hi:e≤15) (n v j u a k q c t:ℝ) (np:0<n) 
   (te:a=n*(4*j+u)) (ke:n*n*j≤k)
   (fee:6*(zShared60 e/n)*a+v-q-3*(zShared60 e/n)^2*k≤(if e=13 then 1/2 else 31/2)*c+(if e=13 then 16 else 19)*t):
   6*(zFlex60 e/n)*a+v-q-3*(zFlex60 e/n)^2*k≤
-    (if e=13 then 1/2 else 31/2)*c+(if e=13 then 16 else 19)*t+(if e=13 then 18 else if e=14 then 13 else 12)*u-(if e=13 then 63/2 else 44)*j:=by
+    (if e=13 then 1/2 else 31/2)*c+(if e=13 then 16 else 19)*t+(if e=13 then 33/2 else if e=14 then 13 else 12)*u-(if e=13 then 429/16 else 44)*j:=by
   rw[te] at fee ⊢
   have p:=mul_nonneg (sq_nonneg n) jj
   have pu:=mul_nonneg (sq_nonneg n) uu
@@ -256,7 +257,7 @@ theorem collect65 (n j u c v K R:ℝ) (np:0<n) (jj:0≤j) (uu:0≤u)
   (cu:c≤u) (uj:u≤j) (det:n*n*j≤K) (vol:v=0)
   (fee:6*(4/n)*(n*(4*j+u))+20/3*v-R-3*(4/n)^2*K≤0*c+28/3*0):
   6*(zFlex60 14/n)*(n*(4*j+u))+recovery60 14*v-R-3*(zFlex60 14/n)^2*K≤
-   687/25*u-6269/100*j:=by
+   7131/250*u-336957/5000*j:=by
   have k:j≤(1/n)^2*K:=by field_simp;linarith only[det]
   have eq (q:ℝ):6*(q/n)*(n*(4*j+u))=6*q*(4*j+u):=by field_simp
   have sq (q:ℝ):3*(q/n)^2*K=3*q^2*((1/n)^2*K):=by ring
@@ -266,17 +267,25 @@ theorem collect65 (n j u c v K R:ℝ) (np:0<n) (jj:0≤j) (uu:0≤u)
 
 /-- On the denominator divisor the lost order is exactly twice its
 multiplicity.  The residual contact still forces a negative contribution. -/
-theorem collectT67 (n j u c v K R qcost:ℝ) (np:0<n) (jj:0≤j) (uu:0≤u)
+theorem collectT67 (n j u c v K R qcost lead:ℝ) (nl:0≤lead) (tr:441/25*j≤lead ∨ 7*n*n*j≤6*K) (np:0<n) (jj:0≤j) (uu:0≤u)
   (cu:3*c≤3*j+qcost) (nn:0≤qcost) (uj:u≤j) (det:n*n*j≤K) (vol:v=0 ∨ 10*j+3*u+2*v≤14*(1/n)^2*K)
   (fee:6*((14/3)/n)*(n*(4*j+u))+28/3*v-R-3*((14/3)/n)^2*K≤2*c+28/3*j):
   6*(zFlex60 14/n)*(n*(4*j+u))+recovery60 14*v-R-3*(zFlex60 14/n)^2*K≤
-   (-36)*j+13*u+7*qcost:=by
+   (-289/5)*j+6647/500*u+7*qcost+lead:=by
   have k:j≤(1/n)^2*K:=by field_simp;linarith only[det]
   have eq (q:ℝ):6*(q/n)*(n*(4*j+u))=6*q*(4*j+u):=by field_simp
   have sq (q:ℝ):3*(q/n)^2*K=3*q^2*((1/n)^2*K):=by ring
   rw[eq,sq] at fee ⊢
   norm_num[zFlex60,recovery60] at fee k vol ⊢
-  rcases vol with h|h <;>linarith only[h,k,fee,jj,uu,cu,nn,uj]
+  have alt:441/25*j≤lead ∨ 7*j≤6*((1/n)^2*K):=by
+   rcases tr with w|w
+   ·exact Or.inl w
+   right
+   field_simp
+   linarith only[w]
+  norm_num at alt
+  rcases vol with h|h <;>rcases alt with w|w <;>
+    linarith only[h,k,fee,jj,uu,cu,nn,uj,nl,w]
 
 namespace Frame
 variable {w G H J e:ℕ} {g h:L[X][X]} (f:Frame w G H J e g h B P Q)
@@ -293,7 +302,7 @@ theorem pole65 (pos:0< Fintype.card I) (he:e=14)
    let n:ℝ:=Fintype.card I
    6*(zFlex60 e/n)*(∑i,(valueG w H 4 h P Q x i:ℝ))+recovery60 e*varG w G g x-
     varRes w H J e h B x-3*(zFlex60 e/n)^2*(∑i,∑l,metric w G H g h P Q p x i l)
-      ≤687/25*u₀-6269/100*j):=by
+      ≤7131/250*u₀-336957/5000*j):=by
   subst e
   have n:=chart_ne f.hSheet.gn w H x
   obtain ⟨c,u,v,pr⟩:=primitiveFactor n.1
@@ -338,10 +347,12 @@ theorem poleT67 (pos:0< Fintype.card I) (he:e=14)
   (ke:(Fintype.card I:ℝ)*Fintype.card I*j≤∑i,∑l,metric w G H g h P Q p x i l):
   ∃c:ℕ,(C (X^c):L[X][X])∣chart w H h x ∧
   (∀qcost:ℝ,0≤qcost → 3*(c:ℝ)≤3*j+qcost → u₀≤j →
+   ∀lead:ℝ,0≤lead →
    let n:ℝ:=Fintype.card I
+   (441/25*j≤lead ∨ 7*n*n*j≤6*∑i,∑l,metric w G H g h P Q p x i l) →
    6*(zFlex60 e/n)*(∑i,(valueG w H 4 h P Q x i:ℝ))+recovery60 e*varG w G g x-
     varRes w H J e h B x-3*(zFlex60 e/n)^2*(∑i,∑l,metric w G H g h P Q p x i l)
-      ≤(-36)*j+13*u₀+7*qcost):=by
+      ≤(-289/5)*j+6647/500*u₀+7*qcost+lead):=by
   subst e
   have n:=chart_ne f.hSheet.gn w H x
   obtain ⟨c,u,v,pr⟩:=primitiveFactor n.1
@@ -358,11 +369,11 @@ theorem poleT67 (pos:0< Fintype.card I) (he:e=14)
    rw[up,dn,form_place 4 f.hc (f.sheet.pd i)]
    exact uni_ne (f.fn i) _ _
   refine ⟨c,⟨u,v⟩,?_⟩
-  intro qcost nn cu uj N
+  intro qcost nn cu uj lead nl N alt
   have sum:(∑i,(valueG w H 4 h P Q x i:ℝ))=N*(4*j+u₀):=by
    simp only[val,Finset.sum_const,Finset.card_univ,nsmul_eq_mul,Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat,N]
   rw[sum]
-  refine collectT67 N j u₀ c _ _ _ qcost (by unfold N;exact_mod_cast pos) (by positivity)
+  refine collectT67 N j u₀ c _ _ _ qcost lead nl alt (by unfold N;exact_mod_cast pos) (by positivity)
    (by positivity) cu nn (by exact_mod_cast uj) ke ?_ ?_
   ·by_cases zero:varG w G g x=0
    ·exact Or.inl (by rw[zero,Nat.cast_zero])
@@ -451,7 +462,7 @@ variable {ℓ:ℕ} (sd:Joined60 D T r U ℓ t.P t.Q)
 include NL sd in
 theorem rebate60 (rn:r≠0) (rt:IsCoprime r T) (aux:∃V:K[X],D.gj 2=U*V∧IsCoprime r V)
   (x:L) (rx:(μ r).eval x=0):
-  t.net68 (some x)≤(if t.tier.e=13 then 37/2 else if t.tier.e=14 then 687/25 else 55/2)*(ordK(x,U):ℝ)+(if t.tier.e=14 then ((-40):ℝ) else 3)*ordK(x,T)-(if t.tier.e=13 then 63/2 else if t.tier.e=14 then 6269/100 else 40)*ordK(x,r):=by
+  t.net68 (some x)≤(if t.tier.e=13 then 17 else if t.tier.e=14 then 7131/250 else 55/2)*(ordK(x,U):ℝ)+(if t.tier.e=14 then ((-289/5):ℝ) else if t.tier.e=13 then 99/16 else 3)*ordK(x,T)-(if t.tier.e=13 then 429/16 else if t.tier.e=14 then 336957/5000 else 40)*ordK(x,r):=by
   have off:=t.miss60 sd x rx
   have tx:token D (some x)=0:=by rw[token,off_marks D off]
   let p:=wage t.P t.Q (target D) (marksLow D T)
@@ -538,8 +549,8 @@ theorem rebate60 (rn:r≠0) (rt:IsCoprime r T) (aux:∃V:K[X],D.gj 2=U*V∧IsCop
   have pay:=earn60 t.tier.e t.tier.low t.tier.high N _ _ _ _ _ _ _ _ (by unfold N;exact_mod_cast n)
    (Nat.cast_nonneg _) (Nat.cast_nonneg _) te ke fee
   have e:(if t.tier.e=13 then 1/2 else 31/2)*(c:ℝ)+(if t.tier.e=13 then 16 else 19)*tord (μ T) (some x)+
-    (if t.tier.e=13 then 18 else if t.tier.e=14 then 13 else 12)*ordK(x,U)-(if t.tier.e=13 then 63/2 else 44)*ordK(x,r)≤
-    (if t.tier.e=13 then 37/2 else if t.tier.e=14 then 687/25 else 55/2)*(ordK(x,U):ℝ)+3*ordK(x,T)-(if t.tier.e=13 then 63/2 else 40)*ordK(x,r):=by
+    (if t.tier.e=13 then 33/2 else if t.tier.e=14 then 13 else 12)*ordK(x,U)-(if t.tier.e=13 then 429/16 else 44)*ordK(x,r)≤
+    (if t.tier.e=13 then 17 else if t.tier.e=14 then 7131/250 else 55/2)*(ordK(x,U):ℝ)+(if t.tier.e=13 then 99/16 else 3)*ordK(x,T)-(if t.tier.e=13 then 429/16 else 40)*ordK(x,r):=by
    rw[show tord (μ T) (some x)=ordK(x,T) from rfl]
    have hc:(c:ℝ)≤ordK(x,U):=by exact_mod_cast ch
    have hu:0≤(ordK(x,U):ℝ):=Nat.cast_nonneg _

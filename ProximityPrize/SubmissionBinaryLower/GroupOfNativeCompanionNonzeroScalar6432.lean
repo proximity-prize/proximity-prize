@@ -4,6 +4,7 @@ import ProximityPrize.SubmissionBinaryLower.AlphaRow680
 import ProximityPrize.SubmissionBinaryLower.AlphaRow681
 import ProximityPrize.SubmissionBinaryLower.AlphaRow682
 import ProximityPrize.SubmissionBinaryLower.AlphaRow683
+set_option Elab.async false
 
 set_option linter.all false
 

@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.FlatContact70
 import ProximityPrize.SubmissionBinaryLower.FlatSums70
+set_option Elab.async false
 set_option linter.all false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Flat70
@@ -49,10 +50,12 @@ theorem native_bound70 {D:KerD45Data}
   (qd:q.derivative=0) (prod:nativeDifferentiatedProduct D q=0)
   (R T:E) (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (cap:∀i,D.k i≤3) (Rn:R≠0) :
+  (cap:∀i,D.k i≤3) (Rn:R≠0)
+  (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+   D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) :
   Bound ((D.gj 2).natDegree) (spatialDegree (rationalOdd (nativeBetaCoefficient D)))
     (spatialDegree (nativeDeterminantValue p q r)) (spatialDegree (nativeShiftedQuotient s q r))
-    (spatialDegree R) (spatialDegree T) (D.n0+D.n1) D.n1 (spatialDegree (nativeBetaCoefficient D)) (B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:=by
+    (spatialDegree R) (spatialDegree T) (D.n0+D.n1) D.n1 (spatialDegree (nativeBetaCoefficient D)) (B6407ScaledShearPullback.denominator (D.gj 2)).natDegree D.n3:=by
  have bn:D.gj 1≠0:=fun z=> p0 (native_P0_zero_of_middle_zero s z)
  have bN:nativeBetaCoefficient D≠0:=div_ne_zero (nz _ (mul_ne_zero D.g2_ne_zero bn)) Mn
  let k:=nativeDeterminantValue p q r
@@ -94,7 +97,10 @@ theorem native_bound70 {D:KerD45Data}
  have gl:(planeMap (C γ)^2)^2=lam:=by
   unfold lam
   rw[←γ4,map_pow,map_pow];ring
- have sites (x:L):Data.Site d x (orderOneCredit D x) (squarePolarAllowance D x):=by
+ have sites (x:L):Data.Site d x (orderOneCredit D x) (squarePolarAllowance D x) ∧
+    (threeSiteIndicator D x=0 ∨ threeSiteIndicator D x=1 ∧
+     4-3*squarePolarAllowance D x≤Data.atX x d.k ∧ 4-3*squarePolarAllowance D x≤Data.atX x d.P ∧
+     4≤Data.atX x d.V+max 0 (-(Data.atX x d.a+2*Data.atX x d.R))):=by
   let i:=orderOneCredit D x
   let l:=squarePolarAllowance D x
   let A:=ord x (ext a)
@@ -125,6 +131,16 @@ theorem native_bound70 {D:KerD45Data}
   have one (h:i=1):1≤2*Zk+2*U+8+A ∧ (A=1→ Zk+U= -4→ Zk= -2):=by
    have l1:l=1:=by clear * - il h lo;omega
    exact flat_one70 s p0 p q r qn p2 q2 r2 x l1 h R T norm cap (by change 2*max 0 (-J)≤A+2;clear * - fj l1;omega)
+  constructor
+  swap
+  ·by_cases tr:x∈threePolarNodes D
+   ·have tr1:threeSiteIndicator D x=1:=if_pos tr
+    have trb:4≤Zk+max 0 (-J)+U:=companion_three6430 s p0 bn p q r qn p2 q2 r2 cap primitive x tr
+    refine .inr ⟨tr1,?_,?_,?_⟩
+    ·change 4-3*l≤Zk;clear * - t0 tr1;omega
+    ·rw[d.atP];change 4-3*l≤Zk+ord x (ext T);clear * - t0 tr1;omega
+    ·rw[d.atV];change 4≤Zk+U+max 0 (-(A+2*B));clear * - ja trb;omega
+   exact .inl (if_neg tr)
   refine ⟨lo,io,il,ha,hq,(odd_regular70 bn On od x).1,(odd_regular70 bn On od x).2,ek,even70 x d.vn vd,?_,?_,?_,?_,?_,?_⟩
   ·change -2*l≤Zk;clear * - lo ek t0 th;omega
   ·rw[d.atP];change -3*l≤Zk+ord x (ext T);clear * - t0 th;omega
@@ -142,8 +158,8 @@ theorem native_bound70 {D:KerD45Data}
   ·rw[d.atV];change -4*l≤Zk+U+max 0 (-(A+2*B));clear * - ja v0;omega
   ·rw[d.atV];intro i1 a1 v4
    exact regular70 (s:=s) γ gn lin qn r p2 q2 r2 Rn x i1 a1 ((one i1).2 a1 v4)
- have ht:=d.global_bound D rfl sites (native_general_q_squared q q2) bN gl
- change Bound (spatialDegree (planeMap (D.gj 2))) _ _ _ _ _ _ _ _ _ at ht
+ have ht:=d.global_bound D rfl (fun x=>(sites x).1) cap (fun x=>(sites x).2) (native_general_q_squared q q2) bN gl
+ change Bound (spatialDegree (planeMap (D.gj 2))) _ _ _ _ _ _ _ _ _ _ at ht
  rw[spatialDegree_algebraMap] at ht
  exact ht
 

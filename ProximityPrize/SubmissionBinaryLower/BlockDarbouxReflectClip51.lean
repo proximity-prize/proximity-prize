@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.BlockDarbouxReflectBox51
 import ProximityPrize.SubmissionBinaryLower.BlockDarbouxMotionPrice44
+set_option Elab.async false
 
 set_option linter.all false
 
@@ -26,34 +27,35 @@ namespace Layout
 local notation "V("y")" => eval₂RingHom φ y
 
 /-- Unused denominator orders in the first two rows of the layout. -/
-private def spare68 (j:Fin 3):ℕ:=if j=0 then 8 else if j=1 then 3 else 0
+private def spare68 (j:Fin 3) (k:Fin 2):ℕ:=
+ if j=0 then 8 else if j=1 then (if k=0 then 4 else 3) else 0
 private def height68 (j:Fin 3) (k:Fin 2):ℕ:=
- if j=2 then (if k=0 then 7 else 4) else 50-spare68 j
+ if j=2 then (if k=0 then 7 else 4) else if j=1 then (if k=0 then 35 else 33) else 42
 
 /-- Extend the summation by zero coefficients before using the existing
     clearing lemma. The extra orders in the denominator pay for these
     positions without imposing additional vanishing on the source. -/
 def Padded68 (q:Layout) (t:K[X]) (a:q.space K):Prop:=
  ∀(j:Fin 3) (k:Fin 2),
- q.n j k+spare68 j+3*k.val+8*(4*j.val)≤q.M ∧
- ∀l≤q.n j k,t^(2*(50-(q.n j k+spare68 j-l)))∣(q.base j k a).coeff (2*l)
+ q.n j k+spare68 j k+3*k.val+8*(4*j.val)≤q.M ∧
+ ∀l≤q.n j k,t^(2*(50-(q.n j k+spare68 j k-l)))∣(q.base j k a).coeff (2*l)
 
 theorem pad68 (q:Layout) {t:K[X]} (tn:t≠0)
    (mm:q.M=70) (ce:q.ceiling≤124) (mc:q.col 1≤69) (pc:q.col 2≤14):
-   Budget K (4585*t.natDegree) (q.Padded68 t):=by
- let cost (j:Fin 3) (l:ℕ):=50-(l+spare68 j)
+   Budget K (4367*t.natDegree) (q.Padded68 t):=by
+ let cost (j:Fin 3) (k:Fin 2) (l:ℕ):=50-(l+spare68 j k)
  let test (j:Fin 3) (k:Fin 2) (l:ℕ) (a:q.space K):Prop:=
-    t^(2*cost j l)∣(q.base j k a).coeff (2*(q.n j k-l))
- have coltest (j:Fin 3) (k:Fin 2) (l:ℕ):Budget K (cost j l*t.natDegree) (test j k l):=by
+    t^(2*cost j k l)∣(q.base j k a).coeff (2*(q.n j k-l))
+ have coltest (j:Fin 3) (k:Fin 2) (l:ℕ):Budget K (cost j k l*t.natDegree) (test j k l):=by
   let A:q.space K→ₗ[K] K[X]:={
    toFun:=fun a=>(q.base j k a).coeff (2*(q.n j k-l))
    map_add':=by intros;rw[map_add,coeff_add]
    map_smul':=by intros;rw[RingHom.id_apply,map_smul,AddMonoidAlgebra.coeff_smul_apply]}
-  refine paidEven60 A ?_ tn (cost j l)
+  refine paidEven60 A ?_ tn (cost j k l)
   intro u
   change ((q.base j k u).coeff _).derivative=0
   rw[←coeff_dXBi,q.base_dx,coeff_zero]
- let bill (j:Fin 3) (k:Fin 2):=∑l∈Finset.range (height68 j k),cost j l
+ let bill (j:Fin 3) (k:Fin 2):=∑l∈Finset.range (height68 j k),cost j k l
  have per (j:Fin 3) (k:Fin 2):Budget K (bill j k*t.natDegree)
     (fun a=>∀l∈Finset.range (height68 j k),test j k l a):=by
    unfold bill
@@ -63,14 +65,14 @@ theorem pad68 (q:Layout) {t:K[X]} (tn:t≠0)
    (p:=fun j a=>∀k∈(Finset.univ:Finset (Fin 2)),∀l∈Finset.range (height68 j k),test j k l a)
    Finset.univ fun j _=>Budget.all _ fun k _=>per j k
  simp only [←Finset.sum_mul] at all
- have total:(∑j:Fin 3,∑k:Fin 2,bill j k)=4585:=by
+ have total:(∑j:Fin 3,∑k:Fin 2,bill j k)=4367:=by
    simp only[Fin.sum_univ_succ,Finset.sum_empty,Finset.univ_eq_empty,add_zero]
    decide
  rw[total] at all
  refine all.map ?_
  intro a ha j k
- have tail:q.n j k+spare68 j+3*k.val+8*(4*j.val)≤q.M ∧
-    (q.n j k<height68 j k ∨ 50≤height68 j k+spare68 j):=by
+ have tail:q.n j k+spare68 j k+3*k.val+8*(4*j.val)≤q.M ∧
+    (q.n j k<height68 j k ∨ 50≤height68 j k+spare68 j k):=by
    have den:=q.den j k
    unfold ceiling col at ce
    unfold col at mc pc
@@ -80,9 +82,9 @@ theorem pad68 (q:Layout) {t:K[X]} (tn:t≠0)
  by_cases sm:q.n j k-l<height68 j k
  ·have e:=ha j (Finset.mem_univ _) k (Finset.mem_univ _) _ (Finset.mem_range.mpr sm)
   unfold test cost at e
-  rw[Nat.sub_sub_self hl,show q.n j k-l+spare68 j=q.n j k+spare68 j-l by omega] at e
+  rw[Nat.sub_sub_self hl,show q.n j k-l+spare68 j k=q.n j k+spare68 j k-l by omega] at e
   exact e
- rw[Nat.sub_eq_zero_of_le (show 50≤q.n j k+spare68 j-l by omega),mul_zero,pow_zero]
+ rw[Nat.sub_eq_zero_of_le (show 50≤q.n j k+spare68 j k-l by omega),mul_zero,pow_zero]
  exact one_dvd _
 
 variable {q:Layout} {r b t:K[X]} {i:ℕ}
@@ -94,14 +96,14 @@ private theorem mono68 (j:Fin 3) (k:Fin 2) (hi:i≤ j.val):
   q.Bounded r b t i (V(y) (q.pol r μ j k a)*V(y) (R51 h f)^k.val*(value51 h f d y)^(4*(j.val-i))):=by
  have zero (l:ℕ) (hl:q.n j k<l):(q.base j k a).coeff (2*l)=0:=
    coeff_eq_zero_of_natDegree_lt (lt_of_le_of_lt (q.base_deg j k a) (by omega))
- have ext (w:ℕ):turn r μ (q.n j k+spare68 j) w (q.base j k a)=
+ have ext (w:ℕ):turn r μ (q.n j k+spare68 j k) w (q.base j k a)=
      turn r μ (q.n j k) w (q.base j k a):=by
    simp only[turn,LinearMap.coe_mk,AddHom.coe_mk]
    symm
    refine Finset.sum_subset (Finset.range_mono (by omega)) ?_
    intro l _ hl
    rw[zero l (by rw[Finset.mem_range] at hl;omega),map_zero,zero_mul,zero_mul]
- have pr:price q.D q.ws q.R q.W (q.n j k+spare68 j) q.M (4*j.val) k.val q.L (q.base j k a):=by
+ have pr:price q.D q.ws q.R q.W (q.n j k+spare68 j k) q.M (4*j.val) k.val q.L (q.base j k a):=by
    refine ⟨(pd j k).1,?_⟩
    intro l _ nz
    exact (q.base_price j k a).2 _ (le_of_not_gt fun h=>nz (zero l h)) nz

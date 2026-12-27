@@ -4,6 +4,7 @@ import ProximityPrize.SubmissionBinaryLower.AlphaCut682
 import ProximityPrize.SubmissionBinaryLower.AlphaCut683
 import ProximityPrize.SubmissionBinaryLower.AlphaCut684
 import Mathlib.Tactic.IntervalCases
+set_option Elab.async false
 
 set_option linter.all false
 

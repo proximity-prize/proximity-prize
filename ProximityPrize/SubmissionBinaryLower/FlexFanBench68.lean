@@ -1,6 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.FlexFanPoint68
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 section
 set_option maxHeartbeats 1700000
 set_option maxRecDepth 5000

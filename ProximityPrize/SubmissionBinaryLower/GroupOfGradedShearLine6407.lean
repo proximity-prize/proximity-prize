@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.QuarticPencil6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfHardScalarResidual6407
+set_option Elab.async false
 
 set_option linter.all false
 

@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.OrderBills69
 import ProximityPrize.SubmissionBinaryLower.CapsBilling65
+set_option Elab.async false
 set_option linter.all false
 
 section UnitExpenseGoal69
@@ -14,8 +15,8 @@ when the two independent parts of the certificate are combined. -/
 class ExpenseProof69 : Prop where
  settle {x:ℕ → ℚ} {z:ℚ} (row:DegreeRows x)
   (hz:z≤x 8)
-  (short39:1000*x 1+1302*(2*x 4+x 5)≤314720000+1197*x 6)
-  (tight42:1000*x 1+1317*(x 4+x 5)≤317739000+1145*x 6)
+  (short39:1000*x 1+1300*(2*x 4+x 5)≤315250000+1197*x 6)
+  (tight42:1000*x 1+1317*(x 4+x 5)≤318450000+1145*x 6)
   (extra65:StableGuard63 x z)
   (e8gate:eighthGuard64 x z)
   (log:Bill x z):terminalPrices x z

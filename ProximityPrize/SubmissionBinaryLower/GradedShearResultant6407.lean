@@ -1,6 +1,7 @@
 import Mathlib.Data.Finsupp.Basic
 import ProximityPrize.SubmissionBinaryLower.HasseEliminantRoot6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfGradedTailInterpolation6407
+set_option Elab.async false
 
 set_option linter.all false
 

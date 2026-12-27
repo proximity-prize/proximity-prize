@@ -1,7 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.HybridTests71
 import ProximityPrize.SubmissionBinaryLower.BandSystem70
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.Band70
 open Polynomial B6401ContactKerD B6401QuotInterp B6402SeedCoordinates
 open B6402FilteredJets B6402ProductJets B6402PrimarySystem B6402QuotientSpace
@@ -54,7 +54,6 @@ end
 end ProximityPrize.SubmissionBinaryLower.Band70
 
 set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.Band70
 open Polynomial B6401ContactKerD B6401QuotInterp B6402SeedCoordinates
 open B6402FilteredJets B6402ProductJets B6402PrimarySystem B6402QuotientSpace
@@ -122,7 +121,6 @@ theorem trim_contact {M k:ℕ} (h:M≤n) (v:Seeds (n-k) s q T→K)
 end
 end ProximityPrize.SubmissionBinaryLower.Band70
 
-set_option Elab.async false
 set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.B6407MixedTotal
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
