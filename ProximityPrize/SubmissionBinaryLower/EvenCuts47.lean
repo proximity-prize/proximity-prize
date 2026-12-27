@@ -1,9 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.EvenLocal72
 import ProximityPrize.SubmissionBinaryLower.Root67
 import ProximityPrize.SubmissionBinaryLower.PayD53
-
 set_option linter.all false
-
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open B6430Wall1Hasse2 B6430Wall1R BetaKernel.Table
@@ -58,12 +56,12 @@ def EvenRow47 (A0 A1 V D0 U F W AA C0 GG:ℤ) (x:ℕ→ℚ) (z cost:ℚ):Prop:=
  V*x 6-A0*(x 4+x 5)+A1*x 5≤D0*(x 10/2)+U*uDegree x-W*(qDegree x-x 14)-
   F*yDegree x+AA*(x 8-z)+C0*((qDegree x-524288)+yDegree x/4)+cost-GG*qDegree x
 abbrev EvenSmall51 (x:ℕ→ℚ) (z:ℚ):Prop:=
- EvenRow47 5 (-1) 6 2 3 2 3 0 2 0 x z 0 ∨
- (yDegree x ≤ 13520 ∧ EvenRow47 49 (-5) 53 28 15 12 21 5 7 5 x z
-    (16*((2097152+199*yDegree x)/448))) ∨
- (13520 ≤ yDegree x ∧ EvenRow47 49 (-5) 53 28 15 31 21 5 7 5 x z
-    (35*((2097152+133*yDegree x)/320))) ∨
- (31600 ≤ yDegree x ∧ EvenRow47 23 (-3) 26 13 8 12 10 1 2 2 x z 0)
+ EvenRow47 202568 113359 84205 16375 54000 25000 44250 0 18125 0 x z 0 ∨
+ (yDegree x ≤ 13520 ∧ EvenRow47 1134137232 567139830 545532108 297614262 151079754 101104816 213329754 49305984 64522623 57704754 x z
+    (137466784*((2097152+199*yDegree x)/448))) ∨
+ (13520 ≤ yDegree x ∧ EvenRow47 9178672 4589904 4415204 2397478 1215826 2613304 1715826 386696 517087 465826 x z
+    (2886696*((2097152+133*yDegree x)/320))) ∨
+ (31600 ≤ yDegree x ∧ EvenRow47 3205167044 1602654522 1526070290 882150250 374611750 1063414000 471285750 48337000 90631875 229600750 x z 0)
 theorem even_floor47 (input:NativeInputs A r) (j:ℕ) (J e:K[X])
   (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j)):
   let x:=terminalCoordinates A B r
@@ -233,8 +231,8 @@ set_option maxHeartbeats 2000000
 set_option maxRecDepth 8000
 theorem even_cut47 {x:ℕ→ℚ} {z:ℚ} (row:DegreeRows x)
   (hz:z≤x 8)
-  (short39:1000*x 1+1300*(2*x 4+x 5)≤315250000+1197*x 6)
-  (tight42:1000*x 1+1317*(x 4+x 5)≤318450000+1145*x 6)
+  (short39:1000*x 1+1300*(2*x 4+x 5)≤315865000+1197*x 6)
+  (tight42:1000*x 1+1317*(x 4+x 5)≤319150000+1145*x 6)
   (cf:StableGuard63 x z) (e8:eighthGuard64 x z) (nx:0≤x 20)
   (cases:(wall1RowIII x∧lossEven72 x∧wall1Correction x∧EvenSmall51 x z)):
   terminalPrices x z:=by
@@ -269,16 +267,16 @@ theorem even_cut47 {x:ℕ→ℚ} {z:ℚ} (row:DegreeRows x)
   rcases disj with cc | ⟨c,p,bb⟩
   ·unfold EvenSmall51 EvenRow47 qDegree uDegree yDegree at row
    rcases row with hrow|⟨hy,hrow⟩|⟨hy,hrow⟩|⟨hy,hrow⟩
-   ·linarith only[n0,n1,p8,p9,p10,p11,p13,p14,p15,p16,odd,cc,cf.wr72,hrow]
-   ·linarith only[c4,n0,n1,n3,p8,p9,p10,p11,p13,p14,p15,p16,odd,cc,cf.cross3,hrow]
-   ·linarith only[c4,n0,n1,n3,p8,p9,p10,p11,p13,p15,p16,odd,cc,hy,cf.cross3,hrow]
-   ·linarith only[c4,n0,n1,n3,p9,p10,p11,p13,p15,p16,p17,cc,hy,cf.short41b,hrow]
+   ·linarith only[n0,n1,n3,p9,p10,p11,p13,p15,p16,odd,s,short39,le,cc,hrow]
+   ·linarith only[p9,p10,p11,p13,p15,p16,p17,odd,cf.crossFour73,cc,hrow]
+   ·linarith only[p9,p10,p11,p13,p15,p16,p17,odd,cf.crossFour68,cc,hy,hrow]
+   ·linarith only[n0,n1,p9,p10,p11,p13,p14,p15,p16,p17,s,hz,cf.cross13,cc,hy,hrow]
   ·unfold terminalSmall.Predicate33 at c
    unfold terminalSmall.Predicate35 at p
    unfold EvenSmall51 EvenRow47 qDegree uDegree yDegree at row
    rcases row with hrow|⟨hy,hrow⟩|⟨hy,hrow⟩|⟨hy,hrow⟩
-   ·linarith only[n0,n1,p8,p9,p11,p12,p14,p16,odd,c,p,bb,cf.wr72,hrow]
-   ·linarith only[c4,n0,n1,n3,p8,p9,p10,p13,p14,p15,p16,p17,c,p,bb,cf.cross3,hrow]
-   ·linarith only[c4,n0,n1,n3,p9,p10,p11,p13,p15,p16,p17,c,p,bb,hy,cf.cross3,hrow]
-   ·linarith only[c4,n0,n1,n3,p9,p10,p11,p15,p16,p17,c,p,bb,hy,cf.short41b,hrow]
+   ·linarith only[n0,n1,p8,p9,p10,p13,p14,p15,p17,s,hz,cf.cross13,mass,bb,hrow]
+   ·linarith only[p9,p10,p11,p12,p13,p15,p16,cf.crossFour73,c,p,bb,hrow]
+   ·linarith only[p9,p10,p11,p12,p13,p14,p15,p16,cf.crossFour68,c,bb,hy,hrow]
+   ·linarith only[n0,n1,n3,p9,p10,p11,p12,p13,p14,p15,p16,p17,hz,cf.cross15,c,hy,hrow]
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430

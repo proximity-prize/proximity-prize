@@ -1,7 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfWeightedResultant
-
 set_option linter.all false
-
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6407GradedTailDimension
 open B6401QuotInterp

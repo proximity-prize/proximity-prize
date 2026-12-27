@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.Bare69
 import ProximityPrize.SubmissionBinaryLower.Bypass69
 import ProximityPrize.SubmissionBinaryLower.Price71
-
 set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 open B6430Wall1R BetaKernel.Table

@@ -1,9 +1,7 @@
 import Mathlib.Data.Finsupp.Basic
 import ProximityPrize.SubmissionBinaryLower.HasseEliminantRoot6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfGradedTailInterpolation6407
-
 set_option linter.all false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407SeedResidue
 open Polynomial
 open scoped BigOperators

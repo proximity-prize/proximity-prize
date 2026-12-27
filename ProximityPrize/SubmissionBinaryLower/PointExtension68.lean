@@ -1,8 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.Binary6410PointSurplus
 import ProximityPrize.SubmissionBinaryLower.NativeCompanionSite6432
-
 set_option linter.all false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6410PointSurplus
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResultantOrd B6401ResLineOrd
 open B6401Params

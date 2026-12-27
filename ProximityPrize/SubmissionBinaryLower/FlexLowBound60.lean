@@ -1,6 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.FlexFan60
 set_option linter.all false
-set_option Elab.async false
 section
 set_option maxHeartbeats 1200000
 set_option maxRecDepth 5400
@@ -354,14 +353,13 @@ variable {L:Type} [Field L] [CharP L 2]
 local notation "ι" => emb L
 variable {I:Type} [Fintype I]
 section
-def lowBase60 (e:ℕ):ℝ:=if e=13 then 1457/50 else if e=14 then 641/10 else 70
-def lowCorePrice62 (e:ℕ):ℝ:=if e=13 then 1407/50 else if e=14 then 641/10 else 69
+def lowBase60 (e:ℕ):ℝ:=if e=13 then 59/2 else if e=14 then 641/10 else 70
+def lowCorePrice62 (e:ℕ):ℝ:=if e=13 then 57/2 else if e=14 then 641/10 else 69
 theorem lowPositive60 {e g:ℕ} {S D R T H U:ℝ}
  (hg:0<g) (he:13≤e) (hi:e≤15) (rn:0≤R) (hn:0≤H) (hr:H≤R) (tn:0≤T)
  (ut:U≤T) (dn:0≤D) (vol:3*R+2*(g:ℝ)*T≤e)
  {W ρ F:ℝ} (hw:H≤W) (hu:U≤ρ) (fn:0≤F)
- (kind:(W=1∧ρ=1)∨(W=2∧ρ=5/6)∨(W=3∧ρ=1/2∧(if e=14 then 0 else 1)≤F) ∨
-  (W=4∧ρ=1/2∧(if e=14 then 7 else 8)≤F)∨(W=4∧ρ=1/2∧3≤D))
+ (kind:(W=1∧ρ=1)∨(W=2∧ρ=5/6))
  (bd:∀l:ℝ,S≤3*(etaFlex60 e)^2*ρ+6*etaFlex60 e*H+recovery60 e*g-
      (2*(g:ℝ)+D)*R+6*l*(R-zFlex60 e+etaFlex60 e*U)+3*l^2*T):
  S≤lowCorePrice62 e+F:=by
@@ -374,7 +372,7 @@ theorem lowPositive60 {e g:ℕ} {S D R T H U:ℝ}
  have gl:(1:ℝ)≤g:=by exact_mod_cast hg
  by_cases large:6≤g
  ·have gg:(6:ℝ)≤g:=by exact_mod_cast large
-  have ru:ρ≤1:=by rcases kind with ⟨_,rfl⟩|⟨_,rfl⟩|⟨_,rfl,_⟩|⟨_,rfl,_⟩|⟨_,rfl,_⟩<;>norm_num
+  have ru:ρ≤1:=by rcases kind with ⟨_,rfl⟩|⟨_,rfl⟩<;>norm_num
   have r:=bd (2/3*g)
   have rr:=mul_nonneg gn rn
   interval_cases e
@@ -382,7 +380,7 @@ theorem lowPositive60 {e g:ℕ} {S D R T H U:ℝ}
  have gh:(g:ℝ)≤5:=by exact_mod_cast (by omega:g≤5)
  have box:=mul_nonneg (sub_nonneg.mpr gh) (sub_nonneg.mpr hw)
  have floor:=mul_nonneg (sub_nonneg.mpr gl) hn
- rcases kind with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl,hf⟩|⟨rfl,rfl,hf⟩|⟨rfl,rfl,hd⟩
+ rcases kind with ⟨rfl,rfl⟩|⟨rfl,rfl⟩
  ·interval_cases e
   ·have r:=bd (887/1000*g)
    norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r gv ⊢
@@ -403,58 +401,7 @@ theorem lowPositive60 {e g:ℕ} {S D R T H U:ℝ}
   ·have r:=bd (233/250*g)
    norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r gv ⊢
    linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn]
- ·interval_cases e
-  ·have r:=bd (151/100*g)
-   norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r gv hf ⊢
-   linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn,hf]
-  ·have r:=bd (42/25*g)
-   norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r gv ⊢
-   linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn]
-  ·have r:=bd (1423/1000*g)
-   norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r gv ⊢
-   linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn]
- ·interval_cases e
-  ·by_cases one:g=1
-   ·subst g
-    have r:=bd (23/10)
-    norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r vol hf ⊢
-    linarith only[dr,r,hr,hn,hw,hu,vol,hf]
-   have g2:(2:ℝ)≤g:=by exact_mod_cast (by omega:2≤g)
-   have fl2:=mul_nonneg (sub_nonneg.mpr g2) hn
-   have r:=bd (3/2*g)
-   norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r gv hf ⊢
-   linarith only[g2,gh,dr,gr,gv,r,hr,hn,hw,gu,box,fl2,fn,hf]
-  ·by_cases one:g=1
-   ·subst g
-    have r:=bd (27/10)
-    norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r vol hf ⊢
-    linarith only[dr,r,hr,hn,hw,hu,vol,hf]
-   have g2:(2:ℝ)≤g:=by exact_mod_cast (by omega:2≤g)
-   have fl2:=mul_nonneg (sub_nonneg.mpr g2) hn
-   have r:=bd (181/100*g)
-   norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r gv hf ⊢
-   linarith only[g2,gh,dr,gr,gv,r,hr,hn,hw,gu,box,fl2,fn,hf]
-  ·have r:=bd (1937/1000*g)
-   norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r gv hf ⊢
-   linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn,hf]
- ·have dr':=mul_le_mul_of_nonneg_right hd rn
-  interval_cases e
-  ·by_cases one:g=1
-   ·subst g
-    have r:=bd 2
-    norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r vol ⊢
-    linarith only[dr',r,hr,hn,hw,hu,vol,fn]
-   have g2:(2:ℝ)≤g:=by exact_mod_cast (by omega:2≤g)
-   have fl2:=mul_nonneg (sub_nonneg.mpr g2) hn
-   have r:=bd (3/2*g)
-   norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r gv ⊢
-   linarith only[g2,gh,dr,gr,gv,r,hr,hn,hw,gu,box,fl2,fn,dr']
-  ·have r:=bd (457/250*g)
-   norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r gv ⊢
-   linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn,dr']
-  ·have r:=bd (473/250*g)
-   norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r gv ⊢
-   linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn,dr']
+
 end
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end

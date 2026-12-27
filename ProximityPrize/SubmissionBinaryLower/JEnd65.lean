@@ -1,7 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.JPaint65
-
 set_option linter.all false
-
 section UnitJLinear65
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 6600

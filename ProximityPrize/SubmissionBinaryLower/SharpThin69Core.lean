@@ -1,9 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.SharpThin69Price
-import ProximityPrize.SubmissionBinaryLower.ThinGraded69
+import ProximityPrize.SubmissionBinaryLower.ThinTotal69
 import ProximityPrize.SubmissionBinaryLower.BetaDirectBase6436
-
 set_option linter.all false
-
 namespace ProximityPrize.SubmissionBinaryLower.B64SharpThin69
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params (wY Ndom)
@@ -109,9 +107,9 @@ noncomputable def primaryDepth {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (
 noncomputable def missDepth {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (i:I):ℕ:=
  (if i∈regular f then 1288 else 0)+(if i∈thinTwos46 f then 1351 else 0)
 theorem weight_affine (nr n₀ n₁ n₃ E N:ℕ) (part:n₀+n₁+n₃+nr+E=2097152):
-  ((2*(5552*1477140+1288*nr+2694*n₃+1351*N)-1:ℕ):ℤ) =
+  ((2*(5552*1477060+1288*nr+2694*n₃+1351*N)-1:ℕ):ℤ) =
    affineWeight n₀ n₁ n₃ E N:=by
- have po:1≤2*(5552*1477140+1288*nr+2694*n₃+1351*N):=by omega
+ have po:1≤2*(5552*1477060+1288*nr+2694*n₃+1351*N):=by omega
  zify [po];unfold affineWeight;omega
 theorem uniform_load {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q)
   (Az:Finset I) (many:A≤Az.card) (forced:three f ⊆ Az):
@@ -132,40 +130,40 @@ theorem uniform_load {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q)
  have hsum (S:Finset I) (c:ℕ):(∑ i:I,if i∈S then c else 0)=S.card*c:=by
   rw[Finset.sum_ite_mem,Finset.univ_inter,Finset.sum_const,smul_eq_mul]
  simp only[split,Finset.sum_add_distrib,hsum]
- unfold weight;have hA:A=1477140:=rfl;rw[hA] at many ⊢
- exact (fun a r t e (ha:1477140≤a)=>
-  (by omega:2*(5552*1477140+1288*r+2694*t+1351*e)-1 <
+ unfold weight;have hA:A=1477060:=rfl;rw[hA] at many ⊢
+ exact (fun a r t e (ha:1477060≤a)=>
+  (by omega:2*(5552*1477060+1288*r+2694*t+1351*e)-1 <
    a*(2*5552)+r*(2*1288)+t*(2*2694)+e*(2*1351)))
   Az.card (regular f).card (three f).card (thinTwos46 f).card many
 theorem order_at (k r t e l:ℕ) (hk:k≤3)
   (eq:resultantOrder (5552+r+t+e) k 2820≤l+2*r):
   (2*5552:ℤ)+2*(t:ℤ)+2*(e:ℤ)+2820*(2*(k:ℤ)-1)≤(l:ℤ):=by
  interval_cases k<;>simp[resultantOrder] at eq<;>omega
-theorem cleaned_weight_numeric (w wf nr nt ne:ℕ) (h1:wf≤5661500) (h2:ne≤35000 ∧ nt≤89563)
-  (h3:w+2*1288*nr≤2*(5552*1477140+1288*nr+2694*nt+1351*ne)-1+2820*(wf-1048574)):
-  w≤29987749324:=by
- have up : wf-1048574≤4612926 := Nat.sub_le_sub_right h1 1048574
- have top : w+2*1288*nr≤2*(5552*1477140+1288*nr+2694*nt+1351*ne)+2820*4612926 :=
+theorem cleaned_weight_numeric (w wf nr nt ne:ℕ) (h1:wf≤5664000) (h2:ne≤35000 ∧ nt≤90698)
+  (h3:w+2*1288*nr≤2*(5552*1477060+1288*nr+2694*nt+1351*ne)-1+2820*(wf-1048574)):
+  w≤30000026384:=by
+ have up : wf-1048574≤4615426 := Nat.sub_le_sub_right h1 1048574
+ have top : w+2*1288*nr≤2*(5552*1477060+1288*nr+2694*nt+1351*ne)+2820*4615426 :=
   h3.trans (Nat.add_le_add (Nat.sub_le _ _) (Nat.mul_le_mul_left 2820 up))
  linarith only [top,h2.1,h2.2]
 theorem cleaned_weight {u₀ u₁:I→K} {q:ℕ} {f:Model u₀ u₁ q} {Q:BiPoly (Polynomial K)}
-  (hi:f.WF≤5661500) (charge:(thinTwos46 f).card≤35000 ∧ (three f).card≤89563)
+  (hi:f.WF≤5664000) (charge:(thinTwos46 f).card≤35000 ∧ (three f).card≤90698)
   (wt:weightedSupportDegree Q wY+2*1288*(regular f).card≤weight f+2820*(f.WF-(wY-1))):
-  weightedSupportDegree Q wY≤29987749324:=by
+  weightedSupportDegree Q wY≤30000026384:=by
  have hw:(wY-1:ℕ)=1048574:=by decide
  rw[hw] at wt
  unfold weight at wt
- have hA:A=1477140:=rfl
+ have hA:A=1477060:=rfl
  rw[hA] at wt
  exact cleaned_weight_numeric _ _ _ _ _ hi charge wt
 theorem cleaned_deficit {u₀ u₁:I→K} {q:ℕ} {f:Model u₀ u₁ q} {Q:BiPoly (Polynomial K)}
   {Az:Finset I} (kcap: ∀ i,f.k i≤3) (forced:three f ⊆ Az) (hexc:(thinTwos46 f).card≤35000)
   (wt:weightedSupportDegree Q wY+2*1288*(regular f).card≤weight f+2820*(f.WF-(wY-1)))
   (ordQ: ∀ i,resultantOrder (primaryDepth f i) (f.k i) 2820≤lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i)+(if i∈regular f then 2576 else 0))
-  (gapHi:G_val f.WF f.k Az<79501):
+  (gapHi:G_val f.WF f.k Az<80501):
   (weightedSupportDegree Q wY:ℤ) -
    (∑ i∈Az,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ)) +
-   2*(5552:ℤ)*((Az.card:ℤ)-(A:ℤ))≤318760000:=by
+   2*(5552:ℤ)*((Az.card:ℤ)-(A:ℤ))≤321580000:=by
  classical
  have site (i:I):
    (11104:ℤ)+(if i∈three f then (5388:ℤ) else 0)+(if i∈thinTwos46 f then (2702:ℤ) else 0)+2820*(2*(f.k i:ℤ)-1) ≤
@@ -188,17 +186,17 @@ theorem cleaned_deficit {u₀ u₁:I→K} {q:ℕ} {f:Model u₀ u₁ q} {Q:BiPol
  have hw:(wY-1:ℕ)=1048574:=by decide
  rw[hw] at cg
  have wI:(weightedSupportDegree Q wY:ℤ)+2576*((regular f).card:ℤ) ≤
-   2*(5552*1477140+1288*((regular f).card:ℤ)+2694*((three f).card:ℤ)+1351*((thinTwos46 f).card:ℤ))-1+2820*((f.WF:ℤ)-1048574):=by
+   2*(5552*1477060+1288*((regular f).card:ℤ)+2694*((three f).card:ℤ)+1351*((thinTwos46 f).card:ℤ))-1+2820*((f.WF:ℤ)-1048574):=by
   have h:=Int.ofNat_le.mpr wt;have hwf:=f.lower;rw[hw] at h hwf
-  have hpos:1≤2*(5552*1477140+1288*(regular f).card+2694*(three f).card+1351*(thinTwos46 f).card):=
-   (fun r t e=> (by omega:1≤2*(5552*1477140+1288*r+2694*t+1351*e))) _ _ _
-  have hW:(weight f:ℤ)=2*(5552*1477140+1288*((regular f).card:ℤ)+2694*((three f).card:ℤ)+1351*((thinTwos46 f).card:ℤ))-1:=by
-   unfold weight;have hA:A=1477140:=rfl;rw[hA];zify [hpos]
+  have hpos:1≤2*(5552*1477060+1288*(regular f).card+2694*(three f).card+1351*(thinTwos46 f).card):=
+   (fun r t e=> (by omega:1≤2*(5552*1477060+1288*r+2694*t+1351*e))) _ _ _
+  have hW:(weight f:ℤ)=2*(5552*1477060+1288*((regular f).card:ℤ)+2694*((three f).card:ℤ)+1351*((thinTwos46 f).card:ℤ))-1:=by
+   unfold weight;have hA:A=1477060:=rfl;rw[hA];zify [hpos]
   push_cast [Nat.cast_sub hwf] at h;linarith only[h,hW]
- have hG:(f.WF:ℤ)-1048574-(∑ i∈Az,(2*(f.k i:ℤ)-1))≤79500:=by omega
+ have hG:(f.WF:ℤ)-1048574-(∑ i∈Az,(2*(f.k i:ℤ)-1))≤80500:=by omega
  have hEC:((thinTwos46 f).card:ℤ)≤35000:=by exact_mod_cast hexc
  have hFitExc:(0:ℤ)≤((Az ∩ thinTwos46 f).card:ℤ):=by positivity
- change _-_+2*(5552:ℤ)*((Az.card:ℤ)-(1477140:ℕ))≤(318760000:ℕ)
+ change _-_+2*(5552:ℤ)*((Az.card:ℤ)-(1477060:ℕ))≤(321580000:ℕ)
  push_cast at sumL hG ⊢;linarith only[wI,sumL,hG,hEC,hFitExc]
 theorem local_cost_grouped {u₀ u₁:I→K} {q:ℕ}
   (f:Model u₀ u₁ q) (T H:ℕ) (kcap: ∀ i,f.k i≤3):
@@ -292,26 +290,26 @@ theorem partition_counts {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (kcap: 
 theorem three_mem {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) {i:I} (hi:i∈three f):
   f.k i=3:=(Finset.mem_filter.mp hi).2
 attribute [local irreducible] excTwo regular three count exceptionalCount
-theorem hT_aux {q H:ℕ} (hq:q=1∨q=2) (hH:H≤42*q):H≤474657098*q:=by
+theorem hT_aux {q H:ℕ} (hq:q=1∨q=2) (hH:H≤42*q):H≤470414095*q:=by
  rcases hq with rfl | rfl<;>omega
-theorem wf_le_weight_aux {wf r t e:ℕ} (h:wf≤5661500):
-  wf≤2*(5552*1477140+1288*r+2694*t+1351*e)-1:=by omega
+theorem wf_le_weight_aux {wf r t e:ℕ} (h:wf≤5664000):
+  wf≤2*(5552*1477060+1288*r+2694*t+1351*e)-1:=by omega
 theorem sr_bound_aux {q H h:ℕ} (hq:q=1∨q=2) (hH:H≤42*q) (hseed:h+5*q≤H):
-  q*(16503+2820)+h*2820≤474657098*q+1:=by
+  q*(16503+2820)+h*2820≤470414095*q+1:=by
  rcases hq with rfl | rfl<;>omega
 theorem cr_bound_aux {q H h:ℕ} (hq:q=1∨q=2) (hH:H≤42*q) (hseed:h+5*q≤H):
-  q*(16503+2820-5)+h*2819≤474657098*q-H+1:=by
+  q*(16503+2820-5)+h*2819≤470414095*q-H+1:=by
  rcases hq with rfl | rfl<;>omega
 theorem nr_eq_aux {a b d r e:ℕ} (h:a+b+d+r+e=2097152):
   (r:ℤ)=2097152-(a:ℤ)-(b:ℤ)-(d:ℤ)-(e:ℤ):=by omega
 theorem r1_bound_aux {q pd:ℕ} (hq:q=1∨q=2) (hd:pd≤10885):
-  q*(2820+2*pd)≤474657098*q+1:=by
+  q*(2820+2*pd)≤470414095*q+1:=by
  rcases hq with rfl | rfl<;>omega
 theorem r2_bound_aux {q H pd k:ℕ} (hq:q=1∨q=2) (hH:H≤42*q) (hd:pd≤10885):
-  q*(2819+2*(pd-k))≤474657098*q-H+1:=by
+  q*(2819+2*(pd-k))≤470414095*q-H+1:=by
  rcases hq with rfl | rfl<;>omega
 theorem upper_bound_aux {q H d:ℕ} (hq:q=1∨q=2) (hH:H≤42*q)
-  (h1:d≤474657098*q+2820*H):d≤474775538*q:=by
+  (h1:d≤470414095*q+2820*H):d≤470532535*q:=by
  rcases hq with rfl | rfl<;>omega
 theorem card_graded_congr {W₁ W₂:ℕ} (h:W₁=W₂) (w s q T J d h₀:ℕ):
   Fintype.card (GradedSlots w W₁ s q T J d h₀) =

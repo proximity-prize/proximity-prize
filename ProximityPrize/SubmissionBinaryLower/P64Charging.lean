@@ -10,9 +10,7 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 import Mathlib.Tactic
 import CompPoly.ToMathlib.Polynomial.BivariateMultiplicity
-
 set_option linter.all false
-
 section
 namespace ProximityPrize.SubmissionBinaryLower
 namespace BCHKSSubstitutionVanish

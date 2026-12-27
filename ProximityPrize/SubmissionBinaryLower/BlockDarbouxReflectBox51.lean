@@ -1,8 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfPrefixFlatten6407
 import Mathlib.Algebra.Polynomial.Reverse
-
 set_option linter.all false
-
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
 section

@@ -1,8 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.GradedShearResultant6407
 import ProximityPrize.SubmissionBinaryLower.Narrow61Base
-
 set_option linter.all false
-
 set_option autoImplicit false
 section
 set_option maxHeartbeats 1800000

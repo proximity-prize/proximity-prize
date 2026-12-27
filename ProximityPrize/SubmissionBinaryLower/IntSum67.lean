@@ -1,9 +1,7 @@
 import Mathlib.Algebra.Order.Ring.Abs
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
-
 set_option linter.all false
-
 /-! Bounded positional representation of integer linear forms. -/
 namespace ProximityPrize.SubmissionBinaryLower.IntSum67
 open Int.Internal.Linear
@@ -286,3 +284,88 @@ theorem sumFalse (c : Context) (t : RArray Formula) (p : Proof)
  (h : present c t) (cert : valid t.get t.get p) : False :=
  impossible (load h) p (load h) cert
 end ProximityPrize.SubmissionBinaryLower.IntSum67
+
+namespace ProximityPrize.SubmissionBinaryLower.IntSum67.Short73
+open Int.Internal.Linear
+noncomputable section
+abbrev bR {α:Type} (i:Nat) (a b:Lean.RArray α):Lean.RArray α:=.branch i a b
+abbrev lR {α:Type} (a:α):Lean.RArray α:=.leaf a
+abbrev aE := Expr.add
+abbrev sE := Expr.sub
+abbrev nE := Expr.neg
+abbrev mE := Expr.mulL
+abbrev kE := Expr.num
+abbrev oF := Formula.alt
+abbrev pF := Formula.both
+abbrev jP := Proof.step
+abbrev kP := Proof.sum
+abbrev gF (e:Expr):Formula:=.le (.num 0) e
+abbrev hF (e:Expr):Lean.RArray Formula:=.leaf (.le (.num 0) e)
+abbrev cE (q:ℤ) (i:Nat):Expr:=.mulL q (.var i)
+abbrev dE (i:Nat):Expr:=.neg (.var i)
+abbrev xV0:Expr:=.var 0
+abbrev xV1:Expr:=.var 1
+abbrev xV2:Expr:=.var 2
+abbrev xV3:Expr:=.var 3
+abbrev xV4:Expr:=.var 4
+abbrev xV5:Expr:=.var 5
+abbrev xV6:Expr:=.var 6
+abbrev xV7:Expr:=.var 7
+abbrev xV8:Expr:=.var 8
+abbrev xV9:Expr:=.var 9
+abbrev xV10:Expr:=.var 10
+abbrev xV11:Expr:=.var 11
+abbrev xV12:Expr:=.var 12
+abbrev xV13:Expr:=.var 13
+abbrev xV14:Expr:=.var 14
+abbrev xV15:Expr:=.var 15
+abbrev xV16:Expr:=.var 16
+abbrev xV17:Expr:=.var 17
+abbrev xV18:Expr:=.var 18
+abbrev xV19:Expr:=.var 19
+abbrev xV20:Expr:=.var 20
+abbrev xV21:Expr:=.var 21
+abbrev xV22:Expr:=.var 22
+abbrev xV23:Expr:=.var 23
+abbrev xV24:Expr:=.var 24
+abbrev xV25:Expr:=.var 25
+abbrev xV26:Expr:=.var 26
+abbrev xV27:Expr:=.var 27
+abbrev xV28:Expr:=.var 28
+abbrev xV29:Expr:=.var 29
+abbrev xV30:Expr:=.var 30
+abbrev xV31:Expr:=.var 31
+abbrev xV32:Expr:=.var 32
+abbrev xV33:Expr:=.var 33
+abbrev xV34:Expr:=.var 34
+abbrev xV35:Expr:=.var 35
+abbrev xV36:Expr:=.var 36
+abbrev xV37:Expr:=.var 37
+abbrev xV38:Expr:=.var 38
+abbrev xV39:Expr:=.var 39
+abbrev xV40:Expr:=.var 40
+abbrev xV41:Expr:=.var 41
+abbrev xV42:Expr:=.var 42
+abbrev xV43:Expr:=.var 43
+abbrev xV44:Expr:=.var 44
+abbrev xV45:Expr:=.var 45
+abbrev xV46:Expr:=.var 46
+abbrev xV47:Expr:=.var 47
+abbrev xV48:Expr:=.var 48
+abbrev xV49:Expr:=.var 49
+abbrev xV50:Expr:=.var 50
+abbrev xV51:Expr:=.var 51
+abbrev xV52:Expr:=.var 52
+abbrev xV53:Expr:=.var 53
+abbrev xV54:Expr:=.var 54
+abbrev xV55:Expr:=.var 55
+abbrev xV56:Expr:=.var 56
+abbrev xV57:Expr:=.var 57
+abbrev xV58:Expr:=.var 58
+abbrev xV59:Expr:=.var 59
+abbrev xV60:Expr:=.var 60
+abbrev xV61:Expr:=.var 61
+abbrev xV62:Expr:=.var 62
+abbrev xV63:Expr:=.var 63
+end
+end ProximityPrize.SubmissionBinaryLower.IntSum67.Short73

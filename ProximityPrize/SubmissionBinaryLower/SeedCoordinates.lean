@@ -1,7 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.B6401ResLineOrd
-
 set_option linter.all false
-
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6402MixedDegree
 open Polynomial B6401ContactKerD B6401QuotInterp

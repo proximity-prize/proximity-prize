@@ -1,5 +1,4 @@
 import ProximityPrize.SubmissionBinaryLower.FlexOutsideBound63
-
 set_option linter.all false
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
@@ -340,9 +339,9 @@ theorem lowPair69 (r:Repair h B 13 P Q a p 2 0 0 0)
  (sh:Fan72 one P Q p a) (marked:∀i,p i=1→0<a i) (z:ℝ)
  (reward:ℝ) (paid:reward=0∨reward=1∧h.map (evalRingHom 0)≠0∧(h.coeff 4).eval 0=0∧
    (B.coeff 13).eval 0=0∧∀i,(Q i).eval 0≠0):
- 6*z*∑i,(a i:ℝ)+6*z*(39/20)*∑i,(p i:ℝ)-
+ 6*z*∑i,(a i:ℝ)+6*z*(493/250)*∑i,(p i:ℝ)-
  ((resultant h B 4 13).rootMultiplicity 0:ℝ)-
- 3*z^2*∑i,∑j,kernel P Q (capW a p 0 0) i j+reward≤1457/50:=by
+ 3*z^2*∑i,∑j,kernel P Q (capW a p 0 0) i j+reward≤59/2:=by
  let M:=capW a p 0 0
  have cap (i:I):3*a i+0+0*p i≤M i:=by unfold M capW capV;omega
  have pp (i:I):p i=0∨p i=1:=by
@@ -360,10 +359,10 @@ theorem lowPair69 (r:Repair h B 13 P Q a p 2 0 0 0)
   simpa only [same,pow_zero,map_one,one_mul] using r.inputs cap
  rcases paid with r0|⟨r0,pr,low,top,qu⟩
  ·have v:=data.tangent69 pm sh r.trial (c:=0) (V:=0) (fun i=>by simp)
-    (by omega) (39/20) z (by norm_num)
+    (by omega) (493/250) z (by norm_num)
   cases one<;>norm_num[M,r0] at v ⊢ <;>linarith only [v]
  ·have v:=data.tangentFar69 pm sh r.trial (c:=0) (V:=0) (fun i=>by simp)
-    (by omega) r.hdeg pr low top qu (39/20) z (by norm_num)
+    (by omega) r.hdeg pr low top qu (493/250) z (by norm_num)
   cases one<;>norm_num[M,r0] at v ⊢ <;>linarith only [v]
 end
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
@@ -756,9 +755,9 @@ theorem pairQuote69 {I:Type} [Fintype I] [Infinite L] {B:L[X][X]} {P Q:I→ L[X]
  (z:ℝ)
  (reward:ℝ) (paid:reward=0∨reward=1∧h.map (evalRingHom 0)≠0∧(h.coeff 4).eval 0=0∧
    (B.coeff 13).eval 0=0∧∀i,(Q i).eval 0≠0):
- 6*z*∑i,(m i:ℝ)+6*z*(39/20)*∑i,(p i:ℝ)-
+ 6*z*∑i,(m i:ℝ)+6*z*(493/250)*∑i,(p i:ℝ)-
  ((resultant h B 4 13).rootMultiplicity 0:ℝ)-
- 3*z^2*∑i,∑j,kernel P Q (capW m p 0 0) i j+reward≤1457/50:=by
+ 3*z^2*∑i,∑j,kernel P Q (capW m p 0 0) i j+reward≤59/2:=by
  have marked (i:I) (ip:p i=1):0<m i:=by
   have hit':(P i).eval 0=x*(Q i).eval 0:=by by_contra ne;simp[hit,ne] at ip
   have qn:(Q i).eval 0≠0:=by

@@ -1,8 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionCuts6430
 import Mathlib.Tactic.IntervalCases
-
 set_option linter.all false
-
 section
 section
 set_option maxHeartbeats 1350000

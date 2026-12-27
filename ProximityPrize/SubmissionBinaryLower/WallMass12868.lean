@@ -1,3 +1,8 @@
+import ProximityPrize.SubmissionBinaryLower.ShiftPass73
+import ProximityPrize.SubmissionBinaryLower.FinalTiny73
+import ProximityPrize.SubmissionBinaryLower.TransferF73
+import ProximityPrize.SubmissionBinaryLower.FinalJoint73
+import ProximityPrize.SubmissionBinaryLower.JointEleven73
 import ProximityPrize.SubmissionBinaryLower.Joint32Lift71
 import ProximityPrize.SubmissionBinaryLower.LevelBalance71
 import ProximityPrize.SubmissionBinaryLower.HighLayer71
@@ -61,7 +66,7 @@ structure Joint53 (H z y m:ℤ):Prop where
  fine256:256≤H→256*m≤524288+z
  fine:128≤H→128*m≤524288+z
  band66:H=32→y≤5504 ∨ 7424<y ∨ (5568≤y∧640*m≤2097152+261*y)
- layer32:H=32→y≤7040 ∨ 32768≤y ∨ (20*m≤11*y ∧ (y≤15744 ∨ 128*m≤23082+66*y))
+ layer32:H=32→y≤7040 ∨ 32768≤y ∨ (20*m≤11*y ∧ (y≤15744 ∨ 128*m≤24576+65*y))
  low6471:H=64→2304<y ∨ 2*m≤y+8 ∨ (768≤y ∧ 256*m≤8768+129*y)
  layer64:H=64→y≤2304 ∨ 32768≤y ∨ (20*m≤11*y ∧ (y≤9344 ∨ 25*m≤13*y) ∧ 2432≤y ∧ 256*m≤9258+132*y)
  rev32:H=32→18624≤y→19200≤y ∨ 3*m≤16834+y
@@ -73,19 +78,24 @@ structure Joint53 (H z y m:ℤ):Prop where
  p128:H=128→(256≤y∧y≤768∧m≤278∧(y=256→m≤1))∨(1024≤y∧y≤3840∧2*m+160≤y)∨
   (4096≤y∧y≤6144∧2*m+z≤y+120)∨6400≤y
  p256:H=256→(y=512∧m≤1)∨(y=1024∧m≤64)∨(y=1536∧m≤172)∨
-  (2048≤y∧y≤2560∧m≤266)∨(3072≤y∧y≤3584∧m≤834)∨(4096≤y∧y≤4608∧m≤1240)∨5120≤y
+  (2048≤y∧y≤2560∧m≤266)∨(3072≤y∧y≤3584∧m≤698)∨(4096≤y∧y≤4608∧m≤698)∨5120≤y
  p512:H=512→(y=1024∧m≤1)∨(y=2048∧m≤128)∨(y=3072∧m≤205)∨
   (y=4096∧2*m+z≤2048)∨5120≤y
  p1024:H=1024→(y=2048∧z=0∧m≤1)∨4096≤y
  pow:1024<H→2048≤H
- pair1671:H=16→(32255≤y ∨ 320*m≤2097152+133*y ∧ (y≤17248 ∨ 576*m≤2097152+265*y)) ∧ (13520≤y ∨ 448*m≤2097152+199*y)
+ pair1671:H=16→(32767≤y ∨ 320*m≤2097152+133*y ∧ (y≤17248 ∨ 576*m≤2097152+265*y)) ∧ (13520≤y ∨ 448*m≤2097152+199*y)
  joint16:H=16→31000≤y ∨ 320*m≤2097152+133*y ∧ (y≤17248 ∨ 576*m≤2097152+265*y)
  joint32x71:H=32→y≤1408 ∨ 7104≤y ∨ (y=2048 ∧ z=0) ∨ 128*m≤17408+68*y
  medium68:H=32→y≤2432 ∨ 7040<y ∨ (2496≤y ∧ y≤7040 ∧ 4*m≤3*y)
  envelope64:H=64→y≤3072 ∨ (y≤9344 ∧ 256*m≤9258+132*y) ∨ (9472≤y ∧ 255*m≤12867+128*y) ∨ 14336≤y
- strong128:H=128→y≤512 ∨ (y=768∧z=128∧m≤161) ∨ (y=1024∧z≤128∧m≤256) ∨ (y=1280∧z=256∧m≤249) ∨ (y=1536∧z≤256∧m≤316) ∨ (y=1792∧z=384∧m≤350) ∨ (y=2048∧z≤384∧m≤550∧4*m+z≤2200) ∨ (2304≤y∧2*m+1370≤y∧(y≤3840∨2*m+1460≤y)) ∨ 7936≤y
+ strong128:H=128→y≤512 ∨ (y=768∧z=128∧m≤161) ∨ (y=1024∧z≤128∧m≤210) ∨ (y=1280∧z=256∧m≤249) ∨ (y=1536∧z≤256∧m≤316) ∨ (y=1792∧z=384∧m≤350) ∨ (y=2048∧z≤384∧m≤550∧4*m+z≤2200) ∨ (2304≤y∧2*m+1370≤y∧(y≤3840∨2*m+1460≤y)) ∨ 7936≤y
  middle128:H=128→y≤6144 ∨ 8192≤y ∨ (6400≤y ∧ 2*m+2000≤y)
- envelope128:H=128→(y=512→m≤128) ∧ (y≤768 ∨ 4096≤y ∨ 512*m≤28735+148*y ∨ (z=0 ∧ ((y=1536∧m≤532) ∨ (y=2048∧m≤834) ∨ (y=2560∧m≤560) ∨ (y=3072∧m≤1048) ∨ (y=3584∧m≤596)))) ∧ (y≤3840 ∨ 5*m≤2*y+400 ∨ 8448≤y)
+ envelope128:H=128→(y=512→m≤64) ∧ (y≤768 ∨ 4096≤y ∨ 512*m≤28735+148*y ∨ (z=0 ∧ ((y=1536∧m≤532) ∨ (y=2048∧m≤834) ∨ (y=2560∧m≤560) ∨ (y=3072∧m≤1048) ∨ (y=3584∧m≤596)))) ∧ (y≤3840 ∨ 5*m≤2*y+400 ∨ 8704≤y)
+ pole256x73:H=256→y≤5120→z=0 ∨ 1024*m≤30783+139*y
+ eleven73:2048≤H→4096≤H ∨ (y=4096 ∧ m≤1) ∨ 8192≤y
+ triple64x73:H=64→3*m≤4550+y
+ wedge73:H=128→y≤6144 ∨ 512*m≤28735+176*y ∨ 8448≤y
+ shape73:H=128→y≤4608 ∨ 12032≤y ∨ 1000*m≤899376+246*y-276*z ∨ (10240≤y ∧ 4*z+4096≤y)
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
 private theorem pow_joint53 (j i:ℕ) (h:((2^j:ℕ):ℤ)=((2^i:ℕ):ℤ)):j=i:=by
  have x:(2:ℕ)^j=2^i:=by exact_mod_cast h
@@ -101,7 +111,7 @@ theorem joint53 (A:NativeAlphaData s p q R T)
    (Mass (A.secondG B) U sites):=by
  intro U
  have cap:=caps A B j J e jn en gd ed num sites
- refine ⟨jointDirect53 _ _ _,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,cap.level1024,cap.pow,?_,?_,?_,?_,?_,?_,?_,?_ ⟩
+ refine ⟨jointDirect53 _ _ _,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,cap.level1024,cap.pow,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_ ⟩
  ·intro large
   rw[gd]
   have ys:U.Separable:=alphaY_separable (c:=C A.eta) B.coprime
@@ -235,8 +245,16 @@ theorem joint53 (A:NativeAlphaData s p q R T)
   have cut:=f.splitCut63 hd 1 256 768 3 M (by omega) (.inr ⟨by omega,by omega⟩)
    (by decide) (by decide) (by unfold M;omega) (by decide)
   have u0:=f.witness cut
-  let B0:=(23082+66*S.U.natDegree)/128
-  have u1:=f.layer64 sep hd u0 256 6698 66 128 B0 (by omega)
+  by_cases small73:S.U.natDegree<20992
+  ·let B0:=(21632+65*S.U.natDegree)/128
+   have u1:=f.layer64 sep hd u0 164 5248 65 128 B0 (by omega)
+    (by unfold M;omega) (by unfold B0;omega) (by decide) (by decide)
+    (by unfold B0;omega) (by decide)
+   have v:=bound _ u1
+   unfold B0 at v
+   omega
+  let B0:=(24576+65*S.U.natDegree)/128
+  have u1:=f.layer64 sep hd u0 256 8192 65 128 B0 (by omega)
    (by unfold M;omega) (by unfold B0;omega) (by decide) (by decide)
    (by unfold B0;omega) (by decide)
   have v:=bound _ u1
@@ -645,9 +663,9 @@ theorem joint53 (A:NativeAlphaData s p q R T)
   by_cases y1024:S.U.natDegree=1024
   ·left
    by_cases ep:0<S.e.natDegree
-   ·have val:=bound _ (f.witness (Cancel69.pole70 emb f ep 256 2 77 510 (by omega) (by decide) (by decide) (by omega) (by decide)))
+   ·have val:=bound _ (f.witness (Cancel69.pole70 emb f ep 210 2 77 511 (by omega) (by decide) (by decide) (by omega) (by decide)))
     omega
-   have val:=bound _ (f.witness (Affine53.rank72 emb f (by omega) (by omega)))
+   have val:=bound _ (f.witness (JointLow73.rank72x73 emb f (by omega) (by omega)))
    omega
   right
   by_cases y1280:S.U.natDegree=1280
@@ -726,7 +744,7 @@ theorem joint53 (A:NativeAlphaData s p q R T)
   have t:S.U.natDegree=max (512*S.e.natDegree+256) (512*a.natDegree):=f.top
   refine ⟨?_,?_,?_⟩
   ·intro eq512
-   have v:=bound _ (f.witness (Affine53.rank71 emb f (by omega) (by omega)))
+   have v:=bound _ (f.witness (JointTiny73.rank71x73 emb f (by omega) (by omega)))
    omega
   ·by_cases lo:S.U.natDegree≤768
    ·left;omega
@@ -777,7 +795,102 @@ theorem joint53 (A:NativeAlphaData s p q R T)
    ·left
     have v:=bound _ (f.witness (Cancel69.across emb f (by omega) hi))
     omega
+   by_cases eq73:S.U.natDegree=8448
+   ·left
+    have ep73:0<S.e.natDegree:=by omega
+    have v:=bound _ (f.witness (Cancel69.pole70 emb f ep73 2960 16 176 512
+     (by omega) (by decide) (by decide) (by omega) (by decide)))
+    omega
    right;omega
+ ·intro hh lim73
+  have hp:j=8:=pow_joint53 _ 8 hh
+  subst j
+  obtain ⟨S,a,f,dy,dz,bound⟩:=prepare A B 8 J e jn en gd ed num sites low8 high8 2048
+   (by decide) (linear_degree emb low8 9 degreeCheck67low8.1 degreeCheck67low8.2) split8
+  change S.U.natDegree=U.natDegree at dy
+  change B.den.natDegree=256*S.e.natDegree at dz
+  change ∀ M:ℕ,Witness S M→Mass (A.secondG B) U sites≤(M:ℤ) at bound
+  have t:S.U.natDegree=max (1024*S.e.natDegree+512) (1024*a.natDegree):=f.top
+  by_cases ep:0<S.e.natDegree
+  ·right
+   have v:=bound _ (f.witness (Pole53.at8_5120 emb f ep (by omega)))
+   omega
+  left;omega
+ ·intro large
+  by_cases hi:12≤j
+  ·left
+   have big:(2:ℕ)^12≤2^j:=Nat.pow_le_pow_right (by decide) hi
+   omega
+  right
+  have hp:j=11:=by
+   by_contra b
+   have small:(2:ℕ)^j≤2^10:=Nat.pow_le_pow_right (by decide) (by omega)
+   omega
+  subst j
+  obtain ⟨S,a,f,dy,dz,bound⟩:=prepare A B 11 J e jn en gd ed num sites low11 high11 256
+   (by decide) (linear_degree emb low11 12 (by decide) (by decide +kernel)) split11
+  change S.U.natDegree=U.natDegree at dy
+  change ∀ M:ℕ,Witness S M→Mass (A.secondG B) U sites≤(M:ℤ) at bound
+  have top:S.U.natDegree=max (8192*S.e.natDegree+4096) (8192*a.natDegree):=f.top
+  by_cases sm:S.U.natDegree<8192
+  ·left
+   have v:=bound _ (f.single (by omega) (by omega) (inject11 _))
+   omega
+  right;omega
+ ·intro hh
+  have hp:j=6:=pow_joint53 _ 6 hh
+  subst j
+  obtain ⟨S,a,f,dy,sep,dz,bound⟩:=prepareFresh64 A B 6 J e jn en gd ed num sites low6 high6 8192
+   (by decide) (linear_degree emb low6 7 degreeCheck67low6.1 degreeCheck67low6.2) split6
+  change S.U.natDegree=U.natDegree at dy
+  change ∀ M:ℕ,Witness S M→Mass (A.secondG B) U sites≤(M:ℤ) at bound
+  have val:=bound _ (Frame.transferF73 f)
+  omega
+ ·intro hh
+  have hp:j=7:=pow_joint53 _ 7 hh
+  subst j
+  obtain ⟨S,a,f,dy,dz,bound⟩:=prepare A B 7 J e jn en gd ed num sites low7 high7 4096
+   (by decide) (linear_degree emb low7 8 degreeCheck67low7.1 degreeCheck67low7.2) split7
+  change S.U.natDegree=U.natDegree at dy
+  change ∀ M:ℕ,Witness S M→Mass (A.secondG B) U sites≤(M:ℤ) at bound
+  have top:S.U.natDegree=max (512*S.e.natDegree+256) (512*a.natDegree):=f.top
+  by_cases low:S.U.natDegree≤6144
+  ·left;omega
+  right
+  by_cases high:8448≤S.U.natDegree
+  ·right;omega
+  left
+  have hh73:S.U.natDegree≤8192:=by omega
+  by_cases ep:0<S.e.natDegree
+  ·have v:=bound _ (f.witness (Cancel69.pole70 emb f ep ((28735+176*S.U.natDegree)/512) 16 176 512
+     (by omega) (by decide) (by decide) (by omega) (by decide)))
+   omega
+  have ge:S.e.natDegree=0:=by omega
+  by_cases t:S.U.natDegree=6656
+  ·have v:=bound _ (f.witness (f.grid69p13 ge t))
+   omega
+  by_cases t:S.U.natDegree=7168
+  ·have v:=bound _ (f.witness (f.grid69p14 ge t))
+   omega
+  by_cases t:S.U.natDegree=7680
+  ·have v:=bound _ (f.witness (f.grid69p15 ge t))
+   omega
+  have v:=bound _ (f.witness (Cancel69.cut8192 emb f ge (by omega)))
+  omega
+ ·intro hh
+  have hp:j=7:=pow_joint53 _ 7 hh
+  subst j
+  obtain ⟨S,a,f,dy,dz,bound⟩:=prepare A B 7 J e jn en gd ed num sites low7 high7 4096
+   (by decide) (linear_degree emb low7 8 degreeCheck67low7.1 degreeCheck67low7.2) split7
+  change S.U.natDegree=U.natDegree at dy
+  change B.den.natDegree=128*S.e.natDegree at dz
+  change ∀ M:ℕ,Witness S M→Mass (A.secondG B) U sites≤(M:ℤ) at bound
+  have t:S.U.natDegree=max (512*S.e.natDegree+256) (512*a.natDegree):=f.top
+  have q:=Shift73.pass emb f (B.den.natDegree:ℤ) (U.natDegree:ℤ) (Mass (A.secondG B) U sites)
+    ((U.natDegree:ℤ)-4*(B.den.natDegree:ℤ)) (by omega) (by omega) (by omega)
+    (by intro dv;omega) (fun i ci=>bound i (f.witness ci)) (by intros;omega)
+  unfold Shift73.Shape at q
+  omega
 end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet
 end UnitJClose53

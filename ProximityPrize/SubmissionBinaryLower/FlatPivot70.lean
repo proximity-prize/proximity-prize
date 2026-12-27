@@ -1,7 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.FlatLeading6430
-
 set_option linter.all false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Flat70
 open B6407ExteriorNative
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant
@@ -110,8 +108,8 @@ theorem costThree72 {a q o k u r t i l:ℤ}
   (oq:min u (q+2*t)≤o+2*r)
   (qu:min k (2*a+4*r)≤q+u)
   (keep:a≤2*o+2) (eo:o%2=0):
-  2*i-16*l+4-(k+u)≤k+2*o+2*(k+u) ∧ 2*i-16*l+4-(k+u)≤2*a+4*(k+t) ∧
-  2*i-16*l+4-(k+u)≤2*a+2*(k+t)+o+2*r+(k+u) :=by
+  2*i-16*l+16-(k+u)≤k+2*o+2*(k+u) ∧ 2*i-16*l+16-(k+u)≤2*a+4*(k+t) ∧
+  2*i-16*l+16-(k+u)≤2*a+2*(k+t)+o+2*r+(k+u) :=by
  constructor
  ·by_cases x:4≤k+u
   ·omega
@@ -228,7 +226,7 @@ theorem atP (x:L):atX x d.P=atX x d.k+atX x d.T:=by
 theorem bound (x:L) {i l:ℤ} (s:Site d x i l) (dn:d.den≠0) (hn:d.aux≠0)
   (j:ℤ) (credit:j=0 ∨ j=1 ∧ 4-3*l≤atX x d.k ∧ 4-3*l≤atX x d.P ∧
     4≤atX x d.V+max 0 (-(atX x d.a+2*atX x d.R))):
-  2*i-16*l+4*j-atX x d.V≤atX x d.aux:=by
+  2*i-16*l+16*j-atX x d.V≤atX x d.aux:=by
  have an:=en70 d.an;have kn:=en70 d.kn;have un:=en70 d.un
  have qn:=en70 d.qn;have rn:=en70 d.rn;have tn:=en70 d.tn
  have ln:=en70 d.ln;have onz:=en70 d.onz;have pn:=en70 d.pn;have vn:=en70 d.vn
@@ -241,8 +239,8 @@ theorem bound (x:L) {i l:ℤ} (s:Site d x i l) (dn:d.den≠0) (hn:d.aux≠0)
  rw[ord_mul x qn un,ord_mul x (mul_ne_zero ln (pow_ne_zero _ an)) (pow_ne_zero _ rn),
     ord_pow x rn,ord_mul x ln (pow_ne_zero _ an),ord_pow x an,d.lo] at o2
  norm_num only [Nat.cast_ofNat,zero_add] at o1 o2
- have h : 2*i-16*l+4*j-((atX x d.k)+(atX x d.u))≤(atX x d.k)+2*(atX x d.o)+2*((atX x d.k)+(atX x d.u)) ∧ 2*i-16*l+4*j-((atX x d.k)+(atX x d.u))≤2*(atX x d.a)+4*((atX x d.k)+(atX x d.T)) ∧
-  2*i-16*l+4*j-((atX x d.k)+(atX x d.u))≤2*(atX x d.a)+2*((atX x d.k)+(atX x d.T))+(atX x d.o)+2*(atX x d.R)+((atX x d.k)+(atX x d.u)) :=by
+ have h : 2*i-16*l+16*j-((atX x d.k)+(atX x d.u))≤(atX x d.k)+2*(atX x d.o)+2*((atX x d.k)+(atX x d.u)) ∧ 2*i-16*l+16*j-((atX x d.k)+(atX x d.u))≤2*(atX x d.a)+4*((atX x d.k)+(atX x d.T)) ∧
+  2*i-16*l+16*j-((atX x d.k)+(atX x d.u))≤2*(atX x d.a)+2*((atX x d.k)+(atX x d.T))+(atX x d.o)+2*(atX x d.R)+((atX x d.k)+(atX x d.u)) :=by
   rcases credit with h0|⟨h1,hk,hp,hv⟩
   ·rw[h0,mul_zero,add_zero]
    exact cost70 (u:=atX x d.u) (t:=atX x d.T) s.lo s.one s.sub s.ha s.hq s.ho s.hk s.ek

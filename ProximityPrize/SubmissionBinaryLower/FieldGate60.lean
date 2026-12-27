@@ -1,8 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.P64GSGeneric
 import ProximityPrize.SubmissionBinaryLower.GroupOfP64C7Residual
-
 set_option linter.all false
-
 namespace ProximityPrize.SubmissionBinaryLower.Affine60
 open Polynomial
 open scoped BigOperators Classical

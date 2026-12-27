@@ -2,9 +2,7 @@ import ProximityPrize.SubmissionBinaryLower.WeightedDegree67
 import ProximityPrize.SubmissionBinaryLower.ProtocolBridge6410
 import ProximityPrize.SubmissionBinaryLower.P64C7ProfileArithmetic
 import Mathlib.FieldTheory.RatFunc.AsPolynomial
-
 set_option linter.all false
-
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 65536
 namespace ProximityPrize.SubmissionBinaryLower

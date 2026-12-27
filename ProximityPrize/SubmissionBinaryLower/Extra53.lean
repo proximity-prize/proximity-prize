@@ -1,9 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.ProbeClaim72
 import ProximityPrize.SubmissionBinaryLower.ScoreSiteE32x60
 import ProximityPrize.SubmissionBinaryLower.WallMass12868
-
 set_option linter.all false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 4600
@@ -363,12 +361,30 @@ structure RulesB72 (m:Mode53) (P:ℤ) (d:Line53):Prop where
   Frame53 k r e w a H G c b v i p T u z L xT → Level53 P H → H∣4*(k-r+w) →
   High53 k r e w a H G b v i → m.main H (k-r+w) G L xT yT →
   0≤d.price k r e w a G c b v i (p+25*max (T-2) 0) T u z L xT yT e
-structure JRules72 (mode:FifthJet.Branch) (sel:FifthJet.Trial) (P:ℤ) (d:Line53) (C E:ℤ):Prop where
+-- The extra trial polynomial is available on the nonzero skip branches.
+def trialSpec73:Spec:=⟨-2,0,-2,-2,-2,-2,0,3,-2,-2,-2,-2,-1,1,-2,-2,-2,false,0,0⟩
+theorem trialInfo73 {m b ν V z:ℤ} (h:FifthJet.Trial.Skip41 m b ν V) :
+    Info trialSpec73 m b ν V z:=by
+ refine ⟨?_,fun _ _=>h.1,h.2.1,?_,fun _ _=>h.1,fun _ _=>h.1,fun _ _ _=>h.1,
+   fun a c g=>((h.2.2 a).2.2 c).1 g,fun a c g=>((h.2.2 a).2.2 c).2 g,
+   fun _ _=>h.1,fun _ _=>h.1,fun _ _=>h.1,fun _ _=>h.1,
+   fun a=>(h.2.2 a).1,fun a=>(h.2.2 a).2.1,fun _ _=>⟨h.1,rfl⟩,
+   fun _ _=>h.1,Or.inl rfl,?_,fun a c g=>((h.2.2 a).2.2 c).1 (by omega)⟩
+ ·simpa [trialSpec73] using h.1
+ ·intro _ _;simpa [trialSpec73] using h.1
+ ·intro _ _ _;simpa [trialSpec73] using h.1
+theorem trialBase73 {m b ν V z:ℤ} (h:FifthJet.Trial.Skip41 m b ν V) :
+    Info trialSpec73 m b 0 V z:=by
+ apply trialInfo73 (show FifthJet.Trial.Skip41 m b 0 V from ?_)
+ refine ⟨h.1,h.2.1,fun a=>⟨(h.2.2 a).1,(h.2.2 a).2.1,?_⟩⟩
+ intro _
+ constructor <;> intro g <;> omega
+structure JetRules73 (profile73:Spec) (mode:FifthJet.Branch) (sel:FifthJet.Trial) (P:ℤ) (d:Line53) (C E:ℤ):Prop where
  zero:∀ {k r e w a H c b v i p T u z L xT yT yW yJ:ℤ},
   Frame53 k r e w a H 0 c b v i p T u z L xT → Level53 P H → H∣4*(k-r+w) →
   Zero53 k r e w v i → Mode53.g.zero H (k-r+w) z L xT yT →
   Zero (TSpec62 sel) H (k-r+w) z L xT yW →
-  Zero (JSpec72 mode) H (k-r+w) z L xT yJ → JZero72 mode H (k-r+w) z yJ →
+  Zero profile73 H (k-r+w) z L xT yJ → JZero72 mode H (k-r+w) z yJ →
   0≤d.price k r e w a 0 c b v i p T u z L xT yT 0+C*yW+E*yJ
  far:∀ {k r e w a H G c b v i p T u z L xT yT yW yJ:ℤ},
   Frame53 k r e w a H G c b v i p T u z L xT → Level53 P H → H∣4*(k-r+w) →
@@ -376,26 +392,29 @@ structure JRules72 (mode:FifthJet.Branch) (sel:FifthJet.Trial) (P:ℤ) (d:Line53
   (4*(k-r+w)≤H∨(4*(k-r+w)=2*H∧0≤L)∨3*H≤4*(k-r+w)) →
   Mode53.g.far H (k-r+w) G a k r w i xT yT →
   (TSpec62 sel).low*H+(TSpec62 sel).penalty*min 0 (4*(k-r+w))≤yW →
-  (JSpec72 mode).low*H≤yJ →
+  profile73.low*H≤yJ →
   0≤d.price k r e w a G c b v i p T u z L xT yT e+C*yW+E*yJ
  near:∀ {k r e w a H G c b v i p T u z L xT yT yW yJ:ℤ},
   Frame53 k r e w a H G c b v i p T u z L xT → Level53 P H →
   H≤G → i+v≤e → k=r-w → 3*w≤2*r+3*i-4*v → (v=1 → 2≤r) → 0≤L → -H≤xT →
   Near Mode53.g.spec G H a r w i L xT yT → Near (TSpec62 sel) G H a r w i L xT yW →
-  Near (JSpec72 mode) G H a r w i L xT yJ → JLog72 mode H G L →
+  Near profile73 G H a r w i L xT yJ → JLog72 mode H G L →
   0≤d.price k r e w a G c b v i p T u z L xT yT e+C*yW+E*yJ
  main:∀ {k r e w a H G c b v i p T u z L xT yT yW yJ:ℤ},
   Frame53 k r e w a H G c b v i p T u z L xT → Level53 P H → H∣4*(k-r+w) →
   High53 k r e w a H G b v i → Mode53.g.main H (k-r+w) G L xT yT →
   (2*H≤G→(TSpec62 sel).rest*H≤yW) → (G=H → Main (TSpec62 sel) H (k-r+w) L xT yW) →
-  (2*H≤G→(JSpec72 mode).rest*H≤yJ) → (G=H → Main (JSpec72 mode) H (k-r+w) L xT yJ) → JLog72 mode H G L →
+  (2*H≤G→profile73.rest*H≤yJ) → (G=H → Main profile73 H (k-r+w) L xT yJ) → JLog72 mode H G L →
   0≤d.price k r e w a G c b v i p T u z L xT yT e+C*yW+E*yJ
+abbrev JRules72 (mode:FifthJet.Branch) := JetRules73 (JSpec72 mode) mode
+abbrev TrialRules73 := JetRules73 trialSpec73 .e
 structure JRulesB72 (mode:FifthJet.Branch) (sel:FifthJet.Trial) (P:ℤ) (d:Line53) (C E:ℤ):Prop where
  zero:∀ {k r e w a H c b v i p T u z L xT yT yW yJ:ℤ},
   Frame53 k r e w a H 0 c b v i p T u z L xT → Level53 P H → H∣4*(k-r+w) →
   Zero53 k r e w v i → Mode53.g.zero H (k-r+w) z L xT yT →
   Zero (TSpec62 sel) H (k-r+w) z L xT yW →
   Zero (JSpec72 mode) H (k-r+w) z L xT yJ → JZero72 mode H (k-r+w) z yJ → H∣z →
+  (sel=.psi → z=0 → 4*(k-r+w)= -2*H → -4*H≤yW) →
   0≤d.price k r e w a 0 c b v i (p+25*max (T-2) 0) T u z L xT yT 0+C*yW+E*yJ
  far:∀ {k r e w a H G c b v i p T u z L xT yT yW yJ:ℤ},
   Frame53 k r e w a H G c b v i p T u z L xT → Level53 P H → H∣4*(k-r+w) →
@@ -416,6 +435,7 @@ structure JRulesB72 (mode:FifthJet.Branch) (sel:FifthJet.Trial) (P:ℤ) (d:Line5
   High53 k r e w a H G b v i → Mode53.g.main H (k-r+w) G L xT yT →
   (2*H≤G→(TSpec62 sel).rest*H≤yW) → (G=H → Main (TSpec62 sel) H (k-r+w) L xT yW) →
   (2*H≤G→(JSpec72 mode).rest*H≤yJ) → (G=H → Main (JSpec72 mode) H (k-r+w) L xT yJ) → JLog72 mode H G L →
+  (sel=.psi → mode=.d → G=H → 4*(k-r+w)=3*H → -3*H≤yW) →
   0≤d.price k r e w a G c b v i (p+25*max (T-2) 0) T u z L xT yT e+C*yW+E*yJ
 structure MixRules62 (sel:FifthJet.Trial) (P:ℤ) (d:Line53) (C:ℤ):Prop where
  zero:∀ {k r e w a H c b v i p T u z L xT yT yW:ℤ},
@@ -608,7 +628,7 @@ theorem TMove51.localJ72 {db dt δ bc cash:ℤ} {kind:TerminalSiteKind} {n:Termi
   (bc0:0≤bc) (bci:bc≤kind.lowAllowance) (bcz:kind=.zero → bc=0)
   (so:4*kind.threeCredit-3*kind.lowAllowance+bc≤n.resultantDirection)
   (pn:0≤cash) (ticket:Ticket53 kind n db dt cash)
-  {H b L h c S:ℤ} {sel:FifthJet.Trial} {C W E J:ℤ} {mode:FifthJet.Branch}
+  {H b L h c S:ℤ} {sel:FifthJet.Trial} {C W E J:ℤ} {mode:FifthJet.Branch} {profile73:Spec}
   (hH:16≤H) (h16:16∣H)
   (hGdiv:H∣n.secondNumerator) (hzdiv:H∣n.secondDenominator)
   (hc:c=n.secondNumerator-H*((n.secondNumerator/H)%2))
@@ -619,7 +639,8 @@ theorem TMove51.localJ72 {db dt δ bc cash:ℤ} {kind:TerminalSiteKind} {n:Termi
   (book:Mode53.g.book H n.secondNumerator n.secondDenominator b (Mode53.g.bare b) S)
   (pole:n.secondNumerator=0 → b= -1 → -1≤h)
   (aux:Info (TSpec62 sel) (n.secondNumerator/H) b 0 W n.secondDenominator)
-  (jet:Info (JSpec72 mode) (n.secondNumerator/H) b 0 J n.secondDenominator)
+  (eq73:mode=.d→profile73=JSpec72 mode) (pen73:profile73.penalty=0)
+  (jet:Info profile73 (n.secondNumerator/H) b 0 J n.secondDenominator)
   (je:mode=.d → n.secondNumerator=0 → n.secondDenominator=0 → (J+2*b)%8=0)
   (jL:JLog72 mode H n.secondNumerator L)
   (hnear:0<n.secondNumerator →
@@ -630,8 +651,8 @@ theorem TMove51.localJ72 {db dt δ bc cash:ℤ} {kind:TerminalSiteKind} {n:Termi
      (n.secondNumerator+n.firstDenominator-n.crossPolynomial)≤H*ν ∧
     H*(ν-ν%2)≤L∧ν-2≤h∧(4≤ν→3≤h)∧Mode53.g.book H n.secondNumerator n.secondDenominator b ν S∧
     Info (TSpec62 sel) (n.secondNumerator/H) b ν W n.secondDenominator∧
-    Info (JSpec72 mode) (n.secondNumerator/H) b ν J n.secondDenominator)
-  {P:ℤ} {d:Line53} (lev:Level53 P H) (valid:JRules72 mode sel P d C E):
+    Info profile73 (n.secondNumerator/H) b ν J n.secondDenominator)
+  {P:ℤ} {d:Line53} (lev:Level53 P H) (valid:JetRules73 profile73 mode sel P d C E):
   0≤d.atSite n db dt δ bc kind.threeCredit kind.lowAllowance cash c L (H*h) (H*S)+C*(H*W)+E*(H*J):=by
  obtain ⟨a,pl,le,ll,lim,eq⟩:=mv.place53 pr bc0 bci bcz so pn ticket
  rw[add_assoc]
@@ -668,7 +689,11 @@ theorem TMove51.localJ72 {db dt δ bc cash:ℤ} {kind:TerminalSiteKind} {n:Termi
   exact valid.zero fr lev hd st (book.zero hH zn hzdiv (by linarith only[bet])
    hL0 (hh0 gz) (fun _=>pole gz)) (zeroCost _ hH zn hzdiv (by linarith only[bet]) hL0 (hh0 gz) (pole gz) aux)
    (zeroCost _ hH zn hzdiv (by linarith only[bet]) hL0 (hh0 gz) (pole gz) jet)
-   (jZero72 hH (by linarith only[bet]) jet (fun hm=>je hm gz))
+   (by
+    by_cases ed:mode=.d
+    ·rw [eq73 ed] at jet
+     exact jZero72 hH (by linarith only[bet]) jet (fun hm=>je hm gz)
+    exact fun hx=>(ed hx).elim)
  have hg:H≤G:=by clear * - ge hH;omega
  have gp:0<G:=by omega
  have gz:n.secondDenominator=0:=by
@@ -687,7 +712,7 @@ theorem TMove51.localJ72 {db dt δ bc cash:ℤ} {kind:TerminalSiteKind} {n:Termi
   refine valid.far fr lev hd hg ie up ca (far_parity6438 (K:=k) (r:=r) (w:=w) hH ht hL0)
    (book.far hH ht mg hh1 ?_) (farCost hH ht aux) (by
     have v:=farCost hH ht jet
-    cases mode <;>simp only [JSpec72,eSpec,dSpec,zSpec72,zero_mul,add_zero] at v ⊢ <;>exact v)
+    simpa only [pen73,zero_mul,add_zero] using v)
   intro mf neg
   rcases hn gp (kt ▸ neg) with h1|h1
   ·left
@@ -765,6 +790,8 @@ theorem TMove51.localJB72 {db dt δ bc cash:ℤ} {kind:TerminalSiteKind} {n:Term
   (aux:Info (TSpec62 sel) (n.secondNumerator/H) b 0 W n.secondDenominator)
   (jet:Info (JSpec72 mode) (n.secondNumerator/H) b 0 J n.secondDenominator)
   (je:mode=.d → n.secondNumerator=0 → n.secondDenominator=0 → (J+2*b)%8=0)
+  (negPsi73:sel=.psi → n.secondNumerator=0 → n.secondDenominator=0 → b= -2 → -4≤W)
+  (mainPsi73:sel=.psi → mode=.d → n.secondNumerator=H → b=3 → -3≤W)
   (jL:JLog72 mode H n.secondNumerator L)
   (hnear:0<n.secondNumerator →
    0<n.leading+2*n.secondNumerator-(n.secondNumerator-n.firstDirection)-(2*n.terminalDenominator+n.finalSource) →
@@ -812,7 +839,13 @@ theorem TMove51.localJB72 {db dt δ bc cash:ℤ} {kind:TerminalSiteKind} {n:Term
   exact valid.zero fr lev hd st (book.zero hH zn hzdiv (by linarith only[bet])
    hL0 (hh0 gz) (fun _=>pole gz)) (zeroCost _ hH zn hzdiv (by linarith only[bet]) hL0 (hh0 gz) (pole gz) aux)
    (zeroCost _ hH zn hzdiv (by linarith only[bet]) hL0 (hh0 gz) (pole gz) jet)
-   (jZero72 hH (by linarith only[bet]) jet (fun hm=>je hm gz)) hzdiv
+   (jZero72 hH (by linarith only[bet]) jet (fun hm=>je hm gz)) hzdiv (by
+    intro ps hz73 b73
+    have g73:b= -2:=by
+     apply mul_left_cancel₀ (show H≠0 by omega)
+     linarith only[bet,hz73,b73]
+    have w73:=negPsi73 ps gz hz73 g73
+    nlinarith only[w73,hH])
  have hg:H≤G:=by clear * - ge hH;omega
  have gp:0<G:=by omega
  have gz:n.secondDenominator=0:=by
@@ -879,7 +912,13 @@ theorem TMove51.localJB72 {db dt δ bc cash:ℤ} {kind:TerminalSiteKind} {n:Term
   clear * - hk il vn wr
   omega
  refine valid.main fr lev hd ⟨hg,ie,lt_of_not_ge wr,wq,w2,w5⟩ (book.main hH ht mg ht0 hL0 hh4 hh1)
-  ?_ (fun eq=>mainCost hH ht ht0 hL0 hh4 (hh1 eq) aux eq) ?_ (fun eq=>mainCost hH ht ht0 hL0 hh4 (hh1 eq) jet eq) jL
+  ?_ (fun eq=>mainCost hH ht ht0 hL0 hh4 (hh1 eq) aux eq) ?_ (fun eq=>mainCost hH ht ht0 hL0 hh4 (hh1 eq) jet eq) jL (by
+    intro ps md gh b73
+    have g73:b=3:=by
+     apply mul_left_cancel₀ (show H≠0 by omega)
+     linarith only[ht,b73]
+    have w73:=mainPsi73 ps md gh g73
+    nlinarith only[w73,hH])
  all_goals
   intro ge
   have mt:2≤G/H:=(Int.le_ediv_iff_mul_le (by omega:0<H)).mpr ge
@@ -1240,7 +1279,7 @@ structure Band53 (P:ℤ) (z y j c x:ℚ):Prop where
  fine256:256≤P→256*j≤524288+z
  fine:128≤P→128*j≤524288+z
  band66:P=32→y≤5504 ∨ 7424<y ∨ (5568≤y∧640*j≤2097152+261*y)
- price32:P=32→y≤7040 ∨ 32768≤y ∨ (20*j≤11*y ∧ (y≤15744 ∨ 128*j≤23082+66*y))
+ price32x73:P=32→y≤7040 ∨ 32768≤y ∨ (20*j≤11*y ∧ (y≤15744 ∨ 128*j≤24576+65*y))
  sharp64:P=64→y≤9344 ∨ 32768≤y ∨ 25*j≤13*y
  low6471:P=64→2304<y ∨ 2*j≤y+8 ∨ (768≤y ∧ 256*j≤8768+129*y)
  price64:P=64→y≤2304 ∨ 32768≤y ∨ (20*j≤11*y ∧ (y≤9344 ∨ 25*j≤13*y) ∧ 2432≤y ∧ 256*j≤9258+132*y)
@@ -1275,8 +1314,8 @@ structure Band53 (P:ℤ) (z y j c x:ℚ):Prop where
   (y=1024∧j≤64∧z=0∧c≤0) ∨
   (y=1536∧j≤172) ∨
   (2048≤y∧y≤2560∧j≤266) ∨
-  (3072≤y∧y≤3584∧j≤834) ∨
-  (4096≤y∧y≤4608∧j≤1240) ∨
+  (3072≤y∧y≤3584∧j≤698) ∨
+  (4096≤y∧y≤4608∧j≤698) ∨
   (5120≤y)
  p512:P=512→
   (y=1024∧j≤1∧z=0∧c≤0∧x≤0) ∨
@@ -1287,18 +1326,27 @@ structure Band53 (P:ℤ) (z y j c x:ℚ):Prop where
  p1024:P=1024→
   (y=2048∧j≤1∧z=0∧c≤0∧x≤0) ∨
   (4096≤y)
- pair1671:P=16→(32255≤y ∨ 320*j≤2097152+133*y ∧ (y≤17248 ∨ 576*j≤2097152+265*y)) ∧ (13520≤y ∨ 448*j≤2097152+199*y)
+ pair1671:P=16→(32767≤y ∨ 320*j≤2097152+133*y ∧ (y≤17248 ∨ 576*j≤2097152+265*y)) ∧ (13520≤y ∨ 448*j≤2097152+199*y)
  joint16:P=16→31000≤y ∨ 320*j≤2097152+133*y ∧ (y≤17248 ∨ 576*j≤2097152+265*y)
  extra32x71:P=32→y=2048→z=0→j≤1800∨c≤0
  joint32x71:P=32→y≤1408 ∨ 7104≤y ∨ (y=2048 ∧ z=0) ∨ 128*j≤17408+68*y
  medium68:P=32→y≤2432 ∨ 7040<y ∨ (2496≤y ∧ y≤7040 ∧ 4*j≤3*y)
  mass2048x69:P=2048→c≤0 ∨ 10240≤y
  envelope64:P=64→y≤3072 ∨ (y≤9344 ∧ 256*j≤9258+132*y) ∨ (9472≤y ∧ 255*j≤12867+128*y) ∨ 14336≤y
- price128:P=128→y≤512 ∨ (y=768∧z=128∧j≤161) ∨ (y=1024∧z≤128∧j≤256) ∨ (y=1280∧z=256∧j≤249) ∨ (y=1536∧z≤256∧j≤316) ∨ (y=1792∧z=384∧j≤350) ∨ (y=2048∧z≤384∧j≤550∧4*j+z≤2200) ∨ (2304≤y∧2*j+1370≤y∧(y≤3840∨2*j+1460≤y)) ∨ 7936≤y
+ price128:P=128→y≤512 ∨ (y=768∧z=128∧j≤161) ∨ (y=1024∧z≤128∧j≤210) ∨ (y=1280∧z=256∧j≤249) ∨ (y=1536∧z≤256∧j≤316) ∨ (y=1792∧z=384∧j≤350) ∨ (y=2048∧z≤384∧j≤550∧4*j+z≤2200) ∨ (2304≤y∧2*j+1370≤y∧(y≤3840∨2*j+1460≤y)) ∨ 7936≤y
  middle128:P=128→y≤6144 ∨ 8192≤y ∨ (6400≤y ∧ 2*j+2000≤y)
- envelope128:P=128→(y=512→j≤128) ∧ (y≤768 ∨ 4096≤y ∨ 512*j≤28735+148*y ∨ (z=0 ∧ ((y=1536∧j≤532) ∨ (y=2048∧j≤834) ∨ (y=2560∧j≤560) ∨ (y=3072∧j≤1048) ∨ (y=3584∧j≤596)))) ∧ (y≤3840 ∨ 5*j≤2*y+400 ∨ 8448≤y)
+ envelope128:P=128→(y=512→j≤64) ∧ (y≤768 ∨ 4096≤y ∨ 512*j≤28735+148*y ∨ (z=0 ∧ ((y=1536∧j≤532) ∨ (y=2048∧j≤834) ∨ (y=2560∧j≤560) ∨ (y=3072∧j≤1048) ∨ (y=3584∧j≤596)))) ∧ (y≤3840 ∨ 5*j≤2*y+400 ∨ 8704≤y)
+ cut64x73:P=64→2*c+128≤y ∧ 4*x+384≤3*y
+ cut32x73:P=32→2*c+64≤y ∧ 4*x+192≤3*y
+ cutAll73:0<P→2*c+2*P≤y
+ pole256x73:P=256→y≤5120→z=0 ∨ 1024*j≤30783+139*y
+ point128x73:P=128→y=1024→c≤256
+ eleven73:P=2048→(y=4096∧z=0∧c≤0∧j≤1) ∨ (8192≤y∧c≤0) ∨ 10240≤y
+ triple64x73:P=64→3*j≤4550+y
+ wedge73:P=128→y≤6144 ∨ 512*j≤28735+176*y ∨ 8448≤y
+ shape73:P=128→y≤4608 ∨ 12032≤y ∨ 1000*j≤899376+246*y-276*z ∨ (10240≤y ∧ 4*z+4096≤y)
 theorem Band53.strong128 {P:ℤ} {z y j c x:ℚ} (band:Band53 P z y j c x)
- (h:P=128):y≤512 ∨ (y=768∧z=128∧j≤161) ∨ (y=1024∧z≤128∧j≤256) ∨ (y=1280∧z=256∧j≤249) ∨ (y=1536∧z≤256∧j≤316) ∨ (y=1792∧z=384∧j≤350) ∨ (y=2048∧z≤384∧j≤550) ∨ (2304≤y∧2*j+1370≤y∧(y≤3840∨2*j+1460≤y)) ∨ 7936≤y:=by
+ (h:P=128):y≤512 ∨ (y=768∧z=128∧j≤161) ∨ (y=1024∧z≤128∧j≤210) ∨ (y=1280∧z=256∧j≤249) ∨ (y=1536∧z≤256∧j≤316) ∨ (y=1792∧z=384∧j≤350) ∨ (y=2048∧z≤384∧j≤550) ∨ (2304≤y∧2*j+1370≤y∧(y≤3840∨2*j+1460≤y)) ∨ 7936≤y:=by
  rcases band.price128 h with a|a|a|a|a|a|⟨r,t,w,_⟩|a|a
  ·exact .inl a
  ·exact .inr (.inl a)
@@ -1309,6 +1357,18 @@ theorem Band53.strong128 {P:ℤ} {z y j c x:ℚ} (band:Band53 P z y j c x)
  ·exact .inr (.inr (.inr (.inr (.inr (.inr (.inl ⟨r,t,w⟩))))))
  ·exact .inr (.inr (.inr (.inr (.inr (.inr (.inr (.inl a)))))))
  ·exact .inr (.inr (.inr (.inr (.inr (.inr (.inr (.inr a)))))))
+theorem Band53.price32 {P:ℤ} {z y j c x:ℚ} (band:Band53 P z y j c x)
+ (hh:P=32):y≤7040 ∨ 32768≤y ∨ (20*j≤11*y ∧ (y≤15744 ∨ 128*j≤23082+66*y)):=by
+ rcases band.price32x73 hh with low|high|⟨mj,rest⟩
+ ·exact .inl low
+ ·exact .inr (.inl high)
+ refine .inr (.inr ⟨mj,?_⟩)
+ rcases rest with small|tight
+ ·exact .inl small
+ by_cases small:y≤15744
+ ·exact .inl small
+ exact .inr (by linarith only[tight,small])
+
 theorem Band53.layer32 {P:ℤ} {z y j c x:ℚ} (band:Band53 P z y j c x)
  (hh:P=32):y≤7040 ∨ 32768≤y ∨ 20*j≤11*y:=by
  rcases band.price32 hh with a|a|a
@@ -1419,7 +1479,7 @@ theorem band53 {H z y j c x:ℤ} (caps:B6444Jet.Joint53 H z y j) (extra:H=32→y
  have hle:=min_le_left H 2048
  have mb:4*z+2*min H 2048≤y:=by omega
  refine ⟨by exact_mod_cast zn,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,by exact_mod_cast mb,by exact_mod_cast caps.direct,
-  by exact_mod_cast cc,by exact_mod_cast xx,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
+  by exact_mod_cast cc,by exact_mod_cast xx,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
  ·intro hp
   exact_mod_cast caps.fine2048 (by omega)
  ·intro hp
@@ -1494,8 +1554,8 @@ theorem band53 {H z y j c x:ℤ} (caps:B6444Jet.Joint53 H z y j) (extra:H=32→y
     (y=1024∧j≤64∧z=0∧c≤0) ∨
     (y=1536∧j≤172) ∨
     (2048≤y∧y≤2560∧j≤266) ∨
-    (3072≤y∧y≤3584∧j≤834) ∨
-    (4096≤y∧y≤4608∧j≤1240) ∨
+    (3072≤y∧y≤3584∧j≤698) ∨
+    (4096≤y∧y≤4608∧j≤698) ∨
     (5120≤y):=by
    rcases h with h|h|h|h|h|h|h<;>omega
   exact_mod_cast local53
@@ -1550,6 +1610,57 @@ theorem band53 {H z y j c x:ℤ} (caps:B6444Jet.Joint53 H z y j) (extra:H=32→y
   exact_mod_cast caps.middle128 (by omega)
  ·intro hp
   exact_mod_cast caps.envelope128 (by omega)
+ ·intro hp
+  have heq:H=64:=by omega
+  subst H
+  have both:2*c+128≤y ∧ 4*x+384≤3*y:=by
+   clear * - mn cc xx dz dy dc dx
+   obtain ⟨az,az0⟩:=dz
+   obtain ⟨ay,ay0⟩:=dy
+   obtain ⟨ac,ac0⟩:=dc
+   obtain ⟨ax,ax0⟩:=dx
+   omega
+  exact_mod_cast both
+ ·intro hp
+  have heq:H=32:=by omega
+  subst H
+  have both:2*c+64≤y ∧ 4*x+192≤3*y:=by
+   clear * - mn cc xx dz dy dc dx
+   obtain ⟨az,az0⟩:=dz
+   obtain ⟨ay,ay0⟩:=dy
+   obtain ⟨ac,ac0⟩:=dc
+   obtain ⟨ax,ax0⟩:=dx
+   omega
+  exact_mod_cast both
+ ·intro hp
+  have hd73:2*H∣y-2*c:=dvd_sub dy (dvd_mul_of_dvd_right dc _)
+  have lb73:2*H≤y-2*c:=Int.le_of_dvd (by omega) hd73
+  exact_mod_cast (show 2*c+2*min H 2048≤y by omega)
+ ·intro hp lim73
+  have l:y≤5120:=by exact_mod_cast lim73
+  exact_mod_cast caps.pole256x73 (by omega) l
+ ·intro hp hpY
+  have hm:H=128:=by omega
+  have hl:y=1024:=by exact_mod_cast hpY
+  rw[hm] at dc
+  obtain ⟨u,hu⟩:=dc
+  exact_mod_cast (show c≤256 by omega)
+ ·intro hp
+  have hs:2048≤H:=by omega
+  have pos:c≤0 ∨ 10240≤y:=by
+   rcases le_or_gt c 0 with h|h
+   ·exact .inl h
+   have low:=Int.le_of_dvd h dc
+   right;omega
+  have f:=caps.eleven73 hs
+  have proof:(y=4096∧z=0∧c≤0∧j≤1) ∨ (8192≤y∧c≤0) ∨ 10240≤y:=by omega
+  exact_mod_cast proof
+ ·intro hp
+  exact_mod_cast caps.triple64x73 (by omega)
+ ·intro hp
+  exact_mod_cast caps.wedge73 (by omega)
+ ·intro hp
+  exact_mod_cast caps.shape73 (by omega)
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
@@ -1561,7 +1672,7 @@ local notation "E" => FractionRing K[X]
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
 theorem sourceParts53 (A:NativeAlphaData s p q R T)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
-  (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<518751)
+  (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<520856)
   (j:ℕ) (J e:K[X]) (gd:A.secondG B=J^(2^j)) (ed:B.den=e^(2^j)) (sites:Finset L):
   let H:=((2^j:ℕ):ℤ)
   let z:ℤ:=B.den.natDegree
@@ -1643,7 +1754,7 @@ def EligibleB72 (m:Mode53) (P:ℤ) (d:Line53):Prop :=
  0≤d.n∧0≤d.p∧0≤d.l∧RulesB72 m P d
 def WitnessB72 (m:Mode53) (P:ℤ) (db dt back δ R z K U y low b v a boost:ℚ):Prop:=
  ∃j c x S:ℚ,Band53 P z y j c x∧Fee53 m z y (8*z+2*K-4*U-4*R) S ∧
-  (m=.f → 4*S+48*P≤24*(8*z+(y-4*z))+8*max 0 (8*z+2*K-4*U-4*R)) ∧
+  (m=.f → 4*S+48*P≤24*(8*z+(y-4*z))) ∧
   (∀ d:Line53,EligibleB72 m P d → 0≤d.total P db dt (back+boost) δ R z K U y low b v a j c x S) ∧
   ∀ d:Line53,Eligible53 m P d → 0≤d.total P db dt back δ R z K U y low b v a j c x S
 theorem WitnessB72.plain {m:Mode53} {P:ℤ} {db dt back δ R z K U y low b v a boost:ℚ}
@@ -1679,6 +1790,8 @@ def MixFee62 (sel:FifthJet.Trial) (z y Δ W:ℚ):Prop:=
  | .skip => 2*W≤0
 def JEligible72 (mode:FifthJet.Branch) (sel:FifthJet.Trial) (P:ℤ) (d:Line53) (C E:ℤ):Prop:=
  0≤d.n∧0≤d.p∧0≤d.l∧JRules72 mode sel P d C E
+def TrialEligible73 (sel:FifthJet.Trial) (P:ℤ) (d:Line53) (C E:ℤ):Prop:=
+ 0≤d.n∧0≤d.p∧0≤d.l∧TrialRules73 sel P d C E
 def JEligibleB72 (mode:FifthJet.Branch) (sel:FifthJet.Trial) (P:ℤ) (d:Line53) (C E:ℤ):Prop:=
  0≤d.n∧0≤d.p∧0≤d.l∧JRulesB72 mode sel P d C E
 def JFee72 (mode:FifthJet.Branch) (z y J:ℚ):Prop:=
@@ -1687,11 +1800,43 @@ def JFee72 (mode:FifthJet.Branch) (z y J:ℚ):Prop:=
  | .d=>J≤4*z+y
  | .z=>J≤0
 def JWitness72 (P:ℤ) (sel:FifthJet.Trial) (db dt back δ R z K U y low b v a j c x S W:ℚ):Prop:=
- ∃ (mode:FifthJet.Branch) (J:ℚ), JFee72 mode z y J ∧
+ ∃ (mode:FifthJet.Branch) (J:ℚ), (JFee72 mode z y J ∧
+    (mode=.e → sel=.skip → ∃ T:ℚ, 4*T≤3*(4*z+y) ∧
+     ∀ (d:Line53) (C E:ℤ),TrialEligible73 sel P d C E →
+       0≤d.total P db dt back δ R z K U y low b v a j c x S+C*W+E*T)) ∧
    ∀ (d:Line53) (C E:ℤ),JEligible72 mode sel P d C E →
    0≤d.total P db dt back δ R z K U y low b v a j c x S+C*W+E*J
+def JetShape73 (P:ℤ) (mode:FifthJet.Branch) (sel:FifthJet.Trial) (z y j Δ S J W:ℚ):Prop:=
+ P=128→∃d:ℚ,256≤d ∧ 4*z+d≤y ∧
+  4*S≤21*(8*z+(y-4*z-d))+12*max 0 Δ ∧ (mode=.e→J≤16*z+2*(y-4*z-d)) ∧
+  (sel=.psi→2*W≤28*z+5*(y-4*z-d)+2*max 0 Δ) ∧
+  (y≤4608 ∨ 12032≤y ∨ 1000*j≤899376+194*y-68*z+52*d ∨
+  (4096≤d ∧ 10752≤y) ∨ (4096≤d ∧ 10240≤y ∧ 4*z+8192≤y))
+theorem jetShape73 {H z y j d Δ S J W:ℤ} {mode:FifthJet.Branch} {sel:FifthJet.Trial}
+ (ex:2*H≤d) (lo:4*z+d≤y)
+ (cap:4*S≤21*(8*z+(y-4*z-d))+12*max 0 Δ)
+ (jet:J≤FifthJet.Price mode z (y-4*z-d))
+ (bill:2*W≤sel.price42 z (y-4*z-d) Δ)
+ (ok:min H 2048=128→B6444Jet.Shift73.Shape z y j d):
+ JetShape73 (min H 2048) mode sel z y j Δ S J W:=by
+ intro hp
+ have e:=ok hp
+ unfold B6444Jet.Shift73.Shape at e
+ refine ⟨(d:ℚ),?_,?_,?_,?_,?_,?_⟩
+ ·exact_mod_cast (show (256:ℤ)≤d by omega)
+ ·exact_mod_cast lo
+ ·exact_mod_cast cap
+ ·intro he
+  subst mode
+  simp only [FifthJet.Price] at jet
+  exact_mod_cast jet
+ ·intro he
+  subst sel
+  simp only [FifthJet.Trial.price42] at bill
+  exact_mod_cast bill
+ ·exact_mod_cast e
 def JWitnessB72 (P:ℤ) (sel:FifthJet.Trial) (db dt back δ R z K U y low b v a j c x S W:ℚ):Prop:=
- ∃ (mode:FifthJet.Branch) (J:ℚ), JFee72 mode z y J ∧
+ ∃ (mode:FifthJet.Branch) (J:ℚ), (JFee72 mode z y J ∧ JetShape73 P mode sel z y j (8*z+2*K-4*U-4*R) S J W) ∧
    ∀ (d:Line53) (C E:ℤ),JEligibleB72 mode sel P d C E →
    0≤d.total P db dt back δ R z K U y low b v a j c x S+C*W+E*J
 def MixWitness62 (P:ℤ) (db dt back δ R z K U y low b v a:ℚ) (boost:ℚ:=0):Prop:=
@@ -1742,6 +1887,26 @@ theorem lineSumJ72 {sel:FifthJet.Trial} {C W E J:ℤ} {mode:FifthJet.Branch} {P 
  push_cast at rat
  rw[← hk,Int.cast_mul,Int.cast_ofNat,mul_div_cancel_left₀ _ (by norm_num:(2:ℚ)≠0)]
  exact rat
+theorem lineSumTrial73 {sel:FifthJet.Trial} {C W E J:ℤ} {P H db dt back δ R z K U y low b v a j c x S k i p L:ℤ}
+  (hk:2*k=K) (hi:i≤low) (hp:p≤back) (hl:L≤ -P)
+  (lev:Level53 P H)
+  (d:Line53) (eligible:TrialEligible73 sel P d C E)
+  (sum:0≤d.val (k-2*db-dt) (U-db-dt-δ) y (524288+z-R+db-δ) (a-d.offset*dt) (524288+z)
+   c b v i p (2*δ) z L x S j+C*W+E*J):
+  0≤d.total P db dt back δ R z K U y low b v a j c x S+C*W+E*J:=by
+ obtain ⟨hn,hb,hd,ok⟩:=eligible
+ have ll:d.l*L≤d.l*(-P):=by
+  exact mul_le_mul_of_nonneg_left hl hd
+ have up:0≤d.val (k-2*db-dt) (U-db-dt-δ) y (524288+z-R+db-δ) (a-d.offset*dt) (524288+z)
+   c b v low back (2*δ) z (-P) x S j+C*W+E*J:=by
+  unfold Line53.val at sum ⊢
+  linarith only[sum,ll,mul_le_mul_of_nonneg_left hi hn,mul_le_mul_of_nonneg_left hp hb]
+ have rat:=Int.cast_le (R:=ℚ) |>.mpr up
+ unfold Line53.val at rat
+ unfold Line53.total
+ push_cast at rat
+ rw[← hk,Int.cast_mul,Int.cast_ofNat,mul_div_cancel_left₀ _ (by norm_num:(2:ℚ)≠0)]
+ exact rat
 theorem lineSumJB72 {sel:FifthJet.Trial} {C W E J:ℤ} {mode:FifthJet.Branch} {P H db dt back δ R z K U y low b v a j c x S k i p L:ℤ}
   (hk:2*k=K) (hi:i≤low) (hp:p≤back) (hl:L≤ -P)
   (lev:Level53 P H)
@@ -1762,7 +1927,7 @@ theorem lineSumJB72 {sel:FifthJet.Trial} {C W E J:ℤ} {mode:FifthJet.Branch} {P
  push_cast at rat
  rw[← hk,Int.cast_mul,Int.cast_ofNat,mul_div_cancel_left₀ _ (by norm_num:(2:ℚ)≠0)]
  exact rat
-theorem aggregateMix62 {sel:FifthJet.Trial} {mode:FifthJet.Branch} {W J:ℤ} {H db dt back δ R z K U y low b v a j c x S k i p L lift paid:ℤ} (inc:paid≤back+lift)
+theorem aggregateMix62 {sel:FifthJet.Trial} {mode:FifthJet.Branch} {W J T73:ℤ} {H db dt back δ R z K U y low b v a j c x S k i p L lift paid:ℤ} (inc:paid≤back+lift)
   (caps:B6444Jet.Joint53 H z y j) (extra:H=32→y=2048→z=0→j≤1800∨c≤0) (zn:0≤z) (mn:4*z+2*H≤y)
   (cc:4*c≤4*z+y) (xx:4*x≤8*z+y) (dz:H∣z) (dy:2*H∣y) (dc:2*H∣c) (dx:H∣x)
   (hk:2*k=K) (hi:i≤low) (hp:p≤back) (hl:L≤ -H)
@@ -1773,6 +1938,11 @@ theorem aggregateMix62 {sel:FifthJet.Trial} {mode:FifthJet.Branch} {W J:ℤ} {H 
   (fee2:MixFee62 sel z y (8*(z:ℚ)+2*K-4*U-4*R) W)
   (rebate:Rebate72 (min H 2048) sel z y j (8*(z:ℚ)+2*K-4*U-4*R) S W)
   (feeJ:JFee72 mode z y J)
+  (js73:JetShape73 (min H 2048) mode sel z y j (8*(z:ℚ)+2*K-4*U-4*R) S J W)
+  (trialCap73:4*T73≤3*(4*z+y))
+  (sumTrial73:mode=.e→sel=.skip→∀(P:ℤ) (d:Line53) (C E:ℤ),Level53 P H → TrialEligible73 sel P d C E →
+   0≤d.val (k-2*db-dt) (U-db-dt-δ) y (524288+z-R+db-δ) (a-d.offset*dt) (524288+z)
+    c b v i p (2*δ) z L x S j+C*W+E*T73)
   (sumJ:∀(P:ℤ) (d:Line53) (C E:ℤ),Level53 P H → JEligible72 mode sel P d C E →
    0≤d.val (k-2*db-dt) (U-db-dt-δ) y (524288+z-R+db-δ) (a-d.offset*dt) (524288+z)
     c b v i p (2*δ) z L x S j+C*W+E*J)
@@ -1788,8 +1958,10 @@ theorem aggregateMix62 {sel:FifthJet.Trial} {mode:FifthJet.Branch} {W J:ℤ} {H 
  have cnv:(↑(back+lift):ℚ)=(back:ℚ)+lift:=by push_cast <;> rfl
  refine ⟨sel,j,c,x,S,W,band53 caps extra zn mn cc xx dz dy dc dx,fee,
   fun d ok=>lineSum53 hk hi hp (.inl hh) lev d ok (sum _ d lev ok),fee2,rebate,
-  ⟨mode,J,feeJ,fun d C E ok=>?_⟩,
-  ⟨mode,J,feeJ,fun d C E ok=>lineSumJ72 hk hi hp hh lev d ok (sumJ _ d C E lev ok)⟩,
+  ⟨mode,J,⟨feeJ,js73⟩,fun d C E ok=>?_⟩,
+  ⟨mode,J,⟨feeJ,fun em sk=>⟨T73,by exact_mod_cast trialCap73,
+     fun d C E ok=>lineSumTrial73 hk hi hp hh lev d ok (sumTrial73 em sk _ d C E lev ok)⟩⟩,
+   fun d C E ok=>lineSumJ72 hk hi hp hh lev d ok (sumJ _ d C E lev ok)⟩,
   fun d C ok=>lineSumMix62 hk hi hp hh lev d ok (sum2 _ d C lev ok)⟩
  rw[←cnv]
  exact lineSumJB72 hk hi inc hh lev d ok (sumB _ d C E lev ok)
@@ -1812,7 +1984,7 @@ theorem aggregateB72 {m:Mode53} {H db dt back δ R z K U y low b v a j c x S k i
   (cc:4*c≤4*z+y) (xx:4*x≤8*z+y) (dz:H∣z) (dy:2*H∣y) (dc:2*H∣c) (dx:H∣x)
   (hk:2*k=K) (hi:i≤low) (hp:p≤back) (hl:L≤ -H)
   (fee:Fee53 m z y (8*(z:ℚ)+2*K-4*U-4*R) S)
-  (ffee:m=.f → 4*S+48*H≤24*(8*z+(y-4*z))+8*max 0 (8*z+2*K-4*U-4*R))
+  (ffee:m=.f → 4*S+48*H≤24*(8*z+(y-4*z)))
   (sum:∀(P:ℤ) (d:Line53),Level53 P H → Eligible53 m P d →
    0≤d.val (k-2*db-dt) (U-db-dt-δ) y (524288+z-R+db-δ) (a-d.offset*dt) (524288+z)
     c b v i p (2*δ) z L x S j)
@@ -1826,7 +1998,7 @@ theorem aggregateB72 {m:Mode53} {H db dt back δ R z K U y low b v a j c x S k i
  ·intro hm
   have f:=ffee hm
   have fm:min H 2048≤H:=min_le_left _ _
-  exact_mod_cast (show 4*S+48*min H 2048≤24*(8*z+(y-4*z))+8*max 0 (8*z+2*K-4*U-4*R) by omega)
+  exact_mod_cast (show 4*S+48*min H 2048≤24*(8*z+(y-4*z)) by omega)
  ·intro d eligible
   have h:=lineSumB72 hk hi inc ll lev d eligible (sumB _ d lev eligible)
   rw[Int.cast_add] at h

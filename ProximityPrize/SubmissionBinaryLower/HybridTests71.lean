@@ -2,7 +2,6 @@ import ProximityPrize.SubmissionBinaryLower.FourthCostLemmas52
 import ProximityPrize.SubmissionBinaryLower.GroupOfHardScalarResidual6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfRegularSystem
 set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.ShiftBound71
 open Polynomial B6401ContactKerD B6401ResLineOrd
 open scoped BigOperators
@@ -98,7 +97,6 @@ theorem upper_zero {p:(BiPoly (Polynomial K))} {J s i j:ℕ} (h:Bound p (J+3*s))
 end ProximityPrize.SubmissionBinaryLower.ShiftBound71
 
 set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.ShiftBound71
 open Polynomial B6401ContactKerD B6401ResLineOrd
 open scoped BigOperators
@@ -144,7 +142,6 @@ theorem leading_bounds (F:ContactPoly (Polynomial K)) (x:K) (y:Polynomial K)
 end ProximityPrize.SubmissionBinaryLower.ShiftBound71
 
 set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.ShiftBound71
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
 open B6402MixedDegree B6402SeedCoordinates B6402PrimarySystem B6402QuotientSpace
@@ -211,7 +208,6 @@ theorem tested (F:ContactPoly (Polynomial K)) (x:K) (y:K[X]) (m b J H:ℕ)
 end ProximityPrize.SubmissionBinaryLower.ShiftBound71
 
 set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.HybridMiss71
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
 open B6402FibreSlice B6402PrimarySystem B6402MixedDegree B6402LocalInput
@@ -346,7 +342,6 @@ theorem excluded (F:ContactPoly (Polynomial K)) (q H:ℕ) (height:mixed q F≤ H
 end ProximityPrize.SubmissionBinaryLower.HybridMiss71
 
 set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407MixedGradedShear
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
 open B6402MixedDegree B6402SeedCoordinates B6402PrimarySystem B6402RegularSystem B6402FibreSlice
@@ -544,7 +539,6 @@ end
 end ProximityPrize.SubmissionBinaryLower.B6407MixedGradedShear
 
 set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.ShiftBound71
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
 open B6402MixedDegree B6402SeedCoordinates B6402PrimarySystem B6402QuotientSpace

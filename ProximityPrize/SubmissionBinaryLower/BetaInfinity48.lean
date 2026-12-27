@@ -1,7 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.BetaKOne42
-
 set_option linter.all false
-
 section
 section
 namespace ProximityPrize.SubmissionBinaryLower.BetaKernel.NativeTypes

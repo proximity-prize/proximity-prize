@@ -1,7 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.PayD53
-
 set_option linter.all false
-
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407ExteriorNative

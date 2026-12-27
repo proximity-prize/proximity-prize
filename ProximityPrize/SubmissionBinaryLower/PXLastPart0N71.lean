@@ -1,0 +1,16 @@
+import ProximityPrize.SubmissionBinaryLower.WidePrice73
+import ProximityPrize.SubmissionBinaryLower.CompatibleRows67
+import ProximityPrize.SubmissionBinaryLower.AffineZero68
+import ProximityPrize.SubmissionBinaryLower.Extra53
+set_option linter.all false
+namespace ProximityPrize.SubmissionBinaryLower
+section
+set_option maxHeartbeats 40000000
+set_option maxRecDepth 8000
+end
+end ProximityPrize.SubmissionBinaryLower
+namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
+set_option autoImplicit false
+set_option maxHeartbeats 49000000
+set_option maxRecDepth 7200
+end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39

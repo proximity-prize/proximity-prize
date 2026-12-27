@@ -1,8 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.Binary6410PointSurplus
 import ProximityPrize.SubmissionBinaryLower.KeyLookup68
-
 set_option linter.all false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6410CertsT3
 open B6407IntSmallCerts B6410PointSurplus
 set_option maxHeartbeats 1950000

@@ -1,7 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceNonzeroSquareContacts6407
-
 set_option linter.all false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 open Polynomial B6401Params B6407Table4Common B6407ExteriorNative
 open B6407TerminalResultant B6407ProfileTowerMinors

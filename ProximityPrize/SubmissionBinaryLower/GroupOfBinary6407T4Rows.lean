@@ -1,8 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfP64StripOrders41
 import ProximityPrize.SubmissionBinaryLower.GroupOfHardScalarResidual6407
-
 set_option linter.all false
-
 section UnitGroupOfBinary6407T4Rows
 section
 section
@@ -189,7 +187,7 @@ def allowance (m B W D q H cap:ℕ) (c:CapWitness):Bool:=
   checkSideP64 1 m B W D q c &&
   decide ((c.Cd+mb+B+1)*H+(c.Cd+mb+B)*q*B+c.Ch*B≤ cap)
  else
-  let den:=1477140-1048575
+  let den:=1477060-1048575
   let num:=2097152-1048575
   let psi:=1+(2*1048575-1)*(2*B-1)+2*(B-(2*1048575+1))
   decide (1≤ B∧(((2*B-1)*den+num*psi)*H+num*q*B+q*(2097152-1048575-1)*B*den≤cap*den))

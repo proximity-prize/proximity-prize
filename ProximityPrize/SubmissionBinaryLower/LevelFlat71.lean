@@ -1,7 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.ZFlat64
-
 set_option linter.all false
-
 section EarlierProof
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 5500

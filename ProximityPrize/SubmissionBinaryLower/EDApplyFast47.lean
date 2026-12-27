@@ -1,8 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.PDCNative47
 import ProximityPrize.SubmissionBinaryLower.PackOfFourthMoveCharge47
-
 set_option linter.all false
-
 namespace ProximityPrize.SubmissionBinaryLower.FifthJet.Trial
 set_option maxHeartbeats 2800000
 set_option maxRecDepth 8000

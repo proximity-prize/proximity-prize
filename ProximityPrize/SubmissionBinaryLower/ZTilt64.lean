@@ -1,9 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.BlockZ50Capture
 import Mathlib.Tactic.NormNum
 import Mathlib.Data.Rat.Cast.Order
-
 set_option linter.all false
-
 section UnitExteriorPlanDefs6412
 namespace ProximityPrize.SubmissionBinaryLower.B6407ZeroMiddleHybrid
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary

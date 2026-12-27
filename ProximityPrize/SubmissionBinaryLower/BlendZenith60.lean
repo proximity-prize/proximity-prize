@@ -1,7 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.BlendStamp60
-
 set_option linter.all false
-
 section
 section
 set_option maxHeartbeats 1200000

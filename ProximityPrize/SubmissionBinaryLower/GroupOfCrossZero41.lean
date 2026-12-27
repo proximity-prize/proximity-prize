@@ -1,8 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionCuts6430
 import ProximityPrize.SubmissionBinaryLower.GroupOfCutC45
-
 set_option linter.all false
-
 section
 section
 set_option maxHeartbeats 6000000

@@ -3,9 +3,7 @@ import ProximityPrize.SubmissionBinaryLower.Unit67
 import ProximityPrize.SubmissionBinaryLower.JQuart65
 import ProximityPrize.SubmissionBinaryLower.JointMain67
 import ProximityPrize.SubmissionBinaryLower.CapsBilling65
-
 set_option linter.all false
-
 section
 set_option linter.all false
 
@@ -74,10 +72,43 @@ private theorem linDeg {a b l:F[X]} (dl:l.natDegree=32) (nn:a^64*l+b^64≠0):
  rcases lt_or_gt_of_ne (show (a^64*l).natDegree≠(b^64).natDegree by omega) with h|h
  ·rw[natDegree_add_eq_right_of_natDegree_lt h];omega
  rw[natDegree_add_eq_left_of_natDegree_lt h];omega
+/-- The degree-16 component of the high row cannot disappear against a sum
+    of a plain 64th power and a 64th power times the low row. -/
+private theorem gapEight73 {l y a b d f:F[X]} (s:Shape l y) (δ:s.δ≠0)
+ (da:a.natDegree=0) (db:b.natDegree=8) :
+ (y*(a^64*l+b^64)+(d^64*l+f^64)).natDegree≠520:=by
+ let B:=(C s.γ*b^64+d^64)*l+f^64
+ let R:=s.z*b^64+y*(a^64*l)
+ have rare:B.natDegree≠528:=by
+  have pow:Block (C s.γ*b^64+d^64):=
+   Block.add ((show Block (b^64) from ⟨b,rfl⟩).sc _) ⟨d,rfl⟩
+  obtain ⟨t,eq⟩:=pow
+  unfold B
+  rw[eq]
+  by_cases z:t^64*l+f^64=0
+  ·rw[z,natDegree_zero];decide
+  have:= (linDeg s.dl z).2.2
+  omega
+ have low:R.natDegree≤520:=by
+  apply le_trans (natDegree_add_le _ _)
+  have v:(a^64*l).natDegree≤32:=natDegree_mul_le.trans (by rw[natDegree_pow,da,s.dl])
+  exact max_le (natDegree_mul_le.trans (by rw[s.dz,natDegree_pow,db]))
+   (natDegree_mul_le.trans (by rw[s.dy];omega))
+ have tn:s.t≠0:=by intro z;have:=s.dt;rw[z,natDegree_zero] at this;omega
+ have bn:b≠0:=by intro z;rw[z,natDegree_zero] at db;omega
+ have deg:(C s.δ*s.t*b^64).natDegree=528:=by
+  rw[natDegree_mul (mul_ne_zero (C_ne_zero.mpr δ) tn) (pow_ne_zero 64 bn),
+   natDegree_mul (C_ne_zero.mpr δ) tn,natDegree_C,s.dt,natDegree_pow,db]
+ have core:=dom67 (show B.natDegree≠(C s.δ*s.t*b^64).natDegree by omega)
+ have iden:y*(a^64*l+b^64)+(d^64*l+f^64)=B+C s.δ*s.t*b^64+R:=by
+  unfold B R
+  linear_combination (b^64)*s.high
+ rw[iden,natDegree_add_eq_left_of_natDegree_lt (by omega)]
+ omega
 private theorem core [IsAlgClosed F] (η:BF64 →+* F)
  {e p a b d f:F[X]} {m:ℕ}
  (cp:IsCoprime e p) (en:e≠0) (top:489≤max p.natDegree e.natDegree)
- (dp:p.natDegree≤503) (de:e.natDegree≤503) (dm:m≤25)
+ (dp:p.natDegree≤511) (de:e.natDegree≤511) (dm:m≤25)
  (da:a.natDegree≤m) (db:b.natDegree≤m) (dd:d.natDegree≤m) (df:f.natDegree≤m)
  (nz:a≠0∨b≠0)
  (prim:∀x:F,a.eval x=0→b.eval x=0→d.eval x=0→f.eval x=0→False)
@@ -148,9 +179,9 @@ private theorem core [IsAlgClosed F] (η:BF64 →+* F)
   (by unfold u;omega) (by unfold u;omega) det prim dl' mn ⟨e,mx.trans (mul_comm _ _)⟩
    ⟨p-y*e,mt.trans (mul_comm _ _)⟩
  have dn:N.natDegree=e.natDegree+M.natDegree:=by rw[mx,natDegree_mul en mn]
- have dt:T.natDegree≤535+M.natDegree:=by
-  have t:(y*e).natDegree≤535:=natDegree_mul_le.trans (by omega)
-  have h:(p-y*e).natDegree≤535:=(natDegree_sub_le p (y*e)).trans (max_le (by omega) t)
+ have dt:T.natDegree≤543+M.natDegree:=by
+  have t:(y*e).natDegree≤543:=natDegree_mul_le.trans (by omega)
+  have h:(p-y*e).natDegree≤543:=(natDegree_sub_le p (y*e)).trans (max_le (by omega) t)
   rw[mt];exact natDegree_mul_le.trans (Nat.add_le_add h le_rfl)
  have dn1:64*a.natDegree≤N.natDegree ∧ 64*b.natDegree≤N.natDegree ∧ N.natDegree%32=0:=linDeg dl nn
  have dt1:64*d.natDegree≤T.natDegree ∧ 64*f.natDegree≤T.natDegree ∧ T.natDegree%32=0:=by
@@ -167,10 +198,42 @@ private theorem core [IsAlgClosed F] (η:BF64 →+* F)
   omega
  have lead:=natDegree_mul live hn
  rw[eq_neg_of_add_eq_zero_left low,natDegree_neg] at lead
- have lim: (d*p+f*e).natDegree≤511:=by
+ have lim: (d*p+f*e).natDegree≤519:=by
   apply le_trans (natDegree_add_le _ _)
   unfold u at bound
   exact max_le (natDegree_mul_le.trans (by omega)) (natDegree_mul_le.trans (by omega))
+ have small:(a*p+b*e).natDegree≤7:=by omega
+ have mm':M.natDegree≤16:=by omega
+ by_cases az:a=0
+ ·have bn:=nz.resolve_left (not_not.mpr az)
+  rw[az,zero_mul,zero_add,natDegree_mul bn en] at small
+  have dn':N.natDegree=64*b.natDegree:=by simp[N,az,natDegree_pow]
+  have z:N.natDegree=0:=by omega
+  have yd:(y*N).natDegree≤32:=natDegree_mul_le.trans (by omega)
+  by_cases h:T.natDegree≤32
+  ·have:=natDegree_add_le (y*N) T
+   omega
+  rw[natDegree_add_eq_right_of_natDegree_lt (show (y*N).natDegree<T.natDegree by omega)] at hdp
+  omega
+ have bn:b≠0:=by
+  intro z
+  rw[z,zero_mul,add_zero,natDegree_mul az pn] at small
+  omega
+ have same:a.natDegree+p.natDegree=b.natDegree+e.natDegree:=by
+  by_contra v
+  have both:=dom67 (show (a*p).natDegree≠(b*e).natDegree by
+    rw[natDegree_mul az pn,natDegree_mul bn en];exact v)
+  rw[natDegree_mul az pn,natDegree_mul bn en] at both
+  omega
+ have abs:a.natDegree=0 ∧ b.natDegree=8:=by unfold u at bound;omega
+ have nd:N.natDegree=512:=by
+  have lt:(a^64*l).natDegree≤32:=natDegree_mul_le.trans (by rw[natDegree_pow,abs.1,dl])
+  have eq:(b^64).natDegree=512:=by rw[natDegree_pow,abs.2]
+  unfold N
+  rw[natDegree_add_eq_right_of_natDegree_lt (by omega),eq]
+ have nzδ:(shape67 η).δ≠0:=(map_ne_zero η).mpr
+    (show elt 13452271917889840253≠0 from by decide +kernel)
+ have bad:(y*N+T).natDegree≠520:=gapEight73 (d:=d) (f:=f) (shape67 η) nzδ abs.1 abs.2
  omega
 private theorem lower67 {m:ℕ} {a:F[X]} {x:F} (u:a.eval x=0) (d:a.natDegree≤m):
  ∃r:F[X],a=(Polynomial.X-C x)*r ∧ r.natDegree≤m-1 ∧ (a≠0→0<m):=by
@@ -185,7 +248,7 @@ private theorem lower67 {m:ℕ} {a:F[X]} {x:F} (u:a.eval x=0) (d:a.natDegree≤m
 private theorem minimal [IsAlgClosed F] (η:BF64 →+* F)
  {e p a b d f:F[X]} {m:ℕ}
  (cp:IsCoprime e p) (en:e≠0) (top:489≤max p.natDegree e.natDegree)
- (dp:p.natDegree≤503) (de:e.natDegree≤503) (dm:m≤25)
+ (dp:p.natDegree≤511) (de:e.natDegree≤511) (dm:m≤25)
  (da:a.natDegree≤m) (db:b.natDegree≤m) (dd:d.natDegree≤m) (df:f.natDegree≤m)
  (nz:a≠0∨b≠0)
  (low:(a*p+b*e)*linear η rowH+(d*p+f*e)=0)
@@ -214,7 +277,7 @@ private theorem minimal [IsAlgClosed F] (η:BF64 →+* F)
 theorem reject (η:BF64 →+* F)
  {e p a b d f:F[X]}
  (cp:IsCoprime e p) (en:e≠0) (top:489≤max p.natDegree e.natDegree)
- (dp:p.natDegree≤503) (de:e.natDegree≤503)
+ (dp:p.natDegree≤511) (de:e.natDegree≤511)
  (da:a.natDegree≤25) (db:b.natDegree≤25) (dd:d.natDegree≤25) (df:f.natDegree≤25)
  (nz:a≠0∨b≠0)
  (low:(a*p+b*e)*linear η rowH+(d*p+f*e)=0)
@@ -335,7 +398,7 @@ private theorem minor [PerfectRing F 2] (η:BF64 →+* F)
  {A B D E p e:F[X]}
  (dA:A.natDegree≤1600) (dB:B.natDegree≤1600)
  (dD:D.natDegree≤1600) (dE:E.natDegree≤1600)
- (dp:p.natDegree≤503) (de:e.natDegree≤503) (large:489≤max p.natDegree e.natDegree)
+ (dp:p.natDegree≤511) (de:e.natDegree≤511) (large:489≤max p.natDegree e.natDegree)
  (en:e≠0) (cp:IsCoprime (e^64) (p^64))
  (live:A*linear η lowIndex4+B≠0)
  (eq:(A*p^64+B*e^64)*(linear η rowH)^64+(D*p^64+E*e^64)=0)
@@ -388,9 +451,9 @@ theorem obstruct [PerfectRing F 2] (η:BF64 →+* F)
  {A B D E p e u:F[X]}
  (en:e≠0) (cp:IsCoprime (e^64) (p^64))
  (eu:u=linear η lowIndex4*e^64+p^64)
- (dA:A.natDegree≤1509) (dB:B.natDegree≤1509)
- (dD:D.natDegree≤1509) (dE:E.natDegree≤1509)
- (dp:p.natDegree≤503) (de:e.natDegree≤503) (large:489≤max p.natDegree e.natDegree)
+ (dA:A.natDegree≤1533) (dB:B.natDegree≤1533)
+ (dD:D.natDegree≤1533) (dE:E.natDegree≤1533)
+ (dp:p.natDegree≤511) (de:e.natDegree≤511) (large:489≤max p.natDegree e.natDegree)
  (cn:B≠0)
  (eq:linear η highIndex4*(A*u+B*e^64)+(D*u+E*e^64)=0)
  (mix:p*B=e*E):False:=by
@@ -401,9 +464,9 @@ theorem obstruct [PerfectRing F 2] (η:BF64 →+* F)
  let W:=D*l+E
  have dy:y.natDegree≤32:=linear_degree_le η rowY 5 (by decide)
  have dl:l.natDegree≤32:=linear_degree_le η lowIndex4 5 (by decide)
- have dv:V.natDegree≤1541:=(natDegree_add_le _ _).trans
+ have dv:V.natDegree≤1565:=(natDegree_add_le _ _).trans
   (max_le (natDegree_mul_le.trans (by omega)) (by omega))
- have dw:W.natDegree≤1541:=(natDegree_add_le _ _).trans
+ have dw:W.natDegree≤1565:=(natDegree_add_le _ _).trans
   (max_le (natDegree_mul_le.trans (by omega)) (by omega))
  have dd:(D+A*y).natDegree≤1600:=(natDegree_add_le _ _).trans
   (max_le (by omega) (natDegree_mul_le.trans (by omega)))
@@ -446,10 +509,10 @@ local notation "ηK" => (algebraMap BF64 K)
 local notation "hiK" => linear ηK highIndex4
 local notation "loK" => linear ηK lowIndex4
 private theorem vanish71 (f:Frame S 64 32768 hiK loK p)
- (lo:31296≤S.U.natDegree) (hi:S.U.natDegree≤32255)
- (cc:max S.e.natDegree p.natDegree≤503)
- {B:ℕ} (cheap:503+1509≤B) (no:¬Witness S B)
- (w:Fin 2→Bool→K[X]) (dw:∀j i,(w j i).natDegree≤1509)
+ (lo:31296≤S.U.natDegree) (hi:S.U.natDegree≤32767)
+ (cc:max S.e.natDegree p.natDegree≤511)
+ {B:ℕ} (cheap:511+1533≤B) (no:¬Witness S B)
+ (w:Fin 2→Bool→K[X]) (dw:∀j i,(w j i).natDegree≤1533)
  (eq:(∑j:Fin 2,(w j true+hiK*w j false)*(S.e^S.ℓ)^j.val*S.U^(1-j.val))=0):
  ∀j i,w j i=0:=by
  let v:=S.e^S.ℓ
@@ -466,8 +529,8 @@ private theorem vanish71 (f:Frame S 64 32768 hiK loK p)
   let b:=w 1 false
   have da:=dw 1 true
   have db:=dw 1 false
-  change a.natDegree≤1509 at da
-  change b.natDegree≤1509 at db
+  change a.natDegree≤1533 at da
+  change b.natDegree≤1533 at db
   change S.U∣a+hiK*b at div
   have eq:S.e*a-p*b=S.e*(a+hiK*b)-S.J*b:=by rw[f.ej];ring
   have short:S.e*a-p*b=0:=by
@@ -526,10 +589,10 @@ private theorem vanish71 (f:Frame S 64 32768 hiK loK p)
  ·exact zz
 
 theorem Frame.wide71 (f:Frame S 64 32768 hiK loK p)
- (lo:31296≤S.U.natDegree) (hi:S.U.natDegree≤32255)
- (k n c r B:ℕ) (ek:k≤1509) (ene:n=1) (ec:c≤503)
+ (lo:31296≤S.U.natDegree) (hi:S.U.natDegree≤32767)
+ (k n c r B:ℕ) (ek:k≤1533) (ene:n=1) (ec:c≤511)
  (cc:max S.e.natDegree p.natDegree≤c)
- (cheap:503+1509≤B) (pos:0<r) (low:r≤64)
+ (cheap:511+1533≤B) (pos:0<r) (low:r≤64)
  (high:32768+k+n*S.U.natDegree<(B+1)*r)
  (count:(c+k+1)*r<(n+1)*(2*(k+1))):Witness S B:=by
  have hd:(hiK).natDegree=32768:=linear_degree ηK highIndex4 15 (by decide) (by decide +kernel)
@@ -626,7 +689,7 @@ local notation "ηK" => (algebraMap BF64 K)
 local notation "hiK" => linear ηK highIndex4
 local notation "loK" => linear ηK lowIndex4
 theorem Frame.upper16_71 (f:Frame S 64 32768 hiK loK p)
-  (sep:S.U.Separable) (lo:17248≤S.U.natDegree) (hi:S.U.natDegree≤32255):
+  (sep:S.U.Separable) (lo:17248≤S.U.natDegree) (hi:S.U.natDegree≤32767):
   ∃ M:ℕ, Witness S M ∧ 576*M≤2097152+265*S.U.natDegree:=by
  have hd:(hiK).natDegree=32768:=linear_degree ηK highIndex4 15 (by decide) (by decide +kernel)
  have top:S.U.natDegree=max (64*S.e.natDegree+32) (64*p.natDegree):=f.top
@@ -678,7 +741,7 @@ theorem joint16Pair71 (A:NativeAlphaData s p q R T)
   (num:2^4*J.natDegree=524288+B.den.natDegree)
   (sites:Finset L):
   let U:=alphaY (C A.eta) B.num B.den
-  32255≤(U.natDegree:ℤ) ∨
+  32767≤(U.natDegree:ℤ) ∨
     320*Mass (A.secondG B) U sites≤2097152+133*(U.natDegree:ℤ) ∧
      ((U.natDegree:ℤ)≤17248 ∨
        576*Mass (A.secondG B) U sites≤2097152+265*(U.natDegree:ℤ)):=by
@@ -689,7 +752,7 @@ theorem joint16Pair71 (A:NativeAlphaData s p q R T)
  change ∀ M:ℕ,Witness S M→Mass (A.secondG B) U sites≤(M:ℤ) at bound
  have t:S.U.natDegree=max (64*S.e.natDegree+32) (64*a.natDegree):=f.top
 
- by_cases hi:32255≤S.U.natDegree
+ by_cases hi:32767≤S.U.natDegree
  ·left;omega
  right
  have hd:(linear emb highIndex4).natDegree=32768:=linear_degree emb highIndex4 15 (by decide) (by decide +kernel)

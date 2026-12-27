@@ -1,8 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.PayD53
 import ProximityPrize.SubmissionBinaryLower.GroupOfP45256Two
-
 set_option linter.all false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 section
 open B6407NativePlace

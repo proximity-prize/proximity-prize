@@ -1,8 +1,8 @@
 import ProximityPrize.SubmissionBinaryLower.Narrow62Eight
 import ProximityPrize.SubmissionBinaryLower.NarrowShift62
+set_option Elab.async false
 
 set_option linter.all false
-
 section UnitNarrow62LowSlope
 section EarlierProof
 set_option autoImplicit false

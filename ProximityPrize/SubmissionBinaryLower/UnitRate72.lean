@@ -1,4 +1,11 @@
 import ProximityPrize.SubmissionBinaryLower.UnitChain72
+import ProximityPrize.Benchmark.BinaryTargetLower
+import Mathlib.Tactic.Linarith
+import ProximityPrize.SubmissionBinaryLower.CashKernel70
+import ProximityPrize.SubmissionBinaryLower.BlockDarbouxVertPrice51
+import ProximityPrize.SubmissionBinaryLower.CashHit70
+set_option linter.all false
+section ProofsUnitRate72
 set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
 open Polynomial B6401ContactKerD B6401KerDOrders B6407Table4Common B6401Params
@@ -16,7 +23,7 @@ open B6430Wall1R B6407NativePlace B6407NativePlace.Fourth47 B6407NativePlace.Fou
 attribute [local irreducible] Ndom
 
 noncomputable def UnitExcess72 (D:KerD45Data):ℤ:=
- 341668128000-1100000*((D.W_F:ℤ)-5242874)-20000*(back49 D 1 1 1:ℤ)-
+ 342316128000-1100000*((D.W_F:ℤ)-5242874)-20000*(back49 D 1 1 1:ℤ)-
   1433000*D.n0-1403000*D.n1+1346750*D.n3
 def UnitGood72 (D:KerD45Data):Prop:=
  0<UnitExcess72 D ∧ D.n0+D.n1+D.n3≤16500 ∧
@@ -25,24 +32,24 @@ def UnitGood72 (D:KerD45Data):Prop:=
 
 theorem unitRate72 (l c:ℕ) (ps:UnitGood72 D) (sm:c≤D.n0) {B:ℕ}
   (ofr:UnitOffer72 l c B):
-  ∃s:ℤ,Graph47.Ledger.unitQuote72 D (2*(l+1921)) s (B-7571) ∧
-   Graph47.Ledger.rate D 1 1 1 0 (l+1921) s c:=by
+  ∃s:ℤ,Graph47.Ledger.unitQuote72 D (2*(l+2001)) s (B-7651) ∧
+   Graph47.Ledger.rate D 1 1 1 0 (l+2001) s c:=by
  obtain ⟨a,r,lr,credit,low,high⟩:=ofr
  obtain ⟨base,ex,p,q⟩:=ps
  have hx:HeightSlack47 D 0=0:=Nat.min_eq_left (Nat.zero_le _)
  have wh:=D.hWF_lo
  unfold wY at wh
  have facts: ∃y w:ℤ,UnitChain72 (y-a) w B c ∧
-    1000*((H D:ℤ)+4*((D.n0:ℤ)+D.n1)+↑(2*(l+1921))-2*1479061-1048575)≤
+    1000*((H D:ℤ)+4*((D.n0:ℤ)+D.n1)+↑(2*(l+2001))-2*1479061-1048575)≤
     1000*w+2726*((D.n0:ℤ)+D.n1+D.n3) ∧
     UnitExcess72 D+8000*((D.n0:ℤ)+D.n1+D.n3)≤10000*(y-430000):=by
   by_cases g:255550≤back49 D 1 1 1
-  ·refine ⟨458300,497407+2*r,high,?_,by clear * - q;omega⟩
+  ·refine ⟨458300,498156+2*r,high,?_,by clear * - q;omega⟩
    unfold N47.H
    unfold UnitExcess72 at base
    clear * - wh g lr base
    omega
-  refine ⟨456000,502053+2*r,low,?_,by clear * - p g; omega⟩
+  refine ⟨456000,502802+2*r,low,?_,by clear * - p g; omega⟩
   unfold N47.H
   unfold UnitExcess72 at base
   clear * - wh lr base
@@ -65,3 +72,1108 @@ theorem unitRate72 (l c:ℕ) (ps:UnitGood72 D) (sm:c≤D.n0) {B:ℕ}
  unfold UnitExcess72 at cash
  omega
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
+end ProofsUnitRate72
+
+section ProofsFlexCuts60
+set_option linter.all false
+section UnitScalarCash65
+namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 6300
+theorem unitCash65 (t n m v τ tags ℓ o:ℤ)
+  (mu:1000000*t+2350477*n+1175133*m-1103560*v-85519*τ<288293000000)
+  (pn:0≤ n) (pm:0≤ m) (pv:0≤ v) (pt:0≤ tags) (qn:ℓ≤ n)
+  (cap:11*v≤7*t-2097166+8*(n+m))
+  (wide:10*v+o≤7*t-2097166+8*(n+m))
+  (half:2*ℓ≤n+2) (quarter:4*ℓ≤n+300) (on0:0≤o)
+  (tl:1000000*t+2416768*n+1208279*m-1107703*v-74453*τ+33295*(tags-v)<292812000000)
+  (dτ:τ≤ t)
+  (bad:4300000000000≤346616128000000-1100000000*t-1450000000*n-1420000000*m+1329750000*v+
+    17000000*(n+m+v)):
+  191500≤t∧t≤361400∧
+  4487180905+38900*v+4850*o+202575*0+285442*0+54248*0+
+    369075*0+63848*0+216596*ℓ+216596*0<19027*t+17054*m+99384*0+20254*n∧
+  21*(ℓ+0)+8*(0+0)+2*0+4≤110500∧
+  21*(ℓ+0)+8*(0+0)+2*0+4+t+4*n+2*m+2*0+4*0+0+0≤449600∧
+  7156000+4*n+2*m+2*0+4*0+0+0≤7148420+t∧
+  t+2*(4*n+2*m+2*0+4*0+0+0)+4*0+17*0+0≤665340:=by
+  refine ⟨?_,?_,?_,?_,?_,?_,?_⟩<;>linarith
+end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
+end UnitScalarCash65
+
+section UnitBlendCuts60
+namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 6300
+theorem scalarBlend60 (t n m v τ tags ℓ o:ℤ)
+  (pn:0≤ n) (pm:0≤ m) (pv:0≤ v) (pt:0≤ tags) (qn:ℓ≤ n)
+  (cap:11*v≤7*t-2097166+8*(n+m))
+  (wide:10*v+o≤7*t-2097166+8*(n+m))
+  (pl:0≤ℓ) (on0:0≤o)
+  (tl:1000000*t+2416768*n+1208279*m-1107703*v-74453*τ+33295*(tags-v)<292812000000)
+  (dτ:τ≤ t)
+  (δ:ℤ) (pos:0≤δ) (gl:2*ℓ≤n+δ)
+  (bad:4300000000000+1600000000*δ≤346616128000000-1100000000*t-1450000000*n-1420000000*m+1329750000*v+
+    17000000*(n+m+v)):
+  ℓ+0≤1477060∧0≤(2*(4*1048575+t-4*0-0-5*0)+4*1477060-4*ℓ-4*0+t-(317381+2*v))∧(2*(4*1048575+t-4*0-0-5*0)+4*1477060-4*ℓ-4*0+t-(317381+2*v))+8*(0+0-0)≤15100000∧
+  104*(1048575+0)+24*t+80*(0+0-0)+500≤8*(2*(4*1048575+t-4*0-0-5*0)+4*1477060-4*ℓ-4*0+t-(317381+2*v))∧
+  (4*(20*1048575+9*t+20*0+14-20*0-9*0-19*0)+56*2097152-56*n-44*m-224*v+24*(7*t-2097166+8*(n+m)-12*0-3*0-18*0-18*0-5*0-5*0))+200+324*(1048575+0)+360*(0+0-0)<36*(2*(4*1048575+t-4*0-0-5*0)+4*1477060-4*ℓ-4*0+t-(317381+2*v))+23999900∧
+  10000*(4*(20*1048575+9*t+20*0+14-20*0-9*0-19*0)+56*2097152-56*n-44*m-224*v+24*(7*t-2097166+8*(n+m)-12*0-3*0-18*0-18*0-5*0-5*0))+4000000+3056400*(1048575+0)+2256800*(0+0-0)+240000*t<364000*(2*(4*1048575+t-4*0-0-5*0)+4*1477060-4*ℓ-4*0+t-(317381+2*v))∧
+  2*(10000*(4*(20*1048575+9*t+20*0+14-20*0-9*0-19*0)+56*2097152-56*n-44*m-224*v+24*(7*t-2097166+8*(n+m)-12*0-3*0-18*0-18*0-5*0-5*0))+4000000+3056400*(1048575+0)+2256800*(0+0-0)+240000*t)<2*(364000*(2*(4*1048575+t-4*0-0-5*0)+4*1477060-4*ℓ-4*0+t-(317381+2*v)))+15999*((1048575+0)-3*t-6)∧
+  100*(4*(20*1048575+9*t+20*0+14-20*0-9*0-19*0)+56*2097152-56*n-44*m-224*v+24*(7*t-2097166+8*(n+m)-12*0-3*0-18*0-18*0-5*0-5*0))+80000+36321*(1048575+0)+32562*(0+0-0)+2400*t<4020*(2*(4*1048575+t-4*0-0-5*0)+4*1477060-4*ℓ-4*0+t-(317381+2*v))+439*(2*(1048575+0)-3*t-6):=by
+  refine ⟨?_,?_,?_,?_,?_,?_,?_,?_⟩<;>linarith
+end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
+end UnitBlendCuts60
+
+section UnitFlexCuts60
+namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 6300
+theorem scalarCuts60 (t n m v τ tags ℓ δ:ℤ)
+  (pn:0≤ n) (pm:0≤ m) (pv:0≤ v) (pt:0≤ tags) (qn:ℓ≤ n)
+  (cap:11*v≤7*t-2097166+8*(n+m))
+  (tl:1000000*t+2416768*n+1208279*m-1107703*v-74453*τ+33295*(tags-v)<292812000000)
+  (dτ:τ≤ t)
+  (cros:1000000*t+2434298*n+1217079*m-1122903*v-74742*τ+31034*(tags-v)<292888000000)
+  (sh:1000*t+1278*(2*n+m)≤315050000+1210*v)
+  (cut:ℓ=0 ∨ 4*ℓ+t≤317381+2*v)
+  (pos:0≤δ) (loss:2*ℓ≤n+δ)
+  (gift:ℤ) (gpos:0≤gift) (pad:40*ℓ≤gift+11*n+3000) (actual:40*ℓ≤gift+11*n-10*δ+3000)
+  (bad:((if n+m+v≤7707 ∧ n-δ≤132 then 4400000000000 else 4300000000000):ℤ)+1600000000*δ≤346616128000000-1100000000*t-1450000000*n-1420000000*m+1329750000*v+
+    17000000*(n+m+v)):
+  (89000000*t+27512944*n+113012944*m+3000000*tags+248472000*ℓ <
+    109000000*v+3000000*τ+27296748855488+1087500*gift) ∧
+  (35706270*t+36332517*m+164452644*ℓ <
+    27767483*n+44000000*v+11248380175964+500000*gift) ∧
+  (8393997*t+10986960*m+34312320*ℓ <
+    3013040*n+12400000*v+2850879381969):=by
+  split_ifs at bad with h
+  ·rcases cut with cut|cut <;> refine ⟨?_,?_,?_⟩ <;>linarith
+  have cases:7708≤n+m+v ∨ δ+133≤n:=by omega
+  rcases cases with large|many <;> rcases cut with cut|cut <;> refine ⟨?_,?_,?_⟩ <;>linarith
+end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
+end UnitFlexCuts60
+end ProofsFlexCuts60
+
+section ProofsCashTotal70
+set_option linter.all false
+namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
+open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
+open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
+open B6407HomogeneousShear (reduced_coprime)
+open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B6407P0Profile
+open B6407ProfileTowerMinors
+open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+open scoped Classical BigOperators
+set_option maxHeartbeats 1300000
+set_option maxRecDepth 13000
+local notation "K" => BinaryIRSProfile.Field
+local notation "I" => BinaryIRSProfile.Index
+local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
+local notation (priority := high) "X" => Polynomial.X
+variable {D:KerD45Data}
+attribute [local irreducible] Ndom
+open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
+open B6407Prefix
+open ProximityPrize.SubmissionBinaryLower.Darboux51
+open FifthJet Sections51 Twin.Cool.Link.Root
+namespace Family47
+noncomputable section
+local notation "φ" => algebraMap K[X] RatK
+local notation "E("y")" => eval₂RingHom φ y
+variable {d:Hasse RatK} (N:Native (F:=K) d)
+open Move51 Module Mirror51 Grove
+local notation "L" => AlgebraicClosure K
+variable {dL:Hasse (FractionRing L[X])} (NL:Native (F:=L) dL)
+open Sphere47 Sphere47.Crop51
+open Push
+local notation "ι" => algebraMap K L
+local notation "μ" => mapRingHom ι
+local notation "Ω" => FractionRing L[X]
+local notation "ψ" => algebraMap L[X] Ω
+local notation "V("y")" => eval₂RingHom ψ y
+namespace Field44
+variable {T:K[X]} {ι':Type} {R S':ι'→ L[X]}
+namespace Survey
+variable {ix b ℓ:ℕ} {r U:K[X]} {a A:BiPoly L} (t:Survey D T ix b dL a A)
+local notation "W₀" => (1048575+ix)
+local notation "H₀" => (4*(1048575+ix)+cost D)
+local notation "h₀" => (D.f1.map μ)
+local notation "n₀" => (Fintype.card (Subtype (·∈t.labels)):ℝ)
+local notation "p₀" => (wage t.P t.Q (target D) (marksLow D T))
+local notation "pZ" => (wage t.P t.Q (target D) (idle70 D))
+local notation "kt" => (metricW W₀ t.tier.G H₀ a h₀ t.P t.Q p₀)
+theorem excessSum70 (he:t.tier.e=13∨t.tier.e=14) (safe:t.Safe70):
+  let z:ℝ:=zFlex60 t.tier.e
+  let n:ℝ:=Fintype.card (↥t.labels)
+  let p:=wage t.P t.Q (target D) (marksLow D T)
+  let η:ℝ:=etaFlex60 t.tier.e
+  let N₀:=2097152-(D.n0:ℝ)-D.n1
+  6*(z/n)*massV H₀ 4 t.Q+6*(z/n)*η*massK t.W p+29*N₀-3*(η+3)^2*N₀+
+  recovery60 t.tier.e*(t.tier.G:ℝ)-
+  ((t.tier.e:ℝ)*(H₀:ℕ)+4*t.tier.J-4*t.tier.e*(W₀:ℕ))-
+  3*(z/n)^2*(3*massV H₀ 4 t.Q+2*n*t.tier.G+2*massK t.W p+n*(N₀+D.n0)+areaD W₀ t.Q)+bonus71 t.tier.e/n*massK t.W pZ-bonus71 t.tier.e*(D.n0:ℝ)/40 ≤
+   (∑x∈places t.W,t.excess60 x)+(∑x∈places t.W,t.home70 x):=by
+  intro z n p η N₀
+  simp only[excess60,Finset.sum_sub_distrib,Finset.sum_add_distrib,←Finset.mul_sum,
+   t.totalA,t.totalG,t.totalToken]
+
+  have pay:=Finset.sum_le_sum (s:=places t.W) (fun x _=>t.tally70 he safe x)
+  have step:=t.frame.totalMetricW t.W t.ig t.ih p (fun u=>token D u+zero70 D u)
+  simp only[Nat.cast_add,Finset.sum_add_distrib, t.totalToken,zeroPrice70 t.W t.inc] at step
+  have b:=mul_le_mul_of_nonneg_left step (by positivity:0≤3*(z/n)^2)
+  rw[Finset.sum_add_distrib,Finset.sum_add_distrib,Finset.sum_add_distrib,←Finset.mul_sum,
+    ←Finset.mul_sum,←Finset.mul_sum,←Finset.sum_div,←Finset.mul_sum,zeroPrice70 t.W t.inc] at pay
+  unfold z
+  unfold massK at b
+  unfold massK
+  dsimp only[n,N₀,p] at *
+  linarith only [pay,b,t.totalRes]
+
+theorem extra70 (sd:Joined60 D T r U ℓ t.P t.Q) (he:t.tier.e=13∨t.tier.e=14) (gift:ℝ)
+ (safe:t.Safe70) (q:ℕ) (upper:gift≤8*((ℓ:ℝ)-q)-(D.n0:ℝ)/5)
+ (cash:∀i:↥t.labels,(1477060:ℝ)-q≤∑j:I,((p₀ (some (point j)) i:ℝ)+(pZ (some (point j)) i:ℝ))):
+ let z:=zFlex60 t.tier.e
+ let η:=etaFlex60 t.tier.e
+ let ax:=need60 D T ℓ
+ bonus71 t.tier.e/8*gift+bonus71 t.tier.e*(D.n0:ℝ)/40 ≤ bonus71 t.tier.e/n₀*massK t.W pZ+
+  (6*(z/n₀)*η-6*(z/n₀)^2)*(massK t.W p₀-n₀*ax):=by
+ intro z η ax
+ have b(i:↥t.labels):(1477060:ℝ)-q≤∑x∈places t.W,((p₀ x i:ℝ)+(pZ x i:ℝ)):=by
+  rw[on_grid t.inc _ (by simp[wage]) (fun x off=>by simp[wage,off_marksLow D T off,idle70_off D off])]
+  exact cash i
+ have p:=Finset.sum_le_sum (s:=Finset.univ) (fun i _=>b i)
+ rw[Finset.sum_const,Finset.card_univ,nsmul_eq_mul,Finset.sum_comm] at p
+ simp only [Finset.sum_add_distrib] at p
+ have m:n₀*(1477060-q)≤massK t.W p₀+massK t.W pZ:=p
+ have np:(70000000:ℝ)≤n₀:=by rw[Fintype.card_coe]; exact_mod_cast (show 70000000≤t.labels.card from t.n)
+ have nn:0<n₀:=by linarith only[np]
+ have r:bonus71 t.tier.e/n₀≤6*(z/n₀)*η-6*(z/n₀)^2:=by
+  rw[Fintype.card_coe] at np nn ⊢
+  rcases he with e|e<;>norm_num[z,η,zFlex60,etaFlex60,bonus71,e]<;>field_simp<;>linarith only[np]
+ have w:=mul_le_mul_of_nonneg_right r (sub_nonneg.mpr (t.signal60 sd))
+ have up:=bonus71_pos t.tier.e
+ have g:=mul_le_mul_of_nonneg_left m (show 0≤bonus71 t.tier.e/n₀ by positivity)
+ have k:bonus71 t.tier.e/n₀*n₀=bonus71 t.tier.e:=div_mul_cancel₀ _ nn.ne'
+ dsimp only[ax]
+ rw[←mul_assoc,k] at g
+ have u:bonus71 t.tier.e/n₀*(n₀*need60 D T ℓ)=bonus71 t.tier.e*(1477060-(ℓ:ℝ)):=by
+  have dz:Tloss47 D T=0:=by rw[safe.1];simp[Tloss47]
+  rw[←mul_assoc,k,need60,dz,Nat.cast_zero,sub_zero]
+ linarith only[g,w,u,mul_le_mul_of_nonneg_left upper up.le]
+
+theorem line70 (sd:Joined60 D T r U ℓ t.P t.Q) (he:t.tier.e=13∨t.tier.e=14) (gift budget:ℝ)
+ (valid:t.Gift70 ℓ gift)
+ (ax0:0≤need60 D T ℓ) (ax1:need60 D T ℓ≤1477060)
+ (width:b+T.natDegree≤9030) (hht:H₀≤4572420)
+ (bound:(∑x∈places t.W,t.excess60 x)+(∑x∈places t.W,t.home70 x)≤budget):
+ let w:ℝ:=W₀
+ let ht:ℝ:=H₀
+ let z:ℝ:=zFlex60 t.tier.e
+ let η:ℝ:=etaFlex60 t.tier.e
+ let r:ℝ:=(b:ℝ)+T.natDegree
+ let ax:=need60 D T ℓ
+ 6*z*(ht+4*r+η*ax)-3*z^2*(w+2*r)≤
+  budget-bonus71 t.tier.e/8*gift-(29-3*(η+3)^2)*(2097152-(D.n0:ℝ)-D.n1)-
+  recovery60 t.tier.e*t.tier.G+
+  ((t.tier.e:ℝ)*ht+4*t.tier.J-4*t.tier.e*w)+70+(t.tier.G:ℝ)/100000:=by
+ rcases valid with rfl|⟨safe,q,upper,cash⟩
+ ·rw[mul_zero,sub_zero]
+  exact t.line60 _ _ ax0 ax1 (t.signal60 sd) width hht ((le_add_of_nonneg_right
+   (Finset.sum_nonneg (fun x _=>t.home_nonneg73 x))).trans bound)
+ intro w ht z η r ax
+ have p:=(t.excessSum70 he safe).trans bound
+ have paid:=t.extra70 sd he gift safe q upper cash
+ have ne:70000000≤n₀:=by rw[Fintype.card_coe]; exact_mod_cast (show 70000000≤t.labels.card from t.n)
+ have low:0≤2097152-(D.n0:ℝ)-D.n1+D.n0:=by
+  have k:=D.n_sum_eq_N
+  norm_num[N] at k
+  have nn:(D.n1:ℝ)≤2097152:=by exact_mod_cast (by omega:D.n1≤2097152)
+  linarith
+ have up:2097152-(D.n0:ℝ)-D.n1+D.n0≤2097152:=by linarith
+ apply scale60 z η (Fintype.card (↥t.labels)) w ht t.tier.G _
+   (n₀*ax) _ ax r _
+   (by unfold z zFlex60;split_ifs<;>norm_num) (by unfold z zFlex60;split_ifs<;>norm_num)
+   (by unfold η etaFlex60;split_ifs<;>norm_num)
+   ne (by unfold w;positivity) (by unfold ht;positivity) (by unfold ht;exact_mod_cast hht)
+   (by positivity) low up ax0 ax1 (by unfold r;exact_mod_cast width) _ t.totalQ le_rfl
+ ·norm_num only [massV,areaD,Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat] at p
+  unfold w ht z η ax
+  norm_num only [Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat]
+  linarith only[p,paid]
+ exact Finset.sum_nonneg fun _ _=>Nat.cast_nonneg _
+end Survey
+end Field44
+end
+end Family47
+end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
+end ProofsCashTotal70
+
+section ProofsTopFour72
+set_option linter.all false
+set_option maxHeartbeats 1500000
+noncomputable section
+namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push.Fourteen73
+open scoped Classical BigOperators
+open Finset
+variable {I:Type} [Fintype I]
+local notation "J" => Fin 14
+local notation "S" => J → I
+local notation "N" => (Fintype.card I:ℝ)
+private def charge (k:I→I→ℝ) (x:S):ℝ:=
+ (∑a,∑b∈univ.erase a,k (x a) (x b))
+private theorem jump (k:I→I→ℝ) (sym:∀i j,k i j=k j i) (x:S) (a:J) (i:I):
+ let row:=fun i:I=>(∑b∈univ.erase a,k i (x b))
+ charge k (Function.update x a i)-charge k x=2*(row i-row (x a)):=by
+ intro row
+ unfold charge row
+ let y:=Function.update x a i
+ have u:y a=i:=Function.update_self _ _ _
+ have v (b:J) (hb:b∈univ.erase a):y b=x b:=Function.update_of_ne (mem_erase.mp hb).1 _ _
+ have term (b:J) (hb:b∈univ.erase a):
+  (∑c∈univ.erase b,k (y b) (y c))-(∑c∈univ.erase b,k (x b) (x c))=k i (x b)-k (x a) (x b):=by
+  have h:a∈univ.erase b:=mem_erase.mpr ⟨(mem_erase.mp hb).1.symm,mem_univ _⟩
+  rw[v b hb,←sum_erase_add _ _ h,←sum_erase_add _ (fun c=>k (x b) (x c)) h,u]
+  have eq:(∑c∈(univ.erase b).erase a,k (x b) (y c))=
+      ∑c∈(univ.erase b).erase a,k (x b) (x c):=by
+   refine sum_congr rfl fun c hc=>?_
+   rw[v c (mem_erase.mpr ⟨(mem_erase.mp hc).1,mem_univ _⟩)]
+  rw[eq,sym i,sym (x a)];ring
+ have q:=sum_congr (s₁:=univ.erase a) rfl term
+ rw[sum_sub_distrib,sum_sub_distrib] at q
+ have r:(∑b∈univ.erase a,k (y a) (y b))=∑b∈univ.erase a,k i (x b):=by
+  refine sum_congr rfl fun b hb=>?_
+  rw[u,v b hb]
+ have ha:a∈(univ:Finset J):=mem_univ _
+ have l₁:=sum_erase_add univ (fun a=>∑b∈univ.erase a,k (y a) (y b)) ha
+ have l₂:=sum_erase_add univ (fun a=>∑b∈univ.erase a,k (x a) (x b)) ha
+ change charge k y-charge k x=_
+ unfold charge
+ linarith only[q,r,l₁,l₂]
+/-- Each row of a minimizing sample has cost at most twice the number
+of other columns times the mean. Normalize the row against all substitutions. -/
+theorem select (pos:0<Fintype.card I) (k:I→I→ℝ) (sym:∀i j,k i j=k j i)
+ (nn:∀i j,0≤k i j) (tri:∀i j l,min (k i l) (k j l)≤k i j):
+ ∃x:S,∀a:J,(∑b∈univ.erase a,k (x a) (x b))≤26*(1/N)^2*(∑i,∑j,k i j):=by
+ classical
+ have p:0<N:=by exact_mod_cast pos
+ haveI:Nonempty I:=Fintype.card_pos_iff.mp pos
+ obtain ⟨x,_,opt⟩:=exists_min_image univ (charge k) univ_nonempty
+ refine ⟨x,fun a=>?_⟩
+ let D:=univ.erase a
+ let row:=fun i:I=>∑b∈D,k i (x b)
+ let r:=row (x a)
+ have good(i:I):r≤row i:=by
+  have z:=jump k sym x a i
+  change _=2*(row i-r) at z
+  linarith only[z,opt _ (mem_univ (Function.update x a i))]
+ have nnk:0≤∑i,∑j,k i j:=sum_nonneg fun _ _=>sum_nonneg fun _ _=>nn _ _
+ change r≤_
+ by_cases h:0<r
+ case neg=>exact (le_of_not_gt h).trans (by positivity)
+ let w:=fun i b=>k i (x b)/row i
+ have wp (i b):0≤w i b:=div_nonneg (nn _ _) (h.le.trans (good i))
+ have cap (i b):r*w i b≤k i (x b):=by
+  refine (mul_le_mul_of_nonneg_right (good i) (wp i b)).trans ?_
+  rw[show w i b=_ from rfl,mul_div_cancel₀ _ (h.trans_le (good i)).ne']
+ have mass (i:I):(∑b∈D,w i b)=1:=by
+  unfold w
+  rw[←sum_div]
+  exact div_self (h.trans_le (good i)).ne'
+ have pay (i j:I):r*(∑b∈D,w i b*w j b)≤2*k i j:=by
+  calc
+   _≤∑b∈D,k i j*(w i b+w j b):=by
+     rw[mul_sum]
+     apply sum_le_sum
+     intro b _
+     rw[mul_add]
+     have pn:=mul_nonneg (nn i j) (wp i b)
+     have qn:=mul_nonneg (nn i j) (wp j b)
+     rcases min_le_iff.mp (tri i j (x b)) with l|l
+     ·rw[←mul_assoc]
+      exact le_add_of_nonneg_of_le pn (mul_le_mul_of_nonneg_right ((cap i b).trans l) (wp j b))
+     rw[mul_comm (w i b),←mul_assoc]
+     exact le_add_of_le_of_nonneg (mul_le_mul_of_nonneg_right ((cap j b).trans l) (wp i b)) qn
+   _=2*k i j:=by rw[←mul_sum,sum_add_distrib,mass,mass];ring
+ let col:=fun b=>∑i,w i b
+ have csum:(∑b∈D,col b)=N:=by
+  unfold col
+  rw[sum_comm]
+  simp[mass]
+ have cs:=Finset.sum_mul_sq_le_sq_mul_sq D (fun _=> (1:ℝ)) col
+ have dc:D.card=13:=by simp[D]
+ simp only[one_mul,one_pow,sum_const,dc,nsmul_eq_mul,mul_one,csum] at cs
+ norm_num at cs
+ have sw:(∑b∈D,col b^2)=∑i,∑j,∑b∈D,w i b*w j b:=by
+  unfold col
+  simp only[pow_two,sum_mul,mul_sum]
+  rw[sum_comm]
+  exact sum_congr rfl fun i _=>by
+   rw[sum_comm]
+   exact sum_congr rfl fun j _=>sum_congr rfl fun b _=>mul_comm _ _
+ rw[sw] at cs
+ have key:=sum_le_sum (s:=univ) fun i _=>sum_le_sum (s:=univ) fun j _=>pay i j
+ simp only[←mul_sum] at key
+ field_simp
+ linarith only[mul_le_mul_of_nonneg_left cs h.le,key]
+end ProximityPrize.SubmissionBinaryLower.Darboux51.Push.Fourteen73
+end
+noncomputable section
+namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push.Fourteen73
+open scoped Classical BigOperators
+open Finset Polynomial
+local notation (priority:=high) "X" => Polynomial.X
+variable {F:Type} [Field F] {J:Type} [DecidableEq J]
+private theorem peel {m n:ℕ} {d p:F[X]} (lo:¬X^(m+1)∣d) (h:X^(m+n)∣d*p):X^n∣p:=by
+ by_cases pn:p=0
+ ·simp[pn]
+ have dn:d≠0:=fun e=>lo (by simp[e])
+ rw[←sub_zero (X:F[X]),←C_0,←le_rootMultiplicity_iff dn] at lo
+ rw[←sub_zero (X:F[X]),←C_0,←le_rootMultiplicity_iff (mul_ne_zero dn pn),rootMultiplicity_mul (mul_ne_zero dn pn)] at h
+ rw[←sub_zero (X:F[X]),←C_0,←le_rootMultiplicity_iff pn]
+ omega
+/-- Remove a point of maximal incident sum. The remaining divisibility
+requirements each decrease by exactly the cost of the removed factor. -/
+private theorem sample (f:F[X][X]) (m:ℕ) (y:J→F[X]) (d:J→J→ℕ)
+ (base:∀j,X^m∣y j) (s:Finset J)
+ (sep:∀i∈s,∀j∈s,i≠j→¬ X^(m+d i j+1)∣y i-y j)
+ (pay:∀i∈s,X^(s.card*m+∑j∈s.erase i,d i j)∣f.eval (y i)):
+ X^(s.card*m)∣f.eval 0:=by
+ induction s using Finset.strongInductionOn generalizing f with
+ | _ s ih=>
+  rcases s.eq_empty_or_nonempty with rfl|ne
+  ·simp
+  obtain ⟨a,ha,big⟩:=Finset.exists_max_image s (fun i=>∑j∈s.erase i,d i j) ne
+  obtain ⟨g,eq⟩:=X_sub_C_dvd_sub_C_eval (p:=f) (a:=y a)
+  have id(b:F[X]):f.eval b-f.eval (y a)=(b-y a)*g.eval b:=by
+   simpa only[eval_sub,eval_C,eval_mul,eval_X] using congrArg (eval b) eq
+  have size:s.card*m=m+(s.erase a).card*m:=by
+   rw[add_comm m,←Nat.succ_mul,Nat.succ_eq_add_one,card_erase_add_one ha]
+  have hg:X^((s.erase a).card*m)∣g.eval 0:=by
+   apply ih _ (erase_ssubset ha) g (fun i hi j hj=>sep i (mem_of_mem_erase hi) j (mem_of_mem_erase hj))
+   intro i hi
+   obtain ⟨dif,im⟩:=mem_erase.mp hi
+   have bb:=big i im
+   have d0:=dvd_sub (pay i im) ((pow_dvd_pow _ (Nat.add_le_add_left bb _)).trans (pay a ha))
+   rw[id] at d0
+   have e:a∈s.erase i:=mem_erase.mpr ⟨dif.symm,ha⟩
+   have ds:=sum_erase_add (s.erase i) (d i) e
+   rw[erase_right_comm] at ds
+   apply peel (sep i im a ha dif)
+   rw[show m+d i a+((s.erase a).card*m+∑j∈(s.erase a).erase i,d i j)=
+     s.card*m+∑j∈s.erase i,d i j by omega]
+   exact d0
+  have good:X^(s.card*m)∣f.eval (y a):=
+   (pow_dvd_pow _ (Nat.le_add_right _ _)).trans (pay a ha)
+  apply (dvd_sub_left good).mp
+  rw[id,size,pow_add]
+  exact mul_dvd_mul (dvd_sub (dvd_zero _) (base a)) hg
+private def turn72 (B:F[X][X]) (e:ℕ) : F[X][X]:=
+ ∑k∈Finset.range (e+1),C (B.coeff k)*X^(e-k)
+private theorem turnZero72 (B:F[X][X]) (e:ℕ): (turn72 B e).eval 0=B.coeff e:=by
+ rw[turn72,Finset.sum_range_succ,eval_add,eval_finsetSum,Finset.sum_eq_zero,zero_add,
+  Nat.sub_self,pow_zero,mul_one,eval_C]
+ intro k hk
+ simp only[eval_mul,eval_C,eval_pow,eval_X,zero_pow (Nat.sub_pos_of_lt (Finset.mem_range.mp hk)).ne',mul_zero]
+
+private theorem normal72 {u v:F[X]} (B:F[X][X]) (m e L:ℕ)
+ (nu:u.eval 0≠0) (dv:X^m∣v) (h:X^(L)∣form B e u v):
+ ∃y:F[X],X^m∣y ∧ X^(L)∣(turn72 B e).eval y ∧ X^(m+L)∣v-u*y:=by
+ have cp:IsCoprime (X:F[X]) u:=irreducible_X.coprime_iff_not_dvd.mpr (by
+   rw[X_dvd_iff,coeff_zero_eq_eval_zero];exact nu)
+ obtain ⟨a,w,eq⟩:=cp.pow_left (m:=L)
+ have d:X^(L)∣1-u*w:=⟨a,by linear_combination -eq⟩
+ refine ⟨v*w,dvd_mul_of_dvd_left dv _,?_,?_⟩
+ ·have dk (k:ℕ):X^(L)∣1-(u*w)^k:=by
+   induction k with
+   | zero=>simp
+   | succ k ih=>
+    rw[show 1-(u*w)^(k+1)=1-u*w+u*w*(1-(u*w)^k) by ring]
+    exact dvd_add d (dvd_mul_of_dvd_right ih _)
+  apply (dvd_sub_left (dvd_mul_of_dvd_left h (w^e))).mp
+  rw[turn72,eval_finsetSum,form,Finset.sum_mul,←Finset.sum_sub_distrib]
+  refine Finset.dvd_sum fun k hk=>?_
+  have a:k≤e:=by simpa using Finset.mem_range.mp hk
+  rw[eval_mul,eval_C,eval_pow,eval_X,
+   show B.coeff k*(v*w)^(e-k)-B.coeff k*u^k*v^(e-k)*w^e=
+    (B.coeff k*(v*w)^(e-k))*(1-(u*w)^k) by
+     conv_lhs=>rhs;rhs;rw[←Nat.sub_add_cancel a,pow_add]
+     rw[mul_pow,mul_pow];ring]
+  exact dvd_mul_of_dvd_right (dk k) _
+ ·rw[show v-u*(v*w)=v*(1-u*w) by ring]
+  rw[pow_add]; exact mul_dvd_mul dv d
+
+private theorem tall72 {m:ℕ} {u v s t a b:F[X]}
+ (ia:X^(m)∣v-u*a) (ib:X^(m)∣t-s*b) (co:X^(m)∣b-a) : X^(m)∣u*t-v*s:=by
+ rw[show u*t-v*s=u*(t-s*b)-s*(v-u*a)+(u*s)*(b-a) by ring]
+ exact dvd_add (dvd_sub (dvd_mul_of_dvd_right ib _) (dvd_mul_of_dvd_right ia _))
+  (dvd_mul_of_dvd_right co _)
+variable {I:Type} [Fintype I]
+theorem fourteen (B:F[X][X]) (U V:I→F[X]) (M:I→ℕ) (m e L:ℕ) (ht:L≤14*m)
+ (pos:0<Fintype.card I) (cap:∀i,m+L≤M i)
+ (nu:∀i,(U i).eval 0≠0) (dv:∀i,X^m∣V i)
+ (val:∀i,X^(L)∣form B e (U i) (V i))
+ (kl:∀i j,(m:ℝ)≤kernel U V M i j) (nz:B.coeff e≠0):
+  (L:ℝ)≤rootMultiplicity 0 (B.coeff e)+
+   26*((1/(Fintype.card I:ℝ))^2*(∑i,∑j,kernel U V M i j)-m):=by
+ classical
+ let N:ℝ:=Fintype.card I
+ have np:0<N:=by unfold N;exact_mod_cast pos
+ let c:=fun i j=>U i*V j-V i*U j
+ let q:=fun i j=>if c i j=0 then min (M i) (M j)
+  else min (min (M i) (M j)) (rootMultiplicity 0 (c i j))
+ have qeq (i j:I):(q i j:ℝ)=kernel U V M i j:=by
+  simp only[q,c,kernel];split<;>rfl
+ have qs (i j:I):q i j=q j i:=by
+  have e:c i j= -c j i:=by unfold c;ring
+  unfold q;rw[e,min_comm (M i) (M j)];simp only[neg_eq_zero]
+  split
+  ·rfl
+  rename_i ht
+  have w:rootMultiplicity 0 (-c j i)=rootMultiplicity 0 (c j i):=by
+   apply le_antisymm
+   ·rw[le_rootMultiplicity_iff ht,←dvd_neg]
+    exact pow_rootMultiplicity_dvd _ _
+   rw[le_rootMultiplicity_iff (neg_ne_zero.mpr ht),dvd_neg]
+   exact pow_rootMultiplicity_dvd _ _
+  rw[w]
+ have qlo (i j:I):m≤q i j:=by
+  have e:=kl i j
+  rw[←qeq] at e
+  exact_mod_cast e
+ let d:=fun i j=>q i j-m
+ have de(i j:I):(d i j:ℝ)=kernel U V M i j-m:=by
+  rw[←qeq,←Nat.cast_sub (qlo i j)]
+ have nn (i j:I):0≤(d i j:ℝ):=by positivity
+ have qchar (i j:I) (w:ℕ):w≤q i j ↔ w≤M i ∧ w≤M j ∧ X^w∣c i j:=by
+  unfold q
+  split
+  ·rename_i h
+   simp[h]
+  rename_i h
+  rw[le_min_iff,le_min_iff,le_rootMultiplicity_iff h,C_0,sub_zero,and_assoc]
+ have tree (i j l:I):min (q i l) (q j l)≤q i j:=by
+  let w:=min (q i l) (q j l)
+  obtain ⟨ui,_,di⟩:=(qchar i l w).mp (min_le_left _ _)
+  obtain ⟨uj,_,dj⟩:=(qchar j l w).mp (min_le_right _ _)
+  refine (qchar i j w).mpr ⟨ui,uj,?_⟩
+  have cp:IsCoprime (X:F[X]) (U l):=irreducible_X.coprime_iff_not_dvd.mpr (by
+   rw[X_dvd_iff,coeff_zero_eq_eval_zero];exact nu l)
+  apply cp.pow_left.dvd_of_dvd_mul_left
+  rw[show U l*c i j=U j*c i l-U i*c j l by unfold c;ring]
+  exact dvd_sub (dvd_mul_of_dvd_right di _) (dvd_mul_of_dvd_right dj _)
+ have tri (i j l:I):min (d i l:ℝ) (d j l:ℝ)≤(d i j:ℝ):=by
+  exact_mod_cast (show min (d i l) (d j l)≤d i j by unfold d;have:=tree i j l;omega)
+ obtain ⟨x,good⟩:=select pos (fun i j=>(d i j:ℝ)) (by intros i j;unfold d;rw[qs]) nn tri
+ have sumd:(∑i,∑j,(d i j:ℝ))=(∑i,∑j,kernel U V M i j)-N*N*m:=by
+  simp only[de,sum_sub_distrib,sum_const,card_univ,nsmul_eq_mul,N,mul_assoc]
+ let r:=rootMultiplicity 0 (B.coeff e)
+ by_contra! low
+ have bound (a:Fin 14):r+(∑b∈univ.erase a,d (x a) (x b))<L:=by
+  have h:=good a
+  rw[sumd] at h
+  rw[show 26*(1/N)^2*((∑i,∑j,kernel U V M i j)-N*N*m)=
+    26*((1/N)^2*(∑i,∑j,kernel U V M i j)-m) by field_simp] at h
+  exact_mod_cast (lt_of_le_of_lt (add_le_add le_rfl h) low)
+ let E:=14*m-(r+1)
+ have er:E+r+1=14*m:=by have:=bound 0;omega
+ choose y base hit eq using fun i=>normal72 B m e L (nu i) (dv i) (val i)
+ let D:=fun a b=>d (x a) (x b)
+ have sep (a b:Fin 14) (ab:a≠b):¬X^(m+D a b+1)∣y (x a)-y (x b):=by
+  intro same
+  have h1:D a b≤∑j∈univ.erase a,d (x a) (x j):=by
+   exact single_le_sum (f:=fun j=>d (x a) (x j)) (fun _ _=>Nat.zero_le _) (mem_erase.mpr ⟨ab.symm,mem_univ _⟩)
+  have h2:m+D a b+1≤m+L:=by have:=bound a;omega
+  have h3:X^(m+D a b+1)∣c (x b) (x a):=
+   tall72 ((pow_dvd_pow _ h2).trans (eq (x b))) ((pow_dvd_pow _ h2).trans (eq (x a))) same
+  have h4:m+D a b+1≤min (M (x b)) (M (x a)):=le_min (h2.trans (cap _)) (h2.trans (cap _))
+  have h5:m+D a b+1≤q (x b) (x a):=by
+   unfold q
+   split
+   ·exact h4
+   rename_i hn
+   refine le_min h4 ?_
+   rw[le_rootMultiplicity_iff hn,C_0,sub_zero];exact h3
+  rw[qs] at h5
+  unfold D d at h5
+  omega
+ have full:X^(14*m)∣(C (X^E)*turn72 B e).eval 0:=by
+  have eq:14*m=(univ:Finset (Fin 14)).card*m:=by simp
+  rw[eq]
+  apply sample _ _ (fun a=>y (x a)) D (fun a=>base _) _ (fun a _ b _=>sep a b)
+  intro a _
+  apply (pow_dvd_pow _ (show (univ:Finset (Fin 14)).card*m+(∑j∈univ.erase a,D a j)≤ E+L by
+    rw[←eq];unfold D;have:=bound a;omega)).trans
+  rw[eval_mul,eval_C,pow_add]
+  exact mul_dvd_mul (dvd_refl _) (hit _)
+ rw[eval_mul,eval_C,turnZero72,←er,add_assoc,pow_add] at full
+ have got: X^(r+1)∣B.coeff e:=(mul_dvd_mul_iff_left (pow_ne_zero E X_ne_zero)).mp full
+ rw[←sub_zero (X:F[X]),←C_0,←le_rootMultiplicity_iff nz] at got
+ exact Nat.not_succ_le_self r got
+end ProximityPrize.SubmissionBinaryLower.Darboux51.Push.Fourteen73
+end
+end ProofsTopFour72
+
+section ProofsFlexRebate60
+set_option linter.all false
+section UnitFlexShared60
+section
+section
+set_option maxHeartbeats 1200000
+set_option maxRecDepth 6300
+noncomputable section
+namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push
+open Polynomial
+open B6401ContactKerD B6407Prefix Sections51.Grove
+open scoped Classical BigOperators
+local notation (priority:=high) "X" => Polynomial.X
+variable {L:Type} [Field L] [CharP L 2] {I:Type}
+namespace Outside
+variable {h B:L[X][X]} {e c v t:ℕ} {P Q:I→ L[X]}
+section
+theorem billedShared60 [Fintype I] [Infinite L] {z:ℝ} (pos:0< Fintype.card I)
+  (ze:z=zShared60 e) (lo:13≤ e) (hi:e≤15) (hd:(C (X^c)*h).natDegree=4) (bd:B.natDegree≤ e)
+  (rn:resultant (C (X^c)*h) B 4 e ≠0) (hn:h.map (evalRingHom 0)≠0)
+  (vp:0< v→ B.map (evalRingHom 0)≠0) (qn:∀i,Q i≠0)
+  (pq:∀i,(P i).eval 0≠0∨(Q i).eval 0≠0)
+  (fn:∀i,form (C (X^c)*h) 4 (P i) (Q i)≠0)
+  (raw:∀i,X^(3*rootMultiplicity 0 (form (C (X^c)*h) 4 (P i) (Q i))+2*v) ∣
+   X^(2*t)*form B e (P i) (Q i)):
+  let n:ℝ:=Fintype.card I
+  let a:=fun i=>rootMultiplicity 0 (form (C (X^c)*h) 4 (P i) (Q i))
+  let M:=capV a (fun _=>0) v
+  6*(z/n)*(∑i,(a i:ℝ))+recovery60 e*v-
+   rootMultiplicity 0 (resultant (C (X^c)*h) B 4 e)-3*(z/n)^2*(∑i,∑j,kernel P Q M i j)
+    ≤(if e=13 then 1/2 else 31/2)*(c:ℝ)+(if e=13 then 16 else 19)*t:=by
+  exact billed63 pos (.inr ⟨ze,rfl⟩) lo hi hd bd rn hn vp qn pq fn raw
+end
+end Outside
+end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
+end
+end
+section
+set_option maxHeartbeats 320000
+set_option maxRecDepth 6300
+noncomputable section
+namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push
+open Polynomial
+open B6401ContactKerD B6407Prefix Sections51.Grove
+open scoped Classical BigOperators
+local notation (priority:=high) "X" => Polynomial.X
+variable {L:Type} [Field L] [CharP L 2] {I:Type}
+namespace Frame
+variable {w G H J e:ℕ} {g h B:L[X][X]} {P Q:I→ L[X]} (f:Frame w G H J e g h B P Q)
+include f
+theorem shared60 [Fintype I] [Infinite L] {z:ℝ}
+  (pos:0< Fintype.card I) (ze:z=zShared60 e)
+  (lo:13≤ e) (hi:e≤15) (x:Option L) (T:L[X])
+  (raw:∀i,X^(3*valueG w H 4 h P Q x i+2*varG w G g x) ∣
+   X^(2*tord T x)*form (chart w J B x) e (up w P Q x i) (dn Q x i))
+  (p:Option L→ I→ℕ) (pe:p x=fun _=>0):
+  ∃c:ℕ,(C (X^c):L[X][X])∣chart w H h x ∧
+  let n:ℝ:=Fintype.card I
+  6*(z/n)*(∑i,(valueG w H 4 h P Q x i:ℝ))+recovery60 e*varG w G g x-
+   varRes w H J e h B x-3*(z/n)^2*(∑i,∑j,metric w G H g h P Q p x i j)
+    ≤(if e=13 then 1/2 else 31/2)*(c:ℝ)+(if e=13 then 16 else 19)*tord T x:=by
+  have n:=chart_ne f.hSheet.gn w H x
+  obtain ⟨c,u,v,pr⟩:=primitiveFactor n.1
+  have bd:(chart w J B x).natDegree≤ e:=by
+   by_cases bn:B=0
+   ·subst B
+    cases x
+    ·exact (infinity_ordinate _ _ _).trans f.sheet.bd
+    exact natDegree_map_le.trans f.sheet.bd
+   exact (chart_ne bn w J x).2.trans_le f.sheet.bd
+  have hd:=n.2.trans f.hd
+  have rn:=f.chart_rn x
+  have fn (i:I):form (chart w H h x) 4 (up w P Q x i) (dn Q x i)≠0:=by
+   rw[up,dn,form_place 4 f.hc (f.sheet.pd i)]
+   exact uni_ne (f.fn i) _ _
+  refine ⟨c,⟨u,v⟩,?_⟩
+  rw[v] at hd
+  rw[v] at rn
+  unfold valueG at raw
+  rw[v] at fn raw
+  unfold metric valueG varRes
+  rw[pe,v]
+  have pay:=Outside.billedShared60 (P:=up w P Q x) (Q:=dn Q x) (c:=c) (h:=u) (B:=chart w J B x) (v:=varG w G g x) (t:=tord T x) pos ze lo hi hd bd rn pr (f.posPrim x)
+   (fun i=>uni_ne (f.sheet.qn i) _ _) (f.sheet.local_pair x) fn raw
+  exact pay
+end Frame
+end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
+end
+end
+end
+namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push
+section
+theorem earn60 (e:ℕ) (lo:13≤e) (hi:e≤15) (n v j u a k q c t:ℝ) (np:0<n) (jj:0≤j) (uu:0≤u)
+  (te:a=n*(4*j+u)) (ke:n*n*j≤k)
+  (fee:6*(zShared60 e/n)*a+v-q-3*(zShared60 e/n)^2*k≤(if e=13 then 1/2 else 31/2)*c+(if e=13 then 16 else 19)*t):
+  6*(zFlex60 e/n)*a+v-q-3*(zFlex60 e/n)^2*k≤
+    (if e=13 then 1/2 else 31/2)*c+(if e=13 then 16 else 19)*t+(if e=13 then 33/2 else if e=14 then 13 else 12)*u-(if e=13 then 429/16 else 44)*j:=by
+  rw[te] at fee ⊢
+  have p:=mul_nonneg (sq_nonneg n) jj
+  have pu:=mul_nonneg (sq_nonneg n) uu
+  interval_cases e <;> norm_num[zFlex60,zShared60] at fee ⊢ <;> field_simp at fee ⊢ <;> linarith only[p,pu,ke,fee]
+end
+section
+open Polynomial B6401ContactKerD B6407Prefix Sections51.Grove
+open scoped Classical BigOperators
+variable {L:Type} [Field L] [CharP L 2] {I:Type}
+theorem poword60 {r:L[X]} (rn:r≠0) (x:L) (n:ℕ):
+  rootMultiplicity x (r^n)=n*rootMultiplicity x r:=by
+  induction n with
+  | zero=>simp
+  | succ n ih=>rw[pow_succ,rootMultiplicity_mul (mul_ne_zero (pow_ne_zero n rn) rn),ih,Nat.succ_mul]
+theorem valord60 {r U f C₀ M:L[X]} (x:L) (rx:r.eval x=0)
+  (cp:IsCoprime r C₀) (cm:IsCoprime r M) (fn:f≠0) (eq:C₀^4*f=r^4*U*M):
+  rootMultiplicity x f=4*rootMultiplicity x r+rootMultiplicity x U:=by
+  have ok (A:L[X]) (p:IsCoprime r A):A.eval x≠0:=by
+    obtain ⟨a,b,e⟩:=p
+    intro h
+    have c:=congrArg (eval x) e
+    simp only[eval_add,eval_mul,rx,h,mul_zero,add_zero,eval_one,zero_ne_one] at c
+  have cn:C₀≠0:=fun h=>ok C₀ cp (by rw[h,eval_zero])
+  have k:=mul_ne_zero (pow_ne_zero 4 cn) fn
+  have lr:=k
+  rw[eq] at k
+  have rr:=left_ne_zero_of_mul k
+  have rn:r≠0:=fun h=>left_ne_zero_of_mul rr (by rw[h];norm_num)
+  have b:=congrArg (rootMultiplicity x) eq
+  rw[rootMultiplicity_mul lr,rootMultiplicity_mul k,rootMultiplicity_mul rr,poword60 rn,
+   poword60 cn,rootMultiplicity_eq_zero (show ¬C₀.IsRoot x from ok C₀ cp),
+   rootMultiplicity_eq_zero (show ¬M.IsRoot x from ok M cm)] at b
+  omega
+theorem kernel60 {r:L[X]} (P Q:I→ L[X]) (M:I→ℕ) (w:ℕ) (x:L)
+  (mh:∀i,rootMultiplicity x r≤M i)
+  (div:∀i j,r∣P i*Q j-Q i*P j) (i j:I):
+  (rootMultiplicity x r:ℝ)≤kernel (up w P Q (some x)) (dn Q (some x)) M i j:=by
+  have m:=le_min (mh i) (mh j)
+  let V:=P i*Q j-Q i*P j
+  have ee:up w P Q (some x) i*dn Q (some x) j-dn Q (some x) i*up w P Q (some x) j=
+    uni 0 V (some x):=by
+   change shifted x (P i)*shifted x (Q j)-shifted x (Q i)*shifted x (P j)=shifted x (P i*Q j-Q i*P j)
+   rw[map_sub,map_mul,map_mul]
+  rw[kernel,ee]
+  split
+  ·exact Nat.cast_le.mpr m
+  rename_i ne
+  have vn:V≠0:=fun e=>ne (by rw[e,uni,map_zero])
+  rw[orderSome vn]
+  exact Nat.cast_le.mpr (le_min m ((le_rootMultiplicity_iff vn).mpr
+   ((pow_rootMultiplicity_dvd r x).trans (div i j))))
+end
+end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
+namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
+open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
+open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
+open B6407HomogeneousShear (reduced_coprime)
+open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B6407P0Profile
+open B6407ProfileTowerMinors
+open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+open scoped Classical BigOperators
+set_option maxHeartbeats 1700000
+set_option maxRecDepth 6300
+local notation "K" => BinaryIRSProfile.Field
+local notation "I" => BinaryIRSProfile.Index
+local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
+local notation (priority := high) "X" => Polynomial.X
+variable {D:KerD45Data}
+attribute [local irreducible] Ndom
+open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
+open B6407Prefix
+open ProximityPrize.SubmissionBinaryLower.Darboux51
+open FifthJet Sections51 Twin.Cool.Link.Root
+namespace Family47
+noncomputable section
+local notation "φ" => algebraMap K[X] RatK
+local notation "E("y")" => eval₂RingHom φ y
+variable {d:Hasse RatK} (N:Native (F:=K) d)
+open Move51 Module Mirror51 Grove
+local notation "L" => AlgebraicClosure K
+variable {dL:Hasse (FractionRing L[X])} (NL:Native (F:=L) dL)
+open Sphere47 Sphere47.Crop51
+open Push
+local notation "ι" => algebraMap K L
+local notation "μ" => mapRingHom ι
+local notation "Ω" => FractionRing L[X]
+local notation "ψ" => algebraMap L[X] Ω
+local notation "V("y")" => eval₂RingHom ψ y
+namespace Field44
+variable {T:K[X]} {ι':Type} {R S':ι'→ L[X]}
+namespace Survey
+variable {ix b:ℕ} {a A:BiPoly L} (t:Survey D T ix b dL a A)
+local notation "W₀" => (1048575+ix)
+local notation "H₀" => (4*(1048575+ix)+cost D)
+local notation "h₀" => (D.f1.map μ)
+open B6430Wall1R AbForce48 LinearJet.Pencil.Reduced.Roof47
+variable {s:KerD45Syzygy D} {r U:K[X]}
+local notation "ordK("x","P")" => rootMultiplicity x (μ P)
+open Twin (unit60)
+open Projective47
+variable {ℓ:ℕ} (sd:Joined60 D T r U ℓ t.P t.Q)
+include sd
+theorem miss60 (x:L) (rx:(μ r).eval x=0):¬∃i,point i=x:=by
+  rintro ⟨i,rfl⟩
+  change (r.map ι).eval _=0 at rx
+  rw[point,eval_map_apply] at rx
+  exact grid_unit47 sd.rc i ((_root_.map_eq_zero_iff ι (ι).injective).mp rx)
+theorem value60 (x:L) (rx:(μ r).eval x=0) (i:↥t.labels):
+  valueG W₀ H₀ 4 h₀ t.P t.Q (some x) i=4*ordK(x,r)+ordK(x,U):=by
+  rw[valueG,up,dn,form_place _ t.frame.hc (t.frame.sheet.pd i),orderSome (t.frame.fn i)]
+  obtain ⟨C₀,M,cp,cm,eq⟩:=sd.val i
+  exact valord60 x rx cp cm (t.frame.fn i) eq
+theorem mass60:
+ (∑x∈t.W.filter (fun x=>¬token D (some x)=1),ordK(x,r))=r.natDegree:=by
+  have inc:(μ r).roots.toFinset⊆t.W.filter (fun x=>¬token D (some x)=1):=by
+   intro x h
+   have rx:(μ r).eval x=0:=isRoot_of_mem_roots (Multiset.mem_toFinset.mp h)
+   have non:0<t.labels.card:=lt_of_lt_of_le (by decide:0<70000000) t.n
+   obtain ⟨y,hy⟩:=Finset.card_pos.mp non
+   let i:↥t.labels:=⟨y,hy⟩
+   refine Finset.mem_filter.mpr ⟨t.ih i (Multiset.mem_toFinset.mpr ((mem_roots (t.frame.fn i)).mpr ?_)),?_⟩
+   ·obtain ⟨C₀,M,cp,cm,eq⟩:=sd.val i
+    have h:=congrArg (eval x) eq
+    rw[eval_mul,eval_pow,eval_mul,eval_mul,eval_pow,rx] at h
+    have k:C₀.eval x≠0:=by
+     obtain ⟨a,b,u⟩:=cp
+     intro v
+     have c:=congrArg (eval x) u
+     simp only[eval_add,eval_mul,rx,v,mul_zero,add_zero,eval_one,zero_ne_one] at c
+    change eval x _=0
+    simpa only [zero_pow (by decide:4≠0),zero_mul,mul_eq_zero,or_iff_right (pow_ne_zero 4 k)] using h
+   rw[token,off_marks D (t.miss60 sd x rx)];omega
+  have z:=sumRoot _ (μ r) inc
+  rw[coe_mapRingHom,natDegree_map] at z
+  exact z
+end Survey
+end Field44
+end
+end Family47
+end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
+end UnitFlexShared60
+
+section UnitFlexRebate60
+section EarlierProof
+section
+set_option maxHeartbeats 1800000
+set_option maxRecDepth 5500
+noncomputable section
+namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push
+open Polynomial B6401ContactKerD B6407Prefix Sections51.Grove
+open scoped Classical BigOperators
+local notation (priority:=high) "X" => Polynomial.X
+variable {L:Type} [Field L] [CharP L 2] {I:Type} [Fintype I] [Infinite L]
+variable {P Q:I→ L[X]} {M:I→ℕ} {B:L[X][X]}
+/-- The determinant and the degree bound control the same sum of contacts. -/
+theorem collect65 (n j u c v K R:ℝ) (np:0<n) (jj:0≤j) (uu:0≤u)
+  (cu:c≤u) (uj:u≤j) (det:n*n*j≤K) (vol:v=0)
+  (fee:6*(4/n)*(n*(4*j+u))+20/3*v-R-3*(4/n)^2*K≤0*c+28/3*0):
+  6*(zFlex60 14/n)*(n*(4*j+u))+recovery60 14*v-R-3*(zFlex60 14/n)^2*K≤
+   7131/250*u-336957/5000*j:=by
+  have k:j≤(1/n)^2*K:=by field_simp;linarith only[det]
+  have eq (q:ℝ):6*(q/n)*(n*(4*j+u))=6*q*(4*j+u):=by field_simp
+  have sq (q:ℝ):3*(q/n)^2*K=3*q^2*((1/n)^2*K):=by ring
+  rw[eq,sq] at fee ⊢
+  norm_num[zFlex60,recovery60] at fee k vol ⊢
+  linarith only[vol,k,fee,jj,uu,cu,uj]
+
+/-- On the denominator divisor the lost order is exactly twice its
+multiplicity.  The residual contact still forces a negative contribution. -/
+theorem collectT67 (n j u c v K R qcost lead:ℝ) (nl:0≤lead) (tr:441/100*min (10*j+3*u+2*v) (14*j)≤lead+115*((1/n)^2*K-j)) (vv:0≤v) (np:0<n) (jj:0≤j) (uu:0≤u)
+  (cu:3*c≤3*j+qcost) (nn:0≤qcost) (uj:u≤j) (det:n*n*j≤K) (vol:v=0 ∨ 10*j+3*u+2*v≤14*(1/n)^2*K)
+  (fee:6*((14/3)/n)*(n*(4*j+u))+28/3*v-R-3*((14/3)/n)^2*K≤2*c+28/3*j):
+  6*(zFlex60 14/n)*(n*(4*j+u))+recovery60 14*v-R-3*(zFlex60 14/n)^2*K≤
+   (-4813/50)*j+6647/500*u+7*qcost+lead:=by
+  have k:j≤(1/n)^2*K:=by field_simp;linarith only[det]
+  have eq (q:ℝ):6*(q/n)*(n*(4*j+u))=6*q*(4*j+u):=by field_simp
+  have sq (q:ℝ):3*(q/n)^2*K=3*q^2*((1/n)^2*K):=by ring
+  rw[eq,sq] at fee ⊢
+  norm_num[zFlex60,recovery60] at fee k vol ⊢
+  rw[mul_min_of_nonneg _ _ (by norm_num:(0:ℝ)≤441/100),min_le_iff] at tr
+  norm_num at tr
+  rcases vol with h|h <;> rcases tr with tr|tr <;> linarith only[h,k,fee,jj,uu,cu,nn,uj,nl,tr,vv]
+
+namespace Frame
+variable {w G H J e:ℕ} {g h:L[X][X]} (f:Frame w G H J e g h B P Q)
+include f in
+theorem pole65 (pos:0< Fintype.card I) (he:e=14)
+  (x:Option L) (j u₀:ℕ) (zero:varG w G g x=0)
+  (raw:∀i,X^(3*valueG w H 4 h P Q x i+2*varG w G g x) ∣
+    form (chart w J B x) e (up w P Q x i) (dn Q x i))
+  (p:Option L→ I→ℕ) (pe:p x=fun _=>0)
+  (val:∀i,valueG w H 4 h P Q x i=4*j+u₀)
+  (ke:(Fintype.card I:ℝ)*Fintype.card I*j≤∑i,∑l,metric w G H g h P Q p x i l):
+  ∃c:ℕ,(C (X^c):L[X][X])∣chart w H h x ∧
+  (c≤u₀ → u₀≤j →
+   let n:ℝ:=Fintype.card I
+   6*(zFlex60 e/n)*(∑i,(valueG w H 4 h P Q x i:ℝ))+recovery60 e*varG w G g x-
+    varRes w H J e h B x-3*(zFlex60 e/n)^2*(∑i,∑l,metric w G H g h P Q p x i l)
+      ≤7131/250*u₀-336957/5000*j):=by
+  subst e
+  have n:=chart_ne f.hSheet.gn w H x
+  obtain ⟨c,u,v,pr⟩:=primitiveFactor n.1
+  have bd:(chart w J B x).natDegree≤ 14:=by
+   by_cases bn:B=0
+   ·subst B
+    cases x
+    ·exact (infinity_ordinate _ _ _).trans f.sheet.bd
+    exact natDegree_map_le.trans f.sheet.bd
+   exact (chart_ne bn w J x).2.trans_le f.sheet.bd
+  have hd:=n.2.trans f.hd
+  have rn:=f.chart_rn x
+  have fn (i:I):form (chart w H h x) 4 (up w P Q x i) (dn Q x i)≠0:=by
+   rw[up,dn,form_place 4 f.hc (f.sheet.pd i)]
+   exact uni_ne (f.fn i) _ _
+  refine ⟨c,⟨u,v⟩,?_⟩
+  intro cu uj N
+  have sum:(∑i,(valueG w H 4 h P Q x i:ℝ))=N*(4*j+u₀):=by
+   simp only[val,Finset.sum_const,Finset.card_univ,nsmul_eq_mul,Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat,N]
+  rw[sum]
+  refine collect65 N j u₀ c _ _ _ (by unfold N;exact_mod_cast pos) (by positivity)
+   (by positivity) (by exact_mod_cast cu) (by exact_mod_cast uj) ke ?_ ?_
+  ·exact_mod_cast zero
+  rw[←sum]
+  rw[v] at hd rn
+  unfold valueG at raw
+  rw[v] at fn raw
+  unfold metric valueG varRes
+  rw[pe,v]
+  have pay:=Outside.billed70 (P:=up w P Q x) (Q:=dn Q x) (c:=c) (h:=u) (B:=chart w J B x)
+   (v:=varG w G g x) (t:=0) (e:=14) (bound:=0) (z:=4) (rate:=20/3)
+   pos ⟨rfl,.inl ⟨rfl,rfl,rfl⟩⟩ (by decide) (by decide) hd bd rn pr (f.posPrim x)
+   (fun i=>uni_ne (f.sheet.qn i) _ _) (f.sheet.local_pair x) fn (by simpa using raw)
+  simpa only[N,Nat.cast_zero,if_neg (by decide:¬(14:ℕ)=13)] using pay
+include f in
+theorem poleT67 (pos:0< Fintype.card I) (he:e=14)
+  (x:Option L) (j u₀:ℕ)
+  (raw:∀i,X^(3*valueG w H 4 h P Q x i+2*varG w G g x) ∣
+    X^(2*j)*form (chart w J B x) e (up w P Q x i) (dn Q x i))
+  (p:Option L→ I→ℕ) (pe:p x=fun _=>0)
+  (val:∀i,valueG w H 4 h P Q x i=4*j+u₀)
+  (ke:(Fintype.card I:ℝ)*Fintype.card I*j≤∑i,∑l,metric w G H g h P Q p x i l):
+  ∃c:ℕ,(C (X^c):L[X][X])∣chart w H h x ∧
+  (∀qcost:ℝ,0≤qcost → 3*(c:ℝ)≤3*j+qcost → u₀≤j →
+   ∀lead:ℝ,0≤lead →
+   let n:ℝ:=Fintype.card I
+   (441/100*min (10*(j:ℝ)+3*u₀+2*varG w G g x) (14*j)≤lead+115*((1/n)^2*(∑i,∑l,metric w G H g h P Q p x i l)-j)) →
+   6*(zFlex60 e/n)*(∑i,(valueG w H 4 h P Q x i:ℝ))+recovery60 e*varG w G g x-
+    varRes w H J e h B x-3*(zFlex60 e/n)^2*(∑i,∑l,metric w G H g h P Q p x i l)
+      ≤(-4813/50)*j+6647/500*u₀+7*qcost+lead):=by
+  subst e
+  have n:=chart_ne f.hSheet.gn w H x
+  obtain ⟨c,u,v,pr⟩:=primitiveFactor n.1
+  have bd:(chart w J B x).natDegree≤ 14:=by
+   by_cases bn:B=0
+   ·subst B
+    cases x
+    ·exact (infinity_ordinate _ _ _).trans f.sheet.bd
+    exact natDegree_map_le.trans f.sheet.bd
+   exact (chart_ne bn w J x).2.trans_le f.sheet.bd
+  have hd:=n.2.trans f.hd
+  have rn:=f.chart_rn x
+  have fn (i:I):form (chart w H h x) 4 (up w P Q x i) (dn Q x i)≠0:=by
+   rw[up,dn,form_place 4 f.hc (f.sheet.pd i)]
+   exact uni_ne (f.fn i) _ _
+  refine ⟨c,⟨u,v⟩,?_⟩
+  intro qcost nn cu uj lead nl N alt
+  have sum:(∑i,(valueG w H 4 h P Q x i:ℝ))=N*(4*j+u₀):=by
+   simp only[val,Finset.sum_const,Finset.card_univ,nsmul_eq_mul,Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat,N]
+  rw[sum]
+  refine collectT67 N j u₀ c _ _ _ qcost lead nl alt (Nat.cast_nonneg (varG w G g x)) (by unfold N;exact_mod_cast pos) (by positivity)
+   (by positivity) cu nn (by exact_mod_cast uj) ke ?_ ?_
+  ·by_cases zero:varG w G g x=0
+   ·exact Or.inl (by rw[zero,Nat.cast_zero])
+   right
+   have prB:=f.posPrim x (Nat.pos_of_ne_zero zero)
+   unfold metric
+   rw[pe]
+   have d:=contactDegree65 (P:=up w P Q x) (Q:=dn Q x)
+     (M:=capV (valueG w H 4 h P Q x) (fun _=>0) (varG w G g x))
+     pos bd prB (fun i=>uni_ne (f.sheet.qn i) _ _) (f.sheet.local_pair x)
+     (10*j+3*u₀+2*varG w G g x)
+     (fun i=>by rw[capV,val];omega)
+     (fun i=>by
+       have h0:=raw i
+       rw[val,show 3*(4*j+u₀)+2*varG w G g x=2*j+(10*j+3*u₀+2*varG w G g x) by omega,
+         pow_add,mul_dvd_mul_iff_left (pow_ne_zero _ X_ne_zero)] at h0
+       exact h0)
+   dsimp only[N] at d ⊢
+   push_cast at d
+   linarith only[d]
+  rw[←sum]
+  rw[v] at hd rn
+  unfold valueG at raw
+  rw[v] at fn raw
+  unfold metric valueG varRes
+  rw[pe,v]
+  have pay:=Outside.billed70 (P:=up w P Q x) (Q:=dn Q x) (c:=c) (h:=u) (B:=chart w J B x)
+   (v:=varG w G g x) (t:=j) (e:=14) (bound:=2) (z:=14/3) (rate:=28/3)
+   pos ⟨rfl,.inr ⟨rfl,rfl,rfl⟩⟩ (by decide) (by decide) hd bd rn pr (f.posPrim x)
+   (fun i=>uni_ne (f.sheet.qn i) _ _) (f.sheet.local_pair x) fn (by simpa using raw)
+  simpa only[N,if_neg (by decide:¬(14:ℕ)=13)] using pay
+end Frame
+end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
+end
+end
+end EarlierProof
+
+namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
+open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
+open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
+open B6407HomogeneousShear (reduced_coprime)
+open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B6407P0Profile
+open B6407ProfileTowerMinors
+open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+open scoped Classical BigOperators
+set_option maxHeartbeats 1700000
+set_option maxRecDepth 6300
+local notation "K" => BinaryIRSProfile.Field
+local notation "I" => BinaryIRSProfile.Index
+local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
+local notation (priority := high) "X" => Polynomial.X
+variable {D:KerD45Data}
+attribute [local irreducible] Ndom
+open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
+open B6407Prefix
+open ProximityPrize.SubmissionBinaryLower.Darboux51
+open FifthJet Sections51 Twin.Cool.Link.Root
+namespace Family47
+noncomputable section
+local notation "φ" => algebraMap K[X] RatK
+local notation "E("y")" => eval₂RingHom φ y
+variable {d:Hasse RatK} (N:Native (F:=K) d)
+open Move51 Module Mirror51 Grove
+local notation "L" => AlgebraicClosure K
+variable {dL:Hasse (FractionRing L[X])} (NL:Native (F:=L) dL)
+open Sphere47 Sphere47.Crop51
+open Push
+local notation "ι" => algebraMap K L
+local notation "μ" => mapRingHom ι
+local notation "Ω" => FractionRing L[X]
+local notation "ψ" => algebraMap L[X] Ω
+local notation "V("y")" => eval₂RingHom ψ y
+namespace Field44
+variable {T:K[X]} {ι':Type} {R S':ι'→ L[X]}
+namespace Survey
+variable {ix b:ℕ} {a A:BiPoly L} (t:Survey D T ix b dL a A)
+local notation "W₀" => (1048575+ix)
+local notation "H₀" => (4*(1048575+ix)+cost D)
+local notation "h₀" => (D.f1.map μ)
+open B6430Wall1R AbForce48 LinearJet.Pencil.Reduced.Roof47
+variable {s:KerD45Syzygy D} {r U:K[X]}
+local notation "ordK("x","P")" => rootMultiplicity x (μ P)
+open Twin (unit60)
+open Projective47
+variable {ℓ:ℕ} (sd:Joined60 D T r U ℓ t.P t.Q)
+include NL sd in
+theorem rebate60 (rn:r≠0) (rt:IsCoprime r T) (aux:∃V:K[X],D.gj 2=U*V∧IsCoprime r V)
+  (x:L) (rx:(μ r).eval x=0):
+  t.net68 (some x)≤(if t.tier.e=13 then 17 else if t.tier.e=14 then 7131/250 else 55/2)*(ordK(x,U):ℝ)+(if t.tier.e=14 then ((-4813/50):ℝ) else if t.tier.e=13 then 99/16 else 3)*ordK(x,T)-(if t.tier.e=13 then 429/16 else if t.tier.e=14 then 336957/5000 else 40)*ordK(x,r):=by
+  have off:=t.miss60 sd x rx
+  have tx:token D (some x)=0:=by rw[token,off_marks D off]
+  let p:=wage t.P t.Q (target D) (marksLow D T)
+  have px:p (some x)=fun _=>0:=by
+   funext i
+   simp only[p,wage,off_marksLow D T off,ite_self]
+  have n:0< Fintype.card (↥t.labels):=by
+   rw[Fintype.card_coe]
+   exact lt_of_lt_of_le (by decide:0<70000000) t.n
+  obtain ⟨c,div,fee⟩:=t.frame.shared60 n rfl t.tier.low t.tier.high (some x) (μ T)
+    (t.raw NL (some x)) p px
+  have ch:c≤ordK(x,U):=smallR aux x div (by rw[zapply];exact rx)
+  let N:ℝ:=Fintype.card (↥t.labels)
+  let a':=valueG W₀ H₀ 4 h₀ t.P t.Q (some x)
+  let k:=metric W₀ t.tier.G H₀ a h₀ t.P t.Q p (some x)
+  have te:(∑i,(a' i:ℝ))=N*(4*ordK(x,r)+ordK(x,U)):=by
+   simp only[a',t.value60 sd x rx,Finset.sum_const,Finset.card_univ,nsmul_eq_mul,
+     Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat,N]
+  have kl (i j:↥t.labels):(ordK(x,r):ℝ)≤k i j:=by
+   apply kernel60 t.P t.Q _ W₀ x _ sd.det
+   intro l
+   rw[capV,t.value60 sd x rx l]
+   omega
+  have ke:N*N*ordK(x,r)≤∑i,∑j,k i j:=by
+   have k':=Finset.sum_le_sum (s:=Finset.univ) fun i _=>
+     Finset.sum_le_sum (s:=Finset.univ) fun j _=>kl i j
+   simpa only [Finset.sum_const,Finset.card_univ,nsmul_eq_mul,N,mul_assoc] using k'
+  have tz:ordK(x,T)=0:=by
+    apply rootMultiplicity_eq_zero
+    intro tx
+    have g:=IsCoprime.map rt μ
+    obtain ⟨i,j,h⟩:=g
+    have f:=congrArg (eval x) h
+    simp only [eval_add,eval_mul,rx,mul_zero,zero_add,eval_one] at f
+    rw [show (μ T).eval x=0 from tx, mul_zero] at f
+    exact zero_ne_one f
+  by_cases he:t.tier.e=14
+  ·have tz':tord (μ T) (some x)=0:=tz
+   by_cases vp:0<varG W₀ t.tier.G a (some x)
+   ·have jp:0<ordK(x,r):=(rootMultiplicity_pos (Polynomial.map_ne_zero rn)).mpr rx
+    have un(i:↥t.labels):(dn t.Q (some x) i).eval 0≠0:=by
+     change (taylor x (t.Q i)).eval 0≠0
+     rw[taylor_eval,zero_add]
+     obtain ⟨z,w,e⟩:=sd.cop i
+     intro h
+     have eq:=congrArg (eval x) e
+     simp only [eval_add,eval_mul,rx,h,mul_zero,zero_add,eval_one] at eq
+     exact zero_ne_one eq
+    have det(i l:↥t.labels):X^ordK(x,r)∣up W₀ t.P t.Q (some x) i*dn t.Q (some x) l-
+       dn t.Q (some x) i*up W₀ t.P t.Q (some x) l:=by
+     change X^ordK(x,r)∣shifted x (t.P i)*shifted x (t.Q l)-shifted x (t.Q i)*shifted x (t.P l)
+     rw[←map_mul,←map_mul,←map_sub]
+     have z:=_root_.map_dvd (shifted x) ((pow_rootMultiplicity_dvd (μ r) x).trans (sd.det i l))
+     rw[map_pow,map_sub,show shifted x X=X+C x by exact taylor_X x,show shifted x (C x)=C x by exact taylor_C x x,add_sub_cancel_right] at z
+     exact z
+    have bound:=t.frame.pole69 (f:=D.f0.map μ) NL n he x (ordK(x,r)) (ordK(x,U)) jp vp p px
+      (t.value60 sd x rx) kl un det (t.top68 he) t.ct.fc t.eq
+    unfold net68
+    apply sub_le_iff_le_add.mpr
+    unfold excess60
+    simp only[←show p=wage t.P t.Q (target D) (marksLow D T) from rfl,metricW,capW,tx,
+     Nat.add_zero,px,Nat.cast_zero,Finset.sum_const_zero,mul_zero,add_zero,sub_zero]
+    simp only[metric,px] at bound
+    rw[tz,Nat.cast_zero,mul_zero,add_zero]
+    simp [he] at bound ⊢
+    exact bound
+   obtain ⟨c',dv,rate⟩:=t.frame.pole65 n he (some x) (ordK(x,r)) (ordK(x,U))
+    (by omega) (by simpa only[tz',mul_zero,pow_zero,one_mul] using t.raw NL (some x)) p px
+    (t.value60 sd x rx) ke
+   have xu:ordK(x,U)≤ordK(x,r):=
+    (le_rootMultiplicity_iff (Polynomial.map_ne_zero rn)).mpr
+      ((pow_rootMultiplicity_dvd (μ U) x).trans (map_dvd μ sd.uv68))
+   have bound:=rate (smallR aux x dv (by rw[zapply];exact rx)) xu
+   apply (t.leNet68 _).trans
+   unfold excess60
+   simp only[←show p=wage t.P t.Q (target D) (marksLow D T) from rfl,metricW,capW,tx,
+    Nat.add_zero,px,Nat.cast_zero,Finset.sum_const_zero,mul_zero,add_zero,sub_zero]
+   simp only[metric,px] at bound
+   rw[tz,Nat.cast_zero,mul_zero,add_zero]
+   simp [he] at bound ⊢
+   exact bound
+  apply (t.leNet68 _).trans
+  simp only [if_neg he]
+  have pay:=earn60 t.tier.e t.tier.low t.tier.high N _ _ _ _ _ _ _ _ (by unfold N;exact_mod_cast n)
+   (Nat.cast_nonneg _) (Nat.cast_nonneg _) te ke fee
+  have e:(if t.tier.e=13 then 1/2 else 31/2)*(c:ℝ)+(if t.tier.e=13 then 16 else 19)*tord (μ T) (some x)+
+    (if t.tier.e=13 then 33/2 else if t.tier.e=14 then 13 else 12)*ordK(x,U)-(if t.tier.e=13 then 429/16 else 44)*ordK(x,r)≤
+    (if t.tier.e=13 then 17 else if t.tier.e=14 then 7131/250 else 55/2)*(ordK(x,U):ℝ)+(if t.tier.e=13 then 99/16 else 3)*ordK(x,T)-(if t.tier.e=13 then 429/16 else 40)*ordK(x,r):=by
+   rw[show tord (μ T) (some x)=ordK(x,T) from rfl]
+   have hc:(c:ℝ)≤ordK(x,U):=by exact_mod_cast ch
+   have hu:0≤(ordK(x,U):ℝ):=Nat.cast_nonneg _
+   have ht:0≤(ordK(x,T):ℝ):=Nat.cast_nonneg _
+   rw[tz,Nat.cast_zero]
+   split_ifs <;> linarith only[hc,hu,Nat.cast_nonneg (α:=ℝ) (ordK(x,r))]
+  unfold excess60
+  simp only[←show p=wage t.P t.Q (target D) (marksLow D T) from rfl,metricW,capW,tx,
+   Nat.add_zero,px,Nat.cast_zero,Finset.sum_const_zero,mul_zero,add_zero,sub_zero]
+  simp only[k,metric,px] at pay
+  simp only [if_neg he] at e pay
+  exact pay.trans e
+end Survey
+end Field44
+end
+end Family47
+end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
+end UnitFlexRebate60
+end ProofsFlexRebate60

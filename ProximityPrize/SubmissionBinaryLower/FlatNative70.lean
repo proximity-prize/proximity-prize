@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.FlatContact70
 import ProximityPrize.SubmissionBinaryLower.FlatSums70
 set_option linter.all false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Flat70
 open B6407ExteriorNative
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant

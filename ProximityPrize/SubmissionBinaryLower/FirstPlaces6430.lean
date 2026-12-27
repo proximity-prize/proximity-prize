@@ -1,8 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfFirstOrderBonus46
 import ProximityPrize.SubmissionBinaryLower.FirstShallow6430
-
 set_option linter.all false
-
 namespace ProximityPrize.SubmissionBinaryLower.FirstDiscriminant6430
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 4600

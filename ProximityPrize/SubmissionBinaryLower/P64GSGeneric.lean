@@ -1,8 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.P64Charging
 import ProximityPrize.Benchmark.BinaryTargetLower
-
 set_option linter.all false
-
 section
 namespace ProximityPrize.SubmissionBinaryLower
 namespace P64Surf

@@ -1,8 +1,6 @@
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
-
 set_option linter.all false
-
 section
 namespace ProximityPrize.SubmissionBinaryLower.FirstDiscriminant6430
 section

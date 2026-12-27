@@ -1,6 +1,5 @@
-import ProximityPrize.SubmissionBinaryLower.TZ5Locator67
+import ProximityPrize.SubmissionBinaryLower.TMiddle69
 set_option linter.all false
-
 section EarlierProof
 set_option autoImplicit false
 namespace ProximityPrize.SubmissionBinaryLower.T60.Z5

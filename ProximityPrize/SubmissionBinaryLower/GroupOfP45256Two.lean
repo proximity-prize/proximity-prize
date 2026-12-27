@@ -1,8 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.PackOfFourthMoveCharge47
 import ProximityPrize.SubmissionBinaryLower.PDCNative47
-
 set_option linter.all false
-
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 set_option maxHeartbeats 3200000

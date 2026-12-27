@@ -1,7 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfP64C7All
-
 set_option linter.all false
-
 section
 namespace ProximityPrize.SubmissionBinaryLower.P64Strip41
 section

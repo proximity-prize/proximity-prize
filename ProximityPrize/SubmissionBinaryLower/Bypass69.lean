@@ -1,6 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.PayD53
 import ProximityPrize.SubmissionBinaryLower.EdgeBill70
-import ProximityPrize.SubmissionBinaryLower.LLBill69
+import ProximityPrize.SubmissionBinaryLower.AuxCaps70
 import ProximityPrize.SubmissionBinaryLower.RatioBill69
 import ProximityPrize.SubmissionBinaryLower.ScoreSiteE32x60
 import ProximityPrize.SubmissionBinaryLower.GroupOfThirdGlobal6438

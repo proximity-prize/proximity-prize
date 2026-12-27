@@ -1,7 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.FourthCostLemmas52
-
 set_option linter.all false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6402ExceptionalSystem
 def testBox49 (s J T H i:ℕ):=box (s+2*i) (J+5*i) (T+i*H)
 def auxBox49 (s J T H d i:ℕ):=box (s+2*i) (J+5*i-d) (T+i*H-H)

@@ -1,7 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.MassSeedG69
-
 set_option linter.all false
-
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 5500
 namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.Flat64

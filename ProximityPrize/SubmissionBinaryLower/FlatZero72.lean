@@ -1,6 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.TZH4New66
 set_option linter.all false
-set_option Elab.async false
 set_option maxHeartbeats 4800000
 set_option maxRecDepth 8000
 namespace ProximityPrize.SubmissionBinaryLower.T60

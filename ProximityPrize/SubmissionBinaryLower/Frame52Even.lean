@@ -1,7 +1,5 @@
 import Mathlib.Tactic
-
 set_option linter.all false
-
 section UnitFrame53Part3
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 set_option maxRecDepth 9000

@@ -1,8 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.Root67
 import ProximityPrize.SubmissionBinaryLower.NoSmall67
-
 set_option linter.all false
-
 section UnitThin67
 section EarlierProof
 set_option maxHeartbeats 2000000

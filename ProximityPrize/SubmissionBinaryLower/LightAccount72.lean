@@ -1,6 +1,5 @@
-import ProximityPrize.SubmissionBinaryLower.OrderBills69
+import ProximityPrize.SubmissionBinaryLower.AuxCaps70
 set_option linter.all false
-
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open AlphaTerminalLog6430
 def LightRow72 (x:ℕ→ℚ) : Prop :=

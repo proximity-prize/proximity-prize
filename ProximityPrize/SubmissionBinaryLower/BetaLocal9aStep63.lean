@@ -1,8 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.BetaLocal64u2x8hi
 import ProximityPrize.SubmissionBinaryLower.BetaInfinity48
-
 set_option linter.all false
-
 section UnitBetaEven65
 namespace ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
 open Polynomial B6407Table4Common B6407NativePlace BetaKernel.NativeTypes
@@ -68,7 +66,7 @@ def Check65 (p:Mix) (r:Rate) (h:ℤ) (l:ℕ):Prop:=
  r.den*(a%2)+r.pen k a≤
  p.eval (8*a+20*ρ-8*τ) H a y τ (excess65 h τ) φ+r.node k+(r.i*i+r.m*m)
 
-def corrected65:Rate:=⟨6436220,3094166,4405326,977347,26885,244900,81486⟩
+def corrected65:Rate:=⟨6401377,3077416,4361081,972057,31942,243573,98022⟩
 
 def Total65 (h:ℤ) (l:ℕ) (W n0 n1 v den E i m:ℤ):Prop:=
  ∃ A R H Y₀ S U C B:ℤ,Bounds W A R H Y₀ S U C B ∧

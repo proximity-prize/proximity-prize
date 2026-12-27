@@ -1,8 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.JEnd65
 import ProximityPrize.SubmissionBinaryLower.JQuart65
-
 set_option linter.all false
-
 section UnitJConic65
 section EarlierProof
 set_option maxHeartbeats 4000000

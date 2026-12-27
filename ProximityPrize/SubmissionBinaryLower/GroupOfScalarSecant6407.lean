@@ -10,9 +10,7 @@ import CompPoly.ToMathlib.Polynomial.BivariateMultiplicity
 import Mathlib.Algebra.Polynomial.Expand
 import Mathlib.FieldTheory.Perfect
 import ProximityPrize.SubmissionBinaryLower.B6401QuotInterp
-
 set_option linter.all false
-
 section
 namespace ProximityPrize.SubmissionBinaryLower
 section

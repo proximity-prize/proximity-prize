@@ -1,8 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.JetComplete
 import ProximityPrize.SubmissionBinaryLower.NativePlaceBetaPoleForms6407
-
 set_option linter.all false
-
 section
 namespace ProximityPrize.SubmissionBinaryLower.FifthJet
 section
