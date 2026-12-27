@@ -15,14 +15,14 @@ local notation "jK" => (algebraMap K L)
 noncomputable section
 section
 open B6407Prefix.Jet49
-def poleCash53 (R c p i:ℕ):ℕ :=
+def poleCash53 (R c p i:ℕ):ℕ:=
  if p=0 then 0 else 5*R-(100*c+44*p+min (14*p) 28+7*i)
 def refund49 (D:KerD45Data) (r pole:K[X]) (v:L):=
  max (guarded51 v ((D.gj 2).map jK) ((D.gj 1).map jK) (rootMultiplicity v (D.ResY.map jK))
   (34+11*rootMultiplicity v (Ndom.map jK)+31*(squarePolarAllowance D v).toNat+
    20*rootMultiplicity v (r.map jK)+8*rootMultiplicity v (pole.map jK))
   (9*rootMultiplicity v (pole.map jK)))
-  (max (if rootMultiplicity v (r.map jK)=0∧rootMultiplicity v (pole.map jK)=0 ∧
+  (max (if rootMultiplicity v (r.map jK)=0∧rootMultiplicity v (pole.map jK)=0∧
      rootMultiplicity v (Ndom.map jK)=0 then
    creditD53 v (rootMultiplicity v (D.ResY.map jK)) ((D.gj 2).map jK)
     ((D.gj 1).map jK) ((D.f0.coeff 2).map jK)
@@ -37,7 +37,7 @@ theorem minRefund51 {d u lead src mode det dir r0 r1 ds:ℤ} {p h a o:ℕ}
   (ro:(p:ℤ)=11*(h:ℤ)+lead+src+4*dir)
   (rr:r1=0∨r1=lead) (sel:ds=r0-u) :
   8*(d-2*(a:ℤ)-(o:ℤ))-4*(ds+(a:ℤ))+r1-34-31*mode ≤
-  ((p-(34+11*h+31*mode.toNat+20*a+8*o):ℕ):ℤ) :=by
+  ((p-(34+11*h+31*mode.toNat+20*a+8*o):ℕ):ℤ):=by
  omega
 def rebate49 (D:KerD45Data) (r pole:K[X]):=
  ∑v∈(D.ResY.map jK).roots.toFinset,refund49 D r pole v
@@ -106,7 +106,6 @@ end
 end
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 end UnitFourthJetChargeValue49
-
 section UnitPayD53
 section
 set_option maxHeartbeats 2000000
@@ -239,7 +238,7 @@ theorem plainShape52 {kind:TerminalSiteKind} {n:TerminalPointNumbers} (pr:Termin
  refine ⟨hi,pr.leading_nonneg,pr.middle_lower,pr.source_lower,pr.first_source_simple,
   pr.second_source_simple,pr.first_numerator_nonneg,pr.cross_polynomial_nonneg,pr.effective_pole_nonneg,
   pr.first_factor,by omega,by omega,?_,?_,?_,?_,fun i=>pr.originY (node i),?_,src,?_,?_,?_,?_⟩
- ·rw[←ow]; exact pr.effective_pole_cap
+ ·rw[←ow];exact pr.effective_pole_cap
  ·have ht:=pr.determinant_lower
   unfold TerminalPointNumbers.halfPole at ht
   have du:=pr.det_eq
@@ -264,9 +263,9 @@ theorem plainShape52 {kind:TerminalSiteKind} {n:TerminalPointNumbers} (pr:Termin
   have y:=pr.phi_eq
   have z:=pr.polar_eq
   first
-  | have t:=pr.polar_triangle; clear * - x y z t; omega
-  | have t:=pr.root_triangle; clear * - x y z t; omega
-  | have t:=pr.shift_triangle; clear * - x y z t; omega
+  | have t:=pr.polar_triangle;clear * - x y z t;omega
+  | have t:=pr.root_triangle;clear * - x y z t;omega
+  | have t:=pr.shift_triangle;clear * - x y z t;omega
 theorem middleHigh52 {i a h u y g G e p m k w r:ℤ} (s:TShape47 i a h u y g G e p m k w r)
   (pos:0<G) (up:r+i<w) (bill:r-e<2*(w-G-i)):2*h+w≤2*r∧w≤2*r+i:=by
  have i0:=s.low
@@ -289,15 +288,15 @@ local notation (priority := high) "X" => Polynomial.X
 set_option maxHeartbeats 1100000
 private theorem cancel53 {x:L} {a b v u:L[X]} {o:ℤ}
   (nz:a*v+b*u≠0) (le:((a*v+b*u).rootMultiplicity x:ℤ)≤o)
-  (high:o+2≤b.rootMultiplicity x):v≠0∧(a.rootMultiplicity x:ℤ)+v.rootMultiplicity x≤o:= by
+  (high:o+2≤b.rootMultiplicity x):v≠0∧(a.rootMultiplicity x:ℤ)+v.rootMultiplicity x≤o:=by
  let n:ℕ:=(o+1).toNat
  have small:¬ (X-C x)^n∣a*v+b*u:=by
   intro h
-  have h':= (le_rootMultiplicity_iff nz).mpr h
+  have h':=(le_rootMultiplicity_iff nz).mpr h
   unfold n at h'
   omega
  have h:¬ (X-C x)^n∣a*v:=fun d=>small (dvd_add d (dvd_mul_of_dvd_left
-  ((pow_dvd_pow _ (show n≤b.rootMultiplicity x by unfold n; omega)).trans (pow_rootMultiplicity_dvd b x)) _))
+  ((pow_dvd_pow _ (show n≤b.rootMultiplicity x by unfold n;omega)).trans (pow_rootMultiplicity_dvd b x)) _))
  have av:a*v≠0:=fun z=>h (by rw[z];exact dvd_zero _)
  have hv:v≠0:=right_ne_zero_of_mul av
  have bound:=mt (le_rootMultiplicity_iff av).mp h
@@ -320,7 +319,7 @@ private theorem wronsk53 {D:KerD45Data} {s:KerD45Syzygy D} {q:K[X]}
   (low:ext (planeValue s)≠0∧ord x (ext (planeValue s))≤ -w)
   (high:2*r-w+2≤(((D.gj 1).map jK).rootMultiplicity x:ℤ)) :
   (D.f0.coeff 2).map jK≠0∧(((D.gj 2).map jK).rootMultiplicity x:ℤ)+
-  ((D.f0.coeff 2).map jK).rootMultiplicity x≤2*r-w:= by
+  ((D.f0.coeff 2).map jK).rootMultiplicity x≤2*r-w:=by
  have qq:ext (planeMap q)≠0:=(_root_.map_ne_zero ext).mpr
   ((_root_.map_ne_zero_iff _ (IsFractionRing.injective K[X] E)).mpr qn)
  have hh:=native_plane_wronskian_product s 2 1
@@ -328,7 +327,7 @@ private theorem wronsk53 {D:KerD45Data} {s:KerD45Syzygy D} {q:K[X]}
  have eq2:D.f0.coeff 4=(D.Pj 2).comp (X^2):=D.f0_coeff_even 2
  rw[←q2,←eq1,←eq2] at hh
  let U:=D.gj 2*D.f0.coeff 2+D.gj 1*D.f0.coeff 4
- have eq:ext (planeMap U)=(ext (planeMap q))^2*ext (planeValue s):= by
+ have eq:ext (planeMap U)=(ext (planeMap q))^2*ext (planeValue s):=by
   unfold U
   rw[←hh,map_mul,map_pow,map_pow]
  have rn:U≠0:=by
@@ -349,10 +348,10 @@ private theorem order53 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   (up:2*n.terminalDenominator+n.finalSource+kind.lowAllowance<n.secondNumerator-n.firstDirection)
   (fe:n.finalSource=0) {m:ℤ}
   (uC:n.shiftedLoss≤max 0 (2*m-n.wronskianOrder)+2*kind.lowAllowance) :
-  kind.isNode=0∧kind.lowAllowance=0∧n.wronskianOrder=2*n.terminalDenominator+n.finalSource ∧
+  kind.isNode=0∧kind.lowAllowance=0∧n.wronskianOrder=2*n.terminalDenominator+n.finalSource∧
   0<n.secondNumerator-n.firstDirection∧n.secondNumerator-n.firstDirection≤m:=by
  have shape:=plainShape52 pr
- have nn:kind.isNode=0∧kind.lowAllowance=0:= by
+ have nn:kind.isNode=0∧kind.lowAllowance=0:=by
   have o:=pr.originY1
   rw[ite_eq_left gp] at o
   cases kind<;>simp[TerminalSiteKind.isNode,TerminalSiteKind.lowAllowance,fe] at o ⊢
@@ -372,7 +371,7 @@ private theorem directCost53 {x:L} {R:ℕ} {a b v:L[X]} {o:ℤ}
   (bn:b≠0) (big:34≤R)
   (pay:o+2≤(b.rootMultiplicity x:ℤ)→v≠0∧(a.rootMultiplicity x:ℤ)+v.rootMultiplicity x≤o):
   5*(R:ℤ)-104-20*o-10*a.rootMultiplicity x≤
-   3*(max (guarded51 x a b R 34 0) (creditD53 x R a b v):ℕ):= by
+   3*(max (guarded51 x a b R 34 0) (creditD53 x R a b v):ℕ):=by
  by_cases hi:o+2≤(b.rootMultiplicity x:ℤ)
  ·obtain ⟨vn,lo⟩:=pay hi
   have ok:25≤R∧v≠0∧v.rootMultiplicity x+2≤b.rootMultiplicity x:=⟨by omega,vn,by omega⟩
@@ -380,7 +379,7 @@ private theorem directCost53 {x:L} {R:ℕ} {a b v:L[X]} {o:ℤ}
   omega
  simp only[guarded51,cash51,profit51,ite_eq_left big,ite_eq_right bn,extra51]
  omega
-def Direct53 (kind:TerminalSiteKind) (n:TerminalPointNumbers) (c p ρ:ℤ):Prop :=
+def Direct53 (kind:TerminalSiteKind) (n:TerminalPointNumbers) (c p ρ:ℤ):Prop:=
   c=0 → p=0 → 0<n.secondNumerator →
   2*n.terminalDenominator+n.finalSource+kind.lowAllowance<n.secondNumerator-n.firstDirection →
   n.finalSource=0 →
@@ -397,12 +396,12 @@ theorem NativeAlphaData.TerminalData.direct53 {D:KerD45Data} {s:KerD45Syzygy D}
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
   (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<520856)
   (cap: ∀ i,D.k i≤3)
-  (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+  (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x:L)
   {kind:TerminalSiteKind} (atSite:TerminalSiteAt D x kind)
   (cut pole:K[X]) {m0':ℤ} (pr:TerminalPointRows kind (data.pointNumbers x m0')) :
   Direct53 kind (data.pointNumbers x m0') (ord x (ext (planeMap cut))) (ord x (ext (planeMap pole)))
-   (refund49 D cut pole x) :=by
+   (refund49 D cut pole x):=by
  obtain ⟨y,e,m,site,me,aReg,bh,ol,factor,qOrd,m0,mθ,kC,uC,vO,pos,cO,zB,yB,oB,
   polar,polarLower,payer,wL,tL,nodes⟩:=
   native_alpha_terminal_plane_orders_credit A B p0 bn qn r p2 q2 r2 data.R_ne Tn data norm width cap primitive x

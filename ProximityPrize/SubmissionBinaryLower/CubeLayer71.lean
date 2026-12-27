@@ -7,7 +7,6 @@ import ProximityPrize.SubmissionBinaryLower.JointMain67
 set_option linter.all false
 set_option Elab.async false
 section
-set_option linter.all false
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 6000
 namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.C71
@@ -16,10 +15,10 @@ open scoped Classical BigOperators
 noncomputable section
 variable {F:Type} [Field F] [CharP F 2]
 local notation "ι" => (algebraMap F[X] (RatFunc F))
-def poly (a b c d:F[X]):F[X][X]:= C d + C c*Polynomial.X + C b*Polynomial.X^2 + C a*Polynomial.X^3
+def poly (a b c d:F[X]):F[X][X]:=C d+C c*Polynomial.X+C b*Polynomial.X^2+C a*Polynomial.X^3
 theorem sizes {m:ℕ} {a b c d:F[X]}
  (da:a.natDegree≤m) (db:b.natDegree≤m) (dc:c.natDegree≤m) (dd:d.natDegree≤m):
- (poly a b c d).natDegree≤3 ∧ wdegBi 0 (poly a b c d)≤m:=by
+ (poly a b c d).natDegree≤3∧wdegBi 0 (poly a b c d)≤m:=by
  have deg:(poly a b c d).natDegree≤3:=by
   unfold poly
   compute_degree!
@@ -36,7 +35,7 @@ theorem val {a b c d p e:F[X]} (en:e≠0):
  <;>ring
 private theorem bound {A:F[X][X]} {p e:F[X]} (h:A.natDegree≤2)
  (b:wdegBi 0 A≤26) (en:e≠0) (dp:p.natDegree≤211) (de:e.natDegree≤211):
- ∃P:F[X],P.natDegree≤448 ∧ eval₂ ι (ι p/ι e) A*ι e^2=ι P:=by
+ ∃P:F[X],P.natDegree≤448∧eval₂ ι (ι p/ι e) A*ι e^2=ι P:=by
  have en':ι e≠0:=fun z=>en ((IsFractionRing.injective F[X] (RatFunc F)) (z.trans (map_zero ι).symm))
  have cap (i:ℕ):(A.coeff i).natDegree≤26:=by
   by_cases z:A.coeff i=0
@@ -119,7 +118,7 @@ theorem nonzeroRes {a b c d r s t u p e h:F[X]} {m:ℕ}
  let A:=poly a b c d
  let B:=poly r s t u
  let R:=resultant A B A.natDegree B.natDegree
- R≠0 ∧ R.natDegree≤6*m ∧ 0<A.natDegree+B.natDegree:=by
+ R≠0∧R.natDegree≤6*m∧0<A.natDegree+B.natDegree:=by
  intro A B R
  have inj:=IsFractionRing.injective F[X] (RatFunc F)
  have hn:h≠0:=by intro z;rw[z,natDegree_zero] at dh;omega
@@ -158,7 +157,7 @@ private theorem dSquare67 (p:F[X]):derivative (p^2)=0:=by
  rw[pow_two,derivative_mul,mul_comm (derivative p) p,CharTwo.add_self_eq_zero]
 private theorem flat [PerfectRing F 2] {a b c d l:F[X]} {x z:F} (ln:derivative l=C z) (zn:z≠0)
  (dv:(Polynomial.X-C x)^4∣cube (a^64) (b^64) (c^64) (d^64) l 1):
- a.eval x=0 ∧ b.eval x=0 ∧ c.eval x=0 ∧ d.eval x=0:=by
+ a.eval x=0∧b.eval x=0∧c.eval x=0∧d.eval x=0:=by
  have dl:(derivative l).eval x≠0:=by rw[ln,eval_C];exact zn
  simp only[cube,one_pow,mul_one] at dv
  let q:=Polynomial.X-C x
@@ -184,7 +183,6 @@ private theorem flat [PerfectRing F 2] {a b c d l:F[X]} {x z:F} (ln:derivative l
 def Primitive (a b c d r s t u:F[X]):Prop:=∀x:F,
  a.eval x=0→b.eval x=0→c.eval x=0→d.eval x=0→
  r.eval x=0→s.eval x=0→t.eval x=0→u.eval x=0→False
-
 theorem height [PerfectRing F 2] [IsAlgClosed F] {a b c d r s t u p e h M l:F[X]} {m:ℕ}
  (en:e≠0) (dp:p.natDegree≤211) (de:e.natDegree≤211) (dh:h.natDegree=512)
  (dm:m≤26)
@@ -200,7 +198,7 @@ theorem height [PerfectRing F 2] [IsAlgClosed F] {a b c d r s t u p e h M l:F[X]
  let A:=poly a b c d
  let B:=poly r s t u
  let R:=resultant A B A.natDegree B.natDegree
- have rs:R≠0 ∧ R.natDegree≤6*m ∧ 0<A.natDegree+B.natDegree:=
+ have rs:R≠0∧R.natDegree≤6*m∧0<A.natDegree+B.natDegree:=
   nonzeroRes en dp de dh dm da db dc dd dr ds dt du an rel
  have cap (x:F):M.rootMultiplicity x≤3:=by
   by_contra! bad
@@ -241,9 +239,7 @@ theorem height [PerfectRing F 2] [IsAlgClosed F] {a b c d r s t u p e h M l:F[X]
 end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet.C71
 end
-
 section
-set_option linter.all false
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 5800
 namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.C71
@@ -252,7 +248,7 @@ noncomputable section
 variable {F:Type} [Field F] [CharP F 2]
 theorem tiny (η:BF64 →+* F):
  let s:=shape67 η
- ∃ (k:F) (r:F[X]), r.natDegree≤16 ∧ s.t^2=C k*linear η lowIndex4+r:=by
+ ∃ (k:F) (r:F[X]),r.natDegree≤16∧s.t^2=C k*linear η lowIndex4+r:=by
  intro s
  let L:=linear η lowIndex4
  let P:=linear η (B6444Field.sq rowT)
@@ -283,14 +279,13 @@ theorem tiny (η:BF64 →+* F):
   have le:=Nat.pow_le_pow_right (by decide:0<2) (show 5≤j by omega)
   omega
  rw[show P.coeff n=0 from nil _,show L.coeff n=0 from nil _,mul_zero,sub_self]
-
 variable {l y:F[X]} (s:Shape l y)
 def Space (s:Shape l y) (p:F[X]):Prop:=
- ∃a b c d:F[X], Block a ∧ Block b ∧ Block c ∧ Block d ∧ p=a*s.t*l+(b*s.t+c*l+d)
+ ∃a b c d:F[X],Block a∧Block b∧Block c∧Block d∧p=a*s.t*l+(b*s.t+c*l+d)
 private theorem levels {a b c d:F[X]} (ha:Block a) (hb:Block b) (hc:Block c) (hd:Block d):
  let n:=a*s.t*l+(b*s.t+c*l+d)
- (a≠0→a.natDegree+48≤n.natDegree) ∧ (b≠0→b.natDegree+16≤n.natDegree) ∧
- (c≠0→c.natDegree+32≤n.natDegree) ∧ d.natDegree≤n.natDegree ∧ n.natDegree%16=0:=by
+ (a≠0→a.natDegree+48≤n.natDegree)∧(b≠0→b.natDegree+16≤n.natDegree)∧
+ (c≠0→c.natDegree+32≤n.natDegree)∧d.natDegree≤n.natDegree∧n.natDegree%16=0:=by
  dsimp only
  obtain ⟨db,dc,dd,qr⟩:=levels67 s hb hc hd
  have da:=ha.deg
@@ -321,7 +316,7 @@ theorem Space.sc {s:Shape l y} {p:F[X]} (h:Space s p) (k:F):Space s (C k*p):=by
 private theorem tReduce {a b c d:F[X]} (ha:Block a) (hb:Block b) (hc:Block c) (hd:Block d)
  {k:F} {r:F[X]} (small:r.natDegree≤16) (red:s.t^2=C k*l+r):
  let n:=a*s.t*l+(b*s.t+c*l+d)
- ∃u v:F[X], Space s u ∧ v.natDegree≤n.natDegree ∧ s.t*n=u+v:=by
+ ∃u v:F[X],Space s u∧v.natDegree≤n.natDegree∧s.t*n=u+v:=by
  intro n
  obtain ⟨da,db,_,_,_⟩:=levels s ha hb hc hd
  have bound:(a*l*r).natDegree≤n.natDegree:=by
@@ -339,11 +334,11 @@ private theorem tReduce {a b c d:F[X]} (ha:Block a) (hb:Block b) (hc:Block c) (h
    ⟨_,_,_,_,hc,hd.add (ha.sc k),((ha.sc _).add hb).sc _,(ha.mul s.dq).sc _,rfl⟩,
    (natDegree_add_le _ _).trans (max_le bound bound'),?_⟩
  unfold n
- linear_combination (a*l+b)*red + C k*a*s.low
+ linear_combination (a*l+b)*red+C k*a*s.low
 private theorem lReduce {a b c d:F[X]} (ha:Block a) (hb:Block b) (hc:Block c) (hd:Block d)
  {k:F} {r:F[X]} (small:r.natDegree≤16) (red:s.t^2=C k*l+r):
  let n:=a*s.t*l+(b*s.t+c*l+d)
- ∃u v:F[X], Space s u ∧ v.natDegree≤n.natDegree ∧ l*n=u+v:=by
+ ∃u v:F[X],Space s u∧v.natDegree≤n.natDegree∧l*n=u+v:=by
  intro n
  have bound:(a*r).natDegree≤n.natDegree:=by
   by_cases z:a=0
@@ -357,7 +352,7 @@ private theorem lReduce {a b c d:F[X]} (ha:Block a) (hb:Block b) (hc:Block c) (h
 theorem jump {n t p e:F[X]} (hn:Space s n) (ht:Space s t)
  {k:F} {r:F[X]} (small:r.natDegree≤16) (red:s.t^2=C k*l+r)
  (nn:n≠0) (en:e≠0) (eq:p*n=e*(y*n+t)):
- ∃i:ℕ,p.natDegree=e.natDegree+8*i ∧ 0 < i:=by
+ ∃i:ℕ,p.natDegree=e.natDegree+8*i∧0 < i:=by
  have modn:=hn.rest
  obtain ⟨a,b,c,d,ha,hb,hc,hd,split⟩:=hn
  obtain ⟨u,v,hu,dv,rel⟩:=tReduce s ha hb hc hd small red
@@ -381,11 +376,10 @@ theorem jump {n t p e:F[X]} (hn:Space s n) (ht:Space s t)
  have he:=congrArg Polynomial.natDegree eq
  rw[natDegree_mul pn nn,natDegree_mul en live] at he
  exact ⟨(p.natDegree-e.natDegree)/8,by omega,by omega⟩
-
 theorem slots (a b c d:F[X]):
  let n:=cube (a^64) (b^64) (c^64) (d^64) l 1
- Space s n ∧ 64*a.natDegree≤n.natDegree ∧ 64*b.natDegree≤n.natDegree ∧
- 64*c.natDegree≤n.natDegree+64 ∧ 64*d.natDegree≤n.natDegree+64 ∧
+ Space s n∧64*a.natDegree≤n.natDegree∧64*b.natDegree≤n.natDegree∧
+ 64*c.natDegree≤n.natDegree+64∧64*d.natDegree≤n.natDegree+64∧
  (n=0→a=0∧b=0∧c=0∧d=0):=by
  intro n
  let A:=a^64
@@ -435,9 +429,7 @@ theorem slots (a b c d:F[X]):
 end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet.C71
 end
-
 section
-set_option linter.all false
 set_option maxHeartbeats 3000000
 set_option maxRecDepth 6200
 namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.C71
@@ -446,8 +438,7 @@ open scoped Classical
 noncomputable section
 variable {F:Type} [Field F]
 private def band (d s n:ℕ) (x:F[X]):Prop:=
- x=0 ∨ ∃i c:ℕ,i≤n ∧ c≤6 ∧ x.natDegree=d+i*s+c
-
+ x=0∨∃i c:ℕ,i≤n∧c≤6∧x.natDegree=d+i*s+c
 private theorem top {d s n:ℕ} (hs:6<s) {a b:F[X]}
  (ha:a=0∨∃c:ℕ,c≤6∧a.natDegree=d+(n+1)*s+c)
  (hb:band d s n b):band d s (n+1) (a+b):=by
@@ -463,7 +454,6 @@ private theorem top {d s n:ℕ} (hs:6<s) {a b:F[X]}
   have:=Nat.mul_le_mul_right s hi
   omega
  exact .inr ⟨n+1,c,le_rfl,hc,(natDegree_add_eq_left_of_natDegree_lt lt).trans ea⟩
-
 private theorem bands {a b c d u v:F[X]} {s:ℕ} (hs:6<s) (un:u≠0) (vn:v≠0)
  (du:u.natDegree=v.natDegree+s)
  (da:a.natDegree≤6) (db:b.natDegree≤6) (dc:c.natDegree≤6) (dd:d.natDegree≤6):
@@ -490,13 +480,10 @@ private theorem bands {a b c d u v:F[X]} {s:ℕ} (hs:6<s) (un:u≠0) (vn:v≠0)
  ·left;rw[z,zero_mul]
  right;refine ⟨0,_,le_rfl,dd,?_⟩
  rw[natDegree_mul z (pow_ne_zero _ vn),natDegree_pow];omega
-
-
 private theorem clash {i m n d a b:ℕ} (hi:1 ≤ i) (ui:i≤26) (hm:m≤3) (hn:n≤3)
  (ha:a≤6) (hb:b≤6)
  (eq:512+(d+m*(8*i)+a)=d+n*(8*i)+b):False:=by
  interval_cases m <;> interval_cases n <;> omega
-
 variable [CharP F 2]
 private theorem core [IsAlgClosed F] [PerfectRing F 2] (η:BF64 →+* F)
  {e p a b c d r s t u:F[X]} {m:ℕ}
@@ -586,7 +573,7 @@ private theorem core [IsAlgClosed F] [PerfectRing F 2] (η:BF64 →+* F)
  rw[natDegree_mul live hn,natDegree_neg,dh,ta,tb,add_comm _ 512] at rel
  exact clash pos (by omega) hm hx ha hb rel
 private theorem lower67 {m:ℕ} {a:F[X]} {x:F} (u:a.eval x=0) (d:a.natDegree≤m):
- ∃r:F[X],a=(Polynomial.X-C x)*r ∧ r.natDegree≤m-1 ∧ (a≠0→0<m):=by
+ ∃r:F[X],a=(Polynomial.X-C x)*r∧r.natDegree≤m-1∧(a≠0→0<m):=by
  obtain ⟨r,e⟩:=dvd_iff_isRoot.mpr (show a.IsRoot x from u)
  refine ⟨r,e,?_⟩
  by_cases zr:r=0
@@ -594,7 +581,6 @@ private theorem lower67 {m:ℕ} {a:F[X]} {x:F} (u:a.eval x=0) (d:a.natDegree≤m
   simp [zr,e]
  rw[e,natDegree_mul (X_sub_C_ne_zero x) zr,natDegree_X_sub_C] at d
  exact ⟨by omega,fun _=>by omega⟩
-
 private theorem minimal [IsAlgClosed F] [PerfectRing F 2] (η:BF64 →+* F)
  {e p a b c d r s t u:F[X]} {m:ℕ}
  (cp:IsCoprime e p) (en:e≠0) (top:164≤max p.natDegree e.natDegree)
@@ -666,9 +652,7 @@ theorem reject (η:BF64 →+* F)
 end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet.C71
 end
-
 section
-set_option linter.all false
 section UnitSplitCubic67
 section EarlierProof
 set_option maxHeartbeats 5000000
@@ -689,7 +673,6 @@ private theorem single {x y a r:F[X]} (cp:IsCoprime y x)
  have ny:y≠0:=by intro q;rw[q,natDegree_zero] at dy;omega
  rw[z,zero_mul,zero_add] at e
  exact ⟨z,(mul_eq_zero.mp e).resolve_right ny⟩
-
 private theorem separate {a b c d f g h x y:F[X]} (cp:IsCoprime y x) (dy:3400<y.natDegree)
  (da:a.natDegree≤3400)
  (db:b.natDegree≤3400)
@@ -707,7 +690,6 @@ private theorem separate {a b c d f g h x y:F[X]} (cp:IsCoprime y x) (dy:3400<y.
  obtain ⟨zf,z⟩:=single (r:=g*x+h*y) cp dy df 2 (by linear_combination z)
  obtain ⟨zg,z⟩:=single (r:=h) cp dy dg 1 (by linear_combination z)
  exact ⟨za,zb,zc,zd,zf,zg,z⟩
-
 theorem specialize {A B C₀ D E G H J a b c d e f g h x y:F[X]} (cp:IsCoprime y x) (high:3400<max x.natDegree y.natDegree)
  (dA:A.natDegree≤1700)
  (dB:B.natDegree≤1700)
@@ -777,7 +759,6 @@ theorem specialize {A B C₀ D E G H J a b c d e f g h x y:F[X]} (cp:IsCoprime y
 end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet.C71
 end EarlierProof
-
 set_option maxHeartbeats 5000000
 set_option maxRecDepth 8600
 namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.C71
@@ -848,15 +829,12 @@ private theorem root [PerfectRing F 2] (i:ℕ) (p:F[X]):
  rw[e,natDegree_mul (pow_ne_zero _ X_ne_zero) (pow_ne_zero _ zero),
   natDegree_X_pow,natDegree_pow] at bound
  omega
-
-
 private theorem recover (p:F[X]):(∑i ∈ Finset.range 64,residue 64 i p)=p:=by
  ext k
  rw[finsetSum_coeff]
  simp only[coeff_residue]
  rw[Finset.sum_ite_eq]
  exact if_pos (Finset.mem_range.mpr (Nat.mod_lt _ (by decide)))
-
 private theorem pickIndex {a b c d l:F[X]} (live:cube a b c d l 1≠0):
  ∃i:ℕ,cube (residue 64 i a) (residue 64 i b) (residue 64 i c) (residue 64 i d) l 1 ≠ 0:=by
  by_contra! h
@@ -865,7 +843,6 @@ private theorem pickIndex {a b c d l:F[X]} (live:cube a b c d l 1≠0):
  unfold cube at eq ⊢
  simp only[Finset.sum_add_distrib,←Finset.sum_mul,recover] at eq
  exact eq
-
 private theorem project {A B C₀ D a b c d:F[X]} {i:ℕ} (p e:F[X])
  (ea:residue 64 i A=Polynomial.X^i*a^64)
  (eb:residue 64 i B=Polynomial.X^i*b^64)
@@ -879,14 +856,11 @@ private theorem project {A B C₀ D a b c d:F[X]} {i:ℕ} (p e:F[X])
  rw[residue_add,residue_add,residue_add,twice,twice e,triple,triple e,
   filterMul,filterMul,filterMul,filterMul,filterMul,filterMul,ea,eb,ec,ed]
  ring
-
-
 private theorem power (a b c d p e:F[X]):
  (cube a b c d p e)^64=cube (a^64) (b^64) (c^64) (d^64) (p^64) (e^64):=by
  unfold cube
  rw[show (64:ℕ)=2^6 by decide,add_pow_char_pow _ _ 2,add_pow_char_pow _ _ 2,add_pow_char_pow _ _ 2]
  ring
-
 private theorem projected [PerfectRing F 2] (η:BF64 →+* F)
  {A B C₀ D E G H J p e:F[X]}
  (large:164≤max p.natDegree e.natDegree)
@@ -901,7 +875,6 @@ private theorem projected [PerfectRing F 2] (η:BF64 →+* F)
  (dG:G.natDegree≤1700)
  (dH:H.natDegree≤1700)
  (dJ:J.natDegree≤1700)
-
  (live:cube A B C₀ D (linear η lowIndex4) 1≠0)
  (eq:cube A B C₀ D (p^64) (e^64)*(linear η rowH)^64+cube E G H J (p^64) (e^64)=0)
  (mix:p*cube A B C₀ D (linear η lowIndex4) 1=e*(linear η rowY*cube A B C₀ D (linear η lowIndex4) 1+cube E G H J (linear η lowIndex4) 1)):
@@ -921,7 +894,6 @@ private theorem projected [PerfectRing F 2] (η:BF64 →+* F)
  obtain ⟨f,ef,df⟩:=root i G
  obtain ⟨g,eg,dg⟩:=root i H
  obtain ⟨j,ej,dj⟩:=root i J
-
  let M:=cube (a^64) (b^64) (c^64) (d^64)
  let T:=cube (e₁^64) (f^64) (g^64) (j^64)
  have mn:M l 1 ≠ 0:=by
@@ -948,7 +920,6 @@ private theorem projected [PerfectRing F 2] (η:BF64 →+* F)
    (by rw[natDegree_pow];omega)
    (by rw[natDegree_pow];omega)
    (by rw[natDegree_pow];omega)
-
   unfold M T at up
   linear_combination cube A B C₀ D (p^64) (e^64)*up-
     cube (a^64) (b^64) (c^64) (d^64) (p^64) (e^64)*eq
@@ -969,7 +940,6 @@ private theorem projected [PerfectRing F 2] (η:BF64 →+* F)
 end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet.C71
 end UnitSplitCubic67
-
 section
 set_option maxHeartbeats 4600000
 set_option maxRecDepth 6600
@@ -983,7 +953,6 @@ private theorem trans (a b c d l x z:F[X]):
  unfold cube
  rw[pow_succ (l*z+x) 2,sq]
  ring
-
 private theorem back (a b c d l:F[X]):
  cube a (a*l+b) (a*l^2+c) (cube a b c d l 1) l 1=d:=by
  have s:=trans a b c d l l 1
@@ -991,15 +960,13 @@ private theorem back (a b c d l:F[X]):
  simp only[cube,zero_pow (by decide:(3:ℕ)≠0),zero_pow (by decide:(2:ℕ)≠0),
   mul_zero,zero_add,one_pow,mul_one] at s
  simpa only[cube,one_pow,mul_one] using s.symm
-
 private theorem along (a b c d u v w r x z y:F[X]):
  cube (y*a+u) (y*b+v) (y*c+w) (y*d+r) x z=y*cube a b c d x z+cube u v w r x z:=by
  unfold cube
  ring
-
 private theorem dims {a b c d l:F[X]} (dl:l.natDegree=32)
  (da:a.natDegree≤1477) (db:b.natDegree≤1477) (dc:c.natDegree≤1477) (dd:d.natDegree≤1477):
- a.natDegree≤1573 ∧ (a*l+b).natDegree≤1573 ∧ (a*l^2+c).natDegree≤1573 ∧
+ a.natDegree≤1573∧(a*l+b).natDegree≤1573∧(a*l^2+c).natDegree≤1573∧
  (cube a b c d l 1).natDegree≤1573:=by
  have dl2:(l^2).natDegree=64:=by rw[natDegree_pow,dl]
  have dl3:(l^3).natDegree=96:=by rw[natDegree_pow,dl]
@@ -1011,7 +978,6 @@ private theorem dims {a b c d l:F[X]} (dl:l.natDegree=32)
  refine max_le ((natDegree_add_le _ _).trans (max_le
    ((natDegree_add_le _ _).trans (max_le ?_ ?_)) ?_)) (by omega)
  all_goals apply natDegree_mul_le.trans;omega
-
 theorem translate [PerfectRing F 2] (η:BF64 →+* F)
  {a b c d u v w r p e:F[X]}
  (en:e≠0) (cp:IsCoprime (e^64) (p^64))
@@ -1044,14 +1010,11 @@ theorem translate [PerfectRing F 2] (η:BF64 →+* F)
  rw[along,back,back]
  rw[←add_assoc,CharTwo.add_self_eq_zero,zero_add]
  exact mix
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet.C71
 end
 end
-
 section
-set_option linter.all false
 section LowerCube71
 section EarlierProof
 set_option maxHeartbeats 5000000
@@ -1070,7 +1033,6 @@ private theorem pair65 {a b u v:F[X]} (un:u≠0) (cp:IsCoprime u v)
   exact (not_le.mpr du) ((natDegree_le_of_dvd dv bn).trans db)
  rw[z,zero_mul,add_zero] at e
  exact ⟨(mul_eq_zero.mp e).resolve_right un,z⟩
-
 private theorem gap66 {h x y:F[X]} (dh:h.natDegree=32768) (dy:y.natDegree≤32767)
  (eq:h*x+y=0):x=0∧y=0:=by
  have zx:x=0:=by
@@ -1081,7 +1043,6 @@ private theorem gap66 {h x y:F[X]} (dh:h.natDegree=32768) (dy:y.natDegree≤3276
   rw[el,natDegree_neg] at dd
   omega
  exact ⟨zx,by simpa[zx] using eq⟩
-
 private theorem separate66 {a b c u v:F[X]} (un:u≠0) (cp:IsCoprime u v)
  (du:1477<u.natDegree) (db:b.natDegree≤1477) (dc:c.natDegree≤1477)
  (eq:form65 a b c u v=0):a=0∧b=0∧c=0:=by
@@ -1097,8 +1058,6 @@ private theorem separate66 {a b c u v:F[X]} (un:u≠0) (cp:IsCoprime u v)
   linear_combination eq
  obtain ⟨aa,bb⟩:=pair65 un cp du db e
  exact ⟨aa,bb,cz⟩
-
-
 theorem obstruction [PerfectRing F 2] (η:BF64 →+* F) {S:Source F}
  {p a b c d A B C₀ D:F[X]} (f:Frame S 64 32768 (linear η highIndex4) (linear η lowIndex4) p)
  (lo:10539≤S.U.natDegree) (hi:S.U.natDegree≤13520)
@@ -1156,7 +1115,6 @@ theorem obstruction [PerfectRing F 2] (η:BF64 →+* F) {S:Source F}
 end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet.C71
 end EarlierProof
-
 set_option maxHeartbeats 5400000
 set_option maxRecDepth 5800
 namespace ProximityPrize.SubmissionBinaryLower.B6444Jet
@@ -1168,8 +1126,6 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "jK" => (algebraMap K L)
 variable {S:Source K} {P D:ℕ} {h l p:K[X]}
-
-
 open B6444Field R67 C71
 local notation "ηK" => (algebraMap BF64 K)
 local notation "hiK" => linear ηK highIndex4
@@ -1178,7 +1134,6 @@ private theorem vanishCubic71 (f:Frame S 64 32768 hiK loK p)
  (lo:10539≤S.U.natDegree) (hi:S.U.natDegree≤13520)
  (cc:max S.e.natDegree p.natDegree≤211)
  {B:ℕ} (cheap:211+1477≤B) (no:¬Witness S B)
-
  (w:Fin 4→Bool→K[X]) (dw:∀j i,(w j i).natDegree≤1477)
  (eq:(∑j:Fin 4,(w j true+hiK*w j false)*(S.e^S.ℓ)^j.val*S.U^(3-j.val))=0):
  ∀j i,w j i=0:=by
@@ -1220,7 +1175,6 @@ private theorem vanishCubic71 (f:Frame S 64 32768 hiK loK p)
    change (S.e*(S.U*z)-S.J*b).eval₂ σ x=_
    rw[eval₂_sub,eval₂_mul,eval₂_mul,eval₂_mul,hJ,hU,zero_mul,zero_mul,mul_zero,sub_zero]
   exact (sub_eq_zero.mp short).symm
-
  have rel:hiK*cube (w 0 false) (w 1 false) (w 2 false) (w 3 false) S.U v+
    cube (w 0 true) (w 1 true) (w 2 true) (w 3 true) S.U v=0:=by
   unfold cube
@@ -1238,7 +1192,6 @@ private theorem vanishCubic71 (f:Frame S 64 32768 hiK loK p)
  ·exact z6
  ·exact z3
  ·exact z7
-
 theorem Frame.cubic71 (f:Frame S 64 32768 hiK loK p)
  (lo:10539≤S.U.natDegree) (hi:S.U.natDegree≤13520)
  (k n c r B:ℕ) (ek:k≤1477) (ene:n=3) (ec:c≤211)
@@ -1268,13 +1221,13 @@ theorem Frame.cubic71 (f:Frame S 64 32768 hiK loK p)
  have dv:(S.e^S.ℓ).natDegree≤S.U.natDegree:=by rw[natDegree_pow,f.len,f.top];omega
  let v:=S.e^S.ℓ
  let I:=Bool × Fin (k+1)
- let H (i:I):K[X]:=pick 1 hiK i.1 * Polynomial.X^i.2.val
+ let H (i:I):K[X]:=pick 1 hiK i.1*Polynomial.X^i.2.val
  let R (z:Fin (n+1) × I):=H z.2*v^z.1.val*S.U^(n-z.1.val)
  have pk (z:Fin (n+1) × I):Packed S 1 (n*S.ℓ) (c+k) (R z):=by
   have p0:Packed S 1 0 c (pick 1 hiK z.2.1):=by unfold pick;split;exact e0;exact e1
   have p1:Packed S 1 0 (c+k) (H z.2):=(p0.shift z.2.2.val).raise
     (Nat.add_le_add_left (Nat.le_of_lt_succ z.2.2.isLt) c)
-  have u:= (p1.mul (pv.pow z.1.val)).mul (pu.pow (n-z.1.val))
+  have u:=(p1.mul (pv.pow z.1.val)).mul (pu.pow (n-z.1.val))
   simp only[mul_zero,add_zero,zero_add] at u
   rw[←add_mul,Nat.add_sub_of_le (show z.1.val≤n by omega)] at u
   exact u
@@ -1322,7 +1275,6 @@ theorem Frame.cubic71 (f:Frame S 64 32768 hiK loK p)
 end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet
 end LowerCube71
-
 section
 set_option maxHeartbeats 2100000
 set_option maxRecDepth 6000
@@ -1343,14 +1295,13 @@ theorem joint16Low71 (A:NativeAlphaData s p q R T)
   (num:2^4*J.natDegree=524288+B.den.natDegree)
   (sites:Finset L):
   let U:=alphaY (C A.eta) B.num B.den
-  13520≤(U.natDegree:ℤ) ∨ 448*Mass (A.secondG B) U sites≤2097152+199*(U.natDegree:ℤ):=by
+  13520≤(U.natDegree:ℤ)∨448*Mass (A.secondG B) U sites≤2097152+199*(U.natDegree:ℤ):=by
  intro U
  obtain ⟨S,a,f,dy,sep,dz,bound⟩:=prepareFresh64 A B 4 J e jn en gd ed num sites lowIndex4 highIndex4 32768
   (by decide) (linear_degree emb lowIndex4 5 (by decide) (by decide +kernel)) splitIndex4
  change S.U.natDegree=U.natDegree at dy
  change ∀ M:ℕ,Witness S M→Mass (A.secondG B) U sites≤(M:ℤ) at bound
  have t:S.U.natDegree=max (64*S.e.natDegree+32) (64*a.natDegree):=f.top
-
  by_cases hi:13520≤S.U.natDegree
  ·left;omega
  right

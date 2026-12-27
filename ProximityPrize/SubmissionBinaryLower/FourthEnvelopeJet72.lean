@@ -19,7 +19,7 @@ theorem F128Mass73x243m0:RulesB72 .f 128 ⟨384751498554088611308348027723563919
   have boost0:0≤25*max (T-2) 0:=by omega
   have boost1:25*(T-2)≤25*max (T-2) 0:=by omega
   change ZeroP45 _ _ _ _ _ at cost
-  have cc:4*(k-r+w)≤ -128 ∨ 0≤4*(k-r+w):=by omega
+  have cc:4*(k-r+w)≤ -128∨0≤4*(k-r+w):=by omega
   rcases cost with ⟨t0,l0,x0,y0⟩|⟨t0,y0⟩|⟨t0,y0⟩
   ·linarith only[h.q.hc,h.q.hi,h.pay.pos,re,un,ezr,boost0,t0,l0,y0]
   ·rcases h.vCases with d0x0|⟨d0x0,d0x1,d0x2,d0x3,d0x4,d0x5⟩

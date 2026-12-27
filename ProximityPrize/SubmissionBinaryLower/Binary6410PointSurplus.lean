@@ -89,7 +89,7 @@ theorem vquotNum_div_eq (d m s:ℕ) (hm:0< m) (cNum cDen:ℤ) (hDen:0< cDen):
   (vquotNum d m s cNum cDen:ℚ)/(B6407IntFarkas.vquotDen m cDen:ℚ)=
    vquotLbQ d m s ((cNum:ℚ)/cDen):=by
  unfold vquotNum vquotLbQ
- simp only [QuotRows67.exactCount_eq, QuotRows67.sharp_eq wY _ _ _ _ (by decide) hDen]
+ simp only [QuotRows67.exactCount_eq,QuotRows67.sharp_eq wY _ _ _ _ (by decide) hDen]
  split_ifs
  ·unfold B6407IntFarkas.vquotDen
   let W:=2*A*m-1
@@ -155,46 +155,39 @@ def interpolationWeight (m:ℕ):ℕ:=2*A*m-1
 def resultantDegree (d m s cHiNum cHiDen:ℕ):ℕ:=
  (d*interpolationWeight m+s*(ceilDivNat (cHiNum*wY) cHiDen-d*(wY-1)))/wY
 def seedBudget66 (d:ℕ):ℕ:=if d=1 then 468 else 195
-/- The same exact count is used by both the height and endpoint
-   certificates. It already combines the two values of the inner index. -/
-def varsFast67 (w W s : ℕ) : ℕ := QuotRows67.exactCount w W s
-theorem varsFast67_eq (w W s : ℕ) : varsFast67 w W s = varsKerDExact w W s :=
+def varsFast67 (w W s : ℕ) : ℕ:=QuotRows67.exactCount w W s
+theorem varsFast67_eq (w W s : ℕ) : varsFast67 w W s = varsKerDExact w W s:=
  QuotRows67.exactCount_eq w W s
-
-/- Cross multiplication suffices for both upper bounds. The formulas are
-   evaluated on naturals, so there are no intermediate rational reductions. -/
-def capHeight67 (r u v m a b : ℕ) : ℕ :=
- ceilDivNat ((r*u*N+v)*b) (N*m*m*a) + 1
+def capHeight67 (r u v m a b : ℕ) : ℕ:=
+ ceilDivNat ((r*u*N+v)*b) (N*m*m*a)+1
 theorem capHeight67_bound (r u v m a b : ℕ) (hm : 0 < m) (ha : 0 < a) (hb : 0 < b) :
- ((r : ℚ)*u+(v:ℚ)/N)/((m:ℚ)*m*((a:ℚ)/b)) + 1 ≤ (capHeight67 r u v m a b : ℚ) := by
- have hN : 0 < N := by decide
- have dn : 0 < N*m*m*a := by positivity
- have divBound (x y : ℕ) (hy : 0 < y) : x ≤ ceilDivNat x y * y := by
+ ((r : ℚ)*u+(v:ℚ)/N)/((m:ℚ)*m*((a:ℚ)/b))+1 ≤ (capHeight67 r u v m a b : ℚ):=by
+ have hN : 0 < N:=by decide
+ have dn : 0 < N*m*m*a:=by positivity
+ have divBound (x y : ℕ) (hy : 0 < y) : x ≤ ceilDivNat x y*y:=by
   unfold ceilDivNat
-  have high := Nat.mod_lt (x+y-1) hy
-  have total := Nat.mod_add_div (x+y-1) y
+  have high:=Nat.mod_lt (x+y-1) hy
+  have total:=Nat.mod_add_div (x+y-1) y
   rw [Nat.mul_comm ((x+y-1)/y)]
   omega
- have h := divBound ((r*u*N+v)*b) _ dn
- let c := ceilDivNat ((r*u*N+v)*b) (N*m*m*a)
- have cast : ((r:ℚ)*u*N+v)*b ≤ (c:ℚ)*((N:ℚ)*m*m*a) := by
+ have h:=divBound ((r*u*N+v)*b) _ dn
+ let c:=ceilDivNat ((r*u*N+v)*b) (N*m*m*a)
+ have cast : ((r:ℚ)*u*N+v)*b ≤ (c:ℚ)*((N:ℚ)*m*m*a):=by
   exact_mod_cast h
  unfold capHeight67
- rw [Nat.cast_add, Nat.cast_one]
+ rw [Nat.cast_add,Nat.cast_one]
  refine add_le_add ?_ le_rfl
  change ((r:ℚ)*u+(v:ℚ)/N)/((m:ℚ)*m*((a:ℚ)/b)) ≤ (c:ℚ)
- have hNQ : (0:ℚ)<N := by exact_mod_cast hN
- have hmQ : (0:ℚ)<m := by exact_mod_cast hm
- have haQ : (0:ℚ)<a := by exact_mod_cast ha
- have hbQ : (0:ℚ)<b := by exact_mod_cast hb
+ have hNQ : (0:ℚ)<N:=by exact_mod_cast hN
+ have hmQ : (0:ℚ)<m:=by exact_mod_cast hm
+ have haQ : (0:ℚ)<a:=by exact_mod_cast ha
+ have hbQ : (0:ℚ)<b:=by exact_mod_cast hb
  field_simp
  linarith only [cast]
-
 theorem capHeight67_pay (r u q x v m a b : ℕ) (hm : 0 < m) (ha : 0 < a) (hb : 0 < b) :
- ((r : ℚ)*u+(q:ℚ)*x*v/N)/((m:ℚ)*m*((a:ℚ)/b)) + 1 ≤ (capHeight67 r u (q*x*v) m a b : ℚ) := by
- have h := capHeight67_bound r u (q*x*v) m a b hm ha hb
+ ((r : ℚ)*u+(q:ℚ)*x*v/N)/((m:ℚ)*m*((a:ℚ)/b))+1 ≤ (capHeight67 r u (q*x*v) m a b : ℚ):=by
+ have h:=capHeight67_bound r u (q*x*v) m a b hm ha hb
  simpa only [Nat.cast_mul] using h
-
 def auxiliaryHeight (d m s cHiNum cHiDen δNum δDen q:ℕ):ℕ:=
  let W:=interpolationWeight m
  let V:=varsFast67 wY W s - varsFast67 wY (W-ceilDivNat (cHiNum*wY) cHiDen) (s-d)
@@ -202,32 +195,32 @@ def auxiliaryHeight (d m s cHiNum cHiDen δNum δDen q:ℕ):ℕ:=
   (capHeight67 (rankKerDFast m (s-d)) (seedBudget66 d) (q*(W/wY)*V) m δNum δDen)
 def priceLimit (d:ℕ):ℕ:=
  if d=1 then 1199999999999979000 else 8999990000000000000
-def priceNum67 (q B H : ℕ) : ℕ :=
+def priceNum67 (q B H : ℕ) : ℕ:=
  ((2*B-1)*H+q*1048576*B)*428485+
   1048577*(q*B+H*(1+2097149*(2*B-1)+2*(B-2097151)))
 theorem priceNum67_bound (q B H L : ℕ) (hB : 0 < B) (h : priceNum67 q B H ≤ L*428485) :
- B6410ArkLib.arklibBoundPowQ q B H ≤ (L : ℚ) := by
- have hh : (priceNum67 q B H:ℚ) ≤ ((L*428485 : ℕ) : ℚ) := by exact_mod_cast h
- have hpos : 1 ≤ 2*B := by omega
+ B6410ArkLib.arklibBoundPowQ q B H ≤ (L : ℚ):=by
+ have hh : (priceNum67 q B H:ℚ) ≤ ((L*428485 : ℕ) : ℚ):=by exact_mod_cast h
+ have hpos : 1 ≤ 2*B:=by omega
  unfold priceNum67 at hh
  push_cast [Nat.cast_sub hpos] at hh
- change (2*(B:ℚ)-1)*(H:ℚ) + (((1048577:ℕ):ℚ)/((428485:ℕ):ℚ)) *
+ change (2*(B:ℚ)-1)*(H:ℚ)+(((1048577:ℕ):ℚ)/((428485:ℕ):ℚ)) *
      ((q:ℚ)*(B:ℚ)+(H:ℚ)*(1+(2*((1048575:ℕ):ℚ)-1)*(2*(B:ℚ)-1)+
-       2*((B-2097151:ℕ):ℚ))) + (q:ℚ)*((1048576:ℕ):ℚ)*(B:ℚ) ≤ (L:ℚ)
+       2*((B-2097151:ℕ):ℚ)))+(q:ℚ)*((1048576:ℕ):ℚ)*(B:ℚ) ≤ (L:ℚ)
  simp only [Nat.cast_ofNat]
  linarith only [hh]
 def checkPrice (d m s cHiNum cHiDen δNum δDen q:ℕ):Bool:=
  let H:=d*auxiliaryHeight d m s cHiNum cHiDen δNum δDen q+s*(seedBudget66 d)
  let B:=resultantDegree d m s cHiNum cHiDen
- decide (0 < B ∧ H ≤ priceLimit d ∧ priceNum67 q B H ≤ priceLimit d*428485 ∧ B≤1_500_000_000_000)
+ decide (0 < B∧H ≤ priceLimit d∧priceNum67 q B H ≤ priceLimit d*428485∧B≤1_500_000_000_000)
 theorem checkPrice_sound67 {d m s cHiNum cHiDen δNum δDen q:ℕ}
  (hc : checkPrice d m s cHiNum cHiDen δNum δDen q=true) :
  let H:=d*auxiliaryHeight d m s cHiNum cHiDen δNum δDen q+s*(seedBudget66 d)
  let B:=resultantDegree d m s cHiNum cHiDen
- max (H:ℚ) (B6410ArkLib.arklibBoundPowQ q B H) ≤ (priceLimit d:ℚ)∧B≤1_500_000_000_000 := by
+ max (H:ℚ) (B6410ArkLib.arklibBoundPowQ q B H) ≤ (priceLimit d:ℚ)∧B≤1_500_000_000_000:=by
  unfold checkPrice at hc
- obtain ⟨pos, ht, hp, deg⟩ := of_decide_eq_true hc
- exact ⟨max_le (Nat.cast_le.mpr ht) (priceNum67_bound _ _ _ _ pos hp), deg⟩
+ obtain ⟨pos,ht,hp,deg⟩:=of_decide_eq_true hc
+ exact ⟨max_le (Nat.cast_le.mpr ht) (priceNum67_bound _ _ _ _ pos hp),deg⟩
 def checkT1Endpoint (c:T1Cert) (cNum cDen:ℕ):Bool:=
  let dp:ℕ:=max c.d0Eff (c.d1+1)
  let hasRes:Bool:=decide (2≤c.d1)

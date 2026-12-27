@@ -11,13 +11,11 @@ local notation (priority:=high) "X" => Polynomial.X
 variable {L:Type} [Field L] [CharP L 2]
 section
 variable {I:Type} [Fintype I] {P Q:I→ L[X]} {M p:I→ℕ}
-
-/-- On one of two slopes, large contact forces agreement to within one order of contact. -/
-def Fan72 (one:Bool) (P Q:I→ L[X]) (p a:I→ℕ) : Prop :=
+def Fan72 (one:Bool) (P Q:I→ L[X]) (p a:I→ℕ) : Prop:=
  if one then shared53 P Q p else
  ∃s:I→Bool,
-   (∀i j,p i=1→p j=1→s i=s j→X^2∣P i*Q j-Q i*P j) ∧
-   (∀i,p i=1→s i=false→a i≤2) ∧
+   (∀i j,p i=1→p j=1→s i=s j→X^2∣P i*Q j-Q i*P j)∧
+   (∀i,p i=1→s i=false→a i≤2)∧
    (∀i j,p i=1→p j=1→s i=true→s j=true→X^(a i-1)∣P i*Q j-Q i*P j)
 variable {one:Bool} {a:I→ℕ}
 theorem Fan72.restrict (sh:Fan72 one P Q p a) (r:I→Prop):
@@ -48,15 +46,14 @@ private theorem kernelFloor71 {p:ℕ} {i j:I} (hd:X^p∣P i*Q j-Q i*P j) (im:p�
  ·exact_mod_cast le_min im jm
  rename_i hn
  exact_mod_cast le_min (le_min im jm) ((le_rootMultiplicity_iff hn).mpr (by simpa using hd))
-
 private theorem twoMass72 (sh:Fan72 false P Q p a) (pm:∀i,4*p i≤M i) (am:∀i,a i≤M i)
  (pp:∀i,p i=0∨p i=1) (l:I→ℝ) (ln:∀i,0≤l i) (V:ℕ)
  (bd:∀i,p i=1→ potential (kernel P Q M) l i ≤(a i:ℝ)+V/3)
  (root:∀i j,p i=1→p j=1→X∣P i*Q j-Q i*P j):
  ∑i,l i*(p i:ℝ)≤5/3+(V:ℝ)/3:=by
  obtain ⟨s,ls,small,deep⟩:=sh
- let f(i:I):ℝ:=if p i=1 ∧ s i=true then l i else 0
- let g(i:I):ℝ:=if p i=1 ∧ s i=false then l i else 0
+ let f(i:I):ℝ:=if p i=1∧s i=true then l i else 0
+ let g(i:I):ℝ:=if p i=1∧s i=false then l i else 0
  let A:=∑i,f i
  let B:=∑i,g i
  have eq:∑i,l i*(p i:ℝ)=A+B:=by
@@ -66,7 +63,6 @@ private theorem twoMass72 (sh:Fan72 false P Q p a) (pm:∀i,4*p i≤M i) (am:∀
  have An:0≤A:=Finset.sum_nonneg (fun i _=>by unfold f;split;exact ln i;exact le_rfl)
  have Bn:0≤B:=Finset.sum_nonneg (fun i _=>by unfold g;split;exact ln i;exact le_rfl)
  have v0:0≤(V:ℝ):=by positivity
-
  have pay(i:I)(ip:p i=1)(K:ℕ)
    (tie:∀j,p j=1→s i=true→s j=true→(K:ℝ)≤kernel P Q M i j):
    (if s i then (K:ℝ)*A+B else A+2*B)≤(a i:ℝ)+(V:ℝ)/3:=by
@@ -94,9 +90,9 @@ private theorem twoMass72 (sh:Fan72 false P Q p a) (pm:∀i,4*p i≤M i) (am:∀
   ·exact mul_le_mul_of_nonneg_right lo (ln _)
   exact mul_le_mul_of_nonneg_right (tie j jp si sj) (ln _)
  have pA:A≤1∨2*A+B≤3+(V:ℝ)/3:=by
-  by_cases ex:∃i,p i=1 ∧ s i=true
-  ·let U:=Finset.univ.filter (fun i=>p i=1 ∧ s i=true)
-   have un:U.Nonempty:=by obtain ⟨i,h⟩:=ex; exact ⟨i,Finset.mem_filter.mpr ⟨Finset.mem_univ _,h⟩⟩
+  by_cases ex:∃i,p i=1∧s i=true
+  ·let U:=Finset.univ.filter (fun i=>p i=1∧s i=true)
+   have un:U.Nonempty:=by obtain ⟨i,h⟩:=ex;exact ⟨i,Finset.mem_filter.mpr ⟨Finset.mem_univ _,h⟩⟩
    obtain ⟨i,iu,mi⟩:=Finset.exists_min_image U a un
    obtain ⟨ip,si⟩:=(Finset.mem_filter.mp iu).2
    let K:=max 2 (a i-1)
@@ -123,7 +119,7 @@ private theorem twoMass72 (sh:Fan72 false P Q p a) (pm:∀i,4*p i≤M i) (am:∀
   have hz:A=0:=Finset.sum_eq_zero (fun i _=>if_neg (fun h=>ex ⟨i,h⟩))
   left;linarith only[hz]
  have pB:B=0∨A+2*B≤2+(V:ℝ)/3:=by
-  by_cases ex:∃i,p i=1 ∧ s i=false
+  by_cases ex:∃i,p i=1∧s i=false
   ·obtain ⟨i,ip,is⟩:=ex
    have q:=pay i ip 0 (by intro j _ t;rw[is] at t;contradiction)
    rw[if_neg (by simp[is])] at q
@@ -334,8 +330,6 @@ theorem tangentFar69 [Infinite L] (v:Inputs g B d e P Q a k M)
 end Inputs
 section
 variable {I:Type} [Fintype I] [Infinite L] {h B:L[X][X]} {P Q:I→ L[X]} {a p:I→ℕ}
-/-- The outside-root credit and the unmarked case share the same
-energy bound with a separate estimate on each of the two slopes. -/
 theorem lowPair69 (r:Repair h B 13 P Q a p 2 0 0 0)
  (sh:Fan72 one P Q p a) (marked:∀i,p i=1→0<a i) (z:ℝ)
  (reward:ℝ) (paid:reward=0∨reward=1∧h.map (evalRingHom 0)≠0∧(h.coeff 4).eval 0=0∧
@@ -353,7 +347,7 @@ theorem lowPair69 (r:Repair h B 13 P Q a p 2 0 0 0)
   unfold M capW capV
   rcases pp i with q|q
   ·omega
-  have := marked i q
+  have:=marked i q
   omega
  have data:Inputs h B 4 13 P Q a a M:=by
   have same:demand a p 0 0=a:=by funext i;simp[demand]
@@ -368,8 +362,6 @@ theorem lowPair69 (r:Repair h B 13 P Q a p 2 0 0 0)
 end
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end
-
-set_option linter.all false
 set_option maxHeartbeats 1750000
 set_option maxRecDepth 6300
 noncomputable section
@@ -395,13 +387,11 @@ private theorem palette69 {F:Type} [DecidableEq F] (S:Finset F) (h:S.card≤2) {
   have small:(S.erase β).card≤1:=by have:=Finset.card_erase_add_one hb;omega
   exact (Finset.card_le_one_iff.mp small) (Finset.mem_erase.mpr ⟨b,hu⟩) (Finset.mem_erase.mpr ⟨c,hv⟩)
  ·intro e;rw[e]
-
 private theorem shiftDvd69 {A B R S Q W:L[X]} (u v:L)
  (h:A=C u*Q+X*R) (e:B=C u*W+X*S) (n:ℕ):
  (X^(n+1)∣A*W-Q*B) ↔ X^n∣R*W-Q*S:=by
  rw[h,e,show (C u*Q+X*R)*W-Q*(C u*W+X*S)=X*(R*W-Q*S) by ring,
    pow_succ',mul_dvd_mul_iff_left X_ne_zero]
-
 private theorem fieldEq69 {R S Q W:L[X]} (q:Q.eval 0≠0) (w:W.eval 0≠0):
  R.eval 0/Q.eval 0=S.eval 0/W.eval 0 ↔ X^1∣R*W-Q*S:=by
  rw[div_eq_div_iff q w,pow_one,X_dvd_iff,coeff_zero_eq_eval_zero,
@@ -422,7 +412,7 @@ private theorem strip71 {k t:ℕ} {u v:E} (hu:high k u) (nu:¬high (k+1) u)
  obtain ⟨A,B,nb,hb⟩:=k0
  have nx:φ (X^(k*2))≠0:=(_root_.map_ne_zero_iff _ (IsFractionRing.injective L[X] E)).mpr (pow_ne_zero _ X_ne_zero)
  refine ⟨A,B,nb,mul_left_cancel₀ nx ?_⟩
- rw[mul_left_comm, hb, pow_add,mul_assoc,map_mul]
+ rw[mul_left_comm,hb,pow_add,mul_assoc,map_mul]
 private theorem cross71 {u v:E} {P Q R S:L[X]} {k:ℕ}
  (p:φ Q*u=φ P) (r:φ S*v=φ R) (q:Q.eval 0≠0) (s:S.eval 0≠0):
  high k (u-v) ↔ X^k∣P*S-Q*R:=by
@@ -524,7 +514,7 @@ private theorem slopeCost71 {y z:E} {k:ℕ} (kp:1≤k) {m₀:ℕ} (ku:k+2≤m₀
  have zr:high 0 (d.d1 z):=by
   apply high.reg1 N
   simpa only [sub_add_cancel] using (hz.down (by decide:0≤1)).add (high.basic (C x))
- have ded:high (k*2+1) (V(y) h * (d.d1 z-d.d1 y)):=by
+ have ded:high (k*2+1) (V(y) h*(d.d1 z-d.d1 y)):=by
   rw[←map_sub]
   exact (hh.mul (high.diff1 N hd)).down (by omega)
  have term:high (k*2+1) (u*(φ (F.coeff 1)+φ (F.coeff 3)*t^2+φ (F.coeff 5)*t^4)):=by
@@ -535,7 +525,6 @@ private theorem slopeCost71 {y z:E} {k:ℕ} (kp:1≤k) {m₀:ℕ} (ku:k+2≤m₀
  exact third71 (φ a) (φ b) (φ B) (φ (F.coeff 0)) (φ (F.coeff 1)) (φ (F.coeff 2))
    (φ (F.coeff 3)) (φ (F.coeff 4)) (φ (F.coeff 5)) t u v (d.d1 y) (d.d1 z)
    kp (by unfold v t u;ring) hz hd neq (high.basic _) (high.basic _) (high.basic _) (high.basic _) zr ded term sy sz
-
 private theorem difference71 {y z:E} (src:h=C a*X^4+C b*X^2+C c):
  V(z) h-V(y) h=φ a*(z-y)^4+φ b*(z-y)^2:=by
  rw[src]
@@ -585,7 +574,6 @@ private theorem bump71 {y:E} (hy:high 1 y) (dy:high 1 (d.d1 y)):high 2 y:=by
  have V:=high.mul (high.axis (K:=L) 1) B
  rw[pow_one,←eq] at V
  exact V
-
 include N in
 theorem slopePair69 {I:Type} {P Q:I→ L[X]} {p:I→ℕ} {y:I→ E}
   (src:h=C a*X^4+C b*X^2+C c) (cc:X^2∣h.eval (C x))
@@ -629,7 +617,6 @@ theorem slopePair69 {I:Type} {P Q:I→ L[X]} {p:I→ℕ} {y:I→ E}
   rw[coeff_map,coe_evalRingHom,←coeff_zero_eq_eval_zero,←X_dvd_iff]
   apply (mul_dvd_mul_iff_left (pow_ne_zero j (X_ne_zero (R:=L)))).mp
   rw[←coeff_C_mul,←fac,←pow_succ]
-  -- All high powers of the slope carry at least three factors of X.
   exact dvd_trans (pow_dvd_pow X (show j+1≤3 by omega)) (ge.1 i hi)
  have root (i:I) (ip:p i=1):
    (R i).eval 0/(Q i).eval 0∈(T.map (evalRingHom 0)).roots.toFinset:=by
@@ -696,7 +683,6 @@ theorem slopePair69 {I:Type} {P Q:I→ L[X]} {p:I→ℕ} {y:I→ E}
  have bn:=nonzero71 src small (hx i ip) he
  have cross (k l:I)(kp:p k=1)(lp:p l=1)(n:ℕ):high n (y k-y l) ↔ X^n∣P k*Q l-Q k*P l:=
   cross71 (ye k) (ye l) (de k kp).1 (de l lp).1
-
  have hitβ:sh i=true:=decide_eq_true (by rfl)
  have other:sh j₀=false:=decide_eq_false neq
  refine ⟨false,sh,fun k l kp lp=>(two k l kp lp).mp,?_,?_⟩
@@ -706,7 +692,6 @@ theorem slopePair69 {I:Type} {P Q:I→ L[X]} {p:I→ℕ} {y:I→ E}
   have h3:=actual k kp 3 hi
   have lo:high 1 (y k-y i):=by simpa only [sub_sub_sub_cancel_right] using high.sub (hx k kp) (hx i ip)
   exact si (((two k i kp ip).mpr ((cross k i kp ip 2).mp (splitLow71 src bn he h3 lo))).trans hitβ)
-
  intro k l kp lp ks ls
  have nj:¬high 2 (y j₀-y k):=by
   intro hj

@@ -14,7 +14,7 @@ local notation "ι" => (algebraMap F[X] E)
 private theorem nz (p:F[X]) (pn:p≠0):ι p≠0:=
  (_root_.map_ne_zero_iff _ (IsFractionRing.injective F[X] E)).mpr pn
 theorem terminal_power_or_derivative (A:E) (j:ℕ):
-  (∃ B:E,A=B^(2^j)) ∨
+  (∃ B:E,A=B^(2^j))∨
    ∃ i< j,∃ B:E,rationalDerivative B≠0∧A=B^(2^i):=by
  induction j generalizing A with
  | zero=> exact Or.inl ⟨A,by simp⟩
@@ -145,7 +145,7 @@ theorem rho_error_orders (data:A.TerminalData B r) (z:L):
   let yd:=ord z (ext (planeMap A.layer.den))
   let y:=ord z (ext (A.terminalY B))
   let wp:=ord z (ext (A.terminalCross B))
-  ord z (ext (rhoErrorA data))=zd+a+2*(g-3*d)+sc-2*v-y ∧
+  ord z (ext (rhoErrorA data))=zd+a+2*(g-3*d)+sc-2*v-y∧
    ord z (ext (rhoErrorB A B))=g+yd-wp:=by
  have vn:=data.terminalV_ne
  have sn:=data.S_ne
@@ -184,9 +184,9 @@ theorem rho_order (data:A.TerminalData B r) (x:L) (m:ℤ)
   (n.terminalVOrder+n.resultantDirection+n.finalSource)=_
  linarith only[pr.V_eq,pr.S_eq,pr.det_eq]
 theorem rho_power_split (data:A.TerminalData B r) (j:ℕ) (j3:3≤j):
-  (j=3∧∃ f:EL,rho data=f^4) ∨
-  (4≤j∧∃ f:EL,rho data=f^(2^(j-2))) ∨
-  ∃ l:ℕ,(l+3≤j∨(j=3∧l=1)) ∧
+  (j=3∧∃ f:EL,rho data=f^4)∨
+  (4≤j∧∃ f:EL,rho data=f^(2^(j-2)))∨
+  ∃ l:ℕ,(l+3≤j∨(j=3∧l=1))∧
    ∃ f:EL,rationalDerivative f≠0∧rho data=f^(2^l):=by
  by_cases h:j=3
  ·subst j
@@ -198,7 +198,7 @@ theorem rho_power_split (data:A.TerminalData B r) (j:ℕ) (j3:3≤j):
   ·exact Or.inr (Or.inr ⟨l,Or.inl (by omega),f,df,he⟩)
 theorem rho_power_normalized (data:A.TerminalData B r) (j:ℕ) (j4:4≤j)
   (e:K[X]) (dPow:B.den=e^(2^j)) (f:EL) (he:rho data=f^(2^(j-2))):
-  ∃ C₄:EL,C₄^4=ext (A.terminalV B)*ext data.S*ext (A.terminalY B) ∧
+  ∃ C₄:EL,C₄^4=ext (A.terminalV B)*ext data.S*ext (A.terminalY B)∧
    (ext (planeMap e))^(2^(j-2))*(ext (A.terminalD B)*ext (A.terminalV B))/C₄=f^(2^(j-4)):=by
  let t:=(ext (planeMap e))^(2^(j-2))*(ext (A.terminalD B)*ext (A.terminalV B))
  let root:=f^(2^(j-4))
@@ -227,7 +227,7 @@ theorem rho_power_normalized (data:A.TerminalData B r) (j:ℕ) (j4:4≤j)
  have tn:t≠0:=by
   intro z
   exact mul_ne_zero (rho_ne data) dn (by rw[← t4,z,zero_pow (by decide)])
- refine ⟨t/root, ?_, ?_⟩
+ refine ⟨t/root,?_,?_⟩
  ·rw[div_pow,t4,r4]
   change rho data*den/rho data=den
   field_simp[rho_ne data]
@@ -292,7 +292,6 @@ theorem negative_pole48 (data:A.TerminalData B r) (x:L) (m:ℤ)
  exact Or.inr q
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 end UnitPDCPole48
-
 section UnitBetaKOne42
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
@@ -318,9 +317,9 @@ structure BetaExteriorOrders (a H ρ τ yₙ θ γ m:ℤ):Prop where
  minimum_alternative:2*τ-ρ≤ m∨8*τ+H-a-yₙ-4*ρ≤2*m∨8*τ≤ a+yₙ+4*ρ
  leading_parity:a< m → (a-m)%2=0
  middle_parity:H< m → (H-m)%2=0
-def BetaExteriorPoleClass (a H ρ yₙ:ℤ):Prop :=
+def BetaExteriorPoleClass (a H ρ yₙ:ℤ):Prop:=
  3*(-ρ)≤ a∨(yₙ=0∧20*(-ρ)≤7*a-3*H)∨(yₙ=1∧11*(-ρ)≤4*a)
-def BetaExteriorPoleBound (a H ρ yₙ:ℤ):Prop :=
+def BetaExteriorPoleBound (a H ρ yₙ:ℤ):Prop:=
  3*(-ρ)≤ a∨20*(-ρ)+3*H-3*yₙ≤7*a
 theorem BetaExteriorPoleBound.to_class {a H ρ yₙ:ℤ}
   (h:BetaExteriorPoleBound a H ρ yₙ) (hn:0≤ H) (pole:ρ<0) (yBound:0≤ yₙ∧yₙ≤1) :
@@ -350,18 +349,18 @@ theorem exterior_beta_orders_of_regular_rows (x:F) (A B C P Q R:F[X])
  let H:=(B.rootMultiplicity x:ℤ)
  let θ:=(Q.rootMultiplicity x:ℤ)
  let γ:=ord x rootK
- let m := -ord x V
+ let m:=-ord x V
  have nz (p:F[X]) (n:p≠0):ι p≠0:=fun z => n
   ((IsFractionRing.injective F[X] E) (by simpa using z))
- have hm:0≤ m:=by dsimp only[m]; omega
+ have hm:0≤ m:=by dsimp only[m];omega
  have θr:=congrArg (ord x) rV
  rw[ord_algebraMap,ord_mul _ (nz _ qn) (pow_ne_zero 2 vn),ord_pow _ vn,ord_algebraMap] at θr
  rw[ord_mul _ (pow_ne_zero 2 (nz _ pn)) vn,ord_pow _ (nz _ pn),ord_algebraMap] at pContact
  rw[ord_mul _ (pow_ne_zero 2 (nz _ rn)) vn,ord_pow _ (nz _ rn),ord_algebraMap] at rContact
- have f3:5*m≤2*θ:=by dsimp only[m,θ]; omega
+ have f3:5*m≤2*θ:=by dsimp only[m,θ];omega
  have tri:=(ord_triangle_of_add x (mul_ne_zero (nz _ qn) vn) (nz _ pn) (mul_ne_zero wn kn) qV).1
  rw[ord_mul _ (nz _ qn) vn,ord_mul _ wn kn,Wunit,ord_algebraMap,ord_algebraMap,zero_add] at tri
- have f2:m≤2*γ:=by dsimp only[m,γ,θ] at f3 ⊢; omega
+ have f2:m≤2*γ:=by dsimp only[m,γ,θ] at f3 ⊢;omega
  have gamma0:0≤γ:=by omega
  let T₁:=ι A*V^4
  let T₂:=ι B*V^2
@@ -380,8 +379,8 @@ theorem exterior_beta_orders_of_regular_rows (x:F) (A B C P Q R:F[X])
  have or3:ord x third=a+yₙ+4*ρ-8*τ:=thirdOrd
  have f4:2*τ-ρ≤ m∨8*τ+H-a-yₙ-4*ρ≤2*m∨8*τ≤ a+yₙ+4*ρ:=by
   by_contra! fail
-  have t1:ord x third< ord x T₁:=by rw[or1,or3]; omega
-  have t2:ord x third< ord x T₂:=by rw[or2,or3]; omega
+  have t1:ord x third< ord x T₁:=by rw[or1,or3];omega
+  have t2:ord x third< ord x T₂:=by rw[or2,or3];omega
   have d:ord x (ι C)=ord x third:=by
    change ι C=T₁+T₂+third at cForm
    rw[cForm,show T₁+T₂+third=third+T₁+T₂ by ring,ord_sum_three_unique_least x tn n₁ n₂ t1 t2]
@@ -395,8 +394,8 @@ theorem exterior_beta_orders_of_regular_rows (x:F) (A B C P Q R:F[X])
   have odd:((p.rootMultiplicity x:ℤ)-m)%2=1:=by omega
   have po:=ord_mul x (nz _ pn) vn
   rw[ord_algebraMap] at po
-  have eq:ord x (ι p*V)=(p.rootMultiplicity x:ℤ)-m:=by rw[po]; unfold m; ring
-  have v:=rational_derivative_odd_order x (mul_ne_zero (nz _ pn) vn) (by rw[eq]; exact odd)
+  have eq:ord x (ι p*V)=(p.rootMultiplicity x:ℤ)-m:=by rw[po];unfold m;ring
+  have v:=rational_derivative_odd_order x (mul_ne_zero (nz _ pn) vn) (by rw[eq];exact odd)
   rcases reg with h|h
   ·exact v.1 h
   ·rw[v.2,eq] at h
@@ -405,7 +404,7 @@ theorem exterior_beta_orders_of_regular_rows (x:F) (A B C P Q R:F[X])
   parity A an Areg,parity B bn Breg⟩
 omit [PerfectRing F 2] in
 theorem exists_exterior_flat_lift (x:F) (a b c p q r v:E) (an:a≠0) (qn:q≠0) :
-  ∃ liftY:F[X],liftY.derivative=0∧v+ι liftY≠0∧ord x (v+ι liftY)≤0 ∧
+  ∃ liftY:F[X],liftY.derivative=0∧v+ι liftY≠0∧ord x (v+ι liftY)≤0∧
    a*(ι liftY)^4+b*(ι liftY)^2+c≠0∧p+q*ι liftY≠0∧r+q*(ι liftY)^2≠0:=by
  have existsBase:∃ y:F,v+ι (C y)≠0∧ord x (v+ι (C y))≤0:=by
   by_cases vn:v=0
@@ -422,7 +421,7 @@ theorem exists_exterior_flat_lift (x:F) (a b c p q r v:E) (an:a≠0) (qn:q≠0) 
  obtain ⟨y,vn,vo⟩:=existsBase
  obtain ⟨liftY,dy,jets,vs,co,pp,rr⟩:=exists_flat_quartic_lift x y a b c p q r v an qn
  refine ⟨liftY,dy,vs,?_,co,pp,rr⟩
- have eq:v+ι liftY=(v+ι (C y))+ι (liftY-C y):=by rw[map_sub]; ring
+ have eq:v+ι liftY=(v+ι (C y))+ι (liftY-C y):=by rw[map_sub];ring
  by_cases dn:liftY-C y=0
  ·simpa [eq,dn] using vo
  have dn':ι (liftY-C y)≠0:=fun z => dn ((IsFractionRing.injective F[X] E) (by simpa using z))
@@ -446,17 +445,17 @@ theorem native_beta_exterior_orders_and_pole_bounds {D:KerD45Data} {S:KerD45Syzy
   (p2:p^2=(D.gj 2*D.gj 0).derivative) (q2:q^2=(D.gj 2*D.gj 1).derivative)
   (r2:r^2=(D.gj 1*D.gj 0).derivative) (x:L)
   (outside:∀ i:BinaryIRSProfile.Index,jK (BinaryIRSProfile.domain i)≠x) :
-  ∃ liftY:L[X],liftY.derivative=0 ∧
+  ∃ liftY:L[X],liftY.derivative=0∧
    BetaExteriorOrders (((D.gj 2).map jK).rootMultiplicity x) (((D.gj 1).map jK).rootMultiplicity x)
     (ord x (extend jK data.R)) ((data.d.map jK).rootMultiplicity x)
     ((data.source.map jK).rootMultiplicity x) ((q.map jK).rootMultiplicity x)
-    (ord x (extend jK data.rootK)) (-ord x (extend jK (planeValue S)+J liftY)) ∧
+    (ord x (extend jK data.rootK)) (-ord x (extend jK (planeValue S)+J liftY))∧
    (((data.d.map jK).rootMultiplicity x)=0 → ord x (extend jK data.R)<0 →
     BetaExteriorPoleBound (((D.gj 2).map jK).rootMultiplicity x) (((D.gj 1).map jK).rootMultiplicity x)
-     (ord x (extend jK data.R)) ((data.source.map jK).rootMultiplicity x)) ∧
+     (ord x (extend jK data.R)) ((data.source.map jK).rootMultiplicity x))∧
    20*(-ord x (extend jK data.R))≤7*(((D.gj 2).map jK).rootMultiplicity x:ℤ)
-     +16*((data.d.map jK).rootMultiplicity x:ℤ)+20 ∧
-   (12*(-ord x (extend jK data.R))≤4*(((D.gj 2).map jK).rootMultiplicity x:ℤ)+9 ∨
+     +16*((data.d.map jK).rootMultiplicity x:ℤ)+20∧
+   (12*(-ord x (extend jK data.R))≤4*(((D.gj 2).map jK).rootMultiplicity x:ℤ)+9∨
     20*(-ord x (extend jK data.R))+3*(((D.gj 1).map jK).rootMultiplicity x:ℤ)≤
      7*(((D.gj 2).map jK).rootMultiplicity x:ℤ)+16*((data.d.map jK).rootMultiplicity x:ℤ)+10):=by
  let A:=(D.gj 2).map jK
@@ -474,7 +473,7 @@ theorem native_beta_exterior_orders_and_pole_bounds {D:KerD45Data} {S:KerD45Syzy
  let v:=extend jK (planeValue S)
  let rho:=extend jK data.R
  let kRoot:=extend jK data.rootK
- have jn (u:L[X]) (hn:u≠0):J u≠0 :=
+ have jn (u:L[X]) (hn:u≠0):J u≠0:=
   fun z => hn ((IsFractionRing.injective L[X] Lx) (by simpa using z))
  have mne (u:K[X]) (hn:u≠0):u.map jK≠0:=(Polynomial.map_ne_zero_iff (jK).injective).mpr hn
  have an:A≠0:=mne _ D.g2_ne_zero
@@ -526,7 +525,7 @@ theorem native_beta_exterior_orders_and_pole_bounds {D:KerD45Data} {S:KerD45Syzy
   simp only[zero_mul,mul_zero,add_zero]
   exact dvd_add (dvd_mul_right _ _) (dvd_mul_of_dvd_right (dvd_mul_right _ _) _)
  have hrow:δ∣(h*U).derivative:=by
-  have expr:h*U=(A*U)*liftY^4+(B*U)*liftY^2+C0*U:=by unfold h; ring
+  have expr:h*U=(A*U)*liftY^4+(B*U)*liftY^2+C0*U:=by unfold h;ring
   rw[expr,derivative_add,derivative_add,derivative_mul (f:=A*U),derivative_mul (f:=B*U),
    derivative_fourth,derivative_square,mul_zero,mul_zero,add_zero,add_zero]
   exact dvd_add (dvd_add (dvd_mul_of_dvd_left (row 2) _) (dvd_mul_of_dvd_left (row 1) _)) (row 0)
@@ -571,14 +570,14 @@ theorem native_beta_exterior_orders_and_pole_bounds {D:KerD45Data} {S:KerD45Syzy
   simpa only [src,e,← derivative_map,Polynomial.map_mul,Polynomial.map_pow,Polynomial.map_C] using
    congrArg (Polynomial.map jK) data.source_derivative
  have lamN:jK (Ndom.coeff 1)≠0:=(_root_.map_ne_zero jK).mpr locator_structure.2.1
- have srcD:src.derivative≠0:=by rw[srcDer]; exact mul_ne_zero (C_ne_zero.mpr lamN) (pow_ne_zero 8 en)
+ have srcD:src.derivative≠0:=by rw[srcDer];exact mul_ne_zero (C_ne_zero.mpr lamN) (pow_ne_zero 8 en)
  have srcN:src≠0:=fun z => srcD (by rw[z,derivative_zero])
  have cop:IsCoprime d e:=data.coprime.map (Polynomial.mapRingHom jK)
  have srcV:=beta_source_root_classification M d e src (jK (Ndom.coeff 1)) lamN cop srcEq srcDer x
  have yBound:src.rootMultiplicity x≤1:=by
   by_cases root:src.eval x=0
   ·have unit:e.eval x≠0:=fun z => (srcV.2 z) root
-   have deriv:src.derivative.eval x≠0:=by rw[srcDer,eval_mul,eval_C,eval_pow]; exact mul_ne_zero lamN (pow_ne_zero 8 unit)
+   have deriv:src.derivative.eval x≠0:=by rw[srcDer,eval_mul,eval_C,eval_pow];exact mul_ne_zero lamN (pow_ne_zero 8 unit)
    have lo:=rootMultiplicity_sub_one_le_derivative_rootMultiplicity_of_ne_zero src x srcD
    rw[rootMultiplicity_eq_zero deriv] at lo
    omega
@@ -591,7 +590,7 @@ theorem native_beta_exterior_orders_and_pole_bounds {D:KerD45Data} {S:KerD45Syzy
   rw[h.2.1]
   exact mul_ne_zero mu (pow_ne_zero 8 h.1)
  obtain ⟨gamma,ge,kform⟩:=data.rootK_form
- have gammaN:gamma≠0:=by intro z; rw[z,zero_pow (by decide)] at ge; exact locator_structure.2.1 ge.symm
+ have gammaN:gamma≠0:=by intro z;rw[z,zero_pow (by decide)] at ge;exact locator_structure.2.1 ge.symm
  have castGN:J (C (jK gamma))≠0:=jn _ (C_ne_zero.mpr ((_root_.map_ne_zero jK).mpr gammaN))
  have kForm:kRoot=J A*(J (C (jK gamma))*rho)^2:=by
   simpa only [kRoot,A,rho,map_mul,map_pow,extend_algebraMap,Polynomial.map_C] using congrArg (extend jK) kform
@@ -641,12 +640,12 @@ theorem native_beta_exterior_orders_and_pole_bounds {D:KerD45Data} {S:KerD45Syzy
   (fun pos => by exact_mod_cast yu (by exact_mod_cast pos))
   kShape qShape qV rV cForm thirdOrd pContact rContact aReg bReg
  have poles (pole:ord x rho<0) :
-   3*(-ord x rho)≤(A.rootMultiplicity x:ℤ) ∨
+   3*(-ord x rho)≤(A.rootMultiplicity x:ℤ)∨
    20*(-ord x rho)+3*(B.rootMultiplicity x:ℤ)-3*(src.rootMultiplicity x:ℤ)≤
       7*(A.rootMultiplicity x:ℤ)+16*(d.rootMultiplicity x:ℤ):=by
   let lam:=J (C (jK (Ndom.coeff 1)))
   have lamNe:lam≠0:=jn _ (C_ne_zero.mpr lamN)
-  have lamOrd:ord x lam=0:=by unfold lam; rw[ord_algebraMap,rootMultiplicity_C,Nat.cast_zero]
+  have lamOrd:ord x lam=0:=by unfold lam;rw[ord_algebraMap,rootMultiplicity_C,Nat.cast_zero]
   have Md:rationalDerivative (J M)=lam:=by
    unfold M lam
    rw[rationalDerivative_algebraMap,derivative_map,locator_structure.1,Polynomial.map_C]
@@ -661,8 +660,8 @@ theorem native_beta_exterior_orders_and_pole_bounds {D:KerD45Data} {S:KerD45Syzy
    unfold third at cForm
    rw[srcEq] at cForm
    simpa only [map_add,map_mul,map_pow] using cForm
-  have ordB:0≤ ord x (J B):=by rw[ord_algebraMap]; exact Int.natCast_nonneg _
-  have ordh:0≤ ord x (J h):=by rw[ord_algebraMap]; exact Int.natCast_nonneg _
+  have ordB:0≤ ord x (J B):=by rw[ord_algebraMap];exact Int.natCast_nonneg _
+  have ordh:0≤ ord x (J h):=by rw[ord_algebraMap];exact Int.natCast_nonneg _
   have row:=beta_exterior_off_numerator_pole_strong x (J A) (J B) (J h) V (J M) (J d) (J e) rho lam
    (src.rootMultiplicity x) (d.rootMultiplicity x) (jn _ an) (jn _ bn') vn (jn _ mn) (jn _ dn) rn lamNe mord lamOrd Md ordB ordh
    pole expanded swr parity ⟨Int.natCast_nonneg _,by exact_mod_cast yBound⟩
@@ -672,8 +671,8 @@ theorem native_beta_exterior_orders_and_pole_bounds {D:KerD45Data} {S:KerD45Syzy
    have b:=poles h
    change d.rootMultiplicity x=0 at td
    simpa only[td,Nat.cast_zero,mul_zero,add_zero,BetaExteriorPoleBound] using b
- change 20*(-ord x rho)≤7*(A.rootMultiplicity x:ℤ)+16*(d.rootMultiplicity x:ℤ)+20 ∧
-   (12*(-ord x rho)≤4*(A.rootMultiplicity x:ℤ)+9 ∨
+ change 20*(-ord x rho)≤7*(A.rootMultiplicity x:ℤ)+16*(d.rootMultiplicity x:ℤ)+20∧
+   (12*(-ord x rho)≤4*(A.rootMultiplicity x:ℤ)+9∨
     20*(-ord x rho)+3*(B.rootMultiplicity x:ℤ)≤7*(A.rootMultiplicity x:ℤ)+16*(d.rootMultiplicity x:ℤ)+10)
  by_cases h:ord x rho<0
  · have g:=poles h
@@ -685,11 +684,11 @@ theorem native_beta_exterior_orders_and_poles {D:KerD45Data} {S:KerD45Syzygy D} 
   (p2:p^2=(D.gj 2*D.gj 0).derivative) (q2:q^2=(D.gj 2*D.gj 1).derivative)
   (r2:r^2=(D.gj 1*D.gj 0).derivative) (x:L)
   (outside:∀ i:BinaryIRSProfile.Index,jK (BinaryIRSProfile.domain i)≠x) :
-  ∃ liftY:L[X],liftY.derivative=0 ∧
+  ∃ liftY:L[X],liftY.derivative=0∧
    BetaExteriorOrders (((D.gj 2).map jK).rootMultiplicity x) (((D.gj 1).map jK).rootMultiplicity x)
     (ord x (extend jK data.R)) ((data.d.map jK).rootMultiplicity x)
     ((data.source.map jK).rootMultiplicity x) ((q.map jK).rootMultiplicity x)
-    (ord x (extend jK data.rootK)) (-ord x (extend jK (planeValue S)+J liftY)) ∧
+    (ord x (extend jK data.rootK)) (-ord x (extend jK (planeValue S)+J liftY))∧
    (((data.d.map jK).rootMultiplicity x)=0 → ord x (extend jK data.R)<0 →
     BetaExteriorPoleClass (((D.gj 2).map jK).rootMultiplicity x) (((D.gj 1).map jK).rootMultiplicity x)
      (ord x (extend jK data.R)) ((data.source.map jK).rootMultiplicity x)):=by
@@ -722,8 +721,8 @@ theorem native_beta_geometric_rows {D:KerD45Data} {S:KerD45Syzygy D}
   let θ:=((q.map jK).rootMultiplicity x:ℤ)
   let γ:=ord x (extend jK data.rootK)
   (∃ i:I,jK (BinaryIRSProfile.domain i)=x∧∃ m:ℤ,
-   (D.k i=0 → 0≤ m)∧BetaNodeOrders (D.k i) a H ρ τ yₙ θ γ m ∧
-    (0<τ → BetaNodeRootOrder a H ρ τ m (betaContactConstant (D.k i)))) ∨
+   (D.k i=0 → 0≤ m)∧BetaNodeOrders (D.k i) a H ρ τ yₙ θ γ m∧
+    (0<τ → BetaNodeRootOrder a H ρ τ m (betaContactConstant (D.k i))))∨
   ((∀ i:I,jK (BinaryIRSProfile.domain i)≠x)∧∃ m:ℤ,
    BetaExteriorOrders a H ρ τ yₙ θ γ m∧(τ=0 → ρ<0 → BetaExteriorPoleClass a H ρ yₙ)):=by
  dsimp only
@@ -731,8 +730,8 @@ theorem native_beta_geometric_rows {D:KerD45Data} {S:KerD45Syzygy D}
  ·obtain ⟨i,rfl⟩:=image
   refine Or.inl ⟨i,rfl,?_⟩
   let k:=BinaryIRSProfile.domain i
-  have Mn:Ndom≠0:=fun z => by have h:=locator_degree; rw[z,natDegree_zero] at h; omega
-  have pn (p:K[X]) (hn:p≠0):planeMap p≠0 :=
+  have Mn:Ndom≠0:=fun z => by have h:=locator_degree;rw[z,natDegree_zero] at h;omega
+  have pn (p:K[X]) (hn:p≠0):planeMap p≠0:=
    fun z => hn ((IsFractionRing.injective K[X] (FractionRing K[X])) (by simpa using z))
   have ratioNe:planeMap (D.gj 1)/planeMap Ndom≠0:=div_ne_zero (pn _ bn) (pn _ Mn)
   have ratioMap:J ((D.gj 1).map jK)/J (Ndom.map jK)=extend jK (planeMap (D.gj 1)/planeMap Ndom):=by
@@ -740,7 +739,7 @@ theorem native_beta_geometric_rows {D:KerD45Data} {S:KerD45Syzygy D}
   rw[ratioMap,ord_extend jK k _ ratioNe,ord_extend jK k _ data.R_ne,ord_extend jK k _ data.rootK_ne]
   simp only[←eq_rootMultiplicity_map (jK).injective]
   obtain ⟨liftY,flat,jets,ne,row,shape⟩:=native_beta_node_orders_and_root_shape data i (small i) bn qn p2 q2 r2
-  let m := -ord k (planeValue S+planeMap liftY)
+  let m:=-ord k (planeValue S+planeMap liftY)
   by_cases zero:D.k i=0
   ·have r:BetaNodeOrders 0 ((D.gj 2).rootMultiplicity k) (ord k (planeMap (D.gj 1)/planeMap Ndom))
      (ord k data.R) (data.d.rootMultiplicity k) (data.source.rootMultiplicity k) (q.rootMultiplicity k)
@@ -846,7 +845,7 @@ private theorem k1_shape42 {a H ρ τ y θ γ m:ℤ}
  have hl:=B.middle_lower
  have hc:=B.middle_wronskian_contact
  have hm:=B.plane_pole
- have hmin:betaContactConstant 1≤a+3+y+4*ρ-8*τ ∨
+ have hmin:betaContactConstant 1≤a+3+y+4*ρ-8*τ∨
    a-4*m≤a+3+y+4*ρ-8*τ∨1+H-2*m≤a+3+y+4*ρ-8*τ:=by
   by_contra! h
   have:=(B.unique_minimum_contact _ (Or.inr (Or.inr ⟨rfl,h.2.1,h.2.2⟩))).1

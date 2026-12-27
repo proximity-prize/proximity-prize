@@ -25,8 +25,8 @@ theorem peak.dvd {p r:B} {H:ℕ} (hp:peak p H) (pn:p≠0) (dv:r∣p):peak r H:=b
  exact (seedDegree_le ..).mp ((Nat.le_add_right _ _).trans h)
 theorem rel_good {a b:B} {H:ℕ} (an:a≠0) (bn:b≠0) (pa:peak a H) (pb:peak b H)
  (cop:Rel a b):
- ∃ E:Finset K,E.card≤(a.natDegree+b.natDegree+2)*H ∧ ∀ z∉E,
-  atSeed a z≠0 ∧ (atSeed a z).natDegree=a.natDegree ∧ IsCoprime (atSeed a z) (atSeed b z):=by
+ ∃ E:Finset K,E.card≤(a.natDegree+b.natDegree+2)*H∧∀ z∉E,
+  atSeed a z≠0∧(atSeed a z).natDegree=a.natDegree∧IsCoprime (atSeed a z) (atSeed b z):=by
  let r:=resultant a b a.natDegree b.natDegree
  let d:=a.leadingCoeff*b.leadingCoeff*r
  have rn:r≠0:=resultant_ne_zero_of_coprime_ratFunc a b an bn cop
@@ -57,7 +57,7 @@ theorem rel_good {a b:B} {H:ℕ} (an:a≠0) (bn:b≠0) (pa:peak a H) (pb:peak b 
  change j (resultant a b a.natDegree b.natDegree)=0
  rw[←resultant_map_map,←ad,←bd]
  exact resultant_eq_zero_iff.mpr ⟨Or.inl au,no⟩
-theorem split_rel {a b:B} (an:a≠0):∃g u v:B,g≠0 ∧ a=g*u∧b=g*v∧Rel u v:=by
+theorem split_rel {a b:B} (an:a≠0):∃g u v:B,g≠0∧a=g*u∧b=g*v∧Rel u v:=by
  have inj:=IsFractionRing.injective K[X] (RatFunc K)
  let c:=EuclideanDomain.gcd (a.map ι) (b.map ι)
  have cn:c≠0:=fun z=>(Polynomial.map_ne_zero_iff inj).mpr an (EuclideanDomain.gcd_eq_zero_iff.mp z).1
@@ -76,7 +76,7 @@ theorem split_rel {a b:B} (an:a≠0):∃g u v:B,g≠0 ∧ a=g*u∧b=g*v∧Rel u 
  refine ⟨w,mul_left_cancel₀ gn' ?_⟩
  rw[←mul_assoc,mul_one];exact e.symm
 theorem pair {a b:B} {H:ℕ} (an:a≠0) (pa:peak a H) (pb:peak b H):
- ∃ (g:B) (E:Finset K),g≠0 ∧ g∣a ∧ g∣b ∧ E.card≤(a.natDegree+b.natDegree+2)*H ∧
+ ∃ (g:B) (E:Finset K),g≠0∧g∣a∧g∣b∧E.card≤(a.natDegree+b.natDegree+2)*H∧
  ∀ z∉E,∀ (l:A→+*AlgebraicClosure K),
    l (atSeed a z)=0→l (atSeed b z)=0→l (atSeed g z)=0:=by
  by_cases bn:b=0
@@ -99,7 +99,6 @@ theorem pair {a b:B} {H:ℕ} (an:a≠0) (pa:peak a H) (pb:peak b H):
  unfold atSeed at q
  rw[(mul_eq_zero.mp r).resolve_left bad,(mul_eq_zero.mp t).resolve_left bad] at q
  exact not_isCoprime_zero_zero q
-
 theorem leave {g d:B} (gn:g≠0) :
  ∃ h:B,h≠0∧h∣g∧Rel h d∧∀ z:K,∀ l:A→+*AlgebraicClosure K,
   l (atSeed d z)≠0→l (atSeed g z)=0→l (atSeed h z)=0:=by

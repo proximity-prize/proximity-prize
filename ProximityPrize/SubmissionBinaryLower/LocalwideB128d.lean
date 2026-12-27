@@ -3,8 +3,6 @@ import ProximityPrize.SubmissionBinaryLower.Extra53
 set_option linter.all false
 set_option Elab.async false
 section ProofsLocalF128Save72
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 set_option autoImplicit false
 set_option maxHeartbeats 49000000
@@ -20,7 +18,7 @@ theorem pay72PriceProofF12863x294tsvr0:Rules53 .f 128 ⟨40000003000,39961953943
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
   obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
   change ZeroP45 _ _ _ _ _ at cost
-  have cc:4*(k-r+w)≤ -128 ∨ 0≤4*(k-r+w):=by omega
+  have cc:4*(k-r+w)≤ -128∨0≤4*(k-r+w):=by omega
   rcases cost with ⟨t0,l0,x0,y0⟩|⟨t0,y0⟩|⟨t0,y0⟩
   ·linarith only[h.q.hc,h.q.hi,h.q.hs,h.bi,h.cz,h.pay.pos,un,ut,ue,ezr,erz,t0,l0,x0,y0]
   ·rcases h.fix with d0x0|⟨d0x0,d0x1,d0x2⟩
@@ -107,10 +105,7 @@ theorem pay72PriceProofF12863x294tsvr0:Rules53 .f 128 ⟨40000003000,39961953943
    linarith only[h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.b0,h.cz,h.pay.pos,h.pay.pole.1,un,av,lm,la,high.eq,high.w2,g0x0,g0x1,y]
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 end ProofsLocalF128Save72
-
 section ProofsLocalF256Price72
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 set_option autoImplicit false
 set_option maxHeartbeats 49000000
@@ -126,7 +121,7 @@ theorem pay72PriceProofF12863x359textrar2:Rules53 .f 256 ⟨10068064862,14074992
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
   obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
   change ZeroP45 _ _ _ _ _ at cost
-  have cc:4*(k-r+w)≤ -256 ∨ 0≤4*(k-r+w):=by omega
+  have cc:4*(k-r+w)≤ -256∨0≤4*(k-r+w):=by omega
   rcases cost with ⟨t0,l0,x0,y0⟩|⟨t0,y0⟩|⟨t0,y0⟩
   ·linarith only[h.q.hc,h.bi,h.cz,h.pay.pos,h.pay.pole.1,h.oddLimit,re,un,ue,yn,ezr,erz,t0,l0,x0,y0]
   ·rcases h.noGPay with d0x0|⟨d0x0,d0x1⟩|d0x0

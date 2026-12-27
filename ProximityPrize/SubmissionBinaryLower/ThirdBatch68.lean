@@ -2,8 +2,6 @@ import ProximityPrize.SubmissionBinaryLower.TableCheck67
 set_option linter.all false
 set_option Elab.async false
 section ProofsFourthBatch68
-set_option linter.all false
-set_option Elab.async false
 section UnitTableFourth67
 namespace ProximityPrize.SubmissionBinaryLower.B6410CertsT3
 open B6407IntSmallCerts B6410PointSurplus
@@ -245,10 +243,7 @@ theorem certsT3_3_ok:certsT3_3.all checkT3Entry=true:=by
 end ProximityPrize.SubmissionBinaryLower.B6410CertsT3
 end UnitTableFourth67
 end ProofsFourthBatch68
-
 section ProofsThirdBatch68
-set_option linter.all false
-set_option Elab.async false
 section UnitTableThird67
 namespace ProximityPrize.SubmissionBinaryLower.B6410CertsT3
 open B6407IntSmallCerts B6410PointSurplus

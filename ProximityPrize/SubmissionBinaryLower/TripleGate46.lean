@@ -142,7 +142,7 @@ private theorem order46 (a b c δ R M κ:K[X]) (x y:K)
   (hκ:hasseDeriv 2 M=κ*M.derivative) (flat:δ.derivative=0)
   (dom:M.eval x=0) (lead:(X-C x)∣a) (mid:(X-C x)^2∣b)
   (root:(X-C x)^4∣a*(C y)^4+b*(C y)^2+c):
-  (X-C x)^3∣op a κ (M*(b*R^2+c*δ^2)) ∧
+  (X-C x)^3∣op a κ (M*(b*R^2+c*δ^2))∧
   (R.eval x=δ.eval x*y→(X-C x)^7∣op a κ (M*(b*R^2+c*δ^2))):=by
  let ℓ:=X-C x
  have ln:ℓ≠0:=X_sub_C_ne_zero _
@@ -178,7 +178,7 @@ theorem order46_profile {D:KerD45Data} (S:KerD45Syzygy D)
   (budget:2*(D.gj 2).natDegree+
    (Ndom*(D.gj 1*S.R^2+D.gj 0*(S.p.comp (X^2))^2)).natDegree <
     4*(highPlaneSites S).card+3*D.n3):
-  ∃ κ:K[X],κ.natDegree≤0∧hasseDeriv 2 Ndom=κ*Ndom.derivative ∧
+  ∃ κ:K[X],κ.natDegree≤0∧hasseDeriv 2 Ndom=κ*Ndom.derivative∧
    op (D.gj 2) κ (Ndom*(D.gj 1*S.R^2+D.gj 0*(S.p.comp (X^2))^2))=0:=by
  obtain ⟨κ,kd,hκ⟩:=locator_operator_coefficient
  let a:=D.gj 2

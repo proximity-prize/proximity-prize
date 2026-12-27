@@ -32,14 +32,12 @@ theorem Frame.slab64x69 {S:Source BinaryIRSProfile.Field} {h l p:Polynomial Bina
     (by unfold T;omega) (by decide)
  exact ⟨T,u2,by unfold T;omega⟩
 end ProximityPrize.SubmissionBinaryLower.B6444Jet
-
 namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.Q68
 open Polynomial B6444Field R67 Narrow52
 noncomputable section
 variable {F:Type} [Field F] [CharP F 2]
 def sixth (a b c d g h i x z:F[X]):F[X]:=
  a*x^6+b*x^5*z+c*x^4*z^2+d*x^3*z^3+g*x^2*z^4+h*x*z^5+i*z^6
-
 variable {l y:F[X]} (s:Basis l y) [PerfectRing F 2]
 theorem fourthOne {a:F[X]} (ha:Flat a):Small s (a*l^4):=by
  simpa only [fourth,mul_one,zero_mul,add_zero] using
@@ -60,7 +58,6 @@ theorem sixthLayer {a b c d g h i:F[X]}
  convert h3.add (h3.add r u) (small3 s (fourthSmall s hc hd hg hh hi)) using 1
  unfold fourth sixth
  ring
-
 variable (r:Tail s)
 theorem lastV {n:F[X]} (hn:L3 s n):L4 r (n*s.v):=by
  obtain ⟨a,b,ha,hb,rfl⟩:=hn
@@ -73,20 +70,16 @@ theorem lastV {n:F[X]} (hn:L3 s n):L4 r (n*s.v):=by
   (h4.add (h4.add (h3.times (h2.lift fb s.v) r.w)
    (h3.lift (h3.scale (secondU s fb) r.a) r.w))
    (h3.lift (h3.scale (h2.times fb s.v) r.b) r.w))
-
-
 theorem lastL {n:F[X]} (hn:L3 s n):L4 r (n*l):=by
  obtain ⟨a,b,ha,hb,rfl⟩:=hn
  rw[add_mul,mul_right_comm b s.v l]
  exact (close4 s r).add ((close3 s).lift (secondL s ha) r.w) (lastV s r (secondL s hb))
-
 theorem lastU {n:F[X]} (hn:L3 s n):L4 r (n*s.u):=by
  obtain ⟨a,b,ha,hb,rfl⟩:=hn
  rw[add_mul,mul_right_comm b s.v s.u]
  exact (close4 s r).add ((close3 s).lift (secondU s ha) r.w) (lastV s r (secondU s hb))
-
 theorem shiftLayer6 {n u:F[X]} (hn:L3 s n) (hu:L3 s u):
- ∃b:F[X],L4 r b ∧ y*n+u=r.t*n+b:=by
+ ∃b:F[X],L4 r b∧y*n+u=r.t*n+b:=by
  have h3:=close3 s
  have h4:=close4 s r
  refine ⟨_,h4.add (h4.add (h4.add (h4.add
@@ -96,18 +89,17 @@ theorem shiftLayer6 {n u:F[X]} (hn:L3 s n) (hu:L3 s u):
   (h4.scale (h3.times hn r.w) r.c))
   (h3.lift hu r.w),?_⟩
  linear_combination n*s.top+n*r.top
-
 include r in
 theorem jump6 {n u p e:F[X]} (hn:L3 s n) (hu:L3 s u)
  (nn:n≠0) (en:e≠0) (eq:p*n=e*(y*n+u)):
- ∃i:ℕ, p.natDegree=e.natDegree+4*i ∧ 0 < i:=by
+ ∃i:ℕ,p.natDegree=e.natDegree+4*i∧0 < i:=by
  obtain ⟨b,hb,ee⟩:=shiftLayer6 s r hn hu
  have tn:r.t≠0:=by intro z;have:=r.dt;rw[z,natDegree_zero] at this;omega
  have dt:(r.t*n).natDegree=4+n.natDegree:=by rw[natDegree_mul tn nn,r.dt]
  have dn:16∣n.natDegree:=spaced3 s hn
  have db:8∣b.natDegree:=spaced4 s r hb
  have ne:(r.t*n).natDegree≠b.natDegree:=by omega
- have step:4∣(r.t*n+b).natDegree ∧ 4+n.natDegree≤(r.t*n+b).natDegree:=by
+ have step:4∣(r.t*n+b).natDegree∧4+n.natDegree≤(r.t*n+b).natDegree:=by
   rcases lt_or_gt_of_ne ne with lt|gt
   ·rw[natDegree_add_eq_right_of_natDegree_lt lt];omega
   rw[natDegree_add_eq_left_of_natDegree_lt gt];omega
@@ -120,7 +112,6 @@ theorem jump6 {n u p e:F[X]} (hn:L3 s n) (hu:L3 s u)
 end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet.Q68
 end
-
 section
 set_option maxHeartbeats 16500000
 set_option maxRecDepth 8600
@@ -140,7 +131,6 @@ private theorem single {x y a r:F[X]} (cp:IsCoprime y x)
  have ny:y≠0:=by intro q;rw[q,natDegree_zero] at dy;omega
  rw[z,zero_mul,zero_add] at e
  exact ⟨z,(mul_eq_zero.mp e).resolve_right ny⟩
-
 private theorem separate {b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 x y:F[X]} (cp:IsCoprime y x) (dy:1600<y.natDegree)
  (db0:b0.natDegree≤1600)
  (db1:b1.natDegree≤1600)
@@ -170,7 +160,6 @@ private theorem separate {b0 b1 b2 b3 b4 b5 b6 b7 b8 b9 b10 b11 b12 x y:F[X]} (c
  obtain ⟨zb10,z⟩:=single (r:=b11*x+b12*y) cp dy db10 2 (by linear_combination z)
  obtain ⟨zb11,z⟩:=single (r:=b12) cp dy db11 1 (by linear_combination z)
  exact ⟨zb0,zb1,zb2,zb3,zb4,zb5,zb6,zb7,zb8,zb9,zb10,zb11,z⟩
-
 theorem specialize6 {A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 a0 a1 a2 a3 a4 a5 a6 b0 b1 b2 b3 b4 b5 b6 x y:F[X]} (cp:IsCoprime y x) (high:1600<max x.natDegree y.natDegree)
  (dA0:A0.natDegree≤800)
  (dA1:A1.natDegree≤800)
@@ -282,7 +271,6 @@ theorem specialize6 {A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 a0 a1 a2 a3 a4 a5
 end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet.Q68
 end
-
 section
 set_option maxHeartbeats 16500000
 set_option maxRecDepth 8600
@@ -300,7 +288,6 @@ private theorem pickIndex {a0 a1 a2 a3 a4 a5 a6 l:F[X]} (live:sixth a0 a1 a2 a3 
  unfold sixth at eq ⊢
  simp only[Finset.sum_add_distrib,←Finset.sum_mul,recoverSlice68] at eq
  exact eq
-
 private theorem project {A0 A1 A2 A3 A4 A5 A6 a0 a1 a2 a3 a4 a5 a6:F[X]} {i:ℕ} (p e:F[X])
  (ea0:residue 128 i A0=Polynomial.X^i*a0^128)
  (ea1:residue 128 i A1=Polynomial.X^i*a1^128)
@@ -319,7 +306,6 @@ private theorem project {A0 A1 A2 A3 A4 A5 A6 a0 a1 a2 a3 a4 a5 a6:F[X]} {i:ℕ}
  unfold sixth
  rw[residue_add,residue_add,residue_add,residue_add,residue_add,residue_add,t2 p,t2 e,t3 p,t3 e,t4 p,t4 e,t5 p,t5 e,t6 p,t6 e,filterMulSlice68,filterMulSlice68,filterMulSlice68,filterMulSlice68,filterMulSlice68,filterMulSlice68,filterMulSlice68,filterMulSlice68,filterMulSlice68,filterMulSlice68,filterMulSlice68,filterMulSlice68,ea0,ea1,ea2,ea3,ea4,ea5,ea6]
  ring
-
 theorem projected6 [PerfectRing F 2] (η:BF64 →+* F) {A0 A1 A2 A3 A4 A5 A6 B0 B1 B2 B3 B4 B5 B6 p e:F[X]}
  (en:e≠0) (cp:IsCoprime (e^128) (p^128))
  (top:1600<max (p^128).natDegree (e^128).natDegree)
@@ -342,7 +328,7 @@ theorem projected6 [PerfectRing F 2] (η:BF64 →+* F) {A0 A1 A2 A3 A4 A5 A6 B0 
   sixth B0 B1 B2 B3 B4 B5 B6 (p^128) (e^128)=0)
  (mix:p*sixth A0 A1 A2 A3 A4 A5 A6 (linear η low5) 1=e*(linear η base52*sixth A0 A1 A2 A3 A4 A5 A6 (linear η low5) 1+
   sixth B0 B1 B2 B3 B4 B5 B6 (linear η low5) 1)):
- ∃i:ℕ,p.natDegree=e.natDegree+4*i ∧ 0 < i:=by
+ ∃i:ℕ,p.natDegree=e.natDegree+4*i∧0 < i:=by
  let l:=linear η low5
  let y:=linear η base52
  let h:=linear η top52
@@ -408,7 +394,6 @@ theorem projected6 [PerfectRing F 2] (η:BF64 →+* F) {A0 A1 A2 A3 A4 A5 A6 B0 
 end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet.Q68
 end
-
 section
 set_option maxHeartbeats 11500000
 set_option maxRecDepth 7600
@@ -416,8 +401,6 @@ namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.Q68
 open B6444Field Polynomial Narrow52 R67
 noncomputable section
 variable {F:Type} [Field F] [CharP F 2]
-
-
 private theorem trans6 (a b c d g h i l x z:F[X]):
  sixth a b c d g h i (l*z+x) z=
  sixth a b (a*l^2+b*l+c) d (a*l^4+d*l+g) (b*l^4+d*l^2+h)
@@ -429,7 +412,6 @@ private theorem trans6 (a b c d g h i l x z:F[X]):
  rw[show (l*z+x)^6=(l*z+x)^4*(l*z+x)^2 by rw[←pow_add],
    pow_succ (l*z+x) 4,qq,pow_succ (l*z+x) 2,sq]
  ring
-
 private theorem back6 (a b c d g h i l:F[X]):
  sixth a b (a*l^2+b*l+c) d (a*l^4+d*l+g) (b*l^4+d*l^2+h)
    (sixth a b c d g h i l 1) l 1=i:=by
@@ -438,19 +420,17 @@ private theorem back6 (a b c d g h i l:F[X]):
  simpa only [sixth,zero_pow (by decide:(6:ℕ)≠0),zero_pow (by decide:(5:ℕ)≠0),
   zero_pow (by decide:(4:ℕ)≠0),zero_pow (by decide:(3:ℕ)≠0),
   zero_pow (by decide:(2:ℕ)≠0),mul_zero,zero_mul,zero_add,one_pow,mul_one] using s.symm
-
 private theorem along6 (a b c d g h i u v w r t m j x z y:F[X]):
  sixth (y*a+u) (y*b+v) (y*c+w) (y*d+r) (y*g+t) (y*h+m) (y*i+j) x z=
  y*sixth a b c d g h i x z+sixth u v w r t m j x z:=by
  unfold sixth
  ring
-
 private theorem dims6 {a b c d g h i l:F[X]} (dl:l.natDegree=64)
  (da:a.natDegree≤286) (db:b.natDegree≤286) (dc:c.natDegree≤286)
  (dd:d.natDegree≤286) (dg:g.natDegree≤286) (dh:h.natDegree≤286)
  (di:i.natDegree≤286):
- a.natDegree≤670 ∧ b.natDegree≤670 ∧ (a*l^2+b*l+c).natDegree≤670 ∧ d.natDegree≤670 ∧
- (a*l^4+d*l+g).natDegree≤670 ∧ (b*l^4+d*l^2+h).natDegree≤670 ∧
+ a.natDegree≤670∧b.natDegree≤670∧(a*l^2+b*l+c).natDegree≤670∧d.natDegree≤670∧
+ (a*l^4+d*l+g).natDegree≤670∧(b*l^4+d*l^2+h).natDegree≤670∧
  (sixth a b c d g h i l 1).natDegree≤670:=by
  have dl2:(l^2).natDegree=128:=by rw[natDegree_pow,dl]
  have dl3:(l^3).natDegree=192:=by rw[natDegree_pow,dl]
@@ -471,7 +451,6 @@ private theorem dims6 {a b c d g h i l:F[X]} (dl:l.natDegree=64)
  apply (natDegree_add_le _ _).trans
  refine max_le ((natDegree_add_le _ _).trans (max_le ((natDegree_add_le _ _).trans (max_le ((natDegree_add_le _ _).trans (max_le ((natDegree_add_le _ _).trans (max_le ((natDegree_add_le _ _).trans (max_le ?_ ?_)) ?_)) ?_)) ?_)) ?_)) (by omega)
  all_goals apply natDegree_mul_le.trans;omega
-
 theorem translate6 [PerfectRing F 2] (η:BF64 →+* F)
  {a b c d g h i u v w r t m j p e:F[X]}
  (en:e≠0) (cp:IsCoprime (e^128) (p^128))
@@ -485,7 +464,7 @@ theorem translate6 [PerfectRing F 2] (η:BF64 →+* F)
  (live:i≠0)
  (eq:linear η high5*sixth a b c d g h i (linear η low5*e^128+p^128) (e^128)+
   sixth u v w r t m j (linear η low5*e^128+p^128) (e^128)=0)
- (mix:p*i=e*j):∃k:ℕ,p.natDegree=e.natDegree+4*k ∧ 0 < k:=by
+ (mix:p*i=e*j):∃k:ℕ,p.natDegree=e.natDegree+4*k∧0 < k:=by
  let y:=linear η base52
  let s:=basis η
  have d1:=dims6 s.dl da db dc dd dg dh di
@@ -509,7 +488,6 @@ theorem translate6 [PerfectRing F 2] (η:BF64 →+* F)
    (bound d1.2.2.2.2.1 d2.2.2.2.2.1)
    (bound d1.2.2.2.2.2.1 d2.2.2.2.2.2.1)
    (bound d1.2.2.2.2.2.2 d2.2.2.2.2.2.2)
-
  ·rwa[back6]
  ·rw[Narrow52.split η,trans6,trans6 u v w r t m j] at eq
   rw[along6]
@@ -522,7 +500,6 @@ theorem translate6 [PerfectRing F 2] (η:BF64 →+* F)
 end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet.Q68
 end
-
 section
 set_option maxHeartbeats 7200000
 set_option maxRecDepth 6600
@@ -530,10 +507,8 @@ namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.Q68
 open Polynomial R67
 noncomputable section
 variable {F:Type} [Field F]
-
 private def band (d s n:ℕ) (x:F[X]):Prop:=
- x=0 ∨ ∃i c:ℕ,i≤n ∧ c≤286 ∧ x.natDegree=d+i*s+c
-
+ x=0∨∃i c:ℕ,i≤n∧c≤286∧x.natDegree=d+i*s+c
 private theorem top {d s n:ℕ} (hs:286<s) {a b:F[X]}
  (ha:a=0∨∃c:ℕ,c≤286∧a.natDegree=d+(n+1)*s+c)
  (hb:band d s n b):band d s (n+1) (a+b):=by
@@ -549,8 +524,6 @@ private theorem top {d s n:ℕ} (hs:286<s) {a b:F[X]}
   have:=Nat.mul_le_mul_right s hi
   omega
  exact .inr ⟨n+1,c,le_rfl,hc,(natDegree_add_eq_left_of_natDegree_lt lt).trans ea⟩
-
-
 private theorem sizes6 {a b c d g h i u v:F[X]} {s:ℕ} (hs:286<s) (un:u≠0) (vn:v≠0)
  (du:u.natDegree=v.natDegree+s)
  (da:a.natDegree≤286) (db:b.natDegree≤286) (dc:c.natDegree≤286)
@@ -593,12 +566,10 @@ private theorem sizes6 {a b c d g h i u v:F[X]} {s:ℕ} (hs:286<s) (un:u≠0) (v
  ·left;rw[z,zero_mul]
  right;refine ⟨0,_,le_rfl,di,?_⟩
  rw[natDegree_mul z (pow_ne_zero _ vn),natDegree_pow];omega
-
 private theorem clash6 {i m n d a b:ℕ} (hi:1 ≤ i) (ui:i≤6) (hm:m≤6) (hn:n≤6)
  (ha:a≤286) (hb:b≤286)
  (eq:16384+(d+m*(512*i)+a)=d+n*(512*i)+b):False:=by
  interval_cases i <;>omega
-
 theorem avoid6 {a b c d g h i A B C D E F₁ G u v H:F[X]}
  (un:u≠0) (vn:v≠0) (cp:IsCoprime u v) (dh0:H.natDegree=16384)
  (du:u.natDegree≤3392) (big:286<u.natDegree)
@@ -628,11 +599,9 @@ theorem avoid6 {a b c d g h i A B C D E F₁ G u v H:F[X]}
  have rel:=congrArg Polynomial.natDegree (eq_neg_of_add_eq_zero_left eq)
  rw[natDegree_mul hz nn,natDegree_neg,dh0,ta,tb] at rel
  exact clash6 pos (by omega) hm hn ha hb rel
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet.Q68
 end
-
 section
 set_option maxHeartbeats 7200000
 set_option maxRecDepth 6600
@@ -640,7 +609,6 @@ namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.Q68
 open Polynomial R67 B6444Field Narrow52
 noncomputable section
 variable {F:Type} [Field F]
-
 private theorem gap68 {h x y:F[X]} (dh:h.natDegree=16384) (dy:y.natDegree≤16383)
  (eq:h*x+y=0):x=0∧y=0:=by
  have zx:x=0:=by
@@ -651,9 +619,7 @@ private theorem gap68 {h x y:F[X]} (dh:h.natDegree=16384) (dy:y.natDegree≤1638
   rw[el,natDegree_neg] at dd
   omega
  exact ⟨zx,by simpa[zx] using eq⟩
-
 def fifth (a b c d g h u v:F[X]):F[X]:=a*u^5+b*u^4*v+c*u^3*v^2+d*u^2*v^3+g*u*v^4+h*v^5
-
 private theorem separate4 {a b c d g u v:F[X]} (un:u≠0) (cp:IsCoprime u v)
  (du:297<u.natDegree)
  (db:b.natDegree≤286) (dc:c.natDegree≤286) (dd:d.natDegree≤286)
@@ -672,7 +638,6 @@ private theorem separate4 {a b c d g u v:F[X]} (un:u≠0) (cp:IsCoprime u v)
   linear_combination eq
  obtain ⟨za,zb,zc,zd⟩:=separate3 un cp du (by omega) (by omega) (by omega) e
  exact ⟨za,zb,zc,zd,last⟩
-
 private theorem separate5 {a b c d g h u v:F[X]} (un:u≠0) (cp:IsCoprime u v)
  (du:297<u.natDegree)
  (db:b.natDegree≤286) (dc:c.natDegree≤286) (dd:d.natDegree≤286)
@@ -691,7 +656,6 @@ private theorem separate5 {a b c d g h u v:F[X]} (un:u≠0) (cp:IsCoprime u v)
   linear_combination eq
  obtain ⟨za,zb,zc,zd,zg⟩:=separate4 un cp du db dc dd dg e
  exact ⟨za,zb,zc,zd,zg,last⟩
-
 theorem pair4 {a b c d g A B C D E u v H:F[X]}
  (un:u≠0) (cp:IsCoprime u v) (dh0:H.natDegree=16384)
  (du:u.natDegree≤3392) (big:297<u.natDegree) (dv:v.natDegree≤3392)
@@ -727,7 +691,6 @@ theorem pair4 {a b c d g A B C D E u v H:F[X]}
  obtain ⟨za,zb,zc,zd,zg⟩:=separate4 un cp big db dc dd dg za0
  obtain ⟨zA,zB,zC,zD,zE⟩:=separate4 un cp big dB dC dD dE zb0
  exact ⟨za,zb,zc,zd,zg,zA,zB,zC,zD,zE⟩
-
 theorem pair5 {a b c d g h A B C D E F₁ u v H:F[X]}
  (un:u≠0) (cp:IsCoprime u v) (dh0:H.natDegree=16384)
  (du:u.natDegree≤2816) (big:297<u.natDegree) (dv:v.natDegree≤2816)
@@ -768,11 +731,9 @@ theorem pair5 {a b c d g h A B C D E F₁ u v H:F[X]}
  obtain ⟨za,zb,zc,zd,zg,zh⟩:=separate5 un cp big db dc dd dg dh za0
  obtain ⟨zA,zB,zC,zD,zE,zF₁⟩:=separate5 un cp big dB dC dD dE dF₁ zb0
  exact ⟨za,zb,zc,zd,zg,zh,zA,zB,zC,zD,zE,zF₁⟩
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet.Q68
 end
-
 section
 set_option maxHeartbeats 7200000
 set_option maxRecDepth 6600
@@ -780,7 +741,6 @@ namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.Q68
 open Polynomial R67 B6444Field Narrow52
 noncomputable section
 variable {F:Type} [Field F] [CharP F 2]
-
 theorem obstruction5 [PerfectRing F 2] (η:BF64 →+* F) {S:Source F}
  {p b c d g h i B C D E F₁ G:F[X]} (f:Frame S 128 16384 (linear η high5) (linear η low5) p)
  (lo:3264≤S.U.natDegree) (hi:S.U.natDegree≤3392)
@@ -827,7 +787,6 @@ theorem obstruction5 [PerfectRing F 2] (η:BF64 →+* F) {S:Source F}
  obtain ⟨k,dk,pos⟩:=translate6 η f.en cp top (by simp) db dc dd dg dh di (by simp) dB dC dD dE dF₁ dG z tr mix
  exact avoid6 (v:=v) f.un vn f.redU dh0 (by omega) (by omega) (by simp) db dc dd dg dh di (by simp) dB dC dD dE dF₁ dG
   z eq6 ⟨k,by omega,pos⟩
-
 theorem obstruction6 [PerfectRing F 2] (η:BF64 →+* F) {S:Source F}
  {p a b c d g h i A B C D E F₁ G:F[X]} (f:Frame S 128 16384 (linear η high5) (linear η low5) p)
  (lo:2688≤S.U.natDegree) (hi:S.U.natDegree≤2816)
@@ -874,11 +833,9 @@ theorem obstruction6 [PerfectRing F 2] (η:BF64 →+* F) {S:Source F}
  obtain ⟨k,dk,pos⟩:=translate6 η f.en cp top da db dc dd dg dh di dA dB dC dD dE dF₁ dG z tr mix
  exact avoid6 (v:=v) f.un vn f.redU dh0 (by omega) (by omega) da db dc dd dg dh di dA dB dC dD dE dF₁ dG
   z eq6 ⟨k,by omega,pos⟩
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet.Q68
 end
-
 section
 set_option maxHeartbeats 5400000
 set_option maxRecDepth 5800
@@ -891,8 +848,6 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "jK" => (algebraMap K L)
 variable {S:Source K} {P D:ℕ} {h l p:K[X]}
-
-
 open B6444Field Q68
 local notation "ηK" => (algebraMap BF64 K)
 local notation "hiK" => linear ηK high5
@@ -901,7 +856,6 @@ private theorem vanishFifth68 (f:Frame S 128 16384 hiK loK p)
  (lo:3264≤S.U.natDegree) (hi:S.U.natDegree≤3392)
  (cc:max S.e.natDegree p.natDegree≤26)
  {B:ℕ} (cheap:26+286≤B) (no:¬Witness S B)
-
  (w:Fin 6→Bool→K[X]) (dw:∀j i,(w j i).natDegree≤286)
  (eq:(∑j:Fin 6,(w j true+hiK*w j false)*(S.e^S.ℓ)^j.val*S.U^(5-j.val))=0):
  ∀j i,w j i=0:=by
@@ -949,7 +903,6 @@ private theorem vanishFifth68 (f:Frame S 128 16384 hiK loK p)
    change (S.e*(S.U*z)-S.J*b).eval₂ σ x=_
    rw[eval₂_sub,eval₂_mul,eval₂_mul,eval₂_mul,hJ,hU,zero_mul,zero_mul,mul_zero,sub_zero]
   exact (sub_eq_zero.mp short).symm
-
  have rel:hiK*fifth (w 0 false) (w 1 false) (w 2 false) (w 3 false) (w 4 false) (w 5 false) S.U v+
    fifth (w 0 true) (w 1 true) (w 2 true) (w 3 true) (w 4 true) (w 5 true) S.U v=0:=by
   unfold fifth
@@ -971,7 +924,6 @@ private theorem vanishFifth68 (f:Frame S 128 16384 hiK loK p)
  ·exact z10
  ·exact z5
  ·exact z11
-
 theorem Frame.fifth68 (f:Frame S 128 16384 hiK loK p)
  (lo:3264≤S.U.natDegree) (hi:S.U.natDegree≤3392)
  (k n c r B:ℕ) (ek:k≤286) (ene:n=5) (ec:c≤26)
@@ -1001,13 +953,13 @@ theorem Frame.fifth68 (f:Frame S 128 16384 hiK loK p)
  have dv:(S.e^S.ℓ).natDegree≤S.U.natDegree:=by rw[natDegree_pow,f.len,f.top];omega
  let v:=S.e^S.ℓ
  let I:=Bool × Fin (k+1)
- let H (i:I):K[X]:=pick 1 hiK i.1 * Polynomial.X^i.2.val
+ let H (i:I):K[X]:=pick 1 hiK i.1*Polynomial.X^i.2.val
  let R (z:Fin (n+1) × I):=H z.2*v^z.1.val*S.U^(n-z.1.val)
  have pk (z:Fin (n+1) × I):Packed S 1 (n*S.ℓ) (c+k) (R z):=by
   have p0:Packed S 1 0 c (pick 1 hiK z.2.1):=by unfold pick;split;exact e0;exact e1
   have p1:Packed S 1 0 (c+k) (H z.2):=(p0.shift z.2.2.val).raise
     (Nat.add_le_add_left (Nat.le_of_lt_succ z.2.2.isLt) c)
-  have u:= (p1.mul (pv.pow z.1.val)).mul (pu.pow (n-z.1.val))
+  have u:=(p1.mul (pv.pow z.1.val)).mul (pu.pow (n-z.1.val))
   simp only[mul_zero,add_zero,zero_add] at u
   rw[←add_mul,Nat.add_sub_of_le (show z.1.val≤n by omega)] at u
   exact u
@@ -1055,7 +1007,6 @@ theorem Frame.fifth68 (f:Frame S 128 16384 hiK loK p)
 end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet
 end
-
 section
 set_option maxHeartbeats 5400000
 set_option maxRecDepth 5800
@@ -1068,8 +1019,6 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "jK" => (algebraMap K L)
 variable {S:Source K} {P D:ℕ} {h l p:K[X]}
-
-
 open B6444Field Q68
 local notation "ηK" => (algebraMap BF64 K)
 local notation "hiK" => linear ηK high5
@@ -1078,7 +1027,6 @@ private theorem vanishSixth68 (f:Frame S 128 16384 hiK loK p)
  (lo:2688≤S.U.natDegree) (hi:S.U.natDegree≤2816)
  (cc:max S.e.natDegree p.natDegree≤22)
  {B:ℕ} (cheap:22+286≤B) (no:¬Witness S B)
-
  (w:Fin 7→Bool→K[X]) (dw:∀j i,(w j i).natDegree≤286)
  (eq:(∑j:Fin 7,(w j true+hiK*w j false)*(S.e^S.ℓ)^j.val*S.U^(6-j.val))=0):
  ∀j i,w j i=0:=by
@@ -1128,7 +1076,6 @@ private theorem vanishSixth68 (f:Frame S 128 16384 hiK loK p)
    change (S.e*(S.U*z)-S.J*b).eval₂ σ x=_
    rw[eval₂_sub,eval₂_mul,eval₂_mul,eval₂_mul,hJ,hU,zero_mul,zero_mul,mul_zero,sub_zero]
   exact (sub_eq_zero.mp short).symm
-
  have rel:hiK*sixth (w 0 false) (w 1 false) (w 2 false) (w 3 false) (w 4 false) (w 5 false) (w 6 false) S.U v+
    sixth (w 0 true) (w 1 true) (w 2 true) (w 3 true) (w 4 true) (w 5 true) (w 6 true) S.U v=0:=by
   unfold sixth
@@ -1152,7 +1099,6 @@ private theorem vanishSixth68 (f:Frame S 128 16384 hiK loK p)
  ·exact z12
  ·exact z6
  ·exact z13
-
 theorem Frame.sixth68 (f:Frame S 128 16384 hiK loK p)
  (lo:2688≤S.U.natDegree) (hi:S.U.natDegree≤2816)
  (k n c r B:ℕ) (ek:k≤286) (ene:n=6) (ec:c≤22)
@@ -1182,13 +1128,13 @@ theorem Frame.sixth68 (f:Frame S 128 16384 hiK loK p)
  have dv:(S.e^S.ℓ).natDegree≤S.U.natDegree:=by rw[natDegree_pow,f.len,f.top];omega
  let v:=S.e^S.ℓ
  let I:=Bool × Fin (k+1)
- let H (i:I):K[X]:=pick 1 hiK i.1 * Polynomial.X^i.2.val
+ let H (i:I):K[X]:=pick 1 hiK i.1*Polynomial.X^i.2.val
  let R (z:Fin (n+1) × I):=H z.2*v^z.1.val*S.U^(n-z.1.val)
  have pk (z:Fin (n+1) × I):Packed S 1 (n*S.ℓ) (c+k) (R z):=by
   have p0:Packed S 1 0 c (pick 1 hiK z.2.1):=by unfold pick;split;exact e0;exact e1
   have p1:Packed S 1 0 (c+k) (H z.2):=(p0.shift z.2.2.val).raise
     (Nat.add_le_add_left (Nat.le_of_lt_succ z.2.2.isLt) c)
-  have u:= (p1.mul (pv.pow z.1.val)).mul (pu.pow (n-z.1.val))
+  have u:=(p1.mul (pv.pow z.1.val)).mul (pu.pow (n-z.1.val))
   simp only[mul_zero,add_zero,zero_add] at u
   rw[←add_mul,Nat.add_sub_of_le (show z.1.val≤n by omega)] at u
   exact u
@@ -1236,7 +1182,6 @@ theorem Frame.sixth68 (f:Frame S 128 16384 hiK loK p)
 end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet
 end
-
 section
 set_option maxHeartbeats 5400000
 set_option maxRecDepth 5800
@@ -1249,15 +1194,13 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "jK" => (algebraMap K L)
 variable {S:Source K} {P D:ℕ} {h l p:K[X]}
-
-
 open B6444Field
 local notation "ηK" => (algebraMap BF64 K)
 local notation "hiK" => linear ηK high5
 local notation "loK" => linear ηK low5
 private theorem part0x68 (f:Frame S 128 16384 hiK loK p)
  (sep:S.U.Separable) (lo:2496≤S.U.natDegree) (hi:S.U.natDegree≤2624):
- ∃ M:ℕ,Witness S M ∧ 4*M≤3*S.U.natDegree:=by
+ ∃ M:ℕ,Witness S M∧4*M≤3*S.U.natDegree:=by
  have hd:(hiK).natDegree=16384:=linear_degree ηK high5 14 degreeCheck67high5.1 degreeCheck67high5.2
  have top:S.U.natDegree=max (128*S.e.natDegree+64) (128*p.natDegree):=f.top
  have cc:max S.e.natDegree p.natDegree≤20:=by omega
@@ -1268,10 +1211,9 @@ private theorem part0x68 (f:Frame S 128 16384 hiK loK p)
  have post:=f.layer64 sep hd init 20 60 84 128 N cc (by unfold M;omega)
     (by unfold N;omega) (by decide) (by decide) (by unfold N;omega) (by decide)
  exact ⟨N,post,by unfold N;omega⟩
-
 private theorem part1x68 (f:Frame S 128 16384 hiK loK p)
  (sep:S.U.Separable) (lo:2688≤S.U.natDegree) (hi:S.U.natDegree≤2816):
- ∃ M:ℕ,Witness S M ∧ 4*M≤3*S.U.natDegree:=by
+ ∃ M:ℕ,Witness S M∧4*M≤3*S.U.natDegree:=by
  have hd:(hiK).natDegree=16384:=linear_degree ηK high5 14 degreeCheck67high5.1 degreeCheck67high5.2
  have top:S.U.natDegree=max (128*S.e.natDegree+64) (128*p.natDegree):=f.top
  have cc:max S.e.natDegree p.natDegree≤22:=by omega
@@ -1283,10 +1225,9 @@ private theorem part1x68 (f:Frame S 128 16384 hiK loK p)
  have post:=f.layer64 sep hd init 22 156 72 128 N cc (by unfold M;omega)
     (by unfold N;omega) (by decide) (by decide) (by unfold N;omega) (by decide)
  exact ⟨N,post,by unfold N;omega⟩
-
 private theorem part2x68 (f:Frame S 128 16384 hiK loK p)
  (sep:S.U.Separable) (lo:2880≤S.U.natDegree) (hi:S.U.natDegree≤3136):
- ∃ M:ℕ,Witness S M ∧ 4*M≤3*S.U.natDegree:=by
+ ∃ M:ℕ,Witness S M∧4*M≤3*S.U.natDegree:=by
  have hd:(hiK).natDegree=16384:=linear_degree ηK high5 14 degreeCheck67high5.1 degreeCheck67high5.2
  have top:S.U.natDegree=max (128*S.e.natDegree+64) (128*p.natDegree):=f.top
  have cc:max S.e.natDegree p.natDegree≤24:=by omega
@@ -1297,10 +1238,9 @@ private theorem part2x68 (f:Frame S 128 16384 hiK loK p)
  have post:=f.layer64 sep hd init 24 56 90 128 N cc (by unfold M;omega)
     (by unfold N;omega) (by decide) (by decide) (by unfold N;omega) (by decide)
  exact ⟨N,post,by unfold N;omega⟩
-
 private theorem part3x68 (f:Frame S 128 16384 hiK loK p)
  (sep:S.U.Separable) (lo:3200≤S.U.natDegree) (hi:S.U.natDegree≤3200):
- ∃ M:ℕ,Witness S M ∧ 4*M≤3*S.U.natDegree:=by
+ ∃ M:ℕ,Witness S M∧4*M≤3*S.U.natDegree:=by
  have hd:(hiK).natDegree=16384:=linear_degree ηK high5 14 degreeCheck67high5.1 degreeCheck67high5.2
  have top:S.U.natDegree=max (128*S.e.natDegree+64) (128*p.natDegree):=f.top
  have cc:max S.e.natDegree p.natDegree≤25:=by omega
@@ -1311,10 +1251,9 @@ private theorem part3x68 (f:Frame S 128 16384 hiK loK p)
  have post:=f.layer64 sep hd init 25 228 70 128 N cc (by unfold M;omega)
     (by unfold N;omega) (by decide) (by decide) (by unfold N;omega) (by decide)
  exact ⟨N,post,by unfold N;omega⟩
-
 private theorem part4x68 (f:Frame S 128 16384 hiK loK p)
  (sep:S.U.Separable) (lo:3264≤S.U.natDegree) (hi:S.U.natDegree≤3392):
- ∃ M:ℕ,Witness S M ∧ 4*M≤3*S.U.natDegree:=by
+ ∃ M:ℕ,Witness S M∧4*M≤3*S.U.natDegree:=by
  have hd:(hiK).natDegree=16384:=linear_degree ηK high5 14 degreeCheck67high5.1 degreeCheck67high5.2
  have top:S.U.natDegree=max (128*S.e.natDegree+64) (128*p.natDegree):=f.top
  have cc:max S.e.natDegree p.natDegree≤26:=by omega
@@ -1326,10 +1265,9 @@ private theorem part4x68 (f:Frame S 128 16384 hiK loK p)
  have post:=f.layer64 sep hd init 26 237 70 128 N cc (by unfold M;omega)
     (by unfold N;omega) (by decide) (by decide) (by unfold N;omega) (by decide)
  exact ⟨N,post,by unfold N;omega⟩
-
 private theorem part5x68 (f:Frame S 128 16384 hiK loK p)
  (sep:S.U.Separable) (lo:3456≤S.U.natDegree) (hi:S.U.natDegree≤3904):
- ∃ M:ℕ,Witness S M ∧ 4*M≤3*S.U.natDegree:=by
+ ∃ M:ℕ,Witness S M∧4*M≤3*S.U.natDegree:=by
  have hd:(hiK).natDegree=16384:=linear_degree ηK high5 14 degreeCheck67high5.1 degreeCheck67high5.2
  have top:S.U.natDegree=max (128*S.e.natDegree+64) (128*p.natDegree):=f.top
  have cc:max S.e.natDegree p.natDegree≤30:=by omega
@@ -1340,10 +1278,9 @@ private theorem part5x68 (f:Frame S 128 16384 hiK loK p)
  have post:=f.layer64 sep hd init 30 68 91 128 N cc (by unfold M;omega)
     (by unfold N;omega) (by decide) (by decide) (by unfold N;omega) (by decide)
  exact ⟨N,post,by unfold N;omega⟩
-
 private theorem part6x68 (f:Frame S 128 16384 hiK loK p)
  (sep:S.U.Separable) (lo:3968≤S.U.natDegree) (hi:S.U.natDegree≤3968):
- ∃ M:ℕ,Witness S M ∧ 4*M≤3*S.U.natDegree:=by
+ ∃ M:ℕ,Witness S M∧4*M≤3*S.U.natDegree:=by
  have hd:(hiK).natDegree=16384:=linear_degree ηK high5 14 degreeCheck67high5.1 degreeCheck67high5.2
  have top:S.U.natDegree=max (128*S.e.natDegree+64) (128*p.natDegree):=f.top
  have cc:max S.e.natDegree p.natDegree≤31:=by omega
@@ -1354,10 +1291,9 @@ private theorem part6x68 (f:Frame S 128 16384 hiK loK p)
  have post:=f.layer64 sep hd init 31 330 69 128 N cc (by unfold M;omega)
     (by unfold N;omega) (by decide) (by decide) (by unfold N;omega) (by decide)
  exact ⟨N,post,by unfold N;omega⟩
-
 private theorem part7x68 (f:Frame S 128 16384 hiK loK p)
  (sep:S.U.Separable) (lo:4032≤S.U.natDegree) (hi:S.U.natDegree≤4224):
- ∃ M:ℕ,Witness S M ∧ 4*M≤3*S.U.natDegree:=by
+ ∃ M:ℕ,Witness S M∧4*M≤3*S.U.natDegree:=by
  have hd:(hiK).natDegree=16384:=linear_degree ηK high5 14 degreeCheck67high5.1 degreeCheck67high5.2
  have top:S.U.natDegree=max (128*S.e.natDegree+64) (128*p.natDegree):=f.top
  have cc:max S.e.natDegree p.natDegree≤33:=by omega
@@ -1369,10 +1305,9 @@ private theorem part7x68 (f:Frame S 128 16384 hiK loK p)
  have post:=f.layer64 sep hd init 33 352 69 128 N cc (by unfold M;omega)
     (by unfold N;omega) (by decide) (by decide) (by unfold N;omega) (by decide)
  exact ⟨N,post,by unfold N;omega⟩
-
 private theorem part8x68 (f:Frame S 128 16384 hiK loK p)
  (sep:S.U.Separable) (lo:4288≤S.U.natDegree) (hi:S.U.natDegree≤4416):
- ∃ M:ℕ,Witness S M ∧ 4*M≤3*S.U.natDegree:=by
+ ∃ M:ℕ,Witness S M∧4*M≤3*S.U.natDegree:=by
  have hd:(hiK).natDegree=16384:=linear_degree ηK high5 14 degreeCheck67high5.1 degreeCheck67high5.2
  have top:S.U.natDegree=max (128*S.e.natDegree+64) (128*p.natDegree):=f.top
  have cc:max S.e.natDegree p.natDegree≤34:=by omega
@@ -1383,10 +1318,9 @@ private theorem part8x68 (f:Frame S 128 16384 hiK loK p)
  have post:=f.layer64 sep hd init 34 75 92 128 N cc (by unfold M;omega)
     (by unfold N;omega) (by decide) (by decide) (by unfold N;omega) (by decide)
  exact ⟨N,post,by unfold N;omega⟩
-
 private theorem part9x68 (f:Frame S 128 16384 hiK loK p)
  (sep:S.U.Separable) (lo:4480≤S.U.natDegree) (hi:S.U.natDegree≤7040):
- ∃ M:ℕ,Witness S M ∧ 4*M≤3*S.U.natDegree:=by
+ ∃ M:ℕ,Witness S M∧4*M≤3*S.U.natDegree:=by
  have hd:(hiK).natDegree=16384:=linear_degree ηK high5 14 degreeCheck67high5.1 degreeCheck67high5.2
  have top:S.U.natDegree=max (128*S.e.natDegree+64) (128*p.natDegree):=f.top
  have cc:max S.e.natDegree p.natDegree≤55:=by omega
@@ -1398,10 +1332,9 @@ private theorem part9x68 (f:Frame S 128 16384 hiK loK p)
  have post:=f.layer64 sep hd init 55 160 85 128 N cc (by unfold M;omega)
     (by unfold N;omega) (by decide) (by decide) (by unfold N;omega) (by decide)
  exact ⟨N,post,by unfold N;omega⟩
-
 theorem Frame.midRange68 (f:Frame S 128 16384 hiK loK p)
  (sep:S.U.Separable) (lo:2432<S.U.natDegree) (hi:S.U.natDegree≤7040):
- ∃ M:ℕ,Witness S M ∧ 4*M≤3*S.U.natDegree:=by
+ ∃ M:ℕ,Witness S M∧4*M≤3*S.U.natDegree:=by
  have top:S.U.natDegree=max (128*S.e.natDegree+64) (128*p.natDegree):=f.top
  by_cases h0:S.U.natDegree≤2624
  ·exact part0x68 f sep (by omega) h0
@@ -1426,7 +1359,6 @@ end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet
 end
 end UnitMidRange68
-
 section UnitJLayer65
 set_option maxHeartbeats 5400000
 set_option maxRecDepth 5800
@@ -1439,8 +1371,6 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "jK" => (algebraMap K L)
 variable {S:Source K} {P D:ℕ} {h l p:K[X]}
-
-
 open B6444Field J65
 local notation "ηK" => (algebraMap BF64 K)
 local notation "hiK" => linear ηK high5
@@ -1502,7 +1432,6 @@ private theorem vanish65 (f:Frame S 128 16384 hiK loK p)
  ·exact z4
  ·exact z2
  ·exact z5
-
 theorem Frame.first65 (f:Frame S 128 16384 hiK loK p)
  (lo:5568≤S.U.natDegree) (hi:S.U.natDegree≤8384)
  (k n c r B:ℕ) (ek:k≤325) (ene:n=2) (ec:c≤65)
@@ -1532,13 +1461,13 @@ theorem Frame.first65 (f:Frame S 128 16384 hiK loK p)
  have dv:(S.e^S.ℓ).natDegree≤S.U.natDegree:=by rw[natDegree_pow,f.len,f.top];omega
  let v:=S.e^S.ℓ
  let I:=Bool × Fin (k+1)
- let H (i:I):K[X]:=pick 1 hiK i.1 * Polynomial.X^i.2.val
+ let H (i:I):K[X]:=pick 1 hiK i.1*Polynomial.X^i.2.val
  let R (z:Fin (n+1) × I):=H z.2*v^z.1.val*S.U^(n-z.1.val)
  have pk (z:Fin (n+1) × I):Packed S 1 (n*S.ℓ) (c+k) (R z):=by
   have p0:Packed S 1 0 c (pick 1 hiK z.2.1):=by unfold pick;split;exact e0;exact e1
   have p1:Packed S 1 0 (c+k) (H z.2):=(p0.shift z.2.2.val).raise
     (Nat.add_le_add_left (Nat.le_of_lt_succ z.2.2.isLt) c)
-  have u:= (p1.mul (pv.pow z.1.val)).mul (pu.pow (n-z.1.val))
+  have u:=(p1.mul (pv.pow z.1.val)).mul (pu.pow (n-z.1.val))
   simp only[mul_zero,add_zero,zero_add] at u
   rw[←add_mul,Nat.add_sub_of_le (show z.1.val≤n by omega)] at u
   exact u
@@ -1586,7 +1515,6 @@ theorem Frame.first65 (f:Frame S 128 16384 hiK loK p)
 end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet
 end UnitJLayer65
-
 section UnitJClose53
 section
 set_option maxHeartbeats 3000000
@@ -1661,7 +1589,7 @@ private theorem make3072 {x y:F[X]} (dy:y.natDegree=4096)
   (sx:∀ j,2048<j→x.coeff j≠0→j=3072∨j=4096)
   (sy:∀ j,2048<j→y.coeff j≠0→j=4096)
   (hit:x.coeff 3072≠0):
-  ∃ w:F[X],w.natDegree=3072∧Packed S 0 0 8 w ∧
+  ∃ w:F[X],w.natDegree=3072∧Packed S 0 0 8 w∧
    ∀ j,2048<j→w.coeff j≠0→j=3072:=by
  obtain ⟨z,cancel⟩:=trim (topHit dy (by decide)) x
  let w:=x+C z*y
@@ -1677,10 +1605,10 @@ private theorem make3072 {x y:F[X]} (dy:y.natDegree=4096)
  ·apply natDegree_le_iff_coeff_eq_zero.mpr
   intro j hj
   by_contra h
-  have :=sp j (by omega) h
+  have:=sp j (by omega) h
   omega
  apply le_natDegree_of_ne_zero
- have zy:y.coeff 3072=0:=by by_contra h;have :=sy _ (by decide) h;omega
+ have zy:y.coeff 3072=0:=by by_contra h;have:=sy _ (by decide) h;omega
  unfold w
  rw[coeff_add,coeff_C_mul,zy,mul_zero,add_zero]
  exact hit
@@ -1702,13 +1630,13 @@ private theorem y2top {y:F[X]} (sy:∀ j,2048<j→y.coeff j≠0→j=3072)
   (i:ℕ) (hi:4096< i) (ne:i≠6144):(y^2).coeff i=0:=by
  by_contra hn
  obtain ⟨k,hk,nk⟩:=support_pow y 1 i hn
- have :=sy k (by omega) nk
+ have:=sy k (by omega) nk
  omega
 private theorem front {x y:F[X]} (dx:x.natDegree=2048) (dy:y.natDegree=3072)
   (sy:∀ j,2048<j→y.coeff j≠0→j=3072)
   (px:Packed S 0 0 4 x) (py:Packed S 0 0 8 y) (g:ℕ)
   (sx:∀ j,g<j→x.coeff j≠0→j=2048):
-  ∃ w:F[X],Packed S 0 0 16 w∧w.natDegree<6144 ∧
+  ∃ w:F[X],Packed S 0 0 16 w∧w.natDegree<6144∧
    ∀ j,4096<j→j<6144→2*g+2048<j→
     w.coeff j=(x^2).coeff 4096*x.coeff (j-4096):=by
  have dt:(y^2).natDegree=6144:=by norm_num[natDegree_pow,dy]
@@ -1737,7 +1665,7 @@ private theorem firstMix {x y:F[X]} (dx:x.natDegree=2048) (dy:y.natDegree=3072)
   rw[top j (by omega) (by omega) (by omega)]
   have no:x.coeff (j-4096)=0:=by
    by_contra h
-   have :=sx _ (by omega) h
+   have:=sx _ (by omega) h
    omega
   rw[no,mul_zero]
  apply le_natDegree_of_ne_zero
@@ -1769,8 +1697,8 @@ private theorem secondMix {x y:F[X]} (dx:x.natDegree=2048) (dy:y.natDegree=3072)
   have yb:y.coeff b≠0:=right_ne_zero_of_mul hn
   have da:=le_natDegree_of_ne_zero xa
   have db:=le_natDegree_of_ne_zero yb
-  have :=sx' a (by omega) xa
-  have :=sy b (by omega) yb
+  have:=sx' a (by omega) xa
+  have:=sy b (by omega) yb
   omega
  have pk:Packed S 0 0 16 (w+C z*(x*y)):=pw.add (((px.mul py).scale z).raise (by decide))
  apply axis pk _ (by decide)
@@ -1785,7 +1713,7 @@ private theorem secondMix {x y:F[X]} (dx:x.natDegree=2048) (dy:y.natDegree=3072)
   rw[top j (by omega) (by omega) (by omega)]
   have no:x.coeff (j-4096)=0:=by
    by_contra h
-   have :=sx _ (by omega) h
+   have:=sx _ (by omega) h
    omega
   rw[no,mul_zero]
  apply le_natDegree_of_ne_zero
@@ -1868,7 +1796,7 @@ private theorem bitSquare (dx:p.natDegree=2048)
   ∀ j,2048<j→(p^2).coeff j≠0→j=4096:=by
  intro j lo nz
  obtain ⟨k,hk,nk⟩:=support_pow p 1 j nz
- have :=sp _ (by omega) nk
+ have:=sp _ (by omega) nk
  omega
 theorem cut83 (η:BF64 →+* F)
   (f:Frame S 1024 2048 (linear η high8) (linear η low8) p)
@@ -1884,7 +1812,7 @@ theorem cut83 (η:BF64 →+* F)
   intro j hj ne
   have b:=le_natDegree_of_ne_zero ne
   have h:=jbit f e (sparse_linear η high8) (by omega) ne
-  have :=powerWindow j (by omega) hj h
+  have:=powerWindow j (by omega) hj h
   omega
  have hit:S.J.coeff 512≠0:=by
   apply jhit f e (by omega)
@@ -1894,7 +1822,7 @@ theorem cut83 (η:BF64 →+* F)
   intro j hj ne
   have b:=le_natDegree_of_ne_zero ne
   have lo: (linear η low8).natDegree≤512:=linear_degree_le η _ 9 (by decide)
-  have :=ubit f e (i:=10) (by decide) (by omega) ne
+  have:=ubit f e (i:=10) (by decide) (by omega) ne
   omega
  exact grid73 (axis x dx (by decide)) (axis y dy (by decide))
   (secondMix dx dy x y sx hit sy) (by rw[f.len];decide)
@@ -1911,13 +1839,13 @@ theorem cut84 (η:BF64 →+* F)
   intro j hj ne
   have b:=le_natDegree_of_ne_zero ne
   have h:=jbit f e (sparse_linear η high8) (by omega) ne
-  have :=powerWindow j (by omega) (by omega) h
+  have:=powerWindow j (by omega) (by omega) h
   omega
  have lo:(linear η low8).natDegree≤512:=linear_degree_le η _ 9 (by decide)
  have sy:∀ j,2048<j→S.U.coeff j≠0→j=3072∨j=4096:=by
   intro j hj ne
   have b:=le_natDegree_of_ne_zero ne
-  have :=ubit f e (i:=10) (by decide) (by omega) ne
+  have:=ubit f e (i:=10) (by decide) (by omega) ne
   omega
  have hit:S.U.coeff 3072≠0:=uhit f e (i:=10) (by decide) (by omega) nz
  obtain ⟨v,dv,pv,sv⟩:=make3072 sq dy y (x.pow 2) sy (bitSquare dx sx0) hit
@@ -1925,7 +1853,7 @@ theorem cut84 (η:BF64 →+* F)
   intro j hj ne
   have b:=le_natDegree_of_ne_zero ne
   have h:=jbit f e (sparse_linear η high8) (by omega) ne
-  have :=powerWindow j (by omega) hj h
+  have:=powerWindow j (by omega) hj h
   omega
  have hitx:S.J.coeff 512≠0:=by
   apply jhit f e (by omega)
@@ -1952,13 +1880,12 @@ private theorem prod70 {x y:F[X]} {m n i g k:ℕ}
  have a0:=sx a (by omega) xa
  have b0:=sy b (by omega) yb
  omega
-
 private theorem peel70 {x y:F[X]} {D:ℕ} {B:ℕ→Prop}
  (px:Packed S 0 0 24 x) (py:Packed S 0 0 24 y)
  (dy:y.natDegree=D) (hi:8448<D)
  (tx:∀ j,8448<j→x.coeff j≠0→j=D∨B j)
  (ty:∀ j,8448≤j→y.coeff j≠0→j=D) (hit:x.coeff 8448≠0):
- ∃ v:F[X],Packed S 0 0 24 v ∧ v.coeff 8448≠0 ∧ ∀ j,8448<j→v.coeff j≠0→B j:=by
+ ∃ v:F[X],Packed S 0 0 24 v∧v.coeff 8448≠0∧∀ j,8448<j→v.coeff j≠0→B j:=by
  obtain ⟨z,cancel⟩:=trim (topHit dy (by omega)) x
  refine ⟨x+C z*y,px.add (py.scale z),?_,?_⟩
  ·have z0:y.coeff 8448=0:=by by_contra n;have:=ty 8448 (by decide) n;omega
@@ -1968,7 +1895,6 @@ private theorem peel70 {x y:F[X]} {D:ℕ} {B:ℕ→Prop}
  have z0:y.coeff j=0:=by by_contra n;exact nd (ty j (by omega) n)
  rw[coeff_add,coeff_C_mul,z0,mul_zero,add_zero] at nz
  exact (tx j ho nz).resolve_left nd
-
 private theorem cube70 (x:F[X]) (dx:x.natDegree=4096)
  (sx:∀ j,2048<j→x.coeff j≠0→j=4096) (i:ℕ) (hi:8448 ≤ i):
  (x^3).coeff i=(x^2).coeff 8192*x.coeff (i-8192):=by
@@ -1982,7 +1908,6 @@ private theorem cube70 (x:F[X]) (dx:x.natDegree=4096)
   have top:=sx u (by omega) nu
   exact ne (Prod.ext (by dsimp;omega) (by dsimp;omega))
  exact fun h=>False.elim (h (Finset.mem_antidiagonal.mpr (by dsimp;omega)))
-
 private theorem grid8448 (u:Axis S 0 512 0 (512*0) 1536) (v:Axis S 0 0 3 0 4096)
   (w:Axis S 0 0 24 0 8448) (lim:504≤S.ℓ):Cut S 316:=by
  apply grid u v w 93 2 1 255 504 _ (by decide) lim
@@ -1993,7 +1918,6 @@ private theorem grid8448 (u:Axis S 0 512 0 (512*0) 1536) (v:Axis S 0 0 3 0 4096)
   ext<;>dsimp only<;>omega
  ·decide
  ·decide
-
 theorem cut73_70 (η:BF64 →+* F)
  (f:Frame S 512 4096 (linear η high7) (linear η low7) p)
  (e:S.e.natDegree=0) (dp:p.natDegree=3):Cut S 316:=by
@@ -2006,13 +1930,13 @@ theorem cut73_70 (η:BF64 →+* F)
  have sx:∀ j,1024<j→S.U.coeff j≠0→j=1536:=by
   intro j hj ne
   have b:=le_natDegree_of_ne_zero ne
-  have :=ubit f e (i:=9) (by decide) (by omega) ne
+  have:=ubit f e (i:=9) (by decide) (by omega) ne
   omega
  have sy:∀ j,2048<j→S.J.coeff j≠0→j=4096:=by
   intro j hj ne
   have b:=le_natDegree_of_ne_zero ne
   have h:=jbit f e (sparse_linear η high7) (by omega) ne
-  have :=powerWindow j (by omega) (by omega) h
+  have:=powerWindow j (by omega) (by omega) h
   omega
  have hy:S.J.coeff 256≠0:=by
   apply jhit f e (by omega)
@@ -2075,13 +1999,12 @@ theorem cut73_70 (η:BF64 →+* F)
   exact t4 j hj nz
  obtain ⟨_,u70⟩:=f.axes e (T:=1536) (c:=3) (by omega) (by omega)
  exact grid8448 u70 (axis py dy (by decide)) (axis p4 dv (by decide)) (by rw[f.len];decide)
-
 private theorem peel76 {x y:F[X]} {D:ℕ} {B:ℕ→Prop}
  (px:Packed S 0 0 18 x) (py:Packed S 0 0 18 y)
  (dy:y.natDegree=D) (hi:8448<D)
  (tx:∀ j,8448<j→x.coeff j≠0→j=D∨B j)
  (ty:∀ j,8448≤j→y.coeff j≠0→j=D∨(8448<j∧B j)) (hit:x.coeff 8448≠0):
- ∃ v:F[X],Packed S 0 0 18 v ∧ v.coeff 8448≠0 ∧ ∀ j,8448<j→v.coeff j≠0→B j:=by
+ ∃ v:F[X],Packed S 0 0 18 v∧v.coeff 8448≠0∧∀ j,8448<j→v.coeff j≠0→B j:=by
  obtain ⟨z,cancel⟩:=trim (topHit dy (by omega)) x
  refine ⟨x+C z*y,px.add (py.scale z),?_,?_⟩
  ·have z0:y.coeff 8448=0:=by by_contra n;have:=ty 8448 (by decide) n;omega
@@ -2092,7 +2015,6 @@ private theorem peel76 {x y:F[X]} {D:ℕ} {B:ℕ→Prop}
  ·rw[coeff_add,coeff_C_mul,z0,mul_zero,add_zero] at nz
   exact (tx j ho nz).resolve_left nd
  exact ((ty j ho.le z0).resolve_left nd).2
-
 theorem cut76_70 (η:BF64 →+* F)
  (f:Frame S 512 4096 (linear η high7) (linear η low7) p)
  (e:S.e.natDegree=0) (dp:p.natDegree=6):Cut S 570:=by
@@ -2105,13 +2027,13 @@ theorem cut76_70 (η:BF64 →+* F)
  have sx:∀ j,2560<j→S.U.coeff j≠0→j=3072:=by
   intro j hj ne
   have b:=le_natDegree_of_ne_zero ne
-  have :=ubit f e (i:=9) (by decide) (by omega) ne
+  have:=ubit f e (i:=9) (by decide) (by omega) ne
   omega
  have sy:∀ j,2048<j→S.J.coeff j≠0→j=4096:=by
   intro j hj ne
   have b:=le_natDegree_of_ne_zero ne
   have h:=jbit f e (sparse_linear η high7) (by omega) ne
-  have :=powerWindow j (by omega) (by omega) h
+  have:=powerWindow j (by omega) (by omega) h
   omega
  have hy:S.J.coeff 256≠0:=by
   apply jhit f e (by omega)
@@ -2209,7 +2131,6 @@ theorem cut76_70 (η:BF64 →+* F)
    ext<;>dsimp only<;>omega
   ·decide
   ·decide
-
 theorem cut74 (η:BF64 →+* F)
   (f:Frame S 512 4096 (linear η high7) (linear η low7) p)
   (e:S.e.natDegree=0) (dp:p.natDegree=4) (nz:p.coeff 3≠0):Cut S 550:=by
@@ -2223,20 +2144,20 @@ theorem cut74 (η:BF64 →+* F)
   intro j hj ne
   have b:=le_natDegree_of_ne_zero ne
   have h:=jbit f e (sparse_linear η high7) (by omega) ne
-  have :=powerWindow j (by omega) (by omega) h
+  have:=powerWindow j (by omega) (by omega) h
   omega
  have lo:(linear η low7).natDegree≤256:=linear_degree_le η _ 8 (by decide)
  have sx:∀ j,1536<j→S.U.coeff j≠0→j=2048:=by
   intro j hj ne
   have b:=le_natDegree_of_ne_zero ne
-  have :=ubit f e (i:=9) (by decide) (by omega) ne
+  have:=ubit f e (i:=9) (by decide) (by omega) ne
   omega
  have hit:S.U.coeff 1536≠0:=uhit f e (i:=9) (by decide) (by omega) nz
  have sxx:∀ j,2048<j→(S.U^2).coeff j≠0→j=3072∨j=4096:=by
   intro j hj ne
   obtain ⟨k,hk,nk⟩:=support_pow S.U 1 j ne
   have b:=le_natDegree_of_ne_zero nk
-  have :=ubit f e (i:=9) (by decide) (by omega) nk
+  have:=ubit f e (i:=9) (by decide) (by omega) nk
   omega
  have hit2:(S.U^2).coeff 3072≠0:=powHit S.U 1536 1 hit
  obtain ⟨v,dv,pv,sv⟩:=make3072 dy sq (x.pow 2) y sxx sy hit2

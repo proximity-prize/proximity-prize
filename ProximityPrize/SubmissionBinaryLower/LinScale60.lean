@@ -82,9 +82,9 @@ theorem pair_congr {z y:K} (a:p.Kept z) (b:p.Kept y):
    (dvd_mul_of_dvd_right b.hit (p.xh z))
  convert dvd_sub v d using 1
  unfold pair
- linear_combination  (p.xh y*a.M+p.xh z*b.M)*CharTwo.two_eq_zero (R:=K[X])
+ linear_combination (p.xh y*a.M+p.xh z*b.M)*CharTwo.two_eq_zero (R:=K[X])
 theorem pair_solve {z y:K} (a:p.Kept z) (b:p.Kept y):
-  ∃Q:K[X],p.pair a b=f.H*Q ∧
+  ∃Q:K[X],p.pair a b=f.H*Q∧
    f.H∣(p.r z*Q+(p.xh z).derivative*j.h y*p.ofs z y)+p.g*p.d z y*f.msg z:=by
  have e:=p.pair_congr a b
  obtain ⟨Q,eq⟩:=(dvd_add_left (dvd_mul_right f.H _)).mp
@@ -102,20 +102,16 @@ theorem pair_solve {z y:K} (a:p.Kept z) (b:p.Kept y):
    CharTwo.two_eq_zero (R:=K[X])
 end
 section
-/-- The two differentiated terms cancel the derivative of the shared
-factor in characteristic two, including along the contact grid. -/
 private theorem combine66 (U V R:K[X]):
  R*(U*V).derivative+(U*R).derivative*V=U*(V*R).derivative:=by
  simp only [derivative_mul]
  linear_combination (U.derivative*V*R)*CharTwo.two_eq_zero (R:=K[X])
-
 private theorem flat66 {D H B:K[X]} (dh:D∣H) (db:D∣B) (P:K[X]):
  D^2∣(H*B*P).derivative:=by
  obtain ⟨h,rfl⟩:=dh
  obtain ⟨b,rfl⟩:=db
- rw[show D*h*(D*b)*P=D^2*(h*b*P) by ring,derivative_mul,show (D^2).derivative=0 by rw[derivative_pow]; simp [CharTwo.two_eq_zero],zero_mul,zero_add]
+ rw[show D*h*(D*b)*P=D^2*(h*b*P) by ring,derivative_mul,show (D^2).derivative=0 by rw[derivative_pow];simp [CharTwo.two_eq_zero],zero_mul,zero_add]
  exact dvd_mul_right _ _
-
 private theorem overlap66 {H B M N U V F G Q R S O:K[X]}
  (a:H^2∣M+(H*B*F).derivative) (b:H^2∣N+(H*B*G).derivative)
  (eq:B*V*S*M+B*U*R*N+(H*(B*U)*(B*V)*O).derivative=H*Q)
@@ -131,7 +127,6 @@ private theorem overlap66 {H B M N U V F G Q R S O:K[X]}
  rw[eq1,combine66,show H*(B*V)*O*R=H*B*(V*O*R) by ring]
  exact dvd_add (mul_dvd_mul_left _ (dvd_add (dvd_mul_of_dvd_right mm _) (dvd_mul_of_dvd_right nn _)))
   (mul_dvd_mul (dvd_mul_right _ _) (flat66 dh db _))
-
 theorem pair_kill (hard:f.Hard) {z y:K} (a:p.Kept z) (b:p.Kept y) (same:(p.r z).natDegree=(p.r y).natDegree)
  (less:(j.h y).natDegree≤(j.h z).natDegree)
  (B u v:K[X]) (eu:j.h z=B*u) (ev:j.h y=B*v) (cop:IsCoprime u (Ndom*p.q0)):
@@ -293,7 +288,7 @@ theorem tri_degree (z y t:K) (hz:p.Good z) (hy:p.Good y) (ht:p.Good t)
  rw[natDegree_pow,natDegree_pow,natDegree_pow] at td
  apply lt_of_le_of_lt td
  have rem {a:K} (ha:p.Good a) (ea:j.h a=A*u a) (ca:IsCoprime (u a) (Ndom*p.q0)):
-    p.L.natDegree+A.natDegree+(u a).natDegree+(p.r a).natDegree+627936≤f.H.natDegree ∧
+    p.L.natDegree+A.natDegree+(u a).natDegree+(p.r a).natDegree+627936≤f.H.natDegree∧
     (u a).natDegree+3*(p.r a).natDegree≤302535:=by
   have n:=j.hn a ha.mem
   rw[ea] at n
@@ -525,7 +520,7 @@ theorem core_dvd {F:Type*} [Field F] (a:F[X]):core47 a∣a:=
   EuclideanDomain.gcd_dvd_left _ _
 def pi (z:K):=core47 (f.a z)
 theorem hfund53 (wide:f.Wider) {z:K} (hz:p.Good z):
-  (pi (f:=f) z).natDegree+f.low51≤106850 ∧
+  (pi (f:=f) z).natDegree+f.low51≤106850∧
   2*(j.h z).natDegree+2*(p.r z).natDegree+3*(pi (f:=f) z).natDegree≤674639:=by
  have:=deggcd47 _ (f.an z hz.mem)
  have:=wide z hz.mem

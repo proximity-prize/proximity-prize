@@ -31,7 +31,7 @@ private theorem primitive_coprime_fraction {d:K[X][X]}
   have factor:=congrArg (Polynomial.map j)
    (eq_C_content_mul_primPart (IsLocalization.integerNormalization (nonZeroDivisors K[X]) p))
   rw[eq,Polynomial.map_mul,Polynomial.map_C] at factor
-  have d₀:P.map j∣C (j c)*p:=by rw[factor]; exact dvd_mul_left _ _
+  have d₀:P.map j∣C (j c)*p:=by rw[factor];exact dvd_mul_left _ _
   exact (isUnit_C.mpr (isUnit_iff_ne_zero.mpr cn')).dvd_mul_left.mp d₀
  have Pprim:P.IsPrimitive:=isPrimitive_primPart _
  have d₀:P∣d:=Pprim.dvd_of_fraction_map_dvd_fraction_map (K:=J) (pd.trans hd)
@@ -61,8 +61,8 @@ private theorem natDegree_reduced_specialization (a d:K[X][X]) (red:IsReduced a 
  let j:=evalRingHom z
  let a':=a.map j
  let d':=d.map j
- have aN:a'≠0:=leadingCoeff_ne_zero.mp (by rw[leadingCoeff_map_of_leadingCoeff_ne_zero _ an]; exact an)
- have dN:d'≠0:=leadingCoeff_ne_zero.mp (by rw[leadingCoeff_map_of_leadingCoeff_ne_zero _ dn]; exact dn)
+ have aN:a'≠0:=leadingCoeff_ne_zero.mp (by rw[leadingCoeff_map_of_leadingCoeff_ne_zero _ an];exact an)
+ have dN:d'≠0:=leadingCoeff_ne_zero.mp (by rw[leadingCoeff_map_of_leadingCoeff_ne_zero _ dn];exact dn)
  have dd:d'.natDegree=d.natDegree:=natDegree_map_of_leadingCoeff_ne_zero j dn
  have de:d'.derivative.natDegree=d.derivative.natDegree:=by
   rw[derivative_map]
@@ -77,14 +77,14 @@ private theorem natDegree_reduced_specialization (a d:K[X][X]) (red:IsReduced a 
  have aa:a'=g.map j*d':=by simpa [a',d',Polynomial.map_mul] using congrArg (Polynomial.map j) ga
  have ae:a'.derivative=g.map j*d'.derivative:=by
   simpa [a',d',derivative_map,Polynomial.map_mul] using congrArg (Polynomial.map j) gd
- have rel:d'*a'.derivative=d'.derivative*a':=by rw[ae,aa]; ring
+ have rel:d'*a'.derivative=d'.derivative*a':=by rw[ae,aa];ring
  obtain ⟨pN,rel'⟩:=denominator_nonzero_and_relation a' aN
  have e:denominator a' * d'.derivative=(denominator a').derivative*d':=by
   apply mul_left_cancel₀ aN
   calc
-   _=denominator a'*(d'*a'.derivative):=by rw[rel]; ring
+   _=denominator a'*(d'*a'.derivative):=by rw[rel];ring
    _=_:=by linear_combination d'*rel'
- have dp:d'∣denominator a':=cp.dvd_of_dvd_mul_right (by rw[e]; exact dvd_mul_left _ _)
+ have dp:d'∣denominator a':=cp.dvd_of_dvd_mul_right (by rw[e];exact dvd_mul_left _ _)
  have pc:=reduced_coprime a' aN
  have divis:denominator a'∣(denominator a').derivative*d':=by
   rw[←e]
@@ -93,8 +93,8 @@ private theorem natDegree_reduced_specialization (a d:K[X][X]) (red:IsReduced a 
  exact (le_antisymm (natDegree_le_of_dvd pd dN) (natDegree_le_of_dvd dp pN)).trans dd
 theorem reduced_denominator_stable (a d:K[X][X]) (an:a≠0) (red:IsReduced a d)
   (h:ℕ) (ha:∀ i,(a.coeff i).natDegree≤ h) (hd:∀ i,(d.coeff i).natDegree≤ h) :
-  ∃ E:Finset K,E.card≤(2*d.natDegree+3)*h ∧
-   ∀ z∉E,a.map (evalRingHom z)≠0 ∧
+  ∃ E:Finset K,E.card≤(2*d.natDegree+3)*h∧
+   ∀ z∉E,a.map (evalRingHom z)≠0∧
     (denominator (a.map (evalRingHom z))).natDegree=d.natDegree:=by
  classical
  have lc:=ha a.natDegree
@@ -109,7 +109,7 @@ theorem reduced_denominator_stable (a d:K[X][X]) (an:a≠0) (red:IsReduced a d)
   have az:a.leadingCoeff.eval z≠0:=fun zz =>
    hz (Multiset.mem_toFinset.mpr ((mem_roots lcn).mpr zz))
   have ann:a.map (evalRingHom z)≠0:=leadingCoeff_ne_zero.mp
-   (by rw[leadingCoeff_map_of_leadingCoeff_ne_zero _ az]; exact az)
+   (by rw[leadingCoeff_map_of_leadingCoeff_ne_zero _ az];exact az)
   have d0:d.derivative=0:=by
    rw[eq_C_of_natDegree_eq_zero zero,derivative_C]
   obtain ⟨g,gn,ga,gd⟩:=red.2.2
@@ -131,12 +131,12 @@ theorem reduced_denominator_stable (a d:K[X][X]) (an:a≠0) (red:IsReduced a d)
  let F:=a.leadingCoeff*d.leadingCoeff*d.derivative.leadingCoeff*R
  have dn:=red.1
  have rn:R≠0:=specialization_resultant_ne_zero dn red.2.1
- have fn:F≠0 :=
+ have fn:F≠0:=
   mul_ne_zero (mul_ne_zero (mul_ne_zero lcn (leadingCoeff_ne_zero.mpr dn))
    (leadingCoeff_ne_zero.mpr ddn)) rn
  have hd' (i:ℕ):(d.derivative.coeff i).natDegree≤ h:=by
   rw[coeff_derivative]
-  exact natDegree_mul_le.trans (by simp[natDegree_natCast]; exact hd _)
+  exact natDegree_mul_le.trans (by simp[natDegree_natCast];exact hd _)
  have rh:R.natDegree≤(2*d.natDegree)*h:=by
   have b (p:K[X][X]) (hp:∀ i,(p.coeff i).natDegree≤ h) :
     B6401KerD2.wdegBi 0 p≤ h:=by
@@ -166,7 +166,7 @@ theorem reduced_denominator_stable (a d:K[X][X]) (an:a≠0) (red:IsReduced a d)
  have ne:F.eval z≠0:=fun zz => hz (Multiset.mem_toFinset.mpr ((mem_roots fn).mpr zz))
  simp only[F,eval_mul,mul_ne_zero_iff] at ne
  have az:a.map (evalRingHom z)≠0:=leadingCoeff_ne_zero.mp
-  (by rw[leadingCoeff_map_of_leadingCoeff_ne_zero _ ne.1.1.1]; exact ne.1.1.1)
+  (by rw[leadingCoeff_map_of_leadingCoeff_ne_zero _ ne.1.1.1];exact ne.1.1.1)
  exact ⟨az,natDegree_reduced_specialization a d red z ne.1.1.1 ne.1.1.2 ne.1.2 ne.2⟩
 end Specialization
 end ProximityPrize.SubmissionBinaryLower.B6407ZeroP0P64
@@ -205,8 +205,8 @@ private theorem exception_bound (t q:ℕ) (ht:t≤421126) :
  exact Nat.mul_le_mul_right q (by omega:(2*t+3)*106≤100000000)
 theorem stable_denominator_small {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q)
   (weightHi:f.WF≤5664000) (height:mixed q f.F<106*q) :
-  ∃ (den:K[X][X]) (E:Finset K),IsReduced ((f.F.coeff 1).coeff 4) den ∧
-   E.card≤100000000*q ∧
+  ∃ (den:K[X][X]) (E:Finset K),IsReduced ((f.F.coeff 1).coeff 4) den∧
+   E.card≤100000000*q∧
    ∀ z∉E,∀ (P:K[X]) (Az:Finset I),∀ d:NativeAt f z P Az,
     (denominator (d.D.gj 2)).natDegree=den.natDegree:=by
  let a:=(f.F.coeff 1).coeff 4
@@ -244,7 +244,7 @@ theorem NativeAt.middle_specialization {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ 
   rfl
  rw[←even,eq]
  simp only[evalZContact,Polynomial.coeff_map,Polynomial.coe_mapRingHom]
-def MiddleStable {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q) (z:K):Prop :=
+def MiddleStable {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q) (z:K):Prop:=
  (((f.F.coeff 1).coeff 2).map (evalRingHom z)=0) → (f.F.coeff 1).coeff 2=0
 theorem stable_middle {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q)
   (height:mixed q f.F≤106*q) :
@@ -268,7 +268,7 @@ theorem stable_middle {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q)
 theorem NativeAt.generic_middle_zero {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
   {z:K} {P:K[X]} {Az:Finset I} (n:NativeAt f z P Az)
   (clean:MiddleStable f z) (zero:n.D.gj 1=0) :
-  (f.F.coeff 1).coeff 2=0 :=
+  (f.F.coeff 1).coeff 2=0:=
  clean (n.middle_specialization.symm.trans zero)
 end ProximityPrize.SubmissionBinaryLower.B6407NativeLabelAssembly
 end
@@ -307,7 +307,7 @@ private theorem derivative_free_shape (F:ContactPoly (Polynomial K)) (slope:F.na
   (inv:contactDeriv F=0) :
   (F.coeff 1).derivative=0∧(F.coeff 0).derivative=dXBi (F.coeff 1):=by
  have f2:F.coeff 2=0:=coeff_eq_zero_of_natDegree_lt (by omega)
- have z:dXBi (0:BiPoly (Polynomial K))=0:=by ext j a; simp[coeff_dXBi]
+ have z:dXBi (0:BiPoly (Polynomial K))=0:=by ext j a;simp[coeff_dXBi]
  constructor
  ·have h:=congrArg (fun g:ContactPoly (Polynomial K) => g.coeff 2) inv
   simpa [coeff_contactDeriv,f2,z] using h
@@ -338,7 +338,7 @@ private theorem shifted_quartic (x:K) (y:K[X]) (p:BiPoly (Polynomial K))
  have t:(X+C y:K[X][X])^4=X^4+(C y)^4:=by
   rw[show (4:ℕ)=2*2 by decide,pow_mul,add_pow_char _ _ 2,add_pow_char _ _ 2,←pow_mul,←pow_mul]
  calc
-  ordinateHom x y p=ordinateHom x y (C (p.coeff 0)+C (p.coeff 4)*X^4) :=
+  ordinateHom x y p=ordinateHom x y (C (p.coeff 0)+C (p.coeff 4)*X^4):=
    congrArg (ordinateHom x y) form
   _=_:=by
    unfold ordinateHom
@@ -360,9 +360,9 @@ private theorem shifted_free_cubic (F:ContactPoly (Polynomial K)) (x:K) (y:K[X])
   have h:=congrArg (fun p:BiPoly (Polynomial K) => p.coeff j) form
   rw[C_mul_X_pow_eq_monomial] at h
   by_cases a:j=0
-  ·subst j; simp
+  ·subst j;simp
   by_cases b:j=4
-  ·subst j; simp
+  ·subst j;simp
   ·simp[a,b,show 4≠j from Ne.symm b] at h
    simp[h,coeff_C,a,b,show 4≠j from Ne.symm b]
  have ds:(ordinateHom x y (F.coeff 0)).derivative=ordinateHom x y ((F.coeff 0).derivative):=by
@@ -379,7 +379,7 @@ private theorem shifted_free_cubic (F:ContactPoly (Polynomial K)) (x:K) (y:K[X])
 theorem exceptional_two_of_zero_middle {u₀ u₁:I→ K} {q H:ℕ} (f:Model u₀ u₁ q)
   (height:mixed q f.F≤ H) (mid:(f.F.coeff 1).coeff 2=0) (i:I)
   (two:f.k i=2) (exception:exceptional f i) :
-  ∃ L:Fibre K,L≠0∧Bounds L 0 1 H ∧
+  ∃ L:Fibre K,L≠0∧Bounds L 0 1 H∧
    (localized (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) f.fc).coeff 0=(X:Fibre K)^4*L:=by
  let x:=BinaryIRSProfile.domain i
  let y:=linePow u₀ u₁ q i
@@ -436,7 +436,7 @@ open B6407GateOrdinary (fit_counts_sum forced_a3)
 open scoped Classical BigOperators
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
-noncomputable def finiteOnes {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q) (marks:Bool:=true):Finset I :=
+noncomputable def finiteOnes {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q) (marks:Bool:=true):Finset I:=
  if marks then Finset.univ.filter (fun i => f.k i=1∧exceptional f i) else ∅
 theorem finiteOnes_spec {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q} {marks:Bool}
   {i:I} (hit:i∈finiteOnes f marks):f.k i=1∧exceptional f i:=by
@@ -471,7 +471,7 @@ open B6402HardFactor B6407LabelFibre
 open scoped Classical
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
-noncomputable def regularOnes {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q):Finset I :=
+noncomputable def regularOnes {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q):Finset I:=
  Finset.univ.filter (fun i => f.k i=1∧¬exceptional f i)
 theorem regular_one_count {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q) :
   (regularOnes f).card=B6407GateOrdinary.count f.k 1-(B6407BetaMarked.finiteOnes f).card:=by
@@ -509,24 +509,24 @@ structure Plan where
  v:ℕ
  tilt:ℕ
 def Plan.base (p:Plan):ℕ:=p.m-p.b
-noncomputable def regularSites {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q):Finset I :=
+noncomputable def regularSites {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q):Finset I:=
  Finset.univ.filter fun i => (f.k i=1∨f.k i=2)∧¬exceptional f i
-noncomputable def exceptionalSites {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q):Finset I :=
+noncomputable def exceptionalSites {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q):Finset I:=
  Finset.univ.filter fun i => (f.k i=1∨f.k i=2)∧exceptional f i
-noncomputable def ex1 {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q):Finset I :=
+noncomputable def ex1 {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q):Finset I:=
  Finset.univ.filter fun i => f.k i=1∧exceptional f i
-noncomputable def ex2 {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q):Finset I :=
+noncomputable def ex2 {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q):Finset I:=
  Finset.univ.filter fun i => f.k i=2∧exceptional f i
-noncomputable def missed {u₀ u₁:I→ K} {q:ℕ} (p:Plan) (f:Model u₀ u₁ q) (i:I):ℕ :=
+noncomputable def missed {u₀ u₁:I→ K} {q:ℕ} (p:Plan) (f:Model u₀ u₁ q) (i:I):ℕ:=
  if f.k i=1 then (if exceptional f i then p.u else p.r)
  else if f.k i=2 then (if exceptional f i then p.v else p.b) else 0
-noncomputable def primary {u₀ u₁:I→ K} {q:ℕ} (p:Plan) (f:Model u₀ u₁ q) (i:I):ℕ :=
+noncomputable def primary {u₀ u₁:I→ K} {q:ℕ} (p:Plan) (f:Model u₀ u₁ q) (i:I):ℕ:=
  (p.base+(4-2*f.k i)*p.tilt)+missed p f i+(if f.k i=3 then p.b+p.boost else 0)
-noncomputable def primaryTest {u₀ u₁:I→ K} {q:ℕ} (p:Plan) (f:Model u₀ u₁ q) (i:I):ℕ :=
+noncomputable def primaryTest {u₀ u₁:I→ K} {q:ℕ} (p:Plan) (f:Model u₀ u₁ q) (i:I):ℕ:=
  primary p f i-(if f.k i=1 then p.s else 0)
-noncomputable def tailDegree {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q) (i:I):ℕ :=
+noncomputable def tailDegree {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q) (i:I):ℕ:=
  if f.k i=1 then 4 else 1
-noncomputable def tailPower {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q) (i:I):ℕ :=
+noncomputable def tailPower {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q) (i:I):ℕ:=
  if f.k i=1 then 1 else 4
 theorem missed_site {u₀ u₁:I→ K} {q:ℕ} (p:Plan) (f:Model u₀ u₁ q) (i:I)
   (n:missed p f i≠0):i∈regularSites f∨i∈exceptionalSites f:=by
@@ -561,7 +561,7 @@ theorem missed_sum_r0 {u₀ u₁:I→ K} {q:ℕ} (p:Plan) (hr:p.r=0) (f:Model u�
    ·simp[missed,hr,h1,h2]
  calc
   (∑ i,missed p f i)
-   = ∑ i,((if i∈regular f then p.b else 0)+(if i∈ex1 f then p.u else 0)+(if i∈ex2 f then p.v else 0)) :=
+   = ∑ i,((if i∈regular f then p.b else 0)+(if i∈ex1 f then p.u else 0)+(if i∈ex2 f then p.v else 0)):=
     Finset.sum_congr rfl fun i _ => pt i
   _=(∑ i,if i∈regular f then p.b else 0)+(∑ i,if i∈ex1 f then p.u else 0) +
     (∑ i,if i∈ex2 f then p.v else 0):=by
@@ -595,8 +595,6 @@ private theorem sum_ite_inter_card {J:Type} [DecidableEq J] (A B:Finset J) (hBA:
  classical
  rw[← Finset.sum_filter,Finset.filter_mem_eq_inter,Finset.inter_eq_right.mpr hBA,
   Finset.sum_const,nsmul_eq_mul,mul_comm]
-/-- A tilt transfers degree from the gap coefficient to the agreement and
-triple coefficients. The adjustment is exact at all four possible orders. -/
 theorem order_sum_zm {u₀ u₁:I→ K} {q:ℕ} (p:Plan)
   (hboost:p.boost=0) (hr:p.r=0)
   {f:Model u₀ u₁ q} {z:K} {P:K[X]} {Az:Finset I}
@@ -655,7 +653,7 @@ noncomputable def nativeResMap6411 (F:ContactPoly (Polynomial K)) :
  map_smul' c u:=by
   rw[source_smul]
   simp only[resultant_deg1_char2,cC,coeff_C_mul,mul_assoc,←Finset.mul_sum]
-  rw[Algebra.smul_def]; rfl
+  rw[Algebra.smul_def];rfl
 end
 section
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
@@ -697,12 +695,12 @@ theorem cleared_from_exterior6411 {w W WF s q T H J:ℕ}
    (X:Fibre K)^(er r)*L r)
   (exTests:∀ r,remainderConditions (localized (x (ex r)) (y (ex r)) fc)
    ((X:Fibre K)^(er r)) (L r) (be r) (B6402ExceptionalInterpolation.localSource (x (ex r)) (y (ex r)) u)) :
-  ∃ (Q':BiPoly (Polynomial K)) (excluded:Finset K),Q'≠0∧Q'.natDegree≤ J+4*s ∧
-   excluded.card≤ Fintype.card R*H ∧
-   (∀ j a,((Q'.coeff j).coeff a).natDegree≤ T+s*H) ∧
-   weightedSupportDegree Q' w+2*depth*regularSites.card≤ old+s*(WF-(w-1)) ∧
+  ∃ (Q':BiPoly (Polynomial K)) (excluded:Finset K),Q'≠0∧Q'.natDegree≤ J+4*s∧
+   excluded.card≤ Fintype.card R*H∧
+   (∀ j a,((Q'.coeff j).coeff a).natDegree≤ T+s*H)∧
+   weightedSupportDegree Q' w+2*depth*regularSites.card≤ old+s*(WF-(w-1))∧
    (∀ i,resultantOrder (m i) (k i) s≤
-    lineOrd Q' (x i) (y i)+(if i∈regularSites then 2*depth else 0)) ∧
+    lineOrd Q' (x i) (y i)+(if i∈regularSites then 2*depth else 0))∧
    ∀ z∉excluded,∀ (P:K[X]) (fits:Finset I),P.natDegree≤ w → evalContact (evalZContact F z) P=0 →
     (∀ i,i∈fits↔P.eval (x i)=(y i).eval z) →
     IsCoprime rho (((evalZContact F z).coeff 1).eval P) →
@@ -713,7 +711,7 @@ theorem cleared_from_exterior6411 {w W WF s q T H J:ℕ}
  let Q:=resultant F G 1 s
  have hw0:0< w:=by omega
  obtain ⟨Gi,Gs,Gw,Gz⟩:=source_bounds hw0 u
- have Ftop:F.coeff 1≠0:=by rw[←slope,coeff_natDegree]; exact leadingCoeff_ne_zero.mpr irr.ne_zero
+ have Ftop:F.coeff 1≠0:=by rw[←slope,coeff_natDegree];exact leadingCoeff_ne_zero.mpr irr.ne_zero
  have ordR (i:I):OrdGE Q (x i) (y i) (resultantOrder (m i) (k i) s):=by
   change OrdGE (resultant F G 1 s) (x i) (y i) _
   rw[heq]

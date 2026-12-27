@@ -21,9 +21,9 @@ variable {A:NativeAlphaData s p q R T}
 variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
 private theorem order_lift72 (x:L) {a b c P Q Z₀ J₀:EL}
  (an:a≠0) (qn:Q≠0) (jn:J₀≠0) (ha:ord x a=3) (hb:1≤ord x b)
- (hc:c=0 ∨ 3≤ord x c) (hq:ord x Q=7) (hj:ord x J₀=8)
+ (hc:c=0∨3≤ord x c) (hq:ord x Q=7) (hj:ord x J₀=8)
  (rel:a*Z₀^2=b*P^2+c*Q^2) (det:P^2+J₀^2=Q*Z₀):
- P=0 ∨ 6≤ord x P:=by
+ P=0∨6≤ord x P:=by
  by_cases pn:P=0
  ·exact .inl pn
  right
@@ -59,8 +59,8 @@ theorem shiftRr71M (data:A.TerminalData B r) (input:NativeInputs A r)
  let Q:=ext (planeMap q)
  let R0:=ext R
  let c:=ext (planeMap (C A.gamma))
- let rem:= a*V + (M/Q)*(c*a*R0)^2
- rem=0 ∨ 2≤ord x rem:=by
+ let rem:=a*V+(M/Q)*(c*a*R0)^2
+ rem=0∨2≤ord x rem:=by
  intro M V a Q R0 c rem
  let y:=C (D.y i)
  let P:=ext (planeMap (p+q*y))
@@ -77,7 +77,7 @@ theorem shiftRr71M (data:A.TerminalData B r) (input:NativeInputs A r)
  have jn:J₀≠0:=mul_ne_zero mn kn
  have hj:ord x J₀=8:=by
   rw[ord_mul x mn kn,hk,square_polar_order_locator x ⟨i,atNode⟩];decide
- have dc:ext (planeMap d)=0 ∨ 3≤ord x (ext (planeMap d)):=by
+ have dc:ext (planeMap d)=0∨3≤ord x (ext (planeMap d)):=by
   by_cases dn:d=0
   ·left;rw[dn,map_zero,map_zero]
   right
@@ -103,7 +103,7 @@ theorem shiftRr71M (data:A.TerminalData B r) (input:NativeInputs A r)
   unfold rem V P
   rw[A.line]
   simp only[map_add,map_mul,map_div₀,map_pow]
-  change a * (ext (planeMap p)/Q+c^2*M*a*R0^2/Q+ext (planeMap y))+
+  change a*(ext (planeMap p)/Q+c^2*M*a*R0^2/Q+ext (planeMap y))+
    M/Q*(c*a*R0)^2=a*(ext (planeMap p)+Q*ext (planeMap y))/Q
   field_simp[qn]
   linear_combination M*(c*a*R0)^2*CharTwo.two_eq_zero (R:=EL)

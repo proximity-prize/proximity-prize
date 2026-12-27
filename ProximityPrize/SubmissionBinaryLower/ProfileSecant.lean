@@ -2,8 +2,6 @@ import ProximityPrize.SubmissionBinaryLower.B6401Params
 import ProximityPrize.SubmissionBinaryLower.B6401ContactKerD
 set_option linter.all false
 set_option Elab.async false
-/-! The secant bound with the actual missed-site spatial weight W. Adapted
-from the quotient concavity argument in the promoted 6401 proof. -/
 namespace ProximityPrize.SubmissionBinaryLower.B6402ProfileSecant
 open B6401Params B6401ContactKerD
 open scoped BigOperators

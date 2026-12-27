@@ -47,7 +47,7 @@ theorem first_finite6430 {D:KerD45Data} {s:KerD45Syzygy D}
   (Rn:R≠0) (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
   (Cn:A.discriminant≠0) (cap: ∀ i,D.k i≤3)
-  (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+  (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
   (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<520856)
   (On:rationalOdd (nativeBetaCoefficient D)≠0):
@@ -56,13 +56,13 @@ theorem first_finite6430 {D:KerD45Data} {s:KerD45Syzygy D}
    4*spatialDegree (planeMap q*nativeShiftedQuotient s q r) +
    4*spatialDegree (nativeDeterminantValue p q r)+2*spatialDegree A.P +
     4*spatialDegree A.discriminant+17*((D.n0+D.n1:ℕ):ℤ)-16*(D.n3:ℤ) +
-     ((D.gj 2).natDegree:ℤ) ∧
+     ((D.gj 2).natDegree:ℤ)∧
   19*(1048576+spatialDegree (rationalOdd (nativeBetaCoefficient D))) +
    11*spatialDegree A.layer.next+7*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ) ≤
    19*spatialDegree (planeMap q*nativeShiftedQuotient s q r) +
    19*spatialDegree (nativeDeterminantValue p q r)+5*spatialDegree A.P +
     28*spatialDegree A.discriminant+87*((D.n0+D.n1:ℕ):ℤ)-8*(D.n1:ℤ)-76*(D.n3:ℤ) +
-     7*((D.gj 2).natDegree:ℤ) ∧
+     7*((D.gj 2).natDegree:ℤ)∧
   4*(1048576+spatialDegree (rationalOdd (nativeBetaCoefficient D))) +
    2*spatialDegree A.layer.next+((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ) ≤
    4*spatialDegree (planeMap q*nativeShiftedQuotient s q r) +
@@ -160,8 +160,6 @@ private theorem first_project {t l n0 n1 n3 z a h k e eps phi rho d1 dy dp fo dc
   (hsp:2*(a+rho+fo-d1-dy)≤t-2∨4*(a+rho+fo-d1-dy)≤2*(a+t-phi)-eps-7)
   (hfp:2*(dp+rho)≤2*dy+t-4∨4*(dp+rho)≤4*dy+2*(h+t-phi)-eps-7):
   281528*1000000≤1000000*t+2244772*n0+1122289*n1-1101832*n3-109671*z:=by
- -- The two companion bounds suffice. Eliminate the polar degree separately
- -- before combining the two place inequalities.
  rcases hcomp with hc | hc
  ·linarith only[hn0,hn1,hn3,hl,h2,h3,short46,ha,hh,heps,hk,hphi,hfdeg,hdy,hP,hF,hC,hc]
  have ax:e+eps+7+2*a+4*fo≤4*t+2*d1:=by
@@ -190,7 +188,7 @@ def PlusPaid73 (D:KerD45Data):Prop:=
  286971664732≤1000000*((D.W_F:ℤ)-5242874)+2308008*(D.n0:ℤ)+1153875*(D.n1:ℤ)-
   1087569*(D.n3:ℤ)-89769*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)
 def CubicPaid67 (D:KerD45Data):Prop:=
- 2388*((D.n0:ℤ)+(D.n1:ℤ))+2796*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)≤620832000 ∧
+ 2388*((D.n0:ℤ)+(D.n1:ℤ))+2796*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)≤620832000∧
  281316000000≤1000000*((D.W_F:ℤ)-5242874)+2221727*(D.n0:ℤ)+1110712*(D.n1:ℤ)-
   1106960*(D.n3:ℤ)-110208*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)
 def Line60 (D:KerD45Data):Prop:=
@@ -206,7 +204,7 @@ theorem first_objective6430 {D:KerD45Data} {s:KerD45Syzygy D}
   (gateI:1000*((D.W_F:ℤ)-5242874)+1360*((D.n0+D.n1:ℕ):ℤ)<330350001+1053*(D.n3:ℤ))
   (short46:1000*((D.W_F:ℤ)-5242874)+1300*(2*(D.n0:ℤ)+(D.n1:ℤ))≤315865000+1197*(D.n3:ℤ))
   (cn:A.discriminant≠0) (cap: ∀ i,D.k i≤3)
-  (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+  (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
   (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<520856)
   (On:rationalOdd (nativeBetaCoefficient D)≠0):
@@ -442,8 +440,8 @@ theorem low_representative_square_or_flat_beta {u₀ u₁:I→ K} {seedPower:ℕ
   (S:KerD45Syzygy native.D) (p0:S.P0=0) (bn:native.D.gj 1≠0)
   (cross:B6407NativePlace.ShortCross64 native.D):
   let D:=native.D
-  ∃ p q r:K[X],q≠0∧p^2=(D.gj 2*D.gj 0).derivative ∧
-   q^2=(D.gj 2*D.gj 1).derivative∧r^2=(D.gj 1*D.gj 0).derivative ∧
+  ∃ p q r:K[X],q≠0∧p^2=(D.gj 2*D.gj 0).derivative∧
+   q^2=(D.gj 2*D.gj 1).derivative∧r^2=(D.gj 1*D.gj 0).derivative∧
    ((∃ u:E,nativeBetaCoefficient D=u^2)∨Nonempty (NativeFlatBetaData S p q r)):=by
  obtain ⟨high,width74⟩:=native_representative_beta_gates native ⟨low.gapLo,low.degreeHi,low.orderCap⟩ geometry
  specialize high cross
@@ -483,8 +481,8 @@ theorem stationary60 [ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430.
     ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ))
   (base:Core48 (terminalCoordinates A B r)
     ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ)):
-  FitsBare69 (terminalCoordinates A B r) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ) ∧
-  (Fits60 (terminalCoordinates A B r) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ) ∨ T60.FastRoute73 A B r):=by
+  FitsBare69 (terminalCoordinates A B r) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ)∧
+  (Fits60 (terminalCoordinates A B r) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ)∨T60.FastRoute73 A B r):=by
  have no:¬terminalPrices (terminalCoordinates A B r)
    ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ):=by
   rintro (t|t|t)
@@ -517,7 +515,6 @@ theorem stationary60 [ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430.
  dsimp only at ws
  simp only[natDegree_one,Nat.cast_zero,B6407NativePlace.poleBoost72,Nat.zero_sub,mul_zero] at ws
  exact ⟨caseF128Sp73 (P:=128) (by decide) (by unfold B6430Wall1R.Point39.Levels53;decide) gate base.plain53 route.1 route.2.1 rfl ws,.inr route⟩
-
 theorem stationaryBypass69 [ProximityPrize.SubmissionBinaryLower.T60.MoveProof69] (hp:T60.Bypass69 A B r)
   (gate:StableGuard63 (terminalCoordinates A B r)
     ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ))
@@ -533,8 +530,6 @@ theorem stationaryBypass69 [ProximityPrize.SubmissionBinaryLower.T60.MoveProof69
  exact T60.MoveProof69.fit base gate pay
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 section
-/- Case split adapted from the native positive-band and beta assemblies.
-  The payer is selected separately for each determinant and discriminant branch. -/
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativeLabelAssembly
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params (wY Ndom)
@@ -576,8 +571,8 @@ private theorem fourth_ab_bound47 {D:KerD45Data} {s:KerD45Syzygy D} (ng: ¬ Four
  fourth_ab_arith _ _ _ _ _ D.n_sum_eq_N (fourth_ab_low ng)
 private theorem fourth_ab_make47 {D:KerD45Data} (cross:ShortCross64 D) {s:KerD45Syzygy D}
   (p0:s.P0≠0) (mid:D.gj 1≠0) (ng: ¬ FourthGate47 s)
-  (wronskians:D.gj 1≠0 → ∃ p qWr r:K[X],qWr≠0 ∧
-    p^2=(D.gj 2*D.gj 0).derivative∧qWr^2=(D.gj 2*D.gj 1).derivative ∧
+  (wronskians:D.gj 1≠0 → ∃ p qWr r:K[X],qWr≠0∧
+    p^2=(D.gj 2*D.gj 0).derivative∧qWr^2=(D.gj 2*D.gj 1).derivative∧
     r^2=(D.gj 1*D.gj 0).derivative)
   (obj: ¬ CrossObjective6430 D) (sm:(tags47 D).card≤272093)
   (sh:1000*cost D+1300*(2*D.n0+D.n1)≤315865000+1197*D.n3)
@@ -593,8 +588,8 @@ private theorem formOrAb47 {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
   {z:K} {P:K[X]} {Az:Finset I}
   (window:ResidualWindow f) (gates:Geometry f)
   (d:NativeAt f z P Az) (low:LowRepresentative d) (s:KerD45Syzygy d.D)
-  (wronskians:d.D.gj 1≠0 → ∃ p qWr r:K[X],qWr≠0 ∧
-    p^2=(d.D.gj 2*d.D.gj 0).derivative∧qWr^2=(d.D.gj 2*d.D.gj 1).derivative ∧
+  (wronskians:d.D.gj 1≠0 → ∃ p qWr r:K[X],qWr≠0∧
+    p^2=(d.D.gj 2*d.D.gj 0).derivative∧qWr^2=(d.D.gj 2*d.D.gj 1).derivative∧
     r^2=(d.D.gj 1*d.D.gj 0).derivative)
   (obj: ¬ CrossObjective6430 d.D) (cross:ShortCross64 d.D):
   FourthGate47 s∨AbProto48 s:=by
@@ -1215,7 +1210,7 @@ theorem native_cases6430 [ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6
       by_contra h
       exact obj (eighth_or_paid64 A B r h)
      unfold AlphaTerminalLog6430.eighthGuard64 at ex8
-     have n8 : 0 ≤ AlphaTerminalLog6430.terminalCoordinates A B r 20 := by
+     have n8 : 0 ≤ AlphaTerminalLog6430.terminalCoordinates A B r 20:=by
       simp only [AlphaTerminalLog6430.terminalCoordinates]
       positivity
      linarith only [ex8,n8]
@@ -1243,7 +1238,6 @@ theorem native_cases6430 [ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6
   ·have fit:=AlphaTerminalLog6430.stationary60 input zero nb (by by_contra h;exact obj (eighth_or_paid64 A B r h)) extra65 core
    exact ⟨fit.1,.inl ⟨fit.2,nb⟩⟩
   ·exact ⟨AlphaTerminalLog6430.stationaryBypass69 hp extra65 bare,.inr hp⟩
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativeLabelAssembly
 end
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativeLabelAssembly

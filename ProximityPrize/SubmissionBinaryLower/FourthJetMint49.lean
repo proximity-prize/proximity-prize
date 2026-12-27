@@ -24,7 +24,7 @@ private theorem emb_inj (L:Type) [Field L]:Function.Injective (emb L):=
  (algebraMap (FractionRing L[X]) (Ext L)).injective.comp
   (IsFractionRing.injective L[X] (FractionRing L[X]))
 private theorem valuation_of_X (L:Type) [Field L]:
-  ∃ B:ValuationSubring (Ext L),B.valuation (emb L X)<1 ∧
+  ∃ B:ValuationSubring (Ext L),B.valuation (emb L X)<1∧
    ∀ p:L[X],B.valuation (emb L p)≤1:=by
  let f:=(emb L).rangeRestrict
  have hn: ¬ IsUnit (f X):=by
@@ -37,7 +37,7 @@ private theorem valuation_of_X (L:Type) [Field L]:
   exact congrArg Subtype.val hy
  let I:=Ideal.span ({f X}:Set (emb L).range)
  obtain ⟨B,hA,hB⟩:=I.image_subset_nonunits_valuationSubring (Ideal.span_singleton_ne_top hn)
- refine ⟨B,(B.mem_nonunits_iff).mp (hB ⟨f X,Ideal.subset_span (by simp),rfl⟩), ?_⟩
+ refine ⟨B,(B.mem_nonunits_iff).mp (hB ⟨f X,Ideal.subset_span (by simp),rfl⟩),?_⟩
  exact fun p=> (B.valuation_le_one_iff _).mpr (hA ⟨p,rfl⟩)
 section
 variable {L:Type} [Field L] {Γ:Type*} [LinearOrderedCommGroupWithZero Γ]
@@ -111,7 +111,7 @@ private theorem valuation_fraction (h:v (emb L X)<1)
   exact (pow_ne_zero m ((v.ne_zero_iff).mpr hu)) hv
  have qq:q≠0:=nonZeroDivisors.ne_zero hq
  let z:ℤ:=(p.rootMultiplicity 0:ℤ)-q.rootMultiplicity 0
- refine ⟨(z:ℝ)/m,m,z,hm, ?_,div_mul_cancel₀ _ (by positivity)⟩
+ refine ⟨(z:ℝ)/m,m,z,hm,?_,div_mul_cancel₀ _ (by positivity)⟩
  rw[hv,map_div₀,map_div₀]
  change v (emb L p)/v (emb L q)=_^((p.rootMultiplicity 0:ℤ)-q.rootMultiplicity 0)
  rw[zpow_sub₀,zpow_natCast,zpow_natCast,valuation_of_poly v h bd p pq,
@@ -139,7 +139,7 @@ theorem measure_exists (L:Type) [Field L] [CharP L 2]:Nonempty (Measure L):=by
  have uniq {u:Ext L} {a:ℝ} (hu:u≠0) (ha:Represents g (v u) a):ord u=a:=
   le_antisymm (Represents.compare hg h ha (ho u hu) le_rfl)
    (Represents.compare hg h (ho u hu) ha le_rfl)
- refine ⟨⟨ord, ?_, ?_, ?_⟩⟩
+ refine ⟨⟨ord,?_,?_,?_⟩⟩
  ·intro u z hu hz
   refine uniq (mul_ne_zero hu hz) ?_
   rw[map_mul]
@@ -477,7 +477,7 @@ variable (s t:g.Sect B) {j:ℕ} (jp:0< j)
   (same:Exact (s.P+t.P) j) (hs:0< s.m j) (ht:0< t.m j)
 include jp same hs ht
 theorem active:
-  (s.M j=a g B+4*j∧s.M j=b g B+2*j) ∨
+  (s.M j=a g B+4*j∧s.M j=b g B+2*j)∨
   (s.M j< a g B+4*j∧s.M j< b g B+2*j∧s.M j=s.e+3*j+1∧s.M j=s.d+j+1):=by
  have r:=s.leR (j+1)
  have st:=s.step j
@@ -734,7 +734,7 @@ theorem frac_eq {j:ℕ} {u:ℝ} (low:u≤ j):frac j u=0:=by
  rw[min_eq_right low,min_eq_right (low.trans (by norm_num)),sub_self]
 namespace Curve.Sect
 variable {g:Curve L} {B:ℕ} (s:g.Sect B)
-def fee (s:g.Sect B) (n:ℕ) (z:ℝ):ℝ:= ∑j∈Finset.range n,(s.m j:ℝ)*frac j z
+def fee (s:g.Sect B) (n:ℕ) (z:ℝ):ℝ:=∑j∈Finset.range n,(s.m j:ℝ)*frac j z
 theorem fee_step (j:ℕ) (z:ℝ):
   s.fee (j+1) z=s.fee j z+s.m j*frac j z:=Finset.sum_range_succ _ _
 theorem fee_eq {z:ℝ} {j:ℕ} (le:(j:ℝ)≤ z):s.fee j z=s.M j:=by
@@ -821,7 +821,7 @@ theorem measure_zero_exists (L:Type) [Field L] [CharP L 2]:∃ m:Measure L,m.val
  obtain ⟨m⟩:=measure_exists L
  let v:Ext L → ℝ:=fun u => if u=0 then 0 else m.val u
  have vn {u:Ext L} (h:u≠0):v u=m.val u:=ite_eq_right h
- refine ⟨⟨v, ?_, ?_, ?_⟩,ite_eq_left rfl⟩
+ refine ⟨⟨v,?_,?_,?_⟩,ite_eq_left rfl⟩
  ·intro u z hu hz
   rw[vn (mul_ne_zero hu hz),vn hu,vn hz,m.prod hu hz]
  ·intro u z s hu hz
@@ -976,10 +976,10 @@ theorem factors_exists (g:Curve L) (m:Measure L) (mz:m.val 0=0)
   exact res4 a x y F fd
  have nn:=emb_ne rn
  rw[er] at nn
- have fx:F.eval x≠0:=by intro e; rw[e,zero_pow (by decide:2≠0),mul_zero,zero_mul] at nn; contradiction
- have fy:F.eval y≠0:=by intro e; rw[e,zero_pow (by decide:2≠0),mul_zero] at nn; contradiction
+ have fx:F.eval x≠0:=by intro e;rw[e,zero_pow (by decide:2≠0),mul_zero,zero_mul] at nn;contradiction
+ have fy:F.eval y≠0:=by intro e;rw[e,zero_pow (by decide:2≠0),mul_zero] at nn;contradiction
  let V:=m.val a+2*min 0 (m.val x)+2*min 0 (m.val y)
- let t:Fin 4 → Ext L := ![x,x,y,y]
+ let t:Fin 4 → Ext L:=![x,x,y,y]
  have cases' (j:Fin 4):t j=x∨t j=y:=by
   fin_cases j<;>simp[t]
  have sumt (f:Ext L → ℝ) : ∑ j,f (t j)=2*f x+2*f y:=by
@@ -1010,8 +1010,8 @@ theorem factors_exists (g:Curve L) (m:Measure L) (mz:m.val 0=0)
    simp only[eval_mul,eval_C,eval_pow,eval_add,eval_X,sub_eq_add_neg,CharTwo.neg_eq]
   have hn:=emb_ne hp
   rw[e] at hn
-  have nx:emb L p+x≠0:=by intro z; simp[z] at hn
-  have ny:emb L p+y≠0:=by intro z; simp[z] at hn
+  have nx:emb L p+x≠0:=by intro z;simp[z] at hn
+  have ny:emb L p+y≠0:=by intro z;simp[z] at hn
   rw[← m.pol hp,e,m.prod an (mul_ne_zero (pow_ne_zero _ nx) (pow_ne_zero _ ny)),
    m.prod (pow_ne_zero _ nx) (pow_ne_zero _ ny),sq_m m nx,sq_m m ny,
    sumt (fun z => max 0 (m.val (emb L p+z)))]
@@ -1020,7 +1020,6 @@ theorem factors_exists (g:Curve L) (m:Measure L) (mz:m.val 0=0)
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
 end
 end UnitFourthFactors49
-
 section UnitFourthJetMark49
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 5200
@@ -1694,7 +1693,7 @@ theorem f_shadow (p:OrdinaryOrder g.f n) (t:n≤5) (i:Fin 4):
 end Factors
 namespace Curve.Forest
 variable {g:Curve L} {m:Measure L} {B n:ℕ} (p:Forest g B) (f:Factors g m)
-def Empty (p:Forest g B):= ∀s:g.Sect B,s.P.eval 0≠0
+def Empty (p:Forest g B):=∀s:g.Sect B,s.P.eval 0≠0
 theorem head_aug (e:p.Empty) (pf:OrdinaryOrder g.f n) (ph:OrdinaryOrder g.h n):
   (∑s∈p.S 0,s.m 0)+n≤ g.firstCap:=by
  obtain ⟨q,qn,hc,v,h⟩:=g.head_poly_plus p.hp
@@ -1931,7 +1930,6 @@ end Curve
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
 end
 end UnitFourthJetMark49
-
 section UnitFourthJetMint49
 section
 set_option maxHeartbeats 2000000
@@ -1945,9 +1943,9 @@ local notation (priority := high) "X" => Polynomial.X
 variable {L:Type} [Field L] [CharP L 2]
 set_option linter.unusedSectionVars false
 def extra51 (R A B:ℕ):ℕ:=(2*R+20-(20*B+10*A))/3
-def profit51 (x:L) (R:ℕ) (a b:L[X]):ℕ :=
+def profit51 (x:L) (R:ℕ) (a b:L[X]):ℕ:=
  if b=0 then 0 else extra51 R (a.rootMultiplicity x) (b.rootMultiplicity x)
-def cash51 (x:L) (a b:L[X]) (R due:ℕ):ℕ :=
+def cash51 (x:L) (a b:L[X]) (R due:ℕ):ℕ:=
  (R-due)+(if due≤R then profit51 x R a b else 0)
 theorem cash_mono51 {x:L} {a b:L[X]} {R due cost:ℕ} (h:cost≤due) :
   cash51 x a b R due ≤ cash51 x a b R cost:=by
@@ -1959,12 +1957,12 @@ theorem cash_cap51 {x:L} {a b:L[X]} {R due:ℕ} :
   cash51 x a b R due≤2*(R-due)+due+7∧(R<due → cash51 x a b R due=0):=by
  unfold cash51 profit51 extra51
  split_ifs<;>omega
-def guarded51 (x:L) (a b:L[X]) (R due toll:ℕ):ℕ :=
+def guarded51 (x:L) (a b:L[X]) (R due toll:ℕ):ℕ:=
  min (cash51 x a b R due) ((R-due)+4*(R-due+34-toll))
 theorem guard_base51 {x:L} {a b:L[X]} {R due toll:ℕ} :
   R-due≤guarded51 x a b R due toll:=le_min cash_base51 (Nat.le_add_right _ _)
 theorem guard_mono51 {x:L} {a b:L[X]} {R due toll cost:ℕ} (h:cost≤due) :
-  guarded51 x a b R due toll ≤ cash51 x a b R cost :=
+  guarded51 x a b R due toll ≤ cash51 x a b R cost:=
  (min_le_left _ _).trans (cash_mono51 h)
 theorem guard_due51 {x:L} {a b:L[X]} {R due toll debit fee:ℕ}
   (d:debit≤toll) (f:fee+34≤due+debit) (e:fee≤R) :
@@ -2103,9 +2101,9 @@ def Light54 (g:Curve L) (B O:ℕ):Prop:=
 def small72 (g:Curve L):ℕ:=
  if g.b=0 then g.a.rootMultiplicity 0 else min (g.a.rootMultiplicity 0) (g.b.rootMultiplicity 0)
 def Fit54 (g:Curve L) (n B bon:ℕ):Prop:=
- bon≤profit51 0 ((resultant g.f g.h 5 4).rootMultiplicity 0) g.a g.b ∨
- (Light54 g B 0∧n≤2∧bon≤4*(resultant g.f g.h 5 4).rootMultiplicity 0) ∨
- ∃O:ℕ,n≤O+1∧Light54 g B O ∧
+ bon≤profit51 0 ((resultant g.f g.h 5 4).rootMultiplicity 0) g.a g.b∨
+ (Light54 g B 0∧n≤2∧bon≤4*(resultant g.f g.h 5 4).rootMultiplicity 0)∨
+ ∃O:ℕ,n≤O+1∧Light54 g B O∧
  2*bon+20*O+15*small72 g≤3*(resultant g.f g.h 5 4).rootMultiplicity 0+20+(if g.a.rootMultiplicity 0≠1 then 10 else 0)
 namespace Forest
 variable {g:Curve L} {m:Measure L} {B n bon O:ℕ} (p:Forest g B) (f:Factors g m)
@@ -2169,8 +2167,6 @@ theorem aug_total54 (e:p.Empty) (pf:OrdinaryOrder g.f n) (hn:n≤O+1):
  rw[Finset.sum_add_distrib,←Finset.mul_sum,Finset.sum_const] at z
  norm_num at z
  linarith [cap51 f]
-/- A leading coefficient vanishing twice leaves at most four
-   initial directions. Only a simple root can use the extra unit. -/
 def headSlack64 (g:Curve L):ℕ:=if g.a.rootMultiplicity 0≠1 then 0 else 1
 include f
 omit lit in
@@ -2240,7 +2236,7 @@ omit lit in
 theorem budget54 [Infinite L] (fit:Fit54 g n B bon) :
   5*(∑j∈Finset.range B,∑s∈p.S j,(s.m j)^2)+bon≤4*(resultant g.f g.h 5 4).rootMultiplicity 0+25:=by
  rcases fit with old|⟨a,b,c⟩|⟨O,no,lit,cost⟩
- ·have:=p.budget51 f; omega
+ ·have:=p.budget51 f;omega
  ·rw[p.nothing60 a];omega
  have total:2*(∑j∈Finset.range B,∑i,p.root m (f.θ i) j)≤(∑i,f.F i)+4*(O:ℝ)+4:=by
   rw[Finset.sum_comm]
@@ -2268,8 +2264,8 @@ theorem budget_empty54 [Infinite L] (e:p.Empty) (hn:g.h≠0) (pf:OrdinaryOrder g
   (ph:OrdinaryOrder g.h n) (t:n≤5) (fit:Fit54 g n B bon):
   5*((∑j∈Finset.range B,∑s∈p.S j,(s.m j)^2)+n^2)+bon≤4*(resultant g.f g.h 5 4).rootMultiplicity 0+25:=by
  rcases fit with old|⟨a,b,c⟩|⟨O,no,lit,cost⟩
- ·have:=p.budget_empty51 f e hn pf ph t; omega
- ·rw[p.nothing60 a];have :=Nat.pow_le_pow_left b 2;omega
+ ·have:=p.budget_empty51 f e hn pf ph t;omega
+ ·rw[p.nothing60 a];have:=Nat.pow_le_pow_left b 2;omega
  have H:(2:ℝ)*((∑j∈Finset.range B,p.E j)+(n:ℝ)^2)≤((resultant g.f g.h 5 4).rootMultiplicity 0:ℝ)+4*(O:ℝ)+3*(small72 g:ℝ)+4+2*(headSlack64 g:ℝ):=by
   have d:=p.aug64 f e pf ph
   have h:(∑j∈Finset.range B,if j=0 then (∑s∈p.S 0,(s.m 0:ℝ)*f.V) else 0)+n*f.V≤4*f.V+(headSlack64 g:ℝ):=by
@@ -2293,7 +2289,7 @@ end Forest
 end Curve
 theorem raw51 [Infinite L] (g:Curve L) (hp:g.Prim) (B:ℕ)
   (an:g.a≠0) (rn:resultant g.f g.h 5 4≠0) {bon:ℕ} (fit:Curve.Fit54 g 0 B bon):
-  ∃d:Deck L,5*d.cost+10000^2*bon≤10000^2*(4*(resultant g.f g.h 5 4).rootMultiplicity 0+25) ∧
+  ∃d:Deck L,5*d.cost+10000^2*bon≤10000^2*(4*(resultant g.f g.h 5 4).rootMultiplicity 0+25)∧
    ∀s:g.Sect B,d.reward s.P=10000*s.r∧d.count s.P≤ s.r:=by
  obtain ⟨m,mz⟩:=measure_zero_exists L
  obtain ⟨f⟩:=factors_exists g m mz an rn
@@ -2303,7 +2299,7 @@ theorem raw51 [Infinite L] (g:Curve L) (hp:g.Prim) (B:ℕ)
  exact Nat.mul_le_mul_left _ (p.budget54 f fit)
 end
 section
-def creditD53 (x:L) (R:ℕ) (a b v:L[X]):ℕ :=
+def creditD53 (x:L) (R:ℕ) (a b v:L[X]):ℕ:=
  if 25≤R∧v≠0∧v.rootMultiplicity x+2≤b.rootMultiplicity x then
   (5*R-(20*v.rootMultiplicity x+15*a.rootMultiplicity x+50))/2 else 0
 theorem creditDcap53 (x:L) (R:ℕ) (a b v:L[X]):creditD53 x R a b v≤5*R:=by
@@ -2396,7 +2392,7 @@ end Curve.Forest
 theorem rawD53 [Infinite L] (g:Curve L) (hp:g.Prim) (B:ℕ)
   (an:g.a≠0) (rn:resultant g.f g.h 5 4≠0) (big:25≤(resultant g.f g.h 5 4).rootMultiplicity 0):
   ∃d:Deck L,d.cost+20000000*creditD53 0 ((resultant g.f g.h 5 4).rootMultiplicity 0) g.a g.b g.v≤
-    10000^2*(resultant g.f g.h 5 4).rootMultiplicity 0 ∧
+    10000^2*(resultant g.f g.h 5 4).rootMultiplicity 0∧
    ∀s:g.Sect B,d.reward s.P=10000*s.r∧d.count s.P≤ s.r:=by
  obtain ⟨m,mz⟩:=measure_zero_exists L
  obtain ⟨f⟩:=factors_exists g m mz an rn
@@ -2433,7 +2429,7 @@ theorem boost_higher (z:L) (v:[0,z]∈(boost p n w hw).keys):
  exact ⟨h,by simp[boost,Deck.overlay,singleton,h]⟩
 include a in
 theorem boost_earn (s:g.Sect B):
-  (boost p n w hw).reward s.P=10000*s.r+(if s.P.eval 0=0 then w else 0) ∧
+  (boost p n w hw).reward s.P=10000*s.r+(if s.P.eval 0=0 then w else 0)∧
   (boost p n w hw).count s.P+(if s.P.eval 0=0 then n else 0)≤
    s.r+(if s.P.eval 0=0 then 1 else 0):=by
  have k:=p.count s
@@ -2481,7 +2477,7 @@ section
 variable {g:Curve L} {B:ℕ} (a:Core g 4)
 include a in
 theorem slope_poly:
-  ∃q:L[X],q≠0∧q.natDegree≤5 ∧
+  ∃q:L[X],q≠0∧q.natDegree≤5∧
    ∀s:g.Sect B,s.P.eval 0=0→(X-C (s.P.coeff 1))^(s.m 1+1)∣q:=by
  have t:OrdinaryOrder (corrected g.f g.h) 5:=by
   intro i j ij
@@ -2502,7 +2498,7 @@ def twig (U:Finset L):Deck L:=⟨U.image (fun z=>[0,z]),fun _=>10000,by
   obtain ⟨z,_,rfl⟩:=Finset.mem_image.mp hk
   simp,fun _ _=>⟨by decide,by decide⟩⟩
 theorem twig_eq (P:L[X]) (U:Finset L):
-  (twig U).reward P=(if P.eval 0=0∧P.coeff 1∈U then 10000 else 0) ∧
+  (twig U).reward P=(if P.eval 0=0∧P.coeff 1∈U then 10000 else 0)∧
   (twig U).count P=(if P.eval 0=0∧P.coeff 1∈U then 1 else 0):=by
  have H (z:L):keyMatches [0,z] P↔P.eval 0=0∧P.coeff 1=z:=by
   rw[matches_cons]
@@ -2551,7 +2547,7 @@ variable (p:Forest g B)
 include a in
 theorem slope_add (d:Deck L) (same:∀z:L,[0,z]∈d.keys→
   [0,z]∈p.deck.keys∧d.wt [0,z]=p.deck.wt [0,z]):
-  ∃U:Finset L,(∀s:g.Sect B,s.P.eval 0=0→ s.P.coeff 1∈U) ∧
+  ∃U:Finset L,(∀s:g.Sect B,s.P.eval 0=0→ s.P.coeff 1∈U)∧
    (d.overlay (twig U)).cost≤ d.cost+10000^2*9:=by
  obtain ⟨q,qn,hq,h⟩:=slope_poly (B:=B) a
  let U:=q.roots.toFinset
@@ -2657,7 +2653,7 @@ theorem slope_order60 (fit:s.P.eval 0=0) (first:s.m 0=2)
 variable (a:Core g 2)
 include a in
 theorem slopeSpecial60:
-  ∃q:L[X],q≠0∧q.natDegree≤3 ∧
+  ∃q:L[X],q≠0∧q.natDegree≤3∧
    ∀s:g.Sect B,s.P.eval 0=0→(X-C (s.P.coeff 1))^(s.m 1+1)∣q:=by
  have t:OrdinaryOrder (corrected g.f g.h) 3:=by
   intro i j ij
@@ -2713,18 +2709,18 @@ variable {g:Curve L} {B n:ℕ} (a:Core g n) (p:Forest g B) (w:ℕ) (hw:10000≤ 
   (m:Measure L) (f:Factors g m) [Infinite L]
 def Ink (g:Curve L) (n B w bon:ℕ):Prop:=
  ∃d:Deck L,5*d.cost+10000^2*bon≤
-  10000^2*(4*(resultant g.f g.h 5 4).rootMultiplicity 0+25)+5*(w^2+2*(10000*n*w)) ∧
-  [0]∈d.keys∧d.wt [0]=10000*n+w ∧
-  ∀s:g.Sect B,d.reward s.P=10000*s.r+(if s.P.eval 0=0 then w else 0) ∧
+  10000^2*(4*(resultant g.f g.h 5 4).rootMultiplicity 0+25)+5*(w^2+2*(10000*n*w))∧
+  [0]∈d.keys∧d.wt [0]=10000*n+w∧
+  ∀s:g.Sect B,d.reward s.P=10000*s.r+(if s.P.eval 0=0 then w else 0)∧
    d.count s.P+(if s.P.eval 0=0 then n else 0)≤ s.r+(if s.P.eval 0=0 then 1 else 0)
 include a p hw f in
 theorem ink (hn:g.h≠0) {bon:ℕ} (permit:Fit54 g n B bon):Ink g n B w bon:=
  ⟨boost p n w hw,boost_cost a p w hw hn m f permit,boost_key p w hw,boost_wt a p w hw,boost_earn a p w hw⟩
 theorem ink4 (t:Core g 4) (hp:g.Prim) (B:ℕ) (hn:g.h≠0) (m:Measure L) (f:Factors g m) {bon:ℕ} (permit:Fit54 g 4 B bon):
   ∃d:Deck L,5*d.cost+10000^2*bon≤10000^2*(4*(resultant g.f g.h 5 4).rootMultiplicity 0+25)+
-   5*(30500^2+2*(10000*4*30500))+5*(10000^2*9) ∧
-   [0]∈d.keys∧d.wt [0]=70500 ∧
-   ∀s:g.Sect B,d.reward s.P=10000*s.r+(if s.P.eval 0=0 then 40500 else 0) ∧
+   5*(30500^2+2*(10000*4*30500))+5*(10000^2*9)∧
+   [0]∈d.keys∧d.wt [0]=70500∧
+   ∀s:g.Sect B,d.reward s.P=10000*s.r+(if s.P.eval 0=0 then 40500 else 0)∧
     d.count s.P+(if s.P.eval 0=0 then 2 else 0)≤ s.r:=by
  let p:=g.plant B hp
  let d:=boost p 4 30500 ⟨by decide,by decide⟩
@@ -2780,11 +2776,11 @@ theorem inkT (n t r:ℕ) (v:Prop) [Decidable v] (l:n≤3∨n=5)
  split_ifs at *<;> omega
 theorem Curve.mint [Infinite L] (g:Curve L) (n B:ℕ) (a:g.Core n) (hp:g.Prim) (an:g.a≠0)
   (rn:resultant g.f g.h 5 4≠0) {bon:ℕ} (permit:Curve.Fit54 g n B bon):
-  ∃d:Deck L,Rate d n ((resultant g.f g.h 5 4).rootMultiplicity 0) (bon) ∧
-   (3≤ n→ n≤4→ [0]∈d.keys∧d.wt [0]=70500) ∧
-   (n=5→ [0]∈d.keys∧d.wt [0]=100000) ∧
-   (1≤ n→ n≤2→ [0]∈d.keys∧40500≤d.wt [0]) ∧
-   ∀s:g.Sect B,d.reward s.P=10000*s.r+(if s.P.eval 0=0 then (if n=5 then 50000 else 40500) else 0) ∧
+  ∃d:Deck L,Rate d n ((resultant g.f g.h 5 4).rootMultiplicity 0) (bon)∧
+   (3≤ n→ n≤4→ [0]∈d.keys∧d.wt [0]=70500)∧
+   (n=5→ [0]∈d.keys∧d.wt [0]=100000)∧
+   (1≤ n→ n≤2→ [0]∈d.keys∧40500≤d.wt [0])∧
+   ∀s:g.Sect B,d.reward s.P=10000*s.r+(if s.P.eval 0=0 then (if n=5 then 50000 else 40500) else 0)∧
     d.count s.P+(if s.P.eval 0=0 then 2 else 0)≤ s.r+(if n≤2 then 4 else 0):=by
  obtain ⟨m,mz⟩:=measure_zero_exists L
  obtain ⟨f⟩:=factors_exists g m mz an rn

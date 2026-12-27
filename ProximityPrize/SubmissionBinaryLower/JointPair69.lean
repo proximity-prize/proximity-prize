@@ -1,6 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.TAsymJet70
 import ProximityPrize.SubmissionBinaryLower.TwoBand69
-
 import ProximityPrize.SubmissionBinaryLower.Root67
 import ProximityPrize.SubmissionBinaryLower.JGrid53
 set_option linter.all false
@@ -14,8 +13,8 @@ open Polynomial B6401Params
 local notation (priority := high) "X" => Polynomial.X
 local notation "emb" => (algebraMap BF64 Fld)
 section
-def lowPair69 : List BF64 := [elt 15106501456131604877, elt 16495366075478174036, elt 6968005807143142718, elt 6599959795977431681]
-def highPair69 : List BF64 := [elt 955542819736927190, elt 4208519503648908298, elt 13021120317473202487, elt 9281985181368909573, elt 12352434683252023807, elt 7747691223880749925, elt 16575778242268773647, elt 18064842067500897013, elt 14562687645878116690, elt 9703962476141050970, elt 854866226662789113, elt 3242185458614496027, elt 8483308108332748046, elt 16496163080682504988, elt 7171768176953493829, elt 6853309722230355048, elt 758289552086356379, elt 1]
+def lowPair69 : List BF64:=[elt 0xd1a5130963a5418d,elt 0xe4eb500ca8e7e954,elt 0x60b3545d0fa0453e,elt 0x5b97c47763182a81]
+def highPair69 : List BF64:=[elt 0xd42c521c2183bd6,elt 0x3a67aa30dd4be40a,elt 0xb4b44ff09c9ca137,elt 0x80d03c5829eeff05,elt 0xab6ca9e5fe73a1ff,elt 0x6b85541e7cd2d365,elt 0xe608fe7d36143d0f,elt 0xfab3362614ec92f5,elt 0xca190f41eb88e152,elt 0x86ab6675501b7c5a,elt 0xbdd184dcab6cff9,elt 0x2cfe8e7f2ca76b1b,elt 0x75bac3c72d5d4d0e,elt 0xe4ee24ebe4fe831c,elt 0x63873d28c6c38945,elt 0x5f1bd8e1c9457468,elt 0xa85fc547cff519b,elt 1]
 private theorem rowEqPair69:row21=plus lowPair69 (shift 4 highPair69):=by decide +kernel
 theorem splitPair69:Ndom=linear emb lowPair69+(linear emb highPair69)^(2^4):=by
  have t:=tower_eq (φ:=C) 21 le_rfl (X:Fld[X])
@@ -25,7 +24,6 @@ end
 end ProximityPrize.SubmissionBinaryLower.B6444Field
 end
 end
-
 section
 set_option maxHeartbeats 5500000
 set_option maxRecDepth 6000
@@ -39,13 +37,12 @@ local notation "E" => FractionRing K[X]
 local notation "emb" => (algebraMap BF64 K)
 attribute [local irreducible] Ndom
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
-def CutPair69 (heightU denZ m:ℤ) : Prop :=
- 4*denZ+8≤heightU ∧
- (116480≤heightU ∨
-  (14*heightU≤68*denZ ∧ 2097152≤18*heightU+4*denZ) ∨
-  (59*heightU≤4194400+52*denZ ∧ 48*m≤2097152+8*denZ+17*heightU) ∨
-  (heightU≤116480 ∧ 240*m≤2097152+130*heightU+12*denZ))
-
+def CutPair69 (heightU denZ m:ℤ) : Prop:=
+ 4*denZ+8≤heightU∧
+ (116480≤heightU∨
+  (14*heightU≤68*denZ∧2097152≤18*heightU+4*denZ)∨
+  (59*heightU≤4194400+52*denZ∧48*m≤2097152+8*denZ+17*heightU)∨
+  (heightU≤116480∧240*m≤2097152+130*heightU+12*denZ))
 theorem joint4Pair69 (A:NativeAlphaData s p q R T)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
   (J e:K[X]) (jn:J≠0) (en:e≠0)
@@ -68,7 +65,7 @@ theorem joint4Pair69 (A:NativeAlphaData s p q R T)
  by_cases big:116480≤S.U.natDegree
  ·left;omega
  right
- by_cases lo:2097152≤18*S.U.natDegree+4*B.den.natDegree ∧ 14*S.U.natDegree≤68*B.den.natDegree
+ by_cases lo:2097152≤18*S.U.natDegree+4*B.den.natDegree∧14*S.U.natDegree≤68*B.den.natDegree
  ·left;omega
  right
  have hd:(linear emb highPair69).natDegree=131072:=
@@ -98,7 +95,7 @@ theorem joint4Pair69 (A:NativeAlphaData s p q R T)
   unfold M k c at pay stop
   unfold k₁ y at stop
   unfold d at pay stop
-  left; omega
+  left;omega
  have few:max S.e.natDegree a.natDegree≤y:=by unfold y;omega
  let M₁:=(131072+k₁+11*S.U.natDegree)/16
  have w₁:Witness S M₁:=by

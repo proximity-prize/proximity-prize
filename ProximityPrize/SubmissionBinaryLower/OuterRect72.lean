@@ -12,7 +12,7 @@ local notation "A" => Polynomial K
 local notation "B" => Polynomial (Polynomial K)
 local notation "P" => ContactPoly (Polynomial K)
 local notation (priority:=high) "X" => Polynomial.X
-abbrev Rect (K:Type) (M N:ℕ) := Fin M → Fin N → K
+abbrev Rect (K:Type) (M N:ℕ):=Fin M → Fin N → K
 def scan (M N:ℕ):B→ₗ[K]Rect K M N where
  toFun:=fun p i j=>(p.coeff (2*i.val)).coeff j.val
  map_add':=by intros;ext;simp
@@ -44,7 +44,7 @@ theorem derivative_write {M N:ℕ} (v:Rect K M N):derivative (writeRect M N v)=0
  ·obtain ⟨i,hi⟩:=e;rw[←Nat.cast_add_one,hi,Nat.cast_mul,Nat.cast_ofNat,(CharTwo.two_eq_zero (R:=A)),zero_mul,mul_zero]
  rw[no_write v _ (not_exists.mp e),zero_mul]
 theorem box_write {M N:ℕ} (v:Rect K M N) (i:ℕ) (hi:(writeRect M N v).coeff i≠0):
- i<2*M ∧ ((writeRect M N v).coeff i).natDegree<N:=by
+ i<2*M∧((writeRect M N v).coeff i).natDegree<N:=by
  obtain ⟨j,rfl⟩:∃j:Fin M,i=2*j.val:=by
   by_contra! e;exact hi (no_write v _ e)
  rw[coeff_write] at hi ⊢
@@ -57,7 +57,7 @@ theorem scan_ext {p q:B} {M N:ℕ}
  rcases Nat.even_or_odd i with ⟨i,rfl⟩|⟨i,rfl⟩
  ·rw[←two_mul]
   apply Polynomial.ext;intro j
-  by_cases e:i<M ∧ j<N
+  by_cases e:i<M∧j<N
   ·exact congrFun (congrFun s ⟨i,e.1⟩) ⟨j,e.2⟩
   have u (p:B) (h:∀k,p.coeff k≠0→k<2*M∧(p.coeff k).natDegree<N):
     (p.coeff (2*i)).coeff j=0:=by

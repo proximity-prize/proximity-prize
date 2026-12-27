@@ -171,7 +171,7 @@ variable {K Reg Bad V:Type*} [Field K] [CharP K 2] [AddCommGroup V] [Module K V]
 variable {w W s q T:ℕ}
 abbrev Targets (Reg Bad:Type*) (s m b J T H:ℕ):=
  (Reg × B6402RegularSystem.Tests m s b J (T+s*H)) ⊕
-  (Σ _i:Bad,Σ a:Fin b, ↥(testBox s J T H a.val))
+  (Σ _i:Bad,Σ a:Fin b,↥(testBox s J T H a.val))
 variable (F:ContactPoly (Polynomial K)) (rx:Reg→K) (ry:Reg→K[X])
 variable (bx:Bad→K) (byv:Bad→K[X]) (bf:Bad→(Fibre K)[X]) (a L:Bad→Fibre K)
 variable (m b J H:ℕ) (d:Bad→ℕ)
@@ -194,7 +194,7 @@ def tri (n:ℕ):=(Finset.range n).biUnion fun a=> (Finset.range (n-a)).image fun
 private theorem even_sum (n:ℕ):(∑ i∈Finset.range n,2*i)=n*(n-1):=by
  rw[←Finset.mul_sum,mul_comm,Finset.sum_range_id_mul_two]
 private theorem cubic (n:ℕ):
-  3*(∑ a∈Finset.range n, ∑ b∈Finset.range (n-a),2*b)+n=n^3:=by
+  3*(∑ a∈Finset.range n,∑ b∈Finset.range (n-a),2*b)+n=n^3:=by
  induction n with
  | zero=> simp
  | succ n ih=>
@@ -207,7 +207,7 @@ theorem tri_sum (n j:ℕ):
  congr 1
  unfold tri
  rw[Finset.sum_biUnion]
- ·trans ∑ a∈Finset.range n, ∑ b∈Finset.range (n-a),2*b
+ ·trans ∑ a∈Finset.range n,∑ b∈Finset.range (n-a),2*b
   ·apply Finset.sum_congr rfl;intro a _
    rw[Finset.sum_image (by intro x _ y _ h;exact (Prod.mk.inj h).2)]
   ·have hc:=cubic n;omega
@@ -625,9 +625,9 @@ theorem chart_witness {f h:BiPoly K} (P:K[X]) (x y:K)
   (ho:OrdinaryOrder (shiftBi x y h) 3)
   (ko:OrdinaryOrder (corrected (shiftBi x y f) (shiftBi x y h)) 5):
   ∃ Q V W:BiPoly K,
-   blow (shiftBi x y h)=C (X:K[X])^3*V ∧
-   blow (corrected (shiftBi x y f) (shiftBi x y h))=C (X:K[X])^5*W ∧
-   ∃ U:K[X],Q=C U∧X*U=taylor x P-C y ∧
+   blow (shiftBi x y h)=C (X:K[X])^3*V∧
+   blow (corrected (shiftBi x y f) (shiftBi x y h))=C (X:K[X])^5*W∧
+   ∃ U:K[X],Q=C U∧X*U=taylor x P-C y∧
     (∀ j,(X^j∣V.eval U∧X^j∣W.eval U)↔X^(j+3)∣taylor x (h.eval P)):=by
  have first:(taylor x P-C y).eval 0=0:=by simp[taylor_eval,fit]
  obtain ⟨U,u⟩:=X_dvd_iff.mpr (by simpa only [coeff_zero_eq_eval_zero] using first)
@@ -678,8 +678,8 @@ theorem mixed_first {K I:Type*} [Field K] [CharP K 2] [Fintype I]
   (w W m s A T:ℕ) (hw:1< w) (load:W<2*A*m)
   (capG:1*(W/(w-1))≤ T+1) (capL:1*(s+2*m)≤ T+1)
   (budget:(Fintype.card I:ℤ)*localSize m s 1 T<sourceSize w W s 1 T):
-  ∃ Q:ContactPoly (Polynomial K),Q≠0∧contactDeriv Q=0 ∧
-   Q.natDegree≤ s∧wdeg w Q≤ W∧wYZ 1 Q≤ T ∧
+  ∃ Q:ContactPoly (Polynomial K),Q≠0∧contactDeriv Q=0∧
+   Q.natDegree≤ s∧wdeg w Q≤ W∧wYZ 1 Q≤ T∧
    ∀ (z:K) (P:K[X]) (S:Finset I),P.natDegree≤ w→A≤ S.card →
     (∀ i∈S,P.eval (x i)=(y i).eval z)→evalContact (evalZContact Q z) P=0:=by
  classical
@@ -1051,7 +1051,7 @@ private theorem basis_total {R:Type*} [CommRing R] (e:ℕ×ℕ×ℕ×ℕ) (hr:e.
   rw[if_neg e]
  ·rw[if_neg r0]
   have r1:r=1:=by omega
-  have e: ¬ ((l=k∧j=2*b+1∧i=2*a) ∨
+  have e: ¬ ((l=k∧j=2*b+1∧i=2*a)∨
     (l=k+1∧j=2*b∧i=2*a+1)):=by
    rintro (⟨lh,jh,_⟩|⟨lh,jh,_⟩)<;>omega
   rw[if_neg e]

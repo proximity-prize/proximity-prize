@@ -26,8 +26,8 @@ def Check54 (p q:BiPoly L) (x y:L) (n B bon:ℕ):Prop:=
  ∀g:Curve L,g.f=shiftBi x y p→g.h=shiftBi x y q→Curve.Fit54 g n B bon
 include s in
 theorem choose:
-  ∃g:Curve L,g.f=shiftBi x y p∧g.h=shiftBi x y q∧g.a≠0∧g.Prim ∧
-   resultant g.f g.h 5 4≠0 ∧
+  ∃g:Curve L,g.f=shiftBi x y p∧g.h=shiftBi x y q∧g.a≠0∧g.Prim∧
+   resultant g.f g.h 5 4≠0∧
    (resultant g.f g.h 5 4).rootMultiplicity 0=(resultant p q 5 4).rootMultiplicity x:=by
  obtain ⟨g,gf,gh,an⟩:=Curve.from_pair _ _ ((shift_degree p x y).le.trans s.pc)
   ((shift_degree q x y).trans s.qc) s.he s.fe
@@ -78,10 +78,10 @@ theorem profit_shift51 (g:Curve L) (gh:g.h=shiftBi x y q) (r:ℕ):
  simp only[profit51,h4,h2,iff0,rot]
 include s in
 theorem base (B:ℕ) {bon:ℕ} (check:Check54 p q x y 0 B bon):
-  ∃d:Deck L,5*d.cost+10000^2*bon≤10000^2*(4*(resultant p q 5 4).rootMultiplicity x+25) ∧
+  ∃d:Deck L,5*d.cost+10000^2*bon≤10000^2*(4*(resultant p q 5 4).rootMultiplicity x+25)∧
    ∀P:L[X],q.eval P≠0→ p.eval P=q.eval P*P.derivative→
     (q.eval P).rootMultiplicity x≤ B→
-    d.reward (taylor x P)=10000*(q.eval P).rootMultiplicity x ∧
+    d.reward (taylor x P)=10000*(q.eval P).rootMultiplicity x∧
     d.count (taylor x P)≤(q.eval P).rootMultiplicity x:=by
  obtain ⟨g,gf,gh,an,hp,rn,h⟩:=s.choose
  obtain ⟨d,v,f⟩:=raw51 g hp B an rn (check g gf gh)
@@ -95,14 +95,14 @@ include s in
 theorem make (n B:ℕ) (nn:n≤5)
   (pf:OrdinaryOrder (shiftBi x y p) n) (ph:OrdinaryOrder (shiftBi x y q) n)
   (ex:¬OrdinaryOrder (shiftBi x y p) (n+1)∨¬OrdinaryOrder (shiftBi x y q) (n+1)) {bon:ℕ} (check:Check54 p q x y n B bon):
-  ∃d:Deck L,Rate d n ((resultant p q 5 4).rootMultiplicity x) (bon) ∧
-   (3≤ n→ n≤4→ [y]∈d.keys∧d.wt [y]=70500) ∧
-   (n=5→ [y]∈d.keys∧d.wt [y]=100000) ∧
-   (1≤ n→ n≤2→ [y]∈d.keys∧40500≤d.wt [y]) ∧
+  ∃d:Deck L,Rate d n ((resultant p q 5 4).rootMultiplicity x) (bon)∧
+   (3≤ n→ n≤4→ [y]∈d.keys∧d.wt [y]=70500)∧
+   (n=5→ [y]∈d.keys∧d.wt [y]=100000)∧
+   (1≤ n→ n≤2→ [y]∈d.keys∧40500≤d.wt [y])∧
    ∀P:L[X],q.eval P≠0→ p.eval P=q.eval P*P.derivative→
     (q.eval P).rootMultiplicity x≤ B→
     d.reward (taylor x P)=10000*(q.eval P).rootMultiplicity x+
-     (if P.eval x=y then (if n=5 then 50000 else 40500) else 0) ∧
+     (if P.eval x=y then (if n=5 then 50000 else 40500) else 0)∧
     d.count (taylor x P)+(if P.eval x=y then 2 else 0)≤
      (q.eval P).rootMultiplicity x+(if n≤2 then 4 else 0):=by
  obtain ⟨g,gf,gh,an,hp,rn,h⟩:=s.choose
@@ -158,10 +158,10 @@ theorem dshift53 (g:Curve L) (gf:g.f=shiftBi x 0 p) (gh:g.h=shiftBi x 0 q) (r:�
 include s in
 theorem baseD53 (B:ℕ) (big:25≤(resultant p q 5 4).rootMultiplicity x):
   ∃d:Deck L,d.cost+20000000*creditD53 x ((resultant p q 5 4).rootMultiplicity x)
-   (q.coeff 4) (q.coeff 2) (p.coeff 2)≤10000^2*(resultant p q 5 4).rootMultiplicity x ∧
+   (q.coeff 4) (q.coeff 2) (p.coeff 2)≤10000^2*(resultant p q 5 4).rootMultiplicity x∧
    ∀P:L[X],q.eval P≠0→ p.eval P=q.eval P*P.derivative→
     (q.eval P).rootMultiplicity x≤ B→
-    d.reward (taylor x P)=10000*(q.eval P).rootMultiplicity x ∧
+    d.reward (taylor x P)=10000*(q.eval P).rootMultiplicity x∧
     d.count (taylor x P)≤(q.eval P).rootMultiplicity x:=by
  obtain ⟨g,gf,gh,an,hp,rn,h⟩:=s.choose
  obtain ⟨d,v,f⟩:=rawD53 g hp B an rn (by rwa [h])
@@ -224,7 +224,7 @@ theorem earn_cap (r d c k n:ℕ) (low:k≤3) (shape:n=2*k-1∨n=2*k) (t:n≤5)
   (v:Prop) [Decidable v] (ft:k=3→ v)
   (e:d=10000*r+(if v then (if n=5 then 50000 else 40500) else 0))
   (a:c+(if v then 2 else 0)≤ r+(if n≤2 then 4 else 0)):
-  10000*r+40500*(if v then 1 else 0)+9500*(if 3≤ k then 1 else 0)≤ d ∧
+  10000*r+40500*(if v then 1 else 0)+9500*(if 3≤ k then 1 else 0)≤ d∧
   c+2*(if v then 1 else 0)≤ r+4*((if k=0 then 1 else 0)+(if k=1 then 1 else 0)):=by
  by_cases z:v
  ·simp only[z,ite_true] at *
@@ -238,14 +238,14 @@ theorem Shift.strong [Infinite L] {p q:BiPoly L} {x y:L} (s:Shift p q x y) (B k 
   (force:k=3→∀P:L[X],p.eval P=q.eval P*P.derivative→ P.eval x=y) (check:Shift.Check54 p q x y n B bon):
   ∃d:Deck L,d.cost+bump ((resultant p q 5 4).rootMultiplicity x+bon) k+
    3050000000*(if k=0 then 1 else 0)+1420000000*(if k=1 then 1 else 0)≤
-   10000^2*(resultant p q 5 4).rootMultiplicity x+3870250000+3229750000*(if 3≤ k then 1 else 0) ∧
-   (k=2→ [y]∈d.keys∧d.wt [y]=70500) ∧
-   (k=3→ [y]∈d.keys∧d.wt [y]=100000) ∧
-   (k=1→ [y]∈d.keys∧40500≤d.wt [y]) ∧
+   10000^2*(resultant p q 5 4).rootMultiplicity x+3870250000+3229750000*(if 3≤ k then 1 else 0)∧
+   (k=2→ [y]∈d.keys∧d.wt [y]=70500)∧
+   (k=3→ [y]∈d.keys∧d.wt [y]=100000)∧
+   (k=1→ [y]∈d.keys∧40500≤d.wt [y])∧
    ∀P:L[X],q.eval P≠0→ p.eval P=q.eval P*P.derivative→
     (q.eval P).rootMultiplicity x≤ B→
     10000*(q.eval P).rootMultiplicity x+40500*(if P.eval x=y then 1 else 0)+
-     9500*(if 3≤ k then 1 else 0)≤ d.reward (taylor x P) ∧
+     9500*(if 3≤ k then 1 else 0)≤ d.reward (taylor x P)∧
     d.count (taylor x P)+2*(if P.eval x=y then 1 else 0)≤
      (q.eval P).rootMultiplicity x+4*((if k=0 then 1 else 0)+(if k=1 then 1 else 0)):=by
  obtain ⟨d,r,j,j5,j1,h⟩:=s.make n B a.cap a.fp a.fq a.ex check

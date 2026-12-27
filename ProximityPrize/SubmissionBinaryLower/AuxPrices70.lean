@@ -221,5 +221,4 @@ theorem soloPrices73J:SoloRules70 16 ⟨1308672,654336,-619520,228152,283848,-51
   ·have y:=rest (by omega)
    simp only[solo70,gSpec45,pSpec45] at y
    linarith only[h.q.hL,h.q.hX,h.q.he.2,h.q.hi,h.q.hv.2,h.q.ha,h.bi,h.so,h.cz,h.pay.pole.1,um,lm,high.eq,g0x0,g0x1,y]
-
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39

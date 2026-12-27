@@ -34,22 +34,22 @@ theorem total {D:KerD45Data} {s:KerD45Syzygy D}
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
   (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<520856)
   (cap: ∀ i,D.k i≤3)
-  (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+  (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
-  (t:Route) (v:G) (hv:A.P=0→v≠0 ∧
+  (t:Route) (v:G) (hv:A.P=0→v≠0∧
    spatialDegree v≤t.cap ((NativeAlphaData.bound4 D s-2097152)/2+2*spatialDegree T)
-    ((max B.num.natDegree B.den.natDegree:ℤ)-A.layer.den.natDegree) (spatialDegree R) ∧
+    ((max B.num.natDegree B.den.natDegree:ℤ)-A.layer.den.natDegree) (spatialDegree R)∧
    ∀ x:L,
     let o:=ord x (ext A.layer.next)
-    let l:= -ord x (ext (nativeShiftedQuotient s q r))
+    let l:=-ord x (ext (nativeShiftedQuotient s q r))
     let a:=ord x (ext (planeMap (D.gj 2)))
     let g:=ord x (ext (planeMap A.G))
     let z:=ord x (ext (planeMap B.den))
     let H:=ord x (ext (nativeDeterminantValue p q r))
-    ∃ J W:ℤ,2*J=o-l+2*z-2*a∧2*W=H-2*a ∧
+    ∃ J W:ℤ,2*J=o-l+2*z-2*a∧2*W=H-2*a∧
      t.point (g-z) J W (ord x (ext R)) (ord x (ext T)) (ord x v)):
   let k:=spatialDegree (nativeDeterminantValue p q r)-4*(D.n3:ℤ)
-  let l:= -spatialDegree (nativeShiftedQuotient s q r)
+  let l:=-spatialDegree (nativeShiftedQuotient s q r)
   let pole:ℤ:=A.secondPhiPoleDegree B
   let i:ℤ:=(D.n0+D.n1:ℕ)
   let a:ℤ:=(D.gj 2).natDegree
@@ -59,13 +59,13 @@ theorem total {D:KerD45Data} {s:KerD45Syzygy D}
   let z:ℤ:=(B6407ScaledShearPullback.denominator (D.gj 2)).natDegree
   let y:ℤ:=A.layer.den.natDegree
   let u:ℤ:=max B.num.natDegree B.den.natDegree
-  (A.P≠0→0≤6*k-4*l-2*pole+a+11*d-4*o-z+28*i-6*b+3*spatialDegree A.P) ∧
+  (A.P≠0→0≤6*k-4*l-2*pole+a+11*d-4*o-z+28*i-6*b+3*spatialDegree A.P)∧
   (A.P=0 →
-   0≤15*k-20*pole+3*a+6*d+2*o-z+50*i-2*b∧z≤o-d+i ∧
+   0≤15*k-20*pole+3*a+6*d+2*o-z+50*i-2*b∧z≤o-d+i∧
    ∃ (aux:Bool),∀ flag:Bool,(0≤score flag t k l pole a d o z i b y
-    (t.cap ((NativeAlphaData.bound4 D s-2097152)/2+2*spatialDegree T) (u-y) (spatialDegree R)) ((B6407H16Total.nativeExceptional D:ℤ)+D.n3) (spatialDegree R) (D.n3:ℤ) ∧
+    (t.cap ((NativeAlphaData.bound4 D s-2097152)/2+2*spatialDegree T) (u-y) (spatialDegree R)) ((B6407H16Total.nativeExceptional D:ℤ)+D.n3) (spatialDegree R) (D.n3:ℤ)∧
     0≤bonus43 flag t k l pole a d z i b y
-    (t.cap ((NativeAlphaData.bound4 D s-2097152)/2+2*spatialDegree T) (u-y) (spatialDegree R)) D.n3 (spatialDegree R) (spatialDegree T)) ∧
+    (t.cap ((NativeAlphaData.bound4 D s-2097152)/2+2*spatialDegree T) (u-y) (spatialDegree R)) D.n3 (spatialDegree R) (spatialDegree T))∧
     0≤extra53 aux t k l pole a d o z i b y (spatialDegree R) D.n3
      (t.cap ((NativeAlphaData.bound4 D s-2097152)/2+2*spatialDegree T) (u-y) (spatialDegree R))
      (secondCap53 aux ((NativeAlphaData.bound4 D s-2097152)/2+2*spatialDegree T))):=by

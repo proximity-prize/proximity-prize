@@ -4,8 +4,6 @@ import ProximityPrize.SubmissionBinaryLower.LocalF128At1024x65
 set_option linter.all false
 set_option Elab.async false
 section ProofsH16PassF367
-set_option linter.all false
-set_option Elab.async false
 section EarlierProof
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 set_option autoImplicit false
@@ -22,7 +20,7 @@ theorem payExtraF72:Rules53 .f 16 ⟨8665986809,7729226918,-7259613170,223474659
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
   obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
   change ZeroP45 _ _ _ _ _ at cost
-  have cc:4*(k-r+w)≤ -16 ∨ 0≤4*(k-r+w):=by omega
+  have cc:4*(k-r+w)≤ -16∨0≤4*(k-r+w):=by omega
   rcases cost with ⟨t0,l0,x0,y0⟩|⟨t0,y0⟩|⟨t0,y0⟩
   ·linarith only[h.q.hc,h.q.hi,h.bi,h.so,h.cz,h.pay.pos,h.pay.pole.1,un,ue,ezr,erz,t0,l0,y0]
   ·rcases h.zeros60 with ⟨d0x0,d0x1⟩|⟨d0x0,d0x1⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3⟩;linarith only[h.q.hc,h.q.hL,h.q.hi,h.q.hv.1,h.bi,h.cz,h.pay.pos,un,av,ezr,erz,hz.hw,t0,y0,d0x1];linarith only[h.q.hc,h.q.hL,h.q.hi,h.bi,h.cz,h.limit,h.pay.pole.1,h.pay.floor,ut,rb,ez,ezr,t0,y0,d0x1];linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hi,h.q.hv.1,h.q.hr,h.bi,h.cz,h.limit,ut,erz,t0,y0,d0x0,d0x3];linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hi,h.q.hv.1,h.bi,h.cz,h.limit,h.pay.pole.1,un,ezr,erz,t0,y0,d0x3];linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.q.ha,h.bi,h.cz,h.pay.pole.1,ut,ue,ezr,erz,t0,y0,d0x2,d0x3];rcases h.noGPay with d1x0|⟨d1x0,d1x1⟩|d1x0;rcases splitGap53 (remAeps73 a) (by decide) (0) with d2x0|d2x0;linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hr,h.bi,h.cz,h.pay.pole.1,un,ue,ay,ezr,erz,t0,y0,d0x3,d2x0];rcases step53 k (4) with d3x0|d3x0;linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.bi,h.cz,h.pay.pos,h.oddLimit,ut,ez,erz,t0,y0,d0x0,d2x0,d3x0];rcases step53 a (2) with d4x0|d4x0;linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.bi,h.cz,h.pay.pos,h.pay.pole.1,h.oddLimit,un,ezr,y0,d0x3,d1x0,d2x0,d3x0,d4x0];rcases step53 w (0) with d5x0|d5x0;linarith only[h.q.hc,h.q.hL,h.bi,h.cz,h.limit,h.pay.pos,h.pay.pole.1,un,ez,ezr,y0,d1x0,d3x0,d4x0,d5x0];linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.bi,h.cz,h.pay.pos,ut,ez,erz,y0,d0x0,d0x3,d1x0,d3x0,d5x0];linarith only[d0x0,d1x0];linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.bi,h.cz,h.limit,h.pay.pos,h.pay.pole.1,un,ezr,erz,t0,y0,d0x3,d1x0];rcases h.noGPay with d1x0|⟨d1x0,d1x1⟩|d1x0;rcases step53 k (4) with d2x0|d2x0;rcases splitGap53 (remAeps73 a) (by decide) (0) with d3x0|d3x0;linarith only[h.q.hc,h.q.hL,h.q.hr,h.bi,h.cz,h.pay.pole.1,re,ut,ay,ezr,erz,t0,y0,d0x3,d1x0,d3x0];linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.bi,h.cz,h.pay.pos,h.oddLimit,ut,ez,erz,t0,y0,d0x0,d2x0,d3x0];linarith only[h.q.hc,h.q.hL,h.bi,h.cz,h.limit,h.pay.pos,h.pay.pole.1,ut,ez,ezr,erz,y0,d0x3,d1x0,d2x0];linarith only[d0x0,d1x0];linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.bi,h.cz,h.limit,h.pay.pos,h.pay.pole.1,un,ezr,erz,t0,y0,d0x3,d1x0]
@@ -100,7 +98,6 @@ theorem payExtraF72:Rules53 .f 16 ⟨8665986809,7729226918,-7259613170,223474659
   ·have y:=rest (by omega)
    simp only[Mode53.spec,gSpec45,pSpec45] at y
    linarith only[h.q.hL,h.q.he.2,h.q.hi,h.b0,h.cz,h.pay.pos,h.pay.pole.1,ut,av,cm,lm,la,high.eq,high.w2,g0x1,y]
-
 theorem payF367:Rules53 .f 16 ⟨337723762,305746660,-288208737,100000200,133320828,-72425712,-49016583,0,30890910,50,0,36212881,-89702997,17624393,9554570,0,1716159⟩:=by
  constructor
  ·intro k r e w a H c b v i p T u z L xT yT h lev hb0 hz cost
@@ -110,7 +107,7 @@ theorem payF367:Rules53 .f 16 ⟨337723762,305746660,-288208737,100000200,133320
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
   obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
   change ZeroP45 _ _ _ _ _ at cost
-  have cc:4*(k-r+w)≤ -16 ∨ 0≤4*(k-r+w):=by omega
+  have cc:4*(k-r+w)≤ -16∨0≤4*(k-r+w):=by omega
   rcases cost with ⟨t0,l0,x0,y0⟩|⟨t0,y0⟩|⟨t0,y0⟩
   ·linarith only[h.q.hc,h.q.hi,h.q.hr,h.b0,h.so,h.cz,un,ut,ue,ezr,kwz,l0,y0]
   ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hi,h.q.hr,h.bi,h.cz,ut,ur,erz,hz.hw,t0,y0]
@@ -183,13 +180,11 @@ theorem payF367:Rules53 .f 16 ⟨337723762,305746660,-288208737,100000200,133320
    linarith only[h.q.hL,h.q.he.2,h.q.hi,h.b0,h.cz,un,ut,av,lm,la,high.eq,high.w2,g0x0,g0x1,y]
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 end EarlierProof
-
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 open B6430Wall1R B6430Wall1R.Point39 BetaKernel.Table
 set_option maxHeartbeats 4400000
 set_option maxRecDepth 7000
 set_option linter.unusedVariables false
-
 theorem passF367 {x:ℕ→ℚ} {z back ee db dt du ix sl joint cr xr sr:ℚ}
  (gate:StableGuard63 x z) (fit:Fits60 x z) (b:Base53 x z ee db dt du ix sl back) (bound:du≤db) (ri:wall1RowI x) (le:lossE x)
  (band:Band53 16 ((x 18-x 19)/2) (x 15-2*x 19) joint cr xr)
@@ -210,7 +205,7 @@ theorem passF367 {x:ℕ→ℚ} {z back ee db dt du ix sl joint cr xr sr:ℚ}
   constructor
   ·linarith only[b.tn,sig,b.p14,b.p12,b.p17,b.p13,b.p16,b.p15,b.p9,b.p11,b.n0,b.n3,b.p8,b.dn,b.un,b.ht,b.r0,b.r3,b.r4,b.r6,gate.cross15,mn,fit.range,fit.volume,fee,row,band.cc,band.xx,cap]
   ·linarith only[sig,b.p14,b.p12,b.p17,b.p13,b.p16,b.p15,b.p9,b.p11,b.n3,b.p8,b.p10,b.cor,b.dn,b.tn,b.un,gate.short41b,fit.low,fit.volume,fee,row,band.cc,band.xx,cap]
-  ·intro h0 h1 h2 h3; left
+  ·intro h0 h1 h2 h3;left
    linarith only[ri,le,fee,cap,pf72,h0,h1,h2,h3,gate.cross13,b.hz,b.p9,b.p10,b.p11,b.p13,b.p14,b.p15,b.p16,b.p17,b.s,b.r7,band.cc,fit.width]
   ·intro j l g h0 h1 h2 h3 h4 h5 h6 h7
    refine ⟨?_,?_⟩
@@ -220,7 +215,7 @@ theorem passF367 {x:ℕ→ℚ} {z back ee db dt du ix sl joint cr xr sr:ℚ}
   constructor
   ·linarith only[b.tn,sig,b.p14,b.p12,b.p17,b.p13,b.p16,b.p15,b.p9,b.p11,b.n0,b.n3,b.p8,b.dn,b.un,b.ht,b.r0,b.r3,b.r4,b.r6,gate.cross15,mn,fit.range,fit.volume,fee,row,band.cc,band.xx,cap]
   ·linarith only[sig,b.p14,b.p12,b.p17,b.p13,b.p16,b.p15,b.p9,b.p11,b.n3,b.p8,b.p10,b.dn,b.tn,b.un,gate.short41b,mn,fit.low,fit.volume,fee,row,band.cc,band.xx,cap]
-  ·intro h0 h1 h2 h3; left
+  ·intro h0 h1 h2 h3;left
    linarith only[fee,cap,mn,pf72,row,sig,h0,h1,h2,gate.cross18,b.hz,b.n0,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,band.cc,fit.width]
   ·intro j l g h0 h1 h2 h3 h4 h5 h6 h7
    refine ⟨?_,?_⟩
@@ -228,10 +223,7 @@ theorem passF367 {x:ℕ→ℚ} {z back ee db dt du ix sl joint cr xr sr:ℚ}
    ·linarith only[sig,b.p14,b.p12,b.p17,b.p13,b.p16,b.p15,b.p9,b.p11,b.n0,b.p8,b.p10,b.bn,b.dn,b.tn,b.un,b.r0,b.r6,mn,fit.low,fit.range,fit.volume,h0,fee,row,band.cc,band.xx,cap]
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 end ProofsH16PassF367
-
 section ProofsH16PassP367
-set_option linter.all false
-set_option Elab.async false
 section EarlierProof
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 set_option autoImplicit false
@@ -398,7 +390,7 @@ theorem passP367 {x:ℕ→ℚ} {z back ee db dt du ix sl joint cr xr sr:ℚ}
   constructor
   ·linarith only[b.tn,sig,b.p14,b.p12,b.p17,b.p13,b.p16,b.p15,b.p9,b.p11,b.n0,b.n1,b.n3,b.p8,b.p10,b.dn,b.un,b.ht,b.r0,b.r4,b.r6,gate.cross15,mn,fit.volume,fee,row,band.cc,band.xx,cap]
   ·linarith only[sig,b.p14,b.p12,b.p17,b.p13,b.p16,b.p15,b.p9,b.p11,b.n1,b.n3,b.p10,b.cor,b.dn,b.tn,b.un,b.ixn,b.r6,gate.short41b,gate.cross13,fit.volume,fee,row,band.cc,band.xx,cap]
-  ·intro h0 h1 h2 h3; left
+  ·intro h0 h1 h2 h3;left
    linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.dn,b.tn,b.un,b.ixn,b.r6,fit.high,fit.area,fit.range,fit.volume,gate.cross15,mn,cap,band.cc,sig,fee,pp72]
   ·intro j l g h0 h1 h2 h3 h4 h5 h6 h7
    refine ⟨?_,?_⟩
@@ -410,7 +402,7 @@ theorem passP367 {x:ℕ→ℚ} {z back ee db dt du ix sl joint cr xr sr:ℚ}
   constructor
   ·linarith only[b.tn,sig,b.p14,b.p12,b.p17,b.p13,b.p16,b.p15,b.p9,b.p11,b.n0,b.n1,b.n3,b.p8,b.dn,b.un,b.ht,b.r0,b.r3,b.r4,b.r6,gate.cross15,mn,fit.volume,fee,row,band.cc,band.xx,cap]
   ·linarith only[sig,b.p14,b.p12,b.p17,b.p13,b.p16,b.p15,b.p9,b.p11,b.n1,b.n3,b.p8,b.p10,b.dn,b.tn,b.un,gate.short41b,gate.cross13,mn,fit.volume,fee,row,band.cc,band.xx,cap]
-  ·intro h0 h1 h2 h3; left
+  ·intro h0 h1 h2 h3;left
    linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.dn,b.tn,b.un,b.ixn,b.r6,fit.high,fit.area,fit.range,fit.volume,gate.cross15,mn,cap,band.cc,sig,fee,pp72]
   ·intro j l g h0 h1 h2 h3 h4 h5 h6 h7
    refine ⟨?_,?_⟩

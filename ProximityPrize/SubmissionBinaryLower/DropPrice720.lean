@@ -3,9 +3,496 @@ import ProximityPrize.SubmissionBinaryLower.TLongNarrow68
 import ProximityPrize.SubmissionBinaryLower.FarkasCore
 import ProximityPrize.SubmissionBinaryLower.AffineZero68
 import ProximityPrize.SubmissionBinaryLower.Extra53
-open ProximityPrize.SubmissionBinaryLower.JCells73
 set_option linter.all false
+-- certificate form after dadon's public ticket f742c3a6
 set_option Elab.async false
+section _FQCerts
+set_option maxHeartbeats 40000000
+set_option maxRecDepth 8000
+open ProximityPrize.SubmissionBinaryLower
+noncomputable section
+namespace _FC_DropPrice720
+open ProximityPrize.SubmissionBinaryLower.FQ.S hiding a s m u n v k L T G H E p
+private noncomputable def a:=FQ.E.add
+private noncomputable def s:=FQ.E.sub
+private noncomputable def m:=FQ.E.mul
+private noncomputable def u:=FQ.E.mulr
+private noncomputable def n:=FQ.E.neg
+private noncomputable def v:=FQ.E.v
+private noncomputable def k:=FQ.E.k
+private noncomputable def L:=FQ.R.le
+private noncomputable def T:=FQ.R.lt
+private noncomputable def G:=FQ.R.ge
+private noncomputable def H:=FQ.R.gt
+private noncomputable def E:=FQ.R.eq
+private noncomputable def p:=FQ.C.mk
+private noncomputable def I(x:Int):Int:=x
+private noncomputable def N(x:Int):Int:=-x
+private noncomputable def W(l:List Int):List Int:=l
+def gX:=a (s v3 v4) v7
+def aL:=m 4 gX
+def gY:=a (a (a (a (a (a (a (m 0x5e71923a5958 (s v0 v1)) (m 0x5e71923a5958 v1)) (m (-400429363393032) v2)) (m 94641501663204 v3)) (m 0x6004abe4c920 (s v4 v5))) (m (-0xb6181cfb3904) v6)) (m (-9200375949684) (s v7 v5))) (m 38643844461618 v8)
+def dt:=m 4 v10
+def d2:=s dt (m 2 (a v4 v0))
+def bo:=m 2 (k 32)
+def bp:=m 2 v10
+def d3:=m (-2) (k 32)
+def bO:=m 3 (k 32)
+def bE:=s v4 v6
+def fz:=m 4 (s (s (a v15 bp) v7) v4)
+def du:=m (-3) (k 32)
+def dV:=m 4 (k 32)
+def fA:=m (-12) (k 32)
+def gZ:=m 4 (s (s (a v13 bp) v7) v4)
+def fB:=s (m 2 v3) v7
+def fC:=m (-6) (k 32)
+def fD:=m (-4) (k 32)
+def h0:=m 410039668114464768 v9
+def fE:=s dt (k 32)
+def fF:=m 6 (k 32)
+def dW:=m 4 v2
+def dX:=m 2 v2
+def fG:=n (k 32)
+def b:=L z0 v9
+def d:=L v6 z1
+def f:=L z0 v1
+def g:=L (a (s dW (m 3 v0)) v1) fB
+def h:=L (a v0 v2) z1
+def i:=E v3 (s v4 v7)
+def j:=T (a (a (a (a (a (a (a (a (a (a (a (a (a (a (m 0x4b2640ce942c0 (s v0 v1)) (m 0x4b2640ce942c0 v1)) (m (-0xc8b66752946c0) v2)) (m 862501468938392 v3)) (m 902984475607752 (s v4 v5))) (m (-0x645b33a94a360) v6)) (m (-459541220991528) (s v7 v5))) (m 33260487484900 v8)) (m 0x53ef6ea5eca60 v6)) (m 0x322d99d4a51b0000 v9)) (m (-547689866076844) v10)) (m 55171435767067 v11)) (m 0xf71e07333e0 v12)) (m 27213778234695 v13)) (m 5442755646939 v14)) z0
+def l:=L z0 v8
+def o:=L (k 32) v10
+def q:=L bo v14
+def r:=L (m 2 v5) v9
+def t:=L z0 v0
+def x:=L z0 v5
+def y:=L (a v2 (m 3 v5)) v15
+def B:=L dV v11
+def F:=L fz v16
+def K:=T (a (a (a (a (a gY (m 0x91aaa320edb8 v6)) h0) (m (-0x63b40d70081d) v10)) (m 0xdad19052d1d v11)) (m 2155818785719 v12)) z0
+def M:=L d2 v15
+def O:=L (m 9 (k 32)) v12
+def V:=L (m 0 (k 32)) v13
+def a1:=L (s v10 (k 32)) v8
+def a4:=L (m (-5) (k 32)) v12
+def a7:=L bo v11
+def aa:=L fG v11
+def ad:=L bo v12
+def au:=L fD v13
+def av:=L fF v13
+def ay:=E v10 (k 32)
+def aD:=L d3 v14
+def aE:=L (a v2 (m 3 v5)) v13
+def aF:=L v16 (k 32)
+def aG:=L v15 (k 32)
+def aM:=L dX v4
+def aO:=L (a v0 v2) v6
+def aP:=L v15 bo
+def aQ:=L v16 bo
+def aR:=L d2 v13
+def aS:=L fC v13
+def aT:=L v16 bO
+def aU:=L fA v12
+def b0:=E aL (k 32)
+def b1:=L v2 z0
+def b2:=E v10 bO
+def b3:=L z0 v11
+def b6:=L bo v10
+def b7:=L gZ v14
+def b8:=L (s v14 (k 32)) v11
+def b9:=L (s v16 (k 32)) v11
+def ba:=L bp (m 3 v8)
+def bc:=L du v12
+def bd:=L (a du (m 3 v13)) v12
+def bj:=L (s v15 (k 32)) v11
+def bk:=L d2 v14
+def bq:=L v15 bO
+def bs:=L (a bp v15) (a v7 v4)
+def bt:=E v8 v10
+def bu:=L (s (m 3 aL) (m 15 (k 32))) v12
+def bv:=L v7 (s (a (m 2 v4) v0) dW)
+def bF:=L d3 v13
+def bG:=E v7 (s (a bp v13) v4)
+def bK:=L (a fA (m 3 aL)) v12
+def bL:=E v10 bo
+def bM:=E v7 (s (a bp v15) v4)
+def bP:=L dV v8
+def bQ:=L v10 v4
+def bR:=L (a d3 (m 2 v17)) v13
+def bS:=L (a du (m 3 v16)) v12
+def bT:=L (a d3 (m 0 v18)) v14
+def bU:=L dt v11
+def d4:=L (s bp v0) v4
+def d5:=L v7 v4
+def d6:=T (a (a (a gY h0) (m 0xdad19052d1d v10)) (m 2155818785719 v11)) z0
+def d7:=L (a du (m 3 v14)) v12
+def dv:=L (n v0) v3
+def dw:=L aL z0
+def dx:=L dV v10
+def dy:=L bo aL
+def dz:=L v6 (s (a (s (s (a fB (m 4 v0)) dW) v1) v4) v7)
+def dA:=L (a (k 32) v6) v4
+def dB:=E aL bo
+def dC:=L (s v18 (k 32)) v11
+def dD:=L d2 v16
+def dE:=L fG v10
+def dF:=L (a bp v13) (a v7 v4)
+def dG:=L gZ v15
+def dH:=L v13 fE
+def dI:=L fC v12
+def dJ:=E aL bO
+def dY:=L (a z0 z1) v0
+def dZ:=L (a (k 36) z1) v4
+def f0:=L v6 v4
+def f1:=L (m 2 (a z0 z1)) bE
+def f2:=L fz v18
+def f3:=L fz v17
+def f4:=L d2 v17
+def f5:=L (m 5 v7) (a (a (s (a dt (m 4 v4)) (m 2 v6)) (m 5 v0)) (k 2))
+def f6:=L (a v6 dX) (a (s v4 v7) v0)
+def f7:=L (a (a v6 dX) (m 2 v5)) v4
+def f8:=L v14 (k 32)
+def f9:=L v13 (k 32)
+def fa:=L v13 bo
+def fb:=L dt v13
+def fH:=L z0 v15
+def fI:=L bO aL
+def fJ:=L fD v12
+def fK:=L (m 7 (k 32)) aL
+def fL:=L v15 fE
+def fM:=L (s v17 (k 32)) v11
+def fN:=L z0 v6
+def fO:=E v2 z1
+def fP:=L v14 bo
+def fQ:=L v14 fE
+def fR:=L (m 2 (a (k 13) z1)) bE
+def fS:=L (m 0 (k 32)) v12
+def fT:=E aL (m 5 (k 32))
+def h1:=L (a fC (m 1 aL)) v13
+def h2:=L z0 aL
+def h3:=L (a (k 14) z1) v3
+def h4:=L (a (k 13) z1) v3
+def h5:=L (a (k 34) z1) v4
+def h6:=L (a (k 16) z1) v3
+def h7:=L (m 5 (k 32)) aL
+def h8:=L (m 11 (k 32)) aL
+def h9:=G (m 2 (s (m 3 v4) bp)) (a (m 3 (s v15 v0)) v6)
+def ha:=E v15 z1
+def hb:=E aL (m 16 (k 32))
+def hc:=L (a (a v6 v0) v2) z1
+def hd:=L (m 3 aL) v11
+def he:=L aL fG
+def hf:=L v13 bO
+def hg:=L fF v11
+def hh:=L (a v6 v1) (a (a (s (s (a fB (m 3 v0)) dW) v1) v13) v0)
+def hi:=L (a (k 28) z1) v4
+def hj:=L (m 2 (a (k 14) z1)) bE
+def hk:=L (m 2 (a (k 10) z1)) bE
+def hP:=L (a (k 33) z1) v4
+def hQ:=L (m 2 (a (k 16) z1)) bE
+def hR:=L d2 v18
+def hS:=L (a d3 (m 2 v16)) v13
+def hT:=L (a du (m 3 v15)) v12
+def hU:=L (a d3 (m 0 v17)) v14
+def hV:=L aL (m 9 (k 32))
+def hW:=E aL (m 10 (k 32))
+def hX:=L aL (m 15 (k 32))
+def hY:=L (m 17 (k 32)) aL
+def hZ:=E gX z0
+def i0:=L z0 v10
+def i1:=L fD v11
+def i2:=L (m (-8) (k 32)) v11
+def i3:=L fA v11
+def i4:=L z0 v7
+def i5:=L dX (a v3 v0)
+def i6:=L (m 2 (a (k 3) z1)) bE
+def i7:=L v2 (a v3 v7)
+def i8:=L v7 (n z1)
+def i9:=L (a v13 bp) (a v3 (m 2 v7))
+def ia:=L (s (a bp v4) v0) (a (m 2 v3) (m 2 v7))
+def ib:=L z0 v13
+def ic:=L (s v13 (k 32)) v11
+def ie:=L v14 bO
+def ig:=L bE (m 2 (k 7))
+def ih:=L (m 2 (a (k 7) z1)) bE
+def ii:=L (m (-9) (k 32)) v12
+def ij:=L (k 2) v9
+def ik:=L v13 z1
+def il:=L (a (k 17) z1) v3
+def im:=E v13 z1
+def io:=E aL dV
+def ip:=L z0 v2
+def iq:=L v3 (k 20)
+def ir:=L (a (k 22) z1) v4
+def it:=L (m 2 (a (k 11) z1)) bE
+def iu:=E aL fF
+def iv:=L (m (-8) (k 32)) v12
+def iw:=L (m 8 (k 32)) aL
+def w:=I 0x96c5195eb64a0
+def C:=I 0x4b2640ce942c0
+def D:=I 0xaf817477de620
+def S:=I 0xdad19052d1d
+def U:=I 0x4b628caf5b250
+def a0:=I 34613959204296
+def a2:=I 27213778234695
+def a3:=I 663093113444648
+def a5:=I 2155818785719
+def a6:=I 50945314102176
+def a8:=I 81641334704085
+def a9:=I 665164881924336
+def ab:=I 48186402041814
+def ac:=I 0x5b095149467b02a
+def ae:=I 0x9688cd7def51
+def af:=I 0xed9b88d0191
+def ag:=I 99781462454700
+def ah:=I 0x968670872acfef10
+def ai:=I 84908856836960
+def aj:=I 0x7bc101ec6263
+def ak:=I 866642538105600
+def al:=I 0x521ad910d3d00
+def am:=I 5304744907557184
+def an:=I 5739901088254656
+def ao:=I 0xfae4012739870000
+def ap:=I 38643844461618
+def aq:=I 0x97404db53d74
+def ar:=I 0xfae401273987
+def aw:=I 0x91e0840441be4
+def ax:=I 56580973044664
+def az:=I 0x69dfab29ca948
+def aA:=I 0xd02463818613c
+def aB:=I 40052614384460
+def aC:=I 0xee4376fdfae8
+def aH:=I 0x7721bb7efd74
+def aI:=I 392960289863772
+def aJ:=I 304056559309404
+def aK:=I 55171435767067
+def aN:=N 25413583254612
+def aV:=I 5442755646939
+def aW:=I 0xf71e07333e0
+def aX:=I 33260487484900
+def aY:=I 0x5e71923a5958
+def aZ:=I 6467456357157
+def b4:=I 65493381643962
+def b5:=I 70981126247403
+def bb:=I 288880846035200
+def be:=I 0x9cdb4108a93
+def bf:=I 45111300818775
+def bg:=I 75185501364625
+def bh:=I 0xb6236143787c
+def bi:=I 0x1c73c48740e8a000
+def bl:=I 96372804083628
+def bm:=I 0x9525f64f0dcc
+def bn:=I 697016849173176
+def br:=I 0xafbb5b1c04fa
+def bw:=I 0xbb728351166
+def bx:=I 0x8a8f698df2cb
+def bz:=I 0xa41d2c3e1d5c
+def bA:=I 0xc9a796d5b050
+def bB:=I 0xd84621c9c827
+def bC:=I 514242810999396
+def bD:=I 0x322d99d4a51b0000
+def bH:=N 2155818785719
+def bI:=I 0xc8b66752946c
+def bJ:=I 0x322cd02d0e454fb0
+def bN:=I 7957117361335776
+def bV:=I 70986123975720
+def bW:=I 98240072465943
+def bX:=I 0x697069dd9c96
+def bY:=I 514429378591944
+def bZ:=I 9262585903428192
+def d0:=I 0x5b0c0e7d9c82000
+def d1:=I 0x111242b78d586000
+def d8:=I 9958764705680
+def d9:=I 18565421368934
+def da:=I 44056052419564
+def db:=I 47320750831602
+def dc:=I 59025925286805
+def dd:=I 60604643265716
+def de:=I 0x6d486d8ee1e4
+def df:=I 0x7ab228faf544
+def dg:=I 0x88c2fa33c322
+def dh:=I 0x89ab4e2ef4d7
+def di:=I 0x9b8f355948c0
+def dj:=I 0xe563e477b910
+def dk:=I 387235934609313
+def dl:=I 400429363393032
+def dm:=I 418253014485592
+def dn:=I 547964717527108
+def dp:=I 878599435313696
+def dq:=I 0x57b9cc51e7658
+def dK:=N 23660375415801
+def dL:=N 6353395813653
+def dM:=I 23660375415801
+def dN:=I 33726402575697
+def dO:=I 50456281371037
+def dP:=I 0x96f6327b4430
+def dQ:=I 0xc6d4084c5ca4
+def dR:=I 504271241005920
+def dS:=I 642177225354532
+def dT:=I 0xbb9c6839a3a98
+def fc:=N 0x9b5488df95958
+def fd:=N 0x97404db53d74
+def fe:=I 32015494423137
+def ff:=I 43009113260164
+def fg:=I 54427556469390
+def fh:=I 56320189699168
+def fi:=I 73057892455408
+def fj:=I 86018226520328
+def fk:=I 86694280541541
+def fl:=I 87977650027760
+def fm:=I 90934148903464
+def fo:=I 92218284405272
+def fp:=I 0xe7ac26c00a20
+def fq:=I 465637481065042
+def fr:=I 516314579479084
+def fs:=I 582169896468964
+def ft:=I 586812886291916
+def fU:=N 8031491606367892
+def fV:=N 60604643265716
+def fW:=N 38643844461618
+def fX:=I 1244845588210
+def fY:=I 2300093987421
+def fZ:=I 9200375949684
+def g0:=I 0xadfee9c5720
+def g1:=I 0xdb995b0c201
+def g2:=I 21558187857190
+def g3:=I 22484268383798
+def g4:=I 23054571101318
+def g5:=I 25391677836225
+def g6:=I 37130842737868
+def g7:=I 37562923208040
+def g8:=I 75960508600243
+def g9:=I 85441125713520
+def ga:=I 97617649671838
+def gb:=I 0x7e2371d9a9f2
+def gc:=I 0x87fb89cc81a0
+def gd:=I 0x9e4425188574
+def gf:=I 0xbfd285e72032
+def gg:=I 0xe9ef762fbe64
+def gh:=I 0xf6064c5a6d5e
+def gi:=I 0xfefe54f80f14
+def gj:=I 287788983994696
+def gk:=I 300742005458500
+def gl:=I 386438444616180
+def gm:=I 400526143844600
+def gn:=I 408206673520425
+def go:=I 415090299941267
+def gp:=I 527865900166560
+def gq:=I 602127585642296
+def gr:=I 605475376452444
+def gs:=I 633125602077035
+def gu:=I 646876101703794
+def gv:=I 716185056731678
+def gw:=I 827571536506005
+def gx:=I 852698088521052
+def gy:=I 908988071914284
+def gz:=I 0x3b0251218d220
+def gA:=I 0x449b9218adfe4
+def gB:=I 0x57c0ba3bef310
+def gC:=I 0xb89277a58d620
+def gD:=I 0xc4f540bda92f8
+def gE:=I 0xf394c8c71a840
+def gF:=I 0xf6508b327b700
+def gG:=I 0x3d2d3a983be040
+def gH:=I 0x27d54656f478e000
+def gI:=I 0x38e7890e81d14000
+def gJ:=I 0x2f0ac0375ac950000
+def hl:=N 0x96c5195eb64a0
+def hm:=N 0x63e29be7bc440
+def hn:=N 646876101703794
+def ho:=N 392960289863772
+def hp:=N 99781462454700
+def hq:=I 0x41f9ffd77c2ff
+def hr:=I 0x498a92882f0e4
+def hs:=I 0x4f67c05f57ef6
+def ht:=I 0xc8086868cefa0
+def hu:=I 0xc8b66752946c0
+def hv:=I 0xe172c26bbc840
+def hw:=I 0xef5bbf8ac1c5c
+def hx:=I 0x9688cd7def510000
+def dr:=W [3,C,ax,am,w,U,ag,C,ak,ah,a9,af,ae,a8,aA,U,a6]
+def ds:=W [5,az,w,D,a3,aq,D,al,w,ao,an,a2,ar,aj,aw,a3,ai]
+def dU:=W [3,C,ax,am,w,ag,C,ak,ah,a9,a6,af,a8,U,aA,U,ae]
+def fu:=W [5,az,w,D,aq,D,al,w,ao,an,a2,a3,ar,aj,aw,a3,ai]
+def fv:=W [3,C,ax,am,w,ag,C,ak,ah,a9,af,U,ae,a8,aA,U,a6]
+def fw:=W [3,C,ax,am,w,ag,C,ak,ah,a9,af,ae,a8,U,aA,U,a6]
+def fx:=W [5,D,az,w,a3,aq,D,w,al,ao,an,a2,ai,aj,a3,aw,ar]
+def fy:=W [3,C,ax,am,w,ag,C,ak,ah,a9,af,a6,a8,U,aA,U,ae]
+def gK:=W [1,a0,aN,aC,aH,ap,a0,aB,ac,ab,bx,S,b4,b4,a5]
+def gL:=W [5,D,az,w,a3,aq,D,w,al,ao,an,ai,a2,aj,a3,aw,ar]
+def gM:=W [5,az,w,D,aq,D,al,w,ao,an,ai,a2,aj,a3,aw,a3,ar]
+def gN:=W [5,az,w,D,a3,aq,D,al,w,ao,an,ai,a2,ar,aw,a3,aj]
+def gO:=W [5,az,w,D,aq,D,al,w,ao,an,a2,ar,aj,a3,aw,a3,ai]
+def gP:=W [5,D,az,w,a3,aq,D,w,al,ao,an,a2,ar,aj,a3,aw,ai]
+def gQ:=W [5,az,w,D,a3,aq,D,al,w,ao,an,a2,aj,ar,aw,a3,ai]
+def gR:=W [3,C,ax,am,w,U,ag,C,ak,ah,a9,a6,af,ae,aA,U,a8]
+def gS:=W [3,C,ax,am,w,U,ag,C,ak,ah,a9,af,a8,ae,aA,U,a6]
+def gT:=W [5,D,az,w,aq,D,w,al,ao,an,a2,a3,ai,aj,a3,aw,ar]
+def gU:=W [5,az,w,D,aq,D,al,w,ao,an,a2,ai,aj,a3,aw,a3,ar]
+def gV:=W [5,az,w,D,a3,aq,D,al,w,ao,an,a2,ai,ar,aw,a3,aj]
+def gW:=W [3,C,ax,am,w,U,ag,C,ak,ah,a9,af,a6,ae,aA,U,a8]
+def hy:=W [5,az,w,D,a3,aq,D,al,w,ao,an,ai,a2,aj,aw,a3,ar]
+def hz:=W [5,az,w,D,a3,aq,D,al,w,ao,an,ai,a3,a2,aj,aw,ar]
+def hA:=W [5,az,w,D,dk,aq,D,al,w,ao,an,ai,a3,a2,aj,aw,ar]
+def hB:=W [5,D,az,w,aq,D,w,al,ao,an,ai,a3,a2,aj,a3,aw,ar]
+def hC:=W [5,az,w,D,aq,D,al,w,ao,an,ai,a3,a2,aj,aw,a3,ar]
+def hD:=W [5,az,w,D,dk,aq,D,al,w,ao,an,a2,a3,aj,aw,ar,ai]
+def hE:=W [3,C,ax,am,w,U,ag,C,ak,ah,a9,a6,af,a8,aA,U,ae]
+def hF:=W [3,C,ax,am,w,U,ag,C,ak,ah,a9,a6,U,af,a8,aA,ae]
+def hG:=W [3,C,ax,am,U,ag,C,ak,ah,a9,a6,af,a8,w,aA,U,ae]
+def hH:=W [3,C,ax,am,w,ag,C,ak,ah,a9,a6,U,af,a8,aA,U,ae]
+def hI:=W [3,C,ax,am,U,ag,C,ak,ah,a9,af,ae,a8,w,aA,U,a6]
+def hJ:=W [5,az,w,D,a3,aq,D,al,w,ao,an,a2,a3,ai,aj,aw,ar]
+def hK:=W [5,az,w,D,dk,aq,D,al,w,ao,an,a2,a3,ai,aj,aw,ar]
+def hL:=W [5,az,w,D,aq,D,al,w,ao,an,a2,a3,ai,aj,aw,a3,ar]
+def hM:=W [3,C,ax,am,w,U,ag,C,ak,ah,a9,af,U,a6,a8,aA,ae]
+def hN:=W [3,C,ax,am,w,ag,C,ak,ah,a9,af,U,a6,a8,aA,U,ae]
+def hO:=W [3,C,ax,am,w,ag,C,ak,ah,a9,af,a6,a8,U,U,aA,ae]
+@[reducible] def c0:List FQ.C:=[p [K,g,dw,d,h,l,f,aE,dF,b,x,aa,bK,o] [5,aJ,1389120789912,bh,aI,br,aJ,aI,aI,bi,bn,bg,be,bB],p [K,dw,i9,d,g,l,f,h,aE,b,x,aa,bK,o] [5,99629193255855,aI,bh,aJ,br,aJ,aI,aI,bi,bn,bg,be,bB],p [K,a1,b0,d,t,b1,l,aE,dF,b,ib,aa,aU,h3] [2,26504333250786,28693388995749,80105228768920,0xbce32474b2b0,736610190730312,50783355672450,64248536055752,bl,0xb6181cfb3904000,32124268027876,30074200545850,4311637571438,aJ],p [K,aE,b0,bt,dF,d,f,g,h,b,x,aa,aU,bL] [5,aI,dN,-0xafbb5b1c04fa,aI,bh,aJ,aJ,aI,bi,bn,bg,be,-431014948490529],p [K,ba,h,g,dF,b0,f,d,aE,b,x,aa,aU,b2] [5,64406407436030,aI,aJ,aI,dN,aJ,bh,aI,bi,bn,bg,be,-366608541054499],p [K,b0,h,g,bP,dF,f,d,aE,b,x,aa,aU,dx] [5,dN,aI,aJ,br,aI,aJ,bh,aI,bi,bn,bg,be,bB],p [K,g,i,h,aR,l,f,ic,d,b,r,f9,a4,t,o] [1,a0,aN,aC,b4,ap,a0,S,aB,ac,ab,dO,a5,aH,bx],p [K,g,i,h,aR,l,f,d,b,r,ad,fa,o,t,a7] [1,a0,aN,aC,b4,ap,a0,aB,ac,ab,a5,b4,bx,aH,S],p [K,g,i,h,l,f,d,b,r,ad,fa,o,t,aR,a7] [1,a0,aN,aC,ap,a0,aB,ac,ab,a5,b4,bx,aH,b4,S],p [K,g,i,h,t,l,f,d,b,r,ad,fa,o,aR,a7] [1,a0,aN,aC,aH,ap,a0,aB,ac,ab,a5,b4,bx,b4,S],p [K,g,i,h,t,l,f,d,b,r,o,B,f9,aR,O] gK,p [K,g,i,h,t,l,f,d,b,r,o,B,fa,aR,O] gK,p [K,g,i,h,t,l,f,d,b,r,o,B,hf,aR,O] gK,p [K,g,i,h,t,aR,ay,f,d,b,r,a1,B,dH,O] [1,a0,aN,aC,aH,b4,b5,a0,aB,ac,ab,ap,S,b4,a5],p [K,g,h,i,ay,f,t,d,b,r,a1,B,dH,aR,O] [1,a0,aC,aN,b5,a0,aH,aB,ac,ab,ap,S,b4,b4,a5],p [K,g,h,ay,f,t,d,b,r,a1,B,dH,aR,i,O] [1,a0,aC,b5,a0,aH,aB,ac,ab,ap,S,b4,b4,aN,a5],p [K,g,bU,h,t,f,d,b,r,i,dH,ba,bd,aR,b2] [1,a0,S,aC,aH,a0,aB,ac,ab,aN,dc,bw,a5,b4,bH],p [K,bU,f0,b1,dv,aM,b,r,ba,bd,i,fb,b2] [1,S,aB,gj,aY,fh,ac,ab,bw,a5,fZ,aZ,bH],p [K,bU,f1,aO,t,f,g,b,r,i,ba,bd,d,fb,b2] [1,S,aH,aC,aC,a0,a0,ac,ab,aN,bw,a5,di,aZ,bH],p [K,bG,g,aE,h,x,l,f,b,o,hh,b3,ii,dB] [5,ho,0x5e664df219e0,0xaf41d1397fe0,593223361786072,96227633406276,br,504319631231704,bi,bB,bh,bg,be,dN],p [K,h,g,dY,aE,fR,ay,ij,a1,aO,f,aa,dI,bG,dJ] [3,448869596961400,0x7ba915cff93c,464677899448784,bl,0xd34fa090d8e8,20197770574953,d1,bX,0x66073301f704,0x7ba915cff93c,bf,aZ,-96372804083628,-2998053427021],p [K,h,dY,b,a1,hi,ay,fR,bG,r,aa,dI,ik,dJ] [1,dl,dR,ac,ap,0xf01c355b4710,0xfd71b945869b,aB,aY,ab,S,a5,aY,dK],p [K,a1,fR,b,hh,ay,f,b1,il,dJ,bG,r,aa,dI,hi] [1,ap,0xcd1154bb4f6,ac,25960469403222,19060187440959,51920938806444,296587485780144,51920938806444,fY,-25960469403222,ab,S,a5,fh],p [K,fO,aO,bG,t,hj,ay,dJ,b,r,aa,dI,im,a1] [1,0x7c14049b2af8,0xf01c355b4710,aY,367845822537832,aJ,0xfd71b945869b,dK,ac,ab,S,a5,aY,ap],p [K,aE,bG,f,g,h,l,d,o,b,x,b3,bc,io] [5,aI,ho,aJ,aJ,aI,br,bh,bB,bi,bn,bg,be,dN],p [K,aE,bG,h,bt,bv,f,d,g,b,x,aa,bc,bL] [1,dd,fV,dd,fW,g3,db,aB,db,d0,g9,S,a5,-50228160284029],p [K,aE,ba,h,bv,bG,f,d,g,b,x,aa,bc,b2] [1,dd,bw,dd,g3,fV,db,aB,db,d0,g9,S,a5,-37346878796823],p [K,aE,bG,h,bv,bP,f,d,g,b,x,aa,bc,dx] [1,dd,fV,dd,g3,ap,db,aB,db,d0,g9,S,a5,0xa892f07914b],p [K,g,bU,h,t,ba,f,d,b,r,i,dH,bd,aR,b2] [1,a0,S,aC,aH,bw,a0,aB,ac,ab,aN,dc,a5,b4,bH],p [K,bU,f0,b1,fb,dv,aM,b,r,ba,bd,i,b2] [1,S,aB,gj,aZ,aY,fh,ac,ab,bw,a5,fZ,bH],p [K,bU,f1,aO,t,fb,f,g,b,r,i,ba,bd,d,b2] [1,S,aH,aC,aC,aZ,a0,a0,ac,ab,aN,bw,a5,di,bH]]
+@[reducible] def c1:List FQ.C:=[p [j,g,i,h,F,l,f,y,d,b,x,ad,q,au,aF,o,B] gL,p [j,i,h,g,F,l,f,d,y,b,x,ad,q,V,o,aF,a7] hy,p [j,i,h,g,F,l,f,d,y,b,x,ad,aQ,q,V,o,a7] hz,p [j,i,h,g,aT,l,f,d,y,b,x,ad,F,q,V,o,b9] hA,p [j,g,i,h,l,f,y,d,b,x,ad,F,q,V,aQ,o,a7] hB,p [j,i,h,g,l,f,d,y,b,x,ad,q,V,aQ,o,F,B] gM,p [j,g,i,h,F,l,f,y,d,b,x,ad,q,V,aQ,o,B] gL,p [j,i,h,g,l,f,d,y,b,x,ad,F,q,V,o,aF,a7] hC,p [j,i,h,g,l,f,d,y,b,x,ad,F,q,V,o,aQ,a7] hC,p [j,g,i,h,aT,l,f,y,d,b,x,ad,F,q,V,b9,o] [5,D,az,w,dk,aq,D,w,al,ao,an,ai,a3,a2,aj,ar,aw],p [j,i,h,g,l,f,d,y,b,x,ad,q,V,aT,o,F,B] gM,p [j,g,i,h,F,l,f,y,d,b,x,ad,q,V,aT,o,B] gL,p [j,i,h,g,F,l,f,d,y,b,x,ad,q,B,o,aF,av] gN,p [j,i,h,g,F,l,f,d,y,b,x,ad,q,B,o,aQ,av] gN,p [j,i,h,g,F,l,f,d,y,b,x,ad,q,B,o,aT,av] gN,p [j,i,h,g,aM,F,ay,f,d,y,b,x,ad,q,a1,b9,av] [1,dP,bI,bC,fr,aK,fi,bC,bb,bI,bD,dQ,aW,aV,aX,aK,a2],p [j,g,i,h,F,ay,f,y,d,b,x,aM,ad,q,b9,a1,av] [1,bC,dP,bI,aK,fi,bC,bI,bb,bD,dQ,fr,aW,aV,aK,aX,a2],p [j,g,i,h,F,l,f,y,d,b,x,ad,q,B,aQ,o,av] [5,D,az,w,a3,aq,D,w,al,ao,an,ai,a2,ar,a3,aw,aj],p [j,i,h,g,l,f,d,y,b,x,q,F,a7,au,o,aF,O] fu,p [j,i,h,g,l,f,d,y,b,x,q,F,a7,au,o,aQ,O] fu,p [j,i,h,g,aT,l,f,d,y,b,x,q,F,au,o,b9,O] hD,p [j,g,i,h,l,f,y,d,b,x,q,F,a7,au,aF,o,O] [5,D,az,w,aq,D,w,al,ao,an,a2,a3,ar,aj,a3,aw,ai],p [j,i,h,g,l,f,d,y,b,x,q,B,au,aF,o,F,O] gO,p [j,g,i,h,F,l,f,y,d,b,x,q,B,au,aF,o,O] gP,p [j,i,h,g,l,f,d,y,b,x,q,F,a7,V,o,aF,O] fu,p [j,i,h,g,l,f,d,y,b,x,q,F,a7,V,o,aQ,O] fu,p [j,i,h,g,aT,l,f,d,y,b,x,q,F,V,o,b9,O] hD,p [j,i,h,g,l,f,d,y,b,x,q,B,V,aQ,o,F,O] gO,p [j,g,i,h,F,l,f,y,d,b,x,q,B,V,aQ,o,O] gP,p [j,i,h,g,l,f,d,y,b,x,q,B,V,aT,o,F,O] gO,p [j,g,i,h,F,l,f,y,d,b,x,q,B,V,aT,o,O] gP,p [j,i,h,g,F,l,f,d,y,b,x,q,av,B,o,aF,O] gQ]
+@[reducible] def c2:List FQ.C:=[p [j,t,d4,d,dv,g,l,f,h,b,r,aa,bK,h1,aD,o] [1,0x85c0b86006d64,590348106260268,bb,881328134997788,0x859bf37f7e8c,aX,0x859bf37f7e8c,0xa74f6a72b4c90,bJ,bA,aK,aW,a2,aV,633006346443692],p [j,g,h2,d,t,h,l,f,d4,b,r,aa,bK,aS,aD,o] [3,C,gb,ak,w,am,ag,C,w,ah,a9,ae,a6,a8,af,aA],p [j,g,b0,h,t,l,f,d,d4,b,r,aa,aU,aS,aD,o] [3,C,0xcdd723328ee,am,w,ag,C,ak,w,ah,a9,ae,a6,a8,af,aA],p [j,a1,d,b0,dY,r,ay,h4,b,b1,aa,aU,aS,aD,h5] [1,aX,bb,0x687cd1cf288a,C,bA,bY,C,bJ,hu,aK,aW,a2,aV,443443254616224],p [j,a1,b0,b1,g,ay,f,d,b,r,aa,aU,aS,aD,dZ] [3,ag,0xcdd723328ee,am,C,dq,C,ak,ah,a9,ae,a6,a8,af,w],p [j,a1,b0,t,d,aO,dZ,ay,h6,b,r,aa,aU,aS,aD] [1,aX,0x687cd1cf288a,4853014579022208,0xd9222c55f1fc0,hu,443443254616224,bY,C,bJ,bA,aK,aW,a2,aV],p [j,g,d4,d,t,l,f,o,h,b,r,b3,bu,aS,aD,dy] [3,C,w,ak,w,ag,C,aA,am,ah,a9,ae,a6,a8,af,gb],p [j,a1,g,b1,ay,f,hP,b,r,b3,bu,aS,dz,aD,dy] [1,aX,55506435263040,0x7a686cee4b9c0,bY,344387281298240,787830535914464,bJ,bA,aK,aW,a2,bb,aV,94377040687654],p [j,d,a1,aO,t,g,ay,f,hQ,b,r,b3,bu,aS,aD,dy] [3,ht,ag,am,am,C,dq,C,w,ah,a9,ae,a6,a8,af,gb],p [j,d5,dz,aO,d,bQ,f,a1,t,b,r,aa,bu,aS,aD,fI] [1,gz,bV,gC,gD,bY,bV,aX,gE,bJ,bA,aK,aW,a2,aV,0xd229f36ab5b2],p [j,d5,dz,aO,d,bQ,f,r,a1,b,t,aa,fJ,aS,aD,h7] [1,gz,bV,gC,gD,bY,bV,bA,aX,bJ,gE,aK,aW,a2,aV,0xa3d452111a12],p [j,d5,dz,aO,d,bQ,f,b,a1,t,r,aa,aU,aS,aD,fK] [1,gz,bV,gC,gD,bY,bV,bJ,aX,gE,bA,aK,aW,a2,aV,0xa3d452111a12],p [j,f0,b1,i,ay,dv,aM,b,r,q,av,B,a1,O] [1,bb,0xb7240ba3e3780,459541220991528,bY,C,0x8c92dd7587a0,bJ,bA,aV,a2,aK,aX,aW],p [j,f1,aO,t,ay,f,g,b,r,q,av,B,i,d,a1,O] [3,w,am,am,dq,C,C,ah,a9,af,a8,ae,ax,ht,ag,a6],p [j,hY,b2,t,h,aO,a1,bv,b,r,aa,bc,bF,f5,aD] [3,gu,dT,0xc7c537cf78880,0xc71738e5b3160,g0,ag,0x64977f8a112f0,ah,a9,ae,a6,a8,439299717656848,af],p [K,g,i,h,bk,l,f,b8,d,b,r,f9,a4,t,aR,o] [1,a0,aN,aC,S,ap,a0,S,aB,ac,ab,dO,a5,aH,dO,bx],p [K,g,i,h,t,bk,l,f,d,b,r,f9,a4,b8,aR,o] [1,a0,aN,aC,aH,S,ap,a0,aB,ac,ab,dO,a5,S,dO,bx],p [K,i,h,g,l,f,d,aE,b,x,ad,fP,o,b7,a7] [5,df,aI,aJ,br,aJ,bh,aI,bi,bn,be,bW,bB,bW,bg],p [K,g,i,h,l,f,aE,d,b,x,ad,fP,o,b7,a7] [5,aJ,df,aI,br,aJ,aI,bh,bi,bn,be,bW,bB,bW,bg],p [K,g,i,h,b7,l,f,aE,d,b,x,ad,fP,o,a7] [5,aJ,df,aI,bW,br,aJ,aI,bh,bi,bn,be,bW,bB,bg],p [K,i,h,g,aM,l,f,d,aE,b,x,o,b7,b8,O] [3,da,bz,bm,fo,bX,bm,de,bz,d1,dj,fe,bf,bf,aZ],p [K,g,i,h,aM,l,f,aE,d,b,x,o,b7,b8,O] [3,bm,da,bz,fo,bX,bm,bz,de,d1,dj,fe,bf,bf,aZ],p [K,g,i,h,ie,l,f,aE,d,b,x,o,b7,b8,O] [5,aJ,df,aI,g4,br,aJ,aI,bh,bi,bn,bB,bW,bg,be],p [K,g,i,d,b8,hf,l,f,ig,b,r,o,bk,h,aR,O] [1,a0,aN,di,S,0x6974a279d057,ap,a0,aH,ac,ab,414322082442675,S,aC,0x6974a279d057,a5],p [K,i,h,g,aM,b7,l,f,d,aE,b,x,o,b8,O] [3,da,bz,bm,fo,bf,bX,bm,de,bz,d1,dj,fe,bf,aZ],p [K,g,i,h,b7,l,f,aE,d,b,x,aM,o,b8,O] [3,bm,da,bz,bf,bX,bm,bz,de,d1,dj,fo,fe,bf,aZ],p [K,g,i,h,t,bk,d,f,bt,b,r,aM,bd,b8,aR,b6] [1,a0,aN,fj,ff,S,aB,a0,fW,ac,ab,fl,a5,S,aZ,S],p [K,g,ba,h,t,bk,i,f,d,b,r,fQ,bd,b8,aR,b2] [1,a0,bw,aC,aH,dc,aN,a0,aB,ac,ab,43988825013880,a5,S,aZ,bH],p [K,g,bU,h,t,ba,f,d,b,r,i,fQ,bd,aR,bk,b2] [1,a0,S,aC,aH,bw,a0,aB,ac,ab,aN,dc,a5,aZ,dc,bH],p [K,g,i,h,t,bP,bk,f,d,b,r,aM,bd,b8,aR,a1] [1,a0,aN,fj,ff,S,S,a0,aB,ac,ab,fl,a5,S,aZ,23606744188693],p [K,g,i,h,t,bk,d,f,bt,b,r,bd,aM,b8,aR,b6] [1,a0,aN,fj,ff,S,aB,a0,fW,ac,ab,a5,fl,S,aZ,S],p [K,g,ba,h,t,bk,i,f,d,b,r,bd,fQ,b8,aR,b2] [1,a0,bw,aC,aH,dc,aN,a0,aB,ac,ab,a5,43988825013880,S,aZ,bH]]
+@[reducible] def c3:List FQ.C:=[p [j,g,i,h,t,M,l,f,d,b,r,ad,q,au,o,aG,a7] hE,p [j,g,i,h,t,M,l,f,d,b,r,ad,aP,q,au,o,a7] hF,p [j,g,i,h,t,l,f,d,b,r,ad,q,au,aG,o,M,a7] dU,p [j,g,i,h,M,l,f,aG,d,b,r,ad,q,au,t,o,B] [3,C,ax,am,U,ag,C,U,ak,ah,a9,a6,af,a8,w,aA,ae],p [j,g,i,h,t,l,f,d,b,r,ad,q,au,aG,o,M,B] dU,p [j,g,i,h,t,M,l,f,d,b,r,ad,q,V,o,aG,a7] hE,p [j,g,i,h,t,M,l,f,d,b,r,ad,aP,q,V,o,a7] hF,p [j,g,i,h,t,l,f,d,b,r,ad,q,V,aP,o,M,a7] dU,p [j,g,i,h,M,l,f,d,b,r,ad,q,V,t,o,aP,B] hG,p [j,g,i,h,t,l,f,d,b,r,ad,q,V,aP,o,M,B] dU,p [j,g,i,h,t,l,f,d,b,r,ad,M,q,V,o,aG,a7] hH,p [j,g,i,h,t,l,f,d,b,r,ad,M,q,V,o,aP,a7] hH,p [j,g,i,h,t,l,f,d,b,r,ad,q,V,aP,M,o,a7] [3,C,ax,am,w,ag,C,ak,ah,a9,a6,af,a8,U,U,aA,ae],p [j,g,i,h,M,l,f,d,b,r,ad,q,V,t,o,bq,B] hG,p [j,g,i,h,t,l,f,d,b,r,ad,q,V,bq,o,M,B] dU,p [j,g,i,h,t,M,l,f,d,b,r,ad,q,B,o,aG,av] gR,p [j,g,i,h,t,M,l,f,d,b,r,ad,q,B,o,aP,av] gR,p [j,g,i,h,t,M,l,f,d,b,r,ad,q,B,o,bq,av] gR,p [j,g,i,h,t,l,f,d,b,r,ad,q,B,aP,M,o,av] [3,C,ax,am,w,ag,C,ak,ah,a9,a6,af,ae,U,U,aA,a8],p [j,g,i,h,t,l,f,d,b,r,q,M,a7,au,o,aG,O] fv,p [j,g,i,h,t,l,f,d,b,r,q,M,a7,au,o,aP,O] fv,p [j,g,i,h,t,l,f,d,b,r,q,a7,au,aG,o,M,O] fw,p [j,g,i,h,M,l,f,aG,d,b,r,q,B,au,t,o,O] [3,C,ax,am,U,ag,C,U,ak,ah,a9,af,ae,a8,w,aA,a6],p [j,g,i,h,t,l,f,d,b,r,q,B,au,aG,o,M,O] fw,p [j,g,i,h,t,l,f,d,b,r,q,M,a7,V,o,aG,O] fv,p [j,g,i,h,t,l,f,d,b,r,q,M,a7,V,o,aP,O] fv,p [j,g,i,h,t,bq,l,f,d,b,r,q,M,V,o,bj,O] [3,C,ax,am,w,hq,ag,C,ak,ah,a9,af,U,a8,aA,ae,a6],p [j,g,i,h,M,l,f,d,b,r,q,B,V,t,o,aP,O] hI,p [j,g,i,h,t,l,f,d,b,r,q,B,V,aP,o,M,O] fw,p [j,g,i,h,M,l,f,d,b,r,q,B,V,t,o,bq,O] hI,p [j,g,i,h,t,l,f,d,b,r,q,B,V,bq,o,M,O] fw,p [j,g,i,h,t,M,l,f,d,b,r,q,av,B,o,aG,O] gS]
+@[reducible] def c4:List FQ.C:=[p [K,g,h2,d,t,h,l,f,d4,b,r,aa,bK,o] [1,a0,0xba91656e03a,aB,aH,aC,ap,a0,aH,ac,ab,S,a5,bx],p [K,g,ia,h,t,l,f,d,dw,b,r,aa,bK,o] [1,a0,aH,aC,aH,ap,a0,aB,52672529473152,ac,ab,S,a5,bx],p [K,g,b0,h,t,l,f,d,d4,b,r,aa,aU,o] [1,a0,dL,aC,aH,ap,a0,aB,aH,ac,ab,S,a5,bx],p [K,a1,d,b0,dY,r,ay,h4,b,b1,aa,aU,h5] [1,ap,aB,fY,aY,ab,b5,aY,ac,dl,S,a5,bl],p [K,a1,b0,b1,g,ay,f,d,b,r,aa,aU,dZ] [1,ap,dL,aC,a0,b5,a0,aB,ac,ab,S,a5,aH],p [K,a1,b0,t,d,aO,dZ,ay,h6,b,r,aa,aU] [1,ap,fY,dR,440481977777492,dl,bl,b5,aY,ac,ab,S,a5],p [K,g,aO,d,dA,bQ,f,a1,t,b,r,b3,bu,dy] [1,a0,aC,0xdc1dca2a1cab,60005637040521,b5,a0,ap,aC,ac,ab,S,a5,0xba91656e03a],p [K,d5,aO,d,dA,bQ,a1,t,b,r,aa,bu,fI] [1,aY,dl,go,g5,b5,ap,dR,ac,ab,S,a5,30127831772958],p [K,d5,aO,d,dA,bQ,r,a1,b,t,aa,fJ,h7] [1,aY,dl,go,g5,b5,ab,ap,ac,dR,S,a5,dM],p [K,d5,aO,d,dA,bQ,b,a1,t,r,aa,aU,fK] [1,aY,dl,go,g5,b5,ac,ap,dR,ab,S,a5,dM],p [K,g,i,h,t,ay,f,aO,b,r,a1,a7,ih,O] [1,a0,aN,di,aC,b5,a0,fm,ac,ab,ap,S,aH,a5],p [K,f0,b1,i,ay,dv,aM,b,r,a1,hg,O] [1,aB,gj,fZ,b5,aY,fh,ac,ab,ap,S,a5],p [K,f1,aO,t,ay,f,g,b,r,a1,hg,i,d,O] [1,aH,aC,aC,b5,a0,a0,ac,ab,ap,S,aN,di,a5],p [K,hj,fN,dJ,ay,f,b1,b,r,aa,dI,g,a1] [1,aH,fm,dL,b5,a0,aC,ac,ab,S,a5,a0,ap],p [K,aO,ip,iq,f,ay,g,a1,hk,b,r,aa,fS,fT] [1,0x7c0e62770b3c,56295994586276,0x7c0e62770b3c,80081033656028,b5,80081033656028,ap,0xa07bdc515688,ac,ab,S,a5,-17720164426586],p [K,fT,g,ir,ay,f,b1,a1,hk,b,r,aa,fS] [1,dL,a0,fm,b5,a0,aC,ap,aB,ac,ab,S,a5],p [K,it,g,t,h,ay,f,aO,a1,b,r,aa,fS,fT] [1,aH,a0,aC,di,b5,a0,fm,ap,ac,ab,S,a5,dL],p [K,t,h,d,ay,a1,bv,b,r,b3,fJ,f5,iu] [1,d8,d8,g7,g8,ap,ga,ac,ab,S,a5,fX,dK],p [K,t,h,d,ay,a1,bv,b,r,aa,iv,f5,fK] [1,d8,d8,g7,g8,ap,ga,ac,ab,S,a5,fX,dM],p [K,iw,d,h,t,ay,a1,bv,b,r,aa,aU,f5] [1,dM,g7,d8,d8,g8,ap,ga,ac,ab,S,a5,fX]]
+@[reducible] def c5:List FQ.C:=[p [j,g,i,h,t,M,l,f,d,b,r,q,av,B,o,aP,O] gS,p [j,g,i,h,t,M,l,f,d,b,r,q,av,B,o,bq,O] gS,p [j,g,i,h,t,l,f,d,b,r,q,av,B,bq,M,o,O] [3,C,ax,am,w,ag,C,ak,ah,a9,af,a8,ae,U,U,aA,a6],p [j,g,i,h,t,M,l,f,d,b,r,q,B,au,o,aG,O] dr,p [j,g,i,h,t,M,l,f,d,b,r,q,B,au,o,aP,O] dr,p [j,g,i,h,t,M,l,f,d,b,r,q,B,au,o,bq,O] dr,p [j,g,i,h,t,M,l,f,d,b,r,q,B,V,o,aG,O] dr,p [j,g,i,h,t,M,l,f,d,b,r,q,B,V,o,aP,O] dr,p [j,g,i,h,t,M,l,f,d,b,r,q,B,V,o,bq,O] dr,p [j,g,i,h,t,M,ay,f,d,b,r,q,av,B,fL,a1,O] [3,C,ax,am,w,U,dq,C,ak,ah,a9,af,a8,ae,U,ag,a6],p [j,g,h,i,ay,f,t,d,b,r,q,av,B,fL,a1,M,O] [3,C,am,ax,dq,C,w,ak,ah,a9,af,a8,ae,U,ag,U,a6],p [j,g,h,ay,f,t,d,b,r,q,av,B,fL,M,a1,i,O] [3,C,am,dq,C,w,ak,ah,a9,af,a8,ae,U,U,ag,ax,a6],p [j,y,bM,h,bt,hV,f,d,g,b,x,aa,bc,bF,aD,bL] [5,w,hl,w,fd,fq,D,al,D,ao,an,ar,ai,aj,a2,fc],p [j,g,y,bt,bM,h,f,bL,d,b,x,b3,bc,bF,aD,hW] [5,D,w,fd,hl,w,D,fc,al,ao,an,ar,ai,aj,a2,fq],p [j,h8,aO,h9,bt,bM,b1,y,bL,fN,b,x,aa,bc,bF,aD] [3,gu,a9,gB,hp,hv,bZ,a9,dT,g0,hx,a9,ae,a6,a8,af],p [j,h8,t,bt,bM,d,bL,bv,b,r,aa,bc,bF,ha,aD,fO] [3,gu,dp,hp,dp,ak,dT,D,ah,a9,ae,a6,a8,dp,af,hm],p [j,y,ba,h,hX,bM,f,d,g,b,x,aa,bc,bF,aD,b2] [15,bN,aq,bN,hs,-7957117361335776,bZ,gF,bZ,gJ,gG,gw,fp,gn,a8,fU],p [j,b2,h9,b1,fH,bM,fN,aO,a1,b,r,b3,bc,bF,aD,hb] [3,dT,gB,9927750785352528,a9,hv,g0,a9,ag,ah,a9,ae,a6,a8,af,hn],p [j,fO,b2,t,bM,bv,d,a1,b,r,b3,bc,bF,ha,aD,hb] [3,hm,dT,dp,dp,D,ak,ag,ah,a9,ae,a6,a8,dp,af,hn],p [j,y,bM,h,bv,bP,f,d,g,b,x,aa,bc,bF,aD,dx] [3,846403502563088,-846403502563088,846403502563088,931274962130084,ag,hr,ak,hr,hx,0x44b787b4ffb50,ae,a6,a8,af,49737406895644],p [K,i,h,g,dG,l,f,d,aE,b,x,f8,a4,bj,b7,o] [5,df,aI,aJ,bg,br,aJ,bh,aI,bi,bn,g4,be,bg,g4,bB],p [K,g,i,h,M,l,f,bj,d,b,x,aE,a4,f8,t,b7,o] [10,dn,gc,gA,dg,gl,dn,dg,gm,gI,gx,gr,g2,dh,gk,dh,gv],p [K,g,i,h,M,l,f,bj,d,b,x,aE,a4,f8,b7,t,o] [10,dn,gc,gA,dg,gl,dn,dg,gm,gI,gx,gr,g2,dh,dh,gk,gv],p [K,g,i,h,M,b7,l,f,bj,d,b,x,aE,a4,f8,t,o] [10,dn,gc,gA,dg,dh,gl,dn,dg,gm,gI,gx,gr,g2,dh,gk,gv],p [K,i,h,g,dG,aE,f,d,a1,b,x,d7,b3,bj,b7,b6] [5,df,aI,aJ,65902790680158,aI,aJ,bh,br,bi,bn,be,9282710684467,65902790680158,32337281785785,431014948490529],p [K,a1,i,h,bk,dG,g,f,t,d,b,x,d7,aM,aE,bj,b6] [3,bX,da,0xeab309820318,19402369071471,bf,bm,bm,38804738142942,de,d1,dj,aZ,53413546262330,bz,bf,0xcd24774da4b3],p [K,a1,i,h,dG,g,f,t,d,b,x,d7,aM,bj,aE,bk,b6] [3,bX,da,0xeab309820318,bf,bm,bm,38804738142942,de,d1,dj,aZ,53413546262330,bf,bz,19402369071471,0xcd24774da4b3],p [K,a1,i,h,M,b7,g,f,t,d,b,x,b8,d7,bj,aE,b6] [7,gh,gd,gq,d9,0x7805d6ddfb68,dm,dm,g6,gi,gH,gy,fk,g1,d9,gp,gs],p [K,a1,i,h,M,b7,g,f,t,d,b,x,b8,d7,aE,bj,b6] [7,gh,gd,gq,d9,0x7805d6ddfb68,dm,dm,g6,gi,gH,gy,fk,g1,gp,d9,gs]]
+@[reducible] def c6:List FQ.C:=[p [j,i,h,g,F,l,f,d,y,b,x,aF,a4,au,o,b9,q] [5,az,w,D,a3,aq,D,al,w,ao,an,dk,ai,aj,aw,ar,a2],p [j,i,h,g,F,l,f,d,y,b,x,q,aQ,a4,au,o,a7] hJ,p [j,i,h,g,aT,l,f,d,y,b,x,q,F,a4,au,o,b9] hK,p [j,g,i,h,l,f,y,d,b,x,q,F,a4,au,aF,o,a7] gT,p [j,i,h,g,l,f,d,y,b,x,q,a4,au,aF,o,F,B] gU,p [j,g,i,h,F,l,f,y,d,b,x,q,a4,au,aF,o,B] fx,p [j,i,h,g,F,l,f,d,y,b,x,q,a4,V,o,aF,a7] [5,az,w,D,a3,aq,D,al,w,ao,an,a2,ai,aj,aw,a3,ar],p [j,i,h,g,F,l,f,d,y,b,x,q,aQ,a4,V,o,a7] hJ,p [j,i,h,g,aT,l,f,d,y,b,x,q,F,a4,V,o,b9] hK,p [j,g,i,h,l,f,y,d,b,x,q,F,a4,V,aQ,o,a7] gT,p [j,i,h,g,l,f,d,y,b,x,q,a4,V,aQ,o,F,B] gU,p [j,g,i,h,F,l,f,y,d,b,x,q,a4,V,aQ,o,B] fx,p [j,i,h,g,l,f,d,y,b,x,q,F,a4,V,o,aF,a7] hL,p [j,i,h,g,l,f,d,y,b,x,q,F,a4,V,o,aQ,a7] hL,p [j,g,i,h,aT,l,f,y,d,b,x,q,F,a4,V,b9,o] [5,D,az,w,dk,aq,D,w,al,ao,an,a2,a3,ai,aj,ar,aw],p [j,g,i,h,l,f,y,d,b,x,q,F,a4,V,aF,o,a7] gT,p [j,i,h,g,l,f,d,y,b,x,q,a4,V,aT,o,F,B] gU,p [j,g,i,h,l,f,y,d,b,x,q,a4,V,aF,o,F,B] [5,D,az,w,aq,D,w,al,ao,an,a2,ai,aj,a3,aw,a3,ar],p [j,g,i,h,F,l,f,y,d,b,x,q,a4,V,aT,o,B] fx,p [j,g,i,h,F,l,f,y,d,b,x,q,a4,V,aF,o,B] fx,p [j,i,h,g,F,l,f,d,y,b,x,q,a4,B,o,aF,av] gV,p [j,i,h,g,F,l,f,d,y,b,x,q,a4,B,o,aQ,av] gV,p [j,i,h,g,F,l,f,d,y,b,x,q,a4,B,o,aT,av] gV,p [j,i,h,g,l,f,d,y,b,x,q,a4,B,aF,F,o,av] [5,az,w,D,aq,D,al,w,ao,an,a2,ai,ar,a3,a3,aw,aj],p [j,g,i,h,l,f,y,d,b,x,q,a4,B,aF,o,F,av] [5,D,az,w,aq,D,w,al,ao,an,a2,ai,ar,a3,aw,a3,aj],p [j,g,i,h,l,f,y,d,b,x,q,a4,B,aF,F,o,av] [5,D,az,w,aq,D,w,al,ao,an,a2,ai,ar,a3,a3,aw,aj],p [j,g,i,h,F,l,f,y,d,b,x,q,a4,B,aF,o,av] [5,D,az,w,a3,aq,D,w,al,ao,an,a2,ai,ar,a3,aw,aj],p [j,i,h,g,F,l,f,d,y,b,x,ad,q,au,o,aF,a7] hy,p [j,i,h,g,F,l,f,d,y,b,x,ad,aQ,q,au,o,a7] hz,p [j,i,h,g,aT,l,f,d,y,b,x,ad,F,q,au,o,b9] hA,p [j,g,i,h,l,f,y,d,b,x,ad,F,q,au,aF,o,a7] hB,p [j,i,h,g,l,f,d,y,b,x,ad,q,au,aF,o,F,B] gM]
+@[reducible] def c7:List FQ.C:=[p [j,dw,bs,d,g,l,f,h,y,b,x,aa,bK,h1,aD,o] [5,74842019380687,w,al,D,aq,D,w,w,ao,an,ar,ai,aj,a2,aw],p [j,g,dw,d,h,l,f,y,bs,b,x,aa,bK,aS,aD,o] [5,D,gf,al,w,aq,D,w,w,ao,an,ar,ai,aj,a2,aw],p [j,a1,b0,d,t,b1,ay,y,bs,b,fH,aa,aU,aS,aD,h3] [1,aX,0x9ae6b784949e,bb,C,0xc04f6bb457be0,bV,0x866fb9e3cae0,bA,bD,73907209102704,aK,aW,a2,aV,gB],p [j,y,b0,bt,bs,d,f,g,h,b,x,aa,aU,aS,aD,bL] [5,w,fq,fd,w,al,D,D,w,ao,an,ar,ai,aj,a2,fc],p [j,ba,h,g,bs,b0,f,d,y,b,x,aa,aU,aS,aD,b2] [15,aq,bN,bZ,bN,hs,bZ,gF,bN,gJ,gG,gw,fp,gn,a8,fU],p [j,b0,h,g,bP,bs,f,d,y,b,x,aa,aU,aS,aD,dx] [5,fq,w,D,aq,w,D,al,w,ao,an,ar,ai,aj,a2,aw],p [j,bs,aO,a1,dz,g,f,b1,dA,dy,r,b,b3,bu,aS,aD,fH] [1,gg,gg,aX,0x7baf861a0cc0,345094060612108,481087859959500,0x4cb4702faed2c,410101735983780,26026751357024,bA,bJ,aK,aW,a2,aV,gg],p [j,bL,g,y,bt,h,f,d,bs,b,x,b3,bu,aS,aD,dB] [5,fc,D,w,fd,w,D,al,w,ao,an,ar,ai,aj,a2,gf],p [j,bs,ba,h,dB,g,f,y,d,b,x,b3,bu,aS,aD,b2] [15,bN,aq,bN,632732731662486,bZ,bZ,bN,gF,gJ,gG,gw,fp,gn,a8,fU],p [j,y,dB,d,bP,bs,f,g,h,b,x,b3,bu,aS,aD,dx] [5,w,gf,al,aq,w,D,D,w,ao,an,ar,ai,aj,a2,aw],p [j,g,i,h,t,M,l,f,d,b,r,aG,a4,au,o,bj,q] [3,C,ax,am,w,U,ag,C,ak,ah,a9,hq,a6,a8,aA,ae,af],p [j,g,i,h,t,M,l,f,d,b,r,q,aP,a4,au,o,a7] hM,p [j,g,i,h,t,l,f,d,b,r,q,a4,au,aG,o,M,a7] fy,p [j,g,i,h,M,l,f,aG,d,b,r,q,a4,au,t,o,B] [3,C,ax,am,U,ag,C,U,ak,ah,a9,af,a6,a8,w,aA,ae],p [j,g,i,h,t,l,f,d,b,r,q,a4,au,aG,o,M,B] fy,p [j,g,i,h,t,M,l,f,d,b,r,q,a4,V,o,aG,a7] [3,C,ax,am,w,U,ag,C,ak,ah,a9,af,a6,a8,aA,U,ae],p [j,g,i,h,t,M,l,f,d,b,r,q,aP,a4,V,o,a7] hM,p [j,g,i,h,t,l,f,d,b,r,q,a4,V,aP,o,M,a7] fy,p [j,g,i,h,M,l,f,d,b,r,q,a4,V,t,o,aP,B] [3,C,ax,am,U,ag,C,ak,ah,a9,af,a6,a8,w,aA,U,ae],p [j,g,i,h,t,l,f,d,b,r,q,a4,V,aP,o,M,B] fy,p [j,g,i,h,t,l,f,d,b,r,q,M,a4,V,o,aG,a7] hN,p [j,g,i,h,t,l,f,d,b,r,q,M,a4,V,o,aP,a7] hN,p [j,g,i,h,t,l,f,d,b,r,q,a4,V,aG,M,o,a7] hO,p [j,g,i,h,l,f,aG,d,b,r,q,a4,V,t,M,o,B] [3,C,ax,am,ag,C,U,ak,ah,a9,af,a6,a8,w,U,aA,ae],p [j,g,i,h,t,l,f,d,b,r,q,a4,V,aG,M,o,B] hO,p [j,g,i,h,t,M,l,f,d,b,r,q,a4,B,o,aG,av] gW,p [j,g,i,h,t,M,l,f,d,b,r,q,a4,B,o,aP,av] gW,p [j,g,i,h,t,M,l,f,d,b,r,q,a4,B,o,bq,av] gW,p [j,g,i,h,M,l,f,aG,d,b,r,q,a4,B,t,o,av] [3,C,ax,am,U,ag,C,U,ak,ah,a9,af,a6,ae,w,aA,a8],p [j,g,i,h,l,f,aG,d,b,r,q,a4,B,t,M,o,av] [3,C,ax,am,ag,C,U,ak,ah,a9,af,a6,ae,w,U,aA,a8],p [j,g,i,h,l,f,aG,d,b,r,q,a4,B,t,o,M,av] [3,C,ax,am,ag,C,U,ak,ah,a9,af,a6,ae,w,aA,U,a8],p [j,g,i,h,t,l,f,d,b,r,q,a4,B,aG,M,o,av] [3,C,ax,am,w,ag,C,ak,ah,a9,af,a6,ae,U,U,aA,a8]]
+@[reducible] def c8:List FQ.C:=[p [j,i,h,g,F,l,f,d,y,b,x,q,av,B,o,aQ,O] gQ,p [j,i,h,g,F,l,f,d,y,b,x,q,av,B,o,aT,O] gQ,p [j,i,h,g,aM,F,ay,f,d,y,b,x,q,av,a1,b9,O] [1,dP,bI,bC,fr,aK,fi,bC,bb,bI,bD,dQ,aV,a2,aX,aK,aW],p [j,g,i,h,F,ay,f,y,d,b,x,aM,q,av,b9,a1,O] [1,bC,dP,bI,aK,fi,bC,bI,bb,bD,dQ,fr,aV,a2,aK,aX,aW],p [j,g,i,h,F,l,f,y,d,b,x,q,av,B,aT,o,O] [5,D,az,w,a3,aq,D,w,al,ao,an,a2,aj,ar,a3,aw,ai],p [j,i,h,g,F,l,f,d,y,b,x,q,B,au,o,aF,O] ds,p [j,i,h,g,F,l,f,d,y,b,x,q,B,au,o,aQ,O] ds,p [j,i,h,g,F,l,f,d,y,b,x,q,B,au,o,aT,O] ds,p [j,i,h,g,F,l,f,d,y,b,x,q,B,V,o,aF,O] ds,p [j,i,h,g,F,l,f,d,y,b,x,q,B,V,o,aQ,O] ds,p [j,i,h,g,F,l,f,d,y,b,x,q,B,V,o,aT,O] ds,p [K,a1,i,h,dD,dG,g,f,t,d,b,x,bj,d7,b7,aE,b9,b6] [7,gh,gd,gq,d9,fk,dm,dm,g6,gi,gH,gy,fk,g1,45272194500099,gp,d9,gs]]
+@[reducible] def c9:List FQ.C:=[p [d6,hZ,f6,f7,l,b,x,i0,b3] [1,-94641501663204,aY,bl,ap,d0,bl,S,a5],p [d6,f6,l,f7,b,x,dE,i1,b0] [1,aY,ap,bl,d0,bl,S,a5,dK],p [d6,f7,l,f6,b,x,dE,i2,dB] [1,bl,ap,aY,d0,bl,S,a5,dK],p [d6,f7,l,f6,b,x,dE,i3,fI] [1,bl,ap,aY,d0,bl,S,a5,dM],p [d6,i4,i5,i6,hc,l,t,b,r,dE,hd,he] [1,29634576851456,0x796568a77b58,66738227232172,0x796568a77b58,ap,aY,ac,ab,S,a5,3241281843128],p [d6,r,i7,i8,l,t,b,hc,dE,hd,he] [1,ab,0xb6181cfb3904,aY,ap,aJ,ac,0xb6181cfb3904,S,a5,19925838651171]]
+@[reducible] def c10:List FQ.C:=[p [j,i,h,g,f2,y,f,d,a1,b,x,bR,bS,b3,dC,F,bT,f3,b6] [5,az,w,D,0x7be63ae20a42,w,D,al,aq,ao,an,aj,ai,0x7efdc6452f45,0x7be63ae20a42,fp,a2,0xf78203d8c4c6,0x9b5488df95958],p [j,a1,i,h,dD,f2,g,f,t,d,b,x,bS,aM,dC,bR,y,bT,f3,b6] [1,aX,311124303645440,dS,a6,aK,ft,ft,0x5cab42b33740,bb,bD,871744652221260,aW,51573574812132,aK,a2,438395968945828,aV,fg,566143815708416],p [j,a1,i,h,f4,f2,g,f,t,d,b,x,bR,dC,aM,bS,y,bT,F,b6] [1,aX,301838323999536,dS,fg,aK,fs,fs,0x6300ce56b51c,bb,bD,829957743814692,a2,aK,67824039192464,aW,424466999476972,aV,a6,552214846239560],p [j,a1,i,h,f4,f2,g,f,t,d,b,x,bR,aM,bS,dD,y,bT,dC,b6] [1,aX,dP,dS,fg,aK,bC,bC,0xbfac1109ec5c,bb,bD,dQ,a2,305568838335952,aW,a6,bI,aV,aK,348433589830856],p [j,a1,i,h,hR,f3,g,f,t,d,b,x,fM,bS,bR,F,y,bT,dC,b6] [7,0xd3c06cca893c,0x87862899fd490,0xff865c1ccfbfc,0xfdfb8c8a5e8a,487936109158165,hw,hw,558513672994068,0x72f263178ef00,0x15f3f34d083bd0000,7030536912167196,0x6143a8462533,0x6c1d23266b20,0xad416917bcf1,356617198715232,0xc00778fa381d4,38099289528573,0xfdfb8c8a5e8a,0xf2dc4dad41458],p [j,a1,i,h,f3,g,f,t,d,b,x,bS,aM,fM,bR,y,bT,dD,b6] [1,aX,311124303645440,dS,0x63ae00ffffa9,ft,ft,0x5cab42b33740,bb,bD,871744652221260,aW,51573574812132,aK,a2,438395968945828,aV,a6,566143815708416],p [j,a1,i,h,F,g,f,t,d,b,x,bR,b9,aM,bS,y,bT,f4,b6] [1,aX,301838323999536,dS,0x60833b2e40bb,fs,fs,0x6300ce56b51c,bb,bD,829957743814692,a2,aK,67824039192464,aW,424466999476972,aV,fg,552214846239560]]
+@[reducible] def c11:List FQ.C:=[p [j,g,i,h,t,f4,d,f,a1,b,r,hS,aM,hT,fM,M,hU,dD,b6] [3,C,ax,0x6d82b9c33476c,963265838031798,ae,ak,C,ag,ah,a9,a8,0x6003bc7d1c0ea,a6,ae,0x8b00e40cd2e0,af,0x948135820faa,383243540287764]]
+@[reducible] def c12:List FQ.C:=[p [K,g,i,h,t,bP,bk,f,d,b,r,bd,aM,b8,aR,a1] [1,a0,aN,fj,ff,S,S,a0,aB,ac,ab,a5,fl,S,aZ,23606744188693]]
+end _FC_DropPrice720
+end
+open _FC_DropPrice720 (c0 c1 c2 c3 c4 c5 c6 c7 c8 c9 c10 c11 c12)
+private theorem _K0:FQ.allOkB 18446744073709551616 14 c0=true:=by decide +kernel
+private theorem _K1:FQ.allOkB 147573952589676412928 17 c1=true:=by decide +kernel
+private theorem _K2:FQ.allOkB 73786976294838206464 15 c2=true:=by decide +kernel
+private theorem _K3:FQ.allOkB 73786976294838206464 16 c3=true:=by decide +kernel
+private theorem _K4:FQ.allOkB 4611686018427387904 13 c4=true:=by decide +kernel
+private theorem _K5:FQ.allOkB 590295810358705651712 16 c5=true:=by decide +kernel
+private theorem _K6:FQ.allOkB 147573952589676412928 17 c6=true:=by decide +kernel
+private theorem _K7:FQ.allOkB 590295810358705651712 16 c7=true:=by decide +kernel
+private theorem _K8:FQ.allOkB 147573952589676412928 17 c8=true:=by decide +kernel
+private theorem _K9:FQ.allOkB 4611686018427387904 12 c9=true:=by decide +kernel
+private theorem _K10:FQ.allOkB 295147905179352825856 19 c10=true:=by decide +kernel
+private theorem _K11:FQ.allOkB 73786976294838206464 18 c11=true:=by decide +kernel
+private theorem _K12:FQ.allOkB 4611686018427387904 15 c12=true:=by decide +kernel
+private abbrev _P:=@FQ.S.P
+private theorem _0{x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13:Int}(i:Nat):FQ.ApplyRows [x0,x1,x2,x3,x4,x5,x6,x7,x8,x9,x10,x11,x12,x13] (FQ.getC c0 i).rs:=FQ.fB14 _K0 i
+private theorem _1{x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16:Int}(i:Nat):FQ.ApplyRows [x0,x1,x2,x3,x4,x5,x6,x7,x8,x9,x10,x11,x12,x13,x14,x15,x16] (FQ.getC c1 i).rs:=FQ.fB17 _K1 i
+private theorem _2{x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14:Int}(i:Nat):FQ.ApplyRows [x0,x1,x2,x3,x4,x5,x6,x7,x8,x9,x10,x11,x12,x13,x14] (FQ.getC c2 i).rs:=FQ.fB15 _K2 i
+private theorem _3{x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15:Int}(i:Nat):FQ.ApplyRows [x0,x1,x2,x3,x4,x5,x6,x7,x8,x9,x10,x11,x12,x13,x14,x15] (FQ.getC c3 i).rs:=FQ.fB16 _K3 i
+private theorem _4{x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12:Int}(i:Nat):FQ.ApplyRows [x0,x1,x2,x3,x4,x5,x6,x7,x8,x9,x10,x11,x12] (FQ.getC c4 i).rs:=FQ.fB13 _K4 i
+private theorem _5{x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15:Int}(i:Nat):FQ.ApplyRows [x0,x1,x2,x3,x4,x5,x6,x7,x8,x9,x10,x11,x12,x13,x14,x15] (FQ.getC c5 i).rs:=FQ.fB16 _K5 i
+private theorem _6{x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16:Int}(i:Nat):FQ.ApplyRows [x0,x1,x2,x3,x4,x5,x6,x7,x8,x9,x10,x11,x12,x13,x14,x15,x16] (FQ.getC c6 i).rs:=FQ.fB17 _K6 i
+private theorem _7{x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15:Int}(i:Nat):FQ.ApplyRows [x0,x1,x2,x3,x4,x5,x6,x7,x8,x9,x10,x11,x12,x13,x14,x15] (FQ.getC c7 i).rs:=FQ.fB16 _K7 i
+private theorem _8{x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16:Int}(i:Nat):FQ.ApplyRows [x0,x1,x2,x3,x4,x5,x6,x7,x8,x9,x10,x11,x12,x13,x14,x15,x16] (FQ.getC c8 i).rs:=FQ.fB17 _K8 i
+private theorem _9{x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11:Int}(i:Nat):FQ.ApplyRows [x0,x1,x2,x3,x4,x5,x6,x7,x8,x9,x10,x11] (FQ.getC c9 i).rs:=FQ.fB12 _K9 i
+private theorem _10{x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18:Int}(i:Nat):FQ.ApplyRows [x0,x1,x2,x3,x4,x5,x6,x7,x8,x9,x10,x11,x12,x13,x14,x15,x16,x17,x18] (FQ.getC c10 i).rs:=FQ.fB19 _K10 i
+private theorem _11{x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17:Int}(i:Nat):FQ.ApplyRows [x0,x1,x2,x3,x4,x5,x6,x7,x8,x9,x10,x11,x12,x13,x14,x15,x16,x17] (FQ.getC c11 i).rs:=FQ.fB18 _K11 i
+private theorem _12{x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14:Int}(i:Nat):FQ.ApplyRows [x0,x1,x2,x3,x4,x5,x6,x7,x8,x9,x10,x11,x12,x13,x14] (FQ.getC c12 i).rs:=FQ.fB15 _K12 i
+end _FQCerts
+open ProximityPrize.SubmissionBinaryLower.JCells73
 namespace ProximityPrize.SubmissionBinaryLower
 section
 set_option maxHeartbeats 40000000
@@ -647,7 +1134,7 @@ theorem trialCases73jpsid:JRules72 .d .psi 32 ⟨1322042689929920,13220426899299
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
   obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
   simp only[Zero,JSpec72,dSpec] at jetCost
-  have cashZ : 0<z ∨ 4*(k-r+w)≤ -3*32 ∨ (4*(k-r+w)= -2*32 ∧ 4*32≤yJ) ∨ (4*(k-r+w)= -32 ∧ 2*32≤yJ) ∨ 0≤4*(k-r+w):=by
+  have cashZ : 0<z∨4*(k-r+w)≤ -3*32∨(4*(k-r+w)= -2*32∧4*32≤yJ)∨(4*(k-r+w)= -32∧2*32≤yJ)∨0≤4*(k-r+w):=by
     by_cases hz72:z=0
     ·have hh:=jzero rfl hz72
      clear * - hh hb0
@@ -657,29 +1144,131 @@ theorem trialCases73jpsid:JRules72 .d .psi 32 ⟨1322042689929920,13220426899299
   simp only[Zero,TSpec62,psiSpec] at mix
   change Zero45 _ _ _ _ _ at cost
   rcases cost with ⟨V,a1,a6,b9⟩|⟨V,a1⟩|⟨V,a1⟩|⟨V,a1⟩|⟨V,a1⟩
-  ·rcases (Narrow73.zero0 mix V (by decide)) with ⟨I,O,Q,l⟩|⟨I,O,Q,l,c9⟩;rcases (Narrow73.zero0 jetCost V (by decide)) with ⟨D,U,W,s⟩|⟨D,U,W,s,b6⟩;linarith only[V,erz,ezr,h.q.hc,h.pay.pole.1,un,a1,b9,l,s];linarith only[V,erz,ezr,h.q.hc,h.pay.pole.1,un,a1,b9,l,b6];rcases (Narrow73.zero0 jetCost V (by decide)) with ⟨D,U,W,s⟩|⟨D,U,W,s,b6⟩;linarith only[V,erz,ezr,h.q.hc,h.pay.pole.1,un,a1,b9,c9,s];linarith only[V,erz,ezr,h.q.hc,h.pay.pole.1,un,a1,b9,c9,b6]
-  ·rcases (Narrow73.zero1 mix V (by decide)) with ⟨I,O⟩|⟨I,O,Q⟩;rcases (Narrow73.zero1 jetCost V (by decide)) with ⟨D,U⟩|⟨D,U,W⟩;linarith only[erz,h.q.hc,ezr,h.pay.pole.1,un,h.q.hL,a1,O,U,V];linarith only[erz,h.q.hc,ezr,h.pay.pole.1,un,h.q.hL,a1,O,W,V];rcases (Narrow73.zero1 jetCost V (by decide)) with ⟨D,U⟩|⟨D,U,W⟩;linarith only[erz,h.q.hc,ezr,h.pay.pole.1,un,h.q.hL,a1,Q,U,V];linarith only[erz,h.q.hc,ezr,h.pay.pole.1,un,h.q.hL,a1,Q,W,V]
+  ·rcases (Narrow73.zero0 mix V (by decide)) with ⟨I,O,Q,l⟩|⟨I,O,Q,l,c9⟩
+   ·rcases (Narrow73.zero0 jetCost V (by decide)) with ⟨D,U,W,s⟩|⟨D,U,W,s,b6⟩
+    ·linarith only[V,erz,ezr,h.q.hc,h.pay.pole.1,un,a1,b9,l,s]
+    ·linarith only[V,erz,ezr,h.q.hc,h.pay.pole.1,un,a1,b9,l,b6]
+   ·rcases (Narrow73.zero0 jetCost V (by decide)) with ⟨D,U,W,s⟩|⟨D,U,W,s,b6⟩
+    ·linarith only[V,erz,ezr,h.q.hc,h.pay.pole.1,un,a1,b9,c9,s]
+    ·linarith only[V,erz,ezr,h.q.hc,h.pay.pole.1,un,a1,b9,c9,b6]
+  ·rcases (Narrow73.zero1 mix V (by decide)) with ⟨I,O⟩|⟨I,O,Q⟩
+   ·rcases (Narrow73.zero1 jetCost V (by decide)) with ⟨D,U⟩|⟨D,U,W⟩
+    ·linarith only[erz,h.q.hc,ezr,h.pay.pole.1,un,h.q.hL,a1,O,U,V]
+    ·linarith only[erz,h.q.hc,ezr,h.pay.pole.1,un,h.q.hL,a1,O,W,V]
+   ·rcases (Narrow73.zero1 jetCost V (by decide)) with ⟨D,U⟩|⟨D,U,W⟩
+    ·linarith only[erz,h.q.hc,ezr,h.pay.pole.1,un,h.q.hL,a1,Q,U,V]
+    ·linarith only[erz,h.q.hc,ezr,h.pay.pole.1,un,h.q.hL,a1,Q,W,V]
   ·rcases (Narrow73.zero2 mix V (by decide)) with ⟨I,O⟩
    ·rcases (Narrow73.zero2 jetCost V (by decide)) with ⟨D,U⟩
     ·linarith only[ezr,h.q.hc,erz,h.pay.pole.1,un,h.q.hL,a1,O,U,V]
   ·rcases (Narrow73.zero3 mix V (by decide)) with ⟨I,O⟩
    ·rcases (Narrow73.zero3 jetCost V (by decide)) with ⟨D,U⟩
     ·linarith only[ezr,h.q.hc,erz,h.pay.pole.1,un,h.q.hL,a1,O,U,V]
-  ·rcases (Narrow73.zero4 mix V (by decide)) with ⟨I,O,Q⟩|⟨I,O,Q⟩|⟨I,O⟩;rcases (Narrow73.zero4 jetCost V (by decide)) with ⟨D,U,W⟩|⟨D,U,W⟩|⟨D,U⟩;rcases cashZ with F|F|⟨F,a4⟩|⟨F,a4⟩|F;rcases splitGap53 h.q.hp (by decide) (3) with J|J;exact jnt6 Ug 0 J h.q.hv.1 kwz ez V;linarith only[h.so,kz,J,ez,h.q.hc,h.b0,h.q.hi,h.pay.pole.1,ut,h.q.hL,a1,Q,W,V];exact jnt3 UN 1 I F;exact jnt3 UN 2 I F;linarith only[h.so,kz,kwz,ez,h.q.hc,h.b0,h.q.hi,h.pay.pole.1,ut,h.q.hL,a1,Q,V,a4];exact jnt3 UN 3 F V;linarith only[h.so,kz,kwz,ez,h.q.hc,h.b0,h.q.hi,h.pay.pole.1,ut,h.q.hL,a1,Q,W,V];exact jnt3 Um 4 I D;rcases (Narrow73.zero4 jetCost V (by decide)) with ⟨D,U,W⟩|⟨D,U,W⟩|⟨D,U⟩;linarith only[h.so,kz,kwz,ez,h.q.hc,h.b0,h.q.hi,h.pay.pole.1,ut,h.q.hL,a1,Q,W,V];linarith only[h.so,kz,kwz,ez,h.q.hc,h.b0,h.q.hi,h.pay.pole.1,ut,h.q.hL,a1,Q,W,V];exact jnt3 Um 4 I D;rcases (Narrow73.zero4 jetCost V (by decide)) with ⟨D,U,W⟩|⟨D,U,W⟩|⟨D,U⟩;exact jnt3 Um 4 D I;exact jnt3 Um 4 D I;linarith only[ez,kwz,h.q.he.2,h.q.hc,h.q.hi,kz,h.pay.pole.1,ut,h.q.hL,a1,O,U,I]
+  ·rcases (Narrow73.zero4 mix V (by decide)) with ⟨I,O,Q⟩|⟨I,O,Q⟩|⟨I,O⟩
+   ·rcases (Narrow73.zero4 jetCost V (by decide)) with ⟨D,U,W⟩|⟨D,U,W⟩|⟨D,U⟩
+    ·rcases cashZ with F|F|⟨F,a4⟩|⟨F,a4⟩|F
+     ·rcases splitGap53 h.q.hp (by decide) (3) with J|J
+      ·exact jnt6 Ug 0 J h.q.hv.1 kwz ez V
+      ·linarith only[h.so,kz,J,ez,h.q.hc,h.b0,h.q.hi,h.pay.pole.1,ut,h.q.hL,a1,Q,W,V]
+     ·exact jnt3 UN 1 I F
+     ·exact jnt3 UN 2 I F
+     ·linarith only[h.so,kz,kwz,ez,h.q.hc,h.b0,h.q.hi,h.pay.pole.1,ut,h.q.hL,a1,Q,V,a4]
+     ·exact jnt3 UN 3 F V
+    ·linarith only[h.so,kz,kwz,ez,h.q.hc,h.b0,h.q.hi,h.pay.pole.1,ut,h.q.hL,a1,Q,W,V]
+    ·exact jnt3 Um 4 I D
+   ·rcases (Narrow73.zero4 jetCost V (by decide)) with ⟨D,U,W⟩|⟨D,U,W⟩|⟨D,U⟩
+    ·linarith only[h.so,kz,kwz,ez,h.q.hc,h.b0,h.q.hi,h.pay.pole.1,ut,h.q.hL,a1,Q,W,V]
+    ·linarith only[h.so,kz,kwz,ez,h.q.hc,h.b0,h.q.hi,h.pay.pole.1,ut,h.q.hL,a1,Q,W,V]
+    ·exact jnt3 Um 4 I D
+   ·rcases (Narrow73.zero4 jetCost V (by decide)) with ⟨D,U,W⟩|⟨D,U,W⟩|⟨D,U⟩
+    ·exact jnt3 Um 4 D I
+    ·exact jnt3 Um 4 D I
+    ·linarith only[ez,kwz,h.q.he.2,h.q.hc,h.q.hi,kz,h.pay.pole.1,ut,h.q.hL,a1,O,U,I]
  ·intro k r e w a H G c b v i p T u z L xT yT yW yJ h lev hb0 hg ie hw hf hp cost mix jetCost
   norm_num[Level53] at lev
   subst H
   obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  have A:=h.pay.pole.1;have f:=h.q.he.2;have g:=h.b0;have t:=h.so;have x:=h.q.hL;have p0:=h.q.hv.2;have p1:=h.q.hi;have p2:=h.q.hc
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
   obtain ⟨ef,gr,her,lf⟩:=h.outside hg hw hf
   simp only[JSpec72,dSpec] at jetCost
   simp only[TSpec62,psiSpec] at mix
   obtain ⟨cost,more⟩:=cost
-  rcases cost with ⟨V,a1⟩|⟨V,a1⟩|⟨V,a1,a6⟩|⟨V,a1,a6⟩|⟨V,a1⟩;rcases costs53 mix hp with ⟨I,O⟩|⟨I,O,Q⟩|⟨I,O,Q⟩|⟨I,O⟩;rcases hf with D|D;linarith only[h.q.hi,D,h.q.he.2,h.q.hK,h.so,h.q.hc,h.b0,h.q.hv.2,h.pay.pole.1,ut,h.q.hL,a1,O,jetCost,hg];linarith only[V,D,h.q.he.2,h.so,h.q.hc,h.b0,h.q.hv.2,av,h.pay.pole.1,un,h.q.hL,a1,O,jetCost,hg];rcases hf with D|D;linarith only[h.so,I,h.q.he.2,h.q.hi,h.q.hv.2,h.q.hc,h.b0,D,h.pay.pole.1,ut,h.q.hL,a1,Q,jetCost,hg];linarith only[h.so,V,h.q.he.2,h.q.hv.2,h.q.hc,h.b0,av,D,h.pay.pole.1,un,h.q.hL,a1,Q,jetCost,hg];exact jnt3 Uh 0 V I;exact jnt3 Uh 1 V I;rcases costs53 mix hp with ⟨I,O⟩|⟨I,O,Q⟩|⟨I,O,Q⟩|⟨I,O⟩;exact jnt3 Uh 2 V I;rcases hf with D|D;linarith only[h.so,V,h.q.hv.2,h.q.hi,h.q.hc,h.b0,h.q.he.2,D,h.pay.pole.1,ut,h.q.hL,a1,Q,jetCost,hg];rcases step53 r (36) with F|F;rcases h.vCases with J|⟨J,a5,b3,b1,b8,c3⟩;rcases step53 r (34) with j|j;exact jnt8 Uo 4 h.so V h.q.ha h.q.hv.2 h.b0 j D h.q.hv.1 hg;rcases h.bucket hg with a2|⟨a2,c0⟩|⟨a2,c0⟩|⟨a2,c0⟩;rcases step53 i (0) with a3|a3;rcases step53 k (14) with a8|a8;exact jnt6 Ug 12 V a3 j h.so h.b0 h.q.hv.1 a8;linarith only[cm,V,h.q.he.2,h.q.hi,J,a2,av,D,h.pay.pole.1,h.q.ha,h.q.hL,a1,Q,jetCost,a8];rcases step53 k (13) with a8|a8;exact jnt6 Ug 13 h.q.hv.2 V a8 h.so h.b0 h.q.hv.1 j;linarith only[cm,h.q.he.2,V,a3,ut,a2,a8,h.pay.pole.1,J,h.q.hL,a1,Q,jetCost,j];exact jnt2 Uk 4 gr F a2;exact jnt2 Uk 5 gr F a2;exact jnt2 Uk 6 gr F a2;exact jnt5 Ut 4 b1 V F a5 D hg;rcases h.bucket hg with J|⟨J,a5⟩|⟨J,a5⟩|⟨J,a5⟩;rcases h.vCases with j|⟨j,b4,c2,c8,d4,d5⟩;linarith only[cm,V,j,h.so,J,h.b0,h.q.he.2,h.pay.pole.1,ut,h.q.hL,a1,Q,jetCost,F];rcases step53 k (16) with a2|a2;exact jnt3 UN 4 V a2 c8 F;linarith only[cm,V,h.q.hi,h.q.he.2,ie,F,J,a2,h.pay.pole.1,ut,h.q.hL,a1,Q,jetCost];linarith only[av,V,a5,D,h.q.he.2,h.b0,h.so,h.q.hv.2,h.pay.pole.1,un,h.q.hL,a1,Q,jetCost,J];linarith only[a5,h.q.hv.2,h.so,D,V,h.b0,h.q.he.2,av,h.pay.pole.1,un,h.q.hL,a1,Q,jetCost,J];linarith only[V,h.q.hv.2,h.so,a5,D,h.b0,h.q.he.2,av,h.pay.pole.1,un,h.q.hL,a1,Q,jetCost,J];exact jnt3 UT 0 V I;exact jnt3 UT 1 V I;rcases costs53 mix hp with ⟨I,O⟩|⟨I,O,Q⟩|⟨I,O,Q⟩|⟨I,O⟩;exact jnt3 Uh 3 I V;exact jnt3 Uh 4 O V;rcases hf with D|D;linarith only[h.so,D,h.q.he.2,h.q.hi,h.q.hc,h.b0,hg,h.q.hv.2,h.pay.pole.1,ut,O,a6,Q,jetCost,V];rcases step53 r (33) with F|F;rcases h.vCases with J|⟨J,a5,b3,b1,b8,c3⟩;linarith only[D,ie,cm,ef,h.so,h.b0,J,her,V,ut,h.pay.pole.1,O,a6,Q,jetCost,h.q.ha];exact jnt5 Ut 0 b1 D a5 I hg F;rcases h.bucket hg with J|⟨J,a5⟩|⟨J,a5⟩|⟨J,a5⟩;rcases h.vCases with j|⟨j,b4,c2,c8,d4,d5⟩;linarith only[cm,h.so,j,J,h.b0,F,h.pay.pole.1,ut,O,a6,Q,ef,jetCost,V];rcases splitGap53 h.q.hp (by decide) (16) with a2|a2;exact jnt2 Uk 1 a2 h.q.he.2 F;linarith only[h.q.he.2,cm,ie,h.q.hi,h.so,J,h.b0,a2,h.pay.pole.1,ut,O,a6,Q,jetCost,V];linarith only[J,h.so,av,a5,h.q.hv.2,h.b0,h.q.he.2,D,h.pay.pole.1,un,O,a6,Q,jetCost,I];linarith only[D,a5,h.q.hv.2,I,h.so,h.b0,av,h.q.he.2,h.pay.pole.1,un,O,a6,Q,jetCost,J];linarith only[av,I,h.q.he.2,a5,D,h.b0,h.so,h.q.hv.2,h.pay.pole.1,un,O,a6,Q,jetCost,J];linarith only[hw,ef,ie,h.q.he.2,gr,h.b0,cm,h.q.hi,h.pay.pole.1,ut,h.q.hL,a6,O,jetCost,I];rcases costs53 mix hp with ⟨I,O⟩|⟨I,O,Q⟩|⟨I,O,Q⟩|⟨I,O⟩;exact jnt3 Uh 5 I V;exact jnt3 Uh 6 O V;exact jnt3 Uh 7 I V;linarith only[hw,ef,ie,h.q.he.2,gr,h.b0,ut,cm,h.pay.pole.1,h.q.hi,h.q.hL,a6,O,jetCost,V];rcases costs53 mix hp with ⟨I,O⟩|⟨I,O,Q⟩|⟨I,O,Q⟩|⟨I,O⟩;exact jnt3 Uh 8 I V;exact jnt3 Uh 9 O V;exact jnt3 Uh 10 I V;linarith only[hw,ef,ie,h.q.he.2,gr,h.b0,h.pay.pole.1,cm,h.q.hi,ut,h.q.hL,a1,O,jetCost,V]
+  rcases cost with ⟨V,a1⟩|⟨V,a1⟩|⟨V,a1,a6⟩|⟨V,a1,a6⟩|⟨V,a1⟩
+  ·rcases costs53 mix hp with ⟨I,O⟩|⟨I,O,Q⟩|⟨I,O,Q⟩|⟨I,O⟩
+   ·rcases hf with D|D
+    ·exact _P fun z=>_2 0 z p1 D f h.q.hK t p2 g p0 A ut x a1 O jetCost hg
+    ·exact _P fun z=>_7 0 z V D f t p2 g p0 av A un x a1 O jetCost hg
+   ·rcases hf with D|D
+    ·exact _P fun z=>_2 1 z t I f p1 p0 p2 g D A ut x a1 Q jetCost hg
+    ·exact _P fun z=>_7 1 z t V f p0 p2 g av D A un x a1 Q jetCost hg
+   ·exact jnt3 Uh 0 V I
+   ·exact jnt3 Uh 1 V I
+  ·rcases costs53 mix hp with ⟨I,O⟩|⟨I,O,Q⟩|⟨I,O,Q⟩|⟨I,O⟩
+   ·exact jnt3 Uh 2 V I
+   ·rcases hf with D|D
+    ·exact _P fun z=>_2 2 z t V p0 p1 p2 g f D A ut x a1 Q jetCost hg
+    ·rcases step53 r (36) with F|F
+     ·rcases h.vCases with J|⟨J,a5,b3,b1,b8,c3⟩
+      ·rcases step53 r (34) with j|j
+       ·exact jnt8 Uo 4 h.so V h.q.ha h.q.hv.2 h.b0 j D h.q.hv.1 hg
+       ·rcases h.bucket hg with a2|⟨a2,c0⟩|⟨a2,c0⟩|⟨a2,c0⟩
+        ·rcases step53 i (0) with a3|a3
+         ·rcases step53 k (14) with a8|a8
+          ·exact jnt6 Ug 12 V a3 j h.so h.b0 h.q.hv.1 a8
+          ·exact _P fun z=>_7 2 z cm V f p1 J a2 av D A h.q.ha x a1 Q jetCost a8
+         ·rcases step53 k (13) with a8|a8
+          ·exact jnt6 Ug 13 h.q.hv.2 V a8 h.so h.b0 h.q.hv.1 j
+          ·exact _P fun z=>_2 3 z cm f V a3 ut a2 a8 A J x a1 Q jetCost j
+        ·exact jnt2 Uk 4 gr F a2
+        ·exact jnt2 Uk 5 gr F a2
+        ·exact jnt2 Uk 6 gr F a2
+      ·exact jnt5 Ut 4 b1 V F a5 D hg
+     ·rcases h.bucket hg with J|⟨J,a5⟩|⟨J,a5⟩|⟨J,a5⟩
+      ·rcases h.vCases with j|⟨j,b4,c2,c8,d4,d5⟩
+       ·exact _P fun z=>_2 4 z cm V j t J g f A ut x a1 Q jetCost F
+       ·rcases step53 k (16) with a2|a2
+        ·exact jnt3 UN 4 V a2 c8 F
+        ·exact _P fun z=>_2 5 z cm V p1 f ie F J a2 A ut x a1 Q jetCost
+      ·exact _P fun z=>_7 3 z av V a5 D f g t p0 A un x a1 Q jetCost J
+      ·exact _P fun z=>_7 4 z a5 p0 t D V g f av A un x a1 Q jetCost J
+      ·exact _P fun z=>_7 5 z V p0 t a5 D g f av A un x a1 Q jetCost J
+   ·exact jnt3 UT 0 V I
+   ·exact jnt3 UT 1 V I
+  ·rcases costs53 mix hp with ⟨I,O⟩|⟨I,O,Q⟩|⟨I,O,Q⟩|⟨I,O⟩
+   ·exact jnt3 Uh 3 I V
+   ·exact jnt3 Uh 4 O V
+   ·rcases hf with D|D
+    ·exact _P fun z=>_2 6 z t D f p1 p2 g hg p0 A ut O a6 Q jetCost V
+    ·rcases step53 r (33) with F|F
+     ·rcases h.vCases with J|⟨J,a5,b3,b1,b8,c3⟩
+      ·exact _P fun z=>_7 6 z D ie cm ef t g J her V ut A O a6 Q jetCost h.q.ha
+      ·exact jnt5 Ut 0 b1 D a5 I hg F
+     ·rcases h.bucket hg with J|⟨J,a5⟩|⟨J,a5⟩|⟨J,a5⟩
+      ·rcases h.vCases with j|⟨j,b4,c2,c8,d4,d5⟩
+       ·exact _P fun z=>_2 7 z cm t j J g F A ut O a6 Q ef jetCost V
+       ·rcases splitGap53 h.q.hp (by decide) (16) with a2|a2
+        ·exact jnt2 Uk 1 a2 h.q.he.2 F
+        ·exact _P fun z=>_2 8 z f cm ie p1 t J g a2 A ut O a6 Q jetCost V
+      ·exact _P fun z=>_7 7 z J t av a5 p0 g f D A un O a6 Q jetCost I
+      ·exact _P fun z=>_7 8 z D a5 p0 I t g av f A un O a6 Q jetCost J
+      ·exact _P fun z=>_7 9 z av I f a5 D g t p0 A un O a6 Q jetCost J
+   ·exact _P fun z=>_2 9 z hw ef ie f gr g cm p1 A ut x a6 O jetCost I
+  ·rcases costs53 mix hp with ⟨I,O⟩|⟨I,O,Q⟩|⟨I,O,Q⟩|⟨I,O⟩
+   ·exact jnt3 Uh 5 I V
+   ·exact jnt3 Uh 6 O V
+   ·exact jnt3 Uh 7 I V
+   ·exact _P fun z=>_2 10 z hw ef ie f gr g ut cm A p1 x a6 O jetCost V
+  ·rcases costs53 mix hp with ⟨I,O⟩|⟨I,O,Q⟩|⟨I,O,Q⟩|⟨I,O⟩
+   ·exact jnt3 Uh 8 I V
+   ·exact jnt3 Uh 9 O V
+   ·exact jnt3 Uh 10 I V
+   ·exact _P fun z=>_2 11 z hw ef ie f gr g A cm p1 ut x a1 O jetCost V
  ·intro k r e w a H G c b v i p T u z L xT yT yW yJ h lev hg ie hk hs hv hL hX cost mix jetCost jlog
   norm_num[Level53] at lev
   subst H
   obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  have A:=h.pay.pole.1;have f:=h.so;have g:=h.b0;have t:=h.q.he.2;have x:=h.q.hv.2;have p0:=h.q.hc;have p1:=h.q.hi
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
   have rv:2*v≤r:=h.twoV73 hv
   obtain ⟨N,nu3,lmu3,xmu3,nuq3,rest3,eqn3⟩:=jetCost
@@ -694,51 +1283,348 @@ theorem trialCases73jpsid:JRules72 .d .psi 32 ⟨1322042689929920,13220426899299
    simp only[Mode53.spec,gSpec45,pSpec45] at eqn
    rcases eqn with ⟨K,S⟩|⟨K,S,a0,o⟩|⟨K,S,a0,o⟩|⟨K,S,a0⟩
    ·rcases eqn2 with ⟨I,O⟩|⟨I,O,Q,l⟩|⟨I,O,Q,l⟩|⟨I,O,Q⟩
-    ·rcases eqn3 with ⟨D,U⟩|⟨D,U,W,s⟩|⟨D,U,W,s⟩|⟨D,U,W⟩;rcases nu3 with F|F;linarith only[hk,h.q.hv.2,h.so,F,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,D,S,O,hg,lmu3,U];linarith only[h.so,hk,h.q.hv.2,h.q.hi,F,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,D,S,O,hg,lmu3,U];rcases nu3 with F|F;linarith only[hk,h.q.hv.2,h.so,F,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,s,D,S,O,hg,U];linarith only[h.so,hk,h.q.hv.2,h.q.hi,F,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,s,D,S,O,hg,U];rcases nu3 with F|F;linarith only[hk,h.q.hv.2,h.so,D,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,s,F,S,O,hg,lmu3];rcases nu2 with J|J;linarith only[h.so,hk,h.q.hv.2,h.q.hc,h.b0,av,h.q.he.2,h.pay.pole.1,un,s,J,S,O,I,hg,U];linarith only[h.so,hk,h.q.hv.2,h.q.hi,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,s,S,O,I,hg,J,U];rcases nu3 with F|F;rcases nu2 with J|J;linarith only[hk,h.q.hv.2,h.so,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,W,S,O,I,hg,J,D];linarith only[h.so,hk,h.q.hv.2,J,h.q.hc,h.b0,I,h.q.he.2,h.pay.pole.1,ut,W,S,O,h.q.hi,hg,D];rcases nu2 with J|J;linarith only[h.so,hk,h.q.hv.2,J,h.q.hc,h.b0,av,h.q.he.2,h.pay.pole.1,un,W,S,O,I,hg,D];linarith only[h.so,hk,h.q.hv.2,h.q.hi,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,W,S,O,I,hg,J,D]
-    ·rcases eqn3 with ⟨D,U⟩|⟨D,U,W,s⟩|⟨D,U,W,s⟩|⟨D,U,W⟩;rcases nu3 with F|F;linarith only[hk,h.q.hv.2,h.so,F,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,U,S,l,hg,D,O];linarith only[h.so,hk,h.q.hv.2,h.q.hi,F,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,U,S,l,hg,D,O];rcases nu3 with F|F;linarith only[hk,h.q.hv.2,h.so,F,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,s,D,S,l,hg,O];linarith only[h.so,hk,h.q.hv.2,h.q.hi,F,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,s,D,S,l,hg,O];rcases nu3 with F|F;linarith only[hk,h.q.hv.2,h.so,D,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,s,F,S,l,hg,lmu3];rcases nu2 with J|J;linarith only[h.so,hk,h.q.hv.2,h.q.hc,h.b0,av,h.q.he.2,h.pay.pole.1,un,s,J,S,l,I,hg,O];linarith only[h.so,hk,h.q.hv.2,h.q.hi,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,s,S,l,I,hg,J,O];rcases nu3 with F|F;rcases nu2 with J|J;linarith only[hk,h.q.hv.2,h.so,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,W,S,l,I,hg,J,D];linarith only[h.so,hk,h.q.hv.2,J,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,W,S,l,h.q.hi,hg,I,D];rcases nu2 with J|J;linarith only[h.so,hk,h.q.hv.2,J,h.q.hc,h.b0,av,h.q.he.2,h.pay.pole.1,un,W,S,l,I,hg,D];linarith only[h.so,hk,h.q.hv.2,h.q.hi,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,W,S,l,I,hg,J,D]
-    ·rcases eqn3 with ⟨D,U⟩|⟨D,U,W,s⟩|⟨D,U,W,s⟩|⟨D,U,W⟩;rcases nu3 with F|F;linarith only[hk,h.q.hv.2,h.so,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,U,F,S,l,hg,D,O];linarith only[h.so,hk,h.q.hv.2,h.q.hi,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,U,F,S,l,hg,D,O];rcases nu3 with F|F;linarith only[hk,h.q.hv.2,h.so,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,s,F,S,l,hg,D,O];linarith only[h.so,hk,h.q.hv.2,h.q.hi,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,s,F,S,l,hg,D,O];rcases nu3 with F|F;linarith only[hk,h.q.hv.2,h.so,D,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,s,F,S,l,hg,lmu3];rcases nu2 with J|J;linarith only[h.so,hk,h.q.hv.2,I,h.q.hc,h.b0,av,h.q.he.2,h.pay.pole.1,un,s,J,S,l,lmu2,hg];rcases nu with j|j;linarith only[h.so,hk,h.q.hv.2,h.q.hc,h.b0,av,h.q.he.2,h.pay.pole.1,un,s,j,S,l,K,hg,O];linarith only[h.so,hk,h.q.hv.2,h.q.hi,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,s,S,l,K,j,hg,O];rcases nu3 with F|F;rcases nu2 with J|J;linarith only[hk,h.q.hv.2,h.so,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,W,S,l,I,hg,J,D];rcases nu with j|j;linarith only[h.so,hk,h.q.hv.2,h.q.hc,h.b0,av,h.q.he.2,h.pay.pole.1,un,W,S,l,K,hg,j,D];linarith only[h.so,hk,h.q.hv.2,h.q.hc,h.b0,K,h.q.he.2,h.pay.pole.1,ut,W,S,l,h.q.hi,j,hg,D];rcases nu2 with J|J;linarith only[h.so,hk,h.q.hv.2,J,h.q.hc,h.b0,av,h.q.he.2,h.pay.pole.1,un,W,S,l,I,hg,D];rcases nu with j|j;linarith only[h.so,hk,h.q.hv.2,j,h.q.hc,h.b0,av,h.q.he.2,h.pay.pole.1,un,W,S,l,K,hg,D];linarith only[h.so,hk,h.q.hv.2,h.q.hi,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,W,S,l,K,j,hg,D]
-    ·rcases eqn3 with ⟨D,U⟩|⟨D,U,W,s⟩|⟨D,U,W,s⟩|⟨D,U,W⟩;rcases nu3 with F|F;linarith only[hk,h.q.hv.2,h.so,F,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,U,S,I,hg,D,Q];linarith only[h.so,hk,h.q.hv.2,h.q.hi,F,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,U,S,I,hg,D,Q];rcases nu3 with F|F;linarith only[hk,h.q.hv.2,h.so,F,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,s,S,I,hg,D,Q];linarith only[h.so,hk,h.q.hv.2,h.q.hi,F,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,s,S,I,hg,D,Q];rcases nu3 with F|F;linarith only[hk,h.q.hv.2,h.so,F,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,s,S,I,hg,D,Q];linarith only[h.so,hk,h.q.hv.2,h.q.hi,F,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,s,S,I,hg,D,Q];rcases nu3 with F|F;rcases nu2 with J|J;rcases nu with j|j;linarith only[hk,h.q.hv.2,h.so,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,W,S,I,K,j,hg,Q];linarith only[h.so,hk,h.q.hv.2,j,h.q.hc,h.b0,K,h.q.he.2,h.pay.pole.1,ut,W,S,I,h.q.hi,hg,Q];rcases nu with j|j;linarith only[h.so,hk,h.q.hv.2,h.q.hc,h.b0,av,h.q.he.2,h.pay.pole.1,un,W,S,I,K,hg,j,Q];linarith only[h.so,hk,h.q.hv.2,h.q.hc,h.b0,K,h.q.he.2,h.pay.pole.1,ut,W,S,I,h.q.hi,j,hg,Q];rcases nu2 with J|J;rcases nu with j|j;linarith only[h.so,hk,h.q.hv.2,h.q.hc,h.b0,av,h.q.he.2,h.pay.pole.1,un,W,S,I,K,j,hg,Q];linarith only[h.so,hk,h.q.hv.2,h.q.hc,h.b0,K,h.q.he.2,h.pay.pole.1,ut,W,S,I,h.q.hi,hg,j,Q];rcases nu with j|j;linarith only[h.so,hk,h.q.hv.2,j,h.q.hc,h.b0,av,h.q.he.2,h.pay.pole.1,un,W,S,I,K,hg,Q];linarith only[h.so,hk,h.q.hv.2,h.q.hi,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,W,S,I,K,j,hg,Q]
-   ·rcases eqn2 with ⟨I,O⟩|⟨I,O,Q,l⟩|⟨I,O,Q,l⟩|⟨I,O,Q⟩
-    ·rcases eqn3 with ⟨D,U⟩|⟨D,U,W,s⟩|⟨D,U,W,s⟩|⟨D,U,W⟩;rcases nu3 with F|F;linarith only[hk,h.q.hv.2,h.so,F,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,o,U,O,hg,D,S];linarith only[h.so,hk,h.q.hv.2,h.q.hi,F,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,o,U,O,hg,D,S];rcases nu3 with F|F;linarith only[hk,h.q.hv.2,h.so,F,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,o,D,s,O,hg,S];linarith only[h.so,hk,h.q.hv.2,h.q.hi,F,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,o,D,s,O,hg,S];rcases nu3 with F|F;linarith only[hk,h.q.hv.2,h.so,D,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,o,F,s,O,hg,lmu3];rcases nu2 with J|J;linarith only[h.so,hk,h.q.hv.2,h.q.hc,h.b0,av,h.q.he.2,h.pay.pole.1,un,o,J,s,O,I,hg,S];linarith only[h.so,hk,h.q.hv.2,h.q.hi,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,o,s,O,I,hg,J,S];rcases nu3 with F|F;rcases nu2 with J|J;linarith only[hk,h.q.hv.2,h.so,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,o,W,O,I,hg,J,D];linarith only[h.so,hk,h.q.hv.2,J,h.q.hc,h.b0,I,h.q.he.2,h.pay.pole.1,ut,o,W,O,h.q.hi,hg,D];rcases nu2 with J|J;linarith only[h.so,hk,h.q.hv.2,J,h.q.hc,h.b0,av,h.q.he.2,h.pay.pole.1,un,o,W,O,I,hg,D];linarith only[h.so,hk,h.q.hv.2,h.q.hi,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,o,W,O,I,hg,J,D]
-    ·rcases eqn3 with ⟨D,U⟩|⟨D,U,W,s⟩|⟨D,U,W,s⟩|⟨D,U,W⟩;rcases nu3 with F|F;linarith only[hk,h.q.hv.2,h.so,F,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,o,U,l,hg,D,S];linarith only[h.so,hk,h.q.hv.2,h.q.hi,F,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,o,U,l,hg,D,S];rcases nu3 with F|F;linarith only[hk,h.q.hv.2,h.so,F,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,o,D,s,l,hg,S];linarith only[h.so,hk,h.q.hv.2,h.q.hi,F,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,o,D,s,l,hg,S];rcases nu3 with F|F;linarith only[hk,h.q.hv.2,h.so,D,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,o,F,s,l,hg,lmu3];rcases nu2 with J|J;linarith only[h.so,hk,h.q.hv.2,h.q.hc,h.b0,av,h.q.he.2,h.pay.pole.1,un,o,J,s,l,I,hg,S];linarith only[h.so,hk,h.q.hv.2,h.q.hi,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,o,s,l,I,hg,J,S];rcases nu3 with F|F;rcases nu2 with J|J;linarith only[hk,h.q.hv.2,h.so,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,o,W,l,I,hg,J,D];linarith only[h.so,hk,h.q.hv.2,J,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,o,W,l,h.q.hi,hg,I,D];rcases nu2 with J|J;linarith only[h.so,hk,h.q.hv.2,J,h.q.hc,h.b0,av,h.q.he.2,h.pay.pole.1,un,o,W,l,I,hg,D];linarith only[h.so,hk,h.q.hv.2,h.q.hi,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,o,W,l,I,hg,J,D]
-    ·rcases eqn3 with ⟨D,U⟩|⟨D,U,W,s⟩|⟨D,U,W,s⟩|⟨D,U,W⟩;rcases nu3 with F|F;linarith only[hk,h.q.hv.2,h.so,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,o,F,U,l,hg,D,S];linarith only[h.so,hk,h.q.hv.2,h.q.hi,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,o,F,U,l,hg,D,S];rcases nu3 with F|F;linarith only[hk,h.q.hv.2,h.so,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,o,F,s,l,hg,D,S];linarith only[h.so,hk,h.q.hv.2,h.q.hi,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,o,F,s,l,hg,D,S];rcases nu3 with F|F;linarith only[hk,h.q.hv.2,h.so,D,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,o,F,s,l,hg,lmu3];rcases nu2 with J|J;linarith only[h.so,hk,h.q.hv.2,I,h.q.hc,h.b0,av,h.q.he.2,h.pay.pole.1,un,o,J,s,l,lmu2,hg];rcases nu with j|j;linarith only[h.so,hk,h.q.hv.2,h.q.hc,h.b0,av,h.q.he.2,h.pay.pole.1,un,o,j,s,l,K,hg,S];linarith only[h.so,hk,h.q.hv.2,h.q.hi,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,o,s,l,K,j,hg,S];rcases nu3 with F|F;rcases nu2 with J|J;linarith only[hk,h.q.hv.2,h.so,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,o,W,l,I,hg,J,D];linarith only[h.so,hk,h.q.hv.2,J,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,o,W,l,h.q.hi,hg,I,D];rcases nu2 with J|J;linarith only[h.so,hk,h.q.hv.2,J,h.q.hc,h.b0,av,h.q.he.2,h.pay.pole.1,un,o,W,l,I,hg,D];linarith only[h.so,hk,h.q.hv.2,h.q.hi,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,o,W,l,I,hg,J,D]
-    ·rcases eqn3 with ⟨D,U⟩|⟨D,U,W,s⟩|⟨D,U,W,s⟩|⟨D,U,W⟩;rcases nu3 with F|F;linarith only[hk,h.q.hv.2,h.so,F,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,o,U,I,hg,D,Q];linarith only[h.so,hk,h.q.hv.2,h.q.hi,F,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,o,U,I,hg,D,Q];rcases nu3 with F|F;linarith only[hk,h.q.hv.2,h.so,F,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,o,s,I,hg,D,Q];linarith only[h.so,hk,h.q.hv.2,h.q.hi,F,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,o,s,I,hg,D,Q];rcases nu3 with F|F;linarith only[hk,h.q.hv.2,h.so,F,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,o,s,I,hg,D,Q];linarith only[h.so,hk,h.q.hv.2,h.q.hi,F,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,o,s,I,hg,D,Q];rcases nu3 with F|F;linarith only[hk,h.q.hv.2,h.so,rv,F,B,h.b0,h.q.he.2,av,h.pay.pole.1,un,o,W,cm,lmu3,Q];rcases nu2 with J|J;linarith only[h.so,hk,h.q.hv.2,J,B,h.b0,av,h.q.he.2,h.pay.pole.1,un,rv,o,W,lmu2,cm,Q];rcases nu with j|j;linarith only[h.so,hk,h.q.hv.2,j,h.q.hc,h.b0,av,h.q.he.2,h.pay.pole.1,un,o,W,I,K,hg,Q];linarith only[h.so,hk,h.q.hv.2,h.q.hi,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,o,W,I,K,j,hg,Q]
-   ·rcases eqn2 with ⟨I,O⟩|⟨I,O,Q,l⟩|⟨I,O,Q,l⟩|⟨I,O,Q⟩
-    ·rcases eqn3 with ⟨D,U⟩|⟨D,U,W,s⟩|⟨D,U,W,s⟩|⟨D,U,W⟩;rcases nu3 with F|F;linarith only[hk,h.q.hv.2,h.so,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,U,F,S,O,hg,D,o];linarith only[h.so,hk,h.q.hv.2,h.q.hi,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,U,F,S,O,hg,D,o];rcases nu3 with F|F;linarith only[hk,h.q.hv.2,h.so,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,s,F,S,O,hg,D,o];linarith only[h.so,hk,h.q.hv.2,h.q.hi,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,s,F,S,O,hg,D,o];rcases nu3 with F|F;linarith only[hk,h.q.hv.2,h.so,D,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,s,F,O,hg,lmu3,o];rcases nu2 with J|J;linarith only[h.so,hk,h.q.hv.2,h.q.hc,h.b0,av,h.q.he.2,h.pay.pole.1,un,s,J,S,O,I,hg,o];linarith only[h.so,hk,h.q.hv.2,h.q.hi,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,s,S,O,I,hg,J,o];rcases nu3 with F|F;rcases nu2 with J|J;linarith only[hk,h.q.hv.2,h.so,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,W,D,O,I,hg,J,o];linarith only[h.so,hk,h.q.hv.2,J,h.q.hc,h.b0,I,h.q.he.2,h.pay.pole.1,ut,W,D,O,h.q.hi,hg,o];rcases nu2 with J|J;linarith only[h.so,hk,h.q.hv.2,J,h.q.hc,h.b0,av,h.q.he.2,h.pay.pole.1,un,W,D,O,I,hg,o];linarith only[h.so,hk,h.q.hv.2,h.q.hi,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,W,D,O,I,hg,J,o]
-    ·rcases eqn3 with ⟨D,U⟩|⟨D,U,W,s⟩|⟨D,U,W,s⟩|⟨D,U,W⟩;rcases nu3 with F|F;linarith only[hk,h.q.hv.2,h.so,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,U,F,S,l,hg,D,o];linarith only[h.so,hk,h.q.hv.2,h.q.hi,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,U,F,S,l,hg,D,o];rcases nu3 with F|F;linarith only[hk,h.q.hv.2,h.so,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,s,F,S,l,hg,D,o];linarith only[h.so,hk,h.q.hv.2,h.q.hi,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,s,F,S,l,hg,D,o];rcases nu3 with F|F;linarith only[hk,h.q.hv.2,h.so,D,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,s,F,l,hg,lmu3,o];linarith only[h.so,hk,h.q.hv.2,h.q.hi,D,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,s,F,l,hg,lmu3,o];rcases nu3 with F|F;rcases nu2 with J|J;linarith only[hk,h.q.hv.2,h.so,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,W,D,l,I,hg,J,o];linarith only[h.so,hk,h.q.hv.2,J,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,W,D,l,h.q.hi,hg,I,o];rcases nu2 with J|J;linarith only[h.so,hk,h.q.hv.2,J,h.q.hc,h.b0,av,h.q.he.2,h.pay.pole.1,un,W,D,l,I,hg,o];linarith only[h.so,hk,h.q.hv.2,h.q.hi,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,W,D,l,I,hg,J,o]
-    ·rcases eqn3 with ⟨D,U⟩|⟨D,U,W,s⟩|⟨D,U,W,s⟩|⟨D,U,W⟩;rcases nu3 with F|F;linarith only[hk,h.q.hv.2,h.so,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,U,F,S,l,hg,D,o];linarith only[h.so,hk,h.q.hv.2,h.q.hi,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,U,F,S,l,hg,D,o];rcases nu3 with F|F;linarith only[hk,h.q.hv.2,h.so,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,s,F,S,l,hg,D,o];linarith only[h.so,hk,h.q.hv.2,h.q.hi,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,s,F,S,l,hg,D,o];rcases nu3 with F|F;linarith only[hk,h.q.hv.2,h.so,D,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,s,F,l,hg,lmu3,o];linarith only[h.so,hk,h.q.hv.2,h.q.hi,D,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,s,F,l,hg,lmu3,o];rcases nu3 with F|F;rcases nu2 with J|J;linarith only[hk,h.q.hv.2,h.so,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,W,D,l,I,hg,J,o];linarith only[h.so,hk,h.q.hv.2,J,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,W,D,l,h.q.hi,hg,I,o];rcases nu2 with J|J;linarith only[h.so,hk,h.q.hv.2,J,h.q.hc,h.b0,av,h.q.he.2,h.pay.pole.1,un,W,D,l,I,hg,o];linarith only[h.so,hk,h.q.hv.2,h.q.hi,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,W,D,l,I,hg,J,o]
-    ·rcases eqn3 with ⟨D,U⟩|⟨D,U,W,s⟩|⟨D,U,W,s⟩|⟨D,U,W⟩;rcases nu3 with F|F;linarith only[hk,h.q.hv.2,h.so,F,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,U,Q,I,hg,D,o];linarith only[h.so,hk,h.q.hv.2,h.q.hi,F,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,U,Q,I,hg,D,o];rcases nu3 with F|F;linarith only[hk,h.q.hv.2,h.so,F,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,s,Q,I,hg,D,o];linarith only[h.so,hk,h.q.hv.2,h.q.hi,F,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,s,Q,I,hg,D,o];rcases nu3 with F|F;linarith only[hk,h.q.hv.2,h.so,F,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,s,Q,I,hg,D,o];linarith only[h.so,hk,h.q.hv.2,h.q.hi,F,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,s,Q,I,hg,D,o];rcases nu3 with F|F;linarith only[hk,h.q.hv.2,h.so,rv,F,B,h.b0,h.q.he.2,av,h.pay.pole.1,un,W,Q,cm,lmu3,o];rcases nu2 with J|J;linarith only[h.so,hk,h.q.hv.2,J,B,h.b0,av,h.q.he.2,h.pay.pole.1,un,rv,W,Q,lmu2,cm,o];rcases nu with j|j;linarith only[h.so,hk,h.q.hv.2,j,h.q.hc,h.b0,av,h.q.he.2,h.pay.pole.1,un,W,Q,I,K,hg,o];linarith only[h.so,hk,h.q.hv.2,h.q.hi,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,W,Q,I,K,j,hg,o]
-   ·rcases eqn2 with ⟨I,O⟩|⟨I,O,Q,l⟩|⟨I,O,Q,l⟩|⟨I,O,Q⟩
-    ·rcases eqn3 with ⟨D,U⟩|⟨D,U,W,s⟩|⟨D,U,W,s⟩|⟨D,U,W⟩;rcases nu3 with F|F;linarith only[hk,h.q.hv.2,h.so,F,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,U,K,O,hg,D,a0];linarith only[h.so,hk,h.q.hv.2,h.q.hi,F,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,U,K,O,hg,D,a0];rcases nu3 with F|F;linarith only[hk,h.q.hv.2,h.so,F,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,s,K,O,hg,D,a0];linarith only[h.so,hk,h.q.hv.2,h.q.hi,F,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,s,K,O,hg,D,a0];rcases nu3 with F|F;linarith only[hk,h.q.hv.2,h.so,F,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,s,K,O,hg,D,a0];linarith only[h.so,hk,h.q.hv.2,h.q.hi,F,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,s,K,O,hg,D,a0];rcases nu3 with F|F;rcases nu2 with J|J;linarith only[hk,h.q.hv.2,h.so,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,W,K,O,I,hg,J,a0];linarith only[h.so,hk,h.q.hv.2,J,h.q.hc,h.b0,I,h.q.he.2,h.pay.pole.1,ut,W,K,O,h.q.hi,hg,a0];rcases nu2 with J|J;linarith only[h.so,hk,h.q.hv.2,J,h.q.hc,h.b0,av,h.q.he.2,h.pay.pole.1,un,W,K,O,I,hg,a0];linarith only[h.so,hk,h.q.hv.2,h.q.hi,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,W,K,O,I,hg,J,a0]
-    ·rcases eqn3 with ⟨D,U⟩|⟨D,U,W,s⟩|⟨D,U,W,s⟩|⟨D,U,W⟩;rcases nu3 with F|F;linarith only[hk,h.q.hv.2,h.so,F,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,U,K,l,hg,D,a0];linarith only[h.so,hk,h.q.hv.2,h.q.hi,F,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,U,K,l,hg,D,a0];rcases nu3 with F|F;linarith only[hk,h.q.hv.2,h.so,F,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,s,K,l,hg,D,a0];linarith only[h.so,hk,h.q.hv.2,h.q.hi,F,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,s,K,l,hg,D,a0];rcases nu3 with F|F;linarith only[hk,h.q.hv.2,h.so,F,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,s,K,l,hg,D,a0];linarith only[h.so,hk,h.q.hv.2,h.q.hi,F,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,s,K,l,hg,D,a0];rcases nu3 with F|F;rcases nu2 with J|J;linarith only[hk,h.q.hv.2,h.so,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,W,K,l,I,hg,J,a0];linarith only[h.so,hk,h.q.hv.2,J,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,W,K,l,h.q.hi,hg,I,a0];rcases nu2 with J|J;linarith only[h.so,hk,h.q.hv.2,J,h.q.hc,h.b0,av,h.q.he.2,h.pay.pole.1,un,W,K,l,I,hg,a0];linarith only[h.so,hk,h.q.hv.2,h.q.hi,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,W,K,l,I,hg,J,a0]
-    ·rcases eqn3 with ⟨D,U⟩|⟨D,U,W,s⟩|⟨D,U,W,s⟩|⟨D,U,W⟩;rcases nu3 with F|F;linarith only[hk,h.q.hv.2,h.so,F,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,U,K,l,hg,D,a0];linarith only[h.so,hk,h.q.hv.2,h.q.hi,F,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,U,K,l,hg,D,a0];rcases nu3 with F|F;linarith only[hk,h.q.hv.2,h.so,F,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,s,K,l,hg,D,a0];linarith only[h.so,hk,h.q.hv.2,h.q.hi,F,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,s,K,l,hg,D,a0];rcases nu3 with F|F;linarith only[hk,h.q.hv.2,h.so,F,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,s,K,l,hg,D,a0];linarith only[h.so,hk,h.q.hv.2,h.q.hi,F,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,s,K,l,hg,D,a0];rcases nu3 with F|F;rcases nu2 with J|J;linarith only[hk,h.q.hv.2,h.so,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,W,K,l,I,hg,J,a0];linarith only[h.so,hk,h.q.hv.2,J,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,W,K,l,h.q.hi,hg,I,a0];rcases nu2 with J|J;linarith only[h.so,hk,h.q.hv.2,J,h.q.hc,h.b0,av,h.q.he.2,h.pay.pole.1,un,W,K,l,I,hg,a0];linarith only[h.so,hk,h.q.hv.2,h.q.hi,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,W,K,l,I,hg,J,a0]
     ·rcases eqn3 with ⟨D,U⟩|⟨D,U,W,s⟩|⟨D,U,W,s⟩|⟨D,U,W⟩
-     ·rcases nu3 with F|F;linarith only[hk,h.q.hv.2,h.so,F,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,U,Q,K,hg,D,a0];linarith only[h.so,hk,h.q.hv.2,h.q.hi,F,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,U,Q,K,hg,D,a0]
-     ·rcases nu3 with F|F;linarith only[hk,h.q.hv.2,h.so,F,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,s,Q,K,hg,D,a0];linarith only[h.so,hk,h.q.hv.2,h.q.hi,F,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,s,Q,K,hg,D,a0]
-     ·rcases nu3 with F|F;linarith only[hk,h.q.hv.2,h.so,F,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,s,Q,K,hg,D,a0];linarith only[h.so,hk,h.q.hv.2,h.q.hi,F,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,s,Q,K,hg,D,a0]
      ·rcases nu3 with F|F
-      ·linarith only[hk,h.q.hv.2,h.so,rv,F,B,h.b0,h.q.he.2,av,h.pay.pole.1,un,W,Q,cm,lmu3,a0]
+      ·exact _P fun z=>_6 0 z hk x f F p0 g t av A un D S O hg lmu3 U
+      ·exact _P fun z=>_7 10 z f hk x p1 F p0 g t A ut D S O hg lmu3 U
+     ·rcases nu3 with F|F
+      ·exact _P fun z=>_6 1 z hk x f F p0 g t av A un s D S O hg U
+      ·exact _P fun z=>_7 11 z f hk x p1 F p0 g t A ut s D S O hg U
+     ·rcases nu3 with F|F
+      ·exact _P fun z=>_6 2 z hk x f D p0 g t av A un s F S O hg lmu3
       ·rcases nu2 with J|J
-       ·linarith only[h.so,hk,h.q.hv.2,J,B,h.b0,av,h.q.he.2,h.pay.pole.1,un,rv,W,Q,lmu2,cm,a0]
+       ·exact _P fun z=>_6 3 z f hk x p0 g av t A un s J S O I hg U
+       ·exact _P fun z=>_7 12 z f hk x p1 p0 g t A ut s S O I hg J U
+     ·rcases nu3 with F|F
+      ·rcases nu2 with J|J
+       ·exact _P fun z=>_6 4 z hk x f p0 g t av A un W S O I hg J D
+       ·exact _P fun z=>_7 13 z f hk x J p0 g I t A ut W S O p1 hg D
+      ·rcases nu2 with J|J
+       ·exact _P fun z=>_6 5 z f hk x J p0 g av t A un W S O I hg D
+       ·exact _P fun z=>_7 14 z f hk x p1 p0 g t A ut W S O I hg J D
+    ·rcases eqn3 with ⟨D,U⟩|⟨D,U,W,s⟩|⟨D,U,W,s⟩|⟨D,U,W⟩
+     ·rcases nu3 with F|F
+      ·exact _P fun z=>_6 6 z hk x f F p0 g t av A un U S l hg D O
+      ·exact _P fun z=>_7 15 z f hk x p1 F p0 g t A ut U S l hg D O
+     ·rcases nu3 with F|F
+      ·exact _P fun z=>_6 7 z hk x f F p0 g t av A un s D S l hg O
+      ·exact _P fun z=>_7 16 z f hk x p1 F p0 g t A ut s D S l hg O
+     ·rcases nu3 with F|F
+      ·exact _P fun z=>_6 8 z hk x f D p0 g t av A un s F S l hg lmu3
+      ·rcases nu2 with J|J
+       ·exact _P fun z=>_6 9 z f hk x p0 g av t A un s J S l I hg O
+       ·exact _P fun z=>_7 17 z f hk x p1 p0 g t A ut s S l I hg J O
+     ·rcases nu3 with F|F
+      ·rcases nu2 with J|J
+       ·exact _P fun z=>_6 10 z hk x f p0 g t av A un W S l I hg J D
+       ·exact _P fun z=>_7 18 z f hk x J p0 g t A ut W S l p1 hg I D
+      ·rcases nu2 with J|J
+       ·exact _P fun z=>_6 11 z f hk x J p0 g av t A un W S l I hg D
+       ·exact _P fun z=>_7 19 z f hk x p1 p0 g t A ut W S l I hg J D
+    ·rcases eqn3 with ⟨D,U⟩|⟨D,U,W,s⟩|⟨D,U,W,s⟩|⟨D,U,W⟩
+     ·rcases nu3 with F|F
+      ·exact _P fun z=>_6 12 z hk x f p0 g t av A un U F S l hg D O
+      ·exact _P fun z=>_7 20 z f hk x p1 p0 g t A ut U F S l hg D O
+     ·rcases nu3 with F|F
+      ·exact _P fun z=>_6 13 z hk x f p0 g t av A un s F S l hg D O
+      ·exact _P fun z=>_7 21 z f hk x p1 p0 g t A ut s F S l hg D O
+     ·rcases nu3 with F|F
+      ·exact _P fun z=>_6 8 z hk x f D p0 g t av A un s F S l hg lmu3
+      ·rcases nu2 with J|J
+       ·exact _P fun z=>_6 14 z f hk x I p0 g av t A un s J S l lmu2 hg
        ·rcases nu with j|j
-        ·linarith only[h.so,hk,h.q.hv.2,j,B,h.b0,av,h.q.he.2,h.pay.pole.1,un,rv,W,Q,lmu,cm,a0]
+        ·exact _P fun z=>_6 15 z f hk x p0 g av t A un s j S l K hg O
+        ·exact _P fun z=>_7 22 z f hk x p1 p0 g t A ut s S l K j hg O
+     ·rcases nu3 with F|F
+      ·rcases nu2 with J|J
+       ·exact _P fun z=>_6 16 z hk x f p0 g t av A un W S l I hg J D
+       ·rcases nu with j|j
+        ·exact _P fun z=>_6 17 z f hk x p0 g av t A un W S l K hg j D
+        ·exact _P fun z=>_7 23 z f hk x p0 g K t A ut W S l p1 j hg D
+      ·rcases nu2 with J|J
+       ·exact _P fun z=>_6 18 z f hk x J p0 g av t A un W S l I hg D
+       ·rcases nu with j|j
+        ·exact _P fun z=>_6 19 z f hk x j p0 g av t A un W S l K hg D
+        ·exact _P fun z=>_7 24 z f hk x p1 p0 g t A ut W S l K j hg D
+    ·rcases eqn3 with ⟨D,U⟩|⟨D,U,W,s⟩|⟨D,U,W,s⟩|⟨D,U,W⟩
+     ·rcases nu3 with F|F
+      ·exact _P fun z=>_6 20 z hk x f F p0 g t av A un U S I hg D Q
+      ·exact _P fun z=>_7 25 z f hk x p1 F p0 g t A ut U S I hg D Q
+     ·rcases nu3 with F|F
+      ·exact _P fun z=>_6 21 z hk x f F p0 g t av A un s S I hg D Q
+      ·exact _P fun z=>_7 26 z f hk x p1 F p0 g t A ut s S I hg D Q
+     ·rcases nu3 with F|F
+      ·exact _P fun z=>_6 22 z hk x f F p0 g t av A un s S I hg D Q
+      ·exact _P fun z=>_7 27 z f hk x p1 F p0 g t A ut s S I hg D Q
+     ·rcases nu3 with F|F
+      ·rcases nu2 with J|J
+       ·rcases nu with j|j
+        ·exact _P fun z=>_6 23 z hk x f p0 g t av A un W S I K j hg Q
+        ·exact _P fun z=>_7 28 z f hk x j p0 g K t A ut W S I p1 hg Q
+       ·rcases nu with j|j
+        ·exact _P fun z=>_6 24 z f hk x p0 g av t A un W S I K hg j Q
+        ·exact _P fun z=>_7 29 z f hk x p0 g K t A ut W S I p1 j hg Q
+      ·rcases nu2 with J|J
+       ·rcases nu with j|j
+        ·exact _P fun z=>_6 25 z f hk x p0 g av t A un W S I K j hg Q
+        ·exact _P fun z=>_7 30 z f hk x p0 g K t A ut W S I p1 hg j Q
+       ·rcases nu with j|j
+        ·exact _P fun z=>_6 26 z f hk x j p0 g av t A un W S I K hg Q
+        ·exact _P fun z=>_7 31 z f hk x p1 p0 g t A ut W S I K j hg Q
+   ·rcases eqn2 with ⟨I,O⟩|⟨I,O,Q,l⟩|⟨I,O,Q,l⟩|⟨I,O,Q⟩
+    ·rcases eqn3 with ⟨D,U⟩|⟨D,U,W,s⟩|⟨D,U,W,s⟩|⟨D,U,W⟩
+     ·rcases nu3 with F|F
+      ·exact _P fun z=>_6 27 z hk x f F p0 g t av A un o U O hg D S
+      ·exact _P fun z=>_3 0 z f hk x p1 F p0 g t A ut o U O hg D S
+     ·rcases nu3 with F|F
+      ·exact _P fun z=>_6 28 z hk x f F p0 g t av A un o D s O hg S
+      ·exact _P fun z=>_3 1 z f hk x p1 F p0 g t A ut o D s O hg S
+     ·rcases nu3 with F|F
+      ·exact _P fun z=>_6 29 z hk x f D p0 g t av A un o F s O hg lmu3
+      ·rcases nu2 with J|J
+       ·exact _P fun z=>_6 30 z f hk x p0 g av t A un o J s O I hg S
+       ·exact _P fun z=>_3 2 z f hk x p1 p0 g t A ut o s O I hg J S
+     ·rcases nu3 with F|F
+      ·rcases nu2 with J|J
+       ·exact _P fun z=>_6 31 z hk x f p0 g t av A un o W O I hg J D
+       ·exact _P fun z=>_3 3 z f hk x J p0 g I t A ut o W O p1 hg D
+      ·rcases nu2 with J|J
+       ·exact _P fun z=>_1 0 z f hk x J p0 g av t A un o W O I hg D
+       ·exact _P fun z=>_3 4 z f hk x p1 p0 g t A ut o W O I hg J D
+    ·rcases eqn3 with ⟨D,U⟩|⟨D,U,W,s⟩|⟨D,U,W,s⟩|⟨D,U,W⟩
+     ·rcases nu3 with F|F
+      ·exact _P fun z=>_1 1 z hk x f F p0 g t av A un o U l hg D S
+      ·exact _P fun z=>_3 5 z f hk x p1 F p0 g t A ut o U l hg D S
+     ·rcases nu3 with F|F
+      ·exact _P fun z=>_1 2 z hk x f F p0 g t av A un o D s l hg S
+      ·exact _P fun z=>_3 6 z f hk x p1 F p0 g t A ut o D s l hg S
+     ·rcases nu3 with F|F
+      ·exact _P fun z=>_1 3 z hk x f D p0 g t av A un o F s l hg lmu3
+      ·rcases nu2 with J|J
+       ·exact _P fun z=>_1 4 z f hk x p0 g av t A un o J s l I hg S
+       ·exact _P fun z=>_3 7 z f hk x p1 p0 g t A ut o s l I hg J S
+     ·rcases nu3 with F|F
+      ·rcases nu2 with J|J
+       ·exact _P fun z=>_1 5 z hk x f p0 g t av A un o W l I hg J D
+       ·exact _P fun z=>_3 8 z f hk x J p0 g t A ut o W l p1 hg I D
+      ·rcases nu2 with J|J
+       ·exact _P fun z=>_1 6 z f hk x J p0 g av t A un o W l I hg D
+       ·exact _P fun z=>_3 9 z f hk x p1 p0 g t A ut o W l I hg J D
+    ·rcases eqn3 with ⟨D,U⟩|⟨D,U,W,s⟩|⟨D,U,W,s⟩|⟨D,U,W⟩
+     ·rcases nu3 with F|F
+      ·exact _P fun z=>_1 7 z hk x f p0 g t av A un o F U l hg D S
+      ·exact _P fun z=>_3 10 z f hk x p1 p0 g t A ut o F U l hg D S
+     ·rcases nu3 with F|F
+      ·exact _P fun z=>_1 8 z hk x f p0 g t av A un o F s l hg D S
+      ·exact _P fun z=>_3 11 z f hk x p1 p0 g t A ut o F s l hg D S
+     ·rcases nu3 with F|F
+      ·exact _P fun z=>_1 3 z hk x f D p0 g t av A un o F s l hg lmu3
+      ·rcases nu2 with J|J
+       ·exact _P fun z=>_1 9 z f hk x I p0 g av t A un o J s l lmu2 hg
+       ·rcases nu with j|j
+        ·exact _P fun z=>_1 4 z f hk x p0 g av t A un o j s l K hg S
+        ·exact _P fun z=>_3 12 z f hk x p1 p0 g t A ut o s l K j hg S
+     ·rcases nu3 with F|F
+      ·rcases nu2 with J|J
+       ·exact _P fun z=>_1 10 z hk x f p0 g t av A un o W l I hg J D
+       ·exact _P fun z=>_3 13 z f hk x J p0 g t A ut o W l p1 hg I D
+      ·rcases nu2 with J|J
+       ·exact _P fun z=>_1 11 z f hk x J p0 g av t A un o W l I hg D
+       ·exact _P fun z=>_3 14 z f hk x p1 p0 g t A ut o W l I hg J D
+    ·rcases eqn3 with ⟨D,U⟩|⟨D,U,W,s⟩|⟨D,U,W,s⟩|⟨D,U,W⟩
+     ·rcases nu3 with F|F
+      ·exact _P fun z=>_1 12 z hk x f F p0 g t av A un o U I hg D Q
+      ·exact _P fun z=>_3 15 z f hk x p1 F p0 g t A ut o U I hg D Q
+     ·rcases nu3 with F|F
+      ·exact _P fun z=>_1 13 z hk x f F p0 g t av A un o s I hg D Q
+      ·exact _P fun z=>_3 16 z f hk x p1 F p0 g t A ut o s I hg D Q
+     ·rcases nu3 with F|F
+      ·exact _P fun z=>_1 14 z hk x f F p0 g t av A un o s I hg D Q
+      ·exact _P fun z=>_3 17 z f hk x p1 F p0 g t A ut o s I hg D Q
+     ·rcases nu3 with F|F
+      ·exact _P fun z=>_1 15 z hk x f rv F B g t av A un o W cm lmu3 Q
+      ·rcases nu2 with J|J
+       ·exact _P fun z=>_1 16 z f hk x J B g av t A un rv o W lmu2 cm Q
+       ·rcases nu with j|j
+        ·exact _P fun z=>_1 17 z f hk x j p0 g av t A un o W I K hg Q
+        ·exact _P fun z=>_3 18 z f hk x p1 p0 g t A ut o W I K j hg Q
+   ·rcases eqn2 with ⟨I,O⟩|⟨I,O,Q,l⟩|⟨I,O,Q,l⟩|⟨I,O,Q⟩
+    ·rcases eqn3 with ⟨D,U⟩|⟨D,U,W,s⟩|⟨D,U,W,s⟩|⟨D,U,W⟩
+     ·rcases nu3 with F|F
+      ·exact _P fun z=>_1 18 z hk x f p0 g t av A un U F S O hg D o
+      ·exact _P fun z=>_3 19 z f hk x p1 p0 g t A ut U F S O hg D o
+     ·rcases nu3 with F|F
+      ·exact _P fun z=>_1 19 z hk x f p0 g t av A un s F S O hg D o
+      ·exact _P fun z=>_3 20 z f hk x p1 p0 g t A ut s F S O hg D o
+     ·rcases nu3 with F|F
+      ·exact _P fun z=>_1 20 z hk x f D p0 g t av A un s F O hg lmu3 o
+      ·rcases nu2 with J|J
+       ·exact _P fun z=>_1 21 z f hk x p0 g av t A un s J S O I hg o
+       ·exact _P fun z=>_3 21 z f hk x p1 p0 g t A ut s S O I hg J o
+     ·rcases nu3 with F|F
+      ·rcases nu2 with J|J
+       ·exact _P fun z=>_1 22 z hk x f p0 g t av A un W D O I hg J o
+       ·exact _P fun z=>_3 22 z f hk x J p0 g I t A ut W D O p1 hg o
+      ·rcases nu2 with J|J
+       ·exact _P fun z=>_1 23 z f hk x J p0 g av t A un W D O I hg o
+       ·exact _P fun z=>_3 23 z f hk x p1 p0 g t A ut W D O I hg J o
+    ·rcases eqn3 with ⟨D,U⟩|⟨D,U,W,s⟩|⟨D,U,W,s⟩|⟨D,U,W⟩
+     ·rcases nu3 with F|F
+      ·exact _P fun z=>_1 24 z hk x f p0 g t av A un U F S l hg D o
+      ·exact _P fun z=>_3 24 z f hk x p1 p0 g t A ut U F S l hg D o
+     ·rcases nu3 with F|F
+      ·exact _P fun z=>_1 25 z hk x f p0 g t av A un s F S l hg D o
+      ·exact _P fun z=>_3 25 z f hk x p1 p0 g t A ut s F S l hg D o
+     ·rcases nu3 with F|F
+      ·exact _P fun z=>_1 26 z hk x f D p0 g t av A un s F l hg lmu3 o
+      ·exact _P fun z=>_3 26 z f hk x p1 D p0 g t A ut s F l hg lmu3 o
+     ·rcases nu3 with F|F
+      ·rcases nu2 with J|J
+       ·exact _P fun z=>_1 27 z hk x f p0 g t av A un W D l I hg J o
+       ·exact _P fun z=>_3 27 z f hk x J p0 g t A ut W D l p1 hg I o
+      ·rcases nu2 with J|J
+       ·exact _P fun z=>_1 28 z f hk x J p0 g av t A un W D l I hg o
+       ·exact _P fun z=>_3 28 z f hk x p1 p0 g t A ut W D l I hg J o
+    ·rcases eqn3 with ⟨D,U⟩|⟨D,U,W,s⟩|⟨D,U,W,s⟩|⟨D,U,W⟩
+     ·rcases nu3 with F|F
+      ·exact _P fun z=>_1 24 z hk x f p0 g t av A un U F S l hg D o
+      ·exact _P fun z=>_3 24 z f hk x p1 p0 g t A ut U F S l hg D o
+     ·rcases nu3 with F|F
+      ·exact _P fun z=>_1 25 z hk x f p0 g t av A un s F S l hg D o
+      ·exact _P fun z=>_3 25 z f hk x p1 p0 g t A ut s F S l hg D o
+     ·rcases nu3 with F|F
+      ·exact _P fun z=>_1 26 z hk x f D p0 g t av A un s F l hg lmu3 o
+      ·exact _P fun z=>_3 26 z f hk x p1 D p0 g t A ut s F l hg lmu3 o
+     ·rcases nu3 with F|F
+      ·rcases nu2 with J|J
+       ·exact _P fun z=>_1 29 z hk x f p0 g t av A un W D l I hg J o
+       ·exact _P fun z=>_3 29 z f hk x J p0 g t A ut W D l p1 hg I o
+      ·rcases nu2 with J|J
+       ·exact _P fun z=>_1 30 z f hk x J p0 g av t A un W D l I hg o
+       ·exact _P fun z=>_3 30 z f hk x p1 p0 g t A ut W D l I hg J o
+    ·rcases eqn3 with ⟨D,U⟩|⟨D,U,W,s⟩|⟨D,U,W,s⟩|⟨D,U,W⟩
+     ·rcases nu3 with F|F
+      ·exact _P fun z=>_1 31 z hk x f F p0 g t av A un U Q I hg D o
+      ·exact _P fun z=>_3 31 z f hk x p1 F p0 g t A ut U Q I hg D o
+     ·rcases nu3 with F|F
+      ·exact _P fun z=>_8 0 z hk x f F p0 g t av A un s Q I hg D o
+      ·exact _P fun z=>_5 0 z f hk x p1 F p0 g t A ut s Q I hg D o
+     ·rcases nu3 with F|F
+      ·exact _P fun z=>_8 1 z hk x f F p0 g t av A un s Q I hg D o
+      ·exact _P fun z=>_5 1 z f hk x p1 F p0 g t A ut s Q I hg D o
+     ·rcases nu3 with F|F
+      ·exact _P fun z=>_8 2 z hk x f rv F B g t av A un W Q cm lmu3 o
+      ·rcases nu2 with J|J
+       ·exact _P fun z=>_8 3 z f hk x J B g av t A un rv W Q lmu2 cm o
+       ·rcases nu with j|j
+        ·exact _P fun z=>_8 4 z f hk x j p0 g av t A un W Q I K hg o
+        ·exact _P fun z=>_5 2 z f hk x p1 p0 g t A ut W Q I K j hg o
+   ·rcases eqn2 with ⟨I,O⟩|⟨I,O,Q,l⟩|⟨I,O,Q,l⟩|⟨I,O,Q⟩
+    ·rcases eqn3 with ⟨D,U⟩|⟨D,U,W,s⟩|⟨D,U,W,s⟩|⟨D,U,W⟩
+     ·rcases nu3 with F|F
+      ·exact _P fun z=>_8 5 z hk x f F p0 g t av A un U K O hg D a0
+      ·exact _P fun z=>_5 3 z f hk x p1 F p0 g t A ut U K O hg D a0
+     ·rcases nu3 with F|F
+      ·exact _P fun z=>_8 6 z hk x f F p0 g t av A un s K O hg D a0
+      ·exact _P fun z=>_5 4 z f hk x p1 F p0 g t A ut s K O hg D a0
+     ·rcases nu3 with F|F
+      ·exact _P fun z=>_8 7 z hk x f F p0 g t av A un s K O hg D a0
+      ·exact _P fun z=>_5 5 z f hk x p1 F p0 g t A ut s K O hg D a0
+     ·rcases nu3 with F|F
+      ·rcases nu2 with J|J
+       ·exact _P fun z=>_1 22 z hk x f p0 g t av A un W K O I hg J a0
+       ·exact _P fun z=>_3 22 z f hk x J p0 g I t A ut W K O p1 hg a0
+      ·rcases nu2 with J|J
+       ·exact _P fun z=>_1 23 z f hk x J p0 g av t A un W K O I hg a0
+       ·exact _P fun z=>_3 23 z f hk x p1 p0 g t A ut W K O I hg J a0
+    ·rcases eqn3 with ⟨D,U⟩|⟨D,U,W,s⟩|⟨D,U,W,s⟩|⟨D,U,W⟩
+     ·rcases nu3 with F|F
+      ·exact _P fun z=>_8 8 z hk x f F p0 g t av A un U K l hg D a0
+      ·exact _P fun z=>_5 6 z f hk x p1 F p0 g t A ut U K l hg D a0
+     ·rcases nu3 with F|F
+      ·exact _P fun z=>_8 9 z hk x f F p0 g t av A un s K l hg D a0
+      ·exact _P fun z=>_5 7 z f hk x p1 F p0 g t A ut s K l hg D a0
+     ·rcases nu3 with F|F
+      ·exact _P fun z=>_8 10 z hk x f F p0 g t av A un s K l hg D a0
+      ·exact _P fun z=>_5 8 z f hk x p1 F p0 g t A ut s K l hg D a0
+     ·rcases nu3 with F|F
+      ·rcases nu2 with J|J
+       ·exact _P fun z=>_1 27 z hk x f p0 g t av A un W K l I hg J a0
+       ·exact _P fun z=>_3 27 z f hk x J p0 g t A ut W K l p1 hg I a0
+      ·rcases nu2 with J|J
+       ·exact _P fun z=>_1 28 z f hk x J p0 g av t A un W K l I hg a0
+       ·exact _P fun z=>_3 28 z f hk x p1 p0 g t A ut W K l I hg J a0
+    ·rcases eqn3 with ⟨D,U⟩|⟨D,U,W,s⟩|⟨D,U,W,s⟩|⟨D,U,W⟩
+     ·rcases nu3 with F|F
+      ·exact _P fun z=>_8 8 z hk x f F p0 g t av A un U K l hg D a0
+      ·exact _P fun z=>_5 6 z f hk x p1 F p0 g t A ut U K l hg D a0
+     ·rcases nu3 with F|F
+      ·exact _P fun z=>_8 9 z hk x f F p0 g t av A un s K l hg D a0
+      ·exact _P fun z=>_5 7 z f hk x p1 F p0 g t A ut s K l hg D a0
+     ·rcases nu3 with F|F
+      ·exact _P fun z=>_8 10 z hk x f F p0 g t av A un s K l hg D a0
+      ·exact _P fun z=>_5 8 z f hk x p1 F p0 g t A ut s K l hg D a0
+     ·rcases nu3 with F|F
+      ·rcases nu2 with J|J
+       ·exact _P fun z=>_1 29 z hk x f p0 g t av A un W K l I hg J a0
+       ·exact _P fun z=>_3 29 z f hk x J p0 g t A ut W K l p1 hg I a0
+      ·rcases nu2 with J|J
+       ·exact _P fun z=>_1 30 z f hk x J p0 g av t A un W K l I hg a0
+       ·exact _P fun z=>_3 30 z f hk x p1 p0 g t A ut W K l I hg J a0
+    ·rcases eqn3 with ⟨D,U⟩|⟨D,U,W,s⟩|⟨D,U,W,s⟩|⟨D,U,W⟩
+     ·rcases nu3 with F|F
+      ·exact _P fun z=>_1 31 z hk x f F p0 g t av A un U Q K hg D a0
+      ·exact _P fun z=>_3 31 z f hk x p1 F p0 g t A ut U Q K hg D a0
+     ·rcases nu3 with F|F
+      ·exact _P fun z=>_8 0 z hk x f F p0 g t av A un s Q K hg D a0
+      ·exact _P fun z=>_5 0 z f hk x p1 F p0 g t A ut s Q K hg D a0
+     ·rcases nu3 with F|F
+      ·exact _P fun z=>_8 1 z hk x f F p0 g t av A un s Q K hg D a0
+      ·exact _P fun z=>_5 1 z f hk x p1 F p0 g t A ut s Q K hg D a0
+     ·rcases nu3 with F|F
+      ·exact _P fun z=>_8 2 z hk x f rv F B g t av A un W Q cm lmu3 a0
+      ·rcases nu2 with J|J
+       ·exact _P fun z=>_8 3 z f hk x J B g av t A un rv W Q lmu2 cm a0
+       ·rcases nu with j|j
+        ·exact _P fun z=>_8 3 z f hk x j B g av t A un rv W Q lmu cm a0
         ·rcases nearDiv53 nuq3 with a2|⟨a2,c0⟩
-         ·linarith only[h.so,hk,h.q.hv.2,h.q.hi,F,B,h.b0,h.q.he.2,h.pay.pole.1,ut,W,Q,K,a2,cm,a0]
+         ·exact _P fun z=>_5 9 z f hk x p1 F B g t A ut W Q K a2 cm a0
          ·rcases h.vCases with a3|⟨a3,c5,d2,d7,e3,e4⟩
-          ·linarith only[re,a3,hk,B,h.q.hK,rv,h.pay.pole.1,ut,W,Q,K,cm,a0]
+          ·exact _P fun z=>_2 12 z re a3 hk B h.q.hK rv A ut W Q K cm a0
           ·have vr:=hv a3
-           rcases nearDiv53 nuq2 with a8|⟨a8,d3⟩;linarith only[h.so,h.q.hv.2,hk,B,h.b0,h.q.hi,h.q.he.2,h.pay.pole.1,ut,W,Q,K,a8,cm,J,a0];rcases nearDiv53 nuq with b5|⟨b5,c4⟩;linarith only[h.so,h.q.hv.2,B,h.b0,h.q.hi,h.q.he.2,h.pay.pole.1,ut,W,Q,K,b5,j,cm,hk,a0];rcases splitGap53 h.q.hp (by decide) (0) with c7|c7;exact jnt2 Uk 2 vr h.q.he.2 c7;linarith only[c7,ie,h.q.hi,B,h.b0,h.so,h.pay.pole.1,ut,W,Q,K,hk,h.q.he.2,cm,a0]
+           rcases nearDiv53 nuq2 with a8|⟨a8,d3⟩
+           ·exact _P fun z=>_5 10 z f x hk B g p1 t A ut W Q K a8 cm J a0
+           ·rcases nearDiv53 nuq with b5|⟨b5,c4⟩
+            ·exact _P fun z=>_5 11 z f x B g p1 t A ut W Q K b5 j cm hk a0
+            ·rcases splitGap53 h.q.hp (by decide) (0) with c7|c7
+             ·exact jnt2 Uk 2 vr h.q.he.2 c7
+             ·exact _P fun z=>_2 13 z c7 ie p1 B g f A ut W Q K hk t cm a0
   ·have y2:=rest2 (by omega)
    simp only[TSpec62,psiSpec] at y2
    have y3:=rest3 (by omega)
    simp only[JSpec72,dSpec] at y3
    have y:=rest (by omega)
    simp only[Mode53.spec,gSpec45,pSpec45] at y
-   rcases nu3 with I|I;rcases nu2 with D|D;rcases nu with F|F;linarith only[hk,h.q.hv.2,h.so,I,av,h.b0,h.q.he.2,cm,h.pay.pole.1,un,y2,y,hL,lmu3,F,y3,D,B];linarith only[cm,hk,h.q.hv.2,F,I,h.so,h.b0,h.q.hi,h.q.he.2,h.pay.pole.1,un,y,rv,lmu3,y2,av,y3,D,B];rcases nu with F|F;linarith only[cm,hk,h.q.hv.2,D,I,h.so,h.b0,h.q.hi,h.q.he.2,h.pay.pole.1,un,y2,lmu3,rv,y,av,y3,F,B];linarith only[cm,hk,h.q.hv.2,D,I,h.so,h.b0,h.q.hi,h.q.he.2,h.pay.pole.1,un,y2,rv,y,F,av,y3,lmu3,B];rcases nu2 with D|D;rcases nu with F|F;linarith only[cm,hk,h.q.hv.2,I,D,h.so,h.b0,h.q.hi,h.q.he.2,h.pay.pole.1,un,lmu2,y,y2,F,av,y3,lmu3,B];linarith only[cm,hk,h.q.hv.2,D,h.so,h.b0,h.q.hi,h.q.he.2,h.pay.pole.1,un,y,rv,lmu2,y2,av,y3,F,B];rcases nu with F|F;linarith only[cm,hk,h.q.hv.2,F,h.so,h.b0,h.q.hi,h.q.he.2,h.pay.pole.1,un,y2,lmu,rv,y,av,y3,D,B];linarith only[h.so,hk,h.q.hv.2,h.q.hi,I,h.q.he.2,h.b0,cm,h.pay.pole.1,ut,y2,rv,y,lmu3,F,y3,D,B]
+   rcases nu3 with I|I
+   ·rcases nu2 with D|D
+    ·rcases nu with F|F
+     ·exact _P fun z=>_10 0 z hk x f I av g t cm A un y2 y hL lmu3 F y3 D B
+     ·exact _P fun z=>_10 1 z cm hk x F I f g p1 t A un y rv lmu3 y2 av y3 D B
+    ·rcases nu with F|F
+     ·exact _P fun z=>_10 2 z cm hk x D I f g p1 t A un y2 lmu3 rv y av y3 F B
+     ·exact _P fun z=>_10 3 z cm hk x D I f g p1 t A un y2 rv y F av y3 lmu3 B
+   ·rcases nu2 with D|D
+    ·rcases nu with F|F
+     ·exact _P fun z=>_10 4 z cm hk x I D f g p1 t A un lmu2 y y2 F av y3 lmu3 B
+     ·exact _P fun z=>_10 5 z cm hk x D f g p1 t A un y rv lmu2 y2 av y3 F B
+    ·rcases nu with F|F
+     ·exact _P fun z=>_10 6 z cm hk x F f g p1 t A un y2 lmu rv y av y3 D B
+     ·exact _P fun z=>_11 0 z f hk x p1 I t g cm A ut y2 rv y lmu3 F y3 D B
  ·intro k r e w a H G c b v i p T u z L xT yT yW yJ h lev hb0 high cost restY mainY restJ mainJ jlog
   norm_num[Level53] at lev
   subst H
   obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  have A:=h.pay.pole.1;have f:=high.eq;have g:=h.q.he.2;have t:=h.q.hL;have x:=h.q.hv.2;have p0:=high.w2
   have e9:=h.q.hv.1
   have f4:=h.q.hv.2
   have g0:=h.q.ha
@@ -764,16 +1650,53 @@ theorem trialCases73jpsid:JRules72 .d .psi 32 ⟨1322042689929920,13220426899299
      ·rcases h.vCases with F|⟨F,a4,b2,a9,b7,c6⟩;rcases step53 r (31) with J|J;exact jnt8 Uo 2 h.so high.eq e9 g0 h.b0 hg J f4 K;rcases splitGap53 h.q.hp (by decide) (15) with j|j;exact jnt2 Uk 3 j g1 J;exact jnt7 UQ 0 e9 h.so ie h.b0 j hw f4 K;exact jnt5 Ut 1 a9 high.eq a4 hg hw K
    ·rcases (Narrow73.main3 extra K (by decide)) with ⟨I,O⟩
     ·rcases (Narrow73.main3 extraJ K (by decide)) with ⟨D,U⟩
-     ·rcases splitGap53 h.q.hp (by decide) (14) with F|F;rcases h.vCases with J|⟨J,a5,b3,b1,b8,c3⟩;rcases splitGap53 h.q.hp (by decide) (13) with j|j;exact jnt9 Ui 0 j high.eq f4 e9 g0 h.so h.b0 g1 hg K;rcases step53 r (28) with a2|a2;exact jnt9 Ui 1 e9 high.eq j g0 ie h.so hg a2 h.b0 K;rcases step53 k (17) with a3|a3;rcases step53 i (0) with a8|a8;exact jnt6 Ug 2 a8 e9 h.so a3 a2 h.b0 K;rcases h.highCash64 high with ⟨b5,c4⟩|b5|⟨b5,c4,d0,d6⟩|⟨b5,c4,d0,d6⟩;linarith only[h.q.hv.2,h.so,a8,av,j,B,b5,cm,ie,h.b0,h.q.hL,S,O,high.eq,K,U];linarith only[h.q.hv.2,a8,h.pay.pole.1,cm,a2,B,j,high.eq,ut,h.q.hL,S,O,b5,K,U];exact jnt9 Ui 2 e9 high.eq g1 c4 f4 h.b0 h.so hg F K;exact jnt9 Ui 3 e9 high.eq h.so g1 h.b0 d0 hg F K;linarith only[h.q.hi,h.q.hc,h.pay.pole.1,h.q.he.2,la,h.b0,J,a3,K,high.eq,ut,h.q.hL,S,O,a2,U];exact jnt6 Ug 4 high.eq a5 b1 F hg g1 K;rcases h.vCases with J|⟨J,a5,b3,b1,b8,c3⟩;linarith only[F,h.q.he.1,K,B,h.b0,J,h.pay.pole.1,ut,h.q.hL,S,O,h.so,cm,U];linarith only[J,ie,high.eq,h.q.hi,F,B,K,h.pay.pole.1,ut,h.q.hL,S,O,a5,cm,U]
+     ·rcases splitGap53 h.q.hp (by decide) (14) with F|F
+      ·rcases h.vCases with J|⟨J,a5,b3,b1,b8,c3⟩
+       ·rcases splitGap53 h.q.hp (by decide) (13) with j|j
+        ·exact jnt9 Ui 0 j high.eq f4 e9 g0 h.so h.b0 g1 hg K
+        ·rcases step53 r (28) with a2|a2
+         ·exact jnt9 Ui 1 e9 high.eq j g0 ie h.so hg a2 h.b0 K
+         ·rcases step53 k (17) with a3|a3
+          ·rcases step53 i (0) with a8|a8
+           ·exact jnt6 Ug 2 a8 e9 h.so a3 a2 h.b0 K
+           ·rcases h.highCash64 high with ⟨b5,c4⟩|b5|⟨b5,c4,d0,d6⟩|⟨b5,c4,d0,d6⟩
+            ·linarith only[h.q.hv.2,h.so,a8,av,j,B,b5,cm,ie,h.b0,h.q.hL,S,O,high.eq,K,U]
+            ·linarith only[h.q.hv.2,a8,h.pay.pole.1,cm,a2,B,j,high.eq,ut,h.q.hL,S,O,b5,K,U]
+            ·exact jnt9 Ui 2 e9 high.eq g1 c4 f4 h.b0 h.so hg F K
+            ·exact jnt9 Ui 3 e9 high.eq h.so g1 h.b0 d0 hg F K
+          ·linarith only[h.q.hi,h.q.hc,h.pay.pole.1,h.q.he.2,la,h.b0,J,a3,K,high.eq,ut,h.q.hL,S,O,a2,U]
+       ·exact jnt6 Ug 4 high.eq a5 b1 F hg g1 K
+      ·rcases h.vCases with J|⟨J,a5,b3,b1,b8,c3⟩
+       ·linarith only[F,h.q.he.1,K,B,h.b0,J,h.pay.pole.1,ut,h.q.hL,S,O,h.so,cm,U]
+       ·linarith only[J,ie,high.eq,h.q.hi,F,B,K,h.pay.pole.1,ut,h.q.hL,S,O,a5,cm,U]
    ·rcases (Narrow73.main4 extra K (by decide)) with ⟨I,O,Q,l⟩
     ·rcases (Narrow73.main4 extraJ K (by decide)) with ⟨D,U,W,s⟩
      ·linarith only[av,high.eq,h.b0,h.so,h.q.hv.2,h.q.hc,h.q.he.2,s,h.pay.pole.1,un,S,o,l,hg,K]
    ·rcases (Narrow73.main5 extra K (by decide)) with ⟨I,O,Q⟩
     ·rcases (Narrow73.main5 extraJ K (by decide)) with ⟨D,U,W⟩
-     ·rcases splitGap53 h.q.hp (by decide) (11) with F|F;rcases h.vCases with J|⟨J,a5,b3,b1,b8,c3⟩;rcases splitGap53 h.q.hp (by decide) (10) with j|j;exact jnt9 Ui 5 f4 e9 j g0 high.eq g1 h.b0 hg h.so K;rcases step53 k (20) with a2|a2;linarith only[ie,h.q.hv.1,a2,h.b0,B,h.so,cm,j,h.pay.pole.1,ut,h.q.hL,a0,Q,W,K];rcases step53 r (22) with a3|a3;exact jnt5 Ut 2 hg high.eq a2 g0 a3 K;linarith only[h.so,a3,B,h.b0,J,cm,j,h.pay.pole.1,ut,h.q.hL,a0,Q,W,K];exact jnt6 Ug 6 F a5 high.eq b1 g1 hg K;linarith only[F,h.so,h.q.hi,h.q.hv.2,B,h.b0,ie,cm,h.pay.pole.1,ut,h.q.hL,a0,Q,W,K]
+     ·rcases splitGap53 h.q.hp (by decide) (11) with F|F
+      ·rcases h.vCases with J|⟨J,a5,b3,b1,b8,c3⟩
+       ·rcases splitGap53 h.q.hp (by decide) (10) with j|j
+        ·exact jnt9 Ui 5 f4 e9 j g0 high.eq g1 h.b0 hg h.so K
+        ·rcases step53 k (20) with a2|a2
+         ·linarith only[ie,h.q.hv.1,a2,h.b0,B,h.so,cm,j,h.pay.pole.1,ut,h.q.hL,a0,Q,W,K]
+         ·rcases step53 r (22) with a3|a3
+          ·exact jnt5 Ut 2 hg high.eq a2 g0 a3 K
+          ·linarith only[h.so,a3,B,h.b0,J,cm,j,h.pay.pole.1,ut,h.q.hL,a0,Q,W,K]
+       ·exact jnt6 Ug 6 F a5 high.eq b1 g1 hg K
+      ·linarith only[F,h.so,h.q.hi,h.q.hv.2,B,h.b0,ie,cm,h.pay.pole.1,ut,h.q.hL,a0,Q,W,K]
    ·rcases (Narrow73.main6 extra K (by decide)) with ⟨I,O,Q,_⟩
     ·rcases (Narrow73.main6 extraJ K (by decide)) with ⟨D,U,W,_⟩
-     ·rcases h.vCases with F|⟨F,a4,b2,a9,b7,c6⟩;rcases h.mains60 high with ⟨J,a5⟩|⟨J,a5,b3,b1⟩|⟨J,a5,b3,b1⟩|⟨J,a5,b3,b1,b8⟩|⟨J,a5,b3,b1,b8⟩;linarith only[F,h.q.he.1,h.q.ha,lm,B,ie,high.eq,J,cm,S,a0,Q,av,W,K];rcases splitGap53 h.q.hp (by decide) (10) with j|j;linarith only[av,h.q.hv.2,a5,j,lm,h.q.hc,hg,h.q.he.2,h.pay.pole.1,un,S,a0,Q,W,K];linarith only[high.eq,h.q.he.1,F,j,B,cm,h.q.hi,h.pay.pole.1,ut,S,a0,Q,a5,W,K];linarith only[high.eq,cm,h.q.ha,B,h.q.he.2,a5,lm,h.pay.pole.1,ut,S,a0,Q,F,W,K];linarith only[h.q.hi,a5,high.eq,ie,B,lm,cm,F,h.pay.pole.1,ut,S,a0,Q,W,K];linarith only[h.q.hi,cm,F,high.eq,B,ie,a5,lm,h.pay.pole.1,ut,S,a0,Q,W,K];linarith only[F,h.q.hi,high.eq,B,h.q.he.2,cm,high.w2,h.pay.pole.1,ut,S,a0,Q,a4,W,K]
+     ·rcases h.vCases with F|⟨F,a4,b2,a9,b7,c6⟩
+      ·rcases h.mains60 high with ⟨J,a5⟩|⟨J,a5,b3,b1⟩|⟨J,a5,b3,b1⟩|⟨J,a5,b3,b1,b8⟩|⟨J,a5,b3,b1,b8⟩
+       ·linarith only[F,h.q.he.1,h.q.ha,lm,B,ie,high.eq,J,cm,S,a0,Q,av,W,K]
+       ·rcases splitGap53 h.q.hp (by decide) (10) with j|j
+        ·linarith only[av,h.q.hv.2,a5,j,lm,h.q.hc,hg,h.q.he.2,h.pay.pole.1,un,S,a0,Q,W,K]
+        ·linarith only[high.eq,h.q.he.1,F,j,B,cm,h.q.hi,h.pay.pole.1,ut,S,a0,Q,a5,W,K]
+       ·linarith only[high.eq,cm,h.q.ha,B,h.q.he.2,a5,lm,h.pay.pole.1,ut,S,a0,Q,F,W,K]
+       ·linarith only[h.q.hi,a5,high.eq,ie,B,lm,cm,F,h.pay.pole.1,ut,S,a0,Q,W,K]
+       ·linarith only[h.q.hi,cm,F,high.eq,B,ie,a5,lm,h.pay.pole.1,ut,S,a0,Q,W,K]
+      ·linarith only[F,h.q.hi,high.eq,B,h.q.he.2,cm,high.w2,h.pay.pole.1,ut,S,a0,Q,a4,W,K]
    ·rcases se B K with ⟨eq7,y7⟩|ge8
     ·simp only at y7
      rcases extra with ⟨I,O,Q,l⟩|⟨I,O,Q⟩|⟨I,O,Q⟩|⟨I,O⟩|⟨I,O,Q,l⟩|⟨I,O,Q⟩|⟨I,O,Q,_⟩|⟨I,O⟩
@@ -785,7 +1708,9 @@ theorem trialCases73jpsid:JRules72 .d .psi 32 ⟨1322042689929920,13220426899299
      ·exact jnt3 Um 2 I K
      ·exact jnt3 Um 3 I K
      ·rcases (Narrow73.main7 extraJ K (by decide)) with ⟨D,U⟩
-      ·rcases h.vCases with F|⟨F,a4,b2,a9,b7,c6⟩;linarith only[h.q.hi,lm,high.eq,ie,B,F,cm,high.w2,h.pay.pole.1,ut,h.q.hL,y7,O,U,K];linarith only[F,h.q.hi,high.eq,B,h.q.he.2,cm,high.w2,h.pay.pole.1,ut,h.q.hL,y7,O,a4,U,K]
+      ·rcases h.vCases with F|⟨F,a4,b2,a9,b7,c6⟩
+       ·linarith only[h.q.hi,lm,high.eq,ie,B,F,cm,high.w2,h.pay.pole.1,ut,h.q.hL,y7,O,U,K]
+       ·linarith only[F,h.q.hi,high.eq,B,h.q.he.2,cm,high.w2,h.pay.pole.1,ut,h.q.hL,y7,O,a4,U,K]
     ·rcases (Narrow73.main7 extra K (by decide)) with ⟨I,O⟩
      ·rcases (Narrow73.main7 extraJ K (by decide)) with ⟨D,U⟩
       ·linarith only[ge8,ie,h.q.hv.2,h.q.hi,B,cm,high.w2,h.pay.pole.1,ut,h.q.hL,S,O,high.w5,U]
@@ -795,24 +1720,34 @@ theorem trialCases73jpsid:JRules72 .d .psi 32 ⟨1322042689929920,13220426899299
    simp only[JSpec72,dSpec] at y3
    have y2:=restY (by omega)
    simp only[TSpec62,psiSpec] at y2
-   rcases hb2 B with I|⟨I,O⟩|I;linarith only[av,high.eq,h.q.hv.2,a7,I,h.b0,h.q.he.2,h.so,h.pay.pole.1,un,h.q.hL,y,y2,y3,B];linarith only[h.so,av,a7,high.eq,h.q.hv.2,h.b0,B,h.q.he.2,h.pay.pole.1,un,O,y,y2,y3,I];rcases h.vCases with D|⟨D,U,W,s,b6,c1⟩;linarith only[I,ie,lm,a7,high.eq,D,av,B,h.q.he.1,h.pay.pole.1,un,h.q.hL,y,y2,y3];linarith only[I,h.q.hi,a7,high.eq,h.q.he.2,B,high.w2,h.pay.pole.1,ut,h.q.hL,y,y2,U,y3,D]
+   rcases hb2 B with I|⟨I,O⟩|I
+   ·exact _P fun z=>_5 12 z av f x a7 I h.b0 g h.so A un t y y2 y3 B
+   ·exact _P fun z=>_5 13 z h.so av a7 f x h.b0 B g A un O y y2 y3 I
+   ·rcases h.vCases with D|⟨D,U,W,s,b6,c1⟩
+    ·exact _P fun z=>_5 14 z I ie lm a7 f D av B h.q.he.1 A un t y y2 y3
+    ·exact _P fun z=>_5 15 z I h.q.hi a7 f g B p0 A ut t y y2 U y3 D
   ·have y:=rest (by omega)
    simp only[Mode53.spec,gSpec45,pSpec45] at y
    have y3:=restJ (by omega)
    simp only[JSpec72,dSpec] at y3
    have y2:=restY (by omega)
    simp only[TSpec62,psiSpec] at y2
-   rcases hb3 B with I|⟨I,O,Q⟩|I;linarith only[av,a7,h.q.hv.2,I,high.eq,h.b0,h.q.he.2,h.so,h.pay.pole.1,un,h.q.hL,y,y2,y3,B];rcases h.vCases with D|⟨D,U,W,s,b6,c1⟩;linarith only[B,lm,D,h.q.ha,high.eq,h.q.he.1,ie,cm,h.pay.pole.1,ut,O,y,y2,y3,I];linarith only[D,B,h.q.hi,high.eq,high.w2,h.q.he.2,cm,h.pay.pole.1,ut,O,y,y2,U,y3,I];linarith only[I,B,h.q.hi,h.q.hv.2,ie,cm,high.w2,h.pay.pole.1,ut,h.q.hL,y,y2,high.w5,y3]
+   rcases hb3 B with I|⟨I,O,Q⟩|I
+   ·exact _P fun z=>_5 16 z av a7 x I f h.b0 g h.so A un t y y2 y3 B
+   ·rcases h.vCases with D|⟨D,U,W,s,b6,c1⟩
+    ·exact _P fun z=>_5 17 z B lm D h.q.ha f h.q.he.1 ie cm A ut O y y2 y3 I
+    ·exact _P fun z=>_5 18 z D B h.q.hi f p0 g cm A ut O y y2 U y3 I
+   ·exact _P fun z=>_2 14 z I B h.q.hi x ie cm p0 A ut t y y2 high.w5 y3
   ·have y:=rest (by omega)
    simp only[Mode53.spec,gSpec45,pSpec45] at y
    have y3:=restJ (by omega)
    simp only[JSpec72,dSpec] at y3
    have y2:=restY (by omega)
    simp only[TSpec62,psiSpec] at y2
-   linarith only[av,high.eq,h.q.hv.2,high.w2,a7,h.b0,h.q.he.2,h.so,h.pay.pole.1,un,h.q.hL,y,y2,y3,B]
+   exact _P fun z=>_5 19 z av f x p0 a7 h.b0 g h.so A un t y y2 y3 B
 private theorem geFartrialCases73jpsiz {k r w a G i xT H:ℤ}
-  (m:(G=H → 4*(k-r+w)=H → 0≤xT) ∧ (k-r+w<0 → a+2*G≤k+2*w ∨ 2*G+r-i≤2*k+2*w)):
-  0≤4*(k-r+w) ∨ a+2*G≤k+2*w ∨ 2*G+r-i≤2*k+2*w:=by
+  (m:(G=H → 4*(k-r+w)=H → 0≤xT)∧(k-r+w<0 → a+2*G≤k+2*w∨2*G+r-i≤2*k+2*w)):
+  0≤4*(k-r+w)∨a+2*G≤k+2*w∨2*G+r-i≤2*k+2*w:=by
  by_cases n:k-r+w<0
  ·exact .inr (m.2 n)
  left
@@ -823,26 +1758,77 @@ theorem trialCases73jpsiz:JRules72 .z .psi 32 ⟨103841877612888,103841877612888
   norm_num[Level53] at lev
   subst H
   obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  have A:=h.q.hc;have f:=h.pay.pole.1;have g:=h.q.hL
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
   obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
   simp only[Zero,JSpec72,zSpec72] at jetCost
   simp only[Zero,TSpec62,psiSpec] at mix
   change Zero45 _ _ _ _ _ at cost
-  rcases cost with ⟨V,a1,a6,b9⟩|⟨V,a1⟩|⟨V,a1⟩|⟨V,a1⟩|⟨V,a1⟩;linarith only[V,erz,ezr,h.q.hc,h.pay.pole.1,un,a1,b9];linarith only[erz,h.q.hc,ezr,h.pay.pole.1,un,h.q.hL,a1,V];linarith only[ezr,h.q.hc,erz,h.pay.pole.1,un,h.q.hL,a1,V];linarith only[ezr,h.q.hc,erz,h.pay.pole.1,un,h.q.hL,a1,V];rcases splitGap53 h.q.hp (by decide) (3) with I|I;exact jnt6 Ug 0 I h.q.hv.1 kwz ez V;rcases h.neg hz with D|⟨D,U⟩;linarith only[D,kz,I,ez,h.q.hc,h.q.hi,h.pay.pole.1,ut,h.q.hL,a1,V];linarith only[ut,U,D,h.q.hc,h.q.hi,h.pay.pole.1,ez,h.q.hL,a1,V]
+  rcases cost with ⟨V,a1,a6,b9⟩|⟨V,a1⟩|⟨V,a1⟩|⟨V,a1⟩|⟨V,a1⟩
+  ·exact _P fun z=>_9 0 z V erz ezr A f un a1 b9
+  ·exact _P fun z=>_9 1 z erz A ezr f un g a1 V
+  ·exact _P fun z=>_9 2 z ezr A erz f un g a1 V
+  ·exact _P fun z=>_9 3 z ezr A erz f un g a1 V
+  ·rcases splitGap53 h.q.hp (by decide) (3) with I|I
+   ·exact jnt6 Ug 0 I h.q.hv.1 kwz ez V
+   ·rcases h.neg hz with D|⟨D,U⟩
+    ·exact _P fun z=>_9 4 z D kz I ez A h.q.hi f ut g a1 V
+    ·exact _P fun z=>_9 5 z ut U D A h.q.hi f ez g a1 V
  ·intro k r e w a H G c b v i p T u z L xT yT yW yJ h lev hb0 hg ie hw hf hp cost mix jetCost
   norm_num[Level53] at lev
   subst H
   obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  have A:=h.q.he.2;have f:=h.pay.pole.1;have g:=h.q.hL;have t:=h.so;have x:=h.b0;have p0:=h.q.hi;have p1:=h.q.hv.2;have p2:=h.q.hc
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
   obtain ⟨ef,gr,her,lf⟩:=h.outside hg hw hf
   simp only[JSpec72,zSpec72] at jetCost
   simp only[TSpec62,psiSpec] at mix
   obtain ⟨cost,more⟩:=cost
-  rcases cost with ⟨V,a1⟩|⟨V,a1⟩|⟨V,a1,a6⟩|⟨V,a1,a6⟩|⟨V,a1⟩;rcases geFartrialCases73jpsiz more with I|I|I;rcases hf with D|D;linarith only[h.so,I,h.q.he.2,h.q.hi,h.q.hv.2,h.q.hc,h.b0,D,h.pay.pole.1,ut,h.q.hL,a1,hg];linarith only[h.so,V,h.q.he.2,h.q.hv.2,h.q.hc,h.b0,av,D,h.pay.pole.1,un,h.q.hL,a1,hg];linarith only[V,I,h.q.he.2,h.so,h.q.hc,h.b0,h.q.hv.2,av,h.pay.pole.1,un,h.q.hL,a1,hg];linarith only[h.so,I,h.q.hv.2,h.q.hi,h.q.hc,h.b0,h.q.he.2,V,h.pay.pole.1,ut,h.q.hL,a1,hg];rcases hf with I|I;linarith only[h.so,V,h.q.hv.2,h.q.hi,h.q.hc,h.b0,h.q.he.2,I,h.pay.pole.1,ut,h.q.hL,a1,hg];rcases step53 r (36) with D|D;rcases h.vCases with F|⟨F,a4,b2,a9,b7,c6⟩;rcases step53 r (34) with J|J;exact jnt8 Uo 4 h.so V h.q.ha h.q.hv.2 h.b0 J I h.q.hv.1 hg;rcases h.bucket hg with j|⟨j,b4⟩|⟨j,b4⟩|⟨j,b4⟩;rcases step53 i (0) with a2|a2;rcases step53 k (14) with a3|a3;exact jnt6 Ug 12 V a2 J h.so h.b0 h.q.hv.1 a3;linarith only[cm,V,h.q.he.2,h.q.hi,F,h.q.hc,av,I,h.pay.pole.1,h.q.ha,h.q.hL,a1,a3];rcases step53 k (13) with a3|a3;exact jnt6 Ug 13 h.q.hv.2 V a3 h.so h.b0 h.q.hv.1 J;linarith only[cm,h.q.he.2,V,a2,ut,j,a3,h.pay.pole.1,F,h.q.hL,a1,J];exact jnt2 Uk 4 gr D j;exact jnt2 Uk 5 gr D j;exact jnt2 Uk 6 gr D j;exact jnt5 Ut 4 a9 V D a4 I hg;rcases h.bucket hg with F|⟨F,a4⟩|⟨F,a4⟩|⟨F,a4⟩;rcases h.vCases with J|⟨J,a5,b3,b1,b8,c3⟩;linarith only[cm,V,J,h.so,F,h.b0,h.q.he.2,h.pay.pole.1,ut,h.q.hL,a1,D];rcases step53 k (16) with j|j;exact jnt3 UN 4 V j b1 D;linarith only[cm,V,h.q.hi,h.q.he.2,ie,D,F,j,h.pay.pole.1,ut,h.q.hL,a1];linarith only[av,V,a4,I,h.q.he.2,h.b0,h.so,h.q.hv.2,h.pay.pole.1,un,h.q.hL,a1,F];linarith only[a4,h.q.hv.2,h.so,I,V,h.b0,h.q.he.2,av,h.pay.pole.1,un,h.q.hL,a1,F];linarith only[V,h.q.hv.2,h.so,a4,I,h.b0,h.q.he.2,av,h.pay.pole.1,un,h.q.hL,a1,F];rcases id hp with I|⟨I,O⟩|I;exact jnt3 Uh 4 I V;linarith only[h.so,ie,h.q.he.2,her,gr,h.b0,cm,h.q.hi,h.pay.pole.1,ut,O,a6,V];linarith only[hw,ie,h.q.he.2,her,gr,cm,h.q.hi,h.pay.pole.1,ut,h.q.hL,a6,I];linarith only[hw,ie,h.q.he.2,her,gr,ut,cm,h.pay.pole.1,h.q.hi,h.q.hL,a6,V];linarith only[hw,ie,h.q.he.2,her,gr,h.pay.pole.1,cm,h.q.hi,ut,h.q.hL,a1,V]
+  rcases cost with ⟨V,a1⟩|⟨V,a1⟩|⟨V,a1,a6⟩|⟨V,a1,a6⟩|⟨V,a1⟩
+  ·rcases geFartrialCases73jpsiz more with I|I|I
+   ·rcases hf with D|D
+    ·exact _P fun z=>_4 0 z t I A p0 p1 p2 x D f ut g a1 hg
+    ·exact _P fun z=>_0 0 z t V A p1 p2 x av D f un g a1 hg
+   ·exact _P fun z=>_0 1 z V I A t p2 x p1 av f un g a1 hg
+   ·exact _P fun z=>_4 1 z t I p1 p0 p2 x A V f ut g a1 hg
+  ·rcases hf with I|I
+   ·exact _P fun z=>_4 2 z t V p1 p0 p2 x A I f ut g a1 hg
+   ·rcases step53 r (36) with D|D
+    ·rcases h.vCases with F|⟨F,a4,b2,a9,b7,c6⟩
+     ·rcases step53 r (34) with J|J
+      ·exact jnt8 Uo 4 h.so V h.q.ha h.q.hv.2 h.b0 J I h.q.hv.1 hg
+      ·rcases h.bucket hg with j|⟨j,b4⟩|⟨j,b4⟩|⟨j,b4⟩
+       ·rcases step53 i (0) with a2|a2
+        ·rcases step53 k (14) with a3|a3
+         ·exact jnt6 Ug 12 V a2 J h.so h.b0 h.q.hv.1 a3
+         ·exact _P fun z=>_0 2 z cm V A p0 F p2 av I f h.q.ha g a1 a3
+        ·rcases step53 k (13) with a3|a3
+         ·exact jnt6 Ug 13 h.q.hv.2 V a3 h.so h.b0 h.q.hv.1 J
+         ·exact _P fun z=>_4 3 z cm A V a2 ut j a3 f F g a1 J
+       ·exact jnt2 Uk 4 gr D j
+       ·exact jnt2 Uk 5 gr D j
+       ·exact jnt2 Uk 6 gr D j
+     ·exact jnt5 Ut 4 a9 V D a4 I hg
+    ·rcases h.bucket hg with F|⟨F,a4⟩|⟨F,a4⟩|⟨F,a4⟩
+     ·rcases h.vCases with J|⟨J,a5,b3,b1,b8,c3⟩
+      ·exact _P fun z=>_4 4 z cm V J t F x A f ut g a1 D
+      ·rcases step53 k (16) with j|j
+       ·exact jnt3 UN 4 V j b1 D
+       ·exact _P fun z=>_4 5 z cm V p0 A ie D F j f ut g a1
+     ·exact _P fun z=>_0 3 z av V a4 I A x t p1 f un g a1 F
+     ·exact _P fun z=>_0 4 z a4 p1 t I V x A av f un g a1 F
+     ·exact _P fun z=>_0 5 z V p1 t a4 I x A av f un g a1 F
+  ·rcases id hp with I|⟨I,O⟩|I
+   ·exact jnt3 Uh 4 I V
+   ·exact _P fun z=>_4 6 z t ie A her gr x cm p0 f ut O a6 V
+   ·exact _P fun z=>_4 7 z hw ie A her gr cm p0 f ut g a6 I
+  ·exact _P fun z=>_4 8 z hw ie A her gr ut cm f p0 g a6 V
+  ·exact _P fun z=>_4 9 z hw ie A her gr f cm p0 ut g a1 V
  ·intro k r e w a H G c b v i p T u z L xT yT yW yJ h lev hg ie hk hs hv hL hX cost mix jetCost jlog
   norm_num[Level53] at lev
   subst H
   obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  have A:=h.pay.pole.1;have f:=h.so;have g:=h.b0;have t:=h.q.he.2;have x:=h.q.hv.2;have p0:=h.q.hi;have p1:=h.q.hc
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
   have rv:2*v≤r:=h.twoV73 hv
   obtain ⟨N,nu3,lmu3,xmu3,nuq3,rest3,eqn3⟩:=jetCost
@@ -853,32 +1839,80 @@ theorem trialCases73jpsiz:JRules72 .z .psi 32 ⟨103841877612888,103841877612888
    simp only[TSpec62,psiSpec] at eqn2
    specialize eqn3 B
    simp only[JSpec72,zSpec72] at eqn3
-   have jlz : L<0 ∨ (2*32≤L ∧ L<4*32) ∨ 6*32≤L:=by
+   have jlz : L<0∨(2*32≤L∧L<4*32)∨6*32≤L:=by
      have hh:=jlog rfl B
      clear * - hh
      omega
    specialize eqn B
    simp only[Mode53.spec,gSpec45,pSpec45] at eqn
    rcases eqn with ⟨K,S⟩|⟨K,S,a0,o⟩|⟨K,S,a0,o⟩|⟨K,S,a0⟩
-   ·rcases nu3 with I|I;rcases nu2 with D|D;rcases nu with F|F;linarith only[hk,h.q.hv.2,h.so,I,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,K,S,lmu3,F,hg];linarith only[h.so,hk,h.q.hv.2,F,h.q.hc,h.b0,lmu,h.q.he.2,h.pay.pole.1,ut,K,S,h.q.hi,hg];rcases nu with F|F;linarith only[h.so,hk,h.q.hv.2,D,h.q.hc,h.b0,lmu2,h.q.he.2,h.pay.pole.1,un,av,S,K,h.q.hi,F,hg];linarith only[h.so,hk,h.q.hv.2,D,h.q.hc,h.b0,lmu2,h.q.he.2,h.pay.pole.1,ut,K,S,h.q.hi,F,hg];rcases nu2 with D|D;rcases nu with F|F;linarith only[h.so,hk,h.q.hv.2,I,h.q.hc,h.b0,lmu3,h.q.he.2,h.pay.pole.1,un,av,S,K,F,h.q.hi,hg];linarith only[h.so,hk,h.q.hv.2,I,h.q.hc,h.b0,lmu3,h.q.he.2,h.pay.pole.1,ut,K,S,h.q.hi,F,hg];rcases nu with F|F;linarith only[h.so,hk,h.q.hv.2,I,F,h.q.hc,h.b0,lmu3,h.q.he.2,h.pay.pole.1,un,av,S,K,h.q.hi,hg];linarith only[h.so,hk,h.q.hv.2,h.q.hi,I,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,K,S,lmu3,F,hg]
-   ·rcases nu3 with I|I;rcases nu2 with D|D;rcases nu with F|F;linarith only[hk,h.q.hv.2,h.so,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,o,K,hg,F,S];linarith only[h.so,hk,h.q.hv.2,F,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,o,K,hg,h.q.hi,S];rcases nu with F|F;linarith only[h.so,hk,h.q.hv.2,h.q.hc,h.b0,av,h.q.he.2,h.pay.pole.1,un,o,K,hg,F,S];linarith only[h.so,hk,h.q.hv.2,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,o,K,hg,h.q.hi,F,S];rcases nu2 with D|D;rcases nu with F|F;linarith only[h.so,hk,h.q.hv.2,h.q.hc,h.b0,av,h.q.he.2,h.pay.pole.1,un,o,K,hg,F,S];linarith only[h.so,hk,h.q.hv.2,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,o,K,hg,h.q.hi,F,S];rcases nu with F|F;linarith only[h.so,hk,h.q.hv.2,F,h.q.hc,h.b0,av,h.q.he.2,h.pay.pole.1,un,o,K,hg,S];linarith only[h.so,hk,h.q.hv.2,h.q.hi,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,o,K,hg,F,S]
-   ·rcases nu3 with I|I;linarith only[hk,h.q.hv.2,h.so,rv,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,hg,I,lmu3,o];rcases nu2 with D|D;linarith only[h.so,hk,h.q.hv.2,rv,h.q.hc,h.b0,av,h.q.he.2,h.pay.pole.1,un,hg,D,lmu2,o];rcases nu with F|F;linarith only[h.so,hk,h.q.hv.2,K,h.q.hc,h.b0,av,h.q.he.2,h.pay.pole.1,un,hg,F,lmu,o];rcases splitGap53 h.q.hp (by decide) (7) with J|J;linarith only[h.so,hk,h.q.he.2,lmu3,K,h.q.hc,h.b0,J,h.pay.pole.1,ut,hg,I,h.q.hv.2,F,o];linarith only[h.so,hk,h.q.hv.2,h.q.hi,B,h.b0,ie,h.pay.pole.1,ut,cm,S,J,o]
    ·rcases nu3 with I|I
-    ·linarith only[hk,h.q.hv.2,h.so,rv,I,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,hg,lmu3,a0]
     ·rcases nu2 with D|D
-     ·linarith only[h.so,hk,h.q.hv.2,D,h.q.hc,h.b0,av,h.q.he.2,h.pay.pole.1,un,rv,hg,lmu2,a0]
      ·rcases nu with F|F
-      ·linarith only[h.so,hk,h.q.hv.2,F,h.q.hc,h.b0,av,h.q.he.2,h.pay.pole.1,un,rv,hg,lmu,a0]
+      ·exact _P fun z=>_5 20 z hk x f I p1 g t av A un K S lmu3 F hg
+      ·exact _P fun z=>_0 6 z f hk x F p1 g lmu t A ut K S p0 hg
+     ·rcases nu with F|F
+      ·exact _P fun z=>_5 21 z f hk x D p1 g lmu2 t A un av S K p0 F hg
+      ·exact _P fun z=>_2 15 z f hk x D p1 g lmu2 t A ut K S p0 F hg
+    ·rcases nu2 with D|D
+     ·rcases nu with F|F
+      ·exact _P fun z=>_5 22 z f hk x I p1 g lmu3 t A un av S K F p0 hg
+      ·exact _P fun z=>_2 15 z f hk x I p1 g lmu3 t A ut K S p0 F hg
+     ·rcases nu with F|F
+      ·exact _P fun z=>_5 23 z f hk x I F p1 g lmu3 t A un av S K p0 hg
+      ·exact _P fun z=>_2 16 z f hk x p0 I p1 g t A ut K S lmu3 F hg
+   ·rcases nu3 with I|I
+    ·rcases nu2 with D|D
+     ·rcases nu with F|F
+      ·exact _P fun z=>_2 17 z hk x f p1 g t av A un o K hg F S
+      ·exact _P fun z=>_0 7 z f hk x F p1 g t A ut o K hg p0 S
+     ·rcases nu with F|F
+      ·exact _P fun z=>_2 18 z f hk x p1 g av t A un o K hg F S
+      ·exact _P fun z=>_0 8 z f hk x p1 g t A ut o K hg p0 F S
+    ·rcases nu2 with D|D
+     ·rcases nu with F|F
+      ·exact _P fun z=>_2 18 z f hk x p1 g av t A un o K hg F S
+      ·exact _P fun z=>_0 8 z f hk x p1 g t A ut o K hg p0 F S
+     ·rcases nu with F|F
+      ·exact _P fun z=>_2 19 z f hk x F p1 g av t A un o K hg S
+      ·exact _P fun z=>_0 9 z f hk x p0 p1 g t A ut o K hg F S
+   ·rcases nu3 with I|I
+    ·exact _P fun z=>_2 20 z hk x f rv p1 g t av A un hg I lmu3 o
+    ·rcases nu2 with D|D
+     ·exact _P fun z=>_2 21 z f hk x rv p1 g av t A un hg D lmu2 o
+     ·rcases nu with F|F
+      ·exact _P fun z=>_2 22 z f hk x K p1 g av t A un hg F lmu o
+      ·rcases splitGap53 h.q.hp (by decide) (7) with J|J
+       ·exact _P fun z=>_2 23 z f hk t lmu3 K p1 g J A ut hg I x F o
+       ·exact _P fun z=>_4 10 z f hk x p0 B g ie A ut cm S J o
+   ·rcases nu3 with I|I
+    ·exact _P fun z=>_2 24 z hk x f rv I p1 g t av A un hg lmu3 a0
+    ·rcases nu2 with D|D
+     ·exact _P fun z=>_2 25 z f hk x D p1 g av t A un rv hg lmu2 a0
+     ·rcases nu with F|F
+      ·exact _P fun z=>_2 25 z f hk x F p1 g av t A un rv hg lmu a0
       ·rcases eqn2 with ⟨J,a5⟩|⟨J,a5,b3,b1⟩|⟨J,a5,b3,b1⟩|⟨J,a5,b3⟩
-       ·linarith only[h.so,hk,h.q.hv.2,h.q.hi,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,hg,K,J,D,a0]
-       ·linarith only[h.so,hk,h.q.hv.2,h.q.hi,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,hg,K,J,D,a0]
-       ·linarith only[h.so,hk,h.q.hv.2,h.q.hi,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,hg,K,J,D,a0]
+       ·exact _P fun z=>_0 10 z f hk x p0 p1 g t A ut hg K J D a0
+       ·exact _P fun z=>_0 11 z f hk x p0 p1 g t A ut hg K J D a0
+       ·exact _P fun z=>_0 12 z f hk x p0 p1 g t A ut hg K J D a0
        ·rcases nearDiv53 nuq3 with j|⟨j,b4⟩
-        ·linarith only[h.so,hk,h.q.hv.2,h.q.hi,I,B,h.b0,h.q.he.2,h.pay.pole.1,ut,cm,K,j,a0]
+        ·exact _P fun z=>_0 13 z f hk x p0 I B g t A ut cm K j a0
         ·rcases h.vCases with a2|⟨a2,c0,d1,d8,d9,e5⟩
-         ·rcases jlz with a3|⟨a3,c5⟩|a3;exact jnt1 UK 2 a3 K;exact jnt1 UK 3 K c5;linarith only[re,a2,hk,B,h.q.hK,rv,h.pay.pole.1,ut,cm,a3,a0]
+         ·rcases jlz with a3|⟨a3,c5⟩|a3
+          ·exact jnt1 UK 2 a3 K
+          ·exact jnt1 UK 3 K c5
+          ·exact _P fun z=>_4 11 z re a2 hk B h.q.hK rv A ut cm a3 a0
          ·have vr:=hv a2
-          rcases nearDiv53 nuq2 with a3|⟨a3,c5⟩;linarith only[h.so,h.q.hv.2,hk,B,h.b0,h.q.hi,h.q.he.2,h.pay.pole.1,ut,cm,K,a3,D,a0];rcases nearDiv53 nuq with a8|⟨a8,d3⟩;linarith only[h.so,h.q.hv.2,B,h.b0,h.q.hi,h.q.he.2,h.pay.pole.1,ut,cm,K,a8,F,hk,a0];rcases jlz with b5|⟨b5,c4⟩|b5;exact jnt1 UK 2 b5 K;exact jnt1 UK 4 c4 K;rcases splitGap53 h.q.hp (by decide) (0) with c7|c7;exact jnt2 Uk 2 vr h.q.he.2 c7;linarith only[c7,ie,h.q.hi,B,h.b0,h.so,h.pay.pole.1,ut,cm,b5,hk,h.q.he.2,a0]
+          rcases nearDiv53 nuq2 with a3|⟨a3,c5⟩
+          ·exact _P fun z=>_0 14 z f x hk B g p0 t A ut cm K a3 D a0
+          ·rcases nearDiv53 nuq with a8|⟨a8,d3⟩
+           ·exact _P fun z=>_0 15 z f x B g p0 t A ut cm K a8 F hk a0
+           ·rcases jlz with b5|⟨b5,c4⟩|b5
+            ·exact jnt1 UK 2 b5 K
+            ·exact jnt1 UK 4 c4 K
+            ·rcases splitGap53 h.q.hp (by decide) (0) with c7|c7
+             ·exact jnt2 Uk 2 vr h.q.he.2 c7
+             ·exact _P fun z=>_4 12 z c7 ie p0 B g f A ut cm b5 hk t a0
   ·have y2:=rest2 (by omega)
    simp only[TSpec62,psiSpec] at y2
    have y3:=rest3 (by omega)
@@ -886,29 +1920,36 @@ theorem trialCases73jpsiz:JRules72 .z .psi 32 ⟨103841877612888,103841877612888
    have y:=rest (by omega)
    simp only[Mode53.spec,gSpec45,pSpec45] at y
    rcases nu3 with I|I
-   ·rcases nu with D|D;linarith only[hk,h.q.hv.2,h.so,I,av,h.b0,h.q.he.2,cm,h.pay.pole.1,un,y,hL,lmu3,D,B];linarith only[cm,hk,h.q.hv.2,D,I,h.so,h.b0,h.q.hi,h.q.he.2,h.pay.pole.1,un,y,rv,av,lmu3,B]
+   ·rcases nu with D|D
+    ·exact _P fun z=>_5 24 z hk x f I av g t cm A un y hL lmu3 D B
+    ·exact _P fun z=>_5 25 z cm hk x D I f g p0 t A un y rv av lmu3 B
    ·rcases nu2 with D|D
-    ·rcases nu with F|F;linarith only[cm,hk,h.q.hv.2,I,D,h.so,h.b0,h.q.hi,h.q.he.2,h.pay.pole.1,un,lmu2,y,F,av,lmu3,B];linarith only[cm,hk,h.q.hv.2,D,h.so,h.b0,h.q.hi,h.q.he.2,h.pay.pole.1,un,y,rv,lmu2,av,F,B]
     ·rcases nu with F|F
-     ·linarith only[cm,hk,h.q.hv.2,I,F,h.so,h.b0,h.q.hi,h.q.he.2,h.pay.pole.1,un,lmu,y,lmu3,av,B]
+     ·exact _P fun z=>_8 11 z cm hk x I D f g p0 t A un lmu2 y F av lmu3 B
+     ·exact _P fun z=>_5 26 z cm hk x D f g p0 t A un y rv lmu2 av F B
+    ·rcases nu with F|F
+     ·exact _P fun z=>_5 27 z cm hk x I F f g p0 t A un lmu y lmu3 av B
      ·rcases h.bucket hg with J|⟨J,a5⟩|⟨J,a5⟩|⟨J,a5⟩
       ·exact jnt1 UK 0 J B
-      ·linarith only[h.so,hk,h.q.hv.2,h.q.hi,I,h.q.he.2,h.b0,a5,h.pay.pole.1,ut,rv,y,lmu3,F,B]
+      ·exact _P fun z=>_2 26 z f hk x p0 I t g a5 A ut rv y lmu3 F B
       ·rcases nearDiv53 nuq3 with j|⟨j,b4⟩
-       ·linarith only[h.so,a5,h.q.hv.2,h.q.hi,I,hk,h.b0,h.q.he.2,h.pay.pole.1,ut,j,y,lmu3,F,J]
+       ·exact _P fun z=>_2 27 z f a5 x p0 I hk g t A ut j y lmu3 F J
        ·rcases nearDiv53 nuq2 with a2|⟨a2,c0⟩
-        ·linarith only[h.so,j,h.q.hv.2,h.q.hi,a5,h.b0,h.q.he.2,h.pay.pole.1,ut,hk,a2,y,F,D,J]
+        ·exact _P fun z=>_2 28 z f j x p0 a5 g t A ut hk a2 y F D J
         ·rcases nearDiv53 nuq with a3|⟨a3,c5⟩
-         ·linarith only[h.so,j,h.q.hv.2,h.q.hi,h.b0,h.q.he.2,h.pay.pole.1,ut,hk,a3,a5,y,F,J]
+         ·exact _P fun z=>_0 16 z f j x p0 g t A ut hk a3 a5 y F J
          ·rcases h.vCases with a8|⟨a8,d3,e1,e2,e6,e7⟩
-          ·linarith only[j,re,a8,h.q.hK,rv,h.pay.pole.1,ut,a5,y,hk,c5,J]
+          ·exact _P fun z=>_0 17 z j re a8 h.q.hK rv A ut a5 y hk c5 J
           ·have vr:=hv a8
-           rcases splitGap53 h.q.hp (by decide) (0) with b5|b5;exact jnt2 Uk 2 vr h.q.he.2 b5;linarith only[j,b5,ie,h.q.hi,h.b0,h.so,h.pay.pole.1,ut,hk,a5,y,h.q.he.2,c5,J]
-      ·linarith only[h.so,hk,h.q.hv.2,h.q.hi,a5,I,h.b0,h.q.he.2,h.pay.pole.1,ut,rv,y,lmu3,F,cm]
+           rcases splitGap53 h.q.hp (by decide) (0) with b5|b5
+           ·exact jnt2 Uk 2 vr h.q.he.2 b5
+           ·exact _P fun z=>_0 18 z j b5 ie p0 g f A ut hk a5 y t c5 J
+      ·exact _P fun z=>_2 29 z f hk x p0 a5 I g t A ut rv y lmu3 F cm
  ·intro k r e w a H G c b v i p T u z L xT yT yW yJ h lev hb0 high cost restY mainY restJ mainJ jlog
   norm_num[Level53] at lev
   subst H
   obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  have A:=h.pay.pole.1;have f:=h.q.hL;have g:=h.q.hv.2;have t:=h.b0;have x:=h.so;have p0:=high.eq;have p1:=h.q.he.2;have p2:=high.w2;have p3:=h.q.hi
   have e9:=h.q.hv.1
   have g0:=h.q.he.2
   have g1:=h.q.hv.2
@@ -919,7 +1960,7 @@ theorem trialCases73jpsiz:JRules72 .z .psi 32 ⟨103841877612888,103841877612888
   obtain ⟨lm,la,lb⟩:=h.peak high
   obtain ⟨rest,hb2,hb3,one,se⟩:=cost
   rcases h.bucket hg with B|⟨B,a7⟩|⟨B,a7⟩|⟨B,a7⟩
-  ·have jlz : L<0 ∨ (2*32≤L ∧ L<4*32) ∨ 6*32≤L:=by
+  ·have jlz : L<0∨(2*32≤L∧L<4*32)∨6*32≤L:=by
      have hh:=jlog rfl B
      clear * - hh
      omega
@@ -932,36 +1973,64 @@ theorem trialCases73jpsiz:JRules72 .z .psi 32 ⟨103841877612888,103841877612888
    rcases one with ⟨K,S,a0,o⟩|⟨K,S,a0⟩|⟨K,S,a0⟩|⟨K,S⟩|⟨K,S,a0,o⟩|⟨K,S,a0⟩|⟨K,S,a0,_⟩|⟨K,S⟩
    ·exact jnt8 Uo 0 hw high.eq h.b0 g1 e9 h.so h.q.ha K hg
    ·exact jnt8 Uo 1 e9 hw g1 h.q.ha h.so h.b0 K high.eq hg
-   ·linarith only[high.eq,h.so,av,h.q.hv.2,un,h.q.hc,h.b0,h.pay.pole.1,hg,la,S,a0,K]
-   ·rcases splitGap53 h.q.hp (by decide) (14) with I|I;rcases h.vCases with D|⟨D,U,W,s,b6,c1⟩;rcases splitGap53 h.q.hp (by decide) (13) with F|F;exact jnt9 Ui 0 F high.eq g1 e9 h.q.ha h.so h.b0 g0 hg K;rcases step53 r (28) with J|J;exact jnt9 Ui 1 e9 high.eq F h.q.ha ie h.so hg J h.b0 K;rcases step53 k (17) with j|j;rcases step53 i (0) with a2|a2;exact jnt6 Ug 2 a2 e9 h.so j J h.b0 K;rcases h.highCash64 high with ⟨a3,c5⟩|a3|⟨a3,c5,d2,d7⟩|⟨a3,c5,d2,d7⟩;linarith only[h.q.hv.2,h.so,a2,av,F,B,a3,cm,ie,h.b0,h.q.hL,S,high.eq,K];linarith only[h.q.hv.2,a2,h.pay.pole.1,cm,J,B,F,high.eq,ut,h.q.hL,S,a3,K];exact jnt9 Ui 2 e9 high.eq g0 c5 g1 h.b0 h.so hg I K;exact jnt9 Ui 3 e9 high.eq h.so g0 h.b0 d2 hg I K;linarith only[cm,F,h.pay.pole.1,la,B,h.b0,D,j,K,high.eq,ut,h.q.hL,S,J];exact jnt6 Ug 4 high.eq U s I hg g0 K;rcases h.vCases with D|⟨D,U,W,s,b6,c1⟩;linarith only[I,h.q.he.1,K,B,h.b0,D,h.pay.pole.1,ut,h.q.hL,S,h.so,cm];linarith only[D,ie,high.eq,h.q.hi,I,B,K,h.pay.pole.1,ut,h.q.hL,S,U,cm]
-   ·linarith only[av,high.eq,h.b0,h.so,h.q.hv.2,h.q.hc,h.q.he.2,hg,h.pay.pole.1,un,S,o,K]
-   ·rcases splitGap53 h.q.hp (by decide) (11) with I|I;rcases h.vCases with D|⟨D,U,W,s,b6,c1⟩;rcases splitGap53 h.q.hp (by decide) (10) with F|F;exact jnt9 Ui 5 g1 e9 F h.q.ha high.eq g0 h.b0 hg h.so K;rcases step53 k (20) with J|J;linarith only[ie,h.q.hv.1,J,h.b0,B,h.so,cm,F,h.pay.pole.1,ut,h.q.hL,a0,K];rcases step53 r (22) with j|j;exact jnt5 Ut 2 hg high.eq J h.q.ha j K;linarith only[K,h.so,j,B,h.b0,D,cm,F,h.pay.pole.1,ut,h.q.hL,a0];exact jnt6 Ug 6 I U high.eq s g0 hg K;linarith only[I,h.so,h.q.hi,h.q.hv.2,B,h.b0,ie,cm,h.pay.pole.1,ut,h.q.hL,a0,K]
-   ·linarith only[h.q.hi,h.q.hv.2,h.q.he.2,B,cm,high.w2,h.pay.pole.1,ut,S,a0,high.w5,K]
+   ·exact _P fun z=>_0 19 z p0 x av g un h.q.hc t A hg la S a0 K
+   ·rcases splitGap53 h.q.hp (by decide) (14) with I|I
+    ·rcases h.vCases with D|⟨D,U,W,s,b6,c1⟩
+     ·rcases splitGap53 h.q.hp (by decide) (13) with F|F
+      ·exact jnt9 Ui 0 F high.eq g1 e9 h.q.ha h.so h.b0 g0 hg K
+      ·rcases step53 r (28) with J|J
+       ·exact jnt9 Ui 1 e9 high.eq F h.q.ha ie h.so hg J h.b0 K
+       ·rcases step53 k (17) with j|j
+        ·rcases step53 i (0) with a2|a2
+         ·exact jnt6 Ug 2 a2 e9 h.so j J h.b0 K
+         ·rcases h.highCash64 high with ⟨a3,c5⟩|a3|⟨a3,c5,d2,d7⟩|⟨a3,c5,d2,d7⟩
+          ·exact _P fun z=>_0 20 z g x a2 av F B a3 cm ie t f S p0 K
+          ·exact _P fun z=>_0 21 z g a2 A cm J B F p0 ut f S a3 K
+          ·exact jnt9 Ui 2 e9 high.eq g0 c5 g1 h.b0 h.so hg I K
+          ·exact jnt9 Ui 3 e9 high.eq h.so g0 h.b0 d2 hg I K
+        ·exact _P fun z=>_0 22 z cm F A la B t D j K p0 ut f S J
+     ·exact jnt6 Ug 4 high.eq U s I hg g0 K
+    ·rcases h.vCases with D|⟨D,U,W,s,b6,c1⟩
+     ·exact _P fun z=>_4 13 z I h.q.he.1 K B t D A ut f S x cm
+     ·exact _P fun z=>_0 23 z D ie p0 p3 I B K A ut f S U cm
+   ·exact _P fun z=>_0 24 z av p0 t x g h.q.hc p1 hg A un S o K
+   ·rcases splitGap53 h.q.hp (by decide) (11) with I|I
+    ·rcases h.vCases with D|⟨D,U,W,s,b6,c1⟩
+     ·rcases splitGap53 h.q.hp (by decide) (10) with F|F
+      ·exact jnt9 Ui 5 g1 e9 F h.q.ha high.eq g0 h.b0 hg h.so K
+      ·rcases step53 k (20) with J|J
+       ·exact _P fun z=>_4 14 z ie h.q.hv.1 J t B x cm F A ut f a0 K
+       ·rcases step53 r (22) with j|j
+        ·exact jnt5 Ut 2 hg high.eq J h.q.ha j K
+        ·exact _P fun z=>_4 15 z K x j B t D cm F A ut f a0
+     ·exact jnt6 Ug 6 I U high.eq s g0 hg K
+    ·exact _P fun z=>_4 16 z I x p3 g B t ie cm A ut f a0 K
+   ·exact _P fun z=>_4 17 z p3 g p1 B cm p2 A ut S a0 high.w5 K
    ·rcases se B K with ⟨eq7,y7⟩|ge8
     ·simp only at y7
-     linarith only[h.q.hi,h.q.hv.2,h.q.he.2,B,cm,high.w2,h.pay.pole.1,ut,h.q.hL,y7,high.w5,K]
-    ·linarith only[ge8,h.q.he.2,h.q.hv.2,h.q.hi,B,cm,high.w2,h.pay.pole.1,ut,h.q.hL,S,high.w5]
+     exact _P fun z=>_4 18 z p3 g p1 B cm p2 A ut f y7 high.w5 K
+    ·exact _P fun z=>_4 19 z ge8 p1 g p3 B cm p2 A ut f S high.w5
   ·have y:=rest (by omega)
    simp only[Mode53.spec,gSpec45,pSpec45] at y
    have y3:=restJ (by omega)
    simp only[JSpec72,zSpec72] at y3
    have y2:=restY (by omega)
    simp only[TSpec62,psiSpec] at y2
-   linarith only[av,high.eq,h.q.hv.2,a7,high.w2,h.b0,h.q.he.2,h.so,h.pay.pole.1,un,h.q.hL,y,B]
+   exact _P fun z=>_0 25 z av p0 g a7 p2 t p1 x A un f y B
   ·have y:=rest (by omega)
    simp only[Mode53.spec,gSpec45,pSpec45] at y
    have y3:=restJ (by omega)
    simp only[JSpec72,zSpec72] at y3
    have y2:=restY (by omega)
    simp only[TSpec62,psiSpec] at y2
-   linarith only[av,a7,h.q.hv.2,high.w2,high.eq,h.b0,h.q.he.2,h.so,h.pay.pole.1,un,h.q.hL,y,B]
+   exact _P fun z=>_0 26 z av a7 g p2 p0 t p1 x A un f y B
   ·have y:=rest (by omega)
    simp only[Mode53.spec,gSpec45,pSpec45] at y
    have y3:=restJ (by omega)
    simp only[JSpec72,zSpec72] at y3
    have y2:=restY (by omega)
    simp only[TSpec62,psiSpec] at y2
-   linarith only[av,high.eq,h.q.hv.2,high.w2,a7,h.b0,h.q.he.2,h.so,h.pay.pole.1,un,h.q.hL,y,B]
+   exact _P fun z=>_0 27 z av p0 g p2 a7 t p1 x A un f y B
 theorem trialCases73jskipd:JRules72 .d .skip 32 ⟨256862656,256862656,-610997440,164655944,140842776,-305498720,-92206712,0,12922858,280886656,0,625661378560,-81962416,0,5533356,10827372,2674198⟩ 0 1639547:=by
  constructor
  ·intro k r e w a H c b v i p T u z L xT yT yW yJ h lev hb0 hz cost mix jetCost jzero
@@ -977,7 +2046,7 @@ theorem trialCases73jskipd:JRules72 .d .skip 32 ⟨256862656,256862656,-61099744
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
   obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
   simp only[Zero,JSpec72,dSpec] at jetCost
-  have cashZ : 0<z ∨ 4*(k-r+w)≤ -3*32 ∨ (4*(k-r+w)= -2*32 ∧ 4*32≤yJ) ∨ (4*(k-r+w)= -32 ∧ 2*32≤yJ) ∨ 0≤4*(k-r+w):=by
+  have cashZ : 0<z∨4*(k-r+w)≤ -3*32∨(4*(k-r+w)= -2*32∧4*32≤yJ)∨(4*(k-r+w)= -32∧2*32≤yJ)∨0≤4*(k-r+w):=by
     by_cases hz72:z=0
     ·have hh:=jzero rfl hz72
      clear * - hh hb0
@@ -1122,8 +2191,8 @@ theorem trialCases73jskipd:JRules72 .d .skip 32 ⟨256862656,256862656,-61099744
    simp only[JSpec72,dSpec] at y3
    exact jnp16 UR 6 av high.eq g2 high.w2 a7 e8 g0 e9 f0 un f4 g1 y y3 cm
 private theorem geFartrialCases73jskipz {k r w a G i xT H:ℤ}
-  (m:(G=H → 4*(k-r+w)=H → 0≤xT) ∧ (k-r+w<0 → a+2*G≤k+2*w ∨ 2*G+r-i≤2*k+2*w)):
-  0≤4*(k-r+w) ∨ a+2*G≤k+2*w ∨ 2*G+r-i≤2*k+2*w:=by
+  (m:(G=H → 4*(k-r+w)=H → 0≤xT)∧(k-r+w<0 → a+2*G≤k+2*w∨2*G+r-i≤2*k+2*w)):
+  0≤4*(k-r+w)∨a+2*G≤k+2*w∨2*G+r-i≤2*k+2*w:=by
  by_cases n:k-r+w<0
  ·exact .inr (m.2 n)
  left
@@ -1134,24 +2203,75 @@ theorem trialCases73jskipz:JRules72 .z .skip 32 ⟨103841877612888,1038418776128
   norm_num[Level53] at lev
   subst H
   obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  have A:=h.q.hc;have f:=h.pay.pole.1;have g:=h.q.hL
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
   obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
   simp only[Zero,JSpec72,zSpec72] at jetCost
   change Zero45 _ _ _ _ _ at cost
-  rcases cost with ⟨V,a1,a6,b9⟩|⟨V,a1⟩|⟨V,a1⟩|⟨V,a1⟩|⟨V,a1⟩;linarith only[V,erz,ezr,h.q.hc,h.pay.pole.1,un,a1,b9];linarith only[erz,h.q.hc,ezr,h.pay.pole.1,un,h.q.hL,a1,V];linarith only[ezr,h.q.hc,erz,h.pay.pole.1,un,h.q.hL,a1,V];linarith only[ezr,h.q.hc,erz,h.pay.pole.1,un,h.q.hL,a1,V];rcases splitGap53 h.q.hp (by decide) (3) with I|I;exact jnt6 Ug 0 I h.q.hv.1 kwz ez V;rcases h.neg hz with D|⟨D,U⟩;linarith only[D,kz,I,ez,h.q.hc,h.q.hi,h.pay.pole.1,ut,h.q.hL,a1,V];linarith only[ut,U,D,h.q.hc,h.q.hi,h.pay.pole.1,ez,h.q.hL,a1,V]
+  rcases cost with ⟨V,a1,a6,b9⟩|⟨V,a1⟩|⟨V,a1⟩|⟨V,a1⟩|⟨V,a1⟩
+  ·exact _P fun z=>_9 0 z V erz ezr A f un a1 b9
+  ·exact _P fun z=>_9 1 z erz A ezr f un g a1 V
+  ·exact _P fun z=>_9 2 z ezr A erz f un g a1 V
+  ·exact _P fun z=>_9 3 z ezr A erz f un g a1 V
+  ·rcases splitGap53 h.q.hp (by decide) (3) with I|I
+   ·exact jnt6 Ug 0 I h.q.hv.1 kwz ez V
+   ·rcases h.neg hz with D|⟨D,U⟩
+    ·exact _P fun z=>_9 4 z D kz I ez A h.q.hi f ut g a1 V
+    ·exact _P fun z=>_9 5 z ut U D A h.q.hi f ez g a1 V
  ·intro k r e w a H G c b v i p T u z L xT yT yW yJ h lev hb0 hg ie hw hf hp cost mix jetCost
   norm_num[Level53] at lev
   subst H
   obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  have A:=h.q.he.2;have f:=h.pay.pole.1;have g:=h.q.hL;have t:=h.so;have x:=h.b0;have p0:=h.q.hi;have p1:=h.q.hv.2;have p2:=h.q.hc
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
   obtain ⟨ef,gr,her,lf⟩:=h.outside hg hw hf
   simp only[JSpec72,zSpec72] at jetCost
   obtain ⟨cost,more⟩:=cost
-  rcases cost with ⟨V,a1⟩|⟨V,a1⟩|⟨V,a1,a6⟩|⟨V,a1,a6⟩|⟨V,a1⟩;rcases geFartrialCases73jskipz more with I|I|I;rcases hf with D|D;linarith only[h.so,I,h.q.he.2,h.q.hi,h.q.hv.2,h.q.hc,h.b0,D,h.pay.pole.1,ut,h.q.hL,a1,hg];linarith only[h.so,V,h.q.he.2,h.q.hv.2,h.q.hc,h.b0,av,D,h.pay.pole.1,un,h.q.hL,a1,hg];linarith only[V,I,h.q.he.2,h.so,h.q.hc,h.b0,h.q.hv.2,av,h.pay.pole.1,un,h.q.hL,a1,hg];linarith only[h.so,I,h.q.hv.2,h.q.hi,h.q.hc,h.b0,h.q.he.2,V,h.pay.pole.1,ut,h.q.hL,a1,hg];rcases hf with I|I;linarith only[h.so,V,h.q.hv.2,h.q.hi,h.q.hc,h.b0,h.q.he.2,I,h.pay.pole.1,ut,h.q.hL,a1,hg];rcases step53 r (36) with D|D;rcases h.vCases with F|⟨F,a4,b2,a9,b7,c6⟩;rcases step53 r (34) with J|J;exact jnt8 Uo 4 h.so V h.q.ha h.q.hv.2 h.b0 J I h.q.hv.1 hg;rcases h.bucket hg with j|⟨j,b4⟩|⟨j,b4⟩|⟨j,b4⟩;rcases step53 i (0) with a2|a2;rcases step53 k (14) with a3|a3;exact jnt6 Ug 12 V a2 J h.so h.b0 h.q.hv.1 a3;linarith only[cm,V,h.q.he.2,h.q.hi,F,h.q.hc,av,I,h.pay.pole.1,h.q.ha,h.q.hL,a1,a3];rcases step53 k (13) with a3|a3;exact jnt6 Ug 13 h.q.hv.2 V a3 h.so h.b0 h.q.hv.1 J;linarith only[cm,h.q.he.2,V,a2,ut,j,a3,h.pay.pole.1,F,h.q.hL,a1,J];exact jnt2 Uk 4 gr D j;exact jnt2 Uk 5 gr D j;exact jnt2 Uk 6 gr D j;exact jnt5 Ut 4 a9 V D a4 I hg;rcases h.bucket hg with F|⟨F,a4⟩|⟨F,a4⟩|⟨F,a4⟩;rcases h.vCases with J|⟨J,a5,b3,b1,b8,c3⟩;linarith only[cm,V,J,h.so,F,h.b0,h.q.he.2,h.pay.pole.1,ut,h.q.hL,a1,D];rcases step53 k (16) with j|j;exact jnt3 UN 4 V j b1 D;linarith only[cm,V,h.q.hi,h.q.he.2,ie,D,F,j,h.pay.pole.1,ut,h.q.hL,a1];linarith only[av,V,a4,I,h.q.he.2,h.b0,h.so,h.q.hv.2,h.pay.pole.1,un,h.q.hL,a1,F];linarith only[a4,h.q.hv.2,h.so,I,V,h.b0,h.q.he.2,av,h.pay.pole.1,un,h.q.hL,a1,F];linarith only[V,h.q.hv.2,h.so,a4,I,h.b0,h.q.he.2,av,h.pay.pole.1,un,h.q.hL,a1,F];rcases id hp with I|⟨I,O⟩|I;exact jnt3 Uh 4 I V;linarith only[h.so,ie,h.q.he.2,her,gr,h.b0,cm,h.q.hi,h.pay.pole.1,ut,O,a6,V];linarith only[hw,ie,h.q.he.2,her,gr,cm,h.q.hi,h.pay.pole.1,ut,h.q.hL,a6,I];linarith only[hw,ie,h.q.he.2,her,gr,ut,cm,h.pay.pole.1,h.q.hi,h.q.hL,a6,V];linarith only[hw,ie,h.q.he.2,her,gr,h.pay.pole.1,cm,h.q.hi,ut,h.q.hL,a1,V]
+  rcases cost with ⟨V,a1⟩|⟨V,a1⟩|⟨V,a1,a6⟩|⟨V,a1,a6⟩|⟨V,a1⟩
+  ·rcases geFartrialCases73jskipz more with I|I|I
+   ·rcases hf with D|D
+    ·exact _P fun z=>_4 0 z t I A p0 p1 p2 x D f ut g a1 hg
+    ·exact _P fun z=>_0 0 z t V A p1 p2 x av D f un g a1 hg
+   ·exact _P fun z=>_0 1 z V I A t p2 x p1 av f un g a1 hg
+   ·exact _P fun z=>_4 1 z t I p1 p0 p2 x A V f ut g a1 hg
+  ·rcases hf with I|I
+   ·exact _P fun z=>_4 2 z t V p1 p0 p2 x A I f ut g a1 hg
+   ·rcases step53 r (36) with D|D
+    ·rcases h.vCases with F|⟨F,a4,b2,a9,b7,c6⟩
+     ·rcases step53 r (34) with J|J
+      ·exact jnt8 Uo 4 h.so V h.q.ha h.q.hv.2 h.b0 J I h.q.hv.1 hg
+      ·rcases h.bucket hg with j|⟨j,b4⟩|⟨j,b4⟩|⟨j,b4⟩
+       ·rcases step53 i (0) with a2|a2
+        ·rcases step53 k (14) with a3|a3
+         ·exact jnt6 Ug 12 V a2 J h.so h.b0 h.q.hv.1 a3
+         ·exact _P fun z=>_0 2 z cm V A p0 F p2 av I f h.q.ha g a1 a3
+        ·rcases step53 k (13) with a3|a3
+         ·exact jnt6 Ug 13 h.q.hv.2 V a3 h.so h.b0 h.q.hv.1 J
+         ·exact _P fun z=>_4 3 z cm A V a2 ut j a3 f F g a1 J
+       ·exact jnt2 Uk 4 gr D j
+       ·exact jnt2 Uk 5 gr D j
+       ·exact jnt2 Uk 6 gr D j
+     ·exact jnt5 Ut 4 a9 V D a4 I hg
+    ·rcases h.bucket hg with F|⟨F,a4⟩|⟨F,a4⟩|⟨F,a4⟩
+     ·rcases h.vCases with J|⟨J,a5,b3,b1,b8,c3⟩
+      ·exact _P fun z=>_4 4 z cm V J t F x A f ut g a1 D
+      ·rcases step53 k (16) with j|j
+       ·exact jnt3 UN 4 V j b1 D
+       ·exact _P fun z=>_4 5 z cm V p0 A ie D F j f ut g a1
+     ·exact _P fun z=>_0 3 z av V a4 I A x t p1 f un g a1 F
+     ·exact _P fun z=>_0 4 z a4 p1 t I V x A av f un g a1 F
+     ·exact _P fun z=>_0 5 z V p1 t a4 I x A av f un g a1 F
+  ·rcases id hp with I|⟨I,O⟩|I
+   ·exact jnt3 Uh 4 I V
+   ·exact _P fun z=>_4 6 z t ie A her gr x cm p0 f ut O a6 V
+   ·exact _P fun z=>_4 7 z hw ie A her gr cm p0 f ut g a6 I
+  ·exact _P fun z=>_4 8 z hw ie A her gr ut cm f p0 g a6 V
+  ·exact _P fun z=>_4 9 z hw ie A her gr f cm p0 ut g a1 V
  ·intro k r e w a H G c b v i p T u z L xT yT yW yJ h lev hg ie hk hs hv hL hX cost mix jetCost jlog
   norm_num[Level53] at lev
   subst H
   obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  have A:=h.pay.pole.1;have f:=h.so;have g:=h.b0;have t:=h.q.he.2;have x:=h.q.hv.2;have p0:=h.q.hi;have p1:=h.q.hc
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
   have rv:2*v≤r:=h.twoV73 hv
   obtain ⟨N,nu3,lmu3,xmu3,nuq3,rest3,eqn3⟩:=jetCost
@@ -1159,50 +2279,83 @@ theorem trialCases73jskipz:JRules72 .z .skip 32 ⟨103841877612888,1038418776128
   rcases h.step hg with B|B
   ·specialize eqn3 B
    simp only[JSpec72,zSpec72] at eqn3
-   have jlz : L<0 ∨ (2*32≤L ∧ L<4*32) ∨ 6*32≤L:=by
+   have jlz : L<0∨(2*32≤L∧L<4*32)∨6*32≤L:=by
      have hh:=jlog rfl B
      clear * - hh
      omega
    specialize eqn B
    simp only[Mode53.spec,gSpec45,pSpec45] at eqn
    rcases eqn with ⟨K,S⟩|⟨K,S,a0,o⟩|⟨K,S,a0,o⟩|⟨K,S,a0⟩
-   ·rcases nu3 with I|I;rcases nu with D|D;linarith only[hk,h.q.hv.2,h.so,I,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,K,S,lmu3,D,hg];linarith only[h.so,hk,h.q.hv.2,D,h.q.hc,h.b0,lmu,h.q.he.2,h.pay.pole.1,ut,K,S,h.q.hi,hg];rcases nu with D|D;linarith only[h.so,hk,h.q.hv.2,I,D,h.q.hc,h.b0,lmu3,h.q.he.2,h.pay.pole.1,un,av,S,K,h.q.hi,hg];linarith only[h.so,hk,h.q.hv.2,h.q.hi,I,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,K,S,lmu3,D,hg]
-   ·rcases nu3 with I|I;rcases nu with D|D;linarith only[hk,h.q.hv.2,h.so,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,o,K,hg,D,S];linarith only[h.so,hk,h.q.hv.2,D,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,o,K,hg,h.q.hi,S];rcases nu with D|D;linarith only[h.so,hk,h.q.hv.2,D,h.q.hc,h.b0,av,h.q.he.2,h.pay.pole.1,un,o,K,hg,S];linarith only[h.so,hk,h.q.hv.2,h.q.hi,h.q.hc,h.b0,h.q.he.2,h.pay.pole.1,ut,o,K,hg,D,S]
-   ·rcases nu3 with I|I;linarith only[hk,h.q.hv.2,h.so,rv,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,hg,I,lmu3,o];rcases nu with D|D;linarith only[h.so,hk,h.q.hv.2,K,h.q.hc,h.b0,av,h.q.he.2,h.pay.pole.1,un,hg,D,lmu,o];rcases splitGap53 h.q.hp (by decide) (7) with F|F;linarith only[h.so,hk,h.q.he.2,lmu3,K,h.q.hc,h.b0,F,h.pay.pole.1,ut,hg,I,h.q.hv.2,D,o];linarith only[h.so,hk,h.q.hv.2,h.q.hi,B,h.b0,ie,h.pay.pole.1,ut,cm,S,F,o]
    ·rcases nu3 with I|I
-    ·linarith only[hk,h.q.hv.2,h.so,rv,I,h.q.hc,h.b0,h.q.he.2,av,h.pay.pole.1,un,hg,lmu3,a0]
     ·rcases nu with D|D
-     ·linarith only[h.so,hk,h.q.hv.2,D,h.q.hc,h.b0,av,h.q.he.2,h.pay.pole.1,un,rv,hg,lmu,a0]
+     ·exact _P fun z=>_5 20 z hk x f I p1 g t av A un K S lmu3 D hg
+     ·exact _P fun z=>_0 6 z f hk x D p1 g lmu t A ut K S p0 hg
+    ·rcases nu with D|D
+     ·exact _P fun z=>_5 23 z f hk x I D p1 g lmu3 t A un av S K p0 hg
+     ·exact _P fun z=>_2 16 z f hk x p0 I p1 g t A ut K S lmu3 D hg
+   ·rcases nu3 with I|I
+    ·rcases nu with D|D
+     ·exact _P fun z=>_2 17 z hk x f p1 g t av A un o K hg D S
+     ·exact _P fun z=>_0 7 z f hk x D p1 g t A ut o K hg p0 S
+    ·rcases nu with D|D
+     ·exact _P fun z=>_2 19 z f hk x D p1 g av t A un o K hg S
+     ·exact _P fun z=>_0 9 z f hk x p0 p1 g t A ut o K hg D S
+   ·rcases nu3 with I|I
+    ·exact _P fun z=>_2 20 z hk x f rv p1 g t av A un hg I lmu3 o
+    ·rcases nu with D|D
+     ·exact _P fun z=>_2 22 z f hk x K p1 g av t A un hg D lmu o
+     ·rcases splitGap53 h.q.hp (by decide) (7) with F|F
+      ·exact _P fun z=>_2 23 z f hk t lmu3 K p1 g F A ut hg I x D o
+      ·exact _P fun z=>_4 10 z f hk x p0 B g ie A ut cm S F o
+   ·rcases nu3 with I|I
+    ·exact _P fun z=>_2 24 z hk x f rv I p1 g t av A un hg lmu3 a0
+    ·rcases nu with D|D
+     ·exact _P fun z=>_2 25 z f hk x D p1 g av t A un rv hg lmu a0
      ·rcases nearDiv53 nuq3 with F|⟨F,a4⟩
-      ·linarith only[h.so,hk,h.q.hv.2,h.q.hi,I,B,h.b0,h.q.he.2,h.pay.pole.1,ut,cm,K,F,a0]
+      ·exact _P fun z=>_0 13 z f hk x p0 I B g t A ut cm K F a0
       ·rcases h.vCases with J|⟨J,a5,b3,b1,b8,c3⟩
-       ·rcases jlz with j|⟨j,b4⟩|j;exact jnt1 UK 2 j K;exact jnt1 UK 3 K b4;linarith only[re,J,hk,B,h.q.hK,rv,h.pay.pole.1,ut,cm,j,a0]
+       ·rcases jlz with j|⟨j,b4⟩|j
+        ·exact jnt1 UK 2 j K
+        ·exact jnt1 UK 3 K b4
+        ·exact _P fun z=>_4 11 z re J hk B h.q.hK rv A ut cm j a0
        ·have vr:=hv J
-        rcases nearDiv53 nuq with j|⟨j,b4⟩;linarith only[h.so,h.q.hv.2,hk,B,h.b0,h.q.hi,h.q.he.2,h.pay.pole.1,ut,cm,K,j,D,a0];rcases jlz with a2|⟨a2,c0⟩|a2;exact jnt1 UK 2 a2 K;exact jnt1 UK 4 c0 K;rcases splitGap53 h.q.hp (by decide) (0) with a3|a3;exact jnt2 Uk 2 vr h.q.he.2 a3;linarith only[a3,ie,h.q.hi,B,h.b0,h.so,h.pay.pole.1,ut,cm,a2,hk,h.q.he.2,a0]
+        rcases nearDiv53 nuq with j|⟨j,b4⟩
+        ·exact _P fun z=>_0 14 z f x hk B g p0 t A ut cm K j D a0
+        ·rcases jlz with a2|⟨a2,c0⟩|a2
+         ·exact jnt1 UK 2 a2 K
+         ·exact jnt1 UK 4 c0 K
+         ·rcases splitGap53 h.q.hp (by decide) (0) with a3|a3
+          ·exact jnt2 Uk 2 vr h.q.he.2 a3
+          ·exact _P fun z=>_4 12 z a3 ie p0 B g f A ut cm a2 hk t a0
   ·have y3:=rest3 (by omega)
    simp only[JSpec72,zSpec72] at y3
    have y:=rest (by omega)
    simp only[Mode53.spec,gSpec45,pSpec45] at y
    rcases nu3 with I|I
-   ·rcases nu with D|D;linarith only[hk,h.q.hv.2,h.so,I,av,h.b0,h.q.he.2,cm,h.pay.pole.1,un,y,hL,lmu3,D,B];linarith only[cm,hk,h.q.hv.2,D,I,h.so,h.b0,h.q.hi,h.q.he.2,h.pay.pole.1,un,y,rv,av,lmu3,B]
    ·rcases nu with D|D
-    ·linarith only[cm,hk,h.q.hv.2,I,D,h.so,h.b0,h.q.hi,h.q.he.2,h.pay.pole.1,un,lmu,y,av,lmu3,B]
+    ·exact _P fun z=>_5 24 z hk x f I av g t cm A un y hL lmu3 D B
+    ·exact _P fun z=>_5 25 z cm hk x D I f g p0 t A un y rv av lmu3 B
+   ·rcases nu with D|D
+    ·exact _P fun z=>_5 28 z cm hk x I D f g p0 t A un lmu y av lmu3 B
     ·rcases h.bucket hg with F|⟨F,a4⟩|⟨F,a4⟩|⟨F,a4⟩
      ·exact jnt1 UK 0 F B
-     ·linarith only[h.so,hk,h.q.hv.2,h.q.hi,I,h.q.he.2,h.b0,a4,h.pay.pole.1,ut,y,rv,lmu3,D,B]
+     ·exact _P fun z=>_2 30 z f hk x p0 I t g a4 A ut y rv lmu3 D B
      ·rcases nearDiv53 nuq3 with J|⟨J,a5⟩
-      ·linarith only[h.so,a4,h.q.hv.2,h.q.hi,I,hk,h.b0,h.q.he.2,h.pay.pole.1,ut,y,J,lmu3,D,F]
+      ·exact _P fun z=>_2 31 z f a4 x p0 I hk g t A ut y J lmu3 D F
       ·rcases nearDiv53 nuq with j|⟨j,b4⟩
-       ·linarith only[h.so,J,h.q.hv.2,h.q.hi,a4,h.b0,h.q.he.2,h.pay.pole.1,ut,hk,j,y,D,F]
+       ·exact _P fun z=>_0 28 z f J x p0 a4 g t A ut hk j y D F
        ·rcases h.vCases with a2|⟨a2,c0,d1,d8,d9,e5⟩
-        ·linarith only[J,re,a2,b4,h.q.hK,rv,h.pay.pole.1,ut,a4,y,hk,F]
+        ·exact _P fun z=>_0 29 z J re a2 b4 h.q.hK rv A ut a4 y hk F
         ·have vr:=hv a2
-         rcases splitGap53 h.q.hp (by decide) (0) with a3|a3;exact jnt2 Uk 2 vr h.q.he.2 a3;linarith only[J,a3,ie,h.q.hi,b4,h.b0,h.so,h.pay.pole.1,ut,hk,a4,y,h.q.he.2,F]
-     ·linarith only[h.so,hk,h.q.hv.2,h.q.hi,a4,I,h.b0,h.q.he.2,h.pay.pole.1,ut,y,rv,lmu3,D,cm]
+         rcases splitGap53 h.q.hp (by decide) (0) with a3|a3
+         ·exact jnt2 Uk 2 vr h.q.he.2 a3
+         ·exact _P fun z=>_0 30 z J a3 ie p0 b4 g f A ut hk a4 y t F
+     ·exact _P fun z=>_12 0 z f hk x p0 a4 I g t A ut y rv lmu3 D cm
  ·intro k r e w a H G c b v i p T u z L xT yT yW yJ h lev hb0 high cost restY mainY restJ mainJ jlog
   norm_num[Level53] at lev
   subst H
   obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  have A:=h.pay.pole.1;have f:=h.q.hL;have g:=h.b0;have t:=h.so;have x:=h.q.hv.2;have p0:=high.eq;have p1:=h.q.he.2;have p2:=high.w2
   have e9:=h.q.hv.1
   have g0:=h.q.he.2
   have g1:=h.q.hv.2
@@ -1213,7 +2366,7 @@ theorem trialCases73jskipz:JRules72 .z .skip 32 ⟨103841877612888,1038418776128
   obtain ⟨lm,la,lb⟩:=h.peak high
   obtain ⟨rest,hb2,hb3,one,se⟩:=cost
   rcases h.bucket hg with B|⟨B,a7⟩|⟨B,a7⟩|⟨B,a7⟩
-  ·have jlz : L<0 ∨ (2*32≤L ∧ L<4*32) ∨ 6*32≤L:=by
+  ·have jlz : L<0∨(2*32≤L∧L<4*32)∨6*32≤L:=by
      have hh:=jlog rfl B
      clear * - hh
      omega
@@ -1226,29 +2379,57 @@ theorem trialCases73jskipz:JRules72 .z .skip 32 ⟨103841877612888,1038418776128
    rcases one with ⟨K,S,a0,o⟩|⟨K,S,a0⟩|⟨K,S,a0⟩|⟨K,S⟩|⟨K,S,a0,o⟩|⟨K,S,a0⟩|⟨K,S,a0,_⟩|⟨K,S⟩
    ·exact jnt8 Uo 0 hw high.eq h.b0 g1 e9 h.so h.q.ha K hg
    ·exact jnt8 Uo 1 e9 hw g1 h.q.ha h.so h.b0 K high.eq hg
-   ·linarith only[high.eq,h.so,av,h.q.hv.2,un,h.q.hc,h.b0,h.pay.pole.1,hg,la,S,a0,K]
-   ·rcases splitGap53 h.q.hp (by decide) (14) with I|I;rcases h.vCases with D|⟨D,U,W,s,b6,c1⟩;rcases splitGap53 h.q.hp (by decide) (13) with F|F;exact jnt9 Ui 0 F high.eq g1 e9 h.q.ha h.so h.b0 g0 hg K;rcases step53 r (28) with J|J;exact jnt9 Ui 1 e9 high.eq F h.q.ha ie h.so hg J h.b0 K;rcases step53 k (17) with j|j;rcases step53 i (0) with a2|a2;exact jnt6 Ug 2 a2 e9 h.so j J h.b0 K;rcases h.highCash64 high with ⟨a3,c5⟩|a3|⟨a3,c5,d2,d7⟩|⟨a3,c5,d2,d7⟩;linarith only[h.q.hv.2,h.so,a2,av,F,B,a3,cm,ie,h.b0,h.q.hL,S,high.eq,K];linarith only[h.q.hv.2,a2,h.pay.pole.1,cm,J,B,F,high.eq,ut,h.q.hL,S,a3,K];exact jnt9 Ui 2 e9 high.eq g0 c5 g1 h.b0 h.so hg I K;exact jnt9 Ui 3 e9 high.eq h.so g0 h.b0 d2 hg I K;linarith only[cm,F,h.pay.pole.1,la,B,h.b0,D,j,K,high.eq,ut,h.q.hL,S,J];exact jnt6 Ug 4 high.eq U s I hg g0 K;rcases h.vCases with D|⟨D,U,W,s,b6,c1⟩;linarith only[I,h.q.he.1,K,B,h.b0,D,h.pay.pole.1,ut,h.q.hL,S,h.so,cm];linarith only[D,ie,high.eq,h.q.hi,I,B,K,h.pay.pole.1,ut,h.q.hL,S,U,cm]
-   ·linarith only[av,high.eq,h.b0,h.so,h.q.hv.2,h.q.hc,h.q.he.2,hg,h.pay.pole.1,un,S,o,K]
-   ·rcases splitGap53 h.q.hp (by decide) (11) with I|I;rcases h.vCases with D|⟨D,U,W,s,b6,c1⟩;rcases splitGap53 h.q.hp (by decide) (10) with F|F;exact jnt9 Ui 5 g1 e9 F h.q.ha high.eq g0 h.b0 hg h.so K;rcases step53 k (20) with J|J;linarith only[ie,h.q.hv.1,J,h.b0,B,h.so,cm,F,h.pay.pole.1,ut,h.q.hL,a0,K];rcases step53 r (22) with j|j;exact jnt5 Ut 2 hg high.eq J h.q.ha j K;linarith only[K,h.so,j,B,h.b0,D,cm,F,h.pay.pole.1,ut,h.q.hL,a0];exact jnt6 Ug 6 I U high.eq s g0 hg K;linarith only[I,h.so,h.q.hi,h.q.hv.2,B,h.b0,ie,cm,h.pay.pole.1,ut,h.q.hL,a0,K]
+   ·exact _P fun z=>_0 19 z p0 t av x un h.q.hc g A hg la S a0 K
+   ·rcases splitGap53 h.q.hp (by decide) (14) with I|I
+    ·rcases h.vCases with D|⟨D,U,W,s,b6,c1⟩
+     ·rcases splitGap53 h.q.hp (by decide) (13) with F|F
+      ·exact jnt9 Ui 0 F high.eq g1 e9 h.q.ha h.so h.b0 g0 hg K
+      ·rcases step53 r (28) with J|J
+       ·exact jnt9 Ui 1 e9 high.eq F h.q.ha ie h.so hg J h.b0 K
+       ·rcases step53 k (17) with j|j
+        ·rcases step53 i (0) with a2|a2
+         ·exact jnt6 Ug 2 a2 e9 h.so j J h.b0 K
+         ·rcases h.highCash64 high with ⟨a3,c5⟩|a3|⟨a3,c5,d2,d7⟩|⟨a3,c5,d2,d7⟩
+          ·exact _P fun z=>_0 20 z x t a2 av F B a3 cm ie g f S p0 K
+          ·exact _P fun z=>_0 21 z x a2 A cm J B F p0 ut f S a3 K
+          ·exact jnt9 Ui 2 e9 high.eq g0 c5 g1 h.b0 h.so hg I K
+          ·exact jnt9 Ui 3 e9 high.eq h.so g0 h.b0 d2 hg I K
+        ·exact _P fun z=>_0 22 z cm F A la B g D j K p0 ut f S J
+     ·exact jnt6 Ug 4 high.eq U s I hg g0 K
+    ·rcases h.vCases with D|⟨D,U,W,s,b6,c1⟩
+     ·exact _P fun z=>_4 13 z I h.q.he.1 K B g D A ut f S t cm
+     ·exact _P fun z=>_0 23 z D ie p0 h.q.hi I B K A ut f S U cm
+   ·exact _P fun z=>_0 24 z av p0 g t x h.q.hc p1 hg A un S o K
+   ·rcases splitGap53 h.q.hp (by decide) (11) with I|I
+    ·rcases h.vCases with D|⟨D,U,W,s,b6,c1⟩
+     ·rcases splitGap53 h.q.hp (by decide) (10) with F|F
+      ·exact jnt9 Ui 5 g1 e9 F h.q.ha high.eq g0 h.b0 hg h.so K
+      ·rcases step53 k (20) with J|J
+       ·exact _P fun z=>_4 14 z ie h.q.hv.1 J g B t cm F A ut f a0 K
+       ·rcases step53 r (22) with j|j
+        ·exact jnt5 Ut 2 hg high.eq J h.q.ha j K
+        ·exact _P fun z=>_4 15 z K t j B g D cm F A ut f a0
+     ·exact jnt6 Ug 6 I U high.eq s g0 hg K
+    ·exact _P fun z=>_4 16 z I t h.q.hi x B g ie cm A ut f a0 K
    ·clear * - K extra
     rcases extra with _|_|_|_|_|_|⟨_,_,_,bad⟩|_ <;> first | contradiction | omega
    ·rcases se B K with ⟨eq7,y7⟩|ge8
     ·simp only at y7
-     linarith only[h.q.hi,h.q.hv.2,h.q.he.2,B,cm,high.w2,h.pay.pole.1,ut,h.q.hL,y7,high.w5,K]
-    ·linarith only[ge8,h.q.he.2,h.q.hv.2,h.q.hi,B,cm,high.w2,h.pay.pole.1,ut,h.q.hL,S,high.w5]
+     exact _P fun z=>_4 18 z h.q.hi x p1 B cm p2 A ut f y7 high.w5 K
+    ·exact _P fun z=>_4 19 z ge8 p1 x h.q.hi B cm p2 A ut f S high.w5
   ·have y:=rest (by omega)
    simp only[Mode53.spec,gSpec45,pSpec45] at y
    have y3:=restJ (by omega)
    simp only[JSpec72,zSpec72] at y3
-   linarith only[av,high.eq,h.q.hv.2,a7,high.w2,h.b0,h.q.he.2,h.so,h.pay.pole.1,un,h.q.hL,y,B]
+   exact _P fun z=>_0 25 z av p0 x a7 p2 g p1 t A un f y B
   ·have y:=rest (by omega)
    simp only[Mode53.spec,gSpec45,pSpec45] at y
    have y3:=restJ (by omega)
    simp only[JSpec72,zSpec72] at y3
-   linarith only[av,a7,h.q.hv.2,high.w2,high.eq,h.b0,h.q.he.2,h.so,h.pay.pole.1,un,h.q.hL,y,B]
+   exact _P fun z=>_0 26 z av a7 x p2 p0 g p1 t A un f y B
   ·have y:=rest (by omega)
    simp only[Mode53.spec,gSpec45,pSpec45] at y
    have y3:=restJ (by omega)
    simp only[JSpec72,zSpec72] at y3
-   linarith only[av,high.eq,h.q.hv.2,high.w2,a7,h.b0,h.q.he.2,h.so,h.pay.pole.1,un,h.q.hL,y,B]
+   exact _P fun z=>_0 27 z av p0 x p2 a7 g p1 t A un f y B
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39

@@ -10,27 +10,27 @@ variable {F:Type} [Field F] [CharP F 2] (η:BF64 →+* F) (x y:F)
 variable (q:F[X]) (dq:q.natDegree≤2) (v:I → F)
  (hz:(∑ j,C (v j)*orb η q j)=0)
 include dq hz
-private theorem solved0: v (Sum.inl 0)=v (Sum.inr 0)*η (elt 1074522060908590840) + v (Sum.inr 1)*η (elt 387041488522666014) + v (Sum.inr 2)*η (elt 5045339243370053203):=by
+private theorem solved0: v (Sum.inl 0)=v (Sum.inr 0)*η (elt 1074522060908590840)+v (Sum.inr 1)*η (elt 387041488522666014)+v (Sum.inr 2)*η (elt 5045339243370053203):=by
  have h:=base η q dq v hz d0 rfl
  rw[Fintype.sum_sum_type,Fin.sum_univ_five,Fin.sum_univ_three,const0_0,const0_1,const0_2,const0_3,const0_4,const0_5,const0_6,const0_7] at h
  simp only[map_zero,map_one,mul_zero,mul_one,add_zero,zero_add] at h
  exact (eq_neg_of_add_eq_zero_left h).trans (CharTwo.neg_eq _)
-private theorem solved1: v (Sum.inl 1)=v (Sum.inr 0)*η (elt 9171667138452022502) + v (Sum.inr 1)*η (elt 8337153309588274670) + v (Sum.inr 2)*η (elt 8339226412449236583):=by
+private theorem solved1: v (Sum.inl 1)=v (Sum.inr 0)*η (elt 9171667138452022502)+v (Sum.inr 1)*η (elt 8337153309588274670)+v (Sum.inr 2)*η (elt 8339226412449236583):=by
  have h:=base η q dq v hz d1 rfl
  rw[Fintype.sum_sum_type,Fin.sum_univ_five,Fin.sum_univ_three,const1_0,const1_1,const1_2,const1_3,const1_4,const1_5,const1_6,const1_7] at h
  simp only[map_zero,map_one,mul_zero,mul_one,add_zero,zero_add] at h
  exact (eq_neg_of_add_eq_zero_left h).trans (CharTwo.neg_eq _)
-private theorem solved2: v (Sum.inl 2)=v (Sum.inr 0)*η (elt 7881991909562764362) + v (Sum.inr 1)*η (elt 622622259724323154) + v (Sum.inr 2)*η (elt 12458551827283060433):=by
+private theorem solved2: v (Sum.inl 2)=v (Sum.inr 0)*η (elt 7881991909562764362)+v (Sum.inr 1)*η (elt 622622259724323154)+v (Sum.inr 2)*η (elt 12458551827283060433):=by
  have h:=base η q dq v hz d2 rfl
  rw[Fintype.sum_sum_type,Fin.sum_univ_five,Fin.sum_univ_three,const2_0,const2_1,const2_2,const2_3,const2_4,const2_5,const2_6,const2_7] at h
  simp only[map_zero,map_one,mul_zero,mul_one,add_zero,zero_add] at h
  exact (eq_neg_of_add_eq_zero_left h).trans (CharTwo.neg_eq _)
-private theorem solved3: v (Sum.inl 3)=v (Sum.inr 0)*η (elt 17853402738240792278) + v (Sum.inr 1)*η (elt 7174997710184244808) + v (Sum.inr 2)*η (elt 2434451355739278868):=by
+private theorem solved3: v (Sum.inl 3)=v (Sum.inr 0)*η (elt 17853402738240792278)+v (Sum.inr 1)*η (elt 7174997710184244808)+v (Sum.inr 2)*η (elt 2434451355739278868):=by
  have h:=base η q dq v hz d3 rfl
  rw[Fintype.sum_sum_type,Fin.sum_univ_five,Fin.sum_univ_three,const3_0,const3_1,const3_2,const3_3,const3_4,const3_5,const3_6,const3_7] at h
  simp only[map_zero,map_one,mul_zero,mul_one,add_zero,zero_add] at h
  exact (eq_neg_of_add_eq_zero_left h).trans (CharTwo.neg_eq _)
-private theorem solved4: v (Sum.inl 4)=v (Sum.inr 0)*η (elt 12691879768217242245) + v (Sum.inr 1)*η (elt 15050033436942468185) + v (Sum.inr 2)*η (elt 2548378003630840658):=by
+private theorem solved4: v (Sum.inl 4)=v (Sum.inr 0)*η (elt 12691879768217242245)+v (Sum.inr 1)*η (elt 15050033436942468185)+v (Sum.inr 2)*η (elt 2548378003630840658):=by
  have h:=base η q dq v hz d4 rfl
  rw[Fintype.sum_sum_type,Fin.sum_univ_five,Fin.sum_univ_three,const4_0,const4_1,const4_2,const4_3,const4_4,const4_5,const4_6,const4_7] at h
  simp only[map_zero,map_one,mul_zero,mul_one,add_zero,zero_add] at h

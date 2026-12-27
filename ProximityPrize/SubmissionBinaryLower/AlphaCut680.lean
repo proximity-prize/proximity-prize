@@ -40,29 +40,29 @@ theorem row46P (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
  have bo:=p.leading_odd
  have pc:=p.second_companion
  have pe:=p.parity37
- have hy:0≤ y∧y≤1:=by have:=p.source; omega
- have hi:0≤ i∧i≤ e∧e≤1:=by have:=p.site; omega
- have fac:a+h=4*d+3*y:=by clear * - hf ho; omega
- have fee:a≤4*d+3*y+i:=by clear * - fac hh; omega
- have dd : -i≤ d:=by clear * - fee ha hi hy; omega
- have kk:m-2*i≤ k:=by clear * - kd; omega
- have az:a%2≤ a:=by clear * - ha; omega
- have cheap:a%2≤ d+y+i:=by clear * - fee ha hi hy; omega
- have rl : -m-2*i-2*a≤4*R:=by clear * - pl hu hm; omega
+ have hy:0≤ y∧y≤1:=by have:=p.source;omega
+ have hi:0≤ i∧i≤ e∧e≤1:=by have:=p.site;omega
+ have fac:a+h=4*d+3*y:=by clear * - hf ho;omega
+ have fee:a≤4*d+3*y+i:=by clear * - fac hh;omega
+ have dd : -i≤ d:=by clear * - fee ha hi hy;omega
+ have kk:m-2*i≤ k:=by clear * - kd;omega
+ have az:a%2≤ a:=by clear * - ha;omega
+ have cheap:a%2≤ d+y+i:=by clear * - fee ha hi hy;omega
+ have rl : -m-2*i-2*a≤4*R:=by clear * - pl hu hm;omega
  have h4:0< Z → 4*Z≤π₀+1-y:=by
   intro pos
   have:=(pc pos).2
-  clear * - this ft hz hy; omega
- have k2:k%2=0:=by clear * - even; omega
- have bt:a=0 → b≤ k+2*i-m:=by clear * - kk boost hi bs; omega
+  clear * - this ft hz hy;omega
+ have k2:k%2=0:=by clear * - even;omega
+ have bt:a=0 → b≤ k+2*i-m:=by clear * - kk boost hi bs;omega
  have simple:a%2≤1:=by omega
- have sq:π₀≤2*m+a+3*i∨π₀=4*m+4*i-e:=by clear * - hm hh hp; omega
- have price:4*R+4*T-4≤4*v:=by clear * - pay; omega
+ have sq:π₀≤2*m+a+3*i∨π₀=4*m+4*i-e:=by clear * - hm hh hp;omega
+ have price:4*R+4*T-4≤4*v:=by clear * - pay;omega
  have ex0:0≤ Ex:=ex
  have z4:4*Z≤π₀+1-y:=by
   by_cases pos:0< Z
   ·exact h4 pos
-  ·clear * - hp ha hi hy pos; omega
+  ·clear * - hp ha hi hy pos;omega
  by_contra! bad
  rcases sq with light|heavy
  ·have mcase:k+2*i=m∧(m=0∨m=2):=by
@@ -73,30 +73,30 @@ theorem row46P (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
   have tr:4*T ≥ -(2*m+a+3*i)-1:=by clear * - light ft;omega
   have ne:a=0 → b=0:=by clear * - bs bt mcase;omega
   clear * - bad mcase zr rr tr rl az simple ne pay hi hy bs ex0 ha fee fac tiny z0 dd
-  obtain ⟨eqm,w|w⟩:=mcase<;>subst m<;>rcases (show i=0∨i=1 by clear * - hi; omega) with rfl|rfl<;>grind (liaSteps:=4500) -ring
- ·have tz : -m-i≤T:=by clear * - heavy ft hi; omega
-  have zz:Z ≤ m+i:=by clear * - heavy z4 hi hy; omega
+  obtain ⟨eqm,w|w⟩:=mcase<;>subst m<;>rcases (show i=0∨i=1 by clear * - hi;omega) with rfl|rfl<;>grind (liaSteps:=4500) -ring
+ ·have tz : -m-i≤T:=by clear * - heavy ft hi;omega
+  have zz:Z ≤ m+i:=by clear * - heavy z4 hi hy;omega
   have top:k+2*i=m:=by
    clear * - bad kk zz tz rl price az dd hi bs ex0
    omega
-  have kk2:m%2=0:=by clear * - top k2; omega
-  have ne:a=0 → b=0:=by clear * - bs bt top; omega
+  have kk2:m%2=0:=by clear * - top k2;omega
+  have ne:a=0 → b=0:=by clear * - bs bt top;omega
   have bound:0≤2*d+(2*i-2*b):=by clear * - dd hi bs ne fee ha hy;omega
   have d1:a+2*d≤4:=by
-   clear * - bad top zz tz rl price simple hi bs ex0; omega
+   clear * - bad top zz tz rl price simple hi bs ex0;omega
   have rem:4*R+m+2*i+2*a≤2:=by
-   clear * - bad top zz tz rl price az bound bs hi ex0 k2; omega
+   clear * - bad top zz tz rl price az bound bs hi ex0 k2;omega
   have boost4:Z=m+i∧T= -m-i∧(R+T)%2=1:=by
-   clear * - bad top zz tz rl price az bound bs hi ex0 k2 pay; omega
+   clear * - bad top zz tz rl price az bound bs hi ex0 k2 pay;omega
   have alt:Z=0∨Z≤ -R∨Z≤ -g-T:=by
    by_cases pos:0< Z
    ·have:=(pc pos).1
-    clear * - this hz; omega
+    clear * - this hz;omega
    ·clear * - z0 pos;omega
   have gg:2*R≥2*d+2*y-2*g-2*a∨4*R≥2*y-8*g-2*a+m-2:=by
    clear * - bo hq ho hθ
    by_cases z:0<θ-(m+1)/2-a<;>omega
-  have rr:2*R≥(m+1)/2-i-a∨2*R≥2*d+y+2*g-m-i-a:=by clear * - pl hθ ho; omega
+  have rr:2*R≥(m+1)/2-i-a∨2*R≥2*d+y+2*g-m-i-a:=by clear * - pl hθ ho;omega
   have qlo : -m-i≤R:=by clear * - heavy ro hi;omega
   have hu':m≤4*d+2*y+4*g:=by clear * - hu hθ ho;omega
   have pos:0< Z:=by clear * - bad top ne boost4 bs bound price qlo pay az z0 hm hi;omega

@@ -2,8 +2,6 @@ import ProximityPrize.SubmissionBinaryLower.FlexSignal60
 set_option linter.all false
 set_option Elab.async false
 section ProofsCashHit70
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
 open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
@@ -41,7 +39,6 @@ local notation "ψ" => algebraMap L[X] Ω
 local notation "V("y")" => eval₂RingHom ψ y
 namespace Field44
 variable {T:K[X]} {ι':Type} {R S':ι'→ L[X]}
-
 def idle70 (D:KerD45Data):L→ℕ:=Function.extend point (fun i=>if D.k i=0 then 1 else 0) (fun _=>0)
 theorem idle70_eq (D:KerD45Data) (i:I):
  idle70 D (point i)=if D.k i=0 then 1 else 0:=point_inj.extend_apply _ _ _
@@ -56,7 +53,6 @@ theorem zeroPrice70 (V:Finset L) (inc:spots⊆V):
  simp only[zero70,idle70_eq,Nat.cast_ite,Nat.cast_one,Nat.cast_zero]
  rw[←Finset.sum_filter,Finset.sum_const,nsmul_eq_mul,mul_one]
  unfold n0;congr 2
-
 theorem noHit70 (ct:ChartNative47 D) (j:I) (kj:D.k j=0)
  (P:K[X]) (graph:D.f0.eval P=D.f1.eval P*P.derivative)
  (hit:(μ P).eval (point j)=ι (D.y j)):
@@ -80,7 +76,6 @@ theorem noHit70 (ct:ChartNative47 D) (j:I) (kj:D.k j=0)
   rw[eval_map_apply,eq,map_zero]
  intro z
  exact u.elim (fun n=>n (hz D.f0 (by rw[graph,eval_mul,z,zero_mul]))) (fun n=>n (hz D.f1 z))
-
 theorem fitZero70 (ct:ChartNative47 D) (P:K[X])
  (graph:D.f0.eval P=D.f1.eval P*P.derivative) (j:I) (kj:D.k j=0)
  (hit:(μ P).eval (point j)=ι (D.y j)):
@@ -96,7 +91,6 @@ theorem fitZero70 (ct:ChartNative47 D) (P:K[X])
  change eval 0 (taylor (point j) ((D.f1.eval P).map ι))≠0
  rw[taylor_eval,zero_add,point,eval_map_apply]
  exact (_root_.map_ne_zero_iff ι (ι).injective).mpr (noHit70 ct j kj P graph hit)
-
 theorem money70 (P:K[X]) (ℓ:ℕ)
  (many:1479061≤(fitsProjective47 D P 1 1).card+(ℓ+2001)):
  (1477060:ℝ)-ℓ≤∑j:I,((wage (fun _:Unit=>μ P) (fun _=>1) (target D) (marksLow D 1) (some (point j)) ():ℝ)+
@@ -106,7 +100,7 @@ theorem money70 (P:K[X]) (ℓ:ℕ)
  have h:(1477060:ℝ)≤(J.card:ℝ)+ℓ:=by exact_mod_cast (by omega:1477060≤J.card+ℓ)
  apply le_trans (sub_le_iff_le_add.mpr h)
  rw[show (J.card:ℝ)=∑i:I,if i∈J then (1:ℝ) else 0 by
-    rw[←Finset.sum_filter,show Finset.univ.filter (fun i=>i∈J)=J by ext i; exact
+    rw[←Finset.sum_filter,show Finset.univ.filter (fun i=>i∈J)=J by ext i;exact
       ⟨fun h=>(Finset.mem_filter.mp h).2,fun h=>Finset.mem_filter.mpr ⟨Finset.mem_univ _,h⟩⟩,
       Finset.sum_const,nsmul_eq_mul,mul_one]]
  refine Finset.sum_le_sum fun i _=>?_
@@ -128,10 +122,7 @@ end
 end Family47
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end ProofsCashHit70
-
 section ProofsPole69
-set_option linter.all false
-set_option Elab.async false
 set_option maxHeartbeats 2200000
 set_option maxRecDepth 6300
 noncomputable section
@@ -149,7 +140,7 @@ section
 variable {j:ℕ} {y:E}
 include N in
 private theorem powerJet69 (j:ℕ):
- ∃a b:L[X], φ X*d.d1 (φ (X^j))=φ a*φ (X^j) ∧
+ ∃a b:L[X],φ X*d.d1 (φ (X^j))=φ a*φ (X^j)∧
    φ X^2*d.d2 (φ (X^j))=φ b*φ (X^j):=by
  have ax:hasseDeriv 2 (X:L[X])=0:=by ext i;rw[hasseDeriv_coeff,coeff_X];simp
  induction j with
@@ -165,10 +156,9 @@ private theorem powerJet69 (j:ℕ):
     linear_combination φ X*ha
    rw[pow_succ X j,map_mul,d.m2,N.map1 X,N.map2 X,ax,map_zero,hasseDeriv_one,derivative_X,map_one,map_add]
    linear_combination φ X*ha + φ X*hb
-
 include N in
 theorem jetCommon69 (j:ℕ) (T:L[X]):
- ∃A B C₀:L[X], ∀ y:E,high j (y+φ T) →
+ ∃A B C₀:L[X],∀ y:E,high j (y+φ T) →
   high (j+2) (φ X^2*d.d2 y+φ A*φ X*d.d1 y+φ B*y+φ C₀):=by
  obtain ⟨a,b,ha,hb⟩:=powerJet69 N j
  refine ⟨-a,a^2-b,X^2*hasseDeriv 2 T+(-a)*X*hasseDeriv 1 T+(a^2-b)*T,?_⟩
@@ -190,8 +180,8 @@ theorem jetCommon69 (j:ℕ) (T:L[X]):
  rw[pow_add,map_mul,map_pow _ _ 2,Nat.add_zero] at w
  convert w using 1
  simp only [map_add,map_mul,map_neg,map_sub,map_pow _ _ 2]
- linear_combination φ X^2*d2 - φ a*φ X*d1 + (φ a^2-φ b)*h +
-    (φ X*d.d1 z-φ a*z)*ha + z*hb
+ linear_combination φ X^2*d2 - φ a*φ X*d1+(φ a^2-φ b)*h +
+    (φ X*d.d1 z-φ a*z)*ha+z*hb
 end
 section
 variable {I:Type} [Nonempty I] {P Q:I→ L[X]} {B:L[X][X]} {r:L[X]} {v j n:ℕ}
@@ -218,8 +208,8 @@ theorem raise69 {y:I→ FractionRing L[X]} (un:∀i,(Q i).eval 0≠0) (det:∀i 
  (slo:∀i,V(y i) f=V(y i) h*d.d1 (y i))
  (recov:∀i,V(y i) B=φ r*(V(y i) h^3*d.d2 (y i)))
  (kh:∀i,X^n∣form h 4 (P i) (Q i)):
- ∃G:BiPoly L,G.natDegree≤14 ∧ G.coeff 14=B.coeff 14 ∧ resultant h G 4 14=resultant h B 4 14 ∧
-  (1<v→B.map (evalRingHom 0)≠0→G.map (evalRingHom 0)≠0) ∧
+ ∃G:BiPoly L,G.natDegree≤14∧G.coeff 14=B.coeff 14∧resultant h G 4 14=resultant h B 4 14∧
+  (1<v→B.map (evalRingHom 0)≠0→G.map (evalRingHom 0)≠0)∧
   ∀i,X^(3*n+2*v+j)∣form G 14 (P i) (Q i):=by
  obtain ⟨T,hit⟩:=common69 un det ye
  obtain ⟨a,b,c,k⟩:=jetCommon69 N j T
@@ -298,12 +288,11 @@ theorem contactDegree65 (pos:0<Fintype.card I) (bd:B.natDegree≤14)
  push_cast at v
  field_simp at v ⊢
  linarith only[v]
-
 end
 section
 variable {I:Type} [Fintype I] [Infinite L] {P Q:I→ L[X]} {B:L[X][X]} {c v j:ℕ}
 theorem kernelGrow69 (P Q:I→ L[X]) (M:I→ℕ) (j:ℕ) (low:∀i,12*j≤M i) (i l:I):
- 11*kernel P Q (fun i=>M i+j) i l+(j:ℝ)≤12*kernel P Q M i l ∨
+ 11*kernel P Q (fun i=>M i+j) i l+(j:ℝ)≤12*kernel P Q M i l∨
  kernel P Q (fun i=>M i+j) i l=kernel P Q M i l:=by
  have ai:=low i
  have al:=low l
@@ -329,10 +318,9 @@ theorem kernelSum69 (P Q:I→ L[X]) (M:I→ℕ) (j:ℕ) (low:∀i,12*j≤M i)
  have p:=Finset.sum_le_sum (s:=Finset.univ) fun i _=>
    Finset.sum_le_sum (s:=Finset.univ) fun l _=>v i l
  simpa only [Finset.sum_add_distrib,Finset.sum_const,Finset.card_univ,nsmul_eq_mul,←Finset.mul_sum,mul_assoc,n] using p
-
 theorem collectPole69 {n j u v r K K' R t:ℝ} (np:0<n) (jj:0≤j) (vv:0≤v)
  (uu:0≤u) (rr:0≤r) (det:n*n*j≤K) (comp:11*K'+n*n*j≤12*K)
- (lead:r≤t) (pr:v≤j ∨ r=0)
+ (lead:r≤t) (pr:v≤j∨r=0)
  (vol:13*j+3*u+2*v≤14*(1/n)^2*K'+r)
  (fee:6*((14/3)/n)*(n*(4*j+u))+28/3*v+14/3*j-R-3*((14/3)/n)^2*K'≤2/3*r):
   6*((4377/500)/n)*(n*(4*j+u))+1682019/100000*v-R-3*((4377/500)/n)^2*K≤
@@ -470,7 +458,7 @@ theorem pole69 (a:Frame w G H J e g h B P Q)
  (det:∀i l,X^j∣up w P Q (some x) i*dn Q (some x) l-dn Q (some x) i*up w P Q (some x) l)
  (top:B.coeff 14≠0) (fd:f.natDegree≤5)
  (eq:∀i,let y:=φ (P i)/φ (Q i)
-     V(y) f=V(y) h*d.d1 y ∧ V(y) B=(V(y) g)^2*(V(y) h)^3*d.d2 y):
+     V(y) f=V(y) h*d.d1 y∧V(y) B=(V(y) g)^2*(V(y) h)^3*d.d2 y):
  let n:ℝ:=Fintype.card I
  6*(zFlex60 e/n)*(∑i,(valueG w H 4 h P Q (some x) i:ℝ))+recovery60 e*varG w G g (some x)-
   varRes w H J e h B (some x)-3*(zFlex60 e/n)^2*(∑i,∑l,metric w G H g h P Q p (some x) i l)

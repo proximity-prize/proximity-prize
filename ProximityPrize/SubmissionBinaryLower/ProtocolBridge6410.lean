@@ -34,7 +34,7 @@ lemma coeff_biPolyToDiffPoly {F:Type*} [CommRing F] (Φ:BiPoly (Polynomial F))
   ·simp[a]
   ·fin_cases x;simp[b]
  have hsum:biPolyToDiffPoly Φ =
-   ∑ j∈Φ.support, ∑ i∈(Φ.coeff j).support,
+   ∑ j∈Φ.support,∑ i∈(Φ.coeff j).support,
     MvPolynomial.monomial (Finsupp.single none i+Finsupp.single (some 0) j)
      ((Φ.coeff j).coeff i):=by
   unfold biPolyToDiffPoly
@@ -57,7 +57,7 @@ lemma coeff_biPolyToDiffPoly {F:Type*} [CommRing F] (Φ:BiPoly (Polynomial F))
   ·intro h
    have h1:=congrArg (fun f:Option (Fin 1) →₀ ℕ=> f (some 0)) h
    have h2:=congrArg (fun f:Option (Fin 1) →₀ ℕ=> f none) h
-   simp only[Finsupp.add_apply,Finsupp.single_apply,reduceCtorEq, ↓reduceIte,zero_add,add_zero] at h1 h2
+   simp only[Finsupp.add_apply,Finsupp.single_apply,reduceCtorEq,↓reduceIte,zero_add,add_zero] at h1 h2
    exact ⟨h1,h2⟩
   ·rintro ⟨rfl,rfl⟩;exact hm_eq.symm
  simp_rw[hfin_eq]
@@ -162,7 +162,7 @@ noncomputable abbrev SquaredCode:
 lemma nat_div_le_inv_pow {m q t:ℕ} (hm:0 < m) (hq:m*2^t≤q):
   (m:ENNReal)/(q:ENNReal)≤1/2^t:=by
  have hm0:(m:ENNReal)≠0:=by exact_mod_cast hm.ne'
- have hmtop:(m:ENNReal) ≠ ⊤ :=ENNReal.natCast_ne_top m
+ have hmtop:(m:ENNReal) ≠ ⊤:=ENNReal.natCast_ne_top m
  have hqE:((m*2^t:ℕ):ENNReal)≤(q:ENNReal):=by exact_mod_cast hq
  have hcast:((m*2^t:ℕ):ENNReal)=(m:ENNReal)*2^t:=by push_cast;ring
  calc
@@ -190,30 +190,27 @@ theorem agreement_ge {n:ℕ} (h:(Fintype.card BinaryIRSProfile.Index:ℝ)*(1-(ra
  have h':(1477059:ℝ)<(2097152:ℝ)*(1-(radius:ℝ)):=by
   norm_num[radius,claimedRadius]
  exact_mod_cast h'.trans_le h
-/-- Eliminate a common positive denominator before taking the last power. -/
 private theorem raise_score_ratio (x y a b t n : ℕ) (hb : 0 < b)
-    (h : x * b ≤ y * a) (k : a ^ n * t ≤ b ^ n) :
-    x ^ n * t ≤ y ^ n := by
-  have h₁ := Nat.pow_le_pow_left h n
-  rw [Nat.mul_pow, Nat.mul_pow] at h₁
-  apply Nat.le_of_mul_le_mul_right (c := b ^ n) _ (Nat.pow_pos hb)
+    (h : x*b ≤ y*a) (k : a ^ n*t ≤ b ^ n) :
+    x ^ n*t ≤ y ^ n:=by
+  have h₁:=Nat.pow_le_pow_left h n
+  rw [Nat.mul_pow,Nat.mul_pow] at h₁
+  apply Nat.le_of_mul_le_mul_right (c:=b ^ n) _ (Nat.pow_pos hb)
   calc
-    x ^ n * t * b ^ n = x ^ n * b ^ n * t := Nat.mul_right_comm _ _ _
-    _ ≤ y ^ n * a ^ n * t := Nat.mul_le_mul_right _ h₁
-    _ = y ^ n * (a ^ n * t) := Nat.mul_assoc _ _ _
-    _ ≤ y ^ n * b ^ n := Nat.mul_le_mul_left _ k
-
+    x ^ n*t*b ^ n = x ^ n*b ^ n*t:=Nat.mul_right_comm _ _ _
+    _ ≤ y ^ n*a ^ n*t:=Nat.mul_le_mul_right _ h₁
+    _ = y ^ n*(a ^ n*t):=Nat.mul_assoc _ _ _
+    _ ≤ y ^ n*b ^ n:=Nat.mul_le_mul_left _ k
 private theorem score_blocks (p q a b c d : ℕ) (hb : 0 < b) (hd : 0 < d)
-    (h : p ^ 16 * 2 ^ 8 * b ≤ q ^ 16 * a)
-    (k : a ^ 25 * 2 ^ 2 * d ≤ b ^ 25 * c)
-    (l : c ^ 32 * 2 ^ 9 ≤ d ^ 32) :
-    p ^ 12800 * 2 ^ 6473 ≤ q ^ 12800 := by
-  have hk := raise_score_ratio (a ^ 25 * 2 ^ 2) (b ^ 25) c d (2 ^ 9) 32 hd k l
-  rw [Nat.mul_pow, ← Nat.pow_mul, ← Nat.pow_mul, Nat.mul_assoc, ← Nat.pow_add, ← Nat.pow_mul] at hk
-  have hp := raise_score_ratio (p ^ 16 * 2 ^ 8) (q ^ 16) a b (2 ^ 73) 800 hb h hk
-  rw [Nat.mul_pow, ← Nat.pow_mul, ← Nat.pow_mul, Nat.mul_assoc, ← Nat.pow_add, ← Nat.pow_mul] at hp
+    (h : p ^ 16*2 ^ 8*b ≤ q ^ 16*a)
+    (k : a ^ 25*2 ^ 2*d ≤ b ^ 25*c)
+    (l : c ^ 32*2 ^ 9 ≤ d ^ 32) :
+    p ^ 12800*2 ^ 6473 ≤ q ^ 12800:=by
+  have hk:=raise_score_ratio (a ^ 25*2 ^ 2) (b ^ 25) c d (2 ^ 9) 32 hd k l
+  rw [Nat.mul_pow,← Nat.pow_mul,← Nat.pow_mul,Nat.mul_assoc,← Nat.pow_add,← Nat.pow_mul] at hk
+  have hp:=raise_score_ratio (p ^ 16*2 ^ 8) (q ^ 16) a b (2 ^ 73) 800 hb h hk
+  rw [Nat.mul_pow,← Nat.pow_mul,← Nat.pow_mul,Nat.mul_assoc,← Nat.pow_add,← Nat.pow_mul] at hp
   exact hp
-
 private theorem integer_score:
   (189063553:ℕ)^12800*2^6473≤(268435456:ℕ)^12800:=
   score_blocks 189063553 268435456 536 571 65 79
@@ -259,7 +256,7 @@ private abbrev radDen:ℕ:=B6410Radius.denominator
 private noncomputable abbrev radius:ℝ≥0:=B6410Radius.radius
 def ScalarListBound (L:ℕ):Prop:=
  ∀ (u:Idx→Fld) (T:Finset (Polynomial Fld)),
-  (∀ p∈T,p.natDegree≤wY ∧
+  (∀ p∈T,p.natDegree≤wY∧
    A≤(Finset.univ.filter fun i:Idx=> p.eval (BinaryIRSProfile.domain i)=u i).card) →
   T.card≤L
 private lemma separate_polynomials {F ι α:Type*} [Field F] [Fintype F]
@@ -377,7 +374,7 @@ theorem lambda_squaredCode_le_of_scalarList {L:ℕ} (hScalar:ScalarListBound L)
    exact hrow b
   rw[ReedSolomon.mem_code_iff_exists_polynomial] at hbase
   obtain ⟨p,hpdeg,hpeq⟩:=hbase
-  refine ⟨p, ?_, ?_⟩
+  refine ⟨p,?_,?_⟩
   ·by_cases hp0:p=0
    ·simp[hp0]
    ·have hlt:p.natDegree<BinaryIRSProfile.baseDimension:=
@@ -389,7 +386,7 @@ theorem lambda_squaredCode_le_of_scalarList {L:ℕ} (hScalar:ScalarListBound L)
  let P (c:Idx→Fin 2→Fin BinaryIRSProfile.interleaving→Fld)
    (ab:Fin 2 × Fin BinaryIRSProfile.interleaving):Polynomial Fld:=
   if hc:c∈T' then Classical.choose (hpoly c hc ab.1 ab.2) else 0
- have hPspec: ∀ c∈T',∀ (ab:Fin 2 × Fin BinaryIRSProfile.interleaving),(P c ab).natDegree≤wY ∧
+ have hPspec: ∀ c∈T',∀ (ab:Fin 2 × Fin BinaryIRSProfile.interleaving),(P c ab).natDegree≤wY∧
    ∀ i:Idx,(P c ab).eval (BinaryIRSProfile.domain i)=c i ab.1 ab.2:=by
   intro c hc ab;simp only[P,dite_eq_left,hc];exact Classical.choose_spec (hpoly c hc ab.1 ab.2)
  have hsep: ∀ c1∈T',∀ c2∈T',c1≠c2 →
@@ -408,11 +405,11 @@ theorem lambda_squaredCode_le_of_scalarList {L:ℕ} (hScalar:ScalarListBound L)
  let Qset:Finset (Polynomial Fld):=T'.image comb
  have hQcard:Qset.card=L+1:=by
   rw[Finset.card_image_of_injOn hinj_comb,hT'card]
- have hQok: ∀ q∈Qset,q.natDegree≤wY ∧
+ have hQok: ∀ q∈Qset,q.natDegree≤wY∧
    A≤(Finset.univ.filter fun i:Idx=> q.eval (BinaryIRSProfile.domain i)=u_w i).card:=by
   intro q hq
   rcases Finset.mem_image.mp hq with ⟨c,hcT',rfl⟩
-  refine ⟨?_, ?_⟩
+  refine ⟨?_,?_⟩
   ·refine (natDegree_sum_le _ _).trans (Finset.sup_le fun ab _=> ?_)
    exact (natDegree_C_mul_le _ _).trans (hPspec c hcT' ab).1
   ·have hdist:=(Code.mem_closeCodewordsRel_iff.mp (hT c (hT'sub hcT'))).2
@@ -464,7 +461,7 @@ theorem protocolClaim6410_of_lineAndList {mcaCap listCap:ℕ}
    rw[show Fintype.card Fld=2^(192:ℕ) from BF64.card_ext3]
    have hle:listCap≤2^64:=by omega
    nlinarith
-  have hthresh:A ≤ ⌈(Fintype.card Idx:ℝ)*(1-(radius:ℝ))⌉₊ :=B6410Radius.agreement_ge (Nat.le_ceil _)
+  have hthresh:A ≤ ⌈(Fintype.card Idx:ℝ)*(1-(radius:ℝ))⌉₊:=B6410Radius.agreement_ge (Nat.le_ceil _)
   have hmca:mcaError (AffineLineGenerator Fld) BinaryIRSProfile.code (radius:ℝ) ≤
     (mcaCap:ENNReal)/(Fintype.card Fld:ENNReal):=by
    calc

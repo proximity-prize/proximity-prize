@@ -14,8 +14,6 @@ open scoped Classical BigOperators
 local notation (priority:=high) "X" => Polynomial.X
 variable {L:Type} [Field L] [CharP L 2] {I:Type} [Fintype I]
 variable (P Q:I→ L[X]) (M:I→ℕ)
-/-- A shared initial jet can be charged at every level up to its
-multiplicity. The other levels still have nonnegative energy. -/
 theorem coverShared64 (pq:∀i,(P i).eval 0≠0∨(Q i).eval 0≠0)
  (j:ℕ) (mj:∀i,j≤M i) (det:∀i k,X^j∣P i*Q k-Q i*P k):
  Cover (kernel P Q M) (fun _=>(11:ℝ)*j) (121*j):=by
@@ -72,12 +70,12 @@ variable {w G J m e:ℕ} {g B h:L[X][X]} {P Q:I→ L[X]}
 variable (v:Sheet w G J m e g B P Q)
 include N v in
 theorem billShared64 (hd:h.natDegree≤4) (room:2*m+14≤e)
- (eq:∀i,let y:=φ (P i)/φ (Q i); V(y) B=V(y) g^2*V(y) h^3*d.d2 y)
+ (eq:∀i,let y:=φ (P i)/φ (Q i);V(y) B=V(y) g^2*V(y) h^3*d.d2 y)
  (x:L) (j:ℕ) (q:∀i,(Q i).rootMultiplicity x≤j)
  (vh:∀i,4*j≤(form h 4 (P i) (Q i)).rootMultiplicity x)
  (det:∀i k,(X-C x)^j∣P i*Q k-Q i*P k)
  (k:Option L→I→ℕ) (ke:∀i,k (some x) i=11*j):
- fixes w G J m e g B P Q k (some x) ∧ covers w G m g P Q k (some x) (121*j):=by
+ fixes w G J m e g B P Q k (some x)∧covers w G m g P Q k (some x) (121*j):=by
  constructor
  ·intro i
   refine ⟨_,natDegree_map_le.trans v.bd,by simp[chart],fun _=>rfl,?_⟩
@@ -118,7 +116,6 @@ end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end
 end
 end EarlierProof
-
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
 open Polynomial B6401KerDOrders B6401ContactKerD B6407Table4Common B6401Params
@@ -212,7 +209,7 @@ theorem collect60 (ct:ChartNative47 D) (S:KerD45Syzygy D) (kcap:∀i,D.k i≤3)
  let b:Option L→ℝ
   | none=>4*((resultant v.f v.h 5 4).rootMultiplicity 0:ℝ)
   | some x=>(if x∈W then 4*(rootMultiplicity x (resultant47 D):ℝ)+capAt60 D x else 0)+121*R.rootMultiplicity x
- have both (x:Option L):fixes (1048575+ix) G J m e g A p₀ q₀ k x ∧
+ have both (x:Option L):fixes (1048575+ix) G J m e g A p₀ q₀ k x∧
     covers (1048575+ix) G m g p₀ q₀ k x (b x):=by
   cases x with
   | none=>
@@ -273,7 +270,6 @@ end
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
 end
 end UnitBlendBill60
-
 section UnitBlendIntake60
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
@@ -310,7 +306,6 @@ attribute [local irreducible] Ndom
 local notation "μ" => mapRingHom ι
 variable {U U₀:Finset K} {P S:K→ K[X]} {r t u g:K[X]} {ix loss ℓ:ℕ}
 variable (a:Graph47 D U P S r t u g ix loss)
-/-- The agreement gap bounds the fee on the actual set of agreements. -/
 theorem income65 (D:KerD45Data) (A:Finset I) (many:1477060≤ A.card)
  (cap:∀i,D.k i≤3) (gap:B6401FactorBound.G_val D.W_F D.k A<80501) :
  4*1477060+cost D≤(∑i∈A,unitFee60 D i)+317381+2*D.n3:=by
@@ -322,7 +317,7 @@ theorem income65 (D:KerD45Data) (A:Finset I) (many:1477060≤ A.card)
   split_ifs<;>omega
  have h:=Finset.sum_le_sum each
  simp only [Finset.sum_add_distrib,←Finset.mul_sum,Finset.sum_const,smul_eq_mul,mul_one] at h
- simp only [Finset.sum_boole, Nat.cast_id] at h
+ simp only [Finset.sum_boole,Nat.cast_id] at h
  have h3:(A.filter fun i=>3≤D.k i).card≤D.n3:=by
   unfold KerD45Data.n3
   exact Finset.card_le_card (fun i hi=>Finset.mem_filter.mpr ⟨Finset.mem_univ _,(Finset.mem_filter.mp hi).2⟩)
@@ -331,8 +326,6 @@ theorem income65 (D:KerD45Data) (A:Finset I) (many:1477060≤ A.card)
  unfold B6407NativePlace.Fourth47.cost
  norm_num[wY] at lo gap ⊢
  omega
-
-
 include a in
 theorem intake_lower60 {j:K} (hj:j∈U) (δ:ℕ) {credit fee:ℕ}
  (many:4*1477060+credit≤(∑i∈fitsProjective47 D (P j) (S j*t) t,unitFee60 D i)+4*(ℓ+Tloss47 D t)+fee):

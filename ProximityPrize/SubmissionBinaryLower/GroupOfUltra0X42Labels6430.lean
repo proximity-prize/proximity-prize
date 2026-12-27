@@ -67,7 +67,7 @@ theorem sparse_width73 {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q)
   omega
  right
  obtain ⟨z,mem,absent⟩:=Finset.not_subset.mp inside
- simp only [Finset.mem_union, not_or] at absent
+ simp only [Finset.mem_union,not_or] at absent
  have out₂:z∉B₂:=absent.1.1
  have out₃:z∉B₃:=absent.1.2
  have out₄:z∉B₄:=absent.2
@@ -108,10 +108,6 @@ theorem sparse_width73 {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q)
  omega
 end ProximityPrize.SubmissionBinaryLower.B6407NativeLabelAssembly
 section
-/-!
-The large-gap interpolation certificate from the Astra 4 round-three analysis.
-The moment calculations adapt the proof in `StrongFourthGates6430`.
--/
 namespace ProximityPrize.SubmissionBinaryLower.BUltra0X42
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params (wY)
@@ -222,11 +218,11 @@ private theorem grouped_cost (q T H:ℕ) (k:I→ℕ) (cap: ∀ i,k i≤3):
 namespace Low35
 private theorem source_early:
   affineMoments 1048575 450 3463 451 =
-   ![101926,30577800,0,32063101346100,10829312479645275,0,0,0]:=
+   ![101926,30577800,0,32063101346100,0x267933cb82ce5b,0,0,0]:=
  earlyVectorReceipt _ _ _ _ (by decide) (by decide) (by decide) _ (by decide +kernel)
 private theorem source_full:
   affineMoments 1048575 450 3463 3463 =
-   ![1458832,2685365142,0,2815806433518750,6532891829893012725,0,0,0]:=by
+   ![1458832,2685365142,0,0xa00f60639e49e,0x5aa97e81acd31cf5,0,0,0]:=by
  apply extendPairReceipt 1048575 450 3463 451 1506 0 450 0 451 0 0 (by decide) _ _ source_early
  ·intro j hj
   constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
@@ -240,11 +236,11 @@ private theorem source_moments:
  rfl
 private theorem cofactor_early:
   affineMoments 1048575 449 3458 450 =
-   ![101475,30374850,0,31850293151325,10733548791996525,0,0,0]:=
+   ![101475,30374850,0,31850293151325,0x26221b12ed206d,0,0,0]:=
  earlyVectorReceipt _ _ _ _ (by decide) (by decide) (by decide) _ (by decide +kernel)
 private theorem cofactor_full:
   affineMoments 1048575 449 3458 3458 =
-   ![1453571,2671695138,0,2801472410933021,6490200983235063213,0,0,0]:=by
+   ![1453571,2671695138,0,0x9f3ec9fe6d71d,0x5a11d3685e9dedad,0,0,0]:=by
  apply extendPairReceipt 1048575 449 3458 450 1504 0 449 0 450 0 0 (by decide) _ _ cofactor_early
  ·intro j hj
   constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
@@ -574,14 +570,14 @@ theorem capture {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
    f.fc f.F f.eq le_rfl f.irreducible f.slope f.invariant f.fw.le f.lower f.quartic f.ord
    (fun r=> r.elim) (fun r=> r.elim) u v proper resultDegree primary regular
    Empty.elim (fun r=> r.elim) (fun r=> r.elim)
- have he:E = ∅ :=by
+ have he:E = ∅:=by
   apply Finset.card_eq_zero.mp
   simpa only [Fintype.card_empty,zero_mul,nonpos_iff_eq_zero] using ecard
  have hseed:T+450*H≤2958900*q:=by
   calc
    T+450*H≤T+450*(42*q):=Nat.add_le_add_left (Nat.mul_le_mul_left 450 height) _
    _=_:=by unfold T;ring
- refine ⟨Q, ?_⟩
+ refine ⟨Q,?_⟩
  constructor
  ·exact nonzero
  ·exact degree.trans (by decide)

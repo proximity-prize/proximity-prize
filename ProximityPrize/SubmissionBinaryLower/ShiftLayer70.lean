@@ -53,7 +53,6 @@ theorem rectangular73 (x y:R)
   intro i
   simpa using aux _ i 0 rfl
  ·simpa using sz
-
 section
 variable [CharP R 2] (η:BF64 →+* F)
 private theorem short (M:Submodule F R) (y:R) (hy:∀i:ℕ,i<5→(i=3→False)→y^i∈M)
@@ -94,7 +93,6 @@ theorem narrow {hs:List BF64} (cert:Certificate 6 3 hs)
  ·intro M hx hy
   have w:=step M hx hy _ _ cert.dl cert.du
   simpa only [lshift,y] using w
-
 end
 variable [CharP F 2]
 private theorem evalspan (q:F[X]) (M:Submodule F (AdjoinRoot q)) (t:F[X]) (k:ℕ)
@@ -106,7 +104,7 @@ private theorem evalspan (q:F[X]) (M:Submodule F (AdjoinRoot q)) (t:F[X]) (k:ℕ
  rw[map_mul,AdjoinRoot.mk_C,map_pow,AdjoinRoot.mk_X]
  have lt:=Finset.mem_range.mp hi
  simpa only[Algebra.smul_def,AdjoinRoot.algebraMap_eq] using M.smul_mem (t.coeff i) (hx i (by omega))
-theorem basis73 [CharP F 2] (η:BF64 →+* F)  {hs:List BF64}
+theorem basis73 [CharP F 2] (η:BF64 →+* F) {hs:List BF64}
   (cert:Certificate 6 3 hs) (T:F[X]) (ht:T.natDegree≤15) (α:F):
   let q: F[X]:=(Polynomial.X-C α)^(2^(6+3))
   LinearIndependent F (xy (AdjoinRoot.root q) (AdjoinRoot.mk q (linear η hs+T)) (2^6) (2^3)):=by
@@ -143,7 +141,7 @@ theorem basis73 [CharP F 2] (η:BF64 →+* F)  {hs:List BF64}
    simpa using M.sub_mem a b
   intro i hi ne
   have ni:i≠3:=ne
-  have d:i=0 ∨ i=1 ∨ i=2 ∨ i=4:=by omega
+  have d:i=0∨i=1∨i=2∨i=4:=by omega
   rcases d with rfl|rfl|rfl|rfl
   ·simpa using hy 0 (by decide)
   ·exact ps 0 (by decide)
@@ -172,7 +170,7 @@ theorem basis73 [CharP F 2] (η:BF64 →+* F)  {hs:List BF64}
   simpa only [Algebra.smul_def,AdjoinRoot.algebraMap_eq] using M.smul_mem (p.coeff i) (gen i)
  ·have qn:q≠0:=by intro z;rw[z,natDegree_zero] at deg;exact (by positivity:0<(2:ℕ)^(6+3)).ne deg
   rw[(AdjoinRoot.powerBasis qn).finrank,AdjoinRoot.powerBasis_dim,deg,pow_add];decide
-theorem independent73 [CharP F 2] (η:BF64 →+* F)  {a b:ℕ} (ha:a=6) (hb:b=3) {hs:List BF64}
+theorem independent73 [CharP F 2] (η:BF64 →+* F) {a b:ℕ} (ha:a=6) (hb:b=3) {hs:List BF64}
   (cert:Certificate 6 3 hs) (T:F[X]) (ht:T.natDegree≤15) {e:F[X]} (ep:0<e.natDegree)
   (c:Fin (2^a) × Fin (2^b) → F)
   (dv:e^(2^(a+b)) ∣ ∑ i,C (c i)*xy Polynomial.X (linear η hs+T) (2^a) (2^b) i) :

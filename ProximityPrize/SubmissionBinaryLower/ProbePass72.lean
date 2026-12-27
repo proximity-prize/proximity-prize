@@ -6,19 +6,19 @@ set_option maxRecDepth 6300
 namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.Probe72
 open Polynomial B6444Field B6430Wall1Hasse2
 def Cases (z y m d:ℤ):Prop:=
- y≤7000 ∨ 13568≤y ∨ 11*m≤20480+3*y ∨
- (4*z+8192≤y ∧ 4096≤d) ∨ (4*z+4096≤y ∧ y≤8448) ∨
- (4*z+4096≤y ∧ y≤8960 ∧ 15*m≤61439+y ∧ 1024≤d) ∨
- (4*z+4096≤y ∧ 9216≤y ∧ 15*m≤61439+y ∧ 1024≤d) ∨
- (4*z+4096≤y ∧ 9472≤y ∧ 15*m≤61439+y) ∨
- (4*z+4096≤y ∧ 10240≤y ∧ 13*m≤53247+y)
+ y≤7000∨13568≤y∨11*m≤20480+3*y∨
+ (4*z+8192≤y∧4096≤d)∨(4*z+4096≤y∧y≤8448)∨
+ (4*z+4096≤y∧y≤8960∧15*m≤61439+y∧1024≤d)∨
+ (4*z+4096≤y∧9216≤y∧15*m≤61439+y∧1024≤d)∨
+ (4*z+4096≤y∧9472≤y∧15*m≤61439+y)∨
+ (4*z+4096≤y∧10240≤y∧13*m≤53247+y)
 theorem gain72 (f:ℕ→ℤ) (y z:ℤ) (nn:0≤y-4*z)
  (cap:∀i,f i≤8*z+(y-4*z)):
- ∃d:ℤ,0≤d ∧ 0≤y-4*z-d ∧ (∀i,f i≤8*z+(y-4*z-d)) ∧
+ ∃d:ℤ,0≤d∧0≤y-4*z-d∧(∀i,f i≤8*z+(y-4*z-d))∧
  (∀k:ℤ,k=1024∨k=4096→4*z+k≤y→(∀i,f i≤8*z+(y-4*z-k))→k≤d):=by
- by_cases a:4*z+4096≤y ∧ ∀i,f i≤8*z+(y-4*z-4096)
+ by_cases a:4*z+4096≤y∧∀i,f i≤8*z+(y-4*z-4096)
  ·exact ⟨4096,by decide,by omega,a.2,by intros;omega⟩
- by_cases b:4*z+1024≤y ∧ ∀i,f i≤8*z+(y-4*z-1024)
+ by_cases b:4*z+1024≤y∧∀i,f i≤8*z+(y-4*z-1024)
  ·refine ⟨1024,by decide,by omega,b.2,?_⟩
   rintro k (rfl|rfl) low ok
   ·exact le_rfl

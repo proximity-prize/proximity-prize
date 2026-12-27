@@ -139,7 +139,7 @@ local notation "ordK("x","P")" => rootMultiplicity x (μ P)
 open AbForce48
 variable {s:KerD45Syzygy D} {r U:K[X]}
 section
-def earmark (D:KerD45Data) (T r U:K[X]) :=
+def earmark (D:KerD45Data) (T r U:K[X]):=
   12*r.natDegree+7*U.natDegree+18*T.natDegree+5*(EuclideanDomain.gcd T (D.gj 0)).natDegree+5*Tloss47 D T
 structure Clip (f:Twin s) (T r U:K[X]) where
   p:K[X]
@@ -314,7 +314,7 @@ private theorem area_raised51 (W e L l R O G d P Q R0 A B C x y z C0 E Z₁:ℕ)
 private def flip_vert51 (D:KerD45Data) (i j:Fin 3):=D.gj i*Mi D j+D.gj j*Mi D i
 private theorem flipdeg_vert51 (D:KerD45Data) (i j:Fin 3) :
   (flip_vert51 D i j).natDegree≤ max ((D.gj i).natDegree+(Mi D j).natDegree)
-   ((D.gj j).natDegree+(Mi D i).natDegree) :=
+   ((D.gj j).natDegree+(Mi D i).natDegree):=
  (natDegree_add_le _ _).trans (max_le_max natDegree_mul_le natDegree_mul_le)
 private theorem flip_id_vert51 (s:KerD45Syzygy D) (i j:Fin 3) (z:K[X])
   (h:z^2=(D.gj i*D.gj j).derivative):z^2*s.R=delta s*flip_vert51 D i j:=by
@@ -368,7 +368,7 @@ theorem roof_raised51 (f:Twin s) {ix:ℕ} (H:JetRoof48 D ix) (M:Mirror49 D ix)
  rw[low_card] at ls
  let J:=Ndom*(D.gj 1*s.R^2+D.gj 0*(delta s)^2)
  have dj:J.natDegree≤2097152+max ((D.gj 1).natDegree+2*s.R.natDegree)
-   ((D.gj 0).natDegree+2*(delta s).natDegree):= by
+   ((D.gj 0).natDegree+2*(delta s).natDegree):=by
   refine natDegree_mul_le.trans ?_
   rw[locator_degree]
   apply Nat.add_le_add_left
@@ -383,8 +383,8 @@ theorem roof_raised51 (f:Twin s) {ix:ℕ} (H:JetRoof48 D ix) (M:Mirror49 D ix)
  have ha:=H.1
  have hb:=H.2.1
  let L:=HeightSlack47 D ix
- have ea:(D.gj 2).natDegree+4*ix+5242874+L≤ D.W_F:=by clear * - ha; unfold L HeightSlack47;omega
- have eb:(D.gj 1).natDegree+2*ix+3145724+L≤ D.W_F:=by clear * - hb; unfold L HeightSlack47;omega
+ have ea:(D.gj 2).natDegree+4*ix+5242874+L≤ D.W_F:=by clear * - ha;unfold L HeightSlack47;omega
+ have eb:(D.gj 1).natDegree+2*ix+3145724+L≤ D.W_F:=by clear * - hb;unfold L HeightSlack47;omega
  have ec:=(roofheight48 H 0).1
  have h0:=mf_cap48 D 0
  simp only[wY,Fin.val_zero,Nat.mul_zero,Nat.zero_mul,add_zero] at ec wh h h0
@@ -399,8 +399,8 @@ theorem roof_raised51 (f:Twin s) {ix:ℕ} (H:JetRoof48 D ix) (M:Mirror49 D ix)
   (D.gj 2).natDegree (D.gj 1).natDegree (D.gj 0).natDegree
   (Mi D 0).natDegree (Mi D 1).natDegree (Mi D 2).natDegree
   f.C0.natDegree f.E.natDegree (c-5*ix)
-  (by clear * - wh; omega) (by clear * - ls; omega) (by clear * - ea wa ll;omega) (by clear * - eb wb ll wh;omega) (by clear * - ec wc wh;omega) h0 M.1 M.2
-  (flipdeg_vert51 D 2 0) (flipdeg_vert51 D 2 1) (flipdeg_vert51 D 1 0) (by clear * - h; omega) (roof_det_vert51 f) (by clear * - od dj; omega)
+  (by clear * - wh;omega) (by clear * - ls;omega) (by clear * - ea wa ll;omega) (by clear * - eb wb ll wh;omega) (by clear * - ec wc wh;omega) h0 M.1 M.2
+  (flipdeg_vert51 D 2 0) (flipdeg_vert51 D 2 1) (flipdeg_vert51 D 1 0) (by clear * - h;omega) (roof_det_vert51 f) (by clear * - od dj;omega)
  clear * - v
  unfold cost wY
  unfold L at v

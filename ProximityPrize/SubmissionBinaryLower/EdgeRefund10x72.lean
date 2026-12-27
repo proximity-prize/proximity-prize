@@ -2,18 +2,16 @@ import ProximityPrize.SubmissionBinaryLower.TEdge70
 set_option linter.all false
 set_option Elab.async false
 section ProofsEdge73row10_51
-set_option linter.all false
-set_option Elab.async false
 set_option maxRecDepth 8200
 set_option maxHeartbeats 2200000
 namespace ProximityPrize.SubmissionBinaryLower.T60
-def edge73row10_51 : EdgeRate70 :=⟨1,6,-7,-4,2,-14,3,13,2,1⟩
+def edge73row10_51 : EdgeRate70:=⟨1,6,-7,-4,2,-14,3,13,2,1⟩
 variable {i v k r e w g a c x D h fund:ℤ}
 private theorem edge73row10_51case0 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase070 i v k r e w g a c x D h)
  (height:h=64) (pos:0≤fund) (floor:8*k-4*w-34-31*i≤fund) : 0≤edge73row10_51.value i v k r e g c x D+0*fund:=by
  obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
  obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22⟩:=cur
- have t23:0≤h-64 ∧ 0≤64-h:=by clear * - height;omega
+ have t23:0≤h-64∧0≤64-h:=by clear * - height;omega
  have hg:¬0<g:=by clear * - t13 height;omega
  suffices answer:0≤1*k+6*r-7*e-4*g+2*i-14*v+3*D+13*0+2*c+1*x by
   simp only[EdgeRate70.value,edge73row10_51,if_neg hg]
@@ -25,7 +23,7 @@ private theorem edge73row10_51case1 (base:EdgeCore70 i v k r e w g a c x D h) (c
  (height:h=64) (pos:0≤fund) (floor:8*k-4*w-34-31*i≤fund) : 0≤edge73row10_51.value i v k r e g c x D+0*fund:=by
  obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
  obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28⟩:=cur
- have t29:0≤h-64 ∧ 0≤64-h:=by clear * - height;omega
+ have t29:0≤h-64∧0≤64-h:=by clear * - height;omega
  have hg:0<g:=by clear * - t13 height;omega
  suffices answer:0≤1*k+6*r-7*e-4*g+2*i-14*v+3*D+13*e+2*c+1*x by
   simp only[EdgeRate70.value,edge73row10_51,if_pos hg]
@@ -37,7 +35,7 @@ private theorem edge73row10_51case2 (base:EdgeCore70 i v k r e w g a c x D h) (c
  (height:h=64) (pos:0≤fund) (floor:8*k-4*w-34-31*i≤fund) : 0≤edge73row10_51.value i v k r e g c x D+0*fund:=by
  obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
  obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28,t29,t30⟩:=cur
- have t31:0≤h-64 ∧ 0≤64-h:=by clear * - height;omega
+ have t31:0≤h-64∧0≤64-h:=by clear * - height;omega
  have hg:0<g:=by clear * - t13 height;omega
  suffices answer:0≤1*k+6*r-7*e-4*g+2*i-14*v+3*D+13*e+2*c+1*x by
   simp only[EdgeRate70.value,edge73row10_51,if_pos hg]
@@ -49,7 +47,7 @@ private theorem edge73row10_51case3 (base:EdgeCore70 i v k r e w g a c x D h) (c
  (height:h=64) (pos:0≤fund) (floor:8*k-4*w-34-31*i≤fund) : 0≤edge73row10_51.value i v k r e g c x D+0*fund:=by
  obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
  obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27⟩:=cur
- have t28:0≤h-64 ∧ 0≤64-h:=by clear * - height;omega
+ have t28:0≤h-64∧0≤64-h:=by clear * - height;omega
  have hg:0<g:=by clear * - t13 height;omega
  suffices answer:0≤1*k+6*r-7*e-4*g+2*i-14*v+3*D+13*e+2*c+1*x by
   simp only[EdgeRate70.value,edge73row10_51,if_pos hg]
@@ -63,20 +61,17 @@ theorem edge73row10_51_good (height:h=64) : edge73row10_51.Good72 0 h:=by
  rcases facts with ⟨base,cur|cur|cur|cur⟩;exact edge73row10_51case0 base cur height pos floor;exact edge73row10_51case1 base cur height pos floor;exact edge73row10_51case2 base cur height pos floor;exact edge73row10_51case3 base cur height pos floor
 end ProximityPrize.SubmissionBinaryLower.T60
 end ProofsEdge73row10_51
-
 section ProofsEdge73row8_94
-set_option linter.all false
-set_option Elab.async false
 set_option maxRecDepth 8200
 set_option maxHeartbeats 2200000
 namespace ProximityPrize.SubmissionBinaryLower.T60
-def edge73row8_94 : EdgeRate70 :=⟨0,55,-55,-33,55,-55,22,55,17,4⟩
+def edge73row8_94 : EdgeRate70:=⟨0,55,-55,-33,55,-55,22,55,17,4⟩
 variable {i v k r e w g a c x D h fund:ℤ}
 private theorem edge73row8_94case0 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase070 i v k r e w g a c x D h)
  (height:h=32) (pos:0≤fund) (floor:8*k-4*w-34-31*i≤fund) : 0≤edge73row8_94.value i v k r e g c x D+1*fund:=by
  obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
  obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22⟩:=cur
- have t23:0≤h-32 ∧ 0≤32-h:=by clear * - height;omega
+ have t23:0≤h-32∧0≤32-h:=by clear * - height;omega
  have hg:¬0<g:=by clear * - t13 height;omega
  suffices answer:0≤55*r-55*e-33*g+55*i-55*v+22*D+55*0+17*c+4*x+1*fund by
   simp only[EdgeRate70.value,edge73row8_94,if_neg hg]
@@ -88,7 +83,7 @@ private theorem edge73row8_94case1 (base:EdgeCore70 i v k r e w g a c x D h) (cu
  (height:h=32) (pos:0≤fund) (floor:8*k-4*w-34-31*i≤fund) : 0≤edge73row8_94.value i v k r e g c x D+1*fund:=by
  obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
  obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28⟩:=cur
- have t29:0≤h-32 ∧ 0≤32-h:=by clear * - height;omega
+ have t29:0≤h-32∧0≤32-h:=by clear * - height;omega
  have hg:0<g:=by clear * - t13 height;omega
  suffices answer:0≤55*r-55*e-33*g+55*i-55*v+22*D+55*e+17*c+4*x+1*fund by
   simp only[EdgeRate70.value,edge73row8_94,if_pos hg]
@@ -100,7 +95,7 @@ private theorem edge73row8_94case2 (base:EdgeCore70 i v k r e w g a c x D h) (cu
  (height:h=32) (pos:0≤fund) (floor:8*k-4*w-34-31*i≤fund) : 0≤edge73row8_94.value i v k r e g c x D+1*fund:=by
  obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
  obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28,t29,t30⟩:=cur
- have t31:0≤h-32 ∧ 0≤32-h:=by clear * - height;omega
+ have t31:0≤h-32∧0≤32-h:=by clear * - height;omega
  have hg:0<g:=by clear * - t13 height;omega
  suffices answer:0≤55*r-55*e-33*g+55*i-55*v+22*D+55*e+17*c+4*x+1*fund by
   simp only[EdgeRate70.value,edge73row8_94,if_pos hg]
@@ -112,7 +107,7 @@ private theorem edge73row8_94case3 (base:EdgeCore70 i v k r e w g a c x D h) (cu
  (height:h=32) (pos:0≤fund) (floor:8*k-4*w-34-31*i≤fund) : 0≤edge73row8_94.value i v k r e g c x D+1*fund:=by
  obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
  obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27⟩:=cur
- have t28:0≤h-32 ∧ 0≤32-h:=by clear * - height;omega
+ have t28:0≤h-32∧0≤32-h:=by clear * - height;omega
  have hg:0<g:=by clear * - t13 height;omega
  suffices answer:0≤55*r-55*e-33*g+55*i-55*v+22*D+55*e+17*c+4*x+1*fund by
   simp only[EdgeRate70.value,edge73row8_94,if_pos hg]

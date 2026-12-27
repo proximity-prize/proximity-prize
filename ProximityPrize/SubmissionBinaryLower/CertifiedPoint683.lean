@@ -45,10 +45,10 @@ theorem checkT3Cert_sound (c:T3Cert) (hchk:checkT3Cert c=true)
     ((c.dg:ℚ)*(cVal-(dStarEff:ℚ))+(dStarEff:ℚ)*cgVal)*(wY:ℚ))
   (hh11:c.mode=2 →
    (∑ i:Idx,((2*k i-2-rr i:ℕ):ℚ))≤(cVal-4-cgVal)*(wY:ℚ)+1):
-  (c.m=0→False) ∧
+  (c.m=0→False)∧
   (0<c.m →
    (c.δNum:ℚ)/(c.δDen:ℚ) <
-    vquotLbQ 2 c.m c.s cVal-(∑ i:Idx,rankDiffQ 2 c.m c.s (k i))/(N:ℚ) ∧
+    vquotLbQ 2 c.m c.s cVal-(∑ i:Idx,rankDiffQ 2 c.m c.s (k i))/(N:ℚ)∧
    checkPrice 2 c.m c.s c.cHiNum c.cHiDen c.δNum c.δDen 1=true):=by
  unfold checkT3Cert at hchk
  dsimp only at hchk
@@ -91,10 +91,10 @@ theorem checkT3Cert_sound (c:T3Cert) (hchk:checkT3Cert c=true)
   intro hds
   by_cases hm3:c.mode=3
   ·have hgt1: ¬ (c.dStar≤1):=by intro hle;simp[hds,hm3,hle] at h3b
-   simp only[hm3,beq_self_eq_true, ↓reduceIte];clear * - hgt1;omega
+   simp only[hm3,beq_self_eq_true,↓reduceIte];clear * - hgt1;omega
   ·have hm3b:(c.mode == 3)=false:=beq_false_of_ne hm3
    have hne0:c.dStar≠0:=by intro h0;simp[hds,hm3b,h0] at h3b
-   simp only[hm3b,Bool.false_eq_true, ↓reduceIte];clear * - hne0;omega
+   simp only[hm3b,Bool.false_eq_true,↓reduceIte];clear * - hne0;omega
  have hcltZ:(c.cLoNum:ℤ)*c.cHiDen<(c.cHiNum:ℤ)*c.cLoDen:=by
   have h':decide ((c.cLoNum:ℤ)*c.cHiDen<(c.cHiNum:ℤ)*c.cLoDen)=true:=by
    cases hb:decide ((c.cLoNum:ℤ)*c.cHiDen<(c.cHiNum:ℤ)*c.cLoDen)
@@ -180,7 +180,7 @@ theorem checkT3Cert_sound (c:T3Cert) (hchk:checkT3Cert c=true)
     by_cases hp:c.mode=2
     ·by_cases hv:c.vh11=0<;>simp[hp,hv]
     ·simp[hp]
-   rw[hrh_eq,hh11_eq]; ac_rfl
+   rw[hrh_eq,hh11_eq];ac_rfl
   have hNat:c.vx*rkN+h1*mDenNat≤c.unNum.toNat+subTot*mDenNat:=by
    have hk_ok:=(allNat_eq_true_iff _ _).mp hpt k0 (by clear * - hk0;omega)
    set h1U:ℕ:=c.ua-max (min c.vg c.vh1*(2*k0-1)) (min c.vg (c.vh1+c.vh2)*(2*k0-2))
@@ -252,7 +252,7 @@ theorem checkT3Cert_sound (c:T3Cert) (hchk:checkT3Cert c=true)
     rw[hrkZ,hh1Z,hsubZ] at hNatZ
     linarith only[hNatZ]
    exact_mod_cast hb'
-  push_cast [Int.cast_max, Int.cast_ite] at hZ
+  push_cast [Int.cast_max,Int.cast_ite] at hZ
   have hQ:(c.vx:ℚ)*(rankDiffNum 2 c.m c.s k0:ℚ) +
     (max (0:ℚ) ((c.ua:ℚ)-(c.vg:ℚ)*(rr0:ℚ) -
       (c.vh1:ℚ)*((2*k0-1-rr0:ℕ):ℚ)-(c.vh2:ℚ)*((2*k0-2-rr0:ℕ):ℚ)) -
@@ -392,7 +392,7 @@ theorem checkT3Cert_sound (c:T3Cert) (hchk:checkT3Cert c=true)
        unfold resOrdExact
        have hd1ne:dh1≠0:=by clear * - hr;omega
        have hd2ne:dh2≠0:=by clear * - hr;omega
-       simp only[hd1ne,hd2ne, ↓reduceIte]
+       simp only[hd1ne,hd2ne,↓reduceIte]
        have hd1_leK:dh1≤2*K0-1-rB:=by dsimp[M] at hM_rB;clear * - hM_rB;omega
        have hd2_leK:dh2≤2*K0-2-rB:=by dsimp[M] at hM_rB;clear * - hM_rB;omega
        have hd1_lek:dh1≤2*k0-1-rr0:=by clear * - hd1_leK hrem_le;omega
@@ -566,7 +566,7 @@ theorem checkT3Cert_sound (c:T3Cert) (hchk:checkT3Cert c=true)
   exact hcomb
  have hL_corner: ∀ (cNum cDen cgNum cgDen:ℕ) (hcD:0<cDen) (hcgD:0<cgDen),
    checkT3Corner c cNum cDen cgNum cgDen=true →
-   (c.m=0→L ((cNum:ℚ)/(cDen:ℚ)) ((cgNum:ℚ)/(cgDen:ℚ))<0) ∧
+   (c.m=0→L ((cNum:ℚ)/(cDen:ℚ)) ((cgNum:ℚ)/(cgDen:ℚ))<0)∧
    (0<c.m→L ((cNum:ℚ)/(cDen:ℚ)) ((cgNum:ℚ)/(cgDen:ℚ)) -
      (c.vx:ℚ)*vquotLbQ 2 c.m c.s ((cNum:ℚ)/(cDen:ℚ)) <
     -(c.vx:ℚ)*((c.δNum:ℚ)/(c.δDen:ℚ))):=by as_aux_lemma =>
@@ -723,7 +723,7 @@ theorem checkT3Cert_sound (c:T3Cert) (hchk:checkT3Cert c=true)
   have hcDQ:(0:ℚ)<(cDen:ℚ):=by exact_mod_cast hcD
   have hden_pos:0<wY*cDen:=Nat.mul_pos (by norm_num[wY]) hcD
   split_ifs with hle
-  ·refine ⟨by norm_num, ?_⟩
+  ·refine ⟨by norm_num,?_⟩
    rw[Nat.cast_one,div_one]
    symm;apply max_eq_left
    have hQ:(wY:ℚ)*(cNum:ℚ)+2*(cDen:ℚ)≤((c.dg:ℚ)+(capCg:ℚ))*((wY:ℚ)*(cDen:ℚ)):=by
@@ -732,7 +732,7 @@ theorem checkT3Cert_sound (c:T3Cert) (hchk:checkT3Cert c=true)
      ((wY:ℚ)*(cNum:ℚ)+2*(cDen:ℚ)-(capCg:ℚ)*((wY:ℚ)*(cDen:ℚ)))/((wY:ℚ)*(cDen:ℚ)):=by
     field_simp[hcDQ.ne',hwYQ.ne'];ring
    rw[h1,div_le_iff₀ (by positivity)];linarith only[hQ]
-  ·refine ⟨hden_pos, ?_⟩
+  ·refine ⟨hden_pos,?_⟩
    have hgt_n:(c.dg+capCg)*(wY*cDen)<wY*cNum+2*cDen:=Nat.lt_of_not_ge hle
    have hsub:capCg*(wY*cDen)≤wY*cNum+2*cDen:=
     (Nat.mul_le_mul_right (wY*cDen) (Nat.le_add_left capCg c.dg)).trans hgt_n.le
@@ -882,7 +882,7 @@ theorem checkT3Cert_sound (c:T3Cert) (hchk:checkT3Cert c=true)
   have hsec:=vquotLbQ_ge_secant 2 c.m c.s hmpos hlo hhi hcltQ
   set vLo:ℚ:=vquotLbQ 2 c.m c.s cLoQ
   set vHi:ℚ:=vquotLbQ 2 c.m c.s cHiQ
-  set B:ℚ:= -(c.vx:ℚ)*((c.δNum:ℚ)/(c.δDen:ℚ))
+  set B:ℚ:=-(c.vx:ℚ)*((c.δNum:ℚ)/(c.δDen:ℚ))
   have hL_top:L cVal ((1-t)*cgMax cLoQ+t*cgMax cHiQ)-(c.vx:ℚ)*((1-t)*vLo+t*vHi)<B:=by as_aux_lemma =>
    rw[hcVal_eq,hL_aff]
    have hcc:=convex_comb_lt ht0 ht1 (hC1.2 hmpos) (hC3.2 hmpos)

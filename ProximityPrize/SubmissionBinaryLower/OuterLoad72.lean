@@ -18,7 +18,7 @@ structure Gate (f:P) (h:B) (H:ℕ):Prop where
  ht:peak h H
  all:∀ y,h∣cf f 1 y
  top:h=1∨head f≠0
-def atSeed (a:B) (z:K) := a.map (evalRingHom z)
+def atSeed (a:B) (z:K):=a.map (evalRingHom z)
 structure Clear {I:Type*} (x:I→K) (f:P) (h:B) (z:K):Prop where
  hn:atSeed h z≠0
  degree:(atSeed h z).natDegree=h.natDegree
@@ -37,7 +37,7 @@ def filterMap (f:P) (n:ℕ):P→ₗ[K]P:=by
  classical
  exact if hf:Five f then remMap f hf n else 0
 def checkMap (f:P) (h:B) (w W s q T H b M N J:ℕ):
- (Slots w W s q T→ K)→ₗ[K]Batch h s b M N H :=
+ (Slots w W s q T→ K)→ₗ[K]Batch h s b M N H:=
  (batch h s b M N H).comp ((filterMap f (J-4)).comp (sourceMap w W s q T))
 theorem at_message {f g:P} {h:B} {b n:ℕ} (z:K) (p:A)
  (dv:∀r y,h^(2*b)∣cf (reduce f n g) r y)
@@ -55,7 +55,6 @@ theorem at_message {f g:P} {h:B} {b n:ℕ} (z:K) (p:A)
  rw[show l (C (C (head f)))=atSeed _ _ from atMessage_const ..] at t
  apply (hl.pow (m:=2*b) (n:=n)).dvd_of_dvd_mul_left
  exact (dvd_add_right du).mp (t.symm ▸ dvd_zero _)
-
 theorem zero_message {I:Type*} [Fintype I] (x:I↪K) (p:A) (n:I→ℕ)
   (root: ∀ i,(X-C (x i))^(n i)∣p) {f:P} {h:B} {z:K} {b:ℕ}
   (safe:Clear x f h z) (div:atSeed h z^(2*b)∣p)
@@ -69,7 +68,7 @@ theorem zero_message {I:Type*} [Fintype I] (x:I↪K) (p:A) (n:I→ℕ)
  exact (e hg).elim
 open B6407TotalDegree
 structure Paid (f g:P) (h:B) (b:ℕ):Prop where
- lift:∀ z:K,IsCoprime (atSeed h z) (atSeed (head f) z)→∀ p:A, evalContact (evalZContact f z) p=0 →
+ lift:∀ z:K,IsCoprime (atSeed h z) (atSeed (head f) z)→∀ p:A,evalContact (evalZContact f z) p=0 →
    atSeed h z^(2*b) ∣ evalContact (evalZContact g z) p
 theorem paid {f:P} {h:B} {w W s q T H b M N J D:ℕ}
  (hw:0<w) (hj:5≤J)

@@ -70,8 +70,8 @@ theorem row_r (r:Cell .nr o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  ·clear * - hh;omega
  ·clear * - r5;omega
  ·clear * - r5;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - r9;omega
  ·clear * - r10 r8;omega
  ·clear * - r11;omega
@@ -129,49 +129,49 @@ theorem row_r (r:Cell .nr o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  ·clear * - nc;omega
  ·clear * - nd;omega
  ·clear * - nonzero;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - ext₀;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - nc;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - nd;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - eu ex na nb;omega
  ·clear * - ex;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - na;omega
  ·clear * - nb;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - nb;omega
  ·clear * - eu ex nb;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - ex;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - r18 r30 r32;omega
  ·clear * - eu ex na nb;omega
  ·clear * - na;omega
  ·clear * - r45;omega
  ·clear * - nb;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - eu ex nb r18 r30;omega
  ·clear * - eu ex nb r18 r30;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - eu ex na nb;omega
  ·clear * - na r32;omega
  ·clear * - r32;omega
@@ -179,18 +179,18 @@ theorem row_r (r:Cell .nr o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  ·clear * - r32;omega
  ·clear * - eu ex nb r18 r30 r32;omega
  ·clear * - r32;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - ex;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - ex;omega
  ·clear * - na;omega
  ·clear * - nb r32;omega
  ·clear * - nb;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - r45;omega
  ·clear * - r45;omega
  ·clear * - na nb r45;omega
@@ -200,58 +200,58 @@ theorem row_r (r:Cell .nr o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  ·clear * - na;omega
  ·clear * - r45;omega
  ·clear * - eu ex nb;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - eu ex na nb;omega
  ·clear * - na r18 r30;omega
  ·clear * - r32;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - ex;omega
  ·clear * - na;omega
  ·clear * - r32;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - r32;omega
  ·clear * - r32;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - eu ex nb;omega
  ·clear * - ex nb;omega
  ·clear * - r18 r30 r32;omega
  ·clear * - ex nb;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - ex;omega
  ·clear * - nb;omega
  ·clear * - r45;omega
  ·clear * - eu ex nb r18 r30;omega
  ·clear * - nb r45;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - ex r18 r30;omega
  ·clear * - na nb;omega
  ·clear * - nb;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - ex nb;omega
  ·clear * - ex;omega
  ·clear * - eu ex na nb;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - na r45;omega
  ·clear * - nb;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - eu ex na nb;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - eu ex na nb;omega
  ·clear * - nb r32;omega
  ·clear * - eu ex na nb;omega
  ·clear * - nb r32;omega
  ·clear * - eu ex nb;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - eu ex nb;omega
  ·clear * - ex;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - r32;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - r32;omega
  ·clear * - r32;omega

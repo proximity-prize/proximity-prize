@@ -157,7 +157,7 @@ theorem pilotCharge52 (s:KerD45Syzygy D) (tp:TInput47 D t) (ct:B6407Prefix.Chart
   (g:K[X]) (ge:g=EuclideanDomain.gcd t (D.gj 0)) (i:I)
   (hk:D.k i=1) (hx:t.eval (BinaryIRSProfile.domain i)=0)
   (p:Node50 D t (X-C (BinaryIRSProfile.domain i))):
-  (∀f:Twin s,f.C0.derivative=0→t^18*g^5*(X-C (BinaryIRSProfile.domain i))^5∣f.E*f.C0^2) ∧
+  (∀f:Twin s,f.C0.derivative=0→t^18*g^5*(X-C (BinaryIRSProfile.domain i))^5∣f.E*f.C0^2)∧
   t^19*g^6*(X-C (BinaryIRSProfile.domain i))^6∣D.ResY:=by
  have hd:(X-C (BinaryIRSProfile.domain i):K[X]).derivative=1:=by rw[map_sub,derivative_C,derivative_X,sub_zero]
  have hf:X-C (BinaryIRSProfile.domain i)∣D.gj 0:=by
@@ -345,7 +345,6 @@ end Family47
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 end UnitBlockFourthTNodeReady50
-
 section UnitBlockDarbouxPushSignal51
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
 open Polynomial B6401ContactKerD B6401KerDOrders B6407Table4Common B6401Params
@@ -367,8 +366,8 @@ theorem normalize44 (ct:ChartNative47 D) (tp:TInput47 D t)
   (res50:∀n:Projective47.Normal D t,Power52 D t n.G)
   (b:Projective47 D U P S r t u ix loss)
   (pair:∀i∈U,∀j∈U,i≠j→ IsCoprime t (P i*S j+P j*S i)):
-  ∃V⊆U,U.card≤ V.card+4*t.natDegree ∧
-   ∃ (A B:K→ K[X]) (g:K[X]),Graph47 D V A B r t u g ix loss ∧
+  ∃V⊆U,U.card≤ V.card+4*t.natDegree∧
+   ∃ (A B:K→ K[X]) (g:K[X]),Graph47 D V A B r t u g ix loss∧
      ∀i∈V,∃c:K[X],c≠0∧IsCoprime r c∧P i=c*A i∧S i=c*B i:=by
  obtain ⟨n⟩:=Projective47.normal47 ct tp
  obtain ⟨V,sub,sz,tm⟩:=n.trim U P S (fun i hi=>(b.base i hi).2.2.2.2.1) pair
@@ -470,10 +469,10 @@ structure Ready44 (s:KerD45Syzygy D) (r t u:K[X]) (ix cut ℓ:ℕ) (bonus:ℕ:=0
      19027*cost D+17054*D.n1+401784*cut+20254*D.n0+302400*bonus
  limit:21*(ℓ+Tloss47 D t)+8*(u.natDegree+t.natDegree)+2*t.natDegree+4≤110500
  time:21*(ℓ+Tloss47 D t)+8*(u.natDegree+t.natDegree)+2*t.natDegree+4+cost D+
-     4*D.n0+2*D.n1+2*Tloss47 D t+4*r.natDegree+u.natDegree+t.natDegree ≤449600 ∧
-    7156000+4*D.n0+2*D.n1+2*Tloss47 D t+4*r.natDegree+u.natDegree+t.natDegree≤7148420+cost D ∧
+     4*D.n0+2*D.n1+2*Tloss47 D t+4*r.natDegree+u.natDegree+t.natDegree ≤449600∧
+    7156000+4*D.n0+2*D.n1+2*Tloss47 D t+4*r.natDegree+u.natDegree+t.natDegree≤7148420+cost D∧
     cost D+2*(4*D.n0+2*D.n1+2*Tloss47 D t+4*r.natDegree+u.natDegree+t.natDegree)+4*r.natDegree+17*t.natDegree+ix≤665340
- roof:ix=0 ∨ Family47.LinearJet.Pencil.Reduced.Roof47.JetRoof48 D ix
+ roof:ix=0∨Family47.LinearJet.Pencil.Reduced.Roof47.JetRoof48 D ix
 def loss44 (D:KerD45Data) (ℓ:ℕ) (t:K[X]):=2001+ℓ+Tloss47 D t
 def debt44 (D:KerD45Data) (ℓ:ℕ) (t u g:K[X]):=
   21*(ℓ+Tloss47 D t)+8*(u.natDegree+g.natDegree)+2*t.natDegree+4
@@ -491,8 +490,8 @@ variable (q:Base44 D U P S r t u g (loss44 D ℓ t) F dL y T)
 variable (p:Top44 D U P S t ix δ h' f' R dL y J)
 include a ok in
 theorem debt_ok44 {width:ℕ} (hw:width≤2560):
-  chosenE D+3*1477060=4*1048575+cost D+45880 ∧
-  amount44 D ℓ t u g cut width+(debt44 D ℓ t u g+width)=64623600+8*chosenE D+6*cut ∧
+  chosenE D+3*1477060=4*1048575+cost D+45880∧
+  amount44 D ℓ t u g cut width+(debt44 D ℓ t u g+width)=64623600+8*chosenE D+6*cut∧
   debt44 D ℓ t u g+width≤113100∧7156000≤ floor44 D ℓ r t u g:=by
   have gd:=natDegree_le_of_dvd a.gt a.tn
   have lim:=ok.limit
@@ -576,13 +575,11 @@ theorem band44 (de:δ≤2) {j:K} (hj:j∈U):
    omega
 include a ok q p in
 theorem window44 (de:δ≤2) (many:59000000000≤ U.card):
-  ∃ (V:Finset K) (Z₀ width:ℕ),V⊆U∧73000000≤ V.card ∧
-   7339420+chosenE D+239≤ Z₀+drag52 D ℓ r t u g∧Z₀≤12000000 ∧
-   width≤2560 ∧ (width≤240∨7339420+chosenE D+10800≤Z₀+drag52 D ℓ r t u g) ∧
+  ∃ (V:Finset K) (Z₀ width:ℕ),V⊆U∧73000000≤ V.card∧
+   7339420+chosenE D+239≤ Z₀+drag52 D ℓ r t u g∧Z₀≤12000000∧
+   width≤2560∧(width≤240∨7339420+chosenE D+10800≤Z₀+drag52 D ℓ r t u g)∧
    ∀j∈V,T j+J j≤ Z₀∧Z₀≤ T j+J j+width:=by
   let b:=floor44 D ℓ r t u g
-  -- The first 45 intervals are narrower. Beyond them the increase in Z₀
-  -- pays for the wider intervals in tax44.
   let k (j:K):=if T j+J j<b+10800 then (T j+J j-b)/240 else 45+(T j+J j-b-10800)/2561
   have n:7156000≤ b:=(debt_ok44 a ok (le_refl 2560)).2.2.2
   have ex (j:K) (hj:j∈U):k j∈Finset.range 808:=by
@@ -645,11 +642,11 @@ theorem credit44 (de:δ≤2) {j:K} (hj:j∈U) (red:(S j).natDegree+cut≤r.natDe
   cases plan<;>norm_num<;>omega
 include a ok q p in
 theorem window71 (de:δ≤2) (many:59000000000≤ U.card):
-  ∃ (V V₀:Finset K) (Z₀ width:ℕ),V⊆U∧73000000≤ V.card ∧
-   U.card≤V.card+1200000 ∧ V₀⊆V ∧ 140≤V₀.card ∧
-   7339420+chosenE D+239≤ Z₀+drag52 D ℓ r t u g∧Z₀≤12000000 ∧
-   width≤2560 ∧ (width≤240∨7339420+chosenE D+10800≤Z₀+drag52 D ℓ r t u g) ∧
-   ∀j∈V,(j∈V₀→T j+J j≤ Z₀)∧Z₀≤ T j+J j+width ∧ T j+J j≤12000000:=by
+  ∃ (V V₀:Finset K) (Z₀ width:ℕ),V⊆U∧73000000≤ V.card∧
+   U.card≤V.card+1200000∧V₀⊆V∧140≤V₀.card∧
+   7339420+chosenE D+239≤ Z₀+drag52 D ℓ r t u g∧Z₀≤12000000∧
+   width≤2560∧(width≤240∨7339420+chosenE D+10800≤Z₀+drag52 D ℓ r t u g)∧
+   ∀j∈V,(j∈V₀→T j+J j≤ Z₀)∧Z₀≤ T j+J j+width∧T j+J j≤12000000:=by
   let b:=floor44 D ℓ r t u g
   let k (j:K):=(T j+J j-b)/240
   have n:7156000≤ b:=(debt_ok44 a ok (le_refl 2560)).2.2.2
@@ -797,7 +794,7 @@ theorem recoverGraph44 {ℓ bonus:ℕ} (x:Pin f w g P Az) {B:K→ K[X]} (ch:Chos
         5*((fitsProjective47 D (A y) (E' y*v.t) v.t).card+loss44 D ℓ v.t)+8*(p.r u.z).natDegree)
   (ok:Ready44 s (p.r u.z) v.t M (Roof47.excess v u.z) cut ℓ bonus):
   let D:=(x.d u.z u.hz.mem).D
-  ∃ V:Finset RatK,V⊆U.image u.tag47∧73000000≤ V.card ∧ U.card≤V.card+1200000 ∧
+  ∃ V:Finset RatK,V⊆U.image u.tag47∧73000000≤ V.card∧U.card≤V.card+1200000∧
    ∃A g:BiPoly K,Recovered d D.f1 D.f0 A g 1300 V∧g.natDegree≤8∧A.natDegree≤31:=by
   intro D
   have eq (y:K) (hy:y∈U):φ (A y)=φ (E' y*v.t)*u.tag47 y:=
@@ -898,9 +895,9 @@ theorem promote {h f A g:BiPoly K} {y:RatK} {p q:K[X]}
   (dy:E(y) f=E(y) h*d.d1 y)
   (ok:E(y) g≠0∧E(y) A=(E(y) g)^2*(E(y) h)^3*d.d2 y):
   let r:=ψ (μ p)/ψ (μ q)
-  r=liftRat K L y ∧
-  V(r) (g.map μ)≠0 ∧
-  V(r) (f.map μ)=V(r) (h.map μ)*dL.d1 r ∧
+  r=liftRat K L y∧
+  V(r) (g.map μ)≠0∧
+  V(r) (f.map μ)=V(r) (h.map μ)*dL.d1 r∧
   V(r) (A.map μ)=(V(r) (g.map μ))^2*(V(r) (h.map μ))^3*dL.d2 r:=by
   intro r
   have n:φ q≠0:=(_root_.map_ne_zero_iff _ (IsFractionRing.injective K[X] RatK)).mpr qn
@@ -935,10 +932,10 @@ theorem one44 {ℓ:ℕ} {U:Finset K} {M:K[X]}
       (Finset.univ.filter fun i=>D.k i=0)).card+ℓ+Tloss47 D v.t)
   (sub:U⊆u.V) {y:K} (hy:y∈U) (limit:ℕ)
   (cut:limit≤(EuclideanDomain.gcd (p.r y) (u.numer y)).natDegree):
-  ∃A B:K[X],IsCoprime A B∧B≠0∧φ A=φ B*u.tag47 y ∧
-    A.natDegree≤1048575+Roof47.excess v u.z+B.natDegree ∧
-    B.natDegree+limit≤(p.r u.z).natDegree+v.t.natDegree ∧
-    hasHits D v.t (A.map ι) (B.map ι) ℓ ∧
+  ∃A B:K[X],IsCoprime A B∧B≠0∧φ A=φ B*u.tag47 y∧
+    A.natDegree≤1048575+Roof47.excess v u.z+B.natDegree∧
+    B.natDegree+limit≤(p.r u.z).natDegree+v.t.natDegree∧
+    hasHits D v.t (A.map ι) (B.map ι) ℓ∧
     ∃c:K[X],IsCoprime (p.r u.z) c∧u.numer y=c*A∧p.r y*v.t=c*B:=by
   obtain ⟨A,B,c,pa,qb,cp⟩:=Sphere47.factor47 (u.numer y) (u.denom y) (u.dn (sub hy))
   have n:=u.dn (sub hy)
@@ -982,7 +979,6 @@ end Family47
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 end UnitBlockDarbouxPushSignal51
-
 section UnitBlockDarbouxVertFiber51
 section
 section
@@ -1184,7 +1180,7 @@ structure Survey (D:KerD45Data) (T:K[X]) (ix b:ℕ) (dL:Hasse (FractionRing L[X]
    a (D.f1.map μ) A P Q
   qd:∀i,(Q i).natDegree≤ b+T.natDegree
   eq:∀i,let y:=ψ (P i)/ψ (Q i)
-     V(y) (D.f0.map μ)=V(y) (D.f1.map μ)*dL.d1 y ∧
+     V(y) (D.f0.map μ)=V(y) (D.f1.map μ)*dL.d1 y∧
      V(y) A=(V(y) a)^2*(V(y) (D.f1.map μ))^3*dL.d2 y
   hits:∀i,hasHits D T (P i) (Q i)
   clean:∀i,SplitT (D.f1.map μ) a (μ T) (Q i)
@@ -1316,7 +1312,6 @@ end
 end
 end
 end UnitBlockDarbouxVertFiber51
-
 section UnitBlockDarbouxVertEarth51
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
@@ -1526,10 +1521,10 @@ include NL in
 theorem geometry (clear:∀j:I,2≤ D.k j→ T.eval (BinaryIRSProfile.domain j)≠0)
   (j:I) (kj:2≤ D.k j) {r:ℕ} {u:BiPoly L}
   (hfac:chart W₀ H₀ h₀ (some (point j))=C (X^(r+1))*u):
-  ∃f₀:L[X],f₀≠0∧f₀.natDegree≤5∧(X-C (ι (D.y j)))^3∣f₀ ∧
-   (r=0→ f₀.derivative=u.map (evalRingHom 0))∧(r≠0→ f₀.derivative=0) ∧
+  ∃f₀:L[X],f₀≠0∧f₀.natDegree≤5∧(X-C (ι (D.y j)))^3∣f₀∧
+   (r=0→ f₀.derivative=u.map (evalRingHom 0))∧(r≠0→ f₀.derivative=0)∧
    ∃y:↥t.labels→ L,∀i,
-    (up W₀ t.P t.Q (some (point j)) i).eval 0=y i*(dn t.Q (some (point j)) i).eval 0 ∧
+    (up W₀ t.P t.Q (some (point j)) i).eval 0=y i*(dn t.Q (some (point j)) i).eval 0∧
     (dn t.Q (some (point j)) i).eval 0≠0∧f₀.eval (y i)=0:=by
   let f:=D.f0.map μ
   let x:=point j

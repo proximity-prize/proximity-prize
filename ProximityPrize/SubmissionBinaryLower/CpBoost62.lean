@@ -1,7 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.BoostArithmeticR62
 import ProximityPrize.SubmissionBinaryLower.BoostArithmeticK62
-
-
 import ProximityPrize.SubmissionBinaryLower.CpBonus61
 import ProximityPrize.SubmissionBinaryLower.TopFour72
 set_option linter.all false
@@ -21,7 +19,6 @@ namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60
 open Companion32
 set_option maxRecDepth 12500
 set_option maxHeartbeats 145000000
-
 private theorem tree62h {k l s a d o z i b yy R H T w g e m π₀ xr yr uu zz rA rB rC:ℤ}
  (A:0≤ -g∨0≤ -yy) (B:0≤ -a-2*d+3*o+i) (C:0≤ -1-d∨0≤ d)
  (D:0≤ yr-uu∨0≤ yr-zz) (J:0≤ -d+o-z+i) (K:0≤ a-o+2*R-T-2*g+uu)
@@ -105,7 +102,7 @@ theorem row62h (r:Cell .tilt o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b 
  refine tree62h (k:=k) (l:=l) (s:=s) (a:=a) (d:=d) (o:=o) (z:=(a%2)) (i:=i) (b:=b) (yy:=yy) (R:=R) (H:=H) (T:=T) (w:=w) (g:=g) (e:=e) (m:=m) (π₀:=π₀) (xr:=xr) (yr:=yr) (uu:=uu) (zz:=zz) (rA:=((yr)%4)) (rB:=((xr)%4)) (rC:=((uu)%4)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
  ·clear * - red;omega
  ·clear * - r18 r44 r6 r7;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - tw;omega
  ·clear * - r0 r13 r15 r18 r44 r5 r6 r7;omega
  ·clear * - eu;omega
@@ -115,7 +112,7 @@ theorem row62h (r:Cell .tilt o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b 
  ·clear * - na nb nc nd ne nf ni;omega
  ·clear * - na nb nc nd ne nf ng;omega
  ·clear * - ey;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - r15 r18;omega
  ·clear * - r15 r18;omega
  ·clear * - r12 r8;omega
@@ -125,14 +122,14 @@ theorem row62h (r:Cell .tilt o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b 
  ·clear * - ez;omega
  ·clear * - na nb nc nd ne nf ni;omega
  ·clear * - r20 r8;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - r11;omega
  ·clear * - ez;omega
  ·clear * - r10 r21 r8 r9;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - r35;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - na nb nc nd ne nf ng;omega
  ·clear * - ex ey nc nd;omega
  ·clear * - ex nc nf;omega
@@ -145,14 +142,12 @@ theorem row62h (r:Cell .tilt o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b 
  ·clear * - ex;omega
  ·clear * - r34;omega
  ·clear * - r5;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - na nb nc nd ne nf nj;omega
  ·clear * - r0;omega
  ·clear * - previous;omega
  ·clear * - r38;omega
 end
-
-
 private theorem tree62g {k l s a d o z i b yy R H T v g e m π₀ xr yr uu zz rA:ℤ}
  (G:0≤ 2*a+2*i+4*R+m) (J:0≤ H) (K:0≤ -s∨0≤ l-2*s+o)
  (N:0≤ i) (P:0≤ b) (Q:0≤ 2-rA)
@@ -244,7 +239,7 @@ theorem row62g (r:Cell .eb o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H 
  ·clear * - na nb nc nd ne nf;omega
  ·clear * - r10 r8;omega
  ·clear * - r18 r19 r41 r43 r8;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - r0 r18 r27 r29 r43 r44 r7;omega
  ·clear * - ex ey je na nb nc nd ne nf ng nh op we;omega
  ·clear * - red;omega
@@ -261,7 +256,7 @@ theorem row62g (r:Cell .eb o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H 
  ·clear * - r5;omega
  ·clear * - r15 r18;omega
  ·clear * - ez;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·simp only[grade61] at newgrade;linarith only[newgrade]
  ·simp only[grade] at oldgrade;linarith only[oldgrade]
  ·clear * - ex ey je op we;omega
@@ -271,8 +266,6 @@ theorem row62g (r:Cell .eb o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H 
  ·clear * - r11;omega
  ·clear * - r18 r44 r6 r7;omega
 end
-
-
 section
 variable {o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w:ℤ}
 theorem row62k (r:Cell .four o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w) (pr:Prior .four k l s a d o i b yy P R H T v):
@@ -349,7 +342,7 @@ theorem row62k (r:Cell .four o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b 
  ·clear * - r12 r8;omega
  ·clear * - ex ey je op we;omega
  ·clear * - r32;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - pa;omega
  ·clear * - ex ey je op we;omega
  ·clear * - r20 r8;omega
@@ -361,7 +354,7 @@ theorem row62k (r:Cell .four o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b 
  ·clear * - r18 r44 r6 r7;omega
  ·clear * - r39;omega
  ·clear * - r10 r21 r8 r9;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - ex ey je op we;omega
  ·clear * - r35;omega
  ·clear * - tu;omega
@@ -370,14 +363,14 @@ theorem row62k (r:Cell .four o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b 
  ·clear * - pc;omega
  ·clear * - ex ey je op we;omega
  ·clear * - r15 r18;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - r5;omega
  ·clear * - ex ey je op we;omega
  ·clear * - ex ey je op we;omega
  ·clear * - r17;omega
  ·clear * - r10 r8;omega
  ·clear * - pd;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - ex ey je op we;omega
  ·clear * - red;omega
  ·clear * - r0;omega
@@ -396,14 +389,12 @@ theorem row62k (r:Cell .four o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b 
  ·clear * - r0 r18 r27 r29 r43 r44 r7;omega
  ·clear * - r31;omega
  ·clear * - r15 r18;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - r38;omega
  ·clear * - r0;omega
  ·clear * - r27;omega
  ·clear * - r5;omega
 end
-
-
 private theorem tree62l {k l s a d o z i b yy R H T g e m π₀ xr yr uu zz:ℤ}
  (A:0≤ -2*d+o) (B:0≤ 1-z) (C:0≤ -b∨0≤ -1+b)
  (D:0≤ 2*a+2*i+4*R+m) (E:0≤ k-2*a-4*R+4*H-2*xr) (G:0≤ a-z)
@@ -493,8 +484,8 @@ theorem row62l (r:Cell .eight o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b
  subst zd
  refine tree62l (k:=k) (l:=l) (s:=s) (a:=a) (d:=d) (o:=o) (z:=(a%2)) (i:=i) (b:=b) (yy:=yy) (R:=R) (H:=H) (T:=T) (g:=g) (e:=e) (m:=m) (π₀:=π₀) (xr:=xr) (yr:=yr) (uu:=uu) (zz:=zz) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
  ·clear * - r15 r18;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - r10 r21 r8 r9;omega
  ·clear * - ex;omega
  ·clear * - r5;omega
@@ -510,14 +501,14 @@ theorem row62l (r:Cell .eight o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b
  ·clear * - red;omega
  ·clear * - r0 r11 r3 r40 r9;omega
  ·clear * - ex;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - ex ey je op we;omega
  ·clear * - r18 r44 r6 r7;omega
  ·clear * - r17;omega
  ·clear * - r10 r12 r8 r9;omega
  ·clear * - pa;omega
  ·clear * - r27;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - r10 r8;omega
  ·clear * - r15 r18;omega
  ·clear * - r0 r3 r33;omega
@@ -534,9 +525,9 @@ theorem row62l (r:Cell .eight o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b
  ·clear * - r3;omega
  ·clear * - r0 r18 r27 r29 r43 r44 r7;omega
  ·clear * - r0;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - tx ty tz;omega
  ·clear * - r35;omega
  ·clear * - r18 r23 r44 r7;omega
@@ -545,8 +536,6 @@ theorem row62l (r:Cell .eight o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b
  ·clear * - ex ey je op we;omega
  ·clear * - r11;omega
 end
-
-
 section
 variable {o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w:ℤ}
 theorem row62i (r:Cell .ha o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w) (pr:Prior .ha k l s a d o i b yy P R H T v):
@@ -609,9 +598,9 @@ theorem row62i (r:Cell .ha o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H 
  obtain ⟨⟨na,nb,nc,nd,ne,nf⟩,⟨ng,nh,ni,nj,nk⟩,nl⟩:=he
  subst zd
  refine tree62i (k:=k) (l:=l) (s:=s) (a:=a) (d:=d) (o:=o) (z:=(a%2)) (i:=i) (b:=b) (yy:=yy) (R:=R) (H:=H) (T:=T) (v:=v) (w:=w) (g:=g) (e:=e) (m:=m) (π₀:=π₀) (xr:=xr) (yr:=yr) (uu:=uu) (zz:=zz) (rA:=((-yy+g)%4)) (rB:=((xr+uu)%4)) (rD:=((R-T+xr+uu)%4)) (rE:=((xr)%4)) (rF:=((yr)%4)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - r34;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - r11;omega
  ·clear * - ex nc;omega
  ·clear * - eu ex ey ez je na nb nc nd ne nf op we;omega
@@ -624,7 +613,7 @@ theorem row62i (r:Cell .ha o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H 
  ·clear * - r38;omega
  ·clear * - ex;omega
  ·clear * - r35;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - eu;omega
  ·clear * - na nb nc nd ne nf;omega
  ·clear * - ex ey je op we;omega
@@ -638,11 +627,11 @@ theorem row62i (r:Cell .ha o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H 
  ·clear * - na nb nc nd ne nf;omega
  ·clear * - eu ex ey ez je na nb nc nd ne nf op we;omega
  ·clear * - r32;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - r0;omega
  ·clear * - red;omega
  ·clear * - r5;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - la;omega
  ·clear * - na nb nc nd ne nf nl;omega
  ·clear * - ex;omega
@@ -653,19 +642,19 @@ theorem row62i (r:Cell .ha o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H 
  ·clear * - r47;omega
  ·clear * - na nb nc nd ne nf nl;omega
  ·clear * - tu;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - nd;omega
  ·clear * - r0;omega
  ·clear * - ty;omega
  ·clear * - r10 r8;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - hh;omega
  ·clear * - nf;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - r31;omega
  ·clear * - r9;omega
  ·clear * - r10 r12 r8 r9;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - r0 r18 r27 r29 r43 r44 r7;omega
  ·clear * - na nb nc nd ne nf;omega
  ·clear * - tx;omega
@@ -673,32 +662,32 @@ theorem row62i (r:Cell .ha o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H 
  ·clear * - ex ey je op we;omega
  ·clear * - r0 r13 r15 r18 r44 r5 r6 r7;omega
  ·clear * - pa;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - pb;omega
  ·clear * - ex ey je na nb nc nd ne nf op we;omega
  ·clear * - r15 r18;omega
  ·clear * - previous;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·simp only[grade61] at newgrade;linarith only[newgrade]
  ·simp only[grade] at oldgrade;linarith only[oldgrade]
  ·clear * - ey;omega
  ·clear * - r0 r13 r15 r18 r44 r5 r6 r7;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - na nb nc nd ne nf;omega
  ·clear * - r3;omega
  ·clear * - pd;omega
  ·clear * - na nb nc nd ne nf;omega
  ·clear * - na nb nc nd ne nf;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - ex ey je na nb nc nd ne nf op we;omega
  ·clear * - eu ex ey ez je na nb nc nd ne nf op we;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - ex ey je op we;omega
  ·clear * - na nb nc nd ne nf;omega
  ·clear * - na nb nc nd ne nf;omega
  ·clear * - ex ey je na nb nc nd ne nf op we;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - r15 r18;omega
  ·clear * - ex ey je na nb nc nd ne nf op we;omega
  ·clear * - r45;omega
@@ -717,8 +706,6 @@ theorem row62i (r:Cell .ha o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H 
  ·clear * - r0;omega
  ·clear * - tw;omega
 end
-
-
 private theorem tree62j {k l s a d o z i b yy R H T v g e m π₀ xr yr uu zz rA rB rC:ℤ}
  (F:0≤ 3*k-l-3*s+2*a+2*d-3*z+13*i-b+6*yy+3*v) (J:0≤ 1-z) (d4:0≤ -2*d+o)
  (f9:0≤ 15*k-20*s+3*a+6*d+2*o-z+50*i-2*b) (gradezero:0≤ 2*k-l-s+a+2*d-o-z+7*i-3*b+2*yy+v) (h:0≤ i-b)
@@ -788,7 +775,7 @@ theorem row62j (r:Cell .hb o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H 
  subst zd
  refine tree62j (k:=k) (l:=l) (s:=s) (a:=a) (d:=d) (o:=o) (z:=(a%2)) (i:=i) (b:=b) (yy:=yy) (R:=R) (H:=H) (T:=T) (v:=v) (g:=g) (e:=e) (m:=m) (π₀:=π₀) (xr:=xr) (yr:=yr) (uu:=uu) (zz:=zz) (rA:=((-yy+g)%4)) (rB:=((xr)%4)) (rC:=((yr)%4)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
  ·clear * - pc;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - r15 r18;omega
  ·clear * - previous;omega
  ·simp only[grade] at oldgrade;linarith only[oldgrade]
@@ -796,8 +783,6 @@ theorem row62j (r:Cell .hb o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H 
  ·clear * - r5;omega
  ·clear * - r45;omega
 end
-
-
 private theorem tree62c {k l s a d o z i b yy R H T w g e m π₀ xr yr uu zz rA rB rC rD:ℤ}
  (F:0≤ k+3*i+T) (I:0≤ -i+e) (S:0≤ 1+4*R-e+π₀)
  (a0:0≤ 1+2*d-o) (a5:0≤ a+3*i-π₀∨0≤ 4*i-e+4*m-π₀∨0≤ 2*a+2*d-3*o+2*i+2*m-π₀) (a9:0≤ -2*l+4*i+3*m)
@@ -878,10 +863,10 @@ theorem row62c (r:Cell .qa o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H 
  ·clear * - r18 r23 r44 r7;omega
  ·clear * - r10 r12 r8 r9;omega
  ·clear * - r35;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - r5;omega
  ·clear * - r0 r13 r15 r18 r44 r5 r6 r7;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - r3;omega
  ·clear * - r24;omega
  ·clear * - r10 r8;omega
@@ -892,13 +877,11 @@ theorem row62c (r:Cell .qa o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H 
  ·clear * - r0 r18 r27 r29 r43 r44 r7;omega
  ·clear * - r33 r9 r3 r0 r5;omega
  ·clear * - r33 r9 r3 r0 r5;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - r8 tr;omega
  ·clear * - r11;omega
  ·clear * - r0;omega
 end
-
-
 section
 variable {o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w:ℤ}
 theorem row62q (r:Cell .nq o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w) (pr:Prior .nq k l s a d o i b yy P R H T v):
@@ -966,17 +949,17 @@ theorem row62q (r:Cell .nq o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H 
  ·clear * - r12 r8;omega
  ·clear * - r18 r30;omega
  ·clear * - r0;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - nb;omega
  ·clear * - r18 r25;omega
  ·clear * - na r32;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - ex r45;omega
  ·clear * - r20 r8;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - nonzero;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - r17;omega
  ·clear * - r8 tr;omega
  ·clear * - r28;omega
@@ -995,50 +978,48 @@ theorem row62q (r:Cell .nq o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H 
  ·clear * - r0;omega
  ·clear * - r35;omega
  ·clear * - nb;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - r27;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - r39;omega
  ·clear * - hh;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - r5;omega
  ·clear * - r9;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - r15 r18;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - r45;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·simp only[grade] at oldgrade;linarith only[oldgrade]
  ·clear * - r11;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - r13;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - r32;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - na r32;omega
  ·clear * - eu ex na;omega
  ·clear * - ey;omega
  ·clear * - r15 r18;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - r43;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - r38;omega
  ·clear * - r10 r12 r8 r9;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - r0 r18 r27 r29;omega
  ·clear * - r45;omega
  ·clear * - nd;omega
  ·clear * - r45;omega
  ·clear * - r44;omega
 end
-
-
 section
 variable {o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w:ℤ}
 theorem row62r (r:Cell .nr o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w) (pr:Prior .nr k l s a d o i b yy P R H T v):
@@ -1104,7 +1085,7 @@ theorem row62r (r:Cell .nr o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H 
  ·clear * - nc;omega
  ·clear * - r24;omega
  ·clear * - r0;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - r11;omega
  ·clear * - r0 r18 r27 r29;omega
  ·clear * - r0;omega
@@ -1131,7 +1112,7 @@ theorem row62r (r:Cell .nr o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H 
  ·clear * - r18 r25;omega
  ·clear * - nd;omega
  ·clear * - r0 r3 r33 r5;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - red;omega
  ·clear * - ty;omega
  ·clear * - r46 r7 r8;omega
@@ -1140,42 +1121,42 @@ theorem row62r (r:Cell .nr o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H 
  ·clear * - ez;omega
  ·clear * - nc;omega
  ·clear * - r0;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - ext₀;omega
  ·clear * - r9;omega
  ·clear * - r45;omega
  ·clear * - r23 r6 r7 r9;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - hh;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - r15 r18;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - r32;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - r13;omega
  ·clear * - nb;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - r32;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - tv;omega
  ·clear * - eu ex na nb;omega
  ·simp only[grade61] at newgrade;linarith only[newgrade]
  ·simp only[grade] at oldgrade;linarith only[oldgrade]
  ·clear * - r3;omega
  ·clear * - nd;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - eu ex na nb;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - r5;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - r3;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - ex;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - r8 tr;omega
  ·clear * - eu ex nb;omega
  ·clear * - ex;omega
@@ -1183,22 +1164,22 @@ theorem row62r (r:Cell .nr o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H 
  ·clear * - eu ex na nb;omega
  ·clear * - tx;omega
  ·clear * - ex;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - r38;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - ext₀;omega
  ·clear * - eu ex na nb;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - ez;omega
  ·clear * - eu ex nb;omega
  ·clear * - na nb r45;omega
  ·clear * - r45;omega
  ·clear * - r31;omega
  ·clear * - r39;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - eu ex na nb;omega
  ·clear * - r20 r8;omega
  ·clear * - r15 r18;omega

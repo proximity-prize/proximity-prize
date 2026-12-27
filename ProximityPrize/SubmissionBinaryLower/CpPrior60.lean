@@ -22,9 +22,9 @@ private theorem nz₂ (p:K[X]) (pn:p≠0):planeMap p≠0:=
  fun z=> pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
 def Prior (c:Tag) (k l s a d o i b yy P R H T v:ℤ):Prop:=
  (c.zero=false→0≤6*k-4*l-2*s+a+11*d-4*o-a%2+28*i-6*b+3*P)∧
- (c.zero=true→0≤15*k-20*s+3*a+6*d+2*o-a%2+50*i-2*b ∧
-  ∃ extC:ℤ,(∀ f:Bool,0≤score f c.route k l s a d o (a%2) i b yy v extC R H ∧
-    0≤bonus43 f c.route k l s a d (a%2) i b yy v H R T) ∧
+ (c.zero=true→0≤15*k-20*s+3*a+6*d+2*o-a%2+50*i-2*b∧
+  ∃ extC:ℤ,(∀ f:Bool,0≤score f c.route k l s a d o (a%2) i b yy v extC R H∧
+    0≤bonus43 f c.route k l s a d (a%2) i b yy v H R T)∧
     (c.route≠.quotient→0≤extra53 false c.route k l s a d o (a%2) i b yy R H v 0))
 theorem prior {D:KerD45Data} {s:KerD45Syzygy D}
   {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
@@ -37,7 +37,7 @@ theorem prior {D:KerD45Data} {s:KerD45Syzygy D}
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
   (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<520856)
   (cap:∀ i,D.k i≤3)
-  (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+  (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x:L) {c:Tag} {v l:G} (h:Pass A r c v l):
   Prior c (ord x (ext (nativeDeterminantValue p q r))-4*alphaThreeCredit D x)
    (-ord x (ext (nativeShiftedQuotient s q r))) (max 0 (-ord x (ext (A.secondPhi B))))

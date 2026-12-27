@@ -54,7 +54,7 @@ noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 open scoped Classical BigOperators
 variable {I:Type} [Fintype I]
-def potential (D:I→ I→ℝ) (v:I→ℝ) (i:I):= ∑ j,D i j*v j
+def potential (D:I→ I→ℝ) (v:I→ℝ) (i:I):=∑ j,D i j*v j
 def energy (D:I→ I→ℝ) (r v:I→ℝ):=
  ∑ i,(2*r i-potential D v i)*v i
 def move (v:I→ℝ) (i:I) (u:ℝ):=fun j=> v j+if i=j then u else 0
@@ -75,7 +75,7 @@ theorem variation {D:I→ I→ℝ} (sym: ∀ i j,D i j=D j i)
 theorem pivot {D:I→ I→ℝ} (sym: ∀ i j,D i j=D j i)
   (diag: ∀ i,0< D i i) (nn: ∀i j,0≤ D i j)
   (r:I→ℝ) (rn: ∀i,0≤ r i):
-  ∃v:I→ℝ,(∀i,0≤ v i)∧(∀i,r i≤ potential D v i) ∧
+  ∃v:I→ℝ,(∀i,0≤ v i)∧(∀i,r i≤ potential D v i)∧
    (∀i,0< v i→ potential D v i=r i):=by
  let c:I→ℝ:=fun i=>r i/D i i
  have hc:(0:I→ℝ)≤ c:=fun i=>div_nonneg (rn i) (diag i).le
@@ -131,9 +131,9 @@ structure Paths (Γ:Type) where
 variable {Γ:Type}
 namespace Paths
 variable (p:Paths Γ) (y:I→Γ)
-def run (v:I→ℝ) (u:Γ):= ∑i,p.d u (y i)*v i
+def run (v:I→ℝ) (u:Γ):=∑i,p.d u (y i)*v i
 theorem closest (v:I→ℝ) (vn:∀i,0≤ v i) (u:Γ) (h:0< p.run y v u):
-  ∃i,0< v i∧p.run y v u≤p.run y v (y i) ∧
+  ∃i,0< v i∧p.run y v u≤p.run y v (y i)∧
     p.run y v u≤p.d u (y i)*(∑j,v j):=by
  let S:=Finset.univ.filter (fun i=>0< v i)
  have ss:S.Nonempty:=by
@@ -159,7 +159,7 @@ theorem closest (v:I→ℝ) (vn:∀i,0≤ v i) (u:Γ) (h:0< p.run y v u):
   ·simp[←q]
   exact mul_le_mul_of_nonneg_right (m j (Finset.mem_filter.mpr ⟨Finset.mem_univ _,q⟩)) q.le
 theorem vertical:
-  ∃v:I→ℝ,(∀i,0≤ v i)∧(∀i,p.run y v (y i)=1) ∧
+  ∃v:I→ℝ,(∀i,0≤ v i)∧(∀i,p.run y v (y i)=1)∧
    ∀u,p.run y v u≤1:=by
  obtain ⟨v,vn,vl,ve⟩:=pivot (D:=fun i j=>p.d (y i) (y j))
   (fun i j=>p.sym _ _) (fun i=>p.self _) (fun i j=>p.nn _ _) (fun _=>1) (fun _=>by norm_num)
@@ -169,7 +169,7 @@ theorem vertical:
   exact (not_lt.mpr (ru.trans (ve i hi).le)) h
  exact ⟨v,vn,fun i=>le_antisymm (ub _) (vl _),ub⟩
 theorem root (a:Γ):
-  ∃v:I→ℝ,(∀i,0≤ v i)∧(∀i,p.run y v (y i)=p.d (y i) a) ∧
+  ∃v:I→ℝ,(∀i,0≤ v i)∧(∀i,p.run y v (y i)=p.d (y i) a)∧
    (∀u,p.run y v u≤ p.d u a)∧(∑i,v i)≤1:=by
  obtain ⟨v,vn,vl,ve⟩:=pivot (D:=fun i j=>p.d (y i) (y j))
   (fun i j=>p.sym _ _) (fun i=>p.self _) (fun i j=>p.nn _ _)
@@ -232,7 +232,7 @@ def basal (q:I→ℝ) (β:F→Γ):Prop:=
 def hit (q:I→ℝ) (u:Γ) (price:ℝ) (F:Type) [Fintype F]:Prop:=
  ∃ (b:ℝ) (β:F→Γ),0≤ b∧p.asks y q u b β∧b+∑l,p.d u (β l)≤ price
 theorem absorb {q:I→ℝ} {a:Γ} {price:ℝ} (h:p.hit y q a price F):
-  ∃v:I→ℝ,(∀i,0≤ v i)∧(∀i,p.run y v (y i)=p.d (y i) a) ∧
+  ∃v:I→ℝ,(∀i,0≤ v i)∧(∀i,p.run y v (y i)=p.d (y i) a)∧
     ∑i,q i*v i≤ price:=by
  obtain ⟨v,vn,ve,ub,mass⟩:=p.root y a
  obtain ⟨b,β,bn,w,hr⟩:=h
@@ -323,7 +323,7 @@ theorem absorbAny {q v:I→ℝ} {β:F→Γ}
    rw[if_pos (show ∃i∈T,0< p.d (y i) (β l) from ⟨i,ss.1 hi,lt⟩)]
   ·split<;>norm_num
 theorem absorbZero {q:I→ℝ} {β:F→Γ} (h:p.basal y q β):
-  ∃v:I→ℝ,(∀i,0≤ v i)∧(∀i,p.run y v (y i)=1) ∧
+  ∃v:I→ℝ,(∀i,0≤ v i)∧(∀i,p.run y v (y i)=1)∧
     ∑i,q i*v i≤(Fintype.card F:ℝ):=by
  obtain ⟨v,vn,ve,ub⟩:=p.vertical y
  refine ⟨v,vn,ve,le_trans (p.absorbAny y h vn ub Finset.univ) ?_⟩
@@ -336,9 +336,9 @@ theorem project (q a:I→ℝ) (α:A→Γ) (u:ℝ) (price:A→ℝ) (un:0≤ u)
   (ae:∀i,a i=u+∑j,p.d (y i) (α j))
   (hf:∀j,p.hit y q (α j) (price j) F)
   (vert:0< u → ∃β:F→Γ,p.basal y q β):
-  ∃v:I→ℝ,(∀i,0≤ v i)∧(∀i,p.run y v (y i)=a i) ∧
+  ∃v:I→ℝ,(∀i,0≤ v i)∧(∀i,p.run y v (y i)=a i)∧
     ∑i,q i*v i≤ u*(Fintype.card F:ℝ) + ∑j,price j:=by
- obtain ⟨w,wn,we,wt⟩: ∃w:I→ℝ,(∀i,0≤ w i)∧(∀i,p.run y w (y i)=u) ∧
+ obtain ⟨w,wn,we,wt⟩: ∃w:I→ℝ,(∀i,0≤ w i)∧(∀i,p.run y w (y i)=u)∧
     ∑i,q i*w i≤ u*(Fintype.card F:ℝ):=by
   rcases un.eq_or_lt with ue|up
   ·exact ⟨fun _=>0,by simp,by simp[run,←ue],by simp[←ue]⟩
@@ -416,8 +416,8 @@ open scoped Classical BigOperators
 variable {I A F Γ:Type} [Fintype I] [Fintype A] [Fintype F]
 variable (p:Paths Γ) (y:I→Γ)
 theorem absorbPlus {q:I→ℝ} {a:Γ} {price:ℝ} (h:p.hit y q a price F):
-  ∃v:I→ℝ,(∀i,0≤ v i)∧(∀i,p.run y v (y i)=p.d (y i) a) ∧
-    (∀s,p.run y v s≤ p.d s a) ∧ ∑i,q i*v i≤ price:=by
+  ∃v:I→ℝ,(∀i,0≤ v i)∧(∀i,p.run y v (y i)=p.d (y i) a)∧
+    (∀s,p.run y v s≤ p.d s a)∧∑i,q i*v i≤ price:=by
  obtain ⟨v,vn,ve,ub,mass⟩:=p.root y a
  obtain ⟨b,β,bn,w,hr⟩:=h
  refine ⟨v,vn,ve,ub,?_⟩
@@ -442,8 +442,8 @@ theorem absorbPlus {q:I→ℝ} {a:Γ} {price:ℝ} (h:p.hit y q a price F):
    simpa only [run,p.sym (β l)] using ub (β l)
   _≤_:=hr
 theorem absorbZeroPlus {q:I→ℝ} {β:F→Γ} (h:p.basal y q β):
-  ∃v:I→ℝ,(∀i,0≤ v i)∧(∀i,p.run y v (y i)=1) ∧
-    (∀s,p.run y v s≤1) ∧ ∑i,q i*v i≤(Fintype.card F:ℝ):=by
+  ∃v:I→ℝ,(∀i,0≤ v i)∧(∀i,p.run y v (y i)=1)∧
+    (∀s,p.run y v s≤1)∧∑i,q i*v i≤(Fintype.card F:ℝ):=by
  obtain ⟨v,vn,ve,ub⟩:=p.vertical y
  refine ⟨v,vn,ve,ub,le_trans (p.absorbAny y h vn ub Finset.univ) ?_⟩
  suffices (∑l,p.around y Finset.univ (β l))≤∑_l:F,(1:ℝ) by simpa using this
@@ -455,10 +455,10 @@ theorem projectPlus (q a:I→ℝ) (α:A→Γ) (u:ℝ) (price:A→ℝ) (un:0≤ u
   (ae:∀i,a i=u+∑j,p.d (y i) (α j))
   (hf:∀j,p.hit y q (α j) (price j) F)
   (vert:0< u → ∃β:F→Γ,p.basal y q β):
-  ∃v:I→ℝ,(∀i,0≤ v i)∧(∀i,p.run y v (y i)=a i) ∧
-    (∀s,p.run y v s≤ u+∑j,p.d s (α j)) ∧ ∑i,q i*v i≤ u*(Fintype.card F:ℝ) + ∑j,price j:=by
- obtain ⟨w,wn,we,wu,wt⟩: ∃w:I→ℝ,(∀i,0≤ w i)∧(∀i,p.run y w (y i)=u) ∧
-    (∀s,p.run y w s≤ u) ∧ ∑i,q i*w i≤ u*(Fintype.card F:ℝ):=by
+  ∃v:I→ℝ,(∀i,0≤ v i)∧(∀i,p.run y v (y i)=a i)∧
+    (∀s,p.run y v s≤ u+∑j,p.d s (α j))∧∑i,q i*v i≤ u*(Fintype.card F:ℝ) + ∑j,price j:=by
+ obtain ⟨w,wn,we,wu,wt⟩: ∃w:I→ℝ,(∀i,0≤ w i)∧(∀i,p.run y w (y i)=u)∧
+    (∀s,p.run y w s≤ u)∧∑i,q i*w i≤ u*(Fintype.card F:ℝ):=by
   rcases un.eq_or_lt with ue|up
   ·exact ⟨fun _=>0,by simp,by simp[run,←ue],by simp[run,←ue],by simp[←ue]⟩
   obtain ⟨β,hb⟩:=vert up
@@ -858,7 +858,6 @@ end
 end ProximityPrize.SubmissionBinaryLower.Darboux51
 end
 end UnitBlockDarbouxEven51
-
 section UnitBlockDarbouxRank51
 section
 namespace ProximityPrize.SubmissionBinaryLower.Darboux51
@@ -893,7 +892,7 @@ theorem sep {c:Finset E} {A:BiPoly K} (big:A.natDegree< c.card)
  exact big.not_ge ((Finset.card_le_card sub).trans
   ((Multiset.toFinset_card_le _).trans ((card_roots' _).trans natDegree_map_le)))
 include N in
-theorem iter (y:E):d.d1 (d.d1 y)=0∧d.d2 (d.d2 y)=0 ∧
+theorem iter (y:E):d.d1 (d.d1 y)=0∧d.d2 (d.d2 y)=0∧
   d.d1 (d.d2 y)=d.d2 (d.d1 y):=by
  obtain ⟨p,q,hq,ey⟩:=IsFractionRing.div_surjective K[X] y
  have qn:φ q≠0:=(_root_.map_ne_zero_iff φ (IsFractionRing.injective K[X] E)).mpr
@@ -902,9 +901,9 @@ theorem iter (y:E):d.d1 (d.d1 y)=0∧d.d2 (d.d2 y)=0 ∧
   rw[←ey,map_mul,map_pow]
   field_simp
  have a:∀ x:E,d.d1 ((φ q)^4*x)=(φ q)^4*d.d1 x:=by
-  intro x; rw[d.m1,(d.pow4 _).1,zero_mul,add_zero]
+  intro x;rw[d.m1,(d.pow4 _).1,zero_mul,add_zero]
  have b:∀ x:E,d.d2 ((φ q)^4*x)=(φ q)^4*d.d2 x:=by
-  intro x; rw[d.m2,(d.pow4 _).1,(d.pow4 _).2.1,zero_mul,zero_mul,add_zero,add_zero]
+  intro x;rw[d.m2,(d.pow4 _).1,(d.pow4 _).2.1,zero_mul,zero_mul,add_zero,add_zero]
  have dn (P:K[X]):P.derivative.derivative=0:=by
   ext n
   rw[coeff_derivative,coeff_derivative,coeff_zero,←Nat.cast_succ,←Nat.cast_succ]
@@ -946,7 +945,7 @@ omit [CharP K 2] in
 include N in
 theorem chain (y:E) (A:BiPoly K) :
   let V:=eval₂RingHom φ y
-  d.d1 (V A)=V (dXBi A)+d.d1 y*V A.derivative ∧
+  d.d1 (V A)=V (dXBi A)+d.d1 y*V A.derivative∧
   d.d2 (V A)=V (Hxx51 A)+d.d1 y *V (dXBi A.derivative)+
    d.d1 y ^2*V (hasseDeriv 2 A)+d.d2 y*V A.derivative:=by
  dsimp only
@@ -988,7 +987,7 @@ include N in
 theorem evZ (hy:h.derivative=0) (fy:f.derivative=dXBi h)
   (y:E) (dy:V(y) f=V(y) h*d.d1 y) :
   let Z:=V(y) h ^3*d.d2 y
-  V(y) h*d.d1 Z=V(y) (μ51 h f) ∧
+  V(y) h*d.d1 Z=V(y) (μ51 h f)∧
   V(y) h ^3*d.d2 Z=V(y) (J51 h f h)*Z+V(y) h*V(y) (dXBi h)*V(y) (μ51 h f):=by
  dsimp only
  have hn:=(chain N y h).1
@@ -1007,18 +1006,18 @@ theorem evZ (hy:h.derivative=0) (fy:f.derivative=dXBi h)
  refine ⟨z,?_⟩
  rw[←z,jh,←hn,d.m2,d.cu2,d.m1,d.cu1,ii,mul_zero,zero_add]
  ring
-def fitErr (h f B g:BiPoly K) :=
+def fitErr (h f B g:BiPoly K):=
   B*(B.derivative+g^2*J51 h f h+h*(D51 h f g)^2) +
   h*g^2*(J51 h f B+dXBi h*g^2*μ51 h f)
 end
 section
 variable {h f A B g:BiPoly K}
 local notation "V("p")" => eval₂RingHom φ p
-def diffL (h f A B:BiPoly K) :=
+def diffL (h f A B:BiPoly K):=
  A*D51 h f B-B*D51 h f A-A^2*μ51 h f
-def tailL (h f A B:BiPoly K) :=
+def tailL (h f A B:BiPoly K):=
  A^2*dXBi h*μ51 h f+A*D51 h f A*μ51 h f+B*J51 h f A-A*J51 h f B
-def hasseL (h f A B:BiPoly K) :=
+def hasseL (h f A B:BiPoly K):=
  B^2*A.derivative-A*(B*B.derivative-A*B*J51 h f h-h*tailL h f A B)
 include N in
 theorem evL (hy:h.derivative=0) (fy:f.derivative=dXBi h)
@@ -1143,14 +1142,14 @@ variable (u:Pre h f B g)
 include u
 theorem gamma :
   ∃ Γ:BiPoly K,
-   B.derivative+g^2*J51 h f h+h*(D51 h f g)^2=g^2*Γ ∧
-   Γ.derivative=0∧dXBi (h*Γ)=0∧h∣f*Γ ∧
+   B.derivative+g^2*J51 h f h+h*(D51 h f g)^2=g^2*Γ∧
+   Γ.derivative=0∧dXBi (h*Γ)=0∧h∣f*Γ∧
    h*J51 h f B=Γ*B+h*dXBi h*g^2*μ51 h f:=by
  have eq:B*(B.derivative+g^2*J51 h f h+h*(D51 h f g)^2) =
    h*g^2*(J51 h f B+dXBi h*g^2*μ51 h f):=CharTwo.add_eq_zero.mp u.fit
  obtain ⟨Γ,hu⟩:=u.rel.symm.dvd_of_dvd_mul_left (y:=B)
   (z:=B.derivative+g^2*J51 h f h+h*(D51 h f g)^2)
-  (by rw[eq]; exact dvd_mul_of_dvd_left (dvd_mul_left _ _) _)
+  (by rw[eq];exact dvd_mul_of_dvd_left (dvd_mul_left _ _) _)
  have nz:=pow_ne_zero 2 u.gn
  rw[hu,mul_left_comm B,mul_comm h (g^2),mul_assoc] at eq
  have ef:=mul_left_cancel₀ nz eq
@@ -1281,8 +1280,8 @@ theorem degD (A: BiPoly K):(D51 h f A).natDegree ≤ m+A.natDegree:=by
   (natDegree_mul_le.trans (Nat.add_le_add fm ?_)))
  exact (natDegree_derivative_le A).trans (Nat.sub_le _ _)
 theorem degJ (A: BiPoly K):(J51 h f A).natDegree≤2*m+A.natDegree:=by
- have hp:(h^2).natDegree≤2*m:=by rw[natDegree_pow];omega
- have fp:(f^2).natDegree≤2*m:=by rw[natDegree_pow];omega
+ have hp:(h^2).natDegree≤2*m:=by rw[natDegree_pow];grind -ring
+ have fp:(f^2).natDegree≤2*m:=by rw[natDegree_pow];grind -ring
  have mp:(h*f).natDegree≤2*m:=natDegree_mul_le.trans (by omega)
  refine (natDegree_add_le _ _).trans (max_le
   ((natDegree_add_le _ _).trans (max_le
@@ -1295,9 +1294,9 @@ theorem degμ:(μ51 h f).natDegree≤4*m:=by
  have m1:=degJ hm fm h
  have m2:=degJ hm fm f
  refine (natDegree_add_le _ _).trans (max_le (natDegree_mul_le.trans ?_)
-  (natDegree_mul_le.trans ?_))<;>omega
+  (natDegree_mul_le.trans ?_))<;>grind -ring
 theorem degL (an:A.natDegree≤ n) (bn:B.natDegree≤ n) :
-  (diffL h f A B).natDegree≤2*n+4*m ∧
+  (diffL h f A B).natDegree≤2*n+4*m∧
   (hasseL h f A B).natDegree≤3*n+6*m:=by
  have da:=(degD hm fm A).trans (Nat.add_le_add_left an _)
  have db:=(degD hm fm B).trans (Nat.add_le_add_left bn _)
@@ -1307,8 +1306,8 @@ theorem degL (an:A.natDegree≤ n) (bn:B.natDegree≤ n) :
  have dxh:=(degdx h).trans hm
  have ay:=(natDegree_derivative_le A).trans ((Nat.sub_le _ _).trans an)
  have by':=(natDegree_derivative_le B).trans ((Nat.sub_le _ _).trans bn)
- have ap:(A^2).natDegree≤2*n:=by rw[natDegree_pow];omega
- have bp:(B^2).natDegree≤2*n:=by rw[natDegree_pow];omega
+ have ap:(A^2).natDegree≤2*n:=by rw[natDegree_pow];grind -ring
+ have bp:(B^2).natDegree≤2*n:=by rw[natDegree_pow];grind -ring
  have t:(tailL h f A B).natDegree≤2*n+5*m:=by
   refine (natDegree_sub_le _ _).trans (max_le
    ((natDegree_add_le _ _).trans (max_le
@@ -1316,23 +1315,23 @@ theorem degL (an:A.natDegree≤ n) (bn:B.natDegree≤ n) :
      ((natDegree_mul_le.trans (Nat.add_le_add (natDegree_mul_le.trans (Nat.add_le_add ap dxh)) μ)).trans ?_)
      ((natDegree_mul_le.trans (Nat.add_le_add (natDegree_mul_le.trans (Nat.add_le_add an da)) μ)).trans ?_)))
     ((natDegree_mul_le.trans (Nat.add_le_add bn ja)).trans ?_)))
-   ((natDegree_mul_le.trans (Nat.add_le_add an jb)).trans ?_))<;>omega
+   ((natDegree_mul_le.trans (Nat.add_le_add an jb)).trans ?_))<;>grind -ring
  constructor
  ·refine (natDegree_sub_le _ _).trans (max_le
    ((natDegree_sub_le _ _).trans (max_le
     ((natDegree_mul_le.trans (Nat.add_le_add an db)).trans ?_)
     ((natDegree_mul_le.trans (Nat.add_le_add bn da)).trans ?_)))
-   ((natDegree_mul_le.trans (Nat.add_le_add ap μ)).trans ?_))<;>omega
+   ((natDegree_mul_le.trans (Nat.add_le_add ap μ)).trans ?_))<;>grind -ring
  ·have s:(B*B.derivative-A*B*J51 h f h-h*tailL h f A B).natDegree≤2*n+6*m:=by
    refine (natDegree_sub_le _ _).trans (max_le
     ((natDegree_sub_le _ _).trans (max_le
      ((natDegree_mul_le.trans (Nat.add_le_add bn by')).trans ?_)
      ((natDegree_mul_le.trans (Nat.add_le_add (natDegree_mul_le.trans (Nat.add_le_add an bn))
       (degJ hm fm h))).trans ?_)))
-    ((natDegree_mul_le.trans (Nat.add_le_add hm t)).trans ?_))<;>omega
+    ((natDegree_mul_le.trans (Nat.add_le_add hm t)).trans ?_))<;>grind -ring
   refine (natDegree_sub_le _ _).trans (max_le
    ((natDegree_mul_le.trans (Nat.add_le_add bp ay)).trans ?_)
-   ((natDegree_mul_le.trans (Nat.add_le_add an s)).trans ?_))<;>omega
+   ((natDegree_mul_le.trans (Nat.add_le_add an s)).trans ?_))<;>grind -ring
 end
 end
 section
@@ -1350,13 +1349,13 @@ theorem manyLinear {m n:ℕ} (p:Plane51 h f) (hn:h≠0)
  obtain ⟨B,A,c,rel,eq,ec⟩:=UniqueFactorizationMonoid.exists_reduced_factors' (h^3*F) C cn
  have ca:=mul_ne_zero_iff.mp (ec.symm ▸ cn:c*A≠0)
  rw[←ec,natDegree_mul ca.1 ca.2] at cc
- have ac:A.natDegree≤ n+3*m:=by omega
+ have ac:A.natDegree≤ n+3*m:=by grind -ring
  have bc:B.natDegree≤ n+3*m:=by
   by_cases bn:B=0
   ·simp[bn]
   have q:=natDegree_mul_le (p:=h^3) (q:=F)
   rw[←eq,natDegree_mul ca.1 bn,natDegree_pow] at q
-  omega
+  grind -ring
  obtain ⟨dl,hl⟩:=degL hm fm ac bc
  have dl':(c*diffL h f A B).natDegree< s.card:=by
   exact lt_of_le_of_lt natDegree_mul_le (by omega)
@@ -1385,7 +1384,7 @@ def syzygyZ (h f A B:BiPoly K):=h*(B*J51 h f A-A*J51 h f B+A^2*μ51 h f^2)
 include N in
 theorem squareCompat (p:Plane51 h f) (y:E)
   (dy:V(y) f=V(y) h*d.d1 y) (byZ:V(y) B=V(y) A*Z h d y^2) :
-  V(y) (h*skewX A B+f*skewY A B)=0 ∧
+  V(y) (h*skewX A B+f*skewY A B)=0∧
   V(y) (syzygyZ h f A B)=V(y) (skewY A B)*Z h d y:=by
  have zs:V(y) h*d.d1 (Z h d y)=V(y) (μ51 h f):=(evZ N p.hy p.fy y dy).1
  constructor
@@ -1430,7 +1429,7 @@ theorem flatRatio {n:ℕ} (an:A≠0)
   (root:∀ a:K[X],a.derivative=0 → ∃ z,a=z^2)
   (ay:skewY A B=0) (ax:skewX A B=0) (s:Finset E)
   (byZ:∀y∈s,V(y) B=V(y) A*Z h d y^2) :
-  ∃ C F:BiPoly K,C≠0∧C.natDegree≤ n∧F.natDegree≤ n ∧
+  ∃ C F:BiPoly K,C≠0∧C.natDegree≤ n∧F.natDegree≤ n∧
     ∀y∈s,V(y) F=V(y) C*Z h d y:=by
  obtain ⟨B',A',c,rel,rfl,rfl⟩:=UniqueFactorizationMonoid.exists_reduced_factors' B A an
  have ca:=mul_ne_zero_iff.mp an
@@ -1464,7 +1463,7 @@ theorem squareDrop {m n:ℕ} (p:Plane51 h f) (hn:h≠0)
   (s:Finset E) (many:2*n+m< s.card)
   (dy:∀y∈s,V(y) f=V(y) h*d.d1 y)
   (byZ:∀y∈s,V(y) B=V(y) A*Z h d y^2) :
-  ∃ C F:BiPoly K,C≠0∧C.natDegree≤2*n+9*m∧F.natDegree≤2*n+9*m ∧
+  ∃ C F:BiPoly K,C≠0∧C.natDegree≤2*n+9*m∧F.natDegree≤2*n+9*m∧
     ∀y∈s,V(y) F=V(y) C*Z h d y:=by
  have cmp (y:E) (ys:y∈s):=squareCompat N p y (dy y ys) (byZ y ys)
  by_cases sy:skewY A B=0
@@ -1479,7 +1478,7 @@ theorem squareDrop {m n:ℕ} (p:Plane51 h f) (hn:h≠0)
    have bd:(skewX A B).natDegree≤2*n:=by
     refine (natDegree_sub_le _ _).trans (max_le
      ((natDegree_mul_le.trans (Nat.add_le_add ac ((degdx B).trans bc))).trans ?_)
-     ((natDegree_mul_le.trans (Nat.add_le_add bc ((degdx A).trans ac))).trans ?_))<;>omega
+     ((natDegree_mul_le.trans (Nat.add_le_add bc ((degdx A).trans ac))).trans ?_))<;>grind -ring
    exact False.elim (sh (sep (lt_of_le_of_lt natDegree_mul_le (by omega)) ex))
   obtain ⟨C,F,cn,cc,fc,y⟩:=flatRatio an ac bc root sy sx s byZ
   exact ⟨C,F,cn,by omega,by omega,y⟩
@@ -1488,7 +1487,7 @@ theorem squareDrop {m n:ℕ} (p:Plane51 h f) (hn:h≠0)
   have db:=(natDegree_derivative_le B).trans ((Nat.sub_le _ _).trans bc)
   refine (natDegree_sub_le _ _).trans (max_le
    ((natDegree_mul_le.trans (Nat.add_le_add ac db)).trans ?_)
-   ((natDegree_mul_le.trans (Nat.add_le_add bc da)).trans ?_))<;>omega
+   ((natDegree_mul_le.trans (Nat.add_le_add bc da)).trans ?_))<;>grind -ring
  ·have ja:=degJ hm fm A
   have jb:=degJ hm fm B
   have ja':=natDegree_mul_le.trans (Nat.add_le_add bc ja)
@@ -1496,8 +1495,8 @@ theorem squareDrop {m n:ℕ} (p:Plane51 h f) (hn:h≠0)
   have μ:=degμ hm fm
   have q:(A^2*μ51 h f ^2).natDegree≤2*n+8*m:=by
    refine natDegree_mul_le.trans ?_
-   rw[natDegree_pow,natDegree_pow];omega
-  have r:(B*J51 h f A-A*J51 h f B).natDegree≤2*n+8*m :=
+   rw[natDegree_pow,natDegree_pow];grind -ring
+  have r:(B*J51 h f A-A*J51 h f B).natDegree≤2*n+8*m:=
    (natDegree_sub_le _ _).trans (max_le (ja'.trans (by omega)) (jb'.trans (by omega)))
   exact (natDegree_mul_le.trans (Nat.add_le_add hm
    ((natDegree_add_le _ _).trans (max_le r q)))).trans (by omega)
@@ -1508,7 +1507,7 @@ structure Recovered (d:Hasse E) (h f B g:BiPoly K) (n:ℕ) (s:Finset E):Prop whe
  rel:IsRelPrime B (g^2)
  bn:B.natDegree≤ n
  gn:2*g.natDegree≤ n
- track:∃ c:BiPoly K,c≠0∧c.natDegree≤ n ∧
+ track:∃ c:BiPoly K,c≠0∧c.natDegree≤ n∧
   ∀y∈s,V(y) c*V(y) B=V(y) c*V(y) g^2*Z h d y
 include N in
 theorem recover {m n:ℕ} (p:Plane51 h f) (hn:h≠0)
@@ -1522,7 +1521,7 @@ theorem recover {m n:ℕ} (p:Plane51 h f) (hn:h≠0)
   ∃ B g:BiPoly K,Recovered d h f B g (n+3*m) s:=by
  have hn3:=pow_ne_zero 3 hn
  have hc:(h^3*C).natDegree≤ n+3*m:=by
-  rw[natDegree_mul hn3 cn,natDegree_pow];omega
+  rw[natDegree_mul hn3 cn,natDegree_pow];grind -ring
  have job (y:E) (ys:y∈s):V(y) F=V(y) (h^3*C)*d.d2 y:=by
   rw[q y ys,Z,map_mul,map_pow];ring
  obtain ⟨B,g,c,ec,ef,rel,jet⟩:=manyLinear N p hn root hm fm (h^3*C) F
@@ -1536,13 +1535,13 @@ theorem recover {m n:ℕ} (p:Plane51 h f) (hn:h≠0)
   ·simp[bn]
   have q:=natDegree_mul_le (p:=h^3) (q:=F)
   rw[ef,natDegree_mul cn' bn,natDegree_pow] at q
-  omega
+  grind -ring
  ·intro y ys
   have e:=congrArg (V(y)) ec
   rw[map_mul,map_mul,map_pow,map_pow] at e
   rw[←map_mul,←ef,map_mul,map_pow,q y ys]
   linear_combination Z h d y*e
-def common (h:BiPoly K) (d:Hasse E) (s:Finset E) (A B C:BiPoly K) :=
+def common (h:BiPoly K) (d:Hasse E) (s:Finset E) (A B C:BiPoly K):=
  ∀y∈s,V(y) C=V(y) A*Z h d y ^2+V(y) B*Z h d y
 end
 section
@@ -1556,7 +1555,7 @@ structure Packet (K:Type) [Field K] (M: Type) [AddCommGroup M] [Module K M]
 namespace Packet
 variable {k:ℕ} (p:Packet K M k)
 omit [CharP K 2] [FiniteDimensional K M] in
-def obs (p:Packet K M k) : M→ₗ[K] (Fin k→ K) :=
+def obs (p:Packet K M k) : M→ₗ[K] (Fin k→ K):=
  LinearMap.pi (fun i:Fin k=>(lcoeff K (2*i.val)).comp p.pull)
 omit [FiniteDimensional K M] in
 theorem zero {u:M} (hu:p.obs u=0):p.pull u=0:=by
@@ -1580,7 +1579,6 @@ end
 end ProximityPrize.SubmissionBinaryLower.Darboux51
 end
 end UnitBlockDarbouxRank51
-
 section UnitBlockDarbouxChart51
 section
 namespace ProximityPrize.SubmissionBinaryLower.Darboux51
@@ -1609,9 +1607,9 @@ structure Block (K:Type) [Field K] where
  top:BiPoly K
 namespace Block
 variable {s:Finset (FractionRing K[X])} {C:BiPoly K} {n i j:ℕ} (p:Block K)
-def holds (p:Block K) (h:BiPoly K) (d:Hasse E) (s:Finset E) :=
+def holds (p:Block K) (h:BiPoly K) (d:Hasse E) (s:Finset E):=
  ∀ y∈s,V(y) p.e=V(y) p.mid*Z h d y^4+V(y) p.top*Z h d y^8
-def cap (p:Block K) (n:ℕ) :=
+def cap (p:Block K) (n:ℕ):=
  p.mid.natDegree≤ n∧p.e.natDegree≤ n∧p.top.natDegree≤ n
 omit [CharP K 2] in
 theorem dm {u v:BiPoly K} (hu:u.natDegree≤ i) (hv:v.natDegree≤ j) :
@@ -1632,7 +1630,7 @@ variable {s:Finset (FractionRing K[X])} {n m k j i l:ℕ}
 theorem oneRankWitness (r:Finset E) (q:∀y:E,y∈r→ Packet K M k)
   (room:r.card*k< finrank K M) :
   ∃u:M,u≠0∧∀y:E,∀hy:y∈r,(q y hy).pull u=0:=by
- let R : M→ₗ[K] ((y:r)→ Fin k→ K) := LinearMap.pi (fun y:r=>(q y.val y.prop).obs)
+ let R : M→ₗ[K] ((y:r)→ Fin k→ K):=LinearMap.pi (fun y:r=>(q y.val y.prop).obs)
  have f:finrank K ((y:r)→ Fin k→ K)=r.card*k:=by
   simp[Module.finrank_pi_fintype]
  have low:R.ker≠⊥:=LinearMap.ker_ne_bot_of_finrank_lt (f.trans_lt room)
@@ -1687,7 +1685,7 @@ theorem packValue {k:ℕ} (z:E) (zn:z≠0)
  choose G ht eq using cap
  have inj:=IsFractionRing.injective K[X] E
  let L : M→ₗ[K] K[X]:={
-  toFun :=G
+  toFun:=G
   map_add':=by
    intro a b
    apply inj
@@ -1714,7 +1712,7 @@ theorem packetValue {k:ℕ} (kp:0< k) (B:M→ E)
   (add:∀u v,B (u+v)=B u+B v) (sm:∀(a:K) u,B (a•u)=φ (C a)*B u)
   (df:∀u,d.d1 (B u)=0)
   (P T:K[X]) (pn:P≠0) (tn:T≠0)
-  (cap:∀u,∃G:K[X],G.natDegree<2*(k+T.natDegree)∧T^2∣G ∧
+  (cap:∀u,∃G:K[X],G.natDegree<2*(k+T.natDegree)∧T^2∣G∧
     φ G=φ P^2*B u) :
   ∃ q:Packet K M k,∀u,q.pull u=0→ B u=0:=by
  have inj:=IsFractionRing.injective K[X] E
@@ -1728,14 +1726,14 @@ theorem packetValue {k:ℕ} (kp:0< k) (B:M→ E)
    rw[hn,mul_zero,map_zero] at e
    have z:B u=0:=(mul_eq_zero.mp e.symm).resolve_left (pow_ne_zero 2 pp)
    refine ⟨0,?_,by rw[map_zero,z,mul_zero]⟩
-   rw[natDegree_zero];omega
+   rw[natDegree_zero];grind -ring
   rw[natDegree_mul (pow_ne_zero 2 tn) hn,natDegree_pow] at ht
   refine ⟨H,by omega,?_⟩
   rw[map_mul,map_pow] at eq
   rw[div_pow,div_mul_eq_mul_div,eq_div_iff (pow_ne_zero 2 tt),mul_comm]
   exact eq
-def paid {M:Type} (k:ℕ) (Q:M→ FractionRing K[X]) :=
- ∃P T:K[X],P≠0∧T≠0∧∀u,∃G:K[X],G.natDegree<2*(k+T.natDegree) ∧
+def paid {M:Type} (k:ℕ) (Q:M→ FractionRing K[X]):=
+ ∃P T:K[X],P≠0∧T≠0∧∀u,∃G:K[X],G.natDegree<2*(k+T.natDegree)∧
   T^2∣G∧φ G=φ P^2*Q u
 include N in
 theorem packetPair {k:ℕ} (kp:0< k) (y z:E)
@@ -1780,7 +1778,7 @@ structure Five60 (K:Type) [Field K] (M:Type) [AddCommGroup M] [Module K M] where
  top : M→ₗ[K] BiPoly K
 namespace Five60
 variable (F:Five60 K M)
-def shift (S:BiPoly K) (u:M):Block K :=
+def shift (S:BiPoly K) (u:M):Block K:=
  ⟨F.mid u,F.e u+F.mid u*S^4+F.top u*S^8,F.top u⟩
 def out (y X:E) (u:M):=V(y) (F.mid u)*X^4+V(y) (F.e u)+V(y) (F.top u)*X^8
 def four (y:E) (u:M):=V(y) (F.mid u)
@@ -1798,8 +1796,8 @@ theorem ok (u:M) (q:∀y∈s,F.out y (value51 h f d y) u=0) :
  rw[show (z+S)^4=z^4+S^4 by rw[show (4:ℕ)=2^2 by decide,add_pow_char_pow],
     show (z+S)^8=z^8+S^8 by rw[show (8:ℕ)=2^3 by decide,add_pow_char_pow]] at e
  linear_combination e-(m*z^4+t*z^8)*CharTwo.two_eq_zero (R:=E)
-def faithful := ∀u,F.mid u=0→ F.e u=0→ F.top u=0→ u=0
-def flat (h f:BiPoly K) := ∀u,D51 h f (F.mid u)=0
+def faithful:=∀u,F.mid u=0→ F.e u=0→ F.top u=0→ u=0
+def flat (h f:BiPoly K):=∀u,D51 h f (F.mid u)=0
 omit [CharP K 2] [FiniteDimensional K M] in
 theorem shiftInj (S:BiPoly K) (inj:F.faithful) (u:M)
   (m:(F.shift S u).mid=0) (e:(F.shift S u).e=0) (t:(F.shift S u).top=0):u=0:=by
@@ -1811,7 +1809,7 @@ end Five60
 end
 namespace Grove
 section
-def Budget (K:Type) [Field K] {M:Type} [AddCommGroup M] [Module K M] (n:ℕ) (P:M→ Prop) :=
+def Budget (K:Type) [Field K] {M:Type} [AddCommGroup M] [Module K M] (n:ℕ) (P:M→ Prop):=
  ∃ U:Submodule K M,finrank K M≤ finrank K U+n∧∀ u∈U,P u
 namespace Budget
 variable {i j:ℕ} {P Q:M→ Prop}
@@ -1834,7 +1832,7 @@ omit [CharP K 2] in
 theorem all {I:Type} {p:I→ M→ Prop} {n:I→ℕ} (s:Finset I) (h:∀i∈s,Budget K (n i) (p i)) :
   Budget K (∑i∈s,n i) (fun u=>∀i∈s,p i u):=by
  induction s using Finset.induction_on with
- | empty => rw[Finset.sum_empty]; exact free (by simp)
+ | empty => rw[Finset.sum_empty];exact free (by simp)
  | @insert i s hi ih =>
   rw[Finset.sum_insert hi]
   refine ((h i (Finset.mem_insert_self _ _)).add (ih (fun j hj=>h j (Finset.mem_insert_of_mem hj)))).map ?_
@@ -1865,11 +1863,11 @@ theorem triEq (d:ℕ):(∑i∈Finset.range d,(d-i))=tri d:=by
    ring
  unfold tri
  rw[mul_add,mul_one]
- omega
+ grind -ring
 end
 section
 def chart (P:K[X]) (k:ℕ) : BiPoly K→ₗ[K] BiPoly K where
- toFun :=fun A=>A.comp (C P+C (X^k)*X)
+ toFun:=fun A=>A.comp (C P+C (X^k)*X)
  map_add':=fun _ _=>add_comp
  map_smul':=fun a b=>smul_comp a b _
 omit [CharP K 2] in
@@ -1920,7 +1918,6 @@ end
 end ProximityPrize.SubmissionBinaryLower.Darboux51
 end
 end UnitBlockDarbouxChart51
-
 section UnitBlockDarbouxMotionLayout51
 section
 namespace ProximityPrize.SubmissionBinaryLower.Darboux51
@@ -2044,7 +2041,7 @@ def scale (A:BiPoly K) (q:lane K M):lane K M where
  map_smul':=by
   intro a u
   rw[map_smul,mulScalar,RingHom.id_apply,mulScalar,mul_left_comm]
-def square (q:lane K M):= ∀u:M,∃A:BiPoly K,q u=A^2
+def square (q:lane K M):=∀u:M,∃A:BiPoly K,q u=A^2
 omit [FiniteDimensional K M] in
 theorem square.add {q t:lane K M} (h:square q) (e:square t):square (q+t):=by
  intro u
@@ -2065,7 +2062,7 @@ def second (F:Box K M) (W:BiPoly K):Box K M:=
 def first (F:Box K M) (G:BiPoly K):Box K M:=
  fun i j=> ![F 0 j+scale (G^4) (F 1 j)+scale (G^8) (F 2 j),F 1 j,F 2 j] i
 def center (F:Box K M) (G W:BiPoly K):=first (second F W) G
-def smooth (F:Box K M):= ∀i j,square (F i j)
+def smooth (F:Box K M):=∀i j,square (F i j)
 variable {F:Box K M}
 omit [FiniteDimensional K M] in
 theorem smooth.second (a:smooth F) (e:∃W:BiPoly K,A=W^2):smooth (Grove.second F A):=by
@@ -2208,7 +2205,7 @@ theorem forest {I:Type} (s:Finset I) (p q:I→ Stamp K) (F:Box K M) (sm:smooth F
   | zero=>
    intro i hi le
    have:=(link i hi).step
-   omega
+   grind -ring
   | succ n ih=>
    intro i hi le
    apply hu i hi
@@ -2369,7 +2366,7 @@ theorem turn_deg:(turn r μ n w A).natDegree≤2*n:=by
  rw[← map_mul]
  refine (natDegree_C_mul_le _ _).trans ?_
  simp only[natDegree_pow,natDegree_X_add_C,mul_one]
- omega
+ grind -ring
 theorem turn_flat (xd:dXBi A=0):
   dXBi (turn r μ n w A)=0∧(turn r μ n w A).derivative=0:=by
  let p:=fun l:ℕ=> C (A.coeff (2*l))*C (r^(2*(w-l)))*(X+C μ)^(2*l)
@@ -2447,7 +2444,7 @@ theorem Travel51.clear (n M j k L i:ℕ) (A:BiPoly K) (hi:i≤ j)
   {t:K[X]} (tb:t∣b)
   (pd:∀l≤n,t^(2*(50-(n-l)))∣A.coeff (2*l))
   (pay:price D ws R W n M j k L A):
-  ∃ G:K[X],t^(2*50)∣G ∧
+  ∃ G:K[X],t^(2*50)∣G∧
    φ G*(φ r)^(2*(M-6*i))=(φ b)^(2*(M-8*i))*V(y) (turn r μ n (M-6*j-2*k) A) *
     V(y) (R51 h f)^k*(value51 h f d y)^(j-i):=by
  let T:=fun l:ℕ=> A.coeff (2*l)*u.a^(2*l)*b^(2*(M-l-3*k-8*j))*u.e^k*u.g^(j-i)
@@ -2456,7 +2453,7 @@ theorem Travel51.clear (n M j k L i:ℕ) (A:BiPoly K) (hi:i≤ j)
   intro l hl
   have le:=Nat.le_of_lt_succ (Finset.mem_range.mp hl)
   have m:=pay.1
-  have o:2*50≤2*(50-(n-l))+2*(M-l-3*k-8*j):=by omega
+  have o:2*50≤2*(50-(n-l))+2*(M-l-3*k-8*j):=by grind -ring
   apply (pow_dvd_pow t o).trans
   rw[pow_add]
   exact dvd_mul_of_dvd_left (dvd_mul_of_dvd_left (mul_dvd_mul
@@ -2467,8 +2464,8 @@ theorem Travel51.clear (n M j k L i:ℕ) (A:BiPoly K) (hi:i≤ j)
   intro l hl
   have m:=pay.1
   have le:=Nat.le_of_lt_succ (Finset.mem_range.mp hl)
-  have rdot:2*(M-6*i)=2*l+4*k+12*(j-i)+2*(M-6*j-2*k-l):=by omega
-  have bdot:2*(M-8*i)=2*l+6*k+16*(j-i)+2*(M-l-3*k-8*j):=by omega
+  have rdot:2*(M-6*i)=2*l+4*k+12*(j-i)+2*(M-6*j-2*k-l):=by grind -ring
+  have bdot:2*(M-8*i)=2*l+6*k+16*(j-i)+2*(M-l-3*k-8*j):=by grind -ring
   rw[rdot,bdot]
   simp only[pow_add]
   calc
@@ -2528,8 +2525,8 @@ private theorem total {n D p:ℕ} (h:n*D≤ p):
   intro l hl
   exact Nat.sub_add_cancel ((Nat.mul_le_mul_right _ (Nat.le_of_lt_succ l.isLt)).trans (Nat.le_succ_of_le h))
  rw[←Finset.sum_mul,Fin.sum_univ_eq_sum_range (fun l:ℕ=>l),Finset.sum_range_id,Nat.add_sub_cancel] at eq
- omega
-def count:= ∑ j,∑ k,((b.n j k+1)*(b.P j k+1)-((b.n j k+1)*b.n j k/2)*(b.ws-2*b.D))
+ grind -ring
+def count:=∑ j,∑ k,((b.n j k+1)*(b.P j k+1)-((b.n j k+1)*b.n j k/2)*(b.ws-2*b.D))
 omit [CharP K 2] in
 theorem dim:Module.finrank K (b.space K)=b.count:=by
  unfold space count
@@ -2545,7 +2542,7 @@ theorem dim:Module.finrank K (b.space K)=b.count:=by
 end Layout
 section
 variable {R:Type} [CommRing R] {n:ℕ}
-def stream (a:Fin n→ R):R[X]:= ∑i,C (a i)*X^(2*i.val)
+def stream (a:Fin n→ R):R[X]:=∑i,C (a i)*X^(2*i.val)
 theorem stream_coeff (a:Fin n→ R) (i:Fin n):(stream a).coeff (2*i.val)=a i:=by
  rw[stream,finsetSum_coeff,Finset.sum_eq_single_of_mem i (Finset.mem_univ _),
    coeff_C_mul_X_pow,if_pos rfl]
@@ -2610,10 +2607,10 @@ theorem base_price:price b.D b.ws b.R b.W (b.n j k) b.M (4*j.val) k.val b.L (b.b
  have m:=b.wide
  change _≤2*(b.P j k+1-l*(b.ws-2*b.D)-1) at deg
  rw[Nat.sub_sub,Nat.add_sub_add_right] at deg
- have s1:l≤ b.M:=by omega
- have s2:3*k.val≤ b.M-l:=by omega
- have s3:8*(4*j.val)≤ b.M-l-3*k.val:=by omega
- have s4:b.D≤ b.ws:=by omega
+ have s1:l≤ b.M:=by grind -ring
+ have s2:3*k.val≤ b.M-l:=by grind -ring
+ have s3:8*(4*j.val)≤ b.M-l-3*k.val:=by grind -ring
+ have s4:b.D≤ b.ws:=by grind -ring
  zify [hd.trans hi,m,s4,s1,s2,s3] at deg p ⊢
  linear_combination deg+p
 def pol (b:Layout) (r μ:K[X]) (j:Fin 3) (k:Fin 2):b.space K→ₗ[K] BiPoly K:=
@@ -2652,7 +2649,6 @@ end
 end ProximityPrize.SubmissionBinaryLower.Darboux51
 end
 end UnitBlockDarbouxMotionLayout51
-
 section UnitBlockDarbouxOrdersValue51
 section
 namespace ProximityPrize.SubmissionBinaryLower.Darboux51
@@ -2741,7 +2737,7 @@ theorem liftRat_map (a:K[X]):liftRat K L (φ a)=ψ (μ a):=
  by
   unfold liftRat
   exact IsFractionRing.lift_algebraMap (K:=FractionRing K[X]) (g:=(ψ).comp μ) (by intro a b h;exact Polynomial.map_injective _ (algebraMap K L).injective ((IsFractionRing.injective L[X] (FractionRing L[X])) h)) a
-def shadow (p:L→ₗ[K]K) (a:L[X]):= ∑i∈a.support,monomial i (p (a.coeff i))
+def shadow (p:L→ₗ[K]K) (a:L[X]):=∑i∈a.support,monomial i (p (a.coeff i))
 variable (p:L→ₗ[K]K)
 omit [CharP K 2] in
 theorem shadow_coeff (a:L[X]) (i:ℕ):(shadow p a).coeff i=p (a.coeff i):=by
@@ -2848,7 +2844,7 @@ theorem mapS (h f:BiPoly K):(S51 h f).map μ=S51 (h.map μ) (f.map μ):=by
 variable [CharP L 2] {dL:Hasse (FractionRing L[X])} (NL:Native (F:=L) dL)
 include N NL
 theorem liftRat_d12 (y:E):
-  liftRat K L (d.d1 y)=dL.d1 (liftRat K L y) ∧
+  liftRat K L (d.d1 y)=dL.d1 (liftRat K L y)∧
   liftRat K L (d.d2 y)=dL.d2 (liftRat K L y):=by
  obtain ⟨a,b,bn,e⟩:=IsFractionRing.div_surjective K[X] y
  have n:φ b≠0:=(_root_.map_ne_zero_iff _ (IsFractionRing.injective K[X] E)).mpr
@@ -2905,7 +2901,7 @@ def Padded (q:Layout) (t:K[X]) (a:q.space K):Prop:=
  ∀(j:Fin 3) (k:Fin 2) (l:ℕ),l≤q.n j k→
   t^(2*(50-(q.n j k-l)))∣(q.base j k a).coeff (2*l)
 def Bounded (q:Layout) (r b t:K[X]) (i:ℕ) (v:E):Prop:=
- ∃G:K[X],t^(2*50)∣G ∧
+ ∃G:K[X],t^(2*50)∣G∧
   φ G*φ r^(2*(q.M-24*i))=φ b^(2*(q.M-32*i))*v
 variable {q:Layout} {r b t:K[X]} {i:ℕ}
 omit [CharP K 2] in
@@ -3005,7 +3001,7 @@ theorem across_combined (j:Fin 3):
   simpa only [combined,LinearMap.coe_mk,AddHom.coe_mk,map_add,map_mul] using s
 def constraints (q:Layout) (h f:BiPoly K) (r m b T₀ T₁:K[X]) (y z:E) (a:q.space K):=
  let F:=q.family h f r m
- Contact r b T₀ q.M q.M (F.out y z a) ∧
+ Contact r b T₀ q.M q.M (F.out y z a)∧
  Contact r b T₁ (q.M-24) (q.M-32) (F.four y a)
 variable (b T₀ T₁:K[X])
 end Layout
@@ -3230,7 +3226,6 @@ end
 end ProximityPrize.SubmissionBinaryLower.Darboux51
 end
 end UnitBlockDarbouxOrdersValue51
-
 section UnitBlockDarbouxTiltPeak51
 section
 namespace ProximityPrize.SubmissionBinaryLower.Darboux51
@@ -3264,10 +3259,10 @@ structure Garden (K:Type) [Field K] (I:Type) where
  sq: ∃W:BiPoly K,H=W^2
 namespace Garden
 variable {I:Type} (p:Garden K I)
-def cost:= ∑i∈p.rows,(p.prev i).charge (p.node i)
+def cost:=∑i∈p.rows,(p.prev i).charge (p.node i)
 def serves (R:BiPoly K) (y z:E) (m t:ℕ):=
  ∃i∈p.rows,let s:=p.node i
-  s.mass=m∧s.t=t∧high s.depth (y-φ s.P) ∧
+  s.mass=m∧s.t=t∧high s.depth (y-φ s.P)∧
   high (2*s.r) (V(y) R+V(y) s.W)∧high (2*s.t) (z+V(y) (p.H*R)+V(y) s.G)
 theorem reserve (F:Box K M) (sm:smooth F) (R:BiPoly K):
   Budget K p.cost (fun u=>∀(y z:E) (m t:ℕ),p.serves R y z m t→
@@ -3509,7 +3504,7 @@ theorem alignHigh (a:high m u) (b:high (2*r) v) (mode:Bool):
 include N in
 theorem credits (p:Plane51 h f) (dy:V(y) f=V(y) h*d.d1 y) (mode:Bool) (W:BiPoly K)
   (a:high m (V(y) h)) (b:high (m+k) (V(y) (R51 h f)+V(y) (W^2))):
-  high (2*rRate k m) (V(y) (R51 h f)+V(y) (W^2)) ∧
+  high (2*rRate k m) (V(y) (R51 h f)+V(y) (W^2))∧
   high (2*tRate mode m (rRate k m))
    (value51 h f d y+V(y) (tiltAt mode h*R51 h f)+V(y) (shiftAt mode h f W)):=by
  have v:=high.even N b (by rw[map_add,evFirst N p _ dy,map_pow,d.sq1,add_zero])
@@ -3731,7 +3726,7 @@ theorem Gauge.exchange (g:Gauge h f P k m) (p:Plane51 h f) (X₀ X₁:BiPoly K)
  exact v.squareCut
 theorem Gauge.spin (g:Gauge h f P k m) (p:Plane51 h f) (W:BiPoly K)
   (e:correction h f P=W^2):
-  C (X^(m+k))∣rot (chart P k (R51 h f)) ∧
+  C (X^(m+k))∣rot (chart P k (R51 h f))∧
     ((m+k)%2=0→ C (X^(m+k+1))∣rot (chart P k (R51 h f))):=by
  have v:=g.samefix p W e
  have d:=rotVal v
@@ -3794,7 +3789,7 @@ theorem rotRateEven (a:C (X^m)∣A) (z:m%2=0):
  rw[CharTwo.natCast_eq_mod,z,Nat.cast_zero,zero_mul,sub_zero] at v
  exact v
 theorem coeffRate (mode:Bool) (ah:C (X^m)∣h) (aa:C (X^r)∣A):
-  C (X^(m+r))∣part mode h A ∧
+  C (X^(m+r))∣part mode h A∧
    (evenRate mode m r→ C (X^(m+r+1))∣part mode h A):=by
  cases mode
  ·exact ⟨rotVal (combine ah aa),fun e=>rotRateEven (combine ah aa) e⟩
@@ -3820,10 +3815,10 @@ theorem Gauge.shield (g:Gauge h f P k m) (p:Plane51 h f) (W:BiPoly K)
     exact dvd_add (u.2 q) (grow (combine (t.2 z) v) (by omega))
    apply order.weaken (kick 1 (m+r+1) _ h0)
    unfold r tRate
-   split_ifs<;>omega
+   split_ifs<;>grind -ring
   apply low.weaken
   unfold r evenRate tRate at *
-  split_ifs at *<;>omega
+  split_ifs at *<;>grind -ring
  rw[tStep,ite_eq_right z]
  exact low
 end
@@ -3866,7 +3861,7 @@ theorem attach (p₀:Plane51 h f) (mode:Bool) (m n:ℕ)
 include N in
 theorem marks (p₀:Plane51 h f) (mode:Bool) (y:E)
   (dy:V(y) f=V(y) h*d.d1 y) (hy:high p.depth (y-φ p.P)):
-  high (2*rRate p.depth p.height) (V(y) (R51 h f)+V(y) (p.W^2)) ∧
+  high (2*rRate p.depth p.height) (V(y) (R51 h f)+V(y) (p.W^2))∧
   high (2*tStep mode p.depth p.height)
    (value51 h f d y+V(y) (tiltAt mode h*R51 h f)+V(y) (shiftAt mode h f p.W)):=by
  have a:=high.chartOrder p.good.a hy
@@ -3875,7 +3870,7 @@ theorem marks (p₀:Plane51 h f) (mode:Bool) (y:E)
  have c:=credits N p₀ dy mode p.W a b
  refine ⟨c.1,c.2.down ?_⟩
  unfold tStep tRate
- split_ifs<;>omega
+ split_ifs<;>grind -ring
 end Patch
 def empty (K:Type) [Field K]:Stamp K where
  P:=0

@@ -53,7 +53,6 @@ structure Info (j d B l e yy:ℤ):Prop where
  odd:e%2=1→1≤B+l
 variable {j d B l e yy D:ℤ} (h:Info j d B l e yy)
 include h
--- The selected row is charged in addition to the common column orders.
 set_option maxHeartbeats 4200000 in
 theorem low68 (small:j≤1+e)
  (n u t:ℤ) (an:yy≤n) (nd:2*d+7*yy≤4*n+B)
@@ -151,7 +150,6 @@ theorem four (low:j≤1+e→4*d+18*yy≤4*D+2*B)
   ·have:=bo (by omega);omega
   omega
  omega
-
 end Cut60
 namespace Cut60
 theorem four73 {j d B l e y b Q A D:ℤ} (h:Info j d B l e y)
@@ -166,7 +164,7 @@ theorem four73 {j d B l e y b Q A D:ℤ} (h:Info j d B l e y)
  obtain ⟨⟨_,_,_,_⟩,_,pos,even,odd⟩:=h
  have yy:y≤1:=by by_cases hy:0<y;exact (pos hy).1.le;omega
  have eq:(e+2)/4=(e-4*n+2)/4+n:=by omega
- have r:3*y≤e-4*n ∧ e-4*n≤3*y+3:=by omega
+ have r:3*y≤e-4*n∧e-4*n≤3*y+3:=by omega
  have nn:0≤n:=by omega
  have hn':3*y≤e-4*n:=r.1
  have mh:0≤(e-4*n+2)/4:=by omega
@@ -184,7 +182,7 @@ theorem four73 {j d B l e y b Q A D:ℤ} (h:Info j d B l e y)
     omega
    omega
   linarith only [cap,a,q]
- have save:4*j+14*y≤14*l+7*e-8*n+16*((e-4*n+2)/4) ∨ (e=1∧j=2∧l=0):=by
+ have save:4*j+14*y≤14*l+7*e-8*n+16*((e-4*n+2)/4)∨(e=1∧j=2∧l=0):=by
   clear * - bn r nn yy even copy
   have yl:=copy.nn.2.2
   by_cases a:y=1
@@ -196,7 +194,6 @@ theorem four73 {j d B l e y b Q A D:ℤ} (h:Info j d B l e y)
  ·omega
  have:=odd (by omega)
  omega
-
 theorem global73 {t B j d o β m w k l v:ℤ}
  (h:Measure t B j d o β m w k l v)
  (wr:1000*k+275*l≤315140000+1200*v)
@@ -235,9 +232,6 @@ theorem common_order68 (y:AbRow g p z) (i:K→+*F) (x:F):
  have va:=va0 (pow_ne_zero _ y.an)
  rw[vpow i x y.an] at va
  constructor<;>intro _<;>unfold k<;>omega
-
-/-- In the fourth-power identity, differentiating the product on
-the right preserves all but one order of E in the projected row. -/
 theorem project68 (y:AbRow g p z) (i:K→+*F) (x:F):
  At4 i x (y.A*p.dd g z+y.β*p.FF z) (v4 i x g.t+(v4 i x y.E+2)/4):=by
  let L:=y.A*p.dd g z+y.β*p.FF z
@@ -263,7 +257,6 @@ theorem project68 (y:AbRow g p z) (i:K→+*F) (x:F):
  have n:=left (mul_ne_zero (C_ne_zero.mpr y.w.mn) (pow_ne_zero 4 ln))
  rw[vmul i x (C_ne_zero.mpr y.w.mn) (pow_ne_zero 4 ln),vconst,vpow i x ln] at n
  omega
-
 variable (y:AbRow g p z) (i:K→+*F) (x:F)
 theorem high60 (hi:1+v4 i x y.E<v4 i x y.J) {m:ℤ}
  (fm:At4 i x (p.FF z) m) (dm:At4 i x (p.dd g z) m):
@@ -303,8 +296,6 @@ theorem high64 (hi:1+v4 i x y.E<v4 i x y.J) {M:K[X]} (mn:M≠0)
 :
   2*v4 i x y.J+4*v4 i x y.Δ+v4 i x (loc (Twin.triple49 y.D))≤
    4*v4 i x M+v4 i x (f.b z)+2*v4 i x y.E+3*v4 i x r.l:=by
- -- Keep one order from a at each triple site. The other summand
- -- has four spare orders there since M vanishes as well.
  let m:=v4 i x g.t-v4 i x M
  have fm:At4 i x (p.FF z) m:=by
   intro n
@@ -355,7 +346,6 @@ theorem high64 (hi:1+v4 i x y.E<v4 i x y.J) {M:K[X]} (mn:M≠0)
  unfold L at b
  unfold u at *
  omega
--- The pivot construction supplies a local order instead of a polynomial.
 theorem high67 (hi:1+v4 i x y.E<v4 i x y.J) {m:ℤ}
  (fm:At4 i x (p.FF z) m) (dm:At4 i x (p.dd g z) m)
  (reserve:v4 i x (loc (Twin.triple49 y.D))≤max 0 (v4 i x g.t-m)):
@@ -465,7 +455,6 @@ private theorem fourMoving69 {a b L e j d r D w A H M:ℤ}
   by_cases ht:2*a+4*w≤4*D <;> omega
  have p:2*a≤4*D+2:=by omega
  by_cases he:j=e <;> omega
-
 theorem moving69 (nt:v4 i x g.t=0) (nm:v4 i x Ndom=0) (fn:p.FF z≠0)
  {D:ℤ} (row:min (v4 i x y.A) (v4 i x y.β)≤D)
  (ready:0<v4 i x (p.FF z)→v4 i x y.A≤v4 i x y.β):
@@ -555,7 +544,7 @@ namespace Batch
 variable (b:Batch g p i) {z:K}
 def Ready60 (z:K):Prop:=∀x:F,v4 i x b.T=0→0<v4 i x (p.FF z)→v4 i x (b.A z)≤v4 i x (b.β z)
 theorem external60 (hz:z∈b.W) (x:F) (ht:v4 i x b.T=0):
- v4 i x Ndom=0∧v4 i x g.t=0∧v4 i x (loc (Twin.triple49 (b.row z hz).D))=0 ∧
+ v4 i x Ndom=0∧v4 i x g.t=0∧v4 i x (loc (Twin.triple49 (b.row z hz).D))=0∧
  v4 i x (p.FF z)≤v4 i x (p.BB z):=by
  have n:=p.fn g _ b.hy
  have f0:=vnn i x (p.FF b.y)
@@ -568,15 +557,11 @@ theorem external60 (hz:z∈b.W) (x:F) (ht:v4 i x b.T=0):
  have h:=(b.triple_score50 hz x).1
  have m:=vnn i x (loc (Twin.triple49 (b.row z hz).D))
  omega
--- The same b valuation makes the parities of E agree throughout the family.
-
-
-
 theorem cheap60 (hz:z∈b.W):
  let y:=b.row z hz
  let d:ℤ:=(denominator (y.D.gj 2)).natDegree
  let c:ℤ:=(Twin.core47 (f.a z)).natDegree
- c+d≤(b.κ:ℤ)-r.l.natDegree ∧
+ c+d≤(b.κ:ℤ)-r.l.natDegree∧
  1000000*((b.κ:ℤ)-r.l.natDegree)+1189100*(r.l.natDegree:ℤ)-1098466*(y.D.n3:ℤ)-78933*d<291089000000:=by
  intro y d c
  have un:=y.unpaid
@@ -594,7 +579,7 @@ theorem cheap60 (hz:z∈b.W):
 theorem cheap63 (hz:z∈b.W):
  let y:=b.row z hz
  let d:ℤ:=(denominator (y.D.gj 2)).natDegree
- (b.κ:ℤ)-r.l.natDegree-d+2097166+8*y.D.n3≤7*(b.κ:ℤ)+r.l.natDegree ∧
+ (b.κ:ℤ)-r.l.natDegree-d+2097166+8*y.D.n3≤7*(b.κ:ℤ)+r.l.natDegree∧
  1000000*((b.κ:ℤ)-r.l.natDegree)+1175133*(r.l.natDegree:ℤ)-1103560*(y.D.n3:ℤ)-85519*d<288293000000:=by
  intro y d
  have same:cost y.D+r.l.natDegree=b.κ:=b.sameκ z hz
@@ -627,7 +612,7 @@ def Shape (R:Six) (d:Bool):Prop:=∀j,real60 j d→∃z∈b.W,R j=pt (b.A z) (b.
 theorem amounts60 (hz:z∈b.W) (x:F) (ht:0<v4 i x b.T):
  let y:=b.row z hz
  let u:=v4 i x (loc (Twin.triple49 y.D))
- ∃n:ℤ,u≤n∧2*v4 i x y.Δ+5*u≤4*n+v4 i x b.B ∧
+ ∃n:ℤ,u≤n∧2*v4 i x y.Δ+5*u≤4*n+v4 i x b.B∧
   ∀z∈b.W,At4 i x (b.A z) n∧At4 i x (b.β z) u:=by
  intro y u
  let n:=max u ((2*v4 i x y.Δ+5*u-v4 i x b.B+3)/4)
@@ -637,7 +622,7 @@ theorem amounts60 (hz:z∈b.W) (x:F) (ht:0<v4 i x b.T):
  change 2*v4 i x y.Δ+5*u≤_ at e
  by_cases t:0<u
  ·have h:=b.triple_row53 hz hw x t
-  have:= (Twin.vtriple49 i x t).2
+  have:=(Twin.vtriple49 i x t).2
   change u=1 at this
   constructor<;>intro nz<;>unfold n at *<;>omega
  have a:=vnn i x (b.A w)
@@ -647,8 +632,8 @@ theorem low60 (hz:z∈b.W) (x:F) (ht:0<v4 i x b.T)
  {d:Bool} {R:Six} (fit:b.Shape R d) (dn:R.det≠0):
  let y:=b.row z hz
  let u:=v4 i x (loc (Twin.triple49 y.D))
- 5*u≤v4 i x R.det ∧
- (d=false→6*v4 i x y.Δ+27*u≤4*v4 i x R.det+3*v4 i x b.B) ∧
+ 5*u≤v4 i x R.det∧
+ (d=false→6*v4 i x y.Δ+27*u≤4*v4 i x R.det+3*v4 i x b.B)∧
  4*v4 i x y.Δ+18*u≤4*v4 i x R.det+2*v4 i x b.B:=by
  intro y u
  obtain ⟨n,un,c,e⟩:=b.amounts60 hz x ht
@@ -685,13 +670,11 @@ theorem due60 {z:K} (hz:z∈b.W):
  ·convert dvd_mul_of_dvd_left t (C (z^q)) using 1
   simp[R,pt,dotProduct,Fin.sum_univ_succ,right6,dual60,Parts.dd,Parts.FF,Parts.BB,part,Square.hz,-map_pow]
   ring
--- The common Wronskian order costs two additional orders at
--- triple sites. The selected row also retains its own E order.
 theorem along68 {z w:K} (hz:z∈b.W) (hw:w∈b.W) (x:F) (ht:0<v4 i x b.T):
  let y:=b.row z hz
  let r₀:=v4 i x (loc (Twin.triple49 y.D))
  2*v4 i x y.Δ+4*r₀+v4 i x r.l+v4 i x (b.row w hw).E ≤
-   4*v4 i x (b.A w)+v4 i x b.B ∧ 3*r₀≤v4 i x (b.row w hw).E:=by
+   4*v4 i x (b.A w)+v4 i x b.B∧3*r₀≤v4 i x (b.row w hw).E:=by
  intro y r₀
  have same:Twin.triple49 y.D=Twin.triple49 (b.row w hw).D:=by
   unfold Twin.triple49
@@ -711,17 +694,12 @@ theorem along68 {z w:K} (hz:z∈b.W) (hw:w∈b.W) (x:F) (ht:0<v4 i x b.T):
   omega
  unfold r₀ at *
  omega
-
--- On the support of T, (vqa) and the two stable orders fix E modulo four.
 theorem sameE73 {w:K} (hz:z∈b.W) (hw:w∈b.W) (x:F) (ht:0<v4 i x b.T):
  v4 i x (b.row z hz).E % 4 = v4 i x (b.row w hw).E % 4:=by
  obtain ⟨a,d⟩:=b.same z hz w hw x ht
  have p:=(b.row z hz).vqa i x
  have q:=(b.row w hw).vqa i x
  omega
-
--- If E and b are simple, the derivative in J is a unit. Its two
--- orders must both come from the square of the off-site locator.
 theorem edge73 (hz:z∈b.W) (x:F) (ht:0<v4 i x b.T):
  let y:=b.row z hz
  v4 i x y.E=1 → v4 i x r.l=0 → v4 i x b.B≤2 → v4 i x y.J=2 →
@@ -770,9 +748,8 @@ theorem edge73 (hz:z∈b.W) (x:F) (ht:0<v4 i x b.T):
  omega
 theorem low_row68 (hz:z∈b.W) (x:F) (ht:0<v4 i x b.T)
  {R:Six} (fit:b.Shape R false) (idx:Fin 6) (atidx:R idx=pt (b.A z) (b.β z) (C (z^q)))
-
  (e:Fin 6→ℤ)
- (rows:∀a,∃w,∃hw:w∈b.W,R a=pt (b.A w) (b.β w) (C (w^q)) ∧
+ (rows:∀a,∃w,∃hw:w∈b.W,R a=pt (b.A w) (b.β w) (C (w^q))∧
    e a=(v4 i x (b.row w hw).E-3*v4 i x (loc (Twin.triple49 (b.row z hz).D)))/4)
  (sel:e idx=(v4 i x (b.row z hz).E-3*v4 i x (loc (Twin.triple49 (b.row z hz).D)))/4)
  (dn:R.det≠0) (small:v4 i x (b.row z hz).J≤1+v4 i x (b.row z hz).E):
@@ -833,8 +810,6 @@ theorem low_row68 (hz:z∈b.W) (x:F) (ht:0<v4 i x b.T)
   simp only [Finset.sum_ite_eq',Finset.mem_univ,if_true]
  unfold extra at bill
  rw[eq] at bill
- -- The leading coefficient vanishes at every triple site. Keep this
- -- factor in the derivative bound before dividing the order by four.
  have av:u≤v4 i x (f.a z):=by
   by_cases hit:0<u
   ·rw[y.a]
@@ -917,9 +892,8 @@ theorem due68 {z:K} (hz:z∈b.W) (x:F):
   ring
 theorem high_row68 (hz:z∈b.W) (x:F) (ht:0<v4 i x b.T)
  {R:Six} (fit:b.Shape R false) (idx:Fin 6) (atidx:R idx=pt (b.A z) (b.β z) (C (z^q)))
-
  (e:Fin 6→ℤ)
- (rows:∀a,∃w,∃hw:w∈b.W,R a=pt (b.A w) (b.β w) (C (w^q)) ∧
+ (rows:∀a,∃w,∃hw:w∈b.W,R a=pt (b.A w) (b.β w) (C (w^q))∧
    e a=(v4 i x (b.row w hw).E-3*v4 i x (loc (Twin.triple49 (b.row z hz).D)))/4)
  (sel:e idx=(v4 i x (b.row z hz).E-3*v4 i x (loc (Twin.triple49 (b.row z hz).D)))/4)
  (dn:R.det≠0) (hi:1+v4 i x (b.row z hz).E<v4 i x (b.row z hz).J):
@@ -949,20 +923,20 @@ theorem high_row68 (hz:z∈b.W) (x:F) (ht:0<v4 i x b.T)
   intro pos
   have t:=Twin.low_zero52 i x pos
   rwa[←y.lh] at t
- obtain ⟨extra,ex⟩:∃a:ℤ,a=if u=0 ∧ v4 i x y.E=2 then 1 else 0:=⟨_,rfl⟩
+ obtain ⟨extra,ex⟩:∃a:ℤ,a=if u=0∧v4 i x y.E=2 then 1 else 0:=⟨_,rfl⟩
  let adj:Fin 6→ℤ:=fun a=>(if a=idx then δ+e idx+extra else 0)-(e a+extra)
  have eq:(∑a,adj a)=δ+e idx-(∑a,e a)-5*extra:=by
   simp only [adj,Finset.sum_sub_distrib,Finset.sum_ite_eq',Finset.mem_univ,if_true,
    Finset.sum_add_distrib,Finset.sum_const,Finset.card_univ,Fintype.card_fin,smul_eq_mul]
   ring
  have costs (a:Fin 6) :
-     (∀k,At4 i x (R a k) (u-adj a)) ∧
-     At4 i x (R a ⬝ᵥ left6 c) (v4 i x g.t+u-adj a) ∧
+     (∀k,At4 i x (R a k) (u-adj a))∧
+     At4 i x (R a ⬝ᵥ left6 c) (v4 i x g.t+u-adj a)∧
      At4 i x (R a ⬝ᵥ right6 c) (v4 i x g.t+u-adj a):=by
   have row (w:K) (hw:w∈b.W) (rw₀:R a=pt (b.A w) (b.β w) (C (w^q)))
       (pay:u-adj a≤(v4 i x (b.row w hw).E+2)/4) :
-      (∀k,At4 i x (R a k) (u-adj a)) ∧
-      At4 i x (R a ⬝ᵥ left6 c) (v4 i x g.t+u-adj a) ∧
+      (∀k,At4 i x (R a k) (u-adj a))∧
+      At4 i x (R a ⬝ᵥ left6 c) (v4 i x g.t+u-adj a)∧
       At4 i x (R a ⬝ᵥ right6 c) (v4 i x g.t+u-adj a):=by
    rw[rw₀]
    have due:=b.due68 hw x
@@ -1002,7 +976,7 @@ theorem high_row68 (hz:z∈b.W) (x:F) (ht:0<v4 i x b.T)
    unfold δ at p0
    omega
   have hm:h+u+m=v4 i x g.t+u:=by unfold h at *;omega
-  have ok:∀a,At4 i x (R a ⬝ᵥ left6 c) (h+u+m-adj a) ∧
+  have ok:∀a,At4 i x (R a ⬝ᵥ left6 c) (h+u+m-adj a)∧
     At4 i x (R a ⬝ᵥ right6 c) (h+u+m-adj a):=by
    rw[hm];exact fun a=>(costs a).2
   have p0:=pivot70 (i:=i) (m:=m) (h:=h+u) (y:=u) adj x R dn c j nj rfl ok entry
@@ -1051,8 +1025,6 @@ theorem hi60 (hz:z∈b.W) (x:F) (ht:0<v4 i x b.T)
   rw[show p.dd g z=c 0+C (z^q)*c 1 by
    simp[c,dual60,Parts.dd,Square.hz,Parts.BB,part];ring]
   exact (lo 0).add (((a40 i x (C (z^q))).mul (lo 1)).weaken (by change m≤0+m;omega))
- -- At a triple site two powers paid for in the common divisor are
- -- available in addition to the pointwise order of the row.
  have cost:v+2*u≤4*h+e:=by
   have bv:=b.extra60 z hz x ht
   have t:=y.high60 i x hi f0 d0
@@ -1060,7 +1032,7 @@ theorem hi60 (hz:z∈b.W) (x:F) (ht:0<v4 i x b.T)
   unfold y at *
   clear * - bv t
   omega
- have low:= (b.low60 hz x ht fit dn).1
+ have low:=(b.low60 hz x ht fit dn).1
  change 5*u≤_ at low
  have u0:0≤u:=vnn ..
  have u1:u≤1:=by
@@ -1090,7 +1062,7 @@ theorem hi60 (hz:z∈b.W) (x:F) (ht:0<v4 i x b.T)
   omega
  let δ:=if d then h else 0
  have hn:0≤h:=le_max_left ..
- have ok:∀a,At4 i x (R a ⬝ᵥ left6 c) (h+m-(if a=5 then δ else 0)) ∧
+ have ok:∀a,At4 i x (R a ⬝ᵥ left6 c) (h+m-(if a=5 then δ else 0))∧
    At4 i x (R a ⬝ᵥ right6 c) (h+m-(if a=5 then δ else 0)):=by
   intro a
   have e0:=atLR (i:=i) x c lo (R a)
@@ -1144,9 +1116,6 @@ theorem switch60 (R:Six) (d:Bool) (h:b.su60 R d):
  refine ⟨w,hw,?_⟩
  funext k
  fin_cases k<;>simp[M,L,e,b.au hw,pt,-map_pow]<;>ring
--- The degrees of the middle polynomial and the Wronskian agree
--- throughout the batch. Thus the order of the E degrees agrees with
--- the order of the beta degrees, including ties.
 private theorem price_nat68 {Q L E N A B U T:ℕ}
  (q:Q+L+E=N+2*A) (m:2*N=B+L+E) (d:4*A=2097152+4*U) (h:2*Q=T):
  2097152+4*U+B=T+L+E:=by omega
@@ -1197,8 +1166,6 @@ private theorem umax_row68 (y:AbRow g p z) (k:Root4):
  rw[natDegree_pow] at h
  have l:=k.ln
  exact u.trans (max_le (by omega) (by omega))
--- All six rows have the same upper bound on the excess of u degree
--- over beta degree. Charge each row its own beta degree.
 theorem flex69 {z w:K} (hz:z∈b.W) (hw:w∈b.W) :
  4*(b.u w).natDegree+r.l.natDegree+4*(b.β z).natDegree≤
  b.κ+(b.row z hz).E.natDegree+3+4*(b.β w).natDegree:=by
@@ -1288,8 +1255,8 @@ theorem point6 (hz:z∈b.W) {R:Six} (fit:b.Shape R false)
  (idx:Fin 6) (k:R idx=pt (b.A z) (b.β z) (C (z^q))) (dn:R.det≠0) (x:F)
  (u:Fin 6→ℤ)
  (inside:0<v4 i x b.T→
-    (∀a,∃w,∃hw:w∈b.W,R a=pt (b.A w) (b.β w) (C (w^q)) ∧
-     u a=(v4 i x (b.row w hw).E-3*v4 i x (loc (Twin.triple49 (b.row z hz).D)))/4) ∧
+    (∀a,∃w,∃hw:w∈b.W,R a=pt (b.A w) (b.β w) (C (w^q))∧
+     u a=(v4 i x (b.row w hw).E-3*v4 i x (loc (Twin.triple49 (b.row z hz).D)))/4)∧
     u idx=(v4 i x (b.row z hz).E-3*v4 i x (loc (Twin.triple49 (b.row z hz).D)))/4)
  (outside:v4 i x b.T=0→(∑j,u j)≤v4 i x R.det∧
     min (v4 i x (b.A z)) (v4 i x (b.β z))≤u idx):
@@ -1384,7 +1351,7 @@ theorem single73 (hz:z∈b.W) (x:F)
  (w:Fin 4→K) (hw:∀j,w j∈b.W) (dn:(b.mat w b.A).det≠0):
  let y:=b.row z hz
  v4 i x y.E=1→v4 i x y.J=2→v4 i x r.l=0→
- (1≤v4 i x y.A ∧ v4 i x y.Δ+1≤v4 i x y.Q)∨
+ (1≤v4 i x y.A∧v4 i x y.Δ+1≤v4 i x y.Q)∨
  2*v4 i x y.J+4*v4 i x y.Δ≤4*v4 i x (b.mat w b.A).det+v4 i x (f.b z)+2*v4 i x y.E+3*v4 i x r.l:=by
  intro y he hj hl
  by_cases ng:0<v4 i x Ndom
@@ -1475,7 +1442,6 @@ theorem entryFour73 (w:Fin 4→K) (j k:Fin 4) (x:F) {a b':ℤ}
  ·exact h
  ·exact hb
  ·exact g
-
 theorem pivotFour73 (x:F) (R:Matrix (Fin 4) (Fin 4) K[X]) (dn:R.det≠0)
  (c:Fin 4→K[X]) (j:Fin 4) (nj:c j≠0) (r:Fin 4→ℤ) (t:ℤ)
  (ent:∀a k,At4 i x (R a k) (r a))
@@ -1498,7 +1464,6 @@ theorem pivotFour73 (x:F) (R:Matrix (Fin 4) (Fin 4) K[X]) (dn:R.det≠0)
   exact ent u k) dn'
  rw[det,vmul i x nj dn,show (∑k,a k)=t by simp[a]] at bill
  omega
-
 theorem insideFour73 (w:Fin 4→K) (hw:∀j,w j∈b.W) (idx:Fin 4) (dn:(b.mat w b.A).det≠0)
  (x:F) (ht:0<v4 i x b.T):
  let y:=b.row _ (hw idx)
@@ -1514,12 +1479,12 @@ theorem insideFour73 (w:Fin 4→K) (hw:∀j,w j∈b.W) (idx:Fin 4) (dn:(b.mat w 
  have nn (j:Fin 4):a j≤(v4 i x (b.row _ (hw j)).E-3*u)/4:=by
   by_cases h:j=idx
   ·subst j;rw[show a idx=n by simp[a]]
-  have:= (b.along68 (hw idx) (hw j) x ht).2
+  have:=(b.along68 (hw idx) (hw j) x ht).2
   rw[show a j=0 by simp[a,h]]
   unfold u y;omega
  have amt (j:Fin 4):
-    A-n+a j≤v4 i x (b.A (w j)) ∧
-    t+a j≤v4 i x (b.β (w j)) ∧
+    A-n+a j≤v4 i x (b.A (w j))∧
+    t+a j≤v4 i x (b.β (w j))∧
     t+a j≤(v4 i x (b.row _ (hw j)).E+2)/4:=by
   have e1:=y.vqa i x
   have e2:=(b.row _ (hw j)).vqa i x
@@ -1597,7 +1562,6 @@ theorem insideFour73 (w:Fin 4→K) (hw:∀j,w j∈b.W) (idx:Fin 4) (dn:(b.mat w 
  omega
 def taxFour73 (x:F) (z:K):ℤ:=
  if v4 i x b.T=0 then min (v4 i x (b.A z)) (v4 i x (b.β z)) else 0
-
 theorem pointFour73 (w:Fin 4→K) (hw:∀j,w j∈b.W) (idx:Fin 4) (dn:(b.mat w b.A).det≠0)
  (x:F) (ready:b.Ready60 (w idx)):
  let y:=b.row _ (hw idx)
@@ -1648,7 +1612,6 @@ theorem pointFour73 (w:Fin 4→K) (hw:∀j,w j∈b.W) (idx:Fin 4) (dn:(b.mat w b
  clear * - tr cc l bn pay
  unfold y u at *
  omega
-
 theorem four_zero {U:Finset K} (hU:U⊆b.W) (ready:∀z∈U,b.Ready60 z)
  (w:Fin 4→K) (hw:∀j,w j∈U):(b.mat w b.u).det=0:=by
  have ww:=fun j=>hU (hw j)
@@ -1732,8 +1695,6 @@ theorem six_zero (R:Six) (fit:b.su60 R false):R.det=0:=by
   fin_cases k<;>simp[L,M,L₀,hr j,b.au (hw j),pt,-map_pow]<;>ring
  have ha:b.Shape L false:=fun j _=>⟨w j,hw j,hl j⟩
  have d0:L.det≠0:=eq.symm ▸ dn
- -- At a point away from T, every row contributes its own common
- -- order. Subtract that order from the row degree before maximizing.
  let u:F→Fin 6→ℤ:=fun x j=>if v4 i x b.T=0 then
     min (v4 i x (b.A (w j))) (v4 i x (b.β (w j))) else
     (v4 i x (b.row (w j) (hw j)).E-3*v4 i x (loc (Twin.triple49 (b.row (w j) (hw j)).D)))/4
@@ -1763,8 +1724,8 @@ theorem six_zero (R:Six) (fit:b.su60 R false):R.det=0:=by
   intro a ha
   exact Finset.mem_biUnion.mpr ⟨idx,Finset.mem_univ _,ha⟩
  have inside (x:F) (ht:0<v4 i x b.T):
-    (∀a,∃w,∃hw:w∈b.W,L a=pt (b.A w) (b.β w) (C (w^q)) ∧
-     u x a=(v4 i x (b.row w hw).E-3*v4 i x (loc (Twin.triple49 y.D)))/4) ∧
+    (∀a,∃w,∃hw:w∈b.W,L a=pt (b.A w) (b.β w) (C (w^q))∧
+     u x a=(v4 i x (b.row w hw).E-3*v4 i x (loc (Twin.triple49 y.D)))/4)∧
     u x idx=(v4 i x y.E-3*v4 i x (loc (Twin.triple49 y.D)))/4:=by
   refine ⟨?_,if_neg (ne_of_gt ht)⟩
   intro a
@@ -2003,7 +1964,6 @@ end Family47
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 end UnitAbRel60
-
 section UnitAbPencil60
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
@@ -2176,7 +2136,6 @@ theorem pencil (hq:q=1∨q=2):Nonempty (Pen b):=by
  obtain ⟨U,su,card,d0⟩:=b.clean60 hq
  obtain ⟨V,sub,sz,a,d,c,e,L,eq,k,md⟩:=mobius_ab47 hq card b.u b.β (fun _ h=>b.βn (su h))
   (fun _ h=>b.udg (su h)) (fun _ h=>b.βdg (su h)) (fun z h=>gd z (su h)) d0
- -- Keep the order of the affine factor fixed at every domain node.
  let R:K→K[X]:=fun z=>(a+b.k.m*c)+C (z^q)*(d+b.k.m*e)
  have pr:Param47 V (max 0 (q+0)) R:=
    (Param47.const _).add ((Param47.scalar q).mul (Param47.const _))

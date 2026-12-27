@@ -245,7 +245,7 @@ set_option maxHeartbeats 2900000
 set_option maxRecDepth 5100
 variable {K r w e v i a H G c L xT u ρ:ℤ}
 theorem poleFacts51 (p:Point6435 K r w e v i a H G c L xT) (d:Reserve51 K r w a v i u ρ) :
-  0≤u∧u≤1∧u+v≤1∧3*u≤a∧u≤K+i∧2*u≤r+i ∧
+  0≤u∧u≤1∧u+v≤1∧3*u≤a∧u≤K+i∧2*u≤r+i∧
   v+3*u≤a∧e+u≤r+i:=by
  obtain ⟨_,_,_,_,he,hi,hv,hr,ha,hK,_,hv1,_,hp⟩:=p
  have va:v≤a:=by
@@ -694,7 +694,7 @@ theorem beginG53 (t:Window)
    Valid49 t' gSpec45 P Q→0≤ P.score (K-2*db-dt) (degU-db-dt) (524288+zDen-degR+db) (524288+zDen) degY c Λ xT V zDen nThree low nOne joint S+Q*back)
   (guard: ∀ (t':ℤ) (P:Weight) (Q:ℤ),0≤ Q→Range43 t' H→(t'= -512→zDen=0)→P.V=0→0≤ P.A∧0≤ P.B∧P.C+4*Q≤ P.B →
    Valid51 t' gSpec45 P Q→0≤ P.score (K-2*db-dt) (degU-db-dt-δ) (524288+zDen-degR+db-δ) (524288+zDen) degY c Λ xT V zDen nThree low nOne joint S+Q*(back+4*δ+8*dt)):
-  (H=16 ∧ Early53 db dt back δ degR zDen degK degU degY nLow nOne nThree) ∨
+  (H=16∧Early53 db dt back δ degR zDen degK degU degY nLow nOne nThree)∨
   (32≤H∧Guard53 (min H 2048) db dt back δ degR zDen degK degU degY nLow nOne nThree):=by
  by_cases hh:H=16
  ·left
@@ -785,7 +785,7 @@ theorem beginP53 (t:Window)
   (all: ∀ (t':ℤ) (P:Weight) (Q:ℤ),0≤ Q→Range43 t' H→(t'= -512→zDen=0)→P.V=0 →
    ValidP50 t' pSpec45 P Q→0≤ P.A∧0≤ P.B∧P.C+4*Q≤ P.B→0≤ P.score (K-2*db-dt) (degU-db-dt) (524288+zDen-degR+db) (524288+zDen) degY c Λ xT V zDen nThree low nOne joint S+Q*back)
   (credit65:H=16→ledgerF65 degR zDen degK degU degY nLow nOne nThree):
-  H=16 ∨ 32≤H:=by
+  H=16∨32≤H:=by
  have lo:16≤H:=by
   clear * - range
   cases t<;>simp only[Window.bound] at range<;>omega

@@ -16,7 +16,7 @@ private theorem highD : (Hi).natDegree=4096:=
  linear_degree η high7 12 (by decide) (by decide +kernel)
 private theorem highPack {c:ℕ} (f:Frame S 512 4096 Hi Lo p)
  (cc:max S.e.natDegree p.natDegree≤c):
- Packed S 1 0 c 1 ∧ Packed S 1 0 c Hi:=by
+ Packed S 1 0 c 1∧Packed S 1 0 c Hi:=by
  let h:=Hi
  have e0:Packed S 1 0 c (1:F[X]):=by
   refine ⟨here S.e,(here_deg S.e).trans ((le_max_left _ _).trans cc),?_⟩
@@ -41,24 +41,21 @@ private theorem axisHi {c:ℕ} (f:Frame S 512 4096 Hi Lo p)
  have d:=highD η
  exact ⟨⟨1,one_ne_zero,natDegree_one,a⟩,⟨Hi,by intro e;rw[e,natDegree_zero] at d;omega,d,b⟩⟩
 private def cert73_69:Pole53.Certificate 6 3 high7:=
- ⟨[elt 16521101737638755413,elt 2422357957737611825,elt 2990545450162614354],
-  [elt 522772852359635064,elt 14325103950853898170,elt 11365852732186767204],by decide,by decide,by decide +kernel,by decide +kernel⟩
+ ⟨[elt 0xe546be7f720bfc55,elt 0x219df1ba75ca8231,elt 0x29808d3e099a7052],
+  [elt 0x7414323b31d2078,elt 0xc6ccfe254930ffba,elt 0x9dbb9ed74f652f64],by decide,by decide,by decide +kernel,by decide +kernel⟩
 private theorem onePack (f:Frame S 512 4096 Hi Lo p) {c:ℕ} (cc:S.e.natDegree≤c):
  Packed S 1 0 c 1:=by
  refine ⟨here S.e,(here_deg S.e).trans cc,?_⟩
  intro R _ _ σ x y nil hJ hU he
  rw[map_one,see_here,pow_one,pow_zero,mul_one,one_mul]
-
 private theorem hD {T:F[X]} (dt:T.natDegree≤15):(Hi+T).natDegree=4096:=by
  have hd:=highD η
  rw[natDegree_add_eq_left_of_natDegree_lt (by omega),hd]
-
 private theorem axT (f:Frame S 512 4096 Hi Lo p) {T:F[X]} (dt:T.natDegree≤15)
  {c:ℕ} (l:Packed S 1 0 c 1) (h:Packed S 1 0 c (Hi+T)):Axis S 1 0 c 0 4096:=by
  have hd:=hD η dt
  exact ⟨⟨1,one_ne_zero,natDegree_one,l⟩,
   ⟨Hi+T,by intro u;rw[u,natDegree_zero] at hd;omega,hd,h⟩⟩
-
 theorem narrowCut (f:Frame S 512 4096 Hi Lo p) {T:F[X]} (dt:T.natDegree≤15)
  {c:ℕ} (l:Packed S 1 0 c 1) (h:Packed S 1 0 c (Hi+T)) (ep:0<S.e.natDegree)
  (y t:ℕ) (du:S.U.natDegree=y) (lo:5120≤y) (hi:y≤8192)
@@ -82,8 +79,8 @@ theorem narrowCut (f:Frame S 512 4096 Hi Lo p) {T:F[X]} (dt:T.natDegree≤15)
  ·exact ⟨2157,go 2157 137 501 (by omega) (by omega) (by decide) (by decide),by omega⟩
  exact ⟨2409,go 2409 145 505 (by omega) (by omega) (by decide) (by decide),by omega⟩
 def Shape (z y m d:ℤ):Prop:=
- y≤4608 ∨ 12032≤y ∨ 1000*m≤899376+194*y-68*z+52*d ∨
- (4096≤d ∧ 10752≤y) ∨ (4096≤d ∧ 10240≤y ∧ 4*z+8192≤y)
+ y≤4608∨12032≤y∨1000*m≤899376+194*y-68*z+52*d∨
+ (4096≤d∧10752≤y)∨(4096≤d∧10240≤y∧4*z+8192≤y)
 theorem pass (f:Frame S 512 4096 Hi Lo p)
  (z y m d:ℤ) (ze:z=128*S.e.natDegree) (ye:y=S.U.natDegree)
  (early:256≤d) (premium:512∣S.U.natDegree→512≤d)
@@ -110,7 +107,7 @@ theorem pass (f:Frame S 512 4096 Hi Lo p)
   exact gridplain256 f.len norm (axes0 b) (by omega) (by omega) (by omega) (by omega) (by omega)
  have dp:S.U.natDegree=512*p.natDegree:=by omega
  have cd:512≤d:=premium (by omega)
- have more {t:ℕ} (g:Grant S t) (ht:512*S.e.natDegree+4096+t≤S.U.natDegree ∨
+ have more {t:ℕ} (g:Grant S t) (ht:512*S.e.natDegree+4096+t≤S.U.natDegree∨
    512*S.e.natDegree+4096=S.U.natDegree∧t≤128):4096≤d:=by
   apply reb 4096 (.inr rfl) (by omega)
   intro i
@@ -123,7 +120,7 @@ theorem pass (f:Frame S 512 4096 Hi Lo p)
  have bt:S.U.natDegree=512*S.e.natDegree+T:=by unfold T;omega
  by_cases nor:¬2048∣T∨T=10240
  ·exact base bt nor
- have kinds:T=2048 ∨ T=4096 ∨ T=6144 ∨ T=8192:=by omega
+ have kinds:T=2048∨T=4096∨T=6144∨T=8192:=by omega
  rcases kinds with t|t|t|t <;> rw[t] at bt
  ·by_cases large:9216≤S.U.natDegree
   ·exact hit (r:=512) bt cd (gridplain2048 f.len norm (axes0 bt) (by omega) (by omega) large (by omega) (by omega))

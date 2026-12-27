@@ -332,7 +332,7 @@ theorem regular_opening_reward (f h V W:BiPoly K) (P:K[X]) (x y:K)
   (ko:OrdinaryOrder (corrected (shiftBi x y f) (shiftBi x y h)) 5)
   (dv:blow (shiftBi x y h)=C (X:K[X])^3*V)
   (dw:blow (corrected (shiftBi x y f) (shiftBi x y h))=C (X:K[X])^5*W):
-  ∃ U:K[X],X*U=taylor x P-C y∧V.eval U≠0 ∧
+  ∃ U:K[X],X*U=taylor x P-C y∧V.eval U≠0∧
    3+commonEvalOrder V W U=rootMultiplicity x (h.eval P):=by
  obtain ⟨_,V',W',dv',dw',U,_,u,each⟩:=chart_witness P x y fit root ho ko
  have eV:V'=V:=mul_left_cancel₀ (pow_ne_zero _ (C_ne_zero.mpr X_ne_zero)) (dv'.symm.trans dv)
@@ -539,7 +539,7 @@ theorem invdx:d.d1 (ξ⁻¹)=(ξ⁻¹)^2∧d.d2 (ξ⁻¹)=(ξ⁻¹)^3:=by
  exact (add_eq_zero_iff_eq_neg.mp g).trans (CharTwo.neg_eq _)
 include N in
 theorem revPoly (p:K[X]):
-  d.d1 (ρ (φ p))=(ξ⁻¹)^2*ρ (d.d1 (φ p)) ∧
+  d.d1 (ρ (φ p))=(ξ⁻¹)^2*ρ (d.d1 (φ p))∧
   d.d2 (ρ (φ p))=(ξ⁻¹)^4*ρ (d.d2 (φ p))+(ξ⁻¹)^3*ρ (d.d1 (φ p)):=by
  induction p using Polynomial.induction_on with
  | C a=>
@@ -560,7 +560,7 @@ section
 local notation "ρ" => rev K
 include N in
 theorem revRat (y:E):
-  d.d1 (ρ y)=(ξ⁻¹)^2*ρ (d.d1 y) ∧
+  d.d1 (ρ y)=(ξ⁻¹)^2*ρ (d.d1 y)∧
   d.d2 (ρ y)=(ξ⁻¹)^4*ρ (d.d2 y)+(ξ⁻¹)^3*ρ (d.d1 y):=by
   obtain ⟨p,q,hq,ey⟩:=IsFractionRing.div_surjective K[X] y
   have qn:φ q≠0:=(_root_.map_ne_zero_iff φ (IsFractionRing.injective K[X] E)).mpr
@@ -756,9 +756,9 @@ theorem allowance (j:Fin 3) (k:Fin 2):
   nlinarith only[p,Int.natCast_nonneg (j.val*z),Int.natCast_nonneg (k.val*z)]
 include a in
 theorem caps (j:Fin 3) (k:Fin 2):
-  bill q w H z δ j k+4*j.val*jWt w H δ+k.val*kWt w H δ=full q z ∧
-  2*q.P j k+2*(q.M-24*j.val-2*k.val)*b≤ bill q w H z δ j k ∧
-  full q z+2*q.M*z=2*q.L+12*q.D ∧
+  bill q w H z δ j k+4*j.val*jWt w H δ+k.val*kWt w H δ=full q z∧
+  2*q.P j k+2*(q.M-24*j.val-2*k.val)*b≤ bill q w H z δ j k∧
+  full q z+2*q.M*z=2*q.L+12*q.D∧
   Even (bill q w H z δ j k):=by
   have e:=a.allowance j k
   have ei:Even (4*j.val*jWt w H δ):=by

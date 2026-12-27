@@ -33,8 +33,6 @@ variable {F:Type*} [Field F] [CharP F 2] [IsAlgClosed F] {i:K →+* F}
 variable {g:s.Square} {p:Parts (s:=s) r} (b:Batch g p i)
 namespace Five65
 set_option maxHeartbeats 2500000
-/-- A pencil has at most one exceptional label on which its degree
-drops. On the others remove the common divisor against a fixed test. -/
 theorem factor_degree {a b R:K[X]} (cp:IsCoprime a b)
   (hq:q=1∨q=2) (size:23900≤S.card) (rn:R≠0) (rd:R.natDegree≤3500000)
   {u:ℕ} (div:∀z∈S,a+C (z^q)*b=0∨∃L:K[X],L≠0∧L.natDegree≤u∧a+C (z^q)*b∣R*L):
@@ -86,7 +84,6 @@ theorem factor_degree {a b R:K[X]} (cp:IsCoprime a b)
  have x:=natDegree_mul_le (p:=C (z^q)) (q:=b)
  rw[natDegree_C] at x
  omega
-
 theorem pencil_degree {a b A B C₀ D E:K[X]} (cp:IsCoprime a b)
   (hq:q=1∨q=2) (size:23900≤S.card)
   (small:∀Q∈([A,B,C₀,D,E]:List K[X]),Q.natDegree≤700000)
@@ -140,7 +137,6 @@ theorem pencil_degree {a b A B C₀ D E:K[X]} (cp:IsCoprime a b)
  rw[test z,add_mul,mul_comm (B^4*_),←mul_assoc,mul_comm L (B^4),mul_assoc,←e]
  exact dvd_add (dvd_mul_of_dvd_right (dvd_mul_right _ _) _)
    (dvd_mul_of_dvd_left (dvd_mul_of_dvd_left (dvd_pow_self _ (by decide:2≠0)) _) _)
-
 abbrev Rows65:=Fin 4 → Fin 5 → K[X]
 def box (a:Rows65) (y:Fin 5→K[X]):Matrix (Fin 5) (Fin 5) K[X]:=
  Matrix.of (Fin.cons y a)
@@ -176,7 +172,6 @@ theorem cof_bound (a:Rows65) (width:Fin 5→ℕ)
  apply order
  intro i k
  simpa [box] using bounds i (j.succAbove k)
-
 theorem expense {t h₀ h₁ B₀ B₁:K[X]} (tn:t≠0)
  (d0:t∣(h₀+B₀)^2) (d1:t∣(h₁+B₁)^2)
  {A B C₀ D E:K[X]} (rel:t∣B*h₀+A*h₁)

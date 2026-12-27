@@ -29,8 +29,8 @@ theorem flatSites72 (data:A.TerminalData B r) (input:NativeInputs A r)
   let y:=ext (A.terminalY B)
   let g₀:=ext (planeMap (A.secondG B))
   let den:=ext (planeMap B.den)
-  ∃ δ:EL, 128*spatialDegree δ ≤ 2229*(1024+spatialDegree y+8*spatialDegree den) ∧
-   ∀ x:L, let g:=ord x g₀
+  ∃ δ:EL,128*spatialDegree δ ≤ 2229*(1024+spatialDegree y+8*spatialDegree den)∧
+   ∀ x:L,let g:=ord x g₀
           let z:=ord x den
           let E₀:=ord x y
           let u:=ord x f
@@ -38,10 +38,10 @@ theorem flatSites72 (data:A.TerminalData B r) (input:NativeInputs A r)
           let l:=ord x (rationalDerivative f/f)
           let j:=(g-z)/32
           let pay:=2229*(j-j%2+2*(z/32))
-          (E₀+u)%8≤1 ∧
-          (u=0 → 0<n → 0<g → n-n%2≤l ∧ (l+E₀≤0 ∨ 8∣l+2*E₀)) ∧
-          pay-200*((E₀+u)%8)≤ord x δ ∧
-          (u=0 → 0<n → 0<g → (n+E₀)%8≤1 ∧
+          (E₀+u)%8≤1∧
+          (u=0 → 0<n → 0<g → n-n%2≤l∧(l+E₀≤0∨8∣l+2*E₀))∧
+          pay-200*((E₀+u)%8)≤ord x δ∧
+          (u=0 → 0<n → 0<g → (n+E₀)%8≤1∧
             pay+800*((n+E₀)/8-((n+E₀)/8)%2)-200*E₀≤ord x δ):=by
  intro y g₀ den
  obtain ⟨δ,top,site,near⟩:=flatAux72 data input J e Jn en gPow dPow df₂ f df hf h3

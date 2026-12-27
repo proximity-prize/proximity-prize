@@ -7,19 +7,12 @@ namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
 open Sphere51 (level c1 c2 c3 c4 cap)
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 5300
-
-/-- A pencil at the high end of the count range uses a smaller
-pairwise allowance. The two inequalities below use the same node budget. -/
 def unitShade65 (n m v:ℕ):ℤ:=if 92700 ≤ n+m+v then 504 else if 42000<n+m+v then 507 else 510
-
 def Window63 (H n m v width:ℕ):Prop:=
- (n+m+v≤42000 ∧ (width≤40000 ∨
-   1000*(H+4*(n+m)+width)≤4550971000+2680*(n+m+v))) ∨
+ (n+m+v≤42000∧(width≤40000∨
+   1000*(H+4*(n+m)+width)≤4550971000+2680*(n+m+v)))∨
  1000*(H+4*(n+m)+width)≤4545066000+2365*(n+m+v)
-
 namespace Next65
-/-- The short estimate charges a large zero count against the height.
-Keep this saving when the width exceeds the separate cutoff. -/
 theorem jointWidth73 {wf n m v r t i j:ℕ}
  (short:1000*((wf:ℤ)-5242874)+1300*(2*(n:ℤ)+(m:ℤ))≤315865000+1197*(v:ℤ))
  (few:n+m≤19000) (third:v≤20400) (loss:j≤t)
@@ -30,7 +23,6 @@ theorem jointWidth73 {wf n m v r t i j:ℕ}
  have width:23*(3*(r+t+i)+2*(2001+n+j))≤912046+n:=by omega
  clear budget loss
  omega
-
 theorem shadeHigh65 (t n m v d r u h i j c w back cut : ℤ)
   (nd : 12*r+18*h+18*i+11*v+5*j+2097166 ≤ 7*t+8*(n+m))
   (ur : u ≤ r) (jl : j ≤ h) (ln : w ≤ n) (dt : d ≤ t)
@@ -42,26 +34,22 @@ theorem shadeHigh65 (t n m v d r u h i j c w back cut : ℤ)
    1329750000*v+7000000*(n+m+v)+8000000000*r+9500000000*h+8400000000*i+
    1100000000*u+8100000000*(2001+w+j) ≤
    820250000*n+20000000*back+1400000000*cut+504*10000000000+
-   12000000000*c+2580250000*j := by
+   12000000000*c+2580250000*j:=by
   linarith
-
 theorem diag65 (t n m v d r h i j : ℤ)
   (nd : 12*r+18*h+18*i+11*v+5*j+2097166 ≤ 7*t+8*(n+m))
   (jl : j ≤ h) (dt : d ≤ t)
   (low : 1000000*t+2446384*n+1223102*m-1143624*v-74742*d < 293073000000)
   (n0 : 0 ≤ n) (m0 : 0 ≤ m) (v0 : 0 ≤ v) (h0 : 0 ≤ h) (i0 : 0 ≤ i) (r0 : 0 ≤ r) :
   1000*(t+4194300+4*(n+m)+3*(r+h+i)+2*(2001+n+j)) ≤
-    4545066000+2365*(n+m+v) := by
+    4545066000+2365*(n+m+v):=by
   linarith
-
-/-- Separate bounds on the diagonal before counting the Gram rows. -/
 theorem joined65 {H n m v width:ℕ} (w:Window63 H n m v width)
  (top:1000*(H+4*(n+m))≤4510971000+2680*(n+m+v)) :
- (n+m+v≤42000 → 1000*(H+4*(n+m)+width)≤4550971000+2680*(n+m+v)) ∧
+ (n+m+v≤42000 → 1000*(H+4*(n+m)+width)≤4550971000+2680*(n+m+v))∧
  (42000<n+m+v → 1000*(H+4*(n+m)+width)≤4545066000+2365*(n+m+v)):=by
  unfold Window63 at w
  constructor <;> intro h <;> omega
-
 private def Check65 (N:ℕ) (d m e a b p:ℤ):Prop:=
  0<d∧0≤e∧0 ≤ m∧0≤a∧0 ≤ b∧(N+2:ℤ)*p≤3*d^2∧
  0≤2*a*10000-e∧0≤(a^2+2*b+p)*10000-2*a*e∧
@@ -96,17 +84,15 @@ private theorem step65 (N:ℕ) (d m e a b p:ℤ) (h:Check65 N d m e a b p):
   push_cast at hc
   norm_num
   linarith only[hc]
-
-
 theorem panel65 {z x y:ℕ} {s:ℤ}
  (lower:z≤42000 → 1000*x≤4550971000+2680*z)
  (upper:42000<z → 1000*x≤4545066000+2365*z)
  (high:z≤95486) (cnt:y+z≤2097152)
  (shade:s≤510) (mid:42000<z → s≤507) (endShade:92700≤z → s≤504):
- ∃ (N:ℕ),y≤N ∧
-  ∃ (l m e:ℤ) (h k p:ℝ),m≤765000∧s≤516∧2*l+z≤872794 ∧
-   (x:ℤ)+s ≤ m+2*1479061+1048575 ∧
-   s*10000≤e+7*(z:ℤ) ∧
+ ∃ (N:ℕ),y≤N∧
+  ∃ (l m e:ℤ) (h k p:ℝ),m≤765000∧s≤516∧2*l+z≤872794∧
+   (x:ℤ)+s ≤ m+2*1479061+1048575∧
+   s*10000≤e+7*(z:ℤ)∧
    Sphere51.level 187000000000000000 l ((e:ℝ)/10000) m h k p N:=by
  by_cases h8960:z≤8960
  ·have hs:s≤510:=shade
@@ -238,7 +224,7 @@ def shade49 (D:KerD45Data) (r t u:K[X]) (ix loss c:ℕ) (s:ℤ):Prop:=
   8000000000*(r.natDegree:ℤ)+9500000000*(t.natDegree:ℤ)+8400000000*(ix:ℤ)+1100000000*(u.natDegree:ℤ)+
   8100000000*(loss:ℤ)≤820250000*(D.n0:ℤ)+20000000*(back49 D r t u:ℤ)+1400000000*(tCut50 D t:ℤ)+s*10000000000+12000000000*(c:ℤ)+2580250000*(Tloss47 D t:ℤ)
 variable {s:ℤ} (ct:ChartNative47 D) (ok:∀j∈U,∃l c:ℕ,
-  shade49 D r t u ix l c s ∧2001≤l∧
+  shade49 D r t u ix l c s∧2001≤l∧
   c+(S j).natDegree≤ r.natDegree∧1479061≤ good D P S t j C+l)
 variable (fm:∀j∈U,1479061≤ good D P S t j C+loss)
 variable (cn:C.card=D.n0)
@@ -263,7 +249,7 @@ theorem fee_bound48 (j:K) (hj:j∈U):
  unfold bill bad width
  lia
 theorem side48 (wide:2001≤loss) (j:K) (hj:j∈U) (k:K) (hk:k∈U) (ne:j≠k):
-  gram (b.sites M) b.row j k≤ s*10000000000-7000000*(bad D:ℤ) ∧
+  gram (b.sites M) b.row j k≤ s*10000000000-7000000*(bad D:ℤ)∧
   (s≤516→1477900< good D P S t j C→1477900< good D P S t k C →
    gram (b.sites M) b.row j k ≤ -1000000000000):=by
  have jp:=b.fee_bound48 a w ct ok fm cn j hj
@@ -297,13 +283,11 @@ variable (a:Graph47 D U P S r t u g ix loss)
 variable {M:Finset L}
 namespace Ledger
 variable {C:Finset I} (b:Ledger U D P S r t u g ix C) (w:Ground M U D P S r t u g)
-/- The graph and its two pieces use the ledger of gunjoh001, PR844.
-  Keep both diagonal bounds on the lower piece. -/
-def quote51 (D:KerD45Data) (span:ℕ) (s:ℤ) (B:ℕ):Prop :=
- ∃ (N:ℕ),(targets D).card≤N ∧
- ∃ (l m e:ℤ) (h k p:ℝ),m≤765000∧s≤516∧2*l+(bad D:ℤ)≤871000 ∧
-  (H D:ℤ)+4*((D.n0:ℤ)+D.n1)+span+s≤ m+2*1479061+1048575 ∧
-  s*10000≤e*10000+7*(bad D:ℤ) ∧
+def quote51 (D:KerD45Data) (span:ℕ) (s:ℤ) (B:ℕ):Prop:=
+ ∃ (N:ℕ),(targets D).card≤N∧
+ ∃ (l m e:ℤ) (h k p:ℝ),m≤765000∧s≤516∧2*l+(bad D:ℤ)≤871000∧
+  (H D:ℤ)+4*((D.n0:ℤ)+D.n1)+span+s≤ m+2*1479061+1048575∧
+  s*10000≤e*10000+7*(bad D:ℤ)∧
   Sphere51.level B l e m h k p N
 include a b w
 theorem mass51 (ct:ChartNative47 D) (s:ℤ) (B:ℕ)
@@ -329,7 +313,7 @@ theorem mass51 (ct:ChartNative47 D) (s:ℤ) (B:ℕ)
  have hi:W.card≤7651:=by
   apply Quintic47.high W (b.sites M) b.row
   ·intro i hi
-   exact le_trans (up i (Finset.mem_filter.mp hi).1) (by clear * - ml; omega)
+   exact le_trans (up i (Finset.mem_filter.mp hi).1) (by clear * - ml;omega)
   intro i hi j hj ne
   obtain ⟨im,ip⟩:=Finset.mem_filter.mp hi
   obtain ⟨jm,jp⟩:=Finset.mem_filter.mp hj
@@ -339,10 +323,10 @@ theorem mass51 (ct:ChartNative47 D) (s:ℤ) (B:ℕ)
     (m*10000000000) B (a:=h) (b:=k) (p:=p)
   ·simpa only [Int.cast_mul,Int.cast_ofNat,mul_div_cancel_right₀ _ (by norm_num:(10000000000:ℝ)≠0)] using lv
   ·intro i hi
-   exact le_trans (by clear * - dl; omega) (b.diag i (Finset.mem_filter.mp hi).1 (Finset.mem_filter.mp hi).2)
+   exact le_trans (by clear * - dl;omega) (b.diag i (Finset.mem_filter.mp hi).1 (Finset.mem_filter.mp hi).2)
   ·exact fun i hi=>up i (Finset.mem_filter.mp hi).1
   intro i hi j hj ne
-  exact le_trans (edge i (Finset.mem_filter.mp hi).1 j (Finset.mem_filter.mp hj).1 ne).1 (by clear * - el; omega)
+  exact le_trans (edge i (Finset.mem_filter.mp hi).1 j (Finset.mem_filter.mp hj).1 ne).1 (by clear * - el;omega)
  omega
 end Ledger
 end
@@ -373,10 +357,10 @@ namespace Ledger
 variable {C:Finset I} (b:Ledger U D P S r t u g ix C) (w:Ground M U D P S r t u g)
 open Sphere51 (level c1 c2 c3 c4 cap)
 private theorem quoteFirst51 {span:ℕ} (ar:Area D) (bound:Window63 (H D) D.n0 D.n1 D.n3 span) :
-  ∃ (N:ℕ),(targets D).card≤N ∧
-  ∃ (l m e:ℤ) (h k p:ℝ),m≤765000∧((unitShade65 D.n0 D.n1 D.n3):ℤ)≤516∧2*l+(bad D:ℤ)≤872794 ∧
-   (H D:ℤ)+4*((D.n0:ℤ)+D.n1)+span+(unitShade65 D.n0 D.n1 D.n3)≤m+2*1479061+1048575 ∧
-   (unitShade65 D.n0 D.n1 D.n3)*10000≤e+7*(bad D:ℤ) ∧
+  ∃ (N:ℕ),(targets D).card≤N∧
+  ∃ (l m e:ℤ) (h k p:ℝ),m≤765000∧((unitShade65 D.n0 D.n1 D.n3):ℤ)≤516∧2*l+(bad D:ℤ)≤872794∧
+   (H D:ℤ)+4*((D.n0:ℤ)+D.n1)+span+(unitShade65 D.n0 D.n1 D.n3)≤m+2*1479061+1048575∧
+   (unitShade65 D.n0 D.n1 D.n3)*10000≤e+7*(bad D:ℤ)∧
    Sphere51.level 187000000000000000 l ((e:ℝ)/10000) m h k p N:=by
  have top:=ar.ok.2
  have ex:=bad_cap ar
@@ -402,7 +386,7 @@ theorem mass48 (wide:2001≤loss) (ct:ChartNative47 D) (ar:Area D)
   (cn:C.card=D.n0) (s:ℤ) (B:ℕ) (hs:s=unitShade65 D.n0 D.n1 D.n3) (hb:B=187000000000000000)
   (fm:∀j∈U,1479061≤ good D P S t j C+loss)
   (ok:∀j∈U,∃l c:ℕ,
-  shade49 D r t u ix l c s ∧2001≤l∧
+  shade49 D r t u ix l c s∧2001≤l∧
   c+(S j).natDegree≤ r.natDegree∧1479061≤ good D P S t j C+l):
   U.card≤ B+7651:=by
  subst s B
@@ -424,7 +408,7 @@ theorem mass48 (wide:2001≤loss) (ct:ChartNative47 D) (ar:Area D)
  have hi:W.card≤7651:=by
   apply Quintic47.high W (b.sites M) b.row
   ·intro i hi
-   exact le_trans (up i (Finset.mem_filter.mp hi).1) (by clear * - ml; omega)
+   exact le_trans (up i (Finset.mem_filter.mp hi).1) (by clear * - ml;omega)
   intro i hi j hj ne
   obtain ⟨im,ip⟩:=Finset.mem_filter.mp hi
   obtain ⟨jm,jp⟩:=Finset.mem_filter.mp hj
@@ -436,10 +420,10 @@ theorem mass48 (wide:2001≤loss) (ct:ChartNative47 D) (ar:Area D)
    rw[show (e:ℝ)*1000000/10000000000=(e:ℝ)/10000 by ring]
    simpa only[mul_div_cancel_right₀ _ (by norm_num:(10000000000:ℝ)≠0)] using lv
   ·intro i hi
-   exact le_trans (by clear * - dl; omega) (b.diagUnit72 i (Finset.mem_filter.mp hi).1 (Finset.mem_filter.mp hi).2)
+   exact le_trans (by clear * - dl;omega) (b.diagUnit72 i (Finset.mem_filter.mp hi).1 (Finset.mem_filter.mp hi).2)
   ·exact fun i hi=>up i (Finset.mem_filter.mp hi).1
   intro i hi j hj ne
-  exact le_trans (edge i (Finset.mem_filter.mp hi).1 j (Finset.mem_filter.mp hj).1 ne).1 (by clear * - el; omega)
+  exact le_trans (edge i (Finset.mem_filter.mp hi).1 j (Finset.mem_filter.mp hj).1 ne).1 (by clear * - el;omega)
  omega
 end Ledger
 end
@@ -449,10 +433,10 @@ theorem normalizeGraph48 (ct:ChartNative47 D) (tp:TInput47 D t)
   (res50:∀n:Projective47.Normal D t,Power52 D t n.G)
   (b:Projective47 D U P S r t u ix loss)
   (pair:∀i∈U,∀j∈U,i≠j→ IsCoprime t (P i*S j+P j*S i)):
-  ∃V⊆U,U.card≤ V.card+4*t.natDegree ∧
-   ∃ (A B:K→ K[X]) (g:K[X]),Graph47 D V A B r t u g ix loss ∧
-   (∀i∈V,∃d:K[X],P i=d*A i∧S i=d*B i) ∧
-   ∀i∈V,(EuclideanDomain.gcd (S i) (P i)).natDegree+(B i).natDegree≤ r.natDegree ∧
+  ∃V⊆U,U.card≤ V.card+4*t.natDegree∧
+   ∃ (A B:K→ K[X]) (g:K[X]),Graph47 D V A B r t u g ix loss∧
+   (∀i∈V,∃d:K[X],P i=d*A i∧S i=d*B i)∧
+   ∀i∈V,(EuclideanDomain.gcd (S i) (P i)).natDegree+(B i).natDegree≤ r.natDegree∧
    fitsProjective47 D (P i) (S i*t) t⊆fitsProjective47 D (A i) (B i*t) t:=by
  obtain ⟨n⟩:=Projective47.normal47 ct tp
  obtain ⟨V,sub,sz,tm⟩:=n.trim U P S (fun i hi=>(b.base i hi).2.2.2.2.1) pair
@@ -546,14 +530,14 @@ theorem shade_count49 (wide:2001≤loss) (ct:ChartNative47 D) (cap:∀i,D.k i≤
   (s:ℤ) (B:ℕ) (sl:s=unitShade65 D.n0 D.n1 D.n3) (ts:B=187000000000000000)
   (excl50:Finset I) (cn:excl50.card=D.n0) (zero:∀i∈excl50,D.k i=0)
   (ok:∀i∈U,∃l:ℕ,Graph47.Ledger.shade49 D r t u ix l
-   (EuclideanDomain.gcd (S i) (P i)).natDegree s ∧
+   (EuclideanDomain.gcd (S i) (P i)).natDegree s∧
    2001≤l∧l≤ loss∧1479061≤((fitsProjective47 D (P i) (S i*t) t)\excl50).card+l):
   U.card≤ B+47651:=by
  obtain ⟨V,sub,sz,A,C,h,a,_,clean⟩:=normalizeGraph48 ct tp res50 p pair
  obtain ⟨e⟩:=a.ledger ct cap (Graph47.infReady47 ct (by omega) ha hb) excl50 zero
  obtain ⟨M,w⟩:=Graph47.ground (U:=V) (D:=D) (P:=A) (S:=C)
   (r:=r) (t:=t) (u:=u) (g:=h)
- have news(i:K)(hi:i∈V): ∃l c:ℕ,Graph47.Ledger.shade49 D r t u ix l c s ∧2001≤l∧
+ have news(i:K)(hi:i∈V): ∃l c:ℕ,Graph47.Ledger.shade49 D r t u ix l c s∧2001≤l∧
    c+(C i).natDegree≤ r.natDegree∧l≤ loss∧1479061≤ Graph47.Ledger.good D A C t i excl50+l:=by
   obtain ⟨l,pay,l0,fee,fit⟩:=ok i (sub hi)
   refine ⟨l,_,pay,l0,(clean i hi).1,fee,fit.trans (Nat.add_le_add_right (Finset.card_le_card ?_) _)⟩

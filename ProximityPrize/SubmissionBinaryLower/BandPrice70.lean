@@ -6,8 +6,6 @@ import ProximityPrize.SubmissionBinaryLower.BetaDirectBase6436
 set_option linter.all false
 set_option Elab.async false
 section ProofsBandPrice70
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.Band70
 open Polynomial B6401ContactKerD B6401QuotInterp B6402SeedCoordinates
 open B6402FilteredJets B6402ProductJets B6402PrimarySystem B6402QuotientSpace
@@ -20,28 +18,26 @@ variable {K:Type*} [Field K]
 local notation "R" => Polynomial K
 local notation "LP" => LocalPoly (Polynomial K)
 open scoped Classical
-abbrev Key := (ℕ×ℕ×ℕ×ℕ) × ℕ
-def Cell (m s:ℕ) (e:ℕ×ℕ×ℕ×ℕ) := e.1+e.2.1≤s ∧ depth e<m ∧ (e.2.1<2 ∨ e.2.2.1=0)
-def within (q T:ℕ) (u:Key) := u.2 < T+1-q*localWeight u.1
+abbrev Key:=(ℕ×ℕ×ℕ×ℕ) × ℕ
+def Cell (m s:ℕ) (e:ℕ×ℕ×ℕ×ℕ):=e.1+e.2.1≤s∧depth e<m∧(e.2.1<2∨e.2.2.1=0)
+def within (q T:ℕ) (u:Key):=u.2 < T+1-q*localWeight u.1
 structure Chart (A:Type) (p:Key→Prop) where
   f:A→Key
   inj:Function.Injective f
   mem:∀u,(∃x,f x=u) ↔ p u
-
 theorem same {A B:Type} [Fintype A] [Fintype B] {p q:Key→Prop}
     (a:Chart A p) (b:Chart B q) (h:∀u,p u ↔ q u) : Fintype.card A=Fintype.card B:=by
   have eq:Set.range a.f=Set.range b.f:=Set.ext (fun u=>(a.mem u).trans ((h u).trans (b.mem u).symm))
   exact Fintype.card_congr (((Equiv.ofInjective a.f a.inj).trans (show Set.range a.f ≃ Set.range b.f from by rw[eq])).trans
     (Equiv.ofInjective b.f b.inj).symm)
-
-def seeds (m s q T:ℕ) : Chart (Seeds m s q T) (fun u=>Cell m s u.1 ∧ within q T u) where
+def seeds (m s q T:ℕ) : Chart (Seeds m s q T) (fun u=>Cell m s u.1∧within q T u) where
   f x:=(x.1.1,x.2.val)
   inj:=by
     rintro ⟨⟨a,ha⟩,⟨b,hb⟩⟩ ⟨⟨c,hc⟩,⟨d,hd⟩⟩ h
     change (a,b)=(c,d) at h
     cases Prod.mk.inj h with
     | intro e g => cases e;cases g;rfl
-  mem:= by
+  mem:=by
     rintro ⟨⟨k,j,a,b⟩,i⟩
     constructor
     · rintro ⟨⟨⟨e,he⟩,⟨t,ht⟩⟩,h⟩
@@ -50,9 +46,8 @@ def seeds (m s q T:ℕ) : Chart (Seeds m s q T) (fun u=>Cell m s u.1 ∧ within 
       exact ⟨(mem_localBasisFinset_iff _ _ _ _ _ _).mp he,ht⟩
     · rintro ⟨hc,ht⟩
       exact ⟨⟨⟨_,(mem_localBasisFinset_iff m s k j a b).mpr hc⟩,i,ht⟩,rfl⟩
-
 def chartSub {A:Type} {p:Key→Prop} (a:Chart A p) (q:Key→Prop):
-    Chart {x:A//q (a.f x)} (fun u=>p u ∧ q u) where
+    Chart {x:A//q (a.f x)} (fun u=>p u∧q u) where
   f x:=a.f x.1
   inj:=fun _ _ h=>Subtype.ext (a.inj h)
   mem:=by
@@ -63,20 +58,17 @@ def chartSub {A:Type} {p:Key→Prop} (a:Chart A p) (q:Key→Prop):
       exact ⟨⟨x.1,rfl⟩,x.2⟩
     · rintro ⟨⟨x,rfl⟩,h⟩
       exact ⟨⟨x,h⟩,rfl⟩
-
 def picked (n m s r J q T:ℕ) : Chart (Pick n m s r J q T)
-    (fun u=>(Cell n s u.1 ∧ within q T u) ∧ chosen m r J u.1) :=
+    (fun u=>(Cell n s u.1∧within q T u)∧chosen m r J u.1):=
   chartSub (seeds n s q T) (fun u=>chosen m r J u.1)
-
 theorem all_pick (n m s J q T:ℕ) (hn:m≤n) (hj:2*m+s≤J+2) :
-    Fintype.card (Pick n m s s J q T) = Fintype.card (Seeds m s q T) := by
+    Fintype.card (Pick n m s s J q T) = Fintype.card (Seeds m s q T):=by
   refine same (picked _ _ _ _ _ _ _) (seeds _ _ _ _) ?_
   rintro ⟨⟨k,j,a,b⟩,i⟩
   simp only[Cell,depth,chosen,within,localWeight]
   omega
-
 def chartSum {A B:Type} {p q:Key→Prop} (a:Chart A p) (b:Chart B q)
-    (hd:∀u,p u → q u → False) : Chart (A ⊕ B) (fun u=>p u ∨ q u) where
+    (hd:∀u,p u → q u → False) : Chart (A ⊕ B) (fun u=>p u∨q u) where
   f:=Sum.elim a.f b.f
   inj:=by
     rintro (x|x) (y|y) h
@@ -94,14 +86,12 @@ def chartSum {A B:Type} {p q:Key→Prop} (a:Chart A p) (b:Chart B q)
     · rintro (⟨x,h⟩|⟨x,h⟩)
       · exact ⟨.inl x,h⟩
       · exact ⟨.inr x,h⟩
-
-def len (q T j k b:ℕ):ℕ := T+1-q*(k+j+2*b)
+def len (q T j k b:ℕ):ℕ:=T+1-q*(k+j+2*b)
 abbrev High (s r q T:ℕ) (N:ℕ→ℕ→ℕ):=
-  Σ h:Fin (s-r), Σ k:Fin (h.val+1), Σ b:Fin (N (s-h.val) k.val), Fin (len q T (s-h.val) k.val b.val)
-
+  Σ h:Fin (s-r),Σ k:Fin (h.val+1),Σ b:Fin (N (s-h.val) k.val),Fin (len q T (s-h.val) k.val b.val)
 def upper (s r q T:ℕ) (N:ℕ→ℕ→ℕ):Chart (High s r q T N)
-    (fun u=>r<u.1.2.1 ∧ u.1.1+u.1.2.1≤s ∧ u.1.2.2.1=0 ∧
-      u.1.2.2.2<N u.1.2.1 u.1.1 ∧ within q T u) where
+    (fun u=>r<u.1.2.1∧u.1.1+u.1.2.1≤s∧u.1.2.2.1=0∧
+      u.1.2.2.2<N u.1.2.1 u.1.1∧within q T u) where
   f v:=((v.2.1.val,s-v.1.val,0,v.2.2.1.val),v.2.2.2.val)
   inj:=by
     rintro ⟨⟨h,hh⟩,⟨k,hk⟩,⟨b,hb⟩,⟨i,hi⟩⟩ ⟨⟨j,hj⟩,⟨x,hx⟩,⟨y,hy⟩,⟨z,hz⟩⟩ h0
@@ -134,13 +124,12 @@ def upper (s r q T:ℕ) (N:ℕ→ℕ→ℕ):Chart (High s r q T N)
         rw[e];exact hi
       · change ((k,s-(s-j),0,b),i)=_
         rw[e]
-
-abbrev Low (m s r q T:ℕ) := {x:Seeds m s q T//x.1.1.2.1≤r}
+abbrev Low (m s r q T:ℕ):={x:Seeds m s q T//x.1.1.2.1≤r}
 def upDown (m s r q T:ℕ) (N:ℕ→ℕ→ℕ) :
     Chart (Low m s r q T ⊕ High s r q T N)
-    (fun u=>((Cell m s u.1 ∧ within q T u) ∧ u.1.2.1≤r) ∨
-      (r<u.1.2.1 ∧ u.1.1+u.1.2.1≤s ∧ u.1.2.2.1=0 ∧
-      u.1.2.2.2<N u.1.2.1 u.1.1 ∧ within q T u)) :=
+    (fun u=>((Cell m s u.1∧within q T u)∧u.1.2.1≤r)∨
+      (r<u.1.2.1∧u.1.1+u.1.2.1≤s∧u.1.2.2.1=0∧
+      u.1.2.2.2<N u.1.2.1 u.1.1∧within q T u)):=
   chartSum (chartSub (seeds m s q T) (fun u=>u.1.2.1≤r)) (upper s r q T N)
     (fun _ h g=>not_le.mpr g.1 h.2)
 def oldN (m _j k:ℕ):ℕ:=m-k
@@ -152,7 +141,6 @@ theorem split_old (m s r q T:ℕ) (hr:1≤r):
   rintro ⟨⟨k,j,a,b⟩,i⟩
   simp only[Cell,depth,within,localWeight,oldN]
   omega
-
 theorem split_new (n m s r J q T:ℕ) (hr:1≤r) (hn:m≤n) (hn':J<n) (hj:2*m+r≤J+2):
     Fintype.card (Pick n m s r J q T)=Fintype.card (Low m s r q T)+Fintype.card (High s r q T (newN J)):=by
   rw[←Fintype.card_sum]
@@ -162,9 +150,6 @@ theorem split_new (n m s r J q T:ℕ) (hr:1≤r) (hn:m≤n) (hn':J<n) (hj:2*m+r�
   omega
 end
 end ProximityPrize.SubmissionBinaryLower.Band70
-
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.Band70
 open Polynomial B6401ContactKerD B6401QuotInterp B6402SeedCoordinates
 open B6402FilteredJets B6402ProductJets B6402PrimarySystem B6402QuotientSpace
@@ -177,21 +162,19 @@ variable {K:Type*} [Field K]
 local notation "R" => Polynomial K
 local notation "LP" => LocalPoly (Polynomial K)
 open scoped Classical
-def block (q T j k n:ℕ) : ℤ := ∑ b ∈ Finset.range n, (len q T j k b:ℤ)
+def block (q T j k n:ℕ) : ℤ:=∑ b ∈ Finset.range n,(len q T j k b:ℤ)
 def line (q T j:ℕ) (N:ℕ→ℕ→ℕ) (h:ℕ):ℤ:=
   ∑ k ∈ Finset.range h,block q T j k (N j k)
 def count (s r q T:ℕ) (N:ℕ→ℕ→ℕ):ℤ:=
   ∑ h ∈ Finset.range (s-r),line q T (s-h) N (h+1)
-
 theorem high_count (s r q T:ℕ) (N:ℕ→ℕ→ℕ):
     (Fintype.card (High s r q T N):ℤ)=count s r q T N:=by
   simp only [High,Fintype.card_sigma,Fintype.card_fin,Nat.cast_sum]
   unfold count line block
   simp only [←Fin.sum_univ_eq_sum_range]
-
 theorem block_upper (q T H j k u v:ℕ) (hu:u≤v) :
     block q T j k v-block q (T-H) j k u ≤
-      ((v:ℤ)-u)*(T+1)+(u:ℤ)*H := by
+      ((v:ℤ)-u)*(T+1)+(u:ℤ)*H:=by
   have aux:block q T j k u ≤ block q (T-H) j k u+(u:ℤ)*H:=by
     unfold block
     have z:(u:ℤ)*H=∑ _∈Finset.range u,(H:ℤ):=by simp
@@ -200,16 +183,15 @@ theorem block_upper (q T H j k u v:ℕ) (hu:u≤v) :
     intro b _
     unfold len
     omega
-  induction v, hu using Nat.le_induction with
+  induction v,hu using Nat.le_induction with
   | base=>simpa using (by linarith: block q T j k u-block q (T-H) j k u≤ (u:ℤ)*H)
   | succ v hv ih =>
     have e:block q T j k (v+1)=block q T j k v+len q T j k v:=Finset.sum_range_succ _ _
     have w:(len q T j k v:ℤ) ≤ (T:ℤ)+1:=by unfold len;omega
     rw [e];push_cast;linarith
-
 theorem block_lower (q T H j k u v:ℕ) (hu:u≤v) (h:j+k+2*v≤30000) :
     ((v:ℤ)-u)*((T:ℤ)+1-30000*q) ≤
-      block q T j k v-block q (T-H) j k u := by
+      block q T j k v-block q (T-H) j k u:=by
   have aux:block q (T-H) j k u ≤ block q T j k u:=by
     apply Finset.sum_le_sum
     intro b _
@@ -223,7 +205,6 @@ theorem block_lower (q T H j k u v:ℕ) (hu:u≤v) (h:j+k+2*v≤30000) :
     rw[Nat.mul_comm q 30000] at bd
     have w:(T:ℤ)+1-30000*q ≤ len q T j k v:=by unfold len;omega
     rw [e];push_cast;linarith [ih (by omega)]
-
 def gap (j k:ℕ):ℤ:=(newN 25371 j k:ℤ)-newN 25366 j k
 theorem gap_sum (j h:ℕ) (he:j+h≤4352):
     2*(∑k∈Finset.range h,gap j k)≤5*h+1:=by
@@ -238,7 +219,6 @@ theorem gap_sum (j h:ℕ) (he:j+h≤4352):
   rw[e]
   unfold newN
   omega
-
 theorem shared (q T H j k:ℕ) (he:j+k≤4352) (hH:H≤42*q):
     block q T j k (newN 25371 j k)-block q (T-H) j k (newN 25366 j k) -
     (block q T j k (oldN 12162 j k)-block q (T-H) j k (oldN 12160 j k)) ≤
@@ -255,9 +235,6 @@ theorem shared (q T H j k:ℕ) (he:j+k≤4352) (hH:H≤42*q):
   linarith only [hu,hl,fee]
 end
 end ProximityPrize.SubmissionBinaryLower.Band70
-
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.Band70
 open Polynomial B6401ContactKerD B6401QuotInterp B6402SeedCoordinates
 open B6402FilteredJets B6402ProductJets B6402PrimarySystem B6402QuotientSpace
@@ -270,12 +247,11 @@ variable {K:Type*} [Field K]
 local notation "R" => Polynomial K
 local notation "LP" => LocalPoly (Polynomial K)
 open scoped Classical
-def fee (q T H j h:ℕ) (A B:ℕ→ℕ→ℕ) :ℤ :=
+def fee (q T H j h:ℕ) (A B:ℕ→ℕ→ℕ) :ℤ:=
   line q T j A (h+1)-line q (T-H) j B h
-
 theorem fee_bound (q T H j h:ℕ) (he:j+h=4352) (hH:H≤42*q):
     2*(fee q T H j h (newN 25371) (newN 25366)-fee q T H j h (oldN 12162) (oldN 12160))≤
-    (3*(h:ℤ)-3303)*(T+1)+(1220000*(h:ℤ)+730000000)*q := by
+    (3*(h:ℤ)-3303)*(T+1)+(1220000*(h:ℤ)+730000000)*q:=by
   have hu:=block_upper q T H j h 0 (newN 25371 j h) (by omega)
   have hl:=block_lower q T H j h 0 (oldN 12162 j h) (by omega) (by unfold oldN;omega)
   have n1:(newN 25371 j h:ℤ)=10510:=by unfold newN;omega
@@ -299,26 +275,24 @@ theorem fee_bound (q T H j h:ℕ) (he:j+h=4352) (hH:H≤42*q):
   unfold fee
   rw[step,step]
   linarith only[hu,hl,sum,g,show (0:ℤ)≤q by positivity,show (0:ℤ)≤(h:ℤ)*q by positivity]
-
 theorem fee_sum (q T H r s:ℕ) (hs:r<s) (A B:ℕ→ℕ→ℕ) :
     count s r q T A-count (s-1) r q (T-H) B =
-      ∑h∈Finset.range (s-r), fee q T H (s-h) h A B:=by
+      ∑h∈Finset.range (s-r),fee q T H (s-h) h A B:=by
   unfold count fee
   rw [Finset.sum_sub_distrib]
   congr 1
-  rw [show s-r=s-1-r+1 by omega, Finset.sum_range_succ']
+  rw [show s-r=s-1-r+1 by omega,Finset.sum_range_succ']
   have hz:line q (T-H) (s-0) B 0=0:=by simp [line]
   rw [hz,add_zero]
   apply Finset.sum_congr rfl
   intro h _
   rw [show s-1-h=s-(h+1) by omega]
-
 theorem pay_each (q T H:ℕ) (hH:H≤42*q) :
     count 4352 952 q T (newN 25371)-count 4351 952 q (T-H) (newN 25366) -
     (count 4352 952 q T (oldN 12162)-count 4351 952 q (T-H) (oldN 12160)) ≤
     (3052350:ℤ)*(T+1)+5000000000000*q:=by
   have sumBound (n:ℕ) (hn:n≤3400):
-      4*∑h∈Finset.range n, (fee q T H (4352-h) h (newN 25371) (newN 25366)-
+      4*∑h∈Finset.range n,(fee q T H (4352-h) h (newN 25371) (newN 25366)-
         fee q T H (4352-h) h (oldN 12162) (oldN 12160)) ≤
       (3*(n:ℤ)*(n-1)-6606*n)*(T+1)+(1220000*(n:ℤ)*(n-1)+1460000000*n)*q:=by
     induction n with
@@ -335,9 +309,6 @@ theorem pay_each (q T H:ℕ) (hH:H≤42*q) :
   linarith only[h,show (0:ℤ)≤q by positivity]
 end
 end ProximityPrize.SubmissionBinaryLower.Band70
-
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.Band70
 open Polynomial B6401ContactKerD B6401QuotInterp B6402SeedCoordinates
 open B6402FilteredJets B6402ProductJets B6402PrimarySystem B6402QuotientSpace
@@ -364,10 +335,7 @@ theorem thin_charge (q T H:ℕ) (hH:H≤42*q) :
 end
 end ProximityPrize.SubmissionBinaryLower.Band70
 end ProofsBandPrice70
-
 section ProofsOuterBand72
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407MixedTotal
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
 open B6402SeedCoordinates B6402QuotientSpace B6402MixedDegree B6402PrimarySystem
@@ -416,12 +384,12 @@ theorem interpolateOuter72 {w W WF s q T H J JB:ℕ}
     (∑ i,Fintype.card (Pick (pad J-orders i) (primaryOrder i-orders i) (s-1) (rho i) (length71 J s (rho i)-5) q (T-H)))+
     Fintype.card (ExceptionalColumns49 B l JB T H exceptionalDepth db)) :
   ∃ (u:Global K w W s q T) (v:Aux K primaryOrder orders s 1 q T H),
-   Outer72.Paid F (source q T u) hE bd ∧
-   resultant F (source q T u) 1 s≠0∧totalDegree (source q T u)≤ J ∧
+   Outer72.Paid F (source q T u) hE bd∧
+   resultant F (source q T u) 1 s≠0∧totalDegree (source q T u)≤ J∧
    (∀ i,twOrdGE (localized (x i) (y i) (decode (width q T) u)-
-    localized (x i) (y i) fc*multiplier (decode (localWidth q (T-H)) (v i))) (primaryOrder i)) ∧
+    localized (x i) (y i) fc*multiplier (decode (localWidth q (T-H)) (v i))) (primaryOrder i))∧
    (∀ r:R,∀ l< regularDepth r,∀ j,resultantOrder (primaryOrder (reg r)) (orders (reg r)) s≤2*l+j → j≤ J+4*s →
-    ((B6402RegularSystem.phi F (x (reg r)) (y (reg r)) u).coeff j).coeff (2*l)=0) ∧
+    ((B6402RegularSystem.phi F (x (reg r)) (y (reg r)) u).coeff j).coeff (2*l)=0)∧
    (∀ r:B,remainderConditions (localized (x (bad r)) (y (bad r)) fc) (a r) (L r) (exceptionalDepth r)
     (localSource (x (bad r)) (y (bad r)) u)):=by
  classical
@@ -431,22 +399,22 @@ theorem interpolateOuter72 {w W WF s q T H J JB:ℕ}
  let bx:=x ∘ bad
  let byv:=y ∘ bad
  let bf (r:B):=localized (bx r) (byv r) fc
- let L₁ : (U×V)→ₗ[K](Global K w W s q T×V) :=
+ let L₁ : (U×V)→ₗ[K](Global K w W s q T×V):=
   ((B6407TotalDegree.extend w W s q T J).comp (LinearMap.fst K U V)).prod (LinearMap.snd K U V)
  let sourceRead:=(B6407TotalDegree.extend w W s q T J).comp
   ((LinearMap.fst K U V).comp (LinearMap.fst K (U×V) C))
  let primaryRows:=(Band70.system primaryOrder orders rho x y fc).comp
   (L₁.comp (LinearMap.fst K (U×V) C))
- let regularRows : ((U×V)×C)→ₗ[K]((r : R)→ ShiftBound71.Sites (orders (reg r)) (primaryOrder (reg r)) s (regularDepth r) J q (T+s*H)→ K) :=
+ let regularRows : ((U×V)×C)→ₗ[K]((r : R)→ ShiftBound71.Sites (orders (reg r)) (primaryOrder (reg r)) s (regularDepth r) J q (T+s*H)→ K):=
   LinearMap.pi (fun i =>
    (ShiftBound71.mixed_eq F (x (reg i)) (y (reg i)) (orders (reg i)) (primaryOrder (reg i)) (regularDepth i) J (T+s*H)).comp sourceRead)
- let zread (i : B) : C→ₗ[K] ACols49 K l JB T H (db i) (exceptionalDepth i) :=
+ let zread (i : B) : C→ₗ[K] ACols49 K l JB T H (db i) (exceptionalDepth i):=
   LinearMap.pi fun j => LinearMap.pi fun t => LinearMap.proj ⟨i,j,t⟩
- let btests (i : B) : ((U×V)×C)→ₗ[K] Eqs49 K l JB T H (exceptionalDepth i) :=
+ let btests (i : B) : ((U×V)×C)→ₗ[K] Eqs49 K l JB T H (exceptionalDepth i):=
   (B6402ExceptionalInterpolation.tests49 (bf i) (a i) (L i)
    (Band70.residual primaryOrder orders rho x y fc (bad i))).comp
    ((L₁.comp (LinearMap.fst K (U×V) C)).prod ((zread i).comp (LinearMap.snd K (U×V) C)))
- let BRows : ((U×V)×C)→ₗ[K](ExceptionalRows49 B l JB T H exceptionalDepth→ K) :=
+ let BRows : ((U×V)×C)→ₗ[K](ExceptionalRows49 B l JB T H exceptionalDepth→ K):=
   LinearMap.pi fun r => (LinearMap.proj r.2.2).comp ((LinearMap.proj r.2.1).comp (btests r.1))
  let ERows:=(Outer72.checkMap F hE w W s q T H bd Mx Nz J).comp sourceRead
  let rows:=primaryRows.prod (regularRows.prod (BRows.prod ERows))
@@ -456,17 +424,17 @@ theorem interpolateOuter72 {w W WF s q T H J JB:ℕ}
  let out:=(LinearMap.fst K U V).comp (LinearMap.fst K (U×V) C)
  have hw0:0< w:=by omega
  have hfc:=heq ▸ height
- have hf r j:Bounds ((bf r).coeff (j+1)) (2*(j+1)) 5 H :=
+ have hf r j:Bounds ((bf r).coeff (j+1)) (2*(j+1)) 5 H:=
   B6402LocalInput.Sharp.shifted_factor49 (by omega) _ _ (hy (bad r)) fc F heq height fdeg slope (bad0 r) j
  have bfCap:=total_cap_band hw0 fc (J:=5) (by rw[←heq,total])
  have contact (u:U) (v:V)
-   (h:Band70.system primaryOrder orders rho x y fc (B6407TotalDegree.extend w W s q T J u,v)=0) :=
+   (h:Band70.system primaryOrder orders rho x y fc (B6407TotalDegree.extend w W s q T J u,v)=0):=
    residual_contact primaryOrder orders rho x y fc hw0 hs hJ hH hm hy bfCap hfc
      (B6407TotalDegree.extend w W s q T J u,v)
      (total_cap_band hw0 _ (total_source hw0 u)) h
  have unique:∀ u,rows u=0 → out u=0 → u=0:=by
   rintro ⟨⟨u,v⟩,z⟩ eq eu
-  have p:Band70.system primaryOrder orders rho x y fc (B6407TotalDegree.extend w W s q T J u,v)=0 :=
+  have p:Band70.system primaryOrder orders rho x y fc (B6407TotalDegree.extend w W s q T J u,v)=0:=
    congrArg Prod.fst eq
   change u=0 at eu
   have uu:B6407TotalDegree.extend w W s q T J u=0:=by rw[eu,map_zero]
@@ -475,16 +443,16 @@ theorem interpolateOuter72 {w W WF s q T H J JB:ℕ}
    have con:=contact u v p i
    rw[uu] at con
    let g:=Band70.residual primaryOrder orders rho x y fc (J:=J) (w:=w) (W:=W) (s:=s) (q:=q) (T:=T) (H:=H) i
-   have eg:g (0,v) = 0-localized (x i) (y i) fc*evalV (includeV (v i)) := by
+   have eg:g (0,v) = 0-localized (x i) (y i) fc*evalV (includeV (v i)):=by
     change localized (x i) (y i) (decode (width q T) (0:Global K w W s q T)) - (localized (x i) (y i) fc*evalV (includeV (v i))) = _
-    have zz:localized (x i) (y i) (decode (width q T) (0:Global K w W s q T))=0:= (localSource (w:=w) (W:=W) (s:=s) (q:=q) (T:=T) (x i) (y i)).map_zero
+    have zz:localized (x i) (y i) (decode (width q T) (0:Global K w W s q T))=0:=(localSource (w:=w) (W:=W) (s:=s) (q:=q) (T:=T) (x i) (y i)).map_zero
     rw[zz]
    unfold g at eg
    rw[eg] at con
    apply unique_point (hp i) _ (ord i) (exactOrd i) _ (v i) con
    intro hi
    obtain ⟨j,rfl⟩:=hx i hi
-   exact ⟨by rw[hf0];exact mul_ne_zero (haN j) (hLne j), fun t=>(hf j t).slope⟩
+   exact ⟨by rw[hf0];exact mul_ne_zero (haN j) (hLne j),fun t=>(hf j t).slope⟩
   have ez:BRows ((u,v),z)=0:=congrArg (fun p => p.2.2.1) eq
   have zz:z=0:=by
    funext ⟨i,j,t⟩
@@ -528,7 +496,7 @@ theorem interpolateOuter72 {w W WF s q T H J JB:ℕ}
    exact trim_contact (hm i) (v' i) _ _ (ord i) (contact u v hp i).1
  ·have er:regularRows ((u,v),z)=0:=congrArg (fun p => p.2.1) zero
   intro i l hl j lo hi
-  have eo:ShiftBound71.mixed_eq F (x (reg i)) (y (reg i)) (orders (reg i)) (primaryOrder (reg i)) (regularDepth i) J (T+s*H) U'=0 :=
+  have eo:ShiftBound71.mixed_eq F (x (reg i)) (y (reg i)) (orders (reg i)) (primaryOrder (reg i)) (regularDepth i) J (T+s*H) U'=0:=
    congrFun er i
   exact ShiftBound71.zero_mixed F (x (reg i)) (y (reg i)) (orders (reg i)) (primaryOrder (reg i)) (regularDepth i) J H hw0
    (hy (reg i)) height U' eo (fdeg 0) quartic.le inv (kreg i)
@@ -548,9 +516,8 @@ theorem interpolateOuter72 {w W WF s q T H J JB:ℕ}
   have hs':=restore (bf i) (a i) (L i) (hf0 i) (exceptionalDepth i)
     (g (U',v)) (evalV (v' (bad i))) ht
   change remainderConditions (bf i) (a i) (L i) (exceptionalDepth i)
-    (localized (x (bad i)) (y (bad i)) (decode (width q T) U') - bf i*evalV (v' (bad i)) + bf i*evalV (v' (bad i))) at hs'
+    (localized (x (bad i)) (y (bad i)) (decode (width q T) U') - bf i*evalV (v' (bad i))+bf i*evalV (v' (bad i))) at hs'
   rwa [sub_add_cancel] at hs'
-
 section
 open B6402MixedDegree B6402SeedCoordinates B6402PrimarySystem B6402RegularSystem B6402FibreSlice
 open B6402ExceptionalSystem B6402ExceptionalFibres B6402ExceptionalSupport P64LineOrder BCHKSSubstitutionVanish
@@ -610,12 +577,12 @@ theorem clearedBand72 {w W WF s q T H J JB:ℕ}
    Fintype.card (TotalSlots w W s q T J)+
     (∑ i,Fintype.card (Pick (pad J-k i) (m i-k i) (s-1) (rho i) (length71 J s (rho i)-5) q (T-H)))+
     Fintype.card (ExceptionalColumns49 E l JB T H be db)):
-  ∃ (Q':BiPoly (Polynomial K)) (excluded:Finset K),Q'≠0∧Q'.natDegree≤ J+4*s ∧
-   excluded.card≤ Fintype.card R*H ∧
-   (∀ j a,((Q'.coeff j).coeff a).natDegree≤ T+s*H) ∧
-   weightedSupportDegree Q' w+2*depth*regularSites.card≤ W+s*(WF-(w-1)) ∧
+  ∃ (Q':BiPoly (Polynomial K)) (excluded:Finset K),Q'≠0∧Q'.natDegree≤ J+4*s∧
+   excluded.card≤ Fintype.card R*H∧
+   (∀ j a,((Q'.coeff j).coeff a).natDegree≤ T+s*H)∧
+   weightedSupportDegree Q' w+2*depth*regularSites.card≤ W+s*(WF-(w-1))∧
    (∀ i,resultantOrder (m i) (k i) s≤
-    lineOrd Q' (x i) (y i)+(if i∈regularSites then 2*depth else 0)) ∧
+    lineOrd Q' (x i) (y i)+(if i∈regularSites then 2*depth else 0))∧
    ∀ z∉excluded,Outer72.Clear x F hE z→∀ (P:K[X]) (fits:Finset I),P.natDegree≤ w→evalContact (evalZContact F z) P=0 →
     (∀ i,i∈fits↔P.eval (x i)=(y i).eval z) →
     W<2*bd*hE.natDegree+(∑ i,if i∈fits then 2*m i else 2*b i) →
@@ -628,14 +595,10 @@ theorem clearedBand72 {w W WF s q T H J JB:ℕ}
  exact clearedOuter72 hw hs x y reg ex regularSites depth k m b br be er cover mark
   fc F heq height irr slope inv fweight hwf quartic ord
   (fun r => (kreg r).imp_right fun h=> ⟨h.1,h.2.2⟩) regF u v pay proper bound primary rtests L exForm etests
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6407MixedTotal
 end ProofsOuterBand72
-
 section ProofsTopBand70Core
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B64TopBand70
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params (wY Ndom)
@@ -693,7 +656,6 @@ theorem thin_le65 {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q):thinTwos46 f �
  intro i hi
  obtain ⟨k,ex,_⟩:=mem_thinTwos46.mp hi
  exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,k,ex⟩
-
 theorem thinTotalSum (w₀ n:ℕ):
    (∑ j∈Finset.range n,(((w₀:ℤ)+2*j+1)))=(n:ℤ)*(w₀+n):=by
  induction n with
@@ -706,7 +668,6 @@ theorem thinExtraSum (w₀ J₀ n:ℕ):
  | zero=>simp
  | succ n ih=>rw[Finset.sum_range_succ,ih];push_cast;ring
 noncomputable def width72 {E:Finset I} (zc:Finset I) (i:↥E):ℕ:=if i.val∈zc then 0 else 1
-
 theorem tail_debt_general (w₀ J₀:ℕ) (hj:1≤J₀) (E zc:Finset I) (sub:zc⊆E) (T H:ℕ) (ht:H≤T) (b:ℕ) (cost extra:ℤ)
  (cs:(b:ℤ)*(w₀+b)=cost) (es:(b:ℤ)*(w₀+b)*(J₀+1)+(b:ℤ)*(b-1)*(3*(w₀:ℤ)+1+4*b)=extra):
   (Fintype.card (ExceptionalRows49 ↥E w₀ J₀ T H (fun _=> b)):ℤ) -
@@ -745,28 +706,23 @@ theorem tail_debt_general (w₀ J₀:ℕ) (hj:1≤J₀) (E zc:Finset I) (sub:zc�
  simp only[ExceptionalRows49,ExceptionalColumns49,Fintype.card_sigma,Fintype.card_coe,Nat.cast_sum]
  simp only[Finset.sum_sub_distrib] at all
  linarith only[all]
-
 theorem tail_debt {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (zc:Finset I) (sub:zc⊆thinTwos46 f) (T H:ℕ) (ht:H≤T):
   (Fintype.card (ExceptionalRows49 ↥(thinTwos46 f) 952 25371 T H (fun _=> 3648)):ℤ) -
    Fintype.card (ExceptionalColumns49 ↥(thinTwos46 f) 952 25371 T H (fun _=> 3648) (width72 zc)) ≤
    ((thinTwos46 f).card:ℤ)*(16780800*((T:ℤ)+1)+657908420544*H) - (zc.card:ℤ)*16780800*((T:ℤ)+1):=by
  exact tail_debt_general 952 25371 (by decide) (thinTwos46 f) zc sub T H ht 3648 _ _ (by norm_num) (by norm_num)
-
-
 section
 open B6402FibreSlice P64Found P64LineOrder
 local notation (priority := high) "X" => Polynomial.X
 noncomputable def pureFive72 {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q):Finset I:=
- Finset.univ.filter fun i=> f.k i=2∧exceptional f i ∧
-  ((evalXAt (f.F.coeff 0) (BinaryIRSProfile.domain i)).coeff 3=0 ∨
-   (evalXAt (f.F.coeff 0) (BinaryIRSProfile.domain i)).coeff 5=0) ∧
+ Finset.univ.filter fun i=> f.k i=2∧exceptional f i∧
+  ((evalXAt (f.F.coeff 0) (BinaryIRSProfile.domain i)).coeff 3=0∨
+   (evalXAt (f.F.coeff 0) (BinaryIRSProfile.domain i)).coeff 5=0)∧
   (taylor (linePow u₀ u₁ q i) (evalXAt (f.F.coeff 0) (BinaryIRSProfile.domain i))).coeff 4=0
-
 theorem pure_sub72 {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q):pureFive72 f⊆thinTwos46 f:=by
  intro i h
  obtain ⟨two,bad,hc,_⟩:=(Finset.mem_filter.mp h).2
  exact mem_thinTwos46.mpr ⟨two,bad,hc⟩
-
 private theorem taylor_coeff_sum72 {R:Type*} [CommRing R] (p:R[X]) (x:R) (n k:ℕ)
   (d:p.natDegree< n):
   (taylor x p).coeff k=∑ j∈Finset.range n,p.coeff j*(x^(j-k)*(j.choose k:R)):=by
@@ -789,7 +745,7 @@ theorem pureThree_fibre72 {u₀ u₁:I→ K} {q H:ℕ} (f:Model u₀ u₁ q)
   (height:mixed q f.F≤ H) (i:I) (one:f.k i=2) (bad:B6407LabelFibre.exceptional f i)
   (top:(evalXAt (f.F.coeff 0) (BinaryIRSProfile.domain i)).coeff 5=0)
   (h4:(taylor (linePow u₀ u₁ q i) (evalXAt (f.F.coeff 0) (BinaryIRSProfile.domain i))).coeff 4=0):
-  ∃ L:Fibre K,L≠0∧Bounds L 0 0 H ∧
+  ∃ L:Fibre K,L≠0∧Bounds L 0 0 H∧
    (localized (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) f.fc).coeff 0=
     (X:Fibre K)^(2*f.k i-1)*L:=by
  let x:=BinaryIRSProfile.domain i
@@ -852,10 +808,9 @@ theorem pureThree_fibre72 {u₀ u₁:I→ K} {q H:ℕ} (f:Model u₀ u₁ q)
    simpa using (support a b j nz).2.2
  ·change p=_
   rw[ep,show g=X^(2*f.k i-1)*L from form,Polynomial.map_mul,Polynomial.map_pow,Polynomial.map_X]
-
 theorem pure_fibre72 {u₀ u₁:I→ K} {q H:ℕ} (f:Model u₀ u₁ q)
   (height:mixed q f.F≤ H) (i:I) (hi:i∈pureFive72 f):
-  ∃ r:ℕ,r≤5∧∃ L:Fibre K,L≠0∧Bounds L 0 0 H ∧
+  ∃ r:ℕ,r≤5∧∃ L:Fibre K,L≠0∧Bounds L 0 0 H∧
    (localized (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) f.fc).coeff 0=
     (X:Fibre K)^r*L:=by
  obtain ⟨two,bad,hc,h4⟩:=(Finset.mem_filter.mp hi).2
@@ -928,12 +883,10 @@ theorem pure_fibre72 {u₀ u₁:I→ K} {q H:ℕ} (f:Model u₀ u₁ q)
    simpa using (support a b j nz).2.2
  ·change p=_
   rw[ep,form,Polynomial.map_mul,Polynomial.map_pow,Polynomial.map_X]
-
 end
-
 noncomputable def ones {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q):Finset I:=
- Finset.univ.filter fun i => f.k i=1 ∧ ¬exceptional f i ∧
-   (evalXAt (f.F.coeff 1) (BinaryIRSProfile.domain i)).natDegree<4 ∧
+ Finset.univ.filter fun i => f.k i=1∧¬exceptional f i∧
+   (evalXAt (f.F.coeff 1) (BinaryIRSProfile.domain i)).natDegree<4∧
    (evalXAt (f.F.coeff 0) (BinaryIRSProfile.domain i)).coeff 5=0
 noncomputable def extra {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q):Finset I:=thinTwos46 f ∪ ones f
 theorem one_order {u₀ u₁:I→K} {q:ℕ} {f:Model u₀ u₁ q} {i:I} (h:i∈ones f):f.k i=1:=
@@ -988,15 +941,15 @@ theorem order_at (k r t e l:ℕ) (hk:k≤3)
   (eq:resultantOrder (8514+r+t+e) k 4352≤l+2*r):
   (2*8514:ℤ)+2*(t:ℤ)+2*(e:ℤ)+4352*(2*(k:ℤ)-1)≤(l:ℤ):=by
  interval_cases k<;>simp[resultantOrder] at eq<;>omega
-theorem cleaned_weight_numeric (w wf nr nt ne u73:ℕ) (h1:wf≤5664000) (h2:7296*ne+u73≤390120320 ∧ nt≤90698)
+theorem cleaned_weight_numeric (w wf nr nt ne u73:ℕ) (h1:wf≤5664000) (h2:7296*ne+u73≤390120320∧nt≤90698)
   (h3:w+2*378*nr≤2*(8514*1477060+378*nr+1996*nt+3648*ne)-1+u73+4352*(wf-1048574)):
   w≤45989898368:=by
- have up : wf-1048574≤4615426 := Nat.sub_le_sub_right h1 1048574
- have top : w+2*378*nr≤2*(8514*1477060+378*nr+1996*nt+3648*ne)+u73+4352*4615426 :=
+ have up : wf-1048574≤4615426:=Nat.sub_le_sub_right h1 1048574
+ have top : w+2*378*nr≤2*(8514*1477060+378*nr+1996*nt+3648*ne)+u73+4352*4615426:=
   h3.trans (Nat.add_le_add (Nat.add_le_add_right (Nat.sub_le _ _) _) (Nat.mul_le_mul_left 4352 up))
  linarith only [top,h2.1,h2.2]
 theorem cleaned_weight {u₀ u₁:I→K} {q:ℕ} {f:Model u₀ u₁ q} {Q:BiPoly (Polynomial K)}
-  {u73:ℕ} (hi:f.WF≤5664000) (charge:7296*(extra f).card+u73≤390120320 ∧ (three f).card≤90698)
+  {u73:ℕ} (hi:f.WF≤5664000) (charge:7296*(extra f).card+u73≤390120320∧(three f).card≤90698)
   (wt:weightedSupportDegree Q wY+2*378*(regular f).card≤weight f+u73+4352*(f.WF-(wY-1))):
   weightedSupportDegree Q wY≤45989898368:=by
  have hw:(wY-1:ℕ)=1048574:=by decide
@@ -1097,7 +1050,7 @@ theorem local_cost_grouped {u₀ u₁:I→K} {q:ℕ}
  simp only[hpart,Finset.sum_add_distrib,← Finset.sum_filter,
   Finset.filter_mem_eq_inter,Finset.univ_inter,Finset.sum_const,nsmul_eq_mul]
  dsimp only[s0,s1,s2e,s2r,s3]
- rw[excTwo_card_eq]; unfold count; ring
+ rw[excTwo_card_eq];unfold count;ring
 theorem sum_int_sub {α:Type*} (s:Finset α) (f g:α→ℕ):
   (∑ i∈s,((f i:ℤ)-(g i:ℤ)))=((∑ i∈s,f i:ℕ):ℤ)-((∑ i∈s,g i:ℕ):ℤ):=by
  rw[Finset.sum_sub_distrib,Nat.cast_sum,Nat.cast_sum]
@@ -1105,16 +1058,16 @@ theorem enum_finset (S:Finset I):
   ∃ r:Fin S.card→I,(∀ j,r j∈S)∧(∀ i∈S,∃ j,r j=i):=by
  classical
  let e:Fin S.card ≃ ↥S:=(Fintype.equivFinOfCardEq (Fintype.card_coe S)).symm
- refine ⟨fun r=> (e r).val,fun r=> (e r).property, ?_⟩
+ refine ⟨fun r=> (e r).val,fun r=> (e r).property,?_⟩
  intro i hi;exact ⟨e.symm ⟨i,hi⟩,congrArg Subtype.val (e.apply_symm_apply ⟨i,hi⟩)⟩
 theorem regular_site {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q)
-  (i:I) (h:i∈regular f):f.k i=2 ∧
+  (i:I) (h:i∈regular f):f.k i=2∧
   evalXAt (f.F.coeff 1) (BinaryIRSProfile.domain i)≠0∧primaryDepth f i=8892∧missDepth f i=378:=by
  have fibre:=(Finset.mem_filter.mp h).2
  have nt:i ∉ three f:=fun ht=> (by decide:(2:ℕ)≠3) (fibre.1.symm.trans (Finset.mem_filter.mp ht).2)
  have ne:i ∉ thinTwos46 f:=fun he=> fibre.2 (Finset.mem_filter.mp (thin_le65 f he)).2.2
  have no:i∉ones f:=fun ho=> (by decide:(2:ℕ)≠1) (fibre.1.symm.trans (one_order ho))
- refine ⟨fibre.1,fibre.2, ?_, ?_⟩
+ refine ⟨fibre.1,fibre.2,?_,?_⟩
  ·simp[primaryDepth,h,nt,ne,extra,no]
  ·simp[missDepth,h,ne,extra,no]
 theorem exc_site {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q)
@@ -1123,10 +1076,10 @@ theorem exc_site {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q)
  have nr:i ∉ regular f:=fun hr=> (Finset.mem_filter.mp hr).2.2 fibre.2
  exact ⟨fibre.1,fibre.2,by simp[missDepth,nr,h,extra]⟩
 theorem marked_site {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q)
-  (i:I) (h:i∈ones f):f.k i=1 ∧ ¬exceptional f i ∧
-   ((f.F.coeff 0).coeff 5).eval (Polynomial.C (BinaryIRSProfile.domain i))=0 ∧
-   B6402RegularWitness.quartic f.F (BinaryIRSProfile.domain i)=0 ∧
-   primaryDepth f i=12162 ∧ missDepth f i=3648:=by
+  (i:I) (h:i∈ones f):f.k i=1∧¬exceptional f i∧
+   ((f.F.coeff 0).coeff 5).eval (Polynomial.C (BinaryIRSProfile.domain i))=0∧
+   B6402RegularWitness.quartic f.F (BinaryIRSProfile.domain i)=0∧
+   primaryDepth f i=12162∧missDepth f i=3648:=by
  obtain ⟨k,n,hd,h5⟩:=(Finset.mem_filter.mp h).2
  have nr:i∉regular f:=fun hr=> (by decide:(1:ℕ)≠2) (k.symm.trans (Finset.mem_filter.mp hr).2.1)
  have nt:i∉three f:=fun ht=> (by decide:(1:ℕ)≠3) (k.symm.trans (Finset.mem_filter.mp ht).2)
@@ -1137,7 +1090,7 @@ theorem depth_le {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (i:I):
   primaryDepth f i≤14536:=by
  unfold primaryDepth;split_ifs<;>omega
 theorem partition_counts {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (kcap: ∀ i,f.k i≤3):
-  count f.k 0+count f.k 1+count f.k 3+(regular f).card+exceptionalCount f=2097152 ∧
+  count f.k 0+count f.k 1+count f.k 3+(regular f).card+exceptionalCount f=2097152∧
   (three f).card=count f.k 3:=by
  classical
  have sumk:=B6407GateOrdinary.sum_by_k (Finset.univ:Finset I) f.k kcap (fun _=> 1)
@@ -1183,6 +1136,5 @@ theorem sum_test_card48 {n b:ℕ} (a:Fin n→ℕ) (s v J q T:ℕ)
   (∑j,Fintype.card (B6402RegularSystem.TightTests (a j) s v J q T)) =
   n*Fintype.card (B6402RegularSystem.TightTests b s v J q T):=by
  simp only[same,Finset.sum_const,Finset.card_univ,nsmul_eq_mul,Nat.cast_id,Fintype.card_fin]
-
 end ProximityPrize.SubmissionBinaryLower.B64TopBand70
 end ProofsTopBand70Core

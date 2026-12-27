@@ -9,6 +9,7 @@ import ProximityPrize.SubmissionBinaryLower.RatioPrice69
 import ProximityPrize.Benchmark.BinaryTargetLower
 import ProximityPrize.SubmissionBinaryLower.GroupOfProtocolComplete6410
 import ProximityPrize.SubmissionBinaryLower.ScalarTickets65
+-- Base 64.73 proof from Meganpark980320 (ebce8e3d/6cccd0c9); certificate form after dadon's public ticket f742c3a6.
 set_option linter.all false
 set_option Elab.async false
 namespace ProximityPrize.Benchmark.Binary

@@ -2,8 +2,6 @@ import ProximityPrize.SubmissionBinaryLower.BetaMarkedRate70
 set_option linter.all false
 set_option Elab.async false
 section ProofsBetaFifteen62
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
 open B6407NativePlace.Jet60
 set_option maxRecDepth 7000
@@ -76,7 +74,7 @@ theorem cb12_32_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
    rw[max_eq_right (by omega:0≤τ-32)]
    by_contra! no
    have hi:H-a≤11:=by
-    have pattern70:64≤τ ∨ a≤11 ∨ 21≤a:=by
+    have pattern70:64≤τ∨a≤11∨21≤a:=by
      have phase:τ=32∨64≤τ:=by clear * - dv up;omega
      rcases phase with rfl|h
      ·clear * - az hy low;omega
@@ -161,7 +159,7 @@ theorem cb12_32_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  have more: 4≤8*a+20*ρ-8*τ:=by clear * - d low;omega
  clear * - up more ha mh pol weak hn mn hy cc68
  by_cases near72:8*a+20*ρ-8*τ=4
- · have cut:a≤3 ∨ a=4 ∨ 5≤a:=by omega
+ · have cut:a≤3∨a=4∨5≤a:=by omega
    rcases cut with h|h|h <;> rcases cc68 with c|c|c|c|c <;> omega
  have ge72:8≤8*a+20*ρ-8*τ:=by omega
  clear * - up ge72 ha mh pol weak hn mn hy cc68
@@ -225,7 +223,7 @@ theorem cb12_32_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
   have even72:a%2=1→1≤H:=by clear * - tt sy mh;omega
   clear * - no d weak big pol sy mh cc68 even72
   by_cases e:8*a+20*ρ-8*τ=8
-  · have cut:a≤7 ∨ a=8 ∨ 9≤a:=by omega
+  · have cut:a≤7∨a=8∨9≤a:=by omega
     rcases cut with h|h|h <;> rcases cc68 with c|c|c|c|c <;> omega
   rcases cc68 with c|c|c|c|c <;> omega
  have hi:H-a≤19:=by
@@ -235,7 +233,7 @@ theorem cb12_32_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
   clear * - dd big no weak cc68 sy phase70 ha
   rcases cc68 with c|c|c|c|c <;> omega
  have lo: -4≤H-a:=by clear * - dd pol sy mh;omega
- have ab:4*a≤8*a+20*ρ-8*τ ∨ 2*a≤2*(H-a)+(8*a+20*ρ-8*τ)+4:=by
+ have ab:4*a≤8*a+20*ρ-8*τ∨2*a≤2*(H-a)+(8*a+20*ρ-8*τ)+4:=by
   by_cases cut:4*a≤8*a+20*ρ-8*τ
   · exact Or.inl cut
   right
@@ -283,7 +281,6 @@ theorem node15 {k l:ℕ} {a H ρ τ y t φ i m h:ℤ}
  ·have c:=cb12_32_1 row dv jl pole;simp[steep69,mix15,Rate.pen,Rate.node,Mix.eval];omega
  ·have c:=cb12_32_2 row dv jl pole;simp[steep69,mix15,Rate.pen,Rate.node,Mix.eval];omega
  ·have hi:=row.nn;have hm:=row.mn;have c:=cb12_32_3 row dv jl pole;simp[steep69,mix15,Rate.pen,Rate.node,Mix.eval];omega
-
 theorem outside15 {l:ℕ} {a H ρ τ y t φ i m h:ℤ}
  (s:Site 4 l a H ρ τ y t φ i m) (level:h=32) (dv:h∣τ) (jl:l=3) (pole:Pole72 a H ρ τ):
  steep69.den*(a%2) ≤ mix15.eval (8*a+20*ρ-8*τ) H a y τ (max 0 (τ-h)) φ:=by
@@ -303,10 +300,7 @@ theorem cost15 {W A R H Y₀ S U C B n0 n1 v den E i m Yn:ℤ}
  rcases ha with ha|ha<;>linarith only[hm,hu,hy,he,hc,hn,hb,data,ha,narrow]
 end ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
 end ProofsBetaFifteen62
-
 section ProofsBetaLocal64high32L4
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
 open B6407NativePlace.Jet60
 set_option maxRecDepth 7000
@@ -366,7 +360,6 @@ theorem chigh32L4_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
      rcases pick64 with rfl;omega
    · have pick64:a=0∨a=10:=by clear * - ha compact64 pattern64;omega
      rcases pick64 with rfl|rfl <;> omega
-
  have ge8:-8≤8*a+20*ρ-8*τ:=by clear * - de d;omega
  clear * - ha hn mn mh ge8 big hy pol cc68
  omega
@@ -460,7 +453,6 @@ theorem chigh32L4_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
      rcases pick64 with rfl|rfl|rfl <;> omega
    · have pick64:a=9∨a=19∨a=29∨a=39:=by clear * - ha compact64 pattern64;omega
      rcases pick64 with rfl|rfl|rfl|rfl <;> omega
-
  have ge12:-4≤8*a+20*ρ-8*τ:=by clear * - de d;omega
  by_cases de:8*a+20*ρ-8*τ= -4
  · have bad:=s.fresh1 rfl
@@ -523,7 +515,7 @@ theorem chigh32L4_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
    by_contra! no
    have top:τ≤159:=by
     by_contra! large
-    have rise73 : a≤4 ∨ 2*a≤H+3 := by
+    have rise73 : a≤4∨2*a≤H+3:=by
      clear * - invalid de compact64 hy tt large
      by_contra! outside
      exact invalid (by omega) (by omega) (by omega)
@@ -543,7 +535,6 @@ theorem chigh32L4_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
      · omega
    · have pick64:a=3∨a=13∨a=23∨a=33:=by clear * - ha compact64 pattern64;omega
      rcases pick64 with rfl|rfl|rfl|rfl <;> omega
-
  have ge20:4≤8*a+20*ρ-8*τ:=by clear * - de d;omega
  by_cases de:8*a+20*ρ-8*τ= 4
  · clear * - ha hn mn tt mh de hrz az sz dv big hy pol hru cc68
@@ -635,7 +626,6 @@ theorem chigh32L4_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
      rcases pick64 with rfl|rfl <;> omega
    · have pick64:a=8∨a=18∨a=28:=by clear * - ha compact64 pattern64;omega
      rcases pick64 with rfl|rfl|rfl <;> omega
-
  have ge20:4≤8*a+20*ρ-8*τ:=by clear * - de d;omega
  by_cases de:8*a+20*ρ-8*τ= 4
  · have steps:=s.law64 (by omega) (by omega)
@@ -666,7 +656,6 @@ theorem chigh32L4_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
      rcases pick64 with rfl;omega
    · have pick64:a=7∨a=17:=by clear * - ha compact64 pattern64;omega
      rcases pick64 with rfl|rfl <;> omega
-
  have ge24:8≤8*a+20*ρ-8*τ:=by clear * - de ge20;omega
  clear * - ha hn mn mh ge24 big hy pol cc68
  omega
@@ -694,10 +683,7 @@ theorem payhigh32L4 {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
  rcases ha with ha|ha<;>linarith only[hm,hu,hy,he,hc,hn,hb,data,ha]
 end ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
 end ProofsBetaLocal64high32L4
-
 section ProofsBetaLocal64u3x64hi
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
 open B6407NativePlace.Jet60
 set_option maxRecDepth 7000
@@ -735,11 +721,11 @@ theorem cu3x64hi_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  have yy:y≤1:=by clear * - hy;omega
  have paid:=shortFee3Q64 (by clear * - big;omega) ha ht0 py yy dd (law.three jl)
  simp only [root2,root1] at paid
- have paid : -(a+y+ρ-2*τ)-3*t-4≤4*φ ∨ t-(a+y+ρ-2*τ)-8≤8*φ:=by
+ have paid : -(a+y+ρ-2*τ)-3*t-4≤4*φ∨t-(a+y+ρ-2*τ)-8≤8*φ:=by
   clear * - paid;omega
  have hh:=clip72 s (by omega) (by omega) rfl py yy (by clear * - pol hy big d;omega) pole (by omega)
  by_contra! no
- have ab:4*a≤8*a+20*ρ-8*τ+12*y ∨ 2*a≤2*(H-a)+8*a+20*ρ-8*τ+4+14*y:=by
+ have ab:4*a≤8*a+20*ρ-8*τ+12*y∨2*a≤2*(H-a)+8*a+20*ρ-8*τ+4+14*y:=by
   clear * - ha tt mh hn mn hy weak no hh big d pol paid
   rcases hh with h|h|h|h|h <;> omega
  clear * - ha tt mh hn mn hy weak no big d pol ab paid
@@ -785,11 +771,11 @@ theorem cu3x64hi_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  have yy:y≤1:=by clear * - hy;omega
  have paid:=shortFee3Q64 (by clear * - big;omega) ha ht0 py yy dd (law.three jl)
  simp only [root2,root1] at paid
- have paid : -(a+y+ρ-2*τ)-3*t-4≤4*φ ∨ t-(a+y+ρ-2*τ)-8≤8*φ:=by
+ have paid : -(a+y+ρ-2*τ)-3*t-4≤4*φ∨t-(a+y+ρ-2*τ)-8≤8*φ:=by
   clear * - paid;omega
  have hh:=clip72 s (by omega) (by omega) rfl py yy (by clear * - pol hy big d;omega) pole (by omega)
  by_contra! no
- have ab:4*a≤8*a+20*ρ-8*τ+12*y ∨ 2*a≤2*(H-a)+8*a+20*ρ-8*τ+4+14*y:=by
+ have ab:4*a≤8*a+20*ρ-8*τ+12*y∨2*a≤2*(H-a)+8*a+20*ρ-8*τ+4+14*y:=by
   clear * - ha tt mh hn mn hy weak no hh big d pol paid
   rcases hh with h|h|h|h|h <;> omega
  by_cases de:8*a+20*ρ-8*τ= -8
@@ -878,11 +864,11 @@ theorem cu3x64hi_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  have yy:y≤1:=by clear * - hy;omega
  have paid:=shortFee3Q64 (by clear * - big;omega) ha ht0 py yy dd (law.three jl)
  simp only [root2,root1] at paid
- have paid : -(a+y+ρ-2*τ)-3*t-4≤4*φ ∨ t-(a+y+ρ-2*τ)-8≤8*φ:=by
+ have paid : -(a+y+ρ-2*τ)-3*t-4≤4*φ∨t-(a+y+ρ-2*τ)-8≤8*φ:=by
   clear * - paid;omega
  have hh:=clip72 s (by omega) (by omega) rfl py yy (by clear * - pol hy big d;omega) pole (by omega)
  by_contra! no
- have ab:4*a≤8*a+20*ρ-8*τ+12*y ∨ 2*a≤2*(H-a)+8*a+20*ρ-8*τ+4+14*y:=by
+ have ab:4*a≤8*a+20*ρ-8*τ+12*y∨2*a≤2*(H-a)+8*a+20*ρ-8*τ+4+14*y:=by
   clear * - ha tt mh hn mn hy weak no hh big d pol paid
   rcases hh with h|h|h|h|h <;> omega
  by_cases de:8*a+20*ρ-8*τ= 0
@@ -894,7 +880,7 @@ theorem cu3x64hi_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
     unfold root1 at q
     clear * - q aa az sz
     omega
-   have charge : a = 0 ∨ 1 ≤ i := by
+   have charge : a = 0∨1 ≤ i:=by
      by_cases z:a=0
      · exact Or.inl z
      exact Or.inr (pay (by omega) (by omega) (by omega))
@@ -968,11 +954,11 @@ theorem cu3x64hi_3 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  have yy:y≤1:=by clear * - hy;omega
  have paid:=shortFee3Q64 (by clear * - big;omega) ha ht0 py yy dd (law.three jl)
  simp only [root2,root1] at paid
- have paid : -(a+y+ρ-2*τ)-3*t-4≤4*φ ∨ t-(a+y+ρ-2*τ)-8≤8*φ:=by
+ have paid : -(a+y+ρ-2*τ)-3*t-4≤4*φ∨t-(a+y+ρ-2*τ)-8≤8*φ:=by
   clear * - paid;omega
  have hh:=clip72 s (by omega) (by omega) rfl py yy (by clear * - pol hy big d;omega) pole (by omega)
  by_contra! no
- have ab:4*a≤8*a+20*ρ-8*τ+12*y ∨ 2*a≤2*(H-a)+8*a+20*ρ-8*τ+4+14*y:=by
+ have ab:4*a≤8*a+20*ρ-8*τ+12*y∨2*a≤2*(H-a)+8*a+20*ρ-8*τ+4+14*y:=by
   clear * - ha tt mh hn mn hy weak no hh big d pol paid
   rcases hh with h|h|h|h|h <;> omega
  clear * - ha tt mh hn mn hy weak no big d pol ab paid
@@ -1025,11 +1011,11 @@ theorem cu3x64hi_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  have yy:y≤1:=by clear * - hy;omega
  have paid:=shortFee3Q64 (by clear * - big;omega) ha ht0 py yy dd (law.three jl)
  simp only [root2,root1] at paid
- have paid : -(a+y+ρ-2*τ)-3*t-4≤4*φ ∨ t-(a+y+ρ-2*τ)-8≤8*φ:=by
+ have paid : -(a+y+ρ-2*τ)-3*t-4≤4*φ∨t-(a+y+ρ-2*τ)-8≤8*φ:=by
   clear * - paid;omega
  have hh:=clip72 s (by omega) (by omega) rfl py yy (by clear * - pol hy big d;omega) pole (by omega)
  by_contra! no
- have ab:4*a≤8*a+20*ρ-8*τ+12*y ∨ 2*a≤2*(H-a)+8*a+20*ρ-8*τ+4+14*y:=by
+ have ab:4*a≤8*a+20*ρ-8*τ+12*y∨2*a≤2*(H-a)+8*a+20*ρ-8*τ+4+14*y:=by
   clear * - ha tt mh hn mn hy weak no hh big d pol paid
   rcases hh with h|h|h|h|h <;> omega
  by_cases de:8*a+20*ρ-8*τ= 0

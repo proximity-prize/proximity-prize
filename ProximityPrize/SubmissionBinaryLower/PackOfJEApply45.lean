@@ -28,7 +28,7 @@ local notation "jK" => (algebraMap K L)
 local notation "ext" => extend jK
 local notation "SL48" => Finset.subset_union_left
 local notation "SR48" => Finset.subset_union_right
-private lemma nzK (f:K[X]) (h:f≠0):planeMap f≠0 :=
+private lemma nzK (f:K[X]) (h:f≠0):planeMap f≠0:=
  (_root_.map_ne_zero_iff _ (IsFractionRing.injective K[X] E)).mpr h
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]} {R T:E}
 variable {A:NativeAlphaData s p q R T}
@@ -42,7 +42,7 @@ theorem native_terminal_wall1_window_global_P45
    (planeMap Ndom) ^ 3*R ^ 4+(planeMap Ndom) ^ 4*T ^ 4)
   (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<520856)
   (cap:∀ i,D.k i≤3)
-  (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+  (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
   (j:ℕ) (level:4≤j) (J e:K[X]) (Jn:J≠0) (en:e≠0) (df:(J*e).derivative≠0)
   (gPow:A.secondG B=J ^ (2 ^ j)) (dPow:B.den=e ^ (2 ^ j))
@@ -64,9 +64,9 @@ theorem native_terminal_wall1_window_global_P45
   let nOne:ℚ:=(D.n1:ℤ)
   let nThree:ℚ:=(D.n3:ℤ)
   (((2^j:ℕ):ℤ)=128 →
-   Point39.WitnessSp73 .f 128 (cut.natDegree:ℚ) (pole.natDegree:ℚ) (rebate49 D cut pole:ℚ) (T₀.natDegree:ℚ) degR zDen degK degU degY nLow nOne nThree (((D.gj 2).natDegree:ℚ)-((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ)) (poleBoost72 T₀) (AlphaTerminalLog6430.total71 A B)) ∧
+   Point39.WitnessSp73 .f 128 (cut.natDegree:ℚ) (pole.natDegree:ℚ) (rebate49 D cut pole:ℚ) (T₀.natDegree:ℚ) degR zDen degK degU degY nLow nOne nThree (((D.gj 2).natDegree:ℚ)-((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ)) (poleBoost72 T₀) (AlphaTerminalLog6430.total71 A B))∧
   (((2^j:ℕ):ℤ)≠128 →
-  Point39.Witness53 .f 16 (cut.natDegree:ℚ) (pole.natDegree:ℚ) (rebate49 D cut pole:ℚ) (T₀.natDegree:ℚ) degR zDen degK degU degY nLow nOne nThree (((D.gj 2).natDegree:ℚ)-((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ)) ∨
+  Point39.Witness53 .f 16 (cut.natDegree:ℚ) (pole.natDegree:ℚ) (rebate49 D cut pole:ℚ) (T₀.natDegree:ℚ) degR zDen degK degU degY nLow nOne nThree (((D.gj 2).natDegree:ℚ)-((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ))∨
   Point39.ExtraSp73 (cut.natDegree:ℚ) (pole.natDegree:ℚ) (rebate49 D cut pole:ℚ) (T₀.natDegree:ℚ) degR zDen degK degU degY nLow nOne nThree (((D.gj 2).natDegree:ℚ)-((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ)) (poleBoost72 T₀)):=by
  let H:ℤ:=((2 ^ j:ℕ):ℤ)
  let JL:=J.map jK
@@ -91,7 +91,7 @@ theorem native_terminal_wall1_window_global_P45
  let dV:=ext (A.terminalD B)
  let yV:=ext (A.terminalY B)
  let zV:=ext (planeMap B.den)
- have hHpos:0<H:=by unfold H; positivity
+ have hHpos:0<H:=by unfold H;positivity
  have henL:eL≠0:=(Polynomial.map_ne_zero_iff hjK).mpr en
  have dfL:(JL*eL).derivative≠0:=by
   unfold JL eL
@@ -107,7 +107,7 @@ theorem native_terminal_wall1_window_global_P45
    change ord x (ext (planeMap B.den))=_
    rw[dPow,map_pow,map_pow,ord_pow x (lift _ (nzK _ en)),extended_polynomial_order]
   rw[hx,mul_one] at hg
-  have nz:(data.pointNumbers x m).secondNumerator≠0:=by rw[hg]; exact hHpos.ne'
+  have nz:(data.pointNumbers x m).secondNumerator≠0:=by rw[hg];exact hHpos.ne'
   have h0:(data.pointNumbers x m).secondDenominator=0:=by
    exact pr.coprime_second.resolve_left nz
   rw[h0] at he
@@ -121,7 +121,7 @@ theorem native_terminal_wall1_window_global_P45
   have deg:=A.locator_degree_exact_6422 B j J e gPow dPow low high ld split
   rw[deg]
   exact le_max_left _ _
- have minY:4*B.den.natDegree≤(alphaY (C A.eta) B.num B.den).natDegree :=
+ have minY:4*B.den.natDegree≤(alphaY (C A.eta) B.num B.den).natDegree:=
   (Nat.le_add_left _ _).trans minY43
  let Y41:=((alphaY (C A.eta) B.num B.den).natDegree:ℤ)-4*(B.den.natDegree:ℤ)
  have Y41n:0≤Y41:=by clear * - minY Y41;unfold Y41;omega
@@ -153,10 +153,10 @@ theorem native_terminal_wall1_window_global_P45
   apply Nat.le_of_mul_le_mul_left _ (by positivity:0<2 ^ j)
   clear * - dg
   omega
- obtain ⟨mode,jet,jetNZ,jetCap0,jetLocal,_,sel,W,Wn,capW,atW,R2,R2nz,cap20,at2⟩ :=
+ obtain ⟨mode,jet,jetNZ,jetCap0,jetLocal,_,sel,W,Wn,capW,atW,R2,R2nz,cap20,at2⟩:=
   FifthJet.Trial.native_certificate41 JL eL hJnL henL dfL copL root rn hr1 hdr H (B.den.natDegree:ℤ)
    Y41 hHpos denL Y41n capsL hdeg39
- obtain ⟨Wg,Wgn,capG,atG⟩ :=
+ obtain ⟨Wg,Wgn,capG,atG⟩:=
   (FifthJet.Trial.native_certificateC47 JL eL hJnL henL dfL copL root rn hr1 H (B.den.natDegree:ℤ)
    (Y41-2*H) hHpos denL (by unfold Y41 H;clear * - minY43;omega) tight72 hdeg39 first45 second45)
  have jetCap:H*spatialDegree jet≤FifthJet.Price mode (B.den.natDegree:ℤ)
@@ -203,7 +203,7 @@ theorem native_terminal_wall1_window_global_P45
  have hsub_th:alphaThreeSites D ⊆ sites:=((((((SL48).trans SR48)).trans SR48)).trans SR48)
  have hsub_jet:terminalSupport jet ⊆ sites:=((((((((SL48).trans SR48)).trans SR48)).trans SR48)).trans SR48)
  have hsub_one:orderOneSites D ⊆ sites:=((((((((SR48).trans SR48)).trans SR48)).trans SR48)).trans SR48)
- have sa:terminalSupport (ext lead) ⊆ sites:=by intro x hx; simp[sites,hx]
+ have sa:terminalSupport (ext lead) ⊆ sites:=by intro x hx;simp[sites,hx]
  let odd (x:L):=ord x (ext lead)%2
  have osum:(∑ x∈sites,odd x)=((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ):=by
   have h:=reduced_leading_degree_eq_odd_sum jK (D.gj 2) D.g2_ne_zero sites (by intro x hx;simp[sites,hx])
@@ -211,7 +211,7 @@ theorem native_terminal_wall1_window_global_P45
   apply Finset.sum_congr rfl
   intro x _
   dsimp only[odd,lead]
-  rw[extended_polynomial_order]; omega
+  rw[extended_polynomial_order];omega
  have asum:(∑ x∈sites,ord x (ext lead))=((D.gj 2).natDegree:ℤ):=by
   rw[terminal_sum_degree (ext lead) sites sa,spatialDegree_extend jK lead (nzK _ D.g2_ne_zero)]
   exact spatialDegree_algebraMap _
@@ -221,19 +221,19 @@ theorem native_terminal_wall1_window_global_P45
      (ord x yV) (ord x gV-ord x rV+ord x dc-ord x ds) (ord x (ext lead)-odd x-d'.offset*ord x dp) (ord x gV) (terminalDerivativeCharge j J x)
      (orderOneCredit D x) (alphaThreeCredit D x) (squarePolarAllowance D x) (refund49 D cut pole x:ℤ)
      (2*ord x ds) (ord x zV) (H*ord x log) (H*(ord x Rexpr-|ord x root|)) (H*ord x Wg)
-     (if 0<ord x gV then ord x yV else 0)) ∧
+     (if 0<ord x gV then ord x yV else 0))∧
    (∀(p':ℤ) (d':Point39.Line53) (u73:ℤ),Point39.Level53 p' H → 0≤d'.n → 0≤d'.p → 0≤d'.l → Point39.RulesSp73 .f p' d' u73 →
     0≤d'.val (ord x kV-2*ord x dc-ord x dp) (2*ord x dV+ord x yV-ord x dc-ord x dp-ord x ds)
      (ord x yV) (ord x gV-ord x rV+ord x dc-ord x ds) (ord x (ext lead)-odd x-d'.offset*ord x dp) (ord x gV) (terminalDerivativeCharge j J x)
      (orderOneCredit D x) (alphaThreeCredit D x) (squarePolarAllowance D x) (refund49 D cut pole x:ℤ)
      (2*ord x ds) (ord x zV) (H*ord x log) (H*(ord x Rexpr-|ord x root|)) (H*ord x Wg)
-     (if 0<ord x gV then ord x yV else 0)+u73*AlphaTerminalLog6430.credit71 A B x) ∧
+     (if 0<ord x gV then ord x yV else 0)+u73*AlphaTerminalLog6430.credit71 A B x)∧
    (∀(p':ℤ) (d':Point39.Line53),Point39.Level53 p' H → Point39.EligibleB72 .f p' d' →
     0≤d'.val (ord x kV-2*ord x dc-ord x dp) (2*ord x dV+ord x yV-ord x dc-ord x dp-ord x ds)
      (ord x yV) (ord x gV-ord x rV+ord x dc-ord x ds) (ord x (ext lead)-odd x-d'.offset*ord x dp) (ord x gV) (terminalDerivativeCharge j J x)
      (orderOneCredit D x) (alphaThreeCredit D x) (squarePolarAllowance D x) ((refund49 D cut pole x:ℤ)+25*max (2*ord x ds-2) 0)
      (2*ord x ds) (ord x zV) (H*ord x log) (H*(ord x Rexpr-|ord x root|)) (H*ord x Wg)
-     (if 0<ord x gV then ord x yV else 0))) ∧
+     (if 0<ord x gV then ord x yV else 0)))∧
    (∀ (t':ℤ) (P':Point39.Weight) (Q':ℤ),0≤ Q' → Point39.Range43 t' H → (t'= -512 → (B.den.natDegree:ℤ)=0) →
     P'.V=0 → Point39.ValidP50 t' Point39.pSpec45 P' Q' → 0≤ P'.A∧0≤ P'.B∧P'.C+4*Q'≤ P'.B →
    0≤P'.score (ord x kV-2*ord x dc-ord x dp) (2*ord x dV+ord x yV-ord x dc-ord x dp) (ord x gV-ord x rV+ord x dc)
@@ -250,9 +250,9 @@ theorem native_terminal_wall1_window_global_P45
   dsimp only at hpowG hpowE
   rw[← gPow] at hpowG
   rw[← dPow] at hpowE
-  have hGdiv:H∣(data.pointNumbers x m).secondNumerator :=
+  have hGdiv:H∣(data.pointNumbers x m).secondNumerator:=
    Int.dvd_iff_emod_eq_zero.mpr hpowG.2.1
-  have hzdiv:H∣(data.pointNumbers x m).secondDenominator :=
+  have hzdiv:H∣(data.pointNumbers x m).secondDenominator:=
    Int.dvd_iff_emod_eq_zero.mpr hpowE.2.1
   have hc_eq:terminalDerivativeCharge j J x =
     (data.pointNumbers x m).secondNumerator-H*((data.pointNumbers x m).secondNumerator/H % 2):=by
@@ -265,13 +265,13 @@ theorem native_terminal_wall1_window_global_P45
   have hlog_bounds:=hasse_log_local_bounds x hPn hQn hcopPQ hWn
   have hΛ_lo : -H≤H*ord x log:=by
    rw[hord_log x,hord_root x]
-   have h1:=hlog_bounds.1; nlinarith only[h1,hHpos]
+   have h1:=hlog_bounds.1;nlinarith only[h1,hHpos]
   have hΛ_ev:ord x root % 2=0 → 0≤H*ord x log:=by
    intro hev
    rw[hord_log x,hord_root x]
-   have h2:=hlog_bounds.2 (by rwa [← hord_root x]); nlinarith only[h2,hHpos]
+   have h2:=hlog_bounds.2 (by rwa [← hord_root x]);nlinarith only[h2,hHpos]
   have hh_lo : -2≤ord x Rexpr - |ord x root|:=by
-   rw[hord_root x]; exact hasse_h_always x hJnL hPn hQn hcopPQ hRn
+   rw[hord_root x];exact hasse_h_always x hJnL hPn hQn hcopPQ hRn
   have hJmult:(data.pointNumbers x m).secondNumerator=H*(JL.rootMultiplicity x:ℤ):=by
    change ord x (ext (planeMap (A.secondG B)))=_
    rw[gPow,map_pow,map_pow,ord_pow x (lift _ (nzK _ Jn)),extended_polynomial_order]
@@ -320,7 +320,7 @@ theorem native_terminal_wall1_window_global_P45
     change ord x (ext (planeMap B.den))=_
     rw[dPow,map_pow,map_pow,ord_pow x (lift _ (nzK _ en)),extended_polynomial_order]
    by_contra ht
-   have ht':(eL.rootMultiplicity x:ℤ)=0:=by clear * - ht; omega
+   have ht':(eL.rootMultiplicity x:ℤ)=0:=by clear * - ht;omega
    rw[ht',mul_zero] at he
    exact hx.ne' he
   have gloc:FifthJet.Trial.TableC47 ((data.pointNumbers x m).secondNumerator/H)
@@ -348,7 +348,7 @@ theorem native_terminal_wall1_window_global_P45
     change ord x (ext (planeMap B.den))=_
     rw[dPow,map_pow,map_pow,ord_pow x (lift _ (nzK _ en)),extended_polynomial_order]
    by_contra ht
-   have ht':(eL.rootMultiplicity x:ℤ)=0:=by clear * - ht; omega
+   have ht':(eL.rootMultiplicity x:ℤ)=0:=by clear * - ht;omega
    rw[ht',mul_zero] at he
    exact hpole.ne' he
   have tloc (hm:mode≠.z) (hk:sel=.skip) :
@@ -362,39 +362,39 @@ theorem native_terminal_wall1_window_global_P45
      (2*(data.pointNumbers x m).terminalDenominator+(data.pointNumbers x m).finalSource) →
     0<(data.pointNumbers x m).secondNumerator+(data.pointNumbers x m).firstDenominator -
      (data.pointNumbers x m).crossPolynomial →
-    ord x root=0∧∃ ν:ℤ,0<ν ∧
+    ord x root=0∧∃ ν:ℤ,0<ν∧
      4*min ((data.pointNumbers x m).leading+2*(data.pointNumbers x m).secondNumerator -
        ((data.pointNumbers x m).secondNumerator-(data.pointNumbers x m).firstDirection) -
        (2*(data.pointNumbers x m).terminalDenominator+(data.pointNumbers x m).finalSource))
       ((data.pointNumbers x m).secondNumerator+(data.pointNumbers x m).firstDenominator -
-       (data.pointNumbers x m).crossPolynomial)≤H*ν ∧
-     H*(ν-ν % 2)≤H*ord x log∧ν-2≤ord x Rexpr - |ord x root| ∧
-     (4≤ν → 3≤ord x Rexpr - |ord x root|) ∧
+       (data.pointNumbers x m).crossPolynomial)≤H*ν∧
+     H*(ν-ν % 2)≤H*ord x log∧ν-2≤ord x Rexpr - |ord x root|∧
+     (4≤ν → 3≤ord x Rexpr - |ord x root|)∧
      FifthJet.Local mode ((data.pointNumbers x m).secondNumerator/H) (ord x root)
-      ν ((H*ord x log)/H) (ord x jet) ∧
-     FifthJet.Trial.Higher42 sel ((data.pointNumbers x m).secondNumerator/H) (ord x root) ν (ord x W) ∧
+      ν ((H*ord x log)/H) (ord x jet)∧
+     FifthJet.Trial.Higher42 sel ((data.pointNumbers x m).secondNumerator/H) (ord x root) ν (ord x W)∧
      FifthJet.Trial.TableC47 ((data.pointNumbers x m).secondNumerator/H)
-       ((data.pointNumbers x m).secondDenominator/H) (ord x root) ν (ord x Wg) ∧
+       ((data.pointNumbers x m).secondDenominator/H) (ord x root) ν (ord x Wg)∧
      (mode≠.z → sel=.skip → FifthJet.Trial.Skip41 ((data.pointNumbers x m).secondNumerator/H)
        (ord x root) ν (ord x R2)):=by
    intro hGpos hLF hLS
    have hz0:(data.pointNumbers x m).secondDenominator=0:=by
     exact pr.coprime_second.resolve_left hGpos.ne'
-   obtain ⟨hb0,hνpos,hHν⟩ :=
+   obtain ⟨hb0,hνpos,hHν⟩:=
     wall1_fourth_error_near data j level e en dPow C₄ root cPow ratioPow rn hr1 x m hz0 hLF hLS
    have hνpos':0<(P+Q).rootMultiplicity x:=hνpos
-   refine ⟨hb0,((P+Q).rootMultiplicity x:ℤ),by exact_mod_cast hνpos',hHν, ?_, ?_, ?_, ?_⟩
+   refine ⟨hb0,((P+Q).rootMultiplicity x:ℤ),by exact_mod_cast hνpos',hHν,?_,?_,?_,?_⟩
    ·rw[hord_log x,hb0,abs_zero,sub_zero]
     have hne:=hasse_log_near_even x hWn
     nlinarith only[hne,hHpos]
    ·rw[hb0,abs_zero,sub_zero]
     have hb0':(P.rootMultiplicity x:ℤ)-(Q.rootMultiplicity x:ℤ)=0:=by
-     rw[← hord_root x]; exact hb0
+     rw[← hord_root x];exact hb0
     exact (hasse_h_near_nu x hJnL hPn hQn hcopPQ hRn hb0').1 (Nat.succ_le_of_lt hνpos')
    ·intro hν4
     rw[hb0,abs_zero,sub_zero]
     have hb0':(P.rootMultiplicity x:ℤ)-(Q.rootMultiplicity x:ℤ)=0:=by
-     rw[← hord_root x]; exact hb0
+     rw[← hord_root x];exact hb0
     exact (hasse_h_near_nu x hJnL hPn hQn hcopPQ hRn hb0').2 (by exact_mod_cast hν4)
    ·rw[rootPlus hr1 x hb0] at jloc wloc gloc
     refine ⟨jloc,wloc,gloc,?_⟩
@@ -408,26 +408,26 @@ theorem native_terminal_wall1_window_global_P45
      (2*(data.pointNumbers x m).terminalDenominator+(data.pointNumbers x m).finalSource) →
     0<(data.pointNumbers x m).secondNumerator+(data.pointNumbers x m).firstDenominator -
      (data.pointNumbers x m).crossPolynomial →
-    ord x root=0∧∃ ν:ℤ,0<ν ∧
+    ord x root=0∧∃ ν:ℤ,0<ν∧
      4*min ((data.pointNumbers x m).leading+2*(data.pointNumbers x m).secondNumerator -
        ((data.pointNumbers x m).secondNumerator-(data.pointNumbers x m).firstDirection) -
        (2*(data.pointNumbers x m).terminalDenominator+(data.pointNumbers x m).finalSource))
       ((data.pointNumbers x m).secondNumerator+(data.pointNumbers x m).firstDenominator -
-       (data.pointNumbers x m).crossPolynomial)≤H*ν ∧
-     H*(ν-ν % 2)≤H*ord x log∧ν-2≤ord x Rexpr - |ord x root| ∧
-     (4≤ν → 3≤ord x Rexpr - |ord x root|) ∧
+       (data.pointNumbers x m).crossPolynomial)≤H*ν∧
+     H*(ν-ν % 2)≤H*ord x log∧ν-2≤ord x Rexpr - |ord x root|∧
+     (4≤ν → 3≤ord x Rexpr - |ord x root|)∧
      FifthJet.Local mode ((data.pointNumbers x m).secondNumerator/H) (ord x root)
-      ν ((H*ord x log)/H) (ord x jet) ∧
+      ν ((H*ord x log)/H) (ord x jet)∧
      FifthJet.Trial.Higher42 sel ((data.pointNumbers x m).secondNumerator/H) (ord x root) ν (ord x W):=by
    intro a b c
    obtain ⟨w,z,wt,jt,yt,xt,uv,ww,jj,_⟩:=hnearAll a b c
    exact ⟨w,z,wt,jt,yt,xt,uv,ww,jj⟩
   have one:=one_le_allowance_6436 (D:=D) x
-  have one0:0≤orderOneCredit D x:=by unfold orderOneCredit; split<;>decide
+  have one0:0≤orderOneCredit D x:=by unfold orderOneCredit;split<;>decide
   have hs:=data.S_order_lower A B p0 bn qn p2 q2 r2 Tn norm cap primitive x
   rw[hδ_eq] at one
   rw[hδ_eq,hv_eq] at hs
-  have zd:t=.sp → (data.pointNumbers x m).secondDenominator=0 :=
+  have zd:t=.sp → (data.pointNumbers x m).secondDenominator=0:=
    fun h => (tnsp h).elim
   constructor
   ·constructor
@@ -438,7 +438,7 @@ theorem native_terminal_wall1_window_global_P45
     have direct:=data.direct53 p0 bn qn p2 q2 r2 Tn norm width cap primitive x atSite cut pole pr
     have ticket:=data.ticket53 p2 q2 r2 cut pole x atSite pr bn qn direct
     obtain ⟨hH,h16,_,_⟩:=H_properties j level
-    have value:= (moved x m kind atSite pr).local53 (m:=.f) (S:=ord x Wg) pr
+    have value:=(moved x m kind atSite pr).local53 (m:=.f) (S:=ord x Wg) pr
      one0 one (fun eq => zero_site47 (eq ▸ atSite)) hs (Int.natCast_nonneg _) ticket
      hH h16 hGdiv hzdiv hc_eq hb_eq hΛ_lo hΛ_ev hh_lo hh_unit hh_4 hh_mod1
      (Point39.condenseP45 gloc lowg) (fun _ => hh_pole) (fun _ => AlphaTerminalLog6430.negative_pole48 data x m pr)
@@ -454,7 +454,7 @@ theorem native_terminal_wall1_window_global_P45
      have direct:=data.direct53 p0 bn qn p2 q2 r2 Tn norm width cap primitive x atSite cut pole pr
      have ticket:=data.ticket53 p2 q2 r2 cut pole x atSite pr bn qn direct
      obtain ⟨hH,h16,_,_⟩:=H_properties j level
-     have value:= (moved x m kind atSite pr).localSp73 (m:=.f) (S:=ord x Wg) pr
+     have value:=(moved x m kind atSite pr).localSp73 (m:=.f) (S:=ord x Wg) pr
       one0 one (fun eq => zero_site47 (eq ▸ atSite)) hs (Int.natCast_nonneg _) ticket
       hH h16 hGdiv hzdiv hc_eq hb_eq hΛ_lo hΛ_ev hh_lo hh_unit hh_4 hh_mod1
       (Point39.condenseP45 gloc lowg) (fun _ => hh_pole) (fun _ => AlphaTerminalLog6430.negative_pole48 data x m pr)
@@ -473,7 +473,7 @@ theorem native_terminal_wall1_window_global_P45
      have direct:=data.direct53 p0 bn qn p2 q2 r2 Tn norm width cap primitive x atSite cut pole pr
      have ticket:=data.ticket53 p2 q2 r2 cut pole x atSite pr bn qn direct
      obtain ⟨hH,h16,_,_⟩:=H_properties j level
-     have value:= (moved x m kind atSite pr).localB72 (m:=.f) (S:=ord x Wg) pr
+     have value:=(moved x m kind atSite pr).localB72 (m:=.f) (S:=ord x Wg) pr
       one0 one (fun eq => zero_site47 (eq ▸ atSite)) hs (Int.natCast_nonneg _) ticket
       hH h16 hGdiv hzdiv hc_eq hb_eq hΛ_lo hΛ_ev hh_lo hh_unit hh_4 hh_mod1
       (Point39.condenseP45 gloc lowg) (fun _ => hh_pole) (fun _ => AlphaTerminalLog6430.negative_pole48 data x m pr)
@@ -505,7 +505,7 @@ theorem native_terminal_wall1_window_global_P45
  have hlog_le0:H*spatialDegree log ≤ -H:=by nlinarith only[hlog_deg,hHpos]
  obtain ⟨hdG,hdK,hdY,hdR,hdD⟩:=wall1_global_degrees data bn qn q2 width
  have hsum_R_mul :
-   4*(H*(∑ x∈sites,ord x Rexpr - ∑ x∈sites, |ord x root|)) ≤
+   4*(H*(∑ x∈sites,ord x Rexpr - ∑ x∈sites,|ord x root|)) ≤
     8*(B.den.natDegree:ℤ)+((alphaY (C A.eta) B.num B.den).natDegree:ℤ):=by
   rw[← Finset.sum_sub_distrib]
   simpa only [mul_assoc] using hR_cap
@@ -650,7 +650,7 @@ theorem native_terminal_wall1_window_global_P45
  refine ⟨.f,min H 2048,by decide,levels,(fun _=>by omega),(fun h=>by cases h),?_⟩
  unfold U at claim
  push_cast at claim ⊢
- exact ⟨claim.plain, fun _ => claim⟩
+ exact ⟨claim.plain,fun _ => claim⟩
 end GlobalBridge
 end
 section
@@ -669,13 +669,13 @@ private theorem charge4 {H G c:ℤ} (hH:16≤H) (hd:H∣G)
   (hc:c=G-H*((G/H)%2)) (hg:4*H≤G):4*H ≤ c:=by
  obtain ⟨m,rfl⟩:=hd
  rw[Int.mul_ediv_cancel_left m (by omega:H≠0)] at hc
- have hp:4 ≤ m:=by by_contra! h; nlinarith only[h,hg,hH]
+ have hp:4 ≤ m:=by by_contra! h;nlinarith only[h,hg,hH]
  have mm:4 ≤ m-m%2:=by omega
  nlinarith only[mm,hH,hc]
 private theorem bucket15 {H b t:ℤ} (hH:16≤H) (ht:H*b=4*t)
   (le:4*t≤15*H):4*t≤14*H∨4*t=15*H:=by
  by_cases hb:b≤14
- ·left; nlinarith only[hb,hH,ht]
+ ·left;nlinarith only[hb,hH,ht]
  right
  nlinarith only[le,ht,hH,hb]
 private theorem zero_gap43 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
@@ -692,7 +692,7 @@ private theorem zero_gap43 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   have hh:kind.lowAllowance=0∨kind.lowAllowance=1:=by cases kind<;>decide
   rcases hh with h|h
   ·exact h
-  exact (by have:=src h; omega)
+  exact (by have:=src h;omega)
  have hc1:=pr.phi_eq
  have hl:=pr.loss
  have shift:=pr.shift_cap
@@ -704,7 +704,7 @@ private theorem zero_gap43 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
 namespace Point39
 def psiSpecE45:Spec:=⟨-6,1,0,-2,-3,-4,1,6,-6,-6,-6,-3,-2,0,0,-6,-2,false,6,2⟩
 def auxSpecE45:Spec:=⟨-6,0,-6,-4,-4,-2,0,15,-6,-6,-6,0,3,-2,-6,-6,-4,false,7,2⟩
-def specE45 (k:FifthJet.Trial):Spec :=
+def specE45 (k:FifthJet.Trial):Spec:=
  match k with
  | .psi => psiSpecE45
  | .aux => auxSpecE45
@@ -743,7 +743,7 @@ structure ValidE50 (t:ℤ) (d:Spec) (P:Weight) (Q:ℤ):Prop where
   r< w → w=2*G+a-r → w≤2*r+i-4*v → 5*w≤4*G+4*r-2*e+5*i+2 →
   (2*H≤ G → d.rest*H≤ yT) →
   (G=2*H → 4*(K-r+w)≤9*H∨(4*(K-r+w)=10*H∧0≤ L)∨11*H≤4*(K-r+w)) →
-  (G=3*H → (4*(K-r+w)≤15*H∧(4*(K-r+w)≤14*H∨4*(K-r+w)=15*H))∨(4*(K-r+w)=16*H∧0≤ L ∧ -H≤ xT)∨17*H≤4*(K-r+w)) →
+  (G=3*H → (4*(K-r+w)≤15*H∧(4*(K-r+w)≤14*H∨4*(K-r+w)=15*H))∨(4*(K-r+w)=16*H∧0≤ L∧-H≤ xT)∨17*H≤4*(K-r+w)) →
   (G=H → Main d H (K-r+w) L xT yT) →
   ∀ρ:ℤ,0≤ρ → 8*K-4*w-34-31*i≤ρ → 0≤ P.localPrice K r w G e c L xT yT z v i b e+Q*ρ
 theorem Valid43.fee50 {t:ℤ} {d:Spec} {P:Weight} (v:Valid43 t d P):ValidE50 t d P 0:=by
@@ -781,9 +781,9 @@ theorem Point39.applyE45 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   FifthJet.Trial.HigherE45 k (G/H) b 0 S →
   (k=.psi → G/H=0 → 0< n.secondDenominator → min 0 b≤ S) →
   (0<G → 0<n.leading+2*G-w-r → 0<G+n.firstDenominator-n.crossPolynomial →
-   b=0∧∃ ν:ℤ,0<ν ∧
-    4*min (n.leading+2*G-w-r) (G+n.firstDenominator-n.crossPolynomial)≤H*ν ∧
-    H*(ν-ν % 2)≤Λ∧ν-2≤h∧(4≤ν → 3≤h) ∧
+   b=0∧∃ ν:ℤ,0<ν∧
+    4*min (n.leading+2*G-w-r) (G+n.firstDenominator-n.crossPolynomial)≤H*ν∧
+    H*(ν-ν % 2)≤Λ∧ν-2≤h∧(4≤ν → 3≤h)∧
     FifthJet.Local branch (G/H) b ν (Λ/H) V∧FifthJet.Trial.HigherE45 k (G/H) b ν S) →
   ∀ρ:ℤ,0≤ρ → (8*K-4*w-34-31*δ≤ρ∧(P.C+20*Q≤P.B → 0<8*K-4*w-34-31*δ → 5*(8*K-4*w-34-31*δ)-40*r+66≤3*ρ)) →
   0≤P.score K r w G e c Λ (H*h) (H*V) n.secondDenominator v δ bc (if 0< G then e else 0) (H*S)+Q*ρ:=by
@@ -809,29 +809,29 @@ theorem Point39.applyE45 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
  obtain ⟨hc0,hGcase,hG2⟩:=charge_properties H G c hH pr.second_numerator_nonneg hGdiv hc
  obtain ⟨hr,_,hK,hs,hshift,he1,hi,hv,hv1,src⟩:=wall1_basic pr
  have he:e=0∨e=1:=pr.second_source_simple
- have hi':0≤δ:=by clear * - hi; omega
+ have hi':0≤δ:=by clear * - hi;omega
  have hz:0≤n.secondDenominator:=pr.second_denominator_nonneg
  have hX : -2*H≤H*h:=by nlinarith only[hH,hh]
  have hr0:0 ≤ r:=by
   by_cases h:n.secondNumerator=0
   ·exact (wall1_caseA_bounds pr h).2.1
-  have hgp:0<n.secondNumerator:=by have:=pr.second_numerator_nonneg; clear * - this h; omega
+  have hgp:0<n.secondNumerator:=by have:=pr.second_numerator_nonneg;clear * - this h;omega
   by_cases hd:n.secondNumerator≤n.crossPolynomial
   ·have:=(wall1_caseB_ge pr hgp hd).2.1
-   clear * - this hgp hi; omega
+   clear * - this hgp hi;omega
   exact (wall1_caseB_lt pr hgp (lt_of_not_ge hd)).2.2.1
  have hv':v+δ≤1:=by
   by_cases h:v=1
-  ·have:=(hv1 h).1; clear * - this h; omega
-  clear * - h hv hi; omega
- have q:Point6435 K r w e v δ n.leading H G c Λ (H*h) :=
-  ⟨hH,hc0,hL,hX,by clear * - he; omega,hi',by clear * - hv hv'; omega,hr0,pr.leading_nonneg,hK,hs,
+  ·have:=(hv1 h).1;clear * - this h;omega
+  clear * - h hv hi;omega
+ have q:Point6435 K r w e v δ n.leading H G c Λ (H*h):=
+  ⟨hH,hc0,hL,hX,by clear * - he;omega,hi',by clear * - hv hv';omega,hr0,pr.leading_nonneg,hK,hs,
    fun h => ⟨(hv1 h).2.1,(hv1 h).2.2.1,(hv1 h).2.2.2.1⟩,
    fun h => by
     rcases he with h'|h'
-    ·rw[h']; exact hr0
-    rw[h']; exact he1 h h',
-   by unfold r e; clear * - hj; omega⟩
+    ·rw[h'];exact hr0
+    rw[h'];exact he1 h h',
+   by unfold r e;clear * - hj;omega⟩
  have so':4*v-3*δ+bc≤2*K-w:=by
   unfold v δ K w
   linarith only[so,pr.S_eq,pr.det_eq]
@@ -849,9 +849,9 @@ theorem Point39.applyE45 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
    rw[h0] at hY
    simpa [e] using hY
   exact val.zero q range bc0 bci so' src0 hz hsp mod16 hw (zero_gap43 pr h0) hn (fun h => ⟨src3 h,hv3 h⟩) zz ρ qn qh
- have gp:0<G:=by clear * - hH hg; omega
+ have gp:0<G:=by clear * - hH hg;omega
  have zz:n.secondDenominator=0:=by rcases pr.coprime_second with h|h<;>clear * - h gp<;>omega
- have hgh:H≤G:=by clear * - hH hg; omega
+ have hgh:H≤G:=by clear * - hH hg;omega
  have hm:=charge37 hH hGdiv hc hgh
  rw[ite_eq_left gp]
  have he':=src gp
@@ -873,7 +873,7 @@ theorem Point39.applyE45 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
  obtain ⟨_,hθ,_,hLs,hv3⟩:=wall1_caseB_lt pr gp (lt_of_not_ge hcG)
  by_cases hLf:0<n.leading+2*G-w-r
  ·obtain ⟨hb0,ν,hν,hMin,hΛ,hx,hx4,one,two⟩:=hnear gp hLf hLs
-  have hkw:K=r-w:=by rw[hb0,zz] at hb; linarith only[hb]
+  have hkw:K=r-w:=by rw[hb0,zz] at hb;linarith only[hb]
   have h3w:3*w≤2*r+3*δ-4*v:=by
    rcases hv with h|h
    ·by_cases hgt:2*w>r+2*δ
@@ -890,14 +890,14 @@ theorem Point39.applyE45 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
    rw[h.1] at hMin
    right
    linarith only[pr.source_lower,pr.first_denominator_nonneg,hr,hMin]
-  have hhL:0≤Λ:=hL0 (by rw[hb0]; decide)
-  have hhX : -H≤H*h:=by nlinarith only[hH,hh4 (by rw[hb0]; exact dvd_zero 4)]
+  have hhL:0≤Λ:=hL0 (by rw[hb0];decide)
+  have hhX : -H≤H*h:=by nlinarith only[hH,hh4 (by rw[hb0];exact dvd_zero 4)]
   have haG:G=H∨(G=2*H∧c=G)∨(3*H≤ G∧2*G≤3*c):=by
    rcases hm with hs'|hs'|hs'|hs'
    ·exact .inl hs'
    ·exact .inr (.inl hs')
    ·exact .inr (.inr ⟨le_of_eq hs'.1.symm,hs'.2⟩)
-   ·exact .inr (.inr ⟨by clear * - hs' hH; omega,by clear * - hs' hH; omega⟩)
+   ·exact .inr (.inr ⟨by clear * - hs' hH;omega,by clear * - hs' hH;omega⟩)
   have nw:=nearCost hH hGdiv hg (step ν one two) hb0 hν hwit hΛ hx hx4
   have src3:v=1 → e=1:=by
    intro hx
@@ -907,20 +907,20 @@ theorem Point39.applyE45 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
    exact hY
   exact add_nonneg (val.near q range bc0 bci so' he' hz haG hkw h3w ⟨h16,fun h => ⟨hv3 h,src3 h⟩⟩ hhL hhX nw) (mul_nonneg qp qn)
  by_cases hw:w ≤ r
- ·exact add_nonneg (far hw (Or.inr (by clear * - hLf; omega))) (mul_nonneg qp qn)
- obtain ⟨_,_,_,_,hcase⟩:=wall1_caseC_dichotomy pr (by clear * - hH hgh; omega) (lt_of_not_ge hw)
+ ·exact add_nonneg (far hw (Or.inr (by clear * - hLf;omega))) (mul_nonneg qp qn)
+ obtain ⟨_,_,_,_,hcase⟩:=wall1_caseC_dichotomy pr (by clear * - hH hgh;omega) (lt_of_not_ge hw)
  rcases hcase with ⟨hwr,_,h2r,_,h5,_⟩|bad
  ·have ht:H*b=4*(K-r+w):=by linarith only[zz,hb]
   have hw':r<w:=lt_of_not_ge hw
-  have ht0:0≤K-r+w:=by clear * - hw' hK hi; omega
+  have ht0:0≤K-r+w:=by clear * - hw' hK hi;omega
   have tm:=costMainMult37 hH ht hL0 hh4
   have m2:2*H≤ G → spec.rest*H≤H*τ:=by
    intro mg
-   have mt:2≤G/H:=(Int.le_ediv_iff_mul_le (by clear * - hH; omega:0< H)).mpr mg
-   have bt:0≤b:=by by_contra! h'; nlinarith only[ht,ht0,h',hH]
+   have mt:2≤G/H:=(Int.le_ediv_iff_mul_le (by clear * - hH;omega:0< H)).mpr mg
+   have bt:0≤b:=by by_contra! h';nlinarith only[ht,ht0,h',hH]
    nlinarith only[lp.mult mt bt,hH]
   have ch:G-H ≤ c:=by
-   have m0:(G/H)%2≤1:=by clear * - hH; omega
+   have m0:(G/H)%2≤1:=by clear * - hH;omega
    nlinarith only[hc,hH,m0]
   have hm':G=H∨(G=2*H∧c=G)∨(G=3*H∧2*G≤3*c)∨(4*H≤ G∧4*H≤ c∧G-H≤ c):=by
    rcases hm with hs'|hs'|hs'|hs'

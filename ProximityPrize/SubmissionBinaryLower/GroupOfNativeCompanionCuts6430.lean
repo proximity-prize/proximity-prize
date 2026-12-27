@@ -76,8 +76,8 @@ namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.AlphaCompanionOr
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e:ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
 private theorem split6430 (p:Rows) (z:0<Z):
-  4*(Z-i)≤a-i+1-j ∨
-  ((Z-i≤m)∧(Z ≤ -R∨Z-i≤m-G)) ∨
+  4*(Z-i)≤a-i+1-j∨
+  ((Z-i≤m)∧(Z ≤ -R∨Z-i≤m-G))∨
   4*(Z-i)≤2*m+a-h-2*i+1-j:=by
  have hp:=p.quartic
  have hz:=p.denominator
@@ -129,7 +129,7 @@ theorem nonzero_cross_add6430 (p:Rows) (par:l%2=j):
    ·let pa:=(max 0 (θ-r-a)+1)/2
     have g4':j+m+i-a-2*pa≤4*G:=g4
     have rx:r≤θ:=by clear * - hu δ;omega
-    have aux:j+2*(a%2)+2*pa≤2*(θ-r)+a+i+7*(2*r-m) ∨
+    have aux:j+2*(a%2)+2*pa≤2*(θ-r)+a+i+7*(2*r-m)∨
       (θ=r∧i=0∧2*r=m∧a=1∧j=1∧pa=0):=by
      clear * - hj si ha δ rx th eq
      dsimp[pa]

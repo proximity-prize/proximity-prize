@@ -8,9 +8,7 @@ namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.A67
 open Polynomial
 noncomputable section
 variable {F:Type} [Field F]
-
 def det67 (a b c d f g:F[X]):F[X]:=(a*g-c*d)^2-(a*f-b*d)*(b*g-c*f)
-
 theorem detBound67 {a b c d f g:F[X]} {m:ℕ}
  (da:a.natDegree≤m) (db:b.natDegree≤m) (dc:c.natDegree≤m)
  (dd:d.natDegree≤m) (df:f.natDegree≤m) (dg:g.natDegree≤m):
@@ -25,7 +23,6 @@ theorem detBound67 {a b c d f g:F[X]} {m:ℕ}
  rw[natDegree_pow]
  have:=pair da dg dc dd
  omega
-
 theorem formLive67 {a b c p e:F[X]} (cp:IsCoprime e p)
  (hp:246≤p.natDegree) (db:b.natDegree≤22) (dc:c.natDegree≤22)
  (nz:a≠0∨b≠0∨c≠0):a*p^2+b*p*e+c*e^2≠0:=by
@@ -45,7 +42,6 @@ theorem formLive67 {a b c p e:F[X]} (cp:IsCoprime e p)
  rw[zb,zero_mul,add_zero] at small
  have za:=(mul_eq_zero.mp small).resolve_right pn
  exact nz.elim (· za) (fun u=>u.elim (· zb) (· zc))
-
 theorem detLive67 {a b c d f g h p e:F[X]} (cp:IsCoprime e p) (en:e≠0)
  (hp:246≤p.natDegree) (dp:p.natDegree≤269) (de:e.natDegree≤269) (dh:h.natDegree=512)
  (da:a.natDegree≤22) (db:b.natDegree≤22) (dc:c.natDegree≤22)
@@ -132,7 +128,6 @@ theorem detLive67 {a b c d f g h p e:F[X]} (cp:IsCoprime e p) (en:e≠0)
 end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet.A67
 end UnitMinor67
-
 section UnitRise67
 set_option maxHeartbeats 1300000
 set_option maxRecDepth 4800
@@ -142,28 +137,26 @@ open Polynomial
 noncomputable section
 variable {F:Type} [Field F] [CharP F 2] [PerfectRing F 2]
 variable {l y:F[X]} (s:Shape l y)
-
 private theorem keep67 {n r v:F[X]} (hv:Blocks67 s v)
  (hi:n.natDegree+8≤r.natDegree)
- (mod:r.natDegree%64=8 ∨ r.natDegree%64=40 ∨ r.natDegree%64=48):
+ (mod:r.natDegree%64=8∨r.natDegree%64=40∨r.natDegree%64=48):
  n.natDegree+8≤(r+v).natDegree:=by
  have hv0:=hv.rest
  have ne:r.natDegree≠v.natDegree:=by omega
  rw[dom67 ne]
  exact hi.trans (le_max_left _ _)
-
 private theorem smallTail67 {n a b c v:F[X]} (hv:Blocks67 s v)
  (eq:n=a*s.t+b*l+c) (da:a≠0→a.natDegree+64≤n.natDegree)
  (db:b≠0→b.natDegree+64≤n.natDegree) (dc:c.natDegree=n.natDegree)
  (hc:Block c) (nc:c≠0):n.natDegree+8≤(y*n+v).natDegree:=by
- have al:(a*s.t).natDegree+32≤n.natDegree ∨ a*s.t=0:=by
+ have al:(a*s.t).natDegree+32≤n.natDegree∨a*s.t=0:=by
   by_cases z:a=0
   ·right;simp [z]
   left;have:=(show (a*s.t).natDegree≤a.natDegree+s.t.natDegree from natDegree_mul_le)
   have:=s.dt
   specialize da z
   omega
- have bl:(b*l).natDegree+32≤n.natDegree ∨ b*l=0:=by
+ have bl:(b*l).natDegree+32≤n.natDegree∨b*l=0:=by
   by_cases z:b=0
   ·right;simp [z]
   left;have:=(show (b*l).natDegree≤b.natDegree+l.natDegree from natDegree_mul_le)
@@ -191,7 +184,6 @@ private theorem smallTail67 {n a b c v:F[X]} (hv:Blocks67 s v)
  rw[show y*n+v=r+(v+u) by unfold r u;rw[eq];simp only[s.high];ring]
  have cd:=hc.deg
  exact keep67 s (hv.plus cut) dr.ge (by omega)
-
 private theorem middleTail67 {n a b c v:F[X]} (hv:Blocks67 s v)
  (eq:n=a*s.t+b*l+c) (da:a.natDegree≤b.natDegree)
  (dc:c.natDegree≤b.natDegree) (db:n.natDegree=b.natDegree+32)
@@ -205,7 +197,7 @@ private theorem middleTail67 {n a b c v:F[X]} (hv:Blocks67 s v)
  have nl:l≠0:=by intro z;have d:=s.dl;rw[z,natDegree_zero] at d;omega
  have mb:Block m:=(hb.sc _).add (ha.sc _)
  have b0:=hb.deg
- have dr:n.natDegree+8≤r.natDegree ∧ (r.natDegree%64=40 ∨ r.natDegree%64=48):=by
+ have dr:n.natDegree+8≤r.natDegree∧(r.natDegree%64=40∨r.natDegree%64=48):=by
   have dz:(s.z*b*l).natDegree=b.natDegree+40:=by
    rw[natDegree_mul (mul_ne_zero nz nb) nl,natDegree_mul nz nb,s.dz,s.dl];omega
   unfold r
@@ -230,7 +222,6 @@ private theorem middleTail67 {n a b c v:F[X]} (hv:Blocks67 s v)
  have dv:=hv.plus (blocksSquare67 s (hb.sc s.γ))
  have hq:(r+q).natDegree=r.natDegree:=natDegree_add_eq_left_of_natDegree_lt (by omega)
  exact keep67 s dv (by rw[hq];exact dr.1) (by rw[hq];exact .inr dr.2)
-
 theorem rise67 {n v:F[X]} (hn:Blocks67 s n) (hv:Blocks67 s v) (nn:n≠0):
  n.natDegree+8≤(y*n+v).natDegree:=by
  obtain ⟨a,b,c,ha,hb,hc,eq⟩:=hn
@@ -240,7 +231,7 @@ theorem rise67 {n v:F[X]} (hn:Blocks67 s n) (hv:Blocks67 s v) (nn:n≠0):
  have b0:=hb.deg
  have c0:=hc.deg
  have lt (h:n.natDegree%64=0) :
-   (a≠0→a.natDegree+64≤n.natDegree) ∧ (b≠0→b.natDegree+64≤n.natDegree):=by
+   (a≠0→a.natDegree+64≤n.natDegree)∧(b≠0→b.natDegree+64≤n.natDegree):=by
   exact ⟨fun na=>by specialize da na;omega,fun nb=>by specialize db nb;omega⟩
  have top (h:n.natDegree≠0):n.natDegree≤max (max (if a=0 then 0 else a.natDegree+16)
    (if b=0 then 0 else b.natDegree+32)) c.natDegree:=by
@@ -250,14 +241,14 @@ theorem rise67 {n v:F[X]} (hn:Blocks67 s n) (hv:Blocks67 s v) (nn:n≠0):
   apply (natDegree_add_le _ _).trans
   apply max_le_max
   ·split
-   ·rename_i he; simp[he]
+   ·rename_i he;simp[he]
    rw[←s.dt];exact natDegree_mul_le
   split
-  ·rename_i he; simp[he]
+  ·rename_i he;simp[he]
   rw[←s.dl];exact natDegree_mul_le
  rcases dn with dz|dz|dz
  ·obtain ⟨ca,cb⟩:=lt dz
-  have both:c.natDegree=n.natDegree ∧ c≠0:=by
+  have both:c.natDegree=n.natDegree∧c≠0:=by
    by_cases sm:n.natDegree=0
    ·have az:a=0:=by by_contra nz;specialize ca nz;omega
     have bz:b=0:=by by_contra nz;specialize cb nz;omega
@@ -294,7 +285,6 @@ theorem rise67 {n v:F[X]} (hn:Blocks67 s n) (hv:Blocks67 s v) (nn:n≠0):
 end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet.A67
 end UnitRise67
-
 section UnitSqueeze67
 section EarlierProof
 set_option maxHeartbeats 1300000
@@ -303,10 +293,8 @@ namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.A67
 open Polynomial
 noncomputable section
 variable {F:Type} [Field F] [CharP F 2] [PerfectRing F 2]
-
 def Prim67 (a b c d f g:F[X]):Prop:=∀x:F,
  a.eval x=0→b.eval x=0→c.eval x=0→d.eval x=0→f.eval x=0→g.eval x=0→False
-
 private theorem atRoot67 {a b c d f g l:F[X]} {x:F}
  (u:(a^64*l^2+b^64*l+c^64).eval x=0)
  (v:(d^64*l^2+f^64*l+g^64).eval x=0):
@@ -331,14 +319,13 @@ private theorem atRoot67 {a b c d f g l:F[X]} {x:F}
  simp only[det67,eval_sub,eval_mul,eval_pow]
  rw[left,right]
  unfold P;ring
-
 theorem height67 [IsAlgClosed F] {a b c d f g l M:F[X]} {m:ℕ}
  (da:a.natDegree≤m) (db:b.natDegree≤m) (dc:c.natDegree≤m)
  (dd:d.natDegree≤m) (df:f.natDegree≤m) (dg:g.natDegree≤m)
  (dn:det67 a b c d f g≠0) (prim:Prim67 a b c d f g)
  (dl:∀x:F,(derivative l).eval x≠0)
  (mn:M≠0) (inN:M∣a^64*l^2+b^64*l+c^64) (inT:M∣d^64*l^2+f^64*l+g^64):
- (∀x:F,M.rootMultiplicity x≤2) ∧ M.natDegree≤8*m:=by
+ (∀x:F,M.rootMultiplicity x≤2)∧M.natDegree≤8*m:=by
  classical
  have cap (x:F):M.rootMultiplicity x≤2:=by
   by_contra! bad
@@ -367,17 +354,15 @@ theorem height67 [IsAlgClosed F] {a b c d f g l M:F[X]} {m:ℕ}
 end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet.A67
 end EarlierProof
-
 set_option maxHeartbeats 1400000
 set_option maxRecDepth 5000
 namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.A67
 open Polynomial
 noncomputable section
 variable {F:Type} [Field F] [CharP F 2] [PerfectRing F 2]
-
 private theorem small67 {p e a b c:F[X]} (hp:246≤p.natDegree) (en:e≠0)
  (gap:e.natDegree+8≤p.natDegree) (sz:(a*p^2+b*p*e+c*e^2).natDegree≤48)
- (db:b.natDegree≤6) (dc:c.natDegree≤6):a=0 ∧ b=0:=by
+ (db:b.natDegree≤6) (dc:c.natDegree≤6):a=0∧b=0:=by
  have pn:p≠0:=by intro z;rw[z,natDegree_zero] at hp;omega
  have cg:(c*e^2).natDegree≤c.natDegree+2*e.natDegree:=by
   apply natDegree_mul_le.trans;rw[natDegree_pow]
@@ -397,7 +382,6 @@ private theorem small67 {p e a b c:F[X]} (hp:246≤p.natDegree) (en:e≠0)
  rw[natDegree_mul bn pn] at bt
  rw[az,zero_mul,zero_add,natDegree_add_eq_left_of_natDegree_lt (by omega)] at sz
  omega
-
 theorem squeeze67 [IsAlgClosed F] {p e h l y a b c d f g:F[X]}
  (s:Shape l y) (dh:h.natDegree=512) (dl:∀x:F,(derivative l).eval x≠0)
  (cp:IsCoprime e p) (en:e≠0) (top:246≤max p.natDegree e.natDegree)
@@ -407,8 +391,8 @@ theorem squeeze67 [IsAlgClosed F] {p e h l y a b c d f g:F[X]}
  (nz:a≠0∨b≠0∨c≠0) (prim:Prim67 a b c d f g)
  (low:(a*p^2+b*p*e+c*e^2)*h+(d*p^2+f*p*e+g*e^2)=0)
  (high:p*(a^64*l^2+b^64*l+c^64)=e*(y*(a^64*l^2+b^64*l+c^64)+(d^64*l^2+f^64*l+g^64))):
- a=0 ∧ b=0 ∧ 246≤p.natDegree ∧ d.natDegree≤6 ∧ f.natDegree≤6 ∧ g.natDegree≤6 ∧
- ∃M:F[X],M≠0 ∧ c^64=e*M ∧ ∀x:F,M.rootMultiplicity x≤2:=by
+ a=0∧b=0∧246≤p.natDegree∧d.natDegree≤6∧f.natDegree≤6∧g.natDegree≤6∧
+ ∃M:F[X],M≠0∧c^64=e*M∧∀x:F,M.rootMultiplicity x≤2:=by
  let N:=a^64*l^2+b^64*l+c^64
  let T:=d^64*l^2+f^64*l+g^64
  obtain ⟨ns,an,bn,cn,eq⟩:=slices67 s a b c

@@ -5,8 +5,6 @@ import ProximityPrize.SubmissionBinaryLower.PurePricing6430
 set_option linter.all false
 set_option Elab.async false
 section
-/-! The scalar specialization of the Large interpolation. The height bound
-and forced-fit proof are adapted from `ScalarListHelpers6410`. -/
 namespace ProximityPrize.SubmissionBinaryLower.BUltra1X42
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params (wY)
@@ -96,8 +94,6 @@ theorem scalar_card_le_ordinate {u:I→K} {F₀:ContactPoly K}
 end ProximityPrize.SubmissionBinaryLower.BUltra1X42
 end
 section
-/-! The first scalar interpolant from the 64.19 scalar assembly, specialized
-to agreement 1,477,860 and weight 20,653,757 (three surplus dimensions). -/
 namespace ProximityPrize.SubmissionBinaryLower.B6430ScalarFirst
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params (wY)
@@ -111,7 +107,7 @@ local notation (priority := high) "X" => Polynomial.X
 abbrev agreement:ℕ:=1477060
 abbrev weight:ℕ:=20653757
 def Agrees (u:I→K) (P:K[X]):Prop:=
- P.natDegree≤wY ∧
+ P.natDegree≤wY∧
   agreement≤(Finset.univ.filter fun i:I=> P.eval (BinaryIRSProfile.domain i)=u i).card
 def ScalarListBound (cap:ℕ):Prop:=
  ∀ (u:I→K) (T:Finset (K[X])),(∀ P∈T,Agrees u P)→T.card≤cap
@@ -130,7 +126,7 @@ theorem scalar_first_surplus:
  rw[hr,hv]
  norm_num
 theorem scalar_first (u:I→K):
-  ∃ Q:ContactPoly K,Q≠0∧contactDeriv Q=0∧Q.natDegree≤3∧wdeg wY Q≤weight ∧
+  ∃ Q:ContactPoly K,Q≠0∧contactDeriv Q=0∧Q.natDegree≤3∧wdeg wY Q≤weight∧
    ∀ P:K[X],Agrees u P→evalContact Q P=0:=by
  classical
  have hsurp:Fintype.card I*rankKerD 7 3*(0+1)+0*yWeightSum wY weight 3 <
@@ -184,7 +180,7 @@ theorem scalar_first (u:I→K):
     simp[term,contactDeriv_mul,contactDeriv_cC,contactDeriv_kerDBasisPoly]
   rw[hsum]
   exact hz Finset.univ
- refine ⟨Q0,hQ0_ne,hQ0_deriv,hQ0_deg,hQ0_wdeg, ?_⟩
+ refine ⟨Q0,hQ0_ne,hQ0_deriv,hQ0_deg,hQ0_wdeg,?_⟩
  intro P hP
  obtain ⟨hPdeg,hPcard⟩:=hP
  dsimp only[Q0]
@@ -199,8 +195,6 @@ end ProximityPrize.SubmissionBinaryLower.B6430ScalarFirst
 end
 section
 section
-/-! Scalar list assembly based on the 64.19 scalar proof. The quartic branch
-uses the 64.30 alphabet and gap payments,with jet pricing as an argument. -/
 namespace ProximityPrize.SubmissionBinaryLower.B6410ScalarListComplete
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params
@@ -308,7 +302,7 @@ private theorem linear_scalar_6410 [ProximityPrize.SubmissionBinaryLower.AlphaTe
   (T:Finset (K[X]))
   (hT: ∀ P∈T,P.natDegree≤ wY∧A≤(fits u P).card∧evalContact F₀ P=0)
   (shell: ∀ P∈T,LowFits6410 u P):
-  T.card * 1048574 ≤ 8_000_000_000_016_896 * 1048574 + wdeg wY F₀:=by
+  T.card*1048574 ≤ 8_000_000_000_016_896*1048574+wdeg wY F₀:=by
  classical
  let W_F:=wdeg wY F₀
  have hWF_hi:(W_F:ℚ)/(wY:ℚ)≤ B6410CertsT1T2.cMax:=by
@@ -371,7 +365,7 @@ private theorem linear_scalar_6410 [ProximityPrize.SubmissionBinaryLower.AlphaTe
   have hF_eq:F = ∑ e,cC (fc e)*kerDBasisPoly e.1:=by rw[← cLiftZ_sum_kerDBasisPoly,← hF0_eq]
   have hinv:contactDeriv F=0:=by
    apply ((mem_kerD_iff_exists_unique_coords (wY:=wY) (W:=W_F) (s:=1) (by decide) F).mpr ?_).1
-   refine ⟨fc,hF_eq, ?_⟩
+   refine ⟨fc,hF_eq,?_⟩
    intro c hc;funext e
    rw[← B6402SeedCoordinates.coord_sum (by decide:0<wY) c e,← hc,hF_eq,
     B6402SeedCoordinates.coord_sum (by decide:0<wY)]
@@ -417,10 +411,9 @@ private theorem linear_scalar_6410 [ProximityPrize.SubmissionBinaryLower.AlphaTe
    exactOrd:=fun i=> (hloc_eq i).symm ▸
     (htw_lift i (k i)).2 (B6401PointSurplus.exists_twCoeff_exactTwOrd (hLoc_ne i)),
    lower:=(by decide:wY-1≤5242874).trans hWF_5lo }
-  have qcap := hard_quartic_scalar_model core f rfl hWF_5lo hWF_28 T
+  have qcap:=hard_quartic_scalar_model core f rfl hWF_5lo hWF_28 T
    (fun P hP=> (hT P hP).1) (fun P hP=> (hT P hP).2.1) (fun P hP=> (hT P hP).2.2) shell
-  -- A quartic leading coefficient reserves five units of weight.
-  change T.card * 1048574 ≤ 8_000_000_000_016_896 * 1048574 + W_F
+  change T.card*1048574 ≤ 8_000_000_000_016_896*1048574+W_F
   omega
  ·by_cases hemp:T.Nonempty
   ·obtain ⟨P₀,hP₀⟩:=hemp
@@ -432,7 +425,7 @@ private theorem linear_scalar_6410 [ProximityPrize.SubmissionBinaryLower.AlphaTe
    have hlift_eq: ∑ e:KerDIdx wY W_F 1,cC (Polynomial.C (f_coord e))*kerDBasisPoly e.1=cLiftZ F₀:=by
     rw[← cLiftZ_sum_kerDBasisPoly,← hF0_eq]
    have hpos:(0:ℚ)<(c.δNum:ℚ)/(c.δDen:ℚ):=div_pos (by exact_mod_cast hδN) (by exact_mod_cast hδD)
-   have light := (card_le_of_degZ_zero_surplus_6410 u hchk1 le_rfl hs1 hmpos hcHiD hWF_lo hc_hi f_coord
+   have light:=(card_le_of_degZ_zero_surplus_6410 u hchk1 le_rfl hs1 hmpos hcHiD hWF_lo hc_hi f_coord
     (by rw[hlift_eq];exact hirr_rat) (by rw[hlift_eq,hdeg_lift,hdeg])
     (by rw[hlift_eq,hwdeg_lift]) k
     (fun i=> ⟨(htw_lift i (k i)).1 (hvan i),fun _=>
@@ -567,47 +560,45 @@ private theorem low_scalar_list_6410 [ProximityPrize.SubmissionBinaryLower.Alpha
  let G0:BiPoly K:=facs0.prod.coeff 0
  have hfacs0_eq:facs0.prod=Polynomial.C G0:=Polynomial.eq_C_of_natDegree_eq_zero hfacs0_deg0
  have hG0_ne:G0≠0:=fun h0=> hQ0_ne (by rw[← hQ0_fac,hfacs0_eq,h0,map_zero,zero_mul,zero_mul])
- -- Constant factors and positive-degree factors share a single weight.
- -- Sum over the distinct factors. Repetitions add weight but no new roots.
- have hGcharge : G0.natDegree * 1048574 ≤ wdeg wY (Polynomial.C G0) := by
-  have h0 : (Polynomial.C G0 : ContactPoly K).coeff 0 ≠ 0 := by
+ have hGcharge : G0.natDegree*1048574 ≤ wdeg wY (Polynomial.C G0):=by
+  have h0 : (Polynomial.C G0 : ContactPoly K).coeff 0 ≠ 0:=by
    simpa only [Polynomial.coeff_C_zero] using hG0_ne
-  have h := B6401PointSurplus.wdegBi_coeff_le_of_wdeg
+  have h:=B6401PointSurplus.wdegBi_coeff_le_of_wdeg
    (le_rfl : wdeg wY (Polynomial.C G0) ≤ _) 0 h0
   rw [Polynomial.coeff_C_zero] at h
-  have g := wdegBi_ge_natDegree_mul wY G0 hG0_ne
-  rw [zero_mul, add_zero] at h
+  have g:=wdegBi_ge_natDegree_mul wY G0 hG0_ne
+  rw [zero_mul,add_zero] at h
   exact (Nat.mul_le_mul_left _ (by decide : 1048574 ≤ wY)).trans (g.trans h)
  have hbudget :
-     (∑ F∈facs1.toFinset,F.natDegree) ≤ 3 ∧
-     G0.natDegree * 1048574 + (∑ F∈facs1.toFinset,wdeg wY F) ≤ 20653757 := by
-  have hsum : ∀ m : Multiset (ContactPoly K), m.prod ≠ 0 →
-      (∑ F∈m.toFinset,F.natDegree) ≤ m.prod.natDegree ∧
-      (∑ F∈m.toFinset,wdeg wY F) ≤ wdeg wY m.prod := by
+     (∑ F∈facs1.toFinset,F.natDegree) ≤ 3∧
+     G0.natDegree*1048574+(∑ F∈facs1.toFinset,wdeg wY F) ≤ 20653757:=by
+  have hsum : ∀ m : Multiset (ContactPoly K),m.prod ≠ 0 →
+      (∑ F∈m.toFinset,F.natDegree) ≤ m.prod.natDegree∧
+      (∑ F∈m.toFinset,wdeg wY F) ≤ wdeg wY m.prod:=by
    intro m
    induction m using Multiset.induction_on with
    | empty => simp
    | cons a t ih =>
      rw [Multiset.prod_cons]
      intro ne
-     have ha := left_ne_zero_of_mul ne
-     have ht := right_ne_zero_of_mul ne
-     obtain ⟨d,w⟩ := ih ht
-     rw [Multiset.toFinset_cons, Polynomial.natDegree_mul ha ht, wdeg_mul wY ha ht]
+     have ha:=left_ne_zero_of_mul ne
+     have ht:=right_ne_zero_of_mul ne
+     obtain ⟨d,w⟩:=ih ht
+     rw [Multiset.toFinset_cons,Polynomial.natDegree_mul ha ht,wdeg_mul wY ha ht]
      by_cases hm : a ∈ t.toFinset
      · rw [Finset.insert_eq_of_mem hm]
        omega
-     · rw [Finset.sum_insert hm, Finset.sum_insert hm]
-       exact ⟨Nat.add_le_add_left d _, Nat.add_le_add_left w _⟩
+     · rw [Finset.sum_insert hm,Finset.sum_insert hm]
+       exact ⟨Nat.add_le_add_left d _,Nat.add_le_add_left w _⟩
   have hf1_ne:facs1.prod≠0:=fun h0=> hQ0_ne (by rw[← hQ0_fac,h0,mul_zero,zero_mul])
   have hf0_ne:facs0.prod≠0:=fun h0=> hQ0_ne (by rw[← hQ0_fac,h0,zero_mul,zero_mul])
-  obtain ⟨d,w⟩ := hsum facs1 hf1_ne
-  have hd := hQ0_deg
-  have hw : wdeg wY Q0 ≤ 20653757 := hQ0_wdeg
-  rw [← hQ0_fac, Polynomial.natDegree_mul (mul_ne_zero hf0_ne hf1_ne) uQ.ne_zero,
+  obtain ⟨d,w⟩:=hsum facs1 hf1_ne
+  have hd:=hQ0_deg
+  have hw : wdeg wY Q0 ≤ 20653757:=hQ0_wdeg
+  rw [← hQ0_fac,Polynomial.natDegree_mul (mul_ne_zero hf0_ne hf1_ne) uQ.ne_zero,
       Polynomial.natDegree_mul hf0_ne hf1_ne] at hd
-  rw [← hQ0_fac, wdeg_mul wY (mul_ne_zero hf0_ne hf1_ne) uQ.ne_zero,
-      wdeg_mul wY hf0_ne hf1_ne, hfacs0_eq] at hw
+  rw [← hQ0_fac,wdeg_mul wY (mul_ne_zero hf0_ne hf1_ne) uQ.ne_zero,
+      wdeg_mul wY hf0_ne hf1_ne,hfacs0_eq] at hw
   omega
  have hT_cover:T ⊆ (T.filter fun P=> G0.eval P=0) ∪
    facs1.toFinset.biUnion (fun F0=> T.filter fun P=> evalContact F0 P=0):=by
@@ -638,8 +629,8 @@ private theorem low_scalar_list_6410 [ProximityPrize.SubmissionBinaryLower.Alpha
    exact Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨F0,Multiset.mem_toFinset.mpr hF0,
     Finset.mem_filter.mpr ⟨hP,hev⟩⟩)
  have hfac_bound: ∀ F0∈facs1.toFinset,
-   (T.filter fun P=> evalContact F0 P=0).card * 1048574 ≤
-     8_000_000_000_016_896 * 1048574 * F0.natDegree + wdeg wY F0:=by
+   (T.filter fun P=> evalContact F0 P=0).card*1048574 ≤
+     8_000_000_000_016_896*1048574*F0.natDegree+wdeg wY F0:=by
   intro F0 hF0
   have hF0_mem:F0∈facs1:=Multiset.mem_toFinset.mp hF0
   have hirr:Irreducible F0:=UniqueFactorizationMonoid.irreducible_of_normalized_factor F0 (Multiset.mem_filter.mp hF0_mem).1
@@ -658,27 +649,27 @@ private theorem low_scalar_list_6410 [ProximityPrize.SubmissionBinaryLower.Alpha
   by_cases hDF:contactDeriv F0≠0
   ·have hc:=card_roots_contactDeriv_ne_zero hirr hd1 hd3 hWF hDF U (fun P hP=> (hU P hP).2.2)
    exact (Nat.mul_le_mul_right 1048574 hc).trans
-    ((by decide : 140 * 1048574 ≤ 8_000_000_000_016_896 * 1048574).trans
+    ((by decide : 140*1048574 ≤ 8_000_000_000_016_896*1048574).trans
     ((Nat.le_mul_of_pos_right _ hd1).trans (Nat.le_add_right _ _)))
   ·push Not at hDF
    rcases (show F0.natDegree=1∨F0.natDegree=2∨F0.natDegree=3 by omega) with hd | hd | hd
    ·rw[hd,mul_one]
     exact linear_scalar_6410 core u F0 hirr hDF hd hWF U hU (fun P hP=> shell P (Finset.mem_filter.mp hP).1)
-   ·have hc := quadratic_scalar_6410 u F0 hirr hDF hd (hWF.trans (by decide)) U hU
+   ·have hc:=quadratic_scalar_6410 u F0 hirr hDF hd (hWF.trans (by decide)) U hU
     exact (Nat.mul_le_mul_right 1048574 hc).trans
-     ((by decide : 1500000000050 * 1048574 ≤ 8_000_000_000_016_896 * 1048574).trans
+     ((by decide : 1500000000050*1048574 ≤ 8_000_000_000_016_896*1048574).trans
      ((Nat.le_mul_of_pos_right _ hd1).trans (Nat.le_add_right _ _)))
-   ·have hc := cubic_scalar_6410 u F0 hirr hDF hd (hWF.trans (by decide)) U hU
+   ·have hc:=cubic_scalar_6410 u F0 hirr hDF hd (hWF.trans (by decide)) U hU
     exact (Nat.mul_le_mul_right 1048574 hc).trans
-     ((by decide : 50000000016 * 1048574 ≤ 8_000_000_000_016_896 * 1048574).trans
+     ((by decide : 50000000016*1048574 ≤ 8_000_000_000_016_896*1048574).trans
      ((Nat.le_mul_of_pos_right _ hd1).trans (Nat.le_add_right _ _)))
  have hconst:(T.filter fun P=> G0.eval P=0).card≤G0.natDegree:=
   card_roots_biPoly_le hG0_ne _ (fun P hP=> (Finset.mem_filter.mp hP).2)
- have total := (Finset.card_le_card hT_cover).trans
+ have total:=(Finset.card_le_card hT_cover).trans
    ((Finset.card_union_le _ _).trans (Nat.add_le_add hconst Finset.card_biUnion_le))
- have paid := Finset.sum_le_sum hfac_bound
- rw [← Finset.sum_mul, Finset.sum_add_distrib, ← Finset.mul_sum] at paid
- obtain ⟨deg,weight⟩ := hbudget
+ have paid:=Finset.sum_le_sum hfac_bound
+ rw [← Finset.sum_mul,Finset.sum_add_distrib,← Finset.mul_sum] at paid
+ obtain ⟨deg,weight⟩:=hbudget
  omega
 theorem scalar_list_at_1480504 [ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430.ExpenseProof69] [ProximityPrize.SubmissionBinaryLower.T60.MoveProof69] (core:B6407NativeLabelAssembly.JetStabilizedPricing):
   B6430ScalarFirst.ScalarListBound 24_000_000_000_053_928:=by

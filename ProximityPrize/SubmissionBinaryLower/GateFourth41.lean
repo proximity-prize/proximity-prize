@@ -32,11 +32,11 @@ attribute [local irreducible] rankKerD localMoment
 namespace Fourth41
 private theorem g2_src_early:
   affineMoments 1048575 3130 25620 3131 =
-   ![4903146,10231231320,0,10728208265753340,25187150955922403985,0,0,0]:=
+   ![4903146,10231231320,0,0x261d3fa2c1b2fc,0x15d8abc58dfe53291,0,0,0]:=
  earlyVectorReceipt _ _ _ _ (by decide) (by decide) (by decide) _ (by decide +kernel)
 private theorem g2_src_mid:
   affineMoments 1048575 3130 25620 25619 =
-   ![75301830,1022177120100,0,1071829258436898240,18388872871971385118925,0,0,0]:=by
+   ![75301830,0xedfe810f64,0,0xedfe70821006dc0,0x3e4dce030a2479e10cd,0,0,0]:=by
  apply extendPairReceipt 1048575 3130 25620 3131 11244 0 3130 0 3131 0 0 (by decide) _ _ g2_src_early
  ·intro j hj
   constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
@@ -45,7 +45,7 @@ private theorem g2_src_mid:
  ·decide +kernel
 private theorem g2_src_full:
   affineMoments 1048575 3130 25620 25620 =
-   ![75304960,1022257307570,0,1071913341008356605,18391026983369576971860,0,0,0]:=by
+   ![75304960,0xee03489fb2,0,0xee0338120ce24fd,0x3e4fac521899f767e54,0,0,0]:=by
  rw[show (25620:ℕ)=25619+1 by decide,momentsNext,g2_src_mid]
  decide +kernel
 private theorem g2_src_moments:
@@ -54,11 +54,11 @@ private theorem g2_src_moments:
  rw[moments_eq_affineMoments,g2_src_full];rfl
 private theorem g2_cof_early:
   affineMoments 1048575 3129 25615 3130 =
-   ![4900015,10221431290,0,10717932204196105,25154986883248258435,0,0,0]:=
+   ![4900015,10221431290,0,0x2613e70dc20109,0x15d18774b219f7d83,0,0,0]:=
  earlyVectorReceipt _ _ _ _ (by decide) (by decide) (by decide) _ (by decide +kernel)
 private theorem g2_cof_mid:
   affineMoments 1048575 3129 25615 25614 =
-   ![75263693,1021453035288,0,1071070001300012833,18372240487322026340203,0,0,0]:=by
+   ![75263693,0xedd3586718,0,0xedd347dcd107f21,0x3e3f60e16eadeed6f6b,0,0,0]:=by
  apply extendPairReceipt 1048575 3129 25615 3130 11242 0 3129 0 3130 0 0 (by decide) _ _ g2_cof_early
  ·intro j hj
   constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
@@ -67,7 +67,7 @@ private theorem g2_cof_mid:
  ·decide +kernel
 private theorem g2_cof_full:
   affineMoments 1048575 3129 25615 25615 =
-   ![75266822,1021533181494,0,1071154040603075527,18374393070030674184319,0,0,0]:=by
+   ![75266822,0xedd81f5636,0,0xedd80ecb9dee3c7,0x3e413ed997c7187c87f,0,0,0]:=by
  rw[show (25615:ℕ)=25614+1 by decide,momentsNext,g2_cof_mid]
  decide +kernel
 private theorem g2_cof_moments:
@@ -169,7 +169,7 @@ private theorem gate2_endpoint_positive (q:ℕ) (W WF:ℤ) (H n₀ n₁ n₃ n�
  ·have:=mul_pos a p1;have:=mul_nonneg h2 p0.le;omega
  ·have:=mul_pos a p0;have:=mul_nonneg h1 p1.le;omega
 def Gate2Pass (q:ℕ) (t n₀ n₁ n₃ nₑ:ℤ):Prop:=
- 0<gate2EncodedMargin q false t n₀ n₁ n₃ nₑ ∧
+ 0<gate2EncodedMargin q false t n₀ n₁ n₃ nₑ∧
  0<gate2EncodedMargin q true t n₀ n₁ n₃ nₑ
 theorem gate2_failure_bounds (q:ℕ) (hq:q=1∨q=2)
   (t n₀ n₁ n₃ nₑ:ℕ) (h3:n₃≤ t) (hv:n₃≤90698) (hfail: ¬Gate2Pass q t n₀ n₁ n₃ nₑ):
@@ -184,11 +184,11 @@ theorem gate2_failure_bounds (q:ℕ) (hq:q=1∨q=2)
    rcases hq with rfl | rfl<;>unfold gate2EncodedMargin at h1<;>omega
  exact result
 def Gate2Certificate (u₀ u₁:I→K) (q:ℕ) (S:Finset K) (P:K→K[X]) (Az:K→Finset I):Prop:=
- ∃ (Q:BiPoly (Polynomial K)) (E:Finset K),Q≠0∧Q.natDegree≤38139 ∧
-  E.card≤2097152*(42*q) ∧
-  (∀ j a,((Q.coeff j).coeff a).natDegree≤546060976*q) ∧
-  weightedSupportDegree Q wY≤40613600063 ∧
-  (∀ z∈S,z ∉ E→BCHKSSubstitutionVanish.triEval Q z (P z)=0) ∧
+ ∃ (Q:BiPoly (Polynomial K)) (E:Finset K),Q≠0∧Q.natDegree≤38139∧
+  E.card≤2097152*(42*q)∧
+  (∀ j a,((Q.coeff j).coeff a).natDegree≤546060976*q)∧
+  weightedSupportDegree Q wY≤40613600063∧
+  (∀ z∈S,z ∉ E→BCHKSSubstitutionVanish.triEval Q z (P z)=0)∧
   (∀ z∈S,(weightedSupportDegree Q wY:ℤ) -
    (∑ i∈Az z,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ)) +
    2*(8702:ℤ)*((Az z).card-(A6430:ℤ))≤277005000)
@@ -236,10 +236,10 @@ private theorem generic_regular_capture_cleared_6430
     Fintype.card (TotalSlots w (W-wdeg w F) (s-1) q (T-mixed q F) (J-5)) <
    Fintype.card (TotalSlots w W s q T J) +
     (∑ i,Fintype.card (Seeds (m i-k i) (s-1) q (T-H)))):
-  ∃ (Q:BiPoly (Polynomial K')) (E:Finset K'),Q≠0∧Q.natDegree≤ J+4*s ∧
-   E.card≤ Fintype.card R'*H∧(∀ j a,((Q.coeff j).coeff a).natDegree≤ T+s*H) ∧
-   weightedSupportDegree Q w+2*extra*R₀.card≤ W+s*(WF-(w-1)) ∧
-   (∀ i,resultantOrder (m i) (k i) s≤ lineOrd Q (x i) (y i)+(if i∈R₀ then 2*extra else 0)) ∧
+  ∃ (Q:BiPoly (Polynomial K')) (E:Finset K'),Q≠0∧Q.natDegree≤ J+4*s∧
+   E.card≤ Fintype.card R'*H∧(∀ j a,((Q.coeff j).coeff a).natDegree≤ T+s*H)∧
+   weightedSupportDegree Q w+2*extra*R₀.card≤ W+s*(WF-(w-1))∧
+   (∀ i,resultantOrder (m i) (k i) s≤ lineOrd Q (x i) (y i)+(if i∈R₀ then 2*extra else 0))∧
    ∀ z ∉ E,∀ (P:K'[X]) (Az:Finset I'),P.natDegree≤ w→evalContact (evalZContact F z) P=0 →
     (∀ i,i∈Az↔P.eval (x i)=(y i).eval z) →
     W<(∑ i,if i∈Az then 2*m i else 2*b i) →
@@ -399,7 +399,7 @@ theorem gate2_either_cert_or_plane {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   (forced: ∀ z∈S,three f ⊆ Az z)
   (gapLo: ∀ z∈S,0≤ G_val f.WF f.k (Az z))
   (gapHi: ∀ z∈S,G_val f.WF f.k (Az z)≤88500):
-  Gate2Certificate u₀ u₁ q S P Az ∨
+  Gate2Certificate u₀ u₁ q S P Az∨
    (1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤319150000+1145*count f.k 3):=by
  let exc2:=Finset.univ.filter fun i:I=> f.k i=2∧i ∉ regular f
  have h3eq:(three f).card=count f.k 3:=rfl
@@ -469,7 +469,7 @@ theorem gate2_either_cert_or_plane {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   have hhigh:=(linearDimension_bounds wY (W-f.WF) 3129 q (T-H) 25614 (by decide) hcr).2
   have hse:=gate2_src_linear_eq W q T hsr hrt
   have hce:=gate2_cof_linear_eq W f.WF q T H hWle hT hcr hrc
-  let R:= ↥(regular f)
+  let R:=↥(regular f)
   have hRcard:Fintype.card R=(regular f).card:=Fintype.card_coe _
   have hRdepth (r:R):gate2Depth f r.val=9071:=by
    have hr:=(Finset.mem_filter.mp r.property).2.1

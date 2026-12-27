@@ -112,7 +112,7 @@ def Limits (n:TerminalPointNumbers) (N O:ℤ):Prop:=
  let q:=n.wronskianOrder
  let h:=a+3*N+e-4*w
  let d:=2*(N+n.secondNumerator-w+r)-e-q
- 0≤O∧(h≤O∨h+(n.middle+N)≤2*O)∧d<O ∧
+ 0≤O∧(h≤O∨h+(n.middle+N)≤2*O)∧d<O∧
  4*q-2*a+h-(n.middle+N)+4*d+3≤6*O∧8*q-5*a+h+8*d+5≤12*O
 theorem valid (data:A.TerminalData B r) (bn:D.gj 1≠0) (qn:q≠0)
  (p2:p^2=(D.gj 2*D.gj 0).derivative) (q2:q^2=(D.gj 2*D.gj 1).derivative)
@@ -172,7 +172,7 @@ def Meter (kind:TerminalSiteKind) (n:TerminalPointNumbers) (ρ:ℤ):Prop:=
  let R:=8*n.determinantRoot-4*w+a+n.finalSource
  ∀ O:ℤ,Limits n kind.isNode O →
  3*kind.isNode+kind.threeCredit-2*j≤max 1 O →
- 5*R+15*kind.isNode-42*j-31-15*min a (max 1 (n.middle+kind.isNode))-20*O+(if a≠1 ∧ (0<O ∨ kind.isNode=n.finalSource ∨ 1<a) then 10 else 0)≤2*ρ ∧
+ 5*R+15*kind.isNode-42*j-31-15*min a (max 1 (n.middle+kind.isNode))-20*O+(if a≠1∧(0<O∨kind.isNode=n.finalSource∨1<a) then 10 else 0)≤2*ρ∧
  (O=0 → 5*R+35*kind.isNode-25-21*j≤ρ)
 theorem income {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]} {R T:E} {A:NativeAlphaData s p q R T}
  {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
@@ -233,7 +233,7 @@ theorem income {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]} {R T:E} {A:NativeA
   rw[extended_polynomial_order] at bv
   have l:=cash_bound72 (R:=((D.ResY.map jK).rootMultiplicity x)) (due:=due) h (by unfold due;omega) ok
   rw[av,bv,dueEq,rs,Int.toNat_of_nonneg nn] at l
-  change 5*v+15*kind.isNode-42*kind.lowAllowance-31-15*min n.leading (max 1 (n.middle+kind.isNode))-20*O+(if n.leading≠1 ∧ (0<O ∨ kind.isNode=n.finalSource ∨ 1<n.leading) then 10 else 0)≤_
+  change 5*v+15*kind.isNode-42*kind.lowAllowance-31-15*min n.leading (max 1 (n.middle+kind.isNode))-20*O+(if n.leading≠1∧(0<O∨kind.isNode=n.finalSource∨1<n.leading) then 10 else 0)≤_
   split_ifs at l ⊢<;>omega
  intro z
  rw[z,Int.toNat_zero] at h
@@ -249,8 +249,8 @@ def HighLimit (a w r e i v:ℤ):ℤ:=max (2*r-w+1+e-a) (3*e+v-2*i)
 def SZ (k r w a e i v ρ:ℤ):Prop:=
  k≤a-2*w∨0≤2*a-2*w-r∧(e=1→a≤2*r)∧Cost k r w a e i ρ 1 (ZeroLimit a w r i v)
 def SH (k r w a e i v ρ:ℤ):Prop:=
- 5*(8*k-4*w+a+e)+15*e-42*i-31-15*a-20*HighLimit a w r e i v+(if a≠1 then 10 else 0)≤2*ρ ∧
- (2*r-w+e-a<0→3*e+v-2*i≤1→5*(8*k-4*w+a+e)+35*e-25-21*i≤ρ) ∧
+ 5*(8*k-4*w+a+e)+15*e-42*i-31-15*a-20*HighLimit a w r e i v+(if a≠1 then 10 else 0)≤2*ρ∧
+ (2*r-w+e-a<0→3*e+v-2*i≤1→5*(8*k-4*w+a+e)+35*e-25-21*i≤ρ)∧
  (e=1 → i=0 → 1<a → 2*r-w<a → 80*k+5*w+40*a≤4*ρ+90*r+152)
 theorem zero {kind:TerminalSiteKind} {n:TerminalPointNumbers} {ρ:ℤ}
  (pr:TerminalPointRows kind n) (pay:Meter kind n ρ)
@@ -309,7 +309,7 @@ theorem zero {kind:TerminalSiteKind} {n:TerminalPointNumbers} {ρ:ℤ}
    omega
   omega
  let O:=ZeroLimit n.leading w r kind.lowAllowance kind.threeCredit
- have lo:3+kind.threeCredit-2*kind.lowAllowance≤O∧n.leading+3-4*w≤O∧3*r-2*n.leading+3≤O ∧
+ have lo:3+kind.threeCredit-2*kind.lowAllowance≤O∧n.leading+3-4*w≤O∧3*r-2*n.leading+3≤O∧
   7*n.leading-12*w-4*r+2≤2*O∧3*n.leading-5*w-2*r+1≤O:=by
   unfold O ZeroLimit
   omega
@@ -336,7 +336,7 @@ def cap67 (a w r e i v:ℤ):ℤ:=
    (max (3*r-2*a+2*N-e+1)
     (max ((-a-12*w+8*r+10*N-3*e+i+8)/6) ((-4*a-20*w+16*r+19*N-7*e+16)/12))))
 def SZ67 (k r w a e i v ρ:ℤ):Prop:=
- k≤a-2*w ∨ 5*(8*k-4*w+a+e)+15*(1-e)-42*i-31-15*a-20*cap67 a w r e i v+
+ k≤a-2*w∨5*(8*k-4*w+a+e)+15*(1-e)-42*i-31-15*a-20*cap67 a w r e i v+
  (if a≠1 then 10 else 0)≤2*ρ
 private theorem safe67 (a w r e i v N b:ℤ)
  (ee:0≤e∧e≤1) (nn:0≤N) (en:N+e≤1) (ni:i≤N) (vn:0≤v)
@@ -345,13 +345,13 @@ private theorem safe67 (a w r e i v N b:ℤ)
  let h:=a+3*N+e-4*w
  let q:=2*a-2*w-r
  let d:=2*(N-w+r)-e-q
- (3*N+v-2*i≤O) ∧ 0≤O ∧ (h≤O∨h+(b+N)≤2*O)∧d<O ∧
+ (3*N+v-2*i≤O)∧0≤O∧(h≤O∨h+(b+N)≤2*O)∧d<O∧
  4*q-2*a+h-(b+N)+4*d+3≤6*O∧8*q-5*a+h+8*d+5≤12*O:=by
  let F:=cap67 a w r e i v
  let M:=1-e
- have lo:3*M+v-2*i≤F ∧ min (a+3*M+e-4*w) (2*M+r+1-2*w)≤F ∧
-     3*r-2*a+2*M-e+1≤F ∧
-     -a-12*w+8*r+10*M-3*e+i+3≤6*F ∧ -4*a-20*w+16*r+19*M-7*e+5≤12*F:=by
+ have lo:3*M+v-2*i≤F∧min (a+3*M+e-4*w) (2*M+r+1-2*w)≤F∧
+     3*r-2*a+2*M-e+1≤F∧
+     -a-12*w+8*r+10*M-3*e+i+3≤6*F∧-4*a-20*w+16*r+19*M-7*e+5≤12*F:=by
   unfold F M cap67
   dsimp only
   omega
@@ -420,7 +420,7 @@ theorem light_zero67 {kind:TerminalSiteKind} {n:TerminalPointNumbers} {ρ:ℤ}
   have:=pr.source_lower
   unfold r
   omega
- have keep:n.leading=0 → 0<O+kind.isNode+n.finalSource-1 :=by
+ have keep:n.leading=0 → 0<O+kind.isNode+n.finalSource-1:=by
   intro hl
   have ee:=pr.second_source_simple
   unfold O cap67;dsimp only
@@ -489,7 +489,7 @@ theorem high {kind:TerminalSiteKind} {n:TerminalPointNumbers} {ρ:ℤ}
   unfold r w at *
   omega
  have bill:=(pay 3 (eligible 3 (by decide) (by omega)) (by omega)).1
- rw[if_pos (show n.leading≠1 ∧ ((0:ℤ)<3 ∨ kind.isNode=n.finalSource ∨ 1<n.leading) by omega)] at bill
+ rw[if_pos (show n.leading≠1∧((0:ℤ)<3∨kind.isNode=n.finalSource∨1<n.leading) by omega)] at bill
  clear * - bill hmid h he il ne fe
  unfold r w at *
  omega
@@ -514,7 +514,7 @@ local notation "ext" => (extend jK)
 open B6430Wall1R B6407Prefix.Jet49
 structure Reserve53 (k r w e v i a G ρ T u:ℤ):Prop where
  pos:0≤ρ
- pole:0≤T∧T%2=0∧(T>0 → v=0)∧(u=0∨(u=1∧3≤a∧1≤k+i∧2≤r+i)) ∧
+ pole:0≤T∧T%2=0∧(T>0 → v=0)∧(u=0∨(u=1∧3≤a∧1≤k+i∧2≤r+i))∧
   (u=1 → T%4=2)∧(u=0 → T%4=0)
  floor:8*k-4*w-34-31*i+a+e≤ρ
  large:0<8*k-4*w-34-31*i → 5*(8*k-4*w-34-31*i)-40*r+66≤3*(ρ+8*T+4*u)
@@ -564,10 +564,10 @@ private theorem guard53 {A B R N P:ℕ} {a h k r w e i d G ρ:ℤ}
   (paid:let due:=34+11*N+31*i.toNat+8*P
      ((min ((R-due)+(if due≤R then extra51 R A B else 0))
       ((R-due)+4*(R-due+34-9*P)):ℕ):ℤ)≤ρ) :
-  8*k-4*w-34-31*i+a+e≤ρ ∧
-  (0<8*k-4*w-34-31*i → 5*(8*k-4*w-34-31*i)-40*r+66≤3*(ρ+8*P+4*(d%2))) ∧
+  8*k-4*w-34-31*i+a+e≤ρ∧
+  (0<8*k-4*w-34-31*i → 5*(8*k-4*w-34-31*i)-40*r+66≤3*(ρ+8*P+4*(d%2)))∧
   (P=0 → 0≤8*k-4*w-34-31*i+a+e →
-   5*(8*k-4*w+a+e)-40*r+10*a-2≤3*(ρ+34+31*i)) ∧
+   5*(8*k-4*w+a+e)-40*r+10*a-2≤3*(ρ+34+31*i))∧
   (0<G → r+i<w → r-e<2*(w-G-i) → 0≤8*k-4*w-34-31*i+a+e →
    5*(8*k-4*w-34-31*i)-20*r+10*w-5*a+66≤3*(ρ+8*P)):=by
  let due:=34+11*N+31*i.toNat+8*P
@@ -599,9 +599,9 @@ private theorem guard53 {A B R N P:ℕ} {a h k r w e i d G ρ:ℤ}
  obtain ⟨mh,wc⟩:=pm gp up bill
  have ok:due≤R:=by omega
  rcases more ok with cash|cap;linarith only[cash,ro,hd,pole,da,ee,mh,aa,bb,ia,sn];linarith only[cap,floor,ro,hd,pole,da,ee,wc,iu,lead,hi]
-def Ticket53 (kind:TerminalSiteKind) (n:TerminalPointNumbers) (c p ρ:ℤ):Prop :=
+def Ticket53 (kind:TerminalSiteKind) (n:TerminalPointNumbers) (c p ρ:ℤ):Prop:=
   ∀d m:ℤ,c=0 → p=2*d → 0≤d → (0<d → kind.threeCredit=0) →
-   (d%2=1 → 4*d+d%2≤n.leading∧2*d+d%2≤n.middle+kind.lowAllowance ∧
+   (d%2=1 → 4*d+d%2≤n.leading∧2*d+d%2≤n.middle+kind.lowAllowance∧
     2*d+d%2≤n.determinantRoot+kind.lowAllowance) →
    TShape47 kind.lowAllowance (n.leading-4*d+2*(d%2)) (n.middle-2*d)
     (n.firstCoefficient-3*d+d%2) n.initialSource n.firstNumerator n.secondNumerator n.finalSource

@@ -134,11 +134,11 @@ theorem ord_add_of_lt (x:F) {v w:FractionRing F[X]}
  omega
 theorem ord_triangle_of_add (x:F) {u v w:FractionRing F[X]}
   (hu:u≠0) (hv:v≠0) (hw:w≠0) (e:u+v=w):
-  min (ord x u) (ord x v)≤ord x w∧min (ord x u) (ord x w)≤ord x v ∧
+  min (ord x u) (ord x v)≤ord x w∧min (ord x u) (ord x w)≤ord x v∧
    min (ord x v) (ord x w)≤ord x u:=by
  have e₁:w + -u=v:=by rw[← e];ring
  have e₂:w + -v=u:=by rw[← e];ring
- refine ⟨?_, ?_, ?_⟩
+ refine ⟨?_,?_,?_⟩
  ·simpa only [e] using min_le_ord_add x hu hv (e.symm ▸ hw)
  ·simpa only [e₁,ord_neg x hu,min_comm] using
    min_le_ord_add x hw (neg_ne_zero.mpr hu) (e₁.symm ▸ hv)
@@ -429,8 +429,8 @@ theorem beta_denominator_normal_form (M:F[X]) (lam:F) (lam_ne:lam≠0)
   (od:rationalDerivative f=O^2)
   (qd:rationalDerivative (ι M*f)=q^2)
   (ratio:L^2=q/O) (flat:rationalDerivative L=0):
-  ∃ d e Mn:F[X],d≠0∧e≠0∧IsCoprime d e∧L=(ι d/ι e)^2 ∧
-   Mn=M*e^8+d^8∧Mn.derivative=C lam*e^8∧Squarefree Mn ∧
+  ∃ d e Mn:F[X],d≠0∧e≠0∧IsCoprime d e∧L=(ι d/ι e)^2∧
+   Mn=M*e^8+d^8∧Mn.derivative=C lam*e^8∧Squarefree Mn∧
    let f₁:=O/(ι e)^4
    q=f₁*(ι d)^4∧ι (C lam)*f=f₁^2*ι Mn:=by
  obtain ⟨root,eq⟩:=(rational_derivative_eq_zero_iff_square L).mp flat
@@ -485,7 +485,7 @@ theorem beta_denominator_degree_links (M d e Mn:F[X]) (lam:F) (lam_ne:lam≠0)
   (qId:q^2=ι (C lam)*f+ι M*O^2) (ratio:q/O=(ι d/ι e)^4)
   (Mdeg:M.natDegree=2097152) (Md:Mn.derivative=C lam*e^8)
   (dom:spatialDegree f<(M.natDegree:ℤ)+2*spatialDegree O):
-  d.natDegree=262144+e.natDegree∧8*e.natDegree+1≤ Mn.natDegree ∧
+  d.natDegree=262144+e.natDegree∧8*e.natDegree+1≤ Mn.natDegree∧
    spatialDegree q=1048576+spatialDegree O:=by
  have nz (p:F[X]) (pn:p≠0):ι p≠0:=fun z=> pn
   ((IsFractionRing.injective F[X] E) (by simpa using z))
@@ -544,8 +544,8 @@ theorem degree_of_quotient_derivative_square_root (p M:F[X]) (Mn:M≠0)
 omit [CharP F 2] [PerfectRing F 2] in
 theorem beta_source_root_classification (M d e Mn:F[X]) (lam:F) (ln:lam≠0)
   (cop:IsCoprime d e) (form:Mn=M*e^8+d^8) (der:Mn.derivative=C lam*e^8) (x:F):
-  (d.eval x=0→e.eval x≠0∧Mn.eval x=M.eval x*(e.eval x)^8 ∧
-   (M.eval x=0→Mn.rootMultiplicity x=1)) ∧
+  (d.eval x=0→e.eval x≠0∧Mn.eval x=M.eval x*(e.eval x)^8∧
+   (M.eval x=0→Mn.rootMultiplicity x=1))∧
   (e.eval x=0→Mn.eval x≠0):=by
  obtain ⟨u,v,h⟩:=cop
  have sep: ¬(d.eval x=0∧e.eval x=0):=by
@@ -580,7 +580,7 @@ local notation "E" => FractionRing F[X]
 local notation "ι" => algebraMap F[X] E
 theorem derivative_local_orders (x:F) (P:F[X]) (Pn:P≠0):
   let m:=P.rootMultiplicity x
-  (m % 2=1→P.derivative≠0∧P.derivative.rootMultiplicity x=m-1) ∧
+  (m % 2=1→P.derivative≠0∧P.derivative.rootMultiplicity x=m-1)∧
   (m % 2=0→(X-C x)^m∣P.derivative):=by
  let z:=X-C x
  let m:=P.rootMultiplicity x
@@ -591,7 +591,7 @@ theorem derivative_local_orders (x:F) (P:F[X]) (Pn:P≠0):
  have zd:z.derivative=1:=by simp[z,derivative_sub]
  have form:P.derivative=(m:F[X])*z^(m-1)*U+z^m*U.derivative:=by
   rw[hU,derivative_mul,derivative_pow,zd,mul_one,map_natCast]
- refine ⟨?_, ?_⟩
+ refine ⟨?_,?_⟩
  ·intro odd
   have odd':m%2=1:=odd
   have mpos:0 < m:=by omega
@@ -604,7 +604,7 @@ theorem derivative_local_orders (x:F) (P:F[X]) (Pn:P≠0):
    dsimp only[T]
    ring
   have pn:=mul_ne_zero (pow_ne_zero (m-1) (X_sub_C_ne_zero x)) Te
-  refine ⟨pde ▸ pn, ?_⟩
+  refine ⟨pde ▸ pn,?_⟩
   have e:=(le_rootMultiplicity_iff (pde ▸ pn)).mpr (show z^(m-1)∣P.derivative from
    ⟨T,pde⟩)
   have hnot': ¬ z^m∣P.derivative:=by
@@ -652,7 +652,7 @@ theorem exists_flat_lift_avoiding_polynomial (x y:F) (B:E[X]) (Bn:B≠0):
    exact h j
   exact (Set.infinite_range_of_injective inj) (fin.subset included)
  obtain ⟨j,hj⟩:=exist
- refine ⟨Y j, ?_, ?_,hj⟩
+ refine ⟨Y j,?_,?_,hj⟩
  ·have e:z^(8*(j+1))=(z^(4*(j+1)))^2:=by rw[← pow_mul];congr 1;omega
   change (C y+z^(8*(j+1))).derivative=0
   rw[e,derivative_add,derivative_C,derivative_pow]
@@ -732,7 +732,7 @@ theorem shifted_wronskian_squares (a b c p q r y:F[X])
    deriv_fourth,mul_zero,add_zero,add_zero,← pow_mul y]
   ring
 theorem exists_flat_quartic_lift (x y:F) (a b c p q r v:E) (an:a≠0) (qn:q≠0):
-  ∃ Y:F[X],Y.derivative=0∧(X-C x)^8∣Y-C y ∧
+  ∃ Y:F[X],Y.derivative=0∧(X-C x)^8∣Y-C y∧
    v+ι Y≠0∧a*(ι Y)^4+b*(ι Y)^2+c≠0∧p+q*ι Y≠0∧r+q*(ι Y)^2≠0:=by
  let U:E[X]:=X+C v
  let H:E[X]:=C a*X^4+C b*X^2+C c
@@ -758,7 +758,7 @@ theorem exists_flat_quartic_lift (x y:F) (a b c p q r v:E) (an:a≠0) (qn:q≠0)
   exact qn (by simpa [R,coeff_C_mul_X_pow] using e)
  obtain ⟨Y,dy,jets,ne⟩:=exists_flat_lift_avoiding_polynomial x y (U*H*P*R)
   (mul_ne_zero (mul_ne_zero (mul_ne_zero un hn) pn) rn)
- refine ⟨Y,dy,jets, ?_⟩
+ refine ⟨Y,dy,jets,?_⟩
  simp only[U,H,P,R,eval_mul,eval_add,eval_pow,eval_X,eval_C] at ne
  exact ⟨by simpa only [add_comm] using left_ne_zero_of_mul (left_ne_zero_of_mul (left_ne_zero_of_mul ne)),
   right_ne_zero_of_mul (left_ne_zero_of_mul (left_ne_zero_of_mul ne)),

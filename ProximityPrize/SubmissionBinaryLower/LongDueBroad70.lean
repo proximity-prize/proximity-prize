@@ -2,8 +2,6 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfFourthDrop47
 set_option linter.all false
 set_option Elab.async false
 section ProofsFourthMass73
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 section
 open Polynomial B6401Params
@@ -12,13 +10,12 @@ set_option maxHeartbeats 3700000
 set_option maxRecDepth 4400
 namespace Site
 variable {d h e n l u a r A B y s v:ℤ}
-
-def Exact73 (n a e A B : ℤ) : Prop :=
-  (4*A≠n+4*B → a+e=min (4*A) (n+4*B)) ∧ min (4*A) (n+4*B)≤a+e
-theorem clip73  (p:Site d h e n l u a r A B y s)
+def Exact73 (n a e A B : ℤ) : Prop:=
+  (4*A≠n+4*B → a+e=min (4*A) (n+4*B))∧min (4*A) (n+4*B)≤a+e
+theorem clip73 (p:Site d h e n l u a r A B y s)
  (tr:Triple54 B u e n a v)
  :
- 5*(d+2*u)+2*v≤4*A+4 ∧ (e=0 → 5*(d+2*u)≤4*A+2*n):=by
+ 5*(d+2*u)+2*v≤4*A+4∧(e=0 → 5*(d+2*u)≤4*A+2*n):=by
  obtain ⟨d0,d2,hk,e0,nd,l0,u0,dis,ap,rp,An,Bn,df,eq,co,off,pole,out,odd,ev,op,sn,mk⟩:=p
  by_cases dd:0<d
  ·have c:=co dd
@@ -35,7 +32,7 @@ theorem clip73  (p:Site d h e n l u a r A B y s)
   ·have ht:=out uu de
    rcases tr with hv|⟨hv,he,hn,hn',ha⟩<;>omega
   rcases tr with hv|⟨hv,he,hn,hn',ha⟩<;>omega
-theorem dom73  (p:Site d h e n l u a r A B y s)
+theorem dom73 (p:Site d h e n l u a r A B y s)
  :
  d+2*u≤A:=by
  obtain ⟨d0,d2,hk,e0,nd,l0,u0,dis,ap,rp,An,Bn,df,eq,co,off,pole,out,odd,ev,op,sn,mk⟩:=p
@@ -54,7 +51,7 @@ theorem dom73  (p:Site d h e n l u a r A B y s)
   ·have ht:=out uu de
    omega
   omega
-theorem rem73  (p:Site d h e n l u a r A B y s)
+theorem rem73 (p:Site d h e n l u a r A B y s)
  (tr:Triple54 B u e n a v)
  :
  5*(d+2*u)+12*v≤4*A+4*e+2*s+2*l:=by
@@ -85,7 +82,7 @@ theorem adv73 (p:Site d h e n l u a r A B y s)
  have hc:=p.rem73 tr
  obtain ⟨d0,d2,hk,e0,nd,l0,u0,dis,ap,rp,An,Bn,df,eq,co,off,pole,out,odd,ev,op,sn,mk⟩:=p
  have ou:2*a≤e+2+3*n:=by omega
- have ab:(A+2≤B∧a+e=4*A) ∨ (A=B∧4*A≤a+e) ∨ (B+2≤A∧a+e=n+4*B):=by
+ have ab:(A+2≤B∧a+e=4*A)∨(A=B∧4*A≤a+e)∨(B+2≤A∧a+e=n+4*B):=by
   clear * - nd pc pp pair
   omega
  clear pc pp co off out odd ev pole df eq hk rp op dis
@@ -95,7 +92,7 @@ theorem adv73 (p:Site d h e n l u a r A B y s)
  rcases ab with ⟨ab,q⟩|⟨ab,q⟩|⟨ab,q⟩ <;>
   rcases tr with hv|⟨hv,he,hn,hn',hv'⟩ <;>
    omega
-theorem wzero73  (p:Site d h e n l u a r A B y s)
+theorem wzero73 (p:Site d h e n l u a r A B y s)
  (tr:Triple54 B u e n a v)
  (pc:Exact73 n a e A B) (pair:(A+B)%2=0)
  (ne:A=2 → B≠0):
@@ -107,7 +104,7 @@ theorem wzero73  (p:Site d h e n l u a r A B y s)
  have ha:=p.adv73 tr ⟨pc,pp⟩ pair
  obtain ⟨d0,d2,hk,e0,nd,l0,u0,dis,ap,rp,An,Bn,df,eq,co,off,pole,out,odd,ev,op,sn,mk⟩:=p
  have ou:2*a≤e+2+3*n:=by omega
- have ab:(A+2≤B∧a+e=4*A) ∨ (A=B∧4*A≤a+e) ∨ (B+2≤A∧a+e=n+4*B):=by
+ have ab:(A+2≤B∧a+e=4*A)∨(A=B∧4*A≤a+e)∨(B+2≤A∧a+e=n+4*B):=by
   clear * - nd pc pp pair
   omega
  clear pc pp co off out odd ev pole df eq hk rp op dis
@@ -117,7 +114,7 @@ theorem wzero73  (p:Site d h e n l u a r A B y s)
  rcases ab with ⟨ab,q⟩|⟨ab,q⟩|⟨ab,q⟩ <;>
   rcases tr with hv|⟨hv,he,hn,hn',hv'⟩ <;>
    omega
-theorem kzero73  (p:Site d h e n l u a r A B y s)
+theorem kzero73 (p:Site d h e n l u a r A B y s)
  (tr:Triple54 B u e n a v)
  (pc:Exact73 n a e A B) (pair:(A+B)%2=0)
  (ne:A≠B+2*(a+e)+2):
@@ -129,7 +126,7 @@ theorem kzero73  (p:Site d h e n l u a r A B y s)
  have ha:=p.adv73 tr ⟨pc,pp⟩ pair
  obtain ⟨d0,d2,hk,e0,nd,l0,u0,dis,ap,rp,An,Bn,df,eq,co,off,pole,out,odd,ev,op,sn,mk⟩:=p
  have ou:2*a≤e+2+3*n:=by omega
- have ab:(A+2≤B∧a+e=4*A) ∨ (A=B∧4*A≤a+e) ∨ (B+2≤A∧a+e=n+4*B):=by
+ have ab:(A+2≤B∧a+e=4*A)∨(A=B∧4*A≤a+e)∨(B+2≤A∧a+e=n+4*B):=by
   clear * - nd pc pp pair
   omega
  clear pc pp co off out odd ev pole df eq hk rp op dis
@@ -138,7 +135,7 @@ theorem kzero73  (p:Site d h e n l u a r A B y s)
  clear d0 d2
  rcases ab with ⟨ab,q⟩|⟨ab,q⟩|⟨ab,q⟩ <;>
   rcases tr with hv|⟨hv,he,hn,hn',hv'⟩ <;>
-   first | omega | (rcases (show A=d+2*u ∨ A=d+2*u+1 ∨ d+2*u+2≤A by omega) with ha0|ha0|ha0 <;> omega)
+   first | omega | (rcases (show A=d+2*u∨A=d+2*u+1∨d+2*u+2≤A by omega) with ha0|ha0|ha0 <;> omega)
 theorem wnz73 {w:ℤ} (p:Site d h e n l u a r A B y s)
  (tr:Triple54 B u e n a v)
  (pc:Exact73 n a e A B) (pair:(A+B)%2=0)
@@ -151,7 +148,7 @@ theorem wnz73 {w:ℤ} (p:Site d h e n l u a r A B y s)
  have ha:=p.adv73 tr ⟨pc,pp⟩ pair
  obtain ⟨d0,d2,hk,e0,nd,l0,u0,dis,ap,rp,An,Bn,df,eq,co,off,pole,out,odd,ev,op,sn,mk⟩:=p
  have ou:2*a≤e+2+3*n:=by omega
- have ab:(A+2≤B∧a+e=4*A) ∨ (A=B∧4*A≤a+e) ∨ (B+2≤A∧a+e=n+4*B):=by
+ have ab:(A+2≤B∧a+e=4*A)∨(A=B∧4*A≤a+e)∨(B+2≤A∧a+e=n+4*B):=by
   clear * - nd pc pp pair
   omega
  clear pc pp co off out odd ev pole df eq hk rp op dis
@@ -164,7 +161,7 @@ theorem wnz73 {w:ℤ} (p:Site d h e n l u a r A B y s)
 theorem knz73 {z:ℤ} (p:Site d h e n l u a r A B y s)
  (tr:Triple54 B u e n a v)
  (pc:Exact73 n a e A B) (pair:(A+B)%2=0)
- (lo:3*A≤z ∨ B+2*(a+e)<A ∧ 2*A+B+2*(a+e)-4≤z):
+ (lo:3*A≤z∨B+2*(a+e)<A∧2*A+B+2*(a+e)-4≤z):
  14*(d+2*u)+39*v≤10*A+10*e+2*s+2*l+z:=by
  obtain ⟨pc,pp⟩:=pc
  have ⟨hp,hq⟩:=p.clip73 tr
@@ -173,7 +170,7 @@ theorem knz73 {z:ℤ} (p:Site d h e n l u a r A B y s)
  have ha:=p.adv73 tr ⟨pc,pp⟩ pair
  obtain ⟨d0,d2,hk,e0,nd,l0,u0,dis,ap,rp,An,Bn,df,eq,co,off,pole,out,odd,ev,op,sn,mk⟩:=p
  have ou:2*a≤e+2+3*n:=by omega
- have ab:(A+2≤B∧a+e=4*A) ∨ (A=B∧4*A≤a+e) ∨ (B+2≤A∧a+e=n+4*B):=by
+ have ab:(A+2≤B∧a+e=4*A)∨(A=B∧4*A≤a+e)∨(B+2≤A∧a+e=n+4*B):=by
   clear * - nd pc pp pair
   omega
  clear pc pp co off out odd ev pole df eq hk rp op dis
@@ -182,11 +179,10 @@ theorem knz73 {z:ℤ} (p:Site d h e n l u a r A B y s)
  clear d0 d2
  rcases ab with ⟨ab,q⟩|⟨ab,q⟩|⟨ab,q⟩ <;>
   rcases tr with hv|⟨hv,he,hn,hn',hv'⟩ <;>
-   first | omega | (rcases (show A=d+2*u ∨ A=d+2*u+1 ∨ d+2*u+2≤A by omega) with ha0|ha0|ha0 <;> omega)
+   first | omega | (rcases (show A=d+2*u∨A=d+2*u+1∨d+2*u+2≤A by omega) with ha0|ha0|ha0 <;> omega)
 end Site
 end
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 section
 open Polynomial B6401Params ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
@@ -197,10 +193,9 @@ namespace Jet73
 variable {F:Type*} [Field F] [CharP F 2]
 local notation (priority := high) "X" => Polynomial.X
 def Band (t l s v:ℤ):Prop:=
- 952198*t+1268503*l+86192*s≤310356000000+1095192*v ∧
- 925547*t+1208279*l+33295*s≤292812000000+1140998*v ∧
+ 952198*t+1268503*l+86192*s≤310356000000+1095192*v∧
+ 925547*t+1208279*l+33295*s≤292812000000+1140998*v∧
  945612*t+1241240*l+71620*s≤305279000000+1097186*v
-
 theorem gate {t l v D u T e A s:ℤ}
  (cap:Caps t l v D u T e)
  (top:2*T≤t+l)
@@ -208,9 +203,9 @@ theorem gate {t l v D u T e A s:ℤ}
  (mark:Band t l s v) (hn:0≤s)
  (dom:D+2*u≤A)
  (rem:5*(D+2*u)+12*v≤4*A+4*e+2*s+2*l):
- t+e<D+2*u ∧
- 10*A+8*e+2*s+2*l<12*(D+2*u)+24*v ∧
- 10*A+4*e+4*s+4*l<12*(D+2*u)+12*v ∧
+ t+e<D+2*u∧
+ 10*A+8*e+2*s+2*l<12*(D+2*u)+24*v∧
+ 10*A+4*e+4*s+4*l<12*(D+2*u)+12*v∧
  (9*(D+2*u)+16*v≤8*A+4*e+2*s+2*l →
   ∀w z:ℤ,2*w≤t+e → 2*z≤2*A+5*(t+e) →
   6*(D+2*u)+14*v≤4*A+4*e+4*s+4*l+w →
@@ -227,10 +222,7 @@ end Jet73
 end
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end ProofsFourthMass73
-
 section ProofsFourthDivided73
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 section
 open Polynomial B6401Params
@@ -262,11 +254,10 @@ theorem mul4 (p q:F[X]):
   Nat.reduceEqDiff,and_false,or_self,not_false_eq_true,Finset.sum_singleton]
  <;> ring
 /-- Numerator for the fourth divided derivative of G/A, adjusted for
-the second divided derivative of the locator.  The scaling exponent
+the second divided derivative of the locator. The scaling exponent
 three is important when A and G have common zeros. -/
 noncomputable def knot (k A G:F[X]):F[X]:=
  A*hasseD 4 A G+(hasseDeriv 2 A+k*A)*hasseD 2 A G
-
 theorem sq (p:F[X]):(p^2).derivative=0:=by
  rw[pow_two,derivative_mul,mul_comm (derivative p) p]
  exact CharTwo.add_self_eq_zero _
@@ -281,7 +272,7 @@ theorem hlin (x:F) (n:ℕ) (p:F[X]):
   rw[hasseDeriv_eq_zero_of_lt_natDegree _ _ (by rw[natDegree_X_sub_C];omega),zero_mul]
  rw[z,zero_add,hasseDeriv_zero,LinearMap.id_apply,hasseDeriv_one,derivative_X_sub_C,one_mul,Nat.add_sub_cancel,Nat.sub_zero,add_comm]
 theorem h3 {A G:F[X]} (flat:(A*G).derivative=0):
- A*hasseD 3 A G + A.derivative*hasseD 2 A G=0:=by
+ A*hasseD 3 A G+A.derivative*hasseD 2 A G=0:=by
  have h:hasseDeriv 3 (A*G)=0:=by
   have p:=DFunLike.congr_fun (hasseDeriv_comp (R:=F) 2 1) (A*G)
   change hasseDeriv 2 (hasseDeriv 1 (A*G))=3 • hasseDeriv 3 (A*G) at p
@@ -292,7 +283,6 @@ theorem h3 {A G:F[X]} (flat:(A*G).derivative=0):
  unfold hasseD
  linear_combination A*h - hasseDeriv 2 A*flat +
   (G*hasseDeriv 2 A*A.derivative)*CharTwo.two_eq_zero (R:=F[X])
-
 theorem scale (x:F) (k A G:F[X]) (flat:(A*G).derivative=0):
  knot k ((X-C x)*A) ((X-C x)*G)=(X-C x)^3*knot k A G:=by
  have s:=h3 flat
@@ -308,7 +298,6 @@ theorem scale (x:F) (k A G:F[X]) (flat:(A*G).derivative=0):
 end Jet73
 end
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 section
 open Polynomial B6401Params ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
@@ -322,8 +311,8 @@ theorem prep {M A B P:F[X]}
  (lin:∀n,M.coeff n≠0 → ∃r:ℕ,n=2^r)
  (one:M.coeff 1≠0)
  (eq:P=A^4+M*B^4) (bn:B≠0):
- 4*B.natDegree≤P.natDegree ∧
- (∀j:ℕ,2*(hasseD j A B).natDegree≤P.natDegree) ∧
+ 4*B.natDegree≤P.natDegree∧
+ (∀j:ℕ,2*(hasseD j A B).natDegree≤P.natDegree)∧
  ∃ c:F,hasseDeriv 2 P=C c*P.derivative:=by
  have z1 (u:F[X]):hasseDeriv 1 (u^4)=0:=
   hasseDeriv_pow_two_pow_of_not_dvd 2 1 (by decide) u
@@ -345,11 +334,10 @@ theorem prep {M A B P:F[X]}
     hasseDeriv_linearized_eq_C M lin 2 (by decide),LinearMap.id_apply]
    ring
   rw[p2,dp,← mul_assoc,← map_mul,div_mul_cancel₀ _ one]
-
 theorem expand_knot (c:F) (A B P:F[X]) (hp:hasseDeriv 2 P=C c*P.derivative):
  knot (C c^2) A (B*P^2)=
- A*hasseD 4 A B*P^2 + hasseDeriv 2 A*hasseD 2 A B*P^2 +
- A*hasseD 2 A B*P.derivative^2 + (C c^2)*A*hasseD 2 A B*P^2:=by
+ A*hasseD 4 A B*P^2+hasseDeriv 2 A*hasseD 2 A B*P^2 +
+ A*hasseD 2 A B*P.derivative^2+(C c^2)*A*hasseD 2 A B*P^2:=by
  have p2:hasseDeriv 2 (P^2)=P.derivative^2:=by
   simpa only [hasseDeriv_one] using hasseDeriv_sq_even 1 P
  have p4:hasseDeriv 4 (P^2)=C c^2*P.derivative^2:=by
@@ -359,7 +347,6 @@ theorem expand_knot (c:F) (A B P:F[X]) (hp:hasseDeriv 2 P=C c*P.derivative):
   hasseDeriv_sq_odd 1 P,hasseDeriv_sq_odd 0 P,hasseDeriv_zero]
  simp only [LinearMap.id_apply]
  linear_combination (A^2*B*C c^2*P.derivative^2)*CharTwo.two_eq_zero (R:=F[X])
-
 theorem degree_knot (c:F) (A B P:F[X]) (hp:hasseDeriv 2 P=C c*P.derivative)
  (ds:∀j:ℕ,2*(hasseD j A B).natDegree≤P.natDegree):
  2*(knot (C c^2) A (B*P^2)).natDegree≤2*A.natDegree+5*P.natDegree:=by
@@ -382,7 +369,6 @@ theorem degree_knot (c:F) (A B P:F[X]) (hp:hasseDeriv 2 P=C c*P.derivative)
 end Jet73
 end
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 section
 open Polynomial B6401Params ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
@@ -397,7 +383,6 @@ theorem divord (x:F) {A:F[X]} (n:ℕ) (h:(n:ℤ)≤mult x A):
  (X-C x)^n∣A:=by
  exact (pow_dvd_pow _ (show n≤A.rootMultiplicity x by unfold mult at h;omega)).trans
   (pow_rootMultiplicity_dvd _ _)
-
 omit [CharP F 2] in
 theorem orddiv (x:F) {A:F[X]} (an:A≠0) (n:ℕ) (h:(X-C x)^n∣A):
  (n:ℤ)≤mult x A:=by
@@ -405,7 +390,6 @@ theorem orddiv (x:F) {A:F[X]} (an:A≠0) (n:ℕ) (h:(X-C x)^n∣A):
  have un:=right_ne_zero_of_mul an
  rw[mult_mul _ (pow_ne_zero n (X_sub_C_ne_zero _)) un]
  simp only[mult,rootMultiplicity_X_sub_C_pow];omega
-
 omit [CharP F 2] in
 theorem hdiv (x:F) (A:F[X]) (n k:ℕ) (h:(n:ℤ)+k≤mult x A):
  (X-C x)^n ∣ hasseDeriv k A:=by
@@ -431,7 +415,7 @@ theorem scale_pow (x:F) (k A G:F[X]) (r:ℕ) (flat:(A*G).derivative=0):
   ring_nf
 theorem shrink (x:F) {A G:F[X]} (h:(A*G).derivative=0) (k:F[X]) {r:ℕ}
  (da:(r:ℤ)≤mult x A) (dg:(r:ℤ)≤mult x G):
- ∃a g:F[X], A=(X-C x)^r*a ∧ G=(X-C x)^r*g ∧
+ ∃a g:F[X],A=(X-C x)^r*a∧G=(X-C x)^r*g∧
     knot k A G=(X-C x)^(3*r)*knot k a g:=by
  obtain ⟨a,h1⟩:=divord x r da
  obtain ⟨g,h2⟩:=divord x r dg
@@ -479,7 +463,7 @@ theorem knot_ne (x:F) {A G:F[X]} (an:A≠0) (gn:G≠0) (h:(A*G).derivative=0)
  simp[knot,hasseD,z,z2,un,u] at this
 theorem knot_order (x:F) {A G:F[X]} (an:A≠0) (gn:G≠0) (h:(A*G).derivative=0)
  (k:F[X]) (hn:knot k A G≠0):
- 3*mult x A≤mult x (knot k A G) ∨ mult x G<mult x A ∧
+ 3*mult x A≤mult x (knot k A G)∨mult x G<mult x A∧
  2*mult x A+mult x G-4≤mult x (knot k A G):=by
  by_cases le:mult x A≤mult x G
  ·left
@@ -520,7 +504,6 @@ theorem knot_order (x:F) {A G:F[X]} (an:A≠0) (gn:G≠0) (h:(A*G).derivative=0)
 end Jet73
 end
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 section
 open Polynomial B6401Params ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
@@ -535,14 +518,13 @@ theorem flat_prod {A B:F[X]} (P:F[X]) (h:hasseD 1 A B=0):
  rw[←mul_assoc,derivative_mul,sq,derivative_mul,mul_comm A.derivative]
  rw[hasseD,hasseDeriv_one] at h
  rw[h];ring
-
 theorem w_order (x:F) (A B:F[X]) (n:ℕ) (hn:hasseD n A B≠0):
  mult x A+mult x B-(n:ℤ)≤mult x (hasseD n A B):=by
  let a:=A.rootMultiplicity x
  let b:=B.rootMultiplicity x
  let p:=X-C x
  have piece (RR TT:F[X]) :
-  p^(TT.rootMultiplicity x + (RR.rootMultiplicity x-n))∣TT*hasseDeriv n RR:=by
+  p^(TT.rootMultiplicity x+(RR.rootMultiplicity x-n))∣TT*hasseDeriv n RR:=by
   rw[pow_add]
   refine mul_dvd_mul (pow_rootMultiplicity_dvd _ _) ?_
   obtain ⟨u,h⟩:=pow_rootMultiplicity_dvd RR x
@@ -556,7 +538,6 @@ theorem w_order (x:F) (A B:F[X]) (n:ℕ) (hn:hasseD n A B≠0):
   ·exact (pow_dvd_pow _ (by unfold a b;omega)).trans (piece B A)
  have:=orddiv x hn (a+b-n) k
  unfold a b at this;unfold mult at *;omega
-
 theorem w_extra (x:F) (A B:F[X]) (hn:hasseD 2 A B≠0)
  (va:mult x A=4) : 4≤mult x (hasseD 2 A B):=by
  obtain ⟨u,e⟩:=divord x (A:=A) 4 (by omega)
@@ -569,7 +550,6 @@ theorem w_extra (x:F) (A B:F[X]) (hn:hasseD 2 A B≠0)
  unfold p at z1 z2
  rw[z1,z2,zero_mul,zero_mul,add_zero,add_zero,hasseDeriv_zero,LinearMap.id_apply]
  exact dvd_add (dvd_mul_of_dvd_right (dvd_mul_right _ _) _) (dvd_mul_of_dvd_left (dvd_mul_right _ _) _)
-
 theorem w_zero (x:F) {A B:F[X]} (an:A≠0) (bn:B≠0)
  (h:hasseD 2 A B=0) (va:mult x A=2) (vb:mult x B=0):False:=by
  have hu:B.eval x≠0:=by
@@ -581,7 +561,6 @@ theorem w_zero (x:F) {A B:F[X]} (an:A≠0) (bn:B≠0)
 end Jet73
 end
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 section
 open Polynomial B6401Params ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
@@ -594,8 +573,8 @@ local notation (priority := high) "X" => Polynomial.X
 attribute [local irreducible] Ndom
 omit [CharP F 2] in
 theorem moveLin (i:BinaryIRSProfile.Field →+* F) (R:BinaryIRSProfile.Field[X])
- (h:IsLinearized R ∧ R.coeff 1≠0):
- (∀n,(R.map i).coeff n≠0 → ∃r:ℕ,n=2^r) ∧ (R.map i).coeff 1≠0:=by
+ (h:IsLinearized R∧R.coeff 1≠0):
+ (∀n,(R.map i).coeff n≠0 → ∃r:ℕ,n=2^r)∧(R.map i).coeff 1≠0:=by
  constructor
  ·intro n hn
   exact h.1 n (by intro z;apply hn;rw[coeff_map,z,map_zero])

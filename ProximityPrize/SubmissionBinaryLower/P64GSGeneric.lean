@@ -10,7 +10,7 @@ open ProximityPrize.Benchmark
 local notation "Fld" => ProximityPrize.Benchmark.BinaryIRSProfile.Field
 local notation "Idx" => ProximityPrize.Benchmark.BinaryIRSProfile.Index
 local notation "Tri" => Polynomial (Polynomial (Polynomial Fld))
-def Mbox (W:ℕ):ℕ:= ∑ j∈Finset.range (W/1048575+1),(W-1048575*j+1)
+def Mbox (W:ℕ):ℕ:=∑ j∈Finset.range (W/1048575+1),(W-1048575*j+1)
 end P64Surf
 section
 open scoped BigOperators
@@ -83,7 +83,7 @@ theorem polyMap_coeff_index {F:Type} [Field F] (c:(VarIndex p)→F) (q:(VarIndex
   ((((polyMap c).coeff (q.1:ℕ)).coeff (q.2.1:ℕ)).coeff (q.2.2:ℕ))=c q:=by
  classical
  rw[polyMap_coeff_pair]
- change (∑ r∈Finset.univ,(if (r.1:ℕ)=(q.1:ℕ) ∧
+ change (∑ r∈Finset.univ,(if (r.1:ℕ)=(q.1:ℕ)∧
    (r.2.1:ℕ)=(q.2.1:ℕ) then
    Polynomial.monomial (r.2.2:ℕ) (c r) else 0)).coeff (q.2.2:ℕ)=c q
  rw[Polynomial.finsetSum_coeff,Finset.sum_eq_single q]
@@ -123,7 +123,7 @@ theorem exists_kernelWitness {F:Type} [Field F]
   (ω:Fin p.n ↪ F) (u₀ u₁:Fin p.n→F):Nonempty (KernelWitness ω u₀ u₁):=by
  have hfinrank:Module.finrank F ((ConIndex p)→F)<Module.finrank F ((VarIndex p)→F):=by
   simpa only [Module.finrank_fintype_fun_eq_card] using hcard
- have hker:LinearMap.ker (constraintMap ω u₀ u₁) ≠ ⊥ :=
+ have hker:LinearMap.ker (constraintMap ω u₀ u₁) ≠ ⊥:=
   LinearMap.ker_ne_bot_of_finrank_lt hfinrank
  obtain ⟨c,hc,hc0⟩:=Submodule.exists_mem_ne_zero_of_ne_bot hker
  exact ⟨{ c:=c,c_ne_zero:=hc0,constraints:=hc }⟩
@@ -295,15 +295,15 @@ theorem exists_interpolant_gen {F:Type} [Field F]
   (hcard:Fintype.card (ConIndex p)<Fintype.card (VarIndex p))
   (ω:Fin p.n ↪ F) (u₀ u₁:Fin p.n→F):
   ∃ Q:Polynomial (Polynomial (Polynomial F)),
-   Q≠0 ∧
+   Q≠0∧
    (∀ i s t,s+t<p.m i →
     ((Polynomial.Bivariate.shift Q
      (Polynomial.C (ω i))
-     (Polynomial.C (u₀ i)+Polynomial.X*Polynomial.C (u₁ i))).coeff t).coeff s=0) ∧
+     (Polynomial.C (u₀ i)+Polynomial.X*Polynomial.C (u₁ i))).coeff t).coeff s=0)∧
    (∀ j a,((Q.coeff j).coeff a)≠0 →
     j<p.DY∧a+p.k*j<p.DX∧((Q.coeff j).coeff a).natDegree+j<p.DZ):=by
  obtain ⟨w⟩:=exists_kernelWitness hcard ω u₀ u₁
- refine ⟨polyMap w.c,polyMap_ne_zero w.c w.c_ne_zero,witness_shift_vanish ω u₀ u₁ w, ?_⟩
+ refine ⟨polyMap w.c,polyMap_ne_zero w.c w.c_ne_zero,witness_shift_vanish ω u₀ u₁ w,?_⟩
  intro j a hcoeff
  have hex: ∃ q:(VarIndex p),(q.1:ℕ)=j∧(q.2.1:ℕ)=a:=by
   by_contra hn
@@ -319,7 +319,7 @@ theorem exists_interpolant_gen {F:Type} [Field F]
   have h:=q.2.1.isLt
   rw[← hj,← ha]
   omega
- refine ⟨hjlt,halt, ?_⟩
+ refine ⟨hjlt,halt,?_⟩
  rw[polyMap_coeff_pair]
  have hjDZ:j<p.DZ:=by have:=p.hDYDZ;omega
  have hzle:(∑ r:(VarIndex p),
@@ -344,7 +344,7 @@ theorem card_varIndex (p:GSParams):
  exact Fin.sum_univ_eq_sum_range (fun j=> (p.DX-p.k*j)*(p.DZ-j)) p.DY
 theorem card_conIndex (p:GSParams):
   Fintype.card (ConIndex p) =
-   ∑ i:Fin p.n, ∑ t∈Finset.range (p.m i),(p.m i-t)*(p.DZ-t):=by
+   ∑ i:Fin p.n,∑ t∈Finset.range (p.m i),(p.m i-t)*(p.DZ-t):=by
  rw[Fintype.card_sigma]
  refine Finset.sum_congr rfl fun i _=> ?_
  rw[Fintype.card_sigma]

@@ -41,8 +41,8 @@ theorem rowNonzero (p:Rows) (bs:0≤ b∧b≤ i) (g0:0≤ g) (G0:0≤ G)
  have zz:=p.second_companion
  have cut:=p.nonzero_cross_add6430 par
  by_cases good:0≤k-l+d-j+6*i-2*b+P
- ·clear * - good cut ho; omega
- have ii:0≤i∧i≤1:=by clear * - si; omega
+ ·clear * - good cut ho;omega
+ have ii:0≤i∧i≤1:=by clear * - si;omega
  have ev:(k-l+d-j+6*i-2*b+P = -1)∧i=1∧b=1∧a=0∧j=1∧k=m-1∧m%2=0:=by
   clear * - good ii hm hu kd hl ha hh hy hj ho hf hθ pol bs par boost cross wp0 pay
   by_cases lo:2*m≤θ

@@ -2,18 +2,12 @@ import ProximityPrize.SubmissionBinaryLower.TailCapture49
 import ProximityPrize.SubmissionBinaryLower.BetaMarkedPayer70
 import ProximityPrize.SubmissionBinaryLower.BetaTall52
 import ProximityPrize.SubmissionBinaryLower.BetaLocal10bStep63
-
 import ProximityPrize.SubmissionBinaryLower.BetaSteep69
 import ProximityPrize.SubmissionBinaryLower.GroupOfLarge0X42Profiles6430
-
-
-
 import ProximityPrize.SubmissionBinaryLower.LocalhighB128d
 set_option linter.all false
 set_option Elab.async false
 section ProofsCrossExtra65
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B65CrossExtra
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params (wY Ndom)
@@ -37,34 +31,34 @@ set_option maxRecDepth 34000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 section
-private theorem sourcePrefix2201:affineMoments 1048575 2200 14379 2201 = ![2423301,3554174800,0,3726817063822600,6150179859573245650,0,0,0]:=
+private theorem sourcePrefix2201:affineMoments 1048575 2200 14379 2201 = ![2423301,3554174800,0,0xd3d85373b6508,0x5559d3ff4aa006d2,0,0,0]:=
  earlyVectorReceipt _ _ _ _ (by decide) (by decide) (by decide) _ (by decide +kernel)
-private theorem sourcePrefix14385:affineMoments 1048575 2200 14379 14379 = ![29220990,225693620810,0,236656657192998350,2284292328078176512250,0,0,0]:=by
+private theorem sourcePrefix14385:affineMoments 1048575 2200 14379 14379 = ![29220990,225693620810,0,0x348c5f9d1b855ce,0x7bd4ec99b009c568fa,0,0,0]:=by
  apply extendPairReceipt 1048575 2200 14379 2201 6089 0 2200 0 2201 0 0 (by decide) _ _ sourcePrefix2201
  ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
  ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
  ·decide +kernel
-private theorem sourcePrefix14386:affineMoments 1048575 2200 14379 14380 = ![29223190,225725254610,0,236689827602414450,2284769285395170614150,0,0,0]:=by
+private theorem sourcePrefix14386:affineMoments 1048575 2200 14379 14380 = ![29223190,225725254610,0,0x348e424e830bb72,0x7bdb8b17d7263a5b86,0,0,0]:=by
  rw[show (14380:ℕ)=14379+1 by decide,momentsNext,sourcePrefix14385]
  decide +kernel
-theorem source_moments:affineMoments 1048575 2200 14379 16580 = ![31643190,262298310910,1775876300,275039416562853250,2865022544530143607500,28824519472823488150,27489232914000,1953907596300]:=by
+theorem source_moments:affineMoments 1048575 2200 14379 16580 = ![31643190,262298310910,1775876300,0x3d122e46375a582,0x9b502cc8b5ccfa7acc,0x1900543bddef94e96,27489232914000,1953907596300]:=by
  apply extendPairReceipt 1048575 2200 14379 14380 1100 1 2200 2 2198 2 (-2) (by decide) _ _ sourcePrefix14386
  ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
  ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
  ·decide +kernel
-private theorem cofactorPrefix2200:affineMoments 1048575 2199 14375 2200 = ![2421100,3549332600,0,3721739656378700,6139009563196665650,0,0,0]:=
+private theorem cofactorPrefix2200:affineMoments 1048575 2199 14375 2200 = ![2421100,3549332600,0,0xd38e70a2a394c,0x553224abff102f32,0,0,0]:=
  earlyVectorReceipt _ _ _ _ (by decide) (by decide) (by decide) _ (by decide +kernel)
-private theorem cofactorPrefix14382:affineMoments 1048575 2199 14375 14376 = ![29202212,225497801344,0,236451325830479612,2281826887881986267594,0,0,0]:=by
+private theorem cofactorPrefix14382:affineMoments 1048575 2199 14375 14376 = ![29202212,225497801344,0,0x3480b3a62cbbefc,0x7bb2b598e444e1d9ca,0,0,0]:=by
  apply extendPairReceipt 1048575 2199 14375 2200 6088 0 2199 0 2200 0 0 (by decide) _ _ cofactorPrefix2200
  ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
  ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
  ·decide +kernel
-private theorem cofactorPrefix16580:affineMoments 1048575 2199 14375 16574 = ![31620012,262027132644,1773456300,274755065853882312,2861220022594337723244,28776871875937643150,27443792576200,1950358263700]:=by
+private theorem cofactorPrefix16580:affineMoments 1048575 2199 14375 16574 = ![31620012,262027132644,1773456300,0x3d02046d475afc8,0x9b1b678327faa3536c,0x18f5bfc8138312a8e,27443792576200,1950358263700]:=by
  apply extendPairReceipt 1048575 2199 14375 14376 1099 1 2198 2 2198 2 (-2) (by decide) _ _ cofactorPrefix14382
  ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
  ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
  ·decide +kernel
-theorem cofactor_moments:affineMoments 1048575 2199 14375 16575 = ![31620012,262027132644,1773456300,274755065853882312,2861220022594337723244,28776871875937643150,27443792576200,1950358263700]:=by
+theorem cofactor_moments:affineMoments 1048575 2199 14375 16575 = ![31620012,262027132644,1773456300,0x3d02046d475afc8,0x9b1b678327faa3536c,0x18f5bfc8138312a8e,27443792576200,1950358263700]:=by
  rw[show (16575:ℕ)=16574+1 by decide,momentsNext,cofactorPrefix16580]
  decide +kernel
 def priceWitness (q:ℕ):CapWitness:=
@@ -197,10 +191,10 @@ def rawMargin (q H h:ℕ) (t n₀ n₁ n₃ E tau:ℤ):ℤ:=
  sourcePart q h W tau-cofactorPart q H h W (t+5242874) tau -
   2*groupedDebt q H n₀ n₁ n₃ (2097152-n₀-n₁-n₃-E) E
 def AffinePassH41 (q:ℕ) (t n₀ n₁ n₃ E tau:ℤ):Prop:=
- 1048575*(14379+2200)+2200*tau≤affineWeight n₀ n₁ n₃ E ∧
- 1048575*(14379+2200-5)+2199*tau≤affineWeight n₀ n₁ n₃ E-(t+5242874) ∧
- 0 < rawMargin q (5*q) 0 t n₀ n₁ n₃ E tau ∧
- 0 < rawMargin q (42*q) 0 t n₀ n₁ n₃ E tau ∧
+ 1048575*(14379+2200)+2200*tau≤affineWeight n₀ n₁ n₃ E∧
+ 1048575*(14379+2200-5)+2199*tau≤affineWeight n₀ n₁ n₃ E-(t+5242874)∧
+ 0 < rawMargin q (5*q) 0 t n₀ n₁ n₃ E tau∧
+ 0 < rawMargin q (42*q) 0 t n₀ n₁ n₃ E tau∧
  0 < rawMargin q (42*q) (37*q) t n₀ n₁ n₃ E tau
 attribute [local irreducible] rankKerD localMoment in
 theorem cross_pass (q:ℕ) (hq:q=1∨q=2) (t n₀ n₁ n₃ E tau:ℤ)
@@ -400,15 +394,15 @@ private theorem enum_finset (S:Finset I):
   ∃ r:Fin S.card→I,(∀ j,r j∈S)∧(∀ i∈S,∃ j,r j=i):=by
  classical
  let e:Fin S.card ≃ ↥S:=(Fintype.equivFinOfCardEq (Fintype.card_coe S)).symm
- refine ⟨fun r=> (e r).val,fun r=> (e r).property, ?_⟩
+ refine ⟨fun r=> (e r).val,fun r=> (e r).property,?_⟩
  intro i hi;exact ⟨e.symm ⟨i,hi⟩,congrArg Subtype.val (e.apply_symm_apply ⟨i,hi⟩)⟩
 private theorem regular_site {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q)
-  (i:I) (h:i∈regular f):f.k i=2 ∧
+  (i:I) (h:i∈regular f):f.k i=2∧
   evalXAt (f.F.coeff 1) (BinaryIRSProfile.domain i)≠0∧primaryDepth f i=5823∧missDepth f i=923:=by
  have fibre:=(Finset.mem_filter.mp h).2
  have nt:i ∉ three f:=fun ht=> (by decide:(2:ℕ)≠3) (fibre.1.symm.trans (Finset.mem_filter.mp ht).2)
  have ne:i ∉ excTwo f:=fun he=> fibre.2 (Finset.mem_filter.mp he).2.2
- refine ⟨fibre.1,fibre.2, ?_, ?_⟩
+ refine ⟨fibre.1,fibre.2,?_,?_⟩
  ·simp[primaryDepth,h,nt,ne]
  ·simp[missDepth,h,ne]
 private theorem exc_site {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q)
@@ -418,7 +412,7 @@ private theorem exc_site {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q)
  exact ⟨fibre.1,fibre.2,by simp[missDepth,nr,h]⟩
 private theorem exc_tail {u₀ u₁:I→K} {q H:ℕ} (f:Model u₀ u₁ q)
   (height:mixed q f.F≤H) (i:I) (hi:i∈excTwo f):
-  ∃ L:Fibre K,L≠0∧Bounds L 0 2 H ∧
+  ∃ L:Fibre K,L≠0∧Bounds L 0 2 H∧
    (localized (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) f.fc).coeff 0=(Polynomial.X:Fibre K)^(2+1)*L:=by
  obtain ⟨k,ex,_⟩:=exc_site f i hi
  obtain ⟨L,n,b,e⟩:=exceptional_fibre f height i ex
@@ -427,7 +421,7 @@ private theorem depth_le {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (i:I):
   primaryDepth f i≤9050:=by
  unfold primaryDepth;split_ifs<;>omega
 private theorem partition_counts {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (kcap: ∀ i,f.k i≤3):
-  count f.k 0+count f.k 1+count f.k 3+(regular f).card+exceptionalCount f=2097152 ∧
+  count f.k 0+count f.k 1+count f.k 3+(regular f).card+exceptionalCount f=2097152∧
   (three f).card=count f.k 3:=by
  classical
  have sumk:=B6407GateOrdinary.sum_by_k (Finset.univ:Finset I) f.k kcap (fun _=> 1)
@@ -637,7 +631,7 @@ theorem payment_of_affine_H41 {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
  have ticket:SliceTicket u₀ u₁ q (S \ E) P Az cost:=
   SliceTicket.lineOrder Q 4900 23179 (383421180*q) 24846803199 394774400
    (priceWitness q) (priced q hq) proper qcap upper qw roots deficit
- refine ⟨E,1,fun _=> S \ E,fun _=> cost,fun _=> Finset.sdiff_subset, ?_,fun _=> ticket, ?_⟩
+ refine ⟨E,1,fun _=> S \ E,fun _=> cost,fun _=> Finset.sdiff_subset,?_,fun _=> ticket,?_⟩
  ·intro z hz
   by_cases zz:z∈E
   ·exact Finset.mem_union_left _ zz
@@ -646,10 +640,7 @@ theorem payment_of_affine_H41 {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
 end
 end ProximityPrize.SubmissionBinaryLower.B65CrossExtra
 end ProofsCrossExtra65
-
 section ProofsBetaClose62
-set_option linter.all false
-set_option Elab.async false
 section UnitBetaJoint62
 namespace ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
 open Polynomial B6401Params B6407Table4Common B6407Table4Common.KerD45Data B6407Table4K
@@ -667,7 +658,7 @@ attribute [local irreducible] Ndom
 variable {D:KerD45Data} {S:KerD45Syzygy D} {p q r:Fld[X]}
 variable {data:NativeFlatBetaData S p q r}
 theorem jointBound62 (F:NativeRootLevel data) (five:F.j=5) :
-    3*(∑ i:I, sourceOrder data (nativeDomainEmbedding i)) ≤ (data.source.natDegree:ℤ)+4550:=by
+    3*(∑ i:I,sourceOrder data (nativeDomainEmbedding i)) ≤ (data.source.natDegree:ℤ)+4550:=by
  let u:=F.d0.map jK
  let v:=F.e0.map jK
  have un:u≠0:=(Polynomial.map_ne_zero_iff (jK).injective).mpr F.d_nonzero
@@ -690,7 +681,7 @@ theorem jointBound62 (F:NativeRootLevel data) (five:F.j=5) :
  have joint:Joint P R:=by
   intro x hx
   obtain ⟨i,hi,rfl⟩:=Finset.mem_map.mp hx
-  have hm:= (Finset.mem_filter.mp hi).2
+  have hm:=(Finset.mem_filter.mp hi).2
   unfold sourceOrder at hm
   have hn:data.source.map jK≠0:=by rw[←he];exact f.un
   have hr: (data.source.map jK).eval (nativeDomainEmbedding i)=0:=
@@ -726,7 +717,6 @@ theorem jointBound62 (F:NativeRootLevel data) (five:F.j=5) :
  omega
 end ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
 end UnitBetaJoint62
-
 section UnitBetaResult60
 section EarlierProof
 namespace ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
@@ -745,7 +735,6 @@ theorem pay1 {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
  linarith only[hm,hu,hy,he,hc,hn,hb,data,infty]
 end ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
 end EarlierProof
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407ExteriorNative
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
@@ -788,7 +777,7 @@ variable {data:NativeFlatBetaData S p q r} {g:Fld}
 section
 def level (F:NativeRootLevel data) (D₁:Lab data g):ℕ:=if 2≤F.j then D₁.j else 5
 noncomputable def amount (F:NativeRootLevel data) (D₁:Lab data g) (x:L):ℤ:=
- if level F D₁≤4 ∨ D₁.j≤1 then D₁.fee x else 0
+ if level F D₁≤4∨D₁.j≤1 then D₁.fee x else 0
 theorem ofSite {F:NativeRootLevel data} {D₁:Lab data g} {x:L}
  {k:ℕ} {a H ρ τ y t i m:ℤ}
  (B:Site k (level F D₁) a H ρ τ y t (D₁.fee x) i m):
@@ -796,7 +785,7 @@ theorem ofSite {F:NativeRootLevel data} {D₁:Lab data g} {x:L}
  unfold amount
  split_ifs with hh
  ·exact B
- have h : ¬level F D₁≤4 := fun u => hh (Or.inl u)
+ have h : ¬level F D₁≤4:=fun u => hh (Or.inl u)
  exact ⟨B.kind,B.ha,B.ht,B.intt,B.nn,B.mn,B.one,B.two,B.node,B.low,B.mid,B.z,B.o,B.d,
   B.tri,B.out,(fun ek=>by
    obtain ⟨a1,a2,a3,a4,a5,_⟩:=B.extra ek
@@ -821,7 +810,7 @@ theorem grid (F:NativeRootLevel data) (D₁:Lab data g)
 theorem feeSum (F:NativeRootLevel data) (D₁:Lab data g)
  (c:g^4=Ndom.coeff 1) (qn:q≠0):
  (∑ x∈betaPlaceSet data,amount F D₁ x)≤0:=by
- by_cases h:level F D₁≤4 ∨ D₁.j≤1
+ by_cases h:level F D₁≤4∨D₁.j≤1
  ·simp only[amount,ite_eq_left h]
   apply D₁.sum
   intro x hx
@@ -857,9 +846,9 @@ end
 section
 structure Marks (F:NativeRootLevel data) (J J₄:Finset I):Prop where
  cap:∀ i,D.k i≤3
- prim:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+ prim:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0
- hit:∀ i,((D.k i=1∧2≤(D.gj 2).rootMultiplicity (BinaryIRSProfile.domain i)) ∨
+ hit:∀ i,((D.k i=1∧2≤(D.gj 2).rootMultiplicity (BinaryIRSProfile.domain i))∨
    (D.k i=2∧1≤(D.gj 2).rootMultiplicity (BinaryIRSProfile.domain i))) →
     2≤(D.gj 1).rootMultiplicity (BinaryIRSProfile.domain i) →
     (if F.j≤2 then 16 else 32)≤ q.rootMultiplicity (BinaryIRSProfile.domain i)→i∈J
@@ -1036,31 +1025,28 @@ theorem data68 (F:NativeRootLevel data) (D₁:Lab data g)
  (c:g^4=Ndom.coeff 1) (qn:q≠0) (x:L)
  (m:0<tauOrder data x → po Ndom x=sourceOrder data x) :
  EarlyInfo68 D₁.j (leadingOrder D x) (ROrder data x) (tauOrder data x) (sourceOrder data x)
-   (tt (po q x) (tauOrder data x) (sourceOrder data x)) (amount F D₁ x) := by
- have eq (e:D₁.j≤1) : amount F D₁ x=D₁.fee x := by
+   (tt (po q x) (tauOrder data x) (sourceOrder data x)) (amount F D₁ x):=by
+ have eq (e:D₁.j≤1) : amount F D₁ x=D₁.fee x:=by
   exact if_pos (Or.inr e)
  have f:=early_lower68 c qn D₁ x
  refine ⟨⟨?_,f.firstEven,?_,f.secondEven⟩,?_⟩
- · intro h; rw[eq (by omega)]; exact f.first h
- · intro h; rw[eq (by omega)]; exact f.second h
+ · intro h;rw[eq (by omega)];exact f.first h
+ · intro h;rw[eq (by omega)];exact f.second h
  intro hr
  have r:=ready c qn x hr.1 (m hr.1)
  have b:=r.early68 D₁ (Int.natCast_nonneg _) hr
  refine ⟨b.parity,?_,?_,b.shifted⟩
- · intro h; rw[eq (by omega)]; exact b.first h
- · intro h; rw[eq (by omega)]; exact b.second h
-
+ · intro h;rw[eq (by omega)];exact b.first h
+ · intro h;rw[eq (by omega)];exact b.second h
 def CheckTape72 (p:Mix) (r:Rate) (h:ℤ) (l j:ℕ):Prop:=
  ∀ {k:ℕ} {a H ρ τ y t φ i m:ℤ},Site k l a H ρ τ y t φ i m → h∣τ →
  Pole72 a H ρ τ → EarlyInfo68 j a ρ τ y t φ →
  r.den*(a%2)+r.pen k a≤
  p.eval (8*a+20*ρ-8*τ) H a y τ (excess65 h τ) φ+r.node k+(r.i*i+r.m*m)
-
 def TotalTape72 (h:ℤ) (l j:ℕ) (W n0 n1 v den E i m:ℤ):Prop:=
- ∃ A R H Y₀ S U C B:ℤ,Bounds W A R H Y₀ S U C B ∧
+ ∃ A R H Y₀ S U C B:ℤ,Bounds W A R H Y₀ S U C B∧
   ∀ (p:Mix) (r:Rate),CheckTape72 p r h l j→
     r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m
-
 theorem aggregate65 (F:NativeRootLevel data) (D₁:Lab data g)
  (c:g^4=Ndom.coeff 1) (G:PlaceInputs D p q r) {J J₄:Finset I}
  (M:Marks F J J₄) (p0:S.P0=0) (m21:S.M21≠0):
@@ -1208,15 +1194,15 @@ private theorem tall_order64 (F:NativeRootLevel data) (h:6≤F.j):(64:ℤ)∣(F.
  exact_mod_cast hh
 theorem choose (F:NativeRootLevel data) (G:PlaceInputs D p q r) {J J₄:Finset I}
  (M:Marks F J J₄) (p0:S.P0=0) (m21:S.M21≠0) (no:¬other D):
- (F.j≤2 ∧ (Rate.paid corrected65 3999910
+ (F.j≤2∧(Rate.paid corrected65 3999910
    (betaWeight D) D.n0 D.n1 D.n3 (denominator (D.gj 2)).natDegree
-    (nativeExceptionalTwoSites D).card J.card J₄.card ∨
+    (nativeExceptionalTwoSites D).card J.card J₄.card∨
    Rate.paid marked70 4300310
    (betaWeight D) D.n0 D.n1 D.n3 (denominator (D.gj 2)).natDegree
-    (nativeExceptionalTwoSites D).card J.card J₄.card)) ∨
- (¬F.j≤2 ∧ (Rate.paid tall 4071230
+    (nativeExceptionalTwoSites D).card J.card J₄.card))∨
+ (¬F.j≤2∧(Rate.paid tall 4071230
    (betaWeight D) D.n0 D.n1 D.n3 (denominator (D.gj 2)).natDegree
-    (nativeExceptionalTwoSites D).card J.card J₄.card ∨
+    (nativeExceptionalTwoSites D).card J.card J₄.card∨
    Rate.paid steep69 4089580
    (betaWeight D) D.n0 D.n1 D.n3 (denominator (D.gj 2)).natDegree
     (nativeExceptionalTwoSites D).card J.card J₄.card)):=by
@@ -1285,7 +1271,6 @@ end
 end
 end ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
 end UnitBetaResult60
-
 section UnitBetaClose62
 section
 namespace ProximityPrize.SubmissionBinaryLower.BetaDirect6430
@@ -1311,8 +1296,6 @@ private theorem reduced_den_le_weight {u₀ u₁:I→Fld} {q:ℕ}
  rw[f.fw] at w
  change den.natDegree+4*1048575+(1048575-1)≤ f.WF at w
  omega
-/-  We only request the credit on the sites that use a high multiplicity of Q.
-The degree budget then fits inside the fixed cap selected before specialization. -/
 private theorem limit60 {D:KerD45Data} {p Q r:Fld[X]}
   (G:PlaceInputs D p Q r) (T:Finset I) (wf:D.W_F≤5634299+T.card)
   (ht:∀ i∈T,1≤Q.rootMultiplicity (BinaryIRSProfile.domain i))
@@ -1337,9 +1320,9 @@ private def shared70:J60.Rate:=⟨9056000,4527000,4506000,445000,233600,0,708000
 private def shared65:J60.Rate:=⟨6401377,3077416,4361081,972057,63884,243573,196044⟩
 private theorem route72 {w n₀ n₁ n₃ tau E f r:ℤ}
  (hn:0≤n₀) (hm:0≤n₁) (cap:n₃≤90698) (he:0≤E) (hf:0≤f) (hr:0≤r)
- (paid:J60.Rate.paid J60.tall 4071230 w n₀ n₁ n₃ tau E f r ∨
+ (paid:J60.Rate.paid J60.tall 4071230 w n₀ n₁ n₃ tau E f r∨
        J60.Rate.paid J60.steep69 4089580 w n₀ n₁ n₃ tau E f r):
- (tau≤260000 ∧ J60.Rate.paid J60.tall 4071230 w n₀ n₁ n₃ tau E f r) ∨
+ (tau≤260000∧J60.Rate.paid J60.tall 4071230 w n₀ n₁ n₃ tau E f r)∨
  J60.Rate.paid J60.steep69 4089580 w n₀ n₁ n₃ tau E f r:=by
  rcases paid with h|h
  ·by_cases small:tau≤260000
@@ -1452,7 +1435,7 @@ theorem beta_direct_close_6430 {u₀ u₁:I→Fld} {q:ℕ} (hq:q=1∨q=2)
      (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
      (Int.natCast_nonneg _) (Int.natCast_nonneg _) (by clear * - wfLo plane;omega)
      (by rw[← hthree_eq];exact_mod_cast hEn3) htau_le (Int.natCast_nonneg _) (Int.natCast_nonneg _) (by clear * - wfLo middle38 hthree_eq ev38;omega) (by clear * - wfLo middle38 hthree_eq ev38;omega)
-     (by clear * - wfLo sh69;omega) (by rw[selected46_card]; exact_mod_cast min_le_left (45000:ℕ) (eligible46 f).card) common
+     (by clear * - wfLo sh69;omega) (by rw[selected46_card];exact_mod_cast min_le_left (45000:ℕ) (eligible46 f).card) common
    exact MarkedPayer70.payment_6430_of_surplus hq f wfLo wfHi height den red cap ev38 (by clear * - h01;omega) S P Az native gap
     (MarkedPayer70.surplus_of_affine hq f wfLo height cap den red hpass)
  ·have size72:(count f.k 3:ℤ)≤90698:=by
@@ -1471,7 +1454,7 @@ theorem beta_direct_close_6430 {u₀ u₁:I→Fld} {q:ℕ} (hq:q=1∨q=2)
      (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
      (Int.natCast_nonneg _) (Int.natCast_nonneg _) (by clear * - wfLo plane;omega)
      (by rw[← hthree_eq];exact_mod_cast hEn3) htau_le (Int.natCast_nonneg _) (Int.natCast_nonneg _) (by clear * - wfLo middle38 hthree_eq ev38;omega) (by clear * - wfLo middle38 hthree_eq ev38;omega)
-     (by clear * - wfLo sh69;omega) (by rw[selected46_card]; exact_mod_cast min_le_left (45000:ℕ) (eligible46 f).card) short72 common
+     (by clear * - wfLo sh69;omega) (by rw[selected46_card];exact_mod_cast min_le_left (45000:ℕ) (eligible46 f).card) short72 common
    exact TallPayer52.payment_6430_of_surplus hq f wfLo wfHi height den red cap ev38 (by clear * - h01;omega) S P Az native gap
     (TallPayer52.surplus_of_affine hq f wfLo height cap den red hpass)
   ·have common:J60.Rate.paid J60.steep69 4089580 ((f.WF:ℤ)-5242874)
@@ -1485,7 +1468,7 @@ theorem beta_direct_close_6430 {u₀ u₁:I→Fld} {q:ℕ} (hq:q=1∨q=2)
      (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
      (Int.natCast_nonneg _) (Int.natCast_nonneg _) (by clear * - wfLo plane;omega)
      (by rw[← hthree_eq];exact_mod_cast hEn3) htau_le (Int.natCast_nonneg _) (Int.natCast_nonneg _) (by clear * - wfLo middle38 hthree_eq ev38;omega) (by clear * - wfLo middle38 hthree_eq ev38;omega)
-     (by clear * - wfLo sh69;omega) (by rw[selected46_card]; exact_mod_cast min_le_left (45000:ℕ) (eligible46 f).card) common
+     (by clear * - wfLo sh69;omega) (by rw[selected46_card];exact_mod_cast min_le_left (45000:ℕ) (eligible46 f).card) common
    exact SteepPayer69.payment_6430_of_surplus hq f wfLo wfHi height den red cap ev38 (by clear * - h01;omega) S P Az native gap
     (SteepPayer69.surplus_of_affine hq f wfLo height cap den red hpass)
 end ProximityPrize.SubmissionBinaryLower.BetaDirect6430

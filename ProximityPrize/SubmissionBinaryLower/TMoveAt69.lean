@@ -41,7 +41,7 @@ private theorem rho_near_moving69 (data:A.TerminalData B r) (x:L) {f:EL}
    (2*(data.pointNumbers x m).terminalDenominator+(data.pointNumbers x m).finalSource))
   (hS:0<(data.pointNumbers x m).logSecond) :
   let n:=data.pointNumbers x m
-  ord x f=0∧f+1≠0 ∧
+  ord x f=0∧f+1≠0∧
    min (n.leading+2*n.secondNumerator-(n.secondNumerator-n.firstDirection)-
      (2*n.terminalDenominator+n.finalSource)) n.logSecond ≤
     ((2^l:ℕ):ℤ)*ord x (f+1):=by
@@ -82,8 +82,6 @@ private theorem rho_near_moving69 (data:A.TerminalData B r) (x:L) {f:EL}
  have hunit:=ord_add_of_lt x (one_ne_zero:(1:EL)≠0) h1 (by simpa only [ord_one] using hn)
  rw[eq,ord_one] at hunit
  exact ⟨hunit.2,h1,hm⟩
-/-- The leading and middle orders at a moving pole give a lower bound
-on the first coefficient. This sharpens the second error order. -/
 theorem ratio_near70 (data:A.TerminalData B r) (x:L)
     {f:EL} (df:rationalDerivative f≠0) (hf:rho data=f^((2:ℕ)^0))
     {kind:TerminalSiteKind} {m:ℤ} (pr:TerminalPointRows kind (data.pointNumbers x m)) :
@@ -93,9 +91,9 @@ theorem ratio_near70 (data:A.TerminalData B r) (x:L)
     let g:=s.secondNumerator
     let w:=g-s.firstDirection
     let n:=ord x (f+1)
-    ∀ c:ℤ, 4*c≤s.leading → 2*c≤s.middle+i →
+    ∀ c:ℤ,4*c≤s.leading → 2*c≤s.middle+i →
     0<g → r+i<2*g+3*c → w+r<s.leading+2*g →
-     ord x f=0 ∧ 0<n ∧ (s.leading+2*g-w-r≤n ∨ 2*g+3*c-r-i≤2*n):=by
+     ord x f=0∧0<n∧(s.leading+2*g-w-r≤n∨2*g+3*c-r-i≤2*n):=by
  intro s i r g w n c ca cb gp sr sf
  have fc:3*c≤s.firstCoefficient+i:=by
   have a:=pr.first_factor
@@ -127,7 +125,6 @@ theorem ratio_near70 (data:A.TerminalData B r) (x:L)
  refine ⟨un,?_⟩
  clear * - lf lg pm ls
  omega
-
 set_option maxHeartbeats 180000 in
 private theorem near_site69 (data:A.TerminalData B r) (x:L)
     {f:EL} (df:rationalDerivative f≠0) (hf:rho data=f^((2:ℕ)^6))
@@ -136,7 +133,7 @@ private theorem near_site69 (data:A.TerminalData B r) (x:L)
     0<s.secondNumerator → s.crossPolynomial<s.secondNumerator →
       0<s.leading+2*s.secondNumerator-(s.secondNumerator-s.firstDirection)-
         (2*s.terminalDenominator+s.finalSource) →
-      ord x f=0 ∧ ord x (f+1)-ord x (f+1)%2≤ord x (rationalDerivative f/f) ∧
+      ord x f=0∧ord x (f+1)-ord x (f+1)%2≤ord x (rationalDerivative f/f)∧
        min (s.leading+2*s.secondNumerator-(s.secondNumerator-s.firstDirection)-
           (2*s.terminalDenominator+s.finalSource)) s.logSecond≤64*ord x (f+1):=by
  intro s gp cg lf
@@ -144,7 +141,7 @@ private theorem near_site69 (data:A.TerminalData B r) (x:L)
  have hS:0<s.logSecond:=by
   unfold TerminalPointNumbers.logSecond
   exact sub_pos.mpr (lt_of_lt_of_le cg (le_add_of_nonneg_right pr.first_denominator_nonneg))
- have fn:f≠0:=by intro hn; exact rho_ne data (by rw[hf,hn,zero_pow (by decide)])
+ have fn:f≠0:=by intro hn;exact rho_ne data (by rw[hf,hn,zero_pow (by decide)])
  obtain ⟨un,plus,pm⟩:=rho_near_moving69 data x df (l:=6) hf pr hz lf hS
  exact ⟨un,log_near_moving69 x fn df plus un,pm⟩
 set_option maxHeartbeats 600000 in
@@ -212,7 +209,7 @@ private theorem near_site70 (data:A.TerminalData B r) (x:L)
     0<s.secondNumerator → s.crossPolynomial<s.secondNumerator →
       0<s.leading+2*s.secondNumerator-(s.secondNumerator-s.firstDirection)-
         (2*s.terminalDenominator+s.finalSource) →
-      ord x f=0 ∧ ord x (f+1)-ord x (f+1)%2≤ord x (rationalDerivative f/f) ∧
+      ord x f=0∧ord x (f+1)-ord x (f+1)%2≤ord x (rationalDerivative f/f)∧
        min (s.leading+2*s.secondNumerator-(s.secondNumerator-s.firstDirection)-
           (2*s.terminalDenominator+s.finalSource)) s.logSecond≤(2:ℤ)^l*ord x (f+1):=by
  intro s gp cg lf
@@ -220,7 +217,7 @@ private theorem near_site70 (data:A.TerminalData B r) (x:L)
  have hS:0<s.logSecond:=by
   unfold TerminalPointNumbers.logSecond
   exact sub_pos.mpr (lt_of_lt_of_le cg (le_add_of_nonneg_right pr.first_denominator_nonneg))
- have fn:f≠0:=by intro hn; exact rho_ne data (by rw[hf,hn,zero_pow (by positivity)])
+ have fn:f≠0:=by intro hn;exact rho_ne data (by rw[hf,hn,zero_pow (by positivity)])
  obtain ⟨un,plus,pm⟩:=rho_near_moving69 data x df (l:=l) hf pr hz lf hS
  refine ⟨un,log_near_moving69 x fn df plus un,?_⟩
  simpa only [Nat.cast_pow,Nat.cast_ofNat] using pm

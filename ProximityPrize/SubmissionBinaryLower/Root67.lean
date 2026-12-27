@@ -37,7 +37,7 @@ private theorem outer53 {m:ℕ} (hn:h≠0) (v:Fin (m+1)→F[X])
   have:=cap k
   omega
  ·simp
-private def rect53 (h u v:F[X]) (m k:ℕ) (i:Fin (m+1) × Bool × Fin (k+1)):F[X] :=
+private def rect53 (h u v:F[X]) (m k:ℕ) (i:Fin (m+1) × Bool × Fin (k+1)):F[X]:=
  h^i.1.val*pick u v i.2.1*Polynomial.X^i.2.2.val
 private theorem independent53 {u v:F[X]} (m k:ℕ) (hn:h≠0) (un:u≠0)
   (uc:IsCoprime u v) (dv:v.natDegree≤u.natDegree)
@@ -72,8 +72,6 @@ private theorem independent53 {u v:F[X]} (m k:ℕ) (hn:h≠0) (un:u≠0)
  apply ne
  funext ⟨i,j,t⟩
  exact row_zero _ (pair_zero un uc (r i) ((row_deg _).trans_lt dk) (qz i) j) t
-/- When the degree of u itself exceeds the degree of the whole
-   outer block, use coprimality before separating the powers of h. -/
 private theorem independentRev63 {u v:F[X]} (m k:ℕ) (hn:h≠0) (un:u≠0)
   (uc:IsCoprime u v) (hk:k<h.natDegree) (hu:m*h.natDegree+k<u.natDegree)
   (w:Fin (m+1) × Bool × Fin (k+1) → F) (ne:w≠0) :
@@ -111,7 +109,7 @@ private theorem independentRev63 {u v:F[X]} (m k:ℕ) (hn:h≠0) (un:u≠0)
  exact row_zero _ (rr i) t
 theorem Frame.splitCut63 (f:Frame S P D h l p) (hd:h.natDegree=D) (m c k r M:ℕ)
   (cc:max S.e.natDegree p.natDegree≤c)
-  (side:(k<S.U.natDegree ∧ S.U.natDegree+k<D) ∨ (k<D ∧ m*D+k<S.U.natDegree))
+  (side:(k<S.U.natDegree∧S.U.natDegree+k<D)∨(k<D∧m*D+k<S.U.natDegree))
   (pos:0<r) (low:r≤P) (high:m*D+S.U.natDegree+k<(M+1)*r)
   (count:(m*c+k+1)*r<(m+1)*(2*(k+1))):Cut S M:=by
  have hn:h≠0:=by intro z;rw[z,natDegree_zero] at hd;rcases side with a|a<;>omega
@@ -464,8 +462,8 @@ theorem Frame.poleCut53 (η:BF64 →+* F) {a b:ℕ} {hs:List BF64}
 namespace Pole53
 set_option maxHeartbeats 4600000
 private def cert61:Certificate 7 1 high6:=
- ⟨[elt 2562227299748795566],
-  [elt 7162794615518869917],by decide,by decide,by decide +kernel,by decide +kernel⟩
+ ⟨[elt 0x238edc276355d4ae],
+  [elt 0x63675bc0b115399d],by decide,by decide,by decide +kernel,by decide +kernel⟩
 theorem at6_9344 (η:BF64 →+* F)
   (f:Frame S 256 8192 (linear η high6) (linear η low6) p)
   (ep:0<S.e.natDegree) (lim:S.U.natDegree≤9344):
@@ -483,8 +481,8 @@ theorem at6_10880 (η:BF64 →+* F)
  exact Frame.poleCut53 η cert61 f hd ep 1 127 42 1 3 _
   (by decide) (by decide) (by omega) (by decide) (by decide) (by omega) (by decide)
 private def cert73:Certificate 6 3 high7:=
- ⟨[elt 16521101737638755413,elt 2422357957737611825,elt 2990545450162614354],
-  [elt 522772852359635064,elt 14325103950853898170,elt 11365852732186767204],by decide,by decide,by decide +kernel,by decide +kernel⟩
+ ⟨[elt 0xe546be7f720bfc55,elt 0x219df1ba75ca8231,elt 0x29808d3e099a7052],
+  [elt 0x7414323b31d2078,elt 0xc6ccfe254930ffba,elt 0x9dbb9ed74f652f64],by decide,by decide,by decide +kernel,by decide +kernel⟩
 theorem at7_6400 (η:BF64 →+* F)
   (f:Frame S 512 4096 (linear η high7) (linear η low7) p)
   (ep:0<S.e.natDegree) (lim:S.U.natDegree≤6400):
@@ -494,8 +492,8 @@ theorem at7_6400 (η:BF64 →+* F)
  exact Frame.poleCut53 η cert73 f hd ep 7 63 12 148 512 _
   (by decide) (by decide) (by omega) (by decide) (by decide) (by omega) (by decide)
 private def cert84:Certificate 6 4 high8:=
- ⟨[elt 8542211722908621158,elt 10187867019154914841,elt 11861957741012952159,elt 14513158262217778723],
-  [elt 13311555161612622764,elt 11907540216788691547,elt 4127530190234881313,elt 1947129985300564261],by decide,by decide,by decide +kernel,by decide +kernel⟩
+ ⟨[elt 0x768c084dac255966,elt 0x8d62931387a57e19,elt 0xa49e23b7d5c5a45f,elt 0xc969188ba4842623],
+  [elt 0xb8bc24e44ff01bac,elt 0xa54014bd025e2a5b,elt 0x3947eed6e4a68d21,elt 0x1b059867c15a0925],by decide,by decide,by decide +kernel,by decide +kernel⟩
 theorem at8_2560 (η:BF64 →+* F)
   (f:Frame S 1024 2048 (linear η high8) (linear η low8) p)
   (ep:0<S.e.natDegree) (lim:S.U.natDegree≤2560):
@@ -513,8 +511,8 @@ theorem at8_5120 (η:BF64 →+* F)
  exact Frame.poleCut53 η cert84 f hd ep 15 63 5 139 1024 _
   (by decide) (by decide) (by omega) (by decide) (by decide) (by omega) (by decide)
 private def cert95:Certificate 6 5 high9:=
- ⟨[elt 3348391879536572598,elt 3678514060265569777,elt 15922918161983411569,elt 6456572746628595978,elt 6557172239744273133],
-  [elt 9645992113161801127,elt 17795464645159555065,elt 11914166502144694313,elt 3464093762842752825,elt 11082509646057139594],by decide,by decide,by decide +kernel,by decide +kernel⟩
+ ⟨[elt 0x2e77e0ac849478b6,elt 0x330cb50c5768bdf1,elt 0xdcf991b480a31571,elt 0x599a5ab46544010a,elt 0x5affc16921028aed],
+  [elt 0x85dd72b8633a8da7,elt 0xf6f630cf73c20ff9,elt 0xa5579f4f4b315829,elt 0x3012eeec7ae37739,elt 0x99ccfbce31136d8a],by decide,by decide,by decide +kernel,by decide +kernel⟩
 theorem at9_4096 (η:BF64 →+* F)
   (f:Frame S 2048 1024 (linear η high9) (linear η low9) p)
   (ep:0<S.e.natDegree) (lim:S.U.natDegree≤4096):
@@ -628,7 +626,7 @@ private theorem readLarge (q:F[X]) (v:List BF64) (hv:v.length≤10) (i:ℕ):
  have lt:2^j<1024:=Nat.pow_lt_pow_right (by decide:1<(2:ℕ)) (show j<10 by omega)
  have jp:0<2^j:=by positivity
  omega
-private def dots (xs:List BF64) (W:List (List BF64)):= W.map (fun w=>dot 0 w xs)
+private def dots (xs:List BF64) (W:List (List BF64)):=W.map (fun w=>dot 0 w xs)
 private def colAt (i:ℕ) (W:List (List BF64)):=W.map (fun w=>atIndex w i)
 private theorem smallEq (xs:List BF64) (q:F[X]) (dq:q.natDegree≤1) (W:List (List BF64))
   (i:ℕ):
@@ -653,50 +651,50 @@ private theorem bigEq (xs:List BF64) (q:F[X]) (W:List (List BF64))
   rw[add_pow_char_pow _ _ 2,read_add,readLarge η q v (hw v (by simp)),linear_shift,read_linear]
   simp only[dots,List.map_cons,evalList,add_zero]
 private def rows53:List (List BF64):=[
- [elt 7852310324287767303,elt 12043033739808493414,elt 13898959391313960207,elt 18416358893595638146,elt 11544011874792588364,elt 59019743937208713,elt 11669158112206699635,elt 17170850781187490610,elt 4260039850308597650,elt 2273440932794921194],
- [elt 12809802532536753683,elt 14200256694516101475,elt 12088813723617929954,elt 4395430522454156795,elt 13144750429006808333,elt 11087918111507534743,elt 6603981690816543452,elt 1230053824257328319,elt 14928671519750605493,elt 5998509531781232682],
- [elt 4174512203876641287,elt 2670241986482520211,elt 6394558868806601607,elt 5575644476514954382,elt 10230169768148598160,elt 16996264567126723909,elt 17133322641791615967,elt 5540711440036504784,elt 1245652119952361108,elt 9736378755208436663],
- [elt 7489309848904844024,elt 3568539310928925015,elt 10199204269786050096,elt 15462115881211422915,elt 13231666417223406852,elt 6825554199908322997,elt 5805624741696412743,elt 3789006315779369784,elt 2167907597364648053,elt 1729804171660132006],
- [elt 6948114270587743150,elt 15619533187678934267,elt 11965680917278920265,elt 5830479357383235582,elt 14258112750154676643,elt 10854856566238149735,elt 9885777110315339224,elt 16439565343570166589,elt 9812857238987017063,elt 18432687384143184206],
- [elt 8213219846566774027,elt 7733771167249986985,elt 17695286616235290315,elt 8182275281656945113,elt 14953231026539125904,elt 9254880741371652214,elt 9967896582630509462,elt 386579827148633768,elt 11363925866896967330,elt 10185847359731333579],
- [elt 10097962291555285129,elt 10621880356652581322,elt 2555641293379026806,elt 17600562697615441844,elt 14625770927326893172,elt 16461358727259719834,elt 12404273569416560748,elt 15041881266711751145,elt 48311890091932344,elt 1562147481139871528],
- [elt 17385961396133968254,elt 15190743184684187467,elt 11108818593965609896,0,elt 1383735384963366171,elt 3924305084943599314,elt 18158711411843953613,elt 11907094243259122696,elt 1079284009326482043,elt 15346994102084241805],
- [elt 6532027512494136786,elt 1516108659375710074,elt 487029059734666724,0,elt 1414781947753114213,elt 14336053744402514235,elt 17788572264766919276,elt 3361365554603524443,elt 14172997017752974288,elt 1933721844246596899],
- [elt 11194692672116782605,elt 9893105727812834799,elt 13553353376837607540,0,elt 1138704473370592881,elt 3066589391388227753,elt 17664432802596700599,elt 7389143686894835129,elt 17672276509961842893,elt 3421018778438319926],
- [elt 2310456222143986840,elt 10387152523753965565,elt 12697070341335273298,0,elt 4634381481075176855,elt 12952655649265962378,elt 715927362394855389,elt 8508209003587301166,elt 118197690338894010,elt 8933247140300179549],
- [elt 9803582698581779103,elt 16770007419684964699,0,0,elt 18318851733260060389,elt 7637948630968474987,elt 3439600518675167799,elt 11984076132348228416,elt 4937381632821835895,elt 9451754375678500205],
- [elt 8076712459857552035,elt 7442446022851430830,0,0,elt 17862513330509848944,elt 13282317699397725198,elt 4052661889097744557,elt 13621287641152619231,elt 4074597817227694349,elt 4408209947236770578],
- [elt 15000416682222935482,0,0,0,elt 15438734335470696139,elt 17490560110432210440,elt 25495502292095396,elt 3396494044571773600,elt 14702741013577514740,elt 2067830609603275891],
- [0,0,0,0,elt 4309576613974974766,elt 3754466516474568368,elt 6416773050869248817,elt 4023863500749034682,elt 16739288079887470568,elt 15169304151678704309]]
+ [elt 0x6cf902a2f94e0307,elt 0xa72173612f544f66,elt 0xc0e305ed32d91d0f,elt 0xff940cd6f4dfb982,elt 0xa03491a327e7444c,elt 0xd1ae24f81ca189,elt 0xa1f12d7a29f2bc73,elt 0xee4b1dcf77eb4332,elt 0x3b1eb3ac56a6f792,elt 0x1f8ce27bb112f0ea],
+ [elt 0xb1c58f88bac09e13,elt 0xc511723a3bfeb163,elt 0xa7c41808481d2ae2,elt 0x3cffb4c5adca25fb,elt 0xb66b88df0e1d450d,elt 0x99e032c6af06d397,elt 0x5ba60e5bc04dbadc,elt 0x1112076fa17804bf,elt 0xcf2d4ba6d739cab5,elt 0x533efca33f9d782a],
+ [elt 0x39eed8bb5e99aa07,elt 0x250e9af06c9fc093,elt 0x58be09694e8a8b87,elt 0x4d60ab1c408aec8e,elt 0x8df8dd33ce6ffd90,elt 0xebdedc92e0258d45,elt 0xedc5ca2a9e2583df,elt 0x4ce48fb2e251a4d0,elt 0x11497200db790694,elt 0x871e90e46edbdbb7],
+ [elt 0x67ef5fa0a4cec2f8,elt 0x3185ff98aaef9157,elt 0x8d8ada3ee43eae30,elt 0xd6947878df8868c3,elt 0xb7a0528089111504,elt 0x5eb93d61a8b60eb5,elt 0x5091b8f16c089c47,elt 0x3495412b4fbdab38,elt 0x1e15f47946ca5875,elt 0x18017fbaaeca7ea6],
+ [elt 0x606ca91dcd346bae,elt 0xd8c3baada90714fb,elt 0xa60ea365ba148e49,elt 0x50ea0615971357fe,elt 0xc5defe00e86ff9a3,elt 0x96a432891670fc67,elt 0x893155e79d088dd8,elt 0xe42511945552833d,elt 0x882e45ab09710b67,elt 0xffce0f83ebadc14e],
+ [elt 0x71fb37ef58cd050b,elt 0x6b53dfe6be17f5a9,elt 0xf592496c7f6daecb,elt 0x718d4804619f19d9,elt 0xcf848c649d36dc90,elt 0x806ff0fff40fa876,elt 0x8a55152135858b96,elt 0x55d684dfa86b6a8,elt 0x9db4c65e064446a2,elt 0x8d5b6634ed22f9cb],
+ [elt 0x8c232b33ef713889,elt 0x93687fe840fa01ca,elt 0x23777637492d3f76,elt 0xf441c2858e5bffb4,elt 0xcaf92d2af18e1474,elt 0xe4727e8be297889a,elt 0xac24d51739d7406c,elt 0xd0bf7f5117f4e9e9,elt 0xaba368775b7ab8,elt 0x15addcdb841cff28],
+ [elt 0xf14757c66738397e,elt 0xd2d05c7145497f4b,elt 0x9a2a73a7779313a8,0,elt 0x1334040053e13d1b,elt 0x3675eeaed25286d2,elt 0xfc00b3d1f1ca73cd,elt 0xa53e7f20b48f0408,elt 0xefa631693aa127b,elt 0xd4fb79d2f0bf098d],
+ [elt 0x5aa66c6a194a9dd2,elt 0x150a4ccb02fb9f7a,elt 0x6c2465974c6fde4,0,elt 0x13a250af8675aa65,elt 0xc6f3e4ecc405413b,elt 0xf6ddb43a16cc526c,elt 0x2ea5f829a260815b,elt 0xc4b099b225d633d0,elt 0x1ad5f5c5a4bb4d23],
+ [elt 0x9b5b89ac5b30760d,elt 0x894b5f3e57aa95ef,elt 0xbc172f1665bf2074,0,elt 0xfcd7daf77670671,elt 0x2a8eb6cdd1ad38a9,elt 0xf524ac0b3588c1b7,elt 0x668b8308abafd5b9,elt 0xf54089daa4c170cd,elt 0x2f79e67422c1bf36],
+ [elt 0x201063b155fbbc98,elt 0x9026942fd62847fd,elt 0xb0350e34176fcf52,0,elt 0x4050a1672d227597,elt 0xb3c113afd8744d8a,elt 0x9ef7c24988717dd,elt 0x76133b02a599ef2e,elt 0x1a3ec2c51ebe0ba,elt 0x7bf944f1985dc85d],
+ [elt 0x880d5285d321e29f,elt 0xe8bb08e59afcc95b,0,0,elt 0xfe39a2980e03c6e5,elt 0x69ff71cff18e9d6b,elt 0x2fbbea72ace1fa37,elt 0xa64ffdbf7dda7340,elt 0x44851a6f88e23877,elt 0x832b6086f28f9d6d],
+ [elt 0x70163f30a2c7e2a3,elt 0x6748e139dc1409ae,0,0,elt 0xf7e4653c04b82170,elt 0xb85445932a7c2c0e,elt 0x383df284266f40ad,elt 0xbd0888f0e25202df,elt 0x388be1206a70510d,elt 0x3d2d1b9760642312],
+ [elt 0xd02c2f7f32bdddba,0,0,0,elt 0xd6416714875b76cb,elt 0xf2baf3c060edce08,elt 0x5a9406357d91a4,elt 0x2f22c556906e2aa0,elt 0xcc0aa10daadabef4,elt 0x1cb268fbcd152c73],
+ [0,0,0,0,elt 0x3bceb118e84f212e,elt 0x341a8b679b909eb0,elt 0x590cf5179d5c7331,elt 0x37d7a288dace54ba,elt 0xe84de5d1f29f8fe8,elt 0xd28431c16aaadab5]]
 private theorem lengths53:∀ v∈rows53,v.length≤10:=by decide +kernel
-private def fixed0:List BF64:=[elt 15106501456131604877,elt 16495366075478174036,elt 6968005807143142718,elt 6599959795977431681,elt 6318006798845402184,elt 9920348466408400594,elt 12386826283731707369,elt 2627256842609167987,elt 16505615542411941983,elt 2605943247650469149]
+private def fixed0:List BF64:=[elt 0xd1a5130963a5418d,elt 0xe4eb500ca8e7e954,elt 0x60b3545d0fa0453e,elt 0x5b97c47763182a81,elt 0x57ae11b595aedc48,elt 0x89ac285eb45d26d2,elt 0xabe6d8e0784ce5e9,elt 0x2475e42db56f0e73,elt 0xe50fb9e2a4a1585f,elt 0x242a2b93ad08b51d]
 private theorem shift0eq:shift 0 low8=fixed0:=by decide +kernel
 private theorem check0:dots fixed0 rows53=List.replicate 15 0:=by decide +kernel
-private def fixed1:List BF64:=[0,elt 9158326827523393227,elt 6482736654892209697,elt 15876300802673912100,elt 13381561737605908189,elt 16992344487832168176,elt 9497451841950448962,elt 13830569347276752923,elt 2927571725181025902,elt 6465835359994121592,elt 3017810787958839846]
+private def fixed1:List BF64:=[0,elt 0x7f18e9ba0b7646cb,elt 0x59f74ea3ff411621,elt 0xdc53f376baa0a924,elt 0xb9b4db8075f586dd,elt 0xebd0ef484a4da6f0,elt 0x83cdba216ed5fd42,elt 0xbff00d8b39d6481b,elt 0x28a0d2f91de47e6e,elt 0x59bb4300a09c0d78,elt 0x29e16aec2fa0da26]
 private theorem shift1eq:shift 1 low8=fixed1:=by decide +kernel
 private theorem check1:dots fixed1 rows53=List.replicate 15 0:=by decide +kernel
-private def fixed2:List BF64:=[0,0,elt 13853645106257191410,elt 17908870440224204909,elt 2969542794763813517,elt 11875116620339056907,elt 789391445589156737,elt 15286385353061923909,elt 13060815038639359912,elt 7752938063327597967,elt 16851890254278694235,elt 7964994287021530980]
+private def fixed2:List BF64:=[0,0,elt 0xc04208d30ac9e1f2,elt 0xf88916c7b60ea86d,elt 0x2935ef704337c28d,elt 0xa4cce3a62da5910b,elt 0xaf47b565f12e381,elt 0xd424267ce4fd7c45,elt 0xb5415614172dc7a8,elt 0x6b97f8177e3f158f,elt 0xe9ddf0e6b026155b,elt 0x6e89581a8bef1f64]
 private theorem shift2eq:shift 2 low8=fixed2:=by decide +kernel
 private theorem check2:dots fixed2 rows53=List.replicate 15 0:=by decide +kernel
-private def fixed3:List BF64:=[0,0,0,elt 8090118790907838002,elt 4959244458758202839,elt 8853641157121574737,elt 12242529151800618435,elt 1728827783438920413,elt 4512669367666593824,elt 13240499667915595434,elt 14980625566574664329,elt 6907510793186970840,elt 11195828344439769511]
+private def fixed3:List BF64:=[0,0,0,elt 0x7045e02d52c63e32,elt 0x44d2c68f5e9b65d7,elt 0x7ade73b94b028751,elt 0xa9e633665d70adc3,elt 0x17fe07b595b3eadd,elt 0x3ea038e1788dd020,elt 0xb7bfb44bfac95eaa,elt 0xcfe5df9500d15a89,elt 0x5fdc687806160cd8,elt 0x9b5f928fac9509a7]
 private theorem shift3eq:shift 3 low8=fixed3:=by decide +kernel
 private theorem check3:dots fixed3 rows53=List.replicate 15 0:=by decide +kernel
-private def fixed4:List BF64:=[0,0,0,0,elt 15421980679815327348,elt 11593156244546491913,elt 15127147055285575873,elt 13514467798652784003,elt 6616145302695307258,elt 7303409578921105435,elt 16394756586811552425,elt 8574937998528191147,elt 12399655958283915419,elt 11089811789098746696]
+private def fixed4:List BF64:=[0,0,0,0,elt 0xd605e1b819546e74,elt 0xa0e32a2e65cb9609,elt 0xd1ee6c198764a0c1,elt 0xbb8d08dc33278d83,elt 0x5bd145195585e7fa,elt 0x655aec5120c7181b,elt 0xe385e040a7e5f2a9,elt 0x77004cad7d459aab,elt 0xac146d65da91909b,elt 0x99e6ed10db2b8348]
 private theorem shift4eq:shift 4 low8=fixed4:=by decide +kernel
 private theorem check4:dots fixed4 rows53=1 :: List.replicate 14 0:=by decide +kernel
-private def fixed5:List BF64:=[elt 1462363865569063631,elt 13441323501902239633,elt 2322049297448366215,elt 7356811269969866638,elt 495541006127658561,elt 7549703835726118081,elt 7048459002220392391,elt 17888673349677367955,elt 7210186885956321138,elt 6279147176467313812,elt 18061388202325500989,elt 1]
+private def fixed5:List BF64:=[elt 0x144b5c30139c72cf,elt 0xba892c8281fe1791,elt 0x20399388855af087,elt 0x6618a4df3a24ef8e,elt 0x6e083eb69e0f641,elt 0x68c5efa377dbfcc1,elt 0x61d1281e41402fc7,elt 0xf84155a21e844293,elt 0x640fbac5859b3f72,elt 0x57240316b1bb3494,elt 0xfaa6f0e06e0ae43d,elt 1]
 private theorem shift5eq:shift 0 high8=fixed5:=by decide +kernel
 private theorem check5:dots fixed5 rows53 ++ List.replicate (2^0) 0=
   List.replicate (2^0) 0 ++ colAt 0 rows53:=by decide +kernel
-private def fixed6:List BF64:=[0,elt 1996493105157908309,elt 17414174628332667191,elt 3175425424908977877,elt 15607252919758498888,elt 1556635814323292854,elt 14975067897373785197,elt 14708047315811519506,elt 42203700401925416,elt 11358436996113392820,elt 17277542053276244951,elt 1584895018686421264,elt 1]
+private def fixed6:List BF64:=[0,elt 0x1bb4f7e6b9742755,elt 0xf1ab938f6a638137,elt 0x2c1160998e7186d5,elt 0xd89819d6f9e22c48,elt 0x159a480695640ab6,elt 0xcfd220e94e51fc6d,elt 0xcc1d7b1b6e954c12,elt 0x95f00abaa9ed28,elt 0x9da14644b4fe64b4,elt 0xefc628f505675bd7,elt 0x15fead9f53171910,elt 1]
 private theorem shift6eq:shift 1 high8=fixed6:=by decide +kernel
 private theorem check6:dots fixed6 rows53 ++ List.replicate (2^1) 0=
   List.replicate (2^1) 0 ++ colAt 1 rows53:=by decide +kernel
-private def fixed7:List BF64:=[0,0,elt 6408802207450598605,elt 1394355242559128147,elt 3108625154537852106,elt 4073375863315135197,elt 6610380169721169096,elt 7445710693482303179,elt 7143937695300394226,elt 4990726079222186732,elt 11060270376076309754,elt 1950452029663107071,elt 840203972272512263,elt 1]
+private def fixed7:List BF64:=[0,0,elt 0x58f0a3a702d50ccd,elt 0x1359beb49b70c253,elt 0x2b240e1b9c128cca,elt 0x388789c4198c7add,elt 0x5bbcc9bdb68444c8,elt 0x67547a6d39570ecb,elt 0x63245d7bd1e71cf2,elt 0x45429eed535102ec,elt 0x997df94ea5cdf4fa,elt 0x1b1165c97b8257ff,elt 0xba9010faa2cdd07,elt 1]
 private theorem shift7eq:shift 2 high8=fixed7:=by decide +kernel
 private theorem check7:dots fixed7 rows53 ++ List.replicate (2^2) 0=
   List.replicate (2^2) 0 ++ colAt 2 rows53:=by decide +kernel
-private def fixed8:List BF64:=[0,0,0,elt 12520946048692256141,elt 6499741950313146293,elt 3163616784797158899,elt 8108592117424070881,elt 16764069514853605424,elt 15602645750351760181,elt 10193398186043413672,elt 11578650651619446560,elt 11082109901165224450,elt 644677884509234062,elt 4824954489184847634,elt 1]
+private def fixed8:List BF64:=[0,0,0,elt 0xadc35617ac21fd8d,elt 0x5a33b8dde01ea7b5,elt 0x2be76cb4474c4df3,elt 0x70878191d39820e1,elt 0xe8a5f06766cde030,elt 0xd887bba4c1f98b35,elt 0x8d7639a4ad3a94a8,elt 0xa0afa16bdc1f4f20,elt 0x99cb903d54cae202,elt 0x8f25b1eccb9238e,elt 0x42f5ae8b514a0712,elt 1]
 private theorem shift8eq:shift 3 high8=fixed8:=by decide +kernel
 private theorem check8:dots fixed8 rows53 ++ List.replicate (2^3) 0=
   List.replicate (2^3) 0 ++ colAt 3 rows53:=by decide +kernel
@@ -725,7 +723,7 @@ private theorem onHigh (q:F[X]) (dq:q.natDegree≤1) (i:ℕ) (hi:i≤3):
  have e:=congrArg (evalList η (q.coeff 1)) h
  rw[tailPad,pad] at e
  rw[smallEq η high8 q dq,e,CharTwo.add_self_eq_zero]
-private def chain (u v:F[X]) (a b c d e f g h i:F) :=
+private def chain (u v:F[X]) (a b c d e f g h i:F):=
  C a*u^(2^0)+C b*u^(2^1)+C c*u^(2^2)+C d*u^(2^3)+C e*u^(2^4)+
   C f*v^(2^0)+C g*v^(2^1)+C h*v^(2^2)+C i*v^(2^3)
 private theorem terminus {u v:F[X]} (du:u.natDegree≤1024) (dv:v.natDegree=2048)
@@ -818,7 +816,6 @@ end Affine53
 end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet
 end UnitJLinear53
-
 section UnitJointLayer64
 set_option maxHeartbeats 5400000
 set_option maxRecDepth 5800
@@ -831,9 +828,6 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "jK" => (algebraMap K L)
 variable {S:Source K} {P D:ℕ} {h l p:K[X]}
-
-/- Only the roots of U missed by a previous witness are needed to
-   separate the coefficients in the next layer. -/
 private theorem remainder64 (f:Frame S P D h l p) (sep:S.U.Separable)
     {M k:ℕ} (w:Witness S M) (room:M+k<S.U.natDegree)
     {b:K[X]} (db:b.natDegree≤k) (div:S.U∣S.J*b):b=0:=by
@@ -867,9 +861,8 @@ private theorem remainder64 (f:Frame S P D h l p) (sep:S.U.Separable)
  rw[add_mul (M+1),mul_comm k r] at sl
  have:=Nat.mul_le_mul_left r db
  omega
-
 private theorem separate64 (f:Frame S P D h l p)
-    {B k c:ℕ} (drop:∀ b:K[X], b.natDegree≤k → S.U∣S.J*b → b=0)
+    {B k c:ℕ} (drop:∀ b:K[X],b.natDegree≤k → S.U∣S.J*b → b=0)
     (cc:max S.e.natDegree p.natDegree≤c) (cheap:c+k≤B)
     (no:¬Witness S B) {a b:K[X]} (da:a.natDegree≤k) (db:b.natDegree≤k)
     (div:S.U∣a+h*b):a=0∧b=0:=by
@@ -896,10 +889,9 @@ private theorem separate64 (f:Frame S P D h l p)
   exact dvd_mul_of_dvd_right div _
  rw[zero,mul_zero,sub_zero] at short
  exact ⟨(mul_eq_zero.mp short).resolve_left f.en,zero⟩
-
 theorem Frame.layer66 (f:Frame S P D h l p)
     (hd:h.natDegree=D) (c k n r B:ℕ)
-    (drop:∀ b:K[X], b.natDegree≤k → S.U∣S.J*b → b=0)
+    (drop:∀ b:K[X],b.natDegree≤k → S.U∣S.J*b → b=0)
     (cc:max S.e.natDegree p.natDegree≤c)
     (cheap:c+k≤B) (pos:0<r) (low:r≤P)
     (high:D+k+n*S.U.natDegree<(B+1)*r)
@@ -925,13 +917,13 @@ theorem Frame.layer66 (f:Frame S P D h l p)
  have dv:(S.e^S.ℓ).natDegree≤S.U.natDegree:=by rw[natDegree_pow,f.len,f.top];omega
  let v:=S.e^S.ℓ
  let I:=Bool × Fin (k+1)
- let H (i:I):K[X]:=pick 1 h i.1 * Polynomial.X^i.2.val
+ let H (i:I):K[X]:=pick 1 h i.1*Polynomial.X^i.2.val
  let R (z:Fin (n+1) × I):=H z.2*v^z.1.val*S.U^(n-z.1.val)
  have pk (z:Fin (n+1) × I):Packed S 1 (n*S.ℓ) (c+k) (R z):=by
   have p0:Packed S 1 0 c (pick 1 h z.2.1):=by unfold pick;split;exact e0;exact e1
   have p1:Packed S 1 0 (c+k) (H z.2):=(p0.shift z.2.2.val).raise
     (Nat.add_le_add_left (Nat.le_of_lt_succ z.2.2.isLt) c)
-  have u:= (p1.mul (pv.pow z.1.val)).mul (pu.pow (n-z.1.val))
+  have u:=(p1.mul (pv.pow z.1.val)).mul (pu.pow (n-z.1.val))
   simp only[mul_zero,add_zero,zero_add] at u
   rw[←add_mul,Nat.add_sub_of_le (show z.1.val≤n by omega)] at u
   exact u
@@ -983,7 +975,6 @@ theorem Frame.layer66 (f:Frame S P D h l p)
   simpa only[I,Fintype.card_prod,Fintype.card_fin,Fintype.card_bool] using count
  obtain ⟨g,gn,dg,hg⟩:=interpolateWith S R 1 (n*S.ℓ) (c+k) r _ pk top inj (by rwa[f.len]) nc
  exact no (f.witness ⟨r,pos,g,gn,dg.trans_lt high,hg⟩)
-
 theorem Frame.layer64 (f:Frame S P D h l p) (sep:S.U.Separable)
     (hd:h.natDegree=D) {M:ℕ} (w:Witness S M) (c k n r B:ℕ)
     (cc:max S.e.natDegree p.natDegree≤c) (room:M+k<S.U.natDegree)
@@ -993,11 +984,9 @@ theorem Frame.layer64 (f:Frame S P D h l p) (sep:S.U.Separable)
  apply f.layer66 hd c k n r B ?_ cc cheap pos low high count
  intro b db div
  exact remainder64 f sep w room db div
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet
 end UnitJointLayer64
-
 section UnitJointEight63
 section
 section
@@ -1008,8 +997,8 @@ open Polynomial B6401Params
 local notation (priority := high) "X" => Polynomial.X
 local notation "emb" => (algebraMap BF64 Fld)
 section
-def low3:List BF64:=[elt 15106501456131604877,elt 16495366075478174036,elt 6968005807143142718,elt 6599959795977431681,elt 6318006798845402184]
-def high3:List BF64:=[elt 3219054769039023589,elt 4905658328622405976,elt 9790303672268925674,elt 12512217216284816199,elt 15564115458513917550,elt 5643626200668935894,elt 6110534178118138347,elt 10515810289841643478,elt 10001370111586582592,elt 1593829422508294271,elt 2696852234598519808,elt 14228878798558894558,elt 4988504664836800160,elt 3972869077522383867,elt 17193511660694567723,elt 16744342703823544001,elt 1]
+def low3:List BF64:=[elt 0xd1a5130963a5418d,elt 0xe4eb500ca8e7e954,elt 0x60b3545d0fa0453e,elt 0x5b97c47763182a81,elt 0x57ae11b595aedc48]
+def high3:List BF64:=[elt 0x2cac6141d5191de5,elt 0x4414664232f99958,elt 0x87de255194caaaea,elt 0xada45344012ef347,elt 0xd7fed88c1be3566e,elt 0x4e523020d7f596d6,elt 0x54ccfa75c29d79eb,elt 0x91efa9be53689fd6,elt 0x8acc01208053c040,elt 0x161e6b6a512c407f,elt 0x256d24d19ef69400,elt 0xc57721e1243099de,elt 0x453aba8ffbf9fea0,elt 0x3722776078db03fb,elt 0xee9b9fc2a13c7b2b,elt 0xe85fdaf94ace5ec1,elt 1]
 private theorem row_eq3:row21=plus low3 (shift 5 high3):=by decide +kernel
 theorem split3:Ndom=linear emb low3+(linear emb high3)^(2^5):=by
  have t:=tower_eq (φ:=C) 21 le_rfl (X:Fld[X])
@@ -1019,7 +1008,6 @@ end
 end ProximityPrize.SubmissionBinaryLower.B6444Field
 end
 end
-
 section
 set_option maxHeartbeats 2100000
 set_option maxRecDepth 6000
@@ -1035,7 +1023,6 @@ attribute [local irreducible] Ndom
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
 end ProximityPrize.SubmissionBinaryLower.B6444Jet
 end
-
 section
 section
 set_option maxHeartbeats 3200000
@@ -1045,8 +1032,8 @@ open Polynomial B6401Params
 local notation (priority := high) "X" => Polynomial.X
 local notation "emb" => (algebraMap BF64 Fld)
 section
-def lowIndex4:List BF64:=[elt 15106501456131604877,elt 16495366075478174036,elt 6968005807143142718,elt 6599959795977431681,elt 6318006798845402184,elt 9920348466408400594]
-def highIndex4:List BF64:=[elt 18433010755362860723,elt 8556972696170984457,elt 11821946058436123297,elt 9987272087023918810,elt 17238781532404800204,elt 17990884516848347489,elt 8837484785089110965,elt 10809624825448730369,elt 1068195326101411974,elt 4451690038215092448,elt 9456366901015734698,elt 18254965420506210029,elt 14757212915094548533,elt 6239528568338144328,elt 11631134180490856360,elt 1]
+def lowIndex4:List BF64:=[elt 0xd1a5130963a5418d,elt 0xe4eb500ca8e7e954,elt 0x60b3545d0fa0453e,elt 0x5b97c47763182a81,elt 0x57ae11b595aedc48,elt 0x89ac285eb45d26d2]
+def highIndex4:List BF64:=[elt 0xffcf359ea65baeb3,elt 0x76c0795493fcf409,elt 0xa40ffd4e06ea1aa1,elt 0x8a99eb0c5e3c1eda,elt 0xef3c7477ff8d5acc,elt 0xf9ac7625f5d22961,elt 0x7aa50d96cb27e3b5,elt 0x96038081c41d8f01,elt 0xed2fdfd5301d886,elt 0x3dc79480f1f4a8e0,elt 0x833bc39830cde9aa,elt 0xfd56aa54bc4fdeed,elt 0xcccc26f58f047035,elt 0x5697422ca9b25c48,elt 0xa16a16e9ab0fc7a8,elt 1]
 private theorem row_eqIndex4:row21=plus lowIndex4 (shift 6 highIndex4):=by decide +kernel
 theorem splitIndex4:Ndom=linear emb lowIndex4+(linear emb highIndex4)^(2^6):=by
  have t:=tower_eq (φ:=C) 21 le_rfl (X:Fld[X])
@@ -1056,7 +1043,6 @@ end
 end ProximityPrize.SubmissionBinaryLower.B6444Field
 end
 end
-
 section
 set_option maxHeartbeats 2100000
 set_option maxRecDepth 6000
@@ -1077,7 +1063,7 @@ theorem joint16_64 (A:NativeAlphaData s p q R T)
   (num:2^4*J.natDegree=524288+B.den.natDegree)
   (sites:Finset L):
   let U:=alphaY (C A.eta) B.num B.den
-  31000≤(U.natDegree:ℤ) ∨ 192*Mass (A.secondG B) U sites≤2097152+67*(U.natDegree:ℤ):=by
+  31000≤(U.natDegree:ℤ)∨192*Mass (A.secondG B) U sites≤2097152+67*(U.natDegree:ℤ):=by
  intro U
  obtain ⟨S,a,f,dy,dz,bound⟩:=prepare A B 4 J e jn en gd ed num sites lowIndex4 highIndex4 32768
   (by decide) (linear_degree emb lowIndex4 5 (by decide) (by decide +kernel)) splitIndex4
@@ -1099,7 +1085,6 @@ theorem joint16_64 (A:NativeAlphaData s p q R T)
 end ProximityPrize.SubmissionBinaryLower.B6444Jet
 end
 end UnitJointEight63
-
 section UnitLevels67
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 5000
@@ -1107,8 +1092,6 @@ namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.A67
 open Polynomial
 noncomputable section
 variable {F:Type} [Field F] [CharP F 2]
-
-/-- Coefficients in one 64th power block have exponents divisible by 64. -/
 def Block (p:F[X]):Prop:=∃a:F[X],p=a^64
 namespace Block
 variable {u v:F[X]}
@@ -1130,7 +1113,6 @@ theorem sc [PerfectRing F 2] (h:Block u) (t:F):Block (C t*u):=by
  have dz:z^64=t:=iterate_frobeniusEquiv_symm_pow_p_pow F 2 t 6
  exact ⟨C z,by rw[←map_pow,dz]⟩
 end Block
-
 structure Shape (l y:F[X]) where
  t : F[X]
  z : F[X]
@@ -1146,19 +1128,17 @@ structure Shape (l y:F[X]) where
  qd : q.natDegree≤64
  low : l^2=t+C β*l+q
  high : y=C γ*l+C δ*t+z
-
 theorem dom67 {p q:F[X]} (ne:p.natDegree≠q.natDegree) :
  (p+q).natDegree=max p.natDegree q.natDegree:=by
  rcases lt_or_gt_of_ne ne with lt|gt
  ·rw[natDegree_add_eq_right_of_natDegree_lt lt,max_eq_right lt.le]
  rw[natDegree_add_eq_left_of_natDegree_lt gt,max_eq_left gt.le]
-
 variable {l y:F[X]} (s:Shape l y)
 theorem levels67 {a b c:F[X]} (ha:Block a) (hb:Block b) (hc:Block c) :
  let n:=a*s.t+b*l+c
- (a≠0→a.natDegree+16≤n.natDegree) ∧ (b≠0→b.natDegree+32≤n.natDegree) ∧
- c.natDegree≤n.natDegree ∧
- (n.natDegree%64=0 ∨ n.natDegree%64=16 ∨ n.natDegree%64=32):=by
+ (a≠0→a.natDegree+16≤n.natDegree)∧(b≠0→b.natDegree+32≤n.natDegree)∧
+ c.natDegree≤n.natDegree∧
+ (n.natDegree%64=0∨n.natDegree%64=16∨n.natDegree%64=32):=by
  have dt:=s.dt
  have dl:=s.dl
  have da:=ha.deg
@@ -1174,11 +1154,11 @@ theorem levels67 {a b c:F[X]} (ha:Block a) (hb:Block b) (hc:Block c) :
   apply dom67
   rw[natDegree_mul za nt,natDegree_mul zb nl]
   omega
- have at0:a=0 ∧ (a*s.t).natDegree=0 ∨ a≠0 ∧ (a*s.t).natDegree=a.natDegree+16:=by
+ have at0:a=0∧(a*s.t).natDegree=0∨a≠0∧(a*s.t).natDegree=a.natDegree+16:=by
   by_cases z:a=0
   ·exact Or.inl ⟨z,by simp[z]⟩
   exact Or.inr ⟨z,by rw[natDegree_mul z nt,dt]⟩
- have bt0:b=0 ∧ (b*l).natDegree=0 ∨ b≠0 ∧ (b*l).natDegree=b.natDegree+32:=by
+ have bt0:b=0∧(b*l).natDegree=0∨b≠0∧(b*l).natDegree=b.natDegree+32:=by
   by_cases z:b=0
   ·exact Or.inl ⟨z,by simp[z]⟩
   exact Or.inr ⟨z,by rw[natDegree_mul z nl,dl]⟩
@@ -1197,29 +1177,24 @@ theorem levels67 {a b c:F[X]} (ha:Block a) (hb:Block b) (hc:Block c) :
   ·intro h;first| exact (h a0.1).elim | omega
   ·intro h;first| exact (h b0.1).elim | omega
   ·omega
-
 def Blocks67 (s:Shape l y) (r:F[X]):Prop:=
- ∃a b c:F[X],Block a ∧ Block b ∧ Block c ∧ r=a*s.t+b*l+c
-
+ ∃a b c:F[X],Block a∧Block b∧Block c∧r=a*s.t+b*l+c
 theorem Blocks67.plus {s:Shape l y} {r v:F[X]}
  (h:Blocks67 s r) (g:Blocks67 s v):Blocks67 s (r+v):=by
  obtain ⟨a,b,c,ha,hb,hc,rfl⟩:=h
  obtain ⟨d,e,f,hd,he,hf,rfl⟩:=g
  exact ⟨a+d,b+e,c+f,ha.add hd,hb.add he,hc.add hf,by ring⟩
-
 theorem Blocks67.rest {s:Shape l y} {r:F[X]} (h:Blocks67 s r):
- r.natDegree%64=0 ∨ r.natDegree%64=16 ∨ r.natDegree%64=32:=by
+ r.natDegree%64=0∨r.natDegree%64=16∨r.natDegree%64=32:=by
  obtain ⟨a,b,c,ha,hb,hc,rfl⟩:=h
  exact (levels67 s ha hb hc).2.2.2
-
 variable [PerfectRing F 2]
 theorem blocksSquare67 {a:F[X]} (h:Block a):Blocks67 s (a*l^2):=by
  exact ⟨a,C s.β*a,a*s.q,h,h.sc _,h.mul s.dq,by rw[s.low];ring⟩
-
 theorem slices67 (a b c:F[X]):
  let w:=a^64*l^2+b^64*l+c^64
- Blocks67 s w ∧ 64*a.natDegree≤w.natDegree ∧
- 64*b.natDegree≤w.natDegree ∧ 64*c.natDegree≤w.natDegree+64 ∧
+ Blocks67 s w∧64*a.natDegree≤w.natDegree∧
+ 64*b.natDegree≤w.natDegree∧64*c.natDegree≤w.natDegree+64∧
  (w=0→a=0∧b=0∧c=0):=by
  intro w
  let B:=C s.β*a^64+b^64
@@ -1256,7 +1231,6 @@ theorem slices67 (a b c:F[X]):
 end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet.A67
 end UnitLevels67
-
 section UnitRoot67
 set_option maxHeartbeats 1400000
 set_option maxRecDepth 5000
@@ -1264,34 +1238,28 @@ namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.A67
 open Polynomial
 noncomputable section
 variable {F:Type} [Field F] [CharP F 2]
-
 private theorem twice67 (p q:F[X]):
  hasseDeriv 2 (p*q)=p*hasseDeriv 2 q+derivative p*derivative q+hasseDeriv 2 p*q:=by
  rw[hasseDeriv_mul,Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
  simp [Finset.sum_range_succ]
-
 private theorem dSquare67 (p:F[X]):derivative (p^2)=0:=by
  rw[pow_two,derivative_mul,mul_comm (derivative p) p,CharTwo.add_self_eq_zero]
-
 private theorem d2Square67 (p:F[X]):hasseDeriv 2 (p^2)=(derivative p)^2:=by
  rw[pow_two,twice67,pow_two,mul_comm (hasseDeriv 2 p) p,add_right_comm,
    CharTwo.add_self_eq_zero,zero_add]
-
 theorem dBlock67 (a:F[X]):derivative (a^64)=0:=by
  rw[show (64:ℕ)=32*2 by decide,pow_mul,dSquare67]
 private theorem d2Block67 (a:F[X]):hasseDeriv 2 (a^64)=0:=by
  rw[show (64:ℕ)=(16*2)*2 by decide,pow_mul,d2Square67,pow_mul,dSquare67]
  simp
-
 private theorem vanish3 {x:F} {u:F[X]} (dv:(Polynomial.X-C x)^3∣u):
- u.eval x=0 ∧ (derivative u).eval x=0 ∧ (hasseDeriv 2 u).eval x=0:=by
+ u.eval x=0∧(derivative u).eval x=0∧(hasseDeriv 2 u).eval x=0:=by
  obtain ⟨p,rfl⟩:=dv
  rw[pow_succ,twice67,twice67,derivative_mul,derivative_mul,dSquare67]
  simp [eval_add,eval_mul]
-
 theorem flat67 {a b c l:F[X]} {x:F} (dl:(derivative l).eval x≠0)
  (dv:(Polynomial.X-C x)^3∣a^64*l^2+b^64*l+c^64):
- a.eval x=0 ∧ b.eval x=0 ∧ c.eval x=0:=by
+ a.eval x=0∧b.eval x=0∧c.eval x=0:=by
  obtain ⟨u,v,w⟩:=vanish3 dv
  simp only[map_add,derivative_mul,dBlock67,dSquare67,zero_mul,mul_zero,zero_add,
    add_zero,eval_mul,eval_pow] at v

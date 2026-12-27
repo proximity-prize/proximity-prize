@@ -16,7 +16,7 @@ private theorem choose_two_even_of_four (n:ℕ) (h:4∣n):2∣n.choose 2:=by
  rw[e,Nat.mul_div_cancel_left _ (by decide)]
  exact dvd_mul_right _ _
 theorem locator_structure:
-  Ndom.derivative=C (Ndom.coeff 1)∧Ndom.coeff 1≠0 ∧
+  Ndom.derivative=C (Ndom.coeff 1)∧Ndom.coeff 1≠0∧
    hasseDeriv 2 Ndom=C (Ndom.coeff 2):=by
  obtain ⟨hlin,hnz⟩:=subDomPoly_linearized_and_coeff1 21 le_rfl
  rw[subDomPoly_21] at hlin hnz

@@ -13,17 +13,17 @@ theorem ratio_toll70 {kind:TerminalSiteKind} {s:TerminalPointNumbers} {db dp dt 
     s.secondNumerator s.leading s.secondDenominator u n D)
   (bz:kind=.zero → b=0) (dbn:0≤db)
   (tw:(s.finalSource+u)%4 ≤ 1) (yl: -2*((s.finalSource+u)%2) ≤ y)
-  (ny:u=0 → 0<n → 0<s.secondNumerator → n-n%2 ≤ D ∧ D-8 ≤ y ∧
-    (s.secondNumerator-2*s.finalSource ≤ y ∨ 2*D-s.secondNumerator+2*s.finalSource ≤ y))
+  (ny:u=0 → 0<n → 0<s.secondNumerator → n-n%2 ≤ D∧D-8 ≤ y∧
+    (s.secondNumerator-2*s.finalSource ≤ y∨2*D-s.secondNumerator+2*s.finalSource ≤ y))
   (no:0<s.secondNumerator → kind.lowAllowance≤s.finalSource)
   (mid:Middle69 kind.lowAllowance kind.threeCredit s.determinantRoot
     (2*s.terminalDenominator+s.finalSource) s.finalSource (s.secondNumerator-s.firstDirection)
     s.secondNumerator s.leading)
-  (strong:∀ c:ℤ, 4*c≤s.leading → 2*c≤s.middle+kind.lowAllowance →
+  (strong:∀ c:ℤ,4*c≤s.leading → 2*c≤s.middle+kind.lowAllowance →
     0<s.secondNumerator → 2*s.terminalDenominator+s.finalSource+kind.lowAllowance<2*s.secondNumerator+3*c →
     s.secondNumerator-s.firstDirection+(2*s.terminalDenominator+s.finalSource)<s.leading+2*s.secondNumerator →
-    u=0 ∧ 0<n ∧ (s.leading+2*s.secondNumerator-(s.secondNumerator-s.firstDirection)-
-      (2*s.terminalDenominator+s.finalSource)≤n ∨
+    u=0∧0<n∧(s.leading+2*s.secondNumerator-(s.secondNumerator-s.firstDirection)-
+      (2*s.terminalDenominator+s.finalSource)≤n∨
       2*s.secondNumerator+3*c-(2*s.terminalDenominator+s.finalSource)-kind.lowAllowance≤2*n)) :
   let k:=s.determinantRoot
   let e:=s.finalSource
@@ -32,7 +32,7 @@ theorem ratio_toll70 {kind:TerminalSiteKind} {s:TerminalPointNumbers} {db dp dt 
   let w:=g-s.firstDirection
   let i:=kind.lowAllowance
   let v:=kind.threeCredit
-  8700*db+4850*dp ≤ 3002*k+1925*r-751*e-847*w-2088*g+6000*i-956*b-5999*v+1174*D+914*y ∧
+  8700*db+4850*dp ≤ 3002*k+1925*r-751*e-847*w-2088*g+6000*i-956*b-5999*v+1174*D+914*y∧
   0 ≤ 2125*k+2119*r-2114*e-1311*w-1064*g+3474*i-25*b-1509*v+5*D+1060*y:=by
  have ki:=ft.st.k
  have si:=ft.st.so

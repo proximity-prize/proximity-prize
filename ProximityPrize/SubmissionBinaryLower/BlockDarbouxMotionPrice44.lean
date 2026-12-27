@@ -21,7 +21,7 @@ theorem fourRatio60 {n:ℕ} (u:E→ E) (an:A≠0)
   (root:∀ a:K[X],a.derivative=0 → ∃ z,a=z^2)
   (ay:skewY A B=0) (ax:skewX A B=0) (s:Finset E)
   (byZ:∀y∈s,V(y) B=V(y) A*(u y)^2) :
-  ∃ C F:BiPoly K,C≠0∧C.natDegree≤ n∧F.natDegree≤ n ∧
+  ∃ C F:BiPoly K,C≠0∧C.natDegree≤ n∧F.natDegree≤ n∧
     ∀y∈s,V(y) F=V(y) C*(u y):=by
  obtain ⟨B',A',c,rel,rfl,rfl⟩:=UniqueFactorizationMonoid.exists_reduced_factors' B A an
  have ca:=mul_ne_zero_iff.mp an
@@ -48,7 +48,7 @@ theorem fourRatio60 {n:ℕ} (u:E→ E) (an:A≠0)
 include N in
 theorem fourthCompat60 (p:Plane51 h f) (y:E) (dy:V(y) f=V(y) h*d.d1 y)
   (byZ:V(y) B=V(y) A*Z h d y^4):
-  V(y) (h*skewX A B+f*skewY A B)=0 ∧
+  V(y) (h*skewX A B+f*skewY A B)=0∧
   V(y) (h*(B*J51 h f A-A*J51 h f B))=V(y) (skewY A B)*Z h d y:=by
  constructor
  ·have eq:h*skewX A B+f*skewY A B=A*D51 h f B-B*D51 h f A:=by
@@ -75,7 +75,7 @@ theorem fourthDrop60 (p:Plane51 h f) (hn:h≠0)
  by_cases sy:skewY A B=0
  ·have sx:skewX A B=0:=by
    apply (mul_eq_zero.mp _).resolve_left hn
-   have bd:(skewX A B).natDegree≤496 :=
+   have bd:(skewX A B).natDegree≤496:=
     ds ((dm ac ((degdx B).trans bc)).trans (by decide))
       ((dm bc ((degdx A).trans ac)).trans (by decide))
    apply sep ((dm hm bd).trans_lt (by omega:501<s.card))
@@ -99,7 +99,7 @@ theorem fourthDrop60 (p:Plane51 h f) (hn:h≠0)
 include N in
 theorem eightCompat61 (p:Plane51 h f) (y:E) (dy:V(y) f=V(y) h*d.d1 y)
   (byZ:V(y) B=V(y) A*Z h d y^8):
-  V(y) (h*skewX A B+f*skewY A B)=0 ∧
+  V(y) (h*skewX A B+f*skewY A B)=0∧
   V(y) (h*(B*J51 h f A-A*J51 h f B))=V(y) (skewY A B)*Z h d y:=by
  have p8:Z h d y^8=(Z h d y^2)^4:=by ring
  constructor
@@ -127,7 +127,7 @@ theorem eightDrop61 (p:Plane51 h f) (hn:h≠0)
  by_cases sy:skewY A B=0
  ·have sx:skewX A B=0:=by
    apply (mul_eq_zero.mp _).resolve_left hn
-   have bd:(skewX A B).natDegree≤248 :=
+   have bd:(skewX A B).natDegree≤248:=
     ds ((dm ac ((degdx B).trans bc)).trans (by decide))
       ((dm bc ((degdx A).trans ac)).trans (by decide))
    apply sep ((dm hm bd).trans_lt (by omega:253<s.card))
@@ -150,7 +150,6 @@ theorem eightDrop61 (p:Plane51 h f) (hn:h≠0)
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Sections51
 end
 end UnitQuarticDrop60
-
 section UnitQuarticRank60
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
@@ -240,7 +239,6 @@ theorem quarticRank60 (p:Plane51 h f) (hn:h≠0)
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Sections51
 end
 end UnitQuarticRank60
-
 section UnitQuarticExtract60
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
@@ -284,7 +282,6 @@ theorem extractFive60 (p:Plane51 h f) (hn:h≠0)
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Sections51
 end
 end UnitQuarticExtract60
-
 section UnitBlockDarbouxSharpCC51
 local notation (priority := high) "X" => Polynomial.X
 section
@@ -346,7 +343,7 @@ theorem bendRoot {c:K[X]} (sz:X^3∣c)
 end Stamp
 section
 def Stamp.hit (s:Stamp K) (h f H:BiPoly K) (d:Hasse E) (y:E):=
- high s.depth (y-φ s.P)∧high (2*s.r) (V(y) (R51 h f)+V(y) s.W) ∧
+ high s.depth (y-φ s.P)∧high (2*s.r) (V(y) (R51 h f)+V(y) s.W)∧
  high (2*s.t) (value51 h f d y+V(y) (H*R51 h f)+V(y) s.G)
 def altered (mode:Bool) (h:BiPoly K) (c:K[X]):=tiltAt mode h+(C c)^2
 namespace Patch
@@ -538,7 +535,7 @@ variable (q:Layout) (p:L→ₗ[K]K) (r m:K[X]) (a:q.space L)
 variable (y z:FractionRing K[X]) (h f:BiPoly K)
 def tallConstraints (q:Layout) (D:ℕ) (s:Fin 2→ℕ) (h f:BiPoly K) (r m b T₀ T₁:K[X]) (y z:E) (a:q.space K):=
  let F:=q.family h f r m
- Tall r b T₀ q.M q.M D (s 0) (F.out y z a) ∧
+ Tall r b T₀ q.M q.M D (s 0) (F.out y z a)∧
  Tall r b T₁ (q.M-24) (q.M-32) D (s 1) (F.four y a)
 variable (b T₀ T₁:K[X]) (D:ℕ) (s:Fin 2→ℕ)
 theorem tallDescent (rn:r≠0)
@@ -690,7 +687,6 @@ end
 end ProximityPrize.SubmissionBinaryLower.Darboux51
 end
 end UnitBlockDarbouxSharpCC51
-
 section UnitBlockDarbouxMotionPrice44
 local notation (priority := high) "X" => Polynomial.X
 section
@@ -771,11 +767,11 @@ structure Funds44 (t b z ix:ℕ):Prop where
  room65:4*b+17*z+13*ix+191500≤t
 def Offer44 (t b z ix δ S T c cut:ℕ):Prop:=
  ∃ (q:Layout) (k:ℕ),
-  q.ws=1048575+b+2*z+ix∧q.D=b+z ∧
-  q.R=q.ws+(4*1048575+t+δ+4*z)∧q.W=q.ws+3*(4*1048575+t+δ+4*z)-2 ∧
-  q.M=70∧q.ceiling≤124∧q.col 1≤69∧q.col 2≤14 ∧
-  0< k∧2*q.L+12*q.D<2*S+100*z+64*cut ∧
-  2*q.L+12*q.D<2*(k+(S-4*T))+4*(q.W+3*q.D)+100*z ∧
+  q.ws=1048575+b+2*z+ix∧q.D=b+z∧
+  q.R=q.ws+(4*1048575+t+δ+4*z)∧q.W=q.ws+3*(4*1048575+t+δ+4*z)-2∧
+  q.M=70∧q.ceiling≤124∧q.col 1≤69∧q.col 2≤14∧
+  0< k∧2*q.L+12*q.D<2*S+100*z+64*cut∧
+  2*q.L+12*q.D<2*(k+(S-4*T))+4*(q.W+3*q.D)+100*z∧
   13*k+c+4367*z<q.count
 namespace Funds44
 variable {t b z ix δ S T c₀ c₁ E:ℕ}
@@ -889,8 +885,6 @@ private theorem positive (f:Funds44 t b z ix) (de:δ≤4*ix+2) (tr:6911540+2*t�
  rcases f with ⟨ta,tb,bb,zz,ii,bz,cost65⟩
  unfold amt W
  omega
--- Spend the extra 32 orders once on the length. Raising k by the same
--- amount keeps the second inequality valid even without any new credit there.
 private theorem offer {c cut:ℕ} (f:Funds44 t b z ix) (de:δ≤4*ix+2)
   (s:63095600+8*t≤ S+213000)
   (tr:6911540+2*t≤ T+213000)
@@ -900,7 +894,7 @@ private theorem offer {c cut:ℕ} (f:Funds44 t b z ix) (de:δ≤4*ix+2)
  obtain ⟨ht,hc,hd⟩:=dim f de s₁
  have hk:=positive f de tr tight
  refine ⟨lay f de s₁,2*amt t b z ix δ T+32*cut,rfl,rfl,rfl,?_,rfl,ht,hc,hd,
-  by omega, ?_, ?_, ?_⟩
+  by omega,?_,?_,?_⟩
  ·change W t b z ix δ=ws b z ix+3*(4*1048575+t+δ+4*z)-2
   unfold W ws
   omega
@@ -923,8 +917,6 @@ theorem scheme52_intro {t b z ix δ S T E cut c₀ c₁ bonus:ℕ}
   (cost:2*(13*c₀+12*c₁)+25*(15635301307+13826*b+17271*z+1177*t+1177*δ+10203*ix)+4848*(7293540+2*E) <
    25*(404*S+52*(13631473+b+14*z+ix+3*t+3*δ+3*(b+z)))+2248*T+341184*cut+302400*bonus):
   scheme52 t b z ix δ S T E cut c₀ c₁ bonus:=cost
-/-- With six copies of the residual degree in the second plan, each
-    cancelled degree supplies eight additional units to the second offer. -/
 theorem offers {cut bonus:ℕ} (f:Funds44 t b z ix) (de:δ≤4*ix+2) (e:E+3*1477060=4*1048575+t+45880)
   {Debt:ℕ} (s:64623600+8*E≤ S+Debt) (sd:Debt≤113100) (tr:7293540+2*E+Debt≤ T+213000)
   (tight:13631475+4*b+17*z+ix+3*t+3*δ≤2*T)
@@ -963,7 +955,7 @@ variable {M:Type} [AddCommGroup M] [Module K M] [FiniteDimensional K M]
 open Block
 variable {s:Finset (FractionRing K[X])} {n m k j i l:ℕ}
 theorem Recovered.clean (z:Recovered d h f B g n s):
-  ∃T:Finset E,T⊆s∧s.card≤ T.card+n+g.natDegree ∧
+  ∃T:Finset E,T⊆s∧s.card≤ T.card+n+g.natDegree∧
    ∀y∈T,V(y) g≠0∧V(y) B=(V(y) g)^2*(V(y) h)^3*d.d2 y:=by
   obtain ⟨c,cn,cd,e⟩:=z.track
   let T:=s.filter (fun y=>V(y) (c*g)≠0)

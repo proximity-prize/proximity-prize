@@ -16,33 +16,30 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "E" => FractionRing K[X]
 local notation "ext" => extend (algebraMap K L)
-/-- For the fourth-root case we only need sites with a linear residual fibre. -/
 noncomputable def narrowSites65 (D:KerD45Data):Finset BinaryIRSProfile.Index:=
- Finset.univ.filter fun i => D.k i=2 ∧ D.f1.map (evalRingHom (BinaryIRSProfile.domain i))=0 ∧
-  ((D.f0.map (evalRingHom (BinaryIRSProfile.domain i))).coeff 3=0 ∨
+ Finset.univ.filter fun i => D.k i=2∧D.f1.map (evalRingHom (BinaryIRSProfile.domain i))=0∧
+  ((D.f0.map (evalRingHom (BinaryIRSProfile.domain i))).coeff 3=0∨
    (D.f0.map (evalRingHom (BinaryIRSProfile.domain i))).coeff 5=0)
 noncomputable def pureFive72 (D:KerD45Data):Finset BinaryIRSProfile.Index:=
- Finset.univ.filter fun i => D.k i=2 ∧ D.f1.map (evalRingHom (BinaryIRSProfile.domain i))=0 ∧
-  ((D.f0.map (evalRingHom (BinaryIRSProfile.domain i))).coeff 3=0 ∨ (D.f0.map (evalRingHom (BinaryIRSProfile.domain i))).coeff 5=0) ∧
+ Finset.univ.filter fun i => D.k i=2∧D.f1.map (evalRingHom (BinaryIRSProfile.domain i))=0∧
+  ((D.f0.map (evalRingHom (BinaryIRSProfile.domain i))).coeff 3=0∨(D.f0.map (evalRingHom (BinaryIRSProfile.domain i))).coeff 5=0)∧
   (taylor (D.y i) (D.f0.map (evalRingHom (BinaryIRSProfile.domain i)))).coeff 4=0
 noncomputable def narrowOne71 (D:KerD45Data):Finset BinaryIRSProfile.Index:=
- Finset.univ.filter fun i => D.k i=1 ∧ D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∧
-  (D.f1.map (evalRingHom (BinaryIRSProfile.domain i))).natDegree<4 ∧
+ Finset.univ.filter fun i => D.k i=1∧D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0∧
+  (D.f1.map (evalRingHom (BinaryIRSProfile.domain i))).natDegree<4∧
   (D.f0.map (evalRingHom (BinaryIRSProfile.domain i))).coeff 5=0
-/-- Credit at roots of the second numerator. The same credit is paid
-by the fifth-level ratio estimate and retained in the comparison of two fibres. -/
-def spare71 (i v r w g:ℤ):ℤ :=
+def spare71 (i v r w g:ℤ):ℤ:=
  if g=0 then 0 else max 0 (2*r-w+2*i-4*v)
 noncomputable def credit71 {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
   (A:NativeAlphaData s p q R T)
-  (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q) (x:L):ℤ :=
+  (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q) (x:L):ℤ:=
  spare71 (squarePolarAllowance D x) (alphaThreeCredit D x)
     (2*ord x (ext (A.terminalD B))+ord x (ext (A.terminalY B)))
     (ord x (ext (planeMap (A.secondG B)))-ord x (ext R))
     (ord x (ext (planeMap (A.secondG B))))
 noncomputable def total71 {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
   (A:NativeAlphaData s p q R T)
-  (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q) : ℤ :=
+  (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q) : ℤ:=
  ∑ x∈terminalSupport (ext (planeMap (A.secondG B))),credit71 A B x
 theorem sum_credit71 {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
   (A:NativeAlphaData s p q R T)
@@ -58,7 +55,6 @@ theorem sum_credit71 {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
  have e0:ord x g=0:=by omega
  unfold credit71 spare71
  exact if_pos e0
-
 noncomputable def terminalCoordinates {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
   (A:NativeAlphaData s p q R T)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
@@ -70,7 +66,7 @@ noncomputable def terminalCoordinates {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X
  | 4 => D.n0
  | 5 => D.n1
  | 6 => D.n3
- | 7 => (Finset.univ.filter fun i:BinaryIRSProfile.Index => D.k i=2 ∧
+ | 7 => (Finset.univ.filter fun i:BinaryIRSProfile.Index => D.k i=2∧
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))=0).card
  | 8 => ((D.gj 2).natDegree:ℤ)
  | 9 => (((D.gj 1).natDegree:ℤ)-2097152:ℤ)
@@ -90,7 +86,7 @@ noncomputable def terminalCoordinates {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X
  | 24 => (pureFive72 D).card
  | 25 => (Outer72.spots D).card
  | _ => 0
-noncomputable def terminalCost {D:KerD45Data} (s:KerD45Syzygy D) (p q r:K[X]):E :=
+noncomputable def terminalCost {D:KerD45Data} (s:KerD45Syzygy D) (p q r:K[X]):E:=
  (nativeShiftedQuotient s q r*nativeDeterminantValue p q r)⁻¹
 structure TerminalHighDegrees (x:ℕ→ℚ) (g d k cost v s y:ℤ):Prop where
  degree_G:(g:ℚ)=524288+(x 18-x 19)/2
@@ -206,7 +202,7 @@ structure NativeInputs (A:NativeAlphaData s p q R T) (r:K[X]):Prop where
   (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4
  width:D.W_F+1-5*wY+2*(D.n0+D.n1)<520856
  cap:∀ i,D.k i≤3
- primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+ primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0∨
   D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0
 theorem one_le_allowance (x:L) :
   orderOneCredit D x ≤ squarePolarAllowance D x:=by
@@ -228,7 +224,7 @@ theorem arithmetic_site (data:A.TerminalData B r) (input:NativeInputs A r)
  obtain ⟨_,hi,hv⟩:=atSite.site_values
  have one:=one_le_allowance (D:=D) x
  rw[hi] at one
- have one0:0≤orderOneCredit D x:=by unfold orderOneCredit; split<;>decide
+ have one0:0≤orderOneCredit D x:=by unfold orderOneCredit;split<;>decide
  have hs:=data.S_order_lower A B input.p0 input.bn input.qn input.p2 input.q2 input.r2
   input.Tn input.norm input.cap input.primitive x
  rw[hi,hv] at hs
@@ -251,7 +247,7 @@ theorem arithmetic_site (data:A.TerminalData B r) (input:NativeInputs A r)
    have i1:kind.lowAllowance≤1:=by omega
    have gp1:1≤n.secondNumerator:=by omega
    linarith only[hh,i1,gp1]
- refine ⟨by omega,one,one0,by omega,hie,by omega,by omega,by omega,rn,hk, ?_⟩
+ refine ⟨by omega,one,one0,by omega,hie,by omega,by omega,by omega,rn,hk,?_⟩
  have hS:=pr.S_eq
  have hK:=pr.det_eq
  omega
@@ -361,11 +357,11 @@ theorem native_degree_rows (data:A.TerminalData B r) (input:NativeInputs A r) :
   change (D.gj 1).natDegree≤ D.W_F+1-3145725 at e
   unfold h t
   omega
- have base0:terminalSmall.Predicate0 x:=by change (0:ℚ)≤ D.n0; positivity
- have base1:terminalSmall.Predicate1 x:=by change (0:ℚ)≤ D.n1; positivity
- have base2:terminalSmall.Predicate2 x:=by change (0:ℚ)≤ D.n3; positivity
- have base9:terminalSmall.Predicate9 x:=by change (a:ℚ)≤(t:ℚ); exact_mod_cast aCap
- have base10:terminalSmall.Predicate10 x:=by change (h:ℚ)+2≤(t:ℚ); exact_mod_cast hCap
+ have base0:terminalSmall.Predicate0 x:=by change (0:ℚ)≤ D.n0;positivity
+ have base1:terminalSmall.Predicate1 x:=by change (0:ℚ)≤ D.n1;positivity
+ have base2:terminalSmall.Predicate2 x:=by change (0:ℚ)≤ D.n3;positivity
+ have base9:terminalSmall.Predicate9 x:=by change (a:ℚ)≤(t:ℚ);exact_mod_cast aCap
+ have base10:terminalSmall.Predicate10 x:=by change (h:ℚ)+2≤(t:ℚ);exact_mod_cast hCap
  have base8:terminalSmall.Predicate8 x:=by
   change (0:ℚ)≤(ε:ℚ)
   exact_mod_cast (le_max_left (0:ℤ) (spatialDegree (planeValue s)-wY))
@@ -400,7 +396,7 @@ theorem native_degree_rows (data:A.TerminalData B r) (input:NativeInputs A r) :
  have base15:terminalSmall.Predicate15 x:=by
   change 2*(dp:ℚ)+(d₁:ℚ)+1≤(a:ℚ)+(h:ℚ)
   have b:=A.first_cross_degree bn Pn
-  have intH:2*dp+d₁+1≤ a+h:=by unfold a h dp d₁; linarith only[b]
+  have intH:2*dp+d₁+1≤ a+h:=by unfold a h dp d₁;linarith only[b]
   exact_mod_cast intH
  have base16:terminalSmall.Predicate16 x:=by
   change (e:ℚ)=2*(d₁:ℚ)+2*(dy:ℚ)+(dp:ℚ)+(-(fo:ℚ))+2*(ρ:ℚ)
@@ -416,7 +412,7 @@ theorem native_degree_rows (data:A.TerminalData B r) (input:NativeInputs A r) :
    2097176≤9*(t:ℚ)
   have b:=Int.cast_le (R:=ℚ).mpr (data.resultant_degree_cap p2 q2 r2)
   push_cast at b
-  have tQ:(t:ℚ)=(D.W_F:ℚ)-5242874:=by unfold t; push_cast; rfl
+  have tQ:(t:ℚ)=(D.W_F:ℚ)-5242874:=by unfold t;push_cast;rfl
   rw[tQ]
   have b':((D.gj 2).natDegree:ℚ)+(d₁:ℚ)-2*(d₂:ℚ)+4*(spatialDegree data.S:ℚ)+2097176≤9*((D.W_F:ℚ)-5242874):=b
   have aQ:(a:ℚ)=((D.gj 2).natDegree:ℚ):=Int.cast_natCast _
@@ -493,7 +489,7 @@ private theorem reduced_den_degree_le {F:Type*} [Field F] (a:F[X]) (an:a≠0) :
  have gn:g≠0:=by
   intro z
   exact an (by rwa [z,zero_dvd_iff] at ga)
- have eq:g*B6407ScaledShearPullback.denominator a=a :=
+ have eq:g*B6407ScaledShearPullback.denominator a=a:=
   EuclideanDomain.mul_div_cancel' gn ga
  exact natDegree_le_of_dvd ⟨g,eq.symm.trans (mul_comm _ _)⟩ an
 theorem reduced_leading_coordinate :
@@ -569,8 +565,8 @@ theorem local_wall1_III_6438 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
     ·linarith only[b0,bi,hc0,hshift,hw_le,hr0,hv0,hδ0,he0]
     ·have hr1:=he1 hδ0 he1'
      have hθ1:1≤n.wronskianOrder:=by
-      have:=pr.wronskian; have:=pr.first_numerator_nonneg
-      have:=pr.second_factor; omega
+      have:=pr.wronskian;have:=pr.first_numerator_nonneg
+      have:=pr.second_factor;omega
      by_cases h2w:2*w>r
      ·have hsg:=hshift_gt (by linarith only[b0,bi,h2w,hδ0])
       linarith only[b0,bi,hc0,hsg,hw_le,hr1,hθ1,hv0,hδ0,he1']
@@ -591,8 +587,8 @@ theorem local_wall1_III_6438 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
      ·linarith only[b0,bi,hc0,hshift,hwr,hv0,hδ0,he0]
      ·have hr1:=he1 hδ0 he1'
       have hθ1:1≤n.wronskianOrder:=by
-       have:=pr.wronskian; have:=pr.first_numerator_nonneg
-       have:=pr.source_lower; have:=pr.second_factor; omega
+       have:=pr.wronskian;have:=pr.first_numerator_nonneg
+       have:=pr.source_lower;have:=pr.second_factor;omega
       by_cases h2w:2*w>r
       ·have hsg:=hshift_gt (by linarith only[b0,bi,h2w,hδ0])
        linarith only[b0,bi,hc0,hsg,hwr,hr1,hθ1,hv0,hδ0,he1']
@@ -629,8 +625,8 @@ theorem local_wall1_III_6438 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
          rcases he01 with he0 | he1'
          ·linarith only[b0,bi,hGH,hH16,hc0,hw_eq,h2K,h10r8,ha_z,hv0,hδ0,he0]
          ·have hw_odd:w % 2=1:=by
-           have hrodd:r % 2=1:=by dsimp only[r]; omega
-           have hHev:H % 2=0:=by obtain ⟨q,hq⟩:=hH16d; omega
+           have hrodd:r % 2=1:=by dsimp only[r];omega
+           have hHev:H % 2=0:=by obtain ⟨q,hq⟩:=hH16d;omega
            have:w=2*H-r:=by linarith only[b0,bi,hw_eq,hGH,ha_z]
            omega
           have h2Ko:=h2K_odd hδ0 hw_odd
@@ -647,20 +643,20 @@ theorem local_wall1_III_6438 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
        linarith only[b0,bi,hHb6,hb_eq,hz0]
       let t:=3*r-2*H
       have ht_lo:n.leading-δ+4*v≤t:=by
-       dsimp only[t]; linarith only[b0,bi,hw_2r,hw_eq,hGH]
+       dsimp only[t];linarith only[b0,bi,hw_2r,hw_eq,hGH]
       have h5a:5*n.leading≤3*t-2*e+5*δ+2:=by
-       dsimp only[t]; linarith only[b0,bi,h5w,hw_eq,hGH]
+       dsimp only[t];linarith only[b0,bi,h5w,hw_eq,hGH]
       have ht_ne0:t % 3≠0:=sub_mul_three_mod_three_ne_zero r H hH3
       have hIII_t:25*t-40*n.leading-5*e≤20*K+15*r-20*w-5*e:=by
-       dsimp only[t]; linarith only[b0,bi,h4K6,hw_eq,hGH]
+       dsimp only[t];linarith only[b0,bi,h4K6,hw_eq,hGH]
       rcases hv01 with hv0 | hv1'
       ·rcases hδ01 with hδ0 | hδ1
        ·by_cases ht16:16≤t
         ·linarith only[b0,bi,hc0,hIII_t,h5a,ht16,hv0,hδ0,he_ge0,he_le1]
         ·rcases he01 with he0 | he1'
          ·have htev:t % 2=0:=by
-           have hrev:r % 2=0:=by dsimp only[r]; omega
-           have hHev:H % 2=0:=by obtain ⟨q,hq⟩:=hH16d; omega
+           have hrev:r % 2=0:=by dsimp only[r];omega
+           have hHev:H % 2=0:=by obtain ⟨q,hq⟩:=hH16d;omega
            have:(3*r-2*H) % 2=0:=by omega
            exact this
           have ht_cases:t=2∨t=4∨t=8∨t=10∨t=14:=by omega
@@ -692,9 +688,9 @@ theorem local_wall1_III_6438 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
     ·have ⟨hc23,_⟩:=hG_2H hG2H
      let t:=3*r-2*G
      have ht_lo:n.leading-δ+4*v≤t:=by
-      dsimp[t]; linarith only[b0,bi,hw_2r,hw_eq]
+      dsimp[t];linarith only[b0,bi,hw_2r,hw_eq]
      have h5a:5*n.leading≤3*t-2*e+5*δ+2:=by
-      dsimp[t]; linarith only[b0,bi,h5w,hw_eq]
+      dsimp[t];linarith only[b0,bi,h5w,hw_eq]
      have par:(t-e)%2=0:=by
       dsimp[t,r,e]
       omega
@@ -720,7 +716,7 @@ open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators Classical
 set_option maxHeartbeats 800000
 set_option maxRecDepth 4000
-def Wall1RowIII6438 (degR zDen degK degU degY nLow nThree nOne:ℚ):Prop :=
+def Wall1RowIII6438 (degR zDen degK degU degY nLow nThree nOne:ℚ):Prop:=
  10*524288-10*degR+(15/2:ℚ)*zDen ≤
   5*degK+(15/2:ℚ)*degU-(15/8:ℚ)*degY+25*nLow-25*nThree-5*nOne
 private theorem third_round47 (i b v K d e w c:ℤ)
@@ -737,7 +733,7 @@ local notation "E" => FractionRing K[X]
 local notation "EL" => FractionRing L[X]
 local notation "jK" => (algebraMap K L)
 local notation "ext" => extend jK
-private lemma nzK_third38 (f:K[X]) (h:f≠0):planeMap f≠0 :=
+private lemma nzK_third38 (f:K[X]) (h:f≠0):planeMap f≠0:=
  (_root_.map_ne_zero_iff _ (IsFractionRing.injective K[X] E)).mpr h
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]} {R T:E}
 variable {A:NativeAlphaData s p q R T}
@@ -750,7 +746,7 @@ theorem native_terminal_wall1_III_global_6438
    (planeMap Ndom) ^ 3*R ^ 4+(planeMap Ndom) ^ 4*T ^ 4)
   (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<520856)
   (cap:∀ i,D.k i≤3)
-  (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+  (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
   (j:ℕ) (level:4≤j) (J e:K[X]) (Jn:J≠0) (en:e≠0) (df:(J*e).derivative≠0)
   (gPow:A.secondG B=J ^ (2 ^ j)) (dPow:B.den=e ^ (2 ^ j))
@@ -776,23 +772,23 @@ theorem native_terminal_wall1_III_global_6438
   (by rw[← cPow,z,zero_pow (by decide)])
  have ratioN:wall1NormalizedV A B j e C₄≠0:=div_ne_zero (mul_ne_zero zn (mul_ne_zero Dn Vn)) cn
  have rn:root≠0:=fun hz => ratioN (by rw[ratioPow,hz,zero_pow (by positivity)])
- have hb_even_all:∀ x:L,ord x root % 2=0 :=
+ have hb_even_all:∀ x:L,ord x root % 2=0:=
   (ratModel_root_relations root rn).2.2.2.2.2.1 hdr0
  let gV:=ext (planeMap (A.secondG B))
  let rV:=ext R
  let kV:=ext A.terminalK
  let dV:=ext (A.terminalD B)
  let yV:=ext (A.terminalY B)
- let sites:Finset L :=
+ let sites:Finset L:=
   ((terminalSupport gV ∪ terminalSupport rV) ∪ (terminalSupport kV ∪ terminalSupport dV)) ∪
   (terminalSupport yV ∪ (alphaThreeSites D ∪ orderOneSites D))
- have hsub_g:terminalSupport gV ⊆ sites:=by intro x hx; simp[sites,hx]
- have hsub_r:terminalSupport rV ⊆ sites:=by intro x hx; simp[sites,hx]
- have hsub_k:terminalSupport kV ⊆ sites:=by intro x hx; simp[sites,hx]
- have hsub_d:terminalSupport dV ⊆ sites:=by intro x hx; simp[sites,hx]
- have hsub_y:terminalSupport yV ⊆ sites:=by intro x hx; simp[sites,hx]
- have hsub_th:alphaThreeSites D ⊆ sites:=by intro x hx; simp[sites,hx]
- have hsub_o:orderOneSites D ⊆ sites:=by intro x hx; simp[sites,hx]
+ have hsub_g:terminalSupport gV ⊆ sites:=by intro x hx;simp[sites,hx]
+ have hsub_r:terminalSupport rV ⊆ sites:=by intro x hx;simp[sites,hx]
+ have hsub_k:terminalSupport kV ⊆ sites:=by intro x hx;simp[sites,hx]
+ have hsub_d:terminalSupport dV ⊆ sites:=by intro x hx;simp[sites,hx]
+ have hsub_y:terminalSupport yV ⊆ sites:=by intro x hx;simp[sites,hx]
+ have hsub_th:alphaThreeSites D ⊆ sites:=by intro x hx;simp[sites,hx]
+ have hsub_o:orderOneSites D ⊆ sites:=by intro x hx;simp[sites,hx]
  have hpoint:∀ x∈sites,
    50*alphaThreeCredit D x-50*squarePolarAllowance D x+10*orderOneCredit D x ≤
     20*ord x kV+15*(2*ord x dV+ord x yV) -
@@ -808,9 +804,9 @@ theorem native_terminal_wall1_III_global_6438
   dsimp only at hpowG hpowE
   rw[← gPow] at hpowG
   rw[← dPow] at hpowE
-  have hGdiv:H∣(data.pointNumbers x m).secondNumerator :=
+  have hGdiv:H∣(data.pointNumbers x m).secondNumerator:=
    Int.dvd_iff_emod_eq_zero.mpr hpowG.2.1
-  have hzdiv:H∣(data.pointNumbers x m).secondDenominator :=
+  have hzdiv:H∣(data.pointNumbers x m).secondDenominator:=
    Int.dvd_iff_emod_eq_zero.mpr hpowE.2.1
   have hc_eq:terminalDerivativeCharge j J x =
     (data.pointNumbers x m).secondNumerator-H*((data.pointNumbers x m).secondNumerator/H % 2):=by

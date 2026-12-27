@@ -33,7 +33,7 @@ theorem first_plane_degree_cap48 (A:NativeAlphaData s p q R T) {ix:ℕ} (H:JetRo
   let h:ℤ:=((D.gj 1).natDegree:ℤ)-2097152
   let φ:=spatialDegree (rationalOdd (nativeBetaCoefficient D))
   let ε:=max 0 (spatialDegree (planeValue s)-wY)
-  2*(dp+spatialDegree R)+ix≤2*dy+t-4 ∨
+  2*(dp+spatialDegree R)+ix≤2*dy+t-4∨
    4*(dp+spatialDegree R)+3*ix≤4*dy+2*(h+t-φ)-ε-7:=by
  let b:=planeMap (D.gj 1)
  let v:=planeValue s
@@ -86,7 +86,7 @@ theorem first_plane_degree_cap48 (A:NativeAlphaData s p q R T) {ix:ℕ} (H:JetRo
    spatialDegree_div (nz _ pN) (nz _ qn),spatialDegree_algebraMap,spatialDegree_algebraMap,spatialDegree_algebraMap] at d
   change 2*spatialDegree right+1≤((D.gj 1).natDegree:ℤ)+(p.natDegree-q.natDegree:ℤ) at d
   omega
- have plane:(left≠0∧spatialDegree term≤ spatialDegree left) ∨
+ have plane:(left≠0∧spatialDegree term≤ spatialDegree left)∨
    (right≠0∧spatialDegree term≤ spatialDegree right):=by
   by_cases lz:left=0
   ·have rn:right≠0:=fun z=> termN (by rw[sum,lz,z,zero_add])

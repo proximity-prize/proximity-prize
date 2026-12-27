@@ -19,27 +19,25 @@ local notation "ext" => extend (algebraMap K L)
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]} {R T:E}
 variable {A:NativeAlphaData s p q R T}
 variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
-
 theorem spill73 {i r w g e q t m f c j b:ℤ}
     (h1:t=2*j+e) (h2:q=t+2*f) (h3:r=t+2*c) (h4:-i≤b)
     (h5:2*w-r≤max 0 (2*m-q)+2*i)
     (h6:f-i-(g-w)-(max 0 (q-(m+1)/2-b-i)+1)/2≤j+2*c)
     (hq:0≤q) (he:0≤e) (he1:e≤1) :
-    2*w≤r+2*i ∨ w+e≤r+g+i:=by
+    2*w≤r+2*i∨w+e≤r+g+i:=by
   by_cases hs:2*w≤r+2*i
   ·exact Or.inl hs
   right
   have hm:1≤m:=by omega
   have hp:(max 0 (q-(m+1)/2-b-i)+1)/2≤q/2:=by omega
   omega
-
 private theorem spill_local73 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
     (p:TerminalPointRows kind n) :
     let i:=kind.lowAllowance
     let g:=n.secondNumerator
     let r:=2*n.terminalDenominator+n.finalSource
     let w:=g-n.firstDirection
-    2*w≤r+2*i ∨ w+n.finalSource≤r+g+i:=by
+    2*w≤r+2*i∨w+n.finalSource≤r+g+i:=by
   intro i g r w
   have sr:r=n.firstCoefficient+2*n.crossPolynomial:=by
     have h:=p.second_factor
@@ -73,14 +71,13 @@ private theorem spill_local73 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
     rwa [eq]
   have src:=p.second_source_simple
   exact spill73 p.second_factor p.wronskian sr p.middle_lower shift fee nq (by omega) (by omega)
-
 theorem spill_at73 (data:A.TerminalData B r) (input:NativeInputs A r) (x:L) :
     let i:=squarePolarAllowance D x
     let e:=ord x (ext (A.terminalY B))
     let g:=ord x (ext (planeMap (A.secondG B)))
     let r:=2*ord x (ext (A.terminalD B))+e
     let w:=g-ord x (ext R)
-    2*w≤r+2*i ∨ w+e≤r+g+i:=by
+    2*w≤r+2*i∨w+e≤r+g+i:=by
   obtain ⟨kind,h⟩:=exists_terminalSiteAt D input.cap x
   obtain ⟨m,p⟩:=data.point_rows input.p0 input.bn input.qn input.p2 input.q2 input.r2
     input.Tn input.norm input.width input.cap input.primitive x h

@@ -28,7 +28,6 @@ theorem Mn:planeMap Ndom≠0:=nz _ (fun z => by
  have h:=locator_degree
  rw[z,natDegree_zero] at h
  omega)
-
 structure Data where
  a : E
  Q : E
@@ -51,7 +50,6 @@ structure Data where
  rel : u=o*R^2+Q*T^2
  key : Q*u=k+lam*a^2*R^4
  od : rationalDerivative o=0
-
 namespace Data
 variable (d:Data)
 noncomputable def P:E:=d.k*d.T
@@ -59,17 +57,14 @@ noncomputable def V:E:=d.k*d.u
 noncomputable def den:E:=d.P^2+d.o*d.R^2*d.V
 noncomputable def num:E:=d.o^2*d.V^4+d.lam*d.a^2*d.P^6
 noncomputable def aux:E:=d.k*d.o^2*d.V^2+d.lam*d.a^2*d.P^2*d.den
-
 theorem pn:d.P≠0:=mul_ne_zero d.kn d.tn
 theorem vn:d.V≠0:=mul_ne_zero d.kn d.un
-
 theorem pivot:d.V^2+d.lam*d.a^2*d.R^4*d.P^2=d.k*d.den:=by
  unfold den P V
  have e:=congrArg (·*d.u) d.rel
  have h:d.u^2=d.o*d.R^2*d.u+(d.k+d.lam*d.a^2*d.R^4)*d.T^2:=by
   rw[← d.key];linear_combination e
- linear_combination d.k^2*h + (d.k^2*d.lam*d.a^2*d.R^4*d.T^2)*CharTwo.two_eq_zero (R:=E)
-
+ linear_combination d.k^2*h+(d.k^2*d.lam*d.a^2*d.R^4*d.T^2)*CharTwo.two_eq_zero (R:=E)
 theorem cancel:d.num=d.aux*d.den:=by
  have h:=d.pivot
  unfold aux num
@@ -79,7 +74,6 @@ theorem cancel:d.num=d.aux*d.den:=by
     d.lam*d.a^2*d.P^2*(d.P^2+d.o*d.R^2*d.V)^2 by ring,add_pow_char _ _ 2]
  linear_combination -(d.o^2*d.V^2*d.lam*d.a^2*d.R^4*d.P^2)*CharTwo.two_eq_zero (R:=E)
 end Data
-
 theorem cost70 {a q o k u r t i l:ℤ}
   (lo:l=0∨l=1) (one:i=0∨i=1) (sub:i≤l)
   (ha:0≤a) (hq:0≤q) (ho:0≤o) (hk:-2*l≤k)
@@ -90,7 +84,7 @@ theorem cost70 {a q o k u r t i l:ℤ}
   (oq:min u (q+2*t)≤o+2*r)
   (qu:min k (2*a+4*r)≤q+u)
   (keep:a≤2*o+2) (eo:o%2=0):
-  2*i-16*l-(k+u)≤k+2*o+2*(k+u) ∧ 2*i-16*l-(k+u)≤2*a+4*(k+t) ∧
+  2*i-16*l-(k+u)≤k+2*o+2*(k+u)∧2*i-16*l-(k+u)≤2*a+4*(k+t)∧
   2*i-16*l-(k+u)≤2*a+2*(k+t)+o+2*r+(k+u):=by
  constructor
  ·by_cases x:-4*l≤k+u
@@ -98,7 +92,6 @@ theorem cost70 {a q o k u r t i l:ℤ}
   have h:a+2*r<0:=by omega
   by_cases g:k≤2*a+4*r <;> by_cases s:u≤q+2*t <;> omega
  constructor <;> omega
-
 theorem costThree72 {a q o k u r t i l:ℤ}
   (lo:l=0∨l=1) (one:i=0∨i=1) (sub:i≤l)
   (ha:0≤a) (hq:0≤q) (ho:0≤o) (hk:4-3*l≤k)
@@ -109,15 +102,14 @@ theorem costThree72 {a q o k u r t i l:ℤ}
   (oq:min u (q+2*t)≤o+2*r)
   (qu:min k (2*a+4*r)≤q+u)
   (keep:a≤2*o+2) (eo:o%2=0):
-  2*i-16*l+16-(k+u)≤k+2*o+2*(k+u) ∧ 2*i-16*l+16-(k+u)≤2*a+4*(k+t) ∧
-  2*i-16*l+16-(k+u)≤2*a+2*(k+t)+o+2*r+(k+u) :=by
+  2*i-16*l+16-(k+u)≤k+2*o+2*(k+u)∧2*i-16*l+16-(k+u)≤2*a+4*(k+t)∧
+  2*i-16*l+16-(k+u)≤2*a+2*(k+t)+o+2*r+(k+u):=by
  constructor
  ·by_cases x:4≤k+u
   ·omega
   have h:a+2*r<0:=by omega
   by_cases g:k≤2*a+4*r <;> by_cases s:u≤q+2*t <;> omega
  constructor <;> omega
-
 theorem halfParity72 {y a o v p r w i l:ℤ}
   (lo:l=0∨l=1) (one:i=0∨i=1) (sub:i≤l)
   (ha:0≤a) (ho:0≤o) (eo:o%2=0) (ev:v%2=0)
@@ -128,7 +120,7 @@ theorem halfParity72 {y a o v p r w i l:ℤ}
   (rel:o+2*v=a+3*p)
   (deg:w=2*a+3*r+p-v)
   (ww:min 0 (a+v-p)≤2*w) (dy:2*y=w+o) (we:w%2=0):
-  (y%2=0→3*i-2*(a-i)-2*(p+3*l)-2*(2*v+8*l+a-i)-6*(l-i)≤r) ∧
+  (y%2=0→3*i-2*(a-i)-2*(p+3*l)-2*(2*v+8*l+a-i)-6*(l-i)≤r)∧
   2*i-(a-i)-(p+3*l)-(2*v+8*l+a-i)-4*(l-i)≤y-y%2:=by
  have nonneg:0≤y:=by
   clear * - lo sub ha ho hv ww rel dy one
@@ -145,7 +137,7 @@ theorem halfParity72 {y a o v p r w i l:ℤ}
   constructor <;> omega
  have eq:l=1:=by omega
  subst l
- by_cases tight:a=1 ∧ v= -4
+ by_cases tight:a=1∧v= -4
  ·obtain ⟨rfl,rfl⟩:=tight
   have hh:=reg rfl rfl rfl
   clear * - hh ht ho rel deg dy nonneg we
@@ -162,7 +154,6 @@ theorem halfParity72 {y a o v p r w i l:ℤ}
   omega
  clear * - strong nonneg rr ha fj
  constructor <;> omega
-
 theorem parity70 {a o v p r w i l:ℤ}
   (lo:l=0∨l=1) (one:i=0∨i=1) (sub:i≤l)
   (ha:0≤a) (ho:0≤o) (eo:o%2=0) (ev:v%2=0)
@@ -173,7 +164,7 @@ theorem parity70 {a o v p r w i l:ℤ}
   (rel:o+2*v=a+3*p)
   (deg:w=2*a+3*r+p-v)
   (ww:min 0 (a+v-p)≤2*w):
-  (w%2=0→2*i-2*(l-i)-a-2*(p+3*l)≤r) ∧
+  (w%2=0→2*i-2*(l-i)-a-2*(p+3*l)≤r)∧
   4*i-(a-i)-2*(p+3*l)-(2*v+8*l+a-i)≤2*(w-w%2):=by
  rcases one with rfl|rfl
  ·constructor <;> omega
@@ -186,19 +177,15 @@ theorem parity70 {a o v p r w i l:ℤ}
    constructor <;> omega
   constructor <;> omega
  constructor <;> omega
-
 theorem en70 {z:E} (h:z≠0):ext z≠0:=(_root_.map_ne_zero ext).mpr h
-
 theorem oa (x:L) {a b c:G} (cn:c≠0) (eq:c=a+b):
  min (ord x a) (ord x b) ≤ ord x c:=by
  rw[eq] at cn ⊢
  exact general_ord_add_lower x cn (.inr le_rfl) (.inr le_rfl)
-
 theorem even70 (x:L) {z:E} (hn:z≠0) (hd:rationalDerivative z=0):
  ord x (ext z)%2=0:=by
  apply Companion32.flat_order (en70 hn)
  rw[rationalDerivative_extend,hd,map_zero]
-
 namespace Data
 variable (d:Data)
 noncomputable def atX (x:L) (v:E):ℤ:=ord x (ext v)
@@ -218,14 +205,12 @@ structure Site (d:Data) (x:L) (i l:ℤ):Prop where
  fj:2*max 0 (-(atX x d.a+2*atX x d.R))≤atX x d.a-atX x d.a%2+2*l
  v0:-4*l≤atX x d.V+max 0 (-(atX x d.a+2*atX x d.R))
  reg:i=1→atX x d.a=1→atX x d.V= -4→0≤atX x d.R
-
 theorem atV (x:L):atX x d.V=atX x d.k+atX x d.u:=by
  unfold V atX;rw[map_mul,ord_mul x (en70 d.kn) (en70 d.un)]
 theorem atP (x:L):atX x d.P=atX x d.k+atX x d.T:=by
  unfold P atX;rw[map_mul,ord_mul x (en70 d.kn) (en70 d.tn)]
-
 theorem bound (x:L) {i l:ℤ} (s:Site d x i l) (dn:d.den≠0) (hn:d.aux≠0)
-  (j:ℤ) (credit:j=0 ∨ j=1 ∧ 4-3*l≤atX x d.k ∧ 4-3*l≤atX x d.P ∧
+  (j:ℤ) (credit:j=0∨j=1∧4-3*l≤atX x d.k∧4-3*l≤atX x d.P∧
     4≤atX x d.V+max 0 (-(atX x d.a+2*atX x d.R))):
   2*i-16*l+16*j-atX x d.V≤atX x d.aux:=by
  have an:=en70 d.an;have kn:=en70 d.kn;have un:=en70 d.un
@@ -240,8 +225,8 @@ theorem bound (x:L) {i l:ℤ} (s:Site d x i l) (dn:d.den≠0) (hn:d.aux≠0)
  rw[ord_mul x qn un,ord_mul x (mul_ne_zero ln (pow_ne_zero _ an)) (pow_ne_zero _ rn),
     ord_pow x rn,ord_mul x ln (pow_ne_zero _ an),ord_pow x an,d.lo] at o2
  norm_num only [Nat.cast_ofNat,zero_add] at o1 o2
- have h : 2*i-16*l+16*j-((atX x d.k)+(atX x d.u))≤(atX x d.k)+2*(atX x d.o)+2*((atX x d.k)+(atX x d.u)) ∧ 2*i-16*l+16*j-((atX x d.k)+(atX x d.u))≤2*(atX x d.a)+4*((atX x d.k)+(atX x d.T)) ∧
-  2*i-16*l+16*j-((atX x d.k)+(atX x d.u))≤2*(atX x d.a)+2*((atX x d.k)+(atX x d.T))+(atX x d.o)+2*(atX x d.R)+((atX x d.k)+(atX x d.u)) :=by
+ have h : 2*i-16*l+16*j-((atX x d.k)+(atX x d.u))≤(atX x d.k)+2*(atX x d.o)+2*((atX x d.k)+(atX x d.u))∧2*i-16*l+16*j-((atX x d.k)+(atX x d.u))≤2*(atX x d.a)+4*((atX x d.k)+(atX x d.T))∧
+  2*i-16*l+16*j-((atX x d.k)+(atX x d.u))≤2*(atX x d.a)+2*((atX x d.k)+(atX x d.T))+(atX x d.o)+2*(atX x d.R)+((atX x d.k)+(atX x d.u)):=by
   rcases credit with h0|⟨h1,hk,hp,hv⟩
   ·rw[h0,mul_zero,add_zero]
    exact cost70 (u:=atX x d.u) (t:=atX x d.T) s.lo s.one s.sub s.ha s.hq s.ho s.hk s.ek
@@ -272,16 +257,14 @@ theorem bound (x:L) {i l:ℤ} (s:Site d x i l) (dn:d.den≠0) (hn:d.aux≠0)
 end Data
 namespace Data
 variable (d:Data)
-
 theorem sqeq (a b:E) (h:a^2+b^2=0):a=b:=by
  have f:(a+b)^2=0:=by rw[add_pow_char _ _ 2,h]
  have e:=eq_zero_of_pow_eq_zero f
  calc
   a=a+(b+b):=by rw[CharTwo.add_self_eq_zero,add_zero]
   _=b:=by rw[←add_assoc,e,zero_add]
-
 theorem spec (dn:d.den≠0) (nn:d.num=0) {g:E} (gl:g^2=d.lam):
-    d.o*d.V^2=g*d.a*d.P^3 ∧
+    d.o*d.V^2=g*d.a*d.P^3∧
     (d.lam*d.a^2*d.R^3*d.P/d.V)^2=d.Q*d.o+g*d.a*d.V/d.P:=by
  have r:d.o*d.V^2=g*d.a*d.P^3:=by
   apply sqeq
@@ -300,7 +283,7 @@ theorem spec (dn:d.den≠0) (nn:d.num=0) {g:E} (gl:g^2=d.lam):
  have eq:d.k*d.P^2=d.V^2+g*d.a*d.R^2*d.P*d.V:=by
   apply mul_right_cancel₀ (pow_ne_zero 2 d.pn)
   unfold den at cp
-  linear_combination -cp + (d.R^2*d.V)*r
+  linear_combination -cp+(d.R^2*d.V)*r
  let yy:=g*d.a*d.R^2
  have id:d.Q*d.V=d.k*(d.k+yy^2):=by
   unfold V yy
@@ -326,11 +309,10 @@ variable (d:Data)
 noncomputable def root:E:=d.lam*d.a^2*d.R^3*d.P/d.V
 theorem nzroot:d.root≠0:=div_ne_zero (mul_ne_zero (mul_ne_zero
  (mul_ne_zero d.ln (pow_ne_zero _ d.an)) (pow_ne_zero _ d.rn)) d.pn) d.vn
-
 theorem local_root (x:L) {i l:ℤ} (s:Site d x i l)
    (dn:d.den≠0) (nn:d.num=0) {g:E} (gl:g^2=d.lam):
-  atX x d.a%2≤atX x d.P+4*l ∧
-  (atX x d.root%2=0→2*i-2*(l-i)-atX x d.a-2*(atX x d.P+3*l)≤atX x d.R) ∧
+  atX x d.a%2≤atX x d.P+4*l∧
+  (atX x d.root%2=0→2*i-2*(l-i)-atX x d.a-2*(atX x d.P+3*l)≤atX x d.R)∧
   4*i-(atX x d.a-i)-2*(atX x d.P+3*l)-(2*atX x d.V+8*l+atX x d.a-i)≤
       2*(atX x d.root-atX x d.root%2):=by
  obtain ⟨r,eq⟩:=d.spec dn nn gl
@@ -370,12 +352,11 @@ theorem local_root (x:L) {i l:ℤ} (s:Site d x i l)
  clear * - ww hq ho
  unfold atX at *
  omega
-
 theorem root_bounds72 (x:L) {i l:ℤ} (s:Site d x i l)
    (dn:d.den≠0) (nn:d.num=0) {g:E} (gl:g^2=d.lam)
    (z:rationalDerivative d.root=0) {y₀:E} (yn:y₀≠0) (ys:d.root*d.o=y₀^2):
   (atX x y₀%2=0→3*i-2*(atX x d.a-i)-2*(atX x d.P+3*l)-
-    2*(2*atX x d.V+8*l+atX x d.a-i)-6*(l-i)≤atX x d.R) ∧
+    2*(2*atX x d.V+8*l+atX x d.a-i)-6*(l-i)≤atX x d.R)∧
   2*i-(atX x d.a-i)-(atX x d.P+3*l)-(2*atX x d.V+8*l+atX x d.a-i)-4*(l-i)≤
    atX x y₀-atX x y₀%2:=by
  obtain ⟨r,eq⟩:=d.spec dn nn gl
@@ -412,12 +393,10 @@ theorem root_bounds72 (x:L) {i l:ℤ} (s:Site d x i l)
  clear * - ww hq ho
  unfold atX at *
  omega
-
 theorem simple (x:L) {i l:ℤ} (s:Site d x i l)
    (dn:d.den≠0) (nn:d.num=0) {g:E} (gl:g^2=d.lam) (z:rationalDerivative d.root=0):
    2*i-2*(l-i)-atX x d.a-2*(atX x d.P+3*l)≤atX x d.R:=
  (d.local_root x s dn nn gl).2.1 (even70 x d.nzroot z)
-
 theorem ramified (x:L) {i l:ℤ} (s:Site d x i l)
    (dn:d.den≠0) (nn:d.num=0) {g:E} (gl:g^2=d.lam) (z:rationalDerivative d.root≠0):
    4*i-(atX x d.a-i)-2*(atX x d.P+3*l)-(2*atX x d.V+8*l+atX x d.a-i)≤
@@ -430,5 +409,4 @@ theorem ramified (x:L) {i l:ℤ} (s:Site d x i l)
  rw[rationalDerivative_extend]
  exact en70 z
 end Data
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Flat70

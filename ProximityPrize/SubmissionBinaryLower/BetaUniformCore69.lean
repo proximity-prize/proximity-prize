@@ -34,7 +34,7 @@ private theorem sum_mark (marked s:Finset F):
 set_option maxHeartbeats 1950000 in
 theorem impossible73 (M:F[X]) (δ L O E a A B:F[X]) (μ:F) (marked:Finset F)
   (an:A≠0) (bn:B≠0) (aa:a≠0) (en:E≠0) (mn:μ≠0)
-  (lin:∀n, (M).coeff n≠0 → ∃r:ℕ, n=2^r) (one:(M).coeff 1≠0)
+  (lin:∀n,(M).coeff n≠0 → ∃r:ℕ,n=2^r) (one:(M).coeff 1≠0)
   (pell:C μ*a*E=A^4+M*B^4)
   {t v T:ℤ}
   (cap:Caps t L.natDegree v δ.natDegree O.natDegree T E.natDegree)
@@ -43,7 +43,7 @@ theorem impossible73 (M:F[X]) (δ L O E a A B:F[X]) (μ:F) (marked:Finset F)
   (upper:4*(A.natDegree:ℤ)+3*T≤2*(δ.natDegree:ℤ)+4*((L.natDegree:ℤ)+O.natDegree)+4*t)
   (mark:Jet73.Band t L.natDegree marked.card v)
   (P:F[X]) (degP:(P.natDegree:ℤ)=v)
-  (triple:∀x:F,0<mult x P→ mult x P=1∧1≤mult x B ∧
+  (triple:∀x:F,0<mult x P→ mult x P=1∧1≤mult x B∧
    3+mult x O≤mult x E∧mult x (M)=1∧1≤mult x a)
   (sites: ∀ x:F,∃ h r y:ℤ,
    Site (mult x δ) h (mult x E) (mult x (M)) (mult x L)
@@ -56,7 +56,6 @@ theorem impossible73 (M:F[X]) (δ L O E a A B:F[X]) (μ:F) (marked:Finset F)
  have es:=sum_bound E s
  have ms:=sum_mark marked s
  have su:=sum_bound A s
-
  have ls:=sum_bound L s
  have tr (x:F):Site.Triple54 (mult x B) (mult x O) (mult x E) (mult x (M)) (mult x a) (mult x P):=
   (mult_nonneg x P).eq_or_lt.imp Eq.symm (triple x)
@@ -70,7 +69,6 @@ theorem impossible73 (M:F[X]) (δ L O E a A B:F[X]) (μ:F) (marked:Finset F)
   exact p.rem73 (tr x)
  have rem:=Finset.sum_le_sum remAux
  simp only[Finset.sum_add_distrib,← Finset.mul_sum,ds,os,ps,degP] at rem
-
  obtain ⟨small,nw,nk,final⟩:=Jet73.gate cap top upper mark (Int.natCast_nonneg _)
   (dom.trans su) (by linarith only [rem,es,ms,ls,su])
  let R:=C μ*a*E
@@ -100,7 +98,6 @@ theorem impossible73 (M:F[X]) (δ L O E a A B:F[X]) (μ:F) (marked:Finset F)
   specialize sdeg 1
   clear * - first small top1 sdeg rd
   omega
-
  have parity (x:F):=(Jet73.pair x an bn flat)
  have wn:hasseD 2 A B≠0:=by
   intro z
@@ -110,7 +107,6 @@ theorem impossible73 (M:F[X]) (δ L O E a A B:F[X]) (μ:F) (marked:Finset F)
   have wz:=Finset.sum_le_sum wzAux
   simp only[Finset.sum_add_distrib,← Finset.mul_sum,ds,os,ps,degP] at wz
   linarith only[wz,nw,su,es,ms,ls]
-
  let G:=B*R^2
  have gn:G≠0:=mul_ne_zero bn (pow_ne_zero 2 rn)
  have gf:(A*G).derivative=0:=Jet73.flat_prod R flat
@@ -144,7 +140,6 @@ theorem impossible73 (M:F[X]) (δ L O E a A B:F[X]) (μ:F) (marked:Finset F)
   exact p.knz73 (tr x) (pc x) (parity x) h
  have z4:=Finset.sum_le_sum z4Aux
  simp only[Finset.sum_add_distrib,← Finset.mul_sum,ds,os,ps,degP] at z4
-
  have bd2:=sum_bound (hasseD 2 A B) s
  have bd4:=sum_bound (Jet73.knot (C c^2) A G) s
  have dk:2*(Jet73.knot (C c^2) A G).natDegree≤2*A.natDegree+5*R.natDegree:=
@@ -153,7 +148,7 @@ theorem impossible73 (M:F[X]) (δ L O E a A B:F[X]) (μ:F) (marked:Finset F)
  have done:=final (by linarith only[adv,su,es,ls,ms]) (hasseD 2 A B).natDegree
   (Jet73.knot (C c^2) A G).natDegree (by omega) (by omega) (by linarith only[w2,bd2,su,es,ms,ls])
  linarith only[done,z4,bd4,su,es,ms,ls]
-theorem impossibleMap73 (i:K →+* F) (T₀:K[X]) (input:IsLinearized T₀ ∧ T₀.coeff 1≠0) (δ L O E a A B:F[X]) (μ:F) (marked:Finset F)
+theorem impossibleMap73 (i:K →+* F) (T₀:K[X]) (input:IsLinearized T₀∧T₀.coeff 1≠0) (δ L O E a A B:F[X]) (μ:F) (marked:Finset F)
   (an:A≠0) (bn:B≠0) (aa:a≠0) (en:E≠0) (mn:μ≠0)
   (pell:C μ*a*E=A^4+T₀.map i*B^4)
   {t v T:ℤ}
@@ -163,7 +158,7 @@ theorem impossibleMap73 (i:K →+* F) (T₀:K[X]) (input:IsLinearized T₀ ∧ T
   (upper:4*(A.natDegree:ℤ)+3*T≤2*(δ.natDegree:ℤ)+4*((L.natDegree:ℤ)+O.natDegree)+4*t)
   (mark:Jet73.Band t L.natDegree marked.card v)
   (P:F[X]) (degP:(P.natDegree:ℤ)=v)
-  (triple:∀x:F,0<mult x P→ mult x P=1∧1≤mult x B ∧
+  (triple:∀x:F,0<mult x P→ mult x P=1∧1≤mult x B∧
    3+mult x O≤mult x E∧mult x (T₀.map i)=1∧1≤mult x a)
   (sites: ∀ x:F,∃ h r y:ℤ,
    Site (mult x δ) h (mult x E) (mult x (T₀.map i)) (mult x L)
@@ -172,11 +167,8 @@ theorem impossibleMap73 (i:K →+* F) (T₀:K[X]) (input:IsLinearized T₀ ∧ T
  have base:=Jet73.moveLin i T₀ input
  exact impossible73 (T₀.map i) δ L O E a A B μ marked an bn aa en mn base.1 base.2
   pell cap top ad upper mark P degP triple sites
-
-/-- Use the identity for all prefix subspaces before setting k = 21.
-This keeps the large product defining the locator out of the reduction. -/
 theorem useNative73 (R:K[X] → Prop)
- (h:∀T₀:K[X],IsLinearized T₀ ∧ T₀.coeff 1≠0 → R T₀): R Ndom:=
+ (h:∀T₀:K[X],IsLinearized T₀∧T₀.coeff 1≠0 → R T₀): R Ndom:=
  by
   have g (k:ℕ) (hk:k≤21):R (subDomPoly k hk):=
    h _ (subDomPoly_linearized_and_coeff1 k hk)
@@ -192,11 +184,11 @@ def Route73 (i:K →+* F) (T₀:K[X]):Prop:=
   (upper:4*(A.natDegree:ℤ)+3*T≤2*(δ.natDegree:ℤ)+4*((L.natDegree:ℤ)+O.natDegree)+4*t)
   (mark:Jet73.Band t L.natDegree marked.card v)
   (P:F[X]) (degP:(P.natDegree:ℤ)=v)
-  (triple:∀x:F,0<mult x P→ mult x P=1∧1≤mult x B ∧
+  (triple:∀x:F,0<mult x P→ mult x P=1∧1≤mult x B∧
    3+mult x O≤mult x E∧mult x (T₀.map i)=1∧1≤mult x a)
   (sites: ∀ x:F,∃ h r y:ℤ,
    Site (mult x δ) h (mult x E) (mult x (T₀.map i)) (mult x L)
-    (mult x O) (mult x a) r (mult x A) (mult x B) y (if x∈marked then 1 else 0)), False
+    (mult x O) (mult x a) r (mult x A) (mult x B) y (if x∈marked then 1 else 0)),False
 theorem route73 (i:K →+* F) : Route73 i Ndom:=by
  apply useNative73 (Route73 i)
  intro T₀ u

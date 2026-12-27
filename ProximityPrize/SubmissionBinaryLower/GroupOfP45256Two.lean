@@ -12,33 +12,33 @@ variable {m b ν y z H G L h K r w a i:ℤ}
 theorem condenseP45 (tab:TableC47 m z b ν y) (lo:min 0 b≤ν) :
   TableC47 m z b (min 0 b) y:=by
  obtain ⟨a,b0,c,d⟩:=tab
- refine ⟨a,b0,fun h => ?_,fun h => by have:=d h; omega⟩
+ refine ⟨a,b0,fun h => ?_,fun h => by have:=d h;omega⟩
  obtain ⟨l,r,s,t,u,v,w,f,g,_⟩:=c h
  exact ⟨l,r,s,t,u,v,w,f,g,by omega⟩
 theorem pInfo45 (hm:1≤ m) (hb:0≤ b) (hn:0≤ν)
   (p:TableC47 m z b ν y):Info pSpec45 m b ν y z:=by
  obtain ⟨_,_,simple,multi⟩:=p
- have rest:2≤ m → -6+5*ν≤ y:=by intro h; have:=multi h; omega
+ have rest:2≤ m → -6+5*ν≤ y:=by intro h;have:=multi h;omega
  have floor : -15≤y:=by
   rcases eq_or_lt_of_le hm with h|h
-  ·have:=(simple h.symm).1; omega
-  ·have:=rest (by omega); omega
+  ·have:=(simple h.symm).1;omega
+  ·have:=rest (by omega);omega
  constructor<;>(try simp only[pSpec45])<;>try omega
  all_goals try exact Or.inl trivial
  all_goals
   intro h
   obtain ⟨h0,h1,h2,h3,h4,h5,h6,h7,h8,hZ⟩:=simple h
-  first | omega | (intro hh; exact ⟨h7 hh,trivial⟩)
-def ZeroP45 (H t L xT yT:ℤ):Prop :=
- (t=0∧0≤ L∧0≤ xT∧0≤ yT)∨(H≤4*t ∧ -9*(4*t)≤ yT)∨((4*t= -H∨4*t≤ -2*H)∧11*(4*t)≤ yT)
+  first | omega | (intro hh;exact ⟨h7 hh,trivial⟩)
+def ZeroP45 (H t L xT yT:ℤ):Prop:=
+ (t=0∧0≤ L∧0≤ xT∧0≤ yT)∨(H≤4*t∧-9*(4*t)≤ yT)∨((4*t= -H∨4*t≤ -2*H)∧11*(4*t)≤ yT)
 theorem zeroP45 (t:ℤ) (hH:16≤ H) (hz:0≤ z) (hd:H∣z) (hb:H*b=4*(z+t))
   (hL0:b%2=0 → 0≤L) (hh4:4∣b → 0≤ h)
   (p:TableC47 (0/H) (z/H) b (min 0 b) y):ZeroP45 H t L (H*h) (H*y):=by
  obtain ⟨s,rfl⟩:=hd
- have hn:0≤ s:=by by_contra! h; nlinarith
+ have hn:0≤ s:=by by_contra! h;nlinarith
  rw[Int.zero_ediv,Int.mul_ediv_cancel_left s (by omega:H≠0)] at p
  let v:=b-4*s
- have hv:H*v=4*t:=by unfold v; linarith
+ have hv:H*v=4*t:=by unfold v;linarith
  have big:min (-9*v) (11*v)≤y:=by
   by_cases h:s=0
   ·subst s
@@ -49,10 +49,10 @@ theorem zeroP45 (t:ℤ) (hH:16≤ H) (hz:0≤ z) (hd:H∣z) (hb:H*b=4*(z+t))
   unfold v
   omega
  rcases (show v=0∨1≤ v∨v≤ -1 by omega) with x|x|x
- ·have hb4:4∣b:=⟨s,by unfold v at x; omega⟩
+ ·have hb4:4∣b:=⟨s,by unfold v at x;omega⟩
   have hl:=hL0 (by omega)
   have hx:=hh4 hb4
-  have hy:0≤ y:=by rw[x] at big; norm_num at big; omega
+  have hy:0≤ y:=by rw[x] at big;norm_num at big;omega
   rw[x,mul_zero] at hv
   exact .inl ⟨by omega,hl,mul_nonneg (by omega) hx,mul_nonneg (by omega) hy⟩
  ·have big : -9*v≤ y:=by omega
@@ -60,17 +60,17 @@ theorem zeroP45 (t:ℤ) (hH:16≤ H) (hz:0≤ z) (hd:H∣z) (hb:H*b=4*(z+t))
  ·have big:11*v≤ y:=by omega
   have d:4*t= -H∨4*t≤ -2*H:=by
    by_cases vv:v= -1
-   ·left; rw[vv] at hv; omega
-   right; nlinarith only[hv,hH,(show v≤ -2 by omega)]
+   ·left;rw[vv] at hv;omega
+   right;nlinarith only[hv,hH,(show v≤ -2 by omega)]
   exact .inr (.inr ⟨d,by nlinarith only[hH,big,hv]⟩)
-def FarP45 (H t yT:ℤ):Prop :=
- (4*t≤ -H∧11*(4*t)-15*H≤ yT)∨(0≤4*t ∧ -15*H≤ yT)
+def FarP45 (H t yT:ℤ):Prop:=
+ (4*t≤ -H∧11*(4*t)-15*H≤ yT)∨(0≤4*t∧-15*H≤ yT)
 theorem farP45 {t:ℤ} (hH:16≤ H) (hb:H*b=4*t)
   (hm:1≤ m) (p:TableC47 m z b (min 0 b) y):FarP45 H t (H*y):=by
  have h : -15+11*min 0 b≤ y:=by
   rcases eq_or_lt_of_le hm with h|h
-  ·have:=(p.2.2.1 h.symm).1; omega
-  have:=p.2.2.2 (by omega); omega
+  ·have:=(p.2.2.1 h.symm).1;omega
+  have:=p.2.2.2 (by omega);omega
  by_cases hn:b≤ -1
  ·have hh : -15+11*b≤ y:=by omega
   exact .inl ⟨by nlinarith only[hH,hb,hn],by nlinarith only[hH,hb,hh]⟩
@@ -93,13 +93,13 @@ private theorem charge4 {H G c:ℤ} (hH:16≤H) (hd:H∣G)
   (hc:c=G-H*((G/H)%2)) (hg:4*H≤G):4*H ≤ c:=by
  obtain ⟨m,rfl⟩:=hd
  rw[Int.mul_ediv_cancel_left m (by omega:H≠0)] at hc
- have hp:4 ≤ m:=by by_contra! h; nlinarith only[h,hg,hH]
+ have hp:4 ≤ m:=by by_contra! h;nlinarith only[h,hg,hH]
  have mm:4 ≤ m-m%2:=by omega
  nlinarith only[mm,hH,hc]
 private theorem bucket15 {H b t:ℤ} (hH:16≤H) (ht:H*b=4*t)
   (le:4*t≤15*H):4*t≤14*H∨4*t=15*H:=by
  by_cases hb:b≤14
- ·left; nlinarith only[hb,hH,ht]
+ ·left;nlinarith only[hb,hH,ht]
  right
  nlinarith only[le,ht,hH,hb]
 private theorem zero_gap43 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
@@ -116,7 +116,7 @@ private theorem zero_gap43 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   have hh:kind.lowAllowance=0∨kind.lowAllowance=1:=by cases kind<;>decide
   rcases hh with h|h
   ·exact h
-  exact (by have:=src h; omega)
+  exact (by have:=src h;omega)
  have hc1:=pr.phi_eq
  have hl:=pr.loss
  have shift:=pr.shift_cap
@@ -149,9 +149,9 @@ structure ValidP45 (t:ℤ) (d:Spec) (P:Weight):Prop where
   r< w → w=2*G+a-r → w≤2*r+i-4*v → 5*w≤4*G+4*r-2*e+5*i+2 →
   (2*H≤ G → d.rest*H≤ yT) →
   (G=2*H → 4*(K-r+w)≤9*H∨(4*(K-r+w)=10*H∧0≤ L)∨11*H≤4*(K-r+w)) →
-  (G=3*H → (4*(K-r+w)≤15*H∧(4*(K-r+w)≤14*H∨4*(K-r+w)=15*H))∨(4*(K-r+w)=16*H∧0≤ L ∧ -H≤ xT)∨17*H≤4*(K-r+w)) →
+  (G=3*H → (4*(K-r+w)≤15*H∧(4*(K-r+w)≤14*H∨4*(K-r+w)=15*H))∨(4*(K-r+w)=16*H∧0≤ L∧-H≤ xT)∨17*H≤4*(K-r+w)) →
   (G=H → Main d H (K-r+w) L xT yT) →
-  (G=H → 7*H≤4*(K-r+w) → (4*(K-r+w)=7*H ∧ -9*H≤ yT)∨8*H≤4*(K-r+w)) →
+  (G=H → 7*H≤4*(K-r+w) → (4*(K-r+w)=7*H∧-9*H≤ yT)∨8*H≤4*(K-r+w)) →
   0≤ P.localPrice K r w G e c L xT yT z v i b e
 structure ValidP50 (t:ℤ) (d:Spec) (P:Weight) (Q:ℤ):Prop where
  zero:∀ {K r w e v i a H c L xT yT b z:ℤ},Point6435 K r w e v i a H 0 c L xT →
@@ -176,9 +176,9 @@ structure ValidP50 (t:ℤ) (d:Spec) (P:Weight) (Q:ℤ):Prop where
   r< w → w=2*G+a-r → w≤2*r+i-4*v → 5*w≤4*G+4*r-2*e+5*i+2 →
   (2*H≤ G → d.rest*H≤ yT) →
   (G=2*H → 4*(K-r+w)≤9*H∨(4*(K-r+w)=10*H∧0≤ L)∨11*H≤4*(K-r+w)) →
-  (G=3*H → (4*(K-r+w)≤15*H∧(4*(K-r+w)≤14*H∨4*(K-r+w)=15*H))∨(4*(K-r+w)=16*H∧0≤ L ∧ -H≤ xT)∨17*H≤4*(K-r+w)) →
+  (G=3*H → (4*(K-r+w)≤15*H∧(4*(K-r+w)≤14*H∨4*(K-r+w)=15*H))∨(4*(K-r+w)=16*H∧0≤ L∧-H≤ xT)∨17*H≤4*(K-r+w)) →
   (G=H → Main d H (K-r+w) L xT yT) →
-  (G=H → 7*H≤4*(K-r+w) → (4*(K-r+w)=7*H ∧ -9*H≤ yT)∨8*H≤4*(K-r+w)) →
+  (G=H → 7*H≤4*(K-r+w) → (4*(K-r+w)=7*H∧-9*H≤ yT)∨8*H≤4*(K-r+w)) →
   ∀ρ:ℤ,0≤ρ → 8*K-4*w-34-31*i≤ρ → 0≤ P.localPrice K r w G e c L xT yT z v i b e+Q*ρ
 theorem ValidP45.fee50 {t:ℤ} {d:Spec} {P:Weight} (v:ValidP45 t d P):ValidP50 t d P 0:=by
  refine ⟨?_,v.far,v.near,?_⟩
@@ -212,9 +212,9 @@ theorem Point39.applyP45 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   (G=H → 0<b → b % 4=1 → 0≤h) →
   FifthJet.Trial.TableC47 (G/H) (n.secondDenominator/H) b (min 0 b) S →
   (0<G → 0<n.leading+2*G-w-r → 0<G+n.firstDenominator-n.crossPolynomial →
-   b=0∧∃ ν:ℤ,0<ν ∧
-    4*min (n.leading+2*G-w-r) (G+n.firstDenominator-n.crossPolynomial)≤H*ν ∧
-    H*(ν-ν % 2)≤Λ∧ν-2≤h∧(4≤ν → 3≤h) ∧
+   b=0∧∃ ν:ℤ,0<ν∧
+    4*min (n.leading+2*G-w-r) (G+n.firstDenominator-n.crossPolynomial)≤H*ν∧
+    H*(ν-ν % 2)≤Λ∧ν-2≤h∧(4≤ν → 3≤h)∧
     FifthJet.Trial.TableC47 (G/H) (n.secondDenominator/H) b ν S) →
   ∀ρ:ℤ,0≤ρ → (8*K-4*w-34-31*δ≤ρ∧(P.C+20*Q≤P.B → 0<8*K-4*w-34-31*δ → 5*(8*K-4*w-34-31*δ)-40*r+66≤3*ρ)) →
   0≤P.score K r w G e c Λ (H*h) (H*V) n.secondDenominator v δ bc (if 0< G then e else 0) (H*S)+Q*ρ:=by
@@ -232,29 +232,29 @@ theorem Point39.applyP45 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
  obtain ⟨hc0,hGcase,hG2⟩:=charge_properties H G c hH pr.second_numerator_nonneg hGdiv hc
  obtain ⟨hr,_,hK,hs,hshift,he1,hi,hv,hv1,src⟩:=wall1_basic pr
  have he:e=0∨e=1:=pr.second_source_simple
- have hi':0≤δ:=by clear * - hi; omega
+ have hi':0≤δ:=by clear * - hi;omega
  have hz:0≤n.secondDenominator:=pr.second_denominator_nonneg
  have hX : -2*H≤H*h:=by nlinarith only[hH,hh]
  have hr0:0 ≤ r:=by
   by_cases h:n.secondNumerator=0
   ·exact (wall1_caseA_bounds pr h).2.1
-  have hgp:0<n.secondNumerator:=by have:=pr.second_numerator_nonneg; clear * - this h; omega
+  have hgp:0<n.secondNumerator:=by have:=pr.second_numerator_nonneg;clear * - this h;omega
   by_cases hd:n.secondNumerator≤n.crossPolynomial
   ·have:=(wall1_caseB_ge pr hgp hd).2.1
-   clear * - this hgp hi; omega
+   clear * - this hgp hi;omega
   exact (wall1_caseB_lt pr hgp (lt_of_not_ge hd)).2.2.1
  have hv':v+δ≤1:=by
   by_cases h:v=1
-  ·have:=(hv1 h).1; clear * - this h; omega
-  clear * - h hv hi; omega
- have q:Point6435 K r w e v δ n.leading H G c Λ (H*h) :=
-  ⟨hH,hc0,hL,hX,by clear * - he; omega,hi',by clear * - hv hv'; omega,hr0,pr.leading_nonneg,hK,hs,
+  ·have:=(hv1 h).1;clear * - this h;omega
+  clear * - h hv hi;omega
+ have q:Point6435 K r w e v δ n.leading H G c Λ (H*h):=
+  ⟨hH,hc0,hL,hX,by clear * - he;omega,hi',by clear * - hv hv';omega,hr0,pr.leading_nonneg,hK,hs,
    fun h => ⟨(hv1 h).2.1,(hv1 h).2.2.1,(hv1 h).2.2.2.1⟩,
    fun h => by
     rcases he with h'|h'
-    ·rw[h']; exact hr0
-    rw[h']; exact he1 h h',
-   by unfold r e; clear * - hj; omega⟩
+    ·rw[h'];exact hr0
+    rw[h'];exact he1 h h',
+   by unfold r e;clear * - hj;omega⟩
  have so':4*v-3*δ+bc≤2*K-w:=by
   unfold v δ K w
   linarith only[so,pr.S_eq,pr.det_eq]
@@ -272,10 +272,10 @@ theorem Point39.applyP45 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
    rw[h0] at hY
    simpa [e] using hY
   exact val.zero q range bc0 bci so' src0 hz hsp mod16 hw (zero_gap43 pr h0) hn (fun h => ⟨src3 h,hv3 h⟩) zz ρ qn qh
- have gp:0<G:=by clear * - hH hg; omega
+ have gp:0<G:=by clear * - hH hg;omega
  have zz:n.secondDenominator=0:=by rcases pr.coprime_second with h|h<;>clear * - h gp<;>omega
- have hgh:H≤G:=by clear * - hH hg; omega
- have mg:1≤ G/H:=(Int.le_ediv_iff_mul_le (by omega:0< H)).mpr (by rw[one_mul]; exact hgh)
+ have hgh:H≤G:=by clear * - hH hg;omega
+ have mg:1≤ G/H:=(Int.le_ediv_iff_mul_le (by omega:0< H)).mpr (by rw[one_mul];exact hgh)
  have hm:=charge37 hH hGdiv hc hgh
  rw[ite_eq_left gp]
  have he':=src gp
@@ -297,7 +297,7 @@ theorem Point39.applyP45 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
  obtain ⟨_,hθ,_,hLs,hv3⟩:=wall1_caseB_lt pr gp (lt_of_not_ge hcG)
  by_cases hLf:0<n.leading+2*G-w-r
  ·obtain ⟨hb0,ν,hν,hMin,hΛ,hx,hx4,two⟩:=hnear gp hLf hLs
-  have hkw:K=r-w:=by rw[hb0,zz] at hb; linarith only[hb]
+  have hkw:K=r-w:=by rw[hb0,zz] at hb;linarith only[hb]
   have h3w:3*w≤2*r+3*δ-4*v:=by
    rcases hv with h|h
    ·by_cases hgt:2*w>r+2*δ
@@ -314,14 +314,14 @@ theorem Point39.applyP45 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
    rw[h.1] at hMin
    right
    linarith only[pr.source_lower,pr.first_denominator_nonneg,hr,hMin]
-  have hhL:0≤Λ:=hL0 (by rw[hb0]; decide)
-  have hhX : -H≤H*h:=by nlinarith only[hH,hh4 (by rw[hb0]; exact dvd_zero 4)]
+  have hhL:0≤Λ:=hL0 (by rw[hb0];decide)
+  have hhX : -H≤H*h:=by nlinarith only[hH,hh4 (by rw[hb0];exact dvd_zero 4)]
   have haG:G=H∨(G=2*H∧c=G)∨(3*H≤ G∧2*G≤3*c):=by
    rcases hm with hs'|hs'|hs'|hs'
    ·exact .inl hs'
    ·exact .inr (.inl hs')
    ·exact .inr (.inr ⟨le_of_eq hs'.1.symm,hs'.2⟩)
-   ·exact .inr (.inr ⟨by clear * - hs' hH; omega,by clear * - hs' hH; omega⟩)
+   ·exact .inr (.inr ⟨by clear * - hs' hH;omega,by clear * - hs' hH;omega⟩)
   have nw:=nearCost hH hGdiv hg (pInfo45 mg (by omega) hν.le two) hb0 hν hwit hΛ hx hx4
   have src3:v=1 → e=1:=by
    intro hx
@@ -331,22 +331,22 @@ theorem Point39.applyP45 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
    exact hY
   exact add_nonneg (val.near q range bc0 bci so' he' hz haG hkw h3w ⟨h16,fun h => ⟨hv3 h,src3 h⟩⟩ hhL hhX nw) (mul_nonneg qp qn)
  by_cases hw:w ≤ r
- ·exact add_nonneg (far hw (Or.inr (by clear * - hLf; omega))) (mul_nonneg qp qn)
- obtain ⟨_,_,_,_,hcase⟩:=wall1_caseC_dichotomy pr (by clear * - hH hgh; omega) (lt_of_not_ge hw)
+ ·exact add_nonneg (far hw (Or.inr (by clear * - hLf;omega))) (mul_nonneg qp qn)
+ obtain ⟨_,_,_,_,hcase⟩:=wall1_caseC_dichotomy pr (by clear * - hH hgh;omega) (lt_of_not_ge hw)
  rcases hcase with ⟨hwr,_,h2r,_,h5,_⟩|bad
  ·have ht:H*b=4*(K-r+w):=by linarith only[zz,hb]
   have hw':r<w:=lt_of_not_ge hw
-  have ht0:0≤K-r+w:=by clear * - hw' hK hi; omega
+  have ht0:0≤K-r+w:=by clear * - hw' hK hi;omega
   have tm:=costMainMult37 hH ht hL0 hh4
-  have bt:0≤b:=by by_contra! h'; nlinarith only[ht,ht0,h',hH]
+  have bt:0≤b:=by by_contra! h';nlinarith only[ht,ht0,h',hH]
   have lp:=pInfo45 mg bt (by omega) fresh
   rw[min_eq_left bt] at lp
   have m2:2*H≤ G → spec.rest*H≤H*τ:=by
    intro mg
-   have mt:2≤G/H:=(Int.le_ediv_iff_mul_le (by clear * - hH; omega:0< H)).mpr mg
+   have mt:2≤G/H:=(Int.le_ediv_iff_mul_le (by clear * - hH;omega:0< H)).mpr mg
    nlinarith only[lp.mult mt bt,hH]
   have ch:G-H ≤ c:=by
-   have m0:(G/H)%2≤1:=by clear * - hH; omega
+   have m0:(G/H)%2≤1:=by clear * - hH;omega
    nlinarith only[hc,hH,m0]
   have hm':G=H∨(G=2*H∧c=G)∨(G=3*H∧2*G≤3*c)∨(4*H≤ G∧4*H≤ c∧G-H≤ c):=by
    rcases hm with hs'|hs'|hs'|hs'
@@ -358,10 +358,10 @@ theorem Point39.applyP45 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
    (fun _ => tm.2.imp (fun le => ⟨le,bucket15 hH ht le⟩) id)
    (fun hq => mainCost hH ht ht0 hL0 hh4 (hh1 hq) lp hq) ?_ ρ qn qh.1
   intro hq seven
-  have bg:7≤ b:=by by_contra! h'; nlinarith only[ht,h',hH,seven]
+  have bg:7≤ b:=by by_contra! h';nlinarith only[ht,h',hH,seven]
   rcases eq_or_lt_of_le bg with b7|b8
   ·have hp:G/H=1:=by rw[hq,Int.ediv_self (by omega:H≠0)]
    have py:=(fresh.2.2.1 hp).2.2.2.2.2.2.2.2.1 b7.symm
-   exact .inl ⟨by rw[←b7] at ht; omega,by nlinarith only[hH,py]⟩
+   exact .inl ⟨by rw[←b7] at ht;omega,by nlinarith only[hH,py]⟩
   exact .inr (by nlinarith only[ht,hH,show 8≤ b by omega])
  exact False.elim (hLf bad.2.2.2.2.2.1)

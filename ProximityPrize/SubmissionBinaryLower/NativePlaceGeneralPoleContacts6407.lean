@@ -18,11 +18,11 @@ local notation "I" => BinaryIRSProfile.Index
 local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
 local notation "J" => (algebraMap L[X] G)
-noncomputable def squarePolarLowNodes (D:KerD45Data):Finset L :=
+noncomputable def squarePolarLowNodes (D:KerD45Data):Finset L:=
  ((Finset.univ:Finset I).filter fun i => D.k i<2).map
   ⟨fun i => jK (BinaryIRSProfile.domain i),fun _ _ h =>
    BinaryIRSProfile.domain.injective ((jK).injective h)⟩
-noncomputable def squarePolarAllowance (D:KerD45Data) (x:L):ℤ :=
+noncomputable def squarePolarAllowance (D:KerD45Data) (x:L):ℤ:=
  if x∈squarePolarLowNodes D then 1 else 0
 theorem extended_polynomial_order (x:L) (p:K[X]) :
   ord x (ext (planeMap p))=((p.map jK).rootMultiplicity x:ℤ):=by
@@ -87,8 +87,8 @@ theorem squarePolarLowNodes_card (D:KerD45Data):(squarePolarLowNodes D).card=D.n
   have ho:=(Finset.mem_filter.mp io).2
   omega
  rw[eq,Finset.card_union_of_disjoint dis]
- have z0:z.card=D.n0:=by unfold n0; rfl
- have o1:o.card=D.n1:=by unfold n1; rfl
+ have z0:z.card=D.n0:=by unfold n0;rfl
+ have o1:o.card=D.n1:=by unfold n1;rfl
  rw[z0,o1]
 theorem sum_allowance_le (D:KerD45Data) (S:Finset L) :
   (∑ x∈S,squarePolarAllowance D x)≤((D.n0+D.n1:ℕ):ℤ):=by
@@ -192,7 +192,7 @@ set_option maxHeartbeats 3000000
 set_option maxRecDepth 6600
 variable {F:Type*} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "E" => FractionRing F[X]
-theorem general_ord_zero (x:F):ord x (0:E)=0 :=
+theorem general_ord_zero (x:F):ord x (0:E)=0:=
  square_polar_ord_zero x
 theorem general_derivative_zero:rationalDerivative (0:E)=0:=by
  rw[←map_zero (algebraMap F[X] E),rationalDerivative_algebraMap,derivative_zero,map_zero]
@@ -286,7 +286,7 @@ theorem general_pole_off_high (x:F) {a b p q r v M f O g R k U:E}
    rw[min_eq_right (by omega)]
    omega
  have fast (f:θ< m):2*m-θ-2*e≤ d:=by
-  have mp:0< m:=by change 0≤θ at q0; omega
+  have mp:0< m:=by change 0≤θ at q0;omega
   have vn':=vn mp
   have vo:=vord mp
   have jp:=general_ord_polar x qn vn' Mn an gn gu line (Or.inr (by
@@ -358,8 +358,8 @@ private theorem diagonal_coefficient_order (x:F) {a b q M f O lam:E}
  have oe:ord x (M*O^2)=1:=by
   rw[ord_mul x Mn (pow_ne_zero _ On),ord_pow x On,mO,o0]
   norm_num
- have qe:ord x (q^2)=2*ord x q:=by rw[ord_pow x qn]; rfl
- have lt:ord x (M*O^2)< ord x (q^2):=by rw[oe,qe]; omega
+ have qe:ord x (q^2)=2*ord x q:=by rw[ord_pow x qn];rfl
+ have lt:ord x (M*O^2)< ord x (q^2):=by rw[oe,qe];omega
  have z:=ord_add_of_lt x (mul_ne_zero Mn (pow_ne_zero _ On)) (pow_ne_zero _ qn) lt
  have zz:=z.2
  rw[←e,ord_mul x ln lFn,l0,zero_add,frep,ord_div x (mul_ne_zero an bn) Mn,
@@ -375,7 +375,7 @@ theorem general_pole_high (x:F) {a b p q r V M f O g R k U lam:E}
   (mO:ord x M=1) (a0:0≤ ord x a) (b1:1≤ ord x b)
   (q0:0≤ ord x q) (O0:0≤ ord x O) (r2:r=0∨2≤ ord x r)
   (pqr:V≠0 → ord x V≤0 →
-   (p=0∨3≤2*ord x p+ord x V)∧(1≤2*ord x q+ord x V) ∧
+   (p=0∨3≤2*ord x p+ord x V)∧(1≤2*ord x q+ord x V)∧
    (r=0∨5≤2*ord x r+ord x V)) :
   0≤ ord x (rationalDerivative (q*O)*U):=by
  let θ:=ord x q
@@ -395,7 +395,7 @@ theorem general_pole_high (x:F) {a b p q r V M f O g R k U lam:E}
    by_cases z:V=0
    ·exact Or.inl (by rw[z,zero_pow (by decide:(2:ℕ)≠0),mul_zero])
    rw[ord_mul x qn (pow_ne_zero _ z),ord_pow x z]
-   exact Or.inr (by have h:=e.resolve_left z; omega)
+   exact Or.inr (by have h:=e.resolve_left z;omega)
   have o:=general_ord_add_lower x n r2 qV
   rw[min_self,←quot,ord_mul x (pow_ne_zero _ Mn) Un,ord_pow x Mn,mO] at o
   have qz:0≤θ:=q0
@@ -405,15 +405,15 @@ theorem general_pole_high (x:F) {a b p q r V M f O g R k U lam:E}
  ·exact close (Or.inl z)
  by_cases o:1≤ ord x V
  ·exact close (Or.inr o)
- let m := -ord x V
+ let m:=-ord x V
  have vo:ord x V= -m:=by simp only[m,neg_neg]
- have m0:0≤ m:=by unfold m; omega
+ have m0:0≤ m:=by unfold m;omega
  obtain ⟨pp,qq,rr⟩:=pqr z (by omega)
  rw[vo] at pp qq rr
  change 1≤2*θ+ -m at qq
  have qv:q*V^2=0∨θ-2*m≤ ord x (q*V^2):=by
   rw[ord_mul x qn (pow_ne_zero _ z),ord_pow x z,vo]
-  exact Or.inr (by unfold θ; omega)
+  exact Or.inr (by unfold θ;omega)
  have h0:=general_ord_add_lower x n r2 qv
  rw[←quot,ord_mul x (pow_ne_zero _ Mn) Un,ord_pow x Mn,mO] at h0
  have hb:min 0 (θ-2*m-2)≤ h:=by
@@ -474,7 +474,7 @@ theorem general_pole_high (x:F) {a b p q r V M f O g R k U lam:E}
   have oeq:ord x O=0:=by omega
   by_cases even:θ%2=0
   ·omega
-  have la:=diagonal_coefficient_order x an bn qn Mn On ln mO oeq l0 (by change 1≤θ; omega) b1 qf frep
+  have la:=diagonal_coefficient_order x an bn qn Mn On ln mO oeq l0 (by change 1≤θ;omega) b1 qf frep
   have dominates:p=0∨ord x q+ord x V< ord x p:=by
    rw[vo]
    change p=0∨θ+ -m< ord x p
@@ -495,7 +495,7 @@ theorem general_pole_high_three (x:F) {a b p q r V M f O g R k U lam:E}
   (mO:ord x M=1) (a0:1≤ ord x a) (b1:1≤ ord x b)
   (q0:2≤ ord x q) (O0:1≤ ord x O) (r2:r=0∨4≤ ord x r)
   (pqr:V≠0 → ord x V≤0 →
-   (p=0∨7≤2*ord x p+ord x V)∧(5≤2*ord x q+ord x V) ∧
+   (p=0∨7≤2*ord x p+ord x V)∧(5≤2*ord x q+ord x V)∧
    (r=0∨9≤2*ord x r+ord x V)) :
   4≤ ord x (rationalDerivative (q*O)*U):=by
  let θ:=ord x q
@@ -515,7 +515,7 @@ theorem general_pole_high_three (x:F) {a b p q r V M f O g R k U lam:E}
    by_cases z:V=0
    ·exact Or.inl (by rw[z,zero_pow (by decide:(2:ℕ)≠0),mul_zero])
    rw[ord_mul x qn (pow_ne_zero _ z),ord_pow x z]
-   exact Or.inr (by have h:=e.resolve_left z; omega)
+   exact Or.inr (by have h:=e.resolve_left z;omega)
   have o:=general_ord_add_lower x n r2 qV
   rw[min_self,←quot,ord_mul x (pow_ne_zero _ Mn) Un,ord_pow x Mn,mO] at o
   have qz:2≤θ:=q0
@@ -525,15 +525,15 @@ theorem general_pole_high_three (x:F) {a b p q r V M f O g R k U lam:E}
  ·exact close (Or.inl z)
  by_cases o:1≤ ord x V
  ·exact close (Or.inr o)
- let m := -ord x V
+ let m:=-ord x V
  have vo:ord x V= -m:=by simp only[m,neg_neg]
- have m0:0≤ m:=by unfold m; omega
+ have m0:0≤ m:=by unfold m;omega
  obtain ⟨pp,qq,rr⟩:=pqr z (by omega)
  rw[vo] at pp qq rr
  change 5≤2*θ+ -m at qq
  have qv:q*V^2=0∨θ-2*m≤ ord x (q*V^2):=by
   rw[ord_mul x qn (pow_ne_zero _ z),ord_pow x z,vo]
-  exact Or.inr (by unfold θ; omega)
+  exact Or.inr (by unfold θ;omega)
  have h0:=general_ord_add_lower x n r2 qv
  rw[←quot,ord_mul x (pow_ne_zero _ Mn) Un,ord_pow x Mn,mO] at h0
  have hb:min 2 (θ-2*m-2)≤ h:=by
@@ -592,7 +592,7 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "E" => FractionRing K[X]
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
-private theorem nz (p:K[X]) (pn:p≠0):planeMap p≠0 :=
+private theorem nz (p:K[X]) (pn:p≠0):planeMap p≠0:=
  fun z => pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
 private theorem bound_on_product (x:K) (a b:E) (an:a≠0)
   (n m:ℤ) (h:n≤ ord x a) (k:b=0∨m≤ ord x b) :
@@ -616,13 +616,13 @@ theorem native_high_shifted_r_order_two {D:KerD45Data} (i:I) (hi:2≤ D.k i)
  ·exact Or.inl rn
  have dn:(D.gj 1*c).derivative≠0:=fun e => pow_ne_zero _ rn (eq.trans e)
  have cn:c≠0:=fun z => dn (by rw[z,mul_zero,derivative_zero])
- have br:0<(D.gj 1).rootMultiplicity x :=
+ have br:0<(D.gj 1).rootMultiplicity x:=
   (rootMultiplicity_pos bn).mpr (native_middle_root_of_high_site i hi)
- have cmin:2*D.k i-1≤ c.rootMultiplicity x :=
+ have cmin:2*D.k i-1≤ c.rootMultiplicity x:=
   (le_rootMultiplicity_iff cn).mpr (native_shifted_slope_contact i)
  have d:=rootMultiplicity_sub_one_le_derivative_rootMultiplicity_of_ne_zero (D.gj 1*c) x dn
  rw[rootMultiplicity_mul (mul_ne_zero bn cn),←eq,pow_two,rootMultiplicity_mul (mul_ne_zero rn rn)] at d
- exact Or.inr (by change 2≤ r_y.rootMultiplicity x; omega)
+ exact Or.inr (by change 2≤ r_y.rootMultiplicity x;omega)
 theorem native_high_shifted_three_wronskians {D:KerD45Data} (S:KerD45Syzygy D)
   (i:I) (hi:2≤ D.k i) (cap:D.k i≤3) (bn:D.gj 1≠0)
   (p q r:K[X]) (qn:q≠0) (p2:p^2=(D.gj 2*D.gj 0).derivative)
@@ -633,8 +633,8 @@ theorem native_high_shifted_three_wronskians {D:KerD45Data} (S:KerD45Syzygy D)
   let P:=planeMap (p+q*C (D.y i))
   let Q:=planeMap q
   let R:=planeMap (r+q*(C (D.y i))^2)
-  (P=0∨3≤2*ord x P+ord x V) ∧
-  (1≤2*ord x Q+ord x V) ∧
+  (P=0∨3≤2*ord x P+ord x V)∧
+  (1≤2*ord x Q+ord x V)∧
   (R=0∨5≤2*ord x R+ord x V):=by
  let x:=BinaryIRSProfile.domain i
  let y:=C (D.y i)
@@ -650,18 +650,18 @@ theorem native_high_shifted_three_wronskians {D:KerD45Data} (S:KerD45Syzygy D)
   change planeMap S.R/planeMap δ+planeMap y=_
   rw[map_add,map_mul,add_div]
   field_simp[nz _ dn]<;>ring
- have un:U≠0:=fun z => Vn (by change V=0; rw[v,z,map_zero,zero_div])
+ have un:U≠0:=fun z => Vn (by change V=0;rw[v,z,map_zero,zero_div])
  have jets:(X-C x)^8∣y-C (D.y i):=by
   unfold y
   rw[sub_self]
   exact dvd_zero _
  obtain ⟨dc,db,da⟩:=native_derivative_contacts_of_flat_lift S i (by omega) y derivative_C jets
  obtain ⟨ps,rs⟩:=native_shifted_wronskians p q r y p2 q2 r2
- have bs:0<(D.gj 1).rootMultiplicity x :=
+ have bs:0<(D.gj 1).rootMultiplicity x:=
   (rootMultiplicity_pos bn).mpr (native_middle_root_of_high_site i hi)
- have cn (a u:K[X]) (un:u≠0) (u2:u^2=(a*c).derivative):c≠0 :=
+ have cn (a u:K[X]) (un:u≠0) (u2:u^2=(a*c).derivative):c≠0:=
   fun z => pow_ne_zero _ un (by rw[u2,z,mul_zero,derivative_zero])
- have cmin (cn:c≠0):2*D.k i-1≤ c.rootMultiplicity x :=
+ have cmin (cn:c≠0):2*D.k i-1≤ c.rootMultiplicity x:=
   (le_rootMultiplicity_iff cn).mpr (native_shifted_slope_contact i)
  have pCost:planeMap P=0∨3≤2*ord x (planeMap P)+ord x V:=by
   by_cases pn:P=0
@@ -693,9 +693,9 @@ theorem native_high_shifted_three_wronskians {D:KerD45Data} (S:KerD45Syzygy D)
   have eq:(planeMap q)^2*V=a*bD+b*aD:=native_square_plane_q_product S q q2 (D.y i)
   have en:(planeMap q)^2*V≠0:=mul_ne_zero (pow_ne_zero _ (nz _ qn)) Vn
   obtain ⟨ac,bc⟩:=native_high_shifted_contacts S i cap
-  have aa:0≤ ord x a:=by change 0≤ ord x (planeMap (D.gj 2)); rw[ord_algebraMap]; positivity
-  have bb:1≤ ord x b:=by change 1≤ ord x (planeMap (D.gj 1)); rw[ord_algebraMap]; omega
-  have abnd:aD=0∨0≤ ord x aD :=
+  have aa:0≤ ord x a:=by change 0≤ ord x (planeMap (D.gj 2));rw[ord_algebraMap];positivity
+  have bb:1≤ ord x b:=by change 1≤ ord x (planeMap (D.gj 1));rw[ord_algebraMap];omega
+  have abnd:aD=0∨0≤ ord x aD:=
    ac.imp_right ((by positivity:(0:ℤ)≤↑(2*D.k i-4:ℕ)).trans ·)
   have bbnd:bD=0∨2≤ ord x bD:=by
    have r:(2:ℤ)≤↑(2*D.k i-2:ℕ):=by omega
@@ -731,7 +731,7 @@ theorem native_high_shifted_r_order_four_three {D:KerD45Data} (i:I) (hk3:D.k i=3
   omega
  have d:=rootMultiplicity_sub_one_le_derivative_rootMultiplicity_of_ne_zero (D.gj 1*c) x dn
  rw[rootMultiplicity_mul (mul_ne_zero bn cn),←eq,pow_two,rootMultiplicity_mul (mul_ne_zero rn rn)] at d
- exact Or.inr (by change 4≤ r_y.rootMultiplicity x; omega)
+ exact Or.inr (by change 4≤ r_y.rootMultiplicity x;omega)
 theorem native_high_shifted_three_wronskians_three {D:KerD45Data} (S:KerD45Syzygy D)
   (i:I) (hk3:D.k i=3) (bn:D.gj 1≠0)
   (p q r:K[X]) (qn:q≠0) (p2:p^2=(D.gj 2*D.gj 0).derivative)
@@ -742,8 +742,8 @@ theorem native_high_shifted_three_wronskians_three {D:KerD45Data} (S:KerD45Syzyg
   let P:=planeMap (p+q*C (D.y i))
   let Q:=planeMap q
   let R:=planeMap (r+q*(C (D.y i))^2)
-  (P=0∨7≤2*ord x P+ord x V) ∧
-  (5≤2*ord x Q+ord x V) ∧
+  (P=0∨7≤2*ord x P+ord x V)∧
+  (5≤2*ord x Q+ord x V)∧
   (R=0∨9≤2*ord x R+ord x V):=by
  let x:=BinaryIRSProfile.domain i
  let y:=C (D.y i)
@@ -759,7 +759,7 @@ theorem native_high_shifted_three_wronskians_three {D:KerD45Data} (S:KerD45Syzyg
   change planeMap S.R/planeMap δ+planeMap y=_
   rw[map_add,map_mul,add_div]
   field_simp[nz _ dn]
- have un:U≠0:=fun z => Vn (by change V=0; rw[v,z,map_zero,zero_div])
+ have un:U≠0:=fun z => Vn (by change V=0;rw[v,z,map_zero,zero_div])
  have jets:(X-C x)^8∣y-C (D.y i):=by
   unfold y
   rw[sub_self]
@@ -774,7 +774,7 @@ theorem native_high_shifted_three_wronskians_three {D:KerD45Data} (S:KerD45Syzyg
   have h:=(le_rootMultiplicity_iff bn).mpr (B6407HighThreeProfile.native_middle_contact i)
   change 2*D.k i-3≤(D.gj 1).rootMultiplicity x at h
   omega
- have cn (a u:K[X]) (un:u≠0) (u2:u^2=(a*c).derivative):c≠0 :=
+ have cn (a u:K[X]) (un:u≠0) (u2:u^2=(a*c).derivative):c≠0:=
   fun z => pow_ne_zero _ un (by rw[u2,z,mul_zero,derivative_zero])
  have cmin (cn:c≠0):5≤ c.rootMultiplicity x:=by
   have h:=(le_rootMultiplicity_iff cn).mpr (native_shifted_slope_contact i)
@@ -810,8 +810,8 @@ theorem native_high_shifted_three_wronskians_three {D:KerD45Data} (S:KerD45Syzyg
   have eq:(planeMap q)^2*V=a*bD+b*aD:=native_square_plane_q_product S q q2 (D.y i)
   have en:(planeMap q)^2*V≠0:=mul_ne_zero (pow_ne_zero _ (nz _ qn)) Vn
   obtain ⟨ac,bc⟩:=native_high_shifted_contacts S i (by omega)
-  have aa:1≤ ord x a:=by change 1≤ ord x (planeMap (D.gj 2)); rw[ord_algebraMap]; omega
-  have bb:3≤ ord x b:=by change 3≤ ord x (planeMap (D.gj 1)); rw[ord_algebraMap]; omega
+  have aa:1≤ ord x a:=by change 1≤ ord x (planeMap (D.gj 2));rw[ord_algebraMap];omega
+  have bb:3≤ ord x b:=by change 3≤ ord x (planeMap (D.gj 1));rw[ord_algebraMap];omega
   have abnd:aD=0∨2≤ ord x aD:=by
    have r:(2:ℤ)≤↑(2*D.k i-4:ℕ):=by omega
    exact ac.imp_right (r.trans ·)

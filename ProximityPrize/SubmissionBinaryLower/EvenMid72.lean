@@ -5,8 +5,6 @@ import ProximityPrize.SubmissionBinaryLower.PayD53
 set_option linter.all false
 set_option Elab.async false
 section ProofsEvenMid72
-set_option linter.all false
-set_option Elab.async false
 set_option maxHeartbeats 8000000
 set_option maxRecDepth 6000
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
@@ -60,10 +58,7 @@ theorem even_mid72 (h:EvenSlot72 true i b v k r e w a g c D):
   rcases hg with g16|⟨ge,gr⟩;rcases evStep73 (u) (2) with p0|p0;rcases evSplit73 ud (by decide) (0) with p1|p1;linarith only[an,ay,bi,cn,en,gp1,ii,loD,od,p1,so,ub,vn,we];rcases evSplit73 erd (by decide) (6) with p2|p2;rcases evStep73 (w-r) (6) with p3|p3;rcases vc with nv0|⟨hv,va,ve⟩;linarith only[ay,bi,cn,eu,g16,ii,lo,nv0,od,p1,p2,p3,ua];linarith only[bn,eu,gp1,hv,iv,od,p0,p2,so,va,we];rcases evStep73 (r) (12) with p4|p4;linarith only[an,bn,gp1,iv,od,p0,p4,so,vn,we];linarith only[ay,bi,cn,g16,lo,od,p0,p1,p2,p3,p4,so,vn];rcases evSplit73 hd (by decide) (0) with p3|p3;linarith only[ax,bi,cn,en,g16,ii,lo,od,p0,p1,p2,p3,so,we];linarith only[bi,cn,en,g16,ii,lo,od,p0,p1,p2,p3,so,vn];rcases vc with nv0|⟨hv,va,ve⟩;rcases evSplit73 erd (by decide) (5) with p2|p2;rcases evStep73 (w-r) (10) with p3|p3;linarith only[ay,bi,cn,eu,g16,ii,loD,nv0,od,p0,p2,p3];rcases evStep73 (r) (10) with p4|p4;linarith only[an,gp1,iv,p4,vn,we,wu];rcases evStep73 (i) (0) with p5|p5;linarith only[g16,p2,p3,p4,p5,wp];rcases evStep73 (w-r) (11) with p6|p6;linarith only[ax,bi,cn,g16,loD,nv0,od,p0,p2,p4,p5,p6,we];linarith only[g16,iv,p2,p4,p6,vn,wp];rcases evStep73 (w-r) (10) with p3|p3;rcases evSplit73 hd (by decide) (0) with p4|p4;linarith only[ax,bi,cn,en,g16,ii,loD,nv0,od,p0,p2,p4,we];rcases evStep73 (r) (12) with p5|p5;linarith only[bi,cn,en,g16,ii,loD,nv0,od,p0,p3,p4,p5];rcases evSplit73 erd (by decide) (6) with p6|p6;linarith only[ax,bi,cn,g16,ii,loD,nv0,od,p0,p3,p5,p6,we];linarith only[ax,bi,cn,en,g16,ii,loD,nv0,od,p0,p3,p6,we];rcases evStep73 (i) (0) with p4|p4;linarith only[en,g16,p2,p3,p4,wp];rcases evSplit73 hd (by decide) (1) with p5|p5;linarith only[ax,bi,cn,en,g16,loD,nv0,od,p0,p2,p4,p5,we];rcases evStep73 (w-r) (11) with p6|p6;linarith only[ax,bi,cn,en,g16,loD,nv0,od,p0,p4,p5,p6,we];linarith only[en,g16,iv,p2,p6,vn,wp];linarith only[ay,bi,cn,g16,hv,ii,loD,od,p0,va,ve,we,wu];rcases evSplit73 cd (by decide) (0) with p0|p0;linarith only[ge,ng,p0];rcases evSplit73 ud (by decide) (3) with p1|p1;rcases evSplit73 gd (by decide) (2) with p2|p2;linarith only[an,ay,bi,en,ii,loD,p0,p2,so,vn,we,wu];linarith only[an,ay,bi,en,ii,loD,od,p0,p1,p2,so,ub,vn,we];rcases evSplit73 gd (by decide) (3) with p2|p2;rcases evStep73 (w-r) (32) with p3|p3;linarith only[ay,bi,en,ii,lo,od,p0,p1,p2,p3,so,vn,wu];linarith only[ax,bi,en,lo,od,p0,p1,p2,p3,so,vn,we,wp,wu];rcases evSplit73 cd (by decide) (1) with p3|p3;linarith only[ng,p2,p3];linarith only[an,ay,bi,en,ii,loD,ng,p3,so,vn,we,wu]
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 end ProofsEvenMid72
-
 section ProofsEvenHigh72
-set_option linter.all false
-set_option Elab.async false
 set_option maxHeartbeats 8000000
 set_option maxRecDepth 6000
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430

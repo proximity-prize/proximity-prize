@@ -148,7 +148,7 @@ theorem second_plane_degree_cap (A:NativeAlphaData s p q R T)
    spatialDegree_algebraMap,spatialDegree_algebraMap] at d
   change 2*spatialDegree right+1≤((D.gj 2).natDegree:ℤ)+(p.natDegree-q.natDegree:ℤ) at d
   omega
- have maxB:(left≠0∧spatialDegree term≤ spatialDegree left) ∨
+ have maxB:(left≠0∧spatialDegree term≤ spatialDegree left)∨
    (right≠0∧spatialDegree term≤ spatialDegree right):=by
   by_cases lz:left=0
   ·have rn:right≠0:=fun z=> tn (by rw[sum,lz,z,zero_add])

@@ -127,7 +127,7 @@ theorem payment_of_affine_H41 {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
  let e:↥(thinTwos46 f)→I:=Subtype.val
  have emem (i:↥(thinTwos46 f)):e i∈thinTwos46 f:=i.property
  have eonto (i:I) (hi:i∈thinTwos46 f):∃ j,e j=i:=⟨⟨i,hi⟩,rfl⟩
- have ex65 (i:↥(thinTwos46 f)):∃ r:ℕ,r≤5∧∃ L:Fibre K,L≠0∧Bounds L 0 1 H ∧
+ have ex65 (i:↥(thinTwos46 f)):∃ r:ℕ,r≤5∧∃ L:Fibre K,L≠0∧Bounds L 0 1 H∧
     (localized (BinaryIRSProfile.domain (e i)) (linePow u₀ u₁ q (e i)) f.fc).coeff 0=
        (Polynomial.X:Fibre K)^r*L:=by
   exact thin_fibre46 f le_rfl _ (emem i)
@@ -171,7 +171,7 @@ theorem payment_of_affine_H41 {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
  have exc:E.card≤2097152*(42*q):=ec.trans (Nat.mul_le_mul rcard height)
  have upper: ∀ j a,((Q.coeff j).coeff a).natDegree≤571807903*q:=fun j a=>
   upper_bound_aux hq height (sc j a)
- have hcharge: (thinTwos46 f).card≤272093 ∧ (three f).card≤90698:=⟨hexc,n3⟩
+ have hcharge: (thinTwos46 f).card≤272093∧(three f).card≤90698:=⟨hexc,n3⟩
  have qw:weightedSupportDegree Q wY≤36073021000:=cleaned_weight hi hcharge wt
  have forced (z:K) (hz:z∈S):three f ⊆ Az z:=by
   obtain ⟨dz⟩:=native z hz;intro i hi';rw[← dz.fitSet];apply dz.forcedFits i;rw[dz.orders];exact three_mem f hi'
@@ -195,11 +195,10 @@ theorem payment_of_affine_H41 {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
  have ticket:SliceTicket u₀ u₁ q (S \ E) P Az cost:=
   SliceTicket.lineOrder Q 6991 33393 (571807903*q) 36073021000 264684000
    (priceWitness q) (priced q hq) proper qcap upper qw roots deficit
- refine ⟨E,1,fun _=> S \ E,fun _=> cost,fun _=> Finset.sdiff_subset, ?_,fun _=> ticket, ?_⟩
+ refine ⟨E,1,fun _=> S \ E,fun _=> cost,fun _=> Finset.sdiff_subset,?_,fun _=> ticket,?_⟩
  ·intro z hz
   by_cases zz:z∈E
   ·exact Finset.mem_union_left _ zz
   ·exact Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨0,Finset.mem_univ _,Finset.mem_sdiff.mpr ⟨hz,zz⟩⟩)
  ·rw[Fin.sum_univ_one,Nat.add_comm];exact Nat.add_le_add_left exc cost
-
 end ProximityPrize.SubmissionBinaryLower.B64FlatSquare69

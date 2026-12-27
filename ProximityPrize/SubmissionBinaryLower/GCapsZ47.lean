@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.ExpenseGoal69
 import ProximityPrize.SubmissionBinaryLower.Bare69
 import ProximityPrize.SubmissionBinaryLower.Bypass69
-
 import ProximityPrize.SubmissionBinaryLower.GroupOfAlphaWallGlobal6434
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalLossE6410
 import ProximityPrize.SubmissionBinaryLower.TJoin60
@@ -187,7 +186,7 @@ theorem native_terminal_wall1_lossEven72_global_6430
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
   (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<520856)
   (cap: ∀ i,D.k i≤3)
-  (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+  (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
   (j:ℕ) (level:4≤j) (J e:K[X]) (Jn:J≠0) (en:e≠0) (df:(J*e).derivative≠0)
   (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j))
@@ -288,7 +287,7 @@ theorem native_terminal_wall1_complete_global_6436
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
   (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<520856)
   (cap: ∀ i,D.k i≤3)
-  (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+  (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
   (j:ℕ) (level:4≤j) (J e:K[X]) (Jn:J≠0) (en:e≠0) (df:(J*e).derivative≠0)
   (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j))
@@ -301,11 +300,11 @@ theorem native_terminal_wall1_complete_global_6436
   let degU:ℚ:=(spatialDegree A.P:ℚ)+(spatialDegree B.next:ℚ)+degY
   let nLow:ℚ:=((D.n0+D.n1:ℕ):ℤ)
   let nThree:ℚ:=(D.n3:ℤ)
-  Wall1RowI6434 degR zDen degK degU degY nLow nThree ∨
-  (rationalDerivative root≠0 ∧ hasseR (J.map jK) (e.map jK)
-   (ratModel root).num (ratModel root).denom=0) ∨
-  (Wall1RowIII6438 degR zDen degK degU degY nLow nThree ((D.n1:ℤ):ℚ) ∧
-   Wall1RowLossEven72_6430 degR zDen degK degU degY nLow nThree ∧
+  Wall1RowI6434 degR zDen degK degU degY nLow nThree∨
+  (rationalDerivative root≠0∧hasseR (J.map jK) (e.map jK)
+   (ratModel root).num (ratModel root).denom=0)∨
+  (Wall1RowIII6438 degR zDen degK degU degY nLow nThree ((D.n1:ℤ):ℚ)∧
+   Wall1RowLossEven72_6430 degR zDen degK degU degY nLow nThree∧
    Wall1RowMass6435 degR zDen degK degU degY nLow nThree∧rationalDerivative root=0):=by
  by_cases hdr:rationalDerivative root=0
  ·exact Or.inr (Or.inr ⟨
@@ -398,7 +397,7 @@ private theorem native_terminal_loss_E_place_6430
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
   (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<520856)
   (cap: ∀ i,D.k i≤3)
-  (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+  (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
   (j:ℕ) (level:4≤ j) (J e:K[X]) (Jn:J≠0) (en:e≠0)
   (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j))
@@ -461,7 +460,7 @@ theorem native_terminal_lossE_global_6430
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
   (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<520856)
   (cap: ∀ i,D.k i≤3)
-  (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+  (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
   (j:ℕ) (level:4≤j) (J e:K[X]) (Jn:J≠0) (en:e≠0) (df:(J*e).derivative≠0)
   (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j))
@@ -558,7 +557,7 @@ private theorem wall1_complement (data:A.TerminalData B r) (input:NativeInputs A
   (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j))
   (f:EL) (hf:rho data=f^(2^(j-2))) :
   let x:=terminalCoordinates A B r
-  wall1Correction x ∨ T60.Bypass69 A B r:=by
+  wall1Correction x∨T60.Bypass69 A B r:=by
  have native:=input
  obtain ⟨C₄,cp,rp⟩:=rho_power_normalized data j j4 e dPow f hf
  obtain ⟨p0,bn,qn,p2,q2,r2,Tn,norm,width,cap,primitive⟩:=input
@@ -570,8 +569,8 @@ private theorem wall1_complement (data:A.TerminalData B r) (input:NativeInputs A
  rw[denominator_coordinate (A:=A) (B:=B) (r:=r),
   source_coordinate (A:=A) (B:=B) (r:=r),
   u_coordinate (A:=A) (B:=B) (r:=r)] at hw
- change Wall1RowI_x34 x∨(rationalDerivative f≠0 ∧ hasseR (J.map (algebraMap K L)) (e.map (algebraMap K L)) (ratModel f).num (ratModel f).denom=0)∨(Wall1RowIII_x38 x∧Wall1RowLossEven72_x x∧Wall1RowMass_x35 x∧rationalDerivative f=0) at hw
- have qeq:qDegree x-524288=(x 18-x 19)/2:=by unfold qDegree; ring
+ change Wall1RowI_x34 x∨(rationalDerivative f≠0∧hasseR (J.map (algebraMap K L)) (e.map (algebraMap K L)) (ratModel f).num (ratModel f).denom=0)∨(Wall1RowIII_x38 x∧Wall1RowLossEven72_x x∧Wall1RowMass_x35 x∧rationalDerivative f=0) at hw
+ have qeq:qDegree x-524288=(x 18-x 19)/2:=by unfold qDegree;ring
  change wall1Correction x∨T60.Bypass69 A B r
  rcases hw with hI | hII | ⟨_,_,mass,_⟩
  ·left
@@ -583,14 +582,13 @@ private theorem wall1_complement (data:A.TerminalData B r) (input:NativeInputs A
   exact T60.edge_bypass70 data native j j4 J e Jn en df gPow dPow f hf hII.1 hII.2
  ·left
   exact mass
-/-  The native terminal case yields one of the 64.47 leading objectives or the nonflat Hasse case at the exact maximal level. -/
 theorem terminal_leading_reduction47 [ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430.ExpenseProof69] (input:NativeInputs A r) (zero:A.secondPhi B=0) (nb:¬T60.Bypass69 A B r)
   (short39:1000*((D.W_F:ℤ)-5242874)+1300*(2*(D.n0:ℤ)+(D.n1:ℤ))≤315865000+1197*(D.n3:ℤ))
   (tight42:1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))≤319150000+1145*(D.n3:ℤ))
   (extra65:StableGuard63 (terminalCoordinates A B r) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ))
   (e8gate:eighthGuard64 (terminalCoordinates A B r) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ)) :
   terminalPrices (terminalCoordinates A B r)
-   ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ) ∨
+   ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ)∨
    wall1Correction (terminalCoordinates A B r):=by
  obtain ⟨data⟩:=A.native_terminal_data B input.p0 input.bn r input.p2 input.q2 input.r2
   input.Tn zero input.norm input.width
@@ -639,7 +637,6 @@ theorem bare_leading69 (input:NativeInputs A r) (zero:A.secondPhi B=0)
  exact ⟨rows,hz,hshort,htight,
   lt_of_not_ge (fun h=>no (Or.inr (Or.inr h))),lt_of_not_ge (fun h=>no (Or.inr (Or.inl h))),
   lt_of_not_ge (fun h=>no (Or.inl h))⟩
-
 theorem core_leading48 [ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430.ExpenseProof69] (input:NativeInputs A r) (zero:A.secondPhi B=0) (nb:¬T60.Bypass69 A B r)
   (short39:1000*((D.W_F:ℤ)-5242874)+1300*(2*(D.n0:ℤ)+(D.n1:ℤ))≤315865000+1197*(D.n3:ℤ))
   (tight42:1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))≤319150000+1145*(D.n3:ℤ))

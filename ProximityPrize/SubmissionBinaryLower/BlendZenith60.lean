@@ -122,7 +122,7 @@ theorem atSky60 (v:Curve L) (prim:v.Prim) (an:v.a≠0) (rn:resultant v.f v.h 5 4
  (hn:∀i:↥U,Push.form h 4 (P i) (Q i)≠0)
  (bj:2*G+3*H+w≤J+2)
  (k:Option L→↥U→ℕ) (ke:∀i:↥U,k none i=2*skyMass60 H h (P i) (Q i)):
- fixes w G J m e g A p₀ q₀ k none ∧
+ fixes w G J m e g A p₀ q₀ k none∧
  covers w G m g p₀ q₀ k none (4*((resultant v.f v.h 5 4).rootMultiplicity 0:ℝ)):=by
  constructor
  ·apply sh.skyFix60 NL hd (fun i=>(eq i).2) view.hc bj hn

@@ -4,102 +4,105 @@ set_option linter.all false
 set_option Elab.async false
 section
 open ProximityPrize.SubmissionBinaryLower.IntSum67
-private def Za:Proof:=0x490d0360c8350a0dd09825088fa081f50780b0686406065048c90405503a6b02191010a0e
-private def Zb:Proof:=0xd098a19204c381831e9e08143080ac41684311476880880f078d
-private def Zc:Proof:=0x9020486c0c021e071307818190048063d030b0309c14300a213307020cc14761211080f0891
-private def Zd:Proof:=0x583190d8a01141e48682131024147a280050506141430488c81990352476c84580f0792
-private def Ze:Proof:=0x32044418280490c8426147a3858500220a243068844199035146c48ec9110790
-private def Zf:Proof:=(.d 53 (.d 36 Zc Zd) Ze)
-private def Zg:Proof:=0x1204243618043079e09184c18f430b22001430288430708331476484480f0790
-private def Zh:Proof:=0x29020d009103a109990c82130d1e8b0b0d00180e190c15109419851b191d8812980f0811
-private def Zi:Proof:=0x1102290d8b008b0399098b0783030b1e850b0900150c09108b0708198d1b151da9089812a80f0813
-private def Zj:Proof:=0x4408581d5099a19084c38f450b1a18185420b86189237147640f180f078f
-private def Zk:Proof:=0x24083008c0e5099432504884c31e8c2c50c186251b907880f070e
-private def Zl:Proof:=0x9020c02303942650c8c7a30b1c0050c085451b907880f070d
-private def Zm:Proof:=(.d 30 (.d 42 (.d 49 Zj Zk) Zl) Zg)
-private def Zn:Proof:=0x90d94029098c1e5049c0651ea40030a1430307185091c2078908a04a80f0711
-private def Zo:Proof:=0x1c02703b42650c940c71e8c0050a1430c14105c91b347680f070e
-private def Zp:Proof:=0x1c627180c5e2150852813a43e30f10205072416702a406700870e
-private def Zq:Proof:=0x213b0fa153058604
-private def Zr:Proof:=0xc090b0f2f01870b07029b1890060702030e8a130310901502168f178d180d068810
-private def Zs:Proof:=0x61e340220409051a31141c308c30110293c5eb8c0714078c
-private def Zt:Proof:=0x1804c0a631214a8bcc606003140688
-private def Zu:Proof:=0x5040404854061a01070b0381408284a31110706099245e0a002514088d
-private def Zv:Proof:=0xb0f2f0199009b189006030e82130310901502168f17a5180d06880d
-private def Zw:Proof:=0x3462f8c0f178e28184618788098a0e141a1808d00878b
-private def Zx:Proof:=0x604b301b2012020285450288142462185cb078607084830988098e02085af8c11058792
-private def Zy:Proof:=0x50090290f0d900878080d91882813829100aa118030e04b0102c158b41609d17a7d18039140a0f
-private def Zz:Proof:=0xd0191008608030aa5050d028918850b88138d03891006118c0998160417251803068d058812
-private def ZA:Proof:=0x824680c7008c105c1438147188e0f184e181c7100c131c0420b0d18078f
-private def ZB:Proof:=(.d 44 Zy (.d 19 Zw (.d 19 Zz ZA)))
-private def ZC:Proof:=0x30247a03290094040b40a5231281394880341c0c23030e11809c0560a2f5118088f
-private def ZD:Proof:=0x28745058a120c26283831faa10205e6064504a2361c1a1820300078e
-private def ZE:Proof:=0x250e8642448128643829098647e710202450301684c14070c3006e1106944100903090f
-private def ZF:Proof:=0xd0d80c1c191f8145013028605a09038a406c01b81c1a4700090b
-private def ZG:Proof:=0x300a1a21b8603
-private def ZH:Proof:=0x121b091f8c0b42420060a21038408c8406102f100c81825046c80370506888e
-private def ZI:Proof:=0x110e8443611090441c191f9005a07051440e201190406500c81c12501907068c11b2c06e59078911
-private def ZJ:Proof:=0x48fcf86e8236061a0a0b430460a1b100c81838640e16051101888c
-private def ZK:Proof:=0x91f9f0dd046c0c3418168408c24362019110801838840e06052101888d
-private def ZL:Proof:=0x121b091f8c0b40c14420708119080c403206091019020d1046c80370907888e
-private def ZM:Proof:=0x486c247e302d03051081c202210232101840bc403206091019208d9006e0a0d11078890
-private def ZN:Proof:=0x121b091f8c0b40c14420708119080c403206091019208d9006e0a0d0907888e
-private def ZO:Proof:=0x51f880c88190319a11b081b8306890a09030809
-private def ZP:Proof:=0x11058405c242c060e091f8884040324032411b030dc1c1a0e080b03088d
-private def ZQ:Proof:=0x612861c240850b48192235441048505030789
-private def ZR:Proof:=0x886c20128160e0a47e2884041018a01918064a08d8161b83e0d05c10308503b03098e
-private def ZS:Proof:=0x70e8709090e07072102190818178c120c0c9c160819231a8706af04150a0b030810
-private def ZT:Proof:=0x700860b890e070b21021016181820190b1a9104090a1103080c
-private def ZU:Proof:=0x2105a100870f050e0d0f910206130c12141620181019211a8c1f110a0903080f
-private def ZV:Proof:=0x50f0382e090e03c2c111f8840804130ac0408120803218160e060501902068811b0406e51040c42811078913
-private def ZW:Proof:=0xe20283418fc5062411103230c911b0837187c282050a078c
-private def ZX:Proof:=0x70f1812940d051f890606132408a417880c8c19211b081b8904090a080e
-private def ZY:Proof:=0x44168804612861c240850b10181032446a4850503078b
-private def ZZ:Proof:=0x130f140d051f990f890612132408a417880c8c19211b081b981f0904090a080f
-private def Z0:Proof:=0x4c360f88024128281a0a47e2480c500c860325046c0d0dc1e1f0160d06c10318503703098f
-private def Z1:Proof:=0xdc02060b86034290e01c2ca1020c418c0089405840190586e801e0a428a103090e
-private def Z2:Proof:=0x300882e30e0c2c90208462162060819086e503070b
-private def Z3:Proof:=0x20b841a1c38185890fb20440566830c160c30186e40f9f04078d
-private def Z4:Proof:=0x24400a0b820340b0b0447e09060c022070108032201804064811b0a06e081f0a41019030910
-private def Z5:Proof:=0x2305b500860d0b0e29020d063008941628181019041b881e110a080d
-private def Z6:Proof:=0x1705ba010834387090fb20440566830c163030106e40f890a078d
-private def Z7:Proof:=0x61d309288104a81941f0686
-private def Z8:Proof:=0x4436100940b070523f0a04c2884041018a01918064a08d8161b83e0d05c10308503b03098f
-private def Z9:Proof:=0x243a1212101285838247e302631081006480648236061b878341c1022140b03088f
-private def Zaa:Proof:=0x61d0c24209450e0e0e440840b59081221103218d481d0e0d3c1028503030790
-private def Zab:Proof:=0x543a15090282e0b0b0447e3111044201f012805e78121203228182046c201b8c074090688410210a0912
-private def Zac:Proof:=0x143a409450e2204205a18285010618106020dd504078b
-private def Zad:Proof:=0x2875505a201204a2871102102d0c141861018078a
-private def Zae:Proof:=(.d 48 (.d 37 ZQ Zac) (.d 37 ZQ Zad))
-private def Zaf:Proof:=0x300a18a1b8603
-private def Zag:Proof:=0x308217a122188604
-private def Zah:Proof:=0x1c361a3f031404814305a0a071501818cc906ec0390306888b
-private def Zai:Proof:=0x14020817050b05838247e6210111088065046c1437101c880e818781e0d1103088f
-private def Zaj:Proof:=0x308208a17a120604
-private def Zak:Proof:=0x612861c240850b08192235407848515030789
-private def Zal:Proof:=0xd0d81c3c080d0447e0d028184c11038c4060c120803218162046c441b8141a150a090f
-private def Zam:Proof:=0x8150c1c31a88787068705
-private def Zan:Proof:=0x285418fcd080a21103220c511b08371074282050a078b
-private def Zao:Proof:=0x50d861e0c7e60a4511102d084c70b8c08a2031048206511b2037107480f09068791
-private def Zap:Proof:=0x50d861e0c7e20a4511102d084c70b910398114406209040ca236406e20e89068791
-private def Zaq:Proof:=0x140d051f8d110c08880c8818a11b081b861d8904090a080b
-private def Zar:Proof:=0x20b830b051f941707010910880c88180818a11b101b841d061d9104080e
-private def Zas:Proof:=0x9058900851f94170910880c88180818a11b081b841d061d890a080d
-private def Zat:Proof:=(.d 48 Zab (.d 48 ZT (.d 48 Zar Zas)))
-private def Zau:Proof:=0x90e870089091012840b860d0b0e050b290211111008900c94160a180c18881b881daa1e33030813
-private def Zav:Proof:=0x20b9415030b051f87010910880c88180818a11b101b841d061d901e1103080f
-private def Zaw:Proof:=0x81ba019181810160814890e060b870b090a290421021301080c
-private def Zax:Proof:=0x50d861e0c7e60a4511102d084c20451018824103288d901b9c38087680f09068791
-private def Zay:Proof:=0x305b00a14a1821e0605
-private def Zaz:Proof:=0x143a284861284170c381858902122244203809817a024203250b081812351076c8205030793
-private def ZaA:Proof:=0x143a284881284170834387030b3204203260b06181831186e80e1f04078f
-private def ZaB:Proof:=0x143ab82dd008a12204a106870e3204203260b18181831106e80e090a078f
-private def ZaC:Proof:=0x243c1305c080d0321c09c2c188fc61020202b0204c2d80810120c0190c058480c0c019302361806e60820790a0993
-private def ZaD:Proof:=0xb0d80c3c111f80c500d028084c0d038940604120203214162046c381b8141a050a090f
+namespace _S254_0
+private abbrev _P:=ProximityPrize.SubmissionBinaryLower.IntSum67.Proof
+def Za:_P:=0x490d0360c8350a0dd09825088fa081f50780b0686406065048c90405503a6b02191010a0e
+def Zb:_P:=0xd098a19204c381831e9e08143080ac41684311476880880f078d
+def Zc:_P:=0x9020486c0c021e071307818190048063d030b0309c14300a213307020cc14761211080f0891
+def Zd:_P:=0x583190d8a01141e48682131024147a280050506141430488c81990352476c84580f0792
+def Ze:_P:=0x32044418280490c8426147a3858500220a243068844199035146c48ec9110790
+def Zf:_P:=(.d 53 (.d 36 Zc Zd) Ze)
+def Zg:_P:=0x1204243618043079e09184c18f430b22001430288430708331476484480f0790
+def Zh:_P:=0x29020d009103a109990c82130d1e8b0b0d00180e190c15109419851b191d8812980f0811
+def Zi:_P:=0x1102290d8b008b0399098b0783030b1e850b0900150c09108b0708198d1b151da9089812a80f0813
+def Zj:_P:=0x4408581d5099a19084c38f450b1a18185420b86189237147640f180f078f
+def Zk:_P:=0x24083008c0e5099432504884c31e8c2c50c186251b907880f070e
+def Zl:_P:=0x9020c02303942650c8c7a30b1c0050c085451b907880f070d
+def Zm:_P:=(.d 30 (.d 42 (.d 49 Zj Zk) Zl) Zg)
+def Zn:_P:=0x90d94029098c1e5049c0651ea40030a1430307185091c2078908a04a80f0711
+def Zo:_P:=0x1c02703b42650c940c71e8c0050a1430c14105c91b347680f070e
+def Zp:_P:=0x1c627180c5e2150852813a43e30f10205072416702a406700870e
+def Zq:_P:=0x213b0fa153058604
+def Zr:_P:=0xc090b0f2f01870b07029b1890060702030e8a130310901502168f178d180d068810
+def Zs:_P:=0x61e340220409051a31141c308c30110293c5eb8c0714078c
+def Zt:_P:=0x1804c0a631214a8bcc606003140688
+def Zu:_P:=0x5040404854061a01070b0381408284a31110706099245e0a002514088d
+def Zv:_P:=0xb0f2f0199009b189006030e82130310901502168f17a5180d06880d
+def Zw:_P:=0x3462f8c0f178e28184618788098a0e141a1808d00878b
+def Zx:_P:=0x604b301b2012020285450288142462185cb078607084830988098e02085af8c11058792
+def Zy:_P:=0x50090290f0d900878080d91882813829100aa118030e04b0102c158b41609d17a7d18039140a0f
+def Zz:_P:=0xd0191008608030aa5050d028918850b88138d03891006118c0998160417251803068d058812
+def ZA:_P:=0x824680c7008c105c1438147188e0f184e181c7100c131c0420b0d18078f
+def ZB:_P:=(.d 44 Zy (.d 19 Zw (.d 19 Zz ZA)))
+def ZC:_P:=0x30247a03290094040b40a5231281394880341c0c23030e11809c0560a2f5118088f
+def ZD:_P:=0x28745058a120c26283831faa10205e6064504a2361c1a1820300078e
+def ZE:_P:=0x250e8642448128643829098647e710202450301684c14070c3006e1106944100903090f
+def ZF:_P:=0xd0d80c1c191f8145013028605a09038a406c01b81c1a4700090b
+def ZG:_P:=0x300a1a21b8603
+def ZH:_P:=0x121b091f8c0b42420060a21038408c8406102f100c81825046c80370506888e
+def ZI:_P:=0x110e8443611090441c191f9005a07051440e201190406500c81c12501907068c11b2c06e59078911
+def ZJ:_P:=0x48fcf86e8236061a0a0b430460a1b100c81838640e16051101888c
+def ZK:_P:=0x91f9f0dd046c0c3418168408c24362019110801838840e06052101888d
+def ZL:_P:=0x121b091f8c0b40c14420708119080c403206091019020d1046c80370907888e
+def ZM:_P:=0x486c247e302d03051081c202210232101840bc403206091019208d9006e0a0d11078890
+def ZN:_P:=0x121b091f8c0b40c14420708119080c403206091019208d9006e0a0d0907888e
+def ZO:_P:=0x51f880c88190319a11b081b8306890a09030809
+def ZP:_P:=0x11058405c242c060e091f8884040324032411b030dc1c1a0e080b03088d
+def ZQ:_P:=0x612861c240850b48192235441048505030789
+def ZR:_P:=0x886c20128160e0a47e2884041018a01918064a08d8161b83e0d05c10308503b03098e
+def ZS:_P:=0x70e8709090e07072102190818178c120c0c9c160819231a8706af04150a0b030810
+def ZT:_P:=0x700860b890e070b21021016181820190b1a9104090a1103080c
+def ZU:_P:=0x2105a100870f050e0d0f910206130c12141620181019211a8c1f110a0903080f
+def ZV:_P:=0x50f0382e090e03c2c111f8840804130ac0408120803218160e060501902068811b0406e51040c42811078913
+def ZW:_P:=0xe20283418fc5062411103230c911b0837187c282050a078c
+def ZX:_P:=0x70f1812940d051f890606132408a417880c8c19211b081b8904090a080e
+def ZY:_P:=0x44168804612861c240850b10181032446a4850503078b
+def ZZ:_P:=0x130f140d051f990f890612132408a417880c8c19211b081b981f0904090a080f
+def Z0:_P:=0x4c360f88024128281a0a47e2480c500c860325046c0d0dc1e1f0160d06c10318503703098f
+def Z1:_P:=0xdc02060b86034290e01c2ca1020c418c0089405840190586e801e0a428a103090e
+def Z2:_P:=0x300882e30e0c2c90208462162060819086e503070b
+def Z3:_P:=0x20b841a1c38185890fb20440566830c160c30186e40f9f04078d
+def Z4:_P:=0x24400a0b820340b0b0447e09060c022070108032201804064811b0a06e081f0a41019030910
+def Z5:_P:=0x2305b500860d0b0e29020d063008941628181019041b881e110a080d
+def Z6:_P:=0x1705ba010834387090fb20440566830c163030106e40f890a078d
+def Z7:_P:=0x61d309288104a81941f0686
+def Z8:_P:=0x4436100940b070523f0a04c2884041018a01918064a08d8161b83e0d05c10308503b03098f
+def Z9:_P:=0x243a1212101285838247e302631081006480648236061b878341c1022140b03088f
+def Zaa:_P:=0x61d0c24209450e0e0e440840b59081221103218d481d0e0d3c1028503030790
+def Zab:_P:=0x543a15090282e0b0b0447e3111044201f012805e78121203228182046c201b8c074090688410210a0912
+def Zac:_P:=0x143a409450e2204205a18285010618106020dd504078b
+def Zad:_P:=0x2875505a201204a2871102102d0c141861018078a
+def Zae:_P:=(.d 48 (.d 37 ZQ Zac) (.d 37 ZQ Zad))
+def Zaf:_P:=0x300a18a1b8603
+def Zag:_P:=0x308217a122188604
+def Zah:_P:=0x1c361a3f031404814305a0a071501818cc906ec0390306888b
+def Zai:_P:=0x14020817050b05838247e6210111088065046c1437101c880e818781e0d1103088f
+def Zaj:_P:=0x308208a17a120604
+def Zak:_P:=0x612861c240850b08192235407848515030789
+def Zal:_P:=0xd0d81c3c080d0447e0d028184c11038c4060c120803218162046c441b8141a150a090f
+def Zam:_P:=0x8150c1c31a88787068705
+def Zan:_P:=0x285418fcd080a21103220c511b08371074282050a078b
+def Zao:_P:=0x50d861e0c7e60a4511102d084c70b8c08a2031048206511b2037107480f09068791
+def Zap:_P:=0x50d861e0c7e20a4511102d084c70b910398114406209040ca236406e20e89068791
+def Zaq:_P:=0x140d051f8d110c08880c8818a11b081b861d8904090a080b
+def Zar:_P:=0x20b830b051f941707010910880c88180818a11b101b841d061d9104080e
+def Zas:_P:=0x9058900851f94170910880c88180818a11b081b841d061d890a080d
+def Zat:_P:=(.d 48 Zab (.d 48 ZT (.d 48 Zar Zas)))
+def Zau:_P:=0x90e870089091012840b860d0b0e050b290211111008900c94160a180c18881b881daa1e33030813
+def Zav:_P:=0x20b9415030b051f87010910880c88180818a11b101b841d061d901e1103080f
+def Zaw:_P:=0x81ba019181810160814890e060b870b090a290421021301080c
+def Zax:_P:=0x50d861e0c7e60a4511102d084c20451018824103288d901b9c38087680f09068791
+def Zay:_P:=0x305b00a14a1821e0605
+def Zaz:_P:=0x143a284861284170c381858902122244203809817a024203250b081812351076c8205030793
+def ZaA:_P:=0x143a284881284170834387030b3204203260b06181831186e80e1f04078f
+def ZaB:_P:=0x143ab82dd008a12204a106870e3204203260b18181831106e80e090a078f
+def ZaC:_P:=0x243c1305c080d0321c09c2c188fc61020202b0204c2d80810120c0190c058480c0c019302361806e60820790a0993
+def ZaD:_P:=0xb0d80c3c111f80c500d028084c0d038940604120203214162046c381b8141a050a090f
+end _S254_0
+open _S254_0
 end
+open _S254_0
 section ProofsCompanionQb63
-set_option linter.all false
-set_option Elab.async false
 section UnitCompanionHaX63
 open ProximityPrize.SubmissionBinaryLower.IntSum67
 set_option autoImplicit false
@@ -248,8 +251,8 @@ theorem r63haX (r:Cell .ha o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H 
  ·clear * - r35;omega
  ·clear * - r5;omega
  ·clear * - r5;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - r9;omega
  ·clear * - r10 r8;omega
  ·clear * - r11;omega
@@ -283,13 +286,13 @@ theorem r63haX (r:Cell .ha o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H 
  ·clear * - na nb nc nd ne nf;omega
  ·clear * - ex ey je op we;omega
  ·clear * - ex ey je op we;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - na nb nc nd ne nf;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - eu ex ey ez je na nb nc nd ne nf op we;omega
  ·clear * - na nb nc nd ne nf;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - eu ex ey ez je na nb nc nd ne nf op we;omega
  ·clear * - eu ex ey ez je na nb nc nd ne nf op we;omega
  ·clear * - ex ey je na nb nc nd ne nf op we;omega
@@ -300,7 +303,6 @@ theorem r63haX (r:Cell .ha o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H 
  ·clear * - r32 r30 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂ a₃;omega
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60
 end UnitCompanionHaX63
-
 section UnitCompanionPb63
 open ProximityPrize.SubmissionBinaryLower.IntSum67
 set_option autoImplicit false
@@ -429,9 +431,9 @@ theorem r63pb (r:Cell .pb o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  ·clear * - tv;omega
  ·clear * - ex ey je op we;omega
  ·clear * - previous;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - ex ey je op we;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - eu na;omega
  ·clear * - old62;omega
  ·clear * - r29 r44 r18 r0;omega
@@ -440,7 +442,6 @@ theorem r63pb (r:Cell .pb o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  ·clear * - red;omega
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60
 end UnitCompanionPb63
-
 section UnitCompanionQa63
 open ProximityPrize.SubmissionBinaryLower.IntSum67
 set_option autoImplicit false
@@ -544,7 +545,7 @@ theorem r63qa (r:Cell .qa o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  ·clear * - r0;omega
  ·clear * - r35;omega
  ·clear * - r5;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - r9;omega
  ·clear * - r15 r18;omega
  ·clear * - r18 r44 r6 r7;omega
@@ -554,8 +555,8 @@ theorem r63qa (r:Cell .qa o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  ·clear * - r18 r23 r44 r6 r7 r9;omega
  ·clear * - r8 tr;omega
  ·clear * - previous;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - ex;omega
  ·clear * - score62;omega
  ·clear * - r26 r32 r0 r11;omega
@@ -565,10 +566,9 @@ theorem r63qa (r:Cell .qa o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  ·clear * - r24;omega
  ·clear * - r33 r3 r0 r11;omega
  ·clear * - r33 r0 r3 r5 r11;omega
- ·clear * - ;omega
+ ·clear * -;omega
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60
 end UnitCompanionQa63
-
 section UnitCompanionQb63
 open ProximityPrize.SubmissionBinaryLower.IntSum67
 set_option autoImplicit false
@@ -680,7 +680,7 @@ theorem r63qb (r:Cell .qb o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  ·clear * - r0;omega
  ·clear * - r0;omega
  ·clear * - r35;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - r9;omega
  ·clear * - r10 r8;omega
  ·clear * - r15 r18;omega
@@ -703,16 +703,13 @@ theorem r63qb (r:Cell .qb o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  ·clear * - pa;omega
  ·clear * - pb;omega
  ·clear * - r32;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - old62;omega
  ·clear * - r40;omega
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60
 end UnitCompanionQb63
 end ProofsCompanionQb63
-
 section ProofsCompanionHb63
-set_option linter.all false
-set_option Elab.async false
 section UnitCompanionHaU63
 open ProximityPrize.SubmissionBinaryLower.IntSum67
 set_option autoImplicit false
@@ -864,8 +861,8 @@ theorem r63haU (r:Cell .ha o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H 
  ·clear * - r35;omega
  ·clear * - r5;omega
  ·clear * - r5;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - r9;omega
  ·clear * - r10 r8;omega
  ·clear * - r11;omega
@@ -892,7 +889,7 @@ theorem r63haU (r:Cell .ha o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H 
  ·clear * - na nb nc nd ne nf;omega
  ·clear * - ex ey je na nb nc nd ne nf op we;omega
  ·clear * - ex ey je na nb nc nd ne nf op we;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - ex ey je op we;omega
  ·clear * - eu ex ey ez je na nb nc nd ne nf op we;omega
  ·clear * - eu ex ey ez je na nb nc nd ne nf op we;omega
@@ -913,13 +910,12 @@ theorem r63haU (r:Cell .ha o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H 
  ·clear * - r32 r30 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;omega
  ·clear * - r32 r30 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;omega
  ·clear * - r32 r30 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - red;omega
  ·clear * - r32 r30 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;omega
  ·clear * - r32 r30 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;omega
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60
 end UnitCompanionHaU63
-
 section UnitCompanionHb63
 open ProximityPrize.SubmissionBinaryLower.IntSum67
 set_option autoImplicit false
@@ -1050,7 +1046,7 @@ theorem r63hb (r:Cell .hb o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  ·clear * - r0;omega
  ·clear * - r34;omega
  ·clear * - r5;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - r10 r8;omega
  ·clear * - r11;omega
  ·clear * - r11 r9;omega
@@ -1099,10 +1095,7 @@ theorem r63hb (r:Cell .hb o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60
 end UnitCompanionHb63
 end ProofsCompanionHb63
-
 section ProofsCompanionFourM64
-set_option linter.all false
-set_option Elab.async false
 open ProximityPrize.SubmissionBinaryLower.IntSum67
 set_option autoImplicit false
 set_option linter.unusedVariables false
@@ -1254,8 +1247,8 @@ theorem r64fourM (r:Cell .four o g a h y m k Q l R T θ g₁ f d s π₀ zd i e 
  ·clear * - r35;omega
  ·clear * - r5;omega
  ·clear * - r5;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - r9;omega
  ·clear * - r10 r8;omega
  ·clear * - r11;omega
@@ -1288,12 +1281,12 @@ theorem r64fourM (r:Cell .four o g a h y m k Q l R T θ g₁ f d s π₀ zd i e 
  ·clear * - la;omega
  ·clear * - la;omega
  ·clear * - pc;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - ex ey je op we;omega
  ·clear * - ex ey je op we;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - ex ey je op we;omega
  ·clear * - r26 r32 r0 r11;omega
  ·clear * - r29 r44 r18 r0;omega
@@ -1307,7 +1300,7 @@ theorem r64fourM (r:Cell .four o g a h y m k Q l R T θ g₁ f d s π₀ zd i e 
  ·clear * - r33 r0 r3 r5 r11;omega
  ·clear * - r32 r30 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆;omega
  ·clear * - r32 r30 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - r40;omega
  ·clear * - r32 r30 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆;omega
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60

@@ -1,6 +1,4 @@
 import ProximityPrize.SubmissionBinaryLower.RatioLocal069
-
-
 import ProximityPrize.SubmissionBinaryLower.ScoreSiteE32x60
 set_option linter.all false
 set_option Elab.async false
@@ -14,8 +12,8 @@ theorem ratio_point69 {kind:TerminalSiteKind} {s:TerminalPointNumbers} {db dp dt
     s.secondNumerator s.leading s.secondDenominator u n D)
   (bz:kind=.zero → b=0) (dbn:0≤db)
   (tw:(s.finalSource+u)%4 ≤ 1) (yl: -2*((s.finalSource+u)%2) ≤ y)
-  (ny:u=0 → 0<n → 0<s.secondNumerator → n-n%2 ≤ D ∧ D-8 ≤ y ∧
-    (s.secondNumerator-2*s.finalSource ≤ y ∨ 2*D-s.secondNumerator+2*s.finalSource ≤ y))
+  (ny:u=0 → 0<n → 0<s.secondNumerator → n-n%2 ≤ D∧D-8 ≤ y∧
+    (s.secondNumerator-2*s.finalSource ≤ y∨2*D-s.secondNumerator+2*s.finalSource ≤ y))
   (no:0<s.secondNumerator → kind.lowAllowance≤s.finalSource) :
   let k:=s.determinantRoot
   let e:=s.finalSource
@@ -24,8 +22,8 @@ theorem ratio_point69 {kind:TerminalSiteKind} {s:TerminalPointNumbers} {db dp dt
   let w:=g-s.firstDirection
   let i:=kind.lowAllowance
   let v:=kind.threeCredit
-  721*db+373*dp ≤ 443*k+294*r-115*e-128*w-311*g+900*i-328*b-891*v+179*D+132*y ∧
-  0 ≤ 1729*k+1271*r-1226*e-813*w-887*g+6000*i-2073*b-6000*v+45*D+842*y ∧
+  721*db+373*dp ≤ 443*k+294*r-115*e-128*w-311*g+900*i-328*b-891*v+179*D+132*y∧
+  0 ≤ 1729*k+1271*r-1226*e-813*w-887*g+6000*i-2073*b-6000*v+45*D+842*y∧
   0 ≤ 1828*k+1172*r-455*e-514*w-1272*g+6000*i-2179*b-6000*v+717*D+555*y:=by
  have ki:=ft.st.k
  have si:=ft.st.so

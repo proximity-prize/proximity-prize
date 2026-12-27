@@ -11,7 +11,7 @@ open B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
 open B6430Wall1Hasse2
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 namespace Point39
-def Range43 (t H:ℤ):Prop :=
+def Range43 (t H:ℤ):Prop:=
  if t=0 then H=512∨1024≤ H else if t= -512 then H=512 else if t= -1 then 32≤ H else H=t
 structure Valid43 (t:ℤ) (d:Spec) (P:Weight):Prop where
  zero:∀ {K r w e v i a H c L xT yT b z:ℤ},Point6435 K r w e v i a H 0 c L xT →
@@ -35,13 +35,12 @@ structure Valid43 (t:ℤ) (d:Spec) (P:Weight):Prop where
   r< w → w=2*G+a-r → w≤2*r+i-4*v → 5*w≤4*G+4*r-2*e+5*i+2 →
   (2*H≤ G → d.rest*H≤ yT) →
   (G=2*H → 4*(K-r+w)≤9*H∨(4*(K-r+w)=10*H∧0≤ L)∨11*H≤4*(K-r+w)) →
-  (G=3*H → (4*(K-r+w)≤15*H∧(4*(K-r+w)≤14*H∨4*(K-r+w)=15*H))∨(4*(K-r+w)=16*H∧0≤ L ∧ -H≤ xT)∨17*H≤4*(K-r+w)) →
+  (G=3*H → (4*(K-r+w)≤15*H∧(4*(K-r+w)≤14*H∨4*(K-r+w)=15*H))∨(4*(K-r+w)=16*H∧0≤ L∧-H≤ xT)∨17*H≤4*(K-r+w)) →
   (G=H → Main d H (K-r+w) L xT yT) →
   0≤ P.localPrice K r w G e c L xT yT z v i b e
 end Point39
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 end UnitAlphaApply43
-
 section UnitGroupOfG45512Two
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
@@ -53,71 +52,71 @@ variable {m b ν y z H G L h K r w a i:ℤ}
 theorem condense45 (tab:Table45 m z b ν y) (lo:min 0 b≤ν) :
   Table45 m z b (min 0 b) y:=by
  obtain ⟨a,b0,c,d⟩:=tab
- refine ⟨a,b0,fun h => ?_,fun h => by have:=d h; omega⟩
+ refine ⟨a,b0,fun h => ?_,fun h => by have:=d h;omega⟩
  obtain ⟨l,r,s,t,u,v,w,_⟩:=c h
  exact ⟨l,r,s,t,u,v,w,by omega⟩
 theorem gInfo45 (hm:1≤ m) (hb:0≤ b) (hn:0≤ν)
   (p:Table45 m z b ν y):Info gSpec45 m b ν y z:=by
  obtain ⟨_,_,simple,multi⟩:=p
- have rest:2≤ m → -3+3*ν≤ y:=by intro h; have:=multi h; omega
+ have rest:2≤ m → -3+3*ν≤ y:=by intro h;have:=multi h;omega
  have floor : -12≤y:=by
   rcases eq_or_lt_of_le hm with h|h
-  ·have:=(simple h.symm).1; omega
-  ·have:=rest (by omega); omega
+  ·have:=(simple h.symm).1;omega
+  ·have:=rest (by omega);omega
  constructor<;>(try simp only[gSpec45])<;>try omega
  all_goals try exact Or.inl trivial
  all_goals
   intro h
   obtain ⟨h0,h2,h3,h4,h5,h6,h7,hZ⟩:=simple h
-  first | omega | (intro hh; exact ⟨h6 hh,trivial⟩)
-def Zero45 (H t L xT yT:ℤ):Prop :=
- (t=0∧0≤ L∧0≤ xT∧0≤ yT)∨(4*t=H ∧ -4*H≤ yT) ∨
- (4*t=2*H ∧ -8*H≤ yT)∨(3*H≤4*t ∧ -12*H≤ yT) ∨
+  first | omega | (intro hh;exact ⟨h6 hh,trivial⟩)
+def Zero45 (H t L xT yT:ℤ):Prop:=
+ (t=0∧0≤ L∧0≤ xT∧0≤ yT)∨(4*t=H∧-4*H≤ yT)∨
+ (4*t=2*H∧-8*H≤ yT)∨(3*H≤4*t∧-12*H≤ yT)∨
  (4*t≤ -H∧3*(4*t)≤ yT)
 theorem zero45 (t:ℤ) (hH:16≤ H) (hz:0≤ z) (hd:H∣z) (hb:H*b=4*(z+t))
   (hL0:b%2=0 → 0≤L) (hh4:4∣b → 0≤ h)
   (p:Table45 (0/H) (z/H) b (min 0 b) y):Zero45 H t L (H*h) (H*y):=by
  obtain ⟨s,rfl⟩:=hd
- have hn:0≤ s:=by by_contra! h; nlinarith
+ have hn:0≤ s:=by by_contra! h;nlinarith
  rw[Int.zero_ediv,Int.mul_ediv_cancel_left s (by omega:H≠0)] at p
  let v:=b-4*s
- have hv:H*v=4*t:=by unfold v; linarith
+ have hv:H*v=4*t:=by unfold v;linarith
  have big:(if v≤0 then 3*v else max (-4*v) (-12))≤y:=by
   by_cases h:s=0
-  ·subst s; simpa [v] using (p.1 rfl rfl)
+  ·subst s;simpa [v] using (p.1 rfl rfl)
   have h1:=p.2.1 rfl (by omega)
   unfold v
   split<;>omega
  rcases (show v=0∨v=1∨v=2∨3≤ v∨v≤ -1 by omega) with x|x|x|x|x
- ·have hb4:4∣b:=⟨s,by unfold v at x; omega⟩
-  have hl:=hL0 (by unfold v at x; omega)
+ ·have hb4:4∣b:=⟨s,by unfold v at x;omega⟩
+  have hl:=hL0 (by unfold v at x;omega)
   have hx:=hh4 hb4
-  have hy:0≤ y:=by rw[x] at big; norm_num at big; omega
+  have hy:0≤ y:=by rw[x] at big;norm_num at big;omega
   rw[x,mul_zero] at hv
   exact .inl ⟨by omega,hl,mul_nonneg (by omega) hx,mul_nonneg (by omega) hy⟩
- ·have hy : -4≤ y:=by rw[x] at big; norm_num at big; omega
-  exact .inr (.inl ⟨by rw[x,mul_one] at hv; omega,by nlinarith only[hH,hy]⟩)
- ·have hy : -8≤ y:=by rw[x] at big; norm_num at big; omega
-  exact .inr (.inr (.inl ⟨by rw[x] at hv; omega,by nlinarith only[hH,hy]⟩))
+ ·have hy : -4≤ y:=by rw[x] at big;norm_num at big;omega
+  exact .inr (.inl ⟨by rw[x,mul_one] at hv;omega,by nlinarith only[hH,hy]⟩)
+ ·have hy : -8≤ y:=by rw[x] at big;norm_num at big;omega
+  exact .inr (.inr (.inl ⟨by rw[x] at hv;omega,by nlinarith only[hH,hy]⟩))
  ·have hy : -12≤ y:=by split at big<;>omega
   exact .inr (.inr (.inr (.inl ⟨by nlinarith only[hH,hv,x],by nlinarith only[hH,hy]⟩)))
  have hy:3*v≤ y:=by split at big<;>omega
  exact .inr (.inr (.inr (.inr ⟨by nlinarith only[hH,hv,x],by nlinarith only[hH,hy,hv]⟩)))
-def Far45 (H t yT:ℤ):Prop :=
- (4*t≤0 ∧ -12*H+3*(4*t)≤ yT)∨(4*t=H ∧ -12*H≤ yT) ∨
- (2*H≤4*t∧4*t≤4*H∧3*(4*t)-15*H≤ yT) ∨
- (5*H≤4*t∧4*t≤6*H ∧ -4*H≤ yT)∨(7*H≤4*t ∧ -12*H≤ yT)
+def Far45 (H t yT:ℤ):Prop:=
+ (4*t≤0∧-12*H+3*(4*t)≤ yT)∨(4*t=H∧-12*H≤ yT)∨
+ (2*H≤4*t∧4*t≤4*H∧3*(4*t)-15*H≤ yT)∨
+ (5*H≤4*t∧4*t≤6*H∧-4*H≤ yT)∨(7*H≤4*t∧-12*H≤ yT)
 theorem far45 {t:ℤ} (hH:16≤ H) (hb:H*b=4*t)
   (hm:1≤ m) (p:Table45 m z b (min 0 b) y):Far45 H t (H*y):=by
  have h : -12+3*min 0 b≤ y∧(2≤ b → b≤4 → 3*b-15≤ y)∧(5≤ b → b≤6 → -4≤ y):=by
   rcases eq_or_lt_of_le hm with h|h
-  ·obtain ⟨h0,h2,h3,h4,h5,h6,_,_⟩:=p.2.2.1 h.symm; omega
-  have:=p.2.2.2 (by omega); omega
+  ·obtain ⟨h0,h2,h3,h4,h5,h6,_,_⟩:=p.2.2.1 h.symm;omega
+  have:=p.2.2.2 (by omega);omega
  rcases (show b≤0∨b=1∨(2≤ b∧b≤4)∨(5≤ b∧b≤6)∨7≤ b by omega) with x|x|x|x|x
  ·have hy : -12+3*b≤ y:=by omega
   exact .inl ⟨by nlinarith only[hb,hH,x],by nlinarith only[hH,hy,hb]⟩
  ·have hy : -12≤ y:=by omega
-  exact .inr (.inl ⟨by rw[x,mul_one] at hb; omega,by nlinarith only[hH,hy]⟩)
+  exact .inr (.inl ⟨by rw[x,mul_one] at hb;omega,by nlinarith only[hH,hy]⟩)
  ·have hy:=h.2.1 x.1 x.2
   exact .inr (.inr (.inl ⟨by nlinarith only[hH,hb,x.1],by nlinarith only[hH,hb,x.2],
    by nlinarith only[hH,hy,hb]⟩))
@@ -158,16 +157,15 @@ structure Valid45 (t:ℤ) (d:Spec) (P:Weight):Prop where
   r< w → w=2*G+a-r → w≤2*r+i-4*v → 5*w≤4*G+4*r-2*e+5*i+2 →
   (2*H≤ G → d.rest*H≤ yT) →
   (G=2*H → 4*(K-r+w)≤9*H∨(4*(K-r+w)=10*H∧0≤ L)∨11*H≤4*(K-r+w)) →
-  (G=3*H → (4*(K-r+w)≤15*H∧(4*(K-r+w)≤14*H∨4*(K-r+w)=15*H))∨(4*(K-r+w)=16*H∧0≤ L ∧ -H≤ xT)∨17*H≤4*(K-r+w)) →
+  (G=3*H → (4*(K-r+w)≤15*H∧(4*(K-r+w)≤14*H∨4*(K-r+w)=15*H))∨(4*(K-r+w)=16*H∧0≤ L∧-H≤ xT)∨17*H≤4*(K-r+w)) →
   (G=H → Main d H (K-r+w) L xT yT) →
-  (G=H → 7*H≤4*(K-r+w) → (4*(K-r+w)=7*H ∧ -8*H≤ yT)∨8*H≤4*(K-r+w)) →
+  (G=H → 7*H≤4*(K-r+w) → (4*(K-r+w)=7*H∧-8*H≤ yT)∨8*H≤4*(K-r+w)) →
   0≤ P.localPrice K r w G e c L xT yT z v i b e
 end Point39
 end
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 end
 end UnitGroupOfG45512Two
-
 section UnitPackOfFourthMoveCharge47
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
@@ -188,8 +186,8 @@ structure MoveRaw47 (d:ℤ) (kind:TerminalSiteKind) (n:TerminalPointNumbers):Pro
  noG:n.secondNumerator=0
 theorem MoveRaw47.paid {d:ℤ} {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   (raw:MoveRaw47 d kind n) (pr:TerminalPointRows kind n) :
-  n.determinantRoot-2*d=n.leading ∧
-  2*n.terminalDenominator+n.finalSource-d=n.leading ∧
+  n.determinantRoot-2*d=n.leading∧
+  2*n.terminalDenominator+n.finalSource-d=n.leading∧
   n.secondNumerator-n.firstDirection+d=0∧n.finalSource=0:=by
  obtain ⟨_,_,a,b,c,e,f⟩:=raw
  have a1:=pr.first_factor
@@ -277,7 +275,7 @@ structure TShape47 (i a h u y g G e p m K w r:ℤ):Prop where
 namespace TShape47
 variable {i a h u y g G e p m K w r:ℤ} (s:TShape47 i a h u y g G e p m K w r)
 include s
-theorem basic (gn:0≤ G):0≤ r ∧ -i≤ K∧2*w-r-6*i≤4*K:=by
+theorem basic (gn:0≤ G):0≤ r∧-i≤ K∧2*w-r-6*i≤4*K:=by
  have i0:=s.low
  have m0:=s.nonneg
  have d:=s.det
@@ -294,7 +292,7 @@ theorem basic (gn:0≤ G):0≤ r ∧ -i≤ K∧2*w-r-6*i≤4*K:=by
   ·have h:=s.zero z.symm
    omega
   by_cases h:p< G
-  ·have :=(s.cross l).1 h
+  ·have:=(s.cross l).1 h
    omega
   omega
  omega
@@ -498,9 +496,9 @@ theorem normalize :
   have y:=pr.phi_eq
   have z:=pr.polar_eq
   first
-  | have t:=pr.polar_triangle; clear * - x y z t; omega
-  | have t:=pr.root_triangle; clear * - x y z t; omega
-  | have t:=pr.shift_triangle; clear * - x y z t; omega
+  | have t:=pr.polar_triangle;clear * - x y z t;omega
+  | have t:=pr.root_triangle;clear * - x y z t;omega
+  | have t:=pr.shift_triangle;clear * - x y z t;omega
 end TPoint47
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 end
@@ -530,7 +528,7 @@ variable {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]} {R T:E}
 variable {A:NativeAlphaData s p q R T}
 variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
 def MoveAt48 (db dt:ℤ) (kind:TerminalSiteKind) (n:TerminalPointNumbers):Prop:=
- (db=0∧dt=0)∨(dt=n.leading∧MoveRaw47 db kind n) ∨
+ (db=0∧dt=0)∨(dt=n.leading∧MoveRaw47 db kind n)∨
   (db=0∧∃d B m:ℤ,dt=2*d∧TPoint47 d kind n B m)
 def ChargeSupport47 (data:A.TerminalData B r) (cut pole:K[X]):Prop:=
  ∀ (x:L) (m:ℤ) (kind:TerminalSiteKind),TerminalSiteAt D x kind →

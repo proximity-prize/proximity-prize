@@ -4,14 +4,12 @@ import ProximityPrize.SubmissionBinaryLower.Price71
 set_option linter.all false
 set_option Elab.async false
 section ProofsLLOneRoute73
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open AlphaTerminalLog6430 B6430Wall1R BetaKernel.Table
 set_option maxHeartbeats 3600000
 set_option maxRecDepth 7500
 theorem LLFitOne73 {x:ℕ→ℚ} {z:ℚ} (base:BareCore69 x z) (gate:StableGuard63 x z)
- (pay:LLOne73 x 0 0) : FitsBare69 x z := by
+ (pay:LLOne73 x 0 0) : FitsBare69 x z:=by
  obtain ⟨ye,plain,shift⟩:=pay
  unfold yDegree at ye
  unfold qDegree uDegree yDegree at plain shift
@@ -54,7 +52,7 @@ theorem LLPriceOne73 {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
  (gate:StableGuard63 x z) (fit:FitsBare69 x z)
  (mv:MoveBare69 x z ee db dt du ix sl back) (bound:du≤db)
  (pay:LLOne73 x db (2*dt+du)) :
- Price71 (x 1) (x 4) (x 5) (x 6) db dt du ix back := by
+ Price71 (x 1) (x 4) (x 5) (x 6) db dt du ix back:=by
  have base:=mv.core
  obtain ⟨ye,plain,shift⟩:=pay
  unfold yDegree at ye
@@ -80,18 +78,14 @@ theorem LLPriceOne73 {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
   ·intro j l g jn hn jn1 ln l1 gn gd hbad;exfalso;linarith only[mv.roof.lphi,n3,gate.short41b,p15,p9,p13,mv.bn,l1,n0,p16,gn,p14,mv.un,p,hn,ye,p10,shift,mv.roof.lbs,c,mv.roof.ldet,n1,mv.dn,hbad]
 end ProximityPrize.SubmissionBinaryLower.T60
 end ProofsLLOneRoute73
-
 section ProofsLongDueDeep70
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open AlphaTerminalLog6430 B6430Wall1R BetaKernel.Table
 set_option maxHeartbeats 3600000
 set_option maxRecDepth 7500
--- LLRoute73
 theorem LLFit69Deep {x:ℕ→ℚ} {z:ℚ}
  (base:BareCore69 x z) (gate:StableGuard63 x z)
- (pay:LLDeep70 x 0 0) : FitsBare69 x z := by
+ (pay:LLDeep70 x 0 0) : FitsBare69 x z:=by
  obtain ⟨ye,ll,paid71⟩:=pay
  unfold yDegree at ye
  unfold qDegree uDegree yDegree at ll paid71
@@ -135,7 +129,7 @@ theorem LLPrice69Deep {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
  (mv:MoveBare69 x z ee db dt du ix sl back) (bound:du≤db)
  (pay:LLDeep70 x db (2*dt+du))
  {cash:ℚ} (paid:cash≤back) (paid72:78*db+53*(2*dt+du)≤23*(x 10/2)+30*uDegree x-53*yDegree x-2*(qDegree x-x 14)-30*qDegree x+64*(x 4+x 5)-43*x 6+30*(-64)+77*(yDegree x/4)+1*cash) :
- Price71 (x 1) (x 4) (x 5) (x 6) db dt du ix back := by
+ Price71 (x 1) (x 4) (x 5) (x 6) db dt du ix back:=by
  have base:=mv.core
  obtain ⟨ye,ll,paid71⟩:=pay
  unfold yDegree at ye
@@ -167,18 +161,14 @@ theorem LLPrice69Deep {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
    ·linarith only[n3,p9,p10,p11,p13,p14,p15,p16,c,p,bb,gate.short41b,ye,mv.un,mv.sn,mv.ha,mv.bn,bound,hn,ln,l1,gn,hbad,ll]
 end ProximityPrize.SubmissionBinaryLower.T60
 end ProofsLongDueDeep70
-
 section ProofsLongDueShort70
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open AlphaTerminalLog6430 B6430Wall1R BetaKernel.Table
 set_option maxHeartbeats 3600000
 set_option maxRecDepth 7500
--- LLRoute73
 theorem LLFit69Short {x:ℕ→ℚ} {z:ℚ}
  (base:BareCore69 x z) (gate:StableGuard63 x z)
- (pay:LLShort70 x 0 0) : FitsBare69 x z := by
+ (pay:LLShort70 x 0 0) : FitsBare69 x z:=by
  obtain ⟨ye,ll,paid71,cap73⟩:=pay
  unfold yDegree at ye
  unfold qDegree uDegree yDegree at ll paid71 cap73
@@ -222,8 +212,8 @@ theorem LLPrice69Short {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
  (gate:StableGuard63 x z) (fit:FitsBare69 x z)
  (mv:MoveBare69 x z ee db dt du ix sl back) (bound:du≤db)
  (pay:LLShort70 x db (2*dt+du))
- {cash:ℚ} (paid:cash≤back) (paid72:96*db+60*(2*dt+du)≤30*(x 10/2)+30*uDegree x-13*yDegree x-6*(qDegree x-x 14)-30*qDegree x+62*(x 4+x 5)-73*x 6+30*(-4) ∨ 441*db+285*(2*dt+du)≤135*(x 10/2)+150*uDegree x-75*yDegree x-21*(qDegree x-x 14)-150*qDegree x+276*(x 4+x 5)-350*x 6+150*(-4)+4*cash) :
- Price71 (x 1) (x 4) (x 5) (x 6) db dt du ix back := by
+ {cash:ℚ} (paid:cash≤back) (paid72:96*db+60*(2*dt+du)≤30*(x 10/2)+30*uDegree x-13*yDegree x-6*(qDegree x-x 14)-30*qDegree x+62*(x 4+x 5)-73*x 6+30*(-4)∨441*db+285*(2*dt+du)≤135*(x 10/2)+150*uDegree x-75*yDegree x-21*(qDegree x-x 14)-150*qDegree x+276*(x 4+x 5)-350*x 6+150*(-4)+4*cash) :
+ Price71 (x 1) (x 4) (x 5) (x 6) db dt du ix back:=by
  have base:=mv.core
  obtain ⟨ye,ll,paid71,cap73⟩:=pay
  unfold yDegree at ye

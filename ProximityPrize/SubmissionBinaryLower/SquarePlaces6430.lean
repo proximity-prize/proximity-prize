@@ -115,7 +115,7 @@ theorem flat_objective6430 {D:KerD45Data}
   (gateI:1000*((D.W_F:ℤ)-5242874)+1360*((D.n0+D.n1:ℕ):ℤ)<330350001+1053*(D.n3:ℤ))
   (short39:1000*((D.W_F:ℤ)-5242874)+1300*(2*(D.n0:ℤ)+(D.n1:ℤ))≤315865000+1197*(D.n3:ℤ))
   (cap: ∀ i,D.k i≤3)
-  (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+  (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0):
   CrossObjective6430 D:=by
  let t:ℤ:=(D.W_F:ℤ)-5242874
@@ -316,7 +316,7 @@ theorem alpha_odd_order_exact (x:F) {f:E} (fn:f≠0) (hodd:ord x f % 2≠0):
   have evn:ev≠0:=fun e=> fn (by rw[hf,e,zero_pow (by decide:(2:ℕ)≠0)])
   have ho:ord x f=2*ord x ev:=by rw[hf,ord_pow x evn 2];norm_num
   omega
- refine ⟨un, ?_⟩
+ refine ⟨un,?_⟩
  let s:F:=(frobeniusEquiv F 2).symm x
  have hs:s^2=x:=by
   have h:=frobenius_apply_frobeniusEquiv_symm F 2 x
@@ -467,7 +467,7 @@ local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
 local notation (priority := high) "X" => Polynomial.X
 attribute [local irreducible] Ndom
-private theorem nz (p:K[X]) (pn:p≠0):planeMap p≠0 :=
+private theorem nz (p:K[X]) (pn:p≠0):planeMap p≠0:=
  fun z => pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
 private theorem Mn:planeMap Ndom≠0:=nz _ (fun z => by
  have h:=locator_degree
@@ -482,33 +482,33 @@ private theorem square_local {a b Q M k u V:G} (x:L) (e m i c:ℤ)
   (uC : -ord x u≤ max 0 (2*m-ord x Q)+2*i)
   (deep:0< m → V≠0∧ord x V=e-i-m)
   (bd:rationalDerivative (b*V)=0∨2*(e-i)≤ ord x (rationalDerivative (b*V))) :
-  6*c≤ ord x k+ord x u+ord x Q+4*i ∧
-   5*c+ord x a%2≤ ord x k+ord x u+ord x Q+5*i ∧
-   6*c≤ ord x u+3*ord x Q+2*i ∧
+  6*c≤ ord x k+ord x u+ord x Q+4*i∧
+   5*c+ord x a%2≤ ord x k+ord x u+ord x Q+5*i∧
+   6*c≤ ord x u+3*ord x Q+2*i∧
    5*c+ord x a%2≤ ord x u+3*ord x Q+3*i:=by
  have h:6*c≤ ord x k+ord x u+ord x Q+4*i:=by
-  clear * - mC kC uC m0 cs; omega
+  clear * - mC kC uC m0 cs;omega
  have h₃:6*c≤ ord x u+3*ord x Q+2*i:=by
-  clear * - mC uC m0 cs; omega
+  clear * - mC uC m0 cs;omega
  have impossible (ii:i=0) (ao:ord x a%2=1) (mm:m=2*ord x Q) (mp:0< m):False:=by
   obtain ⟨vn,vo⟩:=deep mp
   have bv:ord x (b*V)=2*e-ord x a:=by
    rw[ord_mul x bn vn]
    linarith only[ii,mm,vo,ab,me]
   obtain ⟨nd,od⟩:=rational_derivative_odd_order x (mul_ne_zero bn vn)
-   (by clear * - ao bv; omega)
+   (by clear * - ao bv;omega)
   have cb:=bd.resolve_left nd
-  clear * - cb od ii a0 bv; omega
+  clear * - cb od ii a0 bv;omega
  have outside:¬ (i=0∧ord x a%2=1∧m=2*ord x Q∧0< m):=fun h => impossible h.1 h.2.1 h.2.2.1 h.2.2.2
  refine ⟨h,?_,h₃,?_⟩
- ·clear * - mC kC uC m0 cs site h ab me a0 bH outside; omega
- ·clear * - mC uC m0 cs site h₃ ab me a0 bH outside; omega
+ ·clear * - mC kC uC m0 cs site h ab me a0 bH outside;omega
+ ·clear * - mC uC m0 cs site h₃ ab me a0 bH outside;omega
 theorem square_places {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]}
   (d:NativeNonzeroSquareData s p q r) (p0:s.P0≠0) (bn:D.gj 1≠0) (qn:q≠0)
   (p2:p ^ 2=(D.gj 2*D.gj 0).derivative)
   (q2:q ^ 2=(D.gj 2*D.gj 1).derivative) (r2:r ^ 2=(D.gj 1*D.gj 0).derivative)
   (cap:∀ i,D.k i≤3)
-  (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+  (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x:L) :
   let k:=ext (nativeDeterminantValue p q r)
   let u:=ext (nativeShiftedQuotient s q r)
@@ -516,9 +516,9 @@ theorem square_places {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]}
   let a:=ext (planeMap (D.gj 2))
   let i:=squarePolarAllowance D x
   let c:=alphaThreeCredit D x
-  6*c≤ ord x k+ord x u+ord x Q+4*i ∧
-   5*c+ord x a%2≤ ord x k+ord x u+ord x Q+5*i ∧
-   6*c≤ ord x u+3*ord x Q+2*i ∧
+  6*c≤ ord x k+ord x u+ord x Q+4*i∧
+   5*c+ord x a%2≤ ord x k+ord x u+ord x Q+5*i∧
+   6*c≤ ord x u+3*ord x Q+2*i∧
    5*c+ord x a%2≤ ord x u+3*ord x Q+3*i:=by
  let a:=ext (planeMap (D.gj 2))
  let b:=ext (planeMap (D.gj 1))
@@ -546,7 +546,7 @@ theorem square_places {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]}
  rw[ord_mul x ln (mul_ne_zero aN bN),lc,zero_add,ord_mul x aN bN,
   ord_mul x mN (pow_ne_zero 2 qN),ord_pow x qN] at abOrd
  change ord x a+ord x b=ord x M+2*ord x Q₀ at abOrd
- have cs:c₀=0∨c₀=1:=by unfold c₀ alphaThreeCredit; split<;>simp
+ have cs:c₀=0∨c₀=1:=by unfold c₀ alphaThreeCredit;split<;>simp
  have det:M ^ 2*k=P₀ ^ 2+Q₀*B₀:=by
   have h:(planeMap Ndom) ^ 2*nativeDeterminantValue p q r=(planeMap p) ^ 2+planeMap q*planeMap r:=by
    unfold nativeDeterminantValue
@@ -557,16 +557,16 @@ theorem square_places {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]}
    unfold nativeShiftedQuotient
    rw[mul_comm ((planeMap Ndom) ^ 2),div_mul_cancel₀ _ (pow_ne_zero _ Mn)]
   simpa only [M,u,B₀,Q₀,v,map_mul,map_pow,map_add] using congrArg ext h
- have poll (p:K[X]):0≤ord x (ext (planeMap p)):=by rw[extended_polynomial_order]; positivity
+ have poll (p:K[X]):0≤ord x (ext (planeMap p)):=by rw[extended_polynomial_order];positivity
  have a0:0≤ord x a:=poll _
  have b0:0≤ord x b:=poll _
  let shiftedV (y:K):=ext (planeValue s+planeMap (C y))
  let shiftedP (y:K):=ext (planeMap (p+q*C y))
  let shiftedR (y:K):=ext (planeMap (r+q*(C y) ^ 2))
  have off (e:ℤ) (me:ord x M=e) (low:i₀=e) (site:e=0∨e=1) (credit:c₀=0) :
-   6*c₀≤ ord x k+ord x u+ord x Q₀+4*i₀ ∧
-   5*c₀+ord x a%2≤ ord x k+ord x u+ord x Q₀+5*i₀ ∧
-   6*c₀≤ ord x u+3*ord x Q₀+2*i₀ ∧
+   6*c₀≤ ord x k+ord x u+ord x Q₀+4*i₀∧
+   5*c₀+ord x a%2≤ ord x k+ord x u+ord x Q₀+5*i₀∧
+   6*c₀≤ ord x u+3*ord x Q₀+2*i₀∧
    5*c₀+ord x a%2≤ ord x u+3*ord x Q₀+3*i₀:=by
   have Pv:0≤ord x (P₀ ^ 2*v):=polynomial_product_regular s 2 0 p p2 x
   have Qv:0≤ord x (Q₀ ^ 2*v):=polynomial_product_regular s 2 1 q q2 x
@@ -578,7 +578,7 @@ theorem square_places {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]}
   exact square_local (a:=a) (Q:=Q₀) (k:=k) (u:=u) (V:=v) x e m e 0
    bN me site (Or.inl rfl) a0 (by linarith only[b0]) abOrd m0
    (by simpa using mC) (by simpa using kC) uC
-   (by simpa only [sub_self,zero_sub] using deep) (Or.inr (by rw[sub_self,mul_zero]; exact bd))
+   (by simpa only [sub_self,zero_sub] using deep) (Or.inr (by rw[sub_self,mul_zero];exact bd))
  by_cases loc:∃ j:I,x=jK (BinaryIRSProfile.domain j)
  ·obtain ⟨j,ix⟩:=loc
   have me:ord x M=1:=square_polar_order_locator x ⟨j,ix⟩
@@ -592,25 +592,25 @@ theorem square_places {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]}
     change jK (BinaryIRSProfile.domain i)=x at h
     have ij:=BinaryIRSProfile.domain.injective ((jK).injective (h.trans ix))
     have bad:=(Finset.mem_filter.mp mi).2
-    rw[ij] at bad; omega
+    rw[ij] at bad;omega
    let y:=D.y j
    let yy:=ext (planeMap (C y))
    have vY:shiftedV y=v+yy:=by simp only[shiftedV,v,yy,map_add]
    have pY:shiftedP y=P₀+Q₀*yy:=by simp only[shiftedP,P₀,Q₀,yy,map_add,map_mul]
    have rY:shiftedR y=B₀+Q₀*yy ^ 2:=by simp only[shiftedR,B₀,Q₀,yy,map_add,map_mul,map_pow]
    obtain ⟨_,e₂,e₃⟩:=translated_sums Q₀ P₀ B₀ v yy
-   have dY:M ^ 2*k=(shiftedP y) ^ 2+Q₀*shiftedR y:=by rw[pY,rY,e₂]; exact det
-   have uY:M ^ 2*u=shiftedR y+Q₀*(shiftedV y) ^ 2:=by rw[vY,rY,e₃]; exact quo
+   have dY:M ^ 2*k=(shiftedP y) ^ 2+Q₀*shiftedR y:=by rw[pY,rY,e₂];exact det
+   have uY:M ^ 2*u=shiftedR y+Q₀*(shiftedV y) ^ 2:=by rw[vY,rY,e₃];exact quo
    have credit:c₀=(if D.k j=3 then 1 else 0):=cr
-   have c0:0 ≤ c₀:=by rw[credit]; split<;>omega
+   have c0:0 ≤ c₀:=by rw[credit];split<;>omega
    have co:=alpha_high_contact_extension s j hi (cap j) (primitive j) bn p q r qn p2 q2 r2 x ix
-   have co':(shiftedP y=0∨1+2*c₀≤ord x (shiftedP y))∧2*c₀≤ord x Q₀ ∧
-     (shiftedR y=0∨2+2*c₀≤ord x (shiftedR y)) ∧
+   have co':(shiftedP y=0∨1+2*c₀≤ord x (shiftedP y))∧2*c₀≤ord x Q₀∧
+     (shiftedR y=0∨2+2*c₀≤ord x (shiftedR y))∧
      (shiftedV y≠0 → ord x (shiftedV y)≤0 →
-      (shiftedP y=0∨3+4*c₀≤2*ord x (shiftedP y)+ord x (shiftedV y)) ∧
-      1+4*c₀≤2*ord x Q₀+ord x (shiftedV y) ∧
+      (shiftedP y=0∨3+4*c₀≤2*ord x (shiftedP y)+ord x (shiftedV y))∧
+      1+4*c₀≤2*ord x Q₀+ord x (shiftedV y)∧
        (shiftedR y=0∨5+4*c₀≤2*ord x (shiftedR y)+ord x (shiftedV y))):=by
-    rw[credit]; exact co
+    rw[credit];exact co
    obtain ⟨pC,qC,rC,mix⟩:=co'
    obtain ⟨m,m0,mC,kC,uC,_,_,deep⟩:=alpha_plane_high_full (p:=shiftedP y) (q:=Q₀)
     (r:=shiftedR y) (V:=shiftedV y) (M:=M) (k:=k) (U:=u)
@@ -627,7 +627,7 @@ theorem square_places {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]}
     have d:(2:ℤ)≤↑(2*D.k j-2:ℕ):=by omega
     exact extended_order_at_least _ _ 2 (bd.imp_right (d.trans ·))
    exact square_local (a:=a) (Q:=Q₀) (k:=k) (u:=u) (V:=shiftedV y) x 1 m i₀ c₀
-    bN me (Or.inl low) cs a0 (by rw[low]; linarith only[b1]) abOrd m0 mC
+    bN me (Or.inl low) cs a0 (by rw[low];linarith only[b1]) abOrd m0 mC
     (by simpa only [low,mul_zero,sub_zero] using kC)
     (by simpa only [low,mul_zero,add_zero] using uC)
     (by simpa only [low,sub_zero] using deep) bd'

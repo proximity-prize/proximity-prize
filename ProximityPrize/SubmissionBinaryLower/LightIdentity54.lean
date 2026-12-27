@@ -69,7 +69,7 @@ theorem terminal_allowance_at {D:KerD45Data} {j:I} {x:L}
  simp only[e]
 theorem TerminalSiteAt.site_values {D:KerD45Data} {x:L} {kind:TerminalSiteKind}
   (site:TerminalSiteAt D x kind):
-  ord x (ext (planeMap Ndom))=kind.isNode ∧
+  ord x (ext (planeMap Ndom))=kind.isNode∧
   squarePolarAllowance D x=kind.lowAllowance∧alphaThreeCredit D x=kind.threeCredit:=by
  cases site with
  | exterior n=>
@@ -211,7 +211,7 @@ noncomputable def NativeAlphaData.TerminalData.pointNumbers
  effectivePole:=m
  determinant:=ord x (ext (nativeDeterminantValue p q r))
  crossOrder:=ord x (ext A.P)
- shiftedLoss:= -ord x (ext (nativeShiftedQuotient s q r))
+ shiftedLoss:=-ord x (ext (nativeShiftedQuotient s q r))
  firstDirection:=ord x (ext R)
  wronskianOrder:=ord x (ext (planeMap q))
  secondCoefficient:=ord x (ext B.next)
@@ -250,7 +250,7 @@ theorem NativeAlphaData.TerminalData.point_rows {D:KerD45Data} {s:KerD45Syzygy D
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
   (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<520856)
   (cap: ∀ i,D.k i≤3)
-  (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+  (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x:L)
   {kind:TerminalSiteKind} (atSite:TerminalSiteAt D x kind):
   ∃ m,TerminalPointRows kind (data.pointNumbers x m):=by
@@ -362,8 +362,8 @@ theorem NativeAlphaData.TerminalData.point_rows {D:KerD45Data} {s:KerD45Syzygy D
   rwa [ag,bg] at hh
  refine ⟨m,{
   leading_nonneg:=aReg
-  middle_lower:= ?_
-  source_lower:= ?_
+  middle_lower:=?_
+  source_lower:=?_
   first_numerator_nonneg:=pol _
   second_numerator_nonneg:=pol _
   first_denominator_nonneg:=pol _
@@ -376,17 +376,17 @@ theorem NativeAlphaData.TerminalData.point_rows {D:KerD45Data} {s:KerD45Syzygy D
    linarith only[mθ,third0]
   first_source_simple:=yB
   second_source_simple:=zB
-  first_factor:= ?_
+  first_factor:=?_
   second_factor:=oB
   wronskian:=qOrd
   determinant_lower:=kLower
-  shift_cap:= ?_
-  polar_exact:= ?_
-  middle_plane:= ?_
+  shift_cap:=?_
+  polar_exact:=?_
+  middle_plane:=?_
   cross_formula:=data.cross_order x
   cross_low:=wpC.1
-  cross_upper_first:= ?_
-  cross_upper_second:= ?_
+  cross_upper_first:=?_
+  cross_upper_second:=?_
   w_eq:=fwEq
   phi_eq:=phiC
   det_eq:=kEq
@@ -401,20 +401,20 @@ theorem NativeAlphaData.TerminalData.point_rows {D:KerD45Data} {s:KerD45Syzygy D
   coprime_second:=sourceU.1
   originY:=fun h=> (nodes (me'.trans h)).1
   originY1:=fun h=> (nodes (me'.trans h)).2
-  exteriorY1:= ?_
-  quartic_limit:= ?_
+  exteriorY1:=?_
+  quartic_limit:=?_
   quartic_first:=quartic
-  R_lower_node:= ?_
-  polar_lower:= ?_
-  high_leading:= ?_
-  exception_leading:= ?_
-  three_leading:= ?_
-  three_middle:= ?_
-  high_resultant:= ?_
-  zero_resultant:= ?_
-  three_resultant:= ?_
-  one_resultant:= ?_
-  three_effective_pole_cap:= ?_
+  R_lower_node:=?_
+  polar_lower:=?_
+  high_leading:=?_
+  exception_leading:=?_
+  three_leading:=?_
+  three_middle:=?_
+  high_resultant:=?_
+  zero_resultant:=?_
+  three_resultant:=?_
+  one_resultant:=?_
+  three_effective_pole_cap:=?_
  }⟩
  ·rw[allow] at bh
   simpa only [n,NativeAlphaData.TerminalData.pointNumbers,me'] using bh
@@ -534,10 +534,10 @@ def quad (D:KerD45Data) (P:EL):EL:=
 def minimum60 (D:KerD45Data) (x:L):ℕ:=
  (3*(((Ndom.map jK).rootMultiplicity x):ℤ)+alphaThreeCredit D x-2*squarePolarAllowance D x).toNat
 def Valid (D:KerD45Data) (x:L) (O:ℕ):Prop:=
- minimum60 D x≤max 1 O∧D.gj 1≠0 ∧
+ minimum60 D x≤max 1 O∧D.gj 1≠0∧
  ∀P:EL,form D.f1 P≠0→form D.f0 P=form D.f1 P*rationalDerivative P→
- ord x (form D.f1 P)≤O ∨
- ord x (form D.f1 P)+ord x (ext (planeMap (D.gj 1)))≤2*O ∨
+ ord x (form D.f1 P)≤O∨
+ ord x (form D.f1 P)+ord x (ext (planeMap (D.gj 1)))≤2*O∨
  (quad D P≠0∧ord x (quad D P)<O)
 def light (D:KerD45Data) (x:L) (R:ℕ):ℕ:=
  if h:∃O,Valid D x O then (3*R+20+(if ((D.gj 2).map jK).rootMultiplicity x≠1 then 10 else 0)-(20*Nat.find h+15*min (((D.gj 2).map jK).rootMultiplicity x) (max 1 (((D.gj 1).map jK).rootMultiplicity x))))/2 else 0
@@ -559,7 +559,7 @@ theorem cash_zero {D:KerD45Data} {x:L} {R due:ℕ} (h:Valid D x 0):
  rw[cash,amount,ite_eq_left h]
  omega
 theorem amount_spec (D:KerD45Data) (x:L) (R:ℕ):
- amount D x R=0∨(Valid D x 0∧amount D x R≤4*R)∨∃O,0<O∧Valid D x O ∧
+ amount D x R=0∨(Valid D x 0∧amount D x R≤4*R)∨∃O,0<O∧Valid D x O∧
  2*amount D x R+20*O+15*min (((D.gj 2).map jK).rootMultiplicity x) (max 1 (((D.gj 1).map jK).rootMultiplicity x))≤3*R+20+(if ((D.gj 2).map jK).rootMultiplicity x≠1 then 10 else 0):=by
  by_cases zero:amount D x R=0
  ·exact .inl zero
@@ -637,7 +637,7 @@ theorem bound (x:F) {a b c V P p q:W} (an:a≠0) (bn:b≠0) (qn:q≠0)
  (hv:ord x (a*V^4+b*V^2+c)≤O∨ord x (a*V^4+b*V^2+c)+ord x b≤2*O) (ds:ord x (∂ (b*(V+p/q)))<O)
  (rb:4*ord x q-2*ord x a+ord x (a*V^4+b*V^2+c)-ord x b+4*ord x (∂ (b*(V+p/q)))+3≤6*O)
  (ra:8*ord x q-5*ord x a+ord x (a*V^4+b*V^2+c)+8*ord x (∂ (b*(V+p/q)))+5≤12*O):
- ord x (a*P^4+b*P^2+c)≤O∨ord x (a*P^4+b*P^2+c)+ord x b≤2*O ∨
+ ord x (a*P^4+b*P^2+c)≤O∨ord x (a*P^4+b*P^2+c)+ord x b≤2*O∨
  (∂ (b*(V+P))≠0∧ord x (∂ (b*(V+P)))<O):=by
  by_cases low:ord x (a*P^4+b*P^2+c)≤O
  ·exact .inl low

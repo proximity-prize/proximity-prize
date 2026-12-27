@@ -15,7 +15,7 @@ local notation "E" => FractionRing K[X]
 local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
 attribute [local irreducible] Ndom
-private theorem nz (p:K[X]) (pn:p≠0):planeMap p≠0 :=
+private theorem nz (p:K[X]) (pn:p≠0):planeMap p≠0:=
  fun z => pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
 private theorem Mn:planeMap Ndom≠0:=nz _ (fun z => by
  have h:=locator_degree
@@ -44,7 +44,7 @@ theorem native_general_companion_places {D:KerD45Data} (S:KerD45Syzygy D)
   let k:=ext (nativeDeterminantValue p q r)
   let u:=ext (nativeShiftedQuotient S q r)
   let low:=squarePolarAllowance D x
-  (-4*low≤ ord x k+max 0 (-ord x j)+ord x u ∧
+  (-4*low≤ ord x k+max 0 (-ord x j)+ord x u∧
    2*max 0 (-ord x (ext T))≤2*ord x k+ord x a+6*low):=by
  let a:=ext (planeMap (D.gj 2))
  let b:=ext (planeMap (D.gj 1))
@@ -98,22 +98,22 @@ theorem native_general_companion_places {D:KerD45Data} (S:KerD45Syzygy D)
    unfold nativeShiftedQuotient
    rw[mul_comm ((planeMap Ndom)^2),div_mul_cancel₀ _ (pow_ne_zero _ Mn)]
   simpa only [M,U,B,Q,v,map_mul,map_pow,map_add] using congrArg ext h
- have a0:0≤ ord x a:=by dsimp only[a]; rw[extended_polynomial_order]; positivity
- have b0:0≤ ord x b:=by dsimp only[b]; rw[extended_polynomial_order]; positivity
- have c0:0≤ ord x c:=by dsimp only[c]; rw[extended_polynomial_order]; positivity
- have P0:0≤ ord x P:=by dsimp only[P]; rw[extended_polynomial_order]; positivity
- have Q0:0≤ ord x Q:=by dsimp only[Q]; rw[extended_polynomial_order]; positivity
- have B0:0≤ ord x B:=by dsimp only[B]; rw[extended_polynomial_order]; positivity
+ have a0:0≤ ord x a:=by dsimp only[a];rw[extended_polynomial_order];positivity
+ have b0:0≤ ord x b:=by dsimp only[b];rw[extended_polynomial_order];positivity
+ have c0:0≤ ord x c:=by dsimp only[c];rw[extended_polynomial_order];positivity
+ have P0:0≤ ord x P:=by dsimp only[P];rw[extended_polynomial_order];positivity
+ have Q0:0≤ ord x Q:=by dsimp only[Q];rw[extended_polynomial_order];positivity
+ have B0:0≤ ord x B:=by dsimp only[B];rw[extended_polynomial_order];positivity
  have Pv:0≤ ord x (P^2*v):=polynomial_product_regular S 2 0 p p2 x
  have Qv:0≤ ord x (Q^2*v):=polynomial_product_regular S 2 1 q q2 x
  have Bv:0≤ ord x (B^2*v):=polynomial_product_regular S 1 0 r r2 x
- have kBound:max 0 (-ord x v)-2*ord x M≤ ord x k :=
+ have kBound:max 0 (-ord x v)-2*ord x M≤ ord x k:=
   general_determinant_order_off_high (p:=P) (q:=Q) (r:=B) (M:=M) (v:=v) (k:=k)
    x qN mN kN det P0 Q0 B0 Pv Qv Bv
- change -4*low≤ ord x k+max 0 (-ord x J)+ord x U ∧
+ change -4*low≤ ord x k+max 0 (-ord x J)+ord x U∧
   2*max 0 (-ord x T₀)≤2*ord x k+ord x a+6*low
  have off (e:ℤ) (e01:e=0∨e=1) (me:ord x M=e) (el:low=e) :
-   -4*low≤ ord x k+max 0 (-ord x J)+ord x U ∧
+   -4*low≤ ord x k+max 0 (-ord x J)+ord x U∧
    2*max 0 (-ord x T₀)≤2*ord x k+ord x a+6*low:=by
   simpa only [el] using general_companion_T_poles_off_high (a:=a) (b:=b) (c:=c)
    (p:=P) (q:=Q) (r:=B) (v:=v) (H:=H) (M:=M) (J:=J) (k:=k) (U:=U) (R:=R₀) (T:=T₀)
@@ -143,14 +143,14 @@ theorem native_general_companion_places {D:KerD45Data} (S:KerD45Syzygy D)
    have Pe:P₀=P+Q*Y₀:=by simp only[P₀,P,Q,Y₀,map_add,map_mul]
    have Be:B₀=B+Q*Y₀^2:=by simp only[B₀,B,Q,Y₀,map_add,map_mul,map_pow]
    obtain ⟨e₁,e₂,e₃⟩:=translated_sums Q P B v Y₀
-   have line':M*J=Q*V+P₀:=by rw[Ve,Pe,e₁]; exact line
-   have det':M^2*k=P₀^2+Q*B₀:=by rw[Pe,Be,e₂]; exact det
-   have quot':M^2*U=B₀+Q*V^2:=by rw[Be,Ve,e₃]; exact quot
+   have line':M*J=Q*V+P₀:=by rw[Ve,Pe,e₁];exact line
+   have det':M^2*k=P₀^2+Q*B₀:=by rw[Pe,Be,e₂];exact det
+   have quot':M^2*U=B₀+Q*V^2:=by rw[Be,Ve,e₃];exact quot
    have P1:P₀=0∨1≤ ord x P₀:=by
     rw[ix]
     apply extended_order_at_least _ _ 1
     have d:=(native_high_shifted_wronskian_orders i hi p q r p2 q2 r2).1
-    exact d.imp (by intro z; rw[z,map_zero]) (by intro z; rw[ord_algebraMap]; exact_mod_cast z)
+    exact d.imp (by intro z;rw[z,map_zero]) (by intro z;rw[ord_algebraMap];exact_mod_cast z)
    obtain ⟨B2,mixed⟩:=shifted_mixture_of_extension S p q r qn bn p2 q2 r2 i hi (cap i) x ix
    obtain ⟨k0,km⟩:=general_determinant_order_high (p:=P₀) (q:=Q) (r:=B₀) (V:=V) (M:=M)
     (k:=k) x qN mN kN det' me Q0 P1 B2 mixed
@@ -168,8 +168,8 @@ theorem native_general_companion_places {D:KerD45Data} (S:KerD45Syzygy D)
     omega
    have c3:C₀=0∨3≤ ord x C₀:=by
     by_cases z:cy=0
-    ·exact Or.inl (by dsimp only[C₀]; rw[z,map_zero,map_zero])
-    have t:2*D.k i-1≤ cy.rootMultiplicity (BinaryIRSProfile.domain i) :=
+    ·exact Or.inl (by dsimp only[C₀];rw[z,map_zero,map_zero])
+    have t:2*D.k i-1≤ cy.rootMultiplicity (BinaryIRSProfile.domain i):=
      (le_rootMultiplicity_iff z).mpr (native_shifted_slope_contact i)
     right
     dsimp only[C₀]
@@ -218,7 +218,7 @@ private theorem char2_poly_deriv_rootMultiplicity (x:L) (u:L[X]) (un:u.derivativ
     exact dvd_mul_of_dvd_left (pow_dvd_pow _ hle) _
  exact (le_rootMultiplicity_iff un).mpr hdvd
 private theorem char2_sq_deriv_order (x:L) (z u w:K[X]) (sq:z ^ 2=(u*w).derivative) :
-  ext (planeMap z)=0 ∨
+  ext (planeMap z)=0∨
    (ord x (ext (planeMap u))+ord x (ext (planeMap w)))/2≤ord x (ext (planeMap z)):=by
  by_cases zn:z=0
  ·exact Or.inl (by rw[zn,map_zero,map_zero])
@@ -300,39 +300,39 @@ theorem native_general_T_place_no_a {D:KerD45Data} (S:KerD45Syzygy D)
    unfold nativeDeterminantValue
    rw[mul_comm ((planeMap Ndom)^2),div_mul_cancel₀ _ (pow_ne_zero _ Mn)]
   simpa only [M,k,P,Q,B,map_mul,map_pow,map_add] using congrArg ext h
- have a0:0≤ ord x a:=by dsimp only[a]; rw[extended_polynomial_order]; positivity
- have b0:0≤ ord x b:=by dsimp only[b]; rw[extended_polynomial_order]; positivity
- have c0:0≤ ord x c:=by dsimp only[c]; rw[extended_polynomial_order]; positivity
- have P0:0≤ ord x P:=by dsimp only[P]; rw[extended_polynomial_order]; positivity
- have Q0:0≤ ord x Q:=by dsimp only[Q]; rw[extended_polynomial_order]; positivity
- have B0:0≤ ord x B:=by dsimp only[B]; rw[extended_polynomial_order]; positivity
+ have a0:0≤ ord x a:=by dsimp only[a];rw[extended_polynomial_order];positivity
+ have b0:0≤ ord x b:=by dsimp only[b];rw[extended_polynomial_order];positivity
+ have c0:0≤ ord x c:=by dsimp only[c];rw[extended_polynomial_order];positivity
+ have P0:0≤ ord x P:=by dsimp only[P];rw[extended_polynomial_order];positivity
+ have Q0:0≤ ord x Q:=by dsimp only[Q];rw[extended_polynomial_order];positivity
+ have B0:0≤ ord x B:=by dsimp only[B];rw[extended_polynomial_order];positivity
  have Pv:0≤ ord x (P^2*v):=polynomial_product_regular S 2 0 p p2 x
  have Qv:0≤ ord x (Q^2*v):=polynomial_product_regular S 2 1 q q2 x
  have Bv:0≤ ord x (B^2*v):=polynomial_product_regular S 1 0 r r2 x
- have kBound:max 0 (-ord x v)-2*ord x M≤ ord x k :=
+ have kBound:max 0 (-ord x v)-2*ord x M≤ ord x k:=
   general_determinant_order_off_high (p:=P) (q:=Q) (r:=B) (M:=M) (v:=v) (k:=k)
    x qN mN kN det P0 Q0 B0 Pv Qv Bv
  have pA:P=0∨ord x a/2≤ord x P:=by
   rcases char2_sq_deriv_order x p (D.gj 2) (D.gj 0) p2 with h | h
   ·exact Or.inl h
-  ·right; change (ord x a+ord x c)/2≤ord x P at h; omega
+  ·right;change (ord x a+ord x c)/2≤ord x P at h;omega
  have qA:Q=0∨ord x a/2≤ord x Q:=by
   rcases char2_sq_deriv_order x q (D.gj 2) (D.gj 1) q2 with h | h
   ·exact Or.inl h
-  ·right; change (ord x a+ord x b)/2≤ord x Q at h; omega
+  ·right;change (ord x a+ord x b)/2≤ord x Q at h;omega
  have kA_off (e:ℤ) (me:ord x M=e):ord x a/2-2*e≤ord x k:=by
   have hP2:P ^ 2=0∨ord x a/2≤ord x (P ^ 2):=by
    rcases pA with h | h
    ·exact Or.inl (by rw[h,zero_pow (by decide)])
    ·by_cases pz:P=0
     ·exact Or.inl (by rw[pz,zero_pow (by decide)])
-    ·right; rw[ord_pow x pz]; omega
+    ·right;rw[ord_pow x pz];omega
   have hQB:Q*B=0∨ord x a/2≤ord x (Q*B):=by
    rcases qA with h | h
    ·exact Or.inl (by rw[h,zero_mul])
    ·by_cases bz:B=0
     ·exact Or.inl (by rw[bz,mul_zero])
-    ·right; rw[ord_mul x qN bz]; omega
+    ·right;rw[ord_mul x qN bz];omega
   have hmk:=general_ord_add_lower x (det ▸ mul_ne_zero (pow_ne_zero _ mN) kN) hP2 hQB
   rw[min_self,← det,ord_mul x (pow_ne_zero _ mN) kN,ord_pow x mN,me] at hmk
   omega
@@ -368,12 +368,12 @@ theorem native_general_T_place_no_a {D:KerD45Data} (S:KerD45Syzygy D)
    have Pe:P₀=P+Q*Y₀:=by simp only[P₀,P,Q,Y₀,map_add,map_mul]
    have Be:B₀=B+Q*Y₀^2:=by simp only[B₀,B,Q,Y₀,map_add,map_mul,map_pow]
    obtain ⟨_,e₂,_⟩:=translated_sums Q P B v Y₀
-   have det':M^2*k=P₀^2+Q*B₀:=by rw[Pe,Be,e₂]; exact det
+   have det':M^2*k=P₀^2+Q*B₀:=by rw[Pe,Be,e₂];exact det
    have P1:P₀=0∨1≤ ord x P₀:=by
     rw[ix]
     apply extended_order_at_least _ _ 1
     have d:=(native_high_shifted_wronskian_orders i hi p q r p2 q2 r2).1
-    exact d.imp (by intro z; rw[z,map_zero]) (by intro z; rw[ord_algebraMap]; exact_mod_cast z)
+    exact d.imp (by intro z;rw[z,map_zero]) (by intro z;rw[ord_algebraMap];exact_mod_cast z)
    obtain ⟨B2,mixed⟩:=shifted_mixture_of_extension S p q r qn bn p2 q2 r2 i hi (cap i) x ix
    obtain ⟨k0,km⟩:=general_determinant_order_high (p:=P₀) (q:=Q) (r:=B₀) (V:=V) (M:=M)
     (k:=k) x qN mN kN det' me Q0 P1 B2 mixed
@@ -391,8 +391,8 @@ theorem native_general_T_place_no_a {D:KerD45Data} (S:KerD45Syzygy D)
     omega
    have c3:C₀=0∨3≤ ord x C₀:=by
     by_cases z:cy=0
-    ·exact Or.inl (by dsimp only[C₀]; rw[z,map_zero,map_zero])
-    have t:2*D.k i-1≤ cy.rootMultiplicity (BinaryIRSProfile.domain i) :=
+    ·exact Or.inl (by dsimp only[C₀];rw[z,map_zero,map_zero])
+    have t:2*D.k i-1≤ cy.rootMultiplicity (BinaryIRSProfile.domain i):=
      (le_rootMultiplicity_iff z).mpr (native_shifted_slope_contact i)
     right
     dsimp only[C₀]
@@ -401,7 +401,7 @@ theorem native_general_T_place_no_a {D:KerD45Data} (S:KerD45Syzygy D)
    have qHigh:(ord x a+1)/2≤ord x Q:=by
     rcases char2_sq_deriv_order x q (D.gj 2) (D.gj 1) q2 with h | h
     ·exact (qN h).elim
-    ·change (ord x a+ord x b)/2≤ord x Q at h; omega
+    ·change (ord x a+ord x b)/2≤ord x Q at h;omega
    have pHigh:P₀=0∨(ord x a+3)/2≤ord x P₀:=by
     have hsq:=char2_shifted_P0_sq (D.gj 2) (D.gj 1) (D.gj 0) p q y p2 q2
     rw[← native_quartic_at_scalar D y] at hsq
@@ -414,24 +414,24 @@ theorem native_general_T_place_no_a {D:KerD45Data} (S:KerD45Syzygy D)
      have hp0:p+q*C y=0:=by
       by_contra hne
       exact pow_ne_zero 2 hne hsq
-     exact Or.inl (by dsimp only[P₀]; rw[hp0,map_zero,map_zero])
+     exact Or.inl (by dsimp only[P₀];rw[hp0,map_zero,map_zero])
     ·rcases char2_sq_deriv_order x (p+q*C y) (D.gj 2) cy hsq with h | h
      ·exact Or.inl h
-     ·right; change (ord x a+ord x C₀)/2≤ord x P₀ at h; omega
+     ·right;change (ord x a+ord x C₀)/2≤ord x P₀ at h;omega
    have kA_high:(ord x a+1)/2≤ord x k:=by
     have hP2:P₀ ^ 2=0∨(ord x a+1)/2+2≤ord x (P₀ ^ 2):=by
      rcases pHigh with h | h
      ·exact Or.inl (by rw[h,zero_pow (by decide)])
      ·by_cases pz:P₀=0
       ·exact Or.inl (by rw[pz,zero_pow (by decide)])
-      ·right; rw[ord_pow x pz]; omega
+      ·right;rw[ord_pow x pz];omega
     have hQB:Q*B₀=0∨(ord x a+1)/2+2≤ord x (Q*B₀):=by
      have B2':B₀=0∨2≤ord x B₀:=B2
      rcases B2' with h | h
      ·exact Or.inl (by rw[h,mul_zero])
      ·by_cases bz:B₀=0
       ·exact Or.inl (by rw[bz,mul_zero])
-      ·right; rw[ord_mul x qN bz]; omega
+      ·right;rw[ord_mul x qN bz];omega
     have hmk:=general_ord_add_lower x (det' ▸ mul_ne_zero (pow_ne_zero _ mN) kN) hP2 hQB
     rw[min_self,← det',ord_mul x (pow_ne_zero _ mN) kN,ord_pow x mN,me] at hmk
     omega
@@ -496,9 +496,9 @@ theorem native_general_companion_place_low_neg_J {D:KerD45Data} (S:KerD45Syzygy 
    unfold nativeShiftedQuotient
    rw[mul_comm ((planeMap Ndom)^2),div_mul_cancel₀ _ (pow_ne_zero _ Mn)]
   simpa only [M,U,B,Q,v,map_mul,map_pow,map_add] using congrArg ext h
- have P0:0≤ ord x P:=by dsimp only[P]; rw[extended_polynomial_order]; positivity
- have Q0:0≤ ord x Q:=by dsimp only[Q]; rw[extended_polynomial_order]; positivity
- have B0:0≤ ord x B:=by dsimp only[B]; rw[extended_polynomial_order]; positivity
+ have P0:0≤ ord x P:=by dsimp only[P];rw[extended_polynomial_order];positivity
+ have Q0:0≤ ord x Q:=by dsimp only[Q];rw[extended_polynomial_order];positivity
+ have B0:0≤ ord x B:=by dsimp only[B];rw[extended_polynomial_order];positivity
  have Pv:0≤ ord x (P^2*v):=polynomial_product_regular S 2 0 p p2 x
  have Qv:0≤ ord x (Q^2*v):=polynomial_product_regular S 2 1 q q2 x
  have Bv:0≤ ord x (B^2*v):=polynomial_product_regular S 1 0 r r2 x
@@ -508,11 +508,11 @@ theorem native_general_companion_place_low_neg_J {D:KerD45Data} (S:KerD45Syzygy 
   rw[me] at h
   omega
  exact general_companion_pole_off_high_neg_J x qN mN uN line quot me P0 Q0 B0 kBound jneg
-noncomputable def threePolarNodes (D:KerD45Data):Finset L :=
+noncomputable def threePolarNodes (D:KerD45Data):Finset L:=
  ((Finset.univ:Finset I).filter fun i => D.k i=3).map
   ⟨fun i => jK (BinaryIRSProfile.domain i),fun _ _ h =>
    BinaryIRSProfile.domain.injective ((jK).injective h)⟩
-noncomputable def threeSiteIndicator (D:KerD45Data) (x:L):ℤ :=
+noncomputable def threeSiteIndicator (D:KerD45Data) (x:L):ℤ:=
  if x∈threePolarNodes D then 1 else 0
 theorem threePolarNodes_card (D:KerD45Data) (cap:∀ i,D.k i≤3):(threePolarNodes D).card=D.n3:=by
  unfold threePolarNodes KerD45Data.n3
@@ -547,7 +547,7 @@ theorem native_general_T_place_no_a_three {D:KerD45Data} (S:KerD45Syzygy D)
  ·obtain ⟨i,hi3,ix'⟩:=Finset.mem_map.mp h3
   have hk3:D.k i=3:=(Finset.mem_filter.mp hi3).2
   have ix:x=jK (BinaryIRSProfile.domain i):=ix'.symm
-  have ind1:threeSiteIndicator D x=1:=by unfold threeSiteIndicator; simp[h3]
+  have ind1:threeSiteIndicator D x=1:=by unfold threeSiteIndicator;simp[h3]
   have lo:squarePolarAllowance D x=0:=by
    unfold squarePolarAllowance
    have hnot:x∉squarePolarLowNodes D:=by
@@ -609,7 +609,7 @@ theorem native_general_T_place_no_a_three {D:KerD45Data} (S:KerD45Syzygy D)
   have Pe:P₀=P+Q*Y₀:=by simp only[P₀,P,Q,Y₀,map_add,map_mul]
   have Be:B₀=B+Q*Y₀^2:=by simp only[B₀,B,Q,Y₀,map_add,map_mul,map_pow]
   obtain ⟨_,e₂,_⟩:=translated_sums Q P B v Y₀
-  have det':M^2*k=P₀^2+Q*B₀:=by rw[Pe,Be,e₂]; exact det
+  have det':M^2*k=P₀^2+Q*B₀:=by rw[Pe,Be,e₂];exact det
   have Cform:C₀=a*Y₀^4+b*Y₀^2+c:=by
    dsimp only[C₀,cy]
    rw[native_quartic_at_scalar]
@@ -629,8 +629,8 @@ theorem native_general_T_place_no_a_three {D:KerD45Data} (S:KerD45Syzygy D)
    omega
   have c5:C₀=0∨5≤ ord x C₀:=by
    by_cases z:cy=0
-   ·exact Or.inl (by dsimp only[C₀]; rw[z,map_zero,map_zero])
-   have t:2*D.k i-1≤ cy.rootMultiplicity (BinaryIRSProfile.domain i) :=
+   ·exact Or.inl (by dsimp only[C₀];rw[z,map_zero,map_zero])
+   have t:2*D.k i-1≤ cy.rootMultiplicity (BinaryIRSProfile.domain i):=
     (le_rootMultiplicity_iff z).mpr (native_shifted_slope_contact i)
    right
    dsimp only[C₀]
@@ -640,12 +640,12 @@ theorem native_general_T_place_no_a_three {D:KerD45Data} (S:KerD45Syzygy D)
    rw[ix]
    apply extended_order_at_least (BinaryIRSProfile.domain i) (planeMap (r+q*(C y)^2)) 4
    have gr:=native_high_shifted_r_order_four_three i hk3 bn p q r p2 q2 r2
-   exact gr.imp (by intro z; rw[z,map_zero])
-    (by intro h; rw[ord_algebraMap]; exact_mod_cast h)
+   exact gr.imp (by intro z;rw[z,map_zero])
+    (by intro h;rw[ord_algebraMap];exact_mod_cast h)
   have qHigh:(ord x a+3)/2≤ ord x Q:=by
    rcases char2_sq_deriv_order x q (D.gj 2) (D.gj 1) q2 with h|h
    ·exact (qN h).elim
-   ·change (ord x a+ord x b)/2≤ ord x Q at h; omega
+   ·change (ord x a+ord x b)/2≤ ord x Q at h;omega
   have pHigh:P₀=0∨(ord x a+5)/2≤ ord x P₀:=by
    have hsq:=char2_shifted_P0_sq (D.gj 2) (D.gj 1) (D.gj 0) p q y p2 q2
    rw[←native_quartic_at_scalar D y] at hsq
@@ -658,23 +658,23 @@ theorem native_general_T_place_no_a_three {D:KerD45Data} (S:KerD45Syzygy D)
     have hp0:p+q*C y=0:=by
      by_contra hne
      exact pow_ne_zero 2 hne hsq
-    exact Or.inl (by dsimp only[P₀]; rw[hp0,map_zero,map_zero])
+    exact Or.inl (by dsimp only[P₀];rw[hp0,map_zero,map_zero])
    ·rcases char2_sq_deriv_order x (p+q*C y) (D.gj 2) cy hsq with h|h
     ·exact Or.inl h
-    ·right; change (ord x a+ord x C₀)/2≤ ord x P₀ at h; omega
+    ·right;change (ord x a+ord x C₀)/2≤ ord x P₀ at h;omega
   have ka:(ord x a+3)/2+2≤ ord x k:=by
    have hP2:P₀^2=0∨(ord x a+3)/2+4≤ ord x (P₀^2):=by
     rcases pHigh with h|h
     ·exact Or.inl (by rw[h,zero_pow (by decide)])
     ·by_cases pz:P₀=0
      ·exact Or.inl (by rw[pz,zero_pow (by decide)])
-     ·right; rw[ord_pow x pz]; omega
+     ·right;rw[ord_pow x pz];omega
    have hQB:Q*B₀=0∨(ord x a+3)/2+4≤ ord x (Q*B₀):=by
     rcases B4 with h|h
     ·exact Or.inl (by rw[h,mul_zero])
     ·by_cases bz:B₀=0
      ·exact Or.inl (by rw[bz,mul_zero])
-     ·right; rw[ord_mul x qN bz]; omega
+     ·right;rw[ord_mul x qN bz];omega
    have hmk:=general_ord_add_lower x (det' ▸ mul_ne_zero (pow_ne_zero _ mN) kN) hP2 hQB
    rw[min_self,←det',ord_mul x (pow_ne_zero _ mN) kN,ord_pow x mN,me] at hmk
    omega
@@ -683,38 +683,38 @@ theorem native_general_T_place_no_a_three {D:KerD45Data} (S:KerD45Syzygy D)
    intro Vn _
    let x₀:=BinaryIRSProfile.domain i
    let V0:=planeValue S+planeMap (C y)
-   have V0n:V0≠0:=fun z => Vn (by dsimp only[V]; rw[show planeValue S+planeMap (C y)=V0 from rfl,z,map_zero])
+   have V0n:V0≠0:=fun z => Vn (by dsimp only[V];rw[show planeValue S+planeMap (C y)=V0 from rfl,z,map_zero])
    obtain ⟨ap,mq,br⟩:=native_high_shifted_three_wronskians_three S i hk3 bn p q r qn p2 q2 r2 V0n
    have localOrd (u:E) (un:u≠0):ord x (ext u)=ord x₀ u:=by
     rw[ix,ord_extend jK x₀ u un]
    have hP7:P₀=0∨7≤2*ord x P₀+ord x V:=by
     rcases ap with z|l
-    ·exact Or.inl (by dsimp only[P₀]; rw[z,map_zero])
+    ·exact Or.inl (by dsimp only[P₀];rw[z,map_zero])
     by_cases z:planeMap (p+q*C y)=0
-    ·exact Or.inl (by dsimp only[P₀]; rw[z,map_zero])
-    exact Or.inr (by dsimp only[P₀,V]; rw[localOrd _ z,localOrd V0 V0n]; exact l)
+    ·exact Or.inl (by dsimp only[P₀];rw[z,map_zero])
+    exact Or.inr (by dsimp only[P₀,V];rw[localOrd _ z,localOrd V0 V0n];exact l)
    have hQ5:5≤2*ord x Q+ord x V:=by
     dsimp only[Q,V]
     rw[localOrd _ (nz _ qn),localOrd V0 V0n]
     exact mq
    have hB9:B₀=0∨9≤2*ord x B₀+ord x V:=by
     rcases br with z|l
-    ·exact Or.inl (by dsimp only[B₀]; rw[z,map_zero])
+    ·exact Or.inl (by dsimp only[B₀];rw[z,map_zero])
     by_cases z:planeMap (r+q*(C y)^2)=0
-    ·exact Or.inl (by dsimp only[B₀]; rw[z,map_zero])
-    exact Or.inr (by dsimp only[B₀,V]; rw[localOrd _ z,localOrd V0 V0n]; exact l)
+    ·exact Or.inl (by dsimp only[B₀];rw[z,map_zero])
+    exact Or.inr (by dsimp only[B₀,V];rw[localOrd _ z,localOrd V0 V0n];exact l)
    have hP2:P₀^2=0∨7-ord x V≤ ord x (P₀^2):=by
     rcases hP7 with h|h
     ·exact Or.inl (by rw[h,zero_pow (by decide)])
     ·by_cases pz:P₀=0
      ·exact Or.inl (by rw[pz,zero_pow (by decide)])
-     ·right; rw[ord_pow x pz]; omega
+     ·right;rw[ord_pow x pz];omega
    have hQB:Q*B₀=0∨7-ord x V≤ ord x (Q*B₀):=by
     rcases hB9 with h|h
     ·exact Or.inl (by rw[h,mul_zero])
     ·by_cases bz:B₀=0
      ·exact Or.inl (by rw[bz,mul_zero])
-     ·right; rw[ord_mul x qN bz]; omega
+     ·right;rw[ord_mul x qN bz];omega
    have hmk:=general_ord_add_lower x (det' ▸ mul_ne_zero (pow_ne_zero _ mN) kN) hP2 hQB
    rw[min_self,←det',ord_mul x (pow_ne_zero _ mN) kN,ord_pow x mN,me] at hmk
    omega
@@ -724,7 +724,7 @@ theorem native_general_T_place_no_a_three {D:KerD45Data} (S:KerD45Syzygy D)
   dsimp only
   rw[ind1,lo]
   omega
- ·have ind0:threeSiteIndicator D x=0:=by unfold threeSiteIndicator; simp[h3]
+ ·have ind0:threeSiteIndicator D x=0:=by unfold threeSiteIndicator;simp[h3]
   have h:=native_general_T_place_no_a S p0 bn p q r qn p2 q2 r2 R T Tn norm cap x
   dsimp only at h ⊢
   rw[ind0]

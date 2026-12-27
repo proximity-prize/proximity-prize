@@ -45,12 +45,12 @@ theorem rankFee_eq (d knee k:ℕ):
  simp only[rankFee,rankKerDFast_eq]
 def fit (hit:Bool) (a:ℕ):=if hit then a else 0
 def Shape (d2 dg d1 ds mode:ℕ):Prop:=
- (0<dg∧dg≤12∧2*(dg/2)=dg) ∧ (0<ds∧ds≤14)∧mode≠3∧dg≤d2∧dg≤d1
+ (0<dg∧dg≤12∧2*(dg/2)=dg)∧(0<ds∧ds≤14)∧mode≠3∧dg≤d2∧dg≤d1
 def rfOrder (p:Plan) (k r:ℕ):ℕ:=
  if p.ds+3≤k then 2*p.dg*k+p.ds*r-p.ds*p.dg
  else t3Vrf0Ord p.mode p.dg p.ds k r
 private theorem shape_bounds (p:Plan) (shape:Shape p.d2 p.dg p.d1 p.ds p.mode):
-  (0<p.dg∧p.dg≤12∧2*(p.dg/2)=p.dg) ∧
+  (0<p.dg∧p.dg≤12∧2*(p.dg/2)=p.dg)∧
   (0<p.ds∧p.ds≤14)∧p.mode≠3∧p.dg≤p.d2∧p.dg≤p.d1:=by
  exact shape
 private theorem rfOrder_eq (p:Plan) (shape:Shape p.d2 p.dg p.d1 p.ds p.mode) (k r:ℕ):
@@ -120,7 +120,6 @@ theorem point_sound (p:Plan) (hknee:2≤p.knee∧p.knee≤24)
   unfold point at h ⊢
   rw[fee_constant p.d p.knee k hknee (by omega),←fee_constant p.d p.knee 24 hknee le_rfl]
   exact h.trans (Nat.add_le_add_left (Nat.mul_le_mul_left _ growth) _)
-/- The allBelow loop and rhsFast are from RKursatV 64.66. -/
 noncomputable def allBelow (f:ℕ→Bool) (n:ℕ):Bool:=Nat.rec true (fun k acc=>acc && f k) n
 theorem allBelow_eq (f:ℕ→Bool) (n:ℕ):allBelow f n=(List.range n).all f:=by
  induction n with
@@ -137,167 +136,153 @@ noncomputable def rhsFast (p:Plan) (k r:ℕ) (hit:Bool):ℕ:=
   (Nat.mul p.dual.vlch1 (2*k-1-r-(p.d1-p.dg))))
   (Nat.mul p.dual.vlch2 (2*k-2-r-(p.d2-p.dg))))
   (Nat.mul p.dual.vrf0 (rfOrder p k r))
-/-- The two levels of the correction spend at most two units per slot. -/
 private theorem slots68 (a b c d : ℕ) :
-    c*b + a*d - 2*(a*c) ≤ resOrdWeighted2Fast a b c d := by
+    c*b+a*d - 2*(a*c) ≤ resOrdWeighted2Fast a b c d:=by
  unfold resOrdWeighted2Fast
  by_cases ha : (a == 0) = true
- · have : a = 0 := by simpa using ha
+ · have : a = 0:=by simpa using ha
    simp [this]
  by_cases hc : (c == 0) = true
- · have : c = 0 := by simpa using hc
-   rw [if_neg ha, if_pos hc]
+ · have : c = 0:=by simpa using hc
+   rw [if_neg ha,if_pos hc]
    simp [this]
- · rw [if_neg ha, if_neg hc]
+ · rw [if_neg ha,if_neg hc]
    dsimp only
    have cap (v w : ℕ) :
-       2 * min (a*c) v + min (a*c - min (a*c) v) w ≤ 2*(a*c) := by
-    have h₁ := min_le_left (a*c) v
-    have h₂ := min_le_left (a*c - min (a*c) v) w
+       2*min (a*c) v+min (a*c - min (a*c) v) w ≤ 2*(a*c):=by
+    have h₁:=min_le_left (a*c) v
+    have h₂:=min_le_left (a*c - min (a*c) v) w
     omega
    exact Nat.sub_le_sub_left (cap _ _) _
-
-/-- A lower bound suffices for the point test, also before the formula becomes exact. -/
 private theorem rf_floor68 (p : Plan) (k r : ℕ) (he : 2*(p.dg/2) = p.dg)
     (hm : p.mode ≠ 3) (hk : 0 < k) :
-    2*p.dg*k + p.ds*r - p.ds*p.dg ≤ rfOrder p k r := by
- have x : p.dg/2 * (4*k+4) = 2*p.dg*k + 2*p.dg := by
+    2*p.dg*k+p.ds*r - p.ds*p.dg ≤ rfOrder p k r:=by
+ have x : p.dg/2*(4*k+4) = 2*p.dg*k+2*p.dg:=by
   calc
-   _ = 2*(2*(p.dg/2))*k + 2*(2*(p.dg/2)) := by ring
-   _ = _ := by rw [he]
- have y : 2*(p.ds*(p.dg/2)) = p.ds*p.dg := by
-  rw [mul_left_comm, he]
- have bound := slots68 p.ds (4*k+4) (p.dg/2) r
+   _ = 2*(2*(p.dg/2))*k+2*(2*(p.dg/2)):=by ring
+   _ = _:=by rw [he]
+ have y : 2*(p.ds*(p.dg/2)) = p.ds*p.dg:=by
+  rw [mul_left_comm,he]
+ have bound:=slots68 p.ds (4*k+4) (p.dg/2) r
  rw [x,y] at bound
- have v : 2*p.dg*k + p.ds*r - p.ds*p.dg ≤
-     resOrdWeighted2Fast p.ds (4*k+4) (p.dg/2) r - 2*p.dg := by omega
+ have v : 2*p.dg*k+p.ds*r - p.ds*p.dg ≤
+     resOrdWeighted2Fast p.ds (4*k+4) (p.dg/2) r - 2*p.dg:=by omega
  unfold rfOrder
  split
  · exact le_rfl
  · unfold t3Vrf0Ord
-   rw [if_neg (by simpa using hk.ne'), if_neg (by simpa using hm)]
+   rw [if_neg (by simpa using hk.ne'),if_neg (by simpa using hm)]
    split
    · exact v.trans (le_max_left _ _)
    · exact v
-
-private noncomputable def both67 (p : Plan) (k : ℕ) (g : Bool → ℕ) : Bool :=
+private noncomputable def both67 (p : Plan) (k : ℕ) (g : Bool → ℕ) : Bool:=
  decide (Nat.add (Nat.mul p.scale (rankFee p.d p.knee k)) (Nat.mul 576 (fit false p.dual.ua)) ≤
    Nat.add p.offset (Nat.mul 576 (g false))) &&
  decide (Nat.add (Nat.mul p.scale (rankFee p.d p.knee k)) (Nat.mul 576 (fit true p.dual.ua)) ≤
    Nat.add p.offset (Nat.mul 576 (g true)))
 private theorem both_sound67 (p : Plan) (k : ℕ) (g : Bool → ℕ)
     (h : both67 p k g = true) (b : Bool) :
-    p.scale*rankFee p.d p.knee k + 576*fit b p.dual.ua ≤ p.offset + 576*g b := by
- have h' := (Bool.and_eq_true _ _).mp h
+    p.scale*rankFee p.d p.knee k+576*fit b p.dual.ua ≤ p.offset+576*g b:=by
+ have h':=(Bool.and_eq_true _ _).mp h
  cases b
  · exact of_decide_eq_true h'.1
  · exact of_decide_eq_true h'.2
-
-/-- Coefficients paid for by the four decreasing terms and the increasing
-parity term. The slope condition lets us eliminate the column index. -/
 structure Support68 where
   a : ℕ
   b : ℕ
   c : ℕ
   d : ℕ
   e : ℕ
-
-def admissible68 (p : Plan) (hit : Bool) (u : Support68) : Bool :=
-  decide (u.a ≤ fit hit p.dual.vh1 ∧ u.b ≤ fit hit p.dual.vh2 ∧
-    u.c ≤ p.dual.vlch1 ∧ u.d ≤ p.dual.vlch2 ∧ u.e ≤ p.dual.vlcg ∧
-    u.a + u.b + u.c + u.d ≤ fit hit p.dual.vg + u.e + p.dual.vrf0 * p.ds)
-
-def bound68 (p : Plan) (u : Support68) (k : ℕ) : ℕ :=
-  2*k*(u.a + u.b + u.c + u.d + p.dual.vrf0*p.dg) -
-    (u.a + 2*u.b + u.c*(1+(p.d1-p.dg)) + u.d*(2+(p.d2-p.dg)) +
-     u.e*p.dg + p.dual.vrf0*p.ds*p.dg)
-
+def admissible68 (p : Plan) (hit : Bool) (u : Support68) : Bool:=
+  decide (u.a ≤ fit hit p.dual.vh1∧u.b ≤ fit hit p.dual.vh2∧
+    u.c ≤ p.dual.vlch1∧u.d ≤ p.dual.vlch2∧u.e ≤ p.dual.vlcg∧
+    u.a+u.b+u.c+u.d ≤ fit hit p.dual.vg+u.e+p.dual.vrf0*p.ds)
+def bound68 (p : Plan) (u : Support68) (k : ℕ) : ℕ:=
+  2*k*(u.a+u.b+u.c+u.d+p.dual.vrf0*p.dg) -
+    (u.a+2*u.b+u.c*(1+(p.d1-p.dg))+u.d*(2+(p.d2-p.dg)) +
+     u.e*p.dg+p.dual.vrf0*p.ds*p.dg)
 private theorem hinge68 (n r d : ℕ) {m w : ℕ} (h : m ≤ w) :
-    m*n ≤ w*(n-d-r) + m*d + m*r := by
+    m*n ≤ w*(n-d-r)+m*d+m*r:=by
   calc
-    _ ≤ m*(n-d-r+d+r) := Nat.mul_le_mul_left _ (by omega)
-    _ = m*(n-d-r) + m*d + m*r := by rw [Nat.mul_add, Nat.mul_add]
-    _ ≤ _ := Nat.add_le_add_right (Nat.add_le_add_right (Nat.mul_le_mul_right _ h) _) _
-
+    _ ≤ m*(n-d-r+d+r):=Nat.mul_le_mul_left _ (by omega)
+    _ = m*(n-d-r)+m*d+m*r:=by rw [Nat.mul_add,Nat.mul_add]
+    _ ≤ _:=Nat.add_le_add_right (Nat.add_le_add_right (Nat.mul_le_mul_right _ h) _) _
 private theorem support68 (p : Plan) (hit : Bool) (u : Support68) (k r : ℕ)
     (he : 2*(p.dg/2) = p.dg) (hm : p.mode ≠ 3)
     (ok : admissible68 p hit u = true) :
-    bound68 p u k ≤ rhs p k r hit := by
+    bound68 p u k ≤ rhs p k r hit:=by
   by_cases h0 : k = 0
   · subst k
     simp [bound68]
   unfold admissible68 at ok
-  obtain ⟨ha,hb,hc,hd,he',bal⟩ := of_decide_eq_true ok
-  have h₁ := hinge68 (2*k) r 1 ha
-  have h₂ := hinge68 (2*k) r 2 hb
-  have h₃ := hinge68 (2*k) r (1+(p.d1-p.dg)) hc
-  have h₄ := hinge68 (2*k) r (2+(p.d2-p.dg)) hd
+  obtain ⟨ha,hb,hc,hd,he',bal⟩:=of_decide_eq_true ok
+  have h₁:=hinge68 (2*k) r 1 ha
+  have h₂:=hinge68 (2*k) r 2 hb
+  have h₃:=hinge68 (2*k) r (1+(p.d1-p.dg)) hc
+  have h₄:=hinge68 (2*k) r (2+(p.d2-p.dg)) hd
   rw [show 2*k-(1+(p.d1-p.dg))-r = 2*k-1-r-(p.d1-p.dg) by omega] at h₃
   rw [show 2*k-(2+(p.d2-p.dg))-r = 2*k-2-r-(p.d2-p.dg) by omega] at h₄
-  have ch : r-p.dg ≤ B6407ParityT3.charge p.d2 p.dg p.d1 r := by
+  have ch : r-p.dg ≤ B6407ParityT3.charge p.d2 p.dg p.d1 r:=by
     unfold B6407ParityT3.charge
     split_ifs
     · exact le_max_left _ _
     · exact le_rfl
-  have hg : u.e*r ≤ p.dual.vlcg * B6407ParityT3.charge p.d2 p.dg p.d1 r + u.e*p.dg := by
+  have hg : u.e*r ≤ p.dual.vlcg*B6407ParityT3.charge p.d2 p.dg p.d1 r+u.e*p.dg:=by
     calc
-      _ ≤ u.e*(r-p.dg+p.dg) := Nat.mul_le_mul_left _ (by omega)
-      _ ≤ _ := by
+      _ ≤ u.e*(r-p.dg+p.dg):=Nat.mul_le_mul_left _ (by omega)
+      _ ≤ _:=by
         rw [Nat.mul_add]
         exact Nat.add_le_add_right (Nat.mul_le_mul he' ch) _
-  have hr := Nat.mul_le_mul_left p.dual.vrf0
+  have hr:=Nat.mul_le_mul_left p.dual.vrf0
     (Nat.sub_le_iff_le_add.mp (rf_floor68 p k r he hm (Nat.pos_of_ne_zero h0)))
-  have hb' := Nat.mul_le_mul_right r bal
-  have hall := Nat.add_le_add (Nat.add_le_add (Nat.add_le_add h₁ h₂) (Nat.add_le_add h₃ h₄))
+  have hb':=Nat.mul_le_mul_right r bal
+  have hall:=Nat.add_le_add (Nat.add_le_add (Nat.add_le_add h₁ h₂) (Nat.add_le_add h₃ h₄))
     (Nat.add_le_add (Nat.add_le_add hg hr) hb')
-  have move (w z : ℕ) : w * fit hit z = fit hit w * z := by cases hit <;> simp [fit]
-  let gap := u.e*r + p.dual.vrf0*p.ds*r + (u.a+u.b+u.c+u.d)*r
+  have move (w z : ℕ) : w*fit hit z = fit hit w*z:=by cases hit <;> simp [fit]
+  let gap:=u.e*r+p.dual.vrf0*p.ds*r+(u.a+u.b+u.c+u.d)*r
   unfold bound68
   apply Nat.sub_le_iff_le_add.mpr
   suffices h :
-      2*k*(u.a+u.b+u.c+u.d+p.dual.vrf0*p.dg) + gap ≤
-      rhs p k r hit + (u.a + 2*u.b + u.c*(1+(p.d1-p.dg)) + u.d*(2+(p.d2-p.dg)) +
-       u.e*p.dg + p.dual.vrf0*p.ds*p.dg) + gap from Nat.le_of_add_le_add_right h
+      2*k*(u.a+u.b+u.c+u.d+p.dual.vrf0*p.dg)+gap ≤
+      rhs p k r hit+(u.a+2*u.b+u.c*(1+(p.d1-p.dg))+u.d*(2+(p.d2-p.dg)) +
+       u.e*p.dg+p.dual.vrf0*p.ds*p.dg)+gap from Nat.le_of_add_le_add_right h
   unfold rhs
   rw [move,move,move]
-  exact le_trans (le_of_eq (by dsimp only [gap]; ring) : _ ≤ _) (le_trans hall (le_of_eq (by dsimp only [gap]; ring)))
-
-noncomputable def row68 (p : Plan) (x y : Support68) (k : ℕ) : Bool :=
-  (decide (p.scale*rankFee p.d p.knee k ≤ p.offset + 576*bound68 p x k) &&
-   decide (p.scale*rankFee p.d p.knee k + 576*p.dual.ua ≤ p.offset + 576*bound68 p y k)) ||
+  exact le_trans (le_of_eq (by dsimp only [gap];ring) : _ ≤ _) (le_trans hall (le_of_eq (by dsimp only [gap];ring)))
+noncomputable def row68 (p : Plan) (x y : Support68) (k : ℕ) : Bool:=
+  (decide (p.scale*rankFee p.d p.knee k ≤ p.offset+576*bound68 p x k) &&
+   decide (p.scale*rankFee p.d p.knee k+576*p.dual.ua ≤ p.offset+576*bound68 p y k)) ||
   allBelow (fun r => both67 p k (rhsFast p k r)) (2*k+1)
-
 theorem fastPoints68 (p : Plan) (x y : Support68)
-    (h : ((decide (2*(p.dg/2) = p.dg ∧ p.mode ≠ 3) && admissible68 p false x &&
+    (h : ((decide (2*(p.dg/2) = p.dg∧p.mode ≠ 3) && admissible68 p false x &&
        admissible68 p true y) && allBelow (row68 p x y) 25) = true) :
-    checkPoints p = true := by
-  obtain ⟨h, rows⟩ := (Bool.and_eq_true _ _).mp h
-  obtain ⟨h, hy⟩ := (Bool.and_eq_true _ _).mp h
-  obtain ⟨h, hx⟩ := (Bool.and_eq_true _ _).mp h
-  obtain ⟨he, hm⟩ := of_decide_eq_true h
+    checkPoints p = true:=by
+  obtain ⟨h,rows⟩:=(Bool.and_eq_true _ _).mp h
+  obtain ⟨h,hy⟩:=(Bool.and_eq_true _ _).mp h
+  obtain ⟨h,hx⟩:=(Bool.and_eq_true _ _).mp h
+  obtain ⟨he,hm⟩:=of_decide_eq_true h
   rw [allBelow_eq] at rows
   unfold checkPoints
   apply List.all_eq_true.mpr
   intro k hk
-  have row := List.all_eq_true.mp rows k hk
+  have row:=List.all_eq_true.mp rows k hk
   unfold row68 at row
   apply List.all_eq_true.mpr
   intro r hr
   apply (Bool.and_eq_true _ _).mpr
   rcases (Bool.or_eq_true _ _).mp row with line | exactRow
-  · obtain ⟨h₁, h₂⟩ := (Bool.and_eq_true _ _).mp line
-    have a := (of_decide_eq_true h₁).trans
+  · obtain ⟨h₁,h₂⟩:=(Bool.and_eq_true _ _).mp line
+    have a:=(of_decide_eq_true h₁).trans
       (Nat.add_le_add_left (Nat.mul_le_mul_left 576 (support68 p false x k r he hm hx)) p.offset)
-    have b := (of_decide_eq_true h₂).trans
+    have b:=(of_decide_eq_true h₂).trans
       (Nat.add_le_add_left (Nat.mul_le_mul_left 576 (support68 p true y k r he hm hy)) p.offset)
     constructor
     · apply decide_eq_true
-      simpa only [point, fit, Bool.false_eq_true, if_false, Nat.mul_zero, Nat.add_zero] using a
+      simpa only [point,fit,Bool.false_eq_true,if_false,Nat.mul_zero,Nat.add_zero] using a
     · exact decide_eq_true b
   · rw [allBelow_eq] at exactRow
-    have h := List.all_eq_true.mp exactRow r hr
-    exact ⟨decide_eq_true (both_sound67 _ _ _ h false), decide_eq_true (both_sound67 _ _ _ h true)⟩
-
+    have h:=List.all_eq_true.mp exactRow r hr
+    exact ⟨decide_eq_true (both_sound67 _ _ _ h false),decide_eq_true (both_sound67 _ _ _ h true)⟩
 def rawLinear (p:Plan) (c g:ℚ):ℚ:=
  -(p.dual.ua:ℚ)*A+
  p.dual.vg*(g*wY)+p.dual.vh1*((c-1-g)*wY+1)+p.dual.vh2*((c-2-g)*wY+2)+
@@ -311,7 +296,7 @@ def top (d2 dg d1:ℕ) (c:ℚ):ℚ:=
  max (dg:ℚ) (c-((max (2+(d2-dg)) (1+(d1-dg)):ℕ):ℚ)+2/(wY:ℚ))
 def quotient (p:Plan) (c:ℚ):ℚ:=B6402ProfileSecant.vquotLbQ p.W 2 24 8 c
 def Corners (p:Plan):Prop:=
- objective p p.lo (p.dg:ℚ)< quotient p p.lo∧objective p p.lo (top p.d2 p.dg p.d1 p.lo)< quotient p p.lo ∧
+ objective p p.lo (p.dg:ℚ)< quotient p p.lo∧objective p p.lo (top p.d2 p.dg p.d1 p.lo)< quotient p p.lo∧
  objective p p.hi (p.dg:ℚ)< quotient p p.hi∧objective p p.hi (top p.d2 p.dg p.d1 p.hi)< quotient p p.hi
 private theorem affine (p:Plan) (x y a b t:ℚ):
   objective p ((1-t)*x+t*y) ((1-t)*a+t*b)=(1-t)*objective p x a+t*objective p y b:=by
@@ -568,8 +553,8 @@ theorem from_plan {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F≤197)
   (p:Plan) (ok:Valid p) (r:I→ℕ) (S:Finset I) (g:ℚ)
   (lo:p.lo≤(f.WF:ℚ)/wY) (hi:(f.WF:ℚ)/wY≤ p.hi) (gl:(p.dg:ℚ)≤ g) (gu:g≤ top p.d2 p.dg p.d1 ((f.WF:ℚ)/wY))
   (geom:Profile p.d2 p.dg p.d1 p.ds p.mode f.k r S ((f.WF:ℚ)/wY) g):
-  ∃ R:BiPoly (Polynomial K),R≠0∧R.natDegree≤ degree p ∧
-   (∀ j a,((R.coeff j).coeff a).natDegree≤ height p) ∧
+  ∃ R:BiPoly (Polynomial K),R≠0∧R.natDegree≤ degree p∧
+   (∀ j a,((R.coeff j).coeff a).natDegree≤ height p)∧
    ∀ (z:K) (P:K[X]) (Az:Finset I),P.natDegree≤ wY→A≤ Az.card →
     (∀ i∈Az,P.eval (BinaryIRSProfile.domain i)=u₀ i+z*u₁ i) →
     evalContact (evalZContact f.F z) P=0→triEval (f.F.coeff 1) z P≠0→triEval R z P=0:=by
@@ -594,112 +579,99 @@ theorem from_plan {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F≤197)
  exact B6410WeightedQuadratic.resultant_bound f 24 8 p.d p.knee p.W p.T p.WFhi ok.dcap (by decide)
   wf ok.space seed ht cg cl (graded n p ok f.WF _ ht seed f.k hs) ok.load
 def Priced (p:Plan):Prop:=
- max (height p:ℚ) (B6410ArkLib.arklibBoundPowQ 1 (degree p) (height p))≤5000000000000000000 ∧
+ max (height p:ℚ) (B6410ArkLib.arklibBoundPowQ 1 (degree p) (height p))≤5000000000000000000∧
  degree p≤99950∧height p<2^192
 namespace TiltedArithmetic69
 def fold (f : ℕ → ℕ) : ℕ → ℕ
   | 0 => 0
-  | n+1 => fold f n + f n
-
-theorem fold_eq (f : ℕ → ℕ) (n : ℕ) : fold f n = ∑ i ∈ Finset.range n, f i := by
+  | n+1 => fold f n+f n
+theorem fold_eq (f : ℕ → ℕ) (n : ℕ) : fold f n = ∑ i ∈ Finset.range n,f i:=by
   induction n with
   | zero => simp [fold]
-  | succ n ih => rw [fold, ih, Finset.sum_range_succ]
-
-def exactAt (w W u : ℕ) : ℕ :=
+  | succ n ih => rw [fold,ih,Finset.sum_range_succ]
+def exactAt (w W u : ℕ) : ℕ:=
   if u ≤ W then
-    let t := W-u
-    let b := t/(2*w)
+    let t:=W-u
+    let b:=t/(2*w)
     (b+1)*(t/2+1)-w*b*(b+1)/2
   else 0
-
-def exactCount (w W s : ℕ) : ℕ :=
+def exactCount (w W s : ℕ) : ℕ:=
   fold (fun k => exactAt w W (k*(w-1)) +
     if k < s then exactAt w W (k*(w-1)+w) else 0) (s+1)
-
-theorem exactCount_eq (w W s : ℕ) : exactCount w W s = varsKerDExact w W s := by
+theorem exactCount_eq (w W s : ℕ) : exactCount w W s = varsKerDExact w W s:=by
   unfold exactCount varsKerDExact
   rw [fold_eq]
   apply Finset.sum_congr rfl
   intro k hk
-  have h : k ≤ s := Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)
-  rw [Finset.sum_range_succ, Finset.sum_range_one, Nat.add_zero k, if_pos h,
-      zero_mul, add_zero, one_mul]
+  have h : k ≤ s:=Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)
+  rw [Finset.sum_range_succ,Finset.sum_range_one,Nat.add_zero k,if_pos h,
+      zero_mul,add_zero,one_mul]
   rfl
-
-def priceNum67 (q B H : ℕ) : ℕ :=
+def priceNum67 (q B H : ℕ) : ℕ:=
  ((2*B-1)*H+q*1048576*B)*428485+
   1048577*(q*B+H*(1+2097149*(2*B-1)+2*(B-2097151)))
 theorem priceNum67_bound (q B H L : ℕ) (hB : 0 < B) (h : priceNum67 q B H ≤ L*428485) :
- B6410ArkLib.arklibBoundPowQ q B H ≤ (L : ℚ) := by
- have hh : (priceNum67 q B H:ℚ) ≤ ((L*428485 : ℕ) : ℚ) := by exact_mod_cast h
- have hpos : 1 ≤ 2*B := by omega
+ B6410ArkLib.arklibBoundPowQ q B H ≤ (L : ℚ):=by
+ have hh : (priceNum67 q B H:ℚ) ≤ ((L*428485 : ℕ) : ℚ):=by exact_mod_cast h
+ have hpos : 1 ≤ 2*B:=by omega
  unfold priceNum67 at hh
  push_cast [Nat.cast_sub hpos] at hh
- change (2*(B:ℚ)-1)*(H:ℚ) + (((1048577:ℕ):ℚ)/((428485:ℕ):ℚ)) *
+ change (2*(B:ℚ)-1)*(H:ℚ)+(((1048577:ℕ):ℚ)/((428485:ℕ):ℚ)) *
      ((q:ℚ)*(B:ℚ)+(H:ℚ)*(1+(2*((1048575:ℕ):ℚ)-1)*(2*(B:ℚ)-1)+
-       2*((B-2097151:ℕ):ℚ))) + (q:ℚ)*((1048576:ℕ):ℚ)*(B:ℚ) ≤ (L:ℚ)
+       2*((B-2097151:ℕ):ℚ)))+(q:ℚ)*((1048576:ℕ):ℚ)*(B:ℚ) ≤ (L:ℚ)
  simp only [Nat.cast_ofNat]
  linarith only [hh]
 end TiltedArithmetic69
-private def upper68 (z : ℚ) : ℚ :=
-  let d : ℤ := z.den
+private def upper68 (z : ℚ) : ℚ:=
+  let d : ℤ:=z.den
   (B6407IntFarkas.varsKerDUpperNum wY (8-2) z.num d : ℚ) /
     ((8*(wY:ℤ)*d*d:ℤ):ℚ)
-
 private theorem upper68_eq (z : ℚ) :
-    upper68 z = varsKerDUpperQ wY z (8-2) := by
-  have hd : 0 < (z.den:ℤ) := by exact_mod_cast z.den_pos
+    upper68 z = varsKerDUpperQ wY z (8-2):=by
+  have hd : 0 < (z.den:ℤ):=by exact_mod_cast z.den_pos
   unfold upper68
   dsimp only
   rw [B6407IntFarkas.varsKerDUpperNum_eq wY (8-2) (by decide) z.num _ hd]
-  rw [Int.cast_natCast, Rat.num_div_den]
-
-private def quot68 (p : Plan) (c : ℚ) : ℚ :=
+  rw [Int.cast_natCast,Rat.num_div_den]
+private def quot68 (p : Plan) (c : ℚ) : ℚ:=
   ((TiltedArithmetic69.exactCount wY p.W 8:ℚ)-upper68 ((p.W:ℚ)-c*(wY:ℚ))) /
     ((N:ℚ)*(24:ℚ)*(24:ℚ))
-
-private theorem quot68_eq (p : Plan) (c : ℚ) : quot68 p c = quotient p c := by
-  simp only [quot68, upper68_eq, TiltedArithmetic69.exactCount_eq, quotient,
-    B6402ProfileSecant.vquotLbQ, Nat.cast_ofNat]
-
-private def loss68 (p : Plan) : ℕ :=
+private theorem quot68_eq (p : Plan) (c : ℚ) : quot68 p c = quotient p c:=by
+  simp only [quot68,upper68_eq,TiltedArithmetic69.exactCount_eq,quotient,
+    B6402ProfileSecant.vquotLbQ,Nat.cast_ofNat]
+private def loss68 (p : Plan) : ℕ:=
   TiltedArithmetic69.exactCount wY p.W 8*(p.W/(wY-1)) +
   N*rankKerDFast (24+(p.knee-1)*p.d) 6*(197+8+2*(24+(p.knee-1)*p.d))
-
-private theorem loss68_eq (p : Plan) : loss68 p = loss p := by
-  rw [loss68, loss, TiltedArithmetic69.exactCount_eq, rankKerDFast_eq]
-
-def tested68 (p : Plan) : Bool :=
-  decide (p.lo < p.hi ∧ p.d ≤ 24 ∧ (2 ≤ p.knee ∧ p.knee ≤ 24) ∧
-    ((0<p.dg ∧ p.dg≤12 ∧ 2*(p.dg/2)=p.dg) ∧ (0<p.ds ∧ p.ds≤14) ∧ p.mode≠3 ∧
-      p.dg≤p.d2 ∧ p.dg≤p.d1) ∧
-    0 < p.scale ∧ 0 < p.delta ∧ p.hi*wY ≤ p.WFhi ∧ p.WFhi ≤ p.W ∧
-    p.W/(wY-1)+197 ≤ p.T ∧ 8+2*(24+(p.knee-1)*p.d)+197 ≤ p.T ∧
-    (loss68 p:ℚ) ≤ p.delta*N*576*p.T ∧
-    p.W+p.d*(p.WFhi-(wY-1)) < (2*24+(2*p.knee-3)*p.d)*A ∧
-    (objective p p.lo (p.dg:ℚ) < quot68 p p.lo ∧
-     objective p p.lo (top p.d2 p.dg p.d1 p.lo) < quot68 p p.lo ∧
-     objective p p.hi (p.dg:ℚ) < quot68 p p.hi ∧
-     objective p p.hi (top p.d2 p.dg p.d1 p.hi) < quot68 p p.hi) ∧
-    0 < degree p ∧ height p ≤ 5000000000000000000 ∧
-    TiltedArithmetic69.priceNum67 1 (degree p) (height p) ≤ 5000000000000000000*428485 ∧
-    degree p ≤ 99950 ∧ height p < 2^192)
-
+private theorem loss68_eq (p : Plan) : loss68 p = loss p:=by
+  rw [loss68,loss,TiltedArithmetic69.exactCount_eq,rankKerDFast_eq]
+def tested68 (p : Plan) : Bool:=
+  decide (p.lo < p.hi∧p.d ≤ 24∧(2 ≤ p.knee∧p.knee ≤ 24)∧
+    ((0<p.dg∧p.dg≤12∧2*(p.dg/2)=p.dg)∧(0<p.ds∧p.ds≤14)∧p.mode≠3∧
+      p.dg≤p.d2∧p.dg≤p.d1)∧
+    0 < p.scale∧0 < p.delta∧p.hi*wY ≤ p.WFhi∧p.WFhi ≤ p.W∧
+    p.W/(wY-1)+197 ≤ p.T∧8+2*(24+(p.knee-1)*p.d)+197 ≤ p.T∧
+    (loss68 p:ℚ) ≤ p.delta*N*576*p.T∧
+    p.W+p.d*(p.WFhi-(wY-1)) < (2*24+(2*p.knee-3)*p.d)*A∧
+    (objective p p.lo (p.dg:ℚ) < quot68 p p.lo∧
+     objective p p.lo (top p.d2 p.dg p.d1 p.lo) < quot68 p p.lo∧
+     objective p p.hi (p.dg:ℚ) < quot68 p p.hi∧
+     objective p p.hi (top p.d2 p.dg p.d1 p.hi) < quot68 p p.hi)∧
+    0 < degree p∧height p ≤ 5000000000000000000∧
+    TiltedArithmetic69.priceNum67 1 (degree p) (height p) ≤ 5000000000000000000*428485∧
+    degree p ≤ 99950∧height p < 2^192)
 theorem tested68_sound (p : Plan) (h : tested68 p = true)
-    (pts : checkPoints p = true) : Valid p ∧ Priced p := by
+    (pts : checkPoints p = true) : Valid p∧Priced p:=by
   unfold tested68 at h
-  obtain ⟨l,d,k,s,sc,pos,up,sp,gc,lc,cost,load,corn,dpos,heightLe,price,deg,ht⟩ :=
+  obtain ⟨l,d,k,s,sc,pos,up,sp,gc,lc,cost,load,corn,dpos,heightLe,price,deg,ht⟩:=
     of_decide_eq_true h
   rw [loss68_eq] at cost
   simp only [quot68_eq] at corn
   refine ⟨⟨l,d,k,s,sc,pos,up,sp,gc,lc,cost,load,pts,corn⟩,?_,deg,ht⟩
-  have v := TiltedArithmetic69.priceNum67_bound 1 (degree p) (height p) 5000000000000000000 dpos price
-  have q := max_le (Nat.cast_le.mpr heightLe : (height p:ℚ) ≤ ((5000000000000000000:ℕ):ℚ)) v
+  have v:=TiltedArithmetic69.priceNum67_bound 1 (degree p) (height p) 5000000000000000000 dpos price
+  have q:=max_le (Nat.cast_le.mpr heightLe : (height p:ℚ) ≤ ((5000000000000000000:ℕ):ℚ)) v
   simpa only [Nat.cast_ofNat] using q
-
 def Covers (d2 dg d1 ds mode:ℕ) (l u:ℚ):Prop:=
- ∀ c:ℚ,l≤ c→c≤ u → ∃ p:Plan,Valid p∧Priced p ∧
+ ∀ c:ℚ,l≤ c→c≤ u → ∃ p:Plan,Valid p∧Priced p∧
   p.d2=d2∧p.dg=dg∧p.d1=d1∧p.ds=ds∧p.mode=mode∧p.lo≤ c∧c≤ p.hi
 theorem cover_leaf (p:Plan) (ok:Valid p) (price:Priced p):
   Covers p.d2 p.dg p.d1 p.ds p.mode p.lo p.hi:=
@@ -729,5 +701,3 @@ theorem labels_of_cover {d2 dg d1 ds mode:ℕ} {l u:ℚ} (cover:Covers d2 dg d1 
   many (fun z hz i hi=> by simpa only [pow_one] using matchP z hz i hi) bad
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 24000
-/- Each interval is covered by a chain of plans. The endpoint checks and the
-   pointwise bounds are certified independently of how the weights were found. -/

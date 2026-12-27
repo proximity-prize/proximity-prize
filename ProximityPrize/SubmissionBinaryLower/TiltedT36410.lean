@@ -37,9 +37,9 @@ local notation "I" => BinaryIRSProfile.Index
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 24000
 def Recovery {E:Type*} [Fintype E] (WF:ℕ) (k:E→ℕ) (fits:Finset E):Prop:=
- (∃ (d2 dg d1 ds mode:ℕ) (l u:ℚ),Covers d2 dg d1 ds mode l u ∧
-  ∃ r:E→ℕ,∃ g:ℚ,l≤(WF:ℚ)/wY∧(WF:ℚ)/wY≤u ∧
-  (dg:ℚ)≤g∧g≤top d2 dg d1 ((WF:ℚ)/wY)∧Profile d2 dg d1 ds mode k r fits ((WF:ℚ)/wY) g) ∨
+ (∃ (d2 dg d1 ds mode:ℕ) (l u:ℚ),Covers d2 dg d1 ds mode l u∧
+  ∃ r:E→ℕ,∃ g:ℚ,l≤(WF:ℚ)/wY∧(WF:ℚ)/wY≤u∧
+  (dg:ℚ)≤g∧g≤top d2 dg d1 ((WF:ℚ)/wY)∧Profile d2 dg d1 ds mode k r fits ((WF:ℚ)/wY) g)∨
  ((1140:ℚ)/500≤(WF:ℚ)/wY∧(WF:ℚ)/wY≤29/10∧T2Profile k fits ((WF:ℚ)/wY))
 theorem t2_recovery_of_row {E:Type*} [Fintype E] (c:T2Cert) (W_F d1 d2:ℕ)
   (k:E→ℕ) (Az:Finset E)
@@ -58,7 +58,7 @@ theorem t2_recovery_of_row {E:Type*} [Fintype E] (c:T2Cert) (W_F d1 d2:ℕ)
  have loD:c.cLoDen=500:=by clear * - recover;tauto
  have hiN:c.cHiNum=29:=by clear * - recover;tauto
  have hiD:c.cHiDen=10:=by clear * - recover;tauto
- refine Or.inr ⟨?_, ?_,⟨hAz,hf1_sum, ?_⟩⟩
+ refine Or.inr ⟨?_,?_,⟨hAz,hf1_sum,?_⟩⟩
  ·simpa only [loN,loD,Nat.cast_ofNat] using hc_lo
  ·simpa only [hiN,hiD,Nat.cast_ofNat] using hc_hi
  ·rw[e1] at hlc1_sum
@@ -1263,8 +1263,6 @@ theorem recovery_of_row {E:Type*} [Fintype E] (c:T3Cert) (W_F d2 dg d1:ℕ)
     rw[eg,star,mode] at b
     simpa only [Bool.false_eq_true,show (1==3)=false by decide,↓reduceIte,Nat.cast_ofNat] using b
 namespace T2Intervals
-/- The six intervals use the same rank inequality.  Only the endpoints, the
-   height allowance and the two weight bounds depend on the interval. -/
 structure Window where
  lo : ℚ
  hi : ℚ
@@ -1328,11 +1326,11 @@ structure Checks (v : Window) : Prop where
  positive : 0 < v.delta
  upper : v.hi*wY ≤ v.cap
  space : v.cap ≤ v.W
- globalCap : 197 + v.W/(wY-1) ≤ v.T
- localCap : 197 + (8+2*(21+(9-1)*3)) ≤ v.T
- load : v.W + 3*(v.cap-(wY-1)) < (2*21+(2*9-3)*3)*A
+ globalCap : 197+v.W/(wY-1) ≤ v.T
+ localCap : 197+(8+2*(21+(9-1)*3)) ≤ v.T
+ load : v.W+3*(v.cap-(wY-1)) < (2*21+(2*9-3)*3)*A
  cost : (t2Loss v:ℚ) ≤ v.delta*N*441*v.T
- endpoints : t2Objective v v.lo < t2Quotient v v.lo ∧ t2Objective v v.hi < t2Quotient v v.hi
+ endpoints : t2Objective v v.lo < t2Quotient v v.lo∧t2Objective v v.hi < t2Quotient v v.hi
  price : max (t2Height v:ℚ) (B6410ArkLib.arklibBoundPowQ 1 (t2Degree v) (t2Height v)) ≤ 5000000000000000000
  degree : t2Degree v ≤ 99950
  height : t2Height v < 2^192
@@ -1416,8 +1414,8 @@ private theorem t2_fee (k T H:ℕ) (ht:H≤T) (hh:H≤197):
 theorem from_t2_recovery (v : Window) (ok : Checks v) {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F≤197)
   (S:Finset I) (lo:v.lo≤(f.WF:ℚ)/wY) (hi:(f.WF:ℚ)/wY≤v.hi)
   (geom:T2Profile f.k S ((f.WF:ℚ)/wY)):
-  ∃ R:BiPoly (Polynomial K),R≠0∧R.natDegree≤t2Degree v ∧
-   (∀ j a,((R.coeff j).coeff a).natDegree≤t2Height v) ∧
+  ∃ R:BiPoly (Polynomial K),R≠0∧R.natDegree≤t2Degree v∧
+   (∀ j a,((R.coeff j).coeff a).natDegree≤t2Height v)∧
    ∀ (z:K) (P:K[X]) (U:Finset I),P.natDegree≤wY→A≤U.card →
     (∀ i∈U,P.eval (BinaryIRSProfile.domain i)=u₀ i+z*u₁ i) →
     evalContact (evalZContact f.F z) P=0→triEval (f.F.coeff 1) z P≠0 →
@@ -1466,7 +1464,7 @@ theorem from_t2_recovery (v : Window) (ok : Checks v) {u₀ u₁:I→K} (f:Model
    linarith
   have cm:(0:ℚ)≤(gMoment wY (v.W-f.WF) 6:ℚ):=by positivity
   have slack:(t2Loss v:ℚ)<(v.delta)*N*441*((v.T:ℚ)+1):=by
-   have hpos:(0:ℚ)<(v.delta)*N*441:=by have := ok.positive; unfold N; positivity
+   have hpos:(0:ℚ)<(v.delta)*N*441:=by have:=ok.positive;unfold N;positivity
    linarith only[ok.cost,hpos]
   have lossOK:(varsKerDExact wY v.W 8:ℚ)*(v.W/(wY-1):ℕ) +
     (N:ℚ)*(rankKerD 45 6:ℚ)*((197+8+2*45:ℕ):ℚ)=(t2Loss v:ℚ):=by
@@ -1496,7 +1494,7 @@ theorem from_t2_recovery (v : Window) (ok : Checks v) {u₀ u₁:I→K} (f:Model
  have cg:v.W/(wY-1)≤v.T-mixed 1 f.F+1:=by
   have hcap:=ok.globalCap
   omega
- have cl:8+2*(21+(9-1)*3)≤v.T-mixed 1 f.F+1:=by have := ok.localCap; omega
+ have cl:8+2*(21+(9-1)*3)≤v.T-mixed 1 f.F+1:=by have:=ok.localCap;omega
  exact B6410WeightedQuadratic.resultant_bound f 21 8 3 9 v.W v.T v.cap (by decide) (by decide)
   wf ok.space seed ht cg cl budget ok.load
 theorem labels_of_t2_recovery (v : Window) (ok : Checks v) {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F≤197)
@@ -1513,37 +1511,37 @@ theorem labels_of_t2_recovery (v : Window) (ok : Checks v) {u₀ u₁:I→K} (f:
  exact B6410ArkLib.card_le_of_biPoly_pow u₀ u₁ 1 le_rfl R _ _ ne rb cap S P Az deg
   (fun z hz=> zero z _ _ (deg z hz) (many z hz) (matchP z hz) (onF z hz) (nonzero z hz))
   many (fun z hz i hi=> by simpa only [pow_one] using matchP z hz i hi) bad
-def interval0 : Window := ⟨1140/500,298/125,124150532,1021238590,2499803,80355628495/6746331537211392⟩
-private theorem ok0 : Checks interval0 := by
+def interval0 : Window:=⟨1140/500,298/125,124150532,1021238590,2499803,80355628495/6746331537211392⟩
+private theorem ok0 : Checks interval0:=by
   constructor <;> decide +kernel
-def interval1 : Window := ⟨298/125,2489/1000,123820229,1016974542,2609904,2807672466575/235135708966158336⟩
-private theorem ok1 : Checks interval1 := by
+def interval1 : Window:=⟨298/125,2489/1000,123820229,1016974542,2609904,2807672466575/235135708966158336⟩
+private theorem ok1 : Checks interval1:=by
   constructor <;> decide +kernel
-def interval2 : Window := ⟨2489/1000,13/5,123471056,1016974542,2726295,5590702839293/470271417932316672⟩
-private theorem ok2 : Checks interval2 := by
+def interval2 : Window:=⟨2489/1000,13/5,123471056,1016974542,2726295,5590702839293/470271417932316672⟩
+private theorem ok2 : Checks interval2:=by
   constructor <;> decide +kernel
-def interval3 : Window := ⟨13/5,27/10,123156482,1016974542,2831153,11163536774377/940542835864633344⟩
-private theorem ok3 : Checks interval3 := by
+def interval3 : Window:=⟨13/5,27/10,123156482,1016974542,2831153,11163536774377/940542835864633344⟩
+private theorem ok3 : Checks interval3:=by
   constructor <;> decide +kernel
-def interval4 : Window := ⟨27/10,14/5,122841911,1016974542,2936010,11145668037127/940542835864633344⟩
-private theorem ok4 : Checks interval4 := by
+def interval4 : Window:=⟨27/10,14/5,122841911,1016974542,2936010,11145668037127/940542835864633344⟩
+private theorem ok4 : Checks interval4:=by
   constructor <;> decide +kernel
-def interval5 : Window := ⟨14/5,29/10,122527337,1016974542,3040868,1048667439/88864591446016⟩
-private theorem ok5 : Checks interval5 := by
+def interval5 : Window:=⟨14/5,29/10,122527337,1016974542,3040868,1048667439/88864591446016⟩
+private theorem ok5 : Checks interval5:=by
   constructor <;> decide +kernel
 end T2Intervals
 namespace Sector0
-def t2Degree := T2Intervals.t2Degree T2Intervals.interval0
-def t2Height := T2Intervals.t2Height T2Intervals.interval0
+def t2Degree:=T2Intervals.t2Degree T2Intervals.interval0
+def t2Height:=T2Intervals.t2Height T2Intervals.interval0
 theorem t2Priced:
-  max (t2Height:ℚ) (B6410ArkLib.arklibBoundPowQ 1 t2Degree t2Height)≤5000000000000000000 ∧
-  t2Degree≤99950∧t2Height<2^192 :=
+  max (t2Height:ℚ) (B6410ArkLib.arklibBoundPowQ 1 t2Degree t2Height)≤5000000000000000000∧
+  t2Degree≤99950∧t2Height<2^192:=
  ⟨T2Intervals.ok0.price,T2Intervals.ok0.degree,T2Intervals.ok0.height⟩
 theorem from_t2_recovery {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F≤197)
   (S:Finset I) (lo:(1140:ℚ)/500≤(f.WF:ℚ)/wY) (hi:(f.WF:ℚ)/wY≤298/125)
   (geom:T2Profile f.k S ((f.WF:ℚ)/wY)):
-  ∃ R:BiPoly (Polynomial K),R≠0∧R.natDegree≤t2Degree ∧
-   (∀ j a,((R.coeff j).coeff a).natDegree≤t2Height) ∧
+  ∃ R:BiPoly (Polynomial K),R≠0∧R.natDegree≤t2Degree∧
+   (∀ j a,((R.coeff j).coeff a).natDegree≤t2Height)∧
    ∀ (z:K) (P:K[X]) (U:Finset I),P.natDegree≤wY→A≤U.card →
     (∀ i∈U,P.eval (BinaryIRSProfile.domain i)=u₀ i+z*u₁ i) →
     evalContact (evalZContact f.F z) P=0→triEval (f.F.coeff 1) z P≠0 →
@@ -1551,17 +1549,17 @@ theorem from_t2_recovery {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F
  exact T2Intervals.from_t2_recovery _ T2Intervals.ok0 f seed S lo hi geom
 end Sector0
 namespace Sector1
-def t2Degree := T2Intervals.t2Degree T2Intervals.interval1
-def t2Height := T2Intervals.t2Height T2Intervals.interval1
+def t2Degree:=T2Intervals.t2Degree T2Intervals.interval1
+def t2Height:=T2Intervals.t2Height T2Intervals.interval1
 theorem t2Priced:
-  max (t2Height:ℚ) (B6410ArkLib.arklibBoundPowQ 1 t2Degree t2Height)≤5000000000000000000 ∧
-  t2Degree≤99950∧t2Height<2^192 :=
+  max (t2Height:ℚ) (B6410ArkLib.arklibBoundPowQ 1 t2Degree t2Height)≤5000000000000000000∧
+  t2Degree≤99950∧t2Height<2^192:=
  ⟨T2Intervals.ok1.price,T2Intervals.ok1.degree,T2Intervals.ok1.height⟩
 theorem from_t2_recovery {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F≤197)
   (S:Finset I) (lo:(298:ℚ)/125≤(f.WF:ℚ)/wY) (hi:(f.WF:ℚ)/wY≤2489/1000)
   (geom:T2Profile f.k S ((f.WF:ℚ)/wY)):
-  ∃ R:BiPoly (Polynomial K),R≠0∧R.natDegree≤t2Degree ∧
-   (∀ j a,((R.coeff j).coeff a).natDegree≤t2Height) ∧
+  ∃ R:BiPoly (Polynomial K),R≠0∧R.natDegree≤t2Degree∧
+   (∀ j a,((R.coeff j).coeff a).natDegree≤t2Height)∧
    ∀ (z:K) (P:K[X]) (U:Finset I),P.natDegree≤wY→A≤U.card →
     (∀ i∈U,P.eval (BinaryIRSProfile.domain i)=u₀ i+z*u₁ i) →
     evalContact (evalZContact f.F z) P=0→triEval (f.F.coeff 1) z P≠0 →
@@ -1569,17 +1567,17 @@ theorem from_t2_recovery {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F
  exact T2Intervals.from_t2_recovery _ T2Intervals.ok1 f seed S lo hi geom
 end Sector1
 namespace Sector2
-def t2Degree := T2Intervals.t2Degree T2Intervals.interval2
-def t2Height := T2Intervals.t2Height T2Intervals.interval2
+def t2Degree:=T2Intervals.t2Degree T2Intervals.interval2
+def t2Height:=T2Intervals.t2Height T2Intervals.interval2
 theorem t2Priced:
-  max (t2Height:ℚ) (B6410ArkLib.arklibBoundPowQ 1 t2Degree t2Height)≤5000000000000000000 ∧
-  t2Degree≤99950∧t2Height<2^192 :=
+  max (t2Height:ℚ) (B6410ArkLib.arklibBoundPowQ 1 t2Degree t2Height)≤5000000000000000000∧
+  t2Degree≤99950∧t2Height<2^192:=
  ⟨T2Intervals.ok2.price,T2Intervals.ok2.degree,T2Intervals.ok2.height⟩
 theorem from_t2_recovery {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F≤197)
   (S:Finset I) (lo:(2489:ℚ)/1000≤(f.WF:ℚ)/wY) (hi:(f.WF:ℚ)/wY≤13/5)
   (geom:T2Profile f.k S ((f.WF:ℚ)/wY)):
-  ∃ R:BiPoly (Polynomial K),R≠0∧R.natDegree≤t2Degree ∧
-   (∀ j a,((R.coeff j).coeff a).natDegree≤t2Height) ∧
+  ∃ R:BiPoly (Polynomial K),R≠0∧R.natDegree≤t2Degree∧
+   (∀ j a,((R.coeff j).coeff a).natDegree≤t2Height)∧
    ∀ (z:K) (P:K[X]) (U:Finset I),P.natDegree≤wY→A≤U.card →
     (∀ i∈U,P.eval (BinaryIRSProfile.domain i)=u₀ i+z*u₁ i) →
     evalContact (evalZContact f.F z) P=0→triEval (f.F.coeff 1) z P≠0 →
@@ -1587,17 +1585,17 @@ theorem from_t2_recovery {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F
  exact T2Intervals.from_t2_recovery _ T2Intervals.ok2 f seed S lo hi geom
 end Sector2
 namespace Sector3
-def t2Degree := T2Intervals.t2Degree T2Intervals.interval3
-def t2Height := T2Intervals.t2Height T2Intervals.interval3
+def t2Degree:=T2Intervals.t2Degree T2Intervals.interval3
+def t2Height:=T2Intervals.t2Height T2Intervals.interval3
 theorem t2Priced:
-  max (t2Height:ℚ) (B6410ArkLib.arklibBoundPowQ 1 t2Degree t2Height)≤5000000000000000000 ∧
-  t2Degree≤99950∧t2Height<2^192 :=
+  max (t2Height:ℚ) (B6410ArkLib.arklibBoundPowQ 1 t2Degree t2Height)≤5000000000000000000∧
+  t2Degree≤99950∧t2Height<2^192:=
  ⟨T2Intervals.ok3.price,T2Intervals.ok3.degree,T2Intervals.ok3.height⟩
 theorem from_t2_recovery {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F≤197)
   (S:Finset I) (lo:(13:ℚ)/5≤(f.WF:ℚ)/wY) (hi:(f.WF:ℚ)/wY≤27/10)
   (geom:T2Profile f.k S ((f.WF:ℚ)/wY)):
-  ∃ R:BiPoly (Polynomial K),R≠0∧R.natDegree≤t2Degree ∧
-   (∀ j a,((R.coeff j).coeff a).natDegree≤t2Height) ∧
+  ∃ R:BiPoly (Polynomial K),R≠0∧R.natDegree≤t2Degree∧
+   (∀ j a,((R.coeff j).coeff a).natDegree≤t2Height)∧
    ∀ (z:K) (P:K[X]) (U:Finset I),P.natDegree≤wY→A≤U.card →
     (∀ i∈U,P.eval (BinaryIRSProfile.domain i)=u₀ i+z*u₁ i) →
     evalContact (evalZContact f.F z) P=0→triEval (f.F.coeff 1) z P≠0 →
@@ -1605,17 +1603,17 @@ theorem from_t2_recovery {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F
  exact T2Intervals.from_t2_recovery _ T2Intervals.ok3 f seed S lo hi geom
 end Sector3
 namespace Sector4
-def t2Degree := T2Intervals.t2Degree T2Intervals.interval4
-def t2Height := T2Intervals.t2Height T2Intervals.interval4
+def t2Degree:=T2Intervals.t2Degree T2Intervals.interval4
+def t2Height:=T2Intervals.t2Height T2Intervals.interval4
 theorem t2Priced:
-  max (t2Height:ℚ) (B6410ArkLib.arklibBoundPowQ 1 t2Degree t2Height)≤5000000000000000000 ∧
-  t2Degree≤99950∧t2Height<2^192 :=
+  max (t2Height:ℚ) (B6410ArkLib.arklibBoundPowQ 1 t2Degree t2Height)≤5000000000000000000∧
+  t2Degree≤99950∧t2Height<2^192:=
  ⟨T2Intervals.ok4.price,T2Intervals.ok4.degree,T2Intervals.ok4.height⟩
 theorem from_t2_recovery {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F≤197)
   (S:Finset I) (lo:(27:ℚ)/10≤(f.WF:ℚ)/wY) (hi:(f.WF:ℚ)/wY≤14/5)
   (geom:T2Profile f.k S ((f.WF:ℚ)/wY)):
-  ∃ R:BiPoly (Polynomial K),R≠0∧R.natDegree≤t2Degree ∧
-   (∀ j a,((R.coeff j).coeff a).natDegree≤t2Height) ∧
+  ∃ R:BiPoly (Polynomial K),R≠0∧R.natDegree≤t2Degree∧
+   (∀ j a,((R.coeff j).coeff a).natDegree≤t2Height)∧
    ∀ (z:K) (P:K[X]) (U:Finset I),P.natDegree≤wY→A≤U.card →
     (∀ i∈U,P.eval (BinaryIRSProfile.domain i)=u₀ i+z*u₁ i) →
     evalContact (evalZContact f.F z) P=0→triEval (f.F.coeff 1) z P≠0 →
@@ -1623,17 +1621,17 @@ theorem from_t2_recovery {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F
  exact T2Intervals.from_t2_recovery _ T2Intervals.ok4 f seed S lo hi geom
 end Sector4
 namespace Sector5
-def t2Degree := T2Intervals.t2Degree T2Intervals.interval5
-def t2Height := T2Intervals.t2Height T2Intervals.interval5
+def t2Degree:=T2Intervals.t2Degree T2Intervals.interval5
+def t2Height:=T2Intervals.t2Height T2Intervals.interval5
 theorem t2Priced:
-  max (t2Height:ℚ) (B6410ArkLib.arklibBoundPowQ 1 t2Degree t2Height)≤5000000000000000000 ∧
-  t2Degree≤99950∧t2Height<2^192 :=
+  max (t2Height:ℚ) (B6410ArkLib.arklibBoundPowQ 1 t2Degree t2Height)≤5000000000000000000∧
+  t2Degree≤99950∧t2Height<2^192:=
  ⟨T2Intervals.ok5.price,T2Intervals.ok5.degree,T2Intervals.ok5.height⟩
 theorem from_t2_recovery {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F≤197)
   (S:Finset I) (lo:(14:ℚ)/5≤(f.WF:ℚ)/wY) (hi:(f.WF:ℚ)/wY≤29/10)
   (geom:T2Profile f.k S ((f.WF:ℚ)/wY)):
-  ∃ R:BiPoly (Polynomial K),R≠0∧R.natDegree≤t2Degree ∧
-   (∀ j a,((R.coeff j).coeff a).natDegree≤t2Height) ∧
+  ∃ R:BiPoly (Polynomial K),R≠0∧R.natDegree≤t2Degree∧
+   (∀ j a,((R.coeff j).coeff a).natDegree≤t2Height)∧
    ∀ (z:K) (P:K[X]) (U:Finset I),P.natDegree≤wY→A≤U.card →
     (∀ i∈U,P.eval (BinaryIRSProfile.domain i)=u₀ i+z*u₁ i) →
     evalContact (evalZContact f.F z) P=0→triEval (f.F.coeff 1) z P≠0 →

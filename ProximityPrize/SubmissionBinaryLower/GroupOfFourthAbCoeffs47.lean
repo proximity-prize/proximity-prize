@@ -30,12 +30,12 @@ variable {f} (s:f.Span47)
 section
 end
 section
-def Square.DetCovered {s:f.Span47} (g:s.Square) (U:Finset K):Prop :=
+def Square.DetCovered {s:f.Span47} (g:s.Square) (U:Finset K):Prop:=
  ∀ M:Matrix (Fin 4) (Fin 4) K[X],(∀i,∃z∈U,M i=f.row z) →
   ∀ B P:K[X],(∀z∈U,B∣f.b z) → (∀z∈U,P∣f.a z∧P^2∣f.b z) → g.t^2*(B*P^2)∣M.det
 theorem primitiveSquare (hard:f.Hard) (ab:f.AbHard47) (hq:q=1∨q=2) (hs:10000000000≤ S.card)
   (flat:∀i,s.T i=0) :
-  (∃U:Finset K,∃sub:U⊆S,500000000≤ U.card∧(f.restrict sub).Dependent) ∨
+  (∃U:Finset K,∃sub:U⊆S,500000000≤ U.card∧(f.restrict sub).Dependent)∨
   ∃s':f.Span47,∃g:s'.Square,∃U⊆S,9000000000≤ U.card∧g.DetCovered U:=by
  obtain ⟨r,rf,rp⟩:=s.primitive flat
  obtain ⟨d,k,dn,eq,du⟩:=r.flat_factor rf
@@ -53,7 +53,7 @@ theorem primitiveSquare (hard:f.Hard) (ab:f.AbHard47) (hq:q=1∨q=2) (hs:1000000
  have bd:=r.det_bounds A an (fun i => by
   obtain ⟨z,hz,g,_⟩:=full i
   exact ⟨z,hz,g⟩) dv
- let t:f.Span47 :=
+ let t:f.Span47:=
   ⟨r.D*d,mul_ne_zero r.dn dn,bd.1,fun i => d*r.U i,fun i => d*r.V i,
    fun i => d*r.u i,fun i => d*r.v i,bd.2.1,bd.2.2.1,bd.2.2.2.1,bd.2.2.2.2,
    fun i => by rw[r.ui];ring,fun i => by rw[r.vi];ring⟩
@@ -120,8 +120,6 @@ theorem Param47.select_v4roots {u:K→ K[X]} {i:ℕ} {T:Finset K} (ι:K →+* F)
    ⟨x,hx,Finset.mem_filter.mpr ⟨hw,t⟩⟩))) (hmin x w hw)
  exact ⟨T\A,Finset.sdiff_subset,Finset.card_le_card_sdiff_add_card.trans
   (Nat.add_le_add_left cap _),fun z hz w hw x hx => (eq z hz x hx).trans (eq w hw x hx).symm⟩
-/-- Outside the roots of one nonzero coefficient, all members of the
-family have the largest degree attained on the original set. -/
 theorem Param47.degree68 {u:K→K[X]} {n:ℕ} {U:Finset K}
  (hu:Param47 S n u) (sub:U⊆S) (ne:U.Nonempty) (nz:∀z∈U,u z≠0):
  ∃V⊆U,U.card≤V.card+n∧∀z∈V,∀w∈V,(u z).natDegree=(u w).natDegree:=by
@@ -149,7 +147,7 @@ theorem selectOrders47 (pa:Param47 S 84 f.a) (pb:Param47 S 84 (fun z=>f.H*f.b z)
   {U:Finset K} (sub:U⊆S) (hs:9000000000≤ U.card)
   (i:K→+*F) (A:K[X]) (ad:A.natDegree≤5000000) :
   ∃W⊆U,3000000252≤ W.card∧∀z∈W,∀w∈W,∀x:F,0< v4 i x A →
-   v4 i x (f.a z)=v4 i x (f.a w)∧v4 i x (f.b z)=v4 i x (f.b w) ∧
+   v4 i x (f.a z)=v4 i x (f.a w)∧v4 i x (f.b z)=v4 i x (f.b w)∧
    v4 i x ((f.a z*(f.H*f.b z)).derivative)=v4 i x ((f.a w*(f.H*f.b w)).derivative):=by
  obtain ⟨V,vu,vc,va⟩:=pa.select_v4roots i sub (Finset.card_pos.mp (by omega))
    (fun z hz => f.an z (sub hz)) A
@@ -169,7 +167,7 @@ theorem selectOrders47 (pa:Param47 S 84 f.a) (pb:Param47 S 84 (fun z=>f.H*f.b z)
   change 0<(rootMultiplicity x (A.map i):ℤ) at ax
   rw[←count_roots,Multiset.count_eq_zero.mpr n] at ax
   omega
- have b:v4 i x (f.H*f.b z)=v4 i x (f.H*f.b w) :=
+ have b:v4 i x (f.H*f.b z)=v4 i x (f.H*f.b w):=
   congrArg (fun n:ℕ => (n:ℤ)) (tb z (wt hz) w (wt hw) x xm)
  rw[vmul i x f.hn (bn z (ws hz)),vmul i x f.hn (bn w (ws hw))] at b
  exact ⟨congrArg (fun n:ℕ => (n:ℤ)) (va z (wv hz) w (wv hw) x xm),add_left_cancel b,
@@ -200,7 +198,7 @@ theorem finite_common47 (W:Finset K) (sub:W⊆S) (hs:85≤ W.card)
   (pb:Param47 S 84 (fun z=>f.H*f.b z)) (bn:∀z∈S,f.b z≠0)
   (T:K[X]) (tn:T≠0)
   (same:∀z∈W,∀w∈W,∀x:F,0< v4 i x T → v4 i x (f.b z)=v4 i x (f.b w)) :
-  ∃ B:K[X],B≠0∧(∀z∈S,B∣f.b z) ∧
+  ∃ B:K[X],B≠0∧(∀z∈S,B∣f.b z)∧
    ∀z∈W,∀x:F,0< v4 i x T → v4 i x (f.b z)≤ v4 i x B:=by
  obtain ⟨y,hy⟩:=Finset.card_pos.mp (show 0< W.card by omega)
  let B:=EuclideanDomain.gcd (f.b y) (T^364176)
@@ -239,8 +237,8 @@ private theorem ab_det49 {d:K[X]} (A:Matrix (Fin 4) (Fin 4) K[X])
   (an:A.det≠0) (rows:∀ i,∃z∈S,A i=f.row z)
   (div:s.D*d∣A.det) (data:∀z∈S,AbRow g p z) (κ:ℕ)
   (st:∀z,∀h:z∈S,cost (data z h).D+r.l.natDegree=κ) :
-  (s.D*d).natDegree+2*r.l.natDegree≤4*κ ∧
-  (∀ i,(d*s.U i).natDegree≤(2097148+4*κ)-2*r.l.natDegree) ∧
+  (s.D*d).natDegree+2*r.l.natDegree≤4*κ∧
+  (∀ i,(d*s.U i).natDegree≤(2097148+4*κ)-2*r.l.natDegree)∧
   (∀ i,(d*s.V i).natDegree+2*r.l.natDegree≤(4194300+4*κ)):=by
  choose z hz e using rows
  have kin:=st _ (hz 0)
@@ -248,11 +246,11 @@ private theorem ab_det49 {d:K[X]} (A:Matrix (Fin 4) (Fin 4) K[X])
  let L:=r.l.natDegree
  have ll:L≤95486:=(data _ (hz 0)).acaps.2.1
  let B:Fin 4 → K[X]:=fun i => f.c (z i)
- let W:Fin 4 → ℕ := ![κ-L,κ-L,κ,κ]
+ let W:Fin 4 → ℕ:=![κ-L,κ-L,κ,κ]
  have hn:=congrArg natDegree r.hl
  rw[natDegree_mul f.hn AbRow.low,locator_degree] at hn
  have n:f.H.natDegree+L=2097152:=hn
- have bands (i:Fin 4):(f.a (z i)).natDegree+L≤κ ∧
+ have bands (i:Fin 4):(f.a (z i)).natDegree+L≤κ∧
    (f.b (z i)).natDegree≤κ∧(B i).natDegree+L≤(4194300+κ):=by
   let y:=data (z i) (hz i)
   have pr:cost y.D+r.l.natDegree=κ:=st _ (hz i)
@@ -325,8 +323,8 @@ include g in
 theorem trimCaps47 (data:∀z∈S,AbRow g p z) (κ:ℕ) (st:∀z,∀h:z∈S,cost (data z h).D+r.l.natDegree=κ) (U:Finset K) (sub:U⊆S) (hs:9000000000≤ U.card)
   (det:g.DetCovered U) (nf:¬(f.restrict sub).Dependent)
   (B:K[X]) (bn:B≠0) (bd:∀M:Matrix (Fin 4) (Fin 4) K[X],(∀i,∃z∈U,M i=f.row z) → g.t^2*B∣M.det) :
-  2*(g.t.natDegree+r.l.natDegree)+B.natDegree≤4*κ∧B.natDegree≤408126 ∧
-  (∀ i,(B*s.V i).natDegree+2*r.l.natDegree≤(4194300+4*κ)) ∧
+  2*(g.t.natDegree+r.l.natDegree)+B.natDegree≤4*κ∧B.natDegree≤408126∧
+  (∀ i,(B*s.V i).natDegree+2*r.l.natDegree≤(4194300+4*κ))∧
   ∀z:K,2*(g.nz z).natDegree+B.natDegree+2*r.l.natDegree≤(2097148+4*κ):=by
  obtain ⟨A,an,row⟩:=(f.restrict sub).select_rows nf
  have full:∀i,∃z∈U,A i=f.row z:=by
@@ -443,7 +441,7 @@ structure Batch (g:s.Square) (p:Parts (s:=s) r) (i:K→+*F) where
  sp:T=Ndom*g.t*p.FF y
  sameA:∀z∈W,∀w∈W,∀x:F,0< v4 i x T → v4 i x (f.a z)=v4 i x (f.a w)
  same:∀z∈W,∀w∈W,∀x:F,0< v4 i x T →
-  v4 i x (f.b z)=v4 i x (f.b w) ∧
+  v4 i x (f.b z)=v4 i x (f.b w)∧
   v4 i x (f.a z*(f.H*f.b z)).derivative=v4 i x (f.a w*(f.H*f.b w)).derivative
  B:K[X]
  bn:B≠0
@@ -756,7 +754,7 @@ namespace Span47
 variable {f} (s:f.Span47)
 namespace Mob47
 section
-def point (q:ℕ) (u β:K→ K[X]) (z:K):Fin 4 → K[X] :=
+def point (q:ℕ) (u β:K→ K[X]) (z:K):Fin 4 → K[X]:=
  ![u z,C (z^q)*u z,β z,C (z^q)*β z]
 theorem unit_diff (hq:q=1∨q=2) {y z:K} (ne:y≠z):IsUnit (C (y^q)-C (z^q)):=by
  have sq:(C (y^q)-C (z^q))^2=zc47 q y-zc47 q z:=by
@@ -791,8 +789,8 @@ theorem adj_bound (A:Matrix (Fin 4) (Fin 4) K[X]) (i j:Fin 4)
   split <;> simp
  rw[Matrix.updateRow_ne e,if_neg e]
  exact ad _ _
-def Kernel (q:ℕ) (S:Finset K) (u β:K→ K[X]):Prop :=
- ∃a b c d:K[X],(a≠0∨b≠0∨c≠0∨d≠0)∧(a*d+b*c).natDegree≤934528 ∧
+def Kernel (q:ℕ) (S:Finset K) (u β:K→ K[X]):Prop:=
+ ∃a b c d:K[X],(a≠0∨b≠0∨c≠0∨d≠0)∧(a*d+b*c).natDegree≤934528∧
   ∀z∈S,u z*(c+C (z^q)*d)=β z*(a+C (z^q)*b)
 private theorem update {u β:K→ K[X]} (no:¬Kernel q S u β)
   (A:Matrix (Fin 4) (Fin 4) K[X]) (an:A.det≠0) (i:Fin 4)
@@ -826,13 +824,13 @@ theorem kernel47 {u β:K→ K[X]} (ud:∀z∈S,(u z).natDegree≤121867)
   Kernel q S u β:=by
  by_contra no
  have get (m:ℕ) (hm:m≤4) :
-   ∃ (A:Matrix (Fin 4) (Fin 4) K[X]),A.det≠0 ∧
+   ∃ (A:Matrix (Fin 4) (Fin 4) K[X]),A.det≠0∧
     (∀ l k,(A l k).natDegree≤121867)∧∀ i:Fin 4,i.val< m → ∃ z∈S,A i=point q u β z:=by
   induction m with
   | zero =>
-   refine ⟨1,by rw[Matrix.det_one]; exact one_ne_zero,?_,fun i hi => by omega⟩
+   refine ⟨1,by rw[Matrix.det_one];exact one_ne_zero,?_,fun i hi => by omega⟩
    intro i j
-   rw[Matrix.one_apply]; split<;>simp
+   rw[Matrix.one_apply];split<;>simp
   | succ m ih =>
    obtain ⟨A,an,ad,old⟩:=ih (by omega)
    let j:Fin 4:=⟨m,hm⟩
@@ -865,13 +863,13 @@ theorem kernel47 {u β:K→ K[X]} (ud:∀z∈S,(u z).natDegree≤121867)
  exact n (eq.symm ▸ det z hz)
 end
 section
-def Good (q:ℕ) (S:Finset K) (u β:K→ K[X]) (k:ℕ):Prop :=
- ∃a b c d:K[X],a*d+b*c≠0∧(a*d+b*c).natDegree=k ∧
+def Good (q:ℕ) (S:Finset K) (u β:K→ K[X]) (k:ℕ):Prop:=
+ ∃a b c d:K[X],a*d+b*c≠0∧(a*d+b*c).natDegree=k∧
   ∀z∈S,u z*(c+C (z^q)*d)=β z*(a+C (z^q)*b)
-def Primitive (a b c d:K[X]):Prop :=
+def Primitive (a b c d:K[X]):Prop:=
  ∀r:K[X],r∣a → r∣b → r∣c → r∣d → IsUnit r
 theorem primitive {u β:K→ K[X]} {k:ℕ} (h:Good q S u β k) :
-  ∃a b c d:K[X],a*d+b*c≠0∧(a*d+b*c).natDegree≤ k∧Primitive a b c d ∧
+  ∃a b c d:K[X],a*d+b*c≠0∧(a*d+b*c).natDegree≤ k∧Primitive a b c d∧
     ∀z∈S,u z*(c+C (z^q)*d)=β z*(a+C (z^q)*b):=by
  have someP:∃n,Good q S u β n:=⟨k,h⟩
  obtain ⟨a,b,c,d,ne,e,f⟩:=Nat.find_spec someP
@@ -883,7 +881,7 @@ theorem primitive {u β:K→ K[X]} {k:ℕ} (h:Good q S u β k) :
  obtain ⟨D0,hd⟩:=h4
  have det:a*d+b*c=r^2*(A*D0+B*C0):=by rw[ha,hb,hc,hd];ring
  rw[det] at ne e
- have rn:r≠0:=by intro n; simp[n] at ne
+ have rn:r≠0:=by intro n;simp[n] at ne
  have good:Good q S u β (A*D0+B*C0).natDegree:=by
   refine ⟨A,B,C0,D0,right_ne_zero_of_mul ne,rfl,?_⟩
   intro z hz
@@ -903,7 +901,7 @@ theorem two_points (a b g x y:K[X]) (ne:IsUnit (x-y))
  exact ⟨by simpa only [add_sub_cancel_right] using dvd_sub p (dvd_mul_of_dvd_right gb x),gb⟩
 theorem generic (hq:q=1∨q=2) (S:Finset K) {a b c d:K[X]} (dn:a*d+b*c≠0)
   (pr:Primitive a b c d) :
-  ∃V⊆S,S.card≤ V.card+(a*d+b*c).natDegree ∧
+  ∃V⊆S,S.card≤ V.card+(a*d+b*c).natDegree∧
    ∀z∈V,IsCoprime (a+C (z^q)*b) (c+C (z^q)*d):=by
  let A (z:K):=a+C (z^q)*b
  let D (z:K):=c+C (z^q)*d
@@ -952,7 +950,7 @@ theorem project {u β:K→ K[X]} {a b c d:K[X]}
   (hq:q=1∨q=2) (hs:2100000000≤ S.card) (bn:∀z∈S,β z≠0)
   (n:a≠0∨b≠0∨c≠0∨d≠0) (zero:a*d+b*c=0)
   (eq:∀z∈S,u z*(c+C (z^q)*d)=β z*(a+C (z^q)*b)) :
-  ∃V⊆S,2090000000≤ V.card∧∃A D:K[X],IsCoprime A D ∧
+  ∃V⊆S,2090000000≤ V.card∧∃A D:K[X],IsCoprime A D∧
     ∀z∈V,u z*D=β z*A:=by
  let E:=S.filter fun z=>c+C (z^q)*d=0
  have small:E.card≤1:=by
@@ -975,7 +973,7 @@ theorem project {u β:K→ K[X]} {a b c d:K[X]}
   obtain ⟨m,r⟩:=Finset.mem_sdiff.mp hz
   exact fun e => r (Finset.mem_filter.mpr ⟨m,e⟩)
  obtain ⟨w,hw⟩:=Finset.card_pos.mp (show 0< V.card by omega)
- obtain ⟨g,A,D,gn,cp,ag,dg⟩ :=
+ obtain ⟨g,A,D,gn,cp,ag,dg⟩:=
   split_pair (A:=a+C (w^q)*b) (B:=c+C (w^q)*d) (Or.inr (nz w hw))
  refine ⟨V,Finset.sdiff_subset,by omega,A,D,cp,?_⟩
  intro z hz
@@ -1009,8 +1007,8 @@ theorem mobius_ab47 (hq:q=1∨q=2) {U:Finset K} (hs:2100000000≤ U.card)
   (det:∀ w:Fin 4→ K,(∀i,w i∈U) → (Matrix.of fun i:Fin 4 =>
    ![u (w i),C ((w i)^q)*u (w i),β (w i),C ((w i)^q)*β (w i)]).det=0) :
   ∃ V⊆U,2090000000≤ V.card∧∃ a b c d:K[X],∃m:K→ K[X],
-   (∀z∈V,(m z).natDegree≤51703∧u z=m z*(a+C (z^q)*b)∧β z=m z*(c+C (z^q)*d)) ∧
-   ((b=0∧d=0)∨a*d+b*c≠0) ∧ (∀z∈V,∀D:K[X],D∣u z→D∣β z→D∣m z):=by
+   (∀z∈V,(m z).natDegree≤51703∧u z=m z*(a+C (z^q)*b)∧β z=m z*(c+C (z^q)*d))∧
+   ((b=0∧d=0)∨a*d+b*c≠0)∧(∀z∈V,∀D:K[X],D∣u z→D∣β z→D∣m z):=by
  obtain ⟨a,b,c,d,ne,cap,e⟩:=Mob47.kernel47 (q:=q) ud bd det
  by_cases zero:a*d+b*c=0
  ·obtain ⟨V,vu,size,A,D,cp,eq⟩:=Mob47.project hq hs bn ne zero e
@@ -1023,7 +1021,7 @@ theorem mobius_ab47 (hq:q=1∨q=2) {U:Finset K} (hs:2100000000≤ U.card)
  have good:Mob47.Good q U u β (a*d+b*c).natDegree:=⟨a,b,c,d,zero,rfl,e⟩
  obtain ⟨a0,b0,c0,d0,n0,dd,pr,ee⟩:=Mob47.primitive good
  obtain ⟨V,vu,size,cp⟩:=Mob47.generic hq U n0 pr
- have pt (z:K) (hz:z∈V) :=
+ have pt (z:K) (hz:z∈V):=
   Mob47.scalar (cp z hz) (ee z (vu hz)) (bn z (vu hz)) (gd z (vu hz))
  choose! m md ma mb mg using pt
  exact ⟨V,vu,by omega,a0,b0,c0,d0,m,fun z hz => ⟨md z hz,ma z hz,mb z hz⟩,Or.inr n0,mg⟩
@@ -1063,7 +1061,7 @@ theorem detA (x:F) (R:Matrix (Fin 4) (Fin 4) K[X]) (n t:ℤ)
  rw[Fin.prod_univ_four]
  apply At4.weaken ((a40 i x _).mul ((((e _).mul (h _)).mul (u _)).mul (v _)))
  omega
-def mat (w:Fin 4→ K) (a:K→ K[X]) :=
+def mat (w:Fin 4→ K) (a:K→ K[X]):=
   Matrix.of fun j:Fin 4 =>
    ![a (w j),C ((w j)^q)*a (w j),b.β (w j),C ((w j)^q)*b.β (w j)]
 theorem ua {z:K} (h:z∈b.W):b.u z=b.A z+b.k.m*b.β z:=by
@@ -1102,7 +1100,7 @@ theorem det_clear (w:Fin 4→ K) (hw:∀j,w j∈b.W) (z:K) :
  let R:=b.mat w b.A
  let V:=![g.h 0+p.B 0,g.h 1+p.B 1,p.A 0,p.A 1]
  have e (j:Fin 4):g.t∣R j ⬝ᵥ V:=by
-  have d:= (b.row _ (hw j)).first.1
+  have d:=(b.row _ (hw j)).first.1
   rw[←b.ae (hw j),←b.βe (hw j)] at d
   convert d using 1
   simp[R,V,dotProduct,Fin.sum_univ_four,mat,Parts.FF,Parts.dd,Parts.BB,hz,part,-map_pow]

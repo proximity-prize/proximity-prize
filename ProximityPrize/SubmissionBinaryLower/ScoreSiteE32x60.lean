@@ -203,7 +203,7 @@ variable {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]} {R T:E}
 variable {A:NativeAlphaData s p q R T}
 variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
 def TMove51 (db dt d:ℤ) (kind:TerminalSiteKind) (n:TerminalPointNumbers):Prop:=
- (db=0∧dt=0∧d=0)∨(dt=n.leading∧d=0∧MoveRaw47 db kind n) ∨
+ (db=0∧dt=0∧d=0)∨(dt=n.leading∧d=0∧MoveRaw47 db kind n)∨
   (db=0∧dt=2*d∧∃B m:ℤ,TPoint47 d kind n B m)
 theorem TMove51.old {db dt d:ℤ} {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   (a:TMove51 db dt d kind n):MoveAt48 db dt kind n:=by
@@ -239,23 +239,23 @@ def Mode53.spec:Mode53 → Spec
  | .p => ⟨-6,1,0,-2,-3,-4,1,6,-6,-6,-6,-3,-2,0,0,-6,-2,false,6,2⟩
  | .a => ⟨-6,0,-6,-4,-4,-2,0,15,-6,-6,-6,0,3,-2,-6,-6,-4,false,7,2⟩
  | .even => gSpec45
-def Mode53.zero (m:Mode53) (H t z L xT yT:ℤ):Prop :=
+def Mode53.zero (m:Mode53) (H t z L xT yT:ℤ):Prop:=
  match m with
  | .g => Zero45 H t L xT yT
  | .f => ZeroP45 H t L xT yT
  | .even => t=0∨H≤2*t∨2*t≤ -H
  | _ => Zero m.spec H t z L xT yT
-def Mode53.far (m:Mode53) (H t G a k r w i xT yT:ℤ):Prop :=
+def Mode53.far (m:Mode53) (H t G a k r w i xT yT:ℤ):Prop:=
  match m with
  | .g => Far45 H t yT∧(G=H → 4*t=H → 0≤xT)∧(t<0 → a+2*G≤k+2*w∨2*G+r-i≤2*k+2*w)
  | .f => FarP45 H t yT∧(t<0 → a+2*G≤k+2*w∨2*G+r-i≤2*k+2*w)
  | _ => m.spec.low*H+m.spec.penalty*min 0 (4*t)≤yT
-def Mode53.main (m:Mode53) (H t G L xT yT:ℤ): Prop :=
- (2*H≤G → m.spec.rest*H≤ yT) ∧
- (G=2*H → 4*t≤9*H∨(4*t=10*H∧0≤L)∨11*H≤4*t) ∧
- (G=3*H → 4*t≤15*H∨(4*t=16*H∧0≤L ∧ -H≤xT)∨17*H≤4*t) ∧
- (G=H → Main m.spec H t L xT yT) ∧
- (G=H → 7*H≤4*t → (4*t=7*H ∧ -(match m with | .g=>8 | .f=>9 | _=>6)*H≤yT)∨8*H≤4*t)
+def Mode53.main (m:Mode53) (H t G L xT yT:ℤ): Prop:=
+ (2*H≤G → m.spec.rest*H≤ yT)∧
+ (G=2*H → 4*t≤9*H∨(4*t=10*H∧0≤L)∨11*H≤4*t)∧
+ (G=3*H → 4*t≤15*H∨(4*t=16*H∧0≤L∧-H≤xT)∨17*H≤4*t)∧
+ (G=H → Main m.spec H t L xT yT)∧
+ (G=H → 7*H≤4*t → (4*t=7*H∧-(match m with | .g=>8 | .f=>9 | _=>6)*H≤yT)∨8*H≤4*t)
 structure Line53 where
  n:ℤ
  b:ℤ
@@ -274,10 +274,10 @@ structure Line53 where
  l:ℤ
  x:ℤ
  s:ℤ
-def Line53.val (d:Line53) (k r e w a G c b v i p T z L xT yT j:ℤ):ℤ :=
+def Line53.val (d:Line53) (k r e w a G c b v i p T z L xT yT j:ℤ):ℤ:=
  d.n*(i-b)+d.b*b+d.v*v+d.k*k+d.r*r+d.e*e+d.w*w+d.a*a+d.c*c+d.j*j+d.p*p+d.t*T+
  d.g*G+d.z*z+d.l*L+d.x*xT+d.s*yT
-def Line53.price (d:Line53) (k r e w a G c b v i p T u z L xT yT j:ℤ):ℤ :=
+def Line53.price (d:Line53) (k r e w a G c b v i p T u z L xT yT j:ℤ):ℤ:=
  d.val k (r-u) e (w-u) (a-a%2+2*T-2*u) G c b v i p T z L xT yT j
 def Level53 (P H:ℤ):Prop:=if P=2048 then P≤H else H=P
 structure Frame53 (k r e w a H G c b v i p T u z L xT:ℤ):Prop where
@@ -293,8 +293,8 @@ structure Frame53 (k r e w a H G c b v i p T u z L xT:ℤ):Prop where
  limit:a≤2*r+i+1
 theorem Frame53.oddLimit {k r e w a H G c b v i p T u z L xT:ℤ}
  (h:Frame53 k r e w a H G c b v i p T u z L xT):a-a%2≤2*r+2*i:=by
- have :=h.limit
- have :=h.q.hi
+ have:=h.limit
+ have:=h.q.hi
  omega
 structure Zero53 (k r e w v i:ℤ):Prop where
  src:i=1 → e=0
@@ -332,7 +332,7 @@ structure EvenHigh66 (k r e w a H G b v i T:ℤ) : Prop extends High53 k r e w a
  edge:i=0 → e=0 → T=0 → 4*G+4*r<5*w → a%4=0
 theorem EvenHigh66.step66 {k r e w a H G b v i T:ℤ}
  (h:EvenHigh66 k r e w a H G b v i T) (z:ℤ) (hi:0≤ i) (he:0≤e) (ht:0≤T):
- 5*w≤4*G+4*r+7*i+2*T ∨ a≤4*z ∨ 4*z+4≤a:=by
+ 5*w≤4*G+4*r+7*i+2*T∨a≤4*z∨4*z+4≤a:=by
  have bound:=h.w5
  by_cases b0:4*G+4*r+7*i+2*T<5*w
  ·have z0:=h.edge (by omega) (by omega) (by omega) (by omega)
@@ -357,8 +357,8 @@ set_option maxRecDepth 5200
 namespace Frame53
 variable {k r e w a H G c b v i p T u z L xT:ℤ}
 theorem basics (h:Frame53 k r e w a H G c b v i p T u z L xT):
-  e≤r∧0≤u∧u≤1∧2*u≤T∧v+u≤1∧v+3*u≤a∧u≤k+i∧2*u≤r+i ∧
-  e+u≤r+i∧0≤a-a%2∧a-a%2≤a∧a≤1+(a-a%2)∧G-H≤c ∧
+  e≤r∧0≤u∧u≤1∧2*u≤T∧v+u≤1∧v+3*u≤a∧u≤k+i∧2*u≤r+i∧
+  e+u≤r+i∧0≤a-a%2∧a-a%2≤a∧a≤1+(a-a%2)∧G-H≤c∧
   5*(8*k-4*w-34-31*i)-40*r≤3*(p+8*T+4*u):=by
  have hh:=h.q.hH
  have gi:G-H≤c:=by
@@ -373,13 +373,13 @@ theorem basics (h:Frame53 k r e w a H G c b v i p T u z L xT):
  have hp:=h.q.hp
  have va:v≤a:=by
   by_cases y:v=1
-  ·have :=(h.q.hv1 y).1;omega
+  ·have:=(h.q.hv1 y).1;omega
   omega
  obtain ⟨n,_,vz,dis,t1,_⟩:=h.pay.pole
  have uv:v+u≤1:=by
   rcases dis with z|⟨z,_⟩
   ·omega
-  have :=vz (by omega)
+  have:=vz (by omega)
   omega
  have paid:=h.pay.pos
  have big:=h.pay.large
@@ -387,13 +387,13 @@ theorem basics (h:Frame53 k r e w a H G c b v i p T u z L xT):
  refine ⟨by omega,by omega,by omega,by omega,uv,by omega,by omega,by omega,
   by omega,by omega,by omega,by omega,gi,?_⟩
  by_cases y:0<8*k-4*w-34-31*i
- ·have :=big y;omega
+ ·have:=big y;omega
  omega
 theorem modT (h:Frame53 k r e w a H G c b v i p T u z L xT):(T-2*u)%4=0:=by
  obtain ⟨_,_,_,d,h1,h0⟩:=h.pay.pole
  omega
 theorem fix (h:Frame53 k r e w a H G c b v i p T u z L xT):
-  T≤0∨(2≤T∧v≤0∧5*(8*k-4*w+a+e)-18*T+10*u≤p) :=by
+  T≤0∨(2≤T∧v≤0∧5*(8*k-4*w+a+e)-18*T+10*u≤p):=by
  obtain ⟨_,even,v0,_⟩:=h.pay.pole
  by_cases z:0<T
  ·exact .inr ⟨by omega,(v0 z).le,h.pay.fixed z⟩
@@ -406,7 +406,7 @@ theorem large (h:Frame53 k r e w a H G c b v i p T u z L xT) (hr:2≤r) :
  obtain ⟨tn,_,_,dis,_⟩:=h.pay.pole
  omega
 theorem bucket (h:Frame53 k r e w a H G c b v i p T u z L xT) (hg:H≤G):
-  G=H∨(G=2*H∧c=G)∨(G=3*H∧2*G≤3*c)∨(4*H≤G∧4*H≤c) :=by
+  G=H∨(G=2*H∧c=G)∨(G=3*H∧2*G≤3*c)∨(4*H≤G∧4*H≤c):=by
  have hh:=h.q.hH
  rcases charge37 hh h.hg h.hc hg with h1|h2|h3|⟨h4,_⟩
  ·exact .inl h1
@@ -416,7 +416,7 @@ theorem bucket (h:Frame53 k r e w a H G c b v i p T u z L xT) (hg:H≤G):
  have hc:=h.hc
  obtain ⟨m,eq⟩:=h.hg
  rw[eq,Int.mul_ediv_cancel_left m (by omega:H≠0)] at hc
- have hp:4≤m:=by by_contra! t; nlinarith only[t,h4,hh,eq]
+ have hp:4≤m:=by by_contra! t;nlinarith only[t,h4,hh,eq]
  have mm:4≤m-m%2:=by omega
  nlinarith only[mm,hh,hc]
 theorem noG (h:Frame53 k r e w a H 0 c b v i p T u z L xT) (q:Zero53 k r e w v i):
@@ -434,13 +434,13 @@ theorem noG (h:Frame53 k r e w a H 0 c b v i p T u z L xT) (q:Zero53 k r e w v i
  refine ⟨?_,?_,by omega,by omega,by omega,h.pay.tight rfl⟩
  all_goals
   by_cases hv0:v=1
-  ·have :=vv hv0;omega
+  ·have:=vv hv0;omega
   by_cases hi0:i=1
-  ·have :=src hi0;omega
+  ·have:=src hi0;omega
   omega
 theorem noGPay (h:Frame53 k r e w a H 0 c b v i p T u z L xT):
-  8*k-4*w+a+e≤34+31*i-1 ∨
-  (2≤T∧5*(8*k-4*w+a+e)-18*T+10*u≤p) ∨
+  8*k-4*w+a+e≤34+31*i-1∨
+  (2≤T∧5*(8*k-4*w+a+e)-18*T+10*u≤p)∨
   5*(8*k-4*w+a+e)-40*r+10*a-2≤3*(p+34+31*i):=by
  by_cases lo:0≤8*k-4*w-34-31*i+a+e
  ·rcases h.fix with t|⟨t,_,g⟩
@@ -449,19 +449,19 @@ theorem noGPay (h:Frame53 k r e w a H 0 c b v i p T u z L xT):
  omega
 theorem outside (h:Frame53 k r e w a H G c b v i p T u z L xT)
   (hg:H≤G) (hw:w≤r) (hc:2*G-i≤r∨2*G+a≤w+r):
-  e≤2*k-w+4*i-4*v-b+r-w∧G≤r∧H+e≤r ∧
-  5*(8*k-4*w-34-31*i)-40*r+66≤3*(p+8*T+4*u) :=by
+  e≤2*k-w+4*i-4*v-b+r-w∧G≤r∧H+e≤r∧
+  5*(8*k-4*w-34-31*i)-40*r+66≤3*(p+8*T+4*u):=by
  obtain ⟨_,co,rg,re⟩:=numFar50 h.q h.b0 h.bi h.so h.hd hg hw hc
- exact ⟨co,rg,re,h.large (by have :=h.q.hH;omega)⟩
+ exact ⟨co,rg,re,h.large (by have:=h.q.hH;omega)⟩
 theorem peak (h:Frame53 k r e w a H G c b v i p T u z L xT) (q:High53 k r e w a H G b v i):
-  2*(3*r-2*G)≥3*(a-i)+e∧e+b≤(2*k-w+3*i-4*v-b)+a+i ∧
-  5*(8*k-4*w-34-31*i)-40*r+66≤3*(p+8*T+4*u) :=by
+  2*(3*r-2*G)≥3*(a-i)+e∧e+b≤(2*k-w+3*i-4*v-b)+a+i∧
+  5*(8*k-4*w-34-31*i)-40*r+66≤3*(p+8*T+4*u):=by
  have hv:=h.q.hv
  have hi:=h.q.hi
  have he:=h.q.he
  have src:=q.src
  obtain ⟨_,_,_,_,t1,t2,_⟩:=numMain50 h.q h.b0 h.bi h.so (by omega) (by omega) q.eq q.w2 q.w5 _ _ rfl rfl
- have rc:2≤r:=by have :=q.hi;have :=h.q.hH;have :=q.eq;have :=q.w2;have :=h.q.ha;omega
+ have rc:2≤r:=by have:=q.hi;have:=h.q.hH;have:=q.eq;have:=q.w2;have:=h.q.ha;omega
  exact ⟨t1,t2,h.large rc⟩
 end Frame53
 theorem evenDelta53 {H s:ℤ} (hp:16≤H) (hd:H∣2*s):
@@ -491,7 +491,7 @@ theorem nearDiv53 {G H L M:ℤ} (h:4*G-H<M → 4*G≤L∧4*G≤M) :
  exact .inr (h t)
 theorem costs53 {t H L d e y:ℤ} (hy:d*H+e*min 0 (4*t)≤y)
   (hb:4*t≤H∨(4*t=2*H∧0≤L)∨3*H≤4*t):
-  (4*t≤0∧d*H+e*(4*t)≤y)∨(0≤4*t∧4*t≤H∧d*H≤y) ∨
+  (4*t≤0∧d*H+e*(4*t)≤y)∨(0≤4*t∧4*t≤H∧d*H≤y)∨
   (4*t=2*H∧0≤L∧d*H≤y)∨(3*H≤4*t∧d*H≤y):=by
  rcases le_total (4*t) 0 with a|a
  ·rw[min_eq_right a] at hy
@@ -501,9 +501,9 @@ theorem costs53 {t H L d e y:ℤ} (hy:d*H+e*min 0 (4*t)≤y)
 namespace Frame53
 variable {k r e w a H G c b v i p T u z L xT:ℤ}
 theorem far1 (h:Frame53 k r e w a H G c b v i p T u z L xT) (hg:H≤G)
-  (ax:(G=H → 4*(k-r+w)=H → 0≤xT) ∧ (k-r+w<0 → a+2*G≤k+2*w∨2*G+r-i≤2*k+2*w)) (eq:4*(k-r+w)=H) :
+  (ax:(G=H → 4*(k-r+w)=H → 0≤xT)∧(k-r+w<0 → a+2*G≤k+2*w∨2*G+r-i≤2*k+2*w)) (eq:4*(k-r+w)=H) :
   0≤xT∨2*H≤G:=by
- have :=h.q.hH
+ have:=h.q.hH
  rcases h.bucket hg with h|h|h|h
  ·exact .inl (ax.1 h eq)
  all_goals right;omega
@@ -525,17 +525,17 @@ theorem uCases (h:Frame53 k r e w a H G c b v i p T u z L xT):
  have pay:=h.pay.pole
  omega
 theorem twoV73 (h:Frame53 k r e w a H G c b v i p T u z L xT) (hv:v=1 → 2≤r) :
-    2*v≤r := by
+    2*v≤r:=by
   have b:=h.q.hv.2
   have hi:=h.q.hi
   have hr:=h.q.hr
   by_cases a:v=1
-  ·have hh:=hv a; omega
+  ·have hh:=hv a;omega
   ·omega
 theorem step (h:Frame53 k r e w a H G c b v i p T u z L xT) (hg:H≤G):
   G=H∨2*H≤G:=by
- have :=h.q.hH
- have :=h.bucket hg
+ have:=h.q.hH
+ have:=h.bucket hg
  omega
 end Frame53
 end

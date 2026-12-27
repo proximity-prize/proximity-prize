@@ -207,7 +207,7 @@ theorem irreducible_twistPoly (R:Polynomial (Polynomial (Polynomial F)))
   (hirr:Irreducible R) (hY:R.derivative=0) (hX:dXPoly R=0):
   Irreducible (twistPoly R):=by
  have hR:=frobLift_twistPoly R hY hX
- refine ⟨?_, ?_⟩
+ refine ⟨?_,?_⟩
  ·intro hu
   apply hirr.not_isUnit
   rw[← hR]

@@ -4,8 +4,6 @@ import ProximityPrize.SubmissionBinaryLower.PriceFacts50
 set_option linter.all false
 set_option Elab.async false
 section ProofsTerminalCharge69
-set_option linter.all false
-set_option Elab.async false
 section UnitCapsBilling65
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 open BetaKernel.Table B6430Wall1R
@@ -69,10 +67,7 @@ end
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 end UnitCapsBilling65
 end ProofsTerminalCharge69
-
 section ProofsCompletePsi73
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.FifthJet
 open Polynomial B6407NativePlace Trial
 set_option maxHeartbeats 1500000
@@ -86,19 +81,19 @@ theorem Trial.nativeCompletePsi73 (J e:F[X]) (hJ:J≠0) (he:e≠0)
   (H Z Y:ℤ) (hh:0<H) (hz:Z=H*(e.natDegree:ℤ)) (hy:0≤Y)
   (cap: ∀ i:ℕ,4*H*((e*hasseDeriv i J+J*hasseDeriv i e).natDegree:ℤ)≤8*Z+Y)
   (deg:e.natDegree≤J.natDegree):
-  ∃ (mode:Branch) (jet:E),jet≠0∧H*spatialDegree jet≤Price mode Z Y ∧
+  ∃ (mode:Branch) (jet:E),jet≠0∧H*spatialDegree jet≤Price mode Z Y∧
    (∀ x:F,FifthJet.Local mode (J.rootMultiplicity x:ℤ) (ord x f) (ord x (f+1))
-    (ord x (rationalDerivative f/f)) (ord x jet)∧(1≤(e.rootMultiplicity x:ℤ)→0≤ord x jet)) ∧
-   (∀ x:F,mode=.d → (ord x jet+2*(ord x f-(J.rootMultiplicity x:ℤ)+(e.rootMultiplicity x:ℤ)))%8=0) ∧
-  ∃ (d:Trial) (w:E),w≠0 ∧
+    (ord x (rationalDerivative f/f)) (ord x jet)∧(1≤(e.rootMultiplicity x:ℤ)→0≤ord x jet))∧
+   (∀ x:F,mode=.d → (ord x jet+2*(ord x f-(J.rootMultiplicity x:ℤ)+(e.rootMultiplicity x:ℤ)))%8=0)∧
+  ∃ (d:Trial) (w:E),w≠0∧
    (d=.psi → ∀ x:F,
-    ((J.rootMultiplicity x:ℤ)=0 → (e.rootMultiplicity x:ℤ)=0 → ord x f= -2 → -4≤ord x w) ∧
-    (mode=.d → (J.rootMultiplicity x:ℤ)=1 → ord x f=3 → -3≤ord x w)) ∧
+    ((J.rootMultiplicity x:ℤ)=0 → (e.rootMultiplicity x:ℤ)=0 → ord x f= -2 → -4≤ord x w)∧
+    (mode=.d → (J.rootMultiplicity x:ℤ)=1 → ord x f=3 → -3≤ord x w))∧
    2*H*spatialDegree w≤d.price42 Z Y
-    (H*(spatialDegree f-4*((J.natDegree:ℤ)-(e.natDegree:ℤ)))) ∧
-   (∀ x:F,Trial.Higher42 d (J.rootMultiplicity x:ℤ) (ord x f) (ord x (f+1)) (ord x w) ∧
-    (d=.psi→(J.rootMultiplicity x:ℤ)=0→0<(e.rootMultiplicity x:ℤ)→min 0 (ord x f)≤ord x w)) ∧
-  ∃ (r:E),r≠0∧4*H*spatialDegree r≤3*(8*Z+Y) ∧
+    (H*(spatialDegree f-4*((J.natDegree:ℤ)-(e.natDegree:ℤ))))∧
+   (∀ x:F,Trial.Higher42 d (J.rootMultiplicity x:ℤ) (ord x f) (ord x (f+1)) (ord x w)∧
+    (d=.psi→(J.rootMultiplicity x:ℤ)=0→0<(e.rootMultiplicity x:ℤ)→min 0 (ord x f)≤ord x w))∧
+  ∃ (r:E),r≠0∧4*H*spatialDegree r≤3*(8*Z+Y)∧
    (mode ≠ .z→d = .skip → ∀ x:F,Skip41 (J.rootMultiplicity x:ℤ) (ord x f)
     (ord x (f+1)) (ord x r)):=by
  obtain ⟨mode,jet,jetNZ,rich73,jetCap,jetDiv72,jetLocal⟩:=

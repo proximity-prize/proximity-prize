@@ -33,7 +33,7 @@ theorem native_general_companion_budgets {D:KerD45Data} (S:KerD45Syzygy D)
   let k:=spatialDegree (nativeDeterminantValue p q r)
   let U:=spatialDegree (nativeShiftedQuotient S q r)
   let l:ℤ:=(D.n0+D.n1:ℕ)
-  (-4*l≤ k+J+U ∧
+  (-4*l≤ k+J+U∧
    2*((ratModel (ext T)).denom.natDegree:ℤ)≤2*k+((D.gj 2).natDegree:ℤ)+6*l):=by
  let a:=ext (planeMap (D.gj 2))
  let k:=ext (nativeDeterminantValue p q r)

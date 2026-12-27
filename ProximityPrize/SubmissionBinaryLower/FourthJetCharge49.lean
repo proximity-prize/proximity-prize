@@ -74,9 +74,9 @@ theorem Point39.apply49 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   (G=H→0<b→b % 4=1→0≤h) →
   FifthJet.Trial.Table45 (G/H) (n.secondDenominator/H) b (min 0 b) S →
   (0<G→0<n.leading+2*G-w-r→0<G+n.firstDenominator-n.crossPolynomial →
-   b=0∧∃ ν:ℤ,0<ν ∧
-    4*min (n.leading+2*G-w-r) (G+n.firstDenominator-n.crossPolynomial)≤H*ν ∧
-    H*(ν-ν % 2)≤Λ∧ν-2≤h∧(4≤ν→3≤h) ∧
+   b=0∧∃ ν:ℤ,0<ν∧
+    4*min (n.leading+2*G-w-r) (G+n.firstDenominator-n.crossPolynomial)≤H*ν∧
+    H*(ν-ν % 2)≤Λ∧ν-2≤h∧(4≤ν→3≤h)∧
     FifthJet.Trial.Table45 (G/H) (n.secondDenominator/H) b ν S) →
   ∀ρ:ℤ,0≤ρ→8*K-4*w-34-31*δ≤ρ →
   0≤P.score K r w G e c Λ (H*h) (H*V) n.secondDenominator v δ bc (if 0< G then e else 0) (H*S)+Q*ρ:=by
@@ -229,7 +229,7 @@ theorem Point39.apply49 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
  exact False.elim (hLf bad.2.2.2.2.2.1)
 end
 section
-def MoveCharge49 (db dt:ℤ) (kind:TerminalSiteKind) (n:TerminalPointNumbers):Prop:= ∀
+def MoveCharge49 (db dt:ℤ) (kind:TerminalSiteKind) (n:TerminalPointNumbers):Prop:=∀
   (j:ℕ) (hj:4≤j)
   (b Λ h c:ℤ) (t:ℤ) (bc:ℤ) (V:ℤ)
   (S:ℤ) (P:Weight) (pzero:P.V=0) (Q:ℤ) (qp:0≤ Q) (val:Valid49 t gSpec45 P Q) (plus:0≤ P.A∧0≤ P.B∧P.C+4*Q≤ P.B)
@@ -252,9 +252,9 @@ def MoveCharge49 (db dt:ℤ) (kind:TerminalSiteKind) (n:TerminalPointNumbers):Pr
   (G=H→0<b→b % 4=1→0≤h) →
   FifthJet.Trial.Table45 (G/H) (n.secondDenominator/H) b (min 0 b) S →
   (0<G→0<n.leading+2*G-w-r→0<G+n.firstDenominator-n.crossPolynomial →
-   b=0∧∃ ν:ℤ,0<ν ∧
-    4*min (n.leading+2*G-w-r) (G+n.firstDenominator-n.crossPolynomial)≤H*ν ∧
-    H*(ν-ν % 2)≤Λ∧ν-2≤h∧(4≤ν→3≤h) ∧
+   b=0∧∃ ν:ℤ,0<ν∧
+    4*min (n.leading+2*G-w-r) (G+n.firstDenominator-n.crossPolynomial)≤H*ν∧
+    H*(ν-ν % 2)≤Λ∧ν-2≤h∧(4≤ν→3≤h)∧
     FifthJet.Trial.Table45 (G/H) (n.secondDenominator/H) b ν S) →
   ∀ρ:ℤ,0≤ρ→8*(K-2*db-dt)-4*(w+db)-34-31*δ≤ρ →
   0≤P.score (K-2*db-dt) (r-db-dt) (w+db) G e c Λ (H*h) (H*V) n.secondDenominator v δ bc (if 0< G then e else 0) (H*S)+Q*ρ
@@ -287,9 +287,9 @@ theorem Point39.move_full49 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   (G=H→0<b→b % 4=1→0≤h) →
   FifthJet.Trial.Table45 (G/H) (n.secondDenominator/H) b (min 0 b) S →
   (0<G→0<n.leading+2*G-w-r→0<G+n.firstDenominator-n.crossPolynomial →
-   b=0∧∃ ν:ℤ,0<ν ∧
-    4*min (n.leading+2*G-w-r) (G+n.firstDenominator-n.crossPolynomial)≤H*ν ∧
-    H*(ν-ν % 2)≤Λ∧ν-2≤h∧(4≤ν→3≤h) ∧
+   b=0∧∃ ν:ℤ,0<ν∧
+    4*min (n.leading+2*G-w-r) (G+n.firstDenominator-n.crossPolynomial)≤H*ν∧
+    H*(ν-ν % 2)≤Λ∧ν-2≤h∧(4≤ν→3≤h)∧
     FifthJet.Trial.Table45 (G/H) (n.secondDenominator/H) b ν S) →
   ∀ρ:ℤ,0≤ρ→8*(K-2*db-n.leading)-4*(w+db)-34-31*δ≤ρ →
   0≤P.score (K-2*db-n.leading) (r-db-n.leading) (w+db) G e c Λ (H*h) (H*V) n.secondDenominator v δ bc (if 0< G then e else 0) (H*S)+Q*ρ:=by

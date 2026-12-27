@@ -19,8 +19,7 @@ local notation "ext" => extend (algebraMap K L)
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]} {R T:E}
 variable {A:NativeAlphaData s p q R T}
 variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
-
-private def LB73 (x:L) (u:EL) (j:ℤ) : Prop := u=0 ∨ j≤ord x u
+private def LB73 (x:L) (u:EL) (j:ℤ) : Prop:=u=0∨j≤ord x u
 private theorem lb73add {x:L} {u v:EL} {j:ℤ} (a:LB73 x u j) (b:LB73 x v j):LB73 x (u+v) j:=by
  rcases a with rfl|ha
  ·rwa[zero_add]
@@ -33,7 +32,6 @@ private theorem lb73add {x:L} {u v:EL} {j:ℤ} (a:LB73 x u j) (b:LB73 x v j):LB7
  by_cases nn:u+v=0
  ·exact .inl nn
  exact .inr ((le_min ha hb).trans (min_le_ord_add x hu hv nn))
-
 private theorem twoSteps73 (x:L) {a b c p q r k:EL}
  (an:a≠0) (bn:b≠0) (qn:q≠0) (kn:k≠0) (c0:LB73 x c 0)
  (ao:ord x a=0) (bm:0≤ord x b)
@@ -41,7 +39,7 @@ private theorem twoSteps73 (x:L) {a b c p q r k:EL}
  (lo:ord x k<ord x q) (odd:(ord x q-ord x k)%2=1):2≤ord x b:=by
  by_contra! small
  have d2:a*r^2+b*q*r+c*q^2=b*k^2:=by
-  linear_combination triangle + b*disc - (b*p^2)*CharTwo.two_eq_zero (R:=EL)
+  linear_combination triangle+b*disc - (b*p^2)*CharTwo.two_eq_zero (R:=EL)
  have bk:ord x (b*k^2)=ord x b+2*ord x k:=by rw[ord_mul x bn (pow_ne_zero 2 kn),ord_pow x kn];simp
  have bkn:=mul_ne_zero bn (pow_ne_zero 2 kn)
  have cq (j:ℤ) (j0:j≤2*ord x q):LB73 x (c*q^2) j:=by
@@ -51,7 +49,7 @@ private theorem twoSteps73 (x:L) {a b c p q r k:EL}
   rw[ord_mul x cn (pow_ne_zero 2 qn),ord_pow x qn,Nat.cast_ofNat]
   have:=c0.resolve_left cn
   omega
- have above (hr:r=0 ∨ ord x k<ord x r):False:=by
+ have above (hr:r=0∨ord x k<ord x r):False:=by
   have goal:LB73 x (a*r^2+b*q*r) (2*ord x k+2):=by
    by_cases rn:r=0
    ·left;simp[rn]
@@ -78,12 +76,11 @@ private theorem twoSteps73 (x:L) {a b c p q r k:EL}
  have hk:LB73 x (b*k^2) (2*ord x r+1):=.inr (by omega)
  have u:=lb73add (lb73add mid (cq _ (by omega))) hk
  have id73:b*q*r+c*q^2+b*k^2=a*r^2:=by
-  linear_combination -d2 + (b*q*r+c*q^2)*CharTwo.two_eq_zero (R:=EL)
+  linear_combination -d2+(b*q*r+c*q^2)*CharTwo.two_eq_zero (R:=EL)
  rw[id73] at u
  have impossible:=u.resolve_left (mul_ne_zero an (pow_ne_zero 2 rn))
  rw[ord_mul x an (pow_ne_zero 2 rn),ord_pow x rn,Nat.cast_ofNat] at impossible
  omega
-
 theorem outerParity73 (data:A.TerminalData B r) (input:NativeInputs A r) (x:L)
   (outside:ord x (ext (planeMap Ndom))=0) (lead:ord x (ext (planeMap (D.gj 2)))=0)
   (lo:ord x (ext A.terminalK)<ord x (ext (planeMap q)))
@@ -139,7 +136,7 @@ theorem criticalF373 (data:A.TerminalData B r) (input:NativeInputs A r) (x:L)
   change 2≤ord x (ext (planeMap (D.gj 1)))-ord x (ext (planeMap Ndom))
   omega
  have e:n.leading+n.middle=2*n.firstCoefficient+n.initialSource:=pr.first_factor
- have y:n.initialSource=0 ∨ n.initialSource=1:=pr.first_source_simple
+ have y:n.initialSource=0∨n.initialSource=1:=pr.first_source_simple
  omega
 end
 end ProximityPrize.SubmissionBinaryLower.T60

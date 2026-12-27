@@ -16,7 +16,7 @@ theorem exists_outside_multiples {K U E Z C:Type*} [Field K]
   ∃ u:U,rows u=0∧output u ∉ LinearMap.range multiples:=by
  classical
  by_contra! closed
- let embed : LinearMap.ker rows →ₗ[K] LinearMap.range multiples :=
+ let embed : LinearMap.ker rows →ₗ[K] LinearMap.range multiples:=
   (output.comp (LinearMap.ker rows).subtype).codRestrict _ (fun x => closed x.1 x.2)
  have hinj:Function.Injective embed:=by
   apply LinearMap.ker_eq_bot.mp
@@ -41,10 +41,10 @@ theorem regular_layers (J s m b:ℕ) (hm:2*m≤ J+s) (hb:b≤ m) :
   have h1:2*b≤2*m+3*s:=by omega
   have h2:2*m+3*s-2*b≤ J+4*s:=by omega
   cases b with
-  | zero => simp; omega
+  | zero => simp;omega
   | succ b =>
    simp only[Nat.add_sub_cancel]
-   zify [hm,h1,h2]; ring
+   zify [hm,h1,h2];ring
 end ProximityPrize.SubmissionBinaryLower.B6402QuotientDimension
 namespace ProximityPrize.SubmissionBinaryLower.B6407ScaledShearPullback
 theorem exists_outside_bad {K U E Z C:Type*} [Field K]

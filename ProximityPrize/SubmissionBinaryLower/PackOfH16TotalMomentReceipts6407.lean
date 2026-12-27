@@ -68,16 +68,16 @@ theorem mixed_convert_ranges (s J:ℕ) (f:ℕ→ℕ→ℕ→ℕ):
  exact Fin.sum_univ_eq_sum_range (fun k:ℕ=>
   ∑ r∈Finset.range 2,∑ i∈Finset.range (J/2+1),f k r i) (s+1)
 def linearDimension (w W s q T J correction:ℕ):ℕ:=
- ∑ k∈Finset.range (s+1), ∑ r∈Finset.range 2, ∑ i∈Finset.range (J/2+1),
+ ∑ k∈Finset.range (s+1),∑ r∈Finset.range 2,∑ i∈Finset.range (J/2+1),
   if k+r≤ s∧k+r+2*i≤ J then
    (W-(k*(w-1)+r*w+2*i*w)+correction)*(T+1-q*(k+r+2*i))
   else 0
 theorem linearDimension_bounds (w W s q T J:ℕ) (hw:0< w) (room:w*J≤ W):
-  linearDimension w W s q T J 1≤2*Fintype.card (TotalSlots w W s q T J) ∧
+  linearDimension w W s q T J 1≤2*Fintype.card (TotalSlots w W s q T J)∧
   2*Fintype.card (TotalSlots w W s q T J)≤linearDimension w W s q T J 2:=by
  classical
  have eq:Fintype.card (TotalSlots w W s q T J) =
-   ∑ k∈Finset.range (s+1), ∑ r∈Finset.range 2, ∑ i∈Finset.range (J/2+1),
+   ∑ k∈Finset.range (s+1),∑ r∈Finset.range 2,∑ i∈Finset.range (J/2+1),
     spatialWidth w W s J k r i*(T+1-q*(k+r+2*i)):=by
   rw[Fintype.card_congr (bookEquiv w W s q T J hw)]
   simp only[Book,Fintype.card_sigma,Fintype.card_prod,Fintype.card_fin]
@@ -87,7 +87,7 @@ theorem linearDimension_bounds (w W s q T J:ℕ) (hw:0< w) (room:w*J≤ W):
  have bounds (k r i:ℕ):
    (if k+r≤ s∧k+r+2*i≤ J then
     (W-(k*(w-1)+r*w+2*i*w)+1)*(T+1-q*(k+r+2*i)) else 0) ≤
-     2*(spatialWidth w W s J k r i*(T+1-q*(k+r+2*i))) ∧
+     2*(spatialWidth w W s J k r i*(T+1-q*(k+r+2*i)))∧
    2*(spatialWidth w W s J k r i*(T+1-q*(k+r+2*i))) ≤
    (if k+r≤ s∧k+r+2*i≤ J then
     (W-(k*(w-1)+r*w+2*i*w)+2)*(T+1-q*(k+r+2*i)) else 0):=by

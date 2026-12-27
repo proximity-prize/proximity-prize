@@ -2,20 +2,11 @@ import ProximityPrize.SubmissionBinaryLower.PointA6463
 import ProximityPrize.SubmissionBinaryLower.CompanionPbPlus67
 import ProximityPrize.SubmissionBinaryLower.CompanionQb70
 import ProximityPrize.SubmissionBinaryLower.TLocalThin169
-
-
-
-
 import ProximityPrize.SubmissionBinaryLower.EarlySkip70
 import ProximityPrize.SubmissionBinaryLower.BetaTapeFirst70
 import ProximityPrize.SubmissionBinaryLower.CompanionHb63
 import ProximityPrize.SubmissionBinaryLower.Z45OuterSecond72
-
-
 import ProximityPrize.SubmissionBinaryLower.TZ5Locator67
-
-
-
 import ProximityPrize.SubmissionBinaryLower.TJoinBase72
 import ProximityPrize.SubmissionBinaryLower.LogSum72
 import ProximityPrize.SubmissionBinaryLower.FlatSum72
@@ -41,13 +32,12 @@ local notation "ext" => extend (algebraMap K L)
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]} {R T:E}
 variable {A:NativeAlphaData s p q R T}
 variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
-
 private theorem rangeU73 (input:NativeInputs A r)
   (J e:K[X]) (Jn:J≠0) (en:e≠0)
   (gPow:A.secondG B=J^(2^3)) (dPow:B.den=e^(2^3)) (S:Finset L):
   let y:=yDegree (terminalCoordinates A B r)
   let j8:ℚ:=B6444Jet.Mass (A.secondG B) (alphaY (C A.eta) B.num B.den) S
-  j8≤y ∧ (y≤32000 ∨ 38000≤y ∨ 4000≤(terminalCoordinates A B r 18-terminalCoordinates A B r 19)/2 ∨ 5*j8≤71536+2*y):=by
+  j8≤y∧(y≤32000∨38000≤y∨4000≤(terminalCoordinates A B r 18-terminalCoordinates A B r 19)/2∨5*j8≤71536+2*y):=by
  dsimp only
  have num:2^3*J.natDegree=524288+B.den.natDegree:=by
   have d:=(A.second_G_degree B input.bn input.width).2
@@ -63,12 +53,11 @@ private theorem rangeU73 (input:NativeInputs A r)
   rw[←denominator_coordinate (A:=A) (B:=B) (r:=r)]
   exact_mod_cast bg
  ·right;right;right;exact_mod_cast cut
-
 theorem eight_cases63 (input:NativeInputs A r)
   (J e:K[X]) (Jn:J≠0) (en:e≠0)
   (gPow:A.secondG B=J^(2^3)) (dPow:B.den=e^(2^3)) (S:Finset L):
   let y:=yDegree (terminalCoordinates A B r)
-  59920≤y ∨ (96:ℚ)*B6444Jet.Mass (A.secondG B) (alphaY (C A.eta) B.num B.den) S ≤ 2097152+33*y+8*((terminalCoordinates A B r 18-terminalCoordinates A B r 19)/2):=by
+  59920≤y∨(96:ℚ)*B6444Jet.Mass (A.secondG B) (alphaY (C A.eta) B.num B.den) S ≤ 2097152+33*y+8*((terminalCoordinates A B r 18-terminalCoordinates A B r 19)/2):=by
  dsimp only
  have num:2^3*J.natDegree=524288+B.den.natDegree:=by
   have d:=(A.second_G_degree B input.bn input.width).2
@@ -86,7 +75,7 @@ theorem asym_common73 (input:NativeInputs A r)
   (J e:K[X]) (Jn:J≠0) (en:e≠0)
   (gPow:A.secondG B=J^(2^3)) (dPow:B.den=e^(2^3)) (wn:(J*e).derivative≠0) (S:Finset L):
   let y:=yDegree (terminalCoordinates A B r)
-  62700≤y ∨ (96:ℚ)*B6444Jet.Mass (A.secondG B) (alphaY (C A.eta) B.num B.den) S ≤ 2097152+33*y+12*((terminalCoordinates A B r 18-terminalCoordinates A B r 19)/2):=by
+  62700≤y∨(96:ℚ)*B6444Jet.Mass (A.secondG B) (alphaY (C A.eta) B.num B.den) S ≤ 2097152+33*y+12*((terminalCoordinates A B r 18-terminalCoordinates A B r 19)/2):=by
  dsimp only
  have num:2^3*J.natDegree=524288+B.den.natDegree:=by
   have d:=(A.second_G_degree B input.bn input.width).2
@@ -102,7 +91,7 @@ theorem asym_common73 (input:NativeInputs A r)
   exact qt
 open B6401KerDOrders in
 private theorem odd65 (D:KerD45Data) (x:K):
-  (D.f0.map (evalRingHom x)).coeff 3=(D.gj 1).derivative.eval x ∧
+  (D.f0.map (evalRingHom x)).coeff 3=(D.gj 1).derivative.eval x∧
   (D.f0.map (evalRingHom x)).coeff 5=(D.gj 2).derivative.eval x:=by
  have a3:D.f0.coeff 3=(D.gj 1).derivative:=(D.f0_coeff_odd 1).trans (B6407ExteriorNative.gj_derivative D 1).symm
  have a5:D.f0.coeff 5=(D.gj 2).derivative:=(D.f0_coeff_odd 2).trans (B6407ExteriorNative.gj_derivative D 2).symm
@@ -155,7 +144,7 @@ theorem sourceCredit64 (data:A.TerminalData B r) (input:NativeInputs A r) (x:L)
   change TerminalPointRows .exception pnt at pr
   change pnt.finalSource=1 at he
   change 0<pnt.leading at ha
-  have step:2≤pnt.leading ∨ 1≤pnt.middle:=by
+  have step:2≤pnt.leading∨1≤pnt.middle:=by
    have c:0≤pnt.firstCoefficient:=by simpa [TerminalSiteKind.lowAllowance] using pr.source_lower
    have odd:=pr.second_factor
    have split:=pr.first_factor
@@ -186,7 +175,6 @@ theorem sourceCredit64 (data:A.TerminalData B r) (input:NativeInputs A r) (x:L)
  | one i atNode one => exact False.elim (one_ne_zero (show (1:ℤ)=0 from hi))
  | zero i atNode zero => exact False.elim (one_ne_zero (show (1:ℤ)=0 from hi))
  | three i atNode three => exact False.elim (one_ne_zero (show (1:ℤ)=0 from hv))
-/-- At a site with the third-order credit, the leading order is exactly one. -/
 private theorem threeLeading68 (data:A.TerminalData B r) (input:NativeInputs A r) (x:L) :
  alphaThreeCredit D x=1 → ord x (ext (planeMap (D.gj 2)))=1:=by
  obtain ⟨kind,atSite⟩:=exists_terminalSiteAt D input.cap x
@@ -294,7 +282,7 @@ theorem sum_d8 (data:A.TerminalData B r) (input:NativeInputs A r)
   rw[← dPow] at hz
   have dg:n.secondNumerator%8=0:=hg.2.1
   have dz:n.secondDenominator%8=0:=hz.2.1
-  have hc:terminalDerivativeCharge 3 J x=n.secondNumerator-n.secondNumerator%16 :=
+  have hc:terminalDerivativeCharge 3 J x=n.secondNumerator-n.secondNumerator%16:=
    charge_at 3 (by decide) J Jn gPow x
   have h:=rho_order data x m pr
   rw[hf,ord_pow x fn] at h
@@ -334,7 +322,7 @@ local notation "jK" => algebraMap K L
 section
 private theorem source_zero68 {j l:ℕ} {i b v k r e w g a z u n d:ℤ}
     (ft:Frame j l i b v k r e w g a z u n d)
-    (src:g=0 → (i=1 ∨ v=1) → e=0) :
+    (src:g=0 → (i=1∨v=1) → e=0) :
     g=0 → e=1 → i+v=0:=by
  obtain ⟨ii,_,_,vn,iv,_⟩:=ft.st
  intro g0 he
@@ -344,9 +332,9 @@ private theorem source_zero68 {j l:ℕ} {i b v k r e w g a z u n d:ℤ}
 set_option maxHeartbeats 2800000 in
 private theorem charge_round70 {H g c:ℤ} (hp:0<H) (mo:g%H=0)
     (cost:c=H*(g/H-(g/H)%2)) (upper:g≤H∨2*H≤g) :
-    (g≤2*H ∨ 3*H≤g) ∧ (g≤3*H ∨ 4*H≤g) ∧ (g≤H ∨ 3*H≤g ∨ g≤c) := by
+    (g≤2*H∨3*H≤g)∧(g≤3*H∨4*H≤g)∧(g≤H∨3*H≤g∨g≤c):=by
  have dv:=Int.dvd_iff_emod_eq_zero.mpr mo
- have gt3 : g≤2*H ∨ 3*H≤g := by
+ have gt3 : g≤2*H∨3*H≤g:=by
   by_cases le:g≤2*H
   ·exact Or.inl le
   have t:=Int.le_of_dvd (show 0<g-2*H by omega) (dvd_sub dv (dvd_mul_left _ 2))
@@ -365,15 +353,15 @@ private theorem charge_round70 {H g c:ℤ} (hp:0<H) (mo:g%H=0)
    omega
   ·exact Or.inr (Or.inl gt)
 private theorem two_steps70 {p g d:ℤ} (pd:d∣p) (gd:d∣g) :
-    (p≤g ∨ g+d≤p) ∧ (p≤g+d ∨ g+2*d≤p) := by
+    (p≤g∨g+d≤p)∧(p≤g+d∨g+2*d≤p):=by
  constructor
  ·by_cases pl:p≤g
   ·exact Or.inl pl
-  have :=Int.le_of_dvd (show 0<p-g by omega) (dvd_sub pd gd)
+  have:=Int.le_of_dvd (show 0<p-g by omega) (dvd_sub pd gd)
   omega
  ·by_cases pl:p≤g+d
   ·exact Or.inl pl
-  have :=Int.le_of_dvd (show 0<p-(g+d) by omega) (dvd_sub pd (dvd_add gd (dvd_refl _)))
+  have:=Int.le_of_dvd (show 0<p-(g+d) by omega) (dvd_sub pd (dvd_add gd (dvd_refl _)))
   omega
 set_option maxHeartbeats 4300000 in
 theorem zero_high66 (data:A.TerminalData B r) (input:NativeInputs A r)
@@ -416,8 +404,8 @@ theorem zero_high66 (data:A.TerminalData B r) (input:NativeInputs A r)
   have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
   simpa only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] using pay
  have aux (x:L) :
-   (ord x G≤2*h ∨ 3*h≤ord x G) ∧ (ord x G≤3*h ∨ 4*h≤ord x G) ∧
-   (ord x G≤h ∨ 3*h≤ord x G ∨ ord x G≤terminalDerivativeCharge j J x) := by
+   (ord x G≤2*h∨3*h≤ord x G)∧(ord x G≤3*h∨4*h≤ord x G)∧
+   (ord x G≤h∨3*h≤ord x G∨ord x G≤terminalDerivativeCharge j J x):=by
   have t:=terminal_power_order j J Jn x
   dsimp only at t
   rw[←gPow,Nat.cast_pow,Nat.cast_ofNat] at t
@@ -478,8 +466,8 @@ theorem zero_high66 (data:A.TerminalData B r) (input:NativeInputs A r)
    simp only[←pow_mul]
    congr 1
    calc
-    _ = (2^(j-l)*2^l)*4 := by rw[←pow_add,show j-l+l=j by omega]
-    _ = _ := by ring
+    _ = (2^(j-l)*2^l)*4:=by rw[←pow_add,show j-l+l=j by omega]
+    _ = _:=by ring
   let tax (x:L):=(2:ℤ)^l*ord x (rationalDerivative R₁)-ord x M
   have yl (x:L): -d-(ord x y₀+ord x f)%2≤tax x:=by
    have b:=Deep66.derivative_bound x mn dz dr l form
@@ -490,14 +478,14 @@ theorem zero_high66 (data:A.TerminalData B r) (input:NativeInputs A r)
    unfold tax;rw[mo,u0,add_comm (ord x (f+1)) (ord x y₀)];omega
   have zy (x:L) (_:ord x G=0) :
     let m:=ord x y₀+ord x f-ord x (ext (planeMap B.den))
-    (0≤m → -m≤tax x) ∧ (m<0 → m-2≤tax x):=by
+    (0≤m → -m≤tax x)∧(m<0 → m-2≤tax x):=by
    have dv:2*(2:ℤ)^l∣(2:ℤ)^j:=by
     rw[mul_comm,←pow_succ];exact pow_dvd_pow _ (by omega)
    have t:=Deep66.small_zero x mn dz dr l form _ (dvd_trans dv (hp x).zd)
    dsimp only[tax];rw[←mo];exact t
   have ep:1≤d:=show 0<(2:ℤ)^l by positivity
   have rnd (x:L):let p:=ord x y₀+ord x f+tax x;
-                 (p≤ord x G ∨ ord x G+2*d≤p) ∧ (p≤ord x G+2*d ∨ ord x G+4*d≤p) := by
+                 (p≤ord x G∨ord x G+2*d≤p)∧(p≤ord x G+2*d∨ord x G+4*d≤p):=by
    have dv:2*d∣(2:ℤ)^j:=by
     unfold d
     rw[mul_comm,←pow_succ];exact pow_dvd_pow _ (by omega)
@@ -523,7 +511,7 @@ theorem zero_high66 (data:A.TerminalData B r) (input:NativeInputs A r)
    apply ac.zhPaySd73 dn yn₁
    have pay:=Finset.sum_le_sum (s:=S) (fun x _ => pt x)
    simpa only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] using pay
-  have es:8*d=h ∨ 16*d≤h := by
+  have es:8*d=h∨16*d≤h:=by
    by_cases hj:l+3=j
    ·left
     change (2:ℤ)^3*2^l=2^j
@@ -545,7 +533,7 @@ theorem light_sum72 (data:A.TerminalData B r) (input:NativeInputs A r)
   (df₂:(J*e).derivative≠0)
   (f:EL) (df:rationalDerivative f≠0) (hf:rho data=f^(2^0))
   (tw:∀x:L,(ord x (ext (A.terminalY B))+ord x f)%4≤1)
-  (zr:∀ x:L, (ord x (ext (A.terminalY B))+ord x f)%2=0 ∨
+  (zr:∀ x:L,(ord x (ext (A.terminalY B))+ord x f)%2=0∨
      (ord x (ext (A.terminalY B))+ord x f-1)%8=0)
   (pick:Z5.Light72 (ext (A.terminalY B)) f) : LightRow72 (terminalCoordinates A B r):=by
  let y₀:=ext (A.terminalY B)
@@ -581,8 +569,6 @@ theorem light_sum72 (data:A.TerminalData B r) (input:NativeInputs A r)
  apply lightAccount72 ac dn dy
  have pay:=Finset.sum_le_sum (s:=S₀) (fun x _ => pt x)
  simpa only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] using pay
-
-
 private theorem ratio_account69 {x:ℕ→ℚ} {z:ℚ} {i b v k t e w g a z0 c d y sp zh:ℤ}
   {db dp dt:ℕ} (ac:Account x z i b v k t e w g a z0 c)
   (dn:d≤0) (dy:y≤0)
@@ -593,9 +579,9 @@ private theorem ratio_account69 {x:ℕ→ℚ} {z:ℚ} {i b v k t e w g a z0 c d 
   (pe:0 ≤ 2125*k+2119*(2*t+e)-2114*e-1311*(g-w)-1064*g+3474*i-25*b-1509*v+5*d+1060*y)
   (pf:0 ≤ 4*k+(2*t+e)-e-(g-w)-2*g+12*i-4*b-8*v+2*y+2*sp)
   (hsp:(sp:ℚ)=x 23) (dz:zh≤0)
-  (pg:106*(db:ℤ)+62*dp-49*dt ≤ 38*k+24*(2*t+e)-10*e-6*(g-w)-32*g+75*i-75*v+13*d+5*y+15*zh ∨
-    908*(db:ℤ)+481*dp+41*dt ≤ 359*k+122*(2*t+e)-43*e-68*(g-w)-219*g+662*i-160*b-578*v+79*d+140*y ∧
-      (LightRow72 x ∨ HardRow72 x db dp dt)):
+  (pg:106*(db:ℤ)+62*dp-49*dt ≤ 38*k+24*(2*t+e)-10*e-6*(g-w)-32*g+75*i-75*v+13*d+5*y+15*zh∨
+    908*(db:ℤ)+481*dp+41*dt ≤ 359*k+122*(2*t+e)-43*e-68*(g-w)-219*g+662*i-160*b-578*v+79*d+140*y∧
+      (LightRow72 x∨HardRow72 x db dp dt)):
   RatioBill69 x z db dp dt:=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
  have dn:=Int.cast_le (R:=ℚ).mpr dn
@@ -626,14 +612,12 @@ private theorem ratio_account69 {x:ℕ→ℚ} {z:ℚ} {i b v k t e w g a z0 c d 
    have pg:=Int.cast_le (R:=ℚ).mpr pg
    push_cast at pg
    linarith only[ii,ib,iv,ik,ir,ie,iw,ig,pg,dn,dy]
-
 private theorem ratio_degree69 {v:K[X]} (vn:v≠0) (S:Finset L)
   (hv:terminalSupport (ext (planeMap v))⊆S) :
   (∑ x∈S,ord x (ext (planeMap v)))=(v.natDegree:ℤ):=by
  have nz:planeMap v≠0:=fun he =>
   vn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using he))
  rw[terminal_sum_degree _ S hv,spatialDegree_extend _ _ nz,spatialDegree_algebraMap]
-
 set_option maxHeartbeats 5600000 in
 theorem fifth67 (data:A.TerminalData B r) (input:NativeInputs A r)
   (J e:K[X]) (Jn:J≠0) (en:e≠0)
@@ -643,7 +627,7 @@ theorem fifth67 (data:A.TerminalData B r) (input:NativeInputs A r)
   (dlog:rationalDerivative (ext (planeMap (D.gj 1)/planeMap Ndom)*ext data.direction)=0)
   (bc:rationalDerivative (crossPartF373 A B)≠0)
   (tw:∀x:L,(ord x (ext (A.terminalY B))+ord x f)%4≤1) :
-  Bill (terminalCoordinates A B r) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ) ∨ Bypass69 A B r:=by
+  Bill (terminalCoordinates A B r) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ)∨Bypass69 A B r:=by
  let y₀:=ext (A.terminalY B)
  let S:=basicSites A B ∪ terminalSupport (rationalDerivative f/f)
  have hp:=at_frame data input 5 0 (by decide) (.inr (by decide)) J e Jn en gPow dPow f df hf
@@ -695,8 +679,8 @@ theorem fifth67 (data:A.TerminalData B r) (input:NativeInputs A r)
    rw[←gPow,Nat.cast_pow,Nat.cast_ofNat] at t
    exact t.2.2.2
   have aux (x:L) :
-    (ord x G≤2*h ∨ 3*h≤ord x G) ∧ (ord x G≤3*h ∨ 4*h≤ord x G) ∧
-    (ord x G≤h ∨ 3*h≤ord x G ∨ ord x G≤terminalDerivativeCharge 5 J x) := by
+    (ord x G≤2*h∨3*h≤ord x G)∧(ord x G≤3*h∨4*h≤ord x G)∧
+    (ord x G≤h∨3*h≤ord x G∨ord x G≤terminalDerivativeCharge 5 J x):=by
    have t:=terminal_power_order 5 J Jn x
    dsimp only at t
    rw[←gPow,Nat.cast_pow,Nat.cast_ofNat] at t
@@ -725,7 +709,7 @@ theorem fifth67 (data:A.TerminalData B r) (input:NativeInputs A r)
   left;apply ac.zhPayFst73 dn dy
   have pay:=Finset.sum_le_sum (s:=S₅) (fun x _ => pt x)
   simpa only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] using pay
- let S' := S ∪ terminalSupport T₀
+ let S':=S ∪ terminalSupport T₀
  have ac:=account data input 5 J e Jn en gPow dPow df₂ S'
    (Finset.subset_union_left.trans Finset.subset_union_left)
  have dn:=log_sum f fn df S' (Finset.subset_union_right.trans Finset.subset_union_left)
@@ -774,14 +758,14 @@ theorem fifth67 (data:A.TerminalData B r) (input:NativeInputs A r)
     let y:=ord x T₀
     let zh:=ord x aux
     721*ord x (ext (planeMap cut))+373*ord x (ext (planeMap pole)) ≤
-      443*k+294*r-115*e-128*w-311*g+900*i-328*b-891*v+179*d+132*y ∧
-    0 ≤ 1729*k+1271*r-1226*e-813*w-887*g+6000*i-2073*b-6000*v+45*d+842*y ∧
-    0 ≤ 1828*k+1172*r-455*e-514*w-1272*g+6000*i-2179*b-6000*v+717*d+555*y ∧
+      443*k+294*r-115*e-128*w-311*g+900*i-328*b-891*v+179*d+132*y∧
+    0 ≤ 1729*k+1271*r-1226*e-813*w-887*g+6000*i-2073*b-6000*v+45*d+842*y∧
+    0 ≤ 1828*k+1172*r-455*e-514*w-1272*g+6000*i-2179*b-6000*v+717*d+555*y∧
     8700*ord x (ext (planeMap cut))+4850*ord x (ext (planeMap pole)) ≤
-      3002*k+1925*r-751*e-847*w-2088*g+6000*i-956*b-5999*v+1174*d+914*y ∧
-    0 ≤ 2125*k+2119*r-2114*e-1311*w-1064*g+3474*i-25*b-1509*v+5*d+1060*y ∧
-    0 ≤ 4*k+r-e-w-2*g+12*i-4*b-8*v+2*y+2*credit71 A B x ∧
-    (big=false → 106*ord x (ext (planeMap cut))+62*ord x (ext (planeMap pole))-49*ord x (ext (planeMap root)) ≤ 38*k+24*r-10*e-6*w-32*g+75*i-75*v+13*d+5*y+15*zh) ∧
+      3002*k+1925*r-751*e-847*w-2088*g+6000*i-956*b-5999*v+1174*d+914*y∧
+    0 ≤ 2125*k+2119*r-2114*e-1311*w-1064*g+3474*i-25*b-1509*v+5*d+1060*y∧
+    0 ≤ 4*k+r-e-w-2*g+12*i-4*b-8*v+2*y+2*credit71 A B x∧
+    (big=false → 106*ord x (ext (planeMap cut))+62*ord x (ext (planeMap pole))-49*ord x (ext (planeMap root)) ≤ 38*k+24*r-10*e-6*w-32*g+75*i-75*v+13*d+5*y+15*zh)∧
     (big=true → 908*ord x (ext (planeMap cut))+481*ord x (ext (planeMap pole))+41*ord x (ext (planeMap root)) ≤ 359*k+122*r-43*e-68*w-219*g+662*i-160*b-578*v+79*d+140*y):=by
    obtain ⟨kind,site⟩:=exists_terminalSiteAt D input.cap x
    obtain ⟨m,pr⟩:=data.point_rows input.p0 input.bn input.qn input.p2 input.q2 input.r2
@@ -944,7 +928,7 @@ theorem high_all (data:A.TerminalData B r) (input:NativeInputs A r)
   (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j))
   (df₂:(J*e).derivative≠0)
   (j4:4≤j) (f:EL) (df:rationalDerivative f≠0) (hf:rho data=f^(2^0)) :
-  Bill (terminalCoordinates A B r) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ) ∨ Bypass69 A B r:=by
+  Bill (terminalCoordinates A B r) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ)∨Bypass69 A B r:=by
  let y:=(alphaY (C A.eta) B.num B.den).map jK
  let a:=(jK A.eta)^2
  let P:=mpol y f
@@ -974,14 +958,14 @@ theorem high_all (data:A.TerminalData B r) (input:NativeInputs A r)
      spatialDegree_algebraMap,spatialDegree_algebraMap,nddeg]
   rfl
  have hp:=at_frame data input j 0 (by omega) (.inr (by decide)) J e Jn en gPow dPow f df hf
- have yn:y≠0 :=
+ have yn:y≠0:=
   (Polynomial.map_ne_zero_iff (algebraMap K L).injective).mpr (alphaY_separable (c:=C A.eta) B.coprime).ne_zero
  have ty:twist a y=0:=by
   have hh:y=alphaY (C (jK A.eta)) (B.num.map jK) (B.den.map jK):=by
    simp only[y,alphaY,Polynomial.map_add,Polynomial.map_mul,Polynomial.map_pow,
     Polynomial.map_X,Polynomial.map_C]
   rw[hh];exact tw_Y _ _ _
- have ey (x:L):ord x (ext (A.terminalY B))=(y.rootMultiplicity x:ℤ) :=
+ have ey (x:L):ord x (ext (A.terminalY B))=(y.rootMultiplicity x:ℤ):=
   extended_polynomial_order _ _
  by_cases dlog:rationalDerivative v₀=0
  case neg =>
@@ -1092,8 +1076,8 @@ theorem high_all (data:A.TerminalData B r) (input:NativeInputs A r)
     rw[←gPow,Nat.cast_pow,Nat.cast_ofNat] at t
     exact t.2.2.2
    have aux (x:L) :
-     (ord x G≤2*h ∨ 3*h≤ord x G) ∧ (ord x G≤3*h ∨ 4*h≤ord x G) ∧
-     (ord x G≤h ∨ 3*h≤ord x G ∨ ord x G≤terminalDerivativeCharge 4 J x) := by
+     (ord x G≤2*h∨3*h≤ord x G)∧(ord x G≤3*h∨4*h≤ord x G)∧
+     (ord x G≤h∨3*h≤ord x G∨ord x G≤terminalDerivativeCharge 4 J x):=by
     have t:=terminal_power_order 4 J Jn x
     dsimp only at t
     rw[←gPow,Nat.cast_pow,Nat.cast_ofNat] at t
@@ -1193,8 +1177,8 @@ theorem third_all (data:A.TerminalData B r) (input:NativeInputs A r)
        (div:ord x f%4=0):2≤ord x (rationalDerivative f/f):=by
     obtain ⟨pn,qn,cop,ofr,lr,_⟩:=ratModel_root_relations f fn
     obtain ⟨wn,wo⟩:=lr df
-    have gj:(J.map jK).rootMultiplicity x=1:=by have :=gm x;clear * - this gh;omega
-    have ge:(e.map jK).rootMultiplicity x=0:=by have :=em x;clear * - this eh;omega
+    have gj:(J.map jK).rootMultiplicity x=1:=by have:=gm x;clear * - this gh;omega
+    have ge:(e.map jK).rootMultiplicity x=0:=by have:=em x;clear * - this eh;omega
     rw[wo,ofr]
     rw[ofr] at div
     exact B6430Wall1Hasse2.flat_four71 x
@@ -1235,7 +1219,7 @@ theorem third_all (data:A.TerminalData B r) (input:NativeInputs A r)
  have extra (x:L) (gz:ord x (ext (planeMap (A.secondG B)))=0) (hu:ord x f%4=3) :
      -1≤ord x m-|ord x f|:=by
   obtain ⟨pn,qn,cop,ofr,_⟩:=ratModel_root_relations f fn
-  have gj:(J.map jK).rootMultiplicity x=0:=by have :=gm x;clear * - this gz;omega
+  have gj:(J.map jK).rootMultiplicity x=0:=by have:=gm x;clear * - this gz;omega
   rw[ofr] at hu ⊢
   exact B6430Wall1Hasse2.hasse_h_mod_three70 x
    ((Polynomial.map_ne_zero_iff (algebraMap K L).injective).mpr Jn) pn qn cop mz gj hu
@@ -1257,7 +1241,7 @@ theorem alternatives (data:A.TerminalData B r) (input:NativeInputs A r)
   (j:ℕ) (J e:K[X]) (Jn:J≠0) (en:e≠0)
   (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j))
   (df₂:(J*e).derivative≠0) :
-  (Bill (terminalCoordinates A B r) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ) ∨ Bypass69 A B r) ∨
+  (Bill (terminalCoordinates A B r) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ)∨Bypass69 A B r)∨
     (4≤j∧∃ f:EL,rho data=f^(2^(j-2))):=by
  by_cases low:j≤1
  ·left;exact .inl (small_all data input j J e Jn en gPow dPow df₂ (.inl low))

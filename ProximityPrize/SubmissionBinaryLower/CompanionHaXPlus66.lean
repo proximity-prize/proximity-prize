@@ -122,12 +122,14 @@ private theorem transportRows {xs : List ℚ} {ys : List ℤ} {d : ℤ} (hd : 0 
     exact And.intro (transportRow hd h r hu.1) (transportRows hd h rs hu.2)
 
 noncomputable def verified (n : ℕ) (base : ℤ) (rows : List R) (w : List ℤ) : Bool :=
-  checkB (geoList base (n+1) base) base (.le (.k 1) (.v 0) :: liftRows rows) w
+  fin base (run (geoList base (n+1) base) (.le (.k 1) (.v 0) :: liftRows rows) w)
 
 theorem reject (xs : List ℚ) (n : ℕ) (base : ℤ) (rows : List R) (w : List ℤ)
     (hlen : xs.length = n) (ok : verified n base rows w = true) (h : AllQ xs rows) : False := by
   obtain ⟨d,ys,hd,hl,he⟩ := common xs
-  apply proveG_false (d::ys) (n+1) base (.le (.k 1) (.v 0) :: liftRows rows) w _ _ ok
+  have ok' : checkB (geoList base (n+1) base) base (.le (.k 1) (.v 0) :: liftRows rows) w = true := by
+    rw [checkB_eq, geoList_valid]; exact ok
+  apply proveG_false (d::ys) (n+1) base (.le (.k 1) (.v 0) :: liftRows rows) w _ _ ok'
   · exact And.intro (show (1:ℤ) ≤ d from hd) (transportRows hd he rows h)
   · simp [hl, hlen]
 end ProximityPrize.SubmissionBinaryLower.RationalRows

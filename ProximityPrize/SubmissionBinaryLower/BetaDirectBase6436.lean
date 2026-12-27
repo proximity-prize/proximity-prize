@@ -1,6 +1,4 @@
 import ProximityPrize.SubmissionBinaryLower.ZSmallPrice63
-
-
 import ProximityPrize.SubmissionBinaryLower.WindowCharge48
 import ProximityPrize.SubmissionBinaryLower.Z45OuterExteriorJetCap1_6430
 set_option linter.all false
@@ -116,7 +114,7 @@ theorem payment_of_zero_middle6430 (price:B6445Zero.JointPrice62 (AlgebraicClosu
    clear * - room space vcut co wld
    omega
   let AtSite:=fun outside:Finset (AlgebraicClosure K)=>
-   ∀ x∈outside,(∀ i:I,B6407ExteriorNative.ι (BinaryIRSProfile.domain i)≠x) ∧
+   ∀ x∈outside,(∀ i:I,B6407ExteriorNative.ι (BinaryIRSProfile.domain i)≠x)∧
     ((d.D.gj 2).map B6407ExteriorNative.ι).eval x=0∧((d.D.gj 0).map B6407ExteriorNative.ι).eval x=0
   have bound:d.D.W_F-5242874≤421126:=by
    have hi:f.WF≤5664000:=le_trans window.weightCap (by decide)
@@ -126,7 +124,7 @@ theorem payment_of_zero_middle6430 (price:B6445Zero.JointPrice62 (AlgebraicClosu
   have bounds (outside:Finset (AlgebraicClosure K)) (common:AtSite outside):=
    B6445Zero.z45_global (B6445Zero.massPrice63 price) s mid low.orderCap R T normal outside common h upper lowerN loc.1 room space
   have band (outside:Finset (AlgebraicClosure K)) (common:AtSite outside):
-     103*(d.D.n0:ℤ)+175*(d.D.n1:ℤ)+95*(8*((d.D.W_F:ℤ)-5242874)+12*(d.D.n0:ℤ)+7*(d.D.n1:ℤ)-2097176)≤20971520+810*(d.D.n3:ℤ) ∧ 12*((d.D.W_F:ℤ)-5242874)+20*(d.D.n0:ℤ)+21*((d.D.n1:ℤ)+(8*((d.D.W_F:ℤ)-5242874)+12*(d.D.n0:ℤ)+7*(d.D.n1:ℤ)-2097176))≤8388608+160*(d.D.n3:ℤ) ∧ 3*((d.D.W_F:ℤ)-5242874)≤3*(d.D.n0:ℤ)+4*((d.D.n1:ℤ)+(8*((d.D.W_F:ℤ)-5242874)+12*(d.D.n0:ℤ)+7*(d.D.n1:ℤ)-2097176))+4 ∧ 70*(d.D.n1:ℤ)+32*(2*((B6407H16Total.nativeExceptional d.D):ℤ)+16*(d.D.n3:ℤ))+70*(outside.card:ℤ)≤35*((8*((d.D.W_F:ℤ)-5242874)+12*(d.D.n0:ℤ)+7*(d.D.n1:ℤ)-2097176)+1024):=by
+     103*(d.D.n0:ℤ)+175*(d.D.n1:ℤ)+95*(8*((d.D.W_F:ℤ)-5242874)+12*(d.D.n0:ℤ)+7*(d.D.n1:ℤ)-2097176)≤20971520+810*(d.D.n3:ℤ)∧12*((d.D.W_F:ℤ)-5242874)+20*(d.D.n0:ℤ)+21*((d.D.n1:ℤ)+(8*((d.D.W_F:ℤ)-5242874)+12*(d.D.n0:ℤ)+7*(d.D.n1:ℤ)-2097176))≤8388608+160*(d.D.n3:ℤ)∧3*((d.D.W_F:ℤ)-5242874)≤3*(d.D.n0:ℤ)+4*((d.D.n1:ℤ)+(8*((d.D.W_F:ℤ)-5242874)+12*(d.D.n0:ℤ)+7*(d.D.n1:ℤ)-2097176))+4∧70*(d.D.n1:ℤ)+32*(2*((B6407H16Total.nativeExceptional d.D):ℤ)+16*(d.D.n3:ℤ))+70*(outside.card:ℤ)≤35*((8*((d.D.W_F:ℤ)-5242874)+12*(d.D.n0:ℤ)+7*(d.D.n1:ℤ)-2097176)+1024):=by
    have pay:=bounds outside common
    clear * - pay co small1 small2 wld loc
    omega
@@ -175,7 +173,7 @@ local notation (priority := high) "X" => Polynomial.X
 open B6407Prefix B6407ExteriorNative B6407ExteriorHasse B6401KerDOrders
 variable {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q} {z:K} {P:K[X]} {Az:Finset I}
 private theorem odd44 (D:KerD45Data) (x:K):
-  (D.f0.map (evalRingHom x)).coeff 3=(D.gj 1).derivative.eval x ∧
+  (D.f0.map (evalRingHom x)).coeff 3=(D.gj 1).derivative.eval x∧
   (D.f0.map (evalRingHom x)).coeff 5=(D.gj 2).derivative.eval x:=by
  have b:D.f0.coeff 3=(D.Bj 1).comp (X^2):=D.f0_coeff_odd 1
  have a:D.f0.coeff 5=(D.Bj 2).comp (X^2):=D.f0_coeff_odd 2
@@ -202,10 +200,10 @@ private theorem slope44 (D:KerD45Data) (x y:K)
  rw[shifted_fibre,c,taylor_C,coeff_C_zero] at z
  rw[c,z,Polynomial.C_0]
 noncomputable def shallowOnes {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q):Finset I:=
- Finset.univ.filter fun i=> f.k i=1∧exceptional f i ∧
+ Finset.univ.filter fun i=> f.k i=1∧exceptional f i∧
   (evalXAt (f.F.coeff 0) (BinaryIRSProfile.domain i)).coeff 5=0
 theorem mem_shallowOnes {i:I}:
-  i∈shallowOnes f↔f.k i= 1∧exceptional f i ∧
+  i∈shallowOnes f↔f.k i= 1∧exceptional f i∧
   (evalXAt (f.F.coeff 0) (BinaryIRSProfile.domain i)).coeff 5=0:=by
  simp only[shallowOnes,Finset.mem_filter,Finset.mem_univ,true_and]
 theorem hit_shallowOnes45 (d:NativeAt f z P Az) (i:I) (two:d.D.k i=1)
@@ -220,12 +218,12 @@ theorem hit_shallowOnes45 (d:NativeAt f z P Az) (i:I) (two:d.D.k i=1)
   (d.slopeFibre i).mp (slope44 d.D x (d.D.y i) v₂ v₁ l),
   (d.oddStable i 5 (Or.inr rfl)).mp ((odd44 d.D x).2.trans w₂)⟩
 noncomputable def thinTwos46 {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q):Finset I:=
- Finset.univ.filter fun i=> f.k i=2∧exceptional f i ∧
-  ((evalXAt (f.F.coeff 0) (BinaryIRSProfile.domain i)).coeff 3=0 ∨
+ Finset.univ.filter fun i=> f.k i=2∧exceptional f i∧
+  ((evalXAt (f.F.coeff 0) (BinaryIRSProfile.domain i)).coeff 3=0∨
    (evalXAt (f.F.coeff 0) (BinaryIRSProfile.domain i)).coeff 5=0)
 theorem mem_thinTwos46 {i:I}:
-  i∈thinTwos46 f↔f.k i=2∧exceptional f i ∧
-  ((evalXAt (f.F.coeff 0) (BinaryIRSProfile.domain i)).coeff 3=0 ∨
+  i∈thinTwos46 f↔f.k i=2∧exceptional f i∧
+  ((evalXAt (f.F.coeff 0) (BinaryIRSProfile.domain i)).coeff 3=0∨
    (evalXAt (f.F.coeff 0) (BinaryIRSProfile.domain i)).coeff 5=0):=by
  simp only[thinTwos46,Finset.mem_filter,Finset.mem_univ,true_and]
 theorem hit_thinTwos46 (d:NativeAt f z P Az) (i:I) (two:d.D.k i=2)
@@ -247,7 +245,7 @@ theorem hit_even54 (d:NativeAt f z P Az) (i:I) (two:f.k i=2) (ex:exceptional f i
 noncomputable def eligible46 {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q):Finset I:=
  thinTwos46 f ∪ shallowOnes f
 noncomputable def tightOnes54 {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q):Finset I:=
- (shallowOnes f).filter fun i=> (evalXAt (f.F.coeff 0) (BinaryIRSProfile.domain i)).coeff 4=0 ∧
+ (shallowOnes f).filter fun i=> (evalXAt (f.F.coeff 0) (BinaryIRSProfile.domain i)).coeff 4=0∧
     (evalXAt (f.F.coeff 0) (BinaryIRSProfile.domain i)).coeff 3=0
 theorem hit54 (d:NativeAt f z P Az) (i:I) (two:d.D.k i=1)
   (bn:d.D.gj 1≠0)
@@ -259,7 +257,7 @@ theorem hit54 (d:NativeAt f z P Az) (i:I) (two:d.D.k i=1)
  exact Finset.mem_filter.mpr ⟨hit_shallowOnes45 d i two bn a (by omega),(d.oddStable4 i).mp c,
    (d.oddStable i 3 (Or.inl rfl)).mp ((odd44 d.D x).1.trans w₁)⟩
 theorem choose46 (f:Model u₀ u₁ q):
-  ∃ S ⊆ eligible46 f,S.card=min 45000 (eligible46 f).card ∧
+  ∃ S ⊆ eligible46 f,S.card=min 45000 (eligible46 f).card∧
    min 45000 (tightOnes54 f).card≤(S ∩ tightOnes54 f).card:=by
  have h:tightOnes54 f⊆eligible46 f:=by
   intro i hi
@@ -320,7 +318,7 @@ local notation "I" => BinaryIRSProfile.Index
 open B6407NativeLabelAssembly
 theorem shallow_fibre45 {u₀ u₁:I→ K} {q H:ℕ} (f:Model u₀ u₁ q)
   (height:mixed q f.F≤ H) (i:I) (hsh:i∈shallowOnes f):
-  ∃ L:Fibre K,L≠0∧Bounds L 0 (3) H ∧
+  ∃ L:Fibre K,L≠0∧Bounds L 0 (3) H∧
    (localized (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) f.fc).coeff 0=
     (X:Fibre K)^(2*f.k i-1)*L:=by
  obtain ⟨one,bad,top⟩:=mem_shallowOnes.mp hsh
@@ -375,7 +373,7 @@ theorem shallow_fibre45 {u₀ u₁:I→ K} {q H:ℕ} (f:Model u₀ u₁ q)
   rw[ep,show g=X^(2*f.k i-1)*L from form,Polynomial.map_mul,Polynomial.map_pow,Polynomial.map_X]
 theorem tight_fibre54 {u₀ u₁:I→ K} {q H:ℕ} (f:Model u₀ u₁ q)
   (height:mixed q f.F≤ H) (i:I) (hsh:i∈tightOnes54 f):
-  ∃ L:Fibre K,L≠0∧Bounds L 0 (1) H ∧
+  ∃ L:Fibre K,L≠0∧Bounds L 0 (1) H∧
    (localized (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) f.fc).coeff 0=
     (X:Fibre K)^(2*f.k i-1)*L:=by
  obtain ⟨sh,top4,top3⟩:=Finset.mem_filter.mp hsh
@@ -459,7 +457,7 @@ private theorem cubic46 (p:K[X][X]) (x:K[X]) (de:p.natDegree≤5):
 theorem even_fibre54 {u₀ u₁:I→ K} {q H:ℕ} (f:Model u₀ u₁ q)
   (height:mixed q f.F≤ H) (i:I) (one:f.k i=2) (bad:B6407LabelFibre.exceptional f i)
   (top:(evalXAt (f.F.coeff 0) (BinaryIRSProfile.domain i)).coeff 5=0):
-  ∃ L:Fibre K,L≠0∧Bounds L 0 (1) H ∧
+  ∃ L:Fibre K,L≠0∧Bounds L 0 (1) H∧
    (localized (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) f.fc).coeff 0=
     (X:Fibre K)^(2*f.k i-1)*L:=by
  let x:=BinaryIRSProfile.domain i
@@ -514,7 +512,7 @@ theorem even_fibre54 {u₀ u₁:I→ K} {q H:ℕ} (f:Model u₀ u₁ q)
   rw[ep,show g=X^(2*f.k i-1)*L from form,Polynomial.map_mul,Polynomial.map_pow,Polynomial.map_X]
 theorem thin_fibre46 {u₀ u₁:I→ K} {q H:ℕ} (f:Model u₀ u₁ q)
   (height:mixed q f.F≤ H) (i:I) (hi:i∈thinTwos46 f):
-  ∃ r:ℕ,r≤5∧∃ L:Fibre K,L≠0∧Bounds L 0 1 H ∧
+  ∃ r:ℕ,r≤5∧∃ L:Fibre K,L≠0∧Bounds L 0 1 H∧
    (localized (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) f.fc).coeff 0=
     (X:Fibre K)^r*L:=by
  obtain ⟨two,bad,alt⟩:=mem_thinTwos46.mp hi
@@ -579,7 +577,6 @@ theorem thin_fibre46 {u₀ u₁:I→ K} {q H:ℕ} (f:Model u₀ u₁ q)
 end ProximityPrize.SubmissionBinaryLower.B6407MixedGradedShear
 end
 end UnitGroupOfShallow45
-
 section UnitBetaDirectBase6436
 namespace ProximityPrize.SubmissionBinaryLower.BetaDirect6430
 open B6401Params (wY N)
@@ -597,11 +594,11 @@ set_option maxRecDepth 6500
 set_option maxHeartbeats 1950000
 private theorem sourcePrefix2413:
   affineMoments 1048575 2154 4436 2155 =
-   ![2323090,3335957240,0,3497999694954380,5651893007122539485,0,0,0]:=
+   ![2323090,3335957240,0,0xc6d69853dff8c,0x4e6f8ebeb60da3dd,0,0,0]:=
  earlyVectorReceipt _ _ _ _ (by decide) (by decide) (by decide) _ (by decide +kernel)
 private theorem sourcePrefix5689:
   affineMoments 1048575 2154 4436 4437 =
-   ![7239659,19538510950,0,20487587157501674,63878315375749905380,0,0,0]:=by
+   ![7239659,19538510950,0,0x48c95a1ad3e6ea,0x3767d5d6475f23be4,0,0,0]:=by
  apply extendPairReceipt 1048575 2154 4436 2155 1141 0 2154 0 2155 0 0 (by decide) _ _ sourcePrefix2413
  ·intro j hj
   constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
@@ -610,7 +607,7 @@ private theorem sourcePrefix5689:
  ·decide +kernel
 private theorem sourcePrefix8101:
   affineMoments 1048575 2154 4436 6591 =
-   ![9559517,31496219729,1666818691,33026138309125152,129135298897035172164,9635970612683518376,9189589018641,1795581305365]:=by
+   ![9559517,31496219729,1666818691,0x7555190a37e420,0x7001cbe28a1ac9944,0x85b9d837fb1ab1a8,9189589018641,1795581305365]:=by
  apply extendPairReceipt 1048575 2154 4436 4437 1077 1 2153 2 2153 2 (-2) (by decide) _ _ sourcePrefix5689
  ·intro j hj
   constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
@@ -619,15 +616,15 @@ private theorem sourcePrefix8101:
  ·decide +kernel
 theorem source_moments:
   affineMoments 1048575 2154 4436 6591 =
-   ![9559517,31496219729,1666818691,33026138309125152,129135298897035172164,9635970612683518376,9189589018641,1795581305365]:=
+   ![9559517,31496219729,1666818691,0x7555190a37e420,0x7001cbe28a1ac9944,0x85b9d837fb1ab1a8,9189589018641,1795581305365]:=
  sourcePrefix8101
 private theorem cofactorPrefix2412:
   affineMoments 1048575 2153 4432 2154 =
-   ![2320935,3331315370,0,3493132348440065,5641408742730704975,0,0,0]:=
+   ![2320935,3331315370,0,0xc68fc40c83e01,0x4e4a4f5caf3f284f,0,0,0]:=
  earlyVectorReceipt _ _ _ _ (by decide) (by decide) (by decide) _ (by decide +kernel)
 private theorem cofactorPrefix5684:
   affineMoments 1048575 2153 4432 4432 =
-   ![7226608,19483244292,0,20429635938095364,63629306749391996574,0,0,0]:=by
+   ![7226608,19483244292,0,0x4894a548fb1104,0x37308b55db5e0069e,0,0,0]:=by
  apply extendPairReceipt 1048575 2153 4432 2154 1139 0 2153 0 2154 0 0 (by decide) _ _ cofactorPrefix2412
  ·intro j hj
   constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
@@ -636,12 +633,12 @@ private theorem cofactorPrefix5684:
  ·decide +kernel
 private theorem cofactorPrefix5685:
   affineMoments 1048575 2153 4432 4433 =
-   ![7228761,19492786388,0,20439641539091936,63673651573008803678,0,0,0]:=by
+   ![7228761,19492786388,0,0x489dbee5461de0,0x373a640bf892ea75e,0,0,0]:=by
  rw[show 4433=4432+1 by decide,momentsNext,cofactorPrefix5684]
  decide +kernel
 private theorem cofactorPrefix8095:
   affineMoments 1048575 2153 4432 6585 =
-   ![9546465,31429347196,1664496680,32956017461662728,128760920099547212712,9614690437704658890,9169294638192,1792245352432]:=by
+   ![9546465,31429347196,1664496680,0x751552c2039408,0x6faeaaea03df76ba8,0x856e3e0324bb2fca,9169294638192,1792245352432]:=by
  apply extendPairReceipt 1048575 2153 4432 4433 1076 1 2153 2 2151 2 (-2) (by decide) _ _ cofactorPrefix5685
  ·intro j hj
   constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
@@ -650,12 +647,12 @@ private theorem cofactorPrefix8095:
  ·decide +kernel
 private theorem cofactorPrefix8096:
   affineMoments 1048575 2153 4432 6586 =
-   ![9546466,31429353781,1664498833,32956024366526950,128760965568078114582,9614705303877328856,9169308815697,1792249987841]:=by
+   ![9546466,31429353781,1664498833,0x7515545d9371e6,0x6faead7fab5996f16,0x856e4b8871ac1fd8,9169308815697,1792249987841]:=by
  rw[show 6586=6585+1 by decide,momentsNext,cofactorPrefix8095]
  decide +kernel
 theorem cofactor_moments:
   affineMoments 1048575 2153 4432 6586 =
-   ![9546466,31429353781,1664498833,32956024366526950,128760965568078114582,9614705303877328856,9169308815697,1792249987841]:=
+   ![9546466,31429353781,1664498833,0x7515545d9371e6,0x6faead7fab5996f16,0x856e4b8871ac1fd8,9169308815697,1792249987841]:=
  cofactorPrefix8096
 open P64Caps.Weighted B6407IntFarkas
 abbrev base:ℕ:=1392
@@ -813,11 +810,11 @@ def NativeSurplus {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (d:K[X][X]) (m
 private theorem enum {J:Type} [DecidableEq J] (S:Finset J):
   ∃ reg:Fin S.card→J,(∀ r,reg r∈S)∧∀ i∈S,∃ r,reg r=i:=by
  let e:Fin S.card ≃ ↥S:=(Fintype.equivFinOfCardEq (Fintype.card_coe S)).symm
- refine ⟨fun r=> (e r).val,fun r=> (e r).property, ?_⟩
+ refine ⟨fun r=> (e r).val,fun r=> (e r).property,?_⟩
  intro i hi
  exact ⟨e.symm ⟨i,hi⟩,congrArg Subtype.val (e.apply_symm_apply ⟨i,hi⟩)⟩
 private theorem regular_site {u₀ u₁:I→K} {q:ℕ} {marks:Bool} (f:Model u₀ u₁ q)
-  (i:I) (hit:i∈regular f):f.k i=2 ∧
+  (i:I) (hit:i∈regular f):f.k i=2∧
    evalXAt (f.F.coeff 1) (BinaryIRSProfile.domain i)≠0∧primary f i marks=2421∧missed f i marks=1029:=by
  have h:=(Finset.mem_filter.mp hit).2
  have hn:i ∉ three f:=fun m=> (by decide:(2:ℕ)≠3)
@@ -842,7 +839,7 @@ private theorem tests_const {R:Type} [Fintype R] (m:R→ℕ) (s J T:ℕ)
  simp only[h,Finset.sum_const,smul_eq_mul,Finset.card_univ]
 private theorem finite_tail {u₀ u₁:I→K} {q H:ℕ} (f:Model u₀ u₁ q)
   (height:mixed q f.F≤ H) (i:I) (hi:i∈shallowOnes f):
-  ∃ L:Fibre K,L≠0∧Bounds L 0 3 H ∧
+  ∃ L:Fibre K,L≠0∧Bounds L 0 3 H∧
    (localized (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) f.fc).coeff 0 =
     (X:Fibre K)^1*L:=by
  have k:=(mem_shallowOnes.mp hi).1
@@ -853,11 +850,11 @@ theorem model_capture {u₀ u₁:I→K} {q:ℕ} {marks:Bool} (f:Model u₀ u₁ 
   (d:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) d)
   (s J T H:ℕ) (hs:1≤ s) (hH:H≤ T) (room:4≤ J+s)
   (height:mixed q f.F≤ H) (wf:wY-1≤ f.WF) (surplus:SurplusAt f d s J T H marks):
-  ∃ (Q:BiPoly (Polynomial K)) (E:Finset K),Q≠0∧Q.natDegree≤ J+4*s ∧
-   E.card≤(regular f).card*H∧(∀ j a,((Q.coeff j).coeff a).natDegree≤ T+s*H) ∧
-   weightedSupportDegree Q wY+2*regularDepth*(regular f).card≤ W f marks+s*(f.WF-(wY-1)) ∧
+  ∃ (Q:BiPoly (Polynomial K)) (E:Finset K),Q≠0∧Q.natDegree≤ J+4*s∧
+   E.card≤(regular f).card*H∧(∀ j a,((Q.coeff j).coeff a).natDegree≤ T+s*H)∧
+   weightedSupportDegree Q wY+2*regularDepth*(regular f).card≤ W f marks+s*(f.WF-(wY-1))∧
    (∀ i,resultantOrder (primary f i marks) (f.k i) s≤ lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) +
-    (if i∈regular f then 2*regularDepth else 0)) ∧
+    (if i∈regular f then 2*regularDepth else 0))∧
    ∀ z ∉ E,∀ (P:K[X]) (fits:Finset I),P.natDegree≤ wY→evalContact (evalZContact f.F z) P=0 →
     (∀ i,i∈fits↔P.eval (BinaryIRSProfile.domain i)=(linePow u₀ u₁ q i).eval z) →
     W f marks<(∑ i,if i∈fits then 2*primary f i marks else 2*missed f i marks) →
@@ -868,7 +865,7 @@ theorem model_capture {u₀ u₁:I→K} {q:ℕ} {marks:Bool} (f:Model u₀ u₁ 
  obtain ⟨e₂,mem₂,onto₂⟩:=enum (markedTwos46 f)
  let e:Site46 (wideMarked54 f).card (markedTwos46 f).card (tightMarked54 f).card→I:=Sum.elim e₁ (Sum.elim e₂ e₄)
  have tails (i:Site46 (wideMarked54 f).card (markedTwos46 f).card (tightMarked54 f).card):
-   ∃ r:ℕ,r≤5∧∃ L:Fibre K,L≠0∧Bounds L 0 (auxDegree46 i) H ∧
+   ∃ r:ℕ,r≤5∧∃ L:Fibre K,L≠0∧Bounds L 0 (auxDegree46 i) H∧
     (localized (BinaryIRSProfile.domain (e i)) (linePow u₀ u₁ q (e i)) f.fc).coeff 0 =
      (X:Fibre K)^r*L:=by
   cases i with
@@ -1131,10 +1128,10 @@ def rawMargin (q H h:ℕ) (t n₀ n₁ n₃ E f r₄ tau:ℤ):ℤ:=
  sourcePart q h W tau-cofactorPart q H h W (t+5242874) tau -
   2*affineDebt q H n₀ n₁ n₃ (2097152-n₀-n₁-n₃-E) f r₄
 def AffinePass (q:ℕ) (t n₀ n₁ n₃ E f r₄ tau:ℤ):Prop:=
- (1048575*(4436+2154)+2154*tau≤ affineWeight n₀ n₁ n₃ E f) ∧
- (1048575*(4436+2154-5)+2153*tau≤ affineWeight n₀ n₁ n₃ E f-(t+5242874)) ∧
- 0 < rawMargin q (5*q) 0 t n₀ n₁ n₃ E f r₄ tau ∧
- 0 < rawMargin q (42*q) 0 t n₀ n₁ n₃ E f r₄ tau ∧
+ (1048575*(4436+2154)+2154*tau≤ affineWeight n₀ n₁ n₃ E f)∧
+ (1048575*(4436+2154-5)+2153*tau≤ affineWeight n₀ n₁ n₃ E f-(t+5242874))∧
+ 0 < rawMargin q (5*q) 0 t n₀ n₁ n₃ E f r₄ tau∧
+ 0 < rawMargin q (42*q) 0 t n₀ n₁ n₃ E f r₄ tau∧
  0 < rawMargin q (42*q) (37*q) t n₀ n₁ n₃ E f r₄ tau
 theorem raw_margin_positive (q H h:ℕ) (hq:q=1∨q=2)
   (_lo:5*q≤ H) (hi:H≤42*q) (seed:h+5*q≤ H)
@@ -1344,8 +1341,8 @@ theorem affinePass_of_common (q:ℕ) (hq:q=1∨q=2)
   AffinePass q t n₀ n₁ n₃ E f r₄ tau:=by
  unfold AffinePass
  refine ⟨?_,?_,?_⟩
- ·unfold affineWeight; omega
- ·unfold affineWeight; omega
+ ·unfold affineWeight;omega
+ ·unfold affineWeight;omega
  ·exact ⟨paid42 q hq 0 hn0 hn1 hn3 hE htau0 hf hr (htau_le.trans hthi) hineq,
    paid42 q hq 1 hn0 hn1 hn3 hE htau0 hf hr (htau_le.trans hthi) hineq,
    paid42 q hq 2 hn0 hn1 hn3 hE htau0 hf hr (htau_le.trans hthi) hineq⟩
@@ -1415,7 +1412,7 @@ theorem payment_6430_of_surplus {u₀ u₁:I→K} {q:ℕ} {marks:Bool} (hq:q=1�
    (priced_check_6430 q hq) qn' qd' zc' qw'
    (fun z hz=> van' z (Finset.mem_sdiff.mp hz).1 (Finset.mem_sdiff.mp hz).2)
    (fun z hz=> deficit' z (Finset.mem_sdiff.mp hz).1)
- refine ⟨E',1,fun _=> S \ E',fun _=> priceBudget q,fun _=> Finset.sdiff_subset, ?_,fun _=> ticket, ?_⟩
+ refine ⟨E',1,fun _=> S \ E',fun _=> priceBudget q,fun _=> Finset.sdiff_subset,?_,fun _=> ticket,?_⟩
  ·intro z hz
   by_cases zz:z∈E'
   ·exact Finset.mem_union_left _ zz

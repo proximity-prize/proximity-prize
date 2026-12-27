@@ -39,8 +39,8 @@ private lemma sum_antidiagonal_symm_char2 (n:ℕ) (f:ℕ → F[X]) :
   intro ij h1 h2
   have e:=(Finset.mem_filter.mp h2).2
   rcases Finset.mem_union.mp h1 with h | h
-  ·have a:=(Finset.mem_filter.mp h).2; omega
-  ·have a:=(Finset.mem_filter.mp h).2; omega
+  ·have a:=(Finset.mem_filter.mp h).2;omega
+  ·have a:=(Finset.mem_filter.mp h).2;omega
  have hcov:(lo ∪ hi) ∪ eqSet=s:=by
   ext ij
   simp only[lo,hi,eqSet,Finset.mem_union,Finset.mem_filter]
@@ -76,8 +76,8 @@ private lemma sum_antidiagonal_symm_char2 (n:ℕ) (f:ℕ → F[X]) :
    simp only[eqSet,s,Finset.mem_filter,Finset.mem_antidiagonal,Finset.mem_singleton,
     Prod.mk.injEq]
    constructor
-   ·rintro ⟨h1,h2⟩; omega
-   ·rintro ⟨rfl,rfl⟩; omega
+   ·rintro ⟨h1,h2⟩;omega
+   ·rintro ⟨rfl,rfl⟩;omega
   rw[heq_single,Finset.sum_singleton,sq]
  ·rw[ite_eq_right hev]
   have heq_empty:eqSet = ∅:=by
@@ -140,7 +140,7 @@ theorem natDegree_hasseDeriv_le_sub (k:ℕ) (p:F[X]) :
  rw[coeff_eq_zero_of_natDegree_lt hgt,mul_zero]
 omit [CharP F 2] in
 theorem natDegree_hasseDeriv_le (k:ℕ) (p:F[X]) :
-  (hasseDeriv k p).natDegree≤p.natDegree :=
+  (hasseDeriv k p).natDegree≤p.natDegree:=
  (natDegree_hasseDeriv_le_sub k p).trans (Nat.sub_le _ _)
 theorem hasseDeriv_X_pow_two_pow (r m:ℕ) (hm:0 < m) :
   hasseDeriv m ((X:F[X]) ^ (2 ^ r))=if m=2 ^ r then 1 else 0:=by
@@ -177,8 +177,8 @@ theorem hasseDeriv_linearized_eq_C (M:F[X])
  by_cases hmem:m∈M.support
  ·rw[Finset.sum_eq_single m]
   ·simp
-  ·intro n _ hne; simp[Ne.symm hne]
-  ·intro hm'; exact (hm' hmem).elim
+  ·intro n _ hne;simp[Ne.symm hne]
+  ·intro hm';exact (hm' hmem).elim
  ·rw[Finset.sum_eq_zero]
   ·rw[notMem_support_iff.mp hmem,map_zero]
   ·intro n hn
@@ -188,7 +188,7 @@ theorem hasseDeriv_linearized_natDegree_le_zero (M:F[X])
   (hlin:∀ n:ℕ,M.coeff n≠0 → ∃ r:ℕ,n=2 ^ r) (m:ℕ) (hm:0 < m) :
   (hasseDeriv m M).natDegree≤0:=by
  rw[hasseDeriv_linearized_eq_C M hlin m hm,natDegree_C]
-noncomputable def hasseD (i:ℕ) (J E:F[X]):F[X] :=
+noncomputable def hasseD (i:ℕ) (J E:F[X]):F[X]:=
  E*hasseDeriv i J+J*hasseDeriv i E
 theorem hasseD_pow_locator_identity (M J E source:F[X]) (m i:ℕ) :
   let ℓ:=2 ^ m
@@ -213,9 +213,9 @@ theorem hasseD_pow_locator_identity (M J E source:F[X]) (m i:ℕ) :
    intro a b hab hd
    obtain ⟨q,rfl⟩:=hd
    have hqle:q ≤ i:=by
-    have hle:ℓ*q≤ℓ*i:=by rw[mul_comm ℓ i]; omega
+    have hle:ℓ*q≤ℓ*i:=by rw[mul_comm ℓ i];omega
     exact Nat.le_of_mul_le_mul_left hle hℓpos
-   refine ⟨q,hqle,mul_comm ℓ q, ?_⟩
+   refine ⟨q,hqle,mul_comm ℓ q,?_⟩
    rw[Nat.sub_mul]
    have:q*ℓ ≤ i*ℓ:=Nat.mul_le_mul_right ℓ hqle
    have hcomm:ℓ*q=q*ℓ:=mul_comm ℓ q
@@ -239,7 +239,7 @@ theorem hasseD_pow_locator_identity (M J E source:F[X]) (m i:ℕ) :
     exact Prod.ext (by rw[ha1,hb1,hqeq]) (by rw[ha2,hb2,hqeq])
    ·intro k hk
     rw[Finset.mem_range] at hk
-    refine ⟨(k*ℓ,(i-k)*ℓ), ?_, ?_⟩
+    refine ⟨(k*ℓ,(i-k)*ℓ),?_,?_⟩
     ·rw[Finset.mem_filter,Finset.mem_antidiagonal]
      refine ⟨?_,⟨i-k,by ring⟩⟩
      rw[← Nat.add_mul,Nat.add_sub_of_le (by omega)]
@@ -262,10 +262,10 @@ theorem hasseD_pow_locator_identity (M J E source:F[X]) (m i:ℕ) :
   simp only[zero_mul,hasseDeriv_zero,LinearMap.id_apply,Nat.sub_zero,add_comm]
   congr 1
   refine Finset.sum_bij (fun k _ => k+1) ?_ ?_ ?_ ?_
-  ·intro k hk; rw[Finset.mem_range] at hk; rw[Finset.mem_Icc]; omega
-  ·intro a _ b _ hab; omega
-  ·intro k hk; rw[Finset.mem_Icc] at hk; exact ⟨k-1,Finset.mem_range.mpr (by omega),by omega⟩
-  ·intro k _; rfl
+  ·intro k hk;rw[Finset.mem_range] at hk;rw[Finset.mem_Icc];omega
+  ·intro a _ b _ hab;omega
+  ·intro k hk;rw[Finset.mem_Icc] at hk;exact ⟨k-1,Finset.mem_range.mpr (by omega),by omega⟩
+  ·intro k _;rfl
  rw[hprod,hsplit_sum] at h1
  have hDpow:(hasseD i J E) ^ ℓ =
    E ^ ℓ*(hasseDeriv i J) ^ ℓ+(hasseDeriv i E) ^ ℓ*J ^ ℓ:=by
@@ -279,23 +279,23 @@ theorem hasseD_degree_cap (M J E source:F[X]) (j i:ℕ)
   (hloc:J ^ (2 ^ (j+2))=M*E ^ (2 ^ (j+2))+source) :
   4*(2 ^ j*(hasseD i J E).natDegree)≤8*(2 ^ j*E.natDegree)+source.natDegree:=by
  let ℓ:=2 ^ (j+2)
- have hℓ:ℓ=4*2 ^ j:=by unfold ℓ; rw[pow_add]; ring
+ have hℓ:ℓ=4*2 ^ j:=by unfold ℓ;rw[pow_add];ring
  have hid:=hasseD_pow_locator_identity M J E source (j+2) i hloc
  change (hasseD i J E) ^ ℓ=_ at hid
- have hdeg_lhs:((hasseD i J E) ^ ℓ).natDegree=ℓ*(hasseD i J E).natDegree :=
+ have hdeg_lhs:((hasseD i J E) ^ ℓ).natDegree=ℓ*(hasseD i J E).natDegree:=
   natDegree_pow _ _
  have hdeg1:(E ^ ℓ*hasseDeriv (i*ℓ) source).natDegree≤ℓ*E.natDegree+source.natDegree:=by
   calc
    (E ^ ℓ*hasseDeriv (i*ℓ) source).natDegree
     ≤ (E ^ ℓ).natDegree+(hasseDeriv (i*ℓ) source).natDegree:=natDegree_mul_le
    _≤ℓ*E.natDegree+source.natDegree:=by
-     rw[natDegree_pow]; exact Nat.add_le_add_left (natDegree_hasseDeriv_le _ _) _
+     rw[natDegree_pow];exact Nat.add_le_add_left (natDegree_hasseDeriv_le _ _) _
  have hdeg2:((hasseDeriv i E) ^ ℓ*source).natDegree≤ℓ*E.natDegree+source.natDegree:=by
   calc
    ((hasseDeriv i E) ^ ℓ*source).natDegree
     ≤ ((hasseDeriv i E) ^ ℓ).natDegree+source.natDegree:=natDegree_mul_le
    _=ℓ*(hasseDeriv i E).natDegree+source.natDegree:=by rw[natDegree_pow]
-   _≤ℓ*E.natDegree+source.natDegree :=
+   _≤ℓ*E.natDegree+source.natDegree:=
      Nat.add_le_add_right (Nat.mul_le_mul_left ℓ (natDegree_hasseDeriv_le i E)) _
  have hdeg_sum :
    (∑ k∈Finset.Icc 1 i,hasseDeriv (k*ℓ) M*(hasseDeriv (i-k) E) ^ ℓ).natDegree ≤
@@ -309,18 +309,18 @@ theorem hasseD_degree_cap (M J E source:F[X]) (j i:ℕ)
    (hasseDeriv (k*ℓ) M*(hasseDeriv (i-k) E) ^ ℓ).natDegree
     ≤ (hasseDeriv (k*ℓ) M).natDegree+((hasseDeriv (i-k) E) ^ ℓ).natDegree:=natDegree_mul_le
    _≤0+ℓ*(hasseDeriv (i-k) E).natDegree:=by
-     rw[natDegree_pow]; exact Nat.add_le_add_right hM0 _
+     rw[natDegree_pow];exact Nat.add_le_add_right hM0 _
    _≤ℓ*E.natDegree:=by
-     rw[zero_add]; exact Nat.mul_le_mul_left ℓ (natDegree_hasseDeriv_le _ E)
+     rw[zero_add];exact Nat.mul_le_mul_left ℓ (natDegree_hasseDeriv_le _ E)
  have hdeg3 :
    (E ^ ℓ * ∑ k∈Finset.Icc 1 i,hasseDeriv (k*ℓ) M*(hasseDeriv (i-k) E) ^ ℓ).natDegree ≤
     2*(ℓ*E.natDegree):=by
   calc
    _≤(E ^ ℓ).natDegree +
-      (∑ k∈Finset.Icc 1 i,hasseDeriv (k*ℓ) M*(hasseDeriv (i-k) E) ^ ℓ).natDegree :=
+      (∑ k∈Finset.Icc 1 i,hasseDeriv (k*ℓ) M*(hasseDeriv (i-k) E) ^ ℓ).natDegree:=
      natDegree_mul_le
    _≤ℓ*E.natDegree+ℓ*E.natDegree:=by
-     rw[natDegree_pow]; exact Nat.add_le_add_left hdeg_sum _
+     rw[natDegree_pow];exact Nat.add_le_add_left hdeg_sum _
    _=2*(ℓ*E.natDegree):=by ring
  have htot:((hasseD i J E) ^ ℓ).natDegree≤2*(ℓ*E.natDegree)+source.natDegree:=by
   rw[hid]
@@ -342,7 +342,7 @@ private lemma derivative_X_sub_C_pow_four_mul (x:F) (k:ℕ) (u:F[X]) :
 private lemma hasseDeriv_two_X_sub_C_pow_four_mul (x:F) (k:ℕ) (u:F[X]) :
   hasseDeriv 2 ((X-C x) ^ (4*k)*u)=(X-C x) ^ (4*k)*hasseDeriv 2 u:=by
  have h4:(X-C x) ^ (4*k)=((X-C x) ^ k) ^ (2 ^ 2):=by
-  rw[← pow_mul]; congr 1; ring
+  rw[← pow_mul];congr 1;ring
  rw[hasseDeriv_mul]
  have hanti:Finset.antidiagonal 2={(0,2),(1,1),(2,0)}:=by decide
  rw[hanti]
@@ -350,9 +350,9 @@ private lemma hasseDeriv_two_X_sub_C_pow_four_mul (x:F) (k:ℕ) (u:F[X]) :
   Nat.reduceEqDiff,and_false,or_self,not_false_eq_true,Finset.sum_singleton,
   hasseDeriv_zero,LinearMap.id_apply]
  have hz1:hasseDeriv 1 ((X-C x) ^ (4*k))=0:=by
-  rw[h4]; exact hasseDeriv_pow_two_pow_of_not_dvd 2 1 (by decide) _
+  rw[h4];exact hasseDeriv_pow_two_pow_of_not_dvd 2 1 (by decide) _
  have hz2:hasseDeriv 2 ((X-C x) ^ (4*k))=0:=by
-  rw[h4]; exact hasseDeriv_pow_two_pow_of_not_dvd 2 2 (by decide) _
+  rw[h4];exact hasseDeriv_pow_two_pow_of_not_dvd 2 2 (by decide) _
  rw[hz1,hz2,zero_mul,zero_mul,add_zero,add_zero]
 omit [CharP F 2] in
 private lemma hasseDeriv_two_X_sub_C (x:F):hasseDeriv 2 (X-C x:F[X])=0:=by
@@ -421,21 +421,21 @@ private lemma dvd_hasseDeriv_two_of_pow_dvd (x:F) (m:ℕ) (p:F[X])
     exact hpow.trans hstep
 noncomputable def hasseW (P Q:F[X]):F[X]:=(P*Q).derivative
 noncomputable def hasseT (P Q:F[X]):F[X]:=hasseDeriv 2 P*Q+P*hasseDeriv 2 Q
-noncomputable def hasseRNum (J E P Q:F[X]):F[X] :=
+noncomputable def hasseRNum (J E P Q:F[X]):F[X]:=
  hasseD 1 J E*(hasseT P Q*J*P+hasseW P Q*(J.derivative*P+J*P.derivative)) +
   hasseD 2 J E*hasseW P Q*J*P
-noncomputable def hasseR (J E P Q:F[X]):FractionRing F[X] :=
+noncomputable def hasseR (J E P Q:F[X]):FractionRing F[X]:=
  algebraMap F[X] (FractionRing F[X]) (hasseRNum J E P Q) /
   (algebraMap F[X] (FractionRing F[X]) J*algebraMap F[X] (FractionRing F[X]) P)
 omit [CharP F 2] in
 private lemma ι_ne_zero {p:F[X]} (hp:p≠0) :
-  (algebraMap F[X] (FractionRing F[X]) p)≠0 :=
+  (algebraMap F[X] (FractionRing F[X]) p)≠0:=
  (_root_.map_ne_zero_iff _ (IsFractionRing.injective F[X] (FractionRing F[X]))).mpr hp
 omit [CharP F 2] in
 theorem hasseR_ne_zero_iff (J E P Q:F[X]) (Jn:J≠0) (Pn:P≠0) :
   hasseR J E P Q≠0↔hasseRNum J E P Q≠0:=by
  unfold hasseR
- have hden:algebraMap F[X] (FractionRing F[X]) J*algebraMap F[X] (FractionRing F[X]) P≠0 :=
+ have hden:algebraMap F[X] (FractionRing F[X]) J*algebraMap F[X] (FractionRing F[X]) P≠0:=
   mul_ne_zero (ι_ne_zero Jn) (ι_ne_zero Pn)
  rw[div_ne_zero_iff]
  constructor
@@ -453,8 +453,8 @@ theorem hasseW_even_mult (x:F) (P Q:F[X]) (Wn:hasseW P Q≠0) :
   have hz:(((n+1)*(n+2):ℕ):F)=0:=(CharP.cast_eq_zero_iff F 2 _).mpr h2
   have hmul:((n+1:ℕ):F)*((n+2:ℕ):F)=0:=by
    simpa only [Nat.cast_mul] using hz
-  have hcast1:((n+1:ℕ):F)+1=((n+2:ℕ):F):=by push_cast; ring
-  have hcast2:(n:F)+1=((n+1:ℕ):F):=by push_cast; ring
+  have hcast1:((n+1:ℕ):F)+1=((n+2:ℕ):F):=by push_cast;ring
+  have hcast2:(n:F)+1=((n+1:ℕ):F):=by push_cast;ring
   rw[hcast1,hcast2,mul_assoc,mul_comm ((n+2:ℕ):F),hmul,mul_zero]
  by_contra hne
  have hodd:(hasseW P Q).rootMultiplicity x % 2=1:=by omega
@@ -466,9 +466,9 @@ private lemma abs_sub_of_coprime (x:F) {P Q:F[X]} (Pn:P≠0) (Qn:Q≠0)
  by_contra h
  push Not at h
  have hP:X-C x∣P:=by
-  rw[← pow_one (X-C x),← le_rootMultiplicity_iff Pn]; omega
+  rw[← pow_one (X-C x),← le_rootMultiplicity_iff Pn];omega
  have hQ:X-C x∣Q:=by
-  rw[← pow_one (X-C x),← le_rootMultiplicity_iff Qn]; omega
+  rw[← pow_one (X-C x),← le_rootMultiplicity_iff Qn];omega
  exact (irreducible_X_sub_C x).not_isUnit (cop.isUnit_of_dvd' hP hQ)
 omit [CharP F 2] in
 private lemma abs_b_eq_add (x:F) {P Q:F[X]} (Pn:P≠0) (Qn:Q≠0)
@@ -476,12 +476,12 @@ private lemma abs_b_eq_add (x:F) {P Q:F[X]} (Pn:P≠0) (Qn:Q≠0)
   |(P.rootMultiplicity x:ℤ)-(Q.rootMultiplicity x:ℤ)| =
    (P.rootMultiplicity x:ℤ)+(Q.rootMultiplicity x:ℤ):=by
  rcases abs_sub_of_coprime x Pn Qn cop with h | h
- ·rw[h]; simp
- ·rw[h]; simp
+ ·rw[h];simp
+ ·rw[h];simp
 theorem hasse_log_local_bounds (x:F) {P Q:F[X]} (Pn:P≠0) (Qn:Q≠0)
   (cop:IsCoprime P Q) (Wn:hasseW P Q≠0) :
   let b:ℤ:=(P.rootMultiplicity x:ℤ)-(Q.rootMultiplicity x:ℤ)
-  ((-1:ℤ)≤((hasseW P Q).rootMultiplicity x:ℤ) - |b|) ∧
+  ((-1:ℤ)≤((hasseW P Q).rootMultiplicity x:ℤ) - |b|)∧
   (b % 2=0 → 0≤((hasseW P Q).rootMultiplicity x:ℤ) - |b|):=by
  intro b
  have habs:=abs_b_eq_add x Pn Qn cop
@@ -493,7 +493,7 @@ theorem hasse_log_local_bounds (x:F) {P Q:F[X]} (Pn:P≠0) (Qn:Q≠0)
  push_cast at h1
  dsimp only[b]
  rw[habs]
- refine ⟨by omega, ?_⟩
+ refine ⟨by omega,?_⟩
  intro hev
  have hev2:((P.rootMultiplicity x:ℤ)+(Q.rootMultiplicity x:ℤ)) % 2=0:=by omega
  omega
@@ -511,7 +511,7 @@ theorem hasse_log_near_even (x:F) {P Q:F[X]} (Wn:hasseW P Q≠0) :
   ·exact dvd_mul_of_dvd_left (dvd_derivative_of_pow_dvd x _ _ (pow_rootMultiplicity_dvd _ x)) _
   ·exact dvd_mul_of_dvd_left
     ((pow_dvd_pow _ (Nat.sub_le _ 1)).trans (pow_rootMultiplicity_dvd _ x)) _
- have hle:(P+Q).rootMultiplicity x-1≤(hasseW P Q).rootMultiplicity x :=
+ have hle:(P+Q).rootMultiplicity x-1≤(hasseW P Q).rootMultiplicity x:=
   (le_rootMultiplicity_iff Wn).mpr hdvd
  have hev:=hasseW_even_mult x P Q Wn
  dsimp only[ν]
@@ -530,7 +530,7 @@ theorem hasse_h_always (x:F) {J E P Q:F[X]}
   unfold hasseR
   rw[← map_mul,ord_fraction x hnum_ne (mul_ne_zero Jn Pn),
    rootMultiplicity_mul (mul_ne_zero Jn Pn)]
-  push_cast; ring
+  push_cast;ring
  have habs:=abs_b_eq_add x Pn Qn cop
  let μ:=J.rootMultiplicity x
  let p:=P.rootMultiplicity x
@@ -538,7 +538,7 @@ theorem hasse_h_always (x:F) {J E P Q:F[X]}
  have hJ:(X-C x) ^ μ∣J:=pow_rootMultiplicity_dvd J x
  have hP:(X-C x) ^ p∣P:=pow_rootMultiplicity_dvd P x
  have hQ:(X-C x) ^ q∣Q:=pow_rootMultiplicity_dvd Q x
- have hPQ:(X-C x) ^ (p+q)∣P*Q:=by rw[pow_add]; exact mul_dvd_mul hP hQ
+ have hPQ:(X-C x) ^ (p+q)∣P*Q:=by rw[pow_add];exact mul_dvd_mul hP hQ
  have hW:(X-C x) ^ (p+q-1)∣hasseW P Q:=dvd_derivative_of_pow_dvd x _ _ hPQ
  have hT:(X-C x) ^ (p+q-2)∣hasseT P Q:=by
   unfold hasseT
@@ -549,7 +549,7 @@ theorem hasse_h_always (x:F) {J E P Q:F[X]}
   ·have h2:=mul_dvd_mul hP (dvd_hasseDeriv_two_of_pow_dvd x q Q hQ)
    rw[← pow_add] at h2
    exact (pow_dvd_pow _ (by omega)).trans h2
- have hJP:(X-C x) ^ (μ+p)∣J*P:=by rw[pow_add]; exact mul_dvd_mul hJ hP
+ have hJP:(X-C x) ^ (μ+p)∣J*P:=by rw[pow_add];exact mul_dvd_mul hJ hP
  have hJP':(X-C x) ^ (μ+p-1)∣J.derivative*P+J*P.derivative:=by
   rw[← derivative_mul]
   exact dvd_derivative_of_pow_dvd x _ _ hJP
@@ -563,7 +563,7 @@ theorem hasse_h_always (x:F) {J E P Q:F[X]}
    rw[← pow_add] at h2
    exact (pow_dvd_pow _ (by omega)).trans h2
   ·have h3:(X-C x) ^ ((p+q-1)+(μ+p))∣hasseW P Q*(J*P):=by
-    rw[pow_add]; exact mul_dvd_mul hW hJP
+    rw[pow_add];exact mul_dvd_mul hW hJP
    have h4:(X-C x) ^ ((p+q-1)+(μ+p))∣hasseD 2 J E*hasseW P Q*J*P:=by
     have:=dvd_mul_of_dvd_right h3 (hasseD 2 J E)
     simpa only [mul_assoc] using this
@@ -578,7 +578,7 @@ theorem hasse_h_four_dvd (x:F) {J E P Q:F[X]}
   (Rn:hasseR J E P Q≠0)
   (h4:4∣((P.rootMultiplicity x:ℤ)-(Q.rootMultiplicity x:ℤ))) :
   let b:ℤ:=(P.rootMultiplicity x:ℤ)-(Q.rootMultiplicity x:ℤ)
-  ((-1:ℤ)≤ord x (hasseR J E P Q) - |b|) ∧
+  ((-1:ℤ)≤ord x (hasseR J E P Q) - |b|)∧
   (J.rootMultiplicity x=0 → 0≤ord x (hasseR J E P Q) - |b|):=by
  intro b
  have hnum_ne:hasseRNum J E P Q≠0:=(hasseR_ne_zero_iff J E P Q Jn Pn).mp Rn
@@ -588,17 +588,17 @@ theorem hasse_h_four_dvd (x:F) {J E P Q:F[X]}
   unfold hasseR
   rw[← map_mul,ord_fraction x hnum_ne (mul_ne_zero Jn Pn),
    rootMultiplicity_mul (mul_ne_zero Jn Pn)]
-  push_cast; ring
+  push_cast;ring
  have habs:=abs_b_eq_add x Pn Qn cop
  let μ:=J.rootMultiplicity x
  let p:=P.rootMultiplicity x
  let q:=Q.rootMultiplicity x
  have h4p:4∣p∧4∣q:=by
   rcases abs_sub_of_coprime x Pn Qn cop with hp0 | hq0
-  ·refine ⟨by dsimp only[p]; rw[hp0]; exact dvd_zero 4, ?_⟩
+  ·refine ⟨by dsimp only[p];rw[hp0];exact dvd_zero 4,?_⟩
    dsimp only[p,q] at hp0 ⊢
    omega
-  ·refine ⟨?_,by dsimp only[q]; rw[hq0]; exact dvd_zero 4⟩
+  ·refine ⟨?_,by dsimp only[q];rw[hq0];exact dvd_zero 4⟩
    dsimp only[p,q] at hq0 ⊢
    omega
  obtain ⟨kp,hkp⟩:=h4p.1
@@ -606,27 +606,27 @@ theorem hasse_h_four_dvd (x:F) {J E P Q:F[X]}
  obtain ⟨U,hPU⟩:(X-C x) ^ p∣P:=pow_rootMultiplicity_dvd P x
  obtain ⟨V,hQV⟩:(X-C x) ^ q∣Q:=pow_rootMultiplicity_dvd Q x
  have hP':(X-C x) ^ p∣P.derivative:=by
-  rw[hPU,hkp,derivative_X_sub_C_pow_four_mul]; exact dvd_mul_right _ _
+  rw[hPU,hkp,derivative_X_sub_C_pow_four_mul];exact dvd_mul_right _ _
  have hQ':(X-C x) ^ q∣Q.derivative:=by
-  rw[hQV,hkq,derivative_X_sub_C_pow_four_mul]; exact dvd_mul_right _ _
+  rw[hQV,hkq,derivative_X_sub_C_pow_four_mul];exact dvd_mul_right _ _
  have hP2:(X-C x) ^ p∣hasseDeriv 2 P:=by
-  rw[hPU,hkp,hasseDeriv_two_X_sub_C_pow_four_mul]; exact dvd_mul_right _ _
+  rw[hPU,hkp,hasseDeriv_two_X_sub_C_pow_four_mul];exact dvd_mul_right _ _
  have hQ2:(X-C x) ^ q∣hasseDeriv 2 Q:=by
-  rw[hQV,hkq,hasseDeriv_two_X_sub_C_pow_four_mul]; exact dvd_mul_right _ _
+  rw[hQV,hkq,hasseDeriv_two_X_sub_C_pow_four_mul];exact dvd_mul_right _ _
  have hP:(X-C x) ^ p∣P:=⟨U,hPU⟩
  have hQ:(X-C x) ^ q∣Q:=⟨V,hQV⟩
  have hW:(X-C x) ^ (p+q)∣hasseW P Q:=by
-  unfold hasseW; rw[derivative_mul,pow_add]
+  unfold hasseW;rw[derivative_mul,pow_add]
   exact dvd_add (mul_dvd_mul hP' hQ) (mul_dvd_mul hP hQ')
  have hT:(X-C x) ^ (p+q)∣hasseT P Q:=by
-  unfold hasseT; rw[pow_add]
+  unfold hasseT;rw[pow_add]
   exact dvd_add (mul_dvd_mul hP2 hQ) (mul_dvd_mul hP hQ2)
  have hJ:(X-C x) ^ μ∣J:=pow_rootMultiplicity_dvd J x
- have hJP:(X-C x) ^ (μ+p)∣J*P:=by rw[pow_add]; exact mul_dvd_mul hJ hP
+ have hJP:(X-C x) ^ (μ+p)∣J*P:=by rw[pow_add];exact mul_dvd_mul hJ hP
  have hJ'P:(X-C x) ^ (μ-1+p)∣J.derivative*P:=by
-  rw[pow_add]; exact mul_dvd_mul (dvd_derivative_of_pow_dvd x μ J hJ) hP
+  rw[pow_add];exact mul_dvd_mul (dvd_derivative_of_pow_dvd x μ J hJ) hP
  have hJP':(X-C x) ^ (μ+p)∣J*P.derivative:=by
-  rw[pow_add]; exact mul_dvd_mul hJ hP'
+  rw[pow_add];exact mul_dvd_mul hJ hP'
  have hdvd_gen:(X-C x) ^ (μ-1+2*p+q)∣hasseRNum J E P Q:=by
   unfold hasseRNum
   refine dvd_add (dvd_mul_of_dvd_right (dvd_add ?_ ?_) _) ?_
@@ -637,15 +637,15 @@ theorem hasse_h_four_dvd (x:F) {J E P Q:F[X]}
    rw[← pow_add] at h2
    exact (pow_dvd_pow _ (by omega)).trans h2
   ·have h3:(X-C x) ^ ((p+q)+(μ+p))∣hasseW P Q*(J*P):=by
-    rw[pow_add]; exact mul_dvd_mul hW hJP
+    rw[pow_add];exact mul_dvd_mul hW hJP
    have h4':(X-C x) ^ ((p+q)+(μ+p))∣hasseD 2 J E*hasseW P Q*J*P:=by
     have:=dvd_mul_of_dvd_right h3 (hasseD 2 J E)
     simpa only [mul_assoc] using this
    exact (pow_dvd_pow _ (by omega)).trans h4'
  have hle_gen:=(le_rootMultiplicity_iff hnum_ne).mpr hdvd_gen
  dsimp only[b]
- refine ⟨?_, ?_⟩
- ·rw[hord,habs]; dsimp only[μ,p,q] at hle_gen; omega
+ refine ⟨?_,?_⟩
+ ·rw[hord,habs];dsimp only[μ,p,q] at hle_gen;omega
  ·intro hμ0
   have hdvd0:(X-C x) ^ (2*p+q)∣hasseRNum J E P Q:=by
    unfold hasseRNum
@@ -653,9 +653,9 @@ theorem hasse_h_four_dvd (x:F) {J E P Q:F[X]}
    ·have h1:=mul_dvd_mul hT hP
     rw[← pow_add] at h1
     have h1':(X-C x) ^ (p+q+p)∣hasseT P Q*J*P:=by
-     rw[mul_right_comm]; exact dvd_mul_of_dvd_left h1 J
+     rw[mul_right_comm];exact dvd_mul_of_dvd_left h1 J
     exact (pow_dvd_pow _ (by omega)).trans h1'
-   ·have h2:(X-C x) ^ p∣J.derivative*P+J*P.derivative :=
+   ·have h2:(X-C x) ^ p∣J.derivative*P+J*P.derivative:=
      dvd_add (dvd_mul_of_dvd_right hP _) (dvd_mul_of_dvd_right hP' _)
     have h2':=mul_dvd_mul hW h2
     rw[← pow_add] at h2'
@@ -688,17 +688,17 @@ theorem hasse_h_simple_J_mod1 (x:F) {J E P Q:F[X]}
  have hp_eq:P.rootMultiplicity x=4*k+1:=by omega
  set π:F[X]:=X-C x
  have hπ_d:π.derivative=1:=derivative_X_sub_C x
- have hπ_4d:∀ u:F[X],(π ^ (4*k)*u).derivative=π ^ (4*k)*u.derivative :=
+ have hπ_4d:∀ u:F[X],(π ^ (4*k)*u).derivative=π ^ (4*k)*u.derivative:=
   derivative_X_sub_C_pow_four_mul x k
- have hπ_4h:∀ u:F[X],hasseDeriv 2 (π ^ (4*k)*u)=π ^ (4*k)*hasseDeriv 2 u :=
+ have hπ_4h:∀ u:F[X],hasseDeriv 2 (π ^ (4*k)*u)=π ^ (4*k)*hasseDeriv 2 u:=
   hasseDeriv_two_X_sub_C_pow_four_mul x k
- have hπ_1h:∀ u:F[X],hasseDeriv 2 (π*u)=u.derivative+π*hasseDeriv 2 u :=
+ have hπ_1h:∀ u:F[X],hasseDeriv 2 (π*u)=u.derivative+π*hasseDeriv 2 u:=
   hasseDeriv_two_X_sub_C_mul x
  obtain ⟨J₀,hJ_eq⟩:π∣J:=by
-  have:=pow_rootMultiplicity_dvd J x; rwa [hJ1,pow_one] at this
+  have:=pow_rootMultiplicity_dvd J x;rwa [hJ1,pow_one] at this
  obtain ⟨P₀,hP_eq⟩:π ^ (4*k+1)∣P:=by
-  have:=pow_rootMultiplicity_dvd P x; rwa [hp_eq] at this
- have hP_fact:P=π ^ (4*k)*(π*P₀):=by rw[hP_eq]; ring
+  have:=pow_rootMultiplicity_dvd P x;rwa [hp_eq] at this
+ have hP_fact:P=π ^ (4*k)*(π*P₀):=by rw[hP_eq];ring
  have hJ':J.derivative=J₀+π*J₀.derivative:=by
   rw[hJ_eq,derivative_mul,hπ_d,one_mul]
  have hJ2:hasseDeriv 2 J=J₀.derivative+π*hasseDeriv 2 J₀:=by
@@ -708,19 +708,19 @@ theorem hasse_h_simple_J_mod1 (x:F) {J E P Q:F[X]}
  have hP2:hasseDeriv 2 P=π ^ (4*k)*(P₀.derivative+π*hasseDeriv 2 P₀):=by
   rw[hP_fact,hπ_4h,hπ_1h]
  have hD1:hasseD 1 J E=E*J₀+π*(E*J₀.derivative+J₀*E.derivative):=by
-  unfold hasseD; rw[hasseDeriv_one,hJ',hJ_eq]; ring
+  unfold hasseD;rw[hasseDeriv_one,hJ',hJ_eq];ring
  have hD2:hasseD 2 J E=E*J₀.derivative+π*(E*hasseDeriv 2 J₀+J₀*hasseDeriv 2 E):=by
-  unfold hasseD; rw[hJ2,hJ_eq]; ring
+  unfold hasseD;rw[hJ2,hJ_eq];ring
  have hW:hasseW P Q=π ^ (4*k)*(P₀*Q+π*(P₀.derivative*Q+P₀*Q.derivative)):=by
-  unfold hasseW; rw[derivative_mul,hP',hP_fact]; ring
+  unfold hasseW;rw[derivative_mul,hP',hP_fact];ring
  have hT:hasseT P Q=π ^ (4*k)*(P₀.derivative*Q+π*(hasseDeriv 2 P₀*Q+P₀*hasseDeriv 2 Q)):=by
-  unfold hasseT; rw[hP2,hP_fact]; ring
+  unfold hasseT;rw[hP2,hP_fact];ring
  have hJP_sum:J.derivative*P+J*P.derivative =
    π ^ (4*k+2)*(J₀.derivative*P₀+J₀*P₀.derivative):=by
   rw[hJ',hP',hJ_eq,hP_fact]
   linear_combination CharTwo.two_eq_zero (R:=F[X])*(π ^ (4*k+1)*J₀*P₀)
  have hJP:J*P=π ^ (4*k+2)*(J₀*P₀):=by
-  rw[hJ_eq,hP_fact]; ring
+  rw[hJ_eq,hP_fact];ring
  let A1:=E*J₀.derivative+J₀*E.derivative
  let A2:=E*hasseDeriv 2 J₀+J₀*hasseDeriv 2 E
  let Bw:=P₀.derivative*Q+P₀*Q.derivative
@@ -741,7 +741,7 @@ theorem hasse_h_simple_J_mod1 (x:F) {J E P Q:F[X]}
     (π ^ (8*k+2)*(E*J₀ ^ 2*P₀*P₀.derivative*Q +
      E*J₀*J₀.derivative*P₀ ^ 2*Q))
  have hdvd:π ^ (8*k+3)∣hasseRNum J E P Q:=⟨_,hR_factor⟩
- have hle:8*k+3≤(hasseRNum J E P Q).rootMultiplicity x :=
+ have hle:8*k+3≤(hasseRNum J E P Q).rootMultiplicity x:=
   (le_rootMultiplicity_iff hnum_ne).mpr hdvd
  have hord:ord x (hasseR J E P Q) =
    ((hasseRNum J E P Q).rootMultiplicity x:ℤ) -
@@ -749,7 +749,7 @@ theorem hasse_h_simple_J_mod1 (x:F) {J E P Q:F[X]}
   unfold hasseR
   rw[← map_mul,ord_fraction x hnum_ne (mul_ne_zero Jn Pn),
    rootMultiplicity_mul (mul_ne_zero Jn Pn)]
-  push_cast; ring
+  push_cast;ring
  have habs:=abs_b_eq_add x Pn Qn cop
  rw[hord,habs,hJ1,hq0,hp_eq]
  omega
@@ -757,7 +757,7 @@ theorem hasse_R_ne_zero_simple_J_mod23 (x:F) {J E P Q:F[X]}
   (Jn:J≠0) (En:E≠0) (Pn:P≠0) (Qn:Q≠0) (cop:IsCoprime P Q)
   (hJ1:J.rootMultiplicity x=1) (hE0:E.rootMultiplicity x=0)
   (hb_pos:0<(P.rootMultiplicity x:ℤ)-(Q.rootMultiplicity x:ℤ))
-  (hb_mod:((P.rootMultiplicity x:ℤ)-(Q.rootMultiplicity x:ℤ)) % 4=2 ∨
+  (hb_mod:((P.rootMultiplicity x:ℤ)-(Q.rootMultiplicity x:ℤ)) % 4=2∨
        ((P.rootMultiplicity x:ℤ)-(Q.rootMultiplicity x:ℤ)) % 4=3) :
   hasseR J E P Q≠0:=by
  rw[hasseR_ne_zero_iff J E P Q Jn Pn]
@@ -773,11 +773,11 @@ theorem hasse_R_ne_zero_simple_J_mod23 (x:F) {J E P Q:F[X]}
  rw[hJ1,pow_one] at hJ_eq
  have hJ₀_eval:J₀.eval x≠0:=fun h => hJ₀_ndvd (dvd_iff_isRoot.mpr h)
  have hE_eval:E.eval x≠0:=fun h => by
-  have:1≤E.rootMultiplicity x :=
+  have:1≤E.rootMultiplicity x:=
    (le_rootMultiplicity_iff En).mpr (by simpa only [pow_one] using dvd_iff_isRoot.mpr h)
   omega
  have hQ_eval:Q.eval x≠0:=fun h => by
-  have:1≤Q.rootMultiplicity x :=
+  have:1≤Q.rootMultiplicity x:=
    (le_rootMultiplicity_iff Qn).mpr (by simpa only [pow_one] using dvd_iff_isRoot.mpr h)
   omega
  obtain ⟨P₀,hP_eq,hP₀_ndvd⟩:=exists_eq_pow_rootMultiplicity_mul_and_not_dvd P Pn x
@@ -789,16 +789,16 @@ theorem hasse_R_ne_zero_simple_J_mod23 (x:F) {J E P Q:F[X]}
  have hJ':J.derivative=J₀+π*J₀.derivative:=by
   rw[hJ_eq,derivative_mul,hπ_d,one_mul]
  have hD1:hasseD 1 J E=E*J₀+π*(E*J₀.derivative+J₀*E.derivative):=by
-  unfold hasseD; rw[hasseDeriv_one,hJ',hJ_eq]; ring
+  unfold hasseD;rw[hasseDeriv_one,hJ',hJ_eq];ring
  let k:=P.rootMultiplicity x/4
- have hπ_4d:∀ u:F[X],(π ^ (4*k)*u).derivative=π ^ (4*k)*u.derivative :=
+ have hπ_4d:∀ u:F[X],(π ^ (4*k)*u).derivative=π ^ (4*k)*u.derivative:=
   derivative_X_sub_C_pow_four_mul x k
- have hπ_4h:∀ u:F[X],hasseDeriv 2 (π ^ (4*k)*u)=π ^ (4*k)*hasseDeriv 2 u :=
+ have hπ_4h:∀ u:F[X],hasseDeriv 2 (π ^ (4*k)*u)=π ^ (4*k)*hasseDeriv 2 u:=
   hasseDeriv_two_X_sub_C_pow_four_mul x k
  rcases hb_mod with hmod2 | hmod3
  ·have hp_eq:P.rootMultiplicity x=4*k+2:=by omega
   rw[hp_eq] at hP_eq
-  have hP_fact:P=π ^ (4*k)*(π ^ 2*P₀):=by rw[hP_eq]; ring
+  have hP_fact:P=π ^ (4*k)*(π ^ 2*P₀):=by rw[hP_eq];ring
   have hP':P.derivative=π ^ (4*k+2)*P₀.derivative:=by
    rw[hP_fact,hπ_4d,derivative_mul,derivative_pow,hπ_d,mul_one,map_natCast]
    have h2:((2:ℕ):F[X])=0:=CharP.cast_eq_zero F[X] 2
@@ -807,18 +807,18 @@ theorem hasse_R_ne_zero_simple_J_mod23 (x:F) {J E P Q:F[X]}
   have hP2:hasseDeriv 2 P=π ^ (4*k)*(P₀+π ^ 2*hasseDeriv 2 P₀):=by
    rw[hP_fact,hπ_4h,hasseDeriv_two_X_sub_C_sq_mul]
   have hW:hasseW P Q=π ^ (4*k+2)*(P₀.derivative*Q+P₀*Q.derivative):=by
-   unfold hasseW; rw[derivative_mul,hP',hP_fact]; ring
+   unfold hasseW;rw[derivative_mul,hP',hP_fact];ring
   have hT:hasseT P Q=π ^ (4*k)*(P₀*Q+π ^ 2*(hasseDeriv 2 P₀*Q+P₀*hasseDeriv 2 Q)):=by
-   unfold hasseT; rw[hP2,hP_fact]; ring
-  have hJP:J*P=π ^ (4*k+3)*(J₀*P₀):=by rw[hJ_eq,hP_fact]; ring
+   unfold hasseT;rw[hP2,hP_fact];ring
+  have hJP:J*P=π ^ (4*k+3)*(J₀*P₀):=by rw[hJ_eq,hP_fact];ring
   have hJP_sum:J.derivative*P+J*P.derivative =
     π ^ (4*k+2)*(J₀*P₀+π*(J₀.derivative*P₀+J₀*P₀.derivative)):=by
-   rw[hJ',hP',hJ_eq,hP_fact]; ring
+   rw[hJ',hP',hJ_eq,hP_fact];ring
   let A1:=E*J₀.derivative+J₀*E.derivative
   let Bw:=P₀.derivative*Q+P₀*Q.derivative
   let Bt:=hasseDeriv 2 P₀*Q+P₀*hasseDeriv 2 Q
   let Cjp:=J₀.derivative*P₀+J₀*P₀.derivative
-  let rest :=
+  let rest:=
    (E*J₀)*(π*Bt*(J₀*P₀)) +
    A1*((P₀*Q+π ^ 2*Bt)*(J₀*P₀)) +
    (E*J₀+π*A1)*(Bw*(J₀*P₀+π*Cjp)) +
@@ -836,23 +836,23 @@ theorem hasse_R_ne_zero_simple_J_mod23 (x:F) {J E P Q:F[X]}
   exact hlead_ne hev
  ·have hp_eq:P.rootMultiplicity x=4*k+3:=by omega
   rw[hp_eq] at hP_eq
-  have hP_fact:P=π ^ (4*k)*(π ^ 3*P₀):=by rw[hP_eq]; ring
+  have hP_fact:P=π ^ (4*k)*(π ^ 3*P₀):=by rw[hP_eq];ring
   have hP':P.derivative=π ^ (4*k+2)*(P₀+π*P₀.derivative):=by
    rw[hP_fact,hπ_4d,derivative_mul,derivative_pow,hπ_d,mul_one,map_natCast]
    have h3:((3:ℕ):F[X])=1:=by
     have h2:(2:F[X])=0:=CharTwo.two_eq_zero
-    push_cast; linear_combination h2
+    push_cast;linear_combination h2
    rw[h3,one_mul]
    ring
   have hP2:hasseDeriv 2 P=π ^ (4*k+1)*(P₀+π*P₀.derivative+π ^ 2*hasseDeriv 2 P₀):=by
    rw[hP_fact,hπ_4h,hasseDeriv_two_X_sub_C_cube_mul]
    ring
   have hW:hasseW P Q=π ^ (4*k+2)*(P₀*Q+π*(P₀.derivative*Q+P₀*Q.derivative)):=by
-   unfold hasseW; rw[derivative_mul,hP',hP_fact]; ring
+   unfold hasseW;rw[derivative_mul,hP',hP_fact];ring
   have hT:hasseT P Q=π ^ (4*k+1) *
     (P₀*Q+π*(P₀.derivative*Q+π*(hasseDeriv 2 P₀*Q+P₀*hasseDeriv 2 Q))):=by
-   unfold hasseT; rw[hP2,hP_fact]; ring
-  have hJP:J*P=π ^ (4*k+4)*(J₀*P₀):=by rw[hJ_eq,hP_fact]; ring
+   unfold hasseT;rw[hP2,hP_fact];ring
+  have hJP:J*P=π ^ (4*k+4)*(J₀*P₀):=by rw[hJ_eq,hP_fact];ring
   have hJP_sum:J.derivative*P+J*P.derivative =
     π ^ (4*k+4)*(J₀.derivative*P₀+J₀*P₀.derivative):=by
    rw[hJ',hP',hJ_eq,hP_fact]
@@ -861,7 +861,7 @@ theorem hasse_R_ne_zero_simple_J_mod23 (x:F) {J E P Q:F[X]}
   let Bw:=P₀.derivative*Q+P₀*Q.derivative
   let Bt:=hasseDeriv 2 P₀*Q+P₀*hasseDeriv 2 Q
   let Cjp:=J₀.derivative*P₀+J₀*P₀.derivative
-  let rest :=
+  let rest:=
    (E*J₀)*((P₀.derivative*Q+π*Bt)*(J₀*P₀)) +
    A1*((P₀*Q+π*(P₀.derivative*Q+π*Bt))*(J₀*P₀)) +
    (E*J₀+π*A1)*((P₀*Q+π*Bw)*Cjp) +
@@ -882,7 +882,7 @@ theorem hasse_h_near_nu (x:F) {J E P Q:F[X]}
   (Rn:hasseR J E P Q≠0)
   (hb0:(P.rootMultiplicity x:ℤ)-(Q.rootMultiplicity x:ℤ)=0) :
   let ν:=(P+Q).rootMultiplicity x
-  (1≤ν → (ν:ℤ)-2≤ord x (hasseR J E P Q)) ∧
+  (1≤ν → (ν:ℤ)-2≤ord x (hasseR J E P Q))∧
   (4≤ν → 3≤ord x (hasseR J E P Q)):=by
  intro ν
  have hnum_ne:hasseRNum J E P Q≠0:=(hasseR_ne_zero_iff J E P Q Jn Pn).mp Rn
@@ -893,12 +893,12 @@ theorem hasse_h_near_nu (x:F) {J E P Q:F[X]}
   unfold hasseR
   rw[← map_mul,ord_fraction x hnum_ne (mul_ne_zero Jn Pn),
    rootMultiplicity_mul (mul_ne_zero Jn Pn),hpq0.1]
-  push_cast; ring
+  push_cast;ring
  have hW_eq:hasseW P Q=(P+Q).derivative*Q+(P+Q)*Q.derivative:=by
-  unfold hasseW; rw[derivative_mul,derivative_add]
+  unfold hasseW;rw[derivative_mul,derivative_add]
   linear_combination -CharTwo.two_eq_zero (R:=F[X])*(Q*Q.derivative)
  have hT_eq:hasseT P Q=hasseDeriv 2 (P+Q)*Q+(P+Q)*hasseDeriv 2 Q:=by
-  unfold hasseT; rw[map_add]
+  unfold hasseT;rw[map_add]
   linear_combination -CharTwo.two_eq_zero (R:=F[X])*(Q*hasseDeriv 2 Q)
  let μ:=J.rootMultiplicity x
  have hJ:(X-C x) ^ μ∣J:=pow_rootMultiplicity_dvd J x
@@ -922,20 +922,20 @@ theorem hasse_h_near_nu (x:F) {J E P Q:F[X]}
    ·have h1:=dvd_mul_of_dvd_left (mul_dvd_mul hT hJ) P
     rw[← pow_add] at h1
     exact (pow_dvd_pow _ (by omega)).trans h1
-   ·have h2:(X-C x) ^ (μ-1)∣J.derivative*P+J*P.derivative :=
+   ·have h2:(X-C x) ^ (μ-1)∣J.derivative*P+J*P.derivative:=
      dvd_add (dvd_mul_of_dvd_left hJ' _)
       (dvd_mul_of_dvd_left ((pow_dvd_pow _ (Nat.sub_le _ 1)).trans hJ) _)
     have h2':=mul_dvd_mul hW h2
     rw[← pow_add] at h2'
     exact (pow_dvd_pow _ (by omega)).trans h2'
    ·have h3:(X-C x) ^ ((ν-1)+μ)∣hasseW P Q*J:=by
-     rw[pow_add]; exact mul_dvd_mul hW hJ
+     rw[pow_add];exact mul_dvd_mul hW hJ
     have h4:(X-C x) ^ ((ν-1)+μ)∣hasseD 2 J E*hasseW P Q*J*P:=by
      have:=dvd_mul_of_dvd_left (dvd_mul_of_dvd_right h3 (hasseD 2 J E)) P
      simpa only [mul_assoc] using this
     exact (pow_dvd_pow _ (by omega)).trans h4
   have hle:=(le_rootMultiplicity_iff hnum_ne).mpr hdvd
-  rw[hord]; dsimp only[μ,ν] at hle ⊢; omega
+  rw[hord];dsimp only[μ,ν] at hle ⊢;omega
  ·intro hν4
   obtain ⟨U,hU⟩:(X-C x) ^ 4∣P+Q:=(pow_dvd_pow _ hν4).trans hS
   have hS':(X-C x) ^ 4∣(P+Q).derivative:=by
@@ -956,27 +956,27 @@ theorem hasse_h_near_nu (x:F) {J E P Q:F[X]}
    ·have h1:=dvd_mul_of_dvd_left (mul_dvd_mul hT4 hJ) P
     rw[← pow_add] at h1
     exact (pow_dvd_pow _ (by omega)).trans h1
-   ·have h2:(X-C x) ^ (μ-1)∣J.derivative*P+J*P.derivative :=
+   ·have h2:(X-C x) ^ (μ-1)∣J.derivative*P+J*P.derivative:=
      dvd_add (dvd_mul_of_dvd_left hJ' _)
       (dvd_mul_of_dvd_left ((pow_dvd_pow _ (Nat.sub_le _ 1)).trans hJ) _)
     have h2':=mul_dvd_mul hW4 h2
     rw[← pow_add] at h2'
     exact (pow_dvd_pow _ (by omega)).trans h2'
    ·have h3:(X-C x) ^ (4+μ)∣hasseW P Q*J:=by
-     rw[pow_add]; exact mul_dvd_mul hW4 hJ
+     rw[pow_add];exact mul_dvd_mul hW4 hJ
     have h4:(X-C x) ^ (4+μ)∣hasseD 2 J E*hasseW P Q*J*P:=by
      have:=dvd_mul_of_dvd_left (dvd_mul_of_dvd_right h3 (hasseD 2 J E)) P
      simpa only [mul_assoc] using this
     exact (pow_dvd_pow _ (by omega)).trans h4
   have hle:=(le_rootMultiplicity_iff hnum_ne).mpr hdvd
-  rw[hord]; dsimp only[μ] at hle ⊢; omega
+  rw[hord];dsimp only[μ] at hle ⊢;omega
 theorem hasse_zero_R_simple_J_near (x:F) {J E P Q:F[X]}
   (Jn:J≠0) (En:E≠0) (Pn:P≠0) (Qn:Q≠0) (cop:IsCoprime P Q)
   (Wn:hasseW P Q≠0) (Rz:hasseR J E P Q=0)
   (hJ1:J.rootMultiplicity x=1) (hE0:E.rootMultiplicity x=0)
   (hb0:(P.rootMultiplicity x:ℤ)-(Q.rootMultiplicity x:ℤ)=0) :
   let ν:=(P+Q).rootMultiplicity x
-  (1≤ν → 2≤((hasseW P Q).rootMultiplicity x:ℤ)) ∧
+  (1≤ν → 2≤((hasseW P Q).rootMultiplicity x:ℤ))∧
   (4≤ν → 6≤((hasseW P Q).rootMultiplicity x:ℤ)):=by
  intro ν
  have hnum_zero:hasseRNum J E P Q=0:=by
@@ -992,17 +992,17 @@ theorem hasse_zero_R_simple_J_near (x:F) {J E P Q:F[X]}
  rw[hJ1,pow_one] at hJ_eq
  have hJ₀_eval:J₀.eval x≠0:=fun h => hJ₀_ndvd (dvd_iff_isRoot.mpr h)
  have hE_eval:E.eval x≠0:=fun h => by
-  have:1≤E.rootMultiplicity x :=
+  have:1≤E.rootMultiplicity x:=
    (le_rootMultiplicity_iff En).mpr (by simpa only [pow_one] using dvd_iff_isRoot.mpr h)
   omega
  have hP_eval:P.eval x≠0:=fun h => by
-  have:1≤P.rootMultiplicity x :=
+  have:1≤P.rootMultiplicity x:=
    (le_rootMultiplicity_iff Pn).mpr (by simpa only [pow_one] using dvd_iff_isRoot.mpr h)
   omega
  have hJ':J.derivative=J₀+π*J₀.derivative:=by
   rw[hJ_eq,derivative_mul,hπ_d,one_mul]
  have hD1:hasseD 1 J E=E*J₀+π*(E*J₀.derivative+J₀*E.derivative):=by
-  unfold hasseD; rw[hasseDeriv_one,hJ',hJ_eq]; ring
+  unfold hasseD;rw[hasseDeriv_one,hJ',hJ_eq];ring
  let A1:=E*J₀.derivative+J₀*E.derivative
  have hstep:∀ m:ℕ,π ^ m∣hasseT P Q → π ^ m∣hasseW P Q → π ^ (m+1)∣hasseW P Q:=by
   intro m hTm hWm
@@ -1015,13 +1015,13 @@ theorem hasse_zero_R_simple_J_near (x:F) {J E P Q:F[X]}
    unfold hasseRNum
    rw[hD1,hW_eq,hT_eq,hJ']
    conv_lhs =>
-    arg 1; arg 2; arg 1; arg 1; arg 2
+    arg 1;arg 2;arg 1;arg 1;arg 2
     rw[hJ_eq]
    conv_lhs =>
-    arg 1; arg 2; arg 2; arg 2; arg 2; arg 1
+    arg 1;arg 2;arg 2;arg 2;arg 2;arg 1
     rw[hJ_eq]
    conv_lhs =>
-    arg 2; arg 1; arg 2
+    arg 2;arg 1;arg 2
     rw[hJ_eq]
    dsimp only[A1]
    ring
@@ -1037,8 +1037,8 @@ theorem hasse_zero_R_simple_J_near (x:F) {J E P Q:F[X]}
     exact mul_ne_zero (mul_ne_zero hE_eval (pow_ne_zero 2 hJ₀_eval)) hP_eval h1
    ·exact h2
   obtain ⟨W₁,hW₁⟩:=dvd_iff_isRoot.mpr hW₀_eval
-  refine ⟨W₁, ?_⟩
-  rw[hW_eq,hW₁]; ring
+  refine ⟨W₁,?_⟩
+  rw[hW_eq,hW₁];ring
  have hevW:=hasseW_even_mult x P Q Wn
  constructor
  ·intro _
@@ -1056,13 +1056,13 @@ theorem hasse_zero_R_simple_J_near (x:F) {J E P Q:F[X]}
    exact dvd_mul_right _ _
   have hW4:π ^ 4∣hasseW P Q:=by
    have hW_eq:hasseW P Q=(P+Q).derivative*Q+(P+Q)*Q.derivative:=by
-    unfold hasseW; rw[derivative_mul,derivative_add]
+    unfold hasseW;rw[derivative_mul,derivative_add]
     linear_combination -CharTwo.two_eq_zero (R:=F[X])*(Q*Q.derivative)
    rw[hW_eq]
    exact dvd_add (dvd_mul_of_dvd_left hS' _) (dvd_mul_of_dvd_left ⟨U,hU⟩ _)
   have hT4:π ^ 4∣hasseT P Q:=by
    have hT_eq:hasseT P Q=hasseDeriv 2 (P+Q)*Q+(P+Q)*hasseDeriv 2 Q:=by
-    unfold hasseT; rw[map_add]
+    unfold hasseT;rw[map_add]
     linear_combination -CharTwo.two_eq_zero (R:=F[X])*(Q*hasseDeriv 2 Q)
    rw[hT_eq]
    exact dvd_add (dvd_mul_of_dvd_left hS2 _) (dvd_mul_of_dvd_left ⟨U,hU⟩ _)
@@ -1081,7 +1081,7 @@ theorem spatialDegree_hasseR_le (J E P Q:F[X])
   unfold hasseR
   rw[← map_mul,spatialDegree_div (ι_ne_zero hnum_ne) (ι_ne_zero (mul_ne_zero Jn Pn)),
    spatialDegree_algebraMap,spatialDegree_algebraMap,natDegree_mul Jn Pn]
-  push_cast; ring
+  push_cast;ring
  rw[hdeg]
  let dD:=max (hasseD 1 J E).natDegree (hasseD 2 J E).natDegree
  have hT_deg:(hasseT P Q).natDegree≤P.natDegree+Q.natDegree:=by
@@ -1118,7 +1118,7 @@ theorem spatialDegree_hasseR_le (J E P Q:F[X])
    (dD:ℤ)+((P.natDegree:ℤ)+(Q.natDegree:ℤ))+((J.natDegree:ℤ)+(P.natDegree:ℤ)):=by
   exact_mod_cast hnum_deg
  have hdD_cast:(dD:ℤ)=max ((hasseD 1 J E).natDegree:ℤ) ((hasseD 2 J E).natDegree:ℤ):=by
-  dsimp only[dD]; push_cast; rfl
+  dsimp only[dD];push_cast;rfl
  linarith only[hcast,hdD_cast]
 omit [CharP F 2] in
 theorem hasseR_sum_h_le [IsAlgClosed F] (J E P Q:F[X])
@@ -1131,11 +1131,11 @@ theorem hasseR_sum_h_le [IsAlgClosed F] (J E P Q:F[X])
    max ((hasseD 1 J E).natDegree:ℤ) ((hasseD 2 J E).natDegree:ℤ):=by
  rw[Finset.sum_sub_distrib,terminal_sum_degree _ S hR_sub]
  have hsum_abs :
-   (∑ x∈S, |(P.rootMultiplicity x:ℤ)-(Q.rootMultiplicity x:ℤ)|) =
+   (∑ x∈S,|(P.rootMultiplicity x:ℤ)-(Q.rootMultiplicity x:ℤ)|) =
     (P.natDegree:ℤ)+(Q.natDegree:ℤ):=by
   have hcongr:∀ x∈S,
     |(P.rootMultiplicity x:ℤ)-(Q.rootMultiplicity x:ℤ)| =
-     (P.rootMultiplicity x:ℤ)+(Q.rootMultiplicity x:ℤ) :=
+     (P.rootMultiplicity x:ℤ)+(Q.rootMultiplicity x:ℤ):=
    fun x _ => abs_b_eq_add x Pn Qn cop
   rw[Finset.sum_congr rfl hcongr,Finset.sum_add_distrib,← Nat.cast_sum,← Nat.cast_sum,
    sum_multiplicities_eq_degree P S hP_sub,sum_multiplicities_eq_degree Q S hQ_sub]
@@ -1145,13 +1145,13 @@ theorem hasseR_sum_h_le [IsAlgClosed F] (J E P Q:F[X])
 theorem ratModel_root_relations [PerfectRing F 2] (root:FractionRing F[X]) (rn:root≠0) :
   let P:=(ratModel root).num
   let Q:=(ratModel root).denom
-  P≠0∧Q≠0∧IsCoprime P Q ∧
-  (∀ x:F,ord x root=(P.rootMultiplicity x:ℤ)-(Q.rootMultiplicity x:ℤ)) ∧
+  P≠0∧Q≠0∧IsCoprime P Q∧
+  (∀ x:F,ord x root=(P.rootMultiplicity x:ℤ)-(Q.rootMultiplicity x:ℤ))∧
   (rationalDerivative root≠0 →
-   hasseW P Q≠0 ∧
+   hasseW P Q≠0∧
    ∀ x:F,ord x (rationalDerivative root/root) =
-    ((hasseW P Q).rootMultiplicity x:ℤ) - |ord x root|) ∧
-  (rationalDerivative root=0 → ∀ x:F,ord x root % 2=0) ∧
+    ((hasseW P Q).rootMultiplicity x:ℤ) - |ord x root|)∧
+  (rationalDerivative root=0 → ∀ x:F,ord x root % 2=0)∧
   (root+1≠0 → ∀ x:F,ord x root=0 →
    ord x (root+1)=((P+Q).rootMultiplicity x:ℤ)):=by
  intro P Q
@@ -1164,9 +1164,9 @@ theorem ratModel_root_relations [PerfectRing F 2] (root:FractionRing F[X]) (rn:r
   apply ratModel.injective
   rw[map_div₀,AlgEquiv.commutes,AlgEquiv.commutes]
   exact (ratModel root).num_div_denom.symm
- have hord:∀ x:F,ord x root=(P.rootMultiplicity x:ℤ)-(Q.rootMultiplicity x:ℤ) :=
+ have hord:∀ x:F,ord x root=(P.rootMultiplicity x:ℤ)-(Q.rootMultiplicity x:ℤ):=
   fun _ => rfl
- refine ⟨hP,hQ,hcop,hord, ?_, ?_, ?_⟩
+ refine ⟨hP,hQ,hcop,hord,?_,?_,?_⟩
  ·intro hdr
   have hd_eq:rationalDerivative root =
     algebraMap F[X] (FractionRing F[X]) (hasseW P Q) /
@@ -1185,7 +1185,7 @@ theorem ratModel_root_relations [PerfectRing F 2] (root:FractionRing F[X]) (rn:r
    field_simp[ι_ne_zero hP,ι_ne_zero hQ]
   rw[hlog_eq,ord_fraction x hWn (mul_ne_zero hP hQ),
    rootMultiplicity_mul (mul_ne_zero hP hQ),hord x,abs_b_eq_add x hP hQ hcop]
-  push_cast; ring
+  push_cast;ring
  ·intro hdr0 x
   have hd_eq:rationalDerivative root =
     algebraMap F[X] (FractionRing F[X]) (hasseW P Q) /
@@ -1194,9 +1194,9 @@ theorem ratModel_root_relations [PerfectRing F 2] (root:FractionRing F[X]) (rn:r
    rfl
   have hW0:(P*Q).derivative=0:=by
    rw[hdr0] at hd_eq
-   have h0:algebraMap F[X] (FractionRing F[X]) (hasseW P Q)=0 :=
+   have h0:algebraMap F[X] (FractionRing F[X]) (hasseW P Q)=0:=
     (div_eq_zero_iff.mp hd_eq.symm).resolve_right (pow_ne_zero 2 (ι_ne_zero hQ))
-   have hW0':hasseW P Q=0 :=
+   have hW0':hasseW P Q=0:=
     (IsFractionRing.injective F[X] (FractionRing F[X])) (by rw[h0,map_zero])
    exact hW0'
   by_contra hodd
@@ -1212,10 +1212,10 @@ theorem ratModel_root_relations [PerfectRing F 2] (root:FractionRing F[X]) (rn:r
    rw[hroot_eq,map_add]
    field_simp[ι_ne_zero hQ]
   have hPQ_ne:P+Q≠0:=by
-   intro hz; apply hr1; rw[hadd_eq,hz,map_zero,zero_div]
+   intro hz;apply hr1;rw[hadd_eq,hz,map_zero,zero_div]
   have hq0:Q.rootMultiplicity x=0:=by
    rcases abs_sub_of_coprime x hP hQ hcop with hp0 | hq0
-   ·rw[hord x] at h0; omega
+   ·rw[hord x] at h0;omega
    ·exact hq0
   rw[hadd_eq,ord_fraction x hPQ_ne hQ,hq0,Nat.cast_zero,sub_zero]
 end CharTwoHasse
@@ -1241,7 +1241,7 @@ theorem second_ratio_hasseD_cap (A:NativeAlphaData s p q R T)
   unfold source
   rw[natDegree_mul (pow_ne_zero 4 (C_ne_zero.mpr A.gamma_ne)) Y_ne,natDegree_pow,natDegree_C]
   omega
- have hpowEq:(2:ℕ) ^ (j+2)=2 ^ j*4:=by rw[pow_add]; rfl
+ have hpowEq:(2:ℕ) ^ (j+2)=2 ^ j*4:=by rw[pow_add];rfl
  have hloc:J ^ (2 ^ (j+2))=Ndom*e ^ (2 ^ (j+2))+source:=by
   have loc:Ndom*B.den ^ 4=source+(A.secondG B) ^ 4:=B.locator
   rw[gd,ed,← pow_mul,← pow_mul,← hpowEq] at loc
@@ -1269,7 +1269,7 @@ theorem second_ratio_even_root_cap_tight (A:NativeAlphaData s p q R T)
   unfold source
   rw[natDegree_mul (pow_ne_zero 4 (C_ne_zero.mpr A.gamma_ne)) Y_ne,natDegree_pow,natDegree_C]
   omega
- have powEq:(2:ℕ) ^ (j+2)=H*4:=by unfold H; rw[pow_add]; rfl
+ have powEq:(2:ℕ) ^ (j+2)=H*4:=by unfold H;rw[pow_add];rfl
  have eq:source=Ndom*e ^ (2 ^ (j+2))+J ^ (2 ^ (j+2)):=by
   have loc:Ndom*B.den ^ 4=source+(A.secondG B) ^ 4:=B.locator
   rw[gd,ed,← pow_mul,← pow_mul,← powEq] at loc
@@ -1285,7 +1285,7 @@ theorem second_ratio_even_root_cap_tight (A:NativeAlphaData s p q R T)
   have hmul2:=Nat.mul_le_mul_left (4*H) cap
   rw[Nat.mul_add] at hmul2
   have h1:4*H*(J*e).derivative.natDegree=4*(H*(J*e).derivative.natDegree):=by ring
-  have h2:4*H*e.natDegree=4*B.den.natDegree:=by rw[hden]; ring
+  have h2:4*H*e.natDegree=4*B.den.natDegree:=by rw[hden];ring
   rw[h1,h2] at hmul2
   omega
  have hjK:Function.Injective jK:=(algebraMap K L).injective
@@ -1294,7 +1294,7 @@ theorem second_ratio_even_root_cap_tight (A:NativeAlphaData s p q R T)
  have diff:(J.map jK*e.map jK).derivative=((J*e).derivative).map jK:=by
   rw[← Polynomial.map_mul,derivative_map]
  have nz:(J.map jK*e.map jK).derivative≠0:=by
-  rw[diff]; exact (Polynomial.map_ne_zero_iff hjK).mpr df
+  rw[diff];exact (Polynomial.map_ne_zero_iff hjK).mpr df
  have hmass:=even_root_mass_le_derivative (J.map jK) (e.map jK) J0 e0 nz sites
  rw[diff,natDegree_map_eq_of_injective hjK] at hmass
  have hsum_eq :
@@ -1360,8 +1360,8 @@ theorem native_hasseR_global_divisor_cap (A:NativeAlphaData s p q R T)
    max ((hasseD 1 J e).natDegree:ℤ) ((hasseD 2 J e).natDegree:ℤ) ≤
    8*(B.den.natDegree:ℤ)+((alphaY (C A.eta) B.num B.den).natDegree:ℤ):=by
   rcases le_total ((hasseD 1 J e).natDegree:ℤ) ((hasseD 2 J e).natDegree:ℤ) with h | h
-  ·rw[max_eq_right h,mul_assoc]; exact_mod_cast hcap2
-  ·rw[max_eq_left h,mul_assoc]; exact_mod_cast hcap1
+  ·rw[max_eq_right h,mul_assoc];exact_mod_cast hcap2
+  ·rw[max_eq_left h,mul_assoc];exact_mod_cast hcap1
  exact hmul.trans hmax
 end NativeSpecializations
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1Hasse2
@@ -1386,7 +1386,7 @@ private theorem zero_card (D:KerD45Data) :
  apply congrArg Finset.card
  ext i
  simp only[Finset.mem_filter]
-noncomputable def terminalLossEBonus6410 (D:KerD45Data) (x:L):ℤ :=
+noncomputable def terminalLossEBonus6410 (D:KerD45Data) (x:L):ℤ:=
  -13*alphaThreeCredit D x+28*terminalSiteCredit (fun i => D.k i=1) x+
   30*terminalSiteCredit (fun i => D.k i=0) x
 theorem terminalLossEBonus6410_sum (D:KerD45Data) (cap:∀ i,D.k i≤3) (s:Finset L)
@@ -1401,7 +1401,6 @@ theorem terminalLossEBonus6410_sum (D:KerD45Data) (cap:∀ i,D.k i≤3) (s:Finse
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 end
 end UnitGroupOfNativeAlphaTerminalTransportBonuses6407
-
 section UnitTDich60
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
@@ -1430,7 +1429,7 @@ lemma H_properties (j:ℕ) (hj:4≤j):
   exact ⟨2^(j-4),this⟩
  have hcases:j=4∨j=5∨6≤j:=by omega
  refine ⟨by dsimp only[H];exact_mod_cast h16,by dsimp only[H];exact_mod_cast hdvd,
-  two_pow_mod_three_ne_zero j, ?_⟩
+  two_pow_mod_three_ne_zero j,?_⟩
  rcases hcases with rfl | rfl | h6
  ·left;decide
  ·right;left;decide
@@ -1439,7 +1438,7 @@ lemma H_properties (j:ℕ) (hj:4≤j):
   dsimp only[H];exact_mod_cast h64
 lemma charge_properties (H G c:ℤ) (hH:16≤H) (hG0:0≤G)
   (hGdiv:H∣G) (hc:c=G-H*((G/H) % 2)):
-  0≤c∧(G=0∨G=H∨2*H≤G) ∧
+  0≤c∧(G=0∨G=H∨2*H≤G)∧
   (2*H≤G→2*G≤3*c∧15*G+12*H≤30*c):=by
  obtain ⟨q,rfl⟩:=hGdiv
  have hHpos:0<H:=by linarith only[hH]
@@ -1447,7 +1446,7 @@ lemma charge_properties (H G c:ℤ) (hH:16≤H) (hG0:0≤G)
  have hdiv:H*q/H=q:=Int.mul_ediv_cancel_left q (ne_of_gt hHpos)
  rw[hdiv] at hc
  have hqmod:q % 2=0∨q % 2=1:=by omega
- refine ⟨?_, ?_, ?_⟩
+ refine ⟨?_,?_,?_⟩
  ·rcases hqmod with h | h
   ·rw[hc,h];nlinarith only[hHpos,hq0]
   ·have hq1:1≤q:=by omega
@@ -1470,16 +1469,16 @@ lemma wall1_basic {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   let w:=n.secondNumerator-n.firstDirection
   let δ:=kind.lowAllowance
   let v:=kind.threeCredit
-  r=n.firstCoefficient+2*n.crossPolynomial ∧
-  0≤n.wronskianOrder ∧
-  -δ≤n.determinantRoot ∧
-  2*w-r-6*δ≤4*n.determinantRoot ∧
-  (2*w>r+2*δ→2*w-r+n.wronskianOrder-6*δ≤4*n.determinantRoot) ∧
-  (δ=0→n.finalSource=1→1≤r) ∧
-  (δ=0∨δ=1) ∧
-  (v=0∨v=1) ∧
-  (v=1→δ=0∧n.leading=1∧w+4≤2*n.determinantRoot ∧
-   1≤r∧n.effectivePole+4≤2*n.wronskianOrder) ∧
+  r=n.firstCoefficient+2*n.crossPolynomial∧
+  0≤n.wronskianOrder∧
+  -δ≤n.determinantRoot∧
+  2*w-r-6*δ≤4*n.determinantRoot∧
+  (2*w>r+2*δ→2*w-r+n.wronskianOrder-6*δ≤4*n.determinantRoot)∧
+  (δ=0→n.finalSource=1→1≤r)∧
+  (δ=0∨δ=1)∧
+  (v=0∨v=1)∧
+  (v=1→δ=0∧n.leading=1∧w+4≤2*n.determinantRoot∧
+   1≤r∧n.effectivePole+4≤2*n.wronskianOrder)∧
   (0<n.secondNumerator→δ=1→n.finalSource=1):=by
  intro r w δ v
  have hr:r=n.firstCoefficient+2*n.crossPolynomial:=by
@@ -1516,7 +1515,7 @@ lemma wall1_basic {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   have hC:=pr.cross_polynomial_nonneg
   dsimp only[δ] at hδ0
   omega
- have hv1:v=1→δ=0∧n.leading=1∧w+4≤2*n.determinantRoot ∧
+ have hv1:v=1→δ=0∧n.leading=1∧w+4≤2*n.determinantRoot∧
    1≤r∧n.effectivePole+4≤2*n.wronskianOrder:=by
   intro hv1
   have hkind:kind = .three:=by cases kind<;>simp_all [v,TerminalSiteKind.threeCredit]
@@ -1532,7 +1531,7 @@ lemma wall1_basic {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   have hC:=pr.cross_polynomial_nonneg
   have hcap:=pr.three_effective_pole_cap hkind
   dsimp only[w]
-  refine ⟨hδ0,ha1, ?_, ?_,hcap⟩
+  refine ⟨hδ0,ha1,?_,?_,hcap⟩
   ·omega
   ·omega
  have hGpos_δ1:0<n.secondNumerator→δ=1→n.finalSource=1:=by
@@ -1549,11 +1548,11 @@ lemma wall1_caseA_bounds {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   let w:=n.secondNumerator-n.firstDirection
   let δ:=kind.lowAllowance
   let v:=kind.threeCredit
-  0≤n.firstCoefficient ∧
-  0≤r ∧
-  (δ=1→n.finalSource=0) ∧
-  w≤r+δ ∧
-  (w<0 → -w≤n.determinantRoot) ∧
+  0≤n.firstCoefficient∧
+  0≤r∧
+  (δ=1→n.finalSource=0)∧
+  w≤r+δ∧
+  (w<0 → -w≤n.determinantRoot)∧
   (v=1→2≤r∧w≤0∧(w<0→1-w≤n.determinantRoot)):=by
  intro r w δ v
  obtain ⟨hr,_,hK_lo,_,_,_,hδ01,_,hv1,_⟩:=wall1_basic pr
@@ -1597,7 +1596,7 @@ lemma wall1_caseA_bounds {kind:TerminalSiteKind} {n:TerminalPointNumbers}
    have hsh_le_pol:n.shiftedRoot≤n.polarOrder:=by
     have:min n.determinantRoot n.shiftedRoot≤n.polarOrder:=htri_p
     omega
-   have hforce:n.firstNumerator=0∧n.crossPolynomial=0∧n.middle=0 ∧
+   have hforce:n.firstNumerator=0∧n.crossPolynomial=0∧n.middle=0∧
      n.initialSource=1∧w=r+1:=by omega
    have hmp:=pr.middle_plane
    have hcf:=pr.cross_formula
@@ -1670,8 +1669,8 @@ lemma wall1_caseB_ge {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   let r:=2*n.terminalDenominator+n.finalSource
   let w:=n.secondNumerator-n.firstDirection
   let δ:=kind.lowAllowance
-  n.secondNumerator≤n.firstNumerator ∧
-  2*n.secondNumerator-δ≤r ∧
+  n.secondNumerator≤n.firstNumerator∧
+  2*n.secondNumerator-δ≤r∧
   w≤r:=by
  intro r w δ
  obtain ⟨hr,_,hK_lo,_,_,_,hδ01,_,_,_⟩:=wall1_basic pr
@@ -1705,10 +1704,10 @@ lemma wall1_caseB_lt {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   (hC:n.crossPolynomial<n.secondNumerator):
   let r:=2*n.terminalDenominator+n.finalSource
   let v:=kind.threeCredit
-  n.firstNumerator=n.crossPolynomial ∧
-  n.wronskianOrder=r ∧
-  0≤r ∧
-  0<n.secondNumerator+n.firstDenominator-n.crossPolynomial ∧
+  n.firstNumerator=n.crossPolynomial∧
+  n.wronskianOrder=r∧
+  0≤r∧
+  0<n.secondNumerator+n.firstDenominator-n.crossPolynomial∧
   (v=1→2≤r):=by
  intro r v
  obtain ⟨hr,hθ0,_,_,_,_,_,_,hv1,_⟩:=wall1_basic pr
@@ -1732,18 +1731,18 @@ lemma wall1_caseC_dichotomy {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   let w:=n.secondNumerator-n.firstDirection
   let δ:=kind.lowAllowance
   let v:=kind.threeCredit
-  n.crossPolynomial<n.secondNumerator ∧
-  n.firstNumerator=n.crossPolynomial ∧
-  n.wronskianOrder=r ∧
-  0≤r ∧
-  ((w=2*n.secondNumerator+n.leading-r ∧
-   n.effectivePole=w-δ ∧
-   w≤2*r+δ-4*v ∧
-   w-3*δ≤2*n.determinantRoot ∧
-   5*w≤4*n.secondNumerator+4*r-2*n.finalSource+5*δ+2 ∧
-   (δ=0→w % 2=1→w+1≤2*n.determinantRoot)) ∨
-   (δ=1∧v=0∧w=r+1∧n.determinantRoot = -1∧r≤1 ∧
-   0<n.leading+2*n.secondNumerator-w-r ∧
+  n.crossPolynomial<n.secondNumerator∧
+  n.firstNumerator=n.crossPolynomial∧
+  n.wronskianOrder=r∧
+  0≤r∧
+  ((w=2*n.secondNumerator+n.leading-r∧
+   n.effectivePole=w-δ∧
+   w≤2*r+δ-4*v∧
+   w-3*δ≤2*n.determinantRoot∧
+   5*w≤4*n.secondNumerator+4*r-2*n.finalSource+5*δ+2∧
+   (δ=0→w % 2=1→w+1≤2*n.determinantRoot))∨
+   (δ=1∧v=0∧w=r+1∧n.determinantRoot = -1∧r≤1∧
+   0<n.leading+2*n.secondNumerator-w-r∧
    0<n.secondNumerator+n.firstDenominator-n.crossPolynomial)):=by
  intro r w δ v
  have hG:0<n.secondNumerator:=by omega
@@ -1762,7 +1761,7 @@ lemma wall1_caseC_dichotomy {kind:TerminalSiteKind} {n:TerminalPointNumbers}
  have hsh:n.shiftedRoot=r-w:=by dsimp only[w];omega
  have htri_p:=pr.polar_triangle
  have htri_s:=pr.shift_triangle
- refine ⟨hC,huC,hθr,hr0, ?_⟩
+ refine ⟨hC,huC,hθr,hr0,?_⟩
  by_cases hmain:w=2*n.secondNumerator+n.leading-r
  ·left
   have ha0:=pr.leading_nonneg
@@ -1879,8 +1878,8 @@ lemma wall1_fourth_error_near
    (2*(data.pointNumbers x m).terminalDenominator+(data.pointNumbers x m).finalSource))
   (hLS:0<(data.pointNumbers x m).secondNumerator+(data.pointNumbers x m).firstDenominator -
    (data.pointNumbers x m).crossPolynomial):
-  ord x root=0 ∧
-  0<((ratModel root).num+(ratModel root).denom).rootMultiplicity x ∧
+  ord x root=0∧
+  0<((ratModel root).num+(ratModel root).denom).rootMultiplicity x∧
   4*min ((data.pointNumbers x m).leading+2*(data.pointNumbers x m).secondNumerator -
     ((data.pointNumbers x m).secondNumerator-(data.pointNumbers x m).firstDirection) -
     (2*(data.pointNumbers x m).terminalDenominator+(data.pointNumbers x m).finalSource))
@@ -1995,10 +1994,10 @@ lemma wall1_global_degrees (data:A.TerminalData B r)
   (bn:D.gj 1≠0) (qn:q≠0)
   (q2:q^2=(D.gj 2*D.gj 1).derivative)
   (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<520856):
-  spatialDegree (ext (planeMap (A.secondG B)))=524288+(B.den.natDegree:ℤ) ∧
-  2*spatialDegree (ext A.terminalK)=spatialDegree (nativeDeterminantValue p q r) ∧
-  spatialDegree (ext (A.terminalY B))=((alphaY (C A.eta) B.num B.den).natDegree:ℤ) ∧
-  spatialDegree (ext R)=spatialDegree R ∧
+  spatialDegree (ext (planeMap (A.secondG B)))=524288+(B.den.natDegree:ℤ)∧
+  2*spatialDegree (ext A.terminalK)=spatialDegree (nativeDeterminantValue p q r)∧
+  spatialDegree (ext (A.terminalY B))=((alphaY (C A.eta) B.num B.den).natDegree:ℤ)∧
+  spatialDegree (ext R)=spatialDegree R∧
   2*spatialDegree (ext (A.terminalD B))=spatialDegree A.P+spatialDegree B.next:=by
  have hG:spatialDegree (ext (planeMap (A.secondG B)))=524288+(B.den.natDegree:ℤ):=by
   rw[spatialDegree_extend _ _ (nzK _ data.secondG_ne),spatialDegree_algebraMap,
@@ -2065,18 +2064,18 @@ lemma wall1_caseC_dichotomy4 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   let w:=n.secondNumerator-n.firstDirection
   let δ:=kind.lowAllowance
   let v:=kind.threeCredit
-  n.crossPolynomial<n.secondNumerator ∧
-  n.firstNumerator=n.crossPolynomial ∧
-  n.wronskianOrder=r ∧
-  0≤r ∧
-  ((w=2*n.secondNumerator+n.leading-r ∧
-   n.effectivePole=w-δ ∧
-   w≤2*r+δ-4*v ∧
-   w-3*δ≤2*n.determinantRoot ∧
-   5*w≤4*n.secondNumerator+4*r-2*n.finalSource+5*δ+2 ∧
-   (δ=0→w % 2=1→w+1≤2*n.determinantRoot)) ∨
-   (δ=1∧v=0∧w=r+1∧n.determinantRoot = -1∧r≤1 ∧
-   0<n.leading+2*n.secondNumerator-w-r ∧
+  n.crossPolynomial<n.secondNumerator∧
+  n.firstNumerator=n.crossPolynomial∧
+  n.wronskianOrder=r∧
+  0≤r∧
+  ((w=2*n.secondNumerator+n.leading-r∧
+   n.effectivePole=w-δ∧
+   w≤2*r+δ-4*v∧
+   w-3*δ≤2*n.determinantRoot∧
+   5*w≤4*n.secondNumerator+4*r-2*n.finalSource+5*δ+2∧
+   (δ=0→w % 2=1→w+1≤2*n.determinantRoot))∨
+   (δ=1∧v=0∧w=r+1∧n.determinantRoot = -1∧r≤1∧
+   0<n.leading+2*n.secondNumerator-w-r∧
    0<n.secondNumerator+n.firstDenominator-n.crossPolynomial)):=by
  intro r w δ v
  have hG:0<n.secondNumerator:=by omega
@@ -2095,7 +2094,7 @@ lemma wall1_caseC_dichotomy4 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
  have hsh:n.shiftedRoot=r-w:=by dsimp only[w];omega
  have htri_p:=pr.polar_triangle
  have htri_s:=pr.shift_triangle
- refine ⟨hC,huC,hθr,hr0, ?_⟩
+ refine ⟨hC,huC,hθr,hr0,?_⟩
  by_cases hmain:w=2*n.secondNumerator+n.leading-r
  ·left
   have ha0:=pr.leading_nonneg

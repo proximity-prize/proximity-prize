@@ -206,7 +206,7 @@ theorem primitive_homogeneous_factor {a b:R} (an:a≠0) (ab:(line a b).IsPrimiti
   {P:PP R} (d J:ℕ) (H:Homogeneous d P)
   (cap: ∀ k,((shift (algebraMap R F b/algebraMap R F a)
    (baseChange (F:=F) P)).coeff k).natDegree≤ J):
-  ∃ Q:PP R,Homogeneous (d-(d-J)) Q ∧
+  ∃ Q:PP R,Homogeneous (d-(d-J)) Q∧
    P=nativeLinear a b^(d-J)*Q:=by
  let ell:=d-J
  let r:=algebraMap R F b/algebraMap R F a
@@ -253,7 +253,7 @@ theorem second_derivative_zero (p:A[X]):p.derivative.derivative=0:=by
   simp only[Nat.cast_add,Nat.cast_one] at h
   simp[h]
 theorem exists_primitive_denominator [IsGCDMonoid A[X]] (a:A[X]) (an:a≠0):
-  ∃ g d:A[X],g≠0∧d≠0∧g.derivative=0∧a=g*d ∧
+  ∃ g d:A[X],g≠0∧d≠0∧g.derivative=0∧a=g*d∧
    a.derivative=g*d.derivative∧(line d d.derivative).IsPrimitive:=by
  letI:NormalizedGCDMonoid A[X]:=Classical.choice inferInstance
  let g:=gcd a a.derivative
@@ -295,7 +295,7 @@ theorem exists_primitive_denominator [IsGCDMonoid A[X]] (a:A[X]) (an:a≠0):
  have hd:q∣d:=by simpa [line,coeff_mul_X] using all 1
  exact isUnit_of_dvd_unit (dvd_gcd hd he) ude
 example (K:Type*) [Field K] [CharP K 2] (a:K[X][X]) (an:a≠0):
-  ∃ g d:K[X][X],g≠0∧d≠0∧g.derivative=0∧a=g*d ∧
+  ∃ g d:K[X][X],g≠0∧d≠0∧g.derivative=0∧a=g*d∧
    a.derivative=g*d.derivative∧(line d d.derivative).IsPrimitive:=
  exists_primitive_denominator a an
 end ProximityPrize.SubmissionBinaryLower.B6407GradedShear

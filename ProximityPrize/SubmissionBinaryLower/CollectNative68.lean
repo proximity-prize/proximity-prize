@@ -1,5 +1,4 @@
 import ProximityPrize.SubmissionBinaryLower.Projection68
-
 import ProximityPrize.SubmissionBinaryLower.NativeCompanionFinite6432
 import ProximityPrize.SubmissionBinaryLower.NativeCompanionFinite6435
 import ProximityPrize.SubmissionBinaryLower.PackOfFourthVAB47
@@ -22,10 +21,9 @@ def grade62 (c:Tag) (k l s a d o z i b yy P R H T v w:ℤ):ℤ:=match c with
  | .nq => 12*k-4*l-10*s+a+4*d-z+49*i-8*b+4*P-2*R+T+2*w
  | .nr => 83*k-15*l-93*s+22*a+27*d+13*o-22*z+299*i-48*b+48*yy+5*P-8*R+T+24*v
  | _ => grade c k l s a d o z i b yy P R H T v w
-
 theorem charge62 {c:Tag} (r:Cell c o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w)
     (p:Prior c k l s a d o i b yy P R H T v):
-    0 ≤ grade62 c k l s a d o (a%2) i b yy P R H T v w := by
+    0 ≤ grade62 c k l s a d o (a%2) i b yy P R H T v w:=by
   cases c with
   | tilt => exact row62h r p
   | eb => exact row62g r p
@@ -37,28 +35,23 @@ theorem charge62 {c:Tag} (r:Cell c o g a h y m k Q l R T θ g₁ f d s π₀ zd 
   | nq => exact row62q r p
   | nr => exact row62r r p
   | _ => exact charge r p
-
 end
-
 section
 open scoped Classical BigOperators
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407ExteriorNative Companion32
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 6400
-
 theorem grade62_total {F:Type} (c:Tag) (set:Finset F) (k l s a d o z i b yy P R H T v w:F→ℤ):
     (∑ x∈set,grade62 c (k x) (l x) (s x) (a x) (d x) (o x) (z x) (i x) (b x) (yy x) (P x) (R x) (H x) (T x) (v x) (w x))=
     grade62 c (∑ x∈set,k x) (∑ x∈set,l x) (∑ x∈set,s x) (∑ x∈set,a x) (∑ x∈set,d x) (∑ x∈set,o x) (∑ x∈set,z x)
      (∑ x∈set,i x) (∑ x∈set,b x) (∑ x∈set,yy x) (∑ x∈set,P x) (∑ x∈set,R x) (∑ x∈set,H x) (∑ x∈set,T x)
      (∑ x∈set,v x) (∑ x∈set,w x):=by
   cases c<;>simp only[grade62,grade,Finset.sum_add_distrib,Finset.sum_sub_distrib,←Finset.mul_sum]
-
 theorem grade62_raise (c:Tag) (k l s a d o z i b yy P R H T v w j V₀ W₀:ℤ)
     (r:0≤grade62 c k l s a d o z i b yy P R H T v w) (ij:i≤j) (vv:v≤V₀) (ww:w≤W₀):
     0≤grade62 c k l s a d o z j b yy P R H T V₀ W₀:=by
   cases c<;>simp only[grade62,grade] at *<;>omega
-
 set_option maxHeartbeats 58000000 in
 theorem pay63 (c:Tag) (flag active flat pure fine even:Bool) (k l s a d j z p b y R v B u e o h P T m D E V:ℤ)
     (first:0≤grade c k l s a d j z p b y P R v T
@@ -85,14 +78,14 @@ theorem pay63 (c:Tag) (flag active flat pure fine even:Bool) (k l s a d j z p b 
      V (c.limit B D m) (cap63 c flag B D) ((B-2097152-4*T)/4) E (2*u))
     (bonus70:0≤grade70 c flag flat pure fine even k l s a d j z p b y P R v T
      V (c.limit B D m) (cap63 c flag B D) ((B-2097152-4*T)/4) E (2*u))
-    (bonus71:∃ (deeper top:Bool) (tier:SecTier73), ∀ alt, 0≤grade71 c flag active flat pure fine even alt deeper top tier k l s a d j z p b y P R v T
+    (bonus71:∃ (deeper top:Bool) (tier:SecTier73),∀ alt,0≤grade71 c flag active flat pure fine even alt deeper top tier k l s a d j z p b y P R v T
      V (c.limit B D m) (cap63 c flag B D) ((B-2097152-4*T)/4) E (2*u))
     (bonus67b:0≤grade67b c flag active k l s a d j z p b y P R v T
      V (c.limit B D m) (cap63 c flag B D) E)
     (vc:V≤c.route.cap ((B-2097152)/2+2*T) m R)
     (strong:c=.pb→2*V≤4*T+max (k+4*v-2*o-2*R) (2*m))
     (zero:c.zero=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o):
-    (c.zero=true→supplement63 c.route k l s a d j z p b y R v B u e o) ∧
+    (c.zero=true→supplement63 c.route k l s a d j z p b y R v B u e o)∧
     (c.zero=false→persist63 k l s a d j z p b y R v B h P E u):=by
   obtain ⟨deeper,top,tier,bonus71⟩:=bonus71
   have low71:=bonus71 false
@@ -149,7 +142,6 @@ theorem pay63 (c:Tag) (flag active flat pure fine even:Bool) (k l s a d j z p b 
       Bool.true_eq_false,Bool.false_eq_true,supplement63,supplement,persist63,
       false_implies,true_implies,and_true,true_and] at *
     omega
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "E" => FractionRing K[X]
@@ -157,7 +149,6 @@ local notation "G" => FractionRing L[X]
 local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
 attribute [local irreducible] Ndom
-
 private theorem nz62 (p:K[X]) (pn:p≠0):planeMap p≠0:=
   fun z=> pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
 private noncomputable def support62 (u:G):Finset L:=
@@ -166,7 +157,6 @@ private theorem sum_extension62 (u:E) (un:u≠0) (s:Finset L) (h:support62 (ext 
     (∑ x∈s,ord x (ext u))=spatialDegree u:=by
   rw[sum_ord_eq_intDegree _ _ (Finset.subset_union_left.trans h) (Finset.subset_union_right.trans h)]
   exact spatialDegree_extend jK u un
-
 theorem collect62 {D:KerD45Data} {s:KerD45Syzygy D}
     {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
     (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
@@ -178,11 +168,11 @@ theorem collect62 {D:KerD45Data} {s:KerD45Syzygy D}
      (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
     (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<520856)
     (cap: ∀ i,D.k i≤3)
-    (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+    (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0∨
      D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
     {c:Tag} {v w:G} (j:Pass A r c v w):
     let k:=spatialDegree (nativeDeterminantValue p q r)-4*(D.n3:ℤ)
-    let l:= -spatialDegree (nativeShiftedQuotient s q r)
+    let l:=-spatialDegree (nativeShiftedQuotient s q r)
     let pole:ℤ:=A.secondPhiPoleDegree B
     let i:ℤ:=(D.n0+D.n1:ℕ)
     let a:ℤ:=(D.gj 2).natDegree
@@ -216,15 +206,15 @@ theorem collect62 {D:KerD45Data} {s:KerD45Syzygy D}
    (Finset.subset_union_right.trans (Finset.subset_union_right.trans Finset.subset_union_left))
   have ca:support62 (ext a)⊆set:=Finset.subset_union_right.trans
    (Finset.subset_union_right.trans (Finset.subset_union_right.trans Finset.subset_union_left))
-  have c₃:S₃⊆set:=Finset.subset_union_left.trans Finset.subset_union_right; have c₄:S₄⊆set:=Finset.subset_union_right.trans Finset.subset_union_right; have cd:support62 (ext den)⊆set:=Finset.subset_union_left.trans c₄; have cv:support62 v⊆set:=Finset.subset_union_left.trans (Finset.subset_union_right.trans c₄)
+  have c₃:S₃⊆set:=Finset.subset_union_left.trans Finset.subset_union_right;have c₄:S₄⊆set:=Finset.subset_union_right.trans Finset.subset_union_right;have cd:support62 (ext den)⊆set:=Finset.subset_union_left.trans c₄;have cv:support62 v⊆set:=Finset.subset_union_left.trans (Finset.subset_union_right.trans c₄)
   have crt:support62 (ext R)∪support62 (ext T)⊆set:=
    Finset.subset_union_left.trans (Finset.subset_union_right.trans (Finset.subset_union_right.trans c₄))
   have cw:support62 w⊆set:=
    Finset.subset_union_right.trans (Finset.subset_union_right.trans (Finset.subset_union_right.trans c₄))
-  have cr:support62 (ext R)⊆set:=Finset.subset_union_left.trans crt; have tsT:=sum_extension62 T Tn set (Finset.subset_union_right.trans crt); have rs:=sum_extension62 R Rn set cr; have ct:pΦ⊆set:=Finset.subset_union_left.trans (Finset.subset_union_left.trans c₃)
-  have cc:alphaThreeSites D⊆set:=Finset.subset_union_right.trans (Finset.subset_union_left.trans c₃); have co:orderOneSites D∪lead⊆set:=Finset.subset_union_left.trans (Finset.subset_union_right.trans c₃); have cl:support62 (ext A.layer.next)⊆set:=Finset.subset_union_right.trans (Finset.subset_union_right.trans c₃); have ks:=sum_extension62 k (native_determinant_nonzero s p q r p2 q2 r2) set ck
-  have us:=sum_extension62 u (native_shifted_quotient_nonzero s p0 q r q2 r2) set cu; have fs:=sum_extension62 B.next B.next_ne set cf; have ts:=sum_neg_ord_eq_denom_degree Φ set ct; have three:=sum_three_credit D cap set cc
-  have slots:=sum_allowance_le D set; have asum:=sum_extension62 a (nz62 _ D.g2_ne_zero) set ca
+  have cr:support62 (ext R)⊆set:=Finset.subset_union_left.trans crt;have tsT:=sum_extension62 T Tn set (Finset.subset_union_right.trans crt);have rs:=sum_extension62 R Rn set cr;have ct:pΦ⊆set:=Finset.subset_union_left.trans (Finset.subset_union_left.trans c₃)
+  have cc:alphaThreeSites D⊆set:=Finset.subset_union_right.trans (Finset.subset_union_left.trans c₃);have co:orderOneSites D∪lead⊆set:=Finset.subset_union_left.trans (Finset.subset_union_right.trans c₃);have cl:support62 (ext A.layer.next)⊆set:=Finset.subset_union_right.trans (Finset.subset_union_right.trans c₃);have ks:=sum_extension62 k (native_determinant_nonzero s p q r p2 q2 r2) set ck
+  have us:=sum_extension62 u (native_shifted_quotient_nonzero s p0 q r q2 r2) set cu;have fs:=sum_extension62 B.next B.next_ne set cf;have ts:=sum_neg_ord_eq_denom_degree Φ set ct;have three:=sum_three_credit D cap set cc
+  have slots:=sum_allowance_le D set;have asum:=sum_extension62 a (nz62 _ D.g2_ne_zero) set ca
   have asum':(∑ x∈set,ord x (ext a))=((D.gj 2).natDegree:ℤ):=by
    dsimp only[a] at asum
    rw[spatialDegree_algebraMap] at asum
@@ -241,7 +231,7 @@ theorem collect62 {D:KerD45Data} {s:KerD45Syzygy D}
    dsimp only[odd,a]
    rw[extended_polynomial_order];omega
   let b:=orderOneCredit D
-  have bs:(∑ x∈set,b x)=(D.n1:ℤ):=sum_one_credit D set (Finset.subset_union_left.trans co); have ls:=sum_extension62 A.layer.next A.layer.next_ne _ cl
+  have bs:(∑ x∈set,b x)=(D.n1:ℤ):=sum_one_credit D set (Finset.subset_union_left.trans co);have ls:=sum_extension62 A.layer.next A.layer.next_ne _ cl
   let pole (x:L):=((-ord x Φ).toNat:ℤ)
   have zs:(∑ x∈set,pole x)=((A.secondPhiPoleDegree B):ℤ):=by
    dsimp only[pole]
@@ -273,17 +263,14 @@ theorem collect62 {D:KerD45Data} {s:KerD45Syzygy D}
    obtain ⟨e,m,π₀,rw₀⟩:=site A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive x j
    rw[pn]
    exact charge62 rw₀ (prior A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive x j)
-  have cost:=Finset.sum_nonneg row; have form:=grade62_total c set val (fun x=> -ord x (ext u)) pole (fun x=> ord x (ext a))
+  have cost:=Finset.sum_nonneg row;have form:=grade62_total c set val (fun x=> -ord x (ext u)) pole (fun x=> ord x (ext a))
      (fun x=>ord x (ext B.next)) (fun x=>ord x (ext A.layer.next)) odd (squarePolarAllowance D) b
      (fun x=>ord x (ext den)) (fun x=>ord x (ext A.P)) (fun x=>ord x (ext R)) (alphaThreeCredit D)
      (fun x=>ord x (ext T)) (fun x=>ord x v) (fun x=>ord x w)
   rw[form,vs,Finset.sum_neg_distrib,us,zs,asum',fs,ls,osum,bs,ds,ps,rs,three,tsT,dv,dw] at cost
   exact grade62_raise _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ cost slots j.vc j.lc
-
 end
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.NativeAlphaData
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407ExteriorNative
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
@@ -350,46 +337,46 @@ theorem native_companion_bound6430 {D:KerD45Data}
   (qat:1000000*((D.W_F:ℤ)-5242874)+2231880*(D.n0:ℤ)+1115773*(D.n1:ℤ)-1113741*(D.n3:ℤ)-115585*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)<280647000000)
   (h26:((B6407H16Total.nativeExceptional D:ℤ)+3*(D.n3:ℤ)≤272093∧1789442784<((D.W_F:ℤ)-5242874)+3288*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+2770*((D.n0:ℤ)+(D.n1:ℤ))+66*(D.n3:ℤ)+2770*(B6407H16Total.nativeExceptional D:ℤ))∨1000000*((D.W_F:ℤ)-5242874)+2438450*(D.n0:ℤ)+1219161*(D.n1:ℤ)-1153087*(D.n3:ℤ)-81240*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)<291502000000)
   (cap: ∀ i,D.k i≤3)
-  (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+  (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0):
  296041*1000000≤1000000*((D.W_F:ℤ)-5242874)+2436490*(D.n0:ℤ)+1218181*(D.n1:ℤ)-
-   1087331*(D.n3:ℤ)-67688*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ) ∨
+   1087331*(D.n3:ℤ)-67688*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)∨
  298360*1000000≤1000000*((D.W_F:ℤ)-5242874)+2490636*(D.n0:ℤ)+1245221*(D.n1:ℤ)-
-   1108016*(D.n3:ℤ)-63613*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ) ∨
+   1108016*(D.n3:ℤ)-63613*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)∨
  277608*1000000≤1000000*((D.W_F:ℤ)-5242874)+2157363*(D.n0:ℤ)+1078506*(D.n1:ℤ)-
-   1072975*(D.n3:ℤ)-131578*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+63*(B6407H16Total.nativeExceptional D:ℤ) ∨
+   1072975*(D.n3:ℤ)-131578*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+63*(B6407H16Total.nativeExceptional D:ℤ)∨
  281528*1000000≤1000000*((D.W_F:ℤ)-5242874)+2244772*(D.n0:ℤ)+1122289*(D.n1:ℤ)-
-   1101832*(D.n3:ℤ)-109671*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+128*(B6407H16Total.nativeExceptional D:ℤ) ∨
+   1101832*(D.n3:ℤ)-109671*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+128*(B6407H16Total.nativeExceptional D:ℤ)∨
  282510*1000000≤1000000*((D.W_F:ℤ)-5242874)+2280921*(D.n0:ℤ)+1140374*(D.n1:ℤ)-
-   1126357*(D.n3:ℤ)-109203*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+126*(B6407H16Total.nativeExceptional D:ℤ) ∨
+   1126357*(D.n3:ℤ)-109203*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+126*(B6407H16Total.nativeExceptional D:ℤ)∨
  282677*1000000≤1000000*((D.W_F:ℤ)-5242874)+2284487*(D.n0:ℤ)+1142110*(D.n1:ℤ)-
-   1125920*(D.n3:ℤ)-108072*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+117*(B6407H16Total.nativeExceptional D:ℤ) ∨
+   1125920*(D.n3:ℤ)-108072*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+117*(B6407H16Total.nativeExceptional D:ℤ)∨
  284610*1000000≤1000000*((D.W_F:ℤ)-5242874)+2316888*(D.n0:ℤ)+1158323*(D.n1:ℤ)-
-   1124016*(D.n3:ℤ)-98910*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+129*(B6407H16Total.nativeExceptional D:ℤ) ∨
+   1124016*(D.n3:ℤ)-98910*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+129*(B6407H16Total.nativeExceptional D:ℤ)∨
  293570*1000000≤1000000*((D.W_F:ℤ)-5242874)+2460846*(D.n0:ℤ)+1230349*(D.n1:ℤ)-
-   1146553*(D.n3:ℤ)-75293*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+144*(B6407H16Total.nativeExceptional D:ℤ) ∨
+   1146553*(D.n3:ℤ)-75293*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+144*(B6407H16Total.nativeExceptional D:ℤ)∨
  282734*1000000≤1000000*((D.W_F:ℤ)-5242874)+2276421*(D.n0:ℤ)+1138094*(D.n1:ℤ)-
-   1113172*(D.n3:ℤ)-105408*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+125*(B6407H16Total.nativeExceptional D:ℤ) ∨
+   1113172*(D.n3:ℤ)-105408*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+125*(B6407H16Total.nativeExceptional D:ℤ)∨
  295018*1000000≤1000000*((D.W_F:ℤ)-5242874)+2478426*(D.n0:ℤ)+1239127*(D.n1:ℤ)-
-   1147673*(D.n3:ℤ)-72576*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+22780*(B6407H16Total.nativeExceptional D:ℤ) ∨
+   1147673*(D.n3:ℤ)-72576*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+22780*(B6407H16Total.nativeExceptional D:ℤ)∨
  292888*1000000≤1000000*((D.W_F:ℤ)-5242874)+2434298*(D.n0:ℤ)+1217079*(D.n1:ℤ)-
-   1122903*(D.n3:ℤ)-74742*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+31034*(B6407H16Total.nativeExceptional D:ℤ) ∨
+   1122903*(D.n3:ℤ)-74742*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+31034*(B6407H16Total.nativeExceptional D:ℤ)∨
  277306*1000000≤1000000*((D.W_F:ℤ)-5242874)+2137647*(D.n0:ℤ)+1068663*(D.n1:ℤ)-
-   1070781*(D.n3:ℤ)-129025*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+104*(B6407H16Total.nativeExceptional D:ℤ) ∨
+   1070781*(D.n3:ℤ)-129025*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+104*(B6407H16Total.nativeExceptional D:ℤ)∨
  298649*1000000≤1000000*((D.W_F:ℤ)-5242874)+2521551*(D.n0:ℤ)+1260696*(D.n1:ℤ)-
-   1162101*(D.n3:ℤ)-67279*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+146*(B6407H16Total.nativeExceptional D:ℤ) ∨
+   1162101*(D.n3:ℤ)-67279*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+146*(B6407H16Total.nativeExceptional D:ℤ)∨
  291088*1000000≤1000000*((D.W_F:ℤ)-5242874)+2409906*(D.n0:ℤ)+1204858*(D.n1:ℤ)-
-   1123419*(D.n3:ℤ)-78860*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+147*(B6407H16Total.nativeExceptional D:ℤ) ∨
+   1123419*(D.n3:ℤ)-78860*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+147*(B6407H16Total.nativeExceptional D:ℤ)∨
  287679*1000000≤1000000*((D.W_F:ℤ)-5242874)+2355789*(D.n0:ℤ)+1177788*(D.n1:ℤ)-
-   1116839*(D.n3:ℤ)-87874*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+139*(B6407H16Total.nativeExceptional D:ℤ) ∨
+   1116839*(D.n3:ℤ)-87874*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+139*(B6407H16Total.nativeExceptional D:ℤ)∨
  288293*1000000≤1000000*((D.W_F:ℤ)-5242874)+2350477*(D.n0:ℤ)+1175133*(D.n1:ℤ)-
-   1103560*(D.n3:ℤ)-85519*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+146*(B6407H16Total.nativeExceptional D:ℤ) ∨
+   1103560*(D.n3:ℤ)-85519*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+146*(B6407H16Total.nativeExceptional D:ℤ)∨
  293073*1000000≤1000000*((D.W_F:ℤ)-5242874)+2446384*(D.n0:ℤ)+1223102*(D.n1:ℤ)-
-   1143624*(D.n3:ℤ)-74742*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+147*(B6407H16Total.nativeExceptional D:ℤ) ∨
+   1143624*(D.n3:ℤ)-74742*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+147*(B6407H16Total.nativeExceptional D:ℤ)∨
  286909*1000000≤1000000*((D.W_F:ℤ)-5242874)+2325379*(D.n0:ℤ)+1162566*(D.n1:ℤ)-
-   1100485*(D.n3:ℤ)-89951*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+135*(B6407H16Total.nativeExceptional D:ℤ) ∨
+   1100485*(D.n3:ℤ)-89951*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+135*(B6407H16Total.nativeExceptional D:ℤ)∨
  292153*1000000≤1000000*((D.W_F:ℤ)-5242874)+2418879*(D.n0:ℤ)+1209322*(D.n1:ℤ)-
-   1118652*(D.n3:ℤ)-76475*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+30003*(B6407H16Total.nativeExceptional D:ℤ) ∨
+   1118652*(D.n3:ℤ)-76475*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+30003*(B6407H16Total.nativeExceptional D:ℤ)∨
  286722*1000000≤1000000*((D.W_F:ℤ)-5242874)+2336795*(D.n0:ℤ)+1168273*(D.n1:ℤ)-
    1114047*(D.n3:ℤ)-90374*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+119*(B6407H16Total.nativeExceptional D:ℤ):=by
  let t:ℤ:=(D.W_F:ℤ)-5242874
@@ -561,7 +548,6 @@ theorem native_companion_bound6430 {D:KerD45Data}
    simp only[one_mul]
    obtain ⟨aux,row⟩:=(total.2 Pzero).2.2
    have newCost:=plus.1 (cp.same.mpr Pzero)
-
    generalize c.route=tag at row newCost
    have fresh:=(row true).2
    have aux40:=(row true).1.1

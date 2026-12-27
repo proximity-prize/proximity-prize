@@ -15,32 +15,31 @@ private theorem flatSep63 (u:ℕ) (lo:512<u) (hi:u<3200)
  Function.Injective (fun z:Fin (1+1) × Fin (128+1) × Fin (0+1) × Fin (255+1) =>
    z.1.val*8192+z.2.1.val*u+z.2.2.1.val*0+z.2.2.2.val):=by
  have aux (i j i' j' x x' : ℕ) (li : i ≤ 1) (lxx : x ≤ 255) (lx : x' ≤ 255)
-     (h : i * 8192 + j * u + x = i' * 8192 + j' * u + x') (li' : i' ≤ 1) : j ≤ j' := by
+     (h : i*8192+j*u+x = i' * 8192+j' * u+x') (li' : i' ≤ 1) : j ≤ j':=by
    by_contra! neq
-   obtain ⟨v, hv⟩ := Nat.exists_eq_add_of_le neq.le
-   rw [hv, add_mul] at h
-   have sm : v ≤ 11 := by
+   obtain ⟨v,hv⟩:=Nat.exists_eq_add_of_le neq.le
+   rw [hv,add_mul] at h
+   have sm : v ≤ 11:=by
      by_contra! bad
-     have bound : 12 * 768 ≤ v * u := Nat.mul_le_mul bad (by omega)
+     have bound : 12*768 ≤ v*u:=Nat.mul_le_mul bad (by omega)
      omega
-   have big : 1 ≤ v := by omega
+   have big : 1 ≤ v:=by omega
    interval_cases v <;> omega
- rintro ⟨i, j, k, x⟩ ⟨i', j', k', x'⟩ eq
- simp only [Nat.mul_zero, add_zero] at eq
- have jj := aux _ _ _ _ _ _ (by omega) (by omega) (by omega) eq (by omega)
- have jj' := aux _ _ _ _ _ _ (by omega) (by omega) (by omega) eq.symm (by omega)
+ rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+ simp only [Nat.mul_zero,add_zero] at eq
+ have jj:=aux _ _ _ _ _ _ (by omega) (by omega) (by omega) eq (by omega)
+ have jj':=aux _ _ _ _ _ _ (by omega) (by omega) (by omega) eq.symm (by omega)
  rw [le_antisymm jj jj'] at eq
  ext <;> dsimp only <;> omega
-
 private def pivot71:Pole53.Certificate 6 2 high6:=
- ⟨[elt 16159883573197050522,elt 2523204786373641144],
-  [elt 2822645208414217044,elt 15326909119535608888],by decide,by decide,by decide +kernel,by decide +kernel⟩
+ ⟨[elt 0xe043707db814929a,elt 0x230439627b5dc3b8],
+  [elt 0x272c0cdcae7ce354,elt 0xd4b41ea3869d7438],by decide,by decide,by decide +kernel,by decide +kernel⟩
 local notation "emb" => (algebraMap BF64 K)
 local notation "Hi" => linear emb high6
 local notation "Lo" => linear emb low6
 theorem narrow71 (f:Frame S 256 8192 Hi Lo p) (sep:S.U.Separable) (hi:S.U.natDegree≤2304) :
- ∃ M:ℕ, Witness S M ∧ (2*M≤S.U.natDegree+8 ∨
-   (768≤S.U.natDegree ∧ S.e.natDegree=0 ∧ 256*M≤8768+129*S.U.natDegree)):=by
+ ∃ M:ℕ,Witness S M∧(2*M≤S.U.natDegree+8∨
+   (768≤S.U.natDegree∧S.e.natDegree=0∧256*M≤8768+129*S.U.natDegree)):=by
  have hd:(Hi).natDegree=8192:=linear_degree emb high6 13 degreeCheck67high6.1 degreeCheck67high6.2
  have top:S.U.natDegree=max (256*S.e.natDegree+128) (256*p.natDegree):=f.top
  by_cases ep:0<S.e.natDegree

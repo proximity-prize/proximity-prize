@@ -53,7 +53,7 @@ end
 section
 theorem path {I:Type} (w rank:I→ℕ) (r:I→ L[X]) (P:L[X]) (Q:L[X][X])
  (S:Finset I) (uniq:Set.InjOn rank S)
- (steps:∀ k∈S,let A:=S.filter fun i=>rank i<rank k;    Rows Q (r k) A.card (∑ i∈A,w i) (w k)∧(X:L[X])^(A.card+1)∣P-r k):
+ (steps:∀ k∈S,let A:=S.filter fun i=>rank i<rank k;Rows Q (r k) A.card (∑ i∈A,w i) (w k)∧(X:L[X])^(A.card+1)∣P-r k):
  Order Q P S.card (∑k∈S,w k):=by
  classical
  induction S using Finset.strongInductionOn
@@ -350,7 +350,7 @@ open Module
 variable {K:Type} [Field K] [Algebra K L] {b:Box}
 local notation "ι" => algebraMap K L
 theorem nonzero (K:Type) [Field K] [Algebra K L] {V:Type} {c:V→ L} (hc:c≠0):
- ∃f:L →ₗ[K] K, f ∘ c≠0:=by
+ ∃f:L →ₗ[K] K,f ∘ c≠0:=by
  obtain ⟨I,⟨B⟩⟩:=Basis.exists_basis K L
  by_contra! h
  apply hc
@@ -698,10 +698,10 @@ theorem gate [Fintype K] (q:ℕ) (hq:0<q)
  (size:q*b.T<Fintype.card K) (S:Finset K) (P:K→K[X])
  (hit:∀c:Col b→ L,Meets p c→tests c M.matrix→∀z∈S,
    sectionValue c (ι (z^q)) ((P z).map ι)=0):
- ∃Q:K[X][X][X],Q≠0∧Q.natDegree≤b.d ∧
-   (∀ j i,((Q.coeff j).coeff i).natDegree≤q*b.T) ∧
-   P64Caps.Weighted.weightedSupportDegree Q b.w≤b.W ∧
-   (∀z∈S,triEval Q z (P z)=0) ∧
+ ∃Q:K[X][X][X],Q≠0∧Q.natDegree≤b.d∧
+   (∀ j i,((Q.coeff j).coeff i).natDegree≤q*b.T)∧
+   P64Caps.Weighted.weightedSupportDegree Q b.w≤b.W∧
+   (∀z∈S,triEval Q z (P z)=0)∧
    (∀x a u:K,∀m:ℕ,(∃i,p i=Mark (ι x) (ι a) (ι u) m)→
      m≤lineOrd Q x (C a+X^q*C u)):=by
  obtain ⟨c,hc,ok,mo⟩:=solve p M sz

@@ -41,7 +41,7 @@ theorem Hard.bands52 (hard:f.Hard) (wide:f.Wider) (hs:S.Nonempty)
   obtain ⟨z,hz⟩:=hs
   rw[←st z hz]
   exact wide z hz
- have costs (z:K) (hz:z∈S): (f.a z).natDegree+r.l.natDegree≤k ∧
+ have costs (z:K) (hz:z∈S): (f.a z).natDegree+r.l.natDegree≤k∧
    (f.b z).natDegree≤k∧(f.c z).natDegree+r.l.natDegree≤4194300+k:=by
   obtain ⟨D,s,ha,hb,hc,hh,cap,_⟩:=(w z hz).2
   have v:=st z hz
@@ -75,8 +75,8 @@ variable {S:Finset K} {q:ℕ} (f:Family47 S q)
 theorem lower47 (hq:q=1∨q=2) (hs:100000001≤ S.card) (dep:f.Dependent)
   (hard:f.Hard) (wide:f.Wider) (choice:f.GHard47∨f.AbHard47)
   (stable49:∃den:ℕ,∀z∈S,(denominator (f.a z)).natDegree=den) :
-  ∃ U:Finset K,∃sub:U⊆S,100000000≤ U.card∧(f.restrict sub).Hard ∧
-    (f.restrict sub).Wider∧((f.restrict sub).GHard47∨(f.restrict sub).AbHard47) ∧
+  ∃ U:Finset K,∃sub:U⊆S,100000000≤ U.card∧(f.restrict sub).Hard∧
+    (f.restrict sub).Wider∧((f.restrict sub).GHard47∨(f.restrict sub).AbHard47)∧
     (f.restrict sub).Linear:=by
  rcases f.to_linear hq hs dep with aa|⟨U,sub,big,lin⟩
  ·obtain ⟨a⟩:=aa
@@ -151,7 +151,7 @@ variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
 section
 open B6407ScaledShearPullback (denominator)
 noncomputable def gterm47 (A:NativeAlphaData s p q R T)
-  (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q):ℤ :=
+  (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q):ℤ:=
    4*spatialDegree (ext A.terminalK)+4*(2*spatialDegree (ext (A.terminalD B))+
     spatialDegree (ext (A.terminalY B)))+spatialDegree (ext R)-
     5*spatialDegree (ext (planeMap (A.secondG B)))+
@@ -172,7 +172,7 @@ structure GRecord47 {D:KerD45Data} (s:KerD45Syzygy D) where
  joint:4*(((D.gj 2).natDegree:ℤ)-(denominator (D.gj 2)).natDegree)+
    6*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)+8*spatialDegree R+
    8*((D.n0:ℤ)+(D.n1:ℤ))+
-   12*((D.W_F:ℤ)-5242874+D.n0+D.n1)≤4194303+8*(D.n3:ℤ) ∨
+   12*((D.W_F:ℤ)-5242874+D.n0+D.n1)≤4194303+8*(D.n3:ℤ)∨
    8*((D.W_F:ℤ)-5242874+D.n0+D.n1)+
    6*(((D.gj 2).natDegree:ℤ)-(denominator (D.gj 2)).natDegree)+
    6*((D.n0:ℤ)+(D.n1:ℤ))+6*spatialDegree R+
@@ -219,16 +219,16 @@ theorem grecord47 (unpaid:GInput47 s):Nonempty (GRecord47 s):=by
    exact h
 end
 section
-noncomputable def den47 (a b G e:K[X]) :=
+noncomputable def den47 (a b G e:K[X]):=
   e^4*(a*b).derivative*Ndom^2+G^4*(a*b*Ndom).derivative
 noncomputable def qden47 (a b G e t:K[X]):=den47 a b G e^2*t^4
-noncomputable def qnum47 (a b G e H t m:K[X]) :=
+noncomputable def qnum47 (a b G e H t m:K[X]):=
   e^4*((C (Ndom.coeff 1))^2*a^4*G^8*H^4*m^4+
     (a*b).derivative*den47 a b G e*Ndom^2*t^4)
 noncomputable def j47 (A:NativeAlphaData s p q R T)
-  (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q) :=
+  (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q):=
   A.layer.next*(A.terminalCross B)^2
-theorem j_ne47 (data:A.TerminalData B r):j47 A B≠0 :=
+theorem j_ne47 (data:A.TerminalData B r):j47 A B≠0:=
  mul_ne_zero A.layer.next_ne (pow_ne_zero _ data.terminalCross_ne)
 theorem j_square47 (data:A.TerminalData B r) :
   (j47 A B)^2=(planeMap B.den)^4*(planeMap q)^2+
@@ -305,7 +305,7 @@ theorem qnum47_weight (data:A.TerminalData B r) (input:NativeInputs A r)
   (g:G=A.secondG B*P) (e0:e=B.den*P)
   (hl:H*l=Ndom) (tn:t≠0)
   (pm:planeMap (P*m)=planeMap (t*l)*data.direction) :
-  qden47 (D.gj 2) (D.gj 1) G e t≠0 ∧
+  qden47 (D.gj 2) (D.gj 1) G e t≠0∧
    ext (planeMap (qnum47 (D.gj 2) (D.gj 1) G e H t m))=
     (rho data)^4*ext (planeMap (qden47 (D.gj 2) (D.gj 1) G e t)):=by
  have dn:Ndom≠0:=by
@@ -349,7 +349,7 @@ theorem g_local_pos {k u w i g h v:ℤ}
   (ui:0 ≤ i) (ku : -i≤k) (un:0≤u)
   (wu:w≤2*u+i) (so:w+4*v-3*i≤2*k)
   (vn:0≤v) (iv:i+v≤1) (gp:0<g)
-  (mn:min (4*(2*g-w-u)) (4*g-2*(u+i))  ≤  4*h)
+  (mn:min (4*(2*g-w-u)) (4*g-2*(u+i)) ≤ 4*h)
   (eq:0< h → k=u-w) :
   max v (2*u-w+2*i-4*v)≤4*k+4*u-w-4*g+10*i-4*v+4*max 0 h:=by
  apply max_le <;> omega
@@ -411,7 +411,7 @@ theorem g_local_error (data:A.TerminalData B r) (x:L)
 end
 section
 noncomputable def fee47 (A:NativeAlphaData s p q R T)
-  (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q) (x:L):ℤ :=
+  (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q) (x:L):ℤ:=
    4*ord x (ext A.terminalK)+4*(2*ord x (ext (A.terminalD B))+
     ord x (ext (A.terminalY B)))+ord x (ext R)-
     5*ord x (ext (planeMap (A.secondG B)))+
@@ -493,9 +493,9 @@ theorem g_cost_inside (data:A.TerminalData B r) (input:NativeInputs A r) (x:L)
  omega
 end
 section
-noncomputable def score47 (G:K[X]) (P:EL) (x:L):ℤ :=
+noncomputable def score47 (G:K[X]) (P:EL) (x:L):ℤ:=
   if ord x (ext (planeMap G))=0 then -|ord x P| else max 0 (ord x (P+1))
-def Profit47 (G:K[X]) (P:EL):Prop :=
+def Profit47 (G:K[X]) (P:EL):Prop:=
  P≠0∧(P+1≠0 → ∃ A:Finset L,∀ S:Finset L,A⊆S → 0 < ∑ x∈S,score47 G P x)
 theorem g_score47 (data:A.TerminalData B r) (input:NativeInputs A r)
   (var:gterm47 A B<4*(D.n3:ℤ)+max (D.n3:ℤ) (total71 A B)) :
@@ -629,11 +629,9 @@ noncomputable section
 namespace Span47
 variable {f} (s:f.Span47)
 section
--- The low-site factor in the second branch is squarefree. A square
--- relation can pay for one copy of this factor using E.
 def DegreeGap67 (a b l A:K[X]):Prop:=
- (¬ A^3∣a*b*l^3) ∨
- a.natDegree+b.natDegree+2*l.natDegree<3*A.natDegree ∨
+ (¬ A^3∣a*b*l^3)∨
+ a.natDegree+b.natDegree+2*l.natDegree<3*A.natDegree∨
  ∃E:K[X],E≠0∧l∣b*E∧a.natDegree+b.natDegree+l.natDegree+E.natDegree<3*A.natDegree
 structure Mass60:Prop where
  dd:s.D.natDegree+4*(2097152-f.H.natDegree)≤1368400
@@ -751,7 +749,7 @@ theorem msg_bound (t B H N y h zz:K[X])
   (hd:2001666≤ H.natDegree) (hu:H.natDegree≤2097152)
   (nd:N.natDegree+2*(2097152-H.natDegree)≤1732774) (zd:zz.natDegree+(2097152-H.natDegree)≤3509900)
   (zflat:zz.derivative=0) :
-  ∃R:K[X],R.derivative=0∧H^2*R=t^2*zz+(H*B*t*N).derivative∧t∣R+t.derivative*B*h ∧
+  ∃R:K[X],R.derivative=0∧H^2*R=t^2*zz+(H*B*t*N).derivative∧t∣R+t.derivative*B*h∧
    (R≠0 → R.natDegree+(2097152-H.natDegree)+147≤ t.natDegree):=by
  obtain ⟨P,ep⟩:=m1
  have hn:H≠0:=by intro k;rw[k,natDegree_zero] at hd;omega
@@ -811,7 +809,7 @@ theorem coeff_dvd (z:K) (hz:z∈S) :
  rw[Mz,eq,delta_row _ _ _ _ _ _ g.mh]
  linear_combination g.t.derivative^2*r.l*e
 theorem coeff_square (z:K) (hz:z∈S) :
-  ∃R:K[X],R.derivative=0∧f.H^2*R=g.t^2*r.M1 z+(f.H*f.b z*g.t*g.nz z).derivative ∧
+  ∃R:K[X],R.derivative=0∧f.H^2*R=g.t^2*r.M1 z+(f.H*f.b z*g.t*g.nz z).derivative∧
     f.a z*f.b z*g.Mz r z=r.l*R^2:=by
  obtain ⟨R,rf,main,⟨j,je⟩,rd⟩:=msg_bound g.t (f.b z) f.H (g.nz z) (f.msg z) (g.hz z)
   (r.M1 z) (r.m1 z hz) rfl g.tt60 (f.bd z hz) f.hd f.hu (g.nd z) (r.tight54 z hz).2.1 (r.flat1 z hz)
@@ -843,7 +841,7 @@ theorem coeff_square (z:K) (hz:z∈S) :
     rw[natDegree_pow] at b
     have:=rl60 r
     omega
-  have e:f.a z*f.b z*g.Mz r z+r.l*R^2=0 :=
+  have e:f.a z*f.b z*g.Mz r z+r.l*R^2=0:=
    Classical.byContradiction fun n => (not_lt.mpr (natDegree_le_of_dvd dvd n)) low
   exact (eq_neg_of_add_eq_zero_left e).trans (CharTwo.neg_eq _)
  ·have mn:g.Mz r z=0:=by by_contra n;have:=g.md r z n;have:=r.ld;omega

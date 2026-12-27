@@ -15,9 +15,6 @@ local notation "E" => Ext L
 local notation "ι" => emb L
 variable {I:Type} {h H B:L[X][X]} {e d:ℕ} {P Q:I→ L[X]}
   {a p k M:I→ℕ} {w c u b g:ℕ} {z:ℝ} {x:L}
-/-- The same projected mass has total contact at most four at the
-    marked point and marked unit mass at most five sixths.  At order
-    one of the denominator the degree of B bounds the unmarked mass. -/
 theorem thinOne67 [Infinite L] [Fintype I] [Nonempty I]
  (r:Repair h B e P Q a p 4 (2*1) 0 0) (he:e=14) (fan:fan54 P Q p 5):
  scope60 h B e P Q a p 1≤17:=by
@@ -45,7 +42,6 @@ theorem thinOne67 [Infinite L] [Fintype I] [Nonempty I]
  unfold scope60
  norm_num [zFlex60,etaFlex60,recovery60,M] at q aw vol ⊢
  linarith only [ar,aw,ut,uo,vol,q,tn]
-
 theorem thin60 [Infinite L] [Fintype I] [Nonempty I] (r:Repair h B e P Q a p 4 (2*g) 0 0)
  (lo:13≤e) (he:e≤15) (le:g≤1) (fan:fan54 P Q p 5):
  scope60 h B e P Q a p g≤(if e=13 then 16 else if e=14 then 17 else 18):=by
@@ -184,7 +180,7 @@ theorem Bench.quote60 [Infinite L] {I:Type} [Fintype I] [Nonempty I]
   (b0:X∣A₂) (h0:X∣h.eval (C x))
   (fd:f.natDegree≤5) (fp:0<d₀→f.map (evalRingHom 0)≠0) (rk:X^(2*g)∣r)
   (y:I→ FractionRing L[X]) (ye:∀i,φ (Q i)*y i=φ (P i))
-  (peak:Prop) (test:¬peak→¬B6407Prefix.OrdinaryOrder (f.comp (C (C x)+X)) 5 ∨
+  (peak:Prop) (test:¬peak→¬B6407Prefix.OrdinaryOrder (f.comp (C (C x)+X)) 5∨
     ¬B6407Prefix.OrdinaryOrder (h.comp (C (C x)+X)) 5)
   (third:d₀=3→¬B6407Prefix.OrdinaryOrder (f.comp (C (C x)+X)) 5)
   (slo:∀i,V(y i) f=V(y i) h*d.d1 (y i))

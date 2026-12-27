@@ -226,7 +226,7 @@ theorem off_dvd (f:Twin S):loc (off S)∣f.E:=by
  have n:f.H^2+Ndom*f.J^2 ≠0:=f.Hsq ▸ al
  have b:At4 i x f.H 1:=by
   exact (((Fourth47.a4 i x (loc (off S))).pow 2).mul (a40 i x _)).weaken (by omega)
- have c:At4 i x (Ndom*f.J^2) 1 :=
+ have c:At4 i x (Ndom*f.J^2) 1:=
   ((Fourth47.a4 i x Ndom).mul (a40 i x _)).weaken (by omega)
  have r:=(((b.pow 2).weaken (by norm_num:(1:ℤ)≤(2:ℕ)*(1:ℤ))).add c) n
  rw[vmul i x nn f.en,vmul i x (C_ne_zero.mpr f.mn) D.g2_ne_zero,vconst] at l
@@ -254,12 +254,12 @@ theorem nativePlane51 (D:KerD45Data):Plane51 D.f1 D.f0:=by
   by_cases hj:5< j
   ·rw[coeff_eq_zero_of_natDegree_lt (D.f0_natDegree_le.trans_lt hj),derivative_zero]
   interval_cases j
-  ·have eq:=D.f0_coeff_even 0; norm_num at eq; rw[eq,derivative_comp_square]
-  ·have eq:=D.f0_coeff_odd 0; norm_num at eq; rw[eq,derivative_comp_square]
-  ·have eq:=D.f0_coeff_even 1; norm_num at eq; rw[eq,derivative_comp_square]
-  ·have eq:=D.f0_coeff_odd 1; norm_num at eq; rw[eq,derivative_comp_square]
-  ·have eq:=D.f0_coeff_even 2; norm_num at eq; rw[eq,derivative_comp_square]
-  ·have eq:=D.f0_coeff_odd 2; norm_num at eq; rw[eq,derivative_comp_square]
+  ·have eq:=D.f0_coeff_even 0;norm_num at eq;rw[eq,derivative_comp_square]
+  ·have eq:=D.f0_coeff_odd 0;norm_num at eq;rw[eq,derivative_comp_square]
+  ·have eq:=D.f0_coeff_even 1;norm_num at eq;rw[eq,derivative_comp_square]
+  ·have eq:=D.f0_coeff_odd 1;norm_num at eq;rw[eq,derivative_comp_square]
+  ·have eq:=D.f0_coeff_even 2;norm_num at eq;rw[eq,derivative_comp_square]
+  ·have eq:=D.f0_coeff_odd 2;norm_num at eq;rw[eq,derivative_comp_square]
 local notation "φ" => algebraMap K[X] RatK
 local notation "V("y")" => eval₂RingHom φ y
 end

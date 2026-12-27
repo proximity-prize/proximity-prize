@@ -46,7 +46,7 @@ theorem NativeAlphaData.TerminalData.ordinary_S_order {D:KerD45Data} {s:KerD45Sy
   (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
   (cap: ∀ i,D.k i≤3)
-  (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+  (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x:L):
   -3*squarePolarAllowance D x≤ ord x (ext data.S):=by
  let a:=ext (planeMap (D.gj 2))
@@ -240,7 +240,7 @@ theorem alpha_leading_payer_order (x:F) {a p q v g R gamma f Q:E}
   (div_ne_zero (mul_ne_zero (mul_ne_zero γn an) Rn) (mul_ne_zero fn gn)) Qn
  let d:=(max 0 (ord x q-(m+1)/2-ord x a)+1)/2
  have d0:0≤ d:=by unfold d;have h:=le_max_left (0:ℤ) (ord x q-(m+1)/2-ord x a);omega
- have left:rationalOdd (a*v)=0 ∨ -d≤ ord x (rationalOdd (a*v)):=by
+ have left:rationalOdd (a*v)=0∨-d≤ ord x (rationalOdd (a*v)):=by
   have reg:rationalDerivative (a*v)=0∨2*(0:ℤ)≤ ord x (rationalDerivative (a*v)):=by simpa using aD
   exact (odd_contact x (a*v) 0 reg).imp_right (by omega)
  have pi:p=0∨(m+1)/2≤ ord x p:=pOrd.imp_right (by omega)
@@ -273,9 +273,9 @@ theorem alpha_deep_payer_orders (x:F) {a b p q v M g R gamma f P Q:E}
   (pOrd:p=0∨(m+1)/2+(e-i)≤ ord x p)
   (bD:rationalDerivative (b*v)=0∨2*(e-i)≤ ord x (rationalDerivative (b*v)))
   (aD:rationalDerivative (a*v)=0∨0≤ ord x (rationalDerivative (a*v))):
-  2*ord x R=ord x q-m-i-ord x a ∧
+  2*ord x R=ord x q-m-i-ord x a∧
    ord x g-i-ord x R-
-    (max 0 (ord x q-(m+1)/2-(ord x b-e)-i)+1)/2≤ ord x P ∧
+    (max 0 (ord x q-(m+1)/2-(ord x b-e)-i)+1)/2≤ ord x P∧
    ord x f+ord x g-ord x a-ord x R-
     (max 0 (ord x q-(m+1)/2-ord x a)+1)/2≤ ord x Q:=by
  have dominates:p=0∨ord x q+ord x v< ord x p:=pOrd.imp_right (by rw[vOrd];omega)
@@ -369,7 +369,7 @@ theorem NativeAlphaData.TerminalData.S_order_lower {D:KerD45Data} {s:KerD45Syzyg
   (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
   (cap: ∀ i,D.k i≤3)
-  (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+  (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x:L):
   4*alphaThreeCredit D x-3*squarePolarAllowance D x+orderOneCredit D x≤ ord x (ext data.S):=by
  have lower:=data.ordinary_S_order A B p0 bn qn p2 q2 r2 Tn norm cap primitive x
@@ -411,7 +411,7 @@ theorem NativeAlphaData.TerminalData.S_degree_lower {D:KerD45Data} {s:KerD45Syzy
   (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
   (cap: ∀ i,D.k i≤3)
-  (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+  (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0):
   4*(D.n3:ℤ)-2*(D.n1:ℤ)-3*(D.n0:ℤ)≤ spatialDegree data.S:=by
  classical
@@ -511,7 +511,7 @@ theorem one_determinant48 {D:KerD45Data} (s:KerD45Syzygy D)
   (x:L) (y:K) (e m:ℤ)
   (me:ord x (ext (planeMap Ndom))=e) (m0:0≤ m)
   (mq:m≤2*ord x (ext (planeMap q)))
-  (positive:0 < m→ext (planeValue s+planeMap (C y))≠0 ∧
+  (positive:0 < m→ext (planeValue s+planeMap (C y))≠0∧
    ord x (ext (planeValue s+planeMap (C y)))=e-squarePolarAllowance D x-m)
   (b:orderOneCredit D x=1) (cond:ord x (ext (planeMap (D.gj 2)))=0∨0< m):
   m+1≤ord x (ext (nativeDeterminantValue p q r))-4*alphaThreeCredit D x+
@@ -533,7 +533,7 @@ theorem one_determinant48 {D:KerD45Data} (s:KerD45Syzygy D)
  let z:=C (D.y j)
  let P:=ext (planeMap (p+q*z))
  let J:=ext (planeMap (r+q*z^2))
- have both:(P=0∨m+1≤2*ord x P) ∧
+ have both:(P=0∨m+1≤2*ord x P)∧
    (J=0∨m+1≤ ord x (ext (planeMap q))+ord x J):=by
   by_cases hm:0< m
   ·obtain ⟨vn,vo⟩:=positive hm

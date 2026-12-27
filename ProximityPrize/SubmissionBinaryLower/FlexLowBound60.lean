@@ -20,7 +20,7 @@ theorem fanTermLow66
   (cc:X^2∣h.eval (C x)) (small:¬(X∣b∧X^3∣h.eval (C x)))
   (fe:(f.comp (C (C x)+X)).coeff 1=((h.comp (C (C x)+X)).coeff 0).derivative)
   (fd:f.natDegree≤5) (hd:h.natDegree≤4):
-  ∃G:BiPoly L,G.natDegree≤5∧(∃k,¬X^3∣G.coeff k) ∧
+  ∃G:BiPoly L,G.natDegree≤5∧(∃k,¬X^3∣G.coeff k)∧
     (∀i:ℕ,3< i→X^3∣G.coeff i)∧
     G=(f.comp (C (C x)+X)).comp (C X*X)+X*(h.comp (C (C x)+X)).comp (C X*X)∧∀v y:E,y=φ (C x)+φ X*v→V(v) G=V(y) f+v*V(y) h:=by
  let R:=C (C x)+(X:BiPoly L)
@@ -144,7 +144,6 @@ theorem degreeDrop66 {L:Type} [Field L] {p:L[X]} (nz:p≠0)
   rw[hq,natDegree_mul (X_sub_C_ne_zero _) qn,natDegree_X_sub_C] at deg
   omega
  exact (Finset.card_le_card sub).trans ((Multiset.toFinset_card_le _).trans ((card_roots' _).trans qd))
-
 theorem derivativeHigh66 {v y:E}
  (src:h=C a*X^4+C b*X^2+C c) (cc:X^2∣h.eval (C x))
  (fe:(f.comp (C (C x)+X)).coeff 1=((h.comp (C (C x)+X)).coeff 0).derivative)
@@ -187,7 +186,6 @@ theorem derivativeHigh66 {v y:E}
  simpa only [derivative_add,derivative_mul,derivative_comp,derivative_C,derivative_X,hy,
    zero_mul,one_mul,zero_add,add_zero,mul_zero,zero_comp,comp_zero,coe_eval₂RingHom,
    eval₂_add,eval₂_mul,eval₂_C,eval₂_X,eval₂_one,mul_one,eval₂_comp,yv] using hs
-
 include N in
 theorem slopeFanLow66 {I:Type} {P Q:I→ L[X]} {p:I→ℕ} {y:I→ E}
   (src:h=C a*X^4+C b*X^2+C c) (cc:X^2∣h.eval (C x))
@@ -227,7 +225,6 @@ theorem slopeFanLow66 {I:Type} {P Q:I→ L[X]} {p:I→ℕ} {y:I→ E}
   rw[coeff_map,coe_evalRingHom,←coeff_zero_eq_eval_zero,←X_dvd_iff]
   apply (mul_dvd_mul_iff_left (pow_ne_zero j (X_ne_zero (R:=L)))).mp
   rw[←coeff_C_mul,←fac,←pow_succ]
-  -- All high powers of the slope carry at least three factors of X.
   exact dvd_trans (pow_dvd_pow X (show j+1≤3 by omega)) (ge.1 i hi)
  have root (i:I) (ip:p i=1):
    (R i).eval 0/(Q i).eval 0∈(T.map (evalRingHom 0)).roots.toFinset:=by
@@ -314,7 +311,6 @@ theorem slopeFanLow60 {I:Type} {P Q:I→ L[X]} {p:I→ℕ} {y:I→ E}
   rw[coeff_map,coe_evalRingHom,←coeff_zero_eq_eval_zero,←X_dvd_iff]
   apply (mul_dvd_mul_iff_left (pow_ne_zero j (X_ne_zero (R:=L)))).mp
   rw[←coeff_C_mul,←fac,←pow_succ]
-  -- All high powers of the slope carry at least three factors of X.
   exact dvd_trans (pow_dvd_pow X (show j+1≤3 by omega)) (ge.1 i hi)
  refine ⟨(T.map (evalRingHom 0)).roots.toFinset,(Multiset.toFinset_card_le _).trans
     ((card_roots' _).trans deg),fun i=>(R i).eval 0/(Q i).eval 0,?_,?_⟩
@@ -402,7 +398,6 @@ theorem lowPositive60 {e g:ℕ} {S D R T H U:ℝ}
   ·have r:=bd (233/250*g)
    norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r gv ⊢
    linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn]
-
 end
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end

@@ -21,7 +21,6 @@ private theorem triple70 (x y z:E) (hn:x+y+z≠0):
  by_cases c:x+y=0
  ·rw[c,zero_add];exact le_max_right _ _
  exact (spatialDegree_add_le hn).trans (max_le_max (spatialDegree_add_le c) le_rfl)
-
 namespace Data
 variable (d:Data)
 theorem derivative_top {b g:E} (bg:d.Q^2=d.lam*b+planeMap Ndom*d.o^2)
@@ -57,7 +56,6 @@ theorem derivative_top {b g:E} (bg:d.Q^2=d.lam*b+planeMap Ndom*d.o^2)
  rw[hd] at db
  clear * - db hh ls
  omega
-
 theorem half_top72 {b g:E} (bg:d.Q^2=d.lam*b+planeMap Ndom*d.o^2)
    (bn:b≠0) (dn:d.den≠0) (nn:d.num=0) (gl:g^2=d.lam)
    {y₀:E} (ys:d.root*d.o=y₀^2) (z:rationalDerivative y₀≠0):
@@ -102,7 +100,6 @@ theorem half_top72 {b g:E} (bg:d.Q^2=d.lam*b+planeMap Ndom*d.o^2)
  rw[hd] at db
  clear * - db hh ls ss
  omega
-
 theorem nlim (nn:d.num=0):
    2*spatialDegree d.o+4*spatialDegree d.V=2*spatialDegree d.a+6*spatialDegree d.P:=by
  unfold num at nn
@@ -115,7 +112,6 @@ theorem nlim (nn:d.num=0):
   spatialDegree_pow d.vn,spatialDegree_mul (mul_ne_zero d.ln (pow_ne_zero _ d.an)) (pow_ne_zero _ d.pn),
   spatialDegree_mul d.ln (pow_ne_zero _ d.an),spatialDegree_pow d.an,spatialDegree_pow d.pn,d.ld] at z
  norm_num at z;exact z
-
 theorem nup (nn:d.num≠0):
    spatialDegree d.num≤max (2*spatialDegree d.o+4*spatialDegree d.V)
      (2*spatialDegree d.a+6*spatialDegree d.P):=by
@@ -126,9 +122,8 @@ theorem nup (nn:d.num≠0):
   spatialDegree_mul d.ln (pow_ne_zero _ d.an),spatialDegree_pow d.an,spatialDegree_pow d.pn,d.ld] at z
  norm_num only[Nat.cast_ofNat,zero_add] at z
  exact z
-
 theorem dbig (h:2*spatialDegree d.P<spatialDegree d.o+2*spatialDegree d.R+spatialDegree d.V):
-   d.den≠0 ∧ spatialDegree d.den=spatialDegree d.o+2*spatialDegree d.R+spatialDegree d.V:=by
+   d.den≠0∧spatialDegree d.den=spatialDegree d.o+2*spatialDegree d.R+spatialDegree d.V:=by
  have he:spatialDegree (d.o*d.R^2*d.V)=spatialDegree d.o+2*spatialDegree d.R+spatialDegree d.V:=by
   rw[spatialDegree_mul (mul_ne_zero d.onz (pow_ne_zero _ d.rn)) d.vn,
     spatialDegree_mul d.onz (pow_ne_zero _ d.rn),spatialDegree_pow d.rn]
@@ -143,22 +138,21 @@ def Bound (a o k u r t l i b z j:ℤ):Prop:=
  let dd:=o+2*r+v
  let x:=2*o+4*v
  let y:=2*a+6*p
- dd≤2*p ∨
-  dd≤max x y+v-2*i+16*l-16*j ∨
-  (x=y ∧ z≤p+4*l ∧
-   ((3*i-2*(a-i)-2*(p+3*l)-2*(2*v+8*l+a-i)-6*(l-i)≤r ∨
+ dd≤2*p∨
+  dd≤max x y+v-2*i+16*l-16*j∨
+  (x=y∧z≤p+4*l∧
+   ((3*i-2*(a-i)-2*(p+3*l)-2*(2*v+8*l+a-i)-6*(l-i)≤r∨
     8*(2*i-(a-i)-(p+3*l)-(2*v+8*l+a-i)-4*(l-i))-4*o ≤
-       max (max (b+2*o) (15+4*o)) (2*(a+v-p))) ∨
+       max (max (b+2*o) (15+4*o)) (2*(a+v-p)))∨
     2*(4*i-(a-i)-2*(p+3*l)-(2*v+8*l+a-i))≤
      max (max (b+2*o) (7+4*o)) (2*(a+v-p))))
-
 namespace Data
 variable (d:Data)
 theorem global_bound (D:KerD45Data) (ad:d.a=planeMap (D.gj 2))
    (sites:∀x:L,Site d x (orderOneCredit D x) (squarePolarAllowance D x))
    (cap:∀i,D.k i≤3)
-   (credits:∀x:L,threeSiteIndicator D x=0 ∨ threeSiteIndicator D x=1 ∧
-     4-3*squarePolarAllowance D x≤atX x d.k ∧ 4-3*squarePolarAllowance D x≤atX x d.P ∧
+   (credits:∀x:L,threeSiteIndicator D x=0∨threeSiteIndicator D x=1∧
+     4-3*squarePolarAllowance D x≤atX x d.k∧4-3*squarePolarAllowance D x≤atX x d.P∧
      4≤atX x d.V+max 0 (-(atX x d.a+2*atX x d.R)))
    {b g:E} (bg:d.Q^2=d.lam*b+planeMap Ndom*d.o^2)
    (bn:b≠0) (gl:g^2=d.lam):
@@ -249,5 +243,4 @@ theorem global_bound (D:KerD45Data) (ad:d.a=planeMap (D.gj 2))
  rw[d.cancel,spatialDegree_mul hn dn,hd] at top
  linarith only[ch,ol,top]
 end Data
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Flat70

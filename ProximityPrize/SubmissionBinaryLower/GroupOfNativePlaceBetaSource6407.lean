@@ -20,8 +20,8 @@ private theorem gj_product_derivative (D:KerD45Data) (i j:Fin 3):
  linear_combination CharTwo.add_self_eq_zero (X*(D.Bj i).comp (X^2)*(D.Bj j).comp (X^2))
 theorem native_Wronskians {D:KerD45Data} (S:KerD45Syzygy D):
   let δ:=S.p.comp (X^2)
-  (D.gj 2*D.gj 1).derivative=δ*S.M21.comp (X^2) ∧
-  (D.gj 2*D.gj 0).derivative=δ*S.M20.comp (X^2) ∧
+  (D.gj 2*D.gj 1).derivative=δ*S.M21.comp (X^2)∧
+  (D.gj 2*D.gj 0).derivative=δ*S.M20.comp (X^2)∧
   (D.gj 1*D.gj 0).derivative=δ*S.M10.comp (X^2):=by
  dsimp only
  refine ⟨?_,?_,?_⟩
@@ -201,7 +201,7 @@ theorem native_P0_zero_of_middle_zero {D:KerD45Data} (S:KerD45Syzygy D) (bz:D.gj
  simp only[native_P0_comp S,m21,m10,zero_comp,mul_zero,add_zero]
 theorem native_wronskian_square_roots {D:KerD45Data} (bn:D.gj 1≠0)
   (gate:D.W_F+1-5*wY+2*(D.n0+D.n1)<520856):
-  ∃ p q r:K[X],q≠0∧p^2=(D.gj 2*D.gj 0).derivative ∧
+  ∃ p q r:K[X],q≠0∧p^2=(D.gj 2*D.gj 0).derivative∧
    q^2=(D.gj 2*D.gj 1).derivative∧r^2=(D.gj 1*D.gj 0).derivative:=by
  have square (A:K[X]): ∃ Q:K[X],A.derivative=Q^2:=
   (derivative_eq_zero_iff_sq _).mp (derivative_twice_zero A)
@@ -228,12 +228,12 @@ theorem native_beta_source_polynomials {D:KerD45Data} (bn:D.gj 1≠0)
   (nonsquare:rationalDerivative (nativeBetaCoefficient D)≠0)
   (L:E) (ratio:L^2=planeMap q/rationalOdd (nativeBetaCoefficient D))
   (flat:rationalDerivative L=0):
-  ∃ d e Mn:K[X],d≠0∧e≠0∧IsCoprime d e∧L=(planeMap d/planeMap e)^2 ∧
-   Mn=Ndom*e^8+d^8∧Mn.derivative=C (Ndom.coeff 1)*e^8∧Squarefree Mn ∧
-   d.natDegree=262144+e.natDegree∧8*e.natDegree+1≤ Mn.natDegree ∧
+  ∃ d e Mn:K[X],d≠0∧e≠0∧IsCoprime d e∧L=(planeMap d/planeMap e)^2∧
+   Mn=Ndom*e^8+d^8∧Mn.derivative=C (Ndom.coeff 1)*e^8∧Squarefree Mn∧
+   d.natDegree=262144+e.natDegree∧8*e.natDegree+1≤ Mn.natDegree∧
    let f₁:=rationalOdd (nativeBetaCoefficient D)/(planeMap e)^4
-   planeMap q=f₁*(planeMap d)^4 ∧
-    planeMap (C (Ndom.coeff 1))*nativeBetaCoefficient D=f₁^2*planeMap Mn ∧
+   planeMap q=f₁*(planeMap d)^4∧
+    planeMap (C (Ndom.coeff 1))*nativeBetaCoefficient D=f₁^2*planeMap Mn∧
     (q.natDegree:ℤ)=1048576+spatialDegree f₁+4*e.natDegree:=by
  let f:=nativeBetaCoefficient D
  let O:=rationalOdd f

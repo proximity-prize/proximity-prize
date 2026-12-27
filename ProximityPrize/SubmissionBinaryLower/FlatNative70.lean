@@ -20,12 +20,10 @@ local notation "ext" => (extend jK)
 theorem odd_regular70 {D:KerD45Data} (bn:D.gj 1≠0)
    (On:rationalOdd (nativeBetaCoefficient D)≠0)
    (od:rationalDerivative (rationalOdd (nativeBetaCoefficient D))=0)
-   (x:L):0≤ord x (ext (rationalOdd (nativeBetaCoefficient D))) ∧
+   (x:L):0≤ord x (ext (rationalOdd (nativeBetaCoefficient D)))∧
     ord x (ext (planeMap (D.gj 2)))≤2*ord x (ext (rationalOdd (nativeBetaCoefficient D)))+2:=by
  have cn:=nz _ (mul_ne_zero D.g2_ne_zero bn)
  have bn':nativeBetaCoefficient D≠0:=div_ne_zero cn Mn
- -- The locator has only simple zeros. Differentiation can remove
- -- one further copy of a zero of the leading coefficient.
  have ha:=extended_polynomial_order x (D.gj 2)
  have low:ord x (ext (planeMap (D.gj 2)))-1≤ord x (ext (nativeBetaCoefficient D)):=by
   rw[nativeBetaCoefficient,map_div₀,ord_div x (en70 cn) (en70 Mn),
@@ -50,7 +48,7 @@ theorem native_bound70 {D:KerD45Data}
   (R T:E) (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
   (cap:∀i,D.k i≤3) (Rn:R≠0)
-  (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+  (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) :
   Bound ((D.gj 2).natDegree) (spatialDegree (rationalOdd (nativeBetaCoefficient D)))
     (spatialDegree (nativeDeterminantValue p q r)) (spatialDegree (nativeShiftedQuotient s q r))
@@ -96,9 +94,9 @@ theorem native_bound70 {D:KerD45Data}
  have gl:(planeMap (C γ)^2)^2=lam:=by
   unfold lam
   rw[←γ4,map_pow,map_pow];ring
- have sites (x:L):Data.Site d x (orderOneCredit D x) (squarePolarAllowance D x) ∧
-    (threeSiteIndicator D x=0 ∨ threeSiteIndicator D x=1 ∧
-     4-3*squarePolarAllowance D x≤Data.atX x d.k ∧ 4-3*squarePolarAllowance D x≤Data.atX x d.P ∧
+ have sites (x:L):Data.Site d x (orderOneCredit D x) (squarePolarAllowance D x)∧
+    (threeSiteIndicator D x=0∨threeSiteIndicator D x=1∧
+     4-3*squarePolarAllowance D x≤Data.atX x d.k∧4-3*squarePolarAllowance D x≤Data.atX x d.P∧
      4≤Data.atX x d.V+max 0 (-(Data.atX x d.a+2*Data.atX x d.R))):=by
   let i:=orderOneCredit D x
   let l:=squarePolarAllowance D x
@@ -127,7 +125,7 @@ theorem native_bound70 {D:KerD45Data}
   have hq:0≤ord x (ext Q):=by unfold Q;rw[extended_polynomial_order];positivity
   have th:0≤threeSiteIndicator D x:=by unfold threeSiteIndicator;split<;>omega
   have ek:Zk%2=0:=even70 x kn kd'
-  have one (h:i=1):1≤2*Zk+2*U+8+A ∧ (A=1→ Zk+U= -4→ Zk= -2):=by
+  have one (h:i=1):1≤2*Zk+2*U+8+A∧(A=1→ Zk+U= -4→ Zk= -2):=by
    have l1:l=1:=by clear * - il h lo;omega
    exact flat_one70 s p0 p q r qn p2 q2 r2 x l1 h R T norm cap (by change 2*max 0 (-J)≤A+2;clear * - fj l1;omega)
   constructor
@@ -161,5 +159,4 @@ theorem native_bound70 {D:KerD45Data}
  change Bound (spatialDegree (planeMap (D.gj 2))) _ _ _ _ _ _ _ _ _ _ at ht
  rw[spatialDegree_algebraMap] at ht
  exact ht
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Flat70

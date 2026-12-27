@@ -12,22 +12,18 @@ set_option maxRecDepth 7000
 variable {F : Type*} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "E" => FractionRing F[X]
 local notation "∂" => rationalDerivative
-
-
 variable {Y₀ M f W : FractionRing (Polynomial F)} {l : ℕ}
-def Round71 (big:Bool) (m q:ℤ) : Prop :=
- if big then m%2=0 ∨ (m-1)%8=0 else
+def Round71 (big:Bool) (m q:ℤ) : Prop:=
+ if big then m%2=0∨(m-1)%8=0 else
  max (m-m%8) (m+2-(m+2)%8-4) ≤ q
-
 private lemma round_small71 {m a b:ℤ} (sm:l<3)
  (low:m-m%2≤(2:ℤ)^l*a) (hi:a-a%2≤b) :
- max (m-m%8) (m+2-(m+2)%8-4) ≤ (2:ℤ)^l*b := by
+ max (m-m%8) (m+2-(m+2)%8-4) ≤ (2:ℤ)^l*b:=by
  rw[max_le_iff]
  interval_cases l <;> norm_num at * <;> omega
-
 private lemma round_rule71 (mn:M≠0) (sm:l<4)
  (de:∂ M=W^(2^l)) (dw:∂ W≠0) (x:F) :
- Round71 (decide (l=3)) (ord x M) ((2:ℤ)^l * ord x (∂ W)) := by
+ Round71 (decide (l=3)) (ord x M) ((2:ℤ)^l*ord x (∂ W)):=by
  have wn:=nz dw
  have dm:∂ M≠0:=by rw[de];exact pow_ne_zero _ wn
  unfold Round71
@@ -45,16 +41,14 @@ private lemma round_rule71 (mn:M≠0) (sm:l<4)
   have a:=rational_derivative_lower_order x mn dm
   rw[de,ord_pow x wn,Nat.cast_pow,Nat.cast_ofNat] at a
   exact round_small71 (by omega : l<3) a (rational_derivative_lower_order x wn dw)
-
-def Extra71 (Y₀ f:E) : Prop :=
- ∃ (big:Bool) (zh:E), spatialDegree zh≤0 ∧
-  (∀ x:F, Round71 big (ord x (Y₀*f)) (ord x zh+ord x (Y₀*f))) ∧
-  (∀ x:F, Near Y₀ f x → Round71 big (ord x Y₀+ord x (f+1)) (ord x zh+ord x Y₀)) ∧
-  (big=true → Light72 Y₀ f ∨ Hard72 Y₀ f)
-
+def Extra71 (Y₀ f:E) : Prop:=
+ ∃ (big:Bool) (zh:E),spatialDegree zh≤0∧
+  (∀ x:F,Round71 big (ord x (Y₀*f)) (ord x zh+ord x (Y₀*f)))∧
+  (∀ x:F,Near Y₀ f x → Round71 big (ord x Y₀+ord x (f+1)) (ord x zh+ord x Y₀))∧
+  (big=true → Light72 Y₀ f∨Hard72 Y₀ f)
 private lemma extra71 (s:Split Y₀) (df:∂ f≠0) (sm:l<4)
  (de:∂ (Y₀*f)=W^(2^l)) (dw:∂ W≠0)
- (pick:l=3 → Light72 Y₀ f ∨ Hard72 Y₀ f) : Extra71 Y₀ f := by
+ (pick:l=3 → Light72 Y₀ f∨Hard72 Y₀ f) : Extra71 Y₀ f:=by
  have wn:=nz dw
  have mn:=mul_ne_zero s.nz (nz df)
  have dm:∂ (Y₀*f)≠0:=by rw[de];exact pow_ne_zero _ wn
@@ -80,10 +74,9 @@ private lemma extra71 (s:Split Y₀) (df:∂ f≠0) (sm:l<4)
  rw[ord_div x dwn mn,ord_mul x s.nz (nz df),hu,_root_.add_zero,sub_add_cancel,
     ord_pow x dw,Nat.cast_pow,Nat.cast_ofNat]
  exact low
-
 theorem three71 (s:Split Y₀) (df:∂ f≠0) (tw:∀x:F,ord x (Y₀*f)%4≤1) :
- (∃R:E,∂ (Y₀*f)=R^(2^4)) ∨
- ∃ T:E, spatialDegree T≤0 ∧ ((First Y₀ f T ∧ Extra71 Y₀ f) ∨ Second Y₀ f T) := by
+ (∃R:E,∂ (Y₀*f)=R^(2^4))∨
+ ∃ T:E,spatialDegree T≤0∧((First Y₀ f T∧Extra71 Y₀ f)∨Second Y₀ f T):=by
  have mn:=mul_ne_zero s.nz (nz df)
  rcases terminal_power_or_derivative (∂ (Y₀*f)) 4 with ⟨R,dr⟩|⟨l,sm,W,dw,de⟩
  ·exact Or.inl ⟨R,dr⟩

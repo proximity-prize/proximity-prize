@@ -51,7 +51,7 @@ theorem duoLabel50 (u:v.Equiv w) (x:Pin f w g P Az) (hq:q=1∨q=2)
   {V:Finset K} (sub:V⊆u.V) (rt:∀z∈V,IsCoprime (p.r z) v.t) (sz:7≤ V.card)
   (a₀:K):
   let M:=loc (sites g (normalize v.t))
-  ∃Yu W:K[X],Yu.derivative=0∧IsCoprime v.t W ∧
+  ∃Yu W:K[X],Yu.derivative=0∧IsCoprime v.t W∧
   ∀z∈V,∃G:K[X],u.shift47 a₀ z=(C (a₀^q)+C (z^q))*W+v.t*(p.r z*Yu+M*G):=by
  let A:=sites g (normalize v.t)
  obtain ⟨Yu₀,d₀,h₀⟩:=duoLift50 A u₀
@@ -425,9 +425,9 @@ section
 theorem batch (u:v.Equiv w) (x:Pin f w g P Az) (hq:q=1∨q=2) (win:ResidualWindow g)
   {V:Finset K} (sub:V⊆u.V) (rt:∀z∈V,IsCoprime (p.r z) v.t)
   (td:v.t.natDegree≤5320) (large:100001000000≤ V.card):
-  ∃U⊆V,V.card≤ U.card+446880 ∧
+  ∃U⊆V,V.card≤ U.card+446880∧
    ∀W⊆U,6≤ W.card → ∃z:B6430StrongFourthGates.Motion48.Data g (sites g (normalize v.t)) W P (normalize v.t),
-   z.E.natDegree=(sites g (normalize v.t)).card∧z.D.natDegree+z.E.natDegree≤(normalize v.t).natDegree ∧
+   z.E.natDegree=(sites g (normalize v.t)).card∧z.D.natDegree+z.E.natDegree≤(normalize v.t).natDegree∧
     (p.r₀.derivative=0→p.r₁.derivative=0→z.tight=true):=by
  let t:=normalize v.t
  have tm:t.Monic:=monic_normalize v.tn
@@ -745,7 +745,6 @@ end
 end Motion48
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end UnitFourthNatPass48
-
 section UnitBlockDarbouxReflectSky51
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
@@ -778,7 +777,7 @@ variable {d:Hasse RatK} (N:Native (F:=K) d)
 section
 include N in
 theorem ratio51 (a b:K[X]) (y:RatK) (eq:φ a=φ b*y):
-  (φ b)^2*d.d1 y=φ (a.derivative*b+a*b.derivative) ∧
+  (φ b)^2*d.d1 y=φ (a.derivative*b+a*b.derivative)∧
   (φ b)^3*d.d2 y=φ (hasseDeriv 2 a*b^2+a.derivative*b*b.derivative +
     a*b.derivative^2+a*b*hasseDeriv 2 b):=by
  have d1:=congrArg d.d1 eq
@@ -1172,10 +1171,10 @@ theorem total44 (D:KerD45Data) (P Q:K[X]) (B:ℕ) (W:Finset L) (plan:Bool):
    split<;> simp
 def Base44 (D:KerD45Data) (U:Finset K) (P S:K→ K[X]) (r t u g:K[X])
   (loss:ℕ) (F:Bool→ Patch51) (dL:Hasse EL) (y:K→ EK) (T:K→ℕ):=
-  ∀j∈U,∃A R:ℕ,1479061≤ A+loss ∧ (fitsProjective47 D (P j) (S j*t) t).card≤A ∧
+  ∀j∈U,∃A R:ℕ,1479061≤ A+loss∧(fitsProjective47 D (P j) (S j*t) t).card≤A∧
    R+(4*r.natDegree+u.natDegree+4*t.natDegree+g.natDegree) =
-      (liftH D (P j) (S j*t)).natDegree ∧
-   T j≤2*R∧R+2*1479061≤ T j+2*(loss+D.n0+D.n1) ∧
+      (liftH D (P j) (S j*t)).natDegree∧
+   T j≤2*R∧R+2*1479061≤ T j+2*(loss+D.n0+D.n1)∧
    ∀plan:Bool,(F plan).provided D.f1 D.f0 (r*t) dL (y j)
       ((if plan then 21 else 20)*A+(if plan then 6 else 8)*R+(if plan then T j else 0)) (T j)
 include a N NL in
@@ -1186,7 +1185,7 @@ theorem finite44 (ct:ChartNative47 D) (s:KerD45Syzygy D) (k:∀i,D.k i≤3)
   ∃ (F:Bool→ Patch51) (T:K→ℕ),
    13*(F false).cost+12*(F true).cost+25*(495*D.n0+431*D.n1)+
       25*64*(20*r.natDegree+9*u.natDegree+19*t.natDegree+6*g.natDegree) ≤
-    25*(1755*2097152+778*D.n3+97*(off s).card+64*D.ResY.natDegree) ∧
+    25*(1755*2097152+778*D.n3+97*(off s).card+64*D.ResY.natDegree)∧
     Base44 D U P S r t u g loss F dL y T:=by
   let W:=Graph47.strip44 D r t
   let Q:=fun j=>S j*t
@@ -1272,8 +1271,8 @@ theorem terminal44 (v:Curve L) (pl:Plane51 v.h v.f) (prim:v.Prim) (an:v.a≠0)
   (hr:∀j∈U,high (r j) (V(y j) v.h))
   (he:∀j∈U,¬high (r j+1) (V(y j) v.h)):
   ∃ (R:Bool→ _root_.ProximityPrize.SubmissionBinaryLower.Darboux51.Sections51.Grove.Rack L) (T:K→ℕ),
-   13*(R false).cost+12*(R true).cost≤25*64*(resultant v.f v.h 5 4).rootMultiplicity 0 ∧
-   ∀j∈U,r j≤ T j∧T j≤2*r j ∧
+   13*(R false).cost+12*(R true).cost≤25*64*(resultant v.f v.h 5 4).rootMultiplicity 0∧
+   ∀j∈U,r j≤ T j∧T j≤2*r j∧
     ∀plan:Bool,paidUp (R plan) v.h v.f dL (y j)
       ((if plan then 6 else 8)*r j+(if plan then T j else 0)) (T j):=by
   let B:=U.sup r
@@ -1308,9 +1307,9 @@ namespace Mirror51
 open Darboux51.Sections51.Mirror51
 theorem mirror44 (D:KerD45Data) (ct:ChartNative47 D) (ix:ℕ):
   let W:=1048575+ix
-  ∃ (δ:ℕ) (v:Curve L),δ≤4*ix+2∧v.a≠0∧v.Prim ∧
-   resultant v.f v.h 5 4≠0 ∧
-   rootMultiplicity 0 (resultant v.f v.h 5 4)+D.ResY.natDegree+16*ix+4≤(20*1048575+9*cost D-4)+9*δ ∧
+  ∃ (δ:ℕ) (v:Curve L),δ≤4*ix+2∧v.a≠0∧v.Prim∧
+   resultant v.f v.h 5 4≠0∧
+   rootMultiplicity 0 (resultant v.f v.h 5 4)+D.ResY.natDegree+16*ix+4≤(20*1048575+9*cost D-4)+9*δ∧
    View W (4*1048575+cost D+δ) (N47.h D) (N47.f D) v.h v.f:=by
   intro W
   have wt:5242875≤ D.W_F+1:=D.hWF_lo
@@ -1342,7 +1341,7 @@ theorem mirror44 (D:KerD45Data) (ct:ChartNative47 D) (ix:ℕ):
   unfold R N47.H at *
   omega
 theorem upper70 (ct:ChartNative47 D) (ix:ℕ)
-  (roof:ix=0 ∨ LinearJet.Pencil.Reduced.Roof47.JetRoof48 D ix):
+  (roof:ix=0∨LinearJet.Pencil.Reduced.Roof47.JetRoof48 D ix):
   ∃T:ℕ,At D (1048575+ix) T∧T≤ H D+2:=by
  rcases roof with rfl|roof
  ·simpa using upper ct 0
@@ -1359,7 +1358,7 @@ theorem upper70 (ct:ChartNative47 D) (ix:ℕ)
   rw[h,coeff_map,hz,coe_mapRingHom,natDegree_map]
   rw[Nat.mul_add]
   change (D.gj i).natDegree+(2*j*wY+wY)+2*j*ix≤D.W_F+1 at s
-  clear * - q s wt; unfold N47.H at q; unfold wY at s
+  clear * - q s wt;unfold N47.H at q;unfold wY at s
   omega
  intro j n
  have d:=le_natDegree_of_ne_zero n
@@ -1375,7 +1374,7 @@ theorem upper70 (ct:ChartNative47 D) (ix:ℕ)
  clear * - q wt
  unfold N47.H at q
  omega
-theorem least70 (ct:ChartNative47 D) (ix:ℕ) (roof:ix=0 ∨ LinearJet.Pencil.Reduced.Roof47.JetRoof48 D ix):
+theorem least70 (ct:ChartNative47 D) (ix:ℕ) (roof:ix=0∨LinearJet.Pencil.Reduced.Roof47.JetRoof48 D ix):
   let W:=1048575+ix
   ∃T:ℕ,At D W T∧T≤ H D+2∧(curve D W T).Prim:=by
   intro W
@@ -1388,11 +1387,11 @@ theorem least70 (ct:ChartNative47 D) (ix:ℕ) (roof:ix=0 ∨ LinearJet.Pencil.Re
   have b:=u.large ct
   unfold W at b
   omega
-theorem mirror70 (D:KerD45Data) (ct:ChartNative47 D) (ix:ℕ) (roof:ix=0 ∨ LinearJet.Pencil.Reduced.Roof47.JetRoof48 D ix):
+theorem mirror70 (D:KerD45Data) (ct:ChartNative47 D) (ix:ℕ) (roof:ix=0∨LinearJet.Pencil.Reduced.Roof47.JetRoof48 D ix):
   let W:=1048575+ix
-  ∃ (δ:ℕ) (v:Curve L),δ≤2∧v.a≠0∧v.Prim ∧
-   resultant v.f v.h 5 4≠0 ∧
-   rootMultiplicity 0 (resultant v.f v.h 5 4)+D.ResY.natDegree+16*ix+4≤(20*1048575+9*cost D-4)+9*δ ∧
+  ∃ (δ:ℕ) (v:Curve L),δ≤2∧v.a≠0∧v.Prim∧
+   resultant v.f v.h 5 4≠0∧
+   rootMultiplicity 0 (resultant v.f v.h 5 4)+D.ResY.natDegree+16*ix+4≤(20*1048575+9*cost D-4)+9*δ∧
    View W (4*1048575+cost D+δ) (N47.h D) (N47.f D) v.h v.f:=by
   intro W
   have wt:5242875≤ D.W_F+1:=D.hWF_lo
@@ -1438,19 +1437,19 @@ variable (a:Graph47 D U P S r t u g ix loss)
 def Top44 (D:KerD45Data) (U:Finset K) (P S:K→ K[X]) (t:K[X]) (ix δ:ℕ) (h' f':BiPoly L)
   (F:Bool→ _root_.ProximityPrize.SubmissionBinaryLower.Darboux51.Sections51.Grove.Rack L) (dL:Hasse EL) (y:K→ EK) (T:K→ℕ):=
   ∀j∈U,∃R:ℕ,
-   R+(liftH D (P j) (S j*t)).natDegree=4*1048575+cost D+δ+4*(S j*t).natDegree ∧
-   R≤ T j∧T j≤2*R ∧
+   R+(liftH D (P j) (S j*t)).natDegree=4*1048575+cost D+δ+4*(S j*t).natDegree∧
+   R≤ T j∧T j≤2*R∧
    ∀plan:Bool,paidUp (F plan) h' f' dL (revTag (1048575+ix) (σ (y j)))
       ((if plan then 6 else 8)*R+(if plan then T j else 0)) (T j)
 include a N NL in
-theorem sky44 (roof:ix=0 ∨ LinearJet.Pencil.Reduced.Roof47.JetRoof48 D ix) (ct:ChartNative47 D) (ne:U.Nonempty) (y:K→ EK)
+theorem sky44 (roof:ix=0∨LinearJet.Pencil.Reduced.Roof47.JetRoof48 D ix) (ct:ChartNative47 D) (ne:U.Nonempty) (y:K→ EK)
   (eq:∀j∈U,φ (P j)=φ (S j*t)*y j)
   (dy:∀j∈U,E(y j) D.f0=E(y j) D.f1*d.d1 (y j)):
   ∃ (δ:ℕ) (h' f':BiPoly L) (F:Bool→ _root_.ProximityPrize.SubmissionBinaryLower.Darboux51.Sections51.Grove.Rack L) (T:K→ℕ),
-   δ≤2 ∧
+   δ≤2∧
    13*(F false).cost+12*(F true).cost+25*64*(D.ResY.natDegree+16*ix+4) ≤
-    25*64*((20*1048575+9*cost D-4)+9*δ) ∧
-   View (1048575+ix) (4*1048575+cost D+δ) (N47.h D) (N47.f D) h' f' ∧
+    25*64*((20*1048575+9*cost D-4)+9*δ)∧
+   View (1048575+ix) (4*1048575+cost D+δ) (N47.h D) (N47.f D) h' f'∧
    Top44 D U P S t ix δ h' f' F dL y T:=by
   obtain ⟨δ,v,de,an,prim,rn,res,b⟩:=Mirror51.mirror70 D ct ix roof
   let zeta:=fun j=>revTag (1048575+ix) (σ (y j))
@@ -1472,7 +1471,7 @@ theorem sky44 (roof:ix=0 ∨ LinearJet.Pencil.Reduced.Roof47.JetRoof48 D ix) (ct
    have e:=congrArg (σ) (dy j hj)
    rw[map_mul,liftRat_eval,liftRat_eval,(liftRat_d12 N NL _).1] at e
    exact e
-  have p (j:K) (hj:j∈U):(A j).natDegree≤ H j ∧
+  have p (j:K) (hj:j∈U):(A j).natDegree≤ H j∧
     high (s j) (V(zeta j) v.h)∧¬high (s j+1) (V(zeta j) v.h):=by
    have e:ψ ((A j).map ι)=ψ ((Q j).map ι)^4*V(σ (y j)) (N47.h D):=by
     simpa only [map_mul,map_pow,liftRat_map,liftRat_eval,coe_mapRingHom,A,Q,Polynomial.map_mul]
@@ -1492,7 +1491,6 @@ end
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
 end
 end UnitBlockDarbouxReflectSky51
-
 section UnitBlockDarbouxReflectPlans51
 section
 set_option maxHeartbeats 2000000
@@ -1741,7 +1739,7 @@ theorem tagSharp51 (x:Pin f w g P Az)
    ∀y∈w,E(y) (F.top a)=0)
   (room:13*k< finrank K M):
   let D:=(x.d u.z u.hz.mem).D
-  ∃ T:Finset RatK,T⊆U.image u.tag47∧(U.image u.tag47).card≤T.card ∧
+  ∃ T:Finset RatK,T⊆U.image u.tag47∧(U.image u.tag47).card≤T.card∧
    ∃A g:BiPoly K,Recovered d D.f1 D.f0 A g 1300 T∧g.natDegree≤8∧A.natDegree≤31:=by
  let D:=(x.d u.z u.hz.mem).D
  have hn:D.f1≠0:=by
@@ -1777,7 +1775,7 @@ end
 section
 open Move51
 theorem turnMu51 (rt:IsCoprime (p.r u.z) v.t):
-  ∃μ:K[X],μ.natDegree≤(p.r u.z).natDegree ∧
+  ∃μ:K[X],μ.natDegree≤(p.r u.z).natDegree∧
     ∀ y:K,p.r u.z∣u.numer y+μ*u.denom y:=by
   have h:IsCoprime (p.r u.z) p.r₁:=p.cop.add_mul_right_left _
   obtain ⟨μ,md,hd⟩:=remShift (p.r u.z) (p.r₁*v.t) v.V u.hz.rn (h.mul_right rt)
@@ -1846,7 +1844,7 @@ theorem tagLayoutSharp51 (x:Pin f w g P Az)
        (∀a:V,F.out r z a.val=0)∧(y∈V₀→paid k (fun a:V=>F.four r a.val)))
   (room:13*k< finrank K V) (nc:b.ceiling≤124) (mc:b.col 1≤69) (pc:b.col 2≤14):
   let D:=(x.d u.z u.hz.mem).D
-  ∃ T:Finset RatK,T⊆U.image u.tag47∧(U.image u.tag47).card≤T.card ∧
+  ∃ T:Finset RatK,T⊆U.image u.tag47∧(U.image u.tag47).card≤T.card∧
    ∃A g:BiPoly K,Recovered d D.f1 D.f0 A g 1300 T∧g.natDegree≤8∧A.natDegree≤31:=by
  let D:=(x.d u.z u.hz.mem).D
  have hn:D.f1≠0:=by
@@ -1896,7 +1894,7 @@ theorem cancel_eq44 {y:K} {A B:K[X]} (hy:y∈u.V) (a:u.cancel44 y A B):
 theorem scale44 (x:Pin f w g P Az) (safe:Roof47.safe v g u.z)
   {y:K} {A B:K[X]} (hy:y∈u.V) (a:u.cancel44 y A B):
   let D:=(x.d u.z u.hz.mem).D
-  ∃ H:K[X],H.natDegree≤4*1048575+cost D+4*v.t.natDegree ∧
+  ∃ H:K[X],H.natDegree≤4*1048575+cost D+4*v.t.natDegree∧
     φ (p.r u.z)^4*φ H=φ B^4*E(u.tag47 y) D.f1:=by
   intro D
   have b:=u.cancel_eq44 hy a
@@ -1999,7 +1997,7 @@ theorem tagOffer44 {cut bonus:ℕ} (x:Pin f w g P Az) {B:K→ K[X]} (ch:Chosen u
      ∀y∈U,∃T':ℕ,(y∈V₀→T'=T)∧T'≤12000000∧earns73 (cut+bonus) F R D.f1 D.f0 h' f' (p.r u.z) (E' y) v.t dL (u.tag47 y)
        (1048575+Roof47.excess v u.z) ((p.r u.z).natDegree+v.t.natDegree) v.t.natDegree S₀ T'):
   let D:=(x.d u.z u.hz.mem).D
-  ∃ V:Finset RatK,V⊆U.image u.tag47∧(U.image u.tag47).card≤V.card ∧
+  ∃ V:Finset RatK,V⊆U.image u.tag47∧(U.image u.tag47).card≤V.card∧
    ∃A g:BiPoly K,Recovered d D.f1 D.f0 A g 1300 V∧g.natDegree≤8∧A.natDegree≤31:=by
   intro D
   obtain ⟨Q,k,ws,dd,rr,ww,mm,ce,mc,pc,kp,p₀,p₁,rk⟩:=offer
@@ -2029,9 +2027,6 @@ theorem tagOffer44 {cut bonus:ℕ} (x:Pin f w g P Az) {B:K→ K[X]} (ch:Chosen u
    rw[←liftRat_eval,←liftRat_eval,←(liftRat_d12 N N' _).1,←map_mul]
    exact congrArg (liftRat K L) (u.tagD51 N x (sub hy))
   have hd:=u.cancel_eq44 (sub hy) (divs y hy)
-  -- Trials with small fourth coefficient charge supply the rank witnesses.
-  -- All other trials only need the first conclusion, so their auxiliary
-  -- fourth coefficient bounds are allowed to be larger.
   obtain ⟨T',same,tu,plan⟩:=ok y hy
   rw[←dd] at plan
   by_cases z:y∈V₀
@@ -2072,7 +2067,7 @@ theorem tagPlans44 {cut bonus:ℕ} (x:Pin f w g P Az) {B:K→ K[X]} (ch:Chosen u
      ∀y∈U,∃T':ℕ,(y∈V₀→T'=T)∧T'≤12000000∧earns73 (cut+bonus) P₁ R₁ D.f1 D.f0 h' f' (p.r u.z) (E' y) v.t dL (u.tag47 y)
        (1048575+Roof47.excess v u.z) ((p.r u.z).natDegree+v.t.natDegree) v.t.natDegree (S₀+T+8*cut-(7293540+2*E₀)) T'):
   let D:=(x.d u.z u.hz.mem).D
-  ∃ V:Finset RatK,V⊆U.image u.tag47∧(U.image u.tag47).card≤V.card ∧
+  ∃ V:Finset RatK,V⊆U.image u.tag47∧(U.image u.tag47).card≤V.card∧
    ∃A g:BiPoly K,Recovered d D.f1 D.f0 A g 1300 V∧g.natDegree≤8∧A.natDegree≤31:=by
   rcases funds.offers de e s sd tr tight tax with a|b
   ·exact u.tagOffer44 N N' x ch U sub many V₀ ss nm A E' divs red δ h' f' view bw P₀ R₀ _ _ (by omega) a pay₀
@@ -2085,7 +2080,6 @@ end
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 end UnitBlockDarbouxReflectPlans51
-
 section UnitPlainSharp60
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
@@ -2141,7 +2135,7 @@ theorem sharp60 (D:KerD45Data) (tag:K→ RatK)
   (topRows:∀w:Finset RatK,∃t⊆w,t.card≤13∧∀a,(∀y∈t,E(y) (F.top a)=0)→
    ∀y∈w,E(y) (F.top a)=0)
   (room:13*k< finrank K M):
-  ∃ T:Finset RatK,T⊆U.image tag∧(U.image tag).card≤T.card ∧
+  ∃ T:Finset RatK,T⊆U.image tag∧(U.image tag).card≤T.card∧
    ∃A g:BiPoly K,Recovered d D.f1 D.f0 A g 1300 T∧g.natDegree≤8∧A.natDegree≤31:=by
  have hn:D.f1≠0:=by
   intro e
@@ -2184,7 +2178,7 @@ theorem layout60 (D:KerD45Data) (tag:K→ RatK)
        let z:=value51 D.f1 D.f0 d r
        (∀a:V,F.out r z a.val=0)∧paid k (fun a:V=>F.four r a.val))
   (room:13*k< finrank K V) (nc:b.ceiling≤124) (mc:b.col 1≤69) (pc:b.col 2≤14):
-  ∃ T:Finset RatK,T⊆U.image tag∧(U.image tag).card≤T.card ∧
+  ∃ T:Finset RatK,T⊆U.image tag∧(U.image tag).card≤T.card∧
    ∃A g:BiPoly K,Recovered d D.f1 D.f0 A g 1300 T∧g.natDegree≤8∧A.natDegree≤31:=by
  have hn:D.f1≠0:=by
   intro e

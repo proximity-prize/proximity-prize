@@ -10,7 +10,6 @@ open Polynomial B6444Field J65
 open scoped BigOperators Classical
 noncomputable section
 variable {F:Type} [Field F] [CharP F 2]
-
 private theorem gap67 {h x y:F[X]} (dh:h.natDegree=65536) (dy:y.natDegree≤45000)
  (eq:h*x+y=0):x=0∧y=0:=by
  have zx:x=0:=by
@@ -21,7 +20,6 @@ private theorem gap67 {h x y:F[X]} (dh:h.natDegree=65536) (dy:y.natDegree≤4500
   rw[el,natDegree_neg] at dd
   omega
  exact ⟨zx,by simpa[zx] using eq⟩
-
 private theorem pair67 {a b u v:F[X]} (un:u≠0) (cp:IsCoprime u v)
  (du:6000<u.natDegree) (db:b.natDegree≤6000) (e:a*u+b*v=0):a=0∧b=0:=by
  have dv:u∣b:=cp.dvd_of_dvd_mul_right ⟨-a,by linear_combination e⟩
@@ -30,7 +28,6 @@ private theorem pair67 {a b u v:F[X]} (un:u≠0) (cp:IsCoprime u v)
   exact (not_le.mpr du) ((natDegree_le_of_dvd dv bn).trans db)
  rw[z,zero_mul,add_zero] at e
  exact ⟨(mul_eq_zero.mp e).resolve_right un,z⟩
-
 private theorem translate67 {A B C₀ D E G p e u:F[X]} [PerfectRing F 2] (η:BF64 →+* F) (block:Small73 ((algebraMap F (AlgebraicClosure F)).comp η))
  (en:e≠0) (cp:IsCoprime (e^32) (p^32))
  (top:12800<max (p^32).natDegree (e^32).natDegree)
@@ -80,8 +77,7 @@ private theorem translate67 {A B C₀ D E G p e u:F[X]} [PerfectRing F 2] (η:BF
  ·change p*form65 A B V l 1=e*(y*form65 A B V l 1+form65 (D+A*y) (E+B*y) (W+V*y) l 1)
   rw[ident]
   unfold form65 V W
-  linear_combination (norm := (ring_nf; simp [CharTwo.two_eq_zero])) mix
-
+  linear_combination (norm:=(ring_nf;simp [CharTwo.two_eq_zero])) mix
 theorem conic67 [PerfectRing F 2] (η:BF64 →+* F) (block:Small73 ((algebraMap F (AlgebraicClosure F)).comp η)) {S:Source F} {p A B C₀ D E G:F[X]}
  (f:Frame S 32 65536 (linear η high3) (linear η low3) p)
  (lo:32000≤S.U.natDegree) (hi:S.U.natDegree≤38000) (den:S.e.natDegree≤500)
@@ -138,7 +134,6 @@ theorem conic67 [PerfectRing F 2] (η:BF64 →+* F) (block:Small73 ((algebraMap 
 end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet.A73
 end EarlierProof
-
 set_option maxHeartbeats 5400000
 set_option maxRecDepth 5800
 namespace ProximityPrize.SubmissionBinaryLower.B6444Jet
@@ -150,8 +145,6 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "jK" => (algebraMap K L)
 variable {S:Source K} {P D:ℕ} {h l p:K[X]}
-
-
 open B6444Field J65 A73
 local notation "ηK" => (algebraMap BF64 K)
 local notation "hiK" => linear ηK high3
@@ -213,7 +206,6 @@ private theorem vanish67 (block:Small73 ((jK).comp ηK)) (f:Frame S 32 65536 hiK
  ·exact z4
  ·exact z2
  ·exact z5
-
 theorem Frame.firstU73 (block:Small73 ((jK).comp ηK)) (f:Frame S 32 65536 hiK loK p)
  (lo:32000≤S.U.natDegree) (hi:S.U.natDegree≤38000) (den:S.e.natDegree≤500)
  (k n c r B:ℕ) (ek:k≤6000) (ene:n=2) (ec:c≤1200)
@@ -243,13 +235,13 @@ theorem Frame.firstU73 (block:Small73 ((jK).comp ηK)) (f:Frame S 32 65536 hiK l
  have dv:(S.e^S.ℓ).natDegree≤S.U.natDegree:=by rw[natDegree_pow,f.len,f.top];omega
  let v:=S.e^S.ℓ
  let I:=Bool × Fin (k+1)
- let H (i:I):K[X]:=pick 1 hiK i.1 * Polynomial.X^i.2.val
+ let H (i:I):K[X]:=pick 1 hiK i.1*Polynomial.X^i.2.val
  let R (z:Fin (n+1) × I):=H z.2*v^z.1.val*S.U^(n-z.1.val)
  have pk (z:Fin (n+1) × I):Packed S 1 (n*S.ℓ) (c+k) (R z):=by
   have p0:Packed S 1 0 c (pick 1 hiK z.2.1):=by unfold pick;split;exact e0;exact e1
   have p1:Packed S 1 0 (c+k) (H z.2):=(p0.shift z.2.2.val).raise
     (Nat.add_le_add_left (Nat.le_of_lt_succ z.2.2.isLt) c)
-  have u:= (p1.mul (pv.pow z.1.val)).mul (pu.pow (n-z.1.val))
+  have u:=(p1.mul (pv.pow z.1.val)).mul (pu.pow (n-z.1.val))
   simp only[mul_zero,add_zero,zero_add] at u
   rw[←add_mul,Nat.add_sub_of_le (show z.1.val≤n by omega)] at u
   exact u

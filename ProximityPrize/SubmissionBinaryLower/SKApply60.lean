@@ -24,7 +24,7 @@ private theorem transfer60 (d:Hasse F) (s:Coeff F) (J e P Q u z:F)
  have k:A^3*g2 s u=e^3*(J*A*d.d2 z+(A*d.d1 J+J*B)*d.d1 z):=by
   change A^3*g2 s u=A*e^4*_+e^3*(e*B+d.d1 e*A)*_ at c
   rw[c,← he]
-  have a:A=e*d.d1 (e*u)+e*u*d.d1 e:=by unfold A; rw[←he]
+  have a:A=e*d.d1 (e*u)+e*u*d.d1 e:=by unfold A;rw[←he]
   linear_combination e*A*z*d2u+(e*(e*B+d.d1 e*A)*z+e^2*A*d.d1 z)*d1u +
    e^2*A*d.d1 z*a+CharTwo.two_eq_zero (R:=F)*(e*A*(e*B+d.d1 e*A)*z+e^3*A*u*d.d1 e*d.d1 z)
  have d1z:P^2*d.d1 z=W:=(ratio_chain d Q P z hp).1
@@ -42,7 +42,7 @@ private theorem five60 (p:Place F) (s:Coeff F) (u:F) {f:F} (hu:u≠0)
   (us:p.ord u=1) (fn:f≠0) (fp:f+1≠0) (hf:g s u=u/f) (b:p.ord f=5)
   (alt0:alt s u=0) (raw0:raw s u=0) (gn:g2 s u≠0):0≤p.ord (g2 s u):=by
  have hg:g s u≠0:=hf.symm ▸ div_ne_zero hu fn
- have go:p.ord (g s u) = -4:=by rw[hf,p.div hu fn,us,b]; norm_num
+ have go:p.ord (g s u) = -4:=by rw[hf,p.div hu fn,us,b];norm_num
  have z1:p.lb u 1:=Or.inr us.ge
  have tw:t2 s u 1≠0:=div_ne_zero (mul_ne_zero (pow_ne_zero 3 one_ne_zero) gn) hg
  have h:=((simple_two41 p s u hu us hg one_ne_zero (one_zero p) fn fp hf alt0 tw).2.2 rfl).2.1 b
@@ -67,7 +67,7 @@ private theorem five60 (p:Place F) (s:Coeff F) (u:F) {f:F} (hu:u≠0)
   rw[eq] at ll
   have v:=ll.resolve_left (mul_ne_zero (pow_ne_zero 4 hu) (pow_ne_zero 2 n))
   rw[p.mul (pow_ne_zero 4 hu) (pow_ne_zero 2 n),p.pow hu,p.pow n,us] at v
-  right; omega
+  right;omega
  have ud:=z1.mul (power60 (v:=s.d) (w:=s.j) hu us ld (by omega))
  have lc:=lo.add (ud.weaken (by omega))
  have eq:g2 s u+u*c3 s u=c2 s u:=by
@@ -79,8 +79,8 @@ private theorem five60 (p:Place F) (s:Coeff F) (u:F) {f:F} (hu:u≠0)
   (ud.weaken (by omega))).resolve_left gn
 local notation "E" => FractionRing F[X]
 local notation "φ" => algebraMap F[X] E
-def Flat60 (J e:F[X]) (f:E):Prop :=
- ∃ s:Coeff E,g s (φ J/φ e)=(φ J/φ e)/f ∧
+def Flat60 (J e:F[X]) (f:E):Prop:=
+ ∃ s:Coeff E,g s (φ J/φ e)=(φ J/φ e)/f∧
   raw s (φ J/φ e)=0∧alt s (φ J/φ e)=0
 theorem earn60 [PerfectRing F 2] {J e:F[X]} (jn:J≠0) (en:e≠0)
   {f:E} (fn:f≠0) (fp:f+1≠0) (hf:Flat60 J e f)
@@ -98,7 +98,7 @@ theorem earn60 [PerfectRing F 2] {J e:F[X]} (jn:J≠0) (en:e≠0)
   rw[map_div₀,AlgEquiv.commutes,AlgEquiv.commutes]
   exact (ratModel f).num_div_denom.symm
  obtain ⟨np,nq,_,ho,_⟩:=ratModel_root_relations f fn
- have nz (w:F[X]) (n:w≠0):φ w≠0 :=
+ have nz (w:F[X]) (n:w≠0):φ w≠0:=
   (_root_.map_ne_zero_iff (algebraMap F[X] E) (IsFractionRing.injective F[X] E)).mpr n
  have ne:=nz _ en
  have nj:=nz _ jn
@@ -119,7 +119,7 @@ theorem earn60 [PerfectRing F 2] {J e:F[X]} (jn:J≠0) (en:e≠0)
  have nzprod:=mul_ne_zero (pow_ne_zero 3 ne) nn
  rw[← iden] at nzprod
  have w:=(mul_ne_zero_iff.mp (mul_ne_zero_iff.mp nzprod).1)
- have us:p.ord u=1:=by rw[show u=φ J/φ e from rfl,p.div nj ne]; change ord x (φ J) -ord x (φ e)=1;rw[ord_algebraMap,ord_algebraMap,jx,ex,sub_zero]
+ have us:p.ord u=1:=by rw[show u=φ J/φ e from rfl,p.div nj ne];change ord x (φ J) -ord x (φ e)=1;rw[ord_algebraMap,ord_algebraMap,jx,ex,sub_zero]
  have gain:=five60 p s u un us fn fp hg b alt0 raw0 w.2
  have step:=congrArg p.ord iden
  have an:φ A≠0:=fun h => w.1 (by rw[h,zero_pow (by decide:3≠0)])
@@ -141,7 +141,7 @@ section
 set_option maxHeartbeats 4300000
 set_option maxRecDepth 5300
 variable {K r w e v i a H G c L U V:ℤ}
-def pay60 (K r w G e c L U v i:ℤ) :=
+def pay60 (K r w G e c L U v i:ℤ):=
  236*K+304*r-152*e-152*w-176*G+35*L+640*i-640*v+60*c+12*U
 def part60 (G H c:ℤ):=G=H∨(2*H≤G∧2*G≤3*c∧2*H≤c∧G≤c+H)
 theorem Point6435.zt60 (q:Point6435 K r w e v i a H 0 c L U)
@@ -189,7 +189,7 @@ theorem Point6435.nt60 (q:Point6435 K r w e v i a H G c L U) (d:16∣H)
 theorem Point6435.mt60 (q:Point6435 K r w e v i a H G c L U) (d:16∣H)
   (so:4*v-3*i≤2*K-w) (cc:part60 G H c) (hw:w=2*G+a-r) (w2:w≤2*r+i-4*v)
   (w5:5*w≤4*G+4*r-2*e+5*i+2)
-  (q1:G=H → 4*(K-r+w)≤3*H∨(4*(K-r+w)=4*H∧0≤L ∧ -H≤U) ∨
+  (q1:G=H → 4*(K-r+w)≤3*H∨(4*(K-r+w)=4*H∧0≤L∧-H≤U)∨
    (4*(K-r+w)=5*H∧4*H≤U)∨7*H≤4*(K-r+w)) :
   0≤pay60 K r w G e c L U v i:=by
  let D:=2*K-w+3*i-4*v
@@ -269,8 +269,8 @@ theorem applySk60 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   -2≤h→(G=0→4∣b→0≤h)→(4∣b → -1≤h) →
   (G/H=1→b≠6) → (G=H→b=5→4≤h) →
   (0<G→0<n.leading+2*G-w-r→0<G+n.firstDenominator-n.crossPolynomial →
-   b=0∧∃ ν:ℤ,0<ν ∧
-    4*min (n.leading+2*G-w-r) (G+n.firstDenominator-n.crossPolynomial)≤H*ν ∧
+   b=0∧∃ ν:ℤ,0<ν∧
+    4*min (n.leading+2*G-w-r) (G+n.firstDenominator-n.crossPolynomial)≤H*ν∧
     H*(ν-ν % 2)≤Λ∧ν-2≤h∧(4≤ν→3≤h)) →
   0≤pay60 K r w G e c Λ (H*h) v δ:=by
  intro H r w δ v G K e hGdiv hzdiv hc hb hL hL0 hh hh0 hh4 no five hnear
@@ -311,7 +311,7 @@ theorem applySk60 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   obtain ⟨z,hz'⟩:=hzdiv
   have ht:H*(b-4*z)=4*(K-r+w):=by linarith only[hb,hz']
   rcases lt_trichotomy (b-4*z) 0 with lo|eq|hi
-  ·left; nlinarith only[hH,lo,ht]
+  ·left;nlinarith only[hH,lo,ht]
   ·right;right
    have hd:4∣b:=⟨z,by omega⟩
    exact ⟨hL0 (by omega),mul_nonneg (by omega) (hh0 h0 hd)⟩
@@ -353,7 +353,7 @@ theorem applySk60 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
    ·right;right;right;rw[heven,sub_zero] at hΛ;exact hΛ
    have hc:ν=1∨ν=3∨5≤ν:=by omega
    rcases hc with he|he|he
-   ·left; rw[he,mul_one]
+   ·left;rw[he,mul_one]
    ·right;left;rw[he,mul_comm]
    ·right;right;left;nlinarith only[hH,he]
   ·rcases lt_or_ge ν 4 with h|h

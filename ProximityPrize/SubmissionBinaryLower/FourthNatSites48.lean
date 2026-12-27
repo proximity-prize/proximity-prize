@@ -73,7 +73,7 @@ structure Relief50 (t:K[X]) (f h H:BiPoly K):Prop where
  td:Taper t H 0
  hd:H.natDegree≤4
  cop:IsCoprime t (H.coeff 0)
- lift: ∃(g:K[X]) (A Z₀:BiPoly K),h=C g*H∧f=A+Z₀*H ∧
+ lift: ∃(g:K[X]) (A Z₀:BiPoly K),h=C g*H∧f=A+Z₀*H∧
     Taper t A 0∧A.natDegree≤6∧Taper t Z₀ 1∧Z₀.natDegree≤2
 def Part50 (t:K[X]) (H:BiPoly K) (m U D:ℕ) (Q:BiPoly K):Prop:=
  ∃P R:BiPoly K,Q=H^m*P+R∧P.natDegree≤ U∧Taper t R D
@@ -442,7 +442,7 @@ structure Duo50 (t e:K[X]) (f h H:BiPoly K):Prop where
  td:Taper t H 0
  hd:H.natDegree≤4
  cop:IsCoprime t (H.coeff 0)
- lift: ∃(g:K[X]) (A Z₀:BiPoly K),h=C g*H∧f=C (e^2)*A+Z₀*H ∧
+ lift: ∃(g:K[X]) (A Z₀:BiPoly K),h=C g*H∧f=C (e^2)*A+Z₀*H∧
     Taper t A 0∧A.natDegree≤5∧Taper t Z₀ 1∧Z₀.natDegree≤1
 def Pair50 (t e:K[X]) (H:BiPoly K) (m U D n:ℕ) (Q:BiPoly K):Prop:=
  ∃P R:BiPoly K,Q=H^m*P+C (e^(2*n))*R∧P.natDegree≤ U∧Taper t R D
@@ -681,7 +681,7 @@ theorem testDuo (e t E:K[X]) (et:E∣t) (s J:ℕ) (monic:Monic t) (de:e.derivati
  let d:=hi50 s J k-lo50 s J k
  by_cases hb:unit50 s J k=0
  ·simp[bar50,hi50,lo50,hb]
- have bd:2*a≤ s∧J+4*(2*a)< k∧d≤2*a ∧
+ have bd:2*a≤ s∧J+4*(2*a)< k∧d≤2*a∧
    2*lo50 s J k≤ k-(J-2*a+1)∧J+4*(2*a)-(J-2*a+1)+2*d≤4*s:=by
   unfold d hi50 lo50 a unit50;unfold unit50 at hb
   omega
@@ -760,7 +760,6 @@ end
 end ProximityPrize.SubmissionBinaryLower.Pole48
 end
 end UnitBlockFourthPoleDuoCount50
-
 section UnitFourthPoleJoint48
 namespace ProximityPrize.SubmissionBinaryLower.Pole48
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
@@ -825,7 +824,7 @@ structure Shape (t:K[X]) (F:ContactPoly K):Prop where
  pr: ∀g:K[X],g∣t→ g∣(F.coeff 1).coeff 0→ g∣((F.coeff 1).coeff 0).derivative→IsUnit g
 theorem point [Fintype K] (t:K[X]) (F:ContactPoly K) (s J:ℕ)
   (mon:Monic t) (room:t.natDegree< Fintype.card K) (shape:Shape t F):
-  ∃T:BiPoly K →ₗ[K] (Col50 s J t.natDegree→ K), ∀G:ContactPoly K,
+  ∃T:BiPoly K →ₗ[K] (Col50 s J t.natDegree→ K),∀G:ContactPoly K,
    s≤ J→s%2=0→F.natDegree≤1→G.natDegree≤ s→ contactDeriv F=0→ contactDeriv G=0 →
    (∀j,(G.coeff j).natDegree≤ J-j) →
    ∀Q:BiPoly K,Q=F.resultant G 1 s→Q.natDegree≤ J+4*s→T Q=0 →
@@ -946,7 +945,7 @@ noncomputable section
 open B6407MixedGradedShear B6402ExceptionalSystem B6407TotalDegree P64Caps.Weighted
 namespace Mandatory
 section
-def Order (R:K[X]) (P:BiPoly K) (n:ℕ) := ∀k,R^(n-k)∣P.coeff k
+def Order (R:K[X]) (P:BiPoly K) (n:ℕ):=∀k,R^(n-k)∣P.coeff k
 theorem low_dvd (P Q:K[X][X]) (d k:ℕ) (r:K[X]) (pl:∀i,i<d → P.coeff i=0)
   (lo:∀i,i<k → r∣Q.coeff i) :
   r∣(P*Q).coeff (d+k)-P.coeff d*Q.coeff k:=by
@@ -1049,7 +1048,7 @@ theorem even_step (R:K[X]) (n j k:ℕ) (Q:BiPoly K) (m:Monic R)
  apply (modByMonic_eq_zero_iff_dvd (m.pow (j+1))).mp
  change V=0
  by_contra vn
- have hd:degree V< degree (R^(j+1)):= degree_modByMonic_lt _ (m.pow _)
+ have hd:degree V< degree (R^(j+1)):=degree_modByMonic_lt _ (m.pow _)
  rw[degree_eq_natDegree vn,degree_eq_natDegree (m.pow _).ne_zero,Nat.cast_lt,natDegree_pow] at hd
  have ld:=natDegree_le_of_dvd prior vn
  rw[natDegree_pow] at ld
@@ -1196,7 +1195,7 @@ theorem transport (Q:BiPoly K) (A B R P:K[X]) (J n:ℕ) (qd:Q.natDegree≤ J)
  exact cop.pow.dvd_of_dvd_mul_right e
 end
 section
-def Cap (P:K[X][X]) (n:ℕ):= ∀i,(P.coeff i).natDegree≤ n
+def Cap (P:K[X][X]) (n:ℕ):=∀i,(P.coeff i).natDegree≤ n
 theorem Cap.iff (P:K[X][X]) (n:ℕ):
   Cap P n↔(Bivariate.swap P).natDegree≤ n:=by
  refine ⟨Graph.swap_bd P n,?_⟩
@@ -1458,7 +1457,6 @@ end
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48
 end UnitFourthPoleJoint48
-
 section UnitFourthPoleSweep48
 namespace ProximityPrize.SubmissionBinaryLower.Pole48
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
@@ -1639,7 +1637,7 @@ abbrev DuoIn50 (t E:K[X]) (F:ContactPoly K):=
  ∃H,Duo50 t E (F.coeff 0) (F.coeff 1) H
 theorem pointDuo [Fintype K] (t E:K[X]) (et:E∣t) (F:ContactPoly K) (s J:ℕ)
   (mon:Monic t) (room:t.natDegree< Fintype.card K) (shape:Shape t F) (p:DuoIn50 t E F):
-  ∃T:BiPoly K →ₗ[K] (Price50 s J t.natDegree E.natDegree→ K), ∀G:ContactPoly K,
+  ∃T:BiPoly K →ₗ[K] (Price50 s J t.natDegree E.natDegree→ K),∀G:ContactPoly K,
    s≤ J→s%2=0→F.natDegree≤1→G.natDegree≤ s→ contactDeriv F=0→ contactDeriv G=0 →
    (∀j,(G.coeff j).natDegree≤ J-j) →
    ∀Q:BiPoly K,Q=F.resultant G 1 s→Q.natDegree≤ J+4*s→T Q=0 →
@@ -1727,12 +1725,12 @@ structure FixedData (F:ContactPoly (Polynomial K)) (x:ι↪K) (y:ι→ K[X])
 def FixedPrize (F G:ContactPoly (Polynomial K)) (x:ι↪K) (y:ι→ K[X])
   (k:ι→ℕ) (U:Finset ι) (S:Finset K) (P:K→ K[X]) (t:K[X]) (s d b:ℕ):Prop:=
  (∀i,k i=0→Tangent47.fibre F (x i) (y i) 1≠0 →
-  OrdGE (F.resultant G 1 s) (x i) (y i) d) ∧
- (∀i∈U,OrdGE (F.resultant G 1 s) (x i) (y i) (s+2*b)) ∧
+  OrdGE (F.resultant G 1 s) (x i) (y i) d)∧
+ (∀i∈U,OrdGE (F.resultant G 1 s) (x i) (y i) (s+2*b))∧
  ∀z∈S,evalContact (evalZContact F z) (P z)=0 →
-  ∃W:K[X],evalContact (evalZContact G z) (P z)=t^(4*s)*W ∧
+  ∃W:K[X],evalContact (evalZContact G z) (P z)=t^(4*s)*W∧
    (∀i,k i=0→(P z).eval (x i)=(y i).eval z→(Tangent47.fibre F (x i) (y i) 1).eval z≠0 →
-     (X-C (x i))^(2*d)∣W) ∧
+     (X-C (x i))^(2*d)∣W)∧
    (∀i∈U,(X-C (x i))^(2*b)∣W)
 variable {F:ContactPoly (Polynomial K)} {x:ι↪K} {y:ι→ K[X]} {k:ι→ℕ} {U:Finset ι}
   {S:Finset K} {P:K→ K[X]} {t:K[X]} {H:ℕ}
@@ -1850,7 +1848,7 @@ variable {ι:Type} {q d:ℕ}
 def Moved (x:ι↪K) (S:Finset K) (P:K→ K[X]) (t:K[X]) (bonus:K→ℕ)
   (F G:ContactPoly (Polynomial K)):Prop:=
  ∀z∈S,evalContact (evalZContact F z) (P z)=0 →
-  ∃R:K[X],R≠0∧bonus z≤ R.natDegree∧IsCoprime R t ∧
+  ∃R:K[X],R≠0∧bonus z≤ R.natDegree∧IsCoprime R t∧
    (∀i,IsCoprime (X-C (x i)) R)∧R∣evalContact (evalZContact G z) (P z)
 def Travel (E:Type) (F:ContactPoly (Polynomial K)) (x:ι↪K) (y:ι→ K[X]) (U:Finset ι)
   (S:Finset K) (P:K→ K[X]) (t:K[X]) (s J w W top h:ℕ) (bonus:K→ℕ):Prop:=
@@ -1869,9 +1867,9 @@ namespace Graph
 variable (g:Graph K q d)
 def Passage (A:K[X]) (F:ContactPoly (Polynomial K)) (x:ι↪K)
   (P:K→ K[X]) (t:K[X]) (a:ℕ) (bonus:K→ℕ):Prop:=
- ∀z∈g.S,∃μ b e h:K[X],Nonempty (Frame (g.r z) A μ (evalZContact F z)) ∧
-  IsCoprime (g.r z) t∧(∀i,IsCoprime (X-C (x i)) (g.r z)) ∧
-  g.r z=b*e∧b∣P z-μ∧IsCoprime (g.r z) h∧((evalZContact F z).coeff 1).eval (P z)=b^4*h ∧
+ ∀z∈g.S,∃μ b e h:K[X],Nonempty (Frame (g.r z) A μ (evalZContact F z))∧
+  IsCoprime (g.r z) t∧(∀i,IsCoprime (X-C (x i)) (g.r z))∧
+  g.r z=b*e∧b∣P z-μ∧IsCoprime (g.r z) h∧((evalZContact F z).coeff 1).eval (P z)=b^4*h∧
   bonus z≤ a*d+4*a*e.natDegree
 theorem travel [Fintype K] (D s a J w W top h:ℕ) (bonus:K→ℕ) (A:K[X]) (n:ℕ→ℕ)
   (x:ι↪K) (y:ι→ K[X]) (U:Finset ι) (yd:∀i,(y i).natDegree≤ q)
@@ -1904,10 +1902,6 @@ theorem travel [Fintype K] (D s a J w W top h:ℕ) (bonus:K→ℕ) (A:K[X]) (n:�
   rw[eq] at all
   simp only[spec_res] at all
   exact (p.cone (evalZContact G z) s).boost a al all (P z) b e h' _ br bp ch ew
-
--- When the two factors of the pencil member are coprime, the
--- extra powers of its uncancelled factor can be combined with the
--- original order on its cancelled factor without discount.
 section
 set_option maxHeartbeats 2400000
 theorem finish71 (r b e h V:K[X]) (m s:ℕ)
@@ -1920,7 +1914,7 @@ theorem finish71 (r b e h V:K[X]) (m s:ℕ)
  rw[mul_assoc,←pow_add,show m+(4*m+620)=5*m+620 by omega]
  exact cp.pow.mul_dvd ((dvd_mul_right _ _).trans ((dvd_mul_right _ _).trans base)) u
 theorem pair71 {α β:Type} (M:BiPoly (Polynomial K) →ₗ[K] (α→ K)) (N:BiPoly (Polynomial K) →ₗ[K] (β→ K)):
- ∃T:BiPoly (Polynomial K) →ₗ[K] (α ⊕ β → K),∀Q,T Q=0→M Q=0 ∧ N Q=0:=by
+ ∃T:BiPoly (Polynomial K) →ₗ[K] (α ⊕ β → K),∀Q,T Q=0→M Q=0∧N Q=0:=by
  refine ⟨LinearMap.pi (Sum.elim (fun i=>(LinearMap.proj i).comp M)
    (fun j=>(LinearMap.proj j).comp N)),?_⟩
  intro Q ht
@@ -1928,11 +1922,11 @@ theorem pair71 {α β:Type} (M:BiPoly (Polynomial K) →ₗ[K] (α→ K)) (N:BiP
 def Passage71 (A:K[X]) (F:ContactPoly (Polynomial K)) (x:ι↪K)
   (P:K→ K[X]) (t:K[X]) (a:ℕ) (bonus:K→ℕ):Prop:=
  ∃N H:K[X],N.natDegree≤3500000∧H.natDegree≤2500000∧
- ∀z∈g.S,∃μ b e h:K[X],Nonempty (Frame (g.r z) A μ (evalZContact F z)) ∧
-  IsCoprime (g.r z) t∧(∀i,IsCoprime (X-C (x i)) (g.r z)) ∧
-  g.r z=b*e∧b∣P z-μ∧IsCoprime (g.r z) h∧((evalZContact F z).coeff 1).eval (P z)=b^4*h ∧
+ ∀z∈g.S,∃μ b e h:K[X],Nonempty (Frame (g.r z) A μ (evalZContact F z))∧
+  IsCoprime (g.r z) t∧(∀i,IsCoprime (X-C (x i)) (g.r z))∧
+  g.r z=b*e∧b∣P z-μ∧IsCoprime (g.r z) h∧((evalZContact F z).coeff 1).eval (P z)=b^4*h∧
   (IsCoprime b e∧IsCoprime e H∧e∣H*P z-N∧
-  bonus z≤ a*d+(4*a+620)*e.natDegree ∨ bonus z≤a*d+4*a*e.natDegree)
+  bonus z≤ a*d+(4*a+620)*e.natDegree∨bonus z≤a*d+4*a*e.natDegree)
 theorem travel71 [Fintype K] (D s a J w W top h:ℕ) (bonus:K→ℕ) (A:K[X]) (n:ℕ→ℕ)
   (x:ι↪K) (y:ι→ K[X]) (U:Finset ι) (yd:∀i,(y i).natDegree≤ q)
   (dt:top+q*J≤ q*D) (nz:A≠0)
@@ -1987,7 +1981,6 @@ theorem travel71 [Fintype K] (D s a J w W top h:ℕ) (bonus:K→ℕ) (A:K[X]) (n
   have start:=all z hz
   simp only[eq,spec_res] at start
   exact finish71 _ _ _ _ _ a s br ch cb ((p.cone (evalZContact G z) s).boost a al start (P z) b e h' _ br bp ch ew) tail
-
 theorem finish73 (r b e h V:K[X]) (m s:ℕ)
  (br:r=b*e) (bh:IsCoprime r h) (cp:IsCoprime b e)
  (base:r^m*e^(4*m)∣V) (more:e^(5*m+2200)∣(b^4*h)^s*V):
@@ -2000,11 +1993,11 @@ theorem finish73 (r b e h V:K[X]) (m s:ℕ)
 def Passage73 (A:K[X]) (F:ContactPoly (Polynomial K)) (x:ι↪K)
   (P:K→ K[X]) (t:K[X]) (a:ℕ) (bonus:K→ℕ):Prop:=
  ∃N H:K[X],N.natDegree≤3500000∧H.natDegree≤2500000∧
- ∀z∈g.S,∃μ b e h:K[X],Nonempty (Frame (g.r z) A μ (evalZContact F z)) ∧
-  IsCoprime (g.r z) t∧(∀i,IsCoprime (X-C (x i)) (g.r z)) ∧
-  g.r z=b*e∧b∣P z-μ∧IsCoprime (g.r z) h∧((evalZContact F z).coeff 1).eval (P z)=b^4*h ∧
+ ∀z∈g.S,∃μ b e h:K[X],Nonempty (Frame (g.r z) A μ (evalZContact F z))∧
+  IsCoprime (g.r z) t∧(∀i,IsCoprime (X-C (x i)) (g.r z))∧
+  g.r z=b*e∧b∣P z-μ∧IsCoprime (g.r z) h∧((evalZContact F z).coeff 1).eval (P z)=b^4*h∧
   (IsCoprime b e∧IsCoprime e H∧e∣H*P z-N∧
-  bonus z≤ a*d+(4*a+2200)*e.natDegree ∨ bonus z≤a*d+4*a*e.natDegree)
+  bonus z≤ a*d+(4*a+2200)*e.natDegree∨bonus z≤a*d+4*a*e.natDegree)
 theorem travel73 [Fintype K] (D s a J w W top h:ℕ) (bonus:K→ℕ) (A:K[X]) (n:ℕ→ℕ)
   (x:ι↪K) (y:ι→ K[X]) (U:Finset ι) (yd:∀i,(y i).natDegree≤ q)
   (dt:top+q*J≤ q*D) (nz:A≠0)
@@ -2060,7 +2053,6 @@ theorem travel73 [Fintype K] (D s a J w W top h:ℕ) (bonus:K→ℕ) (A:K[X]) (n
   simp only[eq,spec_res] at start
   exact finish73 _ _ _ _ _ a s br ch cb ((p.cone (evalZContact G z) s).boost a al start (P z) b e h' _ br bp ch ew) tail
 end
-
 end Graph
 end
 section
@@ -2083,7 +2075,6 @@ end
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48
 end UnitFourthPoleSweep48
-
 section UnitFlexRow60
 namespace ProximityPrize.SubmissionBinaryLower.Pole48
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
@@ -2101,9 +2092,9 @@ open B6402MissedFibres B6402LocatorDivision BCHKSSubstitutionVanish Tangent47
 variable {ι:Type} [Fintype ι] [DecidableEq ι]
 variable {F:ContactPoly (Polynomial K)} {x:ι↪K} {y:ι→ K[X]} {k:ι→ℕ} {U:Finset ι}
   {S:Finset K} {P:K→ K[X]} {t:K[X]} {H:ℕ}
-def bill (k m s d b:ℕ) (u:Prop) [Decidable u]:ℕ :=
+def bill (k m s d b:ℕ) (u:Prop) [Decidable u]:ℕ:=
  if k=0 then d else if u then s+2*b else resultantOrder m k s
-def fitted (k m d b:ℕ) (u:Prop) [Decidable u]:ℕ :=
+def fitted (k m d b:ℕ) (u:Prop) [Decidable u]:ℕ:=
  if k=0 then d else if u then b else m
 namespace FixedData
 variable (p:FixedData F x y k U S P t H)
@@ -2170,7 +2161,6 @@ open B6407MixedGradedShear B6402ExceptionalSystem B6407TotalDegree P64Caps.Weigh
 namespace Count
 section
 def height (d k:ℕ):ℕ:=
- -- This short initial interval has a separate height ceiling.
  if k<2768 then
   (24531740000+470114800*d-1048575*k-2065700*(15776-k))/2+1
  else if k<10776 then
@@ -2238,8 +2228,6 @@ theorem price (q d:ℕ) (lo:36≤ d):
  have h:=mul_le_mul_of_nonneg_left (total d lo) (Nat.cast_nonneg (α:=ℤ) q)
  unfold charge at h
  linarith only[h]
-/-- For a large pivot, the price of each cancelled degree limits
-the profitable graph depth. For smaller pivots the longer test is affordable. -/
 def chargeWide64 (d k:ℕ):ℤ:=(8880-free 2200 1776 k:ℕ)*(height d k:ℤ)
 theorem chunkWide64 (d i j:ℕ) (a b c e:ℤ) (ij:i≤ j)
   (bound:∀k∈Finset.Ico i j,
@@ -2412,10 +2400,8 @@ theorem forcePad60 (a:ℕ) (al:a≤2048) [Fintype K] {ι:Type} {q d:ℕ} (g:Grap
   omega
  intro k hk
  have n:=Nat.mul_le_mul_left (15776-k) low
- -- The charged rows keep their original envelope. The new local order
- -- loses at most 38 per point, covered by the extra interpolation layer.
- have loss : (15776-k)*U.card ≤ (15738-k)*U.card+79691776 := by
-  have t := Nat.mul_le_mul_right U.card (show 15776-k≤15738-k+38 by omega)
+ have loss : (15776-k)*U.card ≤ (15738-k)*U.card+79691776:=by
+  have t:=Nat.mul_le_mul_right U.card (show 15776-k≤15738-k+38 by omega)
   rw [Nat.add_mul] at t
   omega
  unfold height
@@ -2424,7 +2410,6 @@ theorem forcePad60 (a:ℕ) (al:a≤2048) [Fintype K] {ι:Type} {q d:ℕ} (g:Grap
    (by omega) (by omega) (by linarith only[hm]) (by linarith only[hd])
   rw[mul_comm _ 2065700] at e
   omega
- -- On the charged rows the interpolation stops at 15776 - 2768.
  split
  ·have e:=padAffine60 (15776-k) 5000 13008 U.card 2065700 W (24311740000+565000000)
    (by omega) (by omega) (by linarith only[hm]) (by linarith only[hm,hd])
@@ -2459,10 +2444,8 @@ theorem forcePad71 (a:ℕ) (al:a≤2048) [Fintype K] {ι:Type} {q d:ℕ} (g:Grap
   omega
  intro k hk
  have n:=Nat.mul_le_mul_left (15776-k) low
- -- The charged rows keep their original envelope. The new local order
- -- loses at most 38 per point, covered by the extra interpolation layer.
- have loss : (15776-k)*U.card ≤ (15738-k)*U.card+79691776 := by
-  have t := Nat.mul_le_mul_right U.card (show 15776-k≤15738-k+38 by omega)
+ have loss : (15776-k)*U.card ≤ (15738-k)*U.card+79691776:=by
+  have t:=Nat.mul_le_mul_right U.card (show 15776-k≤15738-k+38 by omega)
   rw [Nat.add_mul] at t
   omega
  unfold height
@@ -2471,7 +2454,6 @@ theorem forcePad71 (a:ℕ) (al:a≤2048) [Fintype K] {ι:Type} {q d:ℕ} (g:Grap
    (by omega) (by omega) (by linarith only[hm]) (by linarith only[hd])
   rw[mul_comm _ 2065700] at e
   omega
- -- On the charged rows the interpolation stops at 15776 - 2768.
  split
  ·have e:=padAffine60 (15776-k) 5000 13008 U.card 2065700 W (24311740000+565000000)
    (by omega) (by omega) (by linarith only[hm]) (by linarith only[hm,hd])
@@ -2487,7 +2469,6 @@ end
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48
 end UnitFlexRow60
-
 section UnitFourthMotionToll48
 namespace ProximityPrize.SubmissionBinaryLower.B6430StrongFourthGates
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
@@ -2606,11 +2587,11 @@ theorem gate2_load {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q)
  unfold gate2Weight A48 at *
  omega
 def Gate2Certificate (u₀ u₁:I→K) (q:ℕ) (S:Finset K) (P:K→K[X]) (Az:K→Finset I):Prop:=
- ∃ (Q:BiPoly (Polynomial K)) (E:Finset K),Q≠0∧Q.natDegree≤22337 ∧
-  E.card≤2097152*(42*q) ∧
-  (∀ j a,((Q.coeff j).coeff a).natDegree≤470092400*q) ∧
-  weightedSupportDegree Q wY≤24100000000 ∧
-  (∀ z∈S,z ∉ E→BCHKSSubstitutionVanish.triEval Q z (P z)=0) ∧
+ ∃ (Q:BiPoly (Polynomial K)) (E:Finset K),Q≠0∧Q.natDegree≤22337∧
+  E.card≤2097152*(42*q)∧
+  (∀ j a,((Q.coeff j).coeff a).natDegree≤470092400*q)∧
+  weightedSupportDegree Q wY≤24100000000∧
+  (∀ z∈S,z ∉ E→BCHKSSubstitutionVanish.triEval Q z (P z)=0)∧
   (∀ z∈S,(weightedSupportDegree Q wY:ℤ) -
    (∑ i∈Az z,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ)) +
    2*(4569:ℤ)*((Az z).card-(A48:ℤ))≤231900000)
@@ -2640,11 +2621,11 @@ end
 section
 private theorem g2_src_early:
   affineMoments 1048575 2200 13538 2201 =
-   ![2423301,3554174800,0,3726817063822600,6150179859573245650,0,0,0]:=
+   ![2423301,3554174800,0,0xd3d85373b6508,0x5559d3ff4aa006d2,0,0,0]:=
  earlyVectorReceipt _ _ _ _ (by decide) (by decide) (by decide) _ (by decide +kernel)
 private theorem g2_src_long:
   affineMoments 1048575 2200 13538 13537 =
-   ![27368169,199832871492,0,209539724014516500,1905692947762274567050,0,0,0]:=by
+   ![27368169,199832871492,0,0x2e86f44d037f914,0x674ecd6732216b038a,0,0,0]:=by
  apply extendPairReceipt 1048575 2200 13538 2201 5668 0 2200 0 2201 0 0 (by decide) _ _ g2_src_early
  ·intro j hj
   constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
@@ -2653,7 +2634,7 @@ private theorem g2_src_long:
  ·decide +kernel
 private theorem g2_src_full:
   affineMoments 1048575 2200 13538 13538 =
-   ![27370369,199862652892,0,209570952043602600,1906115681592013102750,0,0,0]:=by
+   ![27370369,199862652892,0,0x2e88baba7cca2a8,0x6754ab415fcd861e9e,0,0,0]:=by
  rw[show (13538:ℕ)=13537+1 by decide,momentsNext,g2_src_long]
  decide +kernel
 private theorem g2_src_moments:
@@ -2662,11 +2643,11 @@ private theorem g2_src_moments:
  rw[moments_eq_affineMoments,g2_src_full];rfl
 private theorem g2_cof_early:
   affineMoments 1048575 2199 13533 2200 =
-   ![2421100,3549332600,0,3721739656378700,6139009563196665650,0,0,0]:=
+   ![2421100,3549332600,0,0xd38e70a2a394c,0x553224abff102f32,0,0,0]:=
  earlyVectorReceipt _ _ _ _ (by decide) (by decide) (by decide) _ (by decide +kernel)
 private theorem g2_cof_long:
   affineMoments 1048575 2199 13533 13532 =
-   ![27345834,199594830710,0,209290120438556684,1902717455624716511660,0,0,0]:=by
+   ![27345834,199594830710,0,0x2e78c4173bd280c,0x67258254dc8e4d69ac,0,0,0]:=by
  apply extendPairReceipt 1048575 2199 13533 2200 5666 0 2199 0 2200 0 0 (by decide) _ _ g2_cof_early
  ·intro j hj
   constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
@@ -2675,7 +2656,7 @@ private theorem g2_cof_long:
  ·decide +kernel
 private theorem g2_cof_full:
   affineMoments 1048575 2199 13533 13533 =
-   ![27348033,199624587578,0,209321322744003083,1903139685222017182928,0,0,0]:=by
+   ![27348033,199624587578,0,0x2e7a8a24e123a0b,0x672b5e64717710acd0,0,0,0]:=by
  rw[show (13533:ℕ)=13532+1 by decide,momentsNext,g2_cof_long]
  decide +kernel
 private theorem g2_cof_moments:
@@ -2895,7 +2876,6 @@ end
 end Motion48
 end ProximityPrize.SubmissionBinaryLower.B6430StrongFourthGates
 end UnitFourthMotionToll48
-
 section UnitFourthNatSites48
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
@@ -3081,7 +3061,7 @@ theorem coeff_cap (F:ContactPoly (Polynomial K)) (q j:ℕ):
  ·simp[h]
  exact (Nat.le_add_right _ _).trans ((mixed_le_iff q _ F).mp (le_refl _) 0 j i h)
 theorem coords {z:K} (d:NativeAt g z (P z) (Az z)):
-  (ca g.F).map (evalRingHom z)=Mi d.D 0 ∧
+  (ca g.F).map (evalRingHom z)=Mi d.D 0∧
   (cb g.F).map (evalRingHom z)=(d.D.gj 0).derivative:=by
  have e (k:ℕ):((g.F.coeff 0).coeff k).map (evalRingHom z)=d.D.f0.coeff k:=by
   rw[KerD45Data.f0,d.contact]

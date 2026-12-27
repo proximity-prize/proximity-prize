@@ -11,7 +11,7 @@ set_option maxHeartbeats 1800000
 variable {K:Type*} [Field K]
 abbrev Slots (wY W s q T:ℕ):=Indices (width (wY:=wY) (W:=W) (s:=s) q T)
 local notation "CP" => ContactPoly (Polynomial K)
-noncomputable def read (wY W s q T:ℕ) (p:CP) (j:Slots wY W s q T):K :=
+noncomputable def read (wY W s q T:ℕ) (p:CP) (j:Slots wY W s q T):K:=
  (coord p j.1).coeff j.2.val
 theorem read_source {wY W s q T:ℕ} (hw:0< wY) (u:Slots wY W s q T → K) :
   read wY W s q T (source q T u)=u:=by
@@ -32,7 +32,7 @@ noncomputable def multiples (f:CP) (wY W s q T:ℕ) :
  toFun u:=read wY W s q T (f*source q (T-mixed q f) u)
  map_add' u v:=by rw[source_add,mul_add,read_add]
  map_smul' a u:=by
-  rw[source_smul,mul_left_comm f _ _,read_smul]; rfl
+  rw[source_smul,mul_left_comm f _ _,read_smul];rfl
 theorem proper_resultant [CharP K 2] (f:CP) (wY W s q T:ℕ) (hw:0< wY)
   (hirr:Irreducible f) (hR:0< f.natDegree) (dF:contactDeriv f=0)
   (hirrK:Irreducible (liftCRat f))
@@ -44,7 +44,7 @@ theorem proper_resultant [CharP K 2] (f:CP) (wY W s q T:ℕ) (hw:0< wY)
  have eg:read wY W s q T G=u:=read_source hw u
  have gne:G≠0:=by
   intro h
-  have hu:u=0:=by rw[←eg,h]; funext j; simp[read,coord]
+  have hu:u=0:=by rw[←eg,h];funext j;simp[read,coord]
   exact outside (hu ▸ Submodule.zero_mem _)
  apply resultant_ne_zero_of_not_dvd f G f.natDegree s hirrK rfl hR gs gne
  rintro ⟨c,h⟩
@@ -64,19 +64,19 @@ variable {K:Type*} [Field K]
 def localWidth {m s:ℕ} (q T:ℕ) (j:LocalBasisIdx m s):=T+1-q*localWeight j.1
 abbrev Seeds (m s q T:ℕ):=Indices (localWidth (m:=m) (s:=s) q T)
 abbrev Global (K:Type*) (w W s q T:ℕ):=Slots w W s q T → K
-abbrev Aux (K:Type*) {ι:Type*} (m k:ι → ℕ) (s d q T H:ℕ) :=
+abbrev Aux (K:Type*) {ι:Type*} (m k:ι → ℕ) (s d q T H:ℕ):=
  (i:ι) → Seeds (m i-k i) (s-d) q (T-H) → K
-abbrev Rows (K:Type*) {ι:Type*} (m:ι → ℕ) (s q T:ℕ) :=
+abbrev Rows (K:Type*) {ι:Type*} (m:ι → ℕ) (s q T:ℕ):=
  (i:ι) → Seeds (m i) s q T → K
 noncomputable def pairing {α:Type*} [Fintype α] (l:α → ℕ) (entry:α → K[X]) :
   (Indices l → K) →ₗ[K] K[X] where
- toFun u := ∑ j,decode l u j*entry j
+ toFun u:=∑ j,decode l u j*entry j
  map_add' u v:=by simp only[decode_add,add_mul,Finset.sum_add_distrib]
- map_smul' c u:=by simp only[decode_smul,mul_assoc,← Finset.mul_sum,Polynomial.smul_eq_C_mul]; rfl
+ map_smul' c u:=by simp only[decode_smul,mul_assoc,← Finset.mul_sum,Polynomial.smul_eq_C_mul];rfl
 variable {ι:Type*} {w W WF s d q T H:ℕ}
 variable (m k:ι → ℕ) (x:ι → K) (y:ι → K[X]) (fc:KerDIdx w WF d → K[X])
 noncomputable def primary :
-  (Global K w W s q T × Aux K m k s d q T H) →ₗ[K] Rows K m s q T :=
+  (Global K w W s q T × Aux K m k s d q T H) →ₗ[K] Rows K m s q T:=
  LinearMap.pi fun i => LinearMap.pi fun r =>
   (lcoeff K r.2.val).comp
    (((pairing (width q T) (fun e:KerDIdx w W s => kerDLocalNF (m i) s (C (x i)) (y i) e.1 r.1)).comp
@@ -85,9 +85,9 @@ noncomputable def primary :
      prodLocalNF (C (x i)) (y i) fc a.1 r.1)).comp
      ((LinearMap.proj i).comp (LinearMap.snd K _ _))))
 noncomputable def localized {l t:ℕ} (x:K) (y:K[X])
-  (p:KerDIdx w l t → K[X]):LocalPoly (Polynomial K) :=
+  (p:KerDIdx w l t → K[X]):LocalPoly (Polynomial K):=
  ∑ e,locC (p e)*kerDLocalPoly (C x) y e.1
-noncomputable def multiplier {m s:ℕ} (p:LocalBasisIdx m s → K[X]):LocalPoly (Polynomial K) :=
+noncomputable def multiplier {m s:ℕ} (p:LocalBasisIdx m s → K[X]):LocalPoly (Polynomial K):=
  ∑ j,locC (p j)*localBasisElem j.1
 theorem kernel_contact [CharP K 2] (hw:0< w) (hd:d≤ s) (hH:H≤ T)
   (hy:∀ i,(y i).natDegree≤ q)
@@ -100,7 +100,7 @@ theorem kernel_contact [CharP K 2] (hw:0< w) (hd:d≤ s) (hH:H≤ T)
  ·exact fun e => decode_with_grade (fun j:KerDIdx w W s => q*grade j.1) T u.1 e
  ·exact fun e => decode_with_grade (fun j:LocalBasisIdx (m i-k i) (s-d) => q*localWeight j.1) (T-H) (u.2 i) e
  ·intro j n hn
-  have hn':n<localWidth q T j:=by unfold localWidth; omega
+  have hn':n<localWidth q T j:=by unfold localWidth;omega
   exact congrFun (congrFun hu i) ⟨j,n,hn'⟩
 theorem decode_zero {α:Type*} (l:α → ℕ) (i:α):decode (K:=K) l 0 i=0:=by
  unfold decode
@@ -149,10 +149,10 @@ theorem interpolate (hw:0< w) (hd:d≤ s) (hH:H≤ T)
     Fintype.card (Slots w W s q T) +
     (∑ i,Fintype.card (Seeds (m i-k i) (s-d) q (T-H)))+Fintype.card β) :
   ∃ (u:Global K w W s q T) (v:Aux K m k s d q T H) (z:β → K),
-   extra ((u,v),z)=0∧resultant F (source q T u) F.natDegree s≠0 ∧
+   extra ((u,v),z)=0∧resultant F (source q T u) F.natDegree s≠0∧
    (∀ i,twOrdGE (localized (x i) (y i) (decode (width q T) u) -
-     localized (x i) (y i) fc*multiplier (decode (localWidth q (T-H)) (v i))) (m i)) ∧
-   contactDeriv (source q T u)=0∧(source q T u).natDegree≤ s ∧
+     localized (x i) (y i) fc*multiplier (decode (localWidth q (T-H)) (v i))) (m i))∧
+   contactDeriv (source q T u)=0∧(source q T u).natDegree≤ s∧
     wdeg w (source q T u)≤ W∧B6402MixedDegree.mixed q (source q T u)≤ T:=by
  classical
  let rows:=((primary m k x y fc).comp (LinearMap.fst K _ (β → K))).prod extra
@@ -164,9 +164,9 @@ theorem interpolate (hw:0< w) (hd:d≤ s) (hH:H≤ T)
   have he:extra ((u,v),z)=0:=congrArg Prod.snd hz
   change u=0 at hu
   have hv:v=0:=zero_aux m k x y fc hw hd hH hy hfc ord exactOrd (u,v) hp hu
-  subst u; subst v
+  subst u;subst v
   have hh:=extra_unique z he
-  subst z; rfl
+  subst z;rfl
  have hdim:Module.finrank K (Rows K m s q T × (ε → K)) +
    Module.finrank K (Global K w (W-wdeg w F) (s-F.natDegree) q (T-B6402MixedDegree.mixed q F)) <
    Module.finrank K ((Global K w W s q T × Aux K m k s d q T H) × (β → K)):=by
@@ -191,58 +191,57 @@ theorem widths {α:Type*} [Fintype α] (v:α → ℕ) (q T:ℕ)
  simp only[Fintype.card_fin]
  rw[Finset.mul_sum,←Finset.sum_add_distrib]
  calc
-  _ = ∑ _:α,(T+1) :=
+  _ = ∑ _:α,(T+1):=
      Finset.sum_congr rfl (fun i _ => Nat.sub_add_cancel (cap i))
   _=_:=by simp
-def globalSlope (w W s:ℕ) :=
- ∑ k∈Finset.range (s+1), ∑ r∈Finset.range 2,
+def globalSlope (w W s:ℕ):=
+ ∑ k∈Finset.range (s+1),∑ r∈Finset.range 2,
   if k+r≤ s∧k*(w-1)+r*w≤ W then
    let rem:=W-(k*(w-1)+r*w)
    let n:=rem/(2*w)
    k*((n+1)*(rem/2+1)-w*n*(n+1)/2)
   else 0
-/-  Group the slope exponent by its outer parity block as in PR 694. -/
 theorem slope_sum (wY W s:ℕ) (hwY:0< wY) :
   (∑ e∈kerDIdxFinset wY W s,e.1)=globalSlope wY W s:=by
  unfold kerDIdxFinset globalSlope
  rw[Finset.sum_biUnion]
- ·apply Finset.sum_congr rfl; intro k _
+ ·apply Finset.sum_congr rfl;intro k _
   rw[Finset.sum_biUnion]
-  ·apply Finset.sum_congr rfl; intro r _
+  ·apply Finset.sum_congr rfl;intro r _
    by_cases hkr:k+r ≤ s
-   ·simp only[hkr, ↓reduceIte,true_and]
+   ·simp only[hkr,↓reduceIte,true_and]
     by_cases hcost:k*(wY-1)+r*wY≤W
-    ·simp only[hcost, ↓reduceIte]
+    ·simp only[hcost,↓reduceIte]
      rw[Finset.sum_biUnion]
      ·trans ∑ b∈Finset.range ((W-(k*(wY-1)+r*wY))/(2*wY)+1),
         k*((W-(k*(wY-1)+r*wY)-2*b*wY)/2+1)
-      ·apply Finset.sum_congr rfl; intro b _
+      ·apply Finset.sum_congr rfl;intro b _
        rw[Finset.sum_image]
        ·simp[Finset.sum_const,smul_eq_mul,mul_comm]
-       ·intro a1 _ a2 _ h; exact (Prod.mk.inj (Prod.mk.inj (Prod.mk.inj h).2).2).2
+       ·intro a1 _ a2 _ h;exact (Prod.mk.inj (Prod.mk.inj (Prod.mk.inj h).2).2).2
       ·rw[←Finset.mul_sum,sum_parity_block_eq wY (W-(k*(wY-1)+r*wY)) hwY]
      ·intro b1 _ b2 _ hne
-      dsimp only[Function.onFun]; rw[Finset.disjoint_left]; intro x hx1 hx2
+      dsimp only[Function.onFun];rw[Finset.disjoint_left];intro x hx1 hx2
       simp only[Finset.mem_image] at hx1 hx2
-      rcases hx1 with ⟨_,_,rfl⟩; rcases hx2 with ⟨_,_,h⟩
+      rcases hx1 with ⟨_,_,rfl⟩;rcases hx2 with ⟨_,_,h⟩
       exact hne (Prod.mk.inj (Prod.mk.inj (Prod.mk.inj h).2).2).1.symm
     ·simp[hcost]
    ·simp[hkr]
   ·intro r1 _ r2 _ hne
-   dsimp only[Function.onFun]; rw[Finset.disjoint_left]; intro x hx1 hx2
-   split_ifs at hx1<;>[skip; simp at hx1; simp at hx1]
-   split_ifs at hx2<;>[skip; simp at hx2; simp at hx2]
+   dsimp only[Function.onFun];rw[Finset.disjoint_left];intro x hx1 hx2
+   split_ifs at hx1<;>[skip;simp at hx1;simp at hx1]
+   split_ifs at hx2<;>[skip;simp at hx2;simp at hx2]
    simp only[Finset.mem_biUnion,Finset.mem_image] at hx1 hx2
-   rcases hx1 with ⟨_,_,_,_,rfl⟩; rcases hx2 with ⟨_,_,_,_,h⟩
+   rcases hx1 with ⟨_,_,_,_,rfl⟩;rcases hx2 with ⟨_,_,_,_,h⟩
    exact hne (Prod.mk.inj (Prod.mk.inj h).2).1.symm
  ·intro k1 _ k2 _ hne
-  dsimp only[Function.onFun]; rw[Finset.disjoint_left]; intro x hx1 hx2
+  dsimp only[Function.onFun];rw[Finset.disjoint_left];intro x hx1 hx2
   simp only[Finset.mem_biUnion] at hx1 hx2
-  rcases hx1 with ⟨r1,_,hx1⟩; rcases hx2 with ⟨r2,_,hx2⟩
-  split_ifs at hx1<;>[skip; simp at hx1; simp at hx1]
-  split_ifs at hx2<;>[skip; simp at hx2; simp at hx2]
+  rcases hx1 with ⟨r1,_,hx1⟩;rcases hx2 with ⟨r2,_,hx2⟩
+  split_ifs at hx1<;>[skip;simp at hx1;simp at hx1]
+  split_ifs at hx2<;>[skip;simp at hx2;simp at hx2]
   simp only[Finset.mem_biUnion,Finset.mem_image] at hx1 hx2
-  rcases hx1 with ⟨_,_,_,_,rfl⟩; rcases hx2 with ⟨_,_,_,_,h⟩
+  rcases hx1 with ⟨_,_,_,_,rfl⟩;rcases hx2 with ⟨_,_,_,_,h⟩
   exact hne (Prod.mk.inj h).1.symm
 theorem global_moment (w W s:ℕ) (hw:0< w) :
   (∑ e:KerDIdx w W s,grade e.1)=yWeightSumClosed w W s+globalSlope w W s:=by
@@ -261,7 +260,7 @@ theorem global_grade_le (w W s:ℕ) (hw:1< w) (e:KerDIdx w W s) :
 theorem local_grade_le (m s:ℕ) (e:LocalBasisIdx m s):localWeight e.1 ≤ s+2*m:=by
  rcases e with ⟨⟨u,j,a,b⟩,he⟩
  have h:=(mem_localBasisFinset_iff m s u j a b).mp he
- change u+j+2*b≤ s+2*m; omega
+ change u+j+2*b≤ s+2*m;omega
 theorem global_dim (w W s q T:ℕ) (hw:1< w) (hcap:q*(W/(w-1))≤ T+1) :
   Fintype.card (Slots w W s q T)+q*(∑ e:KerDIdx w W s,grade e.1) =
    varsKerDExact w W s*(T+1):=by
@@ -286,23 +285,23 @@ variable [CommRing K] [IsDomain K]
 noncomputable def flow (f₀ f₁ v:B):B:=f₁*dXBi v+f₀*v.derivative
 private lemma flow_add (a b p q:B) :
   flow a b (p+q)=flow a b p+flow a b q:=by
- simp only[flow,dXBi_add,derivative_add]; ring
+ simp only[flow,dXBi_add,derivative_add];ring
 private lemma flow_mul (a b p q:B) :
   flow a b (p*q)=flow a b p*q+p*flow a b q:=by
- simp only[flow,dXBi_mul,derivative_mul]; ring
+ simp only[flow,dXBi_mul,derivative_mul];ring
 private lemma flow_one (a b:B):flow a b 1=0:=by
- have h:dXBi (1:B)=0:=by ext j; simp[coeff_dXBi,coeff_one]; split_ifs<;>simp
+ have h:dXBi (1:B)=0:=by ext j;simp[coeff_dXBi,coeff_one];split_ifs<;>simp
  simp[flow,h]
 private lemma flow_eigen_pow (a b v h:B) (hv:flow a b v=h*v) (n:ℕ) :
   flow a b (v^n)=(n:B)*h*v^n:=by
  induction n with
  | zero => simp[flow_one]
- | succ n ih => rw[pow_succ,flow_mul,ih,hv,Nat.cast_succ]; ring
+ | succ n ih => rw[pow_succ,flow_mul,ih,hv,Nat.cast_succ];ring
 private lemma flow_sum (a b:B) (v:ℕ → B) (n:ℕ) :
   flow a b (∑ j∈Finset.range n,v j) = ∑ j∈Finset.range n,flow a b (v j):=by
  induction n with
  | zero =>
-  have h:dXBi (0:B)=0:=by ext j; simp[coeff_dXBi]
+  have h:dXBi (0:B)=0:=by ext j;simp[coeff_dXBi]
   simp[flow,h]
  | succ n ih => rw[Finset.sum_range_succ,Finset.sum_range_succ,flow_add,ih]
 private lemma shifted_sum (a b:ℕ → B) (n:ℕ) (h₀:a 0=0) (hn:b n=0)
@@ -329,10 +328,10 @@ theorem resultant_flow (F G:ContactPoly K) (s:ℕ) (hF:F.natDegree≤1)
  have bY:b.derivative=0:=by
   have hh:=congrArg (fun p:ContactPoly K => p.coeff 2) dF
   have h2:=coeff_eq_zero_of_natDegree_lt (show F.natDegree<2 by omega)
-  have hz:dXBi (0:B)=0:=by ext j; simp[coeff_dXBi]
+  have hz:dXBi (0:B)=0:=by ext j;simp[coeff_dXBi]
   simpa [b,coeff_contactDeriv,h2,hz] using hh
- have ha:flow a b a=h*a:=by simp[flow,haX,haY]; ring
- have hb:flow a b b=h*b:=by simp[flow,bY,h]; ring
+ have ha:flow a b a=h*a:=by simp[flow,haX,haY];ring
+ have hb:flow a b b=h*b:=by simp[flow,bY,h];ring
  let p (j:ℕ):=b*dXBi (G.coeff j)*a^j*b^(s-j)
  let t (j:ℕ):=a*(G.coeff j).derivative*a^j*b^(s-j)
  have gX₀:dXBi (G.coeff 0)=0:=by
@@ -340,7 +339,7 @@ theorem resultant_flow (F G:ContactPoly K) (s:ℕ) (hF:F.natDegree≤1)
  have gYs:(G.coeff s).derivative=0:=by
   have hh:=congrArg (fun v:ContactPoly K => v.coeff (s+1)) dG
   have hh':=coeff_eq_zero_of_natDegree_lt (show G.natDegree< s+1 by omega)
-  have hz:dXBi (0:B)=0:=by ext j; simp[coeff_dXBi]
+  have hz:dXBi (0:B)=0:=by ext j;simp[coeff_dXBi]
   simpa [coeff_contactDeriv,hh',hz] using hh
  have cancel:(∑ j∈Finset.range (s+1),(p j+t j))=0:=by
   apply shifted_sum _ _ _ (by simp[p,gX₀]) (by simp[t,gYs])
@@ -349,7 +348,7 @@ theorem resultant_flow (F G:ContactPoly K) (s:ℕ) (hF:F.natDegree≤1)
    simpa [coeff_contactDeriv] using congrArg (fun v:ContactPoly K => v.coeff (j+1)) dG
   have hh':dXBi (G.coeff (j+1)) = -(G.coeff j).derivative:=eq_neg_of_add_eq_zero_left hh
   dsimp[p,t]
-  rw[hh',show s-j=(s-(j+1))+1 by omega,pow_succ,pow_succ]; ring
+  rw[hh',show s-j=(s-(j+1))+1 by omega,pow_succ,pow_succ];ring
  rw[resultant_deg1_char2]
  change flow a b (∑ j∈Finset.range (s+1),G.coeff j*a^j*b^(s-j)) =
   (s:B)*h*∑ j∈Finset.range (s+1),G.coeff j*a^j*b^(s-j)
@@ -379,7 +378,7 @@ theorem next_layer {a b π φ eigen:B} (hπ:Prime π) (hregular:¬ π∣flow a b
  have hd':π∣flow a b π*u:=⟨_,cancel⟩
  obtain ⟨v,hv⟩:=(hπ.dvd_or_dvd hd').resolve_left hregular
  refine ⟨v,?_⟩
- rw[hu,hv,show 2*j+2=(2*j+1)+1 by omega,pow_succ]; ring
+ rw[hu,hv,show 2*j+2=(2*j+1)+1 by omega,pow_succ];ring
 theorem regular_fibre_next (F G:ContactPoly K) (x:K) (s j:ℕ)
   (hF:F.natDegree≤1) (hG:G.natDegree≤ s)
   (dF:contactDeriv F=0) (dG:contactDeriv G=0)
@@ -391,7 +390,7 @@ theorem regular_fibre_next (F G:ContactPoly K) (x:K) (s j:ℕ)
   apply Polynomial.ext
   intro k
   by_cases hk:k=0
-  ·subst k; simp[coeff_dXBi]
+  ·subst k;simp[coeff_dXBi]
   ·simp[coeff_dXBi,coeff_C,coeff_one,hk]
  apply next_layer hp (a:=F.coeff 0) (b:=F.coeff 1) _ (resultant_flow F G s hF hG dF dG) j hd
  simpa only [flow,hdx,derivative_C,mul_one,mul_zero,add_zero] using hreg
@@ -441,7 +440,7 @@ theorem resultant_on_witness (F G:ContactPoly K) (P:Polynomial K) (s:ℕ)
  refine Finset.sum_congr rfl fun j hj => ?_
  simp only[map_mul,map_pow,coe_evalRingHom,h0,mul_pow]
  have h:((F.coeff 1).eval P)^j*((F.coeff 1).eval P)^(s-j)=((F.coeff 1).eval P)^s:=by
-  rw[←pow_add]; congr 1; have:=Finset.mem_range.mp hj; omega
+  rw[←pow_add];congr 1;have:=Finset.mem_range.mp hj;omega
  linear_combination (G.coeff j).eval P*P.derivative^j*h
 theorem missed_roots_of_resultant (F G:ContactPoly K) (P:Polynomial K) (x:K) (s b:ℕ)
   (hF:F.natDegree≤1) (hG:G.natDegree≤ s) (onF:B6401QuotInterp.evalContact F P=0)
@@ -471,7 +470,7 @@ private theorem slice_weight {F:ContactPoly (Polynomial K)} {q h:ℕ}
  have lo:=le_natDegree_of_ne_zero hcoeff
  have hi:=(mixed_le_iff q h F).mp hf k b a hp
  change p.natDegree+q*(b+k)≤_ at hi
- simp only[zero_mul,zero_add,one_mul]; rw[Nat.mul_add] at hi; omega
+ simp only[zero_mul,zero_add,one_mul];rw[Nat.mul_add] at hi;omega
 private theorem pow_weight {q h:ℕ} {p:BiPoly (Polynomial K)} (hp:WtLE 0 q 1 h p) (b:ℕ) :
   WtLE 0 q 1 (b*h) (p^b):=by
  induction b with
@@ -494,13 +493,13 @@ theorem resultant_weight (F G:ContactPoly (Polynomial K)) (q H T s:ℕ)
  have hl:=(slice_weight hg j).mul (pow_weight (slice_weight hf 0) j)
  have hb:=(hl.mul (pow_weight (slice_weight hf 1) (s-j))) a b l hc
  have:j+(s-j)=s:=Nat.add_sub_of_le (Nat.lt_succ_iff.mp (Finset.mem_range.mp hj))
- rw[←this,Nat.add_mul]; omega
+ rw[←this,Nat.add_mul];omega
 def start (m s i:ℕ):=2*m+3*s-2*i
 abbrev Slice (m s b J:ℕ):=Σ i:Fin b,Fin (J+4*s-start m s i+1)
 abbrev Tests (m s b J cap:ℕ):=Slice m s b J × Fin (cap+1)
 variable {w W s q T:ℕ}
 noncomputable def phi (F:ContactPoly (Polynomial K)) (x:K) (y:K[X])
-  (u:Global K w W s q T):BiPoly (Polynomial K) :=
+  (u:Global K w W s q T):BiPoly (Polynomial K):=
  lineShiftHom x y (resultant F (source q T u) 1 s)
 theorem phi_add (F:ContactPoly (Polynomial K)) (x:K) (y:K[X]) (u v:Global K w W s q T) :
   phi F x y (u+v)=phi F x y u+phi F x y v:=by
@@ -510,19 +509,19 @@ theorem phi_smul (F:ContactPoly (Polynomial K)) (x:K) (y:K[X]) (c:K) (u:Global K
  unfold phi
  rw[source_smul]
  simp only[resultant_deg1_char2,cC,coeff_C_mul,mul_assoc,← Finset.mul_sum,map_mul,lineShiftHom_CC]
- rw[Algebra.smul_def]; rfl
+ rw[Algebra.smul_def];rfl
 noncomputable def equations (F:ContactPoly (Polynomial K)) (x:K) (y:K[X])
   (m b J cap : ℕ) : Global K w W s q T →ₗ[K] (Tests m s b J cap → K) where
  toFun u r:=c3 (phi F x y u) (2*r.1.1.val) (start m s r.1.1+r.1.2.val) r.2.val
- map_add' u v:=by funext r; simp only[phi_add,c3_add,Pi.add_apply]
- map_smul' c u:=by funext r; simp only[phi_smul,c3_smul,Pi.smul_apply,smul_eq_mul,RingHom.id_apply]
+ map_add' u v:=by funext r;simp only[phi_add,c3_add,Pi.add_apply]
+ map_smul' c u:=by funext r;simp only[phi_smul,c3_smul,Pi.smul_apply,smul_eq_mul,RingHom.id_apply]
 theorem tests_zero (F:ContactPoly (Polynomial K)) (x:K) (y:K[X]) (m b J H:ℕ)
   (hw:0< w) (hy:y.natDegree≤ q) (hf:mixed q F≤ H) (u:Global K w W s q T)
   (hu:equations F x y m b J (T+s*H) u=0)
   (i j:ℕ) (hi:i< b) (low:2*m+3*s≤2*i+j) (high:j≤ J+4*s) :
   ((phi F x y u).coeff j).coeff (2*i)=0:=by
  ext l
- have hlow:start m s i≤ j:=by unfold start; omega
+ have hlow:start m s i≤ j:=by unfold start;omega
  have hj:j-start m s i<J+4*s-start m s i+1:=by omega
  by_cases hl:l< T+s*H+1
  ·have hz:=congrFun hu (⟨⟨⟨i,hi⟩,⟨j-start m s i,hj⟩⟩,⟨l,hl⟩⟩:Tests m s b J (T+s*H))
@@ -542,135 +541,135 @@ theorem card_tests (m s b J cap:ℕ) (hm:2*m≤ J+s) (hb:b≤ m) :
   _ = ∑ i:Fin b,(J+4*s-start m s i+1):=Finset.sum_congr rfl (fun i _ => Fintype.card_fin _)
   _ = ∑ i∈Finset.range b,(J+4*s-start m s i+1):=Fin.sum_univ_eq_sum_range (fun i:ℕ => J+4*s-start m s i+1) b
   _=_:=B6402QuotientDimension.regular_layers J s m b hm hb
-abbrev TightTests (m s b J q cap : ℕ) :=
-  Σ p : Slice m s b J, Fin (cap + 1 - q * (start m s p.1 + p.2))
+abbrev TightTests (m s b J q cap : ℕ):=
+  Σ p : Slice m s b J,Fin (cap+1 - q*(start m s p.1+p.2))
 noncomputable def tight_equations (F : ContactPoly (Polynomial K)) (x : K) (y : K[X])
   (m b J cap : ℕ) : Global K w W s q T →ₗ[K] (TightTests m s b J q cap → K) where
- toFun u r := c3 (phi F x y u) (2 * r.1.1.val) (start m s r.1.1 + r.1.2.val) r.2.val
- map_add' u v := by funext r; simp only [phi_add, c3_add, Pi.add_apply]
- map_smul' c u := by funext r; simp only [phi_smul, c3_smul, Pi.smul_apply, smul_eq_mul, RingHom.id_apply]
+ toFun u r:=c3 (phi F x y u) (2*r.1.1.val) (start m s r.1.1+r.1.2.val) r.2.val
+ map_add' u v:=by funext r;simp only [phi_add,c3_add,Pi.add_apply]
+ map_smul' c u:=by funext r;simp only [phi_smul,c3_smul,Pi.smul_apply,smul_eq_mul,RingHom.id_apply]
 theorem tight_tests_zero (F : ContactPoly (Polynomial K)) (x : K) (y : K[X]) (m b J H : ℕ)
   (hw : 0 < w) (hy : y.natDegree ≤ q) (hf : mixed q F ≤ H) (u : Global K w W s q T)
-  (hu : tight_equations F x y m b J (T + s * H) u = 0)
-  (i j : ℕ) (hi : i < b) (low : 2 * m + 3 * s ≤ 2 * i + j) (high : j ≤ J + 4 * s) :
-  ((phi F x y u).coeff j).coeff (2 * i) = 0 := by
+  (hu : tight_equations F x y m b J (T+s*H) u = 0)
+  (i j : ℕ) (hi : i < b) (low : 2*m+3*s ≤ 2*i+j) (high : j ≤ J+4*s) :
+  ((phi F x y u).coeff j).coeff (2*i) = 0:=by
  ext l
- have hlow : start m s i ≤ j := by unfold start; omega
- have hj : j - start m s i < J + 4 * s - start m s i + 1 := by omega
- by_cases hl : l < T + s * H + 1 - q * j
- · have hst : start m s i + (j - start m s i) = j := Nat.add_sub_of_le hlow
-   have hz := congrFun hu (⟨⟨⟨i, hi⟩, ⟨j - start m s i, hj⟩⟩, ⟨l, by simpa only [hst] using hl⟩⟩ :
-     TightTests m s b J q (T + s * H))
-   change (((phi F x y u).coeff (start m s i + (j - start m s i))).coeff (2 * i)).coeff l = 0 at hz
-   simpa only [hst, coeff_zero] using hz
+ have hlow : start m s i ≤ j:=by unfold start;omega
+ have hj : j - start m s i < J+4*s - start m s i+1:=by omega
+ by_cases hl : l < T+s*H+1 - q*j
+ · have hst : start m s i+(j - start m s i) = j:=Nat.add_sub_of_le hlow
+   have hz:=congrFun hu (⟨⟨⟨i,hi⟩,⟨j - start m s i,hj⟩⟩,⟨l,by simpa only [hst] using hl⟩⟩ :
+     TightTests m s b J q (T+s*H))
+   change (((phi F x y u).coeff (start m s i+(j - start m s i))).coeff (2*i)).coeff l = 0 at hz
+   simpa only [hst,coeff_zero] using hz
  · rw [coeff_zero]
    by_contra hn
-   have hr := resultant_weight F (source q T u) q H T s hf (source_bounds hw u).2.2.2
-   have hwgt := P64C6Weights.lineShift_weight _ x y q (T + s * H) hr hy (2 * i) j l hn
-   simp only [zero_mul, zero_add, one_mul] at hwgt
+   have hr:=resultant_weight F (source q T u) q H T s hf (source_bounds hw u).2.2.2
+   have hwgt:=P64C6Weights.lineShift_weight _ x y q (T+s*H) hr hy (2*i) j l hn
+   simp only [zero_mul,zero_add,one_mul] at hwgt
    omega
-def tightRegJSum6 (m s b J : ℕ) : ℕ :=
-  let L0 := J + s - 2 * m + 1
-  3 * b * L0 * (J + 2 * m + 7 * s) + 3 * b * (b - 1) * (4 * m + 6 * s - 1) - 2 * b * (b - 1) * (2 * b - 1)
+def tightRegJSum6 (m s b J : ℕ) : ℕ:=
+  let L0:=J+s - 2*m+1
+  3*b*L0*(J+2*m+7*s)+3*b*(b - 1)*(4*m+6*s - 1) - 2*b*(b - 1)*(2*b - 1)
 private lemma sum_range_add_id (a L : ℕ) :
-  2 * ∑ t ∈ Finset.range L, (a + t) = L * (2 * a + L - 1) := by
+  2 * ∑ t ∈ Finset.range L,(a+t) = L*(2*a+L - 1):=by
  induction L with
  | zero => simp
  | succ k ih =>
-   rw [Finset.sum_range_succ, Nat.mul_add, ih]
+   rw [Finset.sum_range_succ,Nat.mul_add,ih]
    cases k with
    | zero => simp
    | succ k' =>
-     have h1 : 2 * a + (k' + 1) - 1 = 2 * a + k' := by omega
-     have h2 : 2 * a + (k' + 1 + 1) - 1 = 2 * a + k' + 1 := by omega
-     rw [h1, h2]
+     have h1 : 2*a+(k' + 1) - 1 = 2*a+k':=by omega
+     have h2 : 2*a+(k' + 1+1) - 1 = 2*a+k' + 1:=by omega
+     rw [h1,h2]
      ring
-private lemma sum_tight_j_layers (m s b J : ℕ) (hm : 2 * m ≤ J + s) (hb : b ≤ m) :
-  6 * ∑ i ∈ Finset.range b, ∑ t ∈ Finset.range (J + 4 * s - start m s i + 1), (start m s i + t) =
-    tightRegJSum6 m s b J := by
+private lemma sum_tight_j_layers (m s b J : ℕ) (hm : 2*m ≤ J+s) (hb : b ≤ m) :
+  6 * ∑ i ∈ Finset.range b,∑ t ∈ Finset.range (J+4*s - start m s i+1),(start m s i+t) =
+    tightRegJSum6 m s b J:=by
  induction b with
  | zero => simp [tightRegJSum6]
  | succ k ih =>
-   have hk : k ≤ m := by omega
-   rw [Finset.sum_range_succ, Nat.mul_add, ih hk]
-   have h1 := sum_range_add_id (start m s k) (J + 4 * s - start m s k + 1)
-   have hst : start m s k = 2 * m + 3 * s - 2 * k := rfl
-   have hle1 : 2 * k ≤ 2 * m + 3 * s := by omega
-   have hle2 : start m s k ≤ J + 4 * s := by omega
-   have hrow : 6 * ∑ t ∈ Finset.range (J + 4 * s - start m s k + 1), (start m s k + t) =
-     3 * (J + 4 * s - start m s k + 1) * (start m s k + (J + 4 * s)) := by
-    have : 2 * start m s k + (J + 4 * s - start m s k + 1) - 1 = start m s k + (J + 4 * s) := by omega
+   have hk : k ≤ m:=by omega
+   rw [Finset.sum_range_succ,Nat.mul_add,ih hk]
+   have h1:=sum_range_add_id (start m s k) (J+4*s - start m s k+1)
+   have hst : start m s k = 2*m+3*s - 2*k:=rfl
+   have hle1 : 2*k ≤ 2*m+3*s:=by omega
+   have hle2 : start m s k ≤ J+4*s:=by omega
+   have hrow : 6 * ∑ t ∈ Finset.range (J+4*s - start m s k+1),(start m s k+t) =
+     3*(J+4*s - start m s k+1)*(start m s k+(J+4*s)):=by
+    have : 2*start m s k+(J+4*s - start m s k+1) - 1 = start m s k+(J+4*s):=by omega
     rw [this] at h1
     linarith
    rw [hrow]
    unfold tightRegJSum6
    dsimp only
-   have hsub1 : (k + 1) - 1 = k := by omega
-   have hL0 : J + s - 2 * m + 1 + 2 * k = J + 4 * s - start m s k + 1 := by omega
-   have hsum : J + 2 * m + 7 * s - 2 * k = start m s k + (J + 4 * s) := by omega
+   have hsub1 : (k+1) - 1 = k:=by omega
+   have hL0 : J+s - 2*m+1+2*k = J+4*s - start m s k+1:=by omega
+   have hsum : J+2*m+7*s - 2*k = start m s k+(J+4*s):=by omega
    cases k with
    | zero =>
-     simp only [Nat.zero_sub, Nat.mul_zero, Nat.zero_mul, Nat.add_zero, Nat.sub_zero,
-       Nat.zero_add, Nat.mul_one] at hL0 hsum ⊢
-     rw [← hL0, ← hsum, Nat.sub_zero]
+     simp only [Nat.zero_sub,Nat.mul_zero,Nat.zero_mul,Nat.add_zero,Nat.sub_zero,
+       Nat.zero_add,Nat.mul_one] at hL0 hsum ⊢
+     rw [← hL0,← hsum,Nat.sub_zero]
      ring
    | succ k' =>
-     have hsub_ge : 2 * (k' + 1) * ((k' + 1) - 1) * (2 * (k' + 1) - 1) ≤
-       3 * (k' + 1) * (J + s - 2 * m + 1) * (J + 2 * m + 7 * s) +
-       3 * (k' + 1) * ((k' + 1) - 1) * (4 * m + 6 * s - 1) := by
-      have h4m : 2 * (k' + 1) - 1 ≤ 4 * m + 6 * s - 1 := by omega
-      have hle : 2 * (k' + 1) * ((k' + 1) - 1) * (2 * (k' + 1) - 1) ≤
-        3 * (k' + 1) * ((k' + 1) - 1) * (4 * m + 6 * s - 1) := by
-       gcongr; norm_num
+     have hsub_ge : 2*(k' + 1)*((k' + 1) - 1)*(2*(k' + 1) - 1) ≤
+       3*(k' + 1)*(J+s - 2*m+1)*(J+2*m+7*s) +
+       3*(k' + 1)*((k' + 1) - 1)*(4*m+6*s - 1):=by
+      have h4m : 2*(k' + 1) - 1 ≤ 4*m+6*s - 1:=by omega
+      have hle : 2*(k' + 1)*((k' + 1) - 1)*(2*(k' + 1) - 1) ≤
+        3*(k' + 1)*((k' + 1) - 1)*(4*m+6*s - 1):=by
+       gcongr;norm_num
       omega
-     have hsub_ge2 : 2 * (k' + 1 + 1) * (k' + 1) * (2 * (k' + 1 + 1) - 1) ≤
-       3 * (k' + 1 + 1) * (J + s - 2 * m + 1) * (J + 2 * m + 7 * s) +
-       3 * (k' + 1 + 1) * (k' + 1) * (4 * m + 6 * s - 1) := by
-      have h4m : 2 * (k' + 1 + 1) - 1 ≤ 4 * m + 6 * s - 1 := by omega
-      have hle : 2 * (k' + 1 + 1) * (k' + 1) * (2 * (k' + 1 + 1) - 1) ≤
-        3 * (k' + 1 + 1) * (k' + 1) * (4 * m + 6 * s - 1) := by
-       gcongr; norm_num
+     have hsub_ge2 : 2*(k' + 1+1)*(k' + 1)*(2*(k' + 1+1) - 1) ≤
+       3*(k' + 1+1)*(J+s - 2*m+1)*(J+2*m+7*s) +
+       3*(k' + 1+1)*(k' + 1)*(4*m+6*s - 1):=by
+      have h4m : 2*(k' + 1+1) - 1 ≤ 4*m+6*s - 1:=by omega
+      have hle : 2*(k' + 1+1)*(k' + 1)*(2*(k' + 1+1) - 1) ≤
+        3*(k' + 1+1)*(k' + 1)*(4*m+6*s - 1):=by
+       gcongr;norm_num
       omega
-     have h1m : 1 ≤ 4 * m + 6 * s := by omega
-     have h2k : 2 * (k' + 1) ≤ J + 2 * m + 7 * s := by omega
-     rw [← hL0, ← hsum, hsub1]
-     zify [hsub_ge, hsub_ge2, h1m, h2k, hm]
-     have hks1 : ((k' + 1 - 1 : ℕ) : ℤ) = k' := by omega
-     have hks2 : ((2 * (k' + 1) - 1 : ℕ) : ℤ) = 2 * k' + 1 := by omega
-     have hks3 : ((2 * (k' + 1 + 1) - 1 : ℕ) : ℤ) = 2 * k' + 3 := by omega
-     rw [hks1, hks2, hks3]
+     have h1m : 1 ≤ 4*m+6*s:=by omega
+     have h2k : 2*(k' + 1) ≤ J+2*m+7*s:=by omega
+     rw [← hL0,← hsum,hsub1]
+     zify [hsub_ge,hsub_ge2,h1m,h2k,hm]
+     have hks1 : ((k' + 1 - 1 : ℕ) : ℤ) = k':=by omega
+     have hks2 : ((2*(k' + 1) - 1 : ℕ) : ℤ) = 2*k' + 1:=by omega
+     have hks3 : ((2*(k' + 1+1) - 1 : ℕ) : ℤ) = 2*k' + 3:=by omega
+     rw [hks1,hks2,hks3]
      ring
-theorem card_tight_tests (m s b J q cap : ℕ) (hm : 2 * m ≤ J + s) (hb : b ≤ m)
-  (hcap : q * (J + 4 * s) ≤ cap + 1) :
-  6 * Fintype.card (TightTests m s b J q cap) + q * tightRegJSum6 m s b J =
-    6 * ((b * (J + s - 2 * m + 1) + b * (b - 1)) * (cap + 1)) := by
+theorem card_tight_tests (m s b J q cap : ℕ) (hm : 2*m ≤ J+s) (hb : b ≤ m)
+  (hcap : q*(J+4*s) ≤ cap+1) :
+  6*Fintype.card (TightTests m s b J q cap)+q*tightRegJSum6 m s b J =
+    6*((b*(J+s - 2*m+1)+b*(b - 1))*(cap+1)):=by
  rw [Fintype.card_sigma]
  simp only [Fintype.card_fin]
  rw [Fintype.sum_sigma]
  have hsplit :
-   (∑ i : Fin b, ∑ t : Fin (J + 4 * s - start m s i + 1), (cap + 1 - q * (start m s i + t))) +
-   q * (∑ i : Fin b, ∑ t : Fin (J + 4 * s - start m s i + 1), (start m s i + t)) =
-   (∑ i : Fin b, ∑ _t : Fin (J + 4 * s - start m s i + 1), (cap + 1)) := by
-  rw [Finset.mul_sum, ← Finset.sum_add_distrib]
-  apply Finset.sum_congr rfl; intro i _
-  rw [Finset.mul_sum, ← Finset.sum_add_distrib]
-  apply Finset.sum_congr rfl; intro t _
-  have hlt : start m s i + t.val ≤ J + 4 * s := by have := t.isLt; unfold start at *; omega
-  have hqle : q * (start m s i + t.val) ≤ cap + 1 := (Nat.mul_le_mul_left q hlt).trans hcap
+   (∑ i : Fin b,∑ t : Fin (J+4*s - start m s i+1),(cap+1 - q*(start m s i+t))) +
+   q*(∑ i : Fin b,∑ t : Fin (J+4*s - start m s i+1),(start m s i+t)) =
+   (∑ i : Fin b,∑ _t : Fin (J+4*s - start m s i+1),(cap+1)):=by
+  rw [Finset.mul_sum,← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl;intro i _
+  rw [Finset.mul_sum,← Finset.sum_add_distrib]
+  apply Finset.sum_congr rfl;intro t _
+  have hlt : start m s i+t.val ≤ J+4*s:=by have:=t.isLt;unfold start at *;omega
+  have hqle : q*(start m s i+t.val) ≤ cap+1:=(Nat.mul_le_mul_left q hlt).trans hcap
   omega
- have htot : (∑ i : Fin b, ∑ _t : Fin (J + 4 * s - start m s i + 1), (cap + 1)) =
-   (b * (J + s - 2 * m + 1) + b * (b - 1)) * (cap + 1) := by
-  simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul, ← Finset.sum_mul]
-  rw [Fin.sum_univ_eq_sum_range (fun i : ℕ => J + 4 * s - start m s i + 1) b]
-  change (∑ i ∈ Finset.range b, (J + 4 * s - (2 * m + 3 * s - 2 * i) + 1)) * (cap + 1) = _
+ have htot : (∑ i : Fin b,∑ _t : Fin (J+4*s - start m s i+1),(cap+1)) =
+   (b*(J+s - 2*m+1)+b*(b - 1))*(cap+1):=by
+  simp only [Finset.sum_const,Finset.card_univ,Fintype.card_fin,smul_eq_mul,← Finset.sum_mul]
+  rw [Fin.sum_univ_eq_sum_range (fun i : ℕ => J+4*s - start m s i+1) b]
+  change (∑ i ∈ Finset.range b,(J+4*s - (2*m+3*s - 2*i)+1))*(cap+1) = _
   rw [B6402QuotientDimension.regular_layers J s m b hm hb]
- have hjsum : (∑ i : Fin b, ∑ t : Fin (J + 4 * s - start m s i + 1), (start m s i + t)) =
-   ∑ i ∈ Finset.range b, ∑ t ∈ Finset.range (J + 4 * s - start m s i + 1), (start m s i + t) := by
-  rw [Fin.sum_univ_eq_sum_range (fun i : ℕ => ∑ t : Fin (J + 4 * s - start m s i + 1), (start m s i + t)) b]
-  apply Finset.sum_congr rfl; intro i _
-  exact Fin.sum_univ_eq_sum_range (fun t : ℕ => start m s i + t) _
- have h6 := congrArg (6 * ·) hsplit
- rw [Nat.mul_add, htot, hjsum, ← Nat.mul_assoc, Nat.mul_comm 6 q, Nat.mul_assoc,
+ have hjsum : (∑ i : Fin b,∑ t : Fin (J+4*s - start m s i+1),(start m s i+t)) =
+   ∑ i ∈ Finset.range b,∑ t ∈ Finset.range (J+4*s - start m s i+1),(start m s i+t):=by
+  rw [Fin.sum_univ_eq_sum_range (fun i : ℕ => ∑ t : Fin (J+4*s - start m s i+1),(start m s i+t)) b]
+  apply Finset.sum_congr rfl;intro i _
+  exact Fin.sum_univ_eq_sum_range (fun t : ℕ => start m s i+t) _
+ have h6:=congrArg (6 * ·) hsplit
+ rw [Nat.mul_add,htot,hjsum,← Nat.mul_assoc,Nat.mul_comm 6 q,Nat.mul_assoc,
    sum_tight_j_layers m s b J hm hb] at h6
  exact h6
 end ProximityPrize.SubmissionBinaryLower.B6402RegularSystem
@@ -692,15 +691,15 @@ noncomputable def localSource {w W s q T:ℕ} (x:K) (y:K[X]) :
  map_add' u v:=by simp only[localized,decode_add,locC,map_add,add_mul,Finset.sum_add_distrib]
  map_smul' c u:=by
   simp only[localized,decode_smul,locC,map_mul,mul_assoc,←Finset.mul_sum]
-  rw[Algebra.smul_def]; rfl
+  rw[Algebra.smul_def];rfl
 variable {U:Type*} [AddCommGroup U] [Module K U]
 variable {s J T H d b:ℕ}
-noncomputable def quotient (i : ℕ) : (U × ACols K s J T H d b) →ₗ[K] Fibre K :=
+noncomputable def quotient (i : ℕ) : (U × ACols K s J T H d b) →ₗ[K] Fibre K:=
  if hi:i< b then
   (comb3 (auxBox s J T H d i)).comp ((LinearMap.proj (⟨i,hi⟩:Fin b)).comp (LinearMap.snd K _ _))
  else 0
 noncomputable def tests (F : (Fibre K)[X]) (a L : Fibre K) (g : U →ₗ[K] (Fibre K)[X]) :
-  (U × ACols K s J T H d b) →ₗ[K] Eqs K s J T H b :=
+  (U × ACols K s J T H d b) →ₗ[K] Eqs K s J T H b:=
  equations F a L (g.comp (LinearMap.fst K _ _)) quotient b (testBox s J T H)
 theorem quotient_bounds (u:U × ACols K s J T H d b) (i:ℕ) (hi:i< b) :
   Bounds (quotient i u) (s+3*i) (J+5*i-d) (T+i*H-H):=by
@@ -713,7 +712,7 @@ theorem detects (F : (Fibre K)[X]) (a L : Fibre K) (g : U →ₗ[K] (Fibre K)[X]
   (hF:∀ j,Bounds (F.coeff (j+1)) (3*(j+1)) 5 H)
   (ha:Bounds a 0 5 0) (hL:Bounds L 0 d H)
   (hG:∀ j,Bounds ((g v.1).coeff j) (s+3*j) J T)
-  (zero:tests F a L g v=0):remainderConditions F a L b (g v.1) :=
+  (zero:tests F a L g v=0):remainderConditions F a L b (g v.1):=
  by
   let gg:=g.comp (LinearMap.fst K U (ACols K s J T H d b))
   let qq:=quotient (K:=K) (U:=U) (s:=s) (J:=J) (T:=T) (H:=H) (d:=d) (b:=b)
@@ -753,31 +752,31 @@ private theorem boxed_sum {α:Type*} (B:Finset α) {r w z:ℕ} (p:α → Fibre K
  intro a b l ho
  rw[c3_sum]
  exact Finset.sum_eq_zero (fun i hi => (in_box _ _ _ _).mpr (h i hi) a b l ho)
-def Series (p:(Fibre K)[X]) (r w z:ℕ):Prop :=
+def Series (p:(Fibre K)[X]) (r w z:ℕ):Prop:=
   ∀ j,Bounds (p.coeff j) (r+2*j) w z
 private theorem point {r w z:ℕ} {p:Fibre K}
-  (h:∀ a b l,c3 p a b l≠0 → a≤ r∧b≤ w∧l≤ z):Bounds p r w z :=
+  (h:∀ a b l,c3 p a b l≠0 → a≤ r∧b≤ w∧l≤ z):Bounds p r w z:=
  ⟨fun a b l hn => by simpa using (h a b l hn).1,
   fun a b l hn => by simpa using (h a b l hn).2.1,
   fun a b l hn => by simpa using (h a b l hn).2.2⟩
 theorem term (t w r:ℕ) (p:K[X]) (r0:ℕ) (hr:r≤ r0+2*t) :
   Series (monomial t (monomial w (monomial r p))) r0 w p.natDegree:=by
- intro j; apply point
+ intro j;apply point
  intro a b l h
  by_cases ht:t=j<;>by_cases hw:w=b<;>by_cases hR:r=a <;>
   simp[c3,coeff_monomial,Finsupp.single_apply,ht,hw,hR] at h
  exact ⟨by omega,by omega,le_natDegree_of_ne_zero h⟩
 theorem Series.mono {p:(Fibre K)[X]} {r w z r' w' z':ℕ} (h:Series p r w z)
-  (hr:r≤ r') (hw:w≤ w') (hz:z≤ z'):Series p r' w' z' :=
+  (hr:r≤ r') (hw:w≤ w') (hz:z≤ z'):Series p r' w' z':=
  fun j => (h j).mono (by omega) hw hz
 theorem Series.add {p h:(Fibre K)[X]} {r w z:ℕ} (hp:Series p r w z) (hh:Series h r w z) :
   Series (p+h) r w z:=by
- intro j; rw[coeff_add]; apply (in_box _ _ _ _).mp
+ intro j;rw[coeff_add];apply (in_box _ _ _ _).mp
  intro a b l ho
  rw[c3_add,(in_box _ _ _ _).mpr (hp j) a b l ho,(in_box _ _ _ _).mpr (hh j) a b l ho,add_zero]
 theorem Series.mul {p h:(Fibre K)[X]} {r w z r' w' z':ℕ} (hp:Series p r w z) (hh:Series h r' w' z') :
   Series (p*h) (r+r') (w+w') (z+z'):=by
- intro j; rw[coeff_mul]; apply boxed_sum
+ intro j;rw[coeff_mul];apply boxed_sum
  intro u hu
  have eq:=Finset.HasAntidiagonal.mem_antidiagonal.mp hu
  exact ((hp u.1).mul (hh u.2)).mono (by omega) le_rfl le_rfl
@@ -806,10 +805,10 @@ theorem basis (x:K) (y:K[X]) (q:ℕ) (hy:y.natDegree≤ q) (k r b a:ℕ) :
  have x0:Series (locC (C x)) 0 0 0:=by simpa using const (C x)
  have x2:Series (locC ((C x)^2)) 0 0 0:=by simpa [←map_pow] using const (C (x^2))
  have y2:(y^2).natDegree≤2*q:=natDegree_pow_le.trans (Nat.mul_le_mul_left 2 hy)
- have sy:Series (locC y+locC (C x)*locR+locW) 1 1 q :=
+ have sy:Series (locC y+locC (C x)*locR+locW) 1 1 q:=
   (((const y).mono (by decide) (by decide) hy).add ((x0.mul linearSlope).mono (by decide) (by decide) (by omega))).add
    (ordinate.mono (by decide) le_rfl (by omega))
- have sb:Series (locC (y^2)+localU) 0 2 (2*q) :=
+ have sb:Series (locC (y^2)+localU) 0 2 (2*q):=
   ((const _).mono le_rfl (by decide) y2).add (invariant_pair.mono le_rfl le_rfl (by omega))
  have base:=((((linearSlope (K:=K)).pow k).mul (sy.pow r)).mul ((x2.add spatial).pow a)).mul (sb.pow b)
  unfold kerDLocalPoly
@@ -825,7 +824,7 @@ theorem sum (x:K) (y:K[X]) (q:ℕ) (hy:y.natDegree≤ q) {w W s J T:ℕ} (hw:0< 
  apply boxed_sum
  intro e _
  by_cases hz:fc e=0
- ·rw[hz]; simp only[locC,map_zero,zero_mul,coeff_zero]
+ ·rw[hz];simp only[locC,map_zero,zero_mul,coeff_zero]
   exact point (fun a b l hn => False.elim (hn (c3_zero a b l)))
  rcases e with ⟨⟨k,r,b,a⟩,he⟩
  have hcap:=((mem_kerDIdxFinset_iff w W s hw k r b a).mp he).2.1
@@ -846,11 +845,11 @@ theorem shifted_source {w W s q T:ℕ} (hw:1< w) (x:K) (y:K[X]) (hy:y.natDegree�
    (decode (width q T) u e).natDegree+q*(2*e.1.2.2.1+e.1.2.1)≤ T:=by
   have hg:=decode_with_grade (fun e:KerDIdx w W s => q*grade e.1) T u e hn
   change (decode (width q T) u e).natDegree+q*grade e.1≤ T at hg
-  have he:2*e.1.2.2.1+e.1.2.1≤ grade e.1:=by unfold grade; omega
-  have:=Nat.mul_le_mul_left q he; omega
+  have he:2*e.1.2.2.1+e.1.2.1≤ grade e.1:=by unfold grade;omega
+  have:=Nat.mul_le_mul_left q he;omega
  have wy (e:KerDIdx w W s) (_:decode (width q T) u e≠0):2*e.1.2.2.1+e.1.2.1≤ W/(w-1):=by
   have hh:=B6402Moments.global_grade_le w W s hw e
-  unfold grade at hh; omega
+  unfold grade at hh;omega
  exact (h wt wy j).mono (by omega) le_rfl le_rfl
 theorem factor_series {w WF q H:ℕ} (hw:0< w) (x:K) (y:K[X]) (hy:y.natDegree≤ q)
   (fc:KerDIdx w WF 1 → K[X]) (F:ContactPoly (Polynomial K))
@@ -866,7 +865,7 @@ theorem factor_series {w WF q H:ℕ} (hw:0< w) (x:K) (y:K[X]) (hy:y.natDegree≤
   have hc:coord F e=fc e:=heq ▸ coord_sum hw fc e
   have hc':coord F e≠0:=hc ▸ hn
   have h1:(F.coeff e.1.1).coeff (2*e.1.2.2.1+e.1.2.1)≠0:=by
-   intro hz; apply hc'; simp[coord,hz]
+   intro hz;apply hc';simp[coord,hz]
   exact (le_natDegree_of_ne_zero h1).trans (ordeg _)
  exact h wt wy
 theorem shifted_factor {w WF q H:ℕ} (hw:0< w) (x:K) (y:K[X]) (hy:y.natDegree≤ q)

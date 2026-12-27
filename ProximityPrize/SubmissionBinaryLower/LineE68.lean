@@ -30,7 +30,7 @@ private theorem level_boundsE68 (F n j r reg n3:ℕ) (h56:reg+n3≤2097152):
  let L:=levelE68 F n j r reg n3
  1000000000000*L+2196610000000*reg+4682640000000*n3 ≤
    10485659713*1000000000000+1000478*F+2500172030000000*n+
-   10000096730000000*j+194667960000000*r ∧
+   10000096730000000*j+194667960000000*r∧
  10485659713*1000000000000+1000478*F+2500172030000000*n+
    10000096730000000*j+194667960000000*r <
    1000000000000*(L+1)+2196610000000*reg+4682640000000*n3:=by
@@ -44,7 +44,6 @@ private theorem level_boundsE68 (F n j r reg n3:ℕ) (h56:reg+n3≤2097152):
  have hd2:=Nat.lt_div_mul_add (a:=S-2196610000000*reg-4682640000000*n3) (b:=1000000000000) (by decide)
  unfold levelE68
  constructor<;>linarith only[eq,hd1,hd2]
-/-- The levelE68 already controls the number of active sites. -/
 theorem funds_ceiling68E68 {F n j r k reg n3 n1:ℕ} (h:RangeE68 F n j r k reg n3 n1):
  F≤10660000000000000:=by
  have up:=h.defic
@@ -101,7 +100,7 @@ theorem directBoundE68 {w n m v db dt du ix back j l g reg a h q F E:ℕ}
     10000^2*(4*w+5*(w-1048574)-20*1048575+20*ix)+3870250000*2097152+3229750000*v)
  (earned:10000*(w-1048574+4*(a+dt+ix))+40500*1477060+9500*v ≤
     E+10000*(4*db+du+4*dt+q+h)+40500*(l+j)) (degree:db≤g+a):
- RangeE68 F n j db (db+dt+ix) reg v m ∧
+ RangeE68 F n j db (db+dt+ix) reg v m∧
  5*levelE68 F n j db reg v<E+5*(10000*l+20000*j+2790*g):=by
  obtain ⟨p1,p2⟩:=ps
  have h56:reg+v≤2097152:=by clear * - shape;omega

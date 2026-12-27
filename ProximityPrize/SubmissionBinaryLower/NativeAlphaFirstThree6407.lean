@@ -40,7 +40,7 @@ private theorem weighted_orders (x:K) {a b u v:E} (an:a≠0) (bn:b≠0)
  exact general_ord_add_lower x sum first second
 theorem native_three_shifted_wronskian_credit {D:KerD45Data} (S:KerD45Syzygy D)
   (i:I) (three:D.k i=3)
-  (primitive:D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+  (primitive:D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
   (bn:D.gj 1≠0) (p q r:K[X]) (qn:q≠0)
   (p2:p^2=(D.gj 2*D.gj 0).derivative) (q2:q^2=(D.gj 2*D.gj 1).derivative)
@@ -51,8 +51,8 @@ theorem native_three_shifted_wronskian_credit {D:KerD45Data} (S:KerD45Syzygy D)
   let P:=planeMap (p+q*y)
   let Q:=planeMap q
   let R:=planeMap (r+q*y^2)
-  (P=0∨3≤ ord x P)∧2≤ ord x Q∧(R=0∨4≤ ord x R) ∧
-   (V≠0→(P=0∨7≤2*ord x P+ord x V) ∧
+  (P=0∨3≤ ord x P)∧2≤ ord x Q∧(R=0∨4≤ ord x R)∧
+   (V≠0→(P=0∨7≤2*ord x P+ord x V)∧
     5≤2*ord x Q+ord x V∧(R=0∨9≤2*ord x R+ord x V)):=by
  let x:=BinaryIRSProfile.domain i
  let y:=C (D.y i)

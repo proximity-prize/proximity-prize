@@ -4,8 +4,6 @@ import ProximityPrize.SubmissionBinaryLower.BetaDirectBase6436
 set_option linter.all false
 set_option Elab.async false
 section
-set_option linter.all false
-
 namespace ProximityPrize.SubmissionBinaryLower.BetaDirect6430.TallPayer52
 open B6407GradedShear
 open B6407HomogeneousShear (cut)
@@ -15,11 +13,11 @@ set_option maxRecDepth 6500
 set_option maxHeartbeats 1950000
 private theorem sourcePrefix2321:
   affineMoments 1048575 2472 6032 2473 =
-   ![3059101,5041398448,0,5286281856912376,9802088133179773198,0,0,0]:=
+   ![3059101,5041398448,0,5286281856912376,0x880803393340910e,0,0,0]:=
  earlyVectorReceipt _ _ _ _ (by decide) (by decide) (by decide) _ (by decide +kernel)
 private theorem sourcePrefix5371:
   affineMoments 1048575 2472 6032 6033 =
-   ![11861201,42472329588,0,44535409599842356,186456760760937829318,0,0,0]:=by
+   ![11861201,42472329588,0,0x9e38b815200834,0xa1b9b7c0595b153c6,0,0,0]:=by
  apply extendPairReceipt 1048575 2472 6032 2473 1780 0 2472 0 2473 0 0 (by decide) _ _ sourcePrefix2321
  ·intro j hj
   constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
@@ -28,7 +26,7 @@ private theorem sourcePrefix5371:
  ·decide +kernel
 private theorem sourcePrefix7691:
   affineMoments 1048575 2472 6032 8505 =
-   ![14916593,63421625660,2519171528,66502312693253328,338160491928490735032,19199371708097922610,18309969604776,3114326947880]:=by
+   ![14916593,63421625660,2519171528,0xec438044d2c4d0,0x1254eb67c20509f5b8,0x10a71ded88bdc8632,18309969604776,3114326947880]:=by
  apply extendPairReceipt 1048575 2472 6032 6033 1236 1 2471 2 2471 2 (-2) (by decide) _ _ sourcePrefix5371
  ·intro j hj
   constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
@@ -37,15 +35,15 @@ private theorem sourcePrefix7691:
  ·decide +kernel
 theorem source_moments:
   affineMoments 1048575 2472 6032 8505 =
-   ![14916593,63421625660,2519171528,66502312693253328,338160491928490735032,19199371708097922610,18309969604776,3114326947880]:=
+   ![14916593,63421625660,2519171528,0xec438044d2c4d0,0x1254eb67c20509f5b8,0x10a71ded88bdc8632,18309969604776,3114326947880]:=
  sourcePrefix7691
 private theorem cofactorPrefix2320:
   affineMoments 1048575 2471 6028 2472 =
-   ![3056628,5035285192,0,5279871652558804,9786242108017743214,0,0,0]:=
+   ![3056628,5035285192,0,5279871652558804,0x87cfb758f65e156e,0,0,0]:=
  earlyVectorReceipt _ _ _ _ (by decide) (by decide) (by decide) _ (by decide +kernel)
 private theorem cofactorPrefix5366:
   affineMoments 1048575 2471 6028 6028 =
-   ![11845282,42382671254,0,44441396136335156,185914147410425509544,0,0,0]:=by
+   ![11845282,42382671254,0,0x9de336de075734,0xa1413bc0dee0576a8,0,0,0]:=by
  apply extendPairReceipt 1048575 2471 6028 2472 1778 0 2471 0 2472 0 0 (by decide) _ _ cofactorPrefix2320
  ·intro j hj
   constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
@@ -54,12 +52,12 @@ private theorem cofactorPrefix5366:
  ·decide +kernel
 private theorem cofactorPrefix5367:
   affineMoments 1048575 2471 6028 6029 =
-   ![11847753,42397566442,0,44457014855040571,186008297046781751164,0,0,0]:=by
+   ![11847753,42397566442,0,0x9df16b62357e3b,0xa156238a65cc46f7c,0,0,0]:=by
  rw[show 6029=6028+1 by decide,momentsNext,cofactorPrefix5366]
  decide +kernel
 private theorem cofactorPrefix7685:
   affineMoments 1048575 2471 6028 8499 =
-   ![14900673,63316681867,2516113665,66392271282633066,337398213896295529964,19164191103986218940,18276418726995,3109285554375]:=by
+   ![14900673,63316681867,2516113665,0xebdf6b41a1f96a,0x124a573fed23f5bdec,0x109f4e245d8ccb7bc,18276418726995,3109285554375]:=by
  apply extendPairReceipt 1048575 2471 6028 6029 1235 1 2471 2 2469 2 (-2) (by decide) _ _ cofactorPrefix5367
  ·intro j hj
   constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
@@ -68,12 +66,12 @@ private theorem cofactorPrefix7685:
  ·decide +kernel
 private theorem cofactorPrefix7686:
   affineMoments 1048575 2471 6028 8500 =
-   ![14900674,63316690366,2516116136,66392280194469520,337398289637993552510,19164213125134096774,18276439728024,3109291660216]:=by
+   ![14900674,63316690366,2516116136,0xebdf6d54d1ce90,0x124a5784d020f71a7e,0x109f4f64d0b7f1986,18276439728024,3109291660216]:=by
  rw[show 8500=8499+1 by decide,momentsNext,cofactorPrefix7685]
  decide +kernel
 theorem cofactor_moments:
   affineMoments 1048575 2471 6028 8500 =
-   ![14900674,63316690366,2516116136,66392280194469520,337398289637993552510,19164213125134096774,18276439728024,3109291660216]:=
+   ![14900674,63316690366,2516116136,0xebdf6d54d1ce90,0x124a5784d020f71a7e,0x109f4f64d0b7f1986,18276439728024,3109291660216]:=
  cofactorPrefix7686
 open P64Caps.Weighted B6407IntFarkas
 abbrev base:ℕ:=1952
@@ -231,11 +229,11 @@ def NativeSurplus {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (d:K[X][X]) (m
 private theorem enum {J:Type} [DecidableEq J] (S:Finset J):
   ∃ reg:Fin S.card→J,(∀ r,reg r∈S)∧∀ i∈S,∃ r,reg r=i:=by
  let e:Fin S.card ≃ ↥S:=(Fintype.equivFinOfCardEq (Fintype.card_coe S)).symm
- refine ⟨fun r=> (e r).val,fun r=> (e r).property, ?_⟩
+ refine ⟨fun r=> (e r).val,fun r=> (e r).property,?_⟩
  intro i hi
  exact ⟨e.symm ⟨i,hi⟩,congrArg Subtype.val (e.apply_symm_apply ⟨i,hi⟩)⟩
 private theorem regular_site {u₀ u₁:I→K} {q:ℕ} {marks:Bool} (f:Model u₀ u₁ q)
-  (i:I) (hit:i∈regular f):f.k i=2 ∧
+  (i:I) (hit:i∈regular f):f.k i=2∧
    evalXAt (f.F.coeff 1) (BinaryIRSProfile.domain i)≠0∧primary f i marks=3024∧missed f i marks=1072:=by
  have h:=(Finset.mem_filter.mp hit).2
  have hn:i ∉ three f:=fun m=> (by decide:(2:ℕ)≠3)
@@ -260,7 +258,7 @@ private theorem tests_const {R:Type} [Fintype R] (m:R→ℕ) (s J T:ℕ)
  simp only[h,Finset.sum_const,smul_eq_mul,Finset.card_univ]
 private theorem finite_tail {u₀ u₁:I→K} {q H:ℕ} (f:Model u₀ u₁ q)
   (height:mixed q f.F≤ H) (i:I) (hi:i∈shallowOnes f):
-  ∃ L:Fibre K,L≠0∧Bounds L 0 3 H ∧
+  ∃ L:Fibre K,L≠0∧Bounds L 0 3 H∧
    (localized (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) f.fc).coeff 0 =
     (X:Fibre K)^1*L:=by
  have k:=(mem_shallowOnes.mp hi).1
@@ -271,11 +269,11 @@ theorem model_capture {u₀ u₁:I→K} {q:ℕ} {marks:Bool} (f:Model u₀ u₁ 
   (d:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) d)
   (s J T H:ℕ) (hs:1≤ s) (hH:H≤ T) (room:4≤ J+s)
   (height:mixed q f.F≤ H) (wf:wY-1≤ f.WF) (surplus:SurplusAt f d s J T H marks):
-  ∃ (Q:BiPoly (Polynomial K)) (E:Finset K),Q≠0∧Q.natDegree≤ J+4*s ∧
-   E.card≤(regular f).card*H∧(∀ j a,((Q.coeff j).coeff a).natDegree≤ T+s*H) ∧
-   weightedSupportDegree Q wY+2*regularDepth*(regular f).card≤ W f marks+s*(f.WF-(wY-1)) ∧
+  ∃ (Q:BiPoly (Polynomial K)) (E:Finset K),Q≠0∧Q.natDegree≤ J+4*s∧
+   E.card≤(regular f).card*H∧(∀ j a,((Q.coeff j).coeff a).natDegree≤ T+s*H)∧
+   weightedSupportDegree Q wY+2*regularDepth*(regular f).card≤ W f marks+s*(f.WF-(wY-1))∧
    (∀ i,resultantOrder (primary f i marks) (f.k i) s≤ lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) +
-    (if i∈regular f then 2*regularDepth else 0)) ∧
+    (if i∈regular f then 2*regularDepth else 0))∧
    ∀ z ∉ E,∀ (P:K[X]) (fits:Finset I),P.natDegree≤ wY→evalContact (evalZContact f.F z) P=0 →
     (∀ i,i∈fits↔P.eval (BinaryIRSProfile.domain i)=(linePow u₀ u₁ q i).eval z) →
     W f marks<(∑ i,if i∈fits then 2*primary f i marks else 2*missed f i marks) →
@@ -286,7 +284,7 @@ theorem model_capture {u₀ u₁:I→K} {q:ℕ} {marks:Bool} (f:Model u₀ u₁ 
  obtain ⟨e₂,mem₂,onto₂⟩:=enum (markedTwos46 f)
  let e:Site46 (wideMarked54 f).card (markedTwos46 f).card (tightMarked54 f).card→I:=Sum.elim e₁ (Sum.elim e₂ e₄)
  have tails (i:Site46 (wideMarked54 f).card (markedTwos46 f).card (tightMarked54 f).card):
-   ∃ r:ℕ,r≤5∧∃ L:Fibre K,L≠0∧Bounds L 0 (auxDegree46 i) H ∧
+   ∃ r:ℕ,r≤5∧∃ L:Fibre K,L≠0∧Bounds L 0 (auxDegree46 i) H∧
     (localized (BinaryIRSProfile.domain (e i)) (linePow u₀ u₁ q (e i)) f.fc).coeff 0 =
      (X:Fibre K)^r*L:=by
   cases i with
@@ -549,10 +547,10 @@ def rawMargin (q H h:ℕ) (t n₀ n₁ n₃ E f r₄ tau:ℤ):ℤ:=
  sourcePart q h W tau-cofactorPart q H h W (t+5242874) tau -
   2*affineDebt q H n₀ n₁ n₃ (2097152-n₀-n₁-n₃-E) f r₄
 def AffinePass (q:ℕ) (t n₀ n₁ n₃ E f r₄ tau:ℤ):Prop:=
- (1048575*(6032+2472)+2472*tau≤ affineWeight n₀ n₁ n₃ E f) ∧
- (1048575*(6032+2472-5)+2471*tau≤ affineWeight n₀ n₁ n₃ E f-(t+5242874)) ∧
- 0 < rawMargin q (5*q) 0 t n₀ n₁ n₃ E f r₄ tau ∧
- 0 < rawMargin q (42*q) 0 t n₀ n₁ n₃ E f r₄ tau ∧
+ (1048575*(6032+2472)+2472*tau≤ affineWeight n₀ n₁ n₃ E f)∧
+ (1048575*(6032+2472-5)+2471*tau≤ affineWeight n₀ n₁ n₃ E f-(t+5242874))∧
+ 0 < rawMargin q (5*q) 0 t n₀ n₁ n₃ E f r₄ tau∧
+ 0 < rawMargin q (42*q) 0 t n₀ n₁ n₃ E f r₄ tau∧
  0 < rawMargin q (42*q) (37*q) t n₀ n₁ n₃ E f r₄ tau
 theorem raw_margin_positive (q H h:ℕ) (hq:q=1∨q=2)
   (_lo:5*q≤ H) (hi:H≤42*q) (seed:h+5*q≤ H)
@@ -765,8 +763,8 @@ theorem affinePass_of_common (q:ℕ) (hq:q=1∨q=2)
   AffinePass q t n₀ n₁ n₃ E f r₄ tau:=by
  unfold AffinePass
  refine ⟨?_,?_,?_⟩
- ·unfold affineWeight; omega
- ·unfold affineWeight; omega
+ ·unfold affineWeight;omega
+ ·unfold affineWeight;omega
  ·exact ⟨paid42 q hq 0 hn0 hn1 hn3 hE htau0 hf hr (htau_le.trans hthi) fCap hineq,
    paid42 q hq 1 hn0 hn1 hn3 hE htau0 hf hr (htau_le.trans hthi) fCap hineq,
    paid42 q hq 2 hn0 hn1 hn3 hE htau0 hf hr (htau_le.trans hthi) fCap hineq⟩
@@ -836,17 +834,15 @@ theorem payment_6430_of_surplus {u₀ u₁:I→K} {q:ℕ} {marks:Bool} (hq:q=1�
    (priced_check_6430 q hq) qn' qd' zc' qw'
    (fun z hz=> van' z (Finset.mem_sdiff.mp hz).1 (Finset.mem_sdiff.mp hz).2)
    (fun z hz=> deficit' z (Finset.mem_sdiff.mp hz).1)
- refine ⟨E',1,fun _=> S \ E',fun _=> priceBudget q,fun _=> Finset.sdiff_subset, ?_,fun _=> ticket, ?_⟩
+ refine ⟨E',1,fun _=> S \ E',fun _=> priceBudget q,fun _=> Finset.sdiff_subset,?_,fun _=> ticket,?_⟩
  ·intro z hz
   by_cases zz:z∈E'
   ·exact Finset.mem_union_left _ zz
   ·exact Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨0,Finset.mem_univ _,Finset.mem_sdiff.mpr ⟨hz,zz⟩⟩)
  ·rw[Fin.sum_univ_one]
   exact (Nat.add_le_add_right (loss'.trans (Nat.mul_le_mul (card_regular f) height)) _).trans (reserved_room f)
-
 end ProximityPrize.SubmissionBinaryLower.BetaDirect6430.TallPayer52
 end
-set_option linter.all false
 section UnitBetaBase60
 set_option autoImplicit false
 section
@@ -874,7 +870,7 @@ private theorem determinant_node_bounds_local (k:ℕ) (a H ρ τ yₙ θ γ m p:
   (unique:a+3+yₙ+4*ρ-8*τ<a-4*m →
    a+3+yₙ+4*ρ-8*τ<1+H-2*m →
    betaContactConstant k≤ a+3+yₙ+4*ρ-8*τ):
-  (1≤ k→0≤γ) ∧ -1≤γ∧(0≤ m→m≤2*γ+2-betaContactConstant k):=by
+  (1≤ k→0≤γ)∧-1≤γ∧(0≤ m→m≤2*γ+2-betaContactConstant k):=by
  have e:betaContactConstant k≤ betaWronskianConstant k:=by
   simp only[betaContactConstant,betaWronskianConstant]
   split_ifs<;>omega
@@ -892,7 +888,7 @@ private theorem determinant_node_bounds_local (k:ℕ) (a H ρ τ yₙ θ γ m p:
   by_contra! low
   have:=unique (by omega) (by omega)
   omega
- refine ⟨?_, ?_,nonneg_m⟩
+ refine ⟨?_,?_,nonneg_m⟩
  ·intro hk
   by_cases hm:0≤ m
   ·have h:=nonneg_m hm
@@ -918,18 +914,18 @@ theorem native_beta_node_orders_k3 {D:KerD45Data} {S:KerD45Syzygy D}
   (q2:q^2=(D.gj 2*D.gj 1).derivative)
   (r2:r^2=(D.gj 1*D.gj 0).derivative):
   let x:=BinaryIRSProfile.domain i
-  ∃ liftY:Fld[X],liftY.derivative=0∧(X-C x)^8∣liftY-C (D.y i) ∧
-   planeValue S+planeMap liftY≠0 ∧
+  ∃ liftY:Fld[X],liftY.derivative=0∧(X-C x)^8∣liftY-C (D.y i)∧
+   planeValue S+planeMap liftY≠0∧
    BetaNodeOrders (D.k i) ((D.gj 2).rootMultiplicity x)
     (ord x (planeMap (D.gj 1)/planeMap Ndom))
     (ord x B.R) (B.d.rootMultiplicity x) (B.source.rootMultiplicity x)
-    (q.rootMultiplicity x) (ord x B.rootK) (-ord x (planeValue S+planeMap liftY)) ∧
-   (D.k i=3→2≤ ord x (planeMap (D.gj 1)/planeMap Ndom)) ∧
+    (q.rootMultiplicity x) (ord x B.rootK) (-ord x (planeValue S+planeMap liftY))∧
+   (D.k i=3→2≤ ord x (planeMap (D.gj 1)/planeMap Ndom))∧
    (D.k i=3→((D.gj 2).rootMultiplicity x:ℤ)=1 →
     0 ≤ -ord x (planeValue S+planeMap liftY) →
-    -ord x (planeValue S+planeMap liftY)≤2*ord x B.rootK-5) ∧
-   20*(-ord x B.R)≤7*((D.gj 2).rootMultiplicity x:ℤ)+16*(B.d.rootMultiplicity x:ℤ)+20 ∧
-   (12*(-ord x B.R)≤4*((D.gj 2).rootMultiplicity x:ℤ)+9 ∨
+    -ord x (planeValue S+planeMap liftY)≤2*ord x B.rootK-5)∧
+   20*(-ord x B.R)≤7*((D.gj 2).rootMultiplicity x:ℤ)+16*(B.d.rootMultiplicity x:ℤ)+20∧
+   (12*(-ord x B.R)≤4*((D.gj 2).rootMultiplicity x:ℤ)+9∨
     20*(-ord x B.R)+3*ord x (planeMap (D.gj 1)/planeMap Ndom)≤
      7*((D.gj 2).rootMultiplicity x:ℤ)+16*(B.d.rootMultiplicity x:ℤ)+10):=by
  dsimp only
@@ -984,7 +980,7 @@ theorem native_beta_node_orders_k3 {D:KerD45Data} {S:KerD45Syzygy D}
   field_simp
  have un:U≠0:=fun y=> Ve (by rw[Vq,y,map_zero,zero_div])
  obtain ⟨cp,cr⟩:=native_mixed_wronskian_contacts S i small p q r liftY flat jets un p2 q2 r2 pn rn
- let m:= -ord x V
+ let m:=-ord x V
  let aa:=(a.rootMultiplicity x:ℤ)
  let H:=ord x (planeMap b/planeMap M)
  let ρ:=ord x B.R
@@ -1169,7 +1165,7 @@ theorem native_beta_node_orders_k3 {D:KerD45Data} {S:KerD45Syzygy D}
  have unique (u:ℤ) (least:betaUniqueMinimum u (aa-4*m) (1+H-2*m) (aa+3+yₙ+4*ρ-8*τ)):
    betaContactConstant k≤ u∧((u-m) % 2=1→(betaDerivativeConstant k:ℤ)≤ u-m-1):=by
   have mu:=low u least
-  refine ⟨by rw[ord_algebraMap] at mu;clear * - mu c0;omega, ?_⟩
+  refine ⟨by rw[ord_algebraMap] at mu;clear * - mu c0;omega,?_⟩
   intro odd
   have prod:=ord_mul x (nz _ hn) Ve
   rw[mu] at prod
@@ -1214,7 +1210,7 @@ theorem native_beta_node_orders_k3 {D:KerD45Data} {S:KerD45Syzygy D}
     B.R^4/(planeMap B.d)^8:=by
   simpa only [A₁,A₂,A₃,source] using sum
  have co:betaContactConstant k≤ ord x (planeMap h):=by rw[ord_algebraMap];exact c0
- have whole72:12*(-ρ)≤4*aa+9 ∨ 20*(-ρ)+3*H≤7*aa+16*τ+10:=by
+ have whole72:12*(-ρ)≤4*aa+9∨20*(-ρ)+3*H≤7*aa+16*τ+10:=by
   have yo:0≤yₙ:=Int.natCast_nonneg _
   have wr:5*(-ord x V)+(betaWronskianConstant k-8*τ)≤ ord x (planeMap a)+ord x (planeMap b)-1:=by
    rw[ord_algebraMap,ord_algebraMap]
@@ -1224,7 +1220,7 @@ theorem native_beta_node_orders_k3 {D:KerD45Data} {S:KerD45Syzygy D}
    (planeMap M) (planeMap B.d) (planeMap B.e) B.R (betaContactConstant k) (betaWronskianConstant k-8*τ)
    (nz _ an) (nz _ bn) Ve (nz _ mn) (nz _ B.d_ne) B.R_ne ordM co full wr
   rw[ord_algebraMap,ord_algebraMap] at both
-  change 4*(-ρ)+betaContactConstant k-3≤ aa ∨
+  change 4*(-ρ)+betaContactConstant k-3≤ aa∨
    20*(-ρ)≤7*aa-3*((b.rootMultiplicity x:ℤ)-1)+10-2*(betaWronskianConstant k-8*τ) at both
   rw[← Hform] at both
   unfold betaContactConstant betaWronskianConstant at both
@@ -1240,7 +1236,7 @@ theorem native_beta_node_orders_k3 {D:KerD45Data} {S:KerD45Syzygy D}
    (planeMap M) (planeMap B.d) (planeMap B.e) B.R (betaContactConstant k) (betaWronskianConstant k-8*τ)
    (nz _ an) (nz _ bn) Ve (nz _ mn) (nz _ B.d_ne) B.R_ne ordM co full wr
   rw[ord_algebraMap,ord_algebraMap] at both
-  change 4*(-ρ)+betaContactConstant k-3≤ aa ∨
+  change 4*(-ρ)+betaContactConstant k-3≤ aa∨
    20*(-ρ)≤7*aa-3*((b.rootMultiplicity x:ℤ)-1)+10-2*(betaWronskianConstant k-8*τ) at both
   rw[← Hform] at both
   unfold betaContactConstant betaWronskianConstant at both
@@ -1266,9 +1262,9 @@ theorem local_node_lower {k:ℕ} {a H ρ τ yₙ θ γ m:ℤ}
   (hk3_pos:k=3→a=1∧0<ρ)
   (hk3_H:k=3→2≤ H)
   (hk3_pole:k=3→a=1→0≤ m→m≤2*γ-5):
-  0≤ betaNodeL k a ρ τ ∧
-  (k=0→1≤ betaNodeL k a ρ τ) ∧
-  (k=3→6≤ betaNodeL k a ρ τ) ∧
+  0≤ betaNodeL k a ρ τ∧
+  (k=0→1≤ betaNodeL k a ρ τ)∧
+  (k=3→6≤ betaNodeL k a ρ τ)∧
   (τ=0→a % 2=1→1≤ betaNodeL k a ρ τ):=by
  have ha:=B.leading_nonnegative
  have hH:=B.middle_lower
@@ -1351,8 +1347,8 @@ theorem local_node_lower {k:ℕ} {a H ρ τ yₙ θ γ m:ℤ}
 theorem local_exterior_lower {a H ρ τ yₙ θ γ m:ℤ}
   (B:BetaExteriorOrders a H ρ τ yₙ θ γ m)
   (hpole:τ=0→ρ<0→BetaExteriorPoleClass a H ρ yₙ):
-  0≤ betaD a ρ τ ∧
-  (τ=0→a % 2=1→1≤ betaD a ρ τ) ∧
+  0≤ betaD a ρ τ∧
+  (τ=0→a % 2=1→1≤ betaD a ρ τ)∧
   (0<τ→betaD a ρ τ=0→a % 2=1→ρ ≤ -2∧7≤ a∧(4∣τ→19≤ a)):=by
  have ha:=B.leading_nonnegative
  have hH:=B.middle_nonnegative
@@ -1368,7 +1364,7 @@ theorem local_exterior_lower {a H ρ τ yₙ θ γ m:ℤ}
  unfold betaD
  by_cases hτ0:τ=0
  ·subst hτ0
-  refine ⟨?_, ?_,fun h=> by omega⟩
+  refine ⟨?_,?_,fun h=> by omega⟩
   ·by_cases hρ:ρ<0
    ·rcases hpole rfl hρ with h1 | ⟨_,h2⟩ | ⟨_,h3⟩<;>omega
    ·omega
@@ -1381,7 +1377,7 @@ theorem local_exterior_lower {a H ρ τ yₙ θ γ m:ℤ}
   rw[hy0] at hθ halt
   have hD0:0≤8*a+20*ρ-8*τ:=by
    rcases halt with h1 | h2 | h3<;>omega
-  refine ⟨hD0,fun h=> by omega, ?_⟩
+  refine ⟨hD0,fun h=> by omega,?_⟩
   intro _ heq hodd
   have hcase1:2*τ-ρ≤ m:=by
    rcases halt with h1 | h2 | h3
@@ -1396,7 +1392,7 @@ theorem local_exterior_lower {a H ρ τ yₙ θ γ m:ℤ}
    omega
   have hρ_le:ρ ≤ -2:=by omega
   have ha7:7≤ a:=by omega
-  refine ⟨hρ_le,ha7, ?_⟩
+  refine ⟨hρ_le,ha7,?_⟩
   rintro ⟨q,hq⟩
   by_cases hρ6:ρ ≤ -6
   ·omega
@@ -1407,7 +1403,7 @@ private theorem signed_degree_links {D:KerD45Data} {S:KerD45Syzygy D} {p q r:Fld
   (p0:S.P0=0) (m21:S.M21≠0):
   let kd:=mkKerD45KData S p0 m21
   1048576+(betaFirstDegree data:ℚ)+4*data.e.natDegree =
-   5*(S.p.natDegree:ℚ)-2*S.D1.natDegree+kd.K1.natDegree+kd.Lam1.natDegree ∧
+   5*(S.p.natDegree:ℚ)-2*S.D1.natDegree+kd.K1.natDegree+kd.Lam1.natDegree∧
   ((D.gj 2).natDegree:ℚ)+2*(spatialDegree data.R:ℚ) =
    S.p.natDegree+kd.Lam1.natDegree+kd.M0s.natDegree-2097152:=by
  have w:=native_beta_table4B_signed_degree_links data p0 m21 G.qNonzero G.pSquare G.qSquare G.rSquare
@@ -1426,7 +1422,7 @@ theorem beta_scalar_U_bound {D:KerD45Data} {S:KerD45Syzygy D} {p q r:Fld[X]}
   (data:NativeFlatBetaData S p q r) (G:PlaceInputs D p q r)
   (p0:S.P0=0) (m21:S.M21≠0):
   8*((D.gj 2).natDegree:ℤ)+20*spatialDegree data.R +
-   (data.source.natDegree:ℤ)-8*(data.e.natDegree:ℤ)≤8*betaWeight D-24 ∧
+   (data.source.natDegree:ℤ)-8*(data.e.natDegree:ℤ)≤8*betaWeight D-24∧
   ((D.gj 2).natDegree:ℤ)≤ betaWeight D:=by
  let kd:=mkKerD45KData S p0 m21
  obtain ⟨hlink1,hlink2⟩:=signed_degree_links data G p0 m21
@@ -1488,10 +1484,10 @@ noncomputable def betaPlaceSet {D:KerD45Data} {S:KerD45Syzygy D} {p q r:Fld[X]}
 theorem betaPlaceSet_sums {D:KerD45Data} {S:KerD45Syzygy D} {p q r:Fld[X]}
   (data:NativeFlatBetaData S p q r):
   let s:=betaPlaceSet data
-  (∑ x∈s,leadingOrder D x)=((D.gj 2).natDegree:ℤ) ∧
-  (∑ x∈s,ROrder data x)=spatialDegree data.R ∧
-  (∑ x∈s,tauOrder data x)=262144+(data.e.natDegree:ℤ) ∧
-  (∑ x∈s,sourceOrder data x)=(data.source.natDegree:ℤ) ∧
+  (∑ x∈s,leadingOrder D x)=((D.gj 2).natDegree:ℤ)∧
+  (∑ x∈s,ROrder data x)=spatialDegree data.R∧
+  (∑ x∈s,tauOrder data x)=262144+(data.e.natDegree:ℤ)∧
+  (∑ x∈s,sourceOrder data x)=(data.source.natDegree:ℤ)∧
   (∑ x∈s,leadingOrder D x % 2)=((denominator (D.gj 2)).natDegree:ℤ):=by
  intro s
  have hlead_sub:((D.gj 2).map jK).roots.toFinset ⊆ s:=by

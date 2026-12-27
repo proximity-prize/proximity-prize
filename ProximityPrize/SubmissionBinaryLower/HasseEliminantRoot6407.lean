@@ -96,8 +96,6 @@ open scoped BigOperators
 set_option maxHeartbeats 2000000
 end ProximityPrize.SubmissionBinaryLower.BinaryWeightedMultiplicity
 section
-/-! Apply the retuned ArkLib or P64 certificate to original labels. The two
-branch implications are adapted from the published 6401 integer verifier. -/
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6407CapSound
 open B6401Params B6401ContactKerD B6401ResultantOrd B6407FarkasVerifier B6407HybridP64 B6407IntFarkas
@@ -194,52 +192,52 @@ private lemma checkSideP64_card_le
   rw[div_le_iff₀ hM0Q];exact_mod_cast hCh_c7
  have hCh_c6Q:((2*N_eff*(4*q₀+1):ℕ):ℚ)/(10000:ℚ)≤(w.Ch:ℚ):=by
   rw[div_le_iff₀ (by norm_num)];exact_mod_cast hCh_c6
- have hMhQ : 2 * N_eff ≤ w.M0 * (w.h0 + 1) ∨
-   (2 * (B6407HybridP64.A - wY) ≤ w.M0 * (w.h0 + 1) ∧
-    (2 * (w.h0 : ℚ) - 1) + (((N - wY : ℕ) : ℚ) / ((B6407HybridP64.A - wY : ℕ) : ℚ)) *
-     (1 + (2 * (wY : ℚ) - 1) * (2 * (w.h0 : ℚ) - 1) + 2 * ((w.h0 - (2 * wY + 1) : ℕ) : ℚ)) +
-     ((max (4 * W_Phi / wY) (4 * B) : ℕ) : ℚ) ≤ (w.Cd : ℚ) ∧
-    (1 : ℚ) + ((max (4 * W_Phi / wY) (4 * B) : ℕ) : ℚ) ≤ (w.Cd : ℚ) ∧
-    ((2 * N_eff * N * 4 : ℕ) : ℚ) / (w.M0 : ℚ) + (N : ℚ) +
-     ((max (4 * W_Phi / wY) (4 * B) : ℕ) : ℚ) ≤ (w.Cd : ℚ) ∧
-    (q₀ : ℚ) * ((((N - wY : ℕ) : ℚ) / ((B6407HybridP64.A - wY : ℕ) : ℚ)) + ((N - wY - 1 : ℕ) : ℚ)) +
-     (q₀ : ℚ) * ((w.q_aux : ℚ) + (4 * W_Phi / wY : ℕ)) ≤ (w.Ch : ℚ) ∧
-    ((2 * N_eff * N * (2 * q₀ + 2) : ℕ) : ℚ) / (w.M0 : ℚ) +
-     (q₀ : ℚ) * ((w.q_aux : ℚ) + (4 * W_Phi / wY : ℕ)) ≤ (w.Ch : ℚ)) := by
-  rcases hMh with h1 | ⟨⟨⟨⟨⟨hA, hCa⟩, hC1⟩, hC7⟩, hHa⟩, hH7⟩
+ have hMhQ : 2*N_eff ≤ w.M0*(w.h0+1)∨
+   (2*(B6407HybridP64.A - wY) ≤ w.M0*(w.h0+1)∧
+    (2*(w.h0 : ℚ) - 1)+(((N - wY : ℕ) : ℚ) / ((B6407HybridP64.A - wY : ℕ) : ℚ)) *
+     (1+(2*(wY : ℚ) - 1)*(2*(w.h0 : ℚ) - 1)+2*((w.h0 - (2*wY+1) : ℕ) : ℚ)) +
+     ((max (4*W_Phi / wY) (4*B) : ℕ) : ℚ) ≤ (w.Cd : ℚ)∧
+    (1 : ℚ)+((max (4*W_Phi / wY) (4*B) : ℕ) : ℚ) ≤ (w.Cd : ℚ)∧
+    ((2*N_eff*N*4 : ℕ) : ℚ) / (w.M0 : ℚ)+(N : ℚ) +
+     ((max (4*W_Phi / wY) (4*B) : ℕ) : ℚ) ≤ (w.Cd : ℚ)∧
+    (q₀ : ℚ)*((((N - wY : ℕ) : ℚ) / ((B6407HybridP64.A - wY : ℕ) : ℚ))+((N - wY - 1 : ℕ) : ℚ)) +
+     (q₀ : ℚ)*((w.q_aux : ℚ)+(4*W_Phi / wY : ℕ)) ≤ (w.Ch : ℚ)∧
+    ((2*N_eff*N*(2*q₀ + 2) : ℕ) : ℚ) / (w.M0 : ℚ) +
+     (q₀ : ℚ)*((w.q_aux : ℚ)+(4*W_Phi / wY : ℕ)) ≤ (w.Ch : ℚ)):=by
+  rcases hMh with h1 | ⟨⟨⟨⟨⟨hA,hCa⟩,hC1⟩,hC7⟩,hHa⟩,hH7⟩
   · exact Or.inl h1
   · right
-    refine ⟨hA, ?_, ?_, ?_, ?_, ?_⟩
-    · have h2h : 1 ≤ 2 * w.h0 := by linarith
-      have h2w : 1 ≤ 2 * wY := by norm_num [wY]
-      have hQ : (((2 * w.h0 - 1) * tDen + tNum * (1 + (2 * wY - 1) * (2 * w.h0 - 1) + 2 * (w.h0 - (2 * wY + 1))) +
-        M_B * tDen : ℕ) : ℚ) ≤ (w.Cd : ℚ) * (tDen : ℚ) := by exact_mod_cast hCa
-      push_cast [Nat.cast_sub h2h, Nat.cast_sub h2w] at hQ
-      change (2 * (w.h0 : ℚ) - 1) + ((tNum : ℚ) / (tDen : ℚ)) * _ + (M_B : ℚ) ≤ (w.Cd : ℚ)
+    refine ⟨hA,?_,?_,?_,?_,?_⟩
+    · have h2h : 1 ≤ 2*w.h0:=by linarith
+      have h2w : 1 ≤ 2*wY:=by norm_num [wY]
+      have hQ : (((2*w.h0 - 1)*tDen+tNum*(1+(2*wY - 1)*(2*w.h0 - 1)+2*(w.h0 - (2*wY+1))) +
+        M_B*tDen : ℕ) : ℚ) ≤ (w.Cd : ℚ)*(tDen : ℚ):=by exact_mod_cast hCa
+      push_cast [Nat.cast_sub h2h,Nat.cast_sub h2w] at hQ
+      change (2*(w.h0 : ℚ) - 1)+((tNum : ℚ) / (tDen : ℚ))*_+(M_B : ℚ) ≤ (w.Cd : ℚ)
       apply le_of_mul_le_mul_right _ htDenQ
-      rw [add_mul, add_mul, mul_right_comm ((tNum : ℚ) / (tDen : ℚ)), div_mul_cancel₀ _ htDenQ.ne']
+      rw [add_mul,add_mul,mul_right_comm ((tNum : ℚ) / (tDen : ℚ)),div_mul_cancel₀ _ htDenQ.ne']
       linarith
     · exact_mod_cast hC1
-    · have hQ : ((2 * N_eff * N * 4 + (N + M_B) * w.M0 : ℕ) : ℚ) ≤ (w.Cd : ℚ) * (w.M0 : ℚ) := by
+    · have hQ : ((2*N_eff*N*4+(N+M_B)*w.M0 : ℕ) : ℚ) ≤ (w.Cd : ℚ)*(w.M0 : ℚ):=by
        exact_mod_cast hC7
-      change ((2 * N_eff * N * 4 : ℕ) : ℚ) / (w.M0 : ℚ) + (N : ℚ) + (M_B : ℚ) ≤ (w.Cd : ℚ)
+      change ((2*N_eff*N*4 : ℕ) : ℚ) / (w.M0 : ℚ)+(N : ℚ)+(M_B : ℚ) ≤ (w.Cd : ℚ)
       apply le_of_mul_le_mul_right _ hM0Q
-      rw [add_mul, add_mul, div_mul_cancel₀ _ hM0Q.ne']
-      push_cast at hQ ⊢; linarith
-    · have hQ : ((q₀ * (tNum + (N - wY - 1) * tDen) + q₀ * (w.q_aux + M_W) * tDen : ℕ) : ℚ) ≤
-        (w.Ch : ℚ) * (tDen : ℚ) := by exact_mod_cast hHa
-      change (q₀ : ℚ) * (((tNum : ℚ) / (tDen : ℚ)) + ((N - wY - 1 : ℕ) : ℚ)) +
-        (q₀ : ℚ) * ((w.q_aux : ℚ) + (M_W : ℚ)) ≤ (w.Ch : ℚ)
+      rw [add_mul,add_mul,div_mul_cancel₀ _ hM0Q.ne']
+      push_cast at hQ ⊢;linarith
+    · have hQ : ((q₀ * (tNum+(N - wY - 1)*tDen)+q₀ * (w.q_aux+M_W)*tDen : ℕ) : ℚ) ≤
+        (w.Ch : ℚ)*(tDen : ℚ):=by exact_mod_cast hHa
+      change (q₀ : ℚ)*(((tNum : ℚ) / (tDen : ℚ))+((N - wY - 1 : ℕ) : ℚ)) +
+        (q₀ : ℚ)*((w.q_aux : ℚ)+(M_W : ℚ)) ≤ (w.Ch : ℚ)
       apply le_of_mul_le_mul_right _ htDenQ
-      rw [add_mul, mul_assoc, add_mul, div_mul_cancel₀ _ htDenQ.ne']
-      push_cast at hQ; linarith
-    · have hQ : ((2 * N_eff * N * (2 * q₀ + 2) + q₀ * (w.q_aux + M_W) * w.M0 : ℕ) : ℚ) ≤
-        (w.Ch : ℚ) * (w.M0 : ℚ) := by exact_mod_cast hH7
-      change ((2 * N_eff * N * (2 * q₀ + 2) : ℕ) : ℚ) / (w.M0 : ℚ) +
-        (q₀ : ℚ) * ((w.q_aux : ℚ) + (M_W : ℚ)) ≤ (w.Ch : ℚ)
+      rw [add_mul,mul_assoc,add_mul,div_mul_cancel₀ _ htDenQ.ne']
+      push_cast at hQ;linarith
+    · have hQ : ((2*N_eff*N*(2*q₀ + 2)+q₀ * (w.q_aux+M_W)*w.M0 : ℕ) : ℚ) ≤
+        (w.Ch : ℚ)*(w.M0 : ℚ):=by exact_mod_cast hH7
+      change ((2*N_eff*N*(2*q₀ + 2) : ℕ) : ℚ) / (w.M0 : ℚ) +
+        (q₀ : ℚ)*((w.q_aux : ℚ)+(M_W : ℚ)) ≤ (w.Ch : ℚ)
       apply le_of_mul_le_mul_right _ hM0Q
-      rw [add_mul, div_mul_cancel₀ _ hM0Q.ne']
-      push_cast at hQ ⊢; linarith
+      rw [add_mul,div_mul_cancel₀ _ hM0Q.ne']
+      push_cast at hQ ⊢;linarith
  have hp64:=hybrid_p64_card_le u₀ u₁ q₀ hq₀ Φ B H W_Phi m DeltaMax hΦ hB hH hWΦ hFΦ' hFaux'
   S P Az hP hcurve hcard hmatch hbad hΦgap
   w.h0 w.q_aux w.slack w.P0 w.M0 N_eff hh0 hqaux hM0pos hBmul hC0h h4Bq hslack hP0Z hM0Z hNeffZ
@@ -398,9 +396,9 @@ def slotBudget (q:ℕ):=q*2100000000000000000
 def soundTicketBand (gapLo gapHi budget:ℕ) (t:Ticket) (q:ℕ):Bool:=
  let p:=t.plan
  let h:=1902+q
- decide (p.q=q∧0< p.m∧t.d≤ p.m∧1≤ p.s∧p.lo< p.hi∧p.hi*wY≤ p.WFhi ∧
-  p.WFhi≤ p.W∧p.s*h+h+q*max (p.W/(wY-1)) (p.s+2*(p.m+2*t.d))≤ p.cap ∧
-  (p.W:ℤ)<(2*(p.m:ℤ)+3*t.d)*A-t.d*((p.WFhi:ℤ)-(wY-1:ℕ)-(gapLo:ℤ)) ∧
+ decide (p.q=q∧0< p.m∧t.d≤ p.m∧1≤ p.s∧p.lo< p.hi∧p.hi*wY≤ p.WFhi∧
+  p.WFhi≤ p.W∧p.s*h+h+q*max (p.W/(wY-1)) (p.s+2*(p.m+2*t.d))≤ p.cap∧
+  (p.W:ℤ)<(2*(p.m:ℤ)+3*t.d)*A-t.d*((p.WFhi:ℤ)-(wY-1:ℕ)-(gapLo:ℤ))∧
   p.W+p.s*(p.WFhi-(wY-1))≤ t.WP∧t.WP/wY≤ t.B∧p.s*gapHi≤ t.D) &&
  Binary6407NativeCaps.allowance (p.m-t.d) t.B t.WP t.D q p.cap budget t.witness
 def soundTicketFor (gapHi:ℕ) (t:Ticket) (q:ℕ):Bool:=
@@ -679,7 +677,7 @@ private theorem quotient_coefficient {F:Type*} [Field F] (d r rp a ap p:F)
  field_simp
  linear_combination -line
 theorem mapped_native_contact_forms {D:KerD45Data} (S:KerD45Syzygy D):
-  D.f1.map planeMap=quartic (planeMap (D.gj 2)) (planeMap (D.gj 1)) (planeMap (D.gj 0)) ∧
+  D.f1.map planeMap=quartic (planeMap (D.gj 2)) (planeMap (D.gj 1)) (planeMap (D.gj 0))∧
   D.f0.map planeMap=(X+C (planeValue S))*
     quartic (planeMap (D.gj 2).derivative) (planeMap (D.gj 1).derivative)
      (planeMap (D.gj 0).derivative)+C (planeDerivative S)*(D.f1.map planeMap):=by
@@ -748,7 +746,6 @@ end ProximityPrize.SubmissionBinaryLower.B6407TerminalResultant
 end
 end
 end UnitGroupOfTerminalNativeResultant6407
-
 section UnitHasseEliminantRoot6407
 section
 section
@@ -965,7 +962,7 @@ private theorem sum_order_of_dvd_above (p q:F[X]) (x:F) (pn:p≠0)
 private theorem normal_form_order_mod_four (M A B:F[X]) (x:F)
   (M1:M.rootMultiplicity x=1) (Mn:M≠0)
   (nz:M^3*A^4+M^4*B^4≠0):
-  (M^3*A^4+M^4*B^4).rootMultiplicity x%4=0 ∨
+  (M^3*A^4+M^4*B^4).rootMultiplicity x%4=0∨
    (M^3*A^4+M^4*B^4).rootMultiplicity x%4=3:=by
  by_cases na:A=0
  ·have nb:B≠0:=fun z=> nz (by simp[na,z])
@@ -1180,12 +1177,12 @@ local notation (priority := high) "X" => Polynomial.X
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 theorem order_three_fibre {D:KerD45Data} (i:I) (three:D.k i=3)
-  (primitive:D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+  (primitive:D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0):
   let x:=BinaryIRSProfile.domain i
   let y:=D.y i
-  D.f1.map (evalRingHom x)=0 ∧
-  taylor y (D.f0.map (evalRingHom x))=monomial 5 ((D.gj 2).derivative.eval x) ∧
+  D.f1.map (evalRingHom x)=0∧
+  taylor y (D.f0.map (evalRingHom x))=monomial 5 ((D.gj 2).derivative.eval x)∧
   (D.gj 2).derivative.eval x≠0∧(D.gj 2).rootMultiplicity x=1:=by
  dsimp only
  let x:=BinaryIRSProfile.domain i
@@ -1314,9 +1311,9 @@ theorem native_even_ordinate_contact_flat_lift {D:KerD45Data} (i:I) (j:ℕ)
 theorem order_three_horizontal_orders {D:KerD45Data} (i:I) (three:D.k i=3):
   let x:=BinaryIRSProfile.domain i
   let y:=D.y i
-  (X-C x)^5∣D.f1.eval (C y) ∧
-  (X-C x)^6∣D.f0.eval (C y) ∧
-  (X-C x)^4∣(taylor (C y) D.f0).coeff 2 ∧
+  (X-C x)^5∣D.f1.eval (C y)∧
+  (X-C x)^6∣D.f0.eval (C y)∧
+  (X-C x)^4∣(taylor (C y) D.f0).coeff 2∧
   (X-C x)^2∣(taylor (C y) D.f0).coeff 4:=by
  dsimp only
  have eq (f:BiPoly K):(taylor (C (D.y i)) f).coeff 0=f.eval (C (D.y i)):=by
@@ -1368,7 +1365,7 @@ theorem native_horizontal_slope_contact_flat_lift {D:KerD45Data} (i:I)
  rw[spatial_shift_coeff]
  exact (D.local_biMult_f0_f1 i).2 n 0 (by omega)
 private theorem shifted_f0_coefficients (D:KerD45Data) (y:K):
-  (taylor (C y) D.f0).coeff 2=(D.Pj 1).comp (X^2)+(D.gj 1).derivative*C y ∧
+  (taylor (C y) D.f0).coeff 2=(D.Pj 1).comp (X^2)+(D.gj 1).derivative*C y∧
   (taylor (C y) D.f0).coeff 4=(D.Pj 2).comp (X^2)+(D.gj 2).derivative*C y:=by
  have noShift (j:ℕ):(taylor (C y) D.f0).coeff j=(shiftBi 0 y D.f0).coeff j:=by
   have e:=spatial_shift_coeff D.f0 0 y j
@@ -1383,8 +1380,8 @@ theorem native_derivative_contacts_of_flat_lift {D:KerD45Data} (S:KerD45Syzygy D
   let z:=X-C (BinaryIRSProfile.domain i)
   let δ:=S.p.comp (X^2)
   let U:=S.R+δ*liftY
-  (z^(2*D.k i)*δ∣((D.f1.eval liftY)*U).derivative) ∧
-  (z^(2*D.k i-2)*δ∣(D.gj 1*U).derivative) ∧
+  (z^(2*D.k i)*δ∣((D.f1.eval liftY)*U).derivative)∧
+  (z^(2*D.k i-2)*δ∣(D.gj 1*U).derivative)∧
   (z^(2*D.k i-4)*δ∣(D.gj 2*U).derivative):=by
  dsimp only
  let z:=X-C (BinaryIRSProfile.domain i)
@@ -1417,7 +1414,7 @@ theorem native_derivative_contacts_of_flat_lift {D:KerD45Data} (S:KerD45Syzygy D
   have d:z^n∣(D.gj j).derivative*(liftY-C (D.y i)):=
    dvd_mul_of_dvd_right ((pow_dvd_pow z nle).trans lift) _
   convert dvd_add h d using 1<;>ring
- refine ⟨?_, ?_, ?_⟩
+ refine ⟨?_,?_,?_⟩
  ·rw[main,mul_comm (z^(2*D.k i)) δ]
   exact mul_dvd_mul_left _ dc
  ·rw[each 1,mul_comm (z^(2*D.k i-2)) δ]

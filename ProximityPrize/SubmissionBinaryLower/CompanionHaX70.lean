@@ -6,11 +6,11 @@ set_option maxHeartbeats 7000000
 namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.JointTiny73
 open B6444Field Polynomial
 variable {F:Type} [Field F] [CharP F 2] (η:BF64 →+* F) (x y:F)
-abbrev I := Fin 6 ⊕ Fin 3
+abbrev I:=Fin 6 ⊕ Fin 3
 noncomputable def orb (q:F[X]):I → F[X]:=
  orbit 5 2 (linear η low7+q^(2^9)) (linear η high7+q)
 def err (i j:ℕ):F:=
- (if i=j then x^(2^j) else 0) + (if i=j+1 then y^(2^j) else 0)
+ (if i=j then x^(2^j) else 0)+(if i=j+1 then y^(2^j) else 0)
 theorem extract (q:F[X]) (dq:q.natDegree≤2) (i j:ℕ):
  ((q^(2^9))^(2^j)).coeff (2^(9+i)) =
  err (q.coeff 1^(2^9)) (q.coeff 2^(2^9)) i j:=by
@@ -75,8 +75,8 @@ theorem base (q:F[X]) (dq:q.natDegree≤1) (v:I → F)
 def offset : I → ℕ → F
  | .inl j,k => err x y k j.val
  | .inr _,_ => 0
-def fixTerm (k:ℕ) (w:List BF64) (j:I):BF64 :=
- dot 3 w (labels 5 2 low7 high7 j) + atIndex (labels 5 2 low7 high7 j) (9+k)
+def fixTerm (k:ℕ) (w:List BF64) (j:I):BF64:=
+ dot 3 w (labels 5 2 low7 high7 j)+atIndex (labels 5 2 low7 high7 j) (9+k)
 theorem late (q:F[X]) (dq:q.natDegree≤1) (v:I → F)
  (hz:(∑ j,C (v j)*orb η q j)=0)
  (w:List BF64) (len:w.length=6) (k:ℕ):

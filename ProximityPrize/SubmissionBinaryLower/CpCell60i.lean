@@ -407,8 +407,8 @@ theorem row_i (r:Cell .ha o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  ·clear * - hh;omega
  ·clear * - r5;omega
  ·clear * - r5;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - r9;omega
  ·clear * - r10 r8;omega
  ·clear * - r11;omega
@@ -494,42 +494,42 @@ theorem row_i (r:Cell .ha o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  ·clear * - eu ex ey ez je na nb nc nd ne nf op we;omega
  ·clear * - r18 r30;omega
  ·clear * - ex ey je op we;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - ne;omega
  ·clear * - nf;omega
  ·clear * - na nb nc nd ne nf;omega
  ·clear * - eu ex ey ez je na nb nc nd ne nf op we;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - eu ex ey ez je na nb nc nd ne nf op we;omega
  ·clear * - na nb nc nd ne nf;omega
  ·clear * - r18 r30;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - ex ey je op we;omega
  ·clear * - ex ey je na nb nc nd ne nf op we;omega
  ·clear * - ex ey je na nb nc nd ne nf op we;omega
  ·clear * - eu ex ey ez je na nb nc nd ne nf op we;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - ex ey je op we;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - eu ex ey ez je na nb nc nd ne nf op we;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - eu ex ey ez je na nb nc nd ne nf op we;omega
  ·clear * - ex ey je na nb nc nd ne nf op we;omega
  ·clear * - nc;omega
  ·clear * - ex ey je na nb nc nd ne nf op we;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - ex ey je na nb nc nd ne nf op we;omega
  ·clear * - na nb nc nd ne nf;omega
  ·clear * - na nb nc nd ne nf;omega
@@ -538,8 +538,8 @@ theorem row_i (r:Cell .ha o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  ·clear * - ex ey je na nb nc nd ne nf op we;omega
  ·clear * - ex ey je op we;omega
  ·clear * - eu ex ey ez je na nb nc nd ne nf op we;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - ex ey je na nb nc nd ne nf op we;omega
  ·clear * - ex ey je na nb nc nd ne nf op we;omega
  ·clear * - ex ey je na nb nc nd ne nf op we;omega
@@ -550,9 +550,9 @@ theorem row_i (r:Cell .ha o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  ·clear * - eu ex ey ez je na nb nc nd ne nf op we;omega
  ·clear * - eu ex ey ez je na nb nc nd ne nf op we;omega
  ·clear * - na nb nc nd ne nf;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - ex ey je na nb nc nd ne nf op we;omega
  ·clear * - ex ey je na nb nc nd ne nf op we;omega
  ·clear * - ex ey je na nb nc nd ne nf op we;omega
@@ -560,14 +560,14 @@ theorem row_i (r:Cell .ha o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  ·clear * - na nb nc nd ne nf;omega
  ·clear * - na nb nc nd ne nf;omega
  ·clear * - ex ey je na nb nc nd ne nf op we;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - ex ey je na nb nc nd ne nf op we;omega
  ·clear * - eu ex ey ez je na nb nc nd ne nf op we;omega
  ·clear * - eu ex ey ez je na nb nc nd ne nf op we;omega
  ·clear * - ex ey je na nb nc nd ne nf op we;omega
  ·clear * - ex ey je na nb nc nd ne nf op we;omega
  ·clear * - ex ey je na nb nc nd ne nf op we;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - eu ex ey ez je na nb nc nd ne nf op we;omega
  ·clear * - ex ey je na nb nc nd ne nf op we;omega
  ·clear * - ex ey je na nb nc nd ne nf op we;omega
@@ -586,14 +586,14 @@ theorem row_i (r:Cell .ha o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  ·clear * - ex nc;omega
  ·clear * - ex ey je na nb nc nd ne nf op we;omega
  ·clear * - ex ey je na nb nc nd ne nf op we;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - ex ey je na nb nc nd ne nf op we;omega
  ·clear * - eu ex ey ez je na nb nc nd ne nf op we;omega
  ·clear * - ex ey je na nb nc nd ne nf op we;omega
  ·clear * - ex ey je na nb nc nd ne nf op we;omega
  ·clear * - nd;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - na nb nc nd ne nf;omega
  ·clear * - ex ey je na nb nc nd ne nf op we;omega
  ·clear * - na nb nc nd ne nf;omega
@@ -643,7 +643,7 @@ theorem row_i (r:Cell .ha o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  ·clear * - ex ey je na nb nc nd ne nf op we;omega
  ·clear * - ex ey je na nb nc nd ne nf op we;omega
  ·clear * - ex ey je na nb nc nd ne nf op we;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - ex ey je na nb nc nd ne nf op we;omega
  ·clear * - eu ex ey ez je na nb nc nd ne nf op we;omega
  ·clear * - ex ey je na nb nc nd ne nf op we;omega
@@ -654,7 +654,7 @@ theorem row_i (r:Cell .ha o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  ·clear * - ex ey je na nb nc nd ne nf op we;omega
  ·clear * - ex ey je na nb nc nd ne nf op we;omega
  ·clear * - eu ex ey ez je na nb nc nd ne nf op we;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - ex ey je na nb nc nd ne nf op we;omega
  ·clear * - ex ey je na nb nc nd ne nf op we;omega
  ·clear * - ex ey je na nb nc nd ne nf op we;omega

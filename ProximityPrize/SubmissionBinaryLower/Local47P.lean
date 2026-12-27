@@ -38,48 +38,48 @@ theorem row47E1 (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
  have bo:=p.leading_odd
  have pc:=p.second_companion
  have pe:=p.parity37
- have hy:0≤ y∧y≤1:=by have:=p.source; omega
- have hi:0≤ i∧i≤ e∧e≤1:=by have:=p.site; omega
- have fac:a+h=4*d+3*y:=by clear * - hf ho; omega
- have fee:a≤4*d+3*y+i:=by clear * - fac hh; omega
- have dd : -i≤ d:=by clear * - fee ha hi hy; omega
- have kk:m-2*i≤ k:=by clear * - kd; omega
- have az:a%2≤ a:=by clear * - ha; omega
- have cheap:a%2≤ d+y+i:=by clear * - fee ha hi hy; omega
- have rl : -m-2*i-2*a≤4*R:=by clear * - pl hu hm; omega
+ have hy:0≤ y∧y≤1:=by have:=p.source;omega
+ have hi:0≤ i∧i≤ e∧e≤1:=by have:=p.site;omega
+ have fac:a+h=4*d+3*y:=by clear * - hf ho;omega
+ have fee:a≤4*d+3*y+i:=by clear * - fac hh;omega
+ have dd : -i≤ d:=by clear * - fee ha hi hy;omega
+ have kk:m-2*i≤ k:=by clear * - kd;omega
+ have az:a%2≤ a:=by clear * - ha;omega
+ have cheap:a%2≤ d+y+i:=by clear * - fee ha hi hy;omega
+ have rl : -m-2*i-2*a≤4*R:=by clear * - pl hu hm;omega
  have h4:0< Z → 4*Z≤π₀+1-y:=by
   intro pos
   have:=(pc pos).2
-  clear * - this ft hz hy; omega
+  clear * - this ft hz hy;omega
  have base:4*Z≤π₀+1-y:=by
   by_cases q:0< Z
   ·exact h4 q
-  ·clear * - hp ha hi hy q; omega
- have sq:π₀≤2*m+a+3*i∨π₀=4*m+4*i-e:=by clear * - hm hh hp; omega
- have k2:k%2=0:=by clear * - even; omega
+  ·clear * - hp ha hi hy q;omega
+ have sq:π₀≤2*m+a+3*i∨π₀=4*m+4*i-e:=by clear * - hm hh hp;omega
+ have k2:k%2=0:=by clear * - even;omega
  rcases sq with light|heavy
  ·clear * - kk k2 even base light hi hy az cheap fee dd ha hm
   grind (liaSteps:=2400) -ring
  have alt:Z=0∨Z≤ -R∨Z≤ -g-T:=by
   by_cases pos:0< Z
   ·have:=(pc pos).1
-   clear * - this hz; omega
+   clear * - this hz;omega
   ·clear * - z0 pos;omega
  rcases alt with z|zr|zt
  ·clear * - z kk k2 even hi hy fee dd ha hm
   grind (liaSteps:=2400) -ring
- ·have zz:4*Z≤ m+2*i+2*a:=by clear * - zr rl; omega
+ ·have zz:4*Z≤ m+2*i+2*a:=by clear * - zr rl;omega
   clear * - zz hi hy fee dd ha hm kd even
   grind (liaSteps:=3200) -ring
- have tlo : -m-i≤ T:=by clear * - heavy ft hi; omega
- have zz:Z≤ m+i-g:=by clear * - tlo zt; omega
- have bound:3*m≤4*d+2*y+4*g ∨
+ have tlo : -m-i≤ T:=by clear * - heavy ft hi;omega
+ have zz:Z≤ m+i-g:=by clear * - tlo zt;omega
+ have bound:3*m≤4*d+2*y+4*g∨
    m+y+i-a≤4*g∨m+(m+1)/2+e≤6*g+2*d+1:=by
   by_cases up:θ-m<(m+1)/2
   ·have:=po up
    clear * - this sharp hθ hq ho
    by_cases pos:0≤θ-(m+1)/2-a-e+i<;>omega
-  ·clear * - up hθ ho; omega
+  ·clear * - up hθ ho;omega
  by_contra! bad
  have need:4*g+2*a+2*d+2*i+1≤ m+4*(a%2):=by
   clear * - bad kk zz;omega
@@ -120,60 +120,60 @@ theorem row47E2 (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
  have bo:=p.leading_odd
  have pc:=p.second_companion
  have pe:=p.parity37
- have hy:0≤ y∧y≤1:=by have:=p.source; omega
- have hi:0≤ i∧i≤ e∧e≤1:=by have:=p.site; omega
- have fac:a+h=4*d+3*y:=by clear * - hf ho; omega
- have fee:a≤4*d+3*y+i:=by clear * - fac hh; omega
- have dd : -i≤ d:=by clear * - fee ha hi hy; omega
- have kk:m-2*i≤ k:=by clear * - kd; omega
- have az:a%2≤ a:=by clear * - ha; omega
- have cheap:a%2≤ d+y+i:=by clear * - fee ha hi hy; omega
- have rl : -m-2*i-2*a≤4*R:=by clear * - pl hu hm; omega
+ have hy:0≤ y∧y≤1:=by have:=p.source;omega
+ have hi:0≤ i∧i≤ e∧e≤1:=by have:=p.site;omega
+ have fac:a+h=4*d+3*y:=by clear * - hf ho;omega
+ have fee:a≤4*d+3*y+i:=by clear * - fac hh;omega
+ have dd : -i≤ d:=by clear * - fee ha hi hy;omega
+ have kk:m-2*i≤ k:=by clear * - kd;omega
+ have az:a%2≤ a:=by clear * - ha;omega
+ have cheap:a%2≤ d+y+i:=by clear * - fee ha hi hy;omega
+ have rl : -m-2*i-2*a≤4*R:=by clear * - pl hu hm;omega
  have h4:0< Z → 4*Z≤π₀+1-y:=by
   intro pos
   have:=(pc pos).2
-  clear * - this ft hz hy; omega
+  clear * - this ft hz hy;omega
  have base:4*Z≤π₀+1-y:=by
   by_cases q:0< Z
   ·exact h4 q
-  ·clear * - hp ha hi hy q; omega
- have sq:π₀≤2*m+a+3*i∨π₀=4*m+4*i-e:=by clear * - hm hh hp; omega
- have k2:k%2=0:=by clear * - even; omega
- have price:4*R+4*T-8≤8*v:=by clear * - pay eq; omega
- have bt:a=0 → b≤ k+2*i-m:=by clear * - kk boost hi bs; omega
+  ·clear * - hp ha hi hy q;omega
+ have sq:π₀≤2*m+a+3*i∨π₀=4*m+4*i-e:=by clear * - hm hh hp;omega
+ have k2:k%2=0:=by clear * - even;omega
+ have price:4*R+4*T-8≤8*v:=by clear * - pay eq;omega
+ have bt:a=0 → b≤ k+2*i-m:=by clear * - kk boost hi bs;omega
  by_contra! bad
  rcases sq with light|heavy
  ·have mcase:k+2*i=m∧(m=0∨m=2):=by
    clear * - bad kk base ft ro price light fee hi hy bs k2 hm
    omega
   clear * - bad mcase base ft ro price light fee hi hy bs ha eq pay even bt
-  obtain ⟨eqm,w|w⟩:=mcase<;>subst m<;>rcases (show i=0∨i=1 by clear * - hi; omega) with rfl|rfl <;>
+  obtain ⟨eqm,w|w⟩:=mcase<;>subst m<;>rcases (show i=0∨i=1 by clear * - hi;omega) with rfl|rfl <;>
    grind (liaSteps:=3400) -ring
- have tlo : -m-i≤ T:=by clear * - heavy ft hi; omega
+ have tlo : -m-i≤ T:=by clear * - heavy ft hi;omega
  have zz:Z≤ m+i:=by clear * - heavy base hi hy;omega
  have nz:0< Z:=by
   clear * - bad kk rl price tlo hi hy dd ha hm bs k2 ro heavy bt eq pay even
   grind (liaSteps:=2300) -ring
  have alt:Z≤ -R∨Z≤ -g-T:=by
   have:=(pc nz).1
-  clear * - this hz; omega
- have bound:3*m≤4*d+2*y+4*g ∨
+  clear * - this hz;omega
+ have bound:3*m≤4*d+2*y+4*g∨
    m+y+i-a≤4*g∨m+(m+1)/2+e≤6*g+2*d+1:=by
   by_cases up:θ-m<(m+1)/2
   ·have:=po up
    clear * - this sharp hθ hq ho
    by_cases pos:0≤θ-(m+1)/2-a-e+i<;>omega
-  ·clear * - up hθ ho; omega
+  ·clear * - up hθ ho;omega
  have ru:4*R≥4*d+2*y+4*g-2*m-2*i-2*a∨4*R≥ m-2*i-2*a:=by
   clear * - po pl ho hθ
   by_cases up:θ-m<(m+1)/2<;>omega
  have top:k+2*i=m:=by
   clear * - bad kk rl price tlo zz alt bound ru hi hy dd ha hm bs k2 g0
   grind (liaSteps:=3500) -ring
- have narrow:0≤ a∧a≤6 ∧ -1≤ d∧d≤7:=by
+ have narrow:0≤ a∧a≤6∧-1≤ d∧d≤7:=by
   clear * - bad top rl price tlo zz alt bound ru hi hy dd ha hm bs g0 fee even
   grind (liaSteps:=4400) -ring
- have tight:m+i-1≤ Z ∧ -m-i≤ T∧k%2=0:=by
+ have tight:m+i-1≤ Z∧-m-i≤ T∧k%2=0:=by
   clear * - bad top narrow rl price tlo zz alt bound ru hi hy dd ha hm bs g0 fee even
   grind (liaSteps:=2800) -ring
  have gf:0≤ g∧(g≤1∨Z≤ -R):=by
@@ -216,27 +216,27 @@ theorem row47P (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
  have bo:=p.leading_odd
  have pc:=p.second_companion
  have pe:=p.parity37
- have hy:0≤ y∧y≤1:=by have:=p.source; omega
- have hi:0≤ i∧i≤ e∧e≤1:=by have:=p.site; omega
- have fac:a+h=4*d+3*y:=by clear * - hf ho; omega
- have fee:a≤4*d+3*y+i:=by clear * - fac hh; omega
- have dd : -i≤ d:=by clear * - fee ha hi hy; omega
- have kk:m-2*i≤ k:=by clear * - kd; omega
- have az:a%2≤ a:=by clear * - ha; omega
- have cheap:a%2≤ d+y+i:=by clear * - fee ha hi hy; omega
- have rl : -m-2*i-2*a≤4*R:=by clear * - pl hu hm; omega
+ have hy:0≤ y∧y≤1:=by have:=p.source;omega
+ have hi:0≤ i∧i≤ e∧e≤1:=by have:=p.site;omega
+ have fac:a+h=4*d+3*y:=by clear * - hf ho;omega
+ have fee:a≤4*d+3*y+i:=by clear * - fac hh;omega
+ have dd : -i≤ d:=by clear * - fee ha hi hy;omega
+ have kk:m-2*i≤ k:=by clear * - kd;omega
+ have az:a%2≤ a:=by clear * - ha;omega
+ have cheap:a%2≤ d+y+i:=by clear * - fee ha hi hy;omega
+ have rl : -m-2*i-2*a≤4*R:=by clear * - pl hu hm;omega
  have h4:0< Z → 4*Z≤π₀+1-y:=by
   intro pos
   have:=(pc pos).2
-  clear * - this ft hz hy; omega
+  clear * - this ft hz hy;omega
  have base:4*Z≤π₀+1-y:=by
   by_cases q:0< Z
   ·exact h4 q
-  ·clear * - hp ha hi hy q; omega
- have sq:π₀≤2*m+a+3*i∨π₀=4*m+4*i-e:=by clear * - hm hh hp; omega
+  ·clear * - hp ha hi hy q;omega
+ have sq:π₀≤2*m+a+3*i∨π₀=4*m+4*i-e:=by clear * - hm hh hp;omega
  have k2:=even
- have price:4*R+4*T-4≤4*v:=by clear * - pay; omega
- have bt:a=0 → b≤ k+2*i-m:=by clear * - kk boost hi bs; omega
+ have price:4*R+4*T-4≤4*v:=by clear * - pay;omega
+ have bt:a=0 → b≤ k+2*i-m:=by clear * - kk boost hi bs;omega
  by_contra! bad0
  have bad:12*k-8*Z+4*a-a%2+40*i-3*b+4*v<0:=by clear * - bad0 rel;omega
  rcases sq with light|heavy
@@ -244,23 +244,23 @@ theorem row47P (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
    clear * - bad kk base ft ro price light fee hi hy bs k2 hm
    omega
   clear * - bad mcase base ft ro price light fee hi hy bs ha pay even bt tp tiny fac pc hz
-  obtain ⟨eqm,w|w⟩:=mcase<;>subst m<;>rcases (show i=0∨i=1 by clear * - hi; omega) with rfl|rfl <;>
+  obtain ⟨eqm,w|w⟩:=mcase<;>subst m<;>rcases (show i=0∨i=1 by clear * - hi;omega) with rfl|rfl <;>
    grind (liaSteps:=3400) -ring
- have tlo : -m-i≤ T:=by clear * - heavy ft hi; omega
+ have tlo : -m-i≤ T:=by clear * - heavy ft hi;omega
  have zz:Z≤ m+i:=by clear * - heavy base hi hy;omega
  have nz:0< Z:=by
   clear * - bad kk rl price tlo hi hy dd ha hm bs k2 ro heavy bt pay even tp
   grind (liaSteps:=2300) -ring
  have alt:Z≤ -R∨Z≤ -g-T:=by
   have:=(pc nz).1
-  clear * - this hz; omega
- have bound:3*m≤4*d+2*y+4*g ∨
+  clear * - this hz;omega
+ have bound:3*m≤4*d+2*y+4*g∨
    m+y+i-a≤4*g∨m+(m+1)/2+e≤6*g+2*d+1:=by
   by_cases up:θ-m<(m+1)/2
   ·have:=po up
    clear * - this sharp hθ hq ho
    by_cases pos:0≤θ-(m+1)/2-a-e+i<;>omega
-  ·clear * - up hθ ho; omega
+  ·clear * - up hθ ho;omega
  have ru:4*R≥4*d+2*y+4*g-2*m-2*i-2*a∨4*R≥ m-2*i-2*a:=by
   clear * - po pl ho hθ
   by_cases up:θ-m<(m+1)/2<;>omega

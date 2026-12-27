@@ -192,8 +192,8 @@ section
 omit [CharP K 2] in
 theorem front (Q:K[X][X]) (D:ℕ) (_nz:Q≠0) (good:ℕ→ Prop)
   (some:∃j,Q.coeff j≠0∧good j):
-  ∃ k,Q.coeff k≠0∧good k ∧
-   (∀ j,Q.coeff j≠0→ good j→(Q.coeff j).natDegree+D*j≤(Q.coeff k).natDegree+D*k) ∧
+  ∃ k,Q.coeff k≠0∧good k∧
+   (∀ j,Q.coeff j≠0→ good j→(Q.coeff j).natDegree+D*j≤(Q.coeff k).natDegree+D*k)∧
    (∀ j,j< k→Q.coeff j≠0→ good j→(Q.coeff j).natDegree+D*j<(Q.coeff k).natDegree+D*k):=by
  let S:=Q.support.filter good
  let f (j:ℕ):=(Q.coeff j).natDegree+D*j
@@ -259,7 +259,7 @@ theorem add (p:Cap D B P) (q:Cap D B Q):Cap D B (P+Q):=by
 end Cap
 omit [CharP K 2] in
 theorem bad_corner (Q:K[X][X]) (w e E:ℕ) (ep:0< e) (bad:¬Cap w E Q):
-  ∃ k a,Corner Q w (w+e) k a∧E< a+w*k ∧
+  ∃ k a,Corner Q w (w+e) k a∧E< a+w*k∧
    (∀ j,Q.coeff j≠0→E<(Q.coeff j).natDegree+w*j →
     (Q.coeff j).natDegree+(w+e)*j≤ a+(w+e)*k):=by
  have nz:Q≠0:=by intro z;rw[z] at bad;exact bad Cap.zero
@@ -336,8 +336,8 @@ theorem first_quotient (h P Q R:K[X][X]) (u:K[X]) (w D H B k a:ℕ)
  have r:=corner.left j ((le_natDegree_of_ne_zero pj).trans_lt lo) q
  omega
 def Truncation (h Q:K[X][X]) (D E e extra:ℕ):Prop:=
- ∀ L:ℕ,L<2200 → ∃(u:K[X]) (P R:K[X][X]) (B:ℕ),u≠0 ∧
-  C u*Q=h^(2200-L)*P+R∧P.natDegree≤13537+extra+4*L ∧
+ ∀ L:ℕ,L<2200 → ∃(u:K[X]) (P R:K[X][X]) (B:ℕ),u≠0∧
+  C u*Q=h^(2200-L)*P+R∧P.natDegree≤13537+extra+4*L∧
   Cap D B R∧B+(L+1)*e≤ u.natDegree+E+24537*e
 theorem tilt_index (h Q:K[X][X]) (w e H E k a extra:ℕ)
   (ep:0< e) (corner:Corner Q w (w+e) k a)
@@ -762,7 +762,7 @@ theorem sweep51 [Fintype K] {E:Type} (w W WF s q T J d b e β:ℕ) (bonus:K→�
    ∀u:Global K w (W+11000*e) s q T,totalDegree (source q T u)≤ J →
    F.resultant (source q T u) 1 s≠0→(F.resultant (source q T u) 1 s).natDegree≤ J+4*s →
    (∀i∈R,OrdGE (F.resultant (source q T u) 1 s) (x i) (y i) h) →
-   A u=0→FixedPrize F (source q T u) x y k U S P t s d b∧Moved x S P t bonus F (source q T u) ∧
+   A u=0→FixedPrize F (source q T u) x y k U S P t s d b∧Moved x S P t bonus F (source q T u)∧
     weightedSupportDegree (F.resultant (source q T u) 1 s) w≤ W+s*(WF-(w-1)):=by
  obtain ⟨av,lv⟩:=mov
  obtain ⟨at₁,lt⟩:=p.gate s J (T+s*H) d b q lf df hy hf room tr size qh sj even
@@ -834,14 +834,14 @@ theorem cleared51 {w W WF s q T H J d d1 e β:ℕ} {bonus:K→ℕ}
   (p:FixedData F x y k U S P₀ t H)
   (ww:w=1048575) (ss:s=2200) (r:Ready F S (WF-(w-1)) e β)
   (law:(∀i,OrdGE (resultant F (source q T u) 1 s) (x i) (y i) (resultantOrder (m i) (k i) s)) →
-    FixedPrize F (source q T u) x y k U S P₀ t s d d1∧Moved x S P₀ t bonus F (source q T u) ∧
+    FixedPrize F (source q T u) x y k U S P₀ t s d d1∧Moved x S P₀ t bonus F (source q T u)∧
     weightedSupportDegree (F.resultant (source q T u) 1 s) w≤ W+s*(WF-(w-1))):
-  ∃ (Q':BiPoly (Polynomial K)) (excluded:Finset K),Q'≠0∧Q'.natDegree≤ J+4*s ∧
-   excluded.card≤ Fintype.card R*H ∧
-   (∀ j a,((Q'.coeff j).coeff a).natDegree≤ T+s*H) ∧
-   weightedSupportDegree Q' w+2*depth*regularSites.card≤ W+s*(WF-(w-1)) ∧
+  ∃ (Q':BiPoly (Polynomial K)) (excluded:Finset K),Q'≠0∧Q'.natDegree≤ J+4*s∧
+   excluded.card≤ Fintype.card R*H∧
+   (∀ j a,((Q'.coeff j).coeff a).natDegree≤ T+s*H)∧
+   weightedSupportDegree Q' w+2*depth*regularSites.card≤ W+s*(WF-(w-1))∧
    (∀ i,(k i=0→Tangent47.fibre F (x i) (y i) 1≠0)→bill (k i) (m i) s d d1 (i∈U)≤
-    lineOrd Q' (x i) (y i)+(if i∈regularSites then 2*depth else 0)) ∧
+    lineOrd Q' (x i) (y i)+(if i∈regularSites then 2*depth else 0))∧
    ∀ z∉excluded,z∈S → ∀ (fits:Finset I),(P₀ z).natDegree≤ w→evalContact (evalZContact F z) (P₀ z)=0 →
     (∀ i,i∈fits↔(P₀ z).eval (x i)=(y i).eval z) →
     (∀i,k i=0→i∈fits→(Tangent47.fibre F (x i) (y i) 1).eval z≠0) →

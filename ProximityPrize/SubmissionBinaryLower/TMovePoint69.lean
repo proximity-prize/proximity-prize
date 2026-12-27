@@ -10,13 +10,13 @@ theorem moving_point69 {kind:TerminalSiteKind} {s:TerminalPointNumbers} {j:ℕ} 
   (fj:9≤j) (ft:Frame j 6 kind.lowAllowance b kind.threeCredit s.determinantRoot
     (2*s.terminalDenominator+s.finalSource) s.finalSource (s.secondNumerator-s.firstDirection)
     s.secondNumerator s.leading s.secondDenominator u n D)
-  (node:s.secondNumerator=0 → (kind.lowAllowance=1 ∨ kind.threeCredit=1) → s.finalSource=0)
+  (node:s.secondNumerator=0 → (kind.lowAllowance=1∨kind.threeCredit=1) → s.finalSource=0)
   (sharp:s.secondNumerator=0 → 2*s.terminalDenominator+s.finalSource=1 →
     s.secondNumerator-s.firstDirection=1 → s.determinantRoot≤1)
   (near:0<s.secondNumerator → s.crossPolynomial<s.secondNumerator →
     0<s.leading+2*s.secondNumerator-(s.secondNumerator-s.firstDirection)-
       (2*s.terminalDenominator+s.finalSource) →
-    u=0 ∧ n-n%2≤D ∧ min (s.leading+2*s.secondNumerator-(s.secondNumerator-s.firstDirection)-
+    u=0∧n-n%2≤D∧min (s.leading+2*s.secondNumerator-(s.secondNumerator-s.firstDirection)-
       (2*s.terminalDenominator+s.finalSource)) s.logSecond≤64*n) :
   169*db+106*dp≤53*s.determinantRoot+53*(2*s.terminalDenominator+s.finalSource)-106*s.finalSource-
     10*(s.secondNumerator-s.firstDirection)-53*s.secondNumerator+63*kind.lowAllowance-
@@ -34,7 +34,7 @@ theorem moving_point69 {kind:TerminalSiteKind} {s:TerminalPointNumbers} {j:ℕ} 
   have hd:=ft.lo
   rw[raw.noG,e,raw.three,raw.low]
   clear * - hu hd k r w e raw
-  have :=raw.noG
+  have:=raw.noG
   split_ifs <;> omega
  have ss:=raw.normalize pr
  have cop:0<s.secondNumerator → s.secondDenominator=0:=by
@@ -43,7 +43,7 @@ theorem moving_point69 {kind:TerminalSiteKind} {s:TerminalPointNumbers} {j:ℕ} 
  have so:=raw.so pr 0 (by cases kind <;>decide) (by simp)
  have cc:0≤kind.lowAllowance:=by cases kind <;>decide
  have hp:=moving_shape69 (b:=0) (u:=u) (n:=n) ss ⟨le_rfl,cc⟩
-   (by clear * - so raw; have :=raw.three; omega) gd zd
+   (by clear * - so raw;have:=raw.three;omega) gd zd
    pr.second_numerator_nonneg pr.second_denominator_nonneg cop pr.first_denominator_nonneg
    (by clear * - ord;omega) ft.lo
  have h:=hp (by
@@ -62,13 +62,13 @@ theorem moving_point71 {kind:TerminalSiteKind} {s:TerminalPointNumbers} {j:ℕ} 
   (fj:9≤j) (ft:Frame j 6 kind.lowAllowance b kind.threeCredit s.determinantRoot
     (2*s.terminalDenominator+s.finalSource) s.finalSource (s.secondNumerator-s.firstDirection)
     s.secondNumerator s.leading s.secondDenominator u n D)
-  (node:s.secondNumerator=0 → (kind.lowAllowance=1 ∨ kind.threeCredit=1) → s.finalSource=0)
+  (node:s.secondNumerator=0 → (kind.lowAllowance=1∨kind.threeCredit=1) → s.finalSource=0)
   (sharp:s.secondNumerator=0 → 2*s.terminalDenominator+s.finalSource=1 →
     s.secondNumerator-s.firstDirection=1 → s.determinantRoot≤1)
   (near:0<s.secondNumerator → s.crossPolynomial<s.secondNumerator →
     0<s.leading+2*s.secondNumerator-(s.secondNumerator-s.firstDirection)-
       (2*s.terminalDenominator+s.finalSource) →
-    u=0 ∧ n-n%2≤D ∧ min (s.leading+2*s.secondNumerator-(s.secondNumerator-s.firstDirection)-
+    u=0∧n-n%2≤D∧min (s.leading+2*s.secondNumerator-(s.secondNumerator-s.firstDirection)-
       (2*s.terminalDenominator+s.finalSource)) s.logSecond≤64*n) :
   166*db+104*dp≤52*s.determinantRoot+52*(2*s.terminalDenominator+s.finalSource)-104*s.finalSource-
     10*(s.secondNumerator-s.firstDirection)-52*s.secondNumerator+92*kind.lowAllowance-
@@ -86,7 +86,7 @@ theorem moving_point71 {kind:TerminalSiteKind} {s:TerminalPointNumbers} {j:ℕ} 
   have hd:=ft.lo
   rw[raw.noG,e,raw.three,raw.low]
   clear * - hu hd k r w e raw posCash
-  have :=raw.noG
+  have:=raw.noG
   split_ifs <;> omega
  have ss:=raw.normalize pr
  have cop:0<s.secondNumerator → s.secondDenominator=0:=by
@@ -95,7 +95,7 @@ theorem moving_point71 {kind:TerminalSiteKind} {s:TerminalPointNumbers} {j:ℕ} 
  have so:=raw.so pr 0 (by cases kind <;>decide) (by simp)
  have cc:0≤kind.lowAllowance:=by cases kind <;>decide
  have hp:=moving_shape71 (b:=0) (u:=u) (n:=n) ss ⟨le_rfl,cc⟩
-   (by clear * - so raw; have :=raw.three; omega) gd zd
+   (by clear * - so raw;have:=raw.three;omega) gd zd
    pr.second_numerator_nonneg pr.second_denominator_nonneg cop pr.first_denominator_nonneg
    (by clear * - ord;omega) ft.lo
  have h:=hp (by

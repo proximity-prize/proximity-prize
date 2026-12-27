@@ -1,6 +1,4 @@
 import ProximityPrize.SubmissionBinaryLower.BandPrice70
-
-
 import ProximityPrize.SubmissionBinaryLower.ThinTotal69
 import ProximityPrize.SubmissionBinaryLower.BetaDirectBase6436
 set_option linter.all false
@@ -28,7 +26,6 @@ set_option maxRecDepth 6000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 open Band70 (Pick pad all_pick thin_charge)
-
 noncomputable def top {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (i:I):ℕ:=
   if i∈thinTwos46 f then 952 else 4352
 theorem picked_total {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (T H:ℕ) (hH:H≤42*q) :
@@ -36,13 +33,13 @@ theorem picked_total {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (T H:ℕ) (
      ((∑i,Fintype.card (Pick (pad 25371-f.k i) (primaryDepth f i-f.k i) 4351 (top f i) (Band70.length71 25371 4352 (top f i)-5) q (T-H)):ℕ):ℤ) ≤
    ((∑i,Fintype.card (Seeds (primaryDepth f i) 4352 q T):ℕ):ℤ)-
      ((∑i,Fintype.card (Seeds (primaryDepth f i-f.k i) 4351 q (T-H)):ℕ):ℤ) +
-     ((thinTwos46 f).card:ℤ)*(3052350*((T:ℤ)+1)+5000000000000*q) := by
+     ((thinTwos46 f).card:ℤ)*(3052350*((T:ℤ)+1)+5000000000000*q):=by
   have pt (i:I):
      (Fintype.card (Pick (pad 25371) (primaryDepth f i) 4352 (top f i) (Band70.length71 25371 4352 (top f i)) q T):ℤ)-
      Fintype.card (Pick (pad 25371-f.k i) (primaryDepth f i-f.k i) 4351 (top f i) (Band70.length71 25371 4352 (top f i)-5) q (T-H)) ≤
      (Fintype.card (Seeds (primaryDepth f i) 4352 q T):ℤ)-
      Fintype.card (Seeds (primaryDepth f i-f.k i) 4351 q (T-H)) +
-     (if i∈thinTwos46 f then 3052350*((T:ℤ)+1)+5000000000000*q else 0) := by
+     (if i∈thinTwos46 f then 3052350*((T:ℤ)+1)+5000000000000*q else 0):=by
     by_cases h:i∈thinTwos46 f
     · have hk:=(exc_site f i h).1
       have nr:i∉regular f:=fun a=>(Finset.mem_filter.mp a).2.2 (exc_site f i h).2.1
@@ -70,12 +67,7 @@ theorem picked_total {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (T H:ℕ) (
     Finset.sum_const,nsmul_eq_mul] at h
   simp only[sum_int_sub] at h
   exact h
-
 end ProximityPrize.SubmissionBinaryLower.B64TopBand70
-
-
-set_option linter.all false
-
 namespace ProximityPrize.SubmissionBinaryLower.B64TopBand70
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params (wY Ndom)
@@ -129,14 +121,14 @@ theorem payment_of_affine_H41 {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
     ((thinTwos46 f).card+(ones f).card)+320*hE.natDegree:=by
   unfold W;push_cast;rw[oldW]
  have roomS:1048575*25371≤W:=by
-  have t:=pass.1;rw[← hW_eq,zero_mul,add_zero] at t; exact_mod_cast t
+  have t:=pass.1;rw[← hW_eq,zero_mul,add_zero] at t;exact_mod_cast t
  have hWF_le:f.WF≤W:=by
   clear * - roomS hi;omega
  have roomC:1048575*25366≤W-f.WF:=by
   have t:=pass.2.1;rw[← hW_eq,zero_mul,add_zero] at t
   apply Int.ofNat_le.mp;push_cast [Nat.cast_sub hWF_le];linarith only[t]
- have sr:q*25371≤T+1:=by dsimp only [T]; clear * - hq;omega
- have cr:q*25366≤T-H+1:=by dsimp only [T]; clear * - hq height;omega
+ have sr:q*25371≤T+1:=by dsimp only [T];clear * - hq;omega
+ have cr:q*25366≤T-H+1:=by dsimp only [T];clear * - hq height;omega
  have lowG:(linearDimension 1048575 (W) 4352 q T 25371 1:ℤ)≤
    2*(Fintype.card (TotalSlots wY (W) 4352 q T 25371):ℤ):=by
   exact_mod_cast (linearDimension_bounds wY (W) 4352 q T 25371 (by decide) roomS).1
@@ -145,10 +137,10 @@ theorem payment_of_affine_H41 {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   exact_mod_cast (linearDimension_bounds wY (W-f.WF) 4351 q (T-H) 25366 (by decide) roomC).2
  have se:(linearDimension 1048575 (W) 4352 q T 25371 1:ℤ)=sourcePart q h (W) d.natDegree:=by
   rw[gate2_src_linear_eq _ _ _ roomS sr]
-  unfold sourcePart T; push_cast; ring
+  unfold sourcePart T;push_cast;ring
  have ce:(linearDimension 1048575 (W-f.WF) 4351 q (T-H) 25366 2:ℤ)=cofactorPart q H h (W) f.WF d.natDegree:=by
   rw[gate2_cof_linear_eq _ _ _ _ _ hWF_le hT roomC cr]
-  unfold cofactorPart T; push_cast;ring
+  unfold cofactorPart T;push_cast;ring
  have pos:=raw_margin_positive_H41 q H h hq hlo height hseed _ _ _ _ _ _ _ _ _ _ pass
  have hnr:((regular f).card:ℤ)=2097152-(count f.k 0:ℤ)-(count f.k 1:ℤ)-(count f.k 3:ℤ)-(exceptionalCount f:ℤ):=
   nr_eq_aux part
@@ -215,7 +207,7 @@ theorem payment_of_affine_H41 {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
  let e:↥(thinTwos46 f)→I:=Subtype.val
  have emem (i:↥(thinTwos46 f)):e i∈thinTwos46 f:=i.property
  have eonto (i:I) (hi:i∈thinTwos46 f):∃ j,e j=i:=⟨⟨i,hi⟩,rfl⟩
- have ex65 (i:↥(thinTwos46 f)):∃ r:ℕ,r≤5∧∃ L:Fibre K,L≠0∧Bounds L 0 (width72 (pureFive72 f) i) H ∧
+ have ex65 (i:↥(thinTwos46 f)):∃ r:ℕ,r≤5∧∃ L:Fibre K,L≠0∧Bounds L 0 (width72 (pureFive72 f) i) H∧
     (localized (BinaryIRSProfile.domain (e i)) (linePow u₀ u₁ q (e i)) f.fc).coeff 0=
        (Polynomial.X:Fibre K)^r*L:=by
   by_cases p:i.val∈pureFive72 f
@@ -271,7 +263,7 @@ theorem payment_of_affine_H41 {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
  have lm:W+(25371-4)*421126<2*19500000000:=by
   unfold W weight
   have hA:A=1477060:=rfl
-  rw[hA];clear * - hexc n3 rcap deg mix73;omega
+  rw[hA];clear * - hexc n3 rcap deg mix73;exact lt_of_le_of_lt (Nat.add_le_add_right (Nat.add_le_add_right (Nat.sub_le _ 1) _) _) (by change _+25367*421126 < _;linarith)
  have ln:T+(25371-4)*H<205360759*q+1:=by
   unfold T;clear * - height;omega
  have hwcap:wdeg wY f.F≤421126+5*wY:=by
@@ -298,7 +290,7 @@ theorem payment_of_affine_H41 {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
  have exc:E.card≤2097152*(42*q):=ec.trans (Nat.mul_le_mul rcard height)
  have upper: ∀ j a,((Q.coeff j).coeff a).natDegree≤204478129*q:=fun j a=>
   upper_bound_aux hq height (sc j a)
- have hcharge: 7296*(extra f).card+320*hE.natDegree≤390120320 ∧ (three f).card≤90698:=⟨mix73,n3⟩
+ have hcharge: 7296*(extra f).card+320*hE.natDegree≤390120320∧(three f).card≤90698:=⟨mix73,n3⟩
  have qw:weightedSupportDegree Q wY≤45989898368:=cleaned_weight hi hcharge wt
  have forced (z:K) (hz:z∈S):three f ⊆ Az z:=by
   obtain ⟨dz⟩:=native z hz;intro i hi';rw[← dz.fitSet];apply dz.forcedFits i;rw[dz.orders];exact three_mem f hi'
@@ -322,11 +314,10 @@ theorem payment_of_affine_H41 {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
  have ticket:SliceTicket u₀ u₁ q (S \ E) P Az cost:=
   SliceTicket.lineOrder Q 8514 42779 (204478129*q) 45989898368 740456320
    (priceWitness q) (priced q hq) proper qcap upper qw roots deficit
- refine ⟨E,1,fun _=> S \ E,fun _=> cost,fun _=> Finset.sdiff_subset, ?_,fun _=> ticket, ?_⟩
+ refine ⟨E,1,fun _=> S \ E,fun _=> cost,fun _=> Finset.sdiff_subset,?_,fun _=> ticket,?_⟩
  ·intro z hz
   by_cases zz:z∈E
   ·exact Finset.mem_union_left _ zz
   ·exact Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨0,Finset.mem_univ _,Finset.mem_sdiff.mpr ⟨hz,zz⟩⟩)
  ·rw[Fin.sum_univ_one,Nat.add_comm];exact Nat.add_le_add_left exc cost
-
 end ProximityPrize.SubmissionBinaryLower.B64TopBand70

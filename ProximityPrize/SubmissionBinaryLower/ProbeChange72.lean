@@ -15,8 +15,8 @@ def inv6 : List BF64:=[elt 5234313607304865334,elt 4682110348290962813,elt 12421
   elt 5198422475941132478,elt 1552875386710717153]
 def alpha6 : List BF64:=[elt 7018698186103860356,elt 1003383547435114701,elt 13520085243339112958,
   elt 15663889868357789165,elt 17466465219561305688]
-theorem checkLow72 : (mix (low6.take 5) inv6).take 5 = [1,0,0,0,0] :=by decide +kernel
-theorem checkHigh72 : (mix (high6.take 5) inv6).take 5 = alpha6 :=by decide +kernel
+theorem checkLow72 : (mix (low6.take 5) inv6).take 5 = [1,0,0,0,0]:=by decide +kernel
+theorem checkHigh72 : (mix (high6.take 5) inv6).take 5 = alpha6:=by decide +kernel
 variable {R:Type} [CommRing R] [CharP R 2]
 theorem atZero72 (ι:BF64 →+* R) (xs:List BF64) : leval ι xs 0=0:=by
  induction xs with
@@ -40,7 +40,7 @@ theorem nil72 (ι:BF64 →+* R) (xs:List BF64) (y:R) (nil:y^32=0):
     ih (y^2) (by rw[←pow_mul,mul_comm,pow_mul,nil,zero_pow (by decide)])]
   simp
 theorem change72 (ι:BF64 →+* R) (y:R) (nil:y^32=0):
- leval ι low6 (leval ι inv6 y)=y ∧
+ leval ι low6 (leval ι inv6 y)=y∧
  leval ι high6 (leval ι inv6 y)=leval ι alpha6 y:=by
  have step (s:List BF64):leval ι s (leval ι inv6 y)=leval ι ((mix (s.take 5) inv6).take 5) y:=by
   rw[trunc72 ι s 5 _ (nil72 ι _ _ nil),←mix_val]

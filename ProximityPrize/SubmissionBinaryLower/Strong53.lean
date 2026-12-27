@@ -202,7 +202,7 @@ private theorem nodal66 (data:A.TerminalData B r) (x:L) (m:ℤ) {kind:TerminalSi
   exact mul_ne_zero mm (pow_ne_zero 4 dm) H
  rw[rootMultiplicity_eq_zero ym,Nat.cast_zero]
 def EvenProof53 (x:ℕ→ℚ) (z db dt back δ:ℚ):Prop:=
- ∃P:ℤ,Point39.Levels53 P∧32≤P ∧
+ ∃P:ℤ,Point39.Levels53 P∧32≤P∧
   Point39.Witness53 .even P db dt back δ (x 14) ((x 18-x 19)/2) (x 10) (uDegree x) (yDegree x)
    (x 4+x 5) (x 5) (x 6) (x 8-z)
 theorem evenNative53 (data:A.TerminalData B r) (input:NativeInputs A r)
@@ -234,19 +234,19 @@ theorem evenNative53 (data:A.TerminalData B r) (input:NativeInputs A r)
   rw[gPow,natDegree_pow] at d
   exact d
  have sds:terminalSupport ds ⊆ sites:=by intro x hx;simp[sites,hx]
- have dgds:spatialDegree ds=T₀.natDegree:=by rw[spatialDegree_extend jK _ (plane_ne tn)]; exact spatialDegree_algebraMap _
+ have dgds:spatialDegree ds=T₀.natDegree:=by rw[spatialDegree_extend jK _ (plane_ne tn)];exact spatialDegree_algebraMap _
  have sdb:terminalSupport db ⊆ sites:=by intro x hx;simp[sites,hx]
  have sdt:terminalSupport dt ⊆ sites:=by intro x hx;simp[sites,hx]
- have dgdb:spatialDegree db=cut.natDegree:=by rw[spatialDegree_extend jK _ (plane_ne cn)]; exact spatialDegree_algebraMap _
- have dgdt:spatialDegree dt=pole.natDegree:=by rw[spatialDegree_extend jK _ (plane_ne pn)]; exact spatialDegree_algebraMap _
- have sg:terminalSupport g ⊆ sites:=by intro x hx; simp[sites,hx]
- have sr:terminalSupport rv ⊆ sites:=by intro x hx; simp[sites,hx]
- have sk:terminalSupport k ⊆ sites:=by intro x hx; simp[sites,hx]
- have sd:terminalSupport d ⊆ sites:=by intro x hx; simp[sites,hx]
- have sy:terminalSupport y ⊆ sites:=by intro x hx; simp[sites,hx]
- have sv:alphaThreeSites D ⊆ sites:=by intro x hx; simp[sites,hx]
- have sb:orderOneSites D ⊆ sites:=by intro x hx; simp[sites,hx]
- have sa:terminalSupport (ext lead) ⊆ sites:=by intro x hx; simp[sites,hx]
+ have dgdb:spatialDegree db=cut.natDegree:=by rw[spatialDegree_extend jK _ (plane_ne cn)];exact spatialDegree_algebraMap _
+ have dgdt:spatialDegree dt=pole.natDegree:=by rw[spatialDegree_extend jK _ (plane_ne pn)];exact spatialDegree_algebraMap _
+ have sg:terminalSupport g ⊆ sites:=by intro x hx;simp[sites,hx]
+ have sr:terminalSupport rv ⊆ sites:=by intro x hx;simp[sites,hx]
+ have sk:terminalSupport k ⊆ sites:=by intro x hx;simp[sites,hx]
+ have sd:terminalSupport d ⊆ sites:=by intro x hx;simp[sites,hx]
+ have sy:terminalSupport y ⊆ sites:=by intro x hx;simp[sites,hx]
+ have sv:alphaThreeSites D ⊆ sites:=by intro x hx;simp[sites,hx]
+ have sb:orderOneSites D ⊆ sites:=by intro x hx;simp[sites,hx]
+ have sa:terminalSupport (ext lead) ⊆ sites:=by intro x hx;simp[sites,hx]
  let odd (x:L):=ord x (ext lead)%2
  have osum:(∑ x∈sites,odd x)=((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ):=by
   have h:=reduced_leading_degree_eq_odd_sum jK (D.gj 2) D.g2_ne_zero sites (by intro x hx;simp[sites,hx])
@@ -254,7 +254,7 @@ theorem evenNative53 (data:A.TerminalData B r) (input:NativeInputs A r)
   apply Finset.sum_congr rfl
   intro x _
   dsimp only[odd,lead]
-  rw[extended_polynomial_order]; omega
+  rw[extended_polynomial_order];omega
  have asum:(∑ x∈sites,ord x (ext lead))=((D.gj 2).natDegree:ℤ):=by
   rw[terminal_sum_degree (ext lead) sites sa,spatialDegree_extend jK lead (plane_ne D.g2_ne_zero)]
   exact spatialDegree_algebraMap _
@@ -355,7 +355,7 @@ theorem third53 (data:A.TerminalData B r) (input:NativeInputs A r)
   (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j))
   (f:EL) (hf:rho data=f^(2^(j-2))) (hdr:rationalDerivative f=0):
   EvenSmall51 (terminalCoordinates A B r)
-   ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ) ∨
+   ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ)∨
   EvenProof53 (terminalCoordinates A B r)
    ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ) cut.natDegree pole.natDegree
    (rebate49 D cut pole) T₀.natDegree:=by
@@ -432,15 +432,14 @@ theorem third53 (data:A.TerminalData B r) (input:NativeInputs A r)
 end
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 end UnitNativeEven53
-
 section UnitStrong53
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 open B6430Wall1R
 def Strong53 (x:ℕ→ℚ) (z db dt back δ:ℚ) (boost:ℚ:=0):Prop:=
  ((wall1RowI x∧lossE x∧Point39.Extra53 db dt back δ (x 14) ((x 18-x 19)/2) (x 10)
-  (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z) boost) ∨
- (wall1RowIII x∧lossEven72 x∧EvenProof53 x z db dt back δ)) ∨
- (wall1RowI x∧lossE x∧(Point39.Witness53 .f 16 db dt back δ (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z) ∨
+  (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z) boost)∨
+ (wall1RowIII x∧lossEven72 x∧EvenProof53 x z db dt back δ))∨
+ (wall1RowI x∧lossE x∧(Point39.Witness53 .f 16 db dt back δ (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z)∨
   Point39.Witness53 .p 16 db dt back δ (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z)))
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 end UnitStrong53

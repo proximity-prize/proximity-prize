@@ -29,11 +29,11 @@ theorem checkT1Cert_sound (c:T1Cert) (hchk:checkT1Cert c=true)
    (∑ i:Idx,(resYKerD1Fn c.d1 c.d0Eff (k i):ℚ)) ≤
     ((c.d1:ℚ)*cVal+((max c.d0Eff (c.d1+1):ℕ):ℚ)*(cVal-1-(c.d1:ℚ)))*(wY:ℚ) +
      ((max c.d0Eff (c.d1+1):ℕ):ℚ)):
-  (c.m=0→False) ∧
+  (c.m=0→False)∧
   (0<c.m →
    (c.δNum:ℚ)/(c.δDen:ℚ) <
-    vquotLbQ 1 c.m c.s cVal-(∑ i:Idx,rankDiffQ 1 c.m c.s (k i))/(N:ℚ) ∧
-   checkPrice 1 c.m c.s c.cHiNum c.cHiDen c.δNum c.δDen 1=true ∧
+    vquotLbQ 1 c.m c.s cVal-(∑ i:Idx,rankDiffQ 1 c.m c.s (k i))/(N:ℚ)∧
+   checkPrice 1 c.m c.s c.cHiNum c.cHiDen c.δNum c.δDen 1=true∧
    (c.hasCap2=true→checkPrice 1 c.m c.s c.cHiNum c.cHiDen c.δNum c.δDen 2=true)):=by
  unfold checkT1Cert at hchk
  dsimp only at hchk
@@ -237,7 +237,7 @@ theorem checkT1Cert_sound (c:T1Cert) (hchk:checkT1Cert c=true)
  have hcVal_eq:cVal=(1-t)*((c.cLoNum:ℚ)/(c.cLoDen:ℚ))+t*((c.cHiNum:ℚ)/(c.cHiDen:ℚ)):=
   linear_interp_eq hcltQ
  have hL_ep: ∀ (cNum cDen:ℕ) (hcD:0<cDen),checkT1Endpoint c cNum cDen=true →
-   (c.m=0→L ((cNum:ℚ)/(cDen:ℚ))<0) ∧
+   (c.m=0→L ((cNum:ℚ)/(cDen:ℚ))<0)∧
    (0<c.m→L ((cNum:ℚ)/(cDen:ℚ))-(c.vx:ℚ)*vquotLbQ 1 c.m c.s ((cNum:ℚ)/(cDen:ℚ)) <
     -(c.vx:ℚ)*((c.δNum:ℚ)/(c.δDen:ℚ))):=by
   intro cNum cDen hcD hep

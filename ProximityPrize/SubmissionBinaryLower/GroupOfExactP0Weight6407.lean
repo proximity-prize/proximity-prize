@@ -123,13 +123,13 @@ noncomputable def shearRatio (d:R K):FractionRing (R K):=
  algebraMap (R K) (FractionRing (R K)) d.derivative /
  algebraMap (R K) (FractionRing (R K)) d
 def IsReduced (a d:R K):Prop:=
- d≠0∧(line d d.derivative).IsPrimitive ∧
+ d≠0∧(line d d.derivative).IsPrimitive∧
   ∃ g:R K,g≠0∧a=g*d∧a.derivative=g*d.derivative
 theorem factor_shear_of_reduction (P:CP K) (q w:ℕ)
   (sl:P.natDegree=1) (inv:contactDeriv P=0)
   (f0:(P.coeff 0).natDegree≤5) (f1:(P.coeff 1).natDegree=4)
   (d:R K) (reduced:IsReduced ((P.coeff 1).coeff 4) d):
-  (changedOrdinate (shearRatio d) P).natDegree=4 ∧
+  (changedOrdinate (shearRatio d) P).natDegree=4∧
    d.natDegree+4*w+(w-1)≤ wdeg w P∧seedDegree d+5*q≤ mixed q P:=by
  let a:=(P.coeff 1).coeff 4
  have an:a≠0:=by
@@ -289,7 +289,7 @@ private lemma isCoprime_of_forall_dvd_isUnit_poly {L:Type*} [Field L] [Decidable
  obtain ⟨u,hu'⟩:=hu
  have hbez:=EuclideanDomain.gcd_eq_gcd_ab a b
  rw[← hu'] at hbez
- refine ⟨EuclideanDomain.gcdA a b*(u⁻¹:L[X]ˣ),EuclideanDomain.gcdB a b*(u⁻¹:L[X]ˣ), ?_⟩
+ refine ⟨EuclideanDomain.gcdA a b*(u⁻¹:L[X]ˣ),EuclideanDomain.gcdB a b*(u⁻¹:L[X]ˣ),?_⟩
  calc
   EuclideanDomain.gcdA a b * ↑u⁻¹*a+EuclideanDomain.gcdB a b * ↑u⁻¹*b
    = (a*EuclideanDomain.gcdA a b+b*EuclideanDomain.gcdB a b) * ↑u⁻¹:=by ring
@@ -318,7 +318,7 @@ theorem zero_first_impossible (D:KerD45Data)
    exact ⟨(u⁻¹:K[X]ˣ)*D.Bj j,by rw[hC0,zero_mul],by rw[← mul_assoc,Units.mul_inv,one_mul]⟩
   ·have hb_dvd:b∣D.Cj j:=hcb_cop.symm.dvd_of_dvd_mul_left ⟨D.Bj j,heq⟩
    rcases hb_dvd with ⟨aux,hK⟩
-   refine ⟨aux,hK, ?_⟩
+   refine ⟨aux,hK,?_⟩
    apply mul_left_cancel₀ hb0
    rw[← heq,hK];ring
  let Kj:Fin 3→K[X]:=fun j=> Classical.choose (hK j)
@@ -337,7 +337,7 @@ theorem zero_first_impossible (D:KerD45Data)
   have hle:R.natDegree≤(D.gj 2).natDegree:=by
    rw[hg2,natDegree_mul hR_ne hK2_ne];omega
   exact hle.trans (D.natDegree_gj_le 2)
- let S:K[X]:= ∑ j:Fin 3,sqrtPoly (Kj j)*D.P^j.val
+ let S:K[X]:=∑ j:Fin 3,sqrtPoly (Kj j)*D.P^j.val
  have hRS_sq:R*D.f1.eval D.P=(R*S)^2:=by
   have hf1_eq:D.f1.eval D.P=R*S^2:=by
    have hev_sum:D.f1.eval D.P = ∑ j:Fin 3,(C (D.gj j)*X^(2*j.val)).eval D.P:=by
@@ -604,7 +604,7 @@ structure NativeAt {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q)
  exactOrder: ∀ i,¬twOrdGE
   (∑ e,locC (D.f_coord e)*kerDLocalPoly (BinaryIRSProfile.domain i) (D.y i) e.val) (D.k i+1)
  slopeFibre: ∀ i,D.f1.map (evalRingHom (BinaryIRSProfile.domain i))=0↔exceptional f i
- primitiveFibre: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+ primitiveFibre: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0∨
   D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0
  oddStable: ∀ i j,j=3∨j=5 →
   ((D.f0.map (evalRingHom (BinaryIRSProfile.domain i))).coeff j=0 ↔
@@ -963,7 +963,7 @@ theorem SliceTicket.card_le {u₀ u₁:I→ K} {q:ℕ} (hq:q=1∨q=2)
 def FamilyPayment (u₀ u₁:I→ K) (q:ℕ) (S:Finset K)
   (P:K→ K[X]) (Az:K→ Finset I) (budget:ℕ):Prop:=
  ∃ (E:Finset K) (n:ℕ) (parts:Fin n→ Finset K) (cost:Fin n→ℕ),
-  (∀ i,parts i⊆S)∧S⊆E∪Finset.univ.biUnion parts ∧
+  (∀ i,parts i⊆S)∧S⊆E∪Finset.univ.biUnion parts∧
    (∀ i,SliceTicket u₀ u₁ q (parts i) P Az (cost i))∧E.card+(∑ i,cost i)≤ budget
 theorem card_le_of_family_payment {u₀ u₁:I→ K} {q:ℕ} (hq:q=1∨q=2)
   {S:Finset K} {P:K→ K[X]} {Az:K→ Finset I} {budget:ℕ}

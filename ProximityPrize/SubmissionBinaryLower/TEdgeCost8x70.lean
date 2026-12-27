@@ -11,7 +11,7 @@ theorem crossPsi73 (s:Coeff F) (u:F) (ns:∀ z:F,z^2≠u)
  s.c*s.e=s.a*s.i:=by
  have hm:middle s=0:=middle_zero_of_three_terms ns ((detector_expansion s u).symm.trans he)
  rw[detector_expansion,hm,zero_pow (by decide:8≠0),mul_zero,add_zero] at he
- have pr {x y:F} (h:x^8+u^4*y^8=0) : x=0 ∧ y=0:=by
+ have pr {x y:F} (h:x^8+u^4*y^8=0) : x=0∧y=0:=by
   have id:(x^2+u*y^2)^4=0:=by
    rw[show (x^2+u*y^2)^4=(x^2)^4+(u*y^2)^4 from add_pow_char_pow _ _ 2 2]
    convert h using 1;ring
@@ -22,7 +22,7 @@ theorem crossPsi73 (s:Coeff F) (u:F) (ns:∀ z:F,z^2≠u)
    rw[div_pow,div_eq_iff (pow_ne_zero 2 hy)]
    linear_combination k-CharTwo.two_eq_zero (R:=F)*(u*y^2)
   rw[yy,zero_pow (by decide:2≠0),mul_zero,add_zero] at k
-  exact ⟨by by_contra hn; exact pow_ne_zero 2 hn k,yy⟩
+  exact ⟨by by_contra hn;exact pow_ne_zero 2 hn k,yy⟩
  obtain ⟨h1,h2⟩:=pr he
  rw[determinant_expansion,hm,zero_pow (by decide:8≠0),mul_zero,add_zero] at hd
  have nz:s.a*s.d+s.b*s.c+u*(s.e*s.j+s.h*s.i)≠0:=by
@@ -39,13 +39,12 @@ theorem crossPsi73 (s:Coeff F) (u:F) (ns:∀ z:F,z^2≠u)
  apply mul_left_cancel₀ nz
  linear_combination p+u*q-CharTwo.two_eq_zero (R:=F)*
    ((s.a*s.d+s.b*s.c+u*(s.e*s.j+s.h*s.i))*s.a*s.i)
-
 variable (p:Place F) (s y:Coeff F) (u:F)
 theorem costsPsi73 (hu:u≠0) (us:p.ord u=1) (hy:g y u≠0) (go:p.ord (g y u)=2)
  (cross:y.c*y.e=y.a*y.i):
- p.lb (g1 y u/g y u) 0 ∧ p.lb (g2 y u/g y u) (-2) ∧
- p.lb (g3 y u/g y u+g1 y u/g y u/u^2) 0 ∧
- p.lb (g2 y u/g y u+1/u^2) 1 ∧ p.lb (g4 y u/g y u) (-1):=by
+ p.lb (g1 y u/g y u) 0∧p.lb (g2 y u/g y u) (-2)∧
+ p.lb (g3 y u/g y u+g1 y u/g y u/u^2) 0∧
+ p.lb (g2 y u/g y u+1/u^2) 1∧p.lb (g4 y u/g y u) (-1):=by
  obtain ⟨a,b,c,d,e,h,i,j⟩:=p.weight_lower y u hu (.inl us) 2 (.inr go.ge)
  have aa:=improve p (b:=8) a (by omega)
  have bb:=improve p (b:=8) b (by omega)
@@ -102,7 +101,6 @@ theorem costsPsi73 (hu:u≠0) (us:p.ord u=1) (hy:g y u≠0) (go:p.ord (g y u)=2)
   have h:=p.pow hu 2
   norm_num at h
   exact ((((b0'.weaken (show 5≤(8:ℤ) by decide)).add (h1.mul b1)).div hy).div (pow_ne_zero 2 hu)).weaken (by omega)
-
 theorem simplePsi73 (d:Hasse F) (du:d.d1 u≠0)
  (hu:u≠0) (us:p.ord u=1) (hs:g s u≠0) (hy:g y u≠0) (inv:g s u*g y u=1)
  (go:p.ord (g y u)=2) (ns:∀ z:F,z^2≠u) (he:detector y u=0) (hd:determinant y u≠0)

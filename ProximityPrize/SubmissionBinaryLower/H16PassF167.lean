@@ -3,8 +3,6 @@ import ProximityPrize.SubmissionBinaryLower.Strong53
 set_option linter.all false
 set_option Elab.async false
 section ProofsH16PassP267
-set_option linter.all false
-set_option Elab.async false
 section EarlierProof
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 set_option autoImplicit false
@@ -90,13 +88,11 @@ theorem payP267:Rules53 .p 16 ⟨576214657,288103274,-272386279,100000200,123622
    linarith only[h.q.hL,h.q.hX,h.q.he.2,h.q.hi,h.bi,h.so,h.cz,un,ut,yn,lm,la,high.eq,high.w2,g0x0,g0x1,y]
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 end EarlierProof
-
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 open B6430Wall1R B6430Wall1R.Point39 BetaKernel.Table
 set_option maxHeartbeats 4400000
 set_option maxRecDepth 7000
 set_option linter.unusedVariables false
-
 theorem passP267 {x:ℕ→ℚ} {z back joint cr xr sr:ℚ}
  (gate:StableGuard63 x z) (b:Plain53 x z) (ri:wall1RowI x) (le:lossE x)
  (band:Band53 16 ((x 18-x 19)/2) (x 15-2*x 19) joint cr xr)
@@ -119,10 +115,7 @@ theorem passP267 {x:ℕ→ℚ} {z back joint cr xr sr:ℚ}
   linarith only[gate.short41b,gate.cross13,b.hz,b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,band.cap,band.cc,band.xx,fee,hy,row,sig]
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 end ProofsH16PassP267
-
 section ProofsH16PassF067
-set_option linter.all false
-set_option Elab.async false
 section EarlierProof
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 set_option autoImplicit false
@@ -139,7 +132,7 @@ theorem payF067:Rules53 .f 16 ⟨456040149,163111762,-377255591,100000200,119849
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
   obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
   change ZeroP45 _ _ _ _ _ at cost
-  have cc:4*(k-r+w)≤ -16 ∨ 0≤4*(k-r+w):=by omega
+  have cc:4*(k-r+w)≤ -16∨0≤4*(k-r+w):=by omega
   rcases cost with ⟨t0,l0,x0,y0⟩|⟨t0,y0⟩|⟨t0,y0⟩
   ·linarith only[h.q.hc,h.q.he.1,h.q.hi,h.q.hs,h.bi,h.cz,un,ut,ezr,erz,kz,l0,y0]
   ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hi,h.q.hv.1,h.bi,h.cz,un,ut,ezr,erz,t0,y0]
@@ -225,13 +218,11 @@ theorem payF067:Rules53 .f 16 ⟨456040149,163111762,-377255591,100000200,119849
    linarith only[h.q.hL,h.q.hi,h.bi,h.cz,un,ut,av,cm,ie,lm,la,high.eq,high.w2,g0x1,y]
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 end EarlierProof
-
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 open B6430Wall1R B6430Wall1R.Point39 BetaKernel.Table
 set_option maxHeartbeats 4400000
 set_option maxRecDepth 7000
 set_option linter.unusedVariables false
-
 theorem passF067 {x:ℕ→ℚ} {z back joint cr xr sr:ℚ}
  (gate:StableGuard63 x z) (b:Plain53 x z) (ri:wall1RowI x) (le:lossE x)
  (band:Band53 16 ((x 18-x 19)/2) (x 15-2*x 19) joint cr xr)
@@ -280,10 +271,7 @@ theorem passF067 {x:ℕ→ℚ} {z back joint cr xr sr:ℚ}
    linarith only[sig,b.p14,b.p12,b.p17,b.p13,b.p16,b.p15,b.p9,b.p11,b.n0,b.n1,b.n3,b.r0,gate.cross3,mn,bad0,ly,fee,row,band.cc,band.xx,cap]
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 end ProofsH16PassF067
-
 section ProofsH16PassF167
-set_option linter.all false
-set_option Elab.async false
 section EarlierProof
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 set_option autoImplicit false
@@ -300,7 +288,7 @@ theorem payF167:Rules53 .f 16 ⟨446484530,163111762,-409856911,100000200,119849
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
   obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
   change ZeroP45 _ _ _ _ _ at cost
-  have cc:4*(k-r+w)≤ -16 ∨ 0≤4*(k-r+w):=by omega
+  have cc:4*(k-r+w)≤ -16∨0≤4*(k-r+w):=by omega
   rcases cost with ⟨t0,l0,x0,y0⟩|⟨t0,y0⟩|⟨t0,y0⟩
   ·linarith only[h.q.hc,h.q.hi,h.q.hv.1,h.bi,h.cz,un,ut,ezr,erz,kz,t0,l0,y0]
   ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hi,h.q.hv.1,h.bi,h.cz,un,ut,ezr,erz,t0,y0]
@@ -400,13 +388,11 @@ theorem payF167:Rules53 .f 16 ⟨446484530,163111762,-409856911,100000200,119849
    linarith only[h.q.hL,h.q.hi,h.bi,h.cz,un,ut,av,cm,ie,lm,la,high.eq,high.w2,g0x1,y]
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 end EarlierProof
-
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 open B6430Wall1R B6430Wall1R.Point39 BetaKernel.Table
 set_option maxHeartbeats 4400000
 set_option maxRecDepth 7000
 set_option linter.unusedVariables false
-
 theorem passF167 {x:ℕ→ℚ} {z back joint cr xr sr:ℚ}
  (gate:StableGuard63 x z) (b:Plain53 x z) (ri:wall1RowI x) (le:lossE x)
  (band:Band53 16 ((x 18-x 19)/2) (x 15-2*x 19) joint cr xr)

@@ -39,25 +39,25 @@ theorem row47T (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
  have bo:=p.leading_odd
  have pc:=p.second_companion
  have pe:=p.parity37
- have hy:0≤ y∧y≤1:=by have:=p.source; omega
- have hi:0≤ i∧i≤ e∧e≤1:=by have:=p.site; omega
- have fac:a+h=4*d+3*y:=by clear * - hf ho; omega
- have fee:a≤4*d+3*y+i:=by clear * - fac hh; omega
- have dd : -i≤ d:=by clear * - fee ha hi hy; omega
- have kk:m-2*i≤ k:=by clear * - kd; omega
- have az:a%2≤ a:=by clear * - ha; omega
- have cheap:a%2≤ d+y+i:=by clear * - fee ha hi hy; omega
- have rl : -m-2*i-2*a≤4*R:=by clear * - pl hu hm; omega
+ have hy:0≤ y∧y≤1:=by have:=p.source;omega
+ have hi:0≤ i∧i≤ e∧e≤1:=by have:=p.site;omega
+ have fac:a+h=4*d+3*y:=by clear * - hf ho;omega
+ have fee:a≤4*d+3*y+i:=by clear * - fac hh;omega
+ have dd : -i≤ d:=by clear * - fee ha hi hy;omega
+ have kk:m-2*i≤ k:=by clear * - kd;omega
+ have az:a%2≤ a:=by clear * - ha;omega
+ have cheap:a%2≤ d+y+i:=by clear * - fee ha hi hy;omega
+ have rl : -m-2*i-2*a≤4*R:=by clear * - pl hu hm;omega
  have h4:0< Z → 4*Z≤π₀+1-y:=by
   intro pos
   have:=(pc pos).2
-  clear * - this ft hz hy; omega
+  clear * - this ft hz hy;omega
  have base:4*Z≤π₀+1-y:=by
   by_cases q:0< Z
   ·exact h4 q
-  ·clear * - hp ha hi hy q; omega
- have sq:π₀≤2*m+a+3*i∨π₀=4*m+4*i-e:=by clear * - hm hh hp; omega
- have k2:k%2=0:=by clear * - even; omega
+  ·clear * - hp ha hi hy q;omega
+ have sq:π₀≤2*m+a+3*i∨π₀=4*m+4*i-e:=by clear * - hm hh hp;omega
+ have k2:k%2=0:=by clear * - even;omega
  have lean:3*k-4*Z+a+2*d-y+9*i+zd≤3*k-l-2*Z+a+4*d-2*o+9*i+zd:=by
   clear * - rel ho;omega
  by_contra! bad
@@ -76,17 +76,17 @@ theorem row47T (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
  have alt:Z=0∨Z≤ -R∨Z≤ -g-T:=by
   by_cases pos:0< Z
   ·have:=(pc pos).1
-   clear * - this hz; omega
+   clear * - this hz;omega
   ·clear * - z0 pos;omega
- have tlo : -m-i≤ T:=by clear * - heavy ft hi; omega
+ have tlo : -m-i≤ T:=by clear * - heavy ft hi;omega
  have zz:Z≤ m+i:=by clear * - heavy base hi hy;omega
- have bound:3*m≤4*d+2*y+4*g ∨
+ have bound:3*m≤4*d+2*y+4*g∨
    m+y+i-a≤4*g∨m+(m+1)/2+e≤6*g+2*d+1:=by
   by_cases up:θ-m<(m+1)/2
   ·have:=po up
    clear * - this sharp hθ hq ho
    by_cases pos:0≤θ-(m+1)/2-a-e+i<;>omega
-  ·clear * - up hθ ho; omega
+  ·clear * - up hθ ho;omega
  have small:a≤5∧d≤5∧k+2*i≤ m+2:=by
   clear * - loss kk zz tlo alt bound rl hi hy dd ha hm bs g0 hz fee base heavy
   grind (liaSteps:=5200) -ring
@@ -108,9 +108,9 @@ theorem row47T (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
   clear * - u small bound hi hy dd ha hz fee g0 hm
   grind (liaSteps:=2100) -ring
  have cases:m=4*g-2∨m=4*g∨m=4*g+2∨m=4*g+4:=by
-  clear * - u n even tight hi hy dd ha hz; omega
+  clear * - u n even tight hi hy dd ha hz;omega
  have slack:3*m+a+2*d-y+3*i+zd+4*g+4*T<0:=by
-  clear * - loss tight zt; omega
+  clear * - loss tight zt;omega
  by_cases near:θ-m<(m+1)/2
  ·have eq:=po near
   have low:m+y+i-a≤4*g∨m+(m+1)/2+e≤6*g+2*d+1:=by

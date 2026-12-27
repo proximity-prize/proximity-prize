@@ -2,9 +2,6 @@ import ProximityPrize.SubmissionBinaryLower.CrossPlan435
 set_option linter.all false
 set_option Elab.async false
 section ProofsFourTight69
-set_option linter.all false
-set_option Elab.async false
-/- The regular equations only use coefficients through T + s H − q j in the j-th shifted slice. -/
 namespace ProximityPrize.SubmissionBinaryLower.B6407MixedGradedShear
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
 open B6402SeedCoordinates B6402QuotientSpace B6402MixedDegree B6402PrimarySystem
@@ -41,11 +38,11 @@ theorem interpolate_with_regular_depths69 {w W WF s q T H J JB:ℕ}
     (∑ i,Fintype.card (Seeds (primaryOrder i-orders i) (s-1) q (T-H)))+
     Fintype.card (ExceptionalColumns B s JB T H exceptionalDepth db)) :
   ∃ (u:Global K w W s q T) (v:Aux K primaryOrder orders s 1 q T H),
-   resultant F (source q T u) 1 s≠0∧(changedOrdinate (shearRatio d) (source q T u)).natDegree≤ J ∧
+   resultant F (source q T u) 1 s≠0∧(changedOrdinate (shearRatio d) (source q T u)).natDegree≤ J∧
    (∀ i,twOrdGE (localized (x i) (y i) (decode (width q T) u)-
-    localized (x i) (y i) fc*multiplier (decode (localWidth q (T-H)) (v i))) (primaryOrder i)) ∧
+    localized (x i) (y i) fc*multiplier (decode (localWidth q (T-H)) (v i))) (primaryOrder i))∧
    (∀ r:R,∀ l< regularDepth r,∀ j,2*regularPrimary r+3*s≤2*l+j → j≤ J+4*s →
-    ((B6402RegularSystem.phi F (x (reg r)) (y (reg r)) u).coeff j).coeff (2*l)=0) ∧
+    ((B6402RegularSystem.phi F (x (reg r)) (y (reg r)) u).coeff j).coeff (2*l)=0)∧
    (∀ r:B,remainderConditions (localized (x (bad r)) (y (bad r)) fc) (a r) (L r) (exceptionalDepth r)
     (localSource (x (bad r)) (y (bad r)) u)):=by
  classical
@@ -55,21 +52,21 @@ theorem interpolate_with_regular_depths69 {w W WF s q T H J JB:ℕ}
  let bx:=x ∘ bad
  let byv:=y ∘ bad
  let bf (r:B):=localized (bx r) (byv r) fc
- let L₁ : (U×V)→ₗ[K](Global K w W s q T×V) :=
+ let L₁ : (U×V)→ₗ[K](Global K w W s q T×V):=
   ((gradedNative d w W s q T J).comp (LinearMap.fst K U V)).prod (LinearMap.snd K U V)
  let sourceRead:=(gradedNative d w W s q T J).comp
   ((LinearMap.fst K U V).comp (LinearMap.fst K (U×V) C))
  let primaryRows:=(primary primaryOrder orders x y fc).comp
   (L₁.comp (LinearMap.fst K (U×V) C))
- let regularRows : ((U×V)×C)→ₗ[K]((r : R)→ B6402RegularSystem.TightTests (regularPrimary r) s (regularDepth r) J q (T+s*H)→ K) :=
+ let regularRows : ((U×V)×C)→ₗ[K]((r : R)→ B6402RegularSystem.TightTests (regularPrimary r) s (regularDepth r) J q (T+s*H)→ K):=
   LinearMap.pi (fun i =>
    (B6402RegularSystem.tight_equations F (x (reg i)) (y (reg i)) (regularPrimary i) (regularDepth i) J (T+s*H)).comp sourceRead)
- let zread (i : B) : C→ₗ[K] ACols K s JB T H (db i) (exceptionalDepth i) :=
+ let zread (i : B) : C→ₗ[K] ACols K s JB T H (db i) (exceptionalDepth i):=
   LinearMap.pi fun j => LinearMap.pi fun t => LinearMap.proj ⟨i,j,t⟩
- let btests (i : B) : ((U×V)×C)→ₗ[K] Eqs K s JB T H (exceptionalDepth i) :=
+ let btests (i : B) : ((U×V)×C)→ₗ[K] Eqs K s JB T H (exceptionalDepth i):=
   (B6402ExceptionalInterpolation.tests (bf i) (a i) (L i) (localSource (bx i) (byv i))).comp
    (sourceRead.prod ((zread i).comp (LinearMap.snd K (U×V) C)))
- let BRows : ((U×V)×C)→ₗ[K](ExceptionalRows B s JB T H exceptionalDepth→ K) :=
+ let BRows : ((U×V)×C)→ₗ[K](ExceptionalRows B s JB T H exceptionalDepth→ K):=
   LinearMap.pi fun r => (LinearMap.proj r.2.2).comp ((LinearMap.proj r.2.1).comp (btests r.1))
  let rows:=primaryRows.prod (regularRows.prod BRows)
  have bz (uvz:(U×V)×C) (h:BRows uvz=0) (i:B):btests i uvz=0:=by
@@ -78,11 +75,11 @@ theorem interpolate_with_regular_depths69 {w W WF s q T H J JB:ℕ}
  let out:=(LinearMap.fst K U V).comp (LinearMap.fst K (U×V) C)
  have hw0:0< w:=by omega
  have hfc:=heq ▸ height
- have hf r j:Bounds ((bf r).coeff (j+1)) (3*(j+1)) 5 H :=
+ have hf r j:Bounds ((bf r).coeff (j+1)) (3*(j+1)) 5 H:=
   shifted_factor (by omega) _ _ (hy (bad r)) fc F heq height fdeg j
  have unique:∀ u,rows u=0 → out u=0 → u=0:=by
   rintro ⟨⟨u,v⟩,z⟩ eq eu
-  have p:primary primaryOrder orders x y fc (gradedNative d w W s q T J u,v)=0 :=
+  have p:primary primaryOrder orders x y fc (gradedNative d w W s q T J u,v)=0:=
    congrArg Prod.fst eq
   change u=0 at eu
   have uu:gradedNative d w W s q T J u=0:=by rw[eu,map_zero]
@@ -123,7 +120,7 @@ theorem interpolate_with_regular_depths69 {w W WF s q T H J JB:ℕ}
  ·exact kernel_contact primaryOrder orders x y fc hw0 hs hH hy hfc (U',v) hp
  ·have er:regularRows ((u,v),z)=0:=congrArg (fun p => p.2.1) zero
   intro i l hl j lo hi
-  have eo:B6402RegularSystem.tight_equations F (x (reg i)) (y (reg i)) (regularPrimary i) (regularDepth i) J (T+s*H) U'=0 :=
+  have eo:B6402RegularSystem.tight_equations F (x (reg i)) (y (reg i)) (regularPrimary i) (regularDepth i) J (T+s*H) U'=0:=
    congrFun er i
   exact B6402RegularSystem.tight_tests_zero F (x (reg i)) (y (reg i)) (regularPrimary i) (regularDepth i) J H hw0
    (hy (reg i)) height U' eo l j hl lo hi
@@ -162,13 +159,13 @@ theorem interpolate_with_support69 {w W WF s q T H J JB:ℕ}
     (∑ i,Fintype.card (Seeds (primaryOrder i-orders i) (s-1) q (T-H)))+
     Fintype.card (ExceptionalColumns B s JB T H exceptionalDepth db)) :
   ∃ (u:Global K w W s q T) (v:Aux K primaryOrder orders s 1 q T H),
-   resultant F (source q T u) 1 s≠0∧(changedOrdinate (shearRatio d) (source q T u)).natDegree≤ J ∧
+   resultant F (source q T u) 1 s≠0∧(changedOrdinate (shearRatio d) (source q T u)).natDegree≤ J∧
    (∀ i,twOrdGE (localized (x i) (y i) (decode (width q T) u)-
-    localized (x i) (y i) fc*multiplier (decode (localWidth q (T-H)) (v i))) (primaryOrder i)) ∧
+    localized (x i) (y i) fc*multiplier (decode (localWidth q (T-H)) (v i))) (primaryOrder i))∧
    (∀ r:R,∀ l< regularDepth r,∀ j,2*primaryOrder (reg r)+3*s≤2*l+j → j≤ J+4*s →
-    ((B6402RegularSystem.phi F (x (reg r)) (y (reg r)) u).coeff j).coeff (2*l)=0) ∧
+    ((B6402RegularSystem.phi F (x (reg r)) (y (reg r)) u).coeff j).coeff (2*l)=0)∧
    (∀ r:B,remainderConditions (localized (x (bad r)) (y (bad r)) fc) (a r) (L r) (exceptionalDepth r)
-    (localSource (x (bad r)) (y (bad r)) u)) :=
+    (localSource (x (bad r)) (y (bad r)) u)):=
  interpolate_with_regular_depths69 hw hs hH hJB x y hy orders primaryOrder reg bad regularDepth
   (fun r => primaryOrder (reg r)) exceptionalDepth fc F heq height hirr slope inv hirrK d dn dp
   cap fdeg ord exactOrd a L db hd hLne ha hL surplus
@@ -227,12 +224,12 @@ theorem interpolate_cleared69 {w W WF s q T H J JB:ℕ}
    Fintype.card (GradedSlots w W s q T J d.natDegree (seedDegree d))+
     (∑ i,Fintype.card (Seeds (m i-k i) (s-1) q (T-H)))+
     Fintype.card (ExceptionalColumns E s JB T H be db)):
-  ∃ (Q':BiPoly (Polynomial K)) (excluded:Finset K),Q'≠0∧Q'.natDegree≤ J+4*s ∧
-   excluded.card≤ Fintype.card R*H ∧
-   (∀ j a,((Q'.coeff j).coeff a).natDegree≤ T+s*H) ∧
-   weightedSupportDegree Q' w+2*depth*regularSites.card≤ W+s*(WF-(w-1)) ∧
+  ∃ (Q':BiPoly (Polynomial K)) (excluded:Finset K),Q'≠0∧Q'.natDegree≤ J+4*s∧
+   excluded.card≤ Fintype.card R*H∧
+   (∀ j a,((Q'.coeff j).coeff a).natDegree≤ T+s*H)∧
+   weightedSupportDegree Q' w+2*depth*regularSites.card≤ W+s*(WF-(w-1))∧
    (∀ i,resultantOrder (m i) (k i) s≤
-    lineOrd Q' (x i) (y i)+(if i∈regularSites then 2*depth else 0)) ∧
+    lineOrd Q' (x i) (y i)+(if i∈regularSites then 2*depth else 0))∧
    ∀ z∉excluded,∀ (P:K[X]) (fits:Finset I),P.natDegree≤ w→evalContact (evalZContact F z) P=0 →
     (∀ i,i∈fits↔P.eval (x i)=(y i).eval z) →
     W<(∑ i,if i∈fits then 2*m i else 2*b i) →
@@ -249,10 +246,7 @@ theorem interpolate_cleared69 {w W WF s q T H J JB:ℕ}
 end
 end ProximityPrize.SubmissionBinaryLower.B6407MixedGradedShear
 end ProofsFourTight69
-
 section ProofsPureBudget65
-set_option linter.all false
-set_option Elab.async false
 section UnitCrossExtra66
 namespace ProximityPrize.SubmissionBinaryLower.B66CrossExtra
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
@@ -276,34 +270,34 @@ set_option maxHeartbeats 4800000
 set_option maxRecDepth 34000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
-private theorem sourcePrefix2751:affineMoments 1048575 2750 15221 2751 = ![3785376,6939856000,0,7276956035272000,15010541061757318000,0,0,0]:=
+private theorem sourcePrefix2751:affineMoments 1048575 2750 15221 2751 = ![3785376,6939856000,0,7276956035272000,0xd05027910075b370,0,0,0]:=
  earlyVectorReceipt _ _ _ _ (by decide) (by decide) (by decide) _ (by decide +kernel)
-private theorem sourcePrefix10269:affineMoments 1048575 2750 15221 15221 = ![38084111,315131142460,0,330438587082879000,3384825916090918217875,0,0,0]:=by
+private theorem sourcePrefix10269:affineMoments 1048575 2750 15221 15221 = ![38084111,315131142460,0,0x495f424eb283018,0xb77de5551bbf55a893,0,0,0]:=by
  apply extendPairReceipt 1048575 2750 15221 2751 6235 0 2750 0 2751 0 0 (by decide) _ _ sourcePrefix2751
  ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
  ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
  ·decide +kernel
-private theorem sourcePrefix10270:affineMoments 1048575 2750 15221 15222 = ![38086861,315173000210,0,330482478069305375,3385493980795314071750,0,0,0]:=by
+private theorem sourcePrefix10270:affineMoments 1048575 2750 15221 15222 = ![38086861,315173000210,0,0x4961c1015cfd01f,0xb7872ac66adfd368c6,0,0,0]:=by
  rw[show (15222:ℕ)=15221+1 by decide,momentsNext,sourcePrefix10269]
  decide +kernel
-theorem source_moments:affineMoments 1048575 2750 15221 17972 = ![41868111,376195442460,3468036000,394469078519307000,4419786212825409223875,60352186580620418000,57556391992000,4769416036000]:=by
+theorem source_moments:affineMoments 1048575 2750 15221 17972 = ![41868111,376195442460,3468036000,0x5796f897404daf8,0xef98daef88a38b7cc3,0x3458e09ef7bfa1bd0,57556391992000,4769416036000]:=by
  apply extendPairReceipt 1048575 2750 15221 15222 1375 1 2750 2 2748 2 (-2) (by decide) _ _ sourcePrefix10270
  ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
  ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
  ·decide +kernel
-private theorem cofactorPrefix2750:affineMoments 1048575 2749 15217 2750 = ![3782625,6932290750,0,7269023307035875,14988726059107974250,0,0,0]:=
+private theorem cofactorPrefix2750:affineMoments 1048575 2749 15217 2750 = ![3782625,6932290750,0,7269023307035875,0xd002a6efe4c57c6a,0,0,0]:=
  earlyVectorReceipt _ _ _ _ (by decide) (by decide) (by decide) _ (by decide +kernel)
-private theorem cofactorPrefix10266:affineMoments 1048575 2749 15217 15218 = ![38063391,314893555228,0,330189459096710491,3381597436538612702278,0,0,0]:=by
+private theorem cofactorPrefix10266:affineMoments 1048575 2749 15217 15218 = ![38063391,314893555228,0,0x49511904a09ad5b,0xb75117780f8f8d5c46,0,0,0]:=by
  apply extendPairReceipt 1048575 2749 15217 2750 6234 0 2749 0 2750 0 0 (by decide) _ _ cofactorPrefix2750
  ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
  ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
  ·decide +kernel
-private theorem cofactorPrefix12962:affineMoments 1048575 2749 15217 17966 = ![41841891,375855244478,3464254750,394112355477298241,4414582188091028758903,60270037329012264875,57478048276000,4762483745250]:=by
+private theorem cofactorPrefix12962:affineMoments 1048575 2749 15217 17966 = ![41841891,375855244478,3464254750,0x5782b1965d11c41,0xef50a2869c24736177,0x3446a2fa05b4f0fab,57478048276000,4762483745250]:=by
  apply extendPairReceipt 1048575 2749 15217 15218 1374 1 2748 2 2748 2 (-2) (by decide) _ _ cofactorPrefix10266
  ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
  ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
  ·decide +kernel
-theorem cofactor_moments:affineMoments 1048575 2749 15217 17967 = ![41841891,375855244478,3464254750,394112355477298241,4414582188091028758903,60270037329012264875,57478048276000,4762483745250]:=by
+theorem cofactor_moments:affineMoments 1048575 2749 15217 17967 = ![41841891,375855244478,3464254750,0x5782b1965d11c41,0xef50a2869c24736177,0x3446a2fa05b4f0fab,57478048276000,4762483745250]:=by
  rw[show (17967:ℕ)=17966+1 by decide,momentsNext,cofactorPrefix12962]
  decide +kernel
 def priceWitness (q:ℕ):CapWitness:=
@@ -455,10 +449,10 @@ def rawMargin (q H h:ℕ) (t n₀ n₁ n₃ E tau:ℤ):ℤ:=
  sourcePart q h W tau-cofactorPart q H h W (t+5242874) tau -
   2*groupedDebt q H n₀ n₁ n₃ (2097152-n₀-n₁-n₃-E) E
 def AffinePassH41 (q:ℕ) (t n₀ n₁ n₃ E tau:ℤ):Prop:=
- 1048575*(15221+2750)+2750*tau≤affineWeight n₀ n₁ n₃ E ∧
- 1048575*(15221+2750-5)+2749*tau≤affineWeight n₀ n₁ n₃ E-(t+5242874) ∧
- 0 < rawMargin q (5*q) 0 t n₀ n₁ n₃ E tau ∧
- 0 < rawMargin q (42*q) 0 t n₀ n₁ n₃ E tau ∧
+ 1048575*(15221+2750)+2750*tau≤affineWeight n₀ n₁ n₃ E∧
+ 1048575*(15221+2750-5)+2749*tau≤affineWeight n₀ n₁ n₃ E-(t+5242874)∧
+ 0 < rawMargin q (5*q) 0 t n₀ n₁ n₃ E tau∧
+ 0 < rawMargin q (42*q) 0 t n₀ n₁ n₃ E tau∧
  0 < rawMargin q (42*q) (37*q) t n₀ n₁ n₃ E tau
 attribute [local irreducible] rankKerD localMoment in
 theorem cross_pass (q:ℕ) (hq:q=1∨q=2) (t n₀ n₁ n₃ E tau:ℤ)
@@ -649,15 +643,15 @@ private theorem enum_finset (S:Finset I):
   ∃ r:Fin S.card→I,(∀ j,r j∈S)∧(∀ i∈S,∃ j,r j=i):=by
  classical
  let e:Fin S.card ≃ ↥S:=(Fintype.equivFinOfCardEq (Fintype.card_coe S)).symm
- refine ⟨fun r=> (e r).val,fun r=> (e r).property, ?_⟩
+ refine ⟨fun r=> (e r).val,fun r=> (e r).property,?_⟩
  intro i hi;exact ⟨e.symm ⟨i,hi⟩,congrArg Subtype.val (e.apply_symm_apply ⟨i,hi⟩)⟩
 private theorem regular_site {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q)
-  (i:I) (h:i∈regular f):f.k i=2 ∧
+  (i:I) (h:i∈regular f):f.k i=2∧
   evalXAt (f.F.coeff 1) (BinaryIRSProfile.domain i)≠0∧primaryDepth f i=6430∧missDepth f i=1297:=by
  have fibre:=(Finset.mem_filter.mp h).2
  have nt:i ∉ three f:=fun ht=> (by decide:(2:ℕ)≠3) (fibre.1.symm.trans (Finset.mem_filter.mp ht).2)
  have ne:i ∉ excTwo f:=fun he=> fibre.2 (Finset.mem_filter.mp he).2.2
- refine ⟨fibre.1,fibre.2, ?_, ?_⟩
+ refine ⟨fibre.1,fibre.2,?_,?_⟩
  ·simp[primaryDepth,h,nt,ne]
  ·simp[missDepth,h,ne]
 private theorem exc_site {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q)
@@ -667,7 +661,7 @@ private theorem exc_site {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q)
  exact ⟨fibre.1,fibre.2,by simp[missDepth,nr,h]⟩
 private theorem exc_tail {u₀ u₁:I→K} {q H:ℕ} (f:Model u₀ u₁ q)
   (height:mixed q f.F≤H) (i:I) (hi:i∈excTwo f):
-  ∃ L:Fibre K,L≠0∧Bounds L 0 2 H ∧
+  ∃ L:Fibre K,L≠0∧Bounds L 0 2 H∧
    (localized (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) f.fc).coeff 0=(Polynomial.X:Fibre K)^(2+1)*L:=by
  obtain ⟨k,ex,_⟩:=exc_site f i hi
  obtain ⟨L,n,b,e⟩:=exceptional_fibre f height i ex
@@ -676,7 +670,7 @@ private theorem depth_le {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (i:I):
   primaryDepth f i≤8079:=by
  unfold primaryDepth;split_ifs<;>omega
 private theorem partition_counts {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (kcap: ∀ i,f.k i≤3):
-  count f.k 0+count f.k 1+count f.k 3+(regular f).card+exceptionalCount f=2097152 ∧
+  count f.k 0+count f.k 1+count f.k 3+(regular f).card+exceptionalCount f=2097152∧
   (three f).card=count f.k 3:=by
  classical
  have sumk:=B6407GateOrdinary.sum_by_k (Finset.univ:Finset I) f.k kcap (fun _=> 1)
@@ -886,7 +880,7 @@ theorem payment_of_affine_H41 {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
  have ticket:SliceTicket u₀ u₁ q (S \ E) P Az cost:=
   SliceTicket.lineOrder Q 5133 26221 (681348143*q) 28109874663 221919186
    (priceWitness q) (priced q hq) proper qcap upper qw roots deficit
- refine ⟨E,1,fun _=> S \ E,fun _=> cost,fun _=> Finset.sdiff_subset, ?_,fun _=> ticket, ?_⟩
+ refine ⟨E,1,fun _=> S \ E,fun _=> cost,fun _=> Finset.sdiff_subset,?_,fun _=> ticket,?_⟩
  ·intro z hz
   by_cases zz:z∈E
   ·exact Finset.mem_union_left _ zz
@@ -894,7 +888,6 @@ theorem payment_of_affine_H41 {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
  ·rw[Fin.sum_univ_one,Nat.add_comm];exact Nat.add_le_add_left exc cost
 end ProximityPrize.SubmissionBinaryLower.B66CrossExtra
 end UnitCrossExtra66
-
 section UnitPureBudget65
 section EarlierProof
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.PureInfinity65
@@ -910,22 +903,18 @@ local notation "δ" => rationalDerivative
 local notation "d" => spatialDegree
 local notation (priority := high) "X" => Polynomial.X
 attribute [local irreducible] Ndom
-
 private theorem nz (p:K[X]) (pn:p≠0):ι p≠0:=
  fun z=> pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
-
 private theorem plus {a b:E} (bn:b≠0) (h:d a<d b):
-  a+b≠0 ∧ d (a+b)=d b:=by
+  a+b≠0∧d (a+b)=d b:=by
  by_cases az:a=0
  ·simpa only[az,zero_add] using And.intro bn (rfl:d b=d b)
  exact spatialDegree_add_of_lt az bn h
-
 private theorem smallPlus (a b:E) (l:ℤ) (az:0≤l) (ha:d a≤l) (hb:d b≤l):d (a+b)≤l:=by
  by_cases h:a+b=0
  ·rw[h,show d (0:E)=0 by simp[spatialDegree]]
   exact az
  exact (spatialDegree_add_le h).trans (max_le ha hb)
-
 private theorem smallMul (a b:E) (l:ℤ) (z:0≤l) (ha:d a+d b≤l):d (a*b)≤l:=by
  by_cases h:a=0
  ·rw[h,zero_mul,show d (0:E)=0 by simp[spatialDegree]]
@@ -934,9 +923,8 @@ private theorem smallMul (a b:E) (l:ℤ) (z:0≤l) (ha:d a+d b≤l):d (a*b)≤l:
  ·rw[u,mul_zero,show d (0:E)=0 by simp[spatialDegree]]
   exact z
  rwa[spatialDegree_mul h u]
-
 private theorem trunc (lam:E) (eq:lam=ι (C (Ndom.coeff 1))):
-  ∃ L:E,L≠0 ∧ d L=1048576 ∧ d (δ L)≤0 ∧ ι Ndom=L^2+lam*ι X:=by
+  ∃ L:E,L≠0∧d L=1048576∧d (δ L)≤0∧ι Ndom=L^2+lam*ι X:=by
  obtain ⟨c₀,c₁,ν,_,form,_,_,mn,md,_,_,_⟩:=Ndom_decomp
  have he:Ndom.coeff 1=c₀:=C_injective (locator_structure.1.symm.trans md)
  let μ:K:=(frobeniusEquiv K 2).symm c₁
@@ -964,13 +952,12 @@ private theorem trunc (lam:E) (eq:lam=ι (C (Ndom.coeff 1))):
   rationalDerivative_algebraMap,rationalDerivative_algebraMap,derivative_C,derivative_X,
   map_zero,map_one,zero_mul,mul_one,zero_add,zero_add,spatialDegree_algebraMap,natDegree_C]
  simp
-
 private theorem at_infinity (A B C₀ V M R:E) (a t k:ℤ)
   (an:A≠0) (bn:B≠0) (mn:M≠0) (rn:R≠0) (ad:d A=a) (md:d M=2097152)
   (bc:d B≤2097150+t) (cc:d C₀≤4194300+t) (rd:k=a+2*d R)
   (ac:0≤a) (ah:a≤65000) (th:t≤269800) (kl: -48835≤k) (kh:k≤18210)
   (form:C₀=A*V^4+B*V^2+A*M^3*R^4):
-  V≠0 ∧ 4*d V=6291456+2*k-2*a:=by
+  V≠0∧4*d V=6291456+2*k-2*a:=by
  have nn:=mul_ne_zero (mul_ne_zero an (pow_ne_zero 3 mn)) (pow_ne_zero 4 rn)
  have high:d (A*M^3*R^4)=6291456+2*k-a:=by
   rw[spatialDegree_mul (mul_ne_zero an (pow_ne_zero 3 mn)) (pow_ne_zero 4 rn),
@@ -997,15 +984,13 @@ private theorem at_infinity (A B C₀ V M R:E) (a t k:ℤ)
    (show d (B*V^2+A*M^3*R^4)<d (A*V^4) by omega)).2
   rw[form,add_assoc,add_comm (A*V^4)] at cc
   omega
-/-- The derivative of the product with the leading coefficient cannot be
-small when the two Wronskian summands have different degrees. -/
 private theorem first (A P V H C₀:E) (a t k:ℤ)
   (an:A≠0) (pn:P≠0) (vn:V≠0)
   (ad:d A=a) (pd:d P=2097152+k) (vd:1511200≤d V)
   (cc:d C₀≤4194300+t) (h0:d H≤5242874+t)
   (th:t≤269800) (tl:188895≤t) (ah:a≤65000) (kl: -48835≤k) (al:0≤a)
   (wr:P^2*V=A*H+C₀*δ (A*V)):
-  δ (A*V)≠0 ∧ 4+2*k+d V-t≤d (δ (A*V)):=by
+  δ (A*V)≠0∧4+2*k+d V-t≤d (δ (A*V)):=by
  have high:d (P^2*V)=4194304+2*k+d V:=by
   rw[spatialDegree_mul (pow_ne_zero 2 pn) vn,spatialDegree_pow pn];omega
  have low:=smallMul A H (a+5242874+t) (by omega) (by omega)
@@ -1019,7 +1004,6 @@ private theorem first (A P V H C₀:E) (a t k:ℤ)
  rw[←wr] at e
  refine ⟨nn,?_⟩
  omega
-
 private theorem high_derivative (U Q M W L g lam:E) (a k:ℤ)
   (un:U≠0) (qn:Q≠0) (ln:L≠0) (du:δ U≠0)
   (ud:1511200≤d U) (qd:0≤d Q) (qh:d Q≤180000)
@@ -1030,9 +1014,9 @@ private theorem high_derivative (U Q M W L g lam:E) (a k:ℤ)
   (flat:δ W=0) (gd:δ g=0)
   (pq:δ Q≠0→0≤d (δ Q)):
   let B:=g*U^2+L*(M*W+Q*U)
-  δ B≠0 ∧ 1048576+d (δ U)≤d (δ B):=by
+  δ B≠0∧1048576+d (δ U)≤d (δ B):=by
  intro B
- have main:δ Q*U+Q*δ U≠0 ∧ d (δ U)≤d (δ Q*U+Q*δ U):=by
+ have main:δ Q*U+Q*δ U≠0∧d (δ U)≤d (δ Q*U+Q*δ U):=by
   have qq:=mul_ne_zero qn du
   have eq:=spatialDegree_mul qn du
   by_cases q0:δ Q=0
@@ -1054,7 +1038,6 @@ private theorem high_derivative (U Q M W L g lam:E) (a k:ℤ)
   rationalDerivative_mul,rationalDerivative_add,rationalDerivative_mul,md,flat,mul_zero,add_zero,
   rationalDerivative_mul]
  exact ⟨v.1,by omega⟩
-
 private theorem last (U Q M W L g lam A C₀:E) (a t k v:ℤ)
   (un:U≠0) (qn:Q≠0) (ln:L≠0) (du:δ U≠0)
   (ud:1511200≤d U) (qd:0≤d Q) (qh:d Q≤180000)
@@ -1090,8 +1073,6 @@ private theorem last (U Q M W L g lam A C₀:E) (a t k v:ℤ)
  rw[←sq,spatialDegree_pow bn] at res
  change 1048576+d (δ U)≤d (δ B) at dh'
  omega
-
-
 private theorem folded (A B C₀ V M R Q W L g lam:E)
   (ff:M=L^2+lam*ι X) (gl:g^2=lam) (form:C₀=A*V^4+B*V^2+A*M^3*R^4)
   (w:W^2=A^4*lam*R^4) (q:Q^2*M=lam*(A*B)):
@@ -1103,9 +1084,6 @@ private theorem folded (A B C₀ V M R Q W L g lam:E)
   linear_combination (A*V)^2*q
  rw[add_pow_char _ _ 2,mul_pow,gl,mul_pow L,l,add_mul,aux,form]
  ring
-
-/-- An extra degree constraint from the even part of the pure quartic.
-The large derivative comes from the Wronskian with the constant term. -/
 theorem bound {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]}
   (data:NativePureSquareData s p q r) (bn:D.gj 1≠0) (qn:q≠0)
   (p2:p^2=(D.gj 2*D.gj 0).derivative)
@@ -1217,10 +1195,8 @@ theorem bound {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]}
  apply folded A B C₀ V M data.R Q W L _ lam ff (by rw[←pow_mul];exact ge) data.quartic _ prod
  rw[ws,←ge]
  ring
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.PureInfinity65
 end EarlierProof
-
 namespace ProximityPrize.SubmissionBinaryLower.Square6430
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params B6407Table4Common B6407ExteriorNative B6407ScaledShearPullback
@@ -1234,7 +1210,7 @@ set_option maxHeartbeats 1900000
 set_option maxRecDepth 5000
 def pureSquareBounds64 (t n m v z exc:ℤ):Prop:=
  ∀ e₂ f₁:ℤ,0≤z→0≤e₂→e₂=exc→e₂≤272094→0≤f₁→(241132≤f₁∨e₂-z≤f₁)→
- 2674*z+1904*(n+m+e₂)+302*v≤568798962+10*f₁ ∧
+ 2674*z+1904*(n+m+e₂)+302*v≤568798962+10*f₁∧
  1064784790674+835427*z≤4000000*t+7059220*n+3484980*m-3930095*v+5270*f₁-87046*e₂
 def PureBetaObjective64 (D:KerD45Data):Prop:=
   pureSquareBounds64 ((D.W_F:ℤ)-5242874) D.n0 D.n1 D.n3
@@ -1278,7 +1254,6 @@ private theorem pure_arithmetic (k a t n m v z exc:ℤ) (ht:0≤t) (hn:0≤ n) (
  have kh:k≤18210:=by linarith
  have h:=degree hi lo th kl kh
  linarith
-
 theorem pure_objective65 {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
   {z:K} {P:K[X]} {Az:Finset I} (d:NativeAt f z P Az) (low:LowRepresentative d)
   (geom:B6407SmallGateOrdinary.Geometry f)
@@ -1300,7 +1275,7 @@ theorem pure_objective65 {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
  have counts:=same_counts d (d.orders ▸ low.orderCap)
  refine pure_arithmetic _ _ _ _ _ _ _ _ (by omega) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
   (Int.natCast_nonneg _) (Int.natCast_nonneg _) (pure_resultant data) lower finite parity71 joint72 zle ?_
-  (by unfold ShortCross64 at cross; omega)
+  (by unfold ShortCross64 at cross;omega)
   (PureInfinity65.bound data bn qn p2 r2 _ _ _ rfl rfl rfl)
  rw[d.weight,counts.1,counts.2.1,counts.2.2.2]
  have h:=geom.short39

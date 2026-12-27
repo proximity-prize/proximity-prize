@@ -23,34 +23,34 @@ set_option maxHeartbeats 4800000
 set_option maxRecDepth 34000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
-private theorem sourcePrefix2841:affineMoments 1048575 2840 17933 2841 = ![4037061,7643502160,0,8014781455670920,17073488195942977330,0,0,0]:=
+private theorem sourcePrefix2841:affineMoments 1048575 2840 17933 2841 = ![4037061,7643502160,0,8014781455670920,0xecf1370e14018f32,0,0,0]:=
  earlyVectorReceipt _ _ _ _ (by decide) (by decide) (by decide) _ (by decide +kernel)
-private theorem sourcePrefix10269:affineMoments 1048575 2840 17933 17933 = ![46905887,452900567182,0,474900147548096970,5719583467677487863910,0,0,0]:=by
+private theorem sourcePrefix10269:affineMoments 1048575 2840 17933 17933 = ![46905887,452900567182,0,0x6972f2b066289ca,0x1360f2a6c3361921866,0,0,0]:=by
  apply extendPairReceipt 1048575 2840 17933 2841 7546 0 2840 0 2841 0 0 (by decide) _ _ sourcePrefix2841
  ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
  ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
  ·decide +kernel
-private theorem sourcePrefix10270:affineMoments 1048575 2840 17933 17934 = ![46908727,452951496902,0,474953551175214590,5720541154922588143370,0,0,0]:=by
+private theorem sourcePrefix10270:affineMoments 1048575 2840 17933 17934 = ![46908727,452951496902,0,0x6975fbd069be5fe,0x1361c74cfad13b1ff0a,0,0,0]:=by
  rw[show (17934:ℕ)=17933+1 by decide,momentsNext,sourcePrefix10269]
  decide +kernel
-theorem source_moments:affineMoments 1048575 2840 17933 20774 = ![50941527,529091432562,3819733260,554791976574463950,7229798752232495549880,77515114625168633630,73924252209640,5424975658060]:=by
+theorem source_moments:affineMoments 1048575 2840 17933 20774 = ![50941527,529091432562,3819733260,0x7b3045cfff52fce,0x187ed9cec0a3c468db8,0x433bd020f14dcef1e,73924252209640,5424975658060]:=by
  apply extendPairReceipt 1048575 2840 17933 17934 1420 1 2840 2 2838 2 (-2) (by decide) _ _ sourcePrefix10270
  ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
  ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
  ·decide +kernel
-private theorem cofactorPrefix2840:affineMoments 1048575 2839 17929 2840 = ![4034220,7635433720,0,8006321095232140,17049460772296842130,0,0,0]:=
+private theorem cofactorPrefix2840:affineMoments 1048575 2839 17929 2840 = ![4034220,7635433720,0,8006321095232140,0xec9bda3d90b5db92,0,0,0]:=
  earlyVectorReceipt _ _ _ _ (by decide) (by decide) (by decide) _ (by decide +kernel)
-private theorem cofactorPrefix10266:affineMoments 1048575 2839 17929 17930 = ![46882275,452591064640,0,474575610975067195,5714703967387386814150,0,0,0]:=by
+private theorem cofactorPrefix10266:affineMoments 1048575 2839 17929 17930 = ![46882275,452591064640,0,0x6960800f73b9c3b,0x135cb72f48a20ae9ec6,0,0,0]:=by
  apply extendPairReceipt 1048575 2839 17929 2840 7545 0 2839 0 2840 0 0 (by decide) _ _ cofactorPrefix2840
  ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
  ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
  ·decide +kernel
-private theorem cofactorPrefix12962:affineMoments 1048575 2839 17929 20768 = ![50912235,528659917940,3815700460,554339501196743735,7222206026134861362040,77415270963035862230,73829033771680,5417340224340]:=by
+private theorem cofactorPrefix12962:affineMoments 1048575 2839 17929 20768 = ![50912235,528659917940,3815700460,0x7b168d6ddcc9437,0x187843e23e1d5f3b378,0x4325a4ac6f65d74d6,73829033771680,5417340224340]:=by
  apply extendPairReceipt 1048575 2839 17929 17930 1419 1 2838 2 2838 2 (-2) (by decide) _ _ cofactorPrefix10266
  ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
  ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
  ·decide +kernel
-theorem cofactor_moments:affineMoments 1048575 2839 17929 20769 = ![50912235,528659917940,3815700460,554339501196743735,7222206026134861362040,77415270963035862230,73829033771680,5417340224340]:=by
+theorem cofactor_moments:affineMoments 1048575 2839 17929 20769 = ![50912235,528659917940,3815700460,0x7b168d6ddcc9437,0x187843e23e1d5f3b378,0x4325a4ac6f65d74d6,73829033771680,5417340224340]:=by
  rw[show (20769:ℕ)=20768+1 by decide,momentsNext,cofactorPrefix12962]
  decide +kernel
 def priceWitness (q:ℕ):CapWitness:=
@@ -202,10 +202,10 @@ def rawMargin (q H h:ℕ) (t n₀ n₁ n₃ E tau:ℤ):ℤ:=
  sourcePart q h W tau-cofactorPart q H h W (t+5242874) tau -
   2*groupedDebt q H n₀ n₁ n₃ (2097152-n₀-n₁-n₃-E) E
 def AffinePassH41 (q:ℕ) (t n₀ n₁ n₃ E tau:ℤ):Prop:=
- 1048575*(17933+2840)+2840*tau≤affineWeight n₀ n₁ n₃ E ∧
- 1048575*(17933+2840-5)+2839*tau≤affineWeight n₀ n₁ n₃ E-(t+5242874) ∧
- 0 < rawMargin q (5*q) 0 t n₀ n₁ n₃ E tau ∧
- 0 < rawMargin q (42*q) 0 t n₀ n₁ n₃ E tau ∧
+ 1048575*(17933+2840)+2840*tau≤affineWeight n₀ n₁ n₃ E∧
+ 1048575*(17933+2840-5)+2839*tau≤affineWeight n₀ n₁ n₃ E-(t+5242874)∧
+ 0 < rawMargin q (5*q) 0 t n₀ n₁ n₃ E tau∧
+ 0 < rawMargin q (42*q) 0 t n₀ n₁ n₃ E tau∧
  0 < rawMargin q (42*q) (37*q) t n₀ n₁ n₃ E tau
 attribute [local irreducible] rankKerD localMoment in
 theorem cross_pass (q:ℕ) (hq:q=1∨q=2) (t n₀ n₁ n₃ E tau:ℤ)
@@ -397,15 +397,15 @@ private theorem enum_finset (S:Finset I):
   ∃ r:Fin S.card→I,(∀ j,r j∈S)∧(∀ i∈S,∃ j,r j=i):=by
  classical
  let e:Fin S.card ≃ ↥S:=(Fintype.equivFinOfCardEq (Fintype.card_coe S)).symm
- refine ⟨fun r=> (e r).val,fun r=> (e r).property, ?_⟩
+ refine ⟨fun r=> (e r).val,fun r=> (e r).property,?_⟩
  intro i hi;exact ⟨e.symm ⟨i,hi⟩,congrArg Subtype.val (e.apply_symm_apply ⟨i,hi⟩)⟩
 private theorem regular_site {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q)
-  (i:I) (h:i∈regular f):f.k i=2 ∧
+  (i:I) (h:i∈regular f):f.k i=2∧
   evalXAt (f.F.coeff 1) (BinaryIRSProfile.domain i)≠0∧primaryDepth f i=7369∧missDepth f i=1257:=by
  have fibre:=(Finset.mem_filter.mp h).2
  have nt:i ∉ three f:=fun ht=> (by decide:(2:ℕ)≠3) (fibre.1.symm.trans (Finset.mem_filter.mp ht).2)
  have ne:i ∉ excTwo f:=fun he=> fibre.2 (Finset.mem_filter.mp he).2.2
- refine ⟨fibre.1,fibre.2, ?_, ?_⟩
+ refine ⟨fibre.1,fibre.2,?_,?_⟩
  ·simp[primaryDepth,h,nt,ne]
  ·simp[missDepth,h,ne]
 private theorem exc_site {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q)
@@ -415,7 +415,7 @@ private theorem exc_site {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q)
  exact ⟨fibre.1,fibre.2,by simp[missDepth,nr,h]⟩
 private theorem exc_tail {u₀ u₁:I→K} {q H:ℕ} (f:Model u₀ u₁ q)
   (height:mixed q f.F≤H) (i:I) (hi:i∈excTwo f):
-  ∃ L:Fibre K,L≠0∧Bounds L 0 2 H ∧
+  ∃ L:Fibre K,L≠0∧Bounds L 0 2 H∧
    (localized (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) f.fc).coeff 0=(Polynomial.X:Fibre K)^(2+1)*L:=by
  obtain ⟨k,ex,_⟩:=exc_site f i hi
  obtain ⟨L,n,b,e⟩:=exceptional_fibre f height i ex
@@ -424,7 +424,7 @@ private theorem depth_le {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (i:I):
   primaryDepth f i≤8847:=by
  unfold primaryDepth;split_ifs<;>omega
 private theorem partition_counts {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (kcap: ∀ i,f.k i≤3):
-  count f.k 0+count f.k 1+count f.k 3+(regular f).card+exceptionalCount f=2097152 ∧
+  count f.k 0+count f.k 1+count f.k 3+(regular f).card+exceptionalCount f=2097152∧
   (three f).card=count f.k 3:=by
  classical
  have sumk:=B6407GateOrdinary.sum_by_k (Finset.univ:Finset I) f.k kcap (fun _=> 1)
@@ -634,7 +634,7 @@ theorem payment_of_affine_H41 {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
  have ticket:SliceTicket u₀ u₁ q (S \ E) P Az cost:=
   SliceTicket.lineOrder Q 6112 29293 (659841804*q) 31431313821 229164186
    (priceWitness q) (priced q hq) proper qcap upper qw roots deficit
- refine ⟨E,1,fun _=> S \ E,fun _=> cost,fun _=> Finset.sdiff_subset, ?_,fun _=> ticket, ?_⟩
+ refine ⟨E,1,fun _=> S \ E,fun _=> cost,fun _=> Finset.sdiff_subset,?_,fun _=> ticket,?_⟩
  ·intro z hz
   by_cases zz:z∈E
   ·exact Finset.mem_union_left _ zz

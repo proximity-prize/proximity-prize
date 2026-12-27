@@ -39,8 +39,8 @@ theorem ratio53 {D:KerD45Data} {s:KerD45Syzygy D}
   (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
   (t:Route) (ev:A.P=0→t=.quotient→∀ x:L,(ord x (ext R)+ord x (ext T))%2=0):
-  ∃ (flag:Bool) (w:G),w≠0 ∧
-   spatialDegree w≤secondCap53 flag ((NativeAlphaData.bound4 D s-2097152)/2+2*spatialDegree T) ∧
+  ∃ (flag:Bool) (w:G),w≠0∧
+   spatialDegree w≤secondCap53 flag ((NativeAlphaData.bound4 D s-2097152)/2+2*spatialDegree T)∧
    (A.P=0→t=.quotient→∀ x:L,secondPoint53 flag (ord x (ext R)) (ord x (ext T)) (ord x w)):=by
  by_cases pass:A.P=0∧t=.quotient
  ·have rn:=(_root_.map_ne_zero ext).mpr Rn
@@ -67,7 +67,7 @@ theorem ratio53 {D:KerD45Data} {s:KerD45Syzygy D}
   obtain ⟨td,rd⟩:=A.quartic_infinity Tn norm
   have tl:4*spatialDegree (ext T)≤NativeAlphaData.bound4 D s-2097152:=by
    rwa [spatialDegree_extend jK _ Tn]
-  have rl:ext R+ext (planeMap A.nu)*ext T=0 ∨
+  have rl:ext R+ext (planeMap A.nu)*ext T=0∨
     4*spatialDegree (ext R+ext (planeMap A.nu)*ext T)≤NativeAlphaData.bound4 D s-2097152:=by
    rw[←map_mul,←map_add]
    by_cases zero:R+planeMap A.nu*T=0

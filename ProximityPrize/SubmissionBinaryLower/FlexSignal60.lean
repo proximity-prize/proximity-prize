@@ -82,7 +82,6 @@ end
 end Family47
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end EarlierProof
-
 section
 section
 set_option maxHeartbeats 1200000
@@ -94,8 +93,6 @@ open B6401ContactKerD B6407Prefix Sections51.Grove
 open scoped Classical BigOperators
 local notation (priority:=high) "X" => Polynomial.X
 variable {L:Type} [Field L] [CharP L 2] {I:Type}
-/-- Count only the common vertical part paid for by the leading coefficient.
-The cost is zero in both neighboring degrees. -/
 def leadCost68 (e:ℕ) (B:BiPoly L):ℝ:=
  if e=14 then ((B.coeff 14).rootMultiplicity 0:ℝ)/(100000/441009) else 0
 theorem leadCost68_nonneg (e:ℕ) (B:BiPoly L):0≤leadCost68 e B:=by
@@ -324,7 +321,7 @@ theorem unmarkedIdle73 [Fintype I] [Infinite L] {z:ℝ}
    X^(2*tord T x)*form (chart w J B x) e (up w P Q x i) (dn Q x i))
   (p:Option L→ I→ℕ) (pe:p x=fun _=>0)
   (y:L) (ee:e=14) (tt:tord T x=0) (pv:0<varG w G g x):
-  ∃c:ℕ,(C (X^c):L[X][X])∣chart w H h x ∧
+  ∃c:ℕ,(C (X^c):L[X][X])∣chart w H h x∧
   let n:ℝ:=Fintype.card I
   6*(z/n)*(∑i,(valueG w H 4 h P Q x i:ℝ))+recovery60 e*varG w G g x-
    varRes w H J e h B x-3*(z/n)^2*(∑i,∑j,metric w G H g h P Q p x i j)
@@ -363,7 +360,7 @@ theorem unmarked60 [Fintype I] [Infinite L] {z:ℝ}
   (raw:∀i,X^(3*valueG w H 4 h P Q x i+2*varG w G g x) ∣
    X^(2*tord T x)*form (chart w J B x) e (up w P Q x i) (dn Q x i))
   (p:Option L→ I→ℕ) (pe:p x=fun _=>0):
-  ∃c:ℕ,(C (X^c):L[X][X])∣chart w H h x ∧
+  ∃c:ℕ,(C (X^c):L[X][X])∣chart w H h x∧
   let n:ℝ:=Fintype.card I
   6*(z/n)*(∑i,(valueG w H 4 h P Q x i:ℝ))+recovery60 e*varG w G g x-
    varRes w H J e h B x-3*(z/n)^2*(∑i,∑j,metric w G H g h P Q p x i j)
@@ -504,7 +501,6 @@ end
 end Family47
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end UnitFlexOutside60
-
 section UnitFlexFinite60
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
@@ -605,7 +601,6 @@ theorem unmarkedSplit60 :
   rw[Finset.sum_filter,places,Finset.sum_insert (by simp),Finset.sum_image
    (show Function.Injective (some:L→ Option L) from fun _ _ h=>Option.some.inj h).injOn,
    Finset.sum_filter,if_pos (show ¬token D none=1 by rw[token];omega)]
-
 theorem unmarkedSplit68 :
   (∑x∈(places t.W).filter (fun x=>¬token D x=1),t.net68 x)=
   t.net68 none + ∑x∈t.W.filter (fun x=>¬token D (some x)=1),t.net68 (some x):=by
@@ -618,7 +613,6 @@ end
 end Family47
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end UnitFlexFinite60
-
 section UnitFlexSignal60
 section EarlierProof
 set_option maxHeartbeats 2000000
@@ -760,7 +754,6 @@ end
 end Family47
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end EarlierProof
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
 open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
@@ -808,7 +801,7 @@ theorem signalOne60 {ℓ:ℕ} {c p q:K[X]} {A B:K[X]}
   have u:(1477060:ℝ)≤(J.card:ℝ)+ℓ+Tloss47 D T:=by exact_mod_cast many
   refine le_trans (b:=(J.card:ℝ)) (by unfold need60;linarith only[u]) ?_
   rw[show (J.card:ℝ)=∑i:I,if i∈J then (1:ℝ) else 0 by
-    rw[←Finset.sum_filter,show Finset.univ.filter (fun i=>i∈J)=J by ext i; exact
+    rw[←Finset.sum_filter,show Finset.univ.filter (fun i=>i∈J)=J by ext i;exact
       ⟨fun h=>(Finset.mem_filter.mp h).2,fun h=>Finset.mem_filter.mpr ⟨Finset.mem_univ _,h⟩⟩,
       Finset.sum_const,nsmul_eq_mul,mul_one]]
   refine Finset.sum_le_sum fun i _=>?_
@@ -834,12 +827,12 @@ structure Joined60 (D:KerD45Data) (T r U:K[X]) (ℓ:ℕ) (P Q:ι'→ L[X]):Prop 
   signal:∀i,need60 D T ℓ≤∑j:I,(wage P Q (target D) (marksLow D T) (some (point j)) i:ℝ)
   cop:∀i,IsCoprime (μ r) (Q i)
   det:∀i j,μ r∣P i*Q j-Q i*P j
-  val:∀i,∃C₀ M:L[X],IsCoprime (μ r) C₀∧IsCoprime (μ r) M ∧
+  val:∀i,∃C₀ M:L[X],IsCoprime (μ r) C₀∧IsCoprime (μ r) M∧
    C₀^4*Push.form (D.f1.map μ) 4 (P i) (Q i)=(μ r)^4*(μ U)*M
   rc:IsCoprime r Ndom
   detT:∀i j,μ T∣P i*Q j-Q i*P j
   uv68:U∣r
-  valT:∃G:L[X],G∣μ T∧G∣μ (EuclideanDomain.gcd T (D.gj 0))∧∀i,∃C₀ M:L[X],IsCoprime (μ T) C₀∧IsCoprime (μ T) M ∧
+  valT:∃G:L[X],G∣μ T∧G∣μ (EuclideanDomain.gcd T (D.gj 0))∧∀i,∃C₀ M:L[X],IsCoprime (μ T) C₀∧IsCoprime (μ T) M∧
    C₀^4*Push.form (D.f1.map μ) 4 (P i) (Q i)=(μ T)^4*G*M
   den71:∀i,μ T∣Q i
 namespace Survey

@@ -184,7 +184,7 @@ theorem beta_original_off_numerator_pole (x:F) (a b c V M d e R:E) (c₀ e₀:�
   (Mon:ord x M=1) (co:c₀≤ ord x c)
   (form:c=a*V^4+b*V^2+a*M^3*(M*e^8+d^8)*R^4/d^8)
   (wr:5*(-ord x V)+e₀≤ ord x a+ord x b-1):
-  4*(-ord x R)+c₀-3≤ ord x a ∨
+  4*(-ord x R)+c₀-3≤ ord x a∨
    20*(-ord x R)≤7*ord x a-3*(ord x b-1)+10-2*e₀:=by
  let U:=(V+M*e^2*R/d^2)/R
  let Xi:=U^4+M^3
@@ -206,9 +206,9 @@ theorem beta_original_off_numerator_pole (x:F) (a b c V M d e R:E) (c₀ e₀:�
  exact Or.inr (by omega)
 def BetaNodeRootOrder (a H ρ τ m c₀:ℤ):Prop:=
  ∃ F₀:ℤ,
-  ((-m-ρ<1-2*τ∧F₀=a-4*m) ∨
-   (1-2*τ< -m-ρ∧F₀=a+4+4*ρ-8*τ) ∨
-   (-m-ρ=1-2*τ∧a+4+4*ρ-8*τ≤ F₀∧F₀≤ a+4*ρ+3)) ∧
+  ((-m-ρ<1-2*τ∧F₀=a-4*m)∨
+   (1-2*τ< -m-ρ∧F₀=a+4+4*ρ-8*τ)∨
+   (-m-ρ=1-2*τ∧a+4+4*ρ-8*τ≤ F₀∧F₀≤ a+4*ρ+3))∧
   ((c₀≤ F₀∧c₀≤1+H-2*m)∨F₀=1+H-2*m)
 omit [PerfectRing F 2] in
 theorem beta_original_numerator_root (x:F) (a b c V M d e R:E) (c₀:ℤ)

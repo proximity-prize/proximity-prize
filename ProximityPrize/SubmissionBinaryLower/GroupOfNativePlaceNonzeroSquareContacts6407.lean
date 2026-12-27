@@ -137,7 +137,7 @@ private theorem square_derivative_dvd {F:Type*} [Field F] (x:F)
  rw[← hs,pow_two,rootMultiplicity_mul (mul_ne_zero hq hq)] at e
  exact (le_rootMultiplicity_iff hq).mp (by omega)
 private theorem order_three_det_dvd {D:KerD45Data} (i:I) (three:D.k i=3)
-  (primitive:D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+  (primitive:D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
   (p q r:K[X])
   (p2:p^2=(D.gj 2*D.gj 0).derivative)
@@ -188,7 +188,7 @@ private theorem order_three_det_dvd {D:KerD45Data} (i:I) (three:D.k i=3)
  ·simpa only [← pow_mul] using pow_dvd_pow_of_dvd dp 2
  ·simpa only [← pow_add] using mul_dvd_mul dq dr
 theorem beta_order_three_rational_row {D:KerD45Data} (i:I) (three:D.k i=3)
-  (primitive:D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+  (primitive:D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
   (bn:D.gj 1≠0) (p q r:K[X]) (rootK T:E) (Kn:rootK≠0) (Tn:T≠0)
   (p2:p^2=(D.gj 2*D.gj 0).derivative) (q2:q^2=(D.gj 2*D.gj 1).derivative)
@@ -196,7 +196,7 @@ theorem beta_order_three_rational_row {D:KerD45Data} (i:I) (three:D.k i=3)
   (det:(planeMap p)^2+planeMap q*planeMap r=(planeMap Ndom)^2*rootK^2)
   (shape:rootK=planeMap (D.gj 2)*T^2):
   let x:=BinaryIRSProfile.domain i
-  ord x (planeMap (D.gj 2))=1 ∧
+  ord x (planeMap (D.gj 2))=1∧
    2≤ ord x (planeMap (D.gj 1)/planeMap Ndom)∧0< ord x T:=by
  dsimp only
  let x:=BinaryIRSProfile.domain i
@@ -327,7 +327,7 @@ theorem native_beta_source_root_partition {D:KerD45Data} {S:KerD45Syzygy D}
   let source:=data.source.map jK
   let dr:=d.roots.toFinset
   let sr:=source.roots.toFinset
-  sr.card=data.source.natDegree∧sr∩dom=dr∩dom∧Disjoint (sr\dom) dr ∧
+  sr.card=data.source.natDegree∧sr∩dom=dr∩dom∧Disjoint (sr\dom) dr∧
    (∑ x∈dr,d.rootMultiplicity x)=data.d.natDegree:=by
  dsimp only
  let dom:=(Finset.univ:Finset I).map nativeDomainEmbedding
@@ -750,9 +750,9 @@ theorem native_high_shifted_contacts {D:KerD45Data} (S:KerD45Syzygy D)
   let x:=BinaryIRSProfile.domain i
   let y:=D.y i
   let V:=planeValue S+planeMap (C y)
-  (rationalDerivative (planeMap (D.gj 2)*V)=0 ∨
-   (2*D.k i-4:ℕ)≤ ord x (rationalDerivative (planeMap (D.gj 2)*V))) ∧
-  (rationalDerivative (planeMap (D.gj 1)*V)=0 ∨
+  (rationalDerivative (planeMap (D.gj 2)*V)=0∨
+   (2*D.k i-4:ℕ)≤ ord x (rationalDerivative (planeMap (D.gj 2)*V)))∧
+  (rationalDerivative (planeMap (D.gj 1)*V)=0∨
    (2*D.k i-2:ℕ)≤ ord x (rationalDerivative (planeMap (D.gj 1)*V))):=by
  let x:=BinaryIRSProfile.domain i
  let y:=C (D.y i)
@@ -771,11 +771,11 @@ theorem native_high_shifted_contacts {D:KerD45Data} (S:KerD45Syzygy D)
   exact dvd_zero _
  obtain ⟨_,db,da⟩:=native_derivative_contacts_of_flat_lift S i (by omega) y derivative_C j
  constructor
- ·change rationalDerivative (planeMap (D.gj 2)*V)=0 ∨
+ ·change rationalDerivative (planeMap (D.gj 2)*V)=0∨
    (2*D.k i-4:ℕ)≤ ord x (rationalDerivative (planeMap (D.gj 2)*V))
   rw[v,←mul_div_assoc,←map_mul]
   exact rational_derivative_contact_of_dvd x (D.gj 2*U) δ dn (derivative_comp_square _) _ da
- ·change rationalDerivative (planeMap (D.gj 1)*V)=0 ∨
+ ·change rationalDerivative (planeMap (D.gj 1)*V)=0∨
    (2*D.k i-2:ℕ)≤ ord x (rationalDerivative (planeMap (D.gj 1)*V))
   rw[v,←mul_div_assoc,←map_mul]
   exact rational_derivative_contact_of_dvd x (D.gj 1*U) δ dn (derivative_comp_square _) _ db

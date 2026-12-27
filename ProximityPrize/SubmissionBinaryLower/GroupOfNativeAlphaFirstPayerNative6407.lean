@@ -50,7 +50,7 @@ theorem native_alpha_source_order_lower (D:KerD45Data) (bn:D.gj 1≠0) (x:L):
 namespace NativeAlphaData
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
 theorem factor_orders (A:NativeAlphaData s p q R T) (bn:D.gj 1≠0) (x:L):
-  -squarePolarAllowance D x≤ ord x (ext A.layer.next) ∧
+  -squarePolarAllowance D x≤ ord x (ext A.layer.next)∧
   0≤ ord x (ext (A.layer.next*planeMap A.Y)):=by
  have sep:A.Y.Separable:=alphaY_separable A.layer.coprime
  have yb:ord x (ext (planeMap A.Y))≤1:=by
@@ -185,7 +185,7 @@ local notation "ext" => (extend jK)
 local notation "ι" => (algebraMap L[X] G)
 local notation (priority := high) "X" => Polynomial.X
 private theorem extend_polynomials_coprime_order (x:L) {a b:K[X]} (cop:IsCoprime a b):
-  (ext (planeMap b)≠0∧ord x (ext (planeMap b))=0) ∨
+  (ext (planeMap b)≠0∧ord x (ext (planeMap b))=0)∨
   (ext (planeMap a)≠0∧ord x (ext (planeMap a))=0):=by
  have unit_at (p:K[X]) (h:(p.map jK).eval x≠0):
    ext (planeMap p)≠0∧ord x (ext (planeMap p))=0:=by
@@ -205,10 +205,10 @@ private theorem extend_polynomials_coprime_order (x:L) {a b:K[X]} (cop:IsCoprime
 namespace NativeAlphaData
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
 theorem discriminant_payer_orders (A:NativeAlphaData s p q R T) (Cn:A.discriminant≠0) (x:L):
-  ext A.P≠0∧ext A.Q≠0 ∧
+  ext A.P≠0∧ext A.Q≠0∧
   let d:=ord x (ext A.layer.next)/2
-  d≤ ord x (ext A.P)∧d≤ ord x (ext A.Q) ∧
-  d+(ord x (ext A.P)-d)/2≤ ord x (ext A.discriminant) ∧
+  d≤ ord x (ext A.P)∧d≤ ord x (ext A.Q)∧
+  d+(ord x (ext A.P)-d)/2≤ ord x (ext A.discriminant)∧
   d+(ord x (ext A.Q)-d)/2≤ ord x (ext A.discriminant):=by
  let V:=rationalEven A.layer.next+planeMap (C A.eta)*planeMap (X:K[X])*rationalOdd A.layer.next
  let f:=ext A.layer.next

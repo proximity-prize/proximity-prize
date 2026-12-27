@@ -66,7 +66,7 @@ theorem Bench.lowCore60 (v:Bench h B e P Q a p x g)
   (he:e≤15) (fac:h=C (X^d)*H) (pr:H.map (evalRingHom 0)≠0)
   (tr:Trial H 4 P Q p w) (pos:0<d∨0<g)
   {ρ F:ℝ} (nn:0≤F)
-  (kind:(w=1∧ρ=1)∨(w=2∧ρ=5/6∧d=0∧fan54 P Q p 5) ∨
+  (kind:(w=1∧ρ=1)∨(w=2∧ρ=5/6∧d=0∧fan54 P Q p 5)∨
    (w=4∧ρ=1/2∧shared53 P Q p))
   (fd:f.natDegree≤5)
   (fp:0<d→f.map (evalRingHom 0)≠0)
@@ -245,7 +245,6 @@ theorem lowZero60 {k:ℕ} {W F:ℝ} {u:ℕ}
   (by unfold etaFlex60;split_ifs<;>linarith only[show (c:ℝ)≤2 by exact_mod_cast hc])
  norm_num[lowScope60] at q ⊢
  linarith only[q,fee]
-
 theorem lowSimple66 (r:Repair h B e P Q a p 2 0 0 0)
  (fan:fan54 P Q p 3) (bd:∀i,p i=1→a i≤2):
  lowScope60 h B e P Q a p 0≤lowCorePrice62 e:=by

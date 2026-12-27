@@ -78,8 +78,8 @@ end
 section
 omit [CharP K 2]
 def Truncation (h Q:K[X][X]) (D E e extra:ℕ):Prop:=
- ∀ L:ℕ,L<2200 → ∃(u:K[X]) (P R:K[X][X]) (B:ℕ),u≠0 ∧
-  C u*Q=h^(2200-L)*P+R∧P.natDegree≤10789+extra+4*L ∧
+ ∀ L:ℕ,L<2200 → ∃(u:K[X]) (P R:K[X][X]) (B:ℕ),u≠0∧
+  C u*Q=h^(2200-L)*P+R∧P.natDegree≤10789+extra+4*L∧
   Cap D B R∧B+(L+1)*e≤ u.natDegree+E+21789*e
 theorem tilt_index (h Q:K[X][X]) (w e H E k a extra:ℕ)
   (ep:0< e) (corner:Corner Q w (w+e) k a)
@@ -379,7 +379,7 @@ theorem sweep68 [Fintype K] {E:Type} (w W WF s q T J d b e β:ℕ) (bonus:K→�
    ∀u:Global K w (W+11000*e) s q T,totalDegree (source q T u)≤ J →
    F.resultant (source q T u) 1 s≠0→(F.resultant (source q T u) 1 s).natDegree≤ J+4*s →
    (∀i∈R,OrdGE (F.resultant (source q T u) 1 s) (x i) (y i) h) →
-   A u=0→FixedPrize F (source q T u) x y k U S P t s d b∧Moved x S P t bonus F (source q T u) ∧
+   A u=0→FixedPrize F (source q T u) x y k U S P t s d b∧Moved x S P t bonus F (source q T u)∧
     weightedSupportDegree (F.resultant (source q T u) 1 s) w≤ W+s*(WF-(w-1)):=by
  obtain ⟨av,lv⟩:=mov
  obtain ⟨at₁,lt⟩:=p.gate s J (T+s*H) d b q lf df hy hf room tr size qh sj even
@@ -418,7 +418,6 @@ end
 end ProximityPrize.SubmissionBinaryLower.Pole48
 end
 end UnitClearShape68
-
 section UnitGainShape68
 section
 namespace ProximityPrize.SubmissionBinaryLower.Pole48
@@ -466,10 +465,10 @@ theorem capture68
     Fintype.card (TotalSlots w (W+11000*e-wdeg w F) (s-1) q (T-mixed q F) (J-5)) <
    Fintype.card (TotalSlots w (W+11000*e) s q T J) +
     (∑ i,Fintype.card (Seeds (m i-k i) (s-1) q (T-H)))):
-  ∃ (Q:BiPoly (Polynomial K')) (E:Finset K'),Q≠0∧Q.natDegree≤ J+4*s ∧
-   E.card≤ Fintype.card R'*H∧(∀ j a,((Q.coeff j).coeff a).natDegree≤ T+s*H) ∧
-   weightedSupportDegree Q w+2*extra*R₀.card≤ W+s*(WF-(w-1)) ∧
-   (∀ i,(k i=0→Tangent47.fibre F (x i) (y i) 1≠0)→bill (k i) (m i) s d d1 (i∈U)≤ lineOrd Q (x i) (y i)+(if i∈R₀ then 2*extra else 0)) ∧
+  ∃ (Q:BiPoly (Polynomial K')) (E:Finset K'),Q≠0∧Q.natDegree≤ J+4*s∧
+   E.card≤ Fintype.card R'*H∧(∀ j a,((Q.coeff j).coeff a).natDegree≤ T+s*H)∧
+   weightedSupportDegree Q w+2*extra*R₀.card≤ W+s*(WF-(w-1))∧
+   (∀ i,(k i=0→Tangent47.fibre F (x i) (y i) 1≠0)→bill (k i) (m i) s d d1 (i∈U)≤ lineOrd Q (x i) (y i)+(if i∈R₀ then 2*extra else 0))∧
    ∀ z ∉ E,z∈S → ∀ (Az:Finset I'),(P₀ z).natDegree≤ w→evalContact (evalZContact F z) (P₀ z)=0 →
     (∀ i,i∈Az↔(P₀ z).eval (x i)=(y i).eval z) →
     (∀i,k i=0→i∈Az→(Tangent47.fibre F (x i) (y i) 1).eval z≠0) →

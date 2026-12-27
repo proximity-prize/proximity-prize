@@ -300,7 +300,7 @@ theorem eq_roots_dvd47 {p a b j:K[X]} (pn:p≠0) (an:a≠0) (jp:j∣p) (ja:j∣a
 theorem Param47.select_gcd {u:K→ K[X]} {i:ℕ} {T:Finset K}
   (hu:Param47 S i u) (sub:T⊆S) (n: ∀z∈T,u z≠0) (p:K[X]) (pn:p≠0)
   (many:p.natDegree*i< T.card):
-  ∃ U⊆T,T.card≤ U.card+p.natDegree*i∧∃A:K[X],A≠0∧A∣p ∧
+  ∃ U⊆T,T.card≤ U.card+p.natDegree*i∧∃A:K[X],A≠0∧A∣p∧
    ∀z∈U,A∣u z∧∀b:K[X],b∣p→b∣u z→b∣A:=by
  obtain ⟨U,us,cap,e⟩:=hu.select_roots sub (Finset.card_pos.mp (by omega)) n p
  obtain ⟨w,hw⟩:=Finset.card_pos.mp (show 0< U.card by omega)
@@ -326,7 +326,7 @@ variable {f} (s:f.Span47)
 private theorem times_gcd47 {a b d p:K[X]} (f0:d∣p*a) (f1:d∣p*b):
   d∣p*gcd a b:=(dvd_gcd f0 f1).trans (gcd_mul_left' _ _ _).dvd
 def Trim47 (width k:ℕ) (A a b c:K[X]):Prop:=
- ∃u a0 b0 c0:K[X],u≠0∧a=A*u*a0∧b=u*b0∧c=u*c0 ∧
+ ∃u a0 b0 c0:K[X],u≠0∧a=A*u*a0∧b=u*b0∧c=u*c0∧
   a0.natDegree≤ min width (k-A.natDegree)∧b0.natDegree≤ k
 theorem trim47 {width k:ℕ} {A p a b c:K[X]} (an:a≠0) (ad:a.natDegree≤ k)
   (bd:b.natDegree≤ k) (wide:a.natDegree≤(denominator a).natDegree+width)
@@ -438,8 +438,8 @@ theorem test_row (w z:K) (hz:z∈S) (eq:j.num z*j.den w=j.num w*j.den z):
    (dvd_mul_of_dvd_left da _) _) (dvd_mul_of_dvd_left b _)) _
 include j in
 theorem pick (h:f.GHard47) (hq:q=1∨q=2) (hs:10000000000≤ S.card) (wide:f.Wider):
-  ∃ U⊆S,500000000≤ U.card∧∃A:K[X],A≠0∧A.natDegree≤ l.cap ∧
-    ∀z∈U,∃b0:K[X],f.b z≠0∧f.b z=f.roots52^2*b0∧(f.b z).natDegree≤l.cap ∧
+  ∃ U⊆S,500000000≤ U.card∧∃A:K[X],A≠0∧A.natDegree≤ l.cap∧
+    ∀z∈U,∃b0:K[X],f.b z≠0∧f.b z=f.roots52^2*b0∧(f.b z).natDegree≤l.cap∧
      Trim47 (peak49 f) l.cap A (f.a z) b0 (f.c z):=by
  obtain ⟨T,ts,tc,e⟩:=j.cross h hq hs
  obtain ⟨w,hw⟩:=Finset.card_pos.mp (show 0< T.card by omega)
@@ -504,7 +504,7 @@ private theorem drop_deg {c g:K[X]} (cn:c≠0):g.natDegree≤(c*g).natDegree:=by
 theorem primitive (flat: ∀ i,s.T i=0):
   ∃ r:f.Span47,(∀i,r.T i=0)∧r.Prim:=by
  classical
- let pred (n:ℕ):= ∃ t:f.Span47,(∀i,t.T i=0)∧t.D.natDegree=n
+ let pred (n:ℕ):=∃ t:f.Span47,(∀i,t.T i=0)∧t.D.natDegree=n
  have someP: ∃n,pred n:=⟨_,s,flat,rfl⟩
  obtain ⟨t,tflat,te⟩:=Nat.find_spec someP
  refine ⟨t,tflat,?_⟩
@@ -611,7 +611,7 @@ theorem generic_labels {D:K[X]} (dn:D≠0) (F:K→K[X]) (S:Finset K)
  exact by_contra fun h=> b (Finset.mem_filter.mpr ⟨a,h⟩)
 theorem clean_rows (pr:s.Prim) (hq:q=1∨q=2)
   {d:K[X]} (dn:d≠0) (de:d∣s.D) (du: ∀ i,d∣s.u i):
-  ∃ U⊆S,S.card≤ U.card+d.natDegree ∧
+  ∃ U⊆S,S.card≤ U.card+d.natDegree∧
    ∀ z∈U,d∣f.a z:=by
  have pair {z y:K} (h:z≠y) {x:K[X]} (xd:x∣d) (xz:x∣s.vz z)
    (xy:x∣s.vz y):IsUnit x:=by
@@ -692,8 +692,8 @@ theorem clear_denom_times (pr:s.Prim) {E d:K[X]}
  exact mul_dvd_mul_left _ (mul_dvd_mul_left _ ru.dvd)
 end
 section
-def localV:Fin 4→K[X]:= ![s.v 0,s.v 1,s.u 0,s.u 1]
-def mainV:Fin 4→K[X]:= ![s.V 0,s.V 1,f.H*s.U 0,f.H*s.U 1]
+def localV:Fin 4→K[X]:=![s.v 0,s.v 1,s.u 0,s.u 1]
+def mainV:Fin 4→K[X]:=![s.V 0,s.V 1,f.H*s.U 0,f.H*s.U 1]
 theorem local_dvd (z:K) (hz:z∈S):s.D∣f.row z ⬝ᵥ s.localV:=by
  convert (s.eq_row z hz).2 using 1
  simp[row,localV,part,dotProduct,Fin.sum_univ_four]
@@ -729,7 +729,7 @@ private theorem denSlope71 {F:Type*} [Field F] [CharP F 2] (a:F[X]) (an:a≠0) :
  exact natDegree_le_of_dvd ⟨h,by rw[mul_comm];exact he.symm⟩ an
 private theorem tightRows60 (hard:f.Hard) (z:K) (hz:z∈S):
   let l:=2097152-f.H.natDegree
-  (f.b z).natDegree+l≤min ((1094522+l)/3) ((3361799+l)/9) ∧
+  (f.b z).natDegree+l≤min ((1094522+l)/3) ((3361799+l)/9)∧
   (f.c z).natDegree+2*l≤4194300+min ((1094522+l)/3) ((3361799+l)/9):=by
  obtain ⟨_,_,r,data⟩:=hard
  obtain ⟨bn,D,σ,a,b,c,h,⟨cap,strong,⟨priced,branches⟩,_⟩,_⟩:=data z hz
@@ -812,9 +812,6 @@ private theorem ab_pair_gap67 (t n m v d e:ℤ)
   t+2*(n+m)+e<2*d:=by
  linarith
 open AlphaTerminalLog6430 BetaKernel.Table
--- If a cube divides the product, the odd part of the second layer
--- supplies the remaining copy. Keep the fourth-power denominator
--- during cancellation, so no coprimality with the locator is needed.
 private theorem cubeFourth72 (A U W:K[X]) (z₀:RatK) (P:K[X]) (sf:Squarefree A)
  (sep:Squarefree W) (pn:P≠0) (eq:planeMap P=z₀^4*planeMap (W*U^2))
  (dv:A^3∣P) : A^4∣P*U:=by
@@ -981,8 +978,6 @@ theorem mass60 (hard:f.Hard) (cases60:f.GHard47∨f.AbHard47) (A:Matrix (Fin 4) 
  have hd:=f.hd
  have hu:=f.hu
  have le:l≤95486:=by unfold l;omega
- -- The root square survives in the local right hand side. Four
- -- copies are now available for both determinant and Cramer bounds.
  let w:=f.roots52.natDegree
  change s.D.natDegree+4*w≤A.det.natDegree at div
  let ca:=(3230790-3*l)/10
@@ -997,16 +992,16 @@ theorem mass60 (hard:f.Hard) (cases60:f.GHard47∨f.AbHard47) (A:Matrix (Fin 4) 
   omega
  have al:294433≤ca:=by clear * - le;unfold ca;omega
  have bl:315050≤cb:=by clear * -;unfold cb;omega
- have cols (i:Fin 4):(f.b (z i)).natDegree+l≤cb ∧ (B i).natDegree+2*l≤4194300+cb:=by
+ have cols (i:Fin 4):(f.b (z i)).natDegree+l≤cb∧(B i).natDegree+2*l≤4194300+cb:=by
   obtain ⟨m,n⟩:=tightRows60 hard _ (hz i)
   have p:=(f.rootRows52 _ (hz i)).2.2.2
   have t:=f.cf60 _ (hz i)
   unfold cb w l B
   omega
- let colCap (u:Fin 4):ℕ := if u.val < 2 then ca+w-l else cb-l
+ let colCap (u:Fin 4):ℕ:=if u.val < 2 then ca+w-l else cb-l
  have db (i j:Fin 4):(A i j).natDegree≤colCap j:=by
   have mid:(f.b (z i)).natDegree+l≤cb:=(cols i).1
-  have up:(f.a (z i)).natDegree + l ≤ ca+w:=by
+  have up:(f.a (z i)).natDegree+l ≤ ca+w:=by
    have y:=(f.tight70 _ (hz i) (Nat.zero_le _)).1
    unfold ca l w
    omega
@@ -1017,9 +1012,9 @@ theorem mass60 (hard:f.Hard) (cases60:f.GHard47∨f.AbHard47) (A:Matrix (Fin 4) 
    rw[←map_pow,natDegree_C,zero_add]
    exact a
   fin_cases j <;> norm_num [colCap]
-  · change (f.a (z i)).natDegree ≤ _; omega
+  · change (f.a (z i)).natDegree ≤ _;omega
   · exact aux 4 (by omega)
-  · change (f.b (z i)).natDegree ≤ _; omega
+  · change (f.b (z i)).natDegree ≤ _;omega
   · exact aux 2 (by omega)
  have dd:=det_degree A colCap db
  norm_num[colCap,Fin.sum_univ_four] at dd
@@ -1068,8 +1063,8 @@ theorem mass60 (hard:f.Hard) (cases60:f.GHard47∨f.AbHard47) (A:Matrix (Fin 4) 
   ·change (s.V 1).natDegree+4*l≤5562700;have h:=bound 1;norm_num [Span47.mainV] at h;omega
 theorem det_bounds {d:K[X]} (A:Matrix (Fin 4) (Fin 4) K[X])
   (an:A.det≠0) (rows: ∀i,∃z∈S,A i=f.row z) (div:s.D*d∣A.det):
-  (s.D*d).natDegree≤1456704 ∧
-  (∀ i,(d*s.U i).natDegree≤3553852)∧(∀ i,(d*s.V i).natDegree≤5651004) ∧
+  (s.D*d).natDegree≤1456704∧
+  (∀ i,(d*s.U i).natDegree≤3553852)∧(∀ i,(d*s.V i).natDegree≤5651004)∧
   (∀ i,(d*s.U i).natDegree+4194304≤3553852+2*f.H.natDegree)∧
   (∀ i,(d*s.V i).natDegree≤3553852+f.H.natDegree):=by
  choose z hz e using rows
@@ -1241,10 +1236,10 @@ theorem det_extra (pr:s.Prim) {d:K[X]} (de:d∣s.D) (du:∀i,d∣s.u i)
   linear_combination eq
  have div:s.D*d∣E:=by
   apply s.clear_denom_times pr de du
-  ·intro i; fin_cases i
+  ·intro i;fin_cases i
    ·exact (dvd_mul_right _ _).trans (dv 2)
    ·exact (dvd_mul_right _ _).trans (dv 3)
-  ·intro i; fin_cases i
+  ·intro i;fin_cases i
    ·exact dv 0
    ·exact dv 1
  have dr:s.D*d∣r:=(cp.pow_right (n:=2)).dvd_of_dvd_mul_left div
@@ -1252,7 +1247,7 @@ theorem det_extra (pr:s.Prim) {d:K[X]} (de:d∣s.D) (du:∀i,d∣s.u i)
  exact mul_dvd_mul_left _ dr
 theorem normalizeSquare (hard:f.Hard) (gready:f.GHard47) (hq:q=1∨q=2) (hs:1000000000≤ S.card)
   (flat: ∀i,s.T i=0):
-  (∃U:Finset K,∃sub:U⊆S,600000000≤ U.card∧(f.restrict sub).Dependent) ∨
+  (∃U:Finset K,∃sub:U⊆S,600000000≤ U.card∧(f.restrict sub).Dependent)∨
   ∃s':f.Span47,∃T:K[X],s'.Mass60∧s'.D=T^2∧(∀i,s'.T i=0)∧
    (∀b:ℕ,(∀z∈S,(f.a z).natDegree≤b∧(f.b z).natDegree≤b)→s'.D.natDegree+2*f.roots52.natDegree≤4*b):=by
  obtain ⟨r,rf,rp⟩:=s.primitive flat
@@ -1337,9 +1332,9 @@ namespace Span47
 variable {f} (s:f.Span47)
 section
 theorem trimmed_cramer47 {U:Finset K} (sub:U⊆S) (nd: ¬(f.restrict sub).Dependent)
-  {width k:ℕ} (A:K[X]) (cut: ∀z∈U,∃b0:K[X],f.b z≠0∧f.b z=f.roots52^2*b0∧(f.b z).natDegree≤k ∧
+  {width k:ℕ} (A:K[X]) (cut: ∀z∈U,∃b0:K[X],f.b z≠0∧f.b z=f.roots52^2*b0∧(f.b z).natDegree≤k∧
     Trim47 width k A (f.a z) b0 (f.c z)):
-  ∃D:K[X],D≠0∧D.natDegree+2*f.roots52.natDegree≤2*k+2*min width (k-A.natDegree) ∧
+  ∃D:K[X],D≠0∧D.natDegree+2*f.roots52.natDegree≤2*k+2*min width (k-A.natDegree)∧
     (∀ i,s.D∣D*(A*s.V i))∧(∀i,s.D∣D*(f.H*s.U i)):=by
  obtain ⟨M,mn,row0⟩:=(f.restrict sub).select_rows nd
  change ∀i,∃z∈U,M i=f.row z at row0
@@ -1351,7 +1346,7 @@ theorem trimmed_cramer47 {U:Finset K} (sub:U⊆S) (nd: ¬(f.restrict sub).Depend
  let t (i:Fin 4):=C ((z i)^q)
  let B:Matrix (Fin 4) (Fin 4) K[X]:=Matrix.of fun i=>
   ![a i,t i^4*a i,b i,t i^2*b i]
- let d:Fin 4→K[X]:= ![A,A,f.roots52^2,f.roots52^2]
+ let d:Fin 4→K[X]:=![A,A,f.roots52^2,f.roots52^2]
  have mat:M=diagonal u*B*diagonal d:=by
   ext i j:2
   rw[Matrix.mul_diagonal,Matrix.diagonal_mul,e i]
@@ -1389,7 +1384,7 @@ theorem trimmed_cramer47 {U:Finset K} (sub:U⊆S) (nd: ¬(f.restrict sub).Depend
    exact show (b i).natDegree≤m by unfold m;omega
   ·have:=shr i
    exact low 2 _ m (by unfold m;omega)
- let V:Fin 4→K[X]:= ![A*s.V 0,A*s.V 1,f.roots52^2*(f.H*s.U 0),f.roots52^2*(f.H*s.U 1)]
+ let V:Fin 4→K[X]:=![A*s.V 0,A*s.V 1,f.roots52^2*(f.H*s.U 0),f.roots52^2*(f.H*s.U 1)]
  have eq (i:Fin 4):B i ⬝ᵥ V=s.D*c i:=by
   have r:=(s.eq_row (z i) (sub (hz i))).1
   rw[ae i,fb i,be i,ce i] at r
@@ -1450,7 +1445,7 @@ private theorem final_degree67 (z:K) (hz:z∈S) (D:K[X]) (dn:D≠0)
   rw[s.ui,mul_add,mul_add] at t
   have d:s.D∣D*(f.H*(s.D*(f.recv i)^2)):=
    dvd_mul_of_dvd_right (dvd_mul_of_dvd_right (dvd_mul_right _ _) _) _
-  have rest := (dvd_add_right d).mp t
+  have rest:=(dvd_add_right d).mp t
   rw[show D*f.H^3*s.u i=D*(f.H*(f.H^2*s.u i)) by ring]
   exact rest
  have use0:g.t^2∣D*f.H^3*s.uz z:=by

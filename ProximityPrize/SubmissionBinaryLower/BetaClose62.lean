@@ -1131,39 +1131,43 @@ theorem pickRow_eq (initial g : Store) (a : Nat) (s : Bool) :
   cases Nat.ble 512 a <;> simp only [cond, atN_eq, rowS_eq]
  cases s <;> exact h
 
-def payN (initial g : Store) (bits n k : Nat) : Acc :=
- Nat.rec (motive := fun _ => Acc) ⟨0,0,0⟩ (fun i acc =>
-   let z := k >>> (i*bits)
-   addN acc ((z % (1 <<< bits)) / 2048) (pickRow initial g (z/2 % 1024) (Nat.beq (z%2) 1))) n
+def payNLoop (initial g : Store) (mask : Nat) : Nat → Nat → Acc
+ | 0, _ => ⟨0,0,0⟩
+ | n + 1, pkt =>
+   let z := Nat.mod pkt mask
+   addN (payNLoop initial g mask n (Nat.div pkt mask)) (Nat.div z 2048)
+     (pickRow initial g (Nat.mod (Nat.div z 2) 1024) (Nat.beq (Nat.mod z 2) 1))
 
-theorem payN_eq (initial g : Store) (bits n k : Nat) :
-  toCode (payN initial g bits n k) = IntSum73.payment (direct68 initial g) bits n k := by
- induction n with
- | zero => simp [payN, IntSum73.payment, toCode, IntSum73.atom]
- | succ n ih =>
-   change toCode (addN (payN initial g bits n k) _ _) = IntSum73.inc (IntSum73.packetTerm68 (direct68 initial g) bits k n) (IntSum73.payment (direct68 initial g) bits n k)
-   rw [addN_eq, ih, pickRow_eq, rowN_eq]
-   rfl
+def payN (initial g : Store) (bits n k : Nat) : Acc :=
+ payNLoop initial g (Nat.pow 2 bits) n k
+
+private theorem can_payNLoop {c : Context} {initial g : Store}
+    (hg : IntSum73.known c (direct68 initial g)) (mask : Nat) :
+    ∀ (n pkt : Nat), IntSum73.Can c (toCode (payNLoop initial g mask n pkt))
+ | 0, _ => by
+   simpa [payNLoop, toCode, IntSum73.atom] using IntSum73.zero_ok c
+ | n + 1, pkt => by
+   simp only [payNLoop]
+   rw [addN_eq, pickRow_eq, rowN_eq, Int.ofNat_eq_coe]
+   exact IntSum73.combine _ (IntSum73.extract (hg _) _) (can_payNLoop hg mask n (Nat.div pkt mask))
 
 def validN (initial g : Store) : Proof → Bool
  | .sum b n k => overN (payN initial g b n k)
  | .step i p q => validN initial (follow g i false) p && validN initial (follow g i true) q
 
-theorem validN_sound (initial : Store) (p : Proof) :
-  ∀ g, validN initial g p = true → IntSum73.valid initial g p = true := by
+private theorem validN_false {c : Context} {initial : Store}
+    (h0 : IntSum73.known c initial) (p : Proof) :
+    ∀ g, IntSum73.known c g → validN initial g p = true → False := by
  induction p with
  | sum b n k =>
-   intro g h
-   simp only [validN] at h
-   simp only [IntSum73.valid, ← payN_eq]
-   exact overN_sound _ h
+   intro g hg ok
+   exact IntSum73.excess (can_payNLoop (IntSum73.direct68_known h0 hg) (Nat.pow 2 b) n k) (overN_sound _ ok)
  | step i p q ihp ihq =>
-   intro g h
-   simp only [validN, Bool.and_eq_true] at h
-   simp only [IntSum73.valid, Bool.and_eq_true]
-   exact ⟨ihp _ h.1, ihq _ h.2⟩
+   intro g hg ok
+   simp only [validN, Bool.and_eq_true] at ok
+   exact (IntSum73.choose hg i).elim (fun l => ihp _ l ok.1) (fun r => ihq _ r ok.2)
 
 theorem sumFalse (c : Context) (t : RArray Formula) (p : Proof)
  (h : present c t) (cert : validN t.get t.get p = true) : False :=
- IntSum73.sumFalse c t p h (validN_sound _ p _ cert)
+ validN_false (IntSum73.load h) p t.get (IntSum73.load h) cert
 end ProximityPrize.SubmissionBinaryLower.FastIntSum73

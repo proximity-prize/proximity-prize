@@ -7,8 +7,6 @@ import ProximityPrize.SubmissionBinaryLower.CashHit70
 set_option linter.all false
 set_option Elab.async false
 section ProofsUnitRate72
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
 open Polynomial B6401ContactKerD B6401KerDOrders B6407Table4Common B6401Params
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
@@ -23,27 +21,25 @@ local notation (priority := high) "X" => Polynomial.X
 variable {D:KerD45Data}
 open B6430Wall1R B6407NativePlace B6407NativePlace.Fourth47 B6407NativePlace.Fourth47.Family47
 attribute [local irreducible] Ndom
-
 noncomputable def UnitExcess72 (D:KerD45Data):ℤ:=
  342316128000-1100000*((D.W_F:ℤ)-5242874)-20000*(back49 D 1 1 1:ℤ)-
   1433000*D.n0-1403000*D.n1+1346750*D.n3
 def UnitGood72 (D:KerD45Data):Prop:=
- 0<UnitExcess72 D ∧ D.n0+D.n1+D.n3≤16500 ∧
- UnitExcess72 D+8000*((D.n0:ℤ)+D.n1+D.n3)≤237000000+90*(back49 D 1 1 1:ℤ) ∧
+ 0<UnitExcess72 D∧D.n0+D.n1+D.n3≤16500∧
+ UnitExcess72 D+8000*((D.n0:ℤ)+D.n1+D.n3)≤237000000+90*(back49 D 1 1 1:ℤ)∧
  UnitExcess72 D+8000*((D.n0:ℤ)+D.n1+D.n3)≤283000000
-
 theorem unitRate72 (l c:ℕ) (ps:UnitGood72 D) (sm:c≤D.n0) {B:ℕ}
   (ofr:UnitOffer72 l c B):
-  ∃s:ℤ,Graph47.Ledger.unitQuote72 D (2*(l+2001)) s (B-7651) ∧
+  ∃s:ℤ,Graph47.Ledger.unitQuote72 D (2*(l+2001)) s (B-7651)∧
    Graph47.Ledger.rate D 1 1 1 0 (l+2001) s c:=by
  obtain ⟨a,r,lr,credit,low,high⟩:=ofr
  obtain ⟨base,ex,p,q⟩:=ps
  have hx:HeightSlack47 D 0=0:=Nat.min_eq_left (Nat.zero_le _)
  have wh:=D.hWF_lo
  unfold wY at wh
- have facts: ∃y w:ℤ,UnitChain72 (y-a) w B c ∧
+ have facts: ∃y w:ℤ,UnitChain72 (y-a) w B c∧
     1000*((H D:ℤ)+4*((D.n0:ℤ)+D.n1)+↑(2*(l+2001))-2*1479061-1048575)≤
-    1000*w+2726*((D.n0:ℤ)+D.n1+D.n3) ∧
+    1000*w+2726*((D.n0:ℤ)+D.n1+D.n3)∧
     UnitExcess72 D+8000*((D.n0:ℤ)+D.n1+D.n3)≤10000*(y-430000):=by
   by_cases g:255550≤back49 D 1 1 1
   ·refine ⟨458300,498156+2*r,high,?_,by clear * - q;omega⟩
@@ -51,7 +47,7 @@ theorem unitRate72 (l c:ℕ) (ps:UnitGood72 D) (sm:c≤D.n0) {B:ℕ}
    unfold UnitExcess72 at base
    clear * - wh g lr base
    omega
-  refine ⟨456000,502802+2*r,low,?_,by clear * - p g; omega⟩
+  refine ⟨456000,502802+2*r,low,?_,by clear * - p g;omega⟩
   unfold N47.H
   unfold UnitExcess72 at base
   clear * - wh lr base
@@ -75,10 +71,7 @@ theorem unitRate72 (l c:ℕ) (ps:UnitGood72 D) (sm:c≤D.n0) {B:ℕ}
  omega
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
 end ProofsUnitRate72
-
 section ProofsFlexCuts60
-set_option linter.all false
-set_option Elab.async false
 section UnitScalarCash65
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 set_option maxHeartbeats 2000000
@@ -103,7 +96,6 @@ theorem unitCash65 (t n m v τ tags ℓ o:ℤ)
   refine ⟨?_,?_,?_,?_,?_,?_,?_⟩<;>linarith
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end UnitScalarCash65
-
 section UnitBlendCuts60
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 set_option maxHeartbeats 2000000
@@ -127,7 +119,6 @@ theorem scalarBlend60 (t n m v τ tags ℓ o:ℤ)
   refine ⟨?_,?_,?_,?_,?_,?_,?_,?_⟩<;>linarith
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end UnitBlendCuts60
-
 section UnitFlexCuts60
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 set_option maxHeartbeats 2000000
@@ -139,28 +130,25 @@ theorem scalarCuts60 (t n m v τ tags ℓ δ:ℤ)
   (dτ:τ≤ t)
   (cros:1000000*t+2434298*n+1217079*m-1122903*v-74742*τ+31034*(tags-v)<292888000000)
   (sh:1000*t+1278*(2*n+m)≤315050000+1210*v)
-  (cut:ℓ=0 ∨ 4*ℓ+t≤317381+2*v)
+  (cut:ℓ=0∨4*ℓ+t≤317381+2*v)
   (pos:0≤δ) (loss:2*ℓ≤n+δ)
   (gift:ℤ) (gpos:0≤gift) (pad:40*ℓ≤gift+11*n+3000) (actual:40*ℓ≤gift+11*n-10*δ+3000)
-  (bad:((if n+m+v≤7707 ∧ n-δ≤132 then 4400000000000 else 4300000000000):ℤ)+1600000000*δ≤346616128000000-1100000000*t-1450000000*n-1420000000*m+1329750000*v+
+  (bad:((if n+m+v≤7707∧n-δ≤132 then 4400000000000 else 4300000000000):ℤ)+1600000000*δ≤346616128000000-1100000000*t-1450000000*n-1420000000*m+1329750000*v+
     17000000*(n+m+v)):
   (89000000*t+27512944*n+113012944*m+3000000*tags+248472000*ℓ <
-    109000000*v+3000000*τ+27296748855488+1087500*gift) ∧
+    109000000*v+3000000*τ+27296748855488+1087500*gift)∧
   (35706270*t+36332517*m+164452644*ℓ <
-    27767483*n+44000000*v+11248380175964+500000*gift) ∧
+    27767483*n+44000000*v+11248380175964+500000*gift)∧
   (8393997*t+10986960*m+34312320*ℓ <
     3013040*n+12400000*v+2850879381969):=by
   split_ifs at bad with h
   ·rcases cut with cut|cut <;> refine ⟨?_,?_,?_⟩ <;>linarith
-  have cases:7708≤n+m+v ∨ δ+133≤n:=by omega
+  have cases:7708≤n+m+v∨δ+133≤n:=by omega
   rcases cases with large|many <;> rcases cut with cut|cut <;> refine ⟨?_,?_,?_⟩ <;>linarith
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end UnitFlexCuts60
 end ProofsFlexCuts60
-
 section ProofsCashTotal70
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
 open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
@@ -221,10 +209,9 @@ theorem excessSum70 (he:t.tier.e=13∨t.tier.e=14) (safe:t.Safe70):
   intro z n p η N₀
   simp only[excess60,Finset.sum_sub_distrib,Finset.sum_add_distrib,←Finset.mul_sum,
    t.totalA,t.totalG,t.totalToken]
-
   have pay:=Finset.sum_le_sum (s:=places t.W) (fun x _=>t.tally70 he safe x)
   have step:=t.frame.totalMetricW t.W t.ig t.ih p (fun u=>token D u+zero70 D u)
-  simp only[Nat.cast_add,Finset.sum_add_distrib, t.totalToken,zeroPrice70 t.W t.inc] at step
+  simp only[Nat.cast_add,Finset.sum_add_distrib,t.totalToken,zeroPrice70 t.W t.inc] at step
   have b:=mul_le_mul_of_nonneg_left step (by positivity:0≤3*(z/n)^2)
   rw[Finset.sum_add_distrib,Finset.sum_add_distrib,Finset.sum_add_distrib,←Finset.mul_sum,
     ←Finset.mul_sum,←Finset.mul_sum,←Finset.sum_div,←Finset.mul_sum,zeroPrice70 t.W t.inc] at pay
@@ -233,7 +220,6 @@ theorem excessSum70 (he:t.tier.e=13∨t.tier.e=14) (safe:t.Safe70):
   unfold massK
   dsimp only[n,N₀,p] at *
   linarith only [pay,b,t.totalRes]
-
 theorem extra70 (sd:Joined60 D T r U ℓ t.P t.Q) (he:t.tier.e=13∨t.tier.e=14) (gift:ℝ)
  (safe:t.Safe70) (q:ℕ) (upper:gift≤8*((ℓ:ℝ)-q)-(D.n0:ℝ)/5)
  (cash:∀i:↥t.labels,(1477060:ℝ)-q≤∑j:I,((p₀ (some (point j)) i:ℝ)+(pZ (some (point j)) i:ℝ))):
@@ -250,7 +236,7 @@ theorem extra70 (sd:Joined60 D T r U ℓ t.P t.Q) (he:t.tier.e=13∨t.tier.e=14)
  rw[Finset.sum_const,Finset.card_univ,nsmul_eq_mul,Finset.sum_comm] at p
  simp only [Finset.sum_add_distrib] at p
  have m:n₀*(1477060-q)≤massK t.W p₀+massK t.W pZ:=p
- have np:(70000000:ℝ)≤n₀:=by rw[Fintype.card_coe]; exact_mod_cast (show 70000000≤t.labels.card from t.n)
+ have np:(70000000:ℝ)≤n₀:=by rw[Fintype.card_coe];exact_mod_cast (show 70000000≤t.labels.card from t.n)
  have nn:0<n₀:=by linarith only[np]
  have r:bonus71 t.tier.e/n₀≤6*(z/n₀)*η-6*(z/n₀)^2:=by
   rw[Fintype.card_coe] at np nn ⊢
@@ -265,7 +251,6 @@ theorem extra70 (sd:Joined60 D T r U ℓ t.P t.Q) (he:t.tier.e=13∨t.tier.e=14)
   have dz:Tloss47 D T=0:=by rw[safe.1];simp[Tloss47]
   rw[←mul_assoc,k,need60,dz,Nat.cast_zero,sub_zero]
  linarith only[g,w,u,mul_le_mul_of_nonneg_left upper up.le]
-
 theorem line70 (sd:Joined60 D T r U ℓ t.P t.Q) (he:t.tier.e=13∨t.tier.e=14) (gift budget:ℝ)
  (valid:t.Gift70 ℓ gift)
  (ax0:0≤need60 D T ℓ) (ax1:need60 D T ℓ≤1477060)
@@ -288,7 +273,7 @@ theorem line70 (sd:Joined60 D T r U ℓ t.P t.Q) (he:t.tier.e=13∨t.tier.e=14) 
  intro w ht z η r ax
  have p:=(t.excessSum70 he safe).trans bound
  have paid:=t.extra70 sd he gift safe q upper cash
- have ne:70000000≤n₀:=by rw[Fintype.card_coe]; exact_mod_cast (show 70000000≤t.labels.card from t.n)
+ have ne:70000000≤n₀:=by rw[Fintype.card_coe];exact_mod_cast (show 70000000≤t.labels.card from t.n)
  have low:0≤2097152-(D.n0:ℝ)-D.n1+D.n0:=by
   have k:=D.n_sum_eq_N
   norm_num[N] at k
@@ -312,10 +297,7 @@ end
 end Family47
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end ProofsCashTotal70
-
 section ProofsTopFour72
-set_option linter.all false
-set_option Elab.async false
 set_option maxHeartbeats 1500000
 noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push.Fourteen73
@@ -355,8 +337,6 @@ private theorem jump (k:I→I→ℝ) (sym:∀i j,k i j=k j i) (x:S) (a:J) (i:I):
  change charge k y-charge k x=_
  unfold charge
  linarith only[q,r,l₁,l₂]
-/-- Each row of a minimizing sample has cost at most twice the number
-of other columns times the mean. Normalize the row against all substitutions. -/
 theorem select (pos:0<Fintype.card I) (k:I→I→ℝ) (sym:∀i j,k i j=k j i)
  (nn:∀i j,0≤k i j) (tri:∀i j l,min (k i l) (k j l)≤k i j):
  ∃x:S,∀a:J,(∑b∈univ.erase a,k (x a) (x b))≤26*(1/N)^2*(∑i,∑j,k i j):=by
@@ -437,8 +417,6 @@ private theorem peel {m n:ℕ} {d p:F[X]} (lo:¬X^(m+1)∣d) (h:X^(m+n)∣d*p):X
  rw[←sub_zero (X:F[X]),←C_0,←le_rootMultiplicity_iff (mul_ne_zero dn pn),rootMultiplicity_mul (mul_ne_zero dn pn)] at h
  rw[←sub_zero (X:F[X]),←C_0,←le_rootMultiplicity_iff pn]
  omega
-/-- Remove a point of maximal incident sum. The remaining divisibility
-requirements each decrease by exactly the cost of the removed factor. -/
 private theorem sample (f:F[X][X]) (m:ℕ) (y:J→F[X]) (d:J→J→ℕ)
  (base:∀j,X^m∣y j) (s:Finset J)
  (sep:∀i∈s,∀j∈s,i≠j→¬ X^(m+d i j+1)∣y i-y j)
@@ -480,10 +458,9 @@ private theorem turnZero72 (B:F[X][X]) (e:ℕ): (turn72 B e).eval 0=B.coeff e:=b
   Nat.sub_self,pow_zero,mul_one,eval_C]
  intro k hk
  simp only[eval_mul,eval_C,eval_pow,eval_X,zero_pow (Nat.sub_pos_of_lt (Finset.mem_range.mp hk)).ne',mul_zero]
-
 private theorem normal72 {u v:F[X]} (B:F[X][X]) (m e L:ℕ)
  (nu:u.eval 0≠0) (dv:X^m∣v) (h:X^(L)∣form B e u v):
- ∃y:F[X],X^m∣y ∧ X^(L)∣(turn72 B e).eval y ∧ X^(m+L)∣v-u*y:=by
+ ∃y:F[X],X^m∣y∧X^(L)∣(turn72 B e).eval y∧X^(m+L)∣v-u*y:=by
  have cp:IsCoprime (X:F[X]) u:=irreducible_X.coprime_iff_not_dvd.mpr (by
    rw[X_dvd_iff,coeff_zero_eq_eval_zero];exact nu)
  obtain ⟨a,w,eq⟩:=cp.pow_left (m:=L)
@@ -506,8 +483,7 @@ private theorem normal72 {u v:F[X]} (B:F[X][X]) (m e L:ℕ)
      rw[mul_pow,mul_pow];ring]
   exact dvd_mul_of_dvd_right (dk k) _
  ·rw[show v-u*(v*w)=v*(1-u*w) by ring]
-  rw[pow_add]; exact mul_dvd_mul dv d
-
+  rw[pow_add];exact mul_dvd_mul dv d
 private theorem tall72 {m:ℕ} {u v s t a b:F[X]}
  (ia:X^(m)∣v-u*a) (ib:X^(m)∣t-s*b) (co:X^(m)∣b-a) : X^(m)∣u*t-v*s:=by
  rw[show u*t-v*s=u*(t-s*b)-s*(v-u*a)+(u*s)*(b-a) by ring]
@@ -550,7 +526,7 @@ theorem fourteen (B:F[X][X]) (U V:I→F[X]) (M:I→ℕ) (m e L:ℕ) (ht:L≤14*m
  have de(i j:I):(d i j:ℝ)=kernel U V M i j-m:=by
   rw[←qeq,←Nat.cast_sub (qlo i j)]
  have nn (i j:I):0≤(d i j:ℝ):=by positivity
- have qchar (i j:I) (w:ℕ):w≤q i j ↔ w≤M i ∧ w≤M j ∧ X^w∣c i j:=by
+ have qchar (i j:I) (w:ℕ):w≤q i j ↔ w≤M i∧w≤M j∧X^w∣c i j:=by
   unfold q
   split
   ·rename_i h
@@ -618,10 +594,7 @@ theorem fourteen (B:F[X][X]) (U V:I→F[X]) (M:I→ℕ) (m e L:ℕ) (ht:L≤14*m
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push.Fourteen73
 end
 end ProofsTopFour72
-
 section ProofsFlexRebate60
-set_option linter.all false
-set_option Elab.async false
 section UnitFlexShared60
 section
 section
@@ -676,7 +649,7 @@ theorem shared60 [Fintype I] [Infinite L] {z:ℝ}
   (raw:∀i,X^(3*valueG w H 4 h P Q x i+2*varG w G g x) ∣
    X^(2*tord T x)*form (chart w J B x) e (up w P Q x i) (dn Q x i))
   (p:Option L→ I→ℕ) (pe:p x=fun _=>0):
-  ∃c:ℕ,(C (X^c):L[X][X])∣chart w H h x ∧
+  ∃c:ℕ,(C (X^c):L[X][X])∣chart w H h x∧
   let n:ℝ:=Fintype.card I
   6*(z/n)*(∑i,(valueG w H 4 h P Q x i:ℝ))+recovery60 e*varG w G g x-
    varRes w H J e h B x-3*(z/n)^2*(∑i,∑j,metric w G H g h P Q p x i j)
@@ -858,7 +831,6 @@ end
 end Family47
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end UnitFlexShared60
-
 section UnitFlexRebate60
 section EarlierProof
 section
@@ -871,7 +843,6 @@ open scoped Classical BigOperators
 local notation (priority:=high) "X" => Polynomial.X
 variable {L:Type} [Field L] [CharP L 2] {I:Type} [Fintype I] [Infinite L]
 variable {P Q:I→ L[X]} {M:I→ℕ} {B:L[X][X]}
-/-- The determinant and the degree bound control the same sum of contacts. -/
 theorem collect65 (n j u c v K R:ℝ) (np:0<n) (jj:0≤j) (uu:0≤u)
   (cu:c≤u) (uj:u≤j) (det:n*n*j≤K) (vol:v=0)
   (fee:6*(4/n)*(n*(4*j+u))+20/3*v-R-3*(4/n)^2*K≤0*c+28/3*0):
@@ -883,11 +854,8 @@ theorem collect65 (n j u c v K R:ℝ) (np:0<n) (jj:0≤j) (uu:0≤u)
   rw[eq,sq] at fee ⊢
   norm_num[zFlex60,recovery60] at fee k vol ⊢
   linarith only[vol,k,fee,jj,uu,cu,uj]
-
-/-- On the denominator divisor the lost order is exactly twice its
-multiplicity.  The residual contact still forces a negative contribution. -/
 theorem collectT67 (n j u c v K R qcost lead:ℝ) (nl:0≤lead) (tr:441/100*min (10*j+3*u+2*v) (14*j)≤lead+115*((1/n)^2*K-j)) (vv:0≤v) (np:0<n) (jj:0≤j) (uu:0≤u)
-  (cu:3*c≤3*j+qcost) (nn:0≤qcost) (uj:u≤j) (det:n*n*j≤K) (vol:v=0 ∨ 10*j+3*u+2*v≤14*(1/n)^2*K)
+  (cu:3*c≤3*j+qcost) (nn:0≤qcost) (uj:u≤j) (det:n*n*j≤K) (vol:v=0∨10*j+3*u+2*v≤14*(1/n)^2*K)
   (fee:6*((14/3)/n)*(n*(4*j+u))+28/3*v-R-3*((14/3)/n)^2*K≤2*c+28/3*j):
   6*(zFlex60 14/n)*(n*(4*j+u))+recovery60 14*v-R-3*(zFlex60 14/n)^2*K≤
    (-4813/50)*j+6647/500*u+7*qcost+lead:=by
@@ -899,7 +867,6 @@ theorem collectT67 (n j u c v K R qcost lead:ℝ) (nl:0≤lead) (tr:441/100*min 
   rw[mul_min_of_nonneg _ _ (by norm_num:(0:ℝ)≤441/100),min_le_iff] at tr
   norm_num at tr
   rcases vol with h|h <;> rcases tr with tr|tr <;> linarith only[h,k,fee,jj,uu,cu,nn,uj,nl,tr,vv]
-
 namespace Frame
 variable {w G H J e:ℕ} {g h:L[X][X]} (f:Frame w G H J e g h B P Q)
 include f in
@@ -910,7 +877,7 @@ theorem pole65 (pos:0< Fintype.card I) (he:e=14)
   (p:Option L→ I→ℕ) (pe:p x=fun _=>0)
   (val:∀i,valueG w H 4 h P Q x i=4*j+u₀)
   (ke:(Fintype.card I:ℝ)*Fintype.card I*j≤∑i,∑l,metric w G H g h P Q p x i l):
-  ∃c:ℕ,(C (X^c):L[X][X])∣chart w H h x ∧
+  ∃c:ℕ,(C (X^c):L[X][X])∣chart w H h x∧
   (c≤u₀ → u₀≤j →
    let n:ℝ:=Fintype.card I
    6*(zFlex60 e/n)*(∑i,(valueG w H 4 h P Q x i:ℝ))+recovery60 e*varG w G g x-
@@ -958,7 +925,7 @@ theorem poleT67 (pos:0< Fintype.card I) (he:e=14)
   (p:Option L→ I→ℕ) (pe:p x=fun _=>0)
   (val:∀i,valueG w H 4 h P Q x i=4*j+u₀)
   (ke:(Fintype.card I:ℝ)*Fintype.card I*j≤∑i,∑l,metric w G H g h P Q p x i l):
-  ∃c:ℕ,(C (X^c):L[X][X])∣chart w H h x ∧
+  ∃c:ℕ,(C (X^c):L[X][X])∣chart w H h x∧
   (∀qcost:ℝ,0≤qcost → 3*(c:ℝ)≤3*j+qcost → u₀≤j →
    ∀lead:ℝ,0≤lead →
    let n:ℝ:=Fintype.card I
@@ -1023,7 +990,6 @@ end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end
 end
 end EarlierProof
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
 open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
@@ -1110,7 +1076,7 @@ theorem rebate60 (rn:r≠0) (rt:IsCoprime r T) (aux:∃V:K[X],D.gj 2=U*V∧IsCop
     obtain ⟨i,j,h⟩:=g
     have f:=congrArg (eval x) h
     simp only [eval_add,eval_mul,rx,mul_zero,zero_add,eval_one] at f
-    rw [show (μ T).eval x=0 from tx, mul_zero] at f
+    rw [show (μ T).eval x=0 from tx,mul_zero] at f
     exact zero_ne_one f
   by_cases he:t.tier.e=14
   ·have tz':tord (μ T) (some x)=0:=tz

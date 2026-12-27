@@ -41,15 +41,15 @@ structure ExtractionRoots (B:ℕ) (p q:BiPoly K) (cap:ℕ) where
  core:Extraction B p q cap
  roots: ∀ y:K,0< B→(residue p).eval y=0→(residue q).eval y=0 →
   ∃ t∈core.trees,t.center=C y
- exactRoots: ∀ t∈core.trees,∃ y:K,t.center=C y ∧
-  OrdinaryOrder (shiftBi 0 y p) t.mass∧OrdinaryOrder (shiftBi 0 y q) t.mass ∧
+ exactRoots: ∀ t∈core.trees,∃ y:K,t.center=C y∧
+  OrdinaryOrder (shiftBi 0 y p) t.mass∧OrdinaryOrder (shiftBi 0 y q) t.mass∧
   (¬OrdinaryOrder (shiftBi 0 y p) (t.mass+1)∨¬OrdinaryOrder (shiftBi 0 y q) (t.mass+1))
 private theorem sum_list_map {A:Type*} (T:Finset A) (f:A→ℕ):
   (T.toList.map f).sum=∑ a∈T,f a:=
  Multiset.sum_map_toList _ _
 noncomputable def extractForestRoots (B:ℕ) (p q:BiPoly K) (cap:ℕ)
   (pn:p≠0) (qn:q≠0)
-  (primitive:(residue p≠0∧(residue p).natDegree≤ cap) ∨
+  (primitive:(residue p≠0∧(residue p).natDegree≤ cap)∨
    (residue q≠0∧(residue q).natDegree≤ cap)):
   ExtractionRoots B p q cap:=by
  classical
@@ -78,7 +78,7 @@ noncomputable def extractForestRoots (B:ℕ) (p q:BiPoly K) (cap:ℕ)
    ((root y.val).mp y.property).1 ((root y.val).mp y.property).2
   choose m v w props using ex
   have normalized (y:S):
-    (residue (v y)≠0∧(residue (v y)).natDegree≤ m y) ∨
+    (residue (v y)≠0∧(residue (v y)).natDegree≤ m y)∨
      (residue (w y)≠0∧(residue (w y)).natDegree≤ m y):=by
    rcases props y with ⟨_,op,oq,ex,ep,eq,_⟩
    exact ex.elim (fun t=> Or.inl
@@ -194,8 +194,8 @@ theorem JetTree.map_admissible (φ:R→+*S) (r:S→+*k) {h:ℕ} (t:JetTree R h)
  induction h with
  | zero=> exact good
  | succ h ih=>
-  change 0< t.2.1∧((t.2.2.map (JetTree.map φ)).map JetTree.mass).sum≤ t.2.1 ∧
-   (t.2.2.map (JetTree.map φ)).Pairwise (fun a b=> r a.center≠r b.center) ∧
+  change 0< t.2.1∧((t.2.2.map (JetTree.map φ)).map JetTree.mass).sum≤ t.2.1∧
+   (t.2.2.map (JetTree.map φ)).Pairwise (fun a b=> r a.center≠r b.center)∧
    ∀ c∈t.2.2.map (JetTree.map φ),c.admissible r
   refine ⟨good.1,?_,?_,?_⟩
   ·rw[List.map_map]

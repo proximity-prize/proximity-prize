@@ -54,8 +54,8 @@ theorem op_shift49 (y:K):
    op_aM _ _ _ f.mh,mul_zero,add_zero]
 include f in
 theorem v_shift49 (j:I) (hj:x=i (BinaryIRSProfile.domain j)) (jk:3≤ D.k j):
-  At4 i x (S.R+delta S*C (D.y j)) (v4 i x (loc (highPlaneSites S))) ∧
-  At4 i x (D.gj 2*(C (D.y j))^4+D.gj 1*(C (D.y j))^2+D.gj 0) 5 ∧
+  At4 i x (S.R+delta S*C (D.y j)) (v4 i x (loc (highPlaneSites S)))∧
+  At4 i x (D.gj 2*(C (D.y j))^4+D.gj 1*(C (D.y j))^2+D.gj 0) 5∧
   3≤ v4 i x (D.gj 1)∧1≤ v4 i x (D.gj 2):=by
  let ℓ:=X-C (BinaryIRSProfile.domain j)
  have ln:ℓ≠0:=X_sub_C_ne_zero _
@@ -90,7 +90,7 @@ theorem v_shift49 (j:I) (hj:x=i (BinaryIRSProfile.domain j)) (jk:3≤ D.k j):
  have:=vnn i x (loc (off S))
  omega
 theorem v_bound49 (h:0< v4 i x (loc (triple49 D))):
-  1≤ v4 i x (D.gj 2)∧3≤ v4 i x (D.gj 1) ∧
+  1≤ v4 i x (D.gj 2)∧3≤ v4 i x (D.gj 1)∧
   2*v4 i x (D.gj 2)-1+min (v4 i x (D.gj 1)+2*v4 i x (loc (highPlaneSites S)))
    (5+2*v4 i x (delta S))≤4*v4 i x (loc (highPlaneSites S))+v4 i x f.E:=by
  obtain ⟨j,hj,hx⟩:=vloc i x h
@@ -112,7 +112,7 @@ theorem v_bound49 (h:0< v4 i x (loc (triple49 D))):
  norm_num at jv ov
  omega
 theorem price_triple49 (p:Cool f) (h:0< v4 i x (loc (triple49 D))):
-  3+v4 i x (loc (off S))≤ v4 i x f.E ∧
+  3+v4 i x (loc (off S))≤ v4 i x f.E∧
   (v4 i x f.E=3→v4 i x (delta S)≤4∧3≤ v4 i x p.n):=by
  obtain ⟨av,bv,ov⟩:=f.v_bound49 i x h
  have vn:=(vtriple49 i x h).1
@@ -191,7 +191,7 @@ theorem triple_q52 (h:0< v4 i x (loc (triple49 D))):
  ·obtain ⟨rn,rp⟩:=dR_mul i x S d
   have ar:=((a4 i x (D.gj 2)).mul m1).weaken (show (3:ℤ)≤_ by omega)
   have br:=((a4 i x (D.gj 1)).mul (a40 i x (Mi D 2))).weaken (show (3:ℤ)≤_ by omega)
-  have v:= (a4 i x (delta S)).mul (ar.add br)
+  have v:=(a4 i x (delta S)).mul (ar.add br)
   rw[←eq] at v
   have w:=v (mul_ne_zero (pow_ne_zero _ f.qn) rn)
   rw[vmul i x (pow_ne_zero _ f.qn) rn,vpow i x f.qn] at w
@@ -294,7 +294,7 @@ theorem AbRow.triple_dvd60 {z:K} (y:AbRow g p z):
  loc (Twin.triple49 y.D)∣f.a z∧loc (Twin.triple49 y.D)^2∣f.b z:=by
  let i:=algebraMap K (AlgebraicClosure K)
  have u (x:AlgebraicClosure K):
-  v4 i x (loc (Twin.triple49 y.D))≤v4 i x (f.a z) ∧
+  v4 i x (loc (Twin.triple49 y.D))≤v4 i x (f.a z)∧
   v4 i x (loc (Twin.triple49 y.D)^2)≤v4 i x (f.b z):=by
   rw[vpow i x (loc_nonzero _)]
   by_cases h:0<v4 i x (loc (Twin.triple49 y.D))

@@ -7,7 +7,6 @@ namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.A67
 open Polynomial B6444Field J65
 noncomputable section
 variable {F:Type} [Field F] [CharP F 2] (η:BF64 →+* F)
-
 private structure Tri where
  a : BF64
  b : BF64
@@ -59,7 +58,6 @@ private def nt (j:ℕ):BF64:=atIndex row21 j
 private def early (j:ℕ):Tri:=
  ⟨nt j,if 6≤j then BF64.powTwoPow (nt (j-6)) 6 else 0,if 7≤j then BF64.powTwoPow (nt (j-7)) 7 else 0⟩
 private def part (j:ℕ):Row:=step (nt j) (early (j-6)) (early (j-7))
-
 private theorem low (U:F[X]) (i j:ℕ) (h:i<j):
  (U^(2^j)).coeff (2^i)=0:=by
  by_contra nz
@@ -137,7 +135,6 @@ private theorem init2 (x y:F) (rows:∀j:ℕ,15≤j→j≤17→val7 η (part j) 
  rw[ident]
  simp only[add7,mul7,rows 15 (by decide) (by decide),rows 16 (by decide) (by decide),
   rows 17 (by decide) (by decide),mul_zero,add_zero]
-
 private def reduce (q:Row):Row:=plus7 (plus7 (plus7 q (sc7 q.d rel0)) (sc7 q.e rel1)) (sc7 q.f rel2)
 private theorem reduced (x y:F) (rows:∀j:ℕ,15≤j→j≤17→val7 η (part j) x y=0)
  (q:Row):val7 η (reduce q) x y=val7 η q x y:=by
@@ -147,9 +144,6 @@ private def t12:Tri:=⟨(elt 9151258879119567319),(elt 2112470306285754900),(elt
 private def t13:Tri:=⟨(elt 16673674406434219953),(elt 13624337454534763883),(elt 7120132310840191637)⟩
 private def t14:Tri:=⟨(elt 1469846569889792572),(elt 13109899475585273943),(elt 11272738919846544084)⟩
 private def t15:Tri:=⟨0,0,0⟩
-
-/-- The coefficients at indices 15 through 21 exclude an additive
-composition with a right factor of degree below 32768. -/
 theorem noSmall67 (U:F[X]) (x y:F)
  (eq:linear η row21=U+C x*U^64+C y*U^128) (bound:U.natDegree<32768):False:=by
  have high (j:ℕ) (lo:15≤j):atU U j=0:=by

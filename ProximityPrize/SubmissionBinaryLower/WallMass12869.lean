@@ -2,8 +2,6 @@ import ProximityPrize.SubmissionBinaryLower.WallMass12868
 set_option linter.all false
 set_option Elab.async false
 section ProofsWallMass12869
-set_option linter.all false
-set_option Elab.async false
 section
 set_option maxHeartbeats 3300000
 set_option maxRecDepth 6400
@@ -29,11 +27,10 @@ theorem mass128_69 (A:NativeAlphaData s p q R T)
   (num:2^j*J.natDegree=524288+B.den.natDegree)
   (sites:Finset L):
   let U:=alphaY (C A.eta) B.num B.den
-
   let y:ℤ:=U.natDegree
-  let m:= Mass (A.secondG B) U sites
+  let m:=Mass (A.secondG B) U sites
   ((2^j:ℕ):ℤ)=128 →
-   (256≤y ∧ y≤8192 ∧ 5*m≤2*y+400) ∨ 8448≤y:=by
+   (256≤y∧y≤8192∧5*m≤2*y+400)∨8448≤y:=by
  intro U y m hh
  have old:=(joint53 A B j J e jn en gd ed num sites).p128 hh
  have hp:j=7:=by
@@ -60,10 +57,7 @@ end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet
 end
 end ProofsWallMass12869
-
 section ProofsWallMass6469
-set_option linter.all false
-set_option Elab.async false
 section
 set_option maxHeartbeats 3300000
 set_option maxRecDepth 6400
@@ -89,13 +83,12 @@ theorem mass64_69 (A:NativeAlphaData s p q R T)
   (num:2^j*J.natDegree=524288+B.den.natDegree)
   (sites:Finset L):
   let U:=alphaY (C A.eta) B.num B.den
-
   let y:ℤ:=U.natDegree
-  let m:= Mass (A.secondG B) U sites
+  let m:=Mass (A.secondG B) U sites
   ((2^j:ℕ):ℤ)=64 →
-   (y≤2560) ∨ (2560≤y ∧ y≤9344 ∧ 20*m≤11*y) ∨
-   (9472≤y ∧ y≤11904 ∧ 25*m≤13*y) ∨
-   (12032≤y ∧ y≤14208 ∧ 255*m≤13056+128*y) ∨ 14336≤y:=by
+   (y≤2560)∨(2560≤y∧y≤9344∧20*m≤11*y)∨
+   (9472≤y∧y≤11904∧25*m≤13*y)∨
+   (12032≤y∧y≤14208∧255*m≤13056+128*y)∨14336≤y:=by
  intro U y m hh
  have old:=(joint53 A B j J e jn en gd ed num sites).layer64 hh
  have hp:j=6:=by

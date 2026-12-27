@@ -116,47 +116,43 @@ section
 structure Price60 (t n m v db dt du ix back:ℚ):Prop where
  span:150*db+230*dt+90*n+183*ix≤1640000
  few:n≤15000
- unit:db=0→dt=0→du=0→ix=0→342316128000-1100000*t-20000*back-1433000*n-1403000*m+1346750*v≤0 ∨ (n+m+v≤16500 ∧ 342316128000-1100000*t-20000*back-1433000*n-1403000*m+1346750*v+8000*(n+m+v)≤237000000+90*back ∧ 342316128000-1100000*t-20000*back-1433000*n-1403000*m+1346750*v+8000*(n+m+v)≤283000000)
+ unit:db=0→dt=0→du=0→ix=0→342316128000-1100000*t-20000*back-1433000*n-1403000*m+1346750*v≤0∨(n+m+v≤16500∧342316128000-1100000*t-20000*back-1433000*n-1403000*m+1346750*v+8000*(n+m+v)≤237000000+90*back∧342316128000-1100000*t-20000*back-1433000*n-1403000*m+1346750*v+8000*(n+m+v)≤283000000)
  work:∀j l g:ℚ,0≤ j → j≤dt → j≤m → 0≤ l → l≤n → 0≤ g → g≤db→
    -341516128000+1100000*t+20000*back+3863250*n+1413000*m-1336750*v-8000000*db-9680000*dt-1120000*du-8400000*ix-5519750*j-8100000*l+12000000*g≤0 →
-   (1387204070649856-4398279200*t-80038240*back-3046649318*n-5673928600*m+5315231162*v-7225152160*db-1284435840*dt+4478317440*du-6403059200*ix-17925441118*j-12200000000*l+20840000000*g<0 ∨
-    1286300809476992-4080424400*t-87101680*back-2577184851*n-2789394400*m+4978354149*v-7862777960*db-2103794880*dt+4167526080*du-6968134400*ix-19906763251*j-12200000000*l+20840000000*g<0 ∨
-    1387205366649856-4398279200*t-80038240*back-5478925358*n-5673928600*m+5315231162*v-7225152160*db-1284435840*dt+4478317440*du-6403059200*ix-17925546518*j-7600000000*l+20840000000*g<0 ∨
-    1202808589236608-3807119600*t-93175120*back-2173094689*n-3814346440*m+4687838271*v-8411034840*db-2808313920*dt+3900294720*du-7454009600*ix-17745870769*j-12200000000*l+20840000000*g<0) ∧
+   (1387204070649856-4398279200*t-80038240*back-3046649318*n-5673928600*m+5315231162*v-7225152160*db-1284435840*dt+4478317440*du-6403059200*ix-17925441118*j-12200000000*l+20840000000*g<0∨
+    1286300809476992-4080424400*t-87101680*back-2577184851*n-2789394400*m+4978354149*v-7862777960*db-2103794880*dt+4167526080*du-6968134400*ix-19906763251*j-12200000000*l+20840000000*g<0∨
+    1387205366649856-4398279200*t-80038240*back-5478925358*n-5673928600*m+5315231162*v-7225152160*db-1284435840*dt+4478317440*du-6403059200*ix-17925546518*j-7600000000*l+20840000000*g<0∨
+    1202808589236608-3807119600*t-93175120*back-2173094689*n-3814346440*m+4687838271*v-8411034840*db-2808313920*dt+3900294720*du-7454009600*ix-17745870769*j-12200000000*l+20840000000*g<0)∧
    -1712859929350144+3601720800*t-80038240*back+8753350682*n+34526071400*m+12915231162*v-7225152160*db-6883288640*dt-3521682560*du+8003824000*ix-10525441118*j≤0
-
-
-/-- All four estimates have their maximum at the same feasible pair.
-The slope along the sloping edge is positive for both loss coefficients. -/
 private theorem choose68 {n db c A B C H : ℚ}
- (pay : ∀ l g : ℚ, 0 ≤ l → l ≤ n → 0 ≤ g → g ≤ db →
+ (pay : ∀ l g : ℚ,0 ≤ l → l ≤ n → 0 ≤ g → g ≤ db →
   c-8100000*l+12000000*g ≤ 0 →
-  A-12200000000*l+20840000000*g < 0 ∨
-  B-12200000000*l+20840000000*g < 0 ∨
-  C-7600000000*l+20840000000*g < 0 ∨
+  A-12200000000*l+20840000000*g < 0∨
+  B-12200000000*l+20840000000*g < 0∨
+  C-7600000000*l+20840000000*g < 0∨
   H-12200000000*l+20840000000*g < 0) :
- (∀ l g : ℚ, 0 ≤ l → l ≤ n → 0 ≤ g → g ≤ db →
-  c-8100000*l+12000000*g ≤ 0 → A-12200000000*l+20840000000*g < 0) ∨
- (∀ l g : ℚ, 0 ≤ l → l ≤ n → 0 ≤ g → g ≤ db →
-  c-8100000*l+12000000*g ≤ 0 → B-12200000000*l+20840000000*g < 0) ∨
- (∀ l g : ℚ, 0 ≤ l → l ≤ n → 0 ≤ g → g ≤ db →
-  c-8100000*l+12000000*g ≤ 0 → C-7600000000*l+20840000000*g < 0) ∨
- (∀ l g : ℚ, 0 ≤ l → l ≤ n → 0 ≤ g → g ≤ db →
-  c-8100000*l+12000000*g ≤ 0 → H-12200000000*l+20840000000*g < 0) := by
- by_cases h : 0 ≤ n ∧ 0 ≤ db ∧ c ≤ 8100000*n
- ·obtain ⟨hn,hd,hc⟩ := h
-  let G := min db ((8100000*n-c)/12000000)
-  let L := max 0 ((c+12000000*G)/8100000)
-  have gd : G ≤ db := min_le_left _ _
-  have gc : G ≤ (8100000*n-c)/12000000 := min_le_right _ _
-  have gl : 0 ≤ G := le_min hd (by linarith only[hc])
-  have ln : 0 ≤ L := le_max_left _ _
-  have ll : (c+12000000*G)/8100000 ≤ L := le_max_right _ _
-  have lm : L ≤ n := max_le hn (by linarith only[gc])
+ (∀ l g : ℚ,0 ≤ l → l ≤ n → 0 ≤ g → g ≤ db →
+  c-8100000*l+12000000*g ≤ 0 → A-12200000000*l+20840000000*g < 0)∨
+ (∀ l g : ℚ,0 ≤ l → l ≤ n → 0 ≤ g → g ≤ db →
+  c-8100000*l+12000000*g ≤ 0 → B-12200000000*l+20840000000*g < 0)∨
+ (∀ l g : ℚ,0 ≤ l → l ≤ n → 0 ≤ g → g ≤ db →
+  c-8100000*l+12000000*g ≤ 0 → C-7600000000*l+20840000000*g < 0)∨
+ (∀ l g : ℚ,0 ≤ l → l ≤ n → 0 ≤ g → g ≤ db →
+  c-8100000*l+12000000*g ≤ 0 → H-12200000000*l+20840000000*g < 0):=by
+ by_cases h : 0 ≤ n∧0 ≤ db∧c ≤ 8100000*n
+ ·obtain ⟨hn,hd,hc⟩:=h
+  let G:=min db ((8100000*n-c)/12000000)
+  let L:=max 0 ((c+12000000*G)/8100000)
+  have gd : G ≤ db:=min_le_left _ _
+  have gc : G ≤ (8100000*n-c)/12000000:=min_le_right _ _
+  have gl : 0 ≤ G:=le_min hd (by linarith only[hc])
+  have ln : 0 ≤ L:=le_max_left _ _
+  have ll : (c+12000000*G)/8100000 ≤ L:=le_max_right _ _
+  have lm : L ≤ n:=max_le hn (by linarith only[gc])
   have best (l g : ℚ) (hl : 0 ≤ l) (hm : l ≤ n) (hg : g ≤ db)
     (f : c-8100000*l+12000000*g ≤ 0) :
-    g ≤ G ∧ 8100000*L+12000000*g ≤ 8100000*l+12000000*G := by
-   have gg : g ≤ G := le_min hg (by linarith only[f,hm])
+    g ≤ G∧8100000*L+12000000*g ≤ 8100000*l+12000000*G:=by
+   have gg : g ≤ G:=le_min hg (by linarith only[f,hm])
    refine ⟨gg,?_⟩
    rcases le_total 0 ((c+12000000*G)/8100000) with h|h
    ·rw [show L = _ from max_eq_right h]
@@ -166,23 +162,22 @@ private theorem choose68 {n db c A B C H : ℚ}
   rcases pay L G ln lm gl gd (by linarith only[ll]) with e|e|e|e
   ·left
    intro l g hl hm _ hg f
-   obtain ⟨a,b⟩ := best l g hl hm hg f
+   obtain ⟨a,b⟩:=best l g hl hm hg f
    linarith only[e,a,b]
   ·right;left
    intro l g hl hm _ hg f
-   obtain ⟨a,b⟩ := best l g hl hm hg f
+   obtain ⟨a,b⟩:=best l g hl hm hg f
    linarith only[e,a,b]
   ·right;right;left
    intro l g hl hm _ hg f
-   obtain ⟨a,b⟩ := best l g hl hm hg f
+   obtain ⟨a,b⟩:=best l g hl hm hg f
    linarith only[e,a,b]
   right;right;right
   intro l g hl hm _ hg f
-  obtain ⟨a,b⟩ := best l g hl hm hg f
+  obtain ⟨a,b⟩:=best l g hl hm hg f
   linarith only[e,a,b]
  left
  intro l g hl hm h0 hg f
  exact False.elim (h ⟨hl.trans hm,h0.trans hg,by linarith only[f,hm,h0]⟩)
-
 end
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430

@@ -8,7 +8,7 @@ namespace ProximityPrize.SubmissionBinaryLower
 namespace B6410HybridP64
 abbrev A:ℕ:=B6407HybridP64.A
 abbrev arklibBoundPowQ:=B6407HybridP64.arklibBoundPowQ
-abbrev card_le_of_biPoly_pow:= @B6407HybridP64.card_le_of_biPoly_pow
+abbrev card_le_of_biPoly_pow:=@B6407HybridP64.card_le_of_biPoly_pow
 end B6410HybridP64
 namespace B6410CapSound
 end B6410CapSound
@@ -53,35 +53,35 @@ theorem source_mono {w xWt yWt d q T:ℕ} (hw:1< w) (hXY:xWt≤ yWt)
  exact congrArg (Sigma.mk e) (Fin.ext (congrArg (fun z:Slots w yWt d q T=> z.2.val) h))
 open B6402LocalMoments
 set_option maxRecDepth 8000
-private theorem globalCost69_0:varsKerDExact wY W s=30497161850435 ∧ gMoment wY W s=10510139495658910:=by
+private theorem globalCost69_0:varsKerDExact wY W s=30497161850435∧gMoment wY W s=10510139495658910:=by
  rw[fmE_eq,fmG_eq];decide +kernel
-private theorem globalCost69_1:varsKerDExact wY (W-5242874) (s-1)=29985250459077 ∧ gMoment wY (W-5242874) (s-1)=10274432210769020:=by
+private theorem globalCost69_1:varsKerDExact wY (W-5242874) (s-1)=29985250459077∧gMoment wY (W-5242874) (s-1)=10274432210769020:=by
  rw[fmE_eq,fmG_eq];decide +kernel
-private theorem globalCost69_2:varsKerDExact wY (W-5279030) (s-1)=29982460137855 ∧ gMoment wY (W-5279030) (s-1)=10273121758604180:=by
+private theorem globalCost69_2:varsKerDExact wY (W-5279030) (s-1)=29982460137855∧gMoment wY (W-5279030) (s-1)=10273121758604180:=by
  rw[fmE_eq,fmG_eq];decide +kernel
-private theorem globalCost69_3:varsKerDExact wY (W-5320968) (s-1)=29979223593674 ∧ gMoment wY (W-5320968) (s-1)=10271601741376360:=by
+private theorem globalCost69_3:varsKerDExact wY (W-5320968) (s-1)=29979223593674∧gMoment wY (W-5320968) (s-1)=10271601741376360:=by
  rw[fmE_eq,fmG_eq];decide +kernel
-private theorem globalCost69_4:varsKerDExact wY (W-5369612) (s-1)=29975469517296 ∧ gMoment wY (W-5369612) (s-1)=10269838669269200:=by
+private theorem globalCost69_4:varsKerDExact wY (W-5369612) (s-1)=29975469517296∧gMoment wY (W-5369612) (s-1)=10269838669269200:=by
  rw[fmE_eq,fmG_eq];decide +kernel
-private theorem globalCost69_5:varsKerDExact wY (W-5426036) (s-1)=29971115023308 ∧ gMoment wY (W-5426036) (s-1)=10267793615807840:=by
+private theorem globalCost69_5:varsKerDExact wY (W-5426036) (s-1)=29971115023308∧gMoment wY (W-5426036) (s-1)=10267793615807840:=by
  rw[fmE_eq,fmG_eq];decide +kernel
-private theorem globalCost69_6:varsKerDExact wY (W-5491482) (s-1)=29966070361430 ∧ gMoment wY (W-5491482) (s-1)=10265426689837060:=by
+private theorem globalCost69_6:varsKerDExact wY (W-5491482) (s-1)=29966070361430∧gMoment wY (W-5491482) (s-1)=10265426689837060:=by
  rw[fmE_eq,fmG_eq];decide +kernel
-private theorem globalCost69_7:varsKerDExact wY (W-5567394) (s-1)=29960219823590 ∧ gMoment wY (W-5567394) (s-1)=10262681969258740:=by
+private theorem globalCost69_7:varsKerDExact wY (W-5567394) (s-1)=29960219823590∧gMoment wY (W-5567394) (s-1)=10262681969258740:=by
  rw[fmE_eq,fmG_eq];decide +kernel
-private theorem globalCost69_8:varsKerDExact wY (W-5655444) (s-1)=29953433810090 ∧ gMoment wY (W-5655444) (s-1)=10259498379748240:=by
+private theorem globalCost69_8:varsKerDExact wY (W-5655444) (s-1)=29953433810090∧gMoment wY (W-5655444) (s-1)=10259498379748240:=by
  rw[fmE_eq,fmG_eq];decide +kernel
-private theorem globalCost69_9:varsKerDExact wY (W-5757572) (s-1)=29945562805130 ∧ gMoment wY (W-5757572) (s-1)=10255805777482160:=by
+private theorem globalCost69_9:varsKerDExact wY (W-5757572) (s-1)=29945562805130∧gMoment wY (W-5757572) (s-1)=10255805777482160:=by
  rw[fmE_eq,fmG_eq];decide +kernel
-private theorem localCost69_0:rankKerD m s=13905115 ∧ localMoment m s=3875864580:=
+private theorem localCost69_0:rankKerD m s=13905115∧localMoment m s=3875864580:=
  fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-private theorem localCost69_1:rankKerD (m-0) (s-1)=13855870 ∧ localMoment (m-0) (s-1)=3856280260:=
+private theorem localCost69_1:rankKerD (m-0) (s-1)=13855870∧localMoment (m-0) (s-1)=3856280260:=
  fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-private theorem localCost69_2:rankKerD (m-1) (s-1)=13752115 ∧ localMoment (m-1) (s-1)=3818674015:=
+private theorem localCost69_2:rankKerD (m-1) (s-1)=13752115∧localMoment (m-1) (s-1)=3818674015:=
  fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-private theorem localCost69_3:rankKerD (m-2) (s-1)=13648779 ∧ localMoment (m-2) (s-1)=3781318332:=
+private theorem localCost69_3:rankKerD (m-2) (s-1)=13648779∧localMoment (m-2) (s-1)=3781318332:=
  fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-private theorem localCost69_4:rankKerD (m-3) (s-1)=13545862 ∧ localMoment (m-3) (s-1)=3744212373:=
+private theorem localCost69_4:rankKerD (m-3) (s-1)=13545862∧localMoment (m-3) (s-1)=3744212373:=
  fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
 private theorem local_cofactor {q k:ℕ} (hq:q=1∨q=2) (hk:k≤3):
   localSize (m-3) (s-1) q (delay q)≤localSize (m-k) (s-1) q (delay q):=by

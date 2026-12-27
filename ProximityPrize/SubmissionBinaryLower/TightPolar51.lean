@@ -15,21 +15,21 @@ theorem general_polar_signed_three66 (x:F) {p q r V M J k:E}
   (line:M*J=q*V+p) (det:M^2*k=p^2+q*r) (me:ord x M=1)
   (jn:J≠0) (q1:1≤ ord x q) (p2s:p=0∨2≤ ord x p) (r2:r=0∨4≤ ord x r)
   (mixed:V≠0 → ord x V≤0 →
-   (p=0∨7≤2*ord x p+ord x V)∧(5≤2*ord x q+ord x V) ∧
+   (p=0∨7≤2*ord x p+ord x V)∧(5≤2*ord x q+ord x V)∧
    (r=0∨9≤2*ord x r+ord x V)) :
   4≤ ord x k+2*ord x J:=by
  have p1:p=0∨1≤ ord x p:=p2s.imp_right (by omega)
- let m := -ord x V
+ let m:=-ord x V
  have p2min:p^2=0∨4≤ ord x (p^2):=by
   by_cases z:p=0
   ·exact Or.inl (by rw[z,zero_pow (by decide:(2:ℕ)≠0)])
   rw[ord_pow x z]
-  exact Or.inr (by have p:=p2s.resolve_left z; omega)
+  exact Or.inr (by have p:=p2s.resolve_left z;omega)
  have qr2min:q*r=0∨4≤ ord x (q*r):=by
   by_cases z:r=0
   ·exact Or.inl (by rw[z,mul_zero])
   rw[ord_mul x qn z]
-  exact Or.inr (by have r:=r2.resolve_left z; omega)
+  exact Or.inr (by have r:=r2.resolve_left z;omega)
  have knn:=general_ord_add_lower x (det ▸ mul_ne_zero (pow_ne_zero _ Mn) kn) p2min qr2min
  rw[min_self,←det,ord_mul x (pow_ne_zero _ Mn) kn,ord_pow x Mn,me] at knn
  have close (h:V=0∨1≤ ord x V):1≤ ord x J:=by
@@ -37,7 +37,7 @@ theorem general_polar_signed_three66 (x:F) {p q r V M J k:E}
    by_cases z:V=0
    ·exact Or.inl (by rw[z,mul_zero])
    rw[ord_mul x qn z]
-   exact Or.inr (by have h:=h.resolve_left z; omega)
+   exact Or.inr (by have h:=h.resolve_left z;omega)
   have o:=general_ord_add_lower x (line ▸ mul_ne_zero Mn jn) qV p2s
   rw[min_self,←line,ord_mul x Mn jn,me] at o
   omega
@@ -45,7 +45,7 @@ theorem general_polar_signed_three66 (x:F) {p q r V M J k:E}
  ·have h:=close e
   omega
  have Vn:V≠0:=fun z => e (Or.inl z)
- have v0:ord x V≤0:=by by_contra! h; exact e (Or.inr (by omega))
+ have v0:ord x V≤0:=by by_contra! h;exact e (Or.inr (by omega))
  obtain ⟨pp,qq,rr⟩:=mixed Vn v0
  have vm:ord x V= -m:=by simp only[m,neg_neg]
  rw[vm] at pp qq rr
@@ -53,12 +53,12 @@ theorem general_polar_signed_three66 (x:F) {p q r V M J k:E}
   by_cases z:p=0
   ·exact Or.inl (by rw[z,zero_pow (by decide:(2:ℕ)≠0)])
   rw[ord_pow x z]
-  exact Or.inr (by have p:=pp.resolve_left z; omega)
+  exact Or.inr (by have p:=pp.resolve_left z;omega)
  have qrmin:q*r=0∨m+7≤ ord x (q*r):=by
   by_cases z:r=0
   ·exact Or.inl (by rw[z,mul_zero])
   rw[ord_mul x qn z]
-  exact Or.inr (by have r:=rr.resolve_left z; omega)
+  exact Or.inr (by have r:=rr.resolve_left z;omega)
  have kk:=general_ord_add_lower x (det ▸ mul_ne_zero (pow_ne_zero _ Mn) kn) pmin qrmin
  rw[min_self,←det,ord_mul x (pow_ne_zero _ Mn) kn,ord_pow x Mn,me] at kk
  have qV:q*V=0∨ord x q-m≤ ord x (q*V):=by
@@ -76,7 +76,7 @@ local notation "I" => BinaryIRSProfile.Index
 local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
 attribute [local irreducible] Ndom
-private theorem nz (p:K[X]) (pn:p≠0):planeMap p≠0 :=
+private theorem nz (p:K[X]) (pn:p≠0):planeMap p≠0:=
  fun z => pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
 private theorem Mn:planeMap Ndom≠0:=nz _ (fun z => by
  have h:=locator_degree
@@ -103,7 +103,7 @@ theorem native_shifted_p_order_two51 {D:KerD45Data} (i:I) (hk3:D.k i=3)
   omega
  have d:=rootMultiplicity_sub_one_le_derivative_rootMultiplicity_of_ne_zero (D.gj 2*c) x dn
  rw[rootMultiplicity_mul (mul_ne_zero D.g2_ne_zero cn),←eq,pow_two,rootMultiplicity_mul (mul_ne_zero rn rn)] at d
- exact Or.inr (by change 2≤ r_y.rootMultiplicity x; omega)
+ exact Or.inr (by change 2≤ r_y.rootMultiplicity x;omega)
 private theorem translated_q_order66 {D:KerD45Data} (i:I) (hk:D.k i=3)
   (bn:D.gj 1≠0) (q:K[X]) (qn:q≠0) (q2:q^2=(D.gj 2*D.gj 1).derivative):
   1≤q.rootMultiplicity (BinaryIRSProfile.domain i):=by
@@ -145,8 +145,8 @@ theorem native_polar_signed_site66 {D:KerD45Data} (S:KerD45Syzygy D)
  have Jn:J≠0:=(_root_.map_ne_zero ext).mpr jn
  change 4*threeSiteIndicator D x≤ord x k+2*ord x J+4*squarePolarAllowance D x
  by_cases hh:x∈threePolarNodes D
- ·have one:threeSiteIndicator D x=1:=by unfold threeSiteIndicator; simp[hh]
-  have al:0≤ squarePolarAllowance D x:=by unfold squarePolarAllowance; split<;>omega
+ ·have one:threeSiteIndicator D x=1:=by unfold threeSiteIndicator;simp[hh]
+  have al:0≤ squarePolarAllowance D x:=by unfold squarePolarAllowance;split<;>omega
   obtain ⟨i,hi3,ix'⟩:=Finset.mem_map.mp hh
   have hk3:D.k i=3:=(Finset.mem_filter.mp hi3).2
   have ix:x=jK (BinaryIRSProfile.domain i):=ix'.symm
@@ -159,18 +159,18 @@ theorem native_polar_signed_site66 {D:KerD45Data} (S:KerD45Syzygy D)
   have Pe:P₀=P+Q*ext (planeMap y):=by simp only[P₀,P,Q,map_add,map_mul]
   have Re:R₀=R+Q*(ext (planeMap y))^2:=by simp only[R₀,R,Q,map_add,map_mul,map_pow]
   obtain ⟨e₁,e₂,_⟩:=translated_sums Q P R v (ext (planeMap y))
-  have line':M*J=Q*V+P₀:=by rw[Ve,Pe,e₁]; exact line
-  have det':M^2*k=P₀^2+Q*R₀:=by rw[Pe,Re,e₂]; exact det
+  have line':M*J=Q*V+P₀:=by rw[Ve,Pe,e₁];exact line
+  have det':M^2*k=P₀^2+Q*R₀:=by rw[Pe,Re,e₂];exact det
   have P2:P₀=0∨2≤ ord x P₀:=by
    rw[ix]
    apply extended_order_at_least _ _ 2
    have d:=native_shifted_p_order_two51 i hk3 bn p q r p2 q2 r2
-   exact d.imp (by intro z; rw[z,map_zero]) (by intro z; rw[ord_algebraMap]; exact_mod_cast z)
+   exact d.imp (by intro z;rw[z,map_zero]) (by intro z;rw[ord_algebraMap];exact_mod_cast z)
   have R4:R₀=0∨4≤ ord x R₀:=by
    rw[ix]
    apply extended_order_at_least _ _ 4
    have d:=native_high_shifted_r_order_four_three i hk3 bn p q r p2 q2 r2
-   exact d.imp (by intro z; rw[z,map_zero]) (by intro z; rw[ord_algebraMap]; exact_mod_cast z)
+   exact d.imp (by intro z;rw[z,map_zero]) (by intro z;rw[ord_algebraMap];exact_mod_cast z)
   obtain ⟨_,mix⟩:=shifted_mixture_three41 S p q r qn bn p2 q2 r2 i (by omega) hk3 x ix
   have Q1:1≤ord x Q:=by
    rw[ix]
@@ -181,7 +181,7 @@ theorem native_polar_signed_site66 {D:KerD45Data} (S:KerD45Syzygy D)
   have bound:=general_polar_signed_three66 x Qn Mne kn line' det' Mo Jn Q1 P2 R4 mix
   rw[one]
   omega
- ·have none:threeSiteIndicator D x=0:=by unfold threeSiteIndicator; simp[hh]
+ ·have none:threeSiteIndicator D x=0:=by unfold threeSiteIndicator;simp[hh]
   have h:=native_polar_mass_site S p q r bn qn p2 q2 r2 cap x
   change 2*max 0 (-ord x J)≤ord x k+4*squarePolarAllowance D x at h
   omega

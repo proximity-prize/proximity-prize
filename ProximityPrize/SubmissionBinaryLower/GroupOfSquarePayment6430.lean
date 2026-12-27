@@ -11,7 +11,6 @@ import ProximityPrize.SubmissionBinaryLower.CrossMu63
 import ProximityPrize.SubmissionBinaryLower.CrossPb63
 import ProximityPrize.SubmissionBinaryLower.CrossNq63
 import ProximityPrize.SubmissionBinaryLower.CrossNr63
-
 import ProximityPrize.SubmissionBinaryLower.TightPolar51
 import ProximityPrize.SubmissionBinaryLower.SquarePlaces6430
 import ProximityPrize.SubmissionBinaryLower.SquarePure64
@@ -370,9 +369,6 @@ private theorem sum_extension (u:E) (un:u≠0) (s:Finset L) (h:support (ext u)�
   (∑ x∈s,ord x (ext u))=spatialDegree u:=by
  rw[sum_ord_eq_intDegree _ _ (Finset.subset_union_left.trans h) (Finset.subset_union_right.trans h)]
  exact spatialDegree_extend jK u un
-/-- In the square branch the determinant and the product of the
-shifted quotient with q have even order at every geometric point.
-This lets a point of odd leading order count twice in the sum. -/
 private theorem pair_order66 {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]}
   (d:NativeNonzeroSquareData s p q r)
   (kn:nativeDeterminantValue p q r≠0) (un:nativeShiftedQuotient s q r≠0)
@@ -381,7 +377,7 @@ private theorem pair_order66 {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]}
     ord x (ext (nativeShiftedQuotient s q r))+ord x (ext (planeMap q)))%2=0:=by
  have det:nativeDeterminantValue p q r=d.determinant^2:=by
   unfold nativeDeterminantValue
-  rw[d.determinant_sq,mul_comm, mul_div_cancel_right₀ _ (pow_ne_zero _ Mn)]
+  rw[d.determinant_sq,mul_comm,mul_div_cancel_right₀ _ (pow_ne_zero _ Mn)]
  have shift:nativeShiftedQuotient s q r*planeMap q=(planeMap q*d.T)^2:=by
   unfold nativeShiftedQuotient
   rw[add_comm,d.centre]
@@ -407,11 +403,6 @@ private theorem pair_order66 {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]}
 private theorem pair_round66 (u c i a:ℤ)
   (hi:0≤ i) (hc:0≤ c) (par:u%2=0) (raw:5*c+a%2≤u+5*i):
   4*c+2*(a%2)≤u+6*i:=by omega
-
-/-- At an exceptional double site each nonzero loss pays for a short leading
-root. For zero loss the pole is maximal. If the leading order were two, the
-derivative of the shifted product would have a pole, except for the boundary
-case of a simple middle Wronskian. There the polar has impossible parity. -/
 private theorem even_deep68 (x:L) {a M Q V P R:G}
   (an:a≠0) (mn:M≠0) (qn:Q≠0) (mo:ord x M=1)
   (ao:ord x a=2) (qo:1≤ord x Q)
@@ -424,7 +415,7 @@ private theorem even_deep68 (x:L) {a M Q V P R:G}
  have pos:=ad.resolve_left nz'
  have q1:ord x Q=1:=by omega
  have qv:ord x (Q*V)=0:=by rw[ord_mul x qn vn];omega
- have val:Q*V+P≠0 ∧ ord x (Q*V+P)=0:=by
+ have val:Q*V+P≠0∧ord x (Q*V+P)=0:=by
   rcases pn with pz|p1
   ·rw[pz,add_zero];exact ⟨mul_ne_zero qn vn,qv⟩
   ·by_cases hp:P=0
@@ -440,7 +431,6 @@ private theorem even_deep68 (x:L) {a M Q V P R:G}
  rw[ord_mul x mn (mul_ne_zero an (pow_ne_zero _ rn)),
     ord_mul x an (pow_ne_zero _ rn),ord_pow x rn] at zz
  omega
-
 private theorem even_cost68 (x:L) {a M Q V P R:G} {m K₀ U₀:ℤ}
   (an:a≠0) (mn:M≠0) (qn:Q≠0) (mo:ord x M=1)
   (ap:1≤ord x a) (aq:ord x a≤2*ord x Q)
@@ -462,15 +452,15 @@ private theorem even_site68 {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]}
   (p2:p ^ 2=(D.gj 2*D.gj 0).derivative)
   (q2:q ^ 2=(D.gj 2*D.gj 1).derivative) (r2:r ^ 2=(D.gj 1*D.gj 0).derivative)
   (cap:∀ i,D.k i≤3)
-  (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+  (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x:L)
   (j:I) (ix:x=jK (BinaryIRSProfile.domain j)) (hj:j∈nativeExceptionalTwoSites D):
   let k:=ext (nativeDeterminantValue p q r)
   let u:=ext (nativeShiftedQuotient s q r)
   let Q:=ext (planeMap q)
   let a:=ext (planeMap (D.gj 2))
-  4≤ord x a+2*(ord x k+ord x u+ord x Q+4*squarePolarAllowance D x-6*alphaThreeCredit D x) ∧
-   (2≤(D.gj 2).rootMultiplicity (BinaryIRSProfile.domain j) ∨
+  4≤ord x a+2*(ord x k+ord x u+ord x Q+4*squarePolarAllowance D x-6*alphaThreeCredit D x)∧
+   (2≤(D.gj 2).rootMultiplicity (BinaryIRSProfile.domain j)∨
     2≤(D.gj 1).rootMultiplicity (BinaryIRSProfile.domain j)):=by
  let a:=ext (planeMap (D.gj 2))
  let b:=ext (planeMap (D.gj 1))
@@ -498,7 +488,7 @@ private theorem even_site68 {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]}
  rw[ord_mul x ln (mul_ne_zero aN bN),lc,zero_add,ord_mul x aN bN,
   ord_mul x mN (pow_ne_zero 2 qN),ord_pow x qN] at abOrd
  change ord x a+ord x b=ord x M+2*ord x Q₀ at abOrd
- have cs:c₀=0∨c₀=1:=by unfold c₀ alphaThreeCredit; split<;>simp
+ have cs:c₀=0∨c₀=1:=by unfold c₀ alphaThreeCredit;split<;>simp
  have det:M ^ 2*k=P₀ ^ 2+Q₀*B₀:=by
   have h:(planeMap Ndom) ^ 2*nativeDeterminantValue p q r=(planeMap p) ^ 2+planeMap q*planeMap r:=by
    unfold nativeDeterminantValue
@@ -509,7 +499,7 @@ private theorem even_site68 {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]}
    unfold nativeShiftedQuotient
    rw[mul_comm ((planeMap Ndom) ^ 2),div_mul_cancel₀ _ (pow_ne_zero _ Mn)]
   simpa only [M,u,B₀,Q₀,v,map_mul,map_pow,map_add] using congrArg ext h
- have poll (p:K[X]):0≤ord x (ext (planeMap p)):=by rw[extended_polynomial_order]; positivity
+ have poll (p:K[X]):0≤ord x (ext (planeMap p)):=by rw[extended_polynomial_order];positivity
  have a0:0≤ord x a:=poll _
  have b0:0≤ord x b:=poll _
  let shiftedV (y:K):=ext (planeValue s+planeMap (C y))
@@ -527,25 +517,25 @@ private theorem even_site68 {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]}
   change jK (BinaryIRSProfile.domain i)=x at h
   have ij:=BinaryIRSProfile.domain.injective ((jK).injective (h.trans ix))
   have bad:=(Finset.mem_filter.mp mi).2
-  rw[ij] at bad; omega
+  rw[ij] at bad;omega
  let y:=D.y j
  let yy:=ext (planeMap (C y))
  have vY:shiftedV y=v+yy:=by simp only[shiftedV,v,yy,map_add]
  have pY:shiftedP y=P₀+Q₀*yy:=by simp only[shiftedP,P₀,Q₀,yy,map_add,map_mul]
  have rY:shiftedR y=B₀+Q₀*yy ^ 2:=by simp only[shiftedR,B₀,Q₀,yy,map_add,map_mul,map_pow]
  obtain ⟨e₁,e₂,e₃⟩:=translated_sums Q₀ P₀ B₀ v yy
- have dY:M ^ 2*k=(shiftedP y) ^ 2+Q₀*shiftedR y:=by rw[pY,rY,e₂]; exact det
- have uY:M ^ 2*u=shiftedR y+Q₀*(shiftedV y) ^ 2:=by rw[vY,rY,e₃]; exact quo
+ have dY:M ^ 2*k=(shiftedP y) ^ 2+Q₀*shiftedR y:=by rw[pY,rY,e₂];exact det
+ have uY:M ^ 2*u=shiftedR y+Q₀*(shiftedV y) ^ 2:=by rw[vY,rY,e₃];exact quo
  have credit:c₀=(if D.k j=3 then 1 else 0):=cr
- have c0:0 ≤ c₀:=by rw[credit]; split<;>omega
+ have c0:0 ≤ c₀:=by rw[credit];split<;>omega
  have co:=alpha_high_contact_extension s j hi (cap j) (primitive j) bn p q r qn p2 q2 r2 x ix
- have co':(shiftedP y=0∨1+2*c₀≤ord x (shiftedP y))∧2*c₀≤ord x Q₀ ∧
-   (shiftedR y=0∨2+2*c₀≤ord x (shiftedR y)) ∧
+ have co':(shiftedP y=0∨1+2*c₀≤ord x (shiftedP y))∧2*c₀≤ord x Q₀∧
+   (shiftedR y=0∨2+2*c₀≤ord x (shiftedR y))∧
    (shiftedV y≠0 → ord x (shiftedV y)≤0 →
-    (shiftedP y=0∨3+4*c₀≤2*ord x (shiftedP y)+ord x (shiftedV y)) ∧
-    1+4*c₀≤2*ord x Q₀+ord x (shiftedV y) ∧
+    (shiftedP y=0∨3+4*c₀≤2*ord x (shiftedP y)+ord x (shiftedV y))∧
+    1+4*c₀≤2*ord x Q₀+ord x (shiftedV y)∧
      (shiftedR y=0∨5+4*c₀≤2*ord x (shiftedR y)+ord x (shiftedV y))):=by
-  rw[credit]; exact co
+  rw[credit];exact co
  obtain ⟨pC,qC,rC,mix⟩:=co'
  obtain ⟨m,m0,mC,kC,uC,_,_,deep⟩:=alpha_plane_high_full (p:=shiftedP y) (q:=Q₀)
   (r:=shiftedR y) (V:=shiftedV y) (M:=M) (k:=k) (U:=u)
@@ -572,7 +562,7 @@ private theorem even_site68 {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]}
   have hh:=(rootMultiplicity_pos D.g2_ne_zero).mpr (show (D.gj 2).IsRoot (BinaryIRSProfile.domain j) from root)
   omega
  have ze:c₀=0:=by rw[credit,two];decide
- have odd:= (square_places d p0 bn qn p2 q2 r2 cap primitive x).2.1
+ have odd:=(square_places d p0 bn qn p2 q2 r2 cap primitive x).2.1
  change 5*c₀+ord x a%2≤ord x k+ord x u+ord x Q₀+5*i₀ at odd
  have par:=pair_order66 d (native_determinant_nonzero s p q r p2 q2 r2)
     (native_shifted_quotient_nonzero s p0 q r q2 r2) (nz _ qn) x
@@ -588,15 +578,15 @@ private theorem even_site68 {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]}
  exact even_cost68 x aN mN qN me ap (by linarith only[b1,me,abOrd]) pC m0 mC kC uC deep ad' line odd par
 def squareBounds53 (t n m v z exc:ℤ):Prop:=
  (∀ e₂ f₁:ℤ,0≤z→0≤e₂→e₂=exc→e₂+3*v≤272094→e₂≤78000→0≤f₁→e₂≤f₁→
- (2504*z+1778*(n+m+e₂)+596*v≤461316740+494*f₁ ∧
- 1048397763216+969466*z≤4000000*t+6383809*n+2969147*m-3544122*v+244142*f₁-242966*e₂)) ∧
+ (2504*z+1778*(n+m+e₂)+596*v≤461316740+494*f₁∧
+ 1048397763216+969466*z≤4000000*t+6383809*n+2969147*m-3544122*v+244142*f₁-242966*e₂))∧
  (∀ e₂ f₁:ℤ,0≤z→0≤e₂→e₂=exc→e₂+3*v≤272094→78000≤e₂→0≤f₁→e₂≤f₁→
- (2214*z+1588*(n+m+e₂)+408*v≤395071040+494*f₁ ∧
+ (2214*z+1588*(n+m+e₂)+408*v≤395071040+494*f₁∧
  1064408741908+819469*z≤4000000*t+6940772*n+3296889*m-3746931*v+294072*f₁-84369*e₂))
 def BetaObjective (D:KerD45Data):Prop:=
   squareBounds53 ((D.W_F:ℤ)-5242874) D.n0 D.n1 D.n3
-   (B6407ScaledShearPullback.denominator (D.gj 2)).natDegree (nativeExceptionalTwoSites D).card ∧ D.gj 1≠0 ∧
-   ∀ j∈nativeExceptionalTwoSites D, 2≤(D.gj 2).rootMultiplicity (BinaryIRSProfile.domain j) ∨
+   (B6407ScaledShearPullback.denominator (D.gj 2)).natDegree (nativeExceptionalTwoSites D).card∧D.gj 1≠0∧
+   ∀ j∈nativeExceptionalTwoSites D,2≤(D.gj 2).rootMultiplicity (BinaryIRSProfile.domain j)∨
       2≤(D.gj 1).rootMultiplicity (BinaryIRSProfile.domain j)
 set_option maxHeartbeats 4000000 in
 private theorem project (t k e l n m v z exc:ℤ) (hn:0≤ n) (hm:0≤ m) (hv:0≤ v)
@@ -618,8 +608,8 @@ private theorem upper {D:KerD45Data} (S:KerD45Syzygy D)
   (epcap:max 0 (spatialDegree (planeValue S)-wY)≤1048576)
   (k l:ℤ) (kl: -2*l≤ k)
   (kcap:k+max 0 (spatialDegree (planeValue S)-wY)+5≤2*((D.W_F:ℤ)-5242874)):
-  k+spatialDegree (planeMap q*nativeShiftedQuotient S q r)≤4*((D.W_F:ℤ)-5242874)-1048576 ∧
-  (k+spatialDegree (planeMap q*nativeShiftedQuotient S q r)≤6*((D.W_F:ℤ)-5242874)+2*l-2097152 ∨
+  k+spatialDegree (planeMap q*nativeShiftedQuotient S q r)≤4*((D.W_F:ℤ)-5242874)-1048576∧
+  (k+spatialDegree (planeMap q*nativeShiftedQuotient S q r)≤6*((D.W_F:ℤ)-5242874)+2*l-2097152∨
    spatialDegree (planeMap q*nativeShiftedQuotient S q r)≤2*((D.W_F:ℤ)-5242874)-1048576):=by
  let v:=planeValue S
  let p:=planeMap r+planeMap q*v^2
@@ -633,7 +623,7 @@ private theorem upper {D:KerD45Data} (S:KerD45Syzygy D)
   ring
  rw[de]
  have nn:(wY:ℤ)=1048575:=by decide
- have hp:spatialDegree p≤ r.natDegree ∨
+ have hp:spatialDegree p≤ r.natDegree∨
    spatialDegree p≤ q.natDegree+2*spatialDegree v:=by
   by_cases vn:v=0
   ·left
@@ -657,7 +647,7 @@ theorem nonzero_square_objective {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]}
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (cap: ∀ i,D.k i≤3)
   (zcap:(B6407ScaledShearPullback.denominator (D.gj 2)).natDegree≤D.W_F+1-5242875)
-  (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+  (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<520856):
   CrossObjective6430 D∨BetaObjective D:=by
  let a:=planeMap (D.gj 2)
@@ -723,7 +713,7 @@ theorem nonzero_square_objective {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]}
    nsmul_eq_mul,show exset.card=(nativeExceptionalTwoSites D).card from Finset.card_map _] at mass
  simp only [Finset.sum_add_distrib,Finset.sum_sub_distrib,← Finset.mul_sum,ax,ks,us,qs,three] at mass
  have enough (j:I) (hj:j∈nativeExceptionalTwoSites D):
-    2≤(D.gj 2).rootMultiplicity (BinaryIRSProfile.domain j) ∨
+    2≤(D.gj 2).rootMultiplicity (BinaryIRSProfile.domain j)∨
     2≤(D.gj 1).rootMultiplicity (BinaryIRSProfile.domain j):=
   (even_site68 d p0 bn qn p2 q2 r2 cap primitive _ j rfl hj).2
  have joint:=Finset.sum_le_sum (s:=set) (fun x _=>pair x)
@@ -863,7 +853,6 @@ theorem pure_eq72 {p:K[X]} {a:Finset I}
  ext i
  simp only [AlphaTerminalLog6430.pureFive72,B64TopBand70.pureFive72,Finset.mem_filter,d.orders,
     d.slopeFibre i,d.oddStable i 3 (Or.inl rfl),d.oddStable i 5 (Or.inr rfl),d.shift4Stable72 i]
-
 theorem one_eq71 {p:K[X]} {a:Finset I}
     (d:NativeAt f z p a):AlphaTerminalLog6430.narrowOne71 d.D=B64TopBand70.ones f:=by
  ext i
@@ -872,7 +861,6 @@ theorem one_eq71 {p:K[X]} {a:Finset I}
  by_cases na:B6407LabelFibre.exceptional f i
  ·simp [na]
  ·rw [d.slopeDegree71 i na]
-
 theorem payment_of_cross6430 (hq:q=1∨q=2) (window:ResidualWindow f)
   (gate:DerivativeGate f)
   (plane:f.WF-5242874+2*(count f.k 0+count f.k 1)≤520855)
@@ -1152,7 +1140,7 @@ theorem payment_of_cross6430 (hq:q=1∨q=2) (window:ResidualWindow f)
   have pass:=B64FlatSquare69.cross_pass q hq ((f.WF:ℤ)-5242874) (count f.k 0) (count f.k 1) (count f.k 3) (exceptionalCount f) den.natDegree (thinTwos46 f).card
    (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
    (Int.natCast_nonneg _) (by omega) (by omega) (Int.natCast_nonneg _) (by omega) (by omega) (by omega)
-   (by have hroom:=room (by omega); linarith only[hroom]) (by linarith only[cut])
+   (by have hroom:=room (by omega);linarith only[hroom]) (by linarith only[cut])
   obtain ⟨E',n,parts,cost,sub,cov,tickets,tot⟩:=
    B64FlatSquare69.payment_of_affine_H41 hq f window cap upper (by omega) den red S P Az native gap small pass
   refine ⟨E',n,parts,cost,sub,cov,tickets,tot.trans ?_⟩
@@ -1300,8 +1288,6 @@ theorem payment_of_square_beta6430 (hq:q=1∨q=2) (window:ResidualWindow f)
   exact SquareLarge67.payment_6430_of_surplus hq f window.lower (le_trans window.weightCap (by decide)) height
    den red cap (by omega) (by omega) S P Az native gap
    (SquareLarge67.surplus_of_affine hq f window.lower height cap den red paid)
-
-
 theorem payment_of_pure_beta64 (hq:q=1∨q=2) (window:ResidualWindow f)
   (plane:f.WF-5242874+2*(count f.k 0+count f.k 1)≤520855)
   (short:1000*(f.WF-5242874)+1300*(2*count f.k 0+count f.k 1)≤315865000+1197*count f.k 3)
@@ -1330,7 +1316,7 @@ theorem payment_of_pure_beta64 (hq:q=1∨q=2) (window:ResidualWindow f)
  have cov:=square_odd54 d
  rw[ex,stable] at cov
  have en:(exceptionalCount f:ℤ)+3*(count f.k 3:ℤ)≤272094:=by clear * - ev eq;omega
- have cash:(241132:ℤ)≤(selected60 f).card ∨
+ have cash:(241132:ℤ)≤(selected60 f).card∨
    (exceptionalCount f:ℤ)-den.natDegree≤(selected60 f).card:=by
   rw[selected60_card]
   clear * - cov;omega

@@ -2,8 +2,6 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfBinary6410CertsT3Part0
 set_option linter.all false
 set_option Elab.async false
 section
-/-! The scalar specialization of the Large interpolation. The height bound
-and forced-fit proof are adapted from `ScalarListHelpers6410`. -/
 namespace ProximityPrize.SubmissionBinaryLower.BLarge0X42
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params (wY)
@@ -92,8 +90,6 @@ theorem scalar_card_le_ordinate {u:I→K} {F₀:ContactPoly K}
 end ProximityPrize.SubmissionBinaryLower.BLarge0X42
 end
 section
-/-! The scalar specialization of the Large interpolation. The height bound
-and forced-fit proof are adapted from `ScalarListHelpers6410`. -/
 namespace ProximityPrize.SubmissionBinaryLower.BLarge1X42
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params (wY)
@@ -180,8 +176,6 @@ end ProximityPrize.SubmissionBinaryLower.BLarge1X42
 end
 set_option autoImplicit false
 section
-/-! The scalar specialization of the Large interpolation. The height bound
-and forced-fit proof are adapted from `ScalarListHelpers6410`. -/
 namespace ProximityPrize.SubmissionBinaryLower.BLarge2X42
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params (wY)

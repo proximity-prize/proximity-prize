@@ -6,8 +6,6 @@ import ProximityPrize.SubmissionBinaryLower.PEMoveP48
 set_option linter.all false
 set_option Elab.async false
 section ProofsAuxBill70
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 set_option maxHeartbeats 1400000
 set_option maxRecDepth 6600
@@ -24,7 +22,7 @@ theorem soloTotal70 {db dt δ R z K U y low b v a j c x S k i p L:ℤ}
  (cc:4*c≤4*z+y) (xx:4*x≤8*z+y)
  (hk:2*k=K) (hi:i≤low) (hl:L≤ -16) (db0:0≤db) (dt0:0≤dt) (del:0≤δ)
  (fee:2*S≤3*(4*z+y))
- (hj:j≤y) (band:32255≤y ∨ 320*j≤2097152+133*y)
+ (hj:j≤y) (band:32255≤y∨320*j≤2097152+133*y)
  (sumHigh:0≤alone73High.val (k-2*db-dt) (U-db-dt-δ) y (524288+z-R+db-δ) (a-alone73High.offset*dt) (524288+z)
     c b v i p (2*δ) z L x S j)
  (sumJ:0≤alone73J.val (k-2*db-dt) (U-db-dt-δ) y (524288+z-R+db-δ) (a-alone73J.offset*dt) (524288+z)
@@ -53,17 +51,13 @@ theorem soloTotal70 {db dt δ R z K U y low b v a j c x S k i p L:ℤ}
   linarith only[cc,xx,hk,hi,hl,db0,dt0,del,fee,sumJ]
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 end ProofsAuxBill70
-
 section ProofsPEMoveD48
-set_option linter.all false
-set_option Elab.async false
 section UnitPointHigh1663
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 open Point39
 set_option maxHeartbeats 24000000
 set_option maxRecDepth 7200
 set_option linter.unusedVariables false
-
 theorem Point39.validLower16_64:ValidED47 16 3 (dSpec47 3) ⟨15272,17768,10804,8839,10427,2768,803,0,0,0,39720,40000,0,3463,67⟩:=by
  constructor
  ·intro K r w e v i a H c L xT yT b z q range b0 bi so src hz hsp mod16 hw gap hn hv3 cost
@@ -95,7 +89,7 @@ theorem Point39.validLower16_64:ValidED47 16 3 (dSpec47 3) ⟨15272,17768,10804,
   ·linarith
   ·linarith
   ·linarith
-  ·rcases (show r-e≤6 ∨ 8≤r-e from by clear * - hp;omega) with gap0|gap0
+  ·rcases (show r-e≤6∨8≤r-e from by clear * - hp;omega) with gap0|gap0
    ·linarith only[gap0,hv0,vi0,vw,zax0]
    ·linarith only[b0,gap0,hL,hc,hi,hv0,so,vw2,zax0,zax1]
  ·intro K r w G e v i a H c L xT yT b z q range b0 bi so src sv hz evenH hG hw hcase parity hfar hY
@@ -186,12 +180,12 @@ theorem Point39.validLower16_64:ValidED47 16 3 (dSpec47 3) ⟨15272,17768,10804,
    rcases ht with ⟨wax0,wax1,wax2,wax3⟩|⟨wax0,wax1,wax2⟩|⟨wax0,wax1,wax2⟩|⟨wax0,wax1⟩|⟨wax0,wax1,wax2,wax3⟩|⟨wax0,wax1,wax2⟩|⟨wax0,wax1,wax2,_⟩|⟨wax0,wax1⟩
    ·linarith
    ·linarith
-   ·rcases (show w≤16 ∨ 17≤w from by omega) with gap0|gap0;linarith only[g0x0,gap0,ha,hw,hwr];linarith only[b0,g0x0,gap0,hc,he1u,hv0,hvi,so,wax0,wax1,wax2]
+   ·rcases (show w≤16∨17≤w from by omega) with gap0|gap0;linarith only[g0x0,gap0,ha,hw,hwr];linarith only[b0,g0x0,gap0,hc,he1u,hv0,hvi,so,wax0,wax1,wax2]
    ·rcases splitGap53 hp (by decide) (6) with d0x0|d0x0
     ·linarith
     ·rcases step53 K (8) with d1x0|d1x0
      ·linarith
-     ·rcases (show w≤17 ∨ 18≤w from by omega) with gap0|gap0;linarith only[b0,ext,g0x0,gap0,hL,ha,hc,hi,hwr,ie,wax0,wax1];linarith only[b0,d1x0,ext,g0x0,gap0,hL,hc,hi,hwr,so,wax0,wax1]
+     ·rcases (show w≤17∨18≤w from by omega) with gap0|gap0;linarith only[b0,ext,g0x0,gap0,hL,ha,hc,hi,hwr,ie,wax0,wax1];linarith only[b0,d1x0,ext,g0x0,gap0,hL,hc,hi,hwr,so,wax0,wax1]
    ·rcases splitGap53 hp (by decide) (5) with d0x0|d0x0
     ·linarith
     ·rcases step53 i (0) with d1x0|d1x0
@@ -217,7 +211,7 @@ theorem Point39.validLower16_64:ValidED47 16 3 (dSpec47 3) ⟨15272,17768,10804,
    ·linarith
    ·rcases h7 g0x0 wax0 with ⟨eq7,y7⟩|ge8
     ·rcases vcase with d0x0|⟨d0x0,d0x1,d0x2,d0x3⟩
-     ·rcases (show w≤21 ∨ 22≤w from by omega) with gap0|gap0;linarith only[d0x0,g0x0,gap0,hL,ha,hc,he1u,hi,hwr,wax0,y7];linarith only[d0x0,g0x0,gap0,hL,hc,he0,hi,hwr,hy3,wax0,y7]
+     ·rcases (show w≤21∨22≤w from by omega) with gap0|gap0;linarith only[d0x0,g0x0,gap0,hL,ha,hc,he1u,hi,hwr,wax0,y7];linarith only[d0x0,g0x0,gap0,hL,hc,he0,hi,hwr,hy3,wax0,y7]
      ·linarith
     ·linarith
   ·have y:=hmt (by omega)
@@ -232,7 +226,6 @@ theorem Point39.validLower16_64:ValidED47 16 3 (dSpec47 3) ⟨15272,17768,10804,
   ·have y:=hmt (by omega)
    simp only[dSpec47] at y
    linarith
-
 theorem Point39.validUpper16_64:ValidED47 16 3 (dSpec47 3) ⟨35617,43779,23175,21120,79396,1570,2109,0,0,0,95461,100000,0,0,151⟩:=by
  constructor
  ·intro K r w e v i a H c L xT yT b z q range b0 bi so src hz hsp mod16 hw gap hn hv3 cost
@@ -262,11 +255,11 @@ theorem Point39.validUpper16_64:ValidED47 16 3 (dSpec47 3) ⟨35617,43779,23175,
   ·linarith
   ·linarith
   ·linarith
-  ·rcases (show r-e≤2 ∨ 4≤r-e from by clear * - hp;omega) with gap0|gap0
+  ·rcases (show r-e≤2∨4≤r-e from by clear * - hp;omega) with gap0|gap0
    ·linarith only[gap0,hv0,vi0,vw,zax0]
    ·linarith only[b0,gap0,hL,hc,he1u,hi,so,vi0,zax0,zax2]
   ·linarith
-  ·rcases (show r-e≤6 ∨ 8≤r-e from by clear * - hp;omega) with gap0|gap0
+  ·rcases (show r-e≤6∨8≤r-e from by clear * - hp;omega) with gap0|gap0
    ·linarith only[gap0,hv0,vi0,vw,zax0]
    ·linarith only[b0,gap0,hL,hc,he1u,hi,so,vi0,vw2,zax1]
  ·intro K r w G e v i a H c L xT yT b z q range b0 bi so src sv hz evenH hG hw hcase parity hfar hY
@@ -328,10 +321,10 @@ theorem Point39.validUpper16_64:ValidED47 16 3 (dSpec47 3) ⟨35617,43779,23175,
    ·rcases nu with d0x0|d0x0
     ·linarith
     ·linarith
-   ·rcases (show v≤0 ∨ 1≤v from by omega) with gap0|gap0
-    ·rcases (show w≤0 ∨ 1≤w from by omega) with gap1|gap1;linarith only[g0x0,gap0,gap1,hc,hi,hkw,hre,wax0,wax2];rcases (show i≤0 ∨ 1≤ i from by omega) with gap2|gap2;rcases (show r≤1 ∨ 2≤r from by omega) with gap3|gap3;linarith only[gap1,gap2,gap3,hs3,hv0];linarith only[b0,g0x0,gap0,gap3,hc,he1u,hi,hs3,so,wax0,wax2];linarith only[b0,g0x0,gap0,gap2,hc,he1u,hir,hs3,so,wax0,wax2]
+   ·rcases (show v≤0∨1≤v from by omega) with gap0|gap0
+    ·rcases (show w≤0∨1≤w from by omega) with gap1|gap1;linarith only[g0x0,gap0,gap1,hc,hi,hkw,hre,wax0,wax2];rcases (show i≤0∨1≤ i from by omega) with gap2|gap2;rcases (show r≤1∨2≤r from by omega) with gap3|gap3;linarith only[gap1,gap2,gap3,hs3,hv0];linarith only[b0,g0x0,gap0,gap3,hc,he1u,hi,hs3,so,wax0,wax2];linarith only[b0,g0x0,gap0,gap2,hc,he1u,hir,hs3,so,wax0,wax2]
     ·obtain ⟨va64,vw64,vr64⟩:=hv1 (by clear * - hi hvi gap0;omega)
-     rcases (show r-e≤0 ∨ 2≤r-e from by clear * - hp;omega) with gap1|gap1
+     rcases (show r-e≤0∨2≤r-e from by clear * - hp;omega) with gap1|gap1
      ·linarith only[gap0,gap1,he1u,hrv]
      ·linarith only[b0,g0x0,gap1,hc,he1u,hi,hs3,ie,so,wax0,wax2]
   ·have y:=rest (by omega)
@@ -401,8 +394,8 @@ theorem Point39.validUpper16_64:ValidED47 16 3 (dSpec47 3) ⟨35617,43779,23175,
    rcases hmt2 g0x0 with mCase|⟨mCase,mZero⟩|mCase
    ·linarith only[b0,ext,g0x0,g0x1,hL,he1u,hv0,hvi,hwr,mCase,so,y]
    ·linarith only[b0,ext,g0x0,g0x1,he1u,hv0,hvi,hwr,mCase,mZero,so,y]
-   ·rcases (show v≤0 ∨ 1≤v from by omega) with gap0|gap0
-    ·rcases (show r-e≤20 ∨ 22≤r-e from by clear * - hp;omega) with gap1|gap1
+   ·rcases (show v≤0∨1≤v from by omega) with gap0|gap0
+    ·rcases (show r-e≤20∨22≤r-e from by clear * - hp;omega) with gap1|gap1
      ·linarith only[g0x0,g0x1,gap1,h2r,hL,ha,he1u,hv0,hy,mCase,y]
      ·linarith only[g0x0,g0x1,gap0,gap1,h5,hL,he1u,hi,mCase,y]
     ·obtain ⟨va64,vw64,vr64⟩:=hv1 (by clear * - hi hvi gap0;omega)
@@ -411,22 +404,21 @@ theorem Point39.validUpper16_64:ValidED47 16 3 (dSpec47 3) ⟨35617,43779,23175,
    simp only[dSpec47] at y
    rcases hmt3 g0x0 with ⟨d0x0,_⟩|⟨d0x0,d0x1,d0x2⟩|d0x0
    ·linarith
-   ·rcases (show r-e≤30 ∨ 32≤r-e from by clear * - hp;omega) with gap0|gap0
+   ·rcases (show r-e≤30∨32≤r-e from by clear * - hp;omega) with gap0|gap0
     ·linarith only[g0x0,gap0,ha,he1u,hv0,hvi,hy3]
-    ·rcases (show v≤0 ∨ 1≤v from by omega) with gap1|gap1
-     ·rcases (show w≤64 ∨ 65≤w from by omega) with gap2|gap2;linarith only[d0x0,d0x1,g0x0,g0x1,gap0,gap1,gap2,hi,y];linarith only[b0,d0x0,d0x1,g0x0,g0x1,gap0,gap2,he1u,hv0,so,y]
+    ·rcases (show v≤0∨1≤v from by omega) with gap1|gap1
+     ·rcases (show w≤64∨65≤w from by omega) with gap2|gap2;linarith only[d0x0,d0x1,g0x0,g0x1,gap0,gap1,gap2,hi,y];linarith only[b0,d0x0,d0x1,g0x0,g0x1,gap0,gap2,he1u,hv0,so,y]
      ·obtain ⟨va64,vw64,vr64⟩:=hv1 (by clear * - hi hvi gap1;omega)
       linarith only[d0x0,d0x1,g0x0,g0x1,gap1,he1u,hi,hwr,hy,va64,y]
    ·linarith
   ·have y:=hmt (by omega)
    simp only[dSpec47] at y
-   rcases (show v≤0 ∨ 1≤v from by omega) with gap0|gap0
+   rcases (show v≤0∨1≤v from by omega) with gap0|gap0
    ·linarith only[b0,ext,g0x0,g0x1,gap0,hL,ha,he1u,hi,hwr,hy3,y]
    ·obtain ⟨va64,vw64,vr64⟩:=hv1 (by clear * - hi hvi gap0;omega)
     linarith only[b0,g0x0,g0x1,gap0,h2r,hL,he1u,hi,hy,so,va64,y]
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 end UnitPointHigh1663
-
 section UnitPEMoveD48
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 set_option maxHeartbeats 3500000
@@ -475,9 +467,9 @@ theorem MoveAt48.applyD48 {db dt:ℤ} {kind:TerminalSiteKind} {n:TerminalPointNu
   (G=0→b= -1 → -1≤ h) →
   Blend47 a0 (G/H) n.secondDenominator b 0 S →
   (0<G→0<n.leading+2*G-w-r→0<G+n.firstDenominator-n.crossPolynomial →
-   b=0∧∃ ν:ℤ,0<ν ∧
-    4*min (n.leading+2*G-w-r) (G+n.firstDenominator-n.crossPolynomial)≤H*ν ∧
-    H*(ν-ν % 2)≤Λ∧ν-2≤h∧(4≤ν→3≤h) ∧
+   b=0∧∃ ν:ℤ,0<ν∧
+    4*min (n.leading+2*G-w-r) (G+n.firstDenominator-n.crossPolynomial)≤H*ν∧
+    H*(ν-ν % 2)≤Λ∧ν-2≤h∧(4≤ν→3≤h)∧
     Blend47 a0 (G/H) n.secondDenominator b ν S) →
   ∀ρ:ℤ,0≤ρ→8*(K-2*db-dt)-4*(w+db)-34-31*δ≤ρ →
   5*(8*(K-2*db-dt)-4*(w+db)-34-31*δ)-40*(r-db-dt)+

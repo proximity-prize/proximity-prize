@@ -11,10 +11,6 @@ open scoped Classical BigOperators
 local notation (priority:=high) "X" => Polynomial.X
 variable {L:Type} [Field L] [CharP L 2] [Infinite L]
 variable {I:Type} {P Q:I→ L[X]} {p:I→ℕ} {x:L} {f h H:L[X][X]}
-
-/-- If the fifth order condition fails, avoid the finitely many tangent
-directions on the exceptional divisor. The resulting section detects the
-order of the original polynomial. -/
 theorem slopeExact64 (bad:¬OrdinaryOrder (f.comp (C (C x)+X)) 5):
  ∃T:L[X],T.eval 0=x∧¬X^5∣f.eval T:=by
  let B:=f.comp (C (C x)+X)
@@ -42,7 +38,6 @@ theorem slopeExact64 (bad:¬OrdinaryOrder (f.comp (C (C x)+X)) 5):
  rw[pow_succ,mul_dvd_mul_iff_left (pow_ne_zero _ X_ne_zero),X_dvd_iff,
     coeff_zero_eq_eval_zero,eval_residue,eval_C] at v
  exact vu v
-
 theorem exactTrial64 (fd:f.natDegree≤5) (hd:H.natDegree=4)
  (hit:∀i,p i=if (P i).eval 0=x*(Q i).eval 0 then 1 else 0)
  (fac:h=C (X^1)*H)

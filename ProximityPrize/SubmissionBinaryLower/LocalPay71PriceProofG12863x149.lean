@@ -10,146 +10,148 @@ namespace ProximityPrize.SubmissionBinaryLower.GPayG128Jet73psizx149a0n0L
 open GCell73
 set_option maxHeartbeats 40000000
 set_option maxRecDepth 8000
-def w0:Int:=1086136200
-def w1:Int:=44544581
-def w2:Int:=1134508752
-def w3:Int:=3258408600
-def w4:Int:=2764380800
-def w5:Int:=133633743
-def w6:Int:=3403526256
-def w7:Int:=27449541882
-def w8:Int:=66497263616
-def w9:Int:=1696431744
-def wa:Int:=82348625646
-def wb:Int:=21965371200
-def wc:Int:=7321790400
-def wd:Int:=13194248192
-def we:Int:=8883835904
-def wf:Int:=565477248
-def wg:Int:=-4857805793
-def wh:Int:=2827386240
-def wi:Int:=21511497600
-def wj:Int:=282738624
-def wk:Int:=3793950080
-def wl:Int:=4901105792
-def wm:Int:=9372273024
-def wn:Int:=8293142400
-def wo:Int:=1562045504
-def wp:Int:=3124091008
-def wq:Int:=30736494208
-def wr:Int:=137247709410
-def ws:Int:=5430681000
-def wt:Int:=222722905
-def wu:Int:=5672543760
-def wv:Int:=91820214409
-def ww:Int:=13724770941
-def wx:Int:=2023461748
-def wy:Int:=44156168192
-def wz:Int:=400901229
-def wA:Int:=8482158720
-def wB:Int:=35852496000
-def wC:Int:=30334264192
-def wD:Int:=36608952000
-def wE:Int:=64370672527
-def wF:Int:=33248631808
-def wG:Int:=18849020672
-def wH:Int:=4686136512
-def wI:Int:=6458126848
-def wJ:Int:=68080295424
-def wK:Int:=15620455040
-def wL:Int:=21676406912
-def wM:Int:=19791703680
-def wN:Int:=41174312823
-def wO:Int:=11925986331
-def wP:Int:=-66497263616
-def wQ:Int:=576440379522
-def wR:Int:=84790295296
-def wS:Int:=935436201
-def wT:Int:=23824683792
-def wU:Int:=14755557888
-def wV:Int:=177707347200
-def wW:Int:=68521295488
-def wX:Int:=36338697984
-def wY:Int:=40155199625
-def wZ:Int:=65075945344
-def w00:Int:=26651507712
-def w01:Int:=129152815488
-def w02:Int:=6807052512
-def w03:Int:=24879427200
-def w04:Int:=9775225800
-def w05:Int:=10210578768
-def w06:Int:=4241079360
-def w07:Int:=848215872
-def w08:Int:=4857805793
-def w09:Int:=52459840384
-def w0a:Int:=110653431808
-def w0b:Int:=15505762816
-def w0c:Int:=19979975168
-def w0d:Int:=1427659264
-def w0e:Int:=143111835972
-def w0f:Int:=81065673344
-def w0g:Int:=132468504576
-def w0h:Int:=183871335808
-def w0i:Int:=411743128230
-def w0j:Int:=91002792576
-def w0k:Int:=26491814656
-def w0l:Int:=230732700928
-def w0m:Int:=109826856000
-def w0n:Int:=668168715
-def w0o:Int:=17017631280
-def w0p:Int:=17767671808
-def w0q:Int:=1344856576
-def w0r:Int:=8666646976
-def w0s:Int:=1884924160
-def w0t:Int:=20733944832
-def w0u:Int:=2529940704
-def w0v:Int:=145505362880
-def w0w:Int:=32499295808
-def w0x:Int:=12586917696
-def w0y:Int:=192146793174
-def w0z:Int:=19350665600
-def w0A:Int:=184354818624
-def w0B:Int:=1428400032
-def w0C:Int:=146748241920
-def w0D:Int:=7602953400
-def w0E:Int:=7941561264
-def w0F:Int:=9406194208
-def w0G:Int:=1044716608
-def w0H:Int:=3161374049
-def w0I:Int:=5082980215
-def w0J:Int:=77265645431
-def w0K:Int:=2544647616
-def w0L:Int:=14058409536
-def w0M:Int:=79954523136
-def w0N:Int:=271427090688
-def w0O:Int:=23055576099
-def w0P:Int:=49872947712
-def w0Q:Int:=2111419383
-abbrev C0:List FQ.C:=[⟨[r24,r1o],[1,1]⟩,⟨[rbC,rv3],[1,1]⟩,⟨[rA6,rv3],[1,1]⟩,⟨[rbC,r2],[1,1]⟩]
+private abbrev _I:=Int
+def w0:_I:=1086136200
+def w1:_I:=44544581
+def w2:_I:=1134508752
+def w3:_I:=3258408600
+def w4:_I:=2764380800
+def w5:_I:=133633743
+def w6:_I:=3403526256
+def w7:_I:=27449541882
+def w8:_I:=66497263616
+def w9:_I:=1696431744
+def wa:_I:=82348625646
+def wb:_I:=21965371200
+def wc:_I:=7321790400
+def wd:_I:=13194248192
+def we:_I:=8883835904
+def wf:_I:=565477248
+def wg:_I:=-4857805793
+def wh:_I:=2827386240
+def wi:_I:=21511497600
+def wj:_I:=282738624
+def wk:_I:=3793950080
+def wl:_I:=4901105792
+def wm:_I:=9372273024
+def wn:_I:=8293142400
+def wo:_I:=1562045504
+def wp:_I:=3124091008
+def wq:_I:=30736494208
+def wr:_I:=137247709410
+def ws:_I:=5430681000
+def wt:_I:=222722905
+def wu:_I:=5672543760
+def wv:_I:=91820214409
+def ww:_I:=13724770941
+def wx:_I:=2023461748
+def wy:_I:=44156168192
+def wz:_I:=400901229
+def wA:_I:=8482158720
+def wB:_I:=35852496000
+def wC:_I:=30334264192
+def wD:_I:=36608952000
+def wE:_I:=64370672527
+def wF:_I:=33248631808
+def wG:_I:=18849020672
+def wH:_I:=4686136512
+def wI:_I:=6458126848
+def wJ:_I:=68080295424
+def wK:_I:=15620455040
+def wL:_I:=21676406912
+def wM:_I:=19791703680
+def wN:_I:=41174312823
+def wO:_I:=11925986331
+def wP:_I:=-66497263616
+def wQ:_I:=576440379522
+def wR:_I:=84790295296
+def wS:_I:=935436201
+def wT:_I:=23824683792
+def wU:_I:=14755557888
+def wV:_I:=177707347200
+def wW:_I:=68521295488
+def wX:_I:=36338697984
+def wY:_I:=40155199625
+def wZ:_I:=65075945344
+def w00:_I:=26651507712
+def w01:_I:=129152815488
+def w02:_I:=6807052512
+def w03:_I:=24879427200
+def w04:_I:=9775225800
+def w05:_I:=10210578768
+def w06:_I:=4241079360
+def w07:_I:=848215872
+def w08:_I:=4857805793
+def w09:_I:=52459840384
+def w0a:_I:=110653431808
+def w0b:_I:=15505762816
+def w0c:_I:=19979975168
+def w0d:_I:=1427659264
+def w0e:_I:=143111835972
+def w0f:_I:=81065673344
+def w0g:_I:=132468504576
+def w0h:_I:=183871335808
+def w0i:_I:=411743128230
+def w0j:_I:=91002792576
+def w0k:_I:=26491814656
+def w0l:_I:=230732700928
+def w0m:_I:=109826856000
+def w0n:_I:=668168715
+def w0o:_I:=17017631280
+def w0p:_I:=17767671808
+def w0q:_I:=1344856576
+def w0r:_I:=8666646976
+def w0s:_I:=1884924160
+def w0t:_I:=20733944832
+def w0u:_I:=2529940704
+def w0v:_I:=145505362880
+def w0w:_I:=32499295808
+def w0x:_I:=12586917696
+def w0y:_I:=192146793174
+def w0z:_I:=19350665600
+def w0A:_I:=184354818624
+def w0B:_I:=1428400032
+def w0C:_I:=146748241920
+def w0D:_I:=7602953400
+def w0E:_I:=7941561264
+def w0F:_I:=9406194208
+def w0G:_I:=1044716608
+def w0H:_I:=3161374049
+def w0I:_I:=5082980215
+def w0J:_I:=77265645431
+def w0K:_I:=2544647616
+def w0L:_I:=14058409536
+def w0M:_I:=79954523136
+def w0N:_I:=271427090688
+def w0O:_I:=23055576099
+def w0P:_I:=49872947712
+def w0Q:_I:=2111419383
+private abbrev _L:=List FQ.C
+abbrev C0:_L:=[⟨[r24,r1o],[1,1]⟩,⟨[rbC,rv3],[1,1]⟩,⟨[rA6,rv3],[1,1]⟩,⟨[rbC,r2],[1,1]⟩]
 theorem Q5:WidePrice73.allOkay73 1 C0=true:=by decide +kernel
-abbrev C1:List FQ.C:=[⟨[r5L,r5M],[1,1]⟩,⟨[r5U,r5V],[1,1]⟩,⟨[r0s,r4V],[1,-1]⟩,⟨[r0s,r5Z],[1,1]⟩,⟨[r6S,r0s],[-1,1]⟩,⟨[r6S,r4V],[1,-1]⟩,⟨[r6S,r5Z],[1,1]⟩,⟨[r0s,r8J],[1,1]⟩,⟨[r5S,r8J],[1,1]⟩,⟨[r0s,r6T],[1,1]⟩,⟨[r5S,r6T],[1,1]⟩,⟨[r4V,r6T],[1,1]⟩,⟨[r0s,r6U],[1,1]⟩,⟨[r5S,r6U],[1,1]⟩,⟨[r4V,r6U],[1,1]⟩]
+abbrev C1:_L:=[⟨[r5L,r5M],[1,1]⟩,⟨[r5U,r5V],[1,1]⟩,⟨[r0s,r4V],[1,-1]⟩,⟨[r0s,r5Z],[1,1]⟩,⟨[r6S,r0s],[-1,1]⟩,⟨[r6S,r4V],[1,-1]⟩,⟨[r6S,r5Z],[1,1]⟩,⟨[r0s,r8J],[1,1]⟩,⟨[r5S,r8J],[1,1]⟩,⟨[r0s,r6T],[1,1]⟩,⟨[r5S,r6T],[1,1]⟩,⟨[r4V,r6T],[1,1]⟩,⟨[r0s,r6U],[1,1]⟩,⟨[r5S,r6U],[1,1]⟩,⟨[r4V,r6U],[1,1]⟩]
 theorem Q0:WidePrice73.allOkay73 3 C1=true:=by decide +kernel
-abbrev C2:List FQ.C:=[⟨[r2,r6u,r6v,r43,r3B,r47],[1,1,1,2,-3,1]⟩,⟨[r8e,rq5,rU,r54,rc1,r7,rq6],[8,2,3,19,3,6,12]⟩,⟨[rba,rbb,r7,r54,r5q,r3B],[1,1,1,2,-3,1]⟩]
+abbrev C2:_L:=[⟨[r2,r6u,r6v,r43,r3B,r47],[1,1,1,2,-3,1]⟩,⟨[r8e,rq5,rU,r54,rc1,r7,rq6],[8,2,3,19,3,6,12]⟩,⟨[rba,rbb,r7,r54,r5q,r3B],[1,1,1,2,-3,1]⟩]
 theorem Qb:WidePrice73.allOkay73 6 C2=true:=by decide +kernel
-abbrev C3:List FQ.C:=[⟨[r93,r1r,rby,rbz,r3,r2O,rbA,rbB,reT],[4,1,1,1,2,51,43,2,-1]⟩,⟨[r2m,r5e,r3,r5x,r5w,r7,r2,r27,rdC],[2,4,1,1,1,2,51,43,-1]⟩,⟨[r2m,r5e,r3,r5x,r5w,r7,r2,r27,rdD],[2,4,1,1,1,2,51,43,1]⟩,⟨[r5D,r5t,r8,r48,r3,r5E,r1r,rdE,r7f],[5,-1,2,6,14,2,1,1,2]⟩,⟨[r2,ra,r6g,rdF,r3,r6o,r6w,r6x,rbE],[14,1,6,1,2,5,2,-1,2]⟩,⟨[rkX,r4D,r48,r3,r1r,rkY,r2O,r7f,rkZ],[20,-4,24,56,4,8,8,8,-1]⟩]
+abbrev C3:_L:=[⟨[r93,r1r,rby,rbz,r3,r2O,rbA,rbB,reT],[4,1,1,1,2,51,43,2,-1]⟩,⟨[r2m,r5e,r3,r5x,r5w,r7,r2,r27,rdC],[2,4,1,1,1,2,51,43,-1]⟩,⟨[r2m,r5e,r3,r5x,r5w,r7,r2,r27,rdD],[2,4,1,1,1,2,51,43,1]⟩,⟨[r5D,r5t,r8,r48,r3,r5E,r1r,rdE,r7f],[5,-1,2,6,14,2,1,1,2]⟩,⟨[r2,ra,r6g,rdF,r3,r6o,r6w,r6x,rbE],[14,1,6,1,2,5,2,-1,2]⟩,⟨[rkX,r4D,r48,r3,r1r,rkY,r2O,r7f,rkZ],[20,-4,24,56,4,8,8,8,-1]⟩]
 theorem Q8:WidePrice73.allOkay73 8 C3=true:=by decide +kernel
-abbrev C4:List FQ.C:=[⟨[r1o,r4D,rnD,r1,r1r,r3,r0d,r7f,rnE,rnF],[8,-6,2,8,4,4,8,12,10,1]⟩,⟨[r5m,rck,reg,r7q,rfX,r3,rfY,r9z,ra,rfZ],[2,-2,2,4,2,2,2,4,8,1]⟩,⟨[r9N,rey,rez,ra3,rA7,r1,rA8,r43,riJ,rA9],[1,25,42,15,2,42,50,20,5,10]⟩]
+abbrev C4:_L:=[⟨[r1o,r4D,rnD,r1,r1r,r3,r0d,r7f,rnE,rnF],[8,-6,2,8,4,4,8,12,10,1]⟩,⟨[r5m,rck,reg,r7q,rfX,r3,rfY,r9z,ra,rfZ],[2,-2,2,4,2,2,2,4,8,1]⟩,⟨[r9N,rey,rez,ra3,rA7,r1,rA8,r43,riJ,rA9],[1,25,42,15,2,42,50,20,5,10]⟩]
 theorem Qc:WidePrice73.allOkay73 9 C4=true:=by decide +kernel
-abbrev C5:List FQ.C:=[⟨[r5v,r0F,rx,r6,rc,r1,rl,r2,r5,r0,r7,rP,ro,rh],[1,-8121678212,we,wd,we,w7,w4,24151131008,wf,wc,6023748992,w0,w1,w2]⟩,⟨[r5v,r0F,rx,r6,rc,r1,rl,r2,r5,r0,r7,rP,ro,r6V],[1,-8121678212,we,wd,we,w7,w4,24151131008,wf,wc,6023748992,w0,w1,w2]⟩,⟨[r5v,ru,rk,rc,r1,rl,r6,r7,r0d,rM,rda,r1J,r3g,r6V,rz],[1,16374738432,16374738432,wI,w7,w4,8129054720,7416682368,1517382272,2797972416,188492416,w0,w1,w2,-3915343713]⟩,⟨[r5v,rj,rk,r0n,r1,rl,r2,r0J,r5,r0b,rM,r1J,r9n,rq7,r5I],[1,12969815168,17992104832,w0p,w7,w4,24375564032,10070157184,wf,wp,wc,w0,w1,w2,5576426704]⟩,⟨[r5v,rk,r0n,r1,rl,r2,r0J,r5,r0b,rM,rj,r1J,r9n,r6V,r5I],[1,17992104832,w0p,w7,w4,24375564032,10070157184,wf,wp,wc,12969815168,w0,w1,w2,5576426704]⟩,⟨[r5v,rj,rk,r0n,r1,rl,r2,r0J,r5,r0b,rM,r1J,r9n,rbR,r8g],[1,12969815168,17992104832,w0p,w7,w4,24375564032,10070157184,wf,wp,wc,w0,w1,w2,4441917952]⟩]
+abbrev C5:_L:=[⟨[r5v,r0F,rx,r6,rc,r1,rl,r2,r5,r0,r7,rP,ro,rh],[1,-8121678212,we,wd,we,w7,w4,24151131008,wf,wc,6023748992,w0,w1,w2]⟩,⟨[r5v,r0F,rx,r6,rc,r1,rl,r2,r5,r0,r7,rP,ro,r6V],[1,-8121678212,we,wd,we,w7,w4,24151131008,wf,wc,6023748992,w0,w1,w2]⟩,⟨[r5v,ru,rk,rc,r1,rl,r6,r7,r0d,rM,rda,r1J,r3g,r6V,rz],[1,16374738432,16374738432,wI,w7,w4,8129054720,7416682368,1517382272,2797972416,188492416,w0,w1,w2,-3915343713]⟩,⟨[r5v,rj,rk,r0n,r1,rl,r2,r0J,r5,r0b,rM,r1J,r9n,rq7,r5I],[1,12969815168,17992104832,w0p,w7,w4,24375564032,10070157184,wf,wp,wc,w0,w1,w2,5576426704]⟩,⟨[r5v,rk,r0n,r1,rl,r2,r0J,r5,r0b,rM,rj,r1J,r9n,r6V,r5I],[1,17992104832,w0p,w7,w4,24375564032,10070157184,wf,wp,wc,12969815168,w0,w1,w2,5576426704]⟩,⟨[r5v,rj,rk,r0n,r1,rl,r2,r0J,r5,r0b,rM,r1J,r9n,rbR,r8g],[1,12969815168,17992104832,w0p,w7,w4,24375564032,10070157184,wf,wp,wc,w0,w1,w2,4441917952]⟩]
 theorem Q7:WidePrice73.allOkay73 14 C5=true:=by decide +kernel
-abbrev C6:List FQ.C:=[⟨[r5v,rje,ru,r7,rv4,r8,r1,rl,r6,re,rAa,rc,r1J,r3g,r3k,rz],[3,1220298400,39600879072,79457256480,6577625344,19597749024,wa,wn,65758118944,21238244768,476133344,20550015712,w3,w5,w6,-19246509347]⟩,⟨[r5v,rje,ru,rk,rv4,r8,r1,rl,r6,r7,rjf,r1J,r3g,r3k,rc,rz],[9,3660895200,194896838464,75141934560,25446476160,47366046816,247045876938,w03,121180155584,97610567200,476133344,w04,wz,w05,61650047136,-59644061417]⟩,⟨[r5v,rjf,r8D,rk,rc,rg,r1,rl,rqf,r0,rx,r1J,r3g,r3k,r2,rz],[1,188492416,wL,17906558592,10112930304,2458188800,w7,w4,24503793152,wc,1999969024,w0,w1,w2,16045736192,-10041292001]⟩,⟨[r5v,rqg,r6,r7,r8,r1,rl,ru,r2,r0T,rM,r1J,r3g,r3k,r8D,rz],[1,wj,29548226880,15309262080,wI,w7,w4,610338752,wk,wo,we,w0,w1,w2,wh,wg]⟩,⟨[r5v,r8D,r0T,r8,r3,r1,rl,r2,rqh,r6,r7,rM,r1J,r3g,r3k,rz],[1,wh,wo,wI,13333576832,w7,w4,wk,wj,30158565632,16529939584,we,w0,w1,w2,wg]⟩,⟨[r5v,r8D,rnN,r8,r6,r2,r1,rl,r0T,rx,rc,rM,r1J,r3g,r3k,rz],[1,wh,wj,wA,wG,wk,w7,w4,w0q,3413551680,217188928,w0r,w0,w1,w2,wg]⟩,⟨[r5v,rnO,rnP,rF,r2,r1,rl,rc,r6,r7,rM,r1J,r3g,r3k,r8,rz],[125,14895622336,20446705664,166532499840,605623706880,3431192735250,345547600000,195255688000,2578170917120,780300810240,915223800000,135767025000,5568072625,141813594000,1283704175040,-607225724125]⟩,⟨[r5v,rnQ,r6,r0T,rx,r2,r1,rl,r8D,rc,rM,r1J,r3g,r3k,r8,rz],[1,47123104,wG,w0q,2471089600,wk,w7,w4,w0s,217188928,w0r,w0,w1,w2,9424620800,wg]⟩,⟨[r5v,rnR,r6,r2,r8D,r3,r1,rl,r7,rc,rM,r1J,r3g,r3k,r8,rz],[1,23561552,w0t,wk,942462080,758691136,w7,w4,6459561472,wo,wc,w0,w1,w2,10550853824,wg]⟩,⟨[r5v,rnS,r6,r0T,r7,r2,r1,rl,r8,rqh,rM,r1J,r3g,r3k,r3,rz],[1,wh,30158565632,wo,16529939584,6621336320,w7,w4,wI,wj,we,w0,w1,w2,13333576832,wg]⟩,⟨[r5v,rnS,rnN,r2,r7,r8,r1,rl,r0,rc,rM,r1J,r3g,r3k,r6,rz],[1,wh,wj,6621336320,6827103360,wA,w7,w4,2068695104,3630740608,5253095296,w0,w1,w2,wG,wg]⟩,⟨[r5v,rnO,rnP,r2,r8,r1,rl,rc,rF,r7,rM,r1J,r3g,r3k,r6,rz],[125,14895622336,20446705664,605623706880,1283704175040,3431192735250,345547600000,195255688000,166532499840,780300810240,915223800000,135767025000,5568072625,141813594000,2578170917120,-607225724125]⟩,⟨[r5v,rnQ,r2,r0,r7,r1,rl,rnS,r3,rc,r8,r1J,r3g,r3k,r6,rz],[1,47123104,5678874240,wc,17333293952,w7,w4,w0s,6195557376,we,3229063424,w0,w1,w2,wG,wg]⟩,⟨[r5v,rnR,rnS,r2,r7,r8,r1,rl,rx,r0T,rM,r1J,r3g,r3k,r6,rz],[1,23561552,942462080,4736412160,3335470464,11309544960,w7,w4,803354368,wo,we,w0,w1,w2,w0t,wg]⟩,⟨[r5v,rqi,r0T,r2,rx,rqj,r1,rl,r6,r7,rM,r1J,r3g,r3k,rz],[1,wj,wo,wk,7871819968,w06,w7,w4,wL,5220394624,we,w0,w1,w2,wg]⟩,⟨[r5v,r8D,r2,r8,r0T,r1,rl,rqh,r6,r7,rM,r1J,r3g,r3k,r3,rz],[1,wh,wk,wI,wo,w7,w4,wj,30158565632,16529939584,we,w0,w1,w2,13333576832,wg]⟩,⟨[r5v,r8D,rnN,r6,r2,r3,r1,rl,r8,rc,r0,r7,r1J,r3g,r3k,rz],[1,wh,wj,wG,wk,5253095296,w7,w4,3229063424,we,wc,17333293952,w0,w1,w2,wg]⟩,⟨[r5v,rqk,rnP,r7,ru,r8,r1,rl,r6,r2,r0T,rM,r1J,r3g,r3k,rz],[11,w07,2261908992,27032570880,6713726272,133241892608,301944960702,30408188800,223244591040,50215609600,17182500544,97722194944,11947498200,489990391,12479596272,-53435863723]⟩,⟨[r5v,rnQ,rx,r2,r8,r1,rl,r6,r8D,r0T,rM,r1J,r3g,r3k,rc,rz],[1,47123104,2471089600,wk,9424620800,w7,w4,wG,w0s,w0q,w0r,w0,w1,w2,217188928,wg]⟩,⟨[r5v,rnR,rx,r2,r8,r1,rl,r6,r8D,r0T,rM,r1J,r3g,r3k,r7,rz],[1,23561552,803354368,wk,11309544960,w7,w4,w0t,942462080,wo,we,w0,w1,w2,3335470464,wg]⟩,⟨[r5v,r8D,rnN,r8,r3,r1,rl,rc,r6,r2,r0,r7,r1J,r3g,r3k,rz],[1,wh,wj,3229063424,5253095296,w7,w4,we,wG,wk,wc,17333293952,w0,w1,w2,wg]⟩,⟨[r5v,rql,rnP,r7,ru,r8,r1,rl,r6,r2,r0T,rM,r1J,r3g,r3k,rz],[5,424107936,989585184,15757506240,5172233440,60564496640,wr,13821904000,103209801120,18969750400,7810227520,44419179520,ws,wt,wu,-24289028965]⟩,⟨[r5v,rnQ,r2,rc,rx,r8,r1,rl,r6,r8D,r0T,rM,r1J,r3g,r3k,rz],[1,47123104,wk,217188928,2471089600,9424620800,w7,w4,wG,w0s,w0q,w0r,w0,w1,w2,wg]⟩,⟨[r5v,rnR,r2,rx,r8,r1,rl,r6,r8D,r0T,rM,r1J,r3g,r3k,r7,rz],[1,23561552,wk,803354368,11309544960,w7,w4,w0t,942462080,wo,we,w0,w1,w2,3335470464,wg]⟩,⟨[r5v,rje,ru,r8,r1n,rc,r1,rl,r6,rnT,r7,rnU,r1J,rai,r5z,r1L],[7,w0u,w0v,w0w,120674432,w0x,w0y,w0z,w0A,w0B,w0C,wM,w0D,311812067,w0E,-53796344231]⟩,⟨[r5v,rje,ru,r1n,rnU,r1,rl,rnT,r6,rc,r8,r1J,rai,r5z,r7,r1L],[7,w0u,w0v,120674432,wM,w0y,w0z,w0B,w0A,w0x,w0w,w0D,311812067,w0E,w0C,-53796344231]⟩,⟨[r5v,rjf,r8D,rk,rc,rg,r1,rl,rqf,r0,rx,r1J,rai,r5z,r2,r1L],[1,188492416,wL,17906558592,10112930304,2458188800,w7,w4,24503793152,wc,1999969024,w0,w1,w2,16045736192,-10041292001]⟩,⟨[r5v,rqg,r6,r7,r8,r1,rl,ru,r2,r0T,rM,r1J,rai,r5z,r8D,r1L],[1,wj,29548226880,15309262080,wI,w7,w4,610338752,wk,wo,we,w0,w1,w2,wh,wg]⟩,⟨[r5v,rnO,rc,rk,r6,r1,rl,r2,rg,r0,rx,r1J,rai,r5z,r8D,r1L],[1,wj,w0F,w06,7539475712,w7,w4,13689801920,w0G,wc,8361477600,w0,w1,w2,wA,wg]⟩,⟨[r5v,rqi,r0T,r2,rx,rqj,r1,rl,r6,r7,rM,r1J,rai,r5z,r1L],[1,wj,wo,wk,7871819968,w06,w7,w4,wL,5220394624,we,w0,w1,w2,wg]⟩,⟨[r5v,rqk,rjf,rk,r2,r1,rl,rc,rg,r0,rx,r1J,rai,r5z,r8D,r1L],[75,18377844864,1885034624,1312362152960,1724135818880,2058715641150,207328560000,773784643520,214993901440,549134280000,134682806080,81460215000,3340843575,85088156400,1441952069760,-354910261355]⟩,⟨[r5v,rql,r6,rk,r2,r1,rl,rc,rg,r0,rx,r1J,rai,r5z,r8D,r1L],[1,wj,1884703232,15550624320,19344574400,w7,w4,w0F,w0G,wc,2706705120,w0,w1,w2,wM,wg]⟩]
+abbrev C6:_L:=[⟨[r5v,rje,ru,r7,rv4,r8,r1,rl,r6,re,rAa,rc,r1J,r3g,r3k,rz],[3,1220298400,39600879072,79457256480,6577625344,19597749024,wa,wn,65758118944,21238244768,476133344,20550015712,w3,w5,w6,-19246509347]⟩,⟨[r5v,rje,ru,rk,rv4,r8,r1,rl,r6,r7,rjf,r1J,r3g,r3k,rc,rz],[9,3660895200,194896838464,75141934560,25446476160,47366046816,247045876938,w03,121180155584,97610567200,476133344,w04,wz,w05,61650047136,-59644061417]⟩,⟨[r5v,rjf,r8D,rk,rc,rg,r1,rl,rqf,r0,rx,r1J,r3g,r3k,r2,rz],[1,188492416,wL,17906558592,10112930304,2458188800,w7,w4,24503793152,wc,1999969024,w0,w1,w2,16045736192,-10041292001]⟩,⟨[r5v,rqg,r6,r7,r8,r1,rl,ru,r2,r0T,rM,r1J,r3g,r3k,r8D,rz],[1,wj,29548226880,15309262080,wI,w7,w4,610338752,wk,wo,we,w0,w1,w2,wh,wg]⟩,⟨[r5v,r8D,r0T,r8,r3,r1,rl,r2,rqh,r6,r7,rM,r1J,r3g,r3k,rz],[1,wh,wo,wI,13333576832,w7,w4,wk,wj,30158565632,16529939584,we,w0,w1,w2,wg]⟩,⟨[r5v,r8D,rnN,r8,r6,r2,r1,rl,r0T,rx,rc,rM,r1J,r3g,r3k,rz],[1,wh,wj,wA,wG,wk,w7,w4,w0q,3413551680,217188928,w0r,w0,w1,w2,wg]⟩,⟨[r5v,rnO,rnP,rF,r2,r1,rl,rc,r6,r7,rM,r1J,r3g,r3k,r8,rz],[125,14895622336,20446705664,166532499840,605623706880,3431192735250,345547600000,195255688000,2578170917120,780300810240,915223800000,135767025000,5568072625,141813594000,1283704175040,-607225724125]⟩,⟨[r5v,rnQ,r6,r0T,rx,r2,r1,rl,r8D,rc,rM,r1J,r3g,r3k,r8,rz],[1,47123104,wG,w0q,2471089600,wk,w7,w4,w0s,217188928,w0r,w0,w1,w2,9424620800,wg]⟩,⟨[r5v,rnR,r6,r2,r8D,r3,r1,rl,r7,rc,rM,r1J,r3g,r3k,r8,rz],[1,23561552,w0t,wk,942462080,758691136,w7,w4,6459561472,wo,wc,w0,w1,w2,10550853824,wg]⟩,⟨[r5v,rnS,r6,r0T,r7,r2,r1,rl,r8,rqh,rM,r1J,r3g,r3k,r3,rz],[1,wh,30158565632,wo,16529939584,6621336320,w7,w4,wI,wj,we,w0,w1,w2,13333576832,wg]⟩,⟨[r5v,rnS,rnN,r2,r7,r8,r1,rl,r0,rc,rM,r1J,r3g,r3k,r6,rz],[1,wh,wj,6621336320,6827103360,wA,w7,w4,2068695104,3630740608,5253095296,w0,w1,w2,wG,wg]⟩,⟨[r5v,rnO,rnP,r2,r8,r1,rl,rc,rF,r7,rM,r1J,r3g,r3k,r6,rz],[125,14895622336,20446705664,605623706880,1283704175040,3431192735250,345547600000,195255688000,166532499840,780300810240,915223800000,135767025000,5568072625,141813594000,2578170917120,-607225724125]⟩,⟨[r5v,rnQ,r2,r0,r7,r1,rl,rnS,r3,rc,r8,r1J,r3g,r3k,r6,rz],[1,47123104,5678874240,wc,17333293952,w7,w4,w0s,6195557376,we,3229063424,w0,w1,w2,wG,wg]⟩,⟨[r5v,rnR,rnS,r2,r7,r8,r1,rl,rx,r0T,rM,r1J,r3g,r3k,r6,rz],[1,23561552,942462080,4736412160,3335470464,11309544960,w7,w4,803354368,wo,we,w0,w1,w2,w0t,wg]⟩,⟨[r5v,rqi,r0T,r2,rx,rqj,r1,rl,r6,r7,rM,r1J,r3g,r3k,rz],[1,wj,wo,wk,7871819968,w06,w7,w4,wL,5220394624,we,w0,w1,w2,wg]⟩,⟨[r5v,r8D,r2,r8,r0T,r1,rl,rqh,r6,r7,rM,r1J,r3g,r3k,r3,rz],[1,wh,wk,wI,wo,w7,w4,wj,30158565632,16529939584,we,w0,w1,w2,13333576832,wg]⟩,⟨[r5v,r8D,rnN,r6,r2,r3,r1,rl,r8,rc,r0,r7,r1J,r3g,r3k,rz],[1,wh,wj,wG,wk,5253095296,w7,w4,3229063424,we,wc,17333293952,w0,w1,w2,wg]⟩,⟨[r5v,rqk,rnP,r7,ru,r8,r1,rl,r6,r2,r0T,rM,r1J,r3g,r3k,rz],[11,w07,2261908992,27032570880,6713726272,133241892608,301944960702,30408188800,223244591040,50215609600,17182500544,97722194944,11947498200,489990391,12479596272,-53435863723]⟩,⟨[r5v,rnQ,rx,r2,r8,r1,rl,r6,r8D,r0T,rM,r1J,r3g,r3k,rc,rz],[1,47123104,2471089600,wk,9424620800,w7,w4,wG,w0s,w0q,w0r,w0,w1,w2,217188928,wg]⟩,⟨[r5v,rnR,rx,r2,r8,r1,rl,r6,r8D,r0T,rM,r1J,r3g,r3k,r7,rz],[1,23561552,803354368,wk,11309544960,w7,w4,w0t,942462080,wo,we,w0,w1,w2,3335470464,wg]⟩,⟨[r5v,r8D,rnN,r8,r3,r1,rl,rc,r6,r2,r0,r7,r1J,r3g,r3k,rz],[1,wh,wj,3229063424,5253095296,w7,w4,we,wG,wk,wc,17333293952,w0,w1,w2,wg]⟩,⟨[r5v,rql,rnP,r7,ru,r8,r1,rl,r6,r2,r0T,rM,r1J,r3g,r3k,rz],[5,424107936,989585184,15757506240,5172233440,60564496640,wr,13821904000,103209801120,18969750400,7810227520,44419179520,ws,wt,wu,-24289028965]⟩,⟨[r5v,rnQ,r2,rc,rx,r8,r1,rl,r6,r8D,r0T,rM,r1J,r3g,r3k,rz],[1,47123104,wk,217188928,2471089600,9424620800,w7,w4,wG,w0s,w0q,w0r,w0,w1,w2,wg]⟩,⟨[r5v,rnR,r2,rx,r8,r1,rl,r6,r8D,r0T,rM,r1J,r3g,r3k,r7,rz],[1,23561552,wk,803354368,11309544960,w7,w4,w0t,942462080,wo,we,w0,w1,w2,3335470464,wg]⟩,⟨[r5v,rje,ru,r8,r1n,rc,r1,rl,r6,rnT,r7,rnU,r1J,rai,r5z,r1L],[7,w0u,w0v,w0w,120674432,w0x,w0y,w0z,w0A,w0B,w0C,wM,w0D,311812067,w0E,-53796344231]⟩,⟨[r5v,rje,ru,r1n,rnU,r1,rl,rnT,r6,rc,r8,r1J,rai,r5z,r7,r1L],[7,w0u,w0v,120674432,wM,w0y,w0z,w0B,w0A,w0x,w0w,w0D,311812067,w0E,w0C,-53796344231]⟩,⟨[r5v,rjf,r8D,rk,rc,rg,r1,rl,rqf,r0,rx,r1J,rai,r5z,r2,r1L],[1,188492416,wL,17906558592,10112930304,2458188800,w7,w4,24503793152,wc,1999969024,w0,w1,w2,16045736192,-10041292001]⟩,⟨[r5v,rqg,r6,r7,r8,r1,rl,ru,r2,r0T,rM,r1J,rai,r5z,r8D,r1L],[1,wj,29548226880,15309262080,wI,w7,w4,610338752,wk,wo,we,w0,w1,w2,wh,wg]⟩,⟨[r5v,rnO,rc,rk,r6,r1,rl,r2,rg,r0,rx,r1J,rai,r5z,r8D,r1L],[1,wj,w0F,w06,7539475712,w7,w4,13689801920,w0G,wc,8361477600,w0,w1,w2,wA,wg]⟩,⟨[r5v,rqi,r0T,r2,rx,rqj,r1,rl,r6,r7,rM,r1J,rai,r5z,r1L],[1,wj,wo,wk,7871819968,w06,w7,w4,wL,5220394624,we,w0,w1,w2,wg]⟩,⟨[r5v,rqk,rjf,rk,r2,r1,rl,rc,rg,r0,rx,r1J,rai,r5z,r8D,r1L],[75,18377844864,1885034624,1312362152960,1724135818880,2058715641150,207328560000,773784643520,214993901440,549134280000,134682806080,81460215000,3340843575,85088156400,1441952069760,-354910261355]⟩,⟨[r5v,rql,r6,rk,r2,r1,rl,rc,rg,r0,rx,r1J,rai,r5z,r8D,r1L],[1,wj,1884703232,15550624320,19344574400,w7,w4,w0F,w0G,wc,2706705120,w0,w1,w2,wM,wg]⟩]
 theorem Q1:WidePrice73.allOkay73 15 C6=true:=by decide +kernel
-abbrev C7:List FQ.C:=[⟨[r5v,rje,ru,r8,r1n,rc,r1,rl,r6,rnT,r7,rnU,r1J,raj,r5z,r1Z],[7,w0u,w0v,w0w,120674432,w0x,w0y,w0z,w0A,w0B,w0C,wM,w0D,311812067,w0E,53796344231]⟩,⟨[r5v,rje,ru,rc,r1n,r7,r1,rl,rnT,r6,r8,rnU,r1J,raj,r5z,r1Z],[7,w0u,w0v,w0x,120674432,w0C,w0y,w0z,w0B,w0A,w0w,wM,w0D,311812067,w0E,53796344231]⟩,⟨[r5v,rjf,r8D,rk,rc,rg,r1,rl,rqf,r0,rx,r1J,raj,r5z,r2,r1Z],[1,188492416,wL,17906558592,10112930304,2458188800,w7,w4,24503793152,wc,1999969024,w0,w1,w2,16045736192,10041292001]⟩,⟨[r5v,rqg,r6,r7,r8,r1,rl,ru,r2,r0T,rM,r1J,raj,r5z,r8D,r1Z],[1,wj,29548226880,15309262080,wI,w7,w4,610338752,wk,wo,we,w0,w1,w2,wh,w08]⟩,⟨[r5v,rnO,rc,rk,r6,r1,rl,r2,rg,r0,rx,r1J,raj,r5z,r8D,r1Z],[1,wj,w0F,w06,7539475712,w7,w4,13689801920,w0G,wc,8361477600,w0,w1,w2,wA,w08]⟩,⟨[r5v,rqi,r0T,r2,rx,rqj,r1,rl,r6,r7,rM,r1J,raj,r5z,r1Z],[1,wj,wo,wk,7871819968,w06,w7,w4,wL,5220394624,we,w0,w1,w2,w08]⟩,⟨[r5v,rqk,rjf,rk,r2,r1,rl,rc,rg,r0,rx,r1J,raj,r5z,r8D,r1Z],[75,18377844864,1885034624,1312362152960,1724135818880,2058715641150,207328560000,773784643520,214993901440,549134280000,134682806080,81460215000,3340843575,85088156400,1441952069760,354910261355]⟩,⟨[r5v,rql,r6,rk,r2,r1,rl,rc,rg,r0,rx,r1J,raj,r5z,r8D,r1Z],[1,wj,1884703232,15550624320,19344574400,w7,w4,w0F,w0G,wc,2706705120,w0,w1,w2,wM,w08]⟩,⟨[r3v,rd,r6Y,rf,r2,re,r1,ra,r8C,r5,ri,rM,rv,rd7,rci,r1A],[3,wd,3298562048,wi,w8,wq,wa,wl,w8,w9,wm,wb,w3,w5,w6,wv]⟩,⟨[r3v,rd,r2i,rf,r2,re,r1,ra,r8C,r5,ri,rM,rv,rd7,r0l,r1A],[3,wd,104964208,wi,w8,wq,wa,wl,w8,w9,wm,wb,w3,w5,w6,wv]⟩,⟨[r3v,rd,r2i,rf,r8C,r2,re,r1,ra,r5,ri,rM,rv,rd7,r0l,r1A],[3,wd,104964208,wi,w8,w8,wq,wa,wl,w9,wm,wb,w3,w5,w6,wv]⟩,⟨[r3v,rd,rv5,rf,r2,re,r1,ra,r8C,r5,ri,rM,rv,rd7,rci,r1A],[3,wd,6597124096,wi,w8,wq,wa,wl,59900139520,w9,wm,wb,w3,w5,w6,wv]⟩,⟨[r3v,rd,r2i,rf,r2,re,r1,ra,rv5,r5,ri,rM,rv,rd7,r0l,r1A],[3,wd,33353596016,wi,w8,wq,wa,wl,w8,w9,wm,wb,w3,w5,w6,wv]⟩,⟨[r3v,rd,rz,re,r2,r1,ra,rf,r8C,r5,ri,rM,rv,r2V,r0l,r1A],[3,wd,505865437,wq,w8,wa,wl,wi,w8,w9,wm,wb,w3,w5,w6,wv]⟩,⟨[r3v,r5,rd,r8C,rf,r2,r1,ra,r1A,re,ri,rM,ro,rg9,r0l,r1L],[3,w9,wd,w8,wi,w8,wa,wl,wv,wq,wm,wb,w3,w5,w6,104964208]⟩,⟨[r3v,r5,rd,r8C,rf,r2,r1,ra,r1A,re,ri,rM,rv,rg9,r0l,rtI],[3,w9,wd,w8,wi,w8,wa,wl,wv,wq,wm,wb,w3,w5,w6,104964208]⟩,⟨[r3v,rq,rac,rd,r1,ra,rdb,r5,r0d,rM,r0X,rf,r2I,r19,r7,rcu],[1,-27451395524,50291637312,32523965504,ww,29759584704,84377648320,wf,wp,wc,ww,57462136512,w0,w2,149425579328,w1]⟩,⟨[r3v,rd,rq,ri,r1,ra,r2,rf,r5,r0w,rM,r0X,r2I,r19,rac,rcu],[3,wd,wx,wm,wN,wl,168755296640,88008761216,w9,-35760769408,wb,wN,w3,w6,w8,w5]⟩,⟨[r3v,rq,r5F,r3,r2,r1,rl,rf,r5,r1n,rM,r0X,rnH,rqm,r0Z,rcu],[3,wx,6597124096,17542246016,71736508096,wN,wn,3969251584,w9,wH,wb,wN,w6,w3,55214003008,w5]⟩,⟨[r3v,r3,r8A,ra,rU,r1,rel,r2,r5,r0X,rd,rv,r5z,r2Q,rf,r4l],[3,26388496384,w8,wl,53303015424,wN,wb,142366800256,w9,wN,wd,w3,w5,w6,61620264832,505865437]⟩,⟨[r3v,rf,r5,r7,rcl,r1,ra,r0X,r7S,rd,rU,rM,rv,r6V,r19,r42],[1,7170499200,wf,32078425600,34086011008,ww,12995705600,ww,33527758208,15760086400,wp,wc,w0,w1,w2,-2671879105]⟩]
+abbrev C7:_L:=[⟨[r5v,rje,ru,r8,r1n,rc,r1,rl,r6,rnT,r7,rnU,r1J,raj,r5z,r1Z],[7,w0u,w0v,w0w,120674432,w0x,w0y,w0z,w0A,w0B,w0C,wM,w0D,311812067,w0E,53796344231]⟩,⟨[r5v,rje,ru,rc,r1n,r7,r1,rl,rnT,r6,r8,rnU,r1J,raj,r5z,r1Z],[7,w0u,w0v,w0x,120674432,w0C,w0y,w0z,w0B,w0A,w0w,wM,w0D,311812067,w0E,53796344231]⟩,⟨[r5v,rjf,r8D,rk,rc,rg,r1,rl,rqf,r0,rx,r1J,raj,r5z,r2,r1Z],[1,188492416,wL,17906558592,10112930304,2458188800,w7,w4,24503793152,wc,1999969024,w0,w1,w2,16045736192,10041292001]⟩,⟨[r5v,rqg,r6,r7,r8,r1,rl,ru,r2,r0T,rM,r1J,raj,r5z,r8D,r1Z],[1,wj,29548226880,15309262080,wI,w7,w4,610338752,wk,wo,we,w0,w1,w2,wh,w08]⟩,⟨[r5v,rnO,rc,rk,r6,r1,rl,r2,rg,r0,rx,r1J,raj,r5z,r8D,r1Z],[1,wj,w0F,w06,7539475712,w7,w4,13689801920,w0G,wc,8361477600,w0,w1,w2,wA,w08]⟩,⟨[r5v,rqi,r0T,r2,rx,rqj,r1,rl,r6,r7,rM,r1J,raj,r5z,r1Z],[1,wj,wo,wk,7871819968,w06,w7,w4,wL,5220394624,we,w0,w1,w2,w08]⟩,⟨[r5v,rqk,rjf,rk,r2,r1,rl,rc,rg,r0,rx,r1J,raj,r5z,r8D,r1Z],[75,18377844864,1885034624,1312362152960,1724135818880,2058715641150,207328560000,773784643520,214993901440,549134280000,134682806080,81460215000,3340843575,85088156400,1441952069760,354910261355]⟩,⟨[r5v,rql,r6,rk,r2,r1,rl,rc,rg,r0,rx,r1J,raj,r5z,r8D,r1Z],[1,wj,1884703232,15550624320,19344574400,w7,w4,w0F,w0G,wc,2706705120,w0,w1,w2,wM,w08]⟩,⟨[r3v,rd,r6Y,rf,r2,re,r1,ra,r8C,r5,ri,rM,rv,rd7,rci,r1A],[3,wd,3298562048,wi,w8,wq,wa,wl,w8,w9,wm,wb,w3,w5,w6,wv]⟩,⟨[r3v,rd,r2i,rf,r2,re,r1,ra,r8C,r5,ri,rM,rv,rd7,r0l,r1A],[3,wd,104964208,wi,w8,wq,wa,wl,w8,w9,wm,wb,w3,w5,w6,wv]⟩,⟨[r3v,rd,r2i,rf,r8C,r2,re,r1,ra,r5,ri,rM,rv,rd7,r0l,r1A],[3,wd,104964208,wi,w8,w8,wq,wa,wl,w9,wm,wb,w3,w5,w6,wv]⟩,⟨[r3v,rd,rv5,rf,r2,re,r1,ra,r8C,r5,ri,rM,rv,rd7,rci,r1A],[3,wd,6597124096,wi,w8,wq,wa,wl,59900139520,w9,wm,wb,w3,w5,w6,wv]⟩,⟨[r3v,rd,r2i,rf,r2,re,r1,ra,rv5,r5,ri,rM,rv,rd7,r0l,r1A],[3,wd,33353596016,wi,w8,wq,wa,wl,w8,w9,wm,wb,w3,w5,w6,wv]⟩,⟨[r3v,rd,rz,re,r2,r1,ra,rf,r8C,r5,ri,rM,rv,r2V,r0l,r1A],[3,wd,505865437,wq,w8,wa,wl,wi,w8,w9,wm,wb,w3,w5,w6,wv]⟩,⟨[r3v,r5,rd,r8C,rf,r2,r1,ra,r1A,re,ri,rM,ro,rg9,r0l,r1L],[3,w9,wd,w8,wi,w8,wa,wl,wv,wq,wm,wb,w3,w5,w6,104964208]⟩,⟨[r3v,r5,rd,r8C,rf,r2,r1,ra,r1A,re,ri,rM,rv,rg9,r0l,rtI],[3,w9,wd,w8,wi,w8,wa,wl,wv,wq,wm,wb,w3,w5,w6,104964208]⟩,⟨[r3v,rq,rac,rd,r1,ra,rdb,r5,r0d,rM,r0X,rf,r2I,r19,r7,rcu],[1,-27451395524,50291637312,32523965504,ww,29759584704,84377648320,wf,wp,wc,ww,57462136512,w0,w2,149425579328,w1]⟩,⟨[r3v,rd,rq,ri,r1,ra,r2,rf,r5,r0w,rM,r0X,r2I,r19,rac,rcu],[3,wd,wx,wm,wN,wl,168755296640,88008761216,w9,-35760769408,wb,wN,w3,w6,w8,w5]⟩,⟨[r3v,rq,r5F,r3,r2,r1,rl,rf,r5,r1n,rM,r0X,rnH,rqm,r0Z,rcu],[3,wx,6597124096,17542246016,71736508096,wN,wn,3969251584,w9,wH,wb,wN,w6,w3,55214003008,w5]⟩,⟨[r3v,r3,r8A,ra,rU,r1,rel,r2,r5,r0X,rd,rv,r5z,r2Q,rf,r4l],[3,26388496384,w8,wl,53303015424,wN,wb,142366800256,w9,wN,wd,w3,w5,w6,61620264832,505865437]⟩,⟨[r3v,rf,r5,r7,rcl,r1,ra,r0X,r7S,rd,rU,rM,rv,r6V,r19,r42],[1,7170499200,wf,32078425600,34086011008,ww,12995705600,ww,33527758208,15760086400,wp,wc,w0,w1,w2,-2671879105]⟩]
 theorem Q3:WidePrice73.allOkay73 15 C7=true:=by decide +kernel
-abbrev C8:List FQ.C:=[⟨[r3v,rAb,rd,r8C,r2,r4I,r1,ra,rf,re,r5,r0,rM,rv,rd7,rci,r1A],[5,wd,26388496384,88838359040,104458814080,wd,wr,12566592384,wB,36061366272,wh,11981144768,24627807232,ws,wt,wu,135441359759]⟩,⟨[r3v,r2i,rnV,r3,rd,r7,r1,ra,r2,r4I,r5,r0,rg,rv,rd7,rci,r1A],[5,5585273856,w8,wB,wy,w09,wr,wC,wJ,w8,wh,wD,w0a,ws,wt,wu,wE]⟩,⟨[r3v,rd,r2i,r7,r3,r2,r1,ra,r4I,rnV,r5,r0,rg,rv,rd7,r0l,r1A],[5,wy,11257817616,w09,wB,wJ,wr,wC,w8,w8,wh,wD,w0a,ws,wt,wu,wE]⟩,⟨[r3v,rd,rz,r7,r3,r2,r1,ra,r4I,rnV,r5,r0,rg,rv,r2V,r0l,r1A],[5,wy,wO,w09,wB,wJ,wr,wC,w8,w8,wh,wD,w0a,ws,wt,wu,wE]⟩,⟨[r3v,r5,rd,rnV,r4I,r7,r2,r1,ra,r3,r1A,r0,rg,ro,rg9,r0l,r1L],[5,wh,wy,w8,w8,w09,wJ,wr,wC,wB,wE,wD,w0a,ws,wt,wu,11257817616]⟩,⟨[r3v,r8M,rj,r4I,rf,r2,r1,rl,r67,r0X,r1q,rM,rv,rg9,r0l,ri,r1Z],[1,wf,12897543424,wf,36139282688,55954867200,ww,w4,w0b,ww,w0c,wc,w0,w1,w2,w0d,3295007792]⟩,⟨[r3v,r1q,r8M,rf,r4I,r2,r1,rl,r8C,r1A,re,ri,rM,rv,rL,r0l,rbc],[1,w0c,wf,7735976448,wf,40449104384,w7,w4,w0b,17286754691,28403306240,w0d,wc,w0,w1,w2,w0H]⟩,⟨[r3v,r8M,r1q,r4I,rf,r67,r1,rl,rj,r0X,r2,ri,rM,rv,rL,r0l,rbc],[1,wf,w0c,wf,36139282688,w0b,ww,w4,12897543424,ww,55954867200,w0d,wc,w0,w1,w2,w0H]⟩,⟨[r3v,r1q,r8M,rf,r4I,r2,r1,rl,r8C,r1A,re,ri,rM,rv,r2V,r0l,r3W],[1,w0c,wf,7735976448,wf,40449104384,w7,w4,w0b,17286754691,28403306240,w0d,wc,w0,w1,w2,w0H]⟩,⟨[r3v,r3W,r8M,rf,ri,rj,r67,r1,rl,r4I,r0X,r1q,r2,rM,rv,r2V,r0l],[1,w0H,wf,36139282688,w0d,12897543424,w0b,ww,w4,wf,ww,w0c,55954867200,wc,w0,w1,w2]⟩,⟨[r3v,rd,rq,re,r2,ram,r1,ra,rf,r5,ri,rM,rv6,rlh,r2Q,rgf,r1A],[3,wd,wx,wq,w8,wF,wa,wl,wi,w9,wm,wb,29990223208,w5,w6,w3,wv]⟩,⟨[r3v,rd,rfi,re,r2,rq,r1,ra,r5,ri,rM,rf,rlh,r2Q,rv6,ram,r1A],[3,wd,w3,wq,w8,wx,wa,wl,w9,wm,wb,wi,w5,w6,wF,wF,104853848809]⟩,⟨[r3v,rd,rq,re,r2,r1,ra,rf,r5,ri,rM,r9A,rv7,r1A,r19,ram,r2I],[3,wd,wx,wq,w8,wa,wl,wi,w9,wm,wb,w5,wF,wv,w6,wF,w3]⟩,⟨[r3v,rd,re,r2,rq,r1,ra,rf,r5,ri,rM,r9A,rv7,r1A,r19,rfi,ram],[3,wd,wq,w8,wx,wa,wl,wi,w9,wm,wb,w5,wF,104853848809,w6,w3,wF]⟩,⟨[r3v,rd,rq,rj,rgf,rqn,r1,ra,rqo,r5,rM,r1A,ram,r19,re,r0d,rcu],[3,wd,wx,54358039040,w3,67924991528,wa,wl,75869536640,w9,wb,243559287689,71183400128,w6,61620264832,wm,w5]⟩,⟨[r3v,rdc,rq,r3,rr,rqn,r1,rl,r2,r5,r0T,rM,r1A,ram,r19,rgf,rcu],[1,wd,5072569980,7170499200,38132419200,7797699704,w7,w4,19577707392,wf,wo,we,21810572675,we,w2,w0,w1]⟩,⟨[r3v,rd,re,r2,rqn,r1,ra,rf,r5,ri,rM,r1A,rq,r19,rfi,ram,rcu],[3,wd,wq,w8,wF,wa,wl,wi,w9,wm,wb,104853848809,wx,w6,w3,wF,w5]⟩,⟨[r3v,r5W,r7,rM,r4I,rf,rd,r1,ra,r1b,r1A,r72,r5,ro,ruT,r0l,r1L],[3,51966395712,99359367808,wb,wp,wi,47280259200,wa,38987116800,47167546304,59408961801,-50291637312,w9,w3,w5,w6,17548870941]⟩,⟨[r3v,rf,r72,rAc,r1b,r6h,r1,rcj,re,r1A,r5,r4I,rM,rv,r5z,r2Q,r4l],[3,25658068800,-28724793312,4146571200,21454131104,198429876992,wa,55867824288,69028812992,16275273801,w9,wp,wb,w3,w5,w6,9948983013]⟩,⟨[r3v,r8A,r72,r2,r26,r2G,rl,r4l,r5,rf,r3,rM,rv,r5z,r2Q,rU,r0X],[1,wy,wd,75477798400,wd,12663725443,w4,-2030419553,wf,38132419200,wd,wc,w0,w1,w2,wp,w7]⟩,⟨[r3v,r4l,rAd,rd,rf,r1,ra,r72,r1A,r5,r2,rM,rv,r5z,r2Q,r3,rU],[5,wO,w8,wy,14037423232,wr,wC,wP,wE,wh,82117718656,wD,ws,wt,wu,21815072768,wK]⟩,⟨[r3v,r1A,rd,r72,rjg,ri,r1,ra,r4l,r3,r2,rel,r7,rv,r5z,r2Q,r5],[5,wE,wy,wP,w8,88838359040,wr,wC,wO,wB,wJ,wD,74800935808,ws,wt,wu,wh]⟩,⟨[r3v,ra,r72,rd,r3,r2,r1,r7,r5,r1A,r4I,r0,rg,ro,r3k,r0p,r5s],[5,wC,wP,wy,wB,wJ,wr,w09,wh,wE,w8,wD,w0a,ws,wt,wu,wO]⟩,⟨[r3v,r7,rd,rcn,r1b,r72,r1,ra,r5,r1A,rf,r4I,rM,rv,r6V,r19,r42],[3,99359367808,47280259200,103932791424,99133942016,-102258033024,wa,38987116800,w9,163341753225,wi,wp,wb,w3,w5,w6,17548870941]⟩,⟨[r3v,r3,r72,r2,r7S,rcm,r1,rl,rr,r0X,r5,r4I,rM,rv,r6V,r19,r42],[3,wi,-3124091008,112036137600,47054833408,42706835584,47422494839,wn,111273166592,34926130807,w9,wp,wb,w3,w5,w6,4585450237]⟩,⟨[r3v,r2,r72,rd,rjg,ra,r1,rr,r1A,r5,rel,r0d,rv,r6V,r19,r3,r42],[5,wJ,wP,wy,w8,wC,wr,14037423232,wE,wh,wD,88838359040,ws,wt,wu,wB,wO]⟩,⟨[r3v,rf,r72,r2,rd,r9T,r5,r1,r0w,ra,r1A,ri,rM,rv,r6V,r19,r42],[5,wB,wP,103932791424,wy,wP,wh,wr,-37435527808,wC,wE,wK,wD,ws,wt,wu,wO]⟩,⟨[r3v,rnW,r0X,r72,rf,r2,r2G,rl,r9E,rd6,rH,r3,r4I,ro,rL,rD,r2a],[21,7589822112,wQ,904790249216,376829326720,351776165760,281086397375,58051996800,310068477824,4285200096,wR,143194745344,wR,22808860200,wS,wT,-161389032693]⟩,⟨[r3v,rlo,r3,r2,r7,r9E,r72,r1,rl,r0X,r2I,r4I,rM,rL,rD,rH,r2a],[3,w07,34199096192,8257759232,9088897280,12687598592,43420863488,w0I,wn,w0J,w3,wp,wb,w5,w6,30090515968,-14573417379]⟩,⟨[r3v,rqm,r3,r2,r7,r9E,r72,r1,rl,r0X,r4I,rM,rlo,rL,rD,rH,r2a],[3,w3,34199096192,8257759232,9088897280,12687598592,43420863488,w0I,wn,w0J,wp,wb,w07,w5,w6,30090515968,-14573417379]⟩,⟨[r3v,rnX,r0X,r1b,r9E,r1,rl,r2,r2I,rr,r0T,rM,r40,rL,rD,r72,r2a],[9,w0K,231796936293,29061570816,108645045888,15248940645,w03,52679735936,w04,417882603136,w0L,w0M,23797878016,wz,w05,w0N,-43720252137]⟩,⟨[r3v,rqm,r0X,r1b,r9E,r1,rl,r2,r40,rr,r0T,rM,rnX,rL,rD,r72,r2a],[9,w04,231796936293,29061570816,108645045888,15248940645,w03,52679735936,23797878016,417882603136,w0L,w0M,w0K,wz,w05,w0N,-43720252137]⟩]
+abbrev C8:_L:=[⟨[r3v,rAb,rd,r8C,r2,r4I,r1,ra,rf,re,r5,r0,rM,rv,rd7,rci,r1A],[5,wd,26388496384,88838359040,104458814080,wd,wr,12566592384,wB,36061366272,wh,11981144768,24627807232,ws,wt,wu,135441359759]⟩,⟨[r3v,r2i,rnV,r3,rd,r7,r1,ra,r2,r4I,r5,r0,rg,rv,rd7,rci,r1A],[5,5585273856,w8,wB,wy,w09,wr,wC,wJ,w8,wh,wD,w0a,ws,wt,wu,wE]⟩,⟨[r3v,rd,r2i,r7,r3,r2,r1,ra,r4I,rnV,r5,r0,rg,rv,rd7,r0l,r1A],[5,wy,11257817616,w09,wB,wJ,wr,wC,w8,w8,wh,wD,w0a,ws,wt,wu,wE]⟩,⟨[r3v,rd,rz,r7,r3,r2,r1,ra,r4I,rnV,r5,r0,rg,rv,r2V,r0l,r1A],[5,wy,wO,w09,wB,wJ,wr,wC,w8,w8,wh,wD,w0a,ws,wt,wu,wE]⟩,⟨[r3v,r5,rd,rnV,r4I,r7,r2,r1,ra,r3,r1A,r0,rg,ro,rg9,r0l,r1L],[5,wh,wy,w8,w8,w09,wJ,wr,wC,wB,wE,wD,w0a,ws,wt,wu,11257817616]⟩,⟨[r3v,r8M,rj,r4I,rf,r2,r1,rl,r67,r0X,r1q,rM,rv,rg9,r0l,ri,r1Z],[1,wf,12897543424,wf,36139282688,55954867200,ww,w4,w0b,ww,w0c,wc,w0,w1,w2,w0d,3295007792]⟩,⟨[r3v,r1q,r8M,rf,r4I,r2,r1,rl,r8C,r1A,re,ri,rM,rv,rL,r0l,rbc],[1,w0c,wf,7735976448,wf,40449104384,w7,w4,w0b,17286754691,28403306240,w0d,wc,w0,w1,w2,w0H]⟩,⟨[r3v,r8M,r1q,r4I,rf,r67,r1,rl,rj,r0X,r2,ri,rM,rv,rL,r0l,rbc],[1,wf,w0c,wf,36139282688,w0b,ww,w4,12897543424,ww,55954867200,w0d,wc,w0,w1,w2,w0H]⟩,⟨[r3v,r1q,r8M,rf,r4I,r2,r1,rl,r8C,r1A,re,ri,rM,rv,r2V,r0l,r3W],[1,w0c,wf,7735976448,wf,40449104384,w7,w4,w0b,17286754691,28403306240,w0d,wc,w0,w1,w2,w0H]⟩,⟨[r3v,r3W,r8M,rf,ri,rj,r67,r1,rl,r4I,r0X,r1q,r2,rM,rv,r2V,r0l],[1,w0H,wf,36139282688,w0d,12897543424,w0b,ww,w4,wf,ww,w0c,55954867200,wc,w0,w1,w2]⟩,⟨[r3v,rd,rq,re,r2,ram,r1,ra,rf,r5,ri,rM,rv6,rlh,r2Q,rgf,r1A],[3,wd,wx,wq,w8,wF,wa,wl,wi,w9,wm,wb,29990223208,w5,w6,w3,wv]⟩,⟨[r3v,rd,rfi,re,r2,rq,r1,ra,r5,ri,rM,rf,rlh,r2Q,rv6,ram,r1A],[3,wd,w3,wq,w8,wx,wa,wl,w9,wm,wb,wi,w5,w6,wF,wF,104853848809]⟩,⟨[r3v,rd,rq,re,r2,r1,ra,rf,r5,ri,rM,r9A,rv7,r1A,r19,ram,r2I],[3,wd,wx,wq,w8,wa,wl,wi,w9,wm,wb,w5,wF,wv,w6,wF,w3]⟩,⟨[r3v,rd,re,r2,rq,r1,ra,rf,r5,ri,rM,r9A,rv7,r1A,r19,rfi,ram],[3,wd,wq,w8,wx,wa,wl,wi,w9,wm,wb,w5,wF,104853848809,w6,w3,wF]⟩,⟨[r3v,rd,rq,rj,rgf,rqn,r1,ra,rqo,r5,rM,r1A,ram,r19,re,r0d,rcu],[3,wd,wx,54358039040,w3,67924991528,wa,wl,75869536640,w9,wb,243559287689,71183400128,w6,61620264832,wm,w5]⟩,⟨[r3v,rdc,rq,r3,rr,rqn,r1,rl,r2,r5,r0T,rM,r1A,ram,r19,rgf,rcu],[1,wd,5072569980,7170499200,38132419200,7797699704,w7,w4,19577707392,wf,wo,we,21810572675,we,w2,w0,w1]⟩,⟨[r3v,rd,re,r2,rqn,r1,ra,rf,r5,ri,rM,r1A,rq,r19,rfi,ram,rcu],[3,wd,wq,w8,wF,wa,wl,wi,w9,wm,wb,104853848809,wx,w6,w3,wF,w5]⟩,⟨[r3v,r5W,r7,rM,r4I,rf,rd,r1,ra,r1b,r1A,r72,r5,ro,ruT,r0l,r1L],[3,51966395712,99359367808,wb,wp,wi,47280259200,wa,38987116800,47167546304,59408961801,-50291637312,w9,w3,w5,w6,17548870941]⟩,⟨[r3v,rf,r72,rAc,r1b,r6h,r1,rcj,re,r1A,r5,r4I,rM,rv,r5z,r2Q,r4l],[3,25658068800,-28724793312,4146571200,21454131104,198429876992,wa,55867824288,69028812992,16275273801,w9,wp,wb,w3,w5,w6,9948983013]⟩,⟨[r3v,r8A,r72,r2,r26,r2G,rl,r4l,r5,rf,r3,rM,rv,r5z,r2Q,rU,r0X],[1,wy,wd,75477798400,wd,12663725443,w4,-2030419553,wf,38132419200,wd,wc,w0,w1,w2,wp,w7]⟩,⟨[r3v,r4l,rAd,rd,rf,r1,ra,r72,r1A,r5,r2,rM,rv,r5z,r2Q,r3,rU],[5,wO,w8,wy,14037423232,wr,wC,wP,wE,wh,82117718656,wD,ws,wt,wu,21815072768,wK]⟩,⟨[r3v,r1A,rd,r72,rjg,ri,r1,ra,r4l,r3,r2,rel,r7,rv,r5z,r2Q,r5],[5,wE,wy,wP,w8,88838359040,wr,wC,wO,wB,wJ,wD,74800935808,ws,wt,wu,wh]⟩,⟨[r3v,ra,r72,rd,r3,r2,r1,r7,r5,r1A,r4I,r0,rg,ro,r3k,r0p,r5s],[5,wC,wP,wy,wB,wJ,wr,w09,wh,wE,w8,wD,w0a,ws,wt,wu,wO]⟩,⟨[r3v,r7,rd,rcn,r1b,r72,r1,ra,r5,r1A,rf,r4I,rM,rv,r6V,r19,r42],[3,99359367808,47280259200,103932791424,99133942016,-102258033024,wa,38987116800,w9,163341753225,wi,wp,wb,w3,w5,w6,17548870941]⟩,⟨[r3v,r3,r72,r2,r7S,rcm,r1,rl,rr,r0X,r5,r4I,rM,rv,r6V,r19,r42],[3,wi,-3124091008,112036137600,47054833408,42706835584,47422494839,wn,111273166592,34926130807,w9,wp,wb,w3,w5,w6,4585450237]⟩,⟨[r3v,r2,r72,rd,rjg,ra,r1,rr,r1A,r5,rel,r0d,rv,r6V,r19,r3,r42],[5,wJ,wP,wy,w8,wC,wr,14037423232,wE,wh,wD,88838359040,ws,wt,wu,wB,wO]⟩,⟨[r3v,rf,r72,r2,rd,r9T,r5,r1,r0w,ra,r1A,ri,rM,rv,r6V,r19,r42],[5,wB,wP,103932791424,wy,wP,wh,wr,-37435527808,wC,wE,wK,wD,ws,wt,wu,wO]⟩,⟨[r3v,rnW,r0X,r72,rf,r2,r2G,rl,r9E,rd6,rH,r3,r4I,ro,rL,rD,r2a],[21,7589822112,wQ,904790249216,376829326720,351776165760,281086397375,58051996800,310068477824,4285200096,wR,143194745344,wR,22808860200,wS,wT,-161389032693]⟩,⟨[r3v,rlo,r3,r2,r7,r9E,r72,r1,rl,r0X,r2I,r4I,rM,rL,rD,rH,r2a],[3,w07,34199096192,8257759232,9088897280,12687598592,43420863488,w0I,wn,w0J,w3,wp,wb,w5,w6,30090515968,-14573417379]⟩,⟨[r3v,rqm,r3,r2,r7,r9E,r72,r1,rl,r0X,r4I,rM,rlo,rL,rD,rH,r2a],[3,w3,34199096192,8257759232,9088897280,12687598592,43420863488,w0I,wn,w0J,wp,wb,w07,w5,w6,30090515968,-14573417379]⟩,⟨[r3v,rnX,r0X,r1b,r9E,r1,rl,r2,r2I,rr,r0T,rM,r40,rL,rD,r72,r2a],[9,w0K,231796936293,29061570816,108645045888,15248940645,w03,52679735936,w04,417882603136,w0L,w0M,23797878016,wz,w05,w0N,-43720252137]⟩,⟨[r3v,rqm,r0X,r1b,r9E,r1,rl,r2,r40,rr,r0T,rM,rnX,rL,rD,r72,r2a],[9,w04,231796936293,29061570816,108645045888,15248940645,w03,52679735936,23797878016,417882603136,w0L,w0M,w0K,wz,w05,w0N,-43720252137]⟩]
 theorem Q2:WidePrice73.allOkay73 16 C8=true:=by decide +kernel
-abbrev C9:List FQ.C:=[⟨[r3v,rjh,r7,r0X,r72,r9E,rji,r2G,rl,r3,r0T,rM,ro,rL,rD,rf,r2a],[3,w9,wU,wa,wV,wW,wX,wY,wn,wZ,wH,w00,w3,w5,w6,w01,-23055576099]⟩,⟨[r3v,rjh,r3,r7,rji,r72,r2G,rl,r0X,r9E,r0T,rM,ro,rL,rD,rf,r2a],[3,w9,wZ,wU,wX,wV,wY,wn,wa,wW,wH,w00,w3,w5,w6,w01,-23055576099]⟩,⟨[r3v,rnW,r0X,r72,rf,r2,r2G,rl,r9E,rd6,rH,r3,r4I,rv,r38,r0l,r3W],[21,7589822112,wQ,904790249216,376829326720,351776165760,281086397375,58051996800,310068477824,4285200096,wR,143194745344,wR,22808860200,wS,wT,161389032693]⟩,⟨[r3v,r4I,rAe,rcX,r1b,r72,r1,rl,r1A,re,r3W,r0,r7,rv,r38,r0l,rAf],[3,w0p,153980002176,329471501952,250609587968,-114397257600,wa,wn,187620202377,195923866752,6091258659,wb,253274283136,w3,w5,w6,w9]⟩,⟨[r3v,rlo,rAg,rr,r0X,r3,r2G,rl,r2,r72,r0T,rM,rv,r38,r0l,r6M,r3W],[1,wj,10838203456,38132419200,w7,19283398528,13606408451,w4,25470356992,13665589696,wo,we,w0,w1,w2,22951102784,w08]⟩,⟨[r3v,rlo,rf,rH,r0X,r0w,r1,rl,r2,r72,ri,rM,rv,r38,r0l,r9T,r3W],[3,w07,wi,55465713152,w0J,-138349365632,w0I,wn,42456855424,18045666304,wm,wb,w3,w5,w6,9563507584,14573417379]⟩,⟨[r3v,rnX,r72,r6M,r0X,r2G,rl,r2,r40,rr,r0T,rM,rv,r38,r0l,r9E,r3W],[9,w0K,w0N,58123141632,247045876938,23499820443,w03,114031940992,39943195136,434027920256,w0L,w0M,w04,wz,w05,98957855616,43720252137]⟩,⟨[r3v,rjh,r7,r3,r72,r9E,r2G,rl,rji,r0X,r0T,rM,rv,r38,r0l,rf,r3W],[3,w9,wU,wZ,wV,wW,wY,wn,wX,wa,wH,w00,w3,w5,w6,w01,w0O]⟩,⟨[r3v,rjh,r7,r0X,rji,r3,r2G,rl,r72,r9E,r0T,rM,rv,r38,r0l,rf,r3W],[3,w9,wU,wa,wX,wZ,wY,wn,wV,wW,wH,w00,w3,w5,w6,w01,w0O]⟩,⟨[r3v,rnW,r0X,r3,rf,r72,r2G,rl,r2,rd6,rH,r9E,r4I,rv,r2V,r0l,r4T],[21,7589822112,wQ,143194745344,376829326720,904790249216,281086397375,58051996800,351776165760,4285200096,wR,310068477824,wR,22808860200,wS,wT,161389032693]⟩,⟨[r3v,rlo,r72,rH,r7,r9E,r3,r1,rl,r0X,r2,r4I,rM,rv,r2V,r0l,r4T],[3,w07,43420863488,30090515968,9088897280,12687598592,34199096192,w0I,wn,w0J,8257759232,wp,wb,w3,w5,w6,14573417379]⟩,⟨[r3v,rnX,r2,r0X,r1b,r1,rl,r9E,r40,rr,r0T,rM,rv,r2V,r0l,r72,r4T],[9,w0K,52679735936,231796936293,29061570816,15248940645,w03,108645045888,23797878016,417882603136,w0L,w0M,w04,wz,w05,w0N,43720252137]⟩,⟨[r3v,rjh,r9E,r3,r72,rji,r2G,rl,r7,r0X,r0T,rM,rv,r2V,r0l,rf,r4T],[3,w9,wW,wZ,wV,wX,wY,wn,wU,wa,wH,w00,w3,w5,w6,w01,w0O]⟩,⟨[r3v,rjh,r7,r0X,rji,r3,r2G,rl,r72,r9E,r0T,rM,rv,r2V,r0l,rf,r4T],[3,w9,wU,wa,wX,wZ,wY,wn,wV,wW,wH,w00,w3,w5,w6,w01,w0O]⟩,⟨[r3v,r4I,r72,r3,raM,r2,r9E,ra,rf,rd,r5,r0,rg,rv,r3k,r0p,raN],[1,10914255457,1011730874,171020658,-27449541882,26976063670,3975328777,1296458306,10974807319,4060839106,wf,wc,14975094563,w0,w1,w2,-27602624301]⟩,⟨[r3v,r4I,rj8,r3,r2,r9E,r72,ra,rf,rd,r5,r0,rg,rv,r3k,r0p,rga],[1,10914255457,9149847294,171020658,26976063670,3975328777,1011730874,1296458306,10974807319,4060839106,wf,wc,14975094563,w0,w1,w2,-18452777007]⟩,⟨[r3v,r4I,r72,r3,r2,raa,r9E,ra,rf,rd,r5,r0,rg,rv,r3k,r0p,rnI],[1,10914255457,1011730874,171020658,26976063670,w7,3975328777,1296458306,10974807319,4060839106,wf,wc,14975094563,w0,w1,w2,153082419]⟩]
+abbrev C9:_L:=[⟨[r3v,rjh,r7,r0X,r72,r9E,rji,r2G,rl,r3,r0T,rM,ro,rL,rD,rf,r2a],[3,w9,wU,wa,wV,wW,wX,wY,wn,wZ,wH,w00,w3,w5,w6,w01,-23055576099]⟩,⟨[r3v,rjh,r3,r7,rji,r72,r2G,rl,r0X,r9E,r0T,rM,ro,rL,rD,rf,r2a],[3,w9,wZ,wU,wX,wV,wY,wn,wa,wW,wH,w00,w3,w5,w6,w01,-23055576099]⟩,⟨[r3v,rnW,r0X,r72,rf,r2,r2G,rl,r9E,rd6,rH,r3,r4I,rv,r38,r0l,r3W],[21,7589822112,wQ,904790249216,376829326720,351776165760,281086397375,58051996800,310068477824,4285200096,wR,143194745344,wR,22808860200,wS,wT,161389032693]⟩,⟨[r3v,r4I,rAe,rcX,r1b,r72,r1,rl,r1A,re,r3W,r0,r7,rv,r38,r0l,rAf],[3,w0p,153980002176,329471501952,250609587968,-114397257600,wa,wn,187620202377,195923866752,6091258659,wb,253274283136,w3,w5,w6,w9]⟩,⟨[r3v,rlo,rAg,rr,r0X,r3,r2G,rl,r2,r72,r0T,rM,rv,r38,r0l,r6M,r3W],[1,wj,10838203456,38132419200,w7,19283398528,13606408451,w4,25470356992,13665589696,wo,we,w0,w1,w2,22951102784,w08]⟩,⟨[r3v,rlo,rf,rH,r0X,r0w,r1,rl,r2,r72,ri,rM,rv,r38,r0l,r9T,r3W],[3,w07,wi,55465713152,w0J,-138349365632,w0I,wn,42456855424,18045666304,wm,wb,w3,w5,w6,9563507584,14573417379]⟩,⟨[r3v,rnX,r72,r6M,r0X,r2G,rl,r2,r40,rr,r0T,rM,rv,r38,r0l,r9E,r3W],[9,w0K,w0N,58123141632,247045876938,23499820443,w03,114031940992,39943195136,434027920256,w0L,w0M,w04,wz,w05,98957855616,43720252137]⟩,⟨[r3v,rjh,r7,r3,r72,r9E,r2G,rl,rji,r0X,r0T,rM,rv,r38,r0l,rf,r3W],[3,w9,wU,wZ,wV,wW,wY,wn,wX,wa,wH,w00,w3,w5,w6,w01,w0O]⟩,⟨[r3v,rjh,r7,r0X,rji,r3,r2G,rl,r72,r9E,r0T,rM,rv,r38,r0l,rf,r3W],[3,w9,wU,wa,wX,wZ,wY,wn,wV,wW,wH,w00,w3,w5,w6,w01,w0O]⟩,⟨[r3v,rnW,r0X,r3,rf,r72,r2G,rl,r2,rd6,rH,r9E,r4I,rv,r2V,r0l,r4T],[21,7589822112,wQ,143194745344,376829326720,904790249216,281086397375,58051996800,351776165760,4285200096,wR,310068477824,wR,22808860200,wS,wT,161389032693]⟩,⟨[r3v,rlo,r72,rH,r7,r9E,r3,r1,rl,r0X,r2,r4I,rM,rv,r2V,r0l,r4T],[3,w07,43420863488,30090515968,9088897280,12687598592,34199096192,w0I,wn,w0J,8257759232,wp,wb,w3,w5,w6,14573417379]⟩,⟨[r3v,rnX,r2,r0X,r1b,r1,rl,r9E,r40,rr,r0T,rM,rv,r2V,r0l,r72,r4T],[9,w0K,52679735936,231796936293,29061570816,15248940645,w03,108645045888,23797878016,417882603136,w0L,w0M,w04,wz,w05,w0N,43720252137]⟩,⟨[r3v,rjh,r9E,r3,r72,rji,r2G,rl,r7,r0X,r0T,rM,rv,r2V,r0l,rf,r4T],[3,w9,wW,wZ,wV,wX,wY,wn,wU,wa,wH,w00,w3,w5,w6,w01,w0O]⟩,⟨[r3v,rjh,r7,r0X,rji,r3,r2G,rl,r72,r9E,r0T,rM,rv,r2V,r0l,rf,r4T],[3,w9,wU,wa,wX,wZ,wY,wn,wV,wW,wH,w00,w3,w5,w6,w01,w0O]⟩,⟨[r3v,r4I,r72,r3,raM,r2,r9E,ra,rf,rd,r5,r0,rg,rv,r3k,r0p,raN],[1,10914255457,1011730874,171020658,-27449541882,26976063670,3975328777,1296458306,10974807319,4060839106,wf,wc,14975094563,w0,w1,w2,-27602624301]⟩,⟨[r3v,r4I,rj8,r3,r2,r9E,r72,ra,rf,rd,r5,r0,rg,rv,r3k,r0p,rga],[1,10914255457,9149847294,171020658,26976063670,3975328777,1011730874,1296458306,10974807319,4060839106,wf,wc,14975094563,w0,w1,w2,-18452777007]⟩,⟨[r3v,r4I,r72,r3,r2,raa,r9E,ra,rf,rd,r5,r0,rg,rv,r3k,r0p,rnI],[1,10914255457,1011730874,171020658,26976063670,w7,3975328777,1296458306,10974807319,4060839106,wf,wc,14975094563,w0,w1,w2,153082419]⟩]
 theorem Q4:WidePrice73.allOkay73 16 C9=true:=by decide +kernel
-abbrev C10:List FQ.C:=[⟨[r3v,rq,r3,rd,r1b,rlp,r1,ra,rf,r2,r5,r4I,rM,ruR,rlh,r2Q,rd8,r1A],[15,w0e,w0f,w0g,w0h,w0P,w0i,w0j,w0k,w0l,wA,wK,w0m,33580904712,w0n,w0o,16292043000,193112017581]⟩,⟨[r3v,rq,r3,rd,r1b,r1,ra,rf,r2,r5,r4I,rM,r9A,ruS,r1A,r19,rlp,r2I],[15,w0e,w0f,w0g,w0h,w0i,w0j,w0k,w0l,wA,wK,w0m,w0n,w0P,193112017581,w0o,w0P,16292043000]⟩,⟨[r3v,rq,r3,rd,r1b,rq8,r1,ra,rf,r2,r5,r4I,rM,r1A,rlp,r19,rd8,rcu],[15,w0e,w0f,w0g,w0h,33580904712,w0i,w0j,w0k,w0l,wA,wK,w0m,193112017581,w0P,w0o,16292043000,w0n]⟩,⟨[r3v,rnW,rq,rr,rd8,rf,rq8,r1,rl,r4I,r2,r5,r1A,raL,r19,rdc,r0d,rcu],[3,1220298400,39623677940,80682776000,w3,27612989600,11190115112,wa,wn,6101492000,110752079776,476133344,16619782025,14448523712,w6,112800648576,22795555424,w5]⟩,⟨[r3v,rq,rx,rd,r1b,rlp,r1,ra,rf,r2,r5,r4I,rM,r8,r0X,rnH,rd8,rcu],[3,10712551348,19606497024,17538792992,9909543392,w3,67241581623,9245650592,41117994624,108830895648,w9,wp,wb,25168042592,15107044023,w6,w3,w5]⟩,⟨[r3v,rd,rfi,r2,r7,rq,r3,r0X,r5,r1n,rM,r5F,rlq,r0Z,rqc,raL,ram,r5n],[3,wn,w3,61644491430,8664645452,wx,wi,wa,w9,wH,wb,2450552896,w6,44944666726,w5,wz,w02,83039762187]⟩]
+abbrev C10:_L:=[⟨[r3v,rq,r3,rd,r1b,rlp,r1,ra,rf,r2,r5,r4I,rM,ruR,rlh,r2Q,rd8,r1A],[15,w0e,w0f,w0g,w0h,w0P,w0i,w0j,w0k,w0l,wA,wK,w0m,33580904712,w0n,w0o,16292043000,193112017581]⟩,⟨[r3v,rq,r3,rd,r1b,r1,ra,rf,r2,r5,r4I,rM,r9A,ruS,r1A,r19,rlp,r2I],[15,w0e,w0f,w0g,w0h,w0i,w0j,w0k,w0l,wA,wK,w0m,w0n,w0P,193112017581,w0o,w0P,16292043000]⟩,⟨[r3v,rq,r3,rd,r1b,rq8,r1,ra,rf,r2,r5,r4I,rM,r1A,rlp,r19,rd8,rcu],[15,w0e,w0f,w0g,w0h,33580904712,w0i,w0j,w0k,w0l,wA,wK,w0m,193112017581,w0P,w0o,16292043000,w0n]⟩,⟨[r3v,rnW,rq,rr,rd8,rf,rq8,r1,rl,r4I,r2,r5,r1A,raL,r19,rdc,r0d,rcu],[3,1220298400,39623677940,80682776000,w3,27612989600,11190115112,wa,wn,6101492000,110752079776,476133344,16619782025,14448523712,w6,112800648576,22795555424,w5]⟩,⟨[r3v,rq,rx,rd,r1b,rlp,r1,ra,rf,r2,r5,r4I,rM,r8,r0X,rnH,rd8,rcu],[3,10712551348,19606497024,17538792992,9909543392,w3,67241581623,9245650592,41117994624,108830895648,w9,wp,wb,25168042592,15107044023,w6,w3,w5]⟩,⟨[r3v,rd,rfi,r2,r7,rq,r3,r0X,r5,r1n,rM,r5F,rlq,r0Z,rqc,raL,ram,r5n],[3,wn,w3,61644491430,8664645452,wx,wi,wa,w9,wH,wb,2450552896,w6,44944666726,w5,wz,w02,83039762187]⟩]
 theorem Q9:WidePrice73.allOkay73 17 C10=true:=by decide +kernel
-abbrev C11:List FQ.C:=[⟨[r3v,rd,rq,re,r2,ram,rf,ra,r0X,r5,ri,rM,rj9,rv8,rlk,rgf,r7v,raL,r5n],[3,wd,wx,wq,w8,26040678067,wi,wl,wa,w9,wm,wb,w6,22782269467,w5,w3,wz,w02,83039762187]⟩,⟨[r3v,rfi,r3,rgf,r2P,rAh,r2,ra,rf,r0X,r5,r01,rM,rd,rlk,rlq,rbS,rq,r5n],[15,2458863993,w0f,13833179007,w0h,47868441567,w0l,w0j,w0k,w0i,wA,wK,w0m,w0g,w0n,w0o,2004506145,w0e,614690601783]⟩,⟨[r3v,r0X,rfi,ram,r3,rbS,rd,ra,r2,rd9,r0,r2P,r7,r5,rv9,rlj,r01,rq,r5n],[30,823486256460,w0Q,4009012290,215114976000,98543191737,263333404236,180401980236,405274562712,30472666617,219653712000,216496048868,87037759024,16964317440,1336337430,34035262560,177676718080,283016462112,1224570388818]⟩,⟨[r3v,r0X,r8,ram,rx,rbS,rd,ra,r2,rd9,r0,rM,rf,r5,rlk,rlq,r01,rq,r5n],[3,wa,22532550904,w02,5955208828,3659309829,18073327964,9780185564,79961897512,w3,17269722462,4695648738,27466706428,w9,w5,w6,14637239316,11781621292,97677001503]⟩]
+abbrev C11:_L:=[⟨[r3v,rd,rq,re,r2,ram,rf,ra,r0X,r5,ri,rM,rj9,rv8,rlk,rgf,r7v,raL,r5n],[3,wd,wx,wq,w8,26040678067,wi,wl,wa,w9,wm,wb,w6,22782269467,w5,w3,wz,w02,83039762187]⟩,⟨[r3v,rfi,r3,rgf,r2P,rAh,r2,ra,rf,r0X,r5,r01,rM,rd,rlk,rlq,rbS,rq,r5n],[15,2458863993,w0f,13833179007,w0h,47868441567,w0l,w0j,w0k,w0i,wA,wK,w0m,w0g,w0n,w0o,2004506145,w0e,614690601783]⟩,⟨[r3v,r0X,rfi,ram,r3,rbS,rd,ra,r2,rd9,r0,r2P,r7,r5,rv9,rlj,r01,rq,r5n],[30,823486256460,w0Q,4009012290,215114976000,98543191737,263333404236,180401980236,405274562712,30472666617,219653712000,216496048868,87037759024,16964317440,1336337430,34035262560,177676718080,283016462112,1224570388818]⟩,⟨[r3v,r0X,r8,ram,rx,rbS,rd,ra,r2,rd9,r0,rM,rf,r5,rlk,rlq,r01,rq,r5n],[3,wa,22532550904,w02,5955208828,3659309829,18073327964,9780185564,79961897512,w3,17269722462,4695648738,27466706428,w9,w5,w6,14637239316,11781621292,97677001503]⟩]
 theorem Qa:WidePrice73.allOkay73 18 C11=true:=by decide +kernel
-abbrev C12:List FQ.C:=[⟨[r3v,rq,r3,rd,r1b,rlp,r2,ra,rf,r0X,r5,r4I,rM,rlj,rfh,ro,rd8,rAi,rAj,r5n],[15,w0e,w0f,w0g,w0h,13833179007,w0l,w0j,w0k,w0i,wA,wK,w0m,w0o,w0n,2458863993,13833179007,2004506145,34035262560,604855145811]⟩,⟨[r3v,r0X,rq,ram,r3,rbS,rd,ra,r2,r7,r0,r2P,rv9,r5,rd9,rgf,rja,r01,rnL,r5n],[21,wQ,196422387972,4917727986,150580483200,20697440817,183488815212,125436818412,282003058392,57548160304,153757598400,149013530948,wS,11875022208,20697440817,w0Q,wT,124373702656,47649367584,854665568913]⟩,⟨[r3v,r0X,rq,ram,rx,rbS,rd,ra,r2,rM,r0,rf,rlq,r5,rd9,r8,rfh,r01,rnL,r5n],[3,wa,11781621292,w02,5955208828,w3,18073327964,9780185564,79961897512,4695648738,17269722462,27466706428,w6,w9,w3,22532550904,w5,14637239316,wz,97677001503]⟩,⟨[r3v,r0X,rq,ram,rx,rbS,rd,ra,r2,rM,r0,rf,rlq,r5,r8,rfh,rgb,r01,rd9,r5n],[3,wa,10712551348,w02,9696953632,w3,17538792992,9245650592,84505444774,7101056112,14864315088,31208451232,w6,w9,20661678502,w5,wz,13033634400,w3,96073396587]⟩,⟨[r3v,r0X,rq,ram,r3,rbS,rd,ra,r2,r7,r0,r2P,r5,rd9,rfh,rlj,rnL,r01,rgf,r5n],[21,wQ,196422387972,4917727986,150580483200,65540499798,183488815212,125436818412,282003058392,57548160304,153757598400,149013530948,11875022208,17891132214,wS,wT,2806308603,124373702656,4917727986,854665568913]⟩,⟨[r3v,r0X,rq,ram,r3,rbS,rd,ra,r2,r7,r0,r2P,rfh,r5,rd9,rgf,rlj,r01,rgb,r5n],[21,wQ,196422387972,w0Q,150580483200,68346808401,183488815212,125436818412,282003058392,57548160304,153757598400,149013530948,wS,11875022208,20697440817,w0Q,wT,124373702656,2806308603,854665568913]⟩,⟨[r3v,r0X,rq,ram,rj,rbS,rd,ra,r2,rM,r0,rf,rja,r5,rd9,rv8,rlk,r01,rgb,r5n],[3,wa,11781621292,14243879866,5955208828,3659309829,18073327964,9780185564,51474137780,4695648738,17269722462,27466706428,w6,w9,w3,14243879866,w5,14637239316,w02,97677001503]⟩]
+abbrev C12:_L:=[⟨[r3v,rq,r3,rd,r1b,rlp,r2,ra,rf,r0X,r5,r4I,rM,rlj,rfh,ro,rd8,rAi,rAj,r5n],[15,w0e,w0f,w0g,w0h,13833179007,w0l,w0j,w0k,w0i,wA,wK,w0m,w0o,w0n,2458863993,13833179007,2004506145,34035262560,604855145811]⟩,⟨[r3v,r0X,rq,ram,r3,rbS,rd,ra,r2,r7,r0,r2P,rv9,r5,rd9,rgf,rja,r01,rnL,r5n],[21,wQ,196422387972,4917727986,150580483200,20697440817,183488815212,125436818412,282003058392,57548160304,153757598400,149013530948,wS,11875022208,20697440817,w0Q,wT,124373702656,47649367584,854665568913]⟩,⟨[r3v,r0X,rq,ram,rx,rbS,rd,ra,r2,rM,r0,rf,rlq,r5,rd9,r8,rfh,r01,rnL,r5n],[3,wa,11781621292,w02,5955208828,w3,18073327964,9780185564,79961897512,4695648738,17269722462,27466706428,w6,w9,w3,22532550904,w5,14637239316,wz,97677001503]⟩,⟨[r3v,r0X,rq,ram,rx,rbS,rd,ra,r2,rM,r0,rf,rlq,r5,r8,rfh,rgb,r01,rd9,r5n],[3,wa,10712551348,w02,9696953632,w3,17538792992,9245650592,84505444774,7101056112,14864315088,31208451232,w6,w9,20661678502,w5,wz,13033634400,w3,96073396587]⟩,⟨[r3v,r0X,rq,ram,r3,rbS,rd,ra,r2,r7,r0,r2P,r5,rd9,rfh,rlj,rnL,r01,rgf,r5n],[21,wQ,196422387972,4917727986,150580483200,65540499798,183488815212,125436818412,282003058392,57548160304,153757598400,149013530948,11875022208,17891132214,wS,wT,2806308603,124373702656,4917727986,854665568913]⟩,⟨[r3v,r0X,rq,ram,r3,rbS,rd,ra,r2,r7,r0,r2P,rfh,r5,rd9,rgf,rlj,r01,rgb,r5n],[21,wQ,196422387972,w0Q,150580483200,68346808401,183488815212,125436818412,282003058392,57548160304,153757598400,149013530948,wS,11875022208,20697440817,w0Q,wT,124373702656,2806308603,854665568913]⟩,⟨[r3v,r0X,rq,ram,rj,rbS,rd,ra,r2,rM,r0,rf,rja,r5,rd9,rv8,rlk,r01,rgb,r5n],[3,wa,11781621292,14243879866,5955208828,3659309829,18073327964,9780185564,51474137780,4695648738,17269722462,27466706428,w6,w9,w3,14243879866,w5,14637239316,w02,97677001503]⟩]
 theorem Q6:WidePrice73.allOkay73 19 C12=true:=by decide +kernel
 end ProximityPrize.SubmissionBinaryLower.GPayG128Jet73psizx149a0n0L
 end
@@ -169,8 +171,8 @@ set_option maxRecDepth 7200
 set_option linter.unusedVariables false
 set_option linter.unusedSimpArgs false
 private theorem geFarG128Jet73psizx149a0n0L {k r w a G i xT H:ℤ}
-  (m:(G=H → 4*(k-r+w)=H → 0≤xT) ∧ (k-r+w<0 → a+2*G≤k+2*w ∨ 2*G+r-i≤2*k+2*w)):
-  0≤4*(k-r+w) ∨ a+2*G≤k+2*w ∨ 2*G+r-i≤2*k+2*w:=by
+  (m:(G=H → 4*(k-r+w)=H → 0≤xT)∧(k-r+w<0 → a+2*G≤k+2*w∨2*G+r-i≤2*k+2*w)):
+  0≤4*(k-r+w)∨a+2*G≤k+2*w∨2*G+r-i≤2*k+2*w:=by
  by_cases n:k-r+w<0
  ·exact .inr (m.2 n)
  left
@@ -318,7 +320,7 @@ theorem G128Jet73psizx149a0n0L:JRules72 .z .psi 128 ⟨40109760000,37345379200,-
   have rv:2*v≤r:=h.twoV73 hv
   rcases h.step hg with g0x0|g0x0
   ·obtain ⟨M,nu,lmu,xmu,nuq,eqn⟩:=commonBands73 (by decide) g0x0 cost mix jetCost (by decide) (by decide) (by decide)
-   have jlz : L<0 ∨ (2*128≤L ∧ L<4*128) ∨ 6*128≤L:=by
+   have jlz : L<0∨(2*128≤L∧L<4*128)∨6*128≤L:=by
      have hh:=jlog rfl g0x0
      clear * - hh
      omega
@@ -415,7 +417,7 @@ theorem G128Jet73psizx149a0n0L:JRules72 .z .psi 128 ⟨40109760000,37345379200,-
   obtain ⟨lm,la,lb⟩:=h.peak high
   obtain ⟨rest,hb2,hb3,one,se⟩:=cost
   rcases h.bucket hg with g0x0|⟨g0x0,g0x1⟩|⟨g0x0,g0x1⟩|⟨g0x0,g0x1⟩
-  ·have jlz : L<0 ∨ (2*128≤L ∧ L<4*128) ∨ 6*128≤L:=by
+  ·have jlz : L<0∨(2*128≤L∧L<4*128)∨6*128≤L:=by
      have hh:=jlog rfl g0x0
      clear * - hh
      omega

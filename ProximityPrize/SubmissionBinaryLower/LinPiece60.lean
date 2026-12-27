@@ -254,9 +254,8 @@ structure Good (z:K):Prop where
    K0+f.low51≤106850∧2*(j.h z).natDegree+2*(p.r z).natDegree+3*K0≤674639
  bg53:4*((j.h z).natDegree+p.g.natDegree+2*(p.r z).natDegree)+f.low51≤
    1094522+(denominator (f.a z)).natDegree
- -- The same disjunction controls the second column after dividing out H.
  bg72:4*((j.h z).natDegree+p.g.natDegree+2*(p.r z).natDegree)+f.low51≤
-   1048577+(denominator (f.a z)).natDegree ∨
+   1048577+(denominator (f.a z)).natDegree∨
   16*((j.h z).natDegree+p.g.natDegree+2*(p.r z).natDegree)+f.low51≤
    3361799+7*(denominator (f.a z)).natDegree
  pay51:2*(j.h z).natDegree+4*(p.r z).natDegree+2*(f.a z).natDegree+f.low51≤1278300∧
@@ -268,7 +267,7 @@ structure Good (z:K):Prop where
  bg:(j.h z).natDegree+p.g.natDegree+2*(p.r z).natDegree≤364176
  py:j.P.natDegree+(j.h z).natDegree+f.low51≤2478770
  pw:j.P.natDegree+(j.h z).natDegree≤2461324
- aa71:4*((f.a z).natDegree+f.low51)+f.low51≤1048577+(denominator (f.a z)).natDegree ∨
+ aa71:4*((f.a z).natDegree+f.low51)+f.low51≤1048577+(denominator (f.a z)).natDegree∨
   16*((f.a z).natDegree+f.low51)+f.low51≤3361799+7*(denominator (f.a z)).natDegree
  cc70:∀y∈S,(f.c y).natDegree+2*f.low51+(Twin.core47 (f.a z)).natDegree≤4615059
 theorem gd:p.g.natDegree≤364176:=by
@@ -432,7 +431,7 @@ theorem good_many (hard:f.Hard) (hq:q=1∨q=2) (hs:70000000≤ S.card):
   unfold low51
   omega
  have bg72:4*((j.h z).natDegree+p.g.natDegree+2*(p.r z).natDegree)+f.low51≤
-   1048577+(denominator (f.a z)).natDegree ∨
+   1048577+(denominator (f.a z)).natDegree∨
   16*((j.h z).natDegree+p.g.natDegree+2*(p.r z).natDegree)+f.low51≤
    3361799+7*(denominator (f.a z)).natDegree:=by
   have d:=(degABC D).2.1
@@ -457,8 +456,6 @@ theorem good_many (hard:f.Hard) (hq:q=1∨q=2) (hs:70000000≤ S.card):
   omega
  intro y hy
  have cross71:=other71 y hy
- -- Both alternatives in the fundamental cost estimate improve the
- -- constant column when the core of the leading column is large.
  have fee:=cap.2.2.1.2
  have gap:=cap.2.2.2.2
  rw[←a] at fee gap
@@ -509,8 +506,8 @@ variable {f} (j:f.LinearJet)
 namespace Pencil
 variable {j} (p:j.Pencil)
 theorem joint60 (hard:f.Hard) {z:K} (hz:p.Good z):
- (f.a z).natDegree+2*f.low51≤381622 ∧
- (f.c z).natDegree+2*f.low51≤4575922 ∧
+ (f.a z).natDegree+2*f.low51≤381622∧
+ (f.c z).natDegree+2*f.low51≤4575922∧
  (j.h z).natDegree+p.g.natDegree+2*(p.r z).natDegree+f.low51≤381622:=by
  obtain ⟨_,_,_,rt⟩:=hard
  obtain ⟨bn,D,s,a,b,c,h,cap,_⟩:=rt z hz.mem
@@ -539,9 +536,9 @@ theorem ld60 (hard:f.Hard) {z:K} (hz:p.Good z):
 theorem net72 (hard:f.Hard) {z:K} (hz:p.Good z) (B u:K[X])
  (eu:j.h z=B*u) (cop:IsCoprime u (Ndom*p.q0)):
   3*(j.h z).natDegree≤342022+3*f.low51+B.natDegree∧
-  100*u.natDegree≤7835441+72*f.low51 ∧
-  (f.a z).natDegree+3*u.natDegree≤549560+f.low51 ∧
-  (j.h z).natDegree+p.g.natDegree+2*(p.r z).natDegree+3*u.natDegree≤549560+2*f.low51 ∧
+  100*u.natDegree≤7835441+72*f.low51∧
+  (f.a z).natDegree+3*u.natDegree≤549560+f.low51∧
+  (j.h z).natDegree+p.g.natDegree+2*(p.r z).natDegree+3*u.natDegree≤549560+2*f.low51∧
   (f.c z).natDegree+3*u.natDegree≤4743860+f.low51:=by
  obtain ⟨_,_,rich,rt⟩:=hard
  obtain ⟨bn,D,s,a,b,c,h,cap,lowd,_,_,_,forced,_⟩:=rt z hz.mem
@@ -599,15 +596,12 @@ theorem net72 (hard:f.Hard) {z:K} (hz:p.Good z) (B u:K[X])
  unfold wY at b1 c1
  clear * - hh hj eqh charge strong short overall lowd a1 b1 c1 joint
  refine ⟨by linarith,by linarith,by omega,by omega,by omega⟩
-
 theorem net65 (hard:f.Hard) {z:K} (hz:p.Good z) (B u:K[X])
  (eu:j.h z=B*u) (cop:IsCoprime u (Ndom*p.q0)):
   3*(j.h z).natDegree≤342022+3*f.low51+B.natDegree∧
   100*u.natDegree≤7835441+72*f.low51:=by
  have q:=p.net72 hard hz B u eu cop
  exact ⟨q.1,q.2.1⟩
-/-- Recover the common factor even at roots of the squarefree grid.
-The two contact polynomials have an extra copy of the overlap there. -/
 private theorem retain66 {H B N T J:K[X]} (hs:Squarefree H) (nb:B≠0)
  (bt:B^2∣T) (bn:∀D:K[X],D∣H → D∣B → B*D^2∣H*N)
  (m:K[X]) (hit:N^2+T^2*m^2=H^2*J):B^2∣J:=by
@@ -623,7 +617,7 @@ private theorem retain66 {H B N T J:K[X]} (hs:Squarefree H) (nb:B≠0)
  have cp:IsCoprime A C₀:=isCoprime_div_gcd_div_gcd nb
  have sd:Squarefree (D*A):=eh ▸ hs
  have ad:IsCoprime A D:=(squarefree_mul_iff.mp sd).1.symm.isCoprime
- have ab:IsCoprime A B:=by rw[eb]; exact ad.mul_right cp
+ have ab:IsCoprime A B:=by rw[eb];exact ad.mul_right cp
  have vn:B*D∣N:=by
   have v:=bn D dh db
   rw[eh,show B*D^2=D*(B*D) by ring,mul_assoc D A N] at v
@@ -635,8 +629,6 @@ private theorem retain66 {H B N T J:K[X]} (hs:Squarefree H) (nb:B≠0)
  rw[eh,mul_comm B D,mul_pow,mul_pow,mul_assoc (D^2) (A^2) J] at q
  have qa:B^2∣A^2*J:=(mul_dvd_mul_iff_left (pow_ne_zero 2 dn)).mp q
  exact ab.symm.pow_left.pow_right.dvd_of_dvd_mul_left qa
-
-/-- The entire residual polynomial retains four powers of the common factor. -/
 private theorem keepFour67 {B T J:K[X]} (bt:B^2∣T) (bj:B^2∣J) (m A H C:K[X]):
  B^4∣T^4*m+A*H*J^2+C*T^2*J:=by
  have t:B^4∣T^2:=by
@@ -649,7 +641,6 @@ private theorem keepFour67 {B T J:K[X]} (bt:B^2∣T) (bj:B^2∣J) (m A H C:K[X])
  ·exact dvd_mul_of_dvd_left (t.trans (pow_dvd_pow T (by decide:2≤4))) _
  ·exact dvd_mul_of_dvd_right j _
  ·exact dvd_mul_of_dvd_left (dvd_mul_of_dvd_right t _) _
-
 theorem short60 (hard:f.Hard) {z:K} (hz:p.Good z) (N T:K[X]) (tn:T≠0)
  (nd:N.natDegree+f.low51≤1430202+(j.h z).natDegree)
  (td:T.natDegree+f.low51≤381622+(j.h z).natDegree)
@@ -683,8 +674,6 @@ theorem short60 (hard:f.Hard) {z:K} (hz:p.Good z) (N T:K[X]) (tn:T≠0)
  have eu':(j.h z).natDegree=B.natDegree+u.natDegree:=by
   have ne:B*u≠0:=eu ▸ j.hn z hz.mem
   rw[eu,natDegree_mul nb (right_ne_zero_of_mul ne)]
- -- Keep both the width and the joint cost, so the coprime charge
- -- can use its sharp intercept even when there are many low sites.
  obtain ⟨ad₂,cd₂,bb₂⟩:=p.joint60 hard hz
  have ad:=hz.aa51
  have cd:=hz.cc51

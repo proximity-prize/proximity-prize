@@ -10,7 +10,6 @@ open Polynomial B6444Field J65
 open scoped BigOperators Classical
 noncomputable section
 variable {F:Type} [Field F] [CharP F 2]
-
 private theorem lift67 {x y a r:F[X]} (cp:IsCoprime y x)
  (dy:12800<y.natDegree) (da:a.natDegree≤12800) (k:ℕ) (e:a*x^k+r*y=0):
  a=0∧r=0:=by
@@ -22,7 +21,6 @@ private theorem lift67 {x y a r:F[X]} (cp:IsCoprime y x)
  have ny:y≠0:=by intro q;rw[q,natDegree_zero] at dy;omega
  rw[z,zero_mul,zero_add] at e
  exact ⟨z,(mul_eq_zero.mp e).resolve_right ny⟩
-
 private theorem clear67 {a b c d f x y:F[X]} (cp:IsCoprime y x)
  (dy:12800<y.natDegree)
  (da:a.natDegree≤12800) (db:b.natDegree≤12800) (dc:c.natDegree≤12800)
@@ -34,7 +32,6 @@ private theorem clear67 {a b c d f x y:F[X]} (cp:IsCoprime y x)
  obtain ⟨zc,z⟩:=lift67 (r:=d*x+f*y) cp dy dc 2 (by linear_combination z)
  obtain ⟨zd,zf⟩:=lift67 (r:=f) cp dy dd 1 (by linear_combination z)
  exact ⟨za,zb,zc,zd,zf⟩
-
 theorem specialize67 {A B C₀ D E G a b c d f g x y:F[X]} (cp:IsCoprime y x)
  (top:12800<max x.natDegree y.natDegree)
  (dA:A.natDegree≤6400)
@@ -106,7 +103,6 @@ theorem specialize67 {A B C₀ D E G a b c d f g x y:F[X]} (cp:IsCoprime y x)
 end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet.A73
 end EarlierProof
-
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 6600
 namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.A73
@@ -177,24 +173,21 @@ private theorem root [PerfectRing F 2] (i:ℕ) (p:F[X]):
  rw[e,natDegree_mul (pow_ne_zero _ X_ne_zero) (pow_ne_zero _ zero),
   natDegree_X_pow,natDegree_pow] at bound
  omega
-
 private theorem project {A B C₀ a b c:F[X]} {i:ℕ} (p e:F[X])
  (ea:residue 32 i A=Polynomial.X^i*a^32)
  (eb:residue 32 i B=Polynomial.X^i*b^32)
  (ec:residue 32 i C₀=Polynomial.X^i*c^32):
  residue 32 i (form65 A B C₀ (p^32) (e^32))=Polynomial.X^i*(form65 a b c p e)^32:=by
  unfold form65
- rw[residue_add,residue_add,←pow_mul,←pow_mul, show (32*2:ℕ)=2*32 by decide,
+ rw[residue_add,residue_add,←pow_mul,←pow_mul,show (32*2:ℕ)=2*32 by decide,
    pow_mul,pow_mul,filterMul,filterMul,filterMul,filterMul,ea,eb,ec]
  rw[show (32:ℕ)=2^5 by decide,add_pow_char_pow _ _ 2,add_pow_char_pow _ _ 2]
  ring
-
 private theorem raise67 (a b c p e:F[X]):
  (form65 a b c p e)^32=form65 (a^32) (b^32) (c^32) (p^32) (e^32):=by
  unfold form65
  rw[show (32:ℕ)=2^5 by decide,add_pow_char_pow _ _ 2,add_pow_char_pow _ _ 2]
  ring
-
 private theorem choose65 {A B:F[X]} (nz:A≠0∨B≠0):
  ∃ i:ℕ,residue 32 i A≠0∨residue 32 i B≠0:=by
  have aux (x:F[X]) (nx:x≠0):residue 32 (x.natDegree%32) x≠0:=by
@@ -205,7 +198,6 @@ private theorem choose65 {A B:F[X]} (nz:A≠0∨B≠0):
  rcases nz with h|h
  ·exact ⟨_,Or.inl (aux _ h)⟩
  exact ⟨_,Or.inr (aux _ h)⟩
-
 theorem minor67 [PerfectRing F 2] (η:BF64 →+* F) (block:Small73 ((algebraMap F (AlgebraicClosure F)).comp η))
  {A B C₀ D E G p e:F[X]}
  (dA:A.natDegree≤6032) (dB:B.natDegree≤6032) (dC:C₀.natDegree≤6032)
@@ -217,7 +209,7 @@ theorem minor67 [PerfectRing F 2] (η:BF64 →+* F) (block:Small73 ((algebraMap 
  (eq:form65 A B C₀ (p^32) (e^32)*(linear η rowH)^32+form65 D E G (p^32) (e^32)=0)
  (mix:p*form65 A B C₀ (linear η low3) 1=
   e*((linear η rowY)*form65 A B C₀ (linear η low3) 1+form65 D E G (linear η low3) 1)):False:=by
- obtain ⟨i,hi⟩:∃i:ℕ,residue 32 i A≠0 ∨ residue 32 i B≠0 ∨ (residue 32 i C₀≠0∧e.natDegree≤500):=by
+ obtain ⟨i,hi⟩:∃i:ℕ,residue 32 i A≠0∨residue 32 i B≠0∨(residue 32 i C₀≠0∧e.natDegree≤500):=by
   rcases nz with a|b|⟨c,de⟩
   ·obtain ⟨i,h⟩:=choose65 (B:=B) (.inl a)
    exact ⟨i,h.imp_right Or.inl⟩

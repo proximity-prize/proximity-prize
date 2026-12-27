@@ -266,7 +266,7 @@ theorem qeq:y.Q^2=(f.a z*(f.H*f.b z)).derivative:=by rw[y.a,y.b];exact y.w.q2
 theorem qmu:y.Q*r.l*y.E=y.c.n*y.A^2:=by rw[y.lh];exact y.c.qh
 theorem qd:y.Δ∣y.Q:=⟨_,y.w.qd⟩
 theorem dd2:y.Δ^2=delta y.σ:=y.w.dd
-theorem first:g.t∣y.A*(p.dd g z)+y.β*p.FF z ∧
+theorem first:g.t∣y.A*(p.dd g z)+y.β*p.FF z∧
   g.t^2∣y.A^2*p.FF z^2+Ndom*y.β^2*(p.dd g z)^2+y.m*g.hz z*g.t:=by
  have md:IsUnit Ndom.derivative:=by
   rw[y.w.md,isUnit_C,isUnit_iff_ne_zero];exact y.w.mn
@@ -367,8 +367,8 @@ theorem lo (k:Root4):
   Ndom.derivative*f.a z*y.E=y.u k^4+k.l*y.β^4:=by
  rw[y.aeq,u,show (4:ℕ)=2^2 from rfl,add_pow_char_pow _ _ 2 2,mul_pow,k.eq];ring
 theorem acaps:
-  (f.a z).natDegree≤364176∧r.l.natDegree≤95486∧y.E.natDegree≤123291 ∧
-  (Twin.core47 (f.a z)).natDegree≤77555 ∧
+  (f.a z).natDegree≤364176∧r.l.natDegree≤95486∧y.E.natDegree≤123291∧
+  (Twin.core47 (f.a z)).natDegree≤77555∧
   (Twin.core47 (f.a z)).natDegree+2*y.E.natDegree≤256743∧cost y.D≤364176:=by
  obtain ⟨_,c,e,_,_,t,_,g,_⟩:=y.w.guard47 y.unpaid
  rw[y.a]
@@ -400,7 +400,7 @@ theorem uprice54 (k:Root4):
  unfold E at *
  omega
 theorem bcaps (k:Root4):
-  (y.u k).natDegree≤121867∧y.β.natDegree≤121867 ∧
+  (y.u k).natDegree≤121867∧y.β.natDegree≤121867∧
   4*y.A.natDegree=2097152+4*y.β.natDegree:=by
  obtain ⟨a,_,e,_⟩:=y.acaps
  have b:y.β^4=(f.a z*y.E).derivative:=by
@@ -526,7 +526,7 @@ theorem qbound (k:Root4):
   omega
  omega
 theorem joint60 (k:Root4):
-  2*y.Δ.natDegree+over47 y.σ≤728352 ∧
+  2*y.Δ.natDegree+over47 y.σ≤728352∧
   2*y.J.natDegree+4*y.Δ.natDegree+3*over47 y.σ+4*y.β.natDegree+8*y.D.n3+10≤
   8*(cost y.D+r.l.natDegree)+2*y.E.natDegree:=by
  have short:=y.w.cap.short
@@ -548,7 +548,7 @@ theorem joint60 (k:Root4):
  have x2:=natDegree_mul_le (p:=f.a z) (q:=r.l)
  constructor<;>omega
 theorem joint (k:Root4):
-  2*y.Δ.natDegree+over47 y.σ≤728352 ∧
+  2*y.Δ.natDegree+over47 y.σ≤728352∧
   2*y.J.natDegree+4*y.Δ.natDegree+3*over47 y.σ+4*y.β.natDegree≤
   2584626+2*y.E.natDegree:=by
  have h:=y.joint60 k
@@ -558,8 +558,8 @@ theorem joint (k:Root4):
  have cap:cost y.D+r.l.natDegree≤323079+y.D.n3:=by omega
  exact ⟨h.1,by omega⟩
 theorem big {B κ:ℕ} (k:Root4) (ud:2*(g.nz z).natDegree+B+2*r.l.natDegree≤2097148+4*κ):
-  (1048577+y.E.natDegree≤ y.J.natDegree+2*y.Δ.natDegree+over47 y.σ ∧
-    4*y.β.natDegree+over47 y.σ≤487472) ∨
+  (1048577+y.E.natDegree≤ y.J.natDegree+2*y.Δ.natDegree+over47 y.σ∧
+    4*y.β.natDegree+over47 y.σ≤487472)∨
   (2097156+2*(g.t.natDegree+r.l.natDegree)+B+2*y.E.natDegree≤2*y.J.natDegree+4*y.Δ.natDegree+4*κ):=by
  have d:=natDegree_mul_le (p:=y.J) (q:=y.σ.R*g.t+delta y.σ*g.nz z)
  rw[y.phase,natDegree_mul (mul_ne_zero g.tn y.en) ndomN,
@@ -849,9 +849,6 @@ namespace AbRow
 variable {g:s.Square} {p:Parts (s:=s) r} {z:K}
 variable (y:AbRow g p z)
 def orig:=delta y.σ*loc (off y.σ)^2*y.w.C0
--- A triple label contributes three middle contacts. Removing the
--- one simple locator factor leaves at least two orders in m. Differentiating
--- the product defining g squared therefore leaves a root of g.
 theorem gTriple67:y.D.n3≤y.w.g.natDegree:=by
  let H:=Finset.univ.filter fun j:I=>3≤y.D.k j
  have div:loc H∣y.w.g:=by
@@ -891,7 +888,6 @@ theorem gTriple67:y.D.n3≤y.w.g.natDegree:=by
  have a:=natDegree_le_of_dvd div y.w.gn
  unfold KerD45Data.n3
  exact (loc_deg H).symm.le.trans a
-
 theorem kg67:cost y.D+r.l.natDegree≤323079+y.w.g.natDegree:=by
  have sh:=y.w.width63
  rw[←y.lh] at sh

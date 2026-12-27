@@ -38,7 +38,7 @@ theorem reduced_nonzero_of_exact (P Q:BiPoly K) (m:ℕ)
  unfold OrdinaryOrder at precise
  push_neg at precise
  obtain ⟨i,j,hij,nz⟩:=precise
- have room:m ≤ i+j:=by by_contra! h; exact nz (cap i j h)
+ have room:m ≤ i+j:=by by_contra! h;exact nz (cap i j h)
  have eq:m=j+i:=by omega
  have c:=divide_coefficient_after_blow P Q m j divided
  rw[eq,pow_add,mul_assoc] at c
@@ -102,15 +102,15 @@ theorem ordinaryOrder_exists (p:BiPoly K) (pn:p≠0) :
  have h:¬OrdinaryOrder p (u+v+1):=fun h => ne (h u v (by omega))
  exact (not_le_of_gt small) (Nat.find_min' ex h)
 theorem ordinaryOrder_mono (p:BiPoly K) {m n:ℕ} (le:m≤ n)
-  (h:OrdinaryOrder p n):OrdinaryOrder p m :=
+  (h:OrdinaryOrder p n):OrdinaryOrder p m:=
  fun i j lt => h i j (lt.trans_le le)
 theorem common_order_step (p q:BiPoly K) (pn:p≠0) (qn:q≠0)
   (hp:OrdinaryOrder p 1) (hq:OrdinaryOrder q 1) :
-  ∃ (m:ℕ) (v w:BiPoly K),0< m ∧
-   OrdinaryOrder p m∧OrdinaryOrder q m ∧
-   (¬OrdinaryOrder p (m+1)∨¬OrdinaryOrder q (m+1)) ∧
-   blow p=C (X:K[X])^m*v∧blow q=C (X:K[X])^m*w ∧
-   ((residue v≠0∧(residue v).natDegree≤ m) ∨
+  ∃ (m:ℕ) (v w:BiPoly K),0< m∧
+   OrdinaryOrder p m∧OrdinaryOrder q m∧
+   (¬OrdinaryOrder p (m+1)∨¬OrdinaryOrder q (m+1))∧
+   blow p=C (X:K[X])^m*v∧blow q=C (X:K[X])^m*w∧
+   ((residue v≠0∧(residue v).natDegree≤ m)∨
     (residue w≠0∧(residue w).natDegree≤ m)):=by
  obtain ⟨a,oa,ea⟩:=ordinaryOrder_exists p pn
  obtain ⟨b,ob,eb⟩:=ordinaryOrder_exists q qn
@@ -173,7 +173,7 @@ section
 set_option maxHeartbeats 2000000
 local notation (priority := high) "X" => Polynomial.X
 variable {K:Type*} [Field K] [CharP K 2]
-noncomputable def commonEvalOrder (p q:BiPoly K) (s:K[X]):ℕ :=
+noncomputable def commonEvalOrder (p q:BiPoly K) (s:K[X]):ℕ:=
  if q.eval s=0 then rootMultiplicity 0 (p.eval s)
  else min (rootMultiplicity 0 (p.eval s)) (rootMultiplicity 0 (q.eval s))
 theorem evaluation_order_step (p q v w:BiPoly K) (s u:K[X]) (m:ℕ)
@@ -194,13 +194,13 @@ theorem evaluation_order_step (p q v w:BiPoly K) (s u:K[X]) (m:ℕ)
   conv_lhs => rw[mul_comm,←sub_zero (X:K[X]),←C_0]
   rw[rootMultiplicity_mul_X_sub_C_pow an,add_comm]
  refine ⟨nz,?_⟩
- have e:rootMultiplicity 0 (p.eval s)=m+rootMultiplicity 0 (v.eval u) :=
+ have e:rootMultiplicity 0 (p.eval s)=m+rootMultiplicity 0 (v.eval u):=
   l.symm ▸ orders _ nz
  unfold commonEvalOrder
  by_cases h:w.eval u=0
  ·simp only[h,mulzero.mpr h,if_true]
   exact e
- ·rw[if_neg (by intro z; exact h (mulzero.mp z)),if_neg h,e,r,orders _ h]
+ ·rw[if_neg (by intro z;exact h (mulzero.mp z)),if_neg h,e,r,orders _ h]
   omega
 theorem eval_residue (p:BiPoly K) (s:K[X]) :
   (p.eval s).eval 0=(residue p).eval (s.eval 0):=by
@@ -216,7 +216,7 @@ theorem common_eval_positive (p q:BiPoly K) (s:K[X]) (nz:p.eval s≠0) :
  rw[←eval_residue,←eval_residue]
  unfold commonEvalOrder
  by_cases z:q.eval s=0
- ·rw[if_pos z,e _ nz,z,eval_zero]; simp
+ ·rw[if_pos z,e _ nz,z,eval_zero];simp
  ·rw[if_neg z,lt_min_iff,e _ nz,e _ z]
 theorem shift_order_one_iff (p:BiPoly K) (y:K) :
   OrdinaryOrder (shiftBi 0 y p) 1↔(residue p).eval y=0:=by
@@ -261,11 +261,11 @@ private theorem shift_vertical_ne_zero (p:BiPoly K) (pn:p≠0) (y:K) :
  exact fun v => pn ((taylorEquiv (C y)).injective (by simpa using v))
 theorem normalize_common_residue (p q:BiPoly K) (pn:p≠0) (qn:q≠0)
   (y:K) (hy:(residue p).eval y=0) (ky:(residue q).eval y=0) :
-  ∃ (m:ℕ) (v w:BiPoly K),0< m ∧
-   OrdinaryOrder (shiftBi 0 y p) m∧OrdinaryOrder (shiftBi 0 y q) m ∧
-   (¬OrdinaryOrder (shiftBi 0 y p) (m+1)∨¬OrdinaryOrder (shiftBi 0 y q) (m+1)) ∧
-   blow (shiftBi 0 y p)=C (X:K[X])^m*v∧blow (shiftBi 0 y q)=C (X:K[X])^m*w ∧
-   v≠0∧w≠0 ∧
+  ∃ (m:ℕ) (v w:BiPoly K),0< m∧
+   OrdinaryOrder (shiftBi 0 y p) m∧OrdinaryOrder (shiftBi 0 y q) m∧
+   (¬OrdinaryOrder (shiftBi 0 y p) (m+1)∨¬OrdinaryOrder (shiftBi 0 y q) (m+1))∧
+   blow (shiftBi 0 y p)=C (X:K[X])^m*v∧blow (shiftBi 0 y q)=C (X:K[X])^m*w∧
+   v≠0∧w≠0∧
    ∀ s u:K[X],s=C y+X*u → p.eval s≠0 →
     v.eval u≠0∧commonEvalOrder p q s=m+commonEvalOrder v w u:=by
  obtain ⟨m,v,w,pos,op,oq,ex,eqp,eqq,_⟩:=common_order_step
@@ -324,7 +324,7 @@ theorem hasse_taylor (A:K[X]) (k:ℕ):hasseDeriv k (taylor x A)=taylor x (hasseD
   nsmul_eq_mul,eval_mul,eval_natCast]
 include N in
 theorem move_d12 (y:E):
-  move x (d.d1 y)=d.d1 (move x y) ∧
+  move x (d.d1 y)=d.d1 (move x y)∧
   move x (d.d2 y)=d.d2 (move x y):=by
  obtain ⟨a,b,bn,e⟩:=IsFractionRing.div_surjective K[X] y
  have n:φ b≠0:=(_root_.map_ne_zero_iff _ (IsFractionRing.injective K[X] E)).mpr
@@ -474,7 +474,7 @@ theorem Travel51.extend51 (u:Travel51 d h f r m b y D ws R W):
   ·simpa only [map_mul,map_pow,liftRat_map,liftRat_value N NL] using congrArg (σ) u.gw
 open Grove
 namespace Layout
-def highAt (T:K[X]) (v:E):= ∀x:K,T.eval x=0→ high (2*rootMultiplicity x T) (move x v)
+def highAt (T:K[X]) (v:E):=∀x:K,T.eval x=0→ high (2*rootMultiplicity x T) (move x v)
 def impact (q:Layout) (h f:BiPoly K) (r m T₀ T₁:K[X]) (y z:E) (a:q.space K):=
  let F:=q.family h f r m
  highAt T₀ (F.out y z a)∧highAt T₁ (F.four y a)
@@ -528,9 +528,6 @@ theorem paidEven60 {M:Type} [AddCommGroup M] [Module K M] [FiniteDimensional K M
  have j:=map_dvd (expand K 2) hu
  change expand K 2 (B^l)∣expand K 2 (contract 2 (A u)) at j
  rwa [map_pow,he,←pow_mul,expand_contract 2 (flat u) nz] at j
-/-- The last pair of columns has degree at most seven. The padding
-    test for those two columns therefore uses only the first eight
-    entries of the triangular budget. -/
 theorem pad54 (q:Layout) {t:K[X]} (tn:t≠0)
    (pc:max (2*q.n 2 0) (5+2*q.n 2 1)≤14):
   Budget K (5844*t.natDegree) (q.Padded t):=by
@@ -617,7 +614,7 @@ theorem liftFixed [IsGalois K L] (P:L[X])
   have e:=congrArg (fun q:L[X]=>q.coeff i) (fixed s)
   rw[coeff_map] at e
   exact e
-def makeLoc (V:Finset L) (w:L→ℕ):L[X]:= ∏x∈V,(X-C x)^w x
+def makeLoc (V:Finset L) (w:L→ℕ):L[X]:=∏x∈V,(X-C x)^w x
 omit [CharP L 2] in
 theorem loc_nonzero (V:Finset L) (w:L→ℕ):makeLoc V w≠0:=
  Finset.prod_ne_zero_iff.mpr (fun x _=> pow_ne_zero _ (X_sub_C_ne_zero x))
@@ -658,7 +655,7 @@ theorem loc_fixed (V:Finset L) (w:L→ℕ)
 omit [CharP K 2] [CharP L 2] in
 theorem locator [IsGalois K L] (V:Finset L) (w:L→ℕ)
   (inv:∀s:L≃ₐ[K]L,∀x∈V,s x∈V∧w (s x)=w x):
-  ∃A:K[X],A≠0∧A.natDegree=∑x∈V,w x ∧
+  ∃A:K[X],A≠0∧A.natDegree=∑x∈V,w x∧
     ∀x:L,rootMultiplicity x (A.map ι)=if x∈V then w x else 0:=by
   obtain ⟨A,eq⟩:=liftFixed (makeLoc V w) (loc_fixed V w inv)
   refine ⟨A,?_,?_,by rw[eq];exact loc_order V w⟩
@@ -669,7 +666,7 @@ open Grove
 theorem toll [IsGalois K L] [IsAlgClosed L] (r:K[X]) (V:Finset L) (w:L→ℕ)
   (inv:∀s:L≃ₐ[K]L,∀x∈V,s x∈V∧w (s x)=w x)
   (unit:∀x∈V,(μ r).eval x≠0):
-  ∃A:K[X],A≠0∧IsCoprime A r∧A.natDegree=∑x∈V,w x ∧
+  ∃A:K[X],A≠0∧IsCoprime A r∧A.natDegree=∑x∈V,w x∧
     ∀z:EL,(∀x∈V,high (2*w x) (move x z))→ Layout.highAt (μ A) z:=by
   obtain ⟨A,an,ad,am⟩:=locator V w inv
   have sub (x:L) (e:(μ A).eval x=0):x∈V:=by
@@ -699,13 +696,13 @@ namespace Bill
 variable (b:Bill K L)
 def scale (i:ℕ) (x:L):=b.mass x-i*b.rate x
 def funded (r:K[X]) (S T:ℕ):=
- (∀x∈b.sites,(μ r).eval x≠0)∧S≤∑x∈b.sites,b.mass x ∧
+ (∀x∈b.sites,(μ r).eval x≠0)∧S≤∑x∈b.sites,b.mass x∧
  ∑x∈b.sites,b.rate x≤ T
 def enforces (i:ℕ) (z:EL):=
  ∀x∈b.sites,high (2*(b.scale i x)) (move x z)
 theorem realize [IsGalois K L] [IsAlgClosed L] {r:K[X]} {S T:ℕ}
   (fee:b.funded r S T) (i:ℕ):
-  ∃A:K[X],A≠0∧IsCoprime A r∧S-i*T≤ A.natDegree ∧
+  ∃A:K[X],A≠0∧IsCoprime A r∧S-i*T≤ A.natDegree∧
     ∀z:EL,b.enforces i z→ Layout.highAt (μ A) z:=by
   have inv: ∀s:L≃ₐ[K]L,∀x∈b.sites,s x∈b.sites∧b.scale i (s x)=b.scale i x:=by
    intro s x hx
@@ -736,7 +733,7 @@ structure Planting (L:Type) [Field L] (I J:Type) where
  plot:J→ Garden L I
 namespace Planting
 variable {I J:Type} (P:Planting K I J)
-def cost:= ∑i∈P.rows,(P.plot i).cost
+def cost:=∑i∈P.rows,(P.plot i).cost
 def provides (h f:BiPoly K) (d:Hasse E) (y:E) (x:K) (m t:ℕ):=
   let h':=h.map (shifted x)
   let f':=f.map (shifted x)
@@ -872,6 +869,6 @@ variable {I J:Type}
 namespace Planting
 variable (P:Planting L I J)
 def provided (h f:BiPoly K) (r:K[X]) (dL:Hasse EL) (y:E) (S T:ℕ):=
-  ∃b:Bill K L,b.funded r S T ∧
+  ∃b:Bill K L,b.funded r S T∧
    ∀x∈b.sites,P.provides (h.map μ) (f.map μ) dL (σ y) x (b.mass x) (b.rate x)
 variable [IsAlgClosed L] [IsGalois K L]

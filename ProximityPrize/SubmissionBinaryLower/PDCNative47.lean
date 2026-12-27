@@ -26,8 +26,8 @@ section
 private theorem cubic_id47 (a b c d e t:F)
   (G:(a*c+b^2)*e+(a*d+b*c)*d+(b*d+c^2)*c=0)
   (T:(a*c+b^2)*t+(a*d+b*c)*e+(b*d+c^2)*d=0):
-  (a*c+b^2+(a*d+b*c)+(b*d+c^2))^3=(a*c+b^2)^2*((a+b+e+t)*(c+d+e+t)+(b+t)^2) ∧
-  (a*d+b*c)^3=(a*c+b^2)^2*(a*t+b*e) ∧
+  (a*c+b^2+(a*d+b*c)+(b*d+c^2))^3=(a*c+b^2)^2*((a+b+e+t)*(c+d+e+t)+(b+t)^2)∧
+  (a*d+b*c)^3=(a*c+b^2)^2*(a*t+b*e)∧
   (b*d+c^2)^3=(a*c+b^2)^2*(d*t+e^2):=by
  refine ⟨?_,?_,?_⟩
  ·linear_combination (a^2*c+a^2*d+a*b^2+a*b*d+a*c^2+a*c*e+b^3+b^2*d+b^2*e+b*c^2+b*c*d+c^3)*G+(a^2*c+a*b^2+a*b*c+a*c^2+a*c*d+b^3+b^2*c+b^2*d)*T+CharTwo.two_eq_zero (R:=F)*(a^3*c^2*d-a^3*c^2*e-a^3*c^2*t+a^3*c*d^2-a^3*c*d*e+2*a^2*b^2*c*d-2*a^2*b^2*c*e-2*a^2*b^2*c*t+a^2*b^2*d^2-a^2*b^2*d*e+a^2*b*c^3+3*a^2*b*c^2*d-a^2*b*c^2*e-2*a^2*b*c^2*t+3*a^2*b*c*d^2-a^2*b*c*d*e+a^2*b*d^3+a^2*c^4+2*a^2*c^3*d-a^2*c^3*e-a^2*c^3*t+a^2*c^2*d^2-a^2*c^2*d*e-a^2*c^2*d*t-a^2*c^2*e^2-a^2*c^2*e*t-a^2*c^2*t^2-a^2*c*d^2*e+a*b^4*d-a*b^4*e-a*b^4*t+2*a*b^3*c^2+4*a*b^3*c*d-2*a*b^3*c*e-4*a*b^3*c*t+2*a*b^3*d^2-a*b^3*d*e+4*a*b^2*c^3+7*a*b^2*c^2*d-2*a*b^2*c^2*e-2*a*b^2*c^2*t+3*a*b^2*c*d^2-2*a*b^2*c*d*e-2*a*b^2*c*d*t-2*a*b^2*c*e^2-2*a*b^2*c*e*t-2*a*b^2*c*t^2+a*b^2*d^3-a*b^2*d^2*e+3*a*b*c^4+4*a*b*c^3*d-a*b*c^3*e+2*a*b*c^2*d^2-2*a*b*c^2*d*e-a*b*c*d^3+a*c^5+a*c^4*d-a*c^4*e-a*c^3*d^2+b^5*c+b^5*d-b^5*e-2*b^5*t+3*b^4*c^2+2*b^4*c*d-b^4*c*e-b^4*c*t+b^4*d^2-b^4*d*e-b^4*d*t-b^4*e^2-b^4*e*t-b^4*t^2+3*b^3*c^3+4*b^3*c^2*d-b^3*c^2*e-2*b^3*c*d*e+3*b^2*c^4+b^2*c^3*d-b^2*c^3*e+b*c^5)
@@ -46,7 +46,7 @@ def oddG47 (x0 x1 x2 x3 x6 x7:F):F:=
  x0^2*x1+x0^2*x3+x0*x2*x7+x0*x3*x6+x1^3+x1^2*x7+x1*x2*x6+x1*x3*x7+x2^2*x7+x3*x7^2
 theorem zeroG47 (s:Coeff F) (u:F) (hu:u≠0)
   (ns: ∀ z:F,z^2≠u) (zero:tri45 s u=0):
-  Gpoly (s.a^8) (u*(s.b+1)^8) (u^2*s.c^8) (u^3*s.d^8) (u^6*s.i^8) (u^7*s.j^8)=0 ∧
+  Gpoly (s.a^8) (u*(s.b+1)^8) (u^2*s.c^8) (u^3*s.d^8) (u^6*s.i^8) (u^7*s.j^8)=0∧
   oddG47 (s.a^8) (u*(s.b+1)^8) (u^2*s.c^8) (u^3*s.d^8) (u^6*s.i^8) (u^7*s.j^8)=0:=by
  have zh:=gpoly_expansion s u hu
  rw[zero,mul_zero] at zh
@@ -76,7 +76,7 @@ theorem components47 (x0 x1 x2 x3 x6 x7:F) (g0:Gpoly x0 x1 x2 x3 x6 x7=0)
   let m:=a*c+b^2
   let k:=a*d+b*c
   let l:=b*d+c^2
-  m*e+k*d+l*c=0∧m*x3+k*e+l*d=0 ∧
+  m*e+k*d+l*c=0∧m*x3+k*e+l*d=0∧
   (m+k+l)^3=m^2*(x6*x0+x7^2)∧k^3=m^2*(a*x3+b*e)∧l^3=m^2*(d*x3+e^2):=by
  intro a b c d e m k l
  have g:m*e+k*d+l*c=0:=by
@@ -213,14 +213,14 @@ def weightA47 (u P Q R:F):=Q/u+R+P^2*(u⁻¹+P)
 def weightB47 (u P Q:F):=P*(u⁻¹+P)+Q
 def weightC47 (u P:F):=u⁻¹+P
 def Bound47 (p:Place F) (A u P Q R S T U V:F) (n:ℤ):Prop:=
- p.lb (A^24*((Q*S+R^2)*(weightA47 u P Q R)^3)) n ∧
- p.lb (A^24*((Q*V+R*U)*(weightB47 u P Q)^3)) n ∧
+ p.lb (A^24*((Q*S+R^2)*(weightA47 u P Q R)^3)) n∧
+ p.lb (A^24*((Q*V+R*U)*(weightB47 u P Q)^3)) n∧
  p.lb (A^24*((T*V+U^2)*(weightC47 u P)^3)) n
 private theorem eqs47 (u g G H I:F) (hu:u≠0) (hg:g≠0):
   g^2*(g+u*G+u^2*H+u^3*I)+(g+u*G)^3 =
-   u^3*g^3*weightA47 u (G/g) (H/g) (I/g) ∧
+   u^3*g^3*weightA47 u (G/g) (H/g) (I/g)∧
   g^2*(g+u*G+u^2*H)+g*(g+u*G)^2 =
-   u^2*g^3*weightB47 u (G/g) (H/g) ∧
+   u^2*g^3*weightB47 u (G/g) (H/g)∧
   g^2*(g+u*G)=u*g^3*weightC47 u (G/g):=by
  unfold weightA47 weightB47 weightC47
  refine ⟨?_,?_,?_⟩<;>field_simp
@@ -361,9 +361,9 @@ theorem directOrd47 {A u P Q R S T U V:F} {x y z a b c e f g h w:ℤ}
   (hu:u≠0) (p1:p.lb P x) (q:p.lb Q y) (r:p.lb R z)
   (s:p.lb S a) (t:p.lb T b) (u6:p.lb U c) (u7:p.lb V e)
   (cc:p.lb (u⁻¹+P) f)
-  (cost:g≤ y-p.ord u∧g≤ z∧g≤2*x+f∧h≤ x+f∧h≤ y ∧
-   w≤24*p.ord A+y+a+3*g∧w≤24*p.ord A+2*z+3*g ∧
-   w≤24*p.ord A+y+e+3*h∧w≤24*p.ord A+z+c+3*h ∧
+  (cost:g≤ y-p.ord u∧g≤ z∧g≤2*x+f∧h≤ x+f∧h≤ y∧
+   w≤24*p.ord A+y+a+3*g∧w≤24*p.ord A+2*z+3*g∧
+   w≤24*p.ord A+y+e+3*h∧w≤24*p.ord A+z+c+3*h∧
    w≤24*p.ord A+b+e+3*f∧w≤24*p.ord A+2*c+3*f):
   Bound47 p A u P Q R S T U V w:=by
  obtain ⟨l1,l2,l3,l4,l5,h1,h2,h3,h4,h5,h6⟩:=cost
@@ -396,15 +396,15 @@ theorem globalOrd47 (hu:u≠0) (an:A≠0)
  unfold t1 at h1
  unfold t2 at h2
  unfold t3 at h3
- have x:=unscaleOne47 p an h1 (k:= -k) (by unfold k;omega)
- apply directOrd47 p (g:= -4*k) (h:= -3*k) hu x
-  (unscale47 p an h2 (k:= -3*k) (by unfold k;omega))
-  (unscale47 p an h3 (k:= -4*k) (by unfold k;omega))
-  (unscale47 p an h4 (k:= -7*k+d) (by unfold k;omega))
-  (unscale47 p an h5 (k:= -8*k+d) (by unfold k;omega))
-  (unscale47 p an h6 (k:= -10*k+d) (by unfold k;omega))
-  (unscale47 p an h7 (k:= -11*k+d) (by unfold k;omega))
-  ((invLower47 p hu (q:= -k) (by omega)).add x)
+ have x:=unscaleOne47 p an h1 (k:=-k) (by unfold k;omega)
+ apply directOrd47 p (g:=-4*k) (h:=-3*k) hu x
+  (unscale47 p an h2 (k:=-3*k) (by unfold k;omega))
+  (unscale47 p an h3 (k:=-4*k) (by unfold k;omega))
+  (unscale47 p an h4 (k:=-7*k+d) (by unfold k;omega))
+  (unscale47 p an h5 (k:=-8*k+d) (by unfold k;omega))
+  (unscale47 p an h6 (k:=-10*k+d) (by unfold k;omega))
+  (unscale47 p an h7 (k:=-11*k+d) (by unfold k;omega))
+  ((invLower47 p hu (q:=-k) (by omega)).add x)
  unfold k
  omega
 theorem multipleOrd47 (hu:u≠0) (an:A≠0)
@@ -419,7 +419,7 @@ theorem multipleOrd47 (hu:u≠0) (an:A≠0)
  unfold t2 at h2
  unfold t3 at h3
  apply directOrd47 p (g:=d-4*p.ord A-2) (h:=d-3*p.ord A-1) hu
-  (unscaleOne47 p an h1 (k:= -p.ord A-1) (by omega))
+  (unscaleOne47 p an h1 (k:=-p.ord A-1) (by omega))
   (unscale47 p an h2 (k:=d-3*p.ord A-1) (by omega))
   (unscale47 p an h3 (k:=d-4*p.ord A-2) (by omega))
   (unscale47 p an h4 (k:=d-7*p.ord A-1) (by omega))
@@ -438,8 +438,8 @@ theorem lowerInv47 (a b c d e f g P Q R S T U V x y:F)
   (a5:e+d*P+c*Q+b*R+a*S+T=0)
   (a6:f+e*P+d*Q+c*R+b*S+a*T+U=0)
   (a7:g+f*P+e*Q+d*R+c*S+b*T+a*U+V=0):
-  b*(d+x)+c^2=invM047 P Q R S T U V x y ∧
-  b*g+c*f=invM147 P Q R S T U V x y ∧
+  b*(d+x)+c^2=invM047 P Q R S T U V x y∧
+  b*g+c*f=invM147 P Q R S T U V x y∧
   (e+y)*g+f^2=invM247 P Q R S T U V x y:=by
  subst a b c d
  have a5':e=P^5+P^2*R+P*Q^2+T:=by
@@ -479,63 +479,63 @@ theorem inverseBounds47 (p:Place F) (u P Q R S T U V x y A:F)
   (hU:p.lb U (-k-10*p.ord A))
   (hV:p.lb V (-k-11*p.ord A))
   (hx:p.lb x k) (hy:p.lb y k):
-  p.lb (A^24*(invM047 P Q R S T U V x y*(Q/u+R)^3)) (-9*k) ∧
-  p.lb (A^24*(invM147 P Q R S T U V x y*(P/u+Q)^3)) (-9*k) ∧
+  p.lb (A^24*(invM047 P Q R S T U V x y*(Q/u+R)^3)) (-9*k)∧
+  p.lb (A^24*(invM147 P Q R S T U V x y*(P/u+Q)^3)) (-9*k)∧
   p.lb (A^24*(invM247 P Q R S T U V x y*(u⁻¹+P)^3)) (-9*k):=by
- have P₁:=((hQ.div hu).weaken (m:= -k-4*p.ord A) (by omega)).add hR
- have P₂:=((hP.div hu).weaken (m:= -k-3*p.ord A) (by omega)).add hQ
- have P₃:=(invLower47 p hu (q:= -k-p.ord A) (by omega)).add hP
+ have P₁:=((hQ.div hu).weaken (m:=-k-4*p.ord A) (by omega)).add hR
+ have P₂:=((hP.div hu).weaken (m:=-k-3*p.ord A) (by omega)).add hQ
+ have P₃:=(invLower47 p hu (q:=-k-p.ord A) (by omega)).add hP
  have aa0:p.lb A (p.ord A):=Or.inr (le_refl _)
  have ah:=aa0.power 24 (by decide)
  refine ⟨?_,?_,?_⟩
  ·have m:p.lb (invM047 P Q R S T U V x y) (-6*k-10*p.ord A):=by
    unfold invM047
-   have t0:=((hP.power 2 (by decide)).mul hS).weaken (m:= -6*k-10*p.ord A) (by omega)
-   have t1:=((hP.power 2 (by decide)).mul hx).weaken (m:= -6*k-10*p.ord A) (by omega)
-   have t2:=(hQ.power 3 (by decide)).weaken (m:= -6*k-10*p.ord A) (by omega)
-   have t3:=(hQ.mul hS).weaken (m:= -6*k-10*p.ord A) (by omega)
-   have t4:=(hQ.mul hx).weaken (m:= -6*k-10*p.ord A) (by omega)
-   have t5:=(hR.power 2 (by decide)).weaken (m:= -6*k-10*p.ord A) (by omega)
+   have t0:=((hP.power 2 (by decide)).mul hS).weaken (m:=-6*k-10*p.ord A) (by omega)
+   have t1:=((hP.power 2 (by decide)).mul hx).weaken (m:=-6*k-10*p.ord A) (by omega)
+   have t2:=(hQ.power 3 (by decide)).weaken (m:=-6*k-10*p.ord A) (by omega)
+   have t3:=(hQ.mul hS).weaken (m:=-6*k-10*p.ord A) (by omega)
+   have t4:=(hQ.mul hx).weaken (m:=-6*k-10*p.ord A) (by omega)
+   have t5:=(hR.power 2 (by decide)).weaken (m:=-6*k-10*p.ord A) (by omega)
    exact (((((t0.add t1).add t2).add t3).add t4).add t5)
   exact (ah.mul (m.mul (P₁.power 3 (by decide)))).weaken (by omega)
  ·have m:p.lb (invM147 P Q R S T U V x y) (-6*k-14*p.ord A):=by
    unfold invM147
-   have t0:=((hP.power 5 (by decide)).mul hS).weaken (m:= -6*k-14*p.ord A) (by omega)
-   have t1:=((hP.power 4 (by decide)).mul hT).weaken (m:= -6*k-14*p.ord A) (by omega)
-   have t2:=((hP.power 3 (by decide)).mul (hQ.power 3 (by decide))).weaken (m:= -6*k-14*p.ord A) (by omega)
-   have t3:=((hP.power 3 (by decide)).mul hU).weaken (m:= -6*k-14*p.ord A) (by omega)
-   have t4:=(((hP.power 2 (by decide)).mul (hQ.power 2 (by decide))).mul hR).weaken (m:= -6*k-14*p.ord A) (by omega)
-   have t5:=(((hP.power 2 (by decide)).mul hQ).mul hT).weaken (m:= -6*k-14*p.ord A) (by omega)
-   have t6:=(((hP.power 2 (by decide)).mul hR).mul hS).weaken (m:= -6*k-14*p.ord A) (by omega)
-   have t7:=((hP.power 2 (by decide)).mul hV).weaken (m:= -6*k-14*p.ord A) (by omega)
-   have t8:=((hP.mul hQ).mul (hR.power 2 (by decide))).weaken (m:= -6*k-14*p.ord A) (by omega)
-   have t9:=(hQ.mul hV).weaken (m:= -6*k-14*p.ord A) (by omega)
-   have t10:=(hR.power 3 (by decide)).weaken (m:= -6*k-14*p.ord A) (by omega)
-   have t11:=(hR.mul hU).weaken (m:= -6*k-14*p.ord A) (by omega)
+   have t0:=((hP.power 5 (by decide)).mul hS).weaken (m:=-6*k-14*p.ord A) (by omega)
+   have t1:=((hP.power 4 (by decide)).mul hT).weaken (m:=-6*k-14*p.ord A) (by omega)
+   have t2:=((hP.power 3 (by decide)).mul (hQ.power 3 (by decide))).weaken (m:=-6*k-14*p.ord A) (by omega)
+   have t3:=((hP.power 3 (by decide)).mul hU).weaken (m:=-6*k-14*p.ord A) (by omega)
+   have t4:=(((hP.power 2 (by decide)).mul (hQ.power 2 (by decide))).mul hR).weaken (m:=-6*k-14*p.ord A) (by omega)
+   have t5:=(((hP.power 2 (by decide)).mul hQ).mul hT).weaken (m:=-6*k-14*p.ord A) (by omega)
+   have t6:=(((hP.power 2 (by decide)).mul hR).mul hS).weaken (m:=-6*k-14*p.ord A) (by omega)
+   have t7:=((hP.power 2 (by decide)).mul hV).weaken (m:=-6*k-14*p.ord A) (by omega)
+   have t8:=((hP.mul hQ).mul (hR.power 2 (by decide))).weaken (m:=-6*k-14*p.ord A) (by omega)
+   have t9:=(hQ.mul hV).weaken (m:=-6*k-14*p.ord A) (by omega)
+   have t10:=(hR.power 3 (by decide)).weaken (m:=-6*k-14*p.ord A) (by omega)
+   have t11:=(hR.mul hU).weaken (m:=-6*k-14*p.ord A) (by omega)
    exact (((((((((((t0.add t1).add t2).add t3).add t4).add t5).add t6).add t7).add t8).add t9).add t10).add t11)
   exact (ah.mul (m.mul (P₂.power 3 (by decide)))).weaken (by omega)
  ·have m:p.lb (invM247 P Q R S T U V x y) (-6*k-20*p.ord A):=by
    unfold invM247
-   have t0:=((hP.power 7 (by decide)).mul hy).weaken (m:= -6*k-20*p.ord A) (by omega)
-   have t1:=((hP.power 5 (by decide)).mul hV).weaken (m:= -6*k-20*p.ord A) (by omega)
-   have t2:=(((hP.power 4 (by decide)).mul hR).mul hy).weaken (m:= -6*k-20*p.ord A) (by omega)
-   have t3:=((hP.power 4 (by decide)).mul (hS.power 2 (by decide))).weaken (m:= -6*k-20*p.ord A) (by omega)
-   have t4:=(((hP.power 3 (by decide)).mul (hQ.power 2 (by decide))).mul hT).weaken (m:= -6*k-20*p.ord A) (by omega)
-   have t5:=((hP.power 3 (by decide)).mul (hR.power 3 (by decide))).weaken (m:= -6*k-20*p.ord A) (by omega)
-   have t6:=(((hP.power 2 (by decide)).mul hR).mul hV).weaken (m:= -6*k-20*p.ord A) (by omega)
-   have t7:=((hP.power 2 (by decide)).mul (hT.power 2 (by decide))).weaken (m:= -6*k-20*p.ord A) (by omega)
-   have t8:=(((hP.power 2 (by decide)).mul hT).mul hy).weaken (m:= -6*k-20*p.ord A) (by omega)
-   have t9:=((hP.mul (hQ.power 4 (by decide))).mul hR).weaken (m:= -6*k-20*p.ord A) (by omega)
-   have t10:=((hP.mul (hQ.power 2 (by decide))).mul hV).weaken (m:= -6*k-20*p.ord A) (by omega)
-   have t11:=((hP.mul (hR.power 2 (by decide))).mul hT).weaken (m:= -6*k-20*p.ord A) (by omega)
-   have t12:=((hP.mul (hR.power 2 (by decide))).mul hy).weaken (m:= -6*k-20*p.ord A) (by omega)
-   have t13:=(hQ.power 6 (by decide)).weaken (m:= -6*k-20*p.ord A) (by omega)
-   have t14:=(((hQ.power 2 (by decide)).mul hR).mul hT).weaken (m:= -6*k-20*p.ord A) (by omega)
-   have t15:=(((hQ.power 2 (by decide)).mul hR).mul hy).weaken (m:= -6*k-20*p.ord A) (by omega)
-   have t16:=(hR.power 4 (by decide)).weaken (m:= -6*k-20*p.ord A) (by omega)
-   have t17:=(hT.mul hV).weaken (m:= -6*k-20*p.ord A) (by omega)
-   have t18:=(hU.power 2 (by decide)).weaken (m:= -6*k-20*p.ord A) (by omega)
-   have t19:=(hV.mul hy).weaken (m:= -6*k-20*p.ord A) (by omega)
+   have t0:=((hP.power 7 (by decide)).mul hy).weaken (m:=-6*k-20*p.ord A) (by omega)
+   have t1:=((hP.power 5 (by decide)).mul hV).weaken (m:=-6*k-20*p.ord A) (by omega)
+   have t2:=(((hP.power 4 (by decide)).mul hR).mul hy).weaken (m:=-6*k-20*p.ord A) (by omega)
+   have t3:=((hP.power 4 (by decide)).mul (hS.power 2 (by decide))).weaken (m:=-6*k-20*p.ord A) (by omega)
+   have t4:=(((hP.power 3 (by decide)).mul (hQ.power 2 (by decide))).mul hT).weaken (m:=-6*k-20*p.ord A) (by omega)
+   have t5:=((hP.power 3 (by decide)).mul (hR.power 3 (by decide))).weaken (m:=-6*k-20*p.ord A) (by omega)
+   have t6:=(((hP.power 2 (by decide)).mul hR).mul hV).weaken (m:=-6*k-20*p.ord A) (by omega)
+   have t7:=((hP.power 2 (by decide)).mul (hT.power 2 (by decide))).weaken (m:=-6*k-20*p.ord A) (by omega)
+   have t8:=(((hP.power 2 (by decide)).mul hT).mul hy).weaken (m:=-6*k-20*p.ord A) (by omega)
+   have t9:=((hP.mul (hQ.power 4 (by decide))).mul hR).weaken (m:=-6*k-20*p.ord A) (by omega)
+   have t10:=((hP.mul (hQ.power 2 (by decide))).mul hV).weaken (m:=-6*k-20*p.ord A) (by omega)
+   have t11:=((hP.mul (hR.power 2 (by decide))).mul hT).weaken (m:=-6*k-20*p.ord A) (by omega)
+   have t12:=((hP.mul (hR.power 2 (by decide))).mul hy).weaken (m:=-6*k-20*p.ord A) (by omega)
+   have t13:=(hQ.power 6 (by decide)).weaken (m:=-6*k-20*p.ord A) (by omega)
+   have t14:=(((hQ.power 2 (by decide)).mul hR).mul hT).weaken (m:=-6*k-20*p.ord A) (by omega)
+   have t15:=(((hQ.power 2 (by decide)).mul hR).mul hy).weaken (m:=-6*k-20*p.ord A) (by omega)
+   have t16:=(hR.power 4 (by decide)).weaken (m:=-6*k-20*p.ord A) (by omega)
+   have t17:=(hT.mul hV).weaken (m:=-6*k-20*p.ord A) (by omega)
+   have t18:=(hU.power 2 (by decide)).weaken (m:=-6*k-20*p.ord A) (by omega)
+   have t19:=(hV.mul hy).weaken (m:=-6*k-20*p.ord A) (by omega)
    exact (((((((((((((((((((t0.add t1).add t2).add t3).add t4).add t5).add t6).add t7).add t8).add t9).add t10).add t11).add t12).add t13).add t14).add t15).add t16).add t17).add t18).add t19)
   exact (ah.mul (m.mul (P₃.power 3 (by decide)))).weaken (by omega)
 end
@@ -653,7 +653,7 @@ theorem ordinaryC47 {t:F} (hc:Coordinate d t) (ht:t≠0) (htv:p.ord t=1)
  have yh:p.lb (g y u) 0:=Or.inr (by omega)
  obtain ⟨r1,r2,r3,r4⟩:=p.regular_jets d hc ht htv _ yh
  obtain ⟨l1,l2,l3,l4⟩:=jet_lowers y u d J e p hu yn a b c r den r1 r2 r3 r4
-  (j₁:= -k) (j₂:= -k) (j₃:= -k) (j₄:= -k) (by omega)
+  (j₁:=-k) (j₂:=-k) (j₃:=-k) (j₄:=-k) (by omega)
  have t4v:p.lb (A^7*g4 y u) 0:=undo45 p yn yo l4
  have Z:p.lb (A^7*y4 (plusOne y) u) 0:=by
   change p.lb (A^7*q4 y u) 0
@@ -710,7 +710,7 @@ theorem globalC47 {t:F} (hc:Coordinate d t) (ht:t≠0) (htv:p.ord t= -1)
  have g0:p.lb (g s u) (p.ord (g s u)):=Or.inr (le_refl _)
  obtain ⟨g1',g2',g3',g4'⟩:=p.jet_bounds d hc ht (Or.inr htv) _ _ g0
  obtain ⟨q1,q2,q3,q4⟩:=jet_lowers s u d J e p hu hg a B C D den g1' g2' g3' g4'
-  (j₁:= -P) (j₂:= -3*P) (j₃:= -4*P) (j₄:= -7*P) (by omega)
+  (j₁:=-P) (j₂:=-3*P) (j₃:=-4*P) (j₄:=-7*P) (by omega)
  let A:=e*d.d1 J+J*d.d1 e
  let l:ℤ:=0
  have hl:l≤0:=le_rfl
@@ -741,8 +741,8 @@ theorem globalC47 {t:F} (hc:Coordinate d t) (ht:t≠0) (htv:p.ord t= -1)
   rw[p.pow hn] at hord
   omega
  obtain ⟨y5,y6⟩:=tail45 s u d J e p hc ht (Or.inr htv) hu un hg a B den z4
-  (x:= -8*P+l) (y:= -10*P+l) (by omega)
- have y7:=y7tail s u d J e p hc ht (Or.inr htv) hu un hg den y6 (x:= -11*P+l) (by omega)
+  (x:=-8*P+l) (y:=-10*P+l) (by omega)
+ have y7:=y7tail s u d J e p hc ht (Or.inr htv) hu un hg den y6 (x:=-11*P+l) (by omega)
  apply directC47 p s u A un hg ns zero
  simpa only [l,mul_zero,add_zero] using globalOrd47 p s u A un an (P:=P) (d:=l) (a.resolve_left an) u0 hl q1 q2 q3 z4 y5 y6 y7
 theorem multipleC47 {t:F} (hc:Coordinate d t) (ht:t≠0) (htv:p.ord t=1)
@@ -766,7 +766,7 @@ theorem multipleC47 {t:F} (hc:Coordinate d t) (ht:t≠0) (htv:p.ord t=1)
  have gv:p.lb (g w u) (p.ord (g w u)):=Or.inr (le_refl _)
  obtain ⟨a1,a2,a3,a4⟩:=p.jet_bounds d hc ht (Or.inl htv) _ _ gv
  obtain ⟨q1,q2,q3,q4⟩:=jet_lowers w u d J e p hu hw ac b c r den a1 a2 a3 a4
-  (j₁:= -1) (j₂:= -1) (j₃:= -2) (j₄:= -1) (by omega)
+  (j₁:=-1) (j₂:=-1) (j₃:=-2) (j₄:=-1) (by omega)
  have hratio:p.lb (g w u/g s u) (p.ord (f+1)):=Or.inr (by rw[ratio])
  have t2s:p.lb (t2 s u A) (p.ord (f+1)-1):=by
   have eq:t2 s u A=t2 w u A*(g w u/g s u):=by
@@ -798,7 +798,7 @@ theorem multipleC47 {t:F} (hc:Coordinate d t) (ht:t≠0) (htv:p.ord t=1)
  have gs:p.lb (g s u) (p.ord (g s u)):=Or.inr (le_refl _)
  obtain ⟨s1,s2,s3,s4⟩:=p.jet_bounds d hc ht (Or.inl htv) _ _ gs
  have t1s:=(jet_lowers s u d J e p hu hg ac b c r den s1 s2 s3 s4
-  (j₁:= -1) (j₂:= -1) (j₃:= -2) (j₄:= -1) (by omega)).1
+  (j₁:=-1) (j₂:=-1) (j₃:=-2) (j₄:=-1) (by omega)).1
  have shift:u⁻¹+g1 s u/g s u=(u⁻¹+g1 w u/g w u)*(g w u/g s u):=by
   have gh:g1 w u=g1 s u+1:=by
    unfold w plusOne g1 c1 c3
@@ -811,8 +811,8 @@ theorem multipleC47 {t:F} (hc:Coordinate d t) (ht:t≠0) (htv:p.ord t=1)
   rw[shift]
   unfold t1 at q1
   have ha:m-1≤ p.ord A:=am
-  have h:=unscaleOne47 p an q1 (k:= -p.ord A-1) (by unfold A;omega)
-  exact (((invLower47 p un (q:= -p.ord A-1) (by omega)).add h).mul hratio).weaken (by omega)
+  have h:=unscaleOne47 p an q1 (k:=-p.ord A-1) (by unfold A;omega)
+  exact (((invLower47 p un (q:=-p.ord A-1) (by omega)).add h).mul hratio).weaken (by omega)
  apply directC47 p s u A un hg ns zero
  exact multipleOrd47 p s u A un an am hm (by omega) t1s t2s t3s z4 y5 y6 y7 cc
 end
@@ -820,7 +820,6 @@ end
 end
 end ProximityPrize.SubmissionBinaryLower.FifthJet.Trial
 end UnitPDCGlobal47
-
 section UnitGroupOfJPNative45
 section
 namespace ProximityPrize.SubmissionBinaryLower.FifthJet.Trial
@@ -874,13 +873,13 @@ variable (p:Place F)
 omit [CharP F 2] in
 theorem lowerCoordP45 (s:Coeff F) (u:F) (hu:u≠0) (us:p.ord u=1)
   {n:ℤ} (gp:p.lb (g s u) n):
-  p.lb (s.a^8) (n+(0-n)%8) ∧
-  p.lb (u*s.b^8) (n+(1-n)%8) ∧
-  p.lb (u^2*s.c^8) (n+(2-n)%8) ∧
-  p.lb (u^3*s.d^8) (n+(3-n)%8) ∧
-  p.lb (u^4*s.e^8) (n+(4-n)%8) ∧
-  p.lb (u^5*s.h^8) (n+(5-n)%8) ∧
-  p.lb (u^6*s.i^8) (n+(6-n)%8) ∧
+  p.lb (s.a^8) (n+(0-n)%8)∧
+  p.lb (u*s.b^8) (n+(1-n)%8)∧
+  p.lb (u^2*s.c^8) (n+(2-n)%8)∧
+  p.lb (u^3*s.d^8) (n+(3-n)%8)∧
+  p.lb (u^4*s.e^8) (n+(4-n)%8)∧
+  p.lb (u^5*s.h^8) (n+(5-n)%8)∧
+  p.lb (u^6*s.i^8) (n+(6-n)%8)∧
   p.lb (u^7*s.j^8) (n+(7-n)%8):=by
  obtain ⟨k0,k1,k2,k3,k4,k5,k6,k7⟩:=p.weight_lower s u hu (Or.inl us) n gp
  simp only[us,mul_one] at k0 k1 k2 k3 k4 k5 k6 k7
@@ -984,7 +983,7 @@ theorem improved_simple45 {A f:F} (hu:u≠0) (us:p.ord u=1) (hg:g s u≠0)
   (hn:A≠0) (az:p.ord A=0) (fn:f≠0) (fp:f+1≠0)
   (hf:g s u=u/f) (unit:p.ord f=0):
   (psiV s u A≠0 →
-    (2≤ p.ord (f+1)→1≤ p.ord (psiV s u A))∧(3≤ p.ord (f+1)→6≤ p.ord (psiV s u A))) ∧
+    (2≤ p.ord (f+1)→1≤ p.ord (psiV s u A))∧(3≤ p.ord (f+1)→6≤ p.ord (psiV s u A)))∧
   (auxV s u A≠0→3≤ p.ord (f+1)→4≤ p.ord (auxV s u A)):=by
  have gp:p.ord (g s u)=1:=by rw[hf,p.div hu fn,us,unit];omega
  have lb:p.lb (g s u+u) (1+p.ord (f+1)):=by
@@ -1161,7 +1160,7 @@ private theorem Mexp45 (x0 x1 x2 x3 x6 x7:F):
 variable (s:Coeff F) (u:F)
 private theorem components45 (hu:u≠0):
   pH45 (s.a^8) (u*(s.b+1)^8) (u^2*s.c^8) (u^3*s.d^8) (u^6*s.i^8) (u^7*s.j^8) =
-   u^12*tri45 s u ∧
+   u^12*tri45 s u∧
   pM45 (s.a^8) (u*(s.b+1)^8) (u^2*s.c^8) (u^3*s.d^8) (u^6*s.i^8) (u^7*s.j^8) =
    u^2*raw s u:=by
  constructor
@@ -1392,13 +1391,13 @@ variable {F:Type*} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "E" => FractionRing F[X]
 local notation "φ" => algebraMap F[X] E
 def Trial.ZeroE45 (J e:F[X]) (f:E):Prop:=
- ∃ s:Coeff E,g s (φ J/φ e)=(φ J/φ e)/f ∧
-  jet45 s (φ J/φ e) (φ ((J*e).derivative))=0 ∧
+ ∃ s:Coeff E,g s (φ J/φ e)=(φ J/φ e)/f∧
+  jet45 s (φ J/φ e) (φ ((J*e).derivative))=0∧
   jetP45 s (φ J/φ e) (φ ((J*e).derivative))=0
 def Trial.HigherE45 (k:Trial) (m b ν T:ℤ):Prop:=
- Higher42 k m b ν T ∧
- (k=.psi→m=1→(b=6→0≤ T)∧(b=3 → -3≤ T)) ∧
- (k=.psi→m=1→b=0→(2≤ν→1≤ T)∧(3≤ν→6≤ T)) ∧
+ Higher42 k m b ν T∧
+ (k=.psi→m=1→(b=6→0≤ T)∧(b=3 → -3≤ T))∧
+ (k=.psi→m=1→b=0→(2≤ν→1≤ T)∧(3≤ν→6≤ T))∧
  (k=.aux→m=1→b=0→3≤ν→7≤ T)
 theorem Trial.HigherE45.forget {k:Trial} {m b ν T:ℤ}
   (h:HigherE45 k m b ν T):HigherE45 k m b 0 T:=
@@ -1406,7 +1405,6 @@ theorem Trial.HigherE45.forget {k:Trial} {m b ν T:ℤ}
 end ProximityPrize.SubmissionBinaryLower.FifthJet
 end
 end UnitGroupOfJPNative45
-
 section UnitPDCNative47
 namespace ProximityPrize.SubmissionBinaryLower.FifthJet.Trial
 set_option maxHeartbeats 2600000
@@ -1422,11 +1420,11 @@ def PayC47 (n o r a b c q:ℤ):Prop:=
  let t5:=n+(5-n)%8
  let t6:=n+(6-n)%8
  let t7:=n+(7-n)%8
- o≤ t1∧o≤ t3∧o≤ t5∧o≤ t7∧o≤1 ∧
- r≤ t0∧r≤ t2∧r≤ t4∧r≤ t6 ∧
- a≤2*o+t4∧a≤2*r+t6∧b≤2*o+t3∧b≤2*r+t5∧b≤2*r+1 ∧
- c≤2*o+t2∧c≤2*r+t4 ∧
- q≤ t6+t0+3*a∧q≤2*t7+3*a∧q≤ t6+t3+3*b∧q≤ t7+t2+3*b ∧
+ o≤ t1∧o≤ t3∧o≤ t5∧o≤ t7∧o≤1∧
+ r≤ t0∧r≤ t2∧r≤ t4∧r≤ t6∧
+ a≤2*o+t4∧a≤2*r+t6∧b≤2*o+t3∧b≤2*r+t5∧b≤2*r+1∧
+ c≤2*o+t2∧c≤2*r+t4∧
+ q≤ t6+t0+3*a∧q≤2*t7+3*a∧q≤ t6+t3+3*b∧q≤ t7+t2+3*b∧
  q≤ t1+t3+3*c∧q≤2*t2+3*c
 theorem lowerTerm47 (p:Place F) (L x0 x1 x2 x3 x4 x5 x6 x7 u:F) (z:Gpoly x0 x1 x2 x3 x6 x7=0)
   (zt:oddG47 x0 x1 x2 x3 x6 x7=0)
@@ -1471,8 +1469,8 @@ theorem lowerTerm47 (p:Place F) (L x0 x1 x2 x3 x4 x5 x6 x7 u:F) (z:Gpoly x0 x1 x
    ((h2.power 2 (by decide)).weaken (by omega))
   exact l0.mul ((m.mul (C.power 3 (by decide))).weaken (by omega))
 def SimpleC47 (b ν T:ℤ):Prop:=
- (-15+11*min 0 b≤T)∧(b=0 → -10≤ T)∧(b=1 → -3≤ T)∧(b=2→0≤ T) ∧
- (b=3 → -13≤ T)∧(b=4 → -2≤ T)∧(b=5 → -3≤ T)∧(b=6 → -12≤ T)∧(b=7 → -9≤ T) ∧
+ (-15+11*min 0 b≤T)∧(b=0 → -10≤ T)∧(b=1 → -3≤ T)∧(b=2→0≤ T)∧
+ (b=3 → -13≤ T)∧(b=4 → -2≤ T)∧(b=5 → -3≤ T)∧(b=6 → -12≤ T)∧(b=7 → -9≤ T)∧
  (b=0→(1≤ν → -10≤T)∧(2≤ν → -2≤T)∧(3≤ν→6≤T)∧(4≤ν→30≤T))
 theorem simpleC47 (s:Coeff F) (u A:F) (p:Place F) (hu:u≠0) (us:p.ord u=1) (hg:g s u≠0)
   (an:A≠0) (ao:p.ord A=0) (nn:jetC47 s u A≠0)
@@ -1567,9 +1565,9 @@ set_option maxHeartbeats 1500000
 open Polynomial B6407NativePlace
 noncomputable section
 def Trial.TableC47 (m z b ν T:ℤ):Prop:=
- (m=0→z=0→(if b≤0 then 11*b else -9*b)≤T) ∧
- (m=0→0< z→2*min 0 b≤T) ∧
- (m=1→Trial.SimpleC47 b ν T) ∧
+ (m=0→z=0→(if b≤0 then 11*b else -9*b)≤T)∧
+ (m=0→0< z→2*min 0 b≤T)∧
+ (m=1→Trial.SimpleC47 b ν T)∧
  (2≤ m→5*ν-6≤T)
 namespace Native
 open Trial
@@ -1697,7 +1695,7 @@ variable {F:Type*} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "E" => FractionRing F[X]
 local notation "φ" => algebraMap F[X] E
 def Trial.ExtraC47 (J e:F[X]) (f:E) (H Z Y δ:ℤ):Prop:=
- ∃ v:E,v≠0∧4*H*spatialDegree v≤24*(8*Z+Y) ∧
+ ∃ v:E,v≠0∧4*H*spatialDegree v≤24*(8*Z+Y)∧
   ∀ x:F,TableC47 (J.rootMultiplicity x:ℤ) (e.rootMultiplicity x:ℤ)
    (ord x f) (ord x (f+1)) (ord x v)
 theorem Trial.native_certificateC47 (J e:F[X]) (hJ:J≠0) (he:e≠0)

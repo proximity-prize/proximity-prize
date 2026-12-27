@@ -255,7 +255,6 @@ theorem tangentPair67 [Infinite L] (v:Inputs g B d e P Q a k M)
  exact (v.restrict r).tangentPairPos67 (fun i=>i.property) (fun i=>pm i) (sh.restrict r) (trial.restrict r)
   (fun i=>ks i) (fun h=>⟨(vert h).1,(vert h).2.restrict r⟩) gd pr low top (fun i=>qu i) η z le
 end Inputs
-
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end
 end

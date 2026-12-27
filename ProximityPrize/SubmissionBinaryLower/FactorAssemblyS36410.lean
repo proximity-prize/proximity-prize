@@ -147,14 +147,14 @@ theorem descended_bound {linearCap1 linearCap2:ℕ}
   apply hev_of_deriv
   have h1:=congrArg (fun Q:ContactPoly (Polynomial Fld)=> Q.coeff 1) hD
   rw[coeff_contactDeriv,Polynomial.coeff_zero] at h1
-  simp only[one_ne_zero, ↓reduceIte,show (1:ℕ)-1=0 by rfl,hf1,dXBi_zero,zero_add] at h1
+  simp only[one_ne_zero,↓reduceIte,show (1:ℕ)-1=0 by rfl,hf1,dXBi_zero,zero_add] at h1
   exact h1
  have hd2_ev: ∀ j,j % 2=1→(F.coeff 2).coeff j=0:=by
   apply hev_of_deriv
   have h3:=congrArg (fun Q:ContactPoly (Polynomial Fld)=> Q.coeff 3) hD
   rw[coeff_contactDeriv,Polynomial.coeff_zero] at h3
   have hf3:F.coeff 3=0:=Polynomial.coeff_eq_zero_of_natDegree_lt (by omega)
-  simp only[show (3:ℕ)≠0 by omega, ↓reduceIte,show (3:ℕ)-1=2 by rfl,hf3,dXBi_zero,zero_add] at h3
+  simp only[show (3:ℕ)≠0 by omega,↓reduceIte,show (3:ℕ)-1=2 by rfl,hf3,dXBi_zero,zero_add] at h3
   exact h3
  have hX_ev: ∀ k j i,i % 2=1→(((F.coeff k).coeff j).coeff i)=0:=by
   intro k j i hi
@@ -172,7 +172,7 @@ theorem descended_bound {linearCap1 linearCap2:ℕ}
   ·rw[hf1];simp
   ·have h2d:=congrArg (fun Q:ContactPoly (Polynomial Fld)=> ((Q.coeff 2).coeff j).coeff (i-1)) hD
    rw[coeff_contactDeriv] at h2d
-   simp only[show (2:ℕ)≠0 by omega, ↓reduceIte,show (2:ℕ)-1=1 by rfl,hf1,
+   simp only[show (2:ℕ)≠0 by omega,↓reduceIte,show (2:ℕ)-1=1 by rfl,hf1,
     Polynomial.derivative_zero,add_zero,Polynomial.coeff_zero,coeff_dXBi,
     Polynomial.coeff_derivative] at h2d
    have hi1:i-1+1=i:=by omega
@@ -461,7 +461,7 @@ theorem sq_dvd_of_contactDeriv_ne_zero {R:Type*} [CommRing R] [IsDomain R] [Char
   exact hDF
  rw[contactDeriv_mul] at hD
  have hd:F∣contactDeriv F*G:=by
-  refine ⟨contactDeriv G, ?_⟩
+  refine ⟨contactDeriv G,?_⟩
   calc
    contactDeriv F*G =
      contactDeriv F*G+(F*contactDeriv G+F*contactDeriv G):=by
@@ -577,8 +577,6 @@ private theorem coeff_swap70 {R:Type*} [CommRing R] (P:Polynomial R[X]) (a b:ℕ
    rw[Polynomial.Bivariate.swap_monomial_monomial]
    simp only[coeff_monomial,Finsupp.single_apply]
    by_cases a=i<;>by_cases b=j<;>simp[*,eq_comm]
-
-/-- Remove coefficients already forced to vanish by the ordinary order rows. -/
 private noncomputable def drop70 {K:Type*} [Field K] (n:ℕ) (p:Polynomial K[X]):Polynomial K[X]:=
  (Polynomial.divX^[n]) p
 private theorem dropCoeff70 {K:Type*} [Field K] (n:ℕ) (p:Polynomial K[X]) (a:ℕ):
@@ -600,7 +598,6 @@ private noncomputable def lower70 {K:Type*} [Field K] (n:ℕ):Polynomial K[X] �
   apply Polynomial.ext
   intro i
   simp only[RingHom.id_apply,dropCoeff70,Polynomial.coeff_smul]
-
 private theorem lift70 {K:Type*} [Field K] {n:ℕ} {p q:Polynomial K[X]}
     (zero:∀ j < n,p.coeff j=0) (div:q∣lower70 n p):q∣p:=by
  have back:p=drop70 n p*Polynomial.X^n:=by
@@ -612,7 +609,6 @@ private theorem lift70 {K:Type*} [Field K] {n:ℕ} {p q:Polynomial K[X]}
   ·rw[zero i (by omega),Polynomial.coeff_mul_X_pow',if_neg h]
  rw[back]
  exact dvd_mul_of_dvd_left div _
-
 def tailCost (T d H e s:ℕ):ℕ:=
  (∑ l:Fin s,(s-l.val))*(e*(T+1))+
  (∑ l:Fin s,(s-l.val)*(d-(e+1)*(s-l.val)+1))*H
@@ -625,11 +621,11 @@ theorem interpolate {K I:Type*} [Field K] [CharP K 2] [Fintype I] {w q W T d H:�
   (width: ∀ i∈E,m+(e i+1)*s i≤ d) (height: ∀ i∈E,H*s i≤ T-q*m)
   (fee:Fintype.card (OrdRows r q T)+(∑ i∈E,tailCost (T-q*m) (d-m) H (e i) (s i)) <
    Fintype.card (Columns w q W T d)):
-  ∃ G:BiPoly (Polynomial K),G≠0∧G.natDegree≤ d ∧
-   (∀ j i,((G.coeff j).coeff i).natDegree≤ T) ∧
-   (∀ z (P:K[X]),P.natDegree≤ w→(triEval G z P).natDegree≤ W) ∧
-   P64Caps.Weighted.weightedSupportDegree G w≤ W ∧
-   (∀ i,P64LineOrder.OrdGE G (x i) (y i) (r i)) ∧
+  ∃ G:BiPoly (Polynomial K),G≠0∧G.natDegree≤ d∧
+   (∀ j i,((G.coeff j).coeff i).natDegree≤ T)∧
+   (∀ z (P:K[X]),P.natDegree≤ w→(triEval G z P).natDegree≤ W)∧
+   P64Caps.Weighted.weightedSupportDegree G w≤ W∧
+   (∀ i,P64LineOrder.OrdGE G (x i) (y i) (r i))∧
    ∀ i∈E,∀ l< s i,(tail i)^(s i-l)∣
     (Polynomial.Bivariate.swap (P64LineOrder.lineShift G (x i) (y i))).coeff l:=by
  classical
@@ -679,7 +675,6 @@ theorem interpolate {K I:Type*} [Field K] [CharP K 2] [Fintype I] {w q W T d H:�
    exact coeff_eq_zero_of_natDegree_lt (box.1.trans_lt (by have:=completeD j;omega))
   ·intro i
    rw[dropCoeff70,completeH]
-   -- Dropping the first m+b coefficients also lowers the seed degree.
    change (((Polynomial.Bivariate.swap (P64LineOrder.lineShift (poly v) (x j.1) (y j.1))).coeff j.2.val).coeff
      (i+(m+b j))).natDegree≤T-q*m
    rw[coeff_swap70]
@@ -708,7 +703,7 @@ theorem interpolate {K I:Type*} [Field K] [CharP K 2] [Fintype I] {w q W T d H:�
   (fun j=> pow_ne_zero _ (nonzero _ j.1.property)) qcap jq sc
  have pzero:poly (0:C₀→ K)=0:=(polyLinear w q W T d).map_zero
  refine ⟨poly v,fun h=> vne (poly_injective w q W T d (h.trans pzero.symm)),poly_degree v,
-  (poly_solve_degrees v span).1, ?_, ?_, ?_, ?_⟩
+  (poly_solve_degrees v span).1,?_,?_,?_,?_⟩
  ·intro z P hp
   exact triEval_natDegree_le_of_weighted_X_cap (poly v) z P w W hp (poly_solve_degrees v span).2
  ·unfold P64Caps.Weighted.weightedSupportDegree
@@ -771,18 +766,12 @@ end ProximityPrize.SubmissionBinaryLower.B6407GroupedTail
 end
 end
 end UnitGroupOfBetaKernelGroupedTail
-
 section UnitFactorAssemblyS36410
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 4000
 namespace ProximityPrize.SubmissionBinaryLower.BinaryHeadroom
 open Polynomial B6401ContactKerD B6401QuotInterp B6402DimensionBudget
 open B6410CubicCase (A)
-/-
-The cubic limits the number of factors. A quintic of multiplicity nine
-bounds the seed degree of each common factor by 160. For factors that
-separate, the resultant has degree at most 159 and height at most 4050.
--/
 theorem first_6410_surplus:
   (2097152:ℤ)*localSize 7 3 1 714<sourceSize 1048575 20678839 3 1 714:=by
  unfold sourceSize localSize
@@ -791,8 +780,8 @@ theorem first_6410_surplus:
 theorem first_6410 {K I:Type*} [Field K] [CharP K 2] [Fintype I]
   (n:Fintype.card I=2097152) (x:I ↪ K) (y:I→K[X])
   (hy: ∀ i,(y i).natDegree≤1):
-  ∃ Q:ContactPoly (Polynomial K),Q≠0∧contactDeriv Q=0∧Q.natDegree≤3 ∧
-   wdeg 1048575 Q≤20678839∧wYZ 1 Q≤714 ∧
+  ∃ Q:ContactPoly (Polynomial K),Q≠0∧contactDeriv Q=0∧Q.natDegree≤3∧
+   wdeg 1048575 Q≤20678839∧wYZ 1 Q≤714∧
    ∀ (z:K) (P:K[X]) (S:Finset I),P.natDegree≤1048575→A≤S.card →
     (∀ i∈S,P.eval (x i)=(y i).eval z)→evalContact (evalZContact Q z) P=0:=by
  exact mixed_first x y hy 1048575 20678839 7 3 A 714
@@ -805,8 +794,8 @@ theorem second_6410_surplus:
 theorem second_6410 {K I:Type*} [Field K] [CharP K 2] [Fintype I]
   (n:Fintype.card I=2097152) (x:I ↪ K) (y:I→K[X])
   (hy: ∀ i,(y i).natDegree≤1):
-  ∃ Q:ContactPoly (Polynomial K),Q≠0∧contactDeriv Q=0∧Q.natDegree≤5 ∧
-   wdeg 1048575 Q≤26587079∧wYZ 1 Q≤160 ∧
+  ∃ Q:ContactPoly (Polynomial K),Q≠0∧contactDeriv Q=0∧Q.natDegree≤5∧
+   wdeg 1048575 Q≤26587079∧wYZ 1 Q≤160∧
    ∀ (z:K) (P:K[X]) (S:Finset I),P.natDegree≤1048575→A≤S.card →
     (∀ i∈S,P.eval (x i)=(y i).eval z)→evalContact (evalZContact Q z) P=0:=by
  exact mixed_first x y hy 1048575 26587079 9 5 A 160
@@ -825,8 +814,6 @@ open scoped BigOperators
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
 local notation "Poly" => ContactPoly (Polynomial Fld)
-/- A common irreducible factor belongs to a small invariant divisor of both
-interpolants. In characteristic two a non-invariant factor occurs squared. -/
 private theorem common_divisor {Q G F:Poly}
   (hQ:Q≠0) (dQ:contactDeriv Q=0) (sQ:Q.natDegree≤3) (wQ:wdeg wY Q≤20678839)
   (hG:G≠0) (dG:contactDeriv G=0) (zG:wYZ 1 G≤160)
@@ -844,7 +831,6 @@ private theorem common_divisor {Q G F:Poly}
  rw[j,wdeg_mul wY nH nJ] at wQ
  rw[l,wYZ_mul 1 nH nL] at zG
  exact ⟨H,nH,dH,by omega,by omega,by omega,dvd⟩
-/- Factors absent from the second interpolant give a nonzero resultant. -/
 private theorem separate_bound (u₀ u₁:Idx→Fld) {Q G F:Poly}
   (hQ:Q≠0) (sQ:Q.natDegree≤3) (wQ:wdeg wY Q≤20678839) (zQ:wYZ 1 Q≤714)
   (hG:G≠0) (sG:G.natDegree≤5) (wG:wdeg wY G≤26587079) (zG:wYZ 1 G≤160)
@@ -897,13 +883,10 @@ private def degreeBudget (linearCap1 linearCap2 quadCap cubicCap d:ℕ):ℕ:=
  else max (3*linearCap1) (max (linearCap1+max (linearCap2+1000000000000) quadCap) cubicCap)
 def lineCap (linearCap1 linearCap2 quadCap cubicCap:ℕ):ℕ:=
  113610410082+degreeBudget linearCap1 linearCap2 quadCap cubicCap 3
-
-/- The outer degree of the positive factors is charged against the same
-   weight as the Y-degree of the remaining curve. -/
 private lemma joint_degree65 {R:BiPoly (Polynomial Fld)} {U:Poly}
   (hr:R≠0) (hu:U≠0) (e:Polyˣ)
   (bound:wdeg wY (Polynomial.C R*U*(e:Poly))≤20678839) :
-  R.natDegree≤19 ∧ (U.natDegree=3 → R.natDegree≤16):=by
+  R.natDegree≤19∧(U.natDegree=3 → R.natDegree≤16):=by
  rw[wdeg_mul wY (mul_ne_zero (Polynomial.C_ne_zero.mpr hr) hu) e.ne_zero,
     wdeg_mul wY (Polynomial.C_ne_zero.mpr hr) hu] at bound
  have r:R.natDegree*wY≤wdeg wY (Polynomial.C R):=by
@@ -911,17 +894,14 @@ private lemma joint_degree65 {R:BiPoly (Polynomial Fld)} {U:Poly}
   simpa only [Polynomial.coeff_C_zero,zero_mul,Nat.sub_zero] using
    wdegBiDom_le_of_wdeg_coeff (wY:=wY) (Fpoly:=Polynomial.C R) le_rfl 0
  have u:=B6401FactorBound.wdegBiDom_coeff_le_of_wdeg (wY:=wY) (Fpoly:=U)
-   le_rfl U.natDegree (by rw[Polynomial.coeff_natDegree]; exact Polynomial.leadingCoeff_ne_zero.mpr hu)
- -- Keep the weight expressions opaque to arithmetic.
- have total:R.natDegree*1048575 + U.natDegree*1048574≤20678839:=by
-  change R.natDegree*wY + U.natDegree*(wY-1)≤20678839
+   le_rfl U.natDegree (by rw[Polynomial.coeff_natDegree];exact Polynomial.leadingCoeff_ne_zero.mpr hu)
+ have total:R.natDegree*1048575+U.natDegree*1048574≤20678839:=by
+  change R.natDegree*wY+U.natDegree*(wY-1)≤20678839
   omega
  omega
-
 private lemma joint_budget65 (l₁ l₂ q c d:ℕ) (h:d≤3) (hl:12000000000000≤l₁) :
   (if d=3 then 113610410082 else 135599419897)+degreeBudget l₁ l₂ q c d≤lineCap l₁ l₂ q c:=by
  interval_cases d <;> simp [lineCap,degreeBudget] <;> omega
-
 private lemma degreeBudget_add (l₁ l₂ q c:ℕ) {a b:ℕ} (h:a+b≤3):
   degreeBudget l₁ l₂ q c a+degreeBudget l₁ l₂ q c b≤degreeBudget l₁ l₂ q c (a+b):=by
  have ha:a≤3:=by omega
@@ -960,7 +940,7 @@ theorem line_bound_of_factors {linearCap1 linearCap2 quadCap cubicCap:ℕ}
  let agr (z:Fld) (Q:Polynomial Fld):Finset Idx:=
   polynomialAgreementSet BinaryIRSProfile.domain (fun i=> u₀ i+z*u₁ i) Q
  let pred (z:Fld):Prop:=
-  ∃ P:Polynomial Fld,P.natDegree≤wY ∧
+  ∃ P:Polynomial Fld,P.natDegree≤wY∧
    A≤(agr z P).card∧BadOn6410 u₀ u₁ (agr z P)
  classical
  let S:Finset Fld:=Set.toFinset {z:Fld | pred z}
@@ -1106,7 +1086,7 @@ theorem line_bound_of_factors {linearCap1 linearCap2 quadCap cubicCap:ℕ}
   have hcap:=joint_budget65 linearCap1 linearCap2 quadCap cubicCap _ hdeg hlinear1
   exact_mod_cast hcard.trans ((Nat.add_le_add hs0 hpos).trans hcap)
  have hS_nat:S.card≤lineCap linearCap1 linearCap2 quadCap cubicCap:=by exact_mod_cast hS_card
- refine ⟨S,by exact_mod_cast hS_nat, ?_⟩
+ refine ⟨S,by exact_mod_cast hS_nat,?_⟩
  intro z hz P hPdeg hA
  have hPnat:P.natDegree≤wY:=by
   by_cases hP0:P=0
@@ -1150,7 +1130,7 @@ theorem line_bound_of_factors {linearCap1 linearCap2 quadCap cubicCap:ℕ}
      _≤D.natDegree:=Polynomial.card_roots' D
    norm_num[A,wY] at hcard_r hD_deg;omega
   exact sub_eq_zero.mp hD_zero
- refine ⟨P₀,P₁,hP₀_lt,hP₁_lt,hP_eq, ?_⟩
+ refine ⟨P₀,P₁,hP₀_lt,hP₁_lt,hP_eq,?_⟩
  ext i
  rw[mem_polynomialAgreementSet,mem_commonPolynomialAgreementSet]
  constructor
@@ -1161,7 +1141,7 @@ theorem assemble_s3 {linearCap1 linearCap2 quadCap cubicCap listCap:ℕ}
   (quadraticBound:QuadraticCount quadCap) (cubicBound:CubicCount cubicCap)
   (hlinear1:12000000000000≤linearCap1) (hlinear2:10000000000000≤linearCap2)
   (hbudget:lineCap linearCap1 linearCap2 quadCap cubicCap+listCap≤2^64):
-  ∃ mcaCap:ℕ,mcaCap+listCap≤2^64 ∧
+  ∃ mcaCap:ℕ,mcaCap+listCap≤2^64∧
    LineExactAgreementBound BinaryIRSProfile.domain (wY+1) A (mcaCap:ℝ):=
  ⟨_,hbudget,line_bound_of_factors hlinear1 (positive_s3 linearBound quadraticBound cubicBound ((by decide : 10000000000000≤12000000000000).trans hlinear1) hlinear2)⟩
 end ProximityPrize.SubmissionBinaryLower.B6410FactorAssembly

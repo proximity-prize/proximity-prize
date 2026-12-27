@@ -76,8 +76,8 @@ theorem row_k (r:Cell .four o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H
  ·clear * - hh;omega
  ·clear * - r5;omega
  ·clear * - r5;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - r9;omega
  ·clear * - r10 r8;omega
  ·clear * - r11;omega
@@ -142,15 +142,15 @@ theorem row_k (r:Cell .four o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H
  ·clear * - ex ey je op we;omega
  ·clear * - ex ey je op we;omega
  ·clear * - na;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - ex ey je na op we;omega
  ·clear * - ex ey je na op we;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - r32;omega
  ·clear * - ex ey je op we;omega
  ·clear * - ex ey je op we;omega
@@ -159,18 +159,18 @@ theorem row_k (r:Cell .four o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H
  ·clear * - ex ey je op we;omega
  ·clear * - ex ey je op we;omega
  ·clear * - ex ey je op we;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - ex ey je op we;omega
  ·clear * - ex ey je na op we;omega
  ·clear * - ex ey je op r32 we;omega
  ·clear * - ex ey je op r32 we;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - ex ey je op we;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - ex ey je op we;omega
  ·clear * - ex ey je op we;omega
  ·clear * - na;omega
@@ -181,24 +181,24 @@ theorem row_k (r:Cell .four o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H
  ·clear * - ex ey je op we;omega
  ·clear * - ex ey je op we;omega
  ·clear * - ex ey je op r32 we;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - ex ey je op r32 we;omega
  ·clear * - ex ey je op we;omega
  ·clear * - ex ey je op we;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - ex ey je op we;omega
  ·clear * - ex ey je na op we;omega
  ·clear * - ex ey je op we;omega
  ·clear * - ex ey je op we;omega
  ·clear * - ex ey je op r32 we;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - ex ey je op we;omega
  ·clear * - ex ey je op we;omega
  ·clear * - ex ey je na op we;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - ex ey je op we;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - ex ey je op we;omega
  ·clear * - eu na r18 r30;omega
  ·clear * - ex ey je op we;omega
@@ -218,7 +218,7 @@ theorem row_k (r:Cell .four o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H
  ·clear * - ex ey je op we;omega
  ·clear * - ex ey je op we;omega
  ·clear * - ex ey je op we;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - ex ey je op we;omega
  ·clear * - ex ey je na op we;omega
  ·clear * - ex ey je op we;omega

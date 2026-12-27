@@ -32,7 +32,6 @@ def exteriorSlope6412 (M:Fin 8→ℕ) (T q h:ℤ):ℤ:=
  (T+1)*M 0-q*M 1-h*M 2
 end ProximityPrize.SubmissionBinaryLower.B6407ZeroMiddleHybrid
 end UnitExteriorPlanDefs6412
-
 section UnitZ45ExteriorCommon49
 namespace ProximityPrize.SubmissionBinaryLower.B6445Fast49
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
@@ -69,7 +68,7 @@ theorem moments_line6430 (M:Fin 8→ℕ) (q H h W T tau a k:ℤ):
  ring
 private theorem ext_tail_at6430 {u₀ u₁:I→K} {q H:ℕ} (f:Model u₀ u₁ q)
   (height:mixed q f.F≤ H) (mid:(f.F.coeff 1).coeff 2=0) (i:I) (hi:i∈exceptionalSites f):
-  ∃ L:Fibre K,L≠0∧Bounds L 0 (tailDegree f i) H ∧
+  ∃ L:Fibre K,L≠0∧Bounds L 0 (tailDegree f i) H∧
    (localized (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) f.fc).coeff 0 =
     (X:Fibre K)^(tailPower f i)*L:=by
  obtain ⟨ord,ex⟩:=(Finset.mem_filter.mp hi).2
@@ -129,27 +128,27 @@ theorem model_exterior_capture_gen {u₀ u₁:I→K} {q:ℕ}
    Fintype.card (GradedSlots wY (old+2*depthE*rho.natDegree) p.s q (q*p.seed) p.J d.natDegree (seedDegree d)) +
     (∑ i,Fintype.card (Seeds (primary p f i-f.k i) (p.s-1) q (q*p.seed-mixed q f.F))) +
     Fintype.card (ExceptionalColumns49 (↥(exceptionalSites f)) p.s (p.J+p.s) (q*p.seed) (mixed q f.F) (fun e=> missed p f e.val) (fun e=> tailDegree f e.val))):
-  ∃ (Q:BiPoly (Polynomial K)) (E:Finset K),Q≠0∧Q.natDegree≤ p.J+4*p.s ∧
-   E.card≤2097152*mixed q f.F ∧
-   (∀ j a,((Q.coeff j).coeff a).natDegree≤ q*p.seed+p.s*mixed q f.F) ∧
+  ∃ (Q:BiPoly (Polynomial K)) (E:Finset K),Q≠0∧Q.natDegree≤ p.J+4*p.s∧
+   E.card≤2097152*mixed q f.F∧
+   (∀ j a,((Q.coeff j).coeff a).natDegree≤ q*p.seed+p.s*mixed q f.F)∧
    weightedSupportDegree Q wY+2*p.b*(regular f).card ≤
-    old+p.s*(f.WF-(wY-1)) ∧
+    old+p.s*(f.WF-(wY-1))∧
    (∀ i,resultantOrder (primary p f i) (f.k i) p.s ≤
-    lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i)+(if i∈regular f then 2*p.b else 0)) ∧
+    lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i)+(if i∈regular f then 2*p.b else 0))∧
    ∀ z ∉ E,∀ (P:K[X]) (fits:Finset I),P.natDegree≤ wY→evalContact (evalZContact f.F z) P=0 →
     (∀ i,i∈fits↔P.eval (BinaryIRSProfile.domain i)=(linePow u₀ u₁ q i).eval z) →
     IsCoprime rho (((evalZContact f.F z).coeff 1).eval P) →
     old<(∑ i,if i∈fits then 2*primary p f i else 2*missed p f i) →
     BCHKSSubstitutionVanish.triEval Q z P=0:=by
  classical
- let R:= ↥(regular f)
- let E:= ↥(exceptionalSites f)
+ let R:=↥(regular f)
+ let E:=↥(exceptionalSites f)
  let reg:R→I:=Subtype.val
  let ex:E→I:=Subtype.val
  choose L Ln Lb Lf using fun e:E=> ext_tail_at6430 f le_rfl mid e.val e.property
  have cover (i:I) (hi:i∈regular f): ∃ r:R,reg r=i∧p.b=p.b:=⟨⟨i,hi⟩,rfl,rfl⟩
  have mark (i:I) (n:missed p f i≠0):
-   (∃ r:R,reg r=i∧p.b=missed p f i) ∨
+   (∃ r:R,reg r=i∧p.b=missed p f i)∨
     (∃ e:E,ex e=i∧missed p f (ex e)=missed p f i):=by
   rcases missed_site p f i n with r | e
   ·obtain ⟨_,h12,hreg⟩:=Finset.mem_filter.mp r
@@ -261,7 +260,6 @@ theorem counts_native6430 {u₀ u₁:I→K} {q:ℕ} {f:Model u₀ u₁ q}
   (c₄.trans exc) (c₅.trans a₃.symm)
 end ProximityPrize.SubmissionBinaryLower.B6445Fast49
 end UnitZ45ExteriorCommon49
-
 section UnitZTilt64
 namespace ProximityPrize.SubmissionBinaryLower.B6445Fast49
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
@@ -289,8 +287,6 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
 attribute [local irreducible] rankKerD localMoment
-/-- Increasing the primary requirement at the sites of orders zero and one
-allows us to use the lower bound on the gap when checking the spatial load. -/
 theorem load_tilt64 {u₀ u₁:I→K} {q:ℕ} (p:Plan) (boost:p.boost=0)
   {f:Model u₀ u₁ q} {z:K} {P:K[X]} {Az:Finset I} (d:NativeAt f z P Az)
   (cap:∀ i,f.k i≤3) (agreement:A6430≤Az.card) (g W:ℕ)

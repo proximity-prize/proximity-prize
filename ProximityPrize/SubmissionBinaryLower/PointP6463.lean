@@ -2,8 +2,6 @@ import ProximityPrize.SubmissionBinaryLower.AffineZero68
 set_option linter.all false
 set_option Elab.async false
 section ProofsPointP6463
-set_option linter.all false
-set_option Elab.async false
 section UnitPriceSiteF32y60
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 set_option autoImplicit false
@@ -26,23 +24,23 @@ theorem rF32y60p2:Rules53 .f 32 ⟨12044541781,7950727979,-23277198969,503520439
   obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
   change ZeroP45 _ _ _ _ _ at cost
   rcases cost with ⟨t,l,x,y⟩|⟨t,y⟩|⟨t,y⟩
-  ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,B,J,A,un,D,I,ezr,erz,kz,kwz,t,l,y]
-  ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,B,J,h.q.he.1,A,un,yn,D,I,F,ezr,erz,kz,t,y,h.oddLimit]
+  ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,B,J,A,un,D,I,ezr,erz,kz,kwz,t,l,y]
+  ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,B,J,h.q.he.1,A,un,yn,D,I,F,ezr,erz,kz,t,y,h.oddLimit]
   ·have low:4*(k-r+w)≤ -H:=by have:=h.q.hH;omega
    rcases splitGap53 h.q.hp (by decide) (3) with s0x|s0x
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,B,J,ut,uv,uk,D,I,F,ez,kz,kwz,low,y,s0x]
+   ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,B,J,ut,uv,uk,D,I,F,ez,kz,kwz,low,y,s0x]
    ·rcases h.zeros60 with ⟨s1x,s1x1⟩|⟨s1x,s1x1⟩|⟨s1x,s1x1,s1x2,s1x3⟩|⟨s1x,s1x1,s1x2,s1x3⟩|⟨s1x,s1x1,s1x2,s1x3⟩|⟨s1x,s1x1,s1x2,s1x3⟩|⟨s1x,s1x1,s1x2,s1x3⟩
     ·rcases h.fix with s2x|⟨s2x,s2x1,s2x2⟩
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,B,J,h.so,uv,D,I,F,ez,kz,kwz,y,s0x,s1x,s2x]
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,B,J,h.so,uv,uk,D,I,F,ez,kwz,y,s0x,s1x,s2x1]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,B,J,h.so,uv,D,I,F,ez,kz,kwz,y,s0x,s1x,s2x]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,B,J,h.so,uv,uk,D,I,F,ez,kwz,y,s0x,s1x,s2x1]
     ·rcases h.neg hz with s2x|⟨s2x,s2x1⟩
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,B,h.so,ut,uv,uk,D,I,F,ez,kz,kwz,y,s0x,s2x]
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,B,J,ut,uv,uk,D,I,F,ez,kz,y,s0x,s1x,s2x1]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,B,J,A,ut,uv,D,I,F,ez,kz,kwz,y,s0x,s1x1,s1x2]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,B,J,A,ut,uv,D,I,F,ez,kz,kwz,y,s0x,s1x1,s1x2]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,B,J,A,ut,uv,D,I,F,ez,kz,kwz,y,s0x,s1x1,s1x2]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,B,J,A,ut,uv,D,I,F,ez,kz,kwz,y,s0x,s1x1,s1x2]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,B,J,A,ut,uv,D,I,F,ez,kz,kwz,y,s0x,s1x1,s1x2]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,B,h.so,ut,uv,uk,D,I,F,ez,kz,kwz,y,s0x,s2x]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,B,J,ut,uv,uk,D,I,F,ez,kz,y,s0x,s1x,s2x1]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,B,J,A,ut,uv,D,I,F,ez,kz,kwz,y,s0x,s1x1,s1x2]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,B,J,A,ut,uv,D,I,F,ez,kz,kwz,y,s0x,s1x1,s1x2]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,B,J,A,ut,uv,D,I,F,ez,kz,kwz,y,s0x,s1x1,s1x2]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,B,J,A,ut,uv,D,I,F,ez,kz,kwz,y,s0x,s1x1,s1x2]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,B,J,A,ut,uv,D,I,F,ez,kz,kwz,y,s0x,s1x1,s1x2]
  ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 hg ie hw hf hp cost
   have A:=h.pay.pole.1
   have B:=h.oddLimit
@@ -59,12 +57,12 @@ theorem rF32y60p2:Rules53 .f 32 ⟨12044541781,7950727979,-23277198969,503520439
   change FarP45 _ _ _ at qf
   rcases qf with ⟨t,y⟩|⟨t,y⟩
   ·rcases fx (by have:=h.q.hH;omega) with x|x
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,F,I,h.q.ha,h.q.he.2,J,A,un,uv,ue,h.q.hc,K,D,hg,her,y,x]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,I,h.q.hv.2,J,A,un,uv,ue,yn,h.q.hc,K,D,hg,her,y,x,B]
+   ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,F,I,h.q.ha,h.q.he.2,J,A,un,uv,ue,h.q.hc,K,D,hg,her,y,x]
+   ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,I,h.q.hv.2,J,A,un,uv,ue,yn,h.q.hc,K,D,hg,her,y,x,B]
   ·rcases hp with a1|⟨a1,l⟩|a1
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,F,I,J,A,un,uv,yn,cm,K,D,ie,gr,her,t,y,B]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,F,I,J,A,un,uv,yn,cm,K,D,gr,her,a1,l,y,B]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,F,I,h.q.hv.2,J,A,uv,yn,cm,K,D,ie,gr,her,a1,y,B]
+   ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,F,I,J,A,un,uv,yn,cm,K,D,ie,gr,her,t,y,B]
+   ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,F,I,J,A,un,uv,yn,cm,K,D,gr,her,a1,l,y,B]
+   ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,F,I,h.q.hv.2,J,A,uv,yn,cm,K,D,ie,gr,her,a1,y,B]
  ·intro k r e w a H G c b v i p T u z L xT yT h lev hg ie hk hs hv hL hX cost
   have A:=h.pay.pole.1
   have B:=h.q.he.2
@@ -85,40 +83,40 @@ theorem rF32y60p2:Rules53 .f 32 ⟨12044541781,7950727979,-23277198969,503520439
    simp only[Mode53.spec,gSpec45,pSpec45] at eqn
    rcases eqn with ⟨t,y⟩|⟨t,l,x,y⟩|⟨t,l,x,y⟩|⟨l,x,y⟩
    ·rcases nu with s0x|s0x
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,I,F,Q,B,J,A,un,uv,N,K,hg,hs,rv,lmu,t,y,s0x]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,I,F,B,J,A,un,uv,N,K,hg,hk,rv,lmu,t,y,s0x]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,I,F,Q,B,J,A,un,uv,N,K,hg,hs,rv,lmu,t,y,s0x]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,I,F,B,J,A,un,uv,N,K,hg,hk,rv,lmu,t,y,s0x]
    ·rcases nu with s0x|s0x
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,I,Q,B,J,A,un,uv,N,K,hg,hs,rv,t,l,y,s0x]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,I,F,B,J,A,un,uv,N,K,hg,hk,rv,t,l,y,s0x]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,I,Q,B,J,A,un,uv,N,K,hg,hs,rv,t,l,y,s0x]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,I,F,B,J,A,un,uv,N,K,hg,hk,rv,t,l,y,s0x]
    ·rcases nu with s0x|s0x
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,I,Q,B,J,A,un,uv,N,K,hg,hs,rv,lmu,t,y,s0x]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,I,Q,B,J,A,un,uv,N,K,hg,hs,rv,lmu,t,y,s0x]
     ·rcases splitGap53 h.q.hp (by decide) (7) with s1x|s1x
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,I,F,B,J,A,ut,uv,N,K,hg,hk,lmu,t,y,s0x,s1x]
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,I,F,J,A,uv,cm,K,ie,hk,lmu,l,y,g,s0x,s1x]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,I,F,B,J,A,ut,uv,N,K,hg,hk,lmu,t,y,s0x,s1x]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,I,F,J,A,uv,cm,K,ie,hk,lmu,l,y,g,s0x,s1x]
    ·rcases h.vCases with s0x|⟨s0x,s0x1,s0x2,s0x3,s0x4,s0x5⟩
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,I,F,re,J,A,ut,ue,cm,K,hk,rv,l,y,g,s0x]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,I,F,re,J,A,ut,ue,cm,K,hk,rv,l,y,g,s0x]
     ·have s0x6:1≤e:=by have:=D;omega
      have s0x7:=hv s0x
      rcases splitGap53 h.q.hp (by decide) (0) with s1x|s1x
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,I,B,J,ut,uv,cm,K,hk,rv,l,y,g,s0x7,s1x]
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,I,F,B,J,A,uv,cm,K,hk,rv,l,y,g,s1x]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,I,B,J,ut,uv,cm,K,hk,rv,l,y,g,s0x7,s1x]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,I,F,B,J,A,uv,cm,K,hk,rv,l,y,g,s1x]
   ·have y:=rest (by have:=h.q.hH;omega)
    simp only[Mode53.spec,gSpec45,pSpec45] at y
    rcases nu with s0x|s0x
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,I,Q,B,J,A,uv,N,cm,K,hs,rv,hL,lmu,g,y,s0x]
+   ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,I,Q,B,J,A,uv,N,cm,K,hs,rv,hL,lmu,g,y,s0x]
    ·rcases nearDiv53 nuq with s1x|⟨s1x,s1x1⟩
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,I,F,B,J,A,uv,cm,K,hk,rv,lmu,g,y,s0x,s1x]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,I,F,B,J,A,uv,cm,K,hk,rv,lmu,g,y,s0x,s1x]
     ·rcases h.bucket hg with s2x|⟨s2x,s2x1⟩|⟨s2x,s2x1⟩|⟨s2x,s2x1⟩
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,I,B,J,A,uv,ue,cm,K,hk,rv,g,y,s0x,s1x,s2x]
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,I,B,J,A,uv,ue,K,hk,rv,hL,g,y,s0x,s1x,s2x1]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,I,B,J,A,uv,ue,cm,K,hk,rv,g,y,s0x,s1x,s2x]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,I,B,J,A,uv,ue,K,hk,rv,hL,g,y,s0x,s1x,s2x1]
      ·rcases h.vCases with s3x|⟨s3x,s3x1,s3x2,s3x3,s3x4,s3x5⟩
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,I,F,re,J,A,ut,ue,K,hk,rv,y,s1x,s1x1,s2x,s2x1,s3x]
+      ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,I,F,re,J,A,ut,ue,K,hk,rv,y,s1x,s1x1,s2x,s2x1,s3x]
       ·have s3x6:1≤e:=by have:=D;omega
        have s3x7:=hv s3x
        rcases splitGap53 h.q.hp (by decide) (0) with s4x|s4x
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,I,B,J,ut,uv,K,hk,rv,y,s1x,s1x1,s2x,s2x1,s3x7,s4x]
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,I,F,B,J,A,uv,K,hk,rv,y,s1x,s1x1,s2x,s2x1,s4x]
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,I,B,J,A,uv,ue,cm,K,hk,rv,hL,y,s0x,s1x,s2x1]
+       ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,I,B,J,ut,uv,K,hk,rv,y,s1x,s1x1,s2x,s2x1,s3x7,s4x]
+       ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,I,F,B,J,A,uv,K,hk,rv,y,s1x,s1x1,s2x,s2x1,s4x]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,I,B,J,A,uv,ue,cm,K,hk,rv,hL,y,s0x,s1x,s2x1]
  ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 high cost
   have A:=h.pay.pole.1
   have B:=h.q.he.2
@@ -143,60 +141,59 @@ theorem rF32y60p2:Rules53 .f 32 ⟨12044541781,7950727979,-23277198969,503520439
   ·specialize one g
    simp only[Main,Mode53.spec,gSpec45,pSpec45] at one
    rcases one with ⟨t,l,x,y⟩|⟨t,x,y⟩|⟨t,l,y⟩|⟨t,y⟩|⟨t,l,x,y⟩|⟨t,x,y⟩|⟨t,l,y,_⟩|⟨t,y⟩
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,N,J,h.q.ha,B,A,uv,K,I,hg,high.eq,hw,high.w2,la,y,t,l]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,N,J,B,M,A,uv,K,I,F,hg,high.eq,hw,high.w2,la,y,t]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,N,B,M,A,uv,ue,K,I,hg,high.eq,hw,high.w2,la,y,t,l]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,N,J,h.q.ha,B,A,uv,K,I,F,hg,high.eq,high.w2,la,y,t]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,N,B,M,A,un,uv,K,I,hg,high.eq,high.w2,la,y,t,l]
+   ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,N,J,h.q.ha,B,A,uv,K,I,hg,high.eq,hw,high.w2,la,y,t,l]
+   ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,N,J,B,M,A,uv,K,I,F,hg,high.eq,hw,high.w2,la,y,t]
+   ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,N,B,M,A,uv,ue,K,I,hg,high.eq,hw,high.w2,la,y,t,l]
+   ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,N,J,h.q.ha,B,A,uv,K,I,F,hg,high.eq,high.w2,la,y,t]
+   ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,N,B,M,A,un,uv,K,I,hg,high.eq,high.w2,la,y,t,l]
    ·rcases splitGap53 h.q.hp (by decide) (10) with s0x|s0x
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,N,J,h.q.ha,B,M,ut,av,K,I,F,hg,high.eq,la,y,t,s0x]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,N,J,h.q.ha,B,M,ut,av,K,I,F,hg,high.eq,la,y,t,s0x]
     ·rcases step53 e 0 with s1x|s1x
      ·rcases splitGap53 h.q.hp (by decide) (11) with s2x|s2x
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,N,M,A,av,K,I,F,hg,ie,high.eq,la,y,t,s1x,s2x]
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,M,A,uv,K,cm,I,F,ie,high.eq,high.w2,la,y,t,s1x,s2x]
+      ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,N,M,A,av,K,I,F,hg,ie,high.eq,la,y,t,s1x,s2x]
+      ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,M,A,uv,K,cm,I,F,ie,high.eq,high.w2,la,y,t,s1x,s2x]
      ·rcases R with s2x|⟨s2x,s2x1,s2x2,s2x3,s2x4,s2x5⟩
       ·rcases h.mains60 high with ⟨s3x,s3x1⟩|⟨s3x,s3x1,s3x2,s3x3⟩|⟨s3x,s3x1,s3x2,s3x3⟩|⟨s3x,s3x1,s3x2,s3x3,s3x4⟩|⟨s3x,s3x1,s3x2,s3x3,s3x4⟩
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,Q,M,uv,av,K,I,F,hg,high.eq,la,y,t,s0x,s2x,s3x]
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,N,M,ut,av,K,I,F,high.eq,la,y,t,s0x,s1x,s2x,s3x]
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,N,M,ut,av,K,I,F,high.eq,la,y,t,s0x,s2x,s3x,s3x2]
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,M,ut,av,K,I,F,high.eq,high.w2,la,y,t,s0x,s1x,s2x,s3x1]
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,M,ut,av,K,I,F,high.eq,high.w2,la,y,t,s0x,s1x,s2x,s3x1]
+       ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,Q,M,uv,av,K,I,F,hg,high.eq,la,y,t,s0x,s2x,s3x]
+       ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,N,M,ut,av,K,I,F,high.eq,la,y,t,s0x,s1x,s2x,s3x]
+       ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,N,M,ut,av,K,I,F,high.eq,la,y,t,s0x,s2x,s3x,s3x2]
+       ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,M,ut,av,K,I,F,high.eq,high.w2,la,y,t,s0x,s1x,s2x,s3x1]
+       ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,M,ut,av,K,I,F,high.eq,high.w2,la,y,t,s0x,s1x,s2x,s3x1]
       ·have s2x6:1≤e:=by have:=D;omega
        rcases splitGap53 h.q.hp (by decide) (11) with s3x|s3x
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,N,J,B,A,uv,K,I,F,hg,high.eq,la,y,t,s2x1,s2x3,s3x]
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,Q,M,A,un,uv,cm,I,F,ie,high.eq,la,g,y,t,s3x]
+       ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,N,J,B,A,uv,K,I,F,hg,high.eq,la,y,t,s2x1,s2x3,s3x]
+       ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,Q,M,A,un,uv,cm,I,F,ie,high.eq,la,g,y,t,s3x]
    ·rcases h.mains60 high with ⟨s0x,s0x1⟩|⟨s0x,s0x1,s0x2,s0x3⟩|⟨s0x,s0x1,s0x2,s0x3⟩|⟨s0x,s0x1,s0x2,s0x3,s0x4⟩|⟨s0x,s0x1,s0x2,s0x3,s0x4⟩
     ·rcases h.fix with s1x|⟨s1x,s1x1,s1x2⟩
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,Q,B,uv,av,cm,I,high.w2,high.w5,lm,g,y,t,l,s0x,s1x]
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,Q,J,B,uv,av,cm,I,high.w2,high.w5,lm,g,y,t,l,s0x,s1x1]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,Q,B,uv,av,cm,I,high.w2,high.w5,lm,g,y,t,l,s0x,s1x]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,Q,J,B,uv,av,cm,I,high.w2,high.w5,lm,g,y,t,l,s0x,s1x1]
     ·rcases R with s1x|⟨s1x,s1x1,s1x2,s1x3,s1x4,s1x5⟩
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,Q,J,ut,av,cm,I,ie,high.eq,high.w2,la,g,y,t,l,s0x2,s1x]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,Q,J,ut,av,cm,I,ie,high.eq,high.w2,la,g,y,t,l,s0x2,s1x]
      ·have s1x6:1≤e:=by have:=D;omega
-      linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,Q,B,ut,cm,I,high.eq,high.w2,g,y,t,l,s0x2,s1x,s1x1,s1x5]
+      linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,Q,B,ut,cm,I,high.eq,high.w2,g,y,t,l,s0x2,s1x,s1x1,s1x5]
     ·rcases R with s1x|⟨s1x,s1x1,s1x2,s1x3,s1x4,s1x5⟩
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,Q,B,ut,av,cm,I,high.eq,high.w2,high.w5,lm,g,y,t,l,s0x,s1x]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,Q,B,ut,av,cm,I,high.eq,high.w2,high.w5,lm,g,y,t,l,s0x,s1x]
      ·have s1x6:1≤e:=by have:=D;omega
-      linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,Q,B,ut,cm,I,high.eq,high.w2,high.w5,g,y,t,l,s1x,s1x1,s1x5]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,Q,J,ut,cm,I,ie,high.eq,high.w2,high.w5,lm,g,y,t,l,s0x,s0x2]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,Q,J,ut,cm,I,ie,high.eq,high.w2,high.w5,lm,g,y,t,l,s0x,s0x2]
+      linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,Q,B,ut,cm,I,high.eq,high.w2,high.w5,g,y,t,l,s1x,s1x1,s1x5]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,Q,J,ut,cm,I,ie,high.eq,high.w2,high.w5,lm,g,y,t,l,s0x,s0x2]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,Q,J,ut,cm,I,ie,high.eq,high.w2,high.w5,lm,g,y,t,l,s0x,s0x2]
    ·rcases se g t with ⟨eq7,y7⟩|ge8
     ·simp only at y7
-     linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,Q,B,M,A,uv,cm,I,F,high.eq,high.w2,lm,la,g,y7,eq7]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,Q,B,M,A,uv,cm,I,F,high.eq,high.w2,lm,la,g,y,ge8]
+     linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,Q,B,M,A,uv,cm,I,F,high.eq,high.w2,lm,la,g,y7,eq7]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,Q,B,M,A,uv,cm,I,F,high.eq,high.w2,lm,la,g,y,ge8]
   ·have y:=rest (by have:=h.q.hH;omega)
    simp only[Mode53.spec,gSpec45,pSpec45] at y
    have top:=hb2 g
-   linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,N,J,B,M,A,uv,ue,I,F,high.eq,hw,high.w2,la,g,cg,y]
+   linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,N,J,B,M,A,uv,ue,I,F,high.eq,hw,high.w2,la,g,cg,y]
   ·have y:=rest (by have:=h.q.hH;omega)
    simp only[Mode53.spec,gSpec45,pSpec45] at y
    have top:=hb3 g
-   linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,N,J,B,M,A,uv,ue,I,F,high.eq,hw,high.w2,la,g,cg,y]
+   linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,N,J,B,M,A,uv,ue,I,F,high.eq,hw,high.w2,la,g,cg,y]
   ·have y:=rest (by have:=h.q.hH;omega)
    simp only[Mode53.spec,gSpec45,pSpec45] at y
-   linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,N,B,re,M,A,uv,ue,K,I,F,high.eq,hw,high.w2,la,cg,y]
+   linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,N,B,re,M,A,uv,ue,K,I,F,high.eq,hw,high.w2,la,cg,y]
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 end UnitPriceSiteF32y60
-
 section UnitPointE3263
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 set_option autoImplicit false
@@ -214,33 +211,33 @@ theorem pointE32_1_63:EvenRules53 32 ⟨41025628,27133404,-25351288,11971899,904
   obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
   rcases cost with d0x0|d0x0|d0x0
   ·rcases h.zeros60 with ⟨d1x0,d1x1⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hi,h.q.hv.1,h.bi,h.so,h.pay.pos,un,yn,ay,erz,az,d0x0,d1x0]
+   ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.hi,h.q.hv.1,h.bi,h.so,h.pay.pos,un,yn,ay,erz,az,d0x0,d1x0]
    ·rcases step53 w (0) with d2x0|d2x0
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hi,h.q.hv.1,h.bi,h.pay.pos,h.pay.pole.1,un,yn,ezr,kwz,d0x0,d2x0]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.hi,h.q.hv.1,h.bi,h.pay.pos,h.pay.pole.1,un,yn,ezr,kwz,d0x0,d2x0]
     ·rcases splitGap53 h.q.hp (by decide) (0) with d3x0|d3x0
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hv.1,h.so,h.pay.pos,h.pay.pole.1,un,ay,ez,erz,d0x0,d1x1,d2x0,d3x0]
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.he.2,h.q.hi,h.q.hv.1,h.bi,h.so,h.pay.pos,h.pay.pole.1,un,ay,erz,d1x1,d3x0]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.hv.1,h.so,h.pay.pos,h.pay.pole.1,un,ay,ez,erz,d0x0,d1x1,d2x0,d3x0]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.he.2,h.q.hi,h.q.hv.1,h.bi,h.so,h.pay.pos,h.pay.pole.1,un,ay,erz,d1x1,d3x0]
    ·rcases splitGap53 (remAeps73 a) (by decide) (1) with d2x0|d2x0
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hv.1,h.bi,h.so,h.pay.pos,h.pay.pole.1,un,ay,erz,az,d0x0,d1x1,d2x0]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.he.2,h.q.hi,h.q.hv.1,h.bi,h.so,h.pay.pos,h.pay.pole.1,un,erz,d0x0,d2x0]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.hv.1,h.bi,h.so,h.pay.pos,h.pay.pole.1,un,ay,erz,az,d0x0,d1x1,d2x0]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.he.2,h.q.hi,h.q.hv.1,h.bi,h.so,h.pay.pos,h.pay.pole.1,un,erz,d0x0,d2x0]
    ·rcases splitGap53 (remAeps73 a) (by decide) (1) with d2x0|d2x0
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hv.1,h.bi,h.so,h.pay.pos,h.pay.pole.1,un,ay,erz,az,d0x0,d1x1,d2x0]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.he.2,h.q.hi,h.q.hv.1,h.bi,h.so,h.pay.pos,h.pay.pole.1,un,erz,az,d1x1,d2x0]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.hv.1,h.bi,h.so,h.pay.pos,h.pay.pole.1,un,ay,erz,az,d0x0,d1x1,d2x0]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.he.2,h.q.hi,h.q.hv.1,h.bi,h.so,h.pay.pos,h.pay.pole.1,un,erz,az,d1x1,d2x0]
    ·rcases splitGap53 (remAeps73 a) (by decide) (1) with d2x0|d2x0
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hv.1,h.bi,h.so,h.pay.pos,h.pay.pole.1,un,ay,erz,az,d0x0,d1x1,d2x0]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.he.2,h.q.hi,h.q.hv.1,h.bi,h.so,h.pay.pos,h.pay.pole.1,un,ya,erz,d1x1,d2x0]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.hv.1,h.bi,h.so,h.pay.pos,h.pay.pole.1,un,ay,erz,az,d0x0,d1x1,d2x0]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.he.2,h.q.hi,h.q.hv.1,h.bi,h.so,h.pay.pos,h.pay.pole.1,un,ya,erz,d1x1,d2x0]
    ·rcases splitGap53 (remAeps73 a) (by decide) (1) with d2x0|d2x0
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hv.1,h.bi,h.so,h.pay.pos,h.pay.pole.1,un,ay,erz,az,d0x0,d1x1,d2x0]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.he.2,h.q.hi,h.q.hv.1,h.bi,h.so,h.pay.pos,h.pay.pole.1,un,ya,d0x0,d1x1,d2x0]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.he.2,h.q.hv.1,h.bi,h.so,h.pay.pole.1,un,ay,ez,erz,d0x0,d1x1,d1x3]
-  ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hv.1,h.bi,h.so,h.pay.pos,h.pay.pole.1,h.pay.floor,un,ay,erz,az,hz.hw,d0x0]
-  ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.he.2,h.q.hi,h.q.hv.1,h.bi,h.so,h.pay.pos,h.pay.pole.1,un,yn,kwz,d0x0]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.hv.1,h.bi,h.so,h.pay.pos,h.pay.pole.1,un,ay,erz,az,d0x0,d1x1,d2x0]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.he.2,h.q.hi,h.q.hv.1,h.bi,h.so,h.pay.pos,h.pay.pole.1,un,ya,d0x0,d1x1,d2x0]
+   ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.he.2,h.q.hv.1,h.bi,h.so,h.pay.pole.1,un,ay,ez,erz,d0x0,d1x1,d1x3]
+  ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.hv.1,h.bi,h.so,h.pay.pos,h.pay.pole.1,h.pay.floor,un,ay,erz,az,hz.hw,d0x0]
+  ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.he.2,h.q.hi,h.q.hv.1,h.bi,h.so,h.pay.pos,h.pay.pole.1,un,yn,kwz,d0x0]
  ·intro k r e w a H G c b v i p T u h lev hb0 hg ie hw
   norm_num[Level53] at lev
   subst H
   obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hi,h.q.hr,h.bi,h.so,h.pay.pos,h.pay.pole.1,un,ue,yn,hg,ie,hw]
+  linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.hi,h.q.hr,h.bi,h.so,h.pay.pos,h.pay.pole.1,un,ue,yn,hg,ie,hw]
  ·intro k r e w a H G c b v i p T u h lev hb0 high
   norm_num[Level53] at lev
   subst H
@@ -252,158 +249,157 @@ theorem pointE32_1_63:EvenRules53 32 ⟨41025628,27133404,-25351288,11971899,904
   obtain ⟨lm,la,lb⟩:=h.peak high.toHigh53
   rcases splitGap53 h.q.hp (by decide) (10) with d0x0|d0x0
   ·rcases splitMultiple53 hb0 (by decide) (2) with d1x0|d1x0
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.q.ha,h.b0,h.so,hg,high.eq,d0x0,d1x0]
+   ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.q.ha,h.b0,h.so,hg,high.eq,d0x0,d1x0]
    ·rcases h.mains60 high.toHigh53 with ⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3,d2x4⟩|⟨d2x0,d2x1,d2x2,d2x3,d2x4⟩
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.bi,un,yn,cm,lm,high.eq,high.w2,d0x0,d1x0,d2x0,d2x1]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.bi,h.pay.pole.1,un,yn,cm,high.eq,high.w2,d0x0,d1x0,d2x1,d2x3]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.he.2,h.q.ha,hg,lm,high.eq,high.w2,d0x0,d2x1]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hv.1,h.q.hv.2,hg,ie,lm,high.eq,d0x0,d2x1]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hv.1,h.q.hv.2,hg,ie,lm,high.eq,d0x0,d2x1]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.bi,un,yn,cm,lm,high.eq,high.w2,d0x0,d1x0,d2x0,d2x1]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.bi,h.pay.pole.1,un,yn,cm,high.eq,high.w2,d0x0,d1x0,d2x1,d2x3]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.he.2,h.q.ha,hg,lm,high.eq,high.w2,d0x0,d2x1]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hv.1,h.q.hv.2,hg,ie,lm,high.eq,d0x0,d2x1]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hv.1,h.q.hv.2,hg,ie,lm,high.eq,d0x0,d2x1]
   ·rcases h.bucket hg with d1x0|⟨d1x0,d1x1⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1⟩
    ·rcases h.mains60 high.toHigh53 with ⟨d2x0,d2x1⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3,d2x4⟩|⟨d2x0,d2x1,d2x2,d2x3,d2x4⟩
     ·rcases splitGap53 h.modT (by decide) (0) with d3x0|d3x0
      ·rcases splitGap53 h.q.hp (by decide) (11) with d4x0|d4x0
       ·rcases splitMultiple53 hb0 (by decide) (2) with d5x0|d5x0
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.b0,h.so,av,hg,high.eq,d2x0,d3x0,d4x0,d5x0]
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.bi,uv,ay,ie,lm,high.eq,high.w5,d1x0,d2x0,d2x1,d3x0,d4x0,d5x0]
+       ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.b0,h.so,av,hg,high.eq,d2x0,d3x0,d4x0,d5x0]
+       ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.bi,uv,ay,ie,lm,high.eq,high.w5,d1x0,d2x0,d2x1,d3x0,d4x0,d5x0]
       ·rcases step53 k (22) with d5x0|d5x0
        ·rcases splitGap53 (remAeps73 a) (by decide) (1) with d6x0|d6x0
         ·rcases splitMultiple53 hb0 (by decide) (2) with d7x0|d7x0
-         ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.he.1,h.q.hi,h.q.hv.1,h.bi,h.so,h.pay.pos,av,ay,hg,high.eq,d2x0,d3x0,d7x0]
-         ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hv.1,ay,ie,high.eq,high.w5,d1x0,d4x0,d5x0,d6x0,d7x0]
+         ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.he.1,h.q.hi,h.q.hv.1,h.bi,h.so,h.pay.pos,av,ay,hg,high.eq,d2x0,d3x0,d7x0]
+         ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hv.1,ay,ie,high.eq,high.w5,d1x0,d4x0,d5x0,d6x0,d7x0]
         ·rcases splitMultiple53 hb0 (by decide) (2) with d7x0|d7x0
-         ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.he.1,h.q.hi,h.q.hv.1,h.bi,h.so,h.pay.pos,ya,hg,high.eq,d2x0,d3x0,d6x0,d7x0]
-         ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hv.1,h.q.hv.2,ie,high.w5,d1x0,d4x0,d5x0,d7x0]
+         ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.he.1,h.q.hi,h.q.hv.1,h.bi,h.so,h.pay.pos,ya,hg,high.eq,d2x0,d3x0,d6x0,d7x0]
+         ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hv.1,h.q.hv.2,ie,high.w5,d1x0,d4x0,d5x0,d7x0]
        ·rcases splitGap53 h.q.hp (by decide) (12) with d6x0|d6x0
         ·rcases splitMultiple53 hb0 (by decide) (2) with d7x0|d7x0
-         ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.he.2,h.q.ha,hg,high.eq,d5x0,d6x0,d7x0]
-         ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.he.1,h.bi,uv,ay,ie,high.eq,high.w5,d1x0,d2x0,d2x1,d3x0,d4x0,d7x0]
+         ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.he.2,h.q.ha,hg,high.eq,d5x0,d6x0,d7x0]
+         ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.he.1,h.bi,uv,ay,ie,high.eq,high.w5,d1x0,d2x0,d2x1,d3x0,d4x0,d7x0]
         ·rcases step53 k (23) with d7x0|d7x0
          ·rcases splitGap53 (remAeps73 a) (by decide) (3) with d8x0|d8x0
           ·rcases splitMultiple53 hb0 (by decide) (2) with d9x0|d9x0
-           ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.he.1,h.q.hi,h.bi,uv,ay,high.eq,d1x0,d2x0,d2x1,d3x0,d5x0,d8x0,d9x0]
-           ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hv.1,ay,ie,high.eq,high.w5,d1x0,d6x0,d7x0,d8x0,d9x0]
+           ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.he.1,h.q.hi,h.bi,uv,ay,high.eq,d1x0,d2x0,d2x1,d3x0,d5x0,d8x0,d9x0]
+           ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hv.1,ay,ie,high.eq,high.w5,d1x0,d6x0,d7x0,d8x0,d9x0]
           ·rcases splitMultiple53 hb0 (by decide) (2) with d9x0|d9x0
-           ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.he.1,h.q.hi,h.bi,h.so,uv,ay,high.eq,d1x0,d2x0,d2x1,d3x0,d5x0,d9x0]
-           ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hv.1,h.q.hv.2,ie,high.w5,d1x0,d6x0,d7x0,d9x0]
+           ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.he.1,h.q.hi,h.bi,h.so,uv,ay,high.eq,d1x0,d2x0,d2x1,d3x0,d5x0,d9x0]
+           ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hv.1,h.q.hv.2,ie,high.w5,d1x0,d6x0,d7x0,d9x0]
          ·rcases step53 r (27) with d8x0|d8x0
           ·rcases splitGap53 h.q.hp (by decide) (13) with d9x0|d9x0
            ·rcases splitMultiple53 hb0 (by decide) (2) with d10x0|d10x0
-            ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hv.1,av,hg,high.eq,d2x0,d3x0,d7x0,d8x0,d10x0]
-            ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.he.1,h.bi,uv,ay,ie,high.eq,high.w5,d1x0,d2x0,d2x1,d3x0,d6x0,d10x0]
-           ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.he.1,d8x0,d9x0]
+            ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hv.1,av,hg,high.eq,d2x0,d3x0,d7x0,d8x0,d10x0]
+            ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.he.1,h.bi,uv,ay,ie,high.eq,high.w5,d1x0,d2x0,d2x1,d3x0,d6x0,d10x0]
+           ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.he.1,d8x0,d9x0]
           ·rcases step53 w (48) with d9x0|d9x0
            ·rcases splitGap53 (remAeps73 a) (by decide) (5) with d10x0|d10x0
             ·rcases splitMultiple53 hb0 (by decide) (2) with d11x0|d11x0
-             ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.he.1,h.q.hi,h.bi,uv,ay,high.eq,d1x0,d2x0,d2x1,d3x0,d7x0,d10x0,d11x0]
-             ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.he.1,h.q.hi,h.bi,uv,ay,high.eq,d1x0,d2x0,d2x1,d3x0,d8x0,d10x0,d11x0]
+             ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.he.1,h.q.hi,h.bi,uv,ay,high.eq,d1x0,d2x0,d2x1,d3x0,d7x0,d10x0,d11x0]
+             ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.he.1,h.q.hi,h.bi,uv,ay,high.eq,d1x0,d2x0,d2x1,d3x0,d8x0,d10x0,d11x0]
             ·rcases splitMultiple53 hb0 (by decide) (2) with d11x0|d11x0
-             ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.he.1,h.q.hi,h.bi,uv,ay,high.eq,d1x0,d2x0,d2x1,d3x0,d7x0,d9x0,d11x0]
-             ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.he.1,h.q.hi,h.bi,uv,high.eq,d1x0,d2x0,d2x1,d3x0,d8x0,d9x0,d10x0,d11x0]
+             ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.he.1,h.q.hi,h.bi,uv,ay,high.eq,d1x0,d2x0,d2x1,d3x0,d7x0,d9x0,d11x0]
+             ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.he.1,h.q.hi,h.bi,uv,high.eq,d1x0,d2x0,d2x1,d3x0,d8x0,d9x0,d10x0,d11x0]
            ·rcases step53 e (0) with d10x0|d10x0
             ·rcases step53 k (24) with d11x0|d11x0
-             ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hv.1,h.b0,h.so,ie,d9x0,d10x0,d11x0]
+             ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hv.1,h.b0,h.so,ie,d9x0,d10x0,d11x0]
              ·rcases splitGap53 (remAeps73 a) (by decide) (7) with d12x0|d12x0
               ·rcases step53 r (29) with d13x0|d13x0
                ·rcases splitGap53 h.q.hp (by decide) (14) with d14x0|d14x0
-                ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hv.1,ie,high.w5,d1x0,d9x0,d10x0,d14x0]
-                ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.he.1,d13x0,d14x0]
-               ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.he.1,h.q.hi,h.bi,uv,ay,high.eq,d1x0,d2x0,d2x1,d3x0,d11x0,d12x0,d13x0]
+                ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hv.1,ie,high.w5,d1x0,d9x0,d10x0,d14x0]
+                ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.he.1,d13x0,d14x0]
+               ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.he.1,h.q.hi,h.bi,uv,ay,high.eq,d1x0,d2x0,d2x1,d3x0,d11x0,d12x0,d13x0]
               ·rcases splitMultiple53 hb0 (by decide) (2) with d13x0|d13x0
-               ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.he.1,h.q.hi,h.bi,h.so,uv,ay,high.eq,d1x0,d2x0,d2x1,d3x0,d11x0,d13x0]
-               ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.he.1,h.bi,uv,ya,ie,high.eq,high.w5,d1x0,d2x0,d2x1,d3x0,d12x0,d13x0]
+               ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.he.1,h.q.hi,h.bi,h.so,uv,ay,high.eq,d1x0,d2x0,d2x1,d3x0,d11x0,d13x0]
+               ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.he.1,h.bi,uv,ya,ie,high.eq,high.w5,d1x0,d2x0,d2x1,d3x0,d12x0,d13x0]
             ·rcases step53 b (0) with d11x0|d11x0
              ·rcases splitGap53 (remAeps73 a) (by decide) (6) with d12x0|d12x0
-              ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,uv,ay,high.eq,high.w5,d1x0,d2x0,d2x1,d3x0,d7x0,d9x0,d10x0,d11x0,d12x0]
+              ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,uv,ay,high.eq,high.w5,d1x0,d2x0,d2x1,d3x0,d7x0,d9x0,d10x0,d11x0,d12x0]
               ·rcases splitMultiple53 hb0 (by decide) (2) with d13x0|d13x0
-               ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hv.1,h.so,ay,high.eq,d1x0,d2x0,d2x1,d3x0,d7x0,d9x0,d10x0,d11x0,d13x0]
-               ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hi,uv,high.eq,high.w5,d1x0,d2x0,d2x1,d3x0,d9x0,d10x0,d11x0,d12x0,d13x0]
+               ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.hv.1,h.so,ay,high.eq,d1x0,d2x0,d2x1,d3x0,d7x0,d9x0,d10x0,d11x0,d13x0]
+               ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.hi,uv,high.eq,high.w5,d1x0,d2x0,d2x1,d3x0,d9x0,d10x0,d11x0,d12x0,d13x0]
              ·rcases step53 r (29) with d12x0|d12x0
               ·rcases splitMultiple53 hb0 (by decide) (2) with d13x0|d13x0
-               ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[d7x0,d9x0,d12x0,d13x0]
-               ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hv.2,h.bi,uv,ay,high.eq,high.w5,d1x0,d2x0,d2x1,d3x0,d8x0,d10x0,d13x0]
+               ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[d7x0,d9x0,d12x0,d13x0]
+               ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.hv.2,h.bi,uv,ay,high.eq,high.w5,d1x0,d2x0,d2x1,d3x0,d8x0,d10x0,d13x0]
               ·rcases splitGap53 h.q.hp (by decide) (14) with d13x0|d13x0
-               ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.he.2,d12x0,d13x0]
-               ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hv.1,h.bi,h.so,ay,high.eq,high.w5,d1x0,d2x0,d2x1,d3x0,d10x0,d11x0,d13x0]
+               ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.he.2,d12x0,d13x0]
+               ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.hv.1,h.bi,h.so,ay,high.eq,high.w5,d1x0,d2x0,d2x1,d3x0,d10x0,d11x0,d13x0]
      ·rcases splitMultiple53 hb0 (by decide) (2) with d4x0|d4x0
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.he.1,h.q.hi,h.q.hv.1,h.q.ha,h.bi,h.so,h.pay.pos,un,yn,hg,high.eq,d3x0,d4x0]
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hi,h.bi,un,uv,ay,ie,high.eq,high.w2,high.w5,d1x0,d2x1,d3x0,d4x0]
+      ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.he.1,h.q.hi,h.q.hv.1,h.q.ha,h.bi,h.so,h.pay.pos,un,yn,hg,high.eq,d3x0,d4x0]
+      ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.hi,h.bi,un,uv,ay,ie,high.eq,high.w2,high.w5,d1x0,d2x1,d3x0,d4x0]
     ·rcases step53 k (21) with d3x0|d3x0
      ·rcases splitMultiple53 hb0 (by decide) (2) with d4x0|d4x0
       ·rcases step53 w (38) with d5x0|d5x0
        ·rcases splitMultiple53 hb0 (by decide) (1) with d6x0|d6x0
-        ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hv.1,h.q.ha,h.so,h.pay.pos,h.pay.pole.1,un,yn,hg,ie,la,hw,high.eq,d6x0]
-        ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hi,h.bi,h.so,h.pay.pos,h.pay.pole.1,un,av,yn,hg,ie,high.eq,d5x0,d6x0]
+        ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.hv.1,h.q.ha,h.so,h.pay.pos,h.pay.pole.1,un,yn,hg,ie,la,hw,high.eq,d6x0]
+        ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.hi,h.bi,h.so,h.pay.pos,h.pay.pole.1,un,av,yn,hg,ie,high.eq,d5x0,d6x0]
        ·rcases step53 k (19) with d6x0|d6x0
         ·rcases step53 e (0) with d7x0|d7x0
-         ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hv.1,h.b0,h.so,ie,d5x0,d6x0,d7x0]
+         ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hv.1,h.b0,h.so,ie,d5x0,d6x0,d7x0]
          ·rcases splitGap53 h.q.hp (by decide) (12) with d8x0|d8x0
-          ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.he.2,h.q.hv.1,h.q.hv.2,h.so,h.pay.pos,h.pay.pole.1,un,yn,hg,d4x0,d5x0,d8x0]
-          ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hv.1,h.bi,h.so,h.pay.pos,h.pay.pole.1,un,ay,high.eq,d1x0,d5x0,d6x0,d7x0,d8x0]
+          ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.he.2,h.q.hv.1,h.q.hv.2,h.so,h.pay.pos,h.pay.pole.1,un,yn,hg,d4x0,d5x0,d8x0]
+          ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.hv.1,h.bi,h.so,h.pay.pos,h.pay.pole.1,un,ay,high.eq,d1x0,d5x0,d6x0,d7x0,d8x0]
         ·rcases h.vCases with d7x0|⟨d7x0,d7x1,d7x2,d7x3,d7x4,d7x5⟩
          ·rcases splitGap53 (remAeps73 a) (by decide) (1) with d8x0|d8x0
-          ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.he.1,h.q.hi,h.bi,h.pay.pos,h.pay.pole.1,un,ay,high.eq,d1x0,d4x0,d6x0,d7x0,d8x0]
-          ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.he.1,h.q.hi,h.bi,h.so,h.pay.pos,h.pay.pole.1,un,hg,d4x0,d6x0,d7x0,d8x0]
-         ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[high.eq,d1x0,d4x0,d5x0,d7x1,d7x3]
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[high.eq,d0x0,d1x0,d2x1,d3x0,d4x0]
+          ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.he.1,h.q.hi,h.bi,h.pay.pos,h.pay.pole.1,un,ay,high.eq,d1x0,d4x0,d6x0,d7x0,d8x0]
+          ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.he.1,h.q.hi,h.bi,h.so,h.pay.pos,h.pay.pole.1,un,hg,d4x0,d6x0,d7x0,d8x0]
+         ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[high.eq,d1x0,d4x0,d5x0,d7x1,d7x3]
+      ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[high.eq,d0x0,d1x0,d2x1,d3x0,d4x0]
      ·rcases h.vCases with d4x0|⟨d4x0,d4x1,d4x2,d4x3,d4x4,d4x5⟩
       ·rcases splitGap53 (remAeps73 a) (by decide) (0) with d5x0|d5x0
        ·rcases splitMultiple53 hb0 (by decide) (2) with d6x0|d6x0
-        ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.he.1,h.q.hi,h.bi,h.pay.pos,h.pay.pole.1,un,ay,high.eq,d1x0,d3x0,d4x0,d5x0,d6x0]
-        ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hi,h.bi,h.pay.pole.1,un,ay,high.eq,d0x0,d1x0,d2x1,d2x3,d4x0,d5x0,d6x0]
+        ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.he.1,h.q.hi,h.bi,h.pay.pos,h.pay.pole.1,un,ay,high.eq,d1x0,d3x0,d4x0,d5x0,d6x0]
+        ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.hi,h.bi,h.pay.pole.1,un,ay,high.eq,d0x0,d1x0,d2x1,d2x3,d4x0,d5x0,d6x0]
        ·rcases step53 w (43) with d6x0|d6x0
         ·rcases splitGap53 h.q.hp (by decide) (11) with d7x0|d7x0
          ·rcases splitMultiple53 hb0 (by decide) (2) with d8x0|d8x0
-          ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.he.2,ya,hg,high.eq,d3x0,d5x0,d7x0,d8x0]
-          ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hi,h.bi,h.pay.pole.1,un,ya,hg,high.eq,d2x3,d4x0,d5x0,d6x0,d7x0,d8x0]
+          ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.he.2,ya,hg,high.eq,d3x0,d5x0,d7x0,d8x0]
+          ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.hi,h.bi,h.pay.pole.1,un,ya,hg,high.eq,d2x3,d4x0,d5x0,d6x0,d7x0,d8x0]
          ·rcases splitMultiple53 hb0 (by decide) (2) with d8x0|d8x0
-          ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.he.1,h.q.hi,h.bi,h.pay.pos,h.pay.pole.1,un,ay,high.eq,d1x0,d3x0,d4x0,d6x0,d8x0]
-          ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.he.1,h.q.hi,h.bi,h.pay.pole.1,un,high.eq,d1x0,d2x3,d4x0,d5x0,d6x0,d7x0,d8x0]
+          ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.he.1,h.q.hi,h.bi,h.pay.pos,h.pay.pole.1,un,ay,high.eq,d1x0,d3x0,d4x0,d6x0,d8x0]
+          ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.he.1,h.q.hi,h.bi,h.pay.pole.1,un,high.eq,d1x0,d2x3,d4x0,d5x0,d6x0,d7x0,d8x0]
         ·rcases splitMultiple53 hb0 (by decide) (2) with d7x0|d7x0
-         ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.he.1,h.q.hi,h.bi,h.so,h.pay.pos,h.pay.pole.1,un,ay,high.eq,d1x0,d3x0,d4x0,d7x0]
-         ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hi,h.bi,h.pay.pole.1,un,ay,high.eq,d1x0,d2x1,d2x2,d2x3,d4x0,d6x0,d7x0]
+         ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.he.1,h.q.hi,h.bi,h.so,h.pay.pos,h.pay.pole.1,un,ay,high.eq,d1x0,d3x0,d4x0,d7x0]
+         ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.hi,h.bi,h.pay.pole.1,un,ay,high.eq,d1x0,d2x1,d2x2,d2x3,d4x0,d6x0,d7x0]
       ·rcases splitMultiple53 hb0 (by decide) (2) with d5x0|d5x0
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hi,h.bi,h.pay.pos,h.pay.pole.1,un,yn,ie,high.eq,d1x0,d3x0,d4x0,d4x1,d5x0]
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hi,h.bi,h.pay.pole.1,un,yn,ie,high.eq,d0x0,d1x0,d2x3,d4x0,d4x1,d5x0]
+       ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.hi,h.bi,h.pay.pos,h.pay.pole.1,un,yn,ie,high.eq,d1x0,d3x0,d4x0,d4x1,d5x0]
+       ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.hi,h.bi,h.pay.pole.1,un,yn,ie,high.eq,d0x0,d1x0,d2x3,d4x0,d4x1,d5x0]
     ·rcases h.vCases with d3x0|⟨d3x0,d3x1,d3x2,d3x3,d3x4,d3x5⟩
      ·rcases step53 a (2) with d4x0|d4x0
       ·rcases splitGap53 (remAeps73 a) (by decide) (0) with d5x0|d5x0
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hi,ay,high.eq,d0x0,d1x0,d2x1,d2x2,d3x0,d5x0]
+       ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hi,ay,high.eq,d0x0,d1x0,d2x1,d2x2,d3x0,d5x0]
        ·rcases splitMultiple53 hb0 (by decide) (2) with d6x0|d6x0
-        ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.he.2,h.q.hi,h.q.hv.1,h.b0,h.so,hg,high.eq,d2x2,d4x0,d6x0]
-        ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hi,h.bi,h.pay.pole.1,un,high.eq,d0x0,d1x0,d2x1,d2x3,d3x0,d4x0,d5x0,d6x0]
+        ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.he.2,h.q.hi,h.q.hv.1,h.b0,h.so,hg,high.eq,d2x2,d4x0,d6x0]
+        ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.hi,h.bi,h.pay.pole.1,un,high.eq,d0x0,d1x0,d2x1,d2x3,d3x0,d4x0,d5x0,d6x0]
       ·rcases splitMultiple53 hb0 (by decide) (2) with d5x0|d5x0
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.he.2,h.q.hi,h.q.hv.1,h.b0,h.so,h.pay.pole.1,h.pay.floor,un,ay,hg,high.eq,d2x2,d5x0]
+       ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.he.2,h.q.hi,h.q.hv.1,h.b0,h.so,h.pay.pole.1,h.pay.floor,un,ay,hg,high.eq,d2x2,d5x0]
        ·rcases step53 k (27) with d6x0|d6x0
         ·rcases splitGap53 (remAeps73 a) (by decide) (3) with d7x0|d7x0
          ·rcases step53 b (0) with d8x0|d8x0
           ·rcases splitGap53 h.q.hp (by decide) (11) with d9x0|d9x0
            ·rcases step53 p (49) with d10x0|d10x0
-            ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.pay.pole.1,un,ay,lm,high.eq,high.w5,d1x0,d2x3,d3x0,d5x0,d8x0,d9x0,d10x0]
-            ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hi,h.pay.pole.1,un,ay,lm,high.w5,d1x0,d3x0,d4x0,d5x0,d8x0,d9x0,d10x0]
-           ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.pay.pole.1,un,ay,high.eq,high.w5,d1x0,d2x1,d2x3,d3x0,d5x0,d6x0,d8x0,d9x0]
-          ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.he.2,h.bi,d2x1,d3x0,d8x0]
+            ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.pay.pole.1,un,ay,lm,high.eq,high.w5,d1x0,d2x3,d3x0,d5x0,d8x0,d9x0,d10x0]
+            ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.hi,h.pay.pole.1,un,ay,lm,high.w5,d1x0,d3x0,d4x0,d5x0,d8x0,d9x0,d10x0]
+           ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.pay.pole.1,un,ay,high.eq,high.w5,d1x0,d2x1,d2x3,d3x0,d5x0,d6x0,d8x0,d9x0]
+          ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.he.2,h.bi,d2x1,d3x0,d8x0]
          ·rcases step53 r (25) with d8x0|d8x0
-          ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.he.2,ya,hg,high.eq,high.w5,d2x1,d3x0,d7x0,d8x0]
-          ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.he.2,high.w5,d1x0,d2x1,d3x0,d5x0,d6x0,d8x0]
-        ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hi,h.bi,h.pay.pole.1,h.pay.floor,un,ay,high.eq,high.w5,d1x0,d2x1,d2x3,d3x0,d6x0]
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hi,high.eq,high.w2,d0x0,d1x0,d2x2,d3x0,d3x1]
+          ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.he.2,ya,hg,high.eq,high.w5,d2x1,d3x0,d7x0,d8x0]
+          ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.he.2,high.w5,d1x0,d2x1,d3x0,d5x0,d6x0,d8x0]
+        ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.hi,h.bi,h.pay.pole.1,h.pay.floor,un,ay,high.eq,high.w5,d1x0,d2x1,d2x3,d3x0,d6x0]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hi,high.eq,high.w2,d0x0,d1x0,d2x2,d3x0,d3x1]
     ·rcases splitGap53 (remAeps73 a) (by decide) (0) with d3x0|d3x0
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.he.1,ay,high.eq,d0x0,d1x0,d2x1,d3x0]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.he.1,ay,high.eq,d0x0,d1x0,d2x1,d3x0]
      ·rcases splitMultiple53 hb0 (by decide) (2) with d4x0|d4x0
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.he.2,h.q.hv.1,h.b0,h.so,h.pay.pole.1,un,ay,hg,ie,high.eq,d2x1,d2x3,d4x0]
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hi,h.bi,h.pay.pole.1,un,ay,ie,lm,high.eq,high.w5,d1x0,d2x2,d2x3,d4x0]
+      ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.he.2,h.q.hv.1,h.b0,h.so,h.pay.pole.1,un,ay,hg,ie,high.eq,d2x1,d2x3,d4x0]
+      ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.hi,h.bi,h.pay.pole.1,un,ay,ie,lm,high.eq,high.w5,d1x0,d2x2,d2x3,d4x0]
     ·rcases splitGap53 (remAeps73 a) (by decide) (0) with d3x0|d3x0
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.he.1,ay,high.eq,d0x0,d1x0,d2x1,d3x0]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.he.1,ay,high.eq,d0x0,d1x0,d2x1,d3x0]
      ·rcases splitMultiple53 hb0 (by decide) (2) with d4x0|d4x0
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.he.2,h.q.hv.1,h.b0,h.so,h.pay.pole.1,un,ay,hg,ie,high.eq,d2x1,d2x3,d4x0]
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hi,h.bi,h.pay.pole.1,un,ay,ie,lm,high.eq,high.w5,d1x0,d2x2,d2x3,d4x0]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.he.1,h.q.hi,h.q.hv.1,h.bi,h.so,h.pay.pos,h.pay.pole.1,un,yn,lm,high.eq,high.w2,d1x0,d1x1]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.he.1,h.q.hi,h.q.hv.1,h.bi,h.so,h.pay.pos,h.pay.pole.1,un,yn,lm,high.eq,high.w2,d1x0,d1x1]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.he.1,h.q.hi,h.q.hv.1,h.bi,h.so,h.pay.pos,h.pay.pole.1,un,yn,cm,lm,high.eq,high.w2,d1x1]
+      ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.he.2,h.q.hv.1,h.b0,h.so,h.pay.pole.1,un,ay,hg,ie,high.eq,d2x1,d2x3,d4x0]
+      ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.hi,h.bi,h.pay.pole.1,un,ay,ie,lm,high.eq,high.w5,d1x0,d2x2,d2x3,d4x0]
+   ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.he.1,h.q.hi,h.q.hv.1,h.bi,h.so,h.pay.pos,h.pay.pole.1,un,yn,lm,high.eq,high.w2,d1x0,d1x1]
+   ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.he.1,h.q.hi,h.q.hv.1,h.bi,h.so,h.pay.pos,h.pay.pole.1,un,yn,lm,high.eq,high.w2,d1x0,d1x1]
+   ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.he.1,h.q.hi,h.q.hv.1,h.bi,h.so,h.pay.pos,h.pay.pole.1,un,yn,cm,lm,high.eq,high.w2,d1x1]
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 end UnitPointE3263
-
 section UnitFreshP6464
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 set_option autoImplicit false
@@ -413,7 +409,6 @@ set_option linter.unusedVariables false
 set_option linter.unusedSimpArgs false
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 end UnitFreshP6464
-
 section UnitPointP6463
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 set_option autoImplicit false
@@ -424,10 +419,7 @@ set_option linter.unusedSimpArgs false
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 end UnitPointP6463
 end ProofsPointP6463
-
 section ProofsPointA6463
-set_option linter.all false
-set_option Elab.async false
 section UnitPriceSiteF64y60
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 set_option autoImplicit false
@@ -451,23 +443,23 @@ theorem rF64y60p1:Rules53 .f 64 ⟨8186985563,5639395749,-15499543981,3424335887
   obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
   change ZeroP45 _ _ _ _ _ at cost
   rcases cost with ⟨t,l,x,y⟩|⟨t,y⟩|⟨t,y⟩
-  ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,J,A,un,B,I,ezr,erz,kz,kwz,t,l,y]
-  ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,J,h.q.he.1,A,un,uv,yn,B,I,F,ezr,erz,t,y,h.oddLimit]
+  ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,J,A,un,B,I,ezr,erz,kz,kwz,t,l,y]
+  ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,J,h.q.he.1,A,un,uv,yn,B,I,F,ezr,erz,t,y,h.oddLimit]
   ·have low:4*(k-r+w)≤ -H:=by have:=h.q.hH;omega
    rcases h.zeros60 with ⟨s0x,s0x1⟩|⟨s0x,s0x1⟩|⟨s0x,s0x1,s0x2,s0x3⟩|⟨s0x,s0x1,s0x2,s0x3⟩|⟨s0x,s0x1,s0x2,s0x3⟩|⟨s0x,s0x1,s0x2,s0x3⟩|⟨s0x,s0x1,s0x2,s0x3⟩
    ·rcases h.fix with s1x|⟨s1x,s1x1,s1x2⟩
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,J,h.q.he.2,uv,B,I,F,ez,kz,kwz,low,y,s0x,s1x]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,J,h.q.he.2,uv,uk,B,I,F,ez,kz,kwz,low,y,s0x,s1x1]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,J,h.q.he.2,uv,B,I,F,ez,kz,kwz,low,y,s0x,s1x]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,J,h.q.he.2,uv,uk,B,I,F,ez,kz,kwz,low,y,s0x,s1x1]
    ·rcases splitGap53 h.q.hp (by decide) (7) with s1x|s1x
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,J,ut,uk,B,I,F,ez,kz,kwz,low,y,s0x,s1x]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,J,ut,uk,B,I,F,ez,kz,kwz,low,y,s0x,s1x]
     ·rcases h.neg hz with s2x|⟨s2x,s2x1⟩
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,K,ut,uv,uk,B,I,F,ez,kz,y,s0x,s1x,s2x]
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,J,ut,uv,uk,B,I,F,ez,kz,y,s0x,s1x,s2x1]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,J,K,A,uv,B,I,F,ez,kz,kwz,low,y,s0x1,s0x2]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,J,K,A,uv,B,I,F,ez,kz,kwz,low,y,s0x1,s0x2]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,J,K,A,uv,B,I,F,ez,kz,kwz,low,y,s0x1,s0x2]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,J,K,A,uv,B,I,F,ez,kz,kwz,low,y,s0x1,s0x2]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,J,K,A,uv,B,I,F,ez,kz,kwz,low,y,s0x1,s0x2]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,K,ut,uv,uk,B,I,F,ez,kz,y,s0x,s1x,s2x]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,J,ut,uv,uk,B,I,F,ez,kz,y,s0x,s1x,s2x1]
+   ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,J,K,A,uv,B,I,F,ez,kz,kwz,low,y,s0x1,s0x2]
+   ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,J,K,A,uv,B,I,F,ez,kz,kwz,low,y,s0x1,s0x2]
+   ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,J,K,A,uv,B,I,F,ez,kz,kwz,low,y,s0x1,s0x2]
+   ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,J,K,A,uv,B,I,F,ez,kz,kwz,low,y,s0x1,s0x2]
+   ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,J,K,A,uv,B,I,F,ez,kz,kwz,low,y,s0x1,s0x2]
  ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 hg ie hw hf hp cost
   have A:=h.pay.pole.1
   have B:=h.oddLimit
@@ -484,12 +476,12 @@ theorem rF64y60p1:Rules53 .f 64 ⟨8186985563,5639395749,-15499543981,3424335887
   change FarP45 _ _ _ at qf
   rcases qf with ⟨t,y⟩|⟨t,y⟩
   ·rcases fx (by have:=h.q.hH;omega) with x|x
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,F,I,h.q.ha,h.q.he.2,J,A,un,uv,ue,h.q.hc,K,D,hg,her,y,x]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,I,h.q.hv.2,J,A,un,uv,ue,yn,h.q.hc,K,D,hg,her,y,x,B]
+   ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,F,I,h.q.ha,h.q.he.2,J,A,un,uv,ue,h.q.hc,K,D,hg,her,y,x]
+   ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,I,h.q.hv.2,J,A,un,uv,ue,yn,h.q.hc,K,D,hg,her,y,x,B]
   ·rcases hp with a1|⟨a1,l⟩|a1
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,F,I,J,A,un,uv,yn,cm,K,D,ie,gr,her,t,y,B]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,F,I,J,A,un,uv,yn,cm,K,D,gr,her,a1,l,y,B]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,F,I,h.q.hv.2,J,A,uv,yn,cm,K,D,ie,gr,her,a1,y,B]
+   ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,F,I,J,A,un,uv,yn,cm,K,D,ie,gr,her,t,y,B]
+   ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,F,I,J,A,un,uv,yn,cm,K,D,gr,her,a1,l,y,B]
+   ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,F,I,h.q.hv.2,J,A,uv,yn,cm,K,D,ie,gr,her,a1,y,B]
  ·intro k r e w a H G c b v i p T u z L xT yT h lev hg ie hk hs hv hL hX cost
   have A:=h.pay.pole.1
   have B:=h.q.he.2
@@ -510,36 +502,36 @@ theorem rF64y60p1:Rules53 .f 64 ⟨8186985563,5639395749,-15499543981,3424335887
    simp only[Mode53.spec,gSpec45,pSpec45] at eqn
    rcases eqn with ⟨t,y⟩|⟨t,l,x,y⟩|⟨t,l,x,y⟩|⟨l,x,y⟩
    ·rcases nu with s0x|s0x
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,I,Q,B,J,A,un,uv,N,K,hg,hs,rv,lmu,t,y,s0x]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,I,F,B,J,A,un,uv,N,K,hg,hk,rv,lmu,t,y,s0x]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,I,Q,B,J,A,un,uv,N,K,hg,hs,rv,lmu,t,y,s0x]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,I,F,B,J,A,un,uv,N,K,hg,hk,rv,lmu,t,y,s0x]
    ·rcases nu with s0x|s0x
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,I,Q,B,J,A,un,uv,N,K,hg,hs,rv,t,l,y,s0x]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,I,F,B,J,A,un,uv,N,K,hg,hk,rv,t,l,y,s0x]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,I,Q,B,J,A,un,uv,N,K,hg,hs,rv,t,l,y,s0x]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,I,F,B,J,A,un,uv,N,K,hg,hk,rv,t,l,y,s0x]
    ·rcases nu with s0x|s0x
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,I,Q,B,J,A,un,uv,N,K,hg,hs,rv,lmu,t,y,s0x]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,I,Q,B,J,A,un,uv,N,K,hg,hs,rv,lmu,t,y,s0x]
     ·rcases splitGap53 h.q.hp (by decide) (15) with s1x|s1x
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,I,F,B,J,A,un,uv,N,K,hg,hk,lmu,t,y,s0x,s1x]
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,I,F,J,A,uv,cm,K,ie,hk,rv,lmu,t,y,s0x,s1x]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,I,F,B,J,A,un,uv,N,K,hg,hk,lmu,t,y,s0x,s1x]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,I,F,J,A,uv,cm,K,ie,hk,rv,lmu,t,y,s0x,s1x]
    ·rcases h.vCases with s0x|⟨s0x,s0x1,s0x2,s0x3,s0x4,s0x5⟩
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,I,F,J,A,uv,ue,cm,K,hk,rv,hL,l,y,g,s0x]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,I,F,J,A,uv,ue,cm,K,hk,rv,hL,l,y,g,s0x]
     ·have s0x6:1≤e:=by have:=D;omega
      have s0x7:=hv s0x
-     linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,I,B,J,A,uv,ue,cm,K,hk,rv,l,y,g,s0x7]
+     linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,I,B,J,A,uv,ue,cm,K,hk,rv,l,y,g,s0x7]
   ·have y:=rest (by have:=h.q.hH;omega)
    simp only[Mode53.spec,gSpec45,pSpec45] at y
    rcases nu with s0x|s0x
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,I,Q,B,J,A,un,uv,N,cm,K,hs,rv,hL,g,y,s0x]
+   ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,I,Q,B,J,A,un,uv,N,cm,K,hs,rv,hL,g,y,s0x]
    ·rcases nearDiv53 nuq with s1x|⟨s1x,s1x1⟩
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,I,F,B,J,A,un,uv,cm,K,hk,rv,lmu,g,y,s0x,s1x]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,I,F,B,J,A,un,uv,cm,K,hk,rv,lmu,g,y,s0x,s1x]
     ·rcases h.bucket hg with s2x|⟨s2x,s2x1⟩|⟨s2x,s2x1⟩|⟨s2x,s2x1⟩
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,I,B,J,A,uv,ue,cm,K,hk,rv,g,y,s0x,s1x,s2x]
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,I,B,J,A,uv,ue,K,hk,rv,hL,g,y,s0x,s1x,s2x1]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,I,B,J,A,uv,ue,cm,K,hk,rv,g,y,s0x,s1x,s2x]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,I,B,J,A,uv,ue,K,hk,rv,hL,g,y,s0x,s1x,s2x1]
      ·rcases h.vCases with s3x|⟨s3x,s3x1,s3x2,s3x3,s3x4,s3x5⟩
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,I,F,J,A,uv,ue,K,hk,rv,hL,y,s1x,s1x1,s2x,s2x1,s3x]
+      ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,I,F,J,A,uv,ue,K,hk,rv,hL,y,s1x,s1x1,s2x,s2x1,s3x]
       ·have s3x6:1≤e:=by have:=D;omega
        have s3x7:=hv s3x
-       linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,I,B,J,A,uv,ue,K,hk,rv,y,s1x,s1x1,s2x,s2x1,s3x7]
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,I,B,J,A,uv,ue,cm,K,hk,rv,hL,y,s0x,s1x,s2x1]
+       linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,I,B,J,A,uv,ue,K,hk,rv,y,s1x,s1x1,s2x,s2x1,s3x7]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,I,B,J,A,uv,ue,cm,K,hk,rv,hL,y,s0x,s1x,s2x1]
  ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 high cost
   have A:=h.pay.pole.1
   have B:=h.q.he.2
@@ -566,98 +558,97 @@ theorem rF64y60p1:Rules53 .f 64 ⟨8186985563,5639395749,-15499543981,3424335887
   ·specialize one g
    simp only[Main,Mode53.spec,gSpec45,pSpec45] at one
    rcases one with ⟨t,l,x,y⟩|⟨t,x,y⟩|⟨t,l,y⟩|⟨t,y⟩|⟨t,l,x,y⟩|⟨t,x,y⟩|⟨t,l,y,_⟩|⟨t,y⟩
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,R,I,B,N,A,uv,K,D,hg,high.eq,hw,high.w2,la,y,t,l]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,R,I,B,N,A,uv,K,D,J,hg,high.eq,hw,high.w2,la,y,t]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,R,B,N,A,uv,ue,K,D,hg,high.eq,hw,high.w2,la,y,t,l]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,F,R,I,U,B,A,uv,av,K,D,J,hg,high.eq,la,y,t]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,F,R,B,N,A,un,uv,K,D,high.eq,hw,high.w2,la,y,t,l]
+   ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,R,I,B,N,A,uv,K,D,hg,high.eq,hw,high.w2,la,y,t,l]
+   ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,R,I,B,N,A,uv,K,D,J,hg,high.eq,hw,high.w2,la,y,t]
+   ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,R,B,N,A,uv,ue,K,D,hg,high.eq,hw,high.w2,la,y,t,l]
+   ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,F,R,I,U,B,A,uv,av,K,D,J,hg,high.eq,la,y,t]
+   ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,F,R,B,N,A,un,uv,K,D,high.eq,hw,high.w2,la,y,t,l]
    ·rcases S with s0x|⟨s0x,s0x1,s0x2,s0x3,s0x4,s0x5⟩
     ·rcases splitGap53 Q (by decide) (21) with s1x|s1x
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,R,I,B,A,ut,av,K,D,J,hg,high.eq,la,y,t,s0x,s1x]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,R,I,B,A,ut,av,K,D,J,hg,high.eq,la,y,t,s0x,s1x]
      ·rcases h.mains60 high with ⟨s2x,s2x1⟩|⟨s2x,s2x1,s2x2,s2x3⟩|⟨s2x,s2x1,s2x2,s2x3⟩|⟨s2x,s2x1,s2x2,s2x3,s2x4⟩|⟨s2x,s2x1,s2x2,s2x3,s2x4⟩
       ·rcases h.uCases with s3x|⟨s3x0,s3x1,s3x2,s3x3,s3x4⟩
        ·rcases step53 e 0 with s4x|s4x
-        ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,R,N,av,K,D,J,hg,ie,high.eq,la,y,t,s0x,s1x,s2x,s4x]
-        ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,R,N,av,K,D,J,hg,high.eq,la,y,t,s0x,s1x,s2x,s3x,s4x]
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,F,B,N,uv,K,D,J,hg,high.eq,la,y,t,s0x,s1x,s2x,s3x2]
+        ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,R,N,av,K,D,J,hg,ie,high.eq,la,y,t,s0x,s1x,s2x,s4x]
+        ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,R,N,av,K,D,J,hg,high.eq,la,y,t,s0x,s1x,s2x,s3x,s4x]
+       ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,F,B,N,uv,K,D,J,hg,high.eq,la,y,t,s0x,s1x,s2x,s3x2]
       ·rcases step53 i 0 with s3x|s3x
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,R,N,ut,av,K,D,J,hg,high.eq,la,y,t,s0x,s1x,s2x,s3x]
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,N,ut,av,K,cm,D,J,ie,high.eq,la,y,t,s0x,s1x,s2x,s3x]
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,F,R,N,ut,av,K,D,J,high.eq,la,y,t,s0x,s1x,s2x,s2x2]
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,F,R,N,ut,av,K,D,J,hg,high.eq,la,y,t,s0x,s1x,s2x1]
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,F,R,N,ut,av,K,D,J,hg,high.eq,la,y,t,s0x,s1x,s2x1]
+       ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,R,N,ut,av,K,D,J,hg,high.eq,la,y,t,s0x,s1x,s2x,s3x]
+       ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,N,ut,av,K,cm,D,J,ie,high.eq,la,y,t,s0x,s1x,s2x,s3x]
+      ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,F,R,N,ut,av,K,D,J,high.eq,la,y,t,s0x,s1x,s2x,s2x2]
+      ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,F,R,N,ut,av,K,D,J,hg,high.eq,la,y,t,s0x,s1x,s2x1]
+      ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,F,R,N,ut,av,K,D,J,hg,high.eq,la,y,t,s0x,s1x,s2x1]
     ·have s0x6:1≤e:=by have:=F;omega
      rcases splitGap53 Q (by decide) (22) with s1x|s1x
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,R,I,B,A,uv,K,D,J,hg,high.eq,la,y,t,s0x1,s0x3,s1x]
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,F,M,I,N,A,uv,cm,D,J,ie,high.eq,g,y,t,s0x1,s1x]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,R,I,B,A,uv,K,D,J,hg,high.eq,la,y,t,s0x1,s0x3,s1x]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,F,M,I,N,A,uv,cm,D,J,ie,high.eq,g,y,t,s0x1,s1x]
    ·rcases h.mains60 high with ⟨s0x,s0x1⟩|⟨s0x,s0x1,s0x2,s0x3⟩|⟨s0x,s0x1,s0x2,s0x3⟩|⟨s0x,s0x1,s0x2,s0x3,s0x4⟩|⟨s0x,s0x1,s0x2,s0x3,s0x4⟩
     ·rcases h.fix with s1x|⟨s1x,s1x1,s1x2⟩
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,F,M,B,uv,av,cm,D,high.w2,high.w5,lm,g,y,t,l,s0x,s1x]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,F,M,B,uv,av,cm,D,high.w2,high.w5,lm,g,y,t,l,s0x,s1x]
      ·rcases splitGap53 Q (by decide) (20) with s2x|s2x
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,M,I,B,uv,av,cm,D,high.w2,high.w5,lm,g,y,t,l,s0x,s2x]
+      ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,M,I,B,uv,av,cm,D,high.w2,high.w5,lm,g,y,t,l,s0x,s2x]
       ·rcases step53 e 0 with s3x|s3x
        ·rcases splitGap53 Q (by decide) (21) with s4x|s4x
-        ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,M,av,cm,D,ie,high.eq,high.w2,high.w5,lm,g,y,t,l,s0x,s3x,s4x]
-        ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,F,M,av,cm,D,ie,high.eq,high.w5,lm,g,y,t,l,s0x,s1x1,s4x]
+        ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,M,av,cm,D,ie,high.eq,high.w2,high.w5,lm,g,y,t,l,s0x,s3x,s4x]
+        ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,F,M,av,cm,D,ie,high.eq,high.w5,lm,g,y,t,l,s0x,s1x1,s4x]
        ·rcases h.uCases with s4x|⟨s4x0,s4x1,s4x2,s4x3,s4x4⟩
         ·rcases splitGap53 h.modT (by decide) (0) with s5x|s5x
-         ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,M,B,av,cm,D,high.w2,high.w5,lm,g,y,t,l,s0x,s1x1,s4x,s5x]
+         ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,M,B,av,cm,D,high.w2,high.w5,lm,g,y,t,l,s0x,s1x1,s4x,s5x]
          ·rcases step53 a (0) with s6x|s6x
-          ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,F,M,cm,D,high.eq,lm,g,y,t,l,s1x1,s2x,s3x,s4x,s5x,s6x]
-          ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,M,cm,D,ie,high.eq,lm,g,y,t,l,s1x1,s2x,s3x,s4x,s5x,s6x]
+          ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,F,M,cm,D,high.eq,lm,g,y,t,l,s1x1,s2x,s3x,s4x,s5x,s6x]
+          ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,M,cm,D,ie,high.eq,lm,g,y,t,l,s1x1,s2x,s3x,s4x,s5x,s6x]
         ·rcases splitGap53 Q (by decide) (21) with s5x|s5x
-         ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,M,I,B,uv,cm,D,high.w5,lm,g,y,t,l,s0x,s1x1,s4x2,s5x]
-         ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,M,uv,cm,D,high.w2,high.w5,lm,g,y,t,l,s0x,s1x1,s3x,s4x2,s5x]
+         ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,M,I,B,uv,cm,D,high.w5,lm,g,y,t,l,s0x,s1x1,s4x2,s5x]
+         ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,M,uv,cm,D,high.w2,high.w5,lm,g,y,t,l,s0x,s1x1,s3x,s4x2,s5x]
     ·rcases S with s1x|⟨s1x,s1x1,s1x2,s1x3,s1x4,s1x5⟩
      ·rcases step53 e 0 with s2x|s2x
       ·rcases splitGap53 Q (by decide) (21) with s3x|s3x
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,M,U,ut,av,cm,D,high.w2,high.w5,lm,g,y,t,l,s0x1,s2x,s3x]
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,F,M,ut,cm,D,high.eq,high.w2,high.w5,g,y,t,l,s0x,s0x1,s1x,s3x]
+       ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,M,U,ut,av,cm,D,high.w2,high.w5,lm,g,y,t,l,s0x1,s2x,s3x]
+       ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,F,M,ut,cm,D,high.eq,high.w2,high.w5,g,y,t,l,s0x,s0x1,s1x,s3x]
       ·rcases splitGap53 Q (by decide) (20) with s3x|s3x
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,M,I,U,A,av,cm,D,high.eq,high.w2,g,y,t,l,s0x2,s1x,s3x]
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,M,ut,av,cm,D,ie,high.eq,g,y,t,l,s0x,s0x2,s1x,s2x,s3x]
+       ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,M,I,U,A,av,cm,D,high.eq,high.w2,g,y,t,l,s0x2,s1x,s3x]
+       ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,M,ut,av,cm,D,ie,high.eq,g,y,t,l,s0x,s0x2,s1x,s2x,s3x]
      ·have s1x6:1≤e:=by have:=F;omega
       rcases splitGap53 Q (by decide) (21) with s2x|s2x
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,M,B,ut,av,cm,D,high.eq,high.w2,g,y,t,l,s0x2,s1x,s1x5,s2x]
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,F,M,A,un,uv,cm,D,ie,high.eq,high.w2,g,y,t,l,s1x1,s2x]
+      ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,M,B,ut,av,cm,D,high.eq,high.w2,g,y,t,l,s0x2,s1x,s1x5,s2x]
+      ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,F,M,A,un,uv,cm,D,ie,high.eq,high.w2,g,y,t,l,s1x1,s2x]
     ·rcases S with s1x|⟨s1x,s1x1,s1x2,s1x3,s1x4,s1x5⟩
      ·rcases splitGap53 Q (by decide) (20) with s2x|s2x
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,M,I,U,B,ut,av,cm,D,high.w2,high.w5,lm,g,y,t,l,s2x]
+      ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,M,I,U,B,ut,av,cm,D,high.w2,high.w5,lm,g,y,t,l,s2x]
       ·rcases step53 e 0 with s3x|s3x
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,F,M,ut,cm,D,high.w2,high.w5,g,y,t,l,s0x,s0x1,s1x,s3x]
+       ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,F,M,ut,cm,D,high.w2,high.w5,g,y,t,l,s0x,s0x1,s1x,s3x]
        ·rcases step53 a (0) with s4x|s4x
-        ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,F,M,ut,av,cm,D,high.eq,lm,g,y,t,l,s1x,s2x,s3x,s4x]
+        ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,F,M,ut,av,cm,D,high.eq,lm,g,y,t,l,s1x,s2x,s3x,s4x]
         ·rcases splitGap53 Q (by decide) (21) with s5x|s5x
-         ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,M,B,ut,K,D,hg,high.eq,lm,y,t,l,s0x,s0x1,s1x,s4x,s5x]
-         ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,F,M,ut,cm,D,high.w2,high.w5,g,y,t,l,s0x,s1x,s3x,s5x]
+         ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,M,B,ut,K,D,hg,high.eq,lm,y,t,l,s0x,s0x1,s1x,s4x,s5x]
+         ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,F,M,ut,cm,D,high.w2,high.w5,g,y,t,l,s0x,s1x,s3x,s5x]
      ·have s1x6:1≤e:=by have:=F;omega
-      linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,F,M,B,ut,cm,D,high.eq,high.w2,g,y,t,l,s0x2,s1x,s1x1,s1x5]
+      linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,F,M,B,ut,cm,D,high.eq,high.w2,g,y,t,l,s0x2,s1x,s1x1,s1x5]
     ·rcases S with s1x|⟨s1x,s1x1,s1x2,s1x3,s1x4,s1x5⟩
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,M,I,ut,cm,D,ie,high.eq,high.w2,lm,g,y,t,l,s0x,s0x1,s1x]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,M,I,ut,cm,D,ie,high.eq,high.w2,lm,g,y,t,l,s0x,s0x1,s1x]
      ·have s1x6:1≤e:=by have:=F;omega
-      linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,M,I,ut,cm,D,high.eq,high.w2,g,y,t,l,s0x1,s0x2,s1x,s1x1,s1x5]
+      linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,M,I,ut,cm,D,high.eq,high.w2,g,y,t,l,s0x1,s0x2,s1x,s1x1,s1x5]
     ·rcases S with s1x|⟨s1x,s1x1,s1x2,s1x3,s1x4,s1x5⟩
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,M,I,ut,cm,D,ie,high.eq,high.w2,lm,g,y,t,l,s0x,s0x1,s1x]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,M,I,ut,cm,D,ie,high.eq,high.w2,lm,g,y,t,l,s0x,s0x1,s1x]
      ·have s1x6:1≤e:=by have:=F;omega
-      linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,M,I,ut,cm,D,high.eq,high.w2,g,y,t,l,s0x1,s0x2,s1x,s1x1,s1x5]
+      linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,M,I,ut,cm,D,high.eq,high.w2,g,y,t,l,s0x1,s0x2,s1x,s1x1,s1x5]
    ·rcases se g t with ⟨eq7,y7⟩|ge8
     ·simp only at y7
-     linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,F,M,B,N,A,uv,cm,D,J,high.eq,high.w2,lm,la,g,y7,eq7]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,F,M,B,N,A,uv,cm,D,J,high.eq,high.w2,lm,la,g,y,ge8]
+     linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,F,M,B,N,A,uv,cm,D,J,high.eq,high.w2,lm,la,g,y7,eq7]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,F,M,B,N,A,uv,cm,D,J,high.eq,high.w2,lm,la,g,y,ge8]
   ·have y:=rest (by have:=h.q.hH;omega)
    simp only[Mode53.spec,gSpec45,pSpec45] at y
    have top:=hb2 g
-   linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,R,I,B,N,A,uv,ue,D,J,high.eq,hw,high.w2,la,g,cg,y]
+   linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,R,I,B,N,A,uv,ue,D,J,high.eq,hw,high.w2,la,g,cg,y]
   ·have y:=rest (by have:=h.q.hH;omega)
    simp only[Mode53.spec,gSpec45,pSpec45] at y
    have top:=hb3 g
-   linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,R,I,B,N,A,uv,ue,D,J,high.eq,hw,high.w2,la,g,cg,y]
+   linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,R,I,B,N,A,uv,ue,D,J,high.eq,hw,high.w2,la,g,cg,y]
   ·have y:=rest (by have:=h.q.hH;omega)
    simp only[Mode53.spec,gSpec45,pSpec45] at y
-   linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,R,B,re,N,A,uv,ue,K,D,J,high.eq,hw,high.w2,la,cg,y]
+   linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,R,B,re,N,A,uv,ue,K,D,J,high.eq,hw,high.w2,la,cg,y]
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 end UnitPriceSiteF64y60
-
 section UnitPriceSiteA32y60
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 set_option autoImplicit false
@@ -684,34 +675,34 @@ theorem rA32y60p2:Rules53 .a 32 ⟨11333980897,7062372641,-23117747681,549809315
   obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
   simp only[Mode53.zero,Zero,Mode53.spec] at cost
   rcases cost with ⟨t,l,x,y⟩|⟨t,l,x,qz,y⟩|⟨t,y⟩|⟨t,qz,y⟩|⟨t,y⟩|⟨t,x,y⟩|⟨t,qz,y⟩|⟨t,y⟩
-  ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,I,M,A,un,yn,B,J,ezr,erz,kz,l,y,K]
-  ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,I,N,M,A,un,yn,B,ezr,kz,t,l,qz,y,K]
-  ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,I,M,A,un,yn,B,J,F,ezr,erz,kz,t,y,K]
-  ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,I,M,A,un,yn,B,F,ezr,erz,kz,t,qz,y,K]
-  ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,I,N,M,A,un,uv,yn,B,J,F,erz,kz,t,y,K]
+  ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,I,M,A,un,yn,B,J,ezr,erz,kz,l,y,K]
+  ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,I,N,M,A,un,yn,B,ezr,kz,t,l,qz,y,K]
+  ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,I,M,A,un,yn,B,J,F,ezr,erz,kz,t,y,K]
+  ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,I,M,A,un,yn,B,F,ezr,erz,kz,t,qz,y,K]
+  ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,I,N,M,A,un,uv,yn,B,J,F,erz,kz,t,y,K]
   ·rcases splitGap53 h.q.hp (by decide) (3) with s0x|s0x
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,I,ut,uv,av,uk,ay,B,J,F,ez,kz,kwz,t,y,s0x]
+   ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,I,ut,uv,av,uk,ay,B,J,F,ez,kz,kwz,t,y,s0x]
    ·rcases h.neg hz with s1x|⟨s1x,s1x1⟩
     ·rcases h.zeros60 with ⟨s2x,s2x1⟩|⟨s2x,s2x1⟩|⟨s2x,s2x1,s2x2,s2x3⟩|⟨s2x,s2x1,s2x2,s2x3⟩|⟨s2x,s2x1,s2x2,s2x3⟩|⟨s2x,s2x1,s2x2,s2x3⟩|⟨s2x,s2x1,s2x2,s2x3⟩
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,I,Q,uv,av,yn,ay,B,J,F,ez,t,y,s0x,s1x,s2x]
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,Q,ut,uv,av,ay,B,J,F,ez,kz,t,y,s0x,s1x,s2x]
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,I,Q,A,uv,ay,B,J,F,ez,t,y,s0x,s1x,s2x1,s2x2]
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,I,Q,A,uv,ay,B,J,F,ez,t,y,s0x,s1x,s2x1,s2x2]
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,I,Q,A,uv,ay,B,J,F,ez,t,y,s0x,s1x,s2x1,s2x2]
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,I,Q,A,uv,ay,B,J,F,ez,t,y,s0x,s1x,s2x1,s2x2]
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,I,Q,A,uv,ay,B,J,F,ez,t,y,s0x,s1x,s2x1,s2x2]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,I,Q,uv,av,yn,ay,B,J,F,ez,t,y,s0x,s1x,s2x]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,Q,ut,uv,av,ay,B,J,F,ez,kz,t,y,s0x,s1x,s2x]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,I,Q,A,uv,ay,B,J,F,ez,t,y,s0x,s1x,s2x1,s2x2]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,I,Q,A,uv,ay,B,J,F,ez,t,y,s0x,s1x,s2x1,s2x2]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,I,Q,A,uv,ay,B,J,F,ez,t,y,s0x,s1x,s2x1,s2x2]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,I,Q,A,uv,ay,B,J,F,ez,t,y,s0x,s1x,s2x1,s2x2]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,I,Q,A,uv,ay,B,J,F,ez,t,y,s0x,s1x,s2x1,s2x2]
     ·rcases h.zeros60 with ⟨s2x,s2x1⟩|⟨s2x,s2x1⟩|⟨s2x,s2x1,s2x2,s2x3⟩|⟨s2x,s2x1,s2x2,s2x3⟩|⟨s2x,s2x1,s2x2,s2x3⟩|⟨s2x,s2x1,s2x2,s2x3⟩|⟨s2x,s2x1,s2x2,s2x3⟩
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,I,uv,av,ay,B,J,F,ez,kz,t,y,s0x,s1x,s1x1,s2x]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,I,uv,av,ay,B,J,F,ez,kz,t,y,s0x,s1x,s1x1,s2x]
      ·rcases splitGap53 h.q.hp (by decide) (4) with s3x|s3x
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,I,ut,av,ay,B,J,F,ez,kz,t,y,s1x,s1x1,s2x,s3x]
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,I,A,uv,yn,B,J,F,ez,erz,kz,t,y,s1x1,s3x]
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,I,A,uv,yn,B,J,F,ez,kz,t,y,s0x,s1x1,s2x1,s2x2]
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,I,A,uv,yn,B,J,F,ez,kz,t,y,s0x,s1x1,s2x1,s2x2]
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,I,A,uv,yn,B,J,F,ez,kz,t,y,s0x,s1x1,s2x1,s2x2]
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,I,A,uv,yn,B,J,F,ez,kz,t,y,s0x,s1x1,s2x1,s2x2]
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,I,A,uv,yn,B,J,F,ez,kz,t,y,s0x,s1x1,s2x1,s2x2]
-  ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,I,A,un,uv,yn,B,F,ezr,kz,kwz,t,qz,y,K]
-  ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,I,N,A,uv,yn,B,J,F,ez,ezr,kz,kwz,t,y]
+      ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,I,ut,av,ay,B,J,F,ez,kz,t,y,s1x,s1x1,s2x,s3x]
+      ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,I,A,uv,yn,B,J,F,ez,erz,kz,t,y,s1x1,s3x]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,I,A,uv,yn,B,J,F,ez,kz,t,y,s0x,s1x1,s2x1,s2x2]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,I,A,uv,yn,B,J,F,ez,kz,t,y,s0x,s1x1,s2x1,s2x2]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,I,A,uv,yn,B,J,F,ez,kz,t,y,s0x,s1x1,s2x1,s2x2]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,I,A,uv,yn,B,J,F,ez,kz,t,y,s0x,s1x1,s2x1,s2x2]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,I,A,uv,yn,B,J,F,ez,kz,t,y,s0x,s1x1,s2x1,s2x2]
+  ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,I,A,un,uv,yn,B,F,ezr,kz,kwz,t,qz,y,K]
+  ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,I,N,A,uv,yn,B,J,F,ez,ezr,kz,kwz,t,y]
  ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 hg ie hw hf hp cost
   have A:=h.pay.pole.1
   have B:=h.oddLimit
@@ -729,13 +720,13 @@ theorem rA32y60p2:Rules53 .a 32 ⟨11333980897,7062372641,-23117747681,549809315
   simp only[Mode53.far,Mode53.spec] at cost
   rcases costs53 cost hp with ⟨t,y⟩|⟨t,j,y⟩|⟨t,l,y⟩|⟨t,y⟩
   ·rcases hf with s0x|s0x
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,K,D,h.q.hK,h.q.he.2,M,A,un,uv,yn,J,cm,N,F,her,y,s0x]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,I,K,h.q.ha,M,A,un,uv,yn,J,cm,N,F,her,t,y,B,s0x]
+   ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,K,D,h.q.hK,h.q.he.2,M,A,un,uv,yn,J,cm,N,F,her,y,s0x]
+   ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,I,K,h.q.ha,M,A,un,uv,yn,J,cm,N,F,her,t,y,B,s0x]
   ·rcases hf with s0x|s0x
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,I,K,D,M,A,uv,yn,J,cm,N,F,her,t,y,B,s0x]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,I,K,D,h.q.ha,M,A,uv,yn,J,cm,N,F,her,j,y,B,s0x]
-  ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,I,K,M,A,un,uv,yn,cm,N,ie,gr,her,t,l,y,B]
-  ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,I,K,D,M,A,uv,yn,cm,N,F,ie,gr,her,t,y,B]
+   ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,I,K,D,M,A,uv,yn,J,cm,N,F,her,t,y,B,s0x]
+   ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,I,K,D,h.q.ha,M,A,uv,yn,J,cm,N,F,her,j,y,B,s0x]
+  ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,I,K,M,A,un,uv,yn,cm,N,ie,gr,her,t,l,y,B]
+  ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,I,K,D,M,A,uv,yn,cm,N,F,ie,gr,her,t,y,B]
  ·intro k r e w a H G c b v i p T u z L xT yT h lev hg ie hk hs hv hL hX cost
   have A:=h.pay.pole.1
   have B:=h.q.he.2
@@ -756,38 +747,38 @@ theorem rA32y60p2:Rules53 .a 32 ⟨11333980897,7062372641,-23117747681,549809315
    simp only[Mode53.spec,gSpec45,pSpec45] at eqn
    rcases eqn with ⟨t,y⟩|⟨t,l,x,y⟩|⟨t,l,x,y⟩|⟨l,x,y⟩
    ·rcases nu with s0x|s0x
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,I,F,Q,B,J,A,un,uv,yn,N,K,hg,hs,rv,lmu,t,y,s0x]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,I,F,B,J,A,un,uv,yn,N,K,hg,hk,rv,lmu,t,y,s0x]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,I,F,Q,B,J,A,un,uv,yn,N,K,hg,hs,rv,lmu,t,y,s0x]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,I,F,B,J,A,un,uv,yn,N,K,hg,hk,rv,lmu,t,y,s0x]
    ·rcases nu with s0x|s0x
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,I,F,Q,B,J,A,un,uv,yn,N,K,hg,hs,rv,t,l,y,s0x]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,I,F,B,J,A,un,uv,yn,N,K,hg,hk,rv,t,l,y,s0x]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,I,F,Q,B,J,A,un,uv,yn,N,K,hg,hs,rv,t,l,y,s0x]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,I,F,B,J,A,un,uv,yn,N,K,hg,hk,rv,t,l,y,s0x]
    ·rcases nu with s0x|s0x
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,I,Q,B,J,A,uv,ue,yn,N,cm,K,hs,rv,lmu,t,y,s0x]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,I,F,B,J,A,un,uv,yn,N,K,hg,hk,rv,lmu,t,y,s0x]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,I,Q,B,J,A,uv,ue,yn,N,cm,K,hs,rv,lmu,t,y,s0x]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,I,F,B,J,A,un,uv,yn,N,K,hg,hk,rv,lmu,t,y,s0x]
    ·rcases h.vCases with s0x|⟨s0x,s0x1,s0x2,s0x3,s0x4,s0x5⟩
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,I,re,J,ut,av,ue,yn,ay,cm,K,ie,hk,rv,l,y,g,s0x]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,I,re,J,ut,av,ue,yn,ay,cm,K,ie,hk,rv,l,y,g,s0x]
     ·have s0x6:1≤e:=by have:=D;omega
      have s0x7:=hv s0x
      rcases splitGap53 h.q.hp (by decide) (0) with s1x|s1x
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,I,B,J,ut,uv,yn,cm,K,hk,rv,l,y,g,s0x7,s1x]
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,I,F,B,J,A,uv,yn,cm,K,hk,rv,l,y,g,s1x]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,I,B,J,ut,uv,yn,cm,K,hk,rv,l,y,g,s0x7,s1x]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,I,F,B,J,A,uv,yn,cm,K,hk,rv,l,y,g,s1x]
   ·have y:=rest (by have:=h.q.hH;omega)
    simp only[Mode53.spec,gSpec45,pSpec45] at y
    rcases nu with s0x|s0x
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,I,Q,B,J,A,uv,yn,N,cm,K,hs,rv,hL,lmu,g,y,s0x]
+   ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,I,Q,B,J,A,uv,yn,N,cm,K,hs,rv,hL,lmu,g,y,s0x]
    ·rcases nearDiv53 nuq with s1x|⟨s1x,s1x1⟩
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,I,F,B,J,A,uv,yn,cm,K,hk,rv,lmu,g,y,s0x,s1x]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,I,F,B,J,A,uv,yn,cm,K,hk,rv,lmu,g,y,s0x,s1x]
     ·rcases h.bucket hg with s2x|⟨s2x,s2x1⟩|⟨s2x,s2x1⟩|⟨s2x,s2x1⟩
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,I,B,J,A,uv,ue,yn,cm,K,hk,rv,g,y,s0x,s1x,s2x]
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,I,B,J,A,uv,ue,yn,K,hk,rv,hL,g,y,s0x,s1x,s2x1]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,I,B,J,A,uv,ue,yn,cm,K,hk,rv,g,y,s0x,s1x,s2x]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,I,B,J,A,uv,ue,yn,K,hk,rv,hL,g,y,s0x,s1x,s2x1]
      ·rcases h.vCases with s3x|⟨s3x,s3x1,s3x2,s3x3,s3x4,s3x5⟩
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,I,F,re,J,ut,ue,yn,K,ie,hk,rv,y,s1x,s1x1,s2x,s2x1,s3x]
+      ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,I,F,re,J,ut,ue,yn,K,ie,hk,rv,y,s1x,s1x1,s2x,s2x1,s3x]
       ·have s3x6:1≤e:=by have:=D;omega
        have s3x7:=hv s3x
        rcases splitGap53 h.q.hp (by decide) (0) with s4x|s4x
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,I,B,J,ut,uv,yn,K,hk,rv,y,s1x,s1x1,s2x,s2x1,s3x7,s4x]
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,I,F,B,J,A,uv,yn,K,hk,rv,y,s1x,s1x1,s2x,s2x1,s4x]
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,I,B,J,A,uv,ue,yn,cm,K,hk,rv,hL,y,s0x,s1x,s2x1]
+       ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,I,B,J,ut,uv,yn,K,hk,rv,y,s1x,s1x1,s2x,s2x1,s3x7,s4x]
+       ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,I,F,B,J,A,uv,yn,K,hk,rv,y,s1x,s1x1,s2x,s2x1,s4x]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,I,B,J,A,uv,ue,yn,cm,K,hk,rv,hL,y,s0x,s1x,s2x1]
  ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 high cost
   have A:=h.pay.pole.1
   have B:=h.q.he.2
@@ -813,58 +804,57 @@ theorem rA32y60p2:Rules53 .a 32 ⟨11333980897,7062372641,-23117747681,549809315
   ·specialize one g
    simp only[Main,Mode53.spec,gSpec45,pSpec45] at one
    rcases one with ⟨t,l,x,y⟩|⟨t,x,y⟩|⟨t,l,y⟩|⟨t,y⟩|⟨t,l,x,y⟩|⟨t,x,y⟩|⟨t,l,y,_⟩|⟨t,y⟩
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,M,D,R,B,re,A,uv,yn,J,F,hg,high.eq,high.w2,la,y,t,l]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,M,D,R,B,A,uv,av,yn,J,F,I,hg,high.eq,high.w2,la,y,t]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,M,D,R,B,A,uv,av,yn,J,F,hg,high.eq,high.w2,la,y,t,l]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,M,D,R,B,A,uv,av,yn,J,F,I,hg,high.eq,high.w2,la,y,t]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,B,re,N,A,uv,ue,ay,J,cm,F,high.eq,hw,high.w2,la,y,t,l]
+   ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,M,D,R,B,re,A,uv,yn,J,F,hg,high.eq,high.w2,la,y,t,l]
+   ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,M,D,R,B,A,uv,av,yn,J,F,I,hg,high.eq,high.w2,la,y,t]
+   ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,M,D,R,B,A,uv,av,yn,J,F,hg,high.eq,high.w2,la,y,t,l]
+   ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,M,D,R,B,A,uv,av,yn,J,F,I,hg,high.eq,high.w2,la,y,t]
+   ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,B,re,N,A,uv,ue,ay,J,cm,F,high.eq,hw,high.w2,la,y,t,l]
    ·rcases splitGap53 h.q.hp (by decide) (10) with s0x|s0x
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,M,D,R,B,N,ut,av,yn,J,F,I,hg,high.eq,la,y,t,s0x]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,M,D,R,B,N,ut,av,yn,J,F,I,hg,high.eq,la,y,t,s0x]
     ·rcases step53 e 0 with s1x|s1x
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,K,M,N,A,uv,av,yn,J,F,I,hg,ie,high.eq,la,y,t,s0x,s1x]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,K,M,N,A,uv,av,yn,J,F,I,hg,ie,high.eq,la,y,t,s0x,s1x]
      ·rcases S with s2x|⟨s2x,s2x1,s2x2,s2x3,s2x4,s2x5⟩
       ·rcases h.mains60 high with ⟨s3x,s3x1⟩|⟨s3x,s3x1,s3x2,s3x3⟩|⟨s3x,s3x1,s3x2,s3x3⟩|⟨s3x,s3x1,s3x2,s3x3,s3x4⟩|⟨s3x,s3x1,s3x2,s3x3,s3x4⟩
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,K,Q,B,N,uv,av,ay,J,F,I,high.eq,la,y,t,s0x,s2x,s3x]
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,M,N,ut,av,yn,J,cm,F,I,high.eq,la,y,t,s0x,s1x,s2x,s3x]
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,K,M,N,ut,av,yn,J,F,I,high.eq,la,y,t,s0x,s2x,s3x,s3x2]
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,K,N,ut,av,yn,J,F,I,high.eq,high.w2,la,y,t,s0x,s2x,s3x1,s3x2]
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,K,N,ut,av,yn,J,F,I,high.eq,high.w2,la,y,t,s0x,s2x,s3x1,s3x2]
+       ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,K,Q,B,N,uv,av,ay,J,F,I,high.eq,la,y,t,s0x,s2x,s3x]
+       ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,M,N,ut,av,yn,J,cm,F,I,high.eq,la,y,t,s0x,s1x,s2x,s3x]
+       ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,K,M,N,ut,av,yn,J,F,I,high.eq,la,y,t,s0x,s2x,s3x,s3x2]
+       ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,K,N,ut,av,yn,J,F,I,high.eq,high.w2,la,y,t,s0x,s2x,s3x1,s3x2]
+       ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,K,N,ut,av,yn,J,F,I,high.eq,high.w2,la,y,t,s0x,s2x,s3x1,s3x2]
       ·have s2x6:1≤e:=by have:=K;omega
        rcases splitGap53 h.q.hp (by decide) (11) with s3x|s3x
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,M,D,B,A,uv,yn,J,F,I,hg,high.eq,la,y,t,s2x1,s2x3,s3x]
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,K,Q,N,A,un,uv,ay,cm,F,I,ie,high.eq,la,g,y,t,s3x]
+       ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,M,D,B,A,uv,yn,J,F,I,hg,high.eq,la,y,t,s2x1,s2x3,s3x]
+       ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,K,Q,N,A,un,uv,ay,cm,F,I,ie,high.eq,la,g,y,t,s3x]
    ·rcases h.mains60 high with ⟨s0x,s0x1⟩|⟨s0x,s0x1,s0x2,s0x3⟩|⟨s0x,s0x1,s0x2,s0x3⟩|⟨s0x,s0x1,s0x2,s0x3,s0x4⟩|⟨s0x,s0x1,s0x2,s0x3,s0x4⟩
     ·rcases h.fix with s1x|⟨s1x,s1x1,s1x2⟩
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,K,Q,B,uv,av,ay,cm,F,high.w2,high.w5,lm,g,y,t,l,s0x,s1x]
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,Q,D,B,uv,av,ay,cm,F,high.w2,high.w5,lm,g,y,t,l,s0x,s1x1]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,K,Q,B,uv,av,ay,cm,F,high.w2,high.w5,lm,g,y,t,l,s0x,s1x]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,Q,D,B,uv,av,ay,cm,F,high.w2,high.w5,lm,g,y,t,l,s0x,s1x1]
     ·rcases S with s1x|⟨s1x,s1x1,s1x2,s1x3,s1x4,s1x5⟩
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,Q,D,A,ut,av,yn,cm,F,high.eq,high.w2,la,g,y,t,l,s0x2,s1x]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,Q,D,A,ut,av,yn,cm,F,high.eq,high.w2,la,g,y,t,l,s0x2,s1x]
      ·have s1x6:1≤e:=by have:=K;omega
-      linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,K,Q,B,ut,ay,cm,F,high.eq,high.w2,g,y,t,l,s0x2,s1x,s1x1,s1x5]
+      linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,K,Q,B,ut,ay,cm,F,high.eq,high.w2,g,y,t,l,s0x2,s1x,s1x1,s1x5]
     ·rcases S with s1x|⟨s1x,s1x1,s1x2,s1x3,s1x4,s1x5⟩
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,Q,B,ut,av,yn,cm,F,high.eq,high.w2,high.w5,lm,g,y,t,l,s0x,s1x]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,Q,B,ut,av,yn,cm,F,high.eq,high.w2,high.w5,lm,g,y,t,l,s0x,s1x]
      ·have s1x6:1≤e:=by have:=K;omega
-      linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,K,Q,B,ut,ay,cm,F,high.eq,high.w2,high.w5,g,y,t,l,s1x,s1x1,s1x5]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,Q,D,ut,yn,ay,cm,F,high.eq,high.w2,high.w5,lm,g,y,t,l,s0x,s0x2]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,Q,D,ut,yn,ay,cm,F,high.eq,high.w2,high.w5,lm,g,y,t,l,s0x,s0x2]
+      linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,K,Q,B,ut,ay,cm,F,high.eq,high.w2,high.w5,g,y,t,l,s1x,s1x1,s1x5]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,Q,D,ut,yn,ay,cm,F,high.eq,high.w2,high.w5,lm,g,y,t,l,s0x,s0x2]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,Q,D,ut,yn,ay,cm,F,high.eq,high.w2,high.w5,lm,g,y,t,l,s0x,s0x2]
    ·rcases se g t with ⟨eq7,y7⟩|ge8
     ·simp only at y7
-     linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,K,Q,B,A,ut,uv,av,yn,cm,F,I,high.w2,lm,la,g,y7,eq7]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,K,Q,R,B,A,uv,yn,J,cm,F,I,high.eq,high.w2,lm,la,y,ge8]
+     linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,K,Q,B,A,ut,uv,av,yn,cm,F,I,high.w2,lm,la,g,y7,eq7]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,K,Q,R,B,A,uv,yn,J,cm,F,I,high.eq,high.w2,lm,la,y,ge8]
   ·have y:=rest (by have:=h.q.hH;omega)
    simp only[Mode53.spec,gSpec45,pSpec45] at y
    have top:=hb2 g
-   linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,M,D,B,N,A,uv,ue,ay,F,I,high.eq,hw,high.w2,la,g,cg,y]
+   linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,M,D,B,N,A,uv,ue,ay,F,I,high.eq,hw,high.w2,la,g,cg,y]
   ·have y:=rest (by have:=h.q.hH;omega)
    simp only[Mode53.spec,gSpec45,pSpec45] at y
    have top:=hb3 g
-   linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,M,D,B,N,A,uv,ue,ay,F,I,high.eq,hw,high.w2,la,g,cg,y]
+   linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,M,D,B,N,A,uv,ue,ay,F,I,high.eq,hw,high.w2,la,g,cg,y]
   ·have y:=rest (by have:=h.q.hH;omega)
    simp only[Mode53.spec,gSpec45,pSpec45] at y
-   linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,M,D,B,re,N,A,uv,ay,J,F,I,high.eq,hw,high.w2,la,cg,y]
+   linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,M,D,B,re,N,A,uv,ay,J,F,I,high.eq,hw,high.w2,la,cg,y]
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 end UnitPriceSiteA32y60
-
 section UnitPriceSiteE64y60
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 set_option autoImplicit false
@@ -884,9 +874,9 @@ theorem rE64y60p2 {P:ℤ} (hp:64≤P):EvenRules53 P ⟨13178993633,9279409746,-2
   obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
   change k-r+w=0∨H≤2*(k-r+w)∨2*(k-r+w)≤ -H at cost
   rcases cost with t|t|t
-  ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,h.bi,h.q.hr,D,h.so,B,A,un,yn,h.q.hc,ezr,kz,t]
-  ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,h.bi,h.q.hv.2,h.q.hr,D,h.so,B,A,un,yn,h.q.hc,rb,erz,t]
-  ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,h.bi,h.q.hv.2,h.q.hr,D,h.so,B,A,un,yn,h.q.hc,rb,erz,t]
+  ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,h.bi,h.q.hr,D,h.so,B,A,un,yn,h.q.hc,ezr,kz,t]
+  ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,h.bi,h.q.hv.2,h.q.hr,D,h.so,B,A,un,yn,h.q.hc,rb,erz,t]
+  ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,h.bi,h.q.hv.2,h.q.hr,D,h.so,B,A,un,yn,h.q.hc,rb,erz,t]
  ·intro k r e w a H G c b v i p T u h lev hb0 hg ie hw
   have A:=h.pay.pole.1
   have B:=h.pay.pos
@@ -898,12 +888,12 @@ theorem rE64y60p2 {P:ℤ} (hp:64≤P):EvenRules53 P ⟨13178993633,9279409746,-2
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
   rcases step53 k (2) with s0|s0
   ·rcases h.vCases with s1|⟨s1,s11,s12,s13,s14,s15⟩
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,F,re,h.so,B,A,un,yn,I,rb,hg,hw,s0,s1]
+   ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,F,re,h.so,B,A,un,yn,I,rb,hg,hw,s0,s1]
    ·have s16:1≤e:=by have:=h.q.hi;omega
-    linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,h.b0,D,re,h.so,B,A,un,yn,I,hg,hw,s0,s12,s13]
+    linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,h.b0,D,re,h.so,B,A,un,yn,I,hg,hw,s0,s12,s13]
   ·rcases splitGap53 h.q.hp (by decide) (0) with s1|s1
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,h.q.hi,h.bi,F,h.so,B,A,un,uv,yn,I,hg,hw,s0,s1]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,h.bi,D,h.q.ha,F,h.so,B,A,un,uv,yn,I,h.pay.floor,hg,hw,s1]
+   ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,h.q.hi,h.bi,F,h.so,B,A,un,uv,yn,I,hg,hw,s0,s1]
+   ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,h.bi,D,h.q.ha,F,h.so,B,A,un,uv,yn,I,h.pay.floor,hg,hw,s1]
  ·intro k r e w a H G c b v i p T u h lev hb0 high
   have A:=h.pay.pole.1
   have B:=h.pay.pos
@@ -928,102 +918,101 @@ theorem rE64y60p2 {P:ℤ} (hp:64≤P):EvenRules53 P ⟨13178993633,9279409746,-2
   have hw:r+1≤w:=high.hw
   rcases h.mains60 high.toHigh53 with ⟨s0,s01⟩|⟨s0,s01,s02,s03⟩|⟨s0,s01,s02,s03⟩|⟨s0,s01,s02,s03,s04⟩|⟨s0,s01,s02,s03,s04⟩
   ·rcases evenDelta53 U hb0 with s1|s1|s1
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,R,D,F,B,un,yn,ay,I,hg,high.eq,high.w2,la,s0,s01,s1]
+   ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,R,D,F,B,un,yn,ay,I,hg,high.eq,high.w2,la,s0,s01,s1]
    ·rcases N hg with s2|⟨s2,s21⟩|⟨s2,s21⟩|⟨s2,s21⟩
     ·rcases h.fix with s3|⟨s3,s31,s32⟩
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,Q,K,D,un,ay,cm,ie,high.eq,high.w2,high.w5,s0,s01,s1,s2,s3]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,Q,K,D,un,ay,cm,ie,high.eq,high.w2,high.w5,s0,s01,s1,s2,s3]
      ·rcases splitGap53 V (by decide) (22) with s4|s4
       ·rcases step53 e 0 with s5|s5
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,K,un,ay,cm,M,ie,high.eq,high.w2,high.w5,lm,s01,s1,s2,s31,s5]
+       ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,K,un,ay,cm,M,ie,high.eq,high.w2,high.w5,lm,s01,s1,s2,s31,s5]
        ·rcases splitGap53 V (by decide) (21) with s6|s6
-        ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,K,D,un,ay,cm,M,ie,high.eq,high.w5,lm,s01,s1,s2,s31,s6]
-        ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,K,D,un,ay,cm,M,ie,high.eq,high.w2,high.w5,lm,s01,s1,s2,s31,s6]
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,K,D,un,ay,cm,M,ie,high.eq,high.w2,high.w5,lm,s01,s1,s2,s31,s4]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,K,D,J,F,B,un,ay,I,high.w2,high.w5,la,s0,s01,s2,s21]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,K,D,J,F,B,un,ay,high.w2,high.w5,la,s0,s01,s1,s2,s21]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,K,D,J,F,B,un,ay,I,cm,high.w2,high.w5,la,s0,s01,s21]
+        ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,K,D,un,ay,cm,M,ie,high.eq,high.w5,lm,s01,s1,s2,s31,s6]
+        ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,K,D,un,ay,cm,M,ie,high.eq,high.w2,high.w5,lm,s01,s1,s2,s31,s6]
+      ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,K,D,un,ay,cm,M,ie,high.eq,high.w2,high.w5,lm,s01,s1,s2,s31,s4]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,K,D,J,F,B,un,ay,I,high.w2,high.w5,la,s0,s01,s2,s21]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,K,D,J,F,B,un,ay,high.w2,high.w5,la,s0,s01,s1,s2,s21]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,K,D,J,F,B,un,ay,I,cm,high.w2,high.w5,la,s0,s01,s21]
    ·rcases N hg with s2|⟨s2,s21⟩|⟨s2,s21⟩|⟨s2,s21⟩
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,Q,K,D,J,F,un,ay,cm,M,high.eq,high.w2,high.w5,s01,s1,s2]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,K,D,J,F,B,un,ay,I,hg,high.w2,high.w5,la,s0,s01,s21]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,Q,K,D,J,F,un,ay,cm,M,high.eq,high.w2,high.w5,s01,s1,s2]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,K,D,J,F,B,un,ay,I,hg,high.w2,high.w5,la,s0,s01,s21]
     ·rcases h.fix with s3|⟨s3,s31,s32⟩
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,K,D,J,F,B,un,ay,high.eq,high.w2,high.w5,s0,s01,s2,s21,s3]
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,F,B,un,ay,ie,high.eq,high.w2,high.w5,lm,la,s0,s2,s21,s31]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,K,D,J,F,B,un,ay,I,cm,high.w2,high.w5,la,s0,s01,s21]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,K,D,J,F,B,un,ay,high.eq,high.w2,high.w5,s0,s01,s2,s21,s3]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,F,B,un,ay,ie,high.eq,high.w2,high.w5,lm,la,s0,s2,s21,s31]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,K,D,J,F,B,un,ay,I,cm,high.w2,high.w5,la,s0,s01,s21]
   ·rcases evenDelta53 U hb0 with s1|s1|s1
    ·rcases step53 i 0 with s2|s2
     ·rcases splitGap53 V (by decide) (25) with s3|s3
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,R,D,J,F,B,A,un,yn,ay,I,hg,high.eq,la,s1,s3]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,R,D,J,F,B,A,un,yn,ay,I,hg,high.eq,la,s1,s3]
      ·rcases step53 k (39) with s4|s4
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,R,D,F,B,A,un,yn,I,hg,ie,high.eq,high.w2,la,s1,s3,s4]
+      ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,R,D,F,B,A,un,yn,I,hg,ie,high.eq,high.w2,la,s1,s3,s4]
       ·rcases splitGap53 V (by decide) (26) with s5|s5
        ·rcases step53 k (40) with s6|s6
-        ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,R,D,F,B,A,un,yn,I,hg,ie,high.eq,la,s1,s2,s3,s6]
-        ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,Q,R,D,J,F,B,A,un,ay,I,hg,high.eq,la,s1,s5,s6]
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,Q,R,D,F,B,A,un,yn,ay,I,M,hg,high.eq,la,s1,s5]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,R,D,J,F,B,A,un,yn,ay,I,hg,high.eq,la,s1,s2]
+        ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,R,D,F,B,A,un,yn,I,hg,ie,high.eq,la,s1,s2,s3,s6]
+        ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,Q,R,D,J,F,B,A,un,ay,I,hg,high.eq,la,s1,s5,s6]
+       ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,Q,R,D,F,B,A,un,yn,ay,I,M,hg,high.eq,la,s1,s5]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,R,D,J,F,B,A,un,yn,ay,I,hg,high.eq,la,s1,s2]
    ·rcases N hg with s2|⟨s2,s21⟩|⟨s2,s21⟩|⟨s2,s21⟩
     ·rcases S with s3|⟨s3,s31,s32,s33,s34,s35⟩
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,Q,K,A,un,yn,cm,high.eq,high.w2,lm,s01,s02,s03,s1,s2,s3]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,Q,K,A,un,yn,cm,high.eq,high.w2,lm,s01,s02,s03,s1,s2,s3]
      ·have s36:1≤e:=by have:=Q;omega
-      linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,K,A,un,ay,cm,ie,high.eq,high.w2,s01,s02,s03,s1,s2,s3,s36]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,K,D,F,B,A,un,ay,I,hg,high.eq,high.w2,la,s02,s03,s21]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,K,D,F,B,A,un,ay,high.eq,high.w2,la,s02,s03,s1,s2,s21]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,D,F,B,A,un,ay,I,cm,high.eq,high.w2,la,s02,s03,s1,s21]
+      linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,K,A,un,ay,cm,ie,high.eq,high.w2,s01,s02,s03,s1,s2,s3,s36]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,K,D,F,B,A,un,ay,I,hg,high.eq,high.w2,la,s02,s03,s21]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,K,D,F,B,A,un,ay,high.eq,high.w2,la,s02,s03,s1,s2,s21]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,D,F,B,A,un,ay,I,cm,high.eq,high.w2,la,s02,s03,s1,s21]
    ·rcases N hg with s2|⟨s2,s21⟩|⟨s2,s21⟩|⟨s2,s21⟩
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,K,F,B,A,un,ay,cm,ie,high.eq,high.w2,high.w5,s02,s03,s1,s2]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,K,D,F,B,A,un,ay,I,high.eq,high.w2,la,s02,s03,s2,s21]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,K,F,B,A,un,ay,cm,ie,high.eq,high.w2,high.w5,s02,s03,s1,s2]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,K,D,F,B,A,un,ay,I,high.eq,high.w2,la,s02,s03,s2,s21]
     ·rcases S with s3|⟨s3,s31,s32,s33,s34,s35⟩
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,K,F,B,A,un,yn,ay,ie,high.eq,high.w2,la,s02,s2,s21,s3]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,K,F,B,A,un,yn,ay,ie,high.eq,high.w2,la,s02,s2,s21,s3]
      ·have s36:1≤e:=by have:=Q;omega
-      linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,Q,J,F,B,A,un,ay,high.eq,high.w2,la,s02,s2,s21,s31,s33]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,K,D,F,B,A,un,ay,I,cm,high.eq,high.w2,la,s02,s03,s21]
+      linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,Q,J,F,B,A,un,ay,high.eq,high.w2,la,s02,s2,s21,s31,s33]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,K,D,F,B,A,un,ay,I,cm,high.eq,high.w2,la,s02,s03,s21]
   ·rcases evenDelta53 U hb0 with s1|s1|s1
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,R,D,F,B,A,un,yn,ay,I,M,hg,high.eq,la,s02,s1]
+   ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,R,D,F,B,A,un,yn,ay,I,M,hg,high.eq,la,s02,s1]
    ·rcases N hg with s2|⟨s2,s21⟩|⟨s2,s21⟩|⟨s2,s21⟩
     ·rcases S with s3|⟨s3,s31,s32,s33,s34,s35⟩
      ·rcases step53 i 0 with s4|s4
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,K,A,un,yn,ay,cm,high.eq,high.w5,lm,s01,s03,s1,s2,s3,s4]
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,K,J,A,un,yn,cm,high.w2,high.w5,lm,s01,s03,s1,s2,s3,s4]
+      ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,K,A,un,yn,ay,cm,high.eq,high.w5,lm,s01,s03,s1,s2,s3,s4]
+      ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,K,J,A,un,yn,cm,high.w2,high.w5,lm,s01,s03,s1,s2,s3,s4]
      ·have s36:1≤e:=by have:=Q;omega
-      linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,K,D,J,A,un,ay,cm,high.eq,high.w2,high.w5,s03,s1,s2,s3,s31]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,K,D,J,F,B,A,un,ay,I,M,hg,high.w2,high.w5,la,s21]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,K,D,J,F,B,A,un,ay,M,high.w2,high.w5,la,s1,s2,s21]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,K,D,J,F,B,A,un,ay,I,M,high.w2,high.w5,la,s1,s21]
+      linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,K,D,J,A,un,ay,cm,high.eq,high.w2,high.w5,s03,s1,s2,s3,s31]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,K,D,J,F,B,A,un,ay,I,M,hg,high.w2,high.w5,la,s21]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,K,D,J,F,B,A,un,ay,M,high.w2,high.w5,la,s1,s2,s21]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,K,D,J,F,B,A,un,ay,I,M,high.w2,high.w5,la,s1,s21]
    ·rcases N hg with s2|⟨s2,s21⟩|⟨s2,s21⟩|⟨s2,s21⟩
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,Q,K,D,J,F,A,un,ay,cm,M,high.eq,high.w2,high.w5,s1,s2]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,K,D,J,F,B,A,un,ay,I,M,high.w2,high.w5,la,s2,s21]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,Q,K,D,J,F,A,un,ay,cm,M,high.eq,high.w2,high.w5,s1,s2]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,K,D,J,F,B,A,un,ay,I,M,high.w2,high.w5,la,s2,s21]
     ·rcases S with s3|⟨s3,s31,s32,s33,s34,s35⟩
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,J,F,B,A,un,yn,high.eq,high.w2,high.w5,lm,la,s01,s2,s21,s3]
+     ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,J,F,B,A,un,yn,high.eq,high.w2,high.w5,lm,la,s01,s2,s21,s3]
      ·have s36:1≤e:=by have:=Q;omega
-      linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,Q,J,F,B,A,un,ay,high.eq,high.w2,high.w5,la,s2,s21,s31,s33]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,K,D,J,F,B,A,un,ay,I,cm,M,high.w2,high.w5,la,s21]
+      linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,Q,J,F,B,A,un,ay,high.eq,high.w2,high.w5,la,s2,s21,s31,s33]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,K,D,J,F,B,A,un,ay,I,cm,M,high.w2,high.w5,la,s21]
   ·rcases evenDelta53 U hb0 with s1|s1|s1
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,R,D,F,B,A,un,yn,I,hg,high.eq,high.w2,la,s01,s02,s1]
+   ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,R,D,F,B,A,un,yn,I,hg,high.eq,high.w2,la,s01,s02,s1]
    ·rcases N hg with s2|⟨s2,s21⟩|⟨s2,s21⟩|⟨s2,s21⟩
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,Q,K,F,A,un,ay,cm,ie,high.eq,high.w2,high.w5,s02,s03,s1,s2]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,K,D,F,B,A,un,ay,I,high.w2,high.w5,la,s02,s03,s2,s21]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,K,D,F,B,A,un,ay,high.w2,high.w5,la,s02,s03,s1,s2,s21]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,K,D,F,B,A,un,ay,I,cm,high.w2,high.w5,la,s02,s03,s21]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,Q,K,F,A,un,ay,cm,ie,high.eq,high.w2,high.w5,s02,s03,s1,s2]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,K,D,F,B,A,un,ay,I,high.w2,high.w5,la,s02,s03,s2,s21]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,K,D,F,B,A,un,ay,high.w2,high.w5,la,s02,s03,s1,s2,s21]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,K,D,F,B,A,un,ay,I,cm,high.w2,high.w5,la,s02,s03,s21]
    ·rcases N hg with s2|⟨s2,s21⟩|⟨s2,s21⟩|⟨s2,s21⟩
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,K,D,F,B,A,un,ay,cm,ie,high.eq,high.w2,high.w5,s03,s1,s2]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,K,D,F,B,A,un,ay,I,high.w2,high.w5,la,s02,s03,s2,s21]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,K,D,F,B,A,un,ay,ie,high.eq,high.w2,lm,s01,s02,s2,s21]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,K,D,F,B,A,un,ay,I,cm,high.w2,high.w5,la,s02,s03,s21]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,K,D,F,B,A,un,ay,cm,ie,high.eq,high.w2,high.w5,s03,s1,s2]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,K,D,F,B,A,un,ay,I,high.w2,high.w5,la,s02,s03,s2,s21]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,K,D,F,B,A,un,ay,ie,high.eq,high.w2,lm,s01,s02,s2,s21]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,K,D,F,B,A,un,ay,I,cm,high.w2,high.w5,la,s02,s03,s21]
   ·rcases evenDelta53 U hb0 with s1|s1|s1
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,R,D,F,B,A,un,yn,I,hg,high.eq,high.w2,la,s01,s02,s1]
+   ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,R,D,F,B,A,un,yn,I,hg,high.eq,high.w2,la,s01,s02,s1]
    ·rcases N hg with s2|⟨s2,s21⟩|⟨s2,s21⟩|⟨s2,s21⟩
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,Q,K,F,A,un,ay,cm,ie,high.eq,high.w2,high.w5,s02,s03,s1,s2]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,K,D,F,B,A,un,ay,I,high.w2,high.w5,la,s02,s03,s2,s21]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,K,D,F,B,A,un,ay,high.w2,high.w5,la,s02,s03,s1,s2,s21]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,K,D,F,B,A,un,ay,I,cm,high.w2,high.w5,la,s02,s03,s21]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,Q,K,F,A,un,ay,cm,ie,high.eq,high.w2,high.w5,s02,s03,s1,s2]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,K,D,F,B,A,un,ay,I,high.w2,high.w5,la,s02,s03,s2,s21]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,K,D,F,B,A,un,ay,high.w2,high.w5,la,s02,s03,s1,s2,s21]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,K,D,F,B,A,un,ay,I,cm,high.w2,high.w5,la,s02,s03,s21]
    ·rcases N hg with s2|⟨s2,s21⟩|⟨s2,s21⟩|⟨s2,s21⟩
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,K,D,F,B,A,un,ay,cm,ie,high.eq,high.w2,high.w5,s03,s1,s2]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,K,D,F,B,A,un,ay,I,high.w2,high.w5,la,s02,s03,s2,s21]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,K,D,F,B,A,un,ay,ie,high.eq,high.w2,lm,s01,s02,s2,s21]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[lev,K,D,F,B,A,un,ay,I,cm,high.w2,high.w5,la,s02,s03,s21]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,K,D,F,B,A,un,ay,cm,ie,high.eq,high.w2,high.w5,s03,s1,s2]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,K,D,F,B,A,un,ay,I,high.w2,high.w5,la,s02,s03,s2,s21]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,K,D,F,B,A,un,ay,ie,high.eq,high.w2,lm,s01,s02,s2,s21]
+    ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[lev,K,D,F,B,A,un,ay,I,cm,high.w2,high.w5,la,s02,s03,s21]
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 end UnitPriceSiteE64y60
-
 section UnitPointA6463
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 set_option autoImplicit false

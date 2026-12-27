@@ -58,7 +58,7 @@ theorem site64 {D:KerD45Data} {s:KerD45Syzygy D}
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
   (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<520856)
   (cap:∀ i,D.k i≤3)
-  (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+  (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x:L) {c:Tag} {v l:G} (h:Pass A r c v l):
   ∃ e m π₀:ℤ,ord x (ext (planeMap Ndom))=e∧
     (e=1→squarePolarAllowance D x=0→ ord x (ext (planeMap (D.gj 2)))=1→
@@ -84,7 +84,7 @@ theorem site64 {D:KerD45Data} {s:KerD45Syzygy D}
  have bs:=one_allowance6430 D x
  have fact:=data.second_factor
  have src:=data.second_source
- have g0:0≤ord x (ext (planeMap A.G)):=by rw[extended_polynomial_order]; positivity
+ have g0:0≤ord x (ext (planeMap A.G)):=by rw[extended_polynomial_order];positivity
  have par:(-ord x (ext (nativeShiftedQuotient s q r)))%2 =
    ord x (ext (planeMap (alphaY (C A.eta) B.num B.den))):=by
   clear * - fact src uord
@@ -93,7 +93,7 @@ theorem site64 {D:KerD45Data} {s:KerD45Syzygy D}
   (fun z => qn ((IsFractionRing.injective K[X] E) (by
    have h:planeMap q=A.layer.next*(planeMap A.G)^2:=A.layer.wronskian
    rw[h,z,map_zero,zero_pow (by decide:(2:ℕ)≠0),mul_zero]))))
- have h0:0≤alphaThreeCredit D x:=by unfold alphaThreeCredit; split<;>decide
+ have h0:0≤alphaThreeCredit D x:=by unfold alphaThreeCredit;split<;>decide
  have te:ord x (ext T)+(ord x (ext (nativeDeterminantValue p q r))-4*alphaThreeCredit D x)+
    3*squarePolarAllowance D x≥0:=by
   have low:=native_general_T_place_no_a_three s p0 bn p q r qn p2 q2 r2 R T Tn norm cap x
@@ -134,7 +134,7 @@ theorem site64 {D:KerD45Data} {s:KerD45Syzygy D}
   have phiEq:ord x (ext (A.secondPhi B))=ord x (ext A.phi):=by
    rw[phiProp,map_mul,ord_mul x uN phin,u0,zero_add]
   have rel : -ord x (ext (nativeShiftedQuotient s q r)) ≤
-    2*max 0 (-ord x (ext (A.secondPhi B)))-ord x (ext A.layer.next):=by clear * - uord phiEq; omega
+    2*max 0 (-ord x (ext (A.secondPhi B)))-ord x (ext A.layer.next):=by clear * - uord phiEq;omega
   refine ⟨gEq,yEq,rel,?_,by intro hp;clear * - phiEq uord hp;omega,?_⟩
   ·intro i0 m0 a3 h1 z1
    have f:=data.factor
@@ -157,7 +157,7 @@ theorem site64 {D:KerD45Data} {s:KerD45Syzygy D}
    simp only[map_mul,map_pow] at h
    rw[h,ord_mul x ((_root_.map_ne_zero ext).mpr B.next_ne) (pow_ne_zero _ Wn),ord_pow x Wn]
    rfl
-  have pos:0≤ord x (ext (planeMap (A.cross B))):=by rw[extended_polynomial_order]; positivity
+  have pos:0≤ord x (ext (planeMap (A.cross B))):=by rw[extended_polynomial_order];positivity
   have nn:=A.cross_order_nonnegative bn x Pn
   have f0:=(A.factor_orders bn x).1
   have pe:(ord x (ext A.P)+ord x (ext B.next))%2=0:=by clear * - order;omega
@@ -169,7 +169,6 @@ theorem site64 {D:KerD45Data} {s:KerD45Syzygy D}
   have pd:ord x (ext B.next)≤ord x (ext A.P):=by clear * - order pos;omega
   exact ⟨pd,ps,pe,pay Pn⟩
  rw[sub_add_cancel];exact h.atSite x
-
 theorem site {D:KerD45Data} {s:KerD45Syzygy D}
   {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
@@ -181,7 +180,7 @@ theorem site {D:KerD45Data} {s:KerD45Syzygy D}
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
   (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<520856)
   (cap:∀ i,D.k i≤3)
-  (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+  (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x:L) {c:Tag} {v l:G} (h:Pass A r c v l):
   ∃ e m π₀:ℤ,Cell c (ord x (ext A.layer.next)) (ord x (ext (planeMap A.G)))
     (ord x (ext (planeMap (D.gj 2)))) (ord x (ext (planeMap (D.gj 1)))-e)

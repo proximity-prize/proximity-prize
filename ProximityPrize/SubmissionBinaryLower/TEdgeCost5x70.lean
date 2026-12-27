@@ -122,11 +122,11 @@ theorem gate2_load {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q)
  unfold gate2Weight A48 at *
  omega
 def Gate2Certificate (u₀ u₁:I→K) (q:ℕ) (S:Finset K) (P:K→K[X]) (Az:K→Finset I):Prop:=
- ∃ (Q:BiPoly (Polynomial K)) (E:Finset K),Q≠0∧Q.natDegree≤22337 ∧
-  E.card≤2097152*(42*q) ∧
-  (∀ j a,((Q.coeff j).coeff a).natDegree≤260092400*q) ∧
-  weightedSupportDegree Q wY≤24500000000 ∧
-  (∀ z∈S,z ∉ E→BCHKSSubstitutionVanish.triEval Q z (P z)=0) ∧
+ ∃ (Q:BiPoly (Polynomial K)) (E:Finset K),Q≠0∧Q.natDegree≤22337∧
+  E.card≤2097152*(42*q)∧
+  (∀ j a,((Q.coeff j).coeff a).natDegree≤260092400*q)∧
+  weightedSupportDegree Q wY≤24500000000∧
+  (∀ z∈S,z ∉ E→BCHKSSubstitutionVanish.triEval Q z (P z)=0)∧
   (∀ z∈S,(weightedSupportDegree Q wY:ℤ) -
    (∑ i∈Az z,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ)) +
    2*(4569:ℤ)*((Az z).card-(A48:ℤ))≤390000000)
@@ -170,7 +170,6 @@ def gate2ExactMargin (q:ℕ) (W WF:ℤ) (H n₀ n₁ n₃ nᵣ nₑ M dt o d:ℕ
  2*(gate2GroupedCost q T H n₀ n₁ n₃ nᵣ nₑ M +
   (nᵣ:ℤ)*(feeRows 4765 2200 196 13537:ℤ)*((T:ℤ)+2200*H+1) +
   nₑ*(939232*((T:ℤ)+1)+12070166766*H)+slot q H n₀ M dt)-graphBill q o d
-
 end
 section
 variable {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q)
@@ -357,7 +356,6 @@ theorem positive51 (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (U:Finset I) (L dt B o 
  apply interpolate51 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (by omega) lower height
  ·rcases hq with rfl|rfl;exact ep51_1_5 _ _ _ _ _ _ _ _ _ _ _ _ _ _ part bl pass;exact ep51_2_5 _ _ _ _ _ _ _ _ _ _ _ _ _ _ part bl pass
  ·rcases hq with rfl|rfl;exact ep51_1_42 _ _ _ _ _ _ _ _ _ _ _ _ _ _ part bl pass;exact ep51_2_42 _ _ _ _ _ _ _ _ _ _ _ _ _ _ part bl pass
-
 end
 end Motion48.Exc73
 end ProximityPrize.SubmissionBinaryLower.B6430StrongFourthGates

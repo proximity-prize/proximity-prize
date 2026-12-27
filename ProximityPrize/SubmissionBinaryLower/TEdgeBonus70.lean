@@ -1,33 +1,22 @@
 import ProximityPrize.SubmissionBinaryLower.TEdgePart2x70
-
-
-
 import ProximityPrize.SubmissionBinaryLower.WallMass12869
-
 import ProximityPrize.SubmissionBinaryLower.TLongCaps68
-
 import ProximityPrize.SubmissionBinaryLower.WallLaw67
 import ProximityPrize.SubmissionBinaryLower.WallMass12868
 import ProximityPrize.SubmissionBinaryLower.TEdgePoint70
 set_option linter.all false
 set_option Elab.async false
 section ProofsTEdgePaid70
-set_option linter.all false
-set_option Elab.async false
 set_option maxHeartbeats 3700000
 set_option maxRecDepth 7600
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open AlphaTerminalLog6430
-
 theorem edgePaid70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
  (ac:EdgeLedger70 x h H y m db dp fund) (rg:EdgeRange70 H y m):EdgeBill70 x db dp fund:=by
  rcases rg with row|row|row|row|row|row|row|row|row|row|row|row|row|row|row|row;exact edgeAccount0x70 ac row;exact edgeAccount1x70 ac row;exact edgeAccount2x70 ac row;exact edgeAccount3x70 ac row;exact edgeAccount4x70 ac row;exact edgeAccount5x70 ac row;exact edgeAccount6x70 ac row;exact edgeAccount7x70 ac row;exact edgeAccount8x70 ac row;exact edgeAccount9x70 ac row;exact edgeAccount10x70 ac row;exact edgeAccount11x70 ac row;exact edgeAccount12x70 ac row;exact edgeAccount13x70 ac row;exact edgeAccount14x70 ac row;exact edgeAccount15x70 ac row
 end ProximityPrize.SubmissionBinaryLower.T60
 end ProofsTEdgePaid70
-
 section ProofsTEdgeBonus70
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open B6430Wall1R
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
@@ -108,7 +97,7 @@ private theorem deriv54 (A:NativeAlphaData s p q R T)
   unfold source
   rw[natDegree_mul (pow_ne_zero 4 (C_ne_zero.mpr A.gamma_ne)) Y_ne,natDegree_pow,natDegree_C]
   omega
- have powEq:(2:ℕ) ^ (j+2)=H*4:=by unfold H; rw[pow_add]; rfl
+ have powEq:(2:ℕ) ^ (j+2)=H*4:=by unfold H;rw[pow_add];rfl
  have eq:source=Ndom*e ^ (2 ^ (j+2))+J ^ (2 ^ (j+2)):=by
   have loc:Ndom*B.den ^ 4=source+(A.secondG B) ^ 4:=B.locator
   rw[gd,ed,← pow_mul,← pow_mul,← powEq] at loc
@@ -124,7 +113,7 @@ private theorem deriv54 (A:NativeAlphaData s p q R T)
   have hmul2:=Nat.mul_le_mul_left (4*H) cap
   rw[Nat.mul_add] at hmul2
   have h1:4*H*(J*e).derivative.natDegree=4*(H*(J*e).derivative.natDegree):=by ring
-  have h2:4*H*e.natDegree=4*B.den.natDegree:=by rw[hden]; ring
+  have h2:4*H*e.natDegree=4*B.den.natDegree:=by rw[hden];ring
   rw[h1,h2] at hmul2
   omega
  have hjK:Function.Injective jK:=(algebraMap K L).injective
@@ -143,8 +132,8 @@ theorem edge_bonus70 (data:A.TerminalData B r) (input:AlphaTerminalLog6430.Nativ
   (hRz:hasseR (J.map jK) (e.map jK) (ratModel root).num (ratModel root).denom=0)
   (sites:Finset L) (hsub_z:terminalSupport (ext (planeMap B.den)) ⊆ sites) :
   ∃ bonus:L→ℤ,
-  (8*(∑ x∈sites,bonus x)≤12*(B.den.natDegree:ℤ)+((alphaY (C A.eta) B.num B.den).natDegree:ℤ)) ∧
-  ∀ x:L, EdgeBonus70 ((2:ℤ)^l) (ord x (ext (planeMap (A.secondG B)))) (ord x (ext (planeMap B.den)))
+  (8*(∑ x∈sites,bonus x)≤12*(B.den.natDegree:ℤ)+((alphaY (C A.eta) B.num B.den).natDegree:ℤ))∧
+  ∀ x:L,EdgeBonus70 ((2:ℤ)^l) (ord x (ext (planeMap (A.secondG B)))) (ord x (ext (planeMap B.den)))
     (ord x root) (ord x (root+1)) (ord x (rationalDerivative root/root))
     (terminalDerivativeCharge j J x) (bonus x):=by
  obtain ⟨p0,bn,qn,p2,q2,r2,Tn,norm,width,cap,primitive⟩:=input
@@ -187,7 +176,7 @@ theorem edge_bonus70 (data:A.TerminalData B r) (input:AlphaTerminalLog6430.Nativ
     ∑ x∈sites,H*((JL*eL).derivative.rootMultiplicity x:ℤ):=by
    rw[Finset.mul_sum]
    refine Finset.sum_congr rfl fun x _ => ?_
-   have hder:(JL*eL).derivative=hasseW JL eL:=by unfold hasseW; rw[derivative_mul]
+   have hder:(JL*eL).derivative=hasseW JL eL:=by unfold hasseW;rw[derivative_mul]
    have hev:=hasseW_even_mult x JL eL (hder ▸ hnz)
    rw[hder]
    have hmul:2*((hasseW JL eL).rootMultiplicity x / 2)=(hasseW JL eL).rootMultiplicity x:=by omega
@@ -251,7 +240,7 @@ theorem edge_bonus70 (data:A.TerminalData B r) (input:AlphaTerminalLog6430.Nativ
   intro hg hb
   have hj:JL.rootMultiplicity x=0:=by
    rw[hg] at hJmult
-   have:= (mul_eq_zero.mp hJmult.symm).resolve_left hHpos.ne'
+   have:=(mul_eq_zero.mp hJmult.symm).resolve_left hHpos.ne'
    omega
   rw[hord_root x] at hb
   have nz:(JL*eL).derivative≠0:=by
@@ -267,7 +256,7 @@ theorem edge_bonus70 (data:A.TerminalData B r) (input:AlphaTerminalLog6430.Nativ
   nlinarith only[m2,hHpos,ez]
  have nc:=pr.second_numerator_nonneg
  have hc:0≤terminalDerivativeCharge j J x:=(charge_properties H _ _ (by
-   have :=Nat.pow_le_pow_right (by decide:0<2) level
+   have:=Nat.pow_le_pow_right (by decide:0<2) level
    dsimp only[H]
    omega) nc hGdiv hc_eq).1
  change EdgeBonus70 ((2:ℤ)^l) (data.pointNumbers x m).secondNumerator (data.pointNumbers x m).secondDenominator

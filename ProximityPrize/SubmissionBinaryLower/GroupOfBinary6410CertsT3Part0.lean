@@ -7,10 +7,6 @@ set_option linter.all false
 set_option Elab.async false
 section
 section
-/-!
-The large-gap interpolation certificate from the Astra 4 round-three analysis.
-The moment calculations adapt the proof in `StrongFourthGates6430`.
--/
 namespace ProximityPrize.SubmissionBinaryLower.BLarge2X42
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params (wY)
@@ -123,11 +119,11 @@ private theorem grouped_cost (q T H:ℕ) (k:I→ℕ) (cap: ∀ i,k i≤3):
 namespace Low35
 private theorem source_early:
   affineMoments 1048575 1260 8085 1261 =
-   ![795691,668380440,0,700846685682780,662475329641647795,0,0,0]:=
+   ![795691,668380440,0,700846685682780,0x93195cd67c00eb3,0,0,0]:=
  earlyVectorReceipt _ _ _ _ (by decide) (by decide) (by decide) _ (by decide +kernel)
 private theorem source_mid:
   affineMoments 1048575 1260 8085 8085 =
-   ![9397343,40859601116,0,42844350489128280,232578819494969945235,0,0,0]:=by
+   ![9397343,40859601116,0,0x9836b5b3896d58,0xc9badf41345612c93,0,0,0]:=by
  apply extendPairReceipt 1048575 1260 8085 1261 3412 0 1260 0 1261 0 0 (by decide) _ _ source_early
  ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
  ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
@@ -138,11 +134,11 @@ private theorem source_moments:
  rw[moments_eq_affineMoments,source_mid];rfl
 private theorem cofactor_early:
   affineMoments 1048575 1259 8080 1260 =
-   ![794430,666791580,0,699180647602710,660376121660759595,0,0,0]:=
+   ![794430,666791580,0,699180647602710,0x92a209575bd5e2b,0,0,0]:=
  earlyVectorReceipt _ _ _ _ (by decide) (by decide) (by decide) _ (by decide +kernel)
 private theorem cofactor_mid:
   affineMoments 1048575 1259 8080 8080 =
-   ![9384220,40776817690,0,42757545870769750,231963503718405734905,0,0,0]:=by
+   ![9384220,40776817690,0,0x97e7c2ed183e56,0xc9323e9a2f69381f9,0,0,0]:=by
  apply extendPairReceipt 1048575 1259 8080 1260 3410 0 1259 0 1260 0 0 (by decide) _ _ cofactor_early
  ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
  ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
@@ -496,14 +492,14 @@ theorem capture {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
    f.fc f.F f.eq le_rfl f.irreducible f.slope f.invariant f.fw.le f.lower f.quartic f.ord
    (fun r=> r.elim) (fun r=> r.elim) u v proper resultDegree primary regular
    Empty.elim (fun r=> r.elim) (fun r=> r.elim)
- have he:E = ∅ :=by
+ have he:E = ∅:=by
   apply Finset.card_eq_zero.mp
   simpa only [Fintype.card_empty,zero_mul,nonpos_iff_eq_zero] using ecard
  have hseed:T+1260*H≤20052920*q:=by
   calc
    T+1260*H≤ T+1260*(42*q):=Nat.add_le_add_left (Nat.mul_le_mul_left 1260 height) _
    _=_:=by unfold T;ring
- refine ⟨Q, ?_⟩
+ refine ⟨Q,?_⟩
  constructor
  ·exact nonzero
  ·exact degree.trans (by decide)

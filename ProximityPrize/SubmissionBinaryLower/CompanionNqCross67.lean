@@ -8,7 +8,6 @@ set_option linter.unusedVariables false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60
 open Companion32
 set_option maxRecDepth 19000
-
 variable {o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w fee:ℤ}
 set_option maxHeartbeats 7000000 in
 theorem r67NqCross (r:Cell .nq o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w) (pr:Prior .nq k l s a d o i b yy P R H T v)
@@ -76,8 +75,8 @@ theorem r67NqCross (r:Cell .nq o g a h y m k Q l R T θ g₁ f d s π₀ zd i e 
  ·clear * - hh;omega
  ·clear * - r5;omega
  ·clear * - r5;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - r9;omega
  ·clear * - r10 r8;omega
  ·clear * - r11;omega
@@ -112,22 +111,22 @@ theorem r67NqCross (r:Cell .nq o g a h y m k Q l R T θ g₁ f d s π₀ zd i e 
  ·clear * - tw;omega
  ·clear * - nb;omega
  ·clear * - nonzero;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - nb;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - nd;omega
  ·clear * - r18 r30;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - eu ex na;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - ex r45;omega
  ·clear * - r45;omega
  ·clear * - r32;omega

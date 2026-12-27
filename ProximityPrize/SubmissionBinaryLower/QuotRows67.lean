@@ -114,7 +114,7 @@ open B6407HybridP64 (A)
 open scoped BigOperators
 set_option maxHeartbeats 1000000
 def upper (w cap s:ℕ) (z:ℚ):ℚ:=
- ∑ k∈Finset.range (s+1), ∑ r∈Finset.range 2,
+ ∑ k∈Finset.range (s+1),∑ r∈Finset.range 2,
   if k+r≤ s then ∑ b∈Finset.range (cap/(2*w)+1),
    max 0 ((z-((k*(w-1)+r*w+2*b*w:ℕ):ℚ))/2+1)
   else 0
@@ -130,7 +130,7 @@ theorem upper_sound (w cap W s:ℕ) (z:ℚ) (hw:0< w)
  split_ifs with span
  ·set c:=k*(w-1)+r*w
   by_cases h:c≤ W
-  ·simp only[h, ↓reduceIte]
+  ·simp only[h,↓reduceIte]
    rw[←sum_parity_block_eq w (W-c) hw,Nat.cast_sum]
    have extend:Finset.range ((W-c)/(2*w)+1) ⊆ Finset.range (cap/(2*w)+1):=
     Finset.range_mono (Nat.succ_le_succ (Nat.div_le_div_right ((Nat.sub_le _ _).trans hc)))
@@ -149,7 +149,7 @@ theorem upper_sound (w cap W s:ℕ) (z:ℚ) (hw:0< w)
    apply le_max_of_le_right
    push_cast
    linarith only[dq,hz]
-  ·simp only[h, ↓reduceIte,Nat.cast_zero]
+  ·simp only[h,↓reduceIte,Nat.cast_zero]
    exact Finset.sum_nonneg (fun _ _=> le_max_left _ _)
  ·simp
 private theorem hinge_convex (c x y t:ℚ) (h0:0≤ t) (h1:t≤1):
@@ -174,7 +174,7 @@ theorem upper_convex (w cap s:ℕ) (x y t:ℚ) (h0:0≤ t) (h1:t≤1):
   exact Finset.sum_le_sum (fun _ _=> hinge_convex _ x y t h0 h1)
  ·simp
 def upperNum (w cap s:ℕ) (z den:ℤ):ℤ:=
- 4*w*den*(∑ k∈Finset.range (s+1), ∑ r∈Finset.range 2,
+ 4*w*den*(∑ k∈Finset.range (s+1),∑ r∈Finset.range 2,
   if k+r≤ s then ∑ b∈Finset.range (cap/(2*w)+1),
    max 0 (z-((k*(w-1)+r*w+2*b*w:ℕ):ℤ)*den+2*den)
   else 0)
@@ -426,7 +426,7 @@ theorem resOrdWeighted_eq_of_two_mul_le (df mf dg mg:ℕ) (hdf_pos:0<df) (hdg_po
  have hdf:df≠0:=Nat.ne_of_gt hdf_pos
  have hdg:dg≠0:=Nat.ne_of_gt hdg_pos
  unfold resOrdWeighted
- simp only[hdf,hdg, ↓reduceIte]
+ simp only[hdf,hdg,↓reduceIte]
  suffices htop:((allGainsSorted df mf dg mg 2).take (df*dg)).sum=2*df*dg by
   rw[htop]
  set L:=allGainsSorted df mf dg mg 2
@@ -498,7 +498,7 @@ lemma six_dvd_tri (n:ℕ):6∣n*(n+1)*(n+2):=by
  | succ n ih=>
   obtain ⟨a,ha⟩:=ih
   obtain ⟨b,hb⟩:=two_dvd_mul_succ (n+1)
-  refine ⟨a+b, ?_⟩
+  refine ⟨a+b,?_⟩
   have h1:(n+1)*(n+2)*(n+3)=n*(n+1)*(n+2)+3*((n+1)*(n+2)):=by ring
   linarith
 lemma six_mul_sumTri (n:ℕ):6*sumTri n=n*(n+1)*(n+2):=
@@ -539,7 +539,7 @@ lemma six_dvd_sqsum (n:ℕ):6∣n*(n-1)*(2*n-1):=by
   | zero=> exact ⟨0,rfl⟩
   | succ k=>
    obtain ⟨a,ha⟩:=ih
-   refine ⟨a+(k+1)*(k+1), ?_⟩
+   refine ⟨a+(k+1)*(k+1),?_⟩
    have h2a:2*(k+2)-1=2*k+3:=by omega
    have h2b:2*(k+1)-1=2*k+1:=by omega
    simp only[Nat.add_sub_cancel] at ha ⊢
@@ -653,7 +653,7 @@ lemma rankDiffNum_div_eq (d m s k:ℕ) (hm:0 < m):
  have hle:rankKerD (m-k) (s-d)≤rankKerD m s:=
   (rankKerD_mono_m (Nat.sub_le m k)).trans (rankKerD_mono_s (Nat.sub_le s d))
  unfold rankDiffNum rankDiffQ
- simp only[hmne,Bool.false_eq_true, ↓reduceIte,rankKerDFast_eq,Int.cast_sub,Int.cast_natCast,Nat.cast_sub hle]
+ simp only[hmne,Bool.false_eq_true,↓reduceIte,rankKerDFast_eq,Int.cast_sub,Int.cast_natCast,Nat.cast_sub hle]
 def resOrdWeighted2Fast (df mf dg mg:ℕ):ℕ:=
  if df == 0 then dg*mf
  else if dg == 0 then df*mg
@@ -670,9 +670,9 @@ lemma stepGain_two_eq (m i:ℕ):
  unfold stepGain;split_ifs<;>omega
 lemma flatMap_stepGain2_counts (d m r:ℕ):
   let L:=(List.range d).flatMap fun i=> List.replicate r (stepGain m 2 i)
-  L.length=d*r ∧
-  L.count 2=r*min d (m/2) ∧
-  L.count 1=(if m % 2=1∧m/2<d then r else 0) ∧
+  L.length=d*r∧
+  L.count 2=r*min d (m/2)∧
+  L.count 1=(if m % 2=1∧m/2<d then r else 0)∧
   (∀ a,a≠0→a≠1→a≠2→L.count a=0):=by
  induction d with
  | zero=> simp
@@ -683,10 +683,10 @@ lemma flatMap_stepGain2_counts (d m r:ℕ):
    List.count_replicate]
   rw[hlen,hc2,hc1]
   have hsg:=stepGain_two_eq m d
-  refine ⟨by ring, ?_, ?_, ?_⟩
+  refine ⟨by ring,?_,?_,?_⟩
   ·rw[hsg]
    by_cases hlt:d < m/2
-   ·simp only[hlt, ↓reduceIte,beq_self_eq_true]
+   ·simp only[hlt,↓reduceIte,beq_self_eq_true]
     rw[show min (d+1) (m/2)=min d (m/2)+1 by
      rw[Nat.min_eq_left (by omega),Nat.min_eq_left (by omega)]]
     ring
@@ -726,7 +726,7 @@ theorem resOrdWeighted2Fast_eq (df mf dg mg:ℕ):
  ·subst hdg;simp[hdf]
  have hdfB:(df == 0)=false:=beq_false_of_ne hdf
  have hdgB:(dg == 0)=false:=beq_false_of_ne hdg
- simp only[hdfB,hdgB,Bool.false_eq_true, ↓reduceIte,hdf,hdg]
+ simp only[hdfB,hdgB,Bool.false_eq_true,↓reduceIte,hdf,hdg]
  congr 1
  unfold allGainsSorted
  set gf:=(List.range df).flatMap fun i=> List.replicate dg (stepGain mf 2 i)
@@ -808,7 +808,7 @@ lemma resYKerD1Ord_large (d0 d1 k:ℕ) (hd1:2≤d1) (hk:max d0 (d1+1)+3≤k):
  have hk0:(k == 0)=false:=by simp;omega
  have hdg0:(d1/2 == 0)=false:=by simp;omega
  unfold resYKerD1Ord
- simp only[hk0,Bool.false_eq_true, ↓reduceIte,hdg0,resOrdWeighted2Fast_eq]
+ simp only[hk0,Bool.false_eq_true,↓reduceIte,hdg0,resOrdWeighted2Fast_eq]
  change max (resOrdWeighted dp (4*k+2) dg (2*k-1) 2-2*dg)
    (resOrdExact d0 (2*k-1) d1 (2*k-1)+(dp-d0)*(2*k-1-d1)) =
   max (dg*(4*k+2)+dp*(2*k-1)-2*dp*dg-2*dg)
@@ -828,7 +828,7 @@ lemma resYKerD1Ord_large (d0 d1 k:ℕ) (hd1:2≤d1) (hk:max d0 (d1+1)+3≤k):
    zify [h1,hsub4]
    ring
   ·have hd1ne:d1≠0:=by omega
-   simp only[hd0,hd1ne, ↓reduceIte]
+   simp only[hd0,hd1ne,↓reduceIte]
    have h0a:d0-(2*k-1)=0:=by omega
    have h1a:d1-(2*k-1)=0:=by omega
    rw[h0a,h1a,Nat.zero_mul,Nat.add_zero]
@@ -899,7 +899,7 @@ lemma resYKerD1Fn_ge_tail (d1 d0Eff k:ℕ) (hd1:2≤d1) (hk:max d0Eff (d1+1)+3�
  unfold resYKerD1Fn
  by_cases heq:d0Eff=d1+1
  ·subst heq
-  simp only[beq_self_eq_true, ↓reduceIte]
+  simp only[beq_self_eq_true,↓reduceIte]
   unfold resYKerD1MinLe
   have hfold_le: ∀ (f g:ℕ→ℕ) (c:ℕ) (l:List ℕ) (a b:ℕ),
     a+c≤b→(∀ x∈l,f x+c≤g x) →
@@ -926,7 +926,7 @@ lemma resYKerD1Fn_ge_tail (d1 d0Eff k:ℕ) (hd1:2≤d1) (hk:max d0Eff (d1+1)+3�
    have h0:=resYKerD1Ord_ge_tail d0 d1 k hd1 (by omega)
    rw[hmd] at h0;rw[hdp_eq];exact h0
  ·have hne:(d0Eff == d1+1)=false:=beq_false_of_ne heq
-  simp only[hne,Bool.false_eq_true, ↓reduceIte]
+  simp only[hne,Bool.false_eq_true,↓reduceIte]
   exact resYKerD1Ord_ge_tail d0Eff d1 k hd1 hk
 structure T1Cert where
  d1:ℕ
@@ -1006,7 +1006,6 @@ end ProximityPrize.SubmissionBinaryLower
 end
 end
 end UnitGroupOfBinary6407IntSmallCertsPart2
-
 section UnitGroupOfGridRouting6407
 section
 set_option maxHeartbeats 2400000
@@ -1051,7 +1050,7 @@ lemma t3Vrf0Ord_eq_large (mode dg dStarEff k rr:ℕ)
   unfold resOrdExact
   have hds0:dStarEff≠0:=Nat.ne_of_gt hds_pos
   have hdg0:dg≠0:=Nat.ne_of_gt hdg_pos
-  simp only[hds0,hdg0, ↓reduceIte]
+  simp only[hds0,hdg0,↓reduceIte]
   have h0:dStarEff-(2*k-2)=0:=by omega
   rw[h0,Nat.zero_mul,Nat.add_zero]
   have h1:dStarEff*dg≤dg*(2*k-2)+dStarEff*rre:=by nlinarith
@@ -1066,10 +1065,10 @@ lemma t3Vrf0Ord_eq_large (mode dg dStarEff k rr:ℕ)
   have h3:dStarEff*dg≤2*dg*k+dStarEff*rr:=by nlinarith
   zify [h1,h2,h3];nlinarith
  unfold t3Vrf0Ord
- simp only[hk0,Bool.false_eq_true, ↓reduceIte,resOrdWeighted2Fast_eq]
+ simp only[hk0,Bool.false_eq_true,↓reduceIte,resOrdWeighted2Fast_eq]
  by_cases hm3:mode=3
  ·subst hm3
-  simp only[beq_self_eq_true, ↓reduceIte]
+  simp only[beq_self_eq_true,↓reduceIte]
   have hds2:2*(dStarEff/2)=dStarEff:=hds_even rfl
   have hds_half_pos:0<dStarEff/2:=by omega
   have hvk_eq: ∀ rq≤rr,
@@ -1118,7 +1117,7 @@ lemma t3Vrf0Ord_eq_large (mode dg dStarEff k rr:ℕ)
   intro rq hrq
   exact heval_eq rq (Nat.lt_succ_iff.mp (List.mem_range.mp (List.mem_filter.mp hrq).1))
  ·have hm3b:(mode == 3)=false:=beq_false_of_ne hm3
-  simp only[hm3b,Bool.false_eq_true, ↓reduceIte]
+  simp only[hm3b,Bool.false_eq_true,↓reduceIte]
   split_ifs
   ·rw[hvk_std];exact Nat.max_eq_left (hvp_le rr)
   ·exact hvk_std
@@ -1173,7 +1172,7 @@ lemma rkDiffNat_cast (d m s k:ℕ):
  by_cases hm:m=0
  ·simp[hm]
  ·have hmb:(m == 0)=false:=beq_false_of_ne hm
-  simp only[hmb,Bool.false_eq_true, ↓reduceIte]
+  simp only[hmb,Bool.false_eq_true,↓reduceIte]
   have hle:rankKerDFast (m-k) (s-d)≤rankKerDFast m s:=by
    rw[rankKerDFast_eq,rankKerDFast_eq]
    exact (rankKerD_mono_m (Nat.sub_le m k)).trans (rankKerD_mono_s (Nat.sub_le s d))
@@ -1267,116 +1266,103 @@ set_option maxHeartbeats 2400000
 end ProximityPrize.SubmissionBinaryLower.B6407GridRouting
 end
 end UnitGroupOfGridRouting6407
-
 section UnitQuotRows67
 namespace ProximityPrize.SubmissionBinaryLower.QuotRows67
 open B6401ContactKerD B6407SharpQuotient
-
-/-- A truncated arithmetic progression.  The last retained term can be zero. -/
-def row (n a d : ℕ) : ℕ :=
-  let t := min n (a / d + 1)
-  t * a - (t * (t - 1) / 2) * d
-
+def row (n a d : ℕ) : ℕ:=
+  let t:=min n (a / d+1)
+  t*a - (t*(t - 1) / 2)*d
 theorem row_eq (n a d : ℕ) (hd : 0 < d) :
-    (row n a d : ℤ) = ∑ i ∈ Finset.range n, max 0 ((a : ℤ) - ↑(i*d)) := by
-  let t := min n (a / d + 1)
-  have small (i : ℕ) (hi : i ∈ Finset.range t) : i*d ≤ a := by
+    (row n a d : ℤ) = ∑ i ∈ Finset.range n,max 0 ((a : ℤ) - ↑(i*d)):=by
+  let t:=min n (a / d+1)
+  have small (i : ℕ) (hi : i ∈ Finset.range t) : i*d ≤ a:=by
     apply (Nat.le_div_iff_mul_le hd).mp
     exact Nat.lt_succ_iff.mp (lt_of_lt_of_le (Finset.mem_range.mp hi) (min_le_right _ _))
-  have bound : t * (t-1) / 2 * d ≤ t*a := by
-    rw [← Finset.sum_range_id, Finset.sum_mul]
-    simpa using Finset.sum_le_sum (s := Finset.range t) (g := fun _ => a) small
+  have bound : t*(t-1) / 2*d ≤ t*a:=by
+    rw [← Finset.sum_range_id,Finset.sum_mul]
+    simpa using Finset.sum_le_sum (s:=Finset.range t) (g:=fun _ => a) small
   change ((t*a-t*(t-1)/2*d : ℕ) : ℤ) = _
-  rw [Int.natCast_sub bound, ← Finset.sum_range_id, Finset.sum_mul]
+  rw [Int.natCast_sub bound,← Finset.sum_range_id,Finset.sum_mul]
   calc
-    _ = ∑ i ∈ Finset.range t, ((a : ℤ) - ↑(i*d)) := by
+    _ = ∑ i ∈ Finset.range t,((a : ℤ) - ↑(i*d)):=by
         rw [Finset.sum_sub_distrib]
         simp
-    _ = ∑ i ∈ Finset.range t, max 0 ((a : ℤ) - ↑(i*d)) := by
+    _ = ∑ i ∈ Finset.range t,max 0 ((a : ℤ) - ↑(i*d)):=by
         apply Finset.sum_congr rfl
         intro i hi
         rw [max_eq_right (sub_nonneg.mpr (Int.ofNat_le.mpr (small i hi)))]
-    _ = _ := by
+    _ = _:=by
         apply Finset.sum_subset (Finset.range_mono (min_le_left _ _))
         intro i hi hn
-        have big : a < i*d := by
+        have big : a < i*d:=by
           by_contra! h
           exact hn (Finset.mem_range.mpr (lt_min (Finset.mem_range.mp hi)
             (Nat.lt_succ_of_le ((Nat.le_div_iff_mul_le hd).mpr h))))
         exact max_eq_left (sub_nonpos.mpr (Int.ofNat_le.mpr big.le))
-
 def fold (f : ℕ → ℕ) : ℕ → ℕ
   | 0 => 0
-  | n+1 => fold f n + f n
-
-theorem fold_eq (f : ℕ → ℕ) (n : ℕ) : fold f n = ∑ i ∈ Finset.range n, f i := by
+  | n+1 => fold f n+f n
+theorem fold_eq (f : ℕ → ℕ) (n : ℕ) : fold f n = ∑ i ∈ Finset.range n,f i:=by
   induction n with
   | zero => simp [fold]
-  | succ n ih => rw [fold, ih, Finset.sum_range_succ]
-
-def sharp (w cap s : ℕ) (z den : ℤ) : ℤ :=
-  let D := den.toNat
-  let topZ := (z+2*den).toNat
-  let cost (k r : ℕ) := (k*(w-1)+r*w)*D
-  let part (k r : ℕ) := row (cap/(2*w)+1) (topZ-cost k r) (2*w*D)
-  4*w*den*(fold (fun k => part k 0 + if k < s then part k 1 else 0) (s+1) : ℕ)
-
+  | succ n ih => rw [fold,ih,Finset.sum_range_succ]
+def sharp (w cap s : ℕ) (z den : ℤ) : ℤ:=
+  let D:=den.toNat
+  let topZ:=(z+2*den).toNat
+  let cost (k r : ℕ):=(k*(w-1)+r*w)*D
+  let part (k r : ℕ):=row (cap/(2*w)+1) (topZ-cost k r) (2*w*D)
+  4*w*den*(fold (fun k => part k 0+if k < s then part k 1 else 0) (s+1) : ℕ)
 theorem sharp_eq (w cap s : ℕ) (z den : ℤ) (hw : 0 < w) (hd : 0 < den) :
-    sharp w cap s z den = upperNum w cap s z den := by
-  have dpos : 0 < 2*w*den.toNat := by
-    have : 0 < den.toNat := by omega
+    sharp w cap s z den = upperNum w cap s z den:=by
+  have dpos : 0 < 2*w*den.toNat:=by
+    have : 0 < den.toNat:=by omega
     positivity
   have step (k r : ℕ) :
       (row (cap/(2*w)+1) ((z+2*den).toNat-(k*(w-1)+r*w)*den.toNat) (2*w*den.toNat) : ℤ)
-      = ∑ b ∈ Finset.range (cap/(2*w)+1), max 0 (z-↑(k*(w-1)+r*w+2*b*w)*den+2*den) := by
+      = ∑ b ∈ Finset.range (cap/(2*w)+1),max 0 (z-↑(k*(w-1)+r*w+2*b*w)*den+2*den):=by
     rw [row_eq _ _ _ dpos]
     apply Finset.sum_congr rfl
     intro b _
     have e : z-↑(k*(w-1)+r*w+2*b*w)*den+2*den =
-        z+2*den - ↑((k*(w-1)+r*w)*den.toNat) - ↑(b*(2*w*den.toNat)) := by
-      rw [Int.natCast_add, Int.natCast_mul (k*(w-1)+r*w), Int.natCast_mul b,
-          Int.natCast_mul (2*w), Int.toNat_of_nonneg hd.le]
+        z+2*den - ↑((k*(w-1)+r*w)*den.toNat) - ↑(b*(2*w*den.toNat)):=by
+      rw [Int.natCast_add,Int.natCast_mul (k*(w-1)+r*w),Int.natCast_mul b,
+          Int.natCast_mul (2*w),Int.toNat_of_nonneg hd.le]
       push_cast
       ring
     rw [e]
     omega
   unfold sharp upperNum
   dsimp only
-  rw [fold_eq, Nat.cast_sum]
+  rw [fold_eq,Nat.cast_sum]
   congr 1
   apply Finset.sum_congr rfl
   intro k hk
-  have h : k ≤ s := Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)
-  rw [Finset.sum_range_succ, Finset.sum_range_one, Nat.cast_add, Nat.add_zero k,
-      if_pos h, step]
+  have h : k ≤ s:=Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)
+  rw [Finset.sum_range_succ,Finset.sum_range_one,Nat.cast_add,Nat.add_zero k,
+      if_pos h,step]
   split <;> rename_i q
-  · rw [if_pos (show k+1 ≤ s by omega), step]
-  · rw [if_neg (show ¬ k+1 ≤ s by omega), Nat.cast_zero]
-
+  · rw [if_pos (show k+1 ≤ s by omega),step]
+  · rw [if_neg (show ¬ k+1 ≤ s by omega),Nat.cast_zero]
 end ProximityPrize.SubmissionBinaryLower.QuotRows67
-
 namespace ProximityPrize.SubmissionBinaryLower.QuotRows67
 open B6401ContactKerD
-def exactAt (w W u : ℕ) : ℕ :=
+def exactAt (w W u : ℕ) : ℕ:=
   if u ≤ W then
-    let t := W-u
-    let b := t/(2*w)
+    let t:=W-u
+    let b:=t/(2*w)
     (b+1)*(t/2+1)-w*b*(b+1)/2
   else 0
-
-def exactCount (w W s : ℕ) : ℕ :=
+def exactCount (w W s : ℕ) : ℕ:=
   fold (fun k => exactAt w W (k*(w-1)) +
     if k < s then exactAt w W (k*(w-1)+w) else 0) (s+1)
-
-theorem exactCount_eq (w W s : ℕ) : exactCount w W s = varsKerDExact w W s := by
+theorem exactCount_eq (w W s : ℕ) : exactCount w W s = varsKerDExact w W s:=by
   unfold exactCount varsKerDExact
   rw [fold_eq]
   apply Finset.sum_congr rfl
   intro k hk
-  have h : k ≤ s := Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)
-  rw [Finset.sum_range_succ, Finset.sum_range_one, Nat.add_zero k, if_pos h,
-      zero_mul, add_zero, one_mul]
+  have h : k ≤ s:=Nat.lt_succ_iff.mp (Finset.mem_range.mp hk)
+  rw [Finset.sum_range_succ,Finset.sum_range_one,Nat.add_zero k,if_pos h,
+      zero_mul,add_zero,one_mul]
   rfl
-
 end ProximityPrize.SubmissionBinaryLower.QuotRows67
 end UnitQuotRows67

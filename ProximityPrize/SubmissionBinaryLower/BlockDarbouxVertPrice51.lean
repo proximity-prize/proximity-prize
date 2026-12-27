@@ -49,7 +49,7 @@ def valueG (w G d:ℕ) (g:L[X][X]) (P Q:I→ L[X]) (x:Option L) (i:I):=
   (form (chart w G g x) d (up w P Q x i) (dn Q x i)).rootMultiplicity 0
 structure Sheet (w G J d e:ℕ) (g B:L[X][X]) (P Q:I→ L[X]):Prop where
   gd:g.natDegree≤ d
-  lead:d*w≤ G ∨ e*w≤ J
+  lead:d*w≤ G∨e*w≤ J
   gn:g≠0
   bd:B.natDegree≤ e
   gc:WeightedCap w G g
@@ -313,7 +313,7 @@ local notation "E" => Ext L
 local notation "ι" => emb L
 variable {I:Type}
 def Corrections (g B:L[X][X]) (d e:ℕ) (P Q:I→ L[X]) (a k:I→ℕ):Prop:=
- ∀i:I,∃ B':L[X][X],B'.natDegree≤ e∧g∣B'-B∧(g.natDegree< d→B'.coeff e=B.coeff e) ∧
+ ∀i:I,∃ B':L[X][X],B'.natDegree≤ e∧g∣B'-B∧(g.natDegree< d→B'.coeff e=B.coeff e)∧
   ∀j:I,(P i*Q j-Q i*P j).eval 0=0 →
    X^(2*a j+k j)∣form B' e (P j) (Q j)
 def kernel (P Q:I→ L[X]) (M:I→ℕ) (i j:I):ℝ:=
@@ -477,7 +477,6 @@ end
 end
 end
 end UnitBlockDarbouxPushInf51
-
 section UnitBlockDarbouxPushVal51
 section
 section
@@ -572,11 +571,10 @@ structure Tier (w t:ℕ) (g B:L[X][X]) where
   low:2*d+14≤ e
   high:e≤2*d+15
   dm:d≤8
-  /-- When the top coefficient is present, retain the exact weight inequality. -/
   bg:(e=2*d+15→ 2*(d*w)+2*w≤2*G+3*t)
   ge:2*G+3*(4*w+t)+w≤ J+2
   le:J+1≤2*G+3*(4*w+t)+w
-  lead:d*w≤ G+18000 ∧ (d*w≤G ∨ 2*(d*w)+w≤2*G+3*t)
+  lead:d*w≤ G+18000∧(d*w≤G∨2*(d*w)+w≤2*G+3*t)
   gc:WeightedCap w G g
   bc:WeightedCap w J B
   reach:(∃j:ℕ,g.coeff j≠0∧(g.coeff j).natDegree+j*w=G)∨(∃j:ℕ,B.coeff j≠0∧(B.coeff j).natDegree+j*w=J)
@@ -709,7 +707,7 @@ theorem at_pole (p:L[X][X]) (d:ℕ) (u v:L[X]) (x:L) (e:v.eval x=0):
 omit [CharP L 2] in
 theorem split_ord {h g:L[X][X]} {T P Q:L[X]} (x:L) (sp:SplitT h g T Q)
   (pq:P.eval x≠0∨Q.eval x≠0) (tn:T≠0):
-  rootMultiplicity x Q≤ rootMultiplicity x T ∨
+  rootMultiplicity x Q≤ rootMultiplicity x T∨
     rootMultiplicity x (form h 4 P Q)=0∧rootMultiplicity x (form g 0 P Q)=0:=by
   obtain ⟨R,d,rn,rt,cp⟩:=sp
   by_cases r:R.eval x=0
@@ -815,7 +813,7 @@ section
 variable [Fintype I]
 def massV (G d:ℕ) (Q:I→ L[X]):ℝ:=
   (Fintype.card I:ℝ)*G+d*(∑i,((Q i).natDegree:ℝ))
-def massK (V:Finset L) (k:Option L→ I→ℕ):ℝ:= ∑x∈places V,∑i,(k x i:ℝ)
+def massK (V:Finset L) (k:Option L→ I→ℕ):ℝ:=∑x∈places V,∑i,(k x i:ℝ)
 def areaD (w:ℕ) (Q:I→ L[X]):ℝ:=
   ((Fintype.card I:ℝ)-1)*((Fintype.card I:ℝ)*w+2*(∑i,((Q i).natDegree:ℝ)))
 theorem diagSum (D:I→ I→ℝ) (M b:I→ℝ) (W:ℝ)
@@ -860,8 +858,8 @@ include h inc
 theorem diagPrice:
  (∑x∈places V,∑i,∑j,depth w G d g P Q k x i j)≤
   2*massV G d Q+massK V k+areaD w Q:=by
-  let D (i j:I):= ∑x∈places V,depth w G d g P Q k x i j
-  let M (i:I):= ∑x∈places V,(capM w G d g P Q k x i:ℝ)
+  let D (i j:I):=∑x∈places V,depth w G d g P Q k x i j
+  let M (i:I):=∑x∈places V,(capM w G d g P Q k x i:ℝ)
   have diag (i:I):D i i=M i:=by
    apply Finset.sum_congr rfl
    intro x _
@@ -1035,7 +1033,6 @@ end
 end
 end
 end UnitBlockDarbouxPushVal51
-
 section UnitBlockDarbouxPushBill51
 section
 set_option maxHeartbeats 1500000
@@ -1152,7 +1149,7 @@ theorem fac_exact (m:Measure L) (ne:p≠0) (pd:p.natDegree=d):
   simp only[e,Finset.prod_mul_distrib,Finset.prod_const,Finset.card_univ,Fintype.card_fin]
   change _=_/D*(_*D)
   field_simp
- refine ⟨⟨a,_,div_ne_zero fn dn,val⟩,af, ?_, ?_⟩
+ refine ⟨⟨a,_,div_ne_zero fn dn,val⟩,af,?_,?_⟩
  ·intro i
   change f.eval ((a i).x/(a i).y)=0
   rw[ra,poly,eval_mul,eval_prod]
@@ -1316,8 +1313,8 @@ theorem probed (u v:Point m) (t w:E) (tn:t≠0) (tp:0< m.val t)
   have e:=richV.strict m ne (show richV m (t*w) (m.val t) from Or.inr tw.ge) (by rwa [ev])
   exact ⟨e.1,e.2.trans ev⟩
 theorem probe [Infinite L] (u:Point m) {A:Type} [Fintype A] (β:A→ Point m) (e:ℕ):
-  ∃ (x y:E) (t:ℝ),y≠0∧richV m x 0∧richV m y 0∧0< t∧e*t<1 ∧
-   ∀i,(x*(β i).pt.y-y*(β i).pt.x)≠0 ∧
+  ∃ (x y:E) (t:ℝ),y≠0∧richV m x 0∧richV m y 0∧0< t∧e*t<1∧
+   ∀i,(x*(β i).pt.y-y*(β i).pt.x)≠0∧
     m.val (x*(β i).pt.y-y*(β i).pt.x)=(Point.paths m).near u (β i)*t:=by
  let γ:Option A→ Point m:=fun i=>i.elim ⟨far m,1,one_pos⟩ β
  let r:Option A→ℝ:=fun i=> if 0< u.depth (γ i) then u.depth (γ i) else 1
@@ -1330,7 +1327,7 @@ theorem probe [Infinite L] (u:Point m) {A:Type} [Fintype A] (β:A→ Point m) (e
  let a:=seed m c
  let x:=u.pt.x+t*a.x
  let y:=u.pt.y+t*a.y
- have d (i:Option A):(x*(γ i).pt.y-y*(γ i).pt.x)≠0 ∧
+ have d (i:Option A):(x*(γ i).pt.y-y*(γ i).pt.x)≠0∧
     m.val (x*(γ i).pt.y-y*(γ i).pt.x)=(Point.paths m).near u (γ i)*m.val t:=by
   rw[show x*(γ i).pt.y-y*(γ i).pt.x=u.pt.det (γ i).pt+t*(a.det (γ i).pt)
    by unfold x y Pair.det;ring]
@@ -1375,9 +1372,9 @@ namespace Fac
 variable (h:Fac m p e)
 def points (h:Fac m p e) (R:ℝ) (rp:0< R) (i:Fin e):Point m:=⟨h.α i,R,rp⟩
 theorem measure (u:Point m) (R:ℝ) (rp:0< R) {x y:E} (yn:y≠0) {t:ℝ}
-  (w:∀i,(x*(h.α i).y-y*(h.α i).x)≠0 ∧
+  (w:∀i,(x*(h.α i).y-y*(h.α i).x)≠0∧
     m.val (x*(h.α i).y-y*(h.α i).x)=(Point.paths m).near u (h.points R rp i)*t):
-  form (p.map ι) e x y≠0 ∧
+  form (p.map ι) e x y≠0∧
   m.val (form (p.map ι) e x y)=m.val h.z+(Point.paths m).count u (h.points R rp)*t:=by
  rw[h.val _ _ yn]
  have np:(∏i,(x*(h.α i).y-y*(h.α i).x))≠0:=
@@ -1440,7 +1437,7 @@ theorem Fac.anyValue (h:Fac m p e) (u v:E):
  exact (fe v).symm.trans ((congrArg (eval v) eq).trans (be v))
 variable {d:ℕ} {g:L[X][X]}
 structure Covers (h:Fac m g d):Prop where
- roots: ∀i,((h.α i).y≠0∧(g.map ι).eval ((h.α i).x/(h.α i).y)=0) ∨
+ roots: ∀i,((h.α i).y≠0∧(g.map ι).eval ((h.α i).x/(h.α i).y)=0)∨
   (g.natDegree< d∧h.α i=far m)
  res: ∀(q:L[X][X]) (e:ℕ),q.natDegree≤ e →
   ι (resultant g q d e)=h.z^e*∏i,form (q.map ι) e (h.α i).x (h.α i).y
@@ -1463,7 +1460,7 @@ theorem fac_pad (m:Measure L) (ne:g≠0) (gd:g.natDegree≤ d):
   ring
  refine ⟨⟨α,h.z,h.nz,val⟩,?_,?_⟩
  ·intro i
-  change ((α i).y≠0∧(g.map ι).eval ((α i).x/(α i).y)=0) ∨
+  change ((α i).y≠0∧(g.map ι).eval ((α i).x/(α i).y)=0)∨
    (g.natDegree< g.natDegree+k∧α i=far m)
   cases i using Fin.addCases with
   | left i=>rw[f];exact Or.inl ⟨t.fin _,t.zero _⟩
@@ -1499,7 +1496,7 @@ theorem lower [Infinite L] (u:Point m) (un:u.pt.y≠0) (R:ℝ) (rp:0< R)
   apply le_add_of_nonneg_of_le h.nn
   exact Finset.single_le_sum (f:=fun i=>u.depth (h.points R rp i))
    (fun j _=>(Point.paths m).nn u (h.points R rp j)) (Finset.mem_univ _)
- have all (i:Fin e):u.pt.det (h.α i)≠0 ∧
+ have all (i:Fin e):u.pt.det (h.α i)≠0∧
    m.val (u.pt.det (h.α i))=u.depth (h.points R rp i):=by
   have cap:t≤ min u.cap (h.points R rp i).cap:=le_min uc rc
   have ne:u.pt.det (h.points R rp i).pt≠0:=by
@@ -1522,7 +1519,7 @@ end Fac
 theorem credit {g:L[X][X]} {d:ℕ} (h:Fac m g d) (r:Covers h)
   (pq:p.natDegree≤ e)
   (rn:resultant g p d e ≠0):
-  (∀j,form (p.map ι) e (h.α j).x (h.α j).y ≠0) ∧
+  (∀j,form (p.map ι) e (h.α j).x (h.α j).y ≠0)∧
   ((resultant g p d e).rootMultiplicity 0:ℝ)=
    m.val h.z*(Fintype.card (Fin e):ℝ)+∑j,m.val (form (p.map ι) e (h.α j).x (h.α j).y):=by
  have n:=inj0 rn
@@ -1601,7 +1598,7 @@ theorem exacts [Infinite L] (h:Fac m g d) {R:ℝ} (rp:0< R)
  exact (h.upper _ _ rp (v.fn' m pos i)).trans (v.value m pos i).le
 theorem charged [Infinite L] {R:ℝ} (rp:0< R)
   (mr:∀i,(M i:ℝ)≤ R) (u:Point m):
-  ∃ B':L[X][X],B'.natDegree≤ e∧g∣B'-B∧(g.natDegree< d→ B'.coeff e=B.coeff e) ∧
+  ∃ B':L[X][X],B'.natDegree≤ e∧g∣B'-B∧(g.natDegree< d→ B'.coeff e=B.coeff e)∧
    ∀h':Fac m B' e,(Point.paths m).asks (v.tag m pos)
     (fun i=>2*(a i:ℝ)+(k i:ℝ)) u (m.val h'.z) (h'.points R rp):=by
  by_cases ex:∃i,0< u.depth (v.tag m pos i)
@@ -1728,7 +1725,6 @@ end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end
 end
 end UnitBlockDarbouxPushBill51
-
 section UnitBlockDarbouxPushResidues51
 section
 set_option maxHeartbeats 320000
@@ -2139,7 +2135,7 @@ end
 section
 variable {I:Type} {g B:L[X][X]} {d e:ℕ} {P Q:I→ L[X]} {a p k M:I→ℕ}
 def Trial (g:L[X][X]) (d:ℕ) (P Q:I→ L[X]) (p:I→ℕ) (w:ℕ):Prop:=
- (∀i,p i=0)∨∃T:L[X],form g d T 1≠0∧(form g d T 1).rootMultiplicity 0≤ w ∧
+ (∀i,p i=0)∨∃T:L[X],form g d T 1≠0∧(form g d T 1).rootMultiplicity 0≤ w∧
   ∀i,p i=if (P i).eval 0=T.eval 0*(Q i).eval 0 then 1 else 0
 namespace Trial
 variable {w:ℕ}
@@ -2203,7 +2199,7 @@ end
 section
 variable {I:Type}
 def Seal (g B:L[X][X]) (d e:ℕ) (P Q:I→ L[X]) (a k:I→ℕ):Prop:=
- ∀i:I,∃ B':L[X][X],B'.natDegree≤ e∧g∣B'-B∧B'.map (evalRingHom 0)=B.map (evalRingHom 0)∧(g.natDegree< d→B'.coeff e=B.coeff e) ∧
+ ∀i:I,∃ B':L[X][X],B'.natDegree≤ e∧g∣B'-B∧B'.map (evalRingHom 0)=B.map (evalRingHom 0)∧(g.natDegree< d→B'.coeff e=B.coeff e)∧
   ∀j:I,(P i*Q j-Q i*P j).eval 0=0 →
    X^(2*a j+k j)∣form B' e (P j) (Q j)
 namespace Inputs
@@ -2212,7 +2208,7 @@ variable {I:Type} {g B:L[X][X]} {d e:ℕ}
 variable (v:Inputs g B d e P Q a k M) (m:Measure L) (pos:∀i,0< M i)
 theorem chargedPlus (sealV:Seal g B d e P Q a k) [Infinite L] {R:ℝ} (rp:0< R)
   (mr:∀i,(M i:ℝ)≤ R) (u:Point m):
-  ∃ B':L[X][X],B'.natDegree≤ e∧g∣B'-B∧B'.map (evalRingHom 0)=B.map (evalRingHom 0)∧(g.natDegree< d→ B'.coeff e=B.coeff e) ∧
+  ∃ B':L[X][X],B'.natDegree≤ e∧g∣B'-B∧B'.map (evalRingHom 0)=B.map (evalRingHom 0)∧(g.natDegree< d→ B'.coeff e=B.coeff e)∧
    ∀h':Fac m B' e,(Point.paths m).asks (v.tag m pos)
     (fun i=>2*(a i:ℝ)+(k i:ℝ)) u (m.val h'.z) (h'.points R rp):=by
  by_cases ex:∃i,0< u.depth (v.tag m pos i)
@@ -2347,7 +2343,7 @@ structure Repair (h B:L[X][X]) (e:ℕ) (P Q:I→ L[X]) (a p:I→ℕ) (w V c u:�
  fn: ∀i,form h 4 (P i) (Q i)≠0
  eq: ∀i,a i=(form h 4 (P i) (Q i)).rootMultiplicity 0
  raw: ∀i,X^(3*a i+V)∣form B e (P i) (Q i)
- fix:0< c → ∃ A:L[X][X],(0< V→ C X∣A)∧(C (X^u)*B+h*A).natDegree≤ e ∧
+ fix:0< c → ∃ A:L[X][X],(0< V→ C X∣A)∧(C (X^u)*B+h*A).natDegree≤ e∧
   ∀i,0< p i→ X^(3*a i+V+c)∣form (C (X^u)*B+h*A) e (P i) (Q i)
 namespace Repair
 variable (r:Repair h B e P Q a p w V c u)
@@ -2381,8 +2377,8 @@ theorem same {i j:I} (meet:(P i*Q j-Q i*P j).eval 0=0):p i=p j:=by
   exact (u (mul_right_cancel₀ q meet)).elim
  ·rfl
 theorem patched (i:I):
-  ∃ B':L[X][X],B'.natDegree≤ e∧h∣B'-C (X^u)*B ∧
-   (0< V→ B'.map (evalRingHom 0)=(C (X^u)*B).map (evalRingHom 0)) ∧
+  ∃ B':L[X][X],B'.natDegree≤ e∧h∣B'-C (X^u)*B∧
+   (0< V→ B'.map (evalRingHom 0)=(C (X^u)*B).map (evalRingHom 0))∧
    ∀j:I,(P i*Q j-Q i*P j).eval 0=0→
     X^(2*a j+demand a p V c j)∣form B' e (P j) (Q j):=by
  by_cases no:c=0∨p i=0
@@ -2435,7 +2431,7 @@ theorem tariff [Fintype I] [Infinite L] (cap:∀i,3*a i+V+c*p i≤ M i) (pm:∀i
   ≤ ((resultant h B 4 e).rootMultiplicity 0:ℝ)+4*u+(V:ℝ)/3*e+
    3*z^2*∑i,∑j,kernel P Q M i j:=by
  have v:=r.inputs cap
- have fr (hv:0< V):(C (X^u)*B).map (evalRingHom 0)≠0 ∧
+ have fr (hv:0< V):(C (X^u)*B).map (evalRingHom 0)≠0∧
    Seal h (C (X^u)*B) 4 e P Q a (demand a p V c):=by
   obtain ⟨eq,bn⟩:=r.extra hv
   refine ⟨by simpa [eq] using bn,?_⟩
@@ -2668,7 +2664,7 @@ variable (v:Wall h B e P Q a)
 include v
 theorem hn:h≠0:=by intro he;have:=v.hd;rw[he,natDegree_zero] at this;omega
 theorem reduce (fac:h=C (X^d)*H):
-  Wall H B e P Q (shade a d)∧(∀i,a i=shade a d i+d) ∧
+  Wall H B e P Q (shade a d)∧(∀i,a i=shade a d i+d)∧
   (resultant h B 4 e).rootMultiplicity 0=(resultant H B 4 e).rootMultiplicity 0+d*e:=by
  have fn(i:I):form H 4 (P i) (Q i)≠0:=by
   have:=v.fn i
@@ -2700,8 +2696,8 @@ lemma multi2 (f:L[X]) (x:L) (v:f.eval x=0) (d:f.derivative.eval x=0):
  exact mul_dvd_mul (dvd_refl _) (dvd_iff_isRoot.mpr d)
 theorem boundResidues (f:L[X]) (x:L) (fn:f≠0) (fd:f.natDegree≤5)
   (fr:(X-C x)^3∣f):
-  (∃y,∀z,f.eval z=0→ z=x∨z=y) ∨
-  ((∃s:Finset L,x∈s∧s.card≤3∧∀z,f.eval z=0→ z∈s) ∧
+  (∃y,∀z,f.eval z=0→ z=x∨z=y)∨
+  ((∃s:Finset L,x∈s∧s.card≤3∧∀z,f.eval z=0→ z∈s)∧
     ∀z,f.eval z=0→ z≠x→ f.derivative.eval z≠0):=by
  obtain ⟨g,e⟩:=fr
  have gn:g≠0:=right_ne_zero_of_mul (e ▸ fn)
@@ -2745,7 +2741,6 @@ end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end
 end
 end UnitBlockDarbouxPushResidues51
-
 section UnitBlockDarbouxPushTaylor51
 section
 set_option maxHeartbeats 1500000
@@ -2798,7 +2793,7 @@ variable {I:Type} [Fintype I] {P Q:I→ L[X]} {M p:I→ℕ}
 def shared53 (P Q:I→ L[X]) (p:I→ℕ):Prop:=
  ∀i j,p i=1→p j=1→X^2∣P i*Q j-Q i*P j
 def fan54 (P Q:I→ L[X]) (p:I→ℕ) (k:ℕ):Prop:=
- ∃S:Finset L,S.card≤k∧∃l:I→L,(∀i,p i=1→l i∈S) ∧
+ ∃S:Finset L,S.card≤k∧∃l:I→L,(∀i,p i=1→l i∈S)∧
    ∀i j,p i=1→p j=1→l i=l j→X^2∣P i*Q j-Q i*P j
 theorem shared53.fan (sh:shared53 P Q p):fan54 P Q p 1:=
  ⟨{0},by simp,fun _=>0,fun _ _=>by simp,fun i j u v _=>sh i j u v⟩
@@ -2901,7 +2896,7 @@ end
 section
 variable {I:Type} {g B:L[X][X]} {d e w:ℕ} {P Q:I→ L[X]} {a p k M:I→ℕ} {W:ℝ}
 def Route54 (g:L[X][X]) (d:ℕ) (P Q:I→ L[X]) (p:I→ℕ) (w:ℕ) (W:ℝ):Prop:=
- (w:ℝ)≤W∨(0≤W∧∀i,p i=1→∃T:L[X],form g d T 1≠0∧((form g d T 1).rootMultiplicity 0:ℝ)≤2*W ∧
+ (w:ℝ)≤W∨(0≤W∧∀i,p i=1→∃T:L[X],form g d T 1≠0∧((form g d T 1).rootMultiplicity 0:ℝ)≤2*W∧
   ∀j,p j=1→X^2∣T*Q j-P j)
 theorem Route54.restrict (u:Route54 g d P Q p w W) (r:I→Prop):
  Route54 g d (fun i:Subtype r=>P i) (fun i=>Q i) (fun i=>p i) w W:=by
@@ -3086,7 +3081,7 @@ theorem tariff54 [Fintype I] [Infinite L] (cap:∀i,3*a i+V+c*p i≤ M i) (pm:�
   ≤ ((resultant h B 4 e).rootMultiplicity 0:ℝ)+4*u+(V:ℝ)/3*e+
    3*z^2*∑i,∑j,kernel P Q M i j:=by
  have v:=r.inputs cap
- have fr (hv:0< V):(C (X^u)*B).map (evalRingHom 0)≠0 ∧
+ have fr (hv:0< V):(C (X^u)*B).map (evalRingHom 0)≠0∧
    Seal h (C (X^u)*B) 4 e P Q a (demand a p V c):=by
   obtain ⟨eq,bn⟩:=r.extra hv
   refine ⟨by simpa [eq] using bn,?_⟩
@@ -3155,7 +3150,7 @@ theorem nonscalar (fd:d=1) (v:Wall H B e P Q a) (i:I) (nz:u.f.derivative.eval (u
  exact mul_ne_zero (pow_ne_zero _ q) nz
 include u
 theorem classes (v:Wall H B e P Q a):
-  (d=1∧(Nonempty (Cluster P Q p 1)∨(Nonempty (Cluster P Q p 2)∧∀i,p i=0→ a i=0))) ∨
+  (d=1∧(Nonempty (Cluster P Q p 1)∨(Nonempty (Cluster P Q p 2)∧∀i,p i=0→ a i=0)))∨
   (d≠1∧Nonempty (Cluster P Q p 0)∧∀i,p i=1):=by
  by_cases fd:d=1
  case neg=>
@@ -3256,7 +3251,7 @@ section
 variable {I:Type} [Fintype I] {h H B:L[X][X]} {e d:ℕ} {P Q:I→ L[X]}
   {a p k M:I→ℕ} {w c u b:ℕ}
 def quotaV (h B:L[X][X]) (e:ℕ) (P Q:I→ L[X]) (a:I→ℕ):Prop:=
- ∀x:L,∃A:L[X][X],(B+h*A).natDegree≤ e ∧
+ ∀x:L,∃A:L[X][X],(B+h*A).natDegree≤ e∧
    ∀i,(P i).eval 0=x*(Q i).eval 0→ X^(3*a i+1)∣form (B+h*A) e (P i) (Q i)
 theorem hueWall (v:Wall h B e P Q a)
   (fac:h=C (X^d)*H) (pr:H.map (evalRingHom 0)≠0)
@@ -3402,7 +3397,7 @@ theorem Tier.assemble (a:Tier w t (g.map μ) (B.map μ)) (gn:g≠0) (cp:IsRelPri
   Sheet w a.G a.J a.d a.e (g.map μ) (B.map μ) P Q:=by
   have r:IsRelPrime B g:=cp.of_dvd_right (dvd_pow_self _ (by decide))
   have n:g.map μ≠0:=fun z=>gn (Polynomial.map_injective μ (Polynomial.map_injective ι (ι).injective) (by rwa [Polynomial.map_zero]))
-  have lead:a.d*w≤a.G ∨ a.e*w≤a.J:=by
+  have lead:a.d*w≤a.G∨a.e*w≤a.J:=by
    rcases a.top with dg|⟨db,_⟩
    ·left;rw[←dg];exact (weight_min _ w).trans (Sheet.cap_w a.gc)
    right;rw[←db];exact (weight_min _ w).trans (Sheet.cap_w a.bc)
@@ -3562,7 +3557,6 @@ end
 end
 end
 end UnitBlockDarbouxPushTaylor51
-
 section UnitBlockDarbouxPushFinish51
 section
 set_option maxHeartbeats 580000
@@ -3729,7 +3723,7 @@ end
 section
 variable {I:Type}
 def RankGrid (x α:L) (c:ℕ) (h:BiPoly L):Prop:=
- c=0∨∃s:ℕ,s%2=0∧c=3*s+4∧OrdinaryOrder (shiftBi x α h) (s+1) ∧
+ c=0∨∃s:ℕ,s%2=0∧c=3*s+4∧OrdinaryOrder (shiftBi x α h) (s+1)∧
     ∀j:ℕ,j%2=1→(shiftBi x α h).coeff j=0
 include N in
 theorem finiteCorr (x α:L) (c:ℕ) (P Q:I→ L[X]) (k:I→ℕ)
@@ -4004,7 +3998,7 @@ local notation "ι" => emb L
 variable {I:Type} {h H B:L[X][X]} {e d:ℕ} {P Q:I→ L[X]}
   {a p k M:I→ℕ} {w c u b g:ℕ} {z:ℝ} {x:L}
 def PatchFee (h B:L[X][X]) (e:ℕ) (P Q:I→ L[X]) (a:I→ℕ) (x:L) (V c u:ℕ):Prop:=
- ∃ A:L[X][X],(0< V→ C X∣A)∧(C (X^u)*B+h*A).natDegree≤ e ∧
+ ∃ A:L[X][X],(0< V→ C X∣A)∧(C (X^u)*B+h*A).natDegree≤ e∧
   ∀i,(P i).eval 0=x*(Q i).eval 0→X^(3*a i+V+c)∣form (C (X^u)*B+h*A) e (P i) (Q i)
 structure Bench (h B:L[X][X]) (e:ℕ) (P Q:I→ L[X]) (a p:I→ℕ) (x:L) (g:ℕ) extends Wall h B e P Q a where
  room:13≤ e
@@ -4068,7 +4062,7 @@ theorem charge (h:L[X][X]) (e:ℕ) (u v:L[X]) (c:ℕ)
   simpa using rootMultiplicity_mul_X_sub_C_pow (a:=(0:L)) (n:=c) n
 omit [CharP L 2] in
 theorem costs (rn:resultant (C (X^c)*h) B 4 e ≠0) (k:ℕ):
-  resultant h (C (X^k)*B) 4 e≠0 ∧
+  resultant h (C (X^k)*B) 4 e≠0∧
   rootMultiplicity 0 (resultant h (C (X^k)*B) 4 e)+c*e=
    rootMultiplicity 0 (resultant (C (X^c)*h) B 4 e)+k*4:=by
   rw[resultant_C_mul_left,←pow_mul] at rn ⊢
@@ -4166,7 +4160,6 @@ end
 end
 end
 end UnitBlockDarbouxPushFinish51
-
 section UnitDarbouxOrder53
 set_option maxHeartbeats 470000
 set_option maxRecDepth 5400
@@ -4297,7 +4290,7 @@ theorem forced53 {I:Type} {P Q:I→ L[X]} {p:I→ℕ} {y:I→ E} {h f:BiPoly L} 
   rw[fe,X_pow_dvd_iff]
   intro i hi
   rw[coeff_derivative,ho (i+1) 0 (by omega),zero_mul]
- have pay (i:I) (hi:p i=1):high 1 (y i+φ (C x)) ∧
+ have pay (i:I) (hi:p i=1):high 1 (y i+φ (C x))∧
    high 3 (φ (F.coeff 0)+φ (F.coeff 2)*(y i+φ (C x))^2):=by
   rw[hit] at hi
   split at hi
@@ -4319,7 +4312,7 @@ variable {h f:BiPoly L} {x:L} {a b c:L[X]}
 private theorem fanTerm54
   (src:h=C a*X^4+C b*X^2+C c) (bb:X^2∣b) (cc:X^4∣h.eval (C x))
   (pr:h.map (evalRingHom 0)≠0) (fd:f.natDegree≤5) (hd:h.natDegree≤4):
-  ∃G:BiPoly L,G.natDegree≤5∧¬X^5∣G.coeff 5 ∧
+  ∃G:BiPoly L,G.natDegree≤5∧¬X^5∣G.coeff 5∧
     ∀v y:E,y=φ (C x)+φ X*v→V(v) G=V(y) f+v*V(y) h:=by
  let R:=C (C x)+(X:BiPoly L)
  let F:=f.comp R
@@ -4472,7 +4465,6 @@ theorem slopeFan54 {I:Type} {P Q:I→ L[X]} {p:I→ℕ} {y:I→ E}
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end
 end UnitDarbouxOrder53
-
 section UnitBlockDarbouxVertPrice51
 section
 set_option maxHeartbeats 580000
@@ -4702,7 +4694,7 @@ theorem verticalFix (α:L) (P Q:I→ L[X]) (k:I→ℕ)
   (slo:∀i,V(y i) f=V(y i) h*d.d1 (y i))
   (recov:∀i,V(y i) B=φ r*(V(y i) h^3*d.d2 (y i)))
   (hv:C X∣h) (rk:X^Vv∣r) (kh:∀i,X^(k i)∣form h 4 (P i) (Q i)):
-  ∃A:BiPoly L,(0< Vv→ C X∣A)∧(B+h*A).natDegree≤ e ∧
+  ∃A:BiPoly L,(0< Vv→ C X∣A)∧(B+h*A).natDegree≤ e∧
    ∀i,(P i).eval 0=α*(Q i).eval 0→ X^(3*k i+Vv+1)∣form (B+h*A) e (P i) (Q i):=by
   obtain ⟨H,eq⟩:=hv
   have hh:=verticalDegree hd eq
@@ -4820,7 +4812,7 @@ theorem regularFix (α:L) (P Q:I→ L[X]) (k:I→ℕ)
   (m3:X^2∣b→¬X^4∣h.eval (C α))
   (rk:X^Vv∣r) (kh:∀i,X^(k i)∣form h 4 (P i) (Q i)) (v:Vv=0∨2≤ Vv):
   let u:=if Vv=0 then 1 else 0
-  ∃A:BiPoly L,(0< Vv→ C X∣A)∧(C (X^u)*B+h*A).natDegree≤ e ∧
+  ∃A:BiPoly L,(0< Vv→ C X∣A)∧(C (X^u)*B+h*A).natDegree≤ e∧
    ∀i,(P i).eval 0=α*(Q i).eval 0→ X^(3*k i+Vv+(u+1))∣form (C (X^u)*B+h*A) e (P i) (Q i):=by
   let tag:=fun i=>(P i).eval 0=α*(Q i).eval 0
   have hy (i:I)(hi:tag i):high 0 (y i)∧high 1 (y i+φ (C α)):=finiteHit (pair i) hi (ye i)
@@ -4868,7 +4860,7 @@ theorem thickFix (α:L) (P Q:I→ L[X]) (k:I→ℕ)
   (slo:∀i,V(y i) f=V(y i) h*d.d1 (y i))
   (recov:∀i,V(y i) B=φ r*(V(y i) h^3*d.d2 (y i)))
   (hv:4≤ Vv) (rk:X^Vv∣r) (kh:∀i,X^(k i)∣form h 4 (P i) (Q i)):
-  ∃A:BiPoly L,(0< Vv→ C X∣A)∧(B+h*A).natDegree≤ e ∧
+  ∃A:BiPoly L,(0< Vv→ C X∣A)∧(B+h*A).natDegree≤ e∧
    ∀i,(P i).eval 0=α*(Q i).eval 0→ X^(3*k i+Vv+1)∣form (B+h*A) e (P i) (Q i):=by
   obtain ⟨p,hp⟩:=rk
   let q:=X^(Vv-2)*p
@@ -4954,16 +4946,16 @@ theorem bench51 (x α:L) (p:I→ℕ)
  exact nn (by rw[gv,C_0])
 theorem graph51 (x:L) {f:L[X][X]} {d:Hasse (FractionRing L[X])} (N:Native (F:=L) d)
   (eq:∀i,let y:=φ (P i)/φ (Q i)
-     V(y) f=V(y) h*d.d1 y ∧
+     V(y) f=V(y) h*d.d1 y∧
      V(y) B=(V(y) g)^2*(V(y) h)^3*d.d2 y):
   let h':=chart w H h (some x)
   let f':=f.map (shifted x)
   let g':=chart w G g (some x)
   let B':=chart w J B (some x)
   let r:=(g'.coeff 0)^2
-  X^(2*varG w G g (some x))∣r ∧
-  ∃y:I→ FractionRing L[X],(∀i,φ (dn Q (some x) i)*y i=φ (up w P Q (some x) i)) ∧
-    (∀i,V(y i) f'=V(y i) h'*d.d1 (y i)) ∧
+  X^(2*varG w G g (some x))∣r∧
+  ∃y:I→ FractionRing L[X],(∀i,φ (dn Q (some x) i)*y i=φ (up w P Q (some x) i))∧
+    (∀i,V(y i) f'=V(y i) h'*d.d1 (y i))∧
     (∀i,V(y i) B'=φ r*(V(y i) h'^3*d.d2 (y i))):=by
   intro h' f' g' B' r
   let y:=fun i=>φ (P i)/φ (Q i)

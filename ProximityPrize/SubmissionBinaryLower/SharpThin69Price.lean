@@ -25,7 +25,6 @@ set_option maxHeartbeats 1950000
 set_option maxRecDepth 6000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
-
 def affineWeight (n₀ n₁ n₃ E N:ℤ):ℤ:=
  21803537791-2576*(n₀+n₁)+2812*n₃-2576*E+2702*N
 def localCost (q T H m k:ℕ):ℤ:=
@@ -56,10 +55,10 @@ def rawMargin (q H h:ℕ) (t n₀ n₁ n₃ E tau N:ℤ):ℤ:=
  sourcePart q h W tau-cofactorPart q H h W (t+5242874) tau -
   2*groupedDebt q H n₀ n₁ n₃ (2097152-n₀-n₁-n₃-E) E N
 def AffinePassH41 (q:ℕ) (t n₀ n₁ n₃ E tau N:ℤ):Prop:=
- 1048575*19323+2820*tau≤affineWeight n₀ n₁ n₃ E N ∧
- 1048575*19318+2819*tau≤affineWeight n₀ n₁ n₃ E N-(t+5242874) ∧
- 0 < rawMargin q (5*q) 0 t n₀ n₁ n₃ E tau N ∧
- 0 < rawMargin q (42*q) 0 t n₀ n₁ n₃ E tau N ∧
+ 1048575*19323+2820*tau≤affineWeight n₀ n₁ n₃ E N∧
+ 1048575*19318+2819*tau≤affineWeight n₀ n₁ n₃ E N-(t+5242874)∧
+ 0 < rawMargin q (5*q) 0 t n₀ n₁ n₃ E tau N∧
+ 0 < rawMargin q (42*q) 0 t n₀ n₁ n₃ E tau N∧
  0 < rawMargin q (42*q) (37*q) t n₀ n₁ n₃ E tau N
 attribute [local irreducible] rankKerD localMoment in
 theorem cross_pass (q:ℕ) (hq:q=1∨q=2) (t n₀ n₁ n₃ E tau N:ℤ)
@@ -99,5 +98,4 @@ theorem raw_margin_positive_H41 (q H h:ℕ) (hq:q=1∨q=2)
  ·have ap:=mul_pos e p0;have bp:=mul_nonneg b p1.le;have cp:=mul_nonneg c p2.le;omega
  ·have ap:=mul_nonneg a p0.le;have bp:=mul_pos e p1;have cp:=mul_nonneg c p2.le;omega
  ·have ap:=mul_nonneg a p0.le;have bp:=mul_nonneg b p1.le;have cp:=mul_pos e p2;omega
-
 end ProximityPrize.SubmissionBinaryLower.B64SharpThin69

@@ -80,7 +80,7 @@ theorem certsT1Block2_ok:certsT1Block2.all B6410PointSurplus.checkT1Cert=true:=b
 def certsT1:List T1Cert:=certsT1Block0 ++ certsT1Block1 ++ certsT1Block2
 theorem certsT1_ok:certsT1.all B6410PointSurplus.checkT1Cert=true:=by
  simp only[certsT1,List.all_append,certsT1Block0_ok,certsT1Block1_ok,certsT1Block2_ok,Bool.true_and]
-noncomputable def checkT2Entry (c:T2Cert):Bool :=
+noncomputable def checkT2Entry (c:T2Cert):Bool:=
  B6410TiltedT3.t2RecoveryRow c || B6410PointSurplus.checkT2Cert c
 def certsT2Block0Part0:List T2Cert:=[
  ⟨0,0,2097148,1048575,1979,100,10,3,0,0,0,13214739702,0,0,100000000000,18978526029800,101928074,9271253103,⟨false,0,0,0,0,0,0,0,0,0⟩⟩,
@@ -324,24 +324,24 @@ def splitLeading {α:Type*} (p:α → Bool):List α → List α × List α
     (x :: pr.1,pr.2)
    else ([],x :: xs)
 lemma splitLeading_spec {α:Type*} (p:α → Bool) (L:List α) :
-  (∀ x∈(splitLeading p L).1,x∈L∧p x=true) ∧
+  (∀ x∈(splitLeading p L).1,x∈L∧p x=true)∧
   (∀ x∈(splitLeading p L).2,x∈L):=by
  induction L with
  | nil => simp[splitLeading]
  | cons a t ih =>
    unfold splitLeading
    by_cases hp:p a=true
-   ·simp only[hp, ↓reduceIte]
+   ·simp only[hp,↓reduceIte]
     refine ⟨?_,fun x hx => List.mem_cons_of_mem a (ih.2 x hx)⟩
     intro x hx
     rcases List.mem_cons.mp hx with rfl | hx'
     ·exact ⟨List.mem_cons_self,hp⟩
     ·exact ⟨List.mem_cons_of_mem a (ih.1 x hx').1,(ih.1 x hx').2⟩
-   ·simp only[hp, ↓reduceIte]
+   ·simp only[hp,↓reduceIte]
     exact ⟨fun _ h => (List.not_mem_nil h).elim,fun _ hx => hx⟩
 abbrev cMax:ℚ:=1979/100
 def checkLiveCover {α:Type*} (lo hi:α → ℕ × ℕ)
-  (startN startD endN endD:ℕ) (rows:List α):Bool :=
+  (startN startD endN endD:ℕ) (rows:List α):Bool:=
  if endN*startD<startN*endD then true
  else checkCover lo hi startN startD endN endD rows
 theorem exists_mem_of_checkLiveCover {α:Type*} (lo hi:α → ℕ × ℕ)
@@ -357,44 +357,40 @@ theorem exists_mem_of_checkLiveCover {α:Type*} (lo hi:α → ℕ × ℕ)
 noncomputable abbrev checkT1Entry:=B6410PointSurplus.checkT1Cert
 theorem certsT1_cap2 :
   certsT1.all T1Cert.hasCap2=true:=by decide +kernel
-def t1ExpectedKeys:List (ℕ × ℕ) :=
+def t1ExpectedKeys:List (ℕ × ℕ):=
  ((List.range 13).map (2 * ·)).flatMap fun d1 =>
   ((d1+1) :: ((List.range 13).map (2 * ·)).filter (d1+1 < ·)).map fun d0Eff => (d1,d0Eff)
-def t1StartPair (d1 d0Eff:ℕ):ℕ × ℕ :=
+def t1StartPair (d1 d0Eff:ℕ):ℕ × ℕ:=
  if d1 == 4 && d0Eff == 5 then (28,5)
  else if d0Eff == d1+1 then (d0Eff*wY-1,wY)
  else (d0Eff,1)
-/-- Test one consecutive group of rows per key. Each group has to pass
-the coverage test, including when the key has no rows. -/
 def runCovered68 {α : Type*} (matchesKey : ℕ × ℕ → α → Bool)
     (test : ℕ × ℕ → List α → Bool) : List (ℕ × ℕ) → List α → Bool
-  | [], _ => true
-  | key :: keys, rows =>
-    let part := splitLeading (matchesKey key) rows
+  | [],_ => true
+  | key :: keys,rows =>
+    let part:=splitLeading (matchesKey key) rows
     test key part.1 && runCovered68 matchesKey test keys part.2
-
 theorem runCovered68_spec {α : Type*} {matchesKey : ℕ × ℕ → α → Bool}
     {test : ℕ × ℕ → List α → Bool} {keys : List (ℕ × ℕ)} {rows : List α}
     (ok : runCovered68 matchesKey test keys rows = true) :
-    ∀ k ∈ keys, ∃ run : List α,
-      (∀ c ∈ run, c ∈ rows ∧ matchesKey k c = true) ∧ test k run = true := by
+    ∀ k ∈ keys,∃ run : List α,
+      (∀ c ∈ run,c ∈ rows∧matchesKey k c = true)∧test k run = true:=by
   induction keys generalizing rows with
   | nil => simp
   | cons key keys ih =>
     intro k hk
-    have hs := splitLeading_spec (matchesKey key) rows
-    rw [runCovered68, Bool.and_eq_true] at ok
+    have hs:=splitLeading_spec (matchesKey key) rows
+    rw [runCovered68,Bool.and_eq_true] at ok
     rcases List.mem_cons.mp hk with rfl | h
-    · exact ⟨_, hs.1, ok.1⟩
-    · obtain ⟨run, good, checked⟩ := ih ok.2 k h
-      exact ⟨run, fun c hc => ⟨hs.2 c (good c hc).1, (good c hc).2⟩, checked⟩
-
-def pairKey1 (k : ℕ × ℕ) (c : T1Cert) : Bool :=
+    · exact ⟨_,hs.1,ok.1⟩
+    · obtain ⟨run,good,checked⟩:=ih ok.2 k h
+      exact ⟨run,fun c hc => ⟨hs.2 c (good c hc).1,(good c hc).2⟩,checked⟩
+def pairKey1 (k : ℕ × ℕ) (c : T1Cert) : Bool:=
  c.d1 == k.1 && c.d0Eff == k.2
-def pairTest1 (k : ℕ × ℕ) (run : List T1Cert) : Bool :=
+def pairTest1 (k : ℕ × ℕ) (run : List T1Cert) : Bool:=
  checkLiveCover (fun c => (c.cLoNum,c.cLoDen)) (fun c => (c.cHiNum,c.cHiDen))
   (t1StartPair k.1 k.2).1 (t1StartPair k.1 k.2).2 1979 100 run
-def checkT1AllCovers : Bool :=
+def checkT1AllCovers : Bool:=
  runCovered68 pairKey1 pairTest1 t1ExpectedKeys certsT1
 theorem t1AllCovers_ok:checkT1AllCovers=true:=by decide +kernel
 theorem exists_t1Cert (d1 d0Eff:ℕ) (hd1_le:d1≤24) (hd1_even:d1 % 2=0)
@@ -402,53 +398,53 @@ theorem exists_t1Cert (d1 d0Eff:ℕ) (hd1_le:d1≤24) (hd1_even:d1 % 2=0)
   (cVal:ℚ)
   (hlo:((t1StartPair d1 d0Eff).1:ℚ)/((t1StartPair d1 d0Eff).2:ℚ) ≤ cVal)
   (hhi:cVal ≤ cMax) :
-  ∃ c∈certsT1,c.d1=d1∧c.d0Eff=d0Eff∧checkT1Entry c=true ∧
+  ∃ c∈certsT1,c.d1=d1∧c.d0Eff=d0Eff∧checkT1Entry c=true∧
    (c.cLoNum:ℚ)/(c.cLoDen:ℚ) ≤ cVal∧cVal≤(c.cHiNum:ℚ)/(c.cHiDen:ℚ):=by
  have hmem_key:(d1,d0Eff)∈t1ExpectedKeys:=by
   unfold t1ExpectedKeys
   rw[List.mem_flatMap]
-  refine ⟨d1,List.mem_map.mpr ⟨d1/2,List.mem_range.mpr (by omega),by omega⟩, ?_⟩
+  refine ⟨d1,List.mem_map.mpr ⟨d1/2,List.mem_range.mpr (by omega),by omega⟩,?_⟩
   rw[List.mem_map]
   rcases hd0 with rfl | ⟨hgt,hle,hev⟩
   ·exact ⟨d1+1,by simp,rfl⟩
-  ·refine ⟨d0Eff,List.mem_cons_of_mem _ (List.mem_filter.mpr ⟨?_,by simp; omega⟩),rfl⟩
+  ·refine ⟨d0Eff,List.mem_cons_of_mem _ (List.mem_filter.mpr ⟨?_,by simp;omega⟩),rfl⟩
    exact List.mem_map.mpr ⟨d0Eff/2,List.mem_range.mpr (by omega),by omega⟩
- obtain ⟨run,hrun,hcov⟩:=runCovered68_spec (matchesKey := pairKey1) (test := pairTest1)
-  (keys := t1ExpectedKeys) (rows := certsT1) t1AllCovers_ok (d1,d0Eff) hmem_key
+ obtain ⟨run,hrun,hcov⟩:=runCovered68_spec (matchesKey:=pairKey1) (test:=pairTest1)
+  (keys:=t1ExpectedKeys) (rows:=certsT1) t1AllCovers_ok (d1,d0Eff) hmem_key
  unfold pairTest1 at hcov
  have hsD:0<(t1StartPair d1 d0Eff).2:=by
-  unfold t1StartPair; split_ifs<;>norm_num[wY]
+  unfold t1StartPair;split_ifs<;>norm_num[wY]
  obtain ⟨c,hc_filt,hclo,hchi⟩:=exists_mem_of_checkLiveCover
   (fun c:T1Cert => (c.cLoNum,c.cLoDen)) (fun c:T1Cert => (c.cHiNum,c.cHiDen))
   (t1StartPair d1 d0Eff).1 (t1StartPair d1 d0Eff).2 1979 100 hsD (by norm_num) _ hcov cVal hlo hhi
  have ⟨hc_mem,hc_eq⟩:=hrun c hc_filt
  simp only[pairKey1,Bool.and_eq_true,beq_iff_eq] at hc_eq
  exact ⟨c,hc_mem,hc_eq.1,hc_eq.2,List.all_eq_true.mp certsT1_ok c hc_mem,hclo,hchi⟩
-def t2ExpectedKeys:List (ℕ × ℕ) :=
+def t2ExpectedKeys:List (ℕ × ℕ):=
  ((List.range 12).map (2 * ·)).flatMap fun d2 =>
   ((List.range 25).filter fun d1 => d1≤d2+1 || d1 % 2 == 0).map fun d1 => (d1,d2)
-def pairKey2 (k : ℕ × ℕ) (c : T2Cert) : Bool :=
+def pairKey2 (k : ℕ × ℕ) (c : T2Cert) : Bool:=
  c.d1 == k.1 && c.d2 == k.2
-def pairTest2 (k : ℕ × ℕ) (run : List T2Cert) : Bool :=
+def pairTest2 (k : ℕ × ℕ) (run : List T2Cert) : Bool:=
  checkLiveCover (fun c => (c.cLoNum,c.cLoDen)) (fun c => (c.cHiNum,c.cHiDen))
   (max (k.2+2) (k.1+1)*wY-2) wY 1979 100 run
-def checkT2AllCovers : Bool :=
+def checkT2AllCovers : Bool:=
  runCovered68 pairKey2 pairTest2 t2ExpectedKeys certsT2
 theorem t2AllCovers_ok:checkT2AllCovers=true:=by decide +kernel
 theorem exists_t2Cert (d1 d2:ℕ) (hd2_le:d2≤22) (hd2_even:d2 % 2=0)
   (hd1_le:d1≤24) (hd1_par:d1≤d2+1∨d1 % 2=0)
   (cVal:ℚ) (hlo:((max (d2+2) (d1+1)*wY-2:ℕ):ℚ)/(wY:ℚ) ≤ cVal) (hhi:cVal ≤ cMax) :
-  ∃ c∈certsT2,c.d1=d1∧c.d2=d2∧checkT2Entry c=true ∧
+  ∃ c∈certsT2,c.d1=d1∧c.d2=d2∧checkT2Entry c=true∧
    (c.cLoNum:ℚ)/(c.cLoDen:ℚ) ≤ cVal∧cVal≤(c.cHiNum:ℚ)/(c.cHiDen:ℚ):=by
  have hmem_key:(d1,d2)∈t2ExpectedKeys:=by
   unfold t2ExpectedKeys
   rw[List.mem_flatMap]
-  refine ⟨d2,List.mem_map.mpr ⟨d2/2,List.mem_range.mpr (by omega),by omega⟩, ?_⟩
+  refine ⟨d2,List.mem_map.mpr ⟨d2/2,List.mem_range.mpr (by omega),by omega⟩,?_⟩
   rw[List.mem_map]
-  refine ⟨d1,List.mem_filter.mpr ⟨List.mem_range.mpr (by omega), ?_⟩,rfl⟩
-  simp only[Bool.or_eq_true,decide_eq_true_eq,beq_iff_eq]; exact hd1_par
- obtain ⟨run,hrun,hcov⟩:=runCovered68_spec (matchesKey := pairKey2) (test := pairTest2)
-  (keys := t2ExpectedKeys) (rows := certsT2) t2AllCovers_ok (d1,d2) hmem_key
+  refine ⟨d1,List.mem_filter.mpr ⟨List.mem_range.mpr (by omega),?_⟩,rfl⟩
+  simp only[Bool.or_eq_true,decide_eq_true_eq,beq_iff_eq];exact hd1_par
+ obtain ⟨run,hrun,hcov⟩:=runCovered68_spec (matchesKey:=pairKey2) (test:=pairTest2)
+  (keys:=t2ExpectedKeys) (rows:=certsT2) t2AllCovers_ok (d1,d2) hmem_key
  unfold pairTest2 at hcov
  obtain ⟨c,hc_filt,hclo,hchi⟩:=exists_mem_of_checkLiveCover
   (fun c:T2Cert => (c.cLoNum,c.cLoDen)) (fun c:T2Cert => (c.cHiNum,c.cHiDen))
@@ -477,7 +473,7 @@ private lemma eval_resultant_eq_zero_of_common_root {F:Type*} [Field F]
   Polynomial.resultant f g df dg=0:=by
  let ψ:Polynomial F →+* RatFunc F:=algebraMap (Polynomial F) (RatFunc F)
  have hψ:Function.Injective ψ:=IsFractionRing.injective (Polynomial F) (RatFunc F)
- apply hψ; rw[map_zero,← Polynomial.resultant_map_map]
+ apply hψ;rw[map_zero,← Polynomial.resultant_map_map]
  have hroot_f:(f.map ψ).IsRoot (ψ P):=by
   rw[Polynomial.IsRoot.def,Polynomial.eval_map_apply,hPf,map_zero]
  have hroot_g:(g.map ψ).IsRoot (ψ P):=by
@@ -528,14 +524,14 @@ private lemma resYKerD1Fn_le_ord (d0 d1 k:ℕ) (hd0:d0 ≤ max d0 (d1+1)) :
  unfold resYKerD1Fn
  by_cases hle:d0≤d1+1
  ·have hmax:max d0 (d1+1)=d1+1:=Nat.max_eq_right hle
-  rw[hmax]; simp only[beq_self_eq_true, ↓reduceIte]
+  rw[hmax];simp only[beq_self_eq_true,↓reduceIte]
   unfold resYKerD1MinLe
   exact foldl_map_min_le_mem (fun d => resYKerD1Ord d d1 k) (List.range (d1+2))
    (resYKerD1Ord 0 d1 k) d0 (List.mem_range.mpr (by omega))
  ·have hmax:max d0 (d1+1)=d0:=Nat.max_eq_left (by omega)
   rw[hmax]
   have hne:(d0 == d1+1)=false:=beq_false_of_ne (by omega)
-  simp only[hne,Bool.false_eq_true, ↓reduceIte]
+  simp only[hne,Bool.false_eq_true,↓reduceIte]
   exact le_rfl
 theorem t1_surplus_of_point {W_F:ℕ} (f_coord:KerDIdx wY W_F 1 → Fld)
   (y:Idx → Fld) (k:Idx → ℕ)
@@ -552,16 +548,16 @@ theorem t1_surplus_of_point {W_F:ℕ} (f_coord:KerDIdx wY W_F 1 → Fld)
     ((∑ e:KerDIdx wY W_F 1,cC (f_coord e)*kerDBasisPoly e.1).coeff 1)
     ((∑ e:KerDIdx wY W_F 1,cC (f_coord e)*kerDBasisPoly e.1).coeff 0).natDegree
     ((∑ e:KerDIdx wY W_F 1,cC (f_coord e)*kerDBasisPoly e.1).coeff 1).natDegree≠0)
-  (hnotT4:¬ (((∑ e:KerDIdx wY W_F 1,cC (f_coord e)*kerDBasisPoly e.1).coeff 1).natDegree=4 ∧
-   ((∑ e:KerDIdx wY W_F 1,cC (f_coord e)*kerDBasisPoly e.1).coeff 0).natDegree≤5 ∧
+  (hnotT4:¬ (((∑ e:KerDIdx wY W_F 1,cC (f_coord e)*kerDBasisPoly e.1).coeff 1).natDegree=4∧
+   ((∑ e:KerDIdx wY W_F 1,cC (f_coord e)*kerDBasisPoly e.1).coeff 0).natDegree≤5∧
    (W_F:ℚ)/(wY:ℚ)<28/5)) :
-  ∃ c:T1Cert,0<c.m∧1 ≤ c.s∧0<c.cHiDen∧0<c.δNum∧0<c.δDen ∧
-   (W_F:ℚ)/(wY:ℚ)≤(c.cHiNum:ℚ)/(c.cHiDen:ℚ) ∧
+  ∃ c:T1Cert,0<c.m∧1 ≤ c.s∧0<c.cHiDen∧0<c.δNum∧0<c.δDen∧
+   (W_F:ℚ)/(wY:ℚ)≤(c.cHiNum:ℚ)/(c.cHiDen:ℚ)∧
    (c.δNum:ℚ)/(c.δDen:ℚ) <
-    B6410PointSurplus.vquotLbQ 1 c.m c.s ((W_F:ℚ)/(wY:ℚ))-(∑ i:Idx,rankDiffQ 1 c.m c.s (k i))/(N:ℚ) ∧
-   checkPrice 1 c.m c.s c.cHiNum c.cHiDen c.δNum c.δDen 1=true ∧
+    B6410PointSurplus.vquotLbQ 1 c.m c.s ((W_F:ℚ)/(wY:ℚ))-(∑ i:Idx,rankDiffQ 1 c.m c.s (k i))/(N:ℚ)∧
+   checkPrice 1 c.m c.s c.cHiNum c.cHiDen c.δNum c.δDen 1=true∧
    checkPrice 1 c.m c.s c.cHiNum c.cHiDen c.δNum c.δDen 2=true:=by
- set Fpoly:ContactPoly Fld := ∑ e:KerDIdx wY W_F 1,cC (f_coord e)*kerDBasisPoly e.1
+ set Fpoly:ContactPoly Fld:=∑ e:KerDIdx wY W_F 1,cC (f_coord e)*kerDBasisPoly e.1
  set f0:BiPoly Fld:=Fpoly.coeff 0
  set f1:BiPoly Fld:=Fpoly.coeff 1
  set d0:ℕ:=f0.natDegree
@@ -569,16 +565,16 @@ theorem t1_surplus_of_point {W_F:ℕ} (f_coord:KerDIdx wY W_F 1 → Fld)
  set d0Eff:ℕ:=max d0 (d1+1)
  have hwYpos:0<wY:=by norm_num[wY]
  have hwYQ:(0:ℚ)<(wY:ℚ):=by exact_mod_cast hwYpos
- have hFmem:contactDeriv Fpoly=0∧Fpoly.natDegree≤1∧wdeg wY Fpoly≤W_F :=
+ have hFmem:contactDeriv Fpoly=0∧Fpoly.natDegree≤1∧wdeg wY Fpoly≤W_F:=
   (mem_kerD_iff_exists_unique_coords (by norm_num[wY]) Fpoly).mpr ⟨f_coord,rfl,fun c' hc' => by
    funext ⟨⟨k',r',b',a'⟩,he⟩
    have hr:=((mem_kerDIdxFinset_iff wY W_F 1 hwYpos k' r' b' a').mp he).1
    rcases (show r'=0∨r'=1 by omega) with rfl | rfl
    ·have h:=congrArg (fun Q:ContactPoly Fld => ((Q.coeff k').coeff (2*b')).coeff (2*a')) hc'
-    dsimp only[Fpoly] at h; rw[coeff_sum_kerDBasisPoly hwYpos,coeff_sum_kerDBasisPoly hwYpos] at h
+    dsimp only[Fpoly] at h;rw[coeff_sum_kerDBasisPoly hwYpos,coeff_sum_kerDBasisPoly hwYpos] at h
     simpa [he] using h.symm
    ·have h:=congrArg (fun Q:ContactPoly Fld => ((Q.coeff k').coeff (2*b'+1)).coeff (2*a')) hc'
-    dsimp only[Fpoly] at h; rw[coeff_sum_kerDBasisPoly hwYpos,coeff_sum_kerDBasisPoly hwYpos] at h
+    dsimp only[Fpoly] at h;rw[coeff_sum_kerDBasisPoly hwYpos,coeff_sum_kerDBasisPoly hwYpos] at h
     have h1:(2*b'+1) % 2=1:=by omega
     have h2:(2*a') % 2=0:=by omega
     have h3:(2*b'+1)/2=b':=by omega
@@ -595,7 +591,7 @@ theorem t1_surplus_of_point {W_F:ℕ} (f_coord:KerDIdx wY W_F 1 → Fld)
  have hWF_le_nat:2*W_F≤51*wY:=by
   have:2*(W_F:ℚ)≤51*(wY:ℚ):=by
    have hlegacy:(W_F:ℚ)/(wY:ℚ)≤51/2:=hWF_hi.trans (by norm_num[cMax])
-   have:=(div_le_div_iff₀ hwYQ (by norm_num:(0:ℚ)<2)).mp hlegacy; linarith
+   have:=(div_le_div_iff₀ hwYQ (by norm_num:(0:ℚ)<2)).mp hlegacy;linarith
   exact_mod_cast this
  have hWf1':wdegBi wY f1+1048574≤W_F:=hWf1
  have hd1_wY':d1*1048575≤wdegBi wY f1:=hd1_wY
@@ -607,7 +603,7 @@ theorem t1_surplus_of_point {W_F:ℕ} (f_coord:KerDIdx wY W_F 1 → Fld)
   ·right
    have heq:d0Eff=d0:=Nat.max_eq_left (by omega)
    have hev:d0 % 2=0:=hd0_par.resolve_left hle
-   have hf0_ne:f0≠0:=by intro h0; simp[d0,h0] at hle
+   have hf0_ne:f0≠0:=by intro h0;simp[d0,h0] at hle
    have hd0_wY:d0*1048575≤W_F:=by
     have hlc:=Polynomial.leadingCoeff_ne_zero.mpr hf0_ne
     have hle':=(wdegBi_le_iff wY W_F f0).mp hWf0 d0 _ (Polynomial.leadingCoeff_ne_zero.mpr hlc)
@@ -618,7 +614,7 @@ theorem t1_surplus_of_point {W_F:ℕ} (f_coord:KerDIdx wY W_F 1 → Fld)
   by_cases h45:d1=4∧d0Eff=5
   ·have hb:(d1 == 4 && d0Eff == 5)=true:=by simp[h45.1,h45.2]
    rw[if_pos hb]
-   by_contra hlt; push Not at hlt
+   by_contra hlt;push Not at hlt
    exact hnotT4 ⟨h45.1,by omega,hlt⟩
   ·have hb:(d1 == 4 && d0Eff == 5)=false:=by
     rw[Bool.and_eq_false_iff,beq_eq_false_iff_ne,beq_eq_false_iff_ne]
@@ -627,22 +623,22 @@ theorem t1_surplus_of_point {W_F:ℕ} (f_coord:KerDIdx wY W_F 1 → Fld)
     ·exact Or.inl h1
    rw[if_neg (by simp[hb])]
    by_cases heq:d0Eff=d1+1
-   ·simp only[heq,beq_self_eq_true, ↓reduceIte]
+   ·simp only[heq,beq_self_eq_true,↓reduceIte]
     apply div_le_div_of_nonneg_right _ hwYQ.le
-    have h1:(d1+1)*wY-1≤W_F:=by change (d1+1)*1048575-1≤W_F; omega
+    have h1:(d1+1)*wY-1≤W_F:=by change (d1+1)*1048575-1≤W_F;omega
     exact_mod_cast h1
    ·have hne:(d0Eff == d1+1)=false:=beq_false_of_ne heq
-    simp only[hne,Bool.false_eq_true, ↓reduceIte,Nat.cast_one,div_one]
+    simp only[hne,Bool.false_eq_true,↓reduceIte,Nat.cast_one,div_one]
     have hd0_gt:d1+1<d0:=by omega
-    have hf0_ne:f0≠0:=by intro h0; simp[d0,h0] at hd0_gt
+    have hf0_ne:f0≠0:=by intro h0;simp[d0,h0] at hd0_gt
     have hd0_wY:d0*wY≤W_F:=by
      have hlc:=Polynomial.leadingCoeff_ne_zero.mpr hf0_ne
      have hle':=(wdegBi_le_iff wY W_F f0).mp hWf0 d0 _ (Polynomial.leadingCoeff_ne_zero.mpr hlc)
      omega
     rw[le_div_iff₀ hwYQ]
     have:d0Eff=d0:=Nat.max_eq_left (by omega)
-    rw[this]; exact_mod_cast hd0_wY
- obtain ⟨c,hc_mem,hcd1,hcd0,hc_entry,hc_lo,hc_hi⟩ :=
+    rw[this];exact_mod_cast hd0_wY
+ obtain ⟨c,hc_mem,hcd1,hcd0,hc_entry,hc_lo,hc_hi⟩:=
   exists_t1Cert d1 d0Eff hd1_le24 hd1_ev hd0_eff_spec ((W_F:ℚ)/(wY:ℚ)) hlo_t1 hWF_hi
  have hchk:B6410PointSurplus.checkT1Cert c=true:=hc_entry
  have hf1_P_ne:f1.eval P≠0:=by
@@ -651,10 +647,10 @@ theorem t1_surplus_of_point {W_F:ℕ} (f_coord:KerDIdx wY W_F 1 → Fld)
   ·have hC:=Polynomial.eq_C_of_natDegree_eq_zero hd1_0
    rw[hC,Polynomial.eval_C] at h0
    exact hf1_ne (by rw[hC,h0,map_zero])
-  ·have hd1_2:2≤d1:=by change d1 % 2=0 at hd1_ev; omega
+  ·have hd1_2:2≤d1:=by change d1 % 2=0 at hd1_ev;omega
    have hf0_P:f0.eval P=0:=by
     have hFexp:Fpoly=Polynomial.C f0+Polynomial.C f1*Polynomial.X:=by
-     rw[Polynomial.ext_iff]; intro r; cases r with
+     rw[Polynomial.ext_iff];intro r;cases r with
      | zero => simp[f0]
      | succ r' => cases r' with
       | zero => simp[f1]
@@ -663,22 +659,22 @@ theorem t1_surplus_of_point {W_F:ℕ} (f_coord:KerDIdx wY W_F 1 → Fld)
         simp[Polynomial.coeff_C,Polynomial.coeff_mul_X]
     have hev:=hFvan
     change evalContact Fpoly P=0 at hev
-    rw[hFexp] at hev; unfold evalContact at hev
+    rw[hFexp] at hev;unfold evalContact at hev
     simpa [Polynomial.map_add,Polynomial.map_mul,Polynomial.map_C,Polynomial.map_X,h0] using hev
    exact hRes_ne hd1_2 (eval_resultant_eq_zero_of_common_root f0 f1 d0 d1 le_rfl le_rfl P hf0_P h0 (by omega))
- have hbm1:∀ i:Idx,biMultGE (BinaryIRSProfile.domain i) (y i) f1 (2*k i-1) :=
+ have hbm1:∀ i:Idx,biMultGE (BinaryIRSProfile.domain i) (y i) f1 (2*k i-1):=
   fun i => (kerD1_local_ords hwYpos (BinaryIRSProfile.domain i) (y i) f_coord (hvan i)).2
  have hf1_sum:(∑ i∈Az,((2*k i-1:ℕ):ℚ))≤((W_F:ℚ)/(wY:ℚ)-1)*(wY:ℚ)+1:=by
-  have hnat : ∑ i∈Az,(2*k i-1)≤W_F-(wY-1) :=
+  have hnat : ∑ i∈Az,(2*k i-1)≤W_F-(wY-1):=
    sum_biMultGE_eval_le BinaryIRSProfile.domain Az wY (W_F-(wY-1)) f1 P (fun i => 2*k i-1)
-    hPdeg (by omega) hf1_P_ne (fun i hi => by rw[hagree i hi]; exact hbm1 i)
+    hPdeg (by omega) hf1_P_ne (fun i hi => by rw[hagree i hi];exact hbm1 i)
   have hQ:((∑ i∈Az,(2*k i-1):ℕ):ℚ)≤((W_F-(wY-1):ℕ):ℚ):=by exact_mod_cast hnat
   rw[Nat.cast_sum] at hQ
   have h1:wY-1≤W_F:=by omega
   have h2:1≤wY:=by norm_num[wY]
   rw[Nat.cast_sub h1,Nat.cast_sub h2,Nat.cast_one] at hQ
   have heq:((W_F:ℚ)/(wY:ℚ)-1)*(wY:ℚ)+1=(W_F:ℚ)-((wY:ℚ)-1):=by
-   field_simp[hwYQ.ne']; ring
+   field_simp[hwYQ.ne'];ring
   linarith
  have hlc1_sum:(∑ i:Idx,((2*k i-1-c.d1:ℕ):ℚ)) ≤
    ((W_F:ℚ)/(wY:ℚ)-1-(c.d1:ℚ))*(wY:ℚ)+1:=by
@@ -700,14 +696,14 @@ theorem t1_surplus_of_point {W_F:ℕ} (f_coord:KerDIdx wY W_F 1 → Fld)
   rw[Nat.cast_sub (by omega),Nat.cast_sub (by omega),Nat.cast_sub h2,Nat.cast_mul,Nat.cast_one] at hQ
   have heq:((W_F:ℚ)/(wY:ℚ)-1-(d1:ℚ))*(wY:ℚ)+1 =
     (W_F:ℚ)-((wY:ℚ)-1)-(d1:ℚ)*(wY:ℚ):=by
-   field_simp[hwYQ.ne']; ring
+   field_simp[hwYQ.ne'];ring
   linarith
  have hres_sum:2 ≤ c.d1 →
    (∑ i:Idx,(resYKerD1Fn c.d1 c.d0Eff (k i):ℚ)) ≤
     ((c.d1:ℚ)*((W_F:ℚ)/(wY:ℚ)) +
      ((max c.d0Eff (c.d1+1):ℕ):ℚ)*((W_F:ℚ)/(wY:ℚ)-1-(c.d1:ℚ)))*(wY:ℚ) +
      ((max c.d0Eff (c.d1+1):ℕ):ℚ):=by
-  rw[hcd1,hcd0]; intro hd1_2
+  rw[hcd1,hcd0];intro hd1_2
   have hdp_eq:max d0Eff (d1+1)=d0Eff:=Nat.max_eq_left (by omega)
   rw[hdp_eq]
   set R:Polynomial Fld:=f1.leadingCoeff ^ (d0Eff-d0)*Polynomial.resultant f0 f1 d0 d1
@@ -718,18 +714,18 @@ theorem t1_surplus_of_point {W_F:ℕ} (f_coord:KerDIdx wY W_F 1 → Fld)
     (kerD1_resY_ord hwYpos (BinaryIRSProfile.domain i) (y i) f_coord (hvan i) hd1_2)
   have hdeg_lc:f1.leadingCoeff.natDegree≤W_F-(wY-1)-d1*wY:=by
    have hnz:=Polynomial.leadingCoeff_ne_zero.mpr (Polynomial.leadingCoeff_ne_zero.mpr hf1_ne)
-   have hle:=(wdegBi_le_iff wY (W_F-(wY-1)) f1).mp (by omega) d1 _ hnz; omega
+   have hle:=(wdegBi_le_iff wY (W_F-(wY-1)) f1).mp (by omega) d1 _ hnz;omega
   have hdeg_res:(Polynomial.resultant f0 f1 d0 d1).natDegree ≤
-    d1*W_F+d0*(W_F-(wY-1))-d0*d1*wY :=
+    d1*W_F+d0*(W_F-(wY-1))-d0*d1*wY:=
    natDegree_resultant_le_wdegBi wY W_F (W_F-(wY-1)) d0 d1 f0 f1 hWf0 (by omega) le_rfl le_rfl
   have hdeg_R:R.natDegree≤d1*W_F+d0Eff*(W_F-(wY-1)-d1*wY):=by
-   have h1:R.natDegree≤(d0Eff-d0)*f1.leadingCoeff.natDegree+(Polynomial.resultant f0 f1 d0 d1).natDegree :=
+   have h1:R.natDegree≤(d0Eff-d0)*f1.leadingCoeff.natDegree+(Polynomial.resultant f0 f1 d0 d1).natDegree:=
     Polynomial.natDegree_mul_le.trans (Nat.add_le_add_right Polynomial.natDegree_pow_le _)
-   have h2:(d0Eff-d0)*f1.leadingCoeff.natDegree≤(d0Eff-d0)*(W_F-(wY-1)-d1*wY) :=
+   have h2:(d0Eff-d0)*f1.leadingCoeff.natDegree≤(d0Eff-d0)*(W_F-(wY-1)-d1*wY):=
     Nat.mul_le_mul_left _ hdeg_lc
    have hd0_le_eff:d0≤d0Eff:=le_max_left _ _
    have hmul_le:d0*d1*wY≤d0*(W_F-(wY-1)):=by
-    rw[mul_assoc]; exact Nat.mul_le_mul_left d0 (by omega)
+    rw[mul_assoc];exact Nat.mul_le_mul_left d0 (by omega)
    have hsub_eq:d0*(W_F-(wY-1))-d0*d1*wY=d0*(W_F-(wY-1)-d1*wY):=by
     rw[mul_assoc d0 d1 wY,← Nat.mul_sub]
    have hsum_eq:(d0Eff-d0)*(W_F-(wY-1)-d1*wY)+d0*(W_F-(wY-1)-d1*wY) =
@@ -746,7 +742,7 @@ theorem t1_surplus_of_point {W_F:ℕ} (f_coord:KerDIdx wY W_F 1 → Fld)
    Nat.cast_sub h2,Nat.cast_mul,Nat.cast_one] at hQ
   have heq:((d1:ℚ)*((W_F:ℚ)/(wY:ℚ))+(d0Eff:ℚ)*((W_F:ℚ)/(wY:ℚ)-1-(d1:ℚ)))*(wY:ℚ) +
     (d0Eff:ℚ)=(d1:ℚ)*(W_F:ℚ)+(d0Eff:ℚ)*((W_F:ℚ)-((wY:ℚ)-1)-(d1:ℚ)*(wY:ℚ)):=by
-   field_simp[hwYQ.ne']; ring
+   field_simp[hwYQ.ne'];ring
   linarith
  have ⟨hm0,hsurp_fn⟩:=B6410PointSurplus.checkT1Cert_sound c hchk ((W_F:ℚ)/(wY:ℚ)) hc_lo hc_hi Az hAz k hf1_sum hlc1_sum hres_sum
  have hmpos:0<c.m:=Nat.pos_of_ne_zero hm0
@@ -756,7 +752,7 @@ theorem t1_surplus_of_point {W_F:ℕ} (f_coord:KerDIdx wY W_F 1 → Fld)
   have hmne:(c.m != 0)=true:=bne_iff_ne.mpr hm0
   by_contra hbad
   push Not at hbad
-  have hfail:(c.cLoDen == 0 || c.cHiDen == 0)=true ∨
+  have hfail:(c.cLoDen == 0 || c.cHiDen == 0)=true∨
     (c.m != 0 && (c.s<1 || c.vx == 0 || c.δNum == 0 || c.δDen == 0))=true:=by
    rcases lt_or_ge c.s 1 with hs | hs
    ·exact Or.inr (by simp[hmne,hs])
@@ -766,7 +762,7 @@ theorem t1_surplus_of_point {W_F:ℕ} (f_coord:KerDIdx wY W_F 1 → Fld)
      ·exact Or.inr (by simp[hmne,hdn])
      ·rcases Nat.eq_zero_or_pos c.δDen with hdd | hdd
       ·exact Or.inr (by simp[hmne,hdd])
-      ·have:=hbad hs hd hdn; omega
+      ·have:=hbad hs hd hdn;omega
   rcases hfail with hf | hf
   ·simp[hf] at hchk
   ·split_ifs at hchk<;>simp_all
@@ -787,17 +783,17 @@ theorem small_linear
   (hcard:∀ z∈S,A≤(Az z).card)
   (hmatch:∀ z∈S,∀ i,i∈Az z↔(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z ^ q₀*u₁ i)
   (hbad:∀ z∈S,BadOn6407 u₀ u₁ (Az z))
-  (outside:let F := ∑ e:KerDIdx wY W_F 1,cC (f_coord e)*kerDBasisPoly e.1
+  (outside:let F:=∑ e:KerDIdx wY W_F 1,cC (f_coord e)*kerDBasisPoly e.1
         ¬((F.coeff 1).natDegree=4∧(F.coeff 0).natDegree≤5∧(W_F:ℚ)/wY<28/5)) :
   (S.card:ℚ)≤1200000000000000000:=by
  classical
- let Fpoly:ContactPoly (Polynomial Fld) := ∑ e:KerDIdx wY W_F 1,cC (f_coord e)*kerDBasisPoly e.1
- have hFne:Fpoly≠0:=fun h0 => hirr.ne_zero (by change liftCRat Fpoly=0; rw[h0,map_zero])
+ let Fpoly:ContactPoly (Polynomial Fld):=∑ e:KerDIdx wY W_F 1,cC (f_coord e)*kerDBasisPoly e.1
+ have hFne:Fpoly≠0:=fun h0 => hirr.ne_zero (by change liftCRat Fpoly=0;rw[h0,map_zero])
  have hf1_ne:Fpoly.coeff 1≠0:=by
-  rw[← hFdeg,Polynomial.coeff_natDegree]; exact Polynomial.leadingCoeff_ne_zero.mpr hFne
+  rw[← hFdeg,Polynomial.coeff_natDegree];exact Polynomial.leadingCoeff_ne_zero.mpr hFne
  have hWF_lo:1*(wY-1)≤W_F:=by
-  have h1:=wdegBiDom_coeff_le_of_wdeg (le_of_eq hFwdeg) 1 hf1_ne; omega
- have hZ_F:∀ k' j' i',(((Fpoly.coeff k').coeff j').coeff i').natDegree≤D_ZF :=
+  have h1:=wdegBiDom_coeff_le_of_wdeg (le_of_eq hFwdeg) 1 hf1_ne;omega
+ have hZ_F:∀ k' j' i',(((Fpoly.coeff k').coeff j').coeff i').natDegree≤D_ZF:=
   natDegree_Z_le_of_wYZ hf_wYZ
  have hfc_deg:∀ e:KerDIdx wY W_F 1,(f_coord e).natDegree≤D_ZF:=by
   intro e
@@ -805,12 +801,12 @@ theorem small_linear
   ·simp[he]
   ·have h1:=coord_wYZ_le_of_wYZ_ne (by norm_num[wY]) f_coord hf_wYZ e he
    omega
- let Loc (i:Idx):LocalPoly (Polynomial Fld) :=
+ let Loc (i:Idx):LocalPoly (Polynomial Fld):=
   ∑ e:KerDIdx wY W_F 1,locC (f_coord e)*kerDLocalPoly (Polynomial.C (BinaryIRSProfile.domain i)) (linePow u₀ u₁ q₀ i) e.1
  have hLoc_ne:∀ i:Idx,Loc i≠0:=fun i =>
   localShift_ne_zero (Polynomial.C (BinaryIRSProfile.domain i)) (linePow u₀ u₁ q₀ i) f_coord hFne
  let k:Idx → ℕ:=fun i => exactTwOrd (Loc i)
- have hk_exact:∀ i:Idx,twOrdGE (Loc i) (k i)∧(∀ m,k i < m → ∃ p q,p+q=k i∧twCoeff (Loc i) p q≠0) :=
+ have hk_exact:∀ i:Idx,twOrdGE (Loc i) (k i)∧(∀ m,k i < m → ∃ p q,p+q=k i∧twCoeff (Loc i) p q≠0):=
   fun i => ⟨twOrdGE_exactTwOrd (hLoc_ne i),fun _ _ => exists_twCoeff_exactTwOrd (hLoc_ne i)⟩
  have hvan_z:∀ (z:Fld) (i:Idx),
    twOrdGE (∑ e:KerDIdx wY W_F 1,
@@ -848,33 +844,32 @@ theorem small_linear
    exact_mod_cast (show (2:ℚ)*(W_F:ℚ)≤41*(wY:ℚ) by linarith)
   rw[hwY] at hw1 h1 hWF_20
   omega
- -- Split into Table 4 vs Table 1 globally based on `(f1.natDegree, f0.natDegree, W_F/wY)`!
  have hT4:¬(f1.natDegree=4∧f0.natDegree≤5∧(W_F:ℚ)/wY<28/5):=outside
- let S_clean:Finset Fld :=
+ let S_clean:Finset Fld:=
   if hd1:2≤f1.natDegree then
    S.filter fun z =>
-    (evalZBiPoly f0 z).natDegree=f0.natDegree ∧
-    (evalZBiPoly f1 z≠0∧(evalZBiPoly f1 z).natDegree=f1.natDegree) ∧
+    (evalZBiPoly f0 z).natDegree=f0.natDegree∧
+    (evalZBiPoly f1 z≠0∧(evalZBiPoly f1 z).natDegree=f1.natDegree)∧
     (Polynomial.resultant f0 f1 f0.natDegree f1.natDegree).map (Polynomial.evalRingHom z)≠0
   else
    S.filter fun z =>
-    (evalZBiPoly f0 z).natDegree=f0.natDegree ∧
+    (evalZBiPoly f0 z).natDegree=f0.natDegree∧
     (evalZBiPoly f1 z≠0∧(evalZBiPoly f1 z).natDegree=f1.natDegree)
  have hS_split:S.card≤S_clean.card+42*D_ZF:=by
   dsimp only[S_clean]
   split_ifs with hd1
-  ·have ⟨hf0_ne,_,hres_ne⟩:=resY_f0_f1_ne_zero_of_irred_deg1 Fpoly hirr hFdeg (by change 1≤f1.natDegree; omega)
+  ·have ⟨hf0_ne,_,hres_ne⟩:=resY_f0_f1_ne_zero_of_irred_deg1 Fpoly hirr hFdeg (by change 1≤f1.natDegree;omega)
    let B0:=S.filter fun z => (evalZBiPoly f0 z).natDegree≠f0.natDegree
    let B1:=S.filter fun z => ¬ (evalZBiPoly f1 z≠0∧(evalZBiPoly f1 z).natDegree=f1.natDegree)
    let B2:=S.filter fun z => (Polynomial.resultant f0 f1 f0.natDegree f1.natDegree).map (Polynomial.evalRingHom z)=0
    have hB0:B0.card≤D_ZF:=card_evalZBiPoly_natDegree_lt_le f0 hf0_ne hf0_degZ S
    have hB1:B1.card≤D_ZF:=card_evalZBiPoly_good_deg_le f1 hf1_ne hf1_degZ S
-   have hB2:B2.card≤(f0.natDegree+f1.natDegree)*D_ZF :=
+   have hB2:B2.card≤(f0.natDegree+f1.natDegree)*D_ZF:=
     card_evalZ_poly_eq_zero_le _ hres_ne (B6401FactorBound.degZ_resultant_biPoly_le f0 f1 f0.natDegree f1.natDegree D_ZF hf0_degZ hf1_degZ) S
-   have hsub:S ⊆ (S.filter fun z => (evalZBiPoly f0 z).natDegree=f0.natDegree ∧
-     (evalZBiPoly f1 z≠0∧(evalZBiPoly f1 z).natDegree=f1.natDegree) ∧
+   have hsub:S ⊆ (S.filter fun z => (evalZBiPoly f0 z).natDegree=f0.natDegree∧
+     (evalZBiPoly f1 z≠0∧(evalZBiPoly f1 z).natDegree=f1.natDegree)∧
      (Polynomial.resultant f0 f1 f0.natDegree f1.natDegree).map (Polynomial.evalRingHom z)≠0) ∪ (B0 ∪ (B1 ∪ B2)):=by
-    intro z hz; simp only[Finset.mem_union,B0,B1,B2,Finset.mem_filter]
+    intro z hz;simp only[Finset.mem_union,B0,B1,B2,Finset.mem_filter]
     by_cases h0:(evalZBiPoly f0 z).natDegree=f0.natDegree
     ·by_cases h1:evalZBiPoly f1 z≠0∧(evalZBiPoly f1 z).natDegree=f1.natDegree
      ·by_cases h2:(Polynomial.resultant f0 f1 f0.natDegree f1.natDegree).map (Polynomial.evalRingHom z)=0
@@ -890,12 +885,12 @@ theorem small_linear
    let B1:=S.filter fun z => ¬ (evalZBiPoly f1 z≠0∧(evalZBiPoly f1 z).natDegree=f1.natDegree)
    have hB0:B0.card≤D_ZF:=by
     by_cases hf0_ne:f0=0
-    ·dsimp only[B0]; rw[hf0_ne]; simp[evalZBiPoly]
+    ·dsimp only[B0];rw[hf0_ne];simp[evalZBiPoly]
     ·exact card_evalZBiPoly_natDegree_lt_le f0 hf0_ne hf0_degZ S
    have hB1:B1.card≤D_ZF:=card_evalZBiPoly_good_deg_le f1 hf1_ne hf1_degZ S
-   have hsub:S ⊆ (S.filter fun z => (evalZBiPoly f0 z).natDegree=f0.natDegree ∧
+   have hsub:S ⊆ (S.filter fun z => (evalZBiPoly f0 z).natDegree=f0.natDegree∧
      (evalZBiPoly f1 z≠0∧(evalZBiPoly f1 z).natDegree=f1.natDegree)) ∪ (B0 ∪ B1):=by
-    intro z hz; simp only[Finset.mem_union,B0,B1,Finset.mem_filter]
+    intro z hz;simp only[Finset.mem_union,B0,B1,Finset.mem_filter]
     by_cases h0:(evalZBiPoly f0 z).natDegree=f0.natDegree
     ·by_cases h1:evalZBiPoly f1 z≠0∧(evalZBiPoly f1 z).natDegree=f1.natDegree
      ·exact Or.inl ⟨hz,h0,h1⟩
@@ -904,21 +899,21 @@ theorem small_linear
    have hle:=(Finset.card_le_card hsub).trans ((Finset.card_union_le _ _).trans
     (Nat.add_le_add_left (Finset.card_union_le _ _) _))
    omega
- have hS_clean_sub:S_clean ⊆ S:=by dsimp only[S_clean]; split_ifs<;>exact Finset.filter_subset _ _
+ have hS_clean_sub:S_clean ⊆ S:=by dsimp only[S_clean];split_ifs<;>exact Finset.filter_subset _ _
  have hcl:(S_clean.card:ℚ)≤(priceLimit 1:ℚ):=by
   by_cases hemp:S_clean.Nonempty
   ·obtain ⟨z0,hz0⟩:=hemp
    have hz0S:z0∈S:=hS_clean_sub hz0
-   have hFz0:evalZContact Fpoly z0 = ∑ e:KerDIdx wY W_F 1,cC ((f_coord e).eval z0)*kerDBasisPoly e.1 :=
+   have hFz0:evalZContact Fpoly z0 = ∑ e:KerDIdx wY W_F 1,cC ((f_coord e).eval z0)*kerDBasisPoly e.1:=
     evalZContact_sum_kerD f_coord z0
    have hf0z:(∑ e:KerDIdx wY W_F 1,cC ((f_coord e).eval z0)*kerDBasisPoly e.1).coeff 0=evalZBiPoly f0 z0:=by
-    rw[← hFz0]; simp only[evalZContact,evalZBiPoly,Polynomial.coeff_map,Polynomial.coe_mapRingHom,f0]
+    rw[← hFz0];simp only[evalZContact,evalZBiPoly,Polynomial.coeff_map,Polynomial.coe_mapRingHom,f0]
    have hf1z:(∑ e:KerDIdx wY W_F 1,cC ((f_coord e).eval z0)*kerDBasisPoly e.1).coeff 1=evalZBiPoly f1 z0:=by
-    rw[← hFz0]; simp only[evalZContact,evalZBiPoly,Polynomial.coeff_map,Polynomial.coe_mapRingHom,f1]
+    rw[← hFz0];simp only[evalZContact,evalZBiPoly,Polynomial.coeff_map,Polynomial.coe_mapRingHom,f1]
    have ⟨hd0z,hf1z_ne,hd1z,hresz⟩ :
-     (evalZBiPoly f0 z0).natDegree=f0.natDegree ∧
-     evalZBiPoly f1 z0≠0 ∧
-     (evalZBiPoly f1 z0).natDegree=f1.natDegree ∧
+     (evalZBiPoly f0 z0).natDegree=f0.natDegree∧
+     evalZBiPoly f1 z0≠0∧
+     (evalZBiPoly f1 z0).natDegree=f1.natDegree∧
      (2≤(evalZBiPoly f1 z0).natDegree →
       Polynomial.resultant (evalZBiPoly f0 z0) (evalZBiPoly f1 z0)
        (evalZBiPoly f0 z0).natDegree (evalZBiPoly f1 z0).natDegree≠0):=by
@@ -933,13 +928,13 @@ theorem small_linear
      exact h2
     ·obtain ⟨_,h0,⟨hne1,h1⟩⟩:=Finset.mem_filter.mp hz0
      exact ⟨h0,hne1,h1,fun hge => by omega⟩
-   obtain ⟨c,hmpos,hs,hcHiD,hδN,hδD,hcHi,hsurp,hcap1,hcap2_fn⟩ :=
+   obtain ⟨c,hmpos,hs,hcHiD,hδN,hδD,hcHi,hsurp,hcap1,hcap2_fn⟩:=
     t1_surplus_of_point (fun e => (f_coord e).eval z0) (fun i => u₀ i+z0 ^ q₀*u₁ i) k
      (hvan_z z0) (P z0) (hP z0 hz0S) (Az z0) (hcard z0 hz0S)
-     (fun i hi => (hmatch z0 hz0S i).mp hi) (by rw[← hFz0]; exact hFvan z0 hz0S)
-     (by rw[hf1z]; exact hf1z_ne) hWF_hi
-     (fun h2 => by rw[hf0z,hf1z]; exact hresz (by rw[← hf1z]; exact h2))
-     (by rw[hf0z,hf1z,hd0z,hd1z]; exact hT4)
+     (fun i hi => (hmatch z0 hz0S i).mp hi) (by rw[← hFz0];exact hFvan z0 hz0S)
+     (by rw[hf1z];exact hf1z_ne) hWF_hi
+     (fun h2 => by rw[hf0z,hf1z];exact hresz (by rw[← hf1z];exact h2))
+     (by rw[hf0z,hf1z,hd0z,hd1z];exact hT4)
    have hprice:checkPrice 1 c.m c.s c.cHiNum c.cHiDen c.δNum c.δDen q₀=true:=by
     rcases hq₀ with rfl | rfl;exact hcap1;exact hcap2_fn
    exact B6410PointSurplus.card_le_of_quotient_surplus u₀ u₁ hprice hq₀ le_rfl hs hmpos
@@ -952,6 +947,6 @@ theorem small_linear
    positivity
  have htot:(S.card:ℚ)≤(S_clean.card:ℚ)+42*(D_ZF:ℚ):=by exact_mod_cast hS_split
  have hz:(D_ZF:ℚ)≤468:=by exact_mod_cast hDZ
- dsimp only[priceLimit] at hcl; norm_num at hcl
+ dsimp only[priceLimit] at hcl;norm_num at hcl
  have hclQ:(S_clean.card:ℚ)≤1199999999999979000:=by exact_mod_cast hcl
  linarith only[htot,hclQ,hz]

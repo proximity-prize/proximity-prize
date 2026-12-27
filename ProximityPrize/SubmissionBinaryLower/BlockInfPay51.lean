@@ -91,7 +91,7 @@ theorem surplus51 (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5607050)
   have hhigh:=(linearDimension_bounds wY (W-f.WF) 2199 q (T-H) 13532 (by decide) hcr).2
   have hse:=gate2_src_linear_eq W q T hsr hrt
   have hce:=gate2_cof_linear_eq W f.WF q T H hWle hT hcr hrc
-  let R:= ↥(regular f)
+  let R:=↥(regular f)
   have hRcard:Fintype.card R=(regular f).card:=Fintype.card_coe _
   have hRdepth (r:R):gate2Depth f U r.val=4765:=by
    have hr:=(Finset.mem_filter.mp r.property).2.1
@@ -301,8 +301,8 @@ theorem pay51 (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5607050)
   (tr:t.natDegree≤5320) (eff:effective f U L t.natDegree B≤24405000000)
   (mid:effective f U L t.natDegree B+5000*(count f.k 0+count f.k 1+count f.k 3)≤24580000000+5000*13000)
   (cap:effective f U L t.natDegree B+15776*(count f.k 0+count f.k 1+count f.k 3)≤25201000000+15776*13000)
-  (mode:(o=0∧d=0∧gain=0)∨(o=1∧36≤ d∧d≤9030 ∧
-    ∃g:Pole48.Graph K q d,g.S=S∧∃A:K[X],A≠0∧A.natDegree≤364176 ∧
+  (mode:(o=0∧d=0∧gain=0)∨(o=1∧36≤ d∧d≤9030∧
+    ∃g:Pole48.Graph K q d,g.S=S∧∃A:K[X],A≠0∧A.natDegree≤364176∧
      g.Passage A f.F BinaryIRSProfile.domain P t (Pole48.Count.factor53 lite) gain)):
   FamilyPayment u₀ u₁ q S P Az (4282000000000000000*q):=by
  apply pay47 hq
@@ -327,7 +327,6 @@ theorem pay51 (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5607050)
  exact Pole48.Count.forcePad60 (Pole48.Count.factor53 lite) (by cases lite<;>decide) g wY _ 22337 15738 gain A BinaryIRSProfile.domain (linePow u₀ u₁ q)
   (high f) (B6407HybridP64.linePow_natDegree_le _ _ _) hlo hhi nz ad (ge.symm ▸ sz)
   (by rw[BF64.card_ext3];decide) (by omega) (by omega) (by omega) u eff rfl rfl rfl f.F P t f.slope.le f.invariant pa _ (by omega)
-
 theorem pay71 (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5607050)
   (height:mixed q f.F≤42*q) (lower:5*q≤ mixed q f.F) (kcap:∀i,f.k i≤3)
   (U:Finset I) (S:Finset K) (P:K→ K[X]) (t:K[X]) (p:Data f U S P t)
@@ -346,8 +345,8 @@ theorem pay71 (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5607050)
   (tr:t.natDegree≤5320) (eff:effective f U L t.natDegree B≤24405000000)
   (mid:effective f U L t.natDegree B+5000*(count f.k 0+count f.k 1+count f.k 3)≤24580000000+5000*13000)
   (cap:effective f U L t.natDegree B+15776*(count f.k 0+count f.k 1+count f.k 3)≤25201000000+15776*13000)
-  (mode:(o=0∧d=0∧gain=0)∨(o=4∧36≤ d∧d≤9030 ∧
-    ∃g:Pole48.Graph K q d,g.S=S∧∃A:K[X],A≠0∧A.natDegree≤364176 ∧
+  (mode:(o=0∧d=0∧gain=0)∨(o=4∧36≤ d∧d≤9030∧
+    ∃g:Pole48.Graph K q d,g.S=S∧∃A:K[X],A≠0∧A.natDegree≤364176∧
      g.Passage71 A f.F BinaryIRSProfile.domain P t (Pole48.Count.factor53 lite) gain)):
   FamilyPayment u₀ u₁ q S P Az (4282000000000000000*q):=by
  apply pay47 hq

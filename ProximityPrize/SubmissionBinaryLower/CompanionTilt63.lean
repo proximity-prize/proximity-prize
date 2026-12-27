@@ -6,7 +6,6 @@ set_option maxHeartbeats 7000000
 namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.JointTiny73
 open B6444Field Polynomial ProximityPrize.SubmissionBinaryLower.B6444Jet.JointLow73
 variable {F:Type} [Field F] [CharP F 2] (η:BF64 →+* F) (x y:F)
-
 structure Row where
  a:Table
  b:Table
@@ -19,7 +18,7 @@ def minor (p q r:Row):Table:=
    (times p.c (join (times q.a r.b) (times q.b r.a))))
 private theorem vanish (a b c d e f g h i u v w:F)
  (p:a*u+b*v+c*w=0) (q:d*u+e*v+f*w=0) (r:g*u+h*v+i*w=0)
- (nz:¬(u=0 ∧ v=0 ∧ w=0)):
+ (nz:¬(u=0∧v=0∧w=0)):
  a*(e*i+f*h)+(b*(f*g+d*i)+c*(d*h+e*g))=0:=by
  suffices a*(e*i-f*h)+(b*(f*g-d*i)+c*(d*h-e*g))=0 by
   simpa only[sub_eq_add_neg,CharTwo.neg_eq] using this
@@ -30,7 +29,7 @@ private theorem vanish (a b c d e f g h i u v w:F)
  ·linear_combination (e*i-f*h)*p+(c*h-b*i)*q+(b*f-c*e)*r
  ·linear_combination (f*g-d*i)*p+(a*i-c*g)*q+(c*d-a*f)*r
  ·linear_combination (d*h-e*g)*p+(b*g-a*h)*q+(a*e-b*d)*r
-theorem needed {u v w:F} (bad:¬(u=0 ∧ v=0 ∧ w=0))
+theorem needed {u v w:F} (bad:¬(u=0∧v=0∧w=0))
  {p q r:Row} (hp:cond η x y u v w p) (hq:cond η x y u v w q) (hr:cond η x y u v w r) :
  atPoint η x y (minor p q r)=0:=by
  simp only[minor,join_eq,times_eq]
@@ -64,7 +63,7 @@ theorem onlyZero (u v w:F)
  (h3:cond η x y u v w row3)
  (h4:cond η x y u v w row4)
  (h5:cond η x y u v w row5)
- : u=0 ∧ v=0 ∧ w=0:=by
+ : u=0∧v=0∧w=0:=by
  by_contra nz
  apply exclude73 η x y
  ·have t:=needed η x y nz h0 h1 h2

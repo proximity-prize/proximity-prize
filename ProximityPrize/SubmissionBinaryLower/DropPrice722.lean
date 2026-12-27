@@ -3,8 +3,6 @@ import ProximityPrize.SubmissionBinaryLower.Extra53
 set_option linter.all false
 set_option Elab.async false
 section ProofsLocalWide71PriceCaseG64y60x300r2
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 set_option autoImplicit false
 set_option maxHeartbeats 49000000
@@ -103,10 +101,7 @@ theorem wide71PriceCaseG64y60x300r2:Rules53 .g 64 ⟨7251321926,3000,-1314584147
    linarith only[h.q.hL,h.q.he.2,h.q.hv.2,h.bi,h.so,h.cz,h.pay.pos,ut,av,yn,lm,la,high.eq,high.w2,g0x0,g0x1,y]
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 end ProofsLocalWide71PriceCaseG64y60x300r2
-
 section ProofsLocalA512Price72
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 set_option autoImplicit false
 set_option maxHeartbeats 49000000

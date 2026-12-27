@@ -26,8 +26,8 @@ theorem rowLog (p:Rows) (bs:0≤ b∧b≤ i)
  have hl:=p.companion
  have ha:=p.leading
  have hh:=p.middle
- have hy:0≤ y∧y≤1:=by have:=p.source; omega
- have hi:0≤ i∧i≤1:=by have:=p.site; omega
+ have hy:0≤ y∧y≤1:=by have:=p.source;omega
+ have hi:0≤ i∧i≤1:=by have:=p.site;omega
  have ho:=p.second_factor
  have hf:=p.factor
  have hθ:=p.wronskian
@@ -36,31 +36,31 @@ theorem rowLog (p:Rows) (bs:0≤ b∧b≤ i)
  by_cases light:l≤2*i
  ·clear * - light hm kd ha hh hy hi ho hf bs boost den je dj
   by_contra bad
-  have dd : -i≤d:=by clear * - ha hh hy hi ho hf; omega
+  have dd : -i≤d:=by clear * - ha hh hy hi ho hf;omega
   have low : -2*i≤k:=by omega
-  have even:l%2=y:=by clear * - je ho hy; omega
+  have even:l%2=y:=by clear * - je ho hy;omega
   by_cases i0:i=0
-  ·have c:l=0∧d=0∧zd=0:=by clear * - bad dj low light i0 dd bs den; omega
-   have a0:a=0:=by clear * - i0 c even ho hf ha hh; omega
+  ·have c:l=0∧d=0∧zd=0:=by clear * - bad dj low light i0 dd bs den;omega
+   have a0:a=0:=by clear * - i0 c even ho hf ha hh;omega
    omega
   ·by_cases neg:d<0
-   ·have c:y=1∧a=0:=by clear * - neg ho hf hy hi ha hh; omega
+   ·have c:y=1∧a=0:=by clear * - neg ho hf hy hi ha hh;omega
     by_cases b1:b=1
     ·have hb:=boost b1 c.2
      omega
     ·omega
    ·have c:k= -2∧b=1∧l=2∧d=0∧zd=0:=by
-     clear * - bad dj low light neg hi bs den i0; omega
+     clear * - bad dj low light neg hi bs den i0;omega
     have a1:a=1:=by
      have hb:=boost c.2.1
-     clear * - c hb hm hi even ho hf hh ha; omega
+     clear * - c hb hm hi even ho hf hh ha;omega
     omega
  ·have high:l≤2*m-θ+2*i:=by omega
   by_contra bad
   have bound:m+2*i+3*(k+2*i-m)+2*d<2*b+2:=by
    clear * - high bad den hn je we dw ho hθ
    omega
-  have m0:0< m:=by clear * - light high hu; omega
+  have m0:0< m:=by clear * - light high hu;omega
   have dd:0≤d+y:=by
    have he:i≤1:=by omega
    clear * - hh hf ho he ha hy

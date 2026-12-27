@@ -6,7 +6,6 @@ set_option maxHeartbeats 2400000
 set_option maxRecDepth 6200
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open AstraLog6430 B6430Wall1R B6407NativePlace
-
 theorem flat_toll72 {kind:TerminalSiteKind} {s:TerminalPointNumbers} {db dp dt b u n D d χ:ℤ}
   (pr:TerminalPointRows kind s) (mv:TMove51 db dp dt kind s)
   (ft:Frame 5 0 kind.lowAllowance b kind.threeCredit s.determinantRoot
@@ -14,20 +13,20 @@ theorem flat_toll72 {kind:TerminalSiteKind} {s:TerminalPointNumbers} {db dp dt b
     s.secondNumerator s.leading s.secondDenominator u n D)
   (bz:kind=.zero → b=0) (dbn:0≤db)
   (tw:(s.finalSource+u)%8≤1)
-  (nd:u=0 → 0<n → 0<s.secondNumerator → n-n%2≤D ∧ (D+s.finalSource≤0 ∨ 8∣D+2*s.finalSource))
+  (nd:u=0 → 0<n → 0<s.secondNumerator → n-n%2≤D∧(D+s.finalSource≤0∨8∣D+2*s.finalSource))
   (no:0<s.secondNumerator → kind.lowAllowance≤s.finalSource)
   (mid:Middle69 kind.lowAllowance kind.threeCredit s.determinantRoot
     (2*s.terminalDenominator+s.finalSource) s.finalSource (s.secondNumerator-s.firstDirection)
     s.secondNumerator s.leading)
-  (strong:∀ c:ℤ, 4*c≤s.leading → 2*c≤s.middle+kind.lowAllowance →
+  (strong:∀ c:ℤ,4*c≤s.leading → 2*c≤s.middle+kind.lowAllowance →
     0<s.secondNumerator → 2*s.terminalDenominator+s.finalSource+kind.lowAllowance<2*s.secondNumerator+3*c →
     s.secondNumerator-s.firstDirection+(2*s.terminalDenominator+s.finalSource)<s.leading+2*s.secondNumerator →
-    u=0 ∧ 0<n ∧ (s.leading+2*s.secondNumerator-(s.secondNumerator-s.firstDirection)-
-      (2*s.terminalDenominator+s.finalSource)≤n ∨
+    u=0∧0<n∧(s.leading+2*s.secondNumerator-(s.secondNumerator-s.firstDirection)-
+      (2*s.terminalDenominator+s.finalSource)≤n∨
       2*s.secondNumerator+3*c-(2*s.terminalDenominator+s.finalSource)-kind.lowAllowance≤2*n))
   (pay:let j:=(s.secondNumerator-s.secondDenominator)/32
        2229*(j-j%2+2*(s.secondDenominator/32))-200*((s.finalSource+u)%8)≤d)
-  (near:u=0 → 0<n → 0<s.secondNumerator → (n+s.finalSource)%8≤1 ∧
+  (near:u=0 → 0<n → 0<s.secondNumerator → (n+s.finalSource)%8≤1∧
     (let j:=(s.secondNumerator-s.secondDenominator)/32
      let t:=(n+s.finalSource)/8
      2229*(j-j%2+2*(s.secondDenominator/32))+800*(t-t%2)-200*s.finalSource≤d))
@@ -107,5 +106,4 @@ theorem flat_toll72 {kind:TerminalSiteKind} {s:TerminalPointNumbers} {db dp dt b
    ck (by clear * - so;omega) cr (.inr raw.three) mid ne pay near cuts
  clear * - p
  omega
-
 end ProximityPrize.SubmissionBinaryLower.T60

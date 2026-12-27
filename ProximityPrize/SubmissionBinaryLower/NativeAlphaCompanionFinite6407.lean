@@ -37,17 +37,17 @@ theorem native_alpha_nonzero_phi_signed_bounds6430 {D:KerD45Data} {s:KerD45Syzyg
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
   (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<520856)
   (cap: ∀ i,D.k i≤3)
-  (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+  (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0):
   let k:=spatialDegree (nativeDeterminantValue p q r)
   let u:=spatialDegree (nativeShiftedQuotient s q r)
   let pole:ℤ:=A.secondPhiPoleDegree B
   let l:ℤ:=(D.n0+D.n1:ℕ)
   let n₃:ℤ:=D.n3
-  (A.P≠0 → -2*u+2*pole≤4*k+spatialDegree A.P+spatialDegree B.next+14*l-16*n₃) ∧
+  (A.P≠0 → -2*u+2*pole≤4*k+spatialDegree A.P+spatialDegree B.next+14*l-16*n₃)∧
   (let z:ℤ:=(B6407ScaledShearPullback.denominator (D.gj 2)).natDegree;
    -u+2*pole+spatialDegree A.layer.next-2*spatialDegree B.next ≤
-    3*k+10*l-12*n₃+((D.gj 2).natDegree:ℤ)-z) ∧
+    3*k+10*l-12*n₃+((D.gj 2).natDegree:ℤ)-z)∧
   (A.P=0 →
    let z:ℤ:=(B6407ScaledShearPullback.denominator (D.gj 2)).natDegree;
    -3*u+18*pole+max (4*(D.n1:ℤ)) ((D.n1:ℤ)+3*z) ≤

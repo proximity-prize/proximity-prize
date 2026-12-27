@@ -3,8 +3,6 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionWitness6430
 set_option linter.all false
 set_option Elab.async false
 section ProofsMarkAt71
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open AlphaTerminalLog6430
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
@@ -24,7 +22,7 @@ variable {A:NativeAlphaData s p q R T}
 variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
 open B6401KerDOrders in
 private theorem odd71 (D:KerD45Data) (x:K):
-  (D.f0.map (evalRingHom x)).coeff 3=(D.gj 1).derivative.eval x ∧
+  (D.f0.map (evalRingHom x)).coeff 3=(D.gj 1).derivative.eval x∧
   (D.f0.map (evalRingHom x)).coeff 5=(D.gj 2).derivative.eval x:=by
  have a3:D.f0.coeff 3=(D.gj 1).derivative:=(D.f0_coeff_odd 1).trans (B6407ExteriorNative.gj_derivative D 1).symm
  have a5:D.f0.coeff 5=(D.gj 2).derivative:=(D.f0_coeff_odd 2).trans (B6407ExteriorNative.gj_derivative D 2).symm
@@ -55,7 +53,6 @@ theorem markSum71 (S:Finset L):
  rw[eq] at le
  change _ ≤ ((narrowOne71 D).card:ℚ)
  exact_mod_cast le
-
 private theorem mid71 {n:TerminalPointNumbers} (p:TerminalPointRows .one n)
  (hk:n.determinantRoot=6)
  (hr:2*n.terminalDenominator+n.finalSource=7)
@@ -76,8 +73,8 @@ private theorem mid71 {n:TerminalPointNumbers} (p:TerminalPointRows .one n)
  unfold TerminalPointNumbers.middlePayment at fee
  unfold TerminalPointNumbers.halfPole at low pol fee
  simp only [TerminalSiteKind.lowAllowance] at shift low pol fee
- have j:n.wronskianOrder=7 ∧ n.effectivePole=12 ∨
-      7≤n.wronskianOrder ∧ 12≤n.effectivePole ∧ n.effectivePole=n.wronskianOrder+5:=by
+ have j:n.wronskianOrder=7∧n.effectivePole=12∨
+      7≤n.wronskianOrder∧12≤n.effectivePole∧n.effectivePole=n.wronskianOrder+5:=by
   have:=p.effective_pole_nonneg
   omega
  by_contra! mid
@@ -96,9 +93,9 @@ theorem mark_at71 (data:A.TerminalData B r) (input:NativeInputs A r) (x:L)
   (hw:ord x (ext (planeMap (A.secondG B)))-ord x (ext R)=13)
   (hg:ord x (ext (planeMap (A.secondG B)))=8)
   (ha:ord x (ext (planeMap (D.gj 2)))=4):1≤mark71 D x:=by
- have z:x∈orderOneSites D:=by by_contra hn; simp [orderOneCredit,hn] at hb
+ have z:x∈orderOneSites D:=by by_contra hn;simp [orderOneCredit,hn] at hb
  obtain ⟨i,hi,ix⟩:=Finset.mem_map.mp z
- have one:= (Finset.mem_filter.mp hi).2
+ have one:=(Finset.mem_filter.mp hi).2
  have atNode:x=(algebraMap K L) (BinaryIRSProfile.domain i):=ix.symm
  have site:TerminalSiteAt D x .one:=.one i atNode one
  obtain ⟨m,pr⟩:=data.point_rows input.p0 input.bn input.qn input.p2 input.q2 input.r2
@@ -135,10 +132,7 @@ theorem mark_at71 (data:A.TerminalData B r) (input:NativeInputs A r) (x:L)
 end
 end ProximityPrize.SubmissionBinaryLower.T60
 end ProofsMarkAt71
-
 section ProofsOuterAt72
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open AlphaTerminalLog6430
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
@@ -159,7 +153,7 @@ variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
 local notation "jK" => (algebraMap K L)
 local notation (priority:=high) "X" => Polynomial.X
 private theorem simple72 (x:L) (a:L[X]) (an:a≠0) (m:a.rootMultiplicity x=1):
- a.eval x=0 ∧ a.derivative.eval x≠0:=by
+ a.eval x=0∧a.derivative.eval x≠0:=by
  have h:a.eval x=0:=(rootMultiplicity_pos an).mp (by omega)
  refine ⟨h,?_⟩
  obtain ⟨u,hu⟩:=(dvd_iff_isRoot.mpr h : X-C x∣a)
@@ -170,7 +164,6 @@ private theorem simple72 (x:L) (a:L[X]) (an:a≠0) (m:a.rootMultiplicity x=1):
  have tw:2≤a.rootMultiplicity x:=(le_rootMultiplicity_iff an).mpr
   ⟨v,by rw[hu,hv,sq,mul_assoc]⟩
  omega
-
 private theorem forced72 (x:L) (a b p:K[X]) (ha:(a.map jK).eval x=0)
  (hd:(a.map jK).derivative.eval x≠0)
  (eq:p^2=(a*b).derivative) (hp:(p.map jK).eval x=0):
@@ -179,7 +172,6 @@ private theorem forced72 (x:L) (a b p:K[X]) (ha:(a.map jK).eval x=0)
  rw[Polynomial.map_pow,←derivative_map,Polynomial.map_mul,derivative_mul,eval_pow,hp,zero_pow (by decide),
     eval_add,eval_mul,eval_mul,ha,zero_mul,add_zero] at h
  exact (mul_eq_zero.mp h.symm).resolve_left hd
-
 private theorem matrix72 {n:TerminalPointNumbers} (p:TerminalPointRows .exterior n)
  (hr:2*n.terminalDenominator+n.finalSource=6)
  (hg:n.secondNumerator=8):n.wronskianOrder=6:=by
@@ -192,16 +184,15 @@ private theorem matrix72 {n:TerminalPointNumbers} (p:TerminalPointRows .exterior
  have a:=p.cross_low
  have b:=p.cross_upper_first
  omega
-
 theorem outer_at72 (data:A.TerminalData B r) (input:NativeInputs A r) (x:L)
   (hk:ord x (ext A.terminalK)=7)
   (hr:2*ord x (ext (A.terminalD B))+ord x (ext (A.terminalY B))=6)
   (he:ord x (ext (A.terminalY B))=0)
   (hg:ord x (ext (planeMap (A.secondG B)))=8)
   (ha:ord x (ext (planeMap (D.gj 2)))=1):
-  (¬ ∃ i:BinaryIRSProfile.Index,x=jK (BinaryIRSProfile.domain i)) ∧
-  ((D.gj 2).map jK).eval x=0 ∧ ((D.gj 2).map jK).derivative.eval x≠0 ∧
-  ((D.gj 1).map jK).eval x=0 ∧ ((D.gj 0).map jK).eval x=0:=by
+  (¬ ∃ i:BinaryIRSProfile.Index,x=jK (BinaryIRSProfile.domain i))∧
+  ((D.gj 2).map jK).eval x=0∧((D.gj 2).map jK).derivative.eval x≠0∧
+  ((D.gj 1).map jK).eval x=0∧((D.gj 0).map jK).eval x=0:=by
  obtain ⟨kind,atSite⟩:=exists_terminalSiteAt D input.cap x
  obtain ⟨m,pr⟩:=data.point_rows input.p0 input.bn input.qn input.p2 input.q2 input.r2
   input.Tn input.norm input.width input.cap input.primitive x atSite
@@ -252,7 +243,6 @@ theorem outSum72 (S:Finset L):
  have le:=Finset.card_le_card sub
  change _≤((Outer72.spots D).card:ℚ)
  exact_mod_cast le
-
 theorem out_at72 (data:A.TerminalData B r) (input:NativeInputs A r) (x:L)
   (hk:ord x (ext A.terminalK)=7)
   (hr:2*ord x (ext (A.terminalD B))+ord x (ext (A.terminalY B))=6)

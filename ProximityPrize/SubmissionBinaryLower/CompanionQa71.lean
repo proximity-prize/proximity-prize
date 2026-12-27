@@ -2,8 +2,6 @@ import ProximityPrize.SubmissionBinaryLower.CpBoost62
 set_option linter.all false
 set_option Elab.async false
 section ProofsCompanionQa71
-set_option linter.all false
-set_option Elab.async false
 set_option autoImplicit false
 set_option linter.unusedVariables false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60
@@ -76,7 +74,6 @@ private theorem tree71qa {k l s a d o z i b yy R H T v w g e m π₀ xr yr uu zz
     ·rcases plusaug24 with plusaug24|plusaug24;rcases plusqhero28 with plusqhero28|plusqhero28;linarith only[b9,bad62,c6,d1,d6,f,f8,h,h1,old62,plusaug24,plusaug30,plusqhero28,plusv1,q,score62,vb65,x];rcases B with B|B;linarith only[B,P,a4,b1,bad62,d1,d6,h,h2,old62,plusaug24,plusaug30,plusqhero28,plusv1,q,score62,u,x];rcases e1 with e1|e1;rcases plusaug42 with plusaug42|plusaug42;rcases E with E|E;linarith only[E,a2,a9,bad62,c6,d1,d6,e1,f,f0,j,old62,plusaug24,plusaug30,plusaug42,plusv1,q,u,vb65,x];linarith only[D,E,F,P,a4,a9,b1,bad62,c6,d1,e1,f,f0,j,plusaug24,plusaug30,plusaug42,plusqhero28,plusv1,q,u,vb65];rcases K with K|K|K;linarith only[B,K,P,a4,b1,bad62,c2,d6,e1,f,h,plusaug24,plusaug30,plusqhero28,plusv1,u,vb65,x];linarith only[K,P,c2,e1,plusqhero28,u];rcases plusqhero29 with plusqhero29|plusqhero29;linarith only[K,b9,bad62,d6,f,f8,h,h2,old62,plusaug24,plusaug30,plusaug42,plusqhero29,plusv1,q,score62,vb65];rcases a7 with a7|a7;linarith only[F,K,P,a7,b1,b6,bad62,d6,f,j,plusaug24,plusaug30,plusqhero29,plusv1,q,u,vb65,x];rcases plusred with plusred|plusred;linarith only[P,plusaug42,plusred,q];rcases plusqrr with plusqrr|plusqrr;linarith only[F,K,a7,bad62,c2,d3,e1,f,j,old62,plusaug30,plusqhero29,plusqrr,plusred,plusv1,vb65,x];rcases rowX63 with rowX63|rowX63;linarith only[K,rowX63,a7,a9,bad62,c2,c6,d1,d6,e1,f,f0,j,old62,plusaug24,plusaug30,plusqhero29,plusred,plusv1];rcases plusqhero30 with plusqhero30|plusqhero30;linarith only[F,K,rowX63,b9,bad62,d3,f,f8,old62,plusaug30,plusaug42,plusqhero30,plusv1,q,u,vb65,x];linarith only[I,a7,a9,bad62,c2,c6,d1,d6,e1,f,j,plusaug24,plusaug30,plusqhero30,plusqrr,plusred,plusv1,u,vb65,x];linarith only[P,c2,e1,plusqhero28];rcases B with B|B;rcases A with A|A;linarith only[A,B,P,a0,a4,b1,bad62,d1,d6,f,h,h2,old62,plusaug30,plusv1,q,score62,x];linarith only[A,B,M,P,a4,b1,b9,bad62,d1,f8,old62,plusaug24,plusaug30,plusv1,q,score62,u,vb65,x];rcases K with K|K|K;linarith only[B,K,P,a0,a4,b1,bad62,d6,f,h,h2,plusaug30,plusv1,q,score62,u,vb65,x];linarith only[B,F,K,P,a0,a9,b9,bad62,f,f0,f8,h,old62,plusaug30,plusv1,q,u,vb65,x];rcases a7 with a7|a7;linarith only[B,F,K,P,a0,a7,b1,b6,bad62,d6,f,j,plusaug30,plusv1,q,u,vb65,x];rcases A with A|A;linarith only[A,K,a0,a7,a9,bad62,c2,d6,f,f0,h,h2,j,old62,plusaug30,plusv1,q,score62,x];rcases plusqhero28 with plusqhero28|plusqhero28;linarith only[A,F,K,b9,bad62,f,f8,h1,old62,plusaug24,plusaug30,plusqhero28,plusv1,q,u,vb65,x];rcases e1 with e1|e1;rcases plusred with plusred|plusred;rcases plusqrr with plusqrr|plusqrr;linarith only[F,K,P,a7,bad62,e1,f,j,old62,plusaug24,plusaug30,plusqhero28,plusqrr,plusred,plusv1,q,vb65,x];linarith only[B,I,P,a7,a9,bad62,c6,d1,d6,e1,f,j,plusaug24,plusaug30,plusqrr,plusred,plusv1,q,u,vb65,x];rcases rowX63 with rowX63|rowX63;rcases plusaug42 with plusaug42|plusaug42;linarith only[rowX63,a0,a7,a9,bad62,c6,d1,d6,e1,f,f0,j,plusaug30,plusaug42,plusqhero28,plusred,plusv1,u,x];rcases plusqhero29 with plusqhero29|plusqhero29;linarith only[A,F,K,b9,bad62,f,f8,old62,plusaug24,plusaug30,plusaug42,plusqhero29,plusv1,q,u,vb65,x];rcases plusqrr with plusqrr|plusqrr;linarith only[rowX63,a7,c2,e1,j,plusqhero29,plusqrr,plusred];linarith only[I,K,rowX63,a0,a7,a9,bad62,c2,c6,d1,d6,e1,f,j,old62,plusaug30,plusqhero29,plusqrr,plusred,plusv1];rcases plusaug42 with plusaug42|plusaug42;linarith only[F,rowX63,a7,bad62,c6,d1,e1,f,j,plusaug24,plusaug30,plusaug42,plusv1,q,u,vb65,x];rcases plusqhero30 with plusqhero30|plusqhero30;linarith only[F,K,rowX63,b9,bad62,f,f8,old62,plusaug24,plusaug30,plusaug42,plusqhero30,plusv1,q,u,vb65,x];rcases plusqrr with plusqrr|plusqrr;linarith only[F,K,a7,bad62,c2,e1,f,j,old62,plusaug24,plusaug30,plusqhero30,plusqrr,plusred,plusv1,vb65,x];linarith only[F,I,K,a0,a7,a9,bad62,c2,d6,f,j,plusaug30,plusqhero30,plusqrr,plusred,plusv1,u,vb65,x];linarith only[P,c2,e1,plusqhero28]
    ·rcases plusqrr with plusqrr|plusqrr;rcases A with A|A;rcases E with E|E;rcases plusboost62 with plusboost62|plusboost62|plusboost62|plusboost62;linarith only[plusaug29,plusboost62];linarith only[E,a0,a2,a9,bad62,c2,d1,d6,f,f0,h2,j,old62,plusaug30,plusboost62,plusqrr,plusv1,q,score62,x];linarith only[A,a0,h,plusaug26,plusboost62];linarith only[A,E,a0,a2,a9,bad62,c2,d1,d6,f,h2,j,plusaug29,plusaug30,plusboost62,plusqrr,plusv1,q,score62,x];rcases plusboost62 with plusboost62|plusboost62|plusboost62|plusboost62;linarith only[plusaug29,plusboost62];linarith only[D,E,P,a0,a9,bad62,c2,d1,d6,f,f0,h,h2,j,old62,plusaug30,plusboost62,plusv1,q,score62];linarith only[A,a0,h,plusaug26,plusboost62];linarith only[D,E,P,a0,a9,bad62,c2,d1,d6,f,h,h0,h2,j,plusaug29,plusaug30,plusboost62,plusv1,q,score62];rcases plusqhero28 with plusqhero28|plusqhero28;linarith only[A,a0,b9,bad62,d1,d6,f,f8,h2,old62,plusaug29,plusaug30,plusqhero28,plusqrr,plusv1,q,score62,x];rcases E with E|E;rcases plusaug42 with plusaug42|plusaug42;linarith only[A,E,F,a2,a9,bad62,d1,f,f0,h2,j,old62,plusaug29,plusaug30,plusaug42,plusqhero28,plusqrr,plusv1,score62,u];rcases K with K|K|K;linarith only[A,E,K,P,a2,bad62,c2,d6,f,h0,h2,j,plusaug29,plusaug30,plusqhero28,plusv1,q,r,score62,u];linarith only[A,F,K,P,b9,bad62,f,f8,h,h2,plusaug29,plusaug30,plusaug42,plusqhero28,plusv1,q,score62,u,x];rcases a7 with a7|a7;linarith only[A,E,F,K,P,a0,a2,a7,b6,bad62,f,h2,j,plusaug29,plusaug30,plusaug42,plusv1,q,score62,u,x];linarith only[A,E,F,K,a2,a7,bad62,c2,d1,f,h2,j,old62,plusaug29,plusaug30,plusqrr,plusv1,q,score62];linarith only[A,D,E,P,a0,bad62,c2,d1,f,h0,h2,j,old62,plusaug29,plusaug30,plusv1,q,r,score62,u];rcases a7 with a7|a7;rcases A with A|A;rcases b1 with b1|b1;rcases plusaug42 with plusaug42|plusaug42;rcases E with E|E;linarith only[A,E,a0,a2,a7,b6,bad62,d1,d6,f,f0,h0,h2,j,old62,plusaug29,plusaug30,plusaug42,plusv1,q,score62,x];linarith only[A,D,E,a0,a4,a9,b1,bad62,d1,d6,f,f0,h2,j,old62,plusaug29,plusaug30,plusaug42,plusv1,q,score62];rcases K with K|K|K;linarith only[K,P,a0,a4,b1,b9,bad62,d6,h,h0,h2,old62,plusaug29,plusaug30,plusaug42,plusv1,q,r,score62,u];linarith only[K,P,a0,a4,b1,b9,bad62,d6,f8,h,h0,h2,old62,plusaug29,plusaug30,plusaug42,plusv1,q,r,score62,u];rcases E with E|E;linarith only[A,E,K,P,a0,a2,a7,b6,bad62,f,h,h2,j,plusaug29,plusaug30,plusaug42,plusv1,q,score62,u,x];linarith only[A,D,E,K,P,a0,a7,b6,bad62,f,h,h2,j,plusaug29,plusaug30,plusaug42,plusv1,q,score62,u];rcases plusboost62 with plusboost62|plusboost62|plusboost62|plusboost62;linarith only[plusaug29,plusboost62];linarith only[P,a0,a7,b1,b6,bad62,c2,d1,d6,f,h,h2,j,old62,plusaug30,plusboost62,plusv1,q,score62,x];linarith only[A,a0,h,plusaug26,plusboost62];linarith only[A,P,a0,a7,a9,b1,b6,bad62,c2,d1,d6,f,h2,j,plusaug29,plusaug30,plusboost62,plusv1,q,score62,x];rcases plusqhero28 with plusqhero28|plusqhero28;linarith only[A,a0,b9,bad62,c6,d1,d6,f,f8,h1,old62,plusaug29,plusaug30,plusqhero28,plusv1,q,score62,x];rcases E with E|E;rcases K with K|K|K;linarith only[A,E,K,P,a2,bad62,c2,d6,f,h0,h2,j,plusaug29,plusaug30,plusqhero28,plusv1,q,r,score62,u];linarith only[A,F,K,P,a7,b6,bad62,f,f8,h,h2,plusaug29,plusaug30,plusqhero28,plusv1,q,score62,u,x];linarith only[E,F,I,K,P,a0,a2,a7,a9,b6,bad62,f,h2,j,plusaug29,plusaug30,plusqhero28,plusqrr,plusv1,q,score62,u,x];linarith only[A,D,E,P,a0,bad62,c2,d1,f,h0,h2,j,old62,plusaug29,plusaug30,plusv1,q,r,score62,u];rcases plusaug42 with plusaug42|plusaug42;linarith only[I,a0,a7,a9,bad62,d1,d6,f,f0,h2,j,old62,plusaug29,plusaug30,plusaug42,plusqrr,plusv1,q,score62,x];rcases K with K|K|K;linarith only[K,P,a0,a7,bad62,c2,d6,f,h,h0,h2,j,old62,plusaug29,plusaug30,plusv1,q,r,score62,x];linarith only[K,P,a0,b9,bad62,d6,f,f8,h,h0,h2,old62,plusaug29,plusaug30,plusaug42,plusv1,q,r,score62,u];rcases plusqhero29 with plusqhero29|plusqhero29;linarith only[K,a0,b9,bad62,f,f8,h,h2,old62,plusaug29,plusaug30,plusaug42,plusqhero29,plusv1,q,score62,u,x];rcases plusintA with plusintA|plusintA;linarith only[I,K,a7,a9,bad62,c2,d3,f,h2,j,plusaug29,plusaug30,plusintA,plusqrr,plusv1,q,score62,u,x];rcases e1 with e1|e1;rcases rowX63 with rowX63|rowX63;rcases plusred with plusred|plusred;linarith only[I,P,rowX63,a0,a7,a9,e1,j,plusaug26,plusintA,plusqhero29,plusqrr,plusred];linarith only[I,rowX63,a0,a7,a9,c2,e1,j,plusaug26,plusintA,plusqhero29,plusqrr,plusred];linarith only[F,I,K,rowX63,a7,a9,bad62,c2,f,j,old62,plusaug29,plusaug30,plusintA,plusqrr,plusv1,q,u,x];linarith only[P,c2,e1,plusqhero29]
   ·rcases plusaug30 with plusaug30|plusaug30;rcases e1 with e1|e1;rcases plusred with plusred|plusred;rcases A with A|A;linarith only[A,a0,f0,h0,plusred];rcases E with E|E;rcases plusaug24 with plusaug24|plusaug24;linarith only[E,M,P,a2,a9,bad62,c2,c6,d1,d6,e1,f,f0,j,old62,plusaug24,plusaug30,plusv1,u,vb65,x];rcases B with B|B;rcases b1 with b1|b1;linarith only[A,B,E,M,P,a2,a4,b1,b9,bad62,c2,d1,old62,plusaug24,plusaug30,plusv1,score62,u,vb65,x];linarith only[A,B,M,P,a4,b1,b9,bad62,c2,d1,f8,old62,plusaug24,plusaug30,plusv1,score62,u,vb65,x];rcases plusqrr with plusqrr|plusqrr;linarith only[A,B,E,M,P,a0,a2,bad62,c2,c6,d1,e1,f,j,old62,plusaug30,plusqrr,plusv1,u,vb65];linarith only[B,E,I,P,a2,a9,bad62,c2,c6,d1,d6,e1,f,j,plusaug24,plusaug30,plusqrr,plusred,plusv1,u,vb65];linarith only[A,D,E,F,M,P,bad62,c2,d1,f,h0,h2,j,old62,plusaug30,plusv1,r,score62,u,vb65];linarith only[M,P,c2,plusred];rcases plusqhero30 with plusqhero30|plusqhero30;linarith only[M,P,a0,b9,bad62,c2,c6,d1,d6,f,f0,f8,h0,old62,plusaug30,plusqhero30,plusv1,r,vb65,x];linarith only[M,a0,b9,bad62,c2,c6,d1,d6,e1,f,f0,f8,h0,old62,plusaug30,plusqhero30,plusv1,r,vb65,x];rcases plusred with plusred|plusred;rcases A with A|A;linarith only[A,a0,f0,h0,plusred];rcases E with E|E;linarith only[A,E,M,P,a2,a9,bad62,c2,d1,d6,f,f0,h2,j,old62,plusaug29,plusaug30,plusv1,score62,u,x];linarith only[A,D,E,F,M,P,bad62,c2,d1,f,h0,h2,j,old62,plusaug29,plusaug30,plusv1,r,score62,u];linarith only[M,P,c2,plusred]
-
 variable {o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w fee:ℤ}
 set_option maxHeartbeats 7000000 in
 theorem r71qa (r:Cell .qa o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w) (pr:Prior .qa k l s a d o i b yy P R H T v):
@@ -140,7 +137,7 @@ theorem r71qa (r:Cell .qa o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  ·clear * - r34;omega
  ·clear * - r5;omega
  ·clear * - r5;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - r9;omega
  ·clear * - r10 r8;omega
  ·clear * - r11;omega
@@ -164,23 +161,23 @@ theorem r71qa (r:Cell .qa o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  ·clear * - la;omega
  ·clear * - nb;omega
  ·clear * - previous;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - nd;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - r32;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - old62;omega
  ·clear * - score62;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - r0;omega
  ·clear * - r3 r0;omega
  ·clear * - r3 r0;omega
  ·clear * - r32 r30 r18 na;omega
  ·clear * - r33 r0 r3 r5 r11;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - op;omega
  ·clear * - op;omega
  ·clear * - op;omega
@@ -189,10 +186,7 @@ theorem r71qa (r:Cell .qa o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  ·clear * - op;omega
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60
 end ProofsCompanionQa71
-
 section ProofsCompanionQb71
-set_option linter.all false
-set_option Elab.async false
 set_option autoImplicit false
 set_option linter.unusedVariables false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60
@@ -283,7 +277,6 @@ private theorem tree71qb {k l s a d o z i b yy R H T v g e m π₀ xr yr uu zz r
       ·rcases plusaug96 with plusaug96|plusaug96
        ·rcases c6 with c6|c6;rcases plusaug2 with plusaug2|plusaug2|plusaug2;linarith only[b1,plusaug2,plusaug30];linarith only[P,c6,plusaug2,plusaug26,u];rcases pluscut7 with pluscut7|pluscut7;rcases c7 with c7|c7;rcases n with n|n|n;linarith only[J,bad62,e1,n,old62,plusaug30,plusde,y];linarith only[a6,b9,c6,n,plusaug26,plusde,r];rcases b3 with b3|b3;linarith only[K,b3,c7,e5,n,pluscut7,t];linarith only[G,K,W,a5,b3,b9,c7,d0,d9,e5,n,plusaug14,pluscut7,r,t,u];rcases plusadv12 with plusadv12|plusadv12|plusadv12|plusadv12;linarith only[a6,b9,c6,d4,plusadv12,plusaug26,plusde,r,u];linarith only[a6,b9,c6,plusadv12,plusaug26,plusde,r];linarith only[D,a5,a8,b9,bad62,c6,c7,d2,d4,e5,plusadv12,plusaug29,plusaug30,plusde,r,u,y];rcases n with n|n|n;linarith only[J,b1,bad62,d6,n,old62,plusadv12,plusaug30,plusde,y];linarith only[A,E,I,K,P,W,a6,b1,b9,bad62,c6,c7,h,n,plusadv12,plusaug29,plusde,r,t];linarith only[E,b1,n,plusadv12];linarith only[D,V,a5,a6,a8,b9,bad62,c6,d2,d5,plusaug2,plusaug29,plusaug30,plusaug96,pluscut7,plusde,u,w,y];rcases plusaug84 with plusaug84|plusaug84;rcases c7 with c7|c7;linarith only[G,K,P,Q,a5,a8,bad62,c6,c7,d0,d2,j,plusaug29,plusaug30,plusaug84,pluscut13,t];linarith only[A,D,P,Q,W,a5,a8,b2,bad62,c6,c7,d2,e5,plusaug29,plusaug30,plusaug84,plusde,y];rcases n with n|n|n;linarith only[J,bad62,e1,n,old62,plusaug30,plusde,y];linarith only[A,D,J,K,P,W,a5,a8,b9,bad62,d0,d2,n,plusaug29,plusaug30,plusaug84,pluscut13,plusde,r,w];rcases pluscut7 with pluscut7|pluscut7;rcases b3 with b3|b3;rcases c7 with c7|c7;linarith only[K,b3,c7,e5,n,pluscut7,t];rcases c2 with c2|c2|c2;linarith only[D,J,K,P,Q,W,b3,b8,bad62,c2,d5,d8,n,plusaug29,plusaug30,plusaug84,pluscut7,plusde,t];linarith only[D,J,a5,a8,b1,b3,bad62,c2,c6,c7,d2,d5,d8,e1,e5,n,plusaug29,plusaug30,plusde,y];linarith only[D,K,W,a5,a8,b2,b3,bad62,c2,c6,c7,d2,d5,d8,e1,n,plusaug29,plusaug30,pluscut7,plusde,u];linarith only[A,D,K,W,a5,b3,bad62,c6,d0,d2,d9,e1,e5,n,plusaug29,plusaug30,plusaug84,pluscut7,plusde,t,u];rcases plusaug2 with plusaug2|plusaug2|plusaug2;linarith only[b1,plusaug2,plusaug30];rcases plusintD2 with plusintD2|plusintD2;rcases c2 with c2|c2|c2;linarith only[D,V,W,a5,a8,bad62,c2,d2,d5,d8,e1,plusaug2,plusaug29,plusaug30,plusaug84,pluscut7,plusde,plusintD2,w,y];linarith only[D,V,a5,b1,b2,bad62,c2,d2,d5,d8,e1,plusaug2,plusaug29,plusaug30,plusaug84,plusaug96,pluscut7,plusde,plusintD2,u,w,y];linarith only[D,V,W,a5,a8,b2,bad62,c2,d2,d5,d8,e1,n,plusaug2,plusaug29,plusaug30,pluscut7,plusde,u,w,y];linarith only[A,D,J,Q,V,a3,a5,bad62,d2,d5,e1,plusaug29,plusaug30,plusaug96,pluscut7,plusde,plusintD2,w,y];linarith only[A,D,V,a5,bad62,c6,d2,d5,e1,plusaug2,plusaug29,plusaug30,plusaug84,plusaug96,pluscut7,plusde,u,w,y]
        ·rcases c6 with c6|c6;rcases plusaug2 with plusaug2|plusaug2|plusaug2;linarith only[b1,plusaug2,plusaug30];linarith only[P,c6,plusaug2,plusaug26,u];rcases plusaug84 with plusaug84|plusaug84;linarith only[A,D,P,a5,a8,b9,bad62,d2,plusaug14,plusaug2,plusaug29,plusaug30,plusaug84,plusaug96,plusde,w,y];rcases c2 with c2|c2|c2;linarith only[D,I,K,P,a5,a8,b9,bad62,c2,c6,d2,d6,d8,h,plusaug29,plusaug30,plusaug96,plusde,r,t,w];rcases plusparK2 with plusparK2|plusparK2;linarith only[A,D,P,a5,a8,b9,bad62,c6,d2,old62,plusaug29,plusaug30,plusaug96,plusde,plusparK2,w,y];rcases n with n|n|n;linarith only[J,bad62,e1,n,old62,plusaug30,plusde,y];linarith only[D,I,K,P,a5,a8,b1,b9,bad62,c2,c6,d2,d8,h,n,plusaug29,plusaug84,plusaug96,plusde,plusparK2,r,w];rcases plusadv12 with plusadv12|plusadv12|plusadv12|plusadv12;linarith only[D,a5,b9,bad62,c2,c6,d2,d4,d8,e1,plusadv12,plusaug29,plusaug30,plusaug96,plusde,plusparK2,r,u,w,y];linarith only[D,I,K,P,a5,a8,b1,b9,bad62,c2,c6,d2,d8,h,plusadv12,plusaug29,plusaug84,plusaug96,plusde,plusparK2,r,w];rcases pluscut7 with pluscut7|pluscut7;rcases b3 with b3|b3;linarith only[D,K,a5,a8,b3,b9,bad62,c2,c6,d2,d4,d5,d8,e5,plusadv12,plusaug29,plusaug30,pluscut7,plusde,t,u];linarith only[D,K,a5,a8,b2,b3,b9,bad62,c2,c6,d0,d2,d8,d9,e5,n,plusadv12,plusaug29,plusaug30,plusaug96,pluscut7,plusde,u];linarith only[D,V,a5,a8,b2,b9,bad62,c2,c6,d2,d4,d5,d8,plusadv12,plusaug29,plusaug30,pluscut7,plusde,u,w,y];linarith only[E,b1,n,plusadv12];rcases b3 with b3|b3;linarith only[D,a5,a8,b2,b3,b9,bad62,c2,d2,d5,d6,d8,e1,plusaug29,plusaug30,plusaug96,plusde,u,w,y];linarith only[D,a5,b2,b3,b9,bad62,c2,c6,d2,d6,d8,d9,e1,plusaug29,plusaug30,plusaug84,plusaug96,plusde,u,y];rcases plusaug0 with plusaug0|plusaug0|plusaug0;linarith only[b1,plusaug0,plusaug30];rcases n with n|n|n;linarith only[A,D,J,Q,a5,b2,bad62,d2,d6,e1,n,plusaug0,plusaug30,plusaug96,plusde,r,w,y];linarith only[A,D,J,P,a3,a5,a8,bad62,c6,d2,n,plusaug29,plusaug30,plusaug96,plusde,r,w,y];linarith only[A,D,J,Q,a5,b2,bad62,d2,e1,n,plusaug0,plusaug29,plusaug30,plusaug96,plusde,r,w,y];rcases plusparK2 with plusparK2|plusparK2;linarith only[A,D,P,a5,a8,b9,bad62,d2,d6,plusaug29,plusaug96,plusde,plusparK2,r,w,y];rcases b3 with b3|b3;rcases c2 with c2|c2|c2;linarith only[D,K,P,a5,a8,b3,b9,bad62,c2,d2,d5,d8,plusaug29,plusaug30,plusaug96,pluscut13,plusde,plusparK2,t];rcases n with n|n|n;linarith only[J,bad62,e1,n,old62,plusaug30,plusde,y];linarith only[D,K,P,a5,a8,b1,b3,b9,bad62,c2,d2,d5,d8,n,plusaug29,plusaug30,plusaug96,pluscut13,plusde,plusparK2,w];rcases pluscut7 with pluscut7|pluscut7;rcases c7 with c7|c7;linarith only[K,b3,c7,e5,n,pluscut7,t];linarith only[D,J,a5,b1,b3,bad62,c2,c6,c7,d2,d5,d8,e1,e5,n,plusaug0,plusaug29,plusaug30,plusde,y];linarith only[D,J,V,a5,b1,b2,bad62,c2,c6,d2,d5,d8,e1,n,plusaug0,plusaug29,plusaug30,pluscut7,plusde,w,y];linarith only[D,a5,b2,b3,bad62,c2,c6,d2,d5,d6,d8,e1,plusaug0,plusaug29,plusaug30,plusaug96,plusde,u,w,y];linarith only[A,D,a3,a5,b2,b3,bad62,c6,d2,d9,e1,plusaug0,plusaug29,plusaug30,plusaug96,plusde,r,y]
-
 variable {o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w fee:ℤ}
 set_option maxHeartbeats 7000000 in
 theorem r71qb (r:Cell .qb o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w) (pr:Prior .qb k l s a d o i b yy P R H T v):
@@ -351,8 +344,8 @@ theorem r71qb (r:Cell .qb o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  ·clear * - r35;omega
  ·clear * - r5;omega
  ·clear * - r5;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - r9;omega
  ·clear * - r10 r8;omega
  ·clear * - r11;omega
@@ -383,9 +376,9 @@ theorem r71qb (r:Cell .qb o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  ·clear * - nd;omega
  ·clear * - pa;omega
  ·clear * - ex ey je op we;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - old62;omega
  ·clear * - r26 r32 r0 r11;omega
  ·clear * - r29 r44 r18 r0;omega
@@ -399,7 +392,7 @@ theorem r71qb (r:Cell .qb o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  ·clear * - r32 r30 r18 na nb;omega
  ·clear * - r32 r30 r18 na nb;omega
  ·clear * - r47;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - r40;omega
  ·clear * - r32;omega
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60

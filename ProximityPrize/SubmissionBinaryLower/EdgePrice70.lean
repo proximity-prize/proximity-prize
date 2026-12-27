@@ -10,25 +10,17 @@ open ProximityPrize.SubmissionBinaryLower.FQ
 def radix73 (_n : Nat) : Int := 127314748520905380391777855525586135065716774604121015664758778084648831235208544136462336
 
 noncomputable def okay73 (n : Nat) (c : C) : Bool :=
-  @C.casesOn (fun _ => Bool) c (fun rs ws =>
-    fin (radix73 n) (run (geoList (radix73 n) n (radix73 n)) rs ws))
+  okCEnv (radix73 n) (geoList (radix73 n) n (radix73 n)) c
 
 noncomputable def allOkay73 (n : Nat) (cs : List C) : Bool :=
-  @List.rec C (fun _ => Bool) true (fun c _ ih => okay73 n c && ih) cs
+  allOkEnv (radix73 n) (geoList (radix73 n) n (radix73 n)) cs
 
-theorem okayDefault73 (n : Nat) : okay73 n dflt = true := by
-  show fin (radix73 n) (run (geoList (radix73 n) n (radix73 n)) [.le (.k 1) (.k 0)] [1]) = true
-  generalize geoList (radix73 n) n (radix73 n) = l
-  rfl
+theorem okayDefault73 (n : Nat) : okay73 n dflt = true :=
+  okCEnv_dflt (radix73 n) (geoList (radix73 n) n (radix73 n)) (by unfold radix73; decide)
 
-theorem okayAt73 (n : Nat) : ∀ (cs : List C) (i : Nat), allOkay73 n cs = true → okay73 n (getC cs i) = true
-  | [], _, _ => okayDefault73 n
-  | c :: cs, i, h => by
-    have h' : (okay73 n c && allOkay73 n cs) = true := h
-    rw [Bool.and_eq_true] at h'
-    cases i with
-    | zero => exact h'.1
-    | succ j => exact okayAt73 n cs j h'.2
+theorem okayAt73 (n : Nat) (cs : List C) (i : Nat) (h : allOkay73 n cs = true) :
+    okay73 n (getC cs i) = true :=
+  okCEnv_getC (radix73 n) (geoList (radix73 n) n (radix73 n)) (by unfold radix73; decide) cs i h
 
 theorem refuteStep73 (env : List Int) (n : Nat) (B : Int) (rs : List R) (ws : List Int)
     (hs : All env rs) (hlen : env.length = n)

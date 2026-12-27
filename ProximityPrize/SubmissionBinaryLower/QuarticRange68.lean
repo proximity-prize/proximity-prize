@@ -12,7 +12,6 @@ variable {F:Type} [Field F] [CharP F 2] (η:BF64 →+* F)
 local notation "Low" => (linear η low5)
 local notation "High" => (linear η high5)
 local notation "Whole" => (linear η row21)
-
 private theorem small (w:List BF64) {p:F[X]} (hp:p.natDegree<64):
  readVec η 6 w p=0:=by
  rw[←read_zero η 6 w]
@@ -21,7 +20,6 @@ private theorem small (w:List BF64) {p:F[X]} (hp:p.natDegree<64):
  rw[coeff_zero]
  apply coeff_eq_zero_of_natDegree_lt
  exact hp.trans_le (show (2:ℕ)^6≤2^j from Nat.pow_le_pow_right (by decide) hj)
-
 private theorem silent (w:List BF64) (hw:w.length=8) (p:F[X]) (n:ℕ) (hn:14≤n):
  readVec η 6 w (p^(2^n))=0:=by
  rw[←read_zero η 6 w]
@@ -30,13 +28,11 @@ private theorem silent (w:List BF64) (hw:w.length=8) (p:F[X]) (n:ℕ) (hn:14≤n
  rw[coeff_zero]
  exact pure_coeff p n _ (Nat.not_dvd_of_pos_of_lt (by positivity)
    (Nat.pow_lt_pow_right (by decide : 1 < (2:ℕ)) (by omega)))
-
 private theorem late (w:List BF64) (hw:w.length=8) {p Q:F[X]}
  (eq:Q=Low+p^128) (n:ℕ) (hn:7≤n):
  readVec η 6 w (Q^(2^n))=η (dot 6 w (shift n low5)):=by
  rw[eq,add_pow_char_pow _ _ 2 n,read_add,linear_shift,read_linear,
    ←pow_mul,show 128*2^n=2^(7+n) by rw[pow_add];rfl,silent η w hw p _ (by omega),add_zero]
-
 private theorem measure (w:List BF64) (hw:w.length=8) {p Q:F[X]} {d c a:F}
  (eq:Q=Low+p^128)
  (rel:Q=Whole+C (d^128)*Q^128+C (c^128)*Q^256+C (a^128)*Q^512) (j:ℕ):
@@ -52,61 +48,59 @@ private theorem measure (w:List BF64) (hw:w.length=8) {p Q:F[X]} {d c a:F}
    show 256*2^j=2^(8+j) by rw[pow_add];rfl,
    show 512*2^j=2^(9+j) by rw[pow_add];rfl,
    late η w hw eq _ (by omega),late η w hw eq _ (by omega),late η w hw eq _ (by omega)]
-
-private def low5step1:List BF64:=[0,elt 9158326827523393227,elt 6482736654892209697,elt 15876300802673912100,elt 13381561737605908189,elt 16992344487832168176,elt 9497451841950448962,elt 13830569347276752923]
+private def low5step1:List BF64:=[0,elt 0x7f18e9ba0b7646cb,elt 0x59f74ea3ff411621,elt 0xdc53f376baa0a924,elt 0xb9b4db8075f586dd,elt 0xebd0ef484a4da6f0,elt 0x83cdba216ed5fd42,elt 0xbff00d8b39d6481b]
 private theorem nextlow5step1 : B6444Field.sq low5=low5step1:=by decide +kernel
 private theorem checklow5step1 : shift 1 low5=low5step1:=by
  rw[shift,shift,nextlow5step1]
-private def low5step2:List BF64:=[0,0,elt 13853645106257191410,elt 17908870440224204909,elt 2969542794763813517,elt 11875116620339056907,elt 789391445589156737,elt 15286385353061923909,elt 13060815038639359912]
+private def low5step2:List BF64:=[0,0,elt 0xc04208d30ac9e1f2,elt 0xf88916c7b60ea86d,elt 0x2935ef704337c28d,elt 0xa4cce3a62da5910b,elt 0xaf47b565f12e381,elt 0xd424267ce4fd7c45,elt 0xb5415614172dc7a8]
 private theorem nextlow5step2 : B6444Field.sq low5step1=low5step2:=by decide +kernel
 private theorem checklow5step2 : shift 2 low5=low5step2:=by
  rw[shift,checklow5step1,nextlow5step2]
-private def low5step3:List BF64:=[0,0,0,elt 8090118790907838002,elt 4959244458758202839,elt 8853641157121574737,elt 12242529151800618435,elt 1728827783438920413,elt 4512669367666593824,elt 13240499667915595434]
+private def low5step3:List BF64:=[0,0,0,elt 0x7045e02d52c63e32,elt 0x44d2c68f5e9b65d7,elt 0x7ade73b94b028751,elt 0xa9e633665d70adc3,elt 0x17fe07b595b3eadd,elt 0x3ea038e1788dd020,elt 0xb7bfb44bfac95eaa]
 private theorem nextlow5step3 : B6444Field.sq low5step2=low5step3:=by decide +kernel
 private theorem checklow5step3 : shift 3 low5=low5step3:=by
  rw[shift,checklow5step2,nextlow5step3]
-private def low5step4:List BF64:=[0,0,0,0,elt 15421980679815327348,elt 11593156244546491913,elt 15127147055285575873,elt 13514467798652784003,elt 6616145302695307258,elt 7303409578921105435,elt 16394756586811552425]
+private def low5step4:List BF64:=[0,0,0,0,elt 0xd605e1b819546e74,elt 0xa0e32a2e65cb9609,elt 0xd1ee6c198764a0c1,elt 0xbb8d08dc33278d83,elt 0x5bd145195585e7fa,elt 0x655aec5120c7181b,elt 0xe385e040a7e5f2a9]
 private theorem nextlow5step4 : B6444Field.sq low5step3=low5step4:=by decide +kernel
 private theorem checklow5step4 : shift 4 low5=low5step4:=by
  rw[shift,checklow5step3,nextlow5step4]
-private def low5step5:List BF64:=[0,0,0,0,0,elt 7754372533180802193,elt 13264873530831956743,elt 3101026369605225883,elt 13021247369752489007,elt 13592192480479955076,elt 15684627645196249669,elt 6369380413215208448]
+private def low5step5:List BF64:=[0,0,0,0,0,elt 0x6b9d10bc0849a491,elt 0xb8164c322bb86b07,elt 0x2b090f0d9f704d9b,elt 0xb4b4c37e46962c2f,elt 0xbca12b0be5be4884,elt 0xd9aafdbe1a31aa45,elt 0x586495bd4905f400]
 private theorem nextlow5step5 : B6444Field.sq low5step4=low5step5:=by decide +kernel
 private theorem checklow5step5 : shift 5 low5=low5step5:=by
  rw[shift,checklow5step4,nextlow5step5]
-private def low5step6:List BF64:=[0,0,0,0,0,0,elt 15776615452011589994,elt 13079965823420167971,elt 3162111720077805102,elt 12007431837923591187,elt 16458379890823481085,elt 7825478973355827276,elt 13655157781928194160]
+private def low5step6:List BF64:=[0,0,0,0,0,0,elt 0xdaf1cc2a5f16f16a,elt 0xb5855f9da3357723,elt 0x2be213db1756462e,elt 0xa6a2f7a37426c413,elt 0xe467e94f7af746fd,elt 0x6c99afaa4429a04c,elt 0xbd80dda78fbdb070]
 private theorem nextlow5step6 : B6444Field.sq low5step5=low5step6:=by decide +kernel
 private theorem checklow5step6 : shift 6 low5=low5step6:=by
  rw[shift,checklow5step5,nextlow5step6]
-private def low5step7:List BF64:=[0,0,0,0,0,0,0,elt 9006642936794939049,elt 17485441863809030196,elt 7756620742453914083,elt 13315640513145187624,elt 645572570188276247,elt 14656641305371851495,elt 17309731772907239581]
+private def low5step7:List BF64:=[0,0,0,0,0,0,0,elt 0x7cfe060822717ea9,elt 0xf2a8c4bbb914d834,elt 0x6ba50d780b6469e3,elt 0xb8caa87f56d1ad28,elt 0x8f588d50acee217,elt 0xcb66d99cef01bae7,elt 0xf0388556296db89d]
 private theorem nextlow5step7 : B6444Field.sq low5step6=low5step7:=by decide +kernel
 private theorem checklow5step7 : shift 7 low5=low5step7:=by
  rw[shift,checklow5step6,nextlow5step7]
-private def low5step8:List BF64:=[0,0,0,0,0,0,0,0,elt 14155681268398310042,elt 4768093570961159398,elt 15777439607717336542,elt 11588649885549773853,elt 469314416085789630,elt 2514096946056628260,elt 234580357044431820]
+private def low5step8:List BF64:=[0,0,0,0,0,0,0,0,elt 0xc473151d1488429a,elt 0x422babd720f6b4e6,elt 0xdaf4b9bb132b95de,elt 0xa0d327abee90c41d,elt 0x68356f992c36bbe,elt 0x22e3ddda28998824,elt 0x341659784eaebcc]
 private theorem nextlow5step8 : B6444Field.sq low5step7=low5step8:=by decide +kernel
 private theorem checklow5step8 : shift 8 low5=low5step8:=by
  rw[shift,checklow5step7,nextlow5step8]
-private def low5step9:List BF64:=[0,0,0,0,0,0,0,0,0,elt 8115916673970560366,elt 13000836206234189512,elt 7831200048784138402,elt 17893692436099738556,elt 4674332290050835599,elt 7506195669718952380,elt 4640647560743651991]
+private def low5step9:List BF64:=[0,0,0,0,0,0,0,0,0,elt 0x70a187370aaf5d6e,elt 0xb46c3fa5efa03ec8,elt 0x6cae02f3f0cce0a2,elt 0xf8532a773dd1abbc,elt 0x40de9073be9e448f,elt 0x682b5d312c2c69bc,elt 0x4066e45e89e88a97]
 private theorem nextlow5step9 : B6444Field.sq low5step8=low5step9:=by decide +kernel
 private theorem checklow5step9 : shift 9 low5=low5step9:=by
  rw[shift,checklow5step8,nextlow5step9]
-private def low5step10:List BF64:=[0,0,0,0,0,0,0,0,0,0,elt 14358293961445368456,elt 16349367852615466417,elt 10265668705890026344,elt 329038158298121174,elt 17677522778796951353,elt 16037440210277642832,elt 17311988268001520914]
+private def low5step10:List BF64:=[0,0,0,0,0,0,0,0,0,0,elt 0xc742e848d0966288,elt 0xe2e49f707555fdb1,elt 0x8e76fb4c546b4368,elt 0x490fa762ee883d6,elt 0xf5532d4ecb118739,elt 0xde906ee6b82a3250,elt 0xf040899b5df5ed12]
 private theorem nextlow5step10 : B6444Field.sq low5step9=low5step10:=by decide +kernel
 private theorem checklow5step10 : shift 10 low5=low5step10:=by
  rw[shift,checklow5step9,nextlow5step10]
-private def low5step11:List BF64:=[0,0,0,0,0,0,0,0,0,0,0,elt 2361840582613399233,elt 682872207203336768,elt 15424215875157468010,elt 424058851133265864,elt 6264413031208301084,elt 2979939594631318685,elt 1608036956376980722]
+private def low5step11:List BF64:=[0,0,0,0,0,0,0,0,0,0,0,elt 0x20c6f17f0ec5f6c1,elt 0x97a0ca789578240,elt 0xd60dd29e11b3a36a,elt 0x5e28f4741a897c8,elt 0x56efaa762b7fb21c,elt 0x295adf45de1f0c9d,elt 0x1650e517928cdcf2]
 private theorem nextlow5step11 : B6444Field.sq low5step10=low5step11:=by decide +kernel
 private theorem checklow5step11 : shift 11 low5=low5step11:=by
  rw[shift,checklow5step10,nextlow5step11]
-private def row21step1:List BF64:=[0,elt 9158326827523393227,elt 6482736654892209697,elt 15876300802673912100,elt 13381561737605908189,elt 16992344487832168176,elt 9497451841950448962,elt 13830569347276752923,elt 2927571725181025902,elt 6465835359994121592,elt 3017810787958839846,elt 12666161745327777090,elt 21287126141302165,elt 7182709371767623448,elt 13966579699688875611,elt 6719361696195628519,elt 10572093429410684425,elt 7504744695415444694,elt 1050218970197810201,elt 15385967976559133563,elt 6229057405042230164,elt 16943789308495292369,elt 1]
+private def row21step1:List BF64:=[0,elt 0x7f18e9ba0b7646cb,elt 0x59f74ea3ff411621,elt 0xdc53f376baa0a924,elt 0xb9b4db8075f586dd,elt 0xebd0ef484a4da6f0,elt 0x83cdba216ed5fd42,elt 0xbff00d8b39d6481b,elt 0x28a0d2f91de47e6e,elt 0x59bb4300a09c0d78,elt 0x29e16aec2fa0da26,elt 0xafc73effc9e76542,elt 0x4ba08747f0f595,elt 0x63ae1c1e35140f18,elt 0xc1d3423d1f23265b,elt 0x5d3ff7dcab1b4de7,elt 0x92b79ef5f043de09,elt 0x68263589e43c14d6,elt 0xe932096cf045c19,elt 0xd585f05b3857c37b,elt 0x56720eb4f90f0394,elt 0xeb246e9aa1ec67d1,elt 1]
 private theorem nextrow21step1 : B6444Field.sq row21=row21step1:=by decide +kernel
 private theorem checkrow21step1 : shift 1 row21=row21step1:=by
  rw[shift,shift,nextrow21step1]
-private def row21step2:List BF64:=[0,0,elt 13853645106257191410,elt 17908870440224204909,elt 2969542794763813517,elt 11875116620339056907,elt 789391445589156737,elt 15286385353061923909,elt 13060815038639359912,elt 7752938063327597967,elt 16851890254278694235,elt 7964994287021530980,elt 18104793562557845593,elt 1158801357668843734,elt 15663706472983108935,elt 8163178342325444975,elt 16730434207273269374,elt 10262198064031663792,elt 10290840101055207380,elt 6291488441990831005,elt 8065332002137880755,elt 18418815623785084859,elt 6824705927330893036,elt 1]
+private def row21step2:List BF64:=[0,0,elt 0xc04208d30ac9e1f2,elt 0xf88916c7b60ea86d,elt 0x2935ef704337c28d,elt 0xa4cce3a62da5910b,elt 0xaf47b565f12e381,elt 0xd424267ce4fd7c45,elt 0xb5415614172dc7a8,elt 0x6b97f8177e3f158f,elt 0xe9ddf0e6b026155b,elt 0x6e89581a8bef1f64,elt 0xfb4125d2640a1059,elt 0x1014e3b1f91780d6,elt 0xd960aa0c1c251d47,elt 0x71496f73b478616f,elt 0xe82e71451691387e,elt 0x8e6aa6c48d4f06b0,elt 0x8ed0688c77bd97d4,elt 0x574fdb677d56db9d,elt 0x6fedd0b95704b8b3,elt 0xff9cc739071ff7bb,elt 0x5eb639e1cf0f8cec,elt 1]
 private theorem nextrow21step2 : B6444Field.sq row21step1=row21step2:=by decide +kernel
 private theorem checkrow21step2 : shift 2 row21=row21step2:=by
  rw[shift,checkrow21step1,nextrow21step2]
-
-private def read0:List BF64:=[elt 437826268999877881,elt 10131901632101555149,elt 7558228326851412661,elt 16133185933433129622,elt 1361254046464523967,elt 17296244074525965697,elt 13201516417899025056,elt 2043269809716740363]
+private def read0:List BF64:=[elt 0x61378ac051284f9,elt 0x8c9bbeda709d1bcd,elt 0x68e4389e394602b5,elt 0xdfe49721119c4a96,elt 0x12e42557d094bebf,elt 0xf0089a58aa933d81,elt 0xb735353cc95bd2a0,elt 0x1c5b2710f472410b]
 private theorem read0_high5 : dot 6 read0 high5=elt 17685385225006127765:=by decide +kernel
 private theorem read0_shift0row21 : dot 6 read0 (shift 0 row21)=1:=by decide +kernel
 private theorem read0_shift1row21 : dot 6 read0 (shift 1 row21)=0:=by rw[checkrow21step1];decide +kernel
@@ -116,7 +110,6 @@ private theorem read0_shift8low5 : dot 6 read0 (shift 8 low5)=0:=by rw[checklow5
 private theorem read0_shift9low5 : dot 6 read0 (shift 9 low5)=0:=by rw[checklow5step9];decide +kernel
 private theorem read0_shift10low5 : dot 6 read0 (shift 10 low5)=0:=by rw[checklow5step10];decide +kernel
 private theorem read0_shift11low5 : dot 6 read0 (shift 11 low5)=0:=by rw[checklow5step11];decide +kernel
-
 private theorem obtain0 {p Q:F[X]} {d c a:F}
  (hp:p.natDegree<64) (eq:Q=Low+p^128)
  (rel:Q=Whole+C (d^128)*Q^128+C (c^128)*Q^256+C (a^128)*Q^512)
@@ -136,7 +129,7 @@ private theorem obtain0 {p Q:F[X]} {d c a:F}
  rw[h0,h1,h2] at h
  simp only [mul_zero,add_zero,mul_one,add_zero] at h
  exact (eq_neg_of_add_eq_zero_right h.symm).trans (CharTwo.neg_eq _)
-private def read3:List BF64:=[elt 14647833281996309465,elt 13637436326907355984,elt 5723503958131797450,elt 205227659386765983,elt 16262360758149674829,elt 3253758894469931964,elt 15991592443534063666,elt 10167333256749493305]
+private def read3:List BF64:=[elt 0xcb478ec32e88c3d9,elt 0xbd41e815c8522350,elt 0x4f6df88686fcedca,elt 0x2d91d7807d5429f,elt 0xe1af82f2a6c3774d,elt 0x2d27ac79b1a5e3bc,elt 0xdded8c99adab3832,elt 0x8d199fba6991ac39]
 private theorem read3_high5 : dot 6 read3 high5=elt 15897984185250001353:=by decide +kernel
 private theorem read3_shift0row21 : dot 6 read3 (shift 0 row21)=0:=by decide +kernel
 private theorem read3_shift1row21 : dot 6 read3 (shift 1 row21)=0:=by rw[checkrow21step1];decide +kernel
@@ -146,7 +139,6 @@ private theorem read3_shift8low5 : dot 6 read3 (shift 8 low5)=0:=by rw[checklow5
 private theorem read3_shift9low5 : dot 6 read3 (shift 9 low5)=0:=by rw[checklow5step9];decide +kernel
 private theorem read3_shift10low5 : dot 6 read3 (shift 10 low5)=0:=by rw[checklow5step10];decide +kernel
 private theorem read3_shift11low5 : dot 6 read3 (shift 11 low5)=0:=by rw[checklow5step11];decide +kernel
-
 private theorem obtain3 {p Q:F[X]} {d c a:F}
  (hp:p.natDegree<64) (eq:Q=Low+p^128)
  (rel:Q=Whole+C (d^128)*Q^128+C (c^128)*Q^256+C (a^128)*Q^512)
@@ -166,7 +158,6 @@ private theorem obtain3 {p Q:F[X]} {d c a:F}
  rw[h0,h1,h2] at h
  simp only [mul_zero,add_zero,mul_one,add_zero] at h
  exact (eq_neg_of_add_eq_zero_right h.symm).trans (CharTwo.neg_eq _)
-
 private theorem dd68 : elt 17685385225006127765^128=elt 12398107660840131982:=by
  have a0:elt 17685385225006127765^2=elt 268755084734901131:=by decide +kernel
  rw[show (128:ℕ)=2*64 by decide,pow_mul,a0]
@@ -182,7 +173,6 @@ private theorem dd68 : elt 17685385225006127765^128=elt 12398107660840131982:=by
  rw[show (4:ℕ)=2*2 by decide,pow_mul,a5]
  have a6:elt 6819168469877793039^2=elt 12398107660840131982:=by decide +kernel
  exact a6
-
 private theorem expand68 (L H q:F[X]) (d c a:F):
  L+(H+C d*q+C c*q^2+C a*q^4)^(2^7)=
    L+H^128+C (d^128)*q^128+C (c^128)*q^256+C (a^128)*q^512:=by
@@ -190,13 +180,11 @@ private theorem expand68 (L H q:F[X]) (d c a:F):
  rw[mul_pow,mul_pow,mul_pow,←map_pow,←map_pow,←map_pow,←pow_mul q 2,←pow_mul q 4]
  simp only [←add_assoc]
  <;> rfl
-
 private theorem relation68 {L H W p q:F[X]} {d c a:F}
  (eq:q=L+p^128) (idp:p=H+C d*q+C c*q^2+C a*q^4) (row:W=L+H^128):
  q=W+C (d^128)*q^128+C (c^128)*q^256+C (a^128)*q^512:=by
  rw[row]
  exact eq.trans ((congrArg (fun u:F[X] => L+u^128) idp).trans (expand68 L H q d c a))
-
 theorem avoidAdditive {p Q:F[X]} {d c a:F}
  (hp:p.natDegree<64) (eq:Q=Low+p^128)
  (idp:p=High+C d*Q+C c*Q^2+C a*Q^4):False:=by
@@ -212,11 +200,9 @@ theorem avoidAdditive {p Q:F[X]} {d c a:F}
  rw[dd68] at o
  exact (by decide +kernel : elt 17685385225006127765*elt 12398107660840131982≠elt 15897984185250001353)
    (η.injective o)
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet.Q68
 end
-
 section
 set_option maxHeartbeats 3600000
 set_option maxRecDepth 7800
@@ -224,13 +210,12 @@ namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.Q68
 open Polynomial B6444Field R67 Narrow52
 noncomputable section
 variable {F:Type} [Field F] [CharP F 2]
-def rowW:List BF64:=[elt 3456905769171672044,elt 1531480381847689226,elt 10246111719990825576,elt 1511156941459607787]
-def rowT:List BF64:=[elt 15508660032222829559,elt 15979179497964146737,elt 704623647607385206]
+def rowW:List BF64:=[elt 0x2ff9657b4979dbec,elt 0x1540e94b0c82d80a,elt 0x8e318052b7051268,elt 0x14f8b53b5790d0eb]
+def rowT:List BF64:=[elt 0xd739d42182f09bf7,elt 0xddc17317925b9031,elt 0x9c7537967fa6c76]
 private theorem splitW : B6444Field.sq rowV=plus (plus rowW
  (B6444Field.scale (elt 12671596527674706097) rowU))
  (B6444Field.scale (elt 15132176832805074155) rowV):=by decide +kernel
 private theorem splitT : rowZ=plus rowT (B6444Field.scale (elt 14095088968956176627) rowW):=by decide +kernel
-
 structure Tail {l y:F[X]} (s:Basis l y) where
  w : F[X]
  t : F[X]
@@ -241,7 +226,6 @@ structure Tail {l y:F[X]} (s:Basis l y) where
  dt : t.natDegree=4
  mid : s.v^2=w+C a*s.u+C b*s.v
  top : s.z=t+C c*w
-
 def tail (η:BF64 →+* F):Tail (basis η) where
  w:=linear η rowW
  t:=linear η rowT
@@ -260,12 +244,10 @@ def tail (η:BF64 →+* F):Tail (basis η) where
   unfold linear
   rw[splitT,lplus,lscale]
   rfl
-
 def fourth (a b c d e x z:F[X]):F[X]:=
  a*x^4+b*x^3*z+c*x^2*z^2+d*x*z^3+e*z^4
-
 variable {l y:F[X]} (s:Basis l y)
-def Small (n:F[X]):Prop:=∃a b:F[X],L2 s a ∧ Flat b ∧ n=a+b*s.v
+def Small (n:F[X]):Prop:=∃a b:F[X],L2 s a∧Flat b∧n=a+b*s.v
 theorem small3 {n:F[X]} (hn:Small s n):L3 s n:=by
  obtain ⟨a,b,ha,hb,rfl⟩:=hn
  exact ⟨a,b,ha,(close1 l).lift (flatClosed.lift hb l) s.u,rfl⟩
@@ -290,12 +272,10 @@ theorem fourthSmall {a b c d e:F[X]}
  unfold fourth cube
  rw[lfour s,map_pow]
  ring
-
 variable (r:Tail s)
 abbrev L4 {l y:F[X]} {s:Basis l y} (r:Tail s):F[X]→Prop:=Layer (L3 s) r.w
 theorem close4 : Closed (L4 r):=(close3 s).layer r.w
 theorem spaced4 : Spaced (L4 r) 8:=Spaced.down (d:=8) (by decide) (spaced3 s) r.w r.dw
-
 theorem thirdL {n:F[X]} (hn:Small s n):L3 s (n*l):=by
  obtain ⟨a,b,ha,hb,rfl⟩:=hn
  rw[add_mul,mul_right_comm b s.v l]
@@ -317,9 +297,8 @@ theorem thirdV {n:F[X]} (hn:Small s n):L4 r (n*s.v):=by
   (h4.add (h4.add (h3.times (h2.lift fb s.v) r.w)
    (h3.lift (h3.scale (secondU s fb) r.a) r.w))
    (h3.lift (h3.scale (h2.times fb s.v) r.b) r.w))
-
 theorem shiftLayer4 {n u:F[X]} (hn:Small s n) (hu:Small s u):
- ∃b:F[X],L4 r b ∧ y*n+u=r.t*n+b:=by
+ ∃b:F[X],L4 r b∧y*n+u=r.t*n+b:=by
  have h3:=close3 s
  have h4:=close4 s r
  refine ⟨_,h4.add (h4.add (h4.add (h4.add
@@ -329,18 +308,17 @@ theorem shiftLayer4 {n u:F[X]} (hn:Small s n) (hu:Small s u):
   (h4.scale (h3.times (small3 s hn) r.w) r.c))
   (h3.lift (small3 s hu) r.w),?_⟩
  linear_combination n*s.top+n*r.top
-
 include r in
 theorem jump4 {n u p e:F[X]} (hn:Small s n) (hu:Small s u)
  (nn:n≠0) (en:e≠0) (eq:p*n=e*(y*n+u)):
- ∃i:ℕ, p.natDegree=e.natDegree+4*i ∧ 0 < i:=by
+ ∃i:ℕ,p.natDegree=e.natDegree+4*i∧0 < i:=by
  obtain ⟨b,hb,ee⟩:=shiftLayer4 s r hn hu
  have tn:r.t≠0:=by intro z;have:=r.dt;rw[z,natDegree_zero] at this;omega
  have dt:(r.t*n).natDegree=4+n.natDegree:=by rw[natDegree_mul tn nn,r.dt]
  have dn:16∣n.natDegree:=spaced3 s (small3 s hn)
  have db:8∣b.natDegree:=spaced4 s r hb
  have ne:(r.t*n).natDegree≠b.natDegree:=by omega
- have step:4∣(r.t*n+b).natDegree ∧ 4+n.natDegree≤(r.t*n+b).natDegree:=by
+ have step:4∣(r.t*n+b).natDegree∧4+n.natDegree≤(r.t*n+b).natDegree:=by
   rcases lt_or_gt_of_ne ne with lt|gt
   ·rw[natDegree_add_eq_right_of_natDegree_lt lt];omega
   rw[natDegree_add_eq_left_of_natDegree_lt gt];omega
@@ -353,7 +331,6 @@ theorem jump4 {n u p e:F[X]} (hn:Small s n) (hu:Small s u)
 end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet.Q68
 end
-
 section
 set_option maxHeartbeats 4800000
 set_option maxRecDepth 8000
@@ -361,7 +338,6 @@ namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.Q68
 open Polynomial B6444Field R67 Narrow52
 noncomputable section
 variable {F:Type} [Field F] [CharP F 2] {l y:F[X]}
-
 private theorem block {a b:F[X]} (fa:Flat a) (db:b.natDegree<128)
  {m i:ℕ} (hm:128∣m) (hi:i<128):
  (a*b).coeff (m+i)=a.coeff m*b.coeff i:=by
@@ -382,7 +358,6 @@ private theorem block {a b:F[X]} (fa:Flat a) (db:b.natDegree<128)
   exact Prod.ext (by dsimp;omega) (by dsimp;omega)
  ·intro miss
   exact False.elim (miss (Finset.mem_antidiagonal.mpr rfl))
-
 private theorem slice {N x a b c d e r s t u v:F[X]}
  (fN:Flat N) (fa:Flat a) (fb:Flat b) (fc:Flat c) (fd:Flat d) (fe:Flat e)
  (hx:x.natDegree<128) (hr:r.natDegree<128) (hs:s.natDegree<128)
@@ -404,8 +379,7 @@ private theorem slice {N x a b c d e r s t u v:F[X]}
   coeff_eq_zero_of_natDegree_lt (by omega:u.natDegree < i),
   coeff_eq_zero_of_natDegree_lt (by omega:v.natDegree < i)]
  ring
-
-def linearPart (s:Basis l y) (a b c d e:F[X]) :=
+def linearPart (s:Basis l y) (a b c d e:F[X]):=
  a*s.v+b*(l*s.u)+c*s.u+d*l+e
 variable (s:Basis l y)
 theorem constantRows {N a b c d g p e:F[X]}
@@ -438,10 +412,9 @@ theorem constantRows {N a b c d g p e:F[X]}
  unfold linearPart
  simp only [map_mul]
  linear_combination C z⁻¹*step-(p-e*y)*nz
-
 private theorem isolate {P:F[X]→Prop} {k:ℕ} (hk:0<k) (hp:Spaced P (2*k))
  {r u v:F[X]} (du:u.natDegree=k) (hr:P r) (hv:P v)
- (eq:r+v*u=0):r=0 ∧ v=0:=by
+ (eq:r+v*u=0):r=0∧v=0:=by
  by_cases z:v=0
  ·exact ⟨by simpa [z] using eq,z⟩
  have un:u≠0:=by intro hz;rw[hz,natDegree_zero]at du;omega
@@ -454,10 +427,9 @@ private theorem isolate {P:F[X]→Prop} {k:ℕ} (hk:0<k) (hp:Spaced P (2*k))
   linear_combination h
  have:=Nat.eq_of_mul_eq_mul_left hk e
  omega
-
 theorem uniqueRows {a b c d e:F[X]}
  (fa:Flat a) (fb:Flat b) (fc:Flat c) (fd:Flat d) (fe:Flat e)
- (eq:linearPart s a b c d e=0):a=0 ∧ b=0 ∧ c=0 ∧ d=0 ∧ e=0:=by
+ (eq:linearPart s a b c d e=0):a=0∧b=0∧c=0∧d=0∧e=0:=by
  have h1:=close1 l
  have sz:Spaced (L1 l) 64:=Spaced.down (d:=64) (by decide) flatSpaced l s.dl
  have u:L1 l (e+d*l):=⟨_,_,fe,fd,rfl⟩
@@ -472,17 +444,15 @@ theorem uniqueRows {a b c d e:F[X]}
  obtain ⟨ze,zd⟩:=isolate (k:=64) (by decide) flatSpaced s.dl fe fd i
  obtain ⟨zc,zb⟩:=isolate (k:=64) (by decide) flatSpaced s.dl fc fb j
  exact ⟨za,zb,zc,zd,ze⟩
-
 variable [PerfectRing F 2]
 private theorem diffFlat {x z:F[X]} (fx:Flat x) (fz:Flat z) (c:F):Flat (x-C c*z):=by
  rw[sub_eq_add_neg,CharTwo.neg_eq]
  exact flatClosed.add fx (flatClosed.scale fz c)
-
 theorem forceRows {N a b c d g p e:F[X]}
  (fN:Flat N) (fa:Flat a) (fb:Flat b) (fc:Flat c) (fd:Flat d) (fg:Flat g)
  (nn:N≠0) (en:e≠0) (dy:y.natDegree=64) (pd:p.natDegree≤33) (ed:e.natDegree≤1)
  (rel:p*N=e*(y*N+linearPart s a b c d g)):
- ∃A D E G:F, a=C A*N ∧ b=0 ∧ c=C D*N ∧ d=C E*N ∧ g=C G*N ∧
+ ∃A D E G:F,a=C A*N∧b=0∧c=C D*N∧d=C E*N∧g=C G*N∧
   p=e*(y+linearPart s (C A) 0 (C D) (C E) (C G)):=by
  obtain ⟨A,B,D,E,G,h⟩:=constantRows s fN fa fb fc fd fg nn dy pd ed rel
  have u:linearPart s a b c d g=linearPart s (C A) (C B) (C D) (C E) (C G)*N:=by
@@ -522,27 +492,23 @@ theorem forceRows {N a b c d g p e:F[X]}
  rw[bz,map_zero] at h z2
  rw[zero_mul,sub_zero] at z2
  exact ⟨A,D,E,G,sub_eq_zero.mp z1,z2,sub_eq_zero.mp z3,sub_eq_zero.mp z4,sub_eq_zero.mp z5,h⟩
-
 private def k2 (a b c:F[X]):F[X]:=c+b*C s.a+a*(C s.a)^2
 private def k1 (a b c d:F[X]):F[X]:=d+a*C s.b+b*s.q^128+k2 s a b c*C s.a
 private def k0 (a b c g:F[X]):F[X]:=g+a*(s.q^128)^2+k2 s a b c*s.q^128
-
 theorem fourthLinear (a b c d g:F[X]):
  fourth a b c d g l 1=
   linearPart s a b (k2 s a b c+a*C s.c) (k1 s a b c d) (k0 s a b c g):=by
  unfold fourth linearPart k1 k0 k2
  linear_combination a*lfour s+(b*l+c+b*C s.a+a*(C s.a)^2)*s.low
-
 private theorem flatRight {a:F[X]} (ha:Flat a) (b:F):Flat (a*C b):=by
  rw[mul_comm]
  exact flatClosed.scale ha b
-
 include s in
 theorem leadingRows {N a b c d g p e:F[X]}
  (fN:Flat N) (fa:Flat a) (fb:Flat b) (fc:Flat c) (fd:Flat d) (fg:Flat g)
  (nn:N≠0) (en:e≠0) (dy:y.natDegree=64) (pd:p.natDegree≤33) (ed:e.natDegree≤1)
  (rel:p*N=e*(y*N+fourth a b c d g l 1)):
- ∃A D E:F, a=C A*N ∧ b=0 ∧ c=C D*N ∧ d=C E*N ∧ ∃P:F[X],p=e*P:=by
+ ∃A D E:F,a=C A*N∧b=0∧c=C D*N∧d=C E*N∧∃P:F[X],p=e*P:=by
  rw[fourthLinear s] at rel
  have fq:Flat (s.q^128):=⟨_,rfl⟩
  have fw:Flat (k2 s a b c):=by
@@ -566,7 +532,6 @@ theorem leadingRows {N a b c d g p e:F[X]}
  ·unfold k1 at zd
   simp only [map_sub,map_mul]
   linear_combination zd-C s.a*zc-(C s.b-C s.c*C s.a)*za-s.q^128*zb
-
 theorem noTop68 (η:BF64 →+* F) {N a b c d g p e:F[X]}
  (fN:Flat N) (fa:Flat a) (fb:Flat b) (fc:Flat c) (fd:Flat d) (fg:Flat g)
  (nn:N≠0) (en:e≠0) (pd:p.natDegree≤33) (ed:e.natDegree≤1)
@@ -607,11 +572,9 @@ theorem noTop68 (η:BF64 →+* F) {N a b c d g p e:F[X]}
  apply mul_left_cancel₀ nn
  unfold fourth at z1 zz
  linear_combination z1-zz-(C E*P^128+C D*(P^128)^2+C A*(P^128)^4)*CharTwo.add_self_eq_zero N
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet.Q68
 end
-
 section
 set_option maxHeartbeats 10000000
 set_option maxRecDepth 8600
@@ -631,7 +594,6 @@ private theorem single {x y a r:F[X]} (cp:IsCoprime y x)
  have ny:y≠0:=by intro q;rw[q,natDegree_zero] at dy;omega
  rw[z,zero_mul,zero_add] at e
  exact ⟨z,(mul_eq_zero.mp e).resolve_right ny⟩
-
 private theorem separate {b0 b1 b2 b3 b4 b5 b6 b7 b8 x y:F[X]} (cp:IsCoprime y x) (dy:1600<y.natDegree)
  (db0:b0.natDegree≤1600)
  (db1:b1.natDegree≤1600)
@@ -653,7 +615,6 @@ private theorem separate {b0 b1 b2 b3 b4 b5 b6 b7 b8 x y:F[X]} (cp:IsCoprime y x
  obtain ⟨zb6,z⟩:=single (r:=b7*x+b8*y) cp dy db6 2 (by linear_combination z)
  obtain ⟨zb7,z⟩:=single (r:=b8) cp dy db7 1 (by linear_combination z)
  exact ⟨zb0,zb1,zb2,zb3,zb4,zb5,zb6,zb7,z⟩
-
 theorem specialize4 {A0 A1 A2 A3 A4 B0 B1 B2 B3 B4 a0 a1 a2 a3 a4 b0 b1 b2 b3 b4 x y:F[X]} (cp:IsCoprime y x) (high:1600<max x.natDegree y.natDegree)
  (dA0:A0.natDegree≤800)
  (dA1:A1.natDegree≤800)
@@ -737,7 +698,6 @@ theorem specialize4 {A0 A1 A2 A3 A4 B0 B1 B2 B3 B4 a0 a1 a2 a3 a4 b0 b1 b2 b3 b4
 end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet.Q68
 end
-
 section
 set_option maxHeartbeats 10000000
 set_option maxRecDepth 8600
@@ -809,15 +769,12 @@ theorem rootSlice68 [PerfectRing F 2] (i:ℕ) (p:F[X]):
  rw[e,natDegree_mul (pow_ne_zero _ X_ne_zero) (pow_ne_zero _ zero),
   natDegree_X_pow,natDegree_pow] at bound
  omega
-
-
 theorem recoverSlice68 (p:F[X]):(∑i ∈ Finset.range 128,residue 128 i p)=p:=by
  ext k
  rw[finsetSum_coeff]
  simp only[coeff_residue]
  rw[Finset.sum_ite_eq]
  exact if_pos (Finset.mem_range.mpr (Nat.mod_lt _ (by decide)))
-
 private theorem pickIndex {a0 a1 a2 a3 a4 l:F[X]} (live:fourth a0 a1 a2 a3 a4 l 1≠0):
  ∃i:ℕ,fourth (residue 128 i a0) (residue 128 i a1) (residue 128 i a2) (residue 128 i a3) (residue 128 i a4) l 1≠0:=by
  by_contra! h
@@ -826,7 +783,6 @@ private theorem pickIndex {a0 a1 a2 a3 a4 l:F[X]} (live:fourth a0 a1 a2 a3 a4 l 
  unfold fourth at eq ⊢
  simp only[Finset.sum_add_distrib,←Finset.sum_mul,recoverSlice68] at eq
  exact eq
-
 private theorem project {A0 A1 A2 A3 A4 a0 a1 a2 a3 a4:F[X]} {i:ℕ} (p e:F[X])
  (ea0:residue 128 i A0=Polynomial.X^i*a0^128)
  (ea1:residue 128 i A1=Polynomial.X^i*a1^128)
@@ -841,7 +797,6 @@ private theorem project {A0 A1 A2 A3 A4 a0 a1 a2 a3 a4:F[X]} {i:ℕ} (p e:F[X])
  unfold fourth
  rw[residue_add,residue_add,residue_add,residue_add,t2 p,t2 e,t3 p,t3 e,t4 p,t4 e,filterMulSlice68,filterMulSlice68,filterMulSlice68,filterMulSlice68,filterMulSlice68,filterMulSlice68,filterMulSlice68,filterMulSlice68,ea0,ea1,ea2,ea3,ea4]
  ring
-
 theorem projected4 [PerfectRing F 2] (η:BF64 →+* F) {A0 A1 A2 A3 A4 B0 B1 B2 B3 B4 p e:F[X]}
  (en:e≠0) (cp:IsCoprime (e^128) (p^128))
  (top:1600<max (p^128).natDegree (e^128).natDegree)
@@ -860,7 +815,7 @@ theorem projected4 [PerfectRing F 2] (η:BF64 →+* F) {A0 A1 A2 A3 A4 B0 B1 B2 
   fourth B0 B1 B2 B3 B4 (p^128) (e^128)=0)
  (mix:p*fourth A0 A1 A2 A3 A4 (linear η low5) 1=e*(linear η base52*fourth A0 A1 A2 A3 A4 (linear η low5) 1+
   fourth B0 B1 B2 B3 B4 (linear η low5) 1)):
- (∃i:ℕ,p.natDegree=e.natDegree+4*i ∧ 0 < i) ∧
+ (∃i:ℕ,p.natDegree=e.natDegree+4*i∧0 < i)∧
  (p.natDegree≤33 → e.natDegree≤1 → A0=0 → A1=0 → A2=0 → A3=0 → False):=by
  let l:=linear η low5
  let y:=linear η base52
@@ -949,7 +904,6 @@ theorem projected4 [PerfectRing F 2] (η:BF64 →+* F) {A0 A1 A2 A3 A4 B0 B1 B2 
 end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet.Q68
 end
-
 section
 set_option maxHeartbeats 6500000
 set_option maxRecDepth 7600
@@ -957,7 +911,6 @@ namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.Q68
 open B6444Field Polynomial Narrow52 R67
 noncomputable section
 variable {F:Type} [Field F] [CharP F 2]
-
 private theorem trans4 (a b c d g l x z:F[X]):
  fourth a b c d g (l*z+x) z=
  fourth a b (b*l+c) (b*l^2+d) (fourth a b c d g l 1) x z:=by
@@ -967,25 +920,22 @@ private theorem trans4 (a b c d g l x z:F[X]):
  unfold fourth
  rw[qq,pow_succ (l*z+x) 2,sq]
  ring
-
 private theorem back4 (a b c d g l:F[X]):
  fourth a b (b*l+c) (b*l^2+d) (fourth a b c d g l 1) l 1=g:=by
  have s:=trans4 a b c d g l l 1
  rw[mul_one,CharTwo.add_self_eq_zero] at s
  simpa only [fourth,zero_pow (by decide:(4:ℕ)≠0),zero_pow (by decide:(3:ℕ)≠0),
   zero_pow (by decide:(2:ℕ)≠0),mul_zero,zero_mul,zero_add,one_pow,mul_one] using s.symm
-
 private theorem along4 (a b c d g u v w r t x z y:F[X]):
  fourth (y*a+u) (y*b+v) (y*c+w) (y*d+r) (y*g+t) x z=
  y*fourth a b c d g x z+fourth u v w r t x z:=by
  unfold fourth
  ring
-
 private theorem dims4 {a b c d g l:F[X]} (dl:l.natDegree=64)
  (da:a.natDegree≤297) (db:b.natDegree≤297) (dc:c.natDegree≤297)
  (dd:d.natDegree≤297) (dg:g.natDegree≤297):
- a.natDegree≤553 ∧ b.natDegree≤553 ∧ (b*l+c).natDegree≤553 ∧
- (b*l^2+d).natDegree≤553 ∧ (fourth a b c d g l 1).natDegree≤553:=by
+ a.natDegree≤553∧b.natDegree≤553∧(b*l+c).natDegree≤553∧
+ (b*l^2+d).natDegree≤553∧(fourth a b c d g l 1).natDegree≤553:=by
  have dl2:(l^2).natDegree=128:=by rw[natDegree_pow,dl]
  have dl3:(l^3).natDegree=192:=by rw[natDegree_pow,dl]
  have dl4:(l^4).natDegree=256:=by rw[natDegree_pow,dl]
@@ -998,7 +948,6 @@ private theorem dims4 {a b c d g l:F[X]} (dl:l.natDegree=64)
    ((natDegree_add_le _ _).trans (max_le
     ((natDegree_add_le _ _).trans (max_le ?_ ?_)) ?_)) ?_)) (by omega)
  all_goals apply natDegree_mul_le.trans;omega
-
 theorem translate4 [PerfectRing F 2] (η:BF64 →+* F)
  {a b c d g u v w r t p e:F[X]}
  (en:e≠0) (cp:IsCoprime (e^128) (p^128))
@@ -1011,7 +960,7 @@ theorem translate4 [PerfectRing F 2] (η:BF64 →+* F)
  (eq:linear η high5*fourth a b c d g (linear η low5*e^128+p^128) (e^128)+
   fourth u v w r t (linear η low5*e^128+p^128) (e^128)=0)
  (mix:p*g=e*t):
- (∃i:ℕ,p.natDegree=e.natDegree+4*i ∧ 0 < i) ∧
+ (∃i:ℕ,p.natDegree=e.natDegree+4*i∧0 < i)∧
  (p.natDegree≤33 → e.natDegree≤1 → a=0 → b=0 → c=0 → d=0 → False):=by
  let l:=linear η low5
  let y:=linear η base52
@@ -1040,11 +989,9 @@ theorem translate4 [PerfectRing F 2] (η:BF64 →+* F)
  refine ⟨aux.1,?_⟩
  intro pd ed za zb zc zd
  exact aux.2 pd ed za zb (by simp[zb,zc]) (by simp[zb,zd])
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet.Q68
 end
-
 section
 set_option maxHeartbeats 3000000
 set_option maxRecDepth 6600
@@ -1052,10 +999,8 @@ namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.Q68
 open Polynomial R67
 noncomputable section
 variable {F:Type} [Field F]
-
 private def band (d s n:ℕ) (x:F[X]):Prop:=
- x=0 ∨ ∃i c:ℕ,i≤n ∧ c≤297 ∧ x.natDegree=d+i*s+c
-
+ x=0∨∃i c:ℕ,i≤n∧c≤297∧x.natDegree=d+i*s+c
 private theorem top {d s n:ℕ} (hs:297<s) {a b:F[X]}
  (ha:a=0∨∃c:ℕ,c≤297∧a.natDegree=d+(n+1)*s+c)
  (hb:band d s n b):band d s (n+1) (a+b):=by
@@ -1071,7 +1016,6 @@ private theorem top {d s n:ℕ} (hs:297<s) {a b:F[X]}
   have:=Nat.mul_le_mul_right s hi
   omega
  exact .inr ⟨n+1,c,le_rfl,hc,(natDegree_add_eq_left_of_natDegree_lt lt).trans ea⟩
-
 open J65
 private theorem pair65 {a b u v:F[X]} (un:u≠0) (cp:IsCoprime u v)
  (du:297<u.natDegree) (db:b.natDegree≤297) (e:a*u+b*v=0):a=0∧b=0:=by
@@ -1081,7 +1025,6 @@ private theorem pair65 {a b u v:F[X]} (un:u≠0) (cp:IsCoprime u v)
   exact (not_le.mpr du) ((natDegree_le_of_dvd dv bn).trans db)
  rw[z,zero_mul,add_zero] at e
  exact ⟨(mul_eq_zero.mp e).resolve_right un,z⟩
-
 private theorem separate66 {a b c u v:F[X]} (un:u≠0) (cp:IsCoprime u v)
  (du:297<u.natDegree) (db:b.natDegree≤297) (dc:c.natDegree≤297)
  (eq:form65 a b c u v=0):a=0∧b=0∧c=0:=by
@@ -1097,9 +1040,6 @@ private theorem separate66 {a b c u v:F[X]} (un:u≠0) (cp:IsCoprime u v)
   linear_combination eq
  obtain ⟨aa,bb⟩:=pair65 un cp du db e
  exact ⟨aa,bb,cz⟩
-
-
-
 theorem separate3 {a b c d u v:F[X]} (un:u≠0) (cp:IsCoprime u v)
  (du:297<u.natDegree) (db:b.natDegree≤297) (dc:c.natDegree≤297) (dd:d.natDegree≤297)
  (eq:cube a b c d u v=0):a=0∧b=0∧c=0∧d=0:=by
@@ -1116,7 +1056,6 @@ theorem separate3 {a b c d u v:F[X]} (un:u≠0) (cp:IsCoprime u v)
   linear_combination eq
  obtain ⟨aa,bb,cc⟩:=separate66 un cp du db dc e
  exact ⟨aa,bb,cc,dz⟩
-
 private theorem sizes {a b c d g u v:F[X]} {s:ℕ} (hs:297<s) (un:u≠0) (vn:v≠0)
  (du:u.natDegree=v.natDegree+s)
  (da:a.natDegree≤297) (db:b.natDegree≤297) (dc:c.natDegree≤297)
@@ -1150,12 +1089,10 @@ private theorem sizes {a b c d g u v:F[X]} {s:ℕ} (hs:297<s) (un:u≠0) (vn:v�
  ·left;rw[z,zero_mul]
  right;refine ⟨0,_,le_rfl,dg,?_⟩
  rw[natDegree_mul z (pow_ne_zero _ vn),natDegree_pow];omega
-
 private theorem clash {i m n d a b:ℕ} (hi:1 ≤ i) (ui:i≤8) (hm:m≤4) (hn:n≤4)
  (ha:a≤297) (hb:b≤297)
  (eq:16384+(d+m*(512*i)+a)=d+n*(512*i)+b):i=8∧m=0:=by
  interval_cases i <;>omega
-
 theorem avoid4 {a b c d g A B C₀ D G u v h:F[X]}
  (un:u≠0) (vn:v≠0) (cp:IsCoprime u v) (dh:h.natDegree=16384)
  (du:u.natDegree≤4224) (big:297<u.natDegree)
@@ -1198,11 +1135,9 @@ theorem avoid4 {a b c d g A B C₀ D G u v h:F[X]}
   omega
  obtain ⟨za,zb,zc,zd⟩:=separate3 un cp big db dc dd z
  exact exceptional (by omega) za zb zc zd
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet.Q68
 end
-
 section
 set_option maxHeartbeats 5600000
 set_option maxRecDepth 8600
@@ -1220,8 +1155,6 @@ private theorem gap4 {h x y:F[X]} (dh:h.natDegree=16384) (dy:y.natDegree≤16383
   rw[el,natDegree_neg] at dd
   omega
  exact ⟨zx,by simpa[zx] using eq⟩
-
-
 theorem obstruction4 [PerfectRing F 2] (η:BF64 →+* F) {S:Source F}
  {p a b c d g A B C₀ D G:F[X]} (f:Frame S 128 16384 (linear η high5) (linear η low5) p)
  (lo:4032≤S.U.natDegree) (hi:S.U.natDegree≤4224)
@@ -1291,7 +1224,6 @@ theorem obstruction4 [PerfectRing F 2] (η:BF64 →+* F) {S:Source F}
 end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet.Q68
 end
-
 section
 set_option maxHeartbeats 5400000
 set_option maxRecDepth 5800
@@ -1304,8 +1236,6 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "jK" => (algebraMap K L)
 variable {S:Source K} {P D:ℕ} {h l p:K[X]}
-
-
 open B6444Field Q68
 local notation "ηK" => (algebraMap BF64 K)
 local notation "hiK" => linear ηK high5
@@ -1314,7 +1244,6 @@ private theorem vanishFourth68 (f:Frame S 128 16384 hiK loK p)
  (lo:4032≤S.U.natDegree) (hi:S.U.natDegree≤4224)
  (cc:max S.e.natDegree p.natDegree≤33)
  {B:ℕ} (cheap:33+297≤B) (no:¬Witness S B)
-
  (w:Fin 5→Bool→K[X]) (dw:∀j i,(w j i).natDegree≤297)
  (eq:(∑j:Fin 5,(w j true+hiK*w j false)*(S.e^S.ℓ)^j.val*S.U^(4-j.val))=0):
  ∀j i,w j i=0:=by
@@ -1356,7 +1285,6 @@ private theorem vanishFourth68 (f:Frame S 128 16384 hiK loK p)
    change (S.e*(S.U*z)-S.J*b).eval₂ σ x=_
    rw[eval₂_sub,eval₂_mul,eval₂_mul,eval₂_mul,hJ,hU,zero_mul,zero_mul,mul_zero,sub_zero]
   exact (sub_eq_zero.mp short).symm
-
  have rel:hiK*fourth (w 0 false) (w 1 false) (w 2 false) (w 3 false) (w 4 false) S.U v+
    fourth (w 0 true) (w 1 true) (w 2 true) (w 3 true) (w 4 true) S.U v=0:=by
   unfold fourth
@@ -1376,7 +1304,6 @@ private theorem vanishFourth68 (f:Frame S 128 16384 hiK loK p)
  ·exact z8
  ·exact z4
  ·exact z9
-
 theorem Frame.fourth68 (f:Frame S 128 16384 hiK loK p)
  (lo:4032≤S.U.natDegree) (hi:S.U.natDegree≤4224)
  (k n c r B:ℕ) (ek:k≤297) (ene:n=4) (ec:c≤33)
@@ -1406,13 +1333,13 @@ theorem Frame.fourth68 (f:Frame S 128 16384 hiK loK p)
  have dv:(S.e^S.ℓ).natDegree≤S.U.natDegree:=by rw[natDegree_pow,f.len,f.top];omega
  let v:=S.e^S.ℓ
  let I:=Bool × Fin (k+1)
- let H (i:I):K[X]:=pick 1 hiK i.1 * Polynomial.X^i.2.val
+ let H (i:I):K[X]:=pick 1 hiK i.1*Polynomial.X^i.2.val
  let R (z:Fin (n+1) × I):=H z.2*v^z.1.val*S.U^(n-z.1.val)
  have pk (z:Fin (n+1) × I):Packed S 1 (n*S.ℓ) (c+k) (R z):=by
   have p0:Packed S 1 0 c (pick 1 hiK z.2.1):=by unfold pick;split;exact e0;exact e1
   have p1:Packed S 1 0 (c+k) (H z.2):=(p0.shift z.2.2.val).raise
     (Nat.add_le_add_left (Nat.le_of_lt_succ z.2.2.isLt) c)
-  have u:= (p1.mul (pv.pow z.1.val)).mul (pu.pow (n-z.1.val))
+  have u:=(p1.mul (pv.pow z.1.val)).mul (pu.pow (n-z.1.val))
   simp only[mul_zero,add_zero,zero_add] at u
   rw[←add_mul,Nat.add_sub_of_le (show z.1.val≤n by omega)] at u
   exact u

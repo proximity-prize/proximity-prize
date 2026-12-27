@@ -83,7 +83,7 @@ theorem triple (hq:q=1∨q=2) {z y x:K}
   (a:(p.r z).natDegree=d) (b:(p.r y).natDegree=d) (c:(p.r x).natDegree=d)
   (l:(j.Pz z).natDegree≤ m) (r:(j.Pz y).natDegree≤ m) (s:(j.Pz x).natDegree≤ m)
   (vn:v.V≠0):
-  j.A.natDegree+4*v.V.natDegree≤4*d+4*v.t.natDegree+m ∧
+  j.A.natDegree+4*v.V.natDegree≤4*d+4*v.t.natDegree+m∧
   f.H.natDegree+p.g.natDegree+2*v.V.natDegree≤2*v.t.natDegree+m:=by
  have E:=mixlow v hq zy a b l r
  have F:=mixlow v hq zx a c l s
@@ -112,7 +112,7 @@ theorem triple (hq:q=1∨q=2) {z y x:K}
  exact ⟨base,by omega⟩
 def excess (v:p.Reduced) (z:K):=v.V.natDegree-((p.r z).natDegree+v.t.natDegree+wY)
 def safe (v:p.Reduced) (g:Model u₀ u₁ q) (z:K):Prop:=
- (f.a z).natDegree+4*excess v z≤ g.WF-5242874 ∧
+ (f.a z).natDegree+4*excess v z≤ g.WF-5242874∧
  (f.H*f.b z).natDegree+2*excess v z≤ g.WF-5242874+2*wY
 end
 section
@@ -123,7 +123,7 @@ theorem safe_from (X₀:Pin f w g P Az) (hq:q=1∨q=2) (u:p.FlatFamily) {z y x:K
   (hx:(j.h z).natDegree≤(j.h x).natDegree):safe v g z:=by
  let k:=g.WF-5242874
  let m:=k+4*wY-(j.h z).natDegree
- have axis (w:K) (h:w∈u.U):(f.a w).natDegree≤ k ∧
+ have axis (w:K) (h:w∈u.U):(f.a w).natDegree≤ k∧
    (f.H*f.b w).natDegree≤ k+2*wY∧(f.c w).natDegree≤ k+4*wY:=by
   have mem:=(u.good w h).mem
   have d:=degABC (X₀.d w mem).D
@@ -230,7 +230,7 @@ structure Chosen {v:p.Reduced} {w:f.Rich} (u:v.Equiv w) (g:Model u₀ u₁ q) (B
  rt:IsCoprime (p.r u.z) v.t
  ra:IsCoprime (p.r u.z) j.A
  safe:Roof47.safe v g u.z
- cover: ∃U⊆u.V,u.V.card≤ U.card+55000000 ∧
+ cover: ∃U⊆u.V,u.V.card≤ U.card+55000000∧
   ∀y∈U,IsCoprime (p.r u.z) (p.xh y*graph w y*B y)∧Roof47.safe v g y
 theorem choose_anchor47 (w:f.Rich) (wide:f.Wider) (hq:q=1∨q=2) (u:p.FlatFamily)
   (pin:Pin f w g P Az) (pa:Span47.Param47 S 84 f.a) (B:K→ K[X]) (ok:∀y:K,p.Good y→ B y≠0∧(B y).natDegree≤40000000):
@@ -555,7 +555,7 @@ theorem crossing_cap48 (u:v.Equiv w) {y x:K} (hy:y=u.z∨y∈u.V) (hx:x∈u.V)
 end
 section
 theorem enough48 (u:v.Equiv w) (a:Span47.Param47 S 84 f.a) {z:K} (hz:z∈S):
-  ∃ x∈u.V,∃ y∈u.V,z≠x∧z≠y∧x≠y∧(j.h z).natDegree≤(j.h x).natDegree ∧
+  ∃ x∈u.V,∃ y∈u.V,z≠x∧z≠y∧x≠y∧(j.h z).natDegree≤(j.h x).natDegree∧
     (j.h z).natDegree≤(j.h y).natDegree:=by
  obtain ⟨F,fd,fe⟩:=a (f.a z).natDegree
  have n:(f.a z).coeff (f.a z).natDegree≠0:=leadingCoeff_ne_zero.mpr (f.an z hz)

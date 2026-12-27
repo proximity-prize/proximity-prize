@@ -48,7 +48,7 @@ local notation "K" => BinaryIRSProfile.Field
 noncomputable def mult (x:F) (p:F[X]):ℤ:=p.rootMultiplicity x
 theorem mult_nonneg (x:F) (p:F[X]):0 ≤ mult x p:=Int.natCast_nonneg _
 theorem mult_ord (x:F) (p:F[X]) :
-  mult x p=ord x (algebraMap F[X] (FractionRing F[X]) p) :=
+  mult x p=ord x (algebraMap F[X] (FractionRing F[X]) p):=
  (ord_algebraMap x p).symm
 theorem mult_mul (x:F) {p q:F[X]} (pn:p≠0) (qn:q≠0) :
   mult x (p*q)=mult x p+mult x q:=by
@@ -60,10 +60,10 @@ theorem mult_C (x c:F):mult x (C c)=0:=by
  simp[mult,rootMultiplicity_C]
 theorem mult_triangle (x:F) {p q r:F[X]} (pn:p≠0) (qn:q≠0) (rn:r≠0)
   (eq:p=q+r) :
-  min (mult x q) (mult x r) ≤ mult x p ∧
+  min (mult x q) (mult x r) ≤ mult x p∧
   (mult x q≠mult x r → mult x p=min (mult x q) (mult x r)):=by
  let f:=algebraMap F[X] (FractionRing F[X])
- have nz (a:F[X]) (h:a≠0):f a≠0 :=
+ have nz (a:F[X]) (h:a≠0):f a≠0:=
   (map_ne_zero_iff _ (IsFractionRing.injective F[X] (FractionRing F[X]))).mpr h
  have eg:f p=f q+f r:=by rw[eq,map_add]
  rw[mult_ord,mult_ord,mult_ord]
@@ -74,9 +74,9 @@ theorem mult_triangle (x:F) {p q r:F[X]} (pn:p≠0) (qn:q≠0) (rn:r≠0)
 namespace Caps
 variable {t l v D u T e:ℤ}
 private theorem unpack (b:Caps t l v D u T e) :
-  0≤ t∧0≤ l∧0≤ v∧0≤ D∧0≤ u∧0≤ T∧3*v≤ e ∧
-  1000*t+1278*l≤315050000+1210*v∧D+2*(l+u)+T≤2*t+4*l-4*v-5 ∧
-  e≤3*t-2097156+2*(D+2*(l+u)+T) :=
+  0≤ t∧0≤ l∧0≤ v∧0≤ D∧0≤ u∧0≤ T∧3*v≤ e∧
+  1000*t+1278*l≤315050000+1210*v∧D+2*(l+u)+T≤2*t+4*l-4*v-5∧
+  e≤3*t-2097156+2*(D+2*(l+u)+T):=
  ⟨b.t0,b.l0,b.v0,b.D0,b.u0,b.T0,b.high,b.short,b.syz,b.raw⟩
 theorem smallWr (b:Caps t l v D u T e)
   (wr:1000*t+1275*l≤315140000+1200*v)
@@ -149,8 +149,8 @@ private lemma sum_antidiagonal_symm_char2 (n:ℕ) (f:ℕ → F[X]) :
   intro ij h1 h2
   have e:=(Finset.mem_filter.mp h2).2
   rcases Finset.mem_union.mp h1 with h | h
-  ·have a:=(Finset.mem_filter.mp h).2; omega
-  ·have a:=(Finset.mem_filter.mp h).2; omega
+  ·have a:=(Finset.mem_filter.mp h).2;omega
+  ·have a:=(Finset.mem_filter.mp h).2;omega
  have hcov:(lo ∪ hi) ∪ eqSet=s:=by
   ext ij
   simp only[lo,hi,eqSet,Finset.mem_union,Finset.mem_filter]
@@ -186,8 +186,8 @@ private lemma sum_antidiagonal_symm_char2 (n:ℕ) (f:ℕ → F[X]) :
    simp only[eqSet,s,Finset.mem_filter,_root_.Finset.HasAntidiagonal.mem_antidiagonal,Finset.mem_singleton,
     Prod.mk.injEq]
    constructor
-   ·rintro ⟨h1,h2⟩; omega
-   ·rintro ⟨rfl,rfl⟩; omega
+   ·rintro ⟨h1,h2⟩;omega
+   ·rintro ⟨rfl,rfl⟩;omega
   rw[heq_single,Finset.sum_singleton,sq]
  ·rw[ite_eq_right hev]
   have heq_empty:eqSet = ∅:=by
@@ -250,7 +250,7 @@ theorem natDegree_hasseDeriv_le_sub (k:ℕ) (p:F[X]) :
  rw[coeff_eq_zero_of_natDegree_lt hgt,mul_zero]
 omit [CharP F 2] in
 theorem natDegree_hasseDeriv_le (k:ℕ) (p:F[X]) :
-  (hasseDeriv k p).natDegree≤p.natDegree :=
+  (hasseDeriv k p).natDegree≤p.natDegree:=
  (natDegree_hasseDeriv_le_sub k p).trans (Nat.sub_le _ _)
 theorem hasseDeriv_X_pow_two_pow (r m:ℕ) (hm:0 < m) :
   hasseDeriv m ((X:F[X]) ^ (2 ^ r))=if m=2 ^ r then 1 else 0:=by
@@ -287,8 +287,8 @@ theorem hasseDeriv_linearized_eq_C (M:F[X])
  by_cases hmem:m∈M.support
  ·rw[Finset.sum_eq_single m]
   ·simp
-  ·intro n _ hne; simp[Ne.symm hne]
-  ·intro hm'; exact (hm' hmem).elim
+  ·intro n _ hne;simp[Ne.symm hne]
+  ·intro hm';exact (hm' hmem).elim
  ·rw[Finset.sum_eq_zero]
   ·rw[notMem_support_iff.mp hmem,map_zero]
   ·intro n hn
@@ -298,7 +298,7 @@ theorem hasseDeriv_linearized_natDegree_le_zero (M:F[X])
   (hlin:∀ n:ℕ,M.coeff n≠0 → ∃ r:ℕ,n=2 ^ r) (m:ℕ) (hm:0 < m) :
   (hasseDeriv m M).natDegree≤0:=by
  rw[hasseDeriv_linearized_eq_C M hlin m hm,natDegree_C]
-noncomputable def hasseD (i:ℕ) (J E:F[X]):F[X] :=
+noncomputable def hasseD (i:ℕ) (J E:F[X]):F[X]:=
  E*hasseDeriv i J+J*hasseDeriv i E
 theorem hasseD_pow_locator_identity (M J E source:F[X]) (m i:ℕ) :
   let ℓ:=2 ^ m
@@ -323,9 +323,9 @@ theorem hasseD_pow_locator_identity (M J E source:F[X]) (m i:ℕ) :
    intro a b hab hd
    obtain ⟨q,rfl⟩:=hd
    have hqle:q ≤ i:=by
-    have hle:ℓ*q≤ℓ*i:=by rw[mul_comm ℓ i]; omega
+    have hle:ℓ*q≤ℓ*i:=by rw[mul_comm ℓ i];omega
     exact Nat.le_of_mul_le_mul_left hle hℓpos
-   refine ⟨q,hqle,mul_comm ℓ q, ?_⟩
+   refine ⟨q,hqle,mul_comm ℓ q,?_⟩
    rw[Nat.sub_mul]
    have:q*ℓ ≤ i*ℓ:=Nat.mul_le_mul_right ℓ hqle
    have hcomm:ℓ*q=q*ℓ:=mul_comm ℓ q
@@ -349,7 +349,7 @@ theorem hasseD_pow_locator_identity (M J E source:F[X]) (m i:ℕ) :
     exact Prod.ext (by rw[ha1,hb1,hqeq]) (by rw[ha2,hb2,hqeq])
    ·intro k hk
     rw[Finset.mem_range] at hk
-    refine ⟨(k*ℓ,(i-k)*ℓ), ?_, ?_⟩
+    refine ⟨(k*ℓ,(i-k)*ℓ),?_,?_⟩
     ·rw[Finset.mem_filter,_root_.Finset.HasAntidiagonal.mem_antidiagonal]
      refine ⟨?_,⟨i-k,by ring⟩⟩
      rw[← Nat.add_mul,Nat.add_sub_of_le (by omega)]
@@ -372,10 +372,10 @@ theorem hasseD_pow_locator_identity (M J E source:F[X]) (m i:ℕ) :
   simp only[zero_mul,hasseDeriv_zero,LinearMap.id_apply,Nat.sub_zero,add_comm]
   congr 1
   refine Finset.sum_bij (fun k _ => k+1) ?_ ?_ ?_ ?_
-  ·intro k hk; rw[Finset.mem_range] at hk; rw[Finset.mem_Icc]; omega
-  ·intro a _ b _ hab; omega
-  ·intro k hk; rw[Finset.mem_Icc] at hk; exact ⟨k-1,Finset.mem_range.mpr (by omega),by omega⟩
-  ·intro k _; rfl
+  ·intro k hk;rw[Finset.mem_range] at hk;rw[Finset.mem_Icc];omega
+  ·intro a _ b _ hab;omega
+  ·intro k hk;rw[Finset.mem_Icc] at hk;exact ⟨k-1,Finset.mem_range.mpr (by omega),by omega⟩
+  ·intro k _;rfl
  rw[hprod,hsplit_sum] at h1
  have hDpow:(hasseD i J E) ^ ℓ =
    E ^ ℓ*(hasseDeriv i J) ^ ℓ+(hasseDeriv i E) ^ ℓ*J ^ ℓ:=by
@@ -389,23 +389,23 @@ theorem hasseD_degree_cap (M J E source:F[X]) (j i:ℕ)
   (hloc:J ^ (2 ^ (j+2))=M*E ^ (2 ^ (j+2))+source) :
   4*(2 ^ j*(hasseD i J E).natDegree) ≤ max (8*(2 ^ j*E.natDegree)) (4*(2 ^ j*E.natDegree)+source.natDegree):=by
  let ℓ:=2 ^ (j+2)
- have hℓ:ℓ=4*2 ^ j:=by unfold ℓ; rw[pow_add]; ring
+ have hℓ:ℓ=4*2 ^ j:=by unfold ℓ;rw[pow_add];ring
  have hid:=hasseD_pow_locator_identity M J E source (j+2) i hloc
  change (hasseD i J E) ^ ℓ=_ at hid
- have hdeg_lhs:((hasseD i J E) ^ ℓ).natDegree=ℓ*(hasseD i J E).natDegree :=
+ have hdeg_lhs:((hasseD i J E) ^ ℓ).natDegree=ℓ*(hasseD i J E).natDegree:=
   natDegree_pow _ _
  have hdeg1:(E ^ ℓ*hasseDeriv (i*ℓ) source).natDegree≤ℓ*E.natDegree+source.natDegree:=by
   calc
    (E ^ ℓ*hasseDeriv (i*ℓ) source).natDegree
     ≤ (E ^ ℓ).natDegree+(hasseDeriv (i*ℓ) source).natDegree:=natDegree_mul_le
    _≤ℓ*E.natDegree+source.natDegree:=by
-     rw[natDegree_pow]; exact Nat.add_le_add_left (natDegree_hasseDeriv_le _ _) _
+     rw[natDegree_pow];exact Nat.add_le_add_left (natDegree_hasseDeriv_le _ _) _
  have hdeg2:((hasseDeriv i E) ^ ℓ*source).natDegree≤ℓ*E.natDegree+source.natDegree:=by
   calc
    ((hasseDeriv i E) ^ ℓ*source).natDegree
     ≤ ((hasseDeriv i E) ^ ℓ).natDegree+source.natDegree:=natDegree_mul_le
    _=ℓ*(hasseDeriv i E).natDegree+source.natDegree:=by rw[natDegree_pow]
-   _≤ℓ*E.natDegree+source.natDegree :=
+   _≤ℓ*E.natDegree+source.natDegree:=
      Nat.add_le_add_right (Nat.mul_le_mul_left ℓ (natDegree_hasseDeriv_le i E)) _
  have hdeg_sum :
    (∑ k∈Finset.Icc 1 i,hasseDeriv (k*ℓ) M*(hasseDeriv (i-k) E) ^ ℓ).natDegree ≤
@@ -419,18 +419,18 @@ theorem hasseD_degree_cap (M J E source:F[X]) (j i:ℕ)
    (hasseDeriv (k*ℓ) M*(hasseDeriv (i-k) E) ^ ℓ).natDegree
     ≤ (hasseDeriv (k*ℓ) M).natDegree+((hasseDeriv (i-k) E) ^ ℓ).natDegree:=natDegree_mul_le
    _≤0+ℓ*(hasseDeriv (i-k) E).natDegree:=by
-     rw[natDegree_pow]; exact Nat.add_le_add_right hM0 _
+     rw[natDegree_pow];exact Nat.add_le_add_right hM0 _
    _≤ℓ*E.natDegree:=by
-     rw[zero_add]; exact Nat.mul_le_mul_left ℓ (natDegree_hasseDeriv_le _ E)
+     rw[zero_add];exact Nat.mul_le_mul_left ℓ (natDegree_hasseDeriv_le _ E)
  have hdeg3 :
    (E ^ ℓ * ∑ k∈Finset.Icc 1 i,hasseDeriv (k*ℓ) M*(hasseDeriv (i-k) E) ^ ℓ).natDegree ≤
     2*(ℓ*E.natDegree):=by
   calc
    _≤(E ^ ℓ).natDegree +
-      (∑ k∈Finset.Icc 1 i,hasseDeriv (k*ℓ) M*(hasseDeriv (i-k) E) ^ ℓ).natDegree :=
+      (∑ k∈Finset.Icc 1 i,hasseDeriv (k*ℓ) M*(hasseDeriv (i-k) E) ^ ℓ).natDegree:=
      natDegree_mul_le
    _≤ℓ*E.natDegree+ℓ*E.natDegree:=by
-     rw[natDegree_pow]; exact Nat.add_le_add_left hdeg_sum _
+     rw[natDegree_pow];exact Nat.add_le_add_left hdeg_sum _
    _=2*(ℓ*E.natDegree):=by ring
  have htot:((hasseD i J E) ^ ℓ).natDegree ≤ max (2*(ℓ*E.natDegree)) (ℓ*E.natDegree+source.natDegree):=by
   rw[hid]
@@ -482,7 +482,7 @@ theorem order43_step (x:F) (J E:F[X]) (hn:J≠0) (hu:E.eval x≠0)
  have ho:d % 2=1:=by
   by_contra hc
   apply hb
-  refine ⟨d/2, ?_⟩
+  refine ⟨d/2,?_⟩
   rw[hd,pow_succ,mul_assoc]
   exact congrArg (fun a:ℕ => 2 ^ k*a) (show d=2*(d/2) by omega)
  let T:=X-C x
@@ -503,7 +503,7 @@ theorem order43_step (x:F) (J E:F[X]) (hn:J≠0) (hu:E.eval x≠0)
   contradiction
  have hlt:2 ^ k<2 ^ (k+1):=by
   have hp:0<2 ^ k:=by positivity
-  rw[pow_succ]; omega
+  rw[pow_succ];omega
  unfold hasseD at hz
  rw[heq,order43_frob _ _ (k+1) _ hlt.le,ite_eq_right hlt.ne,add_zero,
   order43_frob _ _ k _ le_rfl,ite_eq_left rfl] at hz
@@ -527,7 +527,7 @@ theorem order43_loss (x:F) (U:F[X]) (n i:ℕ) :
  | succ n ih =>
   rw[pow_succ',mul_assoc]
   cases i with
-  | zero => simp only[Nat.sub_zero,hasseDeriv_zero,LinearMap.id_apply,← mul_assoc,← pow_succ']; exact dvd_mul_right _ _
+  | zero => simp only[Nat.sub_zero,hasseDeriv_zero,LinearMap.id_apply,← mul_assoc,← pow_succ'];exact dvd_mul_right _ _
   | succ i =>
    rw[hasseDeriv_mul]
    apply Finset.dvd_sum
@@ -559,7 +559,6 @@ namespace Site
 variable {d h e n l u a r A B y s v:ℤ}
 def Triple54 (B u e n a v:ℤ):Prop:=
  v=0∨(v=1∧1≤B∧3+u≤e∧n=1∧1≤a)
-/-- Retain the order of A and charge marked points only where the pole needs it. -/
 theorem charge66 (p:Site d h e n l u a r A B y s)
   (tr:Triple54 B u e n a v):
   5*(d+2*u)+10*v ≤ 4*A+4*e+2*s:=by
@@ -625,7 +624,7 @@ theorem impossible (i:K →+* F) (δ L O E a A B:F[X]) (μ:F) (marked:Finset F)
   (upper:4*(A.natDegree:ℤ)+3*T≤2*(δ.natDegree:ℤ)+4*((L.natDegree:ℤ)+O.natDegree)+4*t)
   (mark:26*t+30*(L.natDegree:ℤ)+2*(marked.card:ℤ)≤8388648+30*v)
   (P:F[X]) (degP:(P.natDegree:ℤ)=v)
-  (triple:∀x:F,0<mult x P→ mult x P=1∧1≤mult x B ∧
+  (triple:∀x:F,0<mult x P→ mult x P=1∧1≤mult x B∧
    3+mult x O≤mult x E∧mult x (Ndom.map i)=1∧1≤mult x a)
   (sites: ∀ x:F,∃ h r y:ℤ,
    Site (mult x δ) h (mult x E) (mult x (Ndom.map i)) (mult x L)

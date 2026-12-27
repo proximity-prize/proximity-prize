@@ -1,53 +1,23 @@
 import ProximityPrize.SubmissionBinaryLower.MoreEdge72row9_72316
 import ProximityPrize.SubmissionBinaryLower.MoreEdge72row5_72345
 import ProximityPrize.SubmissionBinaryLower.TEdgeCost3x70
-
-
-
-
 import ProximityPrize.SubmissionBinaryLower.TEdgeLedger70
-
-
 import ProximityPrize.SubmissionBinaryLower.EdgeRefund13x72
-
 import ProximityPrize.SubmissionBinaryLower.MoreEdge72row15_72275
-
-
-
-
 import ProximityPrize.SubmissionBinaryLower.MoreEdge72row13_72043
-
-
-
-
 import ProximityPrize.SubmissionBinaryLower.EdgeRefund7x72
-
 import ProximityPrize.SubmissionBinaryLower.EdgeRefund6x72
-
-
-
-
 import ProximityPrize.SubmissionBinaryLower.EdgeRefund9x72
 import ProximityPrize.SubmissionBinaryLower.EdgeRefund10x72
-
-
 import ProximityPrize.SubmissionBinaryLower.EdgeRefund8x72
-
-
-
-
-
 import ProximityPrize.SubmissionBinaryLower.TEdgeCost9x70
 set_option linter.all false
 set_option Elab.async false
 section ProofsTEdgePart0x70
-set_option linter.all false
-set_option Elab.async false
 set_option maxHeartbeats 3700000
 set_option maxRecDepth 7600
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open AlphaTerminalLog6430
-
 theorem edgeAccount0x70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
  (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=16)):EdgeBill70 x db dp fund:=by
  have hh₀:=ac.hh
@@ -62,7 +32,7 @@ theorem edgeAccount0x70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
  have low:=Int.cast_le (R:=ℚ).mpr (show 32≤y by omega)
  have fee:=Int.cast_le (R:=ℚ).mpr mass
  push_cast at cash ds low fee
- left;refine ⟨?_, ?_⟩
+ left;refine ⟨?_,?_⟩
  ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
     ac.due72 edge73row0_31 0 (edge73row0_31_good (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
@@ -74,9 +44,8 @@ theorem edgeAccount0x70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
   linarith only[ii,iv,ik,ir,ie,ig,ic,cap73,dh73,bcap,fee,yd,refund]
  refine ⟨by linarith only[low,yd],?_⟩
  linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
-
 theorem edgeAccount1x70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
- (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=32 ∧ y≤18560 ∧ 3*m≤17408+1*y)):EdgeBill70 x db dp fund:=by
+ (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=32∧y≤18560∧3*m≤17408+1*y)):EdgeBill70 x db dp fund:=by
  have hh₀:=ac.hh
  have ht:=ac.ht
  have mass:=ac.mass
@@ -133,9 +102,8 @@ theorem edgeAccount1x70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
   have fee:=Int.cast_le (R:=ℚ).mpr bound68
   push_cast at cash ds low fee high
   linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
-
 theorem edgeAccount2x70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
- (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=32 ∧ 18624≤y)):EdgeBill70 x db dp fund:=by
+ (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=32∧18624≤y)):EdgeBill70 x db dp fund:=by
  have hh₀:=ac.hh
  have ht:=ac.ht
  have mass:=ac.mass
@@ -169,9 +137,8 @@ theorem edgeAccount2x70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
   have fee:=Int.cast_le (R:=ℚ).mpr mass
   push_cast at cash ds low fee
   linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
-
 theorem edgeAccount3x70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
- (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=64 ∧ y≤2560)):EdgeBill70 x db dp fund:=by
+ (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=64∧y≤2560)):EdgeBill70 x db dp fund:=by
  have hh₀:=ac.hh
  have ht:=ac.ht
  have mass:=ac.mass
@@ -208,20 +175,15 @@ theorem edgeAccount3x70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
   have fee:=Int.cast_le (R:=ℚ).mpr mass
   push_cast at cash ds low fee high
   linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
-
 end ProximityPrize.SubmissionBinaryLower.T60
 end ProofsTEdgePart0x70
-
 section ProofsTEdgePart3x70
-set_option linter.all false
-set_option Elab.async false
 set_option maxHeartbeats 3700000
 set_option maxRecDepth 7600
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open AlphaTerminalLog6430
-
 theorem edgeAccount12x70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
- (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=512 ∧ 1024≤y ∧ y≤3072 ∧ 8*m≤y-1016)):EdgeBill70 x db dp fund:=by
+ (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=512∧1024≤y∧y≤3072∧8*m≤y-1016)):EdgeBill70 x db dp fund:=by
  have hh₀:=ac.hh
  have ht:=ac.ht
  have mass:=ac.mass
@@ -236,7 +198,7 @@ theorem edgeAccount12x70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
  have high:=Int.cast_le (R:=ℚ).mpr (show y≤3072 by omega)
  have fee:=Int.cast_le (R:=ℚ).mpr bound68
  push_cast at cash ds low fee high
- right;right;right;right;right;right;right;right;right;right;right;right;left;refine ⟨?_, ?_⟩
+ right;right;right;right;right;right;right;right;right;right;right;right;left;refine ⟨?_,?_⟩
  ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
     ac.due72 edge73row12_94 1 (edge73row12_94_good (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
@@ -286,10 +248,8 @@ theorem edgeAccount12x70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
   have dh72:=Int.cast_le (R:=ℚ).mpr (show d≤ -128 by omega)
   push_cast at cap72 dh72
   linarith only[ii,iv,ik,ir,ie,ig,ic,cap72,dh72,bcap,fee,yd,refund]
-
-
 theorem edgeAccount13x70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
- (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=512 ∧ 4096≤y)):EdgeBill70 x db dp fund:=by
+ (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=512∧4096≤y)):EdgeBill70 x db dp fund:=by
  have hh₀:=ac.hh
  have ht:=ac.ht
  have mass:=ac.mass
@@ -331,10 +291,8 @@ theorem edgeAccount13x70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
   have dh72:=Int.cast_le (R:=ℚ).mpr (show d≤ -128 by omega)
   push_cast at cap72 dh72
   linarith only[ii,iv,ik,ir,ie,ig,ic,cap72,dh72,bcap,fee,yd,refund]
-
-
 theorem edgeAccount14x70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
- (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=1024 ∧ 2048≤y ∧ y≤2048 ∧ 1*m≤1+0*y)):EdgeBill70 x db dp fund:=by
+ (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=1024∧2048≤y∧y≤2048∧1*m≤1+0*y)):EdgeBill70 x db dp fund:=by
  have hh₀:=ac.hh
  have ht:=ac.ht
  have mass:=ac.mass
@@ -369,10 +327,8 @@ theorem edgeAccount14x70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
   have dh72:=Int.cast_le (R:=ℚ).mpr (show d≤ -256 by omega)
   push_cast at cap72 dh72
   linarith only[ii,iv,ik,ir,ie,ig,ic,cap72,dh72,bcap,fee,yd,refund]
-
-
 theorem edgeAccount15x70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
- (ac:EdgeLedger70 x h H y m db dp fund) (row:(1024≤H ∧ 4096≤y)):EdgeBill70 x db dp fund:=by
+ (ac:EdgeLedger70 x h H y m db dp fund) (row:(1024≤H∧4096≤y)):EdgeBill70 x db dp fund:=by
  have hh₀:=ac.hh
  have ht:=ac.ht
  have mass:=ac.mass
@@ -386,7 +342,7 @@ theorem edgeAccount15x70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
  have low:=Int.cast_le (R:=ℚ).mpr (show 4096≤y by omega)
  have fee:=Int.cast_le (R:=ℚ).mpr mass
  push_cast at cash ds low fee
- right;right;right;right;right;right;right;right;right;right;right;right;right;right;right;refine ⟨?_, ?_⟩
+ right;right;right;right;right;right;right;right;right;right;right;right;right;right;right;refine ⟨?_,?_⟩
  ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
     ac.due72 edge73row15_93 3 (edge73row15_93_good (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
@@ -425,20 +381,15 @@ theorem edgeAccount15x70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
   have fee:=Int.cast_le (R:=ℚ).mpr mass
   push_cast at cash ds low fee
   linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
-
 end ProximityPrize.SubmissionBinaryLower.T60
 end ProofsTEdgePart3x70
-
 section ProofsTEdgePart1x70
-set_option linter.all false
-set_option Elab.async false
 set_option maxHeartbeats 3700000
 set_option maxRecDepth 7600
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open AlphaTerminalLog6430
-
 theorem edgeAccount4x70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
- (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=64 ∧ 2560≤y ∧ y≤9344 ∧ 20*m≤0+11*y)):EdgeBill70 x db dp fund:=by
+ (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=64∧2560≤y∧y≤9344∧20*m≤0+11*y)):EdgeBill70 x db dp fund:=by
  have hh₀:=ac.hh
  have ht:=ac.ht
  have mass:=ac.mass
@@ -485,9 +436,8 @@ theorem edgeAccount4x70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
   have fee:=Int.cast_le (R:=ℚ).mpr bound68
   push_cast at cash ds low fee high
   linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
-
 theorem edgeAccount5x70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
- (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=64 ∧ 9472≤y ∧ y≤11904 ∧ 25*m≤0+13*y)):EdgeBill70 x db dp fund:=by
+ (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=64∧9472≤y∧y≤11904∧25*m≤0+13*y)):EdgeBill70 x db dp fund:=by
  have hh₀:=ac.hh
  have ht:=ac.ht
  have mass:=ac.mass
@@ -502,7 +452,7 @@ theorem edgeAccount5x70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
  have high:=Int.cast_le (R:=ℚ).mpr (show y≤11904 by omega)
  have fee:=Int.cast_le (R:=ℚ).mpr bound68
  push_cast at cash ds low fee high
- right;right;right;right;right;left;refine ⟨?_, ?_, ?_⟩
+ right;right;right;right;right;left;refine ⟨?_,?_,?_⟩
  ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
     ac.due72 edge73row6_40 0 (edge73row6_40_good (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
@@ -553,9 +503,8 @@ theorem edgeAccount5x70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
   have fee:=Int.cast_le (R:=ℚ).mpr bound68
   push_cast at cash ds low fee high
   linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
-
 theorem edgeAccount6x70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
- (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=64 ∧ 12032≤y ∧ y≤14208 ∧ 255*m≤13056+128*y)):EdgeBill70 x db dp fund:=by
+ (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=64∧12032≤y∧y≤14208∧255*m≤13056+128*y)):EdgeBill70 x db dp fund:=by
  have hh₀:=ac.hh
  have ht:=ac.ht
  have mass:=ac.mass
@@ -570,7 +519,7 @@ theorem edgeAccount6x70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
  have high:=Int.cast_le (R:=ℚ).mpr (show y≤14208 by omega)
  have fee:=Int.cast_le (R:=ℚ).mpr bound68
  push_cast at cash ds low fee high
- right;right;right;right;right;right;left;refine ⟨?_, ?_, ?_⟩
+ right;right;right;right;right;right;left;refine ⟨?_,?_,?_⟩
  ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
     ac.due72 edge73row6_40 0 (edge73row6_40_good (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
@@ -639,10 +588,8 @@ theorem edgeAccount6x70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
   have dh72:=Int.cast_le (R:=ℚ).mpr (show d≤ -16 by omega)
   push_cast at cap72 dh72
   linarith only[ii,iv,ik,ir,ie,ig,ic,cap72,dh72,bcap,fee,yd,refund]
-
-
 theorem edgeAccount7x70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
- (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=64 ∧ 14336≤y)):EdgeBill70 x db dp fund:=by
+ (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=64∧14336≤y)):EdgeBill70 x db dp fund:=by
  have hh₀:=ac.hh
  have ht:=ac.ht
  have mass:=ac.mass
@@ -656,7 +603,7 @@ theorem edgeAccount7x70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
  have low:=Int.cast_le (R:=ℚ).mpr (show 14336≤y by omega)
  have fee:=Int.cast_le (R:=ℚ).mpr mass
  push_cast at cash ds low fee
- right;right;right;right;right;right;right;left;refine ⟨?_, ?_⟩
+ right;right;right;right;right;right;right;left;refine ⟨?_,?_⟩
  ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
     ac.due72 edge73row6_40 0 (edge73row6_40_good (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
@@ -685,20 +632,15 @@ theorem edgeAccount7x70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
   have dh72:=Int.cast_le (R:=ℚ).mpr (show d≤ -16 by omega)
   push_cast at cap72 dh72
   linarith only[ii,iv,ik,ir,ie,ig,ic,cap72,dh72,bcap,fee,yd,refund]
-
 end ProximityPrize.SubmissionBinaryLower.T60
 end ProofsTEdgePart1x70
-
 section ProofsTEdgePart2x70
-set_option linter.all false
-set_option Elab.async false
 set_option maxHeartbeats 3700000
 set_option maxRecDepth 7600
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open AlphaTerminalLog6430
-
 theorem edgeAccount8x70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
- (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=128 ∧ 256≤y ∧ y≤8192 ∧ 5*m≤400+2*y)):EdgeBill70 x db dp fund:=by
+ (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=128∧256≤y∧y≤8192∧5*m≤400+2*y)):EdgeBill70 x db dp fund:=by
  have hh₀:=ac.hh
  have ht:=ac.ht
  have mass:=ac.mass
@@ -713,7 +655,7 @@ theorem edgeAccount8x70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
  have high:=Int.cast_le (R:=ℚ).mpr (show y≤8192 by omega)
  have fee:=Int.cast_le (R:=ℚ).mpr bound68
  push_cast at cash ds low fee high
- right;right;right;right;right;right;right;right;left;refine ⟨?_, ?_, ?_⟩
+ right;right;right;right;right;right;right;right;left;refine ⟨?_,?_,?_⟩
  ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
     ac.due72 edge73row8_94 1 (edge73row8_94_good (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
@@ -782,10 +724,8 @@ theorem edgeAccount8x70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
   have dh72:=Int.cast_le (R:=ℚ).mpr (show d≤ -32 by omega)
   push_cast at cap72 dh72
   linarith only[ii,iv,ik,ir,ie,ig,ic,cap72,dh72,bcap,fee,yd,refund]
-
-
 theorem edgeAccount9x70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
- (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=128 ∧ 8448≤y)):EdgeBill70 x db dp fund:=by
+ (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=128∧8448≤y)):EdgeBill70 x db dp fund:=by
  have hh₀:=ac.hh
  have ht:=ac.ht
  have mass:=ac.mass
@@ -799,7 +739,7 @@ theorem edgeAccount9x70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
  have low:=Int.cast_le (R:=ℚ).mpr (show 8448≤y by omega)
  have fee:=Int.cast_le (R:=ℚ).mpr mass
  push_cast at cash ds low fee
- right;right;right;right;right;right;right;right;right;left;refine ⟨?_, ?_⟩
+ right;right;right;right;right;right;right;right;right;left;refine ⟨?_,?_⟩
  ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
     ac.due72 edge73row9_94 9 (edge73row9_94_good (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
@@ -855,10 +795,8 @@ theorem edgeAccount9x70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
   have dh72:=Int.cast_le (R:=ℚ).mpr (show d≤ -32 by omega)
   push_cast at cap72 dh72
   linarith only[ii,iv,ik,ir,ie,ig,ic,cap72,dh72,bcap,fee,yd,refund]
-
-
 theorem edgeAccount10x70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
- (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=256 ∧ 512≤y ∧ y≤3584 ∧ 3*m≤0+1*y)):EdgeBill70 x db dp fund:=by
+ (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=256∧512≤y∧y≤3584∧3*m≤0+1*y)):EdgeBill70 x db dp fund:=by
  have hh₀:=ac.hh
  have ht:=ac.ht
  have mass:=ac.mass
@@ -873,7 +811,7 @@ theorem edgeAccount10x70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
  have high:=Int.cast_le (R:=ℚ).mpr (show y≤3584 by omega)
  have fee:=Int.cast_le (R:=ℚ).mpr bound68
  push_cast at cash ds low fee high
- right;right;right;right;right;right;right;right;right;right;left;refine ⟨?_, ?_, ?_⟩
+ right;right;right;right;right;right;right;right;right;right;left;refine ⟨?_,?_,?_⟩
  ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
     ac.due72 edge73row10_51 0 (edge73row10_51_good (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
@@ -922,10 +860,8 @@ theorem edgeAccount10x70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
   have dh72:=Int.cast_le (R:=ℚ).mpr (show d≤ -64 by omega)
   push_cast at cap72 dh72
   linarith only[ii,iv,ik,ir,ie,ig,ic,cap72,dh72,bcap,fee,yd,refund]
-
-
 theorem edgeAccount11x70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
- (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=256 ∧ 4096≤y)):EdgeBill70 x db dp fund:=by
+ (ac:EdgeLedger70 x h H y m db dp fund) (row:(H=256∧4096≤y)):EdgeBill70 x db dp fund:=by
  have hh₀:=ac.hh
  have ht:=ac.ht
  have mass:=ac.mass
@@ -939,7 +875,7 @@ theorem edgeAccount11x70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
  have low:=Int.cast_le (R:=ℚ).mpr (show 4096≤y by omega)
  have fee:=Int.cast_le (R:=ℚ).mpr mass
  push_cast at cash ds low fee
- right;right;right;right;right;right;right;right;right;right;right;left;refine ⟨?_, ?_⟩
+ right;right;right;right;right;right;right;right;right;right;right;left;refine ⟨?_,?_⟩
  ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,amt,z,account,dn,bcap,refund,pay⟩:=
     ac.due72 edge73row11_94 34 (edge73row11_94_good (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
@@ -968,6 +904,5 @@ theorem edgeAccount11x70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
   have dh72:=Int.cast_le (R:=ℚ).mpr (show d≤ -64 by omega)
   push_cast at cap72 dh72
   linarith only[ii,iv,ik,ir,ie,ig,ic,cap72,dh72,bcap,fee,yd,refund]
-
 end ProximityPrize.SubmissionBinaryLower.T60
 end ProofsTEdgePart2x70

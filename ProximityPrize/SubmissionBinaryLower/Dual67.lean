@@ -19,7 +19,7 @@ theorem halfDual60 {D:I→I→ℝ} {a p r t:I→ℝ} {V c η e res ρ W:ℝ}
  (ect:∑i,(3*a i+W+c*p i)*t i≤e)
  (le:c≤6*η)
  (cov:∀u:I→ℝ,0≤η^2*ρ+2*η*(∑i,u i*p i)+∑i,u i*(∑j,D i j*u j)):
- 3*∑i,r i+W*∑i,t i+c*∑i,t i*p i≤e ∧
+ 3*∑i,r i+W*∑i,t i+c*∑i,t i*p i≤e∧
  ∀z l:ℝ,6*z*∑i,a i+6*z*η*∑i,p i-res-3*z^2*∑i,∑j,D i j≤
   3*η^2*ρ+(6*η-c)*∑i,r i*p i-V*∑i,r i+
    6*l*((∑i,r i)-z*Fintype.card I+η*∑i,t i*p i)+3*l^2*∑i,t i:=by
@@ -33,7 +33,7 @@ theorem halfDual60 {D:I→I→ℝ} {a p r t:I→ℝ} {V c η e res ρ W:ℝ}
     simp only[potential,Finset.sum_mul]
     apply Finset.sum_congr rfl
     intro i _
-    rw[sym i j]; ring
+    rw[sym i j];ring
    _=_:=by rw[vt,one_mul]
  constructor
  ·apply le_trans _ ect
@@ -58,7 +58,7 @@ theorem halfDual60 {D:I→I→ℝ} {a p r t:I→ℝ} {V c η e res ρ W:ℝ}
   rw[show (6*l-V)*∑i,r i=(3*l-V)*∑i,r i+3*l*∑i,a i*t i by rw[dual];ring]
   apply le_trans _ (add_le_add_left (add_le_add_left (add_le_add_left bill _) _) _)
   simp only[Finset.mul_sum,←Finset.sum_add_distrib]
-  exact le_of_eq (Finset.sum_congr rfl (fun i _=>by unfold v; ring))
+  exact le_of_eq (Finset.sum_congr rfl (fun i _=>by unfold v;ring))
  have h:=tangent54 v sym ve c _ _ η z ρ hit.le pay le cov
  rw[Finset.sum_add_distrib,Finset.sum_const,Finset.card_univ,nsmul_eq_mul] at h
  linarith only[h]
@@ -99,9 +99,9 @@ theorem lowProjectedPair67 [Infinite L] (v:Inputs g B d e P Q a k M) (pos:∀i,0
   (pay:∀i,X^(t₀*a i+b₀)∣form f s (P i) (Q i))
   (η ρ:ℝ) (le:0≤6*η) (cov0:lowCover60 p ρ (kernel P Q M)):
   ∃R T H U:ℝ,0≤R∧0≤T∧0≤H∧0≤U∧H≤R∧H≤w∧
-   ((∃u:L[X][X],u.natDegree≤5 ∧ (∀i,X^(a i)∣form u 5 (P i) (Q i)) ∧ Trial u 5 P Q p 2)→H≤2) ∧
-   U≤T∧U≤ρ ∧
-   t₀*R+b₀*T≤s ∧
+   ((∃u:L[X][X],u.natDegree≤5∧(∀i,X^(a i)∣form u 5 (P i) (Q i))∧Trial u 5 P Q p 2)→H≤2)∧
+   U≤T∧U≤ρ∧
+   t₀*R+b₀*T≤s∧
    ∀z l:ℝ,6*z*∑i,(a i:ℝ)+6*z*η*∑i,(p i:ℝ)-
     ((resultant g B d e).rootMultiplicity 0:ℝ)-3*z^2*∑i,∑j,kernel P Q M i j≤
      3*η^2*ρ+6*η*H-V*R+6*l*(R-z*Fintype.card I+η*U)+3*l^2*T:=by
@@ -195,8 +195,8 @@ theorem lowDual60 [Infinite L] (v:Inputs g B d e P Q a k M) (pos:∀i,0< M i)
   {f:L[X][X]} {s t₀ b₀:ℕ} (ts:t₀=1∨t₀=3) (vb:b₀≤V) (fd:f.natDegree≤s) (fp:f.map (evalRingHom 0)≠0)
   (pay:∀i,X^(t₀*a i+b₀)∣form f s (P i) (Q i))
   (η ρ:ℝ) (le:0≤6*η) (cov0:lowCover60 p ρ (kernel P Q M)):
-  ∃R T H U:ℝ,0≤R∧0≤T∧0≤H∧0≤U∧H≤R∧H≤w∧U≤T∧U≤ρ ∧
-   t₀*R+b₀*T≤s ∧
+  ∃R T H U:ℝ,0≤R∧0≤T∧0≤H∧0≤U∧H≤R∧H≤w∧U≤T∧U≤ρ∧
+   t₀*R+b₀*T≤s∧
    ∀z l:ℝ,6*z*∑i,(a i:ℝ)+6*z*η*∑i,(p i:ℝ)-
     ((resultant g B d e).rootMultiplicity 0:ℝ)-3*z^2*∑i,∑j,kernel P Q M i j≤
      3*η^2*ρ+6*η*H-V*R+6*l*(R-z*Fintype.card I+η*U)+3*l^2*T:=by

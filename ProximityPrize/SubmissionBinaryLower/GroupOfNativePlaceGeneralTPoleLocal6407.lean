@@ -34,7 +34,7 @@ theorem general_quotient_at_high_fit (x:F) {q v r M U:E}
   by_cases z:v=0
   ·exact Or.inl (by rw[z,zero_pow (by decide:(2:ℕ)≠0),mul_zero])
   rw[ord_mul x qn (pow_ne_zero _ z),ord_pow x z]
-  exact Or.inr (by have h:=fit.resolve_left z; omega)
+  exact Or.inr (by have h:=fit.resolve_left z;omega)
  have h:=general_ord_add_lower x (quot ▸ mul_ne_zero (pow_ne_zero _ Mn) Un) r2 qv
  rw[min_self,←quot,ord_mul x (pow_ne_zero _ Mn) Un,ord_pow x Mn,M1] at h
  omega
@@ -79,8 +79,8 @@ theorem general_companion_pole_off_high (x:F) {p q r v M J k U:E}
     rw[max_eq_left (by omega)] at pos
     omega
    rw[max_eq_right (by omega),neg_neg]
-  have vn:v≠0:=fun z => by rw[z,general_ord_zero] at vo; omega
-  have j:=(general_polar_quotient_order x qn vn Mn line (Or.inr (by rw[eq0,vo]; omega))).2
+  have vn:v≠0:=fun z => by rw[z,general_ord_zero] at vo;omega
+  have j:=(general_polar_quotient_order x qn vn Mn line (Or.inr (by rw[eq0,vo];omega))).2
   rw[me,eq0,vo] at j
   rw[max_eq_right (by omega)] at J0 ⊢
   rw[min_eq_right (by omega)] at eU
@@ -115,8 +115,8 @@ theorem general_companion_pole_off_high_neg_J (x:F) {p q r v M J k U:E}
     rw[max_eq_left (by omega)] at pos
     omega
    rw[max_eq_right (by omega),neg_neg]
-  have vn:v≠0:=fun z => by rw[z,general_ord_zero] at vo; omega
-  have j:=(general_polar_quotient_order x qn vn Mn line (Or.inr (by rw[eq0,vo]; omega))).2
+  have vn:v≠0:=fun z => by rw[z,general_ord_zero] at vo;omega
+  have j:=(general_polar_quotient_order x qn vn Mn line (Or.inr (by rw[eq0,vo];omega))).2
   rw[me,eq0,vo] at j
   rw[min_eq_right (by omega)] at eU
   omega
@@ -136,7 +136,7 @@ theorem general_companion_pole_high (x:F) {p q r V M J k U:E}
  ·have U0:=general_quotient_at_high_fit x qn Mn Un M1 q0 r2 fit quot
   omega
  have vn:V≠0:=fun z => fit (Or.inl z)
- have vo:ord x V≤0:=by by_contra! h; exact fit (Or.inr (by omega))
+ have vo:ord x V≤0:=by by_contra! h;exact fit (Or.inr (by omega))
  obtain ⟨pp,kk⟩:=mixed vn vo
  have oo:=general_quotient_at_high_mismatch x qn vn Mn Un M1 r2 quot
  by_cases h:ord x q+ord x V≤0
@@ -269,18 +269,18 @@ theorem general_T_pole_high (x:F) {a b c V H M R T k:E}
     by_cases z:V=0
     ·exact Or.inl (by rw[z,zero_pow (by decide:(4:ℕ)≠0),mul_zero])
     rw[ord_mul x an (pow_ne_zero _ z),ord_pow x z]
-    exact Or.inr (by have v:=fit.resolve_left z; omega)
-   have bn:b≠0:=fun z => by rw[z,general_ord_zero] at b1; omega
+    exact Or.inr (by have v:=fit.resolve_left z;omega)
+   have bn:b≠0:=fun z => by rw[z,general_ord_zero] at b1;omega
    have bV:b*V^2=0∨3≤ ord x (b*V^2):=by
     by_cases z:V=0
     ·exact Or.inl (by rw[z,zero_pow (by decide:(2:ℕ)≠0),mul_zero])
     rw[ord_mul x bn (pow_ne_zero _ z),ord_pow x z]
-    exact Or.inr (by have v:=fit.resolve_left z; omega)
+    exact Or.inr (by have v:=fit.resolve_left z;omega)
    have o:=sum_three_lower x (Hform ▸ Hn) aV bV c3
    rw[←Hform] at o
    omega
   ·have Vn:V≠0:=fun z => fit (Or.inl z)
-   have v0:ord x V≤0:=by by_contra! h; exact fit (Or.inr (by omega))
+   have v0:ord x V≤0:=by by_contra! h;exact fit (Or.inr (by omega))
    have loc:=quartic_lower_at_plane x an Hn Hform (by omega) c0
    dsimp only at loc
    rw[max_eq_right (by omega)] at loc
@@ -301,7 +301,7 @@ theorem general_companion_T_poles_off_high (x:F) {a b c p q r v H M J k U R T:E}
   (p0:0≤ ord x p) (q0:0≤ ord x q) (r0:0≤ ord x r)
   (e:ℤ) (e01:e=0∨e=1) (me:ord x M=e)
   (kmin:max 0 (-ord x v)-2*ord x M≤ ord x k) :
-  -4*e≤ ord x k+max 0 (-ord x J)+ord x U ∧
+  -4*e≤ ord x k+max 0 (-ord x J)+ord x U∧
   2*max 0 (-ord x T)≤2*ord x k+ord x a+6*e:=by
  rw[me] at kmin
  have nn:0≤ e:=by rcases e01 with h|h<;>omega
@@ -354,18 +354,18 @@ theorem general_T_pole_high_no_a (x:F) {a b c V H M R T k:E}
     by_cases z:V=0
     ·exact Or.inl (by rw[z,zero_pow (by decide:(4:ℕ)≠0),mul_zero])
     rw[ord_mul x an (pow_ne_zero _ z),ord_pow x z]
-    exact Or.inr (by have v:=fit.resolve_left z; omega)
-   have bn:b≠0:=fun z => by rw[z,general_ord_zero] at b1; omega
+    exact Or.inr (by have v:=fit.resolve_left z;omega)
+   have bn:b≠0:=fun z => by rw[z,general_ord_zero] at b1;omega
    have bV:b*V^2=0∨3≤ ord x (b*V^2):=by
     by_cases z:V=0
     ·exact Or.inl (by rw[z,zero_pow (by decide:(2:ℕ)≠0),mul_zero])
     rw[ord_mul x bn (pow_ne_zero _ z),ord_pow x z]
-    exact Or.inr (by have v:=fit.resolve_left z; omega)
+    exact Or.inr (by have v:=fit.resolve_left z;omega)
    have o:=sum_three_lower x (Hform ▸ Hn) aV bV c3
    rw[←Hform] at o
    omega
   ·have Vn:V≠0:=fun z => fit (Or.inl z)
-   have v0:ord x V≤0:=by by_contra! h; exact fit (Or.inr (by omega))
+   have v0:ord x V≤0:=by by_contra! h;exact fit (Or.inr (by omega))
    have loc:=quartic_lower_at_plane x an Hn Hform (by omega) c0
    dsimp only at loc
    rw[max_eq_right (by omega)] at loc
@@ -388,7 +388,7 @@ theorem general_T_pole_high_no_a_three (x:F) {a b c V H M R T k:E}
   max 0 (-ord x T)≤ ord x k-4:=by
  obtain ⟨Hn,cap⟩:=general_quartic_T_upper_order x an Mn Tn Md unit normal
  rw[me] at cap
- have bn:b≠0:=fun z => by rw[z,general_ord_zero] at b3; omega
+ have bn:b≠0:=fun z => by rw[z,general_ord_zero] at b3;omega
  by_cases tp:ord x T<0
  ·rw[max_eq_right (by omega)]
   by_cases fit:V=0∨1≤ ord x V
@@ -396,17 +396,17 @@ theorem general_T_pole_high_no_a_three (x:F) {a b c V H M R T k:E}
     by_cases z:V=0
     ·exact Or.inl (by rw[z,zero_pow (by decide:(4:ℕ)≠0),mul_zero])
     rw[ord_mul x an (pow_ne_zero _ z),ord_pow x z]
-    exact Or.inr (by have v:=fit.resolve_left z; omega)
+    exact Or.inr (by have v:=fit.resolve_left z;omega)
    have bV:b*V^2=0∨5≤ ord x (b*V^2):=by
     by_cases z:V=0
     ·exact Or.inl (by rw[z,zero_pow (by decide:(2:ℕ)≠0),mul_zero])
     rw[ord_mul x bn (pow_ne_zero _ z),ord_pow x z]
-    exact Or.inr (by have v:=fit.resolve_left z; omega)
+    exact Or.inr (by have v:=fit.resolve_left z;omega)
    have o:=sum_three_lower x (Hform ▸ Hn) aV bV c5
    rw[←Hform] at o
    omega
   ·have Vn:V≠0:=fun z => fit (Or.inl z)
-   have v0:ord x V≤0:=by by_contra! h; exact fit (Or.inr (by omega))
+   have v0:ord x V≤0:=by by_contra! h;exact fit (Or.inr (by omega))
    let s:=min (ord x a+4*ord x V) (3+2*ord x V)
    have aV:a*V^4=0∨s≤ ord x (a*V^4):=by
     rw[ord_mul x an (pow_ne_zero _ Vn),ord_pow x Vn]
@@ -416,7 +416,7 @@ theorem general_T_pole_high_no_a_three (x:F) {a b c V H M R T k:E}
     rw[ord_mul x bn (pow_ne_zero _ Vn),ord_pow x Vn]
     have hs:s≤3+2*ord x V:=min_le_right _ _
     exact Or.inr (by omega)
-   have cB:c=0∨s≤ ord x c :=
+   have cB:c=0∨s≤ ord x c:=
     c5.imp_right (fun hc => by
      have hs:s≤3+2*ord x V:=min_le_right _ _
      omega)
@@ -448,11 +448,11 @@ local notation "I" => BinaryIRSProfile.Index
 local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
 attribute [local irreducible] Ndom
-noncomputable def nativePolarQuotient {D:KerD45Data} (S:KerD45Syzygy D) (p q:K[X]):E :=
+noncomputable def nativePolarQuotient {D:KerD45Data} (S:KerD45Syzygy D) (p q:K[X]):E:=
  (planeMap q*planeValue S+planeMap p)/planeMap Ndom
-noncomputable def nativePolarDenDegree {D:KerD45Data} (S:KerD45Syzygy D) (p q:K[X]):ℕ :=
+noncomputable def nativePolarDenDegree {D:KerD45Data} (S:KerD45Syzygy D) (p q:K[X]):ℕ:=
  (ratModel (ext (nativePolarQuotient S p q))).denom.natDegree
-private theorem nz (p:K[X]) (pn:p≠0):planeMap p≠0 :=
+private theorem nz (p:K[X]) (pn:p≠0):planeMap p≠0:=
  fun z => pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
 private theorem Mn:planeMap Ndom≠0:=nz _ (fun z => by
  have h:=locator_degree
@@ -486,9 +486,9 @@ theorem native_polar_mass_site {D:KerD45Data} (S:KerD45Syzygy D)
    unfold nativeDeterminantValue
    rw[mul_comm ((planeMap Ndom)^2),div_mul_cancel₀ _ (pow_ne_zero _ Mn)]
   simpa only [M,k,P,Q,R,map_mul,map_pow,map_add] using congrArg ext h
- have P0:0≤ ord x P:=by dsimp only[P]; rw[extended_polynomial_order]; positivity
- have Q0:0≤ ord x Q:=by dsimp only[Q]; rw[extended_polynomial_order]; positivity
- have R0:0≤ ord x R:=by dsimp only[R]; rw[extended_polynomial_order]; positivity
+ have P0:0≤ ord x P:=by dsimp only[P];rw[extended_polynomial_order];positivity
+ have Q0:0≤ ord x Q:=by dsimp only[Q];rw[extended_polynomial_order];positivity
+ have R0:0≤ ord x R:=by dsimp only[R];rw[extended_polynomial_order];positivity
  have Pv:0≤ ord x (P^2*v):=polynomial_product_regular S 2 0 p p2 x
  have Qv:0≤ ord x (Q^2*v):=polynomial_product_regular S 2 1 q q2 x
  have Rv:0≤ ord x (R^2*v):=polynomial_product_regular S 1 0 r r2 x
@@ -519,13 +519,13 @@ theorem native_polar_mass_site {D:KerD45Data} (S:KerD45Syzygy D)
    have Pe:P₀=P+Q*ext (planeMap y):=by simp only[P₀,P,Q,map_add,map_mul]
    have Re:R₀=R+Q*(ext (planeMap y))^2:=by simp only[R₀,R,Q,map_add,map_mul,map_pow]
    obtain ⟨e₁,e₂,_⟩:=translated_sums Q P R v (ext (planeMap y))
-   have line':M*J=Q*V+P₀:=by rw[Ve,Pe,e₁]; exact line
-   have det':M^2*k=P₀^2+Q*R₀:=by rw[Pe,Re,e₂]; exact det
+   have line':M*J=Q*V+P₀:=by rw[Ve,Pe,e₁];exact line
+   have det':M^2*k=P₀^2+Q*R₀:=by rw[Pe,Re,e₂];exact det
    have P1:P₀=0∨1≤ ord x P₀:=by
     rw[ix]
     apply extended_order_at_least _ _ 1
     have d:=(native_high_shifted_wronskian_orders i hi p q r p2 q2 r2).1
-    exact d.imp (by intro z; rw[z,map_zero]) (by intro z; rw[ord_algebraMap]; exact_mod_cast z)
+    exact d.imp (by intro z;rw[z,map_zero]) (by intro z;rw[ord_algebraMap];exact_mod_cast z)
    obtain ⟨R2,mixed⟩:=shifted_mixture_of_extension S p q r qn bn p2 q2 r2 i hi (cap i) x ix
    have h:=general_polar_mass_high x Qn Mne kn line' det' Mo Q0 P1 R2 mixed
    rw[al,mul_zero,add_zero]

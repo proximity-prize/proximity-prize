@@ -40,18 +40,18 @@ theorem row50T (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
  have bo:=p.leading_odd
  have pc:=p.second_companion
  have pe:=p.parity37
- have hy:0≤ y∧y≤1:=by have:=p.source; clear * - this;omega
- have hi:0≤ i∧i≤ e∧e≤1:=by have:=p.site; clear * - this;omega
- have fac:a+h=4*d+3*y:=by clear * - hf ho; omega
- have fee:a≤4*d+3*y+i:=by clear * - fac hh; omega
- have dd : -i≤ d:=by clear * - fee ha hi hy; omega
- have kk:m-2*i≤ k:=by clear * - kd; omega
- have az:a%2≤ a:=by clear * - ha; omega
- have rl : -m-2*i-2*a≤4*R:=by clear * - pl hu hm; omega
+ have hy:0≤ y∧y≤1:=by have:=p.source;clear * - this;omega
+ have hi:0≤ i∧i≤ e∧e≤1:=by have:=p.site;clear * - this;omega
+ have fac:a+h=4*d+3*y:=by clear * - hf ho;omega
+ have fee:a≤4*d+3*y+i:=by clear * - fac hh;omega
+ have dd : -i≤ d:=by clear * - fee ha hi hy;omega
+ have kk:m-2*i≤ k:=by clear * - kd;omega
+ have az:a%2≤ a:=by clear * - ha;omega
+ have rl : -m-2*i-2*a≤4*R:=by clear * - pl hu hm;omega
  have h4:0< Z → 4*Z≤π₀+1-y:=by
   intro pos
   have:=(pc pos).2
-  clear * - this ft hz hy; omega
+  clear * - this ft hz hy;omega
  have tight:4*Z≤π₀+1-y:=by
   by_cases hz:0< Z
   ·exact h4 hz
@@ -125,18 +125,18 @@ theorem row50E (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
  have bo:=p.leading_odd
  have pc:=p.second_companion
  have pe:=p.parity37
- have hy:0≤ y∧y≤1:=by have:=p.source; clear * - this;omega
- have hi:0≤ i∧i≤ e∧e≤1:=by have:=p.site; clear * - this;omega
- have fac:a+h=4*d+3*y:=by clear * - hf ho; omega
- have fee:a≤4*d+3*y+i:=by clear * - fac hh; omega
- have dd : -i≤ d:=by clear * - fee ha hi hy; omega
- have kk:m-2*i≤ k:=by clear * - kd; omega
- have az:a%2≤ a:=by clear * - ha; omega
- have rl : -m-2*i-2*a≤4*R:=by clear * - pl hu hm; omega
+ have hy:0≤ y∧y≤1:=by have:=p.source;clear * - this;omega
+ have hi:0≤ i∧i≤ e∧e≤1:=by have:=p.site;clear * - this;omega
+ have fac:a+h=4*d+3*y:=by clear * - hf ho;omega
+ have fee:a≤4*d+3*y+i:=by clear * - fac hh;omega
+ have dd : -i≤ d:=by clear * - fee ha hi hy;omega
+ have kk:m-2*i≤ k:=by clear * - kd;omega
+ have az:a%2≤ a:=by clear * - ha;omega
+ have rl : -m-2*i-2*a≤4*R:=by clear * - pl hu hm;omega
  have h4:0< Z → 4*Z≤π₀+1-y:=by
   intro pos
   have:=(pc pos).2
-  clear * - this ft hz hy; omega
+  clear * - this ft hz hy;omega
  have tight:4*Z≤π₀+1-y:=by
   by_cases hz:0< Z
   ·exact h4 hz
@@ -158,7 +158,7 @@ theorem row50E (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
    clear * - tight bad light vv kk k2 od bs dd hi hz hm;omega
   have low:4*v≥ -a-3*i∧4*Z≤ a+3*i∧a%2=i:=by
    clear * - light key even vv tight hy hi;omega
-  have dn:0≤ d:=by clear * - low fee hy hi ha; omega
+  have dn:0≤ d:=by clear * - low fee hy hi ha;omega
   have same:d=0∧zd=0∧y=1∧a+3*i=4*Z∧l=2*Z-o:=by
    clear * - neg low ho key hz bs hy dn rel
    omega
@@ -190,7 +190,7 @@ theorem row50E (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
  have alt:Z=0∨Z≤ -R∨Z≤ -g-T:=by
   by_cases pos:0< Z
   ·have:=(pc pos).1
-   clear * - this hz; omega
+   clear * - this hz;omega
   ·clear * - pos z0;omega
  have nd:0≤ d-y+5*i+zd+a-a%2:=by
   by_contra! low
@@ -200,7 +200,7 @@ theorem row50E (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
    by_contra! gn
    have gZ:g=0:=by clear * - c0 go g0 gn;omega
    have one1:a=1:=by clear * - c0 two hu hθ ho gZ top even ha;omega
-   exact gn.not_ge (by have:=edge one1 c0.1 c0.2.1; clear * - this gZ;omega)
+   exact gn.not_ge (by have:=edge one1 c0.1 c0.2.1;clear * - this gZ;omega)
   rcases alt with z|zr|zt
   ·have lm:m=2∧T= -m∧4*R+m+2*a=0:=by
     clear * - z c0 rem rl tt az two;omega
@@ -219,7 +219,7 @@ theorem row50E (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
  have mid:m+2*i+2*a<4*Z:=by clear * - nd top bad eb0 vb;omega
  have gr:Z+g+T≤0:=by
   have:=(pc (by clear * - ha hm hi mid;omega)).1
-  clear * - this mid rl hz; omega
+  clear * - this mid rl hz;omega
  let w:=4*R+m+2*i+2*a
  have wn:0≤ w:=by unfold w;clear * - rl;omega
  have fb:w+4*(m+i-Z)+4*(T+m+i)+5*i+a-a%2+d-y+zd<8*(U%2):=by
@@ -232,12 +232,12 @@ theorem row50E (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
   omega
  obtain ⟨td,eq1,w7,zt,g1⟩:=clean
  have ww:w=0∨w=4:=by clear * - wn w7 rr4;unfold w at *;omega
- have sh:(w+3*m+2*i-2*a)%16=8:=by unfold w; clear * - eq1 eq td;omega
+ have sh:(w+3*m+2*i-2*a)%16=8:=by unfold w;clear * - eq1 eq td;omega
  have pr:(2*m≤ w∧3*m≤4*d+2*y+4*g)∨4*d+2*y+4*g=m+w:=by
   unfold w
   by_cases q:θ-m<(m+1)/2
   ·have eq:=po q
-   right; clear * - eq hθ ho;omega
+   right;clear * - eq hθ ho;omega
   ·left;clear * - q pl ho hθ;omega
  have sx:4*d+4*y-4*g-2*a-w+m+2*i≤0∨2*y-8*g-w+2*m+2*e-2≤0:=by
   unfold w
@@ -245,7 +245,7 @@ theorem row50E (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
   by_cases pos:0<θ-(m+1)/2-a-e+i
   ·right
    have c:2*((max 0 (θ-(m+1)/2-a-e+i)+1)/2)≤θ-(m+1)/2-a-e+i+1:=by
-    clear * - pos; omega
+    clear * - pos;omega
    omega
   ·left;omega
  have endcost:w+4*(m+i-Z)+5*i+a-a%2+d-y+zd+(2*Z-o-l)<8:=by
@@ -316,18 +316,18 @@ theorem row50P (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
  have bo:=p.leading_odd
  have pc:=p.second_companion
  have pe:=p.parity37
- have hy:0≤ y∧y≤1:=by have:=p.source; clear * - this;omega
- have hi:0≤ i∧i≤ e∧e≤1:=by have:=p.site; clear * - this;omega
- have fac:a+h=4*d+3*y:=by clear * - hf ho; omega
- have fee:a≤4*d+3*y+i:=by clear * - fac hh; omega
- have dd : -i≤ d:=by clear * - fee ha hi hy; omega
- have kk:m-2*i≤ k:=by clear * - kd; omega
- have az:a%2≤ a:=by clear * - ha; omega
- have rl : -m-2*i-2*a≤4*R:=by clear * - pl hu hm; omega
+ have hy:0≤ y∧y≤1:=by have:=p.source;clear * - this;omega
+ have hi:0≤ i∧i≤ e∧e≤1:=by have:=p.site;clear * - this;omega
+ have fac:a+h=4*d+3*y:=by clear * - hf ho;omega
+ have fee:a≤4*d+3*y+i:=by clear * - fac hh;omega
+ have dd : -i≤ d:=by clear * - fee ha hi hy;omega
+ have kk:m-2*i≤ k:=by clear * - kd;omega
+ have az:a%2≤ a:=by clear * - ha;omega
+ have rl : -m-2*i-2*a≤4*R:=by clear * - pl hu hm;omega
  have h4:0< Z → 4*Z≤π₀+1-y:=by
   intro pos
   have:=(pc pos).2
-  clear * - this ft hz hy; omega
+  clear * - this ft hz hy;omega
  have tight:4*Z≤π₀+1-y:=by
   by_cases hz:0< Z
   ·exact h4 hz
@@ -345,9 +345,9 @@ theorem row50P (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
  have vv : -5*m-6*i-2*a-4≤4*v:=by clear * - tt rl pay;omega
  by_contra! neg
  have cut:m≤3:=by clear * - vv neg kk bs ha az;omega
- have par2:m=0∨m=2:=by clear * - vv neg kd bs ha az cut hm; omega
+ have par2:m=0∨m=2:=by clear * - vv neg kd bs ha az cut hm;omega
  rcases par2 with mm|mm
- ·have aa:a=0:=by clear * - hp heavy mm hi ha; omega
+ ·have aa:a=0:=by clear * - hp heavy mm hi ha;omega
   clear * - tt pay aa mm rl hi kk bs neg boost
   rcases (show i=0∨i=1 by omega) with x|x<;>omega
  have key:a=1∧i=0∧R= -1:=by

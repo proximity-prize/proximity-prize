@@ -1,45 +1,35 @@
 import ProximityPrize.SubmissionBinaryLower.BonusArithmeticG61
-
 import ProximityPrize.SubmissionBinaryLower.CpTotal60
 set_option linter.all false
 set_option Elab.async false
 set_option autoImplicit false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60
-
 section
 set_option maxRecDepth 9200
 set_option maxHeartbeats 1800000
-
 def grade61 (c:Tag) (k l s a d o z i b yy P R H T v w:ℤ):ℤ:=match c with
  | .eb => 253*k-254*s+260*a-180*d+234*o+180*z+660*i-240*b+50*yy-100*H+100*v
  | .ha => 46*k-28*l-20*s+20*a+40*d-20*o-8*z+148*i+74*yy-8*R+16*H+37*v+16*w
  | .nr => 4*k-l-5*s+a+d+2*o-z+16*i-4*b+P-R+2*(v+2*yy)
  | _ => grade c k l s a d o z i b yy P R H T v w
-
-
-
-
 end
-
 section
 set_option maxRecDepth 9200
 set_option maxHeartbeats 1800000
 open Companion32
 variable {o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w:ℤ}
-
 theorem row_g61 (r:Cell .eb o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w)
     (pr:Prior .eb k l s a d o i b yy P R H T v):
-    0 ≤ grade61 .eb k l s a d o (a%2) i b yy P R H T v w := by
-  have r0:=r.data.site; have r3:=r.bs; have r5:=r.data.leading; have r6:=r.data.middle
-  have r7:=r.data.factor; have r8:=r.data.wronskian; have r9:=r.data.plane; have r10:=r.data.plane_upper
-  have r11:=r.data.determinant; have r12:=r.data.companion; have r13:=r.data.source; have r15:=r.data.second_source
-  have r17:=r.data.denominator; have r18:=r.data.second_factor; have r19:=r.data.second_wronskian; have r20:=r.data.polar
-  have r21:=r.data.polar_lower; have r23:=r.data.quartic; have r24:=r.data.fourth; have r25:=r.data.second_companion
-  have r27:=r.g0; have r29:=r.node; have r31:=r.s0; have r32:=r.ke
-  have r33:=r.boost; have r34:=r.h0; have r35:=r.hc; have r38:=r.tp
-  have r39:=r.ro; have r40:=r.one; have r41:=r.sharp; have r42:=r.sharper
-  have red:=r.red; have yr0:=r.yr; have hh:=r.hh; have la:=r.large
+    0 ≤ grade61 .eb k l s a d o (a%2) i b yy P R H T v w:=by
+  have r0:=r.data.site;have r3:=r.bs;have r5:=r.data.leading;have r6:=r.data.middle
+  have r7:=r.data.factor;have r8:=r.data.wronskian;have r9:=r.data.plane;have r10:=r.data.plane_upper
+  have r11:=r.data.determinant;have r12:=r.data.companion;have r13:=r.data.source;have r15:=r.data.second_source
+  have r17:=r.data.denominator;have r18:=r.data.second_factor;have r19:=r.data.second_wronskian;have r20:=r.data.polar
+  have r21:=r.data.polar_lower;have r23:=r.data.quartic;have r24:=r.data.fourth;have r25:=r.data.second_companion
+  have r27:=r.g0;have r29:=r.node;have r31:=r.s0;have r32:=r.ke
+  have r33:=r.boost;have r34:=r.h0;have r35:=r.hc;have r38:=r.tp
+  have r39:=r.ro;have r40:=r.one;have r41:=r.sharp;have r42:=r.sharper
+  have red:=r.red;have yr0:=r.yr;have hh:=r.hh;have la:=r.large
   obtain ⟨r43,r44,r45,r46,r47,dy⟩:=r.ze rfl
   obtain ⟨J,W,je,we,op⟩:=loc_old r.raw rfl
   simp only[Tag.route,Route.point] at op
@@ -102,66 +92,65 @@ theorem row_g61 (r:Cell .eb o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H
   ·clear * - pe;omega
   ·clear * - na nb nc nd ne nf;omega
   ·clear * - ex ey je op we;omega
-  ·clear * - ;omega
+  ·clear * -;omega
   ·clear * - ex ey je na nb nc nd ne nf ng nh op we;omega
   ·clear * - ex ey je na nb nc nd ne nf ng nh op we;omega
   ·clear * - ex ey je na nb nc nd ne nf ng nh op we;omega
   ·clear * - ex ey je na nb nc nd ne nf ng nh op we;omega
   ·clear * - ex ey je na nb nc nd ne nf ng nh op we;omega
   ·clear * - ex ey je na nb nc nd ne nf ng nh op we;omega
-  ·clear * - ;omega
+  ·clear * -;omega
   ·clear * - na nb nc nd ne nf;omega
   ·clear * - ex ey je na nb nc nd ne nf ng nh op we;omega
   ·clear * - ex ey je na nb nc nd ne nf ng nh op we;omega
   ·clear * - ex ey je na nb nc nd ne nf ng nh op we;omega
   ·clear * - ex ey je na nb nc nd ne nf ng nh op we;omega
-  ·clear * - ;omega
+  ·clear * -;omega
   ·clear * - r3;omega
   ·clear * - r0;omega
-  ·clear * - ;omega
+  ·clear * -;omega
   ·clear * - r0 r3 r33 r5;omega
   ·clear * - la;rcases le_total (yy+R) (g+T) with h|h;{ left;rw[min_eq_left h] at la;omega };{ right;rw[min_eq_right h] at la;omega }
   ·clear * - la;rcases le_total (yy+R) (g+T) with h|h;{ left;omega };{ rw[min_eq_right h] at la;rcases la.2 with h'|h';{ left;omega };{ right;omega } }
-  ·clear * - ;omega
-  ·clear * - ;omega
-  ·clear * - ;omega
-  ·clear * - ;omega
-  ·clear * - ;omega
-  ·clear * - ;omega
-  ·clear * - ;omega
-  ·clear * - ;omega
-  ·clear * - ;omega
-  ·clear * - ;omega
-  ·clear * - ;omega
-  ·clear * - ;omega
-  ·clear * - ;omega
-  ·clear * - ;omega
-
+  ·clear * -;omega
+  ·clear * -;omega
+  ·clear * -;omega
+  ·clear * -;omega
+  ·clear * -;omega
+  ·clear * -;omega
+  ·clear * -;omega
+  ·clear * -;omega
+  ·clear * -;omega
+  ·clear * -;omega
+  ·clear * -;omega
+  ·clear * -;omega
+  ·clear * -;omega
+  ·clear * -;omega
 theorem row_r61 (r:Cell .nr o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w)
     (pr:Prior .nr k l s a d o i b yy P R H T v):
-    0 ≤ grade61 .nr k l s a d o (a%2) i b yy P R H T v w := by
+    0 ≤ grade61 .nr k l s a d o (a%2) i b yy P R H T v w:=by
   by_cases hb0 : b = 0
-  · have h := row_r r pr
-    simp only [grade, grade61] at h ⊢
+  · have h:=row_r r pr
+    simp only [grade,grade61] at h ⊢
     omega
-  have r0:=r.data.site; have r3:=r.bs; have r34:=r.h0; have r35:=r.hc
-  have hb1 : b = 1 := by clear * - r0 r3 hb0; omega
-  have hi1 : i = 1 := by clear * - r0 r3 hb1; omega
-  have he1 : e = 1 := by clear * - r0 hi1; omega
-  have hH0 : H = 0 := by clear * - r34 r35 hi1; omega
-  have r5:=r.data.leading; have r6:=r.data.middle; have r7:=r.data.factor; have r8:=r.data.wronskian
-  have r9:=r.data.plane; have r10:=r.data.plane_upper; have r11:=r.data.determinant; have r12:=r.data.companion
-  have r13:=r.data.source; have r15:=r.data.second_source; have r17:=r.data.denominator; have r18:=r.data.second_factor
-  have r19:=r.data.second_wronskian; have r20:=r.data.polar; have r21:=r.data.polar_lower; have r23:=r.data.quartic
-  have r24:=r.data.fourth; have r25:=r.data.second_companion; have r26:=r.data.parity37; have r27:=r.g0
-  have r28:=r.g1; have r29:=r.node; have r30:=r.par; have r31:=r.s0
-  have r32:=r.ke; have r33:=r.boost; have r38:=r.tp; have r39:=r.ro
-  have r40:=r.one; have r41:=r.sharp; have r42:=r.sharper; have tr:=r.tr
-  have red:=r.red; have yr0:=r.yr; have hh:=r.hh
+  have r0:=r.data.site;have r3:=r.bs;have r34:=r.h0;have r35:=r.hc
+  have hb1 : b = 1:=by clear * - r0 r3 hb0;omega
+  have hi1 : i = 1:=by clear * - r0 r3 hb1;omega
+  have he1 : e = 1:=by clear * - r0 hi1;omega
+  have hH0 : H = 0:=by clear * - r34 r35 hi1;omega
+  have r5:=r.data.leading;have r6:=r.data.middle;have r7:=r.data.factor;have r8:=r.data.wronskian
+  have r9:=r.data.plane;have r10:=r.data.plane_upper;have r11:=r.data.determinant;have r12:=r.data.companion
+  have r13:=r.data.source;have r15:=r.data.second_source;have r17:=r.data.denominator;have r18:=r.data.second_factor
+  have r19:=r.data.second_wronskian;have r20:=r.data.polar;have r21:=r.data.polar_lower;have r23:=r.data.quartic
+  have r24:=r.data.fourth;have r25:=r.data.second_companion;have r26:=r.data.parity37;have r27:=r.g0
+  have r28:=r.g1;have r29:=r.node;have r30:=r.par;have r31:=r.s0
+  have r32:=r.ke;have r33:=r.boost;have r38:=r.tp;have r39:=r.ro
+  have r40:=r.one;have r41:=r.sharp;have r42:=r.sharper;have tr:=r.tr
+  have red:=r.red;have yr0:=r.yr;have hh:=r.hh
   obtain ⟨r43,r44,r45,r46⟩:=r.nz rfl
   have nonzero:=pr.1 rfl
   obtain ⟨xr,yr,uu,zz,ex,ey,eu,ez,⟨tx,ty,tz⟩,⟨tu,tv,tw⟩,spec⟩:=r.raw.atPlace
-  have ext₀:=spec.quo rfl; have he:=spec.new
+  have ext₀:=spec.quo rfl;have he:=spec.new
   simp only[Tag.extra] at he
   obtain ⟨na,nb,⟨nc,nd⟩⟩:=he
   change 0 ≤ 4*k-l-5*s+a+d+2*o-(a%2)+16*i-4*b+P-R+2*(v+2*yy)
@@ -170,8 +159,8 @@ theorem row_r61 (r:Cell .nr o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H
   ·clear * - r34;omega
   ·clear * - r5;omega
   ·clear * - r5;omega
-  ·clear * - ;omega
-  ·clear * - ;omega
+  ·clear * -;omega
+  ·clear * -;omega
   ·clear * - r9;omega
   ·clear * - r10 r8;omega
   ·clear * - r11;omega
@@ -212,40 +201,39 @@ theorem row_r61 (r:Cell .nr o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H
   ·clear * - nc;omega
   ·clear * - nd;omega
   ·clear * - nonzero;omega
-  ·clear * - ;omega
+  ·clear * -;omega
   ·clear * - ext₀;omega
-  ·clear * - ;omega
+  ·clear * -;omega
   ·clear * - nc;omega
-  ·clear * - ;omega
+  ·clear * -;omega
   ·clear * - nd;omega
-  ·clear * - ;omega
-  ·clear * - ;omega
+  ·clear * -;omega
+  ·clear * -;omega
   ·clear * - eu ex na nb;omega
-  ·clear * - ;omega
+  ·clear * -;omega
   ·clear * - r32;omega
   ·clear * - r32;omega
-  ·clear * - ;omega
-  ·clear * - ;omega
+  ·clear * -;omega
+  ·clear * -;omega
   ·clear * - na;omega
-  ·clear * - ;omega
+  ·clear * -;omega
   ·clear * - r32;omega
   ·exact hb1
   ·exact hi1
   ·exact he1
   ·exact hH0
-
 theorem row_i61 (r:Cell .ha o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w)
     (pr:Prior .ha k l s a d o i b yy P R H T v):
-    0 ≤ grade61 .ha k l s a d o (a%2) i b yy P R H T v w := by
-  have r0:=r.data.site; have r3:=r.bs; have r5:=r.data.leading; have r6:=r.data.middle
-  have r7:=r.data.factor; have r8:=r.data.wronskian; have r9:=r.data.plane; have r10:=r.data.plane_upper
-  have r11:=r.data.determinant; have r12:=r.data.companion; have r13:=r.data.source; have r15:=r.data.second_source
-  have r17:=r.data.denominator; have r18:=r.data.second_factor; have r19:=r.data.second_wronskian; have r20:=r.data.polar
-  have r21:=r.data.polar_lower; have r23:=r.data.quartic; have r24:=r.data.fourth; have r25:=r.data.second_companion
-  have r26:=r.data.parity37; have r27:=r.g0; have r29:=r.node; have r30:=r.par
-  have r31:=r.s0; have r32:=r.ke; have r34:=r.h0; have r35:=r.hc
-  have r38:=r.tp; have r39:=r.ro; have r41:=r.sharp; have r42:=r.sharper
-  have tr:=r.tr; have red:=r.red; have yr0:=r.yr; have hh:=r.hh
+    0 ≤ grade61 .ha k l s a d o (a%2) i b yy P R H T v w:=by
+  have r0:=r.data.site;have r3:=r.bs;have r5:=r.data.leading;have r6:=r.data.middle
+  have r7:=r.data.factor;have r8:=r.data.wronskian;have r9:=r.data.plane;have r10:=r.data.plane_upper
+  have r11:=r.data.determinant;have r12:=r.data.companion;have r13:=r.data.source;have r15:=r.data.second_source
+  have r17:=r.data.denominator;have r18:=r.data.second_factor;have r19:=r.data.second_wronskian;have r20:=r.data.polar
+  have r21:=r.data.polar_lower;have r23:=r.data.quartic;have r24:=r.data.fourth;have r25:=r.data.second_companion
+  have r26:=r.data.parity37;have r27:=r.g0;have r29:=r.node;have r30:=r.par
+  have r31:=r.s0;have r32:=r.ke;have r34:=r.h0;have r35:=r.hc
+  have r38:=r.tp;have r39:=r.ro;have r41:=r.sharp;have r42:=r.sharper
+  have tr:=r.tr;have red:=r.red;have yr0:=r.yr;have hh:=r.hh
   have la:=r.large
   obtain ⟨r43,r44,r45,r46,r47,dy⟩:=r.ze rfl
   obtain ⟨J,W,je,we,op⟩:=loc_old r.raw rfl
@@ -272,8 +260,8 @@ theorem row_i61 (r:Cell .ha o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H
   ·clear * - hh;omega
   ·clear * - r5;omega
   ·clear * - r5;omega
-  ·clear * - ;omega
-  ·clear * - ;omega
+  ·clear * -;omega
+  ·clear * -;omega
   ·clear * - r9;omega
   ·clear * - r10 r8;omega
   ·clear * - r11;omega
@@ -328,38 +316,38 @@ theorem row_i61 (r:Cell .ha o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H
   ·clear * - ex ey je na nb nc nd ne nf op we;omega
   ·clear * - r32;omega
   ·clear * - eu ex ey ez je na nb nc nd ne nf op we;omega
-  ·clear * - ;omega
-  ·clear * - ;omega
+  ·clear * -;omega
+  ·clear * -;omega
   ·clear * - eu ex ey ez je na nb nc nd ne nf op we;omega
-  ·clear * - ;omega
+  ·clear * -;omega
   ·clear * - eu ex ey ez je na nb nc nd ne nf op we;omega
-  ·clear * - ;omega
+  ·clear * -;omega
   ·clear * - ex ey je op we;omega
-  ·clear * - ;omega
-  ·clear * - ;omega
+  ·clear * -;omega
+  ·clear * -;omega
   ·clear * - eu ex ey ez je na nb nc nd ne nf op we;omega
   ·clear * - na nb nc nd ne nf;omega
   ·clear * - ex ey je op we;omega
-  ·clear * - ;omega
+  ·clear * -;omega
   ·clear * - na nb nc nd ne nf;omega
   ·clear * - r32;omega
   ·clear * - eu ex ey ez je na nb nc nd ne nf op we;omega
   ·clear * - na nb nc nd ne nf;omega
-  ·clear * - ;omega
-  ·clear * - ;omega
+  ·clear * -;omega
+  ·clear * -;omega
   ·clear * - na nb nc nd ne nf;omega
-  ·clear * - ;omega
+  ·clear * -;omega
   ·clear * - eu ex ey ez je na nb nc nd ne nf op we;omega
   ·clear * - eu ex ey ez je na nb nc nd ne nf op we;omega
   ·clear * - na nb nc nd ne nf;omega
   ·clear * - eu ex ey ez je na nb nc nd ne nf op we;omega
   ·clear * - nd;omega
-  ·clear * - ;omega
+  ·clear * -;omega
   ·clear * - ex ey je na nb nc nd ne nf op we;omega
   ·clear * - ex ey je na nb nc nd ne nf op we;omega
   ·clear * - na nb nc nd ne nf;omega
   ·clear * - ex ey je na nb nc nd ne nf op we;omega
-  ·clear * - ;omega
+  ·clear * -;omega
   ·clear * - eu ex ey ez je na nb nc nd ne nf op we;omega
   ·clear * - ex ey je na nb nc nd ne nf op we;omega
   ·clear * - eu ex ey ez je na nb nc nd ne nf op we;omega
@@ -374,40 +362,31 @@ theorem row_i61 (r:Cell .ha o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H
   ·clear * - ex ey je na nb nc nd ne nf op we;omega
   ·clear * - ex ey je na nb nc nd ne nf op we;omega
   ·clear * - ex ey je na nb nc nd ne nf op we;omega
-
 theorem charge61 {c:Tag} (r:Cell c o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w)
     (p:Prior c k l s a d o i b yy P R H T v):
-    0 ≤ grade61 c k l s a d o (a%2) i b yy P R H T v w := by
+    0 ≤ grade61 c k l s a d o (a%2) i b yy P R H T v w:=by
   cases c with
   | eb => exact row_g61 r p
   | ha => exact row_i61 r p
   | nr => exact row_r61 r p
   | _ => exact charge r p
-
 end
-
 section
 open scoped Classical BigOperators
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407ExteriorNative Companion32
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 6400
-
 theorem grade61_total {F:Type} (c:Tag) (set:Finset F) (k l s a d o z i b yy P R H T v w:F→ℤ):
     (∑ x∈set,grade61 c (k x) (l x) (s x) (a x) (d x) (o x) (z x) (i x) (b x) (yy x) (P x) (R x) (H x) (T x) (v x) (w x))=
     grade61 c (∑ x∈set,k x) (∑ x∈set,l x) (∑ x∈set,s x) (∑ x∈set,a x) (∑ x∈set,d x) (∑ x∈set,o x) (∑ x∈set,z x)
      (∑ x∈set,i x) (∑ x∈set,b x) (∑ x∈set,yy x) (∑ x∈set,P x) (∑ x∈set,R x) (∑ x∈set,H x) (∑ x∈set,T x)
      (∑ x∈set,v x) (∑ x∈set,w x):=by
   cases c<;>simp only[grade61,grade,Finset.sum_add_distrib,Finset.sum_sub_distrib,←Finset.mul_sum]
-
 theorem grade61_raise (c:Tag) (k l s a d o z i b yy P R H T v w j V₀ W₀:ℤ)
     (r:0≤grade61 c k l s a d o z i b yy P R H T v w) (ij:i≤j) (vv:v≤V₀) (ww:w≤W₀):
     0≤grade61 c k l s a d o z j b yy P R H T V₀ W₀:=by
   cases c<;>simp only[grade61,grade] at *<;>omega
-
-
-
-
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
 local notation "E" => FractionRing K[X]
@@ -415,7 +394,6 @@ local notation "G" => FractionRing L[X]
 local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
 attribute [local irreducible] Ndom
-
 private theorem nz61 (p:K[X]) (pn:p≠0):planeMap p≠0:=
   fun z=> pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
 private noncomputable def support61 (u:G):Finset L:=
@@ -424,7 +402,6 @@ private theorem sum_extension61 (u:E) (un:u≠0) (s:Finset L) (h:support61 (ext 
     (∑ x∈s,ord x (ext u))=spatialDegree u:=by
   rw[sum_ord_eq_intDegree _ _ (Finset.subset_union_left.trans h) (Finset.subset_union_right.trans h)]
   exact spatialDegree_extend jK u un
-
 theorem collect61 {D:KerD45Data} {s:KerD45Syzygy D}
     {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
     (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
@@ -436,11 +413,11 @@ theorem collect61 {D:KerD45Data} {s:KerD45Syzygy D}
      (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
     (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<520856)
     (cap: ∀ i,D.k i≤3)
-    (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+    (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0∨
      D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
     {c:Tag} {v w:G} (j:Pass A r c v w):
     let k:=spatialDegree (nativeDeterminantValue p q r)-4*(D.n3:ℤ)
-    let l:= -spatialDegree (nativeShiftedQuotient s q r)
+    let l:=-spatialDegree (nativeShiftedQuotient s q r)
     let pole:ℤ:=A.secondPhiPoleDegree B
     let i:ℤ:=(D.n0+D.n1:ℕ)
     let a:ℤ:=(D.gj 2).natDegree
@@ -474,15 +451,15 @@ theorem collect61 {D:KerD45Data} {s:KerD45Syzygy D}
    (Finset.subset_union_right.trans (Finset.subset_union_right.trans Finset.subset_union_left))
   have ca:support61 (ext a)⊆set:=Finset.subset_union_right.trans
    (Finset.subset_union_right.trans (Finset.subset_union_right.trans Finset.subset_union_left))
-  have c₃:S₃⊆set:=Finset.subset_union_left.trans Finset.subset_union_right; have c₄:S₄⊆set:=Finset.subset_union_right.trans Finset.subset_union_right; have cd:support61 (ext den)⊆set:=Finset.subset_union_left.trans c₄; have cv:support61 v⊆set:=Finset.subset_union_left.trans (Finset.subset_union_right.trans c₄)
+  have c₃:S₃⊆set:=Finset.subset_union_left.trans Finset.subset_union_right;have c₄:S₄⊆set:=Finset.subset_union_right.trans Finset.subset_union_right;have cd:support61 (ext den)⊆set:=Finset.subset_union_left.trans c₄;have cv:support61 v⊆set:=Finset.subset_union_left.trans (Finset.subset_union_right.trans c₄)
   have crt:support61 (ext R)∪support61 (ext T)⊆set:=
    Finset.subset_union_left.trans (Finset.subset_union_right.trans (Finset.subset_union_right.trans c₄))
   have cw:support61 w⊆set:=
    Finset.subset_union_right.trans (Finset.subset_union_right.trans (Finset.subset_union_right.trans c₄))
-  have cr:support61 (ext R)⊆set:=Finset.subset_union_left.trans crt; have tsT:=sum_extension61 T Tn set (Finset.subset_union_right.trans crt); have rs:=sum_extension61 R Rn set cr; have ct:pΦ⊆set:=Finset.subset_union_left.trans (Finset.subset_union_left.trans c₃)
-  have cc:alphaThreeSites D⊆set:=Finset.subset_union_right.trans (Finset.subset_union_left.trans c₃); have co:orderOneSites D∪lead⊆set:=Finset.subset_union_left.trans (Finset.subset_union_right.trans c₃); have cl:support61 (ext A.layer.next)⊆set:=Finset.subset_union_right.trans (Finset.subset_union_right.trans c₃); have ks:=sum_extension61 k (native_determinant_nonzero s p q r p2 q2 r2) set ck
-  have us:=sum_extension61 u (native_shifted_quotient_nonzero s p0 q r q2 r2) set cu; have fs:=sum_extension61 B.next B.next_ne set cf; have ts:=sum_neg_ord_eq_denom_degree Φ set ct; have three:=sum_three_credit D cap set cc
-  have slots:=sum_allowance_le D set; have asum:=sum_extension61 a (nz61 _ D.g2_ne_zero) set ca
+  have cr:support61 (ext R)⊆set:=Finset.subset_union_left.trans crt;have tsT:=sum_extension61 T Tn set (Finset.subset_union_right.trans crt);have rs:=sum_extension61 R Rn set cr;have ct:pΦ⊆set:=Finset.subset_union_left.trans (Finset.subset_union_left.trans c₃)
+  have cc:alphaThreeSites D⊆set:=Finset.subset_union_right.trans (Finset.subset_union_left.trans c₃);have co:orderOneSites D∪lead⊆set:=Finset.subset_union_left.trans (Finset.subset_union_right.trans c₃);have cl:support61 (ext A.layer.next)⊆set:=Finset.subset_union_right.trans (Finset.subset_union_right.trans c₃);have ks:=sum_extension61 k (native_determinant_nonzero s p q r p2 q2 r2) set ck
+  have us:=sum_extension61 u (native_shifted_quotient_nonzero s p0 q r q2 r2) set cu;have fs:=sum_extension61 B.next B.next_ne set cf;have ts:=sum_neg_ord_eq_denom_degree Φ set ct;have three:=sum_three_credit D cap set cc
+  have slots:=sum_allowance_le D set;have asum:=sum_extension61 a (nz61 _ D.g2_ne_zero) set ca
   have asum':(∑ x∈set,ord x (ext a))=((D.gj 2).natDegree:ℤ):=by
    dsimp only[a] at asum
    rw[spatialDegree_algebraMap] at asum
@@ -499,7 +476,7 @@ theorem collect61 {D:KerD45Data} {s:KerD45Syzygy D}
    dsimp only[odd,a]
    rw[extended_polynomial_order];omega
   let b:=orderOneCredit D
-  have bs:(∑ x∈set,b x)=(D.n1:ℤ):=sum_one_credit D set (Finset.subset_union_left.trans co); have ls:=sum_extension61 A.layer.next A.layer.next_ne _ cl
+  have bs:(∑ x∈set,b x)=(D.n1:ℤ):=sum_one_credit D set (Finset.subset_union_left.trans co);have ls:=sum_extension61 A.layer.next A.layer.next_ne _ cl
   let pole (x:L):=((-ord x Φ).toNat:ℤ)
   have zs:(∑ x∈set,pole x)=((A.secondPhiPoleDegree B):ℤ):=by
    dsimp only[pole]
@@ -531,13 +508,11 @@ theorem collect61 {D:KerD45Data} {s:KerD45Syzygy D}
    obtain ⟨e,m,π₀,rw₀⟩:=site A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive x j
    rw[pn]
    exact charge61 rw₀ (prior A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive x j)
-  have cost:=Finset.sum_nonneg row; have form:=grade61_total c set val (fun x=> -ord x (ext u)) pole (fun x=> ord x (ext a))
+  have cost:=Finset.sum_nonneg row;have form:=grade61_total c set val (fun x=> -ord x (ext u)) pole (fun x=> ord x (ext a))
      (fun x=>ord x (ext B.next)) (fun x=>ord x (ext A.layer.next)) odd (squarePolarAllowance D) b
      (fun x=>ord x (ext den)) (fun x=>ord x (ext A.P)) (fun x=>ord x (ext R)) (alphaThreeCredit D)
      (fun x=>ord x (ext T)) (fun x=>ord x v) (fun x=>ord x w)
   rw[form,vs,Finset.sum_neg_distrib,us,zs,asum',fs,ls,osum,bs,ds,ps,rs,three,tsT,dv,dw] at cost
   exact grade61_raise _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ cost slots j.vc j.lc
-
 end
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60

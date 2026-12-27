@@ -80,8 +80,8 @@ theorem row_j (r:Cell .hb o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  ·clear * - hh;omega
  ·clear * - r5;omega
  ·clear * - r5;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - r9;omega
  ·clear * - r10 r8;omega
  ·clear * - r11;omega
@@ -153,22 +153,22 @@ theorem row_j (r:Cell .hb o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  ·clear * - ex ey je op we;omega
  ·clear * - ne nf;omega
  ·clear * - ex nc;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - ex ey je op we;omega
  ·clear * - na nb nc nd ne nf;omega
  ·clear * - ex nc;omega
  ·clear * - ne;omega
  ·clear * - nd;omega
  ·clear * - r32;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - nd ne;omega
  ·clear * - ex nc;omega
  ·clear * - na nb nc nd ne nf ng;omega
@@ -186,12 +186,12 @@ theorem row_j (r:Cell .hb o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  ·clear * - ex ey je op r32 we;omega
  ·clear * - na nb nc nd ne nf;omega
  ·clear * - ex ey je nf op we;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - na nb nc nd ne nf;omega
  ·clear * - ex ey je op r32 we;omega
  ·clear * - na nb nc nd ne nf;omega
  ·clear * - na nb nc nd ne nf;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - na nb nc nd ne nf;omega
  ·clear * - na nb nc nd ne nf;omega
  ·clear * - na nb nc nd ne nf ng;omega
@@ -204,7 +204,7 @@ theorem row_j (r:Cell .hb o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  ·clear * - na nb nc nd ne nf ng;omega
  ·clear * - r32;omega
  ·clear * - na nb nc nd ne nf;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - ex ey je op we;omega
  ·clear * - na nb nc nd ne nf;omega
  ·clear * - ex ey je nf op we;omega
@@ -285,8 +285,8 @@ theorem row_b (r:Cell .pb o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  ·clear * - hh;omega
  ·clear * - r5;omega
  ·clear * - r5;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - r9;omega
  ·clear * - r10 r8;omega
  ·clear * - r11;omega
@@ -337,59 +337,59 @@ theorem row_b (r:Cell .pb o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  ·clear * - pc;omega
  ·clear * - pd;omega
  ·clear * - pe;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - ex ey je op we;omega
  ·clear * - na;omega
  ·clear * - r32;omega
  ·clear * - r18 r30 r32;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - na r18 r30;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - r32;omega
  ·clear * - na r32;omega
  ·clear * - na r32;omega
  ·clear * - eu na r18 r30;omega
  ·clear * - eu na;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - r18 r30;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - r32;omega
  ·clear * - na;omega
  ·clear * - r18 r30 r32;omega
  ·clear * - eu na;omega
  ·clear * - eu na;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - r18 r30;omega
  ·clear * - eu na;omega
  ·clear * - eu na;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - na r32;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - r32;omega
  ·clear * - eu na;omega
  ·clear * - eu na;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - eu na;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - eu na;omega
  ·clear * - eu na;omega
  ·clear * - na;omega
  ·clear * - na;omega
  ·clear * - eu na r18 r30;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - eu na;omega
 end
 section
@@ -460,8 +460,8 @@ theorem row_h (r:Cell .tilt o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H
  ·clear * - hh;omega
  ·clear * - r5;omega
  ·clear * - r5;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - r9;omega
  ·clear * - r10 r8;omega
  ·clear * - r11;omega
@@ -519,27 +519,27 @@ theorem row_h (r:Cell .tilt o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H
  ·clear * - nd;omega
  ·clear * - na nb nc nd ne nf nh;omega
  ·clear * - na nb nc nd ne nf ng;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - nf;omega
  ·clear * - ne;omega
  ·clear * - na nb nc nd ne nf;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - r32;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - na nb nc nd ne nf;omega
  ·clear * - ex nc;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - na nb nc nd ne nf;omega
  ·clear * - na nb nc nd ne nf;omega
  ·clear * - na nb nc nd ne nf;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - nc;omega
  ·clear * - na nb nc nd ne nf;omega
  ·clear * - nc r32;omega
@@ -614,7 +614,7 @@ theorem row_c (r:Cell .qa o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  ·clear * - hh;omega
  ·clear * - r5;omega
  ·clear * - r5;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - r9;omega
  ·clear * - r10 r8;omega
  ·clear * - r11;omega
@@ -662,56 +662,56 @@ theorem row_c (r:Cell .qa o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  ·clear * - nb;omega
  ·clear * - nd;omega
  ·clear * - previous;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - nb;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - nd;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - ne;omega
  ·clear * - r32;omega
  ·clear * - ex ey je op we;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - ex;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - r32;omega
  ·clear * - r32;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - ex ey je op we;omega
  ·clear * - r32;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - eu ex;omega
  ·clear * - eu ex ey je op we;omega
  ·clear * - eu ex ey je op we;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - eu ex ey je op we;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - r32;omega
  ·clear * - r32;omega
- ·clear * - ;omega
+ ·clear * -;omega
 end
 section
 set_option maxHeartbeats 3600000
@@ -786,7 +786,7 @@ theorem row_g (r:Cell .eb o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  ·clear * - hh;omega
  ·clear * - r5;omega
  ·clear * - r5;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - r9;omega
  ·clear * - r10 r8;omega
  ·clear * - r11;omega
@@ -833,7 +833,7 @@ theorem row_g (r:Cell .eb o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  ·clear * - pe;omega
  ·clear * - na nb nc nd ne nf;omega
  ·clear * - ex ey je op we;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - ex ey je na nb nc nd ne nf ng nh op we;omega
  ·clear * - ex ey je na nb nc nd ne nf ng nh op we;omega
  ·clear * - ex ey je na nb nc nd ne nf ng nh op we;omega
@@ -842,7 +842,7 @@ theorem row_g (r:Cell .eb o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  ·clear * - ex ey je na nb nc nd ne nf ng nh op we;omega
  ·clear * - ex ey je na nb nc nd ne nf ng nh op we;omega
  ·clear * - ex ey je na nb nc nd ne nf ng nh op we;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - na nb nc nd ne nf;omega
  ·clear * - ex ey je na nb nc nd ne nf ng nh op we;omega
  ·clear * - ex ey je na nb nc nd ne nf ng nh op we;omega
@@ -923,8 +923,8 @@ theorem row_l (r:Cell .eight o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b 
  ·clear * - hh;omega
  ·clear * - r5;omega
  ·clear * - r5;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - r9;omega
  ·clear * - r10 r8;omega
  ·clear * - r11;omega
@@ -972,12 +972,12 @@ theorem row_l (r:Cell .eight o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b 
  ·clear * - pe;omega
  ·clear * - r32;omega
  ·clear * - ex ey je op we;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - ex ey je op we;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - ex ey je op we;omega
  ·clear * - ex ey je op we;omega
  ·clear * - ex ey je op r32 we;omega
@@ -1052,8 +1052,8 @@ theorem row_d (r:Cell .qb o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  ·clear * - r35;omega
  ·clear * - r5;omega
  ·clear * - r5;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - r9;omega
  ·clear * - r10 r8;omega
  ·clear * - r11;omega
@@ -1100,28 +1100,28 @@ theorem row_d (r:Cell .qb o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  ·clear * - previous;omega
  ·clear * - pa;omega
  ·clear * - pb;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - nc;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - r32;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - ex ey je op we;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - ex;omega
  ·clear * - ex;omega
  ·clear * - ex;omega
  ·clear * - ex;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - ex;omega
 end
 end
@@ -1237,7 +1237,6 @@ theorem charge {c:Tag} {o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy 
  | ns=>exact row_s r
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60
 end UnitCpCharge60
-
 section UnitCpTotal60
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60
 section
@@ -1269,7 +1268,7 @@ theorem height_bound (A:NativeAlphaData s p q R T) (bn:D.gj 1≠0):
   have d:=locator_degree
   rw[z,natDegree_zero] at d
   omega
- have Yne:planeMap A.Y≠0 :=
+ have Yne:planeMap A.Y≠0:=
   nz38 _ (alphaY_separable (c:=C A.eta) A.layer.coprime).ne_zero
  have fac:nativeBetaCoefficient D=A.layer.next^2*planeMap A.Y:=A.layer.factor
  have degree:=congrArg spatialDegree fac
@@ -1278,7 +1277,7 @@ theorem height_bound (A:NativeAlphaData s p q R T) (bn:D.gj 1≠0):
    spatialDegree_mul (pow_ne_zero 2 A.layer.next_ne) Yne,spatialDegree_pow A.layer.next_ne,
    spatialDegree_algebraMap,spatialDegree_algebraMap,spatialDegree_algebraMap,
    natDegree_mul D.g2_ne_zero bn,locator_degree] at degree
- have ybound38:4*max A.layer.num.natDegree A.layer.den.natDegree≤ A.Y.natDegree :=
+ have ybound38:4*max A.layer.num.natDegree A.layer.den.natDegree≤ A.Y.natDegree:=
   alphaY_degree_lower (C A.eta) A.layer.num A.layer.den (natDegree_C _) A.layer.den_ne
  unfold height
  omega
@@ -1317,7 +1316,7 @@ theorem exactT (A:NativeAlphaData s p q R T) (Rn:R≠0) (Tn:T≠0)
    rw[natDegree_pow,natDegree_C,mul_zero,zero_add] at d
    exact d.trans t
   have form:Ndom=A.nu^4+(C A.gamma)^4*U:=A.loc
-  have hi:((C A.gamma)^4*U).natDegree<(A.nu^4).natDegree:=by rw[natDegree_pow]; omega
+  have hi:((C A.gamma)^4*U).natDegree<(A.nu^4).natDegree:=by rw[natDegree_pow];omega
   have d:=natDegree_add_eq_left_of_natDegree_lt hi
   rw[←form,locator_degree,natDegree_pow] at d
   omega
@@ -1348,17 +1347,17 @@ theorem height_zero
  rfl
 theorem Pass.old (j:Pass A r c v w)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q):
- A.P=0→v≠0 ∧
+ A.P=0→v≠0∧
    spatialDegree v≤c.route.cap ((NativeAlphaData.bound4 D s-2097152)/2+2*spatialDegree T)
-    ((max B.num.natDegree B.den.natDegree:ℤ)-A.layer.den.natDegree) (spatialDegree R) ∧
+    ((max B.num.natDegree B.den.natDegree:ℤ)-A.layer.den.natDegree) (spatialDegree R)∧
    ∀ x:L,
     let o:=ord x (ext A.layer.next)
-    let l:= -ord x (ext (nativeShiftedQuotient s q r))
+    let l:=-ord x (ext (nativeShiftedQuotient s q r))
     let a:=ord x (ext (planeMap (D.gj 2)))
     let g:=ord x (ext (planeMap A.G))
     let z:=ord x (ext (planeMap B.den))
     let H:=ord x (ext (nativeDeterminantValue p q r))
-    ∃ J W:ℤ,2*J=o-l+2*z-2*a∧2*W=H-2*a ∧
+    ∃ J W:ℤ,2*J=o-l+2*z-2*a∧2*W=H-2*a∧
      c.route.point (g-z) J W (ord x (ext R)) (ord x (ext T)) (ord x v):=by
  intro hp
  refine ⟨j.vn,by rw[←height_zero B hp];exact j.vc,?_⟩
@@ -1420,11 +1419,11 @@ theorem collect {D:KerD45Data} {s:KerD45Syzygy D}
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
   (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<520856)
   (cap: ∀ i,D.k i≤3)
-  (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+  (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
   {c:Tag} {v w:G} (j:Pass A r c v w):
   let k:=spatialDegree (nativeDeterminantValue p q r)-4*(D.n3:ℤ)
-  let l:= -spatialDegree (nativeShiftedQuotient s q r)
+  let l:=-spatialDegree (nativeShiftedQuotient s q r)
   let pole:ℤ:=A.secondPhiPoleDegree B
   let i:ℤ:=(D.n0+D.n1:ℕ)
   let a:ℤ:=(D.gj 2).natDegree

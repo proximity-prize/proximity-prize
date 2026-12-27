@@ -140,7 +140,7 @@ theorem alpha_plane_odd {c l ν M:F[X]} {f q:E}
   (ab:a*b=ι M*f) (qn:q≠0)
   (line:v=v₀+(ι l)^2*ι M*a*R^2/q):
   let G:=ι (alphaG l ν A.num A.den)
-  rationalOdd (b*v)=rationalOdd (b*v₀)+ι l*ι M*R/G*rationalOdd (A.next*ι (alphaY c A.num A.den)) ∧
+  rationalOdd (b*v)=rationalOdd (b*v₀)+ι l*ι M*R/G*rationalOdd (A.next*ι (alphaY c A.num A.den))∧
   rationalOdd (a*v)=rationalOdd (a*v₀)+ι l*a*R/(A.next*G)*rationalOdd (ι M*A.next):=by
  let G:=ι (alphaG l ν A.num A.den)
  have qeq:q=A.next*G^2:=A.wronskian
@@ -298,7 +298,7 @@ theorem plane_equations (A:NativeAlphaData s p q R T) (qn:q≠0):
   let b:=planeMap (D.gj 1)
   let v:=planeValue s
   let v₀:=planeMap p/planeMap q
-  rationalOdd (b*v)=rationalOdd (b*v₀)+planeMap (C A.gamma)*planeMap Ndom*R/planeMap A.G*A.P ∧
+  rationalOdd (b*v)=rationalOdd (b*v₀)+planeMap (C A.gamma)*planeMap Ndom*R/planeMap A.G*A.P∧
   rationalOdd (a*v)=rationalOdd (a*v₀)+planeMap (C A.gamma)*a*R/(A.layer.next*planeMap A.G)*A.Q:=by
  have Mne:Ndom≠0:=by
   obtain ⟨_,_,_,_,_,_,_,hn,_,_,_,_⟩:=Ndom_decomp
@@ -323,7 +323,7 @@ theorem shifted_eq (A:NativeAlphaData s p q R T) (r:K[X])
  linear_combination R^2*A.layer.odd_eq+T^2*qeq
 theorem second_layer (A:NativeAlphaData s p q R T) (flat:A.discriminant=0):
   ∃ B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q,
-   A.P=B.next*(planeMap (A.layer.num*B.den+B.num*A.layer.den))^2 ∧
+   A.P=B.next*(planeMap (A.layer.num*B.den+B.num*A.layer.den))^2∧
    Squarefree (alphaY (C A.eta) B.num B.den):=by
  obtain ⟨B⟩:=alpha_second A.layer (C_ne_zero.mpr A.gamma_ne) A.loc A.nextOdd_ne flat
  exact ⟨B,alpha_second_cross A.layer B,alphaY_squarefree B.coprime⟩
@@ -336,15 +336,15 @@ theorem native_alpha_discriminant_split {D:KerD45Data} (s:KerD45Syzygy D) (p q:K
   (R T:E) (normal:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4):
   ∃ A:NativeAlphaData s p q R T,
-   Squarefree A.Y ∧
-   ((A.discriminant≠0∧A.P≠0) ∨
+   Squarefree A.Y∧
+   ((A.discriminant≠0∧A.P≠0)∨
     ∃ B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q,
-     A.discriminant=0 ∧
+     A.discriminant=0∧
      (let W:=A.layer.num*B.den+B.num*A.layer.den
       let gg:=alphaG (C A.gamma) A.nu B.num B.den
       let Y₁:=alphaY (C A.eta) B.num B.den
       let Φz:=planeMap B.den*R+planeMap gg*T
-      A.P=B.next*(planeMap W)^2∧Squarefree Y₁ ∧
+      A.P=B.next*(planeMap W)^2∧Squarefree Y₁∧
        Φz^4+(planeMap (C A.gamma))^4*planeMap Y₁*T^4=
         (planeMap B.den)^4*(R^4+planeMap Ndom*T^4))):=by
  obtain ⟨A⟩:=native_first_alpha s p q p2 q2 on flat qd R T normal
@@ -397,9 +397,9 @@ theorem alpha_payer_local_orders (x:F) {f V P Q C yn yd nu gamma eta:E}
   (Veq:V=rationalEven f+eta*ι (Polynomial.X:F[X])*rationalOdd f)
   (Peq:P=rationalOdd f*yn^2+V*yd^2) (Qeq:Q=gamma^2*V+nu^2*rationalOdd f)
   (Ceq:C=rationalOdd (V*rationalOdd f)):
-  P≠0∧Q≠0 ∧
+  P≠0∧Q≠0∧
   let d:=ord x f/2
-  d≤ ord x P∧d≤ ord x Q ∧
+  d≤ ord x P∧d≤ ord x Q∧
   d+(ord x P-d)/2≤ ord x C∧d+(ord x Q-d)/2≤ ord x C:=by
  let U:=rationalOdd f
  let ev:=rationalEven f

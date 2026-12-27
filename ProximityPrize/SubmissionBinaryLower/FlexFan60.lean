@@ -229,7 +229,7 @@ theorem tariff60 [Fintype I] [Infinite L] (cap:∀i,3*a i+V+c*p i≤ M i) (pm:�
   ≤ ((resultant h B 4 e).rootMultiplicity 0:ℝ)+4*u+(V:ℝ)/3*e+
    3*z^2*∑i,∑j,kernel P Q M i j:=by
  have v:=r.inputs cap
- have fr (hv:0< V):(C (X^u)*B).map (evalRingHom 0)≠0 ∧
+ have fr (hv:0< V):(C (X^u)*B).map (evalRingHom 0)≠0∧
    Seal h (C (X^u)*B) 4 e P Q a (demand a p V c):=by
   obtain ⟨eq,bn⟩:=r.extra hv
   refine ⟨by simpa [eq] using bn,?_⟩

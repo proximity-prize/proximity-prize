@@ -3,90 +3,85 @@ import ProximityPrize.SubmissionBinaryLower.TShiftPoint70
 set_option linter.all false
 set_option Elab.async false
 set_option maxHeartbeats 600000
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open AstraLog6430 B6430Wall1R B6407NativePlace
-
 structure EdgeBonus70 (h g z u n d c x:ℤ) : Prop where
  cn:0≤c
  fee:g-4*h≤c
- dbl:g=8*h  →  g≤c
+ dbl:g=8*h → g≤c
  cov:z≤x
- simple:g=0  →  u=1  →  4*h≤x
- odd:g=4*h  →  0<u  →  u%4≠2 ∧ u%4≠3
- near:g=4*h  →  u=0  →  0<n  →  2≤d ∧ (4≤n  →  6≤d)
-
+ simple:g=0 → u=1 → 4*h≤x
+ odd:g=4*h → 0<u → u%4≠2∧u%4≠3
+ near:g=4*h → u=0 → 0<n → 2≤d∧(4≤n → 6≤d)
 private theorem edge_zero70 {h z u d t x:ℤ} (hp:4≤h) (zn:0≤z) (zd:4*h∣z) (ord:h*u=z+t)
     (lo:-(u%2)≤d) (cov:z≤x) (one:u=1 → 4*h≤x) :
-    (0≤h*d ∨ 0≤-t-h ∨ 0≤t-3*h ∨ 0≤x-4*h) ∧
-    (0≤-t-h ∨ 0≤t-h ∨ 0≤t ∧ 0≤-t) ∧
-    (0≤h*d ∨ 0≤-t-h ∨ 0≤t-h):=by
+    (0≤h*d∨0≤-t-h∨0≤t-3*h∨0≤x-4*h)∧
+    (0≤-t-h∨0≤t-h∨0≤t∧0≤-t)∧
+    (0≤h*d∨0≤-t-h∨0≤t-h):=by
  obtain ⟨m,hm⟩:=zd
  have eq:t=h*(u-4*m):=by linear_combination -ord-hm
  have hx:0≤h:=by omega
  have big (b:ℤ) (hb:b≤u-4*m):h*b≤t:=eq ▸ mul_le_mul_of_nonneg_left hb hx
  have small (b:ℤ) (hb:u-4*m≤b):t≤h*b:=eq ▸ mul_le_mul_of_nonneg_left hb hx
  rcases lt_trichotomy (u-4*m) 0 with a|a|a
- ·have :=small (-1) (by omega);omega
+ ·have:=small (-1) (by omega);omega
  ·rw[a,mul_zero] at eq
-  have :=mul_nonneg hx (show 0≤d by clear * - a lo;omega)
+  have:=mul_nonneg hx (show 0≤d by clear * - a lo;omega)
   omega
- have :=big 1 (by omega)
+ have:=big 1 (by omega)
  by_cases good:0≤d
- ·have :=mul_nonneg hx good;omega
+ ·have:=mul_nonneg hx good;omega
  by_cases hi:3≤u-4*m
- ·have :=big 3 hi;omega
+ ·have:=big 3 hi;omega
  by_cases zero:z=0
  ·have mn:m=0:=by
    rw[zero] at hm
    exact (mul_eq_zero.mp hm.symm).resolve_left (by omega)
-  have :=one (by omega)
+  have:=one (by omega)
   omega
- have :=Int.le_of_dvd (show 0<z by omega) (show 4*h∣z from ⟨m,hm⟩)
+ have:=Int.le_of_dvd (show 0<z by omega) (show 4*h∣z from ⟨m,hm⟩)
  omega
-
 private theorem edge_residues70 {h g u d t:ℤ} (hp:4≤h) (gp:4*h≤g) (alt:g=4*h∨8*h≤g)
   (ord:h*u=t) (lo:-(u%2)≤d) (odd:g=4*h → 0<u → u%4≠2∧u%4≠3) :
-  (0≤g-8*h ∨ 0≤h*d ∨ 0≤5*h-t ∨ 0≤t-9*h) ∧
-  (0≤t-h ∨ 0≤-t-h ∨ 0≤t ∧ 0≤-t) ∧
-  (0≤h*d ∨ 0≤t-h ∨ 0≤-t-h) ∧
-  (0≤h*d ∨ 0≤t-3*h ∨ 0≤-t-3*h ∨ 0≤t-h ∧ 0≤h-t ∨ 0≤-t-h ∧ 0≤h+t) ∧
-  (0≤g-8*h ∨ 0≤-t ∨ 0≤h-t ∨ 0≤t-4*h) ∧
-  (0≤g-8*h ∨ 0≤h*d ∨ 0≤h-t ∨ 0≤t-5*h):=by
+  (0≤g-8*h∨0≤h*d∨0≤5*h-t∨0≤t-9*h)∧
+  (0≤t-h∨0≤-t-h∨0≤t∧0≤-t)∧
+  (0≤h*d∨0≤t-h∨0≤-t-h)∧
+  (0≤h*d∨0≤t-3*h∨0≤-t-3*h∨0≤t-h∧0≤h-t∨0≤-t-h∧0≤h+t)∧
+  (0≤g-8*h∨0≤-t∨0≤h-t∨0≤t-4*h)∧
+  (0≤g-8*h∨0≤h*d∨0≤h-t∨0≤t-5*h):=by
  have hx:0≤h:=by omega
  have big (a:ℤ) (ha:a≤u):h*a≤t:=ord ▸ mul_le_mul_of_nonneg_left ha hx
  have small (a:ℤ) (ha:u≤a):t≤h*a:=ord ▸ mul_le_mul_of_nonneg_left ha hx
  have pos (hd:0≤d):0≤h*d:=mul_nonneg hx hd
  rcases lt_trichotomy u 0 with a|a|a
- ·have :=small (-1) (by omega)
+ ·have:=small (-1) (by omega)
   by_cases hd:0≤d
-  ·have :=pos hd;omega
+  ·have:=pos hd;omega
   by_cases p:u≤ -3
-  ·have :=small (-3) p;omega
+  ·have:=small (-3) p;omega
   have p1:u= -1:=by omega
   rw[p1] at ord
   omega
- ·have :=pos (by omega)
+ ·have:=pos (by omega)
   rw[a] at ord
   omega
- have :=big 1 (by omega)
+ have:=big 1 (by omega)
  by_cases p:u=1
  ·rw[p] at ord;omega
  by_cases hd:0≤d
- ·have :=pos hd
+ ·have:=pos hd
   rcases alt with eq|hi
-  ·have :=odd eq a
-   have :=big 4 (by omega);omega
+  ·have:=odd eq a
+   have:=big 4 (by omega);omega
   omega
- have :=big 3 (by omega)
+ have:=big 3 (by omega)
  rcases alt with eq|hi
- ·have :=odd eq a
-  have :=big 5 (by omega)
+ ·have:=odd eq a
+  have:=big 5 (by omega)
   by_cases five:u=5
   ·rw[five] at ord;omega
-  have :=big 9 (by omega);omega
+  have:=big 9 (by omega);omega
  omega
-
 theorem edge_facts70 {j l:ℕ} {i b v k r e w g a z u n d c x:ℤ}
  (lj:l+2=j) (hl:2≤l) (fr:Frame j l i b v k r e w g a z u n d)
  (node:g=0 → (i=1∨v=1) → e=0) (sharp:g=0 → r=1 → w=1 → k≤1)
@@ -102,14 +97,14 @@ theorem edge_facts70 {j l:ℕ} {i b v k r e w g a z u n d c x:ℤ}
  obtain ⟨cn,fee,dbl,cov,simple,odd,near⟩:=pay
  change h*u=z+k-r+w at ord
  have low:0≤h*d+h:=by
-  have hh:=mul_le_mul_of_nonneg_left (show -1≤d by clear * - lo; omega) (show 0≤h by clear * - hp; omega)
+  have hh:=mul_le_mul_of_nonneg_left (show -1≤d by clear * - lo;omega) (show 0≤h by clear * - hp;omega)
   clear * - hh
   omega
  change EdgeFacts70 i v k r e w g a c x (h*d) h
  refine ⟨⟨ii,vn,by clear * - iv;omega,en,by clear * - eu;omega,rn,by clear * - ki;omega,by clear * - so bn;omega,an,cn,zn.trans cov,low,by clear * - er;omega⟩,?_⟩
  simp only[cond_true] at cs
  rcases cs with ⟨gz,wi,ww,vh,_⟩|⟨gp,z0,ve,ways⟩
- ·have no:r=1  →  w=1  →  False:=by
+ ·have no:r=1 → w=1 → False:=by
    intro rr we
    clear * - gz node sharp hp rr we en eu er zd ord ii iv ki so bn vn
    have e1:e=1:=by omega
@@ -119,7 +114,7 @@ theorem edge_facts70 {j l:ℕ} {i b v k r e w g a z u n d c x:ℤ}
     have dv:h∣z:=dvd_trans (dvd_mul_left _ 4) zd
     rw[show k=h*u-z by omega]
     exact dvd_sub (dvd_mul_right _ _) dv
-   have :=Int.le_of_dvd (show 0<k by omega) hm
+   have:=Int.le_of_dvd (show 0<k by omega) hm
    omega
   obtain ⟨p,q,r0⟩:=edge_zero70 (t:=k-r+w) hp zn zd (by clear * - ord;omega) lo cov (simple gz)
   exact Or.inl ⟨by clear * - gz;omega,by clear * - wi;omega,by clear * - ww;omega,
@@ -131,16 +126,16 @@ theorem edge_facts70 {j l:ℕ} {i b v k r e w g a z u n d c x:ℤ}
   clear * - hp gl gd
   by_cases eq:g=4*h
   ·exact .inl eq
-  have :=Int.le_of_dvd (show 0<g-4*h by omega) (dvd_sub gd (dvd_refl _))
+  have:=Int.le_of_dvd (show 0<g-4*h by omega) (dvd_sub gd (dvd_refl _))
   omega
- have two:0≤g-12*h ∨ 0≤4*h-g ∨ 0≤c-g:=by
+ have two:0≤g-12*h∨0≤4*h-g∨0≤c-g:=by
   clear * - hp gl gd dbl alt
   by_cases eq:g=8*h
-  ·have :=dbl eq;omega
+  ·have:=dbl eq;omega
   rcases alt with q|q
   ·omega
   have dv:4*h∣8*h:=⟨2,by ring⟩
-  have :=Int.le_of_dvd (show 0<g-8*h by omega) (dvd_sub gd dv)
+  have:=Int.le_of_dvd (show 0<g-8*h by omega) (dvd_sub gd dv)
   omega
  obtain ⟨a18,a19,a20,a21,a22,a23⟩:=edge_residues70 (t:=k-r+w) hp gl alt (by clear * - z0 ord;omega) lo odd
  have a14:0≤e-v:=by clear * - iv ii ve en;omega
@@ -154,26 +149,26 @@ theorem edge_facts70 {j l:ℕ} {i b v k r e w g a z u n d c x:ℤ}
    by clear * - ge;omega,by clear * - ge2;omega,by clear * - ge3;omega,
    by clear * - we;omega,by clear * - wi;omega⟩
  ·change g-h*d≤r+i at be
-  have le:0≤h*d-g ∨ 0≤r+i-h:=by
+  have le:0≤h*d-g∨0≤r+i-h:=by
    clear * - gd be
    by_cases ok:0<g-h*d
    ·have dv:h∣g-h*d:=dvd_sub (dvd_trans (dvd_mul_left _ 4) gd) (dvd_mul_right _ _)
-    have :=Int.le_of_dvd ok dv
+    have:=Int.le_of_dvd ok dv
     omega
    omega
-  have dn:=mul_nonneg (show 0≤h by clear * - hp; omega) (show 0≤d by clear * - un lo;omega)
-  have step:0≤g-8*h ∨ (0≤h*d-2*h ∧ (0≤h*d-6*h ∨ 0≤3*h-a-2*g+w+r ∨ 0≤6*h-2*g+r+i)):=by
+  have dn:=mul_nonneg (show 0≤h by clear * - hp;omega) (show 0≤d by clear * - un lo;omega)
+  have step:0≤g-8*h∨(0≤h*d-2*h∧(0≤h*d-6*h∨0≤3*h-a-2*g+w+r∨0≤6*h-2*g+r+i)):=by
    clear * - hp alt near un np mn
    rcases alt with eq|hi
    ·obtain ⟨floor,rise⟩:=near eq un np
     right
-    have base:=mul_le_mul_of_nonneg_left floor (show 0≤h by clear * - hp; omega)
+    have base:=mul_le_mul_of_nonneg_left floor (show 0≤h by clear * - hp;omega)
     refine ⟨by omega,?_⟩
     by_cases tall:4≤n
-    ·have :=mul_le_mul_of_nonneg_left (rise tall) (show 0≤h by clear * - hp; omega)
+    ·have:=mul_le_mul_of_nonneg_left (rise tall) (show 0≤h by clear * - hp;omega)
      omega
-    have lim:=mul_le_mul_of_nonneg_left (show n≤3 by omega) (show 0≤h by clear * - hp; omega)
-    change a+2*g-w-r≤h*n ∨ 2*g-r-i≤2*(h*n) at mn
+    have lim:=mul_le_mul_of_nonneg_left (show n≤3 by omega) (show 0≤h by clear * - hp;omega)
+    change a+2*g-w-r≤h*n∨2*g-r-i≤2*(h*n) at mn
     clear * - mn lim
     omega
    omega
@@ -193,13 +188,13 @@ theorem edge_shift70 {kind:TerminalSiteKind} {s:TerminalPointNumbers} {j l:ℕ} 
     (2*s.terminalDenominator+s.finalSource) s.finalSource (s.secondNumerator-s.firstDirection)
     s.secondNumerator s.leading s.secondDenominator u n D)
   {c x:ℤ} (bonus:EdgeBonus70 ((2:ℤ)^l) s.secondNumerator s.secondDenominator u n D c x)
-  (node:s.secondNumerator=0  →  (kind.lowAllowance=1 ∨ kind.threeCredit=1)  →  s.finalSource=0)
-  (sharp:s.secondNumerator=0  →  2*s.terminalDenominator+s.finalSource=1  →
-    s.secondNumerator-s.firstDirection=1  →  s.determinantRoot≤1)
-  (near:0<s.secondNumerator  →  s.crossPolynomial<s.secondNumerator  →
+  (node:s.secondNumerator=0 → (kind.lowAllowance=1∨kind.threeCredit=1) → s.finalSource=0)
+  (sharp:s.secondNumerator=0 → 2*s.terminalDenominator+s.finalSource=1 →
+    s.secondNumerator-s.firstDirection=1 → s.determinantRoot≤1)
+  (near:0<s.secondNumerator → s.crossPolynomial<s.secondNumerator →
     0<s.leading+2*s.secondNumerator-(s.secondNumerator-s.firstDirection)-
-      (2*s.terminalDenominator+s.finalSource)  →
-    u=0 ∧ n-n%2≤D ∧ min (s.leading+2*s.secondNumerator-(s.secondNumerator-s.firstDirection)-
+      (2*s.terminalDenominator+s.finalSource) →
+    u=0∧n-n%2≤D∧min (s.leading+2*s.secondNumerator-(s.secondNumerator-s.firstDirection)-
       (2*s.terminalDenominator+s.finalSource)) s.logSecond≤(2:ℤ)^l*n) :
   q.due db dp≤q.value kind.lowAllowance kind.threeCredit s.determinantRoot (2*s.terminalDenominator+s.finalSource)
   s.finalSource s.secondNumerator c x ((2:ℤ)^l*D):=by
@@ -226,13 +221,13 @@ theorem edge_shift70 {kind:TerminalSiteKind} {s:TerminalPointNumbers} {j l:ℕ} 
   have extra:=mul_nonneg hx (ft.zn.trans bonus.cov)
   linear_combination plus+credit+extra-q.k*k-q.r*r-q.e*e-q.g*no
  have ss:=raw.normalize pr
- have cop:0<s.secondNumerator  →  s.secondDenominator=0:=by
+ have cop:0<s.secondNumerator → s.secondDenominator=0:=by
   intro h
   exact pr.coprime_second.resolve_left (by omega)
  have so:=raw.so pr 0 (by cases kind <;>decide) (by simp)
  have cc:0≤kind.lowAllowance:=by cases kind <;>decide
  have fs:=shifted_frame70 (j:=j) (l:=l) (by omega) (by omega) (b:=0) (u:=u) (n:=n) ss ⟨le_rfl,cc⟩
-   (by clear * - so raw; have :=raw.three; omega) ft.gd ft.zd
+   (by clear * - so raw;have:=raw.three;omega) ft.gd ft.zd
    pr.second_numerator_nonneg pr.second_denominator_nonneg cop pr.first_denominator_nonneg
    (by clear * - ord;omega) ft.lo
  obtain ⟨fr,ns,sh⟩:=fs (by
@@ -242,7 +237,7 @@ theorem edge_shift70 {kind:TerminalSiteKind} {s:TerminalPointNumbers} {j l:ℕ} 
    clear * - hn
    omega)
  have h:=cost (edge_facts70 fj hl fr ns sh bonus)
- have extra:=mul_nonneg hp (show 0≤dt-dt%2 by have := raw.pos;omega)
+ have extra:=mul_nonneg hp (show 0≤dt-dt%2 by have:=raw.pos;omega)
  rw[raw.three]
  unfold EdgeRate70.value at h ⊢
  unfold EdgeRate70.due
@@ -255,13 +250,13 @@ theorem edge_shift72 {kind:TerminalSiteKind} {s:TerminalPointNumbers} {j l:ℕ} 
     (2*s.terminalDenominator+s.finalSource) s.finalSource (s.secondNumerator-s.firstDirection)
     s.secondNumerator s.leading s.secondDenominator u n D)
   {c x:ℤ} (bonus:EdgeBonus70 ((2:ℤ)^l) s.secondNumerator s.secondDenominator u n D c x)
-  (node:s.secondNumerator=0  →  (kind.lowAllowance=1 ∨ kind.threeCredit=1)  →  s.finalSource=0)
-  (sharp:s.secondNumerator=0  →  2*s.terminalDenominator+s.finalSource=1  →
-    s.secondNumerator-s.firstDirection=1  →  s.determinantRoot≤1)
-  (near:0<s.secondNumerator  →  s.crossPolynomial<s.secondNumerator  →
+  (node:s.secondNumerator=0 → (kind.lowAllowance=1∨kind.threeCredit=1) → s.finalSource=0)
+  (sharp:s.secondNumerator=0 → 2*s.terminalDenominator+s.finalSource=1 →
+    s.secondNumerator-s.firstDirection=1 → s.determinantRoot≤1)
+  (near:0<s.secondNumerator → s.crossPolynomial<s.secondNumerator →
     0<s.leading+2*s.secondNumerator-(s.secondNumerator-s.firstDirection)-
-      (2*s.terminalDenominator+s.finalSource)  →
-    u=0 ∧ n-n%2≤D ∧ min (s.leading+2*s.secondNumerator-(s.secondNumerator-s.firstDirection)-
+      (2*s.terminalDenominator+s.finalSource) →
+    u=0∧n-n%2≤D∧min (s.leading+2*s.secondNumerator-(s.secondNumerator-s.firstDirection)-
       (2*s.terminalDenominator+s.finalSource)) s.logSecond≤(2:ℤ)^l*n) :
   q.due db dp≤q.value kind.lowAllowance kind.threeCredit s.determinantRoot (2*s.terminalDenominator+s.finalSource)
   s.finalSource s.secondNumerator c x ((2:ℤ)^l*D)+p*fund:=by
@@ -288,13 +283,13 @@ theorem edge_shift72 {kind:TerminalSiteKind} {s:TerminalPointNumbers} {j l:ℕ} 
   have extra:=mul_nonneg hx (ft.zn.trans bonus.cov)
   linear_combination mul_nonneg hpn pos+plus+credit+extra-q.k*k-q.r*r-q.e*e-q.g*no
  have ss:=raw.normalize pr
- have cop:0<s.secondNumerator  →  s.secondDenominator=0:=by
+ have cop:0<s.secondNumerator → s.secondDenominator=0:=by
   intro h
   exact pr.coprime_second.resolve_left (by omega)
  have so:=raw.so pr 0 (by cases kind <;>decide) (by simp)
  have cc:0≤kind.lowAllowance:=by cases kind <;>decide
  have fs:=shifted_frame70 (j:=j) (l:=l) (by omega) (by omega) (b:=0) (u:=u) (n:=n) ss ⟨le_rfl,cc⟩
-   (by clear * - so raw; have :=raw.three; omega) ft.gd ft.zd
+   (by clear * - so raw;have:=raw.three;omega) ft.gd ft.zd
    pr.second_numerator_nonneg pr.second_denominator_nonneg cop pr.first_denominator_nonneg
    (by clear * - ord;omega) ft.lo
  obtain ⟨fr,ns,sh⟩:=fs (by
@@ -303,8 +298,8 @@ theorem edge_shift72 {kind:TerminalSiteKind} {s:TerminalPointNumbers} {j l:ℕ} 
    unfold TerminalPointNumbers.logSecond at hn
    clear * - hn
    omega)
- have adj:0≤dt-dt%2:=by have :=raw.pos;omega
- have h:=cost (edge_facts70 fj hl fr ns sh bonus) (fund+4*(dt-dt%2)) (by omega) (by clear * - floor; omega)
+ have adj:0≤dt-dt%2:=by have:=raw.pos;omega
+ have h:=cost (edge_facts70 fj hl fr ns sh bonus) (fund+4*(dt-dt%2)) (by omega) (by clear * - floor;omega)
  have extra:=mul_nonneg (sub_nonneg.mpr hp) adj
  rw[raw.three]
  unfold EdgeRate70.value at h ⊢

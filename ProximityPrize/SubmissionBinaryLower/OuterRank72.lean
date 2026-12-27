@@ -56,7 +56,7 @@ theorem inside_inj {h:B} {H:ℕ} (hh:peak h H) (hn:h≠0) (b M N:ℕ):
  have eq':=mul_left_cancel₀ (pow_ne_zero _ hn) eq
  simpa only[read_write] using congrArg (scan (M-b*h.natDegree) (N-2*b*H)) eq'
 abbrev Tests (h:B) (b M N H:ℕ):=Rect K M N ⧸ LinearMap.range (inside h b M N H)
-def test (h:B) (b M N H:ℕ):B→ₗ[K]Tests h b M N H :=
+def test (h:B) (b M N H:ℕ):B→ₗ[K]Tests h b M N H:=
  (LinearMap.range (inside h b M N H)).mkQ.comp (scan M N)
 theorem test_rank {h:B} {H:ℕ} (hh:peak h H) (hn:h≠0) (b M N:ℕ):
  Module.finrank K (Tests h b M N H)≤b*h.natDegree*N+M*(2*b*H):=by

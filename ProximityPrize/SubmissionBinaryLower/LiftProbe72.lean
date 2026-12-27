@@ -9,9 +9,6 @@ open scoped Classical BigOperators
 noncomputable section
 variable {F:Type} [Field F] [CharP F 2]
 variable {S:Source F} {B:ℕ}
--- A low degree identity on all the joint jets extends coefficient by
--- coefficient to the entire line. Otherwise a single coefficient
--- already gives a witness with multiplicity one.
 theorem probe (no:¬Cut S B) (W:F[X][X]) (wd:W.natDegree≤B)
  (zero:∀ (R:Type) [CommRing R] [CharP R 2] (σ:F →+* R) (x y:R),
     y^S.ℓ=0 → S.J.eval₂ σ x=0 → S.U.eval₂ σ x=0 → IsUnit (S.e.eval₂ σ x) →
@@ -37,7 +34,7 @@ theorem probe (no:¬Cut S B) (W:F[X][X]) (wd:W.natDegree≤B)
   let q:R[X] →+* A:=Ideal.Quotient.mk I
   let z:R →+* A:=q.comp C
   let τ:F →+* A:=z.comp σ
-  let V:R[X]:=∑ j∈Finset.range (B+1), (W.coeff j).map σ*C (x^j)
+  let V:R[X]:=∑ j∈Finset.range (B+1),(W.coeff j).map σ*C (x^j)
   have div:(Polynomial.X:R[X])^S.ℓ∣V:=by
    rw[← Ideal.mem_span_singleton,← Ideal.Quotient.eq_zero_iff_mem]
    change q V=0

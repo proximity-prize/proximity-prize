@@ -48,7 +48,7 @@ private theorem fine64 (J U:K[X]) (j:ℕ) (jn:J≠0) (ys:U.Separable)
   ·next pos =>
     have pos':0<((J ^ (2^j)).map jK).rootMultiplicity x:=by omega
     have jn':J.map jK≠0:=(Polynomial.map_ne_zero_iff (jK).injective).mpr jn
-    have hr:(((J ^ (2^j)).map jK).eval x)=0 :=
+    have hr:(((J ^ (2^j)).map jK).eval x)=0:=
      (rootMultiplicity_pos ((Polynomial.map_ne_zero_iff (jK).injective).mpr
       (pow_ne_zero _ jn))).mp pos'
     rw[Polynomial.map_pow,eval_pow] at hr
@@ -66,11 +66,11 @@ structure Joint53 (H z y m:ℤ):Prop where
  fine512:512≤H→512*m≤524288+z
  fine256:256≤H→256*m≤524288+z
  fine:128≤H→128*m≤524288+z
- band66:H=32→y≤5504 ∨ 7424<y ∨ (5568≤y∧640*m≤2097152+261*y)
- layer32:H=32→y≤7040 ∨ 32768≤y ∨ (20*m≤11*y ∧ (y≤15744 ∨ 128*m≤24576+65*y))
- low6471:H=64→2304<y ∨ 2*m≤y+8 ∨ (768≤y ∧ 256*m≤8768+129*y)
- layer64:H=64→y≤2304 ∨ 32768≤y ∨ (20*m≤11*y ∧ (y≤9344 ∨ 25*m≤13*y) ∧ 2432≤y ∧ 256*m≤9258+132*y)
- rev32:H=32→18624≤y→19200≤y ∨ 3*m≤16834+y
+ band66:H=32→y≤5504∨7424<y∨(5568≤y∧640*m≤2097152+261*y)
+ layer32:H=32→y≤7040∨32768≤y∨(20*m≤11*y∧(y≤15744∨128*m≤24576+65*y))
+ low6471:H=64→2304<y∨2*m≤y+8∨(768≤y∧256*m≤8768+129*y)
+ layer64:H=64→y≤2304∨32768≤y∨(20*m≤11*y∧(y≤9344∨25*m≤13*y)∧2432≤y∧256*m≤9258+132*y)
+ rev32:H=32→18624≤y→19200≤y∨3*m≤16834+y
  p32:H=32→(64≤y∧y≤12736∧1152*m≤8388608+164*y)∨(12800≤y∧y≤14016∧896*m≤6291456+149*y)∨
   (14080≤y∧y≤15104∧640*m≤4194304+138*y)∨(15168≤y∧y≤15744∧384*m≤2097152+131*y)∨
   (15808≤y∧y≤18560∧3*m≤16819+y)∨18624≤y
@@ -84,19 +84,19 @@ structure Joint53 (H z y m:ℤ):Prop where
   (y=4096∧2*m+z≤2048)∨5120≤y
  p1024:H=1024→(y=2048∧z=0∧m≤1)∨4096≤y
  pow:1024<H→2048≤H
- pair1671:H=16→(32767≤y ∨ 320*m≤2097152+133*y ∧ (y≤17248 ∨ 576*m≤2097152+265*y)) ∧ (13520≤y ∨ 448*m≤2097152+199*y)
- joint16:H=16→31000≤y ∨ 320*m≤2097152+133*y ∧ (y≤17248 ∨ 576*m≤2097152+265*y)
- joint32x71:H=32→y≤1408 ∨ 7104≤y ∨ (y=2048 ∧ z=0) ∨ 128*m≤17408+68*y
- medium68:H=32→y≤2432 ∨ 7040<y ∨ (2496≤y ∧ y≤7040 ∧ 4*m≤3*y)
- envelope64:H=64→y≤3072 ∨ (y≤9344 ∧ 256*m≤9258+132*y) ∨ (9472≤y ∧ 255*m≤12867+128*y) ∨ 14336≤y
- strong128:H=128→y≤512 ∨ (y=768∧z=128∧m≤161) ∨ (y=1024∧z≤128∧m≤210) ∨ (y=1280∧z=256∧m≤249) ∨ (y=1536∧z≤256∧m≤316) ∨ (y=1792∧z=384∧m≤350) ∨ (y=2048∧z≤384∧m≤550∧4*m+z≤2200) ∨ (2304≤y∧2*m+1370≤y∧(y≤3840∨2*m+1460≤y)) ∨ 7936≤y
- middle128:H=128→y≤6144 ∨ 8192≤y ∨ (6400≤y ∧ 2*m+2000≤y)
- envelope128:H=128→(y=512→m≤64) ∧ (y≤768 ∨ 4096≤y ∨ 512*m≤28735+148*y ∨ (z=0 ∧ ((y=1536∧m≤532) ∨ (y=2048∧m≤834) ∨ (y=2560∧m≤560) ∨ (y=3072∧m≤1048) ∨ (y=3584∧m≤596)))) ∧ (y≤3840 ∨ 5*m≤2*y+400 ∨ 8704≤y)
- pole256x73:H=256→y≤5120→z=0 ∨ 1024*m≤30783+139*y
- eleven73:2048≤H→4096≤H ∨ (y=4096 ∧ m≤1) ∨ 8192≤y
+ pair1671:H=16→(32767≤y∨320*m≤2097152+133*y∧(y≤17248∨576*m≤2097152+265*y))∧(13520≤y∨448*m≤2097152+199*y)
+ joint16:H=16→31000≤y∨320*m≤2097152+133*y∧(y≤17248∨576*m≤2097152+265*y)
+ joint32x71:H=32→y≤1408∨7104≤y∨(y=2048∧z=0)∨128*m≤17408+68*y
+ medium68:H=32→y≤2432∨7040<y∨(2496≤y∧y≤7040∧4*m≤3*y)
+ envelope64:H=64→y≤3072∨(y≤9344∧256*m≤9258+132*y)∨(9472≤y∧255*m≤12867+128*y)∨14336≤y
+ strong128:H=128→y≤512∨(y=768∧z=128∧m≤161)∨(y=1024∧z≤128∧m≤210)∨(y=1280∧z=256∧m≤249)∨(y=1536∧z≤256∧m≤316)∨(y=1792∧z=384∧m≤350)∨(y=2048∧z≤384∧m≤550∧4*m+z≤2200)∨(2304≤y∧2*m+1370≤y∧(y≤3840∨2*m+1460≤y))∨7936≤y
+ middle128:H=128→y≤6144∨8192≤y∨(6400≤y∧2*m+2000≤y)
+ envelope128:H=128→(y=512→m≤64)∧(y≤768∨4096≤y∨512*m≤28735+148*y∨(z=0∧((y=1536∧m≤532)∨(y=2048∧m≤834)∨(y=2560∧m≤560)∨(y=3072∧m≤1048)∨(y=3584∧m≤596))))∧(y≤3840∨5*m≤2*y+400∨8704≤y)
+ pole256x73:H=256→y≤5120→z=0∨1024*m≤30783+139*y
+ eleven73:2048≤H→4096≤H∨(y=4096∧m≤1)∨8192≤y
  triple64x73:H=64→3*m≤4550+y
- wedge73:H=128→y≤6144 ∨ 512*m≤28735+176*y ∨ 8448≤y
- shape73:H=128→y≤4608 ∨ 12032≤y ∨ 1000*m≤899376+246*y-276*z ∨ (10240≤y ∧ 4*z+4096≤y)
+ wedge73:H=128→y≤6144∨512*m≤28735+176*y∨8448≤y
+ shape73:H=128→y≤4608∨12032≤y∨1000*m≤899376+246*y-276*z∨(10240≤y∧4*z+4096≤y)
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
 private theorem pow_joint53 (j i:ℕ) (h:((2^j:ℕ):ℤ)=((2^i:ℕ):ℤ)):j=i:=by
  have x:(2:ℕ)^j=2^i:=by exact_mod_cast h
@@ -560,8 +560,7 @@ theorem joint53 (A:NativeAlphaData s p q R T)
  ·intro eq
   have h:j=4:=pow_joint53 _ 4 eq
   subst j
-  exact ⟨joint16Pair71 A B J e jn en gd ed num sites, joint16Low71 A B J e jn en gd ed num sites⟩
-
+  exact ⟨joint16Pair71 A B J e jn en gd ed num sites,joint16Low71 A B J e jn en gd ed num sites⟩
  ·intro eq
   have h:j=4:=pow_joint53 _ 4 eq
   subst j
@@ -580,7 +579,7 @@ theorem joint53 (A:NativeAlphaData s p q R T)
   by_cases high:7104≤S.U.natDegree
   ·left;omega
   right
-  by_cases flat:S.U.natDegree=2048 ∧ S.e.natDegree=0
+  by_cases flat:S.U.natDegree=2048∧S.e.natDegree=0
   ·left;constructor <;> omega
   right
   obtain ⟨M,mw,ml⟩:=LowBalance71.joint32x71 f sep (by omega) (by omega) (by exact fun hy hz=>flat ⟨hy,hz⟩)

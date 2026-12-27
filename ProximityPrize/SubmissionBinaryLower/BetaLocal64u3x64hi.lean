@@ -20,7 +20,6 @@ local notation "ext" => extend (algebraMap K L)
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]} {R T:E}
 variable {A:NativeAlphaData s p q R T}
 variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
-
 local notation "∂" => rationalDerivative
 private theorem contact_recF373 {g l y k w z a v u:E} (wn:w≠0) (yn:y≠0) (vn:v≠0)
  (fac:g*l=w^2*y) (e:E) :
@@ -33,7 +32,6 @@ private theorem contact_recF373 {g l y k w z a v u:E} (wn:w≠0) (yn:y≠0) (vn:
  rw[show e^(2^3)*(a^2*g)*z^2*(k^2*u)*y=e^8*a^2*z^2*k^2*u*(g*y) by norm_num;ring,al]
  field_simp
  <;>ring
-
 theorem contactProductF373 (data:A.TerminalData B r) (e:K[X]) (dPow:B.den=e^(2^3)) :
  ∃ C₀:EL,ext (rhoErrorA data)*ext (A.terminalY B)*ext (planeMap A.Y)=
    C₀^2*(ext (planeMap (D.gj 1)/planeMap Ndom)*ext data.direction):=by
@@ -50,12 +48,10 @@ theorem contactProductF373 (data:A.TerminalData B r) (e:K[X]) (dPow:B.den=e^(2^3
      ←div_div,div_mul_cancel₀ _ (A.terminalY_ne B)]
  refine ⟨ext (planeMap e^4*planeMap (C A.gamma)*planeMap (D.gj 2)*A.terminalZ B*A.terminalK/(A.terminalV B*A.layer.next)),?_⟩
  simpa only [map_mul,map_pow] using congrArg ext h
-
 private theorem log_sqF373 {b c:EL} (n:c^2*b≠0) :
  ∂ (c^2*b)/(c^2*b)=∂ b/b:=by
  have cn:=left_ne_zero_of_mul n
  rw[rationalDerivative_mul,Z5.square_zero,zero_mul,zero_add,mul_div_mul_left _ _ cn]
-
 theorem contactLogDirF373 (data:A.TerminalData B r) (e:K[X]) (dPow:B.den=e^(2^3)) :
  ∂ (ext (rhoErrorA data)*ext (A.terminalY B)*ext (planeMap A.Y))/
    (ext (rhoErrorA data)*ext (A.terminalY B)*ext (planeMap A.Y))=
@@ -67,7 +63,6 @@ theorem contactLogDirF373 (data:A.TerminalData B r) (e:K[X]) (dPow:B.den=e^(2^3)
  rw[←h]
  exact mul_ne_zero (mul_ne_zero (contactNonzero72 data) (extend_ne (A.terminalY_ne B)))
    (extN5 (alphaY_separable A.layer.coprime).ne_zero)
-
 theorem contactLogF373 (data:A.TerminalData B r) (e:K[X]) (dPow:B.den=e^(2^3)) :
  ∂ (ext (rhoErrorA data))/ext (rhoErrorA data)+(ext (A.terminalCross B))^4/
    ((ext (planeMap (C A.gamma)))^4*ext (A.terminalY B)*ext (planeMap A.Y))=
@@ -76,9 +71,6 @@ theorem contactLogF373 (data:A.TerminalData B r) (e:K[X]) (dPow:B.den=e^(2^3)) :
  (contactLogCross72 data).symm.trans (contactLogDirF373 data e dPow)
 end
 end ProximityPrize.SubmissionBinaryLower.T60
-
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open AlphaTerminalLog6430
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
@@ -97,9 +89,7 @@ local notation "ext" => extend (algebraMap K L)
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]} {R T:E}
 variable {A:NativeAlphaData s p q R T}
 variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
-
 local notation "∂" => rationalDerivative
-
 private theorem contactAuxF373 (x:L) {a b f d:EL} (an:a≠0) (bn:b≠0) (fn:f≠0)
  (eq:f+1=a+b) (dn:d≠0) (sn:∂ a/a+d≠0) (fp:0<ord x f) (bp:0<ord x b) :
  min (min (ord x f-1) (ord x b-1)) (ord x d)≤ord x (∂ a/a+d):=by
@@ -120,20 +110,17 @@ private theorem contactAuxF373 (x:L) {a b f d:EL} (an:a≠0) (bn:b≠0) (fn:f≠
  have hl:=min_le_ord_add x (div_ne_zero z an) dn sn
  rw[ord_div x z an,hu] at hl
  clear * - hl hd lo;omega
-
 theorem contactDirectionF373 (data:A.TerminalData B r) (x:L) (m:ℤ) :
  ord x (ext data.direction)=(data.pointNumbers x m).firstDirection-(data.pointNumbers x m).secondNumerator:=by
  change _=ord x (ext R)-ord x (ext (planeMap (A.secondG B)))
  have z:=congrArg (ord x) (congrArg ext data.R_eq)
  rw[map_mul,ord_mul x (extN5 data.secondG_ne) (extend_ne data.direction_ne)] at z
  exact (eq_sub_iff_add_eq.mpr ((add_comm _ _).trans z.symm))
-
 theorem contactMiddleF373 (data:A.TerminalData B r) (input:NativeInputs A r) (x:L) (m:ℤ) :
  ord x (ext (planeMap (D.gj 1)/planeMap Ndom))=(data.pointNumbers x m).middle:=by
  have mn:Ndom≠0:=by intro hz;have a:=B6407ExteriorNative.locator_degree;rw[hz,natDegree_zero] at a;omega
  rw[map_div₀,ord_div x (extN5 input.bn) (extN5 mn)]
  rfl
-
 theorem contactFeeF373 (data:A.TerminalData B r) (input:NativeInputs A r) (x:L) (e:K[X])
  (dPow:B.den=e^(2^3)) {f:EL} (hf:rho data=f^((2:ℕ)^0))
  {kind:TerminalSiteKind} {m:ℤ} (pr:TerminalPointRows kind (data.pointNumbers x m))
@@ -146,7 +133,7 @@ theorem contactFeeF373 (data:A.TerminalData B r) (input:NativeInputs A r) (x:L) 
  let l:=ext (planeMap (D.gj 1)/planeMap Ndom)
  let h:=ord x (∂ (l*ext data.direction)/(l*ext data.direction))+ord x l
  ∀ b:ℤ,b≤n.middle →
-   b-(b-w)%2≤h ∧
+   b-(b-w)%2≤h∧
    (0<ord x f → r+i<2*g →
     min (min (b+ord x f-1) (b+g-(r+i)/2-1)) (2*r-n.finalSource-n.leading)≤h):=by
  intro n i g t w l h b low
@@ -212,9 +199,6 @@ theorem contactFeeF373 (data:A.TerminalData B r) (input:NativeInputs A r) (x:L) 
  clear * - cost line low bl;omega
 end
 end ProximityPrize.SubmissionBinaryLower.T60
-
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open AlphaTerminalLog6430
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
@@ -233,13 +217,10 @@ local notation "ext" => extend (algebraMap K L)
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]} {R T:E}
 variable {A:NativeAlphaData s p q R T}
 variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
-
 local notation "∂" => rationalDerivative
 noncomputable def crossPartF373 (A:NativeAlphaData s p q R T)
- (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q) : EL :=
+ (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q) : EL:=
  ext (planeMap A.layer.den/A.terminalCross B)
-
-
 private theorem flatDenF373 (data:A.TerminalData B r) (x:L)
  {kind:TerminalSiteKind} {m:ℤ} (pr:TerminalPointRows kind (data.pointNumbers x m)) :
  let n:=data.pointNumbers x m
@@ -277,22 +258,19 @@ private theorem flatDenF373 (data:A.TerminalData B r) (x:L)
    simp only[eval_add,eval_mul,eval_one,gm,en,mul_zero,add_zero] at H
    exact zero_ne_one H
   rw[rootMultiplicity_eq_zero dm,Nat.cast_zero]
-
 private theorem flatTriF373 (x:L) {b a h:EL} (bn:b≠0) (an:a≠0) (hn:h≠0) (hs:h=a+b) :
-  ((ord x h=ord x a ∧ ord x h≤ord x b) ∨ (ord x b=ord x h ∧ ord x h≤ord x a) ∨
-    (ord x b=ord x a ∧ ord x a≤ord x h)):=by
+  ((ord x h=ord x a∧ord x h≤ord x b)∨(ord x b=ord x h∧ord x h≤ord x a)∨
+    (ord x b=ord x a∧ord x a≤ord x h)):=by
  subst h
  rcases lt_trichotomy (ord x a) (ord x b) with l|eq|r
  · left;rw[(ord_add_of_lt x an bn l).2];exact ⟨rfl,l.le⟩
  · right;right;exact ⟨eq.symm,by simpa only [eq,min_self] using min_le_ord_add x an bn hn⟩
  · right;left;rw[add_comm,(ord_add_of_lt x bn an r).2];exact ⟨rfl,r.le⟩
-
-def FlatExactF373 (i r e w g a z u D χ xx y₀ : ℤ) : Prop :=
- 0≤xx ∧ 2*xx≤r+i ∧ 0≤y₀ ∧ y₀≤1 ∧
-  χ%2=0 ∧ -xx-1≤χ ∧ (0<xx → xx<g → xx%2=1 → χ= -xx-1) ∧
+def FlatExactF373 (i r e w g a z u D χ xx y₀ : ℤ) : Prop:=
+ 0≤xx∧2*xx≤r+i∧0≤y₀∧y₀≤1∧
+  χ%2=0∧-xx-1≤χ∧(0<xx → xx<g → xx%2=1 → χ= -xx-1)∧
   let ds:=z+a+2*g-w-r+4*xx-e-y₀
-  ((D+u=ds ∧ D+u≤χ+g) ∨ (χ+g=D+u ∧ D+u≤ds) ∨ (χ+g=ds ∧ ds≤D+u))
-
+  ((D+u=ds∧D+u≤χ+g)∨(χ+g=D+u∧D+u≤ds)∨(χ+g=ds∧ds≤D+u))
 theorem flatRatioF373 (data:A.TerminalData B r) (x:L) (J e:K[X])
  (gPow:A.secondG B=J^(2^3)) (dPow:B.den=e^(2^3))
  {f:EL} (df:∂ f≠0) (hf:rho data=f^((2:ℕ)^0))
@@ -307,9 +285,8 @@ theorem flatRatioF373 (data:A.TerminalData B r) (x:L) (J e:K[X])
  let w:=g-n.firstDirection
  let u:=ord x f
  let l:=ord x (∂ f/f)
- (∂ (crossPartF373 A B)=0 → z+a+2*g-w-t-n.finalSource-1≤l+u) ∧
+ (∂ (crossPartF373 A B)=0 → z+a+2*g-w-t-n.finalSource-1≤l+u)∧
  (∂ (crossPartF373 A B)≠0 → FlatExactF373 i t n.finalSource w g a z u l (ord x (∂ (crossPartF373 A B))) n.crossPolynomial n.initialSource):=by
-
  intro n i g z a t w u l
  let h:=ext (rhoErrorA data)
  let b:=crossPartF373 A B

@@ -1,5 +1,4 @@
 import ProximityPrize.SubmissionBinaryLower.PointP1665
-
 import ProximityPrize.SubmissionBinaryLower.Extra53
 set_option linter.all false
 set_option Elab.async false
@@ -7,8 +6,6 @@ namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 8000
 variable {db dt back δ R z K U y low b v a:ℚ}
-/- The second valuation is summed on the same sites as the first.
-   Its coefficients of the three degrees discarded below are nonpositive. -/
 theorem ledgerF65_of (h:Witness53 .f 16 db dt back δ R z K U y low b v a)
     (db0:0≤db) (dt0:0≤dt) (δ0:0≤δ):
     ledgerF65 R z K U y low b v:=by

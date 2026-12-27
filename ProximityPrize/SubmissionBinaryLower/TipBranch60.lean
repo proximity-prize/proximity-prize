@@ -13,10 +13,10 @@ structure Deck (L:Type*) where
  pos:∀e∈keys,e≠[]
  unit:∀e∈keys,10000≤ wt e∧5∣wt e
 variable {L:Type*} [Field L] [CharP L 2]
-noncomputable def Deck.cost (d:Deck L):ℕ := ∑k∈d.keys,(d.wt k)^2
-noncomputable def Deck.reward (d:Deck L) (P:L[X]):ℕ :=
+noncomputable def Deck.cost (d:Deck L):ℕ:=∑k∈d.keys,(d.wt k)^2
+noncomputable def Deck.reward (d:Deck L) (P:L[X]):ℕ:=
  ∑k∈d.keys,if keyMatches k P then d.wt k else 0
-noncomputable def Deck.count (d:Deck L) (P:L[X]):ℕ :=
+noncomputable def Deck.count (d:Deck L) (P:L[X]):ℕ:=
  ∑k∈d.keys,if keyMatches k P then 1 else 0
 end
 section
@@ -51,19 +51,19 @@ structure ChartNative47 (D:KerD45Data):Prop where
  hw:WeightedCap 1048575 (H D) (h D)
  inf:residue (infinityChart 1048575 D.W_F (f D))≠0∨residue (infinityChart 1048575 (H D) (h D))≠0
  prim:∀z:L,residue (shiftBi z 0 (f D))≠0∨residue (shiftBi z 0 (h D))≠0
- low:∀i:I,D.k i≤1 → ∃m:ℕ,(m=2*D.k i-1∨m=2*D.k i) ∧
-  OrdinaryOrder (sf D i) m∧OrdinaryOrder (sh D i) m ∧
+ low:∀i:I,D.k i≤1 → ∃m:ℕ,(m=2*D.k i-1∨m=2*D.k i)∧
+  OrdinaryOrder (sf D i) m∧OrdinaryOrder (sh D i) m∧
   (¬OrdinaryOrder (sf D i) (m+1)∨¬OrdinaryOrder (sh D i) (m+1))
  hodd:∀(i:I) (j:ℕ),j%2=1 → (sh D i).coeff j=0
  fodd:∀(i:I) (a b:ℕ),a%2=1 → b%2=1 → ((sf D i).coeff b).coeff a=0
- two:∀i:I,D.k i=2 → residue (sh D i)=monomial 4 (a D i) ∧
-  OrdinaryOrder (sf D i) 3∧OrdinaryOrder (sh D i) 3 ∧
-  OrdinaryOrder (corrected (sf D i) (sh D i)) 5 ∧
+ two:∀i:I,D.k i=2 → residue (sh D i)=monomial 4 (a D i)∧
+  OrdinaryOrder (sf D i) 3∧OrdinaryOrder (sh D i) 3∧
+  OrdinaryOrder (corrected (sf D i) (sh D i)) 5∧
   (¬OrdinaryOrder (sf D i) 5∨¬OrdinaryOrder (sh D i) 5)
  fr:∀i:I,residue (sh D i)=0 → residue (sf D i)≠0
  fe:∀(i:I) (j:ℕ),(sf D i).coeff (2*j+1)=((sh D i).coeff (2*j)).derivative
  ec:∀(i:I) (j:ℕ),((sf D i).coeff (2*j)).derivative=0
- three:∀i:I,D.k i=3 → OrdinaryOrder (sh D i) 5∧¬OrdinaryOrder (sh D i) 6 ∧
+ three:∀i:I,D.k i=3 → OrdinaryOrder (sh D i) 5∧¬OrdinaryOrder (sh D i) 6∧
   OrdinaryOrder (corrected (sf D i) (sh D i)) 7
  force:∀i:I,D.k i=3 → ∀P:L[X],(f D).eval P=(h D).eval P*P.derivative →
   P.eval (x i)=y D i
@@ -77,8 +77,8 @@ variable {L:Type*} [Field L] [CharP L 2]
 section
 theorem raw_deck47 (E:List (Event L)) (distinct:E.Pairwise (fun x y=>x.1≠y.1))
   (pos:∀e∈E,0< e.2) (nonempty:∀e∈E,e.1≠[]) :
-  ∃ d:Deck L,d.cost=10000^2*eventCost E ∧
-   (∀P:L[X],d.reward P=10000*eventReward E P∧d.count P≤eventReward E P) ∧
+  ∃ d:Deck L,d.cost=10000^2*eventCost E∧
+   (∀P:L[X],d.reward P=10000*eventReward E P∧d.count P≤eventReward E P)∧
    (∀k,k∈d.keys↔∃ n,(k,n)∈E)∧(∀e∈E,d.wt e.1=10000*e.2):=by
  induction E with
  | nil =>
@@ -94,7 +94,7 @@ theorem raw_deck47 (E:List (Event L)) (distinct:E.Pairwise (fun x y=>x.1≠y.1))
    exact diff _ hn rfl
   let w (k:List L):=if k=e.1 then 10000*e.2 else d.wt k
   have old (k:List L) (hk:k∈d.keys):w k=d.wt k:=by
-   exact if_neg (by rintro rfl; exact no hk)
+   exact if_neg (by rintro rfl;exact no hk)
   have new:w e.1=10000*e.2:=if_pos rfl
   have base:=pos e (List.mem_cons_self ..)
   let d':Deck L:={
@@ -111,14 +111,14 @@ theorem raw_deck47 (E:List (Event L)) (distinct:E.Pairwise (fun x y=>x.1≠y.1))
     ·rw[old k hk]
      exact d.unit _ hk }
   refine ⟨d',?_,?_,?_,?_⟩
-  ·have h:(∑k∈d.keys,(w k)^2)=d.cost :=
+  ·have h:(∑k∈d.keys,(w k)^2)=d.cost:=
     Finset.sum_congr rfl fun k hk => by rw[old k hk]
    change (∑k∈insert e.1 d.keys,(w k)^2)=_
    rw[Finset.sum_insert no,h,new,c]
    simp only[eventCost,List.map_cons,List.sum_cons]
    ring
   ·intro P
-   have h:(∑k∈d.keys,if keyMatches k P then w k else 0)=d.reward P :=
+   have h:(∑k∈d.keys,if keyMatches k P then w k else 0)=d.reward P:=
     Finset.sum_congr rfl fun k hk => by rw[old k hk]
    obtain ⟨rr,dc⟩:=r P
    have z:eventReward (e::E) P=(if keyMatches e.1 P then e.2 else 0)+eventReward E P:=rfl
@@ -365,10 +365,10 @@ private theorem cm4 (a b:L[X]): (a*b).coeff 4 =
 private theorem coeffs (p:BiPoly L) (P:L[X]) (pn:p.natDegree≤5)
   (ord:OrdinaryOrder p 2) (p11:(p.coeff 1).coeff 1=0) (p13:(p.coeff 1).coeff 3=0)
   (p31:(p.coeff 3).coeff 1=0) (hz:P.coeff 0=0):
-  (p.eval P).coeff 0=0∧(p.eval P).coeff 1=0 ∧
-  (p.eval P).coeff 2=(p.coeff 0).coeff 2+(p.coeff 2).coeff 0*(P.coeff 1)^2 ∧
+  (p.eval P).coeff 0=0∧(p.eval P).coeff 1=0∧
+  (p.eval P).coeff 2=(p.coeff 0).coeff 2+(p.coeff 2).coeff 0*(P.coeff 1)^2∧
   (p.eval P).coeff 3=(p.coeff 0).coeff 3+(p.coeff 1).coeff 2*P.coeff 1+
-   (p.coeff 2).coeff 1*(P.coeff 1)^2+(p.coeff 3).coeff 0*(P.coeff 1)^3 ∧
+   (p.coeff 2).coeff 1*(P.coeff 1)^2+(p.coeff 3).coeff 0*(P.coeff 1)^3∧
   (p.eval P).coeff 4=(p.coeff 0).coeff 4+(p.coeff 2).coeff 2*(P.coeff 1)^2+
    (p.coeff 4).coeff 0*(P.coeff 1)^4+(p.coeff 2).coeff 0*(P.coeff 2)^2+
    ((p.coeff 1).coeff 2+(p.coeff 3).coeff 0*(P.coeff 1)^2)*P.coeff 2:=by
@@ -394,8 +394,8 @@ private theorem contact (p q:BiPoly L) (pn:p.natDegree≤5) (qn:q.natDegree≤5)
   (fodd:∀a b:ℕ,a%2=1→b%2=1→(p.coeff b).coeff a=0)
   (fe:∀j,p.coeff (2*j+1)=(q.coeff (2*j)).derivative)
   (P:L[X]) (hz:P.coeff 0=0) (g:p.eval P=q.eval P*P.derivative):
-  leading p (P.coeff 1)=leading q (P.coeff 1)*P.coeff 1 ∧
-  (q.eval P).coeff 2=leading q (P.coeff 1) ∧
+  leading p (P.coeff 1)=leading q (P.coeff 1)*P.coeff 1∧
+  (q.eval P).coeff 2=leading q (P.coeff 1)∧
   ((q.eval P).coeff 2=0→(q.eval P).coeff 3=0→
    side p (P.coeff 1)+(p.coeff 2).coeff 0*(P.coeff 2)^2=
    (side q (P.coeff 1)+(q.coeff 2).coeff 0*(P.coeff 2)^2)*P.coeff 1):=by
@@ -470,13 +470,13 @@ theorem stiff_shift (f h:BiPoly L) (x y:L) (fc:f.natDegree≤5) (hc:h.natDegree=
   (pg:f.eval P=h.eval P*P.derivative) (wg:f.eval W=h.eval W*W.derivative)
   (ne:(taylor x P).coeff 1≠(taylor x W).coeff 1)
   (p2:(taylor x (h.eval P)).coeff 2=0):
-  (taylor x (h.eval W)).coeff 2≠0 ∧
+  (taylor x (h.eval W)).coeff 2≠0∧
   ((shiftBi x y f).coeff 2).coeff 0≠((shiftBi x y h).coeff 2).coeff 0*(taylor x P).coeff 1:=by
  let a:=shiftBi x y f
  let b:=shiftBi x y h
  have contact' (R:L[X]) (r0:(taylor x R).eval 0=y) (rg:f.eval R=h.eval R*R.derivative):
-   leading a ((taylor x R).coeff 1)=leading b ((taylor x R).coeff 1)*(taylor x R).coeff 1 ∧
-   (taylor x (h.eval R)).coeff 2=leading b ((taylor x R).coeff 1) ∧
+   leading a ((taylor x R).coeff 1)=leading b ((taylor x R).coeff 1)*(taylor x R).coeff 1∧
+   (taylor x (h.eval R)).coeff 2=leading b ((taylor x R).coeff 1)∧
    ((taylor x (h.eval R)).coeff 2=0→(taylor x (h.eval R)).coeff 3=0→
     side a ((taylor x R).coeff 1)+(a.coeff 2).coeff 0*((taylor x R).coeff 2)^2=
     (side b ((taylor x R).coeff 1)+(b.coeff 2).coeff 0*((taylor x R).coeff 2)^2)*(taylor x R).coeff 1):=by
@@ -519,9 +519,6 @@ private theorem two (P:L[X]) (y z:L):keyMatches [y,z] P↔P.eval 0=y∧P.coeff 1
  simp[eq_comm]
 private theorem one (P:L[X]) (y:L):keyMatches [y] P↔P.eval 0=y:=by
  simp[keyMatches,coeff_zero_eq_eval_zero]
-
-/-- A key of weight at most one unit can take the entire bonus at the
-first coefficient. The extra cross term fits exactly at one unit. -/
 private noncomputable def single70 (y:L):Deck L where
  keys:={[y]}
  wt:=fun _=>40500
@@ -567,7 +564,7 @@ theorem branch (f h:BiPoly L) (x y:L) (fc:f.natDegree≤5) (hc:h.natDegree=4)
   (full:∀z∈V,∃P,F P∧(taylor x P).eval 0=y∧(taylor x P).coeff 1=z)
   (hit:∀P,F P→(taylor x P).eval 0=y→(taylor x P).coeff 1∈V):
   ∃e:Deck L,e.cost≤d.cost+2450250000∧[y]∈e.keys∧40500≤e.wt [y]∧∀P,F P→
-   d.reward (taylor x P)+(if (taylor x P).eval 0=y then 40500 else 0)≤e.reward (taylor x P) ∧
+   d.reward (taylor x P)+(if (taylor x P).eval 0=y then 40500 else 0)≤e.reward (taylor x P)∧
    e.count (taylor x P)≤d.count (taylor x P)+2:=by
  by_cases sm:weight d [y]≤10000
  ·obtain ⟨e,c,k,w,pay⟩:=bonus70 d y sm
@@ -578,7 +575,7 @@ theorem branch (f h:BiPoly L) (x y:L) (fc:f.natDegree≤5) (hc:h.natDegree=4)
    (i:ℕ) (budget:10000*i<weight d [y]+weight d [y,z]):(taylor x (h.eval P)).coeff i=0:=by
   have a:=base_reward d py pz
   rw[raw P hp] at a
-  have ne:= (graph P hp).1
+  have ne:=(graph P hp).1
   have lb:i+1≤rootMultiplicity x (h.eval P):=by omega
   have b:=(le_rootMultiplicity_iff ne).mp lb
   obtain ⟨c,e⟩:=b

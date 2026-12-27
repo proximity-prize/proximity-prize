@@ -149,9 +149,9 @@ theorem resultant_bound {u₀ u₁:I→K} (f:Model u₀ u₁)
     localSize (mult m d knee (f.k i)-f.k i) (s-2) 1 (T-H))) <
     sourceSize wY W s 1 T-sourceSize wY (W-f.WF) (s-2) 1 (T-H))
   (load:W+d*(WFhi-(wY-1))<(2*m+(2*knee-3)*d)*A):
-  ∃ R:BiPoly (Polynomial K),R≠0 ∧
-   R.natDegree≤(2*W+s*(WFhi-2*(wY-1)))/wY ∧
-   (∀ j a,((R.coeff j).coeff a).natDegree≤2*T+s*seedCap) ∧
+  ∃ R:BiPoly (Polynomial K),R≠0∧
+   R.natDegree≤(2*W+s*(WFhi-2*(wY-1)))/wY∧
+   (∀ j a,((R.coeff j).coeff a).natDegree≤2*T+s*seedCap)∧
    ∀ (z:K) (P:K[X]) (S:Finset I),P.natDegree≤ wY→A≤ S.card →
     (∀ i∈S,P.eval (BinaryIRSProfile.domain i)=u₀ i+z*u₁ i) →
     evalContact (evalZContact f.F z) P=0→triEval (f.F.coeff 1) z P≠0 →
@@ -309,7 +309,7 @@ theorem card_le_of_biPoly_pow
   funext i
   unfold powerBatchedWord
   rw[Fin.sum_univ_succ]
-  simp only[values,Fin.val_zero, ↓reduceIte,pow_zero,one_mul,Fin.val_succ,Nat.succ_ne_zero]
+  simp only[values,Fin.val_zero,↓reduceIte,pow_zero,one_mul,Fin.val_succ,Nat.succ_ne_zero]
   congr 1
   let last:Fin q:=⟨q-1,by omega⟩
   rw[Finset.sum_eq_single last]
@@ -348,7 +348,7 @@ theorem card_le_of_biPoly_pow
     (powerBatchedWord (ℓ:=q) values z) (P z) i).mpr (by rw[hword];exact hmatch z hz i hi)
   obtain ⟨Pvec,hPvec_deg,_,hPvec_ag⟩:=hgood z hzex (P z) hPdeg hdiff hagree
   apply hbad z hz
-  refine ⟨Pvec 0,Pvec ⟨q,by omega⟩, ?_, ?_, ?_⟩
+  refine ⟨Pvec 0,Pvec ⟨q,by omega⟩,?_,?_,?_⟩
   ·exact P64Shorten.natDegree_le_of_degree_lt_nat (hPvec_deg 0) le_rfl
   ·exact P64Shorten.natDegree_le_of_degree_lt_nat (hPvec_deg ⟨q,by omega⟩) le_rfl
   ·intro i hi
@@ -363,7 +363,7 @@ theorem card_le_of_biPoly_pow
    have hmem':=(ReedSolomon.mem_commonCurveAgreementSet dom values Pvec i).mp hmem
    have h0:=hmem' 0
    have hq':=hmem' ⟨q,by omega⟩
-   simp only[values,Fin.val_zero, ↓reduceIte,show q≠0 by omega] at h0 hq'
+   simp only[values,Fin.val_zero,↓reduceIte,show q≠0 by omega] at h0 hq'
    exact ⟨h0,hq'⟩
  have hle:(Vs.card:ℚ)≤(ex.card:ℚ):=by exact_mod_cast Finset.card_le_card hsub
  have hexcard':(ex.card:ℚ)≤ordinaryUnifiedPowerFactorAtOrHeight N wY q B H A (wY+1):=by

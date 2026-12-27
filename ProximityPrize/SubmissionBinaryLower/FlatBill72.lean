@@ -1,5 +1,4 @@
 import ProximityPrize.SubmissionBinaryLower.RatioVolume70
-
 import ProximityPrize.SubmissionBinaryLower.SingleRatio72
 set_option linter.all false
 set_option Elab.async false
@@ -14,12 +13,8 @@ variable {F : Type*} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "E" => FractionRing F[X]
 local notation "∂" => rationalDerivative
 variable {y f G e₀ U W T V : FractionRing F[X]}
-
-/-- Keep both W factors. One handles poles of U after translation by T^8.
-The other absorbs the possible one-unit loss on taking a derivative. -/
 def charge (y f G e₀ U W:E):E:=
- (∂ G * e₀^2)^2229 * ((∂ U * W^2)^8 / (y*f)^2)^100
-
+ (∂ G*e₀^2)^2229*((∂ U*W^2)^8 / (y*f)^2)^100
 theorem atOrd (x:F) (dg:∂ G≠0) (en:e₀≠0) (du:∂ U≠0) (wn:W≠0) (mn:y*f≠0) :
  ord x (charge y f G e₀ U W)=2229*(ord x (∂ G)+2*ord x e₀)
    +100*(8*(ord x (∂ U)+2*ord x W)-2*ord x (y*f)):=by
@@ -31,7 +26,6 @@ theorem atOrd (x:F) (dg:∂ G≠0) (en:e₀≠0) (du:∂ U≠0) (wn:W≠0) (mn:y
     ord_div x (pow_ne_zero 8 b) (pow_ne_zero 2 mn),ord_pow x b,ord_pow x mn,
     ord_mul x du (pow_ne_zero 2 wn),ord_pow x wn]
  simp only [Nat.cast_ofNat]
-
 theorem atTop (sp:Z5.Split y) (df:∂ f≠0) (dg:∂ G≠0) (en:e₀≠0) (du:∂ U≠0) (wn:W≠0)
  (d8:∂ (y*f)=W^8) (eq:y*f/∂ (y*f)+y/∂ y=U^8)
  (gl:128*spatialDegree (∂ G)≤1024+spatialDegree y) :
@@ -53,12 +47,11 @@ theorem atTop (sp:Z5.Split y) (df:∂ f≠0) (dg:∂ G≠0) (en:e₀≠0) (du:�
  simp only [Nat.cast_ofNat] at um wm ⊢
  clear * - um wm gl
  omega
-
 theorem atSite (sp:Z5.Split y) (df:∂ f≠0) (dg:∂ G≠0) (en:e₀≠0) (du:∂ U≠0) (wn:W≠0)
  (supply:SupplyOct72 y f (U*W) W T V) (x:F) :
  let j:=ord x G
  let m:=ord x (y*f)
- m%8≤1 ∧ 2229*(j-j%2+2*ord x e₀)-200*(m%8)≤ord x (charge y f G e₀ U W):=by
+ m%8≤1∧2229*(j-j%2+2*ord x e₀)-200*(m%8)≤ord x (charge y f G e₀ U W):=by
  have dz:∂ (U+T^8)=∂ U:=by
    apply Z5.ds_shift
    rw[show (8:ℕ)=4*2 by decide,pow_mul,Z5.square_zero]
@@ -73,13 +66,12 @@ theorem atSite (sp:Z5.Split y) (df:∂ f≠0) (dg:∂ G≠0) (en:e₀≠0) (du:�
  rw[atOrd x dg en du wn (mul_ne_zero sp.nz (Z5.nz df))]
  clear * - lo wt dg0 ud
  omega
-
 theorem atNear (sp:Z5.Split y) (df:∂ f≠0) (dg:∂ G≠0) (en:e₀≠0) (du:∂ U≠0) (wn:W≠0)
  (d8:∂ (y*f)=W^8) (eq:y*f/∂ (y*f)+y/∂ y=U^8)
  (supply:SupplyOct72 y f (U*W) W T V) (x:F) (nx:Z5.Near y f x) :
  let j:=ord x G
  let n:=ord x y+ord x (f+1)
- n%8≤1 ∧ (ord x (∂ f/f)+ord x y≤0 ∨ 8∣ord x (∂ f/f)+2*ord x y) ∧
+ n%8≤1∧(ord x (∂ f/f)+ord x y≤0∨8∣ord x (∂ f/f)+2*ord x y)∧
  2229*(j-j%2+2*ord x e₀)+800*(n/8-(n/8)%2)-200*ord x y≤ord x (charge y f G e₀ U W):=by
  obtain ⟨rem,uq,_⟩:=supply.near x nx
  have wt:=(supply.site x).2.2
@@ -125,14 +117,14 @@ theorem flatAux72 (data:A.TerminalData B r) (input:NativeInputs A r)
   let y:=ext (A.terminalY B)
   let G:=ext (planeMap J)/ext (planeMap e)
   let e₀:=ext (planeMap e)
-  ∃ δ:EL, 128*spatialDegree δ ≤ 2229*(1024+spatialDegree y+256*spatialDegree e₀) ∧
-   (∀ x:L, let j:=ord x G
+  ∃ δ:EL,128*spatialDegree δ ≤ 2229*(1024+spatialDegree y+256*spatialDegree e₀)∧
+   (∀ x:L,let j:=ord x G
            let m:=ord x (y*f)
-           m%8≤1 ∧ 2229*(j-j%2+2*ord x e₀)-200*(m%8)≤ord x δ) ∧
-   (∀ x:L, Z5.Near y f x → 0<ord x G →
+           m%8≤1∧2229*(j-j%2+2*ord x e₀)-200*(m%8)≤ord x δ)∧
+   (∀ x:L,Z5.Near y f x → 0<ord x G →
      let j:=ord x G
      let n:=ord x y+ord x (f+1)
-     n%8≤1 ∧ (ord x (rationalDerivative f/f)+ord x y≤0 ∨ 8∣ord x (rationalDerivative f/f)+2*ord x y) ∧
+     n%8≤1∧(ord x (rationalDerivative f/f)+ord x y≤0∨8∣ord x (rationalDerivative f/f)+2*ord x y)∧
      2229*(j-j%2+2*ord x e₀)+800*(n/8-(n/8)%2)-200*ord x y≤ord x δ)
  :=by
  intro y G e₀
@@ -167,7 +159,7 @@ theorem flatAux72 (data:A.TerminalData B r) (input:NativeInputs A r)
  have bound:128*spatialDegree (rationalDerivative G)≤1024+spatialDegree y:=by
    change 128*spatialDegree (G+L₀^8)≤max 1023 (spatialDegree y) at gl
    clear * - hi gl yn;omega
- exact ⟨_, FlatAux.atTop sp df dg (extN5 en) du (Z5.nz dw) d8 eq bound,
+ exact ⟨_,FlatAux.atTop sp df dg (extN5 en) du (Z5.nz dw) d8 eq bound,
   FlatAux.atSite sp df dg (extN5 en) du (Z5.nz dw) supply,
   fun x nx _ => FlatAux.atNear sp df dg (extN5 en) du (Z5.nz dw) d8 eq supply x nx⟩
 end ProximityPrize.SubmissionBinaryLower.T60

@@ -2,8 +2,6 @@ import ProximityPrize.SubmissionBinaryLower.Extra53
 set_option linter.all false
 set_option Elab.async false
 section ProofsLiftJetPrice73
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 set_option autoImplicit false
 theorem liftJetPrice73 {mode:FifthJet.Branch} {sel:FifthJet.Trial} {P C E:ℤ} {d:Line53}
@@ -26,10 +24,7 @@ theorem liftJetPrice73 {mode:FifthJet.Branch} {sel:FifthJet.Trial} {P C E:ℤ} {
   exact up (q.main h lev hb high cost ry my rj mj jl)
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 end ProofsLiftJetPrice73
-
 section ProofsAuxBudget70
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 set_option maxHeartbeats 2700000
 set_option maxRecDepth 7400
@@ -39,12 +34,12 @@ open B6430Wall1Hasse2
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 namespace Point39
 def solo70:Spec:=⟨-4,0,-4,-2,-2,0,0,12,-4,-4,-4,2,4,-2,-4,-4,-2,false,4,2⟩
-def soloMain70 (H t G L xT yT:ℤ): Prop :=
- (2*H≤G → solo70.rest*H≤ yT) ∧
- (G=2*H → 4*t≤9*H∨(4*t=10*H∧0≤L)∨11*H≤4*t) ∧
- (G=3*H → 4*t≤15*H∨(4*t=16*H∧0≤L ∧ -H≤xT)∨17*H≤4*t) ∧
- (G=H → Main solo70 H t L xT yT) ∧
- (G=H → 7*H≤4*t → (4*t=7*H ∧ -6*H≤yT)∨8*H≤4*t)
+def soloMain70 (H t G L xT yT:ℤ): Prop:=
+ (2*H≤G → solo70.rest*H≤ yT)∧
+ (G=2*H → 4*t≤9*H∨(4*t=10*H∧0≤L)∨11*H≤4*t)∧
+ (G=3*H → 4*t≤15*H∨(4*t=16*H∧0≤L∧-H≤xT)∨17*H≤4*t)∧
+ (G=H → Main solo70 H t L xT yT)∧
+ (G=H → 7*H≤4*t → (4*t=7*H∧-6*H≤yT)∨8*H≤4*t)
 structure SoloRules70 (P:ℤ) (d:Line53):Prop where
  zero:∀ {k r e w a H c b v i p T u z L xT yT:ℤ},
   Frame53 k r e w a H 0 c b v i p T u z L xT → Level53 P H → H∣4*(k-r+w) →
@@ -64,7 +59,6 @@ structure SoloRules70 (P:ℤ) (d:Line53):Prop where
   Frame53 k r e w a H G c b v i p T u z L xT → Level53 P H → H∣4*(k-r+w) →
   High53 k r e w a H G b v i → soloMain70 H (k-r+w) G L xT yT →
   0≤d.price k r e w a G c b v i p T u z L xT yT e
-
 theorem soloMainOf70 {H G z b t h L S:ℤ} (book:Info solo70 (G/H) b 0 S z)
   (hH:16≤H) (hb:H*b=4*t) (mg:1≤G/H) (ht:0≤t)
   (hL0:b%2=0→0≤L) (hh4:4∣b→ -1≤h) (hh1:G=H→0<b→b%4=1→0≤h):
@@ -72,7 +66,7 @@ theorem soloMainOf70 {H G z b t h L S:ℤ} (book:Info solo70 (G/H) b 0 S z)
  have tm:=costMainMult37 hH hb hL0 hh4
  have bt:0≤b:=by by_contra! h';nlinarith only[hb,ht,h',hH]
  have lp:=book
- have seven (eq:G=H) (hi:7*H≤4*t):(4*t=7*H∧ -6*H≤H*S)∨8*H≤4*t:=by
+ have seven (eq:G=H) (hi:7*H≤4*t):(4*t=7*H∧-6*H≤H*S)∨8*H≤4*t:=by
   have bg:7≤b:=by by_contra! h';nlinarith only[hb,h',hH,hi]
   rcases eq_or_lt_of_le bg with b7|b8
   ·have hp:G/H=1:=by rw[eq,Int.ediv_self (by omega:H≠0)]
@@ -85,7 +79,6 @@ theorem soloMainOf70 {H G z b t h L S:ℤ} (book:Info solo70 (G/H) b 0 S z)
  intro ge
  have mt:2≤G/H:=(Int.le_ediv_iff_mul_le (by omega:0<H)).mpr ge
  nlinarith only[lp.mult mt bt,hH]
-
 end Point39
 theorem TMove51.singleCharge70 {db dt δ bc cash:ℤ} {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   (mv:TMove51 db dt δ kind n) (pr:TerminalPointRows kind n)
@@ -105,9 +98,9 @@ theorem TMove51.singleCharge70 {db dt δ bc cash:ℤ} {kind:TerminalSiteKind} {n
   (hnear:0<n.secondNumerator →
    0<n.leading+2*n.secondNumerator-(n.secondNumerator-n.firstDirection)-(2*n.terminalDenominator+n.finalSource) →
    0<n.secondNumerator+n.firstDenominator-n.crossPolynomial →
-   b=0∧∃ν:ℤ,0<ν ∧
+   b=0∧∃ν:ℤ,0<ν∧
     4*min (n.leading+2*n.secondNumerator-(n.secondNumerator-n.firstDirection)-(2*n.terminalDenominator+n.finalSource))
-     (n.secondNumerator+n.firstDenominator-n.crossPolynomial)≤H*ν ∧
+     (n.secondNumerator+n.firstDenominator-n.crossPolynomial)≤H*ν∧
     H*(ν-ν%2)≤L∧ν-2≤h∧(4≤ν→3≤h)∧Info solo70 (n.secondNumerator/H) b ν S n.secondDenominator)
   {P:ℤ} {d:Line53} (lev:Level53 P H) (valid:SoloRules70 P d):
   0≤d.atSite n db dt δ bc kind.threeCredit kind.lowAllowance cash c L (H*h) (H*S):=by
@@ -194,6 +187,5 @@ theorem TMove51.singleCharge70 {db dt δ bc cash:ℤ} {kind:TerminalSiteKind} {n
   clear * - hk il vn wr
   omega
  exact valid.main fr lev hd ⟨hg,ie,lt_of_not_ge wr,wq,w2,w5⟩ (soloMainOf70 book hH ht mg ht0 hL0 hh4 hh1)
-
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 end ProofsAuxBudget70

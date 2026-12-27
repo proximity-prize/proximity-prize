@@ -84,7 +84,7 @@ theorem prepare (x:F) (a b c M s R d e V q U g:Q)
  ·intro n hz
   refine Ge.unSq (i:=2*min B (max 0 (-(α+δ+ρ-2*τ))+B+n)-1) ?_ (le_refl _)
   rw[normal a b c M s R d e V q U g dn hm.1 hg.1 en form f fq quartic]
-  have c1:= (ha.power 3).ge.prod hc
+  have c1:=(ha.power 3).ge.prod hc
   have c2:=((ha.power 4).prod (hm.power 3)).prod (hr.power 4)
   have q1:=hz.prod (hq.quot ((hg.prod (he.power 2)).power 2)).ge
   have c3:=((q1.prod q1).prod hs.ge)
@@ -93,7 +93,6 @@ theorem prepare (x:F) (a b c M s R d e V q U g:Q)
 end Jet60
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 end UnitBetaRaw60
-
 section UnitBetaGrid60
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407ExteriorNative
@@ -202,7 +201,6 @@ theorem lower (F:NativeRootLevel d) (hf:2≤F.j) (c:g^4=Ndom.coeff 1)
 end Jet60
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 end UnitBetaGrid60
-
 section UnitBetaPoint60
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407ExteriorNative
@@ -266,7 +264,6 @@ theorem Ready.hard (h:Ready x A T V W J a ρ τ y θ)
 end Jet60
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 end UnitBetaPoint60
-
 section UnitBetaExterior63
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407ExteriorNative
@@ -289,10 +286,6 @@ set_option linter.unusedSectionVars false
 local notation "I" => BinaryIRSProfile.Index
 variable {D:KerD45Data} {S:KerD45Syzygy D} {p q r:K[X]}
 variable {d:NativeFlatBetaData S p q r} {g:K}
-
-/- At a zero budget exterior point with equal leading and middle orders,
-   the two Wronskian products force the leading coefficient derivative
-   to be a unit. The second level test instead gives a zero. -/
 private theorem coefficient62 (x:L) (i j:Fin 3) (b:K[X])
  (sq:b^2=(D.gj i*D.gj j).derivative) (S:KerD45Syzygy D) :
  pol b^2*ext (planeValue S)=
@@ -300,7 +293,6 @@ private theorem coefficient62 (x:L) (i j:Fin 3) (b:K[X])
  unfold pol
  rw[← map_pow,← map_pow,sq,← map_mul,native_plane_wronskian_product]
  simp only [map_add,map_mul]
-
 private theorem contact62 {x:L} {a u θ:ℤ} {b c e v q r A B C:G}
  (ba:At x b a) (ca:At x c a) (en:Ge x e 0) (vn:At x v (-u))
  (qa:At x q θ) (rshape:r=q*v^2)
@@ -317,14 +309,12 @@ private theorem contact62 {x:L} {a u θ:ℤ} {b c e v q r A B C:G}
   rw[p2]
   exact ((ca.ge.prod cn).weak (by omega)).add ((en.prod bz).weak (by omega))
  rw[rshape] at z
- have := (((qa.prod (vn.power 2)).power 2).prod vn).up z
+ have:=(((qa.prod (vn.power 2)).power 2).prod vn).up z
  omega
-
 private theorem gePol62 (x:L) (p:K[X]):Ge x (pol p) 0:=by
  right
  rw[pol,extend_algebraMap,ord_algebraMap]
  positivity
-
 theorem native62 (G₀:PlaceInputs D p q r) (x:L) (liftY:L[X])
  (B:BetaExteriorOrders (leadingOrder D x) (middleExteriorOrder D x)
    (ROrder d x) (tauOrder d x) (sourceOrder d x) (po q x)
@@ -332,8 +322,8 @@ theorem native62 (G₀:PlaceInputs D p q r) (x:L) (liftY:L[X])
  (ht:0<tauOrder d x) (ha:0<leadingOrder D x)
  (h:betaD (leadingOrder D x) (ROrder d x) (tauOrder d x)=0)
  (e:leadingOrder D x=middleExteriorOrder D x) (az:Ge x (∂ (zv S)) 1):False:=by
- let m := -ord x (ext (planeValue S)+algebraMap L[X] G liftY)
- have key:0<m ∧ 5*m=2*po q x ∧ leadingOrder D x<4*m:=by
+ let m:=-ord x (ext (planeValue S)+algebraMap L[X] G liftY)
+ have key:0<m∧5*m=2*po q x∧leadingOrder D x<4*m:=by
   have hd:=B.determinant_order
   have hp:=B.plane_pole
   have hw:=B.wronskian_order
@@ -362,7 +352,6 @@ theorem native62 (G₀:PlaceInputs D p q r) (x:L) (liftY:L[X])
   (po_at x _ G₀.qNonzero) (by simpa only [pol,map_mul,map_pow] using congrArg ext d.centre)
   (coefficient62 x 2 1 q G₀.qSquare S) (coefficient62 x 1 0 r G₀.rSquare S)
   az (gePol62 x _) ha key.2.1 key.2.2
-
 theorem exclude62 {a H ρ τ y θ γ m:ℤ} {x:L} {A T V W J:G}
  (B:BetaExteriorOrders a H ρ τ y θ γ m)
  (D₁:Tape A T) (R:0<τ→Ready x A T V W J a ρ τ y θ)
@@ -376,7 +365,6 @@ theorem exclude62 {a H ρ τ y θ γ m:ℤ} {x:L} {A T V W J:G}
  have C:=R (by omega) (a+2) (by omega) (by omega) (by omega) (by omega)
   (by unfold zz;omega) (by omega) (by omega)
  exact C.markT (D₁.sz level) (by omega)
-
 theorem two62 {a H ρ τ y θ γ m:ℤ} {x:L} {A T V W J:G}
  (B:BetaExteriorOrders a H ρ τ y θ γ m)
  (D₁:Tape A T) (R:0<τ→Ready x A T V W J a ρ τ y θ)
@@ -387,15 +375,10 @@ theorem two62 {a H ρ τ y θ γ m:ℤ} {x:L} {A T V W J:G}
  have C:=R (by omega) 0 (by unfold tt;omega) le_rfl (by omega) (by omega)
   (by unfold zz;omega) (by omega) (by omega)
  rw[show zz a ρ τ y= -50 by unfold zz;omega,show tt θ τ y=2 by unfold tt;omega] at C
- have C₁:=C.shift (D₁.az (by omega)) (D₁.rr (by omega)) (i:= -24) (by decide)
- have C₂:=C₁.shift (D₁.rz level) (D₁.uu level) (i:= -11) (by decide)
- have :=C₂.parity.1 (by decide)
+ have C₁:=C.shift (D₁.az (by omega)) (D₁.rr (by omega)) (i:=-24) (by decide)
+ have C₂:=C₁.shift (D₁.rz level) (D₁.uu level) (i:=-11) (by decide)
+ have:=C₂.parity.1 (by decide)
  omega
-/- A common comparison on the domain and away from the domain.
-   The middle polynomial has order H+y. The contact equations for q
-   and r share the middle coefficient B. If the first coefficient A
-   vanished too deeply, the first equation would force a deep zero of
-   B, contradicting the exact order on the left in the second equation. -/
 private theorem compare64 {x:L} {a h m θ j:ℤ} {b c e v q r A B C:G}
  (ba:At x b a) (ca:At x c h) (en:Ge x e 0) (vn:At x v (-m))
  (qa:At x q θ) (rshape:r=q*v^2)
@@ -417,12 +400,10 @@ private theorem compare64 {x:L} {a h m θ j:ℤ} {b c e v q r A B C:G}
  have u:=(((qa.prod (vn.power 2)).power 2).prod vn).up z
  dsimp only [n] at u
  omega
-
 def Contact64 (x:L) (V:G) (a H ρ τ y:ℤ):Prop:=
  8≤τ→a<4*(2*τ-ρ-y)→a-H-y<2*(2*τ-ρ-y)→8*a+20*ρ-8*τ+12*y<4*a→
  ∀ j:ℤ,Ge x (∂ V) j→
-  4*j≤8*a+20*ρ-8*τ+12*y ∧ (1≤j→8≤8*a+20*ρ-8*τ+12*y)
-
+  4*j≤8*a+20*ρ-8*τ+12*y∧(1≤j→8≤8*a+20*ρ-8*τ+12*y)
 private theorem move64 {x:L} {m:ℤ} {v e:G}
  (hn:0<m) (eq:m= -ord x (v+e)) (ge:Ge x e 0):At x v (-m):=by
  have u:At x (v+e) (-m):=by
@@ -430,7 +411,6 @@ private theorem move64 {x:L} {m:ℤ} {v e:G}
   intro h;rw[h,general_ord_zero] at eq;omega
  have a:=u.plus ge (by omega)
  rwa [add_assoc,CharTwo.add_self_eq_zero,add_zero] at a
-
 private theorem native64 (G₀:PlaceInputs D p q r) (x:L)
  (a H ρ τ y θ m:ℤ)
  (ba:At x (pol (D.gj 2)) a) (ca:At x (pol (D.gj 1)) (H+y))
@@ -459,7 +439,6 @@ private theorem native64 (G₀:PlaceInputs D p q r) (x:L)
   (coefficient62 x 2 1 q G₀.qSquare S) (coefficient62 x 1 0 r G₀.rSquare S)
   even (gePol62 x _) (by omega) (by omega)
  split_ifs at lim<;>omega
-
 theorem exterior64 (G₀:PlaceInputs D p q r) (x:L) (liftY:L[X])
  (B:BetaExteriorOrders (leadingOrder D x) (middleExteriorOrder D x)
    (ROrder d x) (tauOrder d x) (sourceOrder d x) (po q x)
@@ -477,7 +456,6 @@ theorem exterior64 (G₀:PlaceInputs D p q r) (x:L) (liftY:L[X])
   right;rw[ord_algebraMap];positivity
  intro _ lo hi
  rcases B.minimum_alternative with h|h|h<;>omega
-
 private theorem simple64 (i:I):
   Ndom≠0∧Ndom.rootMultiplicity (BinaryIRSProfile.domain i)=1:=by
  obtain ⟨line,mu,_⟩:=locator_structure
@@ -488,7 +466,6 @@ private theorem simple64 (i:I):
  rw[line,rootMultiplicity_C] at d
  have p:=(rootMultiplicity_pos nn).mpr (locator_root i)
  exact ⟨nn,by omega⟩
-
 theorem node64 (G₀:PlaceInputs D p q r) (i:I) (liftY:K[X])
  (B:BetaNodeOrders (D.k i) (nodeLeading D i) (nodeMiddle D i)
    (nodeROrder d i) (nodeTau d i) (d.source.rootMultiplicity (BinaryIRSProfile.domain i))
@@ -524,7 +501,6 @@ theorem node64 (G₀:PlaceInputs D p q r) (i:I) (liftY:K[X])
  intro _ lo hi
  have hc:0≤betaContactConstant (D.k i):=by unfold betaContactConstant;split_ifs<;>decide
  rcases B.third_term_alternative with h|h|h<;>omega
-
 variable {x:L} {A T V W J:G} {a H ρ τ y θ:ℤ}
 theorem Ready.test64 (B:Ready x A T V W J a ρ τ y θ)
  (ha:0≤a) (hy:0≤y) (ht:8≤τ) (tp:0≤tt θ τ y) (d:-12≤8*a+20*ρ-8*τ)
@@ -532,7 +508,6 @@ theorem Ready.test64 (B:Ready x A T V W J a ρ τ y θ)
  Test x A T V W J (zz a ρ τ y) (tt θ τ y) (levelBudget64 a ρ τ y (tt θ τ y)):=by
  apply B _ tp
  all_goals simp only [levelBudget64,tt,zz] at tp ⊢ <;> omega
-
 theorem Ready.law64 (B:Ready x A T V W J a ρ τ y θ)
  (D₁:Tape A T) (contact:Contact64 x V a H ρ τ y)
  (ha:0≤a) (hy:0≤y) (ht:8≤τ) (tp:0≤tt θ τ y) (d:-12≤8*a+20*ρ-8*τ)
@@ -577,7 +552,6 @@ theorem Ready.law64 (B:Ready x A T V W J a ρ τ y θ)
 end Jet60
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 end UnitBetaExterior63
-
 section UnitBetaEarlyRule68
 section EarlierProof
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
@@ -598,31 +572,24 @@ open ProximityPrize.SubmissionBinaryLower.BetaKernel.NativeTypes
 open ProximityPrize.SubmissionBinaryLower.BetaDirect6430
 namespace Jet60
 set_option linter.unusedSectionVars false
-
-/-- The first two tests of the derivative tower only depend on parity.
-At the next step it suffices to know both input orders are even. -/
 structure EarlyFloor68 (l:ℕ) (z t φ:ℤ) : Prop where
  first : l = 0 → -(z%2) ≤ φ
  firstEven : 1 ≤ l → z%2 = 0
  second : l = 1 → -(t%2) ≤ φ
  secondEven : 2 ≤ l → t%2 = 0
-
 theorem early_shift68 {l:ℕ} {z t φ n:ℤ}
- (f:Floor60 l (z-6*n) (t-4*n) φ) : EarlyFloor68 l z t φ := by
- have a : (z-6*n)%2 = z%2 := by omega
- have b : (t-4*n)%2 = t%2 := by omega
+ (f:Floor60 l (z-6*n) (t-4*n) φ) : EarlyFloor68 l z t φ:=by
+ have a : (z-6*n)%2 = z%2:=by omega
+ have b : (t-4*n)%2 = t%2:=by omega
  exact ⟨fun h => by simpa only [a] using f.a h,
         fun h => by simpa only [a] using f.az h,
         fun h => by simpa only [b] using f.s h,
         fun h => by simpa only [b] using f.sz h⟩
-
 variable {D:KerD45Data} {S:KerD45Syzygy D} {p q r:K[X]}
 variable {d:NativeFlatBetaData S p q r} {g:K}
-
-/-- No divisibility condition on the denominator order is needed here. -/
 theorem early_lower68 (c:g^4=Ndom.coeff 1) (qn:q≠0) (L₁:Lab d g) (x:L) :
  EarlyFloor68 L₁.j (zz (leadingOrder D x) (ROrder d x) (tauOrder d x) (sourceOrder d x))
- (tt (po q x) (tauOrder d x) (sourceOrder d x)) (L₁.fee x) := by
+ (tt (po q x) (tauOrder d x) (sourceOrder d x)) (L₁.fee x):=by
  have ha:At x (pol (D.gj 2)) (leadingOrder D x):=po_at _ _ D.g2_ne_zero
  have hs:At x (pol d.source) (sourceOrder d x):=po_at _ _ (sn d)
  have hd:At x (pol d.d) (tauOrder d x):=po_at _ _ d.d_ne
@@ -631,28 +598,25 @@ theorem early_lower68 (c:g^4=Ndom.coeff 1) (qn:q≠0) (L₁:Lab d g) (x:L) :
  · exact (((ha.prod hs).prod (ra d x)).quot (((he.power 3).prod hd).power 2)).scale (by unfold zz;omega)
  · exact ((hs.prod (po_at x _ qn)).quot ((((ga x c).prod (he.power 2)).prod
      (hd.power 2)).power 2)).scale (by unfold tt;omega)
-
-def EarlyReady68 (a ρ τ y t:ℤ) : Prop :=
- 0 < τ ∧ 0 ≤ t ∧ 0 ≤ levelBudget64 a ρ τ y t ∧ 2 ≤ a+ρ+6*τ
-
+def EarlyReady68 (a ρ τ y t:ℤ) : Prop:=
+ 0 < τ∧0 ≤ t∧0 ≤ levelBudget64 a ρ τ y t∧2 ≤ a+ρ+6*τ
 structure EarlyLaw68 (l:ℕ) (z t b φ:ℤ) : Prop where
- parity : (z < 0 → z%2 = 0) ∧ (t+z < 0 → (t+z)%2 = 0)
+ parity : (z < 0 → z%2 = 0)∧(t+z < 0 → (t+z)%2 = 0)
  first : l = 0 → fee64 z t b ≤ φ
  second : l = 1 → z < 0 → min (b-1) t-z-t ≤ φ
  shifted : 2 ≤ l →
-   (root1 z t < 0 → root1 z t%2 = 0) ∧
-   (t + root1 z t < 0 → (t + root1 z t)%2 = 0)
-
+   (root1 z t < 0 → root1 z t%2 = 0)∧
+   (t+root1 z t < 0 → (t+root1 z t)%2 = 0)
 theorem Ready.early68 {x:L} {A T V W J:G} {a ρ τ y θ:ℤ}
  (B:Ready x A T V W J a ρ τ y θ) (L₁:Tape A T)
  (hy:0≤y) (hr:EarlyReady68 a ρ τ y (tt θ τ y)) :
  EarlyLaw68 L₁.j (zz a ρ τ y) (tt θ τ y)
-   (levelBudget64 a ρ τ y (tt θ τ y)) (L₁.fee x) := by
+   (levelBudget64 a ρ τ y (tt θ τ y)) (L₁.fee x):=by
  let z:=zz a ρ τ y
  let t:=tt θ τ y
  let b:=levelBudget64 a ρ τ y t
  obtain ⟨_,ht,hb,hp⟩:=hr
- have C:Test x A T V W J z t b := by
+ have C:Test x A T V W J z t b:=by
   refine B _ ht hb ?_ ?_ ?_ hy hp
   all_goals simp only [b,levelBudget64,t,tt,z,zz] <;> omega
  have f:=L₁.fl C.af C.tf
@@ -664,38 +628,29 @@ theorem Ready.early68 {x:L} {A T V W J:G} {a ρ τ y θ:ℤ}
    rw [L₁.f1 h]
    exact C.logT (L₁.s h) neg
  · intro h
-   have R : Test x L₁.R T (V+A) (W+L₁.R) J (root1 z t) t b :=
+   have R : Test x L₁.R T (V+A) (W+L₁.R) J (root1 z t) t b:=
      C.shift (L₁.az (by omega)) (L₁.rr h) (by
        have p:=f.az (by omega)
        have q:=f.sz h
        unfold root1
        omega)
    exact R.parity
-
 end Jet60
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 end EarlierProof
-
 namespace ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
 open B6407NativePlace.Jet60
-/-- At the two early levels, parity is available even when the
-ordinary full tower cannot yet be used. Further down only the
-parity conditions, independent of the fee, are required. -/
 structure EarlyInfo68 (j:ℕ) (a ρ τ y t φ:ℤ):Prop where
  floor : EarlyFloor68 j (zz a ρ τ y) t φ
  law : EarlyReady68 a ρ τ y t →
    EarlyLaw68 j (zz a ρ τ y) t (levelBudget64 a ρ τ y t) φ
-
 def CheckTape68 (p:Mix) (r:Rate) (h:ℤ) (l j:ℕ):Prop:=
  ∀ {k:ℕ} {a H ρ τ y t φ i m:ℤ},Site k l a H ρ τ y t φ i m → h∣τ →
  Pole65 a ρ τ → EarlyInfo68 j a ρ τ y t φ →
  r.den*(a%2)+r.pen k a≤
  p.eval (8*a+20*ρ-8*τ) H a y τ (excess65 h τ) φ+r.node k+(r.i*i+r.m*m)
-
-
 end ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
 end UnitBetaEarlyRule68
-
 section UnitBetaLocal0Step63
 namespace ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
 open B6407NativePlace.Jet60
@@ -704,7 +659,7 @@ set_option maxHeartbeats 12500000
 private theorem rowFour68_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 0 l a H ρ τ y t φ i m) (dv:(4:ℤ)∣τ)
  (lev:3 ≤ l∧l ≤ 4) :
- 0  ≤  293363*((8*a+20*ρ-8*τ))+1781030*(H)-127934*(a)-16585*(y)-1653038*(τ)+2066311*((excess65 4 τ))+31942*(i)+98022*(m)-972057*((a%2))+6401377:=by
+ 0 ≤ 293363*((8*a+20*ρ-8*τ))+1781030*(H)-127934*(a)-16585*(y)-1653038*(τ)+2066311*((excess65 4 τ))+31942*(i)+98022*(m)-972057*((a%2))+6401377:=by
  have ha:=s.ha
  have mn:=s.mn
  have hn:=s.nn
@@ -719,39 +674,38 @@ private theorem rowFour68_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  have hrz:(a+y+ρ-2*τ+t)%4=0:=by clear * - az sz rz;omega
  have hp (h:0<τ):=s.polar63 (by decide) h
  norm_num [B6407NativePlace.betaWronskianConstant,B6407NativePlace.betaContactConstant] at hp
- have f0 : 0 ≤ (8*a+20*ρ-8*τ)-8*a-20*ρ+8*τ ∧ 0 ≤ -((8*a+20*ρ-8*τ)-8*a-20*ρ+8*τ) := by omega
- have f1 : 0 ≤ (a+y+ρ-2*τ)-a-y-ρ+2*τ ∧ 0 ≤ -((a+y+ρ-2*τ)-a-y-ρ+2*τ) := by omega
- have f4 : 0 ≤ (a%2) ∧ 0 ≤ 1-(a%2) := by omega
- have f5 : 0 ≤ a-(a%2) := by clear * - ha;omega
- have f6 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ -(2*t-a-H-y) := by clear * - tt0;omega
- have f7 : 0 ≤ a := by clear * - ha;omega
- have f9 : 0 ≤ i := by clear * - hn;omega
- have f10 : 0 ≤ m := by clear * - mn;omega
- have f11 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ -(τ-2*(τ/2)) := by clear * - dv;omega
- have f12 : 0 ≤ (ρ)-2*(ρ/2) ∧ 0 ≤ 1-(ρ)+2*(ρ/2) := by omega
- have f13 : 0 ≤ H+1 := by clear * - mh;omega
- have f14 : 0 ≤ (8*a+20*ρ-8*τ)+12 := by clear * - d;omega
- have f15 : 0 ≤ (excess65 4 τ) := by unfold excess65;split_ifs <;> omega
- have f16 : 0 ≤ (excess65 4 τ)-τ+4 := by unfold excess65;split_ifs <;> omega
- have f17 : 0 ≤ 7-τ ∨ 0 ≤ τ-9 ∨ 0 ≤ (excess65 4 τ)-τ := by unfold excess65;split_ifs <;> omega
- have f18 : 0 ≤ y ∧ 0 ≤ 1-y := by clear * - hy;split_ifs at hy <;> omega
- have f19 : 0 ≤ -τ ∧ 0 ≤ -y ∨ 0 ≤ τ-1 ∧ 0 ≤ y-1 := by clear * - hy;split_ifs at hy <;> omega
- have f20 : 0 ≤ -τ ∨ 0 ≤ (8*a+20*ρ-8*τ)+4*H-4*a+16 ∨ 0 ≤ (8*a+20*ρ-8*τ)-a-16*τ-3*H+13 ∨ 0 ≤ (8*a+20*ρ-8*τ)-3*a-32*τ+20 := by clear * - hp;omega
- have f21 : 0 ≤ τ-1 ∨ 0 ≤ (8*a+20*ρ-8*τ)-a+13 := by clear * - pol;omega
- have f24 : 0 ≤ τ-4*(τ/4) ∧ 0 ≤ -(τ-4*(τ/4)) := by clear * - dv;omega
- have f25 : 0 ≤ (a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) ∧ 0 ≤ -((a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2)) := by clear * - az;omega
- have f26 : 0 ≤ t-2*(t/2) ∧ 0 ≤ -(t-2*(t/2)) := by clear * - sz;omega
- have f27 : 0 ≤ (a+y+ρ-2*τ)+t-4*((a+y+ρ-2*τ+t)/4) ∧ 0 ≤ -((a+y+ρ-2*τ)+t-4*((a+y+ρ-2*τ+t)/4)) := by clear * - hrz;omega
+ have f0 : 0 ≤ (8*a+20*ρ-8*τ)-8*a-20*ρ+8*τ∧0 ≤ -((8*a+20*ρ-8*τ)-8*a-20*ρ+8*τ):=by omega
+ have f1 : 0 ≤ (a+y+ρ-2*τ)-a-y-ρ+2*τ∧0 ≤ -((a+y+ρ-2*τ)-a-y-ρ+2*τ):=by omega
+ have f4 : 0 ≤ (a%2)∧0 ≤ 1-(a%2):=by omega
+ have f5 : 0 ≤ a-(a%2):=by clear * - ha;omega
+ have f6 : 0 ≤ 2*t-a-H-y∧0 ≤ -(2*t-a-H-y):=by clear * - tt0;omega
+ have f7 : 0 ≤ a:=by clear * - ha;omega
+ have f9 : 0 ≤ i:=by clear * - hn;omega
+ have f10 : 0 ≤ m:=by clear * - mn;omega
+ have f11 : 0 ≤ τ-2*(τ/2)∧0 ≤ -(τ-2*(τ/2)):=by clear * - dv;omega
+ have f12 : 0 ≤ (ρ)-2*(ρ/2)∧0 ≤ 1-(ρ)+2*(ρ/2):=by omega
+ have f13 : 0 ≤ H+1:=by clear * - mh;omega
+ have f14 : 0 ≤ (8*a+20*ρ-8*τ)+12:=by clear * - d;omega
+ have f15 : 0 ≤ (excess65 4 τ):=by unfold excess65;split_ifs <;> omega
+ have f16 : 0 ≤ (excess65 4 τ)-τ+4:=by unfold excess65;split_ifs <;> omega
+ have f17 : 0 ≤ 7-τ∨0 ≤ τ-9∨0 ≤ (excess65 4 τ)-τ:=by unfold excess65;split_ifs <;> omega
+ have f18 : 0 ≤ y∧0 ≤ 1-y:=by clear * - hy;split_ifs at hy <;> omega
+ have f19 : 0 ≤ -τ∧0 ≤ -y∨0 ≤ τ-1∧0 ≤ y-1:=by clear * - hy;split_ifs at hy <;> omega
+ have f20 : 0 ≤ -τ∨0 ≤ (8*a+20*ρ-8*τ)+4*H-4*a+16∨0 ≤ (8*a+20*ρ-8*τ)-a-16*τ-3*H+13∨0 ≤ (8*a+20*ρ-8*τ)-3*a-32*τ+20:=by clear * - hp;omega
+ have f21 : 0 ≤ τ-1∨0 ≤ (8*a+20*ρ-8*τ)-a+13:=by clear * - pol;omega
+ have f24 : 0 ≤ τ-4*(τ/4)∧0 ≤ -(τ-4*(τ/4)):=by clear * - dv;omega
+ have f25 : 0 ≤ (a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2)∧0 ≤ -((a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2)):=by clear * - az;omega
+ have f26 : 0 ≤ t-2*(t/2)∧0 ≤ -(t-2*(t/2)):=by clear * - sz;omega
+ have f27 : 0 ≤ (a+y+ρ-2*τ)+t-4*((a+y+ρ-2*τ+t)/4)∧0 ≤ -((a+y+ρ-2*τ)+t-4*((a+y+ρ-2*τ+t)/4)):=by clear * - hrz;omega
  by_contra! bad64
- have bad : 0 ≤ -1-(293363*((8*a+20*ρ-8*τ))+1781030*(H)-127934*(a)-16585*(y)-1653038*(τ)+2066311*((excess65 4 τ))+31942*(i)+98022*(m)-972057*((a%2))+6401377) := by clear * - bad64;omega
+ have bad : 0 ≤ -1-(293363*((8*a+20*ρ-8*τ))+1781030*(H)-127934*(a)-16585*(y)-1653038*(τ)+2066311*((excess65 4 τ))+31942*(i)+98022*(m)-972057*((a%2))+6401377):=by clear * - bad64;omega
  rcases f21 with f21|f21
  ·rcases f19 with f19|f19;linarith only[f19,f21];rcases lt_or_ge (τ/2) (1) with hh2|hh2;linarith only[f11,f21,hh2];rcases lt_or_ge (τ/4) (1) with hh3|hh3;linarith only[f11,f24,hh2,hh3];rcases lt_or_ge t (2) with hh4|hh4;rcases f20 with f20|f20|f20|f20;linarith only[f20,f24,hh3];rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (-1) with hh6|hh6;rcases lt_or_ge ρ (2) with hh7|hh7;linarith only[f0,f1,f14,f19,f20,f27,f6,hh6,hh7];rcases lt_or_ge (τ/4) (2) with hh9|hh9;linarith only[f1,f13,f19,f24,f27,f6,f7,hh6,hh7,hh9];rcases f17 with f17|f17|f17;linarith only[f17,f24,hh9];rcases lt_or_ge (τ/2) (5) with hh11|hh11;linarith only[f11,f17,hh11];rcases lt_or_ge (τ/4) (3) with hh12|hh12;linarith only[f11,f24,hh11,hh12];rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (-4) with hh13|hh13;rcases lt_or_ge ρ (5) with hh14|hh14;linarith only[f0,f1,f14,f19,f20,f27,f6,hh13,hh14];rcases lt_or_ge (τ/4) (4) with hh15|hh15;linarith only[bad,f0,f10,f13,f16,f18,f24,f5,f7,f9,hh14,hh15];rcases lt_or_ge ρ (6) with hh16|hh16;linarith only[bad,f0,f10,f14,f16,f20,f24,f4,f6,f9,hh15,hh16,hh4];rcases lt_or_ge τ (17) with hh17|hh17;linarith only[bad,f0,f10,f13,f16,f18,f5,f7,f9,hh16,hh17];rcases lt_or_ge (ρ) (7) with ht0|ht0;rcases lt_or_ge (τ/2) (9) with ht0|ht0;linarith only[f11,hh17,ht0];linarith only[bad,f10,f11,f13,f16,f18,f20,f5,f7,f9,ht0];linarith only[bad,f10,f13,f16,f18,f20,f5,f7,f9,ht0];linarith only[bad,f0,f1,f10,f13,f16,f18,f24,f27,f4,f6,f9,hh12,hh13,hh4];linarith only[bad,f10,f13,f14,f17,f18,f20,f24,f5,f9,hh9];rcases lt_or_ge (t/2) (1) with hh7|hh7;linarith only[bad,f0,f1,f10,f13,f15,f18,f24,f26,f27,f5,f6,f9,hh3,hh6,hh7];linarith only[f26,hh4,hh7];linarith only[bad,f10,f13,f15,f18,f20,f24,f4,f5,f9,hh3];linarith only[bad,f10,f13,f15,f18,f20,f24,f4,f5,f9,hh3];rcases f20 with f20|f20|f20|f20;linarith only[f20,f24,hh3];rcases lt_or_ge (ρ/2) (0) with hh6|hh6;linarith only[bad,f0,f10,f12,f14,f15,f18,f20,f24,f4,f9,hh3,hh6];rcases lt_or_ge ((a+y+ρ-2*τ)/2) (-2) with hh7|hh7;rcases lt_or_ge ρ (1) with hh8|hh8;linarith only[bad,f0,f1,f10,f14,f16,f19,f20,f25,f4,f9,hh7,hh8];rcases lt_or_ge (τ/4) (2) with hh9|hh9;linarith only[bad,f0,f1,f10,f16,f18,f24,f25,f5,f6,f9,hh4,hh7,hh8,hh9];rcases f17 with f17|f17|f17;linarith only[f17,f24,hh9];rcases lt_or_ge (τ/4) (3) with hh11|hh11;linarith only[f17,f24,hh11];linarith only[bad,f10,f14,f16,f18,f20,f24,f4,f6,f9,hh11,hh4];linarith only[bad,f10,f17,f18,f20,f24,f4,f5,f6,f9,hh4,hh9];rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (0) with hh8|hh8;linarith only[f25,f27,hh4,hh7,hh8];rcases lt_or_ge (t/2) (2) with hh10|hh10;linarith only[bad,f0,f1,f10,f13,f15,f18,f24,f26,f27,f4,f6,f9,hh10,hh3,hh8];linarith only[bad,f0,f1,f10,f12,f16,f18,f20,f26,f27,f4,f6,f9,hh10,hh6,hh8];linarith only[bad,f10,f13,f15,f18,f20,f24,f4,f6,f9,hh3,hh4];linarith only[bad,f10,f13,f15,f18,f20,f24,f4,f6,f9,hh3,hh4]
  ·rcases f19 with f19|f19;linarith only[bad,f10,f13,f15,f19,f21,f4,f5,f9];rcases lt_or_ge (τ/2) (1) with hh2|hh2;linarith only[f11,f19,hh2];rcases lt_or_ge (τ/4) (1) with hh3|hh3;linarith only[f11,f24,hh2,hh3];rcases f20 with f20|f20|f20|f20;linarith only[f20,f24,hh3];rcases lt_or_ge (ρ/2) (1) with hh5|hh5;rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (-1) with hh6|hh6;linarith only[f0,f1,f12,f14,f19,f20,f27,f6,hh5,hh6];rcases lt_or_ge (t/2) (1) with hh7|hh7;linarith only[f1,f12,f13,f24,f26,f27,f6,hh3,hh5,hh6,hh7];rcases lt_or_ge (ρ/2) (0) with hh8|hh8;linarith only[bad,f0,f10,f12,f15,f18,f20,f21,f24,f4,f9,hh3,hh8];rcases lt_or_ge (a+y+ρ-2*τ) (-4) with hh9|hh9;rcases lt_or_ge (excess65 4 τ) (3) with hh10|hh10;rcases lt_or_ge ((a+y+ρ-2*τ)/2) (-2) with hh11|hh11;rcases lt_or_ge (τ/4) (2) with hh12|hh12;linarith only[bad,f0,f1,f10,f14,f16,f19,f24,f25,f26,f5,f6,f9,hh11,hh12,hh7];linarith only[f16,f24,hh10,hh12];linarith only[f25,hh11,hh9];linarith only[bad,f0,f1,f10,f12,f13,f18,f20,f27,f4,f6,f9,hh10,hh5,hh6];rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (0) with hh10|hh10;linarith only[f26,f27,hh10,hh7,hh9];rcases lt_or_ge (t/2) (2) with hh11|hh11;linarith only[bad,f0,f1,f10,f13,f15,f18,f24,f26,f27,f4,f6,f9,hh10,hh11,hh3];linarith only[bad,f0,f1,f10,f12,f16,f18,f20,f26,f4,f6,f9,hh11,hh8,hh9];rcases lt_or_ge (τ/4) (2) with hh6|hh6;linarith only[bad,f0,f10,f12,f13,f16,f18,f24,f5,f7,f9,hh5,hh6];rcases f17 with f17|f17|f17;linarith only[f17,f24,hh6];rcases lt_or_ge (τ/2) (5) with hh8|hh8;linarith only[f11,f17,hh8];rcases lt_or_ge (τ/4) (3) with hh9|hh9;linarith only[f11,f24,hh8,hh9];rcases lt_or_ge ((a+y+ρ-2*τ)/2) (-9) with hh10|hh10;rcases lt_or_ge τ (13) with hh11|hh11;linarith only[f0,f1,f14,f19,f25,f7,hh10,hh11];rcases lt_or_ge (τ/2) (7) with hh12|hh12;linarith only[f11,hh11,hh12];rcases lt_or_ge (τ/4) (4) with hh13|hh13;linarith only[f11,f24,hh12,hh13];rcases lt_or_ge ρ (6) with hh14|hh14;linarith only[bad,f0,f10,f16,f18,f20,f21,f24,f4,f9,hh13,hh14];rcases lt_or_ge τ (17) with hh15|hh15;linarith only[bad,f0,f10,f13,f16,f18,f5,f7,f9,hh14,hh15];rcases lt_or_ge (ρ) (7) with ht0|ht0;rcases lt_or_ge (τ/2) (9) with ht0|ht0;linarith only[f11,hh15,ht0];linarith only[bad,f10,f11,f13,f16,f18,f20,f5,f7,f9,ht0];linarith only[bad,f10,f13,f16,f18,f20,f5,f7,f9,ht0];rcases lt_or_ge (t/2) (1) with hh11|hh11;linarith only[bad,f0,f1,f10,f13,f16,f18,f24,f25,f26,f5,f6,f9,hh10,hh11,hh9];linarith only[bad,f10,f16,f18,f20,f21,f24,f26,f4,f6,f9,hh11,hh9];linarith only[bad,f10,f13,f14,f17,f18,f20,f24,f5,f9,hh6];linarith only[bad,f10,f13,f15,f18,f20,f24,f4,f5,f9,hh3];linarith only[bad,f10,f13,f15,f18,f20,f24,f4,f5,f9,hh3]
-
 private theorem rowFour68_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 1 l a H ρ τ y t φ i m) (dv:(4:ℤ)∣τ)
  (lev:3 ≤ l∧l ≤ 4) :
- 0  ≤  293363*((8*a+20*ρ-8*τ))+1781030*(H)-127934*(a)-16585*(y)-1653038*(τ)+2066311*((excess65 4 τ))+31942*(i)+98022*(m)-972057*((a%2))+3077416:=by
+ 0 ≤ 293363*((8*a+20*ρ-8*τ))+1781030*(H)-127934*(a)-16585*(y)-1653038*(τ)+2066311*((excess65 4 τ))+31942*(i)+98022*(m)-972057*((a%2))+3077416:=by
  have ha:=s.ha
  have ht:=s.ht
  have mn:=s.mn
@@ -772,39 +726,39 @@ private theorem rowFour68_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
   (s.hard lev.2 h₀ (.inl ⟨rfl,h₁⟩)).odd lev.1 h₂
  have hp (h:0<τ):=s.polar63 (by decide) h
  norm_num [B6407NativePlace.betaWronskianConstant,B6407NativePlace.betaContactConstant] at hp
- have f0 : 0 ≤ (8*a+20*ρ-8*τ)-8*a-20*ρ+8*τ ∧ 0 ≤ -((8*a+20*ρ-8*τ)-8*a-20*ρ+8*τ) := by omega
- have f1 : 0 ≤ (a+y+ρ-2*τ)-a-y-ρ+2*τ ∧ 0 ≤ -((a+y+ρ-2*τ)-a-y-ρ+2*τ) := by omega
- have f2 : 0 ≤ (8*a+20*ρ-8*τ)-4*(2*a+5*ρ-2*τ) ∧ 0 ≤ -((8*a+20*ρ-8*τ)-4*(2*a+5*ρ-2*τ)) := by omega
- have f3 : 0 ≤ (a%2)-a+2*(a/2) ∧ 0 ≤ -((a%2)-a+2*(a/2)) := by omega
- have f4 : 0 ≤ (a%2) ∧ 0 ≤ 1-(a%2) := by omega
- have f5 : 0 ≤ a-(a%2) := by clear * - ha;omega
- have f6 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ -(2*t-a-H-y) := by clear * - tt0;omega
- have f7 : 0 ≤ a := by clear * - ha;omega
- have f8 : 0 ≤ τ := by clear * - ht;omega
- have f9 : 0 ≤ i := by clear * - hn;omega
- have f10 : 0 ≤ m := by clear * - mn;omega
- have f11 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ -(τ-2*(τ/2)) := by clear * - dv;omega
- have f12 : 0 ≤ (ρ)-2*(ρ/2) ∧ 0 ≤ 1-(ρ)+2*(ρ/2) := by omega
- have f13 : 0 ≤ H+1 := by clear * - mh;omega
- have f14 : 0 ≤ (8*a+20*ρ-8*τ)+8 := by clear * - d;omega
- have f15 : 0 ≤ (excess65 4 τ) := by unfold excess65;split_ifs <;> omega
- have f16 : 0 ≤ (excess65 4 τ)-τ+4 := by unfold excess65;split_ifs <;> omega
- have f17 : 0 ≤ 7-τ ∨ 0 ≤ τ-9 ∨ 0 ≤ (excess65 4 τ)-τ := by unfold excess65;split_ifs <;> omega
- have f18 : 0 ≤ y ∧ 0 ≤ 1-y := by clear * - hy;split_ifs at hy <;> omega
- have f19 : 0 ≤ -τ ∧ 0 ≤ -y ∨ 0 ≤ τ-1 ∧ 0 ≤ y-1 := by clear * - hy;split_ifs at hy <;> omega
- have f20 : 0 ≤ -τ ∨ 0 ≤ (8*a+20*ρ-8*τ)+4*H-4*a+12 ∨ 0 ≤ (8*a+20*ρ-8*τ)-a-16*τ-3*H+11 ∨ 0 ≤ (8*a+20*ρ-8*τ)-3*a-32*τ+15 := by clear * - hp;omega
- have f21 : 0 ≤ τ-1 ∨ 0 ≤ (8*a+20*ρ-8*τ)-a+11 := by clear * - pol;omega
- have f24 : 0 ≤ 1-a ∨ 0 ≤ -H ∨ 0 ≤ 3-τ ∨ 0 ≤ i-1 := by clear * - pay;omega
- have f25 : 0 ≤ (8*a+20*ρ-8*τ)+7 ∨ 0 ≤ H-a-1 ∧ 0 ≤ τ-1 := by clear * - d pos;omega
- have f30 : 0 ≤ τ-4*(τ/4) ∧ 0 ≤ -(τ-4*(τ/4)) := by clear * - dv;omega
- have f31 : 0 ≤ (a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) ∧ 0 ≤ -((a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2)) := by clear * - az;omega
- have f32 : 0 ≤ t-2*(t/2) ∧ 0 ≤ -(t-2*(t/2)) := by clear * - sz;omega
- have f33 : 0 ≤ (a+y+ρ-2*τ)+t-4*((a+y+ρ-2*τ+t)/4) ∧ 0 ≤ -((a+y+ρ-2*τ)+t-4*((a+y+ρ-2*τ+t)/4)) := by clear * - hrz;omega
- have f34 : 0 ≤ 2*((a+y+ρ-2*τ+t)/2)-(a+y+ρ-2*τ)-t ∧ 0 ≤ -(2*((a+y+ρ-2*τ+t)/2)-(a+y+ρ-2*τ)-t) := by clear * - hrz;omega
- have f35 : 0 ≤ (8*a+20*ρ-8*τ)+7 ∨ 0 ≤ 7-τ ∨ 0 ≤ t+((a+y+ρ-2*τ+t)/2) ∨ 0 ≤ t+((a+y+ρ-2*τ+t)/2)-4*((t+(a+y+ρ-2*τ+t)/2)/4) ∧ 0 ≤ 4*((t+(a+y+ρ-2*τ+t)/2)/4)-t-((a+y+ρ-2*τ+t)/2) := by clear * - hard d;omega
- have f36 : 0 ≤ τ-(5) ∨ 0 ≤ (3)-τ ∨ 0 ≤ a-(4) ∨ 0 ≤ (2)-a ∨ 0 ≤ ρ-(1) ∨ 0 ≤ (-1)-ρ ∨ 0 ≤ H-(5) ∨ 0 ≤ (3)-H ∨ 0 ≤ m-1 := by clear * - hit;omega
+ have f0 : 0 ≤ (8*a+20*ρ-8*τ)-8*a-20*ρ+8*τ∧0 ≤ -((8*a+20*ρ-8*τ)-8*a-20*ρ+8*τ):=by omega
+ have f1 : 0 ≤ (a+y+ρ-2*τ)-a-y-ρ+2*τ∧0 ≤ -((a+y+ρ-2*τ)-a-y-ρ+2*τ):=by omega
+ have f2 : 0 ≤ (8*a+20*ρ-8*τ)-4*(2*a+5*ρ-2*τ)∧0 ≤ -((8*a+20*ρ-8*τ)-4*(2*a+5*ρ-2*τ)):=by omega
+ have f3 : 0 ≤ (a%2)-a+2*(a/2)∧0 ≤ -((a%2)-a+2*(a/2)):=by omega
+ have f4 : 0 ≤ (a%2)∧0 ≤ 1-(a%2):=by omega
+ have f5 : 0 ≤ a-(a%2):=by clear * - ha;omega
+ have f6 : 0 ≤ 2*t-a-H-y∧0 ≤ -(2*t-a-H-y):=by clear * - tt0;omega
+ have f7 : 0 ≤ a:=by clear * - ha;omega
+ have f8 : 0 ≤ τ:=by clear * - ht;omega
+ have f9 : 0 ≤ i:=by clear * - hn;omega
+ have f10 : 0 ≤ m:=by clear * - mn;omega
+ have f11 : 0 ≤ τ-2*(τ/2)∧0 ≤ -(τ-2*(τ/2)):=by clear * - dv;omega
+ have f12 : 0 ≤ (ρ)-2*(ρ/2)∧0 ≤ 1-(ρ)+2*(ρ/2):=by omega
+ have f13 : 0 ≤ H+1:=by clear * - mh;omega
+ have f14 : 0 ≤ (8*a+20*ρ-8*τ)+8:=by clear * - d;omega
+ have f15 : 0 ≤ (excess65 4 τ):=by unfold excess65;split_ifs <;> omega
+ have f16 : 0 ≤ (excess65 4 τ)-τ+4:=by unfold excess65;split_ifs <;> omega
+ have f17 : 0 ≤ 7-τ∨0 ≤ τ-9∨0 ≤ (excess65 4 τ)-τ:=by unfold excess65;split_ifs <;> omega
+ have f18 : 0 ≤ y∧0 ≤ 1-y:=by clear * - hy;split_ifs at hy <;> omega
+ have f19 : 0 ≤ -τ∧0 ≤ -y∨0 ≤ τ-1∧0 ≤ y-1:=by clear * - hy;split_ifs at hy <;> omega
+ have f20 : 0 ≤ -τ∨0 ≤ (8*a+20*ρ-8*τ)+4*H-4*a+12∨0 ≤ (8*a+20*ρ-8*τ)-a-16*τ-3*H+11∨0 ≤ (8*a+20*ρ-8*τ)-3*a-32*τ+15:=by clear * - hp;omega
+ have f21 : 0 ≤ τ-1∨0 ≤ (8*a+20*ρ-8*τ)-a+11:=by clear * - pol;omega
+ have f24 : 0 ≤ 1-a∨0 ≤ -H∨0 ≤ 3-τ∨0 ≤ i-1:=by clear * - pay;omega
+ have f25 : 0 ≤ (8*a+20*ρ-8*τ)+7∨0 ≤ H-a-1∧0 ≤ τ-1:=by clear * - d pos;omega
+ have f30 : 0 ≤ τ-4*(τ/4)∧0 ≤ -(τ-4*(τ/4)):=by clear * - dv;omega
+ have f31 : 0 ≤ (a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2)∧0 ≤ -((a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2)):=by clear * - az;omega
+ have f32 : 0 ≤ t-2*(t/2)∧0 ≤ -(t-2*(t/2)):=by clear * - sz;omega
+ have f33 : 0 ≤ (a+y+ρ-2*τ)+t-4*((a+y+ρ-2*τ+t)/4)∧0 ≤ -((a+y+ρ-2*τ)+t-4*((a+y+ρ-2*τ+t)/4)):=by clear * - hrz;omega
+ have f34 : 0 ≤ 2*((a+y+ρ-2*τ+t)/2)-(a+y+ρ-2*τ)-t∧0 ≤ -(2*((a+y+ρ-2*τ+t)/2)-(a+y+ρ-2*τ)-t):=by clear * - hrz;omega
+ have f35 : 0 ≤ (8*a+20*ρ-8*τ)+7∨0 ≤ 7-τ∨0 ≤ t+((a+y+ρ-2*τ+t)/2)∨0 ≤ t+((a+y+ρ-2*τ+t)/2)-4*((t+(a+y+ρ-2*τ+t)/2)/4)∧0 ≤ 4*((t+(a+y+ρ-2*τ+t)/2)/4)-t-((a+y+ρ-2*τ+t)/2):=by clear * - hard d;omega
+ have f36 : 0 ≤ τ-(5)∨0 ≤ (3)-τ∨0 ≤ a-(4)∨0 ≤ (2)-a∨0 ≤ ρ-(1)∨0 ≤ (-1)-ρ∨0 ≤ H-(5)∨0 ≤ (3)-H∨0 ≤ m-1:=by clear * - hit;omega
  by_contra! bad64
- have bad : 0 ≤ -1-(293363*((8*a+20*ρ-8*τ))+1781030*(H)-127934*(a)-16585*(y)-1653038*(τ)+2066311*((excess65 4 τ))+31942*(i)+98022*(m)-972057*((a%2))+3077416) := by clear * - bad64;omega
+ have bad : 0 ≤ -1-(293363*((8*a+20*ρ-8*τ))+1781030*(H)-127934*(a)-16585*(y)-1653038*(τ)+2066311*((excess65 4 τ))+31942*(i)+98022*(m)-972057*((a%2))+3077416):=by clear * - bad64;omega
  rcases f25 with f25|f25
  ·rcases lt_or_ge t (0) with hh1|hh1
   ·linarith only[f13,f18,f6,f7,hh1]
@@ -832,11 +786,10 @@ private theorem rowFour68_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
         ·rcases lt_or_ge (τ/2) (1) with ht0|ht0;linarith only[f11,f19,ht0];linarith only[bad,f10,f11,f13,f15,f18,f20,f32,f4,f6,f9,hh5,ht0]
         ·linarith only[bad,f10,f13,f15,f18,f19,f20,f3,f4,f9,hh4]
  ·rcases lt_or_ge ((a+y+ρ-2*τ+t)/2) (0) with hh1|hh1;rcases f19 with f19|f19;linarith only[f19,f25];rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (0) with hh3|hh3;rcases lt_or_ge (t/2) (1) with hh5|hh5;linarith only[f19,f25,f32,f6,f7,hh5];rcases lt_or_ge τ (5) with hh6|hh6;linarith only[f0,f1,f14,f19,f32,f33,f7,hh3,hh5,hh6];rcases lt_or_ge (τ/2) (3) with hh7|hh7;linarith only[f11,hh6,hh7];rcases lt_or_ge (τ/4) (2) with hh8|hh8;linarith only[f11,f30,hh7,hh8];rcases f17 with f17|f17|f17;linarith only[f17,f30,hh8];rcases lt_or_ge (τ/2) (5) with hh10|hh10;linarith only[f11,f17,hh10];rcases lt_or_ge (τ/4) (3) with hh11|hh11;linarith only[f11,f30,hh10,hh11];rcases f35 with f35|f35|f35|f35;linarith only[bad,f10,f16,f18,f25,f30,f32,f35,f5,f6,f9,hh11,hh5];linarith only[f17,f35];linarith only[bad,f0,f1,f10,f14,f16,f18,f25,f30,f34,f35,f4,f6,f9,hh11];rcases lt_or_ge ((t+(a+y+ρ-2*τ+t)/2)/4) (-1) with hh13|hh13;linarith only[bad,f0,f1,f10,f14,f16,f18,f25,f32,f34,f35,f5,f6,f9,hh13,hh5];linarith only[bad,f0,f1,f10,f14,f16,f18,f25,f30,f34,f35,f4,f6,f9,hh11,hh13];linarith only[bad,f10,f14,f17,f18,f25,f30,f5,f7,f9,hh8];linarith only[f33,f34,hh1,hh3];rcases lt_or_ge (τ/4) (1) with hh2|hh2;linarith only[bad,f10,f14,f15,f18,f25,f30,f5,f7,f9,hh2];rcases f24 with f24|f24|f24|f24;linarith only[bad,f0,f1,f10,f14,f15,f18,f24,f30,f34,f4,f6,f9,hh1,hh2];linarith only[bad,f0,f1,f10,f15,f18,f24,f25,f30,f34,f5,f6,f9,hh1,hh2];linarith only[f24,f30,hh2];rcases f36 with f36|f36|f36|f36|f36|f36|f36|f36|f36;linarith only[bad,f0,f1,f10,f14,f16,f18,f24,f25,f34,f36,f4,f6,hh1];linarith only[f30,f36,hh2];linarith only[bad,f10,f14,f15,f16,f18,f24,f25,f36,f4];linarith only[bad,f0,f1,f10,f14,f15,f18,f24,f30,f34,f36,f4,f6,hh1,hh2];linarith only[bad,f0,f1,f10,f15,f18,f24,f25,f30,f34,f36,f4,f6,hh1,hh2];linarith only[bad,f0,f10,f14,f15,f18,f24,f25,f30,f36,f4,hh2];linarith only[bad,f10,f14,f15,f16,f18,f24,f25,f36,f4];linarith only[bad,f0,f1,f10,f15,f18,f24,f25,f30,f34,f36,f4,f6,hh1,hh2];linarith only[bad,f0,f1,f14,f15,f18,f24,f25,f30,f34,f36,f4,f6,hh1,hh2]
-
 private theorem rowFour68_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 2 l a H ρ τ y t φ i m) (dv:(4:ℤ)∣τ)
  (lev:3 ≤ l∧l ≤ 4) :
- 0  ≤  293363*((8*a+20*ρ-8*τ))+1781030*(H)-127934*(a)-16585*(y)-1653038*(τ)+2066311*((excess65 4 τ))+31942*(i)+98022*(m)-972057*((a%2))-243573*(if (1:ℤ) ≤ a then (1:ℤ) else 0)+0:=by
+ 0 ≤ 293363*((8*a+20*ρ-8*τ))+1781030*(H)-127934*(a)-16585*(y)-1653038*(τ)+2066311*((excess65 4 τ))+31942*(i)+98022*(m)-972057*((a%2))-243573*(if (1:ℤ) ≤ a then (1:ℤ) else 0)+0:=by
  have ha:=s.ha
  have mn:=s.mn
  have hn:=s.nn
@@ -850,39 +803,38 @@ private theorem rowFour68_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  have rz:=f.rz (by omega)
  have hrz:(a+y+ρ-2*τ+t)%4=0:=by clear * - az sz rz;omega
  have hp:=s.double63
- have f0 : 0 ≤ (8*a+20*ρ-8*τ)-8*a-20*ρ+8*τ ∧ 0 ≤ -((8*a+20*ρ-8*τ)-8*a-20*ρ+8*τ) := by omega
- have f1 : 0 ≤ (a+y+ρ-2*τ)-a-y-ρ+2*τ ∧ 0 ≤ -((a+y+ρ-2*τ)-a-y-ρ+2*τ) := by omega
- have f4 : 0 ≤ (a%2) ∧ 0 ≤ 1-(a%2) := by omega
- have f5 : 0 ≤ a-(a%2) := by clear * - ha;omega
- have f6 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ -(2*t-a-H-y) := by clear * - tt0;omega
- have f7 : 0 ≤ a := by clear * - ha;omega
- have f9 : 0 ≤ i := by clear * - hn;omega
- have f10 : 0 ≤ m := by clear * - mn;omega
- have f11 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ -(τ-2*(τ/2)) := by clear * - dv;omega
- have f12 : 0 ≤ (ρ)-2*(ρ/2) ∧ 0 ≤ 1-(ρ)+2*(ρ/2) := by omega
- have f13 : 0 ≤ H := by clear * - mh;omega
- have f14 : 0 ≤ (8*a+20*ρ-8*τ) := by clear * - d;omega
- have f15 : 0 ≤ (excess65 4 τ) := by unfold excess65;split_ifs <;> omega
- have f16 : 0 ≤ (excess65 4 τ)-τ+4 := by unfold excess65;split_ifs <;> omega
- have f17 : 0 ≤ 7-τ ∨ 0 ≤ τ-9 ∨ 0 ≤ (excess65 4 τ)-τ := by unfold excess65;split_ifs <;> omega
- have f18 : 0 ≤ y ∧ 0 ≤ 1-y := by clear * - hy;split_ifs at hy <;> omega
- have f19 : 0 ≤ -τ ∧ 0 ≤ -y ∨ 0 ≤ τ-1 ∧ 0 ≤ y-1 := by clear * - hy;split_ifs at hy <;> omega
- have f20 : 0 ≤ -τ ∨ 0 ≤ (8*a+20*ρ-8*τ)+4*H-4*a+(-4) ∨ 0 ≤ (8*a+20*ρ-8*τ)-a-16*τ-3*H+3 ∨ 0 ≤ (8*a+20*ρ-8*τ)-3*a-32*τ+5 := by clear * - hp;omega
- have f21 : 0 ≤ τ-1 ∨ 0 ≤ (8*a+20*ρ-8*τ)-a+0 := by clear * - pol;omega
- have f25 : 0 ≤ -a ∧ 0 ≤ -(if (1:ℤ) ≤ a then (1:ℤ) else 0) ∨ 0 ≤ a-1 ∧ 0 ≤ (if (1:ℤ) ≤ a then (1:ℤ) else 0)-1 ∧ 0 ≤ 1-(if (1:ℤ) ≤ a then (1:ℤ) else 0) := by split_ifs <;> omega
- have f26 : 0 ≤ 1-(if (1:ℤ) ≤ a then (1:ℤ) else 0) := by split_ifs <;> omega
- have f34 : 0 ≤ τ-4*(τ/4) ∧ 0 ≤ -(τ-4*(τ/4)) := by clear * - dv;omega
- have f35 : 0 ≤ (a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) ∧ 0 ≤ -((a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2)) := by clear * - az;omega
- have f36 : 0 ≤ t-2*(t/2) ∧ 0 ≤ -(t-2*(t/2)) := by clear * - sz;omega
- have f37 : 0 ≤ (a+y+ρ-2*τ)+t-4*((a+y+ρ-2*τ+t)/4) ∧ 0 ≤ -((a+y+ρ-2*τ)+t-4*((a+y+ρ-2*τ+t)/4)) := by clear * - hrz;omega
+ have f0 : 0 ≤ (8*a+20*ρ-8*τ)-8*a-20*ρ+8*τ∧0 ≤ -((8*a+20*ρ-8*τ)-8*a-20*ρ+8*τ):=by omega
+ have f1 : 0 ≤ (a+y+ρ-2*τ)-a-y-ρ+2*τ∧0 ≤ -((a+y+ρ-2*τ)-a-y-ρ+2*τ):=by omega
+ have f4 : 0 ≤ (a%2)∧0 ≤ 1-(a%2):=by omega
+ have f5 : 0 ≤ a-(a%2):=by clear * - ha;omega
+ have f6 : 0 ≤ 2*t-a-H-y∧0 ≤ -(2*t-a-H-y):=by clear * - tt0;omega
+ have f7 : 0 ≤ a:=by clear * - ha;omega
+ have f9 : 0 ≤ i:=by clear * - hn;omega
+ have f10 : 0 ≤ m:=by clear * - mn;omega
+ have f11 : 0 ≤ τ-2*(τ/2)∧0 ≤ -(τ-2*(τ/2)):=by clear * - dv;omega
+ have f12 : 0 ≤ (ρ)-2*(ρ/2)∧0 ≤ 1-(ρ)+2*(ρ/2):=by omega
+ have f13 : 0 ≤ H:=by clear * - mh;omega
+ have f14 : 0 ≤ (8*a+20*ρ-8*τ):=by clear * - d;omega
+ have f15 : 0 ≤ (excess65 4 τ):=by unfold excess65;split_ifs <;> omega
+ have f16 : 0 ≤ (excess65 4 τ)-τ+4:=by unfold excess65;split_ifs <;> omega
+ have f17 : 0 ≤ 7-τ∨0 ≤ τ-9∨0 ≤ (excess65 4 τ)-τ:=by unfold excess65;split_ifs <;> omega
+ have f18 : 0 ≤ y∧0 ≤ 1-y:=by clear * - hy;split_ifs at hy <;> omega
+ have f19 : 0 ≤ -τ∧0 ≤ -y∨0 ≤ τ-1∧0 ≤ y-1:=by clear * - hy;split_ifs at hy <;> omega
+ have f20 : 0 ≤ -τ∨0 ≤ (8*a+20*ρ-8*τ)+4*H-4*a+(-4)∨0 ≤ (8*a+20*ρ-8*τ)-a-16*τ-3*H+3∨0 ≤ (8*a+20*ρ-8*τ)-3*a-32*τ+5:=by clear * - hp;omega
+ have f21 : 0 ≤ τ-1∨0 ≤ (8*a+20*ρ-8*τ)-a+0:=by clear * - pol;omega
+ have f25 : 0 ≤ -a∧0 ≤ -(if (1:ℤ) ≤ a then (1:ℤ) else 0)∨0 ≤ a-1∧0 ≤ (if (1:ℤ) ≤ a then (1:ℤ) else 0)-1∧0 ≤ 1-(if (1:ℤ) ≤ a then (1:ℤ) else 0):=by split_ifs <;> omega
+ have f26 : 0 ≤ 1-(if (1:ℤ) ≤ a then (1:ℤ) else 0):=by split_ifs <;> omega
+ have f34 : 0 ≤ τ-4*(τ/4)∧0 ≤ -(τ-4*(τ/4)):=by clear * - dv;omega
+ have f35 : 0 ≤ (a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2)∧0 ≤ -((a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2)):=by clear * - az;omega
+ have f36 : 0 ≤ t-2*(t/2)∧0 ≤ -(t-2*(t/2)):=by clear * - sz;omega
+ have f37 : 0 ≤ (a+y+ρ-2*τ)+t-4*((a+y+ρ-2*τ+t)/4)∧0 ≤ -((a+y+ρ-2*τ)+t-4*((a+y+ρ-2*τ+t)/4)):=by clear * - hrz;omega
  by_contra! bad64
- have bad : 0 ≤ -1-(293363*((8*a+20*ρ-8*τ))+1781030*(H)-127934*(a)-16585*(y)-1653038*(τ)+2066311*((excess65 4 τ))+31942*(i)+98022*(m)-972057*((a%2))-243573*(if (1:ℤ) ≤ a then (1:ℤ) else 0)+0) := by clear * - bad64;omega
+ have bad : 0 ≤ -1-(293363*((8*a+20*ρ-8*τ))+1781030*(H)-127934*(a)-16585*(y)-1653038*(τ)+2066311*((excess65 4 τ))+31942*(i)+98022*(m)-972057*((a%2))-243573*(if (1:ℤ) ≤ a then (1:ℤ) else 0)+0):=by clear * - bad64;omega
  rcases f25 with f25|f25;rcases f19 with f19|f19;linarith only[bad,f10,f13,f14,f15,f19,f25,f5,f9];rcases lt_or_ge (τ/2) (1) with hh3|hh3;linarith only[f11,f19,hh3];rcases lt_or_ge (τ/4) (1) with hh4|hh4;linarith only[f11,f34,hh3,hh4];rcases lt_or_ge (t/2) (1) with hh5|hh5;linarith only[f13,f19,f36,f6,f7,hh5];rcases lt_or_ge ρ (2) with hh6|hh6;linarith only[f0,f14,f25,f34,hh4,hh6];rcases lt_or_ge (τ/4) (2) with hh7|hh7;linarith only[bad,f0,f10,f16,f18,f25,f34,f36,f5,f6,f9,hh5,hh6,hh7];linarith only[bad,f10,f14,f16,f18,f25,f34,f36,f5,f6,f9,hh5,hh7];rcases lt_or_ge (t/2) (1) with hh1|hh1;linarith only[f13,f18,f25,f36,f6,hh1];rcases f19 with f19|f19;rcases f21 with f21|f21;linarith only[f19,f21];rcases lt_or_ge (ρ/2) (-1) with hh4|hh4;linarith only[bad,f0,f10,f12,f13,f15,f19,f21,f26,f4,f9,hh4];rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (2) with hh5|hh5;linarith only[bad,f0,f1,f10,f15,f18,f19,f21,f26,f36,f37,f4,f6,f9,hh1,hh5];linarith only[bad,f0,f1,f10,f12,f13,f15,f19,f26,f37,f4,f6,f9,hh4,hh5];rcases f20 with f20|f20|f20|f20;linarith only[f19,f20];rcases lt_or_ge (τ/4) (1) with hh4|hh4;linarith only[f19,f34,hh4];rcases lt_or_ge ((a+y+ρ-2*τ)/2) (-1) with hh5|hh5;rcases lt_or_ge ρ (2) with hh6|hh6;rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (0) with hh8|hh8;linarith only[f0,f1,f14,f19,f20,f37,f6,hh6,hh8];rcases lt_or_ge ρ (1) with hh9|hh9;linarith only[bad,f0,f1,f10,f14,f16,f19,f20,f26,f35,f4,f9,hh5,hh9];linarith only[bad,f0,f1,f10,f16,f18,f20,f26,f35,f37,f4,f6,f9,hh5,hh8,hh9];rcases lt_or_ge (τ/4) (2) with hh8|hh8;linarith only[bad,f0,f10,f16,f18,f26,f34,f36,f4,f5,f6,f9,hh1,hh6,hh8];rcases f17 with f17|f17|f17;linarith only[f17,f34,hh8];rcases lt_or_ge (τ/2) (5) with hh10|hh10;linarith only[f11,f17,hh10];rcases lt_or_ge (τ/4) (3) with hh11|hh11;linarith only[f11,f34,hh10,hh11];rcases lt_or_ge ρ (5) with hh13|hh13;linarith only[bad,f0,f10,f14,f16,f18,f20,f26,f34,f4,f9,hh11,hh13];rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (-4) with hh14|hh14;linarith only[bad,f0,f1,f10,f16,f18,f20,f26,f36,f37,f4,f5,f6,f9,hh1,hh14];linarith only[bad,f0,f1,f10,f16,f18,f20,f26,f36,f37,f4,f6,f9,hh1,hh13,hh14];linarith only[bad,f10,f13,f17,f18,f20,f25,f26,f34,f5,f9,hh8];rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (1) with hh6|hh6;linarith only[bad,f0,f1,f10,f13,f15,f18,f26,f34,f35,f37,f4,f6,f9,hh4,hh5,hh6];linarith only[bad,f0,f1,f10,f13,f15,f16,f18,f20,f26,f37,f4,f6,f9,hh6];linarith only[bad,f10,f13,f15,f18,f19,f20,f26,f36,f4,f6,f9,hh1];linarith only[bad,f10,f13,f15,f18,f19,f20,f26,f4,f5,f9]
-
 private theorem rowFour68_3 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 3 l a H ρ τ y t φ i m) (dv:(4:ℤ)∣τ)
  (lev:3 ≤ l∧l ≤ 4) :
- 0  ≤  293363*((8*a+20*ρ-8*τ))+1781030*(H)-127934*(a)-16585*(y)-1653038*(τ)+2066311*((excess65 4 τ))+31942*(i)+98022*(m)-972057*((a%2))-4361081:=by
+ 0 ≤ 293363*((8*a+20*ρ-8*τ))+1781030*(H)-127934*(a)-16585*(y)-1653038*(τ)+2066311*((excess65 4 τ))+31942*(i)+98022*(m)-972057*((a%2))-4361081:=by
  have ha:=s.ha
  have ht:=s.ht
  have mn:=s.mn
@@ -896,35 +848,34 @@ private theorem rowFour68_3 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  have sz:=f.sz (by omega)
  have rz:=f.rz (by omega)
  have hrz:(a+y+ρ-2*τ+t)%4=0:=by clear * - az sz rz;omega
- have f0 : 0 ≤ (8*a+20*ρ-8*τ)-8*a-20*ρ+8*τ ∧ 0 ≤ -((8*a+20*ρ-8*τ)-8*a-20*ρ+8*τ) := by omega
- have f1 : 0 ≤ (a+y+ρ-2*τ)-a-y-ρ+2*τ ∧ 0 ≤ -((a+y+ρ-2*τ)-a-y-ρ+2*τ) := by omega
- have f4 : 0 ≤ (a%2) ∧ 0 ≤ 1-(a%2) := by omega
- have f5 : 0 ≤ a-(a%2) := by clear * - ha;omega
- have f6 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ -(2*t-a-H-y) := by clear * - tt0;omega
- have f8 : 0 ≤ τ := by clear * - ht;omega
- have f9 : 0 ≤ i := by clear * - hn;omega
- have f10 : 0 ≤ m := by clear * - mn;omega
- have f11 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ -(τ-2*(τ/2)) := by clear * - dv;omega
- have f13 : 0 ≤ H := by clear * - mh;omega
- have f14 : 0 ≤ (8*a+20*ρ-8*τ)-16 := by clear * - d;omega
- have f15 : 0 ≤ (excess65 4 τ) := by unfold excess65;split_ifs <;> omega
- have f16 : 0 ≤ (excess65 4 τ)-τ+4 := by unfold excess65;split_ifs <;> omega
- have f17 : 0 ≤ 7-τ ∨ 0 ≤ τ-9 ∨ 0 ≤ (excess65 4 τ)-τ := by unfold excess65;split_ifs <;> omega
- have f18 : 0 ≤ y ∧ 0 ≤ 1-y := by clear * - hy;split_ifs at hy <;> omega
- have f19 : 0 ≤ -τ ∧ 0 ≤ -y ∨ 0 ≤ τ-1 ∧ 0 ≤ y-1 := by clear * - hy;split_ifs at hy <;> omega
- have f21 : 0 ≤ a-1 ∧ 0 ≤ -(a-1) := by clear * - sim;omega
- have f23 : 0 ≤ τ-4*(τ/4) ∧ 0 ≤ -(τ-4*(τ/4)) := by clear * - dv;omega
- have f24 : 0 ≤ (a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) ∧ 0 ≤ -((a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2)) := by clear * - az;omega
- have f25 : 0 ≤ t-2*(t/2) ∧ 0 ≤ -(t-2*(t/2)) := by clear * - sz;omega
- have f26 : 0 ≤ (a+y+ρ-2*τ)+t-4*((a+y+ρ-2*τ+t)/4) ∧ 0 ≤ -((a+y+ρ-2*τ)+t-4*((a+y+ρ-2*τ+t)/4)) := by clear * - hrz;omega
+ have f0 : 0 ≤ (8*a+20*ρ-8*τ)-8*a-20*ρ+8*τ∧0 ≤ -((8*a+20*ρ-8*τ)-8*a-20*ρ+8*τ):=by omega
+ have f1 : 0 ≤ (a+y+ρ-2*τ)-a-y-ρ+2*τ∧0 ≤ -((a+y+ρ-2*τ)-a-y-ρ+2*τ):=by omega
+ have f4 : 0 ≤ (a%2)∧0 ≤ 1-(a%2):=by omega
+ have f5 : 0 ≤ a-(a%2):=by clear * - ha;omega
+ have f6 : 0 ≤ 2*t-a-H-y∧0 ≤ -(2*t-a-H-y):=by clear * - tt0;omega
+ have f8 : 0 ≤ τ:=by clear * - ht;omega
+ have f9 : 0 ≤ i:=by clear * - hn;omega
+ have f10 : 0 ≤ m:=by clear * - mn;omega
+ have f11 : 0 ≤ τ-2*(τ/2)∧0 ≤ -(τ-2*(τ/2)):=by clear * - dv;omega
+ have f13 : 0 ≤ H:=by clear * - mh;omega
+ have f14 : 0 ≤ (8*a+20*ρ-8*τ)-16:=by clear * - d;omega
+ have f15 : 0 ≤ (excess65 4 τ):=by unfold excess65;split_ifs <;> omega
+ have f16 : 0 ≤ (excess65 4 τ)-τ+4:=by unfold excess65;split_ifs <;> omega
+ have f17 : 0 ≤ 7-τ∨0 ≤ τ-9∨0 ≤ (excess65 4 τ)-τ:=by unfold excess65;split_ifs <;> omega
+ have f18 : 0 ≤ y∧0 ≤ 1-y:=by clear * - hy;split_ifs at hy <;> omega
+ have f19 : 0 ≤ -τ∧0 ≤ -y∨0 ≤ τ-1∧0 ≤ y-1:=by clear * - hy;split_ifs at hy <;> omega
+ have f21 : 0 ≤ a-1∧0 ≤ -(a-1):=by clear * - sim;omega
+ have f23 : 0 ≤ τ-4*(τ/4)∧0 ≤ -(τ-4*(τ/4)):=by clear * - dv;omega
+ have f24 : 0 ≤ (a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2)∧0 ≤ -((a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2)):=by clear * - az;omega
+ have f25 : 0 ≤ t-2*(t/2)∧0 ≤ -(t-2*(t/2)):=by clear * - sz;omega
+ have f26 : 0 ≤ (a+y+ρ-2*τ)+t-4*((a+y+ρ-2*τ+t)/4)∧0 ≤ -((a+y+ρ-2*τ)+t-4*((a+y+ρ-2*τ+t)/4)):=by clear * - hrz;omega
  by_contra! bad64
- have bad : 0 ≤ -1-(293363*((8*a+20*ρ-8*τ))+1781030*(H)-127934*(a)-16585*(y)-1653038*(τ)+2066311*((excess65 4 τ))+31942*(i)+98022*(m)-972057*((a%2))-4361081) := by clear * - bad64;omega
+ have bad : 0 ≤ -1-(293363*((8*a+20*ρ-8*τ))+1781030*(H)-127934*(a)-16585*(y)-1653038*(τ)+2066311*((excess65 4 τ))+31942*(i)+98022*(m)-972057*((a%2))-4361081):=by clear * - bad64;omega
  rcases lt_or_ge ρ (1) with hh0|hh0;linarith only[f0,f14,f21,f8,hh0];rcases f19 with f19|f19;linarith only[bad,f0,f10,f13,f15,f19,f21,f5,f9,hh0];rcases lt_or_ge (τ/2) (1) with hh2|hh2;linarith only[f11,f19,hh2];rcases lt_or_ge (τ/4) (1) with hh3|hh3;linarith only[f11,f23,hh2,hh3];rcases lt_or_ge (t/2) (1) with hh4|hh4;linarith only[f13,f19,f21,f25,f6,hh4];rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (0) with hh6|hh6;rcases lt_or_ge ρ (3) with hh7|hh7;linarith only[f0,f1,f14,f19,f21,f25,f26,hh4,hh6,hh7];rcases lt_or_ge (τ/4) (2) with hh8|hh8;linarith only[f1,f19,f21,f23,f25,f26,hh4,hh6,hh7,hh8];rcases f17 with f17|f17|f17;linarith only[f17,f23,hh8];rcases lt_or_ge (τ/2) (5) with hh10|hh10;linarith only[f11,f17,hh10];rcases lt_or_ge (τ/4) (3) with hh11|hh11;linarith only[f11,f23,hh10,hh11];rcases lt_or_ge ((a+y+ρ-2*τ)/2) (-8) with hh12|hh12;rcases lt_or_ge (ρ) (6) with ht0|ht0;linarith only[f14,f19,f21,f24,hh12,ht0];linarith only[bad,f10,f14,f16,f18,f21,f25,f4,f6,f9,hh4,ht0];linarith only[bad,f0,f1,f10,f16,f18,f21,f23,f24,f25,f4,f6,f9,hh11,hh12,hh4];linarith only[bad,f10,f13,f14,f17,f18,f21,f23,f4,f9,hh8];linarith only[bad,f0,f1,f10,f14,f15,f18,f21,f23,f26,f4,f6,f9,hh3,hh6]
-
 private theorem rowFour68_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 4 l a H ρ τ y t φ i m) (dv:(4:ℤ)∣τ)
  (lev:3 ≤ l∧l ≤ 4) :
- 0  ≤  293363*((8*a+20*ρ-8*τ))+1781030*(H)-127934*(a)-16585*(y)-1653038*(τ)+2066311*((excess65 4 τ))+31942*(i)+98022*(m)-972057*((a%2))+0:=by
+ 0 ≤ 293363*((8*a+20*ρ-8*τ))+1781030*(H)-127934*(a)-16585*(y)-1653038*(τ)+2066311*((excess65 4 τ))+31942*(i)+98022*(m)-972057*((a%2))+0:=by
  have ha:=s.ha
  have ht:=s.ht
  have mn:=s.mn
@@ -939,35 +890,35 @@ private theorem rowFour68_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  have sz:=f.sz (by omega)
  have rz:=f.rz (by omega)
  have hrz:(a+y+ρ-2*τ+t)%4=0:=by clear * - az sz rz;omega
- have f0 : 0 ≤ (8*a+20*ρ-8*τ)-8*a-20*ρ+8*τ ∧ 0 ≤ -((8*a+20*ρ-8*τ)-8*a-20*ρ+8*τ) := by omega
- have f1 : 0 ≤ (a+y+ρ-2*τ)-a-y-ρ+2*τ ∧ 0 ≤ -((a+y+ρ-2*τ)-a-y-ρ+2*τ) := by omega
- have f2 : 0 ≤ (8*a+20*ρ-8*τ)-4*(2*a+5*ρ-2*τ) ∧ 0 ≤ -((8*a+20*ρ-8*τ)-4*(2*a+5*ρ-2*τ)) := by omega
- have f3 : 0 ≤ (a%2)-a+2*(a/2) ∧ 0 ≤ -((a%2)-a+2*(a/2)) := by omega
- have f4 : 0 ≤ (a%2) ∧ 0 ≤ 1-(a%2) := by omega
- have f5 : 0 ≤ a-(a%2) := by clear * - ha;omega
- have f6 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ -(2*t-a-H-y) := by clear * - tt0;omega
- have f7 : 0 ≤ a := by clear * - ha;omega
- have f8 : 0 ≤ τ := by clear * - ht;omega
- have f9 : 0 ≤ i := by clear * - hn;omega
- have f10 : 0 ≤ m := by clear * - mn;omega
- have f11 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ -(τ-2*(τ/2)) := by clear * - dv;omega
- have f12 : 0 ≤ (ρ)-2*(ρ/2) ∧ 0 ≤ 1-(ρ)+2*(ρ/2) := by omega
- have f13 : 0 ≤ H := by clear * - mh;omega
- have f14 : 0 ≤ (8*a+20*ρ-8*τ) := by clear * - d;omega
- have f15 : 0 ≤ (excess65 4 τ) := by unfold excess65;split_ifs <;> omega
- have f16 : 0 ≤ (excess65 4 τ)-τ+4 := by unfold excess65;split_ifs <;> omega
- have f17 : 0 ≤ 7-τ ∨ 0 ≤ τ-9 ∨ 0 ≤ (excess65 4 τ)-τ := by unfold excess65;split_ifs <;> omega
- have f18 : 0 ≤ y ∧ 0 ≤ 1-y := by clear * - yl yh;omega
- have f19 : 0 ≤ -τ ∨ 0 ≤ -y := by clear * - yu;omega
- have f21 : 0 ≤ (8*a+20*ρ-8*τ)-a+3*y ∨ 0 ≤ (8*a+20*ρ-8*τ)-4*a+4*H := by clear * - pol;omega
- have f22 : 0 ≤ -τ ∨ 0 ≤ (8*a+20*ρ-8*τ)-1 ∨ 0 ≤ H-a := by clear * - pos d;omega
- have f30 : 0 ≤ (8*a+20*ρ-8*τ)+4*H-4*a-4*y ∨ 0 ≤ (8*a+20*ρ-8*τ)+3*y-a-16*τ-3*H ∨ 0 ≤ (8*a+20*ρ-8*τ)+5*y-3*a-32*τ := by clear * - ext0;omega
- have f32 : 0 ≤ τ-4*(τ/4) ∧ 0 ≤ -(τ-4*(τ/4)) := by clear * - dv;omega
- have f33 : 0 ≤ (a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) ∧ 0 ≤ -((a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2)) := by clear * - az;omega
- have f34 : 0 ≤ t-2*(t/2) ∧ 0 ≤ -(t-2*(t/2)) := by clear * - sz;omega
- have f35 : 0 ≤ (a+y+ρ-2*τ)+t-4*((a+y+ρ-2*τ+t)/4) ∧ 0 ≤ -((a+y+ρ-2*τ)+t-4*((a+y+ρ-2*τ+t)/4)) := by clear * - hrz;omega
+ have f0 : 0 ≤ (8*a+20*ρ-8*τ)-8*a-20*ρ+8*τ∧0 ≤ -((8*a+20*ρ-8*τ)-8*a-20*ρ+8*τ):=by omega
+ have f1 : 0 ≤ (a+y+ρ-2*τ)-a-y-ρ+2*τ∧0 ≤ -((a+y+ρ-2*τ)-a-y-ρ+2*τ):=by omega
+ have f2 : 0 ≤ (8*a+20*ρ-8*τ)-4*(2*a+5*ρ-2*τ)∧0 ≤ -((8*a+20*ρ-8*τ)-4*(2*a+5*ρ-2*τ)):=by omega
+ have f3 : 0 ≤ (a%2)-a+2*(a/2)∧0 ≤ -((a%2)-a+2*(a/2)):=by omega
+ have f4 : 0 ≤ (a%2)∧0 ≤ 1-(a%2):=by omega
+ have f5 : 0 ≤ a-(a%2):=by clear * - ha;omega
+ have f6 : 0 ≤ 2*t-a-H-y∧0 ≤ -(2*t-a-H-y):=by clear * - tt0;omega
+ have f7 : 0 ≤ a:=by clear * - ha;omega
+ have f8 : 0 ≤ τ:=by clear * - ht;omega
+ have f9 : 0 ≤ i:=by clear * - hn;omega
+ have f10 : 0 ≤ m:=by clear * - mn;omega
+ have f11 : 0 ≤ τ-2*(τ/2)∧0 ≤ -(τ-2*(τ/2)):=by clear * - dv;omega
+ have f12 : 0 ≤ (ρ)-2*(ρ/2)∧0 ≤ 1-(ρ)+2*(ρ/2):=by omega
+ have f13 : 0 ≤ H:=by clear * - mh;omega
+ have f14 : 0 ≤ (8*a+20*ρ-8*τ):=by clear * - d;omega
+ have f15 : 0 ≤ (excess65 4 τ):=by unfold excess65;split_ifs <;> omega
+ have f16 : 0 ≤ (excess65 4 τ)-τ+4:=by unfold excess65;split_ifs <;> omega
+ have f17 : 0 ≤ 7-τ∨0 ≤ τ-9∨0 ≤ (excess65 4 τ)-τ:=by unfold excess65;split_ifs <;> omega
+ have f18 : 0 ≤ y∧0 ≤ 1-y:=by clear * - yl yh;omega
+ have f19 : 0 ≤ -τ∨0 ≤ -y:=by clear * - yu;omega
+ have f21 : 0 ≤ (8*a+20*ρ-8*τ)-a+3*y∨0 ≤ (8*a+20*ρ-8*τ)-4*a+4*H:=by clear * - pol;omega
+ have f22 : 0 ≤ -τ∨0 ≤ (8*a+20*ρ-8*τ)-1∨0 ≤ H-a:=by clear * - pos d;omega
+ have f30 : 0 ≤ (8*a+20*ρ-8*τ)+4*H-4*a-4*y∨0 ≤ (8*a+20*ρ-8*τ)+3*y-a-16*τ-3*H∨0 ≤ (8*a+20*ρ-8*τ)+5*y-3*a-32*τ:=by clear * - ext0;omega
+ have f32 : 0 ≤ τ-4*(τ/4)∧0 ≤ -(τ-4*(τ/4)):=by clear * - dv;omega
+ have f33 : 0 ≤ (a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2)∧0 ≤ -((a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2)):=by clear * - az;omega
+ have f34 : 0 ≤ t-2*(t/2)∧0 ≤ -(t-2*(t/2)):=by clear * - sz;omega
+ have f35 : 0 ≤ (a+y+ρ-2*τ)+t-4*((a+y+ρ-2*τ+t)/4)∧0 ≤ -((a+y+ρ-2*τ)+t-4*((a+y+ρ-2*τ+t)/4)):=by clear * - hrz;omega
  by_contra! bad64
- have bad : 0 ≤ -1-(293363*((8*a+20*ρ-8*τ))+1781030*(H)-127934*(a)-16585*(y)-1653038*(τ)+2066311*((excess65 4 τ))+31942*(i)+98022*(m)-972057*((a%2))+0) := by clear * - bad64;omega
+ have bad : 0 ≤ -1-(293363*((8*a+20*ρ-8*τ))+1781030*(H)-127934*(a)-16585*(y)-1653038*(τ)+2066311*((excess65 4 τ))+31942*(i)+98022*(m)-972057*((a%2))+0):=by clear * - bad64;omega
  rcases f21 with f21|f21
  ·rcases lt_or_ge (ρ/2) (0) with hh1|hh1
   ·rcases lt_or_ge a (3) with hh2|hh2;linarith only[f0,f12,f14,f8,hh1,hh2];rcases lt_or_ge t (2) with hh3|hh3;linarith only[f13,f18,f6,hh2,hh3];rcases f19 with f19|f19;rcases lt_or_ge ((a+y+ρ-2*τ)/2) (2) with hh5|hh5;linarith only[bad,f0,f1,f10,f15,f19,f21,f33,f4,f6,f9,hh2,hh3,hh5];rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (2) with hh6|hh6;linarith only[f33,f35,hh3,hh5,hh6];rcases lt_or_ge t (4) with hh7|hh7;linarith only[bad,f0,f1,f10,f13,f15,f18,f35,f4,f6,f8,f9,hh6,hh7];rcases lt_or_ge ρ (-2) with hh8|hh8;rcases lt_or_ge a (9) with hh9|hh9;linarith only[f0,f18,f21,f8,hh8,hh9];rcases lt_or_ge (2*a+5*ρ-2*τ) (2) with hh10|hh10;linarith only[f18,f2,f21,hh10,hh9];rcases lt_or_ge (t/2) (3) with hh11|hh11;linarith only[f13,f18,f34,f6,hh11,hh9];rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (4) with hh12|hh12;linarith only[bad,f0,f1,f10,f15,f19,f2,f21,f34,f35,f4,f6,f9,hh10,hh11,hh12];linarith only[bad,f0,f1,f10,f13,f15,f18,f19,f21,f35,f4,f6,f9,hh12];linarith only[bad,f0,f10,f15,f18,f19,f21,f4,f6,f9,hh7,hh8];rcases lt_or_ge (a/2) (2) with hh5|hh5;linarith only[bad,f0,f10,f12,f15,f19,f21,f3,f4,f6,f9,hh1,hh3,hh5];rcases lt_or_ge t (3) with hh6|hh6;rcases f30 with f30|f30|f30;linarith only[bad,f0,f10,f12,f15,f18,f3,f30,f4,f6,f9,hh1,hh5,hh6];linarith only[bad,f10,f13,f15,f19,f21,f3,f30,f6,f9,hh5,hh6];linarith only[bad,f10,f13,f15,f19,f3,f30,f6,f8,f9,hh5,hh6];rcases lt_or_ge (t/2) (2) with hh7|hh7;linarith only[f34,hh6,hh7];rcases f30 with f30|f30|f30;linarith only[bad,f0,f10,f12,f15,f18,f21,f3,f30,f4,f9,hh1,hh5];linarith only[bad,f10,f13,f15,f19,f21,f30,f34,f4,f6,f9,hh7];linarith only[bad,f10,f13,f15,f19,f30,f34,f4,f6,f8,f9,hh7]
@@ -982,8 +933,8 @@ private theorem rowFour68_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
        ·linarith only[f11,f32,hh5,hh6]
        ·rcases lt_or_ge (8*a+20*ρ-8*τ) (22) with hh7|hh7
         ·rcases lt_or_ge (a+y+ρ-2*τ) (-6) with hh8|hh8
-         ·rcases lt_or_ge ((a+y+ρ-2*τ)/2) (-3) with hh9|hh9;rcases lt_or_ge (τ/2) (3) with hh11|hh11;linarith only[f0,f1,f11,f18,f21,f33,f7,hh11,hh9];rcases lt_or_ge (τ/4) (2) with hh12|hh12;linarith only[f11,f32,hh11,hh12];rcases f17 with f17|f17|f17;linarith only[f17,f32,hh12];rcases lt_or_ge (τ/2) (5) with hh14|hh14;linarith only[f11,f17,hh14];rcases lt_or_ge (τ/4) (3) with hh15|hh15;linarith only[f11,f32,hh14,hh15];rcases lt_or_ge ρ (6) with hh16|hh16;rcases lt_or_ge (2*a+5*ρ-2*τ) (4) with hh17|hh17;rcases lt_or_ge t (1) with hh18|hh18;rcases lt_or_ge τ (13) with hh20|hh20;rcases lt_or_ge ((a+y+ρ-2*τ)/2) (-9) with hh21|hh21;linarith only[f0,f1,f18,f21,f33,f7,hh20,hh21];linarith only[f1,f13,f32,f33,f6,hh15,hh16,hh18,hh21];linarith only[f0,f18,f30,f6,hh16,hh18,hh20];rcases lt_or_ge (t/2) (1) with hh19|hh19;linarith only[f34,hh18,hh19];rcases lt_or_ge H (1) with hh20|hh20;linarith only[f2,f30,f34,f6,hh17,hh19,hh20];rcases lt_or_ge (τ/4) (4) with hh22|hh22;rcases lt_or_ge t (3) with hh23|hh23;rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (-3) with hh25|hh25;rcases lt_or_ge (a/2) (1) with hh26|hh26;linarith only[bad,f10,f16,f19,f21,f3,f32,f34,f4,f6,f9,hh15,hh19,hh26];linarith only[bad,f0,f1,f10,f16,f18,f21,f3,f32,f34,f35,f6,f9,hh19,hh22,hh25,hh26];linarith only[f0,f1,f19,f2,f32,f35,f6,hh15,hh17,hh20,hh23,hh25];linarith only[bad,f10,f16,f19,f21,f30,f32,f4,f6,f9,hh15,hh23];linarith only[bad,f0,f10,f16,f18,f21,f30,f32,f4,f9,hh16,hh22];rcases lt_or_ge ((a + y + ρ - 2*τ + t)/4) (-3) with ht0|ht0;linarith only[bad,f10,f13,f16,f18,f32,f35,f4,f6,f9,hh15,hh17,ht0];linarith only[bad,f10,f13,f16,f19,f30,f32,f35,f4,f6,f9,hh15,ht0];rcases lt_or_ge τ (14) with hh18|hh18;linarith only[bad,f0,f10,f13,f16,f19,f5,f7,f9,hh16,hh18];rcases lt_or_ge (τ/4) (4) with hh19|hh19;linarith only[f32,hh18,hh19];rcases lt_or_ge (ρ/2) (4) with hh21|hh21;rcases lt_or_ge ρ (7) with hh22|hh22;rcases lt_or_ge (t/2) (1) with hh23|hh23;linarith only[f0,f18,f30,f32,f34,f6,hh19,hh22,hh23];linarith only[bad,f0,f10,f16,f19,f21,f30,f34,f4,f6,f9,hh16,hh23];rcases lt_or_ge (τ/4) (5) with hh23|hh23;linarith only[bad,f0,f10,f13,f16,f19,f32,f5,f7,f9,hh22,hh23];linarith only[bad,f0,f10,f12,f16,f18,f21,f30,f32,f4,f9,hh21,hh23];linarith only[bad,f0,f10,f12,f13,f16,f18,f21,f30,f5,f9,hh21];linarith only[bad,f10,f13,f17,f18,f21,f30,f32,f5,f9,hh12];linarith only[f33,hh8,hh9]
-         ·rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (-1) with hh9|hh9;linarith only[f13,f18,f35,f6,f7,hh8,hh9];rcases lt_or_ge (2*a+5*ρ-2*τ) (1) with hh10|hh10;linarith only[f0,f1,f19,f2,f21,f32,hh10,hh6,hh8];rcases lt_or_ge (t/2) (1) with hh11|hh11;linarith only[f0,f1,f13,f19,f32,f34,f35,f6,hh11,hh6,hh7,hh9];rcases lt_or_ge (ρ/2) (1) with hh12|hh12;rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (0) with hh13|hh13;linarith only[f0,f1,f12,f18,f2,f30,f35,f6,hh10,hh12,hh13];rcases lt_or_ge (t/2) (2) with hh14|hh14;linarith only[f0,f1,f13,f19,f32,f34,f35,f6,hh13,hh14,hh6,hh7];rcases lt_or_ge H (4) with hh15|hh15;rcases lt_or_ge τ (5) with hh16|hh16;rcases lt_or_ge ((a+y+ρ-2*τ)/2) (-1) with hh17|hh17;linarith only[f0,f1,f18,f30,f33,f34,f6,hh14,hh15,hh16,hh17];rcases lt_or_ge ((a + y + ρ - 2*τ + t)/4) (1) with ht0|ht0;linarith only[f33,f34,f35,hh14,hh17,ht0];linarith only[bad,f10,f15,f19,f30,f34,f35,f4,f6,f9,hh14,hh7,ht0];linarith only[bad,f0,f1,f10,f16,f19,f30,f34,f35,f4,f6,f9,hh13,hh14,hh16];linarith only[bad,f10,f15,f16,f19,f2,f21,f4,f9,hh10,hh15];linarith only[bad,f0,f1,f10,f12,f16,f19,f34,f4,f6,f9,hh11,hh12,hh7,hh8]
+         ·rcases lt_or_ge ((a+y+ρ-2*τ)/2) (-3) with hh9|hh9;rcases lt_or_ge (τ/2) (3) with hh11|hh11;linarith only[f0,f1,f11,f18,f21,f33,f7,hh11,hh9];rcases lt_or_ge (τ/4) (2) with hh12|hh12;linarith only[f11,f32,hh11,hh12];rcases f17 with f17|f17|f17;linarith only[f17,f32,hh12];rcases lt_or_ge (τ/2) (5) with hh14|hh14;linarith only[f11,f17,hh14];rcases lt_or_ge (τ/4) (3) with hh15|hh15;linarith only[f11,f32,hh14,hh15];rcases lt_or_ge ρ (6) with hh16|hh16;rcases lt_or_ge (2*a+5*ρ-2*τ) (4) with hh17|hh17;rcases lt_or_ge t (1) with hh18|hh18;rcases lt_or_ge τ (13) with hh20|hh20;rcases lt_or_ge ((a+y+ρ-2*τ)/2) (-9) with hh21|hh21;linarith only[f0,f1,f18,f21,f33,f7,hh20,hh21];linarith only[f1,f13,f32,f33,f6,hh15,hh16,hh18,hh21];linarith only[f0,f18,f30,f6,hh16,hh18,hh20];rcases lt_or_ge (t/2) (1) with hh19|hh19;linarith only[f34,hh18,hh19];rcases lt_or_ge H (1) with hh20|hh20;linarith only[f2,f30,f34,f6,hh17,hh19,hh20];rcases lt_or_ge (τ/4) (4) with hh22|hh22;rcases lt_or_ge t (3) with hh23|hh23;rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (-3) with hh25|hh25;rcases lt_or_ge (a/2) (1) with hh26|hh26;linarith only[bad,f10,f16,f19,f21,f3,f32,f34,f4,f6,f9,hh15,hh19,hh26];linarith only[bad,f0,f1,f10,f16,f18,f21,f3,f32,f34,f35,f6,f9,hh19,hh22,hh25,hh26];linarith only[f0,f1,f19,f2,f32,f35,f6,hh15,hh17,hh20,hh23,hh25];linarith only[bad,f10,f16,f19,f21,f30,f32,f4,f6,f9,hh15,hh23];linarith only[bad,f0,f10,f16,f18,f21,f30,f32,f4,f9,hh16,hh22];rcases lt_or_ge ((a+y + ρ - 2*τ + t)/4) (-3) with ht0|ht0;linarith only[bad,f10,f13,f16,f18,f32,f35,f4,f6,f9,hh15,hh17,ht0];linarith only[bad,f10,f13,f16,f19,f30,f32,f35,f4,f6,f9,hh15,ht0];rcases lt_or_ge τ (14) with hh18|hh18;linarith only[bad,f0,f10,f13,f16,f19,f5,f7,f9,hh16,hh18];rcases lt_or_ge (τ/4) (4) with hh19|hh19;linarith only[f32,hh18,hh19];rcases lt_or_ge (ρ/2) (4) with hh21|hh21;rcases lt_or_ge ρ (7) with hh22|hh22;rcases lt_or_ge (t/2) (1) with hh23|hh23;linarith only[f0,f18,f30,f32,f34,f6,hh19,hh22,hh23];linarith only[bad,f0,f10,f16,f19,f21,f30,f34,f4,f6,f9,hh16,hh23];rcases lt_or_ge (τ/4) (5) with hh23|hh23;linarith only[bad,f0,f10,f13,f16,f19,f32,f5,f7,f9,hh22,hh23];linarith only[bad,f0,f10,f12,f16,f18,f21,f30,f32,f4,f9,hh21,hh23];linarith only[bad,f0,f10,f12,f13,f16,f18,f21,f30,f5,f9,hh21];linarith only[bad,f10,f13,f17,f18,f21,f30,f32,f5,f9,hh12];linarith only[f33,hh8,hh9]
+         ·rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (-1) with hh9|hh9;linarith only[f13,f18,f35,f6,f7,hh8,hh9];rcases lt_or_ge (2*a+5*ρ-2*τ) (1) with hh10|hh10;linarith only[f0,f1,f19,f2,f21,f32,hh10,hh6,hh8];rcases lt_or_ge (t/2) (1) with hh11|hh11;linarith only[f0,f1,f13,f19,f32,f34,f35,f6,hh11,hh6,hh7,hh9];rcases lt_or_ge (ρ/2) (1) with hh12|hh12;rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (0) with hh13|hh13;linarith only[f0,f1,f12,f18,f2,f30,f35,f6,hh10,hh12,hh13];rcases lt_or_ge (t/2) (2) with hh14|hh14;linarith only[f0,f1,f13,f19,f32,f34,f35,f6,hh13,hh14,hh6,hh7];rcases lt_or_ge H (4) with hh15|hh15;rcases lt_or_ge τ (5) with hh16|hh16;rcases lt_or_ge ((a+y+ρ-2*τ)/2) (-1) with hh17|hh17;linarith only[f0,f1,f18,f30,f33,f34,f6,hh14,hh15,hh16,hh17];rcases lt_or_ge ((a+y + ρ - 2*τ + t)/4) (1) with ht0|ht0;linarith only[f33,f34,f35,hh14,hh17,ht0];linarith only[bad,f10,f15,f19,f30,f34,f35,f4,f6,f9,hh14,hh7,ht0];linarith only[bad,f0,f1,f10,f16,f19,f30,f34,f35,f4,f6,f9,hh13,hh14,hh16];linarith only[bad,f10,f15,f16,f19,f2,f21,f4,f9,hh10,hh15];linarith only[bad,f0,f1,f10,f12,f16,f19,f34,f4,f6,f9,hh11,hh12,hh7,hh8]
         ·rcases lt_or_ge (2*a+5*ρ-2*τ) (6) with hh8|hh8;linarith only[f2,hh7,hh8];rcases lt_or_ge (t/2) (2) with hh9|hh9;rcases lt_or_ge ρ (2) with hh10|hh10;linarith only[f0,f13,f18,f2,f32,f34,f6,hh10,hh6,hh8,hh9];rcases lt_or_ge (t/2) (1) with hh11|hh11;linarith only[bad,f10,f13,f15,f16,f18,f2,f34,f5,f6,f9,hh11,hh8];rcases lt_or_ge (τ/4) (2) with ht0|ht0;linarith only[bad,f10,f16,f19,f32,f34,f4,f6,f9,hh10,hh11,hh8,ht0];linarith only[bad,f10,f13,f16,f18,f32,f34,f4,f6,f9,hh8,hh9,ht0];linarith only[bad,f10,f15,f16,f18,f2,f30,f34,f4,f6,f9,hh8,hh9]
     ·linarith only[bad,f0,f10,f12,f13,f15,f19,f21,f30,f5,f9,hh1]
     ·linarith only[bad,f0,f10,f12,f13,f15,f19,f21,f30,f5,f9,hh1]
@@ -998,11 +949,10 @@ private theorem rowFour68_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
       ·rcases lt_or_ge (τ/4) (1) with hh6|hh6
        ·linarith only[f32,hh4,hh6]
        ·rcases lt_or_ge (a+y+ρ-2*τ) (-6) with hh7|hh7
-        ·rcases lt_or_ge ((a+y+ρ-2*τ)/2) (-3) with hh8|hh8;rcases lt_or_ge (τ/2) (3) with hh10|hh10;linarith only[f0,f1,f11,f14,f18,f33,f7,hh10,hh8];rcases lt_or_ge (τ/4) (2) with hh11|hh11;linarith only[f11,f32,hh10,hh11];rcases f17 with f17|f17|f17;linarith only[f17,f32,hh11];rcases lt_or_ge (τ/2) (5) with hh13|hh13;linarith only[f11,f17,hh13];rcases lt_or_ge (τ/4) (3) with hh14|hh14;linarith only[f11,f32,hh13,hh14];rcases lt_or_ge (8*a+20*ρ-8*τ) (16) with hh15|hh15;rcases lt_or_ge ((a+y+ρ-2*τ)/2) (-9) with hh16|hh16;rcases lt_or_ge τ (13) with hh17|hh17;linarith only[f0,f1,f14,f18,f33,f7,hh16,hh17];rcases lt_or_ge (τ/2) (7) with hh18|hh18;linarith only[f11,hh17,hh18];rcases lt_or_ge (τ/4) (4) with hh19|hh19;linarith only[f11,f32,hh18,hh19];rcases lt_or_ge (ρ/2) (4) with hh20|hh20;rcases lt_or_ge (ρ/2) (3) with hh21|hh21;linarith only[bad,f0,f10,f12,f14,f16,f19,f21,f32,f4,f9,hh19,hh21];rcases lt_or_ge ρ (7) with hh22|hh22;rcases lt_or_ge (t/2) (1) with hh23|hh23;linarith only[f0,f18,f21,f32,f34,f6,hh19,hh22,hh23];linarith only[bad,f0,f10,f12,f14,f16,f19,f21,f34,f4,f6,f9,hh21,hh23];rcases lt_or_ge (τ/4) (5) with hh23|hh23;linarith only[bad,f0,f10,f13,f16,f19,f32,f5,f7,f9,hh22,hh23];linarith only[bad,f0,f10,f12,f16,f19,f21,f32,f4,f5,f9,hh20,hh23];linarith only[bad,f0,f10,f12,f13,f14,f16,f19,f21,f5,f9,hh20];rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (-4) with hh17|hh17;linarith only[f13,f18,f33,f35,f6,f7,hh16,hh17];rcases lt_or_ge (2*a+5*ρ-2*τ) (4) with hh18|hh18;rcases lt_or_ge t (2) with hh19|hh19;linarith only[f0,f1,f13,f19,f2,f32,f35,f6,hh14,hh17,hh18,hh19];rcases lt_or_ge H (1) with hh20|hh20;linarith only[f19,f2,f21,f6,hh18,hh19,hh20];rcases lt_or_ge (a%2) (1) with hh21|hh21;linarith only[bad,f10,f14,f16,f19,f21,f32,f6,f9,hh14,hh19,hh21];rcases lt_or_ge ((a+y+ρ-2*τ)/2) (-8) with hh22|hh22;rcases lt_or_ge τ (13) with hh23|hh23;rcases lt_or_ge (a/2) (1) with hh24|hh24;linarith only[bad,f10,f14,f16,f19,f3,f32,f4,f6,f9,hh14,hh19,hh24];linarith only[bad,f0,f1,f10,f16,f18,f21,f3,f33,f9,hh21,hh22,hh23,hh24];linarith only[bad,f0,f1,f10,f16,f19,f21,f33,f4,f9,hh16,hh20,hh23];linarith only[bad,f0,f1,f10,f16,f19,f21,f32,f33,f4,f9,hh14,hh20,hh22];linarith only[f2,hh15,hh18];rcases lt_or_ge ((a + y + ρ - 2*τ + t)/4) (-3) with ht0|ht0;linarith only[bad,f10,f13,f16,f18,f32,f35,f4,f6,f9,hh14,hh15,ht0];linarith only[bad,f10,f13,f16,f19,f21,f32,f35,f4,f6,f9,hh14,ht0];linarith only[bad,f10,f13,f14,f17,f19,f21,f32,f5,f9,hh11];linarith only[f33,hh7,hh8]
+        ·rcases lt_or_ge ((a+y+ρ-2*τ)/2) (-3) with hh8|hh8;rcases lt_or_ge (τ/2) (3) with hh10|hh10;linarith only[f0,f1,f11,f14,f18,f33,f7,hh10,hh8];rcases lt_or_ge (τ/4) (2) with hh11|hh11;linarith only[f11,f32,hh10,hh11];rcases f17 with f17|f17|f17;linarith only[f17,f32,hh11];rcases lt_or_ge (τ/2) (5) with hh13|hh13;linarith only[f11,f17,hh13];rcases lt_or_ge (τ/4) (3) with hh14|hh14;linarith only[f11,f32,hh13,hh14];rcases lt_or_ge (8*a+20*ρ-8*τ) (16) with hh15|hh15;rcases lt_or_ge ((a+y+ρ-2*τ)/2) (-9) with hh16|hh16;rcases lt_or_ge τ (13) with hh17|hh17;linarith only[f0,f1,f14,f18,f33,f7,hh16,hh17];rcases lt_or_ge (τ/2) (7) with hh18|hh18;linarith only[f11,hh17,hh18];rcases lt_or_ge (τ/4) (4) with hh19|hh19;linarith only[f11,f32,hh18,hh19];rcases lt_or_ge (ρ/2) (4) with hh20|hh20;rcases lt_or_ge (ρ/2) (3) with hh21|hh21;linarith only[bad,f0,f10,f12,f14,f16,f19,f21,f32,f4,f9,hh19,hh21];rcases lt_or_ge ρ (7) with hh22|hh22;rcases lt_or_ge (t/2) (1) with hh23|hh23;linarith only[f0,f18,f21,f32,f34,f6,hh19,hh22,hh23];linarith only[bad,f0,f10,f12,f14,f16,f19,f21,f34,f4,f6,f9,hh21,hh23];rcases lt_or_ge (τ/4) (5) with hh23|hh23;linarith only[bad,f0,f10,f13,f16,f19,f32,f5,f7,f9,hh22,hh23];linarith only[bad,f0,f10,f12,f16,f19,f21,f32,f4,f5,f9,hh20,hh23];linarith only[bad,f0,f10,f12,f13,f14,f16,f19,f21,f5,f9,hh20];rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (-4) with hh17|hh17;linarith only[f13,f18,f33,f35,f6,f7,hh16,hh17];rcases lt_or_ge (2*a+5*ρ-2*τ) (4) with hh18|hh18;rcases lt_or_ge t (2) with hh19|hh19;linarith only[f0,f1,f13,f19,f2,f32,f35,f6,hh14,hh17,hh18,hh19];rcases lt_or_ge H (1) with hh20|hh20;linarith only[f19,f2,f21,f6,hh18,hh19,hh20];rcases lt_or_ge (a%2) (1) with hh21|hh21;linarith only[bad,f10,f14,f16,f19,f21,f32,f6,f9,hh14,hh19,hh21];rcases lt_or_ge ((a+y+ρ-2*τ)/2) (-8) with hh22|hh22;rcases lt_or_ge τ (13) with hh23|hh23;rcases lt_or_ge (a/2) (1) with hh24|hh24;linarith only[bad,f10,f14,f16,f19,f3,f32,f4,f6,f9,hh14,hh19,hh24];linarith only[bad,f0,f1,f10,f16,f18,f21,f3,f33,f9,hh21,hh22,hh23,hh24];linarith only[bad,f0,f1,f10,f16,f19,f21,f33,f4,f9,hh16,hh20,hh23];linarith only[bad,f0,f1,f10,f16,f19,f21,f32,f33,f4,f9,hh14,hh20,hh22];linarith only[f2,hh15,hh18];rcases lt_or_ge ((a+y + ρ - 2*τ + t)/4) (-3) with ht0|ht0;linarith only[bad,f10,f13,f16,f18,f32,f35,f4,f6,f9,hh14,hh15,ht0];linarith only[bad,f10,f13,f16,f19,f21,f32,f35,f4,f6,f9,hh14,ht0];linarith only[bad,f10,f13,f14,f17,f19,f21,f32,f5,f9,hh11];linarith only[f33,hh7,hh8]
         ·rcases lt_or_ge a (4) with hh8|hh8;rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (0) with hh10|hh10;rcases lt_or_ge t (2) with hh11|hh11;rcases lt_or_ge (t/2) (1) with hh12|hh12;rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (-1) with hh13|hh13;linarith only[f13,f18,f35,f6,f7,hh13,hh7];linarith only[bad,f0,f1,f10,f13,f15,f19,f32,f34,f35,f5,f6,f9,hh12,hh13,hh6];linarith only[f34,hh11,hh12];rcases lt_or_ge a (1) with hh12|hh12;linarith only[bad,f0,f1,f10,f14,f15,f19,f5,f6,f9,hh11,hh12,hh7];rcases lt_or_ge (τ/2) (3) with hh13|hh13;linarith only[f0,f1,f11,f14,f18,f35,hh10,hh11,hh12,hh13];linarith only[bad,f0,f1,f10,f11,f16,f19,f4,f6,f9,hh11,hh13,hh7,hh8];linarith only[bad,f0,f1,f10,f14,f15,f19,f32,f35,f4,f6,f9,hh10,hh6,hh8];rcases lt_or_ge (a/2) (2) with hh9|hh9;linarith only[f3,f4,hh8,hh9];rcases f22 with f22|f22|f22;linarith only[f22,hh4];rcases lt_or_ge (2*a+5*ρ-2*τ) (1) with hh11|hh11;linarith only[f2,f22,hh11];rcases lt_or_ge (ρ/2) (1) with hh12|hh12;rcases lt_or_ge t (4) with hh13|hh13;rcases lt_or_ge (t/2) (2) with hh14|hh14;rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (0) with hh15|hh15;linarith only[f0,f1,f12,f18,f21,f34,f35,f6,hh12,hh14,hh15,hh8];linarith only[bad,f0,f1,f10,f13,f15,f19,f3,f32,f34,f35,f6,f9,hh14,hh15,hh6,hh9];linarith only[f34,hh13,hh14];rcases lt_or_ge (a%2) (1) with hh14|hh14;linarith only[bad,f10,f15,f16,f19,f2,f21,f6,f9,hh11,hh13,hh14];rcases lt_or_ge t (5) with hh15|hh15;rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (1) with hh16|hh16;rcases lt_or_ge (τ/2) (3) with hh17|hh17;linarith only[f0,f1,f11,f18,f21,f3,f35,f6,hh13,hh14,hh16,hh17,hh9];linarith only[bad,f10,f11,f16,f19,f21,f3,f4,f6,f9,hh13,hh17,hh9];linarith only[f33,f35,hh15,hh16,hh3];linarith only[bad,f10,f15,f16,f19,f2,f21,f4,f6,f9,hh11,hh15];linarith only[bad,f0,f1,f10,f12,f13,f16,f19,f3,f9,hh12,hh7,hh8,hh9];linarith only[bad,f10,f15,f16,f19,f21,f22,f3,f9,hh8,hh9]
     ·linarith only[f33,hh2,hh3]
    ·rcases lt_or_ge t (1) with hh3|hh3;linarith only[bad,f0,f1,f10,f13,f14,f15,f21,f5,f6,f9,hh2,hh3];rcases f19 with f19|f19;linarith only[bad,f0,f10,f12,f13,f15,f18,f19,f5,f6,f9,hh1,hh3];rcases lt_or_ge (τ/2) (1) with hh5|hh5;linarith only[bad,f0,f10,f11,f12,f15,f19,f4,f5,f6,f9,hh1,hh3,hh5];rcases lt_or_ge (τ/4) (1) with ht0|ht0;linarith only[f11,f32,hh5,ht0];linarith only[bad,f10,f13,f15,f19,f21,f32,f4,f9,hh2,ht0]
-
 theorem cert0 {h:ℤ} {l:ℕ} (level:h=4) (jl:3≤l∧l≤4):
  Check65 ⟨293363,1781030,-127934,-16585,-1653038,2066311,0⟩ corrected65 h l:=by
  subst h
@@ -1035,7 +985,6 @@ theorem pay0 {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
  linarith only[hm,hu,hy,he,hc,hn,hb,data,infty]
 end ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
 end UnitBetaLocal0Step63
-
 section UnitBetaOutside63
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407ExteriorNative
@@ -1135,14 +1084,11 @@ theorem makeOutside (B:BetaExteriorOrders a H ρ τ y θ γ u)
     (by unfold zz;omega) (by omega) (by omega)
    rw[D.f0 (by omega)]
    exact C.logarithm (D.a (by omega)) neg (Or.inl le_rfl)
-
  ·intro _ hτ ea er eh u
   have y0:=sy (by omega)
   have c:=R (by omega) 6 (by omega) (by decide) (by omega) (by omega)
    (by unfold zz;omega) (by omega) (by omega)
   rw[show zz a ρ τ y= -4 by unfold zz;omega,show tt θ τ y=4 by omega] at c
-  -- If both derivatives vanish, differentiating the order-six contact
-  -- forces the derivative of V to vanish at this place.
   have cap:D.j≤2:=(hl (by omega)).symm.le.trans u
   have hjl:=hl (by omega)
   interval_cases hj:D.j
@@ -1186,7 +1132,6 @@ theorem makeOutside (B:BetaExteriorOrders a H ρ τ y θ γ u)
 end Jet60
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 end UnitBetaOutside63
-
 section UnitBetaMake60
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407ExteriorNative
@@ -1316,7 +1261,6 @@ theorem makeNode (B:BetaNodeOrders k a H ρ τ y θ γ u) (hk:k≤3)
   rcases shape with ⟨e,_⟩|⟨e,_⟩
   ·exact Or.inr ⟨e,g4 e (by omega) (by omega) (by omega) hz⟩
   exact False.elim (prim e (by omega) (by omega) hz)
-
  ·intro _ eτ ea er eh le
   have y1:=hy (by omega)
   have u:=R (by omega) 0 (by unfold tt;omega) le_rfl (by omega) (by omega)
@@ -1337,7 +1281,6 @@ theorem makeNode (B:BetaNodeOrders k a H ρ τ y θ γ u) (hk:k≤3)
   have d:=u.parity.1 (by unfold zz;omega)
   unfold zz at d
   omega
-
  ·intro le big
   rw[hl le]
   have hb:=B.middle_lower
@@ -1349,7 +1292,6 @@ theorem makeNode (B:BetaNodeOrders k a H ρ τ y θ γ u) (hk:k≤3)
 end Jet60
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 end UnitBetaMake60
-
 section UnitBetaTwo60
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407ExteriorNative
@@ -1397,7 +1339,7 @@ private theorem double (f:K[X]) (x:K) (h:2≤f.rootMultiplicity x):
   have t:=rootMultiplicity_sub_one_le_derivative_rootMultiplicity_of_ne_zero f x n
   omega)
 theorem k2top (i:I) (two:D.k i=2)
- (prim:D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+ (prim:D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0∨
   D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
  (ha:2≤(D.gj 2).rootMultiplicity (BinaryIRSProfile.domain i))
  (hb:2≤(D.gj 1).rootMultiplicity (BinaryIRSProfile.domain i))

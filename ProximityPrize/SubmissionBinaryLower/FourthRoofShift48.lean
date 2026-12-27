@@ -40,7 +40,7 @@ theorem native_shifted_degree_max48 {D:KerD45Data} (S:KerD45Syzygy D) (ix:ℕ)
  dsimp only
  rw[de]
  have nn:(wY:ℤ)=1048575:=by decide
- have hp:spatialDegree p≤ r.natDegree ∨
+ have hp:spatialDegree p≤ r.natDegree∨
    spatialDegree p≤ q.natDegree+2*spatialDegree v:=by
   by_cases vn:v=0
   ·left

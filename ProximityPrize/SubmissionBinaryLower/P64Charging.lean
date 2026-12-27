@@ -12,14 +12,15 @@ import Mathlib.Tactic
 import CompPoly.ToMathlib.Polynomial.BivariateMultiplicity
 set_option linter.all false
 set_option Elab.async false
+noncomputable section
 section
 namespace ProximityPrize.SubmissionBinaryLower
 namespace BCHKSSubstitutionVanish
-noncomputable def specializeZ {F:Type*} [Field F]
+def specializeZ {F:Type*} [Field F]
   (Q:Polynomial (Polynomial (Polynomial F))) (z:F):
   Polynomial (Polynomial F):=
  Polynomial.map (Polynomial.mapRingHom (Polynomial.evalRingHom z)) Q
-noncomputable def triEval {F:Type*} [Field F]
+def triEval {F:Type*} [Field F]
   (Q:Polynomial (Polynomial (Polynomial F))) (z:F) (P:Polynomial F):
   Polynomial F:=Polynomial.eval P (specializeZ Q z)
 lemma map_comp_X_add_C {F:Type*} [Field F]
@@ -93,7 +94,7 @@ lemma X_pow_dvd_mul_pow_of_total_coeff_zero {F:Type*} [Field F]
   have hUb:Polynomial.X^b∣U^b:=pow_dvd_pow_of_dvd hU b
   rcases hA with ⟨A',hA'⟩
   rcases hUb with ⟨U',hU'⟩
-  refine ⟨A'*U', ?_⟩
+  refine ⟨A'*U',?_⟩
   rw[hA',hU']
   ring_nf
   rw[← pow_add]
@@ -199,12 +200,12 @@ namespace P64LineOrder
 open Polynomial
 section Homog
 variable {K:Type*} [CommRing K]
-noncomputable def homogX:K[X] →+* Polynomial (Polynomial (Polynomial K)):=
+def homogX:K[X] →+* Polynomial (Polynomial (Polynomial K)):=
  Polynomial.eval₂RingHom (R:=K) (S:=Polynomial (Polynomial (Polynomial K)))
   ((Polynomial.C:Polynomial (Polynomial K) →+* Polynomial (Polynomial (Polynomial K))).comp
    ((Polynomial.C:Polynomial K →+* Polynomial (Polynomial K)).comp Polynomial.C))
   (Polynomial.C (Polynomial.C Polynomial.X)*Polynomial.X)
-noncomputable def homog:Polynomial (Polynomial K) →+* Polynomial (Polynomial (Polynomial K)):=
+def homog:Polynomial (Polynomial K) →+* Polynomial (Polynomial (Polynomial K)):=
  Polynomial.eval₂RingHom (R:=Polynomial K) (S:=Polynomial (Polynomial (Polynomial K)))
   homogX (Polynomial.C Polynomial.X*Polynomial.X)
 lemma homogX_monomial (a:ℕ) (c:K):
@@ -251,7 +252,7 @@ lemma homog_eq_zero_iff (S:Polynomial (Polynomial K)):homog S=0↔S=0:=by
   simpa using this.symm
  ·rintro rfl
   simp
-noncomputable def tord (S:Polynomial (Polynomial K)):ℕ:=(homog S).natTrailingDegree
+def tord (S:Polynomial (Polynomial K)):ℕ:=(homog S).natTrailingDegree
 lemma le_tord_iff {S:Polynomial (Polynomial K)} (hS:S≠0) {r:ℕ}:
   r≤tord S↔∀ a b,a+b < r→(S.coeff b).coeff a=0:=by
  constructor
@@ -277,7 +278,7 @@ lemma tord_mul [IsDomain K] {S S':Polynomial (Polynomial K)} (hS:S≠0) (hS':S'�
 end Homog
 section Line
 variable {F:Type*} [Field F]
-noncomputable def lineShift (G:Polynomial (Polynomial (Polynomial F))) (x:F) (y:F[X]):
+def lineShift (G:Polynomial (Polynomial (Polynomial F))) (x:F) (y:F[X]):
   Polynomial (Polynomial (Polynomial F)):=
  Polynomial.Bivariate.shift G (Polynomial.C x) y
 lemma lineShift_mul (G H:Polynomial (Polynomial (Polynomial F))) (x:F) (y:F[X]):
@@ -299,7 +300,7 @@ lemma lineShift_derivative (G:Polynomial (Polynomial (Polynomial F))) (x:F) (y:F
  simp[lineShift,Polynomial.Bivariate.shift,derivative_map,derivative_comp]
 def OrdGE (G:Polynomial (Polynomial (Polynomial F))) (x:F) (y:F[X]) (r:ℕ):Prop:=
  ∀ a b,a+b < r→((lineShift G x y).coeff b).coeff a=0
-noncomputable def lineOrd (G:Polynomial (Polynomial (Polynomial F))) (x:F) (y:F[X]):ℕ:=
+def lineOrd (G:Polynomial (Polynomial (Polynomial F))) (x:F) (y:F[X]):ℕ:=
  tord (lineShift G x y)
 lemma ordGE_iff {G:Polynomial (Polynomial (Polynomial F))} (hG:G≠0) (x:F) (y:F[X])
   (r:ℕ):OrdGE G x y r↔r≤lineOrd G x y:=
@@ -353,7 +354,7 @@ theorem ordGE_derivative (G:Polynomial (Polynomial (Polynomial F))) (x:F) (y:F[X
  have hc:((b:Polynomial (Polynomial F))+1)=Polynomial.C ((b:Polynomial F)+1):=by
   simp
  rw[hc,coeff_mul_C,h a (b+1) (by omega),zero_mul]
-noncomputable def evalXAt (G:Polynomial (Polynomial (Polynomial F))) (x:F):
+def evalXAt (G:Polynomial (Polynomial (Polynomial F))) (x:F):
   Polynomial (Polynomial F):=
  G.map (Polynomial.evalRingHom (Polynomial.C x))
 lemma lineShift_coeff_zero (G:Polynomial (Polynomial (Polynomial F))) (x:F) (y:F[X])
@@ -416,7 +417,7 @@ namespace P64Caps
 open Polynomial
 namespace Weighted
 variable {A:Type*} [CommSemiring A]
-noncomputable def weightedSupportDegree (p:Polynomial (Polynomial A)) (k:Nat):Nat:=
+def weightedSupportDegree (p:Polynomial (Polynomial A)) (k:Nat):Nat:=
  p.support.sup fun j=> (p.coeff j).natDegree+k*j
 theorem coeffWeight_le_of_ne (p:Polynomial (Polynomial A)) (k j:Nat)
   (hj:p.coeff j≠0):
@@ -477,7 +478,7 @@ theorem weightedSupportDegree_mul_le [IsDomain A]
 theorem exists_max_index_weighted (p:Polynomial (Polynomial A)) (k:Nat)
   (hp:p≠0):
   ∃ m∈p.support,
-   (p.coeff m).natDegree+k*m=weightedSupportDegree p k ∧
+   (p.coeff m).natDegree+k*m=weightedSupportDegree p k∧
    ∀ n,m<n →
     (p.coeff n).natDegree+k*n<weightedSupportDegree p k∨p.coeff n=0:=by
  classical
@@ -487,12 +488,12 @@ theorem exists_max_index_weighted (p:Polynomial (Polynomial A)) (k:Nat)
   have hsupp:p.support.Nonempty:=(Polynomial.support_nonempty).2 hp
   obtain ⟨m,hm,hsup⟩:=Finset.exists_mem_eq_sup (s:=p.support) hsupp
    (fun n=> (p.coeff n).natDegree+k*n)
-  refine ⟨m,Finset.mem_filter.mpr ⟨hm, ?_⟩⟩
+  refine ⟨m,Finset.mem_filter.mpr ⟨hm,?_⟩⟩
   unfold weightedSupportDegree
   exact hsup.symm
  let mm:=s.max' hs
  have hmm:mm∈s:=Finset.max'_mem s hs
- refine ⟨mm,(Finset.mem_filter.mp hmm).1,(Finset.mem_filter.mp hmm).2, ?_⟩
+ refine ⟨mm,(Finset.mem_filter.mp hmm).1,(Finset.mem_filter.mp hmm).2,?_⟩
  intro n hmn
  by_cases hn0:p.coeff n=0
  ·exact Or.inr hn0
@@ -668,7 +669,7 @@ theorem degreeX_sum_eq_of_unique {α:Type*} [DecidableEq α] {s:Finset α}
    ·right;simp[hz]
  apply le_antisymm hle
   ((by rw[← hcoeff];exact Polynomial.Bivariate.coeff_natDegree_le_degreeX _ r))
-noncomputable def yzSupportDegree (p:Polynomial (Polynomial (Polynomial F))) (k:Nat):Nat:=
+def yzSupportDegree (p:Polynomial (Polynomial (Polynomial F))) (k:Nat):Nat:=
  p.support.sup fun j=> Polynomial.Bivariate.degreeX (p.coeff j)+k*j
 theorem coeffWeight_le_of_ne (p:Polynomial (Polynomial (Polynomial F))) (k j:Nat)
   (hj:p.coeff j≠0):
@@ -733,7 +734,7 @@ theorem yzSupportDegree_mul_le [IsDomain F]
 theorem exists_max_index_yz (p:Polynomial (Polynomial (Polynomial F))) (k:Nat)
   (hp:p≠0):
   ∃ m∈p.support,
-   Polynomial.Bivariate.degreeX (p.coeff m)+k*m=yzSupportDegree p k ∧
+   Polynomial.Bivariate.degreeX (p.coeff m)+k*m=yzSupportDegree p k∧
    ∀ n,m<n →
     Polynomial.Bivariate.degreeX (p.coeff n)+k*n<yzSupportDegree p k∨p.coeff n=0:=by
  classical
@@ -743,12 +744,12 @@ theorem exists_max_index_yz (p:Polynomial (Polynomial (Polynomial F))) (k:Nat)
   have hsupp:p.support.Nonempty:=(Polynomial.support_nonempty).2 hp
   obtain ⟨m,hm,hsup⟩:=Finset.exists_mem_eq_sup (s:=p.support) hsupp
    (fun n=> Polynomial.Bivariate.degreeX (p.coeff n)+k*n)
-  refine ⟨m,Finset.mem_filter.mpr ⟨hm, ?_⟩⟩
+  refine ⟨m,Finset.mem_filter.mpr ⟨hm,?_⟩⟩
   unfold yzSupportDegree
   exact hsup.symm
  let mm:=s.max' hs
  have hmm:mm∈s:=Finset.max'_mem s hs
- refine ⟨mm,(Finset.mem_filter.mp hmm).1,(Finset.mem_filter.mp hmm).2, ?_⟩
+ refine ⟨mm,(Finset.mem_filter.mp hmm).1,(Finset.mem_filter.mp hmm).2,?_⟩
  intro n hmn
  by_cases hn0:p.coeff n=0
  ·exact Or.inr hn0
@@ -857,7 +858,7 @@ end P64Caps
 namespace P64Cofactor
 open Polynomial P64LineOrder BCHKSSubstitutionVanish
 variable {F ι:Type*} [Field F]
-noncomputable def triEvalHom (z:F) (P:F[X]):
+def triEvalHom (z:F) (P:F[X]):
   Polynomial (Polynomial (Polynomial F)) →+* F[X]:=
  (Polynomial.evalRingHom P).comp
   (Polynomial.mapRingHom (Polynomial.mapRingHom (Polynomial.evalRingHom z)))
@@ -938,13 +939,13 @@ variable {F:Type*} [Field F] [DecidableEq F] [NormalizationMonoid F]
 local notation "Tri" => Polynomial (Polynomial (Polynomial F))
 noncomputable abbrev factors (Q:Tri):Finset Tri:=
  (UniqueFactorizationMonoid.normalizedFactors (α:=Tri) Q).toFinset
-noncomputable def caseY0 (Q:Tri) (S:Finset F):Finset F:=
+def caseY0 (Q:Tri) (S:Finset F):Finset F:=
  S.filter fun z=> specializeZ Q z=0
-noncomputable def casePair (Q:Tri) (S:Finset F) (P:F→F[X]):Finset F:=
- S.filter fun z=> specializeZ Q z≠0 ∧
+def casePair (Q:Tri) (S:Finset F) (P:F→F[X]):Finset F:=
+ S.filter fun z=> specializeZ Q z≠0∧
   ∃ R∈factors Q,∃ R'∈factors Q,R≠R'∧triEval R z (P z)=0∧triEval R' z (P z)=0
-noncomputable def caseSingle (Q:Tri) (S:Finset F) (P:F→F[X]) (R:Tri):Finset F:=
- S.filter fun z=> specializeZ Q z≠0∧triEval R z (P z)=0 ∧
+def caseSingle (Q:Tri) (S:Finset F) (P:F→F[X]) (R:Tri):Finset F:=
+ S.filter fun z=> specializeZ Q z≠0∧triEval R z (P z)=0∧
   ∀ R'∈factors Q,triEval R' z (P z)=0→R'=R
 theorem subset_cover (Q:Tri) (hQ:Q≠0) (S:Finset F) (P:F→F[X])
   (hbad: ∀ z∈S,triEval Q z (P z)=0):
@@ -963,7 +964,7 @@ theorem subset_cover (Q:Tri) (hQ:Q≠0) (S:Finset F) (P:F→F[X])
  ·push Not at hpair
   apply Finset.mem_union_right
   rw[Finset.mem_biUnion]
-  refine ⟨R,Multiset.mem_toFinset.mpr hR, ?_⟩
+  refine ⟨R,Multiset.mem_toFinset.mpr hR,?_⟩
   simp only[caseSingle,Finset.mem_filter]
   refine ⟨hz,hY0,hR0,fun R' hR' h0=> ?_⟩
   by_contra hne
@@ -983,12 +984,12 @@ theorem card_le_cover (Q:Tri) (hQ:Q≠0) (S:Finset F) (P:F→F[X])
     gcongr
     ·exact Finset.card_union_le _ _
     ·exact Finset.card_biUnion_le
-noncomputable def specializeZHom (z:F):Tri →+* Polynomial (Polynomial F):=
+def specializeZHom (z:F):Tri →+* Polynomial (Polynomial F):=
  Polynomial.mapRingHom (Polynomial.mapRingHom (Polynomial.evalRingHom z))
 omit [DecidableEq F] [NormalizationMonoid F] in
 lemma specializeZHom_apply (z:F) (G:Tri):specializeZHom z G=specializeZ G z:=rfl
 theorem caseSingle_eq_empty_of_natDegree_eq_zero (Q:Tri) (S:Finset F) (P:F→F[X])
-  (R:Tri) (hR:R∈factors Q) (h0:R.natDegree=0):caseSingle Q S P R = ∅ :=by
+  (R:Tri) (hR:R∈factors Q) (h0:R.natDegree=0):caseSingle Q S P R = ∅:=by
  classical
  apply Finset.eq_empty_of_forall_notMem
  intro z hz

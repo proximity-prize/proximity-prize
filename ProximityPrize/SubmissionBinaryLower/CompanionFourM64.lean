@@ -1,5 +1,4 @@
 import ProximityPrize.SubmissionBinaryLower.ThirdBatch68
-
 import ProximityPrize.SubmissionBinaryLower.TableFirst67
 import ProximityPrize.SubmissionBinaryLower.GroupOfBinary6410CertsT3Part2
 import ProximityPrize.SubmissionBinaryLower.Binary6410CertsT1T2
@@ -31,7 +30,6 @@ def checkT3Run (d2 dg d1:ℕ) (run:List T3Cert):Bool:=
  if checkLiveCover (fun c=> (c.cLoNum,c.cLoDen)) (fun c=> (c.cHiNum,c.cHiDen)) (m0*wY-2) wY 1979 100 noDs then true
  else
   (t3ExpectedDStars m0).all fun ds=>
-   -- The ordinary rows also cover (8,6,10,11) from its first endpoint.
    let runDs:=run.filter fun c=>
     c.hasDStar && c.dStar == ds &&
     (c.mode == 0 || c.mode == 1 || (d2 == 8 && dg == 8 && d1 == 10 && ds == 11 && c.mode == 3))
@@ -45,7 +43,7 @@ theorem t3Sync_ok:checkT3Sync t3ExpectedTriples certsT3All=true:=by decide +kern
 lemma checkT3Sync_mem: ∀ (ts:List (ℕ × ℕ × ℕ)) (rem:List T3Cert),
   checkT3Sync ts rem=true →
   ∀ t∈ts,∃ run:List T3Cert,
-   (∀ c∈run,c∈rem∧c.d2=t.1∧c.dg=t.2.1∧c.d1=t.2.2) ∧
+   (∀ c∈run,c∈rem∧c.d2=t.1∧c.dg=t.2.1∧c.d1=t.2.2)∧
    checkT3Run t.1 t.2.1 t.2.2 run=true:=by
  intro ts
  induction ts with
@@ -57,7 +55,7 @@ lemma checkT3Sync_mem: ∀ (ts:List (ℕ × ℕ × ℕ)) (rem:List T3Cert),
    simp only[Bool.and_eq_true] at hchk
    have hsp:=splitLeading_spec (fun c:T3Cert=> c.d2 == d2 && c.dg == dg && c.d1 == d1) rem
    rcases List.mem_cons.mp ht with rfl | htas
-   ·refine ⟨(splitLeading (fun c=> c.d2 == d2 && c.dg == dg && c.d1 == d1) rem).1, ?_,hchk.1⟩
+   ·refine ⟨(splitLeading (fun c=> c.d2 == d2 && c.dg == dg && c.d1 == d1) rem).1,?_,hchk.1⟩
     intro c hc
     have ⟨hmem,hpred⟩:=hsp.1 c hc
     simp only[Bool.and_eq_true,beq_iff_eq] at hpred
@@ -71,20 +69,20 @@ theorem exists_t3Cert (d2 dg d1 dStar:ℕ)
   (hdStar:dStar=max (d2+2) (d1+1)∨(max (d2+2) (d1+1)<dStar∧dStar≤24∧dStar % 2=0))
   (cVal:ℚ)
   (hlo:((dStar*wY-2:ℕ):ℚ)/(wY:ℚ)≤ cVal) (hhi:cVal≤ cMax):
-  (∃ c∈certsT3All,c.d2=d2∧c.dg=dg∧c.d1=d1∧checkT3Entry c=true ∧
-   ((c.hasDStar=false∧c.mode=0) ∨
-    (c.hasDStar=true∧c.dStar=dStar ∧
-    (c.mode=0∨c.mode=1∨(d2=8∧dg=8∧d1=10∧dStar=11∧c.mode=3)))) ∧
+  (∃ c∈certsT3All,c.d2=d2∧c.dg=dg∧c.d1=d1∧checkT3Entry c=true∧
+   ((c.hasDStar=false∧c.mode=0)∨
+    (c.hasDStar=true∧c.dStar=dStar∧
+    (c.mode=0∨c.mode=1∨(d2=8∧dg=8∧d1=10∧dStar=11∧c.mode=3))))∧
    (c.cLoNum:ℚ)/(c.cLoDen:ℚ)≤ cVal∧cVal≤(c.cHiNum:ℚ)/(c.cHiDen:ℚ)):=by
  have hmem_t:(d2,dg,d1)∈t3ExpectedTriples:=by
   unfold t3ExpectedTriples
   rw[List.mem_flatMap]
-  refine ⟨d2,List.mem_map.mpr ⟨d2/2-1,List.mem_range.mpr (by omega),by omega⟩, ?_⟩
+  refine ⟨d2,List.mem_map.mpr ⟨d2/2-1,List.mem_range.mpr (by omega),by omega⟩,?_⟩
   rw[List.mem_flatMap]
   refine ⟨dg,List.mem_filter.mpr ⟨List.mem_map.mpr ⟨dg/2-1,List.mem_range.mpr (by omega),by omega⟩,
-   by simp;omega⟩, ?_⟩
+   by simp;omega⟩,?_⟩
   rw[List.mem_map]
-  refine ⟨d1,List.mem_filter.mpr ⟨List.mem_range.mpr (by omega), ?_⟩,rfl⟩
+  refine ⟨d1,List.mem_filter.mpr ⟨List.mem_range.mpr (by omega),?_⟩,rfl⟩
   simp only[Bool.and_eq_true,Bool.or_eq_true,decide_eq_true_eq,beq_iff_eq]
   exact ⟨hd1_lo,hd1_par⟩
  obtain ⟨run,hrun_m,hrun_ok⟩:=checkT3Sync_mem t3ExpectedTriples certsT3All t3Sync_ok (d2,dg,d1) hmem_t
@@ -119,7 +117,7 @@ theorem exists_t3Cert (d2 dg d1 dStar:ℕ)
   have ⟨hc_run,hc_p⟩:=List.mem_filter.mp hc_f
   simp only[Bool.and_eq_true,Bool.or_eq_true,beq_iff_eq] at hc_p
   have ⟨hc_all,h1,h2,h3⟩:=hrun_m c hc_run
-  refine ⟨c,hc_all,h1,h2,h3,certsT3All_ok c hc_all,Or.inr ⟨hc_p.1.1,hc_p.1.2, ?_⟩,hclo,hchi⟩
+  refine ⟨c,hc_all,h1,h2,h3,certsT3All_ok c hc_all,Or.inr ⟨hc_p.1.1,hc_p.1.2,?_⟩,hclo,hchi⟩
   rcases hc_p.2 with (hm0 | hm1) | ⟨⟨⟨⟨rfl,rfl⟩,rfl⟩,rfl⟩,hm3⟩
   ·exact Or.inl hm0
   ·exact Or.inr (Or.inl hm1)

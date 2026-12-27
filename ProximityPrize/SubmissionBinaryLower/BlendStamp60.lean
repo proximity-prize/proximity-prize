@@ -14,8 +14,6 @@ variable {g:Curve L} {m:Measure L} {B:ℕ}
 namespace Curve.Sect
 open Forest
 variable (s:g.Sect B)
-/-- After a double value the increments along the same section are all at most two.
-This keeps three units of the distance past the first level available. -/
 theorem weightedDouble63 (two:s.m 0=2) (k n:ℕ) (z:ℝ):
   s.wfee51 k n z≤5*s.fee n z+2*max 0 (min (n:ℝ) z-k):=by
  induction n with
@@ -53,7 +51,6 @@ theorem weightedDouble63 (two:s.m 0=2) (k n:ℕ) (z:ℝ):
 end Curve.Sect
 namespace Curve.Forest
 variable (p:Forest g B) (f:Factors g m) (s:g.Sect B)
-/-- Repetition at the first slope forces equality at the value layer. -/
 theorem doubleMass63 [Infinite L] (two:s.m 0=2) (slope:2≤s.m 1):
   2≤∑i,frac 1 (m.dist s.P (f.θ i)):=by
  have eq:f.gap s 1=0:=by
@@ -121,7 +118,6 @@ end Curve.Forest
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
 end
 end EarlierProof
-
 set_option maxHeartbeats 1120000
 set_option maxRecDepth 6800
 noncomputable section
@@ -169,7 +165,7 @@ theorem rowSquare60 {A:Type} (S:Finset A) (r:I→ I→ Prop) [DecidableRel r]
     (fun j hj k hk aj ak y hy=>e j (ss.1 hj) k (ss.1 hk) aj ak y (Finset.mem_of_mem_erase hy))
   have v:(∑j∈set0.filter (r i),c j*a j)=row r c i*a i:=by
    have p:set0.filter (r i)=Finset.univ.filter (r i):=by
-    ext j; simp only[Finset.mem_filter,Finset.mem_univ,true_and]
+    ext j;simp only[Finset.mem_filter,Finset.mem_univ,true_and]
     exact ⟨fun l=>l.2,fun l=>⟨cl i hi j l,l⟩⟩
    rw[p,row,←Finset.sum_filter,Finset.sum_mul]
    exact Finset.sum_congr rfl fun j hj=>by rw[w _ (Finset.mem_filter.mp hj).2]
@@ -360,16 +356,12 @@ end
 section
 open Curve.Forest
 variable {off:Bool} (w:Stands g B true 2 off)
-
-/-- At a double point split the two units between the value and the slope. -/
 def doublePrize (j:ℕ) (s:g.Sect B):ℕ:=
  2*s.m j+(if j≤1∧s.P.eval 0=0 then 1 else 0)
 def doublePrice:ℕ:=∑j∈Finset.range B,∑s∈w.all j,(doublePrize j s)^2
-
 theorem doubleSame {j:ℕ} {s t:g.Sect B} (e:s.key j=t.key j):
  doublePrize j s=doublePrize j t:=by
  rw[doublePrize,doublePrize,s.same_m t e,Stands.firstKey e]
-
 include w in
 theorem doubleWon (s:g.Sect B):
  (∑j∈Finset.range B,doublePrize j s)=2*s.r+(if s.P.eval 0=0 then 2 else 0):=by
@@ -380,7 +372,7 @@ theorem doubleWon (s:g.Sect B):
  simp only[doublePrize,Finset.sum_add_distrib,←Finset.mul_sum,total,s.full]
  by_cases fit:s.P.eval 0=0
  ·have step:2≤B:=by
-   have:= (w.u.2.2.2 rfl).1.first s fit
+   have:=(w.u.2.2.2 rfl).1.first s fit
    have:=s.step 0
    have:=s.leR (0+1)
    have:=s.rc
@@ -390,7 +382,6 @@ theorem doubleWon (s:g.Sect B):
   simp_rw[h,Finset.sum_add_distrib]
   simp [Finset.sum_ite_eq',fit,show 0<B by omega,show 1<B by omega]
  simp[fit]
-
 theorem doubleSquare (j:ℕ):
  (∑s∈w.all j,(doublePrize j s)^2) =
  4*(∑s∈w.p.S j,(s.m j)^2)+
@@ -404,8 +395,7 @@ theorem doubleSquare (j:ℕ):
   rw[Stands.all,Finset.sum_union (w.disj j),Finset.sum_eq_zero
    (s:=w.added j) (f:=fun s=>(s.m j)^2) (fun s h=>by rw[(w.zero j s h).1];decide),add_zero]
  rw[e]
-def secondSlack:ℕ:=if 1<B ∧ 0<(∑s∈w.p.S 1,(s.m 1)^2) then (if ∃u∈w.hitSet 1,2≤u.m 1 then 2 else 1) else 0
-
+def secondSlack:ℕ:=if 1<B∧0<(∑s∈w.p.S 1,(s.m 1)^2) then (if ∃u∈w.hitSet 1,2≤u.m 1 then 2 else 1) else 0
 theorem doubleSurcharge (j:ℕ) (hj:j∈Finset.range B):
  (∑s∈w.hitSet j,if j≤1 then 4*s.m j+1 else 0)≤
     (if j=0 then 9 else 0)+(if j=1 then 3+4*secondSlack w else 0):=by
@@ -452,7 +442,6 @@ theorem doubleSurcharge (j:ℕ) (hj:j∈Finset.range B):
    omega
   simp [Finset.not_nonempty_iff_eq_empty.mp s]
  simp [not_le.mpr k]
-
 theorem doubleCost [Infinite L] {m:Measure L} (F:Factors g m):
  doublePrice w≤4*(resultant g.f g.h 5 4).rootMultiplicity 0+12:=by
  let R:=(resultant g.f g.h 5 4).rootMultiplicity 0
@@ -622,7 +611,6 @@ end Blend
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end
 end UnitBlendLink60
-
 section UnitBlendStamp60
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
@@ -695,9 +683,9 @@ theorem mark60 (j:I) (ord:OrdinaryOrder (sh D j) 4):markFour51 D j:=by
 theorem stamp60 (ct:ChartNative47 D) (S:KerD45Syzygy D) (k:∀i,D.k i≤3) (v:L)
   (g:Curve L) (an:g.a≠0) (hp:g.Prim) (rn:resultant g.f g.h 5 4≠0)
   (gf:Near47 g.f (shiftBi v (centre60 D v) (f D))) (gh:Near47 g.h (shiftBi v (centre60 D v) (h D))):
-  ∃(grid:Bool) (n:ℕ) (o:Bool),Scene.inputs g grid n o ∧
-     feeAt60 D v=fee0 grid n∧allowance grid n≤capAt60 D v ∧
-     (feeAt60 D v=0∨feeAt60 D v=2∨feeAt60 D v=4∧X∣tr60 v (D.gj 1)) ∧
+  ∃(grid:Bool) (n:ℕ) (o:Bool),Scene.inputs g grid n o∧
+     feeAt60 D v=fee0 grid n∧allowance grid n≤capAt60 D v∧
+     (feeAt60 D v=0∨feeAt60 D v=2∨feeAt60 D v=4∧X∣tr60 v (D.gj 1))∧
      (0<feeAt60 D v→grid=true∧feeAt60 D v≤n+1):=by
  by_cases e:∃i:I,x i=v
  ·obtain ⟨i,rfl⟩:=e

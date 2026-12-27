@@ -20,13 +20,10 @@ local notation "ext" => extend (algebraMap K L)
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]} {R T:E}
 variable {A:NativeAlphaData s p q R T}
 variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
-
 local notation "∂" => rationalDerivative
 noncomputable def crossPart72 (A:NativeAlphaData s p q R T)
- (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q) : EL :=
+ (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q) : EL:=
  ext (planeMap A.layer.den/A.terminalCross B)
-
-
 private theorem flatDen72 (data:A.TerminalData B r) (x:L)
  {kind:TerminalSiteKind} {m:ℤ} (pr:TerminalPointRows kind (data.pointNumbers x m)) :
  let n:=data.pointNumbers x m
@@ -64,16 +61,14 @@ private theorem flatDen72 (data:A.TerminalData B r) (x:L)
    simp only[eval_add,eval_mul,eval_one,gm,en,mul_zero,add_zero] at H
    exact zero_ne_one H
   rw[rootMultiplicity_eq_zero dm,Nat.cast_zero]
-
 private theorem flatTri72 (x:L) {b a h:EL} (bn:b≠0) (an:a≠0) (hn:h≠0) (hs:h=a+b) :
-  ((ord x h=ord x a ∧ ord x h≤ord x b) ∨ (ord x b=ord x h ∧ ord x h≤ord x a) ∨
-    (ord x b=ord x a ∧ ord x a≤ord x h)):=by
+  ((ord x h=ord x a∧ord x h≤ord x b)∨(ord x b=ord x h∧ord x h≤ord x a)∨
+    (ord x b=ord x a∧ord x a≤ord x h)):=by
  subst h
  rcases lt_trichotomy (ord x a) (ord x b) with l|eq|r
  · left;rw[(ord_add_of_lt x an bn l).2];exact ⟨rfl,l.le⟩
  · right;right;exact ⟨eq.symm,by simpa only [eq,min_self] using min_le_ord_add x an bn hn⟩
  · right;left;rw[add_comm,(ord_add_of_lt x bn an r).2];exact ⟨rfl,r.le⟩
-
 theorem flatRatio72 (data:A.TerminalData B r) (x:L) (J e:K[X])
  (gPow:A.secondG B=J^(2^5)) (dPow:B.den=e^(2^5))
  {f:EL} (df:∂ f≠0) (hf:rho data=f^((2:ℕ)^0))
@@ -88,9 +83,8 @@ theorem flatRatio72 (data:A.TerminalData B r) (x:L) (J e:K[X])
  let w:=g-n.firstDirection
  let u:=ord x f
  let l:=ord x (∂ f/f)
- (∂ (crossPart72 A B)=0 → z+a+2*g-w-t-n.finalSource-1≤l+u) ∧
+ (∂ (crossPart72 A B)=0 → z+a+2*g-w-t-n.finalSource-1≤l+u)∧
  (∂ (crossPart72 A B)≠0 → FlatCuts72 i t n.finalSource w g a z u l (ord x (∂ (crossPart72 A B)))):=by
-
  intro n i g z a t w u l
  let h:=ext (rhoErrorA data)
  let b:=crossPart72 A B

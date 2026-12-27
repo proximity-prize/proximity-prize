@@ -27,7 +27,7 @@ theorem exists_source_with_multipliers {K I J B:Type*} [Field K] [Fintype I] [Fi
  let u (i:I):=w (.inl i)
  let v (b:B):=w (.inr b)
  have e:source u=multipliers v:=sub_eq_zero.mp eq
- refine ⟨u,?_ ,v,e⟩
+ refine ⟨u,?_,v,e⟩
  intro zero
  have ze:v=0:=injective (by rw[←e,zero,map_zero,map_zero])
  apply hn
@@ -226,7 +226,7 @@ noncomputable def leading {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q) (i:I)
  (evalXAt (f.F.coeff 0) (BinaryIRSProfile.domain i)).leadingCoeff
 private theorem lower {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q) (i:I) (j:ℕ)
   (small:j<2*f.k i-1):
-  (ordinateHom (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) (f.F.coeff 0)).coeff j=0 ∧
+  (ordinateHom (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) (f.F.coeff 0)).coeff j=0∧
    (ordinateHom (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) (f.F.coeff 1)).coeff j=0:=by
  let x:=BinaryIRSProfile.domain i
  let y:=linePow u₀ u₁ q i
@@ -308,7 +308,7 @@ private theorem root_shift {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q) (i:I
  simpa only [map_taylor,Polynomial.coe_evalRingHom,taylor_eval_sub] using h
 theorem tail_data {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q) (i:I)
   (exception:exceptional f i):
-  ∃ T:Polynomial K[X],T.natDegree≤5-(2*f.k i-1)∧T.leadingCoeff=leading f i ∧
+  ∃ T:Polynomial K[X],T.natDegree≤5-(2*f.k i-1)∧T.leadingCoeff=leading f i∧
    ordinateHom (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) (f.F.coeff 0)
     =X^(2*f.k i-1)*T:=by
  let x:=BinaryIRSProfile.domain i
@@ -363,12 +363,12 @@ theorem tail_seed_cap {u₀ u₁:I→ K} {q H:ℕ} (f:Model u₀ u₁ q) (i:I)
  omega
 theorem ordinate_alternative {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q) (i:I)
   (exception:exceptional f i):
-  ∃ T:Polynomial K[X],T.natDegree≤5-(2*f.k i-1)∧T.leadingCoeff=leading f i ∧
-   ordinateHom (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) (f.F.coeff 0)=X^(2*f.k i-1)*T ∧
+  ∃ T:Polynomial K[X],T.natDegree≤5-(2*f.k i-1)∧T.leadingCoeff=leading f i∧
+   ordinateHom (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) (f.F.coeff 0)=X^(2*f.k i-1)*T∧
    ∀ z:K,(leading f i).eval z≠0 →
-    (T.map (evalRingHom z))≠0 ∧
+    (T.map (evalRingHom z))≠0∧
     ∀ P:K[X],evalContact (evalZContact f.F z) P=0 →
-     P.eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i ∨
+     P.eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i∨
      (T.map (evalRingHom z)).eval (P.eval (BinaryIRSProfile.domain i)-(u₀ i+z^q*u₁ i))=0:=by
  let x:=BinaryIRSProfile.domain i
  let y:=linePow u₀ u₁ q i
@@ -583,7 +583,7 @@ theorem poly_degree {w q W T d:ℕ} (v:Columns w q W T d→ K):(poly v).natDegre
  intro j _
  exact (natDegree_monomial_le _).trans (Nat.lt_succ_iff.mp j.isLt)
 theorem poly_solve_degrees {w q W T d:ℕ} (v:Columns w q W T d→ K) (spatial:w*d≤ W):
-  (∀ y x,(((poly v).coeff y).coeff x).natDegree≤ T) ∧
+  (∀ y x,(((poly v).coeff y).coeff x).natDegree≤ T)∧
    (∀ y x,((poly v).coeff y).coeff x≠0→x+w*y≤ W):=by
  have small (y x:ℕ) (h:y≤ d):
    ((poly v).coeff y).natDegree≤ W-w*y∧(((poly v).coeff y).coeff x).natDegree≤ T-q*y:=by
@@ -725,11 +725,11 @@ theorem interpolate {I:Type*} [Fintype I] {w q W T d s H:ℕ}
   (width:2*s≤ d) (height:H*s≤ T)
   (fee:Fintype.card (OrdRows r q T)+E.card*(∑ l:Fin s,(s-l.val))*(2*(T+1)+H*(d+1)) <
    Fintype.card (Columns w q W T d)):
-  ∃ G:BiPoly (Polynomial K),G≠0∧G.natDegree≤ d ∧
-   (∀ j i,((G.coeff j).coeff i).natDegree≤ T) ∧
-   (∀ z (P:K[X]),P.natDegree≤ w→(triEval G z P).natDegree≤ W) ∧
-   P64Caps.Weighted.weightedSupportDegree G w≤ W ∧
-   (∀ i,P64LineOrder.OrdGE G (x i) (y i) (r i)) ∧
+  ∃ G:BiPoly (Polynomial K),G≠0∧G.natDegree≤ d∧
+   (∀ j i,((G.coeff j).coeff i).natDegree≤ T)∧
+   (∀ z (P:K[X]),P.natDegree≤ w→(triEval G z P).natDegree≤ W)∧
+   P64Caps.Weighted.weightedSupportDegree G w≤ W∧
+   (∀ i,P64LineOrder.OrdGE G (x i) (y i) (r i))∧
    ∀ i∈E,∀ l< s,(tail i)^(s-l)∣(Polynomial.Bivariate.swap (P64LineOrder.lineShift G (x i) (y i))).coeff l:=by
  classical
  let C₀:=Columns w q W T d
@@ -781,7 +781,7 @@ theorem interpolate {I:Type*} [Fintype I] {w q W T d s H:ℕ}
   (fun j=> pow_ne_zero _ (nonzero _ j.1.property)) qcap jq sc
  have pzero:poly (0:C₀→ K)=0:=(polyLinear w q W T d).map_zero
  refine ⟨poly v,fun h=> vne (poly_injective w q W T d (h.trans pzero.symm)),poly_degree v,
-  (poly_solve_degrees v span).1, ?_, ?_, ?_, ?_⟩
+  (poly_solve_degrees v span).1,?_,?_,?_,?_⟩
  ·intro z P hp
   exact BCHKSSubstitutionVanish.triEval_natDegree_le_of_weighted_X_cap (poly v) z P w W hp (poly_solve_degrees v span).2
  ·unfold P64Caps.Weighted.weightedSupportDegree

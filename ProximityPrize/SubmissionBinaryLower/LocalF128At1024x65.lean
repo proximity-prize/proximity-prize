@@ -12,13 +12,10 @@ private def qA1:Int:=3166186045
 private def qA2:Int:=33550609
 private def qA3:Int:=67107218
 open ProximityPrize.SubmissionBinaryLower.JCells73
-set_option linter.all false
-set_option Elab.async false
 private theorem jLb {a b:ℤ} (u:a<b→False):b≤a:=Int.not_lt.mp u
 private theorem jXf {p:Prop} (u:False):p:=False.elim u
 section UnitAffineLocal8x68
 section
-set_option linter.all false
 set_option maxHeartbeats 8000000
 set_option maxRecDepth 6800
 namespace ProximityPrize.SubmissionBinaryLower
@@ -202,8 +199,6 @@ private abbrev UM:List FQ.C:=[⟨[WES,WjU,Js,Yq,YL,XGA],[2,4,4,1,2,2]⟩,⟨[WES
 private theorem Ur:FQ.allOk 5 UM=true:=by decide +kernel
 private abbrev UN:List FQ.C:=[⟨[YC,Q5P,Jw,Yq,Xfj,YL,WkI],[2,4,4,1,2,2,2]⟩,⟨[YC,Q5P,J4,Yq,J5,YE,WkI],[2,4,4,1,2,2,2]⟩,⟨[YC,Q5P,Ba,Yq,Bb,YE,WkI],[2,4,4,1,2,2,2]⟩,⟨[Qax,Vd,Qa,Qll,Xo,Qdm],[-3,1,1,1,2,1]⟩,⟨[Qax,Vd,Qew,Qk9,Qdm],[-5,1,1,1,1]⟩]
 private theorem Us:FQ.allOk 6 UN=true:=by decide +kernel
-
-
 private abbrev UP:List FQ.C:=[⟨[Qmo,QcZ,Qp,Qk,Qj,QM,QLg,WFs,BS,We],[-3,1,3,1,7,3,6,1,5,5]⟩]
 private theorem UQ:FQ.allOk 9 UP=true:=by decide +kernel
 private abbrev Uv:List FQ.C:=[⟨[Qmo,QcZ,Qnk,Qk,Qj,QM,QLg,Vs8,WFs,Vuy],[-3,1,3,1,7,3,6,3,1,8]⟩,⟨[Vx,B4,B5,Xd1,Qk,Qw,Qi,B6,B7,B8,B9,Ua],[140,180,55,21,21,6,19,60,3,30,12,3]⟩,⟨[WOt,Xe,Qgw,Qk,Wke,Vs7,QwJ,Vuk],[8,4,6,10,5,2,2,10]⟩,⟨[Qhj,VmI,Qew,Qk,Qmq,Jf,Q2O,Jg],[-5,5,5,5,6,3,1,12]⟩,⟨[QsG,Yp,Qa,QhH,Wke,Jl,Jm,WP,YB,Wbv],[6,12,8,4,3,12,6,4,6,6]⟩,⟨[Qsj,QuO,Qgt,Jo,ZSe,Jp,QUs,WP,Xo],[-10,12,5,10,2,18,10,5,29]⟩,⟨[WOt,JB,QhH,Wke,QwJ,WP,YB,Qd4],[8,2,5,5,2,5,10,11]⟩,⟨[QsG,Yp,Qa,QhH,Wke,JC,JD,WP,Yv,Wbv],[6,12,8,4,3,12,6,4,6,6]⟩,⟨[Qsj,QuO,Qgt,JE,ZSe,QUs,WP,JF,Xo],[-10,12,5,10,2,10,5,18,11]⟩,⟨[Qtp,ZQE,JI,QhH,Wke,Zvp,WP,YB,Qd4],[-2,12,2,10,9,4,10,18,22]⟩,⟨[QsG,Yp,QhH,Wke,Zef,JM,Zh,WP,Yv,JN],[-30,420,40,255,120,3,526,100,390,6]⟩,⟨[WOt,QhH,Wke,JO,QwJ,Zh,WP,Yv],[8,2,5,2,2,6,2,10]⟩,⟨[QsG,Yp,QhH,Wke,JQ,Zef,Wbo,WP,Yv,Qd4],[-2,12,10,9,2,4,2,10,18,22]⟩,⟨[Q5P,JT,Qgt,Wxl,YN,WP,Xo],[8,10,5,2,8,5,19]⟩,⟨[QsG,Yp,Qa,QhH,Wke,JU,JV,WP,YO,Wbv],[6,12,8,4,3,12,6,4,6,6]⟩,⟨[Qsj,QuO,Qgt,JW,ZSe,YN,QUs,WP,Xo],[-10,12,5,10,2,18,10,5,29]⟩,⟨[Qhj,WOt,Qe0,J1,J2,Q2O,Zh,J3],[-2,12,8,2,9,4,20,18]⟩,⟨[QsG,Yp,QhH,Wke,Bf,Zef,Wbo,WP,YO,Qd4],[-2,12,10,9,2,4,2,10,18,22]⟩,⟨[Qsj,QuO,Qgt,Bg,ZSe,Bh,QUs,WP,Xo],[-10,12,5,10,2,18,10,5,29]⟩,⟨[QlY,Xe,Qew,Qk,Qw,Vnq,BB],[1,2,1,3,3,4,6]⟩,⟨[Qmo,QcZ,Qp,Qk,Qj,QM,YX,YY,BC,We],[-3,1,3,1,7,3,6,1,5,5]⟩,⟨[Qhj,QkY,Xe,Qew,Qk,QZv,Qk9,ZSx],[3,2,4,2,6,2,3,3]⟩,⟨[BD,QlY,Xe,Qk,Qw,ZSx,Xo],[-4,1,3,3,3,6,5]⟩,⟨[XEr,QlY,Xe,Qk,Qw,ZSx,Xo],[-4,1,3,3,3,6,5]⟩]
@@ -222,22 +217,8 @@ private abbrev UB:List FQ.C:=[⟨[WW,Vu,Qf,QE,Qa,Qk,Qe,Ql,Qj,Qi,Qo,VY,QAc,QA,Yc]
 private theorem Uk:FQ.allOk 14 UB=true:=by decide +kernel
 private abbrev UC:List FQ.C:=[⟨[Yh,WW,BP,Qa,Qe,Qd,Zt,Yl,Qm,Qss,Vcl,WP,Qr,QX,Ye],[30506095692,15253065846,28583169930,11358772658,WBJ,WAn,618925432,X15,WDB,Xb7,15879528522,ZOz,22312325608,16080832176,6]⟩,⟨[Yh,WW,Y5,Qa,Qe,Qd,Zt,Qm,QbN,Qss,Vcm,WP,Qr,QX,Ye],[57252773340,1995587682,68704602462,53405525444,3015487845,17175907602,14447315884,608301927,13315480494,744989697,7633751766,7066650654,209687917468,9445484652,54]⟩,⟨[WW,Qa,Qe,Qd,Yk,Yl,XFF,Qm,Qss,Y6,WX,WP,Qr,BV,Ye],[-5062293460,3373640598,Wr9,Q9O,10124598920,1272307453,4853472568,WhM,W77,618925432,4786371350,ZmZ,7231133392,10146648742,2]⟩,⟨[Yh,WW,Vr1,Y5,Qe,Qd,Qm,QbN,Qss,Y6,Zh,WP,Qr,QX,Ye],[5211767684,-7508912018,6047165774,17812304342,781793145,4453013082,157707907,5057418930,193145477,14447315884,1671610464,1832094614,50617933744,469708526,14]⟩,⟨[Yh,WW,Qa,Qe,Qd,Zt,Yl,Y7,Qm,Qss,BY,WP,Qr,QX,Ye],[30506095692,15253065846,30414219278,WBJ,WAn,10146648742,X15,28583169930,WDB,Xb7,15879528522,ZOz,31840048918,16080832176,6]⟩,⟨[Yh,WW,Z4,Qe,Qd,Yl,Y8,Qm,QbN,Qss,Zh,WP,Qr,QX,Ye],[11450649072,-626473004,8208591836,WBJ,WAn,X15,10328,WDB,3175907770,Xb7,5758617056,ZOz,21693400176,201293326,6]⟩,⟨[Yh,Z4,BZ,Qa,Qe,Qd,Yl,Y7,Y8,Qm,QbN,WP,Qr,Ye],[13715230488,18453822056,275922110,11990,558423675,3180723630,3602316165,2983107452,335506090,112648505,3428822622,1308639010,33396445860,10]⟩,⟨[Yh,WW,Vu,Qq,Qe,Qd,Qo,Yl,Qm,QbN,QIg,Qb,Qr,QX,Ye],[15865402832,12617891556,3862940524,13165920774,WBJ,WAn,5527700914,5472455019,WDB,1520354454,W5V,ZOz,6871946742,WcZ,6]⟩,⟨[QuG,Y9,WW,Vu,Qf,QE,Qa,Qk,Qe,Ql,Qo,Qm,Qr,QA,Ye],[-1908434178,-636244730,1908338172,ZMS,XWt,WcZ,7194,XRQ,WBJ,W5V,5803954340,WDB,3816466332,1893960597,6]⟩,⟨[Ja,WW,Vu,Qf,QE,Qa,Qk,Qe,Ql,Qo,Qmb,Qm,Qr,QA,Ye],[-100004,1908338172,ZMS,XWt,WcZ,7194,XRQ,WBJ,W5V,5803954340,Q9O,WDB,3816466332,1893960597,6]⟩,⟨[WW,Vu,Qf,QE,Qa,Qk,Qe,Ql,Qo,Qm,WPl,Jb,Qr,QA,Ye],[1908338172,ZMS,XWt,WcZ,7194,XRQ,WBJ,W5V,5803954340,WDB,636244730,1272189448,3816466332,1893960597,6]⟩,⟨[QY,WW,Vn,Qf,Qq,QE,Qa,Qk,Qe,Qd,Ql,Yk,QD,B0,Ye],[2074822368,-1898753122,-1898753122,720463233,1722613872,Wi7,2990049193,458735431,134214436,Q9O,WMG,3797518244,Z8v,qA1,2]⟩,⟨[Yh,QY,WW,Vn,Qq,QE,Qa,Qe,Qd,Yl,QZC,Qpk,Qb,QD,Ye],[9065010124,-2915515350,4532511062,4256588952,9594804522,Wi7,11603028878,134214436,Q9O,1272307453,7872190650,W77,ZmZ,Z8v,2]⟩,⟨[QuG,Y9,QY,WW,Vn,Qf,Qq,QE,Qa,Qk,Qe,Ql,QD,QA,Ye],[-1908434178,-636244730,-6440277076,ZMS,ZMS,XWt,5167841616,WcZ,5803961534,XRQ,402643308,W5V,135178206,qA1,6]⟩,⟨[Ja,QY,WW,Vn,Qf,Qq,QE,Qa,Qk,Qe,Ql,Qmb,QD,QA,Ye],[-100004,-6440277076,ZMS,ZMS,XWt,5167841616,WcZ,5803961534,XRQ,402643308,W5V,Q9O,135178206,qA1,6]⟩,⟨[QY,WW,Vn,Qf,Qq,QE,Qa,Qk,Qe,Ql,WPl,Jb,QD,QA,Ye],[-6440277076,ZMS,ZMS,XWt,5167841616,WcZ,5803961534,XRQ,402643308,W5V,636244730,1272189448,135178206,qA1,6]⟩]
 private theorem Ul:FQ.allOk 14 UC=true:=by decide +kernel
-
-
-
-
-
-
-
-
-
-
-
-
 end ProximityPrize.SubmissionBinaryLower
 end
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 set_option autoImplicit false
 set_option maxHeartbeats 49000000
@@ -396,9 +377,7 @@ theorem cashE1024x68p5721477724:EvenRules53 1024 ⟨1714412510,1583548609,-33396
     ·exact jLb fun D=>q0 Ul 10 high.eq lm g8 yn g6 g7 g5 g9 h0 ut B cm F high.w2 D
    ·rcases h.bucket hg with J|⟨J,B⟩|⟨J,B⟩|⟨J,B⟩;rcases splitMultiple53 hb0 (by decide) (2) with I|I;rcases step53 w (1228) with K|K;exact jLb fun D=>q0 Ul 11 F high.eq Q g8 ie yn g6 g7 g5 g3 g9 hg c4 K D;exact jXf (w0 (x5:=0) (x6:=0) (x7:=0) (x8:=0) (x9:=0) (x10:=0) Uo 8 high.eq Q J K a2 I);rcases h.mains60 high.toHigh53 with ⟨K,a6⟩|⟨K,a6,c5,b5⟩|⟨K,a6,c5,b5⟩|⟨K,a6,c5,b5,e0⟩|⟨K,a6,c5,b5,e0⟩;exact jnt1 Uq 0 K d5;exact jLb fun D=>q0 Ul 12 J F high.eq Q ie yn g6 g5 g3 I A b5 h2 c4 D;exact jXf (w0 (x7:=0) (x8:=0) (x9:=0) (x10:=0) Uo 9 F high.eq Q J g6 A c5 high.w2);exact jnt6 Us 4 F Q ie a6 high.w2;exact jnt6 Us 4 F Q ie a6 high.w2;exact jLb fun D=>q0 Ul 13 B J F high.eq Q g8 ie yn g6 g7 g5 g9 c4 high.w2 D;exact jLb fun D=>q0 Ul 14 J F high.eq Q g8 ie yn g6 g7 g5 g9 B c4 high.w2 D;exact jLb fun D=>q0 Ul 15 F high.eq Q g8 ie yn g6 g7 g5 g9 B cm c4 high.w2 D
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
-
 end UnitAffineLocal8x68
-
 section UnitLocalP64At2048x65
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 set_option autoImplicit false
@@ -412,7 +391,7 @@ theorem cLocalP64At2048x65_0 {P:ℤ} (hp0:2048≤P):Rules53 .p P ⟨1793853387,1
   have hmin:2048≤H:=by unfold Level53 at lev;split at lev<;>omega
   obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have h4:4∣k-r+w:=by have :=dvd_trans h.hd hb0;omega
+  have h4:4∣k-r+w:=by have:=dvd_trans h.hd hb0;omega
   have hwke:2∣k+w-e:=by have:=h.q.hp;omega
   obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
   simp only[Mode53.zero,Zero,Mode53.spec] at cost
@@ -442,7 +421,7 @@ theorem cLocalP64At2048x65_0 {P:ℤ} (hp0:2048≤P):Rules53 .p P ⟨1793853387,1
   have hmin:2048≤H:=by unfold Level53 at lev;split at lev<;>omega
   obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have h4:4∣k-r+w:=by have :=dvd_trans h.hd hb0;omega
+  have h4:4∣k-r+w:=by have:=dvd_trans h.hd hb0;omega
   have hwke:2∣k+w-e:=by have:=h.q.hp;omega
   obtain ⟨ef,gr,her,lf⟩:=h.outside hg hw hf
   simp only[Mode53.far,Mode53.spec] at cost
@@ -471,7 +450,7 @@ theorem cLocalP64At2048x65_0 {P:ℤ} (hp0:2048≤P):Rules53 .p P ⟨1793853387,1
   have hmin:2048≤H:=by unfold Level53 at lev;split at lev<;>omega
   obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have h4:4∣k-r+w:=by have :=dvd_trans h.hd hb0;omega
+  have h4:4∣k-r+w:=by have:=dvd_trans h.hd hb0;omega
   have hwke:2∣k+w-e:=by have:=h.q.hp;omega
   have hg:=high.hi
   have ie:=high.src
@@ -515,7 +494,6 @@ theorem cLocalP64At2048x65_0 {P:ℤ} (hp0:2048≤P):Rules53 .p P ⟨1793853387,1
    linarith only[h.q.hL,h.q.hX,h.q.he.2,h.q.hi,h.b0,h.cz,h.pay.pos,h.pay.pole.1,ut,av,cm,hmin,lm,la,high.eq,high.w2,b8,y]
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 end UnitLocalP64At2048x65
-
 section UnitPointG128Skip63
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 set_option autoImplicit false
@@ -621,7 +599,6 @@ theorem mixG128_skip_0_63:MixRules62 .skip 128 ⟨18490982,17534051,-16468080,36
    linarith only[h.q.hL,h.q.hX,h.q.he.2,h.q.hi,h.b0,h.cz,h.pay.pos,h.pay.pole.1,ut,av,cm,lm,la,high.eq,high.w2,b8,y]
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 end UnitPointG128Skip63
-
 section UnitLocalF128At1024x65
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 set_option autoImplicit false

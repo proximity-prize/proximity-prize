@@ -27,7 +27,7 @@ theorem flat_infinity70 {D:KerD45Data} (S:KerD45Syzygy D)
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
   (cap: ∀ i,D.k i≤3)
   (gate:1000*((D.W_F:ℤ)-5242874)+1360*((D.n0+D.n1:ℕ):ℤ)<330350001+1053*(D.n3:ℤ)):
-  R≠0 ∧ 4*spatialDegree R=2097152+4*spatialDegree T ∧
+  R≠0∧4*spatialDegree R=2097152+4*spatialDegree T∧
   524288+4*(D.n3:ℤ)≤ spatialDegree R+spatialDegree (nativeDeterminantValue p q r)+
    3*((D.n0+D.n1:ℕ):ℤ):=by
  let a:=planeMap (D.gj 2)
@@ -203,7 +203,6 @@ theorem regular70 {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R:E}
   ord_pow x (mul_ne_zero gn rn),ord_mul x gn rn] at w
  clear * - w a go loc
  omega
-
 theorem flat_one70 {D:KerD45Data} (S:KerD45Syzygy D)
   (p0:S.P0≠0) (p q r:K[X]) (qn:q≠0)
   (p2:p^2=(D.gj 2*D.gj 0).derivative)
@@ -216,7 +215,7 @@ theorem flat_one70 {D:KerD45Data} (S:KerD45Syzygy D)
   (cap:∀i,D.k i≤3)
   (al:2*max 0 (-ord x (ext (nativePolarQuotient S p q)))≤ord x (ext (planeMap (D.gj 2)))+2) :
   1≤2*ord x (ext (nativeDeterminantValue p q r))+2*ord x (ext (nativeShiftedQuotient S q r))+
-   8+ord x (ext (planeMap (D.gj 2))) ∧
+   8+ord x (ext (planeMap (D.gj 2)))∧
    (ord x (ext (planeMap (D.gj 2)))=1 →
     ord x (ext (nativeDeterminantValue p q r))+ord x (ext (nativeShiftedQuotient S q r))= -4 →
     ord x (ext (nativeDeterminantValue p q r))= -2):=by
@@ -254,9 +253,9 @@ theorem flat_one70 {D:KerD45Data} (S:KerD45Syzygy D)
    unfold nativeShiftedQuotient
    rw[mul_comm ((planeMap Ndom)^2),div_mul_cancel₀ _ (pow_ne_zero _ Mn)]
   simpa only [M,U,B,Q,v,map_mul,map_pow,map_add] using congrArg ext h
- have P0:0≤ ord x P:=by dsimp only[P]; rw[extended_polynomial_order]; positivity
- have Q0:0≤ ord x Q:=by dsimp only[Q]; rw[extended_polynomial_order]; positivity
- have B0:0≤ ord x B:=by dsimp only[B]; rw[extended_polynomial_order]; positivity
+ have P0:0≤ ord x P:=by dsimp only[P];rw[extended_polynomial_order];positivity
+ have Q0:0≤ ord x Q:=by dsimp only[Q];rw[extended_polynomial_order];positivity
+ have B0:0≤ ord x B:=by dsimp only[B];rw[extended_polynomial_order];positivity
  have Pv:0≤ ord x (P^2*v):=polynomial_product_regular S 2 0 p p2 x
  have Qv:0≤ ord x (Q^2*v):=polynomial_product_regular S 2 1 q q2 x
  have Bv:0≤ ord x (B^2*v):=polynomial_product_regular S 1 0 r r2 x
@@ -269,7 +268,7 @@ theorem flat_one70 {D:KerD45Data} (S:KerD45Syzygy D)
  let a:=ord x (ext (planeMap (D.gj 2)))
  have an:0≤a:=by unfold a;rw[extended_polynomial_order];positivity
  change 2*max 0 (-ord x J)≤a+2 at al
- change 1≤2*ord x k+2*ord x U+8+a ∧ (a=1→ ord x k+ord x U= -4→ ord x k= -2)
+ change 1≤2*ord x k+2*ord x U+8+a∧(a=1→ ord x k+ord x U= -4→ ord x k= -2)
  have ma:0≤m:=le_max_left _ _
  have mq:m≤2*ord x Q:=by
   by_cases z:v=0
@@ -300,7 +299,7 @@ theorem flat_one70 {D:KerD45Data} (S:KerD45Syzygy D)
  rw[←quot,ord_mul x (pow_ne_zero _ mN) uN,ord_pow x mN,me] at u
  change m-2≤ ord x k at kBound
  by_cases c:a=0∨0<m
- ·have pos:0<m→ext (planeValue S+planeMap (C 0))≠0 ∧
+ ·have pos:0<m→ext (planeValue S+planeMap (C 0))≠0∧
     ord x (ext (planeValue S+planeMap (C 0)))=1-squarePolarAllowance D x-m:=by
    intro hm
    rw[map_zero,map_zero,add_zero,low1]
@@ -316,5 +315,4 @@ theorem flat_one70 {D:KerD45Data} (S:KerD45Syzygy D)
   omega
  clear * - ma c u an kBound
  omega
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Flat70

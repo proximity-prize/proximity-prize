@@ -27,7 +27,7 @@ noncomputable section
 namespace LinearJet.Pencil.Reduced
 namespace Roof47
 def Mirror49 (D:KerD45Data) (e:ℕ):Prop:=
- (Mi D 1).natDegree+2*(wY+e)+(D.gj 2).natDegree+4*(wY+e)+wY≤2*D.W_F+1 ∧
+ (Mi D 1).natDegree+2*(wY+e)+(D.gj 2).natDegree+4*(wY+e)+wY≤2*D.W_F+1∧
  (Mi D 2).natDegree+4*(wY+e)+(D.gj 2).natDegree+4*(wY+e)+wY+HeightSlack47 D e≤2*D.W_F+1
 theorem mirror_lift49 (u:v.Equiv w) (pin:Pin f w g P Az) (hq:q=1∨q=2)
   (pa:Span47.Param47 S 84 f.a)

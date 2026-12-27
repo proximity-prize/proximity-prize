@@ -54,7 +54,7 @@ theorem vtag_m4 (a b c δ R M κ:K[X]) (x y:K)
   (hκ:hasseDeriv 2 M=κ*M.derivative) (flat:δ.derivative=0)
   (dom:M.eval x=0) (lead:(X-C x)∣a) (mid:(X-C x)^2∣b)
   (root:(X-C x)^4∣a*(C y)^4+b*(C y)^2+c):
-  (X-C x)^3∣op a κ (M*(b*R^2+c*δ^2)) ∧
+  (X-C x)^3∣op a κ (M*(b*R^2+c*δ^2))∧
   (R.eval x=δ.eval x*y→(X-C x)^7∣op a κ (M*(b*R^2+c*δ^2))):=by
  let ℓ:=X-C x
  have ln:ℓ≠0:=X_sub_C_ne_zero _
@@ -152,7 +152,7 @@ theorem rootCancel51 {u a:ℕ} (x:K) {M P:K[X]} (md:M.derivative=C f.μ)
 theorem m4cut51 (i:I) (hi:i∈highPlaneSites s)
   (mid:(X-C (BinaryIRSProfile.domain i))^2∣D.gj 1)
   (root:(X-C (BinaryIRSProfile.domain i))^4∣D.gj 2*C (D.y i)^4+D.gj 1*C (D.y i)^2+D.gj 0):
-  (X-C (BinaryIRSProfile.domain i))∣f.E ∨
+  (X-C (BinaryIRSProfile.domain i))∣f.E∨
   (X-C (BinaryIRSProfile.domain i))^2∣f.C0:=by
  let x:=BinaryIRSProfile.domain i
  let l:=X-C x
@@ -202,7 +202,7 @@ theorem m4cut51 (i:I) (hi:i∈highPlaneSites s)
  rw[loc_split s,mul_pow,mul_assoc];exact dvd_mul_of_dvd_right df _
 end Twin
 def markFour51 (D:KerD45Data) (i:I):Prop:=
-  (X-C (BinaryIRSProfile.domain i))^2∣D.gj 1 ∧
+  (X-C (BinaryIRSProfile.domain i))^2∣D.gj 1∧
   (X-C (BinaryIRSProfile.domain i))^4∣D.gj 2*C (D.y i)^4+D.gj 1*C (D.y i)^2+D.gj 0
 noncomputable def baseFour51 {D:KerD45Data} (s:KerD45Syzygy D):Finset I:=
   (highPlaneSites s).filter fun i=> D.k i<3∧markFour51 D i
@@ -250,7 +250,7 @@ private theorem weightRaiseF (W j b i:ℕ)
 theorem capNative51 (ct:ChartNative47 D) (ix:ℕ):
   let w:=1048575+ix
   let H:=4*w+cost D
-  (h D).natDegree≤4∧(f D).natDegree≤5∧WeightedCap w H (h D) ∧
+  (h D).natDegree≤4∧(f D).natDegree≤5∧WeightedCap w H (h D)∧
    WeightedCap w (H+w-1) (f D):=by
   dsimp only
   refine ⟨ct.hc.le,ct.fc,?_,?_⟩

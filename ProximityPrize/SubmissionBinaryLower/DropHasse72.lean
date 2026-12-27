@@ -29,7 +29,6 @@ theorem hasseD_degree_drop72 (M J E source:F[X]) (j i:ℕ)
  change (hasseD i J E)^ℓ=_ at hid
  have hdeg_lhs:((hasseD i J E)^ℓ).natDegree=ℓ*(hasseD i J E).natDegree:=
   natDegree_pow _ _
-
  have hden:2*2^j+ℓ*E.natDegree≤source.natDegree:=by rw[hℓ,mul_assoc];exact lower
  let b:=ℓ*E.natDegree+source.natDegree-2*2^j
  have hdeg1:(E^ℓ*hasseDeriv (i*ℓ) source).natDegree≤b:=by
@@ -81,7 +80,6 @@ theorem hasseD_degree_drop72 (M J E source:F[X]) (j i:ℕ)
   have ha:=(natDegree_add_le (E^ℓ*hasseDeriv (i*ℓ) source)
    ((hasseDeriv i E)^ℓ*source)).trans (max_le hdeg1 hdeg2)
   exact max_le ha (hdeg3.trans (by unfold b;omega))
-
  have ans:ℓ*(hasseD i J E).natDegree+2*2^j≤ℓ*E.natDegree+source.natDegree:=by
   unfold b at htot
   omega

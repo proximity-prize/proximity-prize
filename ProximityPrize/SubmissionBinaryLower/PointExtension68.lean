@@ -26,14 +26,14 @@ theorem choose_DZ'_surplus (d m s W_F D_ZF q₀ cHiNum cHiDen δNum δDen:ℕ)
   (hsurp:(δNum:ℚ)/(δDen:ℚ) <
    vquotLbQ d m s ((W_F:ℚ)/(wY:ℚ))-(∑ i:Idx,rankDiffQ d m s (k i))/(N:ℚ)):
   ∃ D_Z':ℕ,
-   D_ZF≤D_Z' ∧
-   q₀*((2*A*m-1)/wY)≤D_Z' ∧
+   D_ZF≤D_Z'∧
+   q₀*((2*A*m-1)/wY)≤D_Z'∧
    ((D_Z':ℚ)≤max ((D_ZF:ℚ)+(q₀:ℚ)*(((2*A*m-1)/wY:ℕ):ℚ))
     ((((rankKerD m (s-d):ℚ)*(D_ZF:ℚ) +
       (q₀:ℚ)*(((2*A*m-1)/wY:ℕ):ℚ) *
        ((varsKerDExact wY (2*A*m-1) s -
         varsKerDExact wY ((2*A*m-1)-ceilDivNat (cHiNum*wY) cHiDen) (s-d):ℕ):ℚ)/(N:ℚ)) /
-     (((m:ℚ)*(m:ℚ))*((δNum:ℚ)/(δDen:ℚ))))+1)) ∧
+     (((m:ℚ)*(m:ℚ))*((δNum:ℚ)/(δDen:ℚ))))+1))∧
    (Fintype.card Idx*rankKerD m s*(D_Z'+1) +
      q₀*(varsKerDExact wY (2*A*m-1) s-varsKerDExact wY (2*A*m-1-W_F) (s-d)) *
       ((2*A*m-1)/wY) <
@@ -166,7 +166,7 @@ theorem card_le_of_quotient_surplus
   (hf_wYZ:wYZ q₀ (∑ e:KerDIdx wY W_F d,cC (f_coord e)*kerDBasisPoly e.1)≤D_ZF)
   (k:Idx→ℕ)
   (hk_exact: ∀ i:Idx,
-   let Fi:= ∑ e:KerDIdx wY W_F d,locC (f_coord e)*kerDLocalPoly (C (BinaryIRSProfile.domain i)) (linePow u₀ u₁ q₀ i) e.1
+   let Fi:=∑ e:KerDIdx wY W_F d,locC (f_coord e)*kerDLocalPoly (C (BinaryIRSProfile.domain i)) (linePow u₀ u₁ q₀ i) e.1
    twOrdGE Fi (k i)∧(k i < m → ∃ p q,p+q=k i∧twCoeff Fi p q≠0))
   (hsurp:(δNum:ℚ)/(δDen:ℚ) <
    vquotLbQ d m s ((W_F:ℚ)/(wY:ℚ))-(∑ i:Idx,rankDiffQ d m s (k i))/(N:ℚ))
@@ -178,7 +178,7 @@ theorem card_le_of_quotient_surplus
   (hbad: ∀ z∈S,BadOn6407 u₀ u₁ (Az z))
   (hDZ:D_ZF≤(seedBudget66 d)):
   (S.card:ℚ)≤(priceLimit d:ℚ):=by
- let Fpoly:ContactPoly (Polynomial Fld):= ∑ e:KerDIdx wY W_F d,cC (f_coord e)*kerDBasisPoly e.1
+ let Fpoly:ContactPoly (Polynomial Fld):=∑ e:KerDIdx wY W_F d,cC (f_coord e)*kerDBasisPoly e.1
  have hFne:Fpoly≠0:=by
   intro h0;exact hirr.ne_zero (by change liftCRat Fpoly=0;rw[h0,map_zero])
  let k_cap:Idx→ℕ:=fun i=> min (k i) m
@@ -196,7 +196,7 @@ theorem card_le_of_quotient_surplus
   refine (natDegree_add_le _ _).trans (max_le (by simp) ?_)
   exact natDegree_mul_le.trans (by simp)
  have hk_cap_ex: ∀ i:Idx,
-   let Fi:= ∑ e:KerDIdx wY W_F d,locC (f_coord e)*kerDLocalPoly (C (BinaryIRSProfile.domain i)) (linePow u₀ u₁ q₀ i) e.1
+   let Fi:=∑ e:KerDIdx wY W_F d,locC (f_coord e)*kerDLocalPoly (C (BinaryIRSProfile.domain i)) (linePow u₀ u₁ q₀ i) e.1
    k_cap i≤m∧(k_cap i < m→twOrdGE Fi (k_cap i)∧∃ p q,p+q=k_cap i∧twCoeff Fi p q≠0):=by
   intro i;dsimp only[k_cap]
   refine ⟨Nat.min_le_right _ _,fun hlt=> ?_⟩
@@ -231,7 +231,7 @@ theorem card_le_of_quotient_surplus
  have ht:(D_Z':ℚ)≤(auxiliaryHeight d m s cHiNum cHiDen δNum δDen q₀:ℚ):=by
   refine hDZ'_le.trans ?_
   unfold auxiliaryHeight interpolationWeight
-  simp only [varsFast67_eq, rankKerDFast_eq]
+  simp only [varsFast67_eq,rankKerDFast_eq]
   rw[Nat.cast_max]
   apply max_le_max
   ·push_cast

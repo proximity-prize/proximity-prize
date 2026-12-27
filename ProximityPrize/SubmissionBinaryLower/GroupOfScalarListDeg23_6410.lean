@@ -5,8 +5,6 @@ set_option linter.all false
 set_option Elab.async false
 section
 section
-/-! The scalar specialization of the Large interpolation. The height bound
-and forced-fit proof are adapted from `ScalarListHelpers6410`. -/
 namespace ProximityPrize.SubmissionBinaryLower.BUltra0X42
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params (wY)
@@ -136,7 +134,7 @@ private theorem ticket_scalar_bounds {u₀ u₁:I→K} {S:Finset K}
   {P:K→K[X]} {Az:K→Finset I} {budget:ℕ}
   (t:SliceTicket u₀ u₁ 1 S P Az budget):
   ∃ (Q:BiPoly (Polynomial K)) (deg height:ℕ),
-   Q≠0∧Q.natDegree≤ deg∧(∀ j a,((Q.coeff j).coeff a).natDegree≤ height) ∧
+   Q≠0∧Q.natDegree≤ deg∧(∀ j a,((Q.coeff j).coeff a).natDegree≤ height)∧
    (∀ z∈S,triEval Q z (P z)=0)∧height≤ budget∧1048576*deg≤ budget:=by
  cases t with
  | ordinary Q deg height nonzero hdeg hseed hcap hpaid=>
@@ -321,7 +319,7 @@ theorem scalar_card_of_family_payment
      _≤ budget:=total
    exact (not_le_of_gt (hsize P hP)) hcardU
   obtain ⟨i,hi⟩:=hex
-  refine Finset.mem_biUnion.mpr ⟨i,Finset.mem_univ _,Finset.mem_filter.mpr ⟨hP,U P ∩ parts i,hi, ?_⟩⟩
+  refine Finset.mem_biUnion.mpr ⟨i,Finset.mem_univ _,Finset.mem_filter.mpr ⟨hP,U P ∩ parts i,hi,?_⟩⟩
   intro z hz
   rw[← hconst P hP z (Finset.mem_inter.mp hz).1]
   exact hcap i z (Finset.mem_inter.mp hz).2
@@ -351,7 +349,7 @@ theorem scalar_card_of_family_payment
 theorem exists_disjoint_blocks {α:Type*} [DecidableEq α] [Nonempty α]
   (T:Finset α) (M:ℕ) (hroom:T.card*M≤ Fintype.card K):
   ∃ (B:α→Finset K) (inv:K→α),
-   (∀ x∈T,(B x).card=M) ∧
+   (∀ x∈T,(B x).card=M)∧
    (∀ x∈T,∀ z∈B x,inv z=x):=by
  classical
  let eT: ↥T ≃ Fin T.card:=Fintype.equivFinOfCardEq (Fintype.card_coe T)
@@ -379,7 +377,7 @@ theorem exists_disjoint_blocks {α:Type*} [DecidableEq α] [Nonempty α]
  ·obtain ⟨x0,_⟩:=hTne
   let inv (z:K):α:=
    if h:(eK z).val/M<T.card then (eT.symm ⟨(eK z).val/M,h⟩).val else x0
-  refine ⟨B,inv,hBcard, ?_⟩
+  refine ⟨B,inv,hBcard,?_⟩
   intro x hx z hz
   simp only[B,dite_eq_left hx,Finset.mem_image,Finset.mem_univ,true_and] at hz
   obtain ⟨j,rfl⟩:=hz
@@ -392,7 +390,7 @@ theorem exists_disjoint_blocks {α:Type*} [DecidableEq α] [Nonempty α]
   have hidx:(⟨idx x,hi⟩:Fin T.card)=eT ⟨x,hx⟩:=by
    apply Fin.ext;simp only[idx,dite_eq_left hx]
   rw[hidx,eT.symm_apply_apply]
- ·have hem:T = ∅ :=Finset.not_nonempty_iff_eq_empty.mp hTne
+ ·have hem:T = ∅:=Finset.not_nonempty_iff_eq_empty.mp hTne
   subst hem
   exact ⟨fun _=> ∅,fun _=> Classical.arbitrary _,fun _ h=> (Finset.notMem_empty _ h).elim,
    fun _ h=> (Finset.notMem_empty _ h).elim⟩
@@ -408,18 +406,18 @@ theorem card_le_of_degZ_zero_surplus_6410 (u:I→K)
   (hFwdeg:wdeg wY (∑ e:KerDIdx wY W_F d,cC (Polynomial.C (f_coord e))*kerDBasisPoly e.1)=W_F)
   (k:I→ℕ)
   (hk_exact: ∀ i:I,
-   let Fi:= ∑ e:KerDIdx wY W_F d,locC (Polynomial.C (f_coord e)) *
+   let Fi:=∑ e:KerDIdx wY W_F d,locC (Polynomial.C (f_coord e)) *
     kerDLocalPoly (C (BinaryIRSProfile.domain i)) (C (u i)) e.1
    twOrdGE Fi (k i)∧(k i < m → ∃ p q,p+q=k i∧twCoeff Fi p q≠0))
   (hsurp:(0:ℚ)<B6410PointSurplus.vquotLbQ d m s ((W_F:ℚ)/(wY:ℚ)) -
    (∑ i:I,B6407IntFarkas.rankDiffQ d m s (k i))/(N:ℚ))
   (T:Finset (K[X]))
-  (hT: ∀ P∈T,P.natDegree≤ wY∧A≤(fits u P).card ∧
+  (hT: ∀ P∈T,P.natDegree≤ wY∧A≤(fits u P).card∧
    evalContact (∑ e:KerDIdx wY W_F d,cC (f_coord e)*kerDBasisPoly e.1) P=0):
   T.card≤1_500_000_000_000:=by
  classical
  let fc:KerDIdx wY W_F d→K[X]:=fun e=> Polynomial.C (f_coord e)
- let Fpoly:ContactPoly (Polynomial K):= ∑ e:KerDIdx wY W_F d,cC (fc e)*kerDBasisPoly e.1
+ let Fpoly:ContactPoly (Polynomial K):=∑ e:KerDIdx wY W_F d,cC (fc e)*kerDBasisPoly e.1
  have hFne:Fpoly≠0:=fun h0=> hirr.ne_zero (by change liftCRat Fpoly=0;rw[h0,map_zero])
  have hf_wYZ:wYZ 0 Fpoly≤0:=by
   apply wYZ_sum_kerDBasisPoly_le (by decide:0<wY) fc
@@ -481,7 +479,7 @@ theorem card_le_of_degZ_zero_surplus_6410 (u:I→K)
     _=Fintype.card I*rankKerD m s:=by simp
   omega
  have hk_cap_ex: ∀ i:I,
-   let Fi:= ∑ e:KerDIdx wY W_F d,locC (fc e)*kerDLocalPoly (C (BinaryIRSProfile.domain i)) (C (u i)) e.1
+   let Fi:=∑ e:KerDIdx wY W_F d,locC (fc e)*kerDLocalPoly (C (BinaryIRSProfile.domain i)) (C (u i)) e.1
    k_cap i≤ m∧(k_cap i < m→twOrdGE Fi (k_cap i)∧∃ p q,p+q=k_cap i∧twCoeff Fi p q≠0):=by
   intro i;dsimp only[k_cap]
   refine ⟨Nat.min_le_right _ _,fun hlt=> ?_⟩
@@ -670,7 +668,7 @@ theorem grouped_alphabet_scalar_6412 {u:I→K} {F₀:ContactPoly K}
    rw[eval_linePow];simpa using (Finset.mem_filter.mp hi).2
   have bfit:B ⊆ fits u P:=by
    intro i hi
-   refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩
+   refine Finset.mem_filter.mpr ⟨Finset.mem_univ _,?_⟩
    simpa using order_three_fits f i (three_mem i hi) z (safe i (Finset.mem_union_right _ hi)) P vanz
   have miss (i:I) (hi:i∈tails) (no:i ∉ fits u P):
     ((Tfun i).map (evalRingHom z)).eval (P.eval (BinaryIRSProfile.domain i)-(linePow u (fun _=> 0) 1 i).eval z)=0:=by
@@ -689,8 +687,6 @@ theorem grouped_alphabet_scalar_6412 {u:I→K} {F₀:ContactPoly K}
  exact ((B6402ScalarEquation.count G Gn (B6410GroupedAlphabet.seedG 1) Gz Ebad hroom S hvan).trans Gd).trans (by decide)
 end ProximityPrize.SubmissionBinaryLower.B6412ScalarAlphabet
 section
-/-! The constant-family scalar escape and seed-block arguments from the 64.19
-scalar-list proof,using the 64.30 gate and representative interfaces. -/
 namespace ProximityPrize.SubmissionBinaryLower.B6410ScalarListHelpers
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params
@@ -747,9 +743,9 @@ private lemma syzygy_prop_of_minor_ne_zero' {R:Type*} [CommRing R] [IsDomain R] 
 private lemma char2_det3_cofactor_syzygy' {R:Type*} [CommRing R] [CharP R 2]
   (P0 P1 P2 C0 C1 C2 B0 B1 B2:R)
   (hdet:P0*C1*B2+C0*B1*P2+B0*P1*C2+P2*C1*B0+C2*B1*P0+B2*P1*C0=0):
-  let P:Fin 3→R:= ![P0,P1,P2]
-  let C:Fin 3→R:= ![C0,C1,C2]
-  let B:Fin 3→R:= ![B0,B1,B2]
+  let P:Fin 3→R:=![P0,P1,P2]
+  let C:Fin 3→R:=![C0,C1,C2]
+  let B:Fin 3→R:=![B0,B1,B2]
   ∀ r1 r2 j:Fin 3,
    (C r1*B r2+C r2*B r1)*P j +
    (P r1*B r2+P r2*B r1)*C j +
@@ -812,8 +808,8 @@ private theorem escape_equation_of_large {u₀ u₁:I→K} {q:ℕ}
   (detLoad:3*f.WF-8*wY+1<2*(∑ i:I,KerD45Data.detOrd (f.k i)))
   (gap: ∀ z∈S,G_val f.WF f.k (Az z)<80501):
   ∃ (Q:BiPoly (Polynomial K)) (E₀:Finset K),
-   Q≠0∧Q.natDegree≤1∧(∀ j a,((Q.coeff j).coeff a).natDegree≤3804) ∧
-   E₀.card≤3804 ∧
+   Q≠0∧Q.natDegree≤1∧(∀ j a,((Q.coeff j).coeff a).natDegree≤3804)∧
+   E₀.card≤3804∧
    ∀ z (hz:z∈S),z ∉ E₀→EscapeUZero (d z hz).D→triEval Q z (P z)=0:=by
  classical
  let MZ:Matrix (Fin 3) (Fin 3) (K[X][X]):=Matrix.of fun j c=>
@@ -904,7 +900,7 @@ private theorem escape_equation_of_large {u₀ u₁:I→K} {q:ℕ}
  let E₀:=S.filter fun z=> pZ.map (evalRingHom z)=0
  have ep:E₀.card≤3804:=card_evalZ_poly_eq_zero_le pZ pn pb S
  refine ⟨Q,E₀,makeEscapeUZ_ne_zero pn,makeEscapeUZ_natDegree_le pZ cZ bZ,
-  makeEscapeUZ_degZ_le pb cb bb,ep, ?_⟩
+  makeEscapeUZ_degZ_le pb cb bb,ep,?_⟩
  intro z hz out es
  obtain ⟨p,c,b,pne,_,s,zero⟩:=es
  have pzn:pZ.map (evalRingHom z)≠0:=fun h=> out (Finset.mem_filter.mpr ⟨hz,h⟩)
@@ -925,34 +921,30 @@ private theorem escape_equation_of_large {u₀ u₁:I→K} {q:ℕ}
   rw[← (d z hz).message];exact zero
  linear_combination (pZ.map (evalRingHom z)).comp (X^2)*e-b2-X*c2
 def LowFits6410 (u:I→K) (P:K[X]):Prop:=(fits u P).card<1483005
--- A supporting line for the number of ordered pairs. The two adjacent
--- integers give equality. Summing this bound keeps the diagonal correction.
 private theorem integer_pair_support63 (m : ℕ) :
-    4556 * m ≤ m * (m-1) + 2278 * 2279 := by
+    4556*m ≤ m*(m-1)+2278*2279:=by
   rcases le_or_gt m 2278 with h | h
-  · have hline := Nat.mul_le_mul_right (2279-m) h
-    rw [Nat.mul_sub, Nat.mul_sub] at hline
-    have hm : m * m ≤ 2278 * m := Nat.mul_le_mul_right m h
-    have hswap : m * 2279 = 2279 * m := Nat.mul_comm _ _
+  · have hline:=Nat.mul_le_mul_right (2279-m) h
+    rw [Nat.mul_sub,Nat.mul_sub] at hline
+    have hm : m*m ≤ 2278*m:=Nat.mul_le_mul_right m h
+    have hswap : m*2279 = 2279*m:=Nat.mul_comm _ _
     rw [Nat.mul_sub_one]
     omega
-  · have hmul := Nat.mul_le_mul_right (m-2279) (show 2278 ≤ m by omega)
-    rw [Nat.mul_sub, Nat.mul_sub] at hmul
-    have hm : 2279 * m ≤ m * m := Nat.mul_le_mul_right m (by omega)
-    have hswap : m * 2279 = 2279 * m := Nat.mul_comm _ _
+  · have hmul:=Nat.mul_le_mul_right (m-2279) (show 2278 ≤ m by omega)
+    rw [Nat.mul_sub,Nat.mul_sub] at hmul
+    have hm : 2279*m ≤ m*m:=Nat.mul_le_mul_right m (by omega)
+    have hswap : m*2279 = 2279*m:=Nat.mul_comm _ _
     rw [Nat.mul_sub_one]
     omega
 theorem high_list_johnson (u:I→K) (S:Finset (K[X]))
   (deg: ∀ P∈S,P.natDegree≤ wY) (many: ∀ P∈S,1483005≤(fits u P).card):
   S.card≤3221:=by
  classical
- -- Any larger set contains exactly 3222 words, so only one slope is needed.
  by_contra h
- obtain ⟨U, sub, size⟩ := Finset.exists_subset_card_eq (s:=S) (show 3222 ≤ S.card by omega)
- have degU : ∀ P∈U,P.natDegree≤ wY := fun P hP => deg P (sub hP)
- have manyU : ∀ P∈U,1483005≤(fits u P).card := fun P hP => many P (sub hP)
+ obtain ⟨U,sub,size⟩:=Finset.exists_subset_card_eq (s:=S) (show 3222 ≤ S.card by omega)
+ have degU : ∀ P∈U,P.natDegree≤ wY:=fun P hP => deg P (sub hP)
+ have manyU : ∀ P∈U,1483005≤(fits u P).card:=fun P hP => many P (sub hP)
  clear h deg many sub S
-
  let m (i:I):ℕ:=(U.filter fun P=> P.eval (BinaryIRSProfile.domain i)=u i).card
  have hsum_m: ∑ i:I,m i = ∑ P∈U,(fits u P).card:=by
   simp only[m,fits,Finset.card_eq_sum_ones,Finset.sum_filter]
@@ -963,12 +955,12 @@ theorem high_list_johnson (u:I→K) (S:Finset (K[X]))
    1483005*U.card = ∑ _P∈U,1483005:=by simp[Nat.mul_comm]
    _ ≤ ∑ P∈U,(fits u P).card:=Finset.sum_le_sum manyU
  have hpair_each (P Q:K[X]) (hP:P∈U) (hQ:Q∈U) (hne:P≠Q):
-   (Finset.univ.filter fun i:I=> P.eval (BinaryIRSProfile.domain i)=u i ∧
+   (Finset.univ.filter fun i:I=> P.eval (BinaryIRSProfile.domain i)=u i∧
     Q.eval (BinaryIRSProfile.domain i)=u i).card≤ wY:=by
   have hDne:P-Q≠0:=sub_ne_zero.mpr hne
   have hDdeg:(P-Q).natDegree≤ wY:=
    (Polynomial.natDegree_sub_le P Q).trans (max_le (degU P hP) (degU Q hQ))
-  let F:=Finset.univ.filter fun i:I=> P.eval (BinaryIRSProfile.domain i)=u i ∧
+  let F:=Finset.univ.filter fun i:I=> P.eval (BinaryIRSProfile.domain i)=u i∧
    Q.eval (BinaryIRSProfile.domain i)=u i
   have himg:F.image BinaryIRSProfile.domain ⊆ (P-Q).roots.toFinset:=by
    intro x hx
@@ -986,7 +978,7 @@ theorem high_list_johnson (u:I→K) (S:Finset (K[X]))
  have hpair_sum: ∑ i:I,m i*(m i-1)≤ U.card*(U.card-1)*wY:=by
   let offDiag:=U.offDiag
   have h1 (i:I):m i*(m i-1) =
-    (offDiag.filter fun pq=> pq.1.eval (BinaryIRSProfile.domain i)=u i ∧
+    (offDiag.filter fun pq=> pq.1.eval (BinaryIRSProfile.domain i)=u i∧
      pq.2.eval (BinaryIRSProfile.domain i)=u i).card:=by
    let Fi:=U.filter fun P=> P.eval (BinaryIRSProfile.domain i)=u i
    have hcard:Fi.offDiag.card=m i*m i-m i:=Finset.offDiag_card (s:=Fi)
@@ -1013,9 +1005,9 @@ theorem high_list_johnson (u:I→K) (S:Finset (K[X]))
      exact hpair_each pq.1 pq.2 h1' h2' hne
    _=offDiag.card*wY:=by simp
    _=U.card*(U.card-1)*wY:=by rw[Finset.offDiag_card (s:=U),Nat.mul_sub_one]
- have budget := Finset.sum_le_sum (s:=Finset.univ) fun i _ => integer_pair_support63 (m i)
- rw [Finset.sum_add_distrib, Finset.sum_const, Finset.card_univ, BinaryIRSProfile.card_index,
-     smul_eq_mul, ← Finset.mul_sum] at budget
+ have budget:=Finset.sum_le_sum (s:=Finset.univ) fun i _ => integer_pair_support63 (m i)
+ rw [Finset.sum_add_distrib,Finset.sum_const,Finset.card_univ,BinaryIRSProfile.card_index,
+     smul_eq_mul,← Finset.mul_sum] at budget
  rw [size] at hT_ge hpair_sum
  change (∑ i:I,m i*(m i-1)) ≤ 3222*(3222-1)*1048575 at hpair_sum
  omega
@@ -1090,7 +1082,7 @@ theorem small_gap_scalar_6430 [ProximityPrize.SubmissionBinaryLower.AlphaTermina
   obtain ⟨den,ED,red,hED_card,stays⟩:=stable_denominator_small f window.weightCap ht106
   obtain ⟨EJ,hEJ_card,cleanJet⟩:=B6407LowTangent.stable_cubic_jets f ht106.le
   obtain ⟨EM,hEM_card,cleanMid⟩:=stable_middle f ht106.le
-  obtain ⟨EO,hEO_card,cleanOut⟩:=Outer72.ready f (by have := window.weightCap; omega) ht.le
+  obtain ⟨EO,hEO_card,cleanOut⟩:=Outer72.ready f (by have:=window.weightCap;omega) ht.le
   let E_bad:Finset K:=E_ret ∪ (ED ∪ (EJ ∪ (EM ∪ (EO ∪ E₀))))
   have hEbad_card:E_bad.card≤2_600_000_000:=by
    have h1:=(Finset.card_union_le E_ret _).trans
@@ -1104,7 +1096,7 @@ theorem small_gap_scalar_6430 [ProximityPrize.SubmissionBinaryLower.AlphaTermina
   have hTesc_le:T_esc.card≤1:=by
    have hsub:T_esc ⊆ T.filter fun P=> ∃ Tz:Finset K,3804<Tz.card∧∀ z∈Tz,triEval Q_esc z P=0:=by
     intro P hP;obtain ⟨hPT,hcnt⟩:=Finset.mem_filter.mp hP
-    refine Finset.mem_filter.mpr ⟨hPT,B P ∩ E₁,hcnt, ?_⟩
+    refine Finset.mem_filter.mpr ⟨hPT,B P ∩ E₁,hcnt,?_⟩
     intro z hz;rw[← hBconst P hPT z (Finset.mem_inter.mp hz).1]
     exact (Finset.mem_filter.mp (Finset.mem_inter.mp hz).2).2
    exact (Finset.card_le_card hsub).trans
@@ -1262,7 +1254,7 @@ theorem not_irred_kerD2_coeff1_zero {F0:ContactPoly K}
    rw[hi1,hcast,mul_one] at h0;exact h0
   ·rw[hf1];simp
   ·have h2d:=congrArg (fun Q:ContactPoly K=> ((Q.coeff 2).coeff j).coeff (i-1)) hD
-   simp only[coeff_contactDeriv,show (2:ℕ)≠0 by decide, ↓reduceIte,show (2:ℕ)-1=1 by rfl,
+   simp only[coeff_contactDeriv,show (2:ℕ)≠0 by decide,↓reduceIte,show (2:ℕ)-1=1 by rfl,
     hf1,Polynomial.derivative_zero,add_zero,Polynomial.coeff_zero,coeff_dXBi,
     Polynomial.coeff_derivative] at h2d
    have hi1:i-1+1=i:=by omega
@@ -1398,7 +1390,7 @@ theorem cubic_scalar_6410 (u:I→K) (F₀:ContactPoly K)
    have hDF:F.natDegree=3:=(cLiftZ_natDegree F₀).trans hdeg
    have hWF:wdeg wY F=W:=cLiftZ_wdeg
    have hZ:wYZ 1 F≤195:=(scalar_wYZ1_le_194 hW F₀ hD hdeg.le le_rfl).trans (by decide)
-   let L (i:I):= ∑ e,locC (fc e) *
+   let L (i:I):=∑ e,locC (fc e) *
     kerDLocalPoly (C (BinaryIRSProfile.domain i)) (linePow u (fun _=> 0) 1 i) e.1
    have hL (i:I):L i≠0:=B6401PointSurplus.localShift_ne_zero _ _ fc (hF ▸ hirrF.ne_zero)
    let k (i:I):=B6401PointSurplus.exactTwOrd (L i)
@@ -1438,7 +1430,7 @@ theorem cubic_scalar_6410 (u:I→K) (F₀:ContactPoly K)
     ·intro i hi;simpa using (Finset.mem_filter.mp hi).2
     ·change ((CubicPolar67.polar F).map (Polynomial.mapRingHom (evalRingHom z))).eval P ≠ 0
      have hz:evalZContact F z=F₀:=by rw[evalZContact_cLiftZ]
-     rw [← CubicPolar67.special, hz]
+     rw [← CubicPolar67.special,hz]
      exact (Finset.mem_filter.mp hP).2
    exact (B6402ScalarEquation.count Φ hΦ t.resultantHeight hHZ ∅ hroom clean hΦvan).trans (hB.trans hdeg_le)
  have hcov:T ⊆ clean ∪ bad:=by
@@ -1452,8 +1444,8 @@ private theorem scalar_of_recovery_equation
   {u:I→K} {F₀:ContactPoly K} (model:B6407WeightedQuadratic.Model u (fun _=> 0))
   (lift:model.F=cLiftZ F₀) {bound H:ℕ}
   (room:H<Fintype.card K) (priced:bound≤99950)
-  (equation: ∃ R:BiPoly (Polynomial K),R≠0∧R.natDegree≤ bound ∧
-   (∀ j a,((R.coeff j).coeff a).natDegree≤ H) ∧
+  (equation: ∃ R:BiPoly (Polynomial K),R≠0∧R.natDegree≤ bound∧
+   (∀ j a,((R.coeff j).coeff a).natDegree≤ H)∧
    ∀ (z:K) (P:K[X]) (U:Finset I),P.natDegree≤ wY→A≤ U.card →
     (∀ i∈U,P.eval (BinaryIRSProfile.domain i)=u i+z*0) →
     evalContact (evalZContact model.F z) P=0 →
@@ -1498,7 +1490,7 @@ private lemma mapC_kerDLocalPoly (x0 y0:K) (e:ℕ × ℕ × ℕ × ℕ):
 theorem htw_lift_const {W_F d:ℕ} (u:I→K) (fc:KerDIdx wY W_F d→K) (i:I) (r:ℕ):
   (twOrdGE (∑ e:KerDIdx wY W_F d,locC (fc e)*kerDLocalPoly (BinaryIRSProfile.domain i) (u i) e.1) r →
    twOrdGE (∑ e:KerDIdx wY W_F d,locC (Polynomial.C (fc e)) *
-    kerDLocalPoly (C (BinaryIRSProfile.domain i)) (C (u i)) e.1) r) ∧
+    kerDLocalPoly (C (BinaryIRSProfile.domain i)) (C (u i)) e.1) r)∧
   ((∃ p q,p+q=r∧twCoeff (∑ e:KerDIdx wY W_F d,locC (fc e) *
     kerDLocalPoly (BinaryIRSProfile.domain i) (u i) e.1) p q≠0) →
    (∃ p q,p+q=r∧twCoeff (∑ e:KerDIdx wY W_F d,locC (Polynomial.C (fc e)) *
@@ -1523,7 +1515,7 @@ theorem htw_lift_const {W_F d:ℕ} (u:I→K) (fc:KerDIdx wY W_F d→K) (i:I) (r:
   change Polynomial.map Polynomial.C (twCoeff _ p q)=0
   rw[h p q hpq,Polynomial.map_zero]
  ·rintro ⟨p,q,hpq,hne⟩
-  refine ⟨p,q,hpq, ?_⟩
+  refine ⟨p,q,hpq,?_⟩
   simp only[twCoeff,Polynomial.coeff_map,Polynomial.coe_mapRingHom]
   exact (Polynomial.map_ne_zero_iff Polynomial.C_injective).mpr hne
 theorem quadratic_scalar_6410 (u:I→K) (F₀:ContactPoly K)
@@ -1620,7 +1612,7 @@ theorem quadratic_scalar_6410 (u:I→K) (F₀:ContactPoly K)
       rw[← cLiftZ_sum_kerDBasisPoly,← hF0_eq]
      have inv:contactDeriv F=0:=by
       apply ((mem_kerD_iff_exists_unique_coords (wY:=wY) (W:=W_F) (s:=2) (by decide) F).mpr ?_).1
-      refine ⟨fc,eq, ?_⟩
+      refine ⟨fc,eq,?_⟩
       intro c hc;funext i
       rw[← B6402SeedCoordinates.coord_sum (by decide:0<wY) c i,← hc,eq,
        B6402SeedCoordinates.coord_sum (by decide:0<wY)]

@@ -6,13 +6,13 @@ set_option Elab.async false
 /-!
 # Concrete 64.01-bit parameters and linearized domain vanishing polynomial
 Defines the 64.01-bit challenge parameters:
-- `radius := 78633206 / 268435456` (`δ ≈ 0.292931535...`),
-- `A := 1482831` (`⌈2^21 · (1 - δ)⌉ = 1482831`),
-- `D := 1048575` (`baseDimension - 1`),
-- `N := 2097152` (`2^21`),
-- `score := 6401` (`(1 - δ)^128 ≤ 2^(-64.01)`),
-and proves that the domain vanishing polynomial `N_dom = ∏ i, (X - C (domain i))`
-is `𝔽₂`-linearized with nonzero linear coefficient `c₀ ≠ 0`, so every term above `X^2`
+- `radius:=78633206 / 268435456` (`δ ≈ 0.292931535...`),
+- `A:=1482831` (`⌈2^21 · (1 - δ)⌉ = 1482831`),
+- `D:=1048575` (`baseDimension - 1`),
+- `N:=2097152` (`2^21`),
+- `score:=6401` (`(1 - δ)^128 ≤ 2^(-64.01)`),
+and proves that the domain vanishing polynomial `N_dom = ∏ i,(X - C (domain i))`
+is `𝔽₂`-linearized with nonzero linear coefficient `c₀ ≠ 0`,so every term above `X^2`
 has exponent divisible by `4`.
 -/
 namespace ProximityPrize.SubmissionBinaryLower
@@ -112,7 +112,7 @@ lemma subDomPoly_add_one (k:ℕ) (hk:k+1≤21):
    have heq:(⟨2^k+m,lt_of_lt_of_le hm2 (Nat.pow_le_pow_right (by norm_num) hk)⟩:Idx) =
      ⟨2^k ^^^ m,Nat.xor_lt_two_pow hpow_lt hm_lt⟩:=Fin.ext hxor
    rw[heq,domain_xor hpow_lt hm_lt]
-  simp only[f1,f0,hm',hm2, ↓reduceDIte,hdom,sub_comp,X_comp,C_comp,map_add]
+  simp only[f1,f0,hm',hm2,↓reduceDIte,hdom,sub_comp,X_comp,C_comp,map_add]
   have hneg: ∀ x:Fld[X],-x=x:=CharTwo.neg_eq
   simp only[sub_eq_add_neg,hneg]
   ring
@@ -225,7 +225,7 @@ theorem subDomPoly_linearized_and_coeff1 (k:ℕ) (hk:k≤21):
     dsimp only at hval
     have:=i.isLt
     omega
-   refine ⟨?_, ?_⟩
+   refine ⟨?_,?_⟩
    ·rw[hsq]
     exact linearized_add (linearized_sq _ hlin) (linearized_C_mul hlin _)
    ·rw[hsq,coeff_add,coeff_C_mul]
@@ -238,20 +238,20 @@ theorem subDomPoly_linearized_and_coeff1 (k:ℕ) (hk:k≤21):
     rw[hsq1,zero_add]
     exact mul_ne_zero hvk_ne hc1
 private lemma linearized_tail_dvd_four (P:Fld[X]) (hlin:IsLinearized P) (hc1:P.coeff 1≠0):
-  ∃ c0 c1:Fld,c0≠0 ∧
+  ∃ c0 c1:Fld,c0≠0∧
    ∀ n,(P-C c0*(Polynomial.X:Fld[X])-C c1*(Polynomial.X:Fld[X])^2).coeff n≠0→4∣n:=by
  refine ⟨P.coeff 1,P.coeff 2,hc1,fun n hn=> ?_⟩
  have h1:n≠1:=by
   intro h;subst h
   apply hn
   have hne:(1:ℕ)≠2:=by omega
-  simp only[coeff_sub,coeff_C_mul,coeff_X,coeff_X_pow, ↓reduceIte,hne,
+  simp only[coeff_sub,coeff_C_mul,coeff_X,coeff_X_pow,↓reduceIte,hne,
    mul_one,mul_zero,sub_self]
  have h2:n≠2:=by
   intro h;subst h
   apply hn
   have hne:(1:ℕ)≠2:=by omega
-  simp only[coeff_sub,coeff_C_mul,coeff_X,coeff_X_pow, ↓reduceIte,hne,
+  simp only[coeff_sub,coeff_C_mul,coeff_X,coeff_X_pow,↓reduceIte,hne,
    mul_one,mul_zero,sub_zero,sub_self]
  have hN:P.coeff n≠0:=by
   intro h0
@@ -263,10 +263,10 @@ private lemma linearized_tail_dvd_four (P:Fld[X]) (hlin:IsLinearized P) (hc1:P.c
   by_contra hjlt
   have hjle:j=0∨j=1:=by omega
   rcases hjle with rfl | rfl;exact h1 rfl;exact h2 rfl
- refine ⟨2^(j-2), ?_⟩
+ refine ⟨2^(j-2),?_⟩
  rw[show (4:ℕ)=2^2 from rfl,← pow_add,Nat.add_sub_of_le hj]
 theorem Ndom_structure:
-  ∃ c0 c1:Fld,c0≠0 ∧
+  ∃ c0 c1:Fld,c0≠0∧
    ∀ n,(Ndom-C c0*(Polynomial.X:Fld[X])-C c1*(Polynomial.X:Fld[X])^2).coeff n≠0→4∣n:=by
  have ⟨hlin,hc1⟩:=subDomPoly_linearized_and_coeff1 21 le_rfl
  rw[subDomPoly_21] at hlin hc1

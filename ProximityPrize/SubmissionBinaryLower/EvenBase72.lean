@@ -6,11 +6,10 @@ set_option Elab.async false
 set_option maxHeartbeats 8000000
 set_option maxRecDepth 6000
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
-def EvenSlot72 (active:Bool) (i b v k r e w a g c D:ℤ) : Prop :=
- AstraLog6430.EvenSite47 16 i b v k r e w a g c ∧
- 0≤g ∧ c=g-16*((g/16)%2) ∧
- (if active then ∃ z u n:ℤ, T60.EFrame false 4 3 i b v k r e w g a z u n D else 16 ∣ k-r+w)
-
+def EvenSlot72 (active:Bool) (i b v k r e w a g c D:ℤ) : Prop:=
+ AstraLog6430.EvenSite47 16 i b v k r e w a g c∧
+ 0≤g∧c=g-16*((g/16)%2)∧
+ (if active then ∃ z u n:ℤ,T60.EFrame false 4 3 i b v k r e w g a z u n D else 16 ∣ k-r+w)
 theorem evSplit73 {d t:ℤ} (div:d∣t) (hd:0<d) (n:ℤ):t≤d*n∨d*(n+1)≤t:=by
  obtain ⟨w,rfl⟩:=div
  rcases le_or_gt w n with h|h

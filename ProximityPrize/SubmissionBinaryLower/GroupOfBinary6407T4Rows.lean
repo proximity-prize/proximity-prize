@@ -7,15 +7,6 @@ section
 section
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 8192
-/-!
-# Fast Pure-`Int` Kernel-Decidable Certificate Verifiers & Soundness Theorems (Binary 64.01)
-Provides zero-`Nat.gcd`, pure-`Int` boolean checkers (`decide`-compatible, ZERO `native_decide`)
-and 100% formal soundness proofs connecting directly to:
-- `B6401ContactKerD.varsKerDUpperQ` & `B6407FarkasVerifier.vquotLbQ`,
-- `B6407HybridP64.card_le_of_biPoly_pow` & `B6407HybridP64.hybrid_p64_card_le`,
-- Sparse integer Farkas duality for ALL 116 Table 4 branches (both infeasibility and single-`(m, s)` surplus),
-- Compact integer-weight dual certificates for Tables 1,2,and 3!
--/
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6407IntFarkas
 open B6401Params B6401ContactKerD B6401ResultantOrd B6407FarkasVerifier B6407HybridP64
@@ -57,7 +48,7 @@ lemma varsKerDUpperNum_eq (wY s:ℕ) (hwY:0<wY) (Wnum Wden:ℤ) (hden:0<Wden):
    u1N*u1N+4*Wden*u0N+8*(wY:ℤ)*Wden*Wden
   else 0
  have hfold:varsKerDUpperNum wY s Wnum Wden =
-   ∑ k∈Finset.range (s+1), ∑ r∈Finset.range 2,term k r:=by
+   ∑ k∈Finset.range (s+1),∑ r∈Finset.range 2,term k r:=by
   unfold varsKerDUpperNum
   have hinner: ∀ (acc:ℤ) (k:ℕ),
     (List.range 2).foldl (fun acc2 r=>

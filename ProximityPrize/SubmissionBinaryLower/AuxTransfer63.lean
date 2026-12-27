@@ -13,10 +13,6 @@ local notation (priority:=high) "X" => Polynomial.X
 variable {L:Type} [Field L] [CharP L 2]
 local notation "E" => Ext L
 local notation "ι" => emb L
-
-/-- Test the projected mass against a second form. The second form may have
-higher order at the sample points. Symmetry of the kernel lets us transfer
-the bound to any test path by projecting the path itself. -/
 theorem Paths.transfer63 {Γ I A:Type} [Fintype I] [Fintype A] (p:Paths Γ)
  (y:I→Γ) (r:I→ℝ) (b:ℝ) (bn:0≤b) (α:A→Γ)
  (bd:∀i,p.run y r (y i)≤b+∑j,p.d (y i) (α j)) (s:Γ):
@@ -44,7 +40,6 @@ theorem Paths.transfer63 {Γ I A:Type} [Fintype I] [Fintype A] (p:Paths Γ)
  apply Finset.sum_le_sum
  intro i _
  rw[p.sym (y i)]
-
 namespace Inputs
 variable {I:Type} [Fintype I] {g B f:L[X][X]} {d e:ℕ} {P Q:I→ L[X]}
  {a p k M:I→ℕ} {w:ℕ}
@@ -93,7 +88,6 @@ theorem testVia64 [Infinite L] {a₁:I→ℕ} {w₁:ℕ} (v:Inputs g B d e P Q a
   rw[pow_one,X_dvd_iff,coeff_zero_eq_eval_zero,eval_sub,eval_mul,one_mul]
   exact sub_eq_zero.mpr e.symm
  simpa using atLeast m dvd
-
 theorem dualPos63 [Infinite L] (v:Inputs g B d e P Q a a M) (pos:∀i,0< M i)
  (pm:∀i,2*p i≤M i) (sh:fan54 P Q p 1)
  (trial:Trial g d P Q p w) (fd:f.natDegree≤5) (pay:∀i,X^(a i)∣form f 5 (P i) (Q i))

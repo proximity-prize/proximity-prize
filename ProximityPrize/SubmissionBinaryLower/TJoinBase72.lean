@@ -1,58 +1,27 @@
 import ProximityPrize.SubmissionBinaryLower.TLongCaps69
 import ProximityPrize.SubmissionBinaryLower.LocalPay72PriceProofG25663x257tr12
-
 import ProximityPrize.SubmissionBinaryLower.TModThree70
-
 import ProximityPrize.SubmissionBinaryLower.TLocalF2Final70
-
-
 import ProximityPrize.SubmissionBinaryLower.PureAt72
 import ProximityPrize.SubmissionBinaryLower.MarkAt71
-
-
-
-
-
 import ProximityPrize.SubmissionBinaryLower.TAsymJet70
 import ProximityPrize.SubmissionBinaryLower.TZ3high70
-
 import ProximityPrize.SubmissionBinaryLower.RatioStep70
 import ProximityPrize.SubmissionBinaryLower.RatioPoint69
 import ProximityPrize.SubmissionBinaryLower.Bypass69
 import ProximityPrize.SubmissionBinaryLower.TMoveAt69
 import ProximityPrize.SubmissionBinaryLower.AuxCaps70
 import ProximityPrize.SubmissionBinaryLower.TLongCaps68
-
-
 import ProximityPrize.SubmissionBinaryLower.TLongWide69
 import ProximityPrize.SubmissionBinaryLower.TLongDeep69
-
-
-
-
 import ProximityPrize.SubmissionBinaryLower.Mid72
 import ProximityPrize.SubmissionBinaryLower.TZHLast70
-
 import ProximityPrize.SubmissionBinaryLower.TMiddle69
 import ProximityPrize.SubmissionBinaryLower.ThinSite69
 import ProximityPrize.SubmissionBinaryLower.TZH4New66
-
-
-
-
 import ProximityPrize.SubmissionBinaryLower.JointPair69
-
-
-
-
-
 import ProximityPrize.SubmissionBinaryLower.RatioSlack71
-
 import ProximityPrize.SubmissionBinaryLower.TLocalThin169
-
-
-
-
 import ProximityPrize.SubmissionBinaryLower.EvenCuts47
 set_option linter.all false
 set_option Elab.async false
@@ -196,7 +165,7 @@ theorem small_at (data:A.TerminalData B r) (input:NativeInputs A r)
   let w:=g-ord x (ext R)
   let a:=ord x (ext (planeMap (D.gj 2)))
   let c:=terminalDerivativeCharge j J x
-  (j≤1 → 0≤21*k+39*r₀-15*e₀-40*w+20*c+100*i-11*b-42*v+8*(a-a%2)) ∧
+  (j≤1 → 0≤21*k+39*r₀-15*e₀-40*w+20*c+100*i-11*b-42*v+8*(a-a%2))∧
   (j=2 → (∃ f:EL,rho data=f^2) → 0≤43*k+42*r₀-18*e₀-56*w+27*c+100*i-86*v+8*(a-a%2)):=by
  obtain ⟨kind,atSite⟩:=exists_terminalSiteAt D input.cap x
  obtain ⟨m,pr⟩:=data.point_rows input.p0 input.bn input.qn input.p2 input.q2 input.r2
@@ -222,8 +191,8 @@ theorem small_at (data:A.TerminalData B r) (input:NativeInputs A r)
  have loss:n.shiftedLoss=2*w-r:=by
   have:=pr.loss
   have ph:=pr.phi_eq
-  dsimp only[r,w]; clear * - hr this ph;omega
- have cases:w≤ r+i∨(w=2*n.secondNumerator+n.leading-r∧w≤2*r+i ∧
+  dsimp only[r,w];clear * - hr this ph;omega
+ have cases:w≤ r+i∨(w=2*n.secondNumerator+n.leading-r∧w≤2*r+i∧
    5*w≤4*n.secondNumerator+4*r-2*n.finalSource+5*i+2):=by
   by_cases hw:w≤ r+i
   ·exact Or.inl hw
@@ -232,29 +201,29 @@ theorem small_at (data:A.TerminalData B r) (input:NativeInputs A r)
    by_contra! h
    have hh:=pr.second_numerator_nonneg
    have:=(wall1_caseA_bounds pr (by clear * - h hh;omega)).2.2.2.1
-   dsimp only[r,w,i] at hw; clear * - this hw;omega
+   dsimp only[r,w,i] at hw;clear * - this hw;omega
   have cl:n.crossPolynomial< n.secondNumerator:=by
    by_contra! h
    have aux:=(wall1_caseB_ge pr gp h).2.2
    have:=st.ii
-   dsimp only[r,w,i] at hw; clear * - hw this aux;omega
+   dsimp only[r,w,i] at hw;clear * - hw this aux;omega
   obtain ⟨gc,qc,rg,_,_⟩:=wall1_caseB_lt pr gp cl
   have sh:n.shiftedRoot=r-w:=by
-   have:=pr.w_eq; have hh:=pr.phi_eq
-   dsimp only[r,w]; clear * - this hh gc hr;omega
+   have:=pr.w_eq;have hh:=pr.phi_eq
+   dsimp only[r,w];clear * - this hh gc hr;omega
   have equ:w=2*n.secondNumerator+n.leading-r:=by
    have hp:=pr.polar_eq
    have hh:=pr.polar_triangle
    have hq:=pr.shift_triangle
    have hk : -i≤n.determinantRoot:=st.k
-   dsimp only[i,w,r] at hw sh ⊢; clear * - hp hh hq hk hw sh;omega
-  have qi:0 ≤ i∧i≤1:=by have:=st.ii; have hv:=st.vn; have hi:=st.iv; unfold i; omega
+   dsimp only[i,w,r] at hw sh ⊢;clear * - hp hh hq hk hw sh;omega
+  have qi:0 ≤ i∧i≤1:=by have:=st.ii;have hv:=st.vn;have hi:=st.iv;unfold i;omega
   have bound:w-i≤ n.effectivePole:=by
    have hp:=pr.shift_cap
-   dsimp only[r,w,i] at hw loss qi ⊢; clear * - hp qc hw qi loss rg;omega
+   dsimp only[r,w,i] at hw loss qi ⊢;clear * - hp qc hw qi loss rg;omega
   have lim:w≤2*r+i:=by
    have:=pr.effective_pole_cap
-   unfold r at *; clear * - this bound qc;omega
+   unfold r at *;clear * - this bound qc;omega
   refine ⟨equ,lim,?_⟩
   have pay:=pr.middle_plane
   have hcf:=pr.cross_formula
@@ -314,7 +283,7 @@ variable {A:NativeAlphaData s p q R T}
 variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
 section
 noncomputable def basicSites (A:NativeAlphaData s p q R T)
-  (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q):Finset L :=
+  (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q):Finset L:=
  let g:=ext (planeMap (A.secondG B))
  let rv:=ext R
  let k:=ext A.terminalK
@@ -343,13 +312,13 @@ theorem account (data:A.TerminalData B r) (input:NativeInputs A r)
  have us:(((terminalSupport g ∪ terminalSupport rv) ∪ (terminalSupport k ∪ terminalSupport d)) ∪
   (terminalSupport y ∪ (alphaThreeSites D ∪ orderOneSites D))) ∪
   (terminalSupport lead ∪ ((D.gj 2).map (algebraMap K L)).roots.toFinset) ⊆ sites:=hs
- have sg:terminalSupport g ⊆ sites:=by intro x hx; apply us; simp[hx]
- have sr:terminalSupport rv ⊆ sites:=by intro x hx; apply us; simp[hx]
- have sk:terminalSupport k ⊆ sites:=by intro x hx; apply us; simp[hx]
- have sd:terminalSupport d ⊆ sites:=by intro x hx; apply us; simp[hx]
- have sy:terminalSupport y ⊆ sites:=by intro x hx; apply us; simp[hx]
- have sv:alphaThreeSites D ⊆ sites:=by intro x hx; apply us; simp[hx]
- have sb:orderOneSites D ⊆ sites:=by intro x hx; apply us; simp[hx]
+ have sg:terminalSupport g ⊆ sites:=by intro x hx;apply us;simp[hx]
+ have sr:terminalSupport rv ⊆ sites:=by intro x hx;apply us;simp[hx]
+ have sk:terminalSupport k ⊆ sites:=by intro x hx;apply us;simp[hx]
+ have sd:terminalSupport d ⊆ sites:=by intro x hx;apply us;simp[hx]
+ have sy:terminalSupport y ⊆ sites:=by intro x hx;apply us;simp[hx]
+ have sv:alphaThreeSites D ⊆ sites:=by intro x hx;apply us;simp[hx]
+ have sb:orderOneSites D ⊆ sites:=by intro x hx;apply us;simp[hx]
  have av:=sum_allowance_le D sites
  obtain ⟨hg,hk,hy,hr,hd⟩:=wall1_global_degrees data input.bn input.qn input.q2 input.width
  change spatialDegree g=_ at hg
@@ -359,7 +328,7 @@ theorem account (data:A.TerminalData B r) (input:NativeInputs A r)
  change 2*spatialDegree d=_ at hd
  have osum:(∑ x∈sites,ord x lead%2)=((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ):=by
   have cover:((D.gj 2).map (algebraMap K L)).roots.toFinset ⊆ sites:=by
-   intro x hx; apply us; simp[hx]
+   intro x hx;apply us;simp[hx]
   have he:=reduced_leading_degree_eq_odd_sum (algebraMap K L) (D.gj 2) D.g2_ne_zero sites cover
   rw[he,Nat.cast_sum]
   apply Finset.sum_congr rfl
@@ -368,7 +337,7 @@ theorem account (data:A.TerminalData B r) (input:NativeInputs A r)
   rw[extended_polynomial_order]
   omega
  have asum:(∑ x∈sites,ord x lead)=((D.gj 2).natDegree:ℤ):=by
-  have cover:terminalSupport lead⊆sites:=by intro x hx; apply us; simp[hx]
+  have cover:terminalSupport lead⊆sites:=by intro x hx;apply us;simp[hx]
   have nz:planeMap (D.gj 2)≠0:=fun he =>
    D.g2_ne_zero ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using he))
   rw[terminal_sum_degree lead sites cover]
@@ -487,8 +456,8 @@ theorem sum_f2 (data:A.TerminalData B r) (input:NativeInputs A r)
   exact pay
  have e0:((alphaY (C A.eta) B.num B.den).natDegree:ℤ)≤120000:=by omega
  have more73:
-     (59*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)≤4194400+52*(B.den.natDegree:ℤ) ∧ 48*B6444Jet.Mass (A.secondG B) (alphaY (C A.eta) B.num B.den) S≤2097152+8*B.den.natDegree+17*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)) ∨
-     (∀x:L,ord x (ext (planeMap (A.secondG B)))=4→ ord x (ext (A.terminalY B))=1) ∨
+     (59*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)≤4194400+52*(B.den.natDegree:ℤ)∧48*B6444Jet.Mass (A.secondG B) (alphaY (C A.eta) B.num B.den) S≤2097152+8*B.den.natDegree+17*((alphaY (C A.eta) B.num B.den).natDegree:ℤ))∨
+     (∀x:L,ord x (ext (planeMap (A.secondG B)))=4→ ord x (ext (A.terminalY B))=1)∨
      240*B6444Jet.Mass (A.secondG B) (alphaY (C A.eta) B.num B.den) S≤2097152+130*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)+12*B.den.natDegree:=by
   by_cases lo:110000≤((alphaY (C A.eta) B.num B.den).natDegree:ℤ)
   ·exact .inr (B6444Jet.joint4Simple73 A B J e Jn en gPow dPow num S lo e0)
@@ -720,7 +689,7 @@ theorem sum_f3 (data:A.TerminalData B r) (input:NativeInputs A r)
  have dd:=Int.cast_le (R:=ℚ).mpr dn
  simp only[Int.cast_add,Int.cast_sub,Int.cast_mul,Int.cast_ofNat,Int.cast_zero] at pp dd
  linarith only[ii,iv,ik,ir,ie,iw,ig,ic,pp,dd]
-private def longUpper73 : LongRate70 :=⟨13,20,-33,0,-20,50,-36,20,0⟩
+private def longUpper73 : LongRate70:=⟨13,20,-33,0,-20,50,-36,20,0⟩
 private theorem longUpper73_ok {j l:ℕ} (lj:l+3≤j) (mid:4≤l) :
     longUpper73.Good72 2 j l:=by
  refine ⟨by decide,by decide,by decide,?_⟩
@@ -750,14 +719,12 @@ private theorem moved_account69 {x:ℕ→ℚ} {z:ℚ} {i b v k t y w g a z0 c d 
   have l:=Int.cast_le (R:=ℚ).mpr le
   push_cast at h l
   linarith only[ii,iv,ik,ir,ie,iw,ig,h,dnQ,l]
-
 private theorem moving_degree69 {v:K[X]} (vn:v≠0) (S:Finset L)
   (hv:terminalSupport (ext (planeMap v))⊆S) :
    (∑ x∈S,ord x (ext (planeMap v)))=(v.natDegree:ℤ):=by
  have nz:planeMap v≠0:=fun he =>
   vn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using he))
  rw[terminal_sum_degree _ S hv,spatialDegree_extend _ _ nz,spatialDegree_algebraMap]
-
 theorem moving_ll69 (data:A.TerminalData B r) (input:NativeInputs A r)
   (j:ℕ) (J e:K[X]) (Jn:J≠0) (en:e≠0)
   (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j))
@@ -794,8 +761,7 @@ theorem moving_ll69 (data:A.TerminalData B r) (input:NativeInputs A r)
  simp only[LongRate70.due,LongRate70.value,longUpper73,zero_mul,add_zero,
    Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,cs,ps] at pay73
  exact moved_account69 ac bound gap mass pay le better pay73
-
-private def longShort70 : LongRate70 :=⟨24,23,-12,-5,-23,50,-64,23,0⟩
+private def longShort70 : LongRate70:=⟨24,23,-12,-5,-23,50,-64,23,0⟩
 private theorem longShort70_ok {j l:ℕ} (lj:l+3≤j) (h:2≤l) (mid:l≤3) :
     longShort70.Good j l:=by
  refine ⟨by decide,by decide,?_⟩
@@ -804,7 +770,7 @@ private theorem longShort70_ok {j l:ℕ} (lj:l+3≤j) (h:2≤l) (mid:l≤3) :
  simp only[LongRate70.value,longShort70,zero_mul,add_zero]
  have le:(if 0<g then e else 0)≤e:=by split <;> first | exact le_rfl | exact ft.st.en
  linarith only[p,le]
-private def longShort71 : LongRate70 :=⟨31,31,-14,-6,-31,63,-75,31,0⟩
+private def longShort71 : LongRate70:=⟨31,31,-14,-6,-31,63,-75,31,0⟩
 private theorem longShort71_ok {j l:ℕ} (lj:l+3≤j) (h:2≤l) (mid:l≤3) :
     longShort71.Good j l:=by
  refine ⟨by decide,by decide,?_⟩
@@ -812,7 +778,7 @@ private theorem longShort71_ok {j l:ℕ} (lj:l+3≤j) (h:2≤l) (mid:l≤3) :
  have p:=frllshort71 node ft (by omega) (by omega) lj h mid
  simp only[LongRate70.value,longShort71,zero_mul,add_zero]
  linarith only[p]
-private def longShortA72 : LongRate70 :=⟨30,30,-13,-6,-30,62,-73,30,0⟩
+private def longShortA72 : LongRate70:=⟨30,30,-13,-6,-30,62,-73,30,0⟩
 private theorem longShortA72_ok {j l:ℕ} (lj:l+3≤j) (h:2≤l) (mid:l=2) :
     longShortA72.Good72 0 j l:=by
  refine ⟨by decide,by decide,by decide,?_⟩
@@ -820,7 +786,7 @@ private theorem longShortA72_ok {j l:ℕ} (lj:l+3≤j) (h:2≤l) (mid:l=2) :
  have p:=frllshortA72 node sharp ft (by omega) (by omega) lj h mid pos floor
  simp only[LongRate70.value,longShortA72,zero_mul,add_zero]
  linarith only[p]
-private def longShortB73 : LongRate70 :=⟨135,150,-75,-21,-150,276,-350,150,0⟩
+private def longShortB73 : LongRate70:=⟨135,150,-75,-21,-150,276,-350,150,0⟩
 private theorem longShortB73_ok {j l:ℕ} (lj:l+3≤j) (h:2≤l) (mid:l=3) :
     longShortB73.Good72 4 j l:=by
  refine ⟨by decide,by decide,by decide,?_⟩
@@ -828,7 +794,7 @@ private theorem longShortB73_ok {j l:ℕ} (lj:l+3≤j) (h:2≤l) (mid:l=3) :
  have p:=frllshortB73 node sharp ft (by omega) (by omega) lj h mid pos floor
  simp only[LongRate70.value,longShortB73,zero_mul,add_zero]
  linarith only[p]
-private def longShort73 : LongRate70 :=⟨384,368,-224,-80,-367,800,-1024,368,0⟩
+private def longShort73 : LongRate70:=⟨384,368,-224,-80,-367,800,-1024,368,0⟩
 private theorem longShort73_ok {j l:ℕ} (lj:l+3≤j) (h:2≤l) (mid:l≤3) :
     longShort73.Good j l:=by
  refine ⟨by decide,by decide,?_⟩
@@ -852,7 +818,7 @@ private theorem longShort70_account {cash:ℚ} {x:ℕ→ℚ} {z:ℚ} {i b v k t 
   (extra:99*(db:ℤ)+62*dp≤31*k+31*(2*t+y)+(-14)*y+(-6)*(g-w)+(-31)*g+63*i+(-75)*v+31*d)
   (limit:1216*(db:ℤ)+752*dp≤384*k+368*(2*t+y)+(-224)*y+(-80)*(g-w)+(-367)*g+800*i+(-1024)*v+368*d)
   {fund:ℤ} (refund:(fund:ℚ)≤cash)
-  (added:96*(db:ℤ)+60*dp≤30*k+30*(2*t+y)+(-13)*y+(-6)*(g-w)+(-30)*g+62*i+(-73)*v+30*d ∨ 441*(db:ℤ)+285*dp≤135*k+150*(2*t+y)+(-75)*y+(-21)*(g-w)+(-150)*g+276*i+(-350)*v+150*d+4*fund):
+  (added:96*(db:ℤ)+60*dp≤30*k+30*(2*t+y)+(-13)*y+(-6)*(g-w)+(-30)*g+62*i+(-73)*v+30*d∨441*(db:ℤ)+285*dp≤135*k+150*(2*t+y)+(-75)*y+(-21)*(g-w)+(-150)*g+276*i+(-350)*v+150*d+4*fund):
   LLBill69 x z db dp dt cash:=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
  right;left;refine ⟨⟨lo,?_,?_,?_⟩,?_⟩
@@ -879,8 +845,7 @@ private theorem longShort70_account {cash:ℚ} {x:ℕ→ℚ} {z:ℚ} {i b v k t 
    have dn:=Int.cast_le (R:=ℚ).mpr dn
    push_cast at h dn
    linarith only[refund,ii,iv,ik,ir,ie,iw,ig,h,dn]
-
-private def longArc70 : LongRate70 :=⟨26,26,-52,-5,-26,47,-79,26,57⟩
+private def longArc70 : LongRate70:=⟨26,26,-52,-5,-26,47,-79,26,57⟩
 private theorem longArc70_ok {j l:ℕ} (lj:l+3≤j) (h:2≤l) (mid:l=4) :
     longArc70.Good j l:=by
  refine ⟨by decide,by decide,?_⟩
@@ -888,7 +853,7 @@ private theorem longArc70_ok {j l:ℕ} (lj:l+3≤j) (h:2≤l) (mid:l=4) :
  have p:=frllarc69 node sharp ft (by omega) (by omega) lj h mid
  simp only[LongRate70.value,longArc70,zero_mul,add_zero]
  linarith only[p]
-private def longArc71 : LongRate70 :=⟨57,57,-114,-11,-57,129,-138,57,99⟩
+private def longArc71 : LongRate70:=⟨57,57,-114,-11,-57,129,-138,57,99⟩
 private theorem longArc71_ok {j l:ℕ} (lj:l+3≤j) (h:2≤l) (mid:l=4) :
     longArc71.Good j l:=by
  refine ⟨by decide,by decide,?_⟩
@@ -896,7 +861,7 @@ private theorem longArc71_ok {j l:ℕ} (lj:l+3≤j) (h:2≤l) (mid:l=4) :
  have p:=frllarc71 node sharp ft (by omega) (by omega) lj h mid
  simp only[LongRate70.value,longArc71,zero_mul,add_zero]
  linarith only[p]
-private def longArc72 : LongRate70 :=⟨19,21,-40,-3,-21,38,-49,21,46⟩
+private def longArc72 : LongRate70:=⟨19,21,-40,-3,-21,38,-49,21,46⟩
 private theorem longArc72_ok {j l:ℕ} (lj:l+3≤j) (h:2≤l) (mid:l=4) :
     longArc72.Good72 1 j l:=by
  refine ⟨by decide,by decide,by decide,?_⟩
@@ -926,8 +891,7 @@ private theorem longArc70_account {cash:ℚ} {x:ℕ→ℚ} {z:ℚ} {i b v k t y 
   have dn:=Int.cast_le (R:=ℚ).mpr dn
   push_cast at h dn
   linarith only[refund,ii,iv,ik,ir,ie,iw,ig,h,dn,fee]
-
-private def longLow70 : LongRate70 :=⟨21,21,-42,-4,-21,28,-58,21,48⟩
+private def longLow70 : LongRate70:=⟨21,21,-42,-4,-21,28,-58,21,48⟩
 private theorem longLow70_ok {j l:ℕ} (lj:l+3≤j) (h:2≤l) (mid:l=5) :
     longLow70.Good j l:=by
  refine ⟨by decide,by decide,?_⟩
@@ -935,7 +899,7 @@ private theorem longLow70_ok {j l:ℕ} (lj:l+3≤j) (h:2≤l) (mid:l=5) :
  have p:=frlllow69 node sharp ft (by omega) (by omega) lj h mid
  simp only[LongRate70.value,longLow70,zero_mul,add_zero]
  linarith only[p]
-private def longLow71 : LongRate70 :=⟨83,83,-166,-16,-83,99,-202,83,233⟩
+private def longLow71 : LongRate70:=⟨83,83,-166,-16,-83,99,-202,83,233⟩
 private theorem longLow71_ok {j l:ℕ} (lj:l+3≤j) (h:2≤l) (mid:l=5) :
     longLow71.Good j l:=by
  refine ⟨by decide,by decide,?_⟩
@@ -943,7 +907,7 @@ private theorem longLow71_ok {j l:ℕ} (lj:l+3≤j) (h:2≤l) (mid:l=5) :
  have p:=frlllow71 node sharp ft (by omega) (by omega) lj h mid
  simp only[LongRate70.value,longLow71,zero_mul,add_zero]
  linarith only[p]
-private def longLow72 : LongRate70 :=⟨7,32,-29,7,-32,52,-52,32,52⟩
+private def longLow72 : LongRate70:=⟨7,32,-29,7,-32,52,-52,32,52⟩
 private theorem longLow72_ok {j l:ℕ} (lj:l+3≤j) (h:2≤l) (mid:l=5) :
     longLow72.Good72 5 j l:=by
  refine ⟨by decide,by decide,by decide,?_⟩
@@ -973,8 +937,7 @@ private theorem longLow70_account {cash:ℚ} {x:ℕ→ℚ} {z:ℚ} {i b v k t y 
   have dn:=Int.cast_le (R:=ℚ).mpr dn
   push_cast at h dn
   linarith only[refund,ii,iv,ik,ir,ie,iw,ig,h,dn,fee]
-
-private def longDeep70 : LongRate70 :=⟨16,16,-32,-3,-16,32,-45,16,38⟩
+private def longDeep70 : LongRate70:=⟨16,16,-32,-3,-16,32,-45,16,38⟩
 private theorem longDeep70_ok {j l:ℕ} (lj:l+3≤j) (h:2≤l) (mid:l=6) :
     longDeep70.Good j l:=by
  refine ⟨by decide,by decide,?_⟩
@@ -982,7 +945,7 @@ private theorem longDeep70_ok {j l:ℕ} (lj:l+3≤j) (h:2≤l) (mid:l=6) :
  have p:=frlldeep69 node sharp ft (by omega) (by omega) lj h mid
  simp only[LongRate70.value,longDeep70,zero_mul,add_zero]
  linarith only[p]
-private def longDeep71 : LongRate70 :=⟨461,461,-922,-87,-461,1185,-1207,461,659⟩
+private def longDeep71 : LongRate70:=⟨461,461,-922,-87,-461,1185,-1207,461,659⟩
 private theorem longDeep71_ok {j l:ℕ} (lj:l+3≤j) (h:2≤l) (mid:l=6) :
     longDeep71.Good j l:=by
  refine ⟨by decide,by decide,?_⟩
@@ -990,7 +953,7 @@ private theorem longDeep71_ok {j l:ℕ} (lj:l+3≤j) (h:2≤l) (mid:l=6) :
  have p:=frlldeep71 node sharp ft (by omega) (by omega) lj h mid
  simp only[LongRate70.value,longDeep71,zero_mul,add_zero]
  linarith only[p]
-private def longDeep72 : LongRate70 :=⟨23,30,-53,-2,-30,64,-43,30,77⟩
+private def longDeep72 : LongRate70:=⟨23,30,-53,-2,-30,64,-43,30,77⟩
 private theorem longDeep72_ok {j l:ℕ} (lj:l+3≤j) (h:2≤l) (mid:l=6) :
     longDeep72.Good72 1 j l:=by
  refine ⟨by decide,by decide,by decide,?_⟩
@@ -1020,8 +983,7 @@ private theorem longDeep70_account {cash:ℚ} {x:ℕ→ℚ} {z:ℚ} {i b v k t y
   have dn:=Int.cast_le (R:=ℚ).mpr dn
   push_cast at h dn
   linarith only[refund,ii,iv,ik,ir,ie,iw,ig,h,dn,fee]
-
-private def longWide70 : LongRate70 :=⟨16,16,-32,-3,-16,40,-64,16,15⟩
+private def longWide70 : LongRate70:=⟨16,16,-32,-3,-16,40,-64,16,15⟩
 private theorem longWide70_ok {j l:ℕ} (lj:l+3≤j) (h:2≤l) (mid:l=7) :
     longWide70.Good j l:=by
  refine ⟨by decide,by decide,?_⟩
@@ -1029,7 +991,7 @@ private theorem longWide70_ok {j l:ℕ} (lj:l+3≤j) (h:2≤l) (mid:l=7) :
  have p:=frllwide69 node sharp ft (by omega) (by omega) lj h mid
  simp only[LongRate70.value,longWide70,zero_mul,add_zero]
  linarith only[p]
-private def longWide71 : LongRate70 :=⟨13,13,-26,-2,-13,15,-31,13,37⟩
+private def longWide71 : LongRate70:=⟨13,13,-26,-2,-13,15,-31,13,37⟩
 private theorem longWide71_ok {j l:ℕ} (lj:l+3≤j) (h:2≤l) (mid:l=7) :
     longWide71.Good j l:=by
  refine ⟨by decide,by decide,?_⟩
@@ -1037,7 +999,7 @@ private theorem longWide71_ok {j l:ℕ} (lj:l+3≤j) (h:2≤l) (mid:l=7) :
  have p:=frllwide71 node sharp ft (by omega) (by omega) lj h mid
  simp only[LongRate70.value,longWide71,zero_mul,add_zero]
  linarith only[p]
-private def longWide72 : LongRate70 :=⟨7000,7000,-14000,-1322,-7000,12008,-17061,7000,19678⟩
+private def longWide72 : LongRate70:=⟨7000,7000,-14000,-1322,-7000,12008,-17061,7000,19678⟩
 private theorem longWide72_ok {j l:ℕ} (lj:l+3≤j) (h:2≤l) (mid:l=7) :
     longWide72.Good j l:=by
  refine ⟨by decide,by decide,?_⟩
@@ -1071,8 +1033,7 @@ private theorem longWide70_account {cash:ℚ} {x:ℕ→ℚ} {z:ℚ} {i b v k t y
   have dn:=Int.cast_le (R:=ℚ).mpr dn
   push_cast at h dn
   linarith only[ii,iv,ik,ir,ie,iw,ig,h,dn,le]
-
-private def longBroad70 : LongRate70 :=⟨11,11,-19,-2,-11,25,-30,11,0⟩
+private def longBroad70 : LongRate70:=⟨11,11,-19,-2,-11,25,-30,11,0⟩
 private theorem longBroad70_ok {j l:ℕ} (lj:l+3≤j) (h:2≤l) (mid:4≤l) :
     longBroad70.Good j l:=by
  refine ⟨by decide,by decide,?_⟩
@@ -1080,7 +1041,7 @@ private theorem longBroad70_ok {j l:ℕ} (lj:l+3≤j) (h:2≤l) (mid:4≤l) :
  have p:=frllbroad69 node sharp ft (by omega) (by omega) lj h mid
  simp only[LongRate70.value,longBroad70,zero_mul,add_zero]
  linarith only[p]
-private def longBroad71 : LongRate70 :=⟨11,11,-22,-2,-11,23,-28,11,0⟩
+private def longBroad71 : LongRate70:=⟨11,11,-22,-2,-11,23,-28,11,0⟩
 private theorem longBroad71_ok {j l:ℕ} (lj:l+3≤j) (h:2≤l) (mid:4≤l) :
     longBroad71.Good j l:=by
  refine ⟨by decide,by decide,?_⟩
@@ -1088,7 +1049,7 @@ private theorem longBroad71_ok {j l:ℕ} (lj:l+3≤j) (h:2≤l) (mid:4≤l) :
  have p:=frllbroad71 node sharp ft (by omega) (by omega) lj h mid
  simp only[LongRate70.value,longBroad71,zero_mul,add_zero]
  linarith only[p]
-private def longBroad72 : LongRate70 :=⟨152,152,-304,-28,-152,390,-368,152,0⟩
+private def longBroad72 : LongRate70:=⟨152,152,-304,-28,-152,390,-368,152,0⟩
 private theorem longBroad72_ok {j l:ℕ} (lj:l+3≤j) (h:2≤l) (mid:4≤l) :
     longBroad72.Good j l:=by
  refine ⟨by decide,by decide,?_⟩
@@ -1122,7 +1083,6 @@ private theorem longBroad70_account {cash:ℚ} {x:ℕ→ℚ} {z:ℚ} {i b v k t 
   have dn:=Int.cast_le (R:=ℚ).mpr dn
   push_cast at h dn
   linarith only[ii,iv,ik,ir,ie,iw,ig,h,dn,le]
-
 private theorem oneMove73_account {cash:ℚ} {x:ℕ→ℚ} {z:ℚ} {i b v k t y w g a z0 c d:ℤ}
   {db dp dt:ℕ} (ac:Account x z i b v k t y w g a z0 c)
   (dn:d≤ -2) (lo:32≤yDegree x)
@@ -1140,12 +1100,11 @@ private theorem oneMove73_account {cash:ℚ} {x:ℕ→ℚ} {z:ℚ} {i b v k t y 
  have dn:=Int.cast_le (R:=ℚ).mpr dn
  push_cast at h dn
  linarith only[ii,iv,ik,ir,ie,iw,ig,h,dn]
-
 theorem sum_ll (data:A.TerminalData B r) (input:NativeInputs A r)
   (j:ℕ) (J e:K[X]) (Jn:J≠0) (en:e≠0)
   (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j))
   (df₂:(J*e).derivative≠0) (l:ℕ) (hl:1≤l) (lj:l+3≤j)
-  (f:EL) (df:rationalDerivative f≠0) (hf:rho data=f^(2^l)):Bill (terminalCoordinates A B r) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ) ∨ Bypass69 A B r:=by
+  (f:EL) (df:rationalDerivative f≠0) (hf:rho data=f^(2^l)):Bill (terminalCoordinates A B r) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ)∨Bypass69 A B r:=by
  have fn:f≠0:=by intro z;exact rho_ne data (by rw[hf,z,zero_pow (by positivity)])
  have hp:=at_frame data input j l (by omega) (.inl lj) J e Jn en gPow dPow f df hf
  by_cases h:l=1
@@ -1177,7 +1136,7 @@ theorem sum_ll (data:A.TerminalData B r) (input:NativeInputs A r)
     Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,cs,ps] at paid
   exact oneMove73_account ac bound small plain paid
  right
- by_cases special:l=6 ∧ yDegree (terminalCoordinates A B r)=1024
+ by_cases special:l=6∧yDegree (terminalCoordinates A B r)=1024
  ·obtain ⟨rfl,gap⟩:=special
   exact moving_ll69 data input j J e Jn en gPow dPow df₂ lj f df hf gap
  intro cut pole T₀ tn cn pn moved
@@ -1221,7 +1180,7 @@ theorem sum_ll (data:A.TerminalData B r) (input:NativeInputs A r)
     Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,cs,ps] at limit73
   have refund72:((∑x∈S,(refund49 D cut pole x:ℤ):ℤ):ℚ)≤(rebate49 D cut pole:ℚ):=by
    exact_mod_cast refund49_sum D cut pole S
-  rcases (show l=2 ∨ l=3 by omega) with atS|atS
+  rcases (show l=2∨l=3 by omega) with atS|atS
   ·have gd72:=longShortA72_ok lj two atS
    have extra72:=Finset.sum_le_sum (s:=S) (fun x _ =>
      shifted_at72 data input cut pole T₀ (moved data) j l longShortA72 0 gd72 hl lj J e Jn en gPow dPow f df hf x)
@@ -1359,7 +1318,6 @@ theorem sum_ll (data:A.TerminalData B r) (input:NativeInputs A r)
     Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,cs,ps] at pay73
   exact longWide70_account ac (bound 128 h7) lo.ge mass paid extra71 extra72 refund73 pay73
  exact wide up
-
 end
 end
 end

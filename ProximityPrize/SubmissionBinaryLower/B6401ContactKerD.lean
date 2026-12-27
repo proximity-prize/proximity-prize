@@ -8,13 +8,13 @@ namespace ProximityPrize.SubmissionBinaryLower
 namespace B6401ContactKerD
 open Polynomial
 open scoped BigOperators
-def rankKerD (m s:ℕ):ℕ :=
+def rankKerD (m s:ℕ):ℕ:=
  ∑ q∈Finset.range (min (s+1) m),
   let mq:=m-q
   mq*(mq+1)/2
    + (if q+1 ≤ s then mq*(mq+1)/2 else 0)
    + (if q+2 ≤ s then (s-1-q)*mq else 0)
-def varsKerDExact (wY W s:ℕ):ℕ :=
+def varsKerDExact (wY W s:ℕ):ℕ:=
  ∑ k∈Finset.range (s+1),
   ∑ r∈Finset.range 2,
    if k+r ≤ s then
@@ -26,7 +26,7 @@ def varsKerDExact (wY W s:ℕ):ℕ :=
      (bmax+1)*c0-wY*bmax*(bmax+1)/2
     else 0
    else 0
-def varsKerDUpperQ (wY:ℕ) (W_q:ℚ) (s:ℕ):ℚ :=
+def varsKerDUpperQ (wY:ℕ) (W_q:ℚ) (s:ℕ):ℚ:=
  ∑ k∈Finset.range (s+1),
   ∑ r∈Finset.range 2,
    if k+r ≤ s then
@@ -56,13 +56,13 @@ lemma sum_parity_block_eq (wY rem:ℕ) (hwY:0<wY) :
   have hle2:b*wY ≤ rem/2:=by
    have:2*(b*wY) ≤ rem:=by linarith
    omega
-  dsimp[c0]; omega
+  dsimp[c0];omega
  rw[Finset.sum_congr rfl hterm]
  have hle_tot:wY*bmax*(bmax+1)/2≤(bmax+1)*c0:=by
   have h1:bmax*wY ≤ rem/2:=by
    have h0:2*(bmax*wY) ≤ rem:=by
     have:=Nat.div_mul_le_self rem (2*wY)
-    dsimp[bmax] at *; linarith
+    dsimp[bmax] at *;linarith
    omega
   have h2:wY*bmax*(bmax+1)/2≤bmax*wY*(bmax+1):=by
    have:wY*bmax*(bmax+1)=bmax*wY*(bmax+1):=by ring
@@ -84,9 +84,9 @@ lemma sum_parity_block_eq (wY rem:ℕ) (hwY:0<wY) :
      have hmb:m≤bmax:=by omega
      have h0:2*(bmax*wY) ≤ rem:=by
       have:=Nat.div_mul_le_self rem (2*wY)
-      dsimp[bmax] at *; linarith
+      dsimp[bmax] at *;linarith
      have hmw:m*wY≤bmax*wY:=Nat.mul_le_mul_right wY hmb
-     dsimp[c0]; omega
+     dsimp[c0];omega
     have htri:(m+1)*m/2=m*(m-1)/2+m:=by
      cases m with
      | zero => simp
@@ -100,15 +100,15 @@ lemma sum_parity_block_eq (wY rem:ℕ) (hwY:0<wY) :
  have hdiv_eq:((wY*bmax*(bmax+1)/2:ℕ):ℤ) =
    (wY:ℤ)*(((bmax+1)*bmax/2:ℕ):ℤ):=by
   have h1:2∣(bmax+1)*bmax:=by
-   rw[mul_comm]; exact even_iff_two_dvd.mp (Nat.even_mul_succ_self bmax)
+   rw[mul_comm];exact even_iff_two_dvd.mp (Nat.even_mul_succ_self bmax)
   have h2:wY*bmax*(bmax+1)/2=wY*((bmax+1)*bmax/2):=by
    rw[show wY*bmax*(bmax+1)=wY*((bmax+1)*bmax) by ring]
    exact Nat.mul_div_assoc wY h1
-  rw[h2]; push_cast; rfl
+  rw[h2];push_cast;rfl
  have hZ:((∑ b∈Finset.range (bmax+1),(c0-b*wY):ℕ):ℤ) =
    (((bmax+1)*c0-wY*bmax*(bmax+1)/2:ℕ):ℤ):=by
   rw[Nat.cast_sum,hsum_int (bmax+1) le_rfl,Nat.add_sub_cancel,Nat.cast_sub hle_tot,hdiv_eq]
-  push_cast; ring
+  push_cast;ring
  exact_mod_cast hZ
 lemma parity_block_le_upperQ (wY rem:ℕ) (hwY:0<wY) :
   let bmax:=rem/(2*wY)
@@ -128,10 +128,10 @@ lemma parity_block_le_upperQ (wY rem:ℕ) (hwY:0<wY) :
   have h2:wY*bmax*(bmax+1)/2≤bmax*wY*(bmax+1):=by
    rw[show wY*bmax*(bmax+1)=bmax*wY*(bmax+1) by ring]
    exact Nat.div_le_self _ 2
-  dsimp[c0]; nlinarith
+  dsimp[c0];nlinarith
  have heven:2∣wY*bmax*(bmax+1):=by
   obtain ⟨t,ht⟩:=Nat.even_mul_succ_self bmax
-  refine ⟨wY*t, ?_⟩
+  refine ⟨wY*t,?_⟩
   calc
    wY*bmax*(bmax+1)=wY*(bmax*(bmax+1)):=by ring
    _=wY*(t+t):=by rw[ht]
@@ -146,17 +146,17 @@ lemma parity_block_le_upperQ (wY rem:ℕ) (hwY:0<wY) :
    have hkQ:(2:ℚ)*(k:ℚ)=(wY:ℚ)*(bmax:ℚ)*((bmax:ℚ)+1):=by
     exact_mod_cast hk.symm
    linarith
-  rw[hdivQ]; push_cast; ring
+  rw[hdivQ];push_cast;ring
  rw[hcast]
  set r:ℚ:=(rem:ℚ)-2*(wY:ℚ)*(bmax:ℚ)
  have hr_lo:0 ≤ r:=by
   have:(2*wY*bmax:ℕ) ≤ rem:=by omega
   have:(2:ℚ)*wY*bmax ≤ rem:=by exact_mod_cast this
-  dsimp[r]; linarith
+  dsimp[r];linarith
  have hc0_le:(c0:ℚ)≤(rem:ℚ)/2+1:=by
   have:2*(rem/2) ≤ rem:=Nat.mul_div_le rem 2
   have hQ:(2:ℚ)*((rem/2:ℕ):ℚ) ≤ rem:=by exact_mod_cast this
-  dsimp[c0]; push_cast; linarith
+  dsimp[c0];push_cast;linarith
  have hbmax_le:(bmax:ℚ)≤(rem:ℚ)/(2*wY):=by
   rw[le_div_iff₀ (by positivity)]
   have:(2*wY*bmax:ℕ) ≤ rem:=by omega
@@ -169,7 +169,7 @@ lemma parity_block_le_upperQ (wY rem:ℕ) (hwY:0<wY) :
   dsimp[r]
   field_simp
   ring
- have h1:((bmax:ℚ)+1)*(c0:ℚ)≤((bmax:ℚ)+1)*((rem:ℚ)/2+1) :=
+ have h1:((bmax:ℚ)+1)*(c0:ℚ)≤((bmax:ℚ)+1)*((rem:ℚ)/2+1):=
   mul_le_mul_of_nonneg_left hc0_le (by positivity)
  have hsq:0≤(r-(wY:ℚ)) ^ 2/(8*(wY:ℚ)):=by positivity
  linarith
@@ -184,27 +184,27 @@ theorem varsKerDExact_le_upperQ (wY W s:ℕ) (W_q:ℚ) (hwY:0<wY) (hW:(W:ℚ)≤
  intro r _
  split_ifs with hkr
  ·by_cases hcost:k*(wY-1)+r*wY≤W
-  ·simp only[hcost, ↓reduceIte]
+  ·simp only[hcost,↓reduceIte]
    have hblk:=parity_block_le_upperQ wY (W-(k*(wY-1)+r*wY)) hwY
    dsimp only at hblk
    set cost:=k*(wY-1)+r*wY
    set u:=W_q-(cost:ℚ)
    have hrem_le:((W-cost:ℕ):ℚ)≤u:=by
-    rw[Nat.cast_sub hcost]; dsimp[u]; linarith
+    rw[Nat.cast_sub hcost];dsimp[u];linarith
    have hrem_nn:(0:ℚ)≤((W-cost:ℕ):ℚ):=Nat.cast_nonneg _
    have hu0:((W-cost:ℕ):ℚ) ≤ max 0 u:=le_max_of_le_right hrem_le
-   have hu1:((W-cost:ℕ):ℚ)+wY ≤ max 0 (u+wY) :=
+   have hu1:((W-cost:ℕ):ℚ)+wY ≤ max 0 (u+wY):=
     le_max_of_le_right (by linarith)
    have hwQ:(0:ℚ)<wY:=by exact_mod_cast hwY
    have hsq:(((W-cost:ℕ):ℚ)+wY) ^ 2≤(max 0 (u+wY)) ^ 2:=by
     nlinarith
    have hdiv1:(((W-cost:ℕ):ℚ)+wY) ^ 2/(8*wY) ≤
      max 0 (u+wY)*max 0 (u+wY)/(8*wY):=by
-    rw[← sq]; exact div_le_div_of_nonneg_right hsq (by positivity)
-   have hdiv2:((W-cost:ℕ):ℚ)/(2*wY) ≤ max 0 u/(2*wY) :=
+    rw[← sq];exact div_le_div_of_nonneg_right hsq (by positivity)
+   have hdiv2:((W-cost:ℕ):ℚ)/(2*wY) ≤ max 0 u/(2*wY):=
     div_le_div_of_nonneg_right hu0 (by positivity)
    linarith
-  ·simp only[hcost, ↓reduceIte,Nat.cast_zero]
+  ·simp only[hcost,↓reduceIte,Nat.cast_zero]
    have hwQ:(0:ℚ)<wY:=by exact_mod_cast hwY
    have h1:0 ≤ max (0:ℚ) (W_q-((k*(wY-1)+r*wY:ℕ):ℚ)+wY) *
      max 0 (W_q-((k*(wY-1)+r*wY:ℕ):ℚ)+wY)/(8*wY):=by positivity
@@ -216,18 +216,18 @@ theorem varsKerDUpperQ_convex (wY s:ℕ) (hwY:0<wY) (a b t:ℚ) (ht0:0≤t) (ht1
    (1-t)*varsKerDUpperQ wY a s+t*varsKerDUpperQ wY b s:=by
  have hwQ:(0:ℚ)<wY:=by exact_mod_cast hwY
  set t1:=1-t
- have ht10:0≤t1:=by dsimp[t1]; linarith
- have ht12:t1+t=1:=by dsimp[t1]; ring
+ have ht10:0≤t1:=by dsimp[t1];linarith
+ have ht12:t1+t=1:=by dsimp[t1];ring
  unfold varsKerDUpperQ
  rw[Finset.mul_sum,Finset.mul_sum,← Finset.sum_add_distrib]
- apply Finset.sum_le_sum; intro k _
+ apply Finset.sum_le_sum;intro k _
  rw[Finset.mul_sum,Finset.mul_sum,← Finset.sum_add_distrib]
- apply Finset.sum_le_sum; intro r _
+ apply Finset.sum_le_sum;intro r _
  split_ifs with hkr
  ·dsimp only
   set c:ℚ:=((k*(wY-1)+r*wY:ℕ):ℚ)
   have hmax_conv:∀ (u v:ℚ),max 0 (t1*u+t*v)≤t1*max 0 u+t*max 0 v:=by
-   intro u v; apply max_le
+   intro u v;apply max_le
    ·positivity
    ·have:=mul_le_mul_of_nonneg_left (le_max_right 0 u) ht10
     have:=mul_le_mul_of_nonneg_left (le_max_right 0 v) ht0
@@ -235,15 +235,15 @@ theorem varsKerDUpperQ_convex (wY s:ℕ) (hwY:0<wY) (a b t:ℚ) (ht0:0≤t) (ht1
   have hsq_conv:∀ (p q:ℚ),(t1*p+t*q) ^ 2≤t1*p ^ 2+t*q ^ 2:=by
    intro p q
    have hdiff:t1*p ^ 2+t*q ^ 2-(t1*p+t*q) ^ 2=t1*t*(p-q) ^ 2:=by
-    dsimp[t1]; ring
+    dsimp[t1];ring
    have:0≤t1*t*(p-q) ^ 2:=by positivity
    linarith
-  have hu0:t1*a+t*b-c=t1*(a-c)+t*(b-c):=by dsimp[t1]; ring
-  have hu1:t1*a+t*b-c+wY=t1*(a-c+wY)+t*(b-c+wY):=by dsimp[t1]; ring
+  have hu0:t1*a+t*b-c=t1*(a-c)+t*(b-c):=by dsimp[t1];ring
+  have hu1:t1*a+t*b-c+wY=t1*(a-c+wY)+t*(b-c+wY):=by dsimp[t1];ring
   have hlin0:max 0 (t1*a+t*b-c)≤t1*max 0 (a-c)+t*max 0 (b-c):=by
-   rw[hu0]; exact hmax_conv _ _
+   rw[hu0];exact hmax_conv _ _
   have hlin1:max 0 (t1*a+t*b-c+wY)≤t1*max 0 (a-c+wY)+t*max 0 (b-c+wY):=by
-   rw[hu1]; exact hmax_conv _ _
+   rw[hu1];exact hmax_conv _ _
   have hsq1:max 0 (t1*a+t*b-c+wY)*max 0 (t1*a+t*b-c+wY) ≤
     t1*(max 0 (a-c+wY)*max 0 (a-c+wY)) +
     t*(max 0 (b-c+wY)*max 0 (b-c+wY)):=by
@@ -267,7 +267,7 @@ theorem varsKerDUpperQ_convex (wY s:ℕ) (hwY:0<wY) (a b t:ℚ) (ht0:0≤t) (ht1
      t1*(max 0 (a-c)/(2*wY))+t*(max 0 (b-c)/(2*wY)) by ring]
   nlinarith [ht12]
  ·simp
-def rankKerDTerm (m s q:ℕ):ℕ :=
+def rankKerDTerm (m s q:ℕ):ℕ:=
  let mq:=m-q
  mq*(mq+1)/2
   + (if q+1 ≤ s then mq*(mq+1)/2 else 0)
@@ -293,7 +293,7 @@ lemma rankKerD_mono_left (s:ℕ) {n1 n2:ℕ} (h:n1≤n2) :
  unfold rankKerDTerm
  dsimp only
  have hsub:n1-q≤n2-q:=Nat.sub_le_sub_right h q
- have htri:(n1-q)*(n1-q+1)/2≤(n2-q)*(n2-q+1)/2 :=
+ have htri:(n1-q)*(n1-q+1)/2≤(n2-q)*(n2-q+1)/2:=
   Nat.div_le_div_right (Nat.mul_le_mul hsub (Nat.add_le_add_right hsub 1))
  have hlin:(s-1-q)*(n1-q)≤(s-1-q)*(n2-q):=Nat.mul_le_mul_left _ hsub
  split_ifs<;>omega
@@ -311,19 +311,19 @@ lemma rankKerD_mono_right (m:ℕ) {s1 s2:ℕ} (h:s1 ≤ s2) :
     ·have:s1-1-q ≤ s2-1-q:=by omega
      have:=Nat.mul_le_mul_right (m-q) this
      omega
-  _ ≤ ∑ q∈Finset.range (s2+1),rankKerDTerm m s2 q :=
+  _ ≤ ∑ q∈Finset.range (s2+1),rankKerDTerm m s2 q:=
     Finset.sum_le_sum_of_subset (Finset.range_mono (by omega))
 section ContactRing
 variable {A:Type*} [CommRing A]
 abbrev BiPoly (A:Type*) [CommRing A]:=Polynomial (Polynomial A)
 abbrev ContactPoly (A:Type*) [CommRing A]:=Polynomial (BiPoly A)
-noncomputable def dXBi (g:BiPoly A):BiPoly A :=
+noncomputable def dXBi (g:BiPoly A):BiPoly A:=
  ∑ j∈g.support,monomial j (g.coeff j).derivative
 lemma coeff_finset_sum {ι:Type*} {R:Type*} [Semiring R] (s:Finset ι) (f:ι → R[X]) (n:ℕ) :
   (∑ i∈s,f i).coeff n = ∑ i∈s,(f i).coeff n:=by
  simpa using map_sum (Polynomial.lcoeff R n) f s
 lemma finset_sum_coeff {ι:Type*} {R:Type*} [Semiring R] (s:Finset ι) (f:ι → R[X]) (n:ℕ) :
-  (∑ i∈s,f i).coeff n = ∑ i∈s,(f i).coeff n :=
+  (∑ i∈s,f i).coeff n = ∑ i∈s,(f i).coeff n:=
  coeff_finset_sum s f n
 lemma coeff_dXBi (g:BiPoly A) (j:ℕ):(dXBi g).coeff j=(g.coeff j).derivative:=by
  classical
@@ -332,8 +332,8 @@ lemma coeff_dXBi (g:BiPoly A) (j:ℕ):(dXBi g).coeff j=(g.coeff j).derivative:=b
  by_cases hj:j∈g.support
  ·rw[Finset.sum_eq_single j]
   ·simp
-  ·intro k _ hne; simp[hne]
-  ·intro hnot; exact absurd hj hnot
+  ·intro k _ hne;simp[hne]
+  ·intro hnot;exact absurd hj hnot
  ·have h0:g.coeff j=0:=by simpa [mem_support_iff] using hj
   rw[h0,derivative_zero]
   apply Finset.sum_eq_zero
@@ -341,12 +341,12 @@ lemma coeff_dXBi (g:BiPoly A) (j:ℕ):(dXBi g).coeff j=(g.coeff j).derivative:=b
   have hne:k≠j:=fun h => hj (h ▸ hk)
   simp[hne]
 lemma dXBi_add (f g:BiPoly A):dXBi (f+g)=dXBi f+dXBi g:=by
- ext j i; simp[coeff_dXBi]
+ ext j i;simp[coeff_dXBi]
 lemma dXBi_mul (f g:BiPoly A):dXBi (f*g)=dXBi f*g+f*dXBi g:=by
- apply Polynomial.ext; intro j
+ apply Polynomial.ext;intro j
  simp only[coeff_dXBi,coeff_add,coeff_mul,derivative_sum,derivative_mul]
  rw[Finset.sum_add_distrib]
-noncomputable def contactDeriv (Q:ContactPoly A):ContactPoly A :=
+noncomputable def contactDeriv (Q:ContactPoly A):ContactPoly A:=
  (∑ k∈Q.support,monomial k (dXBi (Q.coeff k))) +
  (∑ k∈Q.support,monomial (k+1) (Q.coeff k).derivative)
 lemma coeff_contactDeriv (Q:ContactPoly A) (k:ℕ) :
@@ -359,11 +359,11 @@ lemma coeff_contactDeriv (Q:ContactPoly A) (k:ℕ) :
  ·by_cases hk:k∈Q.support
   ·rw[Finset.sum_eq_single k]
    ·simp
-   ·intro j _ hne; simp[hne]
-   ·intro hnot; exact absurd hk hnot
+   ·intro j _ hne;simp[hne]
+   ·intro hnot;exact absurd hk hnot
   ·have h0:Q.coeff k=0:=by simpa [mem_support_iff] using hk
    rw[h0]
-   have hd0:dXBi (0:BiPoly A)=0:=by ext j i; simp[coeff_dXBi]
+   have hd0:dXBi (0:BiPoly A)=0:=by ext j i;simp[coeff_dXBi]
    rw[hd0]
    apply Finset.sum_eq_zero
    intro j hj
@@ -373,12 +373,12 @@ lemma coeff_contactDeriv (Q:ContactPoly A) (k:ℕ) :
   | zero =>
     simp
   | succ k' =>
-    simp only[Nat.succ_ne_zero, ↓reduceIte,Nat.add_sub_cancel]
+    simp only[Nat.succ_ne_zero,↓reduceIte,Nat.add_sub_cancel]
     by_cases hk:k'∈Q.support
     ·rw[Finset.sum_eq_single k']
      ·simp
-     ·intro j _ hne; simp[hne]
-     ·intro hnot; exact absurd hk hnot
+     ·intro j _ hne;simp[hne]
+     ·intro hnot;exact absurd hk hnot
     ·have h0:Q.coeff k'=0:=by simpa [mem_support_iff] using hk
      rw[h0,derivative_zero]
      apply Finset.sum_eq_zero
@@ -389,10 +389,10 @@ lemma contactDeriv_add (P Q:ContactPoly A) :
   contactDeriv (P+Q)=contactDeriv P+contactDeriv Q:=by
  ext k j i
  simp only[coeff_contactDeriv,coeff_add,dXBi_add,derivative_add]
- split_ifs<;>(simp; try ring)
+ split_ifs<;>(simp;try ring)
 lemma contactDeriv_mul (P Q:ContactPoly A) :
   contactDeriv (P*Q)=contactDeriv P*Q+P*contactDeriv Q:=by
- apply Polynomial.ext; intro k
+ apply Polynomial.ext;intro k
  simp only[coeff_contactDeriv,coeff_add,coeff_mul]
  have hdX:dXBi (∑ x∈Finset.antidiagonal k,P.coeff x.1*Q.coeff x.2) =
    (∑ x∈Finset.antidiagonal k,dXBi (P.coeff x.1)*Q.coeff x.2) +
@@ -402,7 +402,7 @@ lemma contactDeriv_mul (P Q:ContactPoly A) :
    intro s f
    classical
    induction s using Finset.induction_on with
-   | empty => ext j i; simp[coeff_dXBi]
+   | empty => ext j i;simp[coeff_dXBi]
    | insert a s ha ih => rw[Finset.sum_insert ha,dXBi_add,ih,Finset.sum_insert ha]
   rw[hlin]
   simp_rw[dXBi_mul]
@@ -412,7 +412,7 @@ lemma contactDeriv_mul (P Q:ContactPoly A) :
  | zero =>
    simp[Finset.Nat.antidiagonal_zero]
  | succ k' =>
-   simp only[Nat.succ_ne_zero, ↓reduceIte,Nat.add_sub_cancel,derivative_sum,derivative_mul]
+   simp only[Nat.succ_ne_zero,↓reduceIte,Nat.add_sub_cancel,derivative_sum,derivative_mul]
    rw[Finset.sum_add_distrib]
    have h1 : ∑ x∈Finset.antidiagonal (k'+1),
      (dXBi (P.coeff x.1)+if x.1=0 then 0 else (P.coeff (x.1-1)).derivative)*Q.coeff x.2 =
@@ -434,7 +434,7 @@ lemma contactDeriv_mul (P Q:ContactPoly A) :
     simp
    rw[h1,h2]
    ring
-noncomputable def wdeg (wY:ℕ) (Q:ContactPoly A):ℕ :=
+noncomputable def wdeg (wY:ℕ) (Q:ContactPoly A):ℕ:=
  Q.support.sup fun k =>
   (Q.coeff k).support.sup fun j =>
    ((Q.coeff k).coeff j).support.sup fun i =>
@@ -467,12 +467,12 @@ theorem wdeg_contactDeriv_add_one_le (wY:ℕ) (hwY:1≤wY) (Q:ContactPoly A)
    cases k with
    | zero => simp at hne
    | succ k' =>
-     simp only[Nat.succ_ne_zero, ↓reduceIte,Nat.add_sub_cancel,coeff_derivative] at hne
+     simp only[Nat.succ_ne_zero,↓reduceIte,Nat.add_sub_cancel,coeff_derivative] at hne
      rw[show ((j:Polynomial A)+1)=C ((j:A)+1) by simp,coeff_mul_C] at hne
      have hnz:((Q.coeff k').coeff (j+1)).coeff i≠0:=left_ne_zero_of_mul hne
      have hw:=(wdeg_le_iff wY (wdeg wY Q) Q).mp le_rfl k' (j+1) i hnz
      have:i+(j+1)*wY+k' * (wY-1)=i+j*wY+(k'+1)*(wY-1)+1:=by
-      zify [hwY]; ring
+      zify [hwY];ring
      omega
  have hpos:1≤wdeg wY Q:=by
   by_contra h0
@@ -491,7 +491,7 @@ theorem wdeg_contactDeriv_add_one_le (wY:ℕ) (hwY:1≤wY) (Q:ContactPoly A)
   cases k with
   | zero => simp
   | succ k' =>
-    simp only[Nat.succ_ne_zero, ↓reduceIte,Nat.add_sub_cancel,coeff_derivative]
+    simp only[Nat.succ_ne_zero,↓reduceIte,Nat.add_sub_cancel,coeff_derivative]
     rw[show ((j:Polynomial A)+1)=C ((j:A)+1) by simp,coeff_mul_C]
     have hB:((Q.coeff k').coeff (j+1)).coeff i=0:=hzero_ge1 k' (j+1) i (by nlinarith)
     rw[hB,zero_mul,coeff_zero,coeff_zero]
@@ -516,11 +516,11 @@ theorem wdeg_mul [IsDomain A] (wY:ℕ) {P Q:ContactPoly A} (hP:P≠0) (hQ:Q≠0)
   have hi:=Finset.mem_antidiagonal.mp hi12
   have:i+j*wY+k*(wY-1) =
     (i1+j1*wY+k1*(wY-1))+(i2+j2*wY+k2*(wY-1)):=by
-   rw[← hk,← hj,← hi]; ring
+   rw[← hk,← hj,← hi];ring
   omega
  ·
   classical
-  let supp3 (F:ContactPoly A):Finset (ℕ × ℕ × ℕ) :=
+  let supp3 (F:ContactPoly A):Finset (ℕ × ℕ × ℕ):=
    F.support.biUnion fun k =>
     (F.coeff k).support.biUnion fun j =>
      ((F.coeff k).coeff j).support.image fun i => (k,j,i)
@@ -529,7 +529,7 @@ theorem wdeg_mul [IsDomain A] (wY:ℕ) {P Q:ContactPoly A} (hP:P≠0) (hQ:Q≠0)
    intro F k j i
    simp only[supp3,Finset.mem_biUnion,Finset.mem_image,mem_support_iff,Prod.mk.injEq]
    constructor
-   ·rintro ⟨k',_,j',_,i',hi',rfl,rfl,rfl⟩; exact hi'
+   ·rintro ⟨k',_,j',_,i',hi',rfl,rfl,rfl⟩;exact hi'
    ·intro hi
     have hj:(F.coeff k).coeff j≠0:=fun h => hi (by simp[h])
     have hk:F.coeff k≠0:=fun h => hj (by simp[h])
@@ -538,28 +538,28 @@ theorem wdeg_mul [IsDomain A] (wY:ℕ) {P Q:ContactPoly A} (hP:P≠0) (hQ:Q≠0)
    intro F hF
    have hk:F.support.Nonempty:=Polynomial.support_nonempty.mpr hF
    obtain ⟨k,hk'⟩:=hk
-   have hj:(F.coeff k).support.Nonempty :=
+   have hj:(F.coeff k).support.Nonempty:=
     Polynomial.support_nonempty.mpr (mem_support_iff.mp hk')
    obtain ⟨j,hj'⟩:=hj
-   have hi:((F.coeff k).coeff j).support.Nonempty :=
+   have hi:((F.coeff k).coeff j).support.Nonempty:=
     Polynomial.support_nonempty.mpr (mem_support_iff.mp hj')
    obtain ⟨i,hi'⟩:=hi
    exact ⟨(k,j,i),(hmem3 F k j i).mpr (mem_support_iff.mp hi')⟩
-  let key (p:ℕ × ℕ × ℕ):ℕ × ℕ × ℕ :=
+  let key (p:ℕ × ℕ × ℕ):ℕ × ℕ × ℕ:=
    (p.2.2+p.2.1*wY+p.1*(wY-1),p.1,p.2.1)
   have hkey_inj:∀ p q:ℕ × ℕ × ℕ,key p=key q → p=q:=by
    rintro ⟨k1,j1,i1⟩ ⟨k2,j2,i2⟩ h
    simp only[key,Prod.mk.injEq] at h
    obtain ⟨hw,rfl,rfl⟩:=h
    have:i1=i2:=by omega
-   subst this; rfl
-  let score (p:ℕ × ℕ × ℕ):ℕ ×ₗ ℕ ×ₗ ℕ :=
+   subst this;rfl
+  let score (p:ℕ × ℕ × ℕ):ℕ ×ₗ ℕ ×ₗ ℕ:=
    toLex (p.2.2+p.2.1*wY+p.1*(wY-1),toLex (p.1,p.2.1))
   have hscore_add:∀ p q:ℕ × ℕ × ℕ,
     let pq:=(p.1+q.1,p.2.1+q.2.1,p.2.2+q.2.2)
     (pq.2.2+pq.2.1*wY+pq.1*(wY-1)) =
      (p.2.2+p.2.1*wY+p.1*(wY-1))+(q.2.2+q.2.1*wY+q.1*(wY-1)):=by
-   rintro ⟨k1,j1,i1⟩ ⟨k2,j2,i2⟩; dsimp; ring
+   rintro ⟨k1,j1,i1⟩ ⟨k2,j2,i2⟩;dsimp;ring
   obtain ⟨pM,hpM_mem,hpM_max⟩:=Finset.exists_max_image (supp3 P) score (hne3 P hP)
   obtain ⟨qM,hqM_mem,hqM_max⟩:=Finset.exists_max_image (supp3 Q) score (hne3 Q hQ)
   have hwtP:wdeg wY P=pM.2.2+pM.2.1*wY+pM.1*(wY-1):=by
@@ -586,9 +586,9 @@ theorem wdeg_mul [IsDomain A] (wY:ℕ) {P Q:ContactPoly A} (hP:P≠0) (hQ:Q≠0)
     have hq2:(k2,j2,i2)∈supp3 Q:=(hmem3 Q _ _ _).mpr (right_ne_zero_of_mul hprod)
     have hleP:=hpM_max (k1,j1,i1) hp1
     have hleQ:=hqM_max (k2,j2,i2) hq2
-    have hw1:i1+j1*wY+k1*(wY-1)≤pM.2.2+pM.2.1*wY+pM.1*(wY-1) :=
+    have hw1:i1+j1*wY+k1*(wY-1)≤pM.2.2+pM.2.1*wY+pM.1*(wY-1):=
      (Prod.Lex.le_iff.mp hleP).elim le_of_lt (fun h => h.1.le)
-    have hw2:i2+j2*wY+k2*(wY-1)≤qM.2.2+qM.2.1*wY+qM.1*(wY-1) :=
+    have hw2:i2+j2*wY+k2*(wY-1)≤qM.2.2+qM.2.1*wY+qM.1*(wY-1):=
      (Prod.Lex.le_iff.mp hleQ).elim le_of_lt (fun h => h.1.le)
     have hweq:(i1+j1*wY+k1*(wY-1))+(i2+j2*wY+k2*(wY-1)) =
       (pM.2.2+pM.2.1*wY+pM.1*(wY-1))+(qM.2.2+qM.2.1*wY+qM.1*(wY-1)):=by
@@ -600,11 +600,11 @@ theorem wdeg_mul [IsDomain A] (wY:ℕ) {P Q:ContactPoly A} (hP:P≠0) (hQ:Q≠0)
     have hweq2:i2+j2*wY+k2*(wY-1)=qM.2.2+qM.2.1*wY+qM.1*(wY-1):=by omega
     have hleP2:toLex (k1,j1)≤toLex (pM.1,pM.2.1):=by
      rcases Prod.Lex.le_iff.mp hleP with hlt | ⟨_,h2⟩
-     ·exfalso; dsimp[score] at hlt; omega
+     ·exfalso;dsimp[score] at hlt;omega
      ·exact h2
     have hleQ2:toLex (k2,j2)≤toLex (qM.1,qM.2.1):=by
      rcases Prod.Lex.le_iff.mp hleQ with hlt | ⟨_,h2⟩
-     ·exfalso; dsimp[score] at hlt; omega
+     ·exfalso;dsimp[score] at hlt;omega
      ·exact h2
     have hk1le:k1≤pM.1:=(Prod.Lex.le_iff.mp hleP2).elim le_of_lt (fun h => h.1.le)
     have hk2le:k2≤qM.1:=(Prod.Lex.le_iff.mp hleQ2).elim le_of_lt (fun h => h.1.le)
@@ -612,16 +612,16 @@ theorem wdeg_mul [IsDomain A] (wY:ℕ) {P Q:ContactPoly A} (hP:P≠0) (hQ:Q≠0)
     have hk2eq:k2=qM.1:=by omega
     have hj1le:j1≤pM.2.1:=by
      rcases Prod.Lex.le_iff.mp hleP2 with hlt | ⟨_,h2⟩
-     ·exfalso; simp at hlt; omega
+     ·exfalso;simp at hlt;omega
      ·exact h2
     have hj2le:j2≤qM.2.1:=by
      rcases Prod.Lex.le_iff.mp hleQ2 with hlt | ⟨_,h2⟩
-     ·exfalso; simp at hlt; omega
+     ·exfalso;simp at hlt;omega
      ·exact h2
     have hj1eq:j1=pM.2.1:=by omega
     have hj2eq:j2=qM.2.1:=by omega
-    have hi1eq:i1=pM.2.2:=by rw[hk1eq,hj1eq] at hweq1; omega
-    have hi2eq:i2=qM.2.2:=by rw[hk2eq,hj2eq] at hweq2; omega
+    have hi1eq:i1=pM.2.2:=by rw[hk1eq,hj1eq] at hweq1;omega
+    have hi2eq:i2=qM.2.2:=by rw[hk2eq,hj2eq] at hweq2;omega
     exact ⟨Prod.ext hk1eq (Prod.ext hj1eq hi1eq),Prod.ext hk2eq (Prod.ext hj2eq hi2eq)⟩
    rw[coeff_mul,coeff_finset_sum,coeff_finset_sum]
    rw[Finset.sum_eq_single (pM.1,qM.1)]
@@ -634,7 +634,7 @@ theorem wdeg_mul [IsDomain A] (wY:ℕ) {P Q:ContactPoly A} (hP:P≠0) (hQ:Q≠0)
       by_contra hnz
       have:=huniq pM.1 qM.1 pM.2.1 qM.2.1 x.1 x.2 rfl rfl (Finset.mem_antidiagonal.mp hx) hnz
       exact hne (Prod.ext (congrArg (fun t => t.2.2) this.1) (congrArg (fun t => t.2.2) this.2))
-     ·intro hnot; simp at hnot
+     ·intro hnot;simp at hnot
     ·intro y hy hne
      rw[coeff_mul]
      apply Finset.sum_eq_zero
@@ -642,7 +642,7 @@ theorem wdeg_mul [IsDomain A] (wY:ℕ) {P Q:ContactPoly A} (hP:P≠0) (hQ:Q≠0)
      by_contra hnz
      have:=huniq pM.1 qM.1 y.1 y.2 x.1 x.2 rfl (Finset.mem_antidiagonal.mp hy) (Finset.mem_antidiagonal.mp hx) hnz
      exact hne (Prod.ext (congrArg (fun t => t.2.1) this.1) (congrArg (fun t => t.2.1) this.2))
-    ·intro hnot; simp at hnot
+    ·intro hnot;simp at hnot
    ·intro z hz hne
     rw[coeff_mul,coeff_finset_sum]
     apply Finset.sum_eq_zero
@@ -654,7 +654,7 @@ theorem wdeg_mul [IsDomain A] (wY:ℕ) {P Q:ContactPoly A} (hP:P≠0) (hQ:Q≠0)
     have:=huniq z.1 z.2 y.1 y.2 x.1 x.2 (Finset.mem_antidiagonal.mp hz)
      (Finset.mem_antidiagonal.mp hy) (Finset.mem_antidiagonal.mp hx) hnz
     exact hne (Prod.ext (congrArg (fun t => t.1) this.1) (congrArg (fun t => t.1) this.2))
-   ·intro hnot; simp at hnot
+   ·intro hnot;simp at hnot
   have hlb:=(wdeg_le_iff wY (wdeg wY (P*Q)) (P*Q)).mp le_rfl
    (pM.1+qM.1) (pM.2.1+qM.2.1) (pM.2.2+qM.2.2) hcoeff_ne
   rw[hwtP,hwtQ]
@@ -667,8 +667,8 @@ theorem dvd_contactDeriv_iff [IsDomain A] (wY:ℕ) (hwY:1≤wY) {F:ContactPoly A
  ·rintro ⟨G,hG⟩
   by_contra hne
   have hGne:G≠0:=by
-   intro h0; rw[h0,mul_zero] at hG; exact hne hG
+   intro h0;rw[h0,mul_zero] at hG;exact hne hG
   have h1:=wdeg_contactDeriv_add_one_le wY hwY F hne
   rw[hG,wdeg_mul wY hF hGne] at h1
   omega
- ·intro h0; rw[h0]; exact dvd_zero F
+ ·intro h0;rw[h0];exact dvd_zero F

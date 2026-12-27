@@ -21,11 +21,10 @@ theorem companionFrame53_3 {k l s a d o Z i b e:ℤ}
   (v:0 ≤ -1-o∨0≤o) :
     0≤3*k-2*l+a+2*d-o-2*Z+11*i:=by
  by_contra! hneg
- have hc:3*k-2*l+a+2*d-o-2*Z+11*i ≤ -1:=by clear * - hneg; omega
+ have hc:3*k-2*l+a+2*d-o-2*Z+11*i ≤ -1:=by clear * - hneg;omega
  rcases c with c|c;linarith only[hc,f,n,p,q,r,g,h,j,c];linarith only[hc,m,f,t,g,h,u,j,c]
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 end UnitFrame53Part3
-
 section UnitFrame52Fourth
 set_option maxRecDepth 6500
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
@@ -68,7 +67,7 @@ theorem frame524 {o g a y m k l R T d pole₀ π₀ zd i e b v H:ℤ}
   (s199:v-2*T≤0∨v-2*T≥8) :
   0≤10*k-2*l-7*pole₀+3*a+5*d-3*o-2*(a%2)+33*i-4*b+2*zd+v+R+2*H:=by
  by_contra! hneg
- have hc:10*k-2*l-7*pole₀+3*a+5*d-3*o-2*(a%2)+33*i-4*b+2*zd+v+R+2*H ≤ -1:=by clear * - hneg; omega
+ have hc:10*k-2*l-7*pole₀+3*a+5*d-3*o-2*(a%2)+33*i-4*b+2*zd+v+R+2*H ≤ -1:=by clear * - hneg;omega
  rcases s199 with s199 | s199
  ·rcases s36 with s36 | s36
   ·rcases s198 with s198 | s198
@@ -78,7 +77,6 @@ theorem frame524 {o g a y m k l R T d pole₀ π₀ zd i e b v H:ℤ}
  ·rcases s36 with s36 | s36;linarith only[hc,s0,s6,s10,s16,s20,s23,s24,s25,s26,s31,s32,s35,s36,s199];linarith only[hc,s0,s6,s10,s16,s20,s23,s24,s25,s26,s31,s32,s35,s36,s199]
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 end UnitFrame52Fourth
-
 section UnitFrame52Eighth
 set_option maxRecDepth 6500
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
@@ -117,7 +115,7 @@ theorem frame528 {o g a y m k l R T d pole₀ π₀ zd i e b H:ℤ}
   (s199:R-T≤0∨R-T≥8) :
   0≤7*k-2*l-5*pole₀+2*a-2*(a%2)+24*i-8*b+R:=by
  by_contra! hneg
- have hc:7*k-2*l-5*pole₀+2*a-2*(a%2)+24*i-8*b+R ≤ -1:=by clear * - hneg; omega
+ have hc:7*k-2*l-5*pole₀+2*a-2*(a%2)+24*i-8*b+R ≤ -1:=by clear * - hneg;omega
  rcases s47 with s47 | s47 | s47
  ·rcases s41 with s41 | s41;rcases s51 with s51 | s51;rcases s134 with s134 | s134;linarith only[hc,s0,s7,s9,s17,s21,s23,s25,s34,s41,s47,s51,s134];linarith only[hc,s0,s7,s9,s15,s21,s23,s25,s34,s41,s47,s51,s134];linarith only[hc,s0,s7,s9,s15,s17,s21,s23,s25,s34,s41,s47,s51];rcases s134 with s134 | s134;linarith only[hc,s0,s7,s9,s17,s21,s23,s25,s34,s41,s47,s134];linarith only[hc,s0,s7,s9,s15,s21,s23,s25,s34,s41,s47,s134]
  ·rcases s41 with s41 | s41;rcases s51 with s51 | s51;linarith only[hc,s0,s7,s9,s15,s16,s21,s23,s25,s34,s41,s47,s51];linarith only[hc,s0,s7,s9,s15,s16,s21,s23,s25,s34,s41,s47,s51];linarith only[hc,s0,s7,s9,s15,s16,s21,s23,s25,s34,s41,s47]
@@ -126,7 +124,6 @@ theorem frame528 {o g a y m k l R T d pole₀ π₀ zd i e b H:ℤ}
   ·rcases s38 with s38 | s38 | s38;rcases s41 with s41 | s41;linarith only[hc,s0,s7,s16,s21,s23,s25,s34,s38,s41,s47,s51];linarith only[hc,s0,s7,s16,s21,s23,s25,s34,s38,s41,s47,s51];rcases s37 with s37 | s37;rcases s41 with s41 | s41;linarith only[hc,s0,s4,s7,s9,s15,s21,s23,s24,s29,s35,s37,s38,s41,s47,s51];linarith only[hc,s0,s4,s7,s9,s15,s21,s23,s24,s29,s35,s37,s38,s41,s47,s51];rcases s41 with s41 | s41;linarith only[hc,s0,s4,s7,s9,s15,s21,s23,s24,s29,s35,s37,s38,s41,s47,s51];linarith only[hc,s0,s4,s7,s9,s15,s21,s23,s24,s29,s35,s37,s38,s41,s47,s51];rcases s37 with s37 | s37;rcases s59 with s59 | s59 | s59;linarith only[hc,s4,s47,s59];rcases s41 with s41 | s41;rcases s64 with s64 | s64;linarith only[hc,s15,s21,s23,s25,s28,s37,s38,s41,s47,s51,s59,s64];linarith only[hc,s15,s21,s23,s25,s28,s37,s38,s41,s47,s51,s59,s64];rcases s64 with s64 | s64;linarith only[hc,s15,s21,s23,s25,s28,s37,s38,s41,s47,s51,s59,s64];linarith only[hc,s15,s21,s23,s25,s28,s37,s38,s41,s47,s51,s59,s64];rcases s41 with s41 | s41;linarith only[hc,s15,s16,s21,s23,s25,s28,s37,s38,s41,s47,s51,s59];linarith only[hc,s15,s16,s21,s23,s25,s28,s37,s38,s41,s47,s51,s59];rcases s64 with s64 | s64;rcases s199 with s199 | s199;rcases s41 with s41 | s41;rcases s44 with s44 | s44;linarith only[hc,s0,s4,s7,s9,s15,s23,s29,s34,s37,s38,s41,s44,s47,s51,s64,s199];linarith only[hc,s4,s9,s15,s16,s23,s29,s37,s38,s41,s44,s47,s51,s64,s199];rcases s44 with s44 | s44;linarith only[hc,s0,s4,s7,s9,s15,s23,s29,s34,s37,s38,s41,s44,s47,s51,s64,s199];linarith only[hc,s4,s9,s15,s16,s23,s29,s37,s38,s41,s44,s47,s51,s64,s199];rcases s41 with s41 | s41;linarith only[hc,s0,s4,s7,s9,s15,s16,s23,s28,s34,s37,s38,s41,s47,s51,s64,s199];linarith only[hc,s0,s4,s7,s9,s15,s16,s23,s28,s34,s37,s38,s41,s47,s51,s64,s199];rcases s59 with s59 | s59 | s59;linarith only[hc,s4,s47,s59];rcases s41 with s41 | s41;linarith only[hc,s4,s15,s16,s23,s25,s28,s37,s38,s41,s47,s51,s59,s64];rcases s44 with s44 | s44;linarith only[hc,s0,s4,s9,s15,s23,s25,s28,s37,s38,s41,s44,s47,s51,s59,s64];linarith only[hc,s4,s9,s15,s16,s23,s28,s37,s38,s41,s44,s47,s51,s59,s64];rcases s41 with s41 | s41;linarith only[hc,s4,s15,s16,s23,s25,s28,s37,s38,s41,s47,s51,s59,s64];rcases s44 with s44 | s44;linarith only[hc,s0,s4,s15,s16,s23,s25,s28,s37,s38,s41,s44,s47,s59,s64];linarith only[hc,s4,s15,s16,s23,s25,s28,s37,s38,s41,s44,s47,s59,s64]
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 end UnitFrame52Eighth
-
 section UnitFrame52Even
 set_option maxRecDepth 6500
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
@@ -176,120 +173,120 @@ theorem frame523 {o g a y m k l R T d pole₀ π₀ zd i e b v H Ex:ℤ}
   ·rcases s37 with s37 | s37
    ·rcases s61 with s61 | s61 | s61 | s61
     ·rcases s62 with s62 | s62 | s62
-     ·clear * - s61 s62; omega
-     ·clear * - s1 s2 s4 s6 s8 s13 s20 s26 s28 s29 s36 s37 s43 s61 s62 s76 s77 s83; omega
-     ·clear * - s1 s2 s4 s6 s8 s13 s20 s28 s29 s36 s37 s43 s62; omega
-    ·clear * - s2 s4 s6 s8 s16 s18 s20 s26 s28 s29 s36 s37 s43 s61 s62 s83; omega
-    ·clear * - s1 s2 s4 s6 s8 s16 s20 s26 s28 s29 s36 s37 s43 s61 s62 s83; omega
-    ·clear * - s1 s2 s4 s6 s8 s13 s20 s28 s29 s36 s37 s43 s61; omega
+     ·clear * - s61 s62;omega
+     ·clear * - s1 s2 s4 s6 s8 s13 s20 s26 s28 s29 s36 s37 s43 s61 s62 s76 s77 s83;omega
+     ·clear * - s1 s2 s4 s6 s8 s13 s20 s28 s29 s36 s37 s43 s62;omega
+    ·clear * - s2 s4 s6 s8 s16 s18 s20 s26 s28 s29 s36 s37 s43 s61 s62 s83;omega
+    ·clear * - s1 s2 s4 s6 s8 s16 s20 s26 s28 s29 s36 s37 s43 s61 s62 s83;omega
+    ·clear * - s1 s2 s4 s6 s8 s13 s20 s28 s29 s36 s37 s43 s61;omega
    ·rcases s62 with s62 | s62 | s62
     ·rcases s61 with s61 | s61 | s61 | s61
-     ·clear * - s61 s62; omega
-     ·clear * - s1 s2 s4 s6 s8 s16 s19 s20 s28 s29 s36 s37 s39 s43 s61 s62 s83; omega
-     ·clear * - s1 s2 s4 s6 s8 s16 s19 s20 s26 s28 s29 s36 s37 s39 s43 s61 s62 s74 s83; omega
-     ·clear * - s1 s2 s4 s6 s8 s19 s20 s26 s28 s36 s37 s39 s43 s61 s91; omega
-    ·clear * - s1 s2 s4 s6 s8 s13 s19 s20 s26 s28 s29 s36 s37 s39 s43 s62 s74 s83; omega
-    ·clear * - s1 s2 s4 s6 s8 s13 s19 s20 s26 s28 s36 s37 s39 s43 s62; omega
+     ·clear * - s61 s62;omega
+     ·clear * - s1 s2 s4 s6 s8 s16 s19 s20 s28 s29 s36 s37 s39 s43 s61 s62 s83;omega
+     ·clear * - s1 s2 s4 s6 s8 s16 s19 s20 s26 s28 s29 s36 s37 s39 s43 s61 s62 s74 s83;omega
+     ·clear * - s1 s2 s4 s6 s8 s19 s20 s26 s28 s36 s37 s39 s43 s61 s91;omega
+    ·clear * - s1 s2 s4 s6 s8 s13 s19 s20 s26 s28 s29 s36 s37 s39 s43 s62 s74 s83;omega
+    ·clear * - s1 s2 s4 s6 s8 s13 s19 s20 s26 s28 s36 s37 s39 s43 s62;omega
   ·rcases s37 with s37 | s37
    ·rcases s77 with s77 | s77
     ·rcases s65 with s65 | s65 | s65
      ·rcases s76 with s76 | s76
-      ·clear * - s1 s2 s4 s6 s8 s18 s20 s26 s28 s29 s36 s37 s61 s65 s76 s77 s83; omega
-      ·clear * - s1 s2 s6 s8 s13 s16 s18 s20 s26 s28 s36 s37 s62 s65 s76 s83; omega
+      ·clear * - s1 s2 s4 s6 s8 s18 s20 s26 s28 s29 s36 s37 s61 s65 s76 s77 s83;omega
+      ·clear * - s1 s2 s6 s8 s13 s16 s18 s20 s26 s28 s36 s37 s62 s65 s76 s83;omega
      ·rcases s61 with s61 | s61 | s61 | s61
-      ·clear * - s1 s2 s4 s6 s8 s13 s20 s24 s26 s28 s29 s36 s37 s61 s62 s65 s76 s77 s83; omega
-      ·clear * - s2 s4 s6 s8 s16 s18 s20 s24 s26 s28 s29 s36 s37 s61 s62 s65 s83; omega
-      ·clear * - s1 s2 s4 s6 s8 s20 s24 s28 s29 s36 s37 s61 s65 s83; omega
-      ·clear * - s1 s2 s4 s6 s8 s20 s24 s28 s29 s36 s37 s61 s65; omega
+      ·clear * - s1 s2 s4 s6 s8 s13 s20 s24 s26 s28 s29 s36 s37 s61 s62 s65 s76 s77 s83;omega
+      ·clear * - s2 s4 s6 s8 s16 s18 s20 s24 s26 s28 s29 s36 s37 s61 s62 s65 s83;omega
+      ·clear * - s1 s2 s4 s6 s8 s20 s24 s28 s29 s36 s37 s61 s65 s83;omega
+      ·clear * - s1 s2 s4 s6 s8 s20 s24 s28 s29 s36 s37 s61 s65;omega
      ·rcases s83 with s83 | s83
-      ·clear * - s1 s2 s4 s6 s8 s18 s20 s29 s36 s37 s46 s65 s83; omega
+      ·clear * - s1 s2 s4 s6 s8 s18 s20 s29 s36 s37 s46 s65 s83;omega
       ·rcases s61 with s61 | s61 | s61 | s61
        ·rcases s62 with s62 | s62 | s62
-        ·clear * - s61 s62; omega
-        ·clear * - s2 s6 s8 s16 s20 s26 s28 s37 s46 s61 s62 s65 s74 s83; omega
-        ·clear * - s2 s6 s8 s16 s20 s26 s28 s37 s46 s61 s62 s65 s83; omega
+        ·clear * - s61 s62;omega
+        ·clear * - s2 s6 s8 s16 s20 s26 s28 s37 s46 s61 s62 s65 s74 s83;omega
+        ·clear * - s2 s6 s8 s16 s20 s26 s28 s37 s46 s61 s62 s65 s83;omega
        ·rcases s62 with s62 | s62 | s62
-        ·clear * - s2 s6 s8 s16 s20 s26 s28 s37 s46 s61 s62 s65 s74 s83; omega
-        ·clear * - s61 s62; omega
-        ·clear * - s61 s62; omega
-       ·clear * - s1 s2 s6 s8 s20 s28 s37 s46 s61 s65 s83; omega
-       ·clear * - s1 s2 s6 s8 s20 s28 s37 s46 s61 s65 s83; omega
+        ·clear * - s2 s6 s8 s16 s20 s26 s28 s37 s46 s61 s62 s65 s74 s83;omega
+        ·clear * - s61 s62;omega
+        ·clear * - s61 s62;omega
+       ·clear * - s1 s2 s6 s8 s20 s28 s37 s46 s61 s65 s83;omega
+       ·clear * - s1 s2 s6 s8 s20 s28 s37 s46 s61 s65 s83;omega
     ·rcases s75 with s75 | s75
      ·rcases s61 with s61 | s61 | s61 | s61
       ·rcases s65 with s65 | s65 | s65
-       ·clear * - s2 s4 s6 s8 s18 s20 s26 s28 s29 s36 s37 s65 s75 s83; omega
-       ·clear * - s2 s4 s6 s8 s20 s24 s26 s28 s29 s36 s37 s61 s62 s65 s75 s83 s94; omega
-       ·clear * - s2 s4 s6 s8 s20 s26 s28 s29 s36 s37 s46 s61 s62 s65 s75 s83; omega
-      ·clear * - s2 s4 s6 s8 s18 s20 s24 s26 s28 s29 s36 s37 s46 s61 s65 s75 s83; omega
-      ·clear * - s1 s2 s4 s6 s8 s20 s24 s28 s29 s36 s37 s46 s61 s65 s75 s83; omega
-      ·clear * - s1 s2 s4 s6 s8 s20 s24 s28 s29 s36 s37 s46 s61 s65 s75; omega
+       ·clear * - s2 s4 s6 s8 s18 s20 s26 s28 s29 s36 s37 s65 s75 s83;omega
+       ·clear * - s2 s4 s6 s8 s20 s24 s26 s28 s29 s36 s37 s61 s62 s65 s75 s83 s94;omega
+       ·clear * - s2 s4 s6 s8 s20 s26 s28 s29 s36 s37 s46 s61 s62 s65 s75 s83;omega
+      ·clear * - s2 s4 s6 s8 s18 s20 s24 s26 s28 s29 s36 s37 s46 s61 s65 s75 s83;omega
+      ·clear * - s1 s2 s4 s6 s8 s20 s24 s28 s29 s36 s37 s46 s61 s65 s75 s83;omega
+      ·clear * - s1 s2 s4 s6 s8 s20 s24 s28 s29 s36 s37 s46 s61 s65 s75;omega
      ·rcases s61 with s61 | s61 | s61 | s61
       ·rcases s65 with s65 | s65 | s65
-       ·clear * - s1 s2 s6 s8 s61 s62 s65 s75 s77; omega
-       ·clear * - s1 s2 s6 s8 s20 s24 s37 s61 s62 s65 s75 s77; omega
-       ·clear * - s1 s2 s6 s8 s26 s46 s61 s62 s65 s75 s77; omega
+       ·clear * - s1 s2 s6 s8 s61 s62 s65 s75 s77;omega
+       ·clear * - s1 s2 s6 s8 s20 s24 s37 s61 s62 s65 s75 s77;omega
+       ·clear * - s1 s2 s6 s8 s26 s46 s61 s62 s65 s75 s77;omega
       ·rcases s62 with s62 | s62 | s62
-       ·clear * - s2 s6 s8 s18 s20 s24 s26 s37 s46 s61 s62 s65 s75 s77; omega
-       ·clear * - s61 s62; omega
-       ·clear * - s61 s62; omega
+       ·clear * - s2 s6 s8 s18 s20 s24 s26 s37 s46 s61 s62 s65 s75 s77;omega
+       ·clear * - s61 s62;omega
+       ·clear * - s61 s62;omega
       ·rcases s62 with s62 | s62 | s62
-       ·clear * - s1 s2 s6 s8 s20 s24 s26 s37 s46 s61 s62 s65 s75 s77; omega
-       ·clear * - s61 s62; omega
-       ·clear * - s61 s62; omega
-      ·clear * - s1 s2 s6 s8 s13 s20 s24 s26 s37 s46 s61 s65 s75; omega
+       ·clear * - s1 s2 s6 s8 s20 s24 s26 s37 s46 s61 s62 s65 s75 s77;omega
+       ·clear * - s61 s62;omega
+       ·clear * - s61 s62;omega
+      ·clear * - s1 s2 s6 s8 s13 s20 s24 s26 s37 s46 s61 s65 s75;omega
    ·rcases s83 with s83 | s83
     ·rcases s65 with s65 | s65 | s65
-     ·clear * - s1 s2 s4 s6 s8 s13 s18 s19 s20 s29 s36 s37 s39 s65 s76 s83; omega
-     ·clear * - s1 s2 s4 s6 s8 s13 s18 s19 s20 s24 s29 s36 s37 s39 s65 s76 s83; omega
-     ·clear * - s1 s2 s4 s6 s8 s13 s18 s19 s20 s29 s36 s37 s39 s46 s65 s76 s83; omega
+     ·clear * - s1 s2 s4 s6 s8 s13 s18 s19 s20 s29 s36 s37 s39 s65 s76 s83;omega
+     ·clear * - s1 s2 s4 s6 s8 s13 s18 s19 s20 s24 s29 s36 s37 s39 s65 s76 s83;omega
+     ·clear * - s1 s2 s4 s6 s8 s13 s18 s19 s20 s29 s36 s37 s39 s46 s65 s76 s83;omega
     ·rcases s74 with s74 | s74 | s74
      ·rcases s73 with s73 | s73 | s73
-      ·clear * - s1 s4 s6 s8 s13 s24 s26 s28 s37 s46 s65 s73 s74 s83; omega
+      ·clear * - s1 s4 s6 s8 s13 s24 s26 s28 s37 s46 s65 s73 s74 s83;omega
       ·rcases s65 with s65 | s65 | s65
-       ·clear * - s1 s6 s8 s13 s16 s20 s26 s28 s37 s62 s65 s73 s74 s83; omega
+       ·clear * - s1 s6 s8 s13 s16 s20 s26 s28 s37 s62 s65 s73 s74 s83;omega
        ·rcases s69 with s69 | s69 | s69 | s69
-        ·clear * - s1 s6 s8 s24 s26 s28 s37 s65 s69 s73 s74 s83; omega
-        ·clear * - s6 s8 s20 s24 s28 s37 s65 s69 s73 s74 s83; omega
-        ·clear * - s1 s6 s8 s13 s16 s19 s20 s24 s26 s28 s36 s37 s39 s62 s65 s69 s73 s74 s83 s91; omega
-        ·clear * - s1 s20 s24 s28 s37 s65 s69 s73 s74 s83; omega
+        ·clear * - s1 s6 s8 s24 s26 s28 s37 s65 s69 s73 s74 s83;omega
+        ·clear * - s6 s8 s20 s24 s28 s37 s65 s69 s73 s74 s83;omega
+        ·clear * - s1 s6 s8 s13 s16 s19 s20 s24 s26 s28 s36 s37 s39 s62 s65 s69 s73 s74 s83 s91;omega
+        ·clear * - s1 s20 s24 s28 s37 s65 s69 s73 s74 s83;omega
        ·rcases s69 with s69 | s69 | s69 | s69
-        ·clear * - s1 s6 s8 s26 s28 s37 s46 s65 s69 s73 s74 s83; omega
-        ·clear * - s6 s8 s20 s28 s37 s46 s65 s69 s73 s74 s83; omega
-        ·clear * - s1 s6 s8 s13 s16 s19 s20 s26 s28 s36 s37 s39 s46 s62 s65 s69 s73 s74 s83 s91; omega
+        ·clear * - s1 s6 s8 s26 s28 s37 s46 s65 s69 s73 s74 s83;omega
+        ·clear * - s6 s8 s20 s28 s37 s46 s65 s69 s73 s74 s83;omega
+        ·clear * - s1 s6 s8 s13 s16 s19 s20 s26 s28 s36 s37 s39 s46 s62 s65 s69 s73 s74 s83 s91;omega
         ·rcases s62 with s62 | s62 | s62
          ·rcases s59 with s59 | s59 | s59
-          ·clear * - s1 s26 s28 s37 s46 s59 s65 s69 s73 s74 s83; omega
-          ·clear * - s0 s1 s16 s20 s26 s28 s32 s36 s37 s39 s43 s59 s62 s65 s69 s73 s74 s83 s86; omega
-          ·clear * - s1 s20 s28 s37 s59 s65 s69 s73 s74 s83; omega
-         ·clear * - s13 s20 s26 s28 s37 s46 s62 s65 s69 s73 s74 s83; omega
-         ·clear * - s0 s1 s20 s26 s28 s32 s36 s37 s39 s46 s59 s62 s65 s69 s73 s74 s83; omega
+          ·clear * - s1 s26 s28 s37 s46 s59 s65 s69 s73 s74 s83;omega
+          ·clear * - s0 s1 s16 s20 s26 s28 s32 s36 s37 s39 s43 s59 s62 s65 s69 s73 s74 s83 s86;omega
+          ·clear * - s1 s20 s28 s37 s59 s65 s69 s73 s74 s83;omega
+         ·clear * - s13 s20 s26 s28 s37 s46 s62 s65 s69 s73 s74 s83;omega
+         ·clear * - s0 s1 s20 s26 s28 s32 s36 s37 s39 s46 s59 s62 s65 s69 s73 s74 s83;omega
       ·rcases s39 with s39 | s39
-       ·clear * - s1 s4 s6 s8 s13 s20 s24 s36 s37 s39 s46 s65 s73 s74 s91; omega
+       ·clear * - s1 s4 s6 s8 s13 s20 s24 s36 s37 s39 s46 s65 s73 s74 s91;omega
        ·rcases s61 with s61 | s61 | s61 | s61
         ·rcases s62 with s62 | s62 | s62
-         ·clear * - s61 s62; omega
-         ·clear * - s0 s4 s6 s8 s13 s19 s20 s26 s32 s36 s39 s59 s62 s73 s74; omega
+         ·clear * - s61 s62;omega
+         ·clear * - s0 s4 s6 s8 s13 s19 s20 s26 s32 s36 s39 s59 s62 s73 s74;omega
          ·rcases s54 with s54 | s54 | s54
-          ·clear * - s0 s1 s6 s8 s19 s20 s21 s32 s36 s39 s46 s54 s62 s74 s91; omega
-          ·clear * - s0 s1 s6 s8 s19 s20 s21 s32 s36 s39 s43 s44 s46 s54 s61 s62 s74 s77 s86 s91; omega
-          ·clear * - s0 s1 s4 s6 s8 s20 s32 s36 s39 s44 s46 s54 s62 s73 s74 s91; omega
-        ·clear * - s0 s4 s6 s8 s16 s19 s20 s32 s36 s39 s59 s61 s62 s73 s74 s91; omega
+          ·clear * - s0 s1 s6 s8 s19 s20 s21 s32 s36 s39 s46 s54 s62 s74 s91;omega
+          ·clear * - s0 s1 s6 s8 s19 s20 s21 s32 s36 s39 s43 s44 s46 s54 s61 s62 s74 s77 s86 s91;omega
+          ·clear * - s0 s1 s4 s6 s8 s20 s32 s36 s39 s44 s46 s54 s62 s73 s74 s91;omega
+        ·clear * - s0 s4 s6 s8 s16 s19 s20 s32 s36 s39 s59 s61 s62 s73 s74 s91;omega
         ·rcases s62 with s62 | s62 | s62
-         ·clear * - s0 s4 s6 s8 s16 s19 s20 s21 s32 s36 s39 s54 s59 s61 s62 s73 s74 s91; omega
-         ·clear * - s61 s62; omega
-         ·clear * - s61 s62; omega
-        ·clear * - s0 s1 s4 s6 s8 s19 s20 s32 s36 s39 s44 s46 s61 s73 s74 s91; omega
+         ·clear * - s0 s4 s6 s8 s16 s19 s20 s21 s32 s36 s39 s54 s59 s61 s62 s73 s74 s91;omega
+         ·clear * - s61 s62;omega
+         ·clear * - s61 s62;omega
+        ·clear * - s0 s1 s4 s6 s8 s19 s20 s32 s36 s39 s44 s46 s61 s73 s74 s91;omega
      ·rcases s62 with s62 | s62 | s62
       ·rcases s61 with s61 | s61 | s61 | s61
-       ·clear * - s61 s62; omega
-       ·clear * - s2 s4 s6 s8 s16 s24 s26 s28 s37 s46 s61 s62 s65 s74 s83; omega
-       ·clear * - s2 s4 s6 s8 s16 s24 s26 s28 s37 s46 s61 s62 s65 s74 s83; omega
-       ·clear * - s2 s4 s6 s8 s16 s24 s26 s28 s37 s46 s61 s62 s65 s74 s83; omega
-      ·clear * - s2 s4 s6 s8 s13 s24 s26 s28 s37 s46 s62 s65 s74 s83; omega
-      ·clear * - s2 s4 s6 s8 s13 s24 s26 s28 s37 s46 s62 s65 s74 s83; omega
-     ·clear * - s1 s2 s4 s6 s8 s13 s19 s24 s28 s36 s37 s39 s46 s65 s74 s83; omega
+       ·clear * - s61 s62;omega
+       ·clear * - s2 s4 s6 s8 s16 s24 s26 s28 s37 s46 s61 s62 s65 s74 s83;omega
+       ·clear * - s2 s4 s6 s8 s16 s24 s26 s28 s37 s46 s61 s62 s65 s74 s83;omega
+       ·clear * - s2 s4 s6 s8 s16 s24 s26 s28 s37 s46 s61 s62 s65 s74 s83;omega
+      ·clear * - s2 s4 s6 s8 s13 s24 s26 s28 s37 s46 s62 s65 s74 s83;omega
+      ·clear * - s2 s4 s6 s8 s13 s24 s26 s28 s37 s46 s62 s65 s74 s83;omega
+     ·clear * - s1 s2 s4 s6 s8 s13 s19 s24 s28 s36 s37 s39 s46 s65 s74 s83;omega
  ·rcases s39 with s39 | s39
-  ·clear * - s2 s4 s6 s8 s13 s18 s20 s24 s26 s28 s36 s37 s39 s46 s65 s91; omega
-  ·clear * - s0 s2 s4 s6 s8 s13 s18 s19 s20 s26 s28 s32 s36 s37 s39 s44 s46 s91; omega
+  ·clear * - s2 s4 s6 s8 s13 s18 s20 s24 s26 s28 s36 s37 s39 s46 s65 s91;omega
+  ·clear * - s0 s2 s4 s6 s8 s13 s18 s19 s20 s26 s28 s32 s36 s37 s39 s44 s46 s91;omega
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 end UnitFrame52Even

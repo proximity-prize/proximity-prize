@@ -29,7 +29,7 @@ theorem rect72 {a b c d A B C D T U:ℕ} (u:Axis S a b c d T) (v:Axis S A B C D 
  ext <;> dsimp only <;> omega
 theorem axes72 (f:Frame S 256 8192 h l p) (hd:h.natDegree=8192)
  (s c:ℕ) (pd:p.natDegree=S.e.natDegree+s) (sp:0<s) (cc:p.natDegree≤c):
- Axis S 1 0 c 0 8192 ∧ Axis S 0 256 0 (256*S.e.natDegree) (256*s):=by
+ Axis S 1 0 c 0 8192∧Axis S 0 256 0 (256*S.e.natDegree) (256*s):=by
  obtain ⟨a,b⟩:=f.hiAxis61 hd (by decide) c (by omega)
  have hn:h≠0:=fun hz=>by rw[hz,natDegree_zero] at hd;omega
  have tt:S.U.natDegree=max (256*S.e.natDegree+128) (256*p.natDegree):=f.top

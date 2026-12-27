@@ -228,13 +228,13 @@ theorem place60 (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
  (avoid:∀a∈E,∀o∈b.active60 M,zmap o (p.r a)≠0):
  ∃d e:Option L→List L→ L[X],
   (∀k:I,markLive60 (x.d u.z u.hz.mem).D v.t k →
-    d (some (N47.x k)) [N47.y (x.d u.z u.hz.mem).D k]=C (μ (u₀ k)) ∧
-    e (some (N47.x k)) [N47.y (x.d u.z u.hz.mem).D k]=C (μ (u₁ k))) ∧
+    d (some (N47.x k)) [N47.y (x.d u.z u.hz.mem).D k]=C (μ (u₀ k))∧
+    e (some (N47.x k)) [N47.y (x.d u.z u.hz.mem).D k]=C (μ (u₁ k)))∧
   ∀a∈E,b.Across60 d e M (ρ a) (μ (a^q)) ((w.P a).map μ):=by
  let D:=(x.d u.z u.hz.mem).D
  have loc (s:Option L) (k:List L):
   ∃d e:L[X],(∀j:I,markLive60 D v.t j→s=some (N47.x j)→k=[N47.y D j]→
-    d=C (μ (u₀ j))∧e=C (μ (u₁ j))) ∧
+    d=C (μ (u₀ j))∧e=C (μ (u₁ j)))∧
     (s∈places M→k∈(b.d s).d.keys→∀a∈E,(b.d s).scored (ρ a) k→
      (X:L[X])^(((b.d s).past k).card+1)∣localP60 ((w.P a).map μ) s-(d+C (μ (a^q))*e)):=by
   by_cases m:∃j:I,markLive60 D v.t j∧s=some (N47.x j)∧k=[N47.y D j]

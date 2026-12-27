@@ -171,7 +171,7 @@ theorem exists_auxiliary (R:Tri) (x:F) (y:F[X]) (D W q e h d s μ ν:ℕ)
   (hu:R''.coeff 0≠0) (hY:R.natDegree≤h) (hW:WtLE 0 q 1 d R)
   (hμh:μ≤h) (hμs:μ≤s) (_hνs:ν≤s) (_hqd:q*μ≤d)
   (hdim:upper s h d μ e<(auxiliary D W q e h).card):
-  ∃ H:Tri,H≠0∧P64Caps.Weighted.weightedSupportDegree H D≤W ∧
+  ∃ H:Tri,H≠0∧P64Caps.Weighted.weightedSupportDegree H D≤W∧
    H.natDegree<h∧WtLE 0 q 1 e H∧Residual R H x y s:=by
  classical
  let S:=lineShift R x y
@@ -181,7 +181,7 @@ theorem exists_auxiliary (R:Tri) (x:F) (y:F[X]) (D W q e h d s μ ν:ℕ)
   hμh hμs
  have hf:finrank F (LinearMap.range f)≤upper s h d μ e:=
   (Submodule.finrank_mono (LinearMap.range_comp_le_range _ _)).trans hr
- have hk:LinearMap.ker f ≠ ⊥ :=by
+ have hk:LinearMap.ker f ≠ ⊥:=by
   intro hz
   have he:=f.finrank_range_add_finrank_ker
   rw[hz,finrank_bot,add_zero,finrank_supp] at he
@@ -244,7 +244,7 @@ theorem upper_scaled (T h d μ E σ:ℕ):
 theorem exists_dimension_scale (D q d h μ ν U E σ T₀:ℕ)
   (hU:0<U) (hE:0<E) (hσ:0<σ)
   (hlead:quad h d μ E σ<2*h*U*E):
-  ∃ T:ℕ,T₀≤T∧0<T∧μ≤T*σ∧ν≤T*σ ∧
+  ∃ T:ℕ,T₀≤T∧0<T∧μ≤T*σ∧ν≤T*σ∧
    upper (T*σ) h d μ (T*E) <
     (auxiliary D (T*U) q (T*E) h).card:=by
  let A:=quad h d μ E σ
@@ -274,7 +274,7 @@ theorem exists_dimension_scale (D q d h μ ν U E σ T₀:ℕ)
   have hp:(0:ℤ)≤q*(h:ℤ)^3*D:=by positivity
   push_cast at hgap
   nlinarith only[hw,hrect,hgap,hp]
- refine ⟨T,by omega,hTpos,by omega,by omega, ?_⟩
+ refine ⟨T,by omega,hTpos,by omega,by omega,?_⟩
  have hl:(h:ℤ)*(T*U-h*D:ℕ)*(T*E-q*h:ℕ) ≤
    (auxiliary D (T*U) q (T*E) h).card:=by
   exact_mod_cast auxiliary_lower D (T*U) q (T*E) h

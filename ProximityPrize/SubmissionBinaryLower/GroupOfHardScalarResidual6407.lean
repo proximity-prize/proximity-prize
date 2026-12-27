@@ -147,7 +147,7 @@ lemma evalContact_contactDeriv {F:Type*} [Field F] [CharP F 2]
     cases m with
     | zero=> simp only[↓reduceIte,add_zero,Nat.succ_ne_zero];split_ifs<;>simp[dXBi_zero]
     | succ m'=>
-      simp only[Nat.succ_ne_zero, ↓reduceIte,Nat.succ_sub_one,Nat.succ.injEq]
+      simp only[Nat.succ_ne_zero,↓reduceIte,Nat.succ_sub_one,Nat.succ.injEq]
       split_ifs<;>simp[dXBi_zero]
    have hev_mon: ∀ (m:ℕ) (h:BiPoly F),
      evalContact (Polynomial.monomial m h) P=h.eval P*P.derivative^m:=fun m h=> by
@@ -210,7 +210,7 @@ lemma card_evalZBiPoly_good_deg_le (G:BiPoly (Polynomial Fld)) {H:ℕ}
    S.filter fun z=> (G.coeff G.natDegree).map (Polynomial.evalRingHom z)=0:=by
   intro z hz
   rw[Finset.mem_filter] at hz ⊢
-  refine ⟨hz.1, ?_⟩
+  refine ⟨hz.1,?_⟩
   by_contra hnz
   apply hz.2
   have hcoeff:(evalZBiPoly G z).coeff G.natDegree≠0:=by simpa [evalZBiPoly] using hnz
@@ -304,7 +304,7 @@ lemma makeEscapeUZ_ne_zero {pZ cZ bZ:Polynomial (Polynomial Fld)} (hp:pZ≠0):
   makeEscapeUZ pZ cZ bZ≠0:=by
  intro h0
  have h1:=congrArg (fun q:BiPoly (Polynomial Fld)=> q.coeff 1) h0
- simp only[makeEscapeUZ,Polynomial.coeff_add,Polynomial.coeff_C,one_ne_zero, ↓reduceIte,
+ simp only[makeEscapeUZ,Polynomial.coeff_add,Polynomial.coeff_C,one_ne_zero,↓reduceIte,
   zero_add,Polynomial.coeff_C_mul_X,Polynomial.coeff_zero] at h1
  apply hp;apply Polynomial.ext;intro a
  have ha:=congrArg (fun q:Polynomial (Polynomial Fld)=> q.coeff (2*a)) h1
@@ -745,24 +745,23 @@ theorem irreducible (f:ContactPoly K) (hi:Irreducible f):Irreducible (cLiftZ f):
   ·exact Or.inr (bb ▸ ub.map lift)
 end ProximityPrize.SubmissionBinaryLower.B6402ScalarLift
 end UnitScalarLift
-
 section UnitGroupOfHardScalarResidual6407
 section
 section
 set_option maxHeartbeats 800000
 /-!
-# Hybrid ArkLib (`h_T ≤ h_0`) + Generalized P64 (`h_T > h_0`) for Binary 64.01
+# Hybrid ArkLib (`h_T ≤ h_0`)+Generalized P64 (`h_T > h_0`) for Binary 64.01
 Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
 including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
-machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1482831`, and cofactor defect budget `Δ_max`).
+machinery (for high-degree factors `R.natDegree > h_0`,generalized to arbitrary `q₀ ∈ {1,2}`,
+agreement threshold `A = 1482831`,and cofactor defect budget `Δ_max`).
 Key improvements over P64's standalone C7 bound:
-1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
+1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`),eliminating
   any quadratic `Δ_max²` penalty and giving `2 h w - h² wY - S₂ ≤ P₀ h² + 2 Δ_max h`.
 2. Retaining `+ 2 h N_z` in `mass_lower` cancels `- 2 Δ_max h` via the 1-line factorization
   `N_eff (M₀ h² - 2 h (N_eff - N_z)) - M₀ h² N_z = h (N_eff - N_z) (M₀ h - 2 N_eff) ≥ 0`,
-  valid across EVERY Frobenius descent step under the invariant `N_T ≤ |A_z| - wY ∨ N_T ≤ N_eff`.
-3. Tight C7 single-line aggregate `6 d + 2 q h + 2` (saving 40% vs P64's `10 d`) with `q · h = q₀ · h_orig`
+  valid across EVERY Frobenius descent step under the invariant `N_T ≤ |A_z| - wY∨N_T ≤ N_eff`.
+3. Tight C7 single-line aggregate `6 d+2 q h+2` (saving 40% vs P64's `10 d`) with `q · h = q₀ · h_orig`
   invariant under Frobenius descent!
 -/
 namespace ProximityPrize.SubmissionBinaryLower
@@ -849,18 +848,18 @@ end
 section
 set_option maxHeartbeats 800000
 /-!
-# Hybrid ArkLib (`h_T ≤ h_0`) + Generalized P64 (`h_T > h_0`) for Binary 64.01
+# Hybrid ArkLib (`h_T ≤ h_0`)+Generalized P64 (`h_T > h_0`) for Binary 64.01
 Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
 including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
-machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1478101`, and cofactor defect budget `Δ_max`).
+machinery (for high-degree factors `R.natDegree > h_0`,generalized to arbitrary `q₀ ∈ {1,2}`,
+agreement threshold `A = 1478101`,and cofactor defect budget `Δ_max`).
 Key improvements over P64's standalone C7 bound:
-1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
+1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`),eliminating
   any quadratic `Δ_max²` penalty and giving `2 h w - h² wY - S₂ ≤ P₀ h² + 2 Δ_max h`.
 2. Retaining `+ 2 h N_z` in `mass_lower` cancels `- 2 Δ_max h` via the 1-line factorization
   `N_eff (M₀ h² - 2 h (N_eff - N_z)) - M₀ h² N_z = h (N_eff - N_z) (M₀ h - 2 N_eff) ≥ 0`,
-  valid across EVERY Frobenius descent step under the invariant `N_T ≤ |A_z| - wY ∨ N_T ≤ N_eff`.
-3. Tight C7 single-line aggregate `6 d + 2 q h + 2` (saving 40% vs P64's `10 d`) with `q · h = q₀ · h_orig`
+  valid across EVERY Frobenius descent step under the invariant `N_T ≤ |A_z| - wY∨N_T ≤ N_eff`.
+3. Tight C7 single-line aggregate `6 d+2 q h+2` (saving 40% vs P64's `10 d`) with `q · h = q₀ · h_orig`
   invariant under Frobenius descent!
 -/
 namespace ProximityPrize.SubmissionBinaryLower
@@ -878,8 +877,8 @@ local notation "wd" => P64Caps.Weighted.weightedSupportDegree
 local notation "yzd" => P64Caps.YZ.yzSupportDegree
 def A:ℕ:=1477060
 def BadOn6407 (u₀ u₁:Idx→Fld) (Az:Finset Idx):Prop:=
- ¬ ∃ p₀ p₁:Fld[X],p₀.natDegree≤wY∧p₁.natDegree≤wY ∧
-  ∀ i∈Az,p₀.eval (BinaryIRSProfile.domain i)=u₀ i ∧
+ ¬ ∃ p₀ p₁:Fld[X],p₀.natDegree≤wY∧p₁.natDegree≤wY∧
+  ∀ i∈Az,p₀.eval (BinaryIRSProfile.domain i)=u₀ i∧
    p₁.eval (BinaryIRSProfile.domain i)=u₁ i
 noncomputable def linePow (u₀ u₁:Idx→Fld) (q:ℕ) (i:Idx):Fld[X]:=
  Polynomial.C (u₀ i)+Polynomial.X^q*Polynomial.C (u₁ i)
@@ -945,7 +944,7 @@ theorem card_le_of_biPoly_pow
   funext i
   unfold powerBatchedWord
   rw[Fin.sum_univ_succ]
-  simp only[values,Fin.val_zero, ↓reduceIte,pow_zero,one_mul,Fin.val_succ,Nat.succ_ne_zero]
+  simp only[values,Fin.val_zero,↓reduceIte,pow_zero,one_mul,Fin.val_succ,Nat.succ_ne_zero]
   congr 1
   let last:Fin q:=⟨q-1,by omega⟩
   rw[Finset.sum_eq_single last]
@@ -984,7 +983,7 @@ theorem card_le_of_biPoly_pow
     (powerBatchedWord (ℓ:=q) values z) (P z) i).mpr (by rw[hword];exact hmatch z hz i hi)
   obtain ⟨Pvec,hPvec_deg,_,hPvec_ag⟩:=hgood z hzex (P z) hPdeg hdiff hagree
   apply hbad z hz
-  refine ⟨Pvec 0,Pvec ⟨q,by omega⟩, ?_, ?_, ?_⟩
+  refine ⟨Pvec 0,Pvec ⟨q,by omega⟩,?_,?_,?_⟩
   ·exact P64Shorten.natDegree_le_of_degree_lt_nat (hPvec_deg 0) le_rfl
   ·exact P64Shorten.natDegree_le_of_degree_lt_nat (hPvec_deg ⟨q,by omega⟩) le_rfl
   ·intro i hi
@@ -999,7 +998,7 @@ theorem card_le_of_biPoly_pow
    have hmem':=(ReedSolomon.mem_commonCurveAgreementSet dom values Pvec i).mp hmem
    have h0:=hmem' 0
    have hq':=hmem' ⟨q,by omega⟩
-   simp only[values,Fin.val_zero, ↓reduceIte,show q≠0 by omega] at h0 hq'
+   simp only[values,Fin.val_zero,↓reduceIte,show q≠0 by omega] at h0 hq'
    exact ⟨h0,hq'⟩
  have hle:(Vs.card:ℚ)≤(ex.card:ℚ):=by exact_mod_cast Finset.card_le_card hsub
  have hexcard':(ex.card:ℚ)≤ordinaryUnifiedPowerFactorAtOrHeight N wY q B H A (wY+1):=by

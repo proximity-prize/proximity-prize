@@ -21,8 +21,6 @@ local notation "ext" => extend (algebraMap K L)
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]} {R T:E}
 variable {A:NativeAlphaData s p q R T}
 variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
-
-
 open scoped Matrix
 set_option maxRecDepth 7500
 private theorem flatDegree72 {v:K[X]} (vn:v≠0) (S:Finset L)
@@ -31,7 +29,6 @@ private theorem flatDegree72 {v:K[X]} (vn:v≠0) (S:Finset L)
  have nz:planeMap v≠0:=fun he =>
   vn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using he))
  rw[terminal_sum_degree _ S hv,spatialDegree_extend _ _ nz,spatialDegree_algebraMap]
-
 set_option maxHeartbeats 4700000 in
 theorem flat_sum72 (data:A.TerminalData B r) (input:NativeInputs A r)
   (J e:K[X]) (Jn:J≠0) (en:e≠0)

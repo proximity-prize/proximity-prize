@@ -41,7 +41,7 @@ theorem m4All60 (ct:ChartNative47 D) (i:I) (hi:2≤ D.k i) (cap:D.k i≤3) (d e:
   let q:=(f.E*f.C0^2).rootMultiplicity x
   have nn:=tag60nn high
   have un:0≤unit60 e:=by unfold unit60;split_ifs<;>norm_num
-  have exn:0≤extra60 D i q e:=by unfold extra60 unit60; split_ifs<;>norm_num
+  have exn:0≤extra60 D i q e:=by unfold extra60 unit60;split_ifs<;>norm_num
   have ht:(if 0< d then tag60 e else 0)≤tag60 e*(if i∈tags47 D then (1:ℝ) else 0):=by
    split_ifs with v n
    ·norm_num
@@ -163,9 +163,6 @@ theorem scope_eq60 (j:I) (kj:2≤ D.k j):
    (up W₀ t.P t.Q x) (dn t.Q x) (valueG W₀ H₀ 4 h₀ t.P t.Q x)
    (wage t.P t.Q (target D) (marksLow D T) x) (varG W₀ t.tier.G a x):=by
   simp only[excess60,scope60,metricW,varRes,token,marks_eq,badge,if_pos kj,Nat.cast_one,mul_one]
-/-- When the vertical factor occurs at least three times the fifth
-coefficient of the other form vanishes on the fibre.  Primitivity then
-excludes ordinary order five at any finite point of this fibre. -/
 private theorem thirdNoFive70 {f:BiPoly L} (x:L) (fd:f.natDegree≤5)
  (fp:f.map (evalRingHom 0)≠0) (fz:(f.coeff 5).eval 0=0):
  ¬OrdinaryOrder (f.comp (C (C x)+X)) 5:=by
@@ -299,7 +296,6 @@ theorem discriminant {a b c l m n q p r U δ ξ:R} (P Q π:R)
 end
 end ProximityPrize.SubmissionBinaryLower.FlexDisc60
 end UnitFlexDisc60
-
 section UnitFlexSingle60
 section EarlierProof
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
@@ -360,7 +356,7 @@ private theorem spatial_shift_coeff {F:Type*} [Field F] (f:BiPoly F) (x y:F) (j:
  rw[coeff_map] at h
  exact h
 private theorem shifted_f0_coefficients (D:KerD45Data) (y:K):
-  (taylor (C y) D.f0).coeff 2=(D.Pj 1).comp (X^2)+(D.gj 1).derivative*C y ∧
+  (taylor (C y) D.f0).coeff 2=(D.Pj 1).comp (X^2)+(D.gj 1).derivative*C y∧
   (taylor (C y) D.f0).coeff 4=(D.Pj 2).comp (X^2)+(D.gj 2).derivative*C y:=by
  have noShift (j:ℕ):(taylor (C y) D.f0).coeff j=(shiftBi 0 y D.f0).coeff j:=by
   have e:=spatial_shift_coeff D.f0 0 y j
@@ -387,7 +383,7 @@ theorem tr_at60 (j:I) (r:K[X]):
  rw[taylor_eval,zero_add,eval_map_apply]
 theorem tr_ne60 (j:I) {r:K[X]} (hr:r≠0):tr51 j r≠0:=by
  intro e
- have h:=(tr_dvd51 j (r.natDegree+1) r).mp (by rw[e]; exact dvd_zero _)
+ have h:=(tr_dvd51 j (r.natDegree+1) r).mp (by rw[e];exact dvd_zero _)
  have le:=natDegree_le_of_dvd h hr
  rw[natDegree_pow,natDegree_X_sub_C,mul_one] at le
  omega
@@ -526,7 +522,6 @@ end
 end Family47
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end EarlierProof
-
 set_option maxHeartbeats 850000
 set_option maxRecDepth 6000
 noncomputable section
@@ -694,7 +689,6 @@ end
 end Family47
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end UnitFlexSingle60
-
 section UnitFlexLowSingle60
 section EarlierProof
 section
@@ -712,17 +706,14 @@ local notation "V("y")" => eval₂RingHom φ y
 variable {d:Hasse (FractionRing L[X])} (N:Native (F:=L) d)
 variable {I:Type} [Fintype I] {h H f B:L[X][X]} {e d₀ g w c:ℕ} {P Q:I→ L[X]}
   {a p:I→ℕ} {x:L} {z:ℝ}
-
-/-- Two evaluations away from the marked value would force ordinary order
-at least three. The linear coefficient already vanishes to order two. -/
 theorem testTwo63 {F:BiPoly L} (low:X^2∣F.coeff 1)
  (bad:¬B6407Prefix.OrdinaryOrder F 3) :
- ¬X^3∣F.eval 0 ∨ ¬X^3∣F.eval X:=by
+ ¬X^3∣F.eval 0∨¬X^3∣F.eval X:=by
  by_contra! z
  have zz:X^3∣F.coeff 0:=by simpa [coeff_zero_eq_eval_zero] using z.1
- have aux (p:BiPoly L):p.divX.eval X * X+p.coeff 0=p.eval X:=by
+ have aux (p:BiPoly L):p.divX.eval X*X+p.coeff 0=p.eval X:=by
   simpa only[eval_add,eval_C,eval_mul,eval_X] using congrArg (fun b:BiPoly L=>b.eval X) (divX_mul_X_add p)
- have eq:F.eval X=F.divX.divX.divX.eval X * X^3+F.coeff 2*X^2+F.coeff 1*X+F.coeff 0:=by
+ have eq:F.eval X=F.divX.divX.divX.eval X*X^3+F.coeff 2*X^2+F.coeff 1*X+F.coeff 0:=by
   rw[←aux F,←aux F.divX,←aux F.divX.divX]
   norm_num only[coeff_divX]
   ring
@@ -742,7 +733,6 @@ theorem testTwo63 {F:BiPoly L} (low:X^2∣F.coeff 1)
  ·exact X_pow_dvd_iff.mp zz i (by omega)
  ·exact X_pow_dvd_iff.mp low i (by omega)
  ·exact X_pow_dvd_iff.mp tl i (by omega)
-
 theorem trialTwo63 (fd:f.natDegree≤5)
  (hit:∀i,p i=if (P i).eval 0=x*(Q i).eval 0 then 1 else 0)
  (bad:¬B6407Prefix.OrdinaryOrder (f.comp (C (C x)+X)) 3)
@@ -763,7 +753,6 @@ theorem trialTwo63 (fd:f.natDegree≤5)
  by_contra! h
  apply no
  simpa using (le_rootMultiplicity_iff (a:=(0:L)) nn).mp (show 3≤(f.eval T).rootMultiplicity 0 by omega)
-
 theorem lowProjected63 [Infinite L] (r:Repair h B e P Q a p w 0 0 0)
  (sh:shared53 P Q p) (fd:f.natDegree≤5)
  (pay:∀i,X^(a i)∣form f 5 (P i) (Q i)) (tr:Trial f 5 P Q p 2):
@@ -783,7 +772,6 @@ end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end
 end
 end EarlierProof
-
 section
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
@@ -913,7 +901,7 @@ theorem Bench.lowQuote60 [Nonempty I] [Infinite L] (v:Bench h B e P Q a p x g)
        rcases paid with eq|⟨eq,lo,hi,qu⟩
        ·exact .inl eq
        exact .inr ⟨eq,pr,by rw[src];simp[coeff_C_mul,coeff_X_pow,lo],hi,qu⟩)
-     simpa only [lowScope60,lowBase60,etaFlex60,if_pos, Nat.cast_zero,mul_zero,add_zero] using r
+     simpa only [lowScope60,lowBase60,etaFlex60,if_pos,Nat.cast_zero,mul_zero,add_zero] using r
     have bill:2*(etaFlex60 e)^2+12*etaFlex60 e≤lowBase60 e:=by
      simp [etaFlex60,lowBase60,small];split_ifs<;>norm_num
     rcases paid with paid|⟨rfl,low,top,qu⟩

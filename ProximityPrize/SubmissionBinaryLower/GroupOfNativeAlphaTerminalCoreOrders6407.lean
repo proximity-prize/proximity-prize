@@ -68,8 +68,8 @@ private theorem nz (x:K[X]) (h:x≠0):planeMap x≠0:=
  (_root_.map_ne_zero_iff _ (IsFractionRing.injective K[X] E)).mpr h
 theorem terminal_order_triangle {F:Type*} [Field F]
   (x:F) {a b c:FractionRing F[X]} (an:a≠0) (bn:b≠0) (cn:c≠0) (e:a+b=c):
-  min (ord x a) (ord x b)≤ ord x c ∧
-  min (ord x a) (ord x c)≤ ord x b ∧
+  min (ord x a) (ord x b)≤ ord x c∧
+  min (ord x a) (ord x c)≤ ord x b∧
   min (ord x b) (ord x c)≤ ord x a:=by
  have e₁:c+-a=b:=by rw[←e,add_comm a b,add_assoc,add_neg_cancel,add_zero]
  have e₂:c+-b=a:=by rw[←e,add_assoc,add_neg_cancel,add_zero]
@@ -119,16 +119,16 @@ theorem TerminalData.order_rows (data:TerminalData A B r) (qn:q≠0)
   let k:=ord x (ext (nativeDeterminantValue p q r))
   let v:=ord x (ext (A.terminalV B))
   let sc:=ord x (ext data.S)
-  let l:= -ord x (ext (nativeShiftedQuotient s q r))
+  let l:=-ord x (ext (nativeShiftedQuotient s q r))
   let a:=ord x (ext (planeMap (D.gj 2)))
   let θ:=ord x (ext (planeMap q))
   let zd:=ord x (ext (planeMap B.den))
   let yd:=ord x (ext (planeMap A.layer.den))
-  xx=e₂+wp∧v=κ-2*xx∧k=2*κ∧sc=k+ord x (ext R)-g₁∧j=a+2*ord x (ext R) ∧
-  f=w-o-g∧f=wp+ord x (ext R)-g₁∧θ=o+2*g∧l=-(o+2*f) ∧
-  (min κ j≤ w∧min κ w≤ j∧min j w≤κ) ∧
-  (min (g+zd) (g₁+yd)≤ wp∧min (g+zd) wp≤ g₁+yd∧min (g₁+yd) wp≤ g+zd) ∧
-  min (yd+ord x (ext R)) (g+ord x (ext T))≤ f ∧
+  xx=e₂+wp∧v=κ-2*xx∧k=2*κ∧sc=k+ord x (ext R)-g₁∧j=a+2*ord x (ext R)∧
+  f=w-o-g∧f=wp+ord x (ext R)-g₁∧θ=o+2*g∧l=-(o+2*f)∧
+  (min κ j≤ w∧min κ w≤ j∧min j w≤κ)∧
+  (min (g+zd) (g₁+yd)≤ wp∧min (g+zd) wp≤ g₁+yd∧min (g₁+yd) wp≤ g+zd)∧
+  min (yd+ord x (ext R)) (g+ord x (ext T))≤ f∧
   zd+ord x (ext R)=g₁+ord x (ext T):=by
  have en (u:E) (hn:u≠0):ext u≠0:=(_root_.map_ne_zero ext).mpr hn
  have f₁:=en _ A.layer.next_ne

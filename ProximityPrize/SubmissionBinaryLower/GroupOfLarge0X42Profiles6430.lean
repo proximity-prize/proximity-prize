@@ -7,10 +7,6 @@ set_option Elab.async false
 section UnitGroupOfLarge0X42Profiles6430
 section
 section
-/-!
-The large-gap interpolation certificate from the Astra 4 round-three analysis.
-The moment calculations adapt the proof in `StrongFourthGates6430`.
--/
 namespace ProximityPrize.SubmissionBinaryLower.BLarge0X42
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params (wY)
@@ -131,11 +127,11 @@ private theorem grouped_cost (q T H:ℕ) (k:I→ℕ) (cap: ∀ i,k i≤3):
 namespace Low35
 private theorem source_early:
   affineMoments 1048575 1734 9965 1735 =
-   ![1505980,1740912880,0,1825476852689560,2374489016135945170,0,0,0]:=
+   ![1505980,1740912880,0,0x67c42f359aa98,0x20f3e12df9d98bd2,0,0,0]:=
  earlyVectorReceipt _ _ _ _ (by decide) (by decide) (by decide) _ (by decide +kernel)
 private theorem source_full:
   affineMoments 1048575 1734 9965 9965 =
-   ![15780915,85242147220,0,89382771277954120,599028316978747898185,0,0,0]:=by
+   ![15780915,85242147220,0,89382771277954120,0x20793018810e5d7949,0,0,0]:=by
  apply extendPairReceipt 1048575 1734 9965 1735 4115 0 1734 0 1735 0 0 (by decide) _ _ source_early
  ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
  ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
@@ -146,11 +142,11 @@ private theorem source_moments:
  rw[moments_eq_affineMoments,source_full];rfl
 private theorem cofactor_early:
   affineMoments 1048575 1733 9960 1734 =
-   ![1504245,1737904390,0,1822322226792055,2369018894829671500,0,0,0]:=
+   ![1504245,1737904390,0,0x6796474fe8677,0x20e072221c82d44c,0,0,0]:=
  earlyVectorReceipt _ _ _ _ (by decide) (by decide) (by decide) _ (by decide +kernel)
 private theorem cofactor_full:
   affineMoments 1048575 1733 9960 9960 =
-   ![15764016,85107657598,0,89241748844342998,597782362280926150285,0,0,0]:=by
+   ![15764016,85107657598,0,89241748844342998,0x2067e5934ecc787e8d,0,0,0]:=by
  apply extendPairReceipt 1048575 1733 9960 1734 4113 0 1733 0 1734 0 0 (by decide) _ _ cofactor_early
  ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
  ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
@@ -172,8 +168,8 @@ private def margin (q H:ℕ) (W WF n₀ n₁ v:ℤ):ℤ:=
    (costAt q T H 3534 2-localCost q T H 2+870791*((T:ℤ)+1734*H+1)))
 private theorem short_end65 {t x y v : ℕ}
   (short : 1000*t+1300*(2*x+y) ≤ 315865000+1197*v)
-  (room : 317381+2*v ≤ t+4*x+2*y) : t ≤ 313049 := by
- have cross : 350*t + 103*v ≤ 109567350 := by omega
+  (room : 317381+2*v ≤ t+4*x+2*y) : t ≤ 313049:=by
+ have cross : 350*t+103*v ≤ 109567350:=by omega
  omega
 private theorem endpoint_positive (q:ℕ) (hq:q=1∨q=2) (upper:Bool)
   (t n₀ n₁ v:ℕ) (tHigh:t≤313049) (lower:0≤ t) (short:1000*t+1300*(2*n₀+n₁)≤315865000+1197*v)
@@ -265,7 +261,7 @@ theorem slot_surplus (q H WF:ℕ) (hq:q=1∨q=2) (height:H≤42*q)
   Fintype.card (TotalSlots wY W 1734 q T 9964) +
    ∑ i,Fintype.card (Seeds (m i-k i) 1733 q (T-H))
  have hT:H≤ T:=height.trans (Nat.mul_le_mul_right q (by decide))
- have tight := short_end65 short gap
+ have tight:=short_end65 short gap
  have hsW:1048575*9964≤ W:=by dsimp[W,sourceWeight];omega
  have hcW:1048575*9959≤ W-WF:=by dsimp[W,sourceWeight];omega
  have hWF:WF≤ W:=by omega

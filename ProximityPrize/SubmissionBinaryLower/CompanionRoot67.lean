@@ -18,9 +18,6 @@ local notation "ext" => (extend jK)
 local notation "∂" => rationalDerivative
 local notation "deg" => spatialDegree
 attribute [local irreducible] Ndom
-
-/-- At even orders a derivative cannot drop the order. Summing over the
-algebraic closure forces the derivative to vanish. -/
 private theorem root67 (u:G) (un:u≠0) (e:∀x:L,ord x u%2=0) :
     ∃ h:G,u=h^2:=by
  apply (rational_derivative_eq_zero_iff_square u).mp
@@ -43,8 +40,6 @@ private theorem root67 (u:G) (un:u≠0) (e:∀x:L,ord x u%2=0) :
   omega
  rw[sum_ord_eq_intDegree _ _ Finset.subset_union_left Finset.subset_union_right] at nonneg
  exact (not_lt.mpr nonneg) neg
-
-
 private theorem rootCap67 {R T ν h:G} {b:ℤ}
   (tn:T≠0) (eq:R/T=h^2)
   (td:4*deg T≤b-2097152)
@@ -76,22 +71,19 @@ private theorem rootCap67 {R T ν h:G} {b:ℤ}
  rw[spatialDegree_pow vn] at cap
  rw[spatialDegree_pow dn]
  omega
-
 def rootTag67 (c:Tag):Bool:=match c with
  | .qa | .nr => true
  | _ => false
-
 def rootSite67 (c:Tag) (flat:Bool) (R T cost:ℤ):Prop:=
  rootTag67 c=true → if flat then (R-T)%4=0 else R-T-(R-T)%4≤cost
-
 theorem rootWitness67 {D:KerD45Data} {s:KerD45Syzygy D}
   {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
   {r:K[X]} {c:Tag} {v w:G} (j:Pass A r c v w)
   (Rn:R≠0) (Tn:T≠0)
   (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4):
-  ∃ (flat:Bool) (cost:G),cost≠0 ∧
-    4*deg cost≤NativeAlphaData.bound4 D s-2097152-4*deg T ∧
+  ∃ (flat:Bool) (cost:G),cost≠0∧
+    4*deg cost≤NativeAlphaData.bound4 D s-2097152-4*deg T∧
     ∀ x:L,rootSite67 c flat (ord x (ext R)) (ord x (ext T)) (ord x cost):=by
  have rn:ext R≠0:=(_root_.map_ne_zero ext).mpr Rn
  have tn:ext T≠0:=(_root_.map_ne_zero ext).mpr Tn
@@ -123,7 +115,7 @@ theorem rootWitness67 {D:KerD45Data} {s:KerD45Syzygy D}
   omega
  have tl:4*deg (ext T)≤NativeAlphaData.bound4 D s-2097152:=by
   rwa [spatialDegree_extend jK _ Tn]
- have rl:ext R+ext (planeMap A.nu)*ext T=0 ∨
+ have rl:ext R+ext (planeMap A.nu)*ext T=0∨
    4*deg (ext R+ext (planeMap A.nu)*ext T)≤NativeAlphaData.bound4 D s-2097152:=by
   rw[←map_mul,←map_add]
   by_cases z:R+planeMap A.nu*T=0
@@ -139,22 +131,13 @@ theorem rootWitness67 {D:KerD45Data} {s:KerD45Syzygy D}
  rw[oroot,ord_pow x dh]
  have l:=rational_derivative_lower_order x hn dh
  omega
-
-
 /-- In the nonzero logarithmic case the square root of R/T may itself
-be a square.  Charge the fourth power of the derivative of its root.
+be a square. Charge the fourth power of the derivative of its root.
 If both derivatives vanish the local order differences are multiples of eight. -/
 def nqSite68 (flat pure:Bool) (R T pay:ℤ):Prop:=
- if flat then ((R-T)%4=0 ∧ (if pure then (R-T)%8=0 else R-T-(R-T)%8≤pay))
+ if flat then ((R-T)%4=0∧(if pure then (R-T)%8=0 else R-T-(R-T)%8≤pay))
  else R-T-(R-T)%4≤pay
-
-
-
-/-- The same root controls both nonzero cases. If its fourth power
-has zero differential, use the derivative of the eighth root. -/
 def deepSite69 (flat pure fine:Bool) (R T cost:ℤ):Prop:=
- nqSite68 flat pure R T cost ∧
+ nqSite68 flat pure R T cost∧
  (flat=true→pure=true→if fine then (R-T)%16=0 else R-T-(R-T)%16≤cost)
-
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60

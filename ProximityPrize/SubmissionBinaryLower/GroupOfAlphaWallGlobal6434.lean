@@ -1,7 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.WallMass12869
-
 import ProximityPrize.SubmissionBinaryLower.TLongCaps68
-
 import ProximityPrize.SubmissionBinaryLower.WallLaw67
 import ProximityPrize.SubmissionBinaryLower.WallMass12868
 set_option linter.all false
@@ -12,7 +10,7 @@ namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 variable {K r w e v i a H G L c:ℤ}
 theorem WallPoint6434.first (q:WallPoint6434 K r w e v i a H G)
   (h0:G=0 → w ≤ r+i∧(i=1 → e=0))
-  (hmain:0<G → r<w → (w≤2*r+i-4*v∧w-3*i≤2*K) ∨
+  (hmain:0<G → r<w → (w≤2*r+i-4*v∧w-3*i≤2*K)∨
     (i=1∧w=r+1∧K = -1∧r≤1)) :
   0≤K+r-2*e-w+2*v+2*i:=by
  rcases q with ⟨hH,ha,hi,hv,he,hr,hp,hK,hshift,hv1,hm,hG⟩
@@ -66,7 +64,7 @@ private lemma wall_point {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   obtain ⟨qz,hqz⟩:=hz
   have hh:H*b=4*(H*qz+K-r+w):=by rw[← hqz];exact hb
   rw[hqH] at hh
-  refine ⟨qH*(b-4*qz), ?_⟩
+  refine ⟨qH*(b-4*qz),?_⟩
   linarith only[hh]
  exact ⟨hH,pr.leading_nonneg,by omega,by omega,by omega,hr,by unfold r;omega,hK,hshift,
   fun h=> ⟨(hv1 h).2.2.1,(hv1 h).2.1,(hv1 h).2.2.2.1⟩,hm,hg'⟩
@@ -101,7 +99,7 @@ set_option maxRecDepth 4000
 def Wall1RowMass6435 (degR zDen degK degU degY nLow nThree:ℚ):Prop:=
  524288+zDen+2*degY≤degK/2+degU+degR+2*nThree+2*nLow
 def Wall1RowI6434 (degR zDen degK degU degY nLow nThree:ℚ):Prop:=
- Wall1PoleRow6435 degR zDen degK degU degY nLow nThree ∧
+ Wall1PoleRow6435 degR zDen degK degU degY nLow nThree∧
  524288+zDen+2*degY≤degK/2+degU+degR+2*nThree+2*nLow
 section GlobalBridge
 local notation "K" => BinaryIRSProfile.Field
@@ -125,7 +123,7 @@ theorem native_terminal_wall1_mass_global_6435
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
   (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<520856)
   (cap: ∀ i,D.k i≤3)
-  (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+  (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
   (j:ℕ) (level:4≤j) (J e:K[X]) (Jn:J≠0) (en:e≠0) (df:(J*e).derivative≠0)
   (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j))
@@ -211,7 +209,7 @@ theorem native_terminal_wall1_I_global_6434
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
   (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<520856)
   (cap: ∀ i,D.k i≤3)
-  (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+  (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
   (j:ℕ) (level:4≤j) (J e:K[X]) (Jn:J≠0) (en:e≠0) (df:(J*e).derivative≠0)
   (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j))
@@ -229,7 +227,7 @@ theorem native_terminal_wall1_I_global_6434
   Wall1RowI6434 degR zDen degK degU degY nLow nThree:=by
  let H:ℤ:=((2^j:ℕ):ℤ)
  refine ⟨native_terminal_wall1_pole_global_6435 data p0 bn qn p2 q2 r2 Tn norm
-  width cap primitive j level J e Jn en df gPow dPow C₄ root cPow ratioPow hdr hRn, ?_⟩
+  width cap primitive j level J e Jn en df gPow dPow C₄ root cPow ratioPow hdr hRn,?_⟩
  exact native_terminal_wall1_mass_global_6435 data p0 bn qn p2 q2 r2 Tn norm
   width cap primitive j level J e Jn en df gPow dPow C₄ root cPow ratioPow
 end GlobalBridge

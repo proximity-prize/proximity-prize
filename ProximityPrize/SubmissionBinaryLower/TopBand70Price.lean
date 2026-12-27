@@ -28,11 +28,11 @@ local notation "I" => BinaryIRSProfile.Index
 open B6430StrongFourthGates (moments_eq_affineMoments)
 private theorem g2_src_early:
   affineMoments 1048575 4352 25372 4352 =
-   ![9472128,27475485952,0,28810093944375424,94021741587469196224,0,0,0]:=
+   ![9472128,27475485952,0,0x665aa0b7800880,0x518d053d344ac5bc0,0,0,0]:=
  earlyVectorReceipt _ _ _ _ (by decide) (by decide) (by decide) _ (by decide +kernel)
 private theorem g2_src_full:
   affineMoments 1048575 4352 25372 25372 =
-   ![100961678,1387147428022,0,1454527901542034634,24814607220199201409524,0,0,0]:=by
+   ![100961678,1387147428022,0,0x142f856b874eacca,0x54133da8158f0cf89f4,0,0,0]:=by
  apply extendPairReceipt 1048575 4352 25372 4352 10510 0 4353 0 4352 0 0 (by decide) _ _ g2_src_early
  ·intro j hj
   constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
@@ -45,11 +45,11 @@ private theorem g2_src_moments:
  rw[moments_eq_affineMoments,g2_src_full];rfl
 private theorem g2_cof_early:
   affineMoments 1048575 4351 25367 4351 =
-   ![9467776,27456550400,0,28790238607404800,93935351016310011200,0,0,0]:=
+   ![9467776,27456550400,0,0x664891c9316f00,0x5179d680efac97540,0,0,0]:=
  earlyVectorReceipt _ _ _ _ (by decide) (by decide) (by decide) _ (by decide +kernel)
 private theorem g2_cof_full:
   affineMoments 1048575 4351 25367 25367 =
-   ![100918900,1386283071100,0,1453621558621347192,24794244569910333500836,0,0,0]:=by
+   ![100918900,1386283071100,0,0x142c4d1b1f799d78,0x5401943d6cbaf556da4,0,0,0]:=by
  apply extendPairReceipt 1048575 4351 25367 4351 10508 0 4352 0 4351 0 0 (by decide) _ _ g2_cof_early
  ·intro j hj
   constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
@@ -101,12 +101,7 @@ theorem local_10510_4352:rankKerD 10510 4352=395009007721∧localMoment 10510 43
  B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
 theorem local_10507_4351:rankKerD 10507 4351=394688832702∧localMoment 10507 4351=3380016658591368:=
  B6402DimensionBudget.fm_bridgeRL _ _ _ _ (by decide +kernel) (by decide +kernel)
-
 end ProximityPrize.SubmissionBinaryLower.B64TopBand70
-
-
-set_option linter.all false
-
 namespace ProximityPrize.SubmissionBinaryLower.B64TopBand70
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params (wY Ndom)
@@ -129,7 +124,6 @@ set_option maxHeartbeats 1950000
 set_option maxRecDepth 6000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
-
 def affineWeight (n₀ n₁ n₃ E N:ℤ):ℤ:=
  26736824591-756*(n₀+n₁)+3236*n₃-756*E+7296*N
 def localCost (q T H m k:ℕ):ℤ:=
@@ -163,10 +157,10 @@ def rawMargin (q H h:ℕ) (t n₀ n₁ n₃ E tau N M zc de:ℤ):ℤ:=
  sourcePart q h W tau-cofactorPart q H h W (t+5242874) tau -
   2*groupedDebt q H n₀ n₁ n₃ (2097152-n₀-n₁-n₃-E) E N M zc - 2*outerCost q de
 def AffinePassH41 (q:ℕ) (t n₀ n₁ n₃ E tau N M zc de:ℤ):Prop:=
- 1048575*25371+0*tau≤affineWeight n₀ n₁ n₃ E (N+M)+320*de ∧
- 1048575*25366+0*tau≤affineWeight n₀ n₁ n₃ E (N+M)+320*de-(t+5242874) ∧
- 0 < rawMargin q (5*q) 0 t n₀ n₁ n₃ E tau N M zc de ∧
- 0 < rawMargin q (42*q) 0 t n₀ n₁ n₃ E tau N M zc de ∧
+ 1048575*25371+0*tau≤affineWeight n₀ n₁ n₃ E (N+M)+320*de∧
+ 1048575*25366+0*tau≤affineWeight n₀ n₁ n₃ E (N+M)+320*de-(t+5242874)∧
+ 0 < rawMargin q (5*q) 0 t n₀ n₁ n₃ E tau N M zc de∧
+ 0 < rawMargin q (42*q) 0 t n₀ n₁ n₃ E tau N M zc de∧
  0 < rawMargin q (42*q) (37*q) t n₀ n₁ n₃ E tau N M zc de
 attribute [local irreducible] rankKerD localMoment in
 theorem cross_pass (q:ℕ) (hq:q=1∨q=2) (t n₀ n₁ n₃ E tau N M zc de:ℤ)
@@ -206,5 +200,4 @@ theorem raw_margin_positive_H41 (q H h:ℕ) (hq:q=1∨q=2)
  ·have ap:=mul_pos e p0;have bp:=mul_nonneg b p1.le;have cp:=mul_nonneg c p2.le;omega
  ·have ap:=mul_nonneg a p0.le;have bp:=mul_pos e p1;have cp:=mul_nonneg c p2.le;omega
  ·have ap:=mul_nonneg a p0.le;have bp:=mul_nonneg b p1.le;have cp:=mul_pos e p2;omega
-
 end ProximityPrize.SubmissionBinaryLower.B64TopBand70

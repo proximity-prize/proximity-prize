@@ -8,25 +8,19 @@ namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.A73
 open Polynomial B6444Field
 noncomputable section
 variable {F:Type} [Field F] [CharP F 2]
-
 def Small73 (η:BF64 →+* F):Prop:=∀ (U:F[X]) (x y:F),
   linear η row21=U+C x*U^32+C y*U^64 → U.natDegree<65536 → False
-
 variable [PerfectRing F 2]
 theorem plus32 (a b:F[X]):(a+b)^32=a^32+b^32:=add_pow_char_pow a b 2 5
-
 private theorem join67 {d f g t h y l:F[X]}
  (low:h=d*t^2+f*t+g) (high:t=y+(d^32*l^2+f^32*l+g^32)):
  y+h^32=t+f^32*(l+t^32)+d^32*(l+t^32)^2:=by
  rw[low,plus32,plus32,mul_pow,mul_pow,CharTwo.add_sq]
- linear_combination (norm := (ring_nf;try simp [CharTwo.two_eq_zero])) -high
-
+ linear_combination (norm:=(ring_nf;try simp [CharTwo.two_eq_zero])) -high
 private theorem split21 (η:BF64 →+* F):
  linear η row21=linear η low3+(linear η high3)^32:=by
  have j:row21=plus low3 (B6444Field.shift 5 high3):=by decide +kernel
  unfold linear;rw[j,lplus,lshift];rfl
-
-
 theorem compose73 (η:BF64 →+* F) (small:Small73 η)
  {d f g t:F[X]} (dt:t.natDegree=1024)
  (dd:d.natDegree=0) (df:f.natDegree≤31) (dg:g.natDegree≤32)
@@ -48,15 +42,12 @@ theorem compose73 (η:BF64 →+* F) (small:Small73 η)
  apply lt_of_le_of_lt (natDegree_add_le _ _)
  have dl:l.natDegree=16:=(shape67 η).dl
  rw[natDegree_pow,dl];omega
-
 private theorem quo67 {c:F[X]} (cn:c≠0) (cz:c.natDegree=0) (u:F[X]):
- ∃v:F[X],u=c*v ∧ u.natDegree=v.natDegree:=by
+ ∃v:F[X],u=c*v∧u.natDegree=v.natDegree:=by
  obtain ⟨x,hx⟩:=natDegree_eq_zero.mp cz
  have nx:x≠0:=by intro z;apply cn;rw[←hx,z,map_zero]
  exact ⟨C x⁻¹*u,by rw[←hx,←mul_assoc,←map_mul,mul_inv_cancel₀ nx,map_one,one_mul],
     (natDegree_C_mul (inv_ne_zero nx)).symm⟩
-
-
 theorem unit73 (η:BF64 →+* F) (small:Small73 η) {c d f g p e:F[X]}
  (cn:c≠0) (en:e≠0) (cz:c.natDegree=0) (ez:e.natDegree=0)
  (hp:p.natDegree=1024) (dd:d.natDegree=0) (df:f.natDegree≤31) (dg:g.natDegree≤32)
@@ -85,9 +76,8 @@ namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.A73
 open Polynomial B6444Field
 noncomputable section
 variable {F:Type} [Field F] [CharP F 2]
-
 private theorem lower67 {m:ℕ} {a:F[X]} {x:F} (u:a.eval x=0) (d:a.natDegree≤m):
- ∃r:F[X],a=(Polynomial.X-C x)*r ∧ r.natDegree≤m-1 ∧ (a≠0→0<m):=by
+ ∃r:F[X],a=(Polynomial.X-C x)*r∧r.natDegree≤m-1∧(a≠0→0<m):=by
  obtain ⟨r,e⟩:=dvd_iff_isRoot.mpr (show a.IsRoot x from u)
  refine ⟨r,e,?_⟩
  by_cases zr:r=0
@@ -95,7 +85,6 @@ private theorem lower67 {m:ℕ} {a:F[X]} {x:F} (u:a.eval x=0) (d:a.natDegree≤m
   simp [zr,e]
  rw[e,natDegree_mul (X_sub_C_ne_zero x) zr,natDegree_X_sub_C] at d
  exact ⟨by omega,fun _=>by omega⟩
-
 theorem primitive67 [IsAlgClosed F] [PerfectRing F 2] (η:BF64 →+* F) (small:Small73 η)
  {e p a b c d f g:F[X]} {m:ℕ}
  (cp:IsCoprime e p) (en:e≠0) (top:1000≤max p.natDegree e.natDegree)
@@ -143,14 +132,12 @@ theorem primitive67 [IsAlgClosed F] [PerfectRing F 2] (η:BF64 →+* F) (small:S
 end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet.A73
 end EarlierProof
-
 set_option maxHeartbeats 1400000
 set_option maxRecDepth 6000
 namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.A73
 open Polynomial B6444Field
 noncomputable section
 variable {F:Type} [Field F] [CharP F 2]
-
 theorem reject67 (η:BF64 →+* F) (small:Small73 ((algebraMap F (AlgebraicClosure F)).comp η))
  {e p a b c d f g:F[X]}
  (cp:IsCoprime e p) (en:e≠0) (top:1000≤max p.natDegree e.natDegree)

@@ -12,11 +12,7 @@ set_option maxHeartbeats 1800000
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure Fld
 local notation "jK" => algebraMap Fld L
-
-/- At a double root or a fourth-order root (when the root level has order two) of the reduced numerator the derivative
-   retains the full multiplicity in characteristic two. -/
-def excess65 (h u : ℤ) := if u = 2*h then u else if h = 2 ∧ u = 8 then u else max 0 (u-h)
-
+def excess65 (h u : ℤ):=if u = 2*h then u else if h = 2∧u = 8 then u else max 0 (u-h)
 theorem derivative_excess65 {D:KerD45Data} {S:KerD45Syzygy D} {p q r:Fld[X]}
   {data:NativeFlatBetaData S p q r} (F:NativeRootLevel data) (s:Finset L) :
   8*(∑ x∈s,excess65 F.order (tauOrder data x)) ≤
@@ -61,40 +57,29 @@ theorem derivative_excess65 {D:KerD45Data} {S:KerD45Syzygy D} {p q r:Fld[X]}
  have g':8*(F.order:ℤ)*(F.d0*F.e0).derivative.natDegree≤8*(data.e.natDegree:ℤ)+(data.source.natDegree:ℤ):=by
   exact_mod_cast g
  linarith only [u,g']
-
 def Check65 (p:Mix) (r:Rate) (h:ℤ) (l:ℕ):Prop:=
  ∀ {k:ℕ} {a H ρ τ y t φ i m:ℤ},Site k l a H ρ τ y t φ i m → h∣τ →
  r.den*(a%2)+r.pen k a≤
  p.eval (8*a+20*ρ-8*τ) H a y τ (excess65 h τ) φ+r.node k+(r.i*i+r.m*m)
-
 def corrected65:Rate:=⟨6401377,3077416,4361081,972057,31942,243573,98022⟩
-
 end ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
 end UnitBetaEven65
-
 section UnitBetaOrders66
 namespace ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
 open B6407NativePlace
 set_option maxHeartbeats 1200000
-
-/-- At an exterior place, keep the numerator order in the last two
-alternatives. The first two bounds follow by eliminating the plane pole
-against the Wronskian order. The third comes directly from contact. -/
 theorem Site.exterior66 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
     (s:Site 4 l a H ρ τ y t φ i m) :
-    4*a≤8*a+20*ρ-8*τ+4*H-4*y ∨
-    a+16*τ+3*H≤8*a+20*ρ-8*τ+3*y ∨
+    4*a≤8*a+20*ρ-8*τ+4*H-4*y∨
+    a+16*τ+3*H≤8*a+20*ρ-8*τ+3*y∨
     3*a+32*τ≤8*a+20*ρ-8*τ+5*y:=by
   obtain ⟨θ,γ,u,B⟩:=(s.ext62 rfl).1
   have wr:=B.middle_wronskian_contact
   have eq:=B.wronskian_order
   rcases B.minimum_alternative with c|c|c
-  · left; omega
-  · right; left; omega
-  · right; right; omega
-
-/-- At numerator order two the only possible exterior pole in this
-configuration is four, contrary to the parity of the leading term. -/
+  · left;omega
+  · right;left;omega
+  · right;right;omega
 theorem Site.exteriorTwo66 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
     (s:Site 4 l a H ρ τ y t φ i m) :
     τ=2 → 8*a+20*ρ-8*τ=8 → a=3 → H=1 → False:=by
@@ -106,10 +91,6 @@ theorem Site.exteriorTwo66 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
   have al:=B.minimum_alternative
   have hp:=B.leading_parity (by omega)
   omega
-
-/-- At an order-two node the Wronskian restricts the pole to at most two.
-The value two violates middle parity. Below two the last term attains a
-strict minimum below the contact order. -/
 theorem Site.nodeTwo66 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
     (s:Site 2 l a H ρ τ y t φ i m) :
     τ=2 → 8*a+20*ρ-8*τ=12 → a=1 → H=0 → False:=by
@@ -127,9 +108,6 @@ theorem Site.nodeTwo66 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
     (Or.inr (Or.inr ⟨rfl,by omega,by omega⟩))).1
   norm_num [betaContactConstant] at ct
   omega
-
-/-- The contact minimum forces a pole of order at least seven, and
-the Wronskian allows at most seven. The leading order is even. -/
 theorem Site.exteriorFour66 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
     (s:Site 4 l a H ρ τ y t φ i m) :
     τ=4 → 8*a+20*ρ-8*τ=4 → a=2 → H=2 → False:=by
@@ -141,27 +119,21 @@ theorem Site.exteriorFour66 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
   have al:=B.minimum_alternative
   have hp:=B.leading_parity (by omega)
   omega
-
 end ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
 end UnitBetaOrders66
-
 section UnitBetaHigh65
 namespace ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
 open B6407NativePlace.Jet60
 set_option maxRecDepth 7000
 set_option maxHeartbeats 6000000
-
-/- The extended pole estimate keeps a controlled even when the third
-   entry of the jet budget is minimal and the numerator vanishes. -/
 def Pole65 (a ρ τ:ℤ):Prop:=20*(-ρ)≤7*a+16*τ+20
-
 theorem clip68 {k l:ℕ} {a H ρ τ y t φ i m D:ℤ}
  (s:Site k l a H ρ τ y t φ i m) (jl:3≤l∧l≤4) (big:32≤τ)
  (de:D=8*a+20*ρ-8*τ) (y0:0≤y) (y1:y≤1)
  (pol:a≤D∨4*a≤D+4*H+16)
  (pole:Pole65 a ρ τ) :
- (a≤D ∨ 4*a≤D+12*y ∨ 4*a≤2*H+D+14*y+4 ∨
-   (14*a≤10*H+3*D+40*y+20-16*τ ∧ a≤D+24*τ+20) ∨ (492≤D∧2*a≤5*D+100)):=by
+ (a≤D∨4*a≤D+12*y∨4*a≤2*H+D+14*y+4∨
+   (14*a≤10*H+3*D+40*y+20-16*τ∧a≤D+24*τ+20)∨(492≤D∧2*a≤5*D+100)):=by
  by_cases sm:a≤D
  ·exact Or.inl sm
  by_cases h:4*a≤D+12*y
@@ -175,11 +147,10 @@ theorem clip68 {k l:ℕ} {a H ρ τ y t φ i m D:ℤ}
  unfold Pole65 at pole
  clear * - pole c de tt y0 y1 big hu
  omega
-
 theorem doubleTwelve70 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 2 l a H ρ τ y t φ i m) (dv:4∣τ)
  (eq:8*a+20*ρ-8*τ=12) :
- (τ=0 ∧ y=0 ∧ a≤12) ∨ (4≤τ ∧ y=1 ∧ a≤H+2):=by
+ (τ=0∧y=0∧a≤12)∨(4≤τ∧y=1∧a≤H+2):=by
  have hy:=s.node (by decide)
  have ht:=s.ht
  by_cases hz:τ=0

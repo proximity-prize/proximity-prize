@@ -143,7 +143,6 @@ end NativeSpecializations
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1Hasse2
 end
 end UnitGroupOfHasseCap41
-
 section UnitGroupOfAlphaWallGlobal6435
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
@@ -157,15 +156,15 @@ private theorem cost_zero (H b L h z t:ℤ)
   (hH:16≤H) (hz:0≤z) (hd:H∣z) (hb:H*b=4*(z+t))
   (hL : -H≤L) (hL0:b%2=0 → 0≤L)
   (hh : -2≤h) (hh4:4∣b → 0≤h) (hp:b = -1 → -1≤h) :
-  (0≤t ∧ -104*t≤6*L+10*(H*h)) ∨
+  (0≤t∧-104*t≤6*L+10*(H*h))∨
    (4*t ≤ -H∧64*t≤6*L+10*(H*h)+10*z):=by
  obtain ⟨s,hs⟩:=hd
  let u:=b-4*s
- have htu:4*t=H*u:=by unfold u; linarith only[hs,hb]
+ have htu:4*t=H*u:=by unfold u;linarith only[hs,hb]
  have hX : -2*H≤H*h:=by nlinarith only[hh,hH]
  rcases lt_trichotomy u 0 with hn|hn|hn
  ·have ht:4*t ≤ -H:=by nlinarith only[htu,hn,hH]
-  refine Or.inr ⟨ht, ?_⟩
+  refine Or.inr ⟨ht,?_⟩
   by_cases h2:u ≤ -2
   ·have h2':4*t ≤ -2*H:=by nlinarith only[htu,h2,hH]
    omega
@@ -174,13 +173,13 @@ private theorem cost_zero (H b L h z t:ℤ)
   ·have sz:s=0:=by
     have hHs:H*s=0:=by omega
     exact (mul_eq_zero.mp hHs).resolve_left (by omega)
-   have h1:=hp (by unfold u at hu; omega)
+   have h1:=hp (by unfold u at hu;omega)
    have : -H≤H*h:=by nlinarith only[hH,h1]
    omega
   have:H≤z:=Int.le_of_dvd (by omega) ⟨s,hs⟩
   omega
- ·have ht:t=0:=by rw[hn,mul_zero] at htu; omega
-  have hd:4∣b:=⟨s,by unfold u at hn; omega⟩
+ ·have ht:t=0:=by rw[hn,mul_zero] at htu;omega
+  have hd:4∣b:=⟨s,by unfold u at hn;omega⟩
   have xl:0≤H*h:=mul_nonneg (by omega) (hh4 hd)
   have:=hL0 (by omega)
   left
@@ -192,7 +191,7 @@ private theorem cost_main (H b L h t:ℤ)
   (hH:16≤H) (hb:H*b=4*t)
   (hL0:b%2=0 → 0≤L) (hh4:4∣b → -1≤h)
   (hh1:0<b → b%4=1 → 0≤h) :
-  4*t≤3*H∨(4*t=4*H∧0≤L ∧ -H≤H*h) ∨
+  4*t≤3*H∨(4*t=4*H∧0≤L∧-H≤H*h)∨
    (4*t=5*H∧0≤H*h)∨(4*t=6*H∧0≤L)∨7*H≤4*t:=by
  have hs:b≤3∨b=4∨b=5∨b=6∨7≤b:=by omega
  rcases hs with hb'|rfl|rfl|rfl|hb'
@@ -208,7 +207,7 @@ private theorem cost_charge (H G c:ℤ) (hh:16≤H) (hd:H∣G)
   (h2:2*H≤G → 2*G≤3*c) :
   G=H∨(G=2*H∧c=G)∨(3*H≤G∧2*G≤3*c):=by
  rcases hg with hh'|hh'
- ·left; exact hh'
+ ·left;exact hh'
  right
  obtain ⟨s,hs⟩:=hd
  have h2s:2 ≤ s:=by
@@ -240,8 +239,8 @@ theorem local_wall1_I_6435 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   (G=H → 0<b → b % 4=1 → 0≤h) →
   (G=0 → b = -1 → -1≤h) →
   (0<G → 0<n.leading+2*G-w-r → 0<G+n.firstDenominator-n.crossPolynomial →
-   b=0∧∃ ν:ℤ,0<ν ∧
-    4*min (n.leading+2*G-w-r) (G+n.firstDenominator-n.crossPolynomial)≤H*ν ∧
+   b=0∧∃ ν:ℤ,0<ν∧
+    4*min (n.leading+2*G-w-r) (G+n.firstDenominator-n.crossPolynomial)≤H*ν∧
     H*(ν-ν % 2)≤Λ∧ν-2≤h∧(4≤ν → 3≤h)) →
   260*v-260*δ≤104*K+95*r-57*w-54*G-38*e+15*c+6*Λ+10*(H*h)+10*n.secondDenominator:=by
  intro H r w δ v G K e hGdiv hzdiv hc hb hL hL0 hh hh0 hh4 hh1 hp hnear
@@ -255,23 +254,23 @@ theorem local_wall1_I_6435 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
  have hr0:0 ≤ r:=by
   by_cases h:n.secondNumerator=0
   ·exact (wall1_caseA_bounds pr h).2.1
-  have hgp:0<n.secondNumerator:=by have:=pr.second_numerator_nonneg; omega
+  have hgp:0<n.secondNumerator:=by have:=pr.second_numerator_nonneg;omega
   by_cases hd:n.secondNumerator≤n.crossPolynomial
   ·have:=(wall1_caseB_ge pr hgp hd).2.1
    omega
   exact (wall1_caseB_lt pr hgp (by omega)).2.2.1
  have hv':v+δ≤1:=by
   by_cases h:v=1
-  ·have:=(hv1 h).1; omega
+  ·have:=(hv1 h).1;omega
   omega
- have q:Point6435 K r w e v δ n.leading H G c Λ (H*h) :=
+ have q:Point6435 K r w e v δ n.leading H G c Λ (H*h):=
   ⟨hH,hc0,hL,hX,by omega,hi',by omega,hr0,pr.leading_nonneg,hK,hs,
    fun h => ⟨(hv1 h).2.1,(hv1 h).2.2.1,(hv1 h).2.2.2.1⟩,
    fun h => by
     rcases he with h'|h'
     ·omega
-    rw[h']; exact he1 h h',
-   by unfold r e; omega⟩
+    rw[h'];exact he1 h h',
+   by unfold r e;omega⟩
  rcases hGcase with h0|hg
  ·obtain ⟨_,_,_,hw,hn,hv3⟩:=wall1_caseA_bounds pr h0
   rw[h0] at q ⊢
@@ -290,7 +289,7 @@ theorem local_wall1_I_6435 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   obtain ⟨_,hθ,_,hLs,hv3⟩:=wall1_caseB_lt pr gp (by omega)
   by_cases hLf:0<n.leading+2*G-w-r
   ·obtain ⟨hb0,ν,hν,hMin,hΛ,hx,hx4⟩:=hnear gp hLf hLs
-   have hkw:K=r-w:=by rw[hb0,zz] at hb; linarith only[hb]
+   have hkw:K=r-w:=by rw[hb0,zz] at hb;linarith only[hb]
    have h3w:3*w≤2*r+3*δ-4*v:=by
     rcases hv with h|h
     ·by_cases hgt:2*w>r+2*δ
@@ -299,7 +298,7 @@ theorem local_wall1_I_6435 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
     have:=(hv1 h).2.2.1
     linarith only[this,h,hkw,hi']
    refine q.near (by omega) (hg.imp_right (fun h => ⟨h,(hG2 h).1⟩)) hkw h3w hv3
-    (hL0 (by rw[hb0]; decide)) (by nlinarith only[hH,hh4 (by rw[hb0]; exact dvd_zero 4)]) ?_
+    (hL0 (by rw[hb0];decide)) (by nlinarith only[hH,hh4 (by rw[hb0];exact dvd_zero 4)]) ?_
    refine ⟨H*ν,?_,?_,?_,?_,?_⟩
    ·have:=pr.first_denominator_nonneg
     have:=pr.source_lower
@@ -342,7 +341,7 @@ section
 open scoped BigOperators Classical
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 4000
-def Wall1PoleRow6435 (degR zDen degK degU degY nLow nThree:ℚ):Prop :=
+def Wall1PoleRow6435 (degR zDen degK degU degY nLow nThree:ℚ):Prop:=
  4*(111*524288-57*degR+66*zDen-52*degK-95*degU-260*nLow+260*nThree)+127*degY≤0
 section GlobalBridge
 local notation "K" => BinaryIRSProfile.Field
@@ -352,7 +351,7 @@ local notation "E" => FractionRing K[X]
 local notation "EL" => FractionRing L[X]
 local notation "jK" => (algebraMap K L)
 local notation "ext" => extend jK
-private lemma nzK (f:K[X]) (h:f≠0):planeMap f≠0 :=
+private lemma nzK (f:K[X]) (h:f≠0):planeMap f≠0:=
  (_root_.map_ne_zero_iff _ (IsFractionRing.injective K[X] E)).mpr h
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]} {R T:E}
 variable {A:NativeAlphaData s p q R T}
@@ -365,7 +364,7 @@ theorem native_terminal_wall1_pole_global_6435
    (planeMap Ndom) ^ 3*R ^ 4+(planeMap Ndom) ^ 4*T ^ 4)
   (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<520856)
   (cap:∀ i,D.k i≤3)
-  (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+  (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
   (j:ℕ) (level:4≤j) (J e:K[X]) (Jn:J≠0) (en:e≠0) (df:(J*e).derivative≠0)
   (gPow:A.secondG B=J ^ (2 ^ j)) (dPow:B.den=e ^ (2 ^ j))
@@ -404,21 +403,21 @@ theorem native_terminal_wall1_pole_global_6435
  let dV:=ext (A.terminalD B)
  let yV:=ext (A.terminalY B)
  let zV:=ext (planeMap B.den)
- let sites:Finset L :=
+ let sites:Finset L:=
   terminalSupport zV ∪
   ((terminalSupport gV ∪ terminalSupport rV) ∪ (terminalSupport kV ∪ terminalSupport dV)) ∪
   ((terminalSupport yV ∪ terminalSupport log) ∪ ((terminalSupport Rexpr ∪ terminalSupport root) ∪ alphaThreeSites D))
- have hsub_z:terminalSupport zV ⊆ sites:=by intro x hx; simp[sites,hx]
- have hsub_g:terminalSupport gV ⊆ sites:=by intro x hx; simp[sites,hx]
- have hsub_r:terminalSupport rV ⊆ sites:=by intro x hx; simp[sites,hx]
- have hsub_k:terminalSupport kV ⊆ sites:=by intro x hx; simp[sites,hx]
- have hsub_d:terminalSupport dV ⊆ sites:=by intro x hx; simp[sites,hx]
- have hsub_y:terminalSupport yV ⊆ sites:=by intro x hx; simp[sites,hx]
- have hsub_log:terminalSupport log ⊆ sites:=by intro x hx; simp[sites,hx]
- have hsub_R:terminalSupport Rexpr ⊆ sites:=by intro x hx; simp[sites,hx]
- have hsub_root:terminalSupport root ⊆ sites:=by intro x hx; simp[sites,hx]
- have hsub_th:alphaThreeSites D ⊆ sites:=by intro x hx; simp[sites,hx]
- have hHpos:(0:ℤ)<H:=by dsimp only[H]; positivity
+ have hsub_z:terminalSupport zV ⊆ sites:=by intro x hx;simp[sites,hx]
+ have hsub_g:terminalSupport gV ⊆ sites:=by intro x hx;simp[sites,hx]
+ have hsub_r:terminalSupport rV ⊆ sites:=by intro x hx;simp[sites,hx]
+ have hsub_k:terminalSupport kV ⊆ sites:=by intro x hx;simp[sites,hx]
+ have hsub_d:terminalSupport dV ⊆ sites:=by intro x hx;simp[sites,hx]
+ have hsub_y:terminalSupport yV ⊆ sites:=by intro x hx;simp[sites,hx]
+ have hsub_log:terminalSupport log ⊆ sites:=by intro x hx;simp[sites,hx]
+ have hsub_R:terminalSupport Rexpr ⊆ sites:=by intro x hx;simp[sites,hx]
+ have hsub_root:terminalSupport root ⊆ sites:=by intro x hx;simp[sites,hx]
+ have hsub_th:alphaThreeSites D ⊆ sites:=by intro x hx;simp[sites,hx]
+ have hHpos:(0:ℤ)<H:=by dsimp only[H];positivity
  have hpoint:∀ x∈sites,
    260*alphaThreeCredit D x-260*squarePolarAllowance D x ≤
     104*ord x kV+95*(2*ord x dV+ord x yV) -
@@ -435,9 +434,9 @@ theorem native_terminal_wall1_pole_global_6435
   dsimp only at hpowG hpowE
   rw[← gPow] at hpowG
   rw[← dPow] at hpowE
-  have hGdiv:H∣(data.pointNumbers x m).secondNumerator :=
+  have hGdiv:H∣(data.pointNumbers x m).secondNumerator:=
    Int.dvd_iff_emod_eq_zero.mpr hpowG.2.1
-  have hzdiv:H∣(data.pointNumbers x m).secondDenominator :=
+  have hzdiv:H∣(data.pointNumbers x m).secondDenominator:=
    Int.dvd_iff_emod_eq_zero.mpr hpowE.2.1
   have hc_eq:terminalDerivativeCharge j J x =
     (data.pointNumbers x m).secondNumerator-H*((data.pointNumbers x m).secondNumerator/H % 2):=by
@@ -450,13 +449,13 @@ theorem native_terminal_wall1_pole_global_6435
   have hlog_bounds:=hasse_log_local_bounds x hPn hQn hcopPQ hWn
   have hΛ_lo : -H≤H*ord x log:=by
    rw[hord_log x,hord_root x]
-   have h1:=hlog_bounds.1; nlinarith only[h1,hHpos]
+   have h1:=hlog_bounds.1;nlinarith only[h1,hHpos]
   have hΛ_ev:ord x root % 2=0 → 0≤H*ord x log:=by
    intro hev
    rw[hord_log x,hord_root x]
-   have h2:=hlog_bounds.2 (by rwa [← hord_root x]); nlinarith only[h2,hHpos]
+   have h2:=hlog_bounds.2 (by rwa [← hord_root x]);nlinarith only[h2,hHpos]
   have hh_lo : -2≤ord x Rexpr - |ord x root|:=by
-   rw[hord_root x]; exact hasse_h_always x hJnL hPn hQn hcopPQ hRn
+   rw[hord_root x];exact hasse_h_always x hJnL hPn hQn hcopPQ hRn
   have hJmult:(data.pointNumbers x m).secondNumerator=H*(JL.rootMultiplicity x:ℤ):=by
    change ord x (ext (planeMap (A.secondG B)))=_
    rw[gPow,map_pow,map_pow,ord_pow x (lift _ (nzK _ Jn)),extended_polynomial_order]
@@ -497,32 +496,32 @@ theorem native_terminal_wall1_pole_global_6435
      (2*(data.pointNumbers x m).terminalDenominator+(data.pointNumbers x m).finalSource) →
     0<(data.pointNumbers x m).secondNumerator+(data.pointNumbers x m).firstDenominator -
      (data.pointNumbers x m).crossPolynomial →
-    ord x root=0∧∃ ν:ℤ,0<ν ∧
+    ord x root=0∧∃ ν:ℤ,0<ν∧
      4*min ((data.pointNumbers x m).leading+2*(data.pointNumbers x m).secondNumerator -
        ((data.pointNumbers x m).secondNumerator-(data.pointNumbers x m).firstDirection) -
        (2*(data.pointNumbers x m).terminalDenominator+(data.pointNumbers x m).finalSource))
       ((data.pointNumbers x m).secondNumerator+(data.pointNumbers x m).firstDenominator -
-       (data.pointNumbers x m).crossPolynomial)≤H*ν ∧
-     H*(ν-ν % 2)≤H*ord x log∧ν-2≤ord x Rexpr - |ord x root| ∧
+       (data.pointNumbers x m).crossPolynomial)≤H*ν∧
+     H*(ν-ν % 2)≤H*ord x log∧ν-2≤ord x Rexpr - |ord x root|∧
      (4≤ν → 3≤ord x Rexpr - |ord x root|):=by
    intro hGpos hLF hLS
    have hz0:(data.pointNumbers x m).secondDenominator=0:=by
     rcases pr.coprime_second with h' | h'<;>omega
-   obtain ⟨hb0,hνpos,hHν⟩ :=
+   obtain ⟨hb0,hνpos,hHν⟩:=
     wall1_fourth_error_near data j level e en dPow C₄ root cPow ratioPow rn hr1 x m hz0 hLF hLS
    have hνpos':0<(P+Q).rootMultiplicity x:=hνpos
-   refine ⟨hb0,((P+Q).rootMultiplicity x:ℤ),by exact_mod_cast hνpos',hHν, ?_, ?_, ?_⟩
+   refine ⟨hb0,((P+Q).rootMultiplicity x:ℤ),by exact_mod_cast hνpos',hHν,?_,?_,?_⟩
    ·rw[hord_log x,hb0,abs_zero,sub_zero]
     have hne:=hasse_log_near_even x hWn
     nlinarith only[hne,hHpos]
    ·rw[hb0,abs_zero,sub_zero]
     have hb0':(P.rootMultiplicity x:ℤ)-(Q.rootMultiplicity x:ℤ)=0:=by
-     rw[← hord_root x]; exact hb0
+     rw[← hord_root x];exact hb0
     exact (hasse_h_near_nu x hJnL hPn hQn hcopPQ hRn hb0').1 (Nat.succ_le_of_lt hνpos')
    ·intro hν4
     rw[hb0,abs_zero,sub_zero]
     have hb0':(P.rootMultiplicity x:ℤ)-(Q.rootMultiplicity x:ℤ)=0:=by
-     rw[← hord_root x]; exact hb0
+     rw[← hord_root x];exact hb0
     exact (hasse_h_near_nu x hJnL hPn hQn hcopPQ hRn hb0').2 (by exact_mod_cast hν4)
   exact local_wall1_I_6435 pr j level (ord x root) (H*ord x log)
    (ord x Rexpr - |ord x root|) (terminalDerivativeCharge j J x)
@@ -540,7 +539,7 @@ theorem native_terminal_wall1_pole_global_6435
  have hlog_le0:H*spatialDegree log≤0:=by nlinarith only[hlog_deg,hHpos]
  obtain ⟨hdG,hdK,hdY,hdR,hdD⟩:=wall1_global_degrees data bn qn q2 width
  have hsum_R_mul :
-   4*(H*(∑ x∈sites,ord x Rexpr - ∑ x∈sites, |ord x root|)) ≤
+   4*(H*(∑ x∈sites,ord x Rexpr - ∑ x∈sites,|ord x root|)) ≤
     8*(B.den.natDegree:ℤ)+((alphaY (C A.eta) B.num B.den).natDegree:ℤ):=by
   rw[← Finset.sum_sub_distrib]
   simpa only [mul_assoc] using hR_cap
@@ -565,7 +564,6 @@ end
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 end
 end UnitGroupOfAlphaWallGlobal6435
-
 section UnitWallLaw67
 section EarlierProof
 section

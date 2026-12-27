@@ -31,10 +31,10 @@ theorem checkT2Cert_sound (c:T2Cert) (hchk:checkT2Cert c=true)
    (∑ i:Idx,(resOrdExact c.d1 (2*k i-1) c.d2 (2*k i-2):ℚ)) ≤
     ((c.d2:ℚ)*(cVal-1)+(c.d1:ℚ)*(cVal-2)-(c.d1:ℚ)*(c.d2:ℚ))*(wY:ℚ) +
      ((c.d2:ℚ)+2*(c.d1:ℚ))):
-  (c.m=0→False) ∧
+  (c.m=0→False)∧
   (0<c.m →
    (c.δNum:ℚ)/(c.δDen:ℚ) <
-    vquotLbQ 2 c.m c.s cVal-(∑ i:Idx,rankDiffQ 2 c.m c.s (k i))/(N:ℚ) ∧
+    vquotLbQ 2 c.m c.s cVal-(∑ i:Idx,rankDiffQ 2 c.m c.s (k i))/(N:ℚ)∧
    checkPrice 2 c.m c.s c.cHiNum c.cHiDen c.δNum c.δDen 1=true):=by
  unfold checkT2Cert at hchk
  dsimp only at hchk
@@ -179,7 +179,7 @@ theorem checkT2Cert_sound (c:T2Cert) (hchk:checkT2Cert c=true)
       unfold resOrdExact
       have hd1ne:c.d1≠0:=by omega
       have hd2ne:c.d2≠0:=by omega
-      simp only[hd1ne,hd2ne, ↓reduceIte]
+      simp only[hd1ne,hd2ne,↓reduceIte]
       have hza:c.d1-(2*K0-1)=0:=by dsimp[K0];omega
       have hzb:c.d2-(2*K0-2)=0:=by dsimp[K0];omega
       have hzc:c.d1-(2*k0-1)=0:=by dsimp[K0] at hgt;omega
@@ -280,7 +280,7 @@ theorem checkT2Cert_sound (c:T2Cert) (hchk:checkT2Cert c=true)
  have hcVal_eq:cVal=(1-t)*((c.cLoNum:ℚ)/(c.cLoDen:ℚ))+t*((c.cHiNum:ℚ)/(c.cHiDen:ℚ)):=
   linear_interp_eq hcltQ
  have hL_ep: ∀ (cNum cDen:ℕ) (hcD:0<cDen),checkT2Endpoint c cNum cDen=true →
-   (c.m=0→L ((cNum:ℚ)/(cDen:ℚ))<0) ∧
+   (c.m=0→L ((cNum:ℚ)/(cDen:ℚ))<0)∧
    (0<c.m→L ((cNum:ℚ)/(cDen:ℚ))-(c.vx:ℚ)*vquotLbQ 2 c.m c.s ((cNum:ℚ)/(cDen:ℚ)) <
     -(c.vx:ℚ)*((c.δNum:ℚ)/(c.δDen:ℚ))):=by
   intro cNum cDen hcD hep

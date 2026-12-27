@@ -36,9 +36,9 @@ theorem captureOuter72 {w W WF s q T H J:ℕ}
    (X:Fibre K)^(er r)*L r)
   (exTests: ∀ r,remainderConditions (localized (x (ex r)) (y (ex r)) fc)
    ((X:Fibre K)^(er r)) (L r) (be r) (B6402ExceptionalInterpolation.localSource (x (ex r)) (y (ex r)) u)):
-  ∃ excluded:Finset K,excluded.card≤ Fintype.card R*H ∧
-   (∀ j a,(((resultant F (source q T u) 1 s).coeff j).coeff a).natDegree≤ T+s*H) ∧
-   (∀ i,OrdGE (resultant F (source q T u) 1 s) (x i) (y i) (resultantOrder (m i) (k i) s)) ∧
+  ∃ excluded:Finset K,excluded.card≤ Fintype.card R*H∧
+   (∀ j a,(((resultant F (source q T u) 1 s).coeff j).coeff a).natDegree≤ T+s*H)∧
+   (∀ i,OrdGE (resultant F (source q T u) 1 s) (x i) (y i) (resultantOrder (m i) (k i) s))∧
    ∀ z∉excluded,Outer72.Clear x F hE z→∀ P:K[X],P.natDegree≤ w→evalContact (evalZContact F z) P=0 →
     W<2*bd*hE.natDegree+(∑ i,if P.eval (x i)=(y i).eval z then 2*m i else 2*b i) →
     triEval (resultant F (source q T u) 1 s) z P=0:=by
@@ -136,12 +136,12 @@ theorem clearedOuter72 {w W WF s q T H J:ℕ}
    (X:Fibre K)^(er r)*L r)
   (exTests: ∀ r,remainderConditions (localized (x (ex r)) (y (ex r)) fc)
    ((X:Fibre K)^(er r)) (L r) (be r) (B6402ExceptionalInterpolation.localSource (x (ex r)) (y (ex r)) u)):
-  ∃ (Q':BiPoly (Polynomial K)) (excluded:Finset K),Q'≠0∧Q'.natDegree≤ J+4*s ∧
-   excluded.card≤ Fintype.card R*H ∧
-   (∀ j a,((Q'.coeff j).coeff a).natDegree≤ T+s*H) ∧
-   weightedSupportDegree Q' w+2*depth*regularSites.card≤ W+s*(WF-(w-1)) ∧
+  ∃ (Q':BiPoly (Polynomial K)) (excluded:Finset K),Q'≠0∧Q'.natDegree≤ J+4*s∧
+   excluded.card≤ Fintype.card R*H∧
+   (∀ j a,((Q'.coeff j).coeff a).natDegree≤ T+s*H)∧
+   weightedSupportDegree Q' w+2*depth*regularSites.card≤ W+s*(WF-(w-1))∧
    (∀ i,resultantOrder (m i) (k i) s≤
-    lineOrd Q' (x i) (y i)+(if i∈regularSites then 2*depth else 0)) ∧
+    lineOrd Q' (x i) (y i)+(if i∈regularSites then 2*depth else 0))∧
    ∀ z∉excluded,Outer72.Clear x F hE z→∀ (P:K[X]) (fits:Finset I),P.natDegree≤ w→evalContact (evalZContact F z) P=0 →
     (∀ i,i∈fits↔P.eval (x i)=(y i).eval z) →
     W<2*bd*hE.natDegree+(∑ i,if i∈fits then 2*m i else 2*b i) →

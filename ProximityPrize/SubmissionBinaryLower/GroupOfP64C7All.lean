@@ -73,8 +73,8 @@ theorem exists_auxiliary (R:Tri) (hR:R≠0) (D W q e h d:ℕ)
   (x:ι→F) (y:ι→F[X]) (hy: ∀ i,(y i).natDegree≤q) (s:ι→ℕ)
   (hdim:(∑ i,(conditions (s i) q e).card)<(auxiliary D W q e h).card +
    ∑ i,(conditions (s i-lineOrd R (x i) (y i)) q (e-d)).card):
-  ∃ (H:Tri) (G:ι→Tri),H≠0 ∧
-   P64Caps.Weighted.weightedSupportDegree H D≤W∧H.natDegree<h ∧
+  ∃ (H:Tri) (G:ι→Tri),H≠0∧
+   P64Caps.Weighted.weightedSupportDegree H D≤W∧H.natDegree<h∧
    WtLE 0 q 1 e H∧∀ i,OrdGE (H+R*G i) (x i) (y i) (s i):=by
  classical
  let C:ι→Finset (ℕ × ℕ × ℕ):=fun i=>
@@ -105,7 +105,7 @@ theorem exists_auxiliary (R:Tri) (hR:R≠0) (D W q e h d:ℕ)
   apply comb3_injective (auxiliary D W q e h)
   simpa [H] using hz
  have hcaps:=auxiliary_caps D W q e h hH (comb3_mem_supp (auxiliary D W q e h) c)
- refine ⟨H,G,hH,hcaps.1,hcaps.2.1,hcaps.2.2, ?_⟩
+ refine ⟨H,G,hH,hcaps.1,hcaps.2.1,hcaps.2.2,?_⟩
  intro i
  have hG₀w:WtLE 0 q 1 (e-d) (G₀ i):=by
   apply weight_of_supp (comb3_mem_supp (C i) (g i))
@@ -285,7 +285,7 @@ theorem netUpper6_scaled (T q d E σ μ:ℕ):
  push_cast
  ring
 theorem exists_large_scale (A:ℤ) (L B C T₀:ℕ) (hAL:A<L):
-  ∃ T:ℕ,T₀≤T∧0<T ∧
+  ∃ T:ℕ,T₀≤T∧0<T∧
    (T:ℤ)^2*A+T*B+C<(T:ℤ)^2*L:=by
  let T:=T₀+B+C+1
  have hT:(0:ℤ)<T:=by dsimp[T];positivity
@@ -297,7 +297,7 @@ theorem exists_large_scale (A:ℤ) (L B C T₀:ℕ) (hAL:A<L):
   have hm:=mul_lt_mul_of_pos_left hBC hT
   nlinarith
  have hlead:A+1≤(L:ℤ):=by omega
- refine ⟨T,by dsimp[T];omega,by dsimp[T];omega, ?_⟩
+ refine ⟨T,by dsimp[T];omega,by dsimp[T];omega,?_⟩
  calc
   (T:ℤ)^2*A+T*B+C<T^2*A+T^2:=by linarith
   _=T^2*(A+1):=by ring
@@ -306,15 +306,15 @@ theorem exists_dimension_scale {ι:Type*} [Fintype ι]
   (D q d h U E T₀:ℕ) (σ μ:ι→ℕ) (hU:0<U) (hE:0<E)
   (hσ: ∀ i,q*σ i<E)
   (hlead:(∑ i,quadraticCost q d E (σ i) (μ i))<6*(h:ℤ)*U*E):
-  ∃ T:ℕ,T₀≤T∧0<T∧d≤T*E ∧
+  ∃ T:ℕ,T₀≤T∧0<T∧d≤T*E∧
    (∑ i,(conditions (T*σ i) q (T*E)).card) <
     (auxiliary D (T*U) q (T*E) h).card +
      ∑ i,(conditions (T*σ i-μ i) q (T*E-d)).card:=by
  classical
- let A:ℤ:= ∑ i,quadraticCost q d E (σ i) (μ i)
+ let A:ℤ:=∑ i,quadraticCost q d E (σ i) (μ i)
  let L:ℕ:=6*h*U*E
- let B:ℕ:= ∑ i,linearCost q d (σ i) (μ i)
- let C:ℕ:= ∑ i,constantCost d (μ i)
+ let B:ℕ:=∑ i,linearCost q d (σ i) (μ i)
+ let C:ℕ:=∑ i,constantCost d (μ i)
  let K:ℕ:=6*h*h*(D*E+q*U)
  have hAL:A<(L:ℤ):=by simpa [A,L] using hlead
  obtain ⟨T,hT,hTpos,hgap⟩:=exists_large_scale A L (B+K) C
@@ -350,7 +350,7 @@ theorem exists_dimension_scale {ι:Type*} [Fintype ι]
   have hp:(0:ℤ)≤6*q*(h:ℤ)^3*D:=by positivity
   push_cast at hgap
   nlinarith
- refine ⟨T,by omega,hTpos,hde, ?_⟩
+ refine ⟨T,by omega,hTpos,hde,?_⟩
  have hn:=Finset.sum_le_sum fun i (_:i∈(Finset.univ:Finset ι))=>
   net_count_le_all (T*σ i) q d (μ i) (T*E) (he i)
  simp only[Finset.sum_sub_distrib,← Finset.mul_sum] at hn
@@ -481,7 +481,7 @@ variable {F:Type*} [Field F]
 local notation "Tri" => Polynomial (Polynomial (Polynomial F))
 theorem exists_slice (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegree)
   (x:F) (y:F[X]):
-  ∃ (ν:ℕ) (R'':Polynomial (Polynomial F)),ν≤R.natDegree ∧
+  ∃ (ν:ℕ) (R'':Polynomial (Polynomial F)),ν≤R.natDegree∧
    (lineShift R x y).map (Polynomial.constantCoeff (R:=Polynomial F)) =
     Polynomial.X^ν*R''∧R''.coeff 0≠0:=by
  let Q:=(lineShift R x y).map (Polynomial.constantCoeff (R:=Polynomial F))
@@ -494,7 +494,7 @@ theorem exists_slice (R:Tri) (hirr:Irreducible R) (hh:1≤R.natDegree)
  have hd:Polynomial.X^Q.natTrailingDegree∣Q:=
   Polynomial.X_pow_dvd_iff.mpr (fun _ hj=> Polynomial.coeff_eq_zero_of_lt_natTrailingDegree hj)
  obtain ⟨R'',hR''⟩:=hd
- refine ⟨Q.natTrailingDegree,R'', ?_,hR'', ?_⟩
+ refine ⟨Q.natTrailingDegree,R'',?_,hR'',?_⟩
  ·exact Q.natTrailingDegree_le_natDegree.trans
    (Polynomial.natDegree_map_le.trans (lineShift_degree_le R x y))
  ·have hc:=Polynomial.coeff_natTrailingDegree_ne_zero.mpr hQ

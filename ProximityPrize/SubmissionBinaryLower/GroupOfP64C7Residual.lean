@@ -6,13 +6,14 @@ import ProximityPrize.SubmissionBinaryLower.P64Charging
 import ArkLib.Data.Polynomial.ResultantDegree
 set_option linter.all false
 set_option Elab.async false
+noncomputable section
 section UnitP64C6Res
 namespace ProximityPrize.SubmissionBinaryLower.B6402ExceptionalFibres
 open Polynomial
 variable {S:Type*} [CommRing S]
 def remainderConditions (F:S[X]) (d L:S):ℕ→S[X]→Prop
  | 0,_=> True
- | n+1,G=> ∃ q:S,G.coeff 0=L*q ∧
+ | n+1,G=> ∃ q:S,G.coeff 0=L*q∧
    remainderConditions F d L n ((C d*G-F*C q).divX)
 theorem cleared_identity (F:S[X]) (d L:S) (hF:F.coeff 0=d*L)
   (n:ℕ) (G:S[X]) (h:remainderConditions F d L n G):
@@ -48,9 +49,9 @@ namespace P64Found
 open Polynomial Module
 section Coeff
 variable {F:Type*} [CommSemiring F]
-noncomputable def c3 (f:Polynomial (Polynomial (Polynomial F))) (a b l:ℕ):F :=
+def c3 (f:Polynomial (Polynomial (Polynomial F))) (a b l:ℕ):F:=
  ((f.coeff b).coeff a).coeff l
-noncomputable def mono3 (a b l:ℕ):Polynomial (Polynomial (Polynomial F)) :=
+def mono3 (a b l:ℕ):Polynomial (Polynomial (Polynomial F)):=
  monomial b (monomial a (monomial l 1))
 lemma c3_mono3 (a b l a' b' l':ℕ) :
   c3 (mono3 (F:=F) a b l) a' b' l'=if a=a'∧b=b'∧l=l' then 1 else 0:=by
@@ -80,12 +81,12 @@ lemma ext_c3 {f g:Polynomial (Polynomial (Polynomial F))} (h:∀ a b l,c3 f a b 
  exact h a b l
 lemma c3_mul (f g:Polynomial (Polynomial (Polynomial F))) (a b l:ℕ) :
   c3 (f*g) a b l = ∑ bb∈Finset.HasAntidiagonal.antidiagonal b,
-   ∑ aa∈Finset.HasAntidiagonal.antidiagonal a, ∑ ll∈Finset.HasAntidiagonal.antidiagonal l,c3 f aa.1 bb.1 ll.1*c3 g aa.2 bb.2 ll.2:=by
+   ∑ aa∈Finset.HasAntidiagonal.antidiagonal a,∑ ll∈Finset.HasAntidiagonal.antidiagonal l,c3 f aa.1 bb.1 ll.1*c3 g aa.2 bb.2 ll.2:=by
  simp only[c3,coeff_mul,finsetSum_coeff]
 end Coeff
 section Weight
 variable {F:Type*} [CommSemiring F]
-def WtLE (α β γ k:ℕ) (f:Polynomial (Polynomial (Polynomial F))):Prop :=
+def WtLE (α β γ k:ℕ) (f:Polynomial (Polynomial (Polynomial F))):Prop:=
  ∀ a b l,c3 f a b l≠0 → α*a+β*b+γ*l≤k
 theorem WtLE.mul {α β γ k k':ℕ} {f g:Polynomial (Polynomial (Polynomial F))}
   (hf:WtLE α β γ k f) (hg:WtLE α β γ k' g):WtLE α β γ (k+k') (f*g):=by
@@ -107,7 +108,7 @@ theorem WtLE.mul {α β γ k k':ℕ} {f g:Polynomial (Polynomial (Polynomial F))
  rw[← hbb,← haa,← hll]
  nlinarith
 lemma WtLE.mono {α β γ k k':ℕ} {f:Polynomial (Polynomial (Polynomial F))}
-  (hf:WtLE α β γ k f) (hk:k≤k'):WtLE α β γ k' f :=
+  (hf:WtLE α β γ k f) (hk:k≤k'):WtLE α β γ k' f:=
  fun a b l h => (hf a b l h).trans hk
 end Weight
 section Supp
@@ -118,18 +119,18 @@ def supp (T:Finset (ℕ × ℕ × ℕ)):Submodule F (Polynomial (Polynomial (Pol
  zero_mem' a b l _:=c3_zero a b l
  smul_mem' c f hf a b l h:=by rw[c3_smul,hf a b l h,mul_zero]
 @[instance_reducible] noncomputable instance (T:Finset (ℕ × ℕ × ℕ)) :
-  AddCommGroup (supp (F:=F) T) :=
+  AddCommGroup (supp (F:=F) T):=
  @Submodule.addCommGroup F (Polynomial (Polynomial (Polynomial F))) _ _ _ (supp T)
-lemma supp_mono {T T':Finset (ℕ × ℕ × ℕ)} (h:T ⊆ T'):supp (F:=F) T ≤ supp T' :=
+lemma supp_mono {T T':Finset (ℕ × ℕ × ℕ)} (h:T ⊆ T'):supp (F:=F) T ≤ supp T':=
  fun _ hf a b l hn => hf a b l (fun hm => hn (h hm))
-noncomputable def comb3 (T:Finset (ℕ × ℕ × ℕ)) :
-  (T → F) →ₗ[F] Polynomial (Polynomial (Polynomial F)) :=
+def comb3 (T:Finset (ℕ × ℕ × ℕ)) :
+  (T → F) →ₗ[F] Polynomial (Polynomial (Polynomial F)):=
  Fintype.linearCombination F (fun q:T => mono3 (F:=F) q.1.1 q.1.2.1 q.1.2.2)
-noncomputable def extr3 (T:Finset (ℕ × ℕ × ℕ)) :
+def extr3 (T:Finset (ℕ × ℕ × ℕ)) :
   Polynomial (Polynomial (Polynomial F)) →ₗ[F] (T → F) where
  toFun f q:=c3 f q.1.1 q.1.2.1 q.1.2.2
- map_add' f g:=by ext q; simp[c3_add]
- map_smul' c f:=by ext q; simp[c3_smul]
+ map_add' f g:=by ext q;simp[c3_add]
+ map_smul' c f:=by ext q;simp[c3_smul]
 lemma c3_comb3 (T:Finset (ℕ × ℕ × ℕ)) (c:T → F) (a b l:ℕ) :
   c3 (comb3 T c) a b l=if h:(a,b,l)∈T then c ⟨(a,b,l),h⟩ else 0:=by
  rw[comb3,Fintype.linearCombination_apply,c3_sum]
@@ -164,7 +165,7 @@ lemma extr3_comb3 (T:Finset (ℕ × ℕ × ℕ)) (c:T → F):extr3 T (comb3 T c)
  ext q
  change c3 (comb3 T c) q.1.1 q.1.2.1 q.1.2.2=c q
  rw[c3_comb3,dif_pos q.2]
-lemma comb3_injective (T:Finset (ℕ × ℕ × ℕ)):Function.Injective (comb3 (F:=F) T) :=
+lemma comb3_injective (T:Finset (ℕ × ℕ × ℕ)):Function.Injective (comb3 (F:=F) T):=
  Function.LeftInverse.injective (extr3_comb3 T)
 lemma range_comb3 (T:Finset (ℕ × ℕ × ℕ)):LinearMap.range (comb3 (F:=F) T)=supp T:=by
  ext f
@@ -192,39 +193,39 @@ abbrev Fibre (K:Type*) [Field K]:=Polynomial (Polynomial (Polynomial K))
 noncomputable local instance:CommRing (Polynomial K):=AddMonoidAlgebra.commRing
 noncomputable local instance:CommRing (Polynomial (Polynomial K)):=AddMonoidAlgebra.commRing
 noncomputable local instance:CommRing (Fibre K):=AddMonoidAlgebra.commRing
-def box (r w z:ℕ):Finset (ℕ × ℕ × ℕ) :=
+def box (r w z:ℕ):Finset (ℕ × ℕ × ℕ):=
  Finset.range (r+1) ×ˢ (Finset.range (w+1) ×ˢ Finset.range (z+1))
 def testBox (s J T H i:ℕ):=box (s+3*i) (J+5*i) (T+i*H)
 def auxBox (s J T H d i:ℕ):=box (s+3*i) (J+5*i-d) (T+i*H-H)
 theorem card_box (r w z:ℕ):(box r w z).card=(r+1)*((w+1)*(z+1)):=by
  simp[box]
-abbrev Aux (K:Type*) (b:ℕ) (B:ℕ → Finset (ℕ×ℕ×ℕ)) :=
+abbrev Aux (K:Type*) (b:ℕ) (B:ℕ → Finset (ℕ×ℕ×ℕ)):=
  (i:Fin b) → (B i.val → K)
 variable {U:Type*} [AddCommGroup U] [Module K U]
-noncomputable def divMap : (Fibre K)[X] →ₗ[K] (Fibre K)[X] where
+def divMap : (Fibre K)[X] →ₗ[K] (Fibre K)[X] where
  toFun p:=p.divX
  map_add' _ _:=divX_add
- map_smul' c p:=by apply Polynomial.ext; intro n; simp only[coeff_divX,Polynomial.coeff_smul,RingHom.id_apply]
-noncomputable def constMap : Fibre K →ₗ[K] (Fibre K)[X] where
+ map_smul' c p:=by apply Polynomial.ext;intro n;simp only[coeff_divX,Polynomial.coeff_smul,RingHom.id_apply]
+def constMap : Fibre K →ₗ[K] (Fibre K)[X] where
  toFun p:=C p
  map_add' _ _:=map_add _ _ _
  map_smul' c p:=by exact (Polynomial.smul_C c p).symm
-noncomputable def constantTerm : (Fibre K)[X] →ₗ[K] Fibre K where
+def constantTerm : (Fibre K)[X] →ₗ[K] Fibre K where
  toFun p:=p.coeff 0
  map_add' _ _:=coeff_add _ _ _
  map_smul' _ _:=Polynomial.coeff_smul _ _ _
-noncomputable def layer (F:(Fibre K)[X]) (a:Fibre K)
+def layer (F:(Fibre K)[X]) (a:Fibre K)
   (g : U →ₗ[K] (Fibre K)[X]) (Q : ℕ → U →ₗ[K] Fibre K) : ℕ → U →ₗ[K] (Fibre K)[X]
  | 0 => g
  | i+1 => divMap.comp
    (((LinearMap.mulLeft K (C a)).comp (layer F a g Q i)) -
     ((LinearMap.mulLeft K F).comp (constMap.comp (Q i))))
-noncomputable def errorTerm (F:(Fibre K)[X]) (a L:Fibre K)
-  (g : U →ₗ[K] (Fibre K)[X]) (Q : ℕ → U →ₗ[K] Fibre K) (i : ℕ) : U →ₗ[K] Fibre K :=
+def errorTerm (F:(Fibre K)[X]) (a L:Fibre K)
+  (g : U →ₗ[K] (Fibre K)[X]) (Q : ℕ → U →ₗ[K] Fibre K) (i : ℕ) : U →ₗ[K] Fibre K:=
  constantTerm.comp (layer F a g Q i)-(LinearMap.mulLeft K L).comp (Q i)
-noncomputable def equations (F:(Fibre K)[X]) (a L:Fibre K)
+def equations (F:(Fibre K)[X]) (a L:Fibre K)
   (g : U →ₗ[K] (Fibre K)[X]) (Q : ℕ → U →ₗ[K] Fibre K)
-  (b : ℕ) (rows : ℕ → Finset (ℕ×ℕ×ℕ)) : U →ₗ[K] ((i : Fin b) → rows i.val → K) :=
+  (b : ℕ) (rows : ℕ → Finset (ℕ×ℕ×ℕ)) : U →ₗ[K] ((i : Fin b) → rows i.val → K):=
  LinearMap.pi fun i => (extr3 (rows i.val)).comp (errorTerm F a L g Q i.val)
 theorem kernel_error (F:(Fibre K)[X]) (a L:Fibre K)
   (g : U →ₗ[K] (Fibre K)[X]) (Q : ℕ → U →ₗ[K] Fibre K)
@@ -299,12 +300,12 @@ theorem in_box (p:Fibre K) (r w z:ℕ):p∈supp (box r w z)↔Bounds p r w z:=by
   have a1:=h.slope a b l hn
   have a2:=h.ordinate a b l hn
   have a3:=h.seed a b l hn
-  simpa [box] using (show a≤ r∧b≤ w∧l≤ z by simp at a1 a2 a3; exact ⟨a1,a2,a3⟩)
+  simpa [box] using (show a≤ r∧b≤ w∧l≤ z by simp at a1 a2 a3;exact ⟨a1,a2,a3⟩)
 theorem Bounds.mul {p q:Fibre K} {r w z r' w' z':ℕ} (h:Bounds p r w z)
-  (h':Bounds q r' w' z'):Bounds (p*q) (r+r') (w+w') (z+z') :=
+  (h':Bounds q r' w' z'):Bounds (p*q) (r+r') (w+w') (z+z'):=
  ⟨h.slope.mul h'.slope,h.ordinate.mul h'.ordinate,h.seed.mul h'.seed⟩
 theorem Bounds.mono {p:Fibre K} {r w z r' w' z':ℕ} (h:Bounds p r w z)
-  (hr:r≤ r') (hw:w≤ w') (hz:z≤ z'):Bounds p r' w' z' :=
+  (hr:r≤ r') (hw:w≤ w') (hz:z≤ z'):Bounds p r' w' z':=
  ⟨h.slope.mono hr,h.ordinate.mono hw,h.seed.mono hz⟩
 theorem Bounds.sub {p q:Fibre K} {r w z:ℕ} (h:Bounds p r w z) (h':Bounds q r w z) :
   Bounds (p-q) r w z:=by
@@ -333,8 +334,8 @@ theorem covered (F:(Fibre K)[X]) (a L:Fibre K)
    have hf':=(hF j).mul (hQ i (by omega))
    change Bounds (((C a*(layer F a g Q i u)-F*C (Q i u)).divX).coeff j) _ _ _
    rw[coeff_divX,coeff_sub,coeff_C_mul,coeff_mul_C]
-   apply (ha'.mono (by omega) (by omega) (by rw[Nat.succ_mul]; omega)).sub
-   apply hf'.mono (by omega) (by omega) (by rw[Nat.succ_mul]; omega)
+   apply (ha'.mono (by omega) (by omega) (by rw[Nat.succ_mul];omega)).sub
+   apply hf'.mono (by omega) (by omega) (by rw[Nat.succ_mul];omega)
  intro i hi
  apply (in_box _ _ _ _).mpr
  have one:=step i hi.le 0
@@ -400,8 +401,8 @@ noncomputable local instance:CommRing (Polynomial F):=AddMonoidAlgebra.commRing
 noncomputable local instance:CommRing (Polynomial (Polynomial F)):=AddMonoidAlgebra.commRing
 noncomputable local instance:CommRing (Polynomial (Polynomial (Polynomial F))):=AddMonoidAlgebra.commRing
 local notation "Tri" => Polynomial (Polynomial (Polynomial F))
-noncomputable def U:Tri:=Polynomial.C (Polynomial.X:Polynomial (Polynomial F))
-noncomputable def cut (T:Finset (ℕ × ℕ × ℕ)):Tri →ₗ[F] Tri:=
+def U:Tri:=Polynomial.C (Polynomial.X:Polynomial (Polynomial F))
+def cut (T:Finset (ℕ × ℕ × ℕ)):Tri →ₗ[F] Tri:=
  (comb3 T).comp (extr3 T)
 lemma c3_cut (T:Finset (ℕ × ℕ × ℕ)) (R:Tri) (a b l:ℕ):
   c3 (cut T R) a b l=if (a,b,l)∈T then c3 R a b l else 0:=by
@@ -452,7 +453,7 @@ lemma not_U_dvd (S:Tri)
  have hb:=(Polynomial.C_dvd_iff_dvd_coeff _ S).mp hd b
  have hz:=Polynomial.X_dvd_iff.mp hb
  simpa using hz
-noncomputable def multipleMap (S:Tri) (BT MT:Finset (ℕ × ℕ × ℕ)):
+def multipleMap (S:Tri) (BT MT:Finset (ℕ × ℕ × ℕ)):
   supp (F:=F) MT →ₗ[F] supp (F:=F) BT:=
  LinearMap.codRestrict (supp BT)
   ((cut BT).comp ((LinearMap.mulLeft F S).comp (supp MT).subtype))
@@ -473,7 +474,7 @@ theorem multipleMap_injective (S:Tri) (s:ℕ) (BT MT:Finset (ℕ × ℕ × ℕ))
  rw[hc,sub_zero] at hd
  have hdiv:U^s∣G.1:=prime_U.pow_dvd_of_dvd_mul_left s (not_U_dvd S hS) hd
  exact eq_zero_of_U_pow_dvd s MT G.1 hMT G.2 hdiv
-noncomputable def residualIdeal (s:ℕ) (S:Tri):Ideal Tri:=
+def residualIdeal (s:ℕ) (S:Tri):Ideal Tri:=
  Ideal.span {U^s,S}
 lemma residual_U_mem (s:ℕ) (S:Tri):U^s∈residualIdeal s S:=
  Ideal.subset_span (by simp)
@@ -562,7 +563,7 @@ def degGrading (K:Type*) [Field K]:Grading (Polynomial K) where
   push_cast
   omega
  one_mem:=Or.inr (by simp)
-def Prof (G:Grading B) (α β:ℤ) (g:B⟦X⟧):Prop:= ∀ k:ℕ,G.mem (α+β*k) (coeff k g)
+def Prof (G:Grading B) (α β:ℤ) (g:B⟦X⟧):Prop:=∀ k:ℕ,G.mem (α+β*k) (coeff k g)
 namespace Prof
 variable {G:Grading B} {α α' β:ℤ} {g g':B⟦X⟧}
 lemma congr (h:α=α') (hg:Prof G α β g):Prof G α' β g:=h ▸ hg
@@ -603,12 +604,12 @@ lemma X_mem:Prof G (-β) β (X:B⟦X⟧):=fun k=> by
  ·subst hk;simpa using G.one_mem
  ·exact G.zero_mem _
 end Prof
-noncomputable def Ev (x y:B⟦X⟧):Polynomial (Polynomial B) →+* B⟦X⟧ :=
+def Ev (x y:B⟦X⟧):Polynomial (Polynomial B) →+* B⟦X⟧:=
  Polynomial.eval₂RingHom (Polynomial.eval₂RingHom C y) x
 lemma Ev_apply (x y:B⟦X⟧) (g:Polynomial (Polynomial B)):
   Ev x y g=g.eval₂ (Polynomial.eval₂RingHom C y) x:=rfl
 lemma Ev_eq_sum (x y:B⟦X⟧) (g:Polynomial (Polynomial B)) (N:ℕ) (hN:g.natDegree<N):
-  Ev x y g = ∑ a∈Finset.range N, ∑ b∈Finset.range ((g.coeff a).natDegree+1),
+  Ev x y g = ∑ a∈Finset.range N,∑ b∈Finset.range ((g.coeff a).natDegree+1),
    C ((g.coeff a).coeff b)*y^b*x^a:=by
  rw[Ev_apply,Polynomial.eval₂_eq_sum_range' _ hN]
  refine Finset.sum_congr rfl fun a _=> ?_
@@ -644,10 +645,10 @@ lemma constantCoeff_eval₂_C (q:Polynomial B) (y:B⟦X⟧) (hy:constantCoeff y=
  ·intro b _ hb
   simp[map_mul,map_pow,hy,zero_pow hb]
  ·intro h;simp at h
-noncomputable def redCoeff (f:Polynomial (Polynomial B)) (s:B) (a b:ℕ):B:=
+def redCoeff (f:Polynomial (Polynomial B)) (s:B) (a b:ℕ):B:=
  if 2≤a+2*b then (f.coeff a).coeff b*s^(a+2*b-2) else 0
-noncomputable def red (f:Polynomial (Polynomial B)) (s:B):Polynomial (Polynomial B):=
- ∑ a∈Finset.range (f.natDegree+2), ∑ b∈Finset.range ((f.coeff a).natDegree+1),
+def red (f:Polynomial (Polynomial B)) (s:B):Polynomial (Polynomial B):=
+ ∑ a∈Finset.range (f.natDegree+2),∑ b∈Finset.range ((f.coeff a).natDegree+1),
   Polynomial.monomial a (Polynomial.monomial b (redCoeff f s a b))
 lemma coeff_red (f:Polynomial (Polynomial B)) (s:B) (a b:ℕ):
   ((red f s).coeff a).coeff b=redCoeff f s a b:=by
@@ -709,7 +710,7 @@ theorem red_spec (f:Polynomial (Polynomial B)) (s:B) (h00:(f.coeff 0).coeff 0=0)
 theorem contract (g:Polynomial (Polynomial B)) (hg:((g.coeff 1).coeff 0)=0) (y:B⟦X⟧)
   (hy:constantCoeff y=0) {k:ℕ} (hk:1≤k) {x x':B⟦X⟧} (hx':constantCoeff x'=0)
   (hxx:(X:B⟦X⟧)^k∣x-x'):(X:B⟦X⟧)^(k+1)∣Ev x y g-Ev x' y g:=by
- set Gp:Polynomial B⟦X⟧ :=g.map (Polynomial.eval₂RingHom C y) with hGp
+ set Gp:Polynomial B⟦X⟧:=g.map (Polynomial.eval₂RingHom C y) with hGp
  have hev: ∀ u,Ev u y g=Gp.eval u:=fun u=> by
   rw[Ev_apply,hGp,Polynomial.eval_map]
  obtain ⟨c,hc⟩:=Polynomial.binomExpansion Gp x' (x-x')
@@ -725,7 +726,7 @@ theorem contract (g:Polynomial (Polynomial B)) (hg:((g.coeff 1).coeff 0)=0) (y:B
   rw[map_mul,constantCoeff_eval₂_C _ _ hy,hg,zero_mul]
  obtain ⟨d,hd⟩:=hd
  obtain ⟨e,he⟩:=hxx
- refine ⟨d*e+c*e^2*X^(k-1), ?_⟩
+ refine ⟨d*e+c*e^2*X^(k-1),?_⟩
  rw[hd,he]
  have:(X:B⟦X⟧)^(2*k)=X^(k+1)*X^(k-1):=by
   rw[← pow_add];congr 1;omega
@@ -733,7 +734,7 @@ theorem contract (g:Polynomial (Polynomial B)) (hg:((g.coeff 1).coeff 0)=0) (y:B
   Gp.eval x'+X*d*(X^k*e)+c*(X^k*e)^2-Gp.eval x'
    = X^(k+1)*(d*e)+c*e^2*X^(2*k):=by ring
   _=_:=by rw[this];ring
-noncomputable def iter (g:Polynomial (Polynomial B)):ℕ→B⟦X⟧
+def iter (g:Polynomial (Polynomial B)):ℕ→B⟦X⟧
  | 0=> 0
  | m+1=> -Ev (iter g m) X g
 variable (g:Polynomial (Polynomial B)) (h00:(g.coeff 0).coeff 0=0)
@@ -796,11 +797,11 @@ namespace ProximityPrize.SubmissionBinaryLower
 namespace P64C6Theta
 open PowerSeries P64C6Flow
 variable {B:Type*} [CommRing B]
-noncomputable def flow (f:Polynomial (Polynomial B)) (s:B) (m:ℕ):B⟦X⟧ :=
+def flow (f:Polynomial (Polynomial B)) (s:B) (m:ℕ):B⟦X⟧:=
  C s*iter (red f s) m
-noncomputable def parameter (s:B):B⟦X⟧ :=C (s^2)*X
-noncomputable def jet (f:Polynomial (Polynomial B)) (s:B) (m:ℕ):
-  Polynomial (Polynomial B) →+* B⟦X⟧ :=Ev (flow f s m) (parameter s)
+def parameter (s:B):B⟦X⟧:=C (s^2)*X
+def jet (f:Polynomial (Polynomial B)) (s:B) (m:ℕ):
+  Polynomial (Polynomial B) →+* B⟦X⟧:=Ev (flow f s m) (parameter s)
 lemma constantCoeff_flow (f:Polynomial (Polynomial B)) (s:B) (m:ℕ):
   constantCoeff (flow f s m)=0:=by
  simp[flow,constantCoeff_iter _ (red_coeff_zero_zero f s)]
@@ -851,7 +852,7 @@ namespace P64C6Flow.Grading
 variable {B:Type*} [CommRing B]
 open Polynomial
 def poly (G:Grading B) (w:ℤ):Grading (Polynomial B) where
- mem n p:= ∀ a:ℕ,G.mem (n-a*w) (p.coeff a)
+ mem n p:=∀ a:ℕ,G.mem (n-a*w) (p.coeff a)
  zero_mem _ a:=by simpa using G.zero_mem _
  add_mem hp hq a:=by simpa using G.add_mem (hp a) (hq a)
  neg_mem hp a:=by simpa using G.neg_mem (hp a)
@@ -937,13 +938,13 @@ theorem pow_sub_dvd_of_scaled (p:B[X]) (z a:B) (ha:a≠0) (r:ℕ)
   rw[← eval_shift_scaled,coeff_eval_scaled] at hc
   exact (mul_eq_zero.mp hc).resolve_right (pow_ne_zero _ ha)
  obtain ⟨q,hq⟩:=ht
- refine ⟨taylor (-z) q, ?_⟩
+ refine ⟨taylor (-z) q,?_⟩
  have heq:=congrArg (taylor (-z)) hq
  simpa [taylor_taylor,taylor_X,sub_eq_add_neg] using heq
 end Scaling
 section Resultant
 variable {B:Type*} [CommRing B] [IsDomain B]
-noncomputable def curveEval (y:PowerSeries B) (z a:B):
+def curveEval (y:PowerSeries B) (z a:B):
   Polynomial (Polynomial B) →+* PowerSeries B:=
  P64C6Flow.Ev y (PowerSeries.C z+PowerSeries.C a*PowerSeries.X)
 omit [IsDomain B] in
@@ -1017,7 +1018,6 @@ end Resultant
 end P64C6Res
 end ProximityPrize.SubmissionBinaryLower
 end UnitP64C6Res
-
 section UnitGroupOfP64C7Residual
 section
 section
@@ -1026,7 +1026,7 @@ namespace P64C6Coordinates
 open Polynomial P64C6Flow P64C6Theta BCHKSSubstitutionVanish
 section Shift
 variable {B:Type*} [CommRing B]
-noncomputable def shiftHom (u v:B):
+def shiftHom (u v:B):
   Polynomial (Polynomial B) →+* Polynomial (Polynomial B):=
  (Polynomial.mapRingHom (Polynomial.taylorAlgHom u).toRingHom).comp
   (Polynomial.taylorAlgHom (Polynomial.C v)).toRingHom
@@ -1047,9 +1047,9 @@ end Shift
 section Coordinates
 variable {F:Type*} [Field F]
 local notation "Tri" => Polynomial (Polynomial (Polynomial F))
-noncomputable def reorder:Tri →+* Tri:=
+def reorder:Tri →+* Tri:=
  Polynomial.mapRingHom Polynomial.Bivariate.swap.toRingHom
-noncomputable def center (P:F[X]) (z:F):Tri →+* Tri:=
+def center (P:F[X]) (z:F):Tri →+* Tri:=
  (shiftHom (Polynomial.C z) P).comp reorder
 lemma coeff_swap (p:Polynomial (Polynomial F)) (a b:ℕ):
   ((Polynomial.Bivariate.swap p).coeff b).coeff a=(p.coeff a).coeff b:=by
@@ -1099,9 +1099,9 @@ lemma center_coeff_one (R:Tri) (P:F[X]) (z:F):
   (((center P z R).coeff 1).coeff 0)=triEval (Polynomial.derivative R) z P:=by
  rw[← center_coeff_zero,center_derivative,coeff_derivative]
  simp
-noncomputable def derivativeAlong (R:Tri) (P:F[X]) (z:F):F[X]:=
+def derivativeAlong (R:Tri) (P:F[X]) (z:F):F[X]:=
  triEval (Polynomial.derivative R) z P
-noncomputable def theta (R:Tri) (P:F[X]) (z:F) (m:ℕ):
+def theta (R:Tri) (P:F[X]) (z:F) (m:ℕ):
   Tri →+* PowerSeries (F[X]):=
  (jet (center P z R) (derivativeAlong R P z) m).comp (center P z)
 lemma theta_eq_curveEval (R H:Tri) (P:F[X]) (z:F) (m:ℕ):
@@ -1272,7 +1272,7 @@ namespace ProximityPrize.SubmissionBinaryLower
 namespace P64C6Shear
 open Polynomial P64C6Flow P64C6Theta
 variable {B:Type*} [CommRing B]
-noncomputable def shear (η:Polynomial B):
+def shear (η:Polynomial B):
   Polynomial (Polynomial B) →+* Polynomial (Polynomial B):=
  Polynomial.compRingHom (Polynomial.X+Polynomial.C η)
 lemma Ev_shear (x y:PowerSeries B) (η:Polynomial B) (f:Polynomial (Polynomial B)):
@@ -1296,7 +1296,7 @@ lemma shear_coeff_one (η:Polynomial B) (hη:η.coeff 0=0)
  have h:=shear_coeff_zero η hη (Polynomial.derivative f)
  rw[shear_derivative,coeff_derivative,coeff_derivative] at h
  simpa using h
-noncomputable def correction (η:Polynomial B) (s:B):PowerSeries B:=
+def correction (η:Polynomial B) (s:B):PowerSeries B:=
  PowerSeries.C s*PowerSeries.X*η.divX.eval₂ PowerSeries.C (parameter s)
 lemma constantCoeff_correction (η:Polynomial B) (s:B):
   PowerSeries.constantCoeff (correction η s)=0:=by
@@ -1389,10 +1389,10 @@ namespace P64C6Line
 open Polynomial P64C6Flow P64C6Coordinates P64C6Shear
 variable {F:Type*} [Field F]
 local notation "Tri" => Polynomial (Polynomial (Polynomial F))
-noncomputable def paramHom (z:F):F[X] →+* Polynomial (Polynomial F):=
+def paramHom (z:F):F[X] →+* Polynomial (Polynomial F):=
  Polynomial.eval₂RingHom (Polynomial.C.comp Polynomial.C)
   (Polynomial.X+Polynomial.C (Polynomial.C z))
-noncomputable def lineExpand (x:F) (Δ:F[X]) (z:F):Tri →+* Tri:=
+def lineExpand (x:F) (Δ:F[X]) (z:F):Tri →+* Tri:=
  Polynomial.eval₂RingHom (R:=Polynomial (Polynomial F)) (S:=Tri)
   (Polynomial.eval₂RingHom (R:=Polynomial F) (S:=Tri)
    (Polynomial.C.comp (paramHom z))
@@ -1425,7 +1425,7 @@ theorem lineExpand_order (S:Tri) (x z:F) (Δ:F[X]) (μ:ℕ)
   apply ord_poly_nonpos
   push_cast
   omega
-noncomputable def displacement (y:F[X]) (z:F):Polynomial (Polynomial F):=
+def displacement (y:F[X]) (z:F):Polynomial (Polynomial F):=
  paramHom z y-Polynomial.C (Polynomial.C (y.eval z))
 lemma displacement_zero (y:F[X]) (z:F):(displacement y z).coeff 0=0:=by
  induction y using Polynomial.induction_on' with
@@ -1572,13 +1572,13 @@ namespace P64C6Flat
 open Polynomial P64Found P64LineOrder Module
 variable {F:Type*} [Field F]
 local notation "Tri" => Polynomial (Polynomial (Polynomial F))
-noncomputable def lineShiftLM (x:F) (y:F[X]):Tri →ₗ[F] Tri where
+def lineShiftLM (x:F) (y:F[X]):Tri →ₗ[F] Tri where
  toFun R:=lineShift R x y
  map_add' R H:=by simp[lineShift,Polynomial.Bivariate.shift]
  map_smul' a R:=by simp[lineShift,Polynomial.Bivariate.shift,Algebra.smul_def]
 section Kernel
 variable {ι:Type*} [Fintype ι]
-noncomputable def constraints (R:Tri) (B:Finset (ℕ × ℕ × ℕ))
+def constraints (R:Tri) (B:Finset (ℕ × ℕ × ℕ))
   (C T:ι→Finset (ℕ × ℕ × ℕ)) (x:ι→F) (y:ι→F[X]):
   ((B→F) × (∀ i,C i→F)) →ₗ[F] (∀ i,T i→F):=
  LinearMap.pi fun i=>
@@ -1597,7 +1597,7 @@ theorem exists_flat_coefficients (R:Tri) (B:Finset (ℕ × ℕ × ℕ))
   (hcard:(∑ i,(T i).card)<B.card + ∑ i,(C i).card)
   (huniq: ∀ i (c:C i→F),
    extr3 (T i) (lineShift R (x i) (y i)*comb3 (C i) c)=0→c=0):
-  ∃ (c:B→F) (g: ∀ i,C i→F),c≠0 ∧
+  ∃ (c:B→F) (g: ∀ i,C i→F),c≠0∧
    ∀ i,extr3 (T i) (lineShift (comb3 B c) (x i) (y i) +
     lineShift R (x i) (y i)*comb3 (C i) (g i))=0:=by
  classical
@@ -1610,7 +1610,7 @@ theorem exists_flat_coefficients (R:Tri) (B:Finset (ℕ × ℕ × ℕ))
  have hvi: ∀ i,extr3 (T i) (lineShift (comb3 B v.1) (x i) (y i) +
    lineShift R (x i) (y i)*comb3 (C i) (v.2 i))=0:=
   fun i=> congrFun hv i
- refine ⟨v.1,v.2, ?_,hvi⟩
+ refine ⟨v.1,v.2,?_,hvi⟩
  intro hzero
  have hg:v.2=0:=by
   funext i
@@ -1924,11 +1924,11 @@ lemma product_covered (S G:Tri) (s h q d e:ℕ) (hY:S.natDegree≤h)
  have hl:=Finset.HasAntidiagonal.mem_antidiagonal.mp hll
  have ht:(a,b,l)∈broadBox s h q e:=by
   apply (mem_broad s h q e a b l).mpr
-  refine ⟨ha,by omega, ?_⟩
+  refine ⟨ha,by omega,?_⟩
   rw[← hb,← hl]
   nlinarith only[hS,hM.2.2]
  exact False.elim (hnot ht)
-noncomputable def quotientMap (s:ℕ) (S:Tri) (BT:Finset (ℕ × ℕ × ℕ)):
+def quotientMap (s:ℕ) (S:Tri) (BT:Finset (ℕ × ℕ × ℕ)):
   supp (F:=F) BT →ₗ[F] (Tri ⧸ residualIdeal s S):=
  (Ideal.Quotient.mkₐ F (residualIdeal s S)).toLinearMap.domRestrict (supp BT)
 end P64C7Multiples
@@ -1953,12 +1953,12 @@ lemma Vpow_support (G:Tri) (s h q e:ℕ) (hG:G∈supp (inputBox s h q e)):
   have hm:=(mem_input s h q e a (b-s) l).mp hp
   apply hnot
   apply (mem_broad s h q e a b l).mpr
-  refine ⟨hm.1,by omega, ?_⟩
+  refine ⟨hm.1,by omega,?_⟩
   have heq:q*b=q*(b-s)+q*s:=by
    rw[← Nat.mul_add,Nat.sub_add_cancel hb]
   omega
  ·simp
-noncomputable def phi (S:Tri) (s h q e:ℕ):
+def phi (S:Tri) (s h q e:ℕ):
   supp (F:=F) (inputBox s h q e) →ₗ[F] (Tri ⧸ residualIdeal s S):=
  (Ideal.Quotient.mkₐ F (residualIdeal s S)).toLinearMap.comp
   ((LinearMap.mulLeft F ((Polynomial.X:Tri)^s)).comp (supp (inputBox s h q e)).subtype)
@@ -1989,9 +1989,9 @@ variable {F:Type*} [Field F]
 noncomputable local instance:CommRing (Polynomial F):=AddMonoidAlgebra.commRing
 noncomputable local instance:CommRing (Polynomial (Polynomial F)):=AddMonoidAlgebra.commRing
 local notation "Tri" => Polynomial (Polynomial (Polynomial F))
-noncomputable def xLine (x:F):Tri:=
+def xLine (x:F):Tri:=
  Polynomial.C (Polynomial.X-Polynomial.C (Polynomial.C x))
-noncomputable def yLine (y:F[X]):Tri:=
+def yLine (y:F[X]):Tri:=
  Polynomial.X-Polynomial.C (Polynomial.C y)
 def Residual (R H:Tri) (x:F) (y:F[X]) (s:ℕ):Prop:=
  ∃ A B:Tri,yLine y^s*H=xLine x^s*A+R*B
@@ -1999,7 +1999,7 @@ lemma lineShift_degree_le (R:Tri) (x:F) (y:F[X]):
   (lineShift R x y).natDegree≤R.natDegree:=by
  change (Polynomial.map _ (Polynomial.taylor _ R)).natDegree≤R.natDegree
  exact Polynomial.natDegree_map_le.trans_eq (Polynomial.natDegree_taylor R _)
-noncomputable def restriction (x:F) (y:F[X]) (D W q e h s:ℕ):
+def restriction (x:F) (y:F[X]) (D W q e h s:ℕ):
   supp (F:=F) (auxiliary D W q e h) →ₗ[F] supp (F:=F) (inputBox s h q e):=
  LinearMap.codRestrict (supp (inputBox s h q e))
   ((cut (inputBox s h q e)).comp

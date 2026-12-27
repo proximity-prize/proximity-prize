@@ -41,19 +41,19 @@ theorem row46FA (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
  have bo:=p.leading_odd
  have pc:=p.second_companion
  have pe:=p.parity37
- have hy:0≤ y∧y≤1:=by have:=p.source; omega
- have hi:0≤ i∧i≤ e∧e≤1:=by have:=p.site; omega
- have fac:a+h=4*d+3*y:=by clear * - hf ho; omega
- have fee:a≤4*d+3*y+i:=by clear * - fac hh; omega
- have dd : -i≤ d:=by clear * - fee ha hi hy; omega
- have kk:m-2*i≤ k:=by clear * - kd; omega
- have az:a%2≤ a:=by clear * - ha; omega
- have cheap:a%2≤ d+y+i:=by clear * - fee ha hi hy; omega
- have rl : -m-2*i-2*a≤4*R:=by clear * - pl hu hm; omega
+ have hy:0≤ y∧y≤1:=by have:=p.source;omega
+ have hi:0≤ i∧i≤ e∧e≤1:=by have:=p.site;omega
+ have fac:a+h=4*d+3*y:=by clear * - hf ho;omega
+ have fee:a≤4*d+3*y+i:=by clear * - fac hh;omega
+ have dd : -i≤ d:=by clear * - fee ha hi hy;omega
+ have kk:m-2*i≤ k:=by clear * - kd;omega
+ have az:a%2≤ a:=by clear * - ha;omega
+ have cheap:a%2≤ d+y+i:=by clear * - fee ha hi hy;omega
+ have rl : -m-2*i-2*a≤4*R:=by clear * - pl hu hm;omega
  have h4:0< Z → 4*Z≤π₀+1-y:=by
   intro pos
   have:=(pc pos).2
-  clear * - this ft hz hy; omega
+  clear * - this ft hz hy;omega
  clear * - hi hy ha hh hm kd hl hz ho hf hθ hq po bo ft pc hp angle pole fac fee dd kk az h4
  grind (liaSteps:=48000) (splits:=65) -ring
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
@@ -102,25 +102,25 @@ theorem row46FC (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
  have bo:=p.leading_odd
  have pc:=p.second_companion
  have pe:=p.parity37
- have hy:0≤ y∧y≤1:=by have:=p.source; omega
- have hi:0≤ i∧i≤ e∧e≤1:=by have:=p.site; omega
- have fac:a+h=4*d+3*y:=by clear * - hf ho; omega
- have fee:a≤4*d+3*y+i:=by clear * - fac hh; omega
- have dd : -i≤ d:=by clear * - fee ha hi hy; omega
- have kk:m-2*i≤ k:=by clear * - kd; omega
- have az:a%2≤ a:=by clear * - ha; omega
- have cheap:a%2≤ d+y+i:=by clear * - fee ha hi hy; omega
- have rl : -m-2*i-2*a≤4*R:=by clear * - pl hu hm; omega
+ have hy:0≤ y∧y≤1:=by have:=p.source;omega
+ have hi:0≤ i∧i≤ e∧e≤1:=by have:=p.site;omega
+ have fac:a+h=4*d+3*y:=by clear * - hf ho;omega
+ have fee:a≤4*d+3*y+i:=by clear * - fac hh;omega
+ have dd : -i≤ d:=by clear * - fee ha hi hy;omega
+ have kk:m-2*i≤ k:=by clear * - kd;omega
+ have az:a%2≤ a:=by clear * - ha;omega
+ have cheap:a%2≤ d+y+i:=by clear * - fee ha hi hy;omega
+ have rl : -m-2*i-2*a≤4*R:=by clear * - pl hu hm;omega
  have h4:0< Z → 4*Z≤π₀+1-y:=by
   intro pos
   have:=(pc pos).2
-  clear * - this ft hz hy; omega
+  clear * - this ft hz hy;omega
  subst i H
- have zpos:0< Z:=by clear * - fe odd ha hm kk dd; omega
+ have zpos:0< Z:=by clear * - fe odd ha hm kk dd;omega
  have k2:k%4=2:=by clear * - even odd;omega
  have loss:=pole zpos
  have p4:=h4 zpos
- have tall:π₀≤2*m+a∨π₀=4*m-e:=by clear * - hm hh hp; omega
+ have tall:π₀≤2*m+a∨π₀=4*m-e:=by clear * - hm hh hp;omega
  obtain ⟨h1,h2⟩:=pc zpos
  rcases tall with light|heavy
  ·have slim:k≤1:=by
@@ -131,7 +131,7 @@ theorem row46FC (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
   have mz:Z≤ m:=by clear * - heavy p4 hy hi;omega
   have apos:1≤ a:=by clear * - odd ha;omega
   have near:Z+g≤ m:=by
-   have lpos:0< l:=by clear * - loss fe ho mz kk hy apos k2 hm; omega
+   have lpos:0< l:=by clear * - loss fe ho mz kk hy apos k2 hm;omega
    clear * - lpos hl hθ loss;omega
   have nz:¬ (m=k∧a=1∧e=0):=by
    rintro ⟨eqm,ea,ez⟩
@@ -146,7 +146,7 @@ theorem row46FC (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
    have eo:e=1:=by clear * - edge nz hi;omega
    have y0:=at_node eo
    clear * - edge y0;omega
-  have pol:=po (by clear * - hhg; omega)
+  have pol:=po (by clear * - hhg;omega)
   have either:m+y-a≤4*g∨3*m-4*d+2*e-2≤12*g:=by
    clear * - pol sharp hθ ho hq
    by_cases pos:0<θ-(m+1)/2-a-e<;>omega

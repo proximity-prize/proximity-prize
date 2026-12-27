@@ -2,6 +2,7 @@ import ProximityPrize.SubmissionBinaryLower.TMoveShape69
 import ProximityPrize.SubmissionBinaryLower.EdgePrice70
 import ProximityPrize.SubmissionBinaryLower.LocalWide71PriceProofP6463x341r1gen71
 import ProximityPrize.SubmissionBinaryLower.TLongArc69
+set_option Elab.async false
 open ProximityPrize.SubmissionBinaryLower.JCells73
 set_option linter.all false
 set_option Elab.async false

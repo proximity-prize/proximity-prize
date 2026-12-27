@@ -160,7 +160,7 @@ local instance:CommRing ((Fibre K)[X]):=AddMonoidAlgebra.commRing
 local notation (priority := high) "X" => Polynomial.X
 local notation "A" => Polynomial K
 local notation "U" => LocalPoly (Polynomial K)
-def Paid (p:U):Prop:= ∀ j,WtLE 1 0 0 j (p.coeff j)
+def Paid (p:U):Prop:=∀ j,WtLE 1 0 0 j (p.coeff j)
 lemma Paid.add {p q:U} (a:Paid p) (b:Paid q):Paid (p+q):=by
  intro j u v l h
  rw[coeff_add,c3_add] at h
@@ -312,9 +312,9 @@ open scoped Classical BigOperators
 set_option maxHeartbeats 3500000
 set_option maxRecDepth 5500
 variable {K:Type} [Field K] [CharP K 2] {I R B:Type*} [Fintype I] [Fintype R] [Fintype B]
-abbrev ExceptionalColumns49 (B:Type*) (s JB T H:ℕ) (depth degree:B→ℕ) :=
+abbrev ExceptionalColumns49 (B:Type*) (s JB T H:ℕ) (depth degree:B→ℕ):=
  Σ i:B,Σ j:Fin (depth i),↥(auxBox49 s JB T H (degree i) j.val)
-abbrev ExceptionalRows49 (B:Type*) (s JB T H:ℕ) (depth:B→ℕ) :=
+abbrev ExceptionalRows49 (B:Type*) (s JB T H:ℕ) (depth:B→ℕ):=
  Σ i:B,Σ j:Fin (depth i),↥(testBox49 s JB T H j.val)
 theorem interpolate_with_regular_depths49 {w W WF s q T H J JB:ℕ}
   (hw:1< w) (hs:1≤ s) (hH:H≤ T) (hJB:W/(w-1)≤ JB∨J+s≤ JB)
@@ -341,11 +341,11 @@ theorem interpolate_with_regular_depths49 {w W WF s q T H J JB:ℕ}
     (∑ i,Fintype.card (Seeds (primaryOrder i-orders i) (s-1) q (T-H)))+
     Fintype.card (ExceptionalColumns49 B s JB T H exceptionalDepth db)) :
   ∃ (u:Global K w W s q T) (v:Aux K primaryOrder orders s 1 q T H),
-   resultant F (source q T u) 1 s≠0∧(changedOrdinate (shearRatio d) (source q T u)).natDegree≤ J ∧
+   resultant F (source q T u) 1 s≠0∧(changedOrdinate (shearRatio d) (source q T u)).natDegree≤ J∧
    (∀ i,twOrdGE (localized (x i) (y i) (decode (width q T) u)-
-    localized (x i) (y i) fc*multiplier (decode (localWidth q (T-H)) (v i))) (primaryOrder i)) ∧
+    localized (x i) (y i) fc*multiplier (decode (localWidth q (T-H)) (v i))) (primaryOrder i))∧
    (∀ r:R,∀ l< regularDepth r,∀ j,2*regularPrimary r+3*s≤2*l+j → j≤ J+4*s →
-    ((B6402RegularSystem.phi F (x (reg r)) (y (reg r)) u).coeff j).coeff (2*l)=0) ∧
+    ((B6402RegularSystem.phi F (x (reg r)) (y (reg r)) u).coeff j).coeff (2*l)=0)∧
    (∀ r:B,remainderConditions (localized (x (bad r)) (y (bad r)) fc) (a r) (L r) (exceptionalDepth r)
     (localSource (x (bad r)) (y (bad r)) u)):=by
  classical
@@ -355,21 +355,21 @@ theorem interpolate_with_regular_depths49 {w W WF s q T H J JB:ℕ}
  let bx:=x ∘ bad
  let byv:=y ∘ bad
  let bf (r:B):=localized (bx r) (byv r) fc
- let L₁ : (U×V)→ₗ[K](Global K w W s q T×V) :=
+ let L₁ : (U×V)→ₗ[K](Global K w W s q T×V):=
   ((gradedNative d w W s q T J).comp (LinearMap.fst K U V)).prod (LinearMap.snd K U V)
  let sourceRead:=(gradedNative d w W s q T J).comp
   ((LinearMap.fst K U V).comp (LinearMap.fst K (U×V) C))
  let primaryRows:=(primary primaryOrder orders x y fc).comp
   (L₁.comp (LinearMap.fst K (U×V) C))
- let regularRows : ((U×V)×C)→ₗ[K]((r : R)→ B6402RegularSystem.Tests (regularPrimary r) s (regularDepth r) J (T+s*H)→ K) :=
+ let regularRows : ((U×V)×C)→ₗ[K]((r : R)→ B6402RegularSystem.Tests (regularPrimary r) s (regularDepth r) J (T+s*H)→ K):=
   LinearMap.pi (fun i =>
    (B6402RegularSystem.equations F (x (reg i)) (y (reg i)) (regularPrimary i) (regularDepth i) J (T+s*H)).comp sourceRead)
- let zread (i : B) : C→ₗ[K] ACols49 K s JB T H (db i) (exceptionalDepth i) :=
+ let zread (i : B) : C→ₗ[K] ACols49 K s JB T H (db i) (exceptionalDepth i):=
   LinearMap.pi fun j => LinearMap.pi fun t => LinearMap.proj ⟨i,j,t⟩
- let btests (i : B) : ((U×V)×C)→ₗ[K] Eqs49 K s JB T H (exceptionalDepth i) :=
+ let btests (i : B) : ((U×V)×C)→ₗ[K] Eqs49 K s JB T H (exceptionalDepth i):=
   (B6402ExceptionalInterpolation.tests49 (bf i) (a i) (L i) (localSource (bx i) (byv i))).comp
    (sourceRead.prod ((zread i).comp (LinearMap.snd K (U×V) C)))
- let BRows : ((U×V)×C)→ₗ[K](ExceptionalRows49 B s JB T H exceptionalDepth→ K) :=
+ let BRows : ((U×V)×C)→ₗ[K](ExceptionalRows49 B s JB T H exceptionalDepth→ K):=
   LinearMap.pi fun r => (LinearMap.proj r.2.2).comp ((LinearMap.proj r.2.1).comp (btests r.1))
  let rows:=primaryRows.prod (regularRows.prod BRows)
  have bz (uvz:(U×V)×C) (h:BRows uvz=0) (i:B):btests i uvz=0:=by
@@ -378,11 +378,11 @@ theorem interpolate_with_regular_depths49 {w W WF s q T H J JB:ℕ}
  let out:=(LinearMap.fst K U V).comp (LinearMap.fst K (U×V) C)
  have hw0:0< w:=by omega
  have hfc:=heq ▸ height
- have hf r j:Bounds ((bf r).coeff (j+1)) (2*(j+1)) 5 H :=
+ have hf r j:Bounds ((bf r).coeff (j+1)) (2*(j+1)) 5 H:=
   B6402LocalInput.Sharp.shifted_factor49 (by omega) _ _ (hy (bad r)) fc F heq height fdeg slope (bad0 r) j
  have unique:∀ u,rows u=0 → out u=0 → u=0:=by
   rintro ⟨⟨u,v⟩,z⟩ eq eu
-  have p:primary primaryOrder orders x y fc (gradedNative d w W s q T J u,v)=0 :=
+  have p:primary primaryOrder orders x y fc (gradedNative d w W s q T J u,v)=0:=
    congrArg Prod.fst eq
   change u=0 at eu
   have uu:gradedNative d w W s q T J u=0:=by rw[eu,map_zero]
@@ -423,7 +423,7 @@ theorem interpolate_with_regular_depths49 {w W WF s q T H J JB:ℕ}
  ·exact kernel_contact primaryOrder orders x y fc hw0 hs hH hy hfc (U',v) hp
  ·have er:regularRows ((u,v),z)=0:=congrArg (fun p => p.2.1) zero
   intro i l hl j lo hi
-  have eo:B6402RegularSystem.equations F (x (reg i)) (y (reg i)) (regularPrimary i) (regularDepth i) J (T+s*H) U'=0 :=
+  have eo:B6402RegularSystem.equations F (x (reg i)) (y (reg i)) (regularPrimary i) (regularDepth i) J (T+s*H) U'=0:=
    congrFun er i
   exact B6402RegularSystem.tests_zero F (x (reg i)) (y (reg i)) (regularPrimary i) (regularDepth i) J H hw0
    (hy (reg i)) height U' eo l j hl lo hi
@@ -463,13 +463,13 @@ theorem interpolate_with_support49 {w W WF s q T H J JB:ℕ}
     (∑ i,Fintype.card (Seeds (primaryOrder i-orders i) (s-1) q (T-H)))+
     Fintype.card (ExceptionalColumns49 B s JB T H exceptionalDepth db)) :
   ∃ (u:Global K w W s q T) (v:Aux K primaryOrder orders s 1 q T H),
-   resultant F (source q T u) 1 s≠0∧(changedOrdinate (shearRatio d) (source q T u)).natDegree≤ J ∧
+   resultant F (source q T u) 1 s≠0∧(changedOrdinate (shearRatio d) (source q T u)).natDegree≤ J∧
    (∀ i,twOrdGE (localized (x i) (y i) (decode (width q T) u)-
-    localized (x i) (y i) fc*multiplier (decode (localWidth q (T-H)) (v i))) (primaryOrder i)) ∧
+    localized (x i) (y i) fc*multiplier (decode (localWidth q (T-H)) (v i))) (primaryOrder i))∧
    (∀ r:R,∀ l< regularDepth r,∀ j,2*primaryOrder (reg r)+3*s≤2*l+j → j≤ J+4*s →
-    ((B6402RegularSystem.phi F (x (reg r)) (y (reg r)) u).coeff j).coeff (2*l)=0) ∧
+    ((B6402RegularSystem.phi F (x (reg r)) (y (reg r)) u).coeff j).coeff (2*l)=0)∧
    (∀ r:B,remainderConditions (localized (x (bad r)) (y (bad r)) fc) (a r) (L r) (exceptionalDepth r)
-    (localSource (x (bad r)) (y (bad r)) u)) :=
+    (localSource (x (bad r)) (y (bad r)) u)):=
  interpolate_with_regular_depths49 hw hs hH hJB x y hy orders primaryOrder reg bad regularDepth
   (fun r => primaryOrder (reg r)) exceptionalDepth fc F heq height hirr slope inv hirrK d dn dp
   cap fdeg ord exactOrd a L db hd hLne ha hL bad0 surplus
@@ -527,12 +527,12 @@ theorem interpolate_cleared49 {w W WF s q T H J JB:ℕ}
    Fintype.card (GradedSlots w W s q T J d.natDegree (seedDegree d))+
     (∑ i,Fintype.card (Seeds (m i-k i) (s-1) q (T-H)))+
     Fintype.card (ExceptionalColumns49 E s JB T H be db)):
-  ∃ (Q':BiPoly (Polynomial K)) (excluded:Finset K),Q'≠0∧Q'.natDegree≤ J+4*s ∧
-   excluded.card≤ Fintype.card R*H ∧
-   (∀ j a,((Q'.coeff j).coeff a).natDegree≤ T+s*H) ∧
-   weightedSupportDegree Q' w+2*depth*regularSites.card≤ W+s*(WF-(w-1)) ∧
+  ∃ (Q':BiPoly (Polynomial K)) (excluded:Finset K),Q'≠0∧Q'.natDegree≤ J+4*s∧
+   excluded.card≤ Fintype.card R*H∧
+   (∀ j a,((Q'.coeff j).coeff a).natDegree≤ T+s*H)∧
+   weightedSupportDegree Q' w+2*depth*regularSites.card≤ W+s*(WF-(w-1))∧
    (∀ i,resultantOrder (m i) (k i) s≤
-    lineOrd Q' (x i) (y i)+(if i∈regularSites then 2*depth else 0)) ∧
+    lineOrd Q' (x i) (y i)+(if i∈regularSites then 2*depth else 0))∧
    ∀ z∉excluded,∀ (P:K[X]) (fits:Finset I),P.natDegree≤ w→evalContact (evalZContact F z) P=0 →
     (∀ i,i∈fits↔P.eval (x i)=(y i).eval z) →
     W<(∑ i,if i∈fits then 2*m i else 2*b i) →

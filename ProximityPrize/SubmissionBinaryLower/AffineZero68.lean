@@ -8,7 +8,7 @@ open B6407NativePlace
 set_option maxHeartbeats 2000000
 variable {k r e w a H G c b v i p T u z L xT:ℤ}
 theorem zero66 (h:Frame53 k r e w a H 0 c b v i p T u z L xT):
- 2≤T ∨ k≤a-2*w ∨ e≤0 ∨ a≤2*r:=by
+ 2≤T∨k≤a-2*w∨e≤0∨a≤2*r:=by
  rcases h.fix with t|⟨t,_,_⟩
  ·right
   by_cases sz:k≤a-2*w
@@ -20,12 +20,12 @@ theorem zero66 (h:Frame53 k r e w a H 0 c b v i p T u z L xT):
   omega
  exact .inl t
 theorem zeros60 (h:Frame53 k r e w a H 0 c b v i p T u z L xT):
- (2≤T∧5*(8*k-4*w+a+e)-18*T+10*u≤p) ∨
- (T≤0∧k≤a-2*w) ∨
- (T≤0∧a-2*w+1≤k∧r+2*w≤2*a∧5*(8*k-4*w+a+e)-42*i-16-15*a-20*(3+v-2*i)≤2*p) ∨
- (T≤0∧a-2*w+1≤k∧r+2*w≤2*a∧5*(8*k-4*w+a+e)-42*i-16-15*a-20*(a+3-4*w)≤2*p) ∨
- (T≤0∧a-2*w+1≤k∧r+2*w≤2*a∧5*(8*k-4*w+a+e)-42*i-16-15*a-20*(3*r-2*a+3)≤2*p) ∨
- (T≤0∧a-2*w+1≤k∧r+2*w≤2*a∧5*(8*k-4*w+a+e)-42*i-16-15*a-10*(7*a-12*w-4*r+3)≤2*p) ∨
+ (2≤T∧5*(8*k-4*w+a+e)-18*T+10*u≤p)∨
+ (T≤0∧k≤a-2*w)∨
+ (T≤0∧a-2*w+1≤k∧r+2*w≤2*a∧5*(8*k-4*w+a+e)-42*i-16-15*a-20*(3+v-2*i)≤2*p)∨
+ (T≤0∧a-2*w+1≤k∧r+2*w≤2*a∧5*(8*k-4*w+a+e)-42*i-16-15*a-20*(a+3-4*w)≤2*p)∨
+ (T≤0∧a-2*w+1≤k∧r+2*w≤2*a∧5*(8*k-4*w+a+e)-42*i-16-15*a-20*(3*r-2*a+3)≤2*p)∨
+ (T≤0∧a-2*w+1≤k∧r+2*w≤2*a∧5*(8*k-4*w+a+e)-42*i-16-15*a-10*(7*a-12*w-4*r+3)≤2*p)∨
  (T≤0∧a-2*w+1≤k∧r+2*w≤2*a∧5*(8*k-4*w+a+e)-42*i-16-15*a-20*(3*a-5*w-2*r+1)≤2*p):=by
  rcases h.fix with t|⟨t,_,g⟩
  ·right
@@ -39,13 +39,13 @@ theorem zeros60 (h:Frame53 k r e w a H 0 c b v i p T u z L xT):
   split_ifs at hc<;>omega
  exact .inl ⟨t,g⟩
 theorem mains60 (h:Frame53 k r e w a H G c b v i p T u z L xT) (q:High53 k r e w a H G b v i):
- (2≤T∧5*(8*k-4*w+a+e)-18*T+10*u≤p) ∨
+ (2≤T∧5*(8*k-4*w+a+e)-18*T+10*u≤p)∨
  (T≤0∧0≤2*r-w+e-a∧3*e+v-2*i≤2*r-w+1+e-a∧
-  5*(8*k-4*w+a+e)+15*e-42*i-31-15*a-20*(2*r-w+1+e-a)≤2*p) ∨
+  5*(8*k-4*w+a+e)+15*e-42*i-31-15*a-20*(2*r-w+1+e-a)≤2*p)∨
  (T≤0∧2≤3*e+v-2*i∧2*r-w+1+e-a≤3*e+v-2*i∧
-  5*(8*k-4*w+a+e)+15*e-42*i-31-15*a-20*(3*e+v-2*i)≤2*p) ∨
+  5*(8*k-4*w+a+e)+15*e-42*i-31-15*a-20*(3*e+v-2*i)≤2*p)∨
  (T≤0∧2*r-w+1+e-a≤0∧3*e+v-2*i≤1∧5*(8*k-4*w+a+e)+35*e-25-21*i≤p∧
-  5*(8*k-4*w+a+e)+15*e-42*i-31-15*a-20*(2*r-w+1+e-a)≤2*p) ∨
+  5*(8*k-4*w+a+e)+15*e-42*i-31-15*a-20*(2*r-w+1+e-a)≤2*p)∨
  (T≤0∧2*r-w+1+e-a≤0∧3*e+v-2*i≤1∧5*(8*k-4*w+a+e)+35*e-25-21*i≤p∧
   5*(8*k-4*w+a+e)+15*e-42*i-31-15*a-20*(3*e+v-2*i)≤2*p):=by
  rcases h.fix with t|⟨t,_,g⟩
@@ -56,7 +56,7 @@ theorem mains60 (h:Frame53 k r e w a H G c b v i p T u z L xT) (q:High53 k r e w
   split_ifs at l<;>omega
  exact .inl ⟨t,g⟩
 theorem better72 (h:Frame53 k r e w a H G c b v i p T u z L xT) (q:High53 k r e w a H G b v i):
- 2 ≤ T ∨ 1 ≤ i ∨ a ≤ 1 ∨ e = 0 ∨ a ≤ 2*r-w ∨ 80*k+5*w+40*a≤4*p+90*r+152:=by
+ 2 ≤ T∨1 ≤ i∨a ≤ 1∨e = 0∨a ≤ 2*r-w∨80*k+5*w+40*a≤4*p+90*r+152:=by
  rcases h.fix with t|⟨t,_,_⟩
  ·have hh:=(h.pay.litH (by have:=q.hi;have:=h.q.hH;omega) q.hw q.eq (le_antisymm t h.pay.pole.1)).2.2
   have he:=h.q.he
@@ -64,9 +64,9 @@ theorem better72 (h:Frame53 k r e w a H G c b v i p T u z L xT) (q:High53 k r e 
   omega
  exact .inl t
 theorem highCash64 (h:Frame53 k r e w a H G c b v i p T u z L xT) (q:High53 k r e w a H G b v i):
- (2≤T∧5*(8*k-4*w+a+e)-18*T+10*u≤p) ∨ (a≤1) ∨
+ (2≤T∧5*(8*k-4*w+a+e)-18*T+10*u≤p)∨(a≤1)∨
  (T≤0∧2≤a∧3*e+v-2*i≤2*r-w+1+e-a∧
-  5*(8*k-4*w+a+e)+15*e-42*i-21-15*a-20*(2*r-w+1+e-a)≤2*p) ∨
+  5*(8*k-4*w+a+e)+15*e-42*i-21-15*a-20*(2*r-w+1+e-a)≤2*p)∨
  (T≤0∧2≤a∧2*r-w+1+e-a≤3*e+v-2*i∧
   5*(8*k-4*w+a+e)+15*e-42*i-21-15*a-20*(3*e+v-2*i)≤2*p):=by
  rcases h.fix with t|⟨t,_,g⟩
@@ -80,9 +80,9 @@ theorem highCash64 (h:Frame53 k r e w a H G c b v i p T u z L xT) (q:High53 k r 
   split_ifs at l<;>omega
  exact .inl ⟨t,g⟩
 theorem high72 (h:Frame53 k r e w a H G c b v i p T u z L xT) (q:High53 k r e w a H G b v i):
- (2≤T∧5*(8*k-4*w+a+e)-18*T+10*u≤p) ∨ (a=1) ∨
+ (2≤T∧5*(8*k-4*w+a+e)-18*T+10*u≤p)∨(a=1)∨
  (T≤0∧3*e+v-2*i≤2*r-w+1+e-a∧
-  5*(8*k-4*w+a+e)+15*e-42*i-21-15*a-20*(2*r-w+1+e-a)≤2*p) ∨
+  5*(8*k-4*w+a+e)+15*e-42*i-21-15*a-20*(2*r-w+1+e-a)≤2*p)∨
  (T≤0∧2*r-w+1+e-a≤3*e+v-2*i∧
   5*(8*k-4*w+a+e)+15*e-42*i-21-15*a-20*(3*e+v-2*i)≤2*p):=by
  rcases h.fix with t|⟨t,_,g⟩
@@ -106,7 +106,7 @@ theorem neg {k r e w a H c b v i p T u z L xT:ℤ}
  have hv:=h.q.hv
  have ng:=q.neg (by omega)
  by_cases h1:v=1
- ·have :=(q.hv h1).2.2.2 (by omega)
+ ·have:=(q.hv h1).2.2.2 (by omega)
   omega
  omega
 end
@@ -260,31 +260,27 @@ theorem rF128y60p1 {P:ℤ} (hp:128≤P):Rules53 .f P ⟨6303629368,4733421882,-1
    linarith only[lev,K,A,B,M,D,uv,ue,J,cm,F,I,high.eq,high.w2,la,cg,y]
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 end UnitPriceSiteF128y60
-
 section UnitSiteMargin67
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39.Frame53
 open B6407NativePlace
 set_option maxHeartbeats 2000000
 variable {k r e w a H G c b v i p T u z L xT:ℤ}
-
 theorem cash67 (h:Frame53 k r e w a H G c b v i p T u z L xT):
- T≤0 ∨ (2≤T ∧ 5*(8*k-4*w+a+e)-4*T+10*u+48*i-28≤p):=by
+ T≤0∨(2≤T∧5*(8*k-4*w+a+e)-4*T+10*u+48*i-28≤p):=by
  rcases h.fix with t|⟨t,_,_⟩
  ·exact .inl t
  exact .inr ⟨t,h.pay.fixed67 (by omega)⟩
-
 private theorem share67 (q x y z r s t:ℤ)
  (d:0≤q+20*max x (max (min y z) (max r (max (s/6) (t/12))))):
- 0≤q+20*x ∨ (0≤q+20*y ∧ 0≤q+20*z) ∨ 0≤q+20*r ∨
- 0≤6*q+20*s ∨ 0≤12*q+20*t:=by omega
-
+ 0≤q+20*x∨(0≤q+20*y∧0≤q+20*z)∨0≤q+20*r∨
+ 0≤6*q+20*s∨0≤12*q+20*t:=by omega
 theorem zero67 (h:Frame53 k r e w a H 0 c b v i p T u z L xT):
- 2≤T ∨ k≤a-2*w ∨
- 0≤2*p-5*(8*k-4*w+a+e)-15*(1-e)+42*i+31+15*a+20*(3*(1-e)+v-2*i) ∨
- (0≤2*p-5*(8*k-4*w+a+e)-15*(1-e)+42*i+31+15*a+20*(a+3*(1-e)+e-4*w) ∧
-  0≤2*p-5*(8*k-4*w+a+e)-15*(1-e)+42*i+31+15*a+20*(2*(1-e)+r+1-2*w)) ∨
- 0≤2*p-5*(8*k-4*w+a+e)-15*(1-e)+42*i+31+15*a+20*(3*r-2*a+2*(1-e)-e+1) ∨
- 0≤6*(2*p-5*(8*k-4*w+a+e)-15*(1-e)+42*i+31+15*a)+20*(-a-12*w+8*r+10*(1-e)-3*e+i+8) ∨
+ 2≤T∨k≤a-2*w∨
+ 0≤2*p-5*(8*k-4*w+a+e)-15*(1-e)+42*i+31+15*a+20*(3*(1-e)+v-2*i)∨
+ (0≤2*p-5*(8*k-4*w+a+e)-15*(1-e)+42*i+31+15*a+20*(a+3*(1-e)+e-4*w)∧
+  0≤2*p-5*(8*k-4*w+a+e)-15*(1-e)+42*i+31+15*a+20*(2*(1-e)+r+1-2*w))∨
+ 0≤2*p-5*(8*k-4*w+a+e)-15*(1-e)+42*i+31+15*a+20*(3*r-2*a+2*(1-e)-e+1)∨
+ 0≤6*(2*p-5*(8*k-4*w+a+e)-15*(1-e)+42*i+31+15*a)+20*(-a-12*w+8*r+10*(1-e)-3*e+i+8)∨
  0≤12*(2*p-5*(8*k-4*w+a+e)-15*(1-e)+42*i+31+15*a)+20*(-4*a-20*w+16*r+19*(1-e)-7*e+16):=by
  rcases h.fix with t|⟨t,_,_⟩
  ·right
@@ -297,25 +293,22 @@ theorem zero67 (h:Frame53 k r e w a H 0 c b v i p T u z L xT):
  exact .inl t
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39.Frame53
 end UnitSiteMargin67
-
 section UnitAffineZero68
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39.Frame53
 open B6407NativePlace
 set_option maxHeartbeats 2000000
 variable {k r e w a H G c b v i p T u z L xT:ℤ}
-
 private theorem sharePlus68 (q x y z r s t:ℤ)
  (d:0≤q+20*max x (max (min y z) (max r (max (s/6) (t/12))))):
- 0≤q+20*x ∨ (0≤q+20*y ∧ 0≤q+20*z) ∨ 0≤q+20*r ∨
- 0≤6*q+20*s ∨ 0≤12*q+20*t:=by omega
-
+ 0≤q+20*x∨(0≤q+20*y∧0≤q+20*z)∨0≤q+20*r∨
+ 0≤6*q+20*s∨0≤12*q+20*t:=by omega
 theorem zero67plus (h:Frame53 k r e w a H 0 c b v i p T u z L xT):
- 2≤T ∨ k≤a-2*w ∨ a≤1 ∨
- 0≤2*p-5*(8*k-4*w+a+e)-15*(1-e)+42*i+21+15*a+20*(3*(1-e)+v-2*i) ∨
- (0≤2*p-5*(8*k-4*w+a+e)-15*(1-e)+42*i+21+15*a+20*(a+3*(1-e)+e-4*w) ∧
-  0≤2*p-5*(8*k-4*w+a+e)-15*(1-e)+42*i+21+15*a+20*(2*(1-e)+r+1-2*w)) ∨
- 0≤2*p-5*(8*k-4*w+a+e)-15*(1-e)+42*i+21+15*a+20*(3*r-2*a+2*(1-e)-e+1) ∨
- 0≤6*(2*p-5*(8*k-4*w+a+e)-15*(1-e)+42*i+21+15*a)+20*(-a-12*w+8*r+10*(1-e)-3*e+i+8) ∨
+ 2≤T∨k≤a-2*w∨a≤1∨
+ 0≤2*p-5*(8*k-4*w+a+e)-15*(1-e)+42*i+21+15*a+20*(3*(1-e)+v-2*i)∨
+ (0≤2*p-5*(8*k-4*w+a+e)-15*(1-e)+42*i+21+15*a+20*(a+3*(1-e)+e-4*w)∧
+  0≤2*p-5*(8*k-4*w+a+e)-15*(1-e)+42*i+21+15*a+20*(2*(1-e)+r+1-2*w))∨
+ 0≤2*p-5*(8*k-4*w+a+e)-15*(1-e)+42*i+21+15*a+20*(3*r-2*a+2*(1-e)-e+1)∨
+ 0≤6*(2*p-5*(8*k-4*w+a+e)-15*(1-e)+42*i+21+15*a)+20*(-a-12*w+8*r+10*(1-e)-3*e+i+8)∨
  0≤12*(2*p-5*(8*k-4*w+a+e)-15*(1-e)+42*i+21+15*a)+20*(-4*a-20*w+16*r+19*(1-e)-7*e+16):=by
  rcases h.fix with t|⟨t,_,_⟩
  ·right

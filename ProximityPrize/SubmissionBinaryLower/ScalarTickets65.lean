@@ -11,7 +11,6 @@ import ProximityPrize.SubmissionBinaryLower.LineE68
 import ProximityPrize.SubmissionBinaryLower.FourthABBill49
 import ProximityPrize.SubmissionBinaryLower.FourthCollision48
 import ProximityPrize.SubmissionBinaryLower.NoOverlap60
-
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthLinearJet47
 set_option linter.all false
 set_option Elab.async false
@@ -51,11 +50,11 @@ theorem ab_ledger49 (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
   (hu:j.h u.z=U*V) (ur:U∣p.r u.z^98000) (hc:IsCoprime (p.r u.z) V)
   (gap65:∀z∈W,B6401FactorBound.G_val g.WF g.k (Az z)<80501):
   let D:=(x.d u.z u.hz.mem).D
-  D.n0+D.n1+D.n3≤95486∧D.n0+Tloss47 D v.t≤10950 ∧
-  Window63 (N47.H D) D.n0 D.n1 D.n3 (3*((p.r u.z).natDegree+v.t.natDegree+excess v u.z)+2*(2001+D.n0+Tloss47 D v.t)) ∧
+  D.n0+D.n1+D.n3≤95486∧D.n0+Tloss47 D v.t≤10950∧
+  Window63 (N47.H D) D.n0 D.n1 D.n3 (3*((p.r u.z).natDegree+v.t.natDegree+excess v u.z)+2*(2001+D.n0+Tloss47 D v.t))∧
   (∀ l c:ℕ,l≤D.n0 → 92700≤D.n0+D.n1+D.n3 →
    Graph47.Ledger.shade49 D (p.r u.z) v.t U (excess v u.z)
-    (2001+l+Tloss47 D v.t) c 504) ∧
+    (2001+l+Tloss47 D v.t) c 504)∧
   AlphaTerminalLog6430.JoinedLedger68 D v.t (p.r u.z).natDegree U.natDegree (excess v u.z) (p.r u.z) U
    (fun l c=>c≤(p.r u.z).natDegree∧cohort53 W u.tag47 (fun y=>(Motion48.gap u y).natDegree) (Motion48.mass g Az) l c) false (Motion48.Pool71 u W (Motion48.mass g Az) (x.d u.z u.hz.mem).D.n0):=by
  obtain ⟨y,hy⟩:=Finset.card_pos.mp (by omega:0< W.card)
@@ -88,8 +87,6 @@ theorem ab_ledger49 (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
     exact le_min ((Motion48.mass_low (g:=g) (y:=y) Az).trans (B6407GateOrdinary.same_counts d cap).1.ge) (mass y hy)
   exact u.activate44 x hq ch lm (fun i hi=>all i (sub hi)) many
     (le.trans_le (min_le_left _ _)) limit cut wh hu ur hc pa s tp un du cp dsp (fun y h=>gap65 y (sub h))
- -- One family of residue classes is enough for every label left by
- -- the first test. The short branch only needs the original cohort.
  have packetProof (l limit ℓ:ℕ) (hc53:qual l limit) (le:ℓ=min d.D.n0 (l+9))
    (c bonus:ℕ) (blocked:researchShort71 s v.t (p.r u.z) U (excess v u.z) limit ℓ→False):
    seekPacket71 s v.t (p.r u.z) U (excess v u.z) c d.D.n0 bonus (Motion48.Pool71 u W (Motion48.mass g Az) (x.d u.z u.hz.mem).D.n0 c bonus):=by
@@ -206,10 +203,10 @@ theorem many_small60 {α:Type} (T:Finset α) (P:α→K→Prop) (n:ℕ)
  intro a ha i hi
  exact ok i hi a (fun h=>ha (Finset.mem_biUnion.mpr ⟨_,hi,h⟩))
 def wrong60 (x:Pin f w g P Az) (i:I) (a:K):Prop:=
- v.t.eval (BinaryIRSProfile.domain i)≠0 ∧
+ v.t.eval (BinaryIRSProfile.domain i)≠0∧
  ∃c:K,Fibre47.val (x.d u.z u.hz.mem).D i c∧u.atValue60 x i a c
 theorem trimZero60 (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B):
- ∃F:Finset K,F.card≤(x.d u.z u.hz.mem).D.n0*5 ∧
+ ∃F:Finset K,F.card≤(x.d u.z u.hz.mem).D.n0*5∧
   ∀a∉F,∀i∈(Finset.univ.filter fun i=>g.k i=0),¬u.wrong60 x i a:=by
  let d:=x.d u.z u.hz.mem
  unfold KerD45Data.n0
@@ -283,7 +280,7 @@ def shift68 (hq:q=1∨q=2) (box:Affine60.Box) (bw:box.w=1048575):
 theorem shift_works68 (hq:q=1∨q=2) (box:Affine60.Box) (bw:box.w=1048575) (ad:u.Admit B g a):
  let N:=u.shift68 hq box bw
  let G:=(Motion48.gap u a).map μ
- G∣N.cut (μ (a^q))∧IsCoprime G N.u∧IsCoprime G N.v ∧
+ G∣N.cut (μ (a^q))∧IsCoprime G N.u∧IsCoprime G N.v∧
  G∣N.v*((w.P a).map μ)-N.num (μ (a^q)):=by
  intro N G
  have da:Motion48.gap u a∣p.r a:=EuclideanDomain.gcd_dvd_left _ _
@@ -315,7 +312,7 @@ def shiftH74 (hq:q=1∨q=2) (box:Affine60.Box) (bw:box.w=1048575):
 theorem shift_worksH74 (hq:q=1∨q=2) (box:Affine60.Box) (bw:box.w=1048575) (ad:u.Admit B g a):
  let N:=u.shiftH74 hq box bw
  let G:=(Motion48.gap u a).map μ
- G∣N.cut (μ (a^q))∧IsCoprime G N.u∧IsCoprime G N.v ∧
+ G∣N.cut (μ (a^q))∧IsCoprime G N.u∧IsCoprime G N.v∧
  G∣N.v*((w.P a).map μ)-N.num (μ (a^q)):=by
  intro N G
  have da:Motion48.gap u a∣p.r a:=EuclideanDomain.gcd_dvd_left _ _
@@ -375,7 +372,7 @@ theorem tag_factor60 {j:K} (ha:a∈u.V) (hi:i∈u.V)
  rw[z,hr]
  ring
 theorem actual_degree60 (e:u.Express60 A R a i):
- (Motion48.gap u a).natDegree≤(p.r u.z).natDegree ∧
+ (Motion48.gap u a).natDegree≤(p.r u.z).natDegree∧
  (p.r u.z).natDegree≤(Motion48.gap u a).natDegree+(R i).natDegree:=by
  obtain ⟨ha,d,na,ra⟩:=e
  have n:=(u.good _ ha).rn
@@ -553,7 +550,7 @@ theorem shape60 (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
  (hu:j.h u.z=U*V) (ur:U∣p.r u.z^98000) (hc:IsCoprime (p.r u.z) V)
  (pay:Account60 (x.d u.z u.hz.mem).D (p.r u.z) v.t U (excess v u.z)):
  ∃E⊆W,W.card≤E.card+2723260725∧∃(H:Finset K) (A R:K→ K[X]) (G:K[X]) (ρ:K→ K),
- Graph47 (x.d u.z u.hz.mem).D H A R (p.r u.z) v.t U G (excess v u.z) (2001+2097152) ∧
+ Graph47 (x.d u.z u.hz.mem).D H A R (p.r u.z) v.t U G (excess v u.z) (2001+2097152)∧
  ∀a∈E,ρ a∈H∧u.Express60 A R a (ρ a):=by
  have pick (t:RatK) (h:t∈W.image u.tag47):∃y∈W,u.tag47 y=t:=Finset.mem_image.mp h
  choose! rep sr er using pick
@@ -1269,7 +1266,7 @@ theorem direct60 (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
  obtain ⟨M,ground⟩:=Graph47.ground (D:=d.D) (U:=H) (P:=A) (S:=R)
   (r:=p.r u.z) (t:=v.t) (u:=U) (g:=G)
  obtain ⟨a,h⟩:=Finset.card_pos.mp (show 0<T.card by omega)
- have ready:(b.active60 M).card≤200000000 ∧ ∀E:Finset K,E⊆T →
+ have ready:(b.active60 M).card≤200000000∧∀E:Finset K,E⊆T →
     (∀a∈E,∀o∈b.active60 M,zmap o (p.r a)≠0) →
     (∀a∈E,∀i∈zeros60 g,¬u.wrong60 x i a) → 1000000000≤E.card →
     FamilyPayment u₀ u₁ q E P Az (4282000000000000000*q):=by
@@ -1348,8 +1345,8 @@ theorem pickG48 (price:LayerPrice48) (finance:LinearJet.Pencil.Funding48)
   (gap52:∀z∈W,B6401FactorBound.G_val g.WF g.k (Az z)<80501)
   (all:∀y∈W,u.Admit B g y) (sz:6≤ W.card) (side:SideG x p B)
   (pa:Span47.Param47 S 84 f.a) (bad:∀z∈S,B6407HybridP64.BadOn6407 u₀ u₁ (Az z)):
-  ∃E⊆W,FamilyPayment u₀ u₁ q E P Az (4282000000000000000*q) ∧
-   ∃A⊆W\E,W.card≤ A.card+E.card+1335000000000000000 ∧
+  ∃E⊆W,FamilyPayment u₀ u₁ q E P Az (4282000000000000000*q)∧
+   ∃A⊆W\E,W.card≤ A.card+E.card+1335000000000000000∧
     (A.image u.tag47).card≤90000010000:=by
  obtain ⟨U,V,hu,ur0,hc⟩:=separate (p.r u.z) (j.h u.z) (j.hn u.z u.hz.mem) _ u.hz.hw
  obtain ⟨y,hy⟩:=Finset.card_pos.mp (by omega:0< W.card)
@@ -1402,14 +1399,14 @@ theorem pickG48 (price:LayerPrice48) (finance:LinearJet.Pencil.Funding48)
     510 (by decide) (by
      have small:=t.1.weighted52.2.1
      have few:=t.1.weighted52.2.2.1
-     dsimp only; clear * - small few;omega)
+     dsimp only;clear * - small few;omega)
     (fun _ h=>fee _ (sub h))).trans (by decide)
   omega
  obtain ⟨A,sa,sn,im⟩:=collisionAffine48 price x hq u ch M aw bad (fun y h=>gap52 y (sm h)) first
  exact ⟨E,subE.trans Finset.sdiff_subset,pay,A,sa.trans subM,by omega,im⟩
 private theorem splitCohort53 {α β:Type} [DecidableEq α] [DecidableEq β]
   (W:Finset α) (tag:α→β) (gap mass:α→ℕ) (bound:∀y∈W,mass y≤10950):
-  ∃U⊆W,(∀y∈U,cohort53 W tag gap mass (mass y) (gap y)) ∧
+  ∃U⊆W,(∀y∈U,cohort53 W tag gap mass (mass y) (gap y))∧
      ((W\U).image tag).card≤100000000000000:=by
  let U:=W.filter fun y=>cohort53 W tag gap mass (mass y) (gap y)
  refine ⟨U,Finset.filter_subset _ _,fun _ h=>(Finset.mem_filter.mp h).2,?_⟩
@@ -1456,7 +1453,7 @@ private theorem joinByGap52 {α β:Type} [DecidableEq α] [DecidableEq β]
   (size:U.card≤M.card+E.card+200000000000)
   (small:((W\U).image tag).card≤100000000000000)
   (first:∀A⊆M,Set.InjOn tag A→A.card≤187100000000000000):
-  ∃joined⊆W\E,W.card≤joined.card+E.card+200000000000 ∧
+  ∃joined⊆W\E,W.card≤joined.card+E.card+200000000000∧
    ∀A⊆joined,Set.InjOn tag A→A.card≤187200000000000000:=by
  refine ⟨M∪(W\U),?_,?_,addSmallTags52 small first⟩
  ·intro y hy
@@ -1475,8 +1472,8 @@ theorem pickA48 (price:LayerPrice48)
   (gap52:∀z∈W,B6401FactorBound.G_val g.WF g.k (Az z)<80501)
   (all:∀y∈W,u.Admit B g y) (sz:6≤ W.card) (side:AbSide47 x p B)
   (pa:Span47.Param47 S 84 f.a) (bad:∀z∈S,B6407HybridP64.BadOn6407 u₀ u₁ (Az z)):
-  ∃E⊆W,FamilyPayment u₀ u₁ q E P Az (4282000000000000000*q) ∧
-   ∃A⊆W\E,W.card≤ A.card+E.card+1335000000000000000 ∧
+  ∃E⊆W,FamilyPayment u₀ u₁ q E P Az (4282000000000000000*q)∧
+   ∃A⊆W\E,W.card≤ A.card+E.card+1335000000000000000∧
     (A.image u.tag47).card≤90000010000:=by
  by_cases many:90000010000<(W.image u.tag47).card
  case neg=>
@@ -1516,7 +1513,6 @@ end
 end Family47
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end UnitFourthPrSelect48
-
 section UnitGroupOfFourthPrMain47
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
@@ -1543,7 +1539,7 @@ theorem move_core_cap48 [ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog64
   (low:D.n0+D.n1≤19000)
   (short39:1000*((D.W_F:ℤ)-5242874)+1300*(2*(D.n0:ℤ)+(D.n1:ℤ))≤315865000+1197*(D.n3:ℤ))
   (tight42:1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))≤319150000+1145*(D.n3:ℤ))
-  (fitCase:(FitsBare69 (terminalCoordinates A B r) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ) ∧ (((Fits60 (terminalCoordinates A B r) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ) ∨ T60.FastRoute73 A B r) ∧ ¬T60.Bypass69 A B r) ∨ T60.Bypass69 A B r)))
+  (fitCase:(FitsBare69 (terminalCoordinates A B r) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ)∧(((Fits60 (terminalCoordinates A B r) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ)∨T60.FastRoute73 A B r)∧¬T60.Bypass69 A B r)∨T60.Bypass69 A B r)))
   (extra65:StableGuard63 (terminalCoordinates A B r) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ))
   (bad:¬CrossObjective6430 D) (zero:A.secondPhi B=0) (moved:∀data:A.TerminalData B r,TSupport51 data cut (T₀^2*U) T₀)
   (degree:U.natDegree≤cut.natDegree)
@@ -1569,7 +1565,7 @@ theorem move_core_cap48 [ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog64
    apply (Int.cast_le (R:=ℚ)).mp
    push_cast at h₁ ⊢
    linarith only[h₁]
-  ·right; left
+  ·right;left
    apply (Int.cast_le (R:=ℚ)).mp
    push_cast at h₂ ⊢
    linarith only[h₂]
@@ -1580,7 +1576,7 @@ theorem move_core_cap48 [ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog64
    linarith only[h₃]
  obtain ⟨fit65,path69⟩:=fitCase
  have cheap:evenObjective47 (terminalCoordinates A B r)
-   ((denominator (D.gj 2)).natDegree:ℚ)<290683 :=
+   ((denominator (D.gj 2)).natDegree:ℚ)<290683:=
   lt_of_not_ge (fun g => no (Or.inr (Or.inr g)))
  obtain ⟨data⟩:=A.native_terminal_data B input.p0 input.bn r input.p2 input.q2 input.r2
   input.Tn zero input.norm input.width
@@ -1858,8 +1854,8 @@ theorem close_side48 (price:Equiv.LayerPrice48) (finance:LinearJet.Pencil.Fundin
   (bad:∀z∈W,B6407HybridP64.BadOn6407 u₀ u₁ (Az z))
   (stable49:∃nn:ℕ,∀ z∈W,∀ d:NativeAt g z (P z) (Az z),
    (B6407ScaledShearPullback.denominator (d.D.gj 2)).natDegree=nn)
-  (side:((∀z∈W,Labels47 g P Az (@GTame47) z) ∧
-    rate=1700000000000000000∧cap=5929000000000000000) ∨
+  (side:((∀z∈W,Labels47 g P Az (@GTame47) z)∧
+    rate=1700000000000000000∧cap=5929000000000000000)∨
    ((∀z∈W,Labels47 g P Az (@AbInput47) z)∧rate=280000000000000000∧cap=5929000000000000000)):
   FamilyPayment u₀ u₁ q W P Az (cap*q):=by
  obtain ⟨A,card,clean⟩:=N47.clean47 g win.lower win.weightCap
@@ -1869,7 +1865,7 @@ theorem close_side48 (price:Equiv.LayerPrice48) (finance:LinearJet.Pencil.Fundin
   have:=Finset.le_card_sdiff A W
   unfold T
   omega
- have lab:((∀z∈T,Labels47 g P Az (@GTame47) z)∧rate=1700000000000000000) ∨
+ have lab:((∀z∈T,Labels47 g P Az (@GTame47) z)∧rate=1700000000000000000)∨
    ((∀z∈T,Labels47 g P Az (@AbInput47) z)∧rate=280000000000000000):=
   side.imp (fun a=>⟨fun z h=>a.1 z (t h),a.2.1⟩) (fun a=>⟨fun z h=>a.1 z (t h),a.2.1⟩)
  obtain ⟨f,hard,wide,l,w,x,al⟩:=pinnedRate47 hq win (Finset.card_pos.mp (by omega:0< T.card))
@@ -1951,17 +1947,10 @@ end Family47
 end
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end UnitGroupOfFourthPrMain47
-
 section UnitScalarTickets65
 section EarlierProof
-/- In the scalar projection an increase of H adds to the diagonal and
-   reduces the rate at the same time. First test the low rate directly.
-   On failure, eliminate H from the rate inequality and recover a smaller
-   diagonal. The coordinates of order zero and three cost less than those
-   of order one in this elimination. We bound all three by the latter. -/
 /- Retain the off-diagonal correction in units of 1/10000 through the
    application of Sphere51.scale. Only the rate itself is integral. -/
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
 open Polynomial B6401ContactKerD B6401KerDOrders B6407Table4Common B6401Params
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
@@ -1985,11 +1974,11 @@ variable (a:Graph47 D U P S r t u g ix loss)
 variable {M:Finset L}
 namespace Ledger
 variable {C:Finset I} (b:Ledger U D P S r t u g ix C) (w:Ground M U D P S r t u g)
-def quote66 (D:KerD45Data) (span:ℕ) (s:ℤ) (B:ℕ):Prop :=
- ∃ (N:ℕ),(targets D).card≤N ∧
- ∃ (l m e:ℤ) (h k p:ℝ),m≤765000∧s≤516∧2*l+(bad D:ℤ)≤871000 ∧
-  (H D:ℤ)+4*((D.n0:ℤ)+D.n1)+span+s≤ m+2*1479061+1048575 ∧
-  s*10000≤e+7*(bad D:ℤ) ∧
+def quote66 (D:KerD45Data) (span:ℕ) (s:ℤ) (B:ℕ):Prop:=
+ ∃ (N:ℕ),(targets D).card≤N∧
+ ∃ (l m e:ℤ) (h k p:ℝ),m≤765000∧s≤516∧2*l+(bad D:ℤ)≤871000∧
+  (H D:ℤ)+4*((D.n0:ℤ)+D.n1)+span+s≤ m+2*1479061+1048575∧
+  s*10000≤e+7*(bad D:ℤ)∧
   Sphere51.level B l ((e:ℝ)/10000) m h k p N
 include a b w
 theorem mass66 (ct:ChartNative47 D) (s:ℤ) (B:ℕ)
@@ -2015,7 +2004,7 @@ theorem mass66 (ct:ChartNative47 D) (s:ℤ) (B:ℕ)
  have hi:W.card≤7651:=by
   apply Quintic47.high W (b.sites M) b.row
   ·intro i hi
-   exact le_trans (up i (Finset.mem_filter.mp hi).1) (by clear * - ml; omega)
+   exact le_trans (up i (Finset.mem_filter.mp hi).1) (by clear * - ml;omega)
   intro i hi j hj ne
   obtain ⟨im,ip⟩:=Finset.mem_filter.mp hi
   obtain ⟨jm,jp⟩:=Finset.mem_filter.mp hj
@@ -2027,37 +2016,32 @@ theorem mass66 (ct:ChartNative47 D) (s:ℤ) (B:ℕ)
    rw[show (e:ℝ)*1000000/10000000000=(e:ℝ)/10000 by ring]
    simpa only[mul_div_cancel_right₀ _ (by norm_num:(10000000000:ℝ)≠0)] using lv
   ·intro i hi
-   exact le_trans (by clear * - dl; omega) (b.diag i (Finset.mem_filter.mp hi).1 (Finset.mem_filter.mp hi).2)
+   exact le_trans (by clear * - dl;omega) (b.diag i (Finset.mem_filter.mp hi).1 (Finset.mem_filter.mp hi).2)
   ·exact fun i hi=>up i (Finset.mem_filter.mp hi).1
   intro i hi j hj ne
-  exact le_trans (edge i (Finset.mem_filter.mp hi).1 j (Finset.mem_filter.mp hj).1 ne).1 (by clear * - el; omega)
+  exact le_trans (edge i (Finset.mem_filter.mp hi).1 j (Finset.mem_filter.mp hj).1 ne).1 (by clear * - el;omega)
  omega
 end Ledger
 end
 end Graph47
 end
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
-
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
 open Polynomial B6407Table4Common N47 B6407NativePlace B6407NativePlace.Fourth47
 open B6407NativePlace.Fourth47.Family47
 open scoped Classical
 set_option maxHeartbeats 5000000
 set_option maxRecDepth 8000
-
-private def band65 (cheap : Bool) (z s m : ℤ) : Prop :=
- if cheap then s = 340 ∧ m = 765000
- else ((if z≤7707 then 440000 else 430000):ℤ)-z ≤ 1000*s ∧
-      555629628000000 + 2987000000*z < 1100000000*(m-s+1)
-
-private def chain65 (cheap : Bool) (lo : ℤ) : Prop :=
- ∀ z : ℤ, lo ≤ z → z ≤ 95486 →
- ∃ (N : ℕ), 2097152 ≤ (N:ℤ)+z ∧ ∃ (s d m e : ℤ) (x y p : ℝ),
-   m ≤ 765000 ∧ s ≤ 516 ∧ 2*d+z ≤ 871000 ∧
-   10000*s ≤ e+7*z ∧ band65 cheap z s m ∧
+private def band65 (cheap : Bool) (z s m : ℤ) : Prop:=
+ if cheap then s = 340∧m = 765000
+ else ((if z≤7707 then 440000 else 430000):ℤ)-z ≤ 1000*s∧
+      555629628000000+2987000000*z < 1100000000*(m-s+1)
+private def chain65 (cheap : Bool) (lo : ℤ) : Prop:=
+ ∀ z : ℤ,lo ≤ z → z ≤ 95486 →
+ ∃ (N : ℕ),2097152 ≤ (N:ℤ)+z∧∃ (s d m e : ℤ) (x y p : ℝ),
+   m ≤ 765000∧s ≤ 516∧2*d+z ≤ 871000∧
+   10000*s ≤ e+7*z∧band65 cheap z s m∧
    Sphere51.level 7999999999992349 d ((e:ℝ)/10000) m x y p N
-
 open Sphere51 (level cap c1 c2 c3 c4)
 private def ScalarCheck66 (N:ℕ) (d m e a b p:ℤ):Prop:=
  0<d∧0≤e∧0 ≤ m∧0≤a∧0 ≤ b∧(N+2:ℤ)*p≤3*d^2∧
@@ -2093,15 +2077,15 @@ private theorem scalarCheck66 (N:ℕ) (d m e a b p:ℤ) (h:ScalarCheck66 N d m e
   push_cast at hc
   norm_num
   linarith only[hc]
-private def check65 (cheap : Bool) (N : ℕ) (lo hi s d m e x y p : ℤ) : Prop :=
- 2097152≤(N:ℤ)+lo ∧ m≤765000 ∧ s≤516 ∧ 2*d+hi≤871000 ∧
- 10000*s≤e+7*lo ∧
- (if cheap then s=340 ∧ m=765000 else
-   ((if lo≤7707 then 440000 else 430000):ℤ)-lo≤1000*s ∧ 555629628000000+2987000000*hi<1100000000*(m-s+1)) ∧
+private def check65 (cheap : Bool) (N : ℕ) (lo hi s d m e x y p : ℤ) : Prop:=
+ 2097152≤(N:ℤ)+lo∧m≤765000∧s≤516∧2*d+hi≤871000∧
+ 10000*s≤e+7*lo∧
+ (if cheap then s=340∧m=765000 else
+   ((if lo≤7707 then 440000 else 430000):ℤ)-lo≤1000*s∧555629628000000+2987000000*hi<1100000000*(m-s+1))∧
  ScalarCheck66 N d m e x y p
 private theorem step65 {cheap : Bool} {lo : ℤ} (N : ℕ) (hi s d m e x y p : ℤ)
   (v : check65 cheap N lo hi s d m e x y p)
-  (t : chain65 cheap (hi+1)) : chain65 cheap lo := by
+  (t : chain65 cheap (hi+1)) : chain65 cheap lo:=by
  intro z hz zu
  by_cases h:z≤hi
  case neg => exact t z (by omega) zu
@@ -2109,11 +2093,10 @@ private theorem step65 {cheap : Bool} {lo : ℤ} (N : ℕ) (hi s d m e x y p : �
  refine ⟨N,by omega,s,d,m,e,x,y,p,u1,u2,by omega,by omega,?_,scalarCheck66 N d m e x y p lv⟩
  · unfold band65
    split_ifs at bd ⊢ <;> omega
-private theorem end65 {cheap : Bool} : chain65 cheap 95487 := by
+private theorem end65 {cheap : Bool} : chain65 cheap 95487:=by
  intro z a b
  omega
-
-private theorem lowChain65 : chain65 true 0 := by
+private theorem lowChain65 : chain65 true 0:=by
  refine step65 2097152 2588 340 434206 765000 3400000 2372 537287 269701 (by unfold check65 ScalarCheck66;decide +kernel) ?_
  refine step65 2094563 6158 340 432421 765000 3381877 2399 544002 267818 (by unfold check65 ScalarCheck66;decide +kernel) ?_
  refine step65 2090993 11106 340 429947 765000 3356887 2438 553653 265215 (by unfold check65 ScalarCheck66;decide +kernel) ?_
@@ -2124,8 +2107,7 @@ private theorem lowChain65 : chain65 true 0 := by
  refine step65 2035389 91990 340 389505 765000 2967659 3257 743516 223614 (by unfold check65 ScalarCheck66;decide +kernel) ?_
  refine step65 2005161 95486 340 387757 765000 2756063 40196 10861145 224952 (by unfold check65 ScalarCheck66;decide +kernel) ?_
  exact end65
-
-private theorem highChain65 : chain65 false 0 := by
+private theorem highChain65 : chain65 false 0:=by
  refine step65 2097152 6545 440 432227 523330 4400000 750 62763 267248 (by unfold check65 ScalarCheck66;decide +kernel) ?_
  refine step65 2090606 11672 434 429664 537246 4294178 789 73944 264915 (by unfold check65 ScalarCheck66;decide +kernel) ?_
  refine step65 2085479 20110 419 425445 560144 4108289 869 96794 260376 (by unfold check65 ScalarCheck66;decide +kernel) ?_
@@ -2141,70 +2123,63 @@ private theorem highChain65 : chain65 false 0 := by
  refine step65 2026510 81190 360 394905 725945 3105506 2446 529168 230864 (by unfold check65 ScalarCheck66;decide +kernel) ?_
  refine step65 2015961 95486 349 387757 764754 2921663 4024 952641 223747 (by unfold check65 ScalarCheck66;decide +kernel) ?_
  exact end65
-
 private theorem failedRate65 {D : KerD45Data} {loss : ℕ}
     (hl : loss ≤ 2001)
     (failed : ¬Graph47.Ledger.rate D 1 1 1 0 loss 340 0) :
     1100000000*((H D:ℤ)+4*((D.n0:ℤ)+D.n1)+↑(2*loss)-4006697) <
-    555629628000000 + 2987000000*((D.n0:ℤ)+D.n1+D.n3) := by
- have hx : HeightSlack47 D 0=0 := by unfold HeightSlack47; omega
+    555629628000000+2987000000*((D.n0:ℤ)+D.n1+D.n3):=by
+ have hx : HeightSlack47 D 0=0:=by unfold HeightSlack47;omega
  unfold Graph47.Ledger.rate at failed
  simp only [hx,natDegree_one] at failed
- have hlow := D.hWF_lo
+ have hlow:=D.hWF_lo
  norm_num [B6401Params.wY] at hlow
  unfold N47.H
  omega
-
 private theorem jointBranch65 {D : KerD45Data} {loss : ℕ}
     (ex : D.n0+D.n1+D.n3 ≤ 95486) (cheap : Bool)
-    (rate : ∀ s m : ℤ, band65 cheap ((D.n0:ℤ)+D.n1+D.n3) s m →
-     (H D:ℤ)+4*((D.n0:ℤ)+D.n1)+↑(2*loss)+s ≤ m+2*1479061+1048575 ∧
+    (rate : ∀ s m : ℤ,band65 cheap ((D.n0:ℤ)+D.n1+D.n3) s m →
+     (H D:ℤ)+4*((D.n0:ℤ)+D.n1)+↑(2*loss)+s ≤ m+2*1479061+1048575∧
      Graph47.Ledger.rate D 1 1 1 0 loss s 0) :
-    ∃ s : ℤ, Graph47.Ledger.quote66 D (2*loss) s 7999999999992349 ∧
-      Graph47.Ledger.rate D 1 1 1 0 loss s 0 := by
- have chain : chain65 cheap 0 := by
+    ∃ s : ℤ,Graph47.Ledger.quote66 D (2*loss) s 7999999999992349∧
+      Graph47.Ledger.rate D 1 1 1 0 loss s 0:=by
+ have chain : chain65 cheap 0:=by
    cases cheap
    · exact highChain65
    · exact lowChain65
- obtain ⟨N,hN,s,d,m,e,x,y,p,u1,u2,u3,u4,bd,lv⟩ :=
+ obtain ⟨N,hN,s,d,m,e,x,y,p,u1,u2,u3,u4,bd,lv⟩:=
    chain ((D.n0:ℤ)+D.n1+D.n3) (by positivity) (by omega)
- have bound : (targets D).card ≤ N := by
-   have u : (targets D).card ≤ (regular D).card := Finset.card_image_le
-   have v := sumsR D
+ have bound : (targets D).card ≤ N:=by
+   have u : (targets D).card ≤ (regular D).card:=Finset.card_image_le
+   have v:=sumsR D
    clear * - hN u v
    omega
- obtain ⟨size,ok⟩ := rate s m bd
+ obtain ⟨size,ok⟩:=rate s m bd
  unfold Graph47.Ledger.quote66 Graph47.Ledger.bad
  refine ⟨s,⟨N,bound,d,m,e,x,y,p,u1,u2,?_,size,?_,lv⟩,ok⟩
- · clear * - u3; omega
- · clear * - u4; omega
-
-/-- The rate implication is needed only when the direct test at 340 fails. -/
+ · clear * - u3;omega
+ · clear * - u4;omega
 theorem jointQuote65 {D : KerD45Data} {loss : ℕ}
     (hl : loss ≤ 2001) (ex : D.n0+D.n1+D.n3 ≤ 95486)
-    (diag : H D + 4*(D.n0+D.n1) ≤ 4766873)
-    (pay : ∀ s : ℤ, ((if ((D.n0:ℤ)+D.n1+D.n3)≤7707 then 440000 else 430000):ℤ)-((D.n0:ℤ)+D.n1+D.n3) ≤ 1000*s →
+    (diag : H D+4*(D.n0+D.n1) ≤ 4766873)
+    (pay : ∀ s : ℤ,((if ((D.n0:ℤ)+D.n1+D.n3)≤7707 then 440000 else 430000):ℤ)-((D.n0:ℤ)+D.n1+D.n3) ≤ 1000*s →
      Graph47.Ledger.rate D 1 1 1 0 loss s 0) :
-    ∃ s : ℤ, Graph47.Ledger.quote66 D (2*loss) s 7999999999992349 ∧
-      Graph47.Ledger.rate D 1 1 1 0 loss s 0 := by
+    ∃ s : ℤ,Graph47.Ledger.quote66 D (2*loss) s 7999999999992349∧
+      Graph47.Ledger.rate D 1 1 1 0 loss s 0:=by
  by_cases ok : Graph47.Ledger.rate D 1 1 1 0 loss 340 0
  · apply jointBranch65 ex true
    intro s m bd
-   change s=340 ∧ m=765000 at bd
-   obtain ⟨rfl,rfl⟩ := bd
-   exact ⟨by clear * - diag hl; omega,ok⟩
+   change s=340∧m=765000 at bd
+   obtain ⟨rfl,rfl⟩:=bd
+   exact ⟨by clear * - diag hl;omega,ok⟩
  apply jointBranch65 ex false
  intro s m bd
  simp only [band65,Bool.false_eq_true,ite_false] at bd
  refine ⟨?_,pay s bd.1⟩
- have upper := failedRate65 hl ok
+ have upper:=failedRate65 hl ok
  clear * - upper bd
  omega
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
 end EarlierProof
-
-/- Specialize the projection to no erased coordinates. In this case
-   the diagonal and the fee can be priced together by jointQuote65. -/
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
 open Polynomial B6401ContactKerD B6401KerDOrders B6407Table4Common B6401Params
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
@@ -2232,7 +2207,6 @@ private theorem scalarLayer65 (gprice:UnitPriceG60) {D:KerD45Data} (ct:ChartNati
   U.card≤8000000000000000:=by
  exact layered51 gprice ct cap rt U P inj deg graph l C loC fits signal sm _
    (unitBuy0x8 (by omega) (by omega) (by omega))
-
 open B6401FactorBound (G_val)
 open B6407NativePlace in
 def ScalarLaw65:Prop:=
@@ -2263,8 +2237,8 @@ theorem scalar65 (gprice:UnitPriceG60):ScalarLaw65:=by
  obtain ⟨d,s,ds,side⟩:=live z hz
  have ct:=N47.chart47 d (c z cz)
  have each (y:K) (hy:y∈U):
-   (P y).natDegree≤1048575 ∧
-   (d.D.f0.eval (P y)=d.D.f1.eval (P y)*(P y).derivative∧d.D.f1.eval (P y)≠0) ∧
+   (P y).natDegree≤1048575∧
+   (d.D.f0.eval (P y)=d.D.f1.eval (P y)*(P y).derivative∧d.D.f1.eval (P y)≠0)∧
    1479061≤((fitsProjective47 d.D (P y) 1 1)\(∅:Finset I)).card+2001:=by
   obtain ⟨e,_,_⟩:=live y hy
   rw[←e.message]
@@ -2318,7 +2292,7 @@ theorem scalar65 (gprice:UnitPriceG60):ScalarLaw65:=by
   (fun y h=>(each y (sub h)).2.1) 0 ∅ (by simp) (fun y h=>(each y (sub h)).2.2)
   sig63 (by simp) (by simp) rfl
  exact ((Finset.card_le_card sur).trans Finset.card_image_le).trans_lt (bnd.trans_lt (by decide))
-theorem scalarLawBound65 [ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430.ExpenseProof69] [ProximityPrize.SubmissionBinaryLower.T60.MoveProof69] : ScalarLaw65 :=
+theorem scalarLawBound65 [ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430.ExpenseProof69] [ProximityPrize.SubmissionBinaryLower.T60.MoveProof69] : ScalarLaw65:=
  scalar65 B6407NativePlace.Fourth47.Family47.LinearJet.Pencil.priceG60
 end
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47

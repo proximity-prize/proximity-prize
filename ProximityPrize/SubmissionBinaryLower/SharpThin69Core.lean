@@ -60,7 +60,6 @@ theorem thin_le65 {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q):thinTwos46 f �
  intro i hi
  obtain ⟨k,ex,_⟩:=mem_thinTwos46.mp hi
  exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,k,ex⟩
-
 theorem thinTotalSum (w₀ n:ℕ):
    (∑ j∈Finset.range n,(((w₀:ℤ)+2*j+1)))=(n:ℤ)*(w₀+n):=by
  induction n with
@@ -140,15 +139,15 @@ theorem order_at (k r t e l:ℕ) (hk:k≤3)
   (eq:resultantOrder (5552+r+t+e) k 2820≤l+2*r):
   (2*5552:ℤ)+2*(t:ℤ)+2*(e:ℤ)+2820*(2*(k:ℤ)-1)≤(l:ℤ):=by
  interval_cases k<;>simp[resultantOrder] at eq<;>omega
-theorem cleaned_weight_numeric (w wf nr nt ne:ℕ) (h1:wf≤5664000) (h2:ne≤35000 ∧ nt≤90698)
+theorem cleaned_weight_numeric (w wf nr nt ne:ℕ) (h1:wf≤5664000) (h2:ne≤35000∧nt≤90698)
   (h3:w+2*1288*nr≤2*(5552*1477060+1288*nr+2694*nt+1351*ne)-1+2820*(wf-1048574)):
   w≤30000026384:=by
- have up : wf-1048574≤4615426 := Nat.sub_le_sub_right h1 1048574
- have top : w+2*1288*nr≤2*(5552*1477060+1288*nr+2694*nt+1351*ne)+2820*4615426 :=
+ have up : wf-1048574≤4615426:=Nat.sub_le_sub_right h1 1048574
+ have top : w+2*1288*nr≤2*(5552*1477060+1288*nr+2694*nt+1351*ne)+2820*4615426:=
   h3.trans (Nat.add_le_add (Nat.sub_le _ _) (Nat.mul_le_mul_left 2820 up))
  linarith only [top,h2.1,h2.2]
 theorem cleaned_weight {u₀ u₁:I→K} {q:ℕ} {f:Model u₀ u₁ q} {Q:BiPoly (Polynomial K)}
-  (hi:f.WF≤5664000) (charge:(thinTwos46 f).card≤35000 ∧ (three f).card≤90698)
+  (hi:f.WF≤5664000) (charge:(thinTwos46 f).card≤35000∧(three f).card≤90698)
   (wt:weightedSupportDegree Q wY+2*1288*(regular f).card≤weight f+2820*(f.WF-(wY-1))):
   weightedSupportDegree Q wY≤30000026384:=by
  have hw:(wY-1:ℕ)=1048574:=by decide
@@ -246,7 +245,7 @@ theorem local_cost_grouped {u₀ u₁:I→K} {q:ℕ}
  simp only[hpart,Finset.sum_add_distrib,← Finset.sum_filter,
   Finset.filter_mem_eq_inter,Finset.univ_inter,Finset.sum_const,nsmul_eq_mul]
  dsimp only[s0,s1,s2e,s2r,s3]
- rw[excTwo_card_eq]; unfold count; ring
+ rw[excTwo_card_eq];unfold count;ring
 theorem sum_int_sub {α:Type*} (s:Finset α) (f g:α→ℕ):
   (∑ i∈s,((f i:ℤ)-(g i:ℤ)))=((∑ i∈s,f i:ℕ):ℤ)-((∑ i∈s,g i:ℕ):ℤ):=by
  rw[Finset.sum_sub_distrib,Nat.cast_sum,Nat.cast_sum]
@@ -254,15 +253,15 @@ theorem enum_finset (S:Finset I):
   ∃ r:Fin S.card→I,(∀ j,r j∈S)∧(∀ i∈S,∃ j,r j=i):=by
  classical
  let e:Fin S.card ≃ ↥S:=(Fintype.equivFinOfCardEq (Fintype.card_coe S)).symm
- refine ⟨fun r=> (e r).val,fun r=> (e r).property, ?_⟩
+ refine ⟨fun r=> (e r).val,fun r=> (e r).property,?_⟩
  intro i hi;exact ⟨e.symm ⟨i,hi⟩,congrArg Subtype.val (e.apply_symm_apply ⟨i,hi⟩)⟩
 theorem regular_site {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q)
-  (i:I) (h:i∈regular f):f.k i=2 ∧
+  (i:I) (h:i∈regular f):f.k i=2∧
   evalXAt (f.F.coeff 1) (BinaryIRSProfile.domain i)≠0∧primaryDepth f i=6840∧missDepth f i=1288:=by
  have fibre:=(Finset.mem_filter.mp h).2
  have nt:i ∉ three f:=fun ht=> (by decide:(2:ℕ)≠3) (fibre.1.symm.trans (Finset.mem_filter.mp ht).2)
  have ne:i ∉ thinTwos46 f:=fun he=> fibre.2 (Finset.mem_filter.mp (thin_le65 f he)).2.2
- refine ⟨fibre.1,fibre.2, ?_, ?_⟩
+ refine ⟨fibre.1,fibre.2,?_,?_⟩
  ·simp[primaryDepth,h,nt,ne]
  ·simp[missDepth,h,ne]
 theorem exc_site {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q)
@@ -274,7 +273,7 @@ theorem depth_le {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (i:I):
   primaryDepth f i≤10885:=by
  unfold primaryDepth;split_ifs<;>omega
 theorem partition_counts {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (kcap: ∀ i,f.k i≤3):
-  count f.k 0+count f.k 1+count f.k 3+(regular f).card+exceptionalCount f=2097152 ∧
+  count f.k 0+count f.k 1+count f.k 3+(regular f).card+exceptionalCount f=2097152∧
   (three f).card=count f.k 3:=by
  classical
  have sumk:=B6407GateOrdinary.sum_by_k (Finset.univ:Finset I) f.k kcap (fun _=> 1)
@@ -320,5 +319,4 @@ theorem sum_test_card48 {n b:ℕ} (a:Fin n→ℕ) (s v J q T:ℕ)
   (∑j,Fintype.card (B6402RegularSystem.TightTests (a j) s v J q T)) =
   n*Fintype.card (B6402RegularSystem.TightTests b s v J q T):=by
  simp only[same,Finset.sum_const,Finset.card_univ,nsmul_eq_mul,Nat.cast_id,Fintype.card_fin]
-
 end ProximityPrize.SubmissionBinaryLower.B64SharpThin69

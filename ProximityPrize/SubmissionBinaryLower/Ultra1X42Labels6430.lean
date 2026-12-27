@@ -2,10 +2,6 @@ import ProximityPrize.SubmissionBinaryLower.FourthCostLemmas52
 set_option linter.all false
 set_option Elab.async false
 section
-/-!
-The large-gap interpolation certificate from the Astra 4 round-three analysis.
-The moment calculations adapt the proof in `StrongFourthGates6430`.
--/
 namespace ProximityPrize.SubmissionBinaryLower.BUltra1X42
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params (wY)
@@ -126,14 +122,14 @@ private theorem source_early:
  earlyVectorReceipt _ _ _ _ (by decide) (by decide) (by decide) _ (by decide +kernel)
 private theorem source_mid:
   affineMoments 1048575 407 2521 2520 =
-   ![944076,1282186136,0,1344468141311372,2275590363884905298,0,0,0]:=by
+   ![944076,1282186136,0,0x4c6c961f9858c,0x1f9485611da96352,0,0,0]:=by
  apply extendPairReceipt 1048575 407 2521 408 1056 0 407 0 408 0 0 (by decide) _ _ source_early
  ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
  ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
  ·decide +kernel
 private theorem source_full:
   affineMoments 1048575 407 2521 2521 =
-   ![944483,1283211776,0,1345543601691751,2278300524043460378,0,0,0]:=by
+   ![944483,1283211776,0,0x4c7c3c8689c67,0x1f9e264173325f1a,0,0,0]:=by
  rw[show (2521:ℕ)=2520+1 by decide,momentsNext,source_mid]
  decide +kernel
 private theorem source_moments:
@@ -146,14 +142,14 @@ private theorem cofactor_early:
  earlyVectorReceipt _ _ _ _ (by decide) (by decide) (by decide) _ (by decide +kernel)
 private theorem cofactor_mid:
   affineMoments 1048575 406 2516 2515 =
-   ![939930,1273978810,0,1335862145722150,2256521674546630760,0,0,0]:=by
+   ![939930,1273978810,0,0x4bef5a4aa2726,0x1f50c681e7525068,0,0,0]:=by
  apply extendPairReceipt 1048575 406 2516 407 1054 0 406 0 407 0 0 (by decide) _ _ cofactor_early
  ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
  ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
  ·decide +kernel
 private theorem cofactor_full:
   affineMoments 1048575 406 2516 2516 =
-   ![940336,1274999900,0,1336932835086685,2259214458298436285,0,0,0]:=by
+   ![940336,1274999900,0,0x4bfeeeeb9515d,0x1f5a57947a4e0abd,0,0,0]:=by
  rw[show (2516:ℕ)=2515+1 by decide,momentsNext,cofactor_mid]
  decide +kernel
 private theorem cofactor_moments:
@@ -370,8 +366,6 @@ theorem fit_load (WF:ℕ) (lo:5242874≤WF) (hi:WF<5872020)
  have hW:=sourceWeight_cast (WF-5242874) (orderCount k 3) (WF-5242874+4*orderCount k 0+2*orderCount k 1) (by omega)
  rw[gap_eq_charge] at gap
  omega
-/-- At the intermediate profile, count the two low orders explicitly.
-Only these positions can pay below the order-two charge. -/
 private theorem gap_le (WF:ℕ) (hi:WF<5872020) (k:I→ℕ) (Az:Finset I)
   (many:1477060≤Az.card) (low:orderCount k 0+orderCount k 1≤330000):
   G_val WF k Az≤1712265:=by
@@ -449,13 +443,10 @@ local notation "I" => BinaryIRSProfile.Index
 theorem model_order_cap {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (i:I):
   f.k i≤3:=
  BinaryOrderCap.order_le_three (by decide) _ _ f.fc f.F f.eq f.irreducible f.slope f.degree (f.ord i)
-
-/-- Remove up to 330000 low-order sites and spend the full charge on exceptions
-and order-three sites. The remaining sites support the common regular equations. -/
 theorem choose_regular {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q)
   (charge:B6407LabelAlphabet.charge f<272094)
   (low:orderCount f.k 0+orderCount f.k 1≤330000):
-  ∃ R:Finset I,R⊆B6407MixedTotal.regular f ∧ R.card=1495058:=by
+  ∃ R:Finset I,R⊆B6407MixedTotal.regular f∧R.card=1495058:=by
  have sumk:=B6407GateOrdinary.sum_by_k (Finset.univ:Finset I) f.k (model_order_cap f) (fun _=> 1)
  simp only[Finset.sum_const,nsmul_eq_mul,Finset.card_univ,BinaryIRSProfile.card_index,mul_one] at sumk
  change 2097152=orderCount f.k 0+orderCount f.k 1+orderCount f.k 2+orderCount f.k 3 at sumk
@@ -470,10 +461,6 @@ theorem choose_regular {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q)
  have pair:orderCount f.k 2≤(B6407MixedTotal.regular f).card+(B6407LabelAlphabet.exceptions f).card:=
   (Finset.card_le_card cover).trans (Finset.card_union_le _ _)
  exact Finset.exists_subset_card_eq (show 1495058≤(B6407MixedTotal.regular f).card by omega)
-
-/-- Spend the extra depth at the selected sites on regular equations.
-After clearing their factors the weight and line orders recover the original
-bounds, while the extra depth remains in the interpolation dimension. -/
 theorem regular_capture {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q)
   (R:Finset I) (sub:R⊆B6407MixedTotal.regular f) (size:R.card=1495058)
   (d:ℕ→ℕ) (s b J T W₀:ℕ) (hs:1≤s) (hT:mixed q f.F≤T) (hJ:2*(d 2+b)≤J+s)
@@ -486,11 +473,11 @@ theorem regular_capture {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q)
     Fintype.card (TotalSlots wY (W-f.WF) (s-1) q (T-H) (J-5)) <
    Fintype.card (TotalSlots wY W s q T J) +
     ∑ i,Fintype.card (Seeds (m i-f.k i) (s-1) q (T-H))):
-  ∃ (Q:BiPoly (Polynomial K)) (E:Finset K),Q≠0∧Q.natDegree≤J+4*s ∧
-   E.card≤1495058*mixed q f.F ∧
-   (∀ j a,((Q.coeff j).coeff a).natDegree≤T+s*mixed q f.F) ∧
-   weightedSupportDegree Q wY≤W₀+s*(f.WF-(wY-1)) ∧
-   (∀ i,resultantOrder (d (f.k i)) (f.k i) s≤lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i)) ∧
+  ∃ (Q:BiPoly (Polynomial K)) (E:Finset K),Q≠0∧Q.natDegree≤J+4*s∧
+   E.card≤1495058*mixed q f.F∧
+   (∀ j a,((Q.coeff j).coeff a).natDegree≤T+s*mixed q f.F)∧
+   weightedSupportDegree Q wY≤W₀+s*(f.WF-(wY-1))∧
+   (∀ i,resultantOrder (d (f.k i)) (f.k i) s≤lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i))∧
    ∀ z∉E,∀ (P:K[X]) (Az:Finset I),P.natDegree≤wY→evalContact (evalZContact f.F z) P=0→
     (∀ i,i∈Az↔P.eval (BinaryIRSProfile.domain i)=(linePow u₀ u₁ q i).eval z)→
     W₀<(∑ i∈Az,2*d (f.k i))→triEval Q z P=0:=by
@@ -571,7 +558,6 @@ theorem regular_capture {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q)
    Finset.univ_inter,Finset.sum_const,smul_eq_mul,size]
   unfold W
   omega
-
 structure Capture {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (Q:BiPoly (Polynomial K)) (E:Finset K):Prop where
  exceptions:E.card≤63000000*q
  nonzero:Q≠0

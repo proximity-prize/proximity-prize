@@ -27,15 +27,15 @@ theorem TMove51.localSp73 {db dt δ bc cash:ℤ} {kind:TerminalSiteKind} {n:Term
   (pole:m=.p∨m=.a → n.secondNumerator=0 → b= -1 → -1≤h)
   (hn:m=.f∨m=.g → 0<n.secondNumerator →
    n.determinantRoot-(2*n.terminalDenominator+n.finalSource)+(n.secondNumerator-n.firstDirection)<0 →
-   n.leading+2*n.secondNumerator≤n.determinantRoot+2*(n.secondNumerator-n.firstDirection) ∨
+   n.leading+2*n.secondNumerator≤n.determinantRoot+2*(n.secondNumerator-n.firstDirection)∨
    n.secondNumerator+n.firstDenominator-n.crossPolynomial≤
     n.determinantRoot-(2*n.terminalDenominator+n.finalSource)+(n.secondNumerator-n.firstDirection))
   (hnear:0<n.secondNumerator →
    0<n.leading+2*n.secondNumerator-(n.secondNumerator-n.firstDirection)-(2*n.terminalDenominator+n.finalSource) →
    0<n.secondNumerator+n.firstDenominator-n.crossPolynomial →
-   b=0∧∃ν:ℤ,0<ν ∧
+   b=0∧∃ν:ℤ,0<ν∧
     4*min (n.leading+2*n.secondNumerator-(n.secondNumerator-n.firstDirection)-(2*n.terminalDenominator+n.finalSource))
-     (n.secondNumerator+n.firstDenominator-n.crossPolynomial)≤H*ν ∧
+     (n.secondNumerator+n.firstDenominator-n.crossPolynomial)≤H*ν∧
     H*(ν-ν%2)≤L∧ν-2≤h∧(4≤ν→3≤h)∧m.book H n.secondNumerator n.secondDenominator b ν S)
   {P:ℤ} {d:Line53} {u73:ℤ} (db0:0≤db) (dt0:0≤dt) (ds0:0≤δ) (lev:Level53 P H) (valid:RulesSp73 m P d u73):
   0≤d.atSite n db dt δ bc kind.threeCredit kind.lowAllowance cash c L (H*h) (H*S)+u73*spare71 kind.lowAllowance kind.threeCredit (2*n.terminalDenominator+n.finalSource) (n.secondNumerator-n.firstDirection) n.secondNumerator:=by

@@ -64,7 +64,7 @@ theorem companionFrame53_5 {k l s a d o Z i b R H T v g e m C:ℤ}
   (F:0 ≤ -H∨0 ≤ -1+H) :
   0≤6*k+2*a-Z+20*i-b+3*H+4*v:=by
  by_contra! hneg
- have hc:6*k+2*a-Z+20*i-b+3*H+4*v ≤ -1:=by clear * - hneg; omega
+ have hc:6*k+2*a-Z+20*i-b+3*H+4*v ≤ -1:=by clear * - hneg;omega
  exact FastSum72.sumFalse
   (.branch 8 (.branch 4 (.branch 2 (.branch 1 (.leaf k) (.leaf l)) (.branch 3 (.leaf s) (.leaf a))) (.branch 6 (.branch 5 (.leaf d) (.leaf o)) (.branch 7 (.leaf Z) (.leaf i)))) (.branch 12 (.branch 10 (.branch 9 (.leaf b) (.leaf R)) (.branch 11 (.leaf H) (.leaf T))) (.branch 14 (.branch 13 (.leaf v) (.leaf g)) (.branch 15 (.leaf e) (.branch 16 (.leaf m) (.leaf C))))))
   (open ProximityPrize.SubmissionBinaryLower.ContextRows67 in (YB (YM (Y1 (Y0 (Yad row68_6 (Y9 row68_27 row68_69)) (Y7 row68_133 (Y4 row68_140 row68_380))) (YT (YR row68_381 (YW row68_2 row68_3)) (YX row68_166 (YY row68_33 row68_18)))) (YJ (YD (YQ row68_5 (YG row68_4 row68_65)) (YC row68_141 (YI row68_382 row68_517))) (Yy (YO row68_305 (YH row68_35 row68_383)) (YF (Yw row68_94 row68_80) (Yi row68_60 (Yd (Yc Xa (Ya (Yb (Ya (Yb (Ya Xg7 Xdd) XB) XuM) Xb8) Xb2)))))))) (Yg (Ym (Yh (Yl (Yd (Yc Xa (Ya (Yb (Ya (Yb (Yb (Ya (Yb (Yb XuH XQ) XeI) Xcz) Xq) XB) (.mulL 40 Xo)) Xg4) Xb2))) (Yj (Yd (Yc Xa (Ya (Yb (Ya (Yb (Ya (Ya Xg7 Xcz) X2) XbJ) Xku) Xb8) Xb2))) (Yd (Yc Xa (Ya (Yb (Ya (Yb (Ya (Ya (Yb XlF XcK) Xdd) Xt) XB) Xpo) Xb8) Xb2))))) (Ys XEB (Yf (Yd (Ye (Yc Xa (Yb (Ya XFz Xat) XM)) (Yc Xa XGU))) row68_441))) (Yz (Yo row68_188 (Yt row68_279 (Yd (Ye (Yc Xa (Yb (Ya XzE Xv) Xw)) (Yc Xa (Ya (Yb XGR Xv) Xw)))))) (Yv (Yd (Ye (Yc Xa (Yb Xy Xb)) (Yc Xa Xb))) (Yk row68_142 row68_45)))) (Yu (Yr (Yx (Yd (Ye (Yc Xa (Yb Xz1 Xb)) (Yc Xa (Ya XkC Xb)))) (Yn (Yd (Ye (Yc Xa (Ya Xbw XK)) (Yc Xa (Yb Xhd XK)))) (Yd (Ye (Yc Xa (Yb Xu XF)) (Yc Xa Xgo))))) (Yp row68_177 (Yq (Yd (Ye (Yc Xa (Yb (Ya XaB Xp) XB)) (Yc Xa (Ya (Yb XbH Xp) XB)))) (Yd (Ye (Yc Xa (Yb XaB XaJ)) (Yc Xa (Ya XbH XaJ))))))) (YK (YA (Yd (Ye (Yc Xa (Yb (Yb XhG XK) XR)) (Ye (Yc Xa (Ya (Ya Xr XK) XR)) (Yc Xa XvL)))) (YE row68_63 row68_122)) (YP (YL (Yd (Ye (Yc Xa (Yb (Yb Xy4 XK) XR)) (Ye (Yc Xa (Ya (Ya Xi7 XK) XR)) (Yc Xa XvL)))) row68_442) (YN (Yd (Yah XGn Xa)) (Yd (Yc XGn XA)))))))))
@@ -73,7 +73,6 @@ theorem companionFrame53_5 {k l s a d o Z i b R H T v g e m C:ℤ}
   (by decide +kernel)
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 end UnitFrame53Part5
-
 section UnitFrame53Part16
 open ProximityPrize.SubmissionBinaryLower.IntSum67
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
@@ -127,7 +126,7 @@ theorem companionFrame53_16 {k l s a d o Z i b t R H T v g e m C V:ℤ}
   (a4:0≤1-s∨0 ≤ -2+s) :
   0≤5*k-3*l+a+2*d-2*o+18*i-2*b+2*t+v+V:=by
  by_contra! hneg
- have hc:5*k-3*l+a+2*d-2*o+18*i-2*b+2*t+v+V ≤ -1:=by clear * - hneg; omega
+ have hc:5*k-3*l+a+2*d-2*o+18*i-2*b+2*t+v+V ≤ -1:=by clear * - hneg;omega
  exact FastSum72.sumFalse
   (ProximityPrize.SubmissionBinaryLower.ContextRows67.YcD k l s a d o Z i b t R H T v g e m C V)
   (open ProximityPrize.SubmissionBinaryLower.ContextRows67 in (YF (YY (Y4 (Y9 (Yad row68_6 row68_69) (Y0 row68_11 (Y7 row68_25 row68_7))) (YW (Y1 row68_9 (YR row68_2 row68_3)) (YT row68_26 (YX row68_33 row68_18)))) (YI (YG (YM row68_13 (YQ row68_10 row68_0)) (YD row68_1 (YC row68_36 row68_20))) (YH (YJ row68_35 (YO row68_19 row68_94)) (Yy row68_178 (Yw (Yd (Yc Xa (Ya (Ya (Ya Xp Xo) Xs) XI))) row68_60))))) (Yv (Ys (Yl (Yi row68_384 (YB row68_518 row68_58)) (Yj (Yd (Yc Xa (Ya (Yb XFK Xb) XbM))) (Yh row68_205 row68_108))) (Yo (Yf row68_123 (Ym row68_258 row68_47)) (Yt row68_95 (Yz (Yd (Ye (Yc Xa (Ya (Ya (Yb (Ya X0 X2) XW) Xs) XN)) XKJ)) (Yd (Ye (Yc Xa (Yb (Ya Xy Xb) Xl)) (Yc Xa (Ya (.neg Xb) Xl)))))))) (Yp (Yx (Yk row68_63 (Yg row68_45 row68_443)) (Yn (Yd (Ye Xev (Yc Xa (Ya Xy XE)))) (Yr row68_385 (Yd (Ye (Yc Xa (Yb XkI Xd)) (Yc Xa XvP)))))) (YA (Yq (Yd (Ye (Yc Xa (Yb Xt Xq)) (Yc Xa (Ya XeY Xq)))) (Yu (Yd (Ye (Yc Xa (Yb XGw Xv)) (Ye (Yc Xa (Ya XLG Xv)) (Yc Xa Xiq)))) (Yd (Ye Xqw (Ye (Yc Xa (Yb (Ya XhH Xd) Xb)) (Yc Xa (Ya XnD XbM))))))) (YE (Yd (Ye (Yc Xa (Yb Xr XS)) (Yc Xa (Ya Xy XS)))) (YK (Yd (Yah (Ya (Ya (Ya (Yb (Ya (Yb (Ya (Ya Xva Xp) X2) XW) XjK) Xb8) XaJ) XE) Xl) Xa)) (Yd (Yc (Ya (Ya (Ya (Yb (Ya (Yb (Ya (Ya Xva Xp) X2) XW) XjK) Xb8) XaJ) XE) Xl) XA)))))))))

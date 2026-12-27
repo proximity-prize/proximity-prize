@@ -98,7 +98,7 @@ theorem native_fourth_normal_form_of_hasse_gate {D:KerD45Data} (S:KerD45Syzygy D
   change Ndom=0 at h
   rw[← md,h,derivative_zero])))
  refine ⟨planeMap A/(planeMap a*planeMap M*planeMap δ),
-  planeMap B/(planeMap a*planeMap M*planeMap δ), ?_⟩
+  planeMap B/(planeMap a*planeMap M*planeMap δ),?_⟩
  have e:=congrArg planeMap parts
  simp only[map_mul,map_pow,map_add] at e
  rw[(mapped_native_contact_forms S).1]
@@ -195,7 +195,7 @@ def FourthRow47 (D:KerD45Data):Prop:=
  291089*1000000≤1000000*((D.W_F:ℤ)-5242874)+2378381*(D.n0:ℤ)+1189100*(D.n1:ℤ)-
    1098466*(D.n3:ℤ)-78933*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)
 def FourthGate47 {D:KerD45Data} (S:KerD45Syzygy D):Prop:=
- ∃ κ:K[X],κ.natDegree≤0∧hasseDeriv 2 Ndom=κ*Ndom.derivative ∧
+ ∃ κ:K[X],κ.natDegree≤0∧hasseDeriv 2 Ndom=κ*Ndom.derivative∧
   op (D.gj 2) κ (Ndom*(D.gj 1*S.R^2+D.gj 0*(S.p.comp (X^2))^2))=0
 def FourthSquare47 (D:KerD45Data):Prop:=
  C (Ndom.coeff 1)*(D.gj 2*D.gj 1)=Ndom*(D.gj 2*D.gj 1).derivative
@@ -247,7 +247,7 @@ theorem native_normalized_plane_fourth {D:KerD45Data} (S:KerD45Syzygy D)
   (p q:K[X]) (pd:p^2=(D.gj 2*D.gj 0).derivative) (qd:q^2=(D.gj 2*D.gj 1).derivative)
   (R T:E) (normal:(D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4):
-  ∃ γ:K,γ^4=Ndom.coeff 1 ∧
+  ∃ γ:K,γ^4=Ndom.coeff 1∧
    planeMap q*planeValue S+planeMap p=
     planeMap Ndom*planeMap (D.gj 2)*(planeMap (C γ)*R)^2:=by
  let a:=D.gj 2
@@ -310,7 +310,7 @@ theorem native_beta_determinant_of_profile {D:KerD45Data} (S:KerD45Syzygy D)
   (p0:S.P0=0) (gate:FourthForm47 D)
   (p q r:K[X]) (pd:p^2=(D.gj 2*D.gj 0).derivative)
   (qd:q^2=(D.gj 2*D.gj 1).derivative) (rd:r^2=(D.gj 1*D.gj 0).derivative):
-  ∃ T rootK:E,T≠0∧rootK≠0∧rootK=planeMap (D.gj 2)*T^2 ∧
+  ∃ T rootK:E,T≠0∧rootK≠0∧rootK=planeMap (D.gj 2)*T^2∧
    (planeMap p)^2+planeMap q*planeMap r=(planeMap Ndom)^2*rootK^2:=by
  obtain ⟨R,T,normal⟩:=native_fourth_normal_form_of_47 S gate (Or.inl p0)
  obtain ⟨γ,_,form⟩:=native_normalized_plane_fourth S p q pd qd R T normal
@@ -485,7 +485,7 @@ theorem native_mixed_wronskian_contacts {D:KerD45Data} (S:KerD45Syzygy D)
   let b:=((D.gj 1).rootMultiplicity x:ℤ)
   let c:=((D.f1.eval liftY).rootMultiplicity x:ℤ)
   let k:=(D.k i:ℤ)
-  min (a+2*k) (c+max 0 (2*k-4))≤2*(ordP:ℤ)+ordV ∧
+  min (a+2*k) (c+max 0 (2*k-4))≤2*(ordP:ℤ)+ordV∧
    min (b+2*k) (c+max 0 (2*k-2))≤2*(ordR:ℤ)+ordV:=by
  dsimp only
  let x:=BinaryIRSProfile.domain i
@@ -523,11 +523,11 @@ theorem native_zero_P0_companion {D:KerD45Data} (S:KerD45Syzygy D) (p0:S.P0=0)
   (p q r:K[X])
   (pd:p^2=(D.gj 2*D.gj 0).derivative) (qd:q^2=(D.gj 2*D.gj 1).derivative)
   (rd:r^2=(D.gj 1*D.gj 0).derivative):
-  ∃ R T rootK:E,R≠0∧rootK≠0 ∧
-   (planeMap p)^2+planeMap q*planeMap r=(planeMap Ndom)^2*rootK^2 ∧
-   (∃ gamma:K,gamma^4=Ndom.coeff 1∧rootK=planeMap (D.gj 2)*(planeMap (C gamma)*R)^2) ∧
+  ∃ R T rootK:E,R≠0∧rootK≠0∧
+   (planeMap p)^2+planeMap q*planeMap r=(planeMap Ndom)^2*rootK^2∧
+   (∃ gamma:K,gamma^4=Ndom.coeff 1∧rootK=planeMap (D.gj 2)*(planeMap (C gamma)*R)^2)∧
    (planeMap (D.gj 2)*(planeValue S)^4+planeMap (D.gj 1)*(planeValue S)^2+planeMap (D.gj 0)) /
-    planeMap (D.gj 2)=(planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4 ∧
+    planeMap (D.gj 2)=(planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4∧
    T^4*(planeMap q)^2=R^4*(rationalOdd (nativeBetaCoefficient D))^2:=by
  let a:=planeMap (D.gj 2)
  let b:=planeMap (D.gj 1)
@@ -600,9 +600,9 @@ theorem native_beta_quartic_value {D:KerD45Data} (S:KerD45Syzygy D) (p0:S.P0=0)
   (rd:r^2=(D.gj 1*D.gj 0).derivative) (source:Mn=Ndom*e^8+d^8)
   (oddNe:rationalOdd (nativeBetaCoefficient D)≠0)
   (ratio:planeMap q/rationalOdd (nativeBetaCoefficient D)=(planeMap d/planeMap e)^4):
-  ∃ R T rootK:E,R≠0∧rootK≠0∧T=R*(planeMap e)^2/(planeMap d)^2 ∧
-   (planeMap p)^2+planeMap q*planeMap r=(planeMap Ndom)^2*rootK^2 ∧
-   (∃ gamma:K,gamma^4=Ndom.coeff 1∧rootK=planeMap (D.gj 2)*(planeMap (C gamma)*R)^2) ∧
+  ∃ R T rootK:E,R≠0∧rootK≠0∧T=R*(planeMap e)^2/(planeMap d)^2∧
+   (planeMap p)^2+planeMap q*planeMap r=(planeMap Ndom)^2*rootK^2∧
+   (∃ gamma:K,gamma^4=Ndom.coeff 1∧rootK=planeMap (D.gj 2)*(planeMap (C gamma)*R)^2)∧
    planeMap (D.gj 0)=planeMap (D.gj 2)*(planeValue S)^4+planeMap (D.gj 1)*(planeValue S)^2+
     planeMap (D.gj 2)*(planeMap Ndom)^3*planeMap Mn*R^4/(planeMap d)^8:=by
  have nz (P:K[X]) (Pn:P≠0):planeMap P≠0:=
@@ -721,9 +721,9 @@ theorem native_zero_P0_beta_split {D:KerD45Data} (S:KerD45Syzygy D)
   (widthGate:D.W_F+1-5*wY+2*(D.n0+D.n1)<520856)
   (p q r:K[X]) (pd:p^2=(D.gj 2*D.gj 0).derivative) (qd:q^2=(D.gj 2*D.gj 1).derivative)
   (rd:r^2=(D.gj 1*D.gj 0).derivative):
-  (∃ u:E,nativeBetaCoefficient D=u^2) ∨
-   rationalDerivative (planeMap q*rationalOdd (nativeBetaCoefficient D))≠0 ∨
-   (∃ L:E,L^2=planeMap q/rationalOdd (nativeBetaCoefficient D)∧rationalDerivative L≠0) ∨
+  (∃ u:E,nativeBetaCoefficient D=u^2)∨
+   rationalDerivative (planeMap q*rationalOdd (nativeBetaCoefficient D))≠0∨
+   (∃ L:E,L^2=planeMap q/rationalOdd (nativeBetaCoefficient D)∧rationalDerivative L≠0)∨
    Nonempty (NativeFlatBetaData S p q r):=by
  by_cases h:rationalDerivative (nativeBetaCoefficient D)=0
  ·exact Or.inl ((rational_derivative_eq_zero_iff_square _).mp h)
@@ -756,8 +756,8 @@ theorem native_zero_P0_beta_trichotomy {D:KerD45Data} (S:KerD45Syzygy D)
   (widthGate:D.W_F+1-5*wY+2*(D.n0+D.n1)<520856)
   (p q r:K[X]) (pd:p^2=(D.gj 2*D.gj 0).derivative) (qd:q^2=(D.gj 2*D.gj 1).derivative)
   (rd:r^2=(D.gj 1*D.gj 0).derivative):
-  (∃ u:E,nativeBetaCoefficient D=u^2) ∨
-   (∃ L:E,L^2=planeMap q/rationalOdd (nativeBetaCoefficient D)∧rationalDerivative L≠0) ∨
+  (∃ u:E,nativeBetaCoefficient D=u^2)∨
+   (∃ L:E,L^2=planeMap q/rationalOdd (nativeBetaCoefficient D)∧rationalDerivative L≠0)∨
    Nonempty (NativeFlatBetaData S p q r):=by
  by_cases flatF:rationalDerivative (nativeBetaCoefficient D)=0
  ·exact Or.inl ((rational_derivative_eq_zero_iff_square _).mp flatF)
@@ -810,11 +810,11 @@ theorem native_zero_P0_square_normal_form {D:KerD45Data} (S:KerD45Syzygy D) (p0:
   (p2:p^2=(D.gj 2*D.gj 0).derivative) (q2:q^2=(D.gj 2*D.gj 1).derivative)
   (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (flat:rationalDerivative (nativeBetaCoefficient D)=0):
-  ∃ R rootK:E,R≠0∧rootK≠0 ∧
-   (planeMap q)^2=planeMap (C (Ndom.coeff 1))*nativeBetaCoefficient D ∧
-   (D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2)=(planeMap Ndom)^3*R^4 ∧
-   planeMap r=planeMap q*(planeValue S)^2 ∧
-   (planeMap p)^2+planeMap q*planeMap r=(planeMap Ndom)^2*rootK^2 ∧
+  ∃ R rootK:E,R≠0∧rootK≠0∧
+   (planeMap q)^2=planeMap (C (Ndom.coeff 1))*nativeBetaCoefficient D∧
+   (D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2)=(planeMap Ndom)^3*R^4∧
+   planeMap r=planeMap q*(planeValue S)^2∧
+   (planeMap p)^2+planeMap q*planeMap r=(planeMap Ndom)^2*rootK^2∧
    (∃ gamma:K,gamma^4=Ndom.coeff 1∧rootK=planeMap (D.gj 2)*(planeMap (C gamma)*R)^2):=by
  let a:=planeMap (D.gj 2)
  let b:=planeMap (D.gj 1)

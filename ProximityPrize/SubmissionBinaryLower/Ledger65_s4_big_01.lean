@@ -3,44 +3,30 @@ import ProximityPrize.SubmissionBinaryLower.CompatibleRows67
 import ProximityPrize.SubmissionBinaryLower.AffineZero68
 import ProximityPrize.SubmissionBinaryLower.Extra53
 import ProximityPrize.SubmissionBinaryLower.FarkasCore
+set_option Elab.async false
 open ProximityPrize.SubmissionBinaryLower.JCells73
 set_option linter.all false
 set_option Elab.async false
 private theorem jLb {a b:ℤ} (u:a<b→False):b≤a:=Int.not_lt.mp u
 section ProofsLedger65_s4_big_01
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower
 private def Y2:FQ.R:=.eq QJW W3d
 private def Y3:FQ.R:=.le Qhe W2V
 private def Yi:FQ.R:=.lt (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add ZTp (.mul (-93868) QJ)) (.mul 31649 QH)) (.mul 45938 WD)) (.mul (-77576) QF)) (.mul (-20232) WO)) XLf) (.mul 994 QS)) (.mul 90425 Q4)) Qb3) (.mul 3129 QK)) Qc4) (.mul 999 Q0)) (.mul 259 Wk)) Qn
-
-
-
-
-
-
 private def Yu:FQ.R:=.le (.mul (-8) QaX) Q0
-
 private def Yl:FQ.R:=.le Xho Q0
-
 private def Yo:FQ.R:=.le WG6 QT
 private def Ya:FQ.R:=.lt (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add ZTp (.mul (-93868) QJ)) (.mul 31649 QH)) (.mul 45938 WD)) (.mul (-77576) QF)) (.mul (-20232) WO)) XLf) (.mul 994 QS)) Qea) (.mul 90425 Q4)) (.mul (-23071) WI)) Qb3) (.mul 3129 QK)) Qc4) (.mul 999 Q0)) (.mul 259 Wk)) Qn
 private def YF:FQ.R:=.le XgI Q0
-
 private def Yp:FQ.R:=.le Qr1 WI
 private def Yq:FQ.R:=.eq WI QPQ
 private def YG:FQ.R:=.le QUJ WI
-
 private def YV:FQ.R:=.le XjL Q0
-
-
 private def YM:FQ.R:=.le XhI Q0
 private def YN:FQ.R:=.le Xa QaX
 private def YO:FQ.R:=.le Xa Qr1
 private def Yf:FQ.R:=.le ZVG Q0
 private def YL:FQ.R:=.le Xa QPQ
-
 private def Ym:FQ.R:=.le (.sub Xa Qr1) QT
 private def Y9:FQ.R:=.le (.sub Ws QaX) QK
 private def YT:FQ.R:=.le (.mul 4 (.sub (.sub (.add QQ Qcd) Q9) QW)) Ws
@@ -49,15 +35,8 @@ private def Yj:FQ.R:=.le (.add WfY QkU) Wk
 private def Yk:FQ.R:=.le (.add Wlb Wlk) Q0
 private def Ja:FQ.R:=.le (.sub Ws Qr1) QT
 private def YU:FQ.R:=.le Quu QK
-
-
 private def Jb:FQ.R:=.le XhL Q0
-
-
-
-
 private def Jc:FQ.R:=.le XH0 Q5
-
 private def Yt:FQ.R:=.eq WI Qr1
 private abbrev JP:List FQ.C:=[⟨[XeA,Xdt],[1,1]⟩]
 private theorem Jw:FQ.allOk 1 JP=true:=by decide +kernel
@@ -114,7 +93,6 @@ theorem charge65_s4_big_01:MixRules62 .psi 16 ⟨100004,100004,-93868,31649,4593
   ·obtain ⟨I,O⟩:=compatibleZero67x3 (mix) U (by decide)
    exact jnp17 Jm 5 d2 d5 h.q.hX d3 d4 h.q.hr h.cz re un ut yn erz U l O
   ·rcases compatibleZero67x4 (mix) U (by decide) with ⟨I,O,B⟩|⟨I,O,B⟩|⟨I,O⟩;rcases splitGap53 h.q.hp (by decide) (1) with D|D;exact jLb fun A=>FQ.f6 J3 0 d4 ez kwz U D;exact jnp17 Jm 6 d2 d5 h.q.he.2 d3 h.b0 h.so h.cz un ut ay ez az l I O B D;exact jnp17 Jm 7 d2 d5 h.q.hX h.q.he.2 d3 h.b0 h.so un ut yn ez kwz U l O B;exact jnp17 Jm 8 d2 d5 h.q.hX h.q.he.2 d3 h.b0 h.so h.cz un ut yn ez kwz l I O
-
  ·intro k r e w a H G c b v i p T u z L xT yT yW h lev hb0 hg ie hw hf hp cost mix
   norm_num[Level53] at lev
   subst H
@@ -149,7 +127,6 @@ theorem charge65_s4_big_01:MixRules62 .psi 16 ⟨100004,100004,-93868,31649,4593
    exact jnp18 Jd 12 d5 d6 d2 d3 d4 un ut uv yn cm gr her hw U a7 O
   ·obtain ⟨I,O⟩:=compatibleFar67x4 (costs53 mix hp) U (by decide)
    exact jnp18 Jd 13 d5 d6 d2 d3 d4 un ut uv yn cm gr her hw U l O
-
  ·intro k r e w a H G c b v i p T u z L xT yT yW h lev hg ie hk hs hv hL hX cost mix
   norm_num[Level53] at lev
   subst H
@@ -241,7 +218,6 @@ theorem charge65_s4_big_01:MixRules62 .psi 16 ⟨100004,100004,-93868,31649,4593
        rcases nearDiv53 nuq2 with j|⟨j,b3⟩;exact jnp20 Jo 5 d2 d4 d5 d6 d3 e0 yn hk lmu2 xmu2 K y2 y I D Q N b2 j;exact jnp20 Jo 6 d2 d4 d5 d6 d3 e0 yn hk xmu2 K y2 y D Q N b2 vr j b3
      ·exact jnp20 Jo 7 d2 d4 d5 d6 d3 re un ut yn hs rv lmu2 xmu2 y2 y I D J Q
      ·exact jnp20 Jo 8 d2 d4 d5 d6 d3 re un ut yn hs rv lmu2 xmu2 y2 y I D J Q
-
  ·intro k r e w a H G c b v i p T u z L xT yT yW h lev hb0 high cost restY mainY
   norm_num[Level53] at lev
   subst H
@@ -305,51 +281,30 @@ theorem charge65_s4_big_01:MixRules62 .psi 16 ⟨100004,100004,-93868,31649,4593
    exact jnp18 Jg 17 d5 d4 d2 d7 d9 d3 un ut av yn lm la high.eq high.w2 K a5 y y2
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 end ProofsLedger65_s4_big_01
-
 section ProofsLedger65_s4_range_01
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower
 private def Yg:FQ.R:=.lt (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add ZTp (.mul (-205561) QJ)) (.mul 58072 QH)) (.mul 72161 WD)) (.mul (-130223) QF)) (.mul (-41928) WO)) XLf) (.mul 11357 QS)) (.mul 145336 Q4)) Qb3) (.mul 3129 QK)) (.mul 597 QT)) (.mul 2999 Q0)) Qn
-
-
-
-
-
-
 private def Ye:FQ.R:=.le (.mul (-8) QaX) QT
-
 private def Yh:FQ.R:=.le Xho QT
-
 private def YI:FQ.R:=.le (.add WGo QLQ) Q0
 private def Yb:FQ.R:=.lt (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add ZTp (.mul (-205561) QJ)) (.mul 58072 QH)) (.mul 72161 WD)) (.mul (-130223) QF)) (.mul (-41928) WO)) XLf) (.mul 11357 QS)) (.mul 160456 QF)) (.mul 145336 Q4)) (.mul (-35877) Wk)) Qb3) (.mul 3129 QK)) (.mul 597 QT)) (.mul 2999 Q0)) Qn
 private def YA:FQ.R:=.le XgI QT
 private def Yv:FQ.R:=.le (.add Qao QQ) QIp
-
 private def Yw:FQ.R:=.le Qr1 Wk
 private def YB:FQ.R:=.eq Wk QPQ
 private def YC:FQ.R:=.le Qao QCF
 private def YR:FQ.R:=.le QUJ Wk
-
 private def YJ:FQ.R:=.le XjL QT
-
-
 private def YK:FQ.R:=.le XhI QT
 private def Ys:FQ.R:=.le (.mul 4 (.sub (.sub XJd Q9) QW)) WI
 private def YS:FQ.R:=.le (.mul 6 QaX) Q0
 private def Yx:FQ.R:=.le ZVG QT
 private def YD:FQ.R:=.le (.sub WI QaX) QK
-
 private def Yd:FQ.R:=.eq Wk QaX
 private def YP:FQ.R:=.le (.mul 4 (.sub (.sub XJd Q9) QW)) Xa
 private def Yy:FQ.R:=.le (.add WfY Qcd) Q0
 private def Yz:FQ.R:=.le (.add Wlb Q68) QT
-
-
 private def YW:FQ.R:=.le XhL QT
-
-
-
 private def Yc:FQ.R:=.eq Q9 (.sub (.add Qao QQ) QW)
 private def YX:FQ.R:=.eq QJW QPQ
 private def YY:FQ.R:=.le Qhe Zgc
@@ -363,7 +318,6 @@ private def Y4:FQ.R:=.le Qid W2V
 private def Y5:FQ.R:=.le Q5 QkT
 private def Y6:FQ.R:=.le Zx3 WN
 private def Y7:FQ.R:=.le QJ Qqo
-
 private def Y8:FQ.R:=.eq Wk Qr1
 private abbrev JA:List FQ.C:=[⟨[XeA,Xdt],[1,1]⟩]
 private theorem JN:FQ.allOk 1 JA=true:=by decide +kernel
@@ -420,7 +374,6 @@ theorem charge65_s4_range_01:MixRules62 .psi 16 ⟨100004,100004,-205561,58072,7
   ·obtain ⟨I,O⟩:=compatibleZero67x3 (mix) U (by decide)
    exact jnp16 Jl 5 d2 d5 d3 d4 h.q.hr h.cz un ut yn ezr erz U l O
   ·rcases compatibleZero67x4 (mix) U (by decide) with ⟨I,O,B⟩|⟨I,O,B⟩|⟨I,O⟩;rcases splitGap53 h.q.hp (by decide) (1) with D|D;exact jLb fun A=>FQ.f6 Ju 0 d4 ez kwz U D;exact jnp16 Jl 6 d2 d5 d3 h.b0 h.so h.cz un ut yn ez kz U l B D;exact jnp16 Jl 7 d2 d5 h.q.he.2 h.q.hK un ut yn ez kz kwz U l O B;rcases splitGap53 h.q.hp (by decide) (3) with D|D;exact jLb fun A=>FQ.f6 Ju 1 d4 ez kwz I D;exact jnp16 Jl 8 d2 d5 h.q.he.2 d3 h.b0 h.so h.cz un ut yn ez kz l O D
-
  ·intro k r e w a H G c b v i p T u z L xT yT yW h lev hb0 hg ie hw hf hp cost mix
   norm_num[Level53] at lev
   subst H
@@ -454,7 +407,6 @@ theorem charge65_s4_range_01:MixRules62 .psi 16 ⟨100004,100004,-205561,58072,7
    exact jnp17 Je 13 d3 h.q.hi d2 un ut uv yn cm ie gr her hw U a7 O
   ·obtain ⟨I,O⟩:=compatibleFar67x4 (costs53 mix hp) U (by decide)
    exact jnp17 Je 14 d3 h.q.hi d2 un ut uv yn cm ie gr her hw U l O
-
  ·intro k r e w a H G c b v i p T u z L xT yT yW h lev hg ie hk hs hv hL hX cost mix
   norm_num[Level53] at lev
   subst H
@@ -530,7 +482,6 @@ theorem charge65_s4_range_01:MixRules62 .psi 16 ⟨100004,100004,-205561,58072,7
    have y:=rest (by omega)
    simp only[Mode53.spec,gSpec45,pSpec45] at y
    rcases nu2 with I|I;rcases nu with D|D;exact jnp19 Jt 0 d6 d8 d7 d2 d3 d4 un ut yn cm ie hs hL lmu2 K y2 y I D;exact jnp19 Jt 1 d8 h.q.hv.2 d7 d2 d3 d4 un ut yn cm ie hs lmu2 lmu K y2 y I D;rcases nu with D|D;exact jnp19 Jt 2 d7 h.q.hs d2 d3 d4 re un ut yn cm ie hs rv lmu K y2 y I D;exact jnp19 Jt 3 h.q.hi h.q.hs d2 d3 d4 un ut yn cm ie hs rv lmu2 K y2 y I D
-
  ·intro k r e w a H G c b v i p T u z L xT yT yW h lev hb0 high cost restY mainY
   norm_num[Level53] at lev
   subst H

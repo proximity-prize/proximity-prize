@@ -17,8 +17,6 @@ private def Zj:Proof:=0x2bc313abc312abc210abc3102bc3042bc301abc3008c07
 private def Zk:Proof:=0x9122446a11103e90d943480ba42850914189059c123040c0a302070f
 end
 section ProofsCompanionEightF64
-set_option linter.all false
-set_option Elab.async false
 set_option autoImplicit false
 set_option linter.unusedVariables false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60
@@ -56,7 +54,6 @@ private theorem tree64eightF {k l s a d o z i b yy R H T g e m π₀ xr yr uu zz
  0≤7*k-9*s+2*a+3*d-2*z+24*i-8*b+1*R+2*H:=by
  by_contra! bad62
  rcases plusaug30 with plusaug30|plusaug30;rcases p with p|p;rcases c5 with c5|c5;linarith only[B,G,a4,b8,bad62,c5,d2,d3,p,plusaug30,plusnnI,w,y];linarith only[D,E,G,b8,bad62,c5,d2,d3,p,plusaug30,plusnnI,w,y];linarith only[D,b2,bad62,old62,p,plusaug30,y];rcases p with p|p;rcases a2 with a2|a2;linarith only[B,D,G,a2,b6,b8,bad62,d2,p,plusaug29,plusaug30,w,y];rcases plusgflat3 with plusgflat3|plusgflat3;linarith only[B,D,G,a2,b6,b8,bad62,d2,p,plusaug29,plusaug30,plusgflat3,w,y];rcases b9 with b9|b9;linarith only[G,W,a7,b8,b9,bad62,d1,d2,d3,d6,p,plusaug29,plusaug30,plusgflat3,w,y];linarith only[G,V,a2,a7,b8,b9,bad62,d0,d1,d2,old62,p,plusaug29,plusaug30,w,y];linarith only[B,bad62,old62,p,plusaug30,w]
-
 variable {o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w fee:ℤ}
 set_option maxHeartbeats 7000000 in
 theorem r64eightF (r:Cell .eight o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w) (pr:Prior .eight k l s a d o i b yy P R H T v) {flag:Bool}
@@ -126,8 +123,8 @@ theorem r64eightF (r:Cell .eight o g a h y m k Q l R T θ g₁ f d s π₀ zd i 
  refine tree64eightF (k:=k) (l:=l) (s:=s) (a:=a) (d:=d) (o:=o) (z:=(a%2)) (i:=i) (b:=b) (yy:=yy) (R:=R) (H:=H) (T:=T) (g:=g) (e:=e) (m:=m) (π₀:=π₀) (xr:=xr) (yr:=yr) (uu:=uu) (zz:=zz) (fee:=fee) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
  ·clear * - r34;omega
  ·clear * - r5;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - r9;omega
  ·clear * - r10 r8;omega
  ·clear * - r11;omega
@@ -153,10 +150,7 @@ theorem r64eightF (r:Cell .eight o g a h y m k Q l R T θ g₁ f d s π₀ zd i 
  ·clear * - r0;omega
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60
 end ProofsCompanionEightF64
-
 section ProofsCompanionEightB64
-set_option linter.all false
-set_option Elab.async false
 set_option autoImplicit false
 set_option linter.unusedVariables false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60
@@ -223,7 +217,6 @@ private theorem tree64eightB {k l s a d o z i b yy R H T g e m π₀ xr yr uu zz
  ·rcases U with U|U
   ·rcases pluscongrestY2 with pluscongrestY2|pluscongrestY2;rcases plusplusE429 with plusplusE429|plusplusE429|plusplusE429;rcases plusintH with plusintH|plusintH;rcases plusex878 with plusex878|plusex878;rcases plusplusE430 with plusplusE430|plusplusE430|plusplusE430;linarith only[B,E,U,a7,a9,b4,b8,bad62,d6,plusaug21,plusex856,plusex878,plushirestX,plusintH,plusnewg,plusnnI,plusplusE429,plusplusE430,v];linarith only[B,E,U,a7,a9,b4,b8,bad62,plusaug21,pluscongrestY2,plusex856,plushirestY,plusintH,plusnewg,plusnnI,plusplusE429,plusplusE430,v];linarith only[B,E,U,a7,b4,b8,bad62,d1,d6,plusex878,plushirestX,plushirestY,plusintH,plusnewy,plusnnI,plusplusE429,plusplusE430,v];rcases plusplusE430 with plusplusE430|plusplusE430|plusplusE430;linarith only[B,E,U,a7,a9,b8,bad62,plusaug20,plusaug21,pluscongrestY2,plusex856,plusex878,plushirestY,plusintH,plusnewg,plusnnI,plusplusE429,plusplusE430,v];linarith only[B,E,U,a7,a9,b8,bad62,plusaug20,plusaug21,pluscongrestY2,plusex856,plusex878,plushirestY,plusintH,plusnewg,plusnnI,plusplusE429,plusplusE430,v];linarith only[E,G,U,W,b8,bad62,d0,d1,plusaug20,plusex878,plusintH,plusnewy,plusplusE429,plusplusE430,v];rcases plusex878 with plusex878|plusex878;rcases plusplusE430 with plusplusE430|plusplusE430|plusplusE430;linarith only[B,E,W,a0,a7,a9,b4,b8,bad62,c1,c3,d6,plusaug21,plusex856,plusex878,plushirestX,plusnewg,plusnnI,plusplusE429,plusplusE430,v];rcases plusaug2 with plusaug2|plusaug2|plusaug2;linarith only[c1,plusaug2,plusintH];linarith only[B,E,U,a0,a7,a9,b4,bad62,c1,plusaug2,plusaug21,pluscongrestY2,plusex856,plushirestY,plusnewg,plusnnI,plusplusE429,plusplusE430,v];linarith only[B,E,U,a0,a7,a9,b8,bad62,c1,plusaug2,plusaug21,pluscongrestY2,plusex856,plushirestY,plusnewg,plusnnI,plusplusE429,plusplusE430,v];linarith only[B,E,W,a0,a7,b4,b8,bad62,c1,c3,d1,d6,plusex878,plushirestX,plushirestY,plusnewy,plusnnI,plusplusE429,plusplusE430,v];rcases plusplusE430 with plusplusE430|plusplusE430|plusplusE430;linarith only[B,G,W,a7,a9,b8,bad62,c3,plusaug20,plusaug21,pluscongrestY2,plusex856,plusex878,plusnewg,plusnnI,plusplusE429,plusplusE430,v];linarith only[B,G,W,a7,a9,b8,bad62,c3,plusaug20,plusaug21,pluscongrestY2,plusex856,plusex878,plusnewg,plusnnI,plusplusE429,plusplusE430,v];rcases plusplusE389 with plusplusE389|plusplusE389;linarith only[B,d2,plusnnI,plusplusE389,y];linarith only[G,W,a4,b8,bad62,c3,d1,d6,plusex878,plushirestX,plusintH,plusnewx,plusplusE389,plusplusE429,plusplusE430,v];linarith only[pluscongrestY2,plusplusE429];linarith only[pluscongrestY2,plushirestY,plusplusE429];rcases plusintH with plusintH|plusintH;linarith only[B,D,E,U,a7,b2,b8,bad62,d1,d4,pluscongrestY2,plusintH,plusnewy,score62,v,y];rcases plusplusE389 with plusplusE389|plusplusE389;linarith only[B,d2,plusnnI,plusplusE389,y];rcases plusaug2 with plusaug2|plusaug2|plusaug2;linarith only[c1,plusaug2,plusintH];linarith only[E,U,V,a7,b4,bad62,d1,d2,plusaug2,pluscongrestY2,plusex856,plusnewg,plusnewy,plusplusE389,r,v,y];linarith only[E,U,V,a7,b8,bad62,d1,d2,plusaug2,pluscongrestY2,plusex856,plusnewg,plusnewy,plusplusE389,r,v,y]
   ·rcases plusplusE389 with plusplusE389|plusplusE389;linarith only[B,d2,plusnnI,plusplusE389,y];rcases plusex878 with plusex878|plusex878;rcases plusplusE430 with plusplusE430|plusplusE430|plusplusE430;linarith only[U,a4,a7,a9,b4,b8,bad62,c3,d2,d6,plusaug21,plusex856,plusex878,plushirestX,plusnewg,plusplusE389,plusplusE430,v,w,y];rcases pluscongrestY2 with pluscongrestY2|pluscongrestY2;linarith only[U,a7,a9,b4,b8,bad62,c3,plusaug21,pluscongrestY2,plusex856,plushirestY,plusnewg,plusplusE389,plusplusE430,v,y];rcases plusaug2 with plusaug2|plusaug2|plusaug2;rcases plusplusE390 with plusplusE390|plusplusE390;linarith only[D,E,a7,b4,b8,bad62,c1,d1,d4,n,plusaug2,pluscongrestY2,plusex856,plusnewg,plusnewy,plusplusE390,score62,v,y];linarith only[D,U,a7,a9,b4,b8,bad62,c1,c3,d4,n,plusaug2,plusaug21,plusex856,plusnewg,plusplusE390,plusplusE430,score62,v,y];linarith only[B,D,U,a7,a9,b4,bad62,c3,plusaug2,plusaug21,plusex856,plusnewg,plusnnI,plusplusE389,plusplusE430,v,y];linarith only[B,D,U,a7,a9,b8,bad62,c3,plusaug2,plusaug21,plusex856,plusnewg,plusnnI,plusplusE389,plusplusE430,v,y];linarith only[U,a4,a7,b4,b8,bad62,c3,d1,d2,d6,plusex878,plushirestX,plushirestY,plusnewy,plusplusE389,plusplusE430,v,w,y];rcases plusplusE390 with plusplusE390|plusplusE390;rcases plusplusE429 with plusplusE429|plusplusE429|plusplusE429;rcases plusintrestX with plusintrestX|plusintrestX;linarith only[U,a4,a7,b2,b8,bad62,c3,d1,plusintrestX,plusnewx,plusplusE389,plusplusE429,v,w,y];rcases a2 with a2|a2;rcases plusplusE430 with plusplusE430|plusplusE430|plusplusE430;linarith only[a2,a9,plusaug20,plusaug21,plusex878,plusintrestX,plusplusE429,plusplusE430];linarith only[B,W,a2,a4,a9,b2,b8,bad62,c3,d4,plusaug20,plusaug21,plusex856,plusex878,plusintrestX,plusnewg,plusplusE429,plusplusE430,score62,v,w];rcases plusintH with plusintH|plusintH;linarith only[A,B,E,G,a2,b2,d0,plusaug20,plusex878,plusintH,plusintrestX,plusnnI,plusplusE390,plusplusE429,plusplusE430,v];linarith only[G,U,W,a4,b8,bad62,c3,d1,plusex878,plushirestX,plusintH,plusnewx,plusplusE389,plusplusE429,v,y];rcases a6 with a6|a6;rcases plusplusE430 with plusplusE430|plusplusE430|plusplusE430;linarith only[a6,plusaug20,plusaug21,plusex878,plusintrestX,plusplusE429,plusplusE430];linarith only[a6,plusaug20,plusaug21,plusex878,plusintrestX,plusplusE429,plusplusE430];rcases plusintH with plusintH|plusintH;linarith only[A,B,E,G,a2,a6,b2,d0,plusaug20,plusex878,plusintH,plusintrestX,plusnnI,plusplusE390,plusplusE429,plusplusE430,v];linarith only[G,U,W,a4,b8,bad62,c3,d1,plusex878,plushirestX,plusintH,plusnewx,plusplusE389,plusplusE429,v,y];linarith only[B,G,U,a6,a7,a9,b8,bad62,d1,plushirestX,plusnewx,plusnnI,plusplusE390,v,y];rcases plusaug2 with plusaug2|plusaug2|plusaug2;linarith only[E,U,W,a7,b4,b6,b8,bad62,c1,c3,d1,d4,n,plusaug2,plusex856,plusex878,plusnewg,plusnewx,plusplusE390,plusplusE429,score62,v];linarith only[U,a0,a7,b4,b6,bad62,c1,c3,d4,plusaug2,plusex856,plusnewg,plusplusE390,plusplusE429,r,score62,v,y];linarith only[B,G,U,a7,b8,bad62,c3,plusaug2,plusex856,plusnewg,plusnnI,plusplusE390,plusplusE429,v,y];linarith only[U,a4,a7,b2,b8,bad62,c3,d1,plusnewx,plusplusE389,plusplusE429,v,w,y];rcases plusplusE430 with plusplusE430|plusplusE430|plusplusE430;linarith only[B,D,U,a7,a9,b4,b8,bad62,c3,plusaug21,plusex856,plusnewg,plusnnI,plusplusE390,plusplusE430,v,y];linarith only[B,D,U,a7,a9,b4,b8,bad62,c3,plusaug21,plusex856,plusnewg,plusnnI,plusplusE390,plusplusE430,v,y];rcases plusintrestX with plusintrestX|plusintrestX;rcases plusplusE454 with plusplusE454|plusplusE454;rcases plusplusE429 with plusplusE429|plusplusE429|plusplusE429;linarith only[U,V,a4,b8,bad62,c3,d1,plusaug26,plusintrestX,plusnewx,plusplusE390,plusplusE429,v,w,y];linarith only[B,a4,b2,b4,bad62,plusaug20,plusex856,plusnewg,plusnnI,plusplusE429,plusplusE430,plusplusE454,v,w];linarith only[U,V,a4,b8,bad62,c3,d1,plusaug26,plusintrestX,plusnewx,plusplusE390,plusplusE429,v,w,y];linarith only[B,D,E,U,a0,a7,b4,b8,bad62,c1,c3,d6,plusex856,plusnewg,plusnnI,plusplusE430,plusplusE454,v,y];rcases pluscongrestY2 with pluscongrestY2|pluscongrestY2;rcases plusplusE429 with plusplusE429|plusplusE429|plusplusE429;rcases plusaug2 with plusaug2|plusaug2|plusaug2;linarith only[U,V,a4,b8,bad62,c3,d1,n,plusaug2,plushirestX,plusnewx,plusplusE390,plusplusE429,v,w,y];linarith only[U,V,a4,bad62,c3,d1,plusaug2,plusaug26,plushirestX,plusnewx,plusplusE390,plusplusE429,v,w,y];rcases a2 with a2|a2;linarith only[a2,plusaug2];rcases a6 with a6|a6;linarith only[a2,a6,plusaug2];linarith only[G,U,a4,a6,a7,a9,b8,bad62,c3,d1,plushirestX,plusnewx,plusplusE390,plusplusE429,v,w,y];linarith only[pluscongrestY2,plusplusE429];linarith only[plusintrestX,plusplusE429];rcases plusplusE429 with plusplusE429|plusplusE429|plusplusE429;linarith only[pluscongrestY2,plusintrestX,plusplusE429];rcases plusplusE454 with plusplusE454|plusplusE454;linarith only[B,a4,b2,b4,bad62,plusaug20,plusex856,plusnewg,plusnnI,plusplusE429,plusplusE430,plusplusE454,v,w];linarith only[B,E,U,a7,b4,b8,bad62,c3,d6,plusex856,plusnewg,plusnnI,plusplusE429,plusplusE430,plusplusE454,r,v,y];linarith only[plusintrestX,plusplusE429]
-
 variable {o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w fee:ℤ}
 set_option maxHeartbeats 7000000 in
 theorem r64eightB (r:Cell .eight o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w) (pr:Prior .eight k l s a d o i b yy P R H T v)
@@ -297,8 +290,8 @@ theorem r64eightB (r:Cell .eight o g a h y m k Q l R T θ g₁ f d s π₀ zd i 
  ·clear * - r35;omega
  ·clear * - hh;omega
  ·clear * - r5;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - r9;omega
  ·clear * - r10 r8;omega
  ·clear * - r11;omega
@@ -331,7 +324,7 @@ theorem r64eightB (r:Cell .eight o g a h y m k Q l R T θ g₁ f d s π₀ zd i 
  ·clear * - r32 r30 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅;omega
  ·clear * - r32 r30 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅;omega
  ·clear * - r32 r30 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - r32 r30 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅;omega
  ·clear * - r32 r30 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅;omega
  ·clear * - r32 r30 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅;omega
@@ -344,10 +337,7 @@ theorem r64eightB (r:Cell .eight o g a h y m k Q l R T θ g₁ f d s π₀ zd i 
  ·clear * - r32 r30 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅;omega
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60
 end ProofsCompanionEightB64
-
 section ProofsCompanionQb65
-set_option linter.all false
-set_option Elab.async false
 section UnitCompanionNq65
 open ProximityPrize.SubmissionBinaryLower.IntSum67
 set_option autoImplicit false
@@ -501,8 +491,8 @@ theorem r65nq (r:Cell .nq o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  ·clear * - hh;omega
  ·clear * - r5;omega
  ·clear * - r5;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - r9;omega
  ·clear * - r10 r8;omega
  ·clear * - r11;omega
@@ -536,20 +526,20 @@ theorem r65nq (r:Cell .nq o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  ·clear * - tw;omega
  ·clear * - nb;omega
  ·clear * - nonzero;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - nb;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - nd;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - eu ex na;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - r32;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - r45;omega
  ·clear * - ex r45;omega
  ·clear * - na r32;omega
@@ -565,7 +555,6 @@ theorem r65nq (r:Cell .nq o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  ·clear * - r20 r8;omega
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60
 end UnitCompanionNq65
-
 section UnitCompanionHb65
 open ProximityPrize.SubmissionBinaryLower.IntSum67
 set_option autoImplicit false
@@ -689,7 +678,7 @@ theorem r65hb (r:Cell .hb o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  ·clear * - r0;omega
  ·clear * - r34;omega
  ·clear * - r5;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - r9;omega
  ·clear * - r10 r8;omega
  ·clear * - r11;omega
@@ -725,7 +714,6 @@ theorem r65hb (r:Cell .hb o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  ·clear * - r20 r8;omega
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60
 end UnitCompanionHb65
-
 section UnitCompanionQb65
 open ProximityPrize.SubmissionBinaryLower.IntSum67
 set_option autoImplicit false
@@ -844,7 +832,7 @@ theorem r65qb (r:Cell .qb o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  ·clear * - r0;omega
  ·clear * - r34;omega
  ·clear * - r5;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - r9;omega
  ·clear * - r11;omega
  ·clear * - r15 r18;omega
@@ -866,14 +854,14 @@ theorem r65qb (r:Cell .qb o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  ·clear * - ex ey je op we;omega
  ·clear * - nc;omega
  ·clear * - pa;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - nc;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - ex;omega
  ·clear * - ex;omega
  ·clear * - old62;omega
  ·clear * - r26 r32 r0 r11;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - r3;omega
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60
 end UnitCompanionQb65

@@ -21,11 +21,10 @@ theorem jointU73 (small:A73.Small73 ((algebraMap K L).comp emb)) (A:NativeAlphaD
   (num:2^3*J.natDegree=524288+B.den.natDegree)
   (sites:Finset L):
   let U:=alphaY (C A.eta) B.num B.den
-
   let m:=Mass (A.secondG B) U sites
-  m≤(U.natDegree:ℤ) ∧
-  (U.natDegree≤32000 ∨ 38000≤U.natDegree ∨ 4000≤B.den.natDegree ∨
-    (32000≤U.natDegree ∧ U.natDegree≤38000 ∧ B.den.natDegree≤4000 ∧
+  m≤(U.natDegree:ℤ)∧
+  (U.natDegree≤32000∨38000≤U.natDegree∨4000≤B.den.natDegree∨
+    (32000≤U.natDegree∧U.natDegree≤38000∧B.den.natDegree≤4000∧
       5*m≤71536+2*(U.natDegree:ℤ))):=by
  intro U m
  obtain ⟨S,a,f,dy,dz,bound⟩:=prepare A B 3 J e jn en gd ed num sites low3 high3 65536
@@ -34,7 +33,6 @@ theorem jointU73 (small:A73.Small73 ((algebraMap K L).comp emb)) (A:NativeAlphaD
  change ∀ M:ℕ,Witness S M→Mass (A.secondG B) U sites≤(M:ℤ) at bound
  have t:S.U.natDegree=max (32*S.e.natDegree+16) (32*a.natDegree):=f.top
  change B.den.natDegree=8*S.e.natDegree at dz
-
  have sm:=bound _ (f.witness (f.direct S.U.natDegree le_rfl))
  refine ⟨by rw[←dy];exact sm,?_⟩
  by_cases lo:U.natDegree≤32000

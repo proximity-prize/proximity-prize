@@ -17,7 +17,7 @@ theorem SB73F32x1153n0mid:Rules53 .f 32 ⟨7936,7936,-22912,5516,5940,-11456,-24
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
   obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
   change ZeroP45 _ _ _ _ _ at cost
-  have cc:4*(k-r+w)≤ -32 ∨ 0≤4*(k-r+w):=by omega
+  have cc:4*(k-r+w)≤ -32∨0≤4*(k-r+w):=by omega
   rcases cost with ⟨t0,l0,x0,y0⟩|⟨t0,y0⟩|⟨t0,y0⟩
   ·linarith only[t0,erz,ezr,h.q.hc,h.pay.pole.1,un,l0,x0,y0]
   ·linarith only[erz,h.q.hc,ezr,h.pay.pole.1,un,h.q.hL,h.q.hX,y0,t0]

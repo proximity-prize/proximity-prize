@@ -1,7 +1,9 @@
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
-set_option linter.all false
+-- Base 64.73 proof from Meganpark980320 (ebce8e3d/6cccd0c9); certificate form after dadon's public ticket f742c3a6.
 set_option Elab.async false
+set_option linter.all false
+
 /-! Reflexive Farkas certificates for linear integer arithmetic (speed only).
 
 A `linarith only [h₁, …, hₙ]` leaf over `ℤ` is replaced by a plain term `FQ.fN k i h₁ … hₙ`.
@@ -71,6 +73,9 @@ noncomputable def isEq (r : R) : Bool :=
   @R.casesOn (fun _ => Bool) r (fun _ _ => false) (fun _ _ => false) (fun _ _ => false)
     (fun _ _ => false) (fun _ _ => true)
 
+noncomputable def nonnegI (w : Int) : Bool :=
+  @Int.casesOn (fun _ => Bool) w (fun _ => true) (fun _ => false)
+
 /-- `(Σ wᵢ·valᵢ, Σ |wᵢ|·rnᵢ, every inequality weight is nonnegative)` -/
 noncomputable def run (env : List Int) (rs : List R) : List Int → Int × Nat × Bool :=
   @List.rec R (fun _ => List Int → Int × Nat × Bool) (fun _ => (0, 0, true))
@@ -78,7 +83,7 @@ noncomputable def run (env : List Int) (rs : List R) : List Int → Int × Nat �
       (fun w ws' => @Prod.casesOn Int (Nat × Bool) (fun _ => Int × Nat × Bool) (ih ws')
         (fun v mo => @Prod.casesOn Nat Bool (fun _ => Int × Nat × Bool) mo
           (fun m ok => (Int.add v (Int.mul w (val env r)), Nat.add m (Nat.mul w.natAbs (rn r)),
-            (isEq r || decide (0 ≤ w)) && ok))))) rs
+            (isEq r || nonnegI w) && ok))))) rs
 
 /-- `l = [p, p·B, p·B², …]` -/
 noncomputable def isGeo (B : Int) : Int → List Int → Bool :=
@@ -88,7 +93,9 @@ noncomputable def isGeo (B : Int) : Int → List Int → Bool :=
 noncomputable def fin (B : Int) (t : Int × Nat × Bool) : Bool :=
   @Prod.casesOn Int (Nat × Bool) (fun _ => Bool) t (fun v mo =>
     @Prod.casesOn Nat Bool (fun _ => Bool) mo (fun m ok =>
-      ok && decide (v < 0) && decide (Int.neg v ≤ (m : Int)) && decide (2 * (m : Int) < B)))
+      ok && @Int.casesOn (fun _ => Bool) v (fun _ => false) (fun k =>
+        @Int.casesOn (fun _ => Bool) B (fun bn =>
+          Nat.ble (Nat.succ k) m && Nat.blt (Nat.add m m) bn) (fun _ => false))))
 
 noncomputable def checkB (envB : List Int) (B : Int) (rs : List R) (ws : List Int) : Bool :=
   isGeo B B envB && fin B (run envB rs ws)
@@ -328,11 +335,16 @@ def combL : List R → List Int → List Int
 
 theorem run_nil (ws : List Int) : run env [] ws = (0, 0, true) := rfl
 theorem run_cons_nil (r : R) (rs : List R) : run env (r :: rs) [] = (0, 0, true) := rfl
+theorem nonnegI_eq_true (w : Int) : nonnegI w = true ↔ 0 ≤ w := by
+  cases w with
+  | ofNat n => simp [nonnegI]
+  | negSucc n => simp [nonnegI]
+
 theorem run_cons_cons (r : R) (rs : List R) (w : Int) (ws : List Int) :
     run env (r :: rs) (w :: ws) =
       (Int.add (run env rs ws).1 (Int.mul w (val env r)),
         Nat.add (run env rs ws).2.1 (Nat.mul w.natAbs (rn r)),
-        (isEq r || decide (0 ≤ w)) && (run env rs ws).2.2) := rfl
+        (isEq r || nonnegI w) && (run env rs ws).2.2) := rfl
 
 theorem run_fst : ∀ (rs : List R) (ws : List Int), (run env rs ws).1 = dot (combL rs ws) (1 :: env)
   | [], ws => by rw [run_nil]; cases ws <;> simp [combL, dot]
@@ -366,7 +378,7 @@ theorem run_nonneg (envB : List Int) : ∀ (rs : List R) (ws : List Int), All en
   | r :: rs, w :: ws, h, hok => by
     rw [All_cons] at h
     rw [run_cons_cons] at hok
-    simp only [Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq] at hok
+    simp only [Bool.and_eq_true, Bool.or_eq_true, nonnegI_eq_true] at hok
     have ih := run_nonneg envB rs ws h.2 hok.2
     have hv := val_nonneg env r h.1
     rw [combL, dot_addL, dot_scaleL, ← val_eq]
@@ -426,9 +438,20 @@ theorem dot_zero_of_horner (B : Int) (M : Nat) (hB : 2 * (M : Int) < B) :
       simp only [List.length_cons, Nat.add_right_cancel_iff] at he
       rw [dot, ha, dot_zero_of_horner B M hB n g hb.2 hz e he]; simp
 
-theorem fin_eq (B V : Int) (m : Nat) (ok : Bool) :
-    fin B (V, m, ok) = (ok && decide (V < 0) && decide (Int.neg V ≤ (m : Int)) && decide (2 * (m : Int) < B)) :=
-  rfl
+theorem fin_spec (B V : Int) (m : Nat) (ok : Bool) (h : fin B (V, m, ok) = true) :
+    ok = true ∧ V < 0 ∧ Int.neg V ≤ (m : Int) ∧ 2 * (m : Int) < B := by
+  cases V with
+  | ofNat n => simp [fin] at h
+  | negSucc k =>
+    cases B with
+    | negSucc b => simp [fin] at h
+    | ofNat bn =>
+      change (ok && (Nat.ble (Nat.succ k) m && Nat.blt (Nat.add m m) bn)) = true at h
+      simp only [Bool.and_eq_true, Nat.ble_eq, Nat.blt_eq, Nat.add_eq] at h
+      refine ⟨h.1, ?_, ?_, ?_⟩
+      · omega
+      · show (Int.ofNat (Nat.succ k)) ≤ (m : Int); rw [Int.ofNat_eq_coe]; omega
+      · rw [Int.ofNat_eq_coe]; omega
 
 theorem checkB_eq (envB : List Int) (B : Int) (rs : List R) (ws : List Int) :
     checkB envB B rs ws = (isGeo B B envB && fin B (run envB rs ws)) := rfl
@@ -445,9 +468,7 @@ theorem refuteB (env envB : List Int) (B : Int) (rs : List R) (ws : List Int) (h
   have hok := run_nonneg env envB rs ws h
   generalize hr : run envB rs ws = t at hfin hV hM hok
   obtain ⟨V, m, ok⟩ := t
-  rw [fin_eq] at hfin
-  simp only [Bool.and_eq_true, decide_eq_true_eq] at hfin
-  obtain ⟨⟨⟨hok', hneg⟩, hVm⟩, hB⟩ := hfin
+  obtain ⟨hok', hneg, hVm, hB⟩ := fin_spec B V m ok hfin
   have h0 := hok hok'
   simp only at hV hM
   have hVm' : -V ≤ (m : Int) := hVm
@@ -567,12 +588,17 @@ structure C where
 def bb (n : Nat) : Int :=
   if n ≤ 10 then 2147483648 else if 22 ≤ n then 33554432 else 72057594037927936
 
+noncomputable def okCEnv (B : Int) (g : List Int) (c : C) : Bool :=
+  @C.casesOn (fun _ => Bool) c (fun rs ws => fin B (run g rs ws))
+
+noncomputable def allOkEnv (B : Int) (g : List Int) (cs : List C) : Bool :=
+  @List.rec C (fun _ => Bool) true (fun c _ ih => okCEnv B g c && ih) cs
+
 noncomputable def okC (n : Nat) (c : C) : Bool :=
-  @C.casesOn (fun _ => Bool) c (fun rs ws =>
-    fin (bb n) (run (geoList (bb n) n (bb n)) rs ws))
+  okCEnv (bb n) (geoList (bb n) n (bb n)) c
 
 noncomputable def allOk (n : Nat) (cs : List C) : Bool :=
-  @List.rec C (fun _ => Bool) true (fun c _ ih => okC n c && ih) cs
+  allOkEnv (bb n) (geoList (bb n) n (bb n)) cs
 
 /-- the certificate refuting `1 ≤ 0`, returned past the end of a chunk -/
 def dflt : C := ⟨[.le (.k 1) (.k 0)], [1]⟩
@@ -589,20 +615,32 @@ theorem geoList_valid (B : Int) (m : Nat) : ∀ p : Int, isGeo B p (geoList B m 
     show (decide (p = p) && isGeo B (Int.mul p B) (geoList B m (Int.mul p B))) = true
     rw [ih]; simp
 
-theorem okC_dflt (n : Nat) : okC n dflt = true := by
-  show fin (bb n) (run (geoList (bb n) n (bb n)) [.le (.k 1) (.k 0)] [1]) = true
-  generalize geoList (bb n) n (bb n) = l
-  unfold bb
-  split_ifs <;> rfl
+theorem okCEnv_dflt (B : Int) (g : List Int) (hB : (4 : Int) < B) : okCEnv B g dflt = true := by
+  cases B with
+  | negSucc _ => omega
+  | ofNat bn =>
+    change (true && (Nat.ble 1 2 && Nat.blt 4 bn)) = true
+    simp only [Bool.and_eq_true, Nat.ble_eq, Nat.blt_eq]
+    rw [Int.ofNat_eq_coe] at hB
+    exact ⟨trivial, by omega, by omega⟩
 
-theorem okC_getC (n : Nat) : ∀ (cs : List C) (i : Nat), allOk n cs = true → okC n (getC cs i) = true
-  | [], _, _ => okC_dflt n
+theorem okCEnv_getC (B : Int) (g : List Int) (hB : (4 : Int) < B) :
+    ∀ (cs : List C) (i : Nat), allOkEnv B g cs = true → okCEnv B g (getC cs i) = true
+  | [], _, _ => okCEnv_dflt B g hB
   | c :: cs, i, h => by
-    have h' : (okC n c && allOk n cs) = true := h
+    have h' : (okCEnv B g c && allOkEnv B g cs) = true := h
     rw [Bool.and_eq_true] at h'
     cases i with
     | zero => exact h'.1
-    | succ j => exact okC_getC n cs j h'.2
+    | succ j => exact okCEnv_getC B g hB cs j h'.2
+
+theorem okC_dflt (n : Nat) : okC n dflt = true := by
+  apply okCEnv_dflt
+  unfold bb; split_ifs <;> omega
+
+theorem okC_getC (n : Nat) (cs : List C) (i : Nat) (h : allOk n cs = true) :
+    okC n (getC cs i) = true := by
+  apply okCEnv_getC _ _ (by unfold bb; split_ifs <;> omega) cs i h
 
 theorem refuteC (env : List Int) (n : Nat) (cs : List C) (h : allOk n cs = true) (i : Nat)
     (hs : All env (getC cs i).rs) (hlen : env.length = n) : False := by
@@ -736,5 +774,440 @@ theorem f25 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x
 theorem f26 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 x21 x22 x23 x24 x25 : Int} {cs : List C} (h : allOk 26 cs = true) (i : Nat) :
     ApplyRows [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20, x21, x22, x23, x24, x25] (getC cs i).rs :=
   applyC [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20, x21, x22, x23, x24, x25] 26 cs h i rfl
+
+/-! Custom-base variants for certificates with large coefficients or weights. -/
+
+noncomputable def gt4I (B : Int) : Bool :=
+  @Int.casesOn (fun _ => Bool) B (fun bn => Nat.blt 4 bn) (fun _ => false)
+
+theorem gt4I_spec (B : Int) (h : gt4I B = true) : (4 : Int) < B := by
+  cases B with
+  | negSucc _ => simp [gt4I] at h
+  | ofNat bn =>
+    change Nat.blt 4 bn = true at h
+    rw [Nat.blt_eq] at h
+    rw [Int.ofNat_eq_coe]
+    omega
+
+noncomputable def okCB (B : Int) (n : Nat) (c : C) : Bool :=
+  okCEnv B (geoList B n B) c
+
+noncomputable def allOkBAux (B : Int) (n : Nat) (cs : List C) : Bool :=
+  allOkEnv B (geoList B n B) cs
+
+noncomputable def allOkB (B : Int) (n : Nat) (cs : List C) : Bool :=
+  gt4I B && allOkBAux B n cs
+
+theorem okCB_dflt (B : Int) (n : Nat) (hB : (4 : Int) < B) : okCB B n dflt = true :=
+  okCEnv_dflt B (geoList B n B) hB
+
+theorem okCB_getC (B : Int) (n : Nat) (hB : (4 : Int) < B) (cs : List C) (i : Nat)
+    (h : allOkBAux B n cs = true) : okCB B n (getC cs i) = true :=
+  okCEnv_getC B (geoList B n B) hB cs i h
+
+theorem refuteCB (env : List Int) (B : Int) (n : Nat) (cs : List C) (h : allOkB B n cs = true) (i : Nat)
+    (hs : All env (getC cs i).rs) (hlen : env.length = n) : False := by
+  have h' : (gt4I B && allOkBAux B n cs) = true := h
+  rw [Bool.and_eq_true] at h'
+  have hc := okCB_getC B n (gt4I_spec B h'.1) cs i h'.2
+  revert hs hc
+  cases getC cs i with
+  | mk rs ws =>
+    intro hs hc
+    apply proveG_false env n B rs ws hs hlen
+    rw [checkB_eq, geoList_valid]
+    exact hc
+
+theorem applyCB (env : List Int) (B : Int) (n : Nat) (cs : List C) (h : allOkB B n cs = true) (i : Nat)
+    (hlen : env.length = n) : ApplyRows env (getC cs i).rs :=
+  curryRows env _ (fun hs => refuteCB env B n cs h i hs hlen)
+
+theorem fB1 {x0 : Int} {B : Int} {cs : List C} (h : allOkB B 1 cs = true) (i : Nat) :
+    ApplyRows [x0] (getC cs i).rs :=
+  applyCB [x0] B 1 cs h i rfl
+
+theorem fB2 {x0 x1 : Int} {B : Int} {cs : List C} (h : allOkB B 2 cs = true) (i : Nat) :
+    ApplyRows [x0, x1] (getC cs i).rs :=
+  applyCB [x0, x1] B 2 cs h i rfl
+
+theorem fB3 {x0 x1 x2 : Int} {B : Int} {cs : List C} (h : allOkB B 3 cs = true) (i : Nat) :
+    ApplyRows [x0, x1, x2] (getC cs i).rs :=
+  applyCB [x0, x1, x2] B 3 cs h i rfl
+
+theorem fB4 {x0 x1 x2 x3 : Int} {B : Int} {cs : List C} (h : allOkB B 4 cs = true) (i : Nat) :
+    ApplyRows [x0, x1, x2, x3] (getC cs i).rs :=
+  applyCB [x0, x1, x2, x3] B 4 cs h i rfl
+
+theorem fB5 {x0 x1 x2 x3 x4 : Int} {B : Int} {cs : List C} (h : allOkB B 5 cs = true) (i : Nat) :
+    ApplyRows [x0, x1, x2, x3, x4] (getC cs i).rs :=
+  applyCB [x0, x1, x2, x3, x4] B 5 cs h i rfl
+
+theorem fB6 {x0 x1 x2 x3 x4 x5 : Int} {B : Int} {cs : List C} (h : allOkB B 6 cs = true) (i : Nat) :
+    ApplyRows [x0, x1, x2, x3, x4, x5] (getC cs i).rs :=
+  applyCB [x0, x1, x2, x3, x4, x5] B 6 cs h i rfl
+
+theorem fB7 {x0 x1 x2 x3 x4 x5 x6 : Int} {B : Int} {cs : List C} (h : allOkB B 7 cs = true) (i : Nat) :
+    ApplyRows [x0, x1, x2, x3, x4, x5, x6] (getC cs i).rs :=
+  applyCB [x0, x1, x2, x3, x4, x5, x6] B 7 cs h i rfl
+
+theorem fB8 {x0 x1 x2 x3 x4 x5 x6 x7 : Int} {B : Int} {cs : List C} (h : allOkB B 8 cs = true) (i : Nat) :
+    ApplyRows [x0, x1, x2, x3, x4, x5, x6, x7] (getC cs i).rs :=
+  applyCB [x0, x1, x2, x3, x4, x5, x6, x7] B 8 cs h i rfl
+
+theorem fB9 {x0 x1 x2 x3 x4 x5 x6 x7 x8 : Int} {B : Int} {cs : List C} (h : allOkB B 9 cs = true) (i : Nat) :
+    ApplyRows [x0, x1, x2, x3, x4, x5, x6, x7, x8] (getC cs i).rs :=
+  applyCB [x0, x1, x2, x3, x4, x5, x6, x7, x8] B 9 cs h i rfl
+
+theorem fB10 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 : Int} {B : Int} {cs : List C} (h : allOkB B 10 cs = true) (i : Nat) :
+    ApplyRows [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9] (getC cs i).rs :=
+  applyCB [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9] B 10 cs h i rfl
+
+theorem fB11 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 : Int} {B : Int} {cs : List C} (h : allOkB B 11 cs = true) (i : Nat) :
+    ApplyRows [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10] (getC cs i).rs :=
+  applyCB [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10] B 11 cs h i rfl
+
+theorem fB12 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 : Int} {B : Int} {cs : List C} (h : allOkB B 12 cs = true) (i : Nat) :
+    ApplyRows [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11] (getC cs i).rs :=
+  applyCB [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11] B 12 cs h i rfl
+
+theorem fB13 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 : Int} {B : Int} {cs : List C} (h : allOkB B 13 cs = true) (i : Nat) :
+    ApplyRows [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12] (getC cs i).rs :=
+  applyCB [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12] B 13 cs h i rfl
+
+theorem fB14 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 : Int} {B : Int} {cs : List C} (h : allOkB B 14 cs = true) (i : Nat) :
+    ApplyRows [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13] (getC cs i).rs :=
+  applyCB [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13] B 14 cs h i rfl
+
+theorem fB15 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 : Int} {B : Int} {cs : List C} (h : allOkB B 15 cs = true) (i : Nat) :
+    ApplyRows [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14] (getC cs i).rs :=
+  applyCB [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14] B 15 cs h i rfl
+
+theorem fB16 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 : Int} {B : Int} {cs : List C} (h : allOkB B 16 cs = true) (i : Nat) :
+    ApplyRows [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15] (getC cs i).rs :=
+  applyCB [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15] B 16 cs h i rfl
+
+theorem fB17 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 : Int} {B : Int} {cs : List C} (h : allOkB B 17 cs = true) (i : Nat) :
+    ApplyRows [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16] (getC cs i).rs :=
+  applyCB [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16] B 17 cs h i rfl
+
+theorem fB18 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 : Int} {B : Int} {cs : List C} (h : allOkB B 18 cs = true) (i : Nat) :
+    ApplyRows [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17] (getC cs i).rs :=
+  applyCB [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17] B 18 cs h i rfl
+
+theorem fB19 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 : Int} {B : Int} {cs : List C} (h : allOkB B 19 cs = true) (i : Nat) :
+    ApplyRows [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18] (getC cs i).rs :=
+  applyCB [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18] B 19 cs h i rfl
+
+theorem fB20 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 : Int} {B : Int} {cs : List C} (h : allOkB B 20 cs = true) (i : Nat) :
+    ApplyRows [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19] (getC cs i).rs :=
+  applyCB [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19] B 20 cs h i rfl
+
+theorem fB21 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 : Int} {B : Int} {cs : List C} (h : allOkB B 21 cs = true) (i : Nat) :
+    ApplyRows [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20] (getC cs i).rs :=
+  applyCB [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20] B 21 cs h i rfl
+
+theorem fB22 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 x21 : Int} {B : Int} {cs : List C} (h : allOkB B 22 cs = true) (i : Nat) :
+    ApplyRows [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20, x21] (getC cs i).rs :=
+  applyCB [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20, x21] B 22 cs h i rfl
+
+theorem fB23 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 x21 x22 : Int} {B : Int} {cs : List C} (h : allOkB B 23 cs = true) (i : Nat) :
+    ApplyRows [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20, x21, x22] (getC cs i).rs :=
+  applyCB [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20, x21, x22] B 23 cs h i rfl
+
+theorem fB24 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 x21 x22 x23 : Int} {B : Int} {cs : List C} (h : allOkB B 24 cs = true) (i : Nat) :
+    ApplyRows [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20, x21, x22, x23] (getC cs i).rs :=
+  applyCB [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20, x21, x22, x23] B 24 cs h i rfl
+
+theorem fB25 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 x21 x22 x23 x24 : Int} {B : Int} {cs : List C} (h : allOkB B 25 cs = true) (i : Nat) :
+    ApplyRows [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20, x21, x22, x23, x24] (getC cs i).rs :=
+  applyCB [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20, x21, x22, x23, x24] B 25 cs h i rfl
+
+theorem fB26 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 x21 x22 x23 x24 x25 : Int} {B : Int} {cs : List C} (h : allOkB B 26 cs = true) (i : Nat) :
+    ApplyRows [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20, x21, x22, x23, x24, x25] (getC cs i).rs :=
+  applyCB [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20, x21, x22, x23, x24, x25] B 26 cs h i rfl
+
+/-! Direct inequality continuation (goal `.lt b a` placed last) to avoid per-leaf `Int.not_lt.mp` wrappers. -/
+
+@[reducible] noncomputable def ApplyLe (env : List Int) : List R → Prop
+  | [] => False
+  | [r] => @R.casesOn (fun _ => Prop) r
+      (fun a b => den env a ≤ den env b → False)
+      (fun a b => den env b ≤ den env a)
+      (fun a b => den env a ≥ den env b → False)
+      (fun a b => den env a > den env b → False)
+      (fun a b => den env a = den env b → False)
+  | r :: r2 :: rs => rden env r → ApplyLe env (r2 :: rs)
+
+theorem applyLe_of_applyRows (env : List Int) : ∀ rs : List R, ApplyRows env rs → ApplyLe env rs
+  | [], h => h
+  | [R.lt _ _], h => Int.not_lt.mp h
+  | [R.le _ _], h => h
+  | [R.ge _ _], h => h
+  | [R.gt _ _], h => h
+  | [R.eq _ _], h => h
+  | _ :: r2 :: rs, h => fun hr => applyLe_of_applyRows env (r2 :: rs) (h hr)
+
+theorem applyLeC (env : List Int) (n : Nat) (cs : List C) (h : allOk n cs = true) (i : Nat)
+    (hlen : env.length = n) : ApplyLe env (getC cs i).rs :=
+  applyLe_of_applyRows env _ (applyC env n cs h i hlen)
+
+theorem applyLeCB (env : List Int) (B : Int) (n : Nat) (cs : List C) (h : allOkB B n cs = true) (i : Nat)
+    (hlen : env.length = n) : ApplyLe env (getC cs i).rs :=
+  applyLe_of_applyRows env _ (applyCB env B n cs h i hlen)
+
+theorem l1 {x0 : Int} {cs : List C} (h : allOk 1 cs = true) (i : Nat) :
+    ApplyLe [x0] (getC cs i).rs :=
+  applyLeC [x0] 1 cs h i rfl
+
+theorem l2 {x0 x1 : Int} {cs : List C} (h : allOk 2 cs = true) (i : Nat) :
+    ApplyLe [x0, x1] (getC cs i).rs :=
+  applyLeC [x0, x1] 2 cs h i rfl
+
+theorem l3 {x0 x1 x2 : Int} {cs : List C} (h : allOk 3 cs = true) (i : Nat) :
+    ApplyLe [x0, x1, x2] (getC cs i).rs :=
+  applyLeC [x0, x1, x2] 3 cs h i rfl
+
+theorem l4 {x0 x1 x2 x3 : Int} {cs : List C} (h : allOk 4 cs = true) (i : Nat) :
+    ApplyLe [x0, x1, x2, x3] (getC cs i).rs :=
+  applyLeC [x0, x1, x2, x3] 4 cs h i rfl
+
+theorem l5 {x0 x1 x2 x3 x4 : Int} {cs : List C} (h : allOk 5 cs = true) (i : Nat) :
+    ApplyLe [x0, x1, x2, x3, x4] (getC cs i).rs :=
+  applyLeC [x0, x1, x2, x3, x4] 5 cs h i rfl
+
+theorem l6 {x0 x1 x2 x3 x4 x5 : Int} {cs : List C} (h : allOk 6 cs = true) (i : Nat) :
+    ApplyLe [x0, x1, x2, x3, x4, x5] (getC cs i).rs :=
+  applyLeC [x0, x1, x2, x3, x4, x5] 6 cs h i rfl
+
+theorem l7 {x0 x1 x2 x3 x4 x5 x6 : Int} {cs : List C} (h : allOk 7 cs = true) (i : Nat) :
+    ApplyLe [x0, x1, x2, x3, x4, x5, x6] (getC cs i).rs :=
+  applyLeC [x0, x1, x2, x3, x4, x5, x6] 7 cs h i rfl
+
+theorem l8 {x0 x1 x2 x3 x4 x5 x6 x7 : Int} {cs : List C} (h : allOk 8 cs = true) (i : Nat) :
+    ApplyLe [x0, x1, x2, x3, x4, x5, x6, x7] (getC cs i).rs :=
+  applyLeC [x0, x1, x2, x3, x4, x5, x6, x7] 8 cs h i rfl
+
+theorem l9 {x0 x1 x2 x3 x4 x5 x6 x7 x8 : Int} {cs : List C} (h : allOk 9 cs = true) (i : Nat) :
+    ApplyLe [x0, x1, x2, x3, x4, x5, x6, x7, x8] (getC cs i).rs :=
+  applyLeC [x0, x1, x2, x3, x4, x5, x6, x7, x8] 9 cs h i rfl
+
+theorem l10 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 : Int} {cs : List C} (h : allOk 10 cs = true) (i : Nat) :
+    ApplyLe [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9] (getC cs i).rs :=
+  applyLeC [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9] 10 cs h i rfl
+
+theorem l11 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 : Int} {cs : List C} (h : allOk 11 cs = true) (i : Nat) :
+    ApplyLe [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10] (getC cs i).rs :=
+  applyLeC [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10] 11 cs h i rfl
+
+theorem l12 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 : Int} {cs : List C} (h : allOk 12 cs = true) (i : Nat) :
+    ApplyLe [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11] (getC cs i).rs :=
+  applyLeC [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11] 12 cs h i rfl
+
+theorem l13 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 : Int} {cs : List C} (h : allOk 13 cs = true) (i : Nat) :
+    ApplyLe [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12] (getC cs i).rs :=
+  applyLeC [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12] 13 cs h i rfl
+
+theorem l14 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 : Int} {cs : List C} (h : allOk 14 cs = true) (i : Nat) :
+    ApplyLe [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13] (getC cs i).rs :=
+  applyLeC [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13] 14 cs h i rfl
+
+theorem l15 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 : Int} {cs : List C} (h : allOk 15 cs = true) (i : Nat) :
+    ApplyLe [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14] (getC cs i).rs :=
+  applyLeC [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14] 15 cs h i rfl
+
+theorem l16 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 : Int} {cs : List C} (h : allOk 16 cs = true) (i : Nat) :
+    ApplyLe [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15] (getC cs i).rs :=
+  applyLeC [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15] 16 cs h i rfl
+
+theorem l17 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 : Int} {cs : List C} (h : allOk 17 cs = true) (i : Nat) :
+    ApplyLe [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16] (getC cs i).rs :=
+  applyLeC [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16] 17 cs h i rfl
+
+theorem l18 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 : Int} {cs : List C} (h : allOk 18 cs = true) (i : Nat) :
+    ApplyLe [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17] (getC cs i).rs :=
+  applyLeC [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17] 18 cs h i rfl
+
+theorem l19 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 : Int} {cs : List C} (h : allOk 19 cs = true) (i : Nat) :
+    ApplyLe [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18] (getC cs i).rs :=
+  applyLeC [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18] 19 cs h i rfl
+
+theorem l20 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 : Int} {cs : List C} (h : allOk 20 cs = true) (i : Nat) :
+    ApplyLe [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19] (getC cs i).rs :=
+  applyLeC [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19] 20 cs h i rfl
+
+theorem l21 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 : Int} {cs : List C} (h : allOk 21 cs = true) (i : Nat) :
+    ApplyLe [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20] (getC cs i).rs :=
+  applyLeC [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20] 21 cs h i rfl
+
+theorem l22 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 x21 : Int} {cs : List C} (h : allOk 22 cs = true) (i : Nat) :
+    ApplyLe [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20, x21] (getC cs i).rs :=
+  applyLeC [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20, x21] 22 cs h i rfl
+
+theorem l23 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 x21 x22 : Int} {cs : List C} (h : allOk 23 cs = true) (i : Nat) :
+    ApplyLe [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20, x21, x22] (getC cs i).rs :=
+  applyLeC [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20, x21, x22] 23 cs h i rfl
+
+theorem l24 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 x21 x22 x23 : Int} {cs : List C} (h : allOk 24 cs = true) (i : Nat) :
+    ApplyLe [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20, x21, x22, x23] (getC cs i).rs :=
+  applyLeC [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20, x21, x22, x23] 24 cs h i rfl
+
+theorem l25 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 x21 x22 x23 x24 : Int} {cs : List C} (h : allOk 25 cs = true) (i : Nat) :
+    ApplyLe [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20, x21, x22, x23, x24] (getC cs i).rs :=
+  applyLeC [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20, x21, x22, x23, x24] 25 cs h i rfl
+
+theorem l26 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 x21 x22 x23 x24 x25 : Int} {cs : List C} (h : allOk 26 cs = true) (i : Nat) :
+    ApplyLe [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20, x21, x22, x23, x24, x25] (getC cs i).rs :=
+  applyLeC [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20, x21, x22, x23, x24, x25] 26 cs h i rfl
+
+theorem lB1 {x0 : Int} {B : Int} {cs : List C} (h : allOkB B 1 cs = true) (i : Nat) :
+    ApplyLe [x0] (getC cs i).rs :=
+  applyLeCB [x0] B 1 cs h i rfl
+
+theorem lB2 {x0 x1 : Int} {B : Int} {cs : List C} (h : allOkB B 2 cs = true) (i : Nat) :
+    ApplyLe [x0, x1] (getC cs i).rs :=
+  applyLeCB [x0, x1] B 2 cs h i rfl
+
+theorem lB3 {x0 x1 x2 : Int} {B : Int} {cs : List C} (h : allOkB B 3 cs = true) (i : Nat) :
+    ApplyLe [x0, x1, x2] (getC cs i).rs :=
+  applyLeCB [x0, x1, x2] B 3 cs h i rfl
+
+theorem lB4 {x0 x1 x2 x3 : Int} {B : Int} {cs : List C} (h : allOkB B 4 cs = true) (i : Nat) :
+    ApplyLe [x0, x1, x2, x3] (getC cs i).rs :=
+  applyLeCB [x0, x1, x2, x3] B 4 cs h i rfl
+
+theorem lB5 {x0 x1 x2 x3 x4 : Int} {B : Int} {cs : List C} (h : allOkB B 5 cs = true) (i : Nat) :
+    ApplyLe [x0, x1, x2, x3, x4] (getC cs i).rs :=
+  applyLeCB [x0, x1, x2, x3, x4] B 5 cs h i rfl
+
+theorem lB6 {x0 x1 x2 x3 x4 x5 : Int} {B : Int} {cs : List C} (h : allOkB B 6 cs = true) (i : Nat) :
+    ApplyLe [x0, x1, x2, x3, x4, x5] (getC cs i).rs :=
+  applyLeCB [x0, x1, x2, x3, x4, x5] B 6 cs h i rfl
+
+theorem lB7 {x0 x1 x2 x3 x4 x5 x6 : Int} {B : Int} {cs : List C} (h : allOkB B 7 cs = true) (i : Nat) :
+    ApplyLe [x0, x1, x2, x3, x4, x5, x6] (getC cs i).rs :=
+  applyLeCB [x0, x1, x2, x3, x4, x5, x6] B 7 cs h i rfl
+
+theorem lB8 {x0 x1 x2 x3 x4 x5 x6 x7 : Int} {B : Int} {cs : List C} (h : allOkB B 8 cs = true) (i : Nat) :
+    ApplyLe [x0, x1, x2, x3, x4, x5, x6, x7] (getC cs i).rs :=
+  applyLeCB [x0, x1, x2, x3, x4, x5, x6, x7] B 8 cs h i rfl
+
+theorem lB9 {x0 x1 x2 x3 x4 x5 x6 x7 x8 : Int} {B : Int} {cs : List C} (h : allOkB B 9 cs = true) (i : Nat) :
+    ApplyLe [x0, x1, x2, x3, x4, x5, x6, x7, x8] (getC cs i).rs :=
+  applyLeCB [x0, x1, x2, x3, x4, x5, x6, x7, x8] B 9 cs h i rfl
+
+theorem lB10 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 : Int} {B : Int} {cs : List C} (h : allOkB B 10 cs = true) (i : Nat) :
+    ApplyLe [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9] (getC cs i).rs :=
+  applyLeCB [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9] B 10 cs h i rfl
+
+theorem lB11 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 : Int} {B : Int} {cs : List C} (h : allOkB B 11 cs = true) (i : Nat) :
+    ApplyLe [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10] (getC cs i).rs :=
+  applyLeCB [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10] B 11 cs h i rfl
+
+theorem lB12 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 : Int} {B : Int} {cs : List C} (h : allOkB B 12 cs = true) (i : Nat) :
+    ApplyLe [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11] (getC cs i).rs :=
+  applyLeCB [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11] B 12 cs h i rfl
+
+theorem lB13 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 : Int} {B : Int} {cs : List C} (h : allOkB B 13 cs = true) (i : Nat) :
+    ApplyLe [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12] (getC cs i).rs :=
+  applyLeCB [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12] B 13 cs h i rfl
+
+theorem lB14 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 : Int} {B : Int} {cs : List C} (h : allOkB B 14 cs = true) (i : Nat) :
+    ApplyLe [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13] (getC cs i).rs :=
+  applyLeCB [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13] B 14 cs h i rfl
+
+theorem lB15 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 : Int} {B : Int} {cs : List C} (h : allOkB B 15 cs = true) (i : Nat) :
+    ApplyLe [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14] (getC cs i).rs :=
+  applyLeCB [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14] B 15 cs h i rfl
+
+theorem lB16 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 : Int} {B : Int} {cs : List C} (h : allOkB B 16 cs = true) (i : Nat) :
+    ApplyLe [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15] (getC cs i).rs :=
+  applyLeCB [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15] B 16 cs h i rfl
+
+theorem lB17 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 : Int} {B : Int} {cs : List C} (h : allOkB B 17 cs = true) (i : Nat) :
+    ApplyLe [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16] (getC cs i).rs :=
+  applyLeCB [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16] B 17 cs h i rfl
+
+theorem lB18 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 : Int} {B : Int} {cs : List C} (h : allOkB B 18 cs = true) (i : Nat) :
+    ApplyLe [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17] (getC cs i).rs :=
+  applyLeCB [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17] B 18 cs h i rfl
+
+theorem lB19 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 : Int} {B : Int} {cs : List C} (h : allOkB B 19 cs = true) (i : Nat) :
+    ApplyLe [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18] (getC cs i).rs :=
+  applyLeCB [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18] B 19 cs h i rfl
+
+theorem lB20 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 : Int} {B : Int} {cs : List C} (h : allOkB B 20 cs = true) (i : Nat) :
+    ApplyLe [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19] (getC cs i).rs :=
+  applyLeCB [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19] B 20 cs h i rfl
+
+theorem lB21 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 : Int} {B : Int} {cs : List C} (h : allOkB B 21 cs = true) (i : Nat) :
+    ApplyLe [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20] (getC cs i).rs :=
+  applyLeCB [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20] B 21 cs h i rfl
+
+theorem lB22 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 x21 : Int} {B : Int} {cs : List C} (h : allOkB B 22 cs = true) (i : Nat) :
+    ApplyLe [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20, x21] (getC cs i).rs :=
+  applyLeCB [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20, x21] B 22 cs h i rfl
+
+theorem lB23 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 x21 x22 : Int} {B : Int} {cs : List C} (h : allOkB B 23 cs = true) (i : Nat) :
+    ApplyLe [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20, x21, x22] (getC cs i).rs :=
+  applyLeCB [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20, x21, x22] B 23 cs h i rfl
+
+theorem lB24 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 x21 x22 x23 : Int} {B : Int} {cs : List C} (h : allOkB B 24 cs = true) (i : Nat) :
+    ApplyLe [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20, x21, x22, x23] (getC cs i).rs :=
+  applyLeCB [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20, x21, x22, x23] B 24 cs h i rfl
+
+theorem lB25 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 x21 x22 x23 x24 : Int} {B : Int} {cs : List C} (h : allOkB B 25 cs = true) (i : Nat) :
+    ApplyLe [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20, x21, x22, x23, x24] (getC cs i).rs :=
+  applyLeCB [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20, x21, x22, x23, x24] B 25 cs h i rfl
+
+theorem lB26 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 x21 x22 x23 x24 x25 : Int} {B : Int} {cs : List C} (h : allOkB B 26 cs = true) (i : Nat) :
+    ApplyLe [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20, x21, x22, x23, x24, x25] (getC cs i).rs :=
+  applyLeCB [x0, x1, x2, x3, x4, x5, x6, x7, x8, x9, x10, x11, x12, x13, x14, x15, x16, x17, x18, x19, x20, x21, x22, x23, x24, x25] B 26 cs h i rfl
+
+/-! Compact certificate constructor aliases shared across proof modules. -/
+namespace S
+abbrev a := FQ.E.add
+abbrev s := FQ.E.sub
+abbrev m := FQ.E.mul
+abbrev u := FQ.E.mulr
+abbrev n := FQ.E.neg
+abbrev v := FQ.E.v
+abbrev k := FQ.E.k
+abbrev L := FQ.R.le
+abbrev T := FQ.R.lt
+abbrev G := FQ.R.ge
+abbrev H := FQ.R.gt
+abbrev E := FQ.R.eq
+abbrev p := FQ.C.mk
+abbrev v0 := FQ.E.v 0
+abbrev v1 := FQ.E.v 1
+abbrev v2 := FQ.E.v 2
+abbrev v3 := FQ.E.v 3
+abbrev v4 := FQ.E.v 4
+abbrev v5 := FQ.E.v 5
+abbrev v6 := FQ.E.v 6
+abbrev v7 := FQ.E.v 7
+abbrev v8 := FQ.E.v 8
+abbrev v9 := FQ.E.v 9
+abbrev v10 := FQ.E.v 10
+abbrev v11 := FQ.E.v 11
+abbrev v12 := FQ.E.v 12
+abbrev v13 := FQ.E.v 13
+abbrev v14 := FQ.E.v 14
+abbrev v15 := FQ.E.v 15
+abbrev v16 := FQ.E.v 16
+abbrev v17 := FQ.E.v 17
+abbrev v18 := FQ.E.v 18
+abbrev v19 := FQ.E.v 19
+abbrev v20 := FQ.E.v 20
+abbrev v21 := FQ.E.v 21
+abbrev v22 := FQ.E.v 22
+abbrev v23 := FQ.E.v 23
+abbrev v24 := FQ.E.v 24
+abbrev v25 := FQ.E.v 25
+abbrev z0 := FQ.E.k 0
+abbrev z1 := FQ.E.k 1
+theorem P {a b : Int} (h : b < a → False) : a ≤ b := Int.not_lt.mp h
+theorem Q {a b : Int} (h : b ≤ a → False) : a < b := Int.not_le.mp h
+end S
 
 end ProximityPrize.SubmissionBinaryLower.FQ

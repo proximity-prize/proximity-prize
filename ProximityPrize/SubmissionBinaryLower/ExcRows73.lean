@@ -5,8 +5,6 @@ import ProximityPrize.SubmissionBinaryLower.TailCapture49
 set_option linter.all false
 set_option Elab.async false
 section ProofsExcRows73
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.Pole48
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
 open B6402MixedDegree B6402SeedCoordinates B6402PrimarySystem B6402RegularSystem
@@ -19,7 +17,6 @@ open B6407MixedGradedShear B6402ExceptionalSystem B6407TotalDegree P64Caps.Weigh
 namespace CountExc73
 section
 def height (d k:ℕ):ℕ:=
- -- This short initial interval has a separate height ceiling.
  if k<2768 then
   (24531740000+260114800*d+210000000-1048575*k-2065700*(15776-k))/2+1
  else if k<10776 then
@@ -87,8 +84,6 @@ theorem price (q d:ℕ) (lo:36≤ d):
  have h:=mul_le_mul_of_nonneg_left (total d lo) (Nat.cast_nonneg (α:=ℤ) q)
  unfold charge at h
  linarith only[h]
-/-- For a large pivot, the price of each cancelled degree limits
-the profitable graph depth. For smaller pivots the longer test is affordable. -/
 def chargeWide64 (d k:ℕ):ℤ:=(8880-free 2200 1776 k:ℕ)*(height d k:ℤ)
 theorem chunkWide64 (d i j:ℕ) (a b c e:ℤ) (ij:i≤ j)
   (bound:∀k∈Finset.Ico i j,
@@ -261,10 +256,8 @@ theorem forcePad60 (a:ℕ) (al:a≤2048) [Fintype K] {ι:Type} {q d:ℕ} (g:Grap
   omega
  intro k hk
  have n:=Nat.mul_le_mul_left (15776-k) low
- -- The charged rows keep their original envelope. The new local order
- -- loses at most 38 per point, covered by the extra interpolation layer.
- have loss : (15776-k)*U.card ≤ (15738-k)*U.card+79691776 := by
-  have t := Nat.mul_le_mul_right U.card (show 15776-k≤15738-k+38 by omega)
+ have loss : (15776-k)*U.card ≤ (15738-k)*U.card+79691776:=by
+  have t:=Nat.mul_le_mul_right U.card (show 15776-k≤15738-k+38 by omega)
   rw [Nat.add_mul] at t
   omega
  unfold height
@@ -273,7 +266,6 @@ theorem forcePad60 (a:ℕ) (al:a≤2048) [Fintype K] {ι:Type} {q d:ℕ} (g:Grap
    (by omega) (by omega) (by linarith only[hm]) (by linarith only[hd])
   rw[mul_comm _ 2065700] at e
   omega
- -- On the charged rows the interpolation stops at 15776 - 2768.
  split
  ·have e:=padAffine60 (15776-k) 5000 13008 U.card 2065700 W (24311740000+565000000)
    (by omega) (by omega) (by linarith only[hm]) (by linarith only[hm,hd])
@@ -300,7 +292,6 @@ open B6407MixedGradedShear B6402ExceptionalSystem B6407TotalDegree P64Caps.Weigh
 namespace Count68Exc73
 section
 def height (d k:ℕ):ℕ:=
- -- In the wider graph the first price applies to columns from 2232 through 2399.
  if k<2400 then
   (21656740000+260114800*d+210000000-1048575*k-2065700*(13028-k))/2+1
  else if k<9028 then
@@ -369,7 +360,6 @@ theorem price (q d:ℕ) (lo:36≤ d):
  have h:=mul_le_mul_of_nonneg_left (total d lo) (Nat.cast_nonneg (α:=ℤ) q)
  unfold charge at h
  linarith only[h]
-/-- Charge only rows above the cutoff for the wide graph. -/
 def chargeWide64 (d k:ℕ):ℤ:=(8210-free 2200 1642 k:ℕ)*(height d k:ℤ)
 theorem chunkWide64 (d i j:ℕ) (a b c e:ℤ) (ij:i≤ j)
   (bound:∀k∈Finset.Ico i j,
@@ -483,10 +473,8 @@ theorem forcePad60 (a:ℕ) (al:a≤1642) [Fintype K] {ι:Type} {q d:ℕ} (g:Grap
   omega
  intro k hk
  have n:=Nat.mul_le_mul_left (13028-k) low
- -- The charged rows keep their original envelope. The new local order
- -- loses at most 38 per point, covered by the extra interpolation layer.
- have loss : (13028-k)*U.card ≤ (12990-k)*U.card+79691776 := by
-  have t := Nat.mul_le_mul_right U.card (show 13028-k≤12990-k+38 by omega)
+ have loss : (13028-k)*U.card ≤ (12990-k)*U.card+79691776:=by
+  have t:=Nat.mul_le_mul_right U.card (show 13028-k≤12990-k+38 by omega)
   rw [Nat.add_mul] at t
   omega
  unfold height
@@ -495,7 +483,6 @@ theorem forcePad60 (a:ℕ) (al:a≤1642) [Fintype K] {ι:Type} {q d:ℕ} (g:Grap
    (by omega) (by omega) (by linarith only[hm]) (by linarith only[hd])
   rw[mul_comm _ 2065700] at e
   omega
- -- Above this first piece, the remaining interpolation depth is at most 10628.
  split
  ·have e:=padAffine60 (13028-k) 4000 10628 U.card 2065700 W (21631740000+385000000)
    (by omega) (by omega) (by linarith only[hm]) (by linarith only[hm,hd])
@@ -511,10 +498,7 @@ end
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48
 end ProofsExcRows73
-
 section ProofsExcCapture73
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.Pole48
 open Polynomial B6402ExceptionalSystem B6402ExceptionalSupport B6401QuotInterp
 variable {K:Type} [Field K] [CharP K 2]
@@ -564,11 +548,11 @@ theorem interpolate73 {A:Type*} [Fintype A] {w W WF s q T H J JB:ℕ}
     (∑ i,Fintype.card (Seeds (primaryOrder i-orders i) (s-1) q (T-H)))+
     Fintype.card (ExceptionalColumns49 B s JB T H exceptionalDepth db)) :
   ∃ (u:Global K w W s q T) (v:Aux K primaryOrder orders s 1 q T H),
-   resultant F (source q T u) 1 s≠0∧totalDegree (source q T u)≤ J ∧
+   resultant F (source q T u) 1 s≠0∧totalDegree (source q T u)≤ J∧
    (∀ i,twOrdGE (localized (x i) (y i) (decode (width q T) u)-
-    localized (x i) (y i) fc*multiplier (decode (localWidth q (T-H)) (v i))) (primaryOrder i)) ∧
+    localized (x i) (y i) fc*multiplier (decode (localWidth q (T-H)) (v i))) (primaryOrder i))∧
    (∀ r:R,∀ l< regularDepth r,∀ j,2*primaryOrder (reg r)+3*s≤2*l+j → j≤ J+4*s →
-    ((B6402RegularSystem.phi F (x (reg r)) (y (reg r)) u).coeff j).coeff (2*l)=0) ∧
+    ((B6402RegularSystem.phi F (x (reg r)) (y (reg r)) u).coeff j).coeff (2*l)=0)∧
    (∀ r:B,remainderConditions (localized (x (bad r)) (y (bad r)) fc) (a r) (L r) (exceptionalDepth r)
     (localSource (x (bad r)) (y (bad r)) u))∧extra u=0:=by
  classical
@@ -578,21 +562,21 @@ theorem interpolate73 {A:Type*} [Fintype A] {w W WF s q T H J JB:ℕ}
  let bx:=x ∘ bad
  let byv:=y ∘ bad
  let bf (r:B):=localized (bx r) (byv r) fc
- let L₁ : (U×V)→ₗ[K](Global K w W s q T×V) :=
+ let L₁ : (U×V)→ₗ[K](Global K w W s q T×V):=
   ((B6407TotalDegree.extend w W s q T J).comp (LinearMap.fst K U V)).prod (LinearMap.snd K U V)
  let sourceRead:=(B6407TotalDegree.extend w W s q T J).comp
   ((LinearMap.fst K U V).comp (LinearMap.fst K (U×V) C))
  let primaryRows:=(primary primaryOrder orders x y fc).comp
   (L₁.comp (LinearMap.fst K (U×V) C))
- let regularRows : ((U×V)×C)→ₗ[K]((r : R)→ B6402RegularSystem.Tests (primaryOrder (reg r)) s (regularDepth r) J (T+s*H)→ K) :=
+ let regularRows : ((U×V)×C)→ₗ[K]((r : R)→ B6402RegularSystem.Tests (primaryOrder (reg r)) s (regularDepth r) J (T+s*H)→ K):=
   LinearMap.pi (fun i =>
    (B6402RegularSystem.equations F (x (reg i)) (y (reg i)) (primaryOrder (reg i)) (regularDepth i) J (T+s*H)).comp sourceRead)
- let zread (i : B) : C→ₗ[K] ACols49 K s JB T H (db i) (exceptionalDepth i) :=
+ let zread (i : B) : C→ₗ[K] ACols49 K s JB T H (db i) (exceptionalDepth i):=
   LinearMap.pi fun j => LinearMap.pi fun t => LinearMap.proj ⟨i,j,t⟩
- let btests (i : B) : ((U×V)×C)→ₗ[K] Eqs49 K s JB T H (exceptionalDepth i) :=
+ let btests (i : B) : ((U×V)×C)→ₗ[K] Eqs49 K s JB T H (exceptionalDepth i):=
   (B6402ExceptionalInterpolation.tests49 (bf i) (a i) (L i) (localSource (bx i) (byv i))).comp
    (sourceRead.prod ((zread i).comp (LinearMap.snd K (U×V) C)))
- let BRows : ((U×V)×C)→ₗ[K](ExceptionalRows49 B s JB T H exceptionalDepth→ K) :=
+ let BRows : ((U×V)×C)→ₗ[K](ExceptionalRows49 B s JB T H exceptionalDepth→ K):=
   LinearMap.pi fun r => (LinearMap.proj r.2.2).comp ((LinearMap.proj r.2.1).comp (btests r.1))
  let rows:=primaryRows.prod (regularRows.prod (BRows.prod (extra.comp sourceRead)))
  have bz (uvz:(U×V)×C) (h:BRows uvz=0) (i:B):btests i uvz=0:=by
@@ -601,11 +585,11 @@ theorem interpolate73 {A:Type*} [Fintype A] {w W WF s q T H J JB:ℕ}
  let out:=(LinearMap.fst K U V).comp (LinearMap.fst K (U×V) C)
  have hw0:0< w:=by omega
  have hfc:=heq ▸ height
- have hf r j:Bounds ((bf r).coeff (j+1)) (2*(j+1)) 5 H :=
+ have hf r j:Bounds ((bf r).coeff (j+1)) (2*(j+1)) 5 H:=
   B6402LocalInput.Sharp.shifted_factor49 (by omega) _ _ (hy (bad r)) fc F heq height fdeg slope (bad0 r) j
  have unique:∀ u,rows u=0 → out u=0 → u=0:=by
   rintro ⟨⟨u,v⟩,z⟩ eq eu
-  have p:primary primaryOrder orders x y fc (B6407TotalDegree.extend w W s q T J u,v)=0 :=
+  have p:primary primaryOrder orders x y fc (B6407TotalDegree.extend w W s q T J u,v)=0:=
    congrArg Prod.fst eq
   change u=0 at eu
   have uu:B6407TotalDegree.extend w W s q T J u=0:=by rw[eu,map_zero]
@@ -650,7 +634,7 @@ theorem interpolate73 {A:Type*} [Fintype A] {w W WF s q T H J JB:ℕ}
  ·exact kernel_contact primaryOrder orders x y fc hw0 hs hH hy hfc (U',v) hp
  ·have er:regularRows ((u,v),z)=0:=congrArg (fun p => p.2.1) zero
   intro i l hl j lo hi
-  have eo:B6402RegularSystem.equations F (x (reg i)) (y (reg i)) (primaryOrder (reg i)) (regularDepth i) J (T+s*H) U'=0 :=
+  have eo:B6402RegularSystem.equations F (x (reg i)) (y (reg i)) (primaryOrder (reg i)) (regularDepth i) J (T+s*H) U'=0:=
    congrFun er i
   exact B6402RegularSystem.tests_zero F (x (reg i)) (y (reg i)) (primaryOrder (reg i)) (regularDepth i) J H hw0
    (hy (reg i)) height U' eo l j hl lo hi
@@ -659,7 +643,7 @@ theorem interpolate73 {A:Type*} [Fintype A] {w W WF s q T H J JB:ℕ}
   have e:=bz ((u,v),z) eb i
   let g:=localSource (w:=w) (W:=W) (s:=s) (q:=q) (T:=T) (bx i) (byv i)
   change B6402ExceptionalInterpolation.tests49 (bf i) (a i) (L i) g (U',zread i z)=0 at e
-  have gr j:Bounds ((g U').coeff j) (s+2*j) JB T :=
+  have gr j:Bounds ((g U').coeff j) (s+2*j) JB T:=
    (shifted_source49 hw (bx i) (byv i) (hy (bad i)) U' j).mono le_rfl hJB le_rfl
   exact B6402ExceptionalInterpolation.detects49 (bf i) (a i) (L i) g (U',zread i z)
    hH (hd i) (hf i) (ha i) (hL i) gr e
@@ -685,7 +669,7 @@ theorem clearedExc73 {w W WF s q T H J d d1 e β:ℕ} {bonus:K→ℕ}
   (cover: ∀ i∈regularSites,∃ r,reg r=i∧br r=depth)
   (ex:E→ I)
   (mark: ∀ i,b i≠0 →
-   (∃ r:R,reg r=i∧br r=b i) ∨ (∃ j:E,ex j=i∧depth=b i))
+   (∃ r:R,reg r=i∧br r=b i)∨(∃ j:E,ex j=i∧depth=b i))
   (kbad:∀j:E,k (ex j)=2)
   (fc:KerDIdx w WF 1→ K[X]) (F:ContactPoly (Polynomial K))
   (heq:F=∑ e,cC (fc e)*kerDBasisPoly e.1) (height:mixed q F≤ H)
@@ -710,14 +694,14 @@ theorem clearedExc73 {w W WF s q T H J d d1 e β:ℕ} {bonus:K→ℕ}
   (p:FixedData F x y k U S P₀ t H)
   (ww:w=1048575) (ss:s=2200) (r:Ready F S (WF-(w-1)) e β)
   (law:(∀i,OrdGE (resultant F (source q T u) 1 s) (x i) (y i) (resultantOrder (m i) (k i) s)) →
-    FixedPrize F (source q T u) x y k U S P₀ t s d d1∧Moved x S P₀ t bonus F (source q T u) ∧
+    FixedPrize F (source q T u) x y k U S P₀ t s d d1∧Moved x S P₀ t bonus F (source q T u)∧
     weightedSupportDegree (F.resultant (source q T u) 1 s) w≤ W+s*(WF-(w-1))):
-  ∃ (Q':BiPoly (Polynomial K)) (excluded:Finset K),Q'≠0∧Q'.natDegree≤ J+4*s ∧
-   excluded.card≤ Fintype.card R*H ∧
-   (∀ j a,((Q'.coeff j).coeff a).natDegree≤ T+s*H) ∧
-   weightedSupportDegree Q' w+2*depth*regularSites.card≤ W+s*(WF-(w-1)) ∧
+  ∃ (Q':BiPoly (Polynomial K)) (excluded:Finset K),Q'≠0∧Q'.natDegree≤ J+4*s∧
+   excluded.card≤ Fintype.card R*H∧
+   (∀ j a,((Q'.coeff j).coeff a).natDegree≤ T+s*H)∧
+   weightedSupportDegree Q' w+2*depth*regularSites.card≤ W+s*(WF-(w-1))∧
    (∀ i,(k i=0→Tangent47.fibre F (x i) (y i) 1≠0)→bill (k i) (m i) s d d1 (i∈U)≤
-    lineOrd Q' (x i) (y i)+(if i∈regularSites then 2*depth else 0)) ∧
+    lineOrd Q' (x i) (y i)+(if i∈regularSites then 2*depth else 0))∧
    ∀ z∉excluded,z∈S → ∀ (fits:Finset I),(P₀ z).natDegree≤ w→evalContact (evalZContact F z) (P₀ z)=0 →
     (∀ i,i∈fits↔(P₀ z).eval (x i)=(y i).eval z) →
     (∀i,k i=0→i∈fits→(Tangent47.fibre F (x i) (y i) 1).eval z≠0) →
@@ -823,7 +807,6 @@ theorem clearedExc73 {w W WF s q T H J d d1 e β:ℕ} {bonus:K→ℕ}
    triEval_resultant_eq_zero F G 1 s slope.le Gs (by omega) z P onF vanish
   rw[eq,P64Cofactor.triEval_mul] at root
   exact (mul_eq_zero.mp root).resolve_left (curve_ne x regularSites depth z P)
-
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48
 section
@@ -848,7 +831,7 @@ theorem capture51Exc73
   (R₀:Finset I') (extra:ℕ)
   (cover: ∀ i∈R₀,∃ r,reg r=i∧br r=extra)
   (ex:E'→I') (kbad:∀j:E',k (ex j)=2)
-  (marks: ∀ i,b i≠0 → (∃ r,reg r=i∧br r=b i) ∨ (∃ j,ex j=i∧extra=b i))
+  (marks: ∀ i,b i≠0 → (∃ r,reg r=i∧br r=b i)∨(∃ j,ex j=i∧extra=b i))
   (fc:KerDIdx w WF 1→K'[X]) (F:ContactPoly (Polynomial K'))
   (heq:F = ∑ e,cC (fc e)*kerDBasisPoly e.1) (height:mixed q F≤ H)
   (hirr:Irreducible F) (slope:F.natDegree=1) (inv:contactDeriv F=0)
@@ -879,10 +862,10 @@ theorem capture51Exc73
    Fintype.card (TotalSlots w (W+11000*e) s q T J) +
     (∑ i,Fintype.card (Seeds (m i-k i) (s-1) q (T-H))) +
     Fintype.card (ExceptionalColumns49 E' s JB T H (fun _=>extra) (fun _=>2))):
-  ∃ (Q:BiPoly (Polynomial K')) (E:Finset K'),Q≠0∧Q.natDegree≤ J+4*s ∧
-   E.card≤ Fintype.card R'*H∧(∀ j a,((Q.coeff j).coeff a).natDegree≤ T+s*H) ∧
-   weightedSupportDegree Q w+2*extra*R₀.card≤ W+s*(WF-(w-1)) ∧
-   (∀ i,(k i=0→Tangent47.fibre F (x i) (y i) 1≠0)→bill (k i) (m i) s d d1 (i∈U)≤ lineOrd Q (x i) (y i)+(if i∈R₀ then 2*extra else 0)) ∧
+  ∃ (Q:BiPoly (Polynomial K')) (E:Finset K'),Q≠0∧Q.natDegree≤ J+4*s∧
+   E.card≤ Fintype.card R'*H∧(∀ j a,((Q.coeff j).coeff a).natDegree≤ T+s*H)∧
+   weightedSupportDegree Q w+2*extra*R₀.card≤ W+s*(WF-(w-1))∧
+   (∀ i,(k i=0→Tangent47.fibre F (x i) (y i) 1≠0)→bill (k i) (m i) s d d1 (i∈U)≤ lineOrd Q (x i) (y i)+(if i∈R₀ then 2*extra else 0))∧
    ∀ z ∉ E,z∈S → ∀ (Az:Finset I'),(P₀ z).natDegree≤ w→evalContact (evalZContact F z) (P₀ z)=0 →
     (∀ i,i∈Az↔(P₀ z).eval (x i)=(y i).eval z) →
     (∀i,k i=0→i∈Az→(Tangent47.fibre F (x i) (y i) 1).eval z≠0) →
@@ -926,7 +909,7 @@ theorem capture68Exc73
   (R₀:Finset I') (extra:ℕ)
   (cover: ∀ i∈R₀,∃ r,reg r=i∧br r=extra)
   (ex:E'→I') (kbad:∀j:E',k (ex j)=2)
-  (marks: ∀ i,b i≠0 → (∃ r,reg r=i∧br r=b i) ∨ (∃ j,ex j=i∧extra=b i))
+  (marks: ∀ i,b i≠0 → (∃ r,reg r=i∧br r=b i)∨(∃ j,ex j=i∧extra=b i))
   (fc:KerDIdx w WF 1→K'[X]) (F:ContactPoly (Polynomial K'))
   (heq:F = ∑ e,cC (fc e)*kerDBasisPoly e.1) (height:mixed q F≤ H)
   (hirr:Irreducible F) (slope:F.natDegree=1) (inv:contactDeriv F=0)
@@ -957,10 +940,10 @@ theorem capture68Exc73
    Fintype.card (TotalSlots w (W+11000*e) s q T J) +
     (∑ i,Fintype.card (Seeds (m i-k i) (s-1) q (T-H))) +
     Fintype.card (ExceptionalColumns49 E' s JB T H (fun _=>extra) (fun _=>2))):
-  ∃ (Q:BiPoly (Polynomial K')) (E:Finset K'),Q≠0∧Q.natDegree≤ J+4*s ∧
-   E.card≤ Fintype.card R'*H∧(∀ j a,((Q.coeff j).coeff a).natDegree≤ T+s*H) ∧
-   weightedSupportDegree Q w+2*extra*R₀.card≤ W+s*(WF-(w-1)) ∧
-   (∀ i,(k i=0→Tangent47.fibre F (x i) (y i) 1≠0)→bill (k i) (m i) s d d1 (i∈U)≤ lineOrd Q (x i) (y i)+(if i∈R₀ then 2*extra else 0)) ∧
+  ∃ (Q:BiPoly (Polynomial K')) (E:Finset K'),Q≠0∧Q.natDegree≤ J+4*s∧
+   E.card≤ Fintype.card R'*H∧(∀ j a,((Q.coeff j).coeff a).natDegree≤ T+s*H)∧
+   weightedSupportDegree Q w+2*extra*R₀.card≤ W+s*(WF-(w-1))∧
+   (∀ i,(k i=0→Tangent47.fibre F (x i) (y i) 1≠0)→bill (k i) (m i) s d d1 (i∈U)≤ lineOrd Q (x i) (y i)+(if i∈R₀ then 2*extra else 0))∧
    ∀ z ∉ E,z∈S → ∀ (Az:Finset I'),(P₀ z).natDegree≤ w→evalContact (evalZContact F z) (P₀ z)=0 →
     (∀ i,i∈Az↔(P₀ z).eval (x i)=(y i).eval z) →
     (∀i,k i=0→i∈Az→(Tangent47.fibre F (x i) (y i) 1).eval z≠0) →

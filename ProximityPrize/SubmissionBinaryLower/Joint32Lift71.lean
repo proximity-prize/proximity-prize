@@ -11,7 +11,7 @@ open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 local notation "K" => BinaryIRSProfile.Field
 variable {S:Source K} {p:K[X]}
 private def pivot32x71:Pole53.Certificate 6 1 high5:=
- ⟨[elt 17935413881576224609],[elt 7637366165016058373],
+ ⟨[elt 0xf8e763e63ef5f761],[elt 0x69fd6010055e9a05],
   by decide,by decide,by decide +kernel,by decide +kernel⟩
 local notation "emb" => (algebraMap BF64 K)
 local notation "Hi" => linear emb high5
@@ -21,31 +21,30 @@ private theorem separate32 (u:ℕ) (lo:1472≤u) (hi:u≤2432)
  Function.Injective (fun z:Fin (1+1) × Fin (73+1) × Fin (0+1) × Fin (127+1) =>
    z.1.val*16384+z.2.1.val*u+z.2.2.1.val*0+z.2.2.2.val):=by
  have aux (i j i' j' x x' : ℕ) (li : i ≤ 1) (lxx : x ≤ 127) (lx : x' ≤ 127)
-     (h : i * 16384 + j * u + x = i' * 16384 + j' * u + x') (li' : i' ≤ 1) : j ≤ j' := by
+     (h : i*16384+j*u+x = i' * 16384+j' * u+x') (li' : i' ≤ 1) : j ≤ j':=by
    by_contra! neq
-   obtain ⟨v, hv⟩ := Nat.exists_eq_add_of_le neq.le
-   rw [hv, add_mul] at h
-   have sm : v ≤ 11 := by
+   obtain ⟨v,hv⟩:=Nat.exists_eq_add_of_le neq.le
+   rw [hv,add_mul] at h
+   have sm : v ≤ 11:=by
      by_contra! bad
-     have bound : 12 * 1472 ≤ v * u := Nat.mul_le_mul bad lo
+     have bound : 12*1472 ≤ v*u:=Nat.mul_le_mul bad lo
      omega
-   have big : 1 ≤ v := by omega
+   have big : 1 ≤ v:=by omega
    interval_cases v <;> omega
- rintro ⟨i, j, k, x⟩ ⟨i', j', k', x'⟩ eq
- simp only [Nat.mul_zero, add_zero] at eq
- have jj := aux _ _ _ _ _ _ (by omega) (by omega) (by omega) eq (by omega)
- have jj' := aux _ _ _ _ _ _ (by omega) (by omega) (by omega) eq.symm (by omega)
+ rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
+ simp only [Nat.mul_zero,add_zero] at eq
+ have jj:=aux _ _ _ _ _ _ (by omega) (by omega) (by omega) eq (by omega)
+ have jj':=aux _ _ _ _ _ _ (by omega) (by omega) (by omega) eq.symm (by omega)
  rw [le_antisymm jj jj'] at eq
  ext <;> dsimp only <;> omega
-
 theorem joint32x71 (f:Frame S 128 16384 Hi Lo p) (sep:S.U.Separable)
   (lo:1472≤S.U.natDegree) (hi:S.U.natDegree≤7040)
   (ex:S.U.natDegree=2048 → S.e.natDegree≠0) :
-  ∃ M:ℕ,Witness S M ∧ 128*M≤17408+68*S.U.natDegree:=by
+  ∃ M:ℕ,Witness S M∧128*M≤17408+68*S.U.natDegree:=by
  have hd:(Hi).natDegree=16384:=linear_degree emb high5 14 degreeCheck67high5.1 degreeCheck67high5.2
  have top:S.U.natDegree=max (128*S.e.natDegree+64) (128*p.natDegree):=f.top
  by_cases low:S.U.natDegree≤2432
- ·have start:∃ M:ℕ,Witness S M ∧ M+304<S.U.natDegree:=by
+ ·have start:∃ M:ℕ,Witness S M∧M+304<S.U.natDegree:=by
    by_cases ep:0<S.e.natDegree
    ·let M:=(16447+83*S.U.natDegree)/128
     have cut:Cut S M:=Frame.poleCut53 emb pivot32x71 f hd ep 1 63 19 83 128 _

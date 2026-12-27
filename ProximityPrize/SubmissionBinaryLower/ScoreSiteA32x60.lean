@@ -332,7 +332,6 @@ theorem siteA128x2x60 {P:ℤ} (hp:128≤P):Rules53 .a P ⟨181754480,141255196,-
    linarith only[lev,K,D,B,N,A,uv,ue,M,J,I,F,high.eq,hw,high.w2,la,cg,y]
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 end UnitScoreSiteA128x60
-
 section UnitScoreSiteA32x60
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 set_option autoImplicit false

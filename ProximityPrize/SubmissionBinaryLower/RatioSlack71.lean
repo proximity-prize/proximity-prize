@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.TMoveShape69
 import ProximityPrize.SubmissionBinaryLower.FarkasCore
 import ProximityPrize.SubmissionBinaryLower.TSharp68
+set_option Elab.async false
 open ProximityPrize.SubmissionBinaryLower.JCells73
 set_option linter.all false
 set_option Elab.async false
@@ -9,188 +10,194 @@ namespace ProximityPrize.SubmissionBinaryLower
 section
 set_option maxHeartbeats 40000000
 set_option maxRecDepth 8000
-private def Y3:FQ.R:=.le Qn (.sub Q5 Qfn)
-private def Je:FQ.R:=.le Qn (.sub (.sub Q5 Qfn) Q1)
-private def Jf:FQ.R:=.le Qn (.sub Qfn Q5)
-private def Jk:FQ.R:=.lt Q5 QIq
-private def Jo:FQ.R:=.le Qn QFk
-private def JN:FQ.R:=.le Qn (.sub WN Qcm)
-private def JQ:FQ.R:=.lt WN Qn
-private def JU:FQ.R:=.le Qn (.add (.sub QbK WN) Qcm)
-private def YB:FQ.R:=.ge WN Qn
-private def J0:FQ.R:=.le Qn (.sub (.sub Q5 Qcm) Zn)
-private def J7:FQ.R:=.le Qn (.sub (.sub Q1 Vp) QJ)
-private def J8:FQ.R:=.le Qn (.sub (.add (.sub (.sub VE QI) Qcr) Qhn) Q5)
-private def J9:FQ.R:=.ge QI Qn
-private def Ba:FQ.R:=.le Qn (.sub ZTQ Q1)
-private def Bb:FQ.R:=.lt WN Q1
-private def Bc:FQ.R:=.le Qn (.sub (.add WHd QH) QW)
-private def Y2:FQ.R:=.le Qn (.add (.sub QbK WN) QbQ)
-private def Bd:FQ.R:=.le Qn (.sub (.add QH XT) Z9)
-private def Be:FQ.R:=.le Qn (.add (.add (.sub Qcr XK) Q5) Q3)
-private def Bf:FQ.R:=.le Qn (.sub QbK QW)
-private def YK:FQ.R:=.le Qn WxY
-private def YL:FQ.R:=.le Qn (.sub (.add (.sub WbU Qcr) QhR) Q5)
-private def Bg:FQ.R:=.le Qn (.sub ZgV QW)
-private def Bh:FQ.R:=.le Qn (.sub (.add QH V5) Z9)
-private def Bi:FQ.R:=.le Qn (.sub WRE Q3)
-private def Bj:FQ.R:=.le Qn (.add (.sub QwR QH) V5)
-private def Bk:FQ.R:=.lt QF QeT
-private def Bl:FQ.R:=.le Qn (.sub (.sub WGi Qea) QH)
-private def Bm:FQ.R:=.le Qn WGm
-private def Bo:FQ.R:=.le Qn (.add (.sub Qcz QjD) Zn)
-private def Bp:FQ.R:=.le Qn WHk
-private def Bq:FQ.R:=.le Qn Zft
-private def Br:FQ.R:=.le Qn (.sub WRF QH)
-private def Bs:FQ.R:=.le Qn (.sub (.add (.sub QJ0 QfA) QmV) QW)
-private def Bt:FQ.R:=.le Qn (.add (.sub Zhe Q5) QI)
-private def Bu:FQ.R:=.le Qn (.sub (.sub (.add Vp QF) Qcz) QW)
-private def Y4:FQ.R:=.le Qn (.sub Q3 QmU)
-private def YM:FQ.R:=.le Qn (.neg (.sub (.add (.sub W3t QJ) QH) QW))
-private def Y5:FQ.R:=.le Qn (.sub (.add (.add (.sub (.add QbQ QfA) V5) Qqs) Zn) Qqr)
-private def Y6:FQ.R:=.lt Q3 QtO
-private def Y7:FQ.R:=.lt QJ QkT
-private def Y8:FQ.R:=.le Qn (.sub (.add (.sub (.mul 2 Qhe) QH) QW) Q3)
-private def Y9:FQ.R:=.le Qn (.add (.sub QNF V5) XT)
-private def Ja:FQ.R:=.le Qn WkZ
-private def Jb:FQ.R:=.lt Qhe Qn
-private def Jc:FQ.R:=.le Qn (.sub Q5 XT)
-private def Jd:FQ.R:=.le Qn (.sub (.add (.sub QUR Qcz) Qnw) QF)
-private def YN:FQ.R:=.ge Q3 Qee
-private def Ya:FQ.R:=.le Qn (.sub Z3 (.add (.add (.sub (.sub (.add (.sub (.sub (.sub (.add (.mul 2098 Q5) (.mul 1902 QI)) (.mul 4000 QJ)) (.mul 926 QH)) (.mul 1123 QW)) (.mul 6344 Q3)) (.mul 1384 QF)) (.mul 4680 Q9)) (.mul 538 Vc)) (.mul 1560 Q8)))
-private def Yt:FQ.R:=.le Qn (.sub (.add QI XT) XK)
-private def Yb:FQ.R:=.le Qn (.add Q8 Zn)
-private def Yh:FQ.R:=.le Qn (.sub Q8 QbK)
-private def Jg:FQ.R:=.le Qn (.sub (.add (.sub QUS Q3) Q5) QF)
-private def Jh:FQ.R:=.le Qn (.add ZVW VS)
-private def Ji:FQ.R:=.le Qn (.add (.sub XMY Q8) Q5)
-private def Jj:FQ.R:=.le Qn (.sub Q8 Q1)
-private def Yc:FQ.R:=.le Qn (.sub Qhe Vj)
-private def Yk:FQ.R:=.le Qn (.sub QW Qkc)
-private def Yp:FQ.R:=.le Qn (.add (.add (.sub Qft Z9) QI) Q3)
-private def Yl:FQ.R:=.le Qn (.add (.sub Q8 Q4) Zn)
-private def YC:FQ.R:=.le Qn (.sub QbK Q4)
-private def Jl:FQ.R:=.lt QQ Qbv
-private def YO:FQ.R:=.lt QQ QeT
-private def Jm:FQ.R:=.ge Q4 QeT
-private def YP:FQ.R:=.ge QQ QeT
-private def Yd:FQ.R:=.le Qn (.add (.sub Wx Q4) QI)
-private def YD:FQ.R:=.le Qn (.sub (.add (.sub WbV QF) QI) Q9)
-private def Jp:FQ.R:=.le Qn (.add ZgU Vc)
-private def Jq:FQ.R:=.le Qn (.sub Q8 Qkc)
-private def Jr:FQ.R:=.le Qn (.add (.sub (.sub Q9 XL) Q5) QI)
-private def Js:FQ.R:=.lt QQ Qee
-private def Jt:FQ.R:=.ge QF Qnv
-private def YE:FQ.R:=.lt QH QFb
-private def Ju:FQ.R:=.lt QI QkT
-private def Jv:FQ.R:=.ge QW QIq
-private def Ym:FQ.R:=.le Qn (.sub (.add (.sub (.mul 2 WrT) Q5) QI) QH)
-private def Ye:FQ.R:=.le Qn (.add Q8 Q1)
-private def Yx:FQ.R:=.lt WrT Qn
-private def YQ:FQ.R:=.lt WrT Z3
-private def Jw:FQ.R:=.le Qn (.add (.sub Q5 Q1) XK)
-private def Jx:FQ.R:=.lt QH Qn
-private def Yq:FQ.R:=.le Qn (.neg (.sub (.add (.sub (.mul 2 WrT) Q5) QI) QH))
-private def YF:FQ.R:=.ge WrT Qn
-private def YG:FQ.R:=.le Qn (.sub (.sub QJP QH) QJ)
-private def Jy:FQ.R:=.ge WrT Q1
-private def YR:FQ.R:=.ge Q4 Qbv
-private def Jz:FQ.R:=.le Qn (.add (.add (.sub (.sub XI Q4) Z9) QH) QI)
-private def Yi:FQ.R:=.le Qn (.add (.sub Q8 QS) Zn)
-private def Yu:FQ.R:=.le Qn (.add (.add (.sub QcX Z9) QI) Q3)
-private def YS:FQ.R:=.lt QS QeT
-private def JA:FQ.R:=.le Qn (.neg (.sub QW Qkc))
-private def JB:FQ.R:=.ge QS QeT
-private def JC:FQ.R:=.lt QQ QgG
-private def YT:FQ.R:=.ge QQ QgG
-private def JD:FQ.R:=.lt Q5 Qnv
-private def YH:FQ.R:=.ge Q4 Qka
-private def Yv:FQ.R:=.le Qn (.sub (.add (.sub (.mul 2 Qcs) Q5) QI) QH)
-private def YU:FQ.R:=.le Qn (.add (.sub (.sub Q5 Q4) Z9) XK)
-private def JE:FQ.R:=.lt Qcs Z3
-private def Yj:FQ.R:=.le Qn (.neg (.sub (.add (.sub (.mul 2 Qcs) Q5) QI) QH))
-private def YI:FQ.R:=.ge Qcs Z3
-private def YV:FQ.R:=.lt Qcs Qn
-private def JF:FQ.R:=.le Qn (.add (.sub Qb3 WrT) Zn)
-private def JG:FQ.R:=.lt QP Qn
-private def Yy:FQ.R:=.ge Qcs Qn
-private def YW:FQ.R:=.le Qn (.sub (.sub WrT Qb3) Q1)
-private def Yw:FQ.R:=.le Qn (.add (.sub Q8 QP) Zn)
-private def YX:FQ.R:=.ge QP QeT
-private def YY:FQ.R:=.le Qn (.add (.sub (.sub Q9 Vc) Q5) QI)
-private def JH:FQ.R:=.le Qn (.add (.sub QbK QW) Qft)
-private def JI:FQ.R:=.le Qn (.sub XL3 QS)
-private def JJ:FQ.R:=.le Qn (.sub QcX QW)
-private def JK:FQ.R:=.le Qn (.sub XL3 Q4)
-private def JL:FQ.R:=.le Qn (.sub (.add (.sub (.sub V5 Q9) Qft) QSp) Q8)
-private def Yo:FQ.R:=.le Qn (.sub (.add (.sub XjI Q5) QI) QH)
-private def Yr:FQ.R:=.le Qn (.add XL1 XB)
-private def Yf:FQ.R:=.le Qn (.neg (.sub (.add (.sub XL6 Q5) QI) QH))
-private def JM:FQ.R:=.ge QS Qqo
-private def JO:FQ.R:=.lt Q4 Qka
-private def JP:FQ.R:=.le Qn (.sub (.sub Qcs QcU) Q1)
-private def YZ:FQ.R:=.le Qn (.add (.sub QcU Qcs) Zn)
-private def Ys:FQ.R:=.le Qn (.sub (.add (.sub XL6 Q5) QI) QH)
-private def Yz:FQ.R:=.le Qn (.add XL2 ZL)
-private def Yg:FQ.R:=.le Qn (.sub (.add QQ QS) ZL)
-private def JR:FQ.R:=.le Qn (.sub (.sub QS QcU) Zn)
-private def JS:FQ.R:=.le Qn (.sub QS QcU)
-private def YJ:FQ.R:=.le Qn (.neg (.sub (.add (.sub XjI Q5) QI) QH))
-private def YA:FQ.R:=.le Qn (.sub (.add QQ Q4) XB)
-private def Y0:FQ.R:=.ge QP Qee
-private def Y1:FQ.R:=.ge QK Qee
-private def JT:FQ.R:=.lt QS Qqo
-private def JV:FQ.R:=.le Qn (.add (.sub Qc4 QAn) Zn)
-private def JW:FQ.R:=.le Qn (.sub QP Qc4)
-private def JX:FQ.R:=.le Qn (.sub Qc4 QS)
-private def JY:FQ.R:=.lt QT Qee
-private def JZ:FQ.R:=.lt Q4 QgG
-private def J1:FQ.R:=.lt QI Qqo
-private def J2:FQ.R:=.le Qn (.sub Q4 XB)
-private def J3:FQ.R:=.ge QP Qka
-private def J4:FQ.R:=.lt QS Qee
-private def J5:FQ.R:=.le Qn (.sub (.sub QS Qc4) Zn)
-private def J6:FQ.R:=.le Qn (.sub QS Qc4)
-private abbrev BK:List FQ.C:=[⟨[Wp3,QpV],[1,1]⟩,⟨[Vq,Qg7],[1,1]⟩,⟨[ZRt,Vc6],[1,1]⟩,⟨[Vq,QPf],[1,1]⟩]
+private abbrev _R:=FQ.R
+namespace _S826_0
+def Y3:_R:=.le Qn (.sub Q5 Qfn)
+def Je:_R:=.le Qn (.sub (.sub Q5 Qfn) Q1)
+def Jf:_R:=.le Qn (.sub Qfn Q5)
+def Jk:_R:=.lt Q5 QIq
+def Jo:_R:=.le Qn QFk
+def JN:_R:=.le Qn (.sub WN Qcm)
+def JQ:_R:=.lt WN Qn
+def JU:_R:=.le Qn (.add (.sub QbK WN) Qcm)
+def YB:_R:=.ge WN Qn
+def J0:_R:=.le Qn (.sub (.sub Q5 Qcm) Zn)
+def J7:_R:=.le Qn (.sub (.sub Q1 Vp) QJ)
+def J8:_R:=.le Qn (.sub (.add (.sub (.sub VE QI) Qcr) Qhn) Q5)
+def J9:_R:=.ge QI Qn
+def Ba:_R:=.le Qn (.sub ZTQ Q1)
+def Bb:_R:=.lt WN Q1
+def Bc:_R:=.le Qn (.sub (.add WHd QH) QW)
+def Y2:_R:=.le Qn (.add (.sub QbK WN) QbQ)
+def Bd:_R:=.le Qn (.sub (.add QH XT) Z9)
+def Be:_R:=.le Qn (.add (.add (.sub Qcr XK) Q5) Q3)
+def Bf:_R:=.le Qn (.sub QbK QW)
+def YK:_R:=.le Qn WxY
+def YL:_R:=.le Qn (.sub (.add (.sub WbU Qcr) QhR) Q5)
+def Bg:_R:=.le Qn (.sub ZgV QW)
+def Bh:_R:=.le Qn (.sub (.add QH V5) Z9)
+def Bi:_R:=.le Qn (.sub WRE Q3)
+def Bj:_R:=.le Qn (.add (.sub QwR QH) V5)
+def Bk:_R:=.lt QF QeT
+def Bl:_R:=.le Qn (.sub (.sub WGi Qea) QH)
+def Bm:_R:=.le Qn WGm
+def Bo:_R:=.le Qn (.add (.sub Qcz QjD) Zn)
+def Bp:_R:=.le Qn WHk
+def Bq:_R:=.le Qn Zft
+def Br:_R:=.le Qn (.sub WRF QH)
+def Bs:_R:=.le Qn (.sub (.add (.sub QJ0 QfA) QmV) QW)
+def Bt:_R:=.le Qn (.add (.sub Zhe Q5) QI)
+def Bu:_R:=.le Qn (.sub (.sub (.add Vp QF) Qcz) QW)
+def Y4:_R:=.le Qn (.sub Q3 QmU)
+def YM:_R:=.le Qn (.neg (.sub (.add (.sub W3t QJ) QH) QW))
+def Y5:_R:=.le Qn (.sub (.add (.add (.sub (.add QbQ QfA) V5) Qqs) Zn) Qqr)
+def Y6:_R:=.lt Q3 QtO
+def Y7:_R:=.lt QJ QkT
+def Y8:_R:=.le Qn (.sub (.add (.sub (.mul 2 Qhe) QH) QW) Q3)
+def Y9:_R:=.le Qn (.add (.sub QNF V5) XT)
+def Ja:_R:=.le Qn WkZ
+def Jb:_R:=.lt Qhe Qn
+def Jc:_R:=.le Qn (.sub Q5 XT)
+def Jd:_R:=.le Qn (.sub (.add (.sub QUR Qcz) Qnw) QF)
+def YN:_R:=.ge Q3 Qee
+def Ya:_R:=.le Qn (.sub Z3 (.add (.add (.sub (.sub (.add (.sub (.sub (.sub (.add (.mul 2098 Q5) (.mul 1902 QI)) (.mul 4000 QJ)) (.mul 926 QH)) (.mul 1123 QW)) (.mul 6344 Q3)) (.mul 1384 QF)) (.mul 4680 Q9)) (.mul 538 Vc)) (.mul 1560 Q8)))
+def Yt:_R:=.le Qn (.sub (.add QI XT) XK)
+def Yb:_R:=.le Qn (.add Q8 Zn)
+def Yh:_R:=.le Qn (.sub Q8 QbK)
+def Jg:_R:=.le Qn (.sub (.add (.sub QUS Q3) Q5) QF)
+def Jh:_R:=.le Qn (.add ZVW VS)
+def Ji:_R:=.le Qn (.add (.sub XMY Q8) Q5)
+def Jj:_R:=.le Qn (.sub Q8 Q1)
+def Yc:_R:=.le Qn (.sub Qhe Vj)
+def Yk:_R:=.le Qn (.sub QW Qkc)
+def Yp:_R:=.le Qn (.add (.add (.sub Qft Z9) QI) Q3)
+def Yl:_R:=.le Qn (.add (.sub Q8 Q4) Zn)
+def YC:_R:=.le Qn (.sub QbK Q4)
+def Jl:_R:=.lt QQ Qbv
+def YO:_R:=.lt QQ QeT
+def Jm:_R:=.ge Q4 QeT
+def YP:_R:=.ge QQ QeT
+def Yd:_R:=.le Qn (.add (.sub Wx Q4) QI)
+def YD:_R:=.le Qn (.sub (.add (.sub WbV QF) QI) Q9)
+def Jp:_R:=.le Qn (.add ZgU Vc)
+def Jq:_R:=.le Qn (.sub Q8 Qkc)
+def Jr:_R:=.le Qn (.add (.sub (.sub Q9 XL) Q5) QI)
+def Js:_R:=.lt QQ Qee
+def Jt:_R:=.ge QF Qnv
+def YE:_R:=.lt QH QFb
+def Ju:_R:=.lt QI QkT
+def Jv:_R:=.ge QW QIq
+def Ym:_R:=.le Qn (.sub (.add (.sub (.mul 2 WrT) Q5) QI) QH)
+def Ye:_R:=.le Qn (.add Q8 Q1)
+def Yx:_R:=.lt WrT Qn
+def YQ:_R:=.lt WrT Z3
+def Jw:_R:=.le Qn (.add (.sub Q5 Q1) XK)
+def Jx:_R:=.lt QH Qn
+def Yq:_R:=.le Qn (.neg (.sub (.add (.sub (.mul 2 WrT) Q5) QI) QH))
+def YF:_R:=.ge WrT Qn
+def YG:_R:=.le Qn (.sub (.sub QJP QH) QJ)
+def Jy:_R:=.ge WrT Q1
+def YR:_R:=.ge Q4 Qbv
+def Jz:_R:=.le Qn (.add (.add (.sub (.sub XI Q4) Z9) QH) QI)
+def Yi:_R:=.le Qn (.add (.sub Q8 QS) Zn)
+def Yu:_R:=.le Qn (.add (.add (.sub QcX Z9) QI) Q3)
+def YS:_R:=.lt QS QeT
+def JA:_R:=.le Qn (.neg (.sub QW Qkc))
+def JB:_R:=.ge QS QeT
+def JC:_R:=.lt QQ QgG
+def YT:_R:=.ge QQ QgG
+def JD:_R:=.lt Q5 Qnv
+def YH:_R:=.ge Q4 Qka
+def Yv:_R:=.le Qn (.sub (.add (.sub (.mul 2 Qcs) Q5) QI) QH)
+def YU:_R:=.le Qn (.add (.sub (.sub Q5 Q4) Z9) XK)
+def JE:_R:=.lt Qcs Z3
+def Yj:_R:=.le Qn (.neg (.sub (.add (.sub (.mul 2 Qcs) Q5) QI) QH))
+def YI:_R:=.ge Qcs Z3
+def YV:_R:=.lt Qcs Qn
+def JF:_R:=.le Qn (.add (.sub Qb3 WrT) Zn)
+def JG:_R:=.lt QP Qn
+def Yy:_R:=.ge Qcs Qn
+def YW:_R:=.le Qn (.sub (.sub WrT Qb3) Q1)
+def Yw:_R:=.le Qn (.add (.sub Q8 QP) Zn)
+def YX:_R:=.ge QP QeT
+def YY:_R:=.le Qn (.add (.sub (.sub Q9 Vc) Q5) QI)
+def JH:_R:=.le Qn (.add (.sub QbK QW) Qft)
+def JI:_R:=.le Qn (.sub XL3 QS)
+def JJ:_R:=.le Qn (.sub QcX QW)
+def JK:_R:=.le Qn (.sub XL3 Q4)
+def JL:_R:=.le Qn (.sub (.add (.sub (.sub V5 Q9) Qft) QSp) Q8)
+def Yo:_R:=.le Qn (.sub (.add (.sub XjI Q5) QI) QH)
+def Yr:_R:=.le Qn (.add XL1 XB)
+def Yf:_R:=.le Qn (.neg (.sub (.add (.sub XL6 Q5) QI) QH))
+def JM:_R:=.ge QS Qqo
+def JO:_R:=.lt Q4 Qka
+def JP:_R:=.le Qn (.sub (.sub Qcs QcU) Q1)
+def YZ:_R:=.le Qn (.add (.sub QcU Qcs) Zn)
+def Ys:_R:=.le Qn (.sub (.add (.sub XL6 Q5) QI) QH)
+def Yz:_R:=.le Qn (.add XL2 ZL)
+def Yg:_R:=.le Qn (.sub (.add QQ QS) ZL)
+def JR:_R:=.le Qn (.sub (.sub QS QcU) Zn)
+def JS:_R:=.le Qn (.sub QS QcU)
+def YJ:_R:=.le Qn (.neg (.sub (.add (.sub XjI Q5) QI) QH))
+def YA:_R:=.le Qn (.sub (.add QQ Q4) XB)
+def Y0:_R:=.ge QP Qee
+def Y1:_R:=.ge QK Qee
+def JT:_R:=.lt QS Qqo
+def JV:_R:=.le Qn (.add (.sub Qc4 QAn) Zn)
+def JW:_R:=.le Qn (.sub QP Qc4)
+def JX:_R:=.le Qn (.sub Qc4 QS)
+def JY:_R:=.lt QT Qee
+def JZ:_R:=.lt Q4 QgG
+def J1:_R:=.lt QI Qqo
+def J2:_R:=.le Qn (.sub Q4 XB)
+def J3:_R:=.ge QP Qka
+def J4:_R:=.lt QS Qee
+def J5:_R:=.le Qn (.sub (.sub QS Qc4) Zn)
+def J6:_R:=.le Qn (.sub QS Qc4)
+end _S826_0
+open _S826_0
+private abbrev _L:=List FQ.C
+private abbrev BK:_L:=[⟨[Wp3,QpV],[1,1]⟩,⟨[Vq,Qg7],[1,1]⟩,⟨[ZRt,Vc6],[1,1]⟩,⟨[Vq,QPf],[1,1]⟩]
 private theorem BC:FQ.allOk 1 BK=true:=by decide +kernel
-private abbrev BL:List FQ.C:=[⟨[Qtu,ZQJ,Qur],[1,1,8]⟩,⟨[Y3,Vq,Qqd],[1,1,4]⟩,⟨[Q6f,Vq,QA9],[1,1,2]⟩,⟨[Je,Jf],[1,1]⟩,⟨[QWs,Jk,WOw],[1,1,8]⟩,⟨[Qtu,ZRt,Qur],[1,1,8]⟩,⟨[Jo,XGT,XEx],[1,4,1]⟩,⟨[Qtu,Qur,ZQJ],[1,8,1]⟩]
+private abbrev BL:_L:=[⟨[Qtu,ZQJ,Qur],[1,1,8]⟩,⟨[Y3,Vq,Qqd],[1,1,4]⟩,⟨[Q6f,Vq,QA9],[1,1,2]⟩,⟨[Je,Jf],[1,1]⟩,⟨[QWs,Jk,WOw],[1,1,8]⟩,⟨[Qtu,ZRt,Qur],[1,1,8]⟩,⟨[Jo,XGT,XEx],[1,4,1]⟩,⟨[Qtu,Qur,ZQJ],[1,8,1]⟩]
 private theorem BB:FQ.allOk 2 BL=true:=by decide +kernel
-private abbrev BS:List FQ.C:=[⟨[Qjg,Zc,Qa,ZeP],[1,1,1,2]⟩,⟨[Qjg,Zc,Zdn,Qrf],[1,1,1,2]⟩,⟨[Qjg,Wp3,Zc,Qrf],[1,1,1,2]⟩,⟨[JN,JQ,Zdp],[1,1,4]⟩,⟨[JU,YB,ZeP],[1,1,4]⟩,⟨[WFe,J0,QRx,QUy],[1,1,4,2]⟩,⟨[Q6f,Vnn,QA9,Qrf],[1,1,2,4]⟩,⟨[Qjg,Zc,Vav,ZeQ],[1,1,1,2]⟩]
+private abbrev BS:_L:=[⟨[Qjg,Zc,Qa,ZeP],[1,1,1,2]⟩,⟨[Qjg,Zc,Zdn,Qrf],[1,1,1,2]⟩,⟨[Qjg,Wp3,Zc,Qrf],[1,1,1,2]⟩,⟨[JN,JQ,Zdp],[1,1,4]⟩,⟨[JU,YB,ZeP],[1,1,4]⟩,⟨[WFe,J0,QRx,QUy],[1,1,4,2]⟩,⟨[Q6f,Vnn,QA9,Qrf],[1,1,2,4]⟩,⟨[Qjg,Zc,Vav,ZeQ],[1,1,1,2]⟩]
 private theorem Bz:FQ.allOk 3 BS=true:=by decide +kernel
-private abbrev BT:List FQ.C:=[⟨[Qjg,Wp5,XFh,Zc,Qzi],[1,1,1,1,2]⟩]
+private abbrev BT:_L:=[⟨[Qjg,Wp5,XFh,Zc,Qzi],[1,1,1,1,2]⟩]
 private theorem B0:FQ.allOk 4 BT=true:=by decide +kernel
-private abbrev BU:List FQ.C:=[⟨[Qa,J7,XFg,J8,Zuv,J9],[1,2,3,1,7,5]⟩,⟨[ZRo,Ba,Bb],[1,1,2]⟩,⟨[ZRm,Bc,YB],[1,1,2]⟩]
+private abbrev BU:_L:=[⟨[Qa,J7,XFg,J8,Zuv,J9],[1,2,3,1,7,5]⟩,⟨[ZRo,Ba,Bb],[1,1,2]⟩,⟨[ZRm,Bc,YB],[1,1,2]⟩]
 private theorem BI:FQ.allOk 5 BU=true:=by decide +kernel
-private abbrev BV:List FQ.C:=[⟨[ZRo,VsH,Y2,Wbx,W1Y],[1,1,2,1,8]⟩,⟨[ZRm,Bd,WaJ,YB,Qv7,Qrf],[2,1,1,4,2,2]⟩,⟨[Qjg,Wp5,Be,Bf,Zc,Qv7,QWU],[1,2,1,4,1,1,2]⟩,⟨[Qa,YK,Qw,YL,Qv7,QRx,QPL],[1,1,4,1,3,1,3]⟩,⟨[Qa,YK,Qw,Bg,YL,ZeO,QRx],[1,1,7,3,1,3,1]⟩,⟨[Qa,YK,Qw,YL,Qv7,QPL,QRx],[1,1,4,1,3,3,1]⟩]
+private abbrev BV:_L:=[⟨[ZRo,VsH,Y2,Wbx,W1Y],[1,1,2,1,8]⟩,⟨[ZRm,Bd,WaJ,YB,Qv7,Qrf],[2,1,1,4,2,2]⟩,⟨[Qjg,Wp5,Be,Bf,Zc,Qv7,QWU],[1,2,1,4,1,1,2]⟩,⟨[Qa,YK,Qw,YL,Qv7,QRx,QPL],[1,1,4,1,3,1,3]⟩,⟨[Qa,YK,Qw,Bg,YL,ZeO,QRx],[1,1,7,3,1,3,1]⟩,⟨[Qa,YK,Qw,YL,Qv7,QPL,QRx],[1,1,4,1,3,3,1]⟩]
 private theorem BE:FQ.allOk 6 BV=true:=by decide +kernel
-private abbrev BW:List FQ.C:=[⟨[Qjg,Xec,Vbg,Zc,Vu2,Qrf],[1,1,1,1,2,2]⟩,⟨[ZRm,Qi,Bh,Bi,WaJ,YB,ZeP],[2,2,1,2,1,4,2]⟩,⟨[Qjg,WFi,Bj,Zc,Bk,Qv7,Qrf,WaK],[1,1,1,1,2,1,2,8]⟩,⟨[Qa,Xef,Vno,Bl,Qo,QlB,Zdq,Vpq],[1,2,1,1,5,1,16,3]⟩]
+private abbrev BW:_L:=[⟨[Qjg,Xec,Vbg,Zc,Vu2,Qrf],[1,1,1,1,2,2]⟩,⟨[ZRm,Qi,Bh,Bi,WaJ,YB,ZeP],[2,2,1,2,1,4,2]⟩,⟨[Qjg,WFi,Bj,Zc,Bk,Qv7,Qrf,WaK],[1,1,1,1,2,1,2,8]⟩,⟨[Qa,Xef,Vno,Bl,Qo,QlB,Zdq,Vpq],[1,2,1,1,5,1,16,3]⟩]
 private theorem BG:FQ.allOk 7 BW=true:=by decide +kernel
-private abbrev BX:List FQ.C:=[⟨[ZRo,Qw,Y2,Qo,ZRs,Bm,Wbx,W1Y],[1,1,2,1,1,1,1,8]⟩,⟨[Qjg,Xec,Vbg,Bo,Zc,XfY,QWU],[1,1,1,2,1,8,2]⟩,⟨[Ql9,Bp,Qw,Bq,Br,Bs,WaJ,QRx,ZeS],[1,1,1,1,3,1,8,2,3]⟩,⟨[Qa,QGo,Bt,Bu,QM,Y4,Xee,WV,WGb],[1,3,1,1,5,2,1,3,6]⟩,⟨[Qa,Vbh,Vnm,W06,Qj,ZRl,XEz,Zwm,ZeR],[1,1,2,2,1,1,1,4,2]⟩,⟨[YM,QaS,Y5,XEC,QwQ,Zdm,Y6,Y7,Zuu],[5,5,1,2,5,10,4,5,1]⟩,⟨[Qjg,WFi,ZRk,Xeb,Q2u,Zc,QwQ,ZeQ,WaK],[9,6,5,1,5,7,5,18,48]⟩]
+private abbrev BX:_L:=[⟨[ZRo,Qw,Y2,Qo,ZRs,Bm,Wbx,W1Y],[1,1,2,1,1,1,1,8]⟩,⟨[Qjg,Xec,Vbg,Bo,Zc,XfY,QWU],[1,1,1,2,1,8,2]⟩,⟨[Ql9,Bp,Qw,Bq,Br,Bs,WaJ,QRx,ZeS],[1,1,1,1,3,1,8,2,3]⟩,⟨[Qa,QGo,Bt,Bu,QM,Y4,Xee,WV,WGb],[1,3,1,1,5,2,1,3,6]⟩,⟨[Qa,Vbh,Vnm,W06,Qj,ZRl,XEz,Zwm,ZeR],[1,1,2,2,1,1,1,4,2]⟩,⟨[YM,QaS,Y5,XEC,QwQ,Zdm,Y6,Y7,Zuu],[5,5,1,2,5,10,4,5,1]⟩,⟨[Qjg,WFi,ZRk,Xeb,Q2u,Zc,QwQ,ZeQ,WaK],[9,6,5,1,5,7,5,18,48]⟩]
 private theorem BF:FQ.allOk 8 BX=true:=by decide +kernel
-private abbrev BY:List FQ.C:=[⟨[Qa,Y8,Qo,Y9,QM,Zu2,Ja,Jb,Qyy],[1,2,2,1,1,1,1,4,2]⟩,⟨[YM,Jc,QaS,Qo,QM,Jd,YN,Vu5,Q23,Zuu],[1,2,1,1,4,1,4,3,3,1]⟩]
+private abbrev BY:_L:=[⟨[Qa,Y8,Qo,Y9,QM,Zu2,Ja,Jb,Qyy],[1,2,2,1,1,1,1,4,2]⟩,⟨[YM,Jc,QaS,Qo,QM,Jd,YN,Vu5,Q23,Zuu],[1,2,1,1,4,1,4,3,3,1]⟩]
 private theorem BJ:FQ.allOk 9 BY=true:=by decide +kernel
-private abbrev BZ:List FQ.C:=[⟨[Ya,Qi,W6,ZX,Xc,QZl,Qfq,Qg,WV,Qqd,Qg7],[1,4960,1384,1123,4680,538,1464,1560,4000,2440,1560]⟩,⟨[Ya,Qi,W6,ZX,Xc,QZn,Qfq,Qg,WV,Qqd,Qg7],[1,4960,1384,1123,4680,538,388,1560,4000,1364,2636]⟩,⟨[Ya,W6,ZT,ZX,Xc,Qg,Yt,WV,Qqd,Qng,ZQI],[1,1384,1076,1123,4680,1560,463,4000,1439,4034,2098]⟩,⟨[Ya,Qi,W6,ZT,Qgp,WFg,Yb,QdX,WV,Qq9,Zu],[1,1936,458,1076,2681,1902,1560,976,4000,246,926]⟩,⟨[Ya,Qo,QiE,QiY,QM,Yh,WV,Zu,Qqd,QLJ,Q6L],[3,1654,3028,1614,9184,4680,12000,5806,7120,1755,8346]⟩,⟨[Ya,W6,QiE,Xc,Yh,WV,Zu,Qng,Qqd,QLJ,ZQN],[1,376,82,648,1560,4000,1008,2944,1984,1123,1076]⟩,⟨[Ya,Qi,W6,Qga,Xc,Yh,WV,Qqd,QLJ,ZQN,Qg7],[1,4960,1384,926,4680,1560,4000,976,1123,1076,3024]⟩,⟨[Ya,Qi,W6,Qgp,QiE,QiY,Yh,QdX,WV,Zu,Vpr],[1,1608,376,861,82,1984,1560,648,4000,1008,2892]⟩,⟨[Qjg,Jg,Jh,Xeh,Qw,Ji,Jj,Zc,YN,Zwn,Qzi],[2,1,2,2,1,1,1,2,1,4,4]⟩]
+private abbrev BZ:_L:=[⟨[Ya,Qi,W6,ZX,Xc,QZl,Qfq,Qg,WV,Qqd,Qg7],[1,4960,1384,1123,4680,538,1464,1560,4000,2440,1560]⟩,⟨[Ya,Qi,W6,ZX,Xc,QZn,Qfq,Qg,WV,Qqd,Qg7],[1,4960,1384,1123,4680,538,388,1560,4000,1364,2636]⟩,⟨[Ya,W6,ZT,ZX,Xc,Qg,Yt,WV,Qqd,Qng,ZQI],[1,1384,1076,1123,4680,1560,463,4000,1439,4034,2098]⟩,⟨[Ya,Qi,W6,ZT,Qgp,WFg,Yb,QdX,WV,Qq9,Zu],[1,1936,458,1076,2681,1902,1560,976,4000,246,926]⟩,⟨[Ya,Qo,QiE,QiY,QM,Yh,WV,Zu,Qqd,QLJ,Q6L],[3,1654,3028,1614,9184,4680,12000,5806,7120,1755,8346]⟩,⟨[Ya,W6,QiE,Xc,Yh,WV,Zu,Qng,Qqd,QLJ,ZQN],[1,376,82,648,1560,4000,1008,2944,1984,1123,1076]⟩,⟨[Ya,Qi,W6,Qga,Xc,Yh,WV,Qqd,QLJ,ZQN,Qg7],[1,4960,1384,926,4680,1560,4000,976,1123,1076,3024]⟩,⟨[Ya,Qi,W6,Qgp,QiE,QiY,Yh,QdX,WV,Zu,Vpr],[1,1608,376,861,82,1984,1560,648,4000,1008,2892]⟩,⟨[Qjg,Jg,Jh,Xeh,Qw,Ji,Jj,Zc,YN,Zwn,Qzi],[2,1,2,2,1,1,1,2,1,4,4]⟩]
 private theorem BD:FQ.allOk 10 BZ=true:=by decide +kernel
-private abbrev BM:List FQ.C:=[⟨[Ya,Qi,W6,Yc,ZX,QoP,Xc,QZl,Qg,Zu,QaZ,QPL],[1,2716,604,4000,1123,684,1560,538,1560,780,8000,2244]⟩,⟨[Ya,Qi,W6,Yc,ZX,Xc,QZn,Qg,Qq9,Zu,QaZ,QPL],[1,2324,996,4000,1123,3128,538,1560,1860,388,8000,2636]⟩,⟨[Ya,Qi,W6,Yc,ZT,ZX,Wz,Xc,Yb,WV,Zu,QGf],[1,2862,335,1902,1076,1123,123,484,1560,2098,1049,3804]⟩,⟨[Ya,Qi,W6,Yc,ZT,ZX,Xd9,Yb,WV,Zu,QwQ,QGf],[1,2944,376,1902,1076,1123,82,1560,2098,1008,648,3804]⟩,⟨[Ya,Qi,W6,ZT,Yk,Qlh,QZp,Yb,QdX,WV,Zu,QGf],[1,3346,335,1076,902,1779,123,1560,484,4000,1049,7216]⟩,⟨[Ya,Qgp,QiE,Yp,QiY,QM,Yl,YC,QdX,WV,Zu,QpV],[1,3059,458,1822,538,1024,1560,5728,168,4000,1384,1128]⟩,⟨[Ya,Qi,W6,Qgp,QiE,Yp,QiY,Yl,QdX,WV,Zu,W1Z],[1,1608,376,1251,82,390,1594,1560,648,4000,1008,2112]⟩,⟨[Ya,Qi,W6,Qgp,QiE,Yp,Yl,QdX,WV,Zu,WpN,Vpn],[1,1608,376,2845,82,1984,1560,648,4000,1008,1076,6376]⟩,⟨[Ya,Qi,W6,QiE,Yp,Yl,YC,QdX,WV,Zu,WpN,Vax],[1,1608,376,82,1984,1560,6376,648,4000,1008,1076,2845]⟩,⟨[Ya,W6,Qgp,Qga,Yp,QiY,Yl,YC,QdX,WV,Qg7,Qng],[1,1384,291,926,438,538,1560,192,4680,4000,3024,8664]⟩,⟨[Ya,W6,Xea,Qgp,Qga,Xc,QiY,Yh,WV,XfU,Jl,ZQI],[1,1384,3984,3837,926,4680,4960,1560,7984,7968,8844,3024]⟩,⟨[Ya,Qi,W6,Yc,QiE,Xc,QiY,Yh,WV,Zu,Qhq,QLJ],[1,2406,376,1446,82,648,538,1560,2554,1008,2892,585]⟩,⟨[Ya,W6,Qga,Xc,QiY,Yl,WV,Zu,YO,ZQI,Qng,Jm],[1,1237,779,4092,1123,1560,4000,147,1170,2583,3543,1560]⟩,⟨[Ya,W6,Qga,Xc,Yp,QiY,Yl,WV,YP,ZQI,Qng,Qqd],[1,1384,926,4680,390,343,1560,4000,390,3024,4227,243]⟩,⟨[Ya,Qe,ZT,Qgp,Qo,Yd,QiF,QM,Qg,WV,Zu,WfQ],[2,2734,2152,3222,1283,2734,535,8984,3120,8000,4051,3906]⟩,⟨[Qa,QGo,YD,Jp,Jq,Qi,Jr,WV,Js,ZS2,QGf,Jt],[1,2,1,2,2,1,1,2,4,4,16,1]⟩,⟨[Ya,Qi,W6,Qe,ZT,Yd,QiF,Yb,QM,Zu,Qrf,Q2h],[2,4847,670,1123,2152,1123,877,3120,2540,2098,8000,927]⟩,⟨[Ya,W6,Qe,ZT,Yd,Xc,Yb,WV,Zdm,YE,Qng,Q2h],[2,2768,1123,2152,1123,9360,3120,8000,4196,2975,9920,2681]⟩,⟨[Ya,W6,Qe,ZT,Yd,QiF,Yb,QM,WV,Zdm,Vmn,Ju],[2,2768,1123,2152,1123,9920,3120,30320,8000,4196,6945,17159]⟩,⟨[Ya,Qi,W6,Qe,ZT,Yd,QiF,QdJ,Yb,WV,Zu,Jv],[3,5863,1005,3092,3228,3092,363,472,4680,11056,3147,927]⟩]
+private abbrev BM:_L:=[⟨[Ya,Qi,W6,Yc,ZX,QoP,Xc,QZl,Qg,Zu,QaZ,QPL],[1,2716,604,4000,1123,684,1560,538,1560,780,8000,2244]⟩,⟨[Ya,Qi,W6,Yc,ZX,Xc,QZn,Qg,Qq9,Zu,QaZ,QPL],[1,2324,996,4000,1123,3128,538,1560,1860,388,8000,2636]⟩,⟨[Ya,Qi,W6,Yc,ZT,ZX,Wz,Xc,Yb,WV,Zu,QGf],[1,2862,335,1902,1076,1123,123,484,1560,2098,1049,3804]⟩,⟨[Ya,Qi,W6,Yc,ZT,ZX,Xd9,Yb,WV,Zu,QwQ,QGf],[1,2944,376,1902,1076,1123,82,1560,2098,1008,648,3804]⟩,⟨[Ya,Qi,W6,ZT,Yk,Qlh,QZp,Yb,QdX,WV,Zu,QGf],[1,3346,335,1076,902,1779,123,1560,484,4000,1049,7216]⟩,⟨[Ya,Qgp,QiE,Yp,QiY,QM,Yl,YC,QdX,WV,Zu,QpV],[1,3059,458,1822,538,1024,1560,5728,168,4000,1384,1128]⟩,⟨[Ya,Qi,W6,Qgp,QiE,Yp,QiY,Yl,QdX,WV,Zu,W1Z],[1,1608,376,1251,82,390,1594,1560,648,4000,1008,2112]⟩,⟨[Ya,Qi,W6,Qgp,QiE,Yp,Yl,QdX,WV,Zu,WpN,Vpn],[1,1608,376,2845,82,1984,1560,648,4000,1008,1076,6376]⟩,⟨[Ya,Qi,W6,QiE,Yp,Yl,YC,QdX,WV,Zu,WpN,Vax],[1,1608,376,82,1984,1560,6376,648,4000,1008,1076,2845]⟩,⟨[Ya,W6,Qgp,Qga,Yp,QiY,Yl,YC,QdX,WV,Qg7,Qng],[1,1384,291,926,438,538,1560,192,4680,4000,3024,8664]⟩,⟨[Ya,W6,Xea,Qgp,Qga,Xc,QiY,Yh,WV,XfU,Jl,ZQI],[1,1384,3984,3837,926,4680,4960,1560,7984,7968,8844,3024]⟩,⟨[Ya,Qi,W6,Yc,QiE,Xc,QiY,Yh,WV,Zu,Qhq,QLJ],[1,2406,376,1446,82,648,538,1560,2554,1008,2892,585]⟩,⟨[Ya,W6,Qga,Xc,QiY,Yl,WV,Zu,YO,ZQI,Qng,Jm],[1,1237,779,4092,1123,1560,4000,147,1170,2583,3543,1560]⟩,⟨[Ya,W6,Qga,Xc,Yp,QiY,Yl,WV,YP,ZQI,Qng,Qqd],[1,1384,926,4680,390,343,1560,4000,390,3024,4227,243]⟩,⟨[Ya,Qe,ZT,Qgp,Qo,Yd,QiF,QM,Qg,WV,Zu,WfQ],[2,2734,2152,3222,1283,2734,535,8984,3120,8000,4051,3906]⟩,⟨[Qa,QGo,YD,Jp,Jq,Qi,Jr,WV,Js,ZS2,QGf,Jt],[1,2,1,2,2,1,1,2,4,4,16,1]⟩,⟨[Ya,Qi,W6,Qe,ZT,Yd,QiF,Yb,QM,Zu,Qrf,Q2h],[2,4847,670,1123,2152,1123,877,3120,2540,2098,8000,927]⟩,⟨[Ya,W6,Qe,ZT,Yd,Xc,Yb,WV,Zdm,YE,Qng,Q2h],[2,2768,1123,2152,1123,9360,3120,8000,4196,2975,9920,2681]⟩,⟨[Ya,W6,Qe,ZT,Yd,QiF,Yb,QM,WV,Zdm,Vmn,Ju],[2,2768,1123,2152,1123,9920,3120,30320,8000,4196,6945,17159]⟩,⟨[Ya,Qi,W6,Qe,ZT,Yd,QiF,QdJ,Yb,WV,Zu,Jv],[3,5863,1005,3092,3228,3092,363,472,4680,11056,3147,927]⟩]
 private theorem Bx:FQ.allOk 11 BM=true:=by decide +kernel
-private abbrev BN:List FQ.C:=[⟨[Ya,Qi,W6,Ym,ZT,ZX,Xc,W0Z,Ye,WV,Zu,Yx],[1,2944,376,3886,1076,1123,648,1984,1560,4000,1008,7772]⟩,⟨[Ya,Qi,W6,Ym,ZT,ZX,Wz,Ye,WV,Qq9,Zu,YQ],[1,960,214,1902,1076,1123,2146,1560,4000,1660,1170,3804]⟩,⟨[Ya,Qi,Ym,ZT,ZX,Wz,Qo,Ye,WV,Zu,WeY,Yx],[1,344,1902,1076,1123,2976,616,1560,4000,2000,3320,3804]⟩,⟨[Ya,Qi,W6,Ym,ZT,ZX,Xd9,Ye,WV,Zu,QwQ,YQ],[1,2944,376,1902,1076,1123,1984,1560,4000,1008,648,3804]⟩,⟨[Ya,Qi,W6,Ym,ZT,ZX,Jw,Yb,QdX,WV,Yx,Jx],[1,9640,1384,1902,1076,1123,4000,1560,4680,4000,3804,7024]⟩,⟨[Ya,Qi,W6,Ym,ZT,ZX,Vbf,Yb,QdX,WV,Zu,Yx],[1,3592,376,3886,1076,1123,1984,1560,648,4000,1008,7772]⟩,⟨[Ya,W6,Yq,ZT,ZX,Xc,Vbn,Yb,Yt,WV,YF,Qv7],[1,1384,2098,1076,1123,4680,4976,1560,4000,4000,4196,3040]⟩,⟨[Ya,Qi,W6,Yq,ZT,ZX,Xc,Yb,YG,WV,Qqd,Jy],[1,1936,1384,2098,1076,1123,4680,1560,3024,976,976,4196]⟩,⟨[Ya,Qi,W6,Yq,ZX,Xc,QZl,YG,Qg,WV,Qqd,YF],[1,1936,1384,1560,1123,4680,538,3024,1560,976,976,3120]⟩,⟨[Ya,Qi,W6,Yq,ZX,Xc,QZn,YG,Qg,WV,Qqd,YF],[1,1936,1384,2636,1123,4680,538,3024,1560,976,976,5272]⟩,⟨[Ya,Qi,W6,Yc,ZT,QWo,QZp,Yb,QdX,WV,Zu,YR,QJM],[1,3346,335,1779,1076,877,123,1560,484,2221,1049,3558,7016]⟩,⟨[Ya,Qi,W6,Qe,Qgp,Qga,Jz,QiY,Yi,WV,Qk,Qq9,Zu],[1,1788,214,780,975,536,780,538,1560,4000,48,294,1170]⟩,⟨[Ya,Qi,W6,Yc,QiE,Yi,QdX,WV,Zu,QGf,WpN,QLJ,QMY],[1,3592,376,1984,82,1560,648,2016,1008,3968,1076,1123,1560]⟩,⟨[Ya,Qi,W6,Yc,QWo,QiE,Xc,QiY,Yh,Zu,QaZ,QPL,QJM],[1,2406,376,4000,585,82,648,538,1560,1008,8000,2554,4680]⟩,⟨[Ya,Qi,W6,Yk,QiE,Xc,Yu,QiY,Yi,WV,Zu,QGf,YS],[1,960,376,2307,82,648,1446,538,1560,4000,1008,18456,4224]⟩,⟨[Ya,Qi,W6,Yk,QiE,Xc,Yu,QiY,Yi,WV,Zu,YO,QJp],[1,960,376,1251,82,648,390,1594,1560,4000,1008,2112,10008]⟩,⟨[Ya,Qi,W6,JA,Qga,Xc,Yi,WV,YP,Qg7,Vpn,Qqd,JB],[1,4960,1384,1123,926,4680,1560,4000,1076,3024,8984,976,1560]⟩,⟨[Ya,Qi,W6,Yk,Qga,Xc,Yu,QiY,Yi,WV,Qg7,QJp,Qqd],[1,4032,1384,195,926,4680,390,538,1560,4000,3024,1560,48]⟩,⟨[Ya,Qi,W6,Yc,QWo,QiE,Yh,QdX,WV,Zu,Qhq,Vaz,QJM],[1,3592,376,1984,1123,82,1560,648,2016,1008,3968,1076,8984]⟩,⟨[Ya,Qi,W6,Yk,QiE,Yu,QiY,Yi,WV,Zu,QwQ,JC,QGf],[1,960,376,1251,82,390,1594,1560,4000,1008,648,2112,10008]⟩,⟨[Ya,Qi,W6,Yk,QiE,Yu,Yi,WV,Zu,QwQ,YT,YS,QGf],[1,960,376,2845,82,1984,1560,4000,1008,648,1076,6376,22760]⟩,⟨[Ya,W6,Qe,QDJ,ZT,Qgp,Yd,QiF,QM,Qg,WV,QNu,QPf],[1,1384,4034,12052,1076,6945,4034,4960,15160,1560,16052,24104,2098]⟩,⟨[Ya,Qe,ZT,WFj,Qo,Yd,Yb,QM,QdX,WV,Zu,WfQ,QZd],[1,1902,1076,2681,1444,1902,1560,8772,2140,4000,2828,3558,21448]⟩,⟨[Ya,Qe,ZT,WFj,Qo,Yd,Yb,QM,WV,Zu,QZd,Q2h,JD],[3,3566,3228,3763,2192,3566,4680,11336,12000,6344,30104,2140,6394]⟩,⟨[Ya,Qe,ZT,WFj,Qo,Yd,Yb,QM,QdX,WV,Zu,XGS,QMY],[1,1902,1076,2681,1444,1902,1560,8772,2140,4000,2828,3558,21448]⟩,⟨[Ya,Qi,W6,Yc,ZT,QWo,Xc,Yb,WV,Zu,Vmn,YH,QNu],[1,2862,335,1902,1076,1123,484,1560,2098,1049,123,3804,8984]⟩,⟨[Ya,Qi,W6,Qe,WFj,Yd,QiF,QdJ,Yb,WV,Zu,QMY,QdC],[3,5863,1005,3092,927,3092,363,472,4680,11056,3147,7416,3228]⟩,⟨[Ya,Qi,W6,ZT,Yk,QlA,QiF,QdJ,QoR,Yb,WV,Zu,QJp],[3,5863,1005,3228,927,3092,363,472,3092,4680,11056,3147,7416]⟩,⟨[Ya,Qi,W6,Yc,ZT,QlA,QiF,QoR,Qg,WV,Zu,QJp,QLJ],[1,2741,335,1416,1076,244,121,244,1560,2584,1049,2832,635]⟩,⟨[Ya,Qi,W6,Yc,ZT,QlA,QiF,QdJ,QoR,Ye,WV,Zu,YH],[6,13271,2010,2781,6456,4639,726,635,4639,9360,19949,6294,5562]⟩]
+private abbrev BN:_L:=[⟨[Ya,Qi,W6,Ym,ZT,ZX,Xc,W0Z,Ye,WV,Zu,Yx],[1,2944,376,3886,1076,1123,648,1984,1560,4000,1008,7772]⟩,⟨[Ya,Qi,W6,Ym,ZT,ZX,Wz,Ye,WV,Qq9,Zu,YQ],[1,960,214,1902,1076,1123,2146,1560,4000,1660,1170,3804]⟩,⟨[Ya,Qi,Ym,ZT,ZX,Wz,Qo,Ye,WV,Zu,WeY,Yx],[1,344,1902,1076,1123,2976,616,1560,4000,2000,3320,3804]⟩,⟨[Ya,Qi,W6,Ym,ZT,ZX,Xd9,Ye,WV,Zu,QwQ,YQ],[1,2944,376,1902,1076,1123,1984,1560,4000,1008,648,3804]⟩,⟨[Ya,Qi,W6,Ym,ZT,ZX,Jw,Yb,QdX,WV,Yx,Jx],[1,9640,1384,1902,1076,1123,4000,1560,4680,4000,3804,7024]⟩,⟨[Ya,Qi,W6,Ym,ZT,ZX,Vbf,Yb,QdX,WV,Zu,Yx],[1,3592,376,3886,1076,1123,1984,1560,648,4000,1008,7772]⟩,⟨[Ya,W6,Yq,ZT,ZX,Xc,Vbn,Yb,Yt,WV,YF,Qv7],[1,1384,2098,1076,1123,4680,4976,1560,4000,4000,4196,3040]⟩,⟨[Ya,Qi,W6,Yq,ZT,ZX,Xc,Yb,YG,WV,Qqd,Jy],[1,1936,1384,2098,1076,1123,4680,1560,3024,976,976,4196]⟩,⟨[Ya,Qi,W6,Yq,ZX,Xc,QZl,YG,Qg,WV,Qqd,YF],[1,1936,1384,1560,1123,4680,538,3024,1560,976,976,3120]⟩,⟨[Ya,Qi,W6,Yq,ZX,Xc,QZn,YG,Qg,WV,Qqd,YF],[1,1936,1384,2636,1123,4680,538,3024,1560,976,976,5272]⟩,⟨[Ya,Qi,W6,Yc,ZT,QWo,QZp,Yb,QdX,WV,Zu,YR,QJM],[1,3346,335,1779,1076,877,123,1560,484,2221,1049,3558,7016]⟩,⟨[Ya,Qi,W6,Qe,Qgp,Qga,Jz,QiY,Yi,WV,Qk,Qq9,Zu],[1,1788,214,780,975,536,780,538,1560,4000,48,294,1170]⟩,⟨[Ya,Qi,W6,Yc,QiE,Yi,QdX,WV,Zu,QGf,WpN,QLJ,QMY],[1,3592,376,1984,82,1560,648,2016,1008,3968,1076,1123,1560]⟩,⟨[Ya,Qi,W6,Yc,QWo,QiE,Xc,QiY,Yh,Zu,QaZ,QPL,QJM],[1,2406,376,4000,585,82,648,538,1560,1008,8000,2554,4680]⟩,⟨[Ya,Qi,W6,Yk,QiE,Xc,Yu,QiY,Yi,WV,Zu,QGf,YS],[1,960,376,2307,82,648,1446,538,1560,4000,1008,18456,4224]⟩,⟨[Ya,Qi,W6,Yk,QiE,Xc,Yu,QiY,Yi,WV,Zu,YO,QJp],[1,960,376,1251,82,648,390,1594,1560,4000,1008,2112,10008]⟩,⟨[Ya,Qi,W6,JA,Qga,Xc,Yi,WV,YP,Qg7,Vpn,Qqd,JB],[1,4960,1384,1123,926,4680,1560,4000,1076,3024,8984,976,1560]⟩,⟨[Ya,Qi,W6,Yk,Qga,Xc,Yu,QiY,Yi,WV,Qg7,QJp,Qqd],[1,4032,1384,195,926,4680,390,538,1560,4000,3024,1560,48]⟩,⟨[Ya,Qi,W6,Yc,QWo,QiE,Yh,QdX,WV,Zu,Qhq,Vaz,QJM],[1,3592,376,1984,1123,82,1560,648,2016,1008,3968,1076,8984]⟩,⟨[Ya,Qi,W6,Yk,QiE,Yu,QiY,Yi,WV,Zu,QwQ,JC,QGf],[1,960,376,1251,82,390,1594,1560,4000,1008,648,2112,10008]⟩,⟨[Ya,Qi,W6,Yk,QiE,Yu,Yi,WV,Zu,QwQ,YT,YS,QGf],[1,960,376,2845,82,1984,1560,4000,1008,648,1076,6376,22760]⟩,⟨[Ya,W6,Qe,QDJ,ZT,Qgp,Yd,QiF,QM,Qg,WV,QNu,QPf],[1,1384,4034,12052,1076,6945,4034,4960,15160,1560,16052,24104,2098]⟩,⟨[Ya,Qe,ZT,WFj,Qo,Yd,Yb,QM,QdX,WV,Zu,WfQ,QZd],[1,1902,1076,2681,1444,1902,1560,8772,2140,4000,2828,3558,21448]⟩,⟨[Ya,Qe,ZT,WFj,Qo,Yd,Yb,QM,WV,Zu,QZd,Q2h,JD],[3,3566,3228,3763,2192,3566,4680,11336,12000,6344,30104,2140,6394]⟩,⟨[Ya,Qe,ZT,WFj,Qo,Yd,Yb,QM,QdX,WV,Zu,XGS,QMY],[1,1902,1076,2681,1444,1902,1560,8772,2140,4000,2828,3558,21448]⟩,⟨[Ya,Qi,W6,Yc,ZT,QWo,Xc,Yb,WV,Zu,Vmn,YH,QNu],[1,2862,335,1902,1076,1123,484,1560,2098,1049,123,3804,8984]⟩,⟨[Ya,Qi,W6,Qe,WFj,Yd,QiF,QdJ,Yb,WV,Zu,QMY,QdC],[3,5863,1005,3092,927,3092,363,472,4680,11056,3147,7416,3228]⟩,⟨[Ya,Qi,W6,ZT,Yk,QlA,QiF,QdJ,QoR,Yb,WV,Zu,QJp],[3,5863,1005,3228,927,3092,363,472,3092,4680,11056,3147,7416]⟩,⟨[Ya,Qi,W6,Yc,ZT,QlA,QiF,QoR,Qg,WV,Zu,QJp,QLJ],[1,2741,335,1416,1076,244,121,244,1560,2584,1049,2832,635]⟩,⟨[Ya,Qi,W6,Yc,ZT,QlA,QiF,QdJ,QoR,Ye,WV,Zu,YH],[6,13271,2010,2781,6456,4639,726,635,4639,9360,19949,6294,5562]⟩]
 private theorem Bv:FQ.allOk 12 BN=true:=by decide +kernel
-private abbrev BO:List FQ.C:=[⟨[Ya,Qi,W6,Qe,Yv,ZT,Wz,YU,Ye,WV,Qq9,Zu,JE],[2,3043,428,1123,3804,2152,2046,1123,3120,8000,2197,2340,7608]⟩,⟨[Ya,Yc,Yj,ZT,ZX,Qo,QM,Ye,WV,Zu,YI,QpV,Qhq],[3,9272,3566,3228,3369,2192,11336,4680,2728,6344,7132,9960,18544]⟩,⟨[Ya,Qi,W6,Yc,Yv,ZT,ZX,Xc,Ye,WV,Qg7,YV,Qhq],[1,4960,1384,976,926,1076,1123,4680,1560,3024,3024,1852,1952]⟩,⟨[Ya,Qi,W6,Ym,ZT,ZX,Xc,W0Z,Yb,JF,WV,Zu,JG],[1,2944,376,3886,1076,1123,648,1984,1560,7772,4000,1008,31088]⟩,⟨[Ya,Qi,W6,Yc,Yj,ZT,ZX,Qfq,Ye,QwQ,Qhq,YI],[1,4960,1384,4000,2098,1076,1123,3024,1560,4680,8000,4196]⟩,⟨[Ya,Yc,Yj,ZT,ZX,Qo,QM,Ye,WV,Zu,QpV,Qhq,YI],[3,9272,3566,3228,3369,2192,11336,4680,2728,6344,9960,18544,7132]⟩,⟨[Ya,Qi,W6,Yc,Yv,ZT,ZX,Ye,WV,Qg7,YV,Qhq,QwQ],[1,4960,1384,976,926,1076,1123,1560,3024,3024,1852,1952,4680]⟩,⟨[Ya,Qi,W6,Yc,Yj,ZX,Xc,QZl,Yb,Yt,WV,Yy,Qhq],[1,1936,1384,2488,1560,1123,4680,538,1560,1512,1512,3120,4976]⟩,⟨[Ya,Qi,W6,Yc,Yj,ZX,Xc,QZn,Yb,Yt,WV,Yy,Qhq],[1,1936,1384,2488,2636,1123,4680,538,1560,1512,1512,5272,4976]⟩,⟨[Ya,Qi,W6,Yq,ZT,ZX,Xc,Qfq,Yb,YW,WV,Qqd,QsI],[1,4960,1384,2098,1076,1123,4680,3024,1560,4196,4000,4000,16784]⟩,⟨[Ya,W6,Yq,ZT,ZX,Xc,Yb,YW,Yt,WV,Qqd,Qng,QsI],[1,1384,2098,1076,1123,4680,1560,4196,1512,4000,2488,1936,16784]⟩,⟨[Ya,Qi,W6,Yc,Yj,ZX,Qfq,QZl,Yb,QdX,Yy,Qhq],[1,9640,1384,4000,1560,1123,3024,538,1560,4680,3120,8000]⟩,⟨[Ya,Qi,W6,Yc,Yj,ZX,Qfq,QZn,Yb,QdX,Yy,Qhq],[1,9640,1384,4000,2636,1123,3024,538,1560,4680,5272,8000]⟩,⟨[Ya,Qi,W6,Yc,WFj,QiE,Xc,XFe,QiY,Yw,Zu,QaZ,QPL,QZd],[1,2016,376,4000,195,82,648,390,538,1560,1008,8000,2944,1560]⟩,⟨[Ya,Qi,W6,Yc,QWo,QiE,Xc,QiY,Yw,WV,Zu,Qhq,QNu,YX],[1,2406,376,1446,585,82,648,538,1560,2554,1008,2892,4680,1560]⟩,⟨[Ya,Qi,W6,Yc,QWo,QiE,Yw,WV,Zu,QwQ,YT,YX,QNu,Qhq],[1,2944,376,1984,1123,82,1560,2016,1008,648,1076,1560,8984,3968]⟩,⟨[Ya,Qi,W6,Yc,WFj,QiE,XFe,QiY,Yw,WV,Zu,QwQ,QMY,Qhq],[1,2016,376,1056,195,82,390,538,1560,2944,1008,648,1560,2112]⟩,⟨[Ya,Qi,W6,Yc,WFj,Qga,XFe,QiY,Yw,QdX,WV,Qhq,QZd,WeW],[1,8712,1384,48,195,926,390,538,1560,4680,3952,96,1560,3024]⟩,⟨[Qa,QGo,YD,Xeh,Qi,Qg,YY,JH,Qd,JI,WV,VsO,WGb,XfU],[3,5,2,6,2,1,3,4,7,3,5,1,10,16]⟩,⟨[Qa,QGo,YD,Xeh,Qi,Qg,YY,Qe,JJ,JK,WV,JL,WGb,QJM],[3,5,2,6,2,1,3,7,4,3,5,1,10,16]⟩,⟨[Ya,Qi,W6,Yo,Yr,ZT,Qd,Xc,Yb,WV,QPf,QLJ,Q6N,ZQK],[1,4960,1384,926,1852,1076,926,4680,1560,4000,3024,1123,3704,976]⟩,⟨[Ya,Qi,W6,Yo,Yr,ZT,Qd,Xc,Yb,WV,WF8,Vc9,Vav,Q2h],[1,4960,1384,926,1852,1076,926,4680,1560,4000,3704,1123,3024,976]⟩,⟨[Ya,Qi,W6,Qe,Yf,ZT,Vm,Yd,Xc,Yb,WV,YE,JM,VrQ],[1,4960,1384,4000,2098,1076,2098,4000,4680,1560,4000,7024,4196,6877]⟩,⟨[Ya,W6,Xea,ZT,WFj,Qo9,QiF,QdJ,WaU,Ye,WV,Zu,QZd,JO],[5,1675,17589,5380,13271,14925,605,2741,14925,7800,32107,5245,106168,35178]⟩]
+private abbrev BO:_L:=[⟨[Ya,Qi,W6,Qe,Yv,ZT,Wz,YU,Ye,WV,Qq9,Zu,JE],[2,3043,428,1123,3804,2152,2046,1123,3120,8000,2197,2340,7608]⟩,⟨[Ya,Yc,Yj,ZT,ZX,Qo,QM,Ye,WV,Zu,YI,QpV,Qhq],[3,9272,3566,3228,3369,2192,11336,4680,2728,6344,7132,9960,18544]⟩,⟨[Ya,Qi,W6,Yc,Yv,ZT,ZX,Xc,Ye,WV,Qg7,YV,Qhq],[1,4960,1384,976,926,1076,1123,4680,1560,3024,3024,1852,1952]⟩,⟨[Ya,Qi,W6,Ym,ZT,ZX,Xc,W0Z,Yb,JF,WV,Zu,JG],[1,2944,376,3886,1076,1123,648,1984,1560,7772,4000,1008,31088]⟩,⟨[Ya,Qi,W6,Yc,Yj,ZT,ZX,Qfq,Ye,QwQ,Qhq,YI],[1,4960,1384,4000,2098,1076,1123,3024,1560,4680,8000,4196]⟩,⟨[Ya,Yc,Yj,ZT,ZX,Qo,QM,Ye,WV,Zu,QpV,Qhq,YI],[3,9272,3566,3228,3369,2192,11336,4680,2728,6344,9960,18544,7132]⟩,⟨[Ya,Qi,W6,Yc,Yv,ZT,ZX,Ye,WV,Qg7,YV,Qhq,QwQ],[1,4960,1384,976,926,1076,1123,1560,3024,3024,1852,1952,4680]⟩,⟨[Ya,Qi,W6,Yc,Yj,ZX,Xc,QZl,Yb,Yt,WV,Yy,Qhq],[1,1936,1384,2488,1560,1123,4680,538,1560,1512,1512,3120,4976]⟩,⟨[Ya,Qi,W6,Yc,Yj,ZX,Xc,QZn,Yb,Yt,WV,Yy,Qhq],[1,1936,1384,2488,2636,1123,4680,538,1560,1512,1512,5272,4976]⟩,⟨[Ya,Qi,W6,Yq,ZT,ZX,Xc,Qfq,Yb,YW,WV,Qqd,QsI],[1,4960,1384,2098,1076,1123,4680,3024,1560,4196,4000,4000,16784]⟩,⟨[Ya,W6,Yq,ZT,ZX,Xc,Yb,YW,Yt,WV,Qqd,Qng,QsI],[1,1384,2098,1076,1123,4680,1560,4196,1512,4000,2488,1936,16784]⟩,⟨[Ya,Qi,W6,Yc,Yj,ZX,Qfq,QZl,Yb,QdX,Yy,Qhq],[1,9640,1384,4000,1560,1123,3024,538,1560,4680,3120,8000]⟩,⟨[Ya,Qi,W6,Yc,Yj,ZX,Qfq,QZn,Yb,QdX,Yy,Qhq],[1,9640,1384,4000,2636,1123,3024,538,1560,4680,5272,8000]⟩,⟨[Ya,Qi,W6,Yc,WFj,QiE,Xc,XFe,QiY,Yw,Zu,QaZ,QPL,QZd],[1,2016,376,4000,195,82,648,390,538,1560,1008,8000,2944,1560]⟩,⟨[Ya,Qi,W6,Yc,QWo,QiE,Xc,QiY,Yw,WV,Zu,Qhq,QNu,YX],[1,2406,376,1446,585,82,648,538,1560,2554,1008,2892,4680,1560]⟩,⟨[Ya,Qi,W6,Yc,QWo,QiE,Yw,WV,Zu,QwQ,YT,YX,QNu,Qhq],[1,2944,376,1984,1123,82,1560,2016,1008,648,1076,1560,8984,3968]⟩,⟨[Ya,Qi,W6,Yc,WFj,QiE,XFe,QiY,Yw,WV,Zu,QwQ,QMY,Qhq],[1,2016,376,1056,195,82,390,538,1560,2944,1008,648,1560,2112]⟩,⟨[Ya,Qi,W6,Yc,WFj,Qga,XFe,QiY,Yw,QdX,WV,Qhq,QZd,WeW],[1,8712,1384,48,195,926,390,538,1560,4680,3952,96,1560,3024]⟩,⟨[Qa,QGo,YD,Xeh,Qi,Qg,YY,JH,Qd,JI,WV,VsO,WGb,XfU],[3,5,2,6,2,1,3,4,7,3,5,1,10,16]⟩,⟨[Qa,QGo,YD,Xeh,Qi,Qg,YY,Qe,JJ,JK,WV,JL,WGb,QJM],[3,5,2,6,2,1,3,7,4,3,5,1,10,16]⟩,⟨[Ya,Qi,W6,Yo,Yr,ZT,Qd,Xc,Yb,WV,QPf,QLJ,Q6N,ZQK],[1,4960,1384,926,1852,1076,926,4680,1560,4000,3024,1123,3704,976]⟩,⟨[Ya,Qi,W6,Yo,Yr,ZT,Qd,Xc,Yb,WV,WF8,Vc9,Vav,Q2h],[1,4960,1384,926,1852,1076,926,4680,1560,4000,3704,1123,3024,976]⟩,⟨[Ya,Qi,W6,Qe,Yf,ZT,Vm,Yd,Xc,Yb,WV,YE,JM,VrQ],[1,4960,1384,4000,2098,1076,2098,4000,4680,1560,4000,7024,4196,6877]⟩,⟨[Ya,W6,Xea,ZT,WFj,Qo9,QiF,QdJ,WaU,Ye,WV,Zu,QZd,JO],[5,1675,17589,5380,13271,14925,605,2741,14925,7800,32107,5245,106168,35178]⟩]
 private theorem Bw:FQ.allOk 13 BO=true:=by decide +kernel
-private abbrev BP:List FQ.C:=[⟨[Ya,Qi,W6,Yc,Yj,ZT,ZX,QoP,Xc,Yb,JP,QaZ,QPL,WaI],[1,1936,1384,4000,2098,1076,1123,3024,4680,1560,4196,8000,3024,16784]⟩,⟨[Ya,W6,Xea,Yv,ZT,ZX,Wz,Yb,YZ,WV,Qq9,Zu,Vc7,Vpm],[1,214,960,2862,1076,1123,3106,1560,5724,4960,2620,1170,22896,1920]⟩,⟨[Ya,Qi,W6,Yc,Yv,ZT,ZX,Wz,Yb,YZ,WV,Zu,Vc7,QGf],[1,2620,214,1660,242,1076,1123,486,1560,484,2340,1170,1936,3320]⟩,⟨[Ya,Qi,Qe,Ys,Yz,ZT,Qgp,Ql,Qo,Yd,Yb,QM,WV,Zu,Vu4],[5,10648,5952,3558,7116,5380,6289,3558,104,5952,7800,4696,20000,7024,14232]⟩,⟨[Ya,Qe,Yf,Yg,Qgp,Vm,Qo,Yd,Yb,QM,WV,Zu,WOz,WfQ,Qv7],[1,2440,538,1076,3757,538,2520,2440,1560,10936,4000,3904,2152,6248,5368]⟩,⟨[Ya,Qi,W6,Yc,Yf,Yg,ZT,Vm,Xc,Qg,WV,Zu,QJp,QLJ,QWj],[1,2944,376,1984,82,164,912,82,648,1560,2016,1008,3968,1123,328]⟩,⟨[Ya,Qi,W6,Yc,Yf,Yg,ZRu,Vm,QdJ,Xc,Yb,WV,QJp,QLJ,QvS],[5,9680,6920,7904,10490,5380,15600,10490,3024,23400,7800,6048,15808,17711,41960]⟩,⟨[Ya,Qi,W6,Yc,Yf,ZT,Vm,QdJ,Xc,Ye,JR,WV,QJp,QLJ,WOz],[5,9680,6920,7904,10490,5380,10490,3024,23400,7800,20980,6048,15808,17711,83920]⟩,⟨[Ya,Qi,W6,Yc,Yf,ZT,Vm,QdJ,Xc,JS,Ye,WV,QJp,QLJ,QWj],[5,9680,6920,7904,10490,5380,10490,3024,23400,20980,7800,6048,15808,17711,83920]⟩,⟨[Ya,YJ,YA,Qy6,Qb6,QdJ,Yb,QM,WV,Zu,Y0,XGS,Qng,W1X,Q2h],[1,538,1076,1187,538,16,1560,856,3968,1384,2152,1208,2112,9496,2376]⟩,⟨[Ya,Qi,W6,Qe,Ys,Yg,Ql,Yd,Xc,Yb,WV,Zu,Y1,Zdm,JT],[2,9332,2474,1123,2681,2152,2681,1123,8184,3120,8000,294,4304,6289,7514]⟩,⟨[Ya,Qi,W6,Qe,Yf,Yg,ZRu,Vm,Yd,QiF,QdJ,Yb,WV,YE,Vmm],[12,34495,16608,11132,25176,12912,37440,25176,11132,14040,2197,18720,43606,22395,100704]⟩,⟨[Ya,W6,Yo,Yr,ZT,Qd,QCk,QZs,Yb,QM,WV,Zu,Q2h,WF8,Qng],[6,1133,1754,3508,6456,1754,3369,3369,9360,604,24000,7171,6289,7016,15418]⟩]
+private abbrev BP:_L:=[⟨[Ya,Qi,W6,Yc,Yj,ZT,ZX,QoP,Xc,Yb,JP,QaZ,QPL,WaI],[1,1936,1384,4000,2098,1076,1123,3024,4680,1560,4196,8000,3024,16784]⟩,⟨[Ya,W6,Xea,Yv,ZT,ZX,Wz,Yb,YZ,WV,Qq9,Zu,Vc7,Vpm],[1,214,960,2862,1076,1123,3106,1560,5724,4960,2620,1170,22896,1920]⟩,⟨[Ya,Qi,W6,Yc,Yv,ZT,ZX,Wz,Yb,YZ,WV,Zu,Vc7,QGf],[1,2620,214,1660,242,1076,1123,486,1560,484,2340,1170,1936,3320]⟩,⟨[Ya,Qi,Qe,Ys,Yz,ZT,Qgp,Ql,Qo,Yd,Yb,QM,WV,Zu,Vu4],[5,10648,5952,3558,7116,5380,6289,3558,104,5952,7800,4696,20000,7024,14232]⟩,⟨[Ya,Qe,Yf,Yg,Qgp,Vm,Qo,Yd,Yb,QM,WV,Zu,WOz,WfQ,Qv7],[1,2440,538,1076,3757,538,2520,2440,1560,10936,4000,3904,2152,6248,5368]⟩,⟨[Ya,Qi,W6,Yc,Yf,Yg,ZT,Vm,Xc,Qg,WV,Zu,QJp,QLJ,QWj],[1,2944,376,1984,82,164,912,82,648,1560,2016,1008,3968,1123,328]⟩,⟨[Ya,Qi,W6,Yc,Yf,Yg,ZRu,Vm,QdJ,Xc,Yb,WV,QJp,QLJ,QvS],[5,9680,6920,7904,10490,5380,15600,10490,3024,23400,7800,6048,15808,17711,41960]⟩,⟨[Ya,Qi,W6,Yc,Yf,ZT,Vm,QdJ,Xc,Ye,JR,WV,QJp,QLJ,WOz],[5,9680,6920,7904,10490,5380,10490,3024,23400,7800,20980,6048,15808,17711,83920]⟩,⟨[Ya,Qi,W6,Yc,Yf,ZT,Vm,QdJ,Xc,JS,Ye,WV,QJp,QLJ,QWj],[5,9680,6920,7904,10490,5380,10490,3024,23400,20980,7800,6048,15808,17711,83920]⟩,⟨[Ya,YJ,YA,Qy6,Qb6,QdJ,Yb,QM,WV,Zu,Y0,XGS,Qng,W1X,Q2h],[1,538,1076,1187,538,16,1560,856,3968,1384,2152,1208,2112,9496,2376]⟩,⟨[Ya,Qi,W6,Qe,Ys,Yg,Ql,Yd,Xc,Yb,WV,Zu,Y1,Zdm,JT],[2,9332,2474,1123,2681,2152,2681,1123,8184,3120,8000,294,4304,6289,7514]⟩,⟨[Ya,Qi,W6,Qe,Yf,Yg,ZRu,Vm,Yd,QiF,QdJ,Yb,WV,YE,Vmm],[12,34495,16608,11132,25176,12912,37440,25176,11132,14040,2197,18720,43606,22395,100704]⟩,⟨[Ya,W6,Yo,Yr,ZT,Qd,QCk,QZs,Yb,QM,WV,Zu,Q2h,WF8,Qng],[6,1133,1754,3508,6456,1754,3369,3369,9360,604,24000,7171,6289,7016,15418]⟩]
 private theorem BA:FQ.allOk 14 BP=true:=by decide +kernel
-private abbrev BQ:List FQ.C:=[⟨[Ya,Qe,QDJ,WaS,ZT,Qw,YU,Yb,QM,JV,WV,Qq9,Zu,QJM,ZS0],[1,3320,4280,6182,1076,5517,3320,1560,856,12364,8280,2192,1384,8560,49456]⟩,⟨[Ya,W6,Qe,QDJ,QRJ,QZq,Vbm,Qgp,QgB,Yd,QiF,Yb,QM,WV,QNu,QqF],[1,1384,1936,7856,2098,1076,3120,2749,2098,1936,4960,1560,15160,11856,15712,8392]⟩,⟨[Ya,W6,Qe,QDJ,QRJ,ZT,QgB,Yd,QiF,QdJ,Yb,JW,QM,WV,QNu,QT7],[4,5536,7744,14930,8392,4304,8392,7744,6095,2749,6240,16784,5660,25432,29860,67136]⟩,⟨[Ya,W6,Yc,Yf,Yg,ZT,Qtv,Vm,Yb,QdX,WV,Zu,WOz,QJp,Qng,Qus],[1,376,1984,82,164,912,1123,82,1560,648,2016,1008,328,3968,3592,8984]⟩,⟨[Ya,Qi,W6,Yc,Yf,Yg,Vm,Xc,Ye,JX,WV,Zu,QJp,QLJ,QWj,Qus],[1,2944,376,1984,82,1076,82,648,1560,912,2016,1008,3968,1123,2152,3648]⟩,⟨[Ya,Qi,W6,Qe,QiG,QZo,W0Y,ZT,Qv,Yd,Yb,QM,WV,Zu,JY,Vaw],[6,15418,1133,3369,6289,1754,3508,6456,1754,3369,9360,604,17711,7171,7016,12578]⟩,⟨[Ya,Qi,Qe,Ys,Yz,ZT,Xeg,Ql,Qo,Yd,Yb,QM,WV,Zu,QqF,XfV],[5,10648,5952,3558,7116,5380,6289,3558,104,5952,7800,4696,20000,7024,50312,14232]⟩,⟨[Ya,Qi,W6,Qe,Yf,Yg,Qtv,Vm,Yd,QiF,QdJ,Yb,WV,Q6O,ZS1,XdB],[9,16540,12456,884,18882,37764,22395,18882,884,10530,3514,14040,28972,28080,179160,75528]⟩,⟨[Ya,Qi,W6,Yc,Ys,Yz,ZT,Ql,Q6b,QZt,Yb,QM,WV,Zu,QDX,YR],[6,15418,1133,6289,1754,3508,6456,1754,3369,3369,9360,604,17711,7171,7016,12578]⟩,⟨[Ya,Qi,Yo,Yr,ZT,Wj8,Qd,Qo,Q6b,QZt,Yb,QM,WV,Zu,QWj,WP5],[5,10648,3558,7116,5380,6289,3558,104,5952,5952,7800,4696,20000,7024,50312,14232]⟩,⟨[Ya,Qi,Yo,YA,Wj8,Qd,Qo,Q6b,QZt,Yb,QM,WV,Zu,QWj,JZ,QWi],[5,10648,3558,5380,6289,3558,104,5952,5952,7800,4696,20000,7024,50312,12496,10760]⟩,⟨[Ya,Qi,W6,Yc,Yf,ZT,Qy6,Vm,WaR,QiF,ZuZ,Yb,WV,QJp,WOy,QDX],[1,3790,1384,3514,2098,1076,4831,2098,1854,1170,1854,1560,486,7028,4196,38648]⟩,⟨[Ya,Qi,Yo,Yr,ZT,Wj8,Qd,Qo,Q6b,QZt,Yb,QM,WV,Zu,XGV,QWj],[5,10648,3558,7116,5380,6289,3558,104,5952,5952,7800,4696,20000,7024,14232,50312]⟩,⟨[Ya,W6,YJ,YA,Wj8,Qb6,Q6b,QdJ,QZt,Yb,QM,QdX,Zu,Y0,J1,QWj],[1,604,538,1076,9509,538,9316,2000,9316,1560,5040,6600,780,2152,14876,76072]⟩,⟨[Ya,Qi,Yo,Yr,ZT,Wj8,Qd,Qo,Q6b,QZt,Yb,QM,WV,Zu,WF8,QvS],[5,10648,3558,7116,5380,6289,3558,104,5952,5952,7800,4696,20000,7024,14232,50312]⟩,⟨[Ya,Qi,W6,YJ,YA,J2,Qy6,Qb6,Q6b,QiF,QdJ,QZt,Yb,WV,J3,W1X],[9,16540,12456,18882,9684,28080,22395,18882,884,10530,3514,884,14040,28972,75528,179160]⟩,⟨[Ya,Qi,W6,Yc,Ys,Yg,Ql,Q6b,QZt,Ye,QM,WV,Zu,QJp,QWj,J4],[6,15418,1133,6289,1754,6456,1754,3369,3369,9360,604,17711,7171,12578,12912,9964]⟩,⟨[Ya,Qi,W6,Yc,Yf,ZT,Vm,ZuW,QiF,Vbj,Ye,J5,WV,QJp,WEV,QLJ],[1,3790,1384,3514,2098,1076,2098,1854,1170,1854,1560,4196,486,7028,16784,4831]⟩,⟨[Ya,Qi,W6,Yc,Yf,ZT,Vm,ZuW,QiF,Vbj,J6,Ye,WV,QJp,QT7,QLJ],[1,3790,1384,3514,2098,1076,2098,1854,1170,1854,4196,1560,486,7028,16784,4831]⟩]
+private abbrev BQ:_L:=[⟨[Ya,Qe,QDJ,WaS,ZT,Qw,YU,Yb,QM,JV,WV,Qq9,Zu,QJM,ZS0],[1,3320,4280,6182,1076,5517,3320,1560,856,12364,8280,2192,1384,8560,49456]⟩,⟨[Ya,W6,Qe,QDJ,QRJ,QZq,Vbm,Qgp,QgB,Yd,QiF,Yb,QM,WV,QNu,QqF],[1,1384,1936,7856,2098,1076,3120,2749,2098,1936,4960,1560,15160,11856,15712,8392]⟩,⟨[Ya,W6,Qe,QDJ,QRJ,ZT,QgB,Yd,QiF,QdJ,Yb,JW,QM,WV,QNu,QT7],[4,5536,7744,14930,8392,4304,8392,7744,6095,2749,6240,16784,5660,25432,29860,67136]⟩,⟨[Ya,W6,Yc,Yf,Yg,ZT,Qtv,Vm,Yb,QdX,WV,Zu,WOz,QJp,Qng,Qus],[1,376,1984,82,164,912,1123,82,1560,648,2016,1008,328,3968,3592,8984]⟩,⟨[Ya,Qi,W6,Yc,Yf,Yg,Vm,Xc,Ye,JX,WV,Zu,QJp,QLJ,QWj,Qus],[1,2944,376,1984,82,1076,82,648,1560,912,2016,1008,3968,1123,2152,3648]⟩,⟨[Ya,Qi,W6,Qe,QiG,QZo,W0Y,ZT,Qv,Yd,Yb,QM,WV,Zu,JY,Vaw],[6,15418,1133,3369,6289,1754,3508,6456,1754,3369,9360,604,17711,7171,7016,12578]⟩,⟨[Ya,Qi,Qe,Ys,Yz,ZT,Xeg,Ql,Qo,Yd,Yb,QM,WV,Zu,QqF,XfV],[5,10648,5952,3558,7116,5380,6289,3558,104,5952,7800,4696,20000,7024,50312,14232]⟩,⟨[Ya,Qi,W6,Qe,Yf,Yg,Qtv,Vm,Yd,QiF,QdJ,Yb,WV,Q6O,ZS1,XdB],[9,16540,12456,884,18882,37764,22395,18882,884,10530,3514,14040,28972,28080,179160,75528]⟩,⟨[Ya,Qi,W6,Yc,Ys,Yz,ZT,Ql,Q6b,QZt,Yb,QM,WV,Zu,QDX,YR],[6,15418,1133,6289,1754,3508,6456,1754,3369,3369,9360,604,17711,7171,7016,12578]⟩,⟨[Ya,Qi,Yo,Yr,ZT,Wj8,Qd,Qo,Q6b,QZt,Yb,QM,WV,Zu,QWj,WP5],[5,10648,3558,7116,5380,6289,3558,104,5952,5952,7800,4696,20000,7024,50312,14232]⟩,⟨[Ya,Qi,Yo,YA,Wj8,Qd,Qo,Q6b,QZt,Yb,QM,WV,Zu,QWj,JZ,QWi],[5,10648,3558,5380,6289,3558,104,5952,5952,7800,4696,20000,7024,50312,12496,10760]⟩,⟨[Ya,Qi,W6,Yc,Yf,ZT,Qy6,Vm,WaR,QiF,ZuZ,Yb,WV,QJp,WOy,QDX],[1,3790,1384,3514,2098,1076,4831,2098,1854,1170,1854,1560,486,7028,4196,38648]⟩,⟨[Ya,Qi,Yo,Yr,ZT,Wj8,Qd,Qo,Q6b,QZt,Yb,QM,WV,Zu,XGV,QWj],[5,10648,3558,7116,5380,6289,3558,104,5952,5952,7800,4696,20000,7024,14232,50312]⟩,⟨[Ya,W6,YJ,YA,Wj8,Qb6,Q6b,QdJ,QZt,Yb,QM,QdX,Zu,Y0,J1,QWj],[1,604,538,1076,9509,538,9316,2000,9316,1560,5040,6600,780,2152,14876,76072]⟩,⟨[Ya,Qi,Yo,Yr,ZT,Wj8,Qd,Qo,Q6b,QZt,Yb,QM,WV,Zu,WF8,QvS],[5,10648,3558,7116,5380,6289,3558,104,5952,5952,7800,4696,20000,7024,14232,50312]⟩,⟨[Ya,Qi,W6,YJ,YA,J2,Qy6,Qb6,Q6b,QiF,QdJ,QZt,Yb,WV,J3,W1X],[9,16540,12456,18882,9684,28080,22395,18882,884,10530,3514,884,14040,28972,75528,179160]⟩,⟨[Ya,Qi,W6,Yc,Ys,Yg,Ql,Q6b,QZt,Ye,QM,WV,Zu,QJp,QWj,J4],[6,15418,1133,6289,1754,6456,1754,3369,3369,9360,604,17711,7171,12578,12912,9964]⟩,⟨[Ya,Qi,W6,Yc,Yf,ZT,Vm,ZuW,QiF,Vbj,Ye,J5,WV,QJp,WEV,QLJ],[1,3790,1384,3514,2098,1076,2098,1854,1170,1854,1560,4196,486,7028,16784,4831]⟩,⟨[Ya,Qi,W6,Yc,Yf,ZT,Vm,ZuW,QiF,Vbj,J6,Ye,WV,QJp,QT7,QLJ],[1,3790,1384,3514,2098,1076,2098,1854,1170,1854,4196,1560,486,7028,16784,4831]⟩]
 private theorem By:FQ.allOk 15 BQ=true:=by decide +kernel
-private abbrev BR:List FQ.C:=[⟨[Ya,Qi,W6,Yc,Ys,Yz,ZT,Qtv,Ql,Qsl,Wp4,Qg,WV,Zu,QJp,Qus,W1X],[1,2620,214,1174,242,484,1076,151,242,486,486,1560,2826,1170,2348,1208,968]⟩,⟨[Ya,Qi,W6,Yc,Yf,Yg,ZRu,Qtv,Vm,Qy5,QiF,ZdP,Yb,WV,QJp,Qus,QvS],[1,3790,1384,3514,2098,1076,3120,4831,2098,1854,1170,1854,1560,486,7028,38648,8392]⟩,⟨[Ya,Qi,W6,Yc,Yf,Yg,Qtv,Vm,Qy5,ZdP,Yb,QdX,WV,Zu,Y1,YH,WF9],[1,4960,604,3124,538,1076,2491,538,684,684,1560,1560,876,780,2152,6248,19928]⟩]
+private abbrev BR:_L:=[⟨[Ya,Qi,W6,Yc,Ys,Yz,ZT,Qtv,Ql,Qsl,Wp4,Qg,WV,Zu,QJp,Qus,W1X],[1,2620,214,1174,242,484,1076,151,242,486,486,1560,2826,1170,2348,1208,968]⟩,⟨[Ya,Qi,W6,Yc,Yf,Yg,ZRu,Qtv,Vm,Qy5,QiF,ZdP,Yb,WV,QJp,Qus,QvS],[1,3790,1384,3514,2098,1076,3120,4831,2098,1854,1170,1854,1560,486,7028,38648,8392]⟩,⟨[Ya,Qi,W6,Yc,Yf,Yg,Qtv,Vm,Qy5,ZdP,Yb,QdX,WV,Zu,Y1,YH,WF9],[1,4960,604,3124,538,1076,2491,538,684,684,1560,1560,876,780,2152,6248,19928]⟩]
 private theorem BH:FQ.allOk 16 BR=true:=by decide +kernel
 end
+open _S826_0
 end ProximityPrize.SubmissionBinaryLower
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open AstraLog6430
 set_option maxHeartbeats 9000000
 set_option maxRecDepth 7000
 variable {i b v k r e w g a z u n D y c H E : ℤ} {j:ℕ}
-theorem fru3hi73 (spill:2*w≤r+2*i ∨ w+e≤r+g+i) (mid:Middle69 i v k r e w g a)
+theorem fru3hi73 (spill:2*w≤r+2*i∨w+e≤r+g+i) (mid:Middle69 i v k r e w g a)
  (ft:Frame 3 1 i b v k r e w g a z u n D) (hp:HPass g u n y)
  (adj:g=0 → u%4=3 → -1≤y) :
   0≤2098*k+1902*r-4000*e-926*w-1123*g+6344*i-1384*b-4680*v+538*(2*D)+1560*y:=by
@@ -201,7 +208,7 @@ theorem fru3hi73 (spill:2*w≤r+2*i ∨ w+e≤r+g+i) (mid:Middle69 i v k r e w g
  norm_num at ord cs gd0 zd4
  rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,ht⟩
  ·have mt:=mtr g0
-  have avoid:¬(r=1 ∧ w=1):=fun p=>mz g0 p.1 p.2
+  have avoid:¬(r=1∧w=1):=fun p=>mz g0 p.1 p.2
   have hu0:=h0z g0
   have hu3:=adj g0
   have h0: 0≤ i:=by clear * - ii;omega
@@ -214,23 +221,23 @@ theorem fru3hi73 (spill:2*w≤r+2*i ∨ w+e≤r+g+i) (mid:Middle69 i v k r e w g
   have h8: 0≤ k+i:=by clear * - ki;omega
   have h9: 0≤ 2*k-w-4*v+3*i-b:=by clear * - so;omega
   have h10: 0≤ a:=by clear * - an;omega
-  have h11: 0≤ r-e-2*((r-e)/2) ∧ 0≤ -(r-e-2*((r-e)/2)):=by clear * - er;omega
-  have h12: 0≤ 2*(u-z/2)-k+r-w ∧ 0≤ -(2*(u-z/2)-k+r-w):=by clear * - ord zd4;omega
+  have h11: 0≤ r-e-2*((r-e)/2)∧0≤ -(r-e-2*((r-e)/2)):=by clear * - er;omega
+  have h12: 0≤ 2*(u-z/2)-k+r-w∧0≤ -(2*(u-z/2)-k+r-w):=by clear * - ord zd4;omega
   have h15: 0≤ D+1:=by clear * - lo;omega
-  have h16: 0≤ g ∧ 0≤ -(g):=by clear * - g0;omega
+  have h16: 0≤ g∧0≤ -(g):=by clear * - g0;omega
   have h17: 0≤ r+i-w:=by clear * - wi;omega
-  have h18: 0≤ w ∨ 0≤ k+w:=by clear * - zero;omega
-  have h19: 0≤ -v ∨ 0≤ r-2 ∧ 0≤ -w:=by clear * - z3 iv ii;omega
-  have h21: 0≤ 2*D+k-r+w ∨ 0≤ 2*D-k+r-w:=by clear * - zl;omega
-  have h22: 0≤ -v ∨ 0≤ k-1+2*w ∧ 0≤ 1-2*w-k ∨ 0≤ 2*k-2-r+2*w:=by clear * - mt iv ii;omega
-  have h23: 0≤ -r ∨ 0≤ r-2 ∨ 0≤ -w ∨ 0≤ w-2:=by clear * - avoid;omega
-  have h24: 0≤ k-a-2*g+2*w ∨ 0≤ 2*k-r+2*w:=by clear * - ms;omega
+  have h18: 0≤ w∨0≤ k+w:=by clear * - zero;omega
+  have h19: 0≤ -v∨0≤ r-2∧0≤ -w:=by clear * - z3 iv ii;omega
+  have h21: 0≤ 2*D+k-r+w∨0≤ 2*D-k+r-w:=by clear * - zl;omega
+  have h22: 0≤ -v∨0≤ k-1+2*w∧0≤ 1-2*w-k∨0≤ 2*k-2-r+2*w:=by clear * - mt iv ii;omega
+  have h23: 0≤ -r∨0≤ r-2∨0≤ -w∨0≤ w-2:=by clear * - avoid;omega
+  have h24: 0≤ k-a-2*g+2*w∨0≤ 2*k-r+2*w:=by clear * - ms;omega
   have h27: 0≤ y+2:=by clear * - hl;omega
-  have h28: 0≤ (u-z/2)-4*((u-z/2)/4) ∧ 0≤ 3-(u-z/2)+4*((u-z/2)/4):=by clear * - ii;omega
-  have h30: 0≤ (u-z/2)-4*((u-z/2)/4)-1 ∨ 0≤ y:=by clear * - hu0 zd4;omega
-  have h31: 0≤ r+2*i-2*w ∨ 0≤ r+i-w-e:=by clear * - spill g0;omega
-  have h32: 0≤ 4*((u-z/2)/4)-(u-z/2)+2 ∨ 0≤ y+1:=by clear * - hu3 zd4;omega
-  have h33: 0≤ k-r+w-1 ∨ 0≤ -1-k+r-w ∨ 0≤ y:=by clear * - hu0 zd4 ord;omega
+  have h28: 0≤ (u-z/2)-4*((u-z/2)/4)∧0≤ 3-(u-z/2)+4*((u-z/2)/4):=by clear * - ii;omega
+  have h30: 0≤ (u-z/2)-4*((u-z/2)/4)-1∨0≤ y:=by clear * - hu0 zd4;omega
+  have h31: 0≤ r+2*i-2*w∨0≤ r+i-w-e:=by clear * - spill g0;omega
+  have h32: 0≤ 4*((u-z/2)/4)-(u-z/2)+2∨0≤ y+1:=by clear * - hu3 zd4;omega
+  have h33: 0≤ k-r+w-1∨0≤ -1-k+r-w∨0≤ y:=by clear * - hu0 zd4 ord;omega
   by_contra! bad64
   have bad: 0≤ -1-(2098*k+1902*r-4000*e-926*w-1123*g+6344*i-1384*b-4680*v+538*(2*D)+1560*y):=by clear * - bad64;omega
   rcases lt_or_ge ((r-e)/2) (0) with hh0|hh0
@@ -247,12 +254,12 @@ theorem fru3hi73 (spill:2*w≤r+2*i ∨ w+e≤r+g+i) (mid:Middle69 i v k r e w g
   have h6: 0≤ 1-e:=by clear * - eu;omega
   have h8: 0≤ k+i:=by clear * - ki;omega
   have h9: 0≤ 2*k-w-4*v+3*i-b:=by clear * - so;omega
-  have h11: 0≤ r-e-2*((r-e)/2) ∧ 0≤ -(r-e-2*((r-e)/2)):=by clear * - er;omega
+  have h11: 0≤ r-e-2*((r-e)/2)∧0≤ -(r-e-2*((r-e)/2)):=by clear * - er;omega
   have h15: 0≤ D+1:=by clear * - lo;omega
   have h16: 0≤ g-8:=by clear * - ge gd0;omega
-  have h17: 0≤ g-8*(g/8) ∧ 0≤ -(g-8*(g/8)):=by clear * - gd0;omega
+  have h17: 0≤ g-8*(g/8)∧0≤ -(g-8*(g/8)):=by clear * - gd0;omega
   have h20: 0≤ r-g:=by clear * - gr;omega
-  have h21: 0≤ w+r-2*g ∨ 0≤ r+i-2*g:=by clear * - far;omega
+  have h21: 0≤ w+r-2*g∨0≤ r+i-2*g:=by clear * - far;omega
   have h28: 0≤ y+2:=by clear * - hl;omega
   by_contra! bad64
   have bad: 0≤ -1-(2098*k+1902*r-4000*e-926*w-1123*g+6344*i-1384*b-4680*v+538*(2*D)+1560*y):=by clear * - bad64;omega
@@ -268,16 +275,16 @@ theorem fru3hi73 (spill:2*w≤r+2*i ∨ w+e≤r+g+i) (mid:Middle69 i v k r e w g
   have h8: 0≤ k+i:=by clear * - ki;omega
   have h9: 0≤ 2*k-w-4*v+3*i-b:=by clear * - so;omega
   have h10: 0≤ a:=by clear * - an;omega
-  have h11: 0≤ r-e-2*((r-e)/2) ∧ 0≤ -(r-e-2*((r-e)/2)):=by clear * - er;omega
+  have h11: 0≤ r-e-2*((r-e)/2)∧0≤ -(r-e-2*((r-e)/2)):=by clear * - er;omega
   have h16: 0≤ g-8:=by clear * - ge gd0;omega
-  have h17: 0≤ g-8*(g/8) ∧ 0≤ -(g-8*(g/8)):=by clear * - gd0;omega
+  have h17: 0≤ g-8*(g/8)∧0≤ -(g-8*(g/8)):=by clear * - gd0;omega
   have h19: 0≤ e-v:=by clear * - ve iv ii en;omega
-  have h20: 0≤ k-r+w ∧ 0≤ -(k-r+w):=by clear * - kn;omega
-  have h23: 0≤ -v ∨ 0≤ r-2:=by clear * - vr iv ii;omega
-  have h24: 0≤ 2*n-a-2*g+w+r ∨ 0≤ 4*n-2*g+r+i:=by clear * - nv0;omega
+  have h20: 0≤ k-r+w∧0≤ -(k-r+w):=by clear * - kn;omega
+  have h23: 0≤ -v∨0≤ r-2:=by clear * - vr iv ii;omega
+  have h24: 0≤ 2*n-a-2*g+w+r∨0≤ 4*n-2*g+r+i:=by clear * - nv0;omega
   have h25: 0≤ r+i-g+2*D:=by clear * - lg;omega
   have h34: 0≤ y-n+2:=by clear * - near;omega
-  have h35: 0≤ 3-n ∨ 0≤ y-3:=by clear * - near;omega
+  have h35: 0≤ 3-n∨0≤ y-3:=by clear * - near;omega
   by_contra! bad64
   have bad: 0≤ -1-(2098*k+1902*r-4000*e-926*w-1123*g+6344*i-1384*b-4680*v+538*(2*D)+1560*y):=by clear * - bad64;omega
   rcases h24 with h24|h24
@@ -293,22 +300,22 @@ theorem fru3hi73 (spill:2*w≤r+2*i ∨ w+e≤r+g+i) (mid:Middle69 i v k r e w g
   have h6: 0≤ 1-e:=by clear * - eu;omega
   have h9: 0≤ 2*k-w-4*v+3*i-b:=by clear * - so;omega
   have h10: 0≤ a:=by clear * - an;omega
-  have h11: 0≤ r-e-2*((r-e)/2) ∧ 0≤ -(r-e-2*((r-e)/2)):=by clear * - er;omega
-  have h12: 0≤ 2*u-z-k+r-w ∧ 0≤ -(2*u-z-k+r-w):=by clear * - ord zd4;omega
+  have h11: 0≤ r-e-2*((r-e)/2)∧0≤ -(r-e-2*((r-e)/2)):=by clear * - er;omega
+  have h12: 0≤ 2*u-z-k+r-w∧0≤ -(2*u-z-k+r-w):=by clear * - ord zd4;omega
   have h13: 0≤ D+u-2*(u/2):=by clear * - lo;omega
-  have h14: 0≤ u-2*(u/2) ∧ 0≤ 1-u+2*(u/2):=by clear * - ii;omega
+  have h14: 0≤ u-2*(u/2)∧0≤ 1-u+2*(u/2):=by clear * - ii;omega
   have h15: 0≤ D+1:=by clear * - lo;omega
   have h16: 0≤ g-8:=by clear * - ge gd0;omega
-  have h17: 0≤ g-8*(g/8) ∧ 0≤ -(g-8*(g/8)):=by clear * - gd0;omega
-  have h18: 0≤ z ∧ 0≤ -(z):=by clear * - zz;omega
-  have h20: 0≤ w-2*g-a+r ∧ 0≤ -(w-2*g-a+r):=by clear * - wm;omega
+  have h17: 0≤ g-8*(g/8)∧0≤ -(g-8*(g/8)):=by clear * - gd0;omega
+  have h18: 0≤ z∧0≤ -(z):=by clear * - zz;omega
+  have h20: 0≤ w-2*g-a+r∧0≤ -(w-2*g-a+r):=by clear * - wm;omega
   have h21: 0≤ 2*r+i-4*v-w:=by clear * - wv;omega
   have h22: 0≤ 4*g+4*r-2*e+5*i+2-5*w:=by clear * - wp;omega
-  have h23: 0≤ -v ∨ 0≤ a-1 ∧ 0≤ 1-a:=by clear * - va iv ii;omega
+  have h23: 0≤ -v∨0≤ a-1∧0≤ 1-a:=by clear * - va iv ii;omega
   have h27: 0≤ y+2:=by clear * - hl;omega
-  have h28: 0≤ u-4*(u/4) ∧ 0≤ 3-u+4*(u/4):=by clear * - ii;omega
-  have h29: 0≤ u-4*(u/4)-1 ∨ 0≤ y+1:=by clear * - hu1;omega
-  have h30: 0≤ y ∨ 0≤ g-9 ∨ 0≤ -u ∨ 0≤ u-4*(u/4)-2 ∨ 0≤ 4*(u/4)-u:=by clear * - hs ge gd0;omega
+  have h28: 0≤ u-4*(u/4)∧0≤ 3-u+4*(u/4):=by clear * - ii;omega
+  have h29: 0≤ u-4*(u/4)-1∨0≤ y+1:=by clear * - hu1;omega
+  have h30: 0≤ y∨0≤ g-9∨0≤ -u∨0≤ u-4*(u/4)-2∨0≤ 4*(u/4)-u:=by clear * - hs ge gd0;omega
   by_contra! bad64
   have bad: 0≤ -1-(2098*k+1902*r-4000*e-926*w-1123*g+6344*i-1384*b-4680*v+538*(2*D)+1560*y):=by clear * - bad64;omega
   rcases lt_or_ge (u/2) (1) with hh0|hh0

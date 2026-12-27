@@ -71,7 +71,7 @@ theorem native_alpha_terminal_plane_orders_credit {D:KerD45Data} {s:KerD45Syzygy
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
   (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<520856)
   (cap: ∀ i,D.k i≤3)
-  (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+  (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x:L):
   ∃ (y:K) (e m:ℤ),
    let a:=ord x (ext (planeMap (D.gj 2)))
@@ -85,23 +85,23 @@ theorem native_alpha_terminal_plane_orders_credit {D:KerD45Data} {s:KerD45Syzygy
    let θ:=ord x (ext (planeMap q))
    let ρ:=ord x (ext R)
    let k:=ord x (ext (nativeDeterminantValue p q r))
-   let loss:= -ord x (ext (nativeShiftedQuotient s q r))
+   let loss:=-ord x (ext (nativeShiftedQuotient s q r))
    let piLimit:=max (a+3*i) (max (4*m+4*i-e) (2*m+a+2*i-h))
    let V:=ext (planeValue s+planeMap (C y))
    let cY:=ext (planeMap (D.f1.eval (C y)))
-   ((e=0∧i=0)∨(e=1∧i=0)∨(e=1∧i=1)) ∧
-   ord x (ext (planeMap Ndom))=e ∧
-   0≤ a ∧ -i≤ h ∧ -i≤ o∧a+h=2*o+y₁∧θ=o+2*g ∧
-   0≤ m∧m+4*alphaThreeCredit D x≤2*θ∧2*((m+1)/2)-2*i+4*alphaThreeCredit D x≤ k ∧
-   loss≤ max 0 (2*m-θ)+2*i ∧
-   (V=0∨e-i-m≤ ord x V)∧(0< m→ V≠0∧ord x V=e-i-m) ∧
-   (cY=0∨3*(e-i)≤ ord x cY) ∧
-   (z=0∨z=1)∧(y₁=0∨y₁=1)∧o=2*ord x (ext B.next)+z ∧
-   ((m+1)/2>θ-m→θ-m-i-a=2*ρ) ∧
-   min ((m+1)/2) (θ-m)-i≤ a+2*ρ ∧
-   g-i-ρ-(max 0 (θ-(m+1)/2-h-i)+1)/2≤ ord x (ext A.P) ∧
-   (-piLimit≤ ord x (ext R^4+ext (planeMap Ndom)*ext T^4)) ∧
-   (-(piLimit+1)≤4*ord x (ext T)) ∧
+   ((e=0∧i=0)∨(e=1∧i=0)∨(e=1∧i=1))∧
+   ord x (ext (planeMap Ndom))=e∧
+   0≤ a∧-i≤ h∧-i≤ o∧a+h=2*o+y₁∧θ=o+2*g∧
+   0≤ m∧m+4*alphaThreeCredit D x≤2*θ∧2*((m+1)/2)-2*i+4*alphaThreeCredit D x≤ k∧
+   loss≤ max 0 (2*m-θ)+2*i∧
+   (V=0∨e-i-m≤ ord x V)∧(0< m→ V≠0∧ord x V=e-i-m)∧
+   (cY=0∨3*(e-i)≤ ord x cY)∧
+   (z=0∨z=1)∧(y₁=0∨y₁=1)∧o=2*ord x (ext B.next)+z∧
+   ((m+1)/2>θ-m→θ-m-i-a=2*ρ)∧
+   min ((m+1)/2) (θ-m)-i≤ a+2*ρ∧
+   g-i-ρ-(max 0 (θ-(m+1)/2-h-i)+1)/2≤ ord x (ext A.P)∧
+   (-piLimit≤ ord x (ext R^4+ext (planeMap Ndom)*ext T^4))∧
+   (-(piLimit+1)≤4*ord x (ext T))∧
    (e=1→y₁=(if 0< g then 1 else 0)∧z=(if 0< g₁ then 1 else 0)):=by
  let a:=ext (planeMap (D.gj 2))
  let b:=ext (planeMap (D.gj 1))
@@ -291,10 +291,10 @@ theorem second_G_reduced (A:NativeAlphaData s p q R T)
 theorem second_exact_level (A:NativeAlphaData s p q R T)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
   (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<520856):
-  ∃ j:ℕ,∃ a e:K[X],j≤19∧a≠0∧e≠0∧IsCoprime a e ∧
+  ∃ j:ℕ,∃ a e:K[X],j≤19∧a≠0∧e≠0∧IsCoprime a e∧
    A.secondG B=a^(2^j)∧B.den=e^(2^j)∧(a*e).derivative≠0:=by
  obtain ⟨gn,gd⟩:=A.second_G_degree B bn width
- let Level (j:ℕ):Prop:= ∃ a e:K[X],A.secondG B=a^(2^j)∧B.den=e^(2^j)
+ let Level (j:ℕ):Prop:=∃ a e:K[X],A.secondG B=a^(2^j)∧B.den=e^(2^j)
  have base:Level 0:=⟨A.secondG B,B.den,by simp⟩
  have bound (j:ℕ) (h:Level j):j≤19:=by
   obtain ⟨a,e,h₁,h₂⟩:=h
@@ -348,7 +348,7 @@ theorem terminal_power_order (j:ℕ) (a:K[X]) (an:a≠0) (x:L):
   let H:=((2^j:ℕ):ℤ)
   let g:=ord x (ext (planeMap (a^(2^j))))
   let charge:=terminalDerivativeCharge j a x
-  0≤ g∧g%H=0∧charge=H*(g/H-(g/H)%2) ∧
+  0≤ g∧g%H=0∧charge=H*(g/H-(g/H)%2)∧
    0≤ charge∧g-H≤ charge∧(g≤0∨H≤ g)∧(g≤ H∨2*H≤ g):=by
  let H:ℤ:=((2^j:ℕ):ℤ)
  let n:ℤ:=(a.map jK).rootMultiplicity x
@@ -356,8 +356,8 @@ theorem terminal_power_order (j:ℕ) (a:K[X]) (an:a≠0) (x:L):
  have hp:0< H:=by positivity
  have g:ord x (ext (planeMap (a^(2^j))))=H*n:=by
   rw[pow_ord_extended a an,extended_polynomial_order]
- change 0≤ ord x (ext (planeMap (a^(2^j)))) ∧
-  ord x (ext (planeMap (a^(2^j))))%H=0 ∧
+ change 0≤ ord x (ext (planeMap (a^(2^j))))∧
+  ord x (ext (planeMap (a^(2^j))))%H=0∧
   terminalDerivativeCharge j a x=H*(ord x (ext (planeMap (a^(2^j))))/H-
    (ord x (ext (planeMap (a^(2^j))))/H)%2)∧_
  rw[g]

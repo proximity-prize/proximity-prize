@@ -59,7 +59,7 @@ theorem fixed_resultant_eq_zero_of_common_root {P H:F[X]} {m n:ℕ} {y:F}
  by_cases hne:P≠0∨H≠0
  ·have hstd:Polynomial.resultant P H=0:=by
    rw[Polynomial.resultant_eq_zero_iff]
-   refine ⟨hne, ?_⟩
+   refine ⟨hne,?_⟩
    rintro ⟨a,b,hab⟩
    have heval:=congrArg (fun q:F[X]=> q.eval y) hab
    simp[Polynomial.eval_add,Polynomial.eval_mul,hP,hH] at heval
@@ -235,7 +235,7 @@ theorem card_casePair_le (Q:Tri) (hQ:Q≠0) (k:ℕ)
   rw[Finset.mem_offDiag] at he
   obtain ⟨hRs,hGs,hne⟩:=he
   by_cases h0:R.natDegree=0
-  ·have:pairSet Q S P (R,G) = ∅ :=by
+  ·have:pairSet Q S P (R,G) = ∅:=by
     apply Finset.eq_empty_of_forall_notMem
     intro z hz
     simp only[pairSet,casePair,Finset.mem_filter] at hz
@@ -397,7 +397,7 @@ section FullLine
 variable {F:Type} [Field F] [DecidableEq F]
 theorem evalXAt_eq_of_full {R:Polynomial (Polynomial (Polynomial F))} (hirr:Irreducible R)
   (hpos:1≤R.natDegree) (x:F) (y:F[X]) (hfull:lineOrd R x y=R.natDegree):
-  ∃ c:F[X],c≠0∧c.natDegree≤P64Caps.YZ.yzSupportDegree R 1 ∧
+  ∃ c:F[X],c≠0∧c.natDegree≤P64Caps.YZ.yzSupportDegree R 1∧
    evalXAt R x=C c*((Polynomial.X:Polynomial (Polynomial F))-C y)^R.natDegree:=by
  have hR0:R≠0:=hirr.ne_zero
  have hE:evalXAt R x≠0:=evalXAt_ne_zero_of_irreducible hirr hpos x
@@ -422,7 +422,7 @@ theorem evalXAt_eq_of_full {R:Polynomial (Polynomial (Polynomial F))} (hirr:Irre
    simp
   rw[hinv,hE']
   simp[mul_comp]
- refine ⟨E'.coeff h, ?_, ?_,hEeq⟩
+ refine ⟨E'.coeff h,?_,?_,hEeq⟩
  ·intro h0
   apply hE
   rw[hEeq,h0]

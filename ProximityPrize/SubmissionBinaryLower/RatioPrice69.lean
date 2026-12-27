@@ -12,7 +12,7 @@ theorem RatioPrice69 {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
  (gate:StableGuard63 x z) (fit:FitsBare69 x z)
  (mv:MoveBare69 x z ee db dt du ix sl back) (bound:du≤db)
  (pay:RatioBill69 x z db (2*dt+du) dt) :
- Price71 (x 1) (x 4) (x 5) (x 6) db dt du ix back := by
+ Price71 (x 1) (x 4) (x 5) (x 6) db dt du ix back:=by
  have base:=mv.core
  obtain ⟨ba,bbt,bc,bd,be,_,extra⟩:=pay
  unfold qDegree uDegree yDegree at ba bbt bc bd be extra

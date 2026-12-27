@@ -106,7 +106,7 @@ theorem order43_step (x:F) (J E:F[X]) (hn:J≠0) (hu:E.eval x≠0)
  have ho:d % 2=1:=by
   by_contra hc
   apply hb
-  refine ⟨d/2, ?_⟩
+  refine ⟨d/2,?_⟩
   rw[hd,pow_succ,mul_assoc]
   exact congrArg (fun a:ℕ=> 2^k*a) (show d=2*(d/2) by omega)
  let T:=X-C x
@@ -288,7 +288,7 @@ theorem z43_gradient {F:Type*} [Field F] [CharP F 2] (a c M W P₀ V Z₀ U₀ H
 end
 section
 def z43clean (A m:ℕ):Prop:=
- 0<A∧∃ w:ℕ,A≤w∧m+2*A+2=5*w ∧
+ 0<A∧∃ w:ℕ,A≤w∧m+2*A+2=5*w∧
   w % 4=(2*A+2) % 4∧(A<w→A % 4=1)
 def z43other (A m:ℕ):Prop:=
  m≤3*A∨(4∣A∧∃ q:ℕ,m=3*A+20*q)
@@ -342,8 +342,8 @@ theorem z43_normal {D:KerD45Data} (S:KerD45Syzygy D)
   let T₀:=((D.gj 0+D.gj 2*C (y^4)).map ι).rootMultiplicity x
   let w:=((D.gj 2*D.gj 0).derivative.map ι).rootMultiplicity x
   let u:=(Ndom.map ι).rootMultiplicity x
-  w % 4=(2*A+2*u) % 4 ∧
-  A+T₀-1≤w∧(A+T₀=1→w=0) ∧
+  w % 4=(2*A+2*u) % 4∧
+  A+T₀-1≤w∧(A+T₀=1→w=0)∧
   (A+T₀<w+u→T₀ % 4=A % 4):=by
  obtain ⟨μ,d,r,hμn,hdn,hrn,hWform,hcy⟩:=zero_middle_normal_form_clear43 S mid R T normal
  have hWn:(D.gj 2*D.gj 0).derivative≠0:=(zero_middle_resultant_identity S mid 0).2.2.1
@@ -376,7 +376,7 @@ theorem z43_normal {D:KerD45Data} (S:KerD45Syzygy D)
  have hW_deriv_prop: ∀ (y:K) (x:L),
    ((D.gj 2).map ι).rootMultiplicity x +
     ((D.gj 0+D.gj 2*C (y^4)).map ι).rootMultiplicity x-1 ≤
-    ((D.gj 2*D.gj 0).derivative.map ι).rootMultiplicity x ∧
+    ((D.gj 2*D.gj 0).derivative.map ι).rootMultiplicity x∧
    (((D.gj 2).map ι).rootMultiplicity x +
     ((D.gj 0+D.gj 2*C (y^4)).map ι).rootMultiplicity x=1 →
     ((D.gj 2*D.gj 0).derivative.map ι).rootMultiplicity x=0):=by
@@ -392,7 +392,7 @@ theorem z43_normal {D:KerD45Data} (S:KerD45Syzygy D)
   have hPd:((D.gj 2*(D.gj 0+D.gj 2*C (y^4))).map ι).derivative =
     (D.gj 2*D.gj 0).derivative.map ι:=by
    rw[derivative_map,hAC]
-  refine ⟨?_, ?_⟩
+  refine ⟨?_,?_⟩
   ·rw[← hPmul,← hPd]
    exact rootMultiplicity_derivative_ge _ x (hPd.symm ▸ hmap_ne _ hWn)
   ·intro h1

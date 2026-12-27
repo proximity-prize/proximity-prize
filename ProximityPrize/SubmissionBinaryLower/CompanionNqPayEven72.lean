@@ -134,7 +134,7 @@ theorem surplus51 (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5607050)
   have hhigh:=(linearDimension_bounds wY (W-f.WF) 2199 q (T-H) 13532 (by decide) hcr).2
   have hse:=gate2_src_linear_eq W q T hsr hrt
   have hce:=gate2_cof_linear_eq W f.WF q T H hWle hT hcr hrc
-  let R:= ↥(regular f)
+  let R:=↥(regular f)
   have hRcard:Fintype.card R=(regular f).card:=Fintype.card_coe _
   have hRdepth (r:R):gate2Depth f U r.val=4765:=by
    have hr:=(Finset.mem_filter.mp r.property).2.1
@@ -195,7 +195,7 @@ private theorem enum_finset (S:Finset I):
   ∃ r:Fin S.card→I,(∀ j,r j∈S)∧(∀ i∈S,∃ j,r j=i):=by
  classical
  let e:Fin S.card ≃ ↥S:=(Fintype.equivFinOfCardEq (Fintype.card_coe S)).symm
- refine ⟨fun r=> (e r).val,fun r=> (e r).property, ?_⟩
+ refine ⟨fun r=> (e r).val,fun r=> (e r).property,?_⟩
  intro i hi;exact ⟨e.symm ⟨i,hi⟩,congrArg Subtype.val (e.apply_symm_apply ⟨i,hi⟩)⟩
 variable {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q)
 section
@@ -204,7 +204,7 @@ theorem cert51 (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5607050)
   (U:Finset I) (S:Finset K) (P:K→ K[X]) (t:K[X]) (p:Data f U S P t)
   (u1:∀i∈U,f.k i=1) (ed:p.E.natDegree=U.card) (dd:p.D.natDegree+p.E.natDegree≤ t.natDegree)
   (L B o d e β:ℕ) (bl:β≤1) (rule:Allowance f U S P t p β)
-  (bnd73:e≤10000 ∧ (missed73 f).card≤395000)
+  (bnd73:e≤10000∧(missed73 f).card≤395000)
   (small:392*(count f.k 0+count f.k 1+count f.k 3)≤392*317600+B+8800*t.natDegree∧B≤120000000) (E:Type) [Fintype E] (cheap:(2:ℤ)*Fintype.card E≤ graphBill q o d)
   (ready:Pole48.Infinity51.Ready f.F S (f.WF-1048574) e β)
   (pass:Pressure51 (f.WF-5242874) (count f.k 0) (count f.k 1) (count f.k 3) L U.card t.natDegree B o d e β (missed73 f).card)
@@ -252,7 +252,7 @@ theorem cert51 (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5607050)
    rw[kh j] at bd eq
    exact ⟨L,ne,bd,eq⟩
   choose lg hn hb hx using xt
-  have htr73:t.natDegree< Fintype.card K:=by rw[BF64.card_ext3]; omega
+  have htr73:t.natDegree< Fintype.card K:=by rw[BF64.card_ext3];omega
   have max73:(W+11000*e)/(wY-1)≤25000:=by
    change W+2200*(f.WF-1048574)≤_ at eff
    rw[show wY=1048575 by rfl]
@@ -355,7 +355,7 @@ theorem pay51 (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5607050)
   (U:Finset I) (S:Finset K) (P:K→ K[X]) (t:K[X]) (p:Data f U S P t)
   (u1:∀i∈U,f.k i=1) (ed:p.E.natDegree=U.card) (dd:p.D.natDegree+p.E.natDegree≤ t.natDegree)
   (L B o d e β:ℕ) (lite:Bool) (bl:β≤1) (rule:Allowance f U S P t p β)
-  (bnd73:e≤10000 ∧ (missed73 f).card≤395000)
+  (bnd73:e≤10000∧(missed73 f).card≤395000)
   (small:392*(count f.k 0+count f.k 1+count f.k 3)≤392*317600+B+8800*t.natDegree∧B≤120000000)
   (ready:Pole48.Infinity51.Ready f.F S (f.WF-1048574) e β)
   (pass:Pressure51 (f.WF-5242874) (count f.k 0) (count f.k 1) (count f.k 3) L U.card t.natDegree B o (Pole48.Count.charged53 lite d) e β (missed73 f).card)
@@ -369,8 +369,8 @@ theorem pay51 (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5607050)
   (tr:t.natDegree≤5320) (eff:effective f U L t.natDegree B≤24405000000)
   (mid:effective f U L t.natDegree B+5000*(count f.k 0+count f.k 1+count f.k 3)≤24580000000+5000*13000)
   (cap:effective f U L t.natDegree B+15776*(count f.k 0+count f.k 1+count f.k 3)≤25201000000+15776*13000)
-  (mode:(o=0∧d=0∧gain=0)∨(o=1∧36≤ d∧d≤9030 ∧
-    ∃g:Pole48.Graph K q d,g.S=S∧∃A:K[X],A≠0∧A.natDegree≤364176 ∧
+  (mode:(o=0∧d=0∧gain=0)∨(o=1∧36≤ d∧d≤9030∧
+    ∃g:Pole48.Graph K q d,g.S=S∧∃A:K[X],A≠0∧A.natDegree≤364176∧
      g.Passage A f.F BinaryIRSProfile.domain P t (Pole48.Count.factor53 lite) gain)):
   FamilyPayment u₀ u₁ q S P Az (4282000000000000000*q):=by
  apply pay47 hq
@@ -396,7 +396,6 @@ theorem pay51 (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5607050)
  exact Pole48.CountExc73.forcePad60 (Pole48.Count.factor53 lite) (by cases lite<;>decide) g wY _ 22337 15738 gain A BinaryIRSProfile.domain (linePow u₀ u₁ q)
   (high f) (B6407HybridP64.linePow_natDegree_le _ _ _) hlo hhi nz ad (ge.symm ▸ sz)
   (by rw[BF64.card_ext3];decide) (by omega) (by omega) (by omega) u eff rfl rfl rfl f.F P t f.slope.le f.invariant pa _ (by omega)
-
 end
 end Motion48.Exc73
 end ProximityPrize.SubmissionBinaryLower.B6430StrongFourthGates

@@ -7,10 +7,10 @@ set_option maxHeartbeats 3500000
 set_option maxRecDepth 5400
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 def WitnessSp73 (m:Mode53) (P:ℤ) (db dt back δ R z K U y low b v a boost sp:ℚ):Prop:=
- ∃j c x S:ℚ,Band53 P z y j c x∧Fee53 m z y (8*z+2*K-4*U-4*R) S ∧
-  (m=.f → 4*S+48*P≤24*(8*z+(y-4*z))) ∧
-  (∀ d:Line53,EligibleB72 m P d → 0≤d.total P db dt (back+boost) δ R z K U y low b v a j c x S) ∧
-  (∀ d:Line53,Eligible53 m P d → 0≤d.total P db dt back δ R z K U y low b v a j c x S) ∧
+ ∃j c x S:ℚ,Band53 P z y j c x∧Fee53 m z y (8*z+2*K-4*U-4*R) S∧
+  (m=.f → 4*S+48*P≤24*(8*z+(y-4*z)))∧
+  (∀ d:Line53,EligibleB72 m P d → 0≤d.total P db dt (back+boost) δ R z K U y low b v a j c x S)∧
+  (∀ d:Line53,Eligible53 m P d → 0≤d.total P db dt back δ R z K U y low b v a j c x S)∧
   ∀ (d:Line53) (u73:ℤ),0≤d.n → 0≤d.p → 0≤d.l → RulesSp73 m P d u73 →
     0≤d.total P db dt back δ R z K U y low b v a j c x S+u73*sp
 theorem WitnessSp73.plainB {m:Mode53} {P:ℤ} {db dt back δ R z K U y low b v a boost sp:ℚ}
@@ -69,23 +69,22 @@ theorem aggregateSp73 {m:Mode53} {H db dt back δ R z K U y low b v a j c x S k 
  ·intro d u73 hn hb hd hv
   exact lineSumSp73 hk hi hp ll lev d u73 sp hn hb hd (sumSp _ d u73 lev hn hb hd hv)
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
-
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 def ExtraSp73 (db dt back δ degR zDen degK degU degY nLow nOne nThree a:ℚ) (boost:ℚ:=0):Prop:=
- (Early53 db dt back δ degR zDen degK degU degY nLow nOne nThree ∧
-  MixWitness62 16 db dt back δ degR zDen degK degU degY nLow nOne nThree a boost) ∨
-  (∃ (m:Mode53) (P:ℤ),m≠.even∧Levels53 P ∧ (m=.f → P≠128) ∧
-  (m=.g → Guard53 P db dt back δ degR zDen degK degU degY nLow nOne nThree ∧
-   MixWitness62 P db dt back δ degR zDen degK degU degY nLow nOne nThree a boost) ∧
-  Witness53 m P db dt back δ degR zDen degK degU degY nLow nOne nThree a ∧
+ (Early53 db dt back δ degR zDen degK degU degY nLow nOne nThree∧
+  MixWitness62 16 db dt back δ degR zDen degK degU degY nLow nOne nThree a boost)∨
+  (∃ (m:Mode53) (P:ℤ),m≠.even∧Levels53 P∧(m=.f → P≠128)∧
+  (m=.g → Guard53 P db dt back δ degR zDen degK degU degY nLow nOne nThree∧
+   MixWitness62 P db dt back δ degR zDen degK degU degY nLow nOne nThree a boost)∧
+  Witness53 m P db dt back δ degR zDen degK degU degY nLow nOne nThree a∧
   (m≠.g → WitnessB72 m P db dt back δ degR zDen degK degU degY nLow nOne nThree a boost))
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 open B6430Wall1R
 def StrongSp73 (x:ℕ→ℚ) (z db dt back δ:ℚ) (boost:ℚ:=0):Prop:=
  ((wall1RowI x∧lossE x∧Point39.ExtraSp73 db dt back δ (x 14) ((x 18-x 19)/2) (x 10)
-  (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z) boost) ∨
- (wall1RowIII x∧lossEven72 x∧EvenProof53 x z db dt back δ)) ∨
- (wall1RowI x∧lossE x∧(Point39.Witness53 .f 16 db dt back δ (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z) ∨
+  (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z) boost)∨
+ (wall1RowIII x∧lossEven72 x∧EvenProof53 x z db dt back δ))∨
+ (wall1RowI x∧lossE x∧(Point39.Witness53 .f 16 db dt back δ (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z)∨
   Point39.Witness53 .p 16 db dt back δ (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z)))
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430

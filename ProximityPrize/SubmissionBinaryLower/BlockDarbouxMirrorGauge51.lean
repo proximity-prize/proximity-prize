@@ -80,7 +80,7 @@ theorem upper (D:KerD45Data):
   rw[S47.hsc,natDegree_map_eq_of_injective (map_injective ι ι.injective),
    natDegree_scaleRoots,D.f1_natDegree_eq]
 theorem res (ct:ChartNative47 D):
-  resultant (F47 D u) (H47 D u) 5 4≠0 ∧
+  resultant (F47 D u) (H47 D u) 5 4≠0∧
   rootMultiplicity x (resultant (F47 D u) (H47 D u) 5 4)=
    rootMultiplicity x (resultant47 D):=by
  rw[a.scale]
@@ -95,8 +95,8 @@ variable {x:L} {B:ℕ} {u:K[X]} (a:Uniform51 x B u)
 include a
 theorem sect {Q P b:K[X]} (e:u=Q*b) (g:liftC D P Q=0∧liftH D P Q≠0):
   let zz:=(b*P).map ι
-  (F47 D u).eval zz=(H47 D u).eval zz*zz.derivative ∧
-  (H47 D u).eval zz≠0 ∧
+  (F47 D u).eval zz=(H47 D u).eval zz*zz.derivative∧
+  (H47 D u).eval zz≠0∧
   rootMultiplicity x ((H47 D u).eval zz)=rootMultiplicity x ((liftH D P Q).map ι):=by
  have c:liftC D (b*P) u=0:=by rw[e,mul_comm Q,scale_lift47,g.1,mul_zero]
  have h:liftH D (b*P) u=b^4*liftH D P Q:=by rw[e];unfold liftH;ring
@@ -255,9 +255,9 @@ theorem unshift51 {g p:BiPoly L} {x y:L} (e:g=shiftBi x y p) (j:ℕ):
    CharTwo.add_self_eq_zero,zero_add,comp_X,coeff_map]
   simp[taylor_apply,add_comm]
 theorem undo51 (g:Curve L) (y:L):
-  (g.h.comp (X+C (C y))).coeff 4=g.a ∧
-  (g.h.comp (X+C (C y))).coeff 2=g.b ∧
-  (g.f.comp (X+C (C y))).coeff 4=g.u+g.a.derivative*C y ∧
+  (g.h.comp (X+C (C y))).coeff 4=g.a∧
+  (g.h.comp (X+C (C y))).coeff 2=g.b∧
+  (g.f.comp (X+C (C y))).coeff 4=g.u+g.a.derivative*C y∧
   (g.f.comp (X+C (C y))).coeff 2=g.v+g.b.derivative*C y:=by
   let c:BiPoly L:=C (C y)
   have sq0:(X+c)^2=X^2+c^2:=CharTwo.add_sq X c
@@ -326,13 +326,13 @@ theorem chart51 (ct:ChartNative47 D) (x y:L) (V:Finset K) (P Q:K→ K[X]) (B:ℕ
   (qn:∀t∈V,((Q t).map ι).eval x≠0)
   (c:∀t∈V,liftC D (P t) (Q t)=0∧liftH D (P t) (Q t)≠0)
   (cap:∀t∈V,rootMultiplicity x ((liftH D (P t) (Q t)).map ι)≤ B):
-  ∃g:Curve L,g.a≠0∧g.Prim∧resultant g.f g.h 5 4≠0 ∧
-   rootMultiplicity 0 (resultant g.f g.h 5 4)=rootMultiplicity x (resultant47 D) ∧
-   bcut (g.f-shiftBi x y (f D)) (8*B+100)∧bcut (g.h-shiftBi x y (h D)) (8*B+100) ∧
+  ∃g:Curve L,g.a≠0∧g.Prim∧resultant g.f g.h 5 4≠0∧
+   rootMultiplicity 0 (resultant g.f g.h 5 4)=rootMultiplicity x (resultant47 D)∧
+   bcut (g.f-shiftBi x y (f D)) (8*B+100)∧bcut (g.h-shiftBi x y (h D)) (8*B+100)∧
    ∀t∈V,∃s:g.Sect B,
-    s.r=rootMultiplicity x ((liftH D (P t) (Q t)).map ι) ∧
-    high (8*B+100) (move x (liftRat K L (φ (P t)/φ (Q t)))-ψ (C y+s.P)) ∧
-    (s.P.eval 0=0↔((P t).map ι).eval x=y*((Q t).map ι).eval x) ∧
+    s.r=rootMultiplicity x ((liftH D (P t) (Q t)).map ι)∧
+    high (8*B+100) (move x (liftRat K L (φ (P t)/φ (Q t)))-ψ (C y+s.P))∧
+    (s.P.eval 0=0↔((P t).map ι).eval x=y*((Q t).map ι).eval x)∧
     (∀j:ℕ,s.M j=mass51 D (P t) (Q t) B x j):=by
   obtain ⟨u,e,d⟩:=uniform51 x B V Q qn
   obtain ⟨g,gf,gh,an,hp,rn,eq⟩:=(e.chart ct y).choose
@@ -393,11 +393,11 @@ open Jet49
 namespace Mirror51
 section
 def At (D:KerD45Data) (W T:ℕ):Prop:=
- (T+W)%2=0 ∧
- (∀j,(h D).coeff (2*j)≠0→((h D).coeff (2*j)).natDegree+2*j*W≤ T) ∧
+ (T+W)%2=0∧
+ (∀j,(h D).coeff (2*j)≠0→((h D).coeff (2*j)).natDegree+2*j*W≤ T)∧
  (∀j,(f D).coeff (2*j)≠0→((f D).coeff (2*j)).natDegree+2*j*W+2≤ T+W)
 theorem native (D:KerD45Data) (j:ℕ):
-  (f D).coeff (2*j+1)=((h D).coeff (2*j)).derivative ∧
+  (f D).coeff (2*j+1)=((h D).coeff (2*j)).derivative∧
   ((f D).coeff (2*j)).derivative=0∧(h D).coeff (2*j+1)=0:=by
   simp only[N47.h,N47.f,coeff_map,coe_mapRingHom,derivative_map,(Native_eq47 D j).1,
    (Native_eq47 D j).2.1,(Native_eq47 D j).2.2,Polynomial.map_zero,and_self]
@@ -572,7 +572,7 @@ theorem coeff_hz (D:KerD45Data) (j:ℕ):
   ((curve D W T).h).coeff (2*j+1)=0:=by
   simp[Curve.h,coeff_C,show 2*j≠3 by omega,show 2*j≠1 by omega]
 theorem coeff_f (ct:ChartNative47 D) (j:ℕ):
-  ((curve D W T).f).coeff (2*j)=bot D W T j ∧
+  ((curve D W T).f).coeff (2*j)=bot D W T j∧
   ((curve D W T).f).coeff (2*j+1)=(top D W T j).derivative:=by
   by_cases bj:j≤2
   ·interval_cases j<;>simp[curve,Curve.f,coeff_C]
@@ -702,7 +702,6 @@ end
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
 end
 end UnitBlockDarbouxMirror51
-
 section UnitBlockDarbouxMirrorGauge51
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
@@ -731,17 +730,17 @@ local notation "V("y")" => eval₂RingHom ψ y
 variable {dL: Hasse (FractionRing L[X])} (NL:Native (F:=L) dL)
 section
 abbrev Patch51:=Planting L (ℕ×L[X]) (L×L)
-def hit51 (D:KerD45Data) (P Q:K[X]) (v:L) :=
+def hit51 (D:KerD45Data) (P Q:K[X]) (v:L):=
  decide (∃i:I,x i=v∧P.eval (BinaryIRSProfile.domain i)=D.y i*Q.eval (BinaryIRSProfile.domain i))
 def r51 (D:KerD45Data) (P Q:K[X]) (v:L):=Graph47.ord v (liftH D P Q)
-def speed51 (D:KerD45Data) (P Q:K[X]) (B:ℕ) (v:L) :=
+def speed51 (D:KerD45Data) (P Q:K[X]) (B:ℕ) (v:L):=
  rate51 (hit51 D P Q v) (mass51 D P Q B v) (r51 D P Q v) B
-def weight51 (D:KerD45Data) (P Q:K[X]) (B:ℕ) (v:L) (plan:Bool) :=
+def weight51 (D:KerD45Data) (P Q:K[X]) (B:ℕ) (v:L) (plan:Bool):=
  Darboux51.Sections51.Grove.earned plan (hit51 D P Q v) (r51 D P Q v) (speed51 D P Q B v)
-def area51 (S:KerD45Syzygy D) (i:I):ℕ :=
+def area51 (S:KerD45Syzygy D) (i:I):ℕ:=
  (if D.k i=0 then 1260 else if D.k i=1 then 1324 else
   if D.k i=3 then 2533 else if i∈off S then 1852 else 1755)
-def bounty51 (S:KerD45Syzygy D) (v:L):ℕ :=
+def bounty51 (S:KerD45Syzygy D) (v:L):ℕ:=
  if e:∃i:I,x i=v then area51 S e.choose else 0
 theorem bounty_grid (S:KerD45Syzygy D) (i:I):bounty51 S (x i)=area51 S i:=by
  unfold bounty51
@@ -769,7 +768,7 @@ theorem hit_galois (D:KerD45Data) (P Q:K[X]) (v:L) (σ:L≃ₐ[K]L):
 end
 section
 variable {d: Hasse (FractionRing K[X])} (N:Native (F:=K) d)
-abbrev Draw51 (dL:Hasse (FractionRing L[X])) :=
+abbrev Draw51 (dL:Hasse (FractionRing L[X])):=
  ∀{g:Curve L} {cap:ℕ} {h f:BiPoly L} (a:Scene g cap h f) (grid:Bool) (n:ℕ)
  (off:Bool) (S:Finset (g.Sect cap)),Scene.inputs g grid n off→ Rack.contract a grid n off dL S
 theorem loc_plane (D:KerD45Data) (v:L):
@@ -802,8 +801,8 @@ theorem top_five {p q:BiPoly L} (h:OrdinaryOrder q 5) (m:OrdinaryOrder (correcte
    rwa [coeff_X_mul,h (i+1) j (by omega),add_zero] at e
 theorem on_stamp (ct:ChartNative47 D) (S:KerD45Syzygy D) (i:I) (k:D.k i≤3)
   (g:Curve L) (gf:Near47 g.f (sf D i)) (gh:Near47 g.h (sh D i)) :
-  ∃n:ℕ,g.Core n∧(n=3→ OrdinaryOrder (corrected g.f g.h) 5) ∧
-   (n=4 → decide (i∈off S)=false→ g.a.eval 0≠0→∃z:L,OrdinaryOrder (g.f+C (C z)*g.h) 5) ∧
+  ∃n:ℕ,g.Core n∧(n=3→ OrdinaryOrder (corrected g.f g.h) 5)∧
+   (n=4 → decide (i∈off S)=false→ g.a.eval 0≠0→∃z:L,OrdinaryOrder (g.f+C (C z)*g.h) 5)∧
    bounty true n (decide (i∈off S))≤area51 S i∧(2≤ D.k i→3≤ n):=by
   by_cases lo:D.k i≤1
   ·obtain ⟨m,shape,a,b,e⟩:=ct.low i lo
@@ -838,10 +837,10 @@ theorem on_stamp (ct:ChartNative47 D) (S:KerD45Syzygy D) (i:I) (k:D.k i≤3)
    (gh.ord (by decide:5≤8)).mpr a,Or.inr (fun q=>b ((gh.ord (by decide:6≤8)).mp q)),by decide⟩,
    by simp,by simp,by simp[bounty,area51,three],by intro;decide⟩
 theorem target (D:KerD45Data) (v:L):
-  ∃(grid:Bool) (z:L),(∀ P Q:K[X],hit51 D P Q v=(grid && decide ((P.map ι).eval v=z*(Q.map ι).eval v))) ∧
+  ∃(grid:Bool) (z:L),(∀ P Q:K[X],hit51 D P Q v=(grid && decide ((P.map ι).eval v=z*(Q.map ι).eval v)))∧
   ∀(S:KerD45Syzygy D) (ct:ChartNative47 D) (k:∀i,D.k i≤3) (g:Curve L),
    g.a≠0→ g.Prim→ resultant g.f g.h 5 4≠0→ Near47 g.f (shiftBi v z (f D))→ Near47 g.h (shiftBi v z (h D))→
-   ∃(n:ℕ) (u:Bool),Scene.inputs g grid n u∧bounty grid n u≤ bounty51 S v ∧
+   ∃(n:ℕ) (u:Bool),Scene.inputs g grid n u∧bounty grid n u≤ bounty51 S v∧
     (∀i:I,x i=v→2≤ D.k i→ g.Core n∧3≤ n):=by
   by_cases e:∃i:I,x i=v
   ·obtain ⟨i,rfl⟩:=e
@@ -855,19 +854,19 @@ theorem target (D:KerD45Data) (v:L):
     obtain ⟨n,a,c,d,t,b⟩:=on_stamp ct S i (k i) g gf gh
     refine ⟨n,decide (i∈off S),⟨an,hp,rn,fun _=>⟨a,c,d⟩⟩,by rwa [bounty_grid],?_⟩
     intro j w
-    rw[x_inj w]; exact fun u=>⟨a,b u⟩
+    rw[x_inj w];exact fun u=>⟨a,b u⟩
   ·refine ⟨false,0,fun P Q=>by simp only[hit_out D P Q e,Bool.false_and],?_⟩
    intro S ct k g an hp rn _ _
    exact ⟨0,false,⟨an,hp,rn,by simp⟩,by simp[bounty],fun i hi=>(e ⟨i,hi⟩).elim⟩
 end
 section
 variable {d: Hasse (FractionRing K[X])} (N:Native (F:=K) d)
-def earns51 (D:KerD45Data) (P Q:K[X]) (B:ℕ) (v:L) :=
+def earns51 (D:KerD45Data) (P Q:K[X]) (B:ℕ) (v:L):=
   let r:=r51 D P Q v
   let t:=speed51 D P Q B v
   3*r≤2*t∧t≤2*r∧(∀i:I,x i=v→2≤ D.k i→ hit51 D P Q v=true→3≤ r)
 def works51 (D:KerD45Data) (P Q:K[X]) (B:ℕ) (v:L) (a:Bool→ _root_.ProximityPrize.SubmissionBinaryLower.Darboux51.Sections51.Grove.Rack L)
-  (dL:Hasse (FractionRing L[X])) :=
+  (dL:Hasse (FractionRing L[X])):=
  earns51 D P Q B v∧∀plan:Bool,0< weight51 D P Q B v plan→ (a plan).pays
     ((h D).map (shifted v)) ((f D).map (shifted v)) dL
     (move v (liftRat K L (φ P/φ Q))) (weight51 D P Q B v plan) (speed51 D P Q B v)
@@ -900,7 +899,7 @@ theorem works (P Q:K[X]) (s:g.Sect B) (hp:g.Prim) (h:hit51 D P Q v=fit51 grid s.
    obtain ⟨k,j⟩:=size i hv hk
    have e:=s.step 0
    rw[s.zero,k.first s hh] at e
-   have :=s.leR (0+1)
+   have:=s.leR (0+1)
    omega
   ·intro plan
    rw[weight51,h,ht,←r]
@@ -924,13 +923,13 @@ theorem one_site (ct:ChartNative47 D) (S:KerD45Syzygy D) (k:∀i,D.k i≤3) (B:�
      eval₂RingHom φ (φ (P j)/φ (Q j)) D.f1*d.d1 (φ (P j)/φ (Q j)))
   (load:Draw51 dL):
   ∃a:Bool→ _root_.ProximityPrize.SubmissionBinaryLower.Darboux51.Sections51.Grove.Rack L,13*(a false).cost+12*(a true).cost≤
-   25*(bounty51 S v+64*rootMultiplicity v (resultant47 D)) ∧
+   25*(bounty51 S v+64*rootMultiplicity v (resultant47 D))∧
     ∀j∈U,works51 D (P j) (Q j) B v a dL:=by
   obtain ⟨grid,z,hh,stamp⟩:=target D v
   obtain ⟨g,an,hp,rn,e,gf,gh,b⟩:=chart51 ct v z U P Q B qn c cap
   obtain ⟨n,o,input,price,size⟩:=stamp S ct k g an hp rn (near51 gf) (near51 gh)
   rw[shift51] at gf gh
-  let scene:Scene g B ((h D).map (shifted v)) ((f D).map (shifted v)) :=
+  let scene:Scene g B ((h D).map (shifted v)) ((f D).map (shifted v)):=
    ⟨z,loc_plane D v,Move51.root51,gf,gh⟩
   choose s r h0 hv m using fun j:U=>b j.val j.property
   let T:=U.attach.image s
@@ -1011,8 +1010,8 @@ theorem fill (ct:ChartNative47 D) (S:KerD45Syzygy D) (k:∀i,D.k i≤3) (B:ℕ)
      eval₂RingHom φ (φ (P j)/φ (Q j)) D.f1*d.d1 (φ (P j)/φ (Q j)))
   (load:Draw51 dL):
   ∃F:Bool→ Patch51,
-   13*(F false).cost+12*(F true).cost≤25*∑v∈W,(bounty51 S v+64*rootMultiplicity v (resultant47 D)) ∧
-   (∀j∈U,∀v∈W,earns51 D (P j) (Q j) B v) ∧
+   13*(F false).cost+12*(F true).cost≤25*∑v∈W,(bounty51 S v+64*rootMultiplicity v (resultant47 D))∧
+   (∀j∈U,∀v∈W,earns51 D (P j) (Q j) B v)∧
    (∀j∈U,∀plan,(F plan).provided D.f1 D.f0 r dL (φ (P j)/φ (Q j))
     (∑v∈W,weight51 D (P j) (Q j) B v plan) (∑v∈W,speed51 D (P j) (Q j) B v)):=by
   let empty:Stamp L:=⟨0,0,0,0,0,0,0⟩
@@ -1116,20 +1115,20 @@ local notation "EL" => FractionRing L[X]
 local notation "V("y")" => eval₂RingHom ψ y
 variable {dL: Hasse (FractionRing L[X])} (NL:Native (F:=L) dL)
 section
-def remodel (v:Curve L) (u:L[X]):Curve L :=
+def remodel (v:Curve L) (u:L[X]):Curve L:=
  ⟨v.a,v.b*u^2,v.c*u^4,v.u*u,v.v*u^3,v.w*u^5⟩
 namespace Gauge51
 variable {B:ℕ} {u:L[X]} (e:Gauge51 B u) (v:Curve L)
 include e
 theorem maps :
-  (remodel v u).h.comp (C u*X)=C (u^4)*v.h ∧
+  (remodel v u).h.comp (C u*X)=C (u^4)*v.h∧
   (remodel v u).f.comp (C u*X)=C (u^5)*v.f:=by
   simp only[remodel,Curve.h,Curve.f,add_comp,mul_comp,C_comp,pow_comp,X_comp,
     derivative_mul,derivative_pow,e.eig,mul_zero,add_zero,map_mul,map_pow]
   constructor<;>ring
 theorem result (rn:resultant v.f v.h 5 4≠0) :
   let g:=remodel v u
-  resultant g.f g.h 5 4≠0 ∧
+  resultant g.f g.h 5 4≠0∧
    rootMultiplicity 0 (resultant g.f g.h 5 4)=rootMultiplicity 0 (resultant v.f v.h 5 4):=by
   intro g
   have r:=resultant_scale_variable g.f g.h 5 4 u e.un
@@ -1195,7 +1194,7 @@ theorem val_eq51 {p a:L[X]} {u:EL} {r:ℕ} (e:ψ p=ψ a*u) (an:a.eval 0≠0)
    intro z
    apply hn
    rw[z,map_zero] at e
-   have m:ψ a≠0:= (_root_.map_ne_zero_iff ψ (IsFractionRing.injective L[X] EL)).mpr
+   have m:ψ a≠0:=(_root_.map_ne_zero_iff ψ (IsFractionRing.injective L[X] EL)).mpr
     (fun w=>an (by rw[w,eval_zero]))
    rw[(mul_eq_zero.mp e.symm).resolve_left m]
    exact high.vanish _
@@ -1222,9 +1221,9 @@ theorem rationalChart51 (v:Curve L) (prim:v.Prim) (an:v.a≠0) (rn:resultant v.f
   (hr:∀j∈U,high (r j) (V(y j) v.h))
   (he:∀j∈U,¬high (r j+1) (V(y j) v.h))
   (cap:∀j∈U,r j≤ B) :
-  ∃g:Curve L,g.a≠0∧g.Prim∧resultant g.f g.h 5 4≠0 ∧
-   rootMultiplicity 0 (resultant g.f g.h 5 4)=rootMultiplicity 0 (resultant v.f v.h 5 4) ∧
-   bcut (g.f-v.f) (8*B+100)∧bcut (g.h-v.h) (8*B+100) ∧
+  ∃g:Curve L,g.a≠0∧g.Prim∧resultant g.f g.h 5 4≠0∧
+   rootMultiplicity 0 (resultant g.f g.h 5 4)=rootMultiplicity 0 (resultant v.f v.h 5 4)∧
+   bcut (g.f-v.f) (8*B+100)∧bcut (g.h-v.h) (8*B+100)∧
    ∀j∈U,∃s:g.Sect B,s.r=r j∧high (8*B+100) (y j-ψ s.P):=by
   obtain ⟨u,e,g⟩:=clear51 B U y reg
   have m:=e.maps v
@@ -1236,7 +1235,7 @@ theorem rationalChart51 (v:Curve L) (prim:v.Prim) (an:v.a≠0) (rn:resultant v.f
   have f:=e.ev m.2 t
   have hh:ψ ((remodel v u).h.eval P)=ψ (u^4)*V(y j) v.h:=by rw[map_pow];exact h
   obtain ⟨hn,rp⟩:=val_eq51 hh (by rw[eval_pow,e.unit,one_pow];exact one_ne_zero) (hr _ hj) (he _ hj)
-  have test:(remodel v u).f.eval P=(remodel v u).h.eval P*P.derivative :=by
+  have test:(remodel v u).f.eval P=(remodel v u).h.eval P*P.derivative:=by
    apply IsFractionRing.injective L[X] EL
    have dp:ψ P.derivative=ψ u*dL.d1 (y j):=by
     have b:=congrArg dL.d1 t

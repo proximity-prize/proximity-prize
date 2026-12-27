@@ -25,10 +25,10 @@ namespace Family47
 variable {S:Finset K} {q:ℕ} (f:Family47 S q)
 theorem normLinear (hq:q=1∨q=2) (hs:100000000≤ S.card) (lin:f.Linear):
   ∃ U⊆S,S.card≤ U.card+30000000∧∃ A B0 B1 C0 C1 C2 C3:K[X],
-   A≠0∧A.natDegree≤364176∧B0.natDegree≤364176∧B1.natDegree≤364176 ∧
-   C0.natDegree≤4558476∧C1.natDegree≤4558476∧C2.natDegree≤4558476∧C3.natDegree≤4558476 ∧
-   ∀ z∈U,(∃ h:K[X],f.a z=h*A∧f.b z=h*(B0+zc47 q z*B1) ∧
-    f.c z=h*cubic47 (zc47 q z) C0 C1 C2 C3) ∧
+   A≠0∧A.natDegree≤364176∧B0.natDegree≤364176∧B1.natDegree≤364176∧
+   C0.natDegree≤4558476∧C1.natDegree≤4558476∧C2.natDegree≤4558476∧C3.natDegree≤4558476∧
+   ∀ z∈U,(∃ h:K[X],f.a z=h*A∧f.b z=h*(B0+zc47 q z*B1)∧
+    f.c z=h*cubic47 (zc47 q z) C0 C1 C2 C3)∧
     f.H^3∣cubic47 (zc47 q z) C0 C1 C2 C3+A*(f.Y0+C (z^q)*f.Y1)^4+
     f.H*(B0+zc47 q z*B1)*(f.Y0+C (z^q)*f.Y1)^2:=by
  obtain ⟨u,v,r,rn,h⟩:=lin
@@ -150,7 +150,7 @@ theorem peaks_Q (S:KerD45Syzygy D):
   let x:=BinaryIRSProfile.domain i
   let y:=BinaryIRSProfile.domain j
   have hn:y-x≠0:=sub_ne_zero.mpr (fun h=> hij (BinaryIRSProfile.domain.injective h.symm))
-  refine ⟨C (y-x)⁻¹,-C (y-x)⁻¹, ?_⟩
+  refine ⟨C (y-x)⁻¹,-C (y-x)⁻¹,?_⟩
   change C (y-x)⁻¹*(X-C x)+ -C (y-x)⁻¹*(X-C y)=1
   calc
    _=C (y-x)⁻¹*C (y-x):=by rw[map_sub];ring
@@ -537,7 +537,7 @@ local notation "L" => AlgebraicClosure K
 local notation "ι" => algebraMap K L
 theorem select60 (j:f.LinearJet) (pa:Span47.Param47 S 84 f.a) (T:K[X]) (tn:T≠0)
  (V:Finset K) (sub:V⊆S) (sz:84*T.natDegree<V.card):
- ∃W⊆V,V.card≤W.card+84*T.natDegree ∧
+ ∃W⊆V,V.card≤W.card+84*T.natDegree∧
   ∃B:K[X],∃m:K→K[X],B≠0∧∀z∈W,j.h z=B*m z∧IsCoprime (m z) T:=by
  obtain ⟨W,wv,n,all⟩:=pa.select_v4roots ι sub (Finset.card_pos.mp (by omega))
   (fun z hz=>f.an z (sub hz)) T

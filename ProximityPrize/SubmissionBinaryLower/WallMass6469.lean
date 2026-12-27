@@ -19,7 +19,7 @@ theorem F1024Mass73x564m0:RulesB72 .f 1024 ⟨2722180589172309828625147391163159
   have boost0:0≤25*max (T-2) 0:=by omega
   have boost1:25*(T-2)≤25*max (T-2) 0:=by omega
   change ZeroP45 _ _ _ _ _ at cost
-  have cc:4*(k-r+w)≤ -1024 ∨ 0≤4*(k-r+w):=by omega
+  have cc:4*(k-r+w)≤ -1024∨0≤4*(k-r+w):=by omega
   rcases cost with ⟨t0,l0,x0,y0⟩|⟨t0,y0⟩|⟨t0,y0⟩
   ·linarith only[h.q.hc,h.q.hi,h.pay.pos,re,ue,ezr,erz,boost0,t0,l0,x0,y0]
   ·rcases h.zeros60 with ⟨d0x0,d0x1⟩|⟨d0x0,d0x1⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3⟩

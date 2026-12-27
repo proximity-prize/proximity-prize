@@ -110,7 +110,6 @@ end Blend
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end
 end UnitBlendPatch60
-
 section UnitBlendPlace60
 section
 set_option maxHeartbeats 1120000
@@ -277,7 +276,6 @@ end
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
 end
 end UnitBlendPlace60
-
 section UnitBlendFinite60
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
@@ -321,7 +319,7 @@ theorem atFinite60 (ct:ChartNative47 D) (S:KerD45Syzygy D) (kcap:∀i,D.k i≤3)
  (v:L) (qn:∀j∈U,(μ (Q j)).eval v≠0)
  (sol:∀j∈U,liftC D (P j) (Q j)=0∧liftH D (P j) (Q j)≠0)
  (k:Option L→↥U→ℕ) (ke:∀i:↥U,k (some v) i=bill60 D (P i) (Q i) v):
- fixes w G J m e g A p₀ q₀ k (some v) ∧
+ fixes w G J m e g A p₀ q₀ k (some v)∧
  covers w G m g p₀ q₀ k (some v) (4*(rootMultiplicity v (resultant47 D):ℝ)+capAt60 D v):=by
  let z:=centre60 D v
  let r (i:K):=r51 D (P i) (Q i) v

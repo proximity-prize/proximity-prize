@@ -10,13 +10,12 @@ noncomputable section
 variable {F:Type} [Field F] [CharP F 2] {S:Source F} {p:F[X]} (η:BF64 →+* F)
 local notation "Hi" => linear η high7
 local notation "Lo" => linear η low7
-
 private theorem clearLead {e v:F[X]} (en:e≠0) (b:ℕ) (le:v.natDegree≤e.natDegree+b+1):
  ∃z:F,(v+C z*(Polynomial.X^(b+1)*e)).natDegree≤e.natDegree+b:=by
  let q:=Polynomial.X^(b+1)*e
  have dq:q.natDegree=e.natDegree+b+1:=by
   unfold q;rw[natDegree_mul (pow_ne_zero _ X_ne_zero) en,natDegree_X_pow];omega
- let z:= -v.coeff (e.natDegree+b+1)/q.leadingCoeff
+ let z:=-v.coeff (e.natDegree+b+1)/q.leadingCoeff
  refine ⟨z,?_⟩
  change (v+C z*q).natDegree≤_
  have ub:(v+C z*q).natDegree≤e.natDegree+b+1:=
@@ -29,7 +28,6 @@ private theorem clearLead {e v:F[X]} (en:e≠0) (b:ℕ) (le:v.natDegree≤e.natD
  have qn:q≠0:=by intro z;rw[z,natDegree_zero] at dq;omega
  rw[eq,coeff_add,coeff_C_mul,show q.coeff (e.natDegree+b+1)=q.leadingCoeff by rw[←dq];rfl,
   div_mul_cancel₀ _ (leadingCoeff_ne_zero.mpr qn),add_neg_cancel]
-
 private def form (a b c:F):F[X]:=C a*Polynomial.X^4+C b*Polynomial.X^2+C c*Polynomial.X
 private theorem fdeg (a b c:F):(form a b c).natDegree≤4:=by
  unfold form
@@ -41,7 +39,7 @@ private theorem feval (a b c:F) (R:Type) [CommRing R] [CharP R 2] (σ:F→+*R) (
  rw[show (4:ℕ)=2^2 by decide,add_pow_char_pow _ _ 2,add_pow_char _ _ 2]
  ring
 private theorem fee (a b c:F) (k:ℕ) (hk:k=0∨k=4∨k=8):
- ∃ Q:F[X][X],Q.natDegree≤k ∧
+ ∃ Q:F[X][X],Q.natDegree≤k∧
   ∀ (R:Type) [CommRing R] [CharP R 2] (σ:F→+*R) (x y:R),
     (Polynomial.X^k*form a b c).eval₂ σ (x+y)=(Polynomial.X^k*form a b c).eval₂ σ x+see σ x y Q:=by
  rcases hk with rfl|hk
@@ -49,7 +47,7 @@ private theorem fee (a b c:F) (k:ℕ) (hk:k=0∨k=4∨k=8):
   intro R _ _ σ x y
   rw[pow_zero,one_mul,see_eval,feval]
  let L:=form a b c
- refine ⟨Polynomial.X^k*C L + C (Polynomial.X^k)*here L + C (Polynomial.X^k*L),?_,?_⟩
+ refine ⟨Polynomial.X^k*C L+C (Polynomial.X^k)*here L+C (Polynomial.X^k*L),?_,?_⟩
  ·refine (natDegree_add_le _ _).trans (max_le ((natDegree_add_le _ _).trans (max_le ?_ ?_)) ?_)
   ·exact natDegree_mul_le.trans (by rw[natDegree_X_pow,natDegree_C,add_zero])
   ·apply (natDegree_C_mul_le _ _).trans
@@ -63,8 +61,8 @@ private theorem fee (a b c:F) (k:ℕ) (hk:k=0∨k=4∨k=8):
  ring
 theorem split (f:Frame S 512 4096 Hi Lo p)
  (k:ℕ) (hk:k=0∨k=4∨k=8) (dp:p.natDegree=S.e.natDegree+k+4) :
- (∃z:F,(p+C z*(Polynomial.X^(k+4)*S.e)).natDegree=S.e.natDegree+k+3) ∨
- (∃T:F[X],T.natDegree≤15 ∧ Packed S 1 0 (S.e.natDegree+k) (Hi+T)):=by
+ (∃z:F,(p+C z*(Polynomial.X^(k+4)*S.e)).natDegree=S.e.natDegree+k+3)∨
+ (∃T:F[X],T.natDegree≤15∧Packed S 1 0 (S.e.natDegree+k) (Hi+T)):=by
  obtain ⟨a,ha⟩:=clearLead (v:=p) f.en (k+3) (by omega)
  by_cases h:(p+C a*(Polynomial.X^(k+4)*S.e)).natDegree=S.e.natDegree+k+3
  ·exact .inl ⟨a,h⟩

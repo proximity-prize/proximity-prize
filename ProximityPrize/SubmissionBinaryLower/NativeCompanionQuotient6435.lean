@@ -30,7 +30,7 @@ def Case.point (route:Case) (k θ a g R T V:ℤ):Prop:=
  match route with
  | .product=> R+T-(R+T)%2≤V
  | .flat=> (R+T)%2=0∧(θ+T-a)%2=0
- | .logarithm=> (R+T)%2=0 ∧ -((θ+T-a)%2)≤V ∧
+ | .logarithm=> (R+T)%2=0∧-((θ+T-a)%2)≤V∧
    min (k/2-a-(k/2-a)%2) (θ+R-a-g-(θ+R-a-g)%2)-(θ+T-a)≤V
 private def evenPart (x:ℤ):=x-x%2
 private theorem bound (x:L) (v:G) (vn:v≠0):
@@ -40,7 +40,7 @@ private theorem bound (x:L) (v:G) (vn:v≠0):
  exact Or.inr (rational_derivative_lower_order x vn flat)
 theorem log_bound (w c u v:G) (wn:w≠0) (un:u≠0) (vn:v≠0)
   (du: ∂ u≠0) (eq:w=c^2+(u+v)) (x:L):
-  -(ord x u%2)≤ord x (∂ u/u) ∧
+  -(ord x u%2)≤ord x (∂ u/u)∧
   min (evenPart (ord x w)) (evenPart (ord x v))-ord x u≤ord x (∂ u/u):=by
  have h: ∂ w+∂ v=∂ u:=by
   rw[eq,rationalDerivative_add,rationalDerivative_square,zero_add,rationalDerivative_add,
@@ -59,8 +59,8 @@ theorem normalized35
   (Rn:R≠0) (Tn:T≠0)
   (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  : ∃ (t:Case) (v:G),v≠0∧(t=.logarithm → ∂ (ext R*ext T)=0) ∧
-   deg v≤t.cap (NativeAlphaData.bound4 D s-2097152) ∧
+  : ∃ (t:Case) (v:G),v≠0∧(t=.logarithm → ∂ (ext R*ext T)=0)∧
+   deg v≤t.cap (NativeAlphaData.bound4 D s-2097152)∧
    ∀ x:L,
     let k:=ord x (ext (nativeDeterminantValue p q r))-4*alphaThreeCredit D x
     let θ:=ord x (ext (planeMap q))
@@ -99,7 +99,7 @@ theorem normalized35
  obtain ⟨td,rd⟩:=A.quartic_infinity Tn norm
  have tl:4*deg (ext T)≤NativeAlphaData.bound4 D s-2097152:=by
   rwa [spatialDegree_extend jK _ Tn]
- have rl:ext R+ext (planeMap A.nu)*ext T=0 ∨
+ have rl:ext R+ext (planeMap A.nu)*ext T=0∨
    4*deg (ext R+ext (planeMap A.nu)*ext T)≤NativeAlphaData.bound4 D s-2097152:=by
   rw[←map_mul,←map_add]
   by_cases zero:R+planeMap A.nu*T=0

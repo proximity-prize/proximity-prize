@@ -23,21 +23,14 @@ namespace Move51
 open Grove Module
 namespace Layout
 local notation "V("y")" => eval₂RingHom φ y
-
-/-- Unused denominator orders in the first two rows of the layout. -/
 private def spare68 (j:Fin 3) (k:Fin 2):ℕ:=
  if j=0 then 8 else if j=1 then (if k=0 then 4 else 3) else 0
 private def height68 (j:Fin 3) (k:Fin 2):ℕ:=
  if j=2 then (if k=0 then 7 else 4) else if j=1 then (if k=0 then 35 else 33) else 42
-
-/-- Extend the summation by zero coefficients before using the existing
-    clearing lemma. The extra orders in the denominator pay for these
-    positions without imposing additional vanishing on the source. -/
 def Padded68 (q:Layout) (t:K[X]) (a:q.space K):Prop:=
  ∀(j:Fin 3) (k:Fin 2),
- q.n j k+spare68 j k+3*k.val+8*(4*j.val)≤q.M ∧
+ q.n j k+spare68 j k+3*k.val+8*(4*j.val)≤q.M∧
  ∀l≤q.n j k,t^(2*(50-(q.n j k+spare68 j k-l)))∣(q.base j k a).coeff (2*l)
-
 theorem pad68 (q:Layout) {t:K[X]} (tn:t≠0)
    (mm:q.M=70) (ce:q.ceiling≤124) (mc:q.col 1≤69) (pc:q.col 2≤14):
    Budget K (4367*t.natDegree) (q.Padded68 t):=by
@@ -69,8 +62,8 @@ theorem pad68 (q:Layout) {t:K[X]} (tn:t≠0)
  rw[total] at all
  refine all.map ?_
  intro a ha j k
- have tail:q.n j k+spare68 j k+3*k.val+8*(4*j.val)≤q.M ∧
-    (q.n j k<height68 j k ∨ 50≤height68 j k+spare68 j k):=by
+ have tail:q.n j k+spare68 j k+3*k.val+8*(4*j.val)≤q.M∧
+    (q.n j k<height68 j k∨50≤height68 j k+spare68 j k):=by
    have den:=q.den j k
    unfold ceiling col at ce
    unfold col at mc pc
@@ -84,7 +77,6 @@ theorem pad68 (q:Layout) {t:K[X]} (tn:t≠0)
   exact e
  rw[Nat.sub_eq_zero_of_le (show 50≤q.n j k+spare68 j k-l by omega),mul_zero,pow_zero]
  exact one_dvd _
-
 variable {q:Layout} {r b t:K[X]} {i:ℕ}
 variable {h f:BiPoly K} {μ:K[X]} {y:FractionRing K[X]}
 variable (u:Travel51 d h f r μ b y q.D q.ws q.R q.W)
@@ -163,7 +155,6 @@ end
 end ProximityPrize.SubmissionBinaryLower.Darboux51
 end
 end EarlierProof
-
 section
 namespace ProximityPrize.SubmissionBinaryLower.Darboux51
 open Polynomial
@@ -289,7 +280,6 @@ theorem raw {P r B:K[X]} {u v:E} {m n i j k:ℕ}
   rw[natDegree_mul pn (pow_ne_zero _ rn),natDegree_pow,natDegree_pow] at t
   omega
 include a in
-/-- The two coordinates lose different powers of the denominator upon cancellation. -/
 theorem toll {i:Fin 2} {d g t c:ℕ}
   (cd:d+c=q.D)
   (e:g+2*(q.M-24*i.val)*b+4*i.val*jWt w H δ+t ≤
@@ -340,8 +330,8 @@ omit [CharP K 2] in
 theorem exact44 {P B:K[X]} {z u:E} {m k:ℕ}
   (e:φ P=φ B^m*z) (bn:B≠0) (pn:P≠0)
   (x:u=ξ^k*ρ z) (reg:high 0 u):
-  P.natDegree≤ k+m*B.natDegree ∧
-  high (k+m*B.natDegree-P.natDegree) u ∧
+  P.natDegree≤ k+m*B.natDegree∧
+  high (k+m*B.natDegree-P.natDegree) u∧
   ¬high (k+m*B.natDegree-P.natDegree+1) u:=by
   have b:=turn44 e k
   rw[←x] at b

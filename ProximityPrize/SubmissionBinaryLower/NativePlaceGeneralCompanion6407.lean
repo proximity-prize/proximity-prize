@@ -84,8 +84,8 @@ theorem native_general_companion {D:KerD45Data} (S:KerD45Syzygy D)
   let O:=rationalOdd (nativeBetaCoefficient D)
   let lam:=planeMap (C (Ndom.coeff 1))
   let k:=((planeMap p)^2+planeMap q*planeMap r)/M^2
-  planeMap q*v^2+planeMap r=M^2*(O*R^2+planeMap q*T^2) ∧
-  k=lam*a^2*R^4+planeMap q*O*R^2+(planeMap q)^2*T^2 ∧
+  planeMap q*v^2+planeMap r=M^2*(O*R^2+planeMap q*T^2)∧
+  k=lam*a^2*R^4+planeMap q*O*R^2+(planeMap q)^2*T^2∧
   rationalDerivative k=rationalDerivative (planeMap q*O)*R^2:=by
  let v:=planeValue S
  let M:=planeMap Ndom

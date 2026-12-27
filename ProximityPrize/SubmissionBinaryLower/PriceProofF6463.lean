@@ -1,13 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.Price72
 import ProximityPrize.SubmissionBinaryLower.CaseGPay32x72p4
 import ProximityPrize.SubmissionBinaryLower.BranchE32Cert1x66
-
-
-
 import ProximityPrize.SubmissionBinaryLower.LocalPay71ScoreCaseP32x60x824
-
-
-
 import ProximityPrize.SubmissionBinaryLower.AffineLocal6x68
 import ProximityPrize.SubmissionBinaryLower.PointF6463
 import ProximityPrize.SubmissionBinaryLower.PriceSiteExtra61
@@ -53,7 +47,7 @@ theorem activeF64y60 {x:ℕ→ℚ} {z ee db dt du ix sl back boost:ℚ}
     linarith only[b.hz,b.n1,b.n3,b.p8,b.p9,b.p10,b.p11,b.p14,b.p15,b.op1,b.dn,b.tn,b.un,mn,band.cap,band.cc,p1,fee,cut]
   ·intro db0 dt0 du0 ix0
    by_contra unit73
-   have miss73:= (not_or.mp unit73).1
+   have miss73:=(not_or.mp unit73).1
    apply miss73
    rcases le_total (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) 0 with cut|cut
    ·rw[max_eq_left cut] at fee
@@ -91,7 +85,7 @@ theorem activeF64y60 {x:ℕ→ℚ} {z ee db dt du ix sl back boost:ℚ}
   refine ⟨?_,?_⟩
   ·by_contra! contraA73
    obtain ⟨deny73_0,deny73_1,deny73_2,deny73_3,deny73_4,deny73_5,deny73_6,deny73_7⟩:=contraA73
-   suffices (1387204070649856-4398279200*(x 1)-80038240*back-3046649318*(x 4)-5673928600*(x 5)+5315231162*(x 6)-7225152160*db-1284435840*dt+4478317440*du-6403059200*ix-17925441118*j-12200000000*l+20840000000*g<0 ∨     1286300809476992-4080424400*(x 1)-87101680*back-2577184851*(x 4)-2789394400*(x 5)+4978354149*(x 6)-7862777960*db-2103794880*dt+4167526080*du-6968134400*ix-19906763251*j-12200000000*l+20840000000*g<0 ∨     1387205366649856-4398279200*(x 1)-80038240*back-5478925358*(x 4)-5673928600*(x 5)+5315231162*(x 6)-7225152160*db-1284435840*dt+4478317440*du-6403059200*ix-17925546518*j-7600000000*l+20840000000*g<0 ∨     1202808589236608-3807119600*(x 1)-93175120*back-2173094689*(x 4)-3814346440*(x 5)+4687838271*(x 6)-8411034840*db-2808313920*dt+3900294720*du-7454009600*ix-17745870769*j-12200000000*l+20840000000*g<0) by
+   suffices (1387204070649856-4398279200*(x 1)-80038240*back-3046649318*(x 4)-5673928600*(x 5)+5315231162*(x 6)-7225152160*db-1284435840*dt+4478317440*du-6403059200*ix-17925441118*j-12200000000*l+20840000000*g<0∨1286300809476992-4080424400*(x 1)-87101680*back-2577184851*(x 4)-2789394400*(x 5)+4978354149*(x 6)-7862777960*db-2103794880*dt+4167526080*du-6968134400*ix-19906763251*j-12200000000*l+20840000000*g<0∨1387205366649856-4398279200*(x 1)-80038240*back-5478925358*(x 4)-5673928600*(x 5)+5315231162*(x 6)-7225152160*db-1284435840*dt+4478317440*du-6403059200*ix-17925546518*j-7600000000*l+20840000000*g<0∨1202808589236608-3807119600*(x 1)-93175120*back-2173094689*(x 4)-3814346440*(x 5)+4687838271*(x 6)-8411034840*db-2808313920*dt+3900294720*du-7454009600*ix-17745870769*j-12200000000*l+20840000000*g<0) by
     rcases this with h|h|h|h;exact (not_lt.mpr deny73_0) h;exact (not_lt.mpr deny73_1) h;exact (not_lt.mpr deny73_2) h;exact (not_lt.mpr deny73_3) h
    have feeB:=ffee rfl
    norm_num at feeB

@@ -83,7 +83,7 @@ theorem two70 (δ:Fin 6→ℤ) (x:F) (R:Six) (rn:R.det≠0)
   (v w:Col) {j k:Fin 6} (ne:j≠k) (jn:v j≠0) (zero:w j=0) (eq:w k=v j)
   {u h y:ℤ}
   (v0:v4 i x (v j)=u)
-  (good:∀a,At4 i x (R a ⬝ᵥ v) (h+u-δ a) ∧
+  (good:∀a,At4 i x (R a ⬝ᵥ v) (h+u-δ a)∧
    At4 i x (R a ⬝ᵥ w) (h+u-δ a))
   (entry:∀a b,At4 i x (R a b) (y-δ a)):
   2*h+4*y≤v4 i x R.det+∑a,δ a:=by
@@ -123,11 +123,11 @@ end
 section
 def left6 (w:Fin 4→K[X]):Col:=![w 0,w 1,0,w 2,w 3,0]
 def right6 (w:Fin 4→K[X]):Col:=![0,w 0,w 1,0,w 2,w 3]
-def pt (A b zz:K[X]):Col:= ![A,zz*A,zz^2*A,b,zz*b,zz^2*b]
+def pt (A b zz:K[X]):Col:=![A,zz*A,zz^2*A,b,zz*b,zz^2*b]
 theorem pivot70 (δ:Fin 6→ℤ) (x:F) (R:Six) (rn:R.det≠0)
   (c:Fin 4→K[X]) (j:Fin 4) (jn:c j≠0)
   {m h y:ℤ} (v0:v4 i x (c j)=m)
-  (ok:∀a,At4 i x (R a ⬝ᵥ left6 c) (h+m-δ a) ∧
+  (ok:∀a,At4 i x (R a ⬝ᵥ left6 c) (h+m-δ a)∧
    At4 i x (R a ⬝ᵥ right6 c) (h+m-δ a))
   (entry:∀a b,At4 i x (R a b) (y-δ a)):
   2*h+4*y≤v4 i x R.det+∑a,δ a:=by
@@ -140,7 +140,7 @@ theorem pivot70 (δ:Fin 6→ℤ) (x:F) (R:Six) (rn:R.det≠0)
 theorem pivot (idx:Fin 6) (x:F) (R:Six) (rn:R.det≠0)
   (c:Fin 4→K[X]) (j:Fin 4) (jn:c j≠0)
   {m h y δ:ℤ} (v0:v4 i x (c j)=m)
-  (ok:∀a,At4 i x (R a ⬝ᵥ left6 c) (h+m-(if a=idx then δ else 0)) ∧
+  (ok:∀a,At4 i x (R a ⬝ᵥ left6 c) (h+m-(if a=idx then δ else 0))∧
    At4 i x (R a ⬝ᵥ right6 c) (h+m-(if a=idx then δ else 0)))
   (entry:∀a b,At4 i x (R a b) (y-(if a=idx then δ else 0))):
   2*h+4*y≤v4 i x R.det+δ:=by

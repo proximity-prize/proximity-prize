@@ -28,22 +28,22 @@ noncomputable section
 namespace LinearJet.Pencil.Reduced
 open Anchor47
 variable {B:K→ K[X]}
-def SideG (x:Pin f w g P Az) (p:j.Pencil) (B:K→ K[X]) :=
- (∀z h,∃s:KerD45Syzygy (x.d z h).D,GTame47 s) ∧
+def SideG (x:Pin f w g P Az) (p:j.Pencil) (B:K→ K[X]):=
+ (∀z h,∃s:KerD45Syzygy (x.d z h).D,GTame47 s)∧
  ∀y:K,p.Good y→∃m:K[X],p.Spec47 y m∧B y=p.wj47 y m
-def SideA (x:Pin f w g P Az) :=
+def SideA (x:Pin f w g P Az):=
  ∀z h,∃s:KerD45Syzygy (x.d z h).D,AbInput47 s
-def AbSide47 (x:Pin f w g P Az) (p:j.Pencil) (B:K→ K[X]) :=
+def AbSide47 (x:Pin f w g P Az) (p:j.Pencil) (B:K→ K[X]):=
  SideA x∧∀y:K,∀h:p.Good y,∃s:KerD45Syzygy (x.d y h.mem).D,
   AbInput47 s∧B y=delta s
 theorem reserve (x:Pin f w g P Az) (p:j.Pencil) (rate:ℕ)
-  (side:((∀z h,∃s:KerD45Syzygy (x.d z h).D,GTame47 s)∧rate=1700000000000000000) ∨
+  (side:((∀z h,∃s:KerD45Syzygy (x.d z h).D,GTame47 s)∧rate=1700000000000000000)∨
    (SideA x∧rate=280000000000000000)) :
-  ∃ B:K→ K[X],(∀y:K,p.Good y→ B y≠0∧(B y).natDegree≤40000000)∧((SideG x p B∧rate=1700000000000000000)∨(AbSide47 x p B∧rate=280000000000000000)):=by
+  ∃ B:K→ K[X],(∀y:K,p.Good y→ B y≠0∧(B y).natDegree≤40000000)∧((SideG x p B∧rate=0x17979cfe362a0000)∨(AbSide47 x p B∧rate=0x3e2c284391c0000)):=by
  rcases side with ⟨m,rateG⟩|a
  ·have pick (y:K) (h:p.Good y):∃n:K[X],p.Spec47 y n:=by
    obtain ⟨s,t⟩:=m y h.mem
-   have g:Equiv.Agree w y s :=
+   have g:Equiv.Agree w y s:=
     ⟨x.a y h.mem,x.b y h.mem,x.c y h.mem,x.m1 y h.mem,x.m2 y h.mem⟩
    obtain ⟨l,c,_⟩:=LinearJet.Pencil.move_reserve47 g t.1 h
    exact ⟨l,c⟩
@@ -122,7 +122,7 @@ local notation "I" => BinaryIRSProfile.Index
 local notation "L" => AlgebraicClosure K
 local notation (priority := high) "X" => Polynomial.X
 variable {D:KerD45Data}
-noncomputable def Tloss47 (D:KerD45Data) (t:K[X]) :=
+noncomputable def Tloss47 (D:KerD45Data) (t:K[X]):=
  (Finset.univ.filter fun i=> D.k i=1∧t.eval (BinaryIRSProfile.domain i)=0).card
 theorem Tloss47_n (D:KerD45Data) (t:K[X]):Tloss47 D t≤ D.n1:=by
  unfold Tloss47 KerD45Data.n1
@@ -172,11 +172,11 @@ private theorem noroot {D:K[X]} (h:IsCoprime D Ndom) (i:I) :
  obtain ⟨a,b,c⟩:=h
  have t:=congrArg (fun p:K[X]=>p.eval (BinaryIRSProfile.domain i)) c
  simp only[eval_add,eval_mul,e,locator_root,mul_zero,add_zero,eval_one,zero_ne_one] at t
-def aligned (u:v.Equiv w) (g:Model u₀ u₁ q) (y:K) (i:I):Prop :=
+def aligned (u:v.Equiv w) (g:Model u₀ u₁ q) (y:K) (i:I):Prop:=
  (u.denom y).eval (BinaryIRSProfile.domain i)*(u₀ i+u.z^q*u₁ i)+
   (v.u u.z y).eval (BinaryIRSProfile.domain i)=
   (u₀ i+y^q*u₁ i)*(u.denom u.z).eval (BinaryIRSProfile.domain i)
-def lost (x:Pin f w g P Az) (y:K):Finset I :=
+def lost (x:Pin f w g P Az) (y:K):Finset I:=
  (Az y).filter (fun i=>v.t.eval (BinaryIRSProfile.domain i)=0∨¬u.aligned g y i)
 open Sphere47
 theorem lost_sharp (x:Pin f w g P Az) (hq:q=1∨q=2) (ch:Chosen u g B)
@@ -205,7 +205,7 @@ theorem many (x:Pin f w g P Az) (y:K) (hy:y∈u.V) :
   1477060≤(fitsProjective47 (x.d u.z u.hz.mem).D (u.numer y) (u.denom y) v.t).card+
    (u.lost x y).card:=by
  let d:=x.d y (u.good y hy).mem
- have n:1477060≤ d.D.Az.card:=by have :=d.D.hAz_card;unfold B6407HybridP64.A at this; omega
+ have n:1477060≤ d.D.Az.card:=by have:=d.D.hAz_card;unfold B6407HybridP64.A at this;omega
  have s:d.D.Az⊆fitsProjective47 (x.d u.z u.hz.mem).D (u.numer y) (u.denom y) v.t∪u.lost x y:=by
   intro i hi
   by_cases h:v.t.eval (BinaryIRSProfile.domain i)=0∨¬u.aligned g y i
@@ -252,7 +252,7 @@ set_option maxRecDepth 5800
 local notation (priority := high) "X" => Polynomial.X
 variable {K:Type*} [Field K] [CharP K 2]
 section
-def Wt (G:BiPoly K) (n:ℕ) := ∀a b:ℕ,a+2*b< n→(G.coeff b).coeff a=0
+def Wt (G:BiPoly K) (n:ℕ):=∀a b:ℕ,a+2*b< n→(G.coeff b).coeff a=0
 variable {R S:BiPoly K} {n m:ℕ}
 theorem Wt.add (r:Wt R n) (s:Wt S n):Wt (R+S) n:=by
  intro i j h
@@ -338,7 +338,7 @@ theorem constshear (c:K) (G:BiPoly K) :
   ((G.comp (shear c)).coeff 0).coeff 0=(G.coeff 0).coeff 0:=by
  rw[coeff_zero_eq_eval_zero,coeff_zero_eq_eval_zero,eval_comp,shear,eval_add,eval_X,eval_C,zero_add,
   coeff_zero_eq_eval_zero,coeff_zero_eq_eval_zero]
- have e (x:K[X]):(G.eval x).eval 0=(G.map (evalRingHom 0)).eval (x.eval 0) :=
+ have e (x:K[X]):(G.eval x).eval 0=(G.map (evalRingHom 0)).eval (x.eval 0):=
   (Polynomial.eval_map_apply (f:=evalRingHom 0) (p:=G) x).symm
  rw[e,e,eval_mul,eval_X,mul_zero,eval_zero]
 theorem dres (c:K) (f h:BiPoly K) (fx:dXBi f=0) (hy:h.derivative=0)
@@ -411,7 +411,7 @@ theorem local47 (f h G:BiPoly K) (d:ℕ)
  refine ⟨unshear G c d wt,?_⟩
  intro P p e
  have b (R:BiPoly K):(R.eval P).eval 0=(R.coeff 0).coeff 0:=by
-  have r (x:K[X]):(R.eval x).eval 0=(R.map (evalRingHom 0)).eval (x.eval 0) :=
+  have r (x:K[X]):(R.eval x).eval 0=(R.map (evalRingHom 0)).eval (x.eval 0):=
    (Polynomial.eval_map_apply (f:=evalRingHom 0) (p:=R) x).symm
   rw[r,p,←coeff_zero_eq_eval_zero,coeff_map,coe_evalRingHom,←coeff_zero_eq_eval_zero]
  have pc:P.coeff 1=c:=by
@@ -434,7 +434,7 @@ section
 open B6401KerDOrders B6401QuotInterp B6401ResLineOrd B6402MissedFibres
 open B6407OffPlaneTangent B6401ListAndMCA P64LineOrder
 theorem shiftD (x y:K) (G:BiPoly K) :
-  dXBi (shiftBi x y G)=shiftBi x y (dXBi G) ∧
+  dXBi (shiftBi x y G)=shiftBi x y (dXBi G)∧
   (shiftBi x y G).derivative=shiftBi x y G.derivative:=by
  let e:=compRingHom (C x+X)
  have f:dXBi (G.map e)=(dXBi G).map e:=by
@@ -460,7 +460,7 @@ theorem shifts47 (F G:ContactPoly K) (x y:K) (s:ℕ)
   simpa [coeff_contactDeriv] using congrArg (fun p:ContactPoly K=>p.coeff 1) inv
  have c:(F.coeff 1).derivative=0:=by
   have e:=coeff_eq_zero_of_natDegree_lt (show F.natDegree<2 by omega)
-  have z:dXBi (0:BiPoly K)=0:=by ext j; simp[coeff_dXBi]
+  have z:dXBi (0:BiPoly K)=0:=by ext j;simp[coeff_dXBi]
   simpa [coeff_contactDeriv,e,z] using congrArg (fun p:ContactPoly K=>p.coeff 2) inv
  have t:(s:BiPoly K)=0:=(CharP.cast_eq_zero_iff _ 2 s).mpr (Nat.dvd_of_mod_eq_zero ev)
  have r:=resultant_flow F G s lin gdeg inv ginv
@@ -471,7 +471,7 @@ theorem shifts47 (F G:ContactPoly K) (x y:K) (s:ℕ)
  have z:shiftBi x y 0=0:=by simp[shiftBi]
  dsimp only
  simp only[(shiftD x y _).1,(shiftD x y _).2,a,c,z,eq b,←shiftBi_mul,eq r,and_self]
-noncomputable def sd47 (x:K) (y:K[X]) (z:K) (F:BiPoly (K[X])):BiPoly K :=
+noncomputable def sd47 (x:K) (y:K[X]) (z:K) (F:BiPoly (K[X])):BiPoly K:=
  (lineShiftHom x y F).map (mapRingHom (evalRingHom z))
 theorem sd_coeff (x:K) (y:K[X]) (z:K) (F:BiPoly (K[X])) :
   ((sd47 x y z F).coeff 0).coeff 0=(((lineShiftHom x y F).coeff 0).coeff 0).eval z:=by
@@ -528,7 +528,7 @@ theorem uniform47 (i:I) (V:Finset K) (Q:K→ K[X])
   change evalRingHom c (∏ y∈V,Q y)≠0
   rw[map_prod]
   exact Finset.prod_ne_zero_iff.mpr qn
- have cop:IsCoprime ((X-C c)^8) w :=
+ have cop:IsCoprime ((X-C c)^8) w:=
   ((irreducible_X_sub_C c).coprime_iff_not_dvd.mpr (mt dvd_iff_isRoot.mp n)).pow_left
  obtain ⟨r,s,e⟩:=cop
  have we:(s*w).eval c=1:=by
@@ -542,7 +542,7 @@ theorem uniform47 (i:I) (V:Finset K) (Q:K→ K[X])
  ·exact ⟨-r*(s*w+1),by linear_combination (s*w+1)*e⟩
  ·intro j h
   exact dvd_pow (dvd_mul_of_dvd_right (Finset.dvd_prod_of_mem Q h) s) (by decide)
-def large47 (G:BiPoly K) (u:K[X]) (d:ℕ):BiPoly L :=
+def large47 (G:BiPoly K) (u:K[X]) (d:ℕ):BiPoly L:=
  (S47.sc G u d).map (mapRingHom ι)
 abbrev F47 (D:KerD45Data) (u:K[X]):=large47 D.f0 u 5
 abbrev H47 (D:KerD45Data) (u:K[X]):=large47 D.f1 u 4
@@ -572,7 +572,7 @@ theorem upper (D:KerD45Data) :
   rw[S47.hsc,natDegree_map_eq_of_injective (map_injective ι ι.injective),
    natDegree_scaleRoots,D.f1_natDegree_eq]
 theorem res (ct:ChartNative47 D) :
-  resultant (F47 D u) (H47 D u) 5 4≠0 ∧
+  resultant (F47 D u) (H47 D u) 5 4≠0∧
   rootMultiplicity (x i) (resultant (F47 D u) (H47 D u) 5 4)=
    rootMultiplicity (x i) (resultant47 D):=by
  rw[a.scale]
@@ -597,8 +597,8 @@ variable {i:I} {u:K[X]} (a:Uniform47 i u)
 include a
 theorem sect {Q P b:K[X]} (e:u=Q*b) (g:liftC D P Q=0∧liftH D P Q≠0) :
   let zz:=(b*P).map ι
-  (F47 D u).eval zz=(H47 D u).eval zz*zz.derivative ∧
-  (H47 D u).eval zz≠0 ∧
+  (F47 D u).eval zz=(H47 D u).eval zz*zz.derivative∧
+  (H47 D u).eval zz≠0∧
   rootMultiplicity (x i) ((H47 D u).eval zz)=rootMultiplicity (x i) ((liftH D P Q).map ι):=by
  have c:liftC D (b*P) u=0:=by rw[e,mul_comm Q,scale_lift47,g.1,mul_zero]
  have h:liftH D (b*P) u=b^4*liftH D P Q:=by rw[e];unfold liftH;ring
@@ -609,7 +609,7 @@ theorem sect {Q P b:K[X]} (e:u=Q*b) (g:liftC D P Q=0∧liftH D P Q≠0) :
   rw[eq_neg_of_add_eq_zero_left c,CharTwo.neg_eq]
  have ev: (b.map ι).eval (x i)≠0:=by
   intro z
-  have :=a.unit
+  have:=a.unit
   rw[e,Polynomial.map_mul,eval_mul,z,mul_zero] at this
   exact zero_ne_one this
  have bn:b.map ι≠0:=by intro z;simp[z] at ev
@@ -619,7 +619,7 @@ theorem sect {Q P b:K[X]} (e:u=Q*b) (g:liftC D P Q=0∧liftH D P Q≠0) :
  have t:=mul_ne_zero (pow_ne_zero 4 bn) gn
  have z:¬IsRoot ((b.map ι)^4) (x i):=by rw[IsRoot,eval_pow];exact pow_ne_zero _ ev
  dsimp only[F47,H47,large47]
- have se (p:BiPoly K):(p.map (mapRingHom ι)).eval ((b*P).map ι)=(p.eval (b*P)).map ι :=
+ have se (p:BiPoly K):(p.map (mapRingHom ι)).eval ((b*P).map ι)=(p.eval (b*P)).map ι:=
   eval_map_apply (f:=mapRingHom ι) (x:=b*P) (p:=p)
  rw[se,se,S47.fval _ a.un,S47.hval _ a.un,v,h,derivative_map,Polynomial.map_mul,Polynomial.map_mul,
   Polynomial.map_pow,rootMultiplicity_mul t,rootMultiplicity_eq_zero z,zero_add]
@@ -679,8 +679,8 @@ theorem Near47.corr (e:Near47 p q) (b:Near47 r s):Near47 (corrected p r) (correc
  rw[show C (X:L[X])*p+X*r-(C (X:L[X])*q+X*s)=C (X:L[X])*(p-q)+X*(r-s) by ring]
  exact dvd_add (dvd_mul_of_dvd_right e _) (dvd_mul_of_dvd_right b _)
 theorem Uniform47.near {i:I} {u:K[X]} (e:Uniform47 i u) (D:KerD45Data) (c:L) :
-  Near47 (shiftBi (x i) c (F47 D u)) (shiftBi (x i) c (f D)) ∧
-  Near47 (shiftBi (x i) c (H47 D u)) (shiftBi (x i) c (h D)) :=
+  Near47 (shiftBi (x i) c (F47 D u)) (shiftBi (x i) c (f D))∧
+  Near47 (shiftBi (x i) c (H47 D u)) (shiftBi (x i) c (h D)):=
   ⟨e.close D.f0_natDegree_le _,e.close D.f1_natDegree_eq.le _⟩
 end
 section
@@ -725,7 +725,7 @@ theorem three_equations47 {A:Type*} [Field A] [CharP A 2] (p q:BiPoly A)
   ·rw[e,←two_mul,pb,even,mul_one]
   ·rw[e,odd,mul_zero,qa,derivative_zero]
 theorem Native_eq47 (D:KerD45Data) (j:ℕ) :
-  D.f0.coeff (2*j+1)=(D.f1.coeff (2*j)).derivative ∧
+  D.f0.coeff (2*j+1)=(D.f1.coeff (2*j)).derivative∧
   (D.f0.coeff (2*j)).derivative=0∧D.f1.coeff (2*j+1)=0:=by
  have t:=shiftDerivative47 D 0 0 j
  have r:D.f1.coeff (2*j+1)=0:=by
@@ -781,7 +781,7 @@ theorem Uniform47.parity {i:I} {u:K[X]} (e:Uniform47 i u) (D:KerD45Data) (c:L) :
 theorem Uniform47.force {i:I} {u:K[X]} (e:Uniform47 i u) (ct:ChartNative47 D) (k:D.k i=3)
   (P:L[X]) (g:(F47 D u).eval P=(H47 D u).eval P*P.derivative) :
   P.eval (x i)=y D i:=by
- have b:D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+ have b:D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0:=by
   by_contra! h
   have a:residue (sh D i)=0:=by
@@ -823,7 +823,7 @@ structure ScaledCell47 (D:KerD45Data) (i:I) (u:K[X]) (B:ℕ) (d:Deck L) (c:ℕ):
  mark1:D.k i=1 → [y D i]∈d.keys∧40500≤d.wt [y D i]
  earn:∀ P:L[X],(H47 D u).eval P≠0 → (F47 D u).eval P=(H47 D u).eval P*P.derivative → rootMultiplicity (x i) ((H47 D u).eval P)≤B →
   10000*rootMultiplicity (x i) ((H47 D u).eval P)+40500*hit D P i+9500*three D i+c ≤
-   d.reward (taylor (x i) P) ∧
+   d.reward (taylor (x i) P)∧
   d.count (taylor (x i) P)+2*hit D P i ≤
    rootMultiplicity (x i) ((H47 D u).eval P)+4*(zero D i+one D i)
 theorem Uniform47.cell0 {i:I} {u:K[X]} (e:Uniform47 i u) (ct:ChartNative47 D) (k:D.k i≤3) (B:ℕ) (lo:D.k i≤1) :

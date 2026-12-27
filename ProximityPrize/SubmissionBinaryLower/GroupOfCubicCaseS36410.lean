@@ -10,15 +10,15 @@ set_option maxRecDepth 2048
 /-!
 # Binary IRS Lower Track — 64.01 Master Theorem (`B6401Main`)
 Assembles the unconditional char-2 beyond-Johnson `ker(D)` proof at score `64.01`
-(`radius = 78633206 / 268435456`, `A = 1482831`, `D = wY = 1048575`, `N = 2^21`):
-1. Global weighted `ker(D)` contact interpolation (`m₀ = 9, s₀ = 2, W₀ = 26690957, D_ZF = 3850`).
+(`radius = 78633206 / 268435456`,`A = 1482831`,`D = wY = 1048575`,`N = 2^21`):
+1. Global weighted `ker(D)` contact interpolation (`m₀ = 9,s₀ = 2,W₀ = 26690957,D_ZF = 3850`).
 2. UFD factorization in `ContactPoly (Polynomial Fld)` with exact `wYZ` and `wdeg` additivity.
 3. Unconditional factor dispatch:
   - `deg_R = 0` bundled `BiPoly`: `card_le_of_biPoly_pow` (`≤ 10^12`),
-  - `contactDeriv F ≠ 0`: `F^2 ∣ Q` + `Res_R(F, contactDeriv F)` (`≤ 3 · 10^12`),
-  - `deg_R = 1, F ∈ ker(D)`: `deg1_factor_card_le` (`q₀ = 1`, Tables 1 & 4),
-  - `deg_R = 2, F ∈ ker(D), f₁ = 0`: Frobenius descent (`wYZ_frobenius_descent`) to `q₀ = 2`,
-  - `deg_R = 2, F ∈ ker(D), f₁ ≠ 0`: `deg2_factor_card_le` (Tables 2, 3, 2A, 2B).
+  - `contactDeriv F ≠ 0`: `F^2 ∣ Q` + `Res_R(F,contactDeriv F)` (`≤ 3 · 10^12`),
+  - `deg_R = 1,F ∈ ker(D)`: `deg1_factor_card_le` (`q₀ = 1`,Tables 1 & 4),
+  - `deg_R = 2,F ∈ ker(D),f₁ = 0`: Frobenius descent (`wYZ_frobenius_descent`) to `q₀ = 2`,
+  - `deg_R = 2,F ∈ ker(D),f₁ ≠ 0`: `deg2_factor_card_le` (Tables 2,3,2A,2B).
 4. Combines `lineExactAgreementBound_6401` (`mcaCap = 18.4 · 10^18`) with `scalarListBound_6401`
   (`listCap = 10^7`) via `protocolClaim6401_of_lineAndList` to produce
   `ProtocolClaim 6401 78633206 268435456`.
@@ -49,12 +49,12 @@ lemma irreducible_liftCRat_of_irred {F:ContactPoly (Polynomial Fld)}
   let coords:Finset (ℕ × ℕ × ℕ):=
    R.support.biUnion fun k=> (R.coeff k).support.biUnion fun j=>
     ((R.coeff k).coeff j).support.image fun i=> (k,j,i)
-  have hsurj: ∀ c:ℕ × ℕ × ℕ,∃ (n d:Polynomial Fld),d≠0 ∧
+  have hsurj: ∀ c:ℕ × ℕ × ℕ,∃ (n d:Polynomial Fld),d≠0∧
     alg d*(((R.coeff c.1).coeff c.2.1).coeff c.2.2)=alg n:=fun c=> by
    obtain ⟨⟨n,d⟩,hd⟩:=IsLocalization.surj (nonZeroDivisors (Polynomial Fld)) (((R.coeff c.1).coeff c.2.1).coeff c.2.2)
    exact ⟨n,d,nonZeroDivisors.ne_zero d.2,by simpa [mul_comm] using hd⟩
   choose nC dC hdC_ne hndC using hsurj
-  let d:Polynomial Fld:= ∏ c∈coords,dC c
+  let d:Polynomial Fld:=∏ c∈coords,dC c
   have hd_ne:d≠0:=Finset.prod_ne_zero_iff.mpr fun c _=> hdC_ne c
   have hnum: ∀ k j i,∃ p:Polynomial Fld,alg d*(((R.coeff k).coeff j).coeff i)=alg p:=by
    intro k j i
@@ -63,7 +63,7 @@ lemma irreducible_liftCRat_of_irred {F:ContactPoly (Polynomial Fld)}
    ·have hmem:(k,j,i)∈coords:=by
      simp only[coords,Finset.mem_biUnion,Finset.mem_image,Polynomial.mem_support_iff,Prod.mk.injEq]
      exact ⟨k,fun h=> hnz (by simp[h]),j,fun h=> hnz (by simp[h]),i,hnz,rfl,rfl,rfl⟩
-    refine ⟨(∏ c∈coords.erase (k,j,i),dC c)*nC (k,j,i), ?_⟩
+    refine ⟨(∏ c∈coords.erase (k,j,i),dC c)*nC (k,j,i),?_⟩
     have hd_eq:d=(∏ c∈coords.erase (k,j,i),dC c)*dC (k,j,i):=
      (Finset.mul_prod_erase coords dC hmem).symm.trans (mul_comm _ _)
     rw[hd_eq,map_mul,map_mul,mul_assoc,hndC (k,j,i)]
@@ -71,7 +71,7 @@ lemma irreducible_liftCRat_of_irred {F:ContactPoly (Polynomial Fld)}
   let R':ContactPoly (Polynomial Fld):=
    ∑ k∈R.support,Polynomial.monomial k (∑ j∈(R.coeff k).support,
     Polynomial.monomial j (∑ i∈((R.coeff k).coeff j).support,Polynomial.monomial i (pC k j i)))
-  refine ⟨d,R',hd_ne, ?_⟩
+  refine ⟨d,R',hd_ne,?_⟩
   apply Polynomial.ext;intro k;apply Polynomial.ext;intro j;apply Polynomial.ext;intro i
   have hL:(((cC (alg d)*R).coeff k).coeff j).coeff i=alg d*(((R.coeff k).coeff j).coeff i):=by
    unfold cC;simp[Polynomial.coeff_C_mul]
@@ -106,7 +106,7 @@ lemma irreducible_liftCRat_of_irred {F:ContactPoly (Polynomial Fld)}
    ·rw[Polynomial.coeff_zero,Polynomial.coeff_zero];apply halg_inj
     rw[← hpC,map_zero,not_not.mp (Polynomial.mem_support_iff.not.mp hk),Polynomial.coeff_zero,Polynomial.coeff_zero,mul_zero]
    ·intro k' hk';simp[Polynomial.coeff_monomial,show k'≠k from fun h=> hk (h ▸ hk')]
- refine ⟨?_, ?_⟩
+ refine ⟨?_,?_⟩
  ·intro hu
   have h0:=Polynomial.natDegree_eq_zero_of_isUnit hu
   have h1:(liftCRat F).natDegree=F.natDegree:=
@@ -139,7 +139,7 @@ lemma irreducible_liftCRat_of_irred {F:ContactPoly (Polynomial Fld)}
     have hne:alg (da*db)≠0:=fun h0=> mul_ne_zero hda hdb (halg_inj (h0.trans (map_zero alg).symm))
     exact Polynomial.isUnit_C.mpr (Polynomial.isUnit_C.mpr (Polynomial.isUnit_C.mpr (IsUnit.mk0 _ hne)))
    rcases hu_d with ⟨u,hu⟩
-   refine isUnit_iff_exists_inv.mpr ⟨liftCRat U*cC (alg d1)*(u⁻¹:_), ?_⟩
+   refine isUnit_iff_exists_inv.mpr ⟨liftCRat U*cC (alg d1)*(u⁻¹:_),?_⟩
    calc
     y1*(liftCRat U*cC (alg d1)*(u⁻¹:_))
      = (liftCRat U*(cC (alg d1)*y1))*(u⁻¹:_):=by ring
@@ -169,7 +169,7 @@ lemma evalZContact_contactDeriv (F:ContactPoly (Polynomial Fld)) (z:Fld):
  cases k with
  | zero=> simp only[↓reduceIte,Polynomial.coeff_zero,Polynomial.eval_zero]
  | succ k'=>
-   simp only[Nat.succ_ne_zero, ↓reduceIte,Nat.succ_sub_one,Polynomial.coeff_derivative]
+   simp only[Nat.succ_ne_zero,↓reduceIte,Nat.succ_sub_one,Polynomial.coeff_derivative]
    have hC1:((j:ℕ):Polynomial (Polynomial Fld))+1=Polynomial.C (((j:ℕ):Polynomial Fld)+1):=by
     simp only[map_add,map_natCast,map_one]
    have hC2:((j:ℕ):Polynomial Fld)+1=Polynomial.C ((j:Fld)+1):=by
@@ -189,7 +189,7 @@ lemma degZ_contactDeriv_le {F:ContactPoly (Polynomial Fld)} {D:ℕ}
  ·cases k with
   | zero=> simp
   | succ k'=>
-    simp only[Nat.succ_ne_zero, ↓reduceIte,Nat.succ_sub_one,Polynomial.coeff_derivative]
+    simp only[Nat.succ_ne_zero,↓reduceIte,Nat.succ_sub_one,Polynomial.coeff_derivative]
     rw[show ((j:ℕ):Polynomial (Polynomial Fld))+1=Polynomial.C (((j:ℕ):Polynomial Fld)+1) by simp,
      Polynomial.coeff_mul_C]
     exact Polynomial.natDegree_mul_le.trans (by
@@ -321,7 +321,7 @@ theorem card_le_of_biPoly_pow
   funext i
   unfold powerBatchedWord
   rw[Fin.sum_univ_succ]
-  simp only[values,Fin.val_zero, ↓reduceIte,pow_zero,one_mul,Fin.val_succ,Nat.succ_ne_zero]
+  simp only[values,Fin.val_zero,↓reduceIte,pow_zero,one_mul,Fin.val_succ,Nat.succ_ne_zero]
   congr 1
   let last:Fin q:=⟨q-1,by omega⟩
   rw[Finset.sum_eq_single last]
@@ -360,7 +360,7 @@ theorem card_le_of_biPoly_pow
     (powerBatchedWord (ℓ:=q) values z) (P z) i).mpr (by rw[hword];exact hmatch z hz i hi)
   obtain ⟨Pvec,hPvec_deg,_,hPvec_ag⟩:=hgood z hzex (P z) hPdeg hdiff hagree
   apply hbad z hz
-  refine ⟨Pvec 0,Pvec ⟨q,by omega⟩, ?_, ?_, ?_⟩
+  refine ⟨Pvec 0,Pvec ⟨q,by omega⟩,?_,?_,?_⟩
   ·exact P64Shorten.natDegree_le_of_degree_lt_nat (hPvec_deg 0) le_rfl
   ·exact P64Shorten.natDegree_le_of_degree_lt_nat (hPvec_deg ⟨q,by omega⟩) le_rfl
   ·intro i hi
@@ -375,7 +375,7 @@ theorem card_le_of_biPoly_pow
    have hmem':=(ReedSolomon.mem_commonCurveAgreementSet dom values Pvec i).mp hmem
    have h0:=hmem' 0
    have hq':=hmem' ⟨q,by omega⟩
-   simp only[values,Fin.val_zero, ↓reduceIte,show q≠0 by omega] at h0 hq'
+   simp only[values,Fin.val_zero,↓reduceIte,show q≠0 by omega] at h0 hq'
    exact ⟨h0,hq'⟩
  have hle:(Vs.card:ℚ)≤(ex.card:ℚ):=by exact_mod_cast Finset.card_le_card hsub
  have hexcard':(ex.card:ℚ)≤ordinaryUnifiedPowerFactorAtOrHeight N wY q B H A (wY+1):=by
@@ -389,8 +389,6 @@ structure Ticket where
  height:ℕ
  weight:ℕ
  multiplier:ℕ
-/-- The doubled tilt and the demand have matching parity. A hit of
-positive order k contributes 4k-3 to the polar bound. -/
 def Ticket.demand (t:Ticket):ℕ:=2*t.m-t.tilt%2
 def Ticket.mu (t:Ticket) (k:ℕ):ℕ:=
  t.m-(t.tilt%2+t.tilt*(4*min k t.m-3))/2
@@ -405,7 +403,7 @@ def Ticket.base (t:Ticket) (lower:ℕ):ℤ:=
  N*((fmR t.m t.s:ℤ)+fmR t.m (t.s-3)*((198+(t.s-3)+2*t.m:ℕ):ℤ))
 def Ticket.valid (upper:ℕ) (t:Ticket):Bool:=
  decide (0<t.m∧3≤t.s∧198+t.s+2*t.m+t.weight/(wY-1)≤t.height∧
-  t.weight+t.tilt*(2*upper-3*(wY-1))<t.demand*A ∧
+  t.weight+t.tilt*(2*upper-3*(wY-1))<t.demand*A∧
   max (t.resultantHeight:ℚ) (arklibBoundPowQ 1 (t.degree upper) t.resultantHeight)≤quotCap)
 structure Interval where
  lower:ℕ
@@ -419,8 +417,8 @@ def Interval.orderCost (c:Interval) (k:ℕ):ℤ:=
 def Interval.base (c:Interval):ℤ:=
  (c.tickets.map (fun t=> (t.multiplier:ℤ)*t.base c.lower)).sum
 def Interval.valid (c:Interval):Prop:=
- c.tickets.all (Ticket.valid c.upper)=true ∧
- (List.range (c.cutoff+1)).all (fun k=>decide (c.orderCost k≤c.ceiling))=true ∧
+ c.tickets.all (Ticket.valid c.upper)=true∧
+ (List.range (c.cutoff+1)).all (fun k=>decide (c.orderCost k≤c.ceiling))=true∧
  (N:ℤ)*c.ceiling<c.base
 instance (c:Interval):Decidable c.valid:=by
  unfold Interval.valid
@@ -565,82 +563,82 @@ theorem interval_cover (W:ℕ) (hlo:3*(wY-1)≤W) (hhi:W≤20693413):
   ·by_cases cut5:W≤4561284
    ·by_cases cut2:W≤3696704
     ·by_cases cut1:W≤3423351
-     ·exact ⟨pol71_0,pol71_0_ok,by change 3145722≤W; omega,by change W≤3423351; omega⟩
-     ·exact ⟨pol71_1,pol71_1_ok,by change 3423352≤W; omega,by change W≤3696704; omega⟩
+     ·exact ⟨pol71_0,pol71_0_ok,by change 3145722≤W;omega,by change W≤3423351;omega⟩
+     ·exact ⟨pol71_1,pol71_1_ok,by change 3423352≤W;omega,by change W≤3696704;omega⟩
     ·by_cases cut3:W≤3985374
-     ·exact ⟨pol71_2,pol71_2_ok,by change 3696705≤W; omega,by change W≤3985374; omega⟩
+     ·exact ⟨pol71_2,pol71_2_ok,by change 3696705≤W;omega,by change W≤3985374;omega⟩
      ·by_cases cut4:W≤4277959
-      ·exact ⟨pol71_3,pol71_3_ok,by change 3985375≤W; omega,by change W≤4277959; omega⟩
-      ·exact ⟨pol71_4,pol71_4_ok,by change 4277960≤W; omega,by change W≤4561284; omega⟩
+      ·exact ⟨pol71_3,pol71_3_ok,by change 3985375≤W;omega,by change W≤4277959;omega⟩
+      ·exact ⟨pol71_4,pol71_4_ok,by change 4277960≤W;omega,by change W≤4561284;omega⟩
    ·by_cases cut7:W≤5105109
     ·by_cases cut6:W≤4840534
-     ·exact ⟨pol71_5,pol71_5_ok,by change 4561285≤W; omega,by change W≤4840534; omega⟩
-     ·exact ⟨pol71_6,pol71_6_ok,by change 4840535≤W; omega,by change W≤5105109; omega⟩
+     ·exact ⟨pol71_5,pol71_5_ok,by change 4561285≤W;omega,by change W≤4840534;omega⟩
+     ·exact ⟨pol71_6,pol71_6_ok,by change 4840535≤W;omega,by change W≤5105109;omega⟩
     ·by_cases cut8:W≤5358958
-     ·exact ⟨pol71_7,pol71_7_ok,by change 5105110≤W; omega,by change W≤5358958; omega⟩
+     ·exact ⟨pol71_7,pol71_7_ok,by change 5105110≤W;omega,by change W≤5358958;omega⟩
      ·by_cases cut9:W≤5643689
-      ·exact ⟨pol71_8,pol71_8_ok,by change 5358959≤W; omega,by change W≤5643689; omega⟩
-      ·exact ⟨pol71_9,pol71_9_ok,by change 5643690≤W; omega,by change W≤5940719; omega⟩
+      ·exact ⟨pol71_8,pol71_8_ok,by change 5358959≤W;omega,by change W≤5643689;omega⟩
+      ·exact ⟨pol71_9,pol71_9_ok,by change 5643690≤W;omega,by change W≤5940719;omega⟩
   ·by_cases cut15:W≤7495231
    ·by_cases cut12:W≤6559560
     ·by_cases cut11:W≤6244511
-     ·exact ⟨pol71_10,pol71_10_ok,by change 5940720≤W; omega,by change W≤6244511; omega⟩
-     ·exact ⟨pol71_11,pol71_11_ok,by change 6244512≤W; omega,by change W≤6559560; omega⟩
+     ·exact ⟨pol71_10,pol71_10_ok,by change 5940720≤W;omega,by change W≤6244511;omega⟩
+     ·exact ⟨pol71_11,pol71_11_ok,by change 6244512≤W;omega,by change W≤6559560;omega⟩
     ·by_cases cut13:W≤6872301
-     ·exact ⟨pol71_12,pol71_12_ok,by change 6559561≤W; omega,by change W≤6872301; omega⟩
+     ·exact ⟨pol71_12,pol71_12_ok,by change 6559561≤W;omega,by change W≤6872301;omega⟩
      ·by_cases cut14:W≤7185415
-      ·exact ⟨pol71_13,pol71_13_ok,by change 6872302≤W; omega,by change W≤7185415; omega⟩
-      ·exact ⟨pol71_14,pol71_14_ok,by change 7185416≤W; omega,by change W≤7495231; omega⟩
+      ·exact ⟨pol71_13,pol71_13_ok,by change 6872302≤W;omega,by change W≤7185415;omega⟩
+      ·exact ⟨pol71_14,pol71_14_ok,by change 7185416≤W;omega,by change W≤7495231;omega⟩
    ·by_cases cut17:W≤8118062
     ·by_cases cut16:W≤7804687
-     ·exact ⟨pol71_15,pol71_15_ok,by change 7495232≤W; omega,by change W≤7804687; omega⟩
-     ·exact ⟨pol71_16,pol71_16_ok,by change 7804688≤W; omega,by change W≤8118062; omega⟩
+     ·exact ⟨pol71_15,pol71_15_ok,by change 7495232≤W;omega,by change W≤7804687;omega⟩
+     ·exact ⟨pol71_16,pol71_16_ok,by change 7804688≤W;omega,by change W≤8118062;omega⟩
     ·by_cases cut18:W≤8445074
-     ·exact ⟨pol71_17,pol71_17_ok,by change 8118063≤W; omega,by change W≤8445074; omega⟩
+     ·exact ⟨pol71_17,pol71_17_ok,by change 8118063≤W;omega,by change W≤8445074;omega⟩
      ·by_cases cut19:W≤8772676
-      ·exact ⟨pol71_18,pol71_18_ok,by change 8445075≤W; omega,by change W≤8772676; omega⟩
-      ·exact ⟨pol71_19,pol71_19_ok,by change 8772677≤W; omega,by change W≤9113728; omega⟩
+      ·exact ⟨pol71_18,pol71_18_ok,by change 8445075≤W;omega,by change W≤8772676;omega⟩
+      ·exact ⟨pol71_19,pol71_19_ok,by change 8772677≤W;omega,by change W≤9113728;omega⟩
  ·by_cases cut30:W≤12800931
   ·by_cases cut25:W≤10877603
    ·by_cases cut22:W≤9806340
     ·by_cases cut21:W≤9457709
-     ·exact ⟨pol71_20,pol71_20_ok,by change 9113729≤W; omega,by change W≤9457709; omega⟩
-     ·exact ⟨pol71_21,pol71_21_ok,by change 9457710≤W; omega,by change W≤9806340; omega⟩
+     ·exact ⟨pol71_20,pol71_20_ok,by change 9113729≤W;omega,by change W≤9457709;omega⟩
+     ·exact ⟨pol71_21,pol71_21_ok,by change 9457710≤W;omega,by change W≤9806340;omega⟩
     ·by_cases cut23:W≤10161482
-     ·exact ⟨pol71_22,pol71_22_ok,by change 9806341≤W; omega,by change W≤10161482; omega⟩
+     ·exact ⟨pol71_22,pol71_22_ok,by change 9806341≤W;omega,by change W≤10161482;omega⟩
      ·by_cases cut24:W≤10521225
-      ·exact ⟨pol71_23,pol71_23_ok,by change 10161483≤W; omega,by change W≤10521225; omega⟩
-      ·exact ⟨pol71_24,pol71_24_ok,by change 10521226≤W; omega,by change W≤10877603; omega⟩
+      ·exact ⟨pol71_23,pol71_23_ok,by change 10161483≤W;omega,by change W≤10521225;omega⟩
+      ·exact ⟨pol71_24,pol71_24_ok,by change 10521226≤W;omega,by change W≤10877603;omega⟩
    ·by_cases cut27:W≤11588701
     ·by_cases cut26:W≤11237006
-     ·exact ⟨pol71_25,pol71_25_ok,by change 10877604≤W; omega,by change W≤11237006; omega⟩
-     ·exact ⟨pol71_26,pol71_26_ok,by change 11237007≤W; omega,by change W≤11588701; omega⟩
+     ·exact ⟨pol71_25,pol71_25_ok,by change 10877604≤W;omega,by change W≤11237006;omega⟩
+     ·exact ⟨pol71_26,pol71_26_ok,by change 11237007≤W;omega,by change W≤11588701;omega⟩
     ·by_cases cut28:W≤11974384
-     ·exact ⟨pol71_27,pol71_27_ok,by change 11588702≤W; omega,by change W≤11974384; omega⟩
+     ·exact ⟨pol71_27,pol71_27_ok,by change 11588702≤W;omega,by change W≤11974384;omega⟩
      ·by_cases cut29:W≤12377626
-      ·exact ⟨pol71_28,pol71_28_ok,by change 11974385≤W; omega,by change W≤12377626; omega⟩
-      ·exact ⟨pol71_29,pol71_29_ok,by change 12377627≤W; omega,by change W≤12800931; omega⟩
+      ·exact ⟨pol71_28,pol71_28_ok,by change 11974385≤W;omega,by change W≤12377626;omega⟩
+      ·exact ⟨pol71_29,pol71_29_ok,by change 12377627≤W;omega,by change W≤12800931;omega⟩
   ·by_cases cut35:W≤15009113
    ·by_cases cut32:W≤13659058
     ·by_cases cut31:W≤13241490
-     ·exact ⟨pol71_30,pol71_30_ok,by change 12800932≤W; omega,by change W≤13241490; omega⟩
-     ·exact ⟨pol71_31,pol71_31_ok,by change 13241491≤W; omega,by change W≤13659058; omega⟩
+     ·exact ⟨pol71_30,pol71_30_ok,by change 12800932≤W;omega,by change W≤13241490;omega⟩
+     ·exact ⟨pol71_31,pol71_31_ok,by change 13241491≤W;omega,by change W≤13659058;omega⟩
     ·by_cases cut33:W≤14070367
-     ·exact ⟨pol71_32,pol71_32_ok,by change 13659059≤W; omega,by change W≤14070367; omega⟩
+     ·exact ⟨pol71_32,pol71_32_ok,by change 13659059≤W;omega,by change W≤14070367;omega⟩
      ·by_cases cut34:W≤14530095
-      ·exact ⟨pol71_33,pol71_33_ok,by change 14070368≤W; omega,by change W≤14530095; omega⟩
-      ·exact ⟨pol71_34,pol71_34_ok,by change 14530096≤W; omega,by change W≤15009113; omega⟩
+      ·exact ⟨pol71_33,pol71_33_ok,by change 14070368≤W;omega,by change W≤14530095;omega⟩
+      ·exact ⟨pol71_34,pol71_34_ok,by change 14530096≤W;omega,by change W≤15009113;omega⟩
    ·by_cases cut38:W≤16661040
     ·by_cases cut36:W≤15533538
-     ·exact ⟨pol71_35,pol71_35_ok,by change 15009114≤W; omega,by change W≤15533538; omega⟩
+     ·exact ⟨pol71_35,pol71_35_ok,by change 15009114≤W;omega,by change W≤15533538;omega⟩
      ·by_cases cut37:W≤16079049
-      ·exact ⟨pol71_36,pol71_36_ok,by change 15533539≤W; omega,by change W≤16079049; omega⟩
-      ·exact ⟨pol71_37,pol71_37_ok,by change 16079050≤W; omega,by change W≤16661040; omega⟩
+      ·exact ⟨pol71_36,pol71_36_ok,by change 15533539≤W;omega,by change W≤16079049;omega⟩
+      ·exact ⟨pol71_37,pol71_37_ok,by change 16079050≤W;omega,by change W≤16661040;omega⟩
     ·by_cases cut39:W≤17219166
-     ·exact ⟨pol71_38,pol71_38_ok,by change 16661041≤W; omega,by change W≤17219166; omega⟩
+     ·exact ⟨pol71_38,pol71_38_ok,by change 16661041≤W;omega,by change W≤17219166;omega⟩
      ·by_cases cut40:W≤18267217
-      ·exact ⟨pol71_39,pol71_39_ok,by change 17219167≤W; omega,by change W≤18267217; omega⟩
-      ·exact ⟨pol71_40,pol71_40_ok,by change 18267218≤W; omega,by change W≤20693413; omega⟩
+      ·exact ⟨pol71_39,pol71_39_ok,by change 17219167≤W;omega,by change W≤18267217;omega⟩
+      ·exact ⟨pol71_40,pol71_40_ok,by change 18267218≤W;omega,by change W≤20693413;omega⟩
 open B6402Moments B6402LocalMoments B6402SeedCoordinates B6402MixedDegree
 open B6402FilteredJets (localWeight)
 open B6402PrimarySystem B6402QuotientSpace B6402WitnessRootLoad
@@ -683,7 +681,6 @@ private theorem fee60 (t:Ticket) (k H:ℕ) (ht:H≤t.height) (hh:H≤198):
  have rle:a≤rankKerD μ t.s:=
   (rankKerD_mono_left _ (Nat.sub_le _ _)).trans (rankKerD_mono_right _ (Nat.sub_le _ _))
  have le:rankKerD μ t.s≤rankKerD t.m t.s:=rankKerD_mono_left _ μmax
- -- Only the cofactor space pays for the height lost under multiplication.
  have amax:a≤rankKerD t.m (t.s-3):=
   rankKerD_mono_left _ ((Nat.sub_le μ k).trans μmax)
  have pow:localMoment (μ-k) (t.s-3)+a*H≤rankKerD t.m (t.s-3)*(198+(t.s-3)+2*t.m):=by
@@ -745,7 +742,7 @@ theorem cubicRecovery60 (u₀ u₁:Idx→Fld) {W:ℕ}
   (hirr:Irreducible F) (hD:F.natDegree=3)
   (hW:wdeg wY F=W) (hZ:wYZ 1 F≤195)
   (k:Idx→ℕ)
-  (hk: ∀ i:Idx,let L:= ∑ e,locC (f e) *
+  (hk: ∀ i:Idx,let L:=∑ e,locC (f e) *
     kerDLocalPoly (C (BinaryIRSProfile.domain i)) (linePow u₀ u₁ 1 i) e.1
    twOrdGE L (k i)∧∃ p q,p+q=k i∧twCoeff L p q≠0)
   (c:Interval) (t:Ticket) (ht:t.valid c.upper=true)
@@ -753,7 +750,7 @@ theorem cubicRecovery60 (u₀ u₁:Idx→Fld) {W:ℕ}
   (hs:(↑(∑ i,t.orderCost (k i)):ℤ)<t.base c.lower)
 :
  ∃ R:Tri,R≠0∧R.natDegree≤t.degree c.upper∧
-  (∀ j a,((R.coeff j).coeff a).natDegree≤t.resultantHeight) ∧
+  (∀ j a,((R.coeff j).coeff a).natDegree≤t.resultantHeight)∧
   ∀(z:Fld) (P:Fld[X]) (S:Finset Idx),P.natDegree≤wY→A≤S.card →
    (∀ i∈S,P.eval (BinaryIRSProfile.domain i)=u₀ i+z*u₁ i) →
    evalContact (evalZContact F z) P=0 →
@@ -810,10 +807,10 @@ theorem cubicRecovery60 (u₀ u₁:Idx→Fld) {W:ℕ}
    (fun j a b=> (natDegree_Z_le_of_wYZ hZ j a b).trans (by decide)) rightCap
  refine ⟨R,proper,degree,hRZ,?_⟩
  intro z P S deg many hit van nonzero
- have hv : (CubicPolar67.polar (evalZContact F z)).eval P ≠ 0 := by
+ have hv : (CubicPolar67.polar (evalZContact F z)).eval P ≠ 0:=by
   rw [CubicPolar67.special]
   exact nonzero
- have hdegz : (evalZContact F z).natDegree ≤ 3 :=
+ have hdegz : (evalZContact F z).natDegree ≤ 3:=
   (natDegree_map_le).trans hD.le
  have gap:(∑ i,if i∈S then 4*k i-3 else 0)≤2*W-3*(wY-1):=by
   refine CubicPolar67.hit_bound BinaryIRSProfile.domain (fun i=> (linePow u₀ u₁ 1 i).eval z)
@@ -875,7 +872,7 @@ theorem cubic
  let clean:=S.filter fun z=>triEval (CubicPolar67.polar F) z (P z)≠0
  have liftMatch: ∀ z∈S,∀ i∈Az z,(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z*u₁ i:=
   fun z hz i hi=> (hmatch z hz i).mp hi
- have pNonzero : CubicPolar67.polar F ≠ 0 :=
+ have pNonzero : CubicPolar67.polar F ≠ 0:=
   CubicPolar67.polar_ne F hirr hdeg hirr.prime
  have free:(zeros.card:ℚ)≤1000000000000:=by
   refine (card_le_of_biPoly_pow u₀ u₁ 1 le_rfl (CubicPolar67.polar F) 38 390 pNonzero
@@ -889,7 +886,7 @@ theorem cubic
  have hclean:(clean.card:ℚ)≤quotCap:=by
    obtain ⟨f,hF,_⟩:=(mem_kerD_iff_exists_unique_coords (wY:=wY) (W:=W) (s:=3) (by decide) F).mp
     ⟨hD,hdeg.le,le_rfl⟩
-   let L (i:Idx):= ∑ e,locC (f e) *
+   let L (i:Idx):=∑ e,locC (f e) *
     kerDLocalPoly (C (BinaryIRSProfile.domain i)) (linePow u₀ u₁ 1 i) e.1
    let k (i:Idx):=exactTwOrd (L i)
    have hL (i:Idx):L i≠0:=localShift_ne_zero _ _ f (hF ▸ hirr.ne_zero)

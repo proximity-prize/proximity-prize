@@ -24,9 +24,9 @@ set_option maxHeartbeats 2000000
 variable {K I:Type*} [Field K] [CharP K 2] [DecidableEq I]
 local notation "Tri" => BiPoly (Polynomial K)
 noncomputable def fibre (x:K):Tri:=C (Polynomial.X-C (C x))
-noncomputable def locator (x:I ↪ K) (S:Finset I) (b:ℕ):Tri := ∏ i∈S,(fibre (x i))^(2*b)
+noncomputable def locator (x:I ↪ K) (S:Finset I) (b:ℕ):Tri:=∏ i∈S,(fibre (x i))^(2*b)
 theorem fibre_ne (x:K):fibre x≠0:=C_ne_zero.mpr (X_sub_C_ne_zero _)
-theorem loc_ne (x:I ↪ K) (S:Finset I) (b:ℕ):locator x S b≠0 :=
+theorem loc_ne (x:I ↪ K) (S:Finset I) (b:ℕ):locator x S b≠0:=
  Finset.prod_ne_zero_iff.mpr fun i _ => pow_ne_zero _ (fibre_ne (x i))
 theorem factored (x:I ↪ K) (S:Finset I) (b:ℕ) (p:Tri) (hp:p≠0)
   (hd:∀ i∈S,fibre (x i)^(2*b)∣p) :
@@ -35,7 +35,7 @@ theorem factored (x:I ↪ K) (S:Finset I) (b:ℕ) (p:Tri) (hp:p≠0)
   apply Finset.prod_dvd_of_coprime
   ·intro i _ j _ hne
    have hu:IsUnit (x i-x j):=(sub_ne_zero.mpr (x.injective.ne hne)).isUnit
-   have hu':IsUnit (C (x i)-C (x j)):=by rw[←map_sub]; exact hu.map C
+   have hu':IsUnit (C (x i)-C (x j)):=by rw[←map_sub];exact hu.map C
    exact ((isCoprime_X_sub_C_of_isUnit_sub hu').map C).pow
   ·exact hd
  obtain ⟨q,eq⟩:=h
@@ -48,7 +48,7 @@ theorem weight_C (w:ℕ) (p:(Polynomial K)[X]) (hn:p≠0) :
 private theorem weight_one (w:ℕ):weightedSupportDegree (1:Tri) w=0:=by
  rw[show (1:Tri)=C (1:(Polynomial K)[X]) by simp,weight_C _ _ one_ne_zero,natDegree_one]
 theorem weighted_fibre (x:K) (w:ℕ):weightedSupportDegree (fibre x) w=1:=by
- unfold fibre; rw[weight_C _ _ (X_sub_C_ne_zero _),natDegree_X_sub_C]
+ unfold fibre;rw[weight_C _ _ (X_sub_C_ne_zero _),natDegree_X_sub_C]
 theorem weighted_locator (x:I ↪ K) (S:Finset I) (b w:ℕ) :
   weightedSupportDegree (locator x S b) w=2*b*S.card:=by
  classical
@@ -64,7 +64,7 @@ theorem weighted_locator (x:I ↪ K) (S:Finset I) (b w:ℕ) :
    induction n with
    | zero => simp[weight_one]
    | succ n h => rw[pow_succ,weightedSupportDegree_mul _ _ _ (pow_ne_zero _ (fibre_ne _)) (fibre_ne _),h,weighted_fibre]
-  rw[hpow]; change 2*b+weightedSupportDegree (locator x S b) w=_
+  rw[hpow];change 2*b+weightedSupportDegree (locator x S b) w=_
   rw[ih,add_comm]
 theorem fibre_curve (x z:K) (P:K[X]):BCHKSSubstitutionVanish.triEval (fibre x) z P=Polynomial.X-C x:=by
  rw[←P64Cofactor.triEvalHom_apply]
@@ -74,21 +74,21 @@ theorem curve_ne (x:I ↪ K) (S:Finset I) (b:ℕ) (z:K) (P:K[X]) :
  rw[←P64Cofactor.triEvalHom_apply]
  simp only[locator,map_prod,map_pow]
  exact Finset.prod_ne_zero_iff.mpr (fun i _ => pow_ne_zero _ (by
-  rw[P64Cofactor.triEvalHom_apply,fibre_curve]; exact X_sub_C_ne_zero _))
+  rw[P64Cofactor.triEvalHom_apply,fibre_curve];exact X_sub_C_ne_zero _))
 theorem quotient_seed (p l r:Tri) (hp:p≠0) (eq:p=l*r) (H:ℕ)
   (hcap:∀ j a,((p.coeff j).coeff a).natDegree≤ H) :
   ∀ j a,((r.coeff j).coeff a).natDegree≤ H:=by
  have hl:l≠0:=fun hz => hp (by rw[eq,hz,zero_mul])
  have hr:r≠0:=fun hz => hp (by rw[eq,hz,mul_zero])
  have hCp:mixed 0 (C p)≤ H:=by
-  rw[mixed_le_iff]; intro k j a hn
+  rw[mixed_le_iff];intro k j a hn
   by_cases hz:k=0
-  ·subst k; simpa using hcap j a
+  ·subst k;simpa using hcap j a
   ·simp[coeff_C,hz] at hn
  have hmul:mixed 0 (C p)=mixed 0 (C l:ContactPoly (Polynomial K))+mixed 0 (C r):=by
   rw[eq,map_mul,mixed_mul 0 (C_ne_zero.mpr hl) (C_ne_zero.mpr hr)]
  have hCr:mixed 0 (C r)≤ H:=by omega
- intro j a; by_cases hz:(r.coeff j).coeff a=0
+ intro j a;by_cases hz:(r.coeff j).coeff a=0
  ·simp[hz]
  ·have hn:(((C r:ContactPoly (Polynomial K)).coeff 0).coeff j).coeff a≠0:=by simpa using hz
   simpa using (mixed_le_iff 0 H (C r)).mp hCr 0 j a hn
@@ -102,7 +102,7 @@ set_option maxHeartbeats 1500000
 variable {K I:Type*} [Field K] [CharP K 2] [DecidableEq I]
 theorem fibre_ord (a x:K) (y:K[X]):lineOrd (fibre a) x y≤(if a=x then 1 else 0):=by
  by_cases h:a=x
- ·subst a; rw[if_pos rfl]
+ ·subst a;rw[if_pos rfl]
   by_contra bad
   have hz:=(ordGE_iff (fibre_ne x) x y 2).mpr (by omega) 1 0 (by decide)
   change (((lineShiftHom x y (fibre x)).coeff 0).coeff 1)=0 at hz
@@ -232,18 +232,18 @@ theorem resultant_for_slot {K:Type} [Field K] [CharP K 2] {I:Type*} [Fintype I]
    sourceSize w W s q T-sourceSize w (W-WF) (s-1) q (T-H))
   (a lo hi:ℤ) (load:(W:ℤ)<(2*(m:ℤ)+3*d)*A-d*(a-lo)) :
   ∃ G:ContactPoly (Polynomial K),let R:=resultant F G 1 s
-   R≠0∧wdeg w G≤ W∧mixed q G≤ T ∧
-   (∀ i,2*(mult m d (k i):ℤ)+(s:ℤ)*charge (k i)≤ lineOrd R (x i) (y i)) ∧
+   R≠0∧wdeg w G≤ W∧mixed q G≤ T∧
+   (∀ i,2*(mult m d (k i):ℤ)+(s:ℤ)*charge (k i)≤ lineOrd R (x i) (y i))∧
    ∀ (z:K) (P:K[X]) (S:Finset I),P.natDegree≤ w → A≤ S.card →
     (∀ i∈S,P.eval (x i)=(y i).eval z) → evalContact (evalZContact F z) P=0 →
     lo≤ a-∑ i∈S,charge (k i) → a-∑ i∈S,charge (k i)≤ hi →
-    triEval R z P=0 ∧
+    triEval R z P=0∧
     (W:ℤ)+s*a-(∑ i∈S,(lineOrd R (x i) (y i):ℤ))+2*(m-d:ℕ)*((S.card:ℤ)-A)≤ s*hi:=by
  classical
  let mi i:=mult m d (k i)
  have loc i:=localSize_eq (mi i) s q T ((lcap i).trans (by omega:T-H+1≤ T+1))
  have loc' i:=localSize_eq (mi i-k i) (s-1) q (T-H)
-  ((Nat.mul_le_mul_left q (by dsimp[mi]; omega:s-1+2*(mi i-k i)≤ s+2*mult m d (k i))).trans (lcap i))
+  ((Nat.mul_le_mul_left q (by dsimp[mi];omega:s-1+2*(mi i-k i)≤ s+2*mult m d (k i))).trans (lcap i))
  have glob:=sourceSize_eq w W s q T hw (by omega)
  have glob':=sourceSize_eq w (W-WF) (s-1) q (T-H) hw
   ((Nat.mul_le_mul_left q (Nat.div_le_div_right (Nat.sub_le W WF))).trans gcap)
@@ -263,11 +263,11 @@ theorem resultant_for_slot {K:Type} [Field K] [CharP K 2] {I:Type*} [Fintype I]
  rw[sl] at proper
  let G:=source q T u
  let R:=resultant F G 1 s
- have hf1:F.coeff 1≠0:=by rw[←sl,coeff_natDegree]; exact leadingCoeff_ne_zero.mpr irr.ne_zero
+ have hf1:F.coeff 1≠0:=by rw[←sl,coeff_natDegree];exact leadingCoeff_ne_zero.mpr irr.ne_zero
  have hline i:2*(mi i:ℤ)+(s:ℤ)*charge (k i)≤(lineOrd R (x i) (y i):ℤ):=by
   have h:=lineOrd_resultant_deg1_ge (by omega:0< w) hs (x i) (y i) fc (decode (width q T) u)
    (decode (localWidth q (T-H)) (v i)) (repr ▸ hf1) (ord i) (primary i) (repr ▸ proper)
-  have hc:charge (k i)≤2*(k i:ℤ)-1:=by unfold charge; omega
+  have hc:charge (k i)≤2*(k i:ℤ)-1:=by unfold charge;omega
   change _≤(lineOrd (resultant F G 1 s) (x i) (y i):ℤ)
   rw[repr]
   dsimp only at h
@@ -292,7 +292,7 @@ set_option maxRecDepth 5000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation (priority := high) "X" => Polynomial.X
-noncomputable def planeIndices {D:KerD45Data} (S:KerD45Syzygy D):Finset I :=
+noncomputable def planeIndices {D:KerD45Data} (S:KerD45Syzygy D):Finset I:=
  Finset.univ.filter S.isU0
 theorem R_degree_plus_Q2_native {D:KerD45Data} (S:KerD45Syzygy D) :
   S.R.natDegree+S.Q2.natDegree≤2*D.W_F-5*wY+1:=by
@@ -309,7 +309,7 @@ theorem R_degree_plus_Q2_native {D:KerD45Data} (S:KerD45Syzygy D) :
   simp only[KerD45Syzygy.Q2,add_comp,mul_comp,pow_comp]
   ring
  have b1:=natDegree_pow_le_of_le 2 h20
- have b2:((S.R*S.M21.comp (X^2))*(S.R*S.M10.comp (X^2))).natDegree≤2*(2*D.W_F-5*wY+1) :=
+ have b2:((S.R*S.M21.comp (X^2))*(S.R*S.M10.comp (X^2))).natDegree≤2*(2*D.W_F-5*wY+1):=
   natDegree_mul_le.trans (by omega)
  have deg:(S.R^2*S.Q2.comp (X^2)).natDegree≤2*(2*D.W_F-5*wY+1):=by
   rw[eq]
@@ -449,8 +449,8 @@ theorem native_slope_fibre (D:KerD45Data) (i:I) (two:D.k i=2) :
  set x:=BinaryIRSProfile.domain i
  set y:=D.y i
  let h:=shiftBi x y D.f1
- have ord (a b:ℕ) (lo:a+b<3):(h.coeff b).coeff a=0 :=
-  (D.local_biMult_f0_f1 i).2 a b (by rw[two]; exact lo)
+ have ord (a b:ℕ) (lo:a+b<3):(h.coeff b).coeff a=0:=
+  (D.local_biMult_f0_f1 i).2 a b (by rw[two];exact lo)
  have rise:(h.coeff 4).eval 0=(D.gj 2).eval x:=by
   dsimp only[h]
   rw[D.shiftBi_f1_eq,Fin.sum_univ_three]
@@ -484,8 +484,8 @@ theorem open_regular_at {L:Type*} [Field L] [CharP L 2]
   let sf:=shiftBi x y f
   let sh:=shiftBi x y h
   ∃ V W:BiPoly L,
-   OrdinaryOrder sh 3∧OrdinaryOrder (corrected sf sh) 5∧¬OrdinaryOrder (corrected sf sh) 6 ∧
-   blow sh=C (X:L[X])^3*V∧blow (corrected sf sh)=C (X:L[X])^5*W ∧
+   OrdinaryOrder sh 3∧OrdinaryOrder (corrected sf sh) 5∧¬OrdinaryOrder (corrected sf sh) 6∧
+   blow sh=C (X:L[X])^3*V∧blow (corrected sf sh)=C (X:L[X])^5*W∧
    (X:L[X])^11*resultant V W 4 5=(resultant f h 5 4).comp (C x+X):=by
  intro sf sh
  have exactK:=corrected_exact_five sf sh a regular fibre ko
@@ -516,10 +516,10 @@ local notation (priority := high) "X" => Polynomial.X
 variable {K:Type*} [Field K]
 private noncomputable abbrev loc:K[X]→+* RatFunc K:=algebraMap _ _
 private noncomputable abbrev xrat:RatFunc K:=loc (X:K[X])
-private theorem xrat_ne:(xrat:RatFunc K)≠0 :=
+private theorem xrat_ne:(xrat:RatFunc K)≠0:=
  fun e => X_ne_zero ((IsFractionRing.injective K[X] (RatFunc K)) (e.trans (map_zero _).symm))
 noncomputable local instance:Invertible (xrat:RatFunc K):=invertibleOfNonzero xrat_ne
-private noncomputable def reciprocal:K[X]→+*RatFunc K :=
+private noncomputable def reciprocal:K[X]→+*RatFunc K:=
  eval₂RingHom (loc.comp Polynomial.C) (⅟(xrat:RatFunc K))
 private theorem inverse_ne:(⅟(xrat:RatFunc K))≠0:=by
  intro h
@@ -533,7 +533,7 @@ private theorem evaluate_formal_X (p:K[X]) :
  exact DFunLike.congr_fun e p
 private theorem loc_reflect (p:K[X]) (d:ℕ) (cap:p.natDegree≤ d) :
   loc (p.reflect d)=(xrat:RatFunc K)^d*reciprocal p:=by
- have cap':(p.reflect d).natDegree≤ d :=
+ have cap':(p.reflect d).natDegree≤ d:=
   natDegree_reflect_le.trans (max_le le_rfl cap)
  have e:=eval₂_reflect_mul_pow (loc.comp (Polynomial.C:K→+*K[X])) (xrat:RatFunc K)
   d (p.reflect d) cap'
@@ -660,7 +660,7 @@ theorem infinity_raw_chart (B w W H D:ℕ) (f h:BiPoly L)
   have er:commonEvalOrder hInf fInf (reflect w P)=H-(h.eval P).natDegree:=by
    rw[graph_reward hInf fInf _ _ hn' eq,he]
    exact reflection_order _ _ hn (eval_degree_le_of_cap _ _ _ _ pd hw)
-  exact (E.earn _ hn' (by rw[er]; exact b)).trans er
+  exact (E.earn _ hn' (by rw[er];exact b)).trans er
 theorem finite_regular_chart (B:ℕ) (f h:BiPoly L) (x y a:L)
   (fc:f.natDegree≤5) (hc:h.natDegree=4) (regular:a≠0)
   (rn:resultant f h 5 4≠0)
@@ -681,7 +681,7 @@ theorem finite_regular_chart (B:ℕ) (f h:BiPoly L) (x y a:L)
   rw[t,mul_zero] at eq
   exact rn ((taylorEquiv x).injective (by simpa using eq.symm))
  obtain ⟨wn,vn⟩:=nonzero_of_resultant W V resn
- have blow_le (q:BiPoly L):(blow q).natDegree≤ q.natDegree :=
+ have blow_le (q:BiPoly L):(blow q).natDegree≤ q.natDegree:=
   natDegree_le_iff_coeff_eq_zero.mpr fun j hj => by
    rw[blow_coeff,coeff_eq_zero_of_natDegree_lt hj,mul_zero]
  have vD:V.natDegree≤4:=by
@@ -730,7 +730,7 @@ theorem finite_regular_chart (B:ℕ) (f h:BiPoly L) (x y a:L)
   by_cases fit:P.eval x=y
   ·obtain ⟨U,sec,un,ord⟩:=regular_opening_reward f h V W P x y fit graph hn ho ko dv dw
    have cut:commonEvalOrder V W U≤ B:=by omega
-   have pp:taylor x P=C y+X*U:=by rw[sec]; ring
+   have pp:taylor x P=C y+X*U:=by rw[sec];ring
    change eventReward entries (taylor x P)+_=_
    rw[prepended_event_reward _ _ _ _ pp,R.earn _ un cut,if_pos fit]
    omega
@@ -760,7 +760,7 @@ theorem third_opening_resultant (f h V W:BiPoly L) (hd:h.natDegree≤4)
   (hw:blow (corrected f h)=C (X:L[X])^7*W) :
   (X:L[X])^29*resultant V W 4 5=resultant h f 4 5:=by
  have r:resultant (blow h) (blow (corrected f h)) 4 5=
-   (X:L[X])^(4*5)*resultant h (corrected f h) 4 5 :=
+   (X:L[X])^(4*5)*resultant h (corrected f h) 4 5:=
   resultant_scale_variable h (corrected f h) 4 5 X X_ne_zero
  rw[hv,hw,←C_pow,←C_pow,resultant_C_mul_left,resultant_C_mul_right,corrected_resultant f h hd] at r
  simp only[←pow_mul,←mul_assoc,←pow_add] at r
@@ -773,7 +773,7 @@ theorem pure_opening_evaluation (m:ℕ) (f h V W:BiPoly L) (P:L[X]) (x y:L)
   (fit:P.eval x=y) (root:f.eval P=h.eval P*P.derivative)
   (dv:blow (shiftBi x y h)=C (X:L[X])^m*V)
   (dw:blow (corrected (shiftBi x y f) (shiftBi x y h))=C (X:L[X])^(m+2)*W) :
-  ∃ U:L[X],X*U=taylor x P-C y∧(X:L[X])^m*V.eval U=taylor x (h.eval P) ∧
+  ∃ U:L[X],X*U=taylor x P-C y∧(X:L[X])^m*V.eval U=taylor x (h.eval P)∧
    V.eval U∣W.eval U:=by
  have first:(taylor x P-C y).eval 0=0:=by simp[taylor_eval,fit]
  obtain ⟨U,u⟩:=X_dvd_iff.mpr (by simpa only [coeff_zero_eq_eval_zero] using first)
@@ -803,13 +803,13 @@ theorem pure_opening_evaluation (m:ℕ) (f h V W:BiPoly L) (P:L[X]) (x y:L)
   rw[←s2']
   calc
    _=taylor x (h.eval P)*(taylor x P-C y+X*(taylor x P).derivative):=by ring
-   _=_:=by rw[s1,d,pow_add]; ring
+   _=_:=by rw[s1,d,pow_add];ring
  exact ⟨U,u.symm,s1.symm,⟨D,mul_left_cancel₀ (pow_ne_zero _ X_ne_zero) w⟩⟩
 theorem pure_opening_reward (m:ℕ) (f h V W:BiPoly L) (P:L[X]) (x y:L)
   (fit:P.eval x=y) (root:f.eval P=h.eval P*P.derivative) (nz:h.eval P≠0)
   (dv:blow (shiftBi x y h)=C (X:L[X])^m*V)
   (dw:blow (corrected (shiftBi x y f) (shiftBi x y h))=C (X:L[X])^(m+2)*W) :
-  ∃ U:L[X],X*U=taylor x P-C y∧V.eval U≠0 ∧
+  ∃ U:L[X],X*U=taylor x P-C y∧V.eval U≠0∧
    m+commonEvalOrder V W U=rootMultiplicity x (h.eval P):=by
  obtain ⟨U,sec,eq,dvd⟩:=pure_opening_evaluation m f h V W P x y fit root dv dw
  have vn:V.eval U≠0:=by
@@ -864,7 +864,7 @@ theorem finite_third_chart [Infinite L] (B:ℕ) (f h:BiPoly L) (x y:L)
   apply resn
   rw[hz,resultant_zero_right]
   simp
- have blow_le (q:BiPoly L):(blow q).natDegree≤ q.natDegree :=
+ have blow_le (q:BiPoly L):(blow q).natDegree≤ q.natDegree:=
   natDegree_le_iff_coeff_eq_zero.mpr fun j hj => by
    rw[blow_coeff,coeff_eq_zero_of_natDegree_lt hj,mul_zero]
  have vD:V.natDegree≤4:=by
@@ -912,7 +912,7 @@ theorem finite_third_chart [Infinite L] (B:ℕ) (f h:BiPoly L) (x y:L)
  ·intro P fit hn graph bd
   obtain ⟨U,sec,un,ord⟩:=pure_opening_reward 5 f h V W P x y fit graph hn dv dw
   have cut:commonEvalOrder V W U≤ B:=by omega
-  have pp:taylor x P=C y+X*U:=by rw[sec]; ring
+  have pp:taylor x P=C y+X*U:=by rw[sec];ring
   change eventReward entries (taylor x P)+_=_
   rw[prepended_event_reward _ _ _ _ pp,R.earn _ un cut]
   omega
@@ -991,9 +991,9 @@ set_option maxRecDepth 5500
 local notation (priority := high) "X" => Polynomial.X
 section Common
 variable {L:Type*} [CommRing L] [CharP L 2]
-private def weighed (Q:LocalPoly L) (m:ℕ):Prop :=
+private def weighed (Q:LocalPoly L) (m:ℕ):Prop:=
  ∀ i j,i+2*j< m → twCoeff Q i j=0
-private theorem weighed_zero (Q:LocalPoly L):weighed Q 0 :=
+private theorem weighed_zero (Q:LocalPoly L):weighed Q 0:=
  fun _ _ h => False.elim (by omega)
 private theorem weighed_mono {Q:LocalPoly L} {m n:ℕ} (le:m≤ n) (h:weighed Q n) :
   weighed Q m:=fun _ _ k => h _ _ (k.trans_le le)
@@ -1034,13 +1034,13 @@ private theorem weighed_sum {J:Type*} (s:Finset J) (m:ℕ) (f:J→ LocalPoly L)
  unfold twCoeff
  rw[finsetSum_coeff,finsetSum_coeff]
  exact Finset.sum_eq_zero fun r hr => each r hr i j ij
-private noncomputable def locScalar:L→+*LocalPoly L :=
+private noncomputable def locScalar:L→+*LocalPoly L:=
  Polynomial.C.comp (Polynomial.C.comp Polynomial.C)
-private noncomputable def locBase (x:L):L[X]→+*LocalPoly L :=
+private noncomputable def locBase (x:L):L[X]→+*LocalPoly L:=
  eval₂RingHom locScalar (locC x+locT)
-private noncomputable def locBi (x y:L):BiPoly L→+*LocalPoly L :=
+private noncomputable def locBi (x y:L):BiPoly L→+*LocalPoly L:=
  eval₂RingHom (locBase x) (locC y+(locW+locT*locR))
-private noncomputable def locContact (x y:L):ContactPoly L→+*LocalPoly L :=
+private noncomputable def locContact (x y:L):ContactPoly L→+*LocalPoly L:=
  eval₂RingHom (locBi x y) locR
 private theorem local_expansion (x y:L) {w W:ℕ} (fc:KerDIdx w W 1→ L) :
   expand _ 2 (∑ e,locC (fc e)*kerDLocalPoly x y e.val)=
@@ -1097,7 +1097,7 @@ private theorem locBi_order (p:BiPoly L) (m:ℕ)
   subst i
   subst j
   simp[twCoeff,locW]
- have wtU:weighed (locW+locT*locR:LocalPoly L) 1 :=
+ have wtU:weighed (locW+locT*locR:LocalPoly L) 1:=
   weighed_add wtW (by simpa using weighed_mul wtT (weighed_zero (locR:LocalPoly L)))
  rw[p.as_sum_range_C_mul_X_pow,map_sum]
  refine weighed_sum _ _ _ (fun j _ => ?_)
@@ -1113,7 +1113,7 @@ private theorem locBi_order (p:BiPoly L) (m:ℕ)
  ·have z:=weighed_mul (weighed_zero (locC ((p.coeff j).coeff i)))
    (weighed_pow wtT i)
   have z':=weighed_mul z (weighed_pow wtU j)
-  have h:locBi 0 0 (X^j:BiPoly L)=(locW+locT*locR)^j :=
+  have h:locBi 0 0 (X^j:BiPoly L)=(locW+locT*locR)^j:=
    by simp[locBi,locC]
   rw[h]
   apply weighed_mono test
@@ -1127,7 +1127,7 @@ theorem native_order_converse (x y:L) {w W k:ℕ} (fc:KerDIdx w W 1→ L)
   (fo:OrdinaryOrder (shiftBi x y f) (2*k+1))
   (ho:OrdinaryOrder (shiftBi x y h) (2*k+1)) :
   twOrdGE (∑ e,locC (fc e)*kerDLocalPoly x y e.val) (k+1):=by
- let A := ∑ e,locC (fc e)*kerDLocalPoly x y e.val
+ let A:=∑ e,locC (fc e)*kerDLocalPoly x y e.val
  have relation:expand (L[X][X]) 2 A=locBi x y f+locBi x y h*locR:=by
   have e:=local_expansion x y fc
   rw[shape,map_add,map_mul] at e
@@ -1174,7 +1174,7 @@ theorem native_third_orders (D:KerD45Data) (i:I) (three:D.k i=3)
   OrdinaryOrder h 5∧¬OrdinaryOrder h 6∧OrdinaryOrder (corrected f h) 7:=by
  refine ⟨?_,?_,?_⟩
  ·intro u v b
-  exact (D.local_biMult_f0_f1 i).2 u v (by rw[three]; exact b)
+  exact (D.local_biMult_f0_f1 i).2 u v (by rw[three];exact b)
  ·intro ord
   exact nz ((native_pure_third_coefficient D i).symm.trans (ord 1 4 (by decide)))
  ·simpa only [three,show (2*3+1:ℕ)=7 by decide] using corrected_order_of_native_at D i
@@ -1207,7 +1207,7 @@ theorem raw_common_order (D:KerD45Data) (i:I)
   (pos:0< D.k i) :
   let f:=shiftBi (BinaryIRSProfile.domain i) (D.y i) D.f0
   let h:=shiftBi (BinaryIRSProfile.domain i) (D.y i) D.f1
-  ∃ m,(m=2*D.k i-1∨m=2*D.k i)∧OrdinaryOrder f m∧OrdinaryOrder h m ∧
+  ∃ m,(m=2*D.k i-1∨m=2*D.k i)∧OrdinaryOrder f m∧OrdinaryOrder h m∧
    (¬OrdinaryOrder f (m+1)∨¬OrdinaryOrder h (m+1)):=by
  intro f h
  have g:=D.local_biMult_f0_f1 i

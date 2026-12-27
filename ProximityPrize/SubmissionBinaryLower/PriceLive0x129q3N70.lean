@@ -4,12 +4,11 @@ import ProximityPrize.SubmissionBinaryLower.StableP3263
 import ProximityPrize.SubmissionBinaryLower.CompatibleRows67
 import ProximityPrize.SubmissionBinaryLower.AffineZero68
 import ProximityPrize.SubmissionBinaryLower.Extra53
+set_option Elab.async false
 open ProximityPrize.SubmissionBinaryLower.JCells73
 set_option linter.all false
 set_option Elab.async false
 section
-set_option linter.all false
-set_option Elab.async false
 set_option maxHeartbeats 49000000
 set_option maxRecDepth 7200
 namespace ProximityPrize.SubmissionBinaryLower
@@ -272,7 +271,7 @@ theorem cost70A1024x142q3:Rules53 .a 1024 ⟨1482289952,1461990943,-1628392799,4
         ·rcases step53 T (1364) with U|U
          ·rcases step53 k (853) with V|V
           ·exact jnt11 UH 1 g0 un ie lm high.eq high.w5 o W Q K U V
-          ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hX,h.bi,h.cz,h.pay.floor,ie,high.eq,high.w5,o,W,B,a1,Q,J,K,U,V]
+          ·linarith («discharger»:=by first | (clear * -;grind only;done) | ring1) only[h.q.hc,h.q.hX,h.bi,h.cz,h.pay.floor,ie,high.eq,high.w5,o,W,B,a1,Q,J,K,U,V]
          ·rcases step53 k (853) with V|V;exact jnp17 B5 24 e9 f0 g0 g1 e8 h.pay.floor ie high.eq high.w5 o W B a1 Q D J V;exact jnp17 B5 25 e9 f0 g5 g1 e8 h.pay.floor ie high.eq o W B a1 Q D J K V
         ·rcases step53 k (853) with U|U;exact jnp17 B5 26 e9 f0 g0 g1 e8 ie high.eq high.w5 o W B a1 Q D J K U;exact jnp17 B5 27 e9 f0 g3 g2 g1 e8 h.pay.floor ie high.eq o W B a1 Q D J U
        ·rcases step53 k (853) with K|K;rcases splitGap53 (remAeps73 a) (by decide) (1) with U|U;exact jnt9 UG 1 g0 ay ie lm high.eq o W D K U;rcases step53 r (684) with V|V;exact jnt7 Uy 0 g0 ya hg ie lm D U V;exact jnp17 B5 28 e9 f0 g0 g1 e8 h.pay.floor um ie high.eq high.w5 o W B a1 Q K V;rcases step53 r (684) with U|U;exact jnt5 U3 0 hg high.eq W a9 K U;rcases splitGap53 h.q.hp (by decide) (342) with V|V;exact jnp17 B5 29 e9 f0 g2 g1 e8 h.pay.floor uv high.eq o W B a1 Q J K U V;exact jnp17 B5 30 e9 f0 g3 g2 g1 e8 h.pay.floor uv high.eq o W B a1 Q J K V
@@ -296,46 +295,18 @@ theorem cost70A1024x142q3:Rules53 .a 1024 ⟨1482289952,1461990943,-1628392799,4
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 end
 section
-set_option linter.all false
-set_option Elab.async false
 set_option maxHeartbeats 49000000
 set_option maxRecDepth 7200
 namespace ProximityPrize.SubmissionBinaryLower
 section
 set_option maxHeartbeats 40000000
 set_option maxRecDepth 8000
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 end
 end ProximityPrize.SubmissionBinaryLower
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 end
 section
-set_option linter.all false
-set_option Elab.async false
 set_option maxHeartbeats 49000000
 set_option maxRecDepth 7200
 namespace ProximityPrize.SubmissionBinaryLower
@@ -489,44 +460,18 @@ theorem cost70A128x108q3:Rules53 .a 128 ⟨1531285918,1445650281,-1612933931,461
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 end
 section
-set_option linter.all false
-set_option Elab.async false
 set_option maxHeartbeats 49000000
 set_option maxRecDepth 7200
 namespace ProximityPrize.SubmissionBinaryLower
 section
 set_option maxHeartbeats 40000000
 set_option maxRecDepth 8000
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 end
 end ProximityPrize.SubmissionBinaryLower
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 end
 section
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower
 section
 set_option maxHeartbeats 40000000
@@ -669,8 +614,6 @@ theorem cost703x74q4:EvenRules53 32 ⟨2017870472,1236265091,-2322243505,6408835
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 end
 section
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower
 section
 set_option maxHeartbeats 40000000

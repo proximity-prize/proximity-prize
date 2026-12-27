@@ -80,7 +80,7 @@ theorem native_R_degree_lower_no_a_three {D:KerD45Data} (S:KerD45Syzygy D)
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
   (cap: ∀ i,D.k i≤3)
   (gate:1000*((D.W_F:ℤ)-5242874)+1360*((D.n0+D.n1:ℕ):ℤ)<330350001+1053*(D.n3:ℤ)):
-  R≠0 ∧
+  R≠0∧
   524288+4*(D.n3:ℤ)≤ spatialDegree R+spatialDegree (nativeDeterminantValue p q r)+
    3*((D.n0+D.n1:ℕ):ℤ):=by
  let a:=planeMap (D.gj 2)
@@ -212,8 +212,8 @@ private theorem low_nonzero (c:F[X]) (hc:c.natDegree=0):(X+c^2*X^2:F[X])≠0:=by
  omega
 private theorem fourth_degree_separation (u v L:EF) (vn:v≠0) (Ln:L≠0)
   (ldeg:spatialDegree L=1∨spatialDegree L=2):
-  u^4+L*v^4≠0 ∧
-   4*spatialDegree v≤ spatialDegree (u^4+L*v^4) ∧
+  u^4+L*v^4≠0∧
+   4*spatialDegree v≤ spatialDegree (u^4+L*v^4)∧
    (u=0∨4*spatialDegree u≤ spatialDegree (u^4+L*v^4)):=by
  have lv:=mul_ne_zero Ln (pow_ne_zero 4 vn)
  have d:spatialDegree (L*v^4)=spatialDegree L+4*spatialDegree v:=by
@@ -287,7 +287,7 @@ noncomputable def bound4 (D:KerD45Data) (s:KerD45Syzygy D):ℤ:=
  max (t-a-4) (max (4*e-4) (h-a+2*e-2))
 private theorem quartic_split_degree (A:NativeAlphaData s p q R T) (Tn:T≠0):
   let V:=R^4+planeMap Ndom*T^4
-  V≠0∧4*spatialDegree T≤ spatialDegree V ∧
+  V≠0∧4*spatialDegree T≤ spatialDegree V∧
    (R+planeMap A.nu*T=0∨4*spatialDegree (R+planeMap A.nu*T)≤ spatialDegree V):=by
  let m:=planeMap Ndom
  let u:=R+planeMap A.nu*T
@@ -393,7 +393,7 @@ private theorem quartic_spatial_cap (V:E) (Vn:V≠0)
 theorem quartic_infinity (A:NativeAlphaData s p q R T) (Tn:T≠0)
   (normal:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4):
-  4*spatialDegree T≤ bound4 D s-2097152 ∧
+  4*spatialDegree T≤ bound4 D s-2097152∧
    (R+planeMap A.nu*T=0∨4*spatialDegree (R+planeMap A.nu*T)≤ bound4 D s-2097152):=by
  let V:=R^4+planeMap Ndom*T^4
  obtain ⟨vn,tc,uc⟩:=A.quartic_split_degree Tn

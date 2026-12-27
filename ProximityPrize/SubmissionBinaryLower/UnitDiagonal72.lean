@@ -24,8 +24,6 @@ variable (a:Graph47 D U P S r t u g ix loss)
 variable {M:Finset L}
 namespace Ledger
 variable {C:Finset I} (b:Ledger U D P S r t u g ix C) (w:Ground M U D P S r t u g)
-/- The scalar application has at least 2001 units of loss. This permits
-   moving the high cut down to 1477900 while keeping the same high budget. -/
 include w
 omit w in
 theorem diagUnit72 (j:K) (hj:j∈U) (lim:good D P S t j C≤1477900) :
@@ -46,7 +44,7 @@ variable {s:ℤ} (ct:ChartNative47 D) (ok:rate D r t u ix loss s C.card)
 variable (fm:∀j∈U,1479061≤ good D P S t j C+loss)
 include a ct ok fm in
 theorem side72 (wide:2001≤loss) (j:K) (hj:j∈U) (k:K) (hk:k∈U) (ne:j≠k) :
-  gram (b.sites M) b.row j k ≤ s*10000000000-7000000*(bad D:ℤ) ∧
+  gram (b.sites M) b.row j k ≤ s*10000000000-7000000*(bad D:ℤ)∧
   (s≤516 → 1477900< good D P S t j C → 1477900< good D P S t k C →
    gram (b.sites M) b.row j k ≤ -1000000000000):=by
  have jp:=b.fee_bound a w ct ok fm j hj
@@ -58,13 +56,11 @@ theorem side72 (wide:2001≤loss) (j:K) (hj:j∈U) (k:K) (hk:k∈U) (ne:j≠k) :
  unfold width at pair
  rw[gs]
  omega
-/- The graph and its two pieces use the ledger of gunjoh001, PR844.
-  Keep both diagonal bounds on the lower piece. -/
-def unitQuote72 (D:KerD45Data) (span:ℕ) (s:ℤ) (B:ℕ):Prop :=
- ∃ (N:ℕ),(targets D).card≤N ∧
- ∃ (l m e:ℤ) (h k p:ℝ),m≤765000∧s≤516∧2*l+(bad D:ℤ)≤872794 ∧
-  (H D:ℤ)+4*((D.n0:ℤ)+D.n1)+span+s≤ m+2*1479061+1048575 ∧
-  s*10000≤e+7*(bad D:ℤ) ∧
+def unitQuote72 (D:KerD45Data) (span:ℕ) (s:ℤ) (B:ℕ):Prop:=
+ ∃ (N:ℕ),(targets D).card≤N∧
+ ∃ (l m e:ℤ) (h k p:ℝ),m≤765000∧s≤516∧2*l+(bad D:ℤ)≤872794∧
+  (H D:ℤ)+4*((D.n0:ℤ)+D.n1)+span+s≤ m+2*1479061+1048575∧
+  s*10000≤e+7*(bad D:ℤ)∧
   Sphere51.level B l ((e:ℝ)/10000) m h k p N
 include a b w
 theorem massUnit72 (wide:2001≤loss) (ct:ChartNative47 D) (s:ℤ) (B:ℕ)
@@ -90,7 +86,7 @@ theorem massUnit72 (wide:2001≤loss) (ct:ChartNative47 D) (s:ℤ) (B:ℕ)
  have hi:W.card≤7651:=by
   apply Quintic47.high W (b.sites M) b.row
   ·intro i hi
-   exact le_trans (up i (Finset.mem_filter.mp hi).1) (by clear * - ml; omega)
+   exact le_trans (up i (Finset.mem_filter.mp hi).1) (by clear * - ml;omega)
   intro i hi j hj ne
   obtain ⟨im,ip⟩:=Finset.mem_filter.mp hi
   obtain ⟨jm,jp⟩:=Finset.mem_filter.mp hj
@@ -102,10 +98,10 @@ theorem massUnit72 (wide:2001≤loss) (ct:ChartNative47 D) (s:ℤ) (B:ℕ)
    rw[show (e:ℝ)*1000000/10000000000=(e:ℝ)/10000 by ring]
    simpa only [mul_div_cancel_right₀ _ (by norm_num:(10000000000:ℝ)≠0)] using lv
   ·intro i hi
-   exact le_trans (by clear * - dl; omega) (b.diagUnit72 i (Finset.mem_filter.mp hi).1 (Finset.mem_filter.mp hi).2)
+   exact le_trans (by clear * - dl;omega) (b.diagUnit72 i (Finset.mem_filter.mp hi).1 (Finset.mem_filter.mp hi).2)
   ·exact fun i hi=>up i (Finset.mem_filter.mp hi).1
   intro i hi j hj ne
-  exact le_trans (edge i (Finset.mem_filter.mp hi).1 j (Finset.mem_filter.mp hj).1 ne).1 (by clear * - el; omega)
+  exact le_trans (edge i (Finset.mem_filter.mp hi).1 j (Finset.mem_filter.mp hj).1 ne).1 (by clear * - el;omega)
  omega
 end Ledger
 end

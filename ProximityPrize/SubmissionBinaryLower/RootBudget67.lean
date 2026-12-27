@@ -2,8 +2,6 @@ import ProximityPrize.SubmissionBinaryLower.PackOfFourthVAB47
 set_option linter.all false
 set_option Elab.async false
 section ProofsRootBudget67
-set_option linter.all false
-set_option Elab.async false
 section UnitQSquare60
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47.Family47
 open Polynomial B6401Params
@@ -43,7 +41,6 @@ theorem cut60 {H l G e B m d:K[X]} (sq:Squarefree H) (hl:H*l=Ndom)
 end Span47
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47.Family47
 end UnitQSquare60
-
 section UnitRootBudget67
 namespace ProximityPrize.SubmissionBinaryLower.RootBudget67
 open Polynomial
@@ -58,16 +55,14 @@ private theorem ord_pow (x:F) {p:F[X]} (hp:p≠0) (n:ℕ) :
  | zero => simp
  | succ n ih =>
    rw[pow_succ,rootMultiplicity_mul (mul_ne_zero (pow_ne_zero n hp) hp),ih,Nat.succ_mul]
-
 private theorem ord_mul (x:F) {p q:F[X]} (hp:p≠0) (hq:q≠0) :
     rootMultiplicity x (p*q)=rootMultiplicity x p+rootMultiplicity x q:=
  rootMultiplicity_mul (mul_ne_zero hp hq)
-
 private theorem row_products {T H D u v a b W:F[X]}
  (wu:W=H*u^2+T^2*v)
  (loc:T^2∣a*v+b*u)
  (line:T^2∣D*H^3*u) :
- T^2∣D*H^2*W ∧ T^4∣D^2*H^6*a*W:=by
+ T^2∣D*H^2*W∧T^4∣D^2*H^6*a*W:=by
  have cut:T^2∣D*H^3*a*v:=by
   have hh:=dvd_mul_of_dvd_right loc (D*H^3)
   have hv:=dvd_mul_of_dvd_left line b
@@ -87,15 +82,11 @@ private theorem row_products {T H D u v a b W:F[X]}
   ·have h:=dvd_mul_of_dvd_left (mul_dvd_mul (dvd_refl (T^2)) cut) (D*H^3)
    rw[←pow_add] at h
    convert h using 1 <;> ring
-
-/- Equality of the two orders at a simple root of H forces the v term
-   to have a nonzero leading coefficient. The local equation then pays
-   twice the order of m from a. -/
 private theorem simple_row (x:F) {T H u v a b W:F[X]} (tn:T≠0) (hn:H≠0) (wn:W≠0)
  (an:a≠0) (wu:W=H*u^2+T^2*v) (loc:T^2∣a*v+b*u)
  (h:rootMultiplicity x H=1) (n:ℕ)
  (ht:rootMultiplicity x T=2*n) (hw:rootMultiplicity x W≤4*n) :
- 2*n≤rootMultiplicity x a ∨ rootMultiplicity x W<4*n:=by
+ 2*n≤rootMultiplicity x a∨rootMultiplicity x W<4*n:=by
  by_cases low:rootMultiplicity x W<4*n
  ·exact Or.inr low
  left
@@ -137,7 +128,6 @@ private theorem simple_row (x:F) {T H u v a b W:F[X]} (tn:T≠0) (hn:H≠0) (wn:
   intro h1
   exact vx (by simpa only[pow_one] using (le_rootMultiplicity_iff vz).mp h1)
  omega
-
 private theorem local_count (x:F) {T H D u v a b W M y0 G l e N B:F[X]}
  (tn:T≠0) (hn:H≠0) (dn:D≠0) (an:a≠0) (wn:W≠0)
  (mn:M≠0) (yn:y0≠0) (gn:G≠0) (ln:l≠0)
@@ -184,7 +174,6 @@ private theorem local_count (x:F) {T H D u v a b W M y0 G l e N B:F[X]}
    omega
   omega
  omega
-
 private theorem mapped_count (x:F) {T H D u v a b W M y0 G l e N B:F[X]}
  (tn:T≠0) (hn:H≠0) (dn:D≠0) (an:a≠0) (wn:W≠0)
  (mn:M≠0) (yn:y0≠0) (gn:G≠0) (ln:l≠0) (bn:B≠0)
@@ -215,7 +204,6 @@ private theorem mapped_count (x:F) {T H D u v a b W M y0 G l e N B:F[X]}
     (pow_ne_zero 6 mn)) (pow_ne_zero 2 bn),ord_mul x (pow_ne_zero 2 dn) (pow_ne_zero 6 mn),
     ord_pow x dn,ord_pow x mn,ord_pow x bn,ord_pow x yn]
  exact h0
-
 theorem degree {T H D u v a b W M y0 G l e N:F[X]}
  (tn:T≠0) (hn:H≠0) (dn:D≠0) (an:a≠0)
  (mn:M≠0) (yn:y0≠0) (gn:G≠0) (ln:l≠0)
@@ -268,10 +256,7 @@ end
 end ProximityPrize.SubmissionBinaryLower.RootBudget67
 end UnitRootBudget67
 end ProofsRootBudget67
-
 section ProofsGroupOfFourthShiftRatio47
-set_option linter.all false
-set_option Elab.async false
 section UnitGroupOfFourthVDeg47
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
@@ -429,7 +414,7 @@ theorem costL {c:ℕ} (cc:∀ i j,(a.M i j).natDegree ≤ c) :
  by_cases n:l.L=0
  ·exact Or.inr (by rw[n,natDegree_zero])
  obtain ⟨i,ni,hi⟩:=a.dd.live
- have u:(a.O i).natDegree≤ ht a.p+c :=
+ have u:(a.O i).natDegree≤ ht a.p+c:=
   (det_deg _ _).trans (Nat.add_le_add_left (le_ht (cc i)) _)
  rw[l.rel,natDegree_mul (mul_ne_zero f.hn ni) n,natDegree_mul f.hn ni,hi] at u
  left;omega
@@ -612,7 +597,7 @@ private theorem paid_entry (e:∀i j,b.err i j=f.H^3*a.p j*(a.p i)^2*w)
   m+2≤v4 ι₀ x w:=by
  obtain ⟨i,pn,pu⟩:=a.alive x
  obtain ⟨v,hv⟩:=b.entry e i i
- have d:At4 ι₀ x a.Δ 3 :=
+ have d:At4 ι₀ x a.Δ 3:=
   ((gg.pow 3).mul (a40 ι₀ x a.χ)).weaken (by norm_num)
  have pay:At4 ι₀ x (a.p i*(a.p i)^2*w) (m+2):=by
   rw[hv]
@@ -640,7 +625,7 @@ theorem shared70 (e:∀i j,b.err i j=f.H^3*a.p j*(a.p i)^2*w)
   ·exact (((hh.mul ev).mul (a40 ι₀ x (a.p i))).mul (a40 ι₀ x (l.err^2))).weaken (by omega)
  obtain ⟨i,pn,pu⟩:=a.alive x
  obtain ⟨v,hv⟩:=b.entry e i i
- have d:At4 ι₀ x a.Δ 3 :=
+ have d:At4 ι₀ x a.Δ 3:=
   ((gg.pow 3).mul (a40 ι₀ x a.χ)).weaken (by norm_num)
  have pay:At4 ι₀ x (a.p i*(a.p i)^2*w) 6:=by
   rw[hv]
@@ -702,7 +687,7 @@ theorem odd (e:∀i j,b.err i j=f.H^3*a.p j*(a.p i)^2*w)
  by_cases hh:0< rootMultiplicity x (f.H.map ι₀)
  ·exact le_trans (by decide:2≤3) (b.shared e wn x (by omega) hh)
  have g:At4 ι₀ x a.g 1:=by intro nz;unfold v4 mult;omega
- have d:At4 ι₀ x a.Δ 3 :=
+ have d:At4 ι₀ x a.Δ 3:=
   ((g.pow 3).mul (a40 ι₀ x a.χ)).weaken (by norm_num)
  have hv:v4 ι₀ x f.H=0:=by unfold v4 mult;omega
  have z (i:Bool):At4 ι₀ x (b.zz i) 1:=by
@@ -784,7 +769,7 @@ theorem L_third (κ:F[X]) (x:F) (R:F[X])
    derivative_square,zd] at zero
   unfold L
   linear_combination zero
- have div:z^2∣z*R :=
+ have div:z^2∣z*R:=
   ⟨-L κ (z*R),by rw[mul_neg];exact eq_neg_of_add_eq_zero_left eq⟩
  rw[pow_two,mul_dvd_mul_iff_left zn] at div
  exact div
@@ -840,7 +825,7 @@ theorem atL (κ P:K[X]) {d:ℤ} (h:At4 i x P d):At4 i x (L κ P) (d-2):=by
  ·exact ((a40 i x κ).mul h.deriv).weaken (by omega)
 theorem delta4 {κ E y:K[X]} (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative)
   (n:L κ E≠0) {k:ℤ} (h:At4 i x (Ndom^3*E+y^4) k) :
-  k-2≤4*v4 i x Ndom+v4 i x (L κ E) ∧
+  k-2≤4*v4 i x Ndom+v4 i x (L κ E)∧
   (0≤ k → k%4=0 → k≤4*v4 i x Ndom+v4 i x (L κ E)):=by
  let R:=Ndom^3*E+y^4
  have eq:Ndom^4*L κ E=Ndom*L κ R+Ndom.derivative*R.derivative:=by
@@ -890,15 +875,10 @@ private theorem delta_arith (h l g e w c n b:ℤ)
   simp
  have:=strong mod
  omega
-/-- On a common high root the projected column has order at least two,
-so its square together with the two common factors gives order six.
-This leaves five additional units in both rank-three budgets. -/
 def Marked67 (H g e:K[X]) (A:Finset F):Prop:=
- ∀ y∈A,0<v4 i y H ∧ 0<v4 i y g ∧ 0<v4 i y e
-
+ ∀ y∈A,0<v4 i y H∧0<v4 i y g∧0<v4 i y e
 def Secondary71 (H g e:K[X]) (B:Finset F):Prop:=
- ∀ y∈B,0<v4 i y H ∧ 0<v4 i y g ∧ v4 i y e=0
-
+ ∀ y∈B,0<v4 i y H∧0<v4 i y g∧v4 i y e=0
 theorem count67 (A S:Finset F) (sub:A⊆S):
  (∑ y∈S,if y∈A then (1:ℤ) else 0)=(A.card:ℤ):=by
  rw[←Finset.sum_filter,show S.filter (·∈A)=A from by
@@ -906,7 +886,6 @@ theorem count67 (A S:Finset F) (sub:A⊆S):
     simp only[Finset.mem_filter]
     exact ⟨And.right,fun h=>⟨sub h,h⟩⟩]
  simp
-
 theorem count70 (A S:Finset F) (sub:A⊆S):
  (∑ y∈S,if y∈A then (5:ℤ) else 0)=5*(A.card:ℤ):=by
  rw[←Finset.sum_filter,show S.filter (·∈A)=A from by
@@ -914,7 +893,6 @@ theorem count70 (A S:Finset F) (sub:A⊆S):
     simp only[Finset.mem_filter]
     exact ⟨And.right,fun h=>⟨sub h,h⟩⟩]
  simp [mul_comm]
-
 theorem delta_value {H l g e w c y κ:K[X]} {A:Finset F} (marks:Marked67 i H g e A) (hl:H*l=Ndom)
   (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative)
   (dv:g^6*e^3*l^4*c^3*H^3∣Ndom^3*((g*c)^2*e^3*l*w)+y^4)
@@ -1145,7 +1123,7 @@ variable {a} (l:a.Link)
 theorem tangent (nz:(a.p false*a.p true).derivative≠0):Nonempty (a.Tangent l):=by
  obtain ⟨s,hs⟩:=(derivative_eq_zero_iff_sq _).mp (derivative_twice_zero (a.p false*a.p true))
  have sn:s≠0:=by intro z;rw[hs,z,zero_pow (by decide:(2:ℕ)≠0)] at nz;exact nz rfl
- have sqd (i:Bool):∃n:K[X],(a.g*a.p i*l.L).derivative=n^2 :=
+ have sqd (i:Bool):∃n:K[X],(a.g*a.p i*l.L).derivative=n^2:=
   (derivative_eq_zero_iff_sq _).mp (derivative_twice_zero _)
  choose n hn using sqd
  exact ⟨s,n,sn,hs,hn⟩
@@ -1160,7 +1138,7 @@ theorem sd:b.s.natDegree≤ht a.p:=by
  have:=at_le a.p false
  have:=at_le a.p true
  omega
-theorem td:b.T.natDegree≤a.g.natDegree+ht a.p :=
+theorem td:b.T.natDegree≤a.g.natDegree+ht a.p:=
  natDegree_mul_le.trans (Nat.add_le_add_left b.sd _)
 theorem ns (i:Bool) :
   2*(b.n i).natDegree≤a.g.natDegree+ht a.p+l.L.natDegree:=by
@@ -1279,24 +1257,20 @@ theorem contracted {W:Vec} (e:∀i j,b.A i j=f.H^3*a.p j*W i)
  linear_combination -(a.p true)^2*h-(a.p false)^2*k-f.H^3*a.p j*hu+a.e*a.p j*nd
 private theorem three_lt {x y z:K[X]} {n:ℕ}
   (a:x.natDegree< n) (b:y.natDegree< n) (c:z.natDegree< n) :
-  (x+y+z).natDegree< n :=
+  (x+y+z).natDegree< n:=
  (natDegree_add_le _ _).trans_lt (max_lt ((natDegree_add_le _ _).trans_lt (max_lt a b)) c)
 private theorem mult4 (x y z w:K[X]) :
-  (x*y*z*w).natDegree≤ x.natDegree+y.natDegree+z.natDegree+w.natDegree :=
+  (x*y*z*w).natDegree≤ x.natDegree+y.natDegree+z.natDegree+w.natDegree:=
  natDegree_mul_le.trans (Nat.add_le_add_right
   (natDegree_mul_le.trans (Nat.add_le_add_right natDegree_mul_le _)) _)
 set_option maxHeartbeats 2600000
 local notation "L₀" => AlgebraicClosure K
 local notation "ι₀" => algebraMap K L₀
-/-- Discard the few labels for which the primitive linear column
-vanishes at a root of the common middle factor. A triple outside the
-two residual factors then forces the leading factor to vanish too.
-This buys two orders in each terminal polynomial. -/
 private theorem support70 (hard:f.Hard) (hq:q=1∨q=2) (hs:100000000≤S.card)
    (bn:∀ z∈S,f.b z≠0) (P:K[X])
-   (tiny:∀ x:L₀, v4 ι₀ x f.H=1 → 2≤v4 ι₀ x a.g → 1≤v4 ι₀ x a.e → 2≤v4 ι₀ x P):
-   2*(a.e.natDegree+ht a.p+1773152)≤2*(f.H.natDegree+ht a.d)+P.natDegree ∧
-   2420*a.g.natDegree≤784080000+1210*P.natDegree ∧
+   (tiny:∀ x:L₀,v4 ι₀ x f.H=1 → 2≤v4 ι₀ x a.g → 1≤v4 ι₀ x a.e → 2≤v4 ι₀ x P):
+   2*(a.e.natDegree+ht a.p+1773152)≤2*(f.H.natDegree+ht a.d)+P.natDegree∧
+   2420*a.g.natDegree≤784080000+1210*P.natDegree∧
    ht a.p+1773152≤f.H.natDegree:=by
  obtain ⟨_,_,r,costs⟩:=hard
  have card:=a.t.card
@@ -1305,8 +1279,8 @@ private theorem support70 (hard:f.Hard) (hq:q=1∨q=2) (hs:100000000≤S.card)
  have hu:=f.hu
  have js:4≤J.card:=by omega
  have paired (z:K) (hz':z∈J):
-    2*(a.e.natDegree+(atx a.p (zc47 q z)).natDegree+1773152)≤2*(f.H.natDegree+ht a.d)+P.natDegree ∧
-    2420*(a.g.natDegree+(atx a.d ((zc47 q z)^2)).natDegree)≤784080000+1210*P.natDegree+2420*ht a.d ∧
+    2*(a.e.natDegree+(atx a.p (zc47 q z)).natDegree+1773152)≤2*(f.H.natDegree+ht a.d)+P.natDegree∧
+    2420*(a.g.natDegree+(atx a.d ((zc47 q z)^2)).natDegree)≤784080000+1210*P.natDegree+2420*ht a.d∧
     (atx a.p (zc47 q z)).natDegree+1773152≤f.H.natDegree:=by
   have hz:=sub hz'
   have mem:=a.t.sub hz
@@ -1328,7 +1302,7 @@ private theorem support70 (hard:f.Hard) (hq:q=1∨q=2) (hs:100000000≤S.card)
    intro j hj
    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,le_trans (by decide:2≤3) (Finset.mem_filter.mp hj).2⟩
   have point (x:L₀) (_hx:x∈J):
-     2*v4 ι₀ x F≤2*v4 ι₀ x u+2*v4 ι₀ x R+v4 ι₀ x P ∧
+     2*v4 ι₀ x F≤2*v4 ι₀ x u+2*v4 ι₀ x R+v4 ι₀ x P∧
      v4 ι₀ x F≤v4 ι₀ x u+v4 ι₀ x a.e:=by
    have pv:=vnn ι₀ x P
    have rv:=vnn ι₀ x R
@@ -1345,7 +1319,6 @@ private theorem support70 (hard:f.Hard) (hq:q=1∨q=2) (hs:100000000≤S.card)
    obtain ⟨_,_,b1,a1⟩:=Frame.shiftCore52 (S:=s) ι₀ x be j hj' (Finset.mem_filter.mp hj).2
    have bx:D.gj 1=f.H*(u*a.g*R):=by rw[←fb,hb]
    rw[bx,vmul ι₀ x f.hn bz,vmul ι₀ x (mul_ne_zero un a.gn) rn,vmul ι₀ x un a.gn] at b1
-   -- The choice of label prevents any loss in the primitive linear column.
    have gh:=(vroot ι₀ x f.hn).mp hpos
    have pu:((atx a.p (zc47 q z)).map ι₀).eval x≠0:=by
     intro h
@@ -1388,11 +1361,11 @@ private theorem support70 (hard:f.Hard) (hq:q=1∨q=2) (hs:100000000≤S.card)
  refine ⟨?_,?_,?_⟩
  ·obtain ⟨z,hz,px⟩:=ht_point a.p hq js false
   change ht a.p≤(atx a.p (zc47 q z)).natDegree at px
-  have px2:= (paired z hz).1
+  have px2:=(paired z hz).1
   exact le_trans (Nat.mul_le_mul_left 2 (Nat.add_le_add_right (Nat.add_le_add_left px _) _)) px2
  ·obtain ⟨z,hz,dx⟩:=ht_point a.d hq js true
   change ht a.d≤(atx a.d ((zc47 q z)^2)).natDegree at dx
-  have dx2:= (paired z hz).2.1
+  have dx2:=(paired z hz).2.1
   have dx3:=Nat.mul_le_mul_left 2420 (Nat.add_le_add_left dx a.g.natDegree)
   exact Nat.le_of_add_le_add_right (by rw[←Nat.mul_add];exact dx3.trans dx2)
  ·obtain ⟨z,hz,px⟩:=ht_point a.p hq js false
@@ -1471,7 +1444,7 @@ private theorem orderW67 {W:Vec} (e:∀i j,b.A i j=f.H^3*a.p j*W i)
  norm_num at vt
  omega
 theorem low_cross (j:Bool) (fg:a.g.natDegree+ht a.d+1715530≤f.H.natDegree) (fence:a.e.natDegree+ht a.p+1732976≤f.H.natDegree)
-  {m:ℕ} (charge:2*(a.e.natDegree+ht a.p+1773152)≤2*(f.H.natDegree+ht a.d)+m ∧ 2420*a.g.natDegree≤784080000+1210*m ∧ ht a.p+1773152≤f.H.natDegree) :
+  {m:ℕ} (charge:2*(a.e.natDegree+ht a.p+1773152)≤2*(f.H.natDegree+ht a.d)+m∧2420*a.g.natDegree≤784080000+1210*m∧ht a.p+1773152≤f.H.natDegree) :
   (b.T^2*det (V47.sq a.p) (col a.M j)+a.e*a.p j*b.s^2*l.L^2+
    f.H*a.g*det (V47.sq a.p) a.d*(b.n j)^2).natDegree <
    3*f.H.natDegree+ht a.p+m:=by
@@ -1498,8 +1471,6 @@ theorem low_cross (j:Bool) (fg:a.g.natDegree+ht a.d+1715530≤f.H.natDegree) (fe
   apply (mult4 _ _ _ _).trans_lt
   rw[natDegree_pow]
   omega
--- At a parameter attaining the height of d, the same denominator
--- estimate controls the entire middle column, including the omitted sites.
 private theorem weight69 (hard:f.Hard) (hq:q=1∨q=2) (hs:100000000≤ S.card) (bn:∀z∈S,f.b z≠0):
   3*(a.g.natDegree+ht a.d)+2*(2097152-f.H.natDegree)≤1094522:=by
  obtain ⟨_,_,_,costs⟩:=hard
@@ -1526,7 +1497,7 @@ private theorem weight69 (hard:f.Hard) (hq:q=1∨q=2) (hs:100000000≤ S.card) (
  omega
 theorem low_A (i j:Bool) (fg:a.g.natDegree+ht a.d+1715530≤f.H.natDegree) (fence:a.e.natDegree+ht a.p+1732976≤f.H.natDegree)
   (middle:3*(a.g.natDegree+ht a.d)+2*(2097152-f.H.natDegree)≤1094522)
-  {m:ℕ} (charge:2*(a.e.natDegree+ht a.p+1773152)≤2*(f.H.natDegree+ht a.d)+m ∧ 2420*a.g.natDegree≤784080000+1210*m ∧ ht a.p+1773152≤f.H.natDegree) :
+  {m:ℕ} (charge:2*(a.e.natDegree+ht a.p+1773152)≤2*(f.H.natDegree+ht a.d)+m∧2420*a.g.natDegree≤784080000+1210*m∧ht a.p+1773152≤f.H.natDegree) :
   (b.A i j).natDegree<3*f.H.natDegree+3*ht a.p+m:=by
  have h:=f.hd
  have hu:=f.hu
@@ -1605,7 +1576,6 @@ end
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 end UnitGroupOfFourthVDeg47
-
 section UnitGroupOfFourthShiftRatio47
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
@@ -1627,8 +1597,6 @@ section
 set_option maxHeartbeats 4200000
 local notation "L₀" => AlgebraicClosure K
 local notation "ι₀" => algebraMap K L₀
-/-- At a triple site, either both core coefficients vanish or the site
-uses up a root of the residual factor of a or of the linear factor of b. -/
 private theorem markCount67 {D:KerD45Data} (s:KerD45Syzygy D)
     {H u g e r p:K[X]} (en:e≠0) (gn:g≠0) (pn:p≠0) (rn:r≠0)
     (hl:H*u=Ndom) (hh:H=loc (nativeHighSites D))
@@ -1650,7 +1618,7 @@ private theorem markCount67 {D:KerD45Data} (s:KerD45Syzygy D)
   intro j hj
   exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,le_trans (by decide:2≤3) (Finset.mem_filter.mp hj).2⟩
  have point (x:L₀) (hx:x∈T):
-    v4 ι₀ x F≤(if x∈A then (1:ℤ) else 0)+v4 ι₀ x p ∧
+    v4 ι₀ x F≤(if x∈A then (1:ℤ) else 0)+v4 ι₀ x p∧
     2*v4 ι₀ x F≤2*(if x∈A then (1:ℤ) else 0)+(if x∈B then 1 else 0)+v4 ι₀ x p:=by
   have pv:=vnn ι₀ x p
   by_cases hit:0<v4 ι₀ x F
@@ -1695,19 +1663,18 @@ private theorem markCount67 {D:KerD45Data} (s:KerD45Syzygy D)
  have pd:=vSum ι₀ p T
  have fd:F.natDegree=D.n3:=Frame.triple_degree49
  omega
-
 theorem coincident73 (c l t v h den u k paid loose:ℕ)
  (order:8*c+10*l≤2097154+2*den+4*v)
  (degree:den≤h+t) (debt:2*v≤2*paid+loose+h)
  (lower:u+h≤c+l) (upper:u≤k):
- u≤min k (c+l) ∧ 4*min k (c+l)+4*u+2*l<2097156+2*t+5*paid+3*loose:=by
+ u≤min k (c+l)∧4*min k (c+l)+4*u+2*l<2097156+2*t+5*paid+3*loose:=by
  have first:u≤min k (c+l):=by omega
  have second:min k (c+l)≤c+l:=min_le_right _ _
  exact ⟨first,by linarith only[second,lower,order,degree,debt,Nat.zero_le paid,Nat.zero_le loose]⟩
 theorem band_values47 (k j den mid e g p d c l h r x w a t paid loose:ℕ)
   (pick:(4*k+l≤1048577+den∨16*k+l≤3361799+7*den)∧4*k+l≤1094522+den∧k+l≤381622)
-  (dues:1210*max (g+d) (e+p+l)+278*l≤315050000+210*k+1210*paid ∧
-    j≤k ∧ max (g+d) (e+p+l)≤j ∧ 4*j+4*max (g+d) (e+p+l)+2*l<2097156+2*t+5*paid+3*loose)
+  (dues:1210*max (g+d) (e+p+l)+278*l≤315050000+210*k+1210*paid∧
+    j≤k∧max (g+d) (e+p+l)≤j∧4*j+4*max (g+d) (e+p+l)+2*l<2097156+2*t+5*paid+3*loose)
   (hl:h+l=2097152) (ad:e+p+l≤ k) (bd:g+d≤ k) (cd:c+l≤4194300+j)
   (ps:den+p+l≤ k) (wide:den+e+p+l≤ k+t) (wide2:den+g+d≤ k+t)
   (ub:t≤ e) (md:mid+e+p+l≤ k+g+d) (rd:r+h+d≤ c+p∨r=0)
@@ -1729,7 +1696,7 @@ theorem band_values47 (k j den mid e g p d c l h r x w a t paid loose:ℕ)
   clear * - ua ub' uj ar ww xd cd hl;omega
  have mx:max (2*g+x+c) (h+d+a)+d+l≤u+2*j+2*p+4194300:=by
   clear * - ua uj ar xd cd hl;omega
- have last:2*e+5*l+4*p+6*j+4*u<4194312+3*d+5*paid ∧
+ have last:2*e+5*l+4*p+6*j+4*u<4194312+3*d+5*paid∧
      e+3*l+4*j+3*u+p<2097156+4*d+2*t+5*paid+3*loose:=by
   constructor
   ·linarith only[pick.2.1,ub',uc,ud,uq,ub,jk,Nat.zero_le p,Nat.zero_le d,Nat.zero_le l]
@@ -1854,11 +1821,11 @@ variable {k den mid:ℕ} (p:f.Bands k den mid)
 local notation "L₀" => AlgebraicClosure K
 local notation "ι₀" => algebraMap K L₀
 theorem dues69 (flat:∀i,(a.p i).derivative=0) (hq:q=1∨q=2) (hard:f.Hard) (bn:∀z∈S,f.b z≠0) (hs:100000000≤S.card):
-   ∃ A B:Finset L₀,Rank3.Marked67 ι₀ f.H a.g a.e A ∧ Rank3.Secondary71 ι₀ f.H a.g a.e B ∧
+   ∃ A B:Finset L₀,Rank3.Marked67 ι₀ f.H a.g a.e A∧Rank3.Secondary71 ι₀ f.H a.g a.e B∧
     1210*max (a.g.natDegree+ht a.d) (a.e.natDegree+ht a.p+p.r.l.natDegree)+278*p.r.l.natDegree≤
-       315050000+210*k+1210*A.card ∧
-    ∃ j:ℕ,(∀i m,(a.M i m).natDegree≤4194300+j-p.r.l.natDegree) ∧ j≤k ∧
-     max (a.g.natDegree+ht a.d) (a.e.natDegree+ht a.p+p.r.l.natDegree)≤j ∧
+       315050000+210*k+1210*A.card∧
+    ∃ j:ℕ,(∀i m,(a.M i m).natDegree≤4194300+j-p.r.l.natDegree)∧j≤k∧
+     max (a.g.natDegree+ht a.d) (a.e.natDegree+ht a.p+p.r.l.natDegree)≤j∧
      4*j+4*max (a.g.natDegree+ht a.d) (a.e.natDegree+ht a.p+p.r.l.natDegree)+2*p.r.l.natDegree<2097156+2*(denominator a.e).natDegree+5*A.card+3*B.card:=by
  obtain ⟨_,_,_,costs⟩:=hard
  have card:=a.t.card
@@ -1955,14 +1922,13 @@ theorem dues69 (flat:∀i,(a.p i).derivative=0) (hq:q=1∨q=2) (hard:f.Hard) (bn
  ·exact r₁
  ·exact r₂
  ·exact r₃
-
 theorem price_end (hq:q=1∨q=2) (hs:100000000≤ S.card)
   (bn: ∀z∈S,f.b z≠0) (pick:(4*k+p.r.l.natDegree≤1048577+den∨16*k+p.r.l.natDegree≤3361799+7*den)∧
     4*k+p.r.l.natDegree≤1094522+den∧k+p.r.l.natDegree≤381622)
   (paid loose:ℕ) (dues:1210*max (a.g.natDegree+ht a.d) (a.e.natDegree+ht a.p+p.r.l.natDegree)+278*p.r.l.natDegree≤
-       315050000+210*k+1210*paid ∧
-    ∃ j:ℕ,(∀i m,(a.M i m).natDegree≤4194300+j-p.r.l.natDegree) ∧ j≤k ∧
-     max (a.g.natDegree+ht a.d) (a.e.natDegree+ht a.p+p.r.l.natDegree)≤j ∧
+       315050000+210*k+1210*paid∧
+    ∃ j:ℕ,(∀i m,(a.M i m).natDegree≤4194300+j-p.r.l.natDegree)∧j≤k∧
+     max (a.g.natDegree+ht a.d) (a.e.natDegree+ht a.p+p.r.l.natDegree)≤j∧
      4*j+4*max (a.g.natDegree+ht a.d) (a.e.natDegree+ht a.p+p.r.l.natDegree)+2*p.r.l.natDegree<2097156+2*(denominator a.e).natDegree+5*paid+3*loose)
   (flat: ∀ i,(a.p i).derivative=0)
   {w:K[X]} (e: ∀i j,b.err i j=f.H^3*a.p j*(a.p i)^2*w) (wn:w≠0)
@@ -1970,7 +1936,7 @@ theorem price_end (hq:q=1∨q=2) (hs:100000000≤ S.card)
   (κ:K[X]) (kd:κ.natDegree≤0) (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative):
   (L κ ((a.g*a.χ)^2*a.e^3*p.r.l*w)≠0 →
    (L κ ((a.g*a.χ)^2*a.e^3*p.r.l*w)).natDegree+w.natDegree <
-    6*a.g.natDegree+a.e.natDegree+a.χ.natDegree+5*paid) ∧
+    6*a.g.natDegree+a.e.natDegree+a.χ.natDegree+5*paid)∧
   a.e.natDegree+p.r.l.natDegree+w.natDegree<2*(denominator a.e).natDegree+5*paid+3*loose:=by
  obtain ⟨price,j,hc,jk,uj,owed⟩:=dues
  obtain ⟨ad,ps,wide,md⟩:=a.pp_cost p flat hq hs

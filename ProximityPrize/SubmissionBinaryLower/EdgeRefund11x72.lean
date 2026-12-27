@@ -13,7 +13,6 @@ local notation "Lo" => linear η low7
 local notation "xx" => (Polynomial.X:F[X])
 private theorem highD : (Hi).natDegree=4096:=
  linear_degree η high7 12 (by decide) (by decide +kernel)
-
 private theorem gap : (Hi-xx^4096).natDegree≤2048:=by
  have le:(Hi-xx^4096).natDegree≤4096:=
   (natDegree_sub_le _ _).trans (max_le (highD η).le (by rw[natDegree_X_pow]))
@@ -33,7 +32,6 @@ private theorem gap : (Hi-xx^4096).natDegree≤2048:=by
   omega
  have b:4096≤2^j:=Nat.pow_le_pow_right (by decide:0<2) (show 12≤j by omega)
  omega
-
 private theorem residual (n:ℕ):
  ((Hi)^(n+1)-xx^(4096*(n+1))).natDegree≤4096*n+2048:=by
  induction n with
@@ -42,7 +40,7 @@ private theorem residual (n:ℕ):
   let u:=Hi
   rw[show (Hi)^(n+1+1)-xx^(4096*(n+1+1))=
         ((Hi)^(n+1)-xx^(4096*(n+1)))*Hi+xx^(4096*(n+1))*(Hi-xx^4096) by
-          rw[pow_succ (Hi) (n+1),Nat.mul_succ 4096 (n+1),pow_add]; ring]
+          rw[pow_succ (Hi) (n+1),Nat.mul_succ 4096 (n+1),pow_add];ring]
   apply (natDegree_add_le _ _).trans
   refine max_le (natDegree_mul_le.trans ?_) (natDegree_mul_le.trans ?_)
   ·rw[highD η];omega
@@ -76,7 +74,7 @@ private theorem edgeD (f:Frame S 512 4096 Hi Lo p) (n:ℕ) (a:F)
   omega
 private theorem highPack {c:ℕ} (f:Frame S 512 4096 Hi Lo p)
  (cc:max S.e.natDegree p.natDegree≤c):
- Packed S 1 0 c 1 ∧ Packed S 1 0 c Hi:=by
+ Packed S 1 0 c 1∧Packed S 1 0 c Hi:=by
  let h:=Hi
  have e0:Packed S 1 0 c (1:F[X]):=by
   refine ⟨here S.e,(here_deg S.e).trans ((le_max_left _ _).trans cc),?_⟩

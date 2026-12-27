@@ -5,7 +5,6 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfFourthShiftRatio47
 import ProximityPrize.SubmissionBinaryLower.CompanionQb71
 import ProximityPrize.SubmissionBinaryLower.CompanionPb71
 import ProximityPrize.SubmissionBinaryLower.CompanionNr64
-
 import ProximityPrize.SubmissionBinaryLower.CompanionNrRoot69
 import ProximityPrize.SubmissionBinaryLower.CompanionPbTriple72
 import ProximityPrize.SubmissionBinaryLower.CompanionNrRoot70
@@ -16,11 +15,8 @@ import ProximityPrize.SubmissionBinaryLower.CompanionNrRoot72
 import ProximityPrize.SubmissionBinaryLower.CompanionEb68
 import ProximityPrize.SubmissionBinaryLower.CompanionEightQ64
 import ProximityPrize.SubmissionBinaryLower.CompanionHaX69
-
-
 import ProximityPrize.SubmissionBinaryLower.CompanionPb66
 import ProximityPrize.SubmissionBinaryLower.CompanionEa65
-
 import ProximityPrize.SubmissionBinaryLower.IntSum67
 import ProximityPrize.SubmissionBinaryLower.CpBoost62
 import ProximityPrize.SubmissionBinaryLower.CompanionNrFlatSec72
@@ -28,26 +24,20 @@ import ProximityPrize.SubmissionBinaryLower.CompanionNrFlatEven72
 import ProximityPrize.SubmissionBinaryLower.CompanionNqFlatSec72
 import ProximityPrize.SubmissionBinaryLower.CompanionNqFlatEven72
 import ProximityPrize.SubmissionBinaryLower.CompanionPb72
-
 import ProximityPrize.SubmissionBinaryLower.CompanionQaFlat72
 import ProximityPrize.SubmissionBinaryLower.CompanionLg72
 import ProximityPrize.SubmissionBinaryLower.CompanionFourU72
 import ProximityPrize.SubmissionBinaryLower.CompanionHaX72
 import ProximityPrize.SubmissionBinaryLower.CompanionHaXBase72
 import ProximityPrize.SubmissionBinaryLower.CompanionNs72
-
 import ProximityPrize.SubmissionBinaryLower.CompanionNrFourthRoot72
 import ProximityPrize.SubmissionBinaryLower.CompanionNqFourthRoot72
 import ProximityPrize.SubmissionBinaryLower.CompanionNqEighthRoot72
 import ProximityPrize.SubmissionBinaryLower.CompanionCharge70
 import ProximityPrize.SubmissionBinaryLower.CompanionFourU71
-
 import ProximityPrize.SubmissionBinaryLower.CompanionHaU71
 import ProximityPrize.SubmissionBinaryLower.CompanionHaXAlt71
-
-
 import ProximityPrize.SubmissionBinaryLower.CompanionQa71
-
 import ProximityPrize.SubmissionBinaryLower.CompanionNqEighthFlat71
 import ProximityPrize.SubmissionBinaryLower.CompanionNqCross71
 import ProximityPrize.SubmissionBinaryLower.CompanionNrEighthFlat71
@@ -78,15 +68,12 @@ private def Zp:Proof:=0x399018e9030a1099380b0e1188890e839128492a8710c0050d0f81e8
 private def Zq:Proof:=0x7002a97f01943c0c0671205f432d091607002e42e0b0e3c3a007040d24aa06d0f8e38462330002584206b062568703642382207c06d29093ca82f819014496381010b18
 end
 section ProofsCompanionHaX68
-set_option linter.all false
-set_option Elab.async false
 open ProximityPrize.SubmissionBinaryLower.IntSum67
 set_option autoImplicit false
 set_option linter.unusedVariables false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60
 open Companion32
 set_option maxRecDepth 19000
-
 variable {o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w fee:ℤ}
 set_option maxHeartbeats 7000000 in
 theorem r68haX (r:Cell .ha o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w) (pr:Prior .ha k l s a d o i b yy P R H T v)
@@ -166,8 +153,8 @@ theorem r68haX (r:Cell .ha o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H 
  ·clear * - hh;omega
  ·clear * - r5;omega
  ·clear * - r5;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - r9;omega
  ·clear * - r10 r8;omega
  ·clear * - r11;omega
@@ -208,11 +195,11 @@ theorem r68haX (r:Cell .ha o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H 
  ·clear * - na nb nc nd ne nf;omega
  ·clear * - na nb nc nd ne nf nh;omega
  ·clear * - na nb nc nd ne nf;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - na nb nc nd ne nf;omega
  ·clear * - na nb nc nd ne nf;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - na nb nc nd ne nf;omega
  ·clear * - eu ex ey ez je na nb nc nd ne nf op we;omega
  ·clear * - na nb nc nd ne nf;omega
@@ -231,7 +218,7 @@ theorem r68haX (r:Cell .ha o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H 
  ·clear * - r26 r32 r0 r11;omega
  ·clear * - r29 r44 r18 r0;omega
  ·clear * - r0 r7 r6 r5 r13;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - r0;omega
  ·clear * - r3 r0;omega
  ·clear * - r3 r0;omega
@@ -242,10 +229,7 @@ theorem r68haX (r:Cell .ha o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H 
  ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂ a₃;omega
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60
 end ProofsCompanionHaX68
-
 section ProofsCompanionCharge71
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60
 open scoped Classical BigOperators
 open Companion32
@@ -265,24 +249,21 @@ def grade71 (c:Tag) (flag active flat pure fine even alt deeper top:Bool) (tier:
  | .nr => if alt then (if flat then (if pure then (if fine then (if even then (if deeper then (if top then 14293454964*k-2250752174*l-17382068852*s+4456381378*a+8691034426*d-1992819472*o-4456381378*z+50321516179*i-7066027454*b+640372456*yy+4065023026*P-148966949*R+320186228*v else (match tier with | .two => 1*k-1*l+1*a+2*d-1*o-1*z+4*i+3*sec | .four => 1*k-1*l+1*a+2*d-1*o-1*z+4*i+3*sec | .eight => 1089*k-265*l-1086*s+269*a+618*d-155*o-269*z+3789*i-431*b+166*yy+137*P-71*R+3*H+83*v+68*sec | .full => 3*k-4*s+3*a+3*d-3*z+14*i+3*P+2*T+1*Pay )) else 597*k-107*l-607*s+159*a+307*d-85*o-159*z+2076*i-290*b+38*yy+99*P-1*R+45*T+19*v+20*Pay) else 1*k-1*l+1*a+5*d-1*z+10*i-3*b+4*yy+1*P-1*R+3*H+2*T+2*v+6*sec) else 0) else 16*k-2*l-17*s+6*a+10*d+1*o-6*z+60*i-9*b+6*yy+7*P-1*R+16*H+6*T+3*v+3*Pay) else 6*k-1*s+5*a+3*d+1*o-4*z+32*i-10*b+2*yy+4*P-1*R+8*H+10*T+1*v+5*Pay) else if flat then (if pure then (if fine then 67*k-11*l-77*s+18*a+38*d-8*o-18*z+234*i-54*b+10*yy+12*P-1*R+58*H+5*v else 17*k-4*l-13*s+4*a+8*d+1*o-4*z+80*i-25*b+6*yy+4*P-2*R+32*H+6*T+3*v+3*Pay) else 3*k-5*s+3*a+2*d+2*o-3*z+12*i-2*b+6*yy+3*P-1*R+2*H+2*T+3*v+1*Pay) else 3*k-2*s+a-z+10*i+2*T+Pay
  | .nq => if alt then (if flat then (if pure then (if fine then (if even then 34*k-10*l-36*s+12*a+12*d-12*z+115*i-12*b+12*P-9*R+10*w else 5*k-6*l-6*s+6*a+13*d-1*o-5*z+24*i-2*b+4*yy+7*P-4*R+11*H+5*w+23*sec) else (if even then 98*k-35*l-113*s+45*a+56*d+25*o-45*z+392*i+106*P-59*R+42*H+28*T+60*w+9*Pay else 15*k-8*l-11*s+1*a+13*d-1*o-1*z+66*i-21*b+11*P-6*R+38*H+2*T+7*w+1*Pay)) else 4*k-5*s+4*a+6*d-4*z+18*i+7*b+6*P+1*R+8*H+3*T+1*Pay) else 0) else if flat then (if pure then (if fine then (if even then (if deeper then 14*k-5*l-19*s+7*a+6*d+3*o-7*z+49*i+12*P-8*R+6*H+8*w else 104*k-25*l-89*s+25*a+49*d-19*o-25*z+351*i-32*b+11*P-4*R+8*T+6*w+4*Pay) else 67*k-24*l-72*s+25*a+6*d+13*o-25*z+231*i-38*b+32*P-32*R+154*H+34*w) else (if even then 13*k-5*l-10*s+1*a+8*d-1*o-1*z+48*i-7*b+5*P-2*R+28*H+1*T+4*w else 91*k-28*l-88*s+12*a+60*d-12*o-12*z+325*i-7*b+36*P-13*R+4*T+16*w+2*Pay)) else 4*k+4*d+24*i-8*b+4*P+2*R+8*H+6*T+Pay) else 0
  | _ => 0
-
 theorem charge71 {c:Tag} {flag active flat pure fine even alt deeper top:Bool} {tier:SecTier73} {Pay sec:ℤ} (r:Cell c o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w)
     (p:Prior c k l s a d o i b yy P R H T v)
     (det0:BonusSite64 c flag active (k+4*H) o l a g yy R T v w fee)
     (local66:e=1→i=0→a=1→∀ j:ℤ,h=4*j→2*j<m→m≤1)
-    (common:c.zero=false→d+2*min g g₁≤P) (root:rootSite67 c flat R T Pay ∧ ((c=.nq∨c=.nr)→deepSite69 flat pure fine R T Pay))
+    (common:c.zero=false→d+2*min g g₁≤P) (root:rootSite67 c flat R T Pay∧((c=.nq∨c=.nr)→deepSite69 flat pure fine R T Pay))
     (hard72:e=1→i=0→∀ j:ℤ,o=2*j→m≤a∨2*m≤h)
     (exc0:0≤exc) (exc1:e=1→i=0→H=0→0<a→1≤exc)
-    (more:(g₁=0∨zd=0) ∧ (if even then (g₁-zd)%2=0 ∧ g₁%2=0 else g₁-(g₁-zd)%2≤sec ∧ g₁-g₁%2≤sec))
-    (layer73:fine=true→if deeper then (R-T)%32=0 ∧ (if top then (R-T)%64=0 else R-T-(R-T)%64≤Pay) else R-T-(R-T)%32≤Pay)
+    (more:(g₁=0∨zd=0)∧(if even then (g₁-zd)%2=0∧g₁%2=0 else g₁-(g₁-zd)%2≤sec∧g₁-g₁%2≤sec))
+    (layer73:fine=true→if deeper then (R-T)%32=0∧(if top then (R-T)%64=0 else R-T-(R-T)%64≤Pay) else R-T-(R-T)%32≤Pay)
     (more73:even=true→secSite73 tier g₁ zd sec):
-    0 ≤ grade71 c flag active flat pure fine even alt deeper top tier k l s a d o (a%2) i b yy P R H T v w fee Pay exc sec := by
+    0 ≤ grade71 c flag active flat pure fine even alt deeper top tier k l s a d o (a%2) i b yy P R H T v w fee Pay exc sec:=by
   have pole0:e=1→i=0→a=1→h=0→m≤1:=by
    intro en iz an hn
    by_contra! hm
    exact (not_le.mpr hm) (local66 en iz an 0 (by clear * - hn;omega) (by omega))
-
-
   cases c with
   | nq =>
     have site:=root.2 (Or.inl rfl)
@@ -371,13 +352,12 @@ theorem charge71 {c:Tag} {flag active flat pure fine even alt deeper top:Bool} {
     cases flag
     ·cases alt
      ·exact r73haX r p det0
-     ·simp only[grade71,Bool.false_eq_true,ite_false,ite_true];linarith only [r71haXAlt r p det0, r72haX r p det0]
+     ·simp only[grade71,Bool.false_eq_true,ite_false,ite_true];linarith only [r71haXAlt r p det0,r72haX r p det0]
     ·cases alt
      ·exact r71haU r p det0
      ·exact r73haU r p det0
   | lg => exact r72lg r p
   | _ => exact le_refl (0:ℤ)
-
 theorem grade71_total {F:Type} (c:Tag) (flag active flat pure fine even alt deeper top:Bool) (tier:SecTier73) (set:Finset F) (k l s a d o z i b yy P R H T v w fee Pay exc sec:F→ℤ):
     (∑ x∈set,grade71 c flag active flat pure fine even alt deeper top tier (k x) (l x) (s x) (a x) (d x) (o x) (z x) (i x) (b x) (yy x) (P x) (R x) (H x) (T x) (v x) (w x) (fee x) (Pay x) (exc x) (sec x))=
     grade71 c flag active flat pure fine even alt deeper top tier (∑ x∈set,k x) (∑ x∈set,l x) (∑ x∈set,s x) (∑ x∈set,a x) (∑ x∈set,d x) (∑ x∈set,o x) (∑ x∈set,z x)
@@ -413,7 +393,6 @@ theorem grade71_total {F:Type} (c:Tag) (flag active flat pure fine even alt deep
         all_goals cases even <;> cases deeper
     all_goals cases alt
   all_goals simp only[grade71,Bool.false_eq_true,ite_false,ite_true,Finset.sum_const_zero,Finset.sum_add_distrib,Finset.sum_sub_distrib,←Finset.mul_sum]
-
 theorem grade71_raise (c:Tag) (flag active flat pure fine even alt deeper top:Bool) (tier:SecTier73) (k l s a d o z i b yy P R H T v w fee Pay exc sec j V₀ W₀ F₀ E₀ X₀ S₀:ℤ)
     (r:0≤grade71 c flag active flat pure fine even alt deeper top tier k l s a d o z i b yy P R H T v w fee Pay exc sec) (ij:i≤j) (vv:v≤V₀) (ww:w≤W₀) (ff:fee≤F₀) (ef:Pay≤E₀) (ex:exc≤X₀) (se:sec≤S₀):
     0≤grade71 c flag active flat pure fine even alt deeper top tier k l s a d o z j b yy P R H T V₀ W₀ F₀ E₀ X₀ S₀:=by
@@ -447,13 +426,9 @@ theorem grade71_raise (c:Tag) (flag active flat pure fine even alt deeper top:Bo
         all_goals cases even <;> cases deeper
     all_goals cases alt
   all_goals simp only[grade71,Bool.false_eq_true,ite_false,ite_true] at *<;>omega
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60
 end ProofsCompanionCharge71
-
 section ProofsCompanionHaXPlus67
-set_option linter.all false
-set_option Elab.async false
 open ProximityPrize.SubmissionBinaryLower.IntSum67
 set_option autoImplicit false
 set_option linter.unusedVariables false
@@ -632,8 +607,8 @@ theorem r67bhaX (r:Cell .ha o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H
  ·clear * - r35;omega
  ·clear * - r5;omega
  ·clear * - r5;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - r9;omega
  ·clear * - r10 r8;omega
  ·clear * - r11;omega
@@ -677,23 +652,23 @@ theorem r67bhaX (r:Cell .ha o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H
  ·clear * - na nb nc nd ne nf;omega
  ·clear * - na nb nc nd ne nf nh;omega
  ·clear * - na nb nc nd ne nf;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - na nb nc nd ne nf;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - eu ex ey ez je na nb nc nd ne nf op we;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - ex ey je na nb nc nd ne nf op we;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - na nb nc nd ne nf;omega
  ·clear * - na nb nc nd ne nf;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - eu ex ey ez je na nb nc nd ne nf op we;omega
  ·clear * - ex ey je na nb nc nd ne nf op we;omega
  ·clear * - na nb nc nd ne nf;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - ex ey je na nb nc nd ne nf op we;omega
  ·clear * - ex ey je na nb nc nd ne nf op we;omega
  ·clear * - ex ey je na nb nc nd ne nf op we;omega
@@ -703,7 +678,7 @@ theorem r67bhaX (r:Cell .ha o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H
  ·clear * - score62;omega
  ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂ a₃;omega
  ·clear * - r0 r7 r6 r5 r13;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - r0;omega
  ·clear * - r3 r0;omega
  ·clear * - r3 r0;omega

@@ -20,7 +20,7 @@ variable {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]} {R T:E}
 variable {A:NativeAlphaData s p q R T}
 variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
 local notation "jK" => algebraMap K L
-private lemma planeN5oct {a:K[X]} (ha:a≠0) : planeMap a≠0 :=
+private lemma planeN5oct {a:K[X]} (ha:a≠0) : planeMap a≠0:=
  (_root_.map_ne_zero_iff planeMap (IsFractionRing.injective K[X] E)).mpr ha
 private lemma ratioOct72 {F:Type*} [Field F] [CharP F 2] {u v a b c:F}
  (an:a≠0) (bn:b≠0) (h:u*b^128=a^4*v+c^128) :
@@ -28,13 +28,12 @@ private lemma ratioOct72 {F:Type*} [Field F] [CharP F 2] {u v a b c:F}
  have nb:=pow_ne_zero 128 bn
  rw[div_pow,div_eq_div_iff nb (pow_ne_zero 4 an),add_mul,div_mul_cancel₀ _ nb,h,
     add_assoc,CharTwo.add_self_eq_zero,add_zero,mul_comm]
-
 theorem shortSplitOct72 (J e:K[X]) (en:e≠0) (gPow:A.secondG B=J^(2^5)) (dPow:B.den=e^(2^5)) :
  let Y₀:=ext (A.terminalY B)
  let G:=ext (planeMap J)/ext (planeMap e)
- (∃ P T:EL,P≠0 ∧ (∀x,0≤ord x P) ∧ spatialDegree P<64 ∧
-     Y₀/rationalDerivative Y₀=P+(T^8)^8) ∧
- (∃ L₀:EL, G+L₀^8≠0 → 128*spatialDegree (G+L₀^8) ≤ max 1023 (spatialDegree Y₀)) := by
+ (∃ P T:EL,P≠0∧(∀x,0≤ord x P)∧spatialDegree P<64∧
+     Y₀/rationalDerivative Y₀=P+(T^8)^8)∧
+ (∃ L₀:EL,G+L₀^8≠0 → 128*spatialDegree (G+L₀^8) ≤ max 1023 (spatialDegree Y₀)):=by
  intro Y₀ G
  let j₀:=ext (planeMap J)
  let e₀:=ext (planeMap e)

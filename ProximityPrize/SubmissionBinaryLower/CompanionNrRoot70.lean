@@ -4,8 +4,6 @@ import ProximityPrize.SubmissionBinaryLower.CpBoost62
 set_option linter.all false
 set_option Elab.async false
 section ProofsCompanionRoot73
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407ExteriorNative
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
@@ -23,9 +21,6 @@ local notation "ext" => (extend jK)
 local notation "∂" => rationalDerivative
 local notation "deg" => spatialDegree
 attribute [local irreducible] Ndom
-
-/-- At even orders a derivative cannot drop the order. Summing over the
-algebraic closure forces the derivative to vanish. -/
 private theorem root67a73 (u:G) (un:u≠0) (e:∀x:L,ord x u%2=0) :
     ∃ h:G,u=h^2:=by
  apply (rational_derivative_eq_zero_iff_square u).mp
@@ -48,7 +43,6 @@ private theorem root67a73 (u:G) (un:u≠0) (e:∀x:L,ord x u%2=0) :
   omega
  rw[sum_ord_eq_intDegree _ _ Finset.subset_union_left Finset.subset_union_right] at nonneg
  exact (not_lt.mpr nonneg) neg
-
 private theorem rootFourthCap68a73 {R T ν h:G} {b:ℤ}
   (tn:T≠0) (eq:R/T=h^4)
   (td:4*deg T≤b-2097152)
@@ -80,7 +74,6 @@ private theorem rootFourthCap68a73 {R T ν h:G} {b:ℤ}
  rw[spatialDegree_pow vn] at cap
  rw[spatialDegree_pow dn]
  omega
-
 private theorem rootCap67a73 {R T ν h:G} {b:ℤ}
   (tn:T≠0) (eq:R/T=h^2)
   (td:4*deg T≤b-2097152)
@@ -112,7 +105,6 @@ private theorem rootCap67a73 {R T ν h:G} {b:ℤ}
  rw[spatialDegree_pow vn] at cap
  rw[spatialDegree_pow dn]
  omega
-
 private theorem muldeg69 (u v:K[X]):(u*v).natDegree≤u.natDegree+v.natDegree:=natDegree_mul_le
 private theorem adddeg69 (u v:K[X]):(u+v).natDegree≤max u.natDegree v.natDegree:=natDegree_add_le _ _
 private theorem nuSplit69 {D:KerD45Data} {s:KerD45Syzygy D}
@@ -176,8 +168,6 @@ private theorem rootEighthCap69 {R T ν h:G} {b:ℤ}
  rw[spatialDegree_pow vn] at cap
  rw[spatialDegree_pow dn]
  omega
-
-
 private theorem nuSplit73 {D:KerD45Data} {s:KerD45Syzygy D}
   {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
   : ∃ h:G,deg (ext (planeMap A.nu)+h^32)<32:=by
@@ -239,8 +229,6 @@ private theorem rootSixteenCap73 {R T ν h:G} {b:ℤ}
  rw[spatialDegree_pow vn] at cap
  rw[spatialDegree_pow dn]
  omega
-
-
 private theorem nuSplit74 {D:KerD45Data} {s:KerD45Syzygy D}
   {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
   : ∃ h:G,deg (ext (planeMap A.nu)+h^64)<64:=by
@@ -302,19 +290,17 @@ private theorem rootThirtyTwoCap73 {R T ν h:G} {b:ℤ}
  rw[spatialDegree_pow vn] at cap
  rw[spatialDegree_pow dn]
  omega
-
-
 theorem rootWitness73 {D:KerD45Data} {s:KerD45Syzygy D}
   {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
   {r:K[X]} {c:Tag} {v w:G} (j:Pass A r c v w)
   (Rn:R≠0) (Tn:T≠0)
   (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4):
-  ∃ (flat pure fine deeper top:Bool) (cost:G),cost≠0 ∧
-    4*deg cost≤NativeAlphaData.bound4 D s-2097152-4*deg T ∧
-    (∀ x:L,rootSite67 c flat (ord x (ext R)) (ord x (ext T)) (ord x cost) ∧
-      ((c=.nq∨c=.nr)→deepSite69 flat pure fine (ord x (ext R)) (ord x (ext T)) (ord x cost))) ∧
-    (fine=true → ∀ x:L, if deeper then (ord x (ext R)-ord x (ext T))%32=0 ∧
+  ∃ (flat pure fine deeper top:Bool) (cost:G),cost≠0∧
+    4*deg cost≤NativeAlphaData.bound4 D s-2097152-4*deg T∧
+    (∀ x:L,rootSite67 c flat (ord x (ext R)) (ord x (ext T)) (ord x cost)∧
+      ((c=.nq∨c=.nr)→deepSite69 flat pure fine (ord x (ext R)) (ord x (ext T)) (ord x cost)))∧
+    (fine=true → ∀ x:L,if deeper then (ord x (ext R)-ord x (ext T))%32=0∧
       (if top then (ord x (ext R)-ord x (ext T))%64=0
        else ord x (ext R)-ord x (ext T)-(ord x (ext R)-ord x (ext T))%64≤ord x cost)
       else ord x (ext R)-ord x (ext T)-(ord x (ext R)-ord x (ext T))%32≤ord x cost):=by
@@ -341,7 +327,7 @@ theorem rootWitness73 {D:KerD45Data} {s:KerD45Syzygy D}
   rw[←ord_div x rn tn,eq,ord_pow x hn];rfl
  have tl:4*deg (ext T)≤NativeAlphaData.bound4 D s-2097152:=by
   rwa [spatialDegree_extend jK _ Tn]
- have rl:ext R+ext (planeMap A.nu)*ext T=0 ∨
+ have rl:ext R+ext (planeMap A.nu)*ext T=0∨
    4*deg (ext R+ext (planeMap A.nu)*ext T)≤NativeAlphaData.bound4 D s-2097152:=by
   rw[←map_mul,←map_add]
   by_cases z:R+planeMap A.nu*T=0
@@ -349,7 +335,6 @@ theorem rootWitness73 {D:KerD45Data} {s:KerD45Syzygy D}
   right
   rw[spatialDegree_extend jK _ z]
   exact rd.resolve_left z
-
  by_cases dh:∂ h=0
  case neg =>
   have cap:=rootCap67a73 tn eq tl rl (nu_split39 A) dh
@@ -388,7 +373,7 @@ theorem rootWitness73 {D:KerD45Data} {s:KerD45Syzygy D}
   have eq16:ext R/ext T=z^16:=by rw[eq8,sq16,←pow_mul]
   have even16 (x:L):ord x (ext R)-ord x (ext T)=16*ord x z:=by
    rw[←ord_div x rn tn,eq16,ord_pow x zn];rfl
-  have site16 (cost:G) (x:L):rootSite67 c true (ord x (ext R)) (ord x (ext T)) (ord x cost) ∧
+  have site16 (cost:G) (x:L):rootSite67 c true (ord x (ext R)) (ord x (ext T)) (ord x cost)∧
       ((c=.nq∨c=.nr)→deepSite69 true true true (ord x (ext R)) (ord x (ext T)) (ord x cost)):=by
    have h4:(ord x (ext R)-ord x (ext T))%4=0:=by rw[even16];omega
    refine ⟨fun _=>h4,fun _=>?_⟩
@@ -429,13 +414,9 @@ theorem rootWitness73 {D:KerD45Data} {s:KerD45Syzygy D}
  refine ⟨fun _=>h4,fun _=>?_⟩
  simp only[deepSite69,nqSite68,ite_true,Bool.false_eq_true,ite_false,even8,ord_pow x dy,true_implies]
  omega
-
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60
 end ProofsCompanionRoot73
-
 section ProofsCompanionPb71
-set_option linter.all false
-set_option Elab.async false
 set_option autoImplicit false
 set_option linter.unusedVariables false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60
@@ -502,7 +483,6 @@ private theorem tree71pb {k l s a d o z i b yy R H T v g e m π₀ xr yr uu zz r
  ·rcases p with p|p
   ·rcases a2 with a2|a2;rcases plusaug37 with plusaug37|plusaug37;linarith only[L,N,V,a2,a6,bad62,c4,f0,h8,j,p,plusaug29,plusaug37,w,y];rcases pluspbc8 with pluspbc8|pluspbc8;rcases d6 with d6|d6;linarith only[B,L,M,Q,V,a2,a6,b9,bad62,d6,e4,f0,f1,f4,h6,h8,j,plusaug29,plusaug37,pluspbc8];rcases a0 with a0|a0;linarith only[L,V,a0,a2,a6,bad62,c4,d6,f0,f1,h8,j,plusaug29,pluspbc8,y];linarith only[L,N,V,a0,a2,a6,b0,bad62,c4,f0,h8,j,p,plusaug29,x,y];rcases plusintz with plusintz|plusintz;rcases plusaug30 with plusaug30|plusaug30;linarith only[L,N,a2,a6,bad62,c4,c7,f0,j,old62,p,plusaug30,plusintz,pluspbc8,w];linarith only[L,N,a2,bad62,c4,c7,f0,j,old62,p,plusaug29,plusaug30,plusintz,pluspbc8,w];rcases pluspbc49 with pluspbc49|pluspbc49;rcases d6 with d6|d6;linarith only[B,L,M,Q,V,a2,b9,bad62,d6,f0,f1,f4,h6,j,p,plusaug29,plusaug37,plusintz,pluspbc49,pluspbc8];rcases plusparA2 with plusparA2|plusparA2|plusparA2;linarith only[L,a2,a6,bad62,c4,d6,f0,f1,h6,h8,j,plusaug29,plusparA2,pluspbc49,pluspbc8,y];linarith only[I,L,V,rowX63,a2,a6,b7,bad62,c4,d6,f0,f1,h8,j,plusaug29,plusaug37,plusparA2,pluspbc8,y];linarith only[plusintz,plusparA2];linarith only[I,rowX63,b7,h4,plusaug26,plusaug37,plusintz,pluspbc49];rcases plusintz with plusintz|plusintz;rcases plusaug30 with plusaug30|plusaug30;linarith only[V,a2,a6,a9,b0,bad62,c4,f0,h,old62,plusaug30,plusintz,w,x];linarith only[V,a2,a9,b0,bad62,c4,f0,h,old62,plusaug29,plusaug30,plusintz,w,x];rcases d6 with d6|d6;rcases plusaug37 with plusaug37|plusaug37;linarith only[B,M,N,Q,a2,a6,a9,bad62,d6,f0,h,h6,h8,j,p,plusaug29,plusaug37,w,y];rcases G with G|G;linarith only[B,G,I,M,Q,rowX63,a2,a9,b7,b9,bad62,c7,d6,e4,f0,f1,f4,h6,j,plusaug29,plusaug37,plusintz];linarith only[B,G,M,Q,a2,a9,b3,b9,bad62,d6,e4,f0,f1,h,h6,h8,old62,plusaug29,w];rcases plusaug37 with plusaug37|plusaug37;linarith only[a2,a6,a9,bad62,c4,c7,f0,h,h8,plusaug29,plusaug37,w,y];linarith only[I,rowX63,a2,a9,b7,bad62,c4,c7,d6,f0,f1,h,h4,h6,old62,plusaug29,plusaug37,plusintz,x]
   ·rcases a2 with a2|a2;rcases pluspbc8 with pluspbc8|pluspbc8;rcases d6 with d6|d6;linarith only[B,L,M,Q,V,a2,a6,bad62,d6,e4,f0,f1,f4,h6,h8,j,plusaug29,pluspbc8,w];linarith only[B,L,M,Q,V,a2,a6,bad62,d6,e4,f0,f1,f4,h6,h8,j,p,plusaug29,pluspbc8];rcases G with G|G;rcases plusaug43 with plusaug43|plusaug43;linarith only[B,L,M,N,Q,a2,a6,bad62,e4,f0,f4,h4,h8,j,p,plusaug29,plusaug43,pluspbc8,w];rcases plusintz with plusintz|plusintz;linarith only[B,L,M,a2,a6,b3,b9,bad62,f0,f4,h6,j,p,plusaug29,plusintz,pluspbc8,w];rcases plusaug37 with plusaug37|plusaug37;rcases pluspbc49 with pluspbc49|pluspbc49;rcases plusparA2 with plusparA2|plusparA2|plusparA2;linarith only[B,M,Q,V,a6,bad62,f0,h6,j,p,plusaug29,plusaug37,plusintz,plusparA2,pluspbc49,w,y];rcases pluspbc12 with pluspbc12|pluspbc12|pluspbc12;linarith only[B,L,M,Q,a2,a6,b3,b9,bad62,e4,f0,f4,h8,j,p,pluspbc12,pluspbc49,u,w];linarith only[B,L,M,Q,V,a2,a6,b9,bad62,f0,f4,h,h8,j,p,plusaug29,pluspbc12,w,x];rcases plusaug87 with plusaug87|plusaug87;linarith only[B,G,L,M,Q,V,a2,e4,p,plusaug87,plusintz,plusparA2,pluspbc12,u];rcases plusaug90 with plusaug90|plusaug90;linarith only[B,M,Q,V,a6,bad62,f0,h6,h8,j,p,plusaug29,plusaug87,plusaug90,pluspbc49,w,y];linarith only[B,L,M,V,a6,b3,b9,bad62,e4,f0,f4,h,h8,j,p,plusaug90,pluspbc12,w,x];linarith only[plusintz,plusparA2];rcases plusaug87 with plusaug87|plusaug87;linarith only[B,G,L,M,Q,a2,e4,h4,h6,p,plusaug87,plusintz,pluspbc49,u];linarith only[B,G,M,Q,b3,b9,bad62,e4,f0,f4,h6,j,p,plusaug87,plusintz,pluspbc49,u,w];linarith only[B,G,L,M,Q,a2,b9,bad62,f0,f1,f4,h4,h6,j,p,plusaug29,plusaug37,plusaug43,plusintz,pluspbc8];linarith only[B,G,L,M,a2,b3,b9,bad62,e4,f0,h4,h6,h8,j,old62,p,plusaug29,pluspbc8,w];rcases d6 with d6|d6;rcases plusintz with plusintz|plusintz;linarith only[B,M,Q,a2,a6,a9,bad62,c4,d6,e4,f0,f1,f4,h,old62,plusaug29,plusintz,w];rcases plusaug37 with plusaug37|plusaug37;linarith only[B,M,Q,a2,a6,a9,bad62,c7,f0,h,h6,h8,j,p,plusaug29,plusaug37,w,y];rcases G with G|G;linarith only[B,G,I,M,Q,rowX63,a2,a9,b7,b9,bad62,c7,d6,e4,f0,f1,f4,h6,j,plusaug29,plusaug37,plusintz];linarith only[B,G,M,Q,a2,a9,b3,b9,bad62,d6,e4,f0,f1,h,h6,h8,old62,plusaug29,w];rcases plusintz with plusintz|plusintz;linarith only[B,M,Q,a2,a6,a9,bad62,c4,d6,e4,f0,f1,f4,h,old62,p,plusaug29,plusintz,w];rcases plusaug37 with plusaug37|plusaug37;linarith only[B,M,Q,a2,a6,a9,bad62,c7,f0,h,h6,h8,j,p,plusaug29,plusaug37,w,y];linarith only[B,I,M,rowX63,a2,a9,b3,b7,bad62,c7,d6,f0,f1,h,h4,h6,old62,p,plusaug29,plusaug37,plusintz,x]
-
 variable {o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w fee:ℤ}
 set_option maxHeartbeats 7000000 in
 theorem r71pb (r:Cell .pb o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w) (pr:Prior .pb k l s a d o i b yy P R H T v):
@@ -570,7 +550,7 @@ theorem r71pb (r:Cell .pb o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  ·clear * - r0;omega
  ·clear * - r34;omega
  ·clear * - r5;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - r9;omega
  ·clear * - r10 r8;omega
  ·clear * - r11;omega
@@ -594,11 +574,11 @@ theorem r71pb (r:Cell .pb o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  ·clear * - ex ey je op we;omega
  ·clear * - previous;omega
  ·clear * - pb;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - ex ey je op we;omega
  ·clear * - eu na;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - old62;omega
  ·clear * - r0;omega
  ·clear * - r3 r0;omega
@@ -606,12 +586,12 @@ theorem r71pb (r:Cell .pb o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H y
  ·clear * - r11;omega
  ·clear * - r32 r30 r18 na;omega
  ·clear * - r32;omega
- ·clear * - ;omega
- ·clear * - ;omega
+ ·clear * -;omega
+ ·clear * -;omega
  ·clear * - r40;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·clear * - r18 r15 eu na;omega
- ·clear * - ;omega
+ ·clear * -;omega
  ·exact Or.inr (r64pb r pr)
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60
 end ProofsCompanionPb71

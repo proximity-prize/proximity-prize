@@ -9,7 +9,7 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 variable {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
 theorem choose60 (f:Model u₀ u₁ q):
-  ∃ S ⊆ eligible46 f,S.card=min 241132 (eligible46 f).card ∧
+  ∃ S ⊆ eligible46 f,S.card=min 241132 (eligible46 f).card∧
    min 241132 (tightOnes54 f).card≤(S ∩ tightOnes54 f).card:=by
  have h:tightOnes54 f⊆eligible46 f:=by
   intro i hi
@@ -60,7 +60,7 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 variable {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
 theorem chooseSmall67 (f:Model u₀ u₁ q):
-  ∃ S ⊆ eligible46 f,S.card=min 78000 (eligible46 f).card ∧
+  ∃ S ⊆ eligible46 f,S.card=min 78000 (eligible46 f).card∧
    min 78000 (tightOnes54 f).card≤(S ∩ tightOnes54 f).card:=by
  have h:tightOnes54 f⊆eligible46 f:=by
   intro i hi
@@ -116,11 +116,11 @@ set_option maxRecDepth 6500
 set_option maxHeartbeats 1950000
 private theorem sourcePrefix2071:
   affineMoments 1048575 2504 5170 2505 =
-   ![3138765,5239645040,0,5494158177995480,10319402597820010310,0,0,0]:=
+   ![3138765,5239645040,0,5494158177995480,0x8f35e1fcf94e0f46,0,0,0]:=
  earlyVectorReceipt _ _ _ _ (by decide) (by decide) (by decide) _ (by decide +kernel)
 private theorem sourcePrefix4913:
   affineMoments 1048575 2504 5170 5171 =
-   ![9815762,30862621694,0,32361762565032202,117570699880179583694,0,0,0]:=by
+   ![9815762,30862621694,0,0x72f8da01fe890a,0x65f9f089ff02a4ace,0,0,0]:=by
  apply extendPairReceipt 1048575 2504 5170 2505 1333 0 2504 0 2505 0 0 (by decide) _ _ sourcePrefix2071
  ·intro j hj
   constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
@@ -129,7 +129,7 @@ private theorem sourcePrefix4913:
  ·decide +kernel
 private theorem sourcePrefix6983:
   affineMoments 1048575 2504 5170 7675 =
-   ![12950770,49688868070,2618255016,52102488625372630,237262131118310795280,17631877506171198826,16815089452760,3278711020040]:=by
+   ![12950770,49688868070,2618255016,0xb91aeff66dddd6,0xcdcac6b2ef711a810,0xf4b1032c9688dd6a,0xf4b116f06d8,3278711020040]:=by
  apply extendPairReceipt 1048575 2504 5170 5171 1252 1 2503 2 2503 2 (-2) (by decide) _ _ sourcePrefix4913
  ·intro j hj
   constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
@@ -138,15 +138,15 @@ private theorem sourcePrefix6983:
  ·decide +kernel
 theorem source_moments:
   affineMoments 1048575 2504 5170 7675 =
-   ![12950770,49688868070,2618255016,52102488625372630,237262131118310795280,17631877506171198826,16815089452760,3278711020040]:=
+   ![12950770,49688868070,2618255016,0xb91aeff66dddd6,0xcdcac6b2ef711a810,0xf4b1032c9688dd6a,0xf4b116f06d8,3278711020040]:=
  sourcePrefix6983
 private theorem cofactorPrefix2070:
   affineMoments 1048575 2503 5166 2504 =
-   ![3136260,5233372520,0,5487580973472740,10302933277695069350,0,0,0]:=
+   ![3136260,5233372520,0,5487580973472740,0x8efb5f3a9190cca6,0,0,0]:=
  earlyVectorReceipt _ _ _ _ (by decide) (by decide) (by decide) _ (by decide +kernel)
 private theorem cofactorPrefix4908:
   affineMoments 1048575 2503 5166 5166 =
-   ![9800577,30787696722,0,32283198134857911,117177306841655581728,0,0,0]:=by
+   ![9800577,30787696722,0,0x72b165cd0ab0b7,0x65a296bbd91d49c20,0,0,0]:=by
  apply extendPairReceipt 1048575 2503 5166 2504 1331 0 2503 0 2504 0 0 (by decide) _ _ cofactorPrefix2070
  ·intro j hj
   constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
@@ -155,12 +155,12 @@ private theorem cofactorPrefix4908:
  ·decide +kernel
 private theorem cofactorPrefix4909:
   affineMoments 1048575 2503 5166 5167 =
-   ![9803080,30800627220,0,32296756728667008,117247350537273376830,0,0,0]:=by
+   ![9803080,30800627220,0,0x72bdbaa8359b80,0x65b22441c4de2803e,0,0,0]:=by
  rw[show 5167=5166+1 by decide,momentsNext,cofactorPrefix4908]
  decide +kernel
 private theorem cofactorPrefix6977:
   affineMoments 1048575 2503 5166 7669 =
-   ![12935584,49598260389,2615117505,52007479701746175,236671351323691901442,17598405907491547890,16783168410837,3273471380007]:=by
+   ![12935584,49598260389,2615117505,0xb8c486f94931ff,0xcd4798c172054e202,0xf43a18eeb92b6af2,0xf43a2ca94d5,3273471380007]:=by
  apply extendPairReceipt 1048575 2503 5166 5167 1251 1 2503 2 2501 2 (-2) (by decide) _ _ cofactorPrefix4909
  ·intro j hj
   constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
@@ -169,12 +169,12 @@ private theorem cofactorPrefix6977:
  ·decide +kernel
 private theorem cofactorPrefix6978:
   affineMoments 1048575 2503 5166 7670 =
-   ![12935585,49598268058,2615120008,52007487743265347,236671412994102431510,17598426035414035406,16783187606344,3273477645016]:=by
+   ![12935585,49598268058,2615120008,0xb8c488d8990a43,0xcd479c42de33e8f16,0xf43a2b3d1ed6ebce,0xf43a3ef7b48,3273477645016]:=by
  rw[show 7670=7669+1 by decide,momentsNext,cofactorPrefix6977]
  decide +kernel
 theorem cofactor_moments:
   affineMoments 1048575 2503 5166 7670 =
-   ![12935585,49598268058,2615120008,52007487743265347,236671412994102431510,17598426035414035406,16783187606344,3273477645016]:=
+   ![12935585,49598268058,2615120008,0xb8c488d8990a43,0xcd479c42de33e8f16,0xf43a2b3d1ed6ebce,0xf43a3ef7b48,3273477645016]:=
  cofactorPrefix6978
 open P64Caps.Weighted B6407IntFarkas
 abbrev base:ℕ:=1618
@@ -333,11 +333,11 @@ def NativeSurplus {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (d:K[X][X]) (m
 private theorem enum {J:Type} [DecidableEq J] (S:Finset J):
   ∃ reg:Fin S.card→J,(∀ r,reg r∈S)∧∀ i∈S,∃ r,reg r=i:=by
  let e:Fin S.card ≃ ↥S:=(Fintype.equivFinOfCardEq (Fintype.card_coe S)).symm
- refine ⟨fun r=> (e r).val,fun r=> (e r).property, ?_⟩
+ refine ⟨fun r=> (e r).val,fun r=> (e r).property,?_⟩
  intro i hi
  exact ⟨e.symm ⟨i,hi⟩,congrArg Subtype.val (e.apply_symm_apply ⟨i,hi⟩)⟩
 private theorem regular_site {u₀ u₁:I→K} {q:ℕ} {marks:Bool} (f:Model u₀ u₁ q)
-  (i:I) (hit:i∈regular f):f.k i=2 ∧
+  (i:I) (hit:i∈regular f):f.k i=2∧
    evalXAt (f.F.coeff 1) (BinaryIRSProfile.domain i)≠0∧primary f i marks=2507∧missed f i marks=889:=by
  have h:=(Finset.mem_filter.mp hit).2
  have hn:i ∉ three f:=fun m=> (by decide:(2:ℕ)≠3)
@@ -362,7 +362,7 @@ private theorem tests_const {R:Type} [Fintype R] (m:R→ℕ) (s J T:ℕ)
  simp only[h,Finset.sum_const,smul_eq_mul,Finset.card_univ]
 private theorem finite_tail {u₀ u₁:I→K} {q H:ℕ} (f:Model u₀ u₁ q)
   (height:mixed q f.F≤ H) (i:I) (hi:i∈shallowOnes f):
-  ∃ L:Fibre K,L≠0∧Bounds L 0 3 H ∧
+  ∃ L:Fibre K,L≠0∧Bounds L 0 3 H∧
    (localized (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) f.fc).coeff 0 =
     (X:Fibre K)^1*L:=by
  have k:=(mem_shallowOnes.mp hi).1
@@ -373,11 +373,11 @@ theorem model_capture {u₀ u₁:I→K} {q:ℕ} {marks:Bool} (f:Model u₀ u₁ 
   (d:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) d)
   (s J T H:ℕ) (hs:1≤ s) (hH:H≤ T) (room:4≤ J+s)
   (height:mixed q f.F≤ H) (wf:wY-1≤ f.WF) (surplus:SurplusAt f d s J T H marks):
-  ∃ (Q:BiPoly (Polynomial K)) (E:Finset K),Q≠0∧Q.natDegree≤ J+4*s ∧
-   E.card≤(regular f).card*H∧(∀ j a,((Q.coeff j).coeff a).natDegree≤ T+s*H) ∧
-   weightedSupportDegree Q wY+2*regularDepth*(regular f).card≤ W f marks+s*(f.WF-(wY-1)) ∧
+  ∃ (Q:BiPoly (Polynomial K)) (E:Finset K),Q≠0∧Q.natDegree≤ J+4*s∧
+   E.card≤(regular f).card*H∧(∀ j a,((Q.coeff j).coeff a).natDegree≤ T+s*H)∧
+   weightedSupportDegree Q wY+2*regularDepth*(regular f).card≤ W f marks+s*(f.WF-(wY-1))∧
    (∀ i,resultantOrder (primary f i marks) (f.k i) s≤ lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) +
-    (if i∈regular f then 2*regularDepth else 0)) ∧
+    (if i∈regular f then 2*regularDepth else 0))∧
    ∀ z ∉ E,∀ (P:K[X]) (fits:Finset I),P.natDegree≤ wY→evalContact (evalZContact f.F z) P=0 →
     (∀ i,i∈fits↔P.eval (BinaryIRSProfile.domain i)=(linePow u₀ u₁ q i).eval z) →
     W f marks<(∑ i,if i∈fits then 2*primary f i marks else 2*missed f i marks) →
@@ -388,7 +388,7 @@ theorem model_capture {u₀ u₁:I→K} {q:ℕ} {marks:Bool} (f:Model u₀ u₁ 
  obtain ⟨e₂,mem₂,onto₂⟩:=enum (markedTwosSmall67 f)
  let e:Site46 (wideMarkedSmall67 f).card (markedTwosSmall67 f).card (tightMarkedSmall67 f).card→I:=Sum.elim e₁ (Sum.elim e₂ e₄)
  have tails (i:Site46 (wideMarkedSmall67 f).card (markedTwosSmall67 f).card (tightMarkedSmall67 f).card):
-   ∃ r:ℕ,r≤5∧∃ L:Fibre K,L≠0∧Bounds L 0 (auxDegree46 i) H ∧
+   ∃ r:ℕ,r≤5∧∃ L:Fibre K,L≠0∧Bounds L 0 (auxDegree46 i) H∧
     (localized (BinaryIRSProfile.domain (e i)) (linePow u₀ u₁ q (e i)) f.fc).coeff 0 =
      (X:Fibre K)^r*L:=by
   cases i with
@@ -651,10 +651,10 @@ def rawMargin (q H h:ℕ) (t n₀ n₁ n₃ E f r₄ tau:ℤ):ℤ:=
  sourcePart q h W tau-cofactorPart q H h W (t+5242874) tau -
   2*affineDebt q H n₀ n₁ n₃ (2097152-n₀-n₁-n₃-E) f r₄
 def AffinePass (q:ℕ) (t n₀ n₁ n₃ E f r₄ tau:ℤ):Prop:=
- (1048575*(5170+2504)+2504*tau≤ affineWeight n₀ n₁ n₃ E f) ∧
- (1048575*(5170+2504-5)+2503*tau≤ affineWeight n₀ n₁ n₃ E f-(t+5242874)) ∧
- 0 < rawMargin q (5*q) 0 t n₀ n₁ n₃ E f r₄ tau ∧
- 0 < rawMargin q (42*q) 0 t n₀ n₁ n₃ E f r₄ tau ∧
+ (1048575*(5170+2504)+2504*tau≤ affineWeight n₀ n₁ n₃ E f)∧
+ (1048575*(5170+2504-5)+2503*tau≤ affineWeight n₀ n₁ n₃ E f-(t+5242874))∧
+ 0 < rawMargin q (5*q) 0 t n₀ n₁ n₃ E f r₄ tau∧
+ 0 < rawMargin q (42*q) 0 t n₀ n₁ n₃ E f r₄ tau∧
  0 < rawMargin q (42*q) (37*q) t n₀ n₁ n₃ E f r₄ tau
 theorem raw_margin_positive (q H h:ℕ) (hq:q=1∨q=2)
   (_lo:5*q≤ H) (hi:H≤42*q) (seed:h+5*q≤ H)
@@ -770,7 +770,7 @@ attribute [local irreducible] rankKerD localMoment in
 private theorem worst_extra45 (q H:ℕ) (hq:q=1∨q=2) (height:H≤42*q):
   let T:=auxSeed q
   primaryCost q T H 1865 2-primaryCost q T H 1618 2 +
-   (679497*((T:ℤ)+1)+5731677237*H) + 180000*((T:ℤ)+1) ≤
+   (679497*((T:ℤ)+1)+5731677237*H)+180000*((T:ℤ)+1) ≤
   primaryCost q T H 1865 1-primaryCost q T H 1618 1 +
    (2038491*((T:ℤ)+1)+5903856491*H):=by
  rcases hq with rfl | rfl <;>
@@ -866,8 +866,8 @@ theorem affinePass_of_common (q:ℕ) (hq:q=1∨q=2)
   AffinePass q t n₀ n₁ n₃ E f r₄ tau:=by
  unfold AffinePass
  refine ⟨?_,?_,?_⟩
- ·unfold affineWeight; omega
- ·unfold affineWeight; omega
+ ·unfold affineWeight;omega
+ ·unfold affineWeight;omega
  ·exact ⟨paid42 q hq 0 hn0 hn1 hn3 hE htau0 hf hr hineq,
    paid42 q hq 1 hn0 hn1 hn3 hE htau0 hf hr hineq,
    paid42 q hq 2 hn0 hn1 hn3 hE htau0 hf hr hineq⟩
@@ -937,7 +937,7 @@ theorem payment_6430_of_surplus {u₀ u₁:I→K} {q:ℕ} {marks:Bool} (hq:q=1�
    (priced_check_6430 q hq) qn' qd' zc' qw'
    (fun z hz=> van' z (Finset.mem_sdiff.mp hz).1 (Finset.mem_sdiff.mp hz).2)
    (fun z hz=> deficit' z (Finset.mem_sdiff.mp hz).1)
- refine ⟨E',1,fun _=> S \ E',fun _=> priceBudget q,fun _=> Finset.sdiff_subset, ?_,fun _=> ticket, ?_⟩
+ refine ⟨E',1,fun _=> S \ E',fun _=> priceBudget q,fun _=> Finset.sdiff_subset,?_,fun _=> ticket,?_⟩
  ·intro z hz
   by_cases zz:z∈E'
   ·exact Finset.mem_union_left _ zz

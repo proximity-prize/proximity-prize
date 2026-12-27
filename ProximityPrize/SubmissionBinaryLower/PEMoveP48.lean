@@ -9,10 +9,10 @@ theorem shiftPoint52 (K r w i d Q B C ρ:ℤ)
   (dn:0≤d-d%2) (old:C+4*Q≤B) (qn:0≤ρ)
   (qh:8*K-4*w-34-31*i≤ρ)
   (bo:5*(8*K-4*w-34-31*i)-40*(r-2*d)+boost51 (8*K-4*w-34-31*i) (2*d)≤3*ρ) :
-  ∃ σ:ℤ,0≤σ ∧
-   (8*K-4*(w-d+d%2)-34-31*i≤σ ∧
+  ∃ σ:ℤ,0≤σ∧
+   (8*K-4*(w-d+d%2)-34-31*i≤σ∧
     (C+20*Q≤B → 0<8*K-4*(w-d+d%2)-34-31*i →
-     5*(8*K-4*(w-d+d%2)-34-31*i)-40*(r-3*d+d%2)+66≤3*σ)) ∧
+     5*(8*K-4*(w-d+d%2)-34-31*i)-40*(r-3*d+d%2)+66≤3*σ))∧
    Q*σ+C*(d-d%2)≤Q*ρ+B*(d-d%2):=by
  by_cases strong:C+20*Q≤B
  ·refine ⟨ρ+20*(d-d%2),by omega,⟨by omega,?_⟩,?_⟩
@@ -70,9 +70,9 @@ theorem MoveAt48.applyP48 {db dt:ℤ} {kind:TerminalSiteKind} {n:TerminalPointNu
   (G=H→0<b→b % 4=1→0≤h) →
   FifthJet.Trial.TableC47 (G/H) (n.secondDenominator/H) b (min 0 b) S →
   (0<G→0<n.leading+2*G-w-r→0<G+n.firstDenominator-n.crossPolynomial →
-   b=0∧∃ ν:ℤ,0<ν ∧
-    4*min (n.leading+2*G-w-r) (G+n.firstDenominator-n.crossPolynomial)≤H*ν ∧
-    H*(ν-ν % 2)≤Λ∧ν-2≤h∧(4≤ν→3≤h) ∧
+   b=0∧∃ ν:ℤ,0<ν∧
+    4*min (n.leading+2*G-w-r) (G+n.firstDenominator-n.crossPolynomial)≤H*ν∧
+    H*(ν-ν % 2)≤Λ∧ν-2≤h∧(4≤ν→3≤h)∧
     FifthJet.Trial.TableC47 (G/H) (n.secondDenominator/H) b ν S) →
   ∀ρ:ℤ,0≤ρ→8*(K-2*db-dt)-4*(w+db)-34-31*δ≤ρ →
   5*(8*(K-2*db-dt)-4*(w+db)-34-31*δ)-40*(r-db-dt)+

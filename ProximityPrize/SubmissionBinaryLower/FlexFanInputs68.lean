@@ -19,7 +19,7 @@ theorem flexible60 {D:I→I→ℝ} {a p r t:I→ℝ} {V c η e res:ℝ}
  (ect:∑i,(3*a i+V+c*p i)*t i≤e)
  (le:c≤6*η)
  (cov:∀u:I→ℝ,0≤η^2+2*η*(∑i,u i*p i)+∑i,u i*(∑j,D i j*u j)):
- 3*∑i,r i+V*∑i,t i+c*∑i,t i*p i≤e ∧
+ 3*∑i,r i+V*∑i,t i+c*∑i,t i*p i≤e∧
  ∀z l:ℝ,6*z*∑i,a i+6*z*η*∑i,p i-res-3*z^2*∑i,∑j,D i j≤
   3*η^2+(6*η-c)*∑i,r i*p i-V*∑i,r i+
    6*l*((∑i,r i)-z*Fintype.card I+η*∑i,t i*p i)+3*l^2*∑i,t i:=by
@@ -33,7 +33,7 @@ theorem flexible60 {D:I→I→ℝ} {a p r t:I→ℝ} {V c η e res:ℝ}
     simp only[potential,Finset.sum_mul]
     apply Finset.sum_congr rfl
     intro i _
-    rw[sym i j]; ring
+    rw[sym i j];ring
    _=_:=by rw[vt,one_mul]
  constructor
  ·apply le_trans _ ect
@@ -58,7 +58,7 @@ theorem flexible60 {D:I→I→ℝ} {a p r t:I→ℝ} {V c η e res:ℝ}
   rw[show (6*l-V)*∑i,r i=(3*l-V)*∑i,r i+3*l*∑i,a i*t i by rw[dual];ring]
   apply le_trans _ (add_le_add_left (add_le_add_left (add_le_add_left bill _) _) _)
   simp only[Finset.mul_sum,←Finset.sum_add_distrib]
-  exact le_of_eq (Finset.sum_congr rfl (fun i _=>by unfold v; ring))
+  exact le_of_eq (Finset.sum_congr rfl (fun i _=>by unfold v;ring))
  have h:=tangent v sym ve c _ _ η z hit.le pay le cov
  rw[Finset.sum_add_distrib,Finset.sum_const,Finset.card_univ,nsmul_eq_mul] at h
  linarith only[h]
@@ -69,8 +69,8 @@ theorem flexPos60 [Infinite L] (v:Inputs g B d e P Q a k M) (pos:∀i,0< M i)
   (ks:∀i,k i=a i+V+c*p i)
   (vert:B.map (evalRingHom 0)≠0∧Seal g B d e P Q a k)
   (η:ℝ) (le:(c:ℝ)≤6*η):
-  ∃R T H U:ℝ,0≤R∧0≤T∧0≤H∧0≤U∧H≤R∧H≤w∧U≤T∧U≤1 ∧
-   3*R+V*T+c*U≤e ∧
+  ∃R T H U:ℝ,0≤R∧0≤T∧0≤H∧0≤U∧H≤R∧H≤w∧U≤T∧U≤1∧
+   3*R+V*T+c*U≤e∧
    ∀z l:ℝ,6*z*∑i,(a i:ℝ)+6*z*η*∑i,(p i:ℝ)-
     ((resultant g B d e).rootMultiplicity 0:ℝ)-3*z^2*∑i,∑j,kernel P Q M i j≤
      3*η^2+(6*η-c)*H-V*R+6*l*(R-z*Fintype.card I+η*U)+3*l^2*T:=by
@@ -207,8 +207,8 @@ def scope60 (h B:L[X][X]) (e:ℕ) (P Q:I→ L[X]) (a p:I→ℕ) (g:ℕ):ℝ:=
 theorem thick60 [Nonempty I] [Infinite L] {h B:L[X][X]} {e g w:ℕ}
   {P Q:I→ L[X]} {a p:I→ℕ} (r:Repair h B e P Q a p w (2*g) (0+1) 0)
   (hg:0<g) (lo:13≤e) (he:e≤15) {F:ℝ} (fnn:0≤F) (hw:w≤3∨2≤g∨14≤F):scope60 h B e P Q a p g≤F:=by
- have cap (i:I):3*a i+2*g+(0+1)*p i≤capW a p g 1 i:=by unfold capW capV; omega
- have pm (i:I):p i≤capW a p g 1 i:=by unfold capW capV; omega
+ have cap (i:I):3*a i+2*g+(0+1)*p i≤capW a p g 1 i:=by unfold capW capV;omega
+ have pm (i:I):p i≤capW a p g 1 i:=by unfold capW capV;omega
  have hv:0<2*g:=by omega
  obtain ⟨_,bn⟩:=r.extra hv
  have v:=r.inputs cap
@@ -217,7 +217,7 @@ theorem thick60 [Nonempty I] [Infinite L] {h B:L[X][X]} {e g w:ℕ}
   obtain ⟨A,ad,dv,se,hits⟩:=r.patched i
   exact ⟨A,ad,dv,se hv,fun lt=>False.elim ((not_lt.mpr r.hdeg.ge) lt),hits⟩
  have en:((0+1:ℕ):ℝ)≤6*etaFlex60 e:=by unfold etaFlex60;split_ifs<;>norm_num
- obtain ⟨R,T,H,U,_,_,_,un,hr,hwt,ut,uo,vol,bd⟩:=v.flexPos60 (fun i=>by have:=cap i; omega) pm r.trial
+ obtain ⟨R,T,H,U,_,_,_,un,hr,hwt,ut,uo,vol,bd⟩:=v.flexPos60 (fun i=>by have:=cap i;omega) pm r.trial
   (c:=0+1) (V:=2*g) (fun _=>rfl) ⟨by simpa using bn,hs⟩ (etaFlex60 e) en
  norm_num at vol
  refine flexBound60 lo he hg un hr fnn (hw.imp_left (fun x=> hwt.trans (by exact_mod_cast x))) ut uo vol ?_
@@ -236,7 +236,7 @@ theorem regular60 [Nonempty I] [Infinite L] {h B:L[X][X]} {e g u:ℕ}
   unfold capW capV
   have:=Nat.mul_le_mul_right (p i) (show u+1≤2 by omega)
   omega
- have pm (i:I):p i≤capW a p g 1 i:=by unfold capW capV; omega
+ have pm (i:I):p i≤capW a p g 1 i:=by unfold capW capV;omega
  rcases Nat.eq_zero_or_pos g with rfl|hg
  ·have rate:=r.tariff cap pm (etaFlex60 e) (zFlex60 e/Fintype.card I)
     (by push_cast;unfold etaFlex60;split_ifs<;>linarith only[show (u:ℝ)≤1 by exact_mod_cast hu])
@@ -300,7 +300,6 @@ theorem tag60nn (top:e≤15):0≤tag60 e:=by
 def debt60 (e d:ℕ) (peak deep:Prop):ℝ:=
  if d=0 then (if e=13 then 16 else if e=14 then 17 else 18) else if d=1 then (if peak then (if e=14 then 37 else 37) else (if e=13 then 20 else if e=14 then 21 else 27)) else if deep then (if e=13 then 20 else if e=14 then 21 else 27)*d
  else if d=2 then (if e=13 then 20 else if e=14 then 21 else 27) else (if e=13 then 20 else if e=14 then 21 else 27)/3*(3*(d:ℝ)-4)
-
 end
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end

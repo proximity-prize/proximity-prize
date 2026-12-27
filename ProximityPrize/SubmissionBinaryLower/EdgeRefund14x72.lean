@@ -7,11 +7,11 @@ namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.Shift73
 open Probe72
 variable {F:Type} [Field F] [CharP F 2] {S:Source F}
 def Hit (S:Source F) (y t h:ℕ):Prop:=
- ∃ M:ℕ,Cut S M ∧ 1000*M ≤ 899376+177*y+17*t+52*h
+ ∃ M:ℕ,Cut S M∧1000*M ≤ 899376+177*y+17*t+52*h
 variable {a b c d g y v:ℕ}
 private theorem dg {T U m n k:ℕ} (pt:k<T) (pu:k<U)
  (sep:∀ i:Fin (m+1),∀j:Fin (n+1),
-  (i.val=0 ∧ j.val=0) ∨ i.val*T+k< j.val*U ∨ j.val*U+k< i.val*T)
+  (i.val=0∧j.val=0)∨i.val*T+k< j.val*U∨j.val*U+k< i.val*T)
  (i i':Fin (m+1)) (j j':Fin (n+1)) (x x':Fin (k+1)) (le:i.val≤ i'.val)
  (he:i.val*T+j.val*U+x.val=i'.val*T+j'.val*U+x'.val):
  i=i'∧j=j'∧x=x':=by
@@ -32,7 +32,7 @@ private theorem dg {T U m n k:ℕ} (pt:k<T) (pu:k<U)
 private theorem altGrid {T U m n k r M:ℕ} (u:Axis S 1 0 c 0 T) (w:Axis S a b d g U)
  (pt:k<T) (pu:k<U)
  (sep:∀ i:Fin (m+1),∀j:Fin (n+1),
-  (i.val=0 ∧ j.val=0) ∨ i.val*T+k< j.val*U ∨ j.val*U+k< i.val*T)
+  (i.val=0∧j.val=0)∨i.val*T+k< j.val*U∨j.val*U+k< i.val*T)
  (rp:0<r) (rl:r≤S.ℓ)
  (high:m*T+n*(g+U)+k<(M+1)*r)
  (count:(m*c+n*d+k+1)*r<(m+1)*(n+1)*(k+1)):Cut S M:=by
@@ -57,7 +57,7 @@ theorem gridplain256 (len:S.ℓ=512) (u:Axis S 1 0 c 0 4096)
 theorem gridplain (len:S.ℓ=512) (u:Axis S 1 0 c 0 4096)
  (w:Axis S a b 0 g v)
  (cy:512*c+0≤y) (gy:g≤(y-v))
- (lo:5120≤y) (hi:y≤11776) (dy:512∣y) (normal:¬2048∣v ∨ v=10240) (dv:512∣v) (vt:v≤y):
+ (lo:5120≤y) (hi:y≤11776) (dy:512∣y) (normal:¬2048∣v∨v=10240) (dv:512∣v) (vt:v≤y):
  Hit S y v 512:=by
  have sel:v=512∨v=1024∨v=1536∨v=2560∨v=3072∨v=3584∨v=4608∨v=5120∨v=5632∨v=6656∨v=7168∨v=7680∨v=8704∨v=9216∨v=9728∨v=10240∨v=10752∨v=11264∨v=11776:=by omega
  rcases sel with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
@@ -183,7 +183,7 @@ theorem griddouble4096 (len:S.ℓ=512) (u:Axis S 1 0 c 0 4096)
 theorem griddouble512 (len:S.ℓ=512) (u:Axis S 1 0 c 0 4096)
  (w:Axis S a b (2*c) g v)
  (cy:512*c+0≤y) (gy:g≤(y-8192))
- (lo:8192≤y) (hi:y≤11776) (dy:512∣y) (ok:4096<v ∧ v<8192 ∧ 512∣v):
+ (lo:8192≤y) (hi:y≤11776) (dy:512∣y) (ok:4096<v∧v<8192∧512∣v):
  Hit S y 8192 512:=by
  have sel:v=4608∨v=5120∨v=5632∨v=6144∨v=6656∨v=7168∨v=7680:=by omega
  rcases sel with rfl|rfl|rfl|rfl|rfl|rfl|rfl

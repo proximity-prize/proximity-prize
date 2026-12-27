@@ -3,6 +3,7 @@ import ProximityPrize.SubmissionBinaryLower.FourthResidual64
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthDrop47
 set_option linter.all false
 set_option Elab.async false
+noncomputable section
 section UnitGroupOfFourthPanel47
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
@@ -21,10 +22,10 @@ local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
 variable {D:KerD45Data}
 section
-noncomputable def low (D:KerD45Data):Finset I:=Finset.univ.filter (fun i=> D.k i<2)
-noncomputable def off (S:KerD45Syzygy D):Finset I:=
+def low (D:KerD45Data):Finset I:=Finset.univ.filter (fun i=> D.k i<2)
+def off (S:KerD45Syzygy D):Finset I:=
  Finset.univ.filter (fun i=> 2≤D.k i∧i ∉ planeIndices S)
-noncomputable def loc (A:Finset I):K[X]:= ∏ i∈A,(X-C (BinaryIRSProfile.domain i))
+def loc (A:Finset I):K[X]:=∏ i∈A,(X-C (BinaryIRSProfile.domain i))
 theorem loc_nonzero (A:Finset I):loc A≠0:=
  Finset.prod_ne_zero_iff.mpr fun _ _=> X_sub_C_ne_zero _
 theorem loc_deg (A:Finset I):(loc A).natDegree=A.card:=by
@@ -80,7 +81,7 @@ theorem loc_dvd_pow {P:K[X]} (A:Finset I) (k:ℕ)
   let x:=BinaryIRSProfile.domain i
   let y:=BinaryIRSProfile.domain j
   have hn:y-x≠0:=sub_ne_zero.mpr (fun h=> hij (BinaryIRSProfile.domain.injective h.symm))
-  refine ⟨C (y-x)⁻¹,-C (y-x)⁻¹, ?_⟩
+  refine ⟨C (y-x)⁻¹,-C (y-x)⁻¹,?_⟩
   change C (y-x)⁻¹*(X-C x)+ -C (y-x)⁻¹*(X-C y)=1
   calc
    _=C (y-x)⁻¹*C (y-x):=by rw[map_sub];ring
@@ -129,7 +130,7 @@ private theorem order46 (a b c δ R M κ:K[X]) (x y:K)
   (hκ:hasseDeriv 2 M=κ*M.derivative) (flat:δ.derivative=0)
   (dom:M.eval x=0) (lead:(X-C x)∣a) (mid:(X-C x)^2∣b)
   (root:(X-C x)^4∣a*(C y)^4+b*(C y)^2+c):
-  (X-C x)^3∣op a κ (M*(b*R^2+c*δ^2)) ∧
+  (X-C x)^3∣op a κ (M*(b*R^2+c*δ^2))∧
   (R.eval x=δ.eval x*y→(X-C x)^7∣op a κ (M*(b*R^2+c*δ^2))):=by
  let ℓ:=X-C x
  have ln:ℓ≠0:=X_sub_C_ne_zero _
@@ -161,7 +162,7 @@ private theorem weight_sum46 {J:Type*} [Fintype J] [DecidableEq J] (G:Finset J) 
  rw[Finset.sum_add_distrib,← Finset.sum_filter,← Finset.sum_filter,ge,
   Finset.sum_const,Finset.sum_const,smul_eq_mul,smul_eq_mul]
  ring
-noncomputable def OpSite (S:KerD45Syzygy D) (κ:K[X]):K[X]:=
+def OpSite (S:KerD45Syzygy D) (κ:K[X]):K[X]:=
  op (D.gj 2) κ (Ndom*(D.gj 1*S.R^2+D.gj 0*(S.p.comp (X^2))^2))
 theorem frame_op_triple60 (S:KerD45Syzygy D) (κ:K[X])
   (hκ:hasseDeriv 2 Ndom=κ*Ndom.derivative)
@@ -187,7 +188,7 @@ theorem frame_op_triple60 (S:KerD45Syzygy D) (κ:K[X])
   exact dd.1
 theorem get_residual (S:KerD45Syzygy D) (κ:K[X])
   (hκ:hasseDeriv 2 Ndom=κ*Ndom.derivative)
-  (pn:OpSite S κ≠0): ∃ E:K[X],E≠0 ∧
+  (pn:OpSite S κ≠0): ∃ E:K[X],E≠0∧
    OpSite S κ=loc (highPlaneSites S)^4*E∧3*D.n3≤E.natDegree:=by
  let a:=D.gj 2
  let b:=D.gj 1
@@ -278,14 +279,14 @@ private theorem card_plane47 {D:KerD45Data} (S:KerD45Syzygy D):
   ext i
   simp only[t,Finset.mem_filter]
  rw[s_card,t_card]
-noncomputable def cost (D:KerD45Data):ℕ:=D.W_F+1-5*wY
-noncomputable def delta (S:KerD45Syzygy D):=S.p.comp (X^2)
-noncomputable def over47 (S:KerD45Syzygy D):ℕ:=
+def cost (D:KerD45Data):ℕ:=D.W_F+1-5*wY
+def delta (S:KerD45Syzygy D):=S.p.comp (X^2)
+def over47 (S:KerD45Syzygy D):ℕ:=
  S.R.natDegree-(delta S).natDegree-wY
 theorem delta_nonzero (S:KerD45Syzygy D):delta S≠0:=
  fun h=> S.hp ((comp_X_sq_eq_zero_iff _).mp h)
 theorem degABC (D:KerD45Data):
-  (D.gj 2).natDegree≤cost D∧(D.gj 1).natDegree≤cost D+2*wY ∧
+  (D.gj 2).natDegree≤cost D∧(D.gj 1).natDegree≤cost D+2*wY∧
   (D.gj 0).natDegree≤cost D+4*wY:=by
  have a:=D.natDegree_gj_le 2
  have b:=D.natDegree_gj_le 1
@@ -310,7 +311,7 @@ theorem residual_caps (S:KerD45Syzygy D) (κ E:K[X]) (kd:κ.natDegree≤0)
   (en:E≠0) (he:OpSite S κ=loc (highPlaneSites S)^4*E) (eh:3*D.n3≤E.natDegree)
   (sh:1000*cost D+1278*(D.n0+D.n1)≤315050000+1210*D.n3):
   Caps (cost D) (loc (low D)).natDegree D.n3 (delta S).natDegree
-   (loc (off S)).natDegree (over47 S) E.natDegree ∧
+   (loc (off S)).natDegree (over47 S) E.natDegree∧
   (E.natDegree:ℤ)≤2*((D.gj 2).natDegree:ℤ)+cost D-2097156+
    2*((delta S).natDegree+2*(((loc (low D)).natDegree:ℤ)+(loc (off S)).natDegree)+over47 S):=by
  have ns:=D.n_sum_eq_N
@@ -346,7 +347,7 @@ section
 theorem syz_num (S:KerD45Syzygy D) (p q r:K[X])
   (pn:S.P0=0) (p2:p^2=(D.gj 2*D.gj 0).derivative)
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative):
-  ∃ P:K[X],P≠0∧P^2=p^2+q*r∧P^4=(delta S)^2*(S.Q2.comp (X^2)) ∧
+  ∃ P:K[X],P≠0∧P^2=p^2+q*r∧P^4=(delta S)^2*(S.Q2.comp (X^2))∧
    r*(delta S)^2=q*S.R^2∧q*S.R=delta S*(P+p):=by
  obtain ⟨ab,ac,bc⟩:=native_Wronskians S
  have pq:=p2.trans ac
@@ -388,7 +389,7 @@ theorem syz_num (S:KerD45Syzygy D) (p q r:K[X])
   exact v (by rw[← dp4,hp,zero_pow (by decide)])
  refine ⟨P,v0,dp,dp4,z,?_⟩
  rw[hu,show P+p=U from by unfold P;rw[add_assoc,CharTwo.add_self_eq_zero,add_zero]]
-noncomputable def polyF (a b c δ R:K[X]):K[X]:=a*R^4+b*δ^2*R^2+c*δ^4
+def polyF (a b c δ R:K[X]):K[X]:=a*R^4+b*δ^2*R^2+c*δ^4
 theorem polyF_id (a b c δ R p q r P:K[X]) (p2:p^2=(a*c).derivative)
   (q2:q^2=(a*b).derivative) (r2:r^2=(b*c).derivative)
   (z:r*δ^2=q*R^2) (dp:P^2=p^2+q*r):
@@ -426,7 +427,7 @@ theorem loc_nonlow (S:KerD45Syzygy D):
   let x:=BinaryIRSProfile.domain i
   let y:=BinaryIRSProfile.domain j
   have hn:y-x≠0:=sub_ne_zero.mpr (fun h=> hij (BinaryIRSProfile.domain.injective h.symm))
-  refine ⟨C (y-x)⁻¹,-C (y-x)⁻¹, ?_⟩
+  refine ⟨C (y-x)⁻¹,-C (y-x)⁻¹,?_⟩
   change C (y-x)⁻¹*(X-C x)+ -C (y-x)⁻¹*(X-C y)=1
   calc
    _=C (y-x)⁻¹*C (y-x):=by rw[map_sub];ring
@@ -449,8 +450,8 @@ theorem loc_nonlow (S:KerD45Syzygy D):
  simp[w,out,inn]
 theorem split_num (S:KerD45Syzygy D) (P:K[X]) (np:P≠0)
   (dp:P^4=(delta S)^2*(S.Q2.comp (X^2))):
-  ∃ B:K[X],B≠0∧P=loc (off S)*loc (highPlaneSites S)*B ∧
-   delta S*(loc (off S))^2∣B^2 ∧
+  ∃ B:K[X],B≠0∧P=loc (off S)*loc (highPlaneSites S)*B∧
+   delta S*(loc (off S))^2∣B^2∧
    2*B.natDegree+5+over47 S≤2*cost D+2*(loc (low D)).natDegree:=by
  let G:=loc (highPlaneSites S)
  let O:=loc (off S)
@@ -505,7 +506,7 @@ theorem loc_nonlow_P47 (S:KerD45Syzygy D):
   let x:=BinaryIRSProfile.domain i
   let y:=BinaryIRSProfile.domain j
   have hn:y-x≠0:=sub_ne_zero.mpr (fun h=> hij (BinaryIRSProfile.domain.injective h.symm))
-  refine ⟨C (y-x)⁻¹,-C (y-x)⁻¹, ?_⟩
+  refine ⟨C (y-x)⁻¹,-C (y-x)⁻¹,?_⟩
   change C (y-x)⁻¹*(X-C x)+ -C (y-x)⁻¹*(X-C y)=1
   calc
    _=C (y-x)⁻¹*C (y-x):=by rw[map_sub];ring
@@ -530,7 +531,7 @@ theorem split_Q47 (S:KerD45Syzygy D) (p q r:K[X])
   (p2:p^2=(D.gj 2*D.gj 0).derivative)
   (q2:q^2=(D.gj 2*D.gj 1).derivative)
   (r2:r^2=(D.gj 1*D.gj 0).derivative):
-  ∃ C0:K[X],C0≠0∧p^2+q*r=delta S*loc (highPlaneSites S)^2*loc (off S)^4*C0 ∧
+  ∃ C0:K[X],C0≠0∧p^2+q*r=delta S*loc (highPlaneSites S)^2*loc (off S)^4*C0∧
    C0.natDegree+(delta S).natDegree+2*(loc (off S)).natDegree+over47 S+5 ≤
      2*cost D+2*(loc (low D)).natDegree:=by
  obtain ⟨ab,ac,bc⟩:=native_Wronskians S
@@ -587,7 +588,7 @@ theorem upper_R47 (S:KerD45Syzygy D) (q:K[X]) (q2:q^2=(D.gj 2*D.gj 1).derivative
 theorem split_A47 (S:KerD45Syzygy D) (q r Δ:K[X]) (p0:S.P0≠0)
   (dd:Δ^2=delta S) (q2:q^2=(D.gj 2*D.gj 1).derivative)
   (r2:r^2=(D.gj 1*D.gj 0).derivative):
-  ∃ Z0:K[X],Z0≠0∧r*(delta S)^2+q*S.R^2=Δ*loc (highPlaneSites S)^2*loc (off S)*Z0 ∧
+  ∃ Z0:K[X],Z0≠0∧r*(delta S)^2+q*S.R^2=Δ*loc (highPlaneSites S)^2*loc (off S)*Z0∧
    2*Z0.natDegree+2097158≤2*cost D+3*((delta S).natDegree+over47 S) +
     4*(loc (low D)).natDegree+2*(loc (off S)).natDegree:=by
  obtain ⟨ab,ac,bc⟩:=native_Wronskians S
@@ -682,8 +683,8 @@ theorem norm_id47 (a M m Q g G O lo δ B b c R:K[X]) (μ:K)
   _=C μ*a^3*M*Q^2*(Q^2*polyF a b c δ R):=by ring
   _=(C μ*a*m)*a^2*M^2*δ^4*(O*G*B)^2*Q^2:=by rw[ff];ring
   _=_:=by rw[qt,sm];ring
-noncomputable def flatH (δ O a lo B:K[X]):K[X]:=δ*O^2*(a*lo*B).derivative
-noncomputable def flatJ (δ O a lo B g Q:K[X]):K[X]:=δ*O^2*(a*lo*B*g*Q).derivative
+def flatH (δ O a lo B:K[X]):K[X]:=δ*O^2*(a*lo*B).derivative
+def flatJ (δ O a lo B g Q:K[X]):K[X]:=δ*O^2*(a*lo*B*g*Q).derivative
 theorem h_order47 (κ M a b c δ R Q E G O lo B g m:K[X]) (μ:K)
   (mh:hasseDeriv 2 M=κ*M.derivative) (dd:δ.derivative=0)
   (dn:δ≠0) (gn:G≠0) (sm:M=lo*O*G) (qq:Q^2=C μ*a*m+M*g^2)
@@ -707,7 +708,7 @@ theorem flatH_flat (δ O a lo B:K[X]) (dd:δ.derivative=0):
 theorem get_flatJ (M a Q H Jy E:K[X]) (μ:K) (mn:μ≠0)
   (md:M.derivative=C μ) (qn:Q≠0)
   (eq:C μ*a*E*Q^4=Q^4*H^2+M*Jy^2) (yd:Jy.derivative=0):
-  ∃ J:K[X],Jy=Q^2*J∧J^2=(a*E).derivative ∧
+  ∃ J:K[X],Jy=Q^2*J∧J^2=(a*E).derivative∧
    J.derivative=0∧C μ*a*E=H^2+M*J^2:=by
  have cn:C μ≠0:=C_ne_zero.mpr mn
  have e:(Q^2)^2*(a*E).derivative=Jy^2:=by
@@ -822,8 +823,8 @@ theorem twin_flat47 (κ M a b c δ R q Q q1 E G O lo B g m Δ C0 Z0:K[X]) (μ γ
   (zz:O*B^2=q1*Z0+δ^2*O^3*C0)
   (ff:q^2*polyF a b c δ R=a*(Δ*G^2*O*Z0)^2+b*δ^2*(Δ*G*O*B)^2)
   (oe:op a κ (M*(b*R^2+c*δ^2))=G^4*E):
-  ∃ J:K[X],C γ*a^2*δ^2*lo^2*O^4*C0.derivative+(a*g*O^2*Δ*lo*B*Q).derivative=Q^2*J ∧
-   J^2=(a*E).derivative∧J.derivative=0 ∧
+  ∃ J:K[X],C γ*a^2*δ^2*lo^2*O^4*C0.derivative+(a*g*O^2*Δ*lo*B*Q).derivative=Q^2*J∧
+   J^2=(a*E).derivative∧J.derivative=0∧
    C μ*a*E=(O^2*(a*Δ*lo*B).derivative)^2+M*J^2:=by
  let V:=C γ*a^2*lo^2*(O^2*B^2+δ^2*O^4*C0)+(a*g*O^2*Δ*lo*B*Q)
  have vd:V.derivative=C γ*a^2*δ^2*lo^2*O^4*C0.derivative+(a*g*O^2*Δ*lo*B*Q).derivative:=by
@@ -910,12 +911,12 @@ structure Twin {D:KerD45Data} (S:KerD45Syzygy D) where
  wr72:1000*(cost D:ℤ)+1275*((loc (low D)).natDegree:ℤ)≤315140000+1200*D.n3
 namespace Twin
 variable {S:KerD45Syzygy D} (f:Twin S)
-noncomputable def H:=loc (off S)^2*(D.gj 2*f.Δ*loc (low D)*f.B).derivative
-noncomputable def Q:=f.q*loc (low D)
-noncomputable def K0:=(f.g*f.Q).derivative
-noncomputable def P:=f.g*f.H+f.Q*f.J
-noncomputable def «Y» :=f.Δ*loc (low D)*loc (off S)*f.Z0
-noncomputable def L0:=(f.g*f.Y).derivative
+def H:=loc (off S)^2*(D.gj 2*f.Δ*loc (low D)*f.B).derivative
+def Q:=f.q*loc (low D)
+def K0:=(f.g*f.Q).derivative
+def P:=f.g*f.H+f.Q*f.J
+def «Y»:=f.Δ*loc (low D)*loc (off S)*f.Z0
+def L0:=(f.g*f.Y).derivative
 end Twin
 end
 namespace Twin
@@ -1000,9 +1001,9 @@ theorem frame47 (S:KerD45Syzygy D) (p q r κ:K[X])
  exact ⟨⟨_,κ,E,P,B,p,q,r,mn,md,mh,kd,en,oe,q2,p2,r2,pn,pz,rz,qz,bn,pe,bd,bh,cap,slack,by rw[loc_deg,low_card];exact_mod_cast sh63⟩⟩
 namespace Frame
 variable {S:KerD45Syzygy D} (f:Frame S)
-noncomputable def H:=flatH (delta S) (loc (off S)) (D.gj 2) (loc (low D)) f.B
-noncomputable def Q:=f.q*loc (low D)
-noncomputable def Yj (g:K[X]):=
+def H:=flatH (delta S) (loc (off S)) (D.gj 2) (loc (low D)) f.B
+def Q:=f.q*loc (low D)
+def Yj (g:K[X]):=
  flatJ (delta S) (loc (off S)) (D.gj 2) (loc (low D)) f.B g f.Q
 theorem hdiv:delta S*(loc (off S))^2∣f.H:=dvd_mul_right _ _
 theorem hflat:f.H.derivative=0:=
@@ -1123,7 +1124,7 @@ theorem hdiv53:
  rw[e,derivative_mul,derivative_square,zero_mul,zero_add]
  exact dvd_mul_right _ _
 theorem high_lost (cross:ShortCross64 D) (hh:C f.μ*D.gj 2*f.E=f.H^2):
-  0<over47 S∧cost D<(D.gj 2).natDegree+2*over47 S ∧
+  0<over47 S∧cost D<(D.gj 2).natDegree+2*over47 S∧
   3*2097152+2*cost D<2*(D.gj 2).natDegree+4*wY+5*over47 S+5:=by
  have nz:C f.μ*D.gj 2*f.E≠0:=
   mul_ne_zero (mul_ne_zero (C_ne_zero.mpr f.mn) D.g2_ne_zero) f.en
@@ -1230,7 +1231,6 @@ end
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 end UnitGroupOfFourthPanel47
-
 section UnitGroupOfFourthWr47
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
@@ -1544,7 +1544,7 @@ theorem Pd:D.gj 2∣f.P:=by
  apply (UniqueFactorizationMonoid.pow_dvd_pow_iff_dvd (by decide:2≠0)).mp
  rw[f.Psq]
  exact dvd_mul_of_dvd_left (dvd_mul_left _ _) _
-noncomputable def W:=Classical.choose f.Pd
+def W:=Classical.choose f.Pd
 theorem PW:f.P=D.gj 2*f.W:=Classical.choose_spec f.Pd
 theorem Wq:
   f.q1*f.W=loc (off S)^2*f.B*f.K0+C f.γ*D.gj 2*f.Δ^3*loc (low D)*loc (off S)^4*f.C0.derivative:=by
@@ -1552,7 +1552,7 @@ theorem Wq:
  rw[Q,f.qd,f.PW,←f.dd] at v
  apply mul_left_cancel₀ (mul_ne_zero (mul_ne_zero D.g2_ne_zero f.dn) (loc_nonzero (low D)))
  linear_combination v
-noncomputable def V:=
+def V:=
   f.Δ*f.C0*f.K0+C f.γ*D.gj 2*loc (low D)*f.B*f.C0.derivative
 theorem price:
   f.Δ^3*loc (off S)^4*f.V=f.q1*(f.B*f.W+loc (off S)*f.Z0*f.K0):=by
@@ -1571,7 +1571,7 @@ private theorem upper_wr {g e m j l t w d c:ℕ} {u:ℤ}
   (dm:m+2≤t+2*l) (dj2:(j:ℤ)≤u):
   2*(w:ℤ)≤max ((t:ℤ)+2*(g:ℤ)+e) (2*(t:ℤ)+2*(l:ℤ)+2*u):=by
  omega
-noncomputable def wr:=p.g*f.H+f.Q*p.J
+def wr:=p.g*f.H+f.Q*p.J
 theorem wr_eq:p.wr^2=C f.μ*D.gj 2*(p.g^2*f.E+p.m*p.J^2):=by
  unfold wr
  rw[add_pow_char _ _ 2,mul_pow,mul_pow,p.qq]
@@ -1625,7 +1625,6 @@ end Panel
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 end UnitGroupOfFourthWr47
-
 section UnitGroupOfFourthTwinEndLoc47
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
@@ -1647,7 +1646,7 @@ section
 theorem v_univ47:Ndom=loc Finset.univ:=rfl
 attribute [local irreducible] Ndom
 variable {F:Type*} [Field F] (i:K →+* F) (x:F)
-noncomputable def v4 (P:K[X]):ℤ:=mult x (P.map i)
+def v4 (P:K[X]):ℤ:=mult x (P.map i)
 theorem mapN {p:K[X]} (pn:p≠0):p.map i≠0:=
  (Polynomial.map_ne_zero_iff i.injective).mpr pn
 theorem vnn (p:K[X]):0≤v4 i x p:=mult_nonneg _ _
@@ -1683,7 +1682,7 @@ theorem vdvd {p q:K[X]} (qn:q≠0) (dv:p∣q):
  rw[h,vmul i x (left_ne_zero_of_mul nr) (right_ne_zero_of_mul nr)]
  exact le_add_of_nonneg_right (vnn i x r)
 theorem vtri {p q r:K[X]} (pn:p≠0) (qn:q≠0) (rn:r≠0) (e:p=q+r):
-  min (v4 i x q) (v4 i x r)≤v4 i x p ∧
+  min (v4 i x q) (v4 i x r)≤v4 i x p∧
   (v4 i x q≠v4 i x r→v4 i x p=min (v4 i x q) (v4 i x r)):=
  mult_triangle x (mapN i pn) (mapN i qn) (mapN i rn) (by rw[e,Polynomial.map_add])
 def At4 (p:K[X]) (n:ℤ):=p≠0→n≤ v4 i x p
@@ -1760,7 +1759,7 @@ theorem vsplit (S:KerD45Syzygy D):
  rw[loc_split S,vmul i x (mul_ne_zero (loc_nonzero _) (loc_nonzero _)) (loc_nonzero _),
    vmul i x (loc_nonzero _) (loc_nonzero _)]
 theorem voff (S:KerD45Syzygy D) (u:0< v4 i x (loc (off S))):
-  v4 i x (loc (off S))=1∧v4 i x (loc (low D))=0∧v4 i x (loc (highPlaneSites S))=0 ∧
+  v4 i x (loc (off S))=1∧v4 i x (loc (low D))=0∧v4 i x (loc (highPlaneSites S))=0∧
   v4 i x Ndom=1:=by
  have a:=vnode i x
  have b:=vsplit i x S
@@ -1849,7 +1848,7 @@ theorem ve_bound:
  rw[vmul i x (pow_ne_zero _ (loc_nonzero _)) f.en,vpow i x (loc_nonzero _)] at b
  have locs:=vsplit i x S
  omega
-noncomputable def triple49 (D:KerD45Data):=Finset.univ.filter fun j=> 3≤ D.k j
+def triple49 (D:KerD45Data):=Finset.univ.filter fun j=> 3≤ D.k j
 theorem triple_degree49:(loc (triple49 D)).natDegree=D.n3:=by
  unfold triple49 KerD45Data.n3
  exact loc_deg (Finset.univ.filter fun j:I=> 3≤ D.k j)
@@ -1921,8 +1920,6 @@ theorem off_E (u:0< v4 i x (loc (off S))):0< v4 i x f.E:=by
  have r:=(((b.pow 2).weaken (by norm_num:(1:ℤ)≤(2:ℕ)*(1:ℤ))).add c) n
  rw[vmul i x nn f.en,vmul i x (C_ne_zero.mpr f.mn) D.g2_ne_zero,vconst] at l
  omega
-/- At a triple site the leading and middle coefficients vanish to
-orders at least one and three. -/
 omit p in
 private theorem triple_orders67 (hit:0<v4 i x (loc (Frame.triple49 D)))
     (bn:D.gj 1≠0):1≤v4 i x (D.gj 2)∧3≤v4 i x (D.gj 1):=by
@@ -1942,10 +1939,8 @@ private theorem triple_orders67 (hit:0<v4 i x (loc (Frame.triple49 D)))
    (D.pow_dvd_g2_of_k j)) D.g2_ne_zero,
   dv 3 _ ((pow_dvd_pow _ (by omega:3≤2*D.k j-3)).trans
    (B6407HighThreeProfile.native_middle_contact (D:=D) j)) bn⟩
-
-/-- The two square roots gain one and two zeros respectively. -/
 theorem triple_g67 (hit:0<v4 i x (loc (Frame.triple49 D))):
-    1≤v4 i x p.g ∧ (p.J≠0 → 2≤v4 i x p.J):=by
+    1≤v4 i x p.g∧(p.J≠0 → 2≤v4 i x p.J):=by
  have bn:D.gj 1≠0:=left_ne_zero_of_mul (show D.gj 1*loc (low D)^2≠0 by
    rw[p.mm];exact mul_ne_zero ndomN p.mn)
  obtain ⟨a,b⟩:=triple_orders67 i x hit bn
@@ -1970,9 +1965,6 @@ theorem triple_g67 (hit:0<v4 i x (loc (Frame.triple49 D))):
   rw[vpow i x jn] at k
   norm_num at k
   omega
-/-- Keep the order of B when differentiating the numerator of J.
-Together with the square divisibility in the frame it pays for the
-one order that differentiation can lose at an ordinary root. -/
 theorem wr_cover (wn:p.wr ≠0):
   v4 i x (delta S)+2*v4 i x (loc (off S))+2*v4 i x (loc (Frame.triple49 D))≤
     v4 i x p.wr:=by
@@ -1987,7 +1979,7 @@ theorem wr_cover (wn:p.wr ≠0):
  rw[vmul i x (delta_nonzero S) (pow_ne_zero _ (loc_nonzero _)),vpow i x (loc_nonzero _),vpow i x f.bn] at bd
  norm_num at bd
  have triple:0<v4 i x (loc (Frame.triple49 D)) →
-    v4 i x (loc (Frame.triple49 D))=1 ∧ 1≤v4 i x (D.gj 2) ∧ 1≤v4 i x p.g:=by
+    v4 i x (loc (Frame.triple49 D))=1∧1≤v4 i x (D.gj 2)∧1≤v4 i x p.g:=by
   intro hit
   have bn:D.gj 1≠0:=left_ne_zero_of_mul (show D.gj 1*loc (low D)^2≠0 by
    rw[p.mm];exact mul_ne_zero ndomN p.mn)
@@ -2132,8 +2124,8 @@ end Twin
 namespace Frame
 variable {F:Type*} [Field F] (i:K →+* F) (x:F)
 theorem shiftCore52 {S:KerD45Syzygy D} (bn:D.gj 1≠0) (j:I) (hj:x=i (BinaryIRSProfile.domain j)) (jk:3≤ D.k j):
-  At4 i x (S.R+delta S*C (D.y j)) (v4 i x (loc (highPlaneSites S))) ∧
-  At4 i x (D.gj 2*(C (D.y j))^4+D.gj 1*(C (D.y j))^2+D.gj 0) 5 ∧
+  At4 i x (S.R+delta S*C (D.y j)) (v4 i x (loc (highPlaneSites S)))∧
+  At4 i x (D.gj 2*(C (D.y j))^4+D.gj 1*(C (D.y j))^2+D.gj 0) 5∧
   3≤ v4 i x (D.gj 1)∧1≤ v4 i x (D.gj 2):=by
  let ℓ:=X-C (BinaryIRSProfile.domain j)
  have ln:ℓ≠0:=X_sub_C_ne_zero _
@@ -2217,8 +2209,6 @@ private theorem translated67 (f:Twin S) (y:K):
    op_add,op_mul_flat _ _ _ _ (derivative_fourth _) (hasse2_fourth _),
    op_aM _ _ _ f.mh,mul_zero,add_zero]
 variable {S:KerD45Syzygy D} (f:Twin S) {F:Type*} [Field F] (i:K →+* F) (x:F)
-/-- A triple site is also a zero of the leading coefficient.
-    This is the extra unit in the local V estimate. -/
 theorem tripleLeading64 (hit:0<v4 i x (loc (Frame.triple49 D))):
     1≤v4 i x (D.gj 2):=by
  obtain ⟨j,hj,hx⟩:=vloc i x hit
@@ -2325,8 +2315,8 @@ theorem triplePay73 [CharP F 2] (hit:0<v4 i x (loc (Frame.triple49 D)))
  omega
 private theorem triple_slot67 [CharP F 2] (hit:0<v4 i x (loc (Frame.triple49 D)))
     (te:v4 i x f.E=3):
-    v4 i x (loc (off S))=0 ∧
-    1≤v4 i x f.Δ+v4 i x f.B ∧ v4 i x f.Δ+v4 i x f.B≤2 ∧
+    v4 i x (loc (off S))=0∧
+    1≤v4 i x f.Δ+v4 i x f.B∧v4 i x f.Δ+v4 i x f.B≤2∧
     2≤v4 i x f.Δ+v4 i x f.q1:=by
  obtain ⟨nv,tv⟩:=Frame.vtriple49 i x hit
  have bn:D.gj 1≠0:=left_ne_zero_of_mul (show D.gj 1*loc (low D)^2≠0 by
@@ -2389,7 +2379,6 @@ private theorem triple_slot67 [CharP F 2] (hit:0<v4 i x (loc (Frame.triple49 D))
    ⟨(vroot i x wn).mp (by omega),(vroot i x wd).mp (by omega)⟩
  have deg:=(a4 i x W).deriv wd
  omega
-
 theorem vlocal [CharP F 2] (nz:f.C0.derivative≠0) (vn:f.V≠0):
   v4 i x f.q1+4*v4 i x (loc (Frame.triple49 D))≤v4 i x f.V+2*v4 i x (loc (off S))+v4 i x f.E:=by
  have g:=vnn i x (loc (highPlaneSites S))
@@ -2476,7 +2465,7 @@ private theorem clear73 {h o d r z b p a c w v : ℤ}
  (za:min (4*d-2*h) r≤z+o) (ba:min (r+z) (4*d+3*o)≤o+2*b)
  (dc:r+z≤4*d+3*o+c+1)
  (win:a=0 → 0<h+o → 0<r → 1≤w)
- (tr:0<v → 1≤a ∧ 2≤w ∧ 2≤d+r)
+ (tr:0<v → 1≤a∧2≤w∧2≤d+r)
  (first:min (d+(d+r+v-1)) (a+b+c)≤p)
  (next:r+min (b+w) (o+z+(d+r+v-1))≤3*d+4*o+p):
  r+v≤p+2*o:=by
@@ -2505,7 +2494,7 @@ private theorem wLower73 (n m:ℤ) (nn:n≤v4 i x f.m)
  rw[vpow i x wn] at u
  omega
 private theorem tripleExtra73 [CharP F 2] (hit:0<v4 i x (loc (Frame.triple49 D))):
- 1≤v4 i x (D.gj 2) ∧ 1≤v4 i x f.g ∧ 2≤v4 i x f.Δ+v4 i x f.q1 ∧ At4 i x f.W 2:=by
+ 1≤v4 i x (D.gj 2)∧1≤v4 i x f.g∧2≤v4 i x f.Δ+v4 i x f.q1∧At4 i x f.W 2:=by
  have bn:D.gj 1≠0:=left_ne_zero_of_mul (show D.gj 1*loc (low D)^2≠0 by
    rw[f.mm];exact mul_ne_zero ndomN f.m0)
  obtain ⟨j,hj,hx⟩:=vloc i x hit
@@ -2582,13 +2571,13 @@ theorem vlocal73 [CharP F 2] (nz:f.C0.derivative≠0) (vn:f.V≠0):
   change 0≤v4 i x (loc (Frame.triple49 D)) at tv
   clear * - ep tv old
   omega
- have ex:∃w:ℤ, 0≤w ∧ At4 i x f.W w ∧
-   (v4 i x (D.gj 2)=0 → 0<v4 i x (loc (highPlaneSites S))+v4 i x (loc (off S)) → 0<v4 i x f.q1 → 1≤w) ∧
-   (0<tr → 1≤v4 i x (D.gj 2) ∧ 2≤w ∧ 2≤v4 i x f.Δ+v4 i x f.q1):=by
+ have ex:∃w:ℤ,0≤w∧At4 i x f.W w∧
+   (v4 i x (D.gj 2)=0 → 0<v4 i x (loc (highPlaneSites S))+v4 i x (loc (off S)) → 0<v4 i x f.q1 → 1≤w)∧
+   (0<tr → 1≤v4 i x (D.gj 2)∧2≤w∧2≤v4 i x f.Δ+v4 i x f.q1):=by
   by_cases hit:0<tr
   ·have hh:=f.tripleExtra73 i x hit
    exact ⟨2,by decide,hh.2.2.2,fun _ _ _ => by decide,fun _=>⟨hh.1,le_rfl,hh.2.2.1⟩⟩
-  by_cases ww:1≤v4 i x f.W ∨ f.W=0
+  by_cases ww:1≤v4 i x f.W∨f.W=0
   ·exact ⟨1,by decide,fun n=>ww.resolve_right n,fun _ _ _=>le_rfl,fun q=>False.elim (hit q)⟩
   refine ⟨0,le_rfl,a40 i x _,?_,fun q=>False.elim (hit q)⟩
   intro aa ho rr
@@ -2696,8 +2685,8 @@ theorem Vlimit73 (nz:f.C0.derivative≠0) (vn:f.V≠0):
  omega
 theorem Vwindow73 (nz:f.C0.derivative≠0) (vn:f.V≠0)
  (wide:1000*(cost D:ℤ)+1266*((loc (low D)).natDegree:ℤ)≤315435000+1186*D.n3):
- 39618≤D.n3 ∧ D.n3≤41096 ∧ (loc (low D)).natDegree≤4631 ∧
- 356558≤cost D ∧ cost D≤364175 ∧ f.E.natDegree≤3*D.n3+3005 ∧
+ 39618≤D.n3∧D.n3≤41096∧(loc (low D)).natDegree≤4631∧
+ 356558≤cost D∧cost D≤364175∧f.E.natDegree≤3*D.n3+3005∧
  3*cost D+4*(loc (low D)).natDegree≤1051430+D.n3:=by
  have g:=f.Vlimit73 nz vn
  have c:=f.cap
@@ -2721,7 +2710,7 @@ private theorem spatial_shift_coeff73 {F:Type*} [Field F] (f:BiPoly F) (x y:F) (
  rw[coeff_map] at h
  exact h
 private theorem shifted_f0_coefficients (D:KerD45Data) (y:K):
-  (taylor (C y) D.f0).coeff 2=(D.Pj 1).comp (X^2)+(D.gj 1).derivative*C y ∧
+  (taylor (C y) D.f0).coeff 2=(D.Pj 1).comp (X^2)+(D.gj 1).derivative*C y∧
   (taylor (C y) D.f0).coeff 4=(D.Pj 2).comp (X^2)+(D.gj 2).derivative*C y:=by
  have noShift (j:ℕ):(taylor (C y) D.f0).coeff j=(shiftBi 0 y D.f0).coeff j:=by
   have e:=spatial_shift_coeff73 D.f0 0 y j
@@ -2924,7 +2913,7 @@ end
 section
 variable {F:Type*} [Field F] (i:K →+* F) (x:F)
 section
-noncomputable def ph (S:KerD45Syzygy D):=
+def ph (S:KerD45Syzygy D):=
   polyF (D.gj 2) (D.gj 1) (D.gj 0) (delta S) S.R
 theorem ph_at (S:KerD45Syzygy D) (j:I) (h:2≤ D.k j):
   (ph S).eval (BinaryIRSProfile.domain j) =
@@ -2996,9 +2985,9 @@ theorem vparity (S:KerD45Syzygy D) (d:0< v4 i x (delta S)):
  omega
 end
 section
-noncomputable def tags47 (D:KerD45Data):=Finset.univ.filter
+def tags47 (D:KerD45Data):=Finset.univ.filter
   (fun j=> 2≤ D.k j∧(D.gj 2).eval (BinaryIRSProfile.domain j)=0)
-noncomputable def marked47 (D:KerD45Data):=
+def marked47 (D:KerD45Data):=
   (tags47 D).image (fun j=> i (BinaryIRSProfile.domain j))
 theorem marked_site (n:v4 i x Ndom=1) (l:v4 i x (loc (low D))=0)
   (a:1≤ v4 i x (D.gj 2)):x∈marked47 i D:=by
@@ -3017,8 +3006,6 @@ namespace Frame
 variable {S:KerD45Syzygy D} {f:Frame S} (p:Panel f)
 variable [CharP F 2]
 set_option maxHeartbeats 1950000
-/-- The shift bound uses only the differential equation. It applies both to
-    a panel and to a twin before the exceptional derivative is eliminated. -/
 theorem op_shift64 {κ E:K[X]} (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative)
    (oe:OpSite S κ=loc (highPlaneSites S)^4*E) (y:K):
   op (D.gj 2) κ (Ndom*(D.gj 1*(S.R+delta S*C y)^2+
@@ -3040,7 +3027,7 @@ theorem op_shift64 {κ E:K[X]} (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative)
 theorem v_bound64 {κ E:K[X]} (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative)
    (oe:OpSite S κ=loc (highPlaneSites S)^4*E) (en:E≠0) (bn:D.gj 1≠0)
    (h:0< v4 i x (loc (triple49 D))):
-  1≤ v4 i x (D.gj 2)∧3≤ v4 i x (D.gj 1) ∧
+  1≤ v4 i x (D.gj 2)∧3≤ v4 i x (D.gj 1)∧
   2*v4 i x (D.gj 2)-1+min (v4 i x (D.gj 1)+2*v4 i x (loc (highPlaneSites S)))
    (5+2*v4 i x (delta S))≤4*v4 i x (loc (highPlaneSites S))+v4 i x E:=by
  obtain ⟨j,hj,hx⟩:=vloc i x h
@@ -3065,7 +3052,7 @@ include p in
 theorem extra52 (A B:K[X]) (an:A≠0) (bn:B≠0)
   (eq:C f.μ*D.gj 2*f.E=A^4+Ndom*B^4)
   (ht:0<v4 i x (loc (triple49 D))):
-  v4 i x (loc (triple49 D))=1∧1≤v4 i x B∧3+v4 i x (loc (off S))≤v4 i x f.E ∧
+  v4 i x (loc (triple49 D))=1∧1≤v4 i x B∧3+v4 i x (loc (off S))≤v4 i x f.E∧
    v4 i x Ndom=1∧1≤v4 i x (D.gj 2):=by
  obtain ⟨av,bv,ov⟩:=v_bound64 i x f.mh f.oe f.en
   (left_ne_zero_of_mul (show D.gj 1*loc (low D)^2≠0 by rw[p.mm];exact mul_ne_zero ndomN p.mn)) ht
@@ -3159,10 +3146,6 @@ theorem onSites [CharP F 2] (A B:K[X]) (h:f.H=A^2)
  ·split<;>omega
  ·intro n l a
   rw[if_pos (marked_site i x n l a)]
-/-- If the excess degree is large, compare both products with the
-    polynomial on the syzygy. Its first term has strictly largest degree.
-    Otherwise the smaller actual degree of the leading coefficient
-    already saves two more copies of the excess in the old estimate. -/
 theorem paid_excess65 (hn:f.H≠0) (rel:f.Q^2*f.E=p.m*f.H^2) :
     2*f.H.natDegree+3*over47 S≤2*(delta S).natDegree+
     4*((loc (low D)).natDegree+(loc (off S)).natDegree)+4*cost D:=by
@@ -3196,8 +3179,8 @@ theorem paid_excess65 (hn:f.H≠0) (rel:f.Q^2*f.E=p.m*f.H^2) :
   rw[natDegree_mul (delta_nonzero _) (pow_ne_zero 2 (loc_nonzero _)),natDegree_pow] at hb
   unfold Frame.H flatH
   omega
-theorem noPanel [CharP F 2] [IsAlgClosed F] (i:K →+* F) (wrBound:1000*(cost D:ℤ)+1275*((loc (low D)).natDegree:ℤ)≤315140000+1200*(D.n3:ℤ)) (small:(952198*cost D+1268503*(D.n0+D.n1)+86192*(tags47 D).card≤310356000000+1095192*D.n3 ∧
-    925547*cost D+1208279*(D.n0+D.n1)+33295*(tags47 D).card≤292812000000+1140998*D.n3 ∧
+theorem noPanel [CharP F 2] [IsAlgClosed F] (i:K →+* F) (wrBound:1000*(cost D:ℤ)+1275*((loc (low D)).natDegree:ℤ)≤315140000+1200*(D.n3:ℤ)) (small:(952198*cost D+1268503*(D.n0+D.n1)+86192*(tags47 D).card≤310356000000+1095192*D.n3∧
+    925547*cost D+1208279*(D.n0+D.n1)+33295*(tags47 D).card≤292812000000+1140998*D.n3∧
     945612*cost D+1241240*(D.n0+D.n1)+71620*(tags47 D).card≤305279000000+1097186*D.n3)):
   False:=by
  obtain ⟨hn,jn,rel⟩:=p.wr_consequence (p.wr_zero i wrBound)

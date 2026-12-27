@@ -36,8 +36,8 @@ private lemma biMultGE_mono {F:Type*} [Field F] {x0 y0:F} {f:BiPoly F} {m1 m2:�
   (hle:m1≤ m2) (h:biMultGE x0 y0 f m2):biMultGE x0 y0 f m1:=
  fun i j hij=> h i j (lt_of_lt_of_le hij hle)
 private lemma char2_biPoly_eq_expand2_add_X_deriv {F:Type*} [Field F] [CharP F 2] (f0:BiPoly F):
-  let A0:BiPoly F:= ∑ j∈Finset.range (f0.natDegree/2+1),Polynomial.monomial j (f0.coeff (2*j))
-  (∀ j,A0.coeff j=f0.coeff (2*j)) ∧
+  let A0:BiPoly F:=∑ j∈Finset.range (f0.natDegree/2+1),Polynomial.monomial j (f0.coeff (2*j))
+  (∀ j,A0.coeff j=f0.coeff (2*j))∧
   f0=Polynomial.expand (Polynomial F) 2 A0+Polynomial.X*f0.derivative:=by
  intro A0
  have hA0_c: ∀ j,A0.coeff j=f0.coeff (2*j):=by
@@ -49,7 +49,7 @@ private lemma char2_biPoly_eq_expand2_add_X_deriv {F:Type*} [Field F] [CharP F 2
    ·intro h;exact absurd (Finset.mem_range.mpr hj) h
   ·rw[Finset.sum_eq_zero,Polynomial.coeff_eq_zero_of_natDegree_lt (by omega)]
    intro l hl;have:=Finset.mem_range.mp hl;simp[Polynomial.coeff_monomial,show l≠j by omega]
- refine ⟨hA0_c, ?_⟩
+ refine ⟨hA0_c,?_⟩
  rw[Polynomial.ext_iff];intro n
  rw[Polynomial.coeff_add,Polynomial.coeff_expand (by norm_num:0<2)]
  cases n with
@@ -86,12 +86,12 @@ theorem t23_surplus_of_point {W_F:ℕ} (f_coord:KerDIdx wY W_F 2→Fld)
    p∣((∑ e:KerDIdx wY W_F 2,cC (f_coord e)*kerDBasisPoly e.1).coeff 2).map (algebraMap (Polynomial Fld) (RatFunc Fld)) →
    IsUnit p):
   (∃ (m s cHiNum cHiDen δNum δDen:ℕ),
-   0 < m∧2≤ s∧0<cHiDen∧0<δNum∧0<δDen ∧
-   (W_F:ℚ)/(wY:ℚ)≤(cHiNum:ℚ)/(cHiDen:ℚ) ∧
+   0 < m∧2≤ s∧0<cHiDen∧0<δNum∧0<δDen∧
+   (W_F:ℚ)/(wY:ℚ)≤(cHiNum:ℚ)/(cHiDen:ℚ)∧
    (δNum:ℚ)/(δDen:ℚ) <
-    B6410PointSurplus.vquotLbQ 2 m s ((W_F:ℚ)/(wY:ℚ))-(∑ i:Idx,rankDiffQ 2 m s (k i))/(N:ℚ) ∧
+    B6410PointSurplus.vquotLbQ 2 m s ((W_F:ℚ)/(wY:ℚ))-(∑ i:Idx,rankDiffQ 2 m s (k i))/(N:ℚ)∧
    checkPrice 2 m s cHiNum cHiDen δNum δDen 1=true)∨B6410TiltedT3.Recovery W_F k Az:=by
- set Fpoly:ContactPoly Fld:= ∑ e:KerDIdx wY W_F 2,cC (f_coord e)*kerDBasisPoly e.1
+ set Fpoly:ContactPoly Fld:=∑ e:KerDIdx wY W_F 2,cC (f_coord e)*kerDBasisPoly e.1
  set f0:BiPoly Fld:=Fpoly.coeff 0
  set f1:BiPoly Fld:=Fpoly.coeff 1
  set f2:BiPoly Fld:=Fpoly.coeff 2
@@ -142,7 +142,7 @@ theorem t23_surplus_of_point {W_F:ℕ} (f_coord:KerDIdx wY W_F 2→Fld)
  have hd2_le22:d2≤22:=by omega
  have hd1_le24:d1≤24:=by omega
  have hords_all: ∀ i:Idx,
-   biMultGE (BinaryIRSProfile.domain i) (y i) f1 (2*k i-1) ∧
+   biMultGE (BinaryIRSProfile.domain i) (y i) f1 (2*k i-1)∧
    biMultGE (BinaryIRSProfile.domain i) (y i) f2 (2*k i-2):=fun i=> by
   have h:=kerD2_local_ords hwYpos (BinaryIRSProfile.domain i) (y i) f_coord (hvan i)
   exact ⟨h.2.1,h.2.2.1⟩
@@ -295,7 +295,7 @@ theorem t23_surplus_of_point {W_F:ℕ} (f_coord:KerDIdx wY W_F 2→Fld)
    have hmne:(c.m != 0)=true:=bne_iff_ne.mpr hm0
    by_contra hbad
    push Not at hbad
-   have hfail:(c.cLoDen == 0 || c.cHiDen == 0)=true ∨
+   have hfail:(c.cLoDen == 0 || c.cHiDen == 0)=true∨
      (c.m != 0 && (c.s<2 || c.vx == 0 || c.δNum == 0 || c.δDen == 0))=true:=by
     rcases lt_or_ge c.s 2 with hs | hs
     ·exact Or.inr (by simp[hmne,hs])
@@ -322,7 +322,7 @@ theorem t23_surplus_of_point {W_F:ℕ} (f_coord:KerDIdx wY W_F 2→Fld)
     ⟨h1.map ι,by rw[hf1_fac,Polynomial.map_mul]⟩
     ⟨h2.map ι,by rw[hf2_fac,Polynomial.map_mul]⟩)
   set dStar:ℕ:=max d0 (max (d2+2) (d1+1))
-  have hdStar_spec:dStar=max (d2+2) (d1+1) ∨
+  have hdStar_spec:dStar=max (d2+2) (d1+1)∨
     (max (d2+2) (d1+1)<dStar∧dStar≤24∧dStar % 2=0):=by
    by_cases hle:d0≤ max (d2+2) (d1+1)
    ·exact Or.inl (Nat.max_eq_right hle)
@@ -537,10 +537,10 @@ theorem t23_surplus_of_point {W_F:ℕ} (f_coord:KerDIdx wY W_F 2→Fld)
     ·simp[t3Vrf0Ord,hk0]
     ·have hk0b:(k i == 0)=false:=beq_false_of_ne hk0
      rcases hmode with rfl | rfl
-     ·unfold t3Vrf0Ord;simp only[hk0b,Bool.false_eq_true, ↓reduceIte,
+     ·unfold t3Vrf0Ord;simp only[hk0b,Bool.false_eq_true,↓reduceIte,
        show (0 == 3)=false by decide,show (0 == 1 || 0 == 2)=false by decide,resOrdWeighted2Fast_eq]
       exact hvk
-     ·unfold t3Vrf0Ord;simp only[hk0b,Bool.false_eq_true, ↓reduceIte,
+     ·unfold t3Vrf0Ord;simp only[hk0b,Bool.false_eq_true,↓reduceIte,
        show (1 == 3)=false by decide,show (1 == 1 || 1 == 2)=true by decide,resOrdWeighted2Fast_eq]
       rcases le_total (resOrdWeighted dStar (4*k i+4) (dg/2) (biMult (BinaryIRSProfile.domain i) (y i) g) 2-2*dg)
         (((List.range (dStar+1)).map (fun d0'=>
@@ -590,7 +590,7 @@ theorem t23_surplus_of_point {W_F:ℕ} (f_coord:KerDIdx wY W_F 2→Fld)
     (∑ i:Idx,(t3Vrf0Ord 3 dg 10 (k i) (rr i):ℚ)) ≤
      ((dg:ℚ)*((W_F:ℚ)/(wY:ℚ)-(10:ℚ))+(10:ℚ)*cgVal)*(wY:ℚ):=by
    intro hgP_X2Y2 hdStar11
-   set A0:BiPoly Fld:= ∑ j∈Finset.range (f0.natDegree/2+1),Polynomial.monomial j (f0.coeff (2*j))
+   set A0:BiPoly Fld:=∑ j∈Finset.range (f0.natDegree/2+1),Polynomial.monomial j (f0.coeff (2*j))
    have ⟨hA0_c,hf0_sp⟩:=char2_biPoly_eq_expand2_add_X_deriv f0
    set A0exp:BiPoly Fld:=Polynomial.expand (Polynomial Fld) 2 A0
    have hA0_deg:2*A0.natDegree≤10:=by
@@ -700,10 +700,10 @@ theorem t23_surplus_of_point {W_F:ℕ} (f_coord:KerDIdx wY W_F 2→Fld)
      (∑ i:Idx,(t3Vrf0Ord c.mode c.dg dStarEff (k i) (rr i):ℚ)) ≤
       ((c.dg:ℚ)*((W_F:ℚ)/(wY:ℚ)-(dStarEff:ℚ))+(dStarEff:ℚ)*cgVal)*(wY:ℚ)) →
     (∃ (m s cHiNum cHiDen δNum δDen:ℕ),
-     0 < m∧2≤ s∧0<cHiDen∧0<δNum∧0<δDen ∧
-     (W_F:ℚ)/(wY:ℚ)≤(cHiNum:ℚ)/(cHiDen:ℚ) ∧
+     0 < m∧2≤ s∧0<cHiDen∧0<δNum∧0<δDen∧
+     (W_F:ℚ)/(wY:ℚ)≤(cHiNum:ℚ)/(cHiDen:ℚ)∧
      (δNum:ℚ)/(δDen:ℚ) <
-      B6410PointSurplus.vquotLbQ 2 m s ((W_F:ℚ)/(wY:ℚ))-(∑ i:Idx,rankDiffQ 2 m s (k i))/(N:ℚ) ∧
+      B6410PointSurplus.vquotLbQ 2 m s ((W_F:ℚ)/(wY:ℚ))-(∑ i:Idx,rankDiffQ 2 m s (k i))/(N:ℚ)∧
      checkPrice 2 m s cHiNum cHiDen δNum δDen 1=true)∨B6410TiltedT3.Recovery W_F k Az:=by
    intro c hc_mem hcd2 hcdg hcd1 hc_entry hc_lo hc_hi hmode2 hrf0
    by_cases recover:B6410TiltedT3.recoveryRow c=true
@@ -724,7 +724,7 @@ theorem t23_surplus_of_point {W_F:ℕ} (f_coord:KerDIdx wY W_F 2→Fld)
      unfold B6410PointSurplus.checkT3Cert at hchk
      have hmne:(c.m != 0)=true:=bne_iff_ne.mpr hm0
      by_contra hbad;push Not at hbad
-     have hfail:(c.cLoDen == 0 || c.cHiDen == 0 || c.dg == 0 || c.dg>c.d1 || c.dg>c.d2)=true ∨
+     have hfail:(c.cLoDen == 0 || c.cHiDen == 0 || c.dg == 0 || c.dg>c.d1 || c.dg>c.d2)=true∨
        (c.m != 0 && (c.s<2 || c.vx == 0 || c.δNum == 0 || c.δDen == 0))=true:=by
       rcases lt_or_ge c.s 2 with hs | hs
       ·exact Or.inr (by simp[hmne,hs])
@@ -747,16 +747,16 @@ theorem t23_surplus_of_point {W_F:ℕ} (f_coord:KerDIdx wY W_F 2→Fld)
   ·exact hfinish_t3 c hc_mem hcd2 hcdg hcd1 hc_entry hc_lo hc_hi (by omega) (fun h=> by rw[hno] at h;cases h)
   ·rcases hm_cases with hm0 | hm1 | ⟨hd2_8,hdg_8,hd1_10,hds_11,hm3⟩
    ·refine hfinish_t3 c hc_mem hcd2 hcdg hcd1 hc_entry hc_lo hc_hi (by omega) (fun _=> ?_)
-    dsimp only;rw[hm0,hcds,hcdg];simp only[show (0 == 3)=false by decide,Bool.false_eq_true, ↓reduceIte]
+    dsimp only;rw[hm0,hcds,hcdg];simp only[show (0 == 3)=false by decide,Bool.false_eq_true,↓reduceIte]
     exact hrf0_std 0 (Or.inl rfl)
    ·refine hfinish_t3 c hc_mem hcd2 hcdg hcd1 hc_entry hc_lo hc_hi (by omega) (fun _=> ?_)
-    dsimp only;rw[hm1,hcds,hcdg];simp only[show (1 == 3)=false by decide,Bool.false_eq_true, ↓reduceIte]
+    dsimp only;rw[hm1,hcds,hcdg];simp only[show (1 == 3)=false by decide,Bool.false_eq_true,↓reduceIte]
     exact hrf0_std 1 (Or.inr rfl)
    ·have hh2_0:h2.natDegree=0:=by omega
     have hgP_X2Y2:=(kerD2_2A_2B_dichotomy hgP_prim hgP_ne hh1_ne hh2_ne hgP_d hh2_d hrel_h hdvd_dX).1 hh2_0
     refine hfinish_t3 c hc_mem hcd2 hcdg hcd1 hc_entry hc_lo hc_hi (by omega) (fun _=> ?_)
     dsimp only;rw[hm3,hcds,hcdg,hds_11]
-    simp only[beq_self_eq_true, ↓reduceIte]
+    simp only[beq_self_eq_true,↓reduceIte]
     exact hrf0_2A hgP_X2Y2 hds_11
 lemma card_le_of_biPoly_pow_deg2_bound {B D_ZF:ℕ} (hB:B≤24) (hDZ:D_ZF≤195):
   max (D_ZF:ℚ) (B6410ArkLib.arklibBoundPowQ 1 B D_ZF)≤(4000000000000:ℚ):=by
@@ -798,7 +798,7 @@ theorem deg2_factor_card_le
   apply (div_le_iff₀ (by decide:(0:ℚ)< wY)).mpr
   have hw:(W_F:ℚ)≤20692293:=by exact_mod_cast hWF_bound
   exact hw.trans (by norm_num[cMax,wY])
- let Fpoly:ContactPoly (Polynomial Fld):= ∑ e:KerDIdx wY W_F 2,cC (f_coord e)*kerDBasisPoly e.1
+ let Fpoly:ContactPoly (Polynomial Fld):=∑ e:KerDIdx wY W_F 2,cC (f_coord e)*kerDBasisPoly e.1
  have hFne:Fpoly≠0:=fun h0=> hirr.ne_zero (by change liftCRat Fpoly=0;rw[h0,map_zero])
  have hf2_ne:Fpoly.coeff 2≠0:=by
   rw[← hFdeg,Polynomial.coeff_natDegree];exact Polynomial.leadingCoeff_ne_zero.mpr hFne
@@ -851,9 +851,9 @@ theorem deg2_factor_card_le
  let S_dh:=S.filter fun z=> ¬ (evalZBiPoly ht z≠0∧(evalZBiPoly ht z).natDegree=ht.natDegree)
  let S_R:=S.filter fun z=> R.map (Polynomial.evalRingHom z)=0
  let S_clean:=S.filter fun z=>
-  triEval f1 z (P z)≠0∧triEval f2 z (P z)≠0 ∧
-  (evalZBiPoly f0 z≠0∧(evalZBiPoly f0 z).natDegree=f0.natDegree) ∧
-  (evalZBiPoly ht z≠0∧(evalZBiPoly ht z).natDegree=ht.natDegree) ∧
+  triEval f1 z (P z)≠0∧triEval f2 z (P z)≠0∧
+  (evalZBiPoly f0 z≠0∧(evalZBiPoly f0 z).natDegree=f0.natDegree)∧
+  (evalZBiPoly ht z≠0∧(evalZBiPoly ht z).natDegree=ht.natDegree)∧
   R.map (Polynomial.evalRingHom z)≠0
  have hmatch1: ∀ z∈S,∀ i∈Az z,(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^1*u₁ i:=fun z hz i hi=> by
   simpa only [pow_one] using (hmatch z hz i).mp hi

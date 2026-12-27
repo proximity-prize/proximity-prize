@@ -68,8 +68,8 @@ private theorem split49d (T R V a:K[X]) (z:K):
 theorem odd49 (U:Finset K) (card:7≤ U.card)
   (M₀ M₁ M₂ a b c T R V:K[X]) (H:ℕ)
   (small:∀z∈U,(class49 M₀ M₁ M₂ a b c (C z*V) (T+C z*R)).natDegree≤ H):
-  (T^4*(T*V*c).derivative).natDegree≤ H ∧
-  (T^2*(V^2*(T*V*b).derivative)).natDegree≤ H ∧
+  (T^4*(T*V*c).derivative).natDegree≤ H∧
+  (T^2*(V^2*(T*V*b).derivative)).natDegree≤ H∧
   (V^4*(T*V*a).derivative+R^2*(V^2*(T*V*b).derivative)+R^4*(T*V*c).derivative).natDegree≤ H:=by
  let W₀:=T^2*M₀
  let W₁:=R^2*M₀+M₁*V^2+(R*V*c).derivative
@@ -94,8 +94,8 @@ theorem power49 (T R V a b c:K[X]) (W w e d:ℕ)
   (p0:(T^4*(T*V*c).derivative).natDegree≤6*d+W)
   (p1:(T^2*(V^2*(T*V*b).derivative)).natDegree≤6*d+W)
   (p2:(V^4*(T*V*a).derivative+R^2*(V^2*(T*V*b).derivative)+R^4*(T*V*c).derivative).natDegree≤6*d+W):
-  (T*V*c).derivative.natDegree≤2*d+W ∧
-  (T*V*b).derivative.natDegree+2*(w+e)≤2*d+W ∧
+  (T*V*c).derivative.natDegree≤2*d+W∧
+  (T*V*b).derivative.natDegree+2*(w+e)≤2*d+W∧
   (T*V*a).derivative.natDegree+4*(w+e)≤2*d+W:=by
  have b0:(T*V*c).derivative.natDegree≤2*d+W:=by
   by_cases h:(T*V*c).derivative=0
@@ -183,8 +183,8 @@ private theorem splitE49d (T R V a:K[X]) (z:K):
 theorem even49 (U:Finset K) (card:7≤ U.card)
   (M₀ M₁ M₂ a b c T R V:K[X]) (H:ℕ)
   (small:∀z∈U,(class49 M₀ M₁ M₂ a b c (C z*V) (T+C z*R)).natDegree≤ H):
-  (T^4*(R^2*M₀+M₁*V^2+(R*V*c).derivative)).natDegree≤ H ∧
-  (R^4*(T^2*M₀)+T^2*(V^2*(M₂*V^2+(R*V*b).derivative))).natDegree≤ H ∧
+  (T^4*(R^2*M₀+M₁*V^2+(R*V*c).derivative)).natDegree≤ H∧
+  (R^4*(T^2*M₀)+T^2*(V^2*(M₂*V^2+(R*V*b).derivative))).natDegree≤ H∧
   (R^4*(R^2*M₀+M₁*V^2+(R*V*c).derivative)+R^2*(V^2*(M₂*V^2+(R*V*b).derivative))+V^4*(R*V*a).derivative).natDegree≤ H:=by
  let W₀:=T^2*M₀
  let W₁:=R^2*M₀+M₁*V^2+(R*V*c).derivative
@@ -223,8 +223,8 @@ theorem mirror49 (T R V M₀ M₁ M₂ a b c:K[X]) (W w d:ℕ)
   (p0:(T^4*(R^2*M₀+M₁*V^2+(R*V*c).derivative)).natDegree≤6*d+W)
   (p1:(R^4*(T^2*M₀)+T^2*(V^2*(M₂*V^2+(R*V*b).derivative))).natDegree≤6*d+W)
   (p2:(R^4*(R^2*M₀+M₁*V^2+(R*V*c).derivative)+R^2*(V^2*(M₂*V^2+(R*V*b).derivative))+V^4*(R*V*a).derivative).natDegree≤6*d+W):
-  (M₁*V^2+(R*V*c).derivative).natDegree≤2*d+W ∧
-  (M₂*V^2+(R*V*b).derivative).natDegree+2*w≤2*d+W ∧
+  (M₁*V^2+(R*V*c).derivative).natDegree≤2*d+W∧
+  (M₂*V^2+(R*V*b).derivative).natDegree+2*w≤2*d+W∧
   (R*V*a).derivative.natDegree+4*w≤2*d+W:=by
  have a1:(R^2*M₀+M₁*V^2+(R*V*c).derivative).natDegree≤2*d+W:=by
   exact shrink49 T _ tn _ 4 0 (by omega) (by rw[td];omega)
@@ -345,7 +345,7 @@ theorem samples49 (u:v.Equiv w) (pin:Pin f w g P Az) (hq:q=1∨q=2)
   {z:K} (h0:z=u.z∨z∈u.V) (hz:p.Good z):
   let T:=p.r z*v.t
   let R:=p.r₁*v.t
-  ∃U:Finset K,7≤ U.card∧R.natDegree≤ T.natDegree ∧
+  ∃U:Finset K,7≤ U.card∧R.natDegree≤ T.natDegree∧
    ∀x∈U,(class49 (w.M0 z) (w.M1 z) (w.M2 z) (f.a z) (f.H*f.b z) (f.c z)
      (C x*v.V) (T+C x*R)).natDegree≤6*T.natDegree+g.WF:=by
  let T:=p.r z*v.t
@@ -495,8 +495,8 @@ theorem axis49 (u:v.Equiv w) (pin:Pin f w g P Az) (hq:q=1∨q=2)
  ·change (T*v.V*(pin.d z hz).D.gj 2).derivative.natDegree+(wY+e)+4*(wY+e)≤_
   omega
 def JetRoof48 (D:KerD45Data) (e:ℕ):Prop:=
- (D.gj 2).natDegree+4*e+5242874≤ D.W_F ∧
- (D.gj 1).natDegree+2*e+2+5242874≤2097152+D.W_F ∧
+ (D.gj 2).natDegree+4*e+5242874≤ D.W_F∧
+ (D.gj 1).natDegree+2*e+2+5242874≤2097152+D.W_F∧
  (Mi D 1).natDegree+2*wY+e≤ D.W_F∧(Mi D 2).natDegree+4*wY+3*e≤ D.W_F∧Axis49 D e
 theorem roof48 (u:v.Equiv w) (pin:Pin f w g P Az) (hq:q=1∨q=2)
   (pa:Span47.Param47 S 84 f.a)
@@ -528,7 +528,7 @@ private theorem nz (p:K[X]) (pn:p≠0):planeMap p≠0:=
  fun z=> pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
 open Fourth47 Fourth47.Family47 Fourth47.Family47.LinearJet.Pencil.Reduced.Roof47
 theorem roofheight48 {D:KerD45Data} {ix:ℕ} (H:JetRoof48 D ix) (i:Fin 3):
-  (D.gj i).natDegree+(2*i.val*wY+wY)+2*i.val*ix≤ D.W_F+1 ∧
+  (D.gj i).natDegree+(2*i.val*wY+wY)+2*i.val*ix≤ D.W_F+1∧
   (Mi D i).natDegree+2*i.val*wY+2*i.val*ix≤ D.W_F+ix:=by
  obtain ⟨a,b,c,d,_⟩:=H
  fin_cases i
@@ -542,7 +542,7 @@ theorem roofheight48 {D:KerD45Data} {ix:ℕ} (H:JetRoof48 D ix) (i:Fin 3):
  ·simp[wY] at *
   lia
 theorem roofheight_int48 {D:KerD45Data} {ix:ℕ} (H:JetRoof48 D ix) (i:Fin 3):
-  ((D.gj i).natDegree:ℤ)+ (2*i.val*wY+wY)+2*i.val*ix≤ D.W_F+1 ∧
+  ((D.gj i).natDegree:ℤ)+ (2*i.val*wY+wY)+2*i.val*ix≤ D.W_F+1∧
   ((Mi D i).natDegree:ℤ)+2*i.val*wY+2*i.val*ix≤ D.W_F+ix:=by
  exact_mod_cast roofheight48 H i
 theorem native_wronskian_ax49 {D:KerD45Data} {ix:ℕ} (H:JetRoof48 D ix)
@@ -592,9 +592,9 @@ theorem native_wronskian_cap48 {D:KerD45Data} (S:KerD45Syzygy D) {ix:ℕ} (H:Jet
  rw[←iEq,←jEq]
  have gi:=roofheight_int48 H i
  have gj:=roofheight_int48 H j
- change ((D.gj i).natDegree:ℤ)+(2*i.val*w+w)+2*i.val*ix≤ D.W_F+1 ∧
+ change ((D.gj i).natDegree:ℤ)+(2*i.val*w+w)+2*i.val*ix≤ D.W_F+1∧
   ((Mi D i).natDegree:ℤ)+2*i.val*w+2*i.val*ix≤ D.W_F+ix at gi
- change ((D.gj j).natDegree:ℤ)+(2*j.val*w+w)+2*j.val*ix≤ D.W_F+1 ∧
+ change ((D.gj j).natDegree:ℤ)+(2*j.val*w+w)+2*j.val*ix≤ D.W_F+1∧
   ((Mi D j).natDegree:ℤ)+2*j.val*w+2*j.val*ix≤ D.W_F+ix at gj
  rw[←iEq] at gi
  rw[←jEq] at gj

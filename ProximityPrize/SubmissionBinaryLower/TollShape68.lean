@@ -14,7 +14,6 @@ open B6407MixedGradedShear B6402ExceptionalSystem B6407TotalDegree P64Caps.Weigh
 namespace Count68
 section
 def height (d k:ℕ):ℕ:=
- -- In the wider graph the first price applies to columns from 2232 through 2399.
  if k<2400 then
   (21656740000+470114800*d-1048575*k-2065700*(13028-k))/2+1
  else if k<9028 then
@@ -83,7 +82,6 @@ theorem price (q d:ℕ) (lo:36≤ d):
  have h:=mul_le_mul_of_nonneg_left (total d lo) (Nat.cast_nonneg (α:=ℤ) q)
  unfold charge at h
  linarith only[h]
-/-- Charge only rows above the cutoff for the wide graph. -/
 def chargeWide64 (d k:ℕ):ℤ:=(8210-free 2200 1642 k:ℕ)*(height d k:ℤ)
 theorem chunkWide64 (d i j:ℕ) (a b c e:ℤ) (ij:i≤ j)
   (bound:∀k∈Finset.Ico i j,
@@ -197,10 +195,8 @@ theorem forcePad60 (a:ℕ) (al:a≤1642) [Fintype K] {ι:Type} {q d:ℕ} (g:Grap
   omega
  intro k hk
  have n:=Nat.mul_le_mul_left (13028-k) low
- -- The charged rows keep their original envelope. The new local order
- -- loses at most 38 per point, covered by the extra interpolation layer.
- have loss : (13028-k)*U.card ≤ (12990-k)*U.card+79691776 := by
-  have t := Nat.mul_le_mul_right U.card (show 13028-k≤12990-k+38 by omega)
+ have loss : (13028-k)*U.card ≤ (12990-k)*U.card+79691776:=by
+  have t:=Nat.mul_le_mul_right U.card (show 13028-k≤12990-k+38 by omega)
   rw [Nat.add_mul] at t
   omega
  unfold height
@@ -209,7 +205,6 @@ theorem forcePad60 (a:ℕ) (al:a≤1642) [Fintype K] {ι:Type} {q d:ℕ} (g:Grap
    (by omega) (by omega) (by linarith only[hm]) (by linarith only[hd])
   rw[mul_comm _ 2065700] at e
   omega
- -- Above this first piece, the remaining interpolation depth is at most 10628.
  split
  ·have e:=padAffine60 (13028-k) 4000 10628 U.card 2065700 W (21631740000+385000000)
    (by omega) (by omega) (by linarith only[hm]) (by linarith only[hm,hd])
@@ -244,10 +239,8 @@ theorem forcePad71 (a:ℕ) (al:a≤1642) [Fintype K] {ι:Type} {q d:ℕ} (g:Grap
   omega
  intro k hk
  have n:=Nat.mul_le_mul_left (13028-k) low
- -- The charged rows keep their original envelope. The new local order
- -- loses at most 38 per point, covered by the extra interpolation layer.
- have loss : (13028-k)*U.card ≤ (12990-k)*U.card+79691776 := by
-  have t := Nat.mul_le_mul_right U.card (show 13028-k≤12990-k+38 by omega)
+ have loss : (13028-k)*U.card ≤ (12990-k)*U.card+79691776:=by
+  have t:=Nat.mul_le_mul_right U.card (show 13028-k≤12990-k+38 by omega)
   rw [Nat.add_mul] at t
   omega
  unfold height
@@ -256,7 +249,6 @@ theorem forcePad71 (a:ℕ) (al:a≤1642) [Fintype K] {ι:Type} {q d:ℕ} (g:Grap
    (by omega) (by omega) (by linarith only[hm]) (by linarith only[hd])
   rw[mul_comm _ 2065700] at e
   omega
- -- Above this first piece, the remaining interpolation depth is at most 10628.
  split
  ·have e:=padAffine60 (13028-k) 4000 10628 U.card 2065700 W (21631740000+385000000)
    (by omega) (by omega) (by linarith only[hm]) (by linarith only[hm,hd])
@@ -272,7 +264,6 @@ end
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48
 end UnitRowShape68
-
 section UnitCountShape68
 namespace ProximityPrize.SubmissionBinaryLower.Pole48
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
@@ -375,7 +366,6 @@ end
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48
 end UnitCountShape68
-
 section UnitTollShape68
 namespace ProximityPrize.SubmissionBinaryLower.B6430StrongFourthGates
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
@@ -494,11 +484,11 @@ theorem gate2_load {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q)
  unfold gate2Weight A48 at *
  omega
 def Gate2Certificate (u₀ u₁:I→K) (q:ℕ) (S:Finset K) (P:K→K[X]) (Az:K→Finset I):Prop:=
- ∃ (Q:BiPoly (Polynomial K)) (E:Finset K),Q≠0∧Q.natDegree≤19589 ∧
-  E.card≤2097152*(42*q) ∧
-  (∀ j a,((Q.coeff j).coeff a).natDegree≤470092400*q) ∧
-  weightedSupportDegree Q wY≤24100000000 ∧
-  (∀ z∈S,z ∉ E→BCHKSSubstitutionVanish.triEval Q z (P z)=0) ∧
+ ∃ (Q:BiPoly (Polynomial K)) (E:Finset K),Q≠0∧Q.natDegree≤19589∧
+  E.card≤2097152*(42*q)∧
+  (∀ j a,((Q.coeff j).coeff a).natDegree≤470092400*q)∧
+  weightedSupportDegree Q wY≤24100000000∧
+  (∀ z∈S,z ∉ E→BCHKSSubstitutionVanish.triEval Q z (P z)=0)∧
   (∀ z∈S,(weightedSupportDegree Q wY:ℤ) -
    (∑ i∈Az z,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ)) +
    2*(3600:ℤ)*((Az z).card-(A48:ℤ))≤231900000)
@@ -528,11 +518,11 @@ end
 section
 private theorem g2_src_early:
   affineMoments 1048575 2200 10790 2201 =
-   ![2423301,3554174800,0,3726817063822600,6150179859573245650,0,0,0]:=
+   ![2423301,3554174800,0,0xd3d85373b6508,0x5559d3ff4aa006d2,0,0,0]:=
  earlyVectorReceipt _ _ _ _ (by decide) (by decide) (by decide) _ (by decide +kernel)
 private theorem g2_src_long:
   affineMoments 1048575 2200 10790 10789 =
-   ![21321195,126286549530,0,132420896113372350,963745039771077940750,0,0,0]:=by
+   ![21321195,126286549530,0,0x1d6741a79ad2cbe,0x343ea62f881fcf960e,0,0,0]:=by
  apply extendPairReceipt 1048575 2200 10790 2201 4294 0 2200 0 2201 0 0 (by decide) _ _ g2_src_early
  ·intro j hj
   constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
@@ -541,7 +531,7 @@ private theorem g2_src_long:
  ·decide +kernel
 private theorem g2_src_full:
   affineMoments 1048575 2200 10790 10790 =
-   ![21323395,126310285330,0,132445784877438450,964013564646587093650,0,0,0]:=by
+   ![21323395,126310285330,0,0x1d68abd579e15f2,0x3442602d7bb9e3d292,0,0,0]:=by
  rw[show (10790:ℕ)=10789+1 by decide,momentsNext,g2_src_long]
  decide +kernel
 private theorem g2_src_moments:
@@ -550,11 +540,11 @@ private theorem g2_src_moments:
  rw[moments_eq_affineMoments,g2_src_full];rfl
 private theorem g2_cof_early:
   affineMoments 1048575 2199 10785 2200 =
-   ![2421100,3549332600,0,3721739656378700,6139009563196665650,0,0,0]:=
+   ![2421100,3549332600,0,0xd38e70a2a394c,0x553224abff102f32,0,0,0]:=
  earlyVectorReceipt _ _ _ _ (by decide) (by decide) (by decide) _ (by decide +kernel)
 private theorem g2_cof_long:
   affineMoments 1048575 2199 10785 10784 =
-   ![21301608,126112152428,0,132238027703124308,961968287848420486478,0,0,0]:=by
+   ![21301608,126112152428,0,0x1d5cdc91b0b0154,0x3425fde5125bd22d4e,0,0,0]:=by
  apply extendPairReceipt 1048575 2199 10785 2200 4292 0 2199 0 2200 0 0 (by decide) _ _ g2_cof_early
  ·intro j hj
   constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
@@ -563,7 +553,7 @@ private theorem g2_cof_long:
  ·decide +kernel
 private theorem g2_cof_full:
   affineMoments 1048575 2199 10785 10785 =
-   ![21303807,126135866444,0,132262893625034807,962236441950303307694,0,0,0]:=by
+   ![21303807,126135866444,0,0x1d5e466a77c4837,0x3429b691ce7f9c47ae,0,0,0]:=by
  rw[show (10785:ℕ)=10784+1 by decide,momentsNext,g2_cof_long]
  decide +kernel
 private theorem g2_cof_moments:

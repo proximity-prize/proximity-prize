@@ -144,8 +144,6 @@ private theorem wide_deg (a b l c A:K[X]) (cn:c≠0) (dn:A≠0) (bn:b≠0) (ln:l
   rw[←f,show c*A*b*l^3=A*(c*b*l^3) by ring,show A^3=A*A^2 by ring]
   exact mul_dvd_mul_left _ d
  ·omega
- -- After one trimming we can multiply by E, remove the low-site
- -- factor from b E and trim again, keeping just two powers of l.
  have qn:q≠0:=right_ne_zero_of_mul (show l*q≠0 by rw[←hq];exact mul_ne_zero bn en)
  have step:A^2∣c*q*l^3:=by
   rw[show c*q*l^3=c*b*l^2*E by linear_combination -(c*l^2)*hq]
@@ -200,7 +198,7 @@ namespace Square
 variable {s} (g:s.Square) (r:f.Rich)
 theorem zero_label (w:f.Wide) (z:K) (hz:z∈S) (bn:f.b z≠0) :
   g.Mz r z=0:=by
- have ln:r.l≠0:=by intro e; exact ndomN (by rw[←r.hl,e,mul_zero])
+ have ln:r.l≠0:=by intro e;exact ndomN (by rw[←r.hl,e,mul_zero])
  obtain ⟨R,rf,_,eq⟩:=g.coeff_square r z hz
  exact wide_zero47 _ _ _ _ _ _ g.kd (f.an z hz) bn ln rf eq (g.mass.wide z hz r)
 def M (i:Fin 2):=L g.κ (r.l*s.W i)
@@ -283,7 +281,7 @@ theorem adiv (i:Fin 2):g.t∣(p.A i)^2:=by
  have dn:IsUnit Ndom.derivative:=by
   rw[locator_structure.1,isUnit_C,isUnit_iff_ne_zero]
   exact locator_structure.2.1
- have d4:g.t^2∣(p.A i)^4 :=
+ have d4:g.t^2∣(p.A i)^4:=
   dn.dvd_mul_left.mp ⟨_,v⟩
  rw[show (p.A i)^4=((p.A i)^2)^2 by ring] at d4
  exact (UniqueFactorizationMonoid.pow_dvd_pow_iff_dvd (by decide:2≠0)).mp d4
@@ -405,7 +403,7 @@ variable {s} (g:s.Square) (r:f.Rich)
 theorem m1_equality (w:f.Wide) (z:K) (hz:z∈S) (bn:f.b z≠0) :
   (f.H*f.b z*g.t*g.nz z).derivative=g.t^2*r.M1 z:=by
  obtain ⟨R,_,main,eq⟩:=g.coeff_square r z hz
- have ln:r.l≠0:=by intro e; exact ndomN (by rw[←r.hl,e,mul_zero])
+ have ln:r.l≠0:=by intro e;exact ndomN (by rw[←r.hl,e,mul_zero])
  rw[g.zero_label r w z hz bn,mul_zero] at eq
  have n:=sq_eq_zero_iff.mp ((mul_eq_zero.mp eq.symm).resolve_left ln)
  rw[n,mul_zero] at main
@@ -450,7 +448,7 @@ theorem plane_eq (w:f.Wide) (z:K) (hz:z∈S) (bn:f.b z≠0)
   (σ:KerD45Syzygy D) (a:f.a z=D.gj 2) (b:f.H*f.b z=D.gj 1)
   (c:f.c z=D.gj 0) (m1:r.M1 z=Mi D 1) (op:OpSite σ g.κ=0) :
   σ.R*g.t=delta σ*g.nz z:=by
- have ln:r.l≠0:=by intro e; exact ndomN (by rw[←r.hl,e,mul_zero])
+ have ln:r.l≠0:=by intro e;exact ndomN (by rw[←r.hl,e,mul_zero])
  have no:=wide_op47 g.κ _ _ _ (f.an z hz) bn ln (g.mass.wide z hz r)
  have e:=g.op_eq r w z hz bn σ a b c m1
  rw[op,mul_zero] at e
@@ -482,7 +480,7 @@ theorem clear_normal47 (S:KerD45Syzygy D)
  let v:=S.R*Dr*Dt
  let r:=Nr*δ*Dt
  let t:=Nt*δ*Dr
- have nz (f:K[X]) (fn:f≠0):planeMap f≠0 :=
+ have nz (f:K[X]) (fn:f≠0):planeMap f≠0:=
   fun h => fn ((IsFractionRing.injective K[X] E) (by simpa using h))
  have dnδ:δ≠0:=fun h => S.hp ((comp_X_sq_eq_zero_iff _).mp h)
  have dnDr:=nonZeroDivisors.ne_zero drn
@@ -607,8 +605,8 @@ structure Prepared where
  p:Parts (s:=s) r
  κ:ℕ
  rows:∀z∈S,∃D:KerD45Data,∃σ:KerD45Syzygy D,∃v:GRecord47 σ,
-   cost D=κ∧f.a z=D.gj 2∧f.H*f.b z=D.gj 1∧f.c z=D.gj 0∧r.l.natDegree=D.n0+D.n1∧f.roots52.natDegree=D.n3 ∧
-   planeMap (p.aa z)=planeMap (g.t*r.l)*v.R ∧
+   cost D=κ∧f.a z=D.gj 2∧f.H*f.b z=D.gj 1∧f.c z=D.gj 0∧r.l.natDegree=D.n0+D.n1∧f.roots52.natDegree=D.n3∧
+   planeMap (p.aa z)=planeMap (g.t*r.l)*v.R∧
    planeMap (p.bb z)=planeMap (g.t*r.l)*v.T
 theorem prepared (wide:f.Wide) (h:f.GHard47) (hq:q=1∨q=2) (hs:2≤ S.card) :
   ∃r:f.Rich,Nonempty (g.Prepared r):=by
@@ -628,7 +626,7 @@ theorem prepared (wide:f.Wide) (h:f.GHard47) (hq:q=1∨q=2) (hs:2≤ S.card) :
  exact ⟨D,σ,v,ke,a,b,c,ld,n3,polar_inj47 _ _ _ _ n⟩
 namespace Prepared
 variable {g r} (l:g.Prepared r)
-theorem ln:r.l≠0:=by intro z; exact ndomN (by rw[←r.hl,z,mul_zero])
+theorem ln:r.l≠0:=by intro z;exact ndomN (by rw[←r.hl,z,mul_zero])
 include l
 def cap:=l.κ+r.l.natDegree
 theorem limits (z:K) (hz:z∈S) :
@@ -670,7 +668,7 @@ theorem ratio (z:K) {D:KerD45Data} {σ:KerD45Syzygy D} (v:GRecord47 σ)
 theorem basis (z:K) (hz:z∈S) {D:KerD45Data} {σ:KerD45Syzygy D} (v:GRecord47 σ)
   (a:planeMap (l.p.aa z)=planeMap (g.t*r.l)*v.R)
   (b:planeMap (l.p.bb z)=planeMap (g.t*r.l)*v.T) :
-  ∃m:Fin 2→ K[X],(∀i,l.p.A i=v.A.secondG v.B*m i) ∧
+  ∃m:Fin 2→ K[X],(∀i,l.p.A i=v.A.secondG v.B*m i)∧
    (∀i,l.p.B i=v.B.den*m i)∧(∀i,(m i).natDegree≤172800):=by
  let G:=v.A.secondG v.B
  let e:=v.B.den
@@ -716,9 +714,9 @@ structure Frame where
  gd:G.natDegree=524288+e.natDegree
  yn:G^4+Ndom*e^4≠0
  volume:∃ z∈S,3*(G^4+Ndom*e^4).natDegree+1048576+
-  2*(part m (C (z^q))).natDegree≤169077+2*g.t.natDegree ∧
+  2*(part m (C (z^q))).natDegree≤169077+2*g.t.natDegree∧
   (12*l.cap+4*peak49 f+6*(G^4+Ndom*e^4).natDegree+4194304+
-  8*(part m (C (z^q))).natDegree≤4194303+8*g.t.natDegree+8*f.roots52.natDegree ∨
+  8*(part m (C (z^q))).natDegree≤4194303+8*g.t.natDegree+8*f.roots52.natDegree∨
     8*l.cap+6*peak49 f+6*(part m (C (z^q))).natDegree+8*(G^4+Ndom*e^4).natDegree+1≤
       6*g.t.natDegree+6*f.roots52.natDegree)
 namespace Frame
@@ -753,7 +751,7 @@ theorem ybound:j.ys.natDegree≤162967:=by
 theorem rescale (z:K) (hz:z∈S) {D:KerD45Data} {σ:KerD45Syzygy D} (v:GRecord47 σ)
   (a:planeMap (l.p.aa z)=planeMap (g.t*r.l)*v.R)
   (b:planeMap (l.p.bb z)=planeMap (g.t*r.l)*v.T) :
-  ∃P:K[X],P≠0∧j.G=v.A.secondG v.B*P∧j.e=v.B.den*P ∧
+  ∃P:K[X],P≠0∧j.G=v.A.secondG v.B*P∧j.e=v.B.den*P∧
     planeMap (P*j.mz z)=planeMap (g.t*r.l)*v.data.direction:=by
  have rel:=l.ratio z v a b
  rw[j.az,j.bz,mul_right_comm,mul_right_comm j.e] at rel
@@ -791,11 +789,11 @@ theorem frame (hs:S.Nonempty):Nonempty (Frame l):=by
  let t:=part m (C (z^q))
  have gn:G≠0:=v.data.secondG_ne
  have en:e≠0:=v.B.den_ne
- have gd:G.natDegree=524288+e.natDegree :=
+ have gd:G.natDegree=524288+e.natDegree:=
   (v.A.second_G_degree v.B v.input.bn v.input.width).2
- have aa:l.p.aa z=G*t:=by unfold Parts.aa t part; rw[ma,ma]; unfold G;ring
- have bb:l.p.bb z=e*t:=by unfold Parts.bb t part; rw[mb,mb]; unfold e;ring
- have tn:t≠0:=by intro h; exact l.bbn z hz (by rw[bb,h,mul_zero])
+ have aa:l.p.aa z=G*t:=by unfold Parts.aa t part;rw[ma,ma];unfold G;ring
+ have bb:l.p.bb z=e*t:=by unfold Parts.bb t part;rw[mb,mb];unfold e;ring
+ have tn:t≠0:=by intro h;exact l.bbn z hz (by rw[bb,h,mul_zero])
  have ye:G^4+Ndom*e^4=(C v.A.gamma)^4*alphaY (C v.A.eta) v.B.num e:=by
   have d:Ndom*e^4=(C v.A.gamma)^4*alphaY (C v.A.eta) v.B.num e+G^4:=v.B.locator
   rw[d,add_left_comm,CharTwo.add_self_eq_zero,add_zero]
@@ -812,12 +810,12 @@ theorem frame (hs:S.Nonempty):Nonempty (Frame l):=by
  have v0:=v.volume
  have v1:=v.joint
  have dd:=den49_le (D.gj 2) D.g2_ne_zero
- have top:peak49 f=(D.gj 2).natDegree-(denominator (D.gj 2)).natDegree:= by
+ have top:peak49 f=(D.gj 2).natDegree-(denominator (D.gj 2)).natDegree:=by
   exact sup.trans (congrArg (fun a:K[X]=>a.natDegree-(denominator a).natDegree) ae)
  rw[top]
  unfold t at deg
  unfold e at deg
- have eq:l.cap=cost D+(D.n0+D.n1):=by unfold Prepared.cap; rw[ld,ke]
+ have eq:l.cap=cost D+(D.n0+D.n1):=by unfold Prepared.cap;rw[ld,ke]
  have hw:=D.hWF_lo
  unfold cost wY at eq
  unfold wY at hw
@@ -850,7 +848,7 @@ variable {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]} {R T:E}
 variable {A:NativeAlphaData s p q R T}
 variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
 noncomputable def lift47:K[X] →+* EL:=(extend (algebraMap K L)).comp planeMap
-theorem lift47_inj:Function.Injective lift47 :=
+theorem lift47_inj:Function.Injective lift47:=
  (ext).injective.comp (IsFractionRing.injective K[X] E)
 theorem lift47_ne {p:K[X]} (pn:p≠0):lift47 p≠0:=by
  intro t
@@ -1007,7 +1005,7 @@ theorem weight (z:K) (hz:z∈S) :
  have wh:=qnum47_weight v.data v.input pn g0 e0 r.hl g.tn pm
  rw[←ha,←hb] at wh
  have dn:j.den z≠0:=wh.1
- have pe:j.pi z=(rho v.data)^4 :=
+ have pe:j.pi z=(rho v.data)^4:=
   (div_eq_iff (lift47_ne dn)).mpr wh.2
  refine ⟨dn,?_,?_⟩
  ·rw[pe,g0]

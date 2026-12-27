@@ -7,17 +7,15 @@ namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.A73
 open Polynomial B6444Field
 noncomputable section
 variable {F:Type} [Field F] [CharP F 2] [PerfectRing F 2]
-
 def Prim67 (a b c d f g:F[X]):Prop:=∀x:F,
  a.eval x=0→b.eval x=0→c.eval x=0→d.eval x=0→f.eval x=0→g.eval x=0→False
-
 private theorem shortTop {a b c d f g e p h:F[X]}
  (hp:1000≤p.natDegree) (dp:p.natDegree≤1200) (de:e.natDegree≤500)
  (en:e≠0) (dh:h.natDegree=2048)
  (db:b.natDegree≤200) (dc:c.natDegree≤200) (dd:d.natDegree≤200)
  (df:f.natDegree≤200) (dg:g.natDegree≤200) (nz:a≠0∨b≠0∨c≠0)
  (low:(a*p^2+b*p*e+c*e^2)*h+(d*p^2+f*p*e+g*e^2)=0) :
- a=0 ∧ b=0 ∧ c≠0 ∧ d≠0 ∧ c.natDegree+2*e.natDegree+2048=d.natDegree+2*p.natDegree:=by
+ a=0∧b=0∧c≠0∧d≠0∧c.natDegree+2*e.natDegree+2048=d.natDegree+2*p.natDegree:=by
  have pn:p≠0:=by intro z;rw[z,natDegree_zero] at hp;omega
  have hn:h≠0:=by intro z;rw[z,natDegree_zero] at dh;omega
  have sz {q:F[X]} (hq:q.natDegree≤200):(q*e^2).natDegree≤700+e.natDegree:=by
@@ -57,7 +55,6 @@ private theorem shortTop {a b c d f g e p h:F[X]}
  have dn:d≠0:=by intro z;rw[z,zero_mul,natDegree_zero] at big;omega
  rw[natDegree_add_eq_left_of_natDegree_lt big,natDegree_mul dn (pow_ne_zero _ pn),natDegree_pow] at uu
  exact ⟨za,zb,cn,dn,by omega⟩
-
 private theorem smallCoef [IsAlgClosed F] {c d f g e p l y:F[X]}
  (s:Shape l y) (dl:∀x:F,(derivative l).eval x≠0)
  (hp:1000≤p.natDegree) (de:e.natDegree≤500)
@@ -65,7 +62,7 @@ private theorem smallCoef [IsAlgClosed F] {c d f g e p l y:F[X]}
  (prim:Prim67 0 0 c d f g)
  (top:c.natDegree+2*e.natDegree+2048=d.natDegree+2*p.natDegree)
  (high:p*c^32=e*(y*c^32+(d^32*l^2+f^32*l+g^32))):
- c.natDegree=0 ∧ e.natDegree=0 ∧ p.natDegree=1024 ∧ d.natDegree=0 ∧ f.natDegree≤31 ∧ g.natDegree≤32:=by
+ c.natDegree=0∧e.natDegree=0∧p.natDegree=1024∧d.natDegree=0∧f.natDegree≤31∧g.natDegree≤32:=by
  let T:=d^32*l^2+f^32*l+g^32
  have ed:e∣c^32:=cp.dvd_of_dvd_mul_left ⟨_,high⟩
  obtain ⟨M,mx⟩:=ed
@@ -101,7 +98,7 @@ private theorem smallCoef [IsAlgClosed F] {c d f g e p l y:F[X]}
   rw[mt,natDegree_mul ne mn,natDegree_sub_eq_left_of_natDegree_lt dyd]
  obtain ⟨bl,dd,df,dg,_⟩:=slices67 s d f g
  have rest:=bl.rest
- change T.natDegree%32=0 ∨ T.natDegree%32=8 ∨ T.natDegree%32=16 at rest
+ change T.natDegree%32=0∨T.natDegree%32=8∨T.natDegree%32=16 at rest
  change 32*d.natDegree≤T.natDegree at dd
  change 32*f.natDegree≤T.natDegree at df
  change 32*g.natDegree≤T.natDegree+32 at dg
@@ -134,7 +131,6 @@ private theorem smallCoef [IsAlgClosed F] {c d f g e p l y:F[X]}
   rw[natDegree_add_eq_right_of_natDegree_lt (by omega)] at dt
   omega
  exact ⟨zc,ez,pd,dz,f31,g32⟩
-
 theorem squeeze73 [IsAlgClosed F] {p e h l y a b c d f g:F[X]}
  (s:Shape l y) (dh:h.natDegree=2048) (dl:∀x:F,(derivative l).eval x≠0)
  (cp:IsCoprime e p) (en:e≠0) (hp:1000≤p.natDegree)
@@ -144,9 +140,9 @@ theorem squeeze73 [IsAlgClosed F] {p e h l y a b c d f g:F[X]}
  (nz:a≠0∨b≠0∨c≠0) (prim:Prim67 a b c d f g)
  (low:(a*p^2+b*p*e+c*e^2)*h+(d*p^2+f*p*e+g*e^2)=0)
  (high:p*(a^32*l^2+b^32*l+c^32)=e*(y*(a^32*l^2+b^32*l+c^32)+(d^32*l^2+f^32*l+g^32))):
- a=0 ∧ b=0 ∧ c.natDegree=0 ∧ e.natDegree=0 ∧ p.natDegree=1024 ∧ d.natDegree=0 ∧ f.natDegree≤31 ∧ g.natDegree≤32:=by
+ a=0∧b=0∧c.natDegree=0∧e.natDegree=0∧p.natDegree=1024∧d.natDegree=0∧f.natDegree≤31∧g.natDegree≤32:=by
  obtain ⟨za,zb,cn,dn,top⟩:=shortTop hp dp de en dh db dc dd df dg nz low
- subst a; subst b
+ subst a;subst b
  simp only[zero_pow (by decide:(32:ℕ)≠0),zero_mul,zero_add] at low high
  have dv:e∣d:=by
   apply (cp.pow_right (n:=2)).dvd_of_dvd_mul_right
@@ -189,7 +185,5 @@ theorem second73 {d f g t h l y:F[X]} (dt:t.natDegree=1024)
  have fd:=natDegree_derivative_le f
  rw[dom67 (p:=derivative f*t) (q:=f*derivative t+derivative g) (by omega)] at dh
  omega
-
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet.A73

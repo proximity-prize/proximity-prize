@@ -34,7 +34,7 @@ theorem evenSite {kind:TerminalSiteKind} {n:TerminalPointNumbers} {b c P:ℤ}
    (2*n.terminalDenominator+n.finalSource) n.finalSource (n.secondNumerator-n.firstDirection)
    n.leading n.secondNumerator c:=by
  obtain ⟨_,_,_,_,_,_,_,_,h3,_⟩:=wall1_basic pr
- have split:0≤c∧(n.secondNumerator=0∨n.secondNumerator=P ∨
+ have split:0≤c∧(n.secondNumerator=0∨n.secondNumerator=P∨
    (2*P≤n.secondNumerator∧2*n.secondNumerator≤3*c)):=by
   rcases p0 with h|h
   ·have:=pr.second_numerator_nonneg
@@ -57,12 +57,12 @@ def EvenRow47 (A0 A1 V D0 U F W AA C0 GG:ℤ) (x:ℕ→ℚ) (z cost:ℚ):Prop:=
  V*x 6-A0*(x 4+x 5)+A1*x 5≤D0*(x 10/2)+U*uDegree x-W*(qDegree x-x 14)-
   F*yDegree x+AA*(x 8-z)+C0*((qDegree x-524288)+yDegree x/4)+cost-GG*qDegree x
 abbrev EvenSmall51 (x:ℕ→ℚ) (z:ℚ):Prop:=
- EvenRow47 202568 113359 84205 16375 54000 25000 44250 0 18125 0 x z 0 ∨
- (yDegree x ≤ 13520 ∧ EvenRow47 1134137232 567139830 545532108 297614262 151079754 101104816 213329754 49305984 64522623 57704754 x z
-    (137466784*((2097152+199*yDegree x)/448))) ∨
- (13520 ≤ yDegree x ∧ EvenRow47 9178672 4589904 4415204 2397478 1215826 2613304 1715826 386696 517087 465826 x z
-    (2886696*((2097152+133*yDegree x)/320))) ∨
- (31600 ≤ yDegree x ∧ EvenRow47 3205167044 1602654522 1526070290 882150250 374611750 1063414000 471285750 48337000 90631875 229600750 x z 0)
+ EvenRow47 202568 113359 84205 16375 54000 25000 44250 0 18125 0 x z 0∨
+ (yDegree x ≤ 13520∧EvenRow47 1134137232 567139830 545532108 297614262 151079754 101104816 213329754 49305984 64522623 57704754 x z
+    (137466784*((2097152+199*yDegree x)/448)))∨
+ (13520 ≤ yDegree x∧EvenRow47 9178672 4589904 4415204 2397478 1215826 2613304 1715826 386696 517087 465826 x z
+    (2886696*((2097152+133*yDegree x)/320)))∨
+ (31600 ≤ yDegree x∧EvenRow47 3205167044 1602654522 1526070290 882150250 374611750 1063414000 471285750 48337000 90631875 229600750 x z 0)
 def EvenPowers47 (data:A.TerminalData B r) (j:ℕ):Prop:=
  ∀ (x:L) (m:ℤ) {kind:TerminalSiteKind},TerminalPointRows kind (data.pointNumbers x m) →
   let n:=data.pointNumbers x m
@@ -91,7 +91,7 @@ theorem even_global47 (data:A.TerminalData B r) (input:NativeInputs A r)
  let y:=ext (A.terminalY B)
  let lead:=planeMap (D.gj 2)
  let logf:=rationalDerivative f/f
- let sites:Finset L:= terminalSupport logf ∪ (
+ let sites:Finset L:=terminalSupport logf ∪ (
   ((((terminalSupport g ∪ terminalSupport rv) ∪ (terminalSupport k ∪ terminalSupport d)) ∪
    (terminalSupport y ∪ (alphaThreeSites D ∪ orderOneSites D))) ∪ terminalSupport (ext lead)) ∪
    ((D.gj 2).map jK).roots.toFinset)
@@ -156,7 +156,7 @@ theorem even_global47 (data:A.TerminalData B r) (input:NativeInputs A r)
     J e Jn en gPow dPow f (flag.mp act) hf x⟩
   ·rename_i inactive
    have df0:rationalDerivative f=0:=by by_contra ne;exact inactive (flag.mpr ne)
-   have fe:= (ratModel_root_relations f fn).2.2.2.2.2.1 df0 x
+   have fe:=(ratModel_root_relations f fn).2.2.2.2.2.1 df0 x
    have hr:=rho_order data x m pr
    dsimp only at hr
    rw[hf,ord_pow x fn] at hr
@@ -187,7 +187,7 @@ theorem even_global47 (data:A.TerminalData B r) (input:NativeInputs A r)
  change spatialDegree rv=_ at hr
  change 2*spatialDegree d=_ at hd
  rw[hg,hy,hr] at sum
- let hits:ℤ:=∑x∈sites, if 0<ord x g then ord x y else 0
+ let hits:ℤ:=∑x∈sites,if 0<ord x g then ord x y else 0
  have paid:(M:ℚ)*hits≤cost:=mb sites
  have row:
    4*(V*(D.n3:ℤ)-A0*((D.n0+D.n1:ℕ):ℤ)+A1*(D.n1:ℤ)) ≤

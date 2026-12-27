@@ -5,8 +5,6 @@ import ProximityPrize.SubmissionBinaryLower.TEdgeBonus70
 set_option linter.all false
 set_option Elab.async false
 section ProofsExpenseGoal69
-set_option linter.all false
-set_option Elab.async false
 section UnitExpenseGoal69
 section
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
@@ -14,8 +12,6 @@ open BetaKernel.Table B6430Wall1R
 set_option maxHeartbeats 3600000
 set_option maxRecDepth 8000
 open T60
-/-- The cost implication used by both terminal reductions. Its proof is supplied
-when the two independent parts of the certificate are combined. -/
 class ExpenseProof69 : Prop where
  settle {x:ℕ → ℚ} {z:ℚ} (row:DegreeRows x)
   (hz:z≤x 8)
@@ -28,10 +24,7 @@ end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 end
 end UnitExpenseGoal69
 end ProofsExpenseGoal69
-
 section ProofsTEdgeEnd70
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open AlphaTerminalLog6430 B6430Wall1R B6430Wall1Hasse2
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
@@ -65,7 +58,7 @@ theorem edge_range70 (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next 
   rw[gPow,natDegree_pow] at d
   exact d
  have caps:=B6444Jet.joint53 A B j J e Jn en gPow dPow num sites
- have levels:H=16 ∨ H=32 ∨ H=64 ∨ H=128 ∨ H=256 ∨ H=512 ∨ 1024≤H:=by
+ have levels:H=16∨H=32∨H=64∨H=128∨H=256∨H=512∨1024≤H:=by
   by_cases up:10≤j
   ·have b:(2:ℕ)^10≤2^j:=Nat.pow_le_pow_right (by decide) up
    unfold H;omega
@@ -74,25 +67,25 @@ theorem edge_range70 (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next 
   interval_cases j <;> norm_num
  let y:ℤ:=ySrc.natDegree
  let m:=B6444Jet.Mass (A.secondG B) ySrc sites
- have rows:(H=16) ∨
-   (H=32 ∧ y≤18560 ∧ 3*m≤17408+1*y) ∨
-   (H=32 ∧ 18624≤y) ∨
-   (H=64 ∧ y≤2560) ∨
-   (H=64 ∧ 2560≤y ∧ y≤9344 ∧ 20*m≤0+11*y) ∨
-   (H=64 ∧ 9472≤y ∧ y≤11904 ∧ 25*m≤0+13*y) ∨
-   (H=64 ∧ 12032≤y ∧ y≤14208 ∧ 255*m≤13056+128*y) ∨
-   (H=64 ∧ 14336≤y) ∨
-   (H=128 ∧ 256≤y ∧ y≤8192 ∧ 5*m≤400+2*y) ∨
-   (H=128 ∧ 8448≤y) ∨
-   (H=256 ∧ 512≤y ∧ y≤3584 ∧ 3*m≤0+1*y) ∨
-   (H=256 ∧ 4096≤y) ∨
-   (H=512 ∧ 1024≤y ∧ y≤3072 ∧ 8*m≤y-1016) ∨
-   (H=512 ∧ 4096≤y) ∨
-   (H=1024 ∧ 2048≤y ∧ y≤2048 ∧ 1*m≤1+0*y) ∨
-   (1024≤H ∧ 4096≤y):=by
+ have rows:(H=16)∨
+   (H=32∧y≤18560∧3*m≤17408+1*y)∨
+   (H=32∧18624≤y)∨
+   (H=64∧y≤2560)∨
+   (H=64∧2560≤y∧y≤9344∧20*m≤0+11*y)∨
+   (H=64∧9472≤y∧y≤11904∧25*m≤0+13*y)∨
+   (H=64∧12032≤y∧y≤14208∧255*m≤13056+128*y)∨
+   (H=64∧14336≤y)∨
+   (H=128∧256≤y∧y≤8192∧5*m≤400+2*y)∨
+   (H=128∧8448≤y)∨
+   (H=256∧512≤y∧y≤3584∧3*m≤0+1*y)∨
+   (H=256∧4096≤y)∨
+   (H=512∧1024≤y∧y≤3072∧8*m≤y-1016)∨
+   (H=512∧4096≤y)∨
+   (H=1024∧2048≤y∧y≤2048∧1*m≤1+0*y)∨
+   (1024≤H∧4096≤y):=by
   rcases levels with h|h|h|h|h|h|h
   ·exact Or.inl h
-  ·have b:= (B6444Jet.caps46 A B j J e Jn en gPow dPow num sites).level32_50 h
+  ·have b:=(B6444Jet.caps46 A B j J e Jn en gPow dPow num sites).level32_50 h
    have c:=caps.p32 h
    rw[h]
    clear * - b c y m
@@ -128,7 +121,7 @@ theorem edge_range70 (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next 
     push_cast
     ring_nf
    omega
-  have last:(H=1024 ∧ 2048≤y ∧ y≤2048 ∧ 1*m≤1+0*y) ∨ (1024≤H ∧ 4096≤y):=by
+  have last:(H=1024∧2048≤y∧y≤2048∧1*m≤1+0*y)∨(1024≤H∧4096≤y):=by
    by_cases equal:H=1024
    ·have b:=caps.p1024 equal
     unfold y m ySrc at *
@@ -143,7 +136,6 @@ private theorem edge_degree70 {v:K[X]} (vn:v≠0) (S:Finset L)
  have nz:planeMap v≠0:=fun he =>
   vn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using he))
  rw[terminal_sum_degree _ S hv,spatialDegree_extend _ _ nz,spatialDegree_algebraMap]
-
 theorem edge_bypass70 (data:A.TerminalData B r) (input:NativeInputs A r)
  (j:ℕ) (level:4≤j) (J e:K[X]) (Jn:J≠0) (en:e≠0) (df:(J*e).derivative≠0)
  (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j)) (root:EL)
@@ -170,7 +162,7 @@ theorem edge_bypass70 (data:A.TerminalData B r) (input:NativeInputs A r)
  have dn:h*(∑ x∈sites,ord x log)≤ -h:=by
   rw[terminal_sum_degree _ sites Finset.subset_union_right]
   have ld:spatialDegree log≤ -1:=terminal_log_degree rn hdr
-  have :=mul_le_mul_of_nonneg_left ld (show 0≤h by dsimp only[h];positivity)
+  have:=mul_le_mul_of_nonneg_left ld (show 0≤h by dsimp only[h];positivity)
   rwa[mul_neg_one] at this
  have ac:=account data input j J e Jn en gPow dPow df sites (by
   exact Finset.subset_union_left.trans (Finset.subset_union_left.trans

@@ -115,7 +115,7 @@ structure ExteriorRootAssignment {D:KerD45Data} {S:KerD45Syzygy D} {p q r:Fld[X]
   let H:=middleExteriorOrder D x
   let r:=ROrder data x
   let t:=tauOrder data x
-  0≤ a∧0≤ H∧0≤ m x∧0≤ a+2*r∧m x≤2*(a+2*r)∧5*m x≤ a+H+8*t ∧
+  0≤ a∧0≤ H∧0≤ m x∧0≤ a+2*r∧m x≤2*(a+2*r)∧5*m x≤ a+H+8*t∧
    exteriorRootClass (tag x) a H r t (m x)
 structure ExteriorRootTotals where
  tau:ℤ
@@ -261,7 +261,7 @@ theorem native_beta_table4B_signed_degree_links {D:KerD45Data} {S:KerD45Syzygy D
   (r2:r^2=(D.gj 1*D.gj 0).derivative):
   let tbl:=mkKerD45KData S p0 m21
   q.natDegree+2*S.D2.natDegree=
-   5*((S.p.comp (X^2)).natDegree/2)+tbl.K1.natDegree+tbl.Lam1.natDegree ∧
+   5*((S.p.comp (X^2)).natDegree/2)+tbl.K1.natDegree+tbl.Lam1.natDegree∧
   spatialDegree data.rootK+2097152=
    ((S.p.comp (X^2)).natDegree/2:ℕ)+tbl.Lam1.natDegree+tbl.M0s.natDegree:=by
  let tbl:=mkKerD45KData S p0 m21
@@ -284,13 +284,13 @@ local notation "K" => BinaryIRSProfile.Field
 theorem native_beta_exact_level_data {D:KerD45Data} {S:KerD45Syzygy D}
   {p q r:K[X]} (data:NativeFlatBetaData S p q r):
   let f:=algebraMap K (AlgebraicClosure K)
-  ∃ j:ℕ,∃ d₀ e₀:K[X],j≤18∧d₀≠0∧e₀≠0∧IsCoprime d₀ e₀ ∧
-   data.d=d₀^(2^j)∧data.e=e₀^(2^j)∧(d₀*e₀).derivative≠0 ∧
-   (d₀*e₀).derivative.natDegree≤ e₀.natDegree+data.source.natDegree/(2^(j+3)) ∧
-   d₀.natDegree≤(data.d.map f).roots.toFinset.card+(d₀*e₀).derivative.natDegree ∧
+  ∃ j:ℕ,∃ d₀ e₀:K[X],j≤18∧d₀≠0∧e₀≠0∧IsCoprime d₀ e₀∧
+   data.d=d₀^(2^j)∧data.e=e₀^(2^j)∧(d₀*e₀).derivative≠0∧
+   (d₀*e₀).derivative.natDegree≤ e₀.natDegree+data.source.natDegree/(2^(j+3))∧
+   d₀.natDegree≤(data.d.map f).roots.toFinset.card+(d₀*e₀).derivative.natDegree∧
    ∀ x:AlgebraicClosure K,((data.d.map f).rootMultiplicity x)=2^j*((d₀.map f).rootMultiplicity x):=by
  dsimp only
- let Level (j:ℕ):Prop:= ∃ d e:K[X],data.d=d^(2^j)∧data.e=e^(2^j)
+ let Level (j:ℕ):Prop:=∃ d e:K[X],data.d=d^(2^j)∧data.e=e^(2^j)
  have hasLevel:Level 0:=⟨data.d,data.e,by simp⟩
  have bound (j:ℕ) (h:Level j):j≤18:=by
   obtain ⟨d,e,df,ef⟩:=h
@@ -459,7 +459,7 @@ end
 section
 theorem node_polar48 {k:ℕ} {a H ρ τ y θ γ m:ℤ}
   (B:BetaNodeOrders k a H ρ τ y θ γ m):
-  (τ=0∧a≤ betaD a ρ τ+betaNodePoleAllowance k) ∨
+  (τ=0∧a≤ betaD a ρ τ+betaNodePoleAllowance k)∨
   (0<τ∧(a≤ betaD a ρ τ∨4*a≤ betaD a ρ τ+4*H+16-4*betaWronskianConstant k)):=by
  have ha:=B.leading_nonnegative
  have ht:=B.numerator_order
@@ -600,7 +600,7 @@ variable {D:KerD45Data} {s:KerD45Syzygy D} {p q r:Fld[X]}
 open scoped Classical
 theorem native_positive_at_three (data:NativeFlatBetaData s p q r)
   (G:PlaceInputs D p q r) (i:I) (h:D.k i=3)
-  (primitive:D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+  (primitive:D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0):
   nodeLeading D i=1∧0< nodeROrder data i:=by
  obtain ⟨gamma,g4,form⟩:=data.rootK_form
@@ -636,7 +636,7 @@ local notation "jK" => algebraMap Fld L
 attribute [local irreducible] Ndom
 theorem beta_infinity48 {D:KerD45Data} {S:KerD45Syzygy D} {p q r:Fld[X]}
   (data:NativeFlatBetaData S p q r) (G:PlaceInputs D p q r):
-  ((D.gj 2).natDegree:ℤ)+4*spatialDegree data.R≤(D.W_F:ℤ)-5242874-4 ∨
+  ((D.gj 2).natDegree:ℤ)+4*spatialDegree data.R≤(D.W_F:ℤ)-5242874-4∨
   3*((D.gj 2).natDegree:ℤ)+8*spatialDegree data.R+data.source.natDegree-
    8*(data.e.natDegree:ℤ)≤3*((D.W_F:ℤ)-5242874)-8:=by
  have nz (P:Fld[X]) (hn:P≠0):planeMap P≠0:=

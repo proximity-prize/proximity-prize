@@ -75,8 +75,8 @@ theorem NativeAlphaData.TerminalData.source_orders {D:KerD45Data} {s:KerD45Syzyg
    eval_mul,eval_pow,eval_add,eval_C] using e
  dsimp only
  simp only[extended_polynomial_order]
- change ((a.rootMultiplicity x:ℤ)=0∨(b.rootMultiplicity x:ℤ)=0) ∧
-  (0<(b.rootMultiplicity x:ℤ)→(source.rootMultiplicity x:ℤ)=0) ∧
+ change ((a.rootMultiplicity x:ℤ)=0∨(b.rootMultiplicity x:ℤ)=0)∧
+  (0<(b.rootMultiplicity x:ℤ)→(source.rootMultiplicity x:ℤ)=0)∧
   ((M.rootMultiplicity x:ℤ)=0→0<(a.rootMultiplicity x:ℤ)→(source.rootMultiplicity x:ℤ)=0)
  have z (h:source.eval x≠0):(source.rootMultiplicity x:ℤ)=0:=by rw[rootMultiplicity_eq_zero h,Nat.cast_zero]
  constructor

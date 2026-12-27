@@ -9,7 +9,7 @@ open Polynomial hiding leval
 open scoped Classical BigOperators
 noncomputable section
 variable {F:Type} [Field F] [CharP F 2]
-theorem isolate72 (η:BF64 →+* F) (xs:List BF64) (n:ℕ) (hn:n=3 ∨ n=4)
+theorem isolate72 (η:BF64 →+* F) (xs:List BF64) (n:ℕ) (hn:n=3∨n=4)
  (j t:Fin 4): (linear η xs).coeff (2^n+j.val-t.val)=
   if t=j then η (atIndex xs n) else 0:=by
  split
@@ -21,7 +21,7 @@ theorem isolate72 (η:BF64 →+* F) (xs:List BF64) (n:ℕ) (hn:n=3 ∨ n=4)
  ·interval_cases k <;> rcases hn with rfl|rfl <;> simp at hk <;> omega
  ·have big:2^5≤(2:ℕ)^k:=Nat.pow_le_pow_right (by decide) h
   rcases hn with rfl|rfl <;> norm_num at hk big <;> omega
-theorem row72 (η:BF64 →+* F) (xs:List BF64) (a b:F) (w:Ix→F) (n:ℕ) (hn:n=3 ∨ n=4)
+theorem row72 (η:BF64 →+* F) (xs:List BF64) (a b:F) (w:Ix→F) (n:ℕ) (hn:n=3∨n=4)
  (j:Fin 4) (an:a≠0)
  (dv:(Polynomial.X:F[X])^32∣∑i,C (w i)*shape (linear η xs) Polynomial.X a b i):
  w (1,j)*η (atIndex xs n)+w (2,j)*η (atIndex (shift 1 xs) n)=0:=by
@@ -58,7 +58,7 @@ theorem rank72 (η:BF64 →+* F) (a b:F) (an:a≠0):
   rw[←map_mul,←map_mul]
   apply η.injective.ne
   decide +kernel
- have sol (j:Fin 4):w (1,j)=0 ∧ w (2,j)=0:=by
+ have sol (j:Fin 4):w (1,j)=0∧w (2,j)=0:=by
   have s:w (1,j)*c+w (2,j)*e=0:=row72 η _ a b w 3 (Or.inl rfl) j an z
   have t:w (1,j)*d+w (2,j)*f=0:=row72 η _ a b w 4 (Or.inr rfl) j an z
   constructor

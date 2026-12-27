@@ -29,7 +29,7 @@ private theorem level_boundsG68 (F n j r reg n3:ℕ) (h56:reg+n3≤2097152):
  let L:=levelG68 F n j r reg n3
  1000000000000*L+848706220000000*reg+1220575820000000*n3 ≤
    9635279908*1000000000000+1088771*F+2720813530000000*n+
-   10882610560000000*j+211847510000000*r ∧
+   10882610560000000*j+211847510000000*r∧
  9635279908*1000000000000+1088771*F+2720813530000000*n+
    10882610560000000*j+211847510000000*r <
    1000000000000*(L+1)+848706220000000*reg+1220575820000000*n3:=by
@@ -43,7 +43,6 @@ private theorem level_boundsG68 (F n j r reg n3:ℕ) (h56:reg+n3≤2097152):
  have hd2:=Nat.lt_div_mul_add (a:=S-848706220000000*reg-1220575820000000*n3) (b:=1000000000000) (by decide)
  unfold levelG68
  constructor<;>linarith only[eq,hd1,hd2]
-/-- The levelG68 already controls the number of active sites. -/
 theorem funds_ceiling68G68 {F n j r k reg n3 n1:ℕ} (h:RangeG68 F n j r k reg n3 n1):
  F≤14000000000000000:=by
  have up:=ceilingG68 h
@@ -99,7 +98,7 @@ theorem directBoundG68 {w n m v db dt du ix back j l g reg a h q F E:ℕ}
     10000^2*(4*w+5*(w-1048574)-20*1048575+20*ix)+3870250000*2097152+3229750000*v)
  (earned:10000*(w-1048574+4*(a+dt+ix))+34750*1477060+9500*v ≤
     E+10000*(4*db+du+4*dt+q+h)+34750*(l+j)) (degree:db≤g+a):
- RangeG68 F n j db (db+dt+ix) reg v m ∧
+ RangeG68 F n j db (db+dt+ix) reg v m∧
  5*levelG68 F n j db reg v<E+5*(10000*l+20000*j+2790*g):=by
  obtain ⟨p1,p2⟩:=ps
  have h56:reg+v≤2097152:=by clear * - shape;omega
@@ -139,9 +138,9 @@ end
 noncomputable section
 namespace Slot47
 def targetG68 (D:KerD45Data) (v:Option L) (k:List L):Prop:=
- ∃ i:I,v=some (x i) ∧ k=[y D i] ∧ (D.k i=2 ∨ D.k i=3)
+ ∃ i:I,v=some (x i)∧k=[y D i]∧(D.k i=2∨D.k i=3)
 def lowerG68 (a:Slot47) (D:KerD45Data) (v:Option L) (k:List L):ℕ:=
- if targetG68 D v k ∧ 20000≤a.d.wt k then a.d.wt k-5750 else a.d.wt k
+ if targetG68 D v k∧20000≤a.d.wt k then a.d.wt k-5750 else a.d.wt k
 def shiftedG68 (a:Slot47) (D:KerD45Data) (v:Option L):Slot47:=
  ⟨⟨a.d.keys,lowerG68 a D v,a.d.pos,by
     intro k hk
@@ -164,7 +163,7 @@ theorem value_zero68 (D:KerD45Data) (v:Option L) {i:K} (h:a.value60 i=0):
  apply Nat.eq_zero_of_le_zero
  rw[←h]
  exact Finset.sum_le_sum (s:=a.pack60 i) fun k _=>a.mass_le68 D v k
-theorem mass_grid68 {i:I} (hi:D.k i=2 ∨ D.k i=3) {t:ℕ}
+theorem mass_grid68 {i:I} (hi:D.k i=2∨D.k i=3) {t:ℕ}
  (hw:a.d.wt [y D i]=t) (ht:20000≤t):
  (a.shiftedG68 D (some (x i))).mass60 [y D i]=scale (t-5750):=by
  have h:targetG68 D (some (x i)) [y D i]:=⟨i,rfl,rfl,hi⟩
@@ -368,7 +367,7 @@ section
 def rewardG68 (M:Finset L) (i:K):ℕ:=∑v∈places M,(b.dG68 v).credit i
 theorem reward_le68 (a:Graph47 D U P S r t u g ix loss)
  (lowG:∀j∈Z₀,D.k j=0) {i:K} (hi:i∈U) :
- b.reward M i ≤ b.rewardG68 M i + 5750*good D P S t i Z₀:=by
+ b.reward M i ≤ b.rewardG68 M i+5750*good D P S t i Z₀:=by
  let A:=(fitsProjective47 D (P i) (S i*t) t)\Z₀
  let V:=A.image (fun j=>some (x j))
  have sub:∑v∈places M,(if v∈V then 5750 else 0)≤5750*good D P S t i Z₀:=by
@@ -395,7 +394,7 @@ theorem reward_le68 (a:Graph47 D U P S r t u g ix loss)
    rw[h0] at p
    norm_num at p
   ·exact ((b.mark13 j (a.clear j (by omega))).1 three).2.2 i hi sc
- let Uv:=d.d.keys.filter fun k=>Slot47.targetG68 D v k ∧ d.scored i k
+ let Uv:=d.d.keys.filter fun k=>Slot47.targetG68 D v k∧d.scored i k
  have count:Uv.card≤1:=by
   apply Finset.card_le_one.mpr
   intro k hk j hj

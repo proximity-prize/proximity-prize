@@ -4,16 +4,13 @@ import ProximityPrize.SubmissionBinaryLower.Price60
 set_option linter.all false
 set_option Elab.async false
 section ProofsLongDueLow70
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open AlphaTerminalLog6430 B6430Wall1R BetaKernel.Table
 set_option maxHeartbeats 3600000
 set_option maxRecDepth 7500
--- LLRoute73
 theorem LLFit69Low {x:ℕ→ℚ} {z:ℚ}
  (base:BareCore69 x z) (gate:StableGuard63 x z)
- (pay:LLLow70 x 0 0) : FitsBare69 x z := by
+ (pay:LLLow70 x 0 0) : FitsBare69 x z:=by
  obtain ⟨ye,ll,paid71⟩:=pay
  unfold yDegree at ye
  unfold qDegree uDegree yDegree at ll paid71
@@ -57,7 +54,7 @@ theorem LLPrice69Low {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
  (mv:MoveBare69 x z ee db dt du ix sl back) (bound:du≤db)
  (pay:LLLow70 x db (2*dt+du))
  {cash:ℚ} (paid:cash≤back) (paid72:39*db+39*(2*dt+du)≤7*(x 10/2)+32*uDegree x-29*yDegree x+7*(qDegree x-x 14)-32*qDegree x+52*(x 4+x 5)-52*x 6+32*(-32)+52*(yDegree x/3)+5*cash) :
- Price60 (x 1) (x 4) (x 5) (x 6) db dt du ix back := by
+ Price60 (x 1) (x 4) (x 5) (x 6) db dt du ix back:=by
  have base:=mv.core
  obtain ⟨ye,ll,paid71⟩:=pay
  unfold yDegree at ye
@@ -89,18 +86,14 @@ theorem LLPrice69Low {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
    ·linarith only[p9,p11,p13,p14,p15,p16,c,p,bb,gate.short41b,ye,mv.un,mv.sn,mv.ha,mv.hb,mv.bn,bound,hn,jn1,ln,l1,gn,hbad,ll]
 end ProximityPrize.SubmissionBinaryLower.T60
 end ProofsLongDueLow70
-
 section ProofsLongDueArc70
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open AlphaTerminalLog6430 B6430Wall1R BetaKernel.Table
 set_option maxHeartbeats 3600000
 set_option maxRecDepth 7500
--- LLRoute73
 theorem LLFit69Arc {x:ℕ→ℚ} {z:ℚ}
  (base:BareCore69 x z) (gate:StableGuard63 x z)
- (pay:LLArc70 x 0 0) : FitsBare69 x z := by
+ (pay:LLArc70 x 0 0) : FitsBare69 x z:=by
  obtain ⟨ye,ll,paid71⟩:=pay
  unfold yDegree at ye
  unfold qDegree uDegree yDegree at ll paid71
@@ -144,7 +137,7 @@ theorem LLPrice69Arc {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
  (mv:MoveBare69 x z ee db dt du ix sl back) (bound:du≤db)
  (pay:LLArc70 x db (2*dt+du))
  {cash:ℚ} (paid:cash≤back) (paid72:62*db+40*(2*dt+du)≤19*(x 10/2)+21*uDegree x-40*yDegree x-3*(qDegree x-x 14)-21*qDegree x+38*(x 4+x 5)-49*x 6+21*(-16)+46*((yDegree x+44)/2)+1*cash) :
- Price60 (x 1) (x 4) (x 5) (x 6) db dt du ix back := by
+ Price60 (x 1) (x 4) (x 5) (x 6) db dt du ix back:=by
  have base:=mv.core
  obtain ⟨ye,ll,paid71⟩:=pay
  unfold yDegree at ye
@@ -176,18 +169,14 @@ theorem LLPrice69Arc {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
    ·linarith only[fit.range,mv.dn,mv.tn,mv.un,mv.bn,ye,ll,n0,n3,p9,p14,p15,p16,c,bb,jn,l1,gn,hbad,mv.roof.ldet,mv.roof.lbs,mv.roof.lk,mv.roof.lq]
 end ProximityPrize.SubmissionBinaryLower.T60
 end ProofsLongDueArc70
-
 section ProofsLongDueBroad70
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open AlphaTerminalLog6430 B6430Wall1R BetaKernel.Table
 set_option maxHeartbeats 3600000
 set_option maxRecDepth 7500
--- LLRoute73
 theorem LLFit69Broad {x:ℕ→ℚ} {z:ℚ}
  (base:BareCore69 x z) (gate:StableGuard63 x z)
- (pay:LLBroad70 x 0 0) : FitsBare69 x z := by
+ (pay:LLBroad70 x 0 0) : FitsBare69 x z:=by
  obtain ⟨ye,ll,paid71,pay72⟩:=pay
  unfold yDegree at ye
  unfold qDegree uDegree yDegree at ll paid71 pay72
@@ -230,7 +219,7 @@ theorem LLPrice69Broad {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
  (gate:StableGuard63 x z) (fit:FitsBare69 x z)
  (mv:MoveBare69 x z ee db dt du ix sl back) (bound:du≤db)
  {cash:ℚ} (pay:LLBroad70 x db (2*dt+du)) (paid:cash≤back) (upper:46*db+33*(2*dt+du)≤13*(x 10/2)+20*uDegree x-33*yDegree x-20*qDegree x+50*(x 4+x 5)-36*x 6+20*(-16)+2*cash) :
- Price60 (x 1) (x 4) (x 5) (x 6) db dt du ix back := by
+ Price60 (x 1) (x 4) (x 5) (x 6) db dt du ix back:=by
  have u73:=upper
  unfold qDegree uDegree yDegree at u73
  have base:=mv.core
@@ -264,18 +253,14 @@ theorem LLPrice69Broad {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
    ·linarith only[ye,ll,paid71,n0,p9,p13,p14,p15,p16,c,p,bb,hn,l1,gn,gd,hbad,gate.short41b,mv.roof.ldet,mv.roof.lbs,mv.un,mv.sn,mv.ha,mv.floor71]
 end ProximityPrize.SubmissionBinaryLower.T60
 end ProofsLongDueBroad70
-
 section ProofsLongDueWide70
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open AlphaTerminalLog6430 B6430Wall1R BetaKernel.Table
 set_option maxHeartbeats 3600000
 set_option maxRecDepth 7500
--- LLRoute73
 theorem LLFit69Wide {x:ℕ→ℚ} {z:ℚ}
  (base:BareCore69 x z) (gate:StableGuard63 x z)
- (pay:LLWide70 x 0 0) : FitsBare69 x z := by
+ (pay:LLWide70 x 0 0) : FitsBare69 x z:=by
  obtain ⟨ye,ll,paid71,pay72⟩:=pay
  unfold yDegree at ye
  unfold qDegree uDegree yDegree at ll paid71 pay72
@@ -318,7 +303,7 @@ theorem LLPrice69Wide {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
  (gate:StableGuard63 x z) (fit:FitsBare69 x z)
  (mv:MoveBare69 x z ee db dt du ix sl back) (bound:du≤db)
  {cash:ℚ} (pay:LLWide70 x db (2*dt+du)) (paid:cash≤back) (upper:46*db+33*(2*dt+du)≤13*(x 10/2)+20*uDegree x-33*yDegree x-20*qDegree x+50*(x 4+x 5)-36*x 6+20*(-128)+2*cash) :
- Price60 (x 1) (x 4) (x 5) (x 6) db dt du ix back := by
+ Price60 (x 1) (x 4) (x 5) (x 6) db dt du ix back:=by
  have u73:=upper
  unfold qDegree uDegree yDegree at u73
  have base:=mv.core

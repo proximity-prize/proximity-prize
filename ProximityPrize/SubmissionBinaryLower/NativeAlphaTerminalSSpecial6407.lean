@@ -163,7 +163,7 @@ theorem NativeAlphaData.TerminalData.order_three_S_order {D:KerD45Data} {s:KerD4
   (p2:p^2=(D.gj 2*D.gj 0).derivative)
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (j:I) (three:D.k j=3)
-  (primitive:D.f0.map (evalRingHom (BinaryIRSProfile.domain j))≠0 ∨
+  (primitive:D.f0.map (evalRingHom (BinaryIRSProfile.domain j))≠0∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain j))≠0)
   (x:L) (ix:x=jK (BinaryIRSProfile.domain j)):
   4≤ ord x (ext data.S):=by

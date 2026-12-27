@@ -47,12 +47,12 @@ def tailFeeG (q:ℕ):ℕ:=
  2729616*(2*(seedG q-q*mG+1))+6390031056*(40*q)
 theorem select {I:Type*} [DecidableEq I] (E₀ F₀ B₀:Finset I)
   (big:544188≤2*E₀.card+F₀.card+6*B₀.card):
-  ∃ (E F B:Finset I) (half:ℕ),E⊆E₀∧F⊆F₀∧B⊆B₀ ∧
-   F.card=2*half ∧
+  ∃ (E F B:Finset I) (half:ℕ),E⊆E₀∧F⊆F₀∧B⊆B₀∧
+   F.card=2*half∧
    ((E.card+half+3*B.card=272094)∨(E.card=0∧half=0∧B.card=90698)):=by
  by_cases hB:90698≤B₀.card
  ·obtain ⟨B,bs,bc⟩:=Finset.exists_subset_card_eq hB
-  exact ⟨∅, ∅,B,0,Finset.empty_subset _,Finset.empty_subset _,bs,rfl,Or.inr ⟨rfl,rfl,bc⟩⟩
+  exact ⟨∅,∅,B,0,Finset.empty_subset _,Finset.empty_subset _,bs,rfl,Or.inr ⟨rfl,rfl,bc⟩⟩
  ·let b:=B₀.card
   let e:=min E₀.card (272094-3*b)
   let h:=272094-3*b-e

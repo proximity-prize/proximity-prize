@@ -97,8 +97,8 @@ end
 end Family47
 section
 def Jet50 (D:KerD45Data) (t:K[X]):Prop:=
- ∃A B m n H L:K[X],D.gj 2=t^4*A∧D.gj 1=t^2*B∧Family47.Mi D 1=t*m∧Family47.Mi D 2=t^3*n ∧
- IsCoprime t H∧t^2∣(t*H*A).derivative∧t^2∣(t*H*B).derivative∧t^2∣(t*H*D.gj 0).derivative ∧
+ ∃A B m n H L:K[X],D.gj 2=t^4*A∧D.gj 1=t^2*B∧Family47.Mi D 1=t*m∧Family47.Mi D 2=t^3*n∧
+ IsCoprime t H∧t^2∣(t*H*A).derivative∧t^2∣(t*H*B).derivative∧t^2∣(t*H*D.gj 0).derivative∧
  t∣H*m+L*D.gj 0∧t∣H*n+L*B∧t∣L*A
 namespace Family47
 variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}

@@ -16,10 +16,10 @@ local notation "LP" => LocalPoly (Polynomial K)
 open B6402PrimaryContact
 theorem unique_point {s m M k J r q T T1:ℕ} (hr:1≤r)
     (f:LP) (hk:twOrdGE f k) (he:∃a b,a+b=k∧twCoeff f a b≠0)
-    (hf:r<s → f.coeff 0≠0 ∧ ∀j,WtLE 1 0 0 (2*(j+1)) (f.coeff (j+1)))
+    (hf:r<s → f.coeff 0≠0∧∀j,WtLE 1 0 0 (2*(j+1)) (f.coeff (j+1)))
     (v:Pick m (M-k) (s-1) r (J-5) q T→K)
-    (hc:twOrdGE (0-f*evalV (includeV v)) M ∧
-      ∀ _ : r<s, ∀i,i≤J → Bounds ((0-f*evalV (includeV v)).coeff i) (r+2*i) J T1) : v=0:=by
+    (hc:twOrdGE (0-f*evalV (includeV v)) M∧
+      ∀ _ : r<s,∀i,i≤J → Bounds ((0-f*evalV (includeV v)).coeff i) (r+2*i) J T1) : v=0:=by
   let c:=decode (localWidth q T) (includeV v)
   have hprod:=twOrdGE_sub (twOrdGE_of_zero (A:=Polynomial K) M) hc.1
   rw[sub_sub_cancel (G:=LocalPoly (Polynomial K))] at hprod
@@ -52,9 +52,6 @@ theorem unique_point {s m M k J r q T T1:ℕ} (hr:1≤r)
     exact (bv i).slope
 end
 end ProximityPrize.SubmissionBinaryLower.Band70
-
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.Band70
 open Polynomial B6401ContactKerD B6401QuotInterp B6402SeedCoordinates
 open B6402FilteredJets B6402ProductJets B6402PrimarySystem B6402QuotientSpace
@@ -66,21 +63,19 @@ noncomputable section
 variable {K:Type*} [Field K]
 local notation "R" => Polynomial K
 local notation "LP" => LocalPoly (Polynomial K)
-noncomputable local instance : CommRing (Polynomial K) := AddMonoidAlgebra.commRing
-noncomputable local instance : CommRing (Polynomial (Polynomial K)) := AddMonoidAlgebra.commRing
-noncomputable local instance : CommRing (Fibre K) := AddMonoidAlgebra.commRing
+noncomputable local instance : CommRing (Polynomial K):=AddMonoidAlgebra.commRing
+noncomputable local instance : CommRing (Polynomial (Polynomial K)):=AddMonoidAlgebra.commRing
+noncomputable local instance : CommRing (Fibre K):=AddMonoidAlgebra.commRing
 open scoped Classical
 variable {m n s q T:ℕ}
 def emb (h:m≤n) (i:LocalBasisIdx m s):LocalBasisIdx n s:=
   ⟨i.1,by
     obtain ⟨hu,hv,hw⟩:=(mem_localBasisFinset_iff _ _ _ _ _ _).mp i.2
     exact (mem_localBasisFinset_iff _ _ _ _ _ _).mpr ⟨hu,lt_of_lt_of_le hv h,hw⟩⟩
-
-def restrictV (h:m≤n) (v:Seeds n s q T → K) : Seeds m s q T → K :=
+def restrictV (h:m≤n) (v:Seeds n s q T → K) : Seeds m s q T → K:=
   fun a=>v ⟨emb h a.1,a.2⟩
-
 theorem trim (h:m≤n) (v:Seeds n s q T→K) :
-    twOrdGE (evalV v - evalV (restrictV h v)) m := by
+    twOrdGE (evalV v - evalV (restrictV h v)) m:=by
   let a:=decode (localWidth q T) v
   let B:Finset (LocalBasisIdx n s):=Finset.univ.filter (fun i=>depth i.1<m)
   let f (i:LocalBasisIdx n s):LP:=locC (a i)*localBasisElem i.1
@@ -94,13 +89,13 @@ theorem trim (h:m≤n) (v:Seeds n s q T→K) :
       exact Subtype.ext (congrArg (fun x:LocalBasisIdx n s => x.val) he)
     · intro i hi
       obtain ⟨hu,hv,hw⟩:=(mem_localBasisFinset_iff _ _ _ _ _ _).mp i.2
-      have mem:i.1∈localBasisFinset m s :=
+      have mem:i.1∈localBasisFinset m s:=
         (mem_localBasisFinset_iff _ _ _ _ _ _).mpr ⟨hu,(Finset.mem_filter.mp hi).2,hw⟩
       exact ⟨⟨i.1,mem⟩,Finset.mem_univ _,rfl⟩
     · intro i _
       rfl
   rw[sub]
-  let c (i:LocalBasisIdx n s):K[X]:= if depth i.1<m then 0 else a i
+  let c (i:LocalBasisIdx n s):K[X]:=if depth i.1<m then 0 else a i
   have eq:evalV v - ∑i∈B,f i=multiplier c:=by
     change (∑i,f i)-∑i∈B,f i=_
     unfold B multiplier
@@ -110,10 +105,9 @@ theorem trim (h:m≤n) (v:Seeds n s q T→K) :
     by_cases hi:depth i.1<m <;> simp [c,f,hi,locC]
   rw[eq]
   exact normal_order c (fun i hh=>le_of_not_gt fun hz=>hh (if_pos hz))
-
 theorem trim_contact {M k:ℕ} (h:M≤n) (v:Seeds (n-k) s q T→K)
     (G F:LP) (ho:twOrdGE F k) (hp:twOrdGE (G-F*evalV v) M) :
-    twOrdGE (G-F*evalV (restrictV (Nat.sub_le_sub_right h k) v)) M := by
+    twOrdGE (G-F*evalV (restrictV (Nat.sub_le_sub_right h k) v)) M:=by
   have hm:=twOrdGE_mono (show M≤k+(M-k) by omega)
     (twOrdGE_mul ho (trim (Nat.sub_le_sub_right h k) v))
   have hc:=twOrdGE_add hp hm
@@ -121,9 +115,6 @@ theorem trim_contact {M k:ℕ} (h:M≤n) (v:Seeds (n-k) s q T→K)
   exact hc
 end
 end ProximityPrize.SubmissionBinaryLower.Band70
-
-set_option Elab.async false
-set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.B6407MixedTotal
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
 open B6402SeedCoordinates B6402QuotientSpace B6402MixedDegree B6402PrimarySystem
@@ -149,7 +140,6 @@ theorem total_cap_band {K:Type} [Field K] {w W s J:ℕ}
   rw[←coord_sum hw c e]
   simp only[coord,he,coeff_zero]
 variable {K:Type} [Field K] [CharP K 2] {I R B:Type*} [Fintype I] [Fintype R] [Fintype B]
-
 section
 open B6402MixedDegree B6402SeedCoordinates B6402PrimarySystem B6402RegularSystem B6402FibreSlice
 open B6402ExceptionalSystem B6402ExceptionalFibres B6402ExceptionalSupport P64LineOrder BCHKSSubstitutionVanish
@@ -160,6 +150,5 @@ local notation (priority := high) "X" => Polynomial.X
 open B6407GradedShear B6407HomogeneousShear B6407ScaledShearPullback
 open P64Caps.Weighted B6402LocatorDivision B6402LocatorOrder
 variable {K:Type} [Field K] [CharP K 2] {I R E:Type*} [Fintype I] [DecidableEq I] [Fintype R] [Fintype E]
-
 end
 end ProximityPrize.SubmissionBinaryLower.B6407MixedTotal

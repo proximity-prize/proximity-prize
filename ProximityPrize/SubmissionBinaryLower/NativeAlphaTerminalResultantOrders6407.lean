@@ -56,7 +56,7 @@ theorem terminal_resultant_lower {D:KerD45Data} (i:I) (x:L)
  rw[ix,extended_polynomial_order,←eq_rootMultiplicity_map (jK).injective]
  exact_mod_cast (le_rootMultiplicity_iff D.ResY_ne_zero).mpr (D.pow_dvd_ResY_U0 i)
 theorem terminal_leading_at_three {D:KerD45Data} (i:I) (three:D.k i=3)
-  (primitive:D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+  (primitive:D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
   (x:L) (ix:x=jK (BinaryIRSProfile.domain i)):
   ord x (ext (planeMap (D.gj 2)))=1:=by

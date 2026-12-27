@@ -1,6 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.OuterNative72
 import ProximityPrize.SubmissionBinaryLower.GateHighPeak72
-
 import ProximityPrize.SubmissionBinaryLower.GateShort63
 import ProximityPrize.SubmissionBinaryLower.TailFinish65
 import ProximityPrize.SubmissionBinaryLower.GroupOfLarge0X42Profiles6430
@@ -225,10 +224,10 @@ private theorem gate41_numeric (wf x y z v:ℕ)
   (low46:1000*(wf-5242874)+1300*(2*x+y)≤315865000+1197*v)
   (pl:wf-5242874+2*(x+y)≤520855)
   (strict:1000*(wf-5242874)+1360*(x+y)<330350001+1053*v):
-  (3*wf-8*1048575+1<2*(z*2+v*5)) ∧
-  (wf-5242874+2*(x+y)<520856) ∧
-  (wf-5242874+2*(x+y)<520856) ∧
-  (wf-5242874+(x+y)<524288) ∧
+  (3*wf-8*1048575+1<2*(z*2+v*5))∧
+  (wf-5242874+2*(x+y)<520856)∧
+  (wf-5242874+2*(x+y)<520856)∧
+  (wf-5242874+(x+y)<524288)∧
   (1000*(wf-5242874)+1360*(x+y)<330350001+1053*v):=by
  refine ⟨?_,?_,?_,?_,?_⟩<;>omega
 private theorem gate41_geometry {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q)
@@ -246,8 +245,8 @@ private theorem gate41_geometry {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q)
   (pl:f.WF-5242874+2*(count f.k 0+count f.k 1)≤520855)
   (strict:1000*(f.WF-5242874)+1360*(count f.k 0+count f.k 1)<330350001+1053*count f.k 3)
   (save:2097163+11*count f.k 3≤7*(f.WF-5242874)+8*(count f.k 0+count f.k 1) →
-   (952198*(f.WF-5242874)+1268503*(count f.k 0+count f.k 1)+86192*(exceptionalCount f+count f.k 3)≤310356000000+1095192*count f.k 3 ∧
-    925547*(f.WF-5242874)+1208279*(count f.k 0+count f.k 1)+33295*(exceptionalCount f+count f.k 3)≤292812000000+1140998*count f.k 3 ∧
+   (952198*(f.WF-5242874)+1268503*(count f.k 0+count f.k 1)+86192*(exceptionalCount f+count f.k 3)≤310356000000+1095192*count f.k 3∧
+    925547*(f.WF-5242874)+1208279*(count f.k 0+count f.k 1)+33295*(exceptionalCount f+count f.k 3)≤292812000000+1140998*count f.k 3∧
     945612*(f.WF-5242874)+1241240*(count f.k 0+count f.k 1)+71620*(exceptionalCount f+count f.k 3)≤305279000000+1097186*count f.k 3)):
   B6407LabelAlphabet.charge f<272094→Geometry f∧DerivativeGate f:=by
  intro charge
@@ -273,8 +272,8 @@ theorem gates_or_payment_6430 {u₀ u₁:I→ K} {q:ℕ} (hq:q=1∨q=2)
   (S:Finset K) (P:K→ K[X]) (Az:K→ Finset I)
   (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
   (gap44: ∀ z∈S,G_val f.WF f.k (Az z)<(if BLarge0X42.shortBand f.WF f.k then 80501 else 88501)):
-  FamilyPayment u₀ u₁ q S P Az (5940000000000000000*q-500000000*q) ∨
-   ((∀ z∈S,G_val f.WF f.k (Az z)<80501)∧ResidualWindow f∧Geometry f∧DerivativeGate f ∧
+  FamilyPayment u₀ u₁ q S P Az (5940000000000000000*q-500000000*q)∨
+   ((∀ z∈S,G_val f.WF f.k (Az z)<80501)∧ResidualWindow f∧Geometry f∧DerivativeGate f∧
     f.WF-5242874+2*(count f.k 0+count f.k 1)≤520855):=by
  have kcap (i:I):f.k i≤3:=
   BinaryOrderCap.order_le_three (by decide) _ _ f.fc f.F f.eq f.irreducible f.slope f.degree (f.ord i)
@@ -369,8 +368,8 @@ theorem gates_or_payment_6430 {u₀ u₁:I→ K} {q:ℕ} (hq:q=1∨q=2)
   plane_projection66 _ _ _ plane52
  have window:ResidualWindow f:=⟨lower,upper,hw.trans (by decide),seed,height,charge⟩
  by_cases save:2097163+11*count f.k 3≤7*(f.WF-5242874)+8*(count f.k 0+count f.k 1) →
-   (952198*(f.WF-5242874)+1268503*(count f.k 0+count f.k 1)+86192*(exceptionalCount f+count f.k 3)≤310356000000+1095192*count f.k 3 ∧
-    925547*(f.WF-5242874)+1208279*(count f.k 0+count f.k 1)+33295*(exceptionalCount f+count f.k 3)≤292812000000+1140998*count f.k 3 ∧
+   (952198*(f.WF-5242874)+1268503*(count f.k 0+count f.k 1)+86192*(exceptionalCount f+count f.k 3)≤310356000000+1095192*count f.k 3∧
+    925547*(f.WF-5242874)+1208279*(count f.k 0+count f.k 1)+33295*(exceptionalCount f+count f.k 3)≤292812000000+1140998*count f.k 3∧
     945612*(f.WF-5242874)+1241240*(count f.k 0+count f.k 1)+71620*(exceptionalCount f+count f.k 3)≤305279000000+1097186*count f.k 3)
  ·have geom:=gate41_geometry f kcap lower v3 vn refined peak fourth short short41b short63 wr72 highPeak72 pl strict save charge
   exact Or.inr ⟨closed,window,geom.1,geom.2,pl⟩
@@ -515,7 +514,7 @@ theorem highFit_payment {u₀ u₁:I→ K} {q:ℕ} (hq:q=1∨q=2)
  ·exact fun z hz=> Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨0,Finset.mem_univ _,hz⟩)
  ·rw[Fin.sum_univ_one,Finset.card_empty,zero_add]
 open B6407NativePlace in
-def Close47:Prop:=Separate49∧ScalarLaw51 ∧
+def Close47:Prop:=Separate49∧ScalarLaw51∧
  ∀ {u₀ u₁:I→ K} {q:ℕ},q=1∨q=2 → ∀ f:Model u₀ u₁ q,ResidualWindow f →
   ∀ (S:Finset K) (P:K→ K[X]) (Az:K→ Finset I),
    (∀ z∈S,Nonempty (NativeAt f z (P z) (Az z))) →
@@ -523,7 +522,7 @@ def Close47:Prop:=Separate49∧ScalarLaw51 ∧
   (∃nn:ℕ,∀ z∈S,∀ d:NativeAt f z (P z) (Az z),(denominator (d.D.gj 2)).natDegree=nn) →
   (∀z∈S,BadOn6407 u₀ u₁ (Az z)) →
   ∀ W:Finset K,W ⊆ S→10000000000000000≤ W.card →
-  ∀ cap:ℕ,(((∀ z∈W,Labels47 f P Az (@GTame47) z)∧cap=5929000000000000000) ∨
+  ∀ cap:ℕ,(((∀ z∈W,Labels47 f P Az (@GTame47) z)∧cap=5929000000000000000)∨
    ((∀ z∈W,Labels47 f P Az (@AbInput47) z)∧cap=5929000000000000000)) →
   FamilyPayment u₀ u₁ q W P Az (cap*q)
 end
@@ -540,14 +539,14 @@ def JetLabel47:Prop:=
    (∀ z∈S,2*(f.WF:ℤ)-6*wY+2< B6407Density.density f.k (Az z)) →
    ∀ z∈S,∀ d:NativeAt f z (P z) (Az z),LowRepresentative d →
     ∀ s:KerD45Syzygy d.D,
-     (d.D.gj 1≠0 → ∃ p qWr r:K[X],qWr≠0 ∧
-      p^2=(d.D.gj 2*d.D.gj 0).derivative∧qWr^2=(d.D.gj 2*d.D.gj 1).derivative ∧
+     (d.D.gj 1≠0 → ∃ p qWr r:K[X],qWr≠0∧
+      p^2=(d.D.gj 2*d.D.gj 0).derivative∧qWr^2=(d.D.gj 2*d.D.gj 1).derivative∧
       r^2=(d.D.gj 1*d.D.gj 0).derivative) →
      ∀ den:K[X][X],IsReduced ((f.F.coeff 1).coeff 4) den →
      (∀ z∈S,∀ d:NativeAt f z (P z) (Az z),
       (denominator (d.D.gj 2)).natDegree=den.natDegree) →
      CubicJetsStable f z→MiddleStable f z →Outer72.Ready f S →
-     FamilyPayment u₀ u₁ q S P Az (5940000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q) ∨
+     FamilyPayment u₀ u₁ q S P Az (5940000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q)∨
       GTame47 s∨B6407NativePlace.AbInput47 s
 def JetStabilizedPricing:Prop:=JetLabel47∧Close47
 private theorem widen {u₀ u₁:I→ K} {q:ℕ} {S E:Finset K}
@@ -574,7 +573,7 @@ theorem mergeJet47 (core:JetStabilizedPricing)
   (W:Finset K) (sub:W ⊆ S)
   (highPay:FamilyPayment u₀ u₁ q (S \ W) P Az (10000000000000000*q))
   (each: ∀ z∈W,
-   FamilyPayment u₀ u₁ q S P Az (5940000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q) ∨
+   FamilyPayment u₀ u₁ q S P Az (5940000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q)∨
    Labels47 f P Az (@GTame47) z∨Labels47 f P Az (@AbInput47) z):
   FamilyPayment u₀ u₁ q S P Az (5940000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q):=by
  classical
@@ -582,7 +581,7 @@ theorem mergeJet47 (core:JetStabilizedPricing)
  let V:=W.filter (Labels47 f P Az (@GTame47))
  have sw:V ⊆ W:=Finset.filter_subset _ _
  have val (J:Finset K) (inc:J ⊆ W) (cap:ℕ)
-   (cases:((∀z∈J,Labels47 f P Az (@GTame47) z)∧cap=5929000000000000000) ∨
+   (cases:((∀z∈J,Labels47 f P Az (@GTame47) z)∧cap=5929000000000000000)∨
     ((∀z∈J,Labels47 f P Az (@AbInput47) z)∧cap=5929000000000000000)):
    FamilyPayment u₀ u₁ q J P Az (cap*q):=by
   by_cases large:10000000000000000≤ J.card
@@ -601,7 +600,7 @@ theorem mergeJet47 (core:JetStabilizedPricing)
  have payW:FamilyPayment u₀ u₁ q W P Az (5929000000000000000*q+1000*q):=by
   by_cases large:1000≤ V.card
   ·have gs: ∀z∈V,Labels47 f P Az (@GTame47) z:=fun _ hz=> (Finset.mem_filter.mp hz).2
-   have empty:W \ V = ∅ :=by
+   have empty:W \ V = ∅:=by
     apply Finset.eq_empty_iff_forall_notMem.mpr
     exact fun z hz=> core.2.1 hq f window P Az V large gs z (av z hz)
    exact combine47 sw b (small_payment47 (by rw[empty,Finset.card_empty];omega))

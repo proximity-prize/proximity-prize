@@ -30,7 +30,7 @@ private theorem order46 (a b c δ R M κ:K[X]) (x y:K)
   (hκ:hasseDeriv 2 M=κ*M.derivative) (flat:δ.derivative=0)
   (dom:M.eval x=0) (lead:(X-C x)∣a) (mid:(X-C x)^2∣b)
   (root:(X-C x)^4∣a*(C y)^4+b*(C y)^2+c):
-  (X-C x)^3∣op a κ (M*(b*R^2+c*δ^2)) ∧
+  (X-C x)^3∣op a κ (M*(b*R^2+c*δ^2))∧
   (R.eval x=δ.eval x*y→(X-C x)^7∣op a κ (M*(b*R^2+c*δ^2))):=by
  let ℓ:=X-C x
  have ln:ℓ≠0:=X_sub_C_ne_zero _
@@ -110,7 +110,7 @@ theorem peaks_E (f:Twin s):loc (peaks D)^3∣f.E:=by
   let x:=BinaryIRSProfile.domain i
   let y:=BinaryIRSProfile.domain j
   have hn:y-x≠0:=sub_ne_zero.mpr (fun h=> hij (BinaryIRSProfile.domain.injective h.symm))
-  refine ⟨C (y-x)⁻¹,-C (y-x)⁻¹, ?_⟩
+  refine ⟨C (y-x)⁻¹,-C (y-x)⁻¹,?_⟩
   change C (y-x)⁻¹*(X-C x)+ -C (y-x)⁻¹*(X-C y)=1
   calc
    _=C (y-x)⁻¹*C (y-x):=by rw[map_sub];ring
@@ -294,7 +294,7 @@ open B6407Prefix B6407Prefix.N47 B6407Prefix.Sphere47
 open Darboux51.Push
 theorem peakOrd51 (ct:ChartNative47 D) (i:I) (k:D.k i=3):
   (D.gj 2).rootMultiplicity (BinaryIRSProfile.domain i)=1:=by
- have b:D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+ have b:D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0:=by
   by_contra! h
   have a:residue (sh D i)=0:=by
@@ -304,10 +304,8 @@ theorem peakOrd51 (ct:ChartNative47 D) (i:I) (k:D.k i=3):
   rw[sfMap,resMap47,shifted_fibre,h.1]
   simp
  exact (B6407HighThreeProfile.order_three_fibre i k b).2.2.2
-/-- The residual quartic needs just three orders at the marked direction.
-The simple locator contributes the fourth order required by the operator. -/
 def deepFour54 (D:KerD45Data) (i:I) (d:ℕ):Prop:=
-  (X-C (BinaryIRSProfile.domain i))^(d+1)∣D.gj 1 ∧
+  (X-C (BinaryIRSProfile.domain i))^(d+1)∣D.gj 1∧
   (X-C (BinaryIRSProfile.domain i))^(d+3)∣D.gj 2*C (D.y i)^4+D.gj 1*C (D.y i)^2+D.gj 0
 namespace Twin
 theorem m4LowOp (a b c δ R M κ:K[X]) (x y:K) (hκ:hasseDeriv 2 M=κ*M.derivative)

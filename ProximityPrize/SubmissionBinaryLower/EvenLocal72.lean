@@ -1,5 +1,4 @@
 import ProximityPrize.SubmissionBinaryLower.EvenMid72
-
 import ProximityPrize.SubmissionBinaryLower.TZH4New66
 import ProximityPrize.SubmissionBinaryLower.Root67
 import ProximityPrize.SubmissionBinaryLower.PayD53

@@ -13,7 +13,6 @@ local notation "L" => AlgebraicClosure K
 local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
 noncomputable section
-
 theorem poleBoost_sum72 (t:K[X]) (tn:t≠0) (V:Finset L) :
  (∑ x∈V,25*max (2*ord x (ext (planeMap t))-2) 0)≤(poleBoost72 t:ℤ):=by
  let p:=t.map jK
@@ -51,7 +50,6 @@ theorem poleBoost_sum72 (t:K[X]) (tn:t≠0) (V:Finset L) :
  omega
 end
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
 open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
@@ -74,7 +72,7 @@ theorem boost_le72 (ct:ChartNative47 D) (tp:TInput47 D t) :
   intro x
   by_cases h:zmap x r=0
   ·right
-   have van {p:K[X]} (rp:r∣p):zmap x p=0:=by obtain ⟨w,rfl⟩:=rp; rw[map_mul,h,zero_mul]
+   have van {p:K[X]} (rp:r∣p):zmap x p=0:=by obtain ⟨w,rfl⟩:=rp;rw[map_mul,h,zero_mul]
    have ht:=van rt
    have n:zmap x (D.gj 0).derivative≠0:=by
     refine primitive_at ct x ?_ ?_ (van rc) ?_ ?_ (van (rt.trans m1))
@@ -101,7 +99,6 @@ theorem boost_le72 (ct:ChartNative47 D) (tp:TInput47 D t) :
  omega
 end Projective47
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical

@@ -18,15 +18,15 @@ noncomputable section
 namespace Narrow52
 variable {F:Type} [Field F]
 section
-def base52:List BF64:=[elt 14420655465752952238,elt 4710471732561905925,elt 10831700162888645672,elt 12520946048692256141,elt 6499741950313146293,elt 3163616784797158899,elt 8108592117424070881]
-def top52:List BF64:=[elt 5350820038331330747,elt 8613978429838502255,elt 14261670969345297925,elt 12254737762656960975,elt 10182419844843396460,elt 17961042017278059423,elt 17727181491632236913,elt 1]
+def base52:List BF64:=[elt 0xc82075be007ffdae,elt 0x415ef51567df0905,elt 0x9651ede8ca84bc28,elt 0xadc35617ac21fd8d,elt 0x5a33b8dde01ea7b5,elt 0x2be76cb4474c4df3,elt 0x70878191d39820e1]
+def top52:List BF64:=[elt 0x4a41ee7999c7f0bb,elt 0x778affbe3d66a96f,elt 0xc5eba22f5f53ce05,elt 0xaa11931116bbc1cf,elt 0x8d4f38e66dc75d6c,elt 0xf942708d93b9639f,elt 0xf60399a4dd9e6971,elt 1]
 theorem split (η:BF64 →+* F) [CharP F 2]:
   linear η high5=linear η base52+(linear η top52)^128:=by
  have h:high5=plus base52 (shift 7 top52):=by decide +kernel
  rw[show (128:ℕ)=2^7 by decide,linear_shift,h]
  unfold linear
  rw[lplus]
-def BitForm (f:F[X]):Prop:= Sparse f∧f.natDegree≤128
+def BitForm (f:F[X]):Prop:=Sparse f∧f.natDegree≤128
 private theorem bits {f:F[X]} (sf:BitForm f) {n:ℕ} (hn:f.coeff n≠0):
   n≤8∨n=16∨n=32∨n=64∨n=128:=by
  by_cases h:n≤8
@@ -418,7 +418,7 @@ private theorem narrow (f:Frame S 128 16384 Hi Lo p)
   (no: ¬ Cut S ((16819+S.U.natDegree)/3)) {A B C₀ D:F[X]}
   (dA:A.natDegree≤435) (dB:B.natDegree≤435) (dC:C₀.natDegree≤435) (dD:D.natDegree≤435)
   (eq:(A*Hi+C₀)*S.U=(B*Hi+D)*S.e^S.ℓ):A=0∧B=0∧C₀=0∧D=0:=by
- have ex:S.e^S.ℓ∣A*Hi+C₀:= f.redU.symm.dvd_of_dvd_mul_right ⟨B*Hi+D,by rw[eq,mul_comm]⟩
+ have ex:S.e^S.ℓ∣A*Hi+C₀:=f.redU.symm.dvd_of_dvd_mul_right ⟨B*Hi+D,by rw[eq,mul_comm]⟩
  obtain ⟨W,hw⟩:=ex
  rw[mul_comm (S.e^S.ℓ)] at hw
  have hx:B*Hi+D=W*S.U:=by
@@ -448,7 +448,7 @@ private theorem independent (f:Frame S 128 16384 Hi Lo p)
   (w:Bool × Bool × Fin (435+1) → F) (hn:w≠0):
   (∑ i,C (w i)*square Hi 1 S.U (S.e^S.ℓ) 435 i)≠0:=by
  let r (i j:Bool):=row (fun t => w (i,j,t))
- let g (i:Bool) := ∑ j,pick S.U (S.e^S.ℓ) j*r i j
+ let g (i:Bool):=∑ j,pick S.U (S.e^S.ℓ) j*r i j
  have eq:(∑ i,C (w i)*square Hi 1 S.U (S.e^S.ℓ) 435 i)=∑ i,pick Hi 1 i*g i:=by
   rw[Fintype.sum_prod_type]
   apply Finset.sum_congr rfl
@@ -536,14 +536,14 @@ attribute [local irreducible] Ndom
 noncomputable section
 section
 variable {F:Type} [Field F] [CharP F 2] {S:Source F} {p:F[X]} (η:BF64 →+* F)
-private def vec8:List BF64:=[elt 8579163616932992086,elt 14201539980197455030,elt 380895073862046077,elt 15005724791827166294]
+private def vec8:List BF64:=[elt 0x770f4fdaf13f1456,elt 0xc516015e772d64b6,elt 0x549360d363e517d,elt 0xd03f0b31c6217456]
 private theorem hi8:readVec η 6 vec8 (linear η high8)=1:=by
  rw[read_linear,show dot 6 vec8 high8=1 by decide +kernel,map_one]
 private theorem lo8_0:readVec η 6 vec8 ((linear η low8)^(2^0))=0:=by
  rw[linear_shift,read_linear,show dot 6 vec8 (shift 0 low8)=0 by decide +kernel,map_zero]
 private theorem lo8_1:readVec η 6 vec8 ((linear η low8)^(2^1))=0:=by
  rw[linear_shift,read_linear,show dot 6 vec8 (shift 1 low8)=0 by decide +kernel,map_zero]
-private def vec9:List BF64:=[elt 12896990603122257228,elt 9652093818385525639]
+private def vec9:List BF64:=[elt 0xb2fb509f52a72d4c,elt 0x85f32030579ceb87]
 private theorem hi9:readVec η 6 vec9 (linear η high9)=1:=by
  rw[read_linear,show dot 6 vec9 high9=1 by decide +kernel,map_one]
 private theorem lo9_0:readVec η 6 vec9 ((linear η low9)^(2^0))=0:=by
@@ -832,7 +832,6 @@ theorem caps52 (A:NativeAlphaData s p q R T)
 end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet
 end UnitJMass52
-
 section UnitJPaint65
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 6600
@@ -859,7 +858,7 @@ theorem bits {p:F[X]} (hp:Sparse p) {n:ℕ} (hn:p.coeff n≠0) (hi:n<128):
 theorem power (p:F[X]) (r j:ℕ) :
   (p^(2^j)).coeff (r*2^j)=(p.coeff r)^(2^j):=by
  have eq:p=∑n∈p.support,monomial n (p.coeff n):=p.sum_monomial_eq.symm
- conv => lhs; rw[eq,sum_pow_char_pow,finsetSum_coeff]
+ conv => lhs;rw[eq,sum_pow_char_pow,finsetSum_coeff]
  rw[Finset.sum_eq_single r]
  ·rw[monomial_pow,coeff_monomial,Finsupp.single_eq_same]
  ·intro x _ nx

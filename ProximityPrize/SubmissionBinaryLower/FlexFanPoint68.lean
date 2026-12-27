@@ -20,8 +20,8 @@ theorem fifthPos60 [Infinite L] {D b extra:ℕ} (v:Inputs g B d e P Q a k M) (po
   {f:L[X][X]} (fd:f.natDegree≤5) (fp:f.map (evalRingHom 0)≠0)
   (pay:∀i,X^(a i+D)∣form f 5 (P i) (Q i)) (cl:Cluster P Q p b)
   (η:ℝ) (le:0≤6*η):
-  ∃R T H U:ℝ,H≤w∧U≤1∧T≤(b:ℝ)+1∧H≤R∧U≤T∧3*R+3*(D:ℝ)*T≤15 ∧0≤R ∧
-   ((Trial f 5 P Q p 4∨(D=1∧Trial g d P Q p 3))→H+D*U≤4) ∧
+  ∃R T H U:ℝ,H≤w∧U≤1∧T≤(b:ℝ)+1∧H≤R∧U≤T∧3*R+3*(D:ℝ)*T≤15∧0≤R∧
+   ((Trial f 5 P Q p 4∨(D=1∧Trial g d P Q p 3))→H+D*U≤4)∧
    ∀z l:ℝ,6*z*∑i,(a i:ℝ)+6*z*η*∑i,(p i:ℝ)-
     ((resultant g B d e).rootMultiplicity 0:ℝ)-3*z^2*∑i,∑j,kernel P Q M i j≤
      3*η^2+6*η*H-(3*(D:ℝ)+extra)*R+6*l*(R-z*Fintype.card I+η*U)+3*l^2*T:=by
@@ -190,7 +190,6 @@ theorem heavyQuote62 {d w b D:ℕ} (hd:D≤d) (dp:0<d) (q:(D=1∧d=1∧w≤4)∨
  have h1:¬(D=1∧peak):=by omega
  have h2:¬(D=2∧w=2):=by omega
  rw[if_neg h1,if_neg h2]
- -- Retain the full vertical order in the volume inequality.
  have h:=paid (zFlex60 e/Fintype.card I) D
  rw[dz] at h
  have nn:(2:ℝ)≤D:=by exact_mod_cast l
@@ -219,7 +218,6 @@ theorem heavyQuote62 {d w b D:ℕ} (hd:D≤d) (dp:0<d) (q:(D=1∧d=1∧w≤4)∨
   norm_num[zFlex60,etaFlex60] at b hr ⊢
   linarith only[b,ar,hr,tu,rn,hz]
  interval_cases e<;>norm_num[zFlex60,etaFlex60] at h ⊢<;> (first | contradiction | linarith only[h,ar,hr,dr,dt,nn,rn])
-/-- A reduced direction outside the cubic contact locus has a trial of order two. -/
 theorem slopeTwo63 {a b c:L[X]} {x:L} (src:h=C a*X^4+C b*X^2+C c)
  (thin:X^1∣b→¬X^3∣h.eval (C x)):
  ∃T:L[X],T.eval 0=x∧¬X^3∣h.eval T:=by
@@ -257,7 +255,7 @@ theorem paintFour60 {x:L} {w d:ℕ} {z:ℝ}
  ·have dl:(2:ℝ)≤d:=by exact_mod_cast show 2≤d by omega
   subst z
   rcases wh with rfl|rfl
-  ·have l3:3≤d ∨ d=2:=by omega
+  ·have l3:3≤d∨d=2:=by omega
    rcases l3 with l3|rfl
    ·have fee:=heavyQuote62 (D:=d) le_rfl lo (.inr ⟨rfl,.inr ⟨by omega,by omega⟩⟩) v fac pr fixed unit he top trial u fd fp pay peak test third
     simp only[if_pos l3,ne,false_and,if_false] at fee
@@ -280,10 +278,6 @@ theorem paintFour60 {x:L} {w d:ℕ} {z:ℝ}
 section
 variable {h H B f:L[X][X]} {e:ℕ} {P Q:I→ L[X]} {a p:I→ℕ} {x:L}
 variable [Infinite L] [Nonempty I]
-/-- At a singly marked place, separate a primitive auxiliary polynomial from
-    the case with a vertical factor. Removing one factor of X costs one
-    interpolation condition but gives four units of resultant order. The
-    degree-five test still supplies the full joint projection bound. -/
 theorem oneMark65 {b:ℕ} (v:Wall h B e P Q a)
   (fac:h=C (X^1)*H) (pr:H.map (evalRingHom 0)≠0)
   (fixed:quotaV h B e P Q a) (unit:∀i,(Q i).eval 0≠0) (lo:13≤e) (he:e≤15)

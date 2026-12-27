@@ -19,9 +19,7 @@ local notation "ext" => extend (algebraMap K L)
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]} {R T:E}
 variable {A:NativeAlphaData s p q R T}
 variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
-
 local notation "∂" => rationalDerivative
-
 private theorem contactAux72 (x:L) {a b f d:EL} (an:a≠0) (bn:b≠0) (fn:f≠0)
  (eq:f+1=a+b) (dn:d≠0) (sn:∂ a/a+d≠0) (fp:0<ord x f) (bp:0<ord x b) :
  min (min (ord x f-1) (ord x b-1)) (ord x d)≤ord x (∂ a/a+d):=by
@@ -42,20 +40,17 @@ private theorem contactAux72 (x:L) {a b f d:EL} (an:a≠0) (bn:b≠0) (fn:f≠0)
  have hl:=min_le_ord_add x (div_ne_zero z an) dn sn
  rw[ord_div x z an,hu] at hl
  clear * - hl hd lo;omega
-
 theorem contactDirection72 (data:A.TerminalData B r) (x:L) (m:ℤ) :
  ord x (ext data.direction)=(data.pointNumbers x m).firstDirection-(data.pointNumbers x m).secondNumerator:=by
  change _=ord x (ext R)-ord x (ext (planeMap (A.secondG B)))
  have z:=congrArg (ord x) (congrArg ext data.R_eq)
  rw[map_mul,ord_mul x (extN5 data.secondG_ne) (extend_ne data.direction_ne)] at z
  exact (eq_sub_iff_add_eq.mpr ((add_comm _ _).trans z.symm))
-
 theorem contactMiddle72 (data:A.TerminalData B r) (input:NativeInputs A r) (x:L) (m:ℤ) :
  ord x (ext (planeMap (D.gj 1)/planeMap Ndom))=(data.pointNumbers x m).middle:=by
  have mn:Ndom≠0:=by intro hz;have a:=B6407ExteriorNative.locator_degree;rw[hz,natDegree_zero] at a;omega
  rw[map_div₀,ord_div x (extN5 input.bn) (extN5 mn)]
  rfl
-
 theorem contactFee72 (data:A.TerminalData B r) (input:NativeInputs A r) (x:L) (e:K[X])
  (dPow:B.den=e^(2^5)) {f:EL} (hf:rho data=f^((2:ℕ)^0))
  {kind:TerminalSiteKind} {m:ℤ} (pr:TerminalPointRows kind (data.pointNumbers x m))
@@ -68,7 +63,7 @@ theorem contactFee72 (data:A.TerminalData B r) (input:NativeInputs A r) (x:L) (e
  let l:=ext (planeMap (D.gj 1)/planeMap Ndom)
  let h:=ord x (∂ (l*ext data.direction)/(l*ext data.direction))+ord x l
  ∀ b:ℤ,b≤n.middle →
-   b-(b-w)%2≤h ∧
+   b-(b-w)%2≤h∧
    (0<ord x f → r+i<2*g →
     min (min (b+ord x f-1) (b+g-(r+i)/2-1)) (2*r-n.finalSource-n.leading)≤h):=by
  intro n i g t w l h b low

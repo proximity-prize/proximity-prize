@@ -2,8 +2,6 @@ import ProximityPrize.SubmissionBinaryLower.UnitChain72
 set_option linter.all false
 set_option Elab.async false
 section ProofsUnitTickets72x12
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
 set_option maxHeartbeats 2200000
 set_option maxRecDepth 6000
@@ -35,10 +33,7 @@ theorem unitBuy851x36 {l c:ℕ} (lo:851≤c) (s:36*l≤c):UnitCoupon72 l c 90000
  ·exact unitShrink72 (by exact_mod_cast lo) unitBuy851x36row1
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
 end ProofsUnitTickets72x12
-
 section ProofsUnitTickets72x9
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
 set_option maxHeartbeats 2200000
 set_option maxRecDepth 6000
@@ -245,10 +240,7 @@ theorem unitBuy691x36 {l c:ℕ} (lo:691≤c) (hi:c≤850) (s:36*l≤c):UnitCoupo
  ·exact unitShrink72 (by exact_mod_cast lo) unitBuy691x36row1
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
 end ProofsUnitTickets72x9
-
 section ProofsUnitTickets72x6
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
 set_option maxHeartbeats 2200000
 set_option maxRecDepth 6000
@@ -499,10 +491,7 @@ theorem unitBuy375x36 {l c:ℕ} (lo:375≤c) (hi:c≤443) (s:36*l≤c):UnitCoupo
  ·exact unitShrink72 (by exact_mod_cast lo) unitBuy375x36row1
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
 end ProofsUnitTickets72x6
-
 section ProofsUnitTickets72x3
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
 set_option maxHeartbeats 2200000
 set_option maxRecDepth 6000

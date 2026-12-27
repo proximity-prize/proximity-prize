@@ -46,13 +46,12 @@ theorem force {p h:B} {M N H b j w L T:ℕ}
    exact ⟨by omega,natDegree_mul_le.trans_lt (by omega)⟩
   ·rw[strip_scan];exact vh.symm
  exact (dvd_add_left (dvd_mul_of_dvd_right pd X)).mp (show h^(2*b)∣strip p from ⟨_,eq⟩)
-
 def coeffMap (r y:ℕ):P→ₗ[K]B where
  toFun:=fun g=>cf g r y
  map_add':=by intros;simp[cf]
  map_smul':=by intros;simp[cf]
 abbrev Batch (h:B) (s b M N H:ℕ):=Fin (s+2*b)→Fin 5→Tests h b M N H
-def batch (h:B) (s b M N H:ℕ):P→ₗ[K]Batch h s b M N H :=
+def batch (h:B) (s b M N H:ℕ):P→ₗ[K]Batch h s b M N H:=
  LinearMap.pi (fun i=> LinearMap.pi (fun j=> (test h b M N H).comp (coeffMap i.val j.val)))
 theorem batch_rank {h:B} {H:ℕ} (hh:peak h H) (hn:h≠0) (s b M N:ℕ):
  Module.finrank K (Batch h s b M N H)≤(s+2*b)*5*(b*h.natDegree*N+M*(2*b*H)):=by

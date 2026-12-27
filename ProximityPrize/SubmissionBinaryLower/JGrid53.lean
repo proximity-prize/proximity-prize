@@ -90,7 +90,7 @@ theorem locator_height_le_6422 (A:NativeAlphaData s p q R T)
  have hf:2^j*(a.natDegree-e.natDegree)=524288:=by
   rw[Nat.mul_sub,dg]
   omega
- have bound:(2:ℕ)^j≤2^19 :=
+ have bound:(2:ℕ)^j≤2^19:=
   Nat.le_of_dvd (by decide:0<524288) ⟨_,hf.symm⟩
  exact (Nat.pow_le_pow_iff_right (by decide:1<(2:ℕ))).mp bound
 theorem locator_degree_exact_6422 (A:NativeAlphaData s p q R T)
@@ -182,10 +182,10 @@ local notation "emb" => (algebraMap BF64 K)
 attribute [local irreducible] Ndom
 noncomputable section
 section
-def Mass (G U:K[X]) (sites:Finset L):ℤ :=
+def Mass (G U:K[X]) (sites:Finset L):ℤ:=
  ∑ x∈sites,if 0<ord x (ext (planeMap G)) then ord x (ext (planeMap U)) else 0
-def Witness (S:Source K) (B:ℕ):Prop :=
- ∃ (r:ℕ),0< r∧∃ q:L[X],q≠0∧q.natDegree<(B+1)*r ∧
+def Witness (S:Source K) (B:ℕ):Prop:=
+ ∃ (r:ℕ),0< r∧∃ q:L[X],q≠0∧q.natDegree<(B+1)*r∧
   ∀ x:L,(S.J.map jK).eval x=0 → (S.U.map jK).eval x=0 → r≤ q.rootMultiplicity x
 variable {S:Source K} {P D:ℕ} {h l p:K[X]}
 theorem Frame.witness (f:Frame S P D h l p) {B:ℕ} (a:Cut S B) :
@@ -213,7 +213,7 @@ theorem Frame.single {xs ys:List BF64}
   rw[←hb] at hv hu
   have unit (y:L) (hy:common y):IsUnit (S.e.eval₂ jK y):=by
    obtain ⟨d,hd⟩:=natDegree_eq_zero.mp dx
-   have nd:d≠0:=by intro z;apply f.en; rw[←hd,z,map_zero]
+   have nd:d≠0:=by intro z;apply f.en;rw[←hd,z,map_zero]
    rw[←hd,eval₂_C]
    exact (isUnit_iff_ne_zero.mpr nd).map jK
   have value (y:L) (hy:common y) :
@@ -252,14 +252,14 @@ theorem Frame.bound (f:Frame S P D h l p) (j:ℕ) (U:K[X])
  have cap:(r:ℤ)*Mass (S.J^(2^j)) U sites≤(q.natDegree:ℤ):=by
   unfold Mass
   rw[Finset.mul_sum]
-  apply le_trans (b := ∑ x∈sites,((q.rootMultiplicity x):ℤ))
+  apply le_trans (b:=∑ x∈sites,((q.rootMultiplicity x):ℤ))
   ·apply Finset.sum_le_sum
    intro x _
    rw[extended_polynomial_order,extended_polynomial_order]
    split
    ·next pos =>
      have pos':0<((S.J ^ (2^j)).map jK).rootMultiplicity x:=by omega
-     have hr:(((S.J ^ (2^j)).map jK).eval x)=0 :=
+     have hr:(((S.J ^ (2^j)).map jK).eval x)=0:=
       (rootMultiplicity_pos ((Polynomial.map_ne_zero_iff (jK).injective).mpr
        (pow_ne_zero _ f.jn))).mp pos'
      rw[Polynomial.map_pow,eval_pow] at hr
@@ -267,7 +267,7 @@ theorem Frame.bound (f:Frame S P D h l p) (j:ℕ) (U:K[X])
       by_contra ne
       exact (pow_ne_zero _ ne) hr
      by_cases hy:0<(U.map jK).rootMultiplicity x
-     ·have yz:(U.map jK).eval x=0 :=
+     ·have yz:(U.map jK).eval x=0:=
        (rootMultiplicity_pos (ys.map (f:=jK)).ne_zero).mp hy
       have up:=cut x jz (by simp[eq,yz])
       have yp:=rootMultiplicity_le_one_of_separable (ys.map (f:=jK)) x
@@ -301,9 +301,9 @@ theorem prepareExact66 (A:NativeAlphaData s p q R T)
   (split:Ndom=linear emb lo+(linear emb hi)^(2^(j+2))) :
   let U:=alphaY (C A.eta) B.num B.den
   ∃ (S:Source K) (a:K[X]),
-   Frame S (2^(j+2)) D0 (linear emb hi) (linear emb lo) a ∧
-   S.J=J ∧ S.U=C (A.gamma^4)*U ∧
-   S.U.natDegree=U.natDegree∧S.U.Separable∧B.den.natDegree=2^j*S.e.natDegree ∧
+   Frame S (2^(j+2)) D0 (linear emb hi) (linear emb lo) a∧
+   S.J=J∧S.U=C (A.gamma^4)*U∧
+   S.U.natDegree=U.natDegree∧S.U.Separable∧B.den.natDegree=2^j*S.e.natDegree∧
    ∀ M:ℕ,Witness S M → Mass (A.secondG B) U sites≤(M:ℤ):=by
  intro U
  let a:=J+linear emb hi*e
@@ -348,7 +348,7 @@ theorem prepareExact66 (A:NativeAlphaData s p q R T)
   rw[dx,de,show (2:ℕ)^(j+2)=2^j*4 by rw[pow_add];rfl,
    show (2:ℕ)^j*4/2=2*2^j by omega,show 2^j*4*e.natDegree=4*(2^j*e.natDegree) by ring,
    Nat.add_comm]
- have frame:Frame S (2^(j+2)) D0 (linear emb hi) (linear emb lo) a :=
+ have frame:Frame S (2^(j+2)) D0 (linear emb hi) (linear emb lo) a:=
   ⟨rfl,⟨j+2,rfl⟩,jn,en,un,red,redU,add_linear _ _,add_linear _ _,ej,eu,jd,du⟩
  have fresh:V.Separable:=scaleSeparable64 ys gn
  refine ⟨S,a,frame,rfl,rfl,vd,fresh,de,?_⟩
@@ -366,8 +366,8 @@ theorem prepareFresh64 (A:NativeAlphaData s p q R T)
   (split:Ndom=linear emb lo+(linear emb hi)^(2^(j+2))) :
   let U:=alphaY (C A.eta) B.num B.den
   ∃ (S:Source K) (a:K[X]),
-   Frame S (2^(j+2)) D0 (linear emb hi) (linear emb lo) a ∧
-   S.U.natDegree=U.natDegree∧S.U.Separable∧B.den.natDegree=2^j*S.e.natDegree ∧
+   Frame S (2^(j+2)) D0 (linear emb hi) (linear emb lo) a∧
+   S.U.natDegree=U.natDegree∧S.U.Separable∧B.den.natDegree=2^j*S.e.natDegree∧
    ∀ M:ℕ,Witness S M → Mass (A.secondG B) U sites≤(M:ℤ):=by
  intro U
  obtain ⟨S,a,f,_,_,dy,sep,de,bound⟩:=
@@ -384,8 +384,8 @@ theorem prepare (A:NativeAlphaData s p q R T)
   (split:Ndom=linear emb lo+(linear emb hi)^(2^(j+2))) :
   let U:=alphaY (C A.eta) B.num B.den
   ∃ (S:Source K) (a:K[X]),
-   Frame S (2^(j+2)) D0 (linear emb hi) (linear emb lo) a ∧
-   S.U.natDegree=U.natDegree∧B.den.natDegree=2^j*S.e.natDegree ∧
+   Frame S (2^(j+2)) D0 (linear emb hi) (linear emb lo) a∧
+   S.U.natDegree=U.natDegree∧B.den.natDegree=2^j*S.e.natDegree∧
    ∀ M:ℕ,Witness S M → Mass (A.secondG B) U sites≤(M:ℤ):=by
  intro U
  obtain ⟨S,a,h,d,_,v,m⟩:=prepareFresh64 A B j J e jn en gd ed num sites lo hi D0 hD ld split
@@ -397,8 +397,8 @@ structure Caps (H z y m:ℤ):Prop where
  level64:H=64→y≤7808→3*m≤8448+y
  level128:H=128→(y≤4096∧100*m≤43000+59*y)∨4352≤ y
  level256:H=256 →
-  (y=512∧z=0∧m≤1)∨(y=1024∧z=0∧m≤128) ∨
-  (y=1536∧z=256∧m≤480)∨(y=2048∧m≤880) ∨
+  (y=512∧z=0∧m≤1)∨(y=1024∧z=0∧m≤128)∨
+  (y=1536∧z=256∧m≤480)∨(y=2048∧m≤880)∨
   (y=2560∧z=512∧m≤1600)∨3072≤ y
  level512:H=512 →
   (y=1024∧z=0∧m≤1)∨(y=2048∧z=0∧m≤256)∨3072≤ y
@@ -729,13 +729,12 @@ local notation "Lo" => (linear η low7)
 local notation "Hi" => (linear η high7)
 end NewGrid
 structure Caps48 (H z y m:ℤ):Prop extends Caps46 H z y m where
- level128_48:H=128→(y≤2048∧5*m≤4100+y)∨(2304≤ y∧5*m≤500+3*y) ∨
+ level128_48:H=128→(y≤2048∧5*m≤4100+y)∨(2304≤ y∧5*m≤500+3*y)∨
   (3584≤ y∧100*m≤43000+59*y)∨4608≤ y
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
 end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet
 end UnitJMass48
-
 section UnitJGrid53
 namespace ProximityPrize.SubmissionBinaryLower.B6444Jet
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace B6430Wall1R
@@ -754,8 +753,8 @@ section
 variable {F:Type} [Field F] [CharP F 2] {S:Source F} {P D r:ℕ} {h l p:F[X]}
 def Offset52 (S:Source F) (P r:ℕ) (h:F[X]) (η:BF64 →+* F)
   (w:List BF64) (v:ℕ):Prop:=
- ∃ q g:F[X],Packed S 0 (r*S.ℓ) 0 q ∧
-  Pattern P (denom S r) (denom S r*h+q) g∧readVec η 5 w g=1 ∧
+ ∃ q g:F[X],Packed S 0 (r*S.ℓ) 0 q∧
+  Pattern P (denom S r) (denom S r*h+q) g∧readVec η 5 w g=1∧
   (denom S r*h+q).natDegree≤(denom S r).natDegree+v
 variable {η:BF64 →+* F} {w:List BF64}
 theorem Frame.start52 (f:Frame S P D h l p) (sh:Sparse h)
@@ -832,19 +831,19 @@ theorem Offset52.skip {u v:ℕ} (a:Offset52 S P r h η w u) (k:ℕ) (lt:u<v)
 end
 section
 variable {F:Type} [Field F] [CharP F 2] {S:Source F} {p:F[X]} (η:BF64 →+* F)
-private def vec6:List BF64:=[elt 9189679522729037190,elt 9095027375779743277,elt 3835939462963569642]
+private def vec6:List BF64:=[elt 0x7f884cd63ff20d86,elt 0x7e380735f3ce062d,elt 0x353bfe9e2dd8a3ea]
 private theorem hi6:readVec η 5 vec6 (linear η high6)=1:=by
  rw[read_linear,show dot 5 vec6 high6=1 by decide +kernel,map_one]
 private theorem lo6_0:readVec η 5 vec6 ((linear η low6)^(2^0))=0:=by
  rw[linear_shift,read_linear,show dot 5 vec6 (shift 0 low6)=0 by decide +kernel,map_zero]
 private theorem lo6_1:readVec η 5 vec6 ((linear η low6)^(2^1))=0:=by
  rw[linear_shift,read_linear,show dot 5 vec6 (shift 1 low6)=0 by decide +kernel,map_zero]
-private def bigVec6:List BF64:=[elt 1337159863974963634,elt 16724387586854035051]
+private def bigVec6:List BF64:=[elt 0x128e8bcfcc2329b2,elt 0xe818f5e690631e6b]
 private theorem bigHi6:readVec η 6 bigVec6 (linear η high6)=1:=by
  rw[read_linear,show dot 6 bigVec6 high6=1 by decide +kernel,map_one]
 private theorem bigLo6_0:readVec η 6 bigVec6 ((linear η low6)^(2^0))=0:=by
  rw[linear_shift,read_linear,show dot 6 bigVec6 (shift 0 low6)=0 by decide +kernel,map_zero]
-private def vec7:List BF64:=[elt 1023422884874218265,elt 9407229660284169416,elt 7806951999081927768,elt 2382128017496103213]
+private def vec7:List BF64:=[elt 0xe33edb103eeeb19,elt 0x828d3188cdc1acc8,elt 0x6c57dd7aebcdd458,elt 0x210f04cf945c592d]
 private theorem hi7:readVec η 5 vec7 (linear η high7)=1:=by
  rw[read_linear,show dot 5 vec7 high7=1 by decide +kernel,map_one]
 private theorem lo7_0:readVec η 5 vec7 ((linear η low7)^(2^0))=0:=by
@@ -1013,7 +1012,7 @@ theorem price64big (f:Frame S 256 8192 (linear η high6) (linear η low6) p)
  ·decide
 local notation "Lo" => (linear η low7)
 local notation "Hi" => (linear η high7)
-private def w7:List BF64:=[elt 3749696054181710260,elt 7573532065838105382,elt 12873321131225831073]
+private def w7:List BF64:=[elt 0x340998b1cd2f49b4,elt 0x691a97499f4f8326,elt 0xb2a7395cf23ed6a1]
 private theorem wH7:readVec η 6 w7 Hi=1:=by
  rw[read_linear,show dot 6 w7 high7=1 by decide +kernel,map_one]
 private theorem wL7_0:readVec η 6 w7 (Lo^(2^0))=0:=by
@@ -1110,7 +1109,7 @@ private theorem step7_1024 (f:Frame S 512 4096 Hi Lo p)
   intro m lo hi
   exact ⟨by omega,power_gap 10 m lo (by omega)⟩))
 theorem price128 (f:Frame S 512 4096 Hi Lo p) (M:ℕ)
-  (level:S.U.natDegree≤4352∧S.U.natDegree+680≤2*M+1 ∨
+  (level:S.U.natDegree≤4352∧S.U.natDegree+680≤2*M+1∨
     4608≤S.U.natDegree∧S.U.natDegree<5376∧S.U.natDegree+520≤2*M+1):Cut S M:=by
  have t:=f.top
  by_cases dt256:S.U.natDegree=512*S.e.natDegree+256
@@ -1285,8 +1284,8 @@ section
 variable {F:Type} [Field F] [CharP F 2] {S:Source F} {P D r:ℕ} {h l p:F[X]}
 def Offset53 (S:Source F) (P r:ℕ) (h:F[X]) (η:BF64 →+* F)
   (w:List BF64) (v:ℕ):Prop:=
- ∃ q g:F[X],Packed S 0 (r*S.ℓ) 0 q ∧
-  Pattern P (denom S r) (denom S r*h+q) g∧readVec η 4 w g=1 ∧
+ ∃ q g:F[X],Packed S 0 (r*S.ℓ) 0 q∧
+  Pattern P (denom S r) (denom S r*h+q) g∧readVec η 4 w g=1∧
   (denom S r*h+q).natDegree≤(denom S r).natDegree+v
 variable {η:BF64 →+* F} {w:List BF64}
 end

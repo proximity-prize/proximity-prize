@@ -44,8 +44,6 @@ local notation "V("y")" => eval₂RingHom ψ y
 open Field44
 section
 set_option maxHeartbeats 1600000 in
-/-- After removing the fixed denominator, a fourth power pencil can
-only retain half its degree in the degree fourteen branch. -/
 theorem fourthWidth71 {F:Type} [Field F] [CharP F 2]
   {d:Hasse (FractionRing F[X])} (na:Native (F:=F) d)
   (A a h:F[X][X]) (P Q R T:F[X]) (y:FractionRing F[X])
@@ -100,7 +98,6 @@ theorem fourthWidth71 {F:Type} [Field F] [CharP F 2]
   rw[natDegree_pow] at u
   rw[qd,natDegree_mul tn dn]
   omega
-
 include N NL in
 theorem vertSheet60 {ℓ:ℕ} (x:Pin f w g P Az)
   (U:Finset K) (sub:U⊆u.V) (inj:Set.InjOn u.tag47 ↑U) (M:K[X]) (ur68:M∣p.r u.z)
@@ -121,15 +118,15 @@ theorem vertSheet60 {ℓ:ℕ} (x:Pin f w g P Az)
   (ct:ChartNative47 (x.d u.z u.hz.mem).D):
   let D:=(x.d u.z u.hz.mem).D
   let W:=1048575+Roof47.excess v u.z
-  ∃Y₀:Finset K,70000000≤ Y₀.card ∧
+  ∃Y₀:Finset K,70000000≤ Y₀.card∧
   ∃R S:(↥Y₀)→ L[X],∃c:Vert W (cost D) (a.map μ) (A.map μ),
-   Sheet W c.G c.J 0 c.e (a.map μ) (A.map μ) R S ∧
-   (∀i,(S i).natDegree≤(p.r u.z).natDegree-limit+v.t.natDegree) ∧
+   Sheet W c.G c.J 0 c.e (a.map μ) (A.map μ) R S∧
+   (∀i,(S i).natDegree≤(p.r u.z).natDegree-limit+v.t.natDegree)∧
    (∀i,let y:=ψ (R i)/ψ (S i)
-     V(y) (D.f0.map μ)=V(y) (D.f1.map μ)*dL.d1 y ∧
-     V(y) (A.map μ)=(V(y) (a.map μ))^2*(V(y) (D.f1.map μ))^3*dL.d2 y) ∧
-   (∀i,hasHits D v.t (R i) (S i) ℓ) ∧
-   (∀i,SplitT (D.f1.map μ) (a.map μ) (μ v.t) (S i)) ∧
+     V(y) (D.f0.map μ)=V(y) (D.f1.map μ)*dL.d1 y∧
+     V(y) (A.map μ)=(V(y) (a.map μ))^2*(V(y) (D.f1.map μ))^3*dL.d2 y)∧
+   (∀i,hasHits D v.t (R i) (S i) ℓ)∧
+   (∀i,SplitT (D.f1.map μ) (a.map μ) (μ v.t) (S i))∧
    (∀i,Push.form (D.f1.map μ) 4 (R i) (S i)≠0)∧Joined60 D v.t (p.r u.z) M ℓ R S∧
     (((∀z:K,∃w:K[X],p.r z=w^4)∨(∀j∈U,(p.r u.z).natDegree≤(EuclideanDomain.gcd (p.r j) (u.numer j)).natDegree))→c.e=14→∀i,
       2*(S i).natDegree≤(p.r u.z).natDegree+2*v.t.natDegree):=by
@@ -164,9 +161,9 @@ theorem vertSheet60 {ℓ:ℕ} (x:Pin f w g P Az)
   let s:=fun i:↥Y₀=>μ (S i)
   let y:=fun i:↥Y₀=>ψ (r i)/ψ (s i)
   have up (i:↥Y₀):
-    y i=liftRat K L (u.tag47 i) ∧
-    V(y i) (a.map μ)≠0 ∧
-    V(y i) (D.f0.map μ)=V(y i) (D.f1.map μ)*dL.d1 (y i) ∧
+    y i=liftRat K L (u.tag47 i)∧
+    V(y i) (a.map μ)≠0∧
+    V(y i) (D.f0.map μ)=V(y i) (D.f1.map μ)*dL.d1 (y i)∧
     V(y i) (A.map μ)=(V(y i) (a.map μ))^2*(V(y i) (D.f1.map μ))^3*dL.d2 (y i):=
    promote N NL (sn i) (eq i) (u.tagD51 N x (sub (ys i.property)))
     (tracked _ (ys'₁ i (csub i.property)))
@@ -319,7 +316,7 @@ theorem survey60 {ℓ:ℕ} (x:Pin f w g P Az) (le:ℓ≤(x.d u.z u.hz.mem).D.n0)
   (ct:ChartNative47 (x.d u.z u.hz.mem).D) (cap:∀i,(x.d u.z u.hz.mem).D.k i≤3)
   {s:KerD45Syzygy (x.d u.z u.hz.mem).D} (t:Twin s):
   ∃t₀:Survey (x.d u.z u.hz.mem).D v.t (Roof47.excess v u.z) ((p.r u.z).natDegree-limit)
-   dL (a.map μ) (A.map μ),Joined60 (x.d u.z u.hz.mem).D v.t (p.r u.z) M ℓ t₀.P t₀.Q ∧
+   dL (a.map μ) (A.map μ),Joined60 (x.d u.z u.hz.mem).D v.t (p.r u.z) M ℓ t₀.P t₀.Q∧
     (((∀z:K,∃w:K[X],p.r z=w^4)∨(∀j∈U,(p.r u.z).natDegree≤(EuclideanDomain.gcd (p.r j) (u.numer j)).natDegree))→t₀.tier.e=14→∀i,
       2*(t₀.Q i).natDegree≤(p.r u.z).natDegree+2*v.t.natDegree):=by
   obtain ⟨Y₀,n,R,S,c,sh,qd,eq,hits,clean,fn,joined,width71⟩:=

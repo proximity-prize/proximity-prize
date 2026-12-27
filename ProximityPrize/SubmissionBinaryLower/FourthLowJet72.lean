@@ -16,10 +16,10 @@ theorem F238r6144n369:RulesB72 .f 128 ⟨163546626821493293216352,14741019974155
   obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
   obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
-  have bzero : 0 ≤ max (T-2) 0 := le_max_right _ _
-  have bone : T-2 ≤ max (T-2) 0 := le_max_left _ _
+  have bzero : 0 ≤ max (T-2) 0:=le_max_right _ _
+  have bone : T-2 ≤ max (T-2) 0:=le_max_left _ _
   change ZeroP45 _ _ _ _ _ at cost
-  have cc:4*(k-r+w)≤ -128 ∨ 0≤4*(k-r+w):=by omega
+  have cc:4*(k-r+w)≤ -128∨0≤4*(k-r+w):=by omega
   rcases cost with ⟨t0,l0,x0,y0⟩|⟨t0,y0⟩|⟨t0,y0⟩
   ·rcases splitGap53 h.modT (by decide) (0) with d0x0|d0x0;linarith only[t0,ue,h.q.hi,erz,h.q.hc,h.bi,ezr,h.pay.pos,h.pay.pole.1,d0x0,l0,x0,y0,bzero];linarith only[t0,re,erz,ezr,h.q.hc,h.bi,h.q.hi,h.pay.pos,bone,un,l0,x0,y0,d0x0]
   ·rcases h.noGPay with d0x0|⟨d0x0,d0x1⟩|d0x0
@@ -55,8 +55,8 @@ theorem F238r6144n369:RulesB72 .f 128 ⟨163546626821493293216352,14741019974155
   obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
   obtain ⟨ef,gr,her,lf⟩:=h.outside hg hw hf
-  have bzero : 0 ≤ max (T-2) 0 := le_max_right _ _
-  have bone : T-2 ≤ max (T-2) 0 := le_max_left _ _
+  have bzero : 0 ≤ max (T-2) 0:=le_max_right _ _
+  have bone : T-2 ≤ max (T-2) 0:=le_max_left _ _
   obtain ⟨cost,more⟩:=cost
   rcases cost with ⟨z0x0,z0x1⟩|⟨z0x0,z0x1⟩;rcases hf with d0x0|d0x0;rcases more (by omega) with d1x0|d1x0;linarith only[d1x0,h.so,d0x0,h.q.hi,av,h.q.hc,h.b0,ie,h.q.ha,h.pay.pos,bone,h.q.hL,h.q.hX,z0x1,h.q.he.1,bzero,hg];linarith only[h.so,d1x0,ie,h.q.hi,h.q.hc,h.bi,z0x0,h.pay.pos,uv,bone,h.q.hL,h.q.hX,z0x1,h.q.he.1,bzero,hg];rcases more (by omega) with d1x0|d1x0;linarith only[d1x0,h.q.hv.1,h.so,h.q.ha,h.q.hi,h.q.hc,h.b0,h.q.he.1,z0x0,h.pay.pos,av,bone,h.q.hL,h.q.hX,z0x1,bzero,hg];linarith only[h.so,d1x0,ie,h.q.hi,h.q.hc,h.bi,z0x0,h.pay.pos,uv,bone,h.q.hL,h.q.hX,z0x1,h.q.he.1,bzero,hg];linarith only[h.so,z0x0,h.q.hc,her,gr,h.bi,h.q.hi,ie,h.pay.pos,bone,h.q.hL,h.q.hX,z0x1,um,bzero,h.q.he.1]
  ·intro k r e w a H G c b v i p T u z L xT yT h lev hg ie hk hs hv hL hX cost
@@ -65,8 +65,8 @@ theorem F238r6144n369:RulesB72 .f 128 ⟨163546626821493293216352,14741019974155
   obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
   have rv:2*v≤r:=h.twoV73 hv
-  have bzero : 0 ≤ max (T-2) 0 := le_max_right _ _
-  have bone : T-2 ≤ max (T-2) 0 := le_max_left _ _
+  have bzero : 0 ≤ max (T-2) 0:=le_max_right _ _
+  have bone : T-2 ≤ max (T-2) 0:=le_max_left _ _
   obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
   rcases h.step hg with g0x0|g0x0
   ·specialize eqn g0x0
@@ -84,8 +84,8 @@ theorem F238r6144n369:RulesB72 .f 128 ⟨163546626821493293216352,14741019974155
   have ie:=high.src
   have hw:r+1≤w:=high.hw
   obtain ⟨lm,la,lb⟩:=h.peak high
-  have bzero : 0 ≤ max (T-2) 0 := le_max_right _ _
-  have bone : T-2 ≤ max (T-2) 0 := le_max_left _ _
+  have bzero : 0 ≤ max (T-2) 0:=le_max_right _ _
+  have bone : T-2 ≤ max (T-2) 0:=le_max_left _ _
   obtain ⟨rest,hb2,hb3,one,se⟩:=cost
   rcases h.bucket hg with g0x0|⟨g0x0,g0x1⟩|⟨g0x0,g0x1⟩|⟨g0x0,g0x1⟩
   ·specialize one g0x0

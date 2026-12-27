@@ -3,8 +3,6 @@ import ProximityPrize.SubmissionBinaryLower.Extra53
 set_option linter.all false
 set_option Elab.async false
 section ProofsPrice73fix73F256r0x2
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 set_option autoImplicit false
 set_option maxHeartbeats 49000000
@@ -20,7 +18,7 @@ theorem fix73F256r0x2:Rules53 .f 256 ⟨60000003000,39260529316,-59999997000,137
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
   obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
   change ZeroP45 _ _ _ _ _ at cost
-  have cc:4*(k-r+w)≤ -256 ∨ 0≤4*(k-r+w):=by omega
+  have cc:4*(k-r+w)≤ -256∨0≤4*(k-r+w):=by omega
   rcases cost with ⟨t0,l0,x0,y0⟩|⟨t0,y0⟩|⟨t0,y0⟩
   ·linarith only[h.q.hc,h.q.hi,h.q.hs,h.bi,h.so,h.cz,un,ut,ezr,erz,t0,l0,y0]
   ·linarith only[h.q.hc,h.q.hL,h.q.he.1,h.q.hi,h.q.hv.1,h.bi,h.cz,un,ut,ezr,erz,t0,y0]
@@ -102,10 +100,7 @@ theorem fix73F256r0x2:Rules53 .f 256 ⟨60000003000,39260529316,-59999997000,137
    linarith only[h.q.hL,h.q.he.2,h.q.hi,h.bi,h.so,h.cz,un,ut,uv,av,high.eq,high.w2,g0x0,g0x1,y]
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 end ProofsPrice73fix73F256r0x2
-
 section ProofsPrice73bill73F606r0gen71
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 set_option autoImplicit false
 set_option maxHeartbeats 49000000
@@ -118,7 +113,7 @@ theorem bill73F606r0gen71 {P:ℤ} (hp0:128≤P):Rules53 .f P ⟨40000003000,1255
   have hmin:128≤H:=by unfold Level53 at lev;split at lev<;>omega
   obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have h4:4∣k-r+w:=by have :=dvd_trans h.hd hb0;omega
+  have h4:4∣k-r+w:=by have:=dvd_trans h.hd hb0;omega
   have hwke:2∣k+w-e:=by have:=h.q.hp;omega
   obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
   change ZeroP45 _ _ _ _ _ at cost
@@ -141,7 +136,7 @@ theorem bill73F606r0gen71 {P:ℤ} (hp0:128≤P):Rules53 .f P ⟨40000003000,1255
   have hmin:128≤H:=by unfold Level53 at lev;split at lev<;>omega
   obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have h4:4∣k-r+w:=by have :=dvd_trans h.hd hb0;omega
+  have h4:4∣k-r+w:=by have:=dvd_trans h.hd hb0;omega
   have hwke:2∣k+w-e:=by have:=h.q.hp;omega
   obtain ⟨ef,gr,her,lf⟩:=h.outside hg hw hf
   obtain ⟨cost,more⟩:=cost
@@ -163,7 +158,7 @@ theorem bill73F606r0gen71 {P:ℤ} (hp0:128≤P):Rules53 .f P ⟨40000003000,1255
   have hmin:128≤H:=by unfold Level53 at lev;split at lev<;>omega
   obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have h4:4∣k-r+w:=by have :=dvd_trans h.hd hb0;omega
+  have h4:4∣k-r+w:=by have:=dvd_trans h.hd hb0;omega
   have hwke:2∣k+w-e:=by have:=h.q.hp;omega
   have hg:=high.hi
   have ie:=high.src

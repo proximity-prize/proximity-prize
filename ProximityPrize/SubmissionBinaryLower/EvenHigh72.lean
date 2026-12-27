@@ -11,7 +11,7 @@ theorem flat_nil_toll72 {kind:TerminalSiteKind} {s:TerminalPointNumbers} {db dp 
     (2*s.terminalDenominator+s.finalSource) s.finalSource (s.secondNumerator-s.firstDirection)
     s.secondNumerator s.leading s.secondDenominator u n D)
   (_dbn:0≤db) (tw:(s.finalSource+u)%8≤1)
-  (nd:u=0 → 0<n → 0<s.secondNumerator → n-n%2≤D ∧ (D+s.finalSource≤0 ∨ 8∣D+2*s.finalSource))
+  (nd:u=0 → 0<n → 0<s.secondNumerator → n-n%2≤D∧(D+s.finalSource≤0∨8∣D+2*s.finalSource))
   (ds:s.secondDenominator+s.leading+2*s.secondNumerator-(s.secondNumerator-s.firstDirection)-
     (2*s.terminalDenominator+s.finalSource)-s.finalSource-1≤D+u) :
   let k:=s.determinantRoot

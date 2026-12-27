@@ -98,37 +98,34 @@ lemma sum_bound {F:Type*} [Field F] [CharP F 2] {wY W s dy D:ℕ} (hwY:0<wY)
  intro k j i hnz
  rw[coeff_sum_kerDBasisPoly hwY] at hnz ⊢
  by_cases h00:j % 2=0∧i % 2=0
- ·simp only[h00,and_self, ↓reduceIte] at hnz ⊢
+ ·simp only[h00,and_self,↓reduceIte] at hnz ⊢
   split_ifs at hnz ⊢ with hm1
   ·have hle:=hc ⟨(k,0,j/2,i/2),hm1⟩ hnz
    dsimp only at hle
    have hj:2*(j/2)+0=j:=by omega
    rw[hj] at hle;exact hle
   ·exact absurd rfl hnz
- ·simp only[h00, ↓reduceIte] at hnz ⊢
+ ·simp only[h00,↓reduceIte] at hnz ⊢
   by_cases h10:j % 2=1∧i % 2=0
-  ·simp only[h10,and_self, ↓reduceIte] at hnz ⊢
+  ·simp only[h10,and_self,↓reduceIte] at hnz ⊢
    split_ifs at hnz ⊢ with hm2
    ·have hle:=hc ⟨(k,1,j/2,i/2),hm2⟩ hnz
     dsimp only at hle
     have hj:2*(j/2)+1=j:=by omega
     rw[hj] at hle;exact hle
    ·exact absurd rfl hnz
-  ·simp only[h10, ↓reduceIte] at hnz ⊢
+  ·simp only[h10,↓reduceIte] at hnz ⊢
    by_cases h01:j % 2=0∧i % 2=1∧0<k
-   ·simp only[h01,and_self, ↓reduceIte] at hnz ⊢
+   ·simp only[h01,and_self,↓reduceIte] at hnz ⊢
     split_ifs at hnz ⊢ with hm3
     ·have hle:=hc ⟨(k-1,1,j/2,i/2),hm3⟩ hnz
      dsimp only at hle
      have hj:2*(j/2)+1+(k-1)=j+k:=by omega
      rw[hj] at hle;exact hle
     ·exact absurd rfl hnz
-   ·simp only[h01, ↓reduceIte] at hnz;exact absurd rfl hnz
+   ·simp only[h01,↓reduceIte] at hnz;exact absurd rfl hnz
 end ProximityPrize.SubmissionBinaryLower.B6402MixedDegree
 section
-/-! Refine the global interpolation of PR 694 by retaining the seed degree of
-each local normal-form coefficient. All polynomial spaces below are the ones
-in the promoted binary submission,with its original Lean 4.36 toolchain. -/
 namespace ProximityPrize.SubmissionBinaryLower.B6402FilteredJets
 open Polynomial B6401ContactKerD B6401QuotInterp
 open scoped BigOperators
@@ -222,7 +219,7 @@ private theorem tail (m s q j a b dy r:ℕ) (idx:LocalBasisIdx m s)
   ·convert reduced (K:=K) m s (q+1) j a b dy idx using 1;ring
 private theorem entry (m s dy k r b a u j v c:ℕ) (idx:LocalBasisIdx m s)
   (x:K) (y:K[X]) (hy:y.natDegree≤ dy) (hr:r<2):
-  Fits (∑ i∈Finset.range (a+1), ∑ h∈Finset.range (b+1),
+  Fits (∑ i∈Finset.range (a+1),∑ h∈Finset.range (b+1),
    (Nat.choose a i:K[X])*(C x^2)^(a-i) *
     ((Nat.choose b h:K[X])*(y^2)^(b-h)) *
     (if r=0 then ((reduceMonomialCoords m s u (k+j) (i+v) (h+c) idx:ℕ):K[X])
@@ -298,8 +295,6 @@ theorem primary_row_degree [CharP K 2] {wY W WF d m s k dy H T:ℕ}
 end ProximityPrize.SubmissionBinaryLower.B6402ProductJets
 end
 section
-/-! The refined number of seed coefficients suffices for the full primary
-local congruence. Adapted from the normal-form argument in PR 694. -/
 namespace ProximityPrize.SubmissionBinaryLower.B6402PrimaryContact
 open Polynomial B6401ContactKerD B6401QuotInterp B6402FilteredJets B6402ProductJets
 open scoped BigOperators
@@ -366,9 +361,9 @@ theorem congruence_of_filtered_rows {wY W W_F d m s k dy H T:ℕ}
       (locC (v b)*localBasisElem b.1):=Finset.mul_sum _ _ _
    have h2b:(∑ idx:LocalBasisIdx m s,locC (∑ b:LocalBasisIdx (m-k) (s-d),
       v b*prodLocalNF (C x) y f_coord b.1 idx)*localBasisElem idx.1) =
-     ∑ b:LocalBasisIdx (m-k) (s-d), ∑ idx:LocalBasisIdx m s,
+     ∑ b:LocalBasisIdx (m-k) (s-d),∑ idx:LocalBasisIdx m s,
       locC (v b*prodLocalNF (C x) y f_coord b.1 idx)*localBasisElem idx.1:=by
-    trans ∑ idx:LocalBasisIdx m s, ∑ b:LocalBasisIdx (m-k) (s-d),
+    trans ∑ idx:LocalBasisIdx m s,∑ b:LocalBasisIdx (m-k) (s-d),
       locC (v b*prodLocalNF (C x) y f_coord b.1 idx)*localBasisElem idx.1
     ·apply Finset.sum_congr rfl;intro idx _;unfold locC;simp only[map_sum,Finset.sum_mul]
     ·exact Finset.sum_comm
@@ -409,15 +404,13 @@ theorem multiplier_unique {A:Type*} [CommRing A] [IsDomain A] {F:LocalPoly A}
 end ProximityPrize.SubmissionBinaryLower.B6402PrimaryContact
 end
 section
-/-! Removing true polynomial multiples in the original seed.
-The clearing-denominators construction follows PR 694's irreducibility proof. -/
 namespace ProximityPrize.SubmissionBinaryLower.B6402Cofactor
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd B6402MixedDegree
 open scoped BigOperators
 set_option maxHeartbeats 1600000
 variable {Fld:Type*} [Field Fld]
 theorem clear_seed_denominators (R:ContactPoly (RatFunc Fld)):
-  ∃ d:Polynomial Fld,∃ H:ContactPoly (Polynomial Fld),d≠0 ∧
+  ∃ d:Polynomial Fld,∃ H:ContactPoly (Polynomial Fld),d≠0∧
    cC (algebraMap (Polynomial Fld) (RatFunc Fld) d)*R=liftCRat H:=by
  classical
  let alg:Polynomial Fld →+* RatFunc Fld:=algebraMap (Polynomial Fld) (RatFunc Fld)
@@ -428,12 +421,12 @@ theorem clear_seed_denominators (R:ContactPoly (RatFunc Fld)):
   let coords:Finset (ℕ × ℕ × ℕ):=
    R.support.biUnion fun k=> (R.coeff k).support.biUnion fun j=>
     ((R.coeff k).coeff j).support.image fun i=> (k,j,i)
-  have hsurj: ∀ c:ℕ × ℕ × ℕ,∃ (n d:Polynomial Fld),d≠0 ∧
+  have hsurj: ∀ c:ℕ × ℕ × ℕ,∃ (n d:Polynomial Fld),d≠0∧
     alg d*(((R.coeff c.1).coeff c.2.1).coeff c.2.2)=alg n:=fun c=> by
    obtain ⟨⟨n,d⟩,hd⟩:=IsLocalization.surj (nonZeroDivisors (Polynomial Fld)) (((R.coeff c.1).coeff c.2.1).coeff c.2.2)
    exact ⟨n,d,nonZeroDivisors.ne_zero d.2,by simpa [mul_comm] using hd⟩
   choose nC dC hdC_ne hndC using hsurj
-  let d:Polynomial Fld:= ∏ c∈coords,dC c
+  let d:Polynomial Fld:=∏ c∈coords,dC c
   have hd_ne:d≠0:=Finset.prod_ne_zero_iff.mpr fun c _=> hdC_ne c
   have hnum: ∀ k j i,∃ p:Polynomial Fld,alg d*(((R.coeff k).coeff j).coeff i)=alg p:=by
    intro k j i
@@ -442,7 +435,7 @@ theorem clear_seed_denominators (R:ContactPoly (RatFunc Fld)):
    ·have hmem:(k,j,i)∈coords:=by
      simp only[coords,Finset.mem_biUnion,Finset.mem_image,Polynomial.mem_support_iff,Prod.mk.injEq]
      exact ⟨k,fun h=> hnz (by simp[h]),j,fun h=> hnz (by simp[h]),i,hnz,rfl,rfl,rfl⟩
-    refine ⟨(∏ c∈coords.erase (k,j,i),dC c)*nC (k,j,i), ?_⟩
+    refine ⟨(∏ c∈coords.erase (k,j,i),dC c)*nC (k,j,i),?_⟩
     have hd_eq:d=(∏ c∈coords.erase (k,j,i),dC c)*dC (k,j,i):=
      (Finset.mul_prod_erase coords dC hmem).symm.trans (mul_comm _ _)
     rw[hd_eq,map_mul,map_mul,mul_assoc,hndC (k,j,i)]
@@ -450,7 +443,7 @@ theorem clear_seed_denominators (R:ContactPoly (RatFunc Fld)):
   let R':ContactPoly (Polynomial Fld):=
    ∑ k∈R.support,Polynomial.monomial k (∑ j∈(R.coeff k).support,
     Polynomial.monomial j (∑ i∈((R.coeff k).coeff j).support,Polynomial.monomial i (pC k j i)))
-  refine ⟨d,R',hd_ne, ?_⟩
+  refine ⟨d,R',hd_ne,?_⟩
   apply Polynomial.ext;intro k;apply Polynomial.ext;intro j;apply Polynomial.ext;intro i
   have hL:(((cC (alg d)*R).coeff k).coeff j).coeff i=alg d*(((R.coeff k).coeff j).coeff i):=by
    unfold cC;simp[Polynomial.coeff_C_mul]
@@ -508,7 +501,7 @@ theorem bounded_cofactor {F G:ContactPoly (Polynomial Fld)} (hirr:Irreducible F)
   (hR:0< F.natDegree) (hn:G≠0) (dF:contactDeriv F=0) (dG:contactDeriv G=0)
   (q T w W s:ℕ) (hs:G.natDegree≤ s) (hw:wdeg w G≤ W) (hm:mixed q G≤ T)
   (hdiv:liftCRat F∣liftCRat G):
-  ∃ H,G=F*H∧contactDeriv H=0∧H.natDegree≤ s-F.natDegree ∧
+  ∃ H,G=F*H∧contactDeriv H=0∧H.natDegree≤ s-F.natDegree∧
    wdeg w H≤ W-wdeg w F∧mixed q H≤ T-mixed q F:=by
  obtain ⟨H,rfl⟩:=true_polynomial_multiple hirr hR hdiv
  have hH:H≠0:=right_ne_zero_of_mul hn
@@ -588,7 +581,7 @@ theorem source_smul {wY W s q T:ℕ} (t:K)
  simp only[source,decode_smul,cC,map_mul,mul_assoc,Finset.mul_sum]
 theorem source_bounds [CharP K 2] {wY W s q T:ℕ} (hw:0< wY)
   (a:Indices (width (wY:=wY) (W:=W) (s:=s) q T)→K):
-  contactDeriv (source q T a)=0∧(source q T a).natDegree≤ s∧wdeg wY (source q T a)≤ W ∧
+  contactDeriv (source q T a)=0∧(source q T a).natDegree≤ s∧wdeg wY (source q T a)≤ W∧
   mixed q (source q T a)≤ T:=by
  have h1:contactDeriv (source q T a)=0∧(source q T a).natDegree≤ s∧wdeg wY (source q T a)≤ W:=by
   apply (mem_kerD_iff_exists_unique_coords hw _).mpr

@@ -9,11 +9,11 @@ inductive Branch where
  | z
 def Local (k:Branch) (m b ν L V:ℤ):Prop:=
  match k with
- | .e=> -4≤V∧(2≤m → -2≤V)∧(m=0→b=0→0≤V) ∧
-   (m=0→1≤b→b≤2 → -2≤V) ∧
-   (m=1→(b%4=1→0≤V)∧(b%4=2 → -2≤V) ∧
+ | .e=> -4≤V∧(2≤m → -2≤V)∧(m=0→b=0→0≤V)∧
+   (m=0→1≤b→b≤2 → -2≤V)∧
+   (m=1→(b%4=1→0≤V)∧(b%4=2 → -2≤V)∧
     (b%4=3 → -2≤V)∧(b=0→2≤ν → -2≤V)∧(b=0→4≤ν→4≤V))
- | .d=> -2≤V∧(m=0→b=0→0≤V) ∧
+ | .d=> -2≤V∧(m=0→b=0→0≤V)∧
    (m=1→(b%4=0→2≤V)∧(b%4=1→0≤V)∧(b%4=3→4≤V))
  | .z=> V=0∧(m=1→(0≤L→2≤L)∧(4≤L→6≤L))
 def Price (k:Branch) (Z Y:ℤ):ℤ:=
@@ -23,7 +23,6 @@ def Price (k:Branch) (Z Y:ℤ):ℤ:=
  | .z=> 0
 end ProximityPrize.SubmissionBinaryLower.FifthJet
 end UnitJetInterface
-
 section UnitJetComplete
 namespace ProximityPrize.SubmissionBinaryLower.FifthJet
 set_option maxHeartbeats 1500000
@@ -81,7 +80,7 @@ theorem middle_zero_of_three_terms {x m y u:F} (hu:∀ z:F,z^2≠u)
   (h:x^8+u^2*m^8+u^4*y^8=0):m=0:=by
  have hs:(x^4+u*m^4+u^2*y^4)^2=0:=by
   rw[add_pow_char _ _ 2,add_pow_char _ _ 2]
-  convert h using 1; ring
+  convert h using 1;ring
  have he:x^4+u*m^4+u^2*y^4=0:=by
   by_contra hn
   exact (pow_ne_zero 2 hn) hs
@@ -95,7 +94,7 @@ theorem determinant_eighth_of_detector_zero
   ∃ z:F,determinant s u=z ^ 8:=by
  have hm:middle s=0:=middle_zero_of_three_terms hu
   ((detector_expansion s u).symm.trans h)
- refine ⟨s.a*s.d+s.b*s.c+u*(s.e*s.j+s.h*s.i), ?_⟩
+ refine ⟨s.a*s.d+s.b*s.c+u*(s.e*s.j+s.h*s.i),?_⟩
  rw[determinant_expansion,hm,zero_pow (by decide:8≠0),mul_zero,add_zero]
 end
 section
@@ -119,7 +118,7 @@ theorem even_over_odd_fourth (hd:determinant s u=0) (hn:g1 s u≠0) :
   have ha:c0 s u=0:=by
    rw[hb,zero_mul,add_zero] at hd
    exact (mul_eq_zero.mp hd).resolve_right hj
-  refine ⟨(s.c ^ 2+u*s.i ^ 2)/(s.d ^ 2+u*s.j ^ 2), ?_⟩
+  refine ⟨(s.c ^ 2+u*s.i ^ 2)/(s.d ^ 2+u*s.j ^ 2),?_⟩
   rw[div_pow,← split4,← split4]
   change _=c2 s u/c3 s u
   apply (div_eq_div_iff hn hj).mpr
@@ -127,7 +126,7 @@ theorem even_over_odd_fourth (hd:determinant s u=0) (hn:g1 s u≠0) :
   unfold g1
   rw[hb]
   ring
- ·refine ⟨(s.a ^ 2+u*s.e ^ 2)/(s.b ^ 2+u*s.h ^ 2), ?_⟩
+ ·refine ⟨(s.a ^ 2+u*s.e ^ 2)/(s.b ^ 2+u*s.h ^ 2),?_⟩
   rw[div_pow,← split4,← split4]
   change _=c0 s u/c1 s u
   apply (div_eq_div_iff hn hb).mpr
@@ -137,7 +136,7 @@ theorem even_over_odd_fourth (hd:determinant s u=0) (hn:g1 s u≠0) :
 theorem log_fourth (hd:determinant s u=0) (hn:g1 s u≠0) :
   ∃ z:F,(g s u+u*g1 s u)/(u*g s u)=z ^ 4/(u*(u+z ^ 4)):=by
  obtain ⟨z,hz⟩:=even_over_odd_fourth s u hd hn
- refine ⟨z, ?_⟩
+ refine ⟨z,?_⟩
  have eq1:g s u+u*g1 s u=z ^ 4*g1 s u:=(div_eq_iff hn).mp hz
  have eq2:u*g s u=(u*(u+z ^ 4))*g1 s u:=by
   linear_combination u*eq1-CharTwo.two_eq_zero (R:=F)*(u ^ 2*g1 s u)
@@ -160,7 +159,7 @@ theorem move_coordinate {x u:F}
   apply hu c
   simpa [h] using he.symm
  let z:=b/d
- have hz:d*z=b:=by unfold z; exact mul_div_cancel₀ _ hn
+ have hz:d*z=b:=by unfold z;exact mul_div_cancel₀ _ hn
  refine ⟨a+c*z,z,?_⟩
  rw[hf,he,add_pow_char _ _ 2,← hz]
  linear_combination -CharTwo.two_eq_zero (R:=F)*(c^2*z^2)
@@ -193,7 +192,7 @@ theorem quotient_coordinates {x u:F}
   simp[h]
  obtain ⟨s,hs⟩:=eighth_coordinates (move_coordinate source hu) (f/u)
  exact ⟨s,by rw[← hs,mul_div_cancel₀ _ hn]⟩
-def lowPart (s:Coeff F) (u:F):F :=
+def lowPart (s:Coeff F) (u:F):F:=
  s.a^8+u*s.b^8+u^2*s.c^8+u^3*s.d^8
 def lowOdd (s:Coeff F) (u:F):F:=s.b^8+u^2*s.d^8
 omit [CharP F 2] in
@@ -213,18 +212,18 @@ theorem detector_split (s:Coeff F) (u:F) :
  linear_combination CharTwo.two_eq_zero (R:=F)*(u^4*g4 s u*g5 s u)
 theorem detector_square (s:Coeff F) (u:F):∃ z:F,detector s u=z ^ 2:=by
  refine ⟨(s.a*s.h+s.b*s.e)^4+u*middle s ^ 4 +
-  u^2*(s.c*s.j+s.d*s.i)^4, ?_⟩
+  u^2*(s.c*s.j+s.d*s.i)^4,?_⟩
  rw[detector_expansion,add_pow_char _ _ 2,add_pow_char _ _ 2]
  ring
 theorem determinant_charge (b r d:ℤ)
   (hd:d=8*r-2*(b-1)) (h : -2≤d) :
-  (b%4=0 → 2≤d)∧(b%4=1 → 0≤d)∧(b%4=2 → -2≤d) ∧
+  (b%4=0 → 2≤d)∧(b%4=1 → 0≤d)∧(b%4=2 → -2≤d)∧
    (b%4=3 → 4≤d):=by
  omega
 theorem simple_detector_charge (b a h r:ℤ)
   (ha:a%8≤3) (hh:4≤h%8) (hb:b-1=min a h)
   (hr:a+h-5-2*(b-1)≤2*r) :
-  (b%4=0 → -4≤2*r)∧(b%4=1 → 0≤2*r) ∧
+  (b%4=0 → -4≤2*r)∧(b%4=1 → 0≤2*r)∧
   (b%4=2 → -2≤2*r)∧(b%4=3 → -2≤2*r):=by
  omega
 end
@@ -276,7 +275,7 @@ theorem determinant_local {A:F}
   (lower : -3≤p.ord (A^4*determinant s u/(g s u)^2)) :
   let b:=p.ord (u*g s u)
   let d:=p.ord (A^4*determinant s u/(g s u)^2)
-  (b%4=0 → 2≤d)∧(b%4=1 → 0≤d)∧(b%4=2 → -2≤d) ∧
+  (b%4=0 → 2≤d)∧(b%4=1 → 0≤d)∧(b%4=2 → -2≤d)∧
    (b%4=3 → 4≤d):=by
  obtain ⟨z,hz⟩:=determinant_eighth_of_detector_zero s u ns he
  have zh:z≠0:=by
@@ -396,8 +395,8 @@ theorem lb.mul {p:Place F} {x y:F} {n m:ℤ}
  ·exact Or.inl (by rw[hx,zero_mul])
  by_cases hy:y=0
  ·exact Or.inl (by rw[hy,mul_zero])
- exact Or.inr (by rw[p.mul hx hy]; exact add_le_add (a.resolve_left hx) (b.resolve_left hy))
-theorem lb.weaken {p:Place F} {x:F} {n m:ℤ} (a:p.lb x n) (le:m≤n):p.lb x m :=
+ exact Or.inr (by rw[p.mul hx hy];exact add_le_add (a.resolve_left hx) (b.resolve_left hy))
+theorem lb.weaken {p:Place F} {x:F} {n m:ℤ} (a:p.lb x n) (le:m≤n):p.lb x m:=
  a.imp_right (le.trans ·)
 def pair (u a b:F):F:=a^8+u^2*b^8
 def block (u a b c d:F):F:=pair u a c+u*pair u b d
@@ -407,7 +406,7 @@ theorem pair_mod {u:F} (hu:u≠0) (h1:p.ord u=1) (a b:F)
  unfold pair at *
  by_cases ha:a=0
  ·rw[ha,zero_pow (by decide:8≠0),zero_add] at hn ⊢
-  have hb:b≠0:=by intro h; simp[h] at hn
+  have hb:b≠0:=by intro h;simp[h] at hn
   rw[p.mul (pow_ne_zero 2 hu) (pow_ne_zero 8 hb),p.pow hu,p.pow hb,h1]
   omega
  by_cases hb:b=0
@@ -423,8 +422,8 @@ theorem pair_mod {u:F} (hu:u≠0) (h1:p.ord u=1) (a b:F)
  omega
 theorem block_info {u:F} (hu:u≠0) (h1:p.ord u=1) (a b c d:F) :
   let v:=block u a b c d
-  (v=0∧pair u a c=0∧pair u b d=0) ∨
-  (v≠0∧p.ord v % 8≤3∧p.lb (pair u a c) (p.ord v) ∧
+  (v=0∧pair u a c=0∧pair u b d=0)∨
+  (v≠0∧p.ord v % 8≤3∧p.lb (pair u a c) (p.ord v)∧
     p.lb (pair u b d) (p.ord v-1)):=by
  dsimp only[block]
  by_cases he:pair u a c=0
@@ -456,7 +455,7 @@ theorem detector_blocks (hu:u≠0) (h1:p.ord u=1)
   (he:detector s u≠0) :
   let a:=p.ord (lowPart s u)
   let h:=p.ord (g4 s u)
-  a%8≤3∧h%8≤3∧p.ord (g s u)=min a (4+h) ∧
+  a%8≤3∧h%8≤3∧p.ord (g s u)=min a (4+h)∧
    a+h-1≤p.ord (detector s u):=by
  have hl:=p.block_info hu h1 s.a s.b s.c s.d
  have hh:=p.block_info hu h1 s.e s.h s.i s.j
@@ -481,7 +480,7 @@ theorem detector_blocks (hu:u≠0) (h1:p.ord u=1)
  have xl:p.lb (lowPart s u) (p.ord (lowPart s u)):=Or.inr (le_refl _)
  have xh:p.lb (g4 s u) (p.ord (g4 s u)):=Or.inr (le_refl _)
  have sum:p.lb (lowPart s u*g5 s u+lowOdd s u*g4 s u)
-   (p.ord (lowPart s u)+p.ord (g4 s u)-1) :=
+   (p.ord (lowPart s u)+p.ord (g4 s u)-1):=
   ((xl.mul oh).weaken (by omega)).add ((ol.mul xh).weaken (by omega))
  exact sum.resolve_left he
 theorem detector_local {A:F}
@@ -489,11 +488,11 @@ theorem detector_local {A:F}
   (hg:g s u≠0) (he:detector s u≠0) :
   let b:=p.ord (u*g s u)
   let d:=p.ord (A^8*detector s u/(g s u)^2)
-  (b%4=0 → -4≤d)∧(b%4=1 → 0≤d) ∧
+  (b%4=0 → -4≤d)∧(b%4=1 → 0≤d)∧
   (b%4=2 → -2≤d)∧(b%4=3 → -2≤d):=by
  obtain ⟨ma,mh,hm,hb⟩:=detector_blocks p s u hu h1 he
  obtain ⟨z,hz⟩:=detector_square s u
- have hn:z≠0:=by intro h; rw[hz,h,zero_pow (by decide:2≠0)] at he; contradiction
+ have hn:z≠0:=by intro h;rw[hz,h,zero_pow (by decide:2≠0)] at he;contradiction
  have hE:=p.pow hn 2
  rw[← hz] at hE
  have hD:p.ord (A^8*detector s u/(g s u)^2)=2*(p.ord z-p.ord (g s u)):=by
@@ -520,7 +519,7 @@ theorem shifted_blocks (hu:u≠0) :
  rw[g_split,high_block]
  unfold Place.block Place.pair
  rw[add8]
- field_simp; ring
+ field_simp;ring
 theorem near_low (hu:u≠0) (h1:p.ord u=1)
   (he:detector s u≠0) :
   p.ord (u*g s u+1)≤1+p.ord (lowPart s u):=by
@@ -581,7 +580,7 @@ theorem near_detector_order (hu:u≠0) (h1:p.ord u=1)
    have:=el.resolve_left h
    have hx:=p.pair_mod hu h1 _ _ h
    exact Or.inr (by omega)
-  have hsum:p.lb (Place.pair u s.a s.c*g5 s u+lowOdd s u*Place.pair u s.e s.i) (-4) :=
+  have hsum:p.lb (Place.pair u s.a s.c*g5 s u+lowOdd s u*Place.pair u s.e s.i) (-4):=
    ((el2.mul oh0).weaken (by decide)).add ((ol.mul eh0).weaken (by omega))
   exact hsum.resolve_left he
  ·intro hn4
@@ -591,7 +590,7 @@ theorem near_detector_order (hu:u≠0) (h1:p.ord u=1)
    have:=el.resolve_left h
    have hx:=p.pair_mod hu h1 _ _ h
    exact Or.inr (by omega)
-  have hsum:p.lb (Place.pair u s.a s.c*g5 s u+lowOdd s u*Place.pair u s.e s.i) 2 :=
+  have hsum:p.lb (Place.pair u s.a s.c*g5 s u+lowOdd s u*Place.pair u s.e s.i) 2:=
    ((el8.mul oh0).weaken (by decide)).add ((ol.mul eh0).weaken (by omega))
   exact hsum.resolve_left he
 theorem near_detector_local {A:F}
@@ -635,11 +634,11 @@ theorem sq3 (a:F):d.d3 (a^2)=0:=by
 theorem sq4 (a:F):d.d4 (a^2)=d.d2 a ^ 2:=by
  rw[sq,d.m4]
  linear_combination CharTwo.two_eq_zero (R:=F)*(a*d.d4 a+d.d1 a*d.d3 a)
-theorem pow4 (a:F):d.d1 (a^4)=0∧d.d2 (a^4)=0 ∧
+theorem pow4 (a:F):d.d1 (a^4)=0∧d.d2 (a^4)=0∧
   d.d3 (a^4)=0∧d.d4 (a^4)=d.d1 a ^ 4:=by
  rw[show (4:ℕ)=2*2 by decide]
  simp only[pow_mul,d.sq1,d.sq2,d.sq3,d.sq4,zero_pow (by decide:2≠0),and_self]
-theorem pow8 (a:F):d.d1 (a^8)=0∧d.d2 (a^8)=0 ∧
+theorem pow8 (a:F):d.d1 (a^8)=0∧d.d2 (a^8)=0∧
   d.d3 (a^8)=0∧d.d4 (a^8)=0:=by
  rw[show (8:ℕ)=4*2 by decide]
  simp only[pow_mul,d.sq1,d.sq2,d.sq3,d.sq4,(d.pow4 a).1,(d.pow4 a).2.1,zero_pow (by decide:2≠0),and_self]
@@ -707,7 +706,7 @@ theorem lift_exists (D:R →+ R) (law:∀ a b:R,D (a*b^8)=D a*b^8) :
  have ha (x y:K):L (x+y)=L x+L y:=by
   obtain ⟨a,b,hb,rfl⟩:=eighth_repr (R:=R) K x
   obtain ⟨c,d,hd,rfl⟩:=eighth_repr (R:=R) K y
-  have hn':φ (b*d)≠0:=by rw[map_mul]; exact mul_ne_zero hb hd
+  have hn':φ (b*d)≠0:=by rw[map_mul];exact mul_ne_zero hb hd
   have sum:φ a/(φ b)^8+φ c/(φ d)^8=φ (a*d^8+c*b^8)/(φ (b*d))^8:=by
    rw[map_add,map_mul,map_mul,map_mul,map_pow,map_pow,mul_pow]
    field_simp
@@ -734,9 +733,9 @@ theorem eighth4 (a b:R):d.d4 (a*b^8)=d.d4 a*b^8:=by
  simp only[d.m4,h1,h2,h3,h4,mul_zero,add_zero,zero_add]
 theorem extension_exists :
   ∃ h:Hasse K,∀ a b:R,φ b≠0 →
-   h.d1 (φ a/(φ b)^8)=φ (d.d1 a)/(φ b)^8 ∧
-   h.d2 (φ a/(φ b)^8)=φ (d.d2 a)/(φ b)^8 ∧
-   h.d3 (φ a/(φ b)^8)=φ (d.d3 a)/(φ b)^8 ∧
+   h.d1 (φ a/(φ b)^8)=φ (d.d1 a)/(φ b)^8∧
+   h.d2 (φ a/(φ b)^8)=φ (d.d2 a)/(φ b)^8∧
+   h.d3 (φ a/(φ b)^8)=φ (d.d3 a)/(φ b)^8∧
    h.d4 (φ a/(φ b)^8)=φ (d.d4 a)/(φ b)^8:=by
  obtain ⟨f1,h1⟩:=lift_exists K d.d1 d.eighth1
  obtain ⟨f2,h2⟩:=lift_exists K d.d2 d.eighth2
@@ -747,7 +746,7 @@ theorem extension_exists :
   intro x y
   obtain ⟨a,b,hb,rfl⟩:=eighth_repr (R:=R) K x
   obtain ⟨c,e,he,rfl⟩:=eighth_repr (R:=R) K y
-  have hn:φ (b*e)≠0:=by rw[map_mul]; exact mul_ne_zero hb he
+  have hn:φ (b*e)≠0:=by rw[map_mul];exact mul_ne_zero hb he
   have mul:φ a/(φ b)^8*(φ c/(φ e)^8)=φ (a*c)/(φ (b*e))^8:=by
    rw[map_mul,map_mul,mul_pow,div_mul_div_comm]
   rw[mul]
@@ -772,13 +771,13 @@ section
 variable {F:Type*} [Field F] [CharP F 2] (d:Hasse F) (s:Coeff F) (u:F)
 namespace Hasse
 theorem chain :
-  d.d1 (g s u)=d.d1 u*g1 s u ∧
-  d.d2 (g s u)=d.d2 u*g1 s u+d.d1 u^2*g2 s u ∧
-  d.d3 (g s u)=d.d3 u*g1 s u+d.d1 u^3*g3 s u ∧
+  d.d1 (g s u)=d.d1 u*g1 s u∧
+  d.d2 (g s u)=d.d2 u*g1 s u+d.d1 u^2*g2 s u∧
+  d.d3 (g s u)=d.d3 u*g1 s u+d.d1 u^3*g3 s u∧
   d.d4 (g s u)=d.d4 u*g1 s u+d.d2 u^2*g2 s u +
           d.d1 u^2*d.d2 u*g3 s u+d.d1 u^4*g4 s u:=by
  have law (a b:F) :
-   d.d1 (a^8+u^4*b^8)=0∧d.d2 (a^8+u^4*b^8)=0 ∧
+   d.d1 (a^8+u^4*b^8)=0∧d.d2 (a^8+u^4*b^8)=0∧
    d.d3 (a^8+u^4*b^8)=0∧d.d4 (a^8+u^4*b^8)=d.d1 u^4*b^8:=by
   obtain ⟨a1,a2,a3,a4⟩:=d.pow8 a
   obtain ⟨b1,b2,b3,b4⟩:=d.pow8 b
@@ -802,7 +801,7 @@ theorem node {x y u:F} {m n:ℤ} {k:ℕ} (hu:u≠0)
   (huv:p.ord u=1∨p.ord u = -1)
   (hk:k=1∨k=2∨k=4) (hm:m=(k:ℤ))
   (hx:p.divisible x (2*m)) (hy:p.divisible y (2*m)) :
-  p.divisible (x+u^k*y) m ∧
+  p.divisible (x+u^k*y) m∧
   (p.lb (x+u^k*y) n → p.lb x n∧p.lb y (n-m*p.ord u)):=by
  unfold divisible lb at *
  subst m
@@ -837,20 +836,20 @@ theorem node {x y u:F} {m n:ℤ} {k:ℕ} (hu:u≠0)
   exact ⟨Or.inr (by omega),Or.inr (by omega)⟩
 theorem eighth_divisible (x:F):p.divisible (x^8) 8:=by
  intro hn
- have hx:x≠0:=by intro h; simp[h] at hn
+ have hx:x≠0:=by intro h;simp[h] at hn
  rw[p.pow hx]
  omega
 theorem cross_split (u:F) (hu:u≠0)
   (huv:p.ord u=1∨p.ord u = -1) (a b:F) (n:ℤ) :
-  p.divisible (a^8+u^4*b^8) 4 ∧
+  p.divisible (a^8+u^4*b^8) 4∧
   (p.lb (a^8+u^4*b^8) n → p.lb (a^8) n∧p.lb (b^8) (n-4*p.ord u)):=by
  exact p.node (k:=4) (m:=4) hu huv (Or.inr (Or.inr rfl)) (by decide)
   (p.eighth_divisible a) (p.eighth_divisible b)
 theorem weight_lower (s:Coeff F) (u:F) (hu:u≠0)
   (huv:p.ord u=1∨p.ord u = -1) (n:ℤ) (hg:p.lb (g s u) n) :
-  p.lb (s.a^8) n∧p.lb (s.b^8) (n-p.ord u) ∧
-  p.lb (s.c^8) (n-2*p.ord u)∧p.lb (s.d^8) (n-3*p.ord u) ∧
-  p.lb (s.e^8) (n-4*p.ord u)∧p.lb (s.h^8) (n-5*p.ord u) ∧
+  p.lb (s.a^8) n∧p.lb (s.b^8) (n-p.ord u)∧
+  p.lb (s.c^8) (n-2*p.ord u)∧p.lb (s.d^8) (n-3*p.ord u)∧
+  p.lb (s.e^8) (n-4*p.ord u)∧p.lb (s.h^8) (n-5*p.ord u)∧
   p.lb (s.i^8) (n-6*p.ord u)∧p.lb (s.j^8) (n-7*p.ord u):=by
  have a:=(p.cross_split u hu huv s.a s.e n).1
  have b:=(p.cross_split u hu huv s.b s.h n).1
@@ -879,7 +878,7 @@ theorem coeff_bounds (s:Coeff F) (u:F) (hu:u≠0) (n:ℤ)
   (c:p.lb (s.c^8) (n-2*p.ord u)) (d:p.lb (s.d^8) (n-3*p.ord u))
   (e:p.lb (s.e^8) (n-4*p.ord u)) (h:p.lb (s.h^8) (n-5*p.ord u))
   (i:p.lb (s.i^8) (n-6*p.ord u)) (j:p.lb (s.j^8) (n-7*p.ord u)) :
-  p.lb (g1 s u) (n-p.ord u)∧p.lb (g2 s u) (n-2*p.ord u) ∧
+  p.lb (g1 s u) (n-p.ord u)∧p.lb (g2 s u) (n-2*p.ord u)∧
   p.lb (g3 s u) (n-3*p.ord u)∧p.lb (g4 s u) (n-4*p.ord u):=by
  have hu1:p.lb u (p.ord u):=Or.inr (le_refl _)
  have hu2:=p.power_lb hu 2
@@ -933,7 +932,7 @@ variable (p:Place F) (d:Hasse F)
 theorem jet_bounds {t:F} (hc:Coordinate d t) (ht:t≠0)
   (htv:p.ord t=1∨p.ord t = -1) (x:F) (n:ℤ)
   (h:p.lb x n) :
-  p.lb (d.d1 x) (n-p.ord t)∧p.lb (d.d2 x) (n-2*p.ord t) ∧
+  p.lb (d.d1 x) (n-p.ord t)∧p.lb (d.d2 x) (n-2*p.ord t)∧
   p.lb (d.d3 x) (n-3*p.ord t)∧p.lb (d.d4 x) (n-4*p.ord t):=by
  obtain ⟨s,rfl⟩:=eighth_coordinates hc.split x
  obtain ⟨_,b,c,g',e,h',i,j⟩:=p.weight_lower s t ht htv n h
@@ -950,17 +949,17 @@ theorem regular_jets {t:F} (hc:Coordinate d t) (ht:t≠0)
  simp only[one_pow,one_mul,zero_pow (by decide:2≠0),zero_mul,mul_zero,zero_add]
  exact p.regular_coeffs s t ht htv h
 end Place
-def num2 (d:Hasse F) (J e:F):F :=
+def num2 (d:Hasse F) (J e:F):F:=
   e*(e*d.d2 J+J*d.d2 e)+d.d1 e*(e*d.d1 J+J*d.d1 e)
-def num3 (d:Hasse F) (J e:F):F :=
+def num3 (d:Hasse F) (J e:F):F:=
   e^2*(e*d.d3 J+J*d.d3 e)+e*d.d2 e*(e*d.d1 J+J*d.d1 e) +
    d.d1 e*num2 d J e
-def num4 (d:Hasse F) (J e:F):F :=
+def num4 (d:Hasse F) (J e:F):F:=
   e^3*(e*d.d4 J+J*d.d4 e)+e^2*d.d3 e*(e*d.d1 J+J*d.d1 e) +
    e*d.d2 e*num2 d J e+d.d1 e*num3 d J e
 theorem ratio_chain (d:Hasse F) (J e u:F) (hu:e*u=J) :
-  e^2*d.d1 u=e*d.d1 J+J*d.d1 e ∧
-  e^3*d.d2 u=num2 d J e∧e^4*d.d3 u=num3 d J e ∧
+  e^2*d.d1 u=e*d.d1 J+J*d.d1 e∧
+  e^3*d.d2 u=num2 d J e∧e^4*d.d3 u=num3 d J e∧
    e^5*d.d4 u=num4 d J e:=by
  subst J
  have a:e^2*d.d1 u=e*d.d1 (e*u)+e*u*d.d1 e:=by
@@ -993,10 +992,10 @@ theorem fourth_chain (d:Hasse F) (J e u:F) (hu:e*u=J) (s:Coeff F) :
  obtain ⟨a,b,c,r⟩:=ratio_chain d J e u hu
  obtain ⟨x1,x2,x3,x4⟩:=d.chain s u
  apply clear_fourth
- ·rw[←a,x1]; ring
- ·rw[←a,←b,x2]; ring
- ·rw[←a,←c,x3]; ring
- ·rw[←a,←b,←r,x4]; ring
+ ·rw[←a,x1];ring
+ ·rw[←a,←b,x2];ring
+ ·rw[←a,←c,x3];ring
+ ·rw[←a,←b,←r,x4];ring
 theorem determinant_chain (d:Hasse F) (J e u:F) (hu:e*u=J) (he:e≠0) (s:Coeff F) :
   let A:=e*d.d1 J+J*d.d1 e
   let B:=num2 d J e
@@ -1007,7 +1006,7 @@ theorem determinant_chain (d:Hasse F) (J e u:F) (hu:e*u=J) (he:e≠0) (s:Coeff F
  dsimp only
  obtain ⟨a,b,c,_⟩:=ratio_chain d J e u hu
  obtain ⟨x1,x2,x3,_⟩:=d.chain s u
- have eq:d.d1 u=(e*d.d1 J+J*d.d1 e)/e^2:=by rw[←a]; field_simp
+ have eq:d.d1 u=(e*d.d1 J+J*d.d1 e)/e^2:=by rw[←a];field_simp
  rw[eq] at x1 x2 x3
  rw[clear_determinant s u he x1 x2 x3,←b,←c]
  ring
@@ -1020,16 +1019,16 @@ theorem lb.power {p:Place F} {x:F} {m:ℤ} (h:p.lb x m) (k:ℕ) (hk:k≠0) :
   p.lb (x^k) (k*m):=by
  by_cases hn:x=0
  ·exact Or.inl (by rw[hn,zero_pow hk])
- exact Or.inr (by rw[p.pow hn]; exact mul_le_mul_of_nonneg_left (h.resolve_left hn) (by positivity))
+ exact Or.inr (by rw[p.pow hn];exact mul_le_mul_of_nonneg_left (h.resolve_left hn) (by positivity))
 omit [CharP F 2] in
 theorem coeff_lb {J e:F} {P t:ℤ}
   (ht:p.lb e t) (h1:p.lb (d.d1 e) t) (h2:p.lb (d.d2 e) t) (h3:p.lb (d.d3 e) t)
   (a:p.lb (e*d.d1 J+J*d.d1 e) P) (b:p.lb (e*d.d2 J+J*d.d2 e) P)
   (c:p.lb (e*d.d3 J+J*d.d3 e) P) (f:p.lb (e*d.d4 J+J*d.d4 e) P) :
   p.lb (num2 d J e) (P+t)∧p.lb (num3 d J e) (P+2*t)∧p.lb (num4 d J e) (P+3*t):=by
- have B:p.lb (num2 d J e) (P+t) :=
+ have B:p.lb (num2 d J e) (P+t):=
   ((ht.mul b).weaken (by omega)).add ((h1.mul a).weaken (by omega))
- have C:p.lb (num3 d J e) (P+2*t) :=
+ have C:p.lb (num3 d J e) (P+2*t):=
   ((((ht.power 2 (by decide)).mul c).weaken (by omega)).add
    (((ht.mul h2).mul a).weaken (by omega))).add ((h1.mul B).weaken (by omega))
  exact ⟨B,C,(((((ht.power 3 (by decide)).mul f).weaken (by omega)).add
@@ -1041,12 +1040,12 @@ theorem fourth_lb (s:Coeff F) (J e u:F) (hu:e*u=J)
   (hc:p.lb (num3 d J e) c) (hr:p.lb (num4 d J e) r) (ht:p.lb e t)
   (h1:p.lb (d.d1 (g s u)) n₁) (h2:p.lb (d.d2 (g s u)) n₂)
   (h3:p.lb (d.d3 (g s u)) n₃) (h4:p.lb (d.d4 (g s u)) n₄)
-  (cap:k≤3*a+8*t+n₄∧k≤2*a+7*t+b+n₃∧k≤a+6*t+2*b+n₂ ∧
+  (cap:k≤3*a+8*t+n₄∧k≤2*a+7*t+b+n₃∧k≤a+6*t+2*b+n₂∧
     k≤5*t+2*a+r+n₁∧k≤5*t+3*b+n₁∧k≤5*t+a+b+c+n₁) :
   p.lb ((e*d.d1 J+J*d.d1 e)^7*g4 s u) k:=by
  rw[fourth_chain d J e u hu]
  have low:p.lb ((e*d.d1 J+J*d.d1 e)^2*num4 d J e+(num2 d J e)^3+
-   (e*d.d1 J+J*d.d1 e)*num2 d J e*num3 d J e) (k-5*t-n₁) :=
+   (e*d.d1 J+J*d.d1 e)*num2 d J e*num3 d J e) (k-5*t-n₁):=
   ((((ha.power 2 (by decide)).mul hr).weaken (by omega)).add
    ((hb.power 3 (by decide)).weaken (by omega))).add (((ha.mul hb).mul hc).weaken (by omega))
  refine lb.add (lb.add (lb.add ?_ ?_) ?_) ?_
@@ -1063,7 +1062,7 @@ theorem determinant_lb (s:Coeff F) (J e u:F) (hu:e*u=J) (he:e≠0)
   (cap:k≤6*t+a+n+n₃∧k≤6*t+a+n₁+n₂∧k≤4*t+c+n+n₁∧k≤5*t+b+2*n₁) :
   p.lb ((e*d.d1 J+J*d.d1 e)^4*determinant s u) k:=by
  rw[determinant_chain d J e u hu he]
- have low:p.lb (g s u*d.d3 (g s u)+d.d1 (g s u)*d.d2 (g s u)) (k-6*t-a) :=
+ have low:p.lb (g s u*d.d3 (g s u)+d.d1 (g s u)*d.d2 (g s u)) (k-6*t-a):=
   ((hg.mul h3).weaken (by omega)).add ((h1.mul h2).weaken (by omega))
  refine lb.add ?_ (lb.add ?_ ?_)
  ·exact ((((ht.power 6 (by decide)).mul ha).mul low).weaken (by omega))
@@ -1121,7 +1120,7 @@ theorem global_caps {t:F} (hc:Coordinate d t) (ht:t≠0)
   (a:p.lb (e*d.d1 J+J*d.d1 e) (-P)) (b:p.lb (e*d.d2 J+J*d.d2 e) (-P))
   (c:p.lb (e*d.d3 J+J*d.d3 e) (-P)) (r:p.lb (e*d.d4 J+J*d.d4 e) (-P)) :
   let A:=e*d.d1 J+J*d.d1 e
-  p.lb (A^8*detector s u/(g s u)^2) (-(8*P)) ∧
+  p.lb (A^8*detector s u/(g s u)^2) (-(8*P))∧
   p.lb (A^4*determinant s u/(g s u)^2) (-(4*P)):=by
  obtain ⟨e1,e2,e3,_⟩:=p.jet_bounds d hc ht (Or.inr htv) e (-z) den
  obtain ⟨B,C,D⟩:=p.coeff_lb d den (e1.weaken (by omega)) (e2.weaken (by omega))
@@ -1137,7 +1136,7 @@ theorem global_caps {t:F} (hc:Coordinate d t) (ht:t≠0)
   exact ((den.power 2 (by decide)).mul j1).weaken (by omega)
  ·have m:=p.determinant_lb d s J e u hu he a B C den g0 g1' g2' g3'
    (k:=2*p.ord (g s u)-4*P) (by omega)
-  exact (m.div (pow_ne_zero 2 hg)).weaken (by rw[p.pow hg]; omega)
+  exact (m.div (pow_ne_zero 2 hg)).weaken (by rw[p.pow hg];omega)
 theorem local_caps {t:F} (hc:Coordinate d t) (ht:t≠0)
   (htv:p.ord t=1) (s:Coeff F) (J e u:F) (hu:e*u=J)
   (he:e≠0) (hg:g s u≠0) {a z:ℤ} (ha:0≤a) (hz:0≤z)
@@ -1147,9 +1146,9 @@ theorem local_caps {t:F} (hc:Coordinate d t) (ht:t≠0)
   let A:=e*d.d1 J+J*d.d1 e
   let x:=A^8*detector s u/(g s u)^2
   let y:=A^4*determinant s u/(g s u)^2
-  p.lb x (-4)∧p.lb y (-3)∧(1≤ a → p.lb x (-2)) ∧
-  (1≤ z → p.lb x 0∧p.lb y 0) ∧
-  (p.ord (g s u)=0 → p.lb x 0∧p.lb y 0) ∧
+  p.lb x (-4)∧p.lb y (-3)∧(1≤ a → p.lb x (-2))∧
+  (1≤ z → p.lb x 0∧p.lb y 0)∧
+  (p.ord (g s u)=0 → p.lb x 0∧p.lb y 0)∧
   (1≤ p.ord (g s u) → p.ord (g s u)≤2 → p.lb x (-2)):=by
  let A:=e*d.d1 J+J*d.d1 e
  let f:=g s u
@@ -1171,18 +1170,18 @@ theorem local_caps {t:F} (hc:Coordinate d t) (ht:t≠0)
    rw[dd,p.pow bn]
    omega
   have:=low.resolve_left zero
-  exact Or.inr (by rw[p.mul (pow_ne_zero 2 he) zero,p.pow he]; have:=den.resolve_left he; omega)
+  exact Or.inr (by rw[p.mul (pow_ne_zero 2 he) zero,p.pow he];have:=den.resolve_left he;omega)
  have xbound (k:ℤ) (even:k%2=0)
    (cap:k≤3*a+10*z-4∧k≤2*a+9*z-3∧k≤ a+8*z-2∧k≤7*z-1):p.lb X k:=by
   apply lift k even
   have n:=p.fourth_lb d s J e u hu A0 B C D den h1 h2 h3 h4 (k:=k-2*z+p.ord f) (by omega)
-  exact (n.div hg).weaken (by unfold f; omega)
+  exact (n.div hg).weaken (by unfold f;omega)
  have ybound (k:ℤ) (cap:k≤6*z+a-3∧k≤4*z-1∧k≤5*z-2):p.lb Y k:=by
   have n:=p.determinant_lb d s J e u hu he A0 B C den g0 h1 h2 h3
    (k:=k+2*p.ord f) (by omega)
-  exact (n.div (pow_ne_zero 2 hg)).weaken (by rw[p.pow hg]; unfold f; omega)
- change p.lb X (-4)∧p.lb Y (-3)∧(1≤ a → p.lb X (-2)) ∧
-  (1≤ z → p.lb X 0∧p.lb Y 0) ∧
+  exact (n.div (pow_ne_zero 2 hg)).weaken (by rw[p.pow hg];unfold f;omega)
+ change p.lb X (-4)∧p.lb Y (-3)∧(1≤ a → p.lb X (-2))∧
+  (1≤ z → p.lb X 0∧p.lb Y 0)∧
   (p.ord f=0 → p.lb X 0∧p.lb Y 0)∧(1≤ p.ord f → p.ord f≤2 → p.lb X (-2))
  refine ⟨xbound _ (by decide) (by omega),ybound _ (by omega),
   fun _ => xbound _ (by decide) (by omega),
@@ -1192,14 +1191,14 @@ theorem local_caps {t:F} (hc:Coordinate d t) (ht:t≠0)
   constructor
   ·apply lift 0 (by decide)
    have n:=p.fourth_lb d s J e u hu A0 B C D den r1 r2 r3 r4 (k:=0) (by omega)
-   exact (n.div hg).weaken (by unfold f at hn; omega)
+   exact (n.div hg).weaken (by unfold f at hn;omega)
   ·have n:=p.determinant_lb d s J e u hu he A0 B C den g0 r1 r2 r3 (k:=0) (by omega)
-   exact (n.div (pow_ne_zero 2 hg)).weaken (by rw[p.pow hg]; unfold f at hn; omega)
+   exact (n.div (pow_ne_zero 2 hg)).weaken (by rw[p.pow hg];unfold f at hn;omega)
  ·intro lo hi
   obtain ⟨r1,r2,r3,r4⟩:=p.regular_jets d hc ht htv f (g0.weaken (by omega))
   apply lift (-2) (by decide)
   have n:=p.fourth_lb d s J e u hu A0 B C D den r1 r2 r3 r4 (k:=0) (by omega)
-  exact (n.div hg).weaken (by unfold f at hi; omega)
+  exact (n.div hg).weaken (by unfold f at hi;omega)
 end Place
 end
 section
@@ -1217,7 +1216,7 @@ structure Native (d:Hasse E):Prop where
 theorem native_exists (F:Type*) [Field F] [CharP F 2] :
   ∃ d:Hasse (FractionRing F[X]),Native d:=by
  obtain ⟨d,h⟩:=Hasse.extension_exists (FractionRing F[X]) (Hasse.polynomial F)
- refine ⟨d, ?_⟩
+ refine ⟨d,?_⟩
  have he (a:F[X]):=h a 1 (by simp)
  simp only[map_one,one_pow,div_one] at he
  exact ⟨fun a => (he a).1,fun a => (he a).2.1,fun a => (he a).2.2.1,
@@ -1255,7 +1254,7 @@ theorem Wronskian (J e:F[X]) :
  ring
 theorem ratio_nonzero (J e:F[X]) (he:φ e≠0) (hn:(J*e).derivative≠0) :
   d.d1 (φ J/φ e)≠0∧∀ z:E,z^2≠φ J/φ e:=by
- have ha:φ ((J*e).derivative)≠0 :=
+ have ha:φ ((J*e).derivative)≠0:=
   (_root_.map_ne_zero_iff (algebraMap F[X] E) (IsFractionRing.injective F[X] E)).mpr hn
  have hu:=(ratio_chain d (φ J) (φ e) (φ J/φ e) (mul_div_cancel₀ _ he)).1
  rw[N.Wronskian J e] at hu
@@ -1273,11 +1272,11 @@ theorem global_jet_cap (p:Place E)
   (cap:∀ i:ℕ,((e*hasseDeriv i J+J*hasseDeriv i e).natDegree:ℤ)≤P) :
   let A:=φ ((J*e).derivative)
   let u:=φ J/φ e
-  p.lb (A^8*detector s u/(g s u)^2) (-(8*P)) ∧
+  p.lb (A^8*detector s u/(g s u)^2) (-(8*P))∧
   p.lb (A^4*determinant s u/(g s u)^2) (-(4*P)):=by
- have xn:φ (X:F[X])≠0 :=
+ have xn:φ (X:F[X])≠0:=
   (_root_.map_ne_zero_iff (algebraMap F[X] E) (IsFractionRing.injective F[X] E)).mpr X_ne_zero
- have xt:p.ord (φ X) = -1:=by rw[infty,natDegree_X]; norm_num
+ have xt:p.ord (φ X) = -1:=by rw[infty,natDegree_X];norm_num
  have q (i:ℕ):p.lb (φ e*φ (hasseDeriv i J)+φ J*φ (hasseDeriv i e)) (-P):=by
   right
   rw[← map_mul,← map_mul,← map_add,infty]
@@ -1306,7 +1305,7 @@ theorem odd_derivative {t x:F} (hc:Coordinate d t) (ht:t≠0)
  have hn:b≠0:=by
   intro h
   rw[h,zero_pow (by decide:2≠0),mul_zero,add_zero] at hx ho
-  have ha:a≠0:=by intro h; simp[h] at hx
+  have ha:a≠0:=by intro h;simp[h] at hx
   rw[p.pow ha] at ho
   omega
  rw[map_add,d.sq1,d.m1,d.sq1,hc.d1,mul_zero,one_mul,zero_add,zero_add]
@@ -1340,17 +1339,17 @@ theorem finite_jet_cap (p:Place E)
   let m:=p.ord (φ J)
   let X₅:=A^8*detector s u/(g s u)^2
   let X₃:=A^4*determinant s u/(g s u)^2
-  p.lb X₅ (-4)∧p.lb X₃ (-3)∧(2≤ m → p.lb X₅ (-2)) ∧
-  (1≤ z → p.lb X₅ 0∧p.lb X₃ 0) ∧
-  (m=0 → p.ord (u*g s u)=0 → p.lb X₅ 0∧p.lb X₃ 0) ∧
-  (m=0 → 1≤ p.ord (u*g s u) → p.ord (u*g s u)≤2 → p.lb X₅ (-2)) ∧
+  p.lb X₅ (-4)∧p.lb X₃ (-3)∧(2≤ m → p.lb X₅ (-2))∧
+  (1≤ z → p.lb X₅ 0∧p.lb X₃ 0)∧
+  (m=0 → p.ord (u*g s u)=0 → p.lb X₅ 0∧p.lb X₃ 0)∧
+  (m=0 → 1≤ p.ord (u*g s u) → p.ord (u*g s u)≤2 → p.lb X₅ (-2))∧
   (m=1 → z=0 → a=0∧p.ord u=1∧p.ord (d.d1 u)=0):=by
  classical
- have xn:φ (X-C x)≠0 :=
+ have xn:φ (X-C x)≠0:=
   (_root_.map_ne_zero_iff (algebraMap F[X] E) (IsFractionRing.injective F[X] E)).mpr (X_sub_C_ne_zero _)
  have xt:p.ord (φ (X-C x))=1:=by
-  rw[place,rootMultiplicity_X_sub_C]; simp
- have regular (a:F[X]):0≤p.ord (φ a):=by rw[place]; exact Int.natCast_nonneg _
+  rw[place,rootMultiplicity_X_sub_C];simp
+ have regular (a:F[X]):0≤p.ord (φ a):=by rw[place];exact Int.natCast_nonneg _
  have den:p.lb (φ e) 0:=Or.inr (regular _)
  have jd:=p.regular_jets d (N.translated_coordinate src x) xn xt (φ J) (Or.inr (regular _))
  have ed:=p.regular_jets d (N.translated_coordinate src x) xn xt (φ e) den
@@ -1388,13 +1387,13 @@ theorem finite_jet_cap (p:Place E)
   ·exact (hv.2.2.2.1 h).1.weaken (by decide)
   exact hv.2.2.2.2.2 (by omega) (by omega)
  ·intro hm h0
-  have mon:φ (J*e)≠0:=by rw[map_mul]; exact mul_ne_zero hJ he
+  have mon:φ (J*e)≠0:=by rw[map_mul];exact mul_ne_zero hJ he
   have dv:=(p.odd_derivative d (N.translated_coordinate src x) xn xt mon (by omega)).2
   rw[N.map1,hasseDeriv_one] at dv
   have j1:p.ord (φ ((J*e).derivative))=0:=by omega
   have du:=(ratio_chain d (φ J) (φ e) (φ J/φ e) (mul_div_cancel₀ _ he)).1
   rw[N.Wronskian] at du
-  have eq:d.d1 (φ J/φ e)=φ ((J*e).derivative)/(φ e)^2:=by rw[←du]; field_simp
+  have eq:d.d1 (φ J/φ e)=φ ((J*e).derivative)/(φ e)^2:=by rw[←du];field_simp
   refine ⟨j1,by omega,?_⟩
   rw[eq,p.div ha (pow_ne_zero 2 he),p.pow he,h0,j1]
   ring

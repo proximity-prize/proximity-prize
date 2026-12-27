@@ -10,7 +10,7 @@ noncomputable section
 variable {F:Type} [Field F] [CharP F 2]
 variable {S:Source F} {B k c r D P:ℕ} {h l p:F[X]}
 variable {ι:Type} [Fintype ι]
-def Test (P:ℕ) (Q₀:ι→F[X]):Prop :=
+def Test (P:ℕ) (Q₀:ι→F[X]):Prop:=
  ∀ w:ι→F,(Polynomial.X:F[X])^P ∣ ∑i,C (w i)*Q₀ i → ∀ i,w i=0
 theorem via (no:¬Cut S B)
  (W:ι→F[X][X]) (T:ι→F[X]) (d a b:ℕ)

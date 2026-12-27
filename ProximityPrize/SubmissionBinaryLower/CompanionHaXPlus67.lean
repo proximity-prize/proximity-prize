@@ -4,8 +4,6 @@ import ProximityPrize.SubmissionBinaryLower.Strong53
 set_option linter.all false
 set_option Elab.async false
 section ProofsH16PassP067
-set_option linter.all false
-set_option Elab.async false
 section EarlierProof
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 set_option autoImplicit false
@@ -81,13 +79,11 @@ theorem payP067:Rules53 .p 16 ⟨462809532,179775701,-368229252,100000200,120385
    linarith only[h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.bi,h.so,h.cz,un,ut,cm,lm,la,high.eq,high.w2,g0x1,y]
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 end EarlierProof
-
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 open B6430Wall1R B6430Wall1R.Point39 BetaKernel.Table
 set_option maxHeartbeats 4400000
 set_option maxRecDepth 7000
 set_option linter.unusedVariables false
-
 theorem passP067 {x:ℕ→ℚ} {z back joint cr xr sr:ℚ}
  (gate:StableGuard63 x z) (b:Plain53 x z) (ri:wall1RowI x) (le:lossE x)
  (band:Band53 16 ((x 18-x 19)/2) (x 15-2*x 19) joint cr xr)
@@ -142,10 +138,7 @@ theorem passP067 {x:ℕ→ℚ} {z back joint cr xr sr:ℚ}
    linarith only[sig,b.p14,b.p12,b.p17,b.p13,b.p16,b.p15,b.p9,b.p11,b.n0,b.n1,b.n3,b.r0,gate.cross3,mn,bad0,ly,fee,row,band.cc,band.xx,cap]
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 end ProofsH16PassP067
-
 section ProofsH16PassP167
-set_option linter.all false
-set_option Elab.async false
 section EarlierProof
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 set_option autoImplicit false
@@ -221,13 +214,11 @@ theorem payP167:Rules53 .p 16 ⟨463444129,179775701,-388814458,100000200,120385
    linarith only[h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.bi,h.so,h.cz,un,ut,cm,lm,la,high.eq,high.w2,g0x1,y]
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 end EarlierProof
-
 namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 open B6430Wall1R B6430Wall1R.Point39 BetaKernel.Table
 set_option maxHeartbeats 4400000
 set_option maxRecDepth 7000
 set_option linter.unusedVariables false
-
 theorem passP167 {x:ℕ→ℚ} {z back joint cr xr sr:ℚ}
  (gate:StableGuard63 x z) (b:Plain53 x z) (ri:wall1RowI x) (le:lossE x)
  (band:Band53 16 ((x 18-x 19)/2) (x 15-2*x 19) joint cr xr)

@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.TLongArc69
 import ProximityPrize.SubmissionBinaryLower.PriceLive1x105q0N70
 import ProximityPrize.SubmissionBinaryLower.PriceEarly65Part0N71
-
 import ProximityPrize.SubmissionBinaryLower.Ledger65_s4_3_01
 import ProximityPrize.SubmissionBinaryLower.Ledger65_s6_5_01
 import ProximityPrize.SubmissionBinaryLower.ScoreEarly60
@@ -12,12 +11,10 @@ namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
 open B6430Wall1R B6430Wall1R.Point39 BetaKernel.Table
 set_option maxHeartbeats 22000000
 set_option maxRecDepth 6400
-/-- Pay the moving cut directly from the height-sixteen rows, using
-    the range and variation bounds for the last two obligations. -/
 theorem priceEarly65 {x:ℕ→ℚ} {z ee db dt du ix sl back boost:ℚ}
  (gate:StableGuard63 x z) (fit65:Fits60 x z)
  (mv:Move48 x z ee db dt du ix sl back) (bound:du≤db)
- (a:Early53 db (2*dt+du) back dt (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) ∧
+ (a:Early53 db (2*dt+du) back dt (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6)∧
   MixWitness62 16 db (2*dt+du) back dt (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z) boost)
  :Price60 (x 1) (x 4) (x 5) (x 6) db dt du ix back:=by
  have base:=mv.base53
@@ -47,7 +44,7 @@ theorem priceEarly65 {x:ℕ→ℚ} {z ee db dt du ix sl back boost:ℚ}
    constructor
    ·linarith only[dn,un,mn,fee,mfee,s4_big_01,s4_joint_01,s4_range_01,h,base.n3,base.p9,base.p10,base.p15,base.p16,base.p17,base.ht,base.r0,base.r4,base.r6,gate.cross15,band.cap,band.cc,band.xx]
    ·linarith only[dn,tn,un,mn,fee,mfee,s4_big_01,s4_joint_01,s4_range_01,base.n3,base.p9,base.p10,base.p11,base.p15,base.p16,base.p17,base.ixn,base.r6,gate.short41b,gate.cross15,band.cap,band.cc,band.xx]
-   ·intro db0 dt0 du0 ix0; left
+   ·intro db0 dt0 du0 ix0;left
     linarith only[dn,tn,un,fee,mfee,s4_3_01,s4_big_01,s4_high_01,s4_joint_01,s4_range_01,h,base.p9,base.p10,base.p11,base.p14,base.p15,base.p16,base.p17,base.ixn,base.r6,gate.cross15,band.cap,band.cc,band.xx]
    ·intro j l g jn jt jo ln0 ln gn gd failure
     refine ⟨?_,?_⟩
@@ -59,7 +56,7 @@ theorem priceEarly65 {x:ℕ→ℚ} {z ee db dt du ix sl back boost:ℚ}
    constructor
    ·linarith only[dn,un,mn,fee,mfee,s4_big_01,s4_joint_01,s4_range_01,cut,h,base.n3,base.p10,base.p15,base.sn,base.ht,base.ha,base.ixn,base.r4,gate.cross15,band.cap,band.cc,band.xx]
    ·linarith only[dn,tn,un,mn,fee,mfee,s4_big_01,s4_joint_01,s4_range_01,cut,base.n3,base.p9,base.p10,base.p15,base.sn,base.hm,base.ixn,gate.short41b,gate.cross15,band.cap,band.cc,band.xx]
-   ·intro db0 dt0 du0 ix0; left
+   ·intro db0 dt0 du0 ix0;left
     linarith only[dn,tn,un,mn,fee,mfee,s4_3_01,s4_big_01,s4_high_01,s4_joint_01,s4_range_01,cut,h,base.p9,base.p10,base.p15,base.sn,base.hm,base.ixn,gate.cross15,band.cap,band.cc,band.xx]
    ·intro j l g jn jt jo ln0 ln gn gd failure
     refine ⟨?_,?_⟩
@@ -84,7 +81,7 @@ theorem priceEarly65 {x:ℕ→ℚ} {z ee db dt du ix sl back boost:ℚ}
    ·constructor
     ·linarith only[base.n0,base.p9,base.p11,base.p15,base.p16,base.dn,base.un,base.sn,base.ht,base.ha,base.hb,base.hm,base.r6,gate.short41b,gate.cross15,mn,band.cc,band.xx,band.cap,fee,mfee,hNew70,new1170q0,ej]
     ·linarith only[base.n3,base.p8,base.p9,base.p10,base.p11,base.p15,base.p17,base.dn,base.tn,base.un,fit65.range,gate.short41b,mn,band.cc,band.xx,band.cap,fee,mfee,new1170q0,ej]
-    ·intro db0 dt0 du0 ix0; left
+    ·intro db0 dt0 du0 ix0;left
      linarith only[base.p8,base.p9,base.p10,base.p11,base.p15,base.p17,base.bn,base.dn,base.tn,base.un,fit65.range,fit65.variation,gate.short41b,band.cap,band.cc,band.xx,mn,fee,mfee,ej,new1170q0]
     ·intro j l g jn jt jo ln0 ln gn gd failure
      refine ⟨Or.inl ?_,?_⟩
@@ -96,7 +93,7 @@ theorem priceEarly65 {x:ℕ→ℚ} {z ee db dt du ix sl back boost:ℚ}
    ·constructor
     ·linarith only[base.n0,base.p8,base.p10,base.p15,base.dn,base.un,base.sn,base.ht,base.ha,base.ixn,base.r0,gate.short41b,gate.cross15,mn,band.cc,band.xx,band.cap,fee,mfee,hNew70,new1170q0,cut,ej]
     ·linarith only[base.n3,base.p8,base.p9,base.p10,base.p11,base.p15,base.dn,base.tn,base.un,fit65.range,gate.short41b,mn,band.cc,band.xx,band.cap,fee,mfee,new1170q0,cut,ej]
-    ·intro db0 dt0 du0 ix0; left
+    ·intro db0 dt0 du0 ix0;left
      linarith only[base.p8,base.p9,base.p10,base.p11,base.p15,base.bn,base.dn,base.tn,base.un,fit65.range,fit65.variation,gate.short41b,band.cap,band.cc,band.xx,mn,fee,mfee,cut,ej,new1170q0]
     ·intro j l g jn jt jo ln0 ln gn gd failure
      refine ⟨Or.inl ?_,?_⟩
@@ -121,7 +118,7 @@ theorem priceEarly65 {x:ℕ→ℚ} {z ee db dt du ix sl back boost:ℚ}
    constructor
    ·linarith only[dn,un,mn,fee,s6_big_01,s6_joint_01,s6_range_01,h,base.n3,base.p8,base.p9,base.p10,base.p15,base.p16,base.sn,base.ht,base.ha,base.r0,b.r0,gate.cross15,band.cap,band.cc,band.xx]
    ·linarith only[dn,tn,un,mn,fee,s6_big_01,s6_joint_01,s6_range_01,base.n3,base.p8,base.p9,base.p10,base.p11,base.p15,base.p16,base.ixn,base.r6,gate.short41b,gate.cross15,band.cap,band.cc,band.xx]
-   ·intro db0 dt0 du0 ix0; left
+   ·intro db0 dt0 du0 ix0;left
     linarith only[dn,tn,un,mn,fee,s6_3_01,s6_5_01,s6_big_01,h,base.n0,base.p9,base.p10,base.p11,base.p15,base.p16,base.p17,base.ixn,base.r6,gate.cross15,band.cap,band.cc,band.xx,fit65.range]
    ·intro j l g jn jt jo ln0 ln gn gd failure
     refine ⟨?_,?_⟩
@@ -133,7 +130,7 @@ theorem priceEarly65 {x:ℕ→ℚ} {z ee db dt du ix sl back boost:ℚ}
    constructor
    ·linarith only[dn,un,mn,fee,s6_big_01,s6_joint_01,s6_range_01,cut,h,base.n3,base.p9,base.p10,base.p15,base.ht,base.ixn,base.r4,gate.cross15,band.cap,band.cc,band.xx]
    ·linarith only[dn,tn,un,mn,fee,s6_big_01,s6_joint_01,s6_range_01,cut,base.n3,base.p8,base.p9,base.p10,base.p11,base.p15,gate.short41b,gate.cross15,band.cap,band.cc,band.xx]
-   ·intro db0 dt0 du0 ix0; left
+   ·intro db0 dt0 du0 ix0;left
     linarith only[dn,tn,un,mn,fee,s6_3_01,s6_5_01,s6_big_01,cut,h,base.n0,base.p8,base.p9,base.p10,base.p11,base.p15,gate.cross15,band.cap,band.cc,band.xx,fit65.range]
    ·intro j l g jn jt jo ln0 ln gn gd failure
     refine ⟨?_,?_⟩

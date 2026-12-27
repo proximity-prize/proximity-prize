@@ -153,7 +153,6 @@ end
 end Family47
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end UnitBlendRoof60
-
 section UnitBlendTrim60
 section
 set_option maxHeartbeats 2000000
@@ -201,7 +200,7 @@ theorem choose60 {t w r L C:ℝ} (price:Rates60 t w r L C)
  (N d e G J k f:ℝ)
  (nn:72000000≤N) (dl:d=0∨1≤d) (du:d≤8)
  (fl:0≤f) (fr:f≤r) (ru:r≤9030) (wl:0≤ w) (wu:w≤1052760)
- (gn:0≤G) (gl:-18000≤ G-d*w) (lead:d*w≤G ∨ 2*(d*w)+w≤2*G+3*t+6) (em:e=2*d+14∨e=2*d+15∧2*(d*w)+2*w≤2*G+3*t+6)
+ (gn:0≤G) (gl:-18000≤ G-d*w) (lead:d*w≤G∨2*(d*w)+w≤2*G+3*t+6) (em:e=2*d+14∨e=2*d+15∧2*(d*w)+2*w≤2*G+3*t+6)
  (jl:J≤2*G+13*w+3*t+5)
  (kl:N*(L+8*f)≤k)
  (win:∀s:ℝ,2*s*(4*(N*G+d*(N*f))+k)≤
@@ -218,7 +217,6 @@ theorem choose60 {t w r L C:ℝ} (price:Rates60 t w r L C)
  ·subst d
   refine ⟨rfl,?_⟩
   have el:e≤15:=by rcases em with h|⟨h,_⟩<;>linarith only[h]
-
   have i:=small 18 (by norm_num) le_rfl
   have b:=mul_le_mul_of_nonneg_right el gn
   have g:G≤1000000:=by linarith only[i,price.flat,fr,b]
@@ -341,9 +339,9 @@ theorem force60 {credit fee t n m v b u z i J ℓ hG limit:ℕ}
   have y:=win s
   have y' : 2*s*(4*massV c.G c.d Q+(∑j,(M j:ℝ))) ≤
     8*((c.e:ℝ)*c.G+c.d*c.J-c.d*c.e*(1048575+(i:ℝ)))+ceiling60 t n m v i b u z J hG+
-    s^2*(2*massV c.G c.d Q+(∑j,(M j:ℝ))+areaD (1048575+i) Q) := by
-    linarith only [y, cc]
-  simpa only [massV, areaD, Nat.cast_add, Nat.cast_ofNat, fe] using y')
+    s^2*(2*massV c.G c.d Q+(∑j,(M j:ℝ))+areaD (1048575+i) Q):=by
+    linarith only [y,cc]
+  simpa only [massV,areaD,Nat.cast_add,Nat.cast_ofNat,fe] using y')
  exact_mod_cast g
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end
@@ -468,7 +466,7 @@ theorem globalBound60 {limit credit fee:ℕ} {B A:BiPoly L}
  intro z
  rw[Nat.cast_sum]
  have w:=win z
- rw[rd, Nat.cast_add r.natDegree t.natDegree] at w
+ rw[rd,Nat.cast_add r.natDegree t.natDegree] at w
  exact w
 end Crop51
 end
@@ -548,7 +546,7 @@ theorem thin60 (U:Finset K) (P S:K→ K[X]) (t:K[X]) (nn:t≠0)
   exact ne (Finset.mem_biUnion.mpr ⟨x,Multiset.mem_toFinset.mpr ((mem_roots tn).mpr tx),
    Finset.mem_filter.mpr ⟨hu,hz⟩⟩)
  ·exact Or.inl tx
-theorem moreHits73  {p q A B c T:K[X]} (D:KerD45Data)
+theorem moreHits73 {p q A B c T:K[X]} (D:KerD45Data)
   (pa:p=c*A) (qb:q*T=c*B) (unit:IsCoprime q Ndom)
  :
   fitsProjective47 D p (q*T) T⊆fitsProjective47 D A B T:=by
@@ -578,7 +576,6 @@ end Family47
 end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 end
 end UnitBlendTrim60
-
 section UnitBlendRecover60
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
@@ -651,7 +648,7 @@ theorem recover60 {ℓ bonus:ℕ} (x:Pin f w g P Az) {B:K→ K[X]} (ch:Chosen u 
        8*(EuclideanDomain.gcd (p.r y) (u.numer y)).natDegree)
   (ok:Ready44 s (p.r u.z) v.t M (Roof47.excess v u.z) cut ℓ bonus):
   let D:=(x.d u.z u.hz.mem).D
-  ∃ V:Finset RatK,V⊆U.image u.tag47∧73000000≤ V.card ∧U.card≤V.card+1250000 ∧
+  ∃ V:Finset RatK,V⊆U.image u.tag47∧73000000≤ V.card∧U.card≤V.card+1250000∧
    ∃A g:BiPoly K,Recovered d D.f1 D.f0 A g 1300 V∧g.natDegree=0∧A.natDegree≤15∧(g.coeff 0).natDegree≤1000000∧(A.coeff 14).natDegree+(g.coeff 0).natDegree+cost D≤2700000∧(A.coeff 14).natDegree≤1600000:=by
   intro D
   obtain ⟨W,sw,m,A,E',G,a,divs⟩:=normalize44 ct tp res50 pr pair
@@ -705,9 +702,9 @@ theorem recover60 {ℓ bonus:ℕ} (x:Pin f w g P Az) {B:K→ K[X]} (ch:Chosen u 
   let y:=fun i:↥Y₀=>ψ (R i)/ψ (S' i)
   have valid (i:↥Y₀):=u.cancel_eq44 (sub (sw (ys i.property))) (di i (ys i.property))
   have up (i:↥Y₀):
-    y i=liftRat K L (u.tag47 i) ∧
-    V(y i) (a₀.map μ)≠0 ∧
-    V(y i) (D.f0.map μ)=V(y i) (D.f1.map μ)*dL.d1 (y i) ∧
+    y i=liftRat K L (u.tag47 i)∧
+    V(y i) (a₀.map μ)≠0∧
+    V(y i) (D.f0.map μ)=V(y i) (D.f1.map μ)*dL.d1 (y i)∧
     V(y i) (B₀.map μ)=(V(y i) (a₀.map μ))^2*(V(y i) (D.f1.map μ))^3*dL.d2 (y i):=
    promote N NL (valid i).2.1 (valid i).1 (u.tagD51 N x (sub (sw (ys i.property))))
     (tracked _ (ys' i (yy i.property)))

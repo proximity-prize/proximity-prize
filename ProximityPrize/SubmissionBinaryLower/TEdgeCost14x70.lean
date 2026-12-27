@@ -4,8 +4,6 @@ import ProximityPrize.SubmissionBinaryLower.Price60
 set_option linter.all false
 set_option Elab.async false
 section ProofsEdgeDue0x70
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open AlphaTerminalLog6430 B6430Wall1R BetaKernel.Table
 set_option maxHeartbeats 3600000
@@ -13,7 +11,7 @@ set_option maxRecDepth 7500
 theorem edgeFit0 {x:ℕ→ℚ} {z:ℚ}
  (base:BareCore69 x z) (gate:StableGuard63 x z)
  (row0_31:107*0+87*0≤20*(x 10/2)+67*uDegree x-87*yDegree x-53*qDegree x+103*(x 4+x 5)-103*x 6+36*(-4)+51*(((x 15-2*x 19)))+26*((x 18-x 19)/2+yDegree x/4)+4*((6*(x 18-x 19)+yDegree x)/8))
- (pay:EdgeLine0 x 0 0) : FitsBare69 x z := by
+ (pay:EdgeLine0 x 0 0) : FitsBare69 x z:=by
  obtain ⟨lo,ll⟩:=pay
  unfold yDegree at lo
  unfold qDegree uDegree yDegree at ll row0_31
@@ -38,7 +36,7 @@ theorem edgePrice0 {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
  (mv:MoveBare69 x z ee db dt du ix sl back) (bound:du≤db)
  (row0_31:107*db+87*(2*dt+du)≤20*(x 10/2)+67*uDegree x-87*yDegree x-53*qDegree x+103*(x 4+x 5)-103*x 6+36*(-4)+51*(((x 15-2*x 19)))+26*((x 18-x 19)/2+yDegree x/4)+4*((6*(x 18-x 19)+yDegree x)/8))
  (pay:EdgeLine0 x db (2*dt+du)) :
- Price60 (x 1) (x 4) (x 5) (x 6) db dt du ix back := by
+ Price60 (x 1) (x 4) (x 5) (x 6) db dt du ix back:=by
  have base:=mv.core
  obtain ⟨lo,ll⟩:=pay
  unfold yDegree at lo
@@ -61,17 +59,14 @@ theorem edgePrice0 {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
   exfalso;linarith only[fit.high,mv.tn,p11,lo,mv.dn,n0,n1,p9,p10,p8,ll,p15,gate.short41b,row0_31,mv.un]
 end ProximityPrize.SubmissionBinaryLower.T60
 end ProofsEdgeDue0x70
-
 section ProofsEdgeDue3x70
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open AlphaTerminalLog6430 B6430Wall1R BetaKernel.Table
 set_option maxHeartbeats 3600000
 set_option maxRecDepth 7500
 theorem edgeFit3 {x:ℕ→ℚ} {z:ℚ}
  (base:BareCore69 x z) (gate:StableGuard63 x z)
- (pay:EdgeLine3 x 0 0) : FitsBare69 x z := by
+ (pay:EdgeLine3 x 0 0) : FitsBare69 x z:=by
  obtain ⟨lo,hi,ll,row4_83,e72row5_72345⟩:=pay
  unfold yDegree at lo hi
  unfold qDegree uDegree yDegree at ll row4_83 e72row5_72345
@@ -119,7 +114,7 @@ theorem edgePrice3 {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
  (gate:StableGuard63 x z) (fit:FitsBare69 x z)
  (mv:MoveBare69 x z ee db dt du ix sl back) (bound:du≤db)
  (pay:EdgeLine3 x db (2*dt+du)) :
- Price60 (x 1) (x 4) (x 5) (x 6) db dt du ix back := by
+ Price60 (x 1) (x 4) (x 5) (x 6) db dt du ix back:=by
  have base:=mv.core
  obtain ⟨lo,hi,ll,row4_83,e72row5_72345⟩:=pay
  unfold yDegree at lo hi
@@ -154,17 +149,14 @@ theorem edgePrice3 {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
    linarith only[mv.tn,gate.short41b,mv.dn,mv.un,mv.sn,mv.ha,mv.bn,hi,n0,n3,p9,p13,p14,p15,p16,c,p,hn,jn1,l1,gn,hbad,mv.roof.ldet,mv.roof.lbs,row4_83]
 end ProximityPrize.SubmissionBinaryLower.T60
 end ProofsEdgeDue3x70
-
 section ProofsEdgeDue4x70
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open AlphaTerminalLog6430 B6430Wall1R BetaKernel.Table
 set_option maxHeartbeats 3600000
 set_option maxRecDepth 7500
 theorem edgeFit4 {x:ℕ→ℚ} {z:ℚ}
  (base:BareCore69 x z) (gate:StableGuard63 x z)
- (pay:EdgeLine4 x 0 0) : FitsBare69 x z := by
+ (pay:EdgeLine4 x 0 0) : FitsBare69 x z:=by
  obtain ⟨lo,hi,ll,base7,row4_83,e72row5_72345⟩:=pay
  unfold yDegree at lo hi
  unfold qDegree uDegree yDegree at ll base7 row4_83 e72row5_72345
@@ -212,7 +204,7 @@ theorem edgePrice4 {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
  (gate:StableGuard63 x z) (fit:FitsBare69 x z)
  (mv:MoveBare69 x z ee db dt du ix sl back) (bound:du≤db)
  (pay:EdgeLine4 x db (2*dt+du)) :
- Price60 (x 1) (x 4) (x 5) (x 6) db dt du ix back := by
+ Price60 (x 1) (x 4) (x 5) (x 6) db dt du ix back:=by
  have base:=mv.core
  obtain ⟨lo,hi,ll,base7,row4_83,e72row5_72345⟩:=pay
  unfold yDegree at lo hi
@@ -250,17 +242,14 @@ theorem edgePrice4 {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
    linarith only[gate.short41b,mv.un,mv.sn,mv.ha,mv.bn,hi,n0,n3,p9,p13,p14,p15,p16,c,p,hn,jn1,l1,gn,hbad,mv.floor71,mv.roof.ldet,mv.roof.lbs,row4_83]
 end ProximityPrize.SubmissionBinaryLower.T60
 end ProofsEdgeDue4x70
-
 section ProofsEdgeDue2x70
-set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open AlphaTerminalLog6430 B6430Wall1R BetaKernel.Table
 set_option maxHeartbeats 3600000
 set_option maxRecDepth 7500
 theorem edgeFit2 {x:ℕ→ℚ} {z:ℚ}
  (base:BareCore69 x z) (gate:StableGuard63 x z)
- (pay:EdgeLine2 x 0 0) : FitsBare69 x z := by
+ (pay:EdgeLine2 x 0 0) : FitsBare69 x z:=by
  obtain ⟨lo,ll,row2_42,e72row2_72046⟩:=pay
  unfold yDegree at lo
  unfold qDegree uDegree yDegree at ll row2_42 e72row2_72046
@@ -308,7 +297,7 @@ theorem edgePrice2 {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
  (gate:StableGuard63 x z) (fit:FitsBare69 x z)
  (mv:MoveBare69 x z ee db dt du ix sl back) (bound:du≤db)
  (pay:EdgeLine2 x db (2*dt+du)) :
- Price60 (x 1) (x 4) (x 5) (x 6) db dt du ix back := by
+ Price60 (x 1) (x 4) (x 5) (x 6) db dt du ix back:=by
  have base:=mv.core
  obtain ⟨lo,ll,row2_42,e72row2_72046⟩:=pay
  unfold yDegree at lo
