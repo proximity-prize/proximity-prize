@@ -1,8 +1,8 @@
 import ProximityPrize.SubmissionBinaryLower.SeedCoordinates
 import ProximityPrize.SubmissionBinaryLower.ScaledShearRank6407
+set_option Elab.async false
 
 set_option linter.all false
-
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6402QuotientSpace
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd

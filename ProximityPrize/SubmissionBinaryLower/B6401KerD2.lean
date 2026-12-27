@@ -1,8 +1,8 @@
 import ProximityPrize.SubmissionBinaryLower.WeightedDegree67
 import Mathlib.FieldTheory.SplittingField.Construction
+set_option Elab.async false
 
 set_option linter.all false
-
 set_option maxHeartbeats 4000000
 namespace ProximityPrize.SubmissionBinaryLower
 namespace B6401KerD2

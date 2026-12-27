@@ -1,8 +1,8 @@
 import ProximityPrize.SubmissionBinaryLower.TerminalCompanion6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceOddLocal6407
+set_option Elab.async false
 
 set_option linter.all false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 open Polynomial
 set_option maxHeartbeats 500000

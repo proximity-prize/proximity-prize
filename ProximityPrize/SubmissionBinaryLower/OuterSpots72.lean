@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.Binary6407Table4Common
-set_option linter.all false
 set_option Elab.async false
+
+set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.Outer72
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary B6407Table4Common
 open scoped Classical

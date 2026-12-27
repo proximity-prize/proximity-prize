@@ -1,7 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.FourthNatSites48
+set_option Elab.async false
 
 set_option linter.all false
-
 section UnitRowShape68
 namespace ProximityPrize.SubmissionBinaryLower.Pole48
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
@@ -175,7 +175,7 @@ private theorem padAffine60 (x a b u m W C:ℕ) (ax:a≤x) (xb:x≤b)
   omega
 theorem forcePad60 (a:ℕ) (al:a≤1642) [Fintype K] {ι:Type} {q d:ℕ} (g:Graph K q d)
   (w W j h:ℕ) (B:K→ℕ) (A:K[X]) (x:ι↪K) (y:ι→ K[X]) (U:Finset ι) (yd:∀i,(y i).natDegree≤ q)
-  (lo:36≤ d) (hi:d≤8690) (nz:A≠0) (ad:A.natDegree≤361873)
+  (lo:36≤ d) (hi:d≤9030) (nz:A≠0) (ad:A.natDegree≤364176)
   (sz:100000000000≤ g.S.card) (room:1000000000000000≤ Fintype.card K)
   (hd:W+13028*2097152≤21840000000+385000000+13028*13000+13028*U.card)
   (hm:W+4000*2097152≤21600000000+380000000+4000*13000+4000*U.card)
@@ -222,7 +222,7 @@ theorem forcePad60 (a:ℕ) (al:a≤1642) [Fintype K] {ι:Type} {q d:ℕ} (g:Grap
   omega
 theorem forcePad71 (a:ℕ) (al:a≤1642) [Fintype K] {ι:Type} {q d:ℕ} (g:Graph K q d)
   (w W j h:ℕ) (B:K→ℕ) (A:K[X]) (x:ι↪K) (y:ι→ K[X]) (U:Finset ι) (yd:∀i,(y i).natDegree≤ q)
-  (lo:36≤ d) (hi:d≤8690) (nz:A≠0) (ad:A.natDegree≤361873)
+  (lo:36≤ d) (hi:d≤9030) (nz:A≠0) (ad:A.natDegree≤364176)
   (sz:7000000000≤ g.S.card) (room:1000000000000000≤ Fintype.card K)
   (hd:W+13028*2097152≤21840000000+385000000+13028*13000+13028*U.card)
   (hm:W+4000*2097152≤21600000000+380000000+4000*13000+4000*U.card)
@@ -230,11 +230,11 @@ theorem forcePad71 (a:ℕ) (al:a≤1642) [Fintype K] {ι:Type} {q d:ℕ} (g:Grap
   (hw:w=1048575) (jh:j=19589) (hh:h=12990)
   (F:ContactPoly (Polynomial K)) (P:K→ K[X]) (t:K[X])
   (fd:F.natDegree≤1) (df:contactDeriv F=0)
-  (pa:g.Passage71 A F x P t a B)
+  (pa:g.Passage73 A F x P t a B)
   (top:ℕ) (tt:top≤470092400*q):
-  Travel (rows 2200 a 19589 q (height (d+1)) ⊕ Graph.Tail71 q d) F x y U g.S P t 2200 j w W top h B:=by
+  Travel (rows 2200 a 19589 q (height (d+1)) ⊕ Graph.Tail73 q d) F x y U g.S P t 2200 j w W top h B:=by
  subst j w h
- refine g.travel71 470114800 2200 a 19589 1048575 W top 12990 B A (height (d+1)) x y U yd
+ refine g.travel73 470114800 2200 a 19589 1048575 W top 12990 B A (height (d+1)) x y U yd
   ?_ nz ?_ ?_ (by omega) ?_ F P t fd df (by decide) (by omega) pa rfl rfl (by omega) (by decide) lo sz
  ·omega
  ·intro k hk
@@ -401,7 +401,7 @@ attribute [local irreducible] rankKerD localMoment
 open Tangent47
 namespace Motion68
 section
-def A48:ℕ:=1477140
+def A48:ℕ:=1477060
 noncomputable def gate2Weight {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (U:Finset I) (L:ℕ):ℕ:=
  7200*A48+382*(regular f).card+5580*L+1400*(three f).card+12322*(U).card-1
 noncomputable def gate2Depth {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (U:Finset I) (i:I):ℕ:=
@@ -458,7 +458,7 @@ theorem gate2_local_cost_grouped {u₀ u₁:I→K} {q:ℕ}
 end
 section
 theorem gate2_load {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q)
-  (U:Finset I) (u1:∀i∈U,f.k i=1) (kcap: ∀ i,f.k i≤3) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5604747)
+  (U:Finset I) (u1:∀i∈U,f.k i=1) (kcap: ∀ i,f.k i≤3) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5607050)
   (L:ℕ) (Az:Finset I) (low:L≤(Az.filter fun i=>f.k i=0).card) (many:A48≤ Az.card) (forced:three f ⊆ Az) (joint:U ⊆ Az)
   :
   gate2Weight f U L < ∑ i:I,if i∈Az then 2*Pole48.fitted (f.k i) (gate2Depth f U i) 6390 (9761) (i∈U) else 2*gate2Miss f i:=by
@@ -504,7 +504,7 @@ def Gate2Certificate (u₀ u₁:I→K) (q:ℕ) (S:Finset K) (P:K→K[X]) (Az:K�
    (∑ i∈Az z,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ)) +
    2*(3600:ℤ)*((Az z).card-(A48:ℤ))≤231900000)
 def gateWitness (q:ℕ):CapWitness:=
- ⟨true,887,9887157537,156,143,428422,9100289833,(if q=1 then 18985350218 else 33421650062),0,0⟩
+ ⟨true,887,9887157537,156,143,428342,9101985921,(if q=1 then 18987046306 else 33424194195),0,0⟩
 open B6407NativeLabelAssembly
 theorem pay47 {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   {S:Finset K} {P:K→K[X]} {Az:K→Finset I}
@@ -600,7 +600,7 @@ def slot (q H n₀ M dt:ℕ):ℤ:=
  (dt:ℤ)*64670522*((T:ℤ)+2200*H+1)+
  ((dt:ℤ)*1100^2+(M:ℤ)*(10861^2-1100^2))*((T:ℤ)+21789*H+1)
 def graphBill (q o d:ℕ):ℤ:=
- (q:ℤ)*(546015220487564996*o+54318678836338000*d)
+ (q:ℤ)*(if 2≤o then (981813220487564996+56595068720898000*d) else 546015220487564996*o+54318678836338000*d)
 def gate2ExactMargin (q:ℕ) (W WF:ℤ) (H n₀ n₁ n₃ nᵣ nₑ M dt o d:ℕ):ℤ:=
  let T:=470000000*q
  ((W+1)*(((T:ℤ)+1)*21323395-q*126310285330) -
@@ -743,7 +743,7 @@ theorem high_ord (U:Finset I) (i:I) (hi:i∈high f):
  split_ifs<;>decide
 def Toll (dt B:ℕ):Prop:=
  2200*(f.WF-5242874+4*count f.k 0+2*count f.k 1)+0*count f.k 0+8800*dt+B ≤
-  2200*(237120+2*count f.k 3)+231900000
+  2200*(236880+2*count f.k 3)+231900000
 theorem toll (wfLo:5242874≤ f.WF) (kcap:∀i,f.k i≤3) (dt B:ℕ) (tl:Toll f dt B)
   (Az:Finset I) (many:A48≤ Az.card) (forced:three f⊆Az):
   2200*G_val f.WF f.k Az+0*(count f.k 0:ℤ)+8800*dt+B≤231900000:=by

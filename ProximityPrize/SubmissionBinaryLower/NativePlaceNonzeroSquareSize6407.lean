@@ -1,7 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralPoleContacts6407
+set_option Elab.async false
 
 set_option linter.all false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 section
 open Polynomial B6401Params B6407Table4Common B6407Table4Common.KerD45Data

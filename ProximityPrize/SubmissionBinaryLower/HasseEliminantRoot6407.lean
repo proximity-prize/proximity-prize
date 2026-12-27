@@ -4,9 +4,9 @@ import Mathlib.FieldTheory.Minpoly.Field
 import ProximityPrize.SubmissionBinaryLower.ProfileSecant
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Data.Rat.Defs
+set_option Elab.async false
 
 set_option linter.all false
-
 section UnitGroupOfTerminalNativeResultant6407
 namespace ProximityPrize.SubmissionBinaryLower.B6402EndpointBudget
 structure Plan where

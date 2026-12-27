@@ -1,5 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.ProbeBasis72
 import ProximityPrize.SubmissionBinaryLower.Narrow61Base
+set_option Elab.async false
+
 set_option linter.all false
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 5800

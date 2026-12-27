@@ -1,7 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceSquareBranch6407
+set_option Elab.async false
 
 set_option linter.all false
-
 set_option autoImplicit false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 open Polynomial B6407Table4Common B6407ScaledShearPullback
@@ -13,7 +13,7 @@ open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
     until the vanishing derivative determines what divides the residual. -/
 def ShortCross64 (D:KerD45Data):Prop:=
  1000*(D.W_F-5242874)+1200*(D.n0+D.n1) ≤
-   295421000+1090*D.n3+68*(denominator (D.gj 2)).natDegree
+   296041000+1090*D.n3+68*(denominator (D.gj 2)).natDegree
 
 /-- Cancelling the common factor with the derivative leaves a polynomial
     coprime to its own derivative. A square product then forces that

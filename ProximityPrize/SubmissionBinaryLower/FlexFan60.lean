@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.FlexFanBench68
-set_option linter.all false
 set_option Elab.async false
+
+set_option linter.all false
 set_option maxHeartbeats 1800000
 noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push

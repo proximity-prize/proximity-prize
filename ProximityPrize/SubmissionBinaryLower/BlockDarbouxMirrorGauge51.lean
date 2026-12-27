@@ -1,8 +1,8 @@
 import ProximityPrize.SubmissionBinaryLower.BlockDarbouxNativeFour51
 import ProximityPrize.SubmissionBinaryLower.FourthPoleTaper48
+set_option Elab.async false
 
 set_option linter.all false
-
 section UnitBlockDarbouxMirror51
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47

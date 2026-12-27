@@ -1,9 +1,11 @@
 import ProximityPrize.SubmissionBinaryLower.PayD53
 import ProximityPrize.SubmissionBinaryLower.EdgeBill70
-import ProximityPrize.SubmissionBinaryLower.LLBill69
+import ProximityPrize.SubmissionBinaryLower.AuxCaps70
 import ProximityPrize.SubmissionBinaryLower.RatioBill69
 import ProximityPrize.SubmissionBinaryLower.ScoreSiteE32x60
 import ProximityPrize.SubmissionBinaryLower.GroupOfThirdGlobal6438
+set_option Elab.async false
+
 set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open AlphaTerminalLog6430

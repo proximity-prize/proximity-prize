@@ -1,7 +1,7 @@
 import Mathlib.Tactic.Linarith
+set_option Elab.async false
 
 set_option linter.all false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 set_option autoImplicit false
 set_option maxHeartbeats 2000000

@@ -1,6 +1,7 @@
-import ProximityPrize.SubmissionBinaryLower.OrderBills69
-set_option linter.all false
+import ProximityPrize.SubmissionBinaryLower.AuxCaps70
 set_option Elab.async false
+
+set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open AlphaTerminalLog6430
 

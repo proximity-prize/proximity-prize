@@ -1,4 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.WallLaw67
+set_option Elab.async false
+
 set_option linter.all false
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1Hasse2

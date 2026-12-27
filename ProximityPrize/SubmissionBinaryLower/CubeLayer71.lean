@@ -4,9 +4,9 @@ import ProximityPrize.SubmissionBinaryLower.B6401KerD2
 import ProximityPrize.SubmissionBinaryLower.GroupOfP64Light
 import ProximityPrize.SubmissionBinaryLower.CubicLayer67
 import ProximityPrize.SubmissionBinaryLower.JointMain67
+set_option Elab.async false
 
 set_option linter.all false
-
 section
 set_option linter.all false
 set_option maxHeartbeats 2000000

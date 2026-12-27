@@ -1,8 +1,17 @@
+import ProximityPrize.SubmissionBinaryLower.FarkasCore
 import ProximityPrize.SubmissionBinaryLower.AffineZero68
 import ProximityPrize.SubmissionBinaryLower.Extra53
+set_option Elab.async false
 
 set_option linter.all false
-
+section ProofsLocalPay71ScoreCaseP32x60x828p2r0
+set_option linter.all false
+namespace ProximityPrize.SubmissionBinaryLower
+section
+set_option maxHeartbeats 40000000
+set_option maxRecDepth 8000
+end
+end ProximityPrize.SubmissionBinaryLower
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 set_option autoImplicit false
 set_option maxHeartbeats 49000000
@@ -45,7 +54,7 @@ theorem pay71ScoreCaseP32x60x828p2r0:Rules53 .p 32 ⟨11603378527,801690764,-102
   ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hi,h.bi,h.so,h.cz,un,ut,ez,kwz,z0x0,z0x1,z0x2]
   ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.2,h.q.hi,h.bi,h.so,un,ut,ez,kwz,z0x0,z0x1,z0x2]
   ·rcases splitGap53 h.q.hp (by decide) (7) with d0x0|d0x0
-   ·linarith only[h.q.hv.1,ez,kwz,z0x0,d0x0]
+   ·exfalso;linarith only[h.q.hv.1,ez,kwz,z0x0,d0x0]
    ·rcases h.vCases with d1x0|⟨d1x0,d1x1,d1x2,d1x3,d1x4,d1x5⟩
     ·rcases splitMultiple53 hb0 (by decide) (-3) with d2x0|d2x0
      ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.2,h.bi,h.so,h.cz,un,ut,ez,kwz,z0x1,d1x0,d2x0]
@@ -62,7 +71,7 @@ theorem pay71ScoreCaseP32x60x828p2r0:Rules53 .p 32 ⟨11603378527,801690764,-102
         ·rcases step53 k (0) with d6x0|d6x0
          ·rcases step53 e (0) with d7x0|d7x0
           ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.hv.1,h.q.hv.2,h.bi,h.so,h.cz,h.pay.pole.1,ut,z0x0,z0x1,d5x0,d7x0]
-          ·linarith only[h.q.hv.1,h.b0,h.so,ez,d5x0,d6x0,d7x0]
+          ·exfalso;linarith only[h.q.hv.1,h.b0,h.so,ez,d5x0,d6x0,d7x0]
          ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.2,h.q.hi,h.bi,h.cz,h.pay.pole.1,ut,z0x0,z0x1,d1x0,d5x0,d6x0]
       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.2,h.bi,h.so,h.cz,h.pay.pole.1,ut,ez,z0x0,z0x1,d1x0,d3x1,d3x2]
       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.2,h.bi,h.so,h.cz,h.pay.pole.1,ut,ez,z0x0,z0x1,d1x0,d3x1,d3x2]
@@ -131,8 +140,8 @@ theorem pay71ScoreCaseP32x60x828p2r0:Rules53 .p 32 ⟨11603378527,801690764,-102
   ·specialize one g0x0
    simp only[Main,Mode53.spec,gSpec45,pSpec45] at one
    rcases one with ⟨wax0,wax1,wax2,wax3⟩|⟨wax0,wax1,wax2⟩|⟨wax0,wax1,wax2⟩|⟨wax0,wax1⟩|⟨wax0,wax1,wax2,wax3⟩|⟨wax0,wax1,wax2⟩|⟨wax0,wax1,wax2,_⟩|⟨wax0,wax1⟩
-   ·linarith only[h.q.hv.1,h.q.hv.2,h.q.ha,h.b0,h.so,hg,hw,high.eq,wax0]
-   ·linarith only[h.q.hv.1,h.q.hv.2,h.q.ha,h.b0,h.so,hg,hw,high.eq,wax0]
+   ·exfalso;linarith only[h.q.hv.1,h.q.hv.2,h.q.ha,h.b0,h.so,hg,hw,high.eq,wax0]
+   ·exfalso;linarith only[h.q.hv.1,h.q.hv.2,h.q.ha,h.b0,h.so,hg,hw,high.eq,wax0]
    ·linarith only[h.q.hc,h.q.hX,h.q.hv.1,h.q.hv.2,h.so,h.cz,un,ut,hg,ie,la,hw,high.eq,wax0,wax1,wax2]
    ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.hv.1,h.q.ha,h.bi,h.so,h.cz,un,ut,hg,ie,la,high.eq,wax0,wax1]
    ·rcases step53 r (25) with d0x0|d0x0
@@ -149,15 +158,15 @@ theorem pay71ScoreCaseP32x60x828p2r0:Rules53 .p 32 ⟨11603378527,801690764,-102
        ·linarith only[h.q.hc,h.q.hL,h.q.hi,h.bi,h.cz,un,ut,high.eq,g0x0,wax0,wax1,wax2,d0x0,d1x0,d2x0,d3x0]
        ·linarith only[h.q.hc,h.q.hL,h.q.hi,h.q.hv.1,h.bi,h.cz,un,ut,ie,high.eq,g0x0,wax0,wax1,wax2,d2x0,d3x0]
       ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (0) with d3x0|d3x0
-       ·linarith only[ay,d2x1,d3x0]
+       ·exfalso;linarith only[ay,d2x1,d3x0]
        ·rcases step53 k (20) with d4x0|d4x0
         ·linarith only[h.q.hc,h.q.hL,h.q.hv.1,h.q.hv.2,h.so,h.cz,h.pay.pole.1,ut,ie,g0x0,wax0,wax1,wax2,d0x0,d4x0]
         ·rcases step53 r (23) with d5x0|d5x0
-         ·linarith only[hg,high.eq,wax0,d2x1,d4x0,d5x0]
+         ·exfalso;linarith only[hg,high.eq,wax0,d2x1,d4x0,d5x0]
          ·linarith only[h.q.hc,h.q.hL,h.bi,h.so,h.cz,h.pay.pole.1,ut,ie,g0x0,wax0,wax1,wax2,d1x0,d4x0,d5x0]
       ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hi,h.q.hv.1,h.bi,h.so,h.cz,h.pay.pole.1,ut,hg,high.eq,wax0,wax1,wax2,d2x2]
      ·rcases splitGap53 h.q.hp (by decide) (11) with d2x0|d2x0
-      ·linarith only[h.q.he.2,hg,high.eq,wax0,d1x1,d1x3,d2x0]
+      ·exfalso;linarith only[h.q.he.2,hg,high.eq,wax0,d1x1,d1x3,d2x0]
       ·linarith only[h.q.hc,h.q.hL,h.q.hi,h.bi,h.cz,h.pay.pole.1,ie,high.eq,g0x0,wax0,wax1,wax2,d1x0,d1x1,d1x5,d2x0]
    ·linarith only[h.q.hc,h.q.hX,h.q.hv.2,h.bi,h.cz,un,ut,uv,ie,high.w2,high.w5,g0x0,wax0,wax1,wax2]
    ·rcases se g0x0 wax0 with ⟨eq7,y7⟩|ge8
@@ -179,3 +188,17 @@ theorem pay71ScoreCaseP32x60x828p2r0:Rules53 .p 32 ⟨11603378527,801690764,-102
    simp only[Mode53.spec,gSpec45,pSpec45] at y
    linarith only[h.q.hL,h.q.hX,h.q.hv.2,h.bi,h.so,h.cz,un,ut,cm,ie,lm,la,high.eq,high.w2,g0x1,y]
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
+end ProofsLocalPay71ScoreCaseP32x60x828p2r0
+
+section ProofsLocalP64At128x65
+set_option linter.all false
+namespace ProximityPrize.SubmissionBinaryLower
+end ProximityPrize.SubmissionBinaryLower
+namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
+set_option autoImplicit false
+set_option maxHeartbeats 49000000
+set_option maxRecDepth 7200
+set_option linter.unusedVariables false
+set_option linter.unusedSimpArgs false
+end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
+end ProofsLocalP64At128x65

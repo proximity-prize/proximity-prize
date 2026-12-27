@@ -1,8 +1,8 @@
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+set_option Elab.async false
 
 set_option linter.all false
-
 /-! Reflexive Farkas certificates for linear integer arithmetic (speed only).
 
 A `linarith only [h₁, …, hₙ]` leaf over `ℤ` is replaced by a plain term `FQ.fN k i h₁ … hₙ`.

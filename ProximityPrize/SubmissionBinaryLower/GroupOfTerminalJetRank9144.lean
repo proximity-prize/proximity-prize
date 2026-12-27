@@ -1,8 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.ExteriorLocator6407
-
 set_option Elab.async false
-set_option linter.all false
 
+set_option linter.all false
 section UnitGroupOfLocatorSpectrum6422
 section
 set_option maxHeartbeats 1500000

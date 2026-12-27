@@ -1,8 +1,14 @@
 import ProximityPrize.SubmissionBinaryLower.NarrowPrefix67
-import ProximityPrize.SubmissionBinaryLower.WallMass12868
+import ProximityPrize.SubmissionBinaryLower.Joint32Lift71
+import ProximityPrize.SubmissionBinaryLower.LevelBalance71
+import ProximityPrize.SubmissionBinaryLower.HighLayer71
+import ProximityPrize.SubmissionBinaryLower.CubeLayer71
+import ProximityPrize.SubmissionBinaryLower.MassCancelG69
+import ProximityPrize.SubmissionBinaryLower.GridPlusG69
+import ProximityPrize.SubmissionBinaryLower.AffineRank71
+set_option Elab.async false
 
 set_option linter.all false
-
 set_option autoImplicit false
 set_option maxHeartbeats 2300000
 set_option maxRecDepth 5400

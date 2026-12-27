@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.FlatBill72
-set_option linter.all false
 set_option Elab.async false
+
+set_option linter.all false
 set_option maxRecDepth 5500
 noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.T60

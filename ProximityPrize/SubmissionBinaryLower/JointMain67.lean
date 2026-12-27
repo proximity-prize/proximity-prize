@@ -1,9 +1,9 @@
 import ProximityPrize.SubmissionBinaryLower.Squeeze67
 import ProximityPrize.SubmissionBinaryLower.Unit67
 import ProximityPrize.SubmissionBinaryLower.JQuart65
+set_option Elab.async false
 
 set_option linter.all false
-
 section UnitMap67
 section EarlierProof
 set_option maxHeartbeats 1600000

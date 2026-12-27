@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfRegularSystem
-set_option linter.all false
 set_option Elab.async false
+
+set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.Band70
 open Polynomial B6401ContactKerD B6401QuotInterp B6402SeedCoordinates
 open B6402FilteredJets B6402ProductJets B6402PrimarySystem B6402QuotientSpace
@@ -65,7 +66,6 @@ end
 end ProximityPrize.SubmissionBinaryLower.Band70
 
 set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.Band70
 open Polynomial B6401ContactKerD B6401QuotInterp B6402SeedCoordinates
 open B6402FilteredJets B6402ProductJets B6402PrimarySystem B6402QuotientSpace
@@ -120,7 +120,6 @@ end
 end ProximityPrize.SubmissionBinaryLower.Band70
 
 set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.Band70
 open Polynomial B6401ContactKerD B6401QuotInterp B6402SeedCoordinates
 open B6402FilteredJets B6402ProductJets B6402PrimarySystem B6402QuotientSpace
@@ -212,7 +211,6 @@ end
 end ProximityPrize.SubmissionBinaryLower.Band70
 
 set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.Band70
 open Polynomial B6401ContactKerD B6401QuotInterp B6402SeedCoordinates
 open B6402FilteredJets B6402ProductJets B6402PrimarySystem B6402QuotientSpace
@@ -297,7 +295,6 @@ end
 end ProximityPrize.SubmissionBinaryLower.Band70
 
 set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.Band70
 open Polynomial B6401ContactKerD B6401QuotInterp B6402SeedCoordinates
 open B6402FilteredJets B6402ProductJets B6402PrimarySystem B6402QuotientSpace
@@ -443,7 +440,6 @@ end
 end ProximityPrize.SubmissionBinaryLower.Band70
 
 set_option linter.all false
-set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.Band70
 open Polynomial B6401ContactKerD B6401QuotInterp B6402SeedCoordinates
 open B6402FilteredJets B6402ProductJets B6402PrimarySystem B6402QuotientSpace

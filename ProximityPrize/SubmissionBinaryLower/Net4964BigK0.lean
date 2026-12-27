@@ -1,7 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.PayD53
+set_option Elab.async false
 
 set_option linter.all false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 set_option maxHeartbeats 3200000
 set_option maxRecDepth 6300

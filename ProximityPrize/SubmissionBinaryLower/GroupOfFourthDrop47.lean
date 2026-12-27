@@ -1,8 +1,8 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceOddLocal6407
 import ProximityPrize.SubmissionBinaryLower.ExteriorLocator6407
+set_option Elab.async false
 
 set_option linter.all false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401Params
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
@@ -17,7 +17,7 @@ structure Caps (t l v D u T e:ℤ):Prop where
  u0:0≤u
  T0:0≤T
  high:3*v≤e
- short:1000*t+1278*l≤314489000+1210*v
+ short:1000*t+1278*l≤315050000+1210*v
  syz:D+2*(l+u)+T≤2*t+4*l-4*v-5
  raw:e≤3*t-2097156+2*(D+2*(l+u)+T)
 structure Site (d h e n l u a r A B y s:ℤ):Prop where
@@ -76,19 +76,19 @@ namespace Caps
 variable {t l v D u T e:ℤ}
 private theorem unpack (b:Caps t l v D u T e) :
   0≤ t∧0≤ l∧0≤ v∧0≤ D∧0≤ u∧0≤ T∧3*v≤ e ∧
-  1000*t+1278*l≤314489000+1210*v∧D+2*(l+u)+T≤2*t+4*l-4*v-5 ∧
+  1000*t+1278*l≤315050000+1210*v∧D+2*(l+u)+T≤2*t+4*l-4*v-5 ∧
   e≤3*t-2097156+2*(D+2*(l+u)+T) :=
  ⟨b.t0,b.l0,b.v0,b.D0,b.u0,b.T0,b.high,b.short,b.syz,b.raw⟩
 theorem smallWr (b:Caps t l v D u T e)
-  (wr:1000*t+1275*l≤314569000+1200*v)
+  (wr:1000*t+1275*l≤315140000+1200*v)
   (_top:2*T≤ t+l) {g j p:ℤ}
   (dg:g≤ t+l-2*T) (dj:j≤ D+2*(l+u)+2*t-1048576)
-  (dp:2*p≤ max (t+2*g+e) (2*t+2*l+2*j)):3*p+3*e<3*D+6*u+12*v:=by
+  (dp:2*p≤ max (t+2*g+e) (2*t+2*l+2*j)):p<D+2*u+2*v:=by
  have:=unpack b
  omega
 theorem zeroG_large (b:Caps t l v D u T e)
-  (sh63:1000*t+1266*l≤314870000+1186*v) {a h:ℤ}
-  (cross:1000*t+1200*l≤295421000+1090*v+68*e)
+  (sh63:1000*t+1266*l≤315435000+1186*v) {a h:ℤ}
+  (cross:1000*t+1200*l≤296041000+1090*v+68*e)
   (ad:a≤ t) (ee:e≤2*a+t-2097156+2*(D+2*(l+u)+T))
   (hd:D+2*u+2*v≤ h) (hh:2*h≤ a+e) :
   0< T∧t< a+2*T∧3*2097152+2*t-5-T<2*a+4*1048575+4*T:=by

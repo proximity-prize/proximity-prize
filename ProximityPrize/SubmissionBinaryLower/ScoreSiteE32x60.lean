@@ -1,9 +1,9 @@
 import ProximityPrize.SubmissionBinaryLower.Net4964BigK0
 import ProximityPrize.SubmissionBinaryLower.Res53
 import ProximityPrize.SubmissionBinaryLower.GroupOfP45256Two
+set_option Elab.async false
 
 set_option linter.all false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 section
 set_option maxHeartbeats 3500000

@@ -1,5 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.Res53
-import ProximityPrize.SubmissionBinaryLower.TMoveShape69
+import ProximityPrize.SubmissionBinaryLower.TFrame70
+set_option Elab.async false
+
 set_option linter.all false
 set_option maxHeartbeats 1500000
 namespace ProximityPrize.SubmissionBinaryLower.T60

@@ -1,8 +1,8 @@
 import ProximityPrize.SubmissionBinaryLower.CrossArithmeticNq67
 import ProximityPrize.SubmissionBinaryLower.CpBoost62
+set_option Elab.async false
 
 set_option linter.all false
-
 open ProximityPrize.SubmissionBinaryLower.IntSum67
 set_option autoImplicit false
 set_option linter.unusedVariables false

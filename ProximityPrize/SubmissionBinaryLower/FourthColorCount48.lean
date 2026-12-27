@@ -1,7 +1,8 @@
 import ProximityPrize.SubmissionBinaryLower.FourthPoleTaper48
+import ProximityPrize.SubmissionBinaryLower.UnitDiagonal72
+set_option Elab.async false
 
 set_option linter.all false
-
 section EarlierProof
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
 open Sphere51 (level c1 c2 c3 c4 cap)
@@ -10,23 +11,37 @@ set_option maxRecDepth 5300
 
 /-- A pencil at the high end of the count range uses a smaller
 pairwise allowance. The two inequalities below use the same node budget. -/
-def unitShade65 (n m v:ℕ):ℤ:=if 89020 ≤ n+m+v then 504 else if 42000<n+m+v then 507 else 510
+def unitShade65 (n m v:ℕ):ℤ:=if 92700 ≤ n+m+v then 504 else if 42000<n+m+v then 507 else 510
 
 def Window63 (H n m v width:ℕ):Prop:=
- (n+m+v≤42000 ∧ width≤40000) ∨
- 1000*(H+4*(n+m)+width)≤4543173000+2365*(n+m+v)
+ (n+m+v≤42000 ∧ (width≤40000 ∨
+   1000*(H+4*(n+m)+width)≤4550971000+2680*(n+m+v))) ∨
+ 1000*(H+4*(n+m)+width)≤4545066000+2365*(n+m+v)
 
 namespace Next65
+/-- The short estimate charges a large zero count against the height.
+Keep this saving when the width exceeds the separate cutoff. -/
+theorem jointWidth73 {wf n m v r t i j:ℕ}
+ (short:1000*((wf:ℤ)-5242874)+1300*(2*(n:ℤ)+(m:ℤ))≤315865000+1197*(v:ℤ))
+ (few:n+m≤19000) (third:v≤20400) (loss:j≤t)
+ (budget:150*r+230*t+90*n+183*i≤1640000):
+ Window63 (wf-1048574) n m v (3*(r+t+i)+2*(2001+n+j)):=by
+ left
+ refine ⟨by omega,Or.inr ?_⟩
+ have width:23*(3*(r+t+i)+2*(2001+n+j))≤912046+n:=by omega
+ clear budget loss
+ omega
+
 theorem shadeHigh65 (t n m v d r u h i j c w back cut : ℤ)
   (nd : 12*r+18*h+18*i+11*v+5*j+2097166 ≤ 7*t+8*(n+m))
   (ur : u ≤ r) (jl : j ≤ h) (ln : w ≤ n) (dt : d ≤ t)
-  (low : 1000000*t+2446384*n+1223102*m-1143624*v-74742*d < 292490000000)
-  (hi : 89020 ≤ n+m+v)
+  (low : 1000000*t+2446384*n+1223102*m-1143624*v-74742*d < 293073000000)
+  (hi : 92700 ≤ n+m+v)
   (n0 : 0 ≤ n) (v0 : 0 ≤ v) (h0 : 0 ≤ h) (i0 : 0 ≤ i) (r0 : 0 ≤ r)
   (c0 : 0 ≤ c) (bk : 0≤back) (cu : 0≤cut) :
   330408028000000-1100000000*t-3050000000*n-1420000000*m+
    1329750000*v+7000000*(n+m+v)+8000000000*r+9500000000*h+8400000000*i+
-   1100000000*u+8100000000*(1921+w+j) ≤
+   1100000000*u+8100000000*(2001+w+j) ≤
    820250000*n+20000000*back+1400000000*cut+504*10000000000+
    12000000000*c+2580250000*j := by
   linarith
@@ -34,17 +49,17 @@ theorem shadeHigh65 (t n m v d r u h i j c w back cut : ℤ)
 theorem diag65 (t n m v d r h i j : ℤ)
   (nd : 12*r+18*h+18*i+11*v+5*j+2097166 ≤ 7*t+8*(n+m))
   (jl : j ≤ h) (dt : d ≤ t)
-  (low : 1000000*t+2446384*n+1223102*m-1143624*v-74742*d < 292490000000)
+  (low : 1000000*t+2446384*n+1223102*m-1143624*v-74742*d < 293073000000)
   (n0 : 0 ≤ n) (m0 : 0 ≤ m) (v0 : 0 ≤ v) (h0 : 0 ≤ h) (i0 : 0 ≤ i) (r0 : 0 ≤ r) :
-  1000*(t+4194300+4*(n+m)+3*(r+h+i)+2*(1921+n+j)) ≤
-    4543173000+2365*(n+m+v) := by
+  1000*(t+4194300+4*(n+m)+3*(r+h+i)+2*(2001+n+j)) ≤
+    4545066000+2365*(n+m+v) := by
   linarith
 
 /-- Separate bounds on the diagonal before counting the Gram rows. -/
 theorem joined65 {H n m v width:ℕ} (w:Window63 H n m v width)
- (top:1000*(H+4*(n+m))≤4510342000+2680*(n+m+v)) :
- (n+m+v≤42000 → 1000*(H+4*(n+m)+width)≤4550342000+2680*(n+m+v)) ∧
- (42000<n+m+v → 1000*(H+4*(n+m)+width)≤4543173000+2365*(n+m+v)):=by
+ (top:1000*(H+4*(n+m))≤4510971000+2680*(n+m+v)) :
+ (n+m+v≤42000 → 1000*(H+4*(n+m)+width)≤4550971000+2680*(n+m+v)) ∧
+ (42000<n+m+v → 1000*(H+4*(n+m)+width)≤4545066000+2365*(n+m+v)):=by
  unfold Window63 at w
  constructor <;> intro h <;> omega
 
@@ -85,109 +100,109 @@ private theorem step65 (N:ℕ) (d m e a b p:ℤ) (h:Check65 N d m e a b p):
 
 
 theorem panel65 {z x y:ℕ} {s:ℤ}
- (lower:z≤42000 → 1000*x≤4550342000+2680*z)
- (upper:42000<z → 1000*x≤4543173000+2365*z)
- (high:z≤92094) (cnt:y+z≤2097152)
- (shade:s≤510) (mid:42000<z → s≤507) (endShade:89020≤z → s≤504):
+ (lower:z≤42000 → 1000*x≤4550971000+2680*z)
+ (upper:42000<z → 1000*x≤4545066000+2365*z)
+ (high:z≤95486) (cnt:y+z≤2097152)
+ (shade:s≤510) (mid:42000<z → s≤507) (endShade:92700≤z → s≤504):
  ∃ (N:ℕ),y≤N ∧
-  ∃ (l m e:ℤ) (h k p:ℝ),m≤757000∧s≤516∧2*l+z≤871000 ∧
+  ∃ (l m e:ℤ) (h k p:ℝ),m≤765000∧s≤516∧2*l+z≤872794 ∧
    (x:ℤ)+s ≤ m+2*1479061+1048575 ∧
    s*10000≤e+7*(z:ℤ) ∧
    Sphere51.level 187000000000000000 l ((e:ℝ)/10000) m h k p N:=by
- by_cases h7558:z≤7558
+ by_cases h8960:z≤8960
  ·have hs:s≤510:=shade
   have hx:=lower (by omega)
-  refine ⟨2097152,by omega,431721,564410,5100000,529,3311,266622,by decide,by omega,by omega,by omega,by omega,?_⟩
-  have chk:Check65 2097152 431721 564410 5100000 529 3311 266622:=by unfold Check65;decide +kernel
+  refine ⟨2097152,by omega,431917,568796,5100000,530,3488,266864,by decide,by omega,by omega,by omega,by omega,?_⟩
+  have chk:Check65 2097152 431917 568796 5100000 530 3488 266864:=by unfold Check65;decide +kernel
   exact_mod_cast step65 _ _ _ _ _ _ _ chk
- by_cases h15476:z≤15476
+ by_cases h18250:z≤18250
  ·have hs:s≤510:=shade
   have hx:=lower (by omega)
-  refine ⟨2089593,by omega,427762,585630,5047087,528,4041,262702,by decide,by omega,by omega,by omega,by omega,?_⟩
-  have chk:Check65 2089593 427762 585630 5047087 528 4041 262702:=by unfold Check65;decide +kernel
+  refine ⟨2088191,by omega,427272,593694,5037273,529,4386,262276,by decide,by omega,by omega,by omega,by omega,?_⟩
+  have chk:Check65 2088191 427272 593694 5037273 529 4386 262276:=by unfold Check65;decide +kernel
   exact_mod_cast step65 _ _ _ _ _ _ _ chk
- by_cases h23408:z≤23408
+ by_cases h27382:z≤27382
  ·have hs:s≤510:=shade
   have hx:=lower (by omega)
-  refine ⟨2081675,by omega,423796,606888,4991661,528,4984,258834,by decide,by omega,by omega,by omega,by omega,?_⟩
-  have chk:Check65 2081675 423796 606888 4991661 528 4984 258834:=by unfold Check65;decide +kernel
+  refine ⟨2078901,by omega,422706,618167,4972243,530,5666,257848,by decide,by omega,by omega,by omega,by omega,?_⟩
+  have chk:Check65 2078901 422706 618167 4972243 530 5666 257848:=by unfold Check65;decide +kernel
   exact_mod_cast step65 _ _ _ _ _ _ _ chk
- by_cases h30988:z≤30988
+ by_cases h35878:z≤35878
  ·have hs:s≤510:=shade
   have hx:=lower (by omega)
-  refine ⟨2073743,by omega,420006,627202,4936137,529,6098,255197,by decide,by omega,by omega,by omega,by omega,?_⟩
-  have chk:Check65 2073743 420006 627202 4936137 529 6098 255197:=by unfold Check65;decide +kernel
-  exact_mod_cast step65 _ _ _ _ _ _ _ chk
- by_cases h37904:z≤37904
- ·have hs:s≤510:=shade
-  have hx:=lower (by omega)
-  refine ⟨2066163,by omega,416548,645737,4883077,530,7170,251933,by decide,by omega,by omega,by omega,by omega,?_⟩
-  have chk:Check65 2066163 416548 645737 4883077 530 7170 251933:=by unfold Check65;decide +kernel
+  refine ⟨2069769,by omega,418458,640937,4908319,531,6924,253806,by decide,by omega,by omega,by omega,by omega,?_⟩
+  have chk:Check65 2069769 418458 640937 4908319 531 6924 253806:=by unfold Check65;decide +kernel
   exact_mod_cast step65 _ _ _ _ _ _ _ chk
  by_cases h42000:z≤42000
  ·have hs:s≤510:=shade
   have hx:=lower (by omega)
-  refine ⟨2059247,by omega,414500,656715,4834665,534,8721,250300,by decide,by omega,by omega,by omega,by omega,?_⟩
-  have chk:Check65 2059247 414500 656715 4834665 534 8721 250300:=by unfold Check65;decide +kernel
+  refine ⟨2061273,by omega,415397,657344,4848847,534,8479,251137,by decide,by omega,by omega,by omega,by omega,?_⟩
+  have chk:Check65 2061273 415397 657344 4848847 534 8479 251137:=by unfold Check65;decide +kernel
   exact_mod_cast step65 _ _ _ _ _ _ _ chk
- by_cases h53264:z≤53264
+ by_cases h54303:z≤54303
  ·have hs:s≤507:=mid (by omega)
   have hx:=upper (by omega)
-  refine ⟨2055151,by omega,408868,662952,4775993,528,8584,244030,by decide,by omega,by omega,by omega,by omega,?_⟩
-  have chk:Check65 2055151 408868 662952 4775993 528 8584 244030:=by unfold Check65;decide +kernel
+  refine ⟨2055151,by omega,409245,667302,4775993,531,9112,244480,by decide,by omega,by omega,by omega,by omega,?_⟩
+  have chk:Check65 2055151 409245 667302 4775993 531 9112 244480:=by unfold Check65;decide +kernel
   exact_mod_cast step65 _ _ _ _ _ _ _ chk
- by_cases h62824:z≤62824
+ by_cases h64645:z≤64645
  ·have hs:s≤507:=mid (by omega)
   have hx:=upper (by omega)
-  refine ⟨2043887,by omega,404088,685561,4697145,533,10764,239671,by decide,by omega,by omega,by omega,by omega,?_⟩
-  have chk:Check65 2043887 404088 685561 4697145 533 10764 239671:=by unfold Check65;decide +kernel
+  refine ⟨2042848,by omega,404074,691761,4689872,535,11250,239776,by decide,by omega,by omega,by omega,by omega,?_⟩
+  have chk:Check65 2042848 404074 691761 4689872 535 11250 239776:=by unfold Check65;decide +kernel
   exact_mod_cast step65 _ _ _ _ _ _ _ chk
- by_cases h70520:z≤70520
+ by_cases h72860:z≤72860
  ·have hs:s≤507:=mid (by omega)
   have hx:=upper (by omega)
-  refine ⟨2034327,by omega,400240,703762,4630225,536,12411,236233,by decide,by omega,by omega,by omega,by omega,?_⟩
-  have chk:Check65 2034327 400240 703762 4630225 536 12411 236233:=by unfold Check65;decide +kernel
+  refine ⟨2032506,by omega,399967,711189,4617478,539,13168,236122,by decide,by omega,by omega,by omega,by omega,?_⟩
+  have chk:Check65 2032506 399967 711189 4617478 539 13168 236122:=by unfold Check65;decide +kernel
   exact_mod_cast step65 _ _ _ _ _ _ _ chk
- by_cases h76462:z≤76462
+ by_cases h79104:z≤79104
  ·have hs:s≤507:=mid (by omega)
   have hx:=upper (by omega)
-  refine ⟨2026631,by omega,397269,717815,4576353,541,14186,233622,by decide,by omega,by omega,by omega,by omega,?_⟩
-  have chk:Check65 2026631 397269 717815 4576353 541 14186 233622:=by unfold Check65;decide +kernel
+  refine ⟨2024291,by omega,396845,725956,4559973,544,15014,233394,by decide,by omega,by omega,by omega,by omega,?_⟩
+  have chk:Check65 2024291 396845 725956 4559973 544 15014 233394:=by unfold Check65;decide +kernel
   exact_mod_cast step65 _ _ _ _ _ _ _ chk
- by_cases h80908:z≤80908
+ by_cases h83697:z≤83697
  ·have hs:s≤507:=mid (by omega)
   have hx:=upper (by omega)
-  refine ⟨2020689,by omega,395046,728330,4534759,545,15588,231695,by decide,by omega,by omega,by omega,by omega,?_⟩
-  have chk:Check65 2020689 395046 728330 4534759 545 15588 231695:=by unfold Check65;decide +kernel
+  refine ⟨2018047,by omega,394548,736819,4516265,549,16631,231413,by decide,by omega,by omega,by omega,by omega,?_⟩
+  have chk:Check65 2018047 394548 736819 4516265 549 16631 231413:=by unfold Check65;decide +kernel
   exact_mod_cast step65 _ _ _ _ _ _ _ chk
- by_cases h84157:z≤84157
+ by_cases h86997:z≤86997
  ·have hs:s≤507:=mid (by omega)
   have hx:=upper (by omega)
-  refine ⟨2016243,by omega,393421,736014,4503637,548,16643,230299,by decide,by omega,by omega,by omega,by omega,?_⟩
-  have chk:Check65 2016243 393421 736014 4503637 548 16643 230299:=by unfold Check65;decide +kernel
+  refine ⟨2013454,by omega,392898,744623,4484114,553,17882,230005,by decide,by omega,by omega,by omega,by omega,?_⟩
+  have chk:Check65 2013454 392898 744623 4484114 553 17882 230005:=by unfold Check65;decide +kernel
   exact_mod_cast step65 _ _ _ _ _ _ _ chk
- by_cases h86492:z≤86492
+ by_cases h89328:z≤89328
  ·have hs:s≤507:=mid (by omega)
   have hx:=upper (by omega)
-  refine ⟨2012994,by omega,392254,741536,4480894,550,17384,229304,by decide,by omega,by omega,by omega,by omega,?_⟩
-  have chk:Check65 2012994 392254 741536 4480894 550 17384 229304:=by unfold Check65;decide +kernel
+  refine ⟨2010154,by omega,391733,750136,4461014,553,18293,229019,by decide,by omega,by omega,by omega,by omega,?_⟩
+  have chk:Check65 2010154 391733 750136 4461014 553 18293 229019:=by unfold Check65;decide +kernel
   exact_mod_cast step65 _ _ _ _ _ _ _ chk
- by_cases h88151:z≤88151
+ by_cases h90957:z≤90957
  ·have hs:s≤507:=mid (by omega)
   have hx:=upper (by omega)
-  refine ⟨2010659,by omega,391424,745460,4464549,553,18185,228600,by decide,by omega,by omega,by omega,by omega,?_⟩
-  have chk:Check65 2010659 391424 745460 4464549 553 18185 228600:=by unfold Check65;decide +kernel
+  refine ⟨2007823,by omega,390918,753989,4444697,557,19270,228331,by decide,by omega,by omega,by omega,by omega,?_⟩
+  have chk:Check65 2007823 390918 753989 4444697 557 19270 228331:=by unfold Check65;decide +kernel
   exact_mod_cast step65 _ _ _ _ _ _ _ chk
- by_cases h89019:z≤89019
+ by_cases h92086:z≤92086
  ·have hs:s≤507:=mid (by omega)
   have hx:=upper (by omega)
-  refine ⟨2009000,by omega,390990,747512,4452936,552,18235,228282,by decide,by omega,by omega,by omega,by omega,?_⟩
-  have chk:Check65 2009000 390990 747512 4452936 552 18235 228282:=by unfold Check65;decide +kernel
+  refine ⟨2006194,by omega,390354,756659,4433294,557,19474,227858,by decide,by omega,by omega,by omega,by omega,?_⟩
+  have chk:Check65 2006194 390354 756659 4433294 557 19474 227858:=by unfold Check65;decide +kernel
+  exact_mod_cast step65 _ _ _ _ _ _ _ chk
+ by_cases h92699:z≤92699
+ ·have hs:s≤507:=mid (by omega)
+  have hx:=upper (by omega)
+  refine ⟨2005065,by omega,390047,758109,4425391,557,19625,227628,by decide,by omega,by omega,by omega,by omega,?_⟩
+  have chk:Check65 2005065 390047 758109 4425391 557 19625 227628:=by unfold Check65;decide +kernel
   exact_mod_cast step65 _ _ _ _ _ _ _ chk
  have hs:s≤504:=endShade (by omega)
  have hx:=upper (by omega)
- refine ⟨2008132,by omega,389453,754782,4416860,555,19377,226588,by decide,by omega,by omega,by omega,by omega,?_⟩
- have chk:Check65 2008132 389453 754782 4416860 555 19377 226588:=by unfold Check65;decide +kernel
+ refine ⟨2004452,by omega,388654,764697,4391100,561,20918,226074,by decide,by omega,by omega,by omega,by omega,?_⟩
+ have chk:Check65 2004452 388654 764697 4391100 561 20918 226074:=by unfold Check65;decide +kernel
  exact_mod_cast step65 _ _ _ _ _ _ _ chk
 end Next65
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
@@ -224,13 +239,13 @@ def shade49 (D:KerD45Data) (r t u:K[X]) (ix loss c:ℕ) (s:ℤ):Prop:=
   8000000000*(r.natDegree:ℤ)+9500000000*(t.natDegree:ℤ)+8400000000*(ix:ℤ)+1100000000*(u.natDegree:ℤ)+
   8100000000*(loss:ℤ)≤820250000*(D.n0:ℤ)+20000000*(back49 D r t u:ℤ)+1400000000*(tCut50 D t:ℤ)+s*10000000000+12000000000*(c:ℤ)+2580250000*(Tloss47 D t:ℤ)
 variable {s:ℤ} (ct:ChartNative47 D) (ok:∀j∈U,∃l c:ℕ,
-  shade49 D r t u ix l c s ∧
+  shade49 D r t u ix l c s ∧2001≤l∧
   c+(S j).natDegree≤ r.natDegree∧1479061≤ good D P S t j C+l)
 variable (fm:∀j∈U,1479061≤ good D P S t j C+loss)
 variable (cn:C.card=D.n0)
 include a w ct ok fm cn
 theorem fee_bound48 (j:K) (hj:j∈U):
-  b.bill M j+8100000000*(max 0 ((good D P S t j C:ℤ)-1479061)) ≤
+  b.bill M j+8100000000*(max 0 ((good D P S t j C:ℤ)+2001-1479061)) ≤
    s*10000000000-7000000*(bad D:ℤ):=by
  have sp:=b.left49 w ct
  have er:=(b.right w j hj).1
@@ -241,16 +256,16 @@ theorem fee_bound48 (j:K) (hj:j∈U):
  have lc:=b.lc
  have gd:=natDegree_le_of_dvd a.gt a.tn
  have sd:=(a.base j hj).2.1
- obtain ⟨l,c,z,c1,c2⟩:=ok j hj
+ obtain ⟨l,c,z,l0,c1,c2⟩:=ok j hj
  have gd50:=natDegree_le_of_dvd (EuclideanDomain.dvd_gcd a.gt a.gc)
   (ne_zero_of_dvd_ne_zero a.tn (EuclideanDomain.gcd_dvd_left t (D.gj 0)))
  have cap50:=natDegree_le_of_dvd (EuclideanDomain.gcd_dvd_left t (D.gj 0)) a.tn
  unfold shade49 tCut50 at z
  unfold bill bad width
  lia
-theorem side48 (j:K) (hj:j∈U) (k:K) (hk:k∈U) (ne:j≠k):
+theorem side48 (wide:2001≤loss) (j:K) (hj:j∈U) (k:K) (hk:k∈U) (ne:j≠k):
   gram (b.sites M) b.row j k≤ s*10000000000-7000000*(bad D:ℤ) ∧
-  (s≤516→1480000< good D P S t j C→1480000< good D P S t k C →
+  (s≤516→1477900< good D P S t j C→1477900< good D P S t k C →
    gram (b.sites M) b.row j k ≤ -1000000000000):=by
  have jp:=b.fee_bound48 a w ct ok fm cn j hj
  have kp:=b.fee_bound48 a w ct ok fm cn k hk
@@ -260,7 +275,7 @@ theorem side48 (j:K) (hj:j∈U) (k:K) (hk:k∈U) (ne:j≠k):
  unfold bill width at jp kp
  unfold width at pair
  rw[gs]
- lia
+ omega
 end Ledger
 end
 end Graph47
@@ -287,7 +302,7 @@ variable {C:Finset I} (b:Ledger U D P S r t u g ix C) (w:Ground M U D P S r t u 
   Keep both diagonal bounds on the lower piece. -/
 def quote51 (D:KerD45Data) (span:ℕ) (s:ℤ) (B:ℕ):Prop :=
  ∃ (N:ℕ),(targets D).card≤N ∧
- ∃ (l m e:ℤ) (h k p:ℝ),m≤757000∧s≤516∧2*l+(bad D:ℤ)≤871000 ∧
+ ∃ (l m e:ℤ) (h k p:ℝ),m≤765000∧s≤516∧2*l+(bad D:ℤ)≤871000 ∧
   (H D:ℤ)+4*((D.n0:ℤ)+D.n1)+span+s≤ m+2*1479061+1048575 ∧
   s*10000≤e*10000+7*(bad D:ℤ) ∧
   Sphere51.level B l e m h k p N
@@ -296,7 +311,7 @@ theorem mass51 (ct:ChartNative47 D) (s:ℤ) (B:ℕ)
   (qt:quote51 D (3*(r.natDegree+t.natDegree+ix)+2*loss) s B)
   (fm:∀j∈U,1479061≤good D P S t j C+loss)
   (ok:rate D r t u ix loss s C.card) :
-  U.card≤B+7571:=by
+  U.card≤B+7651:=by
  obtain ⟨N,bound,l,m,e,h,k,p,ml,sl,dl,tl,el,lv⟩:=qt
  let V:=U.filter fun j=>good D P S t j C≤1480000
  let W:=U.filter fun j=>¬good D P S t j C≤1480000
@@ -312,7 +327,7 @@ theorem mass51 (ct:ChartNative47 D) (s:ℤ) (B:ℕ)
   clear * - jp js er sd tl
   omega
  have edge:=b.side a w ct ok fm
- have hi:W.card≤7571:=by
+ have hi:W.card≤7651:=by
   apply Quintic47.high W (b.sites M) b.row
   ·intro i hi
    exact le_trans (up i (Finset.mem_filter.mp hi).1) (by clear * - ml; omega)
@@ -340,7 +355,7 @@ theorem layer51 (ct:ChartNative47 D) (cap:∀i,D.k i≤3)
   (fits:∀y∈U,1479061≤((fitsProjective47 D (P y) 1 1)\C).card+loss)
   (s:ℤ) (B:ℕ) (qt:Graph47.Ledger.quote51 D (2*loss) s B)
   (ok:Graph47.Ledger.rate D 1 1 1 0 loss s C.card) :
-  U.card≤ B+7571:=by
+  U.card≤ B+7651:=by
  have a:=Graph47.scalar inj deg graph (loss:=loss) (fun y hy=>(fits y hy).trans (Nat.add_le_add_right (Finset.card_le_card Finset.sdiff_subset) _))
  obtain ⟨e⟩:=a.ledger ct cap (Graph47.ready_zero ct) C loC
  obtain ⟨M,w⟩:=Graph47.ground (U:=U) (D:=D) (P:=P) (S:=fun _=>1)
@@ -360,7 +375,7 @@ variable {C:Finset I} (b:Ledger U D P S r t u g ix C) (w:Ground M U D P S r t u 
 open Sphere51 (level c1 c2 c3 c4 cap)
 private theorem quoteFirst51 {span:ℕ} (ar:Area D) (bound:Window63 (H D) D.n0 D.n1 D.n3 span) :
   ∃ (N:ℕ),(targets D).card≤N ∧
-  ∃ (l m e:ℤ) (h k p:ℝ),m≤757000∧((unitShade65 D.n0 D.n1 D.n3):ℤ)≤516∧2*l+(bad D:ℤ)≤871000 ∧
+  ∃ (l m e:ℤ) (h k p:ℝ),m≤765000∧((unitShade65 D.n0 D.n1 D.n3):ℤ)≤516∧2*l+(bad D:ℤ)≤872794 ∧
    (H D:ℤ)+4*((D.n0:ℤ)+D.n1)+span+(unitShade65 D.n0 D.n1 D.n3)≤m+2*1479061+1048575 ∧
    (unitShade65 D.n0 D.n1 D.n3)*10000≤e+7*(bad D:ℤ) ∧
    Sphere51.level 187000000000000000 l ((e:ℝ)/10000) m h k p N:=by
@@ -373,7 +388,7 @@ private theorem quoteFirst51 {span:ℕ} (ar:Area D) (bound:Window63 (H D) D.n0 D
   omega
  obtain ⟨low,hi⟩:=Next65.joined65 bound (by omega)
  have su:unitShade65 D.n0 D.n1 D.n3≤510:=by unfold unitShade65;split_ifs<;>decide
- have edge:89020≤D.n0+D.n1+D.n3 → unitShade65 D.n0 D.n1 D.n3≤504:=by
+ have edge:92700≤D.n0+D.n1+D.n3 → unitShade65 D.n0 D.n1 D.n3≤504:=by
   intro h;unfold unitShade65;rw[if_pos h]
  have mid:42000<D.n0+D.n1+D.n3 → unitShade65 D.n0 D.n1 D.n3≤507:=by
   intro h;unfold unitShade65;split_ifs<;>omega
@@ -383,18 +398,18 @@ private theorem quoteFirst51 {span:ℕ} (ar:Area D) (bound:Window63 (H D) D.n0 D
  push_cast at tl
  exact tl
 include a b w
-theorem mass48 (ct:ChartNative47 D) (ar:Area D)
+theorem mass48 (wide:2001≤loss) (ct:ChartNative47 D) (ar:Area D)
   (span:Window63 (H D) D.n0 D.n1 D.n3 (3*(r.natDegree+t.natDegree+ix)+2*loss))
   (cn:C.card=D.n0) (s:ℤ) (B:ℕ) (hs:s=unitShade65 D.n0 D.n1 D.n3) (hb:B=187000000000000000)
   (fm:∀j∈U,1479061≤ good D P S t j C+loss)
   (ok:∀j∈U,∃l c:ℕ,
-  shade49 D r t u ix l c s ∧
+  shade49 D r t u ix l c s ∧2001≤l∧
   c+(S j).natDegree≤ r.natDegree∧1479061≤ good D P S t j C+l):
-  U.card≤ B+7571:=by
+  U.card≤ B+7651:=by
  subst s B
  obtain ⟨N,bound,l,m,e,h,k,p,ml,sl,dl,tl,el,lv⟩:=quoteFirst51 ar (span)
- let V:=U.filter fun j=>good D P S t j C≤1480000
- let W:=U.filter fun j=>¬good D P S t j C≤1480000
+ let V:=U.filter fun j=>good D P S t j C≤1477900
+ let W:=U.filter fun j=>¬good D P S t j C≤1477900
  have split:V.card+W.card=U.card:=Finset.card_filter_add_card_filter_not ..
  have up (j:K) (hj:j∈U):gram (b.sites M) b.row j j≤ m*10000000000:=by
   have jp:=b.fee_bound48 a w ct ok fm cn j hj
@@ -406,8 +421,8 @@ theorem mass48 (ct:ChartNative47 D) (ar:Area D)
   rw[gs]
   clear * - jp js er sd tl
   omega
- have edge:=b.side48 a w ct ok fm cn
- have hi:W.card≤7571:=by
+ have edge:=b.side48 a w ct ok fm cn wide
+ have hi:W.card≤7651:=by
   apply Quintic47.high W (b.sites M) b.row
   ·intro i hi
    exact le_trans (up i (Finset.mem_filter.mp hi).1) (by clear * - ml; omega)
@@ -422,7 +437,7 @@ theorem mass48 (ct:ChartNative47 D) (ar:Area D)
    rw[show (e:ℝ)*1000000/10000000000=(e:ℝ)/10000 by ring]
    simpa only[mul_div_cancel_right₀ _ (by norm_num:(10000000000:ℝ)≠0)] using lv
   ·intro i hi
-   exact le_trans (by clear * - dl; omega) (b.diag i (Finset.mem_filter.mp hi).1 (Finset.mem_filter.mp hi).2)
+   exact le_trans (by clear * - dl; omega) (b.diagUnit72 i (Finset.mem_filter.mp hi).1 (Finset.mem_filter.mp hi).2)
   ·exact fun i hi=>up i (Finset.mem_filter.mp hi).1
   intro i hi j hj ne
   exact le_trans (edge i (Finset.mem_filter.mp hi).1 j (Finset.mem_filter.mp hj).1 ne).1 (by clear * - el; omega)
@@ -521,7 +536,7 @@ theorem normalizeGraph48 (ct:ChartNative47 D) (tp:TInput47 D t)
    ring
 end
 section
-theorem shade_count49 (ct:ChartNative47 D) (cap:∀i,D.k i≤3) (ar:Area D)
+theorem shade_count49 (wide:2001≤loss) (ct:ChartNative47 D) (cap:∀i,D.k i≤3) (ar:Area D)
   (p:Projective47 D U P S r t u ix loss)
   (tp:TInput47 D t) (res50:∀n:Projective47.Normal D t,Power52 D t n.G)
   (pair:∀i∈U,∀j∈U,i≠j→ IsCoprime t (P i*S j+P j*S i))
@@ -533,20 +548,20 @@ theorem shade_count49 (ct:ChartNative47 D) (cap:∀i,D.k i≤3) (ar:Area D)
   (excl50:Finset I) (cn:excl50.card=D.n0) (zero:∀i∈excl50,D.k i=0)
   (ok:∀i∈U,∃l:ℕ,Graph47.Ledger.shade49 D r t u ix l
    (EuclideanDomain.gcd (S i) (P i)).natDegree s ∧
-   l≤ loss∧1479061≤((fitsProjective47 D (P i) (S i*t) t)\excl50).card+l):
-  U.card≤ B+47571:=by
+   2001≤l∧l≤ loss∧1479061≤((fitsProjective47 D (P i) (S i*t) t)\excl50).card+l):
+  U.card≤ B+47651:=by
  obtain ⟨V,sub,sz,A,C,h,a,_,clean⟩:=normalizeGraph48 ct tp res50 p pair
  obtain ⟨e⟩:=a.ledger ct cap (Graph47.infReady47 ct (by omega) ha hb) excl50 zero
  obtain ⟨M,w⟩:=Graph47.ground (U:=V) (D:=D) (P:=A) (S:=C)
   (r:=r) (t:=t) (u:=u) (g:=h)
- have news(i:K)(hi:i∈V): ∃l c:ℕ,Graph47.Ledger.shade49 D r t u ix l c s ∧
+ have news(i:K)(hi:i∈V): ∃l c:ℕ,Graph47.Ledger.shade49 D r t u ix l c s ∧2001≤l∧
    c+(C i).natDegree≤ r.natDegree∧l≤ loss∧1479061≤ Graph47.Ledger.good D A C t i excl50+l:=by
-  obtain ⟨l,pay,fee,fit⟩:=ok i (sub hi)
-  refine ⟨l,_,pay,(clean i hi).1,fee,fit.trans (Nat.add_le_add_right (Finset.card_le_card ?_) _)⟩
+  obtain ⟨l,pay,l0,fee,fit⟩:=ok i (sub hi)
+  refine ⟨l,_,pay,l0,(clean i hi).1,fee,fit.trans (Nat.add_le_add_right (Finset.card_le_card ?_) _)⟩
   exact Finset.sdiff_subset_sdiff (clean i hi).2 (Finset.Subset.refl _)
- have main:=e.mass48 a w ct ar span cn s B sl ts (fun i hi=>by
-  obtain ⟨_,_,_,_,fee,fit⟩:=news i hi
+ have main:=e.mass48 a w wide ct ar span cn s B sl ts (fun i hi=>by
+  obtain ⟨_,_,_,_,_,fee,fit⟩:=news i hi
   exact fit.trans (Nat.add_le_add_left fee _)) (fun i hi=>by
-  obtain ⟨l,c,price,de,_,fit⟩:=news i hi
-  exact ⟨l,c,price,de,fit⟩)
+  obtain ⟨l,c,price,l0,de,_,fit⟩:=news i hi
+  exact ⟨l,c,price,l0,de,fit⟩)
  omega

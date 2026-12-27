@@ -1,7 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfBinary6410CertsT3Part0
+set_option Elab.async false
 
 set_option linter.all false
-
 section
 /-! The scalar specialization of the Large interpolation. The height bound
 and forced-fit proof are adapted from `ScalarListHelpers6410`. -/
@@ -59,13 +59,13 @@ private theorem scalar_order_three_fits {u:I→K} {F₀:ContactPoly K} (f:Model 
 theorem scalar_card_le_ordinate {u:I→K} {F₀:ContactPoly K}
   (f:Model u (fun _=> 0) 1) (lift:f.F=cLiftZ F₀)
   (lo:5242874≤ f.WF) (hi:f.WF<5872020)
-  (charge:B6407LabelAlphabet.charge f<268689)
+  (charge:B6407LabelAlphabet.charge f<272094)
   (S:Finset (K[X]))
   (deg: ∀ P∈S,P.natDegree≤ wY)
   (many: ∀ P∈S,A≤(fits u P).card)
   (roots: ∀ P∈S,evalContact F₀ P=0)
   (hl:5242874≤ f.WF) (hu:BLarge0X42.shortBand f.WF f.k)
-  (gap: ∀ P∈S,79501≤ G_val f.WF f.k (fits u P)):
+  (gap: ∀ P∈S,80501≤ G_val f.WF f.k (fits u P)):
   S.card≤16900:=by
  by_cases nonempty:S.Nonempty
  ·obtain ⟨P₀,hP₀⟩:=nonempty
@@ -153,8 +153,8 @@ theorem scalar_card_le_ordinate {u:I→K} {F₀:ContactPoly K}
   (deg: ∀ P∈S,P.natDegree≤ wY)
   (many: ∀ P∈S,A≤(fits u P).card)
   (roots: ∀ P∈S,evalContact F₀ P=0)
-  (hl:5242874≤ f.WF) (hu:f.WF<5566074)
-  (gap: ∀ P∈S,87501≤ G_val f.WF f.k (fits u P)):
+  (hl:5242874≤ f.WF) (hu:f.WF<5566424)
+  (gap: ∀ P∈S,88501≤ G_val f.WF f.k (fits u P)):
   S.card≤15983:=by
  by_cases nonempty:S.Nonempty
  ·obtain ⟨P₀,hP₀⟩:=nonempty
@@ -171,7 +171,7 @@ theorem scalar_card_le_ordinate {u:I→K} {F₀:ContactPoly K}
     exact roots P hP
    exact cert.roots z P (fits u P) (deg P hP) onF
     (fun i=> by rw[eval_linePow];simp[fits]) (many P hP) (forced P hP) (gap P hP)
-  have room:(∅ :Finset K).card+23864008*1<Fintype.card K:=by
+  have room:(∅ :Finset K).card+23794008*1<Fintype.card K:=by
    rw[BF64.card_ext3]
    norm_num
   exact (B6402ScalarEquation.count Q cert.nonzero _ cert.seed ∅ room S vanish).trans cert.degree
@@ -241,8 +241,8 @@ theorem scalar_card_le_ordinate {u:I→K} {F₀:ContactPoly K}
   (deg: ∀ P∈S,P.natDegree≤ wY)
   (many: ∀ P∈S,A≤(fits u P).card)
   (roots: ∀ P∈S,evalContact F₀ P=0)
-  (hl:5566074≤ f.WF) (hu:f.WF<5872020)
-  (gap: ∀ P∈S,87501≤ G_val f.WF f.k (fits u P)):
+  (hl:5566424≤ f.WF) (hu:f.WF<5872020)
+  (gap: ∀ P∈S,88501≤ G_val f.WF f.k (fits u P)):
   S.card≤13125:=by
  by_cases nonempty:S.Nonempty
  ·obtain ⟨P₀,hP₀⟩:=nonempty
@@ -285,15 +285,15 @@ local notation (priority := high) "X" => Polynomial.X
 theorem scalar_card_le_ordinate {u:I→K} {F₀:ContactPoly K}
   (f:Model u (fun _=> 0) 1) (lift:f.F=cLiftZ F₀)
   (lo:5242874≤ f.WF) (hi:f.WF<5872020)
-  (charge:B6407LabelAlphabet.charge f<268689)
+  (charge:B6407LabelAlphabet.charge f<272094)
   (S:Finset (K[X]))
   (deg: ∀ P∈S,P.natDegree≤ wY)
   (many: ∀ P∈S,A≤(fits u P).card)
   (roots: ∀ P∈S,evalContact F₀ P=0)
-  (gap: ∀ P∈S,(if BLarge0X42.shortBand f.WF f.k then 79501 else 87501)≤ G_val f.WF f.k (fits u P)):
+  (gap: ∀ P∈S,(if BLarge0X42.shortBand f.WF f.k then 80501 else 88501)≤ G_val f.WF f.k (fits u P)):
   S.card≤16900:=by
  by_cases h0:BLarge0X42.shortBand f.WF f.k
  ·exact (BLarge0X42.scalar_card_le_ordinate f lift lo hi charge S deg many roots lo h0 (by simpa only [if_pos h0] using gap)).trans (by decide)
- by_cases h1:f.WF<5566074
+ by_cases h1:f.WF<5566424
  ·exact (BLarge1X42.scalar_card_le_ordinate f lift lo hi S deg many roots (by omega) (by omega) (by simpa only [if_neg h0] using gap)).trans (by decide)
  exact (BLarge2X42.scalar_card_le_ordinate f lift lo hi S deg many roots (by omega) (by omega) (by simpa only [if_neg h0] using gap)).trans (by decide)

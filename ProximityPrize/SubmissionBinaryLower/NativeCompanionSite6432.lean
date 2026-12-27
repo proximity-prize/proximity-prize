@@ -19,9 +19,9 @@ import ProximityPrize.SubmissionBinaryLower.Local47R
 import ProximityPrize.SubmissionBinaryLower.Local47T
 import ProximityPrize.SubmissionBinaryLower.Local47P
 import ProximityPrize.SubmissionBinaryLower.GroupOfCrossZero41
+set_option Elab.async false
 
 set_option linter.all false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
 set_option maxHeartbeats 2500000
 set_option maxRecDepth 6500
@@ -1999,7 +1999,7 @@ theorem site {D:KerD45Data} {s:KerD45Syzygy D}
   (Rn:R≠0) (Tn:T≠0) (Φn:A.secondPhi B≠0)
   (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<518751)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<520856)
   (cap:∀ i,D.k i≤3)
   (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x:L) :

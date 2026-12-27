@@ -1,7 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfWeightedResultant
+set_option Elab.async false
 
 set_option linter.all false
-
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
 section

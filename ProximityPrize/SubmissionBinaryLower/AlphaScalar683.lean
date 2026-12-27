@@ -1,8 +1,8 @@
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
+set_option Elab.async false
 
 set_option linter.all false
-
 set_option maxHeartbeats 4500000
 set_option maxRecDepth 5500
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace

@@ -1,7 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalOrderOne6407
+set_option Elab.async false
 
 set_option linter.all false
-
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 open Polynomial B6407HighThreeProfile B6401Params B6407Table4Common B6407TerminalResultant B6407ExteriorNative B6407TerminalCompanion
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary

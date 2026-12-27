@@ -1,4 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.CashHit70
+set_option Elab.async false
+
 set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
@@ -20,7 +22,7 @@ open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
 open B6407Prefix
 open ProximityPrize.SubmissionBinaryLower.Darboux51
 open FifthJet Sections51 Twin.Cool.Link.Root
-noncomputable def bonus71 (e:ℕ):ℝ:=if e=13 then 29/2 else 12
+noncomputable def bonus71 (e:ℕ):ℝ:=if e=13 then 29/2 else 20
 theorem bonus71_pos (e:ℕ):0<bonus71 e:=by unfold bonus71;split<;>norm_num
 namespace Family47
 noncomputable section
@@ -68,18 +70,18 @@ private theorem earn70 {ι₀:Type} [Fintype ι₀] {P Q:ι₀→ L[X]} {w:ℕ} 
  have p:= (rootMultiplicity_pos c).mpr (show (R i*S j-S i*R j).IsRoot 0 from eq)
  simp[mi,mj,min_eq_left (show 1≤(R i*S j-S i*R j).rootMultiplicity 0 from p)]
 
-private theorem exactFee70 (N M src dst g z u:ℝ) (hz:(z=7 ∧ u=29/2) ∨ (z=4377/500 ∧ u=12)) (pos:0<N) (le:M≤N) (gn:0≤g)
- (paid:src+M^2≤dst ∨ src≤dst ∧ 1≤g):
- 3*(z/N)^2*src+u/N*M≤3*(z/N)^2*dst+u*1/40+u*g:=by
+private theorem exactFee70 (N M src dst g z u:ℝ) (hz:(z=7 ∧ u=29/2) ∨ (z=4377/500 ∧ u=20)) (pos:0<N) (le:M≤N) (gn:0≤g)
+ (paid:src+M^2≤dst ∨ src≤dst ∧ u/N*M≤g):
+ 3*(z/N)^2*src+u/N*M≤3*(z/N)^2*dst+u*1/40+g:=by
  have up:0<u:=by rcases hz with ⟨_,rfl⟩|⟨_,rfl⟩<;>norm_num
  rcases paid with k|⟨k,b⟩
  ·have v:=mul_le_mul_of_nonneg_left k (by positivity:0≤3*(z/N)^2)
   have w:u/N*M≤3*(z/N)^2*M^2+u*1/40:=by
    rcases hz with ⟨rfl,rfl⟩|⟨rfl,rfl⟩<;>field_simp<;>nlinarith only [sq_nonneg (N-20*M),sq_nonneg M]
-  linarith only[v,w,mul_nonneg up.le gn]
+  linarith only[v,w,gn]
  have h:=mul_le_mul_of_nonneg_left k (by positivity:0≤3*(z/N)^2)
  have d:u/N*M≤u:=by field_simp;exact le
- linarith only[h,d,up,mul_le_mul_of_nonneg_left b up.le]
+ linarith only[h,b,up]
 namespace Survey
 variable {ix b ℓ:ℕ} {r U:K[X]} {a A:BiPoly L} (t:Survey D T ix b dL a A)
 local notation "W₀" => (1048575+ix)
@@ -90,12 +92,47 @@ local notation "p₀" => (wage t.P t.Q (target D) (marksLow D T))
 local notation "pZ" => (wage t.P t.Q (target D) (idle70 D))
 local notation "kt" => (metricW W₀ t.tier.G H₀ a h₀ t.P t.Q p₀)
 
-def home70 (x:Option L):ℝ:=if T=1∧zero70 D x=1 then bonus71 t.tier.e*(varG W₀ t.tier.G a x:ℝ) else 0
+include NL in
+theorem unsiteIdle73 (x:Option L) (hx:¬token D x=1)
+  (zero:∀y,x=some y→ marksLow D T y=0)
+  (ee:t.tier.e=14) (tt:tord (μ T) x=0) (pv:0<varG W₀ t.tier.G a x)
+  (u:L) (eq:x=some u) (one:idle70 D u=1):
+  ∃c:ℕ,(C (X^c):BiPoly L)∣chart W₀ H₀ h₀ x∧t.net68 x+
+   20/(Fintype.card (↥t.labels):ℝ)*(∑i,(wage t.P t.Q (target D) (idle70 D) x i:ℝ))≤(if t.tier.e=13 then 20 else if t.tier.e=14 then 21 else 27)*(c:ℝ)+19*tord (μ T) x:=by
+  have tx:token D x=0:=by have:=token_le D x;omega
+  let p:=wage t.P t.Q (target D) (marksLow D T)
+  have px:p x=fun _=>0:=by
+   funext i
+   cases x with
+   | none=>rfl
+   | some y=>simp only[p,wage,zero y rfl,ite_self]
+  have n:0< Fintype.card (↥t.labels):=by
+   rw[Fintype.card_coe]
+   exact lt_of_lt_of_le (by decide:0<70000000) t.n
+  obtain ⟨c,div,fee⟩:=t.frame.unmarkedIdle73 n rfl t.top68 t.tier.low t.tier.high x (μ T) (t.raw NL x) p px (target D u) ee tt pv
+  refine ⟨c,div,?_⟩
+  unfold net68
+  rw [sub_add_eq_add_sub]
+  apply sub_le_iff_le_add.mpr
+  unfold excess60
+  simp only[←show p=wage t.P t.Q (target D) (marksLow D T) from rfl,metricW,capW,tx,
+   Nat.add_zero,px,Nat.cast_zero,Finset.sum_const_zero,mul_zero,add_zero,sub_zero]
+  simp only[metric,px] at fee
+  subst x
+  simp only[wage,one,Push.up,Push.dn,uni,taylor_eval,zero_add] at fee ⊢;exact fee
+def home70 (x:Option L):ℝ:=if T=1∧zero70 D x=1 then
+  if t.tier.e=14 then
+   if 0<varG W₀ t.tier.G a x then bonus71 t.tier.e/n₀*(∑i,(pZ x i:ℝ)) else 0
+  else bonus71 t.tier.e*(varG W₀ t.tier.G a x:ℝ) else 0
+theorem home_nonneg73 (x:Option L):0≤t.home70 x:=by
+ have bh:=bonus71_pos t.tier.e
+ unfold home70
+ split_ifs <;> positivity
 def Safe70:Prop:=T=1∧∀j:I,D.k j=0→∀i:↥t.labels,
  pZ (some (point j)) i=1→valueG W₀ H₀ 4 h₀ t.P t.Q (some (point j)) i=0
 def Gift70 (ℓ:ℕ) (gift:ℝ):Prop:=gift=0 ∨
  t.Safe70 ∧ ∃q:ℕ,gift≤8*((ℓ:ℝ)-q)-(D.n0:ℝ)/5 ∧
-  ∀i:↥t.labels,(1477140:ℝ)-q≤∑j:I,((p₀ (some (point j)) i:ℝ)+(pZ (some (point j)) i:ℝ))
+  ∀i:↥t.labels,(1477060:ℝ)-q≤∑j:I,((p₀ (some (point j)) i:ℝ)+(pZ (some (point j)) i:ℝ))
 theorem tally70 (he:t.tier.e=13∨t.tier.e=14) (safe:t.Safe70) (x:Option L):
  3*(zFlex60 t.tier.e/n₀)^2*(∑i,∑j,kt (token D) x i j)+bonus71 t.tier.e/n₀*(∑i,(pZ x i:ℝ))≤
  3*(zFlex60 t.tier.e/n₀)^2*(∑i,∑j,kt (fun u=>token D u+zero70 D u) x i j)+bonus71 t.tier.e*(zero70 D x:ℝ)/40+t.home70 x:=by
@@ -126,8 +163,8 @@ theorem tally70 (he:t.tier.e=13∨t.tier.e=14) (safe:t.Safe70) (x:Option L):
  have ub:(∑i,(pZ x i:ℝ))≤n₀:=by
   have c(i:↥t.labels):(pZ x i:ℝ)≤1:=by exact_mod_cast (by have:=pair i;omega:pZ x i≤1)
   simpa using Finset.sum_le_sum (s:=Finset.univ) (fun i _=>c i)
- rw [show t.home70 x=bonus71 t.tier.e*(g:ℝ) by rw[home70,if_pos ⟨safe.1,one⟩],one,Nat.cast_one]
- refine exactFee70 _ _ _ _ _ _ _ (by rcases he with h|h <;>norm_num[zFlex60,bonus71,h]) n ub (Nat.cast_nonneg _) ?_
+ rw [one,Nat.cast_one]
+ refine exactFee70 _ _ _ _ _ _ _ (by rcases he with h|h <;>norm_num[zFlex60,bonus71,h]) n ub (t.home_nonneg73 x) ?_
  have m:(fun i=>M i+1)=capW (valueG W₀ H₀ 4 h₀ t.P t.Q x) (p₀ x) g (token D x+zero70 D x):=by
   funext i;unfold M capW;rw[one,add_assoc]
  change (∑i,∑k,kernel (up W₀ t.P t.Q x) (dn t.Q x) M i k)+_≤_ ∨ _
@@ -146,7 +183,16 @@ theorem tally70 (he:t.tier.e=13∨t.tier.e=14) (safe:t.Safe70) (x:Option L):
   ·assumption
   omega
  right
- refine ⟨Finset.sum_le_sum fun i _=>Finset.sum_le_sum fun k _=>?_,by exact_mod_cast Nat.one_le_iff_ne_zero.mpr bg⟩
+ have gp:0<varG W₀ t.tier.G a x:=Nat.pos_of_ne_zero bg
+ refine ⟨Finset.sum_le_sum fun i _=>Finset.sum_le_sum fun k _=>?_,?_⟩
+ swap
+ ·
+  rw [home70,if_pos ⟨safe.1,one⟩]
+  split
+  ·exact le_rfl
+  have u:=bonus71_pos t.tier.e
+  have e:bonus71 t.tier.e/n₀*(∑i,(pZ x i:ℝ))≤bonus71 t.tier.e:=by field_simp;exact ub
+  exact e.trans (le_mul_of_one_le_right u.le (by exact_mod_cast gp))
  unfold kernel;split<;>apply Nat.cast_le.mpr<;>first | exact min_le_min (Nat.le_succ _) (Nat.le_succ _) | exact min_le_min (min_le_min (Nat.le_succ _) (Nat.le_succ _)) le_rfl
 end Survey
 end Field44

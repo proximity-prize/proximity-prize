@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.FlexFanInputs68
-set_option linter.all false
 set_option Elab.async false
+
+set_option linter.all false
 section
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 4600
@@ -151,8 +152,8 @@ theorem heavyQuote62 {d w b D:ℕ} (hd:D≤d) (dp:0<d) (q:(D=1∧d=1∧w≤4)∨
   (fd:f.natDegree≤5) (fp:f.map (evalRingHom 0)≠0)
   (pay:∀i,X^(a i)∣form f 5 (P i) (Q i))
   (peak:Prop) (test:d=1→¬peak→Trial f 5 P Q p 4∨Trial H 4 P Q p 3) (third:d=3→Trial f 5 P Q p 4):
-  scope60 h B e P Q a p 0≤(if d=1∧peak then (if e=14 then 37 else 37) else (if e=13 then 21 else if e=14 then 21 else 27)*(d:ℝ))-
-    (if 3≤d then (if e=13 then 21 else if e=14 then 21 else 27)/3*4 else if d=2∧w=2 then (if e=13 then 21 else if e=14 then 21 else 27) else 0):=by
+  scope60 h B e P Q a p 0≤(if d=1∧peak then (if e=14 then 37 else 37) else (if e=13 then 20 else if e=14 then 21 else 27)*(d:ℝ))-
+    (if 3≤d then (if e=13 then 20 else if e=14 then 21 else 27)/3*4 else if d=2∧w=2 then (if e=13 then 20 else if e=14 then 21 else 27) else 0):=by
  obtain ⟨_,eq,rc⟩:=v.reduce fac
  have pos (i:I):0<capW a p 0 1 i:=by unfold capW;omega
  have pm (i:I):p i≤capW a p 0 1 i:=by unfold capW capV;omega

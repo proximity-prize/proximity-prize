@@ -4,9 +4,9 @@ import Mathlib.RingTheory.Localization.FractionRing
 import Mathlib.Basic.Real.Basic
 import ProximityPrize.SubmissionBinaryLower.TipBranch60
 import Mathlib.Tactic.ComputeDegree
+set_option Elab.async false
 
 set_option linter.all false
-
 section UnitFourthFactors49
 noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49

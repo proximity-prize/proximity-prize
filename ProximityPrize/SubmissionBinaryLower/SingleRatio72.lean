@@ -1,6 +1,7 @@
-import ProximityPrize.SubmissionBinaryLower.TZ5Locator67
-set_option linter.all false
+import ProximityPrize.SubmissionBinaryLower.TMiddle69
+set_option Elab.async false
 
+set_option linter.all false
 section EarlierProof
 set_option autoImplicit false
 namespace ProximityPrize.SubmissionBinaryLower.T60.Z5

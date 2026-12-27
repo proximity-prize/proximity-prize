@@ -4,9 +4,9 @@ import ProximityPrize.SubmissionBinaryLower.CubeLayer71
 import ProximityPrize.SubmissionBinaryLower.HighLayer71
 import ProximityPrize.SubmissionBinaryLower.EvenCuts47
 import ProximityPrize.SubmissionBinaryLower.Extra53
+set_option Elab.async false
 
 set_option linter.all false
-
 section UnitNativeEven53
 namespace ProximityPrize.SubmissionBinaryLower.B6444Jet
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace B6430Wall1R
@@ -387,7 +387,7 @@ theorem third53 (data:A.TerminalData B r) (input:NativeInputs A r)
   have pay72:=even_global47 data input (Or.inr ge) J e Jn en df gPow dPow he f₈ f8n hf8
   by_cases dz:rationalDerivative f₈=0
   ·left
-   exact pay72 false (by simp [dz]) 5 (-1) 6 2 3 2 3 0 2 0 0 (by decide) (by simp)
+   exact pay72 false (by simp [dz]) 202568 113359 84205 16375 54000 25000 44250 0 18125 0 0 (by decide) (by simp)
     (by decide) (by decide) 0 0 (fun _=>by simp)
     (fun st=>by simpa only[sub_eq_add_neg,neg_mul,one_mul,zero_mul,neg_zero,add_zero,zero_add] using even_square72 st)
   right
@@ -395,7 +395,7 @@ theorem third53 (data:A.TerminalData B r) (input:NativeInputs A r)
   by_cases large:31600 ≤ yDegree (terminalCoordinates A B r)
   ·right;right
    refine ⟨large,?_⟩
-   exact row 23 (-3) 26 13 8 12 10 1 2 2 16 (by decide) (by simp) (by decide) (by decide)
+   exact row 3205167044 1602654522 1526070290 882150250 374611750 1063414000 471285750 48337000 90631875 229600750 1836806000 (by decide) (by simp) (by decide) (by decide)
      0 0 (fun _=>by simp)
      (fun st=>by simpa only[sub_eq_add_neg,neg_mul,one_mul,zero_mul,neg_zero,add_zero] using even_high72 st)
   have num:2^4*J.natDegree=524288+B.den.natDegree:=by
@@ -406,19 +406,19 @@ theorem third53 (data:A.TerminalData B r) (input:NativeInputs A r)
   ·right
    left
    refine ⟨mid,?_⟩
-   refine row 49 (-5) 53 28 15 31 21 5 7 5 40 (by decide) (by simp) (by decide) (by decide)
-     35 _ ?_ (fun st=>by simpa only[sub_eq_add_neg,neg_mul,zero_mul,neg_zero] using even_mid72 st)
+   refine row 9178672 4589904 4415204 2397478 1215826 2613304 1715826 386696 517087 465826 3726608 (by decide) (by simp) (by decide) (by decide)
+     2886696 _ ?_ (fun st=>by simpa only[sub_eq_add_neg,neg_mul,zero_mul,neg_zero] using even_mid72 st)
    intro sites
    rw[←source_coordinate (A:=A) (B:=B) (r:=r)] at large ⊢
    rcases B6444Jet.joint16Pair71 A B J e Jn en gPow dPow num sites with high|low
-   ·exact False.elim (large (by exact_mod_cast (le_trans (by decide : (31600:ℤ)≤32255) high)))
+   ·exact False.elim (large (by exact_mod_cast (le_trans (by decide : (31600:ℤ)≤32767) high)))
    have qlow:=Int.cast_le (R:=ℚ).mpr low.1
    push_cast at qlow ⊢
    linarith only[qlow]
   left
   refine ⟨le_of_not_ge mid,?_⟩
-  refine row 49 (-5) 53 28 15 12 21 5 7 5 40 (by decide) (by simp) (by decide) (by decide)
-    16 _ ?_ (fun st=>by simpa only[sub_eq_add_neg,neg_mul,zero_mul,neg_zero] using even_low72 st)
+  refine row 1134137232 567139830 545532108 297614262 151079754 101104816 213329754 49305984 64522623 57704754 461638032 (by decide) (by simp) (by decide) (by decide)
+    137466784 _ ?_ (fun st=>by simpa only[sub_eq_add_neg,neg_mul,zero_mul,neg_zero] using even_low72 st)
   intro sites
   rw[←source_coordinate (A:=A) (B:=B) (r:=r)] at mid ⊢
   rcases B6444Jet.joint16Low71 A B J e Jn en gPow dPow num sites with high|low

@@ -1,8 +1,9 @@
 import ProximityPrize.SubmissionBinaryLower.OuterLoad72
 import ProximityPrize.SubmissionBinaryLower.Binary6407PointSurplus
 import ProximityPrize.SubmissionBinaryLower.B6401KerD2
-set_option linter.all false
 set_option Elab.async false
+
+set_option linter.all false
 set_option maxHeartbeats 900000
 set_option maxRecDepth 5000
 namespace ProximityPrize.SubmissionBinaryLower.Outer72

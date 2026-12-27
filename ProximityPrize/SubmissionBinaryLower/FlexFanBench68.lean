@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.FlexFanPoint68
-set_option linter.all false
 set_option Elab.async false
+
+set_option linter.all false
 section
 set_option maxHeartbeats 1700000
 set_option maxRecDepth 5000
@@ -88,6 +89,7 @@ theorem four60 [Infinite L] [Fintype I] [Nonempty I]
    unfold debt60
    split_ifs<;>first | norm_num;done
                         | linarith only[show (2:ℝ)≤d by exact_mod_cast (by omega:2≤d)]
+                        | linarith only[show (3:ℝ)≤d by exact_mod_cast (by omega:3≤d)]
   exact thick60 (v.repair pr tr (fun _=>rfl) (fun _=>pay hg)) (by omega) v.room he
    (by linarith only[hi]) (.inr (.inr hi))
  have z0:d=0:=by omega
