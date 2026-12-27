@@ -1,163 +1,270 @@
 import ProximityPrize.SubmissionBinaryLower.Root67
+set_option linter.all false
 set_option Elab.async false
-
-section UnitJointLayer70
-set_option maxHeartbeats 5400000
-set_option maxRecDepth 5800
-namespace ProximityPrize.SubmissionBinaryLower.B6444Jet
-open Polynomial
-open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open scoped BigOperators Classical
+set_option maxHeartbeats 2700000
+set_option maxRecDepth 5500
+namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.Shift73
+open B6444Field Pole53
+open Polynomial hiding leval
+open scoped Classical BigOperators
 noncomputable section
-local notation "K" => BinaryIRSProfile.Field
-local notation "L" => AlgebraicClosure K
-local notation "jK" => (algebraMap K L)
-variable {S:Source K} {P D:ℕ} {h l p:K[X]}
+variable {F R:Type} [Field F] [CommRing R] [Algebra F R]
+theorem rectangular73 (x y:R)
+  (rx:Red F x y 64 5 (x^64)) (ry:Red F x y 121 5 (y^8))
+  (gen:∀M:Submodule F R,(∀i:ℕ,x^i∈M)→⊤≤M)
+  (sz:64*8=Module.finrank F R):LinearIndependent F (xy x y 64 8):=by
+ let V:=Submodule.span F (Set.range (xy x y 64 8))
+ have aux (n:ℕ) (i j:ℕ) (eq:2*i+31*j=n):x^i*y^j∈V:=by
+  induction n using Nat.strong_induction_on generalizing i j with
+  | ind n ih =>
+   by_cases u:64≤ i
+   ·obtain ⟨i,rfl⟩:=Nat.exists_eq_add_of_le u
+    have h:=rx (V.comap (LinearMap.mulRight F (x^i*y^j)))
+    rw[pow_add,mul_assoc]
+    apply h
+    ·intro a ha
+     change x^a*(x^i*y^j)∈V
+     rw[←mul_assoc,←pow_add]
+     apply ih _ _ _ _ rfl
+     omega
+    ·intro b hb
+     change y^b*(x^i*y^j)∈V
+     rw[mul_left_comm,←pow_add]
+     apply ih _ _ _ _ rfl
+     omega
+   by_cases v:8≤j
+   ·obtain ⟨j,rfl⟩:=Nat.exists_eq_add_of_le v
+    have h:=ry (V.comap (LinearMap.mulRight F (x^i*y^j)))
+    rw[pow_add,mul_left_comm]
+    apply h
+    ·intro a ha
+     change x^a*(x^i*y^j)∈V
+     rw[←mul_assoc,←pow_add]
+     apply ih _ _ _ _ rfl
+     omega
+    ·intro b hb
+     change y^b*(x^i*y^j)∈V
+     rw[mul_left_comm,←pow_add]
+     apply ih _ _ _ _ rfl
+     omega
+   exact Submodule.subset_span ⟨(⟨i,by omega⟩,⟨j,by omega⟩),rfl⟩
+ apply linearIndependent_of_top_le_span_of_card_eq_finrank
+ ·apply gen
+  intro i
+  simpa using aux _ i 0 rfl
+ ·simpa using sz
 
-/- Only the roots of U missed by a previous witness are needed to
-   separate the coefficients in the next layer. -/
-theorem remainder70 (f:Frame S P D h l p) (sep:S.U.Separable)
-    {M k:ℕ} (w:Witness S M) (room:M+k<S.U.natDegree)
-    {b:K[X]} (db:b.natDegree≤k) (div:S.U∣S.J*b):b=0:=by
- by_contra bn
- obtain ⟨r,rp,q,qn,dq,vq⟩:=w
- let R:=(S.U.map jK).roots.toFinset
- have card:R.card=S.U.natDegree:=by
-  unfold R
-  rw[Multiset.toFinset_card_of_nodup (nodup_roots sep.map),
-    ←(IsAlgClosed.splits _).natDegree_eq_card_roots,natDegree_map]
- have nU:S.U.map jK≠0:=map_ne_zero f.un
- have mdiv:S.U.map jK∣S.J.map jK*b.map jK:=by
-  obtain ⟨a,ha⟩:=div
-  exact ⟨a.map jK,by rw[←Polynomial.map_mul,ha,Polynomial.map_mul]⟩
- have bq:q*(b.map jK)^r≠0:=mul_ne_zero qn (pow_ne_zero _ (map_ne_zero bn))
- have lb (x:L) (hx:x∈R):r≤rootMultiplicity x (q*(b.map jK)^r):=by
-  have ux: (S.U.map jK).eval x=0:=(mem_roots nU).mp (Multiset.mem_toFinset.mp hx)
-  have hprod:(S.J.map jK).eval x*(b.map jK).eval x=0:=by
-   obtain ⟨c,ce⟩:=mdiv
-   rw[←eval_mul,ce,eval_mul,ux,zero_mul]
-  apply (le_rootMultiplicity_iff bq).mpr
-  rcases mul_eq_zero.mp hprod with hJ|hb
-  ·exact dvd_mul_of_dvd_left ((le_rootMultiplicity_iff qn).mp (vq x hJ ux)) _
-  exact dvd_mul_of_dvd_right (pow_dvd_pow_of_dvd (dvd_iff_isRoot.mpr hb) _) _
- have high:∑ _x∈R,r≤(q*(b.map jK)^r).natDegree:=
-  (Finset.sum_le_sum lb).trans (sum_rootMultiplicity_le_natDegree _)
- rw[Finset.sum_const,smul_eq_mul,card] at high
- have bd:=(natDegree_mul_le (p:=q) (q:=(b.map jK)^r))
- rw[natDegree_pow,natDegree_map] at bd
- have sl: (M+1+k)*r≤S.U.natDegree*r:=Nat.mul_le_mul_right r (by omega)
- rw[add_mul (M+1),mul_comm k r] at sl
- have:=Nat.mul_le_mul_left r db
- omega
+section
+variable [CharP R 2] (η:BF64 →+* F)
+private theorem short (M:Submodule F R) (y:R) (hy:∀i:ℕ,i<5→(i=3→False)→y^i∈M)
+  (cs:List BF64) (i:ℕ) (h:i+cs.length≤3):
+  leval ((algebraMap F R).comp η) cs (y^(2^i))∈M:=by
+ induction cs generalizing i with
+ | nil=>exact M.zero_mem
+ | cons c cs ih=>
+  rw[List.length_cons] at h
+  rw[leval,←pow_mul,←pow_succ]
+  refine M.add_mem ?_ (ih _ (by omega))
+  have lt:2^i<5:=by
+   have g:2^i≤(2:ℕ)^2:=Nat.pow_le_pow_right (by decide) (by omega)
+   omega
+  simpa only [Algebra.smul_def,RingHom.comp_apply] using M.smul_mem (η c) (hy _ lt (by have ii:i≤2:=by omega
+                                                                                       interval_cases i <;> decide))
+theorem narrow {hs:List BF64} (cert:Certificate 6 3 hs)
+  (x:R) (α:F) (xp:x^(2^(6+3))=algebraMap F R α) :
+  let y:=leval ((algebraMap F R).comp η) hs x
+  (∀M:Submodule F R,(∀i:ℕ,i<64→x^i∈M)→(∀j:ℕ,j<5→(j=3→False)→y^j∈M)→ (x^(2^6))∈M)∧(∀M:Submodule F R,(∀i:ℕ,i<64→x^i∈M)→(∀j:ℕ,j<5→(j=3→False)→y^j∈M)→ (y^(2^3))∈M):=by
+ intro y
+ have step (M:Submodule F R) (hx:∀i:ℕ,i<2^6→x^i∈M) (hy:∀j:ℕ,j<5→(j=3→False)→y^j∈M)
+   (q cs:List BF64) (cl:cs.length≤3) (cc:clean 6 (6+3) 0 (plus q (mix cs hs))) :
+   leval ((algebraMap F R).comp η) q x∈M:=by
+  have high (i:ℕ) (hi:6+3≤ i):x^(2^i)∈M:=by
+   obtain ⟨v,rfl⟩:=Nat.exists_eq_add_of_le hi
+   rw[pow_add,pow_mul,xp,←map_pow]
+   simpa only [Algebra.smul_def,pow_zero,mul_one] using
+    M.smul_mem (α^(2^v)) (hx 0 (by positivity))
+  have v:=small_val η M x hx high _ 0 cc
+  have u:=short η M y hy cs 0 (by simpa using cl)
+  simp only[pow_zero,pow_one,lplus,mix_val] at v u
+  simpa only [y,add_sub_cancel_right] using M.sub_mem v u
+ constructor
+ ·intro M hx hy
+  have w:=step M hx hy _ _ cert.cl cert.cu
+  simpa [lshift,leval] using w
+ ·intro M hx hy
+  have w:=step M hx hy _ _ cert.dl cert.du
+  simpa only [lshift,y] using w
 
-private theorem separate70 (f:Frame S P D h l p)
-    {B k c l₀:ℕ} (lowCost:S.e.natDegree+l₀≤c+k) (drop:∀ b:K[X], b.natDegree≤k → S.U∣S.J*b → b=0)
-    (cc:max S.e.natDegree p.natDegree≤c) (cheap:c+k≤B)
-    (no:¬Witness S B) {a b:K[X]} (da:a.natDegree≤l₀) (db:b.natDegree≤k)
-    (div:S.U∣a+h*b):a=0∧b=0:=by
- have eq:S.e*a-p*b=S.e*(a+h*b)-S.J*b:=by rw[f.ej];ring
- have short:S.e*a-p*b=0:=by
-  by_contra ne
-  apply no
-  apply f.witness
-  refine ⟨1,by decide,_,ne,?_,?_⟩
-  ·rw[Nat.mul_one]
-   exact Nat.lt_succ_of_le (le_trans (natDegree_sub_le _ _) (max_le
-     (natDegree_mul_le.trans (((Nat.add_le_add le_rfl da).trans lowCost).trans cheap))
-     (natDegree_mul_le.trans ((Nat.add_le_add ((le_max_right _ _).trans cc) db).trans cheap))))
-  intro R _ _ σ x y nil hJ hU _
-  rw[pow_one] at nil
-  rw[nil,add_zero,eq]
-  obtain ⟨z,hz⟩:=div
-  rw[hz]
-  change (S.e*(S.U*z)-S.J*b).eval₂ σ x=_
-  rw[eval₂_sub,eval₂_mul,eval₂_mul,eval₂_mul,hJ,hU,zero_mul,zero_mul,mul_zero,sub_zero]
- have zero:b=0:=by
-  apply drop b db
-  rw[←sub_eq_zero.mp (eq.symm.trans short)]
-  exact dvd_mul_of_dvd_right div _
- rw[zero,mul_zero,sub_zero] at short
- exact ⟨(mul_eq_zero.mp short).resolve_left f.en,zero⟩
-
-/-- The lower polynomial can be longer because it is multiplied by the
-denominator. Only the upper shift range must fit the remaining roots. -/
-theorem Frame.layer70 (f:Frame S P D h l p)
-    (hd:h.natDegree=D) (c l₀ k n r B:ℕ) (cap:S.e.natDegree+l₀≤c+k) (deg:l₀≤D+k)
-    (drop:∀ b:K[X], b.natDegree≤k → S.U∣S.J*b → b=0)
-    (cc:max S.e.natDegree p.natDegree≤c)
-    (cheap:c+k≤B) (pos:0<r) (low:r≤P)
-    (high:D+k+n*S.U.natDegree<(B+1)*r)
-    (count:(c+k+1)*r<(n+1)*(l₀+1+(k+1))):Witness S B:=by
- by_contra no
- have e0:Packed S 1 0 S.e.natDegree (1:K[X]):=by
-  refine ⟨here S.e,here_deg S.e,?_⟩
-  intro R _ _ σ x y nil hJ hU he
-  rw[map_one,see_here,pow_one,pow_zero,mul_one,one_mul]
- have e1:Packed S 1 0 c h:=by
-  refine ⟨here S.e*C h-here p,?_,?_⟩
-  ·apply (natDegree_sub_le _ _).trans
-   apply le_trans _ cc
-   apply max_le_max _ (here_deg p)
-   exact natDegree_mul_le.trans (by simpa using Nat.add_le_add (here_deg S.e) (natDegree_C h).le)
-  intro R _ _ σ x y nil hJ hU he
-  rw[f.ej,eval₂_add,eval₂_mul] at hJ
-  simp only[pow_one,pow_zero,one_mul,map_sub,map_mul,see_here,see_eval]
-  change S.e.eval₂ σ x*(h.eval₂ σ (x+y))=_
-  rw[f.high R σ x y]
-  linear_combination hJ
+end
+variable [CharP F 2]
+private theorem evalspan (q:F[X]) (M:Submodule F (AdjoinRoot q)) (t:F[X]) (k:ℕ)
+ (hk:t.natDegree<k) (hx:∀i:ℕ,i<k→(AdjoinRoot.root q)^i∈M):
+ AdjoinRoot.mk q t∈M:=by
+ rw[as_sum_range_C_mul_X_pow t,map_sum]
+ apply M.sum_mem
+ intro i hi
+ rw[map_mul,AdjoinRoot.mk_C,map_pow,AdjoinRoot.mk_X]
+ have lt:=Finset.mem_range.mp hi
+ simpa only[Algebra.smul_def,AdjoinRoot.algebraMap_eq] using M.smul_mem (t.coeff i) (hx i (by omega))
+theorem basis73 [CharP F 2] (η:BF64 →+* F)  {hs:List BF64}
+  (cert:Certificate 6 3 hs) (T:F[X]) (ht:T.natDegree≤15) (α:F):
+  let q: F[X]:=(Polynomial.X-C α)^(2^(6+3))
+  LinearIndependent F (xy (AdjoinRoot.root q) (AdjoinRoot.mk q (linear η hs+T)) (2^6) (2^3)):=by
+ intro q
+ have deg:q.natDegree=2^(6+3):=by unfold q;rw[natDegree_pow,natDegree_X_sub_C,mul_one]
+ have hq:q.degree≠0:=fun z=>by
+  have v:q.natDegree=0:=by rw[natDegree,z];rfl
+  rw[deg] at v
+  exact (by positivity:0<(2:ℕ)^(6+3)).ne' v
+ haveI:CharP (AdjoinRoot q) 2:=charP_of_injective_ringHom (AdjoinRoot.coe_injective hq) 2
+ have xp:(AdjoinRoot.root q)^(2^(6+3))=algebraMap F (AdjoinRoot q) (α^(2^(6+3))):=by
+  have u:=AdjoinRoot.mk_self (f:=q)
+  change AdjoinRoot.mk q ((Polynomial.X-C α)^(2^(6+3)))=0 at u
+  rw[map_pow,map_sub,AdjoinRoot.mk_X,AdjoinRoot.mk_C,sub_pow_char_pow,sub_eq_zero] at u
+  rw[map_pow];exact u
+ have eq:AdjoinRoot.mk q (linear η hs)=leval ((algebraMap F (AdjoinRoot q)).comp η) hs (AdjoinRoot.root q):=by
+  rw[←AdjoinRoot.aeval_eq,aeval_def,linear_eval]
+ have s:=narrow η cert _ _ xp
+ rw[←eq] at s
+ let x:=AdjoinRoot.root q
+ let y:=AdjoinRoot.mk q (linear η hs)
+ let u:=AdjoinRoot.mk q T
+ have pow (M:Submodule F (AdjoinRoot q)) (hx:∀i:ℕ,i<64→x^i∈M)
+   (hy:∀i:ℕ,i<5→(y+u)^i∈M):
+   ∀i:ℕ,i<5→ (i=3 → False) → y^i∈M:=by
+  have ps (r:ℕ) (hr:2^r≤4):y^(2^r)∈M:=by
+   have a:=hy (2^r) (by omega)
+   rw[add_pow_char_pow _ _ 2] at a
+   have b:u^(2^r)∈M:=by
+    unfold u;rw[←map_pow]
+    apply evalspan q M _ 64 _ hx
+    rw[natDegree_pow]
+    exact lt_of_le_of_lt (Nat.mul_le_mul hr ht) (by decide)
+   simpa using M.sub_mem a b
+  intro i hi ne
+  have ni:i≠3:=ne
+  have d:i=0 ∨ i=1 ∨ i=2 ∨ i=4:=by omega
+  rcases d with rfl|rfl|rfl|rfl
+  ·simpa using hy 0 (by decide)
+  ·exact ps 0 (by decide)
+  ·exact ps 1 (by decide)
+  ·exact ps 2 (by decide)
+ rw[map_add]
+ apply rectangular73
+ ·intro M hx hy
+  apply s.1 M hx
+  exact pow M hx hy
+ ·intro M hx hy
+  change (y+u)^(2^3)∈M
+  rw[add_pow_char_pow _ _ 2]
+  have xx:∀i:ℕ,i<64→x^i∈M:=fun i hi=>hx i (by omega)
+  refine M.add_mem (s.2 M xx (pow M xx hy)) ?_
+  unfold u;rw[←map_pow]
+  apply evalspan q M _ 121 _ hx
+  rw[natDegree_pow]
+  exact lt_of_le_of_lt (Nat.mul_le_mul_left _ ht) (by decide)
+ ·intro M gen u _
+  obtain ⟨p,rfl⟩:=AdjoinRoot.mk_surjective u
+  rw[as_sum_range_C_mul_X_pow p,map_sum]
+  apply M.sum_mem
+  intro i _
+  rw[map_mul,AdjoinRoot.mk_C,map_pow,AdjoinRoot.mk_X]
+  simpa only [Algebra.smul_def,AdjoinRoot.algebraMap_eq] using M.smul_mem (p.coeff i) (gen i)
+ ·have qn:q≠0:=by intro z;rw[z,natDegree_zero] at deg;exact (by positivity:0<(2:ℕ)^(6+3)).ne deg
+  rw[(AdjoinRoot.powerBasis qn).finrank,AdjoinRoot.powerBasis_dim,deg,pow_add];decide
+theorem independent73 [CharP F 2] (η:BF64 →+* F)  {a b:ℕ} (ha:a=6) (hb:b=3) {hs:List BF64}
+  (cert:Certificate 6 3 hs) (T:F[X]) (ht:T.natDegree≤15) {e:F[X]} (ep:0<e.natDegree)
+  (c:Fin (2^a) × Fin (2^b) → F)
+  (dv:e^(2^(a+b)) ∣ ∑ i,C (c i)*xy Polynomial.X (linear η hs+T) (2^a) (2^b) i) :
+  ∀i,c i=0:=by
+ let L:=AlgebraicClosure F
+ let σ:=algebraMap F L
+ have dp:(e.map σ).degree≠0:=by
+  intro z
+  have h:(e.map σ).natDegree=0:=by rw[natDegree,z];rfl
+  rw[natDegree_map] at h
+  omega
+ obtain ⟨α,ar⟩:=IsAlgClosed.exists_root (e.map σ) dp
+ let q: L[X]:=(Polynomial.X-C α)^(2^(a+b))
+ let φ: F[X]→+*L[X]:=mapRingHom σ
+ let ψ: L[X]→+*AdjoinRoot q:=AdjoinRoot.mk q
+ have d':q∣φ (∑ i,C (c i)*xy Polynomial.X (linear η hs+T) (2^a) (2^b) i):=by
+  refine dvd_trans ?_ (map_dvd φ dv)
+  rw[map_pow]
+  exact pow_dvd_pow_of_dvd (dvd_iff_isRoot.mpr ar) _
+ have z:=AdjoinRoot.mk_eq_zero.mpr d'
+ have hh:φ (linear η hs)=linear (σ.comp η) hs:=by
+  unfold linear
+  rw[leval_map]
+  have cm:φ.comp (C.comp η)=C.comp (σ.comp η):=by
+   ext t
+   simp[φ]
+  rw[cm]
+  simp[φ]
+ have eq:∑ i,σ (c i) • xy (AdjoinRoot.root q) (ψ (linear (σ.comp η) hs+T.map σ)) (2^a) (2^b) i=0:=by
+  rw[map_sum,map_sum] at z
+  refine Eq.trans (Finset.sum_congr rfl ?_) z
+  intro i _
+  unfold xy
+  simp only[Algebra.smul_def,map_mul,map_pow,map_add,hh]
+  simp[φ,ψ,AdjoinRoot.algebraMap_eq]
+ subst a b
+ intro i
+ exact σ.injective ((Fintype.linearIndependent_iff.mp (basis73 (σ.comp η) cert (T.map σ) (by rw[natDegree_map];exact ht) α)
+  (fun i=>σ (c i)) eq i).trans (map_zero σ).symm)
+variable {S:Source F} {D:ℕ} {l p:F[X]}
+theorem offsetCut (η:BF64 →+* F) {a b:ℕ} {hs:List BF64}
+  (ha:a=6) (hb:b=3) (cert:Certificate 6 3 hs) (T:F[X]) (ht:T.natDegree≤15)
+  (f:Frame S (2^(a+b)) D (linear η hs) l p)
+  (hd:(linear η hs+T).natDegree=D) (ep:0<S.e.natDegree) (m k c n r M:ℕ)
+  (em:2^b=m+1) (ek:2^a=k+1) (e0:Packed S 1 0 c 1) (e1:Packed S 1 0 c (linear η hs+T))
+  (pos:0<r) (low:r≤2^(a+b)) (high:k+m*D+n*S.U.natDegree<(M+1)*r)
+  (count:(m*c+k+1)*r<(n+1)*((k+1)*(m+1))):Cut S M:=by
+ let h:=linear η hs+T
  obtain ⟨_,_,pu,pv⟩:=f.pack (le_refl _)
  have dv:(S.e^S.ℓ).natDegree≤S.U.natDegree:=by rw[natDegree_pow,f.len,f.top];omega
+ let I:=Fin (2^a) × Fin (2^b)
  let v:=S.e^S.ℓ
- let I:=Fin (l₀+1) ⊕ Fin (k+1)
- let H:I→K[X]:=Sum.elim (fun i=> 1 * Polynomial.X^i.val) (fun i=>h*Polynomial.X^i.val)
- let R (z:Fin (n+1) × I):=H z.2*v^z.1.val*S.U^(n-z.1.val)
- have hpack (i:I):Packed S 1 0 (c+k) (H i):=by
-  rcases i with i|i
-  ·exact (e0.shift i.val).raise (by omega)
-  ·exact (e1.shift i.val).raise (by omega)
- have pk (z:Fin (n+1) × I):Packed S 1 (n*S.ℓ) (c+k) (R z):=by
-  have p1:=hpack z.2
-  have u:= (p1.mul (pv.pow z.1.val)).mul (pu.pow (n-z.1.val))
+ let R (z:Fin (n+1) × I):=xy Polynomial.X h (2^a) (2^b) z.2*S.U^z.1.val*v^(n-z.1.val)
+ have pk (z:Fin (n+1) × I):Packed S m (n*S.ℓ) (m*c+k) (R z):=by
+  have d1:z.2.1.val≤k:=by have:=z.2.1.isLt;omega
+  have d2:z.2.2.val≤m:=by have:=z.2.2.isLt;omega
+  have p1:Packed S m 0 (m*c) (h^z.2.2.val):=by
+   have u:=(e0.pow (m-z.2.2.val)).mul (e1.pow z.2.2.val)
+   rw[one_pow,one_mul,mul_one,mul_one,mul_zero,mul_zero,zero_add,
+    ←add_mul,Nat.sub_add_cancel d2] at u
+   exact u
+  have p2:Packed S m 0 (m*c+k) (xy Polynomial.X h (2^a) (2^b) z.2):=by
+   rw[xy,mul_comm (Polynomial.X^z.2.1.val)]
+   exact (p1.shift z.2.1.val).raise (Nat.add_le_add_left d1 _)
+  have u:=(p2.mul (pu.pow z.1.val)).mul (pv.pow (n-z.1.val))
   simp only[mul_zero,add_zero,zero_add] at u
   rw[←add_mul,Nat.add_sub_of_le (show z.1.val≤n by omega)] at u
   exact u
- have top (z:Fin (n+1) × I):(R z).natDegree≤D+k+n*S.U.natDegree:=by
-  have dH (i:I):(H i).natDegree≤D+k:=by
-   rcases i with i|i
-   ·simp only[H,Sum.elim_inl,one_mul,natDegree_X_pow]
-    omega
-   ·apply natDegree_mul_le.trans
-    rw[natDegree_X_pow,hd]
-    omega
-  have d1:=dH z.2
+ have top (z:Fin (n+1) × I):(R z).natDegree≤k+m*D+n*S.U.natDegree:=by
+  have d1:z.2.1.val≤k:=by have:=z.2.1.isLt;omega
+  have d2:z.2.2.val≤m:=by have:=z.2.2.isLt;omega
   apply natDegree_mul_le.trans
   apply (Nat.add_le_add natDegree_mul_le le_rfl).trans
-  rw[add_assoc,natDegree_pow,show (S.U^(n-z.1.val)).natDegree=(n-z.1.val)*S.U.natDegree by rw[natDegree_pow]]
-  refine Nat.add_le_add d1 ((Nat.add_le_add (Nat.mul_le_mul_left _ dv) le_rfl).trans ?_)
-  rw[←add_mul,Nat.add_sub_of_le (show z.1.val≤n by omega)]
- have inj (u:Fin (n+1) × I→K) (ne:u≠0) :(∑ z,C (u z)*R z)≠0:=by
-  let W (j:Fin (n+1)):=∑i:I,C (u (j,i))*H i
-  have red (j:Fin (n+1)) (div:S.U∣W j):∀i,u (j,i)=0:=by
-   let A₀:=row (fun z:Fin (l₀+1)=>u (j,Sum.inl z))
-   let B₀:=row (fun z:Fin (k+1)=>u (j,Sum.inr z))
-   have eq:W j=A₀+h*B₀:=by
-    change (∑i:Fin (l₀+1) ⊕ Fin (k+1),C (u (j,i))*H i)=_
-    rw[Fintype.sum_sum_type]
-    simp only[H,Sum.elim_inl,Sum.elim_inr,one_mul,A₀,B₀,row,Finset.mul_sum]
-    apply congrArg (_ + ·)
-    apply Finset.sum_congr rfl
-    intro i _
-    ring
-   rw[eq] at div
-   obtain ⟨a,b⟩:=separate70 f cap drop cc cheap no (row_deg _) (row_deg _) div
-   rintro (z|z)
-   ·exact row_zero _ a z
-   exact row_zero _ b z
-  have pass (j) (d:S.U∣W j):W j=0:=by
+  rw[add_assoc]
+  refine Nat.add_le_add ?_ ?_
+  ·apply natDegree_mul_le.trans
+   rw[natDegree_X_pow,natDegree_pow,show h.natDegree=D from hd]
+   exact Nat.add_le_add d1 (Nat.mul_le_mul_right D d2)
+  ·rw[natDegree_pow,natDegree_pow]
+   apply le_trans (Nat.add_le_add le_rfl (Nat.mul_le_mul_left _ dv))
+   rw[←add_mul,Nat.add_sub_of_le (show z.1.val≤n by omega)]
+ have inj (w:Fin (n+1) × I→F) (ne:w≠0) :(∑ z,C (w z)*R z)≠0:=by
+  let W (j:Fin (n+1)):=∑i:I,C (w (j,i))*xy Polynomial.X h (2^a) (2^b) i
+  have red (j:Fin (n+1)) (e:v∣W j):∀i,w (j,i)=0:=by
+   unfold v at e
+   rw[f.len] at e
+   exact independent73 η ha hb cert T ht ep (fun i=>w (j,i)) e
+  have pass (j) (d:v∣W j):W j=0:=by
    unfold W
    simp only[red j d,map_zero,zero_mul,Finset.sum_const_zero]
   intro zero
-  have u0:(∑j:Fin (n+1),W j*v^j.val*S.U^(n-j.val))=0:=by
+  have u:(∑j:Fin (n+1),W j*S.U^j.val*v^(n-j.val))=0:=by
    rw[←zero,Fintype.sum_prod_type]
    apply Finset.sum_congr rfl
    intro j _
@@ -166,15 +273,11 @@ theorem Frame.layer70 (f:Frame S P D h l p)
    apply Finset.sum_congr rfl
    intro i _
    simp only[R,mul_assoc]
-  have z:=Pole53.layers f.un f.redU n W pass u0
+  have z:=layers (pow_ne_zero S.ℓ f.en) f.redU.symm n W pass u
   apply ne
   funext ⟨j,i⟩
   exact red j (by rw[z];exact dvd_zero _) i
- have nc:(c+k+1)*r<Fintype.card (Fin (n+1) × I):=by
-  simpa only[I,Fintype.card_prod,Fintype.card_fin,Fintype.card_sum] using count
- obtain ⟨g,gn,dg,hg⟩:=interpolateWith S R 1 (n*S.ℓ) (c+k) r _ pk top inj (by rwa[f.len]) nc
- exact no (f.witness ⟨r,pos,g,gn,dg.trans_lt high,hg⟩)
-
-end
-end ProximityPrize.SubmissionBinaryLower.B6444Jet
-end UnitJointLayer70
+ have nc:(m*c+k+1)*r<Fintype.card (Fin (n+1) × I):=by
+  simpa only [I,Fintype.card_prod,Fintype.card_fin,ek,em] using count
+ obtain ⟨g,gn,dg,w⟩:=interpolateWith S R m (n*S.ℓ) (m*c+k) r _ pk top inj (by rwa [f.len]) nc
+ exact ⟨r,pos,g,gn,dg.trans_lt high,w⟩

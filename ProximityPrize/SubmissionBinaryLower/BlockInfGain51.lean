@@ -1,8 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.BlockInfClear51
 import ProximityPrize.SubmissionBinaryLower.FourthRoofLift49
-
 set_option linter.all false
-
+set_option Elab.async false
 section
 namespace ProximityPrize.SubmissionBinaryLower.Pole48
 open Infinity51
@@ -506,7 +505,7 @@ def margin51 (q:ℕ) (W WF:ℤ) (H n₀ n₁ n₃ nᵣ nₑ M dt o d e β:ℕ):�
  gate2ExactMargin q (W+11000*e) WF H n₀ n₁ n₃ nᵣ nₑ M dt o d
     + 2*taper51 q H M dt β-tester51 q H e β
 def Pressure51 (t n₀ n₁ n₃ L M dt B o d e β:ℕ):Prop:=
- 31487658000000+120384304*n₃+6000000000*o+555046128*d <
+ 31547371000000+120384304*n₃+6000000000*o+555046128*d <
  100000000*t+138298658*n₀+129266102*n₁+511436326*L+218679125*M+148440476*dt+81673*B+
   (if β=0 then 176824320*e+12127759*dt+32367513*M else 159122765*e)
 theorem interpolate51 (q:ℕ) (W WF:ℤ) (H n₀ n₁ n₃ nᵣ nₑ M dt o d e β:ℕ)
@@ -625,9 +624,5 @@ theorem positive51 (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (U:Finset I) (L dt B o 
  have F:(f.WF:ℤ)=((f.WF-5242874:ℕ):ℤ)+5242874:=by omega
  rw[F]
  apply interpolate51 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ (by omega) lower height
- ·rcases hq with rfl|rfl
-  ·exact ep51_1_5 _ _ _ _ _ _ _ _ _ _ _ _ _ _ part bl pass
-  ·exact ep51_2_5 _ _ _ _ _ _ _ _ _ _ _ _ _ _ part bl pass
- ·rcases hq with rfl|rfl
-  ·exact ep51_1_42 _ _ _ _ _ _ _ _ _ _ _ _ _ _ part bl pass
-  ·exact ep51_2_42 _ _ _ _ _ _ _ _ _ _ _ _ _ _ part bl pass
+ ·rcases hq with rfl|rfl;exact ep51_1_5 _ _ _ _ _ _ _ _ _ _ _ _ _ _ part bl pass;exact ep51_2_5 _ _ _ _ _ _ _ _ _ _ _ _ _ _ part bl pass
+ ·rcases hq with rfl|rfl;exact ep51_1_42 _ _ _ _ _ _ _ _ _ _ _ _ _ _ part bl pass;exact ep51_2_42 _ _ _ _ _ _ _ _ _ _ _ _ _ _ part bl pass

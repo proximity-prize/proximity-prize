@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionNormalized6432
-
 set_option linter.all false
-
+set_option Elab.async false
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 section

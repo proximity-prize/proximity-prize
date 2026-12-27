@@ -1,197 +1,155 @@
-import ProximityPrize.SubmissionBinaryLower.CompanionNqPayEven72
-import ProximityPrize.SubmissionBinaryLower.CompanionNrFlatSec72
-import ProximityPrize.SubmissionBinaryLower.CompanionNrFlatEven72
-import ProximityPrize.SubmissionBinaryLower.CompanionNqFlatSec72
-import ProximityPrize.SubmissionBinaryLower.CompanionNqFlatEven72
-import ProximityPrize.SubmissionBinaryLower.CompanionPbTriple72
-import ProximityPrize.SubmissionBinaryLower.CompanionPb72
-import ProximityPrize.SubmissionBinaryLower.CompanionQaFlat72
-import ProximityPrize.SubmissionBinaryLower.CompanionLg72
-import ProximityPrize.SubmissionBinaryLower.CompanionFourU72
-import ProximityPrize.SubmissionBinaryLower.CompanionHaX72
-import ProximityPrize.SubmissionBinaryLower.CompanionHaXBase72
-import ProximityPrize.SubmissionBinaryLower.CompanionNs72
-import ProximityPrize.SubmissionBinaryLower.CompanionNrRoot72
-import ProximityPrize.SubmissionBinaryLower.CompanionNrFourthRoot72
-import ProximityPrize.SubmissionBinaryLower.CompanionNqFourthRoot72
-import ProximityPrize.SubmissionBinaryLower.CompanionNqEighthRoot72
-import ProximityPrize.SubmissionBinaryLower.CompanionCharge70
-import ProximityPrize.SubmissionBinaryLower.CompanionFourM71
-import ProximityPrize.SubmissionBinaryLower.CompanionFourU71
-import ProximityPrize.SubmissionBinaryLower.CompanionHaU71
-import ProximityPrize.SubmissionBinaryLower.CompanionHaX71
-import ProximityPrize.SubmissionBinaryLower.CompanionHaXAlt71
-import ProximityPrize.SubmissionBinaryLower.CompanionPb71
-import ProximityPrize.SubmissionBinaryLower.CompanionQa71
-import ProximityPrize.SubmissionBinaryLower.CompanionQb71
-import ProximityPrize.SubmissionBinaryLower.CompanionNqEighthFlat71
-import ProximityPrize.SubmissionBinaryLower.CompanionNqCross71
-import ProximityPrize.SubmissionBinaryLower.CompanionNrEighthFlat71
-import ProximityPrize.SubmissionBinaryLower.CompanionNrEighthRoot71
-import ProximityPrize.SubmissionBinaryLower.CompanionNrFourthRoot71
-import ProximityPrize.SubmissionBinaryLower.CompanionNs71
-set_option Elab.async false
+import ProximityPrize.SubmissionBinaryLower.TMoveShape69
+import ProximityPrize.SubmissionBinaryLower.EdgePrice70
+import ProximityPrize.SubmissionBinaryLower.StableP3263
+import ProximityPrize.SubmissionBinaryLower.CompatibleRows67
+import ProximityPrize.SubmissionBinaryLower.AffineZero68
+import ProximityPrize.SubmissionBinaryLower.Extra53
+open ProximityPrize.SubmissionBinaryLower.JCells73
 set_option linter.all false
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60
-open scoped Classical BigOperators
-open Companion32
-set_option maxHeartbeats 2400000
-set_option maxRecDepth 6400
-variable {o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w fee exc:ℤ}
-def grade71 (c:Tag) (flag flat pure fine even alt:Bool) (k l s a d o z i b yy P R H T v w fee Pay exc sec:ℤ):ℤ:=match c with
- | .four => if flag then 9*k-3*l-1*s+2*d+1*o+1*z+39*i-17*b-3*R+18*H+3*v+17*fee else 6*k-3*s+3*a+6*d-2*o+1*z+19*i-2*b+2*H+3*v
- | .ha => if flag then 9*k-6*l-2*s+7*a+25*d-14*o-2*z+36*i-9*b+27*yy+16*H+3*v+4*fee else (if alt then 37*(9*k-3*l-9*s+4*a+6*d-3*z+38*i-8*b+8*yy-3*R+9*H+4*v+6*w)+1*(10*k-11*l+3*s+15*a+32*d-17*o-21*z+48*i-4*b+39*yy-1*R+2*H+12*v+2*w) else 8*(59*k-42*l-15*s+20*a+34*d-17*o-5*z+244*i-42*b+52*yy+26*v)+45*(5*k-2*l-6*s+4*a+7*d-4*z+21*i-1*b+14*yy+6*H+7*v))
- | .pb => if alt then 5*k+4*s+3*a-12*d+13*o+2*z+22*i-6*b+1*yy+5*H-13*T+14*v else 28*k+14*a-70*d+56*o-42*z+142*i-2*b+14*yy+35*H-56*T+56*v
- | .qa => if alt then (if flat then 8*k-7*l+2*s-2*a+3*d-3*z+32*i-7*b+11*yy-6*R+14*H+1*T+5*v+7*w else 8*k-4*l-3*s+5*d-1*o+45*i-18*b+4*yy-3*R+9*H+1*T+2*v+3*w) else 8*k-4*l-3*s+5*d-1*o+45*i-18*b+4*yy-3*R+9*H+1*T+2*v+3*w
- | .qb => 3*k-1*l-4*s+2*d+3*o-2*z+23*i-15*b+8*yy-2*R+2*H+4*v
- | .ns => if alt then (4*k-6*l-3*s-4*a+12*d+2*o+35*i-8*b+16*P) else 23*k-18*l-9*s-3*a+31*d-4*o+3*z+127*i-37*b+23*P+1*R+1*H
- | .lg => 2*k-2*l-1*s+3*a-4*d+3*o-1*z+11*i-4*b+2*yy-3*H+2*v
- | .nr => if alt then (if flat then (if pure then (if fine then (if even then 70*k-13*l-76*s+19*a+38*d-11*o-19*z+242*i-31*b+4*yy+12*P+2*v else 1*k-1*l+1*a+5*d-1*z+10*i-3*b+4*yy+1*P-1*R+3*H+2*T+2*v+6*sec) else 0) else 16*k-2*l-17*s+6*a+10*d+1*o-6*z+60*i-9*b+6*yy+7*P-1*R+16*H+6*T+3*v+3*Pay) else 6*k-1*s+5*a+3*d+1*o-4*z+32*i-10*b+2*yy+4*P-1*R+8*H+10*T+1*v+5*Pay) else if flat then (if pure then (if fine then 67*k-11*l-77*s+18*a+38*d-8*o-18*z+234*i-54*b+10*yy+12*P-1*R+58*H+5*v else 17*k-4*l-13*s+4*a+8*d+1*o-4*z+80*i-25*b+6*yy+4*P-2*R+32*H+6*T+3*v+3*Pay) else 3*k-5*s+3*a+2*d+2*o-3*z+12*i-2*b+6*yy+3*P-1*R+2*H+2*T+3*v+1*Pay) else 0
- | .nq => if alt then (if flat then (if pure then (if fine then (if even then 34*k-10*l-36*s+12*a+12*d-12*z+115*i-12*b+12*P-9*R+10*w else 5*k-6*l-6*s+6*a+13*d-1*o-5*z+24*i-2*b+4*yy+7*P-4*R+11*H+5*w+23*sec) else (if even then 36*k-10*l-32*s+12*a+6*d+14*o-12*z+141*i+34*P-23*R+20*H+19*T+24*w+3*Pay else 15*k-8*l-11*s+1*a+13*d-1*o-1*z+66*i-21*b+11*P-6*R+38*H+2*T+7*w+1*Pay)) else 4*k-5*s+4*a+6*d-4*z+18*i+7*b+6*P+1*R+8*H+3*T+1*Pay) else 0) else if flat then (if pure then (if fine then 67*k-24*l-72*s+25*a+6*d+13*o-25*z+231*i-38*b+32*P-32*R+154*H+34*w else 13*k-5*l-10*s+1*a+8*d-1*o-1*z+48*i-7*b+5*P-2*R+28*H+1*T+4*w) else 0) else 0
- | _ => 0
-
-theorem charge71 {c:Tag} {flag active flat pure fine even alt:Bool} {Pay sec:ℤ} (r:Cell c o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w)
-    (p:Prior c k l s a d o i b yy P R H T v)
-    (det0:BonusSite64 c flag active (k+4*H) o l a g yy R T v w fee)
-    (local66:e=1→i=0→a=1→∀ j:ℤ,h=4*j→2*j<m→m≤1)
-    (common:c.zero=false→d+2*min g g₁≤P) (root:rootSite67 c flat R T Pay ∧ ((c=.nq∨c=.nr)→deepSite69 flat pure fine R T Pay))
-    (hard72:e=1→i=0→∀ j:ℤ,o=2*j→m≤a∨2*m≤h)
-    (exc0:0≤exc) (exc1:e=1→i=0→H=0→0<a→1≤exc)
-    (more:(g₁=0∨zd=0) ∧ (if even then (g₁-zd)%2=0 ∧ g₁%2=0 else g₁-(g₁-zd)%2≤sec ∧ g₁-g₁%2≤sec)):
-    0 ≤ grade71 c flag flat pure fine even alt k l s a d o (a%2) i b yy P R H T v w fee Pay exc sec := by
-  have pole0:e=1→i=0→a=1→h=0→m≤1:=by
-   intro en iz an hn
-   by_contra! hm
-   exact (not_le.mpr hm) (local66 en iz an 0 (by clear * - hn;omega) (by omega))
+set_option Elab.async false
+namespace ProximityPrize.SubmissionBinaryLower
+section
+set_option maxHeartbeats 40000000
+set_option maxRecDepth 8000
+private def Yi:FQ.R:=.le Qkx QoC
+private def Ya:FQ.R:=.lt (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 691912950 WN) (.mul 335061991 QI)) (.mul 36850294 QJ)) (.mul 87458330 QH)) (.mul 366304319 WD)) (.mul (-453746648) QF)) (.mul (-92595484) WO)) (.mul 22473128 QQ)) (.mul 13685542 Q8)) (.mul 24639075 Q4)) (.mul 419181 QS)) (.mul 13051906 QP)) (.mul 38833 QK)) (.mul 21252323 QT)) Qn
+private def Yb:FQ.R:=.lt (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 691912950 WN) (.mul 335061991 QI)) (.mul 36850294 QJ)) (.mul 87458330 QH)) (.mul 366304319 WD)) (.mul (-453746648) QF)) (.mul (-92595484) WO)) (.mul 22473128 QQ)) (.mul 327886613 QF)) (.mul 13685542 Q8)) (.mul 24639075 Q4)) (.mul (-179832063) QS)) (.mul 419181 QP)) (.mul 13051906 QK)) (.mul 38833 QT)) (.mul 21252323 Q0)) Qn
+private abbrev YC:List FQ.C:=[⟨[Zh,Vi],[1,1]⟩,⟨[Vi,Zh],[1,1]⟩]
+private theorem Yu:FQ.allOk 1 YC=true:=by decide +kernel
+private abbrev YD:List FQ.C:=[⟨[Vi,WP,Wkv],[1,2,1]⟩,⟨[W9,XEI,XF8],[2,1,1]⟩]
+private theorem YB:FQ.allOk 2 YD=true:=by decide +kernel
+private abbrev YI:List FQ.C:=[⟨[QoM,QoV],[1,1]⟩]
+private theorem Yz:FQ.allOk 3 YI=true:=by decide +kernel
+private abbrev YJ:List FQ.C:=[⟨[Qa,QsJ,Qtt,XFT,WPK],[4,4,4,1,4]⟩,⟨[W9,Qk,VP,Wz,QmE,QMX,QZW],[5,3,3,3,4,1,6]⟩,⟨[W9,Qk,Qlb,Qla,ZH,Vd],[2,1,1,1,-3,1]⟩]
+private theorem Yx:FQ.allOk 6 YJ=true:=by decide +kernel
+private abbrev YK:List FQ.C:=[⟨[Qa,Qk,VP,Wz,Qig,QpP,QpU,Yi,QpG],[1,51,43,2,2,1,4,1,1]⟩,⟨[Qa,Xn,Qj,Wz,QaN,QdO,Qec,QbG,QHI],[14,6,1,2,2,2,5,-1,1]⟩,⟨[Qa,Xn,Qj,Wz,QaN,QdO,Qec,QbG,QHJ],[14,6,1,2,2,2,5,-1,1]⟩]
+private theorem YA:FQ.allOk 8 YK=true:=by decide +kernel
 
 
-  cases c with
-  | nq =>
-    have site:=root.2 (Or.inl rfl)
-    cases alt
-    ·cases flat
-     ·exact le_refl (0:ℤ)
-     cases pure
-     ·exact le_refl (0:ℤ)
-     cases fine
-     ·exact r71NqCross r p exc exc0 exc1 (common rfl) pole0
-     ·exact r71NqEighthFlat r p exc exc0 exc1 (site.2 rfl rfl) (common rfl) local66 pole0
-    ·cases flat
-     ·exact le_refl (0:ℤ)
-     cases pure
-     ·exact r72NqFourthRoot r p exc exc0 exc1 Pay site.1.1 site.1.2 (common rfl) local66 pole0
-     cases fine
-     ·cases even
-      ·exact r72NqEighthRoot r p exc exc0 exc1 Pay site.1.2 (site.2 rfl rfl) (common rfl) local66 pole0
-      ·exact r72NqPayEven r p exc exc0 exc1 more.1 more.2 hard72 Pay site.1.2 (site.2 rfl rfl) (common rfl) local66 pole0
-     ·cases even
-      ·exact r72NqFlatSec r p exc exc0 exc1 sec more.1 more.2.2 (site.2 rfl rfl) (common rfl) local66 pole0
-      ·exact r72NqFlatEven r p exc exc0 exc1 more.1 more.2 (site.2 rfl rfl) (common rfl) local66 pole0
-  | nr =>
-    have site:=root.2 (Or.inr rfl)
-    cases alt
-    ·cases flat
-     ·exact le_refl (0:ℤ)
-     cases pure
-     ·exact r71NrFourthRoot r p Pay site.1.1 site.1.2 (common rfl) local66
-     cases fine
-     ·exact r71NrEighthRoot r p Pay site.1.2 (site.2 rfl rfl) (common rfl) local66
-     ·exact r71NrEighthFlat r p (site.2 rfl rfl) (common rfl) local66
-    ·cases flat
-     ·exact r72NrRoot r p Pay site.1 (common rfl) local66
-     cases pure
-     ·exact r72NrFourthRoot r p Pay site.1.1 site.1.2 (common rfl) local66
-     cases fine
-     ·exact le_refl (0:ℤ)
-     cases even
-     ·exact r72NrFlatSec r p sec more.1 more.2.2 (site.2 rfl rfl) (common rfl) local66
-     ·exact r72NrFlatEven r p more.1 more.2 (site.2 rfl rfl) (common rfl) local66
-  | ns =>
-    cases alt
-    ·exact r71ns r p (common rfl)
-    ·exact r72ns r p (common rfl)
-  | pb =>
-    cases alt
-    ·exact r72pbFlat r p
-    ·exact r72pb r p
-  | qa =>
-    cases alt
-    ·exact r71qa r p
-    cases flat
-    ·exact r71qa r p
-    ·exact r72QaFlat r p (root.1 rfl)
-  | qb => exact r71qb r p
-  | four =>
-    cases flag
-    ·exact r72fourU r p det0
-    ·exact r71fourM r p det0
-  | ha =>
-    cases flag
-    ·cases alt
-     ·simp only[grade71,Bool.false_eq_true,ite_false,ite_true];linarith only [r71haX r p det0, r72haXBase r p det0]
-     ·simp only[grade71,Bool.false_eq_true,ite_false,ite_true];linarith only [r71haXAlt r p det0, r72haX r p det0]
-    ·exact r71haU r p det0
-  | lg => exact r72lg r p
-  | _ => exact le_refl (0:ℤ)
+private abbrev YM:List FQ.C:=[⟨[Ya,Qc,Qj,Qw,Qb,Qd,Qg,Qe,Q6,Wm,Qz,Qu,Wr,Ql,Qv,QB],[1,22473128,515658580,16001,356850959,419181,Q3Y,Xtk,59334328,155008177,59350329,180053814,-87458330,13051906,38833,21252323]⟩,⟨[Ya,Qc,Qj,Qw,Qb,Qg,Qe,Q6,Wm,Qz,Qu,Wr,Ql,Qv,Wu,QbM],[1,22473128,515658580,16001,356850959,Q3Y,Xtk,59334328,155008177,59350329,180053814,-87458330,13051906,38833,419181,21252323]⟩,⟨[Ya,Qc,QG,Qh,Qj,Qb,Qd,Qg,We,Qm,WK,QC,WQ,QbX,Q7,Wv],[4,WjA,WiQ,ZZp,622203808,ZjT,Whi,ZL3,177507484,98556300,720215256,X38,1094835340,366304319,155332,Wju]⟩,⟨[Ya,Qc,QG,Wc,Qh,Qj,Qb,Qg,We,Qm,WK,QC,WQ,QbX,Wu,QbM],[4,WjA,WiQ,155332,ZZp,622203808,ZjT,ZL3,177507484,98556300,720215256,X38,1094835340,366304319,Whi,Wju]⟩,⟨[Ya,Qc,QG,Wc,Qh,Qj,Qb,Qf,Qd,Qg,Qm,QC,WQ,Qor,Qx,ZR5],[4,WjA,WiQ,155332,ZZp,1582490816,1187332084,240071752,Whi,ZL3,Zq9,X38,1334907092,Wju,WXt,XY4]⟩,⟨[Ya,Qc,QG,Wc,Qa,Qj,Qb,Qf,Qd,Qg,Qm,Qor,Qx,QcR,Wkn,XN],[4,WjA,WiQ,155332,ZZp,147529184,1427371834,32002,Whi,ZL3,Zq9,Wju,WXt,1814986592,172451621,720119250]⟩,⟨[Ya,Qc,QG,Wc,Qh,Qj,Qb,Qf,Qd,Qg,Qm,QC,Qh2,Qor,Qx,Qad],[4,WjA,WiQ,155332,ZZp,4252305000,519878538,907525298,Whi,ZL3,Zq9,X38,XY4,Wju,WXt,2002360638]⟩,⟨[Ya,Qc,QG,Wc,Qh,Qj,Qb,Qf,Qd,Qg,QC,WQ,Qor,QD,Qki,ZR5],[4,WjA,WiQ,155332,ZZp,1582490816,1187332084,240071752,Whi,ZL3,X38,1334907092,Wju,897722740,98556300,XY4]⟩,⟨[Ya,Qc,QG,Wc,Qa,Qj,Qb,Qf,Qd,Qg,Qor,QD,QcR,Qki,Wkn,XN],[4,WjA,WiQ,155332,ZZp,147529184,1427371834,32002,Whi,ZL3,Wju,897722740,1814986592,98556300,172451621,720119250]⟩,⟨[Ya,Qc,QG,Wc,Qh,Qj,Qb,Qf,Qd,Qg,QC,Qh2,Qor,QD,Qki,Qad],[4,WjA,WiQ,155332,ZZp,4252305000,519878538,907525298,Whi,ZL3,X38,XY4,Wju,897722740,98556300,2002360638]⟩,⟨[Ya,Qc,QG,Wc,Qh,Qa,Qj,Qb,Qd,Qg,We,WK,Qh2,Qor,QcR,WPh],[1,22473128,13051906,38833,180037813,155008177,36850294,356850959,419181,Q3Y,44376871,180053814,1896548,21252323,Q1m,Xtk]⟩]
+private theorem Yv:FQ.allOk 15 YM=true:=by decide +kernel
+private abbrev YN:List FQ.C:=[⟨[Ya,Qc,QG,Wc,Qo,Qj,Qp,Qb,Qd,Qg,Qm,Qu,Qck,QZ,WH,Qx,QcS],[2,QQY,QS9,77666,2463411517,17727556095,11459463551,Q90,838362,WVD,Q1m,3097195978,Q1m,-591146835,QTu,Wts,Q1m]⟩,⟨[Ya,Qc,QG,Wc,Qj,Qp,Qw,Qb,Qd,Wh,Qm,QC,QZ,WH,Qx,Vw,Qcy],[6,Wsv,Q5C,232998,3068262294,261536062,Zs5,Wnd,Q4B,2312021664,Wpp,2585624468,-1085545316,Q3U,Wi8,WVD,2722587924]⟩,⟨[Ya,Qc,QG,Wc,Qj,Qw,Qb,Qd,Qm,QC,Qu,QZ,WH,Qx,X0,QeG,Zo],[2,QQY,QS9,77666,1379964576,934203189,Q90,838362,Q1m,98156344,740909242,Zhr,QTu,Wts,220165453,Q3Y,577186326]⟩,⟨[Ya,Qc,QG,Wc,Qo,Qj,Qb,Qd,Wh,Zy,Qm,QC,WJ,QZ,WH,Qx,Qjm],[36,809032608,469868616,1397988,8138204352,8556047684,12846634524,15090516,2463373500,4010,4926759030,12156192120,21262250484,-3250510500,765083628,4039752330,246337751]⟩,⟨[Ya,Qc,QG,Wc,Qj,Qw,Qb,Qd,Wh,Q6,Qm,QC,Qu,QZ,WH,Qx,QnS],[2,QQY,QS9,77666,648125994,538519252,Q90,838362,410566260,8898418,Q1m,401631830,86396788,Zhr,QTu,Wts,Q3Y]⟩,⟨[Ya,Qc,QG,Wc,Qo,Qj,Qw,Qb,Qd,Qm,QC,Qu,QZ,WH,Qx,X0,QmZ],[2,QQY,QS9,77666,1222800362,2290391034,68423700,Q90,838362,Q1m,675342670,770673888,Zhr,QTu,Wts,ZFn,Q3Y]⟩,⟨[Ya,Qc,QG,Wc,Qo,Qj,Qw,Qb,Qd,Wh,Qm,QC,Qu,QZ,WH,Qx,QiS],[6,Wsv,Q5C,232998,2573557726,6050040582,Zs5,Wnd,Q4B,XYO,Wpp,2026028010,1901455404,-541753755,Q3U,Wi8,6842771]⟩,⟨[Ya,Qc,QG,Wc,Qo,Qj,Qw,Qb,Qd,Wh,Qm,QC,Qu,QZ,WH,Qx,Qj6],[12,269677536,156622872,465996,5694537132,13194924524,1642240980,4282211508,5030172,XYO,1642253010,4052056020,4350332488,-1083507510,255027876,1346584110,6842771]⟩,⟨[Ya,Qc,QG,Wc,Qj,Qw,Qb,Qd,Q6,Qm,Wm,Qu,QZ,WH,Qx,VJ,Zo],[2,QQY,QS9,77666,246494164,615881392,Q90,838362,743734368,269241620,8934430,86396788,Zhr,QTu,219963470,Q3Y,410566260]⟩,⟨[Ya,Qc,QG,Wc,Qo,Qj,Qb,Qd,Wh,Qm,QC,WJ,QZ,WH,Qx,VJ,Qjm],[8,179785024,104415248,310664,1808479831,1901329672,2854807672,3353448,547429700,1094835340,2701362660,4724928512,-722338340,170018584,897722740,401,54741767]⟩,⟨[Ya,Qc,QG,Wc,Qj,Qw,Qb,Qd,Wh,Qm,QC,Qu,QZ,WH,Qx,QnS,QhG],[60,1348387680,783114360,2329980,19888700720,16333545920,21411057540,25150860,12228003620,8211265050,12137939080,2769872000,-5417537550,1275139380,6732920550,406117051,4449209]⟩,⟨[Ya,Qc,QG,Wc,Qo,Qj,Qp,Qw,Qb,Qd,Qm,Qu,QZ,WH,Qx,VJ,QmZ],[2,QQY,QS9,77666,102677577,1879824774,538487250,410562250,Q90,838362,Q1m,633818468,Zhr,QTu,Wts,6842771,6842771]⟩,⟨[Ya,Qc,QG,Wc,Qo,Qj,Qp,Qw,Qb,Qd,Wh,Qm,Qu,QZ,WH,Qx,QiS],[6,Wsv,Q5C,232998,547529716,6050040582,2026028010,Zs5,Wnd,Q4B,XYO,Wpp,1901455404,-541753755,Q3U,Wi8,6842771]⟩,⟨[Ya,Qc,QG,Wc,Qo,Qj,Qp,Qw,Qb,Qd,Wh,Qm,Qu,QZ,WH,Qx,Qj6],[12,269677536,156622872,465996,1642481112,13194924524,4052056020,1642240980,4282211508,5030172,XYO,1642253010,4350332488,-1083507510,255027876,1346584110,6842771]⟩,⟨[Ya,Qc,QG,Wc,Qj,Qp,Qw,Qb,Qd,Qm,QC,Qu,QZ,WH,Qx,X0,QeF],[2,QQY,QS9,77666,2290391034,606950972,68423700,Q90,838362,Q1m,68391698,770673888,Zhr,QTu,Wts,ZFn,Q3Y]⟩,⟨[Ya,Qc,QG,Wc,Qj,Qw,Qb,Qd,Q6,Qm,Qu,QZ,WH,Qx,ZW,Qdp,Zo],[16,359570048,208830496,621328,5453040852,9584602631,5709615344,6706896,1220848009,2189670680,2988074184,-1444676680,340037168,1795445480,53848725,55635611,4864254110]⟩,⟨[Ya,Qc,QG,Wc,Qo,Qj,Qb,Qd,Wh,Qm,QC,WJ,QZ,WH,Qx,ZW,Qjm],[4,WjA,WiQ,155332,904230893,950668846,ZjT,Whi,273738910,Zq9,1350681330,2362432176,-361169170,Wju,WXt,401,27370683]⟩,⟨[Ya,Qc,QG,Wc,Qj,Qw,Qb,Qd,Q6,Qm,Qu,QZ,WH,Qx,ZW,QdS,Zo],[16,359570048,208830496,621328,2114904192,7359178191,5709615344,6706896,4558984669,2189670680,762649744,-1444676680,340037168,1795445480,53848725,55635611,4864254110]⟩,⟨[Ya,Qc,QG,Wc,Qo,Qj,Qp,Qw,Qb,Qd,Qm,Qu,QZ,WH,Qx,ZW,Qci],[22,494408816,287141932,854326,3763920182,23962602594,7018203110,3010775130,7850721098,9221982,3010797185,8066846508,-1986430435,467551106,2468737535,41056626,109484336]⟩,⟨[Ya,Qc,QG,Wc,Qj,Qw,Qb,Qd,Q6,Qm,Qu,QZ,WH,Qx,ZW,Qda,Zo],[100,2247312800,1305190600,3883300,10992726760,45368963070,35685095900,41918100,28841376750,13685441750,3653848680,-9029229250,2125232300,11221534250,350463434,55635611,30262499160]⟩,⟨[Ya,Qc,QG,Wc,Qj,Qw,Qb,Qd,Q6,Qm,Qu,QZ,WH,Qx,ZW,QdE,Zo],[208,4674410624,2714796448,8077264,27493754496,95391138428,74224999472,87189648,58432266532,28465718840,9914446672,-18780796840,4420483184,23340791240,755669036,55635611,62678947320]⟩,⟨[Ya,Qc,QG,Wc,Qa,Qj,Qw,Qb,Qd,Wh,Qm,Qz,QZ,WH,Qx,V6,Qdp],[2,QQY,QS9,77666,505897478,246422140,958019942,Q90,838362,136855420,50492639,223216196,Zhr,QTu,1214489,1181240148,Q3Y]⟩,⟨[Ya,Qc,QG,Wc,Qj,Qw,Qb,Qd,Wh,Q6,Qm,QC,QZ,WH,Qx,V6,QdS],[2,QQY,QS9,77666,115224790,452122464,Q90,838362,136855420,455402834,Q1m,41524202,Zhr,QTu,Wts,633818468,Q3Y]⟩,⟨[Ya,Qc,QG,Wc,Qj,Qw,QR,Qb,Qd,Q6,Qm,Wm,QZ,WH,Qx,V6,Qci],[2,QQY,QS9,77666,73700588,410598262,410566260,Q90,838362,127884978,226043226,95331218,Zhr,QTu,176765076,1181240148,Q3Y]⟩,⟨[Ya,Qc,QG,Wc,Qj,Qw,Qb,Qd,Wh,Q6,Qm,QC,QZ,WH,Qx,V6,Qda],[6,Wsv,Q5C,232998,345674370,1493222812,Wnd,Q4B,XYO,1229353082,Wpp,124572606,-541753755,Q3U,Wi8,1901455404,6842771]⟩,⟨[Ya,Qc,QG,Wc,Qj,Qw,Qb,Qd,Wh,Q6,Qm,Wm,QZ,WH,Qx,V6,QdE],[12,269677536,156622872,465996,442203528,3284722092,4282211508,5030172,XYO,2409574908,1493114776,298276468,-1083507510,255027876,1197445876,4350332488,6842771]⟩,⟨[Ya,Qc,QG,Wc,Qw,Qb,Qd,Q6,Qm,Qu,WJ,QZ,WH,Qx,XR,Qdp,Zo],[4,WjA,WiQ,155332,1826705395,ZjT,Whi,1233648765,Zq9,20514502,547008294,-361169170,Wju,WXt,17949575,9421509,1350685340]⟩,⟨[Ya,Qc,QG,Wc,Qo,Qj,Qb,Qd,Wh,Qm,QC,WJ,QZ,WH,Qx,XR,Qjm],[4,WjA,WiQ,155332,904234903,950672856,ZjT,Whi,273734900,Zq9,1350685340,2362440196,-361169170,Wju,WXt,401,27370683]⟩]
+private theorem Yr:FQ.allOk 16 YN=true:=by decide +kernel
+private abbrev YO:List FQ.C:=[⟨[Ya,Qc,QG,Wc,Qj,Qw,Qb,Qd,Q6,Qm,Qu,QZ,WH,Qx,XR,QdS,Zo],[4,WjA,WiQ,155332,528726048,1996853329,ZjT,Whi,1251931011,Zq9,190662436,-361169170,Wju,WXt,17949575,9421509,1350685340]⟩,⟨[Ya,Qc,QG,Wc,Qo,Qj,Qp,Qw,Qb,Qd,Wh,Qm,Qu,QZ,WH,Qx,QhG],[2,QQY,QS9,77666,136891432,2016680194,675342670,273706830,Q90,838362,136855420,Q1m,633818468,Zhr,QTu,Wts,Q3Y]⟩,⟨[Ya,Qc,QG,Wc,Qo,Qj,Qp,Qw,Qb,Qd,Qm,Qu,QZ,WH,Qx,XR,Qci],[10,224731280,130519060,388330,1813514375,11451955170,3376713350,1368534150,3568509590,4191810,1368544175,3853369440,-902922925,212523230,XPV,20528313,47899397]⟩,⟨[Ya,Qc,QG,Wc,Qj,Qw,Qb,Qd,Q6,Qm,Qu,QZ,WH,Qx,XR,Qda,Zo],[76,1707957728,991944856,2951308,8915213832,37704675526,27120672884,31857756,24022226934,10400935730,3057295744,-6862214230,1615176548,8528366030,350463434,28264527,25663021460]⟩,⟨[Ya,Qc,QG,Wc,Qj,Qw,Qb,Qd,Q6,Qm,Qu,QZ,WH,Qx,XR,QdE,Zo],[160,3595700480,2088304960,6213280,21149041920,80062563340,57096153440,67068960,49888810260,21896706800,7626497440,-14446766800,3400371680,17954454800,755669036,28264527,54027413600]⟩,⟨[Ya,Qc,QG,Wc,Qo,Qj,Qp,Qw,Qb,Qd,Zy,QV,Qz,Qu,QZ,WH,VQ],[4,WjA,WiQ,155332,1092383341,6778911765,970069191,287366875,ZjT,Whi,30103093,153298468,194274593,2559796872,-394055266,Wju,Xtk]⟩,⟨[Ya,Qc,QG,Wc,Qo,Qj,Qp,Qw,QR,Qb,Zy,QaR,Qz,Qu,QZ,Wu,QbM],[8,179785024,104415248,310664,550340711,12659820802,4174081182,213394646,84845261,2854807672,84845261,8213025,1144113490,2951355144,-426737432,3353448,170018584]⟩,⟨[Ya,Qc,QG,Wc,Qj,Qp,Qw,Qb,Qd,Wh,Qm,QC,QeP,W1,Qx,Vw,Qcy],[6,Wsv,Q5C,232998,3068262294,261536062,Zs5,Wnd,Q4B,2312021664,Wpp,2585624468,1085545316,Q3U,Wi8,WVD,2722587924]⟩,⟨[Ya,Qc,QG,Wc,Qo,Qj,Qb,Qd,Wh,Qm,QC,Qu,QeP,W1,Qx,Vw,QeG],[12,269677536,156622872,465996,6105101387,17026876284,4282211508,5030172,821108460,1642253010,4052080080,7087416828,1083503500,255027876,1346584110,802,82112049]⟩,⟨[Ya,Qc,QG,Wc,Qj,Qw,Qb,Qd,Wh,Q6,Qm,QC,Qu,QeP,W1,Qx,VJ],[2,QQY,QS9,77666,648125994,196380702,Q90,838362,410566260,351036968,Q1m,401631830,86396788,180584585,QTu,Wts,Q3Y]⟩,⟨[Ya,Qc,QG,Wc,Qj,Qp,Qw,Qb,Qd,Qm,QC,Qu,QeP,W1,Qx,X0,QeF],[2,QQY,QS9,77666,2290391034,606950972,68423700,Q90,838362,Q1m,68391698,770673888,180584585,QTu,Wts,ZFn,Q3Y]⟩,⟨[Ya,Qc,QG,Wc,Qj,Qw,Qb,Qd,Wh,Q6,Qm,QC,QeP,W1,Qx,Vw,ZW],[50,1123656400,652595300,1941650,18762382640,2593805335,17842547950,20959050,16998023930,4248865415,6842720875,16919867940,4130427215,1062616150,5610767125,76837482,226882327]⟩,⟨[Ya,Qc,QG,Wc,Qj,Qw,Qb,Qd,Wh,Q6,Qm,QC,QeP,W1,Qx,Vw,XR],[120,2696775360,1566228720,4659960,47752306260,9174603055,42822115080,50301720,46240433280,7247806745,16422530100,43330270980,10366789970,2550278760,13465841100,93657026,680646981]⟩,⟨[Ya,Qc,QG,Wc,Qo,Qj,Qp,Qw,Qb,Qd,Zy,QV,Qz,Qu,QeP,W1,VQ],[4,WjA,WiQ,155332,1092383341,6778911765,970069191,287366875,ZjT,Whi,30103093,153298468,194274593,2559796872,394055266,Wju,Xtk]⟩,⟨[Ya,Qc,QG,Wc,Qh,Qj,Qb,Qf,Qd,Zy,Qm,QC,Qh2,Qor,Qx,QgQ,X0],[6,Wsv,Q5C,232998,782848666,4723377942,1479916202,661189552,Q4B,Zs6,Wpp,1857517970,956746555,Q3U,Wi8,4196318864,2139216058]⟩,⟨[Ya,Qc,QG,Wc,Qh,Qj,Qb,Qf,Qd,Qm,QC,Qh2,Qor,Qx,QgQ,X0,VJ],[6,Wsv,Q5C,232998,1809264316,2916886398,1644142706,496963048,Q4B,Wpp,707932442,956746555,Q3U,Wi8,5510130896,2139216058,41056626]⟩,⟨[Ya,Qc,QG,Wc,Qh,Qj,Qb,Qf,Qd,Qm,QC,Qh2,Qor,Qx,QgQ,X0,ZW],[6,Wsv,Q5C,232998,1535553476,3738018918,1507287286,633818468,Q4B,Wpp,981643282,1196243540,Q3U,Wi8,6194407996,1454938958,41056626]⟩,⟨[Ya,Qc,QG,Wc,Qh,Qj,Qb,Qf,Qd,Qm,QC,Qh2,Qor,Qx,QgQ,X0,XR],[2,QQY,QS9,77666,420614212,1519717146,456810622,256891296,838362,Q1m,418451374,410152465,QTu,Wts,2019184192,530598126,Q3Y]⟩,⟨[Ya,Qc,QG,Wc,Qh,Qj,Qb,Qd,Qg,WK,QC,Qh2,Qor,Qaj,QhP,VQ,Zv0],[4,WjA,WiQ,155332,1504409261,184269672,ZjT,Whi,401,4004721276,36868496,XY4,Wju,3457303606,Q1m,54741767,120410768]⟩,⟨[Yb,Q7,Wv,Qh,Qj,Qp,Qb,Qf,Ql,Qg,We,Qm,WK,Zq,Wu,QiX,Xi],[1,13051906,38833,125860035,185895720,118700658,349264767,7586192,419181,Q3Y,67135447,Xtk,157295238,22473128,405231119,21252323,XY4]⟩,⟨[Yb,Q7,Wv,Qa,Qj,Qb,Qf,Ql,Qg,We,Qm,Zq,Wu,VW,Qbs,QBh,W4],[2,QS9,77666,430052230,553844092,593666042,120035876,838362,WVD,WXt,49278150,QQY,101015606,415733476,251720070,16288773,QTu]⟩,⟨[Yb,Wv,Qa,Qj,Qb,Ql,Qg,We,Qm,Zq,Wu,XY,VW,Qbs,Vh,Qv,W4],[4,155332,800086522,867616432,1247350022,Whi,ZL3,897722740,98556300,WjA,322067088,180053814,951502828,323386326,2568577,WiQ,Wju]⟩,⟨[Yb,Qc,Qa,Qj,Qw,XQ,Qb,Ql,Qg,Qe,Q6,Xq,QU,Wn,QnJ,Qm8,Qnq],[2,QQY,36307519,204010772,98295476,43729165,Q90,838362,WVD,49278150,251720070,Q1m,32577546,359664126,QS9,77666,QTu]⟩]
+private theorem Yt:FQ.allOk 16 YO=true:=by decide +kernel
+private abbrev YP:List FQ.C:=[⟨[Ya,Qc,QG,Wc,Qj,Qf,Qd,Qg,Qm,QbJ,QC,Qh2,Qor,Qx,QcR,Qcy,QqN,Qad],[2,QQY,QS9,77666,3685788114,Q90,838362,WVD,Q1m,670091980,757279854,103094153,QTu,Wts,150213442,670091980,670091980,2451090106]⟩,⟨[Yb,Q7,Wv,Qh,Qa,Qj,QO,Qb,Qf,Ql,Qg,Qe,QL,Zq,Wu,V9,QiX,QaI],[15,XVy,582495,1887900525,XQQ,9527096141,1634996782,3451314996,1901449389,6287715,ZFn,X1Q,1368544175,337096920,3646697889,303971112,X0m,Z5B]⟩,⟨[Yb,Q7,Wv,Qh,Qj,Qp,Qb,Ql,WS,We,Qm,QL,Zq,VW,Qbs,ZJ,QeD,W4],[2,QS9,77666,101133522,279451294,178379622,Q90,838362,WVD,366748118,49278150,WVD,QQY,314717870,123215464,688560636,98471333,QTu]⟩,⟨[Yb,Qc,Qh,Qj,Qp,Qb,Qf,Ql,Qg,We,Qm,Wu,Qy,Qv,Qba,Qlv,Xh,Vr],[2,QQY,251720070,791245408,237401316,593666042,120035876,838362,WVD,WXt,49278150,975242966,65155092,QS9,77666,X0Q,QTu,X0Q]⟩,⟨[Yb,Qc,Qh,Qj,Qp,Qb,Qf,Ql,Qg,We,Qm,Wu,Qy,Qlw,Qbf,QB,Ww6,Vr],[2,QQY,251720070,791245408,237401316,593666042,120035876,838362,WVD,WXt,49278150,975242966,65155092,X0Q,QS9,77666,QTu,X0Q]⟩,⟨[Yb,Qc,Qh,Qj,Qp,Qb,Qf,Ql,Qg,We,Qm,Wu,Qy,QsV,Qbf,XH,Qnq,Vr],[2,QQY,251720070,791245408,237401316,593666042,120035876,838362,WVD,WXt,49278150,975242966,65155092,X0Q,QS9,77666,QTu,X0Q]⟩,⟨[Yb,Qa,Qj,Qb,Qf,Ql,Qg,Q6,Qm,WK,Xq,Zq,Qy,QJJ,QNo,QaM,QK7,Vr],[1,7159377,152607050,327911770,28939189,419181,Q3Y,125860035,Xtk,93236247,65597219,22473128,63656295,13051906,38833,65022605,21252323,55595385]⟩,⟨[Yb,Qc,Wv,Qj,Qp,Qf,Ql,Qg,Qm,QL,Wu,Qq,Zr,XS,QN,Vh,Qv,W4],[9,202258152,349497,8602430496,212045622,326022607,3772629,123169878,221751675,Wi8,2613731567,310077697,1442818012,XTx,-2116110067,687639067,117467154,191270907]⟩]
+private theorem Yw:FQ.allOk 17 YP=true:=by decide +kernel
+private abbrev YE:List FQ.C:=[⟨[Yb,Qc,Q7,Wv,Qh,Qa,Qj,Qb,Qf,Ql,Qg,Qm,QL,Wu,Zr,QN,Qeb,Vs],[15,337096920,XVy,582495,6512993,XQQ,9280705391,XTx,20061857,6287715,ZFn,X1Q,XPV,3309600969,1881387532,Vei,622755957,X0m]⟩,⟨[Yb,Qc,Qh,Qa,Qj,Qb,Qf,Ql,Qg,Qm,QL,Wu,Zr,QN,Qf6,Qv,Qba,Vz],[15,337096920,6512993,XQQ,9280705391,XTx,20061857,6287715,ZFn,X1Q,XPV,3309600969,1881387532,Vei,622755957,XVy,582495,X0m]⟩,⟨[Yb,Qc,Q7,Qa,Qj,QO,Qb,Qf,Ql,Qg,Qe,Wu,Zr,QN,Qcv,QB,Qdr,QD],[5,112365640,65259530,407677029,2719517322,371880144,521138157,4516288,2095905,68427710,123195375,1103200323,629300175,-1001180319,207585319,194165,106261615,1368544175]⟩,⟨[Yb,Qc,Q7,Qh,Qa,Qj,Qb,Qf,Ql,Qg,We,Wu,QN,Qcv,QB,Qdr,W8,Qfr],[5,112365640,65259530,629300175,407677029,2719517322,1150438332,633816463,2095905,68427710,1368544175,1103200323,-1001180319,207585319,194165,106261615,123195375,1001180319]⟩,⟨[Yb,Qc,Wv,Qj,Qp,Qb,Ql,Qe,WS,QL,Qq,WU,QN,QA,Wn,Ze,Qv,Qdr],[6,Wsv,232998,5367409290,3023240430,Wnd,Q4B,147834450,Zs6,Zq9,42884762,715931720,1682490742,383191166,1580246982,-295413999,Q5C,Q3U]⟩,⟨[Yb,Qc,Q7,Wv,Qj,Qp,Qb,Ql,WS,QL,Qq,WU,QN,QA,Wn,XU,W4,Z0],[12,269677536,156622872,465996,7260709005,1882477185,4282211508,5030172,90309279,848444590,1416279574,2466704590,7011564584,667826032,6314295564,1182165798,255027876,73917225]⟩,⟨[Yb,Qc,Q7,Wv,Qj,Qb,Ql,Qm,WU,QN,QA,Wn,XU,W4,Qx,Qbo,VN,QiA],[4,WjA,WiQ,155332,469984172,ZjT,Whi,Zq9,36672229,1059070197,80645749,2690779730,361169170,Wju,WXt,675342670,WVD,1142110581]⟩,⟨[Yb,Qc,Q7,Wv,Qh,Qb,Ql,Qm,WU,QN,VI,Wn,XU,W4,Qx,Zt,Qcf,Qr],[2,QQY,QS9,77666,1372789229,Q90,838362,Q1m,439358506,1181220098,4010,964686338,180584585,QTu,Wts,337671335,Q3Y,537681587]⟩,⟨[Yb,Qc,Q7,Wv,Qj,Qp,Qb,Ql,Qm,Qq,WU,QN,Wn,XU,W4,Qx,Qbt,Qb7],[6,Wsv,Q5C,232998,X7C,XQu,Wnd,Q4B,Wpp,5763421268,XXy,X7f,5083745734,X9F,Q3U,Wi8,Zs5,Zs6]⟩,⟨[Yb,Qc,Q7,Wv,Qh,Qj,Qb,Ql,Qm,Qq,WU,QN,Wn,XU,W4,Qx,Qbt,Qb7],[6,Wsv,Q5C,232998,XQu,X7C,Wnd,Q4B,Wpp,6952799070,XXy,X7f,5083745734,X9F,Q3U,Wi8,Zs5,Zs6]⟩,⟨[Yb,Qc,Q7,Wv,Qj,Qp,Qb,Ql,WS,QL,Qq,WU,QN,QA,Wn,W4,Qcw,Qdo],[6,Wsv,Q5C,232998,5375622315,2954798555,Wnd,Q4B,73900227,520040920,190719212,830914070,2087666642,372240466,1930669382,Q3U,361118199,8213025]⟩,⟨[Yb,Qc,Q7,Wv,Qh,Qj,QO,Qb,Ql,Qm,QN,Wn,W4,Qcw,Qx,Qbo,QcD,VN],[2,QQY,QS9,77666,713741445,121366197,439362516,Q90,838362,Q1m,302511106,964686338,QTu,180584585,Wts,557352593,47665609,Q3Y]⟩,⟨[Yb,Qc,Q7,Wv,Qh,Qp,Qb,Ql,Qm,WU,QN,VI,Wn,W4,Qcw,Qx,Zt,Qcf],[6,Wsv,Q5C,232998,2505322926,1075363174,Wnd,Q4B,Wpp,1318075518,3543660294,12030,2894059014,Q3U,541753755,Wi8,475332418,41056626]⟩,⟨[Yb,Qc,Q7,Wv,Qj,Qp,Qb,Ql,Qm,Qq,WU,QN,Wn,W4,Qcw,Qx,Qbt,Qb7],[6,Wsv,Q5C,232998,X7C,XQu,Wnd,Q4B,Wpp,5763421268,XXy,X7f,5083745734,Q3U,X9F,Wi8,Zs5,Zs6]⟩,⟨[Yb,Qc,Q7,Wv,Qh,Qj,Qb,Ql,Qm,Qq,WU,QN,Wn,W4,Qcw,Qx,Qbt,Qb7],[6,Wsv,Q5C,232998,XQu,X7C,Wnd,Q4B,Wpp,6952799070,XXy,X7f,5083745734,Q3U,X9F,Wi8,Zs5,Zs6]⟩,⟨[Yb,Q7,Wv,Qh,Qa,Qj,Qb,Qf,Ql,Qg,Qm,QL,Zr,QN,QbB,Zj,Vz,QrB],[15,XVy,582495,6512993,XQQ,9280705391,XTx,20061857,6287715,ZFn,X1Q,XPV,1881387532,Vei,-3646697889,-337096920,X0m,622755957]⟩,⟨[Yb,Wv,Qh,Qa,Qj,Qb,Qf,Ql,Qg,Qm,QL,Zr,QN,QbB,Zj,Vz,Qrs,Qv],[15,582495,6512993,XQQ,9280705391,XTx,20061857,6287715,ZFn,X1Q,XPV,1881387532,Vei,-3646697889,-337096920,X0m,622755957,XVy]⟩,⟨[Yb,Q7,Wv,Qj,Qb,Ql,Qg,WS,QL,Qq,WU,QN,QA,QbB,Zj,Vz,QfP,Z0],[264,3445703184,10251912,121333063536,94208653176,110663784,1129486311,857317827,18665780980,25134223636,49373060299,138441612494,16951145326,120933742632,-5932905792,5610613272,23748674934,1626178950]⟩,⟨[Yb,Q7,Wv,Qh,Qj,QO,Qb,Ql,Qm,QN,QbB,Zj,Vz,QfP,Qx,Qbo,QcD,VN],[2,QS9,77666,713741445,121366197,439362516,Q90,838362,Q1m,302511106,919740082,-44946256,QTu,180584585,Wts,557352593,47665609,Q3Y]⟩,⟨[Yb,Q7,Wv,Qh,Qb,Ql,Qm,Qq,WU,QN,VI,QbB,Zj,Vz,QfP,Qx,Zt,Qcf],[6,Q5C,232998,3580686100,Wnd,Q4B,Wpp,1075363174,1318075518,3543660294,12030,2759220246,-134838768,Q3U,541753755,Wi8,475332418,41056626]⟩,⟨[Yb,Q7,Wv,Qj,Qp,Qb,Ql,Qm,Qq,WU,QN,QbB,Zj,Vz,QfP,Qx,Qbt,Qb7],[6,Q5C,232998,X7C,XQu,Wnd,Q4B,Wpp,5763421268,XXy,X7f,4948906966,-134838768,Q3U,X9F,Wi8,Zs5,Zs6]⟩,⟨[Yb,Q7,Wv,Qh,Qj,Qb,Ql,Qm,Qq,WU,QN,QbB,Zj,Vz,QfP,Qx,Qbt,Qb7],[6,Q5C,232998,XQu,X7C,Wnd,Q4B,Wpp,6952799070,XXy,X7f,4948906966,-134838768,Q3U,X9F,Wi8,Zs5,Zs6]⟩,⟨[Yb,Q7,Wv,Qh,Qa,Qj,Qb,Qf,Ql,Qg,Qm,QL,Zr,QN,QcK,Xl,Vz,Qxw],[15,XVy,582495,6512993,XQQ,9280705391,XTx,20061857,6287715,ZFn,X1Q,XPV,1881387532,Vei,-3534332249,112365640,X0m,622755957]⟩,⟨[Yb,Qa,Qj,Qb,Ql,Qg,Qe,Qm,QL,WU,Zr,QN,QcK,Xl,Vz,Qju,Qv,Qba],[6,472953798,3590446956,684980790,Q4B,Zs6,12350841,135483609,457095264,27097728,728062482,-1103864562,-1327020170,QQY,Q3U,232843746,Q5C,232998]⟩,⟨[Yb,Q7,Wv,Qj,Qp,Qb,Ql,Qe,WS,QL,Qq,WU,QN,QA,QcK,Xl,Vz,Qxt],[6,Q5C,232998,5367409290,3023240430,Wnd,Q4B,147834450,Zs6,Zq9,42884762,715931720,1682490742,383191166,1490354470,QQY,Q3U,295413999]⟩,⟨[Yb,Q7,Wv,Qh,Qa,Qj,QO,Qb,Ql,Qg,Qe,QL,Zq,WU,Zr,QN,Qdj,Vz],[3,39155718,116499,38807291,120055026,909009697,71260670,808177887,1257543,41056626,73917225,Q1m,2352827,207585319,131187495,146598957,65066557,63756969]⟩]
+private theorem Ys:FQ.allOk 17 YE=true:=by decide +kernel
+private abbrev YF:List FQ.C:=[⟨[Yb,Qc,Qh,Qj,QO,Qb,Qf,Ql,Qg,Qm,QL,Wu,Qy,QU,Qv,Qba,Qvi,Xh,XX],[60,1348387680,7551602100,37122821564,7525550128,18697384332,2713673208,25150860,821132520,1478344500,4488613700,13238403876,179846616,4892124348,783114360,2329980,Z5B,1275139380,Z5B]⟩]
+private theorem YQ:FQ.allOk 18 YF=true:=by decide +kernel
+private abbrev YG:List FQ.C:=[⟨[Yb,Qc,Qh,Qj,QO,Qb,Qf,Ql,Qg,Qm,QL,Wu,Qy,QU,Qvj,Qbf,QB,Ww6,XX],[60,1348387680,7551602100,37122821564,7525550128,18697384332,2713673208,25150860,821132520,1478344500,4488613700,13238403876,179846616,4892124348,Z5B,783114360,2329980,1275139380,Z5B]⟩,⟨[Yb,Qc,Qh,Qj,QO,Qb,Qf,Ql,Qg,Qm,QL,Wu,Qy,QU,Qsu,Qbf,XH,Qnq,XX],[60,1348387680,7551602100,37122821564,7525550128,18697384332,2713673208,25150860,821132520,1478344500,4488613700,13238403876,179846616,4892124348,Z5B,783114360,2329980,1275139380,Z5B]⟩,⟨[Yb,Qh,Qj,QO,Qb,Qf,Ql,Qg,Qm,QL,Zq,Qy,QU,Qv,Qba,Qkj,QaM,QHS,XX],[60,7551602100,37122821564,7525550128,18697384332,2713673208,25150860,821132520,1478344500,4488613700,1348387680,179846616,4892124348,329852163,2329980,453262197,14586791556,1275139380,Z5B]⟩]
+private theorem Yy:FQ.allOk 18 YG=true:=by decide +kernel
 
-theorem grade71_total {F:Type} (c:Tag) (flag flat pure fine even alt:Bool) (set:Finset F) (k l s a d o z i b yy P R H T v w fee Pay exc sec:F→ℤ):
-    (∑ x∈set,grade71 c flag flat pure fine even alt (k x) (l x) (s x) (a x) (d x) (o x) (z x) (i x) (b x) (yy x) (P x) (R x) (H x) (T x) (v x) (w x) (fee x) (Pay x) (exc x) (sec x))=
-    grade71 c flag flat pure fine even alt (∑ x∈set,k x) (∑ x∈set,l x) (∑ x∈set,s x) (∑ x∈set,a x) (∑ x∈set,d x) (∑ x∈set,o x) (∑ x∈set,z x)
-     (∑ x∈set,i x) (∑ x∈set,b x) (∑ x∈set,yy x) (∑ x∈set,P x) (∑ x∈set,R x) (∑ x∈set,H x) (∑ x∈set,T x)
-     (∑ x∈set,v x) (∑ x∈set,w x) (∑ x∈set,fee x) (∑ x∈set,Pay x) (∑ x∈set,exc x) (∑ x∈set,sec x):=by
-  cases c
-  case' pb => cases alt
-  case' qa => cases alt<;>cases flat
-  case' four => cases flag
-  case' ha =>
-    cases flag
-    case' false => cases alt
-  case' ns => cases alt
-  case' nr =>
-    cases flat
-    case' true =>
-      cases pure
-      case' true =>
-        cases fine
-        case' true => cases even
-    all_goals cases alt
-  case' nq =>
-    cases flat
-    case' true =>
-      cases pure
-      case' true =>
-        cases fine
-        all_goals cases even
-    all_goals cases alt
-  all_goals simp only[grade71,Bool.false_eq_true,ite_false,ite_true,Finset.sum_const_zero,Finset.sum_add_distrib,Finset.sum_sub_distrib,←Finset.mul_sum]
 
-theorem grade71_raise (c:Tag) (flag flat pure fine even alt:Bool) (k l s a d o z i b yy P R H T v w fee Pay exc sec j V₀ W₀ F₀ E₀ X₀ S₀:ℤ)
-    (r:0≤grade71 c flag flat pure fine even alt k l s a d o z i b yy P R H T v w fee Pay exc sec) (ij:i≤j) (vv:v≤V₀) (ww:w≤W₀) (ff:fee≤F₀) (ef:Pay≤E₀) (ex:exc≤X₀) (se:sec≤S₀):
-    0≤grade71 c flag flat pure fine even alt k l s a d o z j b yy P R H T V₀ W₀ F₀ E₀ X₀ S₀:=by
-  cases c
-  case' pb => cases alt
-  case' qa => cases alt<;>cases flat
-  case' four => cases flag
-  case' ha =>
-    cases flag
-    case' false => cases alt
-  case' ns => cases alt
-  case' nr =>
-    cases flat
-    case' true =>
-      cases pure
-      case' true =>
-        cases fine
-        case' true => cases even
-    all_goals cases alt
-  case' nq =>
-    cases flat
-    case' true =>
-      cases pure
-      case' true =>
-        cases fine
-        all_goals cases even
-    all_goals cases alt
-  all_goals simp only[grade71,Bool.false_eq_true,ite_false,ite_true] at *<;>omega
-
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60
+end
+end ProximityPrize.SubmissionBinaryLower
+namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
+set_option autoImplicit false
+set_option maxHeartbeats 49000000
+set_option maxRecDepth 7200
+theorem pay71PX205fewx0q3:Rules53 .p 64 ⟨691912950,335061991,36850294,87458330,366304319,-453746648,-92595484,0,22473128,327886613,13685542,24639075,-179832063,419181,13051906,38833,21252323⟩:=by
+ constructor
+ ·intro k r e w a H c b v i p T u z L xT yT h lev hb0 hz cost
+  norm_num[Level53] at lev
+  subst H
+  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  have b8:=h.q.hv.1
+  have b9:=h.q.hc
+  have c0:=h.bi
+  have c1:=h.q.hL
+  have c2:=h.cz
+  have c3:=h.q.hX
+  have c4:=h.q.hr
+  have c5:=h.q.he.1
+  have c6:=h.q.hv.2
+  have c7:=h.pay.pos
+  have c8:=h.so
+  have c9:=h.q.he.2
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
+  simp only[Mode53.zero,Zero,Mode53.spec] at cost
+  rcases cost with ⟨I,F,a2,b3⟩|⟨I,F,a2,b3,b5⟩|⟨I,F⟩|⟨I,F,a2⟩|⟨I,F⟩|⟨I,F,a2⟩|⟨I,F,a2⟩|⟨I,F⟩
+  ·exact jnp15 Yv 0 b9 b8 c4 c0 c2 c7 h.pay.pole.1 re ue ezr erz I F a2 b3
+  ·exact jnp15 Yv 1 b9 b8 c4 c0 c7 h.pay.pole.1 re ue ezr erz I F a2 b3 b5
+  ·rcases h.fix with D|⟨D,B,a0⟩;rcases h.noGPay with K|⟨K,l⟩|K;exact jnp16 Yr 0 b9 c1 c3 c5 b8 c6 c0 c2 c7 ut erz az I F D K;exact jnt1 Yu 0 D K;rcases h.zeros60 with ⟨S,j⟩|⟨S,j⟩|⟨S,j,a3,V⟩|⟨S,j,a3,V⟩|⟨S,j,a3,V⟩|⟨S,j,a3,V⟩|⟨S,j,a3,V⟩;exact jnt1 Yu 0 D S;exact jnp16 Yr 1 b9 c1 c3 b8 c6 c4 c0 c2 h.limit ut ez I F D K j;rcases h.zero67plus with J|J|J|J|⟨J,o⟩|J|J|J;exact jnt1 Yu 0 D J;exact jnt3 Yz 0 j J;exact jnp16 Yr 2 b9 c1 c3 b8 c4 c0 c2 ut ez erz I F D a3 V J;exact jnp16 Yr 3 b9 c1 c3 c5 b8 c0 c2 h.limit h.pay.floor ut ez hz.hw I F D J;exact jnp16 Yr 4 b9 c1 c3 b8 c4 c0 c2 h.limit re ut ez erz I F D J;exact jnp16 Yr 5 b9 c1 c3 c5 b8 c4 c0 c2 ut ez erz I F D a3 J;exact jnp16 Yr 6 b9 c1 c3 c5 b8 c4 c0 c2 h.limit ut ez erz I F D J;exact jnp16 Yr 7 b9 c1 c3 c5 b8 c4 c0 c2 h.limit ut ez erz I F D J;rcases h.zero67plus with J|J|J|J|⟨J,o⟩|J|J|J;exact jnt1 Yu 0 D J;exact jnt3 Yz 0 j J;exact jnp16 Yr 8 b9 c1 c3 b8 c4 c0 c2 re ut ue erz I F D V J;exact jnp16 Yr 9 b9 c1 c3 c5 b8 c0 c2 h.limit ut ez hz.hw I F D V J;exact jnp16 Yr 10 b9 c1 c3 b8 c4 c0 c2 h.limit ut ez erz I F D J o;exact jnp16 Yr 11 b9 c1 c3 c5 b8 c6 c4 c0 c2 ut erz I F D V J;exact jnp16 Yr 12 b9 c1 c3 c5 b8 c6 c4 c0 c2 h.limit ut erz I F D J;exact jnp16 Yr 13 b9 c1 c3 c5 b8 c6 c4 c0 c2 h.limit ut erz I F D J;exact jnp16 Yr 14 b9 c1 c3 b8 c6 c4 c0 c2 ut ez erz I F D a3 V;rcases h.neg hz with J|⟨J,o⟩;rcases h.alignedZero73 S j with ⟨N,alignedPay⟩|⟨⟨N,b1⟩,alignedPay⟩|⟨N,alignedPay⟩|⟨N,alignedPay⟩|⟨N,alignedPay⟩;rcases alignedPay with W|W;exact jnp16 Yr 15 b9 c1 c3 b8 c4 c0 c2 re ut erz I F D V N W;exact jnp16 Yr 16 b9 c1 c3 c5 b8 c0 c2 h.limit ut ez hz.hw I F D V W;rcases alignedPay with W|⟨W,b6⟩;exact jnp16 Yr 17 b9 c1 c3 b8 c4 c0 c2 re ut erz I F D V b1 W;exact jnp16 Yr 10 b9 c1 c3 b8 c4 c0 c2 h.limit ut ez erz I F D W b6;exact jnp16 Yr 18 b9 c1 c3 c5 b8 c6 c4 c0 c2 ut erz I F D V N;rcases alignedPay with W|W;exact jnp16 Yr 19 b9 c1 c3 b8 c4 c0 c2 re ut erz I F D V N W;exact jnp16 Yr 12 b9 c1 c3 c5 b8 c6 c4 c0 c2 h.limit ut erz I F D W;rcases alignedPay with W|W;exact jnp16 Yr 20 b9 c1 c3 b8 c4 c0 c2 re ut erz I F D V N W;exact jnp16 Yr 13 b9 c1 c3 c5 b8 c6 c4 c0 c2 h.limit ut erz I F D W;rcases h.zero67 with N|N|N|⟨N,b1⟩|N|N|N;exact jnt1 Yu 0 D N;exact jnt3 Yz 0 j N;exact jnp16 Yr 21 b9 c1 c3 h.q.hi b8 c4 c0 c2 h.limit ut ezr I F D J N;exact jnp16 Yr 22 b9 c1 c3 b8 c4 c0 c2 h.limit re ut ez I F D J b1;exact jnp16 Yr 23 b9 c1 c3 b8 c4 h.q.ha c0 c2 re ut ue I F D J N;exact jnp16 Yr 24 b9 c1 c3 b8 c4 c0 c2 h.limit re ut ez I F D J N;exact jnp16 Yr 25 b9 c1 c3 b8 c4 c0 c2 h.limit re ut ue I F D J N;rcases h.alignedZero73 S j with ⟨J,alignedPay⟩|⟨⟨J,o⟩,alignedPay⟩|⟨J,alignedPay⟩|⟨J,alignedPay⟩|⟨J,alignedPay⟩;rcases alignedPay with N|N;exact jnp16 Yr 26 b9 c1 c3 c4 c0 c2 re ut erz hz.hw I F D V J N;exact jnp16 Yr 27 b9 c1 c3 c5 b8 c0 c2 h.limit ut ez hz.hw I F D V N;rcases alignedPay with N|⟨N,b1⟩;exact jnp16 Yt 0 b9 c1 c3 b8 c4 c0 c2 re ut erz I F D V o N;exact jnp16 Yt 1 b9 c1 c3 c5 b8 c6 c4 c0 c2 h.limit ut erz I F D b1;exact jnp16 Yt 2 b9 c1 c3 c5 b8 c6 c4 c0 c2 ut erz I F D V J;rcases alignedPay with N|N;exact jnp16 Yt 3 b9 c1 c3 b8 c4 c0 c2 re ut erz I F D V J N;exact jnp16 Yr 12 b9 c1 c3 c5 b8 c6 c4 c0 c2 h.limit ut erz I F D N;rcases alignedPay with N|N;exact jnp16 Yt 4 b9 c1 c3 b8 c4 c0 c2 re ut erz I F D V J N;exact jnp16 Yr 13 b9 c1 c3 c5 b8 c6 c4 c0 c2 h.limit ut erz I F D N;rcases h.cash67 with K|⟨K,l⟩;exact jnt1 Yu 1 D K;exact jnp16 Yt 5 b9 c1 c3 c5 b8 c6 c4 c0 c2 h.pay.floor av ezr erz I F l
+  ·exact jnp16 Yt 6 b9 c1 c3 c5 b8 c6 c4 h.q.ha c0 h.pay.floor rb ezr erz I F a2
+  ·rcases h.fix with D|⟨D,B,a0⟩;rcases h.noGPay with K|⟨K,l⟩|K;exact jnt8 YA 0 c5 b8 c6 h.b0 c8 az hz.hw I K;exact jnt1 Yu 0 D K;rcases h.zeros60 with ⟨S,j⟩|⟨S,j⟩|⟨S,j,a3,V⟩|⟨S,j,a3,V⟩|⟨S,j,a3,V⟩|⟨S,j,a3,V⟩|⟨S,j,a3,V⟩;exact jnt1 Yu 0 D S;exact jnp16 Yt 7 b9 c1 c3 b8 c6 c4 c0 c2 h.limit ut ez I F D K j;exact jnp16 Yt 8 b9 c1 c3 c5 b8 c0 c2 h.limit ut ez erz I F D K V;exact jnp16 Yt 9 b9 c1 c3 b8 c4 c0 c2 h.limit re ut ez erz I F D V;exact jnp16 Yt 10 b9 c1 c3 b8 c6 c4 c0 c2 ut ez erz I F D a3 V;exact jnp16 Yt 11 b9 c1 c3 b8 c4 c0 c2 h.limit re ut ez I F D K V;exact jnp16 Yt 12 b9 c1 c3 b8 c4 c0 c2 h.limit re ut ez I F D K V;rcases h.cash67 with K|⟨K,l⟩;exact jnt1 Yu 1 D K;exact jnp16 Yt 13 b9 c1 c3 c5 b8 c6 c4 c0 c2 h.pay.floor av ezr erz I F l
+  ·exact jnp15 Yv 2 b9 c1 c9 b8 c0 c2 c7 um ut uk ez kwz I F a2
+  ·exact jnp15 Yv 3 b9 c1 c3 c9 b8 c0 c7 um ut uk ez kwz I F a2
+  ·rcases h.fix with D|⟨D,B,a0⟩;rcases splitGap53 h.q.hp (by decide) (15) with K|K;exact jnt6 Yx 0 b8 ez kwz I K;rcases splitMultiple53 hb0 (by decide) (-3) with S|S;exact jnp15 Yv 4 b9 c1 c3 c9 b8 c0 c8 c2 c7 ut ez kwz F D S;rcases h.zeros60 with ⟨J,o⟩|⟨J,o⟩|⟨J,o,a5,a8⟩|⟨J,o,a5,a8⟩|⟨J,o,a5,a8⟩|⟨J,o,a5,a8⟩|⟨J,o,a5,a8⟩;exact jnt1 Yu 0 D J;rcases splitGap53 (remAeps73 a) (by decide) (0) with N|N;rcases step53 w (0) with W|W;exact jnp15 Yv 5 b9 c1 c3 h.q.hi b8 c0 c8 c2 c7 ut F D K S W;exact jnp17 Yw 0 b9 c1 c3 b8 c8 c2 c7 ut ay ez I F D K o N W;rcases step53 w (0) with W|W;exact jnp15 Yv 5 b9 c1 c3 h.q.hi b8 c0 c8 c2 c7 ut F D K S W;exact jnp15 Yv 6 b9 c1 c3 c9 b8 c0 c8 c2 c7 ut ez I F D W;exact jnp16 Yt 14 b9 c1 c3 c9 b8 c0 c8 c2 h.pay.floor ut ez I F D o a5;exact jnp16 Yt 15 b9 c1 c3 c9 b8 c0 c8 c2 ut ez I F D o a5 a8;exact jnp16 Yt 14 b9 c1 c3 c9 b8 c0 c8 c2 h.pay.floor ut ez I F D o a5;exact jnp16 Yt 16 b9 c1 c3 c9 b8 c0 c8 c2 ut ez I F D o a5 a8;exact jnp16 Yt 17 b9 c1 c3 c9 b8 c0 c8 c2 ut ez I F D o a5 a8;rcases h.uCases with K|⟨K,l,a9,a6,b4⟩;rcases splitGap53 h.q.hp (by decide) (15) with S|S;exact jnt6 Yx 0 b8 ez kwz I S;rcases splitGap53 h.modT (by decide) (0) with J|J;exact jnt2 YB 0 D K J;rcases splitMultiple53 hb0 (by decide) (-3) with N|N;exact jnp15 Yv 7 b9 c1 c3 c9 b8 c0 c8 c2 c7 ez kwz F K J N;rcases step53 w (0) with W|W;exact jnp15 Yv 8 b9 c1 c3 h.q.hi b8 c0 c8 c2 c7 F K S J N W;exact jnp15 Yv 9 b9 c1 c3 c9 b8 c0 c8 c2 c7 ez I F K J W;rcases h.cash67 with S|⟨S,j⟩;exact jnt1 Yu 1 D S;rcases splitGap53 h.q.hp (by decide) (15) with J|J;exact jnt6 Yx 0 b8 ez kwz I J;rcases step53 T (10) with N|N;exact jnp16 Yt 18 b9 c1 c3 c9 b8 c0 c2 c7 uk ez I F K a9 j N;rcases splitGap53 h.modT (by decide) (2) with W|W;exact jnt2 YB 1 um N W;exact jnp15 Yv 10 b9 c1 c3 c9 h.q.hi b8 c0 c2 c7 um uk I F J W
+ ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 hg ie hw hf hp cost
+  norm_num[Level53] at lev
+  subst H
+  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  have b9:=h.q.hv.1
+  have c3:=h.pay.pos
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨ef,gr,her,lf⟩:=h.outside hg hw hf
+  simp only[Mode53.far,Mode53.spec] at cost
+  rcases costs53 cost hp with ⟨I,F⟩|⟨I,F,a2⟩|⟨I,F,a2⟩|⟨I,F⟩;rcases hf with D|D;exact jnp16 Yt 19 h.q.hL h.q.hX h.q.he.2 b9 h.q.hv.2 h.bi h.so h.cz c3 um ut uk cm hg F D;exact jnp17 Yw 1 h.q.hL h.q.hX h.q.he.2 h.q.hi b9 h.q.ha h.bi h.so h.cz c3 h.pay.pole.1 av cm hg I F D;exact jnp16 Yt 20 h.q.hL h.q.hX h.q.hi b9 h.bi h.so h.cz c3 um ut cm hg gr her F a2;exact jnp16 Yt 21 h.q.hX h.q.hi b9 h.bi h.cz c3 um ut cm hg ef gr her I F a2;exact jnp17 Yw 2 h.q.hL h.q.hX h.q.he.2 b9 h.q.hv.2 h.bi h.cz h.pay.floor um ut av cm gr her hw I F
+ ·intro k r e w a H G c b v i p T u z L xT yT h lev hg ie hk hs hv hL hX cost
+  norm_num[Level53] at lev
+  subst H
+  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  have b8:=h.q.hv.1
+  have c1:=h.pay.pos
+  have c3:=h.q.hc
+  have c4:=h.q.he.2
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have rv:2*v≤r:=h.twoV73 hv
+  obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
+  rcases h.step hg with O|O
+  ·specialize eqn O
+   simp only[Mode53.spec,gSpec45,pSpec45] at eqn
+   rcases eqn with ⟨U,Q⟩|⟨U,Q,s,a7⟩|⟨U,Q,s,a7⟩|⟨U,Q,s⟩;rcases nu with D|D;exact jnp18 YQ 0 c3 c4 b8 h.q.ha h.bi h.so h.cz c1 ut av hg hk hs hL hX U Q D;exact jnp17 Yw 3 c3 c4 b8 h.q.hv.2 h.bi h.so h.cz c1 um ut hg hk hL hX U Q D;rcases nu with D|D;exact jnp18 Yy 0 c3 c4 b8 h.q.ha h.bi h.so h.cz c1 ut av hg hk hs U Q s a7 D;exact jnp17 Yw 4 c3 c4 b8 h.q.hv.2 h.bi h.so h.cz c1 um ut hg hk U Q s a7 D;rcases nu with D|D;exact jnp18 Yy 1 c3 c4 b8 h.q.ha h.bi h.so h.cz c1 ut av hg hk hs U Q s a7 D;exact jnp17 Yw 5 c3 c4 b8 h.q.hv.2 h.bi h.so h.cz c1 um ut hg hk U Q s a7 D;exact jnp16 Yt 22 c3 h.q.hi b8 h.q.hr h.q.hs h.bi h.cz c1 h.pay.pole.1 re ur hs O U Q s
+  ·have y:=rest (by omega)
+   simp only[Mode53.spec,gSpec45,pSpec45] at y
+   rcases nu with D|D;exact jnp18 Yy 2 c4 b8 h.q.ha h.bi h.so h.cz c1 ut av cm hk hs hL hX lmu O y D;exact jnp17 Yw 6 h.q.hi b8 h.bi h.so h.cz c1 re ut uk ur cm hk lmu xmu O y D
+ ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 high cost
+  norm_num[Level53] at lev
+  subst H
+  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  have b8:=h.q.hv.1
+  have b9:=h.cz
+  have c0:=h.bi
+  have c1:=h.q.hX
+  have c2:=h.q.hL
+  have c3:=h.q.he.2
+  have c4:=h.q.hc
+  have c5:=h.q.hv.2
+  have c6:=h.pay.pos
+  have c8:=h.q.hi
+  have c9:=h.q.ha
+  have d0:=h.pay.pole.1
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have hg:=high.hi
+  have ie:=high.src
+  have hw:r+1≤w:=high.hw
+  obtain ⟨lm,la,lb⟩:=h.peak high
+  obtain ⟨rest,hb2,hb3,one,se⟩:=cost
+  rcases h.bucket hg with O|⟨O,a4⟩|⟨O,a4⟩|⟨O,a4⟩
+  ·specialize one O
+   simp only[Main,Mode53.spec,gSpec45,pSpec45] at one
+   rcases one with ⟨U,Q,s,a7⟩|⟨U,Q,s⟩|⟨U,Q,s⟩|⟨U,Q⟩|⟨U,Q,s,a7⟩|⟨U,Q,s⟩|⟨U,Q,s,_⟩|⟨U,Q⟩
+   ·exact jnt8 YA 1 b8 c5 c9 h.b0 h.so hg hw high.eq U
+   ·exact jnt8 YA 2 b8 c5 c9 h.b0 h.so hg hw high.eq U
+   ·exact jnp17 Yw 7 c4 c1 b8 c5 h.so b9 c6 ut av hg ie la hw high.eq U Q s
+   ·exact jnp17 Ys 0 c4 c2 c1 c3 c8 b8 c0 h.so b9 c6 ut av hg la high.eq U Q
+   ·exact jnp17 Ys 1 c4 c3 c8 b8 c0 h.so b9 c6 ut av hg la high.eq U Q s a7
+   ·rcases h.uCases with D|⟨D,B,a0,a1,b2⟩;exact jnp17 Ys 2 c4 c2 c8 b8 c9 c0 h.so b9 c6 d0 hg la high.eq U Q s D;exact jnp17 Ys 3 c4 c2 c3 c8 b8 c0 h.so b9 c6 um hg high.eq U Q s B a0
+   ·exact jnp17 Ys 4 c4 c1 b8 c5 c0 b9 d0 h.pay.floor av ie lm high.eq high.w2 O U Q s
+   ·rcases se O U with ⟨eq7,y7⟩|ge8
+    ·simp only at y7
+     rcases h.mains60 high with ⟨D,B⟩|⟨D,B,a0,a1⟩|⟨D,B,a0,a1⟩|⟨D,B,a0,a1,b2⟩|⟨D,B,a0,a1,b2⟩;rcases h.cash67 with K|⟨K,l⟩;exact jnt1 Yu 1 D K;exact jnp17 Ys 5 c4 c2 c1 b8 c5 c0 b9 h.pay.floor av ie lm high.eq high.w2 O U Q l;rcases splitGap53 h.q.hp (by decide) (20) with K|K;exact jnt6 Yx 1 c3 b8 c5 c9 hg lm K;exact jnp17 Ys 6 c4 c2 c1 b8 c0 b9 ut lm high.eq high.w2 O U Q D B a1 K;rcases h.vCases with K|⟨K,l,a9,a6,b4,b7⟩;exact jnp17 Ys 7 c4 c2 c1 c3 c0 b9 ut lm high.eq high.w5 O U Q D B a1 K;exact jnt6 Yx 2 c3 c8 high.w2 a0 K l;exact jnp17 Ys 8 c4 c2 c1 b8 c5 c0 b9 ut ie lm high.eq O U Q D B a1;exact jnp17 Ys 9 c4 c2 c1 c3 b8 c0 b9 ut ie lm high.eq O U Q D B a1
+    ·rcases h.mains60 high with ⟨D,B⟩|⟨D,B,a0,a1⟩|⟨D,B,a0,a1⟩|⟨D,B,a0,a1,b2⟩|⟨D,B,a0,a1,b2⟩;exact jnp17 Ys 10 c4 c2 c1 b8 c5 c0 b9 h.pay.floor av ie lm high.eq high.w2 O Q ge8 B;exact jnp17 Ys 11 c4 c2 c1 c3 b8 c9 c0 b9 ut high.eq O Q ge8 D B a0 a1;exact jnp17 Ys 12 c4 c2 c1 c3 c5 c0 b9 ut lm high.eq high.w5 O Q ge8 D B a1;exact jnp17 Ys 13 c4 c2 c1 b8 c5 c0 b9 ut ie lm high.eq O Q ge8 D B a1;exact jnp17 Ys 14 c4 c2 c1 c3 b8 c0 b9 ut ie lm high.eq O Q ge8 D B a1
+  ·have y:=rest (by omega)
+   simp only[Mode53.spec,gSpec45,pSpec45] at y
+   rcases hb2 O with D|⟨D,B⟩|D;exact jnp17 Ys 15 c2 c1 c3 c8 b8 c0 h.so b9 c6 ut av la high.eq O a4 y D;exact jnp17 Ys 16 c1 c3 c8 b8 c0 h.so b9 c6 ut av la high.eq O a4 y D B;rcases h.mains60 high with ⟨K,l⟩|⟨K,l,a9,a6⟩|⟨K,l,a9,a6⟩|⟨K,l,a9,a6,b4⟩|⟨K,l,a9,a6,b4⟩;rcases h.cash67 with S|⟨S,j⟩;exact jnt1 Yu 1 K S;exact jnp17 Ys 17 c2 c1 b8 c0 b9 c6 h.pay.floor av ie lm high.eq high.w2 O a4 y D j;exact jnp17 Ys 18 c2 c1 c3 b8 c9 c0 b9 ut high.eq O a4 y D K l a9 a6;exact jnp17 Ys 19 c2 c1 c3 c0 b9 ut ie lm high.eq high.w5 O a4 y D K l a6;exact jnp17 Ys 20 c2 c1 b8 c5 c0 b9 ut ie lm high.eq O a4 y D K l a6;exact jnp17 Ys 21 c2 c1 c3 b8 c0 b9 ut ie lm high.eq O a4 y D K l a6
+  ·have y:=rest (by omega)
+   simp only[Mode53.spec,gSpec45,pSpec45] at y
+   rcases hb3 O with D|⟨D,B,a0⟩|D;exact jnp17 Ys 22 c2 c1 c3 c8 b8 c0 h.so b9 c6 ut av la high.eq O a4 y D;exact jnp17 Ys 23 c8 b8 c0 b9 c6 d0 ut av lm la high.eq O a4 y D B a0;exact jnp17 Ys 24 c2 c1 b8 c5 c0 b9 d0 h.pay.floor av ie lm high.eq high.w2 O a4 y D
+  ·have y:=rest (by omega)
+   simp only[Mode53.spec,gSpec45,pSpec45] at y
+   exact jnp17 Ys 25 c2 c1 c3 c8 b8 c9 c0 b9 c6 d0 av cm lm la high.eq a4 y
+end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39

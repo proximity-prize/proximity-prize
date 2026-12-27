@@ -1,8 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.QuarticPencil6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfHardScalarResidual6407
-
 set_option linter.all false
-
+set_option Elab.async false
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6407RectangularOrdinate
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd

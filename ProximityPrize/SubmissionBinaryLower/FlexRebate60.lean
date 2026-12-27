@@ -1,570 +1,127 @@
-import ProximityPrize.SubmissionBinaryLower.Pole69
-
+import ProximityPrize.SubmissionBinaryLower.AffineZero68
+import ProximityPrize.SubmissionBinaryLower.Extra53
 set_option linter.all false
-
-section UnitFlexShared60
-section
-section
-set_option maxHeartbeats 1200000
-set_option maxRecDepth 6300
-noncomputable section
-namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push
-open Polynomial
-open B6401ContactKerD B6407Prefix Sections51.Grove
-open scoped Classical BigOperators
-local notation (priority:=high) "X" => Polynomial.X
-variable {L:Type} [Field L] [CharP L 2] {I:Type}
-namespace Outside
-variable {h B:L[X][X]} {e c v t:ℕ} {P Q:I→ L[X]}
-section
-theorem billedShared60 [Fintype I] [Infinite L] {z:ℝ} (pos:0< Fintype.card I)
-  (ze:z=zShared60 e) (lo:13≤ e) (hi:e≤15) (hd:(C (X^c)*h).natDegree=4) (bd:B.natDegree≤ e)
-  (rn:resultant (C (X^c)*h) B 4 e ≠0) (hn:h.map (evalRingHom 0)≠0)
-  (vp:0< v→ B.map (evalRingHom 0)≠0) (qn:∀i,Q i≠0)
-  (pq:∀i,(P i).eval 0≠0∨(Q i).eval 0≠0)
-  (fn:∀i,form (C (X^c)*h) 4 (P i) (Q i)≠0)
-  (raw:∀i,X^(3*rootMultiplicity 0 (form (C (X^c)*h) 4 (P i) (Q i))+2*v) ∣
-   X^(2*t)*form B e (P i) (Q i)):
-  let n:ℝ:=Fintype.card I
-  let a:=fun i=>rootMultiplicity 0 (form (C (X^c)*h) 4 (P i) (Q i))
-  let M:=capV a (fun _=>0) v
-  6*(z/n)*(∑i,(a i:ℝ))+recovery60 e*v-
-   rootMultiplicity 0 (resultant (C (X^c)*h) B 4 e)-3*(z/n)^2*(∑i,∑j,kernel P Q M i j)
-    ≤(if e=13 then 1/2 else 31/2)*(c:ℝ)+(if e=13 then 16 else 19)*t:=by
-  exact billed63 pos (.inr ⟨ze,rfl⟩) lo hi hd bd rn hn vp qn pq fn raw
-end
-end Outside
-end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
-end
-end
-section
-set_option maxHeartbeats 320000
-set_option maxRecDepth 6300
-noncomputable section
-namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push
-open Polynomial
-open B6401ContactKerD B6407Prefix Sections51.Grove
-open scoped Classical BigOperators
-local notation (priority:=high) "X" => Polynomial.X
-variable {L:Type} [Field L] [CharP L 2] {I:Type}
-namespace Frame
-variable {w G H J e:ℕ} {g h B:L[X][X]} {P Q:I→ L[X]} (f:Frame w G H J e g h B P Q)
-include f
-theorem shared60 [Fintype I] [Infinite L] {z:ℝ}
-  (pos:0< Fintype.card I) (ze:z=zShared60 e)
-  (lo:13≤ e) (hi:e≤15) (x:Option L) (T:L[X])
-  (raw:∀i,X^(3*valueG w H 4 h P Q x i+2*varG w G g x) ∣
-   X^(2*tord T x)*form (chart w J B x) e (up w P Q x i) (dn Q x i))
-  (p:Option L→ I→ℕ) (pe:p x=fun _=>0):
-  ∃c:ℕ,(C (X^c):L[X][X])∣chart w H h x ∧
-  let n:ℝ:=Fintype.card I
-  6*(z/n)*(∑i,(valueG w H 4 h P Q x i:ℝ))+recovery60 e*varG w G g x-
-   varRes w H J e h B x-3*(z/n)^2*(∑i,∑j,metric w G H g h P Q p x i j)
-    ≤(if e=13 then 1/2 else 31/2)*(c:ℝ)+(if e=13 then 16 else 19)*tord T x:=by
-  have n:=chart_ne f.hSheet.gn w H x
-  obtain ⟨c,u,v,pr⟩:=primitiveFactor n.1
-  have bd:(chart w J B x).natDegree≤ e:=by
-   by_cases bn:B=0
-   ·subst B
-    cases x
-    ·exact (infinity_ordinate _ _ _).trans f.sheet.bd
-    exact natDegree_map_le.trans f.sheet.bd
-   exact (chart_ne bn w J x).2.trans_le f.sheet.bd
-  have hd:=n.2.trans f.hd
-  have rn:=f.chart_rn x
-  have fn (i:I):form (chart w H h x) 4 (up w P Q x i) (dn Q x i)≠0:=by
-   rw[up,dn,form_place 4 f.hc (f.sheet.pd i)]
-   exact uni_ne (f.fn i) _ _
-  refine ⟨c,⟨u,v⟩,?_⟩
-  rw[v] at hd
-  rw[v] at rn
-  unfold valueG at raw
-  rw[v] at fn raw
-  unfold metric valueG varRes
-  rw[pe,v]
-  have pay:=Outside.billedShared60 (P:=up w P Q x) (Q:=dn Q x) (c:=c) (h:=u) (B:=chart w J B x) (v:=varG w G g x) (t:=tord T x) pos ze lo hi hd bd rn pr (f.posPrim x)
-   (fun i=>uni_ne (f.sheet.qn i) _ _) (f.sheet.local_pair x) fn raw
-  exact pay
-end Frame
-end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
-end
-end
-end
-namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push
-section
-theorem earn60 (e:ℕ) (lo:13≤e) (hi:e≤15) (n v j u a k q c t:ℝ) (np:0<n) (jj:0≤j) (uu:0≤u)
-  (te:a=n*(4*j+u)) (ke:n*n*j≤k)
-  (fee:6*(zShared60 e/n)*a+v-q-3*(zShared60 e/n)^2*k≤(if e=13 then 1/2 else 31/2)*c+(if e=13 then 16 else 19)*t):
-  6*(zFlex60 e/n)*a+v-q-3*(zFlex60 e/n)^2*k≤
-    (if e=13 then 1/2 else 31/2)*c+(if e=13 then 16 else 19)*t+(if e=13 then 33/2 else if e=14 then 13 else 12)*u-(if e=13 then 429/16 else 44)*j:=by
-  rw[te] at fee ⊢
-  have p:=mul_nonneg (sq_nonneg n) jj
-  have pu:=mul_nonneg (sq_nonneg n) uu
-  interval_cases e <;> norm_num[zFlex60,zShared60] at fee ⊢ <;> field_simp at fee ⊢ <;> linarith only[p,pu,ke,fee]
-end
-section
-open Polynomial B6401ContactKerD B6407Prefix Sections51.Grove
-open scoped Classical BigOperators
-variable {L:Type} [Field L] [CharP L 2] {I:Type}
-theorem poword60 {r:L[X]} (rn:r≠0) (x:L) (n:ℕ):
-  rootMultiplicity x (r^n)=n*rootMultiplicity x r:=by
-  induction n with
-  | zero=>simp
-  | succ n ih=>rw[pow_succ,rootMultiplicity_mul (mul_ne_zero (pow_ne_zero n rn) rn),ih,Nat.succ_mul]
-theorem valord60 {r U f C₀ M:L[X]} (x:L) (rx:r.eval x=0)
-  (cp:IsCoprime r C₀) (cm:IsCoprime r M) (fn:f≠0) (eq:C₀^4*f=r^4*U*M):
-  rootMultiplicity x f=4*rootMultiplicity x r+rootMultiplicity x U:=by
-  have ok (A:L[X]) (p:IsCoprime r A):A.eval x≠0:=by
-    obtain ⟨a,b,e⟩:=p
-    intro h
-    have c:=congrArg (eval x) e
-    simp only[eval_add,eval_mul,rx,h,mul_zero,add_zero,eval_one,zero_ne_one] at c
-  have cn:C₀≠0:=fun h=>ok C₀ cp (by rw[h,eval_zero])
-  have k:=mul_ne_zero (pow_ne_zero 4 cn) fn
-  have lr:=k
-  rw[eq] at k
-  have rr:=left_ne_zero_of_mul k
-  have rn:r≠0:=fun h=>left_ne_zero_of_mul rr (by rw[h];norm_num)
-  have b:=congrArg (rootMultiplicity x) eq
-  rw[rootMultiplicity_mul lr,rootMultiplicity_mul k,rootMultiplicity_mul rr,poword60 rn,
-   poword60 cn,rootMultiplicity_eq_zero (show ¬C₀.IsRoot x from ok C₀ cp),
-   rootMultiplicity_eq_zero (show ¬M.IsRoot x from ok M cm)] at b
-  omega
-theorem kernel60 {r:L[X]} (P Q:I→ L[X]) (M:I→ℕ) (w:ℕ) (x:L)
-  (mh:∀i,rootMultiplicity x r≤M i)
-  (div:∀i j,r∣P i*Q j-Q i*P j) (i j:I):
-  (rootMultiplicity x r:ℝ)≤kernel (up w P Q (some x)) (dn Q (some x)) M i j:=by
-  have m:=le_min (mh i) (mh j)
-  let V:=P i*Q j-Q i*P j
-  have ee:up w P Q (some x) i*dn Q (some x) j-dn Q (some x) i*up w P Q (some x) j=
-    uni 0 V (some x):=by
-   change shifted x (P i)*shifted x (Q j)-shifted x (Q i)*shifted x (P j)=shifted x (P i*Q j-Q i*P j)
-   rw[map_sub,map_mul,map_mul]
-  rw[kernel,ee]
-  split
-  ·exact Nat.cast_le.mpr m
-  rename_i ne
-  have vn:V≠0:=fun e=>ne (by rw[e,uni,map_zero])
-  rw[orderSome vn]
-  exact Nat.cast_le.mpr (le_min m ((le_rootMultiplicity_iff vn).mpr
-   ((pow_rootMultiplicity_dvd r x).trans (div i j))))
-end
-end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
-open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
-open B6407HomogeneousShear (reduced_coprime)
-open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B6407P0Profile
-open B6407ProfileTowerMinors
-open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open scoped Classical BigOperators
-set_option maxHeartbeats 1700000
-set_option maxRecDepth 6300
-local notation "K" => BinaryIRSProfile.Field
-local notation "I" => BinaryIRSProfile.Index
-local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
-local notation (priority := high) "X" => Polynomial.X
-variable {D:KerD45Data}
-attribute [local irreducible] Ndom
-open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
-open B6407Prefix
-open ProximityPrize.SubmissionBinaryLower.Darboux51
-open FifthJet Sections51 Twin.Cool.Link.Root
-namespace Family47
-noncomputable section
-local notation "φ" => algebraMap K[X] RatK
-local notation "E("y")" => eval₂RingHom φ y
-variable {d:Hasse RatK} (N:Native (F:=K) d)
-open Move51 Module Mirror51 Grove
-local notation "L" => AlgebraicClosure K
-variable {dL:Hasse (FractionRing L[X])} (NL:Native (F:=L) dL)
-open Sphere47 Sphere47.Crop51
-open Push
-local notation "ι" => algebraMap K L
-local notation "μ" => mapRingHom ι
-local notation "Ω" => FractionRing L[X]
-local notation "ψ" => algebraMap L[X] Ω
-local notation "V("y")" => eval₂RingHom ψ y
-namespace Field44
-variable {T:K[X]} {ι':Type} {R S':ι'→ L[X]}
-namespace Survey
-variable {ix b:ℕ} {a A:BiPoly L} (t:Survey D T ix b dL a A)
-local notation "W₀" => (1048575+ix)
-local notation "H₀" => (4*(1048575+ix)+cost D)
-local notation "h₀" => (D.f1.map μ)
-open B6430Wall1R AbForce48 LinearJet.Pencil.Reduced.Roof47
-variable {s:KerD45Syzygy D} {r U:K[X]}
-local notation "ordK("x","P")" => rootMultiplicity x (μ P)
-open Twin (unit60)
-open Projective47
-variable {ℓ:ℕ} (sd:Joined60 D T r U ℓ t.P t.Q)
-include sd
-theorem miss60 (x:L) (rx:(μ r).eval x=0):¬∃i,point i=x:=by
-  rintro ⟨i,rfl⟩
-  change (r.map ι).eval _=0 at rx
-  rw[point,eval_map_apply] at rx
-  exact grid_unit47 sd.rc i ((_root_.map_eq_zero_iff ι (ι).injective).mp rx)
-theorem value60 (x:L) (rx:(μ r).eval x=0) (i:↥t.labels):
-  valueG W₀ H₀ 4 h₀ t.P t.Q (some x) i=4*ordK(x,r)+ordK(x,U):=by
-  rw[valueG,up,dn,form_place _ t.frame.hc (t.frame.sheet.pd i),orderSome (t.frame.fn i)]
-  obtain ⟨C₀,M,cp,cm,eq⟩:=sd.val i
-  exact valord60 x rx cp cm (t.frame.fn i) eq
-theorem mass60:
- (∑x∈t.W.filter (fun x=>¬token D (some x)=1),ordK(x,r))=r.natDegree:=by
-  have inc:(μ r).roots.toFinset⊆t.W.filter (fun x=>¬token D (some x)=1):=by
-   intro x h
-   have rx:(μ r).eval x=0:=isRoot_of_mem_roots (Multiset.mem_toFinset.mp h)
-   have non:0<t.labels.card:=lt_of_lt_of_le (by decide:0<70000000) t.n
-   obtain ⟨y,hy⟩:=Finset.card_pos.mp non
-   let i:↥t.labels:=⟨y,hy⟩
-   refine Finset.mem_filter.mpr ⟨t.ih i (Multiset.mem_toFinset.mpr ((mem_roots (t.frame.fn i)).mpr ?_)),?_⟩
-   ·obtain ⟨C₀,M,cp,cm,eq⟩:=sd.val i
-    have h:=congrArg (eval x) eq
-    rw[eval_mul,eval_pow,eval_mul,eval_mul,eval_pow,rx] at h
-    have k:C₀.eval x≠0:=by
-     obtain ⟨a,b,u⟩:=cp
-     intro v
-     have c:=congrArg (eval x) u
-     simp only[eval_add,eval_mul,rx,v,mul_zero,add_zero,eval_one,zero_ne_one] at c
-    change eval x _=0
-    simpa only [zero_pow (by decide:4≠0),zero_mul,mul_eq_zero,or_iff_right (pow_ne_zero 4 k)] using h
-   rw[token,off_marks D (t.miss60 sd x rx)];omega
-  have z:=sumRoot _ (μ r) inc
-  rw[coe_mapRingHom,natDegree_map] at z
-  exact z
-end Survey
-end Field44
-end
-end Family47
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end UnitFlexShared60
-
-section UnitFlexRebate60
-section EarlierProof
-section
-set_option maxHeartbeats 1800000
-set_option maxRecDepth 5500
-noncomputable section
-namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push
-open Polynomial B6401ContactKerD B6407Prefix Sections51.Grove
-open scoped Classical BigOperators
-local notation (priority:=high) "X" => Polynomial.X
-variable {L:Type} [Field L] [CharP L 2] {I:Type} [Fintype I] [Infinite L]
-variable {P Q:I→ L[X]} {M:I→ℕ} {B:L[X][X]}
-/-- The determinant and the degree bound control the same sum of contacts. -/
-theorem collect65 (n j u c v K R:ℝ) (np:0<n) (jj:0≤j) (uu:0≤u)
-  (cu:c≤u) (uj:u≤j) (det:n*n*j≤K) (vol:v=0)
-  (fee:6*(4/n)*(n*(4*j+u))+20/3*v-R-3*(4/n)^2*K≤0*c+28/3*0):
-  6*(zFlex60 14/n)*(n*(4*j+u))+recovery60 14*v-R-3*(zFlex60 14/n)^2*K≤
-   7131/250*u-336957/5000*j:=by
-  have k:j≤(1/n)^2*K:=by field_simp;linarith only[det]
-  have eq (q:ℝ):6*(q/n)*(n*(4*j+u))=6*q*(4*j+u):=by field_simp
-  have sq (q:ℝ):3*(q/n)^2*K=3*q^2*((1/n)^2*K):=by ring
-  rw[eq,sq] at fee ⊢
-  norm_num[zFlex60,recovery60] at fee k vol ⊢
-  linarith only[vol,k,fee,jj,uu,cu,uj]
-
-/-- On the denominator divisor the lost order is exactly twice its
-multiplicity.  The residual contact still forces a negative contribution. -/
-theorem collectT67 (n j u c v K R qcost lead:ℝ) (nl:0≤lead) (tr:441/25*j≤lead ∨ 7*n*n*j≤6*K) (np:0<n) (jj:0≤j) (uu:0≤u)
-  (cu:3*c≤3*j+qcost) (nn:0≤qcost) (uj:u≤j) (det:n*n*j≤K) (vol:v=0 ∨ 10*j+3*u+2*v≤14*(1/n)^2*K)
-  (fee:6*((14/3)/n)*(n*(4*j+u))+28/3*v-R-3*((14/3)/n)^2*K≤2*c+28/3*j):
-  6*(zFlex60 14/n)*(n*(4*j+u))+recovery60 14*v-R-3*(zFlex60 14/n)^2*K≤
-   (-289/5)*j+6647/500*u+7*qcost+lead:=by
-  have k:j≤(1/n)^2*K:=by field_simp;linarith only[det]
-  have eq (q:ℝ):6*(q/n)*(n*(4*j+u))=6*q*(4*j+u):=by field_simp
-  have sq (q:ℝ):3*(q/n)^2*K=3*q^2*((1/n)^2*K):=by ring
-  rw[eq,sq] at fee ⊢
-  norm_num[zFlex60,recovery60] at fee k vol ⊢
-  have alt:441/25*j≤lead ∨ 7*j≤6*((1/n)^2*K):=by
-   rcases tr with w|w
-   ·exact Or.inl w
-   right
-   field_simp
-   linarith only[w]
-  norm_num at alt
-  rcases vol with h|h <;>rcases alt with w|w <;>
-    linarith only[h,k,fee,jj,uu,cu,nn,uj,nl,w]
-
-namespace Frame
-variable {w G H J e:ℕ} {g h:L[X][X]} (f:Frame w G H J e g h B P Q)
-include f in
-theorem pole65 (pos:0< Fintype.card I) (he:e=14)
-  (x:Option L) (j u₀:ℕ) (zero:varG w G g x=0)
-  (raw:∀i,X^(3*valueG w H 4 h P Q x i+2*varG w G g x) ∣
-    form (chart w J B x) e (up w P Q x i) (dn Q x i))
-  (p:Option L→ I→ℕ) (pe:p x=fun _=>0)
-  (val:∀i,valueG w H 4 h P Q x i=4*j+u₀)
-  (ke:(Fintype.card I:ℝ)*Fintype.card I*j≤∑i,∑l,metric w G H g h P Q p x i l):
-  ∃c:ℕ,(C (X^c):L[X][X])∣chart w H h x ∧
-  (c≤u₀ → u₀≤j →
-   let n:ℝ:=Fintype.card I
-   6*(zFlex60 e/n)*(∑i,(valueG w H 4 h P Q x i:ℝ))+recovery60 e*varG w G g x-
-    varRes w H J e h B x-3*(zFlex60 e/n)^2*(∑i,∑l,metric w G H g h P Q p x i l)
-      ≤7131/250*u₀-336957/5000*j):=by
-  subst e
-  have n:=chart_ne f.hSheet.gn w H x
-  obtain ⟨c,u,v,pr⟩:=primitiveFactor n.1
-  have bd:(chart w J B x).natDegree≤ 14:=by
-   by_cases bn:B=0
-   ·subst B
-    cases x
-    ·exact (infinity_ordinate _ _ _).trans f.sheet.bd
-    exact natDegree_map_le.trans f.sheet.bd
-   exact (chart_ne bn w J x).2.trans_le f.sheet.bd
-  have hd:=n.2.trans f.hd
-  have rn:=f.chart_rn x
-  have fn (i:I):form (chart w H h x) 4 (up w P Q x i) (dn Q x i)≠0:=by
-   rw[up,dn,form_place 4 f.hc (f.sheet.pd i)]
-   exact uni_ne (f.fn i) _ _
-  refine ⟨c,⟨u,v⟩,?_⟩
-  intro cu uj N
-  have sum:(∑i,(valueG w H 4 h P Q x i:ℝ))=N*(4*j+u₀):=by
-   simp only[val,Finset.sum_const,Finset.card_univ,nsmul_eq_mul,Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat,N]
-  rw[sum]
-  refine collect65 N j u₀ c _ _ _ (by unfold N;exact_mod_cast pos) (by positivity)
-   (by positivity) (by exact_mod_cast cu) (by exact_mod_cast uj) ke ?_ ?_
-  ·exact_mod_cast zero
-  rw[←sum]
-  rw[v] at hd rn
-  unfold valueG at raw
-  rw[v] at fn raw
-  unfold metric valueG varRes
-  rw[pe,v]
-  have pay:=Outside.billed70 (P:=up w P Q x) (Q:=dn Q x) (c:=c) (h:=u) (B:=chart w J B x)
-   (v:=varG w G g x) (t:=0) (e:=14) (bound:=0) (z:=4) (rate:=20/3)
-   pos ⟨rfl,.inl ⟨rfl,rfl,rfl⟩⟩ (by decide) (by decide) hd bd rn pr (f.posPrim x)
-   (fun i=>uni_ne (f.sheet.qn i) _ _) (f.sheet.local_pair x) fn (by simpa using raw)
-  simpa only[N,Nat.cast_zero,if_neg (by decide:¬(14:ℕ)=13)] using pay
-include f in
-theorem poleT67 (pos:0< Fintype.card I) (he:e=14)
-  (x:Option L) (j u₀:ℕ)
-  (raw:∀i,X^(3*valueG w H 4 h P Q x i+2*varG w G g x) ∣
-    X^(2*j)*form (chart w J B x) e (up w P Q x i) (dn Q x i))
-  (p:Option L→ I→ℕ) (pe:p x=fun _=>0)
-  (val:∀i,valueG w H 4 h P Q x i=4*j+u₀)
-  (ke:(Fintype.card I:ℝ)*Fintype.card I*j≤∑i,∑l,metric w G H g h P Q p x i l):
-  ∃c:ℕ,(C (X^c):L[X][X])∣chart w H h x ∧
-  (∀qcost:ℝ,0≤qcost → 3*(c:ℝ)≤3*j+qcost → u₀≤j →
-   ∀lead:ℝ,0≤lead →
-   let n:ℝ:=Fintype.card I
-   (441/25*j≤lead ∨ 7*n*n*j≤6*∑i,∑l,metric w G H g h P Q p x i l) →
-   6*(zFlex60 e/n)*(∑i,(valueG w H 4 h P Q x i:ℝ))+recovery60 e*varG w G g x-
-    varRes w H J e h B x-3*(zFlex60 e/n)^2*(∑i,∑l,metric w G H g h P Q p x i l)
-      ≤(-289/5)*j+6647/500*u₀+7*qcost+lead):=by
-  subst e
-  have n:=chart_ne f.hSheet.gn w H x
-  obtain ⟨c,u,v,pr⟩:=primitiveFactor n.1
-  have bd:(chart w J B x).natDegree≤ 14:=by
-   by_cases bn:B=0
-   ·subst B
-    cases x
-    ·exact (infinity_ordinate _ _ _).trans f.sheet.bd
-    exact natDegree_map_le.trans f.sheet.bd
-   exact (chart_ne bn w J x).2.trans_le f.sheet.bd
-  have hd:=n.2.trans f.hd
-  have rn:=f.chart_rn x
-  have fn (i:I):form (chart w H h x) 4 (up w P Q x i) (dn Q x i)≠0:=by
-   rw[up,dn,form_place 4 f.hc (f.sheet.pd i)]
-   exact uni_ne (f.fn i) _ _
-  refine ⟨c,⟨u,v⟩,?_⟩
-  intro qcost nn cu uj lead nl N alt
-  have sum:(∑i,(valueG w H 4 h P Q x i:ℝ))=N*(4*j+u₀):=by
-   simp only[val,Finset.sum_const,Finset.card_univ,nsmul_eq_mul,Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat,N]
-  rw[sum]
-  refine collectT67 N j u₀ c _ _ _ qcost lead nl alt (by unfold N;exact_mod_cast pos) (by positivity)
-   (by positivity) cu nn (by exact_mod_cast uj) ke ?_ ?_
-  ·by_cases zero:varG w G g x=0
-   ·exact Or.inl (by rw[zero,Nat.cast_zero])
-   right
-   have prB:=f.posPrim x (Nat.pos_of_ne_zero zero)
-   unfold metric
-   rw[pe]
-   have d:=contactDegree65 (P:=up w P Q x) (Q:=dn Q x)
-     (M:=capV (valueG w H 4 h P Q x) (fun _=>0) (varG w G g x))
-     pos bd prB (fun i=>uni_ne (f.sheet.qn i) _ _) (f.sheet.local_pair x)
-     (10*j+3*u₀+2*varG w G g x)
-     (fun i=>by rw[capV,val];omega)
-     (fun i=>by
-       have h0:=raw i
-       rw[val,show 3*(4*j+u₀)+2*varG w G g x=2*j+(10*j+3*u₀+2*varG w G g x) by omega,
-         pow_add,mul_dvd_mul_iff_left (pow_ne_zero _ X_ne_zero)] at h0
-       exact h0)
-   dsimp only[N] at d ⊢
-   push_cast at d
-   linarith only[d]
-  rw[←sum]
-  rw[v] at hd rn
-  unfold valueG at raw
-  rw[v] at fn raw
-  unfold metric valueG varRes
-  rw[pe,v]
-  have pay:=Outside.billed70 (P:=up w P Q x) (Q:=dn Q x) (c:=c) (h:=u) (B:=chart w J B x)
-   (v:=varG w G g x) (t:=j) (e:=14) (bound:=2) (z:=14/3) (rate:=28/3)
-   pos ⟨rfl,.inr ⟨rfl,rfl,rfl⟩⟩ (by decide) (by decide) hd bd rn pr (f.posPrim x)
-   (fun i=>uni_ne (f.sheet.qn i) _ _) (f.sheet.local_pair x) fn (by simpa using raw)
-  simpa only[N,if_neg (by decide:¬(14:ℕ)=13)] using pay
-end Frame
-end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
-end
-end
-end EarlierProof
-
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
-open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
-open B6407HomogeneousShear (reduced_coprime)
-open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B6407P0Profile
-open B6407ProfileTowerMinors
-open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open scoped Classical BigOperators
-set_option maxHeartbeats 1700000
-set_option maxRecDepth 6300
-local notation "K" => BinaryIRSProfile.Field
-local notation "I" => BinaryIRSProfile.Index
-local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
-local notation (priority := high) "X" => Polynomial.X
-variable {D:KerD45Data}
-attribute [local irreducible] Ndom
-open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
-open B6407Prefix
-open ProximityPrize.SubmissionBinaryLower.Darboux51
-open FifthJet Sections51 Twin.Cool.Link.Root
-namespace Family47
-noncomputable section
-local notation "φ" => algebraMap K[X] RatK
-local notation "E("y")" => eval₂RingHom φ y
-variable {d:Hasse RatK} (N:Native (F:=K) d)
-open Move51 Module Mirror51 Grove
-local notation "L" => AlgebraicClosure K
-variable {dL:Hasse (FractionRing L[X])} (NL:Native (F:=L) dL)
-open Sphere47 Sphere47.Crop51
-open Push
-local notation "ι" => algebraMap K L
-local notation "μ" => mapRingHom ι
-local notation "Ω" => FractionRing L[X]
-local notation "ψ" => algebraMap L[X] Ω
-local notation "V("y")" => eval₂RingHom ψ y
-namespace Field44
-variable {T:K[X]} {ι':Type} {R S':ι'→ L[X]}
-namespace Survey
-variable {ix b:ℕ} {a A:BiPoly L} (t:Survey D T ix b dL a A)
-local notation "W₀" => (1048575+ix)
-local notation "H₀" => (4*(1048575+ix)+cost D)
-local notation "h₀" => (D.f1.map μ)
-open B6430Wall1R AbForce48 LinearJet.Pencil.Reduced.Roof47
-variable {s:KerD45Syzygy D} {r U:K[X]}
-local notation "ordK("x","P")" => rootMultiplicity x (μ P)
-open Twin (unit60)
-open Projective47
-variable {ℓ:ℕ} (sd:Joined60 D T r U ℓ t.P t.Q)
-include NL sd in
-theorem rebate60 (rn:r≠0) (rt:IsCoprime r T) (aux:∃V:K[X],D.gj 2=U*V∧IsCoprime r V)
-  (x:L) (rx:(μ r).eval x=0):
-  t.net68 (some x)≤(if t.tier.e=13 then 17 else if t.tier.e=14 then 7131/250 else 55/2)*(ordK(x,U):ℝ)+(if t.tier.e=14 then ((-289/5):ℝ) else if t.tier.e=13 then 99/16 else 3)*ordK(x,T)-(if t.tier.e=13 then 429/16 else if t.tier.e=14 then 336957/5000 else 40)*ordK(x,r):=by
-  have off:=t.miss60 sd x rx
-  have tx:token D (some x)=0:=by rw[token,off_marks D off]
-  let p:=wage t.P t.Q (target D) (marksLow D T)
-  have px:p (some x)=fun _=>0:=by
-   funext i
-   simp only[p,wage,off_marksLow D T off,ite_self]
-  have n:0< Fintype.card (↥t.labels):=by
-   rw[Fintype.card_coe]
-   exact lt_of_lt_of_le (by decide:0<70000000) t.n
-  obtain ⟨c,div,fee⟩:=t.frame.shared60 n rfl t.tier.low t.tier.high (some x) (μ T)
-    (t.raw NL (some x)) p px
-  have ch:c≤ordK(x,U):=smallR aux x div (by rw[zapply];exact rx)
-  let N:ℝ:=Fintype.card (↥t.labels)
-  let a':=valueG W₀ H₀ 4 h₀ t.P t.Q (some x)
-  let k:=metric W₀ t.tier.G H₀ a h₀ t.P t.Q p (some x)
-  have te:(∑i,(a' i:ℝ))=N*(4*ordK(x,r)+ordK(x,U)):=by
-   simp only[a',t.value60 sd x rx,Finset.sum_const,Finset.card_univ,nsmul_eq_mul,
-     Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat,N]
-  have kl (i j:↥t.labels):(ordK(x,r):ℝ)≤k i j:=by
-   apply kernel60 t.P t.Q _ W₀ x _ sd.det
-   intro l
-   rw[capV,t.value60 sd x rx l]
-   omega
-  have ke:N*N*ordK(x,r)≤∑i,∑j,k i j:=by
-   have k':=Finset.sum_le_sum (s:=Finset.univ) fun i _=>
-     Finset.sum_le_sum (s:=Finset.univ) fun j _=>kl i j
-   simpa only [Finset.sum_const,Finset.card_univ,nsmul_eq_mul,N,mul_assoc] using k'
-  have tz:ordK(x,T)=0:=by
-    apply rootMultiplicity_eq_zero
-    intro tx
-    have g:=IsCoprime.map rt μ
-    obtain ⟨i,j,h⟩:=g
-    have f:=congrArg (eval x) h
-    simp only [eval_add,eval_mul,rx,mul_zero,zero_add,eval_one] at f
-    rw [show (μ T).eval x=0 from tx, mul_zero] at f
-    exact zero_ne_one f
-  by_cases he:t.tier.e=14
-  ·have tz':tord (μ T) (some x)=0:=tz
-   by_cases vp:0<varG W₀ t.tier.G a (some x)
-   ·have jp:0<ordK(x,r):=(rootMultiplicity_pos (Polynomial.map_ne_zero rn)).mpr rx
-    have un(i:↥t.labels):(dn t.Q (some x) i).eval 0≠0:=by
-     change (taylor x (t.Q i)).eval 0≠0
-     rw[taylor_eval,zero_add]
-     obtain ⟨z,w,e⟩:=sd.cop i
-     intro h
-     have eq:=congrArg (eval x) e
-     simp only [eval_add,eval_mul,rx,h,mul_zero,zero_add,eval_one] at eq
-     exact zero_ne_one eq
-    have det(i l:↥t.labels):X^ordK(x,r)∣up W₀ t.P t.Q (some x) i*dn t.Q (some x) l-
-       dn t.Q (some x) i*up W₀ t.P t.Q (some x) l:=by
-     change X^ordK(x,r)∣shifted x (t.P i)*shifted x (t.Q l)-shifted x (t.Q i)*shifted x (t.P l)
-     rw[←map_mul,←map_mul,←map_sub]
-     have z:=_root_.map_dvd (shifted x) ((pow_rootMultiplicity_dvd (μ r) x).trans (sd.det i l))
-     rw[map_pow,map_sub,show shifted x X=X+C x by exact taylor_X x,show shifted x (C x)=C x by exact taylor_C x x,add_sub_cancel_right] at z
-     exact z
-    have bound:=t.frame.pole69 (f:=D.f0.map μ) NL n he x (ordK(x,r)) (ordK(x,U)) jp vp p px
-      (t.value60 sd x rx) kl un det (t.top68 he) t.ct.fc t.eq
-    unfold net68
-    apply sub_le_iff_le_add.mpr
-    unfold excess60
-    simp only[←show p=wage t.P t.Q (target D) (marksLow D T) from rfl,metricW,capW,tx,
-     Nat.add_zero,px,Nat.cast_zero,Finset.sum_const_zero,mul_zero,add_zero,sub_zero]
-    simp only[metric,px] at bound
-    rw[tz,Nat.cast_zero,mul_zero,add_zero]
-    simp [he] at bound ⊢
-    exact bound
-   obtain ⟨c',dv,rate⟩:=t.frame.pole65 n he (some x) (ordK(x,r)) (ordK(x,U))
-    (by omega) (by simpa only[tz',mul_zero,pow_zero,one_mul] using t.raw NL (some x)) p px
-    (t.value60 sd x rx) ke
-   have xu:ordK(x,U)≤ordK(x,r):=
-    (le_rootMultiplicity_iff (Polynomial.map_ne_zero rn)).mpr
-      ((pow_rootMultiplicity_dvd (μ U) x).trans (map_dvd μ sd.uv68))
-   have bound:=rate (smallR aux x dv (by rw[zapply];exact rx)) xu
-   apply (t.leNet68 _).trans
-   unfold excess60
-   simp only[←show p=wage t.P t.Q (target D) (marksLow D T) from rfl,metricW,capW,tx,
-    Nat.add_zero,px,Nat.cast_zero,Finset.sum_const_zero,mul_zero,add_zero,sub_zero]
-   simp only[metric,px] at bound
-   rw[tz,Nat.cast_zero,mul_zero,add_zero]
-   simp [he] at bound ⊢
-   exact bound
-  apply (t.leNet68 _).trans
-  simp only [if_neg he]
-  have pay:=earn60 t.tier.e t.tier.low t.tier.high N _ _ _ _ _ _ _ _ (by unfold N;exact_mod_cast n)
-   (Nat.cast_nonneg _) (Nat.cast_nonneg _) te ke fee
-  have e:(if t.tier.e=13 then 1/2 else 31/2)*(c:ℝ)+(if t.tier.e=13 then 16 else 19)*tord (μ T) (some x)+
-    (if t.tier.e=13 then 33/2 else if t.tier.e=14 then 13 else 12)*ordK(x,U)-(if t.tier.e=13 then 429/16 else 44)*ordK(x,r)≤
-    (if t.tier.e=13 then 17 else if t.tier.e=14 then 7131/250 else 55/2)*(ordK(x,U):ℝ)+(if t.tier.e=13 then 99/16 else 3)*ordK(x,T)-(if t.tier.e=13 then 429/16 else 40)*ordK(x,r):=by
-   rw[show tord (μ T) (some x)=ordK(x,T) from rfl]
-   have hc:(c:ℝ)≤ordK(x,U):=by exact_mod_cast ch
-   have hu:0≤(ordK(x,U):ℝ):=Nat.cast_nonneg _
-   have ht:0≤(ordK(x,T):ℝ):=Nat.cast_nonneg _
-   rw[tz,Nat.cast_zero]
-   split_ifs <;> linarith only[hc,hu,Nat.cast_nonneg (α:=ℝ) (ordK(x,r))]
-  unfold excess60
-  simp only[←show p=wage t.P t.Q (target D) (marksLow D T) from rfl,metricW,capW,tx,
-   Nat.add_zero,px,Nat.cast_zero,Finset.sum_const_zero,mul_zero,add_zero,sub_zero]
-  simp only[k,metric,px] at pay
-  simp only [if_neg he] at e pay
-  exact pay.trans e
-end Survey
-end Field44
-end
-end Family47
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end UnitFlexRebate60
+set_option Elab.async false
+namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
+set_option autoImplicit false
+set_option maxHeartbeats 49000000
+set_option maxRecDepth 7200
+set_option linter.unusedVariables false
+set_option linter.unusedSimpArgs false
+theorem F128Mass73x260m0:RulesB72 .f 128 ⟨149225245565713710332311450999124480,134291854209268632033403341552176128,-113266563130163878798534637042675200,5990325568567741247250669875025972,81506943996724788463031359472240588,-87497269565292529710282029347266560,5990325568567741247250669875025972,0,25556778437677209943610363065834178,0,3410769644248665991429809339842560,0,-59789072638918007657083867080053954,0,4054792307499121810619537813568902,254418959859001002240463665057752,1426888217644817246929477494353503⟩:=by
+ constructor
+ ·intro k r e w a H c b v i p T u z L xT yT h lev hb0 hz cost
+  norm_num[Level53] at lev
+  subst H
+  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
+  have boost0:0≤25*max (T-2) 0:=by omega
+  have boost1:25*(T-2)≤25*max (T-2) 0:=by omega
+  change ZeroP45 _ _ _ _ _ at cost
+  have cc:4*(k-r+w)≤ -128 ∨ 0≤4*(k-r+w):=by omega
+  rcases cost with ⟨t0,l0,x0,y0⟩|⟨t0,y0⟩|⟨t0,y0⟩
+  ·linarith only[h.q.hc,h.q.hi,h.bi,h.pay.pos,re,un,ezr,boost0,t0,l0,x0,y0]
+  ·rcases h.noGPay with d0x0|⟨d0x0,d0x1⟩|d0x0;linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.hv.1,h.q.hv.2,h.bi,h.pay.pos,ut,ez,az,hz.hw,boost0,boost1,t0,y0,d0x0];linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.hv.2,h.bi,h.limit,h.pay.pos,re,ezr,erz,az,boost0,boost1,t0,y0,d0x1];rcases h.zeros60 with ⟨d1x0,d1x1⟩|⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩;linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.hv.2,h.bi,h.limit,h.pay.pos,re,ezr,erz,az,boost0,boost1,t0,y0,d1x1];linarith only[h.q.hc,h.q.hL,h.q.hX,h.bi,h.limit,h.pay.pos,ue,rb,ez,ezr,boost0,boost1,t0,y0,d0x0,d1x1];linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hr,h.bi,h.limit,ut,ur,erz,boost0,t0,y0,d1x0,d1x3];rcases h.zero67 with d2x0|d2x0|d2x0|⟨d2x0,d2x1⟩|d2x0|d2x0|d2x0;linarith only[d1x0,d2x0];linarith only[h.q.hc,h.q.hL,h.q.hX,h.bi,h.limit,h.pay.pos,ue,rb,ez,ezr,boost0,boost1,t0,y0,d0x0,d2x0];linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.bi,h.limit,ut,ur,ezr,erz,boost0,t0,y0,d1x0,d2x0];linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hr,h.bi,h.limit,ur,ezr,erz,boost0,t0,y0,d2x1];linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hr,h.bi,ut,av,ur,erz,boost0,t0,y0,d1x0,d1x3,d2x0];linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hr,h.bi,h.limit,ur,ezr,erz,boost0,t0,y0,d1x3,d2x0];linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hr,h.bi,h.limit,h.oddLimit,ut,yn,ezr,erz,boost0,t0,y0,d1x0,d2x0];linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.2,h.bi,re,ut,av,erz,az,boost0,t0,y0,d1x0,d1x2,d1x3];rcases h.zero67 with d2x0|d2x0|d2x0|⟨d2x0,d2x1⟩|d2x0|d2x0|d2x0;linarith only[d1x0,d2x0];linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.2,h.q.hi,h.q.hr,h.bi,h.limit,ez,ezr,boost0,t0,y0,d0x0,d2x0];linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.q.hv.1,h.bi,h.limit,ut,ezr,erz,boost0,t0,y0,d1x0,d2x0];linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hr,h.bi,h.limit,ur,ezr,erz,boost0,t0,y0,d2x1];linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hr,h.bi,h.oddLimit,ut,av,yn,erz,boost0,t0,y0,d1x0,d1x3,d2x0];linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hr,h.bi,h.limit,ur,ezr,erz,boost0,t0,y0,d1x3,d2x0];linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hr,h.bi,h.limit,ur,ezr,erz,boost0,t0,y0,d1x3,d2x0];rcases h.zero67 with d2x0|d2x0|d2x0|⟨d2x0,d2x1⟩|d2x0|d2x0|d2x0;linarith only[d1x0,d2x0];linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.2,h.q.hi,h.q.hr,h.bi,h.limit,ez,ezr,boost0,t0,y0,d0x0,d2x0];linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.q.hv.1,h.bi,h.limit,ut,ezr,erz,boost0,t0,y0,d1x0,d2x0];linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.q.hv.1,h.q.hr,h.bi,h.limit,ezr,erz,boost0,t0,y0,d2x1];linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hr,h.bi,ut,av,ur,erz,boost0,t0,y0,d1x0,d1x3,d2x0];linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hr,h.bi,h.limit,ur,ezr,erz,boost0,t0,y0,d1x3,d2x0];linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.bi,h.limit,h.oddLimit,ur,yn,ezr,erz,boost0,t0,y0,d1x3,d2x0]
+  ·have tf:4*(k-r+w)≤ -128:=by omega
+   rcases h.fix with d0x0|⟨d0x0,d0x1,d0x2⟩
+   ·rcases h.neg hz with d1x0|⟨d1x0,d1x1⟩
+    ·rcases splitGap53 h.q.hp (by decide) (15) with d2x0|d2x0
+     ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.2,h.bi,h.pay.pos,ut,ez,kwz,boost0,tf,y0,d0x0,d2x0]
+     ·rcases splitMultiple53 hb0 (by decide) (-2) with d3x0|d3x0
+      ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.2,h.b0,h.so,h.pay.pos,h.pay.floor,ut,av,kwz,boost0,boost1,y0,d1x0,d3x0]
+      ·rcases h.vCases with d4x0|⟨d4x0,d4x1,d4x2,d4x3,d4x4,d4x5⟩
+       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.hi,h.bi,h.pay.pos,ut,boost0,y0,d0x0,d2x0,d3x0,d4x0]
+       ·obtain ⟨ve,vr,vw,_⟩:=hz.hv d4x0
+        linarith only[h.q.hc,h.q.hL,h.q.hX,h.b0,h.so,h.pay.pos,h.pay.floor,av,boost0,tf,y0,d1x0,d4x1,d4x3,ve]
+    ·rcases splitGap53 h.q.hp (by decide) (15) with d2x0|d2x0
+     ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.2,h.bi,h.pay.pos,ut,ez,kwz,boost0,tf,y0,d0x0,d2x0]
+     ·rcases splitMultiple53 hb0 (by decide) (-2) with d3x0|d3x0
+      ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.2,h.q.ha,h.bi,h.so,h.pay.pos,h.pay.floor,uv,ez,kwz,boost0,y0,d3x0]
+      ·rcases h.vCases with d4x0|⟨d4x0,d4x1,d4x2,d4x3,d4x4,d4x5⟩
+       ·linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.hi,h.bi,h.pay.pos,ut,boost0,y0,d0x0,d2x0,d3x0,d4x0]
+       ·obtain ⟨ve,vr,vw,_⟩:=hz.hv d4x0
+        rcases splitGap53 h.q.hp (by decide) (16) with d5x0|d5x0;linarith only[tf,d1x1,d4x0,ve,d5x0];linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.q.hv.2,h.bi,h.so,h.pay.floor,av,boost0,y0,d3x0,d4x1,d5x0]
+   ·rcases h.uCases with d1x0|⟨d1x0,d1x1,d1x2,d1x3,d1x4⟩;rcases splitGap53 h.q.hp (by decide) (15) with d2x0|d2x0;linarith only[h.q.hv.1,ez,kwz,tf,d2x0];rcases h.neg hz with d3x0|⟨d3x0,d3x1⟩;rcases splitGap53 h.modT (by decide) (0) with d4x0|d4x0;linarith only[d0x0,d1x0,d4x0];linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.2,h.q.ha,h.b0,h.so,h.pay.pos,un,ez,kwz,boost1,y0,d0x2,d2x0,d4x0];linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.ha,h.bi,h.pay.pos,ez,kwz,boost0,boost1,y0,d0x1,d0x2,d1x0,d2x0,d3x0];linarith only[h.q.hc,h.q.hL,h.q.hX,h.bi,h.pay.pos,uv,uk,ez,kwz,boost0,boost1,tf,y0,d0x2,d1x0,d1x2]
+ ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 hg ie hw hf hp cost
+  norm_num[Level53] at lev
+  subst H
+  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨ef,gr,her,lf⟩:=h.outside hg hw hf
+  have boost0:0≤25*max (T-2) 0:=by omega
+  have boost1:25*(T-2)≤25*max (T-2) 0:=by omega
+  obtain ⟨cost,more⟩:=cost
+  rcases cost with ⟨z0x0,z0x1⟩|⟨z0x0,z0x1⟩;rcases hf with d0x0|d0x0;rcases more (by omega) with d1x0|d1x0;linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.2,h.q.ha,h.q.hs,h.b0,h.so,h.pay.pos,h.pay.floor,av,hg,boost0,z0x1,d0x0,d1x0];linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.2,h.bi,h.so,h.pay.pos,h.pay.floor,uv,av,hg,lf,boost0,boost1,z0x1,d0x0,d1x0];rcases more (by omega) with d1x0|d1x0;linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.2,h.q.hi,h.q.ha,h.b0,h.so,h.pay.pos,h.pay.floor,av,hg,boost0,z0x0,z0x1,d1x0];linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.2,h.q.hv.2,h.b0,h.so,h.pay.pos,h.pay.floor,av,hg,boost0,z0x0,z0x1,d0x0,d1x0];linarith only[h.q.hL,h.q.hX,h.q.he.2,h.q.hi,h.bi,h.so,h.pay.pos,h.pay.floor,uv,av,cm,gr,her,boost0,z0x0,z0x1]
+ ·intro k r e w a H G c b v i p T u z L xT yT h lev hg ie hk hs hv hL hX cost
+  norm_num[Level53] at lev
+  subst H
+  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have rv:2*v≤r:=h.twoV73 hv
+  have boost0:0≤25*max (T-2) 0:=by omega
+  have boost1:25*(T-2)≤25*max (T-2) 0:=by omega
+  obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
+  rcases h.step hg with g0x0|g0x0
+  ·specialize eqn g0x0
+   simp only[Mode53.spec,gSpec45,pSpec45] at eqn
+   rcases eqn with ⟨wax0,wax1⟩|⟨wax0,wax1,wax2,wax3⟩|⟨wax0,wax1,wax2,wax3⟩|⟨wax0,wax1,wax2⟩
+   ·rcases nu with d0x0|d0x0;linarith only[h.q.hc,h.q.he.2,h.q.ha,h.q.hs,h.bi,h.so,h.pay.pos,h.pay.floor,av,hg,hs,boost0,lmu,xmu,wax0,wax1,d0x0];linarith only[h.q.hc,h.q.he.2,h.bi,h.so,h.pay.pos,h.pay.floor,uv,av,rb,hg,hk,hX,boost0,boost1,lmu,wax0,wax1,d0x0]
+   ·rcases nu with d0x0|d0x0;linarith only[h.q.hc,h.q.he.2,h.q.ha,h.q.hs,h.bi,h.so,h.pay.pos,h.pay.floor,av,hg,hs,boost0,xmu,wax0,wax1,wax3,d0x0];linarith only[h.q.hc,h.q.he.2,h.bi,h.so,h.pay.pos,h.pay.floor,uv,av,rb,hg,hk,boost0,boost1,xmu,wax0,wax1,wax3,d0x0]
+   ·rcases nu with d0x0|d0x0;linarith only[h.q.hc,h.q.he.2,h.q.ha,h.q.hs,h.bi,h.so,h.pay.pos,h.pay.floor,av,hg,hs,boost0,lmu,xmu,wax0,wax3,d0x0];rcases splitGap53 h.q.hp (by decide) (31) with d1x0|d1x0;rcases h.fix with d2x0|⟨d2x0,d2x1,d2x2⟩;linarith only[h.q.hc,h.q.he.2,h.q.hv.2,h.bi,h.pay.pos,ut,hg,hk,boost0,lmu,xmu,wax0,wax3,d0x0,d1x0,d2x0];rcases h.cash67 with d3x0|⟨d3x0,d3x1⟩;linarith only[d2x0,d3x0];rcases step53 k (20) with d4x0|d4x0;linarith only[h.q.hc,h.q.he.2,h.q.hv.2,h.b0,h.so,h.pay.pos,ut,hg,hk,boost0,boost1,lmu,xmu,wax0,wax3,d0x0,d4x0];linarith only[h.q.hc,h.q.he.2,h.q.hv.2,h.bi,um,av,hg,hk,boost0,boost1,lmu,xmu,wax0,wax3,d0x0,d1x0,d3x1,d4x0];linarith only[h.q.hi,h.q.hv.2,h.bi,h.pay.pos,uv,cm,hk,boost0,g0x0,wax1,wax2,wax3,d1x0]
+   ·rcases nu with d0x0|d0x0
+    ·linarith only[h.q.hc,h.q.he.2,h.q.hv.1,h.q.hv.2,h.q.hK,h.so,h.limit,h.pay.floor,av,cm,hs,rv,boost0,lmu,xmu,wax2,d0x0]
+    ·rcases h.vCases with d1x0|⟨d1x0,d1x1,d1x2,d1x3,d1x4,d1x5⟩
+     ·linarith only[h.q.hi,h.bi,h.pay.pos,ue,cm,hk,boost0,g0x0,wax0,wax1,wax2,d1x0]
+     ·have vr:=hv d1x0
+      rcases nearDiv53 nuq with d2x0|⟨d2x0,d2x1⟩;linarith only[h.q.he.2,h.bi,h.so,h.pay.pos,h.pay.floor,av,cm,hk,rv,boost0,g0x0,wax0,wax1,wax2,d0x0,d1x1,d2x0];rcases splitGap53 h.q.hp (by decide) (0) with d3x0|d3x0;linarith only[h.q.he.2,rv,d1x0,d3x0];linarith only[h.q.hi,h.q.hv.2,h.bi,h.pay.pos,av,cm,hk,boost0,g0x0,wax1,wax2,d1x1,d2x0,d3x0]
+  ·have y:=rest (by omega)
+   simp only[Mode53.spec,gSpec45,pSpec45] at y
+   rcases nu with d0x0|d0x0
+   ·linarith only[h.q.he.2,h.q.hi,h.q.hv.2,h.q.hr,h.q.ha,h.q.hs,h.bi,h.pay.pos,av,cm,hs,boost0,lmu,xmu,g0x0,y,d0x0]
+   ·rcases nearDiv53 nuq with d1x0|⟨d1x0,d1x1⟩
+    ·linarith only[h.q.he.2,h.bi,h.so,h.pay.pos,h.pay.floor,uv,av,cm,rb,hk,boost0,boost1,lmu,xmu,g0x0,y,d0x0,d1x0]
+    ·rcases h.bucket hg with d2x0|⟨d2x0,d2x1⟩|⟨d2x0,d2x1⟩|⟨d2x0,d2x1⟩
+     ·linarith only[g0x0,d2x0]
+     ·linarith only[h.q.he.2,h.bi,h.so,h.pay.floor,re,ut,av,rb,hk,rv,boost0,boost1,xmu,g0x0,y,d1x0,d1x1,d2x1]
+     ·rcases h.vCases with d3x0|⟨d3x0,d3x1,d3x2,d3x3,d3x4,d3x5⟩
+      ·linarith only[h.q.hi,h.bi,h.pay.pos,ue,hk,boost0,xmu,y,d1x0,d1x1,d2x0,d2x1,d3x0]
+      ·have vr:=hv d3x0
+       rcases splitGap53 h.q.hp (by decide) (0) with d4x0|d4x0;linarith only[h.q.he.2,rv,d3x0,d4x0];linarith only[h.q.hi,h.q.hv.2,h.bi,h.pay.pos,av,hk,boost0,xmu,y,d1x0,d1x1,d2x0,d2x1,d3x1,d4x0]
+     ·linarith only[h.q.he.2,h.q.hi,h.bi,h.so,h.pay.floor,re,ut,av,cm,hk,rv,boost0,boost1,xmu,y,d1x0,d1x1,d2x1]
+ ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 high cost
+  norm_num[Level53] at lev
+  subst H
+  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have hg:=high.hi
+  have ie:=high.src
+  have hw:r+1≤w:=high.hw
+  obtain ⟨lm,la,lb⟩:=h.peak high
+  have boost0:0≤25*max (T-2) 0:=by omega
+  have boost1:25*(T-2)≤25*max (T-2) 0:=by omega
+  obtain ⟨rest,hb2,hb3,one,se⟩:=cost
+  rcases h.bucket hg with g0x0|⟨g0x0,g0x1⟩|⟨g0x0,g0x1⟩|⟨g0x0,g0x1⟩
+  ·specialize one g0x0
+   simp only[Main,Mode53.spec,gSpec45,pSpec45] at one
+   rcases one with ⟨wax0,wax1,wax2,wax3⟩|⟨wax0,wax1,wax2⟩|⟨wax0,wax1,wax2⟩|⟨wax0,wax1⟩|⟨wax0,wax1,wax2,wax3⟩|⟨wax0,wax1,wax2⟩|⟨wax0,wax1,wax2,_⟩|⟨wax0,wax1⟩
+   ·linarith only[h.q.hc,h.q.he.2,h.q.ha,h.q.hs,h.b0,h.so,h.pay.pos,h.pay.floor,av,hg,high.eq,boost0,wax0,wax1,wax2,wax3]
+   ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hs,h.b0,h.pay.pos,h.pay.floor,av,hg,la,lb,high.eq,boost0,boost1,wax0,wax1,wax2]
+   ·linarith only[h.q.hc,h.q.hX,h.q.he.2,h.q.hs,h.b0,h.pay.pos,h.pay.floor,av,hg,la,lb,high.eq,boost0,boost1,wax0,wax1,wax2]
+   ·rcases step53 r (116) with d0x0|d0x0;rcases h.vCases with d1x0|⟨d1x0,d1x1,d1x2,d1x3,d1x4,d1x5⟩;rcases step53 r (115) with d2x0|d2x0;linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.2,h.q.hv.1,h.q.ha,h.b0,h.pay.pos,av,hg,la,high.eq,boost0,wax0,wax1,d2x0];rcases h.uCases with d3x0|⟨d3x0,d3x1,d3x2,d3x3,d3x4⟩;linarith only[h.q.hL,h.q.hX,h.q.he.2,h.q.hi,h.bi,h.pay.pos,cm,boost0,g0x0,wax0,wax1,d1x0,d2x0,d3x0];linarith only[h.q.hc,h.q.hL,h.q.hX,h.q.he.2,h.q.hv.1,h.b0,h.so,h.pay.pos,av,hg,high.eq,boost0,wax0,wax1,d0x0,d3x2];linarith only[hg,high.eq,wax0,d0x0,d1x1,d1x3];linarith only[h.q.hL,h.q.hX,h.q.he.2,h.q.hi,h.q.hv.2,h.bi,h.pay.pos,uv,cm,boost0,g0x0,wax0,wax1,d0x0]
+   ·linarith only[h.q.hc,h.q.he.2,h.q.ha,h.q.hs,h.b0,h.pay.pos,h.pay.floor,av,hg,la,high.eq,boost0,wax0,wax1,wax2,wax3]
+   ·linarith only[h.q.hc,h.q.hL,h.q.he.2,h.q.hi,h.q.hv.2,h.b0,h.pay.pos,un,av,hg,la,high.eq,boost0,wax0,wax1,wax2]
+   ·rcases h.mains60 high with ⟨d0x0,d0x1⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3⟩|⟨d0x0,d0x1,d0x2,d0x3,d0x4⟩|⟨d0x0,d0x1,d0x2,d0x3,d0x4⟩;linarith only[h.q.hc,h.q.hX,h.q.he.2,h.q.ha,h.bi,h.pay.pos,av,lm,high.w2,high.w5,boost0,boost1,g0x0,wax0,wax1,wax2,d0x1];rcases step53 p (373) with d1x0|d1x0;linarith only[h.q.hX,h.q.he.2,h.q.hv.2,h.q.ha,h.bi,ut,cm,high.eq,boost0,g0x0,wax0,wax1,wax2,d0x0,d0x1,d0x3,d1x0];rcases h.vCases with d2x0|⟨d2x0,d2x1,d2x2,d2x3,d2x4,d2x5⟩;rcases step53 b (0) with d3x0|d3x0;linarith only[h.q.hX,h.q.he.2,h.q.ha,av,cm,high.eq,high.w2,boost0,g0x0,wax0,wax1,wax2,d0x2,d0x3,d1x0,d3x0];linarith only[h.q.hc,h.q.hX,h.q.he.2,h.q.ha,h.bi,av,cm,lm,boost0,wax0,wax1,wax2,d1x0,d2x0,d3x0];linarith only[h.q.hX,h.q.he.2,h.bi,av,cm,high.eq,high.w2,boost0,g0x0,wax0,wax1,wax2,d0x2,d0x3,d1x0,d2x1];rcases h.vCases with d1x0|⟨d1x0,d1x1,d1x2,d1x3,d1x4,d1x5⟩;rcases step53 r (85) with d2x0|d2x0;linarith only[h.q.hc,h.q.hX,h.q.he.2,h.q.ha,h.bi,av,hg,lm,high.w2,boost0,wax0,wax1,wax2,d0x1,d0x3,d2x0];linarith only[h.q.hX,h.q.he.2,h.q.hi,h.bi,ut,cm,lm,high.eq,boost0,g0x0,wax0,wax1,wax2,d0x0,d0x3,d1x0,d2x0];linarith only[h.q.hX,h.q.he.2,h.q.hi,h.bi,av,cm,high.eq,high.w2,boost0,g0x0,wax0,wax1,wax2,d0x3,d1x0,d1x1];linarith only[h.q.hX,h.q.hv.2,h.q.ha,h.bi,av,cm,lm,high.w2,high.w5,boost0,g0x0,wax0,wax1,wax2,d0x3,d0x4];linarith only[h.q.hX,h.q.hv.2,h.bi,ut,av,cm,lm,high.w2,high.w5,boost0,boost1,g0x0,wax0,wax1,wax2,d0x3,d0x4]
+   ·rcases se g0x0 wax0 with ⟨eq7,y7⟩|ge8
+    ·simp only at y7
+     linarith only[h.q.hL,h.q.hX,h.q.he.2,h.q.hv.2,h.q.ha,h.bi,h.pay.floor,av,cm,lm,high.w2,high.w5,boost0,g0x0,wax0,y7]
+    ·linarith only[h.q.hL,h.q.hX,h.q.he.2,h.q.hv.2,h.q.ha,h.bi,h.pay.floor,av,cm,lm,high.w2,high.w5,boost0,g0x0,wax1,ge8]
+  ·have y:=rest (by omega)
+   simp only[Mode53.spec,gSpec45,pSpec45] at y
+   linarith only[h.q.hL,h.q.hX,h.q.he.2,h.q.hs,h.pay.pos,h.pay.floor,av,la,lb,high.eq,high.w2,high.w5,boost0,boost1,g0x0,g0x1,y]
+  ·have y:=rest (by omega)
+   simp only[Mode53.spec,gSpec45,pSpec45] at y
+   linarith only[h.q.hL,h.q.hX,h.q.he.2,h.q.hs,h.pay.pos,h.pay.floor,av,la,lb,high.eq,high.w2,high.w5,boost0,boost1,g0x0,g0x1,y]
+  ·have y:=rest (by omega)
+   simp only[Mode53.spec,gSpec45,pSpec45] at y
+   linarith only[h.q.hL,h.q.hX,h.q.he.2,h.q.hs,h.limit,h.pay.pos,h.pay.floor,av,la,lb,high.eq,high.w2,high.w5,boost0,boost1,g0x1,y]

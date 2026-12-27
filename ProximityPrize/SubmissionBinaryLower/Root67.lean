@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.JGrid53
-
 set_option linter.all false
-
+set_option Elab.async false
 section UnitJLinear53
 section
 set_option maxHeartbeats 1700000
@@ -1034,32 +1033,6 @@ local notation "E" => FractionRing K[X]
 local notation "emb" => (algebraMap BF64 K)
 attribute [local irreducible] Ndom
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
-theorem joint8_63 (A:NativeAlphaData s p q R T)
-  (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
-  (J e:K[X]) (jn:J≠0) (en:e≠0)
-  (gd:A.secondG B=J^(2^3)) (ed:B.den=e^(2^3))
-  (num:2^3*J.natDegree=524288+B.den.natDegree)
-  (sites:Finset L):
-  let U:=alphaY (C A.eta) B.num B.den
-  59920≤(U.natDegree:ℤ) ∨ 96*Mass (A.secondG B) U sites≤2097152+35*(U.natDegree:ℤ):=by
- intro U
- obtain ⟨S,a,f,dy,dz,bound⟩:=prepare A B 3 J e jn en gd ed num sites low3 high3 65536
-  (by decide) (linear_degree emb low3 4 (by decide) (by decide +kernel)) split3
- change S.U.natDegree=U.natDegree at dy
- change ∀ M:ℕ,Witness S M→Mass (A.secondG B) U sites≤(M:ℤ) at bound
- have t:S.U.natDegree=max (32*S.e.natDegree+16) (32*a.natDegree):=f.top
- by_cases hi:59920≤S.U.natDegree
- ·left;omega
- right
- have hd:(linear emb high3).natDegree=65536:=linear_degree emb high3 16 (by decide) (by decide +kernel)
- let c:=S.U.natDegree/32
- let M:=(65536+S.U.natDegree+3*c)/3
- have cut:=f.rectCut53 hd 1 c (3*c) 3 M
-  (by unfold c;omega) (by unfold c;omega) (by unfold c;omega)
-  (by decide) (by decide) (by unfold M;omega) (by omega)
- have v:=bound _ (f.witness cut)
- unfold M c at v
- omega
 end ProximityPrize.SubmissionBinaryLower.B6444Jet
 end
 

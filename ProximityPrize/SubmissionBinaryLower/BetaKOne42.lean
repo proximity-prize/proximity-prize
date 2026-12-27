@@ -1,8 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.LightIdentity54
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalFourthErrorOrders6407
-
 set_option linter.all false
-
+set_option Elab.async false
 section UnitPDCPole48
 section
 section

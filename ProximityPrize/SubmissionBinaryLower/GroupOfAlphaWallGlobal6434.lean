@@ -1,12 +1,10 @@
 import ProximityPrize.SubmissionBinaryLower.WallMass12869
-import ProximityPrize.SubmissionBinaryLower.WallMass6469
-import ProximityPrize.SubmissionBinaryLower.TSharp68
+
 import ProximityPrize.SubmissionBinaryLower.TLongCaps68
+
 import ProximityPrize.SubmissionBinaryLower.WallLaw67
 import ProximityPrize.SubmissionBinaryLower.WallMass12868
-
-
-
+set_option linter.all false
 set_option Elab.async false
 section
 set_option maxHeartbeats 3500000
@@ -54,9 +52,7 @@ private lemma wall_point {kind:TerminalSiteKind} {n:TerminalPointNumbers}
    omega
  have hn:=pr.second_numerator_nonneg
  have hg':0=n.secondNumerator∨H≤n.secondNumerator:=by
-  rcases eq_or_lt_of_le hn with h|h
-  ·exact Or.inl h
-  ·exact Or.inr (Int.le_of_dvd h hg)
+  rcases eq_or_lt_of_le hn with h|h;exact Or.inl h;exact Or.inr (Int.le_of_dvd h hg)
  have hr:0≤r:=by
   by_cases h:n.secondNumerator=0
   ·exact (wall1_caseA_bounds pr h).2.1
@@ -127,7 +123,7 @@ theorem native_terminal_wall1_mass_global_6435
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<518751)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<520856)
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -213,7 +209,7 @@ theorem native_terminal_wall1_I_global_6434
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<518751)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<520856)
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)

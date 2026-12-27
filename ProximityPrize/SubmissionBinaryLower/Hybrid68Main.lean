@@ -1,8 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfP64StripOrders41
 import ProximityPrize.SubmissionBinaryLower.GroupOfHardScalarResidual6407
-
 set_option linter.all false
-
+set_option Elab.async false
 section UnitBinary6407Hybrid12
 section
 set_option maxHeartbeats 800000
@@ -12,7 +11,7 @@ section
 Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
 including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
 machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1477140`, and cofactor defect budget `Δ_max`).
+agreement threshold `A = 1477060`, and cofactor defect budget `Δ_max`).
 Key improvements over P64's standalone C7 bound:
 1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
   any quadratic `Δ_max²` penalty and giving `2 h w - h² wY - S₂ ≤ P₀ h² + 2 Δ_max h`.
@@ -174,7 +173,7 @@ section
 Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
 including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
 machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1477140`, and cofactor defect budget `Δ_max`).
+agreement threshold `A = 1477060`, and cofactor defect budget `Δ_max`).
 Key improvements over P64's standalone C7 bound:
 1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
   any quadratic `Δ_max²` penalty and giving `2 h w - h² wY - S₂ ≤ P₀ h² + 2 Δ_max h`.
@@ -266,7 +265,7 @@ section
 Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
 including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
 machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1477140`, and cofactor defect budget `Δ_max`).
+agreement threshold `A = 1477060`, and cofactor defect budget `Δ_max`).
 Key improvements over P64's standalone C7 bound:
 1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
   any quadratic `Δ_max²` penalty and giving `2 h w - h² wY - S₂ ≤ P₀ h² + 2 Δ_max h`.
@@ -487,7 +486,7 @@ section
 Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
 including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
 machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1477140`, and cofactor defect budget `Δ_max`).
+agreement threshold `A = 1477060`, and cofactor defect budget `Δ_max`).
 Key improvements over P64's standalone C7 bound:
 1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
   any quadratic `Δ_max²` penalty and giving `2 h w - h² wY - S₂ ≤ P₀ h² + 2 Δ_max h`.
@@ -678,7 +677,7 @@ section
 Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
 including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
 machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1477140`, and cofactor defect budget `Δ_max`).
+agreement threshold `A = 1477060`, and cofactor defect budget `Δ_max`).
 Key improvements over P64's standalone C7 bound:
 1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
   any quadratic `Δ_max²` penalty and giving `2 h w - h² wY - S₂ ≤ P₀ h² + 2 Δ_max h`.
@@ -900,7 +899,7 @@ section
 Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
 including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
 machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1477140`, and cofactor defect budget `Δ_max`).
+agreement threshold `A = 1477060`, and cofactor defect budget `Δ_max`).
 Key improvements over P64's standalone C7 bound:
 1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
   any quadratic `Δ_max²` penalty and giving `2 h w - h² wY - S₂ ≤ P₀ h² + 2 Δ_max h`.
@@ -1150,7 +1149,7 @@ section
 Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
 including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
 machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1477140`, and cofactor defect budget `Δ_max`).
+agreement threshold `A = 1477060`, and cofactor defect budget `Δ_max`).
 Key improvements over P64's standalone C7 bound:
 1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
   any quadratic `Δ_max²` penalty and giving `2 h w - h² wY - S₂ ≤ P₀ h² + 2 Δ_max h`.
@@ -1343,7 +1342,7 @@ section
 Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
 including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
 machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1477140`, and cofactor defect budget `Δ_max`).
+agreement threshold `A = 1477060`, and cofactor defect budget `Δ_max`).
 Key improvements over P64's standalone C7 bound:
 1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
   any quadratic `Δ_max²` penalty and giving `2 h w - h² wY - S₂ ≤ P₀ h² + 2 Δ_max h`.
@@ -1789,7 +1788,7 @@ section
 Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
 including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
 machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1477140`, and cofactor defect budget `Δ_max`).
+agreement threshold `A = 1477060`, and cofactor defect budget `Δ_max`).
 Key improvements over P64's standalone C7 bound:
 1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
   any quadratic `Δ_max²` penalty and giving `2 h w - h² wY - S₂ ≤ P₀ h² + 2 Δ_max h`.
@@ -1992,7 +1991,7 @@ section
 Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
 including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
 machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1477140`, and cofactor defect budget `Δ_max`).
+agreement threshold `A = 1477060`, and cofactor defect budget `Δ_max`).
 Key improvements over P64's standalone C7 bound:
 1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
   any quadratic `Δ_max²` penalty and giving `2 h w - h² wY - S₂ ≤ P₀ h² + 2 Δ_max h`.
@@ -2052,7 +2051,7 @@ section
 Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
 including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
 machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1477140`, and cofactor defect budget `Δ_max`).
+agreement threshold `A = 1477060`, and cofactor defect budget `Δ_max`).
 Key improvements over P64's standalone C7 bound:
 1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
   any quadratic `Δ_max²` penalty and giving `2 h w - h² wY - S₂ ≤ P₀ h² + 2 Δ_max h`.
@@ -2155,7 +2154,7 @@ section
 Unifies ArkLib's ordinary power-equation bound (for low-degree factors `R.natDegree ≤ h_0`,
 including the bottom of any Frobenius descent chain!) with P64's Bessel/profile/shortening
 machinery (for high-degree factors `R.natDegree > h_0`, generalized to arbitrary `q₀ ∈ {1, 2}`,
-agreement threshold `A = 1477140`, and cofactor defect budget `Δ_max`).
+agreement threshold `A = 1477060`, and cofactor defect budget `Δ_max`).
 Key improvements over P64's standalone C7 bound:
 1. Exact completed-square profile bound (`(8(w - h·wY) - (2C₀ - wY - 2))² ≥ 0`), eliminating
   any quadratic `Δ_max²` penalty and giving `2 h w - h² wY - S₂ ≤ P₀ h² + 2 Δ_max h`.

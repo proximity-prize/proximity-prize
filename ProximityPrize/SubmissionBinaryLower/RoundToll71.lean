@@ -1,18 +1,20 @@
-import ProximityPrize.SubmissionBinaryLower.RoundCost71
+import ProximityPrize.SubmissionBinaryLower.FlatCost72
 import ProximityPrize.SubmissionBinaryLower.RatioStep70
 set_option linter.all false
-set_option maxHeartbeats 1800000
+set_option Elab.async false
+set_option maxHeartbeats 2400000
+set_option maxRecDepth 6200
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open AstraLog6430 B6430Wall1R B6407NativePlace
-theorem ratio_toll71 {kind:TerminalSiteKind} {s:TerminalPointNumbers} {db dp dt b u n D y zh:ℤ} {big:Bool}
+
+theorem flat_toll72 {kind:TerminalSiteKind} {s:TerminalPointNumbers} {db dp dt b u n D d χ:ℤ}
   (pr:TerminalPointRows kind s) (mv:TMove51 db dp dt kind s)
   (ft:Frame 5 0 kind.lowAllowance b kind.threeCredit s.determinantRoot
     (2*s.terminalDenominator+s.finalSource) s.finalSource (s.secondNumerator-s.firstDirection)
     s.secondNumerator s.leading s.secondDenominator u n D)
   (bz:kind=.zero → b=0) (dbn:0≤db)
-  (tw:(s.finalSource+u)%4 ≤ 1) (yl: -2*((s.finalSource+u)%2) ≤ y)
-  (ny:u=0 → 0<n → 0<s.secondNumerator → n-n%2 ≤ D ∧ D-8 ≤ y ∧
-    (s.secondNumerator-2*s.finalSource ≤ y ∨ 2*D-s.secondNumerator+2*s.finalSource ≤ y))
+  (tw:(s.finalSource+u)%8≤1)
+  (nd:u=0 → 0<n → 0<s.secondNumerator → n-n%2≤D ∧ (D+s.finalSource≤0 ∨ 8∣D+2*s.finalSource))
   (no:0<s.secondNumerator → kind.lowAllowance≤s.finalSource)
   (mid:Middle69 kind.lowAllowance kind.threeCredit s.determinantRoot
     (2*s.terminalDenominator+s.finalSource) s.finalSource (s.secondNumerator-s.firstDirection)
@@ -23,8 +25,15 @@ theorem ratio_toll71 {kind:TerminalSiteKind} {s:TerminalPointNumbers} {db dp dt 
     u=0 ∧ 0<n ∧ (s.leading+2*s.secondNumerator-(s.secondNumerator-s.firstDirection)-
       (2*s.terminalDenominator+s.finalSource)≤n ∨
       2*s.secondNumerator+3*c-(2*s.terminalDenominator+s.finalSource)-kind.lowAllowance≤2*n))
-  (zr:Z5.Round71 big (s.finalSource+u) (zh+(s.finalSource+u)))
-  (sn:u=0 → 0<n → 0<s.secondNumerator → Z5.Round71 big (s.finalSource+n) (zh+s.finalSource)) :
+  (pay:let j:=(s.secondNumerator-s.secondDenominator)/32
+       2229*(j-j%2+2*(s.secondDenominator/32))-200*((s.finalSource+u)%8)≤d)
+  (near:u=0 → 0<n → 0<s.secondNumerator → (n+s.finalSource)%8≤1 ∧
+    (let j:=(s.secondNumerator-s.secondDenominator)/32
+     let t:=(n+s.finalSource)/8
+     2229*(j-j%2+2*(s.secondDenominator/32))+800*(t-t%2)-200*s.finalSource≤d))
+  (cuts:FlatCuts72 kind.lowAllowance (2*s.terminalDenominator+s.finalSource) s.finalSource
+    (s.secondNumerator-s.firstDirection) s.secondNumerator s.leading s.secondDenominator u D χ)
+  (chi0:s.crossPolynomial=0 → 0≤χ) :
   let k:=s.determinantRoot
   let e:=s.finalSource
   let r:=2*s.terminalDenominator+e
@@ -32,8 +41,8 @@ theorem ratio_toll71 {kind:TerminalSiteKind} {s:TerminalPointNumbers} {db dp dt 
   let w:=g-s.firstDirection
   let i:=kind.lowAllowance
   let v:=kind.threeCredit
-  (big=false → 106*db+62*dp-49*dt ≤ 38*k+24*r-10*e-6*w-32*g+75*i-75*v+13*D+5*y+15*zh) ∧
-  (big=true → 908*db+481*dp+41*dt ≤ 359*k+122*r-43*e-68*w-219*g+662*i-160*b-578*v+79*D+140*y):=by
+  1676*db+985*dp-24*dt≤522*k+463*r-140*e-169*w-422*g+1219*i-1198*v+322*D+264*χ+d:=by
+ dsimp only
  have ki:=ft.st.k
  have si:=ft.st.so
  have rn:=ft.st.rn
@@ -43,49 +52,33 @@ theorem ratio_toll71 {kind:TerminalSiteKind} {s:TerminalPointNumbers} {db dp dt 
  have hk:2*(0:ℤ)≤s.determinantRoot+kind.lowAllowance:=by clear * - ki;omega
  have hw:3*(0:ℤ)≤2*s.determinantRoot-(s.secondNumerator-s.firstDirection)+
      3*kind.lowAllowance-b-4*kind.threeCredit:=by clear * - si;omega
- have hr:3*(0:ℤ)≤2*s.terminalDenominator+s.finalSource+kind.lowAllowance:=by clear * - rn ii;omega
-
- have site:s.secondNumerator=0 → kind.lowAllowance+kind.threeCredit>0 → s.finalSource=0:=by
-  intro h hh
-  have kn:kind.isNode=1:=by
-   cases kind <;> simp [TerminalSiteKind.isNode,TerminalSiteKind.lowAllowance,TerminalSiteKind.threeCredit] at *
-  have a:=pr.originY1 kn
-  simpa [h] using a
  rcases mv with ⟨rfl,rfl,rfl⟩|⟨rfl,rfl,raw⟩|⟨rfl,rfl,B,m,raw⟩
  ·have cb:=pr.middle_lower
   have ne:=strong 0 ha (by clear * - cb;omega)
-  constructor
-  ·intro he
-   subst big
-   have p:=cost4round71 ft tw yl ny no (c:=0) (by clear * - ha;omega) (by decide)
-     (by clear * - hk;omega) (by clear * - hw;omega) (by clear * - rn;omega) (.inl rfl) mid ne site zr sn
-   clear * - p
-   omega
-  ·intro he
-   subst big
-   have p:=cost8round71 ft tw yl ny no (c:=0) (by clear * - ha;omega) (by decide)
-     (by clear * - hk;omega) (by clear * - hw;omega) (by clear * - rn;omega) (.inl rfl) mid ne site zr sn
-   clear * - p
-   omega
+  have p:=flatCost72 ft tw nd no (c:=0) (by clear * - ha;omega) (by decide)
+     (by clear * - hk;omega) (by clear * - hw;omega) (by clear * - rn;omega) (.inl rfl) mid ne pay near cuts
+  clear * - p
+  omega
  ·obtain ⟨k,r,w,e⟩:=raw.paid pr
-  have ord:=ft.ord
+  have ou:=ft.ord
   have zd:=ft.zd
-  norm_num at ord zd
-  have hu:u%8=0:=by clear * - ord k r w zd;omega
+  have zn:=ft.zn
+  norm_num at ou zd
   have hd:=ft.lo
-  have bi:=ft.st.bi
+  have gg:=raw.noG
   have lo:=raw.low
   have three:=raw.three
-  have gg:=raw.noG
-  constructor
-  ·intro he
-   subst big
-   simp [Z5.Round71] at zr
-   clear * - hu hd k r w e gg lo three bi dbn an yl zr
+  have bi:=ft.st.bi
+  have cx:=raw.cross
+  have cf:=pr.cross_formula
+  have de:=pr.D_eq
+  have chi:=chi0 (by clear * - cx cf de e r;omega)
+  have bound:0≤d:=by
+   dsimp only at pay
+   clear * - ou k r w e zd zn gg pay
    omega
-  ·intro he
-   clear * - hu hd k r w e gg lo three bi dbn an yl
-   omega
+  clear * - ou k r w e zd zn hd gg lo three chi bound
+  omega
  have so:=raw.so pr b ft.st.bi bz
  have ca:=raw.a
  have ck:=raw.det
@@ -110,17 +103,9 @@ theorem ratio_toll71 {kind:TerminalSiteKind} {s:TerminalPointNumbers} {db dp dt 
   clear * - bad ca cb a b1 c cp q ni fy sy low zn fd
   split_ifs at fy sy <;> omega
  have ne:=strong dt (by clear * - ca;omega) (by clear * - cb;omega)
- constructor
- ·intro he
-  subst big
-  have p:=cost4round71 ft tw yl ny no (c:=dt) ca (by clear * - ch;omega)
-   ck (by clear * - so;omega) cr (.inr raw.three) mid ne site zr sn
-  clear * - p
-  omega
- ·intro he
-  subst big
-  have p:=cost8round71 ft tw yl ny no (c:=dt) ca (by clear * - ch;omega)
-   ck (by clear * - so;omega) cr (.inr raw.three) mid ne site zr sn
-  clear * - p
-  omega
+ have p:=flatCost72 ft tw nd no (c:=dt) ca (by clear * - ch;omega)
+   ck (by clear * - so;omega) cr (.inr raw.three) mid ne pay near cuts
+ clear * - p
+ omega
+
 end ProximityPrize.SubmissionBinaryLower.T60

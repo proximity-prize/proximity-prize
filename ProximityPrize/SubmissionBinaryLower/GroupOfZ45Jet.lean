@@ -1,8 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.NarrowStart67
 import ProximityPrize.SubmissionBinaryLower.Z43Native
-
 set_option linter.all false
-
+set_option Elab.async false
 section
 section
 set_option maxHeartbeats 1500000
@@ -422,7 +421,6 @@ theorem root_of_large [IsAlgClosed F] {p:F[X]} (pd:p.natDegree≠0) :
 end
 section
 private def A (i:ℕ):=atIndex high5 (i+7)
-private def B (i:ℕ):=(atIndex low5 i)^(2^7)
 private def D (i:ℕ):=(atIndex high5 i)^(2^7)
 end
 section
@@ -529,8 +527,6 @@ theorem pair_frob [IsAlgClosed F] (J D:F[X]) (jn:J≠0) (dn:D≠0)
   ·rw[hd,hs,←pow_mul,pow_succ']
 end
 section
-def left5:List BF64:=[elt 14420655465752952238,elt 4710471732561905925,elt 10831700162888645672,elt 12520946048692256141,elt 6499741950313146293,elt 3163616784797158899,elt 8108592117424070881]
-def right5:List BF64:=[elt 5350820038331330747,elt 8613978429838502255,elt 14261670969345297925,elt 12254737762656960975,elt 10182419844843396460,elt 17961042017278059423,elt 17727181491632236913,1]
 end
 section
 variable {S:Source F} {η:BF64 →+* F} {p:F[X]}

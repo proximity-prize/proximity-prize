@@ -10,9 +10,8 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 import Mathlib.Tactic
 import CompPoly.ToMathlib.Polynomial.BivariateMultiplicity
-
 set_option linter.all false
-
+set_option Elab.async false
 section
 namespace ProximityPrize.SubmissionBinaryLower
 namespace BCHKSSubstitutionVanish
@@ -928,9 +927,7 @@ theorem exists_normalizedFactor_triEval_eq_zero [DecidableEq F] [NormalizationMo
  have hprod:triEvalHom z P (UniqueFactorizationMonoid.normalizedFactors G).prod=0:=by
   have:triEvalHom z P G=0:=h0
   rw[← hu,map_mul] at this
-  rcases mul_eq_zero.mp this with h | h
-  ·exact h
-  ·exact absurd h ((u.isUnit.map (triEvalHom z P)).ne_zero)
+  rcases mul_eq_zero.mp this with h | h;exact h;exact absurd h ((u.isUnit.map (triEvalHom z P)).ne_zero)
  rw[map_multiset_prod,Multiset.prod_eq_zero_iff] at hprod
  obtain ⟨q,hq,hq0⟩:=Multiset.mem_map.mp hprod
  exact ⟨q,hq,hq0⟩

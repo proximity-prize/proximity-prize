@@ -1,9 +1,8 @@
 import ProximityPrize.SubmissionBinaryLower.Net4964BigK0
 import ProximityPrize.SubmissionBinaryLower.Res53
 import ProximityPrize.SubmissionBinaryLower.GroupOfP45256Two
-
 set_option linter.all false
-
+set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 section
 set_option maxHeartbeats 3500000
@@ -214,10 +213,7 @@ theorem TMove51.old {db dt d:ℤ} {kind:TerminalSiteKind} {n:TerminalPointNumber
  ·exact .inr (.inr ⟨h,d,B,m,j,q⟩)
 theorem TMove51.charge {db dt d:ℤ} {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   (a:TMove51 db dt d kind n) (pr:TerminalPointRows kind n):MoveCharge51 db dt d kind n:=by
- rcases a with ⟨rfl,rfl,rfl⟩|⟨rfl,rfl,q⟩|⟨rfl,rfl,B,m,q⟩
- ·exact MoveCharge51.free pr
- ·exact q.charge51 pr
- ·exact q.price51 pr
+ rcases a with ⟨rfl,rfl,rfl⟩|⟨rfl,rfl,q⟩|⟨rfl,rfl,B,m,q⟩;exact MoveCharge51.free pr;exact q.charge51 pr;exact q.price51 pr
 def TSupport51 (data:A.TerminalData B r) (cut pole T₀:K[X]):Prop:=
  ∀ (x:L) (m:ℤ) (kind:TerminalSiteKind),TerminalSiteAt D x kind →
   TerminalPointRows kind (data.pointNumbers x m) →
@@ -485,6 +481,7 @@ theorem splitMultiple53 {t d:ℤ} (div:d∣t) (hd:0<d) (b:ℤ) :
  ·exact .inl (mul_le_mul_of_nonneg_left h hd.le)
  exact .inr (mul_le_mul_of_nonneg_left (by omega) hd.le)
 theorem step53 (t n:ℤ):t≤n∨n+1≤t:=by omega
+theorem remAeps73 (a:ℤ):(a-a%2)%2=0:=by omega
 theorem splitGap53 {t d:ℤ} (div:t%d=0) (hd:0<d) (b:ℤ) :
   t≤d*b∨d*(b+1)≤t:=splitMultiple53 (Int.dvd_of_emod_eq_zero div) hd b
 theorem nearDiv53 {G H L M:ℤ} (h:4*G-H<M → 4*G≤L∧4*G≤M) :
@@ -527,6 +524,14 @@ theorem uCases (h:Frame53 k r e w a H G c b v i p T u z L xT):
   u≤0∨(1≤u∧2≤T∧3≤a∧2≤r+i∧1≤k+i):=by
  have pay:=h.pay.pole
  omega
+theorem twoV73 (h:Frame53 k r e w a H G c b v i p T u z L xT) (hv:v=1 → 2≤r) :
+    2*v≤r := by
+  have b:=h.q.hv.2
+  have hi:=h.q.hi
+  have hr:=h.q.hr
+  by_cases a:v=1
+  ·have hh:=hv a; omega
+  ·omega
 theorem step (h:Frame53 k r e w a H G c b v i p T u z L xT) (hg:H≤G):
   G=H∨2*H≤G:=by
  have :=h.q.hH
@@ -557,11 +562,7 @@ theorem siteE32x0x60:EvenRules53 32 ⟨3043779282,1552694167,-4572197481,1390858
   change k-r+w=0∨H≤2*(k-r+w)∨2*(k-r+w)≤ -H at cost
   rcases cost with t|t|t
   ·rcases h.vCases with s0|⟨s0,s01,s02,s03,s04,s05⟩
-   ·rcases step53 e 0 with s1|s1
-    ·rcases step53 w (0) with s2|s2
-     ·linarith only[lev,F,h.q.hr,re,I,A,yn,B,ezr,erz,s0,s2]
-     ·linarith only[lev,F,h.q.hv.1,re,I,A,ut,yn,B,ez,t,s1,s2]
-    ·linarith only[lev,F,re,I,A,ut,yn,ay,B,ez,erz,az,t,s1]
+   ·rcases step53 e 0 with s1|s1;rcases step53 w (0) with s2|s2;linarith only[lev,F,h.q.hr,re,I,A,yn,B,ezr,erz,s0,s2];linarith only[lev,F,h.q.hv.1,re,I,A,ut,yn,B,ez,t,s1,s2];linarith only[lev,F,re,I,A,ut,yn,ay,B,ez,erz,az,t,s1]
    ·obtain ⟨s06,s07,s08,_⟩:=hz.hv s0
     linarith only[lev,F,D,I,A,yn,B,ez,ezr,erz,s02,s03,s07]
   ·linarith only[lev,F,D,h.q.hr,re,I,A,ut,yn,ay,B,erz,az,t]
@@ -582,17 +583,9 @@ theorem siteE32x0x60:EvenRules53 32 ⟨3043779282,1552694167,-4572197481,1390858
     ·linarith only[lev,J,F,B,I,A,un,ue,yn,D,hg,h.oddLimit,s0,s2]
     ·linarith only[lev,J,F,B,I,A,un,ue,yn,D,hg,ie,s1,s2]
    ·rcases h.vCases with s2|⟨s2,s21,s22,s23,s24,s25⟩
-    ·rcases step53 w (0) with s3|s3
-     ·linarith only[lev,F,B,re,I,A,ut,yn,D,hg,ie,s0,s2,s3]
-     ·rcases step53 i 0 with s4|s4
-      ·linarith only[lev,F,B,re,I,A,ut,yn,D,hg,ie,s0,s2,s4]
-      ·rcases step53 w (1) with s5|s5
-       ·linarith only[lev,F,re,I,A,ut,yn,D,hg,ie,s0,s2,s4,s5]
-       ·linarith only[lev,F,B,re,I,A,ut,yn,D,hg,ie,s0,s2,s5]
+    ·rcases step53 w (0) with s3|s3;linarith only[lev,F,B,re,I,A,ut,yn,D,hg,ie,s0,s2,s3];rcases step53 i 0 with s4|s4;linarith only[lev,F,B,re,I,A,ut,yn,D,hg,ie,s0,s2,s4];rcases step53 w (1) with s5|s5;linarith only[lev,F,re,I,A,ut,yn,D,hg,ie,s0,s2,s4,s5];linarith only[lev,F,B,re,I,A,ut,yn,D,hg,ie,s0,s2,s5]
     ·have s26:1≤e:=by have:=J;omega
-     rcases splitGap53 h.q.hp (by decide) (0) with s3|s3
-     ·linarith only[lev,F,B,h.q.he.2,I,A,ut,yn,D,hg,s0,s1,s23,s3]
-     ·linarith only[lev,F,B,re,I,A,ue,yn,D,hg,ie,s0,s1,s3]
+     rcases splitGap53 h.q.hp (by decide) (0) with s3|s3;linarith only[lev,F,B,h.q.he.2,I,A,ut,yn,D,hg,s0,s1,s23,s3];linarith only[lev,F,B,re,I,A,ue,yn,D,hg,ie,s0,s1,s3]
   ·linarith only[lev,J,F,B,h.q.he.2,I,A,un,ue,yn,D,hg,hw,s0]
  ·intro k r e w a H G c b v i p T u h lev hb0 high
   have A:=h.pay.pole.1
@@ -609,16 +602,10 @@ theorem siteE32x0x60:EvenRules53 32 ⟨3043779282,1552694167,-4572197481,1390858
   obtain ⟨lm,la,lb⟩:=h.peak high.toHigh53
   have hw:r+1≤w:=high.hw
   rcases splitMultiple53 hb0 (by have:=h.q.hH;omega) (2) with s0|s0
-  ·rcases splitGap53 h.q.hp (by decide) (12) with s1|s1
-   ·linarith only[lev,h.q.hv.1,B,I,F,A,ut,yn,ay,J,hg,high.eq,la,s0,s1]
-   ·linarith only[lev,h.q.hi,D,F,A,un,uv,ay,J,hg,ie,high.w2,la,s0,s1]
+  ·rcases splitGap53 h.q.hp (by decide) (12) with s1|s1;linarith only[lev,h.q.hv.1,B,I,F,A,ut,yn,ay,J,hg,high.eq,la,s0,s1];linarith only[lev,h.q.hi,D,F,A,un,uv,ay,J,hg,ie,high.w2,la,s0,s1]
   ·rcases h.bucket hg with s1|⟨s1,s11⟩|⟨s1,s11⟩|⟨s1,s11⟩
    ·rcases h.vCases with s2|⟨s2,s21,s22,s23,s24,s25⟩
-    ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (1) with s3|s3
-     ·rcases splitGap53 h.q.hp (by decide) (10) with s4|s4
-      ·linarith only[lev,D,B,I,A,ut,yn,cm,high.eq,high.w2,high.w5,lm,s0,s1,s4]
-      ·linarith only[lev,D,A,ut,ay,cm,ie,high.eq,high.w5,lm,s0,s1,s2,s3,s4]
-     ·linarith only[lev,D,B,A,ut,ya,cm,ie,high.w2,high.w5,lm,s0,s1,s2,s3]
+    ·rcases splitGap53 (remAeps73 a) (by decide) (1) with s3|s3;rcases splitGap53 h.q.hp (by decide) (10) with s4|s4;linarith only[lev,D,B,I,A,ut,yn,cm,high.eq,high.w2,high.w5,lm,s0,s1,s4];linarith only[lev,D,A,ut,ay,cm,ie,high.eq,high.w5,lm,s0,s1,s2,s3,s4];linarith only[lev,D,B,A,ut,ya,cm,ie,high.w2,high.w5,lm,s0,s1,s2,s3]
     ·have s26:1≤e:=by have:=h.q.hi;omega
      linarith only[lev,D,B,I,A,ut,ay,cm,high.eq,high.w2,high.w5,s0,s1,s2,s21]
    ·linarith only[lev,D,B,F,A,ut,ay,J,ie,high.w2,high.w5,lm,la,s0,s11]
@@ -626,238 +613,8 @@ theorem siteE32x0x60:EvenRules53 32 ⟨3043779282,1552694167,-4572197481,1390858
     ·rcases splitGap53 h.q.hp (by decide) (31) with s3|s3
      ·linarith only[lev,D,B,I,F,A,ut,ay,high.w2,high.w5,lm,la,s1,s11,s3]
      ·rcases h.vCases with s4|⟨s4,s41,s42,s43,s44,s45⟩
-      ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (0) with s5|s5
-       ·rcases step53 e 0 with s6|s6
-        ·linarith only[lev,D,F,A,ut,yn,ay,ie,high.eq,high.w2,lm,s11,s2,s3,s6]
-        ·linarith only[lev,D,F,A,ut,ay,ie,high.eq,high.w2,la,s11,s2,s3,s4,s6]
-       ·linarith only[lev,D,B,F,A,ut,ie,high.w2,high.w5,s11,s2,s3,s4,s5]
+      ·rcases splitGap53 (remAeps73 a) (by decide) (0) with s5|s5;rcases step53 e 0 with s6|s6;linarith only[lev,D,F,A,ut,yn,ay,ie,high.eq,high.w2,lm,s11,s2,s3,s6];linarith only[lev,D,F,A,ut,ay,ie,high.eq,high.w2,la,s11,s2,s3,s4,s6];linarith only[lev,D,B,F,A,ut,ie,high.w2,high.w5,s11,s2,s3,s4,s5]
       ·have s46:1≤e:=by have:=h.q.hi;omega
        linarith only[lev,D,B,F,A,ut,ay,high.eq,high.w2,high.w5,la,s11,s3,s41,s43]
     ·linarith only[lev,D,B,F,A,ut,ay,cm,ie,high.w2,high.w5,lm,la,s11,s2]
    ·linarith only[lev,D,B,F,A,ut,ay,J,cm,ie,high.w2,high.w5,lm,la,s11]
-theorem siteE32x1x60:EvenRules53 32 ⟨49418186956,29640489420,-29692604089,15451326300,9270795820,-4918366499,-14215220104,0,3708318289,0,0,50000000000,100,0,0,0,0⟩:=by
- constructor
- ·intro k r e w a H c b v i p T u h lev hb0 hz cost
-  have A:=h.pay.pole.1
-  have B:=h.oddLimit
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  norm_num[Level53] at lev
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
-  change k-r+w=0∨H≤2*(k-r+w)∨2*(k-r+w)≤ -H at cost
-  rcases cost with t|t|t
-  ·linarith only[lev,h.q.hi,h.bi,h.q.hs,h.so,A,un,yn,h.q.hc,erz,t,B]
-  ·linarith only[lev,h.q.hi,h.bi,h.q.hs,h.so,A,un,yn,ay,h.q.hc,erz,az,t,B]
-  ·linarith only[lev,h.q.hi,h.bi,h.q.hs,h.so,A,un,yn,ay,h.q.hc,erz,az,t,B]
- ·intro k r e w a H G c b v i p T u h lev hb0 hg ie hw
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  norm_num[Level53] at lev
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  rcases splitMultiple53 hb0 (by have:=h.q.hH;omega) (0) with s0|s0
-  ·linarith only[lev,h.q.hi,h.bi,h.q.hv.1,h.q.he.2,h.q.hs,h.so,h.pay.pole.1,un,ue,h.q.hc,hg,s0]
-  ·linarith only[lev,h.q.hi,h.bi,h.q.he.2,h.q.hs,h.so,h.pay.pole.1,un,ue,h.q.hc,hg,hw,s0]
- ·intro k r e w a H G c b v i p T u h lev hb0 high
-  have A:=h.pay.pole.1
-  have B:=h.q.hi
-  have D:=h.bi
-  have F:=h.q.he.1
-  have I:=h.q.hv.1
-  have J:=h.so
-  have K:=h.q.hc
-  have M:=h.q.hp
-  have N:=h.q.hs
-  have Q:=h.q.he.2
-  have R:=h.q.hH
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  norm_num[Level53] at lev
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have hg:=high.hi
-  have ie:=high.src
-  obtain ⟨lm,la,lb⟩:=h.peak high.toHigh53
-  have hw:r+1≤w:=high.hw
-  rcases splitMultiple53 hb0 (by have:=R;omega) (2) with s0|s0
-  ·rcases splitGap53 M (by decide) (12) with s1|s1
-   ·linarith only[lev,B,h.b0,I,Q,J,A,un,K,hg,high.eq,la,s0,s1]
-   ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (1) with s2|s2
-    ·rcases step53 a (2) with s3|s3
-     ·rcases h.bucket hg with s4|⟨s4,s41⟩|⟨s4,s41⟩|⟨s4,s41⟩
-      ·rcases step53 e 0 with s5|s5
-       ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (0) with s6|s6
-        ·rcases step53 a (0) with s7|s7
-         ·rcases splitMultiple53 hb0 (by have:=R;omega) (1) with s8|s8
-          ·linarith only[lev,B,D,N,J,A,un,K,high.w5,lm,la,s1,s7,s8]
-          ·linarith only[lev,B,D,F,J,A,un,cm,ie,high.eq,s1,s4,s7,s8]
-         ·rcases splitGap53 M (by decide) (13) with s8|s8
-          ·linarith only[lev,D,I,J,A,un,K,hg,ie,high.eq,s0,s5,s7,s8]
-          ·linarith only[lev,B,D,I,F,N,J,A,un,K,high.eq,s0,s3,s8]
-        ·rcases splitGap53 M (by decide) (13) with s7|s7
-         ·linarith only[lev,B,D,I,J,A,un,ya,K,hg,high.eq,s0,s5,s6,s7]
-         ·linarith only[lev,B,D,I,F,N,J,A,un,K,high.eq,s0,s3,s7]
-       ·rcases splitMultiple53 hb0 (by have:=R;omega) (1) with s6|s6
-        ·linarith only[lev,B,D,N,J,A,un,K,high.w5,lm,la,s1,s3,s6]
-        ·rcases h.vCases with s7|⟨s7,s71,s72,s73,s74,s75⟩
-         ·linarith only[lev,B,D,J,A,un,cm,high.eq,s1,s3,s4,s5,s6,s7]
-         ·have s76:1≤e:=by have:=B;omega
-          linarith only[lev,B,D,J,A,un,K,high.w5,lm,la,s0,s1,s5,s73]
-      ·linarith only[lev,B,D,N,J,A,un,yn,high.w5,lm,la,h.limit,h.oddLimit,s1,s41]
-      ·linarith only[lev,B,D,F,N,J,A,un,high.w5,lm,la,s0,s4,s41]
-      ·linarith only[lev,B,D,F,N,J,A,un,K,cm,high.w5,lm,la,s41]
-     ·rcases splitGap53 M (by decide) (13) with s4|s4
-      ·linarith only[lev,B,D,I,Q,J,A,un,K,hg,high.eq,s0,s3,s4]
-      ·linarith only[lev,B,D,I,F,N,J,A,un,K,high.w5,s0,s4]
-    ·rcases splitGap53 M (by decide) (13) with s3|s3
-     ·linarith only[lev,B,D,I,Q,J,A,un,ya,K,hg,high.eq,s0,s2,s3]
-     ·linarith only[lev,B,D,I,F,N,J,A,un,K,high.w5,s0,s3]
-  ·rcases h.bucket hg with s1|⟨s1,s11⟩|⟨s1,s11⟩|⟨s1,s11⟩
-   ·rcases h.vCases with s2|⟨s2,s21,s22,s23,s24,s25⟩
-    ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (1) with s3|s3
-     ·rcases splitGap53 M (by decide) (10) with s4|s4
-      ·linarith only[lev,D,Q,J,A,un,cm,high.w2,high.w5,lm,la,s0,s1,s4]
-      ·rcases splitGap53 M (by decide) (11) with s5|s5
-       ·linarith only[lev,D,F,A,un,cm,ie,high.eq,high.w5,lm,s0,s1,s2,s5]
-       ·linarith only[lev,B,D,F,A,un,ay,cm,high.eq,high.w5,s0,s1,s2,s3,s5]
-     ·rcases step53 e 0 with s4|s4
-      ·rcases splitGap53 M (by decide) (12) with s5|s5
-       ·rcases splitGap53 M (by decide) (11) with s6|s6
-        ·linarith only[lev,D,A,un,ya,cm,ie,high.w2,high.w5,lm,s0,s1,s2,s3,s6]
-        ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (2) with s7|s7
-         ·linarith only[lev,B,D,F,A,un,ay,cm,high.eq,high.w5,s0,s1,s2,s6,s7]
-         ·linarith only[lev,D,A,un,ya,cm,ie,high.eq,high.w5,s0,s1,s2,s4,s5,s7]
-       ·rcases splitGap53 M (by decide) (22) with s6|s6
-        ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (20) with s7|s7
-         ·rcases splitGap53 M (by decide) (13) with s8|s8
-          ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (4) with s9|s9
-           ·rcases step53 a (8) with s10|s10
-            ·linarith only[lev,B,D,A,un,cm,ie,high.eq,high.w5,s0,s1,s2,s5,s10]
-            ·linarith only[lev,D,A,un,K,cm,ie,high.eq,high.w5,s0,s2,s4,s8,s10]
-           ·linarith only[lev,D,A,un,ya,cm,ie,high.eq,high.w5,lm,s0,s1,s2,s8,s9]
-          ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (6) with s9|s9
-           ·rcases step53 a (12) with s10|s10
-            ·linarith only[lev,B,D,A,un,cm,ie,high.eq,high.w5,s0,s1,s2,s8,s10]
-            ·rcases splitGap53 M (by decide) (14) with s11|s11
-             ·linarith only[lev,D,F,A,un,cm,ie,high.eq,high.w5,s0,s1,s2,s10,s11]
-             ·linarith only[lev,D,F,J,A,un,cm,ie,high.w5,s0,s1,s2,s11]
-           ·rcases splitGap53 M (by decide) (14) with s10|s10
-            ·linarith only[lev,D,J,A,un,ya,cm,ie,high.eq,high.w5,s0,s1,s2,s9,s10]
-            ·linarith only[lev,B,D,J,A,un,cm,ie,high.w5,s0,s1,s2,s10]
-         ·linarith only[lev,B,D,N,J,A,un,ya,K,cm,high.w5,lm,s0,s4,s7]
-        ·linarith only[lev,B,D,F,N,J,A,un,cm,high.w5,lm,la,s1,s6]
-      ·linarith only[lev,D,A,un,ya,cm,ie,high.w2,high.w5,lm,s0,s1,s2,s3,s4]
-    ·have s26:1≤e:=by have:=B;omega
-     linarith only[lev,B,D,A,un,cm,high.eq,high.w2,high.w5,s0,s1,s2,s21,s26]
-   ·linarith only[lev,B,D,N,J,A,un,yn,high.w5,lm,la,h.limit,h.oddLimit,s0,s11]
-   ·rcases splitMultiple53 hb0 (by have:=R;omega) (8) with s2|s2
-    ·rcases splitGap53 M (by decide) (31) with s3|s3
-     ·linarith only[lev,B,D,I,Q,J,A,un,high.w5,lm,la,s1,s11,s3]
-     ·linarith only[lev,B,D,I,J,A,un,high.eq,high.w5,lm,la,s11,s2,s3]
-    ·linarith only[lev,B,D,I,F,J,A,un,cm,high.w5,lm,la,s11,s2]
-   ·linarith only[lev,B,D,F,N,J,A,un,K,cm,high.w5,lm,la,s0,s11]
-theorem siteE32x2x60:EvenRules53 32 ⟨3841928214,2115855192,-2345176817,1166506008,786092945,-990726757,-1115400716,246281655,278202680,0,0,50000000000,100,0,0,0,0⟩:=by
- constructor
- ·intro k r e w a H c b v i p T u h lev hb0 hz cost
-  have A:=h.pay.pole.1
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  norm_num[Level53] at lev
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
-  change k-r+w=0∨H≤2*(k-r+w)∨2*(k-r+w)≤ -H at cost
-  rcases cost with t|t|t
-  ·linarith only[lev,h.q.hi,h.bi,h.q.hv.1,h.q.hs,h.so,A,ut,yn,h.q.hc,erz,t]
-  ·linarith only[lev,h.bi,h.q.hK,h.q.he.2,h.so,A,uk,ue,yn,ay,h.q.hc,erz,az,t]
-  ·linarith only[lev,h.bi,h.q.hK,h.q.he.2,h.so,A,uk,ue,yn,ay,h.q.hc,erz,az,t]
- ·intro k r e w a H G c b v i p T u h lev hb0 hg ie hw
-  have A:=h.pay.pole.1
-  have B:=h.q.he.2
-  have D:=h.q.hc
-  have F:=h.q.hi
-  have I:=h.bi
-  have J:=h.so
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  norm_num[Level53] at lev
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  rcases splitMultiple53 hb0 (by have:=h.q.hH;omega) (0) with s0|s0
-  ·rcases step53 w (-1) with s1|s1
-   ·linarith only[lev,F,I,B,J,A,un,ue,yn,D,hg,hw,s0,s1]
-   ·rcases h.vCases with s2|⟨s2,s21,s22,s23,s24,s25⟩
-    ·rcases step53 w (0) with s3|s3
-     ·rcases splitMultiple53 hb0 (by have:=h.q.hH;omega) (-1) with s4|s4
-      ·linarith only[lev,F,I,B,h.q.hs,J,A,un,ue,yn,D,hg,hw,s4]
-      ·linarith only[lev,F,I,B,J,A,un,ue,yn,D,hg,s2,s3,s4]
-     ·rcases step53 i 0 with s4|s4
-      ·rcases splitGap53 h.q.hp (by decide) (0) with s5|s5
-       ·linarith only[lev,I,h.q.hv.1,B,J,A,ut,yn,D,hg,s0,s3,s4,s5]
-       ·linarith only[lev,F,I,B,h.q.hs,J,A,ut,yn,D,hg,hw,s0,s5]
-      ·linarith only[lev,I,h.q.hv.1,B,re,J,A,ut,yn,D,hg,hw,s0,s4]
-    ·have s26:1≤e:=by have:=F;omega
-     linarith only[lev,F,I,B,re,J,A,ue,yn,D,hg,hw,s0,s23]
-  ·linarith only[lev,F,I,h.q.hv.2,B,J,A,un,ue,yn,D,hg,hw,s0]
- ·intro k r e w a H G c b v i p T u h lev hb0 high
-  have A:=h.pay.pole.1
-  have B:=h.q.hi
-  have D:=h.q.he.2
-  have F:=h.bi
-  have I:=h.q.hv.1
-  have J:=h.so
-  have K:=h.q.hc
-  have M:=h.q.hp
-  have N:=h.vCases
-  have Q:=h.q.hH
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  norm_num[Level53] at lev
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have hg:=high.hi
-  have ie:=high.src
-  obtain ⟨lm,la,lb⟩:=h.peak high.toHigh53
-  have hw:r+1≤w:=high.hw
-  rcases splitMultiple53 hb0 (by have:=Q;omega) (2) with s0|s0
-  ·rcases splitGap53 M (by decide) (12) with s1|s1
-   ·linarith only[lev,h.b0,I,D,J,A,ut,yn,ay,K,hg,high.eq,la,s0,s1]
-   ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (1) with s2|s2
-    ·rcases step53 a (2) with s3|s3
-     ·rcases h.bucket hg with s4|⟨s4,s41⟩|⟨s4,s41⟩|⟨s4,s41⟩
-      ·rcases step53 e 0 with s5|s5
-       ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (0) with s6|s6
-        ·rcases step53 a (0) with s7|s7
-         ·linarith only[lev,B,F,I,J,A,ut,yn,cm,high.eq,la,s0,s1,s4,s7]
-         ·rcases splitGap53 M (by decide) (13) with s8|s8
-          ·linarith only[lev,B,F,I,J,A,ut,yn,K,hg,high.eq,s0,s5,s7,s8]
-          ·linarith only[lev,B,F,I,J,A,ut,ay,K,high.eq,la,s0,s3,s5,s8]
-        ·linarith only[lev,B,F,I,J,A,ut,ay,K,high.eq,la,s0,s1,s5,s6]
-       ·rcases splitMultiple53 hb0 (by have:=Q;omega) (1) with s6|s6
-        ·linarith only[lev,B,F,D,h.q.hs,A,ut,ay,K,high.w5,lm,la,s1,s3,s6]
-        ·rcases N with s7|⟨s7,s71,s72,s73,s74,s75⟩
-         ·linarith only[lev,B,F,J,A,ut,ay,cm,high.eq,s1,s3,s4,s5,s6,s7]
-         ·have s76:1≤e:=by have:=B;omega
-          linarith only[lev,B,F,J,A,ut,ay,K,high.w5,lm,la,s0,s1,s71,s73]
-      ·linarith only[lev,B,F,D,A,ut,ue,ay,high.w5,lm,la,s0,s1,s3,s41]
-      ·linarith only[lev,B,F,D,h.q.hs,A,ut,ay,high.w5,lm,la,s0,s3,s4,s41]
-      ·linarith only[lev,B,F,D,A,ut,ue,ay,cm,high.w5,lm,la,s0,s1,s3,s41]
-     ·rcases splitGap53 M (by decide) (13) with s4|s4
-      ·linarith only[lev,B,F,I,D,J,A,ut,ay,K,hg,high.eq,s0,s3,s4]
-      ·linarith only[lev,B,F,I,D,h.q.hs,J,A,ut,ay,K,high.eq,la,s0,s4]
-    ·linarith only[lev,B,F,I,D,J,A,ut,ay,K,high.eq,la,s0,s1,s2]
-  ·rcases h.bucket hg with s1|⟨s1,s11⟩|⟨s1,s11⟩|⟨s1,s11⟩
-   ·rcases N with s2|⟨s2,s21,s22,s23,s24,s25⟩
-    ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (1) with s3|s3
-     ·rcases splitGap53 M (by decide) (10) with s4|s4
-      ·linarith only[lev,F,h.q.hv.2,D,A,ut,yn,cm,high.eq,high.w2,high.w5,lm,s0,s1,s4]
-      ·linarith only[lev,B,F,A,ut,yn,ay,cm,high.eq,high.w5,lm,s0,s1,s2,s4]
-     ·linarith only[lev,F,h.q.hv.2,D,J,A,ut,cm,high.w2,high.w5,s0,s1,s2,s3]
-    ·have s26:1≤e:=by have:=B;omega
-     linarith only[lev,B,F,D,A,ut,ay,cm,high.eq,high.w2,high.w5,s0,s1,s2,s21]
-   ·linarith only[lev,B,F,D,J,A,ut,uv,ue,ay,high.w5,lm,la,s0,s11]
-   ·rcases splitMultiple53 hb0 (by have:=Q;omega) (8) with s2|s2
-    ·rcases splitGap53 M (by decide) (31) with s3|s3
-     ·linarith only[lev,B,F,D,A,ut,yn,ay,high.w2,high.w5,lm,la,s1,s11,s3]
-     ·rcases N with s4|⟨s4,s41,s42,s43,s44,s45⟩
-      ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (0) with s5|s5
-       ·rcases step53 e 0 with s6|s6
-        ·linarith only[lev,B,F,J,A,ut,yn,high.eq,high.w5,lm,la,s11,s2,s3,s6]
-        ·rcases splitMultiple53 hb0 (by have:=Q;omega) (7) with s7|s7
-         ·linarith only[lev,B,F,I,D,J,A,ut,ay,high.w5,lm,la,s11,s3,s7]
-         ·linarith only[lev,B,F,J,A,ut,ay,cm,high.eq,s1,s3,s4,s5,s6,s7]
-       ·linarith only[lev,B,F,I,D,J,A,ut,ya,high.eq,lm,s1,s11,s2,s5]
-      ·have s46:1≤e:=by have:=B;omega
-       linarith only[lev,B,F,A,ut,ay,high.eq,high.w2,high.w5,la,s11,s2,s3,s41,s43]
-    ·linarith only[lev,B,F,D,J,A,ut,uv,ay,cm,high.w5,lm,la,s11,s2]
-   ·linarith only[lev,B,F,D,J,A,ut,uv,ue,ay,cm,high.w5,lm,la,s11]

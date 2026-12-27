@@ -2,9 +2,8 @@ import ProximityPrize.SubmissionBinaryLower.BlockDarbouxMotionYield51
 import ProximityPrize.SubmissionBinaryLower.GroupOfPrefixForestResultant6407
 import Mathlib.RingTheory.PowerSeries.Order
 import Mathlib.RingTheory.PowerSeries.Inverse
-
 set_option linter.all false
-
+set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
 open Polynomial B6401ContactKerD B6401KerDOrders
 open scoped Classical BigOperators
@@ -320,9 +319,7 @@ theorem localForest_resultant_budget_left {B:ℕ} {p q:BiPoly K} {d e:ℕ}
    rw[JetTree.map_center,←RingHom.comp_apply,red_phi]
    rfl
   rw[h,h]
-  rcases lt_or_gt_of_ne ne with l | l
-  ·exact List.pairwise_iff_get.mp dist _ _ l
-  ·exact Ne.symm (List.pairwise_iff_get.mp dist _ _ l)
+  rcases lt_or_gt_of_ne ne with l | l;exact List.pairwise_iff_get.mp dist _ _ l;exact Ne.symm (List.pairwise_iff_get.mp dist _ _ l)
  have ms:(∑ i,(F i).mass)=(trees.map JetTree.mass).sum:=by
   simp only[F,JetTree.map_mass]
   rw[←List.sum_ofFn]

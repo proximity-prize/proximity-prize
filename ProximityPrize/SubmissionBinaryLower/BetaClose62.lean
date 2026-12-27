@@ -1,2246 +1,1169 @@
-import ProximityPrize.SubmissionBinaryLower.BetaUniformCore69
-import ProximityPrize.SubmissionBinaryLower.BetaMarkedRate70
-import ProximityPrize.SubmissionBinaryLower.BetaLocal9aStep63
-import ProximityPrize.SubmissionBinaryLower.BetaUniformFirst69
-import ProximityPrize.SubmissionBinaryLower.BetaTapeOne70
-import ProximityPrize.SubmissionBinaryLower.BetaTapeFirst70
-import ProximityPrize.SubmissionBinaryLower.BetaTapeSecond70
-import ProximityPrize.SubmissionBinaryLower.BetaTapeLater70
-import ProximityPrize.SubmissionBinaryLower.Beta9bTwo69
-import ProximityPrize.SubmissionBinaryLower.BetaMarkedPayer70
-import ProximityPrize.SubmissionBinaryLower.BetaTall52
-import ProximityPrize.SubmissionBinaryLower.BetaSteep69
-import ProximityPrize.SubmissionBinaryLower.GroupOfLarge0X42Profiles6430
-import ProximityPrize.SubmissionBinaryLower.BetaLocal64u3x64hi
-import ProximityPrize.SubmissionBinaryLower.BetaLocal10bStep63
-set_option Elab.async false
-
-section
-set_option linter.all false
-
-namespace ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
-open B6407NativePlace.Jet60
-set_option maxRecDepth 7000
-set_option maxHeartbeats 6000000
-theorem chigh32L4_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 0 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=4) (pole:Pole72 a H ρ τ):
- 820235*(a%2)≤504958*(8*a+20*ρ-8*τ)+115783*H-155447*a-26466*τ+56000*max 0 (τ-32)+7150963+148118*i+912788*m:=by
- have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
- have mh:=s.low (by decide)
- have f:=s.fl (by omega)
- have az:=f.az (by omega)
- have sz:=f.sz (by omega)
- have rz:=f.rz (by omega)
- have hrz:(a+y+ρ-2*τ+t)%4=0:=by clear * - az sz rz;omega
- have uz:=f.uz (by omega)
- have hru:(a+y+ρ-2*τ+3*t)%8=0:=by clear * - az sz rz uz;omega
- obtain ⟨d,pol⟩:=s.z rfl
- have hy:=s.node (by decide)
- by_cases zero:τ=0
- · subst τ
-   simp at hy pol ⊢;subst y
-   clear * - ha tt hn mn mh d pol hrz az sz hru
-   omega
- have big:32≤τ:=by clear * - dv ht zero;omega
- rw[max_eq_right (by omega:0≤τ-32)]
- rw[ite_eq_left (by omega:0<τ)] at hy
- have pol68:a≤8*a+20*ρ-8*τ∨4*a≤8*a+20*ρ-8*τ+4*H+16:=by clear * - pol hy big;omega
- have cc68:=clip72 s (by omega) (by clear * - dv big;omega) rfl (by omega) (by omega) pol68 pole (by omega)
- rcases pol with ⟨z,_⟩|⟨_,pol⟩
- · omega
- by_cases de:8*a+20*ρ-8*τ= -12
- · have steps:=s.law64 (by omega) (by omega)
-   have stop:2≤a→3≤t→t+(a+y+ρ-2*τ+t)/2≤2:=by
-    intro aa th
-    by_contra! n
-    apply steps.stop3 (by omega) (by clear * - de aa big hy;omega) (by clear * - de aa big hy mh pol;omega)
-      (by clear * - de aa hy;omega) (by clear * - de hy;omega) _ th n
-    unfold levelBudget64
-    clear * - de aa th big hy
-    omega
-   have stopB:2≤a→3≤t→t+((a+y+ρ-2*τ+t)/2+t)/2≤2:=by
-    intro aa th
-    by_contra! n
-    apply steps.stop (by omega) (by clear * - de aa big hy;omega) (by clear * - de aa big hy mh pol;omega)
-      (by clear * - de aa hy;omega) (by clear * - de hy;omega) _ th n
-    unfold levelBudget64
-    clear * - de aa th big hy
-    omega
-   have compact64:4*a≤τ+4:=by clear * - ha pol mh big de hy tt stopB;omega
-   have pattern64:(τ-a-4)%10=0:=by clear * - az hy de dv;omega
-   clear * - ha hn mn tt mh de dv big hy pol hru stopB compact64 pattern64
-   by_contra! no
-   have top:τ≤95:=by clear * - ha hn mn mh de big hy pol dv pattern64 no compact64 pattern64;omega
-   have branches:τ=32∨τ=64:=by clear * - big dv top;omega
-   rcases branches with rfl|rfl
-   · have pick64:a=8:=by clear * - ha compact64 pattern64;omega
-     rcases pick64 with rfl;omega
-   · have pick64:a=0∨a=10:=by clear * - ha compact64 pattern64;omega
-     rcases pick64 with rfl|rfl <;> omega
-
- have ge8:-8≤8*a+20*ρ-8*τ:=by clear * - de d;omega
- clear * - ha hn mn mh ge8 big hy pol cc68
- omega
-theorem chigh32L4_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 1 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=4) (pole:Pole72 a H ρ τ):
- 820235*(a%2)≤504958*(8*a+20*ρ-8*τ)+115783*H-155447*a-26466*τ+56000*max 0 (τ-32)+3537954+148118*i+912788*m:=by
- have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
- have mh:=s.low (by decide)
- have f:=s.fl (by omega)
- have az:=f.az (by omega)
- have sz:=f.sz (by omega)
- have rz:=f.rz (by omega)
- have hrz:(a+y+ρ-2*τ+t)%4=0:=by clear * - az sz rz;omega
- have uz:=f.uz (by omega)
- have hru:(a+y+ρ-2*τ+3*t)%8=0:=by clear * - az sz rz uz;omega
- obtain ⟨d,pol,pos,first,tr⟩:=s.o rfl
- have hy:=s.node (by decide)
- by_cases zero:τ=0
- · subst τ
-   simp at hy pol ⊢;subst y
-   have ex:8*a+20*ρ-8*0≠ -8:=by intro hh;have:=(pos hh).1;omega
-   have first0:8*a+20*ρ-8*0= -4→a=7→5≤H:=fun eq=> (first eq).1 rfl
-   clear * - ha tt hn mn mh d pol hrz az sz hru ex first0
-   by_cases neg:8*a+20*ρ= -4
-   ·have aa:a=7:=by clear * - ha neg az pol;omega
-    subst a
-    omega
-   ·have ge0:0≤8*a+20*ρ:=by clear * - d ex neg;omega
-    clear * - ha hn mn mh ge0 pol
-    omega
- have big:32≤τ:=by clear * - dv ht zero;omega
- rw[max_eq_right (by omega:0≤τ-32)]
- rw[ite_eq_left (by omega:0<τ)] at hy
- have pol68:a≤8*a+20*ρ-8*τ∨4*a≤8*a+20*ρ-8*τ+4*H+16:=by clear * - pol hy big;omega
- have cc68:=clip72 s (by omega) (by clear * - dv big;omega) rfl (by omega) (by omega) pol68 pole (by omega)
- rcases pol with ⟨z,_⟩|⟨_,pol⟩
- · omega
- by_cases de:8*a+20*ρ-8*τ= -8
- · have hH:=(pos de).2
-   have pay:2≤a→1≤ i:=fun aa=>s.one rfl aa (by omega) (by omega)
-   have steps:=s.law64 (by omega) (by omega)
-   have stop:2≤a→3≤t→t+(a+y+ρ-2*τ+t)/2≤2:=by
-    intro aa th
-    by_contra! n
-    apply steps.stop3 (by omega) (by clear * - de aa big hy;omega) (by clear * - de aa big hy mh pol;omega)
-      (by clear * - de aa hy;omega) (by clear * - de hy;omega) _ th n
-    unfold levelBudget64
-    clear * - de aa th big hy
-    omega
-   have stopB:2≤a→3≤t→t+((a+y+ρ-2*τ+t)/2+t)/2≤2:=by
-    intro aa th
-    by_contra! n
-    apply steps.stop (by omega) (by clear * - de aa big hy;omega) (by clear * - de aa big hy mh pol;omega)
-      (by clear * - de aa hy;omega) (by clear * - de hy;omega) _ th n
-    unfold levelBudget64
-    clear * - de aa th big hy
-    omega
-   have cp:2≤a→4*(levelBudget64 a ρ τ y t-1-t)≤4:=by
-    intro aa
-    have b:=steps.cap (by omega) (by clear * - de aa big hy;omega) (by clear * - de aa big hy mh pol;omega) (by clear * - de aa hy;omega)
-    rw[de,hy] at b
-    rw[hy];clear * - b;omega
-   have tip:2≤a→3*a≤2*t+4:=by
-    intro aa
-    have b:=cp aa
-    unfold levelBudget64 at b
-    have st:=stop aa (by clear * - aa hH tt hy;omega)
-    clear * - de aa b big hy st tt hH
-    omega
-   have hard:=s.hard (by omega) (by omega) (Or.inl ⟨rfl,de⟩)
-   have odd:=hard.odd (by omega)
-   simp only [root1] at odd
-   have more:=hard.more (by omega)
-   simp only [root2,root1] at more
-   have small:2*a≤τ:=by clear * - de ha hH big tt hy stop;omega
-   have residue:(τ-a-1)%10=0:=by clear * - de az hy dv;omega
-   have compact64:4*a≤τ+4:=by clear * - ha hH mh big de hy tt stopB;omega
-   have pattern64:(τ-a-1)%10=0:=by clear * - az hy de dv;omega
-   clear * - ha hn mn tt mh de dv big hy hH hru stopB tip more pay compact64 pattern64
-   by_contra! no
-   have top:τ≤191:=by clear * - ha hn mn mh de big hy hH no compact64 pattern64;omega
-   have branches:τ=32∨τ=64∨τ=96∨τ=128∨τ=160:=by clear * - big dv top;omega
-   rcases branches with rfl|rfl|rfl|rfl|rfl
-   · have pick64:a=1:=by clear * - ha compact64 pattern64;omega
-     rcases pick64 with rfl;omega
-   · have pick64:a=3∨a=13:=by clear * - ha compact64 pattern64;omega
-     rcases pick64 with rfl|rfl <;> omega
-   · have pick64:a=5∨a=15∨a=25:=by clear * - ha compact64 pattern64;omega
-     rcases pick64 with rfl|rfl|rfl <;> omega
-   · have pick64:a=7∨a=17∨a=27:=by clear * - ha compact64 pattern64;omega
-     rcases pick64 with rfl|rfl|rfl <;> omega
-   · have pick64:a=9∨a=19∨a=29∨a=39:=by clear * - ha compact64 pattern64;omega
-     rcases pick64 with rfl|rfl|rfl|rfl <;> omega
-
- have ge12:-4≤8*a+20*ρ-8*τ:=by clear * - de d;omega
- by_cases de:8*a+20*ρ-8*τ= -4
- · have bad:=s.fresh1 rfl
-   clear * - ha hn mn tt mh de hrz az sz dv big hy pol hru bad cc68
-   by_contra! no
-   have top:τ≤95:=by clear * - ha hn mn mh de big hy pol no cc68;rcases cc68 with c|c|c|c|c <;>omega
-   have branches:τ=32∨τ=64:=by clear * - big dv top;omega
-   have even68:a%2=0:=by clear * - az de hy;omega
-   clear * - branches even68 hn mn mh de hy pol tt no cc68 ha
-   rcases cc68 with c|c|c|c|c <;> omega
- have ge16:0≤8*a+20*ρ-8*τ:=by clear * - de ge12;omega
- clear * - ha hn mn mh ge16 big hy pol cc68
- omega
-theorem chigh32L4_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 2 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=4) (pole:Pole72 a H ρ τ):
- 820235*(a%2)+(if 1≤a then 72680 else 0)≤504958*(8*a+20*ρ-8*τ)+115783*H-155447*a-26466*τ+56000*max 0 (τ-32)+148118*i+912788*m:=by
- have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
- have mh:=s.mid (by decide)
- have f:=s.fl (by omega)
- have az:=f.az (by omega)
- have sz:=f.sz (by omega)
- have rz:=f.rz (by omega)
- have hrz:(a+y+ρ-2*τ+t)%4=0:=by clear * - az sz rz;omega
- have uz:=f.uz (by omega)
- have hru:(a+y+ρ-2*τ+3*t)%8=0:=by clear * - az sz rz uz;omega
- obtain ⟨d,pol,pos,mi,tr,n4⟩:=s.d rfl
- have hy:=s.node (by decide)
- by_cases zero:τ=0
- · subst τ
-   simp at hy pol ⊢;subst y
-   have z0:8*a+20*ρ-8*0=0→a=0:=fun e=>(pos e).2 rfl
-   clear * - ha tt hn mn mh d pol hrz az sz hru z0
-   omega
- have big:32≤τ:=by clear * - dv ht zero;omega
- rw[max_eq_right (by omega:0≤τ-32)]
- rw[ite_eq_left (by omega:0<τ)] at hy
- have pol68:a≤8*a+20*ρ-8*τ∨4*a≤8*a+20*ρ-8*τ+4*H+16:=by clear * - pol hy big;omega
- have cc68:=clip72 s (by omega) (by clear * - dv big;omega) rfl (by omega) (by omega) pol68 pole (by omega)
- rcases pol with ⟨z,_⟩|⟨_,pol⟩
- · omega
- by_cases de:8*a+20*ρ-8*τ= 0
- · have hH:=(pos de).1 (by omega)
-   have pay:1≤a→1≤ i:=fun aa=>s.two rfl aa (by omega) (by omega)
-   have hard:=s.hard (by omega) (by omega) (Or.inr ⟨rfl,de⟩)
-   have plus:=hard.plus (by omega)
-   have invalid:5≤a→3*a≥2*t+3→a+y+ρ-2*τ≤ -5→False:=by
-    intro aa double neg
-    have impossible:=hard.tip (by omega) aa double neg
-    omega
-   have odd:=hard.odd (by omega)
-   simp only [root1] at plus odd
-   have more:=hard.more (by omega)
-   have higher:=hard.higher (by omega)
-   simp only [root2,root1] at more higher
-   have small:2*a≤τ:=by clear * - de ha hH big tt hy plus;omega
-   have residue:(τ-a-5)%10=0:=by clear * - de az hy dv;omega
-   have compact64:4*a≤τ+4:=by clear * - ha hH mh big de hy tt higher;omega
-   have pattern64:(τ-a-5)%10=0:=by clear * - az hy de dv;omega
-   clear * - ha hn mn tt mh de dv big hy hH hru more higher pay invalid compact64 pattern64
-   by_contra! no
-   have top:τ≤159:=by clear * - ha hn mn mh de big hy hH no compact64 pattern64 pay;omega
-   have branches:τ=32∨τ=64∨τ=96∨τ=128:=by clear * - big dv top;omega
-   rcases branches with rfl|rfl|rfl|rfl
-   · have pick64:a=7:=by clear * - ha compact64 pattern64;omega
-     rcases pick64 with rfl;omega
-   · have pick64:a=9:=by clear * - ha compact64 pattern64;omega
-     rcases pick64 with rfl;omega
-   · have pick64:a=1∨a=11∨a=21:=by clear * - ha compact64 pattern64;omega
-     rcases pick64 with rfl|rfl|rfl
-     · omega
-     · have fix:t=14:=by clear * - hn mn hH pay no hru de tt hy;omega
-       exact invalid (by decide) (by omega) (by clear * - de hy;omega)
-     · omega
-   · have pick64:a=3∨a=13∨a=23∨a=33:=by clear * - ha compact64 pattern64;omega
-     rcases pick64 with rfl|rfl|rfl|rfl <;> omega
-
- have ge20:4≤8*a+20*ρ-8*τ:=by clear * - de d;omega
- by_cases de:8*a+20*ρ-8*τ= 4
- · clear * - ha hn mn tt mh de hrz az sz dv big hy pol hru cc68
-   by_contra! no
-   have top:τ≤95:=by clear * - ha hn mn mh de big hy pol no cc68;rcases cc68 with c|c|c|c|c <;>omega
-   have branches:τ=32∨τ=64:=by clear * - big dv top;omega
-   have even68:a%2=0:=by clear * - az de hy;omega
-   clear * - branches even68 hn mn mh de hy pol tt no cc68 ha
-   rcases cc68 with c|c|c|c|c <;> omega
- have ge24:8≤8*a+20*ρ-8*τ:=by clear * - de ge20;omega
- clear * - ha hn mn mh ge24 big hy pol cc68
- omega
-theorem chigh32L4_3 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 3 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=4) (pole:Pole72 a H ρ τ):
- 820235*(a%2)≤504958*(8*a+20*ρ-8*τ)+115783*H-155447*a-26466*τ+56000*max 0 (τ-32)-3881740:=by
- have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
- have mh:=s.mid (by decide)
- have f:=s.fl (by omega)
- have az:=f.az (by omega)
- have sz:=f.sz (by omega)
- have rz:=f.rz (by omega)
- have hrz:(a+y+ρ-2*τ+t)%4=0:=by clear * - az sz rz;omega
- have uz:=f.uz (by omega)
- have hru:(a+y+ρ-2*τ+3*t)%8=0:=by clear * - az sz rz uz;omega
- obtain ⟨d,sim,tr⟩:=s.tri rfl
- have hy:=s.node (by decide)
- clear * - ha ht tt mh d sim hy
- omega
-theorem chigh32L4_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 4 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=4) (pole:Pole72 a H ρ τ):
- 820235*(a%2)≤504958*(8*a+20*ρ-8*τ)+115783*H-155447*a-26466*τ+56000*max 0 (τ-32):=by
- have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
- have mh:=s.mid (by decide)
- have f:=s.fl (by omega)
- have az:=f.az (by omega)
- have sz:=f.sz (by omega)
- have rz:=f.rz (by omega)
- have hrz:(a+y+ρ-2*τ+t)%4=0:=by clear * - az sz rz;omega
- have uz:=f.uz (by omega)
- have hru:(a+y+ρ-2*τ+3*t)%8=0:=by clear * - az sz rz uz;omega
- obtain ⟨⟨yl,yh⟩,yu,d,do0,pol,pos,mi,tr1,tr2⟩:=s.out rfl
- obtain ⟨_,_,ext0,ext1,ext2,_⟩:=s.extra rfl
- by_cases zero:τ=0
- · subst τ
-   have z0:8*a+20*ρ-8*0=0→a=0:=fun e=>ext0 e rfl
-   have pole:=pole.1
-   unfold Pole65 at pole
-   clear * - pole ha tt mh yl yh d pol z0 do0 az sz hrz
-   omega
- have big:32≤τ:=by clear * - dv ht zero;omega
- rw[max_eq_right (by omega:0≤τ-32)]
- have hy:=yu (by omega)
- have pol68:a≤8*a+20*ρ-8*τ∨4*a≤8*a+20*ρ-8*τ+4*H+16:=by clear * - pol hy big;omega
- have cc68:=clip72 s (by omega) (by clear * - dv big;omega) rfl (by omega) (by omega) pol68 pole (by omega)
- by_cases de:8*a+20*ρ-8*τ= 0
- · obtain ⟨hH,ho⟩:=pos (by omega) de
-   have ex:3≤a→a≠H:=fun aa eq=>ext1 de eq (by omega) (by omega) (by omega) aa
-   have ex2:τ=32→a=2→a≠H:=fun et aa eq=>ext2 de eq (by omega) (by omega) et aa
-   have steps:=s.law64 (by omega) (by omega)
-   have stop:2≤a→3≤t→t+(a+y+ρ-2*τ+t)/2≤2:=by
-    intro aa th
-    by_contra! n
-    apply steps.stop3 (by omega) (by clear * - de aa big hy;omega) (by clear * - de aa big hy mh pol;omega)
-      (by clear * - de aa hy;omega) (by clear * - de hy;omega) _ th n
-    unfold levelBudget64
-    clear * - de aa th big hy
-    omega
-   have stopB:2≤a→3≤t→t+((a+y+ρ-2*τ+t)/2+t)/2≤2:=by
-    intro aa th
-    by_contra! n
-    apply steps.stop (by omega) (by clear * - de aa big hy;omega) (by clear * - de aa big hy mh pol;omega)
-      (by clear * - de aa hy;omega) (by clear * - de hy;omega) _ th n
-    unfold levelBudget64
-    clear * - de aa th big hy
-    omega
-   have compact64:4*a≤τ+4:=by clear * - ha hH mh big de hy tt stopB;omega
-   have pattern64:(τ-a-0)%10=0:=by clear * - az hy de dv;omega
-   clear * - ha hn mn tt mh de dv big hy hH hru stopB ex ex2 compact64 pattern64
-   by_contra! no
-   have top:τ≤159:=by clear * - ha hn mn mh de big hy hH dv pattern64 no compact64 pattern64;omega
-   have branches:τ=32∨τ=64∨τ=96∨τ=128:=by clear * - big dv top;omega
-   rcases branches with rfl|rfl|rfl|rfl
-   · have pick64:a=2:=by clear * - ha compact64 pattern64;omega
-     rcases pick64 with rfl;omega
-   · have pick64:a=4∨a=14:=by clear * - ha compact64 pattern64;omega
-     rcases pick64 with rfl|rfl <;> omega
-   · have pick64:a=6∨a=16:=by clear * - ha compact64 pattern64;omega
-     rcases pick64 with rfl|rfl <;> omega
-   · have pick64:a=8∨a=18∨a=28:=by clear * - ha compact64 pattern64;omega
-     rcases pick64 with rfl|rfl|rfl <;> omega
-
- have ge20:4≤8*a+20*ρ-8*τ:=by clear * - de d;omega
- by_cases de:8*a+20*ρ-8*τ= 4
- · have steps:=s.law64 (by omega) (by omega)
-   have stop:2≤a→3≤t→t+(a+y+ρ-2*τ+t)/2≤2:=by
-    intro aa th
-    by_contra! n
-    apply steps.stop3 (by omega) (by clear * - de aa big hy;omega) (by clear * - de aa big hy mh pol;omega)
-      (by clear * - de aa hy;omega) (by clear * - de hy;omega) _ th n
-    unfold levelBudget64
-    clear * - de aa th big hy
-    omega
-   have stopB:2≤a→3≤t→t+((a+y+ρ-2*τ+t)/2+t)/2≤2:=by
-    intro aa th
-    by_contra! n
-    apply steps.stop (by omega) (by clear * - de aa big hy;omega) (by clear * - de aa big hy mh pol;omega)
-      (by clear * - de aa hy;omega) (by clear * - de hy;omega) _ th n
-    unfold levelBudget64
-    clear * - de aa th big hy
-    omega
-   have compact64:4*a≤τ+4:=by clear * - ha pol mh big de hy tt stopB;omega
-   have pattern64:(τ-a-7)%10=0:=by clear * - az hy de dv;omega
-   clear * - ha hn mn tt mh de dv big hy pol hru stopB compact64 pattern64
-   by_contra! no
-   have top:τ≤95:=by clear * - ha hn mn mh de big hy pol no compact64 pattern64;omega
-   have branches:τ=32∨τ=64:=by clear * - big dv top;omega
-   rcases branches with rfl|rfl
-   · have pick64:a=5:=by clear * - ha compact64 pattern64;omega
-     rcases pick64 with rfl;omega
-   · have pick64:a=7∨a=17:=by clear * - ha compact64 pattern64;omega
-     rcases pick64 with rfl|rfl <;> omega
-
- have ge24:8≤8*a+20*ρ-8*τ:=by clear * - de ge20;omega
- clear * - ha hn mn mh ge24 big hy pol cc68
- omega
-theorem certhigh32L4 {h:ℤ} {l:ℕ} (level:h=32) (jl:l=4):
- CheckCut72 ⟨504958,115783,-155447,0,-26466,56000,0⟩ tall h l:=by
- intro k a H ρ τ y t φ i m row dv pole
- have hi:=row.nn;have hm:=row.mn;have cap:=row.kind
- subst h;have dw:=dv
- have bonus68:max 0 (τ-32)≤excess65 32 τ:=by unfold excess65;split_ifs <;>omega
- interval_cases k
- ·have c:=chigh32L4_0 row dw jl pole;simp [tall,Rate.pen,Rate.node,Mix.eval];omega
- ·have c:=chigh32L4_1 row dw jl pole;simp [tall,Rate.pen,Rate.node,Mix.eval];omega
- ·have c:=chigh32L4_2 row dw jl pole;simp [tall,Rate.pen,Rate.node,Mix.eval];omega
- ·have c:=chigh32L4_3 row dw jl pole;simp [tall,Rate.pen,Rate.node,Mix.eval];omega
- ·have c:=chigh32L4_4 row dw jl pole;simp [tall,Rate.pen,Rate.node,Mix.eval];omega
-theorem payhigh32L4 {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
- (b:Bounds W A R H Y₀ S U C B)
- (invoice:∀ (p:Mix) (r:Rate),CheckCut72 p r h l→
-    r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
- (level:h=32) (jl:l=4):
- Rate.paid tall 4066110 W n0 n1 v den E i m:=by
- have data:=invoice _ _ (certhigh32L4 level jl)
- obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
- unfold Rate.paid;simp only[Rate.total,Mix.eval] at data
- rcases ha with ha|ha<;>linarith only[hm,hu,hy,he,hc,hn,hb,data,ha]
-end ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
-end
-
-section
-set_option linter.all false
-
-namespace ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
-open B6407NativePlace.Jet60
-set_option maxRecDepth 7000
-set_option maxHeartbeats 4300000
-theorem cb12_32_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 0 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=3) (pole:Pole72 a H ρ τ):
- 771437*(a%2)≤505337*(8*a+20*ρ-8*τ)+208093*H-250789*a-48832*τ+73813*max 0 (τ-32)+59695*φ+7322287+155528*i+942184*m+1237542*y:=by
- have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
- have mh:=s.low (by decide)
- obtain ⟨d,pol⟩:=s.z rfl
- have hy:=s.node (by decide)
- have f:=s.fl (by omega)
- have pl:=f.u jl
- have weak:-1≤φ:=by clear * - pl;omega
- have az:=f.az (by omega)
- by_cases zero:τ=0
- · subst τ
-   simp at hy pol
-   subst y
-   by_cases low:8*a+20*ρ= -12
-   ·have aa:a=1:=by clear * - low pol ha;omega
-    have rr:ρ= -1:=by clear * - low aa;omega
-    subst a;subst ρ
-    clear * - tt pl mh hn mn
-    by_cases hm:H= -1
-    ·have et:t=0:=by omega
-     subst t;omega
-    ·omega
-   clear * - d ha low pol mh weak hn mn
-   omega
- have big:32≤τ:=by clear * - dv ht zero;omega
- rw [ite_eq_left (by omega:0<τ)] at hy
- have pol68:a≤8*a+20*ρ-8*τ∨4*a≤8*a+20*ρ-8*τ+4*H+16:=by clear * - pol hy big;omega
- have cc68:=clip72 s (by omega) (by clear * - dv big;omega) rfl (by omega) (by omega) pol68 pole (by omega)
- rw [max_eq_right (by omega:0≤τ-32)]
- by_cases lo:8*a+20*ρ-8*τ= -12
- · have par:a%2=0:=by clear * - az hy dv lo;omega
-   clear * - par lo mh pol hy big weak hn mn cc68
-   omega
- have more:-8≤8*a+20*ρ-8*τ:=by clear * - d lo;omega
- clear * - more mh pol hy big weak hn mn cc68
- omega
-theorem cb12_32_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 1 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=3) (pole:Pole72 a H ρ τ):
- 771437*(a%2)≤505337*(8*a+20*ρ-8*τ)+208093*H-250789*a-48832*τ+73813*max 0 (τ-32)+59695*φ+3640205+155528*i+942184*m+1237542*y:=by
- have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
- have mh:=s.low (by decide)
- obtain ⟨d,pol,pos,first,tr⟩:=s.o rfl
- have pay:=s.one rfl
- have hy:=s.node (by decide)
- have f:=s.fl (by omega)
- have pl:=f.u jl
- have weak:-1≤φ:=by clear * - pl;omega
- by_cases zero:τ=0
- · subst τ;grind -ring (liaSteps:=2500)
- have big:8≤τ:=by clear * - dv ht zero;omega
- rw [ite_eq_left (by omega:0<τ)] at hy
- have pol68:a≤8*a+20*ρ-8*τ∨4*a≤8*a+20*ρ-8*τ+4*H+16:=by clear * - pol hy big;omega
- have cc68:=clip72 s (by omega) (by clear * - dv big;omega) rfl (by omega) (by omega) pol68 pole (by omega)
- by_cases low:8*a+20*ρ-8*τ= -8
- · have hard:=s.hard (by omega) big (by omega)
-   have hh:=(pos low).2
-   have up:32≤τ:=by clear * - big dv;omega
-   have az:=f.az (by omega)
-   have rz:=f.rz (by omega)
-   have sz:=f.sz (by omega)
-   have hrz:(a+y+ρ-2*τ+t)%4=0:=by clear * - az sz rz;omega
-   have third:=hard.third jl
-   unfold root2 root1 at third
-   rw[max_eq_right (by omega:0≤τ-32)]
-   by_contra! no
-   have hi:H-a≤11:=by
-    have pattern70:64≤τ ∨ a≤11 ∨ 21≤a:=by
-     have phase:τ=32∨64≤τ:=by clear * - dv up;omega
-     rcases phase with rfl|h
-     ·clear * - az hy low;omega
-     ·exact Or.inl h
-    have parity70:H-a≤11∨13≤H-a:=by clear * - tt hy;omega
-    clear * - no low weak hy hn mn up cc68 pattern70 parity70
-    rcases cc68 with c|c|c|c|c <;> omega
-   have ab:a≤H-a+5:=by
-    clear * - low hh hi ha hy up cc68
-    rcases cc68 with c|c|c|c|c <;> omega
-   have ts:τ=32∨τ=64∨τ=96:=by clear * - no low weak hy hn mn hh up dv ab;omega
-   have odd:=hard.odd (by omega)
-   unfold root1 at odd
-   rcases ts with rfl|rfl|rfl
-   · have span:a=1∨a=11:=by clear * - az hy low ha ab hi;omega
-     clear * - span odd third low tt hy no hn mn weak ab hh hrz pay
-     rcases span with rfl|rfl <;> omega
-   · have span:a=3:=by clear * - az hy low ha ab no hn mn weak;omega
-     clear * - span third low tt hy no hn mn weak hh hrz pay
-     omega
-   · have span:a=5:=by clear * - az hy low ha ab no hn mn weak;omega
-     have charge:=hard.tip (by omega) (by omega)
-       (by clear * - span tt hy low no hn mn weak;omega) (by clear * - span hy low;omega)
-     clear * - span charge low hy no mn hn weak hh
-     omega
- have up:32≤τ:=by clear * - big dv;omega
- have more: -4≤8*a+20*ρ-8*τ:=by clear * - d low;omega
- have tied72:8*a+20*ρ-8*τ= -4→a≤H+1:=by clear * - tt hy pol up ha;omega
- clear * - up more ha mh pol weak hn mn hy cc68 tied72
- by_cases near72:8*a+20*ρ-8*τ= -4
- · have h72:=tied72 near72
-   have cut:a≤5∨6≤a:=by omega
-   clear * - cut h72 near72 up weak hn mn hy cc68
-   rcases cut with h|h <;> rcases cc68 with c|c|c|c|c <;> omega
- have ge72:0≤8*a+20*ρ-8*τ:=by omega
- clear * - up ge72 ha mh pol weak hn mn hy cc68
- rcases cc68 with c|c|c|c|c <;> omega
-theorem cb12_32_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 2 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=3) (pole:Pole72 a H ρ τ):
- 771437*(a%2)+(if 1≤a then 39380 else 0)≤505337*(8*a+20*ρ-8*τ)+208093*H-250789*a-48832*τ+73813*max 0 (τ-32)+59695*φ+155528*i+942184*m+1237542*y:=by
- have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
- have mh:=s.mid (by decide)
- obtain ⟨d,pol,pos,tr1,tr2,tr3⟩:=s.d rfl
- have pay:=s.two rfl
- have hy:=s.node (by decide)
- have f:=s.fl (by omega)
- have pl:=f.u jl
- have weak:-1≤φ:=by clear * - pl;omega
- by_cases zero:τ=0
- · subst τ;grind -ring (liaSteps:=2500)
- have big:8≤τ:=by clear * - dv ht zero;omega
- rw [ite_eq_left (by omega:0<τ)] at hy
- have pol68:a≤8*a+20*ρ-8*τ∨4*a≤8*a+20*ρ-8*τ+4*H+16:=by clear * - pol hy big;omega
- have cc68:=clip72 s (by omega) (by clear * - dv big;omega) rfl (by omega) (by omega) pol68 pole (by omega)
- by_cases low:8*a+20*ρ-8*τ= 0
- · have hard:=s.hard (by omega) big (by omega)
-   have hh:=(pos low).1 (by omega)
-   have up:32≤τ:=by clear * - big dv;omega
-   have az:=f.az (by omega)
-   have rz:=f.rz (by omega)
-   have sz:=f.sz (by omega)
-   have hrz:(a+y+ρ-2*τ+t)%4=0:=by clear * - az sz rz;omega
-   have third:=hard.third jl
-   unfold root2 root1 at third
-   rw[max_eq_right (by omega:0≤τ-32)]
-   by_contra! no
-   have hi:H-a≤9:=by
-    clear * - no low weak hy hn mn up cc68 tt
-    rcases cc68 with c|c|c|c|c <;> omega
-   have ab:a≤H-a+9:=by
-    clear * - low hh hi ha hy up cc68
-    rcases cc68 with c|c|c|c|c <;> omega
-   have ts:τ=32∨τ=64:=by clear * - no low weak hy hn mn hh up dv ab;omega
-   rcases ts with rfl|rfl
-   · have span:a=7∨a=17:=by clear * - az hy low ha ab hi;omega
-     clear * - span third low tt hy no hn mn weak ab hh hrz pay
-     rcases span with rfl|rfl <;> omega
-   · have span:a=9:=by clear * - az hy low ha ab no hn mn weak;omega
-     clear * - span third low tt hy no hn mn weak ab hh hrz pay
-     omega
- have up:32≤τ:=by clear * - big dv;omega
- have more: 4≤8*a+20*ρ-8*τ:=by clear * - d low;omega
- clear * - up more ha mh pol weak hn mn hy cc68
- by_cases near72:8*a+20*ρ-8*τ=4
- · have cut:a≤3 ∨ a=4 ∨ 5≤a:=by omega
-   rcases cut with h|h|h <;> rcases cc68 with c|c|c|c|c <;> omega
- have ge72:8≤8*a+20*ρ-8*τ:=by omega
- clear * - up ge72 ha mh pol weak hn mn hy cc68
- rcases cc68 with c|c|c|c|c <;> omega
-theorem cb12_32_3 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 3 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=3) (pole:Pole72 a H ρ τ):
- 771437*(a%2)≤505337*(8*a+20*ρ-8*τ)+208093*H-250789*a-48832*τ+73813*max 0 (τ-32)+59695*φ-3965149+1237542*y:=by
- have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
- have mh:=s.mid (by decide)
- obtain ⟨d,sim,tr⟩:=s.tri rfl
- have hy:=s.node (by decide)
- have f:=s.fl (by omega)
- have pl:=f.u jl
- have weak:-1≤φ:=by clear * - pl;omega
- grind -ring (liaSteps:=2500)
-theorem cb12_32_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 4 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=3) (pole:Pole72 a H ρ τ):
- 771437*(a%2)≤505337*(8*a+20*ρ-8*τ)+208093*H-250789*a-48832*τ+73813*max 0 (τ-32)+59695*φ:=by
- have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
- have mh:=s.mid (by decide)
- obtain ⟨⟨yl,yh⟩,yu,d,do0,pol,pos,mi,tr1,tr2⟩:=s.out rfl
- obtain ⟨_,_,ext0,ext1,ext2,_⟩:=s.extra rfl
- have f:=s.fl (by omega)
- have pl:=f.u jl
- have weak:-1≤φ:=by clear * - pl;omega
- have az:=f.az (by omega)
- have sz:=f.sz (by omega)
- have rz:=f.rz (by omega)
- by_cases zero:τ=0
- · subst τ
-   have pole:=pole.1
-   unfold Pole65 at pole
-   by_cases dd:8*a+20*ρ=0
-   ·have azero:a=0:=ext0 (by omega) rfl
-    subst a
-    have rz0:ρ=0:=by omega
-    subst ρ
-    clear * - pl tt mh yl yh
-    by_cases z:H=0
-    ·have tq:t=0:=by omega
-     subst t;omega
-    ·omega
-   clear * - dd d ha pole mh pol weak yl yh
-   by_cases enough:8≤8*a+20*ρ
-   ·omega
-   have d4:8*a+20*ρ=4:=by clear * - d dd enough;omega
-   rcases pol with sm|sm
-   ·have a3:a=3:=by clear * - d4 sm yh ha;omega
-    omega
-   ·omega
- have big:32≤τ:=by clear * - dv ht zero;omega
- have sy:=yu (by omega)
- have pol68:a≤8*a+20*ρ-8*τ∨4*a≤8*a+20*ρ-8*τ+4*H+16:=by clear * - pol sy big;omega
- have cc68:=clip72 s (by omega) (by clear * - dv big;omega) rfl (by omega) (by omega) pol68 pole (by omega)
- have law:=s.law64 (by omega) (by omega)
- rw[max_eq_right (by omega:0≤τ-32)]
- have hrz:(a+y+ρ-2*τ+t)%4=0:=by clear * - az sz rz;omega
- by_contra! no
- have dd:8*a+20*ρ-8*τ=0∨8*a+20*ρ-8*τ=4:=by
-  have even72:a%2=1→1≤H:=by clear * - tt sy mh;omega
-  clear * - no d weak big pol sy mh cc68 even72
-  by_cases e:8*a+20*ρ-8*τ=8
-  · have cut:a≤7 ∨ a=8 ∨ 9≤a:=by omega
-    rcases cut with h|h|h <;> rcases cc68 with c|c|c|c|c <;> omega
-  rcases cc68 with c|c|c|c|c <;> omega
- have hi:H-a≤19:=by
-  have phase70:8*a+20*ρ-8*τ=0→a%2=0:=by
-   intro de
-   clear * - az sy de dv;omega
-  clear * - dd big no weak cc68 sy phase70 ha
-  rcases cc68 with c|c|c|c|c <;> omega
- have lo: -4≤H-a:=by clear * - dd pol sy mh;omega
- have ab:4*a≤8*a+20*ρ-8*τ ∨ 2*a≤2*(H-a)+(8*a+20*ρ-8*τ)+4:=by
-  by_cases cut:4*a≤8*a+20*ρ-8*τ
-  · exact Or.inl cut
-  right
-  have q:=law.cap (by omega) (by clear * - dd ha sy big;omega)
-    (by clear * - dd ha sy big lo;omega) (by clear * - cut sy;omega)
-  unfold levelBudget64 at q
-  clear * - dd tt ha big hi sy q
-  omega
- rcases dd with de|de
- · have hH:=(pos (by omega) de).1
-   have pat:(τ-a)%10=0:=by clear * - az sy de dv;omega
-   have low:τ≤96:=by clear * - dv big pat no weak de hH ab;omega
-   have ts:τ=32∨τ=64∨τ=96:=by clear * - low dv big;omega
-   rcases ts with rfl|rfl|rfl
-   · have rest:a=2∧ρ=12∧(t=2∨t=6):=by
-      have small:a≤12:=by clear * - pat ha no weak de ab;omega
-      have vals:a=2∨a=12:=by clear * - pat ha small;omega
-      clear * - vals hH no weak de ab sy hrz tt sz
-      rcases vals with rfl|rfl <;>omega
-     obtain ⟨rfl,rfl,small|large⟩:=rest
-     · exact ext2 de (by omega) (by omega) (by omega) rfl rfl
-     · subst t;subst y
-       have paid:=law.three jl
-       norm_num[fee64,levelBudget64,root2,root1] at paid
-       clear * - paid no tt
-       omega
-   · have sm:a=4:=by clear * - ha pat no weak de ab;omega
-     clear * - hH no weak de ab hrz sy tt sz sm
-     subst a
-     omega
-   · clear * - ha hH pat no weak de ab hrz sy tt sz
-     omega
- · have pat:(τ-a-7)%10=0:=by clear * - az sy de dv;omega
-   have ts:τ=32∨τ=64:=by clear * - de big dv lo no weak ab pol sy mh;omega
-   clear * - de ts pat ha tt sy pol hrz no weak ab
-   rcases ts with rfl|rfl <;> omega
-def mix15:Mix:=⟨505337,208093,-250789,0,-48832,73813,59695⟩
-theorem node15 {k l:ℕ} {a H ρ τ y t φ i m h:ℤ}
- (row:Site k l a H ρ τ y t φ i m) (cap:k≤3) (level:h=32) (dv:h∣τ) (jl:l=3) (pole:Pole72 a H ρ τ):
- steep69.den*(a%2)+steep69.pen k a ≤
- mix15.eval (8*a+20*ρ-8*τ) H a y τ (max 0 (τ-h)) φ+steep69.node k+(steep69.i*i+steep69.m*m)+1237542*y:=by
- subst h
- interval_cases k
- ·have c:=cb12_32_0 row dv jl pole;simp[steep69,mix15,Rate.pen,Rate.node,Mix.eval];omega
- ·have c:=cb12_32_1 row dv jl pole;simp[steep69,mix15,Rate.pen,Rate.node,Mix.eval];omega
- ·have c:=cb12_32_2 row dv jl pole;simp[steep69,mix15,Rate.pen,Rate.node,Mix.eval];omega
- ·have hi:=row.nn;have hm:=row.mn;have c:=cb12_32_3 row dv jl pole;simp[steep69,mix15,Rate.pen,Rate.node,Mix.eval];omega
-
-theorem outside15 {l:ℕ} {a H ρ τ y t φ i m h:ℤ}
- (s:Site 4 l a H ρ τ y t φ i m) (level:h=32) (dv:h∣τ) (jl:l=3) (pole:Pole72 a H ρ τ):
- steep69.den*(a%2) ≤ mix15.eval (8*a+20*ρ-8*τ) H a y τ (max 0 (τ-h)) φ:=by
- subst h
- have c:=cb12_32_4 s dv jl pole
- simp only[steep69,mix15,Mix.eval]
- omega
-theorem cost15 {W A R H Y₀ S U C B n0 n1 v den E i m Yn:ℤ}
- (b:Bounds W A R H Y₀ S U C B) (narrow:3*Yn≤S+4550)
- (data:steep69.den*den+steep69.e*E ≤
- mix15.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B+
- (steep69.z*n0+steep69.o*n1-steep69.v*v)+(steep69.i*i+steep69.m*m)+1237542*Yn):
- Rate.paid steep69 4084340 W n0 n1 v den E i m:=by
- obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
- unfold Rate.paid
- simp only [mix15,Mix.eval] at data
- rcases ha with ha|ha<;>linarith only[hm,hu,hy,he,hc,hn,hb,data,ha,narrow]
-end ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
-end
-
-section
-set_option linter.all false
-
-section UnitBetaLocal9aStep63
-namespace ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
-open B6407NativePlace.Jet60
-set_option maxRecDepth 6500
-set_option maxHeartbeats 3800000
-theorem c9a_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 0 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:l=0):
- 445*(a%2)≤437*(8*a+20*ρ-8*τ)+797*H-293*a+228*y-807*τ+876*max 0 (τ-4)+408*φ+9056:=by
- have j:=jl;have jl:l≤2:=by rw [j];decide
- have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
- have mh:=s.low (by decide);obtain ⟨d,pol⟩:=s.z rfl;have hy:=s.node (by decide)
- have f:=s.fl (jl.trans (by decide))
- have fa:=f.a j
- obtain ⟨pl,par⟩:=f.pair68 jl
- by_cases de0:8*a+20*ρ-8*τ= -12
- · rw[de0];obtain ⟨z,hz⟩:2∣ρ-1:=by clear * - de0;omega
-   have rr:ρ=2*z+1:=by omega
-   clear hz;subst ρ;have ea:a=τ-5*z-4:=by clear * - de0;omega
-   subst a;grind -ring
- by_cases de1:8*a+20*ρ-8*τ= -8
- · rw[de1];obtain ⟨z,hz⟩:2∣ρ:=by clear * - de1;omega
-   subst ρ;have ea:a=τ-5*z-1:=by clear * - de1;omega
-   subst a;grind -ring
- have big:-4≤8*a+20*ρ-8*τ:=by clear * - d de0 de1;omega
- clear * - big ha ht mh hy pol pl;omega
-theorem c9a_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 1 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:l=0):
- 445*(a%2)≤437*(8*a+20*ρ-8*τ)+797*H-293*a+228*y-807*τ+876*(if τ=8 then τ else max 0 (τ-4))+408*φ+4527+116*i:=by
- have j:=jl;have jl:l≤2:=by rw [j];decide
- have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
- have mh:=s.low (by decide);obtain ⟨d,pol,pos,first,tr⟩:=s.o rfl;have hy:=s.node (by decide)
- have pay:=s.one rfl;have f:=s.fl (jl.trans (by decide))
- have fa:=f.a j
- obtain ⟨pl,par⟩:=f.pair68 jl
- by_cases local70:8*a+20*ρ-8*τ= -8 ∧ τ=4
- · obtain ⟨de1,rfl⟩:=local70
-   have hh:=(pos de1).2
-   have hp:=pay
-   rw[de1]
-   obtain ⟨z,hz⟩:2∣ρ:=by clear * - de1;omega
-   subst ρ;have ea:a=4-5*z-1:=by clear * - de1;omega
-   subst a;clear * - hn hp ha tt hh pl par hy;omega
- suffices aux:445*(a%2)≤437*(8*a+20*ρ-8*τ)+797*H-293*a+228*y-807*τ+876*(if τ=8 then τ else max 0 (τ-4))+408*φ+4527 by omega
- by_cases de1:8*a+20*ρ-8*τ= -8
- · rw[de1]
-   obtain ⟨hpos,hh⟩:=pos de1
-   by_cases small:τ=4
-   ·exact (local70 ⟨de1,small⟩).elim
-   have hi:8≤τ:=by clear * - ht dv hpos small;omega
-   have b:=s.hard (by omega) hi (Or.inl ⟨rfl,de1⟩)
-   rw[ite_eq_left hpos] at hy;subst y
-   obtain ⟨z,hz⟩:2∣ρ:=by clear * - de1;omega
-   subst ρ;have ea:a=τ-5*z-1:=by clear * - de1;omega
-   subst a
-   subst l
-   have fa:=f.a rfl;have bA:=b.A rfl
-   by_cases hneg:τ-5*z-1+1+2*z-2*τ<0
-   · by_cases htz:1≤τ-5*z-1 ∨ t+(τ-5*z-1+1+2*z-2*τ)<0
-     · have bA':=bA hneg htz
-       clear * - ha hi tt hh dv fa bA';omega
-     · clear * - ha hi tt hh dv fa hneg htz;omega
-   clear * - ha hi tt hh dv fa hneg
-   by_cases hae:(τ-5*z-1)%2=0 <;> by_cases hze:(τ-5*z-1+1+2*z-2*τ)%2=0 <;> omega
- by_cases de2:8*a+20*ρ-8*τ= -4
- · rw[de2];obtain ⟨z,hz⟩:2∣ρ-1:=by clear * - de2;omega
-   have rr:ρ=2*z+1:=by omega
-   clear hz;subst ρ;have ea:a=τ-5*z-3:=by clear * - de2;omega
-   subst a;have f1:=first de2
-   have fresh:=s.fresh1 rfl
-   have az:=f.a j
-   clear * - ha ht tt mh dv pl hy pol f1 de2 fresh az par
-   by_cases small:τ=4
-   · subst τ;grind -ring
-   by_cases eight:τ=8
-   · subst τ;grind -ring
-   by_cases null70:τ=0
-   ·subst τ;grind -ring
-   have hi70:12≤τ:=by omega
-   rw[if_neg eight,max_eq_right (by omega)]
-   clear * - hi70 ha tt mh dv pl hy pol az par
-   by_cases far70:36≤τ
-   ·omega
-   rcases (show τ=12∨τ=16∨τ=20∨τ=24∨τ=28∨τ=32 by clear * - hi70 far70 dv;omega) with rfl|rfl|rfl|rfl|rfl|rfl <;> grind -ring
- by_cases de3:8*a+20*ρ-8*τ= 0
- · rw[de3];obtain ⟨z,hz⟩:2∣ρ:=by clear * - de3;omega
-   subst ρ;have ea:a=τ-5*z:=by clear * - de3;omega
-   subst a
-   clear * - ha ht tt mh hy pol fa dv pl par
-   by_cases zero70:τ=0
-   ·subst τ;grind -ring
-   by_cases few70:τ=4
-   ·subst τ;grind -ring
-   by_cases eq70:τ=8
-   ·subst τ;grind -ring
-   have lo70:12≤τ:=by omega
-   rw[if_neg eq70,max_eq_right (by omega)]
-   by_cases far70:16≤τ
-   ·omega
-   have u70:τ=12:=by clear * - lo70 far70 dv;omega
-   subst τ;grind -ring
- have big:4≤8*a+20*ρ-8*τ:=by clear * - d de1 de2 de3;omega
- by_cases eq:8*a+20*ρ-8*τ=4
- · rw[eq];obtain ⟨z,hz⟩:2∣ρ-1:=by clear * - eq;omega
-   have rr:ρ=2*z+1:=by omega
-   clear hz;subst ρ;have ea:a=τ-5*z-2:=by clear * - eq;omega
-   subst a;grind -ring
- by_cases eq2:8*a+20*ρ-8*τ=8
- · rw[eq2];clear * - eq2 ha ht tt mh hy pol fa dv pl;by_cases hot70:τ=0 <;> omega
- have h12:12≤8*a+20*ρ-8*τ:=by clear * - eq eq2 big;omega
- clear * - h12 ha ht mh hy pol pl;omega
-theorem c9a_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 2 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:l=0):
- 445*(a%2)≤437*(8*a+20*ρ-8*τ)+797*H-293*a+228*y-807*τ+876*(if τ=8 then τ else max 0 (τ-4))+408*φ:=by
- have j:=jl;have jl:l≤2:=by rw [j];decide
- have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
- have mh:=s.mid (by decide);obtain ⟨d,pol,pos,mi,tr,no4⟩:=s.d rfl;have hy:=s.node (by decide)
- have pay:=s.two rfl;have f:=s.fl (jl.trans (by decide))
- have fa:=f.a j
- obtain ⟨pl,par⟩:=f.pair68 jl
- by_cases de3:8*a+20*ρ-8*τ= 0
- · rw[de3]
-   by_cases hτ0:τ=0
-   · subst τ;have ea:a=0:=(pos de3).2 rfl;subst a;simp at hy;subst y;omega
-   by_cases hτ4:τ=4
-   · subst τ;obtain ⟨z,hz⟩:2∣ρ:=by clear * - de3;omega
-     subst ρ;have ea:a=4-5*z:=by clear * - de3;omega
-     subst a;have :=pos de3;have :=no4 de3 rfl;grind -ring
-   have hi:8≤τ:=by clear * - ht dv hτ0 hτ4;omega
-   have b:=s.hard (by omega) hi (Or.inr ⟨rfl,de3⟩)
-   have hgt:0<τ:=by omega
-   rw[ite_eq_left hgt] at hy;subst y
-   have hpos:a+1≤H:=(pos de3).1 hgt
-   obtain ⟨z,hz⟩:2∣ρ:=by clear * - de3;omega
-   subst ρ;have ea:a=τ-5*z:=by clear * - de3;omega
-   subst a
-   subst l
-   have fa:=f.a rfl;have bA:=b.A rfl
-   clear * - ha hi tt hpos dv fa bA;omega
- by_cases de4:8*a+20*ρ-8*τ= 4
- · rw[de4];obtain ⟨z,hz⟩:2∣ρ-1:=by clear * - de4;omega
-   have rr:ρ=2*z+1:=by omega
-   clear hz;subst ρ;have ea:a=τ-5*z-2:=by clear * - de4;omega
-   subst a
-   by_cases hτ0:τ=0
-   · subst τ;simp at hy;subst y;omega
-   have small:=s.double63 (by omega)
-   have bound:τ-5*z-2+1≤H:=by clear * - small ha ht mh dv hτ0 tt hy;omega
-   have az:=f.a j
-   clear * - bound ht ha dv hτ0 hy pl az par tt
-   by_cases h4:τ=4
-   · subst τ;grind -ring
-   have hi:8≤τ:=by omega
-   grind -ring
- by_cases de5:8*a+20*ρ-8*τ= 8
- · rw[de5];obtain ⟨z,hz⟩:2∣ρ:=by clear * - de5;omega
-   subst ρ;have ea:a=τ-5*z+1:=by clear * - de5;omega
-   subst a;have sharp:=s.double63;by_cases hp:τ=0 <;> grind -ring
- by_cases de6:8*a+20*ρ-8*τ= 12
- · rw[de6];obtain ⟨z,hz⟩:2∣ρ-1:=by clear * - de6;omega
-   have rr:ρ=2*z+1:=by omega
-   clear hz;subst ρ;have ea:a=τ-5*z-1:=by clear * - de6;omega
-   subst a;have sharp:=s.double63;by_cases hp:τ=0 <;> grind -ring
- have big:16≤8*a+20*ρ-8*τ:=by clear * - d de3 de4 de5 de6;omega
- have sharp:=s.double63
- clear * - big ha ht mh hy pol pl tt dv sharp
- by_cases hp:τ=0 <;> grind -ring
-theorem c9a_3 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 3 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:l=0):
- 445*(a%2)≤437*(8*a+20*ρ-8*τ)+797*H-293*a+228*y-807*τ+876*max 0 (τ-4)+408*φ-4506:=by
- have j:=jl;have jl:l≤2:=by rw [j];decide
- have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
- have mh:=s.mid (by decide);obtain ⟨d,sim,tr⟩:=s.tri rfl;have hy:=s.node (by decide)
- have f:=s.fl (jl.trans (by decide))
- have fa:=f.a j
- obtain ⟨pl,par⟩:=f.pair68 jl
- grind -ring
-theorem c9a_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 4 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:l=0):
- 445*(a%2)≤437*(8*a+20*ρ-8*τ)+797*H-293*a+228*y-807*τ+876*(if τ=8 then τ else max 0 (τ-4))+408*φ:=by
- have j:=jl;have jl:l≤2:=by rw [j];decide
- have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
- have mh:=s.mid (by decide);obtain ⟨⟨yl,yh⟩,yu,d,do0,pol,pos,mi,tr1,tr2⟩:=s.out rfl
- have exterior:=s.exterior66
- have noFour:=s.exteriorFour66
- have law (hτ:8≤τ) : min 0 ((min (min ((3*a+1)/2) (min ((4*a+3*y+4*ρ+1)/2) (t+4*τ-y-max 0 (-(a+y+ρ-2*τ))))) (t+min (a+y+ρ-2*τ) 0)+1)/2-1)-(a+y+ρ-2*τ)≤φ:=
-  (s.law64 (by omega) hτ).zero j
- have four:=s.outsideFour64 rfl j
- have gain:=s.boost rfl;have f:=s.fl (jl.trans (by decide))
- have ep:=s.extra rfl;have bonus:=s.deep rfl;have az:=f.a j
- have fa:=f.a j
- obtain ⟨pl,par⟩:=f.pair68 jl
- by_cases hτ:8≤τ
- · have v:=law hτ
-   have y0:=yu (by omega)
-   subst y
-   rw[max_eq_right (by omega:0≤τ-4)]
-   have lo:a≤8*a+20*ρ-8*τ+H:=by clear * - d pol mh;omega
-   have easy (neg:a+0+ρ-2*τ≤0) : -(a+0+ρ-2*τ)-2 ≤ 2*φ:=by
-    clear * - v neg ha d tt mh hτ
-    omega
-   clear * - d lo hτ easy pl mh ha dv
-   by_cases exact8:τ=8
-   · omega
-   have next:12≤τ:=by omega
-   by_cases neg:a+0+ρ-2*τ≤0
-   · have:=easy neg
-     by_cases z:H=0 <;> omega
-   omega
- by_cases de3:8*a+20*ρ-8*τ= 0
- · rw[de3]
-   obtain ⟨z,hz⟩:2∣ρ:=by clear * - de3;omega
-   subst ρ
-   have ea:a=τ-5*z:=by clear * - de3;omega
-   subst a
-   grind -ring
- by_cases de4:8*a+20*ρ-8*τ= 4
- · rw[de4]
-   obtain ⟨z,hz⟩:2∣ρ-1:=by clear * - de4;omega
-   have rr:ρ=2*z+1:=by omega
-   clear hz
-   subst ρ
-   have ea:a=τ-5*z-2:=by clear * - de4;omega
-   subst a
-   grind -ring
- by_cases de5:8*a+20*ρ-8*τ= 8
- · rw[de5];obtain ⟨z,hz⟩:2∣ρ:=by clear * - de5;omega
-   subst ρ;have ea:a=τ-5*z+1:=by clear * - de5;omega
-   subst a;grind -ring
- by_cases de6:8*a+20*ρ-8*τ= 12
- · rw[de6];obtain ⟨z,hz⟩:2∣ρ-1:=by clear * - de6;omega
-   have rr:ρ=2*z+1:=by omega
-   clear hz;subst ρ;have ea:a=τ-5*z-1:=by clear * - de6;omega
-   subst a;grind -ring
- have big:16≤8*a+20*ρ-8*τ:=by clear * - d de3 de4 de5 de6;omega
- by_cases eq:8*a+20*ρ-8*τ=16
- · rw[eq];obtain ⟨z,hz⟩:2∣ρ:=by clear * - eq;omega
-   subst ρ;have ea:a=τ-5*z+2:=by clear * - eq;omega
-   subst a;grind -ring
- have h20:20≤8*a+20*ρ-8*τ:=by clear * - big eq;omega
- clear * - h20 ha ht mh yl yh yu pol pl exterior dv;omega
-theorem cert9a {h:ℤ} {l:ℕ} (level:h=4) (jl:l=0):
- Check65 ⟨437000,797000,-293000,228000,-807000,876000,408000⟩ marked70 h l:=by
- intro k a H ρ τ y t φ i m row dv
- have hi:=row.nn
- have hm:=row.mn
- have cap:=row.kind
- subst h;have dw:=dv
- have bonus65:max 0 (τ-4)≤excess65 4 τ:=by unfold excess65;split_ifs <;> omega
- interval_cases k
- ·have c:=c9a_0 row dw jl;have scale:=mul_le_mul_of_nonneg_left c (by decide:(0:ℤ)≤1000);simp[marked70,Rate.pen,Rate.node,Mix.eval];unfold excess65 at *;omega
- ·have c:=c9a_1 row dw jl;have scale:=mul_le_mul_of_nonneg_left c (by decide:(0:ℤ)≤1000);simp[marked70,Rate.pen,Rate.node,Mix.eval];unfold excess65 at *;omega
- ·have c:=c9a_2 row dw jl;have scale:=mul_le_mul_of_nonneg_left c (by decide:(0:ℤ)≤1000);simp[marked70,Rate.pen,Rate.node,Mix.eval];unfold excess65 at *;omega
- ·have c:=c9a_3 row dw jl;have scale:=mul_le_mul_of_nonneg_left c (by decide:(0:ℤ)≤1000);simp[marked70,Rate.pen,Rate.node,Mix.eval];unfold excess65 at *;omega
- ·have c:=c9a_4 row dw jl;have scale:=mul_le_mul_of_nonneg_left c (by decide:(0:ℤ)≤1000);simp[marked70,Rate.pen,Rate.node,Mix.eval];unfold excess65 at *;omega
-theorem pay9a {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
- (b:Bounds W A R H Y₀ S U C B)
- (invoice:∀ (p:Mix) (r:Rate),Check65 p r h l→
-    r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
- (level:h=4) (jl:l=0) (infty:A+4*R≤W-4):
- Rate.paid marked70 4293300 W n0 n1 v den E i m:=by
- have data:=invoice _ _ (cert9a level jl)
- obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
- unfold Rate.paid;simp only[Rate.total,Mix.eval] at data
- linarith only[hm,hu,hy,he,hc,hn,hb,data,infty]
-end ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
-end UnitBetaLocal9aStep63
-end
-
-section
-set_option linter.all false
-
-namespace ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
-open B6407NativePlace.Jet60
-set_option maxRecDepth 6500
-set_option maxHeartbeats 3800000
-theorem c10_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 0 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:l=0):
- 445*(a%2)≤432*(8*a+20*ρ-8*τ)+749*H-205*a+303*y-852*τ+934*max 0 (τ-4)+417*φ+9056:=by
- have j:=jl;have jl:l≤2:=by rw [j];decide
- have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
- have mh:=s.low (by decide);obtain ⟨d,pol⟩:=s.z rfl;have hy:=s.node (by decide)
- have f:=s.fl (jl.trans (by decide))
- have fa:=f.a j
- obtain ⟨pl,par⟩:=f.pair68 jl
- by_cases de0:8*a+20*ρ-8*τ= -12
- · rw[de0];obtain ⟨z,hz⟩:2∣ρ-1:=by clear * - de0;omega
-   have rr:ρ=2*z+1:=by omega
-   clear hz;subst ρ;have ea:a=τ-5*z-4:=by clear * - de0;omega
-   subst a;grind -ring
- by_cases de1:8*a+20*ρ-8*τ= -8
- · rw[de1];obtain ⟨z,hz⟩:2∣ρ:=by clear * - de1;omega
-   subst ρ;have ea:a=τ-5*z-1:=by clear * - de1;omega
-   subst a;grind -ring
- have big:-4≤8*a+20*ρ-8*τ:=by clear * - d de0 de1;omega
- clear * - big ha ht mh hy pol pl;omega
-theorem c10_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 1 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:l=0):
- 445*(a%2)≤432*(8*a+20*ρ-8*τ)+749*H-205*a+303*y-852*τ+934*(if τ=8 then τ else max 0 (τ-4))+417*φ+4527+116*i:=by
- have j:=jl;have jl:l≤2:=by rw [j];decide
- have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
- have mh:=s.low (by decide);obtain ⟨d,pol,pos,first,tr⟩:=s.o rfl;have hy:=s.node (by decide)
- have pay:=s.one rfl;have f:=s.fl (jl.trans (by decide))
- have fa:=f.a j
- obtain ⟨pl,par⟩:=f.pair68 jl
- by_cases local70:8*a+20*ρ-8*τ= -8 ∧ τ=4
- · obtain ⟨de1,rfl⟩:=local70
-   have hh:=(pos de1).2
-   have hp:=pay
-   rw[de1]
-   obtain ⟨z,hz⟩:2∣ρ:=by clear * - de1;omega
-   subst ρ;have ea:a=4-5*z-1:=by clear * - de1;omega
-   subst a;clear * - hn hp ha tt hh pl par hy;omega
- suffices aux:445*(a%2)≤432*(8*a+20*ρ-8*τ)+749*H-205*a+303*y-852*τ+934*(if τ=8 then τ else max 0 (τ-4))+417*φ+4527 by omega
- by_cases de1:8*a+20*ρ-8*τ= -8
- · rw[de1]
-   obtain ⟨hpos,hh⟩:=pos de1
-   by_cases small:τ=4
-   ·exact (local70 ⟨de1,small⟩).elim
-   have hi:8≤τ:=by clear * - ht dv hpos small;omega
-   have b:=s.hard (by omega) hi (Or.inl ⟨rfl,de1⟩)
-   rw[ite_eq_left hpos] at hy;subst y
-   obtain ⟨z,hz⟩:2∣ρ:=by clear * - de1;omega
-   subst ρ;have ea:a=τ-5*z-1:=by clear * - de1;omega
-   subst a
-   subst l
-   have fa:=f.a rfl;have bA:=b.A rfl
-   by_cases hneg:τ-5*z-1+1+2*z-2*τ<0
-   · by_cases htz:1≤τ-5*z-1 ∨ t+(τ-5*z-1+1+2*z-2*τ)<0
-     · have bA':=bA hneg htz
-       clear * - ha hi tt hh dv fa bA';omega
-     · clear * - ha hi tt hh dv fa hneg htz;omega
-   clear * - ha hi tt hh dv fa hneg
-   by_cases hae:(τ-5*z-1)%2=0 <;> by_cases hze:(τ-5*z-1+1+2*z-2*τ)%2=0 <;> omega
- by_cases de2:8*a+20*ρ-8*τ= -4
- · rw[de2];obtain ⟨z,hz⟩:2∣ρ-1:=by clear * - de2;omega
-   have rr:ρ=2*z+1:=by omega
-   clear hz;subst ρ;have ea:a=τ-5*z-3:=by clear * - de2;omega
-   subst a;have f1:=first de2
-   have fresh:=s.fresh1 rfl
-   have az:=f.a j
-   clear * - ha ht tt mh dv pl hy pol f1 de2 fresh az par
-   by_cases small:τ=4
-   · subst τ;grind -ring
-   by_cases eight:τ=8
-   · subst τ;grind -ring
-   by_cases null70:τ=0
-   ·subst τ;grind -ring
-   have hi70:12≤τ:=by omega
-   rw[if_neg eight,max_eq_right (by omega)]
-   clear * - hi70 ha tt mh dv pl hy pol az par
-   by_cases far70:36≤τ
-   ·omega
-   rcases (show τ=12∨τ=16∨τ=20∨τ=24∨τ=28∨τ=32 by clear * - hi70 far70 dv;omega) with rfl|rfl|rfl|rfl|rfl|rfl <;> grind -ring
- by_cases de3:8*a+20*ρ-8*τ= 0
- · rw[de3];obtain ⟨z,hz⟩:2∣ρ:=by clear * - de3;omega
-   subst ρ;have ea:a=τ-5*z:=by clear * - de3;omega
-   subst a
-   clear * - ha ht tt mh hy pol fa dv pl par
-   by_cases zero70:τ=0
-   ·subst τ;grind -ring
-   by_cases few70:τ=4
-   ·subst τ;grind -ring
-   by_cases eq70:τ=8
-   ·subst τ;grind -ring
-   have lo70:12≤τ:=by omega
-   rw[if_neg eq70,max_eq_right (by omega)]
-   by_cases far70:16≤τ
-   ·omega
-   have u70:τ=12:=by clear * - lo70 far70 dv;omega
-   subst τ;grind -ring
- have big:4≤8*a+20*ρ-8*τ:=by clear * - d de1 de2 de3;omega
- by_cases eq:8*a+20*ρ-8*τ=4
- · rw[eq];obtain ⟨z,hz⟩:2∣ρ-1:=by clear * - eq;omega
-   have rr:ρ=2*z+1:=by omega
-   clear hz;subst ρ;have ea:a=τ-5*z-2:=by clear * - eq;omega
-   subst a;grind -ring
- by_cases eq2:8*a+20*ρ-8*τ=8
- · rw[eq2];clear * - eq2 ha ht tt mh hy pol fa dv pl;by_cases hot70:τ=0 <;> omega
- have h12:12≤8*a+20*ρ-8*τ:=by clear * - eq eq2 big;omega
- clear * - h12 ha ht mh hy pol pl;omega
-theorem c10_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 2 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:l=0):
- 445*(a%2)≤432*(8*a+20*ρ-8*τ)+749*H-205*a+303*y-852*τ+934*(if τ=8 then τ else max 0 (τ-4))+417*φ:=by
- have j:=jl;have jl:l≤2:=by rw [j];decide
- have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
- have mh:=s.mid (by decide);obtain ⟨d,pol,pos,mi,tr,no4⟩:=s.d rfl;have hy:=s.node (by decide)
- have pay:=s.two rfl;have f:=s.fl (jl.trans (by decide))
- have fa:=f.a j
- obtain ⟨pl,par⟩:=f.pair68 jl
- by_cases de3:8*a+20*ρ-8*τ= 0
- · rw[de3]
-   by_cases hτ0:τ=0
-   · subst τ;have ea:a=0:=(pos de3).2 rfl;subst a;simp at hy;subst y;omega
-   by_cases hτ4:τ=4
-   · subst τ;obtain ⟨z,hz⟩:2∣ρ:=by clear * - de3;omega
-     subst ρ;have ea:a=4-5*z:=by clear * - de3;omega
-     subst a;have :=pos de3;have :=no4 de3 rfl;grind -ring
-   have hi:8≤τ:=by clear * - ht dv hτ0 hτ4;omega
-   have b:=s.hard (by omega) hi (Or.inr ⟨rfl,de3⟩)
-   have hgt:0<τ:=by omega
-   rw[ite_eq_left hgt] at hy;subst y
-   have hpos:a+1≤H:=(pos de3).1 hgt
-   obtain ⟨z,hz⟩:2∣ρ:=by clear * - de3;omega
-   subst ρ;have ea:a=τ-5*z:=by clear * - de3;omega
-   subst a
-   subst l
-   have fa:=f.a rfl;have bA:=b.A rfl
-   clear * - ha hi tt hpos dv fa bA;omega
- by_cases de4:8*a+20*ρ-8*τ= 4
- · rw[de4];obtain ⟨z,hz⟩:2∣ρ-1:=by clear * - de4;omega
-   have rr:ρ=2*z+1:=by omega
-   clear hz;subst ρ;have ea:a=τ-5*z-2:=by clear * - de4;omega
-   subst a
-   by_cases hτ0:τ=0
-   · subst τ;simp at hy;subst y;omega
-   have small:=s.double63 (by omega)
-   have bound:τ-5*z-2+1≤H:=by clear * - small ha ht mh dv hτ0 tt hy;omega
-   have az:=f.a j
-   clear * - bound ht ha dv hτ0 hy pl az par tt
-   by_cases h4:τ=4
-   · subst τ;grind -ring
-   have hi:8≤τ:=by omega
-   grind -ring
- by_cases de5:8*a+20*ρ-8*τ= 8
- · rw[de5];obtain ⟨z,hz⟩:2∣ρ:=by clear * - de5;omega
-   subst ρ;have ea:a=τ-5*z+1:=by clear * - de5;omega
-   subst a;have sharp:=s.double63;by_cases hp:τ=0 <;> grind -ring
- by_cases de6:8*a+20*ρ-8*τ= 12
- · rw[de6];obtain ⟨z,hz⟩:2∣ρ-1:=by clear * - de6;omega
-   have rr:ρ=2*z+1:=by omega
-   clear hz;subst ρ;have ea:a=τ-5*z-1:=by clear * - de6;omega
-   subst a;have sharp:=s.double63;by_cases hp:τ=0 <;> grind -ring
- have big:16≤8*a+20*ρ-8*τ:=by clear * - d de3 de4 de5 de6;omega
- have sharp:=s.double63
- clear * - big ha ht mh hy pol pl tt dv sharp
- by_cases hp:τ=0 <;> grind -ring
-theorem c10_3 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 3 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:l=0):
- 445*(a%2)≤432*(8*a+20*ρ-8*τ)+749*H-205*a+303*y-852*τ+934*max 0 (τ-4)+417*φ-4506:=by
- have j:=jl;have jl:l≤2:=by rw [j];decide
- have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
- have mh:=s.mid (by decide);obtain ⟨d,sim,tr⟩:=s.tri rfl;have hy:=s.node (by decide)
- have f:=s.fl (jl.trans (by decide))
- have fa:=f.a j
- obtain ⟨pl,par⟩:=f.pair68 jl
- grind -ring
-theorem c10_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 4 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:l=0):
- 445*(a%2)≤432*(8*a+20*ρ-8*τ)+749*H-205*a+303*y-852*τ+934*(if τ=8 then τ else max 0 (τ-4))+417*φ:=by
- have j:=jl;have jl:l≤2:=by rw [j];decide
- have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
- have mh:=s.mid (by decide);obtain ⟨⟨yl,yh⟩,yu,d,do0,pol,pos,mi,tr1,tr2⟩:=s.out rfl
- have exterior:=s.exterior66
- have noFour:=s.exteriorFour66
- have law (hτ:8≤τ) : min 0 ((min (min ((3*a+1)/2) (min ((4*a+3*y+4*ρ+1)/2) (t+4*τ-y-max 0 (-(a+y+ρ-2*τ))))) (t+min (a+y+ρ-2*τ) 0)+1)/2-1)-(a+y+ρ-2*τ)≤φ:=
-  (s.law64 (by omega) hτ).zero j
- have four:=s.outsideFour64 rfl j
- have gain:=s.boost rfl;have f:=s.fl (jl.trans (by decide))
- have ep:=s.extra rfl;have bonus:=s.deep rfl;have az:=f.a j
- have fa:=f.a j
- obtain ⟨pl,par⟩:=f.pair68 jl
- by_cases hτ:8≤τ
- · have v:=law hτ
-   have y0:=yu (by omega)
-   subst y
-   rw[max_eq_right (by omega:0≤τ-4)]
-   have lo:a≤8*a+20*ρ-8*τ+H:=by clear * - d pol mh;omega
-   have easy (neg:a+0+ρ-2*τ≤0) : -(a+0+ρ-2*τ)-2 ≤ 2*φ:=by
-    clear * - v neg ha d tt mh hτ
-    omega
-   clear * - d lo hτ easy pl mh ha dv
-   by_cases exact8:τ=8
-   · omega
-   have next:12≤τ:=by omega
-   by_cases neg:a+0+ρ-2*τ≤0
-   · have:=easy neg
-     by_cases z:H=0 <;> omega
-   omega
- by_cases de3:8*a+20*ρ-8*τ= 0
- · rw[de3]
-   obtain ⟨z,hz⟩:2∣ρ:=by clear * - de3;omega
-   subst ρ
-   have ea:a=τ-5*z:=by clear * - de3;omega
-   subst a
-   grind -ring
- by_cases de4:8*a+20*ρ-8*τ= 4
- · rw[de4]
-   obtain ⟨z,hz⟩:2∣ρ-1:=by clear * - de4;omega
-   have rr:ρ=2*z+1:=by omega
-   clear hz
-   subst ρ
-   have ea:a=τ-5*z-2:=by clear * - de4;omega
-   subst a
-   grind -ring
- by_cases de5:8*a+20*ρ-8*τ= 8
- · rw[de5];obtain ⟨z,hz⟩:2∣ρ:=by clear * - de5;omega
-   subst ρ;have ea:a=τ-5*z+1:=by clear * - de5;omega
-   subst a;grind -ring
- by_cases de6:8*a+20*ρ-8*τ= 12
- · rw[de6];obtain ⟨z,hz⟩:2∣ρ-1:=by clear * - de6;omega
-   have rr:ρ=2*z+1:=by omega
-   clear hz;subst ρ;have ea:a=τ-5*z-1:=by clear * - de6;omega
-   subst a;grind -ring
- have big:16≤8*a+20*ρ-8*τ:=by clear * - d de3 de4 de5 de6;omega
- by_cases eq:8*a+20*ρ-8*τ=16
- · rw[eq];obtain ⟨z,hz⟩:2∣ρ:=by clear * - eq;omega
-   subst ρ;have ea:a=τ-5*z+2:=by clear * - eq;omega
-   subst a;grind -ring
- have h20:20≤8*a+20*ρ-8*τ:=by clear * - big eq;omega
- clear * - h20 ha ht mh yl yh yu pol pl exterior dv;omega
-theorem cert10 {h:ℤ} {l:ℕ} (level:h=4) (jl:l=0):
- Check65 ⟨432000,749000,-205000,303000,-852000,934000,417000⟩ marked70 h l:=by
- intro k a H ρ τ y t φ i m row dv
- have hi:=row.nn
- have hm:=row.mn
- have cap:=row.kind
- subst h;have dw:=dv
- have bonus65:max 0 (τ-4)≤excess65 4 τ:=by unfold excess65;split_ifs <;> omega
- interval_cases k
- ·have c:=c10_0 row dw jl;have scale:=mul_le_mul_of_nonneg_left c (by decide:(0:ℤ)≤1000);simp[marked70,Rate.pen,Rate.node,Mix.eval];unfold excess65 at *;omega
- ·have c:=c10_1 row dw jl;have scale:=mul_le_mul_of_nonneg_left c (by decide:(0:ℤ)≤1000);simp[marked70,Rate.pen,Rate.node,Mix.eval];unfold excess65 at *;omega
- ·have c:=c10_2 row dw jl;have scale:=mul_le_mul_of_nonneg_left c (by decide:(0:ℤ)≤1000);simp[marked70,Rate.pen,Rate.node,Mix.eval];unfold excess65 at *;omega
- ·have c:=c10_3 row dw jl;have scale:=mul_le_mul_of_nonneg_left c (by decide:(0:ℤ)≤1000);simp[marked70,Rate.pen,Rate.node,Mix.eval];unfold excess65 at *;omega
- ·have c:=c10_4 row dw jl;have scale:=mul_le_mul_of_nonneg_left c (by decide:(0:ℤ)≤1000);simp[marked70,Rate.pen,Rate.node,Mix.eval];unfold excess65 at *;omega
-theorem pay10 {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
- (b:Bounds W A R H Y₀ S U C B)
- (invoice:∀ (p:Mix) (r:Rate),Check65 p r h l→
-    r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
- (level:h=4) (jl:l=0) (infty:3*A+8*R+S-8*U≤3*W-8):
- Rate.paid marked70 4293300 W n0 n1 v den E i m:=by
- have data:=invoice _ _ (cert10 level jl)
- obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
- unfold Rate.paid;simp only[Rate.total,Mix.eval] at data
- linarith only[hm,hu,hy,he,hc,hn,hb,data,infty]
-end ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
-end
-
-section
+import Mathlib.Algebra.Order.Ring.Abs
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 set_option linter.all false
 set_option Elab.async false
+/-! Bounded positional representation of integer linear forms. -/
+namespace ProximityPrize.SubmissionBinaryLower.IntSum73
+open Int.Internal.Linear
+open Lean (RArray)
+abbrev base67 : ℤ := 4503599627370496
+abbrev Vec := ℕ → ℤ
+abbrev LinearForm := Vec → ℤ
+def tail67 (x : Vec) : Vec := fun i => x (i+1)
 
-section UnitBetaHigh65
-namespace ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
-open B6407NativePlace.Jet60
-set_option maxRecDepth 7000
-set_option maxHeartbeats 6000000
+inductive Fits : ℤ → ℤ → LinearForm → Prop
+ | done {r : ℤ} (h : 0 ≤ r) : Fits 0 r (fun _ => 0)
+ | put {p r : ℤ} {f : LinearForm} (a : ℤ) (ha : |a| ≤ r) (h : Fits p r f) :
+   Fits (a + base67*p) r (fun x => a*x 0 + f (tail67 x))
 
-theorem uniform65_3 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 3 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=4) (pole:Pole72 a H ρ τ):
- 771437*(a%2)≤511000*(8*a+20*ρ-8*τ)+150000*H-238000*a+3000*τ-3965149:=by
- have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
- have mh:=s.mid (by decide)
- have f:=s.fl (by omega)
- have az:=f.az (by omega)
- have sz:=f.sz (by omega)
- have rz:=f.rz (by omega)
- have hrz:(a+y+ρ-2*τ+t)%4=0:=by clear * - az sz rz;omega
- have uz:=f.uz (by omega)
- have hru:(a+y+ρ-2*τ+3*t)%8=0:=by clear * - az sz rz uz;omega
- obtain ⟨d,sim,tr⟩:=s.tri rfl
- have hy:=s.node (by decide)
- clear * - ha ht tt mh d sim hy
+theorem Fits.nonnegative {p r f} (u : Fits p r f) : 0 ≤ r := by
+ cases u with
+ | done h => exact h
+ | put a ha => exact (abs_nonneg _).trans ha
+
+theorem Fits.weaken {p r s f} (u : Fits p r f) (h : r ≤ s) : Fits p s f := by
+ induction u with
+ | done hn => exact .done (hn.trans h)
+ | put a ha _ ih => exact .put a (ha.trans h) (ih h)
+
+theorem Fits.total {p q r t f g} (u : Fits p r f) (v : Fits q t g) :
+ Fits (p+q) (r+t) (fun x => f x + g x) := by
+ induction u generalizing q g t with
+ | done h =>
+   simp only [zero_add]
+   exact v.weaken (le_add_of_nonneg_left h)
+ | @put p r f a ha u ih =>
+   cases v with
+   | done ht =>
+     simp only [add_zero]
+     exact (Fits.put a ha u).weaken (le_add_of_nonneg_right ht)
+   | @put q t g b hb v =>
+     have h := Fits.put (a+b) ((abs_add_le a b).trans (add_le_add ha hb)) (ih v)
+     rw [show a+base67*p+(b+base67*q)=a+b+base67*(p+q) by ring]
+     convert h using 1
+     funext x
+     ring
+
+theorem Fits.scale {p r f} (k : ℤ) (u : Fits p r f) :
+ Fits (k*p) (|k| *r) (fun x => k*f x) := by
+ induction u with
+ | done h =>
+   simp only [mul_zero]
+   exact .done (mul_nonneg (abs_nonneg _) h)
+ | @put p r f a ha _ ih =>
+   have h := Fits.put (k*a) (by rw [abs_mul];exact mul_le_mul_of_nonneg_left ha (abs_nonneg _)) ih
+   rw [show k*(a+base67*p)=k*a+base67*(k*p) by ring]
+   convert h using 1
+   funext x
+   ring
+
+theorem Fits.zero {p r f} (u : Fits p r f) (bound : r < base67) (balance : p = 0)
+ (x : Vec) : f x = 0 := by
+ induction u generalizing x with
+ | done => rfl
+ | @put p r f a ha _ ih =>
+   have t := abs_lt.mp (lt_of_le_of_lt ha bound)
+   have z : a = 0 ∧ p = 0 := by unfold base67 at *;omega
+   simp only [z.1, zero_mul, zero_add]
+   exact ih bound z.2 _
+
+structure Code where
+ val : ℤ
+ rad : ℤ
+
+def coeff (i : ℕ) : Code := ⟨base67 ^ i,1⟩
+def inc (u v : Code) : Code := ⟨u.val + v.val,u.rad + v.rad⟩
+def mul (a : ℤ) (u : Code) : Code := ⟨a * u.val, |a| * u.rad⟩
+def atom (n : ℤ) : Code := ⟨n,|n|⟩
+def diff (u v : Code) : Code := ⟨u.val - v.val,u.rad + v.rad⟩
+
+abbrev HasCode (q : Code) (f : LinearForm) := Fits q.val q.rad f
+
+theorem coeff_ok (i : ℕ) : HasCode (coeff i) (fun x => x i) := by
+ induction i with
+ | zero =>
+   have a := Fits.put 1 (show |(1:ℤ)| ≤ 1 by decide) (.done (by decide))
+   simpa [HasCode,coeff] using a
+ | succ i ih =>
+   have a := Fits.put 0 (show |(0:ℤ)| ≤ (coeff i).rad by simp [coeff]) ih
+   simpa [HasCode,coeff,tail67,pow_succ',base67] using a
+
+theorem atom_ok (n : ℤ) : HasCode (atom n) (fun x => n*x 0) := by
+ have h := Fits.put n le_rfl (.done (abs_nonneg _))
+ simpa [HasCode,atom] using h
+
+theorem diff_ok {u v f g} (a : HasCode u f) (b : HasCode v g) :
+ HasCode (diff u v) (fun x => f x - g x) := by
+ simpa [diff,HasCode,sub_eq_add_neg] using a.total (b.scale (-1))
+
+def encode : Expr → Code
+ | .num k => atom k
+ | .var i => coeff (i+1)
+ | .add a b => inc (encode a) (encode b)
+ | .sub a b => diff (encode a) (encode b)
+ | .neg a => mul (-1) (encode a)
+ | .mulL k a | .mulR a k => mul k (encode a)
+
+def eval : Expr → LinearForm
+ | .num k => fun x => k * x 0
+ | .var i => fun x => x (i+1)
+ | .add a b => fun x => eval a x + eval b x
+ | .sub a b => fun x => eval a x - eval b x
+ | .neg a => fun x => -eval a x
+ | .mulL k a | .mulR a k => fun x => k * eval a x
+
+theorem enc_ok (e : Expr) : HasCode (encode e) (eval e) := by
+ induction e with
+ | num k => exact atom_ok k
+ | var i => exact coeff_ok _
+ | add _ _ a b => exact a.total b
+ | sub _ _ a b => exact diff_ok a b
+ | neg _ a => simpa [HasCode,eval,encode,mul] using a.scale (-1)
+ | mulL k _ a | mulR _ k a => exact a.scale k
+
+def inputs (c : Context) : Vec
+ | 0 => 1
+ | i+1 => c.get i
+
+theorem eval_ok (c : Context) (e : Expr) : eval e (inputs c) = e.denote c := by
+ induction e <;> simp [eval,inputs,Expr.denote,Var.denote, *,mul_comm]
+inductive Formula where
+ | le (a b : Expr)
+ | lt (a b : Expr)
+ | alt (l r : Formula)
+ | both (l r : Formula)
+
+def seen (c : Context) : Formula → Prop
+ | .le a b => a.denote c ≤ b.denote c
+ | .lt a b => a.denote c < b.denote c
+ | .alt p q => seen c p ∨ seen c q
+ | .both p q => seen c p ∧ seen c q
+
+def pick (s : Bool) : Formula → Formula
+ | .alt p q => bif s then q else p
+ | p => p
+def project (s : Bool) : Formula → Formula
+ | .both p q => bif s then q else p
+ | p => p
+
+def row : Formula → Code
+ | .le a b => diff (encode a) (encode b)
+ | .lt a b => diff (inc (encode a) (atom 1)) (encode b)
+ | _ => atom 0
+
+def Can (c : Context) (q : Code) := ∃ f, HasCode q f ∧ f (inputs c) ≤ 0
+theorem zero_ok (c : Context) : Can c (atom 0) :=
+ ⟨_, atom_ok 0, by simp⟩
+
+abbrev Store := Nat → Formula
+def known (c : Context) (g : Store) : Prop := ∀ i, seen c (g i)
+def follow (g : Store) (i : Nat) (s : Bool) : Store :=
+ fun j => bif Nat.beq j i then pick s (g i) else g j
+
+theorem choose {c : Context} {g : Store} (h : known c g) (i : Nat) :
+  known c (follow g i false) ∨ known c (follow g i true) := by
+ have step (s : Bool) (hs : seen c (pick s (g i))) : known c (follow g i s) := by
+  intro j
+  by_cases e : j = i
+  ·simpa [follow,e] using hs
+  ·simpa [follow,e] using h j
+ have split : seen c (pick false (g i)) ∨ seen c (pick true (g i)) := by
+  have u := h i
+  cases eq : g i <;> rw [eq] at u <;> simp_all only [pick, seen, Bool.cond_false, Bool.cond_true, or_self]
+  tauto
+ exact split.imp (step false) (step true)
+
+theorem extract {c : Context} {u : Formula} (h : seen c u) (s : Bool) :
+ Can c (row (project s u)) := by
+ have a : seen c (project s u) := by
+  cases u <;> cases s <;> simp [project,seen] at * <;> tauto
+ generalize project s u = v at a ⊢
+ cases v with
+ | le x y =>
+   refine ⟨_,diff_ok (enc_ok x) (enc_ok y),?_⟩
+   simp only [eval_ok]
+   exact sub_nonpos.mpr a
+ | lt x y =>
+   have step : HasCode (inc (encode x) (atom 1)) (fun v => eval x v + 1 * v 0) :=
+    (enc_ok x).total (atom_ok 1)
+   refine ⟨_,diff_ok step (enc_ok y),?_⟩
+   simp only [eval_ok,inputs,one_mul]
+   exact sub_nonpos.mpr (Int.add_one_le_of_lt a)
+ | alt | both => exact zero_ok _
+
+theorem combine {c : Context} {x y : Code} (m : ℕ) (p : Can c x) (q : Can c y) :
+ Can c (inc (mul m x) y) := by
+ obtain ⟨f,a,u⟩ := p
+ obtain ⟨g,b,v⟩ := q
+ exact ⟨_,(a.scale (m:ℤ)).total b,
+   add_nonpos (mul_nonpos_of_nonneg_of_nonpos (Int.natCast_nonneg _) u) v⟩
+
+def over (x : Code) : Bool :=
+ decide (0 < x.val) && decide (x.rad + x.val < base67)
+
+theorem excess {c : Context} {x : Code} (p : Can c x) (b : over x) : False := by
+ obtain ⟨f,a,u⟩ := p
+ simp only [over,Bool.and_eq_true, decide_eq_true_eq] at b
+ have d := diff_ok a (atom_ok x.val)
+ have small : (diff x (atom x.val)).rad < base67 := by
+  simpa [diff,atom,abs_of_pos b.1] using b.2
+ have eq := d.zero small (sub_self _) (inputs c)
+ simp only [inputs,mul_one,sub_eq_zero] at eq
+ exact b.1.not_ge (eq ▸ u)
+
+/-- The low eleven bits in a slot select a hypothesis and projection.
+The remaining bits give the multiplier. The soundness proof works for
+every packet and does not assume any property of the encoding. -/
+def packetTerm68 (g : Store) (bits packet i : Nat) : Code :=
+ let z := packet >>> (i * bits)
+ let a := (z % (1 <<< bits)) / 2048
+ mul (Int.ofNat a) (row (project (Nat.beq (z % 2) 1) (g (z / 2 % 1024))))
+
+noncomputable def payment (g : Store) (bits n packet : Nat) : Code :=
+ Nat.rec (motive := fun _ => Code) (atom 0)
+  (fun i acc => inc (packetTerm68 g bits packet i) acc) n
+
+theorem nonpos {c : Context} {g : Store} (h : known c g) (b n k : Nat) :
+ Can c (payment g b n k) := by
+ induction n with
+ | zero => exact zero_ok _
+ | succ n ih =>
+   change Can c (inc (packetTerm68 g b k n) (payment g b n k))
+   unfold packetTerm68
+   exact combine _ (extract (h _) _) ih
+inductive Proof where
+ | step (i : Nat) (l r : Proof)
+ | sum (bits n k : Nat)
+/-- A proof can also cite an original assumption directly. The first 512
+positions of the initial context have a second address, starting at 512.
+Both contexts contain true formulas, so soundness is independent of the
+choice of address. -/
+def direct68 (initial g : Store) : Store :=
+ fun i => bif Nat.ble 512 i then initial (i-512) else g i
+
+theorem direct68_known {c : Context} {initial g : Store}
+ (h₀ : known c initial) (h : known c g) :
+ known c (direct68 initial g) := by
+ intro i
+ unfold direct68
+ cases Nat.ble 512 i
+ ·exact h i
+ ·exact h₀ (i-512)
+
+noncomputable def valid (initial g : Store) : Proof → Bool
+ | .sum b n k => over (payment (direct68 initial g) b n k)
+ | .step i p q => valid initial (follow g i false) p && valid initial (follow g i true) q
+
+theorem impossible {c : Context} {initial g : Store} (h₀ : known c initial)
+ (t : Proof) (h : known c g) (check : valid initial g t) : False := by
+ induction t generalizing g with
+ | sum b n k =>
+   exact excess (nonpos (direct68_known h₀ h) b n k) check
+ | step i p q ih jh =>
+   rw [valid, Bool.and_eq_true] at check
+   exact (choose h i).elim (fun l => ih l check.1) (fun r => jh r check.2)
+
+def present (c : Context) : RArray Formula → Prop
+ | .leaf f => seen c f
+ | .branch _ a b => present c a ∧ present c b
+
+theorem load {c : Context} {t : RArray Formula} (h : present c t) :
+ known c t.get := by
+ intro i
+ induction t with
+ | leaf f => exact h
+ | branch n a b l r =>
+   change present c a ∧ present c b at h
+   rw [RArray.get_eq_getImpl]
+   simp only [RArray.getImpl]
+   split
+   ·rw [← RArray.get_eq_getImpl]; exact l h.1
+   ·rw [← RArray.get_eq_getImpl]; exact r h.2
+
+theorem sumFalse (c : Context) (t : RArray Formula) (p : Proof)
+ (h : present c t) (cert : valid t.get t.get p) : False :=
+ impossible (load h) p (load h) cert
+end ProximityPrize.SubmissionBinaryLower.IntSum73
+
+namespace ProximityPrize.SubmissionBinaryLower.ContextRows73
+open ProximityPrize.SubmissionBinaryLower.IntSum73
+private abbrev E := Int.Internal.Linear.Expr
+private abbrev F := Formula
+private abbrev A := Lean.RArray Formula
+abbrev Xa:E:=(.num 0)
+abbrev Xb:E:=(.var 7)
+abbrev XcM:A:=(.leaf (.le Xa Xb))
+abbrev Xca:E:=(.neg Xb)
+abbrev Xf:E:=(.var 15)
+abbrev Xc:E:=(.num 1)
+abbrev Xdq:E:=(.sub Xc Xf)
+abbrev XaD:A:=(.leaf (.le Xa Xdq))
+abbrev XM:E:=(.var 11)
+abbrev Xct:A:=(.leaf (.le Xa XM))
+abbrev XgU:A:=(.leaf (.le Xa (.sub (.sub Xc Xb) XM)))
+abbrev Xd:E:=(.var 3)
+abbrev Xq:E:=(.var 6)
+abbrev Xaa:E:=(.sub Xd Xq)
+abbrev Xcq:A:=(.leaf (.le Xa Xaa))
+abbrev Xn:E:=(.var 16)
+abbrev Xa2:A:=(.leaf (.le Xa Xn))
+abbrev Xk:E:=(.var 5)
+abbrev XP:E:=(.mulL 2 Xk)
+abbrev Xv:E:=(.var 14)
+abbrev Xcx:E:=(.mulL 4 Xv)
+abbrev Xe:E:=(.var 0)
+abbrev XN:E:=(.mulL 2 Xb)
+abbrev Xfl:E:=(.add Xe XN)
+abbrev Xbg:E:=(.sub Xfl Xn)
+abbrev Xg:E:=(.var 4)
+abbrev XeX:A:=(.leaf (.le Xa (.add (.mulL (-2) Xg) Xk)))
+abbrev X2:E:=(.mulL 2 Xg)
+abbrev Xcp:A:=(.leaf (.le Xa (.sub (.add Xc X2) Xk)))
+abbrev XdY:E:=(.neg Xd)
+abbrev Xdh:E:=(.mulL 3 Xk)
+abbrev XeV:A:=(.leaf (.le Xa (.add (.add (.sub XdY X2) Xdh) Xb)))
+abbrev Xb1:A:=(.leaf (.le Xa Xv))
+abbrev Xz:E:=(.var 2)
+abbrev Xbe:A:=(.leaf (.le Xa Xz))
+abbrev Xy:E:=(.var 9)
+abbrev Xaf:A:=(.leaf (.le Xa Xy))
+abbrev XF:E:=(.var 1)
+abbrev XcQ:E:=(.neg XF)
+abbrev Xe6:E:=(.mulL 2 Xz)
+abbrev XeY:A:=(.leaf (.le Xa (.sub (.add XcQ Xe6) Xk)))
+abbrev Xa9:E:=(.mulL 3 Xb)
+abbrev Xx:E:=(.var 12)
+abbrev Xcn:A:=(.leaf (.le Xa (.add (.add Xe Xa9) Xx)))
+abbrev Xo:E:=(.var 10)
+abbrev Xam:E:=(.mulL 4 Xo)
+abbrev Xd9:E:=(.add Xc Xam)
+abbrev Xr:E:=(.var 17)
+abbrev Xb6:E:=(.mulL 4 Xx)
+abbrev Xea:E:=(.add Xc Xb6)
+abbrev XeU:A:=(.leaf (.le Xa (.add Xea Xr)))
+abbrev Xag:E:=(.mulL 4 Xb)
+abbrev Xd8:E:=(.add (.mulL (-2) XF) Xag)
+abbrev Xdg:E:=(.mulL 3 Xn)
+abbrev XT:E:=(.mulL 2 Xd)
+abbrev Xd6:E:=(.add (.add XT XN) Xam)
+abbrev XeT:A:=(.leaf (.le Xa (.add Xd6 Xn)))
+abbrev Xff:E:=(.sub (.add XP Xcx) Xdg)
+abbrev XhK:E:=(.sub Xd Xk)
+abbrev X8:E:=(.mulL 2 Xo)
+abbrev Xfj:E:=(.add (.add XhK Xb) X8)
+abbrev XaL:E:=(.mulL 2 Xv)
+abbrev Xhm:E:=(.add XdY Xk)
+abbrev Xhb:E:=(.sub (.sub Xhm Xb) X8)
+abbrev Xg6:E:=(.neg Xz)
+abbrev XX:F:=(.le Xa Xg6)
+abbrev Xhy:F:=(.le Xa (.sub (.sub Xg6 Xy) Xo))
+abbrev XhI:E:=(.sub Xg6 Xx)
+abbrev Xed:E:=(.add (.sub (.add Xd Xg) Xk) Xo)
+abbrev Xi:E:=(.num 2)
+abbrev XaM:E:=(.mulL 4 Xg)
+abbrev Xd7:E:=(.add (.add (.sub (.add (.add Xi XT) XaM) XP) XN) Xam)
+abbrev Xal:E:=(.mulL 2 Xf)
+abbrev XcP:E:=(.neg Xe)
+abbrev Xe7:E:=(.mulL 4 XM)
+abbrev Xfe:E:=(.sub (.add (.add XcP XT) Xam) Xe7)
+abbrev XB:E:=(.var 18)
+abbrev XbM:E:=(.mulL 2 XB)
+abbrev XhJ:E:=(.sub Xe XT)
+abbrev Xee:E:=(.add (.sub XhJ Xam) Xe7)
+abbrev Xec:E:=(.add (.sub (.add XF XT) Xk) Xam)
+abbrev Xm:E:=(.var 19)
+abbrev XbD:E:=(.mulL 2 Xm)
+abbrev Xeb:E:=(.add (.sub Xhm X8) Xx)
+abbrev XD:E:=(.var 20)
+abbrev Xef:E:=(.add (.sub XhK Xy) Xo)
+abbrev XK:E:=(.var 21)
+abbrev XaU:E:=(.neg XB)
+abbrev Xb9:E:=(.neg Xm)
+abbrev Xew:A:=(.leaf (.alt (.le Xa XaU) (.le Xa Xb9)))
+abbrev XfD:F:=(.le Xa (.sub XD XK))
+abbrev XA:E:=(.var 13)
+abbrev Xac:E:=(.mulL 2 XA)
+abbrev Xe4:E:=(.mulL 15 Xe)
+abbrev Xb5:E:=(.mulL 3 Xd)
+abbrev XdV:E:=(.mulL 6 Xg)
+abbrev XH:E:=(.var 8)
+abbrev XgZ:E:=(.mulL 2 XH)
+abbrev XeZ:A:=(.leaf (.le Xa (.sub (.add (.sub (.add (.add (.add (.sub Xe4 (.mulL 20 Xz)) Xb5) XdV) XP) Xq) (.mulL 50 Xb)) XgZ)))
+abbrev Xdj:E:=(.mulL 6 Xz)
+abbrev Xe9:E:=(.mulL 5 Xq)
+abbrev XE:E:=(.var 22)
+abbrev Xfa:E:=(.neg Xo)
+abbrev Xj:E:=(.neg Xc)
+abbrev XfX:A:=(.leaf (.alt (.le Xa (.sub Xj Xg)) (.le Xa Xg)))
+abbrev XC:E:=(.num 8)
+abbrev XV:E:=(.neg XC)
+abbrev Xg2:E:=(.mulL 3 Xy)
+abbrev Xg1:E:=(.mulL 3 Xv)
+abbrev Xl:E:=(.num 4)
+abbrev XbO:E:=(.mulL 4 Xy)
+abbrev Xs:E:=(.neg Xl)
+abbrev Xb3:E:=(.mulL 2 Xe)
+abbrev XcF:F:=(.le Xa (.sub (.sub (.add Xd Xf) Xb) Xn))
+abbrev Xbk:E:=(.neg Xn)
+abbrev XbS:F:=(.le Xa Xbk)
+abbrev XbQ:E:=(.add (.sub (.sub Xn Xd) Xf) Xb)
+abbrev XaZ:F:=(.le Xa (.neg Xf))
+abbrev Xen:F:=(.le Xa (.neg Xv))
+abbrev Xd3:E:=(.sub Xk X2)
+abbrev Xdz:F:=(.le Xa (.sub Xd3 Xc))
+abbrev XJ:E:=(.sub Xo Xx)
+abbrev XbJ:F:=(.le Xa (.neg XH))
+abbrev XfE:F:=(.le Xa (.sub Xb Xc))
+abbrev XdX:E:=(.neg Xr)
+abbrev Xb7:E:=(.mulL 4 Xn)
+abbrev Xax:E:=(.mulL 2 Xn)
+abbrev XfJ:A:=(.leaf (.alt (.le Xa (.add Xfa Xj)) (.le Xa (.sub Xo Xa))))
+abbrev Xer:F:=(.le Xa (.sub Xo Xc))
+abbrev Xeu:A:=(.leaf (.alt (.le Xa (.add Xfa Xa)) Xer))
+abbrev Xc4:F:=(.le Xa (.sub Xg Xi))
+abbrev XfC:F:=(.le Xa (.sub Xm Xi))
+abbrev XdC:F:=(.le Xa (.sub XH Xi))
+abbrev XfB:F:=(.le Xa (.sub Xm Xa))
+abbrev Xhz:F:=(.le Xa (.sub Xd Xi))
+abbrev Xex:A:=(.leaf (.alt (.le Xa XdY) (.alt Xhz (.le Xa (.sub Xq Xc)))))
+abbrev Xfx:F:=(.le Xa (.neg Xy))
+abbrev Xev:A:=(.leaf (.alt Xen Xfx))
+abbrev XdO:A:=(.leaf (.le Xa Xq))
+abbrev XhA:E:=(.mulL 1 Xe)
+abbrev XgV:E:=(.mulL 1 Xg)
+abbrev XY:E:=(.mulL 2 Xq)
+abbrev XhG:E:=(.mulL 8 Xg)
+abbrev XdS:E:=(.mulL 24 Xb)
+abbrev Xe8:E:=(.mulL 4 Xq)
+abbrev Xg4:E:=(.mulL 4 XH)
+abbrev Xg0:E:=(.mulL 3 XA)
+abbrev XhE:E:=(.mulL 5 Xe)
+abbrev Xcv:E:=(.mulL 3 XF)
+abbrev XhF:E:=(.mulL 7 Xq)
+abbrev XgY:E:=(.mulL 13 Xb)
+abbrev Xdk:E:=(.mulL 8 XA)
+abbrev Xcs:A:=(.leaf (.le Xa (.sub Xb XH)))
+abbrev XW:A:=(.leaf (.le Xa XH))
+abbrev Xb0:A:=(.leaf (.le Xa (.sub Xc Xq)))
+abbrev Xfg:E:=(.sub (.add XhK X8) Xx)
+abbrev XhH:E:=(.sub (.add Xhm Xy) Xo)
+abbrev Xet:F:=(.le Xa XB)
+abbrev XeQ:A:=(.leaf (.alt (.le Xa (.sub XB Xm)) Xet))
+abbrev Xes:F:=(.le Xa (.sub Xm XD))
+abbrev XeR:A:=(.leaf (.alt Xes (.le Xa (.sub Xm XK))))
+abbrev Xem:F:=(.le Xa (.add XcQ XN))
+abbrev Xe0:A:=(.leaf (.le Xa (.sub Xf XM)))
+abbrev XdN:A:=(.leaf (.le Xa XE))
+abbrev XfF:F:=(.le Xa Xo)
+abbrev XeK:A:=(.leaf (.alt (.le Xa (.sub Xa Xg)) (.le Xa (.sub Xg Xc))))
+abbrev Xfi:E:=(.sub Xe Xd)
+abbrev Xfm:E:=(.add Xe Xx)
+abbrev XfS:A:=(.leaf (.alt (.le Xa (.sub Xj Xfm)) (.le Xa (.sub Xfm Xa))))
+abbrev XeE:A:=(.leaf (.alt (.le Xa (.sub Xa Xfm)) (.le Xa (.sub Xfm Xc))))
+abbrev XbH:E:=(.sub Xe XY)
+abbrev Xhe:E:=(.sub XJ XaL)
+abbrev Xbj:A:=(.leaf (.le Xa (.sub Xc Xv)))
+abbrev X0:A:=(.leaf (.le Xa Xf))
+abbrev XbN:E:=(.mulL 4 XA)
+abbrev Xdo:E:=(.sub Xfl Xf)
+abbrev XdM:A:=(.leaf (.le Xa XA))
+abbrev XbC:E:=(.mulL 2 Xr)
+abbrev Xgz:A:=(.leaf (.le Xa (.add (.sub Xfg Xac) Xm)))
+abbrev XgD:A:=(.leaf (.le Xa (.sub (.add XhH XA) XD)))
+abbrev Xe2:E:=(.mulL 10 Xz)
+abbrev Xdi:E:=(.mulL 3 Xq)
+abbrev XgW:E:=(.mulL 10 Xe)
+abbrev XhD:E:=(.mulL 49 Xb)
+abbrev Xfw:F:=(.le Xa (.add (.neg Xk) X2))
+abbrev XR:E:=(.var 25)
+abbrev Xbm:E:=(.sub XA Xy)
+abbrev XI:E:=(.var 23)
+abbrev X4:E:=(.var 24)
+abbrev Xcw:E:=(.mulL 4 XJ)
+abbrev Xch:F:=(.le Xa XdX)
+abbrev Xdw:F:=(.le Xa (.sub Xc XH))
+abbrev Xan:E:=(.mulL 4 Xf)
+abbrev Xay:E:=(.mulL 4 Xz)
+abbrev Xe5:E:=(.mulL 2 XF)
+abbrev Xg3:E:=(.mulL 4 Xk)
+abbrev XbL:A:=(.leaf (.le Xa XI))
+abbrev Xcu:A:=(.leaf (.le Xa X4))
+abbrev XeG:A:=(.leaf (.alt (.le Xa (.sub Xa Xaa)) (.le Xa (.sub Xaa Xi))))
+abbrev XbE:E:=(.mulL 2 XD)
+abbrev XdB:F:=(.le Xa (.sub XH Xc))
+abbrev Xbd:A:=(.leaf (.alt (.le Xa (.sub Xa XH)) XdB))
+abbrev XcN:E:=(.mulL 3 Xe)
+abbrev XcC:E:=(.add (.sub XaM XcN) XY)
+abbrev Xu:E:=(.neg Xi)
+abbrev XdP:E:=(.mulL 2 (.add Xfi Xq))
+abbrev Xg5:E:=(.mulL 8 XH)
+abbrev XdQ:E:=(.mulL 2 XM)
+abbrev Xe3:E:=(.mulL 12 Xg)
+abbrev XgX:E:=(.mulL 12 Xq)
+abbrev Xcd:E:=(.sub Xe XP)
+abbrev Xdt:E:=(.add (.sub Xg Xo) Xx)
+abbrev XcX:E:=(.sub Xe XaM)
+abbrev Xfk:E:=(.add XcN Xam)
+abbrev XbR:E:=(.add Xe X8)
+abbrev XhB:E:=(.mulL 4 XF)
+abbrev Xha:E:=(.sub Xb3 XhB)
+abbrev Xd4:E:=(.sub Xk XF)
+abbrev Xf0:A:=(.leaf (.alt (.le Xa (.sub Xu Xd4)) (.le Xa (.sub Xd4 Xa))))
+abbrev Xeo:F:=(.le Xa (.sub Xa XJ))
+abbrev XdT:E:=(.mulL 3 Xr)
+abbrev Xa5:E:=(.sub Xe Xe6)
+abbrev Xad:E:=(.num 12)
+abbrev XaH:A:=(.leaf (.le Xa (.sub Xc Xn)))
+abbrev XaS:A:=(.leaf (.le Xa Xr))
+abbrev Xdp:E:=(.sub Xfl Xr)
+abbrev XgE:A:=(.leaf (.le Xa (.sub (.add XhH Xf) XE)))
+abbrev XhC:E:=(.mulL 4 Xd)
+abbrev XfA:F:=(.le Xa (.sub Xi XI))
+abbrev XgQ:A:=(.leaf XfA)
+abbrev XQ:E:=(.var 26)
+abbrev XgR:A:=(.leaf (.le Xa (.sub Xi XQ)))
+abbrev XU:E:=(.num 3)
+abbrev Xa3:E:=(.neg XU)
+abbrev Xb4:E:=(.mulL 2 XE)
+abbrev XaB:E:=(.num 5)
+abbrev Xeq:F:=(.le Xa (.sub XaB Xg))
+abbrev XL:E:=(.num 6)
+abbrev Xas:E:=(.neg XL)
+abbrev Xb8:E:=(.neg Xad)
+abbrev XdU:E:=(.mulL 4 XI)
+abbrev Xdx:F:=(.le Xa (.sub (.sub (.add Xd Xn) Xb) Xr))
+abbrev XaY:E:=(.var 30)
+abbrev XhL:E:=(.add (.sub Xm XaY) (.mulL (-2) Xm))
+abbrev XhM:E:=(.add (.sub Xm XaY) (.mulL (-2) XE))
+abbrev Xc2:E:=(.var 31)
+abbrev Xhh:E:=(.sub Xf Xy)
+abbrev X5:E:=(.var 29)
+abbrev XhN:E:=(.add (.sub XK X5) (.mulL (-2) XK))
+abbrev Xhk:E:=(.sub XaY XQ)
+abbrev Xhx:F:=(.le Xa (.neg Xq))
+abbrev XdD:F:=(.le Xa XD)
+abbrev Xhi:E:=(.sub Xm Xan)
+abbrev Xhj:E:=(.sub Xm XQ)
+abbrev XbP:E:=(.add (.add (.sub (.add XJ Xam) Xf) Xy) XI)
+abbrev Xg9:E:=(.sub (.mulL 2 XJ) (.mulL 3 XE))
+abbrev Xdr:E:=(.sub Xhh XI)
+abbrev Xhf:E:=(.sub XJ (.mulL 3 Xdr))
+abbrev XcW:E:=(.sub XbH (.mulL 4 Xhh))
+abbrev Xgf:A:=(.leaf (.alt (.le Xa (.sub Xa XI)) (.le Xa (.sub XI Xi))))
+abbrev XeH:A:=(.leaf (.alt (.le Xa (.sub Xa Xd3)) Xdz))
+abbrev Xhc:E:=(.sub (.sub Xcw XcN) XY)
+abbrev Xep:F:=(.le Xa (.sub Xa XQ))
+abbrev XdI:A:=(.leaf (.alt (.le Xa (.sub Xa XM)) (.le Xa (.sub XM Xc))))
+abbrev Xck:A:=(.leaf (.alt (.le Xa (.sub Xa Xn)) (.le Xa (.sub Xn Xc))))
+abbrev Xa6:A:=(.leaf (.alt (.le Xa (.sub Xa XA)) (.le Xa (.sub XA Xc))))
+abbrev XcS:E:=(.sub (.add Xm XK) X4)
+abbrev XO:E:=(.num 16)
+abbrev Xbl:E:=(.num 20)
+abbrev Xft:A:=(.branch 5 XdO Xb0)
+abbrev Xc1:E:=(.var 28)
+abbrev XdR:E:=(.mulL 2 Xc1)
+abbrev Xd1:E:=(.sub Xfl XdR)
+abbrev Xgx:A:=(.leaf (.le Xa (.add (.sub (.add XP Xc) Xd) Xb)))
+abbrev Xgw:A:=(.leaf (.le Xa (.add (.add Xdq Xam) Xr)))
+abbrev XfP:A:=(.leaf (.alt (.le Xa (.sub (.add (.add Xd Xa9) Xax) Xr)) (.le Xa (.sub (.add (.sub Xag Xf) Xb7) Xr))))
+abbrev XfO:A:=(.leaf (.alt (.le Xa (.sub (.add (.add Xd X8) Xb) Xc1)) (.le Xa (.add (.sub (.sub (.add (.add Xd X8) Xb) Xk) XaL) Xn))))
+abbrev Xdu:E:=(.add Xk XaL)
+abbrev Xgn:A:=(.leaf (.alt (.le Xa (.sub (.sub Xdu Xn) Xc1)) (.le Xa (.sub (.sub (.sub (.sub Xdu Xn) Xb) Xd) X8))))
+abbrev XfG:A:=(.leaf (.alt (.le Xa (.add (.add (.sub (.sub (.add Xg (.mulL 2 XI)) Xk) Xv) Xd) Xo)) (.le Xa (.add (.add (.sub (.sub (.add (.add (.sub (.add X2 XdU) Xk) Xd) X8) Xc1) Xf) Xb) Xc))))
+abbrev XfL:A:=(.leaf (.alt Xen (.le Xa (.add (.sub (.sub (.add (.add Xd X2) XdU) Xn) Xb) Xf))))
+abbrev XgT:A:=(.leaf (.le Xa (.sub (.sub Xc XM) Xb)))
+abbrev Xgr:A:=(.leaf (.both (.le XbM (.sub (.sub (.add Xe Xe7) XT) Xam)) (.le (.sub (.sub (.add Xe Xe7) XT) Xam) XbM)))
+abbrev Xgt:A:=(.leaf (.both (.le XD (.sub (.sub (.add Xdu Xx) Xd) X8)) (.le (.sub (.sub (.add Xdu Xx) Xd) X8) XD)))
+abbrev Xgs:A:=(.leaf (.both (.le XbD (.sub (.sub (.sub Xdu XF) XT) Xam)) (.le (.sub (.sub (.sub Xdu XF) XT) Xam) XbD)))
+abbrev Xgu:A:=(.leaf (.both (.le XK (.sub (.sub (.add (.add Xk Xv) Xy) Xd) Xo)) (.le (.sub (.sub (.add (.add Xk Xv) Xy) Xd) Xo) XK)))
+abbrev Xgq:A:=(.leaf (.alt (.le Xa (.sub XK XD)) (.le Xa (.sub XK Xm))))
+abbrev Xgp:A:=(.leaf (.alt XfD (.le Xa (.sub XD Xm))))
+abbrev XfN:A:=(.leaf (.alt XaZ (.alt (.le Xa (.sub XI Xc)) Xfw)))
+abbrev XfM:A:=(.leaf (.alt XaZ (.alt (.le Xa (.sub Xv Xc)) (.le Xa (.neg XE)))))
+abbrev XfR:A:=(.leaf (.alt (.le Xa (.sub XN XF)) (.le Xa (.sub (.add (.sub (.sub Xax Xk) XaL) XN) XF))))
+abbrev XgC:A:=(.leaf (.le Xa (.sub (.add Xdg Xag) Xe5)))
+abbrev XbI:E:=(.sub XR Xg)
+abbrev Xbn:E:=(.add XR Xg)
+abbrev XaJ:E:=(.var 27)
+abbrev Xgy:A:=(.leaf (.le Xa (.add (.sub (.add (.sub (.sub (.add (.add (.sub (.sub (.mulL 6 Xe) XhB) Xe6) Xd) (.mulL 11 Xg)) Xg3) Xq) (.mulL 28 Xb)) (.mulL 6 XH)) (.mulL 3 XR))))
+abbrev Xgv:A:=(.leaf (.le Xa (.add (.add (.sub (.add (.sub (.add (.sub (.add (.add (.sub (.sub (.mulL 12 Xe) XhB) Xe2) Xd) XaM) Xq) XhD) Xg5) (.mulL 4 XR)) X8) Xx) (.mulL 2 X5))))
+abbrev XfI:A:=(.leaf (.alt (.le Xa (.add (.add X5 Xm) Xc)) (.le Xa (.add (.add (.sub X5 XK) Xm) Xc))))
+abbrev Xfz:F:=(.le Xa (.sub Xfa Xc))
+abbrev Xf7:A:=(.leaf (.alt Xfz XfF))
+abbrev XcD:E:=(.add Xaa X8)
+abbrev Xbc:A:=(.leaf (.alt (.le Xa (.sub Xj Xx)) (.le Xa (.sub Xx Xa))))
+abbrev XfW:A:=(.leaf (.alt (.le Xa (.sub Xj Xg)) (.le Xa (.sub Xg Xa))))
+abbrev XdA:F:=(.le Xa (.sub Xk Xc))
+abbrev Xar:A:=(.leaf (.alt (.le Xa (.sub Xa Xk)) XdA))
+abbrev Xba:E:=(.add Xz Xx)
+abbrev Xbi:E:=(.sub Xn Xz)
+abbrev XfT:A:=(.leaf (.alt (.le Xa (.sub Xj Xbi)) (.le Xa (.sub Xbi Xa))))
+abbrev Xao:E:=(.sub (.add XB XD) XaY)
+abbrev Xf1:A:=(.leaf (.alt (.le Xa (.sub Xu Xe)) (.le Xa (.sub Xe Xa))))
+abbrev Xa0:A:=(.leaf (.alt (.le Xa (.sub Xa Xf)) (.le Xa (.sub Xf Xc))))
+abbrev Xgg:A:=(.leaf (.alt (.le Xa (.sub Xa Xb)) XfE))
+abbrev Xdy:F:=(.le Xa (.sub XJ Xa))
+abbrev XfV:A:=(.leaf (.alt (.le Xa (.sub Xj X5)) (.le Xa (.sub X5 Xa))))
+abbrev XcV:E:=(.sub Xcx Xdg)
+abbrev Xbh:E:=(.sub XP Xd)
+abbrev Xce:E:=(.sub Xz X2)
+abbrev Xaj:A:=(.leaf (.alt (.le Xa (.sub Xa Xe)) (.le Xa (.sub Xe Xc))))
+abbrev XeJ:A:=(.leaf (.alt (.le Xa (.sub Xa Xx)) (.le Xa (.sub Xx Xc))))
+abbrev Xge:A:=(.leaf (.alt (.le Xa (.sub Xa XE)) (.le Xa (.sub XE Xc))))
+abbrev Xbf:E:=(.neg XO)
+abbrev Xc7:A:=(.leaf (.alt (.le Xa (.sub Xa Xd)) (.le Xa (.sub Xd Xc))))
+abbrev Xae:E:=(.add Xam Xn)
+abbrev Xgh:A:=(.leaf (.alt (.le Xa (.sub Xc Xae)) (.le Xa (.sub Xae Xi))))
+abbrev Xbr:A:=(.leaf (.alt (.le Xa (.sub Xa Xq)) (.le Xa (.sub Xq Xc))))
+abbrev Xgk:A:=(.leaf (.alt (.le Xa (.sub Xi Xv)) (.le Xa (.sub Xv XU))))
+abbrev Xda:A:=(.leaf (.alt (.le Xa (.sub Xc Xv)) (.le Xa (.sub Xv Xi))))
+abbrev Xa7:A:=(.leaf (.alt (.le Xa (.sub Xa Xv)) (.le Xa (.sub Xv Xc))))
+abbrev Xf2:A:=(.leaf (.alt (.le Xa (.sub Xa3 Xo)) (.le Xa (.sub Xo Xu))))
+abbrev XeP:A:=(.leaf (.alt (.le Xa (.sub XU Xv)) (.le Xa (.sub Xv Xl))))
+abbrev Xds:E:=(.add Xam Xd)
+abbrev XaF:E:=(.num 10)
+abbrev Xgc:A:=(.leaf (.alt (.le Xa (.sub Xa XB)) (.le Xa (.sub XB Xc))))
+abbrev Xaq:A:=(.leaf (.alt (.le Xa (.sub Xa Xz)) (.le Xa (.sub Xz Xc))))
+abbrev X3:E:=(.num 32)
+abbrev Xcy:E:=(.neg XaF)
+abbrev Xdm:E:=(.num 22)
+abbrev Xcb:E:=(.num 24)
+abbrev XaV:E:=(.num 14)
+abbrev XaI:E:=(.num 64)
+abbrev Xat:E:=(.num 7)
+abbrev Xcz:E:=(.num 18)
+abbrev Xgd:A:=(.leaf (.alt (.le Xa (.sub Xa Xm)) (.le Xa (.sub Xm Xc))))
+abbrev XdW:E:=(.neg Xbl)
+abbrev XaW:E:=(.num 9)
+abbrev Xg7:E:=(.sub (.add (.sub (.sub Xr Xd) Xn) Xb) XP)
+abbrev Xdf:A:=(.leaf (.le Xa Xe))
+abbrev XcL:A:=(.leaf (.le Xa XF))
+abbrev XaK:A:=(.leaf (.le Xa (.sub (.sub Xc Xe) Xz)))
+abbrev Xeh:A:=(.branch 1 Xdf (.branch 2 XcL XaK))
+abbrev Xab:A:=(.leaf (.le Xa (.sub Xc Xk)))
+abbrev XaT:A:=(.leaf (.le Xa Xg))
+abbrev Xbw:A:=(.leaf (.le Xa (.add Xd Xe)))
+abbrev Xau:E:=(.sub XT Xq)
+abbrev X7:A:=(.leaf (.le Xa (.sub (.add (.sub Xau Xay) XcN) XF)))
+abbrev XZ:A:=(.leaf (.both (.le Xo (.add (.sub (.add Xy Xd) Xg) Xq)) (.le (.add (.sub (.add Xy Xd) Xg) Xq) Xo)))
+abbrev XaC:A:=(.leaf (.le Xa (.add Xx XB)))
+abbrev XaE:A:=(.leaf (.le Xa (.sub Xc XB)))
+abbrev Xbz:A:=(.leaf (.le Xa (.sub XC Xr)))
+abbrev Xbu:A:=(.leaf (.both (.le Xb Xa) (.le Xa Xb)))
+abbrev Xfn:E:=(.add Xg Xe)
+abbrev Xfy:F:=(.le Xa (.sub Xfn Xq))
+abbrev Xby:A:=(.leaf Xfy)
+abbrev Xap:A:=(.leaf (.alt XX Xc4))
+abbrev Xbo:A:=(.leaf (.alt (.le Xa (.add (.sub (.add Xx Xd) Xg) Xq)) (.le Xa (.sub (.add (.sub Xx Xd) Xg) Xq))))
+abbrev XdL:A:=(.leaf (.le Xa (.add (.add (.add (.add (.sub (.sub (.sub (.add Xx Xo) Xy) XH) XN) Xq) Xg) Xk) Xc)))
+abbrev X1:E:=(.sub Xb Xr)
+abbrev XgJ:A:=(.leaf (.le Xa (.sub Xj (.add (.add (.sub (.sub (.sub (.add (.add (.sub (.mulL 92000 Xe) (.mulL 108053 Xz)) (.mulL 30000 Xd)) (.mulL 59300 Xg)) (.mulL 29300 Xk)) (.mulL 3400 Xq)) (.mulL 55225 Xb)) (.mulL 30000 Xx)) (.mulL 2000 X1)))))
+abbrev Xp:E:=(.sub Xg Xk)
+abbrev Xav:A:=(.leaf (.alt (.le Xa (.sub Xu Xp)) (.le Xa (.sub Xp Xa))))
+abbrev XdJ:A:=(.leaf (.alt (.le Xa (.sub Xa Xr)) (.le Xa (.sub Xr XC))))
+abbrev XaQ:A:=(.leaf (.alt (.le Xa (.sub Xa Xp)) (.le Xa (.sub Xp Xi))))
+abbrev Xhr:A:=(.branch 4 Xab X7)
+abbrev Xht:A:=(.branch 8 XaC XaE)
+abbrev Xcr:A:=(.leaf (.le Xa (.sub Xb XC)))
+abbrev XcB:E:=(.sub Xg Xb)
+abbrev XbB:A:=(.leaf (.le Xa XcB))
+abbrev XfQ:A:=(.leaf (.alt (.le Xa (.sub (.add Xq Xg) XN)) (.le Xa (.sub Xfn XN))))
+abbrev Xhn:A:=(.branch 1 Xdf (.leaf (.le Xa (.sub Xe XF))))
+abbrev Xcg:A:=(.branch 2 Xhn (.branch 3 XcL (.branch 4 Xbe XaK)))
+abbrev Xa8:A:=(.leaf (.le Xa (.add XA Xe)))
+abbrev Xco:A:=(.leaf (.le Xa (.add Xv Xe)))
+abbrev XaR:A:=(.leaf (.both (.le Xg (.add Xv Xal)) (.le (.add Xv Xal) Xg)))
+abbrev XaG:A:=(.leaf (.both (.le (.add XH XA) (.add XaL Xn)) (.le (.add XaL Xn) (.add XH XA))))
+abbrev Xak:A:=(.leaf (.both (.le Xy Xa) (.le Xa Xy)))
+abbrev Xhl:E:=(.sub Xg Xq)
+abbrev Xbs:A:=(.leaf (.both (.le Xd Xhl) (.le Xhl Xd)))
+abbrev Xcm:A:=(.leaf (.both (.le Xo Xa) XfF))
+abbrev X6:E:=(.sub XA Xq)
+abbrev XdE:A:=(.leaf (.alt (.le Xa (.sub Xu X6)) (.le Xa (.sub X6 Xa))))
+abbrev XeD:A:=(.leaf (.alt (.le Xa (.sub Xs X6)) (.le Xa (.sub X6 Xu))))
+abbrev Xcj:A:=(.leaf (.alt (.le Xa (.sub Xa X6)) (.le Xa (.sub X6 Xi))))
+abbrev XaP:A:=(.leaf (.alt (.le Xa (.sub Xa Xau)) (.le Xa (.sub Xau Xc))))
+abbrev XcH:A:=(.leaf (.alt (.le Xa (.sub Xj Xaa)) (.le Xa (.sub Xaa Xa))))
+abbrev Xdb:A:=(.leaf (.alt (.le Xa (.sub Xi Xp)) (.le Xa (.sub Xp Xl))))
+abbrev Xdv:A:=(.branch 1 Xdf (.branch 2 (.leaf (.le Xa (.sub Xe XF))) XcL))
+abbrev Xb2:A:=(.leaf (.le Xa Xk))
+abbrev Xel:A:=(.branch 6 Xb2 Xab)
+abbrev Xhu:A:=(.branch 8 X7 XW)
+abbrev XcR:E:=(.num 11)
+abbrev XaA:A:=(.leaf (.alt XX XdA))
+abbrev Xbt:A:=(.leaf (.both (.le Xq (.sub (.add XN XH) Xg)) (.le (.sub (.add XN XH) Xg) Xq)))
+abbrev XbA:A:=(.leaf (.le Xa (.sub (.sub (.add X2 Xe) Xay) Xq)))
+abbrev Xbx:A:=(.leaf (.le Xa (.sub (.add (.add (.sub (.add Xag XaM) XP) XhE) Xi) Xe9)))
+abbrev Xbp:A:=(.leaf (.alt XX XdB))
+abbrev XaX:E:=(.sub Xg Xd)
+abbrev Xbq:A:=(.leaf (.alt (.le Xa (.sub Xa XaX)) (.le Xa (.sub XaX Xc))))
+abbrev XaO:E:=(.sub Xo XB)
+abbrev Xgm:A:=(.leaf (.alt (.le Xa (.sub XC XaO)) (.le Xa (.sub XaO XaF))))
+abbrev XeM:A:=(.leaf (.alt (.le Xa Xdq) (.le Xa (.sub Xf Xi))))
+abbrev XbK:A:=(.leaf (.alt (.le Xa (.sub Xj XaX)) (.le Xa (.sub XaX Xa))))
+abbrev Xbb:A:=(.leaf (.alt (.le Xa (.sub Xj Xau)) (.le Xa (.sub Xau Xa))))
+abbrev XG:E:=(.sub (.add Xx Xo) Xb)
+abbrev XbV:A:=(.leaf (.alt (.le Xa (.sub Xj XG)) (.le Xa (.sub XG Xa))))
+abbrev XdH:A:=(.leaf (.alt (.le Xa (.sub Xa XG)) (.le Xa (.sub XG Xc))))
+abbrev Xc9:A:=(.leaf (.alt (.le Xa (.sub Xc XaX)) (.le Xa (.sub XaX Xi))))
+abbrev Xc8:A:=(.leaf (.alt (.le Xa (.sub Xc XG)) (.le Xa (.sub XG Xi))))
+abbrev XfZ:A:=(.leaf (.alt (.le Xa (.sub Xu XcB)) (.le Xa (.sub XcB Xj))))
+abbrev Xgi:A:=(.leaf (.alt (.le Xa (.sub XaF Xp)) (.le Xa (.sub Xp Xad))))
+abbrev XcA:E:=(.num 30)
+abbrev Xdc:A:=(.leaf (.alt (.le Xa (.sub XC Xp)) (.le Xa (.sub Xp XaF))))
+abbrev Xcc:E:=(.num 48)
+abbrev Xfd:E:=(.num 26)
+abbrev XcG:A:=(.leaf (.alt XX Xhx))
+abbrev XbZ:A:=(.leaf (.le Xa (.sub Xc XD)))
+abbrev XcJ:A:=(.leaf (.le Xa (.add (.sub Xm XA) XD)))
+abbrev XgG:A:=(.leaf (.le Xa (.sub Xj (.add (.add (.add (.sub (.sub (.sub (.add (.add (.sub (.mulL 159500 Xe) (.mulL 154033 Xz)) (.mulL 45750 Xd)) (.mulL 77950 Xg)) (.mulL 32200 Xk)) (.mulL 31350 Xq)) (.mulL 45750 Xb)) (.mulL 45750 Xx)) (.mulL 4250 X1)) (.mulL 3600 Xm)))))
+abbrev Xa4:E:=(.sub X6 XD)
+abbrev XeA:A:=(.leaf (.alt (.le Xa (.sub Xu Xa4)) (.le Xa (.sub Xa4 Xa))))
+abbrev XcE:A:=(.branch 1 Xdf XcL)
+abbrev Xhq:A:=(.branch 2 XcE (.branch 3 XaK Xhr))
+abbrev XcK:A:=(.leaf (.le Xa (.sub (.add X2 Xe) Xq)))
+abbrev XfK:A:=(.leaf (.alt (.le Xa Xfa) (.alt (.le Xa (.sub Xfn XN)) (.alt (.le Xa (.add (.sub (.sub Xm XA) Xo) Xc)) (.alt (.le Xa (.add (.add (.add (.sub (.sub XbD Xac) XN) Xg) Xe) Xi)) (.le Xa (.add (.add (.sub Xm X2) Xk) XH)))))))
+abbrev XdF:A:=(.leaf (.alt (.le Xa (.sub Xu XaX)) (.le Xa (.sub XaX Xj))))
+abbrev XbY:A:=(.leaf (.le Xa (.sub (.add Xfn Xx) Xb)))
+abbrev Xei:A:=(.branch 10 Xaf Xa8)
+abbrev XbU:A:=(.leaf (.alt XX Xdw))
+abbrev Xt:E:=(.sub Xd Xb)
+abbrev XfU:A:=(.leaf (.alt (.le Xa (.sub Xj XA)) (.le Xa (.sub XA Xa))))
+abbrev Xc0:E:=(.sub Xq Xb)
+abbrev XeL:A:=(.leaf (.alt (.le Xa (.sub Xc Xau)) (.le Xa (.sub Xau Xi))))
+abbrev Xgj:A:=(.leaf (.alt (.le Xa (.sub Xi Xau)) (.le Xa (.sub Xau XU))))
+abbrev Xfb:E:=(.num 13)
+abbrev XeN:A:=(.leaf (.alt (.le Xa (.sub Xi XG)) (.le Xa (.sub XG XU))))
+abbrev Xho:A:=(.branch 10 X7 XW)
+abbrev XbX:A:=(.leaf (.le Xa (.add (.add Xm Xf) Xc)))
+abbrev Xci:A:=(.leaf (.alt (.le Xa (.add (.add (.sub (.add (.add (.sub (.sub (.sub (.add Xx Xo) Xy) XH) XN) Xq) Xg) Xan) Xk) Xn)) (.le Xa (.sub XG Xm))))
+abbrev Xde:A:=(.leaf (.alt (.le Xa (.sub (.sub (.sub (.sub (.add (.sub (.sub (.add (.add Xy XH) XN) Xq) Xg) Xan) Xk) Xn) Xx) Xo)) (.le Xa (.sub (.sub (.sub (.add (.sub (.sub (.add (.add Xy XH) Xb) Xq) Xg) Xan) Xk) Xn) Xm))))
+abbrev Xdd:A:=(.leaf (.alt (.le Xa (.sub (.sub (.add Xm Xb) Xx) Xo)) (.le Xa (.add (.add (.sub (.add (.add (.sub (.sub (.sub Xm Xb) Xy) XH) Xq) Xg) Xan) Xk) Xn))))
+abbrev XgL:A:=(.leaf (.le Xa (.sub Xj (.add (.sub (.add (.add (.sub (.sub (.sub (.add (.add (.sub (.mulL 1485036 Xe) (.mulL 1406020 Xz)) (.mulL 374585 Xd)) (.mulL 846610 Xg)) (.mulL 353635 Xk)) (.mulL 334454 Xq)) (.mulL 374585 Xb)) (.mulL 374585 Xx)) (.mulL 55774 X1)) (.mulL 59195 XA)) (.mulL 4766 Xm)))))
+abbrev XcI:A:=(.leaf (.alt (.le Xa (.sub Xj Xm)) XfB))
+abbrev Xc6:A:=(.leaf (.alt (.le Xa (.sub Xu Xm)) XfB))
+abbrev Xhs:A:=(.branch 4 XaK Xab)
+abbrev Xfs:A:=(.branch 5 XaK Xb2)
+abbrev Xek:A:=(.branch 3 Xdv (.branch 4 Xbe Xfs))
+abbrev Xfu:A:=(.branch 7 Xab Xhu)
+abbrev Xhp:A:=(.branch 15 XaH XaR)
+abbrev Xeg:F:=(.alt (.le Xa (.sub Xf Xb)) (.le Xa (.sub (.sub Xb9 Xf) Xc)))
+abbrev XbT:A:=(.leaf (.alt (.le Xa (.add (.sub (.sub Xd XH) XN) XY)) (.le Xa (.add (.sub XT Xg) XY))))
+abbrev XgO:A:=(.leaf (.le Xa (.sub Xj (.add (.sub (.sub (.add (.add (.sub (.mulL 800 Xe) (.mulL 1452 Xz)) (.mulL 400 Xd)) (.mulL 800 Xg)) (.mulL 400 Xk)) (.mulL 775 Xb)) (.mulL 400 Xx)))))
+abbrev Xaw:A:=(.leaf (.le Xa (.sub Xb XO)))
+abbrev Xfp:A:=(.branch 2 Xhn (.branch 3 XcL Xbe))
+abbrev Xfv:A:=(.branch 7 XaT Xhu)
+abbrev Xey:A:=(.leaf (.alt (.le Xa (.sub Xj Xd)) (.le Xa (.sub Xd Xa))))
+abbrev Xcl:A:=(.leaf (.alt (.le Xa (.sub XO Xb)) (.le Xa (.sub Xb X3))))
+abbrev XeS:A:=(.leaf (.alt XfE (.alt (.le Xa (.sub Xca Xc)) (.alt (.le Xa (.neg Xg)) (.alt Xc4 (.alt Xhx (.le Xa (.sub Xq Xi))))))))
+abbrev XgB:A:=(.leaf (.le Xa (.add XD XC)))
+abbrev XgM:A:=(.leaf (.le Xa (.sub Xj (.add (.sub (.add (.sub (.sub (.sub (.add (.add (.sub (.mulL 1294 Xe) (.mulL 1452 Xz)) (.mulL 363 Xd)) (.mulL 888 Xg)) (.mulL 443 Xk)) Xe8) (.mulL 726 Xb)) (.mulL 363 Xx)) (.mulL 41 XA)) (.mulL 363 XD)))))
+abbrev Xc3:E:=(.add Xk Xo)
+abbrev Xfh:E:=(.sub Xc3 Xy)
+abbrev X9:E:=(.sub Xfh XK)
+abbrev Xai:E:=(.sub (.sub Xo Xy) XB)
+abbrev XcY:E:=(.sub XK XI)
+abbrev Xfq:A:=(.branch 3 Xdv (.branch 4 XaK (.branch 5 Xb2 Xab)))
+abbrev XfH:A:=(.leaf (.alt (.le Xa (.add (.add (.sub (.sub XM XH) XN) Xq) Xg)) (.le Xa (.add (.add (.sub XdQ XN) Xg) Xe))))
+abbrev Xe1:A:=(.leaf (.le Xa XK))
+abbrev Xhg:E:=(.sub (.sub XM Xb) X4)
+abbrev XS:E:=(.sub (.mulL 3 Xp) XN)
+abbrev Xez:A:=(.leaf (.alt (.le Xa (.sub Xu XS)) (.le Xa (.sub XS Xa))))
+abbrev XcT:E:=(.sub (.mulL 3 (.sub Xc3 XI)) Xag)
+abbrev Xhd:E:=(.sub (.sub Xfh Xb) XK)
+abbrev XeC:A:=(.leaf (.alt (.le Xa (.sub Xs XS)) (.le Xa (.sub XS Xu))))
+abbrev XeF:A:=(.leaf (.alt (.le Xa (.sub Xa XS)) (.le Xa (.sub XS Xi))))
+abbrev XeO:A:=(.leaf (.alt (.le Xa (.sub Xi XS)) (.le Xa (.sub XS Xl))))
+abbrev Xhv:A:=(.branch 9 Xbw X7)
+abbrev XgK:A:=(.leaf (.le Xa (.sub Xj (.add (.add (.sub (.sub (.sub (.add (.add (.sub (.sub (.mulL 2022304 Xe) (.mulL 605536 XF)) (.mulL 1788864 Xz)) (.mulL 692976 Xd)) (.mulL 626336 Xg)) (.mulL 251536 Xk)) (.mulL 246528 Xq)) (.mulL 643743 Xb)) (.mulL 692976 Xx)) (.mulL 159088 Xm)))))
+abbrev XbG:E:=(.sub XaX XK)
+abbrev Xgb:A:=(.leaf (.alt (.le Xa (.sub Xa Xhl)) (.le Xa (.sub Xhl Xc))))
+abbrev XdK:A:=(.leaf (.alt (.le Xa (.sub X3 Xb)) (.le Xa (.sub Xb Xcc))))
+abbrev Xdn:E:=(.num 40)
+abbrev Xd0:E:=(.num 42)
+abbrev XeB:A:=(.leaf (.alt (.le Xa (.sub Xa3 Xau)) (.le Xa (.sub Xau Xu))))
+abbrev Xfr:A:=(.branch 4 Xfp (.branch 6 Xfs (.branch 7 Xab XaT)))
+abbrev Xbv:A:=(.leaf (.le Xa (.add Xx XA)))
+abbrev Xa1:A:=(.leaf (.le Xa (.sub Xc XA)))
+abbrev XgI:A:=(.leaf (.le Xa (.sub Xj (.add (.add (.sub (.sub (.sub (.add (.add (.sub (.mulL 55100 Xe) (.mulL 54813 Xz)) (.mulL 24900 Xd)) (.mulL 20400 Xg)) (.mulL 9100 Xk)) (.mulL 4400 Xq)) (.mulL 23200 Xb)) (.mulL 11300 Xx)) (.mulL 13600 XB)))))
+abbrev Xw:E:=(.sub Xfh Xf)
+abbrev Xaz:E:=(.sub (.sub Xo Xy) XA)
+abbrev XbW:A:=(.leaf (.alt (.le Xa (.sub Xa Xw)) (.le Xa (.sub Xw Xl))))
+abbrev Xc5:A:=(.leaf (.alt (.le Xa Xca) (.le Xa (.sub Xb Xn))))
+abbrev XeW:A:=(.leaf (.le Xa (.add (.add XB Xm) Xf)))
+abbrev Xfo:A:=(.branch 10 Xaf XZ)
+abbrev Xd2:E:=(.sub (.sub (.add Xk XM) Xb) XD)
+abbrev Xgo:A:=(.leaf (.alt (.le Xa (.sub Xn Xb)) (.le Xa (.sub Xb Xax))))
+abbrev Xcf:E:=(.sub Xb Xdg)
+abbrev XcO:E:=(.mulL 4 Xm)
+abbrev Xah:E:=(.sub (.mulL 3 (.sub Xc3 Xf)) Xag)
+abbrev Xf3:A:=(.leaf (.alt (.le Xa (.sub Xs Xah)) (.le Xa (.sub Xah Xa))))
+abbrev Xf8:A:=(.leaf (.alt (.le Xa (.sub Xa Xah)) (.le Xa (.sub Xah Xl))))
+abbrev XaN:E:=(.sub (.sub (.mulL 3 Xo) Xg0) Xag)
+abbrev Xf4:A:=(.leaf (.alt (.le Xa (.sub Xs XaN)) (.le Xa (.sub XaN Xu))))
+abbrev Xga:A:=(.leaf (.alt (.le Xa (.sub Xa XaN)) (.le Xa (.sub XaN Xi))))
+abbrev XfY:A:=(.leaf (.alt (.le Xa (.sub Xu XaN)) (.le Xa (.sub XaN Xa))))
+abbrev Xgl:A:=(.leaf (.alt (.le Xa (.sub Xl Xah)) (.le Xa (.sub Xah XC))))
+abbrev Xd5:E:=(.sub XH Xv)
+abbrev XeI:A:=(.leaf (.alt (.le Xa (.sub Xa Xd5)) (.le Xa (.sub Xd5 Xi))))
+abbrev Xf6:A:=(.leaf (.alt (.le Xa (.sub XV Xah)) (.le Xa (.sub Xah Xs))))
+abbrev XbF:E:=(.sub Xb5 XN)
+abbrev Xf5:A:=(.leaf (.alt (.le Xa (.sub Xas XaN)) (.le Xa (.sub XaN Xs))))
+abbrev XcU:E:=(.sub Xdi Xag)
+abbrev Xf9:A:=(.leaf (.alt (.le Xa (.sub Xa XcU)) (.le Xa (.sub XcU Xc))))
+abbrev XdG:A:=(.leaf (.alt (.le Xa (.sub Xu Xd5)) (.le Xa (.sub Xd5 Xa))))
+abbrev Xhw:A:=(.branch 9 X7 XW)
+abbrev Xej:A:=(.branch 11 XZ Xbv)
+abbrev XcZ:E:=(.sub Xd Xax)
+abbrev XgA:A:=(.leaf (.le Xa (.add XB Xf)))
+abbrev XgF:A:=(.leaf (.le Xa (.sub Xj (.add (.add (.add (.sub (.add (.sub (.sub (.sub (.add (.add (.sub (.mulL 5831375680 Xe) (.mulL 5620137451 Xz)) (.mulL 2617931920 Xd)) (.mulL 1993901250 Xg)) (.mulL 700403130 Xk)) (.mulL 1517298430 Xq)) (.mulL 1272229840 Xb)) (.mulL 357210430 XH)) (.mulL 357210430 Xv)) (.mulL 1293498120 Xx)) (.mulL 331108450 Xr)) (.mulL 1324433800 XB)))))
+abbrev XgS:A:=(.leaf (.le Xa (.sub XU XK)))
+abbrev XgN:A:=(.leaf (.le Xa (.sub Xj (.add (.sub (.add (.sub (.sub (.sub (.add (.add (.sub (.mulL 29200 Xe) (.mulL 36542 Xz)) (.mulL 16200 Xd)) (.mulL 16200 Xg)) (.mulL 7400 Xk)) (.mulL 2800 Xq)) (.mulL 15425 Xb)) (.mulL 4400 Xx)) (.mulL 2200 XA)) (.mulL 11800 XD)))))
+abbrev Xg8:E:=(.sub (.add Xk XM) XE)
+abbrev XgH:A:=(.leaf (.le Xa (.sub Xj (.add (.add (.add (.sub (.sub (.sub (.add (.add (.sub (.mulL 88552400 Xe) (.mulL 99711623 Xz)) (.mulL 32565225 Xd)) (.mulL 49841075 Xg)) (.mulL 20724950 Xk)) (.mulL 17857075 Xq)) (.mulL 31702950 Xb)) (.mulL 29116125 Xx)) (.mulL 1074725 Xr)) (.mulL 3449100 XB)))))
+abbrev Xdl:E:=(.num 128)
+abbrev XdZ:E:=(.num 192)
+abbrev XgP:A:=(.leaf (.le Xa (.sub Xj (.add (.sub (.sub (.sub (.add (.add (.sub (.mulL 46176 Xe) (.mulL 48400 Xz)) (.mulL 7900 Xd)) (.mulL 32100 Xg)) (.mulL 14381 Xk)) (.mulL 6676 Xq)) (.mulL 17719 Xb)) (.mulL 17719 Xx)))))
+abbrev Xfc:E:=(.num 256)
+abbrev Ya(x y:E):E:=.sub x y
+abbrev Yb(x y:E):F:=.le x y
+abbrev Yc(x:F):A:=.leaf x
+abbrev Yd(x y:F):F:=.alt x y
+abbrev Ye(x y:E):E:=.add x y
+abbrev Yf(x y:A):A:=.branch 12 x y
+abbrev Yg(x y:A):A:=.branch 13 x y
+abbrev Yh(x y:A):A:=.branch 14 x y
+abbrev Yi(x y:A):A:=.branch 9 x y
+abbrev Yj(x y:A):A:=.branch 11 x y
+abbrev Yk(x y:A):A:=.branch 16 x y
+abbrev Yl(x y:A):A:=.branch 18 x y
+abbrev Ym(x y:A):A:=.branch 15 x y
+abbrev Yn(x y:A):A:=.branch 17 x y
+abbrev Yo(x y:A):A:=.branch 19 x y
+abbrev Yp(x y:A):A:=.branch 6 x y
+abbrev Yq(x y:A):A:=.branch 20 x y
+abbrev Yr(x y:A):A:=.branch 21 x y
+abbrev Ys(x y:A):A:=.branch 22 x y
+abbrev Yt(x y:A):A:=.branch 23 x y
+abbrev Yu(x y:A):A:=.branch 7 x y
+abbrev Yv(x y:A):A:=.branch 8 x y
+abbrev Yw(x y:A):A:=.branch 10 x y
+abbrev Yx(x y:A):A:=.branch 24 x y
+abbrev Yy(x y:A):A:=.branch 25 x y
+abbrev Yz(x y:A):A:=.branch 26 x y
+abbrev YA(x y:A):A:=.branch 27 x y
+abbrev YB(x y:A):A:=.branch 28 x y
+abbrev YC(x y:A):A:=.branch 5 x y
+abbrev YD(x y:A):A:=.branch 30 x y
+abbrev YE(x y:A):A:=.branch 29 x y
+abbrev YF(x y:A):A:=.branch 31 x y
+abbrev YG(x y:A):A:=.branch 32 x y
+abbrev YH(x y:A):A:=.branch 33 x y
+abbrev YI(x y:A):A:=.branch 36 x y
+abbrev YJ(x y:A):A:=.branch 34 x y
+abbrev YK(x y:A):A:=.branch 35 x y
+abbrev YL(x y:A):A:=.branch 37 x y
+abbrev YM(x y:A):A:=.branch 38 x y
+abbrev YN(x y:A):A:=.branch 3 x y
+abbrev YO(x y:A):A:=.branch 39 x y
+abbrev YP(x y:A):A:=.branch 4 x y
+abbrev YQ(x y:A):A:=.branch 40 x y
+abbrev YR(x y:A):A:=.branch 42 x y
+abbrev YS(x y:A):A:=.branch 41 x y
+abbrev YT(x y:A):A:=.branch 43 x y
+abbrev YU(x y:A):A:=.branch 48 x y
+abbrev YV(x y:A):A:=.branch 45 x y
+abbrev YW(x y:A):A:=.branch 44 x y
+abbrev YX(x y:A):A:=.branch 46 x y
+abbrev YY(x y:A):A:=.branch 47 x y
+abbrev YZ(x y:A):A:=.branch 51 x y
+abbrev Y0(x y:A):A:=.branch 49 x y
+abbrev Y1(x y:A):A:=.branch 50 x y
+abbrev Y2(x y:A):A:=.branch 52 x y
+abbrev Y3(x y:A):A:=.branch 53 x y
+abbrev Y4(x y:A):A:=.branch 54 x y
+abbrev Y5(x y:A):A:=.branch 60 x y
+abbrev Y6(x y:A):A:=.branch 57 x y
+abbrev Y7(x y:A):A:=.branch 55 x y
+abbrev Y8(x y:A):A:=.branch 56 x y
+abbrev Y9(x y:A):A:=.branch 58 x y
+abbrev Yaa(x y:A):A:=.branch 59 x y
+abbrev Yab(x y:A):A:=.branch 61 x y
+abbrev Yac(x y:A):A:=.branch 2 x y
+abbrev Yad(x y:A):A:=.branch 63 x y
+abbrev Yae(x y:A):A:=.branch 62 x y
+abbrev Yaf(x y:A):A:=.branch 64 x y
+abbrev Yag(x y:A):A:=.branch 66 x y
+abbrev Yah(x y:A):A:=.branch 65 x y
+abbrev Yai(x y:A):A:=.branch 67 x y
+abbrev Yaj(x y:A):A:=.branch 72 x y
+abbrev Yak(x y:A):A:=.branch 69 x y
+abbrev Yal(x y:A):A:=.branch 68 x y
+abbrev Yam(x y:A):A:=.branch 70 x y
+abbrev Yan(x y:A):A:=.branch 71 x y
+abbrev Yao(x y:A):A:=.branch 75 x y
+abbrev Yap(x y:A):A:=.branch 73 x y
+abbrev Yaq(x y:A):A:=.branch 74 x y
+abbrev Yar(x y:A):A:=.branch 76 x y
+abbrev Yas(x y:A):A:=.branch 77 x y
+abbrev Yat(x y:A):A:=.branch 78 x y
+abbrev Yau(x y:A):A:=.branch 79 x y
+abbrev Yav(x y:A):A:=.branch 80 x y
+abbrev Yaw(x y:A):A:=.branch 84 x y
+abbrev Yax(x y:A):A:=.branch 81 x y
+abbrev Yay(x y:A):A:=.branch 82 x y
+abbrev Yaz(x y:A):A:=.branch 83 x y
+abbrev YaA(x y:A):A:=.branch 85 x y
+abbrev YaB(x y:A):A:=.branch 87 x y
+abbrev YaC(x y:A):A:=.branch 86 x y
+abbrev YaD(x y:A):A:=.branch 88 x y
+abbrev YaE(x y:A):A:=.branch 89 x y
+abbrev YaF(x y:A):A:=.branch 90 x y
+abbrev YaG(x y:A):A:=.branch 91 x y
+abbrev YaH(x y:A):A:=.branch 92 x y
+abbrev YaI(x y:A):A:=.branch 1 x y
+abbrev YaJ(x y:A):A:=.branch 93 x y
+abbrev YaK(x y:A):A:=.branch 94 x y
+abbrev YaL(x y:A):A:=.branch 95 x y
+abbrev YaM(x y:A):A:=.branch 98 x y
+abbrev YaN(x y:A):A:=.branch 96 x y
+abbrev YaO(x y:A):A:=.branch 97 x y
+abbrev YaP(x y:A):A:=.branch 101 x y
+abbrev YaQ(x y:A):A:=.branch 99 x y
+abbrev YaR(x y:A):A:=.branch 100 x y
+abbrev YaS(x y:A):A:=.branch 103 x y
+abbrev YaT(x y:A):A:=.branch 102 x y
+abbrev YaU(x y:A):A:=.branch 104 x y
+abbrev YaV(x y:A):A:=.branch 106 x y
+abbrev YaW(x y:A):A:=.branch 105 x y
+abbrev YaX(x y:A):A:=.branch 108 x y
+abbrev YaY(x y:A):A:=.branch 107 x y
+abbrev YaZ(x y:A):A:=.branch 109 x y
+abbrev Ya0(x y:A):A:=.branch 110 x y
+abbrev Ya1(x y:A):A:=.branch 112 x y
+abbrev Ya2(x y:A):A:=.branch 111 x y
+abbrev Ya3(x y:A):A:=.branch 113 x y
+abbrev Ya4(x y:A):A:=.branch 120 x y
+abbrev Ya5(x y:A):A:=.branch 115 x y
+abbrev Ya6(x y:A):A:=.branch 114 x y
+abbrev Ya7(x y:A):A:=.branch 117 x y
+abbrev Ya8(x y:A):A:=.branch 116 x y
+abbrev Ya9(x y:A):A:=.branch 118 x y
+abbrev Yba(x y:A):A:=.branch 119 x y
+abbrev Ybb(x y:A):A:=.branch 122 x y
+abbrev Ybc(x y:A):A:=.branch 121 x y
+abbrev Ybd(x y:A):A:=.branch 123 x y
+abbrev Ybe(x y:A):A:=.branch 124 x y
+abbrev Ybf(a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 a22:Int):Lean.RArray Int:=(.branch 11 (.branch 5 (.branch 2 (.branch 1 (.leaf a0) (.leaf a1)) (.branch 3 (.leaf a2) (.branch 4 (.leaf a3) (.leaf a4)))) (.branch 8 (.branch 6 (.leaf a5) (.branch 7 (.leaf a6) (.leaf a7))) (.branch 9 (.leaf a8) (.branch 10 (.leaf a9) (.leaf a10))))) (.branch 17 (.branch 14 (.branch 12 (.leaf a11) (.branch 13 (.leaf a12) (.leaf a13))) (.branch 15 (.leaf a14) (.branch 16 (.leaf a15) (.leaf a16)))) (.branch 20 (.branch 18 (.leaf a17) (.branch 19 (.leaf a18) (.leaf a19))) (.branch 21 (.leaf a20) (.branch 22 (.leaf a21) (.leaf a22))))))
+abbrev Ybg(a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21:Int):Lean.RArray Int:=(.branch 11 (.branch 5 (.branch 2 (.branch 1 (.leaf a0) (.leaf a1)) (.branch 3 (.leaf a2) (.branch 4 (.leaf a3) (.leaf a4)))) (.branch 8 (.branch 6 (.leaf a5) (.branch 7 (.leaf a6) (.leaf a7))) (.branch 9 (.leaf a8) (.branch 10 (.leaf a9) (.leaf a10))))) (.branch 16 (.branch 13 (.branch 12 (.leaf a11) (.leaf a12)) (.branch 14 (.leaf a13) (.branch 15 (.leaf a14) (.leaf a15)))) (.branch 19 (.branch 17 (.leaf a16) (.branch 18 (.leaf a17) (.leaf a18))) (.branch 20 (.leaf a19) (.branch 21 (.leaf a20) (.leaf a21))))))
+abbrev Ybh(a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 a22 a23 a24 a25 a26 a27 a28 a29 a30:Int):Lean.RArray Int:=(.branch 15 (.branch 7 (.branch 3 (.branch 1 (.leaf a0) (.branch 2 (.leaf a1) (.leaf a2))) (.branch 5 (.branch 4 (.leaf a3) (.leaf a4)) (.branch 6 (.leaf a5) (.leaf a6)))) (.branch 11 (.branch 9 (.branch 8 (.leaf a7) (.leaf a8)) (.branch 10 (.leaf a9) (.leaf a10))) (.branch 13 (.branch 12 (.leaf a11) (.leaf a12)) (.branch 14 (.leaf a13) (.leaf a14))))) (.branch 23 (.branch 19 (.branch 17 (.branch 16 (.leaf a15) (.leaf a16)) (.branch 18 (.leaf a17) (.leaf a18))) (.branch 21 (.branch 20 (.leaf a19) (.leaf a20)) (.branch 22 (.leaf a21) (.leaf a22)))) (.branch 27 (.branch 25 (.branch 24 (.leaf a23) (.leaf a24)) (.branch 26 (.leaf a25) (.leaf a26))) (.branch 29 (.branch 28 (.leaf a27) (.leaf a28)) (.branch 30 (.leaf a29) (.leaf a30))))))
+abbrev Ybi(a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18:Int):Lean.RArray Int:=(.branch 9 (.branch 4 (.branch 2 (.branch 1 (.leaf a0) (.leaf a1)) (.branch 3 (.leaf a2) (.leaf a3))) (.branch 6 (.branch 5 (.leaf a4) (.leaf a5)) (.branch 7 (.leaf a6) (.branch 8 (.leaf a7) (.leaf a8))))) (.branch 14 (.branch 11 (.branch 10 (.leaf a9) (.leaf a10)) (.branch 12 (.leaf a11) (.branch 13 (.leaf a12) (.leaf a13)))) (.branch 16 (.branch 15 (.leaf a14) (.leaf a15)) (.branch 17 (.leaf a16) (.branch 18 (.leaf a17) (.leaf a18))))))
+abbrev Ybj(a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20:Int):Lean.RArray Int:=(.branch 10 (.branch 5 (.branch 2 (.branch 1 (.leaf a0) (.leaf a1)) (.branch 3 (.leaf a2) (.branch 4 (.leaf a3) (.leaf a4)))) (.branch 7 (.branch 6 (.leaf a5) (.leaf a6)) (.branch 8 (.leaf a7) (.branch 9 (.leaf a8) (.leaf a9))))) (.branch 15 (.branch 12 (.branch 11 (.leaf a10) (.leaf a11)) (.branch 13 (.leaf a12) (.branch 14 (.leaf a13) (.leaf a14)))) (.branch 18 (.branch 16 (.leaf a15) (.branch 17 (.leaf a16) (.leaf a17))) (.branch 19 (.leaf a18) (.branch 20 (.leaf a19) (.leaf a20))))))
+abbrev Ybk(a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19:Int):Lean.RArray Int:=(.branch 10 (.branch 5 (.branch 2 (.branch 1 (.leaf a0) (.leaf a1)) (.branch 3 (.leaf a2) (.branch 4 (.leaf a3) (.leaf a4)))) (.branch 7 (.branch 6 (.leaf a5) (.leaf a6)) (.branch 8 (.leaf a7) (.branch 9 (.leaf a8) (.leaf a9))))) (.branch 15 (.branch 12 (.branch 11 (.leaf a10) (.leaf a11)) (.branch 13 (.leaf a12) (.branch 14 (.leaf a13) (.leaf a14)))) (.branch 17 (.branch 16 (.leaf a15) (.leaf a16)) (.branch 18 (.leaf a17) (.branch 19 (.leaf a18) (.leaf a19))))))
+abbrev Ybl(a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17 a18 a19 a20 a21 a22 a23 a24:Int):Lean.RArray Int:=(.branch 12 (.branch 6 (.branch 3 (.branch 1 (.leaf a0) (.branch 2 (.leaf a1) (.leaf a2))) (.branch 4 (.leaf a3) (.branch 5 (.leaf a4) (.leaf a5)))) (.branch 9 (.branch 7 (.leaf a6) (.branch 8 (.leaf a7) (.leaf a8))) (.branch 10 (.leaf a9) (.branch 11 (.leaf a10) (.leaf a11))))) (.branch 18 (.branch 15 (.branch 13 (.leaf a12) (.branch 14 (.leaf a13) (.leaf a14))) (.branch 16 (.leaf a15) (.branch 17 (.leaf a16) (.leaf a17)))) (.branch 21 (.branch 19 (.leaf a18) (.branch 20 (.leaf a19) (.leaf a20))) (.branch 23 (.branch 22 (.leaf a21) (.leaf a22)) (.branch 24 (.leaf a23) (.leaf a24))))))
+abbrev Ybm(a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15 a16 a17:Int):Lean.RArray Int:=(.branch 9 (.branch 4 (.branch 2 (.branch 1 (.leaf a0) (.leaf a1)) (.branch 3 (.leaf a2) (.leaf a3))) (.branch 6 (.branch 5 (.leaf a4) (.leaf a5)) (.branch 7 (.leaf a6) (.branch 8 (.leaf a7) (.leaf a8))))) (.branch 13 (.branch 11 (.branch 10 (.leaf a9) (.leaf a10)) (.branch 12 (.leaf a11) (.leaf a12))) (.branch 15 (.branch 14 (.leaf a13) (.leaf a14)) (.branch 16 (.leaf a15) (.branch 17 (.leaf a16) (.leaf a17))))))
+abbrev Ybn(a0 a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15:Int):Lean.RArray Int:=(.branch 8 (.branch 4 (.branch 2 (.branch 1 (.leaf a0) (.leaf a1)) (.branch 3 (.leaf a2) (.leaf a3))) (.branch 6 (.branch 5 (.leaf a4) (.leaf a5)) (.branch 7 (.leaf a6) (.leaf a7)))) (.branch 12 (.branch 10 (.branch 9 (.leaf a8) (.leaf a9)) (.branch 11 (.leaf a10) (.leaf a11))) (.branch 14 (.branch 13 (.leaf a12) (.leaf a13)) (.branch 15 (.leaf a14) (.leaf a15)))))
+end ProximityPrize.SubmissionBinaryLower.ContextRows73
+
+namespace ProximityPrize.SubmissionBinaryLower.IntSum73.Proof
+/-- A weighted sum uses seven bits each for the slot width and the count. -/
+instance (u:Nat) : OfNat ProximityPrize.SubmissionBinaryLower.IntSum73.Proof u where
+ ofNat := .sum ((u / 128) % 128) (u % 128) (u / 16384)
+abbrev d := ProximityPrize.SubmissionBinaryLower.IntSum73.Proof.step
+end ProximityPrize.SubmissionBinaryLower.IntSum73.Proof
+
+/- Natural-number evaluation for this positional base. The soundness
+proof transports every successful check to the original certificate. -/
+namespace ProximityPrize.SubmissionBinaryLower.FastIntSum73
+open Int.Internal.Linear
+open Lean (RArray)
+open IntSum73 (Code Formula Store Proof pick project follow direct68 present)
+
+/-- `|a|` computed without type classes. -/
+def iabs : Int → Int
+ | .ofNat n => .ofNat n
+ | .negSucc n => .ofNat (n+1)
+
+theorem iabs_eq (a : Int) : iabs a = |a| := by
+ cases a with
+ | ofNat n => simp [iabs]
+ | negSucc n =>
+   show Int.ofNat (n+1) = |Int.negSucc n|
+   rw [abs_of_neg (Int.negSucc_lt_zero n), Int.negSucc_eq, Int.ofNat_eq_coe]
+   push_cast; ring
+
+theorem hadd (a b : Int) : Int.add a b = a + b := rfl
+theorem hsub (a b : Int) : Int.sub a b = a - b := rfl
+theorem hmul (a b : Int) : Int.mul a b = a * b := rfl
+theorem hneg (a : Int) : Int.neg a = -a := rfl
+theorem hbase : IntSum73.base67 = 4503599627370496 := rfl
+
+/-- `IntSum73.encode` with core arithmetic only. -/
+def encode : Expr → Code
+ | .num k => ⟨k, iabs k⟩
+ | .var i => ⟨Int.ofNat (1 <<< (52*(i+1))), 1⟩
+ | .add a b => ⟨Int.add (encode a).val (encode b).val, Int.add (encode a).rad (encode b).rad⟩
+ | .sub a b => ⟨Int.sub (encode a).val (encode b).val, Int.add (encode a).rad (encode b).rad⟩
+ | .neg a => ⟨Int.neg (encode a).val, (encode a).rad⟩
+ | .mulL k a | .mulR a k => ⟨Int.mul k (encode a).val, Int.mul (iabs k) (encode a).rad⟩
+
+theorem encode_eq (e : Expr) : encode e = IntSum73.encode e := by
+ induction e with
+ | num k => simp only [encode, IntSum73.encode, IntSum73.atom, iabs_eq]
+ | var i =>
+   have h : (Int.ofNat (1 <<< (52*(i+1))) : Int) = (4503599627370496:Int)^(i+1) := by
+     rw [Nat.shiftLeft_eq, one_mul, Int.ofNat_eq_coe, Nat.cast_pow, pow_mul]; norm_num
+   simp only [encode, IntSum73.encode, IntSum73.coeff, hbase, h]
+ | add a b iha ihb => simp only [encode, IntSum73.encode, IntSum73.inc, iha, ihb, hadd]
+ | sub a b iha ihb => simp only [encode, IntSum73.encode, IntSum73.diff, iha, ihb, hsub, hadd]
+ | neg a ih =>
+   simp only [encode, IntSum73.encode, IntSum73.mul, ih, hneg]
+   congr 1 <;> simp
+ | mulL k a ih => simp only [encode, IntSum73.encode, IntSum73.mul, ih, iabs_eq, hmul]
+ | mulR a k ih => simp only [encode, IntSum73.encode, IntSum73.mul, ih, iabs_eq, hmul]
+
+theorem rad_nonneg (e : Expr) : 0 ≤ (IntSum73.encode e).rad := by
+ induction e with
+ | num k => simp [IntSum73.encode, IntSum73.atom]
+ | var i => simp [IntSum73.encode, IntSum73.coeff]
+ | add a b iha ihb => simp only [IntSum73.encode, IntSum73.inc]; omega
+ | sub a b iha ihb => simp only [IntSum73.encode, IntSum73.diff]; omega
+ | neg a ih => simp only [IntSum73.encode, IntSum73.mul]; simpa using ih
+ | mulL k a ih => simp only [IntSum73.encode, IntSum73.mul]; exact mul_nonneg (abs_nonneg _) ih
+ | mulR a k ih => simp only [IntSum73.encode, IntSum73.mul]; exact mul_nonneg (abs_nonneg _) ih
+
+/-- Codes as natural-number triples: value `p - n`, radius `r`. -/
+structure Acc where
+ p : Nat
+ n : Nat
+ r : Nat
+
+def toCode (x : Acc) : Code := ⟨(x.p : Int) - x.n, x.r⟩
+
+def ofCode (c : Code) : Acc := ⟨c.val.toNat, (Int.neg c.val).toNat, c.rad.toNat⟩
+
+def rowF : Formula → Code
+ | .le a b => ⟨Int.sub (encode a).val (encode b).val, Int.add (encode a).rad (encode b).rad⟩
+ | .lt a b => ⟨Int.sub (Int.add (encode a).val 1) (encode b).val,
+              Int.add (Int.add (encode a).rad 1) (encode b).rad⟩
+ | _ => ⟨0, 0⟩
+
+def rowN (f : Formula) : Acc := ofCode (rowF f)
+
+theorem rowF_eq (f : Formula) : rowF f = IntSum73.row f := by
+ cases f with
+ | le a b => simp only [rowF, IntSum73.row, IntSum73.diff, encode_eq, hsub, hadd]
+ | lt a b =>
+   simp only [rowF, IntSum73.row, IntSum73.diff, IntSum73.inc, IntSum73.atom, encode_eq, hsub, hadd]
+   simp
+ | alt l r => simp [rowF, IntSum73.row, IntSum73.atom]
+ | both l r => simp [rowF, IntSum73.row, IntSum73.atom]
+
+theorem row_rad (f : Formula) : 0 ≤ (IntSum73.row f).rad := by
+ cases f with
+ | le a b => simp only [IntSum73.row, IntSum73.diff]; have := rad_nonneg a; have := rad_nonneg b; omega
+ | lt a b =>
+   simp only [IntSum73.row, IntSum73.diff, IntSum73.inc, IntSum73.atom]
+   have := rad_nonneg a; have := rad_nonneg b; simp; omega
+ | alt l r => simp [IntSum73.row, IntSum73.atom]
+ | both l r => simp [IntSum73.row, IntSum73.atom]
+
+theorem rowN_eq (f : Formula) : toCode (rowN f) = IntSum73.row f := by
+ have h := row_rad f
+ rw [← rowF_eq] at h ⊢
+ simp only [rowN, ofCode, toCode]
+ congr 1
+ · exact Int.toNat_sub_toNat_neg _
+ · exact Int.toNat_of_nonneg h
+
+/-- Row of a projected fact.  The match exposes the evaluated fact, so the
+kernel meets the same closed term `rowN f` for every packet citing `f`. -/
+def rowS (s : Bool) : Formula → Acc
+ | .le a b => rowN (.le a b)
+ | .lt a b => rowN (.lt a b)
+ | .alt _ _ => ⟨0,0,0⟩
+ | .both p q => bif s then rowN q else rowN p
+
+theorem rowS_eq (s : Bool) (f : Formula) : rowS s f = rowN (project s f) := by
+ cases f <;> cases s <;> rfl
+
+/-- `g a`, but the kernel first turns `a` into a numeral (the `Nat.rec` step
+exposes it), so every packet citing the same fact meets the same closed term
+and the kernel's cache answers it. -/
+def atN {α : Type} (g : Nat → α) (a : Nat) : α :=
+ Nat.rec (motive := fun _ => α) (g 0) (fun m _ => g (Nat.succ m)) a
+
+theorem atN_eq {α : Type} (g : Nat → α) (a : Nat) : atN g a = g a := by
+ cases a <;> rfl
+
+/-- One packet: add `a` times the row `c`. -/
+def addN (x : Acc) (a : Nat) (c : Acc) : Acc :=
+ ⟨Nat.add x.p (Nat.mul a c.p), Nat.add x.n (Nat.mul a c.n), Nat.add x.r (Nat.mul a c.r)⟩
+
+theorem addN_eq (x : Acc) (a : Nat) (c : Acc) :
+  toCode (addN x a c) = IntSum73.inc (IntSum73.mul (Int.ofNat a) (toCode c)) (toCode x) := by
+ simp only [addN, toCode, IntSum73.inc, IntSum73.mul, Int.ofNat_eq_coe, Nat.add_eq, Nat.mul_eq,
+   Nat.abs_cast]
+ congr 1 <;> push_cast <;> ring
+
+def overN (x : Acc) : Bool := Nat.blt x.n x.p && Nat.blt (Nat.add x.r x.p) (Nat.add 4503599627370496 x.n)
+
+theorem overN_sound (x : Acc) (h : overN x = true) : IntSum73.over (toCode x) = true := by
+ simp only [overN, Bool.and_eq_true, Nat.blt_eq, Nat.add_eq] at h
+ show (decide (0 < ((x.p:Int) - x.n)) && decide ((x.r:Int) + ((x.p:Int) - x.n) < IntSum73.base67)) = true
+ rw [hbase]
+ simp only [Bool.and_eq_true, decide_eq_true_eq]
  omega
-theorem uniform65_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 4 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=4) (pole:Pole72 a H ρ τ):
- 771437*(a%2)≤511000*(8*a+20*ρ-8*τ)+150000*H-238000*a+3000*τ:=by
- have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
- have mh:=s.mid (by decide)
- have f:=s.fl (by omega)
- have az:=f.az (by omega)
- have sz:=f.sz (by omega)
- have rz:=f.rz (by omega)
- have hrz:(a+y+ρ-2*τ+t)%4=0:=by clear * - az sz rz;omega
- have uz:=f.uz (by omega)
- have hru:(a+y+ρ-2*τ+3*t)%8=0:=by clear * - az sz rz uz;omega
- obtain ⟨⟨yl,yh⟩,yu,d,do0,pol,pos,mi,tr1,tr2⟩:=s.out rfl
- obtain ⟨_,_,ext0,ext1,ext2,_⟩:=s.extra rfl
- by_cases zero:τ=0
- · subst τ
-   have z0:8*a+20*ρ-8*0=0→a=0:=fun e=>ext0 e rfl
-   have pole:=pole.1
-   unfold Pole65 at pole
-   have bound68:a≤8*a+20*ρ+20:=by clear * - pole;omega
-   clear * - ha tt mh yl yh d pol z0 bound68 sz az hrz hru
-   by_cases enough:8≤8*a+20*ρ
-   ·clear * - ha mh yl yh pol bound68 enough
-    omega
-   have cases68:8*a+20*ρ=0∨8*a+20*ρ=4:=by clear * - d enough;omega
-   rcases cases68 with hz|hz
-   ·have aa:a=0:=z0 (by omega)
-    omega
-   ·have choices:a=3∨a=8∨a=13∨a=18∨a=23:=by clear * - ha hz bound68;omega
-    clear * - choices hz tt sz pol yl yh az hrz hru mh
-    rcases choices with rfl|rfl|rfl|rfl|rfl <;> omega
- have big:64≤τ:=by clear * - dv ht zero;omega
- have hy:=yu (by omega)
- have pol':a≤8*a+20*ρ-8*τ∨4*a≤8*a+20*ρ-8*τ+4*H+16:=by clear * - pol hy;omega
- have cc:=clip72 s (by omega) (by omega) rfl (by omega) (by omega) pol' pole (by omega)
- by_cases de:8*a+20*ρ-8*τ=0
- · obtain ⟨hH,ho⟩:=pos (by omega) de
-   have tiny68:2*a≤τ:=by
-    by_contra! large
-    have steps:=s.law64 (by omega) (by omega)
-    have aa:3≤a:=by clear * - big large;omega
-    have th:3≤t:=by clear * - hH tt hy aa;omega
-    apply steps.stop3 (by omega) (by clear * - aa de big hy;omega)
-      (by clear * - hH de big hy ha;omega) (by omega) (by omega) _ th _
-    ·unfold levelBudget64
-     clear * - de aa th big hy
-     omega
-    ·unfold root1
-     clear * - de tt hH big large hy
-     omega
-   have gap69:a=2→128≤τ:=by clear * - dv de big;omega
-   have edge71:a=2→H=2→256≤τ:=by clear * - dv de big tt hy hru;omega
-   clear * - edge71 gap69 de hH ho cc hy big ha tiny68
-   by_cases odd:a%2=1
-   ·omega
-   rcases (show a=0∨a=2∨4≤a by clear * - ha odd;omega) with h|h|h <;> omega
- have good:4≤8*a+20*ρ-8*τ:=by clear * - de d;omega
- have h:=ample65 big (by omega) good pol' (by omega) cc
- clear * - h;omega
-theorem certUniform65 {h:ℤ} {l:ℕ} (level:64∣h) (jl:l=4):
- CheckCut72 ⟨511000,150000,-238000,0,3000,0,0⟩ steep69 h l:=by
- intro k a H ρ τ y t φ i m row dv pole
- have hi:=row.nn;have hm:=row.mn;have cap:=row.kind
- have dw:=level.trans dv
- interval_cases k
- ·have c:=uniform65_0 row dw jl pole;simp [steep69,Rate.pen,Rate.node,Mix.eval];omega
- ·have c:=uniform65_1 row dw jl pole;simp [steep69,Rate.pen,Rate.node,Mix.eval];omega
- ·have c:=uniform65_2 row dw jl pole;simp [steep69,Rate.pen,Rate.node,Mix.eval];omega
- ·have c:=uniform65_3 row dw jl pole;simp [steep69,Rate.pen,Rate.node,Mix.eval];omega
- ·have c:=uniform65_4 row dw jl pole;simp [steep69,Rate.pen,Rate.node,Mix.eval];omega
-theorem payUniform65 {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
- (b:Bounds W A R H Y₀ S U C B)
- (invoice:∀ (p:Mix) (r:Rate),CheckCut72 p r h l→
-    r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
- (level:64∣h) (jl:l=4):
- Rate.paid steep69 4084340 W n0 n1 v den E i m:=by
- have data:=invoice _ _ (certUniform65 level jl)
- obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
- unfold Rate.paid;simp only[Rate.total,Mix.eval] at data
- rcases ha with ha|ha<;>linarith only[hm,hu,hy,he,hc,hn,hb,data,ha]
-end ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
-end UnitBetaHigh65
-end
 
-section
-set_option linter.all false
-namespace ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
-open B6407NativePlace.Jet60
-set_option maxHeartbeats 3000000
-theorem payEarly68 {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l j:ℕ}
- (b:Bounds W A R H Y₀ S U C B)
- (invoice:∀ (p:Mix) (r:Rate),CheckTape68 p r h l j→
-    r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
- (level:h=1∨h=2) (jl:l=5):
- Rate.paid corrected65 3996640 W n0 n1 v den E i m:=by
- subst l
- obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
- unfold Rate.paid
- rcases level with rfl|rfl
- ·have data:=invoice _ _ (certOne68 (j:=j) trivial)
-  simp only[Rate.total,Mix.eval] at data
-  rcases ha with ha|ha<;>linarith only[hm,hu,hy,he,hc,hn,hb,data,ha]
- rcases (show j=0∨j=1∨2≤j by omega) with sj|sj|sj
- ·have data:=invoice _ _ (certFirst68 sj)
-  simp only[Rate.total,Mix.eval] at data
-  rcases ha with ha|ha<;>linarith only[hm,hu,hy,he,hc,hn,hb,data,ha]
- ·have data:=invoice _ _ (certSecond68 sj)
-  simp only[Rate.total,Mix.eval] at data
-  rcases ha with ha|ha<;>linarith only[hm,hu,hy,he,hc,hn,hb,data,ha]
- ·have data:=invoice _ _ (certLater68 sj)
-  simp only[Rate.total,Mix.eval] at data
-  rcases ha with ha|ha<;>linarith only[hm,hu,hy,he,hc,hn,hb,data,ha]
-end ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
-end
+/-! ### The original checker -/
 
-section
-set_option linter.all false
-set_option Elab.async false
+def rowAt (initial g : Store) (a : Nat) (s : Bool) : Acc :=
+ bif Nat.ble 512 a then atN (fun j => rowS s (initial j)) (a - 512) else atN (fun j => rowS s (g j)) a
 
-namespace ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
-open B6407NativePlace.Jet60
-set_option maxRecDepth 6500
-set_option maxHeartbeats 3800000
-theorem pay9b {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
- (b:Bounds W A R H Y₀ S U C B)
- (invoice:∀ (p:Mix) (r:Rate),Check65 p r h l→
-    r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
- (level:h=4) (jl:1≤l∧l≤2) (infty:A+4*R≤W-4):
- Rate.paid marked70 4293300 W n0 n1 v den E i m:=by
- rcases (show l=1∨l=2 by omega) with h₁|h₂
- ·exact pay9b1 b invoice level h₁ infty
- exact pay9b2 b invoice level h₂ infty
-end ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
-end
+def pickRow (initial g : Store) (a : Nat) (s : Bool) : Acc :=
+ bif s then rowAt initial g a true else rowAt initial g a false
 
-set_option linter.all false
+theorem pickRow_eq (initial g : Store) (a : Nat) (s : Bool) :
+  pickRow initial g a s = rowN (project s (direct68 initial g a)) := by
+ have h : rowAt initial g a s = rowN (project s (direct68 initial g a)) := by
+  unfold rowAt direct68
+  cases Nat.ble 512 a <;> simp only [cond, atN_eq, rowS_eq]
+ cases s <;> exact h
 
-section UnitBetaJoint62
-namespace ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
-open Polynomial B6401Params B6407Table4Common B6407Table4Common.KerD45Data B6407Table4K
-open B6407NativePlace B6407TerminalResultant B6407ExteriorNative B6407ExteriorHasse
-open BetaKernel.NativeTypes B6444Field B6444Jet B6445Zero
-open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open scoped Classical BigOperators
-set_option maxRecDepth 6500
-set_option maxHeartbeats 2400000
-local notation "Fld" => BinaryIRSProfile.Field
-local notation "L" => AlgebraicClosure Fld
-local notation "I" => BinaryIRSProfile.Index
-local notation "jK" => algebraMap Fld L
-attribute [local irreducible] Ndom
-variable {D:KerD45Data} {S:KerD45Syzygy D} {p q r:Fld[X]}
-variable {data:NativeFlatBetaData S p q r}
-theorem jointBound62 (F:NativeRootLevel data) (five:F.j=5) :
-    3*(∑ i:I, sourceOrder data (nativeDomainEmbedding i)) ≤ (data.source.natDegree:ℤ)+4550:=by
- let u:=F.d0.map jK
- let v:=F.e0.map jK
- have un:u≠0:=(Polynomial.map_ne_zero_iff (jK).injective).mpr F.d_nonzero
- have vn:v≠0:=(Polynomial.map_ne_zero_iff (jK).injective).mpr F.e_nonzero
- have cop:IsCoprime u v:=F.reduced.map (Polynomial.mapRingHom jK)
- have sz:u.natDegree=v.natDegree+8192:=by
-  have hh:=data.degree_d
-  rw[F.numerator,F.denominator,five,natDegree_pow,natDegree_pow] at hh
-  unfold u v
-  rw[natDegree_map,natDegree_map]
-  norm_num at hh
-  omega
- obtain ⟨P,b,f,ju,ev,src⟩:=make_split60 _ u v (Ndom.map jK) un vn cop sz B6445Zero.split60
- have he:P.U=data.source.map jK:=by
-  rw[src,data.source_form,F.denominator,F.numerator,five,Polynomial.map_add,Polynomial.map_mul,
-   Polynomial.map_pow,Polynomial.map_pow,Polynomial.map_pow,Polynomial.map_pow,←pow_mul,←pow_mul]
-  rfl
- let A:Finset I:=Finset.univ.filter fun i=>0<sourceOrder data (nativeDomainEmbedding i)
- let R:=A.map nativeDomainEmbedding
- have joint:Joint P R:=by
-  intro x hx
-  obtain ⟨i,hi,rfl⟩:=Finset.mem_map.mp hx
-  have hm:= (Finset.mem_filter.mp hi).2
-  unfold sourceOrder at hm
-  have hn:data.source.map jK≠0:=by rw[←he];exact f.un
-  have hr: (data.source.map jK).eval (nativeDomainEmbedding i)=0:=
-   (rootMultiplicity_pos hn).mp (by exact_mod_cast hm)
-  have hw:(Ndom.map jK).eval (nativeDomainEmbedding i)=0:=by
-   change (Ndom.map jK).eval (jK (BinaryIRSProfile.domain i))=0
-   rw[eval_map_apply,show Ndom.eval _=0 from locator_root i,map_zero]
-  have z:=hr
-  rw[←he,src,eval_add,eval_mul,hw,zero_mul,zero_add,eval_pow] at z
-  have j:u.eval (nativeDomainEmbedding i)=0:=by
-   by_contra nz
-   exact pow_ne_zero _ nz z
-  rw[ju,he,ev]
-  refine ⟨j,hr,?_⟩
-  intro ve
-  obtain ⟨a,b,eq⟩:=cop
-  have h:=congrArg (Polynomial.eval (nativeDomainEmbedding i)) eq
-  simp [eval_add,eval_mul,j,ve] at h
- have bd:=Narrow62.finish_joint62 _ f joint
- rw[he,natDegree_map,show R.card=A.card from Finset.card_map _] at bd
- have sub:(∑ i:I,sourceOrder data (nativeDomainEmbedding i))≤(A.card:ℤ):=by
-  have sep:(data.source.map jK).Separable:=
-   (PerfectField.separable_iff_squarefree.mpr data.source_squarefree).map
-  calc
-   _ ≤ ∑ i:I,if 0<sourceOrder data (nativeDomainEmbedding i) then (1:ℤ) else 0:=by
-    apply Finset.sum_le_sum
-    intro i _
-    split_ifs with ht
-    ·unfold sourceOrder
-     exact_mod_cast rootMultiplicity_le_one_of_separable sep (nativeDomainEmbedding i)
-    exact le_of_not_gt ht
-   _ = _:=by rw[← Finset.sum_filter,Finset.sum_const,nsmul_eq_mul,mul_one]
- omega
-end ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
-end UnitBetaJoint62
+def payN (initial g : Store) (bits n k : Nat) : Acc :=
+ Nat.rec (motive := fun _ => Acc) ⟨0,0,0⟩ (fun i acc =>
+   let z := k >>> (i*bits)
+   addN acc ((z % (1 <<< bits)) / 2048) (pickRow initial g (z/2 % 1024) (Nat.beq (z%2) 1))) n
 
-section UnitBetaResult60
-section EarlierProof
-namespace ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
-open B6407NativePlace B6407NativePlace.Jet60
-set_option maxRecDepth 6500
-set_option maxHeartbeats 3800000
-theorem pay1 {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
- (b:Bounds W A R H Y₀ S U C B)
- (invoice:∀ (p:Mix) (r:Rate),Check65 p r h l→
-    r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
- (level:h=4) (jl:3≤l∧l≤4) (infty:3*A+8*R+S-8*U≤3*W-8):
- Rate.paid corrected65 3996640 W n0 n1 v den E i m:=by
- have data:=invoice _ _ (cert0 level jl)
- obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
- unfold Rate.paid;simp only[Rate.total,Mix.eval] at data
- linarith only[hm,hu,hy,he,hc,hn,hb,data,infty]
-end ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
-end EarlierProof
+theorem payN_eq (initial g : Store) (bits n k : Nat) :
+  toCode (payN initial g bits n k) = IntSum73.payment (direct68 initial g) bits n k := by
+ induction n with
+ | zero => simp [payN, IntSum73.payment, toCode, IntSum73.atom]
+ | succ n ih =>
+   change toCode (addN (payN initial g bits n k) _ _) = IntSum73.inc (IntSum73.packetTerm68 (direct68 initial g) bits k n) (IntSum73.payment (direct68 initial g) bits n k)
+   rw [addN_eq, ih, pickRow_eq, rowN_eq]
+   rfl
 
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407ExteriorNative
-open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open scoped Classical BigOperators
-set_option maxHeartbeats 1300000
-set_option maxRecDepth 6000
-local notation "K" => BinaryIRSProfile.Field
-local notation "L" => AlgebraicClosure K
-local notation "E" => FractionRing K[X]
-local notation "G" => FractionRing L[X]
-local notation "jK" => (algebraMap K L)
-local notation "ext" => (extend jK)
-local notation "∂" => rationalDerivative
-attribute [local irreducible] Ndom
-open ProximityPrize.SubmissionBinaryLower.BetaDirect6430
-open ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
-open B6407ExteriorHasse
-namespace Jet60
-variable {x:L} {A T V W J:G} {a H ρ τ y θ γ u i m:ℤ} {k l:ℕ}
-set_option maxHeartbeats 1950000
-end Jet60
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-namespace ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
-open Polynomial B6401Params B6407Table4Common B6407Table4Common.KerD45Data B6407Table4K
-open B6407NativePlace B6407TerminalResultant B6407ExteriorNative B6407ExteriorHasse
-open B6407HighThreeProfile B6407ScaledShearPullback
-open BetaKernel.NativeTypes B6407NativePlace.Jet60
-open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open scoped Classical BigOperators
-set_option maxRecDepth 6500
-set_option maxHeartbeats 1950000
-set_option linter.unusedSectionVars false
-local notation "Fld" => BinaryIRSProfile.Field
-local notation "L" => AlgebraicClosure Fld
-local notation "I" => BinaryIRSProfile.Index
-local notation "jK" => algebraMap Fld L
-attribute [local irreducible] Ndom
-variable {D:KerD45Data} {S:KerD45Syzygy D} {p q r:Fld[X]}
-variable {data:NativeFlatBetaData S p q r} {g:Fld}
-section
-def level (F:NativeRootLevel data) (D₁:Lab data g):ℕ:=if 2≤F.j then D₁.j else 5
-noncomputable def amount (F:NativeRootLevel data) (D₁:Lab data g) (x:L):ℤ:=
- if level F D₁≤4 ∨ D₁.j≤1 then D₁.fee x else 0
-theorem ofSite {F:NativeRootLevel data} {D₁:Lab data g} {x:L}
- {k:ℕ} {a H ρ τ y t i m:ℤ}
- (B:Site k (level F D₁) a H ρ τ y t (D₁.fee x) i m):
- Site k (level F D₁) a H ρ τ y t (amount F D₁ x) i m:=by
- unfold amount
- split_ifs with hh
- ·exact B
- have h : ¬level F D₁≤4 := fun u => hh (Or.inl u)
- exact ⟨B.kind,B.ha,B.ht,B.intt,B.nn,B.mn,B.one,B.two,B.node,B.low,B.mid,B.z,B.o,B.d,
-  B.tri,B.out,(fun ek=>by
-   obtain ⟨a1,a2,a3,a4,a5,_⟩:=B.extra ek
-   exact ⟨a1,a2,a3,a4,a5,fun eq=>False.elim (h (by omega))⟩),
-  fun e=>False.elim (h e),B.hit,by omega,by omega,fun e=>False.elim (h e),B.ext62,by omega,B.fresh1,by omega,B.node63,by omega,fun e=>False.elim (h e)⟩
-theorem label (F:NativeRootLevel data) (D₁:Lab data g)
- (h:level F D₁≤4):2≤F.j∧level F D₁=D₁.j:=by
- unfold level at *
- split_ifs at *<;>omega
-theorem po_node (P:Fld[X]) (i:I):
- po P (nativeDomainEmbedding i)=(P.rootMultiplicity (BinaryIRSProfile.domain i):ℤ):=by
- unfold po
- rw[show nativeDomainEmbedding i=jK (BinaryIRSProfile.domain i) from rfl,
-  ←eq_rootMultiplicity_map (jK).injective]
-theorem grid (F:NativeRootLevel data) (D₁:Lab data g)
- (c:g^4=Ndom.coeff 1) (qn:q≠0) (x:L) (h:level F D₁≤4):
- Floor60 (level F D₁) (zz (leadingOrder D x) (ROrder data x) (tauOrder data x) (sourceOrder data x))
- (tt (po q x) (tauOrder data x) (sourceOrder data x)) (D₁.fee x):=by
- obtain ⟨hf,e⟩:=label F D₁ h
- rw[e]
- exact lower F hf c qn D₁ x
-theorem feeSum (F:NativeRootLevel data) (D₁:Lab data g)
- (c:g^4=Ndom.coeff 1) (qn:q≠0):
- (∑ x∈betaPlaceSet data,amount F D₁ x)≤0:=by
- by_cases h:level F D₁≤4 ∨ D₁.j≤1
- ·simp only[amount,ite_eq_left h]
-  apply D₁.sum
-  intro x hx
-  have miss (f:L[X]) (cover:f.roots.toFinset⊆betaPlaceSet data):
-    f.rootMultiplicity x=0:=by
-   rw[←count_roots]
-   exact Multiset.count_eq_zero.mpr (fun i=>hx (cover (Multiset.mem_toFinset.mpr i)))
-  have empty:tauOrder data x=0:=by
-   have no:¬0<tauOrder data x:=fun hp=>hx (by
-    have u:=(mem_betaRoots data x).mpr hp
-    simp only[betaPlaceSet,Finset.mem_union];tauto)
-   have nn:0≤tauOrder data x:=Int.natCast_nonneg _
-   omega
-  rcases h with h|h
-  ·have f:=grid F D₁ c qn x h
-   rw[empty] at f
-   unfold zz tt po leadingOrder sourceOrder ROrder ord at f
-   rw[miss,miss,miss,miss,miss] at f
-   ·simp only[Nat.cast_zero,zero_add,sub_zero,mul_zero] at f
-    exact f.miss
-   all_goals intro y hy;clear * - hy;simp only[betaPlaceSet,Finset.mem_union];tauto
-  have f:=early_lower68 c qn D₁ x
-  rw[empty] at f
-  unfold zz tt po leadingOrder sourceOrder ROrder ord at f
-  rw[miss,miss,miss,miss,miss] at f
-  ·simp only[Nat.cast_zero,zero_add,sub_zero,mul_zero] at f
-   rcases (by omega:D₁.j=0∨D₁.j=1) with e|e
-   ·simpa using f.first e
-   ·simpa using f.second e
-  all_goals intro y hy;clear * - hy;simp only[betaPlaceSet,Finset.mem_union];tauto
- simp[amount,h]
-end
-section
-structure Marks (F:NativeRootLevel data) (J J₄:Finset I):Prop where
- cap:∀ i,D.k i≤3
- prim:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
-   D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0
- hit:∀ i,((D.k i=1∧2≤(D.gj 2).rootMultiplicity (BinaryIRSProfile.domain i)) ∨
-   (D.k i=2∧1≤(D.gj 2).rootMultiplicity (BinaryIRSProfile.domain i))) →
-    2≤(D.gj 1).rootMultiplicity (BinaryIRSProfile.domain i) →
-    (if F.j≤2 then 16 else 32)≤ q.rootMultiplicity (BinaryIRSProfile.domain i)→i∈J
- hit₄:∀ i,D.k i=1→2≤(D.gj 2).rootMultiplicity (BinaryIRSProfile.domain i)→
-    2≤(D.gj 1).rootMultiplicity (BinaryIRSProfile.domain i)→
-    (if F.j≤2 then 16 else 32)≤ q.rootMultiplicity (BinaryIRSProfile.domain i)→
-    (D.f0.map (evalRingHom (BinaryIRSProfile.domain i))).coeff 4=0→i∈J₄
-def mark (J:Finset I) (i:I):ℤ:=if i∈J then 1 else 0
-def sample (F:NativeRootLevel data) (D₁:Lab data g) (x:L) (k:ℕ) (a b:ℤ):Prop:=
- Site k (level F D₁) (leadingOrder D x) (middleOrder D x) (ROrder data x) (tauOrder data x)
-  (sourceOrder data x) (tt (po q x) (tauOrder data x) (sourceOrder data x)) (amount F D₁ x) a b
-theorem atNode (F:NativeRootLevel data) (D₁:Lab data g)
- (c:g^4=Ndom.coeff 1) (G:PlaceInputs D p q r) {J J₄:Finset I}
- (M:Marks F J J₄) (i:I):
- sample F D₁ (nativeDomainEmbedding i) (D.k i) (mark J i) (mark J₄ i):=by
- obtain ⟨liftY,_,_,_,row,hH3,hpole3,_⟩:=
-  native_beta_node_orders_k3 data i ((M.cap i).trans (by decide))
-   G.middle G.qNonzero G.pSquare G.qSquare G.rSquare
- have pos (hk:D.k i=3):nodeLeading D i=1∧0<nodeROrder data i:=
-  native_positive_at_three data G i hk (M.prim i)
- obtain ⟨hL,h0,h3,_⟩:=local_node_lower row (M.cap i) pos hH3 hpole3
- have one:=data.k1_lower42 i liftY G.middle row
- have enter (ha:1≤((D.gj 2).rootMultiplicity (BinaryIRSProfile.domain i):ℤ))
-   (hh:1≤ord (BinaryIRSProfile.domain i) (planeMap (D.gj 1)/planeMap Ndom))
-   (ht:4≤(data.d.rootMultiplicity (BinaryIRSProfile.domain i):ℤ)):
-   (if F.j≤2 then 16 else 32)≤q.rootMultiplicity (BinaryIRSProfile.domain i):=by
-  have sy:=row.source_order
-  have wr:=row.wronskian_order
-  split_ifs with sm
-  ·clear * - ha hh ht sy wr;split_ifs at sy<;>omega
-  have div:=(high_order42 F sm).trans (F.order_divides (nativeDomainEmbedding i))
-  rw[node_tau_mapped] at div
-  unfold nodeTau at div
-  clear * - ha hh ht sy wr div;split_ifs at sy<;>omega
- have check (ht:0<tauOrder data (nativeDomainEmbedding i)):
-   po Ndom (nativeDomainEmbedding i)=sourceOrder data (nativeDomainEmbedding i):=by
-  rw[po_node,node_source_mapped,(locator_simple44 i).2,Nat.cast_one]
-  rw[node_tau_mapped] at ht
-  exact (row.source_order.trans (ite_eq_left ht)).symm
- have R:=fun h=>ready c G.qNonzero (nativeDomainEmbedding i) h (check h)
- have fl:=grid F D₁ c G.qNonzero (nativeDomainEmbedding i)
- unfold sample
- apply ofSite
- simp only[node_leading_mapped,node_rOrder_mapped,node_tau_mapped,node_source_mapped,po_node] at R fl ⊢
- rw[node_middle_mapped D G.middle]
- refine makeNode row (M.cap i) hL h0 h3 (fun hk=>(pos hk).1) hH3 one (node64 G i liftY row) D₁
-  (fun h=>(label F D₁ h).2) R fl (by unfold mark;split_ifs<;>decide)
-  (by unfold mark;split_ifs<;>decide) ?_ ?_ ?_ ?_
- ·intro hk ha hh ht
-  have v:=M.hit i (Or.inl ⟨hk,by clear * - ha;omega⟩) (middle_mult44 i G.middle hh)
-   (enter (by omega) hh ht)
-  simp[mark,v]
- ·intro hk ha hh ht
-  have v:=M.hit i (Or.inr ⟨hk,by clear * - ha;omega⟩) (middle_mult44 i G.middle hh)
-   (enter ha hh (by omega))
-  simp[mark,v]
- ·intro hk ha hh ht hu
-  have v:=M.hit₄ i hk (by clear * - ha;omega) (middle_mult44 i G.middle hh)
-   (enter (by omega) hh ht) (u0 i hu)
-  simp[mark,v]
- ·intro hk ha hh hu
-  exact k2top i hk (M.prim i) (by clear * - ha;omega) (middle_mult44 i G.middle hh) (u0 i hu)
-theorem outside (F:NativeRootLevel data) (D₁:Lab data g)
- (c:g^4=Ndom.coeff 1) (G:PlaceInputs D p q r) (x:L) (out:Outside x):
- sample F D₁ x 4 0 0:=by
- obtain ⟨liftY,_,row,hpole⟩:=
-  native_beta_exterior_orders_and_poles data G.middle G.qNonzero G.pSquare G.qSquare G.rSquare x out
- have hpole':tauOrder data x=0→ROrder data x<0 →
-   BetaExteriorPoleClass (leadingOrder D x) (middleExteriorOrder D x) (ROrder data x) (sourceOrder data x):=by
-  intro ht hr
-  have ht0:(data.d.map jK).rootMultiplicity x=0:=by
-   unfold tauOrder at ht;exact_mod_cast ht
-  exact hpole ht0 hr
- obtain ⟨hD,ho,he⟩:=local_exterior_lower row hpole'
- have check (ht:0<tauOrder data x):po Ndom x=sourceOrder data x:=by
-  rw[po,Polynomial.rootMultiplicity_eq_zero (map_locator_at x out),Nat.cast_zero]
-  exact (row.source_unit_at_denominator_root ht).symm
- unfold sample
- apply ofSite
- rw[exterior_middle_eq D G.middle x out]
- exact makeOutside row hpole' (native62 G x liftY row) hD ho (fun i j k=>(he i j k).1) (exterior64 G x liftY row) D₁ (fun h=>(label F D₁ h).2)
-  (fun h=>ready c G.qNonzero x h (check h)) (grid F D₁ c G.qNonzero x)
-end
-section
-theorem sum_node (D:KerD45Data) (cap:∀ i,D.k i≤3) (w:Rate):
- (∑ i:I,w.node (D.k i))=w.z*D.n0+w.o*D.n1-w.v*D.n3:=by
- have hterm (i:I):w.node (D.k i) =
-   (if D.k i=0 then w.z else 0)+(if D.k i=1 then w.o else 0)-
-   (if 3≤D.k i then w.v else 0):=by
-  have hi:=cap i
-  simp only[Rate.node,show D.k i=3↔3≤D.k i by omega]
- have hc0:(Finset.univ.filter fun i:I=> D.k i=0).card=D.n0:=by
-  unfold KerD45Data.n0;congr 1
- have hc1:(Finset.univ.filter fun i:I=> D.k i=1).card=D.n1:=by
-  unfold KerD45Data.n1;congr 1
- have hc3:(Finset.univ.filter fun i:I=> 3≤ D.k i).card=D.n3:=by
-  unfold KerD45Data.n3;congr 1
- simp_rw[hterm]
- rw[Finset.sum_sub_distrib,Finset.sum_add_distrib,
-  ←Finset.sum_filter,←Finset.sum_filter,←Finset.sum_filter,
-  Finset.sum_const,Finset.sum_const,Finset.sum_const,hc0,hc1,hc3]
- simp only[nsmul_eq_mul]
- ring
-theorem sum_pen (D:KerD45Data) (w:Rate):
- (∑ i:I,w.pen (D.k i) (leadingOrder D (nativeDomainEmbedding i)))=
-  w.e*(nativeExceptionalTwoSites D).card:=by
- have pt (i:I):w.pen (D.k i) (leadingOrder D (nativeDomainEmbedding i))=
-   if D.k i=2∧(D.gj 2).eval (BinaryIRSProfile.domain i)=0 then w.e else 0:=by
-  rw[node_leading_mapped]
-  have mult:=rootMultiplicity_pos (x:=BinaryIRSProfile.domain i) D.g2_ne_zero
-  unfold Rate.pen nodeLeading
-  simp only[Polynomial.IsRoot] at mult
-  have cond:1≤((D.gj 2).rootMultiplicity (BinaryIRSProfile.domain i):ℤ) ↔
-    (D.gj 2).eval (BinaryIRSProfile.domain i)=0:=by
-   refine Iff.trans ?_ mult
-   clear * - mult;omega
-  simp only[cond]
- simp only[pt,←Finset.sum_filter,nativeExceptionalTwoSites,Finset.sum_const,nsmul_eq_mul]
- ring
-theorem sum_mark (J:Finset I):(∑ i:I,mark J i)=(J.card:ℤ):=by
- simp[mark,←Finset.sum_filter]
-theorem aggregate (F:NativeRootLevel data) (D₁:Lab data g)
- (c:g^4=Ndom.coeff 1) (G:PlaceInputs D p q r) {J J₄:Finset I}
- (M:Marks F J J₄) (p0:S.P0=0) (m21:S.M21≠0):
- Total F.order (level F D₁) (betaWeight D) D.n0 D.n1 D.n3
-   (denominator (D.gj 2)).natDegree (nativeExceptionalTwoSites D).card J.card J₄.card:=by
- obtain ⟨hsa,hsr,hsτ,hsy,hso⟩:=betaPlaceSet_sums data
- let s:=betaPlaceSet data
- have he:8*(data.e.natDegree:ℤ)≤(data.source.natDegree:ℤ):=by
-  have:=data.degree_source
-  clear * - this;omega
- refine ⟨(D.gj 2).natDegree,spatialDegree data.R,∑ x∈s,middleOrder D x,∑ x∈s,sourceOrder data x,
-  data.source.natDegree,data.e.natDegree,∑ x∈s,max 0 (tauOrder data x-(F.order:ℤ)),∑ x∈s,amount F D₁ x,
-  ⟨middle_sum40 data G M.cap,(beta_scalar_U_bound data G p0 m21).1,hsy,he,derivative_excess_int F,
-   Int.natCast_nonneg _,feeSum F D₁ c G.qNonzero,beta_infinity48 data G⟩,?_⟩
- intro b w test
- let cost (x:L):ℤ:=b.eval (8*leadingOrder D x+20*ROrder data x-8*tauOrder data x)
-   (middleOrder D x) (leadingOrder D x) (sourceOrder data x) (tauOrder data x)
-   (max 0 (tauOrder data x-(F.order:ℤ))) (amount F D₁ x)
- let nodes:Finset L:=(Finset.univ:Finset I).map nativeDomainEmbedding
- let ext:Finset L:=s \ nodes
- have hnodes_sub:nodes ⊆ s:=by
-  intro x hx
-  simp only[s,betaPlaceSet,Finset.mem_union]
-  exact Or.inl (Or.inl (Or.inl (Or.inl (Or.inl hx))))
- have hs_union:nodes ∪ ext=s:=Finset.union_sdiff_of_subset hnodes_sub
- have hdisj:Disjoint nodes ext:=Finset.disjoint_sdiff
- have hnode (i:I):
-   w.den*(leadingOrder D (nativeDomainEmbedding i)%2)+w.pen (D.k i) (leadingOrder D (nativeDomainEmbedding i))≤
-   cost (nativeDomainEmbedding i)+w.node (D.k i)+(w.i*mark J i+w.m*mark J₄ i):=
-  test (atNode F D₁ c G M i) (F.order_divides _)
- have hext (x:L) (hx:x∈ext):w.den*(leadingOrder D x%2)≤cost x:=by
-  have hout:Outside x:=fun i hi=>
-   (Finset.mem_sdiff.mp hx).2 (Finset.mem_map.mpr ⟨i,Finset.mem_univ _,hi⟩)
-  have h:=test (outside F D₁ c G x hout) (F.order_divides x)
-  simpa [Rate.pen,Rate.node,cost] using h
- have hn:=Finset.sum_le_sum (s:=(Finset.univ:Finset I)) (fun i _=> hnode i)
- have hx:=Finset.sum_le_sum (s:=ext) hext
- have hp:(∑ i:I,(w.i*mark J i+w.m*mark J₄ i))=w.i*J.card+w.m*J₄.card:=by
-  rw[Finset.sum_add_distrib,←Finset.mul_sum,←Finset.mul_sum,sum_mark,sum_mark]
- have all:
-    (∑ x∈s,w.den*(leadingOrder D x%2))+w.e*(nativeExceptionalTwoSites D).card≤
-    (∑ x∈s,cost x)+(w.z*D.n0+w.o*D.n1-w.v*D.n3)+(w.i*J.card+w.m*J₄.card):=by
-  rw[←hs_union,Finset.sum_union hdisj,Finset.sum_union hdisj,Finset.sum_map,Finset.sum_map]
-  rw[Finset.sum_add_distrib,Finset.sum_add_distrib,Finset.sum_add_distrib,
-   hp,sum_pen,sum_node D M.cap] at hn
-  linarith only[hn,hx]
- unfold s at all
- rw[←Finset.mul_sum,hso] at all
- simp only[cost,Mix.eval,Finset.sum_add_distrib,Finset.sum_sub_distrib,←Finset.mul_sum] at all
- rw[hsa,hsr,hsτ] at all
- exact all
-theorem data68 (F:NativeRootLevel data) (D₁:Lab data g)
- (c:g^4=Ndom.coeff 1) (qn:q≠0) (x:L)
- (m:0<tauOrder data x → po Ndom x=sourceOrder data x) :
- EarlyInfo68 D₁.j (leadingOrder D x) (ROrder data x) (tauOrder data x) (sourceOrder data x)
-   (tt (po q x) (tauOrder data x) (sourceOrder data x)) (amount F D₁ x) := by
- have eq (e:D₁.j≤1) : amount F D₁ x=D₁.fee x := by
-  exact if_pos (Or.inr e)
- have f:=early_lower68 c qn D₁ x
- refine ⟨⟨?_,f.firstEven,?_,f.secondEven⟩,?_⟩
- · intro h; rw[eq (by omega)]; exact f.first h
- · intro h; rw[eq (by omega)]; exact f.second h
- intro hr
- have r:=ready c qn x hr.1 (m hr.1)
- have b:=r.early68 D₁ (Int.natCast_nonneg _) hr
- refine ⟨b.parity,?_,?_,b.shifted⟩
- · intro h; rw[eq (by omega)]; exact b.first h
- · intro h; rw[eq (by omega)]; exact b.second h
+def validN (initial g : Store) : Proof → Bool
+ | .sum b n k => overN (payN initial g b n k)
+ | .step i p q => validN initial (follow g i false) p && validN initial (follow g i true) q
 
-def CheckTape72 (p:Mix) (r:Rate) (h:ℤ) (l j:ℕ):Prop:=
- ∀ {k:ℕ} {a H ρ τ y t φ i m:ℤ},Site k l a H ρ τ y t φ i m → h∣τ →
- Pole72 a H ρ τ → EarlyInfo68 j a ρ τ y t φ →
- r.den*(a%2)+r.pen k a≤
- p.eval (8*a+20*ρ-8*τ) H a y τ (excess65 h τ) φ+r.node k+(r.i*i+r.m*m)
+theorem validN_sound (initial : Store) (p : Proof) :
+  ∀ g, validN initial g p = true → IntSum73.valid initial g p = true := by
+ induction p with
+ | sum b n k =>
+   intro g h
+   simp only [validN] at h
+   simp only [IntSum73.valid, ← payN_eq]
+   exact overN_sound _ h
+ | step i p q ihp ihq =>
+   intro g h
+   simp only [validN, Bool.and_eq_true] at h
+   simp only [IntSum73.valid, Bool.and_eq_true]
+   exact ⟨ihp _ h.1, ihq _ h.2⟩
 
-def TotalTape72 (h:ℤ) (l j:ℕ) (W n0 n1 v den E i m:ℤ):Prop:=
- ∃ A R H Y₀ S U C B:ℤ,Bounds W A R H Y₀ S U C B ∧
-  ∀ (p:Mix) (r:Rate),CheckTape72 p r h l j→
-    r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m
-
-theorem aggregate65 (F:NativeRootLevel data) (D₁:Lab data g)
- (c:g^4=Ndom.coeff 1) (G:PlaceInputs D p q r) {J J₄:Finset I}
- (M:Marks F J J₄) (p0:S.P0=0) (m21:S.M21≠0):
- TotalTape72 F.order (level F D₁) D₁.j (betaWeight D) D.n0 D.n1 D.n3
-   (denominator (D.gj 2)).natDegree (nativeExceptionalTwoSites D).card J.card J₄.card:=by
- obtain ⟨hsa,hsr,hsτ,hsy,hso⟩:=betaPlaceSet_sums data
- let s:=betaPlaceSet data
- have he:8*(data.e.natDegree:ℤ)≤(data.source.natDegree:ℤ):=by
-  have:=data.degree_source
-  clear * - this;omega
- refine ⟨(D.gj 2).natDegree,spatialDegree data.R,∑ x∈s,middleOrder D x,∑ x∈s,sourceOrder data x,
-  data.source.natDegree,data.e.natDegree,∑ x∈s,excess65 F.order (tauOrder data x),∑ x∈s,amount F D₁ x,
-  ⟨middle_sum40 data G M.cap,(beta_scalar_U_bound data G p0 m21).1,hsy,he,derivative_excess65 F s,
-   Int.natCast_nonneg _,feeSum F D₁ c G.qNonzero,beta_infinity48 data G⟩,?_⟩
- intro b w test
- let cost (x:L):ℤ:=b.eval (8*leadingOrder D x+20*ROrder data x-8*tauOrder data x)
-   (middleOrder D x) (leadingOrder D x) (sourceOrder data x) (tauOrder data x)
-   (excess65 F.order (tauOrder data x)) (amount F D₁ x)
- let nodes:Finset L:=(Finset.univ:Finset I).map nativeDomainEmbedding
- let ext:Finset L:=s \ nodes
- have hnodes_sub:nodes ⊆ s:=by
-  intro x hx
-  simp only[s,betaPlaceSet,Finset.mem_union]
-  exact Or.inl (Or.inl (Or.inl (Or.inl (Or.inl hx))))
- have hs_union:nodes ∪ ext=s:=Finset.union_sdiff_of_subset hnodes_sub
- have hdisj:Disjoint nodes ext:=Finset.disjoint_sdiff
- have hnode (i:I):
-   w.den*(leadingOrder D (nativeDomainEmbedding i)%2)+w.pen (D.k i) (leadingOrder D (nativeDomainEmbedding i))≤
-   cost (nativeDomainEmbedding i)+w.node (D.k i)+(w.i*mark J i+w.m*mark J₄ i):=
-  test (atNode F D₁ c G M i) (F.order_divides _) (by
-   obtain ⟨_,_,_,_,_,_,_,h⟩:=native_beta_node_orders_k3 data i ((M.cap i).trans (by decide))
-     G.middle G.qNonzero G.pSquare G.qSquare G.rSquare
-   rw[node_leading_mapped,node_rOrder_mapped,node_tau_mapped,node_middle_mapped D G.middle]
-   exact h) (data68 F D₁ c G.qNonzero _ (by
-    intro ht
-    have site:=atNode F D₁ c G M i
-    unfold sample at site
-    have hy:=site.node (M.cap i)
-    rw[po_node,(locator_simple44 i).2,Nat.cast_one]
-    exact (hy.trans (if_pos ht)).symm))
- have hext (x:L) (hx:x∈ext):w.den*(leadingOrder D x%2)≤cost x:=by
-  have hout:Outside x:=fun i hi=>
-   (Finset.mem_sdiff.mp hx).2 (Finset.mem_map.mpr ⟨i,Finset.mem_univ _,hi⟩)
-  obtain ⟨_,_,_,_,raw72⟩:=native_beta_exterior_orders_and_pole_bounds data G.middle G.qNonzero
-   G.pSquare G.qSquare G.rSquare x hout
-  have pole:Pole72 (leadingOrder D x) (middleOrder D x) (ROrder data x) (tauOrder data x):=by
-   rw[exterior_middle_eq D G.middle x hout]
-   exact raw72
-  have site:=outside F D₁ c G x hout
-  have h:=test site (F.order_divides x) pole (data68 F D₁ c G.qNonzero x (by
-   intro ht
-   rw[po,Polynomial.rootMultiplicity_eq_zero (map_locator_at x hout),Nat.cast_zero]
-   unfold sample at site
-   exact ((site.out rfl).2.1 ht).symm))
-  simpa [Rate.pen,Rate.node,cost] using h
- have hn:=Finset.sum_le_sum (s:=(Finset.univ:Finset I)) (fun i _=> hnode i)
- have hx:=Finset.sum_le_sum (s:=ext) hext
- have hp:(∑ i:I,(w.i*mark J i+w.m*mark J₄ i))=w.i*J.card+w.m*J₄.card:=by
-  rw[Finset.sum_add_distrib,←Finset.mul_sum,←Finset.mul_sum,sum_mark,sum_mark]
- have all:
-    (∑ x∈s,w.den*(leadingOrder D x%2))+w.e*(nativeExceptionalTwoSites D).card≤
-    (∑ x∈s,cost x)+(w.z*D.n0+w.o*D.n1-w.v*D.n3)+(w.i*J.card+w.m*J₄.card):=by
-  rw[←hs_union,Finset.sum_union hdisj,Finset.sum_union hdisj,Finset.sum_map,Finset.sum_map]
-  rw[Finset.sum_add_distrib,Finset.sum_add_distrib,Finset.sum_add_distrib,
-   hp,sum_pen,sum_node D M.cap] at hn
-  linarith only[hn,hx]
- unfold s at all
- rw[←Finset.mul_sum,hso] at all
- simp only[cost,Mix.eval,Finset.sum_add_distrib,Finset.sum_sub_distrib,←Finset.mul_sum] at all
- rw[hsa,hsr,hsτ] at all
- exact all
-theorem payJoint15 (F:NativeRootLevel data) (D₁:Lab data g)
- (c:g^4=Ndom.coeff 1) (G:PlaceInputs D p q r) {J J₄:Finset I}
- (M:Marks F J J₄) (p0:S.P0=0) (m21:S.M21≠0) (five:F.j=5) (three:level F D₁=3):
- Rate.paid steep69 4084340 (betaWeight D) D.n0 D.n1 D.n3
-   (denominator (D.gj 2)).natDegree (nativeExceptionalTwoSites D).card J.card J₄.card:=by
- obtain ⟨hsa,hsr,hsτ,hsy,hso⟩:=betaPlaceSet_sums data
- let s:=betaPlaceSet data
- have he:8*(data.e.natDegree:ℤ)≤(data.source.natDegree:ℤ):=by
-  have:=data.degree_source
-  clear * - this;omega
- have bnd:Bounds (betaWeight D) (D.gj 2).natDegree (spatialDegree data.R)
-  (∑ x∈s,middleOrder D x) (∑ x∈s,sourceOrder data x) data.source.natDegree data.e.natDegree
-  (∑ x∈s,max 0 (tauOrder data x-(F.order:ℤ))) (∑ x∈s,amount F D₁ x):=
-  ⟨middle_sum40 data G M.cap,(beta_scalar_U_bound data G p0 m21).1,hsy,he,derivative_excess_int F,
-   Int.natCast_nonneg _,feeSum F D₁ c G.qNonzero,beta_infinity48 data G⟩
- have levelEq:(F.order:ℤ)=32:=by rw[NativeRootLevel.order,five];rfl
- let b:=mix15
- let w:=steep69
- let cost (x:L):ℤ:=b.eval (8*leadingOrder D x+20*ROrder data x-8*tauOrder data x)
-   (middleOrder D x) (leadingOrder D x) (sourceOrder data x) (tauOrder data x)
-   (max 0 (tauOrder data x-(F.order:ℤ))) (amount F D₁ x)
- let nodes:Finset L:=(Finset.univ:Finset I).map nativeDomainEmbedding
- let ext:Finset L:=s \ nodes
- have hnodes_sub:nodes ⊆ s:=by
-  intro x hx
-  simp only[s,betaPlaceSet,Finset.mem_union]
-  exact Or.inl (Or.inl (Or.inl (Or.inl (Or.inl hx))))
- have hs_union:nodes ∪ ext=s:=Finset.union_sdiff_of_subset hnodes_sub
- have hdisj:Disjoint nodes ext:=Finset.disjoint_sdiff
- have hnode (i:I):
-   w.den*(leadingOrder D (nativeDomainEmbedding i)%2)+w.pen (D.k i) (leadingOrder D (nativeDomainEmbedding i))≤
-   cost (nativeDomainEmbedding i)+w.node (D.k i)+(w.i*mark J i+w.m*mark J₄ i)+1237542*sourceOrder data (nativeDomainEmbedding i):=
-  node15 (atNode F D₁ c G M i) (M.cap i) levelEq (F.order_divides _) three (by
-   obtain ⟨_,_,_,_,_,_,_,h⟩:=native_beta_node_orders_k3 data i ((M.cap i).trans (by decide))
-     G.middle G.qNonzero G.pSquare G.qSquare G.rSquare
-   rw[node_leading_mapped,node_rOrder_mapped,node_tau_mapped,node_middle_mapped D G.middle]
-   exact h)
- have hext (x:L) (hx:x∈ext):w.den*(leadingOrder D x%2)≤cost x:=by
-  have hout:Outside x:=fun i hi=>
-   (Finset.mem_sdiff.mp hx).2 (Finset.mem_map.mpr ⟨i,Finset.mem_univ _,hi⟩)
-  obtain ⟨_,_,_,_,raw72⟩:=native_beta_exterior_orders_and_pole_bounds data G.middle G.qNonzero
-   G.pSquare G.qSquare G.rSquare x hout
-  have pole:Pole72 (leadingOrder D x) (middleOrder D x) (ROrder data x) (tauOrder data x):=by
-   rw[exterior_middle_eq D G.middle x hout]
-   exact raw72
-  exact outside15 (outside F D₁ c G x hout) levelEq (F.order_divides x) three pole
- have hn:=Finset.sum_le_sum (s:=(Finset.univ:Finset I)) (fun i _=> hnode i)
- have hx:=Finset.sum_le_sum (s:=ext) hext
- have hp:(∑ i:I,(w.i*mark J i+w.m*mark J₄ i))=w.i*J.card+w.m*J₄.card:=by
-  rw[Finset.sum_add_distrib,←Finset.mul_sum,←Finset.mul_sum,sum_mark,sum_mark]
- have hyMark:(∑ i:I,1237542*sourceOrder data (nativeDomainEmbedding i))=
-   1237542*∑ i:I,sourceOrder data (nativeDomainEmbedding i):=by rw[Finset.mul_sum]
- have all:
-    (∑ x∈s,w.den*(leadingOrder D x%2))+w.e*(nativeExceptionalTwoSites D).card≤
-    (∑ x∈s,cost x)+(w.z*D.n0+w.o*D.n1-w.v*D.n3)+(w.i*J.card+w.m*J₄.card)+
-     1237542*(∑ i:I,sourceOrder data (nativeDomainEmbedding i)):=by
-  rw[←hs_union,Finset.sum_union hdisj,Finset.sum_union hdisj,Finset.sum_map,Finset.sum_map]
-  rw[Finset.sum_add_distrib,Finset.sum_add_distrib,Finset.sum_add_distrib,
-   Finset.sum_add_distrib,hp,hyMark,sum_pen,sum_node D M.cap] at hn
-  linarith only[hn,hx]
- unfold s at all
- rw[←Finset.mul_sum,hso] at all
- simp only[cost,Mix.eval,Finset.sum_add_distrib,Finset.sum_sub_distrib,←Finset.mul_sum] at all
- rw[hsa,hsr,hsτ] at all
- exact cost15 bnd (jointBound62 F five) all
-end
-section
-section
-def other (D:KerD45Data):Prop:=
- 282207*1000000≤1000000*betaWeight D+2284487*(D.n0:ℤ)+1142110*(D.n1:ℤ)-
-   1125920*(D.n3:ℤ)-108072*((denominator (D.gj 2)).natDegree:ℤ)
-private theorem tall_order64 (F:NativeRootLevel data) (h:6≤F.j):(64:ℤ)∣(F.order:ℤ):=by
- have hh:64∣F.order:=by unfold NativeRootLevel.order;exact pow_dvd_pow 2 h
- exact_mod_cast hh
-theorem choose (F:NativeRootLevel data) (G:PlaceInputs D p q r) {J J₄:Finset I}
- (M:Marks F J J₄) (p0:S.P0=0) (m21:S.M21≠0) (no:¬other D):
- (F.j≤2 ∧ (Rate.paid corrected65 3996640
-   (betaWeight D) D.n0 D.n1 D.n3 (denominator (D.gj 2)).natDegree
-    (nativeExceptionalTwoSites D).card J.card J₄.card ∨
-   Rate.paid marked70 4293300
-   (betaWeight D) D.n0 D.n1 D.n3 (denominator (D.gj 2)).natDegree
-    (nativeExceptionalTwoSites D).card J.card J₄.card)) ∨
- (¬F.j≤2 ∧ (Rate.paid tall 4066110
-   (betaWeight D) D.n0 D.n1 D.n3 (denominator (D.gj 2)).natDegree
-    (nativeExceptionalTwoSites D).card J.card J₄.card ∨
-   Rate.paid steep69 4084340
-   (betaWeight D) D.n0 D.n1 D.n3 (denominator (D.gj 2)).natDegree
-    (nativeExceptionalTwoSites D).card J.card J₄.card)):=by
- obtain ⟨g,c,_⟩:=data.rootK_form
- obtain ⟨T⟩:=tower (alpha data) (temp data g)
- obtain ⟨A₁,R₁,H₁,Y₁,s₁,U₁,C₁,B₁,b₁,strong⟩:=aggregate65 F T c G M p0 m21
- have invoice₁:∀ (p:Mix) (r:Rate),Check65 p r F.order (level F T)→
-    r.total (p.eval (8*A₁+20*R₁-8*(262144+U₁)) H₁ A₁ Y₁ (262144+U₁) C₁ B₁) D.n0 D.n1 D.n3
-     (denominator (D.gj 2)).natDegree (nativeExceptionalTwoSites D).card J.card J₄.card:=
-   fun p r h=>strong p r (fun x dv _ _=>h x dv)
- by_cases sm:F.j≤1
- ·left
-  have h:(F.order:ℤ)=1∨(F.order:ℤ)=2:=by
-   unfold NativeRootLevel.order
-   interval_cases F.j<;>decide
-  refine ⟨by omega,?_⟩
-  left
-  exact payEarly68 b₁ (fun p r g=>strong p r (fun x dv pole i=>g x dv pole.1 i)) h (by simp only[level,ite_eq_right (by omega:¬2≤F.j)])
- have cap:level F T≤4:=by rw[level,ite_eq_left (by omega:2≤F.j)];exact T.cap
- by_cases four:F.j=2
- ·left
-  have h:(F.order:ℤ)=4:=by rw[NativeRootLevel.order,four];rfl
-  refine ⟨by omega,?_⟩
-  by_cases active:level F T≤2
-  ·right
-   rcases b₁.alt with h0|h1
-   ·by_cases ll:level F T=0
-    ·exact pay9a b₁ invoice₁ h ll h0
-    exact pay9b b₁ invoice₁ h (by omega) h0
-   by_cases ll:level F T=0
-   ·exact pay10 b₁ invoice₁ h ll h1
-   exact pay10b b₁ invoice₁ h (by omega) h1
-  left
-  rcases b₁.alt with h0|h1
-  ·exact pay0 b₁ invoice₁ h (by omega) h0
-  exact pay1 b₁ invoice₁ h (by omega) h1
- have notSmall:¬F.j≤2:=by omega
- right
- refine ⟨notSmall,?_⟩
- obtain ⟨A,R,H,Y₀,s,U,C₀,B,b,invoice⟩:=aggregate F T c G M p0 m21
- have div8:(8:ℤ)∣(F.order:ℤ):=by
-  have dd:8∣F.order:=by unfold NativeRootLevel.order;exact pow_dvd_pow 2 (by omega:3≤F.j)
-  exact_mod_cast dd
- by_cases z:level F T=0
- ·left;exact payu0x8hi b invoice div8 z
- by_cases one:level F T=1
- ·left;exact payu1x8hi b invoice div8 one
- by_cases two:level F T=2
- ·left;exact payu2x8hi b invoice div8 two
- by_cases eight:F.j=3
- ·have h:(F.order:ℤ)=8:=by rw[NativeRootLevel.order,eight];rfl
-  left;exact payhigh8L34 b invoice h (by omega)
- by_cases lev:F.j=4
- ·have h:(F.order:ℤ)=16:=by rw[NativeRootLevel.order,lev];rfl
-  left;exact payhigh16L34 b invoice h (by omega)
- by_cases u:level F T=3
- ·by_cases five:F.j=5
-  ·right;exact payJoint15 F T c G M p0 m21 five u
-  right;exact payu3x64hi b₁ (fun p r h=>strong p r (fun x dv pole _=>h x dv pole)) (tall_order64 F (by omega)) u
- have fourL:level F T=4:=by omega
- by_cases five:F.j=5
- ·have h:(F.order:ℤ)=32:=by rw[NativeRootLevel.order,five];rfl
-  left;exact payhigh32L4 b₁ (fun p r h=>strong p r (fun x dv pole _=>h x dv pole)) h fourL
- right;exact payUniform65 b₁ (fun p r h=>strong p r (fun x dv pole _=>h x dv pole)) (tall_order64 F (by omega)) fourL
-end
-end
-end ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
-end UnitBetaResult60
-
-section UnitBetaClose62
-section
-namespace ProximityPrize.SubmissionBinaryLower.BetaDirect6430
-open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open B6401Params (wY)
-open P64LineOrder B6402HardFactor B6402MixedDegree B6407Table4Common B6407NativePlace
-open B6407NativeLabelAssembly B6407GradedShear B6407ScaledShearPullback
-open B6401FactorBound (G_val)
-open B6407MixedTotal (three)
-open B6407GateOrdinary (count same_counts)
-open B6407H16Total (exceptionalCount)
-open BetaKernel.NativeTypes
-open scoped Classical
-set_option maxRecDepth 6500
-set_option maxHeartbeats 1950000
-local notation "Fld" => BinaryIRSProfile.Field
-local notation "I" => BinaryIRSProfile.Index
-private theorem reduced_den_le_weight {u₀ u₁:I→Fld} {q:ℕ}
-  (f:Model u₀ u₁ q) (den:Fld[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) den):
-  (den.natDegree:ℤ)≤(f.WF:ℤ)-5242874:=by
- have part:=factor_shear_of_reduction f.F q wY f.slope f.invariant (f.degree 0) f.quartic den red
- have w:=part.2.1
- rw[f.fw] at w
- change den.natDegree+4*1048575+(1048575-1)≤ f.WF at w
- omega
-/-  We only request the credit on the sites that use a high multiplicity of Q.
-The degree budget then fits inside the fixed cap selected before specialization. -/
-private theorem limit60 {D:KerD45Data} {p Q r:Fld[X]}
-  (G:PlaceInputs D p Q r) (T:Finset I) (wf:D.W_F≤5634299+T.card)
-  (ht:∀ i∈T,1≤Q.rootMultiplicity (BinaryIRSProfile.domain i))
-  (J:Finset I) (sep:Disjoint J T) (b:ℕ)
-  (many:∀ i∈J,b≤Q.rootMultiplicity (BinaryIRSProfile.domain i)):J.card*b≤1440000:=by
- have limits:=sum_multiplicities_le_degree Q ((J∪T).map BinaryIRSProfile.domain)
- rw[Finset.sum_map,Finset.sum_union sep] at limits
- have low:=Finset.sum_le_sum (s:=J) (fun i hi=>many i hi)
- have high:=Finset.sum_le_sum (s:=T) (fun i hi=>ht i hi)
- rw[Finset.sum_const,nsmul_eq_mul] at low high
- have points:=le_trans (Nat.add_le_add low high) limits
- simp only[Nat.cast_id,mul_one] at points
- have qdeg:2*Q.natDegree≤(D.gj 2).natDegree+(D.gj 1).natDegree:=by
-  rw[← natDegree_pow,G.qSquare]
-  exact (natDegree_derivative_le _).trans ((Nat.sub_le _ _).trans natDegree_mul_le)
- have f2:=D.natDegree_gj_le 2
- have f1:=D.natDegree_gj_le 1
- change (D.gj 2).natDegree≤ D.W_F+1-5242875 at f2
- change (D.gj 1).natDegree≤ D.W_F+1-3145725 at f1
- omega
-private def shared70:J60.Rate:=⟨9056000,4527000,4506000,445000,232000,0,708000⟩
-private def shared65:J60.Rate:=⟨6436220,3094166,4405326,977347,53770,244900,162972⟩
-private theorem route72 {w n₀ n₁ n₃ tau E f r:ℤ}
- (hn:0≤n₀) (hm:0≤n₁) (cap:n₃≤89563) (he:0≤E) (hf:0≤f) (hr:0≤r)
- (paid:J60.Rate.paid J60.tall 4066110 w n₀ n₁ n₃ tau E f r ∨
-       J60.Rate.paid J60.steep69 4084340 w n₀ n₁ n₃ tau E f r):
- (tau≤260000 ∧ J60.Rate.paid J60.tall 4066110 w n₀ n₁ n₃ tau E f r) ∨
- J60.Rate.paid J60.steep69 4084340 w n₀ n₁ n₃ tau E f r:=by
- rcases paid with h|h
- ·by_cases small:tau≤260000
-  ·exact Or.inl ⟨small,h⟩
-  right
-  simp only[J60.Rate.paid,J60.tall,J60.steep69] at h ⊢
-  omega
- ·exact Or.inr h
-theorem beta_direct_close_6430 {u₀ u₁:I→Fld} {q:ℕ} (hq:q=1∨q=2)
-  (f:Model u₀ u₁ q)
-  (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5661500) (height:mixed q f.F≤42*q)
-  (cap: ∀ i,f.k i≤3)
-  (sh69:1000*(f.WF-5242874)+1278*(2*count f.k 0+count f.k 1)≤314489000+1210*count f.k 3)
-  (plane:f.WF-5242874+2*(count f.k 0+count f.k 1)≤518750)
-  (middle38:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤318450000+1145*count f.k 3)
-  (ev38:exceptionalCount f+3*(three f).card≤268689)
-  (deriv:1000*(f.WF-5242874)+1360*(count f.k 0+count f.k 1)<329650001+1053*count f.k 3)
-  (h01:count f.k 0+count f.k 1≤259375)
-  (hEn3:exceptionalCount f+(three f).card≤268689)
-  (hn3:(three f).card≤89563)
-  (den:Fld[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) den)
-  (S:Finset Fld) (P:Fld→Fld[X]) (Az:Fld→Finset I)
-  (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
-  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<79501)
-  {z:Fld} (d:NativeAt f z (P z) (Az z))
-  (s:KerD45Syzygy d.D) (p0:s.P0=0) (m21:s.M21≠0)
-  {p Q r:Fld[X]} (data:NativeFlatBetaData s p Q r) (G:PlaceInputs d.D p Q r)
-  (stable:(denominator (d.D.gj 2)).natDegree=den.natDegree) (no:¬J60.other d.D):
-  FamilyPayment u₀ u₁ q S P Az
-   (5940000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q):=by
- have capD: ∀ i,d.D.k i≤3:=fun i=> d.orders.symm ▸ cap i
- have sc:=same_counts d cap
- have hwt:betaWeight d.D=(f.WF:ℤ)-5242874:=by
-  unfold betaWeight;rw[d.weight]
- have hn0_eq:(d.D.n0:ℤ)=(count f.k 0:ℤ):=by exact_mod_cast sc.1
- have hn1_eq:(d.D.n1:ℤ)=(count f.k 1:ℤ):=by exact_mod_cast sc.2.1
- have hn3_eq:(d.D.n3:ℤ)=(count f.k 3:ℤ):=by exact_mod_cast sc.2.2.2
- have htau_le:(den.natDegree:ℤ)≤(f.WF:ℤ)-5242874:=reduced_den_le_weight f den red
- have hthree_eq:(three f).card=count f.k 3:=rfl
- obtain ⟨F⟩:=native_root_level_exists data
- let threshold:=if F.j≤2 then 16 else 32
- let chosen (U:Finset I):Finset I:=U.filter (fun i=>threshold≤Q.rootMultiplicity (BinaryIRSProfile.domain i))
- let J:=chosen (eligible46 f)
- let J₄:=chosen (tightOnes54 f)
- have threeQ (i:I) (hi:i∈three f):1≤Q.rootMultiplicity (BinaryIRSProfile.domain i):=by
-  have k:d.D.k i=3:=by rw[d.orders];exact (Finset.mem_filter.mp hi).2
-  obtain ⟨_,_,_,_,row,high,_,_⟩:=native_beta_node_orders_k3 data i ((capD i).trans (by decide))
-   G.middle G.qNonzero G.pSquare G.qSquare G.rSquare
-  have y:=row.source_order
-  have h:=high k
-  have w:=row.wronskian_order
-  clear * - y h w;split_ifs at y<;>omega
- have w:d.D.W_F≤5634299+(three f).card:=by
-  rw[d.weight,hthree_eq]
-  have u:=hn3;rw[hthree_eq] at u;clear * - deriv u;omega
- have budget (U:Finset I) (subU:U⊆eligible46 f):
-   (chosen U).card≤(if F.j≤2 then 2 else 1)*min 45000 U.card:=by
-  have sub:(chosen U).card≤U.card:=Finset.card_le_card (Finset.filter_subset _ _)
-  have sep:Disjoint (chosen U) (three f):=by
-   refine Finset.disjoint_left.mpr ?_
-   intro i hi ht
-   have k:f.k i=3:=(Finset.mem_filter.mp ht).2
-   rcases Finset.mem_union.mp (subU (Finset.mem_filter.mp hi).1) with a|a
-   ·exact (by decide:(2:ℕ)≠3) ((mem_thinTwos46.mp a).1.symm.trans k)
-   exact (by decide:(1:ℕ)≠3) ((mem_shallowOnes.mp a).1.symm.trans k)
-  have few:=limit60 G (three f) w threeQ (chosen U) sep threshold (fun i h=>(Finset.mem_filter.mp h).2)
-  unfold threshold at few
-  clear * - few sub;split_ifs at *<;>omega
- have b1:J.card≤(if F.j≤2 then 2 else 1)*(selected46 f).card:=by
-  rw[selected46_card];exact budget _ (Finset.Subset.refl _)
- have b2:J₄.card≤(if F.j≤2 then 2 else 1)*(tightMarked54 f).card:=
-  (budget (tightOnes54 f) (fun _ h=>Finset.mem_union_right _ (Finset.mem_filter.mp h).1)).trans
-   (Nat.mul_le_mul_left _ tightMarked54_bound)
- have M:J60.Marks F J J₄:=by
-  refine ⟨capD,d.primitiveFibre,?_,?_⟩
-  ·intro i k b t
-   refine Finset.mem_filter.mpr ⟨?_,t⟩
-   rcases k with ⟨k,a⟩|⟨k,a⟩
-   ·exact Finset.mem_union_right _ (hit_shallowOnes45 d i k G.middle a (by clear * - b;omega))
-   ·exact Finset.mem_union_left _ (hit_thinTwos46 d i k G.middle a b)
-  exact fun i k a b t c=>Finset.mem_filter.mpr ⟨hit54 d i k G.middle a b c,t⟩
- have raw:=J60.choose F G M p0 m21 no
- have exc:(nativeExceptionalTwoSites d.D).card=exceptionalCount f:=by
-  rw[nativeExceptionalTwoSites_fibre,B6407H16Total.exceptional_eq_native d]
-  rfl
- rw[hwt,hn0_eq,hn1_eq,hn3_eq,stable,exc] at raw
- rcases raw with ⟨sm,raw⟩ | ⟨sm,raw⟩
- ·rcases raw with raw|raw
-  ·have common:J60.Rate.paid shared65 3996640 ((f.WF:ℤ)-5242874)
-     (count f.k 0) (count f.k 1) (count f.k 3) den.natDegree (exceptionalCount f)
-     (selected46 f).card (tightMarked54 f).card:=by
-    clear * - raw b1 b2 sm
-    simp only[J60.Rate.paid,shared65,J60.corrected65,ite_eq_left sm] at raw b1 b2 ⊢
-    omega
-   have hpass:UnifiedPayer42.AffinePassFor f den.natDegree false:=
-    UnifiedPayer42.affinePass_of_common q hq (by clear * - wfLo wfHi;omega) (by clear * - wfLo wfHi;omega)
-     (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
-     (Int.natCast_nonneg _) (Int.natCast_nonneg _) (by clear * - wfLo plane;omega)
-     (by rw[← hthree_eq];exact_mod_cast hEn3) htau_le (Int.natCast_nonneg _) (Int.natCast_nonneg _) (by clear * - wfLo middle38 hthree_eq ev38;omega) (by clear * - wfLo middle38 hthree_eq ev38;omega) common
-   exact UnifiedPayer42.payment_6430_of_surplus hq f wfLo wfHi height den red cap ev38 (by clear * - h01;omega) S P Az native gap
-    (UnifiedPayer42.surplus_of_affine hq f wfLo height cap den red hpass)
-  ·have common:J60.Rate.paid shared70 4293300 ((f.WF:ℤ)-5242874)
-    (count f.k 0) (count f.k 1) (count f.k 3) den.natDegree (exceptionalCount f)
-    (selected46 f).card (tightMarked54 f).card:=by
-    clear * - raw b1 b2 sm
-    simp only[J60.Rate.paid,shared70,J60.marked70,ite_eq_left sm] at raw b1 b2 ⊢
-    omega
-   have hpass:MarkedPayer70.AffinePassFor f den.natDegree false:=
-    MarkedPayer70.affinePass_of_common q hq (by clear * - wfLo wfHi;omega) (by clear * - wfLo wfHi;omega)
-     (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
-     (Int.natCast_nonneg _) (Int.natCast_nonneg _) (by clear * - wfLo plane;omega)
-     (by rw[← hthree_eq];exact_mod_cast hEn3) htau_le (Int.natCast_nonneg _) (Int.natCast_nonneg _) (by clear * - wfLo middle38 hthree_eq ev38;omega) (by clear * - wfLo middle38 hthree_eq ev38;omega)
-     (by clear * - wfLo sh69;omega) (by rw[selected46_card]; exact_mod_cast min_le_left (45000:ℕ) (eligible46 f).card) common
-   exact MarkedPayer70.payment_6430_of_surplus hq f wfLo wfHi height den red cap ev38 (by clear * - h01;omega) S P Az native gap
-    (MarkedPayer70.surplus_of_affine hq f wfLo height cap den red hpass)
- ·have size72:(count f.k 3:ℤ)≤89563:=by
-   clear * - ev38 hthree_eq
-   omega
-  rcases route72 (Int.natCast_nonneg _) (Int.natCast_nonneg _) size72 (Int.natCast_nonneg _)
-   (Int.natCast_nonneg _) (Int.natCast_nonneg _) raw with ⟨short72,raw⟩|raw
-  ·have common:J60.Rate.paid J60.tall 4066110 ((f.WF:ℤ)-5242874)
-    (count f.k 0) (count f.k 1) (count f.k 3) den.natDegree (exceptionalCount f)
-    (selected46 f).card (tightMarked54 f).card:=by
-    clear * - raw b1 b2 sm
-    simp only[J60.Rate.paid,J60.tall,ite_eq_right sm] at raw b1 b2 ⊢
-    omega
-   have hpass:TallPayer52.AffinePassFor f den.natDegree false:=
-    TallPayer52.affinePass_of_common q hq (by clear * - wfLo wfHi;omega) (by clear * - wfLo wfHi;omega)
-     (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
-     (Int.natCast_nonneg _) (Int.natCast_nonneg _) (by clear * - wfLo plane;omega)
-     (by rw[← hthree_eq];exact_mod_cast hEn3) htau_le (Int.natCast_nonneg _) (Int.natCast_nonneg _) (by clear * - wfLo middle38 hthree_eq ev38;omega) (by clear * - wfLo middle38 hthree_eq ev38;omega)
-     (by clear * - wfLo sh69;omega) (by rw[selected46_card]; exact_mod_cast min_le_left (45000:ℕ) (eligible46 f).card) short72 common
-   exact TallPayer52.payment_6430_of_surplus hq f wfLo wfHi height den red cap ev38 (by clear * - h01;omega) S P Az native gap
-    (TallPayer52.surplus_of_affine hq f wfLo height cap den red hpass)
-  ·have common:J60.Rate.paid J60.steep69 4084340 ((f.WF:ℤ)-5242874)
-    (count f.k 0) (count f.k 1) (count f.k 3) den.natDegree (exceptionalCount f)
-    (selected46 f).card (tightMarked54 f).card:=by
-    clear * - raw b1 b2 sm
-    simp only[J60.Rate.paid,J60.steep69,ite_eq_right sm] at raw b1 b2 ⊢
-    omega
-   have hpass:SteepPayer69.AffinePassFor f den.natDegree false:=
-    SteepPayer69.affinePass_of_common q hq (by clear * - wfLo wfHi;omega) (by clear * - wfLo wfHi;omega)
-     (Int.natCast_nonneg _) (Int.natCast_nonneg _) (Int.natCast_nonneg _)
-     (Int.natCast_nonneg _) (Int.natCast_nonneg _) (by clear * - wfLo plane;omega)
-     (by rw[← hthree_eq];exact_mod_cast hEn3) htau_le (Int.natCast_nonneg _) (Int.natCast_nonneg _) (by clear * - wfLo middle38 hthree_eq ev38;omega) (by clear * - wfLo middle38 hthree_eq ev38;omega)
-     (by clear * - wfLo sh69;omega) (by rw[selected46_card]; exact_mod_cast min_le_left (45000:ℕ) (eligible46 f).card) common
-   exact SteepPayer69.payment_6430_of_surplus hq f wfLo wfHi height den red cap ev38 (by clear * - h01;omega) S P Az native gap
-    (SteepPayer69.surplus_of_affine hq f wfLo height cap den red hpass)
-end ProximityPrize.SubmissionBinaryLower.BetaDirect6430
-end
-end UnitBetaClose62
+theorem sumFalse (c : Context) (t : RArray Formula) (p : Proof)
+ (h : present c t) (cert : validN t.get t.get p = true) : False :=
+ IntSum73.sumFalse c t p h (validN_sound _ p _ cert)
+end ProximityPrize.SubmissionBinaryLower.FastIntSum73

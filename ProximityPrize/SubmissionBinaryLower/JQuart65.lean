@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.JPaint65
-
 set_option linter.all false
-
+set_option Elab.async false
 section UnitJRank65
 set_option maxHeartbeats 9000000
 set_option maxRecDepth 6600
@@ -659,12 +658,7 @@ theorem reject65 (η:BF64 →+* F) {a b c d f g:F[X]}
   exact top p (Finset.mem_erase.mpr ⟨z,h⟩)
  simp only [S,Finset.mem_insert,Finset.mem_singleton] at inside
  obtain ⟨m,n,cn,en⟩:∃m n:ℕ,n≤3 ∧ w.natDegree=n+128*m:=by
-  rcases inside with rfl|rfl|rfl|rfl|rfl
-  ·exact shape ha _
-  ·exact shape ha _
-  ·exact shape hb _
-  ·exact shape hb _
-  ·exact shape hb _
+  rcases inside with rfl|rfl|rfl|rfl|rfl;exact shape ha _;exact shape ha _;exact shape hb _;exact shape hb _;exact shape hb _
  rw[en] at cap
  have row := fun i (hi:Digit i) => read65 ha hb hc hd hf hg (sparse_linear η top52)
   (sparse_linear η base52) (sparse_linear η low5) eq m n i cn hi
@@ -688,12 +682,7 @@ theorem reject65 (η:BF64 →+* F) {a b c d f g:F[X]}
  apply leadingCoeff_ne_zero.mpr nz'
  change w.coeff w.natDegree=0
  rw[en]
- rcases inside with rfl|rfl|rfl|rfl|rfl
- ·exact z0
- ·exact z1
- ·exact z2
- ·exact z3
- ·exact z4
+ rcases inside with rfl|rfl|rfl|rfl|rfl;exact z0;exact z1;exact z2;exact z3;exact z4
 end
 end ProximityPrize.SubmissionBinaryLower.B6444Jet.J65
 end EarlierProof

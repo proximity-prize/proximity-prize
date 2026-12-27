@@ -1,9 +1,8 @@
 import ProximityPrize.SubmissionBinaryLower.PrefixLatticeBudget6407
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.Algebra.Polynomial.Taylor
-
 set_option linter.all false
-
+set_option Elab.async false
 section
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
@@ -234,9 +233,7 @@ private theorem linearProduct_child_dvd {T:Type*} (roots:T→ List R) (children:
  | nil => simp at here
  | cons b bs ih =>
   rw[List.flatMap_cons,linearProduct_append]
-  rcases List.mem_cons.mp here with rfl | stay
-  ·exact dvd_mul_right _ _
-  ·exact dvd_mul_of_dvd_right (ih stay) _
+  rcases List.mem_cons.mp here with rfl | stay;exact dvd_mul_right _ _;exact dvd_mul_of_dvd_right (ih stay) _
 theorem JetTree.monic_annihilator_chart (π:R) {h:ℕ} (T:JetTree R h)
   (good:T.consistent) :
   ∃ roots:List R,roots.length=T.mass∧T.satisfies π (linearProduct roots) ∧
@@ -1156,9 +1153,7 @@ noncomputable def forestBasis (π:R) (pn:π≠0) (red:R→+*k) (redπ:red π=0)
   have kpair:kids.Pairwise (fun a b => red a.center≠red b.center):=hi.2.2.1
   have kdis:Pairwise fun j l => red (G j).center≠red (G l).center:=by
    intro j l ne
-   rcases lt_or_gt_of_ne ne with jlt | llt
-   ·exact List.pairwise_iff_get.mp kpair _ _ jlt
-   ·exact Ne.symm (List.pairwise_iff_get.mp kpair _ _ llt)
+   rcases lt_or_gt_of_ne ne with jlt | llt;exact List.pairwise_iff_get.mp kpair _ _ jlt;exact Ne.symm (List.pairwise_iff_get.mp kpair _ _ llt)
   have sum_eq {f:JetTree R h→ℕ}:(∑ j,f (G j))=(kids.map f).sum:=by
    rw[←List.sum_ofFn]
    congr 1

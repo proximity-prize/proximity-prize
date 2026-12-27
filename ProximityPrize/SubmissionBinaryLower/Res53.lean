@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.PayD53
-
 set_option linter.all false
-
+set_option Elab.async false
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407ExteriorNative
@@ -591,21 +590,15 @@ private theorem guard53 {A B R N P:ℕ} {a h k r w e i d G ρ:ℤ}
  refine ⟨floor,?_,?_,?_⟩
  ·intro pos
   have ok:due≤R:=by omega
-  rcases more ok with cash|cap
-  ·linarith only[cash,ro,hd,pole,da,lead,ee,add,aa,bb,ia,sn]
-  ·linarith only[cap,floor,ro,hd,pole,da,lead,ee,pos,rn]
+  rcases more ok with cash|cap;linarith only[cash,ro,hd,pole,da,lead,ee,add,aa,bb,ia,sn];linarith only[cap,floor,ro,hd,pole,da,lead,ee,pos,rn]
  ·intro z hi
   have ok:due≤R:=by omega
   have zz:(P:ℤ)=0:=by omega
-  rcases more ok with cash|cap
-  ·linarith only[cash,ro,hd,pole,da,add,aa,bb,sn,zz]
-  ·linarith only[cap,ro,hd,pole,da,zz,a0,rn,iu,hi]
+  rcases more ok with cash|cap;linarith only[cash,ro,hd,pole,da,add,aa,bb,sn,zz];linarith only[cap,ro,hd,pole,da,zz,a0,rn,iu,hi]
  intro gp up bill hi
  obtain ⟨mh,wc⟩:=pm gp up bill
  have ok:due≤R:=by omega
- rcases more ok with cash|cap
- ·linarith only[cash,ro,hd,pole,da,ee,mh,aa,bb,ia,sn]
- ·linarith only[cap,floor,ro,hd,pole,da,ee,wc,iu,lead,hi]
+ rcases more ok with cash|cap;linarith only[cash,ro,hd,pole,da,ee,mh,aa,bb,ia,sn];linarith only[cap,floor,ro,hd,pole,da,ee,wc,iu,lead,hi]
 def Ticket53 (kind:TerminalSiteKind) (n:TerminalPointNumbers) (c p ρ:ℤ):Prop :=
   ∀d m:ℤ,c=0 → p=2*d → 0≤d → (0<d → kind.threeCredit=0) →
    (d%2=1 → 4*d+d%2≤n.leading∧2*d+d%2≤n.middle+kind.lowAllowance ∧

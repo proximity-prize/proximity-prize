@@ -1,8 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.B6401KerD2
 import ProximityPrize.SubmissionBinaryLower.Binary6407Table4KPart5
-
 set_option linter.all false
-
+set_option Elab.async false
 section UnitGroupOfBinary6407IntSmallCertsPart2
 section
 section
@@ -234,29 +233,6 @@ lemma linear_interp_eq {a b x:ℚ} (h:a<b):
   x=(1-(x-a)/(b-a))*a+((x-a)/(b-a))*b:=by
  have hne:b-a≠0:=(sub_pos.mpr h).ne'
  field_simp[hne];ring
-lemma resOrdExact_4_2_grow (a0 d0 p q2 r:ℕ)
-  (ha:0<p+r→5≤a0) (hd:0<q2+r→2≤d0):
-  resOrdExact 4 (a0-1) 2 d0+2*p+4*q2+6*r ≤
-   resOrdExact 4 (a0+p+r-1) 2 (d0+q2+r):=by
- unfold resOrdExact;simp only[OfNat.ofNat_ne_zero, ↓reduceIte]
- by_cases hpr:p+r=0
- ·by_cases hqr:q2+r=0
-  ·have:p=0∧q2=0∧r=0:=by omega
-   rcases this with ⟨rfl,rfl,rfl⟩;simp
-  ·have hd2:=hd (Nat.pos_of_ne_zero hqr)
-   have:p=0∧r=0:=by omega
-   rcases this with ⟨rfl,rfl⟩
-   rw[show 2-d0=0 by omega,show 2-(d0+q2+0)=0 by omega]
-   simp only[mul_zero,add_zero];omega
- ·have ha5:=ha (Nat.pos_of_ne_zero hpr)
-  by_cases hqr:q2+r=0
-  ·have:q2=0∧r=0:=by omega
-   rcases this with ⟨rfl,rfl⟩
-   rw[show 4-(a0-1)=0 by omega,show 4-(a0+p+0-1)=0 by omega]
-   simp only[zero_mul,add_zero];omega
-  ·have hd2:=hd (Nat.pos_of_ne_zero hqr)
-   rw[show 4-(a0-1)=0 by omega,show 4-(a0+p+r-1)=0 by omega]
-   simp only[zero_mul,add_zero];omega
 lemma convex_comb_lt {t a b B:ℚ} (ht0:0≤t) (ht1:t≤1) (ha:a<B) (hb:b<B):
   (1-t)*a+t*b<B:=by
  by_cases ht:t=0
@@ -1186,9 +1162,7 @@ lemma allNat_eq_true_iff (n:ℕ) (p:ℕ→Bool):
   simp only[Bool.and_eq_true,ih]
   constructor
   ·rintro ⟨hn,hlt⟩ i hi
-   rcases Nat.lt_succ_iff_lt_or_eq.mp hi with h | rfl
-   ·exact hlt i h
-   ·exact hn
+   rcases Nat.lt_succ_iff_lt_or_eq.mp hi with h | rfl;exact hlt i h;exact hn
   ·intro h
    exact ⟨h n (Nat.lt_succ_self n),fun i hi=> h i (Nat.lt_succ_of_lt hi)⟩
 def rkDiffNat (d m s k:ℕ):ℕ:=
@@ -1258,49 +1232,6 @@ namespace ProximityPrize.SubmissionBinaryLower
 namespace B6407IntSmallCerts
 open B6401Params B6401ContactKerD B6407FarkasVerifier B6401ResultantOrd B6407IntFarkas
 open scoped BigOperators
-def t3_2BVrf0Sub (dSub k rSub:ℕ):ℕ:=
- if k == 0 then 0
- else
-  let vk:=resOrdWeighted2Fast 11 (4*k+4) (dSub/2) rSub-2*dSub
-  let vp0:=resOrdExact 0 (2*k-2) dSub rSub+11*(rSub-dSub)
-  let vp:=((List.range 12).map (fun d0=>
-   resOrdExact d0 (2*k-2) dSub rSub+(11-d0)*(rSub-dSub))).foldl Nat.min vp0
-  max vk vp
-lemma t3_2BVrf0Sub_eq_large (dSub k rSub:ℕ) (hd:dSub=2∨dSub=4) (hk:14≤k):
-  t3_2BVrf0Sub dSub k rSub=2*dSub*k+11*rSub-11*dSub:=by
- have hk0:(k == 0)=false:=by simp;omega
- have hvp_le:((List.range 12).map (fun d0=>
-   resOrdExact d0 (2*k-2) dSub rSub+(11-d0)*(rSub-dSub))).foldl Nat.min
-    (resOrdExact 0 (2*k-2) dSub rSub+11*(rSub-dSub)) ≤
-   2*dSub*k+11*rSub-11*dSub:=by
-  have hfold_le_mem: ∀ (l:List ℕ) (init x:ℕ),x∈l→l.foldl Nat.min init≤x:=by
-   intro l;induction l with
-   | nil=> intro _ _ hx;cases hx
-   | cons a t ih=>
-    intro init x hx;simp only[List.foldl_cons,List.mem_cons] at hx ⊢
-    rcases hx with rfl | ht
-    ·have hle: ∀ (l':List ℕ) (z:ℕ),l'.foldl Nat.min z≤z:=by
-      intro l';induction l' with
-      | nil=> intro _;exact le_rfl
-      | cons b bs ih'=> intro z;simp only[List.foldl_cons];exact (ih' _).trans (Nat.min_le_left _ _)
-     exact (hle t _).trans (Nat.min_le_right _ _)
-    ·exact ih _ x ht
-  have hmem:resOrdExact 11 (2*k-2) dSub rSub+(11-11)*(rSub-dSub) ∈
-    (List.range 12).map (fun d0=> resOrdExact d0 (2*k-2) dSub rSub+(11-d0)*(rSub-dSub)):=
-   List.mem_map.mpr ⟨11,List.mem_range.mpr (by omega),rfl⟩
-  refine (hfold_le_mem _ _ _ hmem).trans ?_
-  simp only[Nat.sub_self,Nat.zero_mul,Nat.add_zero]
-  unfold resOrdExact
-  have h0:11-(2*k-2)=0:=by omega
-  rcases hd with rfl | rfl<;>(simp only[OfNat.ofNat_ne_zero, ↓reduceIte,h0,Nat.zero_mul,Nat.add_zero];omega)
- unfold t3_2BVrf0Sub
- simp only[hk0,Bool.false_eq_true, ↓reduceIte,resOrdWeighted2Fast_eq]
- have hvk:resOrdWeighted 11 (4*k+4) (dSub/2) rSub 2-2*dSub =
-   2*dSub*k+11*rSub-11*dSub:=by
-  rw[resOrdWeighted_eq_of_two_mul_le 11 (4*k+4) (dSub/2) rSub (by omega)
-   (by rcases hd with rfl | rfl<;>omega) (by omega)]
-  rcases hd with rfl | rfl<;>omega
- rw[hvk];exact Nat.max_eq_left hvp_le
 structure T3_2BCert where
  cLoNum:ℕ
  cLoDen:ℕ

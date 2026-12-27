@@ -1,9 +1,8 @@
 import ProximityPrize.Benchmark.BinaryTargetLower
 import Mathlib.Algebra.Polynomial.Expand
 import Mathlib.Tactic
-
 set_option linter.all false
-
+set_option Elab.async false
 /-!
 # Concrete 64.01-bit parameters and linearized domain vanishing polynomial
 Defines the 64.01-bit challenge parameters:
@@ -263,9 +262,7 @@ private lemma linearized_tail_dvd_four (P:Fld[X]) (hlin:IsLinearized P) (hc1:P.c
  have hj:2≤j:=by
   by_contra hjlt
   have hjle:j=0∨j=1:=by omega
-  rcases hjle with rfl | rfl
-  ·exact h1 rfl
-  ·exact h2 rfl
+  rcases hjle with rfl | rfl;exact h1 rfl;exact h2 rfl
  refine ⟨2^(j-2), ?_⟩
  rw[show (4:ℕ)=2^2 from rfl,← pow_add,Nat.add_sub_of_le hj]
 theorem Ndom_structure:

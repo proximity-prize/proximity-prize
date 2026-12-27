@@ -1,159 +1,90 @@
-import ProximityPrize.SubmissionBinaryLower.TEdge70
+import ProximityPrize.SubmissionBinaryLower.CompanionLg68
 set_option linter.all false
-set_option maxRecDepth 8200
-set_option maxHeartbeats 1800000
-namespace ProximityPrize.SubmissionBinaryLower.T60
-variable {i v k r e w g a c x D h:ℤ}
-def auxRaterow9_72378 : EdgeRate70 :=⟨752,4991,-5743,-3384,5239,-7000,2256,0,1692,376⟩
-private theorem siterow9_72378case0 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase070 i v k r e w g a c x D h)
- (height:h=32) : 0≤auxRaterow9_72378.value i v k r e g c x D:=by
- obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
- obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22⟩:=cur
- have t23:0≤h-32 ∧ 0≤32-h:=by omega
- have hg:¬0<g:=by omega
- suffices answer:0≤752*k+4991*r-5743*e-3384*g+5239*i-7000*v+2256*D+1692*c+376*x by
-  simp only[EdgeRate70.value,auxRaterow9_72378,if_neg hg]
-  linarith only[answer]
- by_contra! hn
- have bad:0≤-1-(752*k+4991*r-5743*e-3384*g+5239*i-7000*v+2256*D+1692*c+376*x):=by clear * - hn;omega
- rcases lt_or_ge ((r-e)/2) (0) with hh0|hh0
- ·linarith only[hh0,t12,t4,t5]
- ·rcases t21 with t21|t21|t21
-  ·rcases t15 with t15|t15
-   ·linarith only[bad,t10,t11,t13,t15,t2,t21,t23,t4,t6,t7,t9]
-   ·linarith only[bad,t0,t10,t11,t13,t15,t2,t21,t23,t4,t7,t9]
-  ·rcases t20 with t20|t20|t20|t20
-   ·linarith only[bad,hh0,t0,t10,t12,t13,t14,t2,t20,t21,t23,t4,t9]
-   ·linarith only[t20,t21,t23]
-   ·rcases lt_or_ge k (97) with hh3|hh3
-    ·rcases t16 with t16|t16
-     ·rcases t19 with t19|t19|t19|t19
-      ·linarith only[bad,t0,t10,t11,t13,t14,t16,t19,t20,t4,t9]
-      ·linarith only[bad,hh0,t0,t10,t11,t12,t13,t14,t16,t19,t20,t9]
-      ·linarith only[bad,hh0,t10,t11,t12,t13,t14,t16,t19,t20,t4,t9]
-      ·linarith only[bad,hh0,t0,t10,t11,t12,t13,t16,t19,t20,t9]
-     ·linarith only[hh3,t16,t20,t23]
-    ·rcases t16 with t16|t16
-     ·linarith only[bad,hh0,hh3,t0,t10,t11,t12,t13,t16,t23,t4,t9]
-     ·rcases lt_or_ge ((r-e)/2) (1) with hh5|hh5
-      ·linarith only[hh5,t12,t16,t4]
-      ·linarith only[bad,hh5,t0,t10,t11,t12,t13,t16,t2,t20,t9]
-   ·rcases lt_or_ge k (33) with hh3|hh3
-    ·rcases t16 with t16|t16
-     ·rcases t19 with t19|t19|t19|t19
-      ·linarith only[bad,t0,t11,t13,t14,t16,t19,t20,t21,t4,t9]
-      ·linarith only[bad,hh0,t0,t11,t12,t13,t14,t16,t19,t20,t21,t9]
-      ·linarith only[bad,hh0,t11,t12,t13,t14,t16,t19,t20,t21,t4,t9]
-      ·linarith only[bad,hh0,t0,t11,t12,t13,t16,t19,t20,t21,t9]
-     ·linarith only[hh3,t16,t21,t23]
-    ·rcases t16 with t16|t16
-     ·linarith only[bad,hh0,hh3,t0,t11,t12,t13,t16,t20,t23,t4,t9]
-     ·rcases lt_or_ge ((r-e)/2) (1) with hh5|hh5
-      ·linarith only[hh5,t12,t16,t4]
-      ·linarith only[bad,hh5,t0,t11,t12,t13,t16,t2,t20,t21,t9]
-  ·rcases t22 with t22|t22|t22
-   ·rcases lt_or_ge w (1) with hh3|hh3
-    ·rcases t16 with t16|t16
-     ·linarith only[bad,hh0,hh3,t0,t10,t12,t13,t16,t21,t22,t9]
-     ·rcases lt_or_ge ((r-e)/2) (1) with hh5|hh5
-      ·linarith only[hh5,t12,t16,t4]
-      ·linarith only[bad,hh3,hh5,t0,t10,t12,t13,t2,t21,t22,t9]
-    ·linarith only[bad,hh0,hh3,t10,t12,t13,t2,t21,t22,t4,t7,t9]
-   ·linarith only[t21,t22,t23]
-   ·linarith only[t21,t22,t23]
-private theorem siterow9_72378case1 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase170 i v k r e w g a c x D h)
- (height:h=32) : 0≤auxRaterow9_72378.value i v k r e g c x D:=by
- obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
- obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28⟩:=cur
- have t29:0≤h-32 ∧ 0≤32-h:=by omega
- have hg:0<g:=by omega
- suffices answer:0≤752*k+4991*r-5743*e-3384*g+5239*i-7000*v+2256*D+1692*c+376*x by
-  simp only[EdgeRate70.value,auxRaterow9_72378,if_pos hg]
-  linarith only[answer]
- by_contra! hn
- have bad:0≤-1-(752*k+4991*r-5743*e-3384*g+5239*i-7000*v+2256*D+1692*c+376*x):=by clear * - hn;omega
- linarith only[bad,t0,t10,t11,t13,t2,t24,t29,t4,t6,t9]
-private theorem siterow9_72378case2 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase270 i v k r e w g a c x D h)
- (height:h=32) : 0≤auxRaterow9_72378.value i v k r e g c x D:=by
- obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
- obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28,t29,t30⟩:=cur
- have t31:0≤h-32 ∧ 0≤32-h:=by omega
- have hg:0<g:=by omega
- suffices answer:0≤752*k+4991*r-5743*e-3384*g+5239*i-7000*v+2256*D+1692*c+376*x by
-  simp only[EdgeRate70.value,auxRaterow9_72378,if_pos hg]
-  linarith only[answer]
- by_contra! hn
- have bad:0≤-1-(752*k+4991*r-5743*e-3384*g+5239*i-7000*v+2256*D+1692*c+376*x):=by clear * - hn;omega
- rcases lt_or_ge ((r-e)/2) (0) with hh0|hh0
- ·linarith only[hh0,t12,t4,t5]
- ·rcases lt_or_ge r (53) with hh1|hh1
-  ·rcases t30 with t30|t30|t30|t30
-   ·rcases t17 with t17|t17|t17
-    ·rcases t26 with t26|t26
-     ·rcases lt_or_ge e (1) with hh5|hh5
-      ·linarith only[bad,hh5,t0,t10,t14,t16,t17,t24,t25,t5,t7]
-      ·rcases lt_or_ge k (1) with hh6|hh6
-       ·linarith only[bad,hh0,hh5,hh6,t10,t12,t16,t17,t2,t24,t26,t7]
-       ·rcases t27 with t27|t27
-        ·linarith only[bad,hh0,hh6,t0,t10,t12,t16,t17,t26,t27,t4]
-        ·rcases lt_or_ge ((r-e)/2) (1) with hh8|hh8
-         ·linarith only[hh8,t12,t27,t4]
-         ·linarith only[bad,hh8,t0,t10,t12,t16,t17,t2,t24,t26,t4,t7]
-     ·linarith only[bad,t0,t10,t16,t17,t2,t24,t25,t26,t31,t4,t7]
-    ·linarith only[t17,t30,t31]
-    ·linarith only[bad,t0,t10,t17,t2,t24,t25,t30,t31,t4,t5,t7]
-   ·rcases t27 with t27|t27
-    ·rcases t15 with t15|t15
-     ·rcases t26 with t26|t26
-      ·rcases t17 with t17|t17|t17
-       ·rcases lt_or_ge w (1) with hh7|hh7
-        ·linarith only[bad,hh0,hh7,t0,t10,t12,t16,t17,t24,t26,t27]
-        ·linarith only[bad,hh0,hh7,t10,t12,t16,t17,t24,t26,t27,t4,t7]
-       ·linarith only[t15,t17,t31]
-       ·linarith only[bad,t0,t10,t15,t17,t24,t25,t27,t31,t4,t5,t7]
-      ·linarith only[bad,t10,t15,t16,t2,t24,t25,t26,t27,t31,t4,t7]
-     ·rcases lt_or_ge k (1) with hh5|hh5
-      ·linarith only[bad,hh0,hh5,t10,t12,t15,t16,t24,t27,t30,t5,t7]
-      ·linarith only[bad,hh0,hh5,t0,t10,t12,t15,t16,t27,t30,t4]
-    ·rcases lt_or_ge ((r-e)/2) (1) with hh4|hh4
-     ·linarith only[hh4,t12,t27,t4]
-     ·rcases t15 with t15|t15
-      ·rcases t26 with t26|t26
-       ·rcases t17 with t17|t17|t17
-        ·linarith only[bad,hh4,t0,t10,t12,t16,t17,t2,t24,t26,t4,t7]
-        ·linarith only[t15,t17,t31]
-        ·linarith only[bad,t0,t10,t15,t17,t2,t24,t25,t27,t31,t4,t7]
-       ·linarith only[bad,t10,t14,t15,t16,t2,t24,t25,t26,t31,t4,t7]
-      ·linarith only[bad,hh4,t0,t10,t12,t15,t16,t2,t24,t30,t4,t7]
-   ·linarith only[bad,hh1,t10,t13,t2,t24,t25,t30,t31,t4,t7,t8,t9]
-   ·linarith only[bad,hh1,t10,t13,t2,t24,t25,t30,t31,t4,t7,t9]
-  ·linarith only[bad,hh1,t0,t10,t14,t16,t24,t25,t31,t4,t7,t9]
-private theorem siterow9_72378case3 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase370 i v k r e w g a c x D h)
- (height:h=32) : 0≤auxRaterow9_72378.value i v k r e g c x D:=by
- obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
- obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27⟩:=cur
- have t28:0≤h-32 ∧ 0≤32-h:=by omega
- have hg:0<g:=by omega
- suffices answer:0≤752*k+4991*r-5743*e-3384*g+5239*i-7000*v+2256*D+1692*c+376*x by
-  simp only[EdgeRate70.value,auxRaterow9_72378,if_pos hg]
-  linarith only[answer]
- by_contra! hn
- have bad:0≤-1-(752*k+4991*r-5743*e-3384*g+5239*i-7000*v+2256*D+1692*c+376*x):=by clear * - hn;omega
- rcases t18 with t18|t18|t18|t18
- ·linarith only[bad,t0,t10,t11,t16,t18,t24,t25,t26,t28,t4,t7,t8]
- ·linarith only[bad,t0,t10,t13,t18,t24,t25,t26,t28,t4,t7,t8,t9]
- ·rcases t27 with t27|t27
-  ·rcases lt_or_ge r (90) with hh2|hh2
-   ·linarith only[bad,hh2,t10,t11,t13,t18,t24,t27,t28,t4,t7,t8,t9]
-   ·linarith only[bad,hh2,t0,t10,t11,t16,t18,t24,t27,t28,t4,t7,t8]
-  ·linarith only[bad,t0,t10,t11,t13,t18,t2,t24,t27,t28,t4,t7,t9]
- ·linarith only[bad,t0,t10,t11,t16,t18,t24,t25,t26,t28,t4,t8,t9]
-theorem auxRaterow9_72378_good70 (height:h=32) : auxRaterow9_72378.Good h:=by
- refine ⟨by decide,by decide,by decide,by decide,?_⟩
- intro i v k r e w g a c x D facts
- rcases facts with ⟨base,cur|cur|cur|cur⟩
- ·exact siterow9_72378case0 base cur height
- ·exact siterow9_72378case1 base cur height
- ·exact siterow9_72378case2 base cur height
- ·exact siterow9_72378case3 base cur height
-end ProximityPrize.SubmissionBinaryLower.T60
+set_option Elab.async false
+set_option maxRecDepth 16000
+set_option maxHeartbeats 7000000
+namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.JointLow73
+open B6444Field Polynomial
+variable {F:Type} [Field F] [CharP F 2] (η:BF64 →+* F) (x y:F)
+
+structure Row where
+ a:Table
+ b:Table
+ c:Table
+def cond (d e f:F) (p:Row):Prop:=
+ atPoint η x y p.a*d+atPoint η x y p.b*e+atPoint η x y p.c*f=0
+def minor (p q r:Row):Table:=
+ join (times p.a (join (times q.b r.c) (times q.c r.b)))
+  (join (times p.b (join (times q.c r.a) (times q.a r.c)))
+   (times p.c (join (times q.a r.b) (times q.b r.a))))
+private theorem vanish (a b c d e f g h i u v w:F)
+ (p:a*u+b*v+c*w=0) (q:d*u+e*v+f*w=0) (r:g*u+h*v+i*w=0)
+ (nz:¬(u=0 ∧ v=0 ∧ w=0)):
+ a*(e*i+f*h)+(b*(f*g+d*i)+c*(d*h+e*g))=0:=by
+ suffices a*(e*i-f*h)+(b*(f*g-d*i)+c*(d*h-e*g))=0 by
+  simpa only[sub_eq_add_neg,CharTwo.neg_eq] using this
+ by_contra bad
+ apply nz
+ refine ⟨(mul_eq_zero.mp ?_).resolve_left bad,(mul_eq_zero.mp ?_).resolve_left bad,
+  (mul_eq_zero.mp ?_).resolve_left bad⟩
+ ·linear_combination (e*i-f*h)*p+(c*h-b*i)*q+(b*f-c*e)*r
+ ·linear_combination (f*g-d*i)*p+(a*i-c*g)*q+(c*d-a*f)*r
+ ·linear_combination (d*h-e*g)*p+(b*g-a*h)*q+(a*e-b*d)*r
+theorem needed {u v w:F} (bad:¬(u=0 ∧ v=0 ∧ w=0))
+ {p q r:Row} (hp:cond η x y u v w p) (hq:cond η x y u v w q) (hr:cond η x y u v w r) :
+ atPoint η x y (minor p q r)=0:=by
+ simp only[minor,join_eq,times_eq]
+ exact vanish _ _ _ _ _ _ _ _ _ _ _ _ hp hq hr bad
+def row0:Row:=⟨[(0,0,elt 4276081777483313158),(1,0,elt 1074522060908590840)],
+ [(0,0,elt 11631685921788281887),(1,0,elt 387041488522666014)],
+ [(0,0,elt 6749146947720827536),(1,0,elt 5045339243370053203)]⟩
+def row1:Row:=⟨[(0,0,elt 13765756526496780116),(0,1,elt 1074522060908590840),(2,0,elt 9171667138452022502)],
+ [(0,0,elt 6141881015745780695),(0,1,elt 387041488522666014),(2,0,elt 8337153309588274670)],
+ [(0,0,elt 8237651819292886876),(0,1,elt 5045339243370053203),(2,0,elt 8339226412449236583)]⟩
+def row2:Row:=⟨[(0,0,elt 278913601479106957),(0,2,elt 9171667138452022502),(4,0,elt 7881991909562764362)],
+ [(0,0,elt 10703953886579992834),(0,2,elt 8337153309588274670),(4,0,elt 622622259724323154)],
+ [(0,0,elt 13711180820464102358),(0,2,elt 8339226412449236583),(4,0,elt 12458551827283060433)]⟩
+def row3:Row:=⟨[(0,0,elt 2767132655175459316),(0,4,elt 7881991909562764362),(8,0,elt 17853402738240792278)],
+ [(0,0,elt 335114514466586329),(0,4,elt 622622259724323154),(8,0,elt 7174997710184244808)],
+ [(0,0,elt 2275674601716742599),(0,4,elt 12458551827283060433),(8,0,elt 2434451355739278868)]⟩
+def row4:Row:=⟨[(0,8,elt 17853402738240792278),(16,0,elt 12691879768217242245)],
+ [(0,0,1),(0,8,elt 7174997710184244808),(16,0,elt 15050033436942468185)],
+ [(0,0,elt 4824954489184847634),(0,8,elt 2434451355739278868),(16,0,elt 2548378003630840658)]⟩
+def row5:Row:=⟨[(0,16,elt 12691879768217242245)],
+ [(0,16,elt 15050033436942468185)],
+ [(0,0,1),(0,16,elt 2548378003630840658)]⟩
+private theorem okm012:minor row0 row1 row2=m012:=by decide +kernel
+private theorem okm013:minor row0 row1 row3=m013:=by decide +kernel
+private theorem okm023:minor row0 row2 row3=m023:=by decide +kernel
+private theorem okm235r:minor row2 row3 row5=(twice m235r):=by decide +kernel
+private theorem okm245r:minor row2 row4 row5=(twice m245r):=by decide +kernel
+private theorem okm345rr:minor row3 row4 row5=(twice (twice m345rr)):=by decide +kernel
+theorem onlyZero (u v w:F)
+ (h0:cond η x y u v w row0)
+ (h1:cond η x y u v w row1)
+ (h2:cond η x y u v w row2)
+ (h3:cond η x y u v w row3)
+ (h4:cond η x y u v w row4)
+ (h5:cond η x y u v w row5)
+ : u=0 ∧ v=0 ∧ w=0:=by
+ by_contra nz
+ apply exclude73 η x y
+ ·have t:=needed η x y nz h0 h1 h2
+  rw[okm012] at t
+  exact t
+ ·have t:=needed η x y nz h0 h1 h3
+  rw[okm013] at t
+  exact t
+ ·have t:=needed η x y nz h0 h2 h3
+  rw[okm023] at t
+  exact t
+ ·have t:=needed η x y nz h2 h3 h5
+  rw[okm235r,twice_eq,pow_eq_zero_iff (by decide)] at t
+  exact t
+ ·have t:=needed η x y nz h2 h4 h5
+  rw[okm245r,twice_eq,pow_eq_zero_iff (by decide)] at t
+  exact t
+ ·have t:=needed η x y nz h3 h4 h5
+  rw[okm345rr,twice_eq,pow_eq_zero_iff (by decide),twice_eq,pow_eq_zero_iff (by decide)] at t
+  exact t
+end ProximityPrize.SubmissionBinaryLower.B6444Jet.JointLow73

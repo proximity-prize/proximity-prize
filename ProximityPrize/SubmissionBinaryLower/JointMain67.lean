@@ -1,9 +1,8 @@
 import ProximityPrize.SubmissionBinaryLower.Squeeze67
 import ProximityPrize.SubmissionBinaryLower.Unit67
 import ProximityPrize.SubmissionBinaryLower.JQuart65
-
 set_option linter.all false
-
+set_option Elab.async false
 section UnitMap67
 section EarlierProof
 set_option maxHeartbeats 1600000
@@ -881,19 +880,6 @@ theorem joint16Pair68 (A:NativeAlphaData s p q R T)
  unfold M c at pay
  omega
 
-theorem joint16_67 (A:NativeAlphaData s p q R T)
-  (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
-  (J e:K[X]) (jn:J≠0) (en:e≠0)
-  (gd:A.secondG B=J^(2^4)) (ed:B.den=e^(2^4))
-  (num:2^4*J.natDegree=524288+B.den.natDegree)
-  (sites:Finset L):
-  let U:=alphaY (C A.eta) B.num B.den
-  31000≤(U.natDegree:ℤ) ∨
-    320*Mass (A.secondG B) U sites≤2097152+133*(U.natDegree:ℤ):=by
- intro U
- rcases joint16Pair68 A B J e jn en gd ed num sites with high|⟨low,_⟩
- ·exact .inl high
- exact .inr low
 end ProximityPrize.SubmissionBinaryLower.B6444Jet
 end
 end UnitJointMain67

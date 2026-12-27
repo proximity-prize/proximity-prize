@@ -1,8 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.AlphaFrame68
 import Mathlib.Tactic.IntervalCases
-
 set_option linter.all false
-
+set_option Elab.async false
 section
 section
 set_option maxHeartbeats 6000000
@@ -25,36 +24,42 @@ theorem heavy46RB (ha:0≤a) (fee:a≤4*d+3*y+i) (hi:0 ≤ i∧i≤e∧e≤1)
   (left:4*d+y-2*r+2*a-3*(a%2)+2*i-b+3*D+5*u<3*s)
   (right:4*d+y-2*r+2*a-3*(a%2)+2*i-b+3*D+5*u<3*(4-s)) :
   False:=by
- have top:4*d+y-2*r+2*a-3*(a%2)+i+3*D+5*u<6:=by
-  clear * - left right bs; omega
- have blo : -i≤d:=by clear * - ha fee hy hi; omega
- have apr:a%2≤ a:=by clear * - ha; omega
- have snd:y=0 → (i=0∨(s=0∧0< r)):=by
-  intro yy
-  by_cases h:e=1
-  ·exact Or.inr (node h yy)
-  ·left; clear * - h hi; omega
- have ss:s=0∨s=1∨s=2∨s=3:=by clear * - se; omega
- clear node
- rcases cut with h|h
- ·have cap:d≤2∧a≤12∧u≤3∧D≤5 ∧ -8≤ r∧r≤12:=by
-   clear * - ha fee hi hy bs du h top blo apr
-   by_cases it:i=0<;>by_cases yt:y=0<;>by_cases aa:a=0<;>omega
-  have de:d= -1∨d=0∨d=1∨d=2:=by clear * - cap blo hi; omega
-  clear pm
-  rcases ss with ns|ns|ns|ns<;>by_cases yi:y=0<;>by_cases ii:i=0 <;>
-   rcases de with de|de|de|de<;>grind (liaSteps:=980) -ring
- ·have cap:d≤10∧a≤8∧u≤4∧D≤6 ∧ -9≤ r∧r≤14:=by
-   clear * - ha fee hi hy bs du h top blo apr
-   by_cases it:i=0<;>by_cases yt:y=0<;>by_cases aa:a=0<;>omega
-  have exc:e=0 → a=1 → r=2 → False:=by
-   intro ee aa rr
-   have q:=pm (by clear * - ee aa rr hi se; omega)
-   clear * - q ee aa rr hi; omega
-  have de:d= -1∨d=0∨d=1∨d=2∨3≤ d:=by clear * - blo hi; omega
-  clear pm
-  rcases ss with ns|ns|ns|ns<;>by_cases yi:y=0<;>by_cases ii:i=0 <;>
-   first | grind (liaSteps:=2400) -ring | rcases de with de|de|de|de|de<;>grind (liaSteps:=4200) -ring
+ have ct : (r-a+y+i)%2=0 := by clear * - flat; omega
+ let k:ℤ := (a-y-i-r)/2
+ have sr : r=a-y-i-2*k := by unfold k; clear * - ct; omega
+ have sd : (d-s-u-k)%4=0 := by clear * - flat sr; omega
+ have sc : (a+y-i+2*k-D)%4=0 := by clear * - even sr; omega
+ have sl : 4*d+3*y+4*i-b-3*(a%2)+3*D+5*u+4*k<3*s := by clear * - left sr; omega
+ have su : 4*d+3*y+4*i-b-3*(a%2)+3*D+5*u+4*k<3*(4-s) := by clear * - right sr; omega
+ clear left right even flat node
+ by_cases hk:0≤k
+ ·rcases (show s+u+k≤d ∨ d≤s+u+k-4 by clear * - sd; omega) with h|h
+  ·have e0:y=0 ∧ i=0 ∧ D=0 ∧ k=0 ∧ a%2=1:=by
+    clear * - h sl bs du hi hy se hk; omega
+   clear * - e0 sc; omega
+  ·have en:d<0:=by
+    by_contra! de
+    have wd:d=0∧y=0∧i=0∧a%2=1:=by clear * - de su h hk bs du hi hy; omega
+    clear * - wd ha fee; omega
+   have eq:y=1 ∧ i=1 ∧ d= -1 ∧ a=0:=by clear * - en ha fee hi hy; omega
+   have bc:b=1 ∧ D=0:=by clear * - su h eq hk bs du; omega
+   have hD:=boost bc.1 eq.2.2.2
+   exact (ne_of_gt hD) bc.2
+ have cheap:3*r≤4*d+2-2*e:=by clear * - sr hk cut; omega
+ have ap:a%2≤a:=by clear * - ha; omega
+ have small:3*(a-a%2)+i-b+2*e+3*D+5*u-2*k-2<3*s ∧
+   3*(a-a%2)+i-b+2*e+3*D+5*u-2*k-2<3*(4-s):=by
+  clear * - sr cheap sl su; omega
+ have bd:1≤s∧a≤1∧D≤1∧u≤1∧-3≤k:=by clear * - small ap hi bs hk du; omega
+ have pt:=pm (by clear * - sr bd hk hy hi; omega)
+ have ey:e=y:=by clear * - pt sr hi hy; omega
+ have aa:a%2=a:=by clear * - bd ha; omega
+ rw[aa] at sl su
+ have dk : 3*a-y-3*i-6*k-2≤4*d:=by clear * - sr ey cheap;omega
+ have z:0≤d:=by clear * - dk ha hk hy hi; omega
+ have step:d=s+u+k ∨ s+u+k+4≤d:=by clear * - sd bd z se hk; omega
+ clear * - step dk ha hk hy hi ey bd se du sc sl su bs
+ by_cases cy:y=0<;>by_cases ci:i=0<;>by_cases ca:a=0<;>omega
 end
 theorem row46RB (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
   (bs:0≤b∧b ≤ i) (at_node:e=1 → y=(if 0<g then 1 else 0))

@@ -1,7 +1,49 @@
 import ProximityPrize.SubmissionBinaryLower.AffineZero68
-
 set_option linter.all false
+set_option Elab.async false
+section ProofsAlignPay73
+set_option linter.all false
+set_option Elab.async false
+namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39.Frame53
+set_option autoImplicit false
+set_option maxHeartbeats 900000
+variable {k r e w a H c b v i p T u z L xT:ℤ}
 
+/-- Use the stronger price to select a witness when a > 1. Otherwise each cell
+of the original decomposition can retain the common alternative a ≤ 1. -/
+theorem alignedZero73 (h:Frame53 k r e w a H 0 c b v i p T u z L xT)
+ (ht:T≤0) (hk:a-2*w+1≤k):
+ (0≤2*p-5*(8*k-4*w+a+e)-15*(1-e)+42*i+31+15*a+20*(3*(1-e)+v-2*i) ∧ (a≤1 ∨ 0≤2*p-5*(8*k-4*w+a+e)-15*(1-e)+42*i+21+15*a+20*(3*(1-e)+v-2*i))) ∨
+ ((0≤2*p-5*(8*k-4*w+a+e)-15*(1-e)+42*i+31+15*a+20*(a+3*(1-e)+e-4*w) ∧
+  0≤2*p-5*(8*k-4*w+a+e)-15*(1-e)+42*i+31+15*a+20*(2*(1-e)+r+1-2*w)) ∧ (a≤1 ∨ (0≤2*p-5*(8*k-4*w+a+e)-15*(1-e)+42*i+21+15*a+20*(a+3*(1-e)+e-4*w) ∧
+  0≤2*p-5*(8*k-4*w+a+e)-15*(1-e)+42*i+21+15*a+20*(2*(1-e)+r+1-2*w)))) ∨
+ (0≤2*p-5*(8*k-4*w+a+e)-15*(1-e)+42*i+31+15*a+20*(3*r-2*a+2*(1-e)-e+1) ∧ (a≤1 ∨ 0≤2*p-5*(8*k-4*w+a+e)-15*(1-e)+42*i+21+15*a+20*(3*r-2*a+2*(1-e)-e+1))) ∨
+ (0≤6*(2*p-5*(8*k-4*w+a+e)-15*(1-e)+42*i+31+15*a)+20*(-a-12*w+8*r+10*(1-e)-3*e+i+8) ∧ (a≤1 ∨ 0≤6*(2*p-5*(8*k-4*w+a+e)-15*(1-e)+42*i+21+15*a)+20*(-a-12*w+8*r+10*(1-e)-3*e+i+8))) ∨
+ (0≤12*(2*p-5*(8*k-4*w+a+e)-15*(1-e)+42*i+31+15*a)+20*(-4*a-20*w+16*r+19*(1-e)-7*e+16) ∧ (a≤1 ∨ 0≤12*(2*p-5*(8*k-4*w+a+e)-15*(1-e)+42*i+21+15*a)+20*(-4*a-20*w+16*r+19*(1-e)-7*e+16))):=by
+ by_cases ab:a≤1
+ ·rcases h.zero67 with h0|h0|h0|h0|h0|h0|h0
+  ·omega
+  ·omega
+  ·exact .inl ⟨h0,.inl ab⟩
+  ·exact .inr (.inl ⟨h0,.inl ab⟩)
+  ·exact .inr (.inr (.inl ⟨h0,.inl ab⟩))
+  ·exact .inr (.inr (.inr (.inl ⟨h0,.inl ab⟩)))
+  ·exact .inr (.inr (.inr (.inr (⟨h0,.inl ab⟩))))
+ rcases h.zero67plus with h0|h0|h0|h0|h0|h0|h0|h0
+ ·omega
+ ·omega
+ ·contradiction
+ ·exact .inl ⟨by omega,.inr h0⟩
+ ·exact .inr (.inl ⟨by omega,.inr h0⟩)
+ ·exact .inr (.inr (.inl ⟨by omega,.inr h0⟩))
+ ·exact .inr (.inr (.inr (.inl ⟨by omega,.inr h0⟩)))
+ ·exact .inr (.inr (.inr (.inr (⟨by omega,.inr h0⟩))))
+end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39.Frame53
+end ProofsAlignPay73
+
+section ProofsStableP3263
+set_option linter.all false
+set_option Elab.async false
 section UnitStationaryF128Bound65
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 set_option autoImplicit false
@@ -47,7 +89,7 @@ theorem stF128highx65 {P:ℤ} (hp0:128≤P):Rules53 .f P ⟨31351801,15676026,-2
   have hmin:128≤H:=by unfold Level53 at lev;split at lev<;>omega
   obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have rv:2*v≤r:=by have :=h.q.hv;have :=h.q.hr;by_cases t:v=1<;>[have :=hv t;skip]<;>omega
+  have rv:2*v≤r:=h.twoV73 hv
   obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
   rcases h.step hg with g0x0|g0x0
   ·specialize eqn g0x0
@@ -218,7 +260,7 @@ theorem stF128range0x64 {P:ℤ} (hp0:128≤P):Rules53 .f P ⟨32703153,1351701,-
   have hmin:128≤H:=by unfold Level53 at lev;split at lev<;>omega
   obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have rv:2*v≤r:=by have :=h.q.hv;have :=h.q.hr;by_cases t:v=1<;>[have :=hv t;skip]<;>omega
+  have rv:2*v≤r:=h.twoV73 hv
   obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
   rcases h.step hg with g0x0|g0x0
   ·specialize eqn g0x0
@@ -417,7 +459,7 @@ theorem stP32rangex65:Rules53 .p 32 ⟨35266273,2633261,-30632811,7771427,754557
   subst H
   obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have rv:2*v≤r:=by have :=h.q.hv;have :=h.q.hr;by_cases t:v=1<;>[have :=hv t;skip]<;>omega
+  have rv:2*v≤r:=h.twoV73 hv
   obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
   rcases h.step hg with g0x0|g0x0
   ·specialize eqn g0x0
@@ -474,7 +516,7 @@ theorem stP32rangex65:Rules53 .p 32 ⟨35266273,2633261,-30632811,7771427,754557
      ·rcases h.highCash64 high with ⟨d2x0,d2x1⟩|d2x0|⟨d2x0,d2x1,d2x2,d2x3⟩|⟨d2x0,d2x1,d2x2,d2x3⟩
       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hL,h.q.he.2,h.q.hv.2,h.bi,h.so,h.cz,av,high.eq,g0x0,wax0,wax1,wax2,d0x0,d1x0,d2x0]
       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hL,h.q.he.2,h.bi,h.so,h.cz,un,ut,high.eq,g0x0,wax0,wax1,wax2,d0x0,d1x0,d2x0]
-      ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (0) with d3x0|d3x0
+      ·rcases splitGap53 (remAeps73 a) (by decide) (0) with d3x0|d3x0
        ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[ay,d2x1,d3x0]
        ·rcases step53 k (20) with d4x0|d4x0
         ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hL,h.q.he.2,h.q.hv.1,h.q.hv.2,h.so,h.cz,h.pay.pole.1,ut,ya,hg,high.eq,wax0,wax1,wax2,d3x0,d4x0]
@@ -629,7 +671,7 @@ theorem stableP32_0_63:Rules53 .p 32 ⟨100000360,350,-93793538,40168130,3741193
   subst H
   obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have rv:2*v≤r:=by have :=h.q.hv;have :=h.q.hr;by_cases t:v=1<;>[have :=hv t;skip]<;>omega
+  have rv:2*v≤r:=h.twoV73 hv
   obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
   rcases h.step hg with g0x0|g0x0
   ·specialize eqn g0x0
@@ -682,7 +724,7 @@ theorem stableP32_0_63:Rules53 .p 32 ⟨100000360,350,-93793538,40168130,3741193
     ·rcases splitGap53 h.q.hp (by decide) (10) with d1x0|d1x0
      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.q.ha,h.b0,h.so,hg,high.eq,wax0,d1x0]
      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hv.1,h.q.ha,h.b0,h.so,hg,ie,high.eq,wax0,d0x0,d1x0]
-    ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (0) with d1x0|d1x0
+    ·rcases splitGap53 (remAeps73 a) (by decide) (0) with d1x0|d1x0
      ·rcases h.vCases with d2x0|⟨d2x0,d2x1,d2x2,d2x3,d2x4,d2x5⟩
       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hL,h.q.he.2,h.bi,h.so,un,ut,ay,high.eq,g0x0,wax0,wax1,wax2,d0x0,d1x0,d2x0]
       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hL,h.q.he.2,h.q.hv.2,h.bi,h.so,h.pay.pole.1,hg,high.eq,wax0,wax1,wax2,d2x0,d2x1,d2x5]
@@ -778,7 +820,7 @@ theorem stableP32_1_63:Rules53 .p 32 ⟨313513874,156757107,-245700146,59354617,
   subst H
   obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have rv:2*v≤r:=by have :=h.q.hv;have :=h.q.hr;by_cases t:v=1<;>[have :=hv t;skip]<;>omega
+  have rv:2*v≤r:=h.twoV73 hv
   obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
   rcases h.step hg with g0x0|g0x0
   ·specialize eqn g0x0
@@ -862,3 +904,4 @@ theorem stableP32_1_63:Rules53 .p 32 ⟨313513874,156757107,-245700146,59354617,
    linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hL,h.q.hX,h.q.he.2,h.q.hi,h.bi,h.so,un,ut,uv,la,high.eq,high.w2,g0x0,g0x1,y]
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 end UnitStableP3263
+end ProofsStableP3263

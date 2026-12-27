@@ -4,9 +4,8 @@ import Mathlib.RingTheory.Localization.FractionRing
 import Mathlib.Basic.Real.Basic
 import ProximityPrize.SubmissionBinaryLower.TipBranch60
 import Mathlib.Tactic.ComputeDegree
-
 set_option linter.all false
-
+set_option Elab.async false
 section UnitFourthFactors49
 noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
@@ -160,9 +159,7 @@ theorem measure_exists (L:Type) [Field L] [CharP L 2]:Nonempty (Measure L):=by
   by_cases he:u+z=0
   ·exact Or.inl he
   right
-  rcases v.map_add' u z with hw|hw
-  ·exact le_trans hu (Represents.compare hg h (ho _ he) (ho _ hu0) hw)
-  ·exact le_trans hz (Represents.compare hg h (ho _ he) (ho _ hz0) hw)
+  rcases v.map_add' u z with hw|hw;exact le_trans hu (Represents.compare hg h (ho _ he) (ho _ hu0) hw);exact le_trans hz (Represents.compare hg h (ho _ he) (ho _ hz0) hw)
  ·intro p hp
   apply uniq
   ·intro he

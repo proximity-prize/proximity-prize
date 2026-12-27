@@ -1,19 +1,19 @@
 import ProximityPrize.SubmissionBinaryLower.CompanionSecond69
 import ProximityPrize.SubmissionBinaryLower.CompanionCharge67
 import ProximityPrize.SubmissionBinaryLower.CompanionRoot67
-import ProximityPrize.SubmissionBinaryLower.CompanionHaX69
+
 import ProximityPrize.SubmissionBinaryLower.CompanionEa69
-import ProximityPrize.SubmissionBinaryLower.CompanionEb69
+
 import ProximityPrize.SubmissionBinaryLower.CompanionPaFlat69
-import ProximityPrize.SubmissionBinaryLower.CompanionPaMix69
-import ProximityPrize.SubmissionBinaryLower.CompanionPb69
 import ProximityPrize.SubmissionBinaryLower.CompanionQaRoot69
-import ProximityPrize.SubmissionBinaryLower.CompanionNrRoot69
+
+
+
 import ProximityPrize.SubmissionBinaryLower.CompanionNrFourthRoot69
 import ProximityPrize.SubmissionBinaryLower.CompanionNqEighthRootSecond69
 import ProximityPrize.SubmissionBinaryLower.CompanionNqEighthRootEven69
-set_option Elab.async false
 set_option linter.all false
+set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60
 open scoped Classical BigOperators
 open Companion32

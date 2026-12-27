@@ -3,6 +3,7 @@ import ProximityPrize.SubmissionBinaryLower.RatioBill69
 import ProximityPrize.SubmissionBinaryLower.Bare69
 import ProximityPrize.SubmissionBinaryLower.Price60
 set_option linter.all false
+set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open AlphaTerminalLog6430 B6430Wall1R BetaKernel.Table
 set_option maxHeartbeats 3600000

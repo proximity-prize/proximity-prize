@@ -1,6 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.BetaLocal9aStep63
-
 set_option linter.all false
+set_option Elab.async false
 section UnitBetaRaw60
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407ExteriorNative
@@ -692,10 +692,6 @@ def CheckTape68 (p:Mix) (r:Rate) (h:ℤ) (l j:ℕ):Prop:=
  r.den*(a%2)+r.pen k a≤
  p.eval (8*a+20*ρ-8*τ) H a y τ (excess65 h τ) φ+r.node k+(r.i*i+r.m*m)
 
-def TotalTape68 (h:ℤ) (l j:ℕ) (W n0 n1 v den E i m:ℤ):Prop:=
- ∃ A R H Y₀ S U C B:ℤ,Bounds W A R H Y₀ S U C B ∧
-  ∀ (p:Mix) (r:Rate),CheckTape68 p r h l j→
-    r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m
 
 end ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
 end UnitBetaEarlyRule68
@@ -708,7 +704,7 @@ set_option maxHeartbeats 12500000
 private theorem rowFour68_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 0 l a H ρ τ y t φ i m) (dv:(4:ℤ)∣τ)
  (lev:3 ≤ l∧l ≤ 4) :
- 0  ≤  294370*((8*a+20*ρ-8*τ))+1785736*(H)-140696*(a)-13449*(y)-1641698*(τ)+2052123*((excess65 4 τ))+26885*(i)+81486*(m)-977347*((a%2))+6436220:=by
+ 0  ≤  293363*((8*a+20*ρ-8*τ))+1781030*(H)-127934*(a)-16585*(y)-1653038*(τ)+2066311*((excess65 4 τ))+31942*(i)+98022*(m)-972057*((a%2))+6401377:=by
  have ha:=s.ha
  have mn:=s.mn
  have hn:=s.nn
@@ -747,134 +743,15 @@ private theorem rowFour68_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  have f26 : 0 ≤ t-2*(t/2) ∧ 0 ≤ -(t-2*(t/2)) := by clear * - sz;omega
  have f27 : 0 ≤ (a+y+ρ-2*τ)+t-4*((a+y+ρ-2*τ+t)/4) ∧ 0 ≤ -((a+y+ρ-2*τ)+t-4*((a+y+ρ-2*τ+t)/4)) := by clear * - hrz;omega
  by_contra! bad64
- have bad : 0 ≤ -1-(294370*((8*a+20*ρ-8*τ))+1785736*(H)-140696*(a)-13449*(y)-1641698*(τ)+2052123*((excess65 4 τ))+26885*(i)+81486*(m)-977347*((a%2))+6436220) := by clear * - bad64;omega
+ have bad : 0 ≤ -1-(293363*((8*a+20*ρ-8*τ))+1781030*(H)-127934*(a)-16585*(y)-1653038*(τ)+2066311*((excess65 4 τ))+31942*(i)+98022*(m)-972057*((a%2))+6401377) := by clear * - bad64;omega
  rcases f21 with f21|f21
- ·rcases f19 with f19|f19
-  ·linarith only[f19,f21]
-  ·rcases lt_or_ge (τ/2) (1) with hh2|hh2
-   ·linarith only[f11,f21,hh2]
-   ·rcases lt_or_ge (τ/4) (1) with hh3|hh3
-    ·linarith only[f11,f24,hh2,hh3]
-    ·rcases lt_or_ge t (2) with hh4|hh4
-     ·rcases f20 with f20|f20|f20|f20
-      ·linarith only[f20,f24,hh3]
-      ·rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (-1) with hh6|hh6
-       ·rcases lt_or_ge ρ (2) with hh7|hh7
-        ·linarith only[f0,f1,f14,f19,f20,f27,f6,hh6,hh7]
-        ·rcases lt_or_ge (τ/4) (2) with hh9|hh9
-         ·linarith only[f1,f13,f19,f24,f27,f6,f7,hh6,hh7,hh9]
-         ·rcases f17 with f17|f17|f17
-          ·linarith only[f17,f24,hh9]
-          ·rcases lt_or_ge (τ/2) (5) with hh11|hh11
-           ·linarith only[f11,f17,hh11]
-           ·rcases lt_or_ge (τ/4) (3) with hh12|hh12
-            ·linarith only[f11,f24,hh11,hh12]
-            ·rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (-4) with hh13|hh13
-             ·rcases lt_or_ge ρ (5) with hh14|hh14
-              ·linarith only[f0,f1,f14,f19,f20,f27,f6,hh13,hh14]
-              ·rcases lt_or_ge (τ/4) (4) with hh15|hh15
-               ·linarith only[bad,f0,f10,f13,f16,f18,f24,f5,f7,f9,hh14,hh15]
-               ·rcases lt_or_ge ρ (6) with hh16|hh16
-                ·linarith only[bad,f0,f10,f14,f16,f20,f24,f4,f6,f9,hh15,hh16,hh4]
-                ·rcases lt_or_ge τ (17) with hh17|hh17
-                 ·linarith only[bad,f0,f10,f13,f16,f18,f5,f7,f9,hh16,hh17]
-                 ·rcases lt_or_ge (ρ) (7) with ht0|ht0
-                  ·rcases lt_or_ge (τ/2) (9) with ht0|ht0
-                   ·linarith only[f11,hh17,ht0]
-                   ·linarith only[bad,f10,f11,f13,f16,f18,f20,f5,f7,f9,ht0]
-                  ·linarith only[bad,f10,f13,f16,f18,f20,f5,f7,f9,ht0]
-             ·linarith only[bad,f0,f1,f10,f13,f16,f18,f24,f27,f4,f6,f9,hh12,hh13,hh4]
-          ·linarith only[bad,f10,f13,f14,f17,f18,f20,f24,f5,f9,hh9]
-       ·rcases lt_or_ge (t/2) (1) with hh7|hh7
-        ·linarith only[bad,f0,f1,f10,f13,f15,f18,f24,f26,f27,f5,f6,f9,hh3,hh6,hh7]
-        ·linarith only[f26,hh4,hh7]
-      ·linarith only[bad,f10,f13,f15,f18,f20,f24,f4,f5,f9,hh3]
-      ·linarith only[bad,f10,f13,f15,f18,f20,f24,f4,f5,f9,hh3]
-     ·rcases f20 with f20|f20|f20|f20
-      ·linarith only[f20,f24,hh3]
-      ·rcases lt_or_ge (ρ/2) (0) with hh6|hh6
-       ·linarith only[bad,f0,f10,f12,f14,f15,f18,f20,f24,f4,f9,hh3,hh6]
-       ·rcases lt_or_ge ((a+y+ρ-2*τ)/2) (-2) with hh7|hh7
-        ·rcases lt_or_ge ρ (1) with hh8|hh8
-         ·linarith only[bad,f0,f1,f10,f14,f16,f19,f20,f25,f4,f9,hh7,hh8]
-         ·rcases lt_or_ge (τ/4) (2) with hh9|hh9
-          ·linarith only[bad,f0,f1,f10,f16,f18,f24,f25,f5,f6,f9,hh4,hh7,hh8,hh9]
-          ·rcases f17 with f17|f17|f17
-           ·linarith only[f17,f24,hh9]
-           ·rcases lt_or_ge (τ/4) (3) with hh11|hh11
-            ·linarith only[f17,f24,hh11]
-            ·linarith only[bad,f10,f14,f16,f18,f20,f24,f4,f6,f9,hh11,hh4]
-           ·linarith only[bad,f10,f17,f18,f20,f24,f4,f5,f6,f9,hh4,hh9]
-        ·rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (0) with hh8|hh8
-         ·linarith only[f25,f27,hh4,hh7,hh8]
-         ·rcases lt_or_ge (t/2) (2) with hh10|hh10
-          ·linarith only[bad,f0,f1,f10,f13,f15,f18,f24,f26,f27,f4,f6,f9,hh10,hh3,hh8]
-          ·linarith only[bad,f0,f1,f10,f12,f16,f18,f20,f26,f27,f4,f6,f9,hh10,hh6,hh8]
-      ·linarith only[bad,f10,f13,f15,f18,f20,f24,f4,f6,f9,hh3,hh4]
-      ·linarith only[bad,f10,f13,f15,f18,f20,f24,f4,f6,f9,hh3,hh4]
- ·rcases f19 with f19|f19
-  ·linarith only[bad,f10,f13,f15,f19,f21,f4,f5,f9]
-  ·rcases lt_or_ge (τ/2) (1) with hh2|hh2
-   ·linarith only[f11,f19,hh2]
-   ·rcases lt_or_ge (τ/4) (1) with hh3|hh3
-    ·linarith only[f11,f24,hh2,hh3]
-    ·rcases f20 with f20|f20|f20|f20
-     ·linarith only[f20,f24,hh3]
-     ·rcases lt_or_ge (ρ/2) (1) with hh5|hh5
-      ·rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (-1) with hh6|hh6
-       ·linarith only[f0,f1,f12,f14,f19,f20,f27,f6,hh5,hh6]
-       ·rcases lt_or_ge (t/2) (1) with hh7|hh7
-        ·linarith only[f1,f12,f13,f24,f26,f27,f6,hh3,hh5,hh6,hh7]
-        ·rcases lt_or_ge (ρ/2) (0) with hh8|hh8
-         ·linarith only[bad,f0,f10,f12,f15,f18,f20,f21,f24,f4,f9,hh3,hh8]
-         ·rcases lt_or_ge (a+y+ρ-2*τ) (-4) with hh9|hh9
-          ·rcases lt_or_ge (excess65 4 τ) (3) with hh10|hh10
-           ·rcases lt_or_ge ((a+y+ρ-2*τ)/2) (-2) with hh11|hh11
-            ·rcases lt_or_ge (τ/4) (2) with hh12|hh12
-             ·linarith only[bad,f0,f1,f10,f14,f16,f19,f24,f25,f26,f5,f6,f9,hh11,hh12,hh7]
-             ·linarith only[f16,f24,hh10,hh12]
-            ·linarith only[f25,hh11,hh9]
-           ·linarith only[bad,f0,f1,f10,f12,f13,f18,f20,f27,f4,f6,f9,hh10,hh5,hh6]
-          ·rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (0) with hh10|hh10
-           ·linarith only[f26,f27,hh10,hh7,hh9]
-           ·rcases lt_or_ge (t/2) (2) with hh11|hh11
-            ·linarith only[bad,f0,f1,f10,f13,f15,f18,f24,f26,f27,f4,f6,f9,hh10,hh11,hh3]
-            ·linarith only[bad,f0,f1,f10,f12,f16,f18,f20,f26,f4,f6,f9,hh11,hh8,hh9]
-      ·rcases lt_or_ge (τ/4) (2) with hh6|hh6
-       ·linarith only[bad,f0,f10,f12,f13,f16,f18,f24,f5,f7,f9,hh5,hh6]
-       ·rcases f17 with f17|f17|f17
-        ·linarith only[f17,f24,hh6]
-        ·rcases lt_or_ge (τ/2) (5) with hh8|hh8
-         ·linarith only[f11,f17,hh8]
-         ·rcases lt_or_ge (τ/4) (3) with hh9|hh9
-          ·linarith only[f11,f24,hh8,hh9]
-          ·rcases lt_or_ge ((a+y+ρ-2*τ)/2) (-9) with hh10|hh10
-           ·rcases lt_or_ge τ (13) with hh11|hh11
-            ·linarith only[f0,f1,f14,f19,f25,f7,hh10,hh11]
-            ·rcases lt_or_ge (τ/2) (7) with hh12|hh12
-             ·linarith only[f11,hh11,hh12]
-             ·rcases lt_or_ge (τ/4) (4) with hh13|hh13
-              ·linarith only[f11,f24,hh12,hh13]
-              ·rcases lt_or_ge ρ (6) with hh14|hh14
-               ·linarith only[bad,f0,f10,f16,f18,f20,f21,f24,f4,f9,hh13,hh14]
-               ·rcases lt_or_ge τ (17) with hh15|hh15
-                ·linarith only[bad,f0,f10,f13,f16,f18,f5,f7,f9,hh14,hh15]
-                ·rcases lt_or_ge (ρ) (7) with ht0|ht0
-                 ·rcases lt_or_ge (τ/2) (9) with ht0|ht0
-                  ·linarith only[f11,hh15,ht0]
-                  ·linarith only[bad,f10,f11,f13,f16,f18,f20,f5,f7,f9,ht0]
-                 ·linarith only[bad,f10,f13,f16,f18,f20,f5,f7,f9,ht0]
-           ·rcases lt_or_ge (t/2) (1) with hh11|hh11
-            ·linarith only[bad,f0,f1,f10,f13,f16,f18,f24,f25,f26,f5,f6,f9,hh10,hh11,hh9]
-            ·linarith only[bad,f10,f16,f18,f20,f21,f24,f26,f4,f6,f9,hh11,hh9]
-        ·linarith only[bad,f10,f13,f14,f17,f18,f20,f24,f5,f9,hh6]
-     ·linarith only[bad,f10,f13,f15,f18,f20,f24,f4,f5,f9,hh3]
-     ·linarith only[bad,f10,f13,f15,f18,f20,f24,f4,f5,f9,hh3]
+ ·rcases f19 with f19|f19;linarith only[f19,f21];rcases lt_or_ge (τ/2) (1) with hh2|hh2;linarith only[f11,f21,hh2];rcases lt_or_ge (τ/4) (1) with hh3|hh3;linarith only[f11,f24,hh2,hh3];rcases lt_or_ge t (2) with hh4|hh4;rcases f20 with f20|f20|f20|f20;linarith only[f20,f24,hh3];rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (-1) with hh6|hh6;rcases lt_or_ge ρ (2) with hh7|hh7;linarith only[f0,f1,f14,f19,f20,f27,f6,hh6,hh7];rcases lt_or_ge (τ/4) (2) with hh9|hh9;linarith only[f1,f13,f19,f24,f27,f6,f7,hh6,hh7,hh9];rcases f17 with f17|f17|f17;linarith only[f17,f24,hh9];rcases lt_or_ge (τ/2) (5) with hh11|hh11;linarith only[f11,f17,hh11];rcases lt_or_ge (τ/4) (3) with hh12|hh12;linarith only[f11,f24,hh11,hh12];rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (-4) with hh13|hh13;rcases lt_or_ge ρ (5) with hh14|hh14;linarith only[f0,f1,f14,f19,f20,f27,f6,hh13,hh14];rcases lt_or_ge (τ/4) (4) with hh15|hh15;linarith only[bad,f0,f10,f13,f16,f18,f24,f5,f7,f9,hh14,hh15];rcases lt_or_ge ρ (6) with hh16|hh16;linarith only[bad,f0,f10,f14,f16,f20,f24,f4,f6,f9,hh15,hh16,hh4];rcases lt_or_ge τ (17) with hh17|hh17;linarith only[bad,f0,f10,f13,f16,f18,f5,f7,f9,hh16,hh17];rcases lt_or_ge (ρ) (7) with ht0|ht0;rcases lt_or_ge (τ/2) (9) with ht0|ht0;linarith only[f11,hh17,ht0];linarith only[bad,f10,f11,f13,f16,f18,f20,f5,f7,f9,ht0];linarith only[bad,f10,f13,f16,f18,f20,f5,f7,f9,ht0];linarith only[bad,f0,f1,f10,f13,f16,f18,f24,f27,f4,f6,f9,hh12,hh13,hh4];linarith only[bad,f10,f13,f14,f17,f18,f20,f24,f5,f9,hh9];rcases lt_or_ge (t/2) (1) with hh7|hh7;linarith only[bad,f0,f1,f10,f13,f15,f18,f24,f26,f27,f5,f6,f9,hh3,hh6,hh7];linarith only[f26,hh4,hh7];linarith only[bad,f10,f13,f15,f18,f20,f24,f4,f5,f9,hh3];linarith only[bad,f10,f13,f15,f18,f20,f24,f4,f5,f9,hh3];rcases f20 with f20|f20|f20|f20;linarith only[f20,f24,hh3];rcases lt_or_ge (ρ/2) (0) with hh6|hh6;linarith only[bad,f0,f10,f12,f14,f15,f18,f20,f24,f4,f9,hh3,hh6];rcases lt_or_ge ((a+y+ρ-2*τ)/2) (-2) with hh7|hh7;rcases lt_or_ge ρ (1) with hh8|hh8;linarith only[bad,f0,f1,f10,f14,f16,f19,f20,f25,f4,f9,hh7,hh8];rcases lt_or_ge (τ/4) (2) with hh9|hh9;linarith only[bad,f0,f1,f10,f16,f18,f24,f25,f5,f6,f9,hh4,hh7,hh8,hh9];rcases f17 with f17|f17|f17;linarith only[f17,f24,hh9];rcases lt_or_ge (τ/4) (3) with hh11|hh11;linarith only[f17,f24,hh11];linarith only[bad,f10,f14,f16,f18,f20,f24,f4,f6,f9,hh11,hh4];linarith only[bad,f10,f17,f18,f20,f24,f4,f5,f6,f9,hh4,hh9];rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (0) with hh8|hh8;linarith only[f25,f27,hh4,hh7,hh8];rcases lt_or_ge (t/2) (2) with hh10|hh10;linarith only[bad,f0,f1,f10,f13,f15,f18,f24,f26,f27,f4,f6,f9,hh10,hh3,hh8];linarith only[bad,f0,f1,f10,f12,f16,f18,f20,f26,f27,f4,f6,f9,hh10,hh6,hh8];linarith only[bad,f10,f13,f15,f18,f20,f24,f4,f6,f9,hh3,hh4];linarith only[bad,f10,f13,f15,f18,f20,f24,f4,f6,f9,hh3,hh4]
+ ·rcases f19 with f19|f19;linarith only[bad,f10,f13,f15,f19,f21,f4,f5,f9];rcases lt_or_ge (τ/2) (1) with hh2|hh2;linarith only[f11,f19,hh2];rcases lt_or_ge (τ/4) (1) with hh3|hh3;linarith only[f11,f24,hh2,hh3];rcases f20 with f20|f20|f20|f20;linarith only[f20,f24,hh3];rcases lt_or_ge (ρ/2) (1) with hh5|hh5;rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (-1) with hh6|hh6;linarith only[f0,f1,f12,f14,f19,f20,f27,f6,hh5,hh6];rcases lt_or_ge (t/2) (1) with hh7|hh7;linarith only[f1,f12,f13,f24,f26,f27,f6,hh3,hh5,hh6,hh7];rcases lt_or_ge (ρ/2) (0) with hh8|hh8;linarith only[bad,f0,f10,f12,f15,f18,f20,f21,f24,f4,f9,hh3,hh8];rcases lt_or_ge (a+y+ρ-2*τ) (-4) with hh9|hh9;rcases lt_or_ge (excess65 4 τ) (3) with hh10|hh10;rcases lt_or_ge ((a+y+ρ-2*τ)/2) (-2) with hh11|hh11;rcases lt_or_ge (τ/4) (2) with hh12|hh12;linarith only[bad,f0,f1,f10,f14,f16,f19,f24,f25,f26,f5,f6,f9,hh11,hh12,hh7];linarith only[f16,f24,hh10,hh12];linarith only[f25,hh11,hh9];linarith only[bad,f0,f1,f10,f12,f13,f18,f20,f27,f4,f6,f9,hh10,hh5,hh6];rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (0) with hh10|hh10;linarith only[f26,f27,hh10,hh7,hh9];rcases lt_or_ge (t/2) (2) with hh11|hh11;linarith only[bad,f0,f1,f10,f13,f15,f18,f24,f26,f27,f4,f6,f9,hh10,hh11,hh3];linarith only[bad,f0,f1,f10,f12,f16,f18,f20,f26,f4,f6,f9,hh11,hh8,hh9];rcases lt_or_ge (τ/4) (2) with hh6|hh6;linarith only[bad,f0,f10,f12,f13,f16,f18,f24,f5,f7,f9,hh5,hh6];rcases f17 with f17|f17|f17;linarith only[f17,f24,hh6];rcases lt_or_ge (τ/2) (5) with hh8|hh8;linarith only[f11,f17,hh8];rcases lt_or_ge (τ/4) (3) with hh9|hh9;linarith only[f11,f24,hh8,hh9];rcases lt_or_ge ((a+y+ρ-2*τ)/2) (-9) with hh10|hh10;rcases lt_or_ge τ (13) with hh11|hh11;linarith only[f0,f1,f14,f19,f25,f7,hh10,hh11];rcases lt_or_ge (τ/2) (7) with hh12|hh12;linarith only[f11,hh11,hh12];rcases lt_or_ge (τ/4) (4) with hh13|hh13;linarith only[f11,f24,hh12,hh13];rcases lt_or_ge ρ (6) with hh14|hh14;linarith only[bad,f0,f10,f16,f18,f20,f21,f24,f4,f9,hh13,hh14];rcases lt_or_ge τ (17) with hh15|hh15;linarith only[bad,f0,f10,f13,f16,f18,f5,f7,f9,hh14,hh15];rcases lt_or_ge (ρ) (7) with ht0|ht0;rcases lt_or_ge (τ/2) (9) with ht0|ht0;linarith only[f11,hh15,ht0];linarith only[bad,f10,f11,f13,f16,f18,f20,f5,f7,f9,ht0];linarith only[bad,f10,f13,f16,f18,f20,f5,f7,f9,ht0];rcases lt_or_ge (t/2) (1) with hh11|hh11;linarith only[bad,f0,f1,f10,f13,f16,f18,f24,f25,f26,f5,f6,f9,hh10,hh11,hh9];linarith only[bad,f10,f16,f18,f20,f21,f24,f26,f4,f6,f9,hh11,hh9];linarith only[bad,f10,f13,f14,f17,f18,f20,f24,f5,f9,hh6];linarith only[bad,f10,f13,f15,f18,f20,f24,f4,f5,f9,hh3];linarith only[bad,f10,f13,f15,f18,f20,f24,f4,f5,f9,hh3]
 
 private theorem rowFour68_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 1 l a H ρ τ y t φ i m) (dv:(4:ℤ)∣τ)
  (lev:3 ≤ l∧l ≤ 4) :
- 0  ≤  294370*((8*a+20*ρ-8*τ))+1785736*(H)-140696*(a)-13449*(y)-1641698*(τ)+2052123*((excess65 4 τ))+26885*(i)+81486*(m)-977347*((a%2))+3094166:=by
+ 0  ≤  293363*((8*a+20*ρ-8*τ))+1781030*(H)-127934*(a)-16585*(y)-1653038*(τ)+2066311*((excess65 4 τ))+31942*(i)+98022*(m)-972057*((a%2))+3077416:=by
  have ha:=s.ha
  have ht:=s.ht
  have mn:=s.mn
@@ -927,106 +804,20 @@ private theorem rowFour68_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  have f35 : 0 ≤ (8*a+20*ρ-8*τ)+7 ∨ 0 ≤ 7-τ ∨ 0 ≤ t+((a+y+ρ-2*τ+t)/2) ∨ 0 ≤ t+((a+y+ρ-2*τ+t)/2)-4*((t+(a+y+ρ-2*τ+t)/2)/4) ∧ 0 ≤ 4*((t+(a+y+ρ-2*τ+t)/2)/4)-t-((a+y+ρ-2*τ+t)/2) := by clear * - hard d;omega
  have f36 : 0 ≤ τ-(5) ∨ 0 ≤ (3)-τ ∨ 0 ≤ a-(4) ∨ 0 ≤ (2)-a ∨ 0 ≤ ρ-(1) ∨ 0 ≤ (-1)-ρ ∨ 0 ≤ H-(5) ∨ 0 ≤ (3)-H ∨ 0 ≤ m-1 := by clear * - hit;omega
  by_contra! bad64
- have bad : 0 ≤ -1-(294370*((8*a+20*ρ-8*τ))+1785736*(H)-140696*(a)-13449*(y)-1641698*(τ)+2052123*((excess65 4 τ))+26885*(i)+81486*(m)-977347*((a%2))+3094166) := by clear * - bad64;omega
+ have bad : 0 ≤ -1-(293363*((8*a+20*ρ-8*τ))+1781030*(H)-127934*(a)-16585*(y)-1653038*(τ)+2066311*((excess65 4 τ))+31942*(i)+98022*(m)-972057*((a%2))+3077416) := by clear * - bad64;omega
  rcases f25 with f25|f25
  ·rcases lt_or_ge t (0) with hh1|hh1
   ·linarith only[f13,f18,f6,f7,hh1]
   ·rcases lt_or_ge (2*a+5*ρ-2*τ) (-1) with hh2|hh2
    ·linarith only[f2,f25,hh2]
    ·rcases lt_or_ge a (2) with hh3|hh3
-    ·rcases lt_or_ge ρ (0) with hh4|hh4
-     ·linarith only[f0,f2,f8,hh2,hh3,hh4]
-     ·rcases f19 with f19|f19
-      ·linarith only[bad,f0,f10,f13,f15,f19,f5,f6,f9,hh1,hh4]
-      ·rcases lt_or_ge (τ/2) (1) with hh6|hh6
-       ·linarith only[f11,f19,hh6]
-       ·rcases lt_or_ge (τ/4) (1) with hh8|hh8
-        ·linarith only[f11,f30,hh6,hh8]
-        ·rcases lt_or_ge t (1) with hh10|hh10
-         ·rcases lt_or_ge ρ (2) with hh11|hh11
-          ·linarith only[f0,f13,f19,f2,f30,f6,hh10,hh11,hh2,hh8]
-          ·rcases lt_or_ge τ (6) with hh13|hh13
-           ·rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (-1) with hh14|hh14
-            ·linarith only[f1,f19,f33,f7,hh1,hh11,hh13,hh14]
-            ·linarith only[bad,f0,f1,f10,f13,f15,f18,f30,f33,f5,f6,f9,hh10,hh14,hh8]
-           ·rcases lt_or_ge (τ/4) (2) with hh14|hh14
-            ·linarith only[f30,hh13,hh14]
-            ·rcases f17 with f17|f17|f17
-             ·linarith only[f17,f30,hh14]
-             ·rcases lt_or_ge (τ/2) (5) with hh16|hh16
-              ·linarith only[f11,f17,hh16]
-              ·rcases lt_or_ge (τ/4) (3) with hh17|hh17
-               ·linarith only[f11,f30,hh16,hh17]
-               ·rcases lt_or_ge ρ (5) with hh18|hh18
-                ·linarith only[f0,f13,f19,f2,f30,f6,hh10,hh17,hh18,hh2]
-                ·rcases lt_or_ge (τ/2) (7) with hh19|hh19
-                 ·rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (-4) with hh20|hh20
-                  ·linarith only[f1,f11,f19,f33,f7,hh1,hh18,hh19,hh20]
-                  ·linarith only[bad,f0,f1,f10,f13,f16,f18,f30,f33,f5,f6,f9,hh10,hh17,hh20]
-                 ·rcases lt_or_ge (τ/4) (4) with hh20|hh20
-                  ·linarith only[f11,f30,hh19,hh20]
-                  ·rcases lt_or_ge ρ (7) with hh21|hh21
-                   ·linarith only[f0,f13,f19,f2,f30,f6,hh10,hh2,hh20,hh21]
-                   ·rcases lt_or_ge (τ/4) (5) with hh22|hh22
-                    ·linarith only[bad,f0,f10,f13,f16,f18,f30,f5,f7,f9,hh21,hh22]
-                    ·linarith only[bad,f10,f13,f16,f19,f2,f30,f5,f6,f9,hh10,hh2,hh22]
-             ·linarith only[bad,f10,f13,f17,f2,f30,f4,f6,f9,hh10,hh14,hh2,hh3]
-         ·rcases lt_or_ge (t/2) (1) with hh11|hh11
-          ·linarith only[f32,hh10,hh11]
-          ·rcases lt_or_ge (a+y+ρ-2*τ) (-4) with hh12|hh12
-           ·rcases lt_or_ge ((a+y+ρ-2*τ)/2) (-2) with hh13|hh13
-            ·rcases lt_or_ge ρ (2) with hh14|hh14
-             ·linarith only[f0,f1,f19,f2,f31,hh13,hh14,hh2,hh3]
-             ·rcases lt_or_ge H (3) with hh16|hh16
-              ·rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (-1) with hh17|hh17
-               ·rcases f17 with f17|f17|f17
-                ·linarith only[f0,f1,f17,f19,f2,f32,f33,f6,hh11,hh16,hh17,hh2]
-                ·rcases lt_or_ge (τ/2) (5) with hh19|hh19
-                 ·linarith only[f11,f17,hh19]
-                 ·linarith only[bad,f10,f11,f16,f18,f2,f32,f4,f6,f9,hh11,hh19,hh2,hh3]
-                ·linarith only[bad,f0,f10,f17,f18,f2,f32,f4,f6,f9,hh11,hh14,hh2,hh3]
-               ·linarith only[bad,f0,f1,f10,f16,f18,f32,f33,f4,f6,f9,hh11,hh14,hh17,hh3]
-              ·linarith only[bad,f0,f10,f16,f18,f2,f4,f5,f9,hh14,hh16,hh2]
-            ·linarith only[f31,hh12,hh13]
-           ·linarith only[bad,f0,f1,f10,f15,f18,f30,f32,f4,f6,f9,hh11,hh12,hh3,hh8]
+    ·rcases lt_or_ge ρ (0) with hh4|hh4;linarith only[f0,f2,f8,hh2,hh3,hh4];rcases f19 with f19|f19;linarith only[bad,f0,f10,f13,f15,f19,f5,f6,f9,hh1,hh4];rcases lt_or_ge (τ/2) (1) with hh6|hh6;linarith only[f11,f19,hh6];rcases lt_or_ge (τ/4) (1) with hh8|hh8;linarith only[f11,f30,hh6,hh8];rcases lt_or_ge t (1) with hh10|hh10;rcases lt_or_ge ρ (2) with hh11|hh11;linarith only[f0,f13,f19,f2,f30,f6,hh10,hh11,hh2,hh8];rcases lt_or_ge τ (6) with hh13|hh13;rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (-1) with hh14|hh14;linarith only[f1,f19,f33,f7,hh1,hh11,hh13,hh14];linarith only[bad,f0,f1,f10,f13,f15,f18,f30,f33,f5,f6,f9,hh10,hh14,hh8];rcases lt_or_ge (τ/4) (2) with hh14|hh14;linarith only[f30,hh13,hh14];rcases f17 with f17|f17|f17;linarith only[f17,f30,hh14];rcases lt_or_ge (τ/2) (5) with hh16|hh16;linarith only[f11,f17,hh16];rcases lt_or_ge (τ/4) (3) with hh17|hh17;linarith only[f11,f30,hh16,hh17];rcases lt_or_ge ρ (5) with hh18|hh18;linarith only[f0,f13,f19,f2,f30,f6,hh10,hh17,hh18,hh2];rcases lt_or_ge (τ/2) (7) with hh19|hh19;rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (-4) with hh20|hh20;linarith only[f1,f11,f19,f33,f7,hh1,hh18,hh19,hh20];linarith only[bad,f0,f1,f10,f13,f16,f18,f30,f33,f5,f6,f9,hh10,hh17,hh20];rcases lt_or_ge (τ/4) (4) with hh20|hh20;linarith only[f11,f30,hh19,hh20];rcases lt_or_ge ρ (7) with hh21|hh21;linarith only[f0,f13,f19,f2,f30,f6,hh10,hh2,hh20,hh21];rcases lt_or_ge (τ/4) (5) with hh22|hh22;linarith only[bad,f0,f10,f13,f16,f18,f30,f5,f7,f9,hh21,hh22];linarith only[bad,f10,f13,f16,f19,f2,f30,f5,f6,f9,hh10,hh2,hh22];linarith only[bad,f10,f13,f17,f2,f30,f4,f6,f9,hh10,hh14,hh2,hh3];rcases lt_or_ge (t/2) (1) with hh11|hh11;linarith only[f32,hh10,hh11];rcases lt_or_ge (a+y+ρ-2*τ) (-4) with hh12|hh12;rcases lt_or_ge ((a+y+ρ-2*τ)/2) (-2) with hh13|hh13;rcases lt_or_ge ρ (2) with hh14|hh14;linarith only[f0,f1,f19,f2,f31,hh13,hh14,hh2,hh3];rcases lt_or_ge H (3) with hh16|hh16;rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (-1) with hh17|hh17;rcases f17 with f17|f17|f17;linarith only[f0,f1,f17,f19,f2,f32,f33,f6,hh11,hh16,hh17,hh2];rcases lt_or_ge (τ/2) (5) with hh19|hh19;linarith only[f11,f17,hh19];linarith only[bad,f10,f11,f16,f18,f2,f32,f4,f6,f9,hh11,hh19,hh2,hh3];linarith only[bad,f0,f10,f17,f18,f2,f32,f4,f6,f9,hh11,hh14,hh2,hh3];linarith only[bad,f0,f1,f10,f16,f18,f32,f33,f4,f6,f9,hh11,hh14,hh17,hh3];linarith only[bad,f0,f10,f16,f18,f2,f4,f5,f9,hh14,hh16,hh2];linarith only[f31,hh12,hh13];linarith only[bad,f0,f1,f10,f15,f18,f30,f32,f4,f6,f9,hh11,hh12,hh3,hh8]
     ·rcases lt_or_ge (a/2) (1) with hh4|hh4
      ·linarith only[f3,f4,hh3,hh4]
      ·rcases lt_or_ge (t/2) (1) with hh5|hh5
       ·linarith only[f13,f18,f32,f6,hh3,hh5]
       ·rcases f19 with f19|f19
-       ·rcases lt_or_ge (a+y+ρ-2*τ) (3) with hh7|hh7
-        ·linarith only[bad,f0,f1,f10,f15,f18,f19,f2,f32,f4,f6,f9,hh2,hh5,hh7]
-        ·rcases lt_or_ge ((a+y+ρ-2*τ)/2) (2) with hh8|hh8
-         ·linarith only[f31,hh7,hh8]
-         ·rcases lt_or_ge ((a+y+ρ-2*τ+t)/2) (4) with hh9|hh9
-          ·linarith only[bad,f0,f1,f10,f13,f15,f19,f31,f34,f4,f6,f8,f9,hh8,hh9]
-          ·rcases f21 with f21|f21
-           ·linarith only[f19,f21]
-           ·rcases lt_or_ge t (4) with hh11|hh11
-            ·linarith only[bad,f0,f1,f10,f13,f15,f19,f34,f4,f6,f8,f9,hh11,hh9]
-            ·rcases lt_or_ge (2*a+5*ρ-2*τ) (0) with hh12|hh12
-             ·linarith only[bad,f10,f15,f19,f2,f21,f4,f6,f9,hh11,hh12]
-             ·rcases lt_or_ge ρ (-3) with hh13|hh13
-              ·rcases lt_or_ge (a/2) (5) with hh14|hh14
-               ·linarith only[f0,f2,f3,f4,f8,hh12,hh13,hh14]
-               ·rcases lt_or_ge t (5) with hh15|hh15
-                ·linarith only[f13,f18,f3,f4,f6,hh14,hh15]
-                ·rcases lt_or_ge (t/2) (3) with hh16|hh16
-                 ·linarith only[f32,hh15,hh16]
-                 ·rcases lt_or_ge (2*a+5*ρ-2*τ) (1) with hh17|hh17
-                  ·linarith only[bad,f10,f15,f19,f2,f21,f32,f4,f6,f9,hh16,hh17]
-                  ·rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (4) with hh18|hh18
-                   ·linarith only[bad,f0,f1,f10,f15,f18,f19,f2,f32,f33,f4,f6,f9,hh16,hh17,hh18]
-                   ·rcases lt_or_ge H (0) with hh19|hh19
-                    ·rcases lt_or_ge ((a+y+ρ-2*τ)/2) (5) with hh20|hh20
-                     ·linarith only[f0,f1,f18,f19,f21,f31,f33,f6,hh18,hh19,hh20]
-                     ·rcases lt_or_ge (2*a+5*ρ-2*τ) (2) with hh21|hh21
-                      ·linarith only[f0,f1,f19,f2,f21,f31,f8,hh20,hh21]
-                      ·rcases lt_or_ge (ρ) (-7) with ht0|ht0
-                       ·linarith only[bad,f10,f13,f15,f19,f21,f4,f9,ht0]
-                       ·linarith only[bad,f10,f13,f15,f19,f4,f9,hh21,ht0]
-                    ·linarith only[bad,f10,f15,f19,f2,f21,f4,f9,hh17,hh19]
-              ·linarith only[bad,f0,f10,f15,f19,f2,f4,f6,f9,hh11,hh12,hh13]
+       ·rcases lt_or_ge (a+y+ρ-2*τ) (3) with hh7|hh7;linarith only[bad,f0,f1,f10,f15,f18,f19,f2,f32,f4,f6,f9,hh2,hh5,hh7];rcases lt_or_ge ((a+y+ρ-2*τ)/2) (2) with hh8|hh8;linarith only[f31,hh7,hh8];rcases lt_or_ge ((a+y+ρ-2*τ+t)/2) (4) with hh9|hh9;linarith only[bad,f0,f1,f10,f13,f15,f19,f31,f34,f4,f6,f8,f9,hh8,hh9];rcases f21 with f21|f21;linarith only[f19,f21];rcases lt_or_ge t (4) with hh11|hh11;linarith only[bad,f0,f1,f10,f13,f15,f19,f34,f4,f6,f8,f9,hh11,hh9];rcases lt_or_ge (2*a+5*ρ-2*τ) (0) with hh12|hh12;linarith only[bad,f10,f15,f19,f2,f21,f4,f6,f9,hh11,hh12];rcases lt_or_ge ρ (-3) with hh13|hh13;rcases lt_or_ge (a/2) (5) with hh14|hh14;linarith only[f0,f2,f3,f4,f8,hh12,hh13,hh14];rcases lt_or_ge t (5) with hh15|hh15;linarith only[f13,f18,f3,f4,f6,hh14,hh15];rcases lt_or_ge (t/2) (3) with hh16|hh16;linarith only[f32,hh15,hh16];rcases lt_or_ge (2*a+5*ρ-2*τ) (1) with hh17|hh17;linarith only[bad,f10,f15,f19,f2,f21,f32,f4,f6,f9,hh16,hh17];rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (4) with hh18|hh18;linarith only[bad,f0,f1,f10,f15,f18,f19,f2,f32,f33,f4,f6,f9,hh16,hh17,hh18];rcases lt_or_ge H (0) with hh19|hh19;rcases lt_or_ge ((a+y+ρ-2*τ)/2) (5) with hh20|hh20;linarith only[f0,f1,f18,f19,f21,f31,f33,f6,hh18,hh19,hh20];rcases lt_or_ge (2*a+5*ρ-2*τ) (2) with hh21|hh21;linarith only[f0,f1,f19,f2,f21,f31,f8,hh20,hh21];rcases lt_or_ge (ρ) (-7) with ht0|ht0;linarith only[bad,f10,f13,f15,f19,f21,f4,f9,ht0];linarith only[bad,f10,f13,f15,f19,f4,f9,hh21,ht0];linarith only[bad,f10,f15,f19,f2,f21,f4,f9,hh17,hh19];linarith only[bad,f0,f10,f15,f19,f2,f4,f6,f9,hh11,hh12,hh13]
        ·rcases f20 with f20|f20|f20|f20
         ·linarith only[f19,f20]
         ·rcases lt_or_ge (τ/4) (1) with hh8|hh8
@@ -1035,143 +826,17 @@ private theorem rowFour68_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
           ·linarith only[bad,f0,f10,f12,f15,f18,f2,f20,f30,f4,f9,hh2,hh8,hh9]
           ·rcases f24 with f24|f24|f24|f24
            ·linarith only[f24,hh3]
-           ·rcases lt_or_ge (a+y+ρ-2*τ) (-3) with hh11|hh11
-            ·rcases lt_or_ge ρ (1) with hh12|hh12
-             ·linarith only[f0,f1,f19,f20,f24,hh11,hh12]
-             ·rcases lt_or_ge (τ/4) (2) with hh13|hh13
-              ·linarith only[f1,f24,f30,f32,f6,hh11,hh12,hh13,hh5]
-              ·rcases f17 with f17|f17|f17
-               ·linarith only[f17,f30,hh13]
-               ·rcases lt_or_ge (τ/2) (5) with hh15|hh15
-                ·linarith only[f11,f17,hh15]
-                ·rcases lt_or_ge (τ/4) (3) with hh16|hh16
-                 ·linarith only[f11,f30,hh15,hh16]
-                 ·rcases lt_or_ge ρ (4) with hh17|hh17
-                  ·linarith only[bad,f0,f10,f16,f18,f20,f24,f30,f4,f9,hh16,hh17]
-                  ·rcases lt_or_ge (τ/4) (4) with hh18|hh18
-                   ·linarith only[bad,f0,f10,f16,f18,f3,f30,f32,f4,f6,f9,hh17,hh18,hh4,hh5]
-                   ·linarith only[bad,f10,f16,f18,f20,f3,f30,f32,f4,f6,f9,hh18,hh4,hh5]
-               ·linarith only[bad,f10,f13,f17,f18,f20,f3,f30,f9,hh13,hh3,hh4]
-            ·rcases lt_or_ge ((a+y+ρ-2*τ)/2) (-1) with hh12|hh12
-             ·linarith only[f31,hh11,hh12]
-             ·rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (1) with hh14|hh14
-              ·rcases lt_or_ge (a/2) (2) with hh15|hh15
-               ·linarith only[bad,f0,f1,f10,f15,f18,f3,f30,f31,f32,f4,f6,f9,hh12,hh15,hh5,hh8]
-               ·linarith only[bad,f0,f1,f10,f13,f15,f18,f3,f30,f31,f33,f6,f9,hh12,hh14,hh15,hh8]
-              ·linarith only[bad,f0,f1,f10,f12,f13,f15,f16,f18,f33,f4,f6,f9,hh14,hh9]
+           ·rcases lt_or_ge (a+y+ρ-2*τ) (-3) with hh11|hh11;rcases lt_or_ge ρ (1) with hh12|hh12;linarith only[f0,f1,f19,f20,f24,hh11,hh12];rcases lt_or_ge (τ/4) (2) with hh13|hh13;linarith only[f1,f24,f30,f32,f6,hh11,hh12,hh13,hh5];rcases f17 with f17|f17|f17;linarith only[f17,f30,hh13];rcases lt_or_ge (τ/2) (5) with hh15|hh15;linarith only[f11,f17,hh15];rcases lt_or_ge (τ/4) (3) with hh16|hh16;linarith only[f11,f30,hh15,hh16];rcases lt_or_ge ρ (4) with hh17|hh17;linarith only[bad,f0,f10,f16,f18,f20,f24,f30,f4,f9,hh16,hh17];rcases lt_or_ge (τ/4) (4) with hh18|hh18;linarith only[bad,f0,f10,f16,f18,f3,f30,f32,f4,f6,f9,hh17,hh18,hh4,hh5];linarith only[bad,f10,f16,f18,f20,f3,f30,f32,f4,f6,f9,hh18,hh4,hh5];linarith only[bad,f10,f13,f17,f18,f20,f3,f30,f9,hh13,hh3,hh4];rcases lt_or_ge ((a+y+ρ-2*τ)/2) (-1) with hh12|hh12;linarith only[f31,hh11,hh12];rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (1) with hh14|hh14;rcases lt_or_ge (a/2) (2) with hh15|hh15;linarith only[bad,f0,f1,f10,f15,f18,f3,f30,f31,f32,f4,f6,f9,hh12,hh15,hh5,hh8];linarith only[bad,f0,f1,f10,f13,f15,f18,f3,f30,f31,f33,f6,f9,hh12,hh14,hh15,hh8];linarith only[bad,f0,f1,f10,f12,f13,f15,f16,f18,f33,f4,f6,f9,hh14,hh9]
            ·linarith only[f24,f30,hh8]
-           ·rcases lt_or_ge a (3) with hh11|hh11
-            ·rcases lt_or_ge ρ (1) with hh12|hh12
-             ·linarith only[f0,f2,f30,hh11,hh12,hh2,hh8]
-             ·rcases lt_or_ge (τ/2) (3) with hh13|hh13
-              ·rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (0) with hh14|hh14
-               ·linarith only[f1,f11,f19,f32,f33,hh12,hh13,hh14,hh3,hh5]
-               ·linarith only[bad,f0,f1,f10,f15,f18,f24,f3,f30,f33,f6,hh11,hh12,hh14,hh4,hh8]
-              ·rcases lt_or_ge (τ/4) (2) with hh14|hh14
-               ·linarith only[f11,f30,hh13,hh14]
-               ·rcases f17 with f17|f17|f17
-                ·linarith only[f17,f30,hh14]
-                ·rcases lt_or_ge (τ/4) (3) with hh16|hh16
-                 ·linarith only[f17,f30,hh16]
-                 ·linarith only[bad,f10,f16,f18,f2,f24,f3,f30,f32,f6,hh11,hh16,hh2,hh4,hh5]
-                ·linarith only[bad,f10,f13,f17,f18,f20,f24,f3,f30,hh14,hh3,hh4]
-            ·rcases lt_or_ge (a/2) (2) with hh12|hh12
-             ·rcases lt_or_ge ρ (1) with hh13|hh13
-              ·linarith only[f0,f2,f3,f30,f4,hh12,hh13,hh2,hh8]
-              ·rcases lt_or_ge τ (6) with hh14|hh14
-               ·rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (0) with hh15|hh15
-                ·linarith only[f1,f19,f32,f33,hh11,hh13,hh14,hh15,hh5]
-                ·linarith only[bad,f0,f1,f10,f15,f18,f24,f3,f30,f33,f4,f6,hh12,hh13,hh15,hh8]
-               ·rcases lt_or_ge (τ/4) (2) with hh15|hh15
-                ·linarith only[f30,hh14,hh15]
-                ·rcases f17 with f17|f17|f17
-                 ·linarith only[f17,f30,hh15]
-                 ·rcases lt_or_ge (τ/2) (5) with hh17|hh17
-                  ·linarith only[f11,f17,hh17]
-                  ·rcases lt_or_ge (τ/4) (3) with hh18|hh18
-                   ·linarith only[f11,f30,hh17,hh18]
-                   ·rcases lt_or_ge ρ (4) with hh19|hh19
-                    ·linarith only[f0,f2,f3,f30,f4,hh12,hh18,hh19,hh2]
-                    ·rcases lt_or_ge (τ/4) (4) with hh20|hh20
-                     ·linarith only[bad,f0,f10,f16,f18,f24,f30,f32,f4,f6,hh11,hh19,hh20,hh5]
-                     ·linarith only[bad,f10,f16,f18,f20,f24,f30,f32,f4,f6,hh11,hh20,hh5]
-                 ·linarith only[bad,f10,f13,f17,f18,f20,f24,f4,hh11,hh14]
-             ·rcases lt_or_ge (excess65 4 τ) (2) with hh13|hh13
-              ·rcases lt_or_ge t (3) with hh15|hh15
-               ·rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (0) with hh16|hh16
-                ·linarith only[f0,f1,f16,f19,f20,f3,f32,f33,f4,f6,hh12,hh13,hh16,hh5]
-                ·linarith only[bad,f0,f1,f10,f13,f15,f18,f24,f3,f30,f33,f6,hh12,hh15,hh16,hh8]
-               ·rcases lt_or_ge (t/2) (2) with hh16|hh16
-                ·linarith only[f32,hh15,hh16]
-                ·rcases lt_or_ge (τ/2) (3) with hh17|hh17
-                 ·linarith only[bad,f0,f10,f11,f12,f16,f18,f24,f3,f32,f4,f6,hh12,hh16,hh17,hh9]
-                 ·linarith only[f11,f16,hh13,hh17]
-              ·rcases lt_or_ge τ (5) with hh14|hh14
-               ·linarith only[bad,f10,f13,f18,f20,f24,f3,f4,hh12,hh13,hh14]
-               ·rcases lt_or_ge (τ/2) (3) with hh15|hh15
-                ·linarith only[f11,hh14,hh15]
-                ·rcases lt_or_ge (τ/4) (2) with hh16|hh16
-                 ·linarith only[f11,f30,hh15,hh16]
-                 ·rcases f17 with f17|f17|f17
-                  ·linarith only[f17,f30,hh16]
-                  ·rcases lt_or_ge (τ/4) (3) with hh18|hh18
-                   ·linarith only[f17,f30,hh18]
-                   ·rcases lt_or_ge (ρ) (4) with ht0|ht0
-                    ·linarith only[bad,f10,f16,f18,f20,f24,f3,f30,f4,hh12,hh18,ht0]
-                    ·linarith only[bad,f10,f13,f16,f18,f20,f24,f3,f4,hh12,ht0]
-                  ·linarith only[bad,f10,f13,f17,f18,f20,f24,f3,hh11,hh12,hh14]
-        ·rcases lt_or_ge (τ/2) (1) with ht0|ht0
-         ·linarith only[f11,f19,ht0]
-         ·linarith only[bad,f10,f11,f13,f15,f18,f20,f32,f4,f6,f9,hh5,ht0]
+           ·rcases lt_or_ge a (3) with hh11|hh11;rcases lt_or_ge ρ (1) with hh12|hh12;linarith only[f0,f2,f30,hh11,hh12,hh2,hh8];rcases lt_or_ge (τ/2) (3) with hh13|hh13;rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (0) with hh14|hh14;linarith only[f1,f11,f19,f32,f33,hh12,hh13,hh14,hh3,hh5];linarith only[bad,f0,f1,f10,f15,f18,f24,f3,f30,f33,f6,hh11,hh12,hh14,hh4,hh8];rcases lt_or_ge (τ/4) (2) with hh14|hh14;linarith only[f11,f30,hh13,hh14];rcases f17 with f17|f17|f17;linarith only[f17,f30,hh14];rcases lt_or_ge (τ/4) (3) with hh16|hh16;linarith only[f17,f30,hh16];linarith only[bad,f10,f16,f18,f2,f24,f3,f30,f32,f6,hh11,hh16,hh2,hh4,hh5];linarith only[bad,f10,f13,f17,f18,f20,f24,f3,f30,hh14,hh3,hh4];rcases lt_or_ge (a/2) (2) with hh12|hh12;rcases lt_or_ge ρ (1) with hh13|hh13;linarith only[f0,f2,f3,f30,f4,hh12,hh13,hh2,hh8];rcases lt_or_ge τ (6) with hh14|hh14;rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (0) with hh15|hh15;linarith only[f1,f19,f32,f33,hh11,hh13,hh14,hh15,hh5];linarith only[bad,f0,f1,f10,f15,f18,f24,f3,f30,f33,f4,f6,hh12,hh13,hh15,hh8];rcases lt_or_ge (τ/4) (2) with hh15|hh15;linarith only[f30,hh14,hh15];rcases f17 with f17|f17|f17;linarith only[f17,f30,hh15];rcases lt_or_ge (τ/2) (5) with hh17|hh17;linarith only[f11,f17,hh17];rcases lt_or_ge (τ/4) (3) with hh18|hh18;linarith only[f11,f30,hh17,hh18];rcases lt_or_ge ρ (4) with hh19|hh19;linarith only[f0,f2,f3,f30,f4,hh12,hh18,hh19,hh2];rcases lt_or_ge (τ/4) (4) with hh20|hh20;linarith only[bad,f0,f10,f16,f18,f24,f30,f32,f4,f6,hh11,hh19,hh20,hh5];linarith only[bad,f10,f16,f18,f20,f24,f30,f32,f4,f6,hh11,hh20,hh5];linarith only[bad,f10,f13,f17,f18,f20,f24,f4,hh11,hh14];rcases lt_or_ge (excess65 4 τ) (2) with hh13|hh13;rcases lt_or_ge t (3) with hh15|hh15;rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (0) with hh16|hh16;linarith only[f0,f1,f16,f19,f20,f3,f32,f33,f4,f6,hh12,hh13,hh16,hh5];linarith only[bad,f0,f1,f10,f13,f15,f18,f24,f3,f30,f33,f6,hh12,hh15,hh16,hh8];rcases lt_or_ge (t/2) (2) with hh16|hh16;linarith only[f32,hh15,hh16];rcases lt_or_ge (τ/2) (3) with hh17|hh17;linarith only[bad,f0,f10,f11,f12,f16,f18,f24,f3,f32,f4,f6,hh12,hh16,hh17,hh9];linarith only[f11,f16,hh13,hh17];rcases lt_or_ge τ (5) with hh14|hh14;linarith only[bad,f10,f13,f18,f20,f24,f3,f4,hh12,hh13,hh14];rcases lt_or_ge (τ/2) (3) with hh15|hh15;linarith only[f11,hh14,hh15];rcases lt_or_ge (τ/4) (2) with hh16|hh16;linarith only[f11,f30,hh15,hh16];rcases f17 with f17|f17|f17;linarith only[f17,f30,hh16];rcases lt_or_ge (τ/4) (3) with hh18|hh18;linarith only[f17,f30,hh18];rcases lt_or_ge (ρ) (4) with ht0|ht0;linarith only[bad,f10,f16,f18,f20,f24,f3,f30,f4,hh12,hh18,ht0];linarith only[bad,f10,f13,f16,f18,f20,f24,f3,f4,hh12,ht0];linarith only[bad,f10,f13,f17,f18,f20,f24,f3,hh11,hh12,hh14]
+        ·rcases lt_or_ge (τ/2) (1) with ht0|ht0;linarith only[f11,f19,ht0];linarith only[bad,f10,f11,f13,f15,f18,f20,f32,f4,f6,f9,hh5,ht0]
         ·linarith only[bad,f10,f13,f15,f18,f19,f20,f3,f4,f9,hh4]
- ·rcases lt_or_ge ((a+y+ρ-2*τ+t)/2) (0) with hh1|hh1
-  ·rcases f19 with f19|f19
-   ·linarith only[f19,f25]
-   ·rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (0) with hh3|hh3
-    ·rcases lt_or_ge (t/2) (1) with hh5|hh5
-     ·linarith only[f19,f25,f32,f6,f7,hh5]
-     ·rcases lt_or_ge τ (5) with hh6|hh6
-      ·linarith only[f0,f1,f14,f19,f32,f33,f7,hh3,hh5,hh6]
-      ·rcases lt_or_ge (τ/2) (3) with hh7|hh7
-       ·linarith only[f11,hh6,hh7]
-       ·rcases lt_or_ge (τ/4) (2) with hh8|hh8
-        ·linarith only[f11,f30,hh7,hh8]
-        ·rcases f17 with f17|f17|f17
-         ·linarith only[f17,f30,hh8]
-         ·rcases lt_or_ge (τ/2) (5) with hh10|hh10
-          ·linarith only[f11,f17,hh10]
-          ·rcases lt_or_ge (τ/4) (3) with hh11|hh11
-           ·linarith only[f11,f30,hh10,hh11]
-           ·rcases f35 with f35|f35|f35|f35
-            ·linarith only[bad,f10,f16,f18,f25,f30,f32,f35,f5,f6,f9,hh11,hh5]
-            ·linarith only[f17,f35]
-            ·linarith only[bad,f0,f1,f10,f14,f16,f18,f25,f30,f34,f35,f4,f6,f9,hh11]
-            ·rcases lt_or_ge ((t+(a+y+ρ-2*τ+t)/2)/4) (-1) with hh13|hh13
-             ·linarith only[bad,f0,f1,f10,f14,f16,f18,f25,f32,f34,f35,f5,f6,f9,hh13,hh5]
-             ·linarith only[bad,f0,f1,f10,f14,f16,f18,f25,f30,f34,f35,f4,f6,f9,hh11,hh13]
-         ·linarith only[bad,f10,f14,f17,f18,f25,f30,f5,f7,f9,hh8]
-    ·linarith only[f33,f34,hh1,hh3]
-  ·rcases lt_or_ge (τ/4) (1) with hh2|hh2
-   ·linarith only[bad,f10,f14,f15,f18,f25,f30,f5,f7,f9,hh2]
-   ·rcases f24 with f24|f24|f24|f24
-    ·linarith only[bad,f0,f1,f10,f14,f15,f18,f24,f30,f34,f4,f6,f9,hh1,hh2]
-    ·linarith only[bad,f0,f1,f10,f15,f18,f24,f25,f30,f34,f5,f6,f9,hh1,hh2]
-    ·linarith only[f24,f30,hh2]
-    ·rcases f36 with f36|f36|f36|f36|f36|f36|f36|f36|f36
-     ·linarith only[bad,f0,f1,f10,f14,f16,f18,f24,f25,f34,f36,f4,f6,hh1]
-     ·linarith only[f30,f36,hh2]
-     ·linarith only[bad,f10,f14,f15,f16,f18,f24,f25,f36,f4]
-     ·linarith only[bad,f0,f1,f10,f14,f15,f18,f24,f30,f34,f36,f4,f6,hh1,hh2]
-     ·linarith only[bad,f0,f1,f10,f15,f18,f24,f25,f30,f34,f36,f4,f6,hh1,hh2]
-     ·linarith only[bad,f0,f10,f14,f15,f18,f24,f25,f30,f36,f4,hh2]
-     ·linarith only[bad,f10,f14,f15,f16,f18,f24,f25,f36,f4]
-     ·linarith only[bad,f0,f1,f10,f15,f18,f24,f25,f30,f34,f36,f4,f6,hh1,hh2]
-     ·linarith only[bad,f0,f1,f14,f15,f18,f24,f25,f30,f34,f36,f4,f6,hh1,hh2]
+ ·rcases lt_or_ge ((a+y+ρ-2*τ+t)/2) (0) with hh1|hh1;rcases f19 with f19|f19;linarith only[f19,f25];rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (0) with hh3|hh3;rcases lt_or_ge (t/2) (1) with hh5|hh5;linarith only[f19,f25,f32,f6,f7,hh5];rcases lt_or_ge τ (5) with hh6|hh6;linarith only[f0,f1,f14,f19,f32,f33,f7,hh3,hh5,hh6];rcases lt_or_ge (τ/2) (3) with hh7|hh7;linarith only[f11,hh6,hh7];rcases lt_or_ge (τ/4) (2) with hh8|hh8;linarith only[f11,f30,hh7,hh8];rcases f17 with f17|f17|f17;linarith only[f17,f30,hh8];rcases lt_or_ge (τ/2) (5) with hh10|hh10;linarith only[f11,f17,hh10];rcases lt_or_ge (τ/4) (3) with hh11|hh11;linarith only[f11,f30,hh10,hh11];rcases f35 with f35|f35|f35|f35;linarith only[bad,f10,f16,f18,f25,f30,f32,f35,f5,f6,f9,hh11,hh5];linarith only[f17,f35];linarith only[bad,f0,f1,f10,f14,f16,f18,f25,f30,f34,f35,f4,f6,f9,hh11];rcases lt_or_ge ((t+(a+y+ρ-2*τ+t)/2)/4) (-1) with hh13|hh13;linarith only[bad,f0,f1,f10,f14,f16,f18,f25,f32,f34,f35,f5,f6,f9,hh13,hh5];linarith only[bad,f0,f1,f10,f14,f16,f18,f25,f30,f34,f35,f4,f6,f9,hh11,hh13];linarith only[bad,f10,f14,f17,f18,f25,f30,f5,f7,f9,hh8];linarith only[f33,f34,hh1,hh3];rcases lt_or_ge (τ/4) (1) with hh2|hh2;linarith only[bad,f10,f14,f15,f18,f25,f30,f5,f7,f9,hh2];rcases f24 with f24|f24|f24|f24;linarith only[bad,f0,f1,f10,f14,f15,f18,f24,f30,f34,f4,f6,f9,hh1,hh2];linarith only[bad,f0,f1,f10,f15,f18,f24,f25,f30,f34,f5,f6,f9,hh1,hh2];linarith only[f24,f30,hh2];rcases f36 with f36|f36|f36|f36|f36|f36|f36|f36|f36;linarith only[bad,f0,f1,f10,f14,f16,f18,f24,f25,f34,f36,f4,f6,hh1];linarith only[f30,f36,hh2];linarith only[bad,f10,f14,f15,f16,f18,f24,f25,f36,f4];linarith only[bad,f0,f1,f10,f14,f15,f18,f24,f30,f34,f36,f4,f6,hh1,hh2];linarith only[bad,f0,f1,f10,f15,f18,f24,f25,f30,f34,f36,f4,f6,hh1,hh2];linarith only[bad,f0,f10,f14,f15,f18,f24,f25,f30,f36,f4,hh2];linarith only[bad,f10,f14,f15,f16,f18,f24,f25,f36,f4];linarith only[bad,f0,f1,f10,f15,f18,f24,f25,f30,f34,f36,f4,f6,hh1,hh2];linarith only[bad,f0,f1,f14,f15,f18,f24,f25,f30,f34,f36,f4,f6,hh1,hh2]
 
 private theorem rowFour68_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 2 l a H ρ τ y t φ i m) (dv:(4:ℤ)∣τ)
  (lev:3 ≤ l∧l ≤ 4) :
- 0  ≤  294370*((8*a+20*ρ-8*τ))+1785736*(H)-140696*(a)-13449*(y)-1641698*(τ)+2052123*((excess65 4 τ))+26885*(i)+81486*(m)-977347*((a%2))-244900*(if (1:ℤ) ≤ a then (1:ℤ) else 0)+0:=by
+ 0  ≤  293363*((8*a+20*ρ-8*τ))+1781030*(H)-127934*(a)-16585*(y)-1653038*(τ)+2066311*((excess65 4 τ))+31942*(i)+98022*(m)-972057*((a%2))-243573*(if (1:ℤ) ≤ a then (1:ℤ) else 0)+0:=by
  have ha:=s.ha
  have mn:=s.mn
  have hn:=s.nn
@@ -1211,66 +876,13 @@ private theorem rowFour68_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  have f36 : 0 ≤ t-2*(t/2) ∧ 0 ≤ -(t-2*(t/2)) := by clear * - sz;omega
  have f37 : 0 ≤ (a+y+ρ-2*τ)+t-4*((a+y+ρ-2*τ+t)/4) ∧ 0 ≤ -((a+y+ρ-2*τ)+t-4*((a+y+ρ-2*τ+t)/4)) := by clear * - hrz;omega
  by_contra! bad64
- have bad : 0 ≤ -1-(294370*((8*a+20*ρ-8*τ))+1785736*(H)-140696*(a)-13449*(y)-1641698*(τ)+2052123*((excess65 4 τ))+26885*(i)+81486*(m)-977347*((a%2))-244900*(if (1:ℤ) ≤ a then (1:ℤ) else 0)+0) := by clear * - bad64;omega
- rcases f25 with f25|f25
- ·rcases f19 with f19|f19
-  ·linarith only[bad,f10,f13,f14,f15,f19,f25,f5,f9]
-  ·rcases lt_or_ge (τ/2) (1) with hh3|hh3
-   ·linarith only[f11,f19,hh3]
-   ·rcases lt_or_ge (τ/4) (1) with hh4|hh4
-    ·linarith only[f11,f34,hh3,hh4]
-    ·rcases lt_or_ge (t/2) (1) with hh5|hh5
-     ·linarith only[f13,f19,f36,f6,f7,hh5]
-     ·rcases lt_or_ge ρ (2) with hh6|hh6
-      ·linarith only[f0,f14,f25,f34,hh4,hh6]
-      ·rcases lt_or_ge (τ/4) (2) with hh7|hh7
-       ·linarith only[bad,f0,f10,f16,f18,f25,f34,f36,f5,f6,f9,hh5,hh6,hh7]
-       ·linarith only[bad,f10,f14,f16,f18,f25,f34,f36,f5,f6,f9,hh5,hh7]
- ·rcases lt_or_ge (t/2) (1) with hh1|hh1
-  ·linarith only[f13,f18,f25,f36,f6,hh1]
-  ·rcases f19 with f19|f19
-   ·rcases f21 with f21|f21
-    ·linarith only[f19,f21]
-    ·rcases lt_or_ge (ρ/2) (-1) with hh4|hh4
-     ·linarith only[bad,f0,f10,f12,f13,f15,f19,f21,f26,f4,f9,hh4]
-     ·rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (2) with hh5|hh5
-      ·linarith only[bad,f0,f1,f10,f15,f18,f19,f21,f26,f36,f37,f4,f6,f9,hh1,hh5]
-      ·linarith only[bad,f0,f1,f10,f12,f13,f15,f19,f26,f37,f4,f6,f9,hh4,hh5]
-   ·rcases f20 with f20|f20|f20|f20
-    ·linarith only[f19,f20]
-    ·rcases lt_or_ge (τ/4) (1) with hh4|hh4
-     ·linarith only[f19,f34,hh4]
-     ·rcases lt_or_ge ((a+y+ρ-2*τ)/2) (-1) with hh5|hh5
-      ·rcases lt_or_ge ρ (2) with hh6|hh6
-       ·rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (0) with hh8|hh8
-        ·linarith only[f0,f1,f14,f19,f20,f37,f6,hh6,hh8]
-        ·rcases lt_or_ge ρ (1) with hh9|hh9
-         ·linarith only[bad,f0,f1,f10,f14,f16,f19,f20,f26,f35,f4,f9,hh5,hh9]
-         ·linarith only[bad,f0,f1,f10,f16,f18,f20,f26,f35,f37,f4,f6,f9,hh5,hh8,hh9]
-       ·rcases lt_or_ge (τ/4) (2) with hh8|hh8
-        ·linarith only[bad,f0,f10,f16,f18,f26,f34,f36,f4,f5,f6,f9,hh1,hh6,hh8]
-        ·rcases f17 with f17|f17|f17
-         ·linarith only[f17,f34,hh8]
-         ·rcases lt_or_ge (τ/2) (5) with hh10|hh10
-          ·linarith only[f11,f17,hh10]
-          ·rcases lt_or_ge (τ/4) (3) with hh11|hh11
-           ·linarith only[f11,f34,hh10,hh11]
-           ·rcases lt_or_ge ρ (5) with hh13|hh13
-            ·linarith only[bad,f0,f10,f14,f16,f18,f20,f26,f34,f4,f9,hh11,hh13]
-            ·rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (-4) with hh14|hh14
-             ·linarith only[bad,f0,f1,f10,f16,f18,f20,f26,f36,f37,f4,f5,f6,f9,hh1,hh14]
-             ·linarith only[bad,f0,f1,f10,f16,f18,f20,f26,f36,f37,f4,f6,f9,hh1,hh13,hh14]
-         ·linarith only[bad,f10,f13,f17,f18,f20,f25,f26,f34,f5,f9,hh8]
-      ·rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (1) with hh6|hh6
-       ·linarith only[bad,f0,f1,f10,f13,f15,f18,f26,f34,f35,f37,f4,f6,f9,hh4,hh5,hh6]
-       ·linarith only[bad,f0,f1,f10,f13,f15,f16,f18,f20,f26,f37,f4,f6,f9,hh6]
-    ·linarith only[bad,f10,f13,f15,f18,f19,f20,f26,f36,f4,f6,f9,hh1]
-    ·linarith only[bad,f10,f13,f15,f18,f19,f20,f26,f4,f5,f9]
+ have bad : 0 ≤ -1-(293363*((8*a+20*ρ-8*τ))+1781030*(H)-127934*(a)-16585*(y)-1653038*(τ)+2066311*((excess65 4 τ))+31942*(i)+98022*(m)-972057*((a%2))-243573*(if (1:ℤ) ≤ a then (1:ℤ) else 0)+0) := by clear * - bad64;omega
+ rcases f25 with f25|f25;rcases f19 with f19|f19;linarith only[bad,f10,f13,f14,f15,f19,f25,f5,f9];rcases lt_or_ge (τ/2) (1) with hh3|hh3;linarith only[f11,f19,hh3];rcases lt_or_ge (τ/4) (1) with hh4|hh4;linarith only[f11,f34,hh3,hh4];rcases lt_or_ge (t/2) (1) with hh5|hh5;linarith only[f13,f19,f36,f6,f7,hh5];rcases lt_or_ge ρ (2) with hh6|hh6;linarith only[f0,f14,f25,f34,hh4,hh6];rcases lt_or_ge (τ/4) (2) with hh7|hh7;linarith only[bad,f0,f10,f16,f18,f25,f34,f36,f5,f6,f9,hh5,hh6,hh7];linarith only[bad,f10,f14,f16,f18,f25,f34,f36,f5,f6,f9,hh5,hh7];rcases lt_or_ge (t/2) (1) with hh1|hh1;linarith only[f13,f18,f25,f36,f6,hh1];rcases f19 with f19|f19;rcases f21 with f21|f21;linarith only[f19,f21];rcases lt_or_ge (ρ/2) (-1) with hh4|hh4;linarith only[bad,f0,f10,f12,f13,f15,f19,f21,f26,f4,f9,hh4];rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (2) with hh5|hh5;linarith only[bad,f0,f1,f10,f15,f18,f19,f21,f26,f36,f37,f4,f6,f9,hh1,hh5];linarith only[bad,f0,f1,f10,f12,f13,f15,f19,f26,f37,f4,f6,f9,hh4,hh5];rcases f20 with f20|f20|f20|f20;linarith only[f19,f20];rcases lt_or_ge (τ/4) (1) with hh4|hh4;linarith only[f19,f34,hh4];rcases lt_or_ge ((a+y+ρ-2*τ)/2) (-1) with hh5|hh5;rcases lt_or_ge ρ (2) with hh6|hh6;rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (0) with hh8|hh8;linarith only[f0,f1,f14,f19,f20,f37,f6,hh6,hh8];rcases lt_or_ge ρ (1) with hh9|hh9;linarith only[bad,f0,f1,f10,f14,f16,f19,f20,f26,f35,f4,f9,hh5,hh9];linarith only[bad,f0,f1,f10,f16,f18,f20,f26,f35,f37,f4,f6,f9,hh5,hh8,hh9];rcases lt_or_ge (τ/4) (2) with hh8|hh8;linarith only[bad,f0,f10,f16,f18,f26,f34,f36,f4,f5,f6,f9,hh1,hh6,hh8];rcases f17 with f17|f17|f17;linarith only[f17,f34,hh8];rcases lt_or_ge (τ/2) (5) with hh10|hh10;linarith only[f11,f17,hh10];rcases lt_or_ge (τ/4) (3) with hh11|hh11;linarith only[f11,f34,hh10,hh11];rcases lt_or_ge ρ (5) with hh13|hh13;linarith only[bad,f0,f10,f14,f16,f18,f20,f26,f34,f4,f9,hh11,hh13];rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (-4) with hh14|hh14;linarith only[bad,f0,f1,f10,f16,f18,f20,f26,f36,f37,f4,f5,f6,f9,hh1,hh14];linarith only[bad,f0,f1,f10,f16,f18,f20,f26,f36,f37,f4,f6,f9,hh1,hh13,hh14];linarith only[bad,f10,f13,f17,f18,f20,f25,f26,f34,f5,f9,hh8];rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (1) with hh6|hh6;linarith only[bad,f0,f1,f10,f13,f15,f18,f26,f34,f35,f37,f4,f6,f9,hh4,hh5,hh6];linarith only[bad,f0,f1,f10,f13,f15,f16,f18,f20,f26,f37,f4,f6,f9,hh6];linarith only[bad,f10,f13,f15,f18,f19,f20,f26,f36,f4,f6,f9,hh1];linarith only[bad,f10,f13,f15,f18,f19,f20,f26,f4,f5,f9]
 
 private theorem rowFour68_3 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 3 l a H ρ τ y t φ i m) (dv:(4:ℤ)∣τ)
  (lev:3 ≤ l∧l ≤ 4) :
- 0  ≤  294370*((8*a+20*ρ-8*τ))+1785736*(H)-140696*(a)-13449*(y)-1641698*(τ)+2052123*((excess65 4 τ))+26885*(i)+81486*(m)-977347*((a%2))-4405326:=by
+ 0  ≤  293363*((8*a+20*ρ-8*τ))+1781030*(H)-127934*(a)-16585*(y)-1653038*(τ)+2066311*((excess65 4 τ))+31942*(i)+98022*(m)-972057*((a%2))-4361081:=by
  have ha:=s.ha
  have ht:=s.ht
  have mn:=s.mn
@@ -1306,40 +918,13 @@ private theorem rowFour68_3 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  have f25 : 0 ≤ t-2*(t/2) ∧ 0 ≤ -(t-2*(t/2)) := by clear * - sz;omega
  have f26 : 0 ≤ (a+y+ρ-2*τ)+t-4*((a+y+ρ-2*τ+t)/4) ∧ 0 ≤ -((a+y+ρ-2*τ)+t-4*((a+y+ρ-2*τ+t)/4)) := by clear * - hrz;omega
  by_contra! bad64
- have bad : 0 ≤ -1-(294370*((8*a+20*ρ-8*τ))+1785736*(H)-140696*(a)-13449*(y)-1641698*(τ)+2052123*((excess65 4 τ))+26885*(i)+81486*(m)-977347*((a%2))-4405326) := by clear * - bad64;omega
- rcases lt_or_ge ρ (1) with hh0|hh0
- ·linarith only[f0,f14,f21,f8,hh0]
- ·rcases f19 with f19|f19
-  ·linarith only[bad,f0,f10,f13,f15,f19,f21,f5,f9,hh0]
-  ·rcases lt_or_ge (τ/2) (1) with hh2|hh2
-   ·linarith only[f11,f19,hh2]
-   ·rcases lt_or_ge (τ/4) (1) with hh3|hh3
-    ·linarith only[f11,f23,hh2,hh3]
-    ·rcases lt_or_ge (t/2) (1) with hh4|hh4
-     ·linarith only[f13,f19,f21,f25,f6,hh4]
-     ·rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (0) with hh6|hh6
-      ·rcases lt_or_ge ρ (3) with hh7|hh7
-       ·linarith only[f0,f1,f14,f19,f21,f25,f26,hh4,hh6,hh7]
-       ·rcases lt_or_ge (τ/4) (2) with hh8|hh8
-        ·linarith only[f1,f19,f21,f23,f25,f26,hh4,hh6,hh7,hh8]
-        ·rcases f17 with f17|f17|f17
-         ·linarith only[f17,f23,hh8]
-         ·rcases lt_or_ge (τ/2) (5) with hh10|hh10
-          ·linarith only[f11,f17,hh10]
-          ·rcases lt_or_ge (τ/4) (3) with hh11|hh11
-           ·linarith only[f11,f23,hh10,hh11]
-           ·rcases lt_or_ge ((a+y+ρ-2*τ)/2) (-8) with hh12|hh12
-            ·rcases lt_or_ge (ρ) (6) with ht0|ht0
-             ·linarith only[f14,f19,f21,f24,hh12,ht0]
-             ·linarith only[bad,f10,f14,f16,f18,f21,f25,f4,f6,f9,hh4,ht0]
-            ·linarith only[bad,f0,f1,f10,f16,f18,f21,f23,f24,f25,f4,f6,f9,hh11,hh12,hh4]
-         ·linarith only[bad,f10,f13,f14,f17,f18,f21,f23,f4,f9,hh8]
-      ·linarith only[bad,f0,f1,f10,f14,f15,f18,f21,f23,f26,f4,f6,f9,hh3,hh6]
+ have bad : 0 ≤ -1-(293363*((8*a+20*ρ-8*τ))+1781030*(H)-127934*(a)-16585*(y)-1653038*(τ)+2066311*((excess65 4 τ))+31942*(i)+98022*(m)-972057*((a%2))-4361081) := by clear * - bad64;omega
+ rcases lt_or_ge ρ (1) with hh0|hh0;linarith only[f0,f14,f21,f8,hh0];rcases f19 with f19|f19;linarith only[bad,f0,f10,f13,f15,f19,f21,f5,f9,hh0];rcases lt_or_ge (τ/2) (1) with hh2|hh2;linarith only[f11,f19,hh2];rcases lt_or_ge (τ/4) (1) with hh3|hh3;linarith only[f11,f23,hh2,hh3];rcases lt_or_ge (t/2) (1) with hh4|hh4;linarith only[f13,f19,f21,f25,f6,hh4];rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (0) with hh6|hh6;rcases lt_or_ge ρ (3) with hh7|hh7;linarith only[f0,f1,f14,f19,f21,f25,f26,hh4,hh6,hh7];rcases lt_or_ge (τ/4) (2) with hh8|hh8;linarith only[f1,f19,f21,f23,f25,f26,hh4,hh6,hh7,hh8];rcases f17 with f17|f17|f17;linarith only[f17,f23,hh8];rcases lt_or_ge (τ/2) (5) with hh10|hh10;linarith only[f11,f17,hh10];rcases lt_or_ge (τ/4) (3) with hh11|hh11;linarith only[f11,f23,hh10,hh11];rcases lt_or_ge ((a+y+ρ-2*τ)/2) (-8) with hh12|hh12;rcases lt_or_ge (ρ) (6) with ht0|ht0;linarith only[f14,f19,f21,f24,hh12,ht0];linarith only[bad,f10,f14,f16,f18,f21,f25,f4,f6,f9,hh4,ht0];linarith only[bad,f0,f1,f10,f16,f18,f21,f23,f24,f25,f4,f6,f9,hh11,hh12,hh4];linarith only[bad,f10,f13,f14,f17,f18,f21,f23,f4,f9,hh8];linarith only[bad,f0,f1,f10,f14,f15,f18,f21,f23,f26,f4,f6,f9,hh3,hh6]
 
 private theorem rowFour68_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 4 l a H ρ τ y t φ i m) (dv:(4:ℤ)∣τ)
  (lev:3 ≤ l∧l ≤ 4) :
- 0  ≤  294370*((8*a+20*ρ-8*τ))+1785736*(H)-140696*(a)-13449*(y)-1641698*(τ)+2052123*((excess65 4 τ))+26885*(i)+81486*(m)-977347*((a%2))+0:=by
+ 0  ≤  293363*((8*a+20*ρ-8*τ))+1781030*(H)-127934*(a)-16585*(y)-1653038*(τ)+2066311*((excess65 4 τ))+31942*(i)+98022*(m)-972057*((a%2))+0:=by
  have ha:=s.ha
  have ht:=s.ht
  have mn:=s.mn
@@ -1382,48 +967,12 @@ private theorem rowFour68_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  have f34 : 0 ≤ t-2*(t/2) ∧ 0 ≤ -(t-2*(t/2)) := by clear * - sz;omega
  have f35 : 0 ≤ (a+y+ρ-2*τ)+t-4*((a+y+ρ-2*τ+t)/4) ∧ 0 ≤ -((a+y+ρ-2*τ)+t-4*((a+y+ρ-2*τ+t)/4)) := by clear * - hrz;omega
  by_contra! bad64
- have bad : 0 ≤ -1-(294370*((8*a+20*ρ-8*τ))+1785736*(H)-140696*(a)-13449*(y)-1641698*(τ)+2052123*((excess65 4 τ))+26885*(i)+81486*(m)-977347*((a%2))+0) := by clear * - bad64;omega
+ have bad : 0 ≤ -1-(293363*((8*a+20*ρ-8*τ))+1781030*(H)-127934*(a)-16585*(y)-1653038*(τ)+2066311*((excess65 4 τ))+31942*(i)+98022*(m)-972057*((a%2))+0) := by clear * - bad64;omega
  rcases f21 with f21|f21
  ·rcases lt_or_ge (ρ/2) (0) with hh1|hh1
-  ·rcases lt_or_ge a (3) with hh2|hh2
-   ·linarith only[f0,f12,f14,f8,hh1,hh2]
-   ·rcases lt_or_ge t (2) with hh3|hh3
-    ·linarith only[f13,f18,f6,hh2,hh3]
-    ·rcases f19 with f19|f19
-     ·rcases lt_or_ge ((a+y+ρ-2*τ)/2) (2) with hh5|hh5
-      ·linarith only[bad,f0,f1,f10,f15,f19,f21,f33,f4,f6,f9,hh2,hh3,hh5]
-      ·rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (2) with hh6|hh6
-       ·linarith only[f33,f35,hh3,hh5,hh6]
-       ·rcases lt_or_ge t (4) with hh7|hh7
-        ·linarith only[bad,f0,f1,f10,f13,f15,f18,f35,f4,f6,f8,f9,hh6,hh7]
-        ·rcases lt_or_ge ρ (-2) with hh8|hh8
-         ·rcases lt_or_ge a (9) with hh9|hh9
-          ·linarith only[f0,f18,f21,f8,hh8,hh9]
-          ·rcases lt_or_ge (2*a+5*ρ-2*τ) (2) with hh10|hh10
-           ·linarith only[f18,f2,f21,hh10,hh9]
-           ·rcases lt_or_ge (t/2) (3) with hh11|hh11
-            ·linarith only[f13,f18,f34,f6,hh11,hh9]
-            ·rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (4) with hh12|hh12
-             ·linarith only[bad,f0,f1,f10,f15,f19,f2,f21,f34,f35,f4,f6,f9,hh10,hh11,hh12]
-             ·linarith only[bad,f0,f1,f10,f13,f15,f18,f19,f21,f35,f4,f6,f9,hh12]
-         ·linarith only[bad,f0,f10,f15,f18,f19,f21,f4,f6,f9,hh7,hh8]
-     ·rcases lt_or_ge (a/2) (2) with hh5|hh5
-      ·linarith only[bad,f0,f10,f12,f15,f19,f21,f3,f4,f6,f9,hh1,hh3,hh5]
-      ·rcases lt_or_ge t (3) with hh6|hh6
-       ·rcases f30 with f30|f30|f30
-        ·linarith only[bad,f0,f10,f12,f15,f18,f3,f30,f4,f6,f9,hh1,hh5,hh6]
-        ·linarith only[bad,f10,f13,f15,f19,f21,f3,f30,f6,f9,hh5,hh6]
-        ·linarith only[bad,f10,f13,f15,f19,f3,f30,f6,f8,f9,hh5,hh6]
-       ·rcases lt_or_ge (t/2) (2) with hh7|hh7
-        ·linarith only[f34,hh6,hh7]
-        ·rcases f30 with f30|f30|f30
-         ·linarith only[bad,f0,f10,f12,f15,f18,f21,f3,f30,f4,f9,hh1,hh5]
-         ·linarith only[bad,f10,f13,f15,f19,f21,f30,f34,f4,f6,f9,hh7]
-         ·linarith only[bad,f10,f13,f15,f19,f30,f34,f4,f6,f8,f9,hh7]
+  ·rcases lt_or_ge a (3) with hh2|hh2;linarith only[f0,f12,f14,f8,hh1,hh2];rcases lt_or_ge t (2) with hh3|hh3;linarith only[f13,f18,f6,hh2,hh3];rcases f19 with f19|f19;rcases lt_or_ge ((a+y+ρ-2*τ)/2) (2) with hh5|hh5;linarith only[bad,f0,f1,f10,f15,f19,f21,f33,f4,f6,f9,hh2,hh3,hh5];rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (2) with hh6|hh6;linarith only[f33,f35,hh3,hh5,hh6];rcases lt_or_ge t (4) with hh7|hh7;linarith only[bad,f0,f1,f10,f13,f15,f18,f35,f4,f6,f8,f9,hh6,hh7];rcases lt_or_ge ρ (-2) with hh8|hh8;rcases lt_or_ge a (9) with hh9|hh9;linarith only[f0,f18,f21,f8,hh8,hh9];rcases lt_or_ge (2*a+5*ρ-2*τ) (2) with hh10|hh10;linarith only[f18,f2,f21,hh10,hh9];rcases lt_or_ge (t/2) (3) with hh11|hh11;linarith only[f13,f18,f34,f6,hh11,hh9];rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (4) with hh12|hh12;linarith only[bad,f0,f1,f10,f15,f19,f2,f21,f34,f35,f4,f6,f9,hh10,hh11,hh12];linarith only[bad,f0,f1,f10,f13,f15,f18,f19,f21,f35,f4,f6,f9,hh12];linarith only[bad,f0,f10,f15,f18,f19,f21,f4,f6,f9,hh7,hh8];rcases lt_or_ge (a/2) (2) with hh5|hh5;linarith only[bad,f0,f10,f12,f15,f19,f21,f3,f4,f6,f9,hh1,hh3,hh5];rcases lt_or_ge t (3) with hh6|hh6;rcases f30 with f30|f30|f30;linarith only[bad,f0,f10,f12,f15,f18,f3,f30,f4,f6,f9,hh1,hh5,hh6];linarith only[bad,f10,f13,f15,f19,f21,f3,f30,f6,f9,hh5,hh6];linarith only[bad,f10,f13,f15,f19,f3,f30,f6,f8,f9,hh5,hh6];rcases lt_or_ge (t/2) (2) with hh7|hh7;linarith only[f34,hh6,hh7];rcases f30 with f30|f30|f30;linarith only[bad,f0,f10,f12,f15,f18,f21,f3,f30,f4,f9,hh1,hh5];linarith only[bad,f10,f13,f15,f19,f21,f30,f34,f4,f6,f9,hh7];linarith only[bad,f10,f13,f15,f19,f30,f34,f4,f6,f8,f9,hh7]
   ·rcases f19 with f19|f19
-   ·rcases lt_or_ge t (1) with hh3|hh3
-    ·linarith only[bad,f10,f13,f14,f15,f19,f21,f5,f6,f9,hh3]
-    ·linarith only[bad,f0,f10,f12,f13,f15,f18,f19,f5,f6,f9,hh1,hh3]
+   ·rcases lt_or_ge t (1) with hh3|hh3;linarith only[bad,f10,f13,f14,f15,f19,f21,f5,f6,f9,hh3];linarith only[bad,f0,f10,f12,f13,f15,f18,f19,f5,f6,f9,hh1,hh3]
    ·rcases f30 with f30|f30|f30
     ·rcases lt_or_ge τ (1) with hh4|hh4
      ·linarith only[bad,f10,f13,f15,f18,f21,f30,f5,f9,hh4]
@@ -1433,88 +982,9 @@ private theorem rowFour68_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
        ·linarith only[f11,f32,hh5,hh6]
        ·rcases lt_or_ge (8*a+20*ρ-8*τ) (22) with hh7|hh7
         ·rcases lt_or_ge (a+y+ρ-2*τ) (-6) with hh8|hh8
-         ·rcases lt_or_ge ((a+y+ρ-2*τ)/2) (-3) with hh9|hh9
-          ·rcases lt_or_ge (τ/2) (3) with hh11|hh11
-           ·linarith only[f0,f1,f11,f18,f21,f33,f7,hh11,hh9]
-           ·rcases lt_or_ge (τ/4) (2) with hh12|hh12
-            ·linarith only[f11,f32,hh11,hh12]
-            ·rcases f17 with f17|f17|f17
-             ·linarith only[f17,f32,hh12]
-             ·rcases lt_or_ge (τ/2) (5) with hh14|hh14
-              ·linarith only[f11,f17,hh14]
-              ·rcases lt_or_ge (τ/4) (3) with hh15|hh15
-               ·linarith only[f11,f32,hh14,hh15]
-               ·rcases lt_or_ge ρ (6) with hh16|hh16
-                ·rcases lt_or_ge (2*a+5*ρ-2*τ) (4) with hh17|hh17
-                 ·rcases lt_or_ge t (1) with hh18|hh18
-                  ·rcases lt_or_ge τ (13) with hh20|hh20
-                   ·rcases lt_or_ge ((a+y+ρ-2*τ)/2) (-9) with hh21|hh21
-                    ·linarith only[f0,f1,f18,f21,f33,f7,hh20,hh21]
-                    ·linarith only[f1,f13,f32,f33,f6,hh15,hh16,hh18,hh21]
-                   ·linarith only[f0,f18,f30,f6,hh16,hh18,hh20]
-                  ·rcases lt_or_ge (t/2) (1) with hh19|hh19
-                   ·linarith only[f34,hh18,hh19]
-                   ·rcases lt_or_ge H (1) with hh20|hh20
-                    ·linarith only[f2,f30,f34,f6,hh17,hh19,hh20]
-                    ·rcases lt_or_ge (τ/4) (4) with hh22|hh22
-                     ·rcases lt_or_ge t (3) with hh23|hh23
-                      ·rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (-3) with hh25|hh25
-                       ·rcases lt_or_ge (a/2) (1) with hh26|hh26
-                        ·linarith only[bad,f10,f16,f19,f21,f3,f32,f34,f4,f6,f9,hh15,hh19,hh26]
-                        ·linarith only[bad,f0,f1,f10,f16,f18,f21,f3,f32,f34,f35,f6,f9,hh19,hh22,hh25,hh26]
-                       ·linarith only[f0,f1,f19,f2,f32,f35,f6,hh15,hh17,hh20,hh23,hh25]
-                      ·linarith only[bad,f10,f16,f19,f21,f30,f32,f4,f6,f9,hh15,hh23]
-                     ·linarith only[bad,f0,f10,f16,f18,f21,f30,f32,f4,f9,hh16,hh22]
-                 ·rcases lt_or_ge ((a + y + ρ - 2*τ + t)/4) (-3) with ht0|ht0
-                  ·linarith only[bad,f10,f13,f16,f18,f32,f35,f4,f6,f9,hh15,hh17,ht0]
-                  ·linarith only[bad,f10,f13,f16,f19,f30,f32,f35,f4,f6,f9,hh15,ht0]
-                ·rcases lt_or_ge τ (14) with hh18|hh18
-                 ·linarith only[bad,f0,f10,f13,f16,f19,f5,f7,f9,hh16,hh18]
-                 ·rcases lt_or_ge (τ/4) (4) with hh19|hh19
-                  ·linarith only[f32,hh18,hh19]
-                  ·rcases lt_or_ge (ρ/2) (4) with hh21|hh21
-                   ·rcases lt_or_ge ρ (7) with hh22|hh22
-                    ·rcases lt_or_ge (t/2) (1) with hh23|hh23
-                     ·linarith only[f0,f18,f30,f32,f34,f6,hh19,hh22,hh23]
-                     ·linarith only[bad,f0,f10,f16,f19,f21,f30,f34,f4,f6,f9,hh16,hh23]
-                    ·rcases lt_or_ge (τ/4) (5) with hh23|hh23
-                     ·linarith only[bad,f0,f10,f13,f16,f19,f32,f5,f7,f9,hh22,hh23]
-                     ·linarith only[bad,f0,f10,f12,f16,f18,f21,f30,f32,f4,f9,hh21,hh23]
-                   ·linarith only[bad,f0,f10,f12,f13,f16,f18,f21,f30,f5,f9,hh21]
-             ·linarith only[bad,f10,f13,f17,f18,f21,f30,f32,f5,f9,hh12]
-          ·linarith only[f33,hh8,hh9]
-         ·rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (-1) with hh9|hh9
-          ·linarith only[f13,f18,f35,f6,f7,hh8,hh9]
-          ·rcases lt_or_ge (2*a+5*ρ-2*τ) (1) with hh10|hh10
-           ·linarith only[f0,f1,f19,f2,f21,f32,hh10,hh6,hh8]
-           ·rcases lt_or_ge (t/2) (1) with hh11|hh11
-            ·linarith only[f0,f1,f13,f19,f32,f34,f35,f6,hh11,hh6,hh7,hh9]
-            ·rcases lt_or_ge (ρ/2) (1) with hh12|hh12
-             ·rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (0) with hh13|hh13
-              ·linarith only[f0,f1,f12,f18,f2,f30,f35,f6,hh10,hh12,hh13]
-              ·rcases lt_or_ge (t/2) (2) with hh14|hh14
-               ·linarith only[f0,f1,f13,f19,f32,f34,f35,f6,hh13,hh14,hh6,hh7]
-               ·rcases lt_or_ge H (4) with hh15|hh15
-                ·rcases lt_or_ge τ (5) with hh16|hh16
-                 ·rcases lt_or_ge ((a+y+ρ-2*τ)/2) (-1) with hh17|hh17
-                  ·linarith only[f0,f1,f18,f30,f33,f34,f6,hh14,hh15,hh16,hh17]
-                  ·rcases lt_or_ge ((a + y + ρ - 2*τ + t)/4) (1) with ht0|ht0
-                   ·linarith only[f33,f34,f35,hh14,hh17,ht0]
-                   ·linarith only[bad,f10,f15,f19,f30,f34,f35,f4,f6,f9,hh14,hh7,ht0]
-                 ·linarith only[bad,f0,f1,f10,f16,f19,f30,f34,f35,f4,f6,f9,hh13,hh14,hh16]
-                ·linarith only[bad,f10,f15,f16,f19,f2,f21,f4,f9,hh10,hh15]
-             ·linarith only[bad,f0,f1,f10,f12,f16,f19,f34,f4,f6,f9,hh11,hh12,hh7,hh8]
-        ·rcases lt_or_ge (2*a+5*ρ-2*τ) (6) with hh8|hh8
-         ·linarith only[f2,hh7,hh8]
-         ·rcases lt_or_ge (t/2) (2) with hh9|hh9
-          ·rcases lt_or_ge ρ (2) with hh10|hh10
-           ·linarith only[f0,f13,f18,f2,f32,f34,f6,hh10,hh6,hh8,hh9]
-           ·rcases lt_or_ge (t/2) (1) with hh11|hh11
-            ·linarith only[bad,f10,f13,f15,f16,f18,f2,f34,f5,f6,f9,hh11,hh8]
-            ·rcases lt_or_ge (τ/4) (2) with ht0|ht0
-             ·linarith only[bad,f10,f16,f19,f32,f34,f4,f6,f9,hh10,hh11,hh8,ht0]
-             ·linarith only[bad,f10,f13,f16,f18,f32,f34,f4,f6,f9,hh8,hh9,ht0]
-          ·linarith only[bad,f10,f15,f16,f18,f2,f30,f34,f4,f6,f9,hh8,hh9]
+         ·rcases lt_or_ge ((a+y+ρ-2*τ)/2) (-3) with hh9|hh9;rcases lt_or_ge (τ/2) (3) with hh11|hh11;linarith only[f0,f1,f11,f18,f21,f33,f7,hh11,hh9];rcases lt_or_ge (τ/4) (2) with hh12|hh12;linarith only[f11,f32,hh11,hh12];rcases f17 with f17|f17|f17;linarith only[f17,f32,hh12];rcases lt_or_ge (τ/2) (5) with hh14|hh14;linarith only[f11,f17,hh14];rcases lt_or_ge (τ/4) (3) with hh15|hh15;linarith only[f11,f32,hh14,hh15];rcases lt_or_ge ρ (6) with hh16|hh16;rcases lt_or_ge (2*a+5*ρ-2*τ) (4) with hh17|hh17;rcases lt_or_ge t (1) with hh18|hh18;rcases lt_or_ge τ (13) with hh20|hh20;rcases lt_or_ge ((a+y+ρ-2*τ)/2) (-9) with hh21|hh21;linarith only[f0,f1,f18,f21,f33,f7,hh20,hh21];linarith only[f1,f13,f32,f33,f6,hh15,hh16,hh18,hh21];linarith only[f0,f18,f30,f6,hh16,hh18,hh20];rcases lt_or_ge (t/2) (1) with hh19|hh19;linarith only[f34,hh18,hh19];rcases lt_or_ge H (1) with hh20|hh20;linarith only[f2,f30,f34,f6,hh17,hh19,hh20];rcases lt_or_ge (τ/4) (4) with hh22|hh22;rcases lt_or_ge t (3) with hh23|hh23;rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (-3) with hh25|hh25;rcases lt_or_ge (a/2) (1) with hh26|hh26;linarith only[bad,f10,f16,f19,f21,f3,f32,f34,f4,f6,f9,hh15,hh19,hh26];linarith only[bad,f0,f1,f10,f16,f18,f21,f3,f32,f34,f35,f6,f9,hh19,hh22,hh25,hh26];linarith only[f0,f1,f19,f2,f32,f35,f6,hh15,hh17,hh20,hh23,hh25];linarith only[bad,f10,f16,f19,f21,f30,f32,f4,f6,f9,hh15,hh23];linarith only[bad,f0,f10,f16,f18,f21,f30,f32,f4,f9,hh16,hh22];rcases lt_or_ge ((a + y + ρ - 2*τ + t)/4) (-3) with ht0|ht0;linarith only[bad,f10,f13,f16,f18,f32,f35,f4,f6,f9,hh15,hh17,ht0];linarith only[bad,f10,f13,f16,f19,f30,f32,f35,f4,f6,f9,hh15,ht0];rcases lt_or_ge τ (14) with hh18|hh18;linarith only[bad,f0,f10,f13,f16,f19,f5,f7,f9,hh16,hh18];rcases lt_or_ge (τ/4) (4) with hh19|hh19;linarith only[f32,hh18,hh19];rcases lt_or_ge (ρ/2) (4) with hh21|hh21;rcases lt_or_ge ρ (7) with hh22|hh22;rcases lt_or_ge (t/2) (1) with hh23|hh23;linarith only[f0,f18,f30,f32,f34,f6,hh19,hh22,hh23];linarith only[bad,f0,f10,f16,f19,f21,f30,f34,f4,f6,f9,hh16,hh23];rcases lt_or_ge (τ/4) (5) with hh23|hh23;linarith only[bad,f0,f10,f13,f16,f19,f32,f5,f7,f9,hh22,hh23];linarith only[bad,f0,f10,f12,f16,f18,f21,f30,f32,f4,f9,hh21,hh23];linarith only[bad,f0,f10,f12,f13,f16,f18,f21,f30,f5,f9,hh21];linarith only[bad,f10,f13,f17,f18,f21,f30,f32,f5,f9,hh12];linarith only[f33,hh8,hh9]
+         ·rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (-1) with hh9|hh9;linarith only[f13,f18,f35,f6,f7,hh8,hh9];rcases lt_or_ge (2*a+5*ρ-2*τ) (1) with hh10|hh10;linarith only[f0,f1,f19,f2,f21,f32,hh10,hh6,hh8];rcases lt_or_ge (t/2) (1) with hh11|hh11;linarith only[f0,f1,f13,f19,f32,f34,f35,f6,hh11,hh6,hh7,hh9];rcases lt_or_ge (ρ/2) (1) with hh12|hh12;rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (0) with hh13|hh13;linarith only[f0,f1,f12,f18,f2,f30,f35,f6,hh10,hh12,hh13];rcases lt_or_ge (t/2) (2) with hh14|hh14;linarith only[f0,f1,f13,f19,f32,f34,f35,f6,hh13,hh14,hh6,hh7];rcases lt_or_ge H (4) with hh15|hh15;rcases lt_or_ge τ (5) with hh16|hh16;rcases lt_or_ge ((a+y+ρ-2*τ)/2) (-1) with hh17|hh17;linarith only[f0,f1,f18,f30,f33,f34,f6,hh14,hh15,hh16,hh17];rcases lt_or_ge ((a + y + ρ - 2*τ + t)/4) (1) with ht0|ht0;linarith only[f33,f34,f35,hh14,hh17,ht0];linarith only[bad,f10,f15,f19,f30,f34,f35,f4,f6,f9,hh14,hh7,ht0];linarith only[bad,f0,f1,f10,f16,f19,f30,f34,f35,f4,f6,f9,hh13,hh14,hh16];linarith only[bad,f10,f15,f16,f19,f2,f21,f4,f9,hh10,hh15];linarith only[bad,f0,f1,f10,f12,f16,f19,f34,f4,f6,f9,hh11,hh12,hh7,hh8]
+        ·rcases lt_or_ge (2*a+5*ρ-2*τ) (6) with hh8|hh8;linarith only[f2,hh7,hh8];rcases lt_or_ge (t/2) (2) with hh9|hh9;rcases lt_or_ge ρ (2) with hh10|hh10;linarith only[f0,f13,f18,f2,f32,f34,f6,hh10,hh6,hh8,hh9];rcases lt_or_ge (t/2) (1) with hh11|hh11;linarith only[bad,f10,f13,f15,f16,f18,f2,f34,f5,f6,f9,hh11,hh8];rcases lt_or_ge (τ/4) (2) with ht0|ht0;linarith only[bad,f10,f16,f19,f32,f34,f4,f6,f9,hh10,hh11,hh8,ht0];linarith only[bad,f10,f13,f16,f18,f32,f34,f4,f6,f9,hh8,hh9,ht0];linarith only[bad,f10,f15,f16,f18,f2,f30,f34,f4,f6,f9,hh8,hh9]
     ·linarith only[bad,f0,f10,f12,f13,f15,f19,f21,f30,f5,f9,hh1]
     ·linarith only[bad,f0,f10,f12,f13,f15,f19,f21,f30,f5,f9,hh1]
  ·rcases lt_or_ge (ρ/2) (0) with hh1|hh1
@@ -1528,109 +998,13 @@ private theorem rowFour68_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
       ·rcases lt_or_ge (τ/4) (1) with hh6|hh6
        ·linarith only[f32,hh4,hh6]
        ·rcases lt_or_ge (a+y+ρ-2*τ) (-6) with hh7|hh7
-        ·rcases lt_or_ge ((a+y+ρ-2*τ)/2) (-3) with hh8|hh8
-         ·rcases lt_or_ge (τ/2) (3) with hh10|hh10
-          ·linarith only[f0,f1,f11,f14,f18,f33,f7,hh10,hh8]
-          ·rcases lt_or_ge (τ/4) (2) with hh11|hh11
-           ·linarith only[f11,f32,hh10,hh11]
-           ·rcases f17 with f17|f17|f17
-            ·linarith only[f17,f32,hh11]
-            ·rcases lt_or_ge (τ/2) (5) with hh13|hh13
-             ·linarith only[f11,f17,hh13]
-             ·rcases lt_or_ge (τ/4) (3) with hh14|hh14
-              ·linarith only[f11,f32,hh13,hh14]
-              ·rcases lt_or_ge (8*a+20*ρ-8*τ) (16) with hh15|hh15
-               ·rcases lt_or_ge ((a+y+ρ-2*τ)/2) (-9) with hh16|hh16
-                ·rcases lt_or_ge τ (13) with hh17|hh17
-                 ·linarith only[f0,f1,f14,f18,f33,f7,hh16,hh17]
-                 ·rcases lt_or_ge (τ/2) (7) with hh18|hh18
-                  ·linarith only[f11,hh17,hh18]
-                  ·rcases lt_or_ge (τ/4) (4) with hh19|hh19
-                   ·linarith only[f11,f32,hh18,hh19]
-                   ·rcases lt_or_ge (ρ/2) (4) with hh20|hh20
-                    ·rcases lt_or_ge (ρ/2) (3) with hh21|hh21
-                     ·linarith only[bad,f0,f10,f12,f14,f16,f19,f21,f32,f4,f9,hh19,hh21]
-                     ·rcases lt_or_ge ρ (7) with hh22|hh22
-                      ·rcases lt_or_ge (t/2) (1) with hh23|hh23
-                       ·linarith only[f0,f18,f21,f32,f34,f6,hh19,hh22,hh23]
-                       ·linarith only[bad,f0,f10,f12,f14,f16,f19,f21,f34,f4,f6,f9,hh21,hh23]
-                      ·rcases lt_or_ge (τ/4) (5) with hh23|hh23
-                       ·linarith only[bad,f0,f10,f13,f16,f19,f32,f5,f7,f9,hh22,hh23]
-                       ·linarith only[bad,f0,f10,f12,f16,f19,f21,f32,f4,f5,f9,hh20,hh23]
-                    ·linarith only[bad,f0,f10,f12,f13,f14,f16,f19,f21,f5,f9,hh20]
-                ·rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (-4) with hh17|hh17
-                 ·linarith only[f13,f18,f33,f35,f6,f7,hh16,hh17]
-                 ·rcases lt_or_ge (2*a+5*ρ-2*τ) (4) with hh18|hh18
-                  ·rcases lt_or_ge t (2) with hh19|hh19
-                   ·linarith only[f0,f1,f13,f19,f2,f32,f35,f6,hh14,hh17,hh18,hh19]
-                   ·rcases lt_or_ge H (1) with hh20|hh20
-                    ·linarith only[f19,f2,f21,f6,hh18,hh19,hh20]
-                    ·rcases lt_or_ge (a%2) (1) with hh21|hh21
-                     ·linarith only[bad,f10,f14,f16,f19,f21,f32,f6,f9,hh14,hh19,hh21]
-                     ·rcases lt_or_ge ((a+y+ρ-2*τ)/2) (-8) with hh22|hh22
-                      ·rcases lt_or_ge τ (13) with hh23|hh23
-                       ·rcases lt_or_ge (a/2) (1) with hh24|hh24
-                        ·linarith only[bad,f10,f14,f16,f19,f3,f32,f4,f6,f9,hh14,hh19,hh24]
-                        ·linarith only[bad,f0,f1,f10,f16,f18,f21,f3,f33,f9,hh21,hh22,hh23,hh24]
-                       ·linarith only[bad,f0,f1,f10,f16,f19,f21,f33,f4,f9,hh16,hh20,hh23]
-                      ·linarith only[bad,f0,f1,f10,f16,f19,f21,f32,f33,f4,f9,hh14,hh20,hh22]
-                  ·linarith only[f2,hh15,hh18]
-               ·rcases lt_or_ge ((a + y + ρ - 2*τ + t)/4) (-3) with ht0|ht0
-                ·linarith only[bad,f10,f13,f16,f18,f32,f35,f4,f6,f9,hh14,hh15,ht0]
-                ·linarith only[bad,f10,f13,f16,f19,f21,f32,f35,f4,f6,f9,hh14,ht0]
-            ·linarith only[bad,f10,f13,f14,f17,f19,f21,f32,f5,f9,hh11]
-         ·linarith only[f33,hh7,hh8]
-        ·rcases lt_or_ge a (4) with hh8|hh8
-         ·rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (0) with hh10|hh10
-          ·rcases lt_or_ge t (2) with hh11|hh11
-           ·rcases lt_or_ge (t/2) (1) with hh12|hh12
-            ·rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (-1) with hh13|hh13
-             ·linarith only[f13,f18,f35,f6,f7,hh13,hh7]
-             ·linarith only[bad,f0,f1,f10,f13,f15,f19,f32,f34,f35,f5,f6,f9,hh12,hh13,hh6]
-            ·linarith only[f34,hh11,hh12]
-           ·rcases lt_or_ge a (1) with hh12|hh12
-            ·linarith only[bad,f0,f1,f10,f14,f15,f19,f5,f6,f9,hh11,hh12,hh7]
-            ·rcases lt_or_ge (τ/2) (3) with hh13|hh13
-             ·linarith only[f0,f1,f11,f14,f18,f35,hh10,hh11,hh12,hh13]
-             ·linarith only[bad,f0,f1,f10,f11,f16,f19,f4,f6,f9,hh11,hh13,hh7,hh8]
-          ·linarith only[bad,f0,f1,f10,f14,f15,f19,f32,f35,f4,f6,f9,hh10,hh6,hh8]
-         ·rcases lt_or_ge (a/2) (2) with hh9|hh9
-          ·linarith only[f3,f4,hh8,hh9]
-          ·rcases f22 with f22|f22|f22
-           ·linarith only[f22,hh4]
-           ·rcases lt_or_ge (2*a+5*ρ-2*τ) (1) with hh11|hh11
-            ·linarith only[f2,f22,hh11]
-            ·rcases lt_or_ge (ρ/2) (1) with hh12|hh12
-             ·rcases lt_or_ge t (4) with hh13|hh13
-              ·rcases lt_or_ge (t/2) (2) with hh14|hh14
-               ·rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (0) with hh15|hh15
-                ·linarith only[f0,f1,f12,f18,f21,f34,f35,f6,hh12,hh14,hh15,hh8]
-                ·linarith only[bad,f0,f1,f10,f13,f15,f19,f3,f32,f34,f35,f6,f9,hh14,hh15,hh6,hh9]
-               ·linarith only[f34,hh13,hh14]
-              ·rcases lt_or_ge (a%2) (1) with hh14|hh14
-               ·linarith only[bad,f10,f15,f16,f19,f2,f21,f6,f9,hh11,hh13,hh14]
-               ·rcases lt_or_ge t (5) with hh15|hh15
-                ·rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (1) with hh16|hh16
-                 ·rcases lt_or_ge (τ/2) (3) with hh17|hh17
-                  ·linarith only[f0,f1,f11,f18,f21,f3,f35,f6,hh13,hh14,hh16,hh17,hh9]
-                  ·linarith only[bad,f10,f11,f16,f19,f21,f3,f4,f6,f9,hh13,hh17,hh9]
-                 ·linarith only[f33,f35,hh15,hh16,hh3]
-                ·linarith only[bad,f10,f15,f16,f19,f2,f21,f4,f6,f9,hh11,hh15]
-             ·linarith only[bad,f0,f1,f10,f12,f13,f16,f19,f3,f9,hh12,hh7,hh8,hh9]
-           ·linarith only[bad,f10,f15,f16,f19,f21,f22,f3,f9,hh8,hh9]
+        ·rcases lt_or_ge ((a+y+ρ-2*τ)/2) (-3) with hh8|hh8;rcases lt_or_ge (τ/2) (3) with hh10|hh10;linarith only[f0,f1,f11,f14,f18,f33,f7,hh10,hh8];rcases lt_or_ge (τ/4) (2) with hh11|hh11;linarith only[f11,f32,hh10,hh11];rcases f17 with f17|f17|f17;linarith only[f17,f32,hh11];rcases lt_or_ge (τ/2) (5) with hh13|hh13;linarith only[f11,f17,hh13];rcases lt_or_ge (τ/4) (3) with hh14|hh14;linarith only[f11,f32,hh13,hh14];rcases lt_or_ge (8*a+20*ρ-8*τ) (16) with hh15|hh15;rcases lt_or_ge ((a+y+ρ-2*τ)/2) (-9) with hh16|hh16;rcases lt_or_ge τ (13) with hh17|hh17;linarith only[f0,f1,f14,f18,f33,f7,hh16,hh17];rcases lt_or_ge (τ/2) (7) with hh18|hh18;linarith only[f11,hh17,hh18];rcases lt_or_ge (τ/4) (4) with hh19|hh19;linarith only[f11,f32,hh18,hh19];rcases lt_or_ge (ρ/2) (4) with hh20|hh20;rcases lt_or_ge (ρ/2) (3) with hh21|hh21;linarith only[bad,f0,f10,f12,f14,f16,f19,f21,f32,f4,f9,hh19,hh21];rcases lt_or_ge ρ (7) with hh22|hh22;rcases lt_or_ge (t/2) (1) with hh23|hh23;linarith only[f0,f18,f21,f32,f34,f6,hh19,hh22,hh23];linarith only[bad,f0,f10,f12,f14,f16,f19,f21,f34,f4,f6,f9,hh21,hh23];rcases lt_or_ge (τ/4) (5) with hh23|hh23;linarith only[bad,f0,f10,f13,f16,f19,f32,f5,f7,f9,hh22,hh23];linarith only[bad,f0,f10,f12,f16,f19,f21,f32,f4,f5,f9,hh20,hh23];linarith only[bad,f0,f10,f12,f13,f14,f16,f19,f21,f5,f9,hh20];rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (-4) with hh17|hh17;linarith only[f13,f18,f33,f35,f6,f7,hh16,hh17];rcases lt_or_ge (2*a+5*ρ-2*τ) (4) with hh18|hh18;rcases lt_or_ge t (2) with hh19|hh19;linarith only[f0,f1,f13,f19,f2,f32,f35,f6,hh14,hh17,hh18,hh19];rcases lt_or_ge H (1) with hh20|hh20;linarith only[f19,f2,f21,f6,hh18,hh19,hh20];rcases lt_or_ge (a%2) (1) with hh21|hh21;linarith only[bad,f10,f14,f16,f19,f21,f32,f6,f9,hh14,hh19,hh21];rcases lt_or_ge ((a+y+ρ-2*τ)/2) (-8) with hh22|hh22;rcases lt_or_ge τ (13) with hh23|hh23;rcases lt_or_ge (a/2) (1) with hh24|hh24;linarith only[bad,f10,f14,f16,f19,f3,f32,f4,f6,f9,hh14,hh19,hh24];linarith only[bad,f0,f1,f10,f16,f18,f21,f3,f33,f9,hh21,hh22,hh23,hh24];linarith only[bad,f0,f1,f10,f16,f19,f21,f33,f4,f9,hh16,hh20,hh23];linarith only[bad,f0,f1,f10,f16,f19,f21,f32,f33,f4,f9,hh14,hh20,hh22];linarith only[f2,hh15,hh18];rcases lt_or_ge ((a + y + ρ - 2*τ + t)/4) (-3) with ht0|ht0;linarith only[bad,f10,f13,f16,f18,f32,f35,f4,f6,f9,hh14,hh15,ht0];linarith only[bad,f10,f13,f16,f19,f21,f32,f35,f4,f6,f9,hh14,ht0];linarith only[bad,f10,f13,f14,f17,f19,f21,f32,f5,f9,hh11];linarith only[f33,hh7,hh8]
+        ·rcases lt_or_ge a (4) with hh8|hh8;rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (0) with hh10|hh10;rcases lt_or_ge t (2) with hh11|hh11;rcases lt_or_ge (t/2) (1) with hh12|hh12;rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (-1) with hh13|hh13;linarith only[f13,f18,f35,f6,f7,hh13,hh7];linarith only[bad,f0,f1,f10,f13,f15,f19,f32,f34,f35,f5,f6,f9,hh12,hh13,hh6];linarith only[f34,hh11,hh12];rcases lt_or_ge a (1) with hh12|hh12;linarith only[bad,f0,f1,f10,f14,f15,f19,f5,f6,f9,hh11,hh12,hh7];rcases lt_or_ge (τ/2) (3) with hh13|hh13;linarith only[f0,f1,f11,f14,f18,f35,hh10,hh11,hh12,hh13];linarith only[bad,f0,f1,f10,f11,f16,f19,f4,f6,f9,hh11,hh13,hh7,hh8];linarith only[bad,f0,f1,f10,f14,f15,f19,f32,f35,f4,f6,f9,hh10,hh6,hh8];rcases lt_or_ge (a/2) (2) with hh9|hh9;linarith only[f3,f4,hh8,hh9];rcases f22 with f22|f22|f22;linarith only[f22,hh4];rcases lt_or_ge (2*a+5*ρ-2*τ) (1) with hh11|hh11;linarith only[f2,f22,hh11];rcases lt_or_ge (ρ/2) (1) with hh12|hh12;rcases lt_or_ge t (4) with hh13|hh13;rcases lt_or_ge (t/2) (2) with hh14|hh14;rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (0) with hh15|hh15;linarith only[f0,f1,f12,f18,f21,f34,f35,f6,hh12,hh14,hh15,hh8];linarith only[bad,f0,f1,f10,f13,f15,f19,f3,f32,f34,f35,f6,f9,hh14,hh15,hh6,hh9];linarith only[f34,hh13,hh14];rcases lt_or_ge (a%2) (1) with hh14|hh14;linarith only[bad,f10,f15,f16,f19,f2,f21,f6,f9,hh11,hh13,hh14];rcases lt_or_ge t (5) with hh15|hh15;rcases lt_or_ge ((a+y+ρ-2*τ+t)/4) (1) with hh16|hh16;rcases lt_or_ge (τ/2) (3) with hh17|hh17;linarith only[f0,f1,f11,f18,f21,f3,f35,f6,hh13,hh14,hh16,hh17,hh9];linarith only[bad,f10,f11,f16,f19,f21,f3,f4,f6,f9,hh13,hh17,hh9];linarith only[f33,f35,hh15,hh16,hh3];linarith only[bad,f10,f15,f16,f19,f2,f21,f4,f6,f9,hh11,hh15];linarith only[bad,f0,f1,f10,f12,f13,f16,f19,f3,f9,hh12,hh7,hh8,hh9];linarith only[bad,f10,f15,f16,f19,f21,f22,f3,f9,hh8,hh9]
     ·linarith only[f33,hh2,hh3]
-   ·rcases lt_or_ge t (1) with hh3|hh3
-    ·linarith only[bad,f0,f1,f10,f13,f14,f15,f21,f5,f6,f9,hh2,hh3]
-    ·rcases f19 with f19|f19
-     ·linarith only[bad,f0,f10,f12,f13,f15,f18,f19,f5,f6,f9,hh1,hh3]
-     ·rcases lt_or_ge (τ/2) (1) with hh5|hh5
-      ·linarith only[bad,f0,f10,f11,f12,f15,f19,f4,f5,f6,f9,hh1,hh3,hh5]
-      ·rcases lt_or_ge (τ/4) (1) with ht0|ht0
-       ·linarith only[f11,f32,hh5,ht0]
-       ·linarith only[bad,f10,f13,f15,f19,f21,f32,f4,f9,hh2,ht0]
+   ·rcases lt_or_ge t (1) with hh3|hh3;linarith only[bad,f0,f1,f10,f13,f14,f15,f21,f5,f6,f9,hh2,hh3];rcases f19 with f19|f19;linarith only[bad,f0,f10,f12,f13,f15,f18,f19,f5,f6,f9,hh1,hh3];rcases lt_or_ge (τ/2) (1) with hh5|hh5;linarith only[bad,f0,f10,f11,f12,f15,f19,f4,f5,f6,f9,hh1,hh3,hh5];rcases lt_or_ge (τ/4) (1) with ht0|ht0;linarith only[f11,f32,hh5,ht0];linarith only[bad,f10,f13,f15,f19,f21,f32,f4,f9,hh2,ht0]
 
 theorem cert0 {h:ℤ} {l:ℕ} (level:h=4) (jl:3≤l∧l≤4):
- Check65 ⟨294370,1785736,-140696,-13449,-1641698,2052123,0⟩ corrected65 h l:=by
+ Check65 ⟨293363,1781030,-127934,-16585,-1653038,2066311,0⟩ corrected65 h l:=by
  subst h
  intro k a H ρ τ y t φ i m s dv
  have cap:=s.kind
@@ -1654,7 +1028,7 @@ theorem pay0 {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
  (invoice:∀ (p:Mix) (r:Rate),Check65 p r h l→
     r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
  (level:h=4) (jl:3≤l∧l≤4) (infty:A+4*R≤W-4):
- Rate.paid corrected65 3996640 W n0 n1 v den E i m:=by
+ Rate.paid corrected65 3999910 W n0 n1 v den E i m:=by
  have data:=invoice _ _ (cert0 level jl)
  obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
  unfold Rate.paid;simp only[Rate.total,Mix.eval] at data

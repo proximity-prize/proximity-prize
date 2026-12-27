@@ -1,248 +1,349 @@
-import ProximityPrize.SubmissionBinaryLower.TEdge70
+import ProximityPrize.SubmissionBinaryLower.EdgeBill70
+import ProximityPrize.SubmissionBinaryLower.Bare69
+import ProximityPrize.SubmissionBinaryLower.Price60
 set_option linter.all false
-set_option maxRecDepth 8200
-set_option maxHeartbeats 1800000
+set_option Elab.async false
+section ProofsEdgeDue0x70
+set_option linter.all false
+set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.T60
-variable {i v k r e w g a c x D h:ℤ}
-private theorem site14case0 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase070 i v k r e w g a c x D h)
- (height:h=256) : 0≤edgeRate14.value i v k r e g c x D:=by
- obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
- obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22⟩:=cur
- have t23:0≤h-256 ∧ 0≤256-h:=by omega
- have hg:¬0<g:=by omega
- suffices answer:0≤13*k+83*r-96*e-57*g+13*i-132*v+38*D+23*0+34*c+7*x by
-  simp only[EdgeRate70.value,edgeRate14,if_neg hg]
-  linarith only[answer]
- by_contra! hn
- have bad:0≤-1-(13*k+83*r-96*e-57*g+13*i-132*v+38*D+23*0+34*c+7*x):=by clear * - hn;omega
- rcases lt_or_ge ((r-e)/2) (0) with hh0|hh0
- ·linarith only[hh0,t12,t4,t5]
- ·rcases t21 with t21|t21|t21
-  ·rcases t15 with t15|t15
-   ·linarith only[bad,t10,t11,t13,t15,t2,t21,t23,t4,t6,t7,t9]
-   ·linarith only[bad,t0,t10,t11,t13,t15,t2,t21,t23,t4,t7,t9]
-  ·rcases t20 with t20|t20|t20|t20
-   ·linarith only[bad,t0,t10,t13,t14,t2,t20,t21,t23,t4,t5,t9]
-   ·linarith only[t20,t21,t23]
-   ·linarith only[bad,hh0,t0,t10,t11,t12,t13,t14,t2,t20,t23,t4,t9]
-   ·linarith only[bad,hh0,t0,t11,t12,t13,t14,t2,t20,t21,t23,t4,t9]
-  ·rcases t22 with t22|t22|t22
-   ·rcases lt_or_ge k (1) with hh3|hh3
-    ·rcases t16 with t16|t16
-     ·rcases t19 with t19|t19|t19|t19
-      ·linarith only[bad,t10,t13,t16,t19,t21,t22,t4,t7,t9]
-      ·linarith only[bad,hh0,t10,t12,t13,t16,t19,t21,t22,t7,t9]
-      ·linarith only[bad,t1,t10,t13,t19,t2,t21,t22,t4,t7,t9]
-      ·linarith only[bad,hh0,hh3,t10,t12,t13,t16,t19,t21,t22,t7,t9]
-     ·linarith only[hh3,t16,t21]
-    ·rcases t16 with t16|t16
-     ·linarith only[bad,hh0,hh3,t0,t10,t12,t13,t16,t22,t4,t9]
-     ·rcases lt_or_ge ((r-e)/2) (1) with hh5|hh5
-      ·linarith only[hh5,t12,t16,t4]
-      ·linarith only[bad,hh5,t0,t10,t12,t13,t16,t2,t21,t22,t9]
-   ·linarith only[t21,t22,t23]
-   ·linarith only[t21,t22,t23]
-private theorem site14case1 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase170 i v k r e w g a c x D h)
- (height:h=256) : 0≤edgeRate14.value i v k r e g c x D:=by
- obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
- obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28⟩:=cur
- have t29:0≤h-256 ∧ 0≤256-h:=by omega
- have hg:0<g:=by omega
- suffices answer:0≤13*k+83*r-96*e-57*g+13*i-132*v+38*D+23*e+34*c+7*x by
-  simp only[EdgeRate70.value,edgeRate14,if_pos hg]
-  linarith only[answer]
- by_contra! hn
- have bad:0≤-1-(13*k+83*r-96*e-57*g+13*i-132*v+38*D+23*e+34*c+7*x):=by clear * - hn;omega
- linarith only[bad,t0,t10,t11,t13,t2,t24,t29,t4,t6,t9]
-private theorem site14case2 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase270 i v k r e w g a c x D h)
- (height:h=256) : 0≤edgeRate14.value i v k r e g c x D:=by
- obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
- obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28,t29,t30⟩:=cur
- have t31:0≤h-256 ∧ 0≤256-h:=by omega
- have hg:0<g:=by omega
- suffices answer:0≤13*k+83*r-96*e-57*g+13*i-132*v+38*D+23*e+34*c+7*x by
-  simp only[EdgeRate70.value,edgeRate14,if_pos hg]
-  linarith only[answer]
- by_contra! hn
- have bad:0≤-1-(13*k+83*r-96*e-57*g+13*i-132*v+38*D+23*e+34*c+7*x):=by clear * - hn;omega
- rcases lt_or_ge ((r-e)/2) (0) with hh0|hh0
- ·linarith only[hh0,t12,t4,t5]
- ·rcases t26 with t26|t26
-  ·rcases t30 with t30|t30|t30|t30
-   ·rcases t17 with t17|t17|t17
-    ·linarith only[bad,t10,t14,t16,t17,t2,t24,t25,t31,t4,t5,t7]
-    ·linarith only[t17,t30,t31]
-    ·linarith only[bad,t10,t14,t17,t2,t24,t25,t30,t31,t4,t5,t7]
-   ·rcases t27 with t27|t27
-    ·rcases t17 with t17|t17|t17
-     ·linarith only[bad,t10,t16,t17,t2,t24,t25,t27,t31,t4,t5,t7]
-     ·linarith only[bad,hh0,t10,t12,t16,t17,t24,t27,t30,t5,t7]
-     ·linarith only[bad,t10,t17,t2,t24,t25,t27,t30,t31,t4,t5,t7]
-    ·rcases lt_or_ge ((r-e)/2) (1) with hh4|hh4
-     ·linarith only[hh4,t12,t27,t4]
-     ·rcases t17 with t17|t17|t17
-      ·linarith only[bad,t10,t14,t16,t17,t2,t24,t25,t27,t31,t4,t7]
-      ·linarith only[bad,hh4,t0,t10,t12,t14,t16,t17,t2,t24,t30,t7]
-      ·linarith only[bad,t0,t10,t17,t2,t24,t25,t27,t30,t31,t4,t7]
-   ·linarith only[bad,t1,t10,t13,t2,t24,t26,t30,t31,t4,t7,t8,t9]
-   ·linarith only[bad,t0,t10,t13,t2,t24,t26,t30,t31,t4,t7,t9]
-  ·rcases t30 with t30|t30|t30|t30
-   ·linarith only[bad,t10,t14,t16,t2,t24,t25,t26,t30,t31,t4,t7]
-   ·linarith only[bad,t10,t14,t16,t2,t24,t25,t26,t30,t31,t4,t7]
-   ·linarith only[bad,t10,t13,t14,t2,t24,t25,t30,t31,t4,t7,t8,t9]
-   ·linarith only[bad,t0,t10,t13,t2,t24,t25,t30,t31,t4,t7,t9]
-private theorem site14case3 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase370 i v k r e w g a c x D h)
- (height:h=256) : 0≤edgeRate14.value i v k r e g c x D:=by
- obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
- obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27⟩:=cur
- have t28:0≤h-256 ∧ 0≤256-h:=by omega
- have hg:0<g:=by omega
- suffices answer:0≤13*k+83*r-96*e-57*g+13*i-132*v+38*D+23*e+34*c+7*x by
-  simp only[EdgeRate70.value,edgeRate14,if_pos hg]
-  linarith only[answer]
- by_contra! hn
- have bad:0≤-1-(13*k+83*r-96*e-57*g+13*i-132*v+38*D+23*e+34*c+7*x):=by clear * - hn;omega
- rcases t18 with t18|t18|t18|t18
- ·linarith only[bad,t10,t11,t16,t18,t2,t24,t25,t26,t28,t4,t7,t8]
- ·linarith only[bad,t10,t13,t18,t2,t24,t25,t26,t28,t4,t7,t8,t9]
- ·rcases lt_or_ge r (717) with hh1|hh1
-  ·linarith only[hh1,t1,t13,t18,t2,t24,t28,t7,t8]
-  ·rcases t23 with t23|t23|t23|t23
-   ·linarith only[bad,hh1,t10,t11,t16,t18,t2,t23,t24,t28,t4,t7,t8]
-   ·linarith only[bad,hh1,t10,t2,t23,t24,t25,t26,t4,t7,t8,t9]
-   ·linarith only[bad,hh1,t10,t11,t13,t2,t23,t24,t28,t4,t7,t8,t9]
-   ·rcases t15 with t15|t15
-    ·linarith only[bad,hh1,t10,t11,t15,t16,t18,t2,t24,t28,t4,t7,t8]
-    ·rcases lt_or_ge k (665) with hh5|hh5
-     ·linarith only[bad,hh1,hh5,t1,t10,t11,t15,t16,t2,t23,t4,t7]
-     ·rcases lt_or_ge k (666) with hh6|hh6
-      ·rcases lt_or_ge i (1) with hh7|hh7
-       ·linarith only[bad,hh1,hh6,hh7,t1,t10,t11,t15,t16,t23,t4,t7]
-       ·linarith only[bad,hh1,hh5,hh7,t10,t11,t15,t16,t2,t28,t4]
-      ·rcases t27 with t27|t27
-       ·linarith only[bad,hh1,hh6,t0,t10,t11,t18,t24,t27,t28,t4,t8,t9]
-       ·rcases lt_or_ge ((r-e)/2) (359) with hh8|hh8
-        ·linarith only[hh6,hh8,t12,t13,t18,t24,t27,t28,t4]
-        ·linarith only[bad,hh8,t0,t10,t11,t12,t14,t15,t16,t2,t23,t24,t27,t28]
- ·linarith only[bad,t10,t11,t16,t18,t2,t24,t25,t26,t28,t4,t8,t9]
-theorem edgeRate14_good70 (height:h=256) : edgeRate14.Good h:=by
- refine ⟨by decide,by decide,by decide,by decide,?_⟩
- intro i v k r e w g a c x D facts
- rcases facts with ⟨base,cur|cur|cur|cur⟩
- ·exact site14case0 base cur height
- ·exact site14case1 base cur height
- ·exact site14case2 base cur height
- ·exact site14case3 base cur height
+open AlphaTerminalLog6430 B6430Wall1R BetaKernel.Table
+set_option maxHeartbeats 3600000
+set_option maxRecDepth 7500
+theorem edgeFit0 {x:ℕ→ℚ} {z:ℚ}
+ (base:BareCore69 x z) (gate:StableGuard63 x z)
+ (row0_31:107*0+87*0≤20*(x 10/2)+67*uDegree x-87*yDegree x-53*qDegree x+103*(x 4+x 5)-103*x 6+36*(-4)+51*(((x 15-2*x 19)))+26*((x 18-x 19)/2+yDegree x/4)+4*((6*(x 18-x 19)+yDegree x)/8))
+ (pay:EdgeLine0 x 0 0) : FitsBare69 x z := by
+ obtain ⟨lo,ll⟩:=pay
+ unfold yDegree at lo
+ unfold qDegree uDegree yDegree at ll row0_31
+ have div:=cut_disjunction base.row
+ obtain ⟨n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,_,_,_,s⟩:=base.row
+ unfold terminalSmall.Predicate0 at n0;unfold terminalSmall.Predicate1 at n1;unfold terminalSmall.Predicate2 at n3
+ unfold terminalSmall.Predicate8 at p8;unfold terminalSmall.Predicate9 at p9;unfold terminalSmall.Predicate10 at p10
+ unfold terminalSmall.Predicate11 at p11;unfold terminalSmall.Predicate12 at p12;unfold terminalSmall.Predicate13 at p13
+ unfold terminalSmall.Predicate14 at p14;unfold terminalSmall.Predicate15 at p15;unfold terminalSmall.Predicate16 at p16
+ unfold terminalSmall.Predicate17 at p17
+ have b1:=base.op1
+ have b2:=base.op2
+ have b3:=base.op3
+ simp only[directObjective,leadingObjective,evenObjective47] at b1 b2 b3
+ unfold sRow qDegree at s
+ rcases div with cc|⟨c,p,bb⟩
+ ·exfalso;linarith only[n3,p15,ll,p9,p11,lo,p10,gate.short63,p8,n0,row0_31,n1]
+ ·unfold terminalSmall.Predicate33 at c;unfold terminalSmall.Predicate35 at p
+  exfalso;linarith only[s,p8,n1,p14,p9,gate.short41b,p17,ll,p11,p15,p10,row0_31,n0]
+theorem edgePrice0 {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
+ (gate:StableGuard63 x z) (fit:FitsBare69 x z)
+ (mv:MoveBare69 x z ee db dt du ix sl back) (bound:du≤db)
+ (row0_31:107*db+87*(2*dt+du)≤20*(x 10/2)+67*uDegree x-87*yDegree x-53*qDegree x+103*(x 4+x 5)-103*x 6+36*(-4)+51*(((x 15-2*x 19)))+26*((x 18-x 19)/2+yDegree x/4)+4*((6*(x 18-x 19)+yDegree x)/8))
+ (pay:EdgeLine0 x db (2*dt+du)) :
+ Price60 (x 1) (x 4) (x 5) (x 6) db dt du ix back := by
+ have base:=mv.core
+ obtain ⟨lo,ll⟩:=pay
+ unfold yDegree at lo
+ unfold qDegree uDegree yDegree at ll row0_31
+ have div:=cut_disjunction base.row
+ obtain ⟨n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,_,_,_,s⟩:=base.row
+ unfold terminalSmall.Predicate0 at n0;unfold terminalSmall.Predicate1 at n1;unfold terminalSmall.Predicate2 at n3
+ unfold terminalSmall.Predicate8 at p8;unfold terminalSmall.Predicate9 at p9;unfold terminalSmall.Predicate10 at p10
+ unfold terminalSmall.Predicate11 at p11;unfold terminalSmall.Predicate12 at p12;unfold terminalSmall.Predicate13 at p13
+ unfold terminalSmall.Predicate14 at p14;unfold terminalSmall.Predicate15 at p15;unfold terminalSmall.Predicate16 at p16
+ unfold terminalSmall.Predicate17 at p17
+ have b1:=base.op1
+ have b2:=base.op2
+ have b3:=base.op3
+ simp only[directObjective,leadingObjective,evenObjective47] at b1 b2 b3
+ unfold sRow qDegree at s
+ rcases div with cc|⟨c,p,bb⟩
+ ·exfalso;linarith only[mv.dn,row0_31,lo,mv.un,mv.tn,p8,gate.short41b,p11,p9,n1,p10,ll,fit.high,n0,p15]
+ ·unfold terminalSmall.Predicate33 at c;unfold terminalSmall.Predicate35 at p
+  exfalso;linarith only[fit.high,mv.tn,p11,lo,mv.dn,n0,n1,p9,p10,p8,ll,p15,gate.short41b,row0_31,mv.un]
 end ProximityPrize.SubmissionBinaryLower.T60
+end ProofsEdgeDue0x70
 
+section ProofsEdgeDue3x70
 set_option linter.all false
-set_option maxRecDepth 8200
-set_option maxHeartbeats 1800000
+set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.T60
-variable {i v k r e w g a c x D h:ℤ}
-def auxRaterow14_83 : EdgeRate70 :=⟨142,929,-1071,-637,1376,-1296,425,2000,319,71⟩
-private theorem siterow14_83case0 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase070 i v k r e w g a c x D h)
- (height:h=256) : 0≤auxRaterow14_83.value i v k r e g c x D:=by
- obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
- obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22⟩:=cur
- have t23:0≤h-256 ∧ 0≤256-h:=by omega
- have hg:¬0<g:=by omega
- suffices answer:0≤142*k+929*r-1071*e-637*g+1376*i-1296*v+425*D+2000*0+319*c+71*x by
-  simp only[EdgeRate70.value,auxRaterow14_83,if_neg hg]
-  linarith only[answer]
- by_contra! hn
- have bad:0≤-1-(142*k+929*r-1071*e-637*g+1376*i-1296*v+425*D+2000*0+319*c+71*x):=by clear * - hn;omega
- rcases lt_or_ge ((r-e)/2) (0) with hh0|hh0
- ·linarith only[hh0,t12,t4,t5]
- ·rcases t21 with t21|t21|t21
-  ·rcases t15 with t15|t15
-   ·linarith only[bad,t10,t11,t13,t15,t2,t21,t23,t4,t6,t7,t9]
-   ·linarith only[bad,t0,t10,t11,t13,t15,t2,t21,t23,t4,t7,t9]
-  ·rcases t20 with t20|t20|t20|t20
-   ·linarith only[bad,t0,t10,t13,t14,t2,t20,t21,t23,t4,t5,t9]
-   ·linarith only[t20,t21,t23]
-   ·rcases t16 with t16|t16
-    ·linarith only[bad,hh0,t0,t10,t11,t12,t13,t14,t16,t20,t23,t4,t9]
-    ·linarith only[bad,t0,t10,t11,t13,t16,t2,t20,t23,t4,t9]
-   ·rcases t16 with t16|t16
-    ·linarith only[bad,hh0,t0,t11,t12,t13,t14,t16,t20,t21,t23,t4,t9]
-    ·linarith only[bad,t0,t11,t13,t16,t2,t20,t21,t23,t4,t9]
-  ·rcases t22 with t22|t22|t22
-   ·rcases lt_or_ge k (1) with hh3|hh3
-    ·linarith only[bad,hh0,hh3,t0,t10,t12,t13,t21,t22,t5,t7,t9]
-    ·rcases t16 with t16|t16
-     ·linarith only[bad,hh0,hh3,t0,t10,t12,t13,t16,t22,t4,t9]
-     ·rcases lt_or_ge ((r-e)/2) (1) with hh5|hh5
-      ·linarith only[hh5,t12,t16,t4]
-      ·linarith only[bad,hh5,t0,t10,t12,t13,t16,t2,t21,t22,t9]
-   ·linarith only[t21,t22,t23]
-   ·linarith only[t21,t22,t23]
-private theorem siterow14_83case1 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase170 i v k r e w g a c x D h)
- (height:h=256) : 0≤auxRaterow14_83.value i v k r e g c x D:=by
- obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
- obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28⟩:=cur
- have t29:0≤h-256 ∧ 0≤256-h:=by omega
- have hg:0<g:=by omega
- suffices answer:0≤142*k+929*r-1071*e-637*g+1376*i-1296*v+425*D+2000*e+319*c+71*x by
-  simp only[EdgeRate70.value,auxRaterow14_83,if_pos hg]
-  linarith only[answer]
- by_contra! hn
- have bad:0≤-1-(142*k+929*r-1071*e-637*g+1376*i-1296*v+425*D+2000*e+319*c+71*x):=by clear * - hn;omega
- linarith only[bad,t0,t10,t11,t13,t14,t2,t24,t29,t6,t9]
-private theorem siterow14_83case2 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase270 i v k r e w g a c x D h)
- (height:h=256) : 0≤auxRaterow14_83.value i v k r e g c x D:=by
- obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
- obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28,t29,t30⟩:=cur
- have t31:0≤h-256 ∧ 0≤256-h:=by omega
- have hg:0<g:=by omega
- suffices answer:0≤142*k+929*r-1071*e-637*g+1376*i-1296*v+425*D+2000*e+319*c+71*x by
-  simp only[EdgeRate70.value,auxRaterow14_83,if_pos hg]
-  linarith only[answer]
- by_contra! hn
- have bad:0≤-1-(142*k+929*r-1071*e-637*g+1376*i-1296*v+425*D+2000*e+319*c+71*x):=by clear * - hn;omega
- rcases lt_or_ge w (263) with hh0|hh0
- ·rcases t26 with t26|t26
-  ·rcases t30 with t30|t30|t30|t30
-   ·rcases t17 with t17|t17|t17
-    ·linarith only[bad,t0,t10,t14,t16,t17,t24,t25,t31,t4,t5,t7]
-    ·linarith only[t17,t30,t31]
-    ·linarith only[bad,t0,t10,t14,t17,t24,t25,t30,t31,t4,t5,t7]
-   ·rcases t17 with t17|t17|t17
-    ·linarith only[bad,t0,t10,t14,t16,t17,t24,t25,t31,t4,t5,t7]
-    ·linarith only[bad,t0,t10,t14,t16,t17,t24,t30,t31,t4,t5,t7]
-    ·linarith only[bad,t0,t10,t14,t17,t24,t25,t30,t31,t4,t5,t7]
-   ·linarith only[bad,t0,t10,t13,t14,t24,t26,t3,t30,t31,t7,t8,t9]
-   ·linarith only[bad,t0,t10,t13,t14,t2,t24,t26,t30,t31,t7,t9]
-  ·rcases t30 with t30|t30|t30|t30
-   ·linarith only[bad,t0,t10,t14,t16,t2,t24,t25,t26,t30,t31,t7]
-   ·linarith only[bad,t0,t10,t14,t16,t2,t24,t25,t26,t30,t31,t7]
-   ·linarith only[bad,hh0,t0,t10,t13,t14,t24,t25,t30,t31,t7,t8,t9]
-   ·linarith only[bad,t0,t10,t13,t14,t2,t24,t25,t30,t31,t7,t9]
- ·linarith only[bad,hh0,t1,t10,t16,t2,t24,t25,t3,t31,t7,t9]
-private theorem siterow14_83case3 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase370 i v k r e w g a c x D h)
- (height:h=256) : 0≤auxRaterow14_83.value i v k r e g c x D:=by
- obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
- obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27⟩:=cur
- have t28:0≤h-256 ∧ 0≤256-h:=by omega
- have hg:0<g:=by omega
- suffices answer:0≤142*k+929*r-1071*e-637*g+1376*i-1296*v+425*D+2000*e+319*c+71*x by
-  simp only[EdgeRate70.value,auxRaterow14_83,if_pos hg]
-  linarith only[answer]
- by_contra! hn
- have bad:0≤-1-(142*k+929*r-1071*e-637*g+1376*i-1296*v+425*D+2000*e+319*c+71*x):=by clear * - hn;omega
- rcases t18 with t18|t18|t18|t18
- ·linarith only[bad,t0,t10,t11,t16,t18,t24,t25,t26,t28,t3,t7,t8]
- ·linarith only[bad,t0,t10,t13,t18,t24,t25,t26,t28,t3,t7,t8,t9]
- ·rcases lt_or_ge ((r-e)/2) (359) with hh1|hh1
-  ·linarith only[bad,hh1,t0,t1,t10,t11,t12,t13,t18,t24,t28,t7,t8,t9]
-  ·linarith only[bad,hh1,t0,t10,t11,t12,t14,t16,t18,t24,t28,t3,t7,t8]
- ·linarith only[bad,t0,t10,t11,t16,t18,t24,t25,t26,t28,t3,t8,t9]
-theorem auxRaterow14_83_good70 (height:h=256) : auxRaterow14_83.Good h:=by
- refine ⟨by decide,by decide,by decide,by decide,?_⟩
- intro i v k r e w g a c x D facts
- rcases facts with ⟨base,cur|cur|cur|cur⟩
- ·exact siterow14_83case0 base cur height
- ·exact siterow14_83case1 base cur height
- ·exact siterow14_83case2 base cur height
- ·exact siterow14_83case3 base cur height
+open AlphaTerminalLog6430 B6430Wall1R BetaKernel.Table
+set_option maxHeartbeats 3600000
+set_option maxRecDepth 7500
+theorem edgeFit3 {x:ℕ→ℚ} {z:ℚ}
+ (base:BareCore69 x z) (gate:StableGuard63 x z)
+ (pay:EdgeLine3 x 0 0) : FitsBare69 x z := by
+ obtain ⟨lo,hi,ll,row4_83,e72row5_72345⟩:=pay
+ unfold yDegree at lo hi
+ unfold qDegree uDegree yDegree at ll row4_83 e72row5_72345
+ have div:=cut_disjunction base.row
+ obtain ⟨n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,_,_,_,s⟩:=base.row
+ unfold terminalSmall.Predicate0 at n0;unfold terminalSmall.Predicate1 at n1;unfold terminalSmall.Predicate2 at n3
+ unfold terminalSmall.Predicate8 at p8;unfold terminalSmall.Predicate9 at p9;unfold terminalSmall.Predicate10 at p10
+ unfold terminalSmall.Predicate11 at p11;unfold terminalSmall.Predicate12 at p12;unfold terminalSmall.Predicate13 at p13
+ unfold terminalSmall.Predicate14 at p14;unfold terminalSmall.Predicate15 at p15;unfold terminalSmall.Predicate16 at p16
+ unfold terminalSmall.Predicate17 at p17
+ have b1:=base.op1
+ have b2:=base.op2
+ have b3:=base.op3
+ simp only[directObjective,leadingObjective,evenObjective47] at b1 b2 b3
+ unfold sRow qDegree at s
+ rcases div with cc|⟨c,p,bb⟩
+ ·refine ⟨?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
+  ·linarith only[base.tight42,hi,n3,p8,p9,p10,p11,p14,p15,e72row5_72345]
+  ·linarith only[gate.short63,gate.cross15,hi,n0,n1,p8,p9,p10,p11,p13,p14,p15,row4_83]
+  ·linarith only[n0,n3,p8,p9,p10,p11,p14,p15,gate.short41b,gate.cross15,hi,ll]
+  ·linarith only[gate.short63,gate.cross15,hi,n0,n1,p8,p9,p10,p11,p14,p15,e72row5_72345]
+  ·linarith only[gate.short63,gate.cross22,hi,n0,n1,p8,p9,p10,p11,p14,p15,e72row5_72345]
+  ·linarith only[n0,n3,p8,p9,p10,p11,p14,p15,gate.short41b,gate.cross15,hi,ll]
+  ·linarith only[n0,n3,p8,p9,p10,p11,p14,p15,gate.short41b,gate.cross15,hi,ll]
+  ·linarith only[gate.short63,gate.cross15,hi,n0,n1,p8,p9,p10,p11,p14,p15,row4_83]
+  ·linarith only[n0,n1,p8,p9,p10,p11,p13,p14,p15,p16,cc,gate.short41b,gate.cross15,hi,ll]
+  ·linarith only[n0,n3,p8,p9,p10,p11,p13,p14,p15,p16,cc,gate.short41b,hi,ll]
+  ·linarith only[gate.short63,hi,n0,n1,p8,p9,p10,p11,p14,p15,p17,row4_83,le_max_left (x 6) (x 23),le_max_right (0:ℚ) (max (x 6) (x 23))]
+  ·left;linarith only[n0,n1,p8,p9,p10,p11,p13,p14,p15,p16,cc,gate.short41b,gate.cross15,hi,ll]
+ ·unfold terminalSmall.Predicate33 at c;unfold terminalSmall.Predicate35 at p
+  refine ⟨?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
+  ·linarith only[base.tight42,hi,n3,p8,p9,p10,p11,p14,p15,e72row5_72345]
+  ·linarith only[gate.short63,hi,n0,n1,p9,p10,p11,p13,p14,p15,p16,s,c,p,row4_83]
+  ·linarith only[n0,n3,p9,p10,p11,p13,p14,p15,p16,c,p,gate.short41b,gate.cross15,hi,ll]
+  ·linarith only[gate.short63,gate.cross15,hi,n0,n1,p9,p10,p11,p13,p14,p15,p16,c,p,e72row5_72345]
+  ·linarith only[gate.short63,gate.cross22,hi,n0,n1,p9,p10,p11,p13,p14,p15,p16,c,p,e72row5_72345]
+  ·linarith only[n0,n3,p9,p10,p11,p13,p14,p15,p16,c,p,gate.short41b,gate.cross15,hi,ll]
+  ·linarith only[n0,n3,p9,p10,p11,p13,p14,p15,p16,c,p,gate.short41b,gate.cross15,hi,ll]
+  ·linarith only[gate.short63,hi,n0,n1,p9,p10,p11,p13,p14,p15,p16,c,p,row4_83]
+  ·linarith only[n0,n1,p9,p10,p11,p13,p15,p16,p17,c,p,bb,gate.short41b,gate.cross15,hi,ll]
+  ·linarith only[n0,n3,p9,p10,p11,p12,p13,p15,p16,c,p,bb,gate.short41b,hi,ll]
+  ·linarith only[gate.short63,gate.cross15,hi,n0,n1,p9,p10,p11,p13,p14,p15,p16,c,p,bb,row4_83,le_max_left (x 6) (x 23),le_max_right (0:ℚ) (max (x 6) (x 23))]
+  ·left;linarith only[n0,n1,p9,p10,p11,p13,p15,p16,p17,c,p,bb,gate.short41b,gate.cross15,hi,ll]
+theorem edgePrice3 {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
+ (gate:StableGuard63 x z) (fit:FitsBare69 x z)
+ (mv:MoveBare69 x z ee db dt du ix sl back) (bound:du≤db)
+ (pay:EdgeLine3 x db (2*dt+du)) :
+ Price60 (x 1) (x 4) (x 5) (x 6) db dt du ix back := by
+ have base:=mv.core
+ obtain ⟨lo,hi,ll,row4_83,e72row5_72345⟩:=pay
+ unfold yDegree at lo hi
+ unfold qDegree uDegree yDegree at ll row4_83 e72row5_72345
+ have div:=cut_disjunction base.row
+ obtain ⟨n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,_,_,_,s⟩:=base.row
+ unfold terminalSmall.Predicate0 at n0;unfold terminalSmall.Predicate1 at n1;unfold terminalSmall.Predicate2 at n3
+ unfold terminalSmall.Predicate8 at p8;unfold terminalSmall.Predicate9 at p9;unfold terminalSmall.Predicate10 at p10
+ unfold terminalSmall.Predicate11 at p11;unfold terminalSmall.Predicate12 at p12;unfold terminalSmall.Predicate13 at p13
+ unfold terminalSmall.Predicate14 at p14;unfold terminalSmall.Predicate15 at p15;unfold terminalSmall.Predicate16 at p16
+ unfold terminalSmall.Predicate17 at p17
+ have b1:=base.op1
+ have b2:=base.op2
+ have b3:=base.op3
+ simp only[directObjective,leadingObjective,evenObjective47] at b1 b2 b3
+ unfold sRow qDegree at s
+ rcases div with cc|⟨c,p,bb⟩
+ ·refine ⟨?_,?_,?_,?_⟩
+  ·linarith only[n0,n1,n3,p14,p15,gate.short41b,hi,mv.tn,mv.un,mv.sn,mv.ha,mv.hb,mv.roof.low,mv.roof.lk,ll]
+  ·linarith only[n1,n3,p8,p9,p10,p11,p14,p15,gate.short41b,hi,mv.dn,mv.tn,mv.un,ll]
+  ·intro eqdb eqdt eqdu eqix;left;linarith only[n0,n1,n3,p8,p9,p10,p11,p14,p15,hi,mv.dn,mv.tn,mv.un,mv.bn,ll]
+  ·intro j l g jn hn jn1 ln l1 gn gd hbad
+   exfalso
+   linarith only[mv.tn,gate.short41b,mv.dn,mv.un,mv.bn,hi,n0,n3,p9,p10,p14,p15,hn,jn1,l1,gn,hbad,mv.roof.lbs,mv.roof.lk,row4_83]
+ ·unfold terminalSmall.Predicate33 at c;unfold terminalSmall.Predicate35 at p
+  refine ⟨?_,?_,?_,?_⟩
+  ·linarith only[n0,n1,n3,p9,p10,p11,p13,p14,p15,p16,c,p,gate.short41b,hi,mv.tn,mv.un,mv.sn,mv.ha,ll]
+  ·linarith only[n1,n3,p9,p10,p11,p13,p14,p15,p16,c,p,gate.short41b,hi,mv.dn,mv.tn,mv.un,ll]
+  ·intro eqdb eqdt eqdu eqix;left;linarith only[n0,n1,n3,p9,p10,p11,p13,p14,p15,p16,c,p,hi,mv.dn,mv.tn,mv.un,mv.bn,ll]
+  ·intro j l g jn hn jn1 ln l1 gn gd hbad
+   exfalso
+   linarith only[mv.tn,gate.short41b,mv.dn,mv.un,mv.sn,mv.ha,mv.bn,hi,n0,n3,p9,p13,p14,p15,p16,c,p,hn,jn1,l1,gn,hbad,mv.roof.ldet,mv.roof.lbs,row4_83]
 end ProximityPrize.SubmissionBinaryLower.T60
+end ProofsEdgeDue3x70
+
+section ProofsEdgeDue4x70
+set_option linter.all false
+set_option Elab.async false
+namespace ProximityPrize.SubmissionBinaryLower.T60
+open AlphaTerminalLog6430 B6430Wall1R BetaKernel.Table
+set_option maxHeartbeats 3600000
+set_option maxRecDepth 7500
+theorem edgeFit4 {x:ℕ→ℚ} {z:ℚ}
+ (base:BareCore69 x z) (gate:StableGuard63 x z)
+ (pay:EdgeLine4 x 0 0) : FitsBare69 x z := by
+ obtain ⟨lo,hi,ll,base7,row4_83,e72row5_72345⟩:=pay
+ unfold yDegree at lo hi
+ unfold qDegree uDegree yDegree at ll base7 row4_83 e72row5_72345
+ have div:=cut_disjunction base.row
+ obtain ⟨n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,_,_,_,s⟩:=base.row
+ unfold terminalSmall.Predicate0 at n0;unfold terminalSmall.Predicate1 at n1;unfold terminalSmall.Predicate2 at n3
+ unfold terminalSmall.Predicate8 at p8;unfold terminalSmall.Predicate9 at p9;unfold terminalSmall.Predicate10 at p10
+ unfold terminalSmall.Predicate11 at p11;unfold terminalSmall.Predicate12 at p12;unfold terminalSmall.Predicate13 at p13
+ unfold terminalSmall.Predicate14 at p14;unfold terminalSmall.Predicate15 at p15;unfold terminalSmall.Predicate16 at p16
+ unfold terminalSmall.Predicate17 at p17
+ have b1:=base.op1
+ have b2:=base.op2
+ have b3:=base.op3
+ simp only[directObjective,leadingObjective,evenObjective47] at b1 b2 b3
+ unfold sRow qDegree at s
+ rcases div with cc|⟨c,p,bb⟩
+ ·refine ⟨?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
+  ·linarith only[base.tight42,hi,n3,p8,p9,p10,p11,p14,p15,e72row5_72345]
+  ·linarith only[gate.wr72,hi,n0,n1,p8,p9,p10,p11,p14,p15,e72row5_72345]
+  ·linarith only[n0,n3,p8,p9,p10,p11,p14,p15,gate.short41b,gate.cross15,hi,ll]
+  ·linarith only[gate.short63,gate.cross15,hi,n0,n1,p8,p9,p10,p11,p14,p15,e72row5_72345]
+  ·linarith only[gate.short63,gate.cross22,hi,n0,n1,p8,p9,p10,p11,p14,p15,e72row5_72345]
+  ·linarith only[n0,n3,p8,p9,p10,p11,p14,p15,gate.short41b,gate.cross15,hi,ll]
+  ·linarith only[n0,n3,p8,p9,p10,p11,p14,p15,gate.short41b,gate.cross15,hi,ll]
+  ·linarith only[n0,p11,n1,p14,gate.short41b,p9,hi,e72row5_72345,p8,p15,p10]
+  ·linarith only[n0,n1,p9,p10,p11,p13,p15,p16,p17,odd,cc,gate.short41b,gate.cross15,hi,ll]
+  ·linarith only[n0,n3,p8,p9,p10,p11,p13,p15,p16,odd,cc,gate.short41b,hi,ll]
+  ·linarith only[gate.wr72,gate.cross15,hi,n0,n1,p8,p9,p10,p11,p14,p15,p17,e72row5_72345,le_max_left (x 6) (x 23),le_max_right (0:ℚ) (max (x 6) (x 23))]
+  ·left;linarith only[n0,n1,p9,p10,p11,p13,p15,p16,p17,odd,cc,gate.short41b,gate.cross15,hi,ll]
+ ·unfold terminalSmall.Predicate33 at c;unfold terminalSmall.Predicate35 at p
+  refine ⟨?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
+  ·linarith only[base.tight42,hi,n3,p8,p9,p10,p11,p14,p15,e72row5_72345]
+  ·linarith only[gate.wr72,hi,n0,n1,p9,p10,p11,p13,p14,p15,p16,c,p,e72row5_72345]
+  ·linarith only[n0,n3,p8,p9,p10,p11,p13,p15,p16,c,p,gate.short41b,gate.cross15,hi,ll]
+  ·linarith only[gate.short63,hi,n0,n1,p9,p10,p11,p13,p14,p15,p16,c,p,e72row5_72345]
+  ·linarith only[gate.crossFour68,n0,hi,n1,p10,p14,p9,p15,e72row5_72345,gate.short41b,p11,p8]
+  ·linarith only[n0,n3,p8,p9,p10,p11,p13,p15,p16,c,p,gate.short41b,gate.cross15,hi,ll]
+  ·linarith only[n0,n3,p8,p9,p10,p11,p13,p15,p16,c,p,gate.short41b,gate.cross15,hi,ll]
+  ·linarith only[n0,hi,p8,e72row5_72345,p10,p14,p11,n1,p15,p9,gate.short41b]
+  ·linarith only[n0,n1,p9,p10,p13,p15,p16,p17,odd,c,p,bb,gate.short41b,gate.cross15,hi,ll]
+  ·linarith only[n0,n3,p8,p9,p10,p11,p12,p13,p15,p16,c,bb,gate.short41b,hi,ll]
+  ·linarith only[p8,n0,bb,p13,p14,hi,p10,e72row5_72345,n1,p9,p15,p11,gate.short41b,le_max_left (x 6) (x 23),le_max_right (0:ℚ) (max (x 6) (x 23))]
+  ·left;linarith only[n0,n1,p9,p10,p13,p15,p16,p17,odd,c,p,bb,gate.short41b,gate.cross15,hi,ll]
+theorem edgePrice4 {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
+ (gate:StableGuard63 x z) (fit:FitsBare69 x z)
+ (mv:MoveBare69 x z ee db dt du ix sl back) (bound:du≤db)
+ (pay:EdgeLine4 x db (2*dt+du)) :
+ Price60 (x 1) (x 4) (x 5) (x 6) db dt du ix back := by
+ have base:=mv.core
+ obtain ⟨lo,hi,ll,base7,row4_83,e72row5_72345⟩:=pay
+ unfold yDegree at lo hi
+ unfold qDegree uDegree yDegree at ll base7 row4_83 e72row5_72345
+ have div:=cut_disjunction base.row
+ obtain ⟨n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,_,_,_,s⟩:=base.row
+ unfold terminalSmall.Predicate0 at n0;unfold terminalSmall.Predicate1 at n1;unfold terminalSmall.Predicate2 at n3
+ unfold terminalSmall.Predicate8 at p8;unfold terminalSmall.Predicate9 at p9;unfold terminalSmall.Predicate10 at p10
+ unfold terminalSmall.Predicate11 at p11;unfold terminalSmall.Predicate12 at p12;unfold terminalSmall.Predicate13 at p13
+ unfold terminalSmall.Predicate14 at p14;unfold terminalSmall.Predicate15 at p15;unfold terminalSmall.Predicate16 at p16
+ unfold terminalSmall.Predicate17 at p17
+ have b1:=base.op1
+ have b2:=base.op2
+ have b3:=base.op3
+ simp only[directObjective,leadingObjective,evenObjective47] at b1 b2 b3
+ unfold sRow qDegree at s
+ rcases div with cc|⟨c,p,bb⟩
+ ·refine ⟨?_,?_,?_,?_⟩
+  ·linarith only[n0,n1,n3,p8,p14,p15,gate.short41b,hi,mv.tn,mv.un,mv.sn,mv.ha,mv.hb,mv.roof.low,mv.roof.ldet,ll]
+  ·linarith only[n1,n3,p8,p9,p10,p11,p14,p15,gate.short41b,hi,mv.dn,mv.tn,mv.un,ll]
+  ·intro eqdb eqdt eqdu eqix;left;linarith only[n0,n1,n3,p8,p9,p10,p11,p14,p15,hi,mv.dn,mv.tn,mv.un,mv.bn,ll]
+  ·intro j l g jn hn jn1 ln l1 gn gd hbad
+   constructor
+   ·by_contra! fail73
+    obtain ⟨no0,no1,no2,no3⟩:=fail73
+    linarith only[p15,mv.ha,gn,n1,n0,n3,p11,jn,hi,p14,row4_83,p9,p8,mv.bn,mv.un,hbad,l1,mv.sn,p10,no0,gate.short41b]
+   ·linarith only[mv.un,mv.tn,fit.high,p10,l1,mv.bn,n0,p15,mv.sn,gate.short41b,p8,mv.dn,gn,e72row5_72345,mv.ha,p9,p11,hi,hbad,p14]
+ ·unfold terminalSmall.Predicate33 at c;unfold terminalSmall.Predicate35 at p
+  refine ⟨?_,?_,?_,?_⟩
+  ·linarith only[n0,n1,n3,p8,p9,p10,p11,p13,p15,p16,c,p,gate.short41b,hi,mv.tn,mv.un,mv.sn,mv.ha,ll]
+  ·linarith only[n1,n3,p8,p9,p10,p11,p13,p15,p16,c,p,gate.short41b,hi,mv.dn,mv.tn,mv.un,ll]
+  ·intro eqdb eqdt eqdu eqix;left;linarith only[n0,n1,n3,p8,p9,p10,p11,p13,p15,p16,c,p,hi,mv.dn,mv.tn,mv.un,mv.bn,ll]
+  ·intro j l g jn hn jn1 ln l1 gn gd hbad
+   exfalso
+   linarith only[gate.short41b,mv.un,mv.sn,mv.ha,mv.bn,hi,n0,n3,p9,p13,p14,p15,p16,c,p,hn,jn1,l1,gn,hbad,mv.floor71,mv.roof.ldet,mv.roof.lbs,row4_83]
+end ProximityPrize.SubmissionBinaryLower.T60
+end ProofsEdgeDue4x70
+
+section ProofsEdgeDue2x70
+set_option linter.all false
+set_option Elab.async false
+namespace ProximityPrize.SubmissionBinaryLower.T60
+open AlphaTerminalLog6430 B6430Wall1R BetaKernel.Table
+set_option maxHeartbeats 3600000
+set_option maxRecDepth 7500
+theorem edgeFit2 {x:ℕ→ℚ} {z:ℚ}
+ (base:BareCore69 x z) (gate:StableGuard63 x z)
+ (pay:EdgeLine2 x 0 0) : FitsBare69 x z := by
+ obtain ⟨lo,ll,row2_42,e72row2_72046⟩:=pay
+ unfold yDegree at lo
+ unfold qDegree uDegree yDegree at ll row2_42 e72row2_72046
+ have div:=cut_disjunction base.row
+ obtain ⟨n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,_,_,_,s⟩:=base.row
+ unfold terminalSmall.Predicate0 at n0;unfold terminalSmall.Predicate1 at n1;unfold terminalSmall.Predicate2 at n3
+ unfold terminalSmall.Predicate8 at p8;unfold terminalSmall.Predicate9 at p9;unfold terminalSmall.Predicate10 at p10
+ unfold terminalSmall.Predicate11 at p11;unfold terminalSmall.Predicate12 at p12;unfold terminalSmall.Predicate13 at p13
+ unfold terminalSmall.Predicate14 at p14;unfold terminalSmall.Predicate15 at p15;unfold terminalSmall.Predicate16 at p16
+ unfold terminalSmall.Predicate17 at p17
+ have b1:=base.op1
+ have b2:=base.op2
+ have b3:=base.op3
+ simp only[directObjective,leadingObjective,evenObjective47] at b1 b2 b3
+ unfold sRow qDegree at s
+ rcases div with cc|⟨c,p,bb⟩
+ ·refine ⟨?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,lt_of_lt_of_le ?_ (le_add_of_nonneg_right (le_max_left _ _)),?_⟩
+  ·linarith only[p15,p10,p9,gate.short41b,p8,n0,p14,lo,ll,p11,row2_42]
+  ·linarith only[n0,n1,p8,p9,p10,p11,p14,p15,gate.short41b,lo,ll]
+  ·linarith only[n0,n3,p8,p9,p10,p11,p14,p15,gate.short41b,gate.cross15,lo,ll]
+  ·linarith only[n0,n3,p8,p9,p10,p11,p14,p15,gate.short41b,lo,ll]
+  ·linarith only[n0,n1,p8,p9,p10,p11,p14,p15,gate.short41b,gate.cross15,lo,ll]
+  ·linarith only[n0,n3,p8,p9,p10,p11,p14,p15,gate.short41b,gate.cross15,lo,ll]
+  ·linarith only[n0,n3,p8,p9,p10,p11,p14,p15,gate.short41b,gate.cross15,lo,ll]
+  ·linarith only[p11,gate.short41b,p15,p10,p9,n0,p14,p8,row2_42,ll,lo]
+  ·linarith only[n0,n1,n3,p8,p9,p10,p11,p13,p15,p16,cc,gate.short41b,gate.cross15,lo,ll]
+  ·linarith only[n0,n3,p8,p9,p10,p11,p13,p14,p15,p16,cc,gate.short41b,lo,ll]
+  ·linarith only[p8,ll,n0,gate.short41b,p17,p9,p14,p15,p10,e72row2_72046,p11,lo]
+  ·left;linarith only[n0,n1,n3,p8,p9,p10,p11,p13,p15,p16,cc,gate.short41b,gate.cross15,lo,ll]
+ ·unfold terminalSmall.Predicate33 at c;unfold terminalSmall.Predicate35 at p
+  refine ⟨?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,lt_of_lt_of_le ?_ (le_add_of_nonneg_right (le_max_left _ _)),?_⟩
+  ·linarith only[row2_42,p11,p9,p10,p15,ll,p8,n0,p14,gate.short41b,lo]
+  ·linarith only[p15,p13,c,row2_42,ll,p9,p16,e72row2_72046,p11,n0,p10,gate.short41b,p,lo]
+  ·linarith only[p9,ll,p11,p15,p8,p14,b1,p10,n1,row2_42,n0,lo]
+  ·linarith only[p15,e72row2_72046,p11,c,p9,p,p14,p13,row2_42,p16,gate.short41b,n0,p10,lo]
+  ·linarith only[p9,p11,p,p14,row2_42,n0,p10,c,p16,e72row2_72046,p13,gate.short41b,p15,gate.cross15,lo]
+  ·linarith only[p14,p,e72row2_72046,n0,p13,p16,row2_42,p10,gate.cross15,p15,c,p9,gate.short41b,p11,lo]
+  ·linarith only[p15,n0,row2_42,gate.short41b,c,p14,p9,gate.cross15,e72row2_72046,p11,p13,p10,p16,p,lo]
+  ·linarith only[row2_42,e72row2_72046,p10,p14,p13,p11,n0,p16,p,gate.short41b,p9,p15,c,lo]
+  ·linarith only[e72row2_72046,bb,p10,gate.cross15,p13,row2_42,n0,gate.short41b,p11,c,p15,p16,p,p9,p14,lo]
+  ·linarith only[gate.short41b,p11,p10,p,p13,p15,p9,p14,c,e72row2_72046,p16,n0,bb,row2_42,lo]
+  ·linarith only[bb,gate.short41b,p11,p14,p13,c,p15,p9,p16,p,p10,n0,e72row2_72046,row2_42,lo]
+  ·left;linarith only[p13,c,gate.short41b,p9,p16,p14,p11,e72row2_72046,p15,n0,p,p10,gate.cross15,bb,row2_42,lo]
+theorem edgePrice2 {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
+ (gate:StableGuard63 x z) (fit:FitsBare69 x z)
+ (mv:MoveBare69 x z ee db dt du ix sl back) (bound:du≤db)
+ (pay:EdgeLine2 x db (2*dt+du)) :
+ Price60 (x 1) (x 4) (x 5) (x 6) db dt du ix back := by
+ have base:=mv.core
+ obtain ⟨lo,ll,row2_42,e72row2_72046⟩:=pay
+ unfold yDegree at lo
+ unfold qDegree uDegree yDegree at ll row2_42 e72row2_72046
+ have div:=cut_disjunction base.row
+ obtain ⟨n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,_,_,_,s⟩:=base.row
+ unfold terminalSmall.Predicate0 at n0;unfold terminalSmall.Predicate1 at n1;unfold terminalSmall.Predicate2 at n3
+ unfold terminalSmall.Predicate8 at p8;unfold terminalSmall.Predicate9 at p9;unfold terminalSmall.Predicate10 at p10
+ unfold terminalSmall.Predicate11 at p11;unfold terminalSmall.Predicate12 at p12;unfold terminalSmall.Predicate13 at p13
+ unfold terminalSmall.Predicate14 at p14;unfold terminalSmall.Predicate15 at p15;unfold terminalSmall.Predicate16 at p16
+ unfold terminalSmall.Predicate17 at p17
+ have b1:=base.op1
+ have b2:=base.op2
+ have b3:=base.op3
+ simp only[directObjective,leadingObjective,evenObjective47] at b1 b2 b3
+ unfold sRow qDegree at s
+ rcases div with cc|⟨c,p,bb⟩
+ ·refine ⟨?_,?_,?_,?_⟩
+  ·linarith only[n0,n1,n3,p8,p14,p15,gate.short41b,lo,mv.tn,mv.un,mv.sn,mv.ha,mv.hb,mv.roof.low,mv.roof.ldet,ll]
+  ·linarith only[n1,n3,p8,p9,p10,p11,p14,p15,gate.short41b,lo,mv.dn,mv.tn,mv.un,ll]
+  ·intro eqdb eqdt eqdu eqix;left;linarith only[n0,n1,n3,p8,p9,p10,p11,p14,p15,lo,mv.dn,mv.tn,mv.un,mv.bn,ll]
+  ·intro j l g jn hn jn1 ln l1 gn gd hbad
+   constructor
+   ·by_contra! nope72
+    obtain ⟨no0,no1,no2,no3⟩:=nope72
+    linarith only[gate.short41b,mv.un,mv.sn,mv.ha,mv.floor71,lo,row2_42,n0,p9,p14,p15,jn,l1,gn,hbad,mv.roof.lbs,mv.roof.lk,e72row2_72046,no0,no1]
+   ·linarith only[fit.range,mv.dn,mv.tn,mv.un,mv.bn,lo,ll,row2_42,n0,p9,p10,p14,p15,jn,mv.roof.lbs,mv.roof.lk]
+ ·unfold terminalSmall.Predicate33 at c;unfold terminalSmall.Predicate35 at p
+  refine ⟨?_,?_,?_,?_⟩
+  ·linarith only[p11,n3,mv.un,p9,ll,mv.tn,n0,p10,mv.sn,p14,p15,p8,n1,mv.ha,lo,gate.short41b]
+  ·linarith only[c,p13,lo,mv.un,p,e72row2_72046,p9,mv.tn,mv.dn,ll,gate.short41b,p15,p16,n3,p11,row2_42,p10]
+  ·intro db0 dt0 du0 ix0;left;linarith only[e72row2_72046,n3,p11,p16,p13,ll,p,mv.un,mv.tn,mv.dn,p15,p9,row2_42,n0,mv.bn,lo,p10,c]
+  ·intro j l g jn hn jn1 ln l1 gn gd hbad
+   constructor
+   ·exfalso;linarith only[p11,lo,e72row2_72046,mv.sn,p15,n1,hbad,mv.ha,p13,p9,hn,row2_42,gn,l1,p14,mv.bn,gate.short41b,mv.dn,n0,p16,p10,c,p,mv.un]
+   ·linarith only[hbad,p11,n1,l1,gn,mv.sn,gate.short41b,hn,p,row2_42,mv.bn,c,p13,p9,mv.ha,mv.un,p10,p14,p15,n0,lo,p16,mv.dn,e72row2_72046]
+end ProximityPrize.SubmissionBinaryLower.T60
+end ProofsEdgeDue2x70

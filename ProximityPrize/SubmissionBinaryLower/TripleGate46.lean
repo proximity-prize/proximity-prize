@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.HasseEliminantRoot6407
-
 set_option linter.all false
-
+set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407ZeroMiddle
 open Polynomial B6407ExteriorHasse
 open scoped Classical BigOperators
@@ -59,9 +58,7 @@ private theorem count_mixed_orders {F:Type*} [Field F] (j:K→+*F) (inj:Function
   ·exact (apart x.val x.property k e.symm).elim
   ·exact congrArg Sum.inr (Subtype.ext e)
  have dvd (i:Nodes) (_:i∈(Finset.univ:Finset Nodes)):(X-C (point i))^(ord i)∣R:=by
-  rcases i with i|x
-  ·exact original i
-  ·exact exterior x.val x.property
+  rcases i with i|x;exact original i;exact exterior x.val x.property
  have b:=B6407Table4Common.sum_ord_le_natDegree_of_dvd Finset.univ point distinct R rn ord dvd
  change (∑ i:Nodes,ord i)≤ R.natDegree at b
  rw[Fintype.sum_sum_type] at b

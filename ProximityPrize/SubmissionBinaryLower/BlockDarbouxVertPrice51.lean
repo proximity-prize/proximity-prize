@@ -1,8 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.B6401KerD2
 import ProximityPrize.SubmissionBinaryLower.FourthJetMint49
-
 set_option linter.all false
-
+set_option Elab.async false
 section UnitBlockDarbouxPushInf51
 section
 section
@@ -577,7 +576,7 @@ structure Tier (w t:ℕ) (g B:L[X][X]) where
   bg:(e=2*d+15→ 2*(d*w)+2*w≤2*G+3*t)
   ge:2*G+3*(4*w+t)+w≤ J+2
   le:J+1≤2*G+3*(4*w+t)+w
-  lead:d*w≤ G+14130
+  lead:d*w≤ G+18000 ∧ (d*w≤G ∨ 2*(d*w)+w≤2*G+3*t)
   gc:WeightedCap w G g
   bc:WeightedCap w J B
   reach:(∃j:ℕ,g.coeff j≠0∧(g.coeff j).natDegree+j*w=G)∨(∃j:ℕ,B.coeff j≠0∧(B.coeff j).natDegree+j*w=J)
@@ -598,7 +597,7 @@ theorem weight_min (g:L[X][X]) (w:ℕ):g.natDegree*w≤ wdegBi w g:=by
   exact (Nat.le_add_left _ _).trans (full_cap g w g.natDegree (leadingCoeff_ne_zero.mpr n))
 omit [CharP L 2] in
 theorem tier_of (gn:g≠0) (gd:g.natDegree≤8) (bd:B.natDegree≤31)
-  (wl:1048575≤ w) (tu:t≤358942):Nonempty (Tier w t g B):=by
+  (wl:1048575≤ w) (tu:t≤361402):Nonempty (Tier w t g B):=by
   let d:=max g.natDegree ((B.natDegree-14)/2)
   let e:=max B.natDegree (2*d+14)
   let z:=3*(4*w+t)+w
@@ -629,7 +628,7 @@ theorem tier_of (gn:g≠0) (gd:g.natDegree≤8) (bd:B.natDegree≤31)
    rw[show (2*d+14+1)*w=2*(d*w)+15*w by ring] at h
    omega
   ·rcases top with a|⟨ep,_⟩
-   ·rw[←a];exact ((weight_min g w).trans dg).trans (Nat.le_add_right _ _)
+   ·rw[←a];have topg:=(weight_min g w).trans dg;omega
    have h:=bg ep 0 (by omega)
    rw[show (2*d+14+0)*w=2*(d*w)+14*w by ring] at h
    omega
@@ -3256,14 +3255,6 @@ end
 section
 variable {I:Type} [Fintype I] {h H B:L[X][X]} {e d:ℕ} {P Q:I→ L[X]}
   {a p k M:I→ℕ} {w c u b:ℕ}
-def scope (h B:L[X][X]) (e:ℕ) (P Q:I→ L[X]) (a p:I→ℕ) (g:ℕ) (z:ℝ):ℝ:=
- let n:ℝ:=Fintype.card I
- let η:=z*1413/2000-3
- 6*(z/n)*(∑i,(a i:ℝ))+
- 6*(z/n)*η*(∑i,(p i:ℝ))+(29-3*(z*1413/2000)^2)+
- (38/3+4*z*(1-1413/2000)-2*(e:ℝ)/3)*(g:ℝ)-
- ((resultant h B 4 e).rootMultiplicity 0:ℝ)-
- 3*(z/n)^2*(∑i,∑j,kernel P Q (capW a p g 1) i j)
 def quotaV (h B:L[X][X]) (e:ℕ) (P Q:I→ L[X]) (a:I→ℕ):Prop:=
  ∀x:L,∃A:L[X][X],(B+h*A).natDegree≤ e ∧
    ∀i,(P i).eval 0=x*(Q i).eval 0→ X^(3*a i+1)∣form (B+h*A) e (P i) (Q i)
@@ -3827,9 +3818,6 @@ local notation "V("y")" => eval₂RingHom ψ y
 def wage (P Q:I→ L[X]) (α:L→ L) (c:L→ℕ):Option L→ I→ℕ
  | none,_=>0
  | some x,i=>if (P i).eval x=α x*(Q i).eval x then c x else 0
-def wageCost (c:L→ℕ):Option L→ℝ
- | none=>0
- | some x=>(c x:ℝ)^2
 namespace Sheet
 variable {w G J d e H:ℕ} {g B h f:L[X][X]} {P Q:I→ L[X]}
 variable (z:Sheet w G J d e g B P Q) {σ:Hasse (FractionRing L[X])} (N:Native (F:=L) σ)
@@ -3872,7 +3860,7 @@ open B6401KerD2
 omit [CharP L 2] in
 theorem vert_of {g B:L[X][X]} {w t:ℕ}
   (gn:g≠0) (gd:g.natDegree=0) (bd:B.natDegree≤15)
-  (wl:1048575≤ w) (tu:t≤358942):Nonempty (Vert w t g B):=by
+  (wl:1048575≤ w) (tu:t≤361402):Nonempty (Vert w t g B):=by
   obtain ⟨c⟩:=tier_of gn (by omega) (by omega:B.natDegree≤31) wl tu
   let e:=max 13 B.natDegree
   refine ⟨⟨c.G,c.J,e,le_max_left _ _,max_le (by decide) bd,gd,le_max_right _ _,c.ge,c.le,c.gc,c.bc,c.reach,?_,by unfold e;omega⟩⟩

@@ -2,9 +2,8 @@ import ProximityPrize.SubmissionBinaryLower.FourthRoofDet48
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthMoveLoss47
 import ProximityPrize.SubmissionBinaryLower.BlockDarbouxPushRank51
 import ProximityPrize.SubmissionBinaryLower.BlockDarbouxNativeFour51
-
 set_option linter.all false
-
+set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
 open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
@@ -311,31 +310,6 @@ def deepFour54 (D:KerD45Data) (i:I) (d:ℕ):Prop:=
   (X-C (BinaryIRSProfile.domain i))^(d+1)∣D.gj 1 ∧
   (X-C (BinaryIRSProfile.domain i))^(d+3)∣D.gj 2*C (D.y i)^4+D.gj 1*C (D.y i)^2+D.gj 0
 namespace Twin
-theorem m4Base54 (a b c δ R M κ:K[X]) (x y:K) (hκ:hasseDeriv 2 M=κ*M.derivative)
-  (flat:δ.derivative=0) (dom:M.eval x=0)
-  (mid:(X-C x)^2∣b) (root:(X-C x)^4∣a*(C y)^4+b*(C y)^2+c):
-  X-C x∣op a κ (M*(b*R^2+c*δ^2)):=by
- let l:=X-C x
- have lod:l∣M:=dvd_iff_isRoot.mpr dom
- let d:=a*(C y)^4+b*(C y)^2+c
- let J:=M*(b*(R+δ*C y)^2+d*δ^2)
- have h3:l^3∣J:=by
-  rw[show (3:ℕ)=1+2 by decide,pow_add,pow_one]
-  exact mul_dvd_mul lod (dvd_add (dvd_mul_of_dvd_left mid _)
-   (dvd_mul_of_dvd_left ((pow_dvd_pow _ (by decide:(2:ℕ)≤4)).trans root) _))
- have eq:J=M*(b*R^2+c*δ^2)+(δ*C y^2)^2*(a*M):=by
-  unfold J d
-  rw[add_pow_char _ _ 2]
-  linear_combination CharTwo.two_eq_zero (R:=K[X])*M*b*δ^2*C y^2
- have e:op a κ J=op a κ (M*(b*R^2+c*δ^2)):=by
-  have d0:(δ*C y^2).derivative=0:=by rw[derivative_mul,flat,derivative_square];ring
-  rw[eq,op_add,op_mul_flat a κ _ _ (derivative_square _) (by rw[hasse2_square,d0];simp),
-   op_aM _ _ _ hκ,mul_zero,add_zero]
- obtain ⟨W,hz⟩:=h3
- rw[←e,hz,show l^3*W=l^2*(l*W) by ring,op,hasse2_mul,hasse2_square,
-  derivative_square,derivative_mul (f:=l^2),derivative_square]
- apply dvd_iff_isRoot.mpr
- simp[IsRoot,l]
 theorem m4LowOp (a b c δ R M κ:K[X]) (x y:K) (hκ:hasseDeriv 2 M=κ*M.derivative)
   (flat:δ.derivative=0) (dom:M.eval x=0)
   (mid:(X-C x)^3∣b*(R+δ*C y)^2) (root:(X-C x)^3∣a*(C y)^4+b*(C y)^2+c):

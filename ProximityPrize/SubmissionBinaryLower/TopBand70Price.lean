@@ -1,9 +1,8 @@
 import ProximityPrize.SubmissionBinaryLower.GateShort41B
 import ProximityPrize.SubmissionBinaryLower.ThinTotal69
 import ProximityPrize.SubmissionBinaryLower.BetaDirectBase6436
-
 set_option linter.all false
-
+set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B64TopBand70
 open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open B6401Params (wY Ndom)
@@ -75,9 +74,9 @@ theorem gate2_cof_linear_eq (W WF q T H:ℕ) (hW:WF≤W) (hT:H≤T)
  have cs:=dimension_eq_moments 1048575 (W-WF) 4351 q (T-H) 25366 2 (by decide) (by decide) h r
  dsimp only at cs;rw[g2_cof_moments] at cs;dsimp only at cs;zify [hW,hT] at cs;linear_combination cs
 def priceWitness (q:ℕ):CapWitness:=
- ⟨true,2776,9808016398,300,77,428488,28809495910,(if q=1 then 38615415156 else 62827218623),0,0⟩
+ ⟨true,2827,11106960164,265,72,428413,29016295051,(if q=1 then 40121158063 else 65735304894),0,0⟩
 theorem priced (q:ℕ) (hq:q=1∨q=2):
-  Binary6407NativeCaps.allowance 8514 42779 45975049688 735304320 q (205948438*q)
+  Binary6407NativeCaps.allowance 8514 42779 45989898368 740456320 q (204478129*q)
    (5936200000000000000*q) (priceWitness q)=true:=by
  rcases hq with rfl | rfl<;>decide +kernel
 theorem local_8514_4352:rankKerD 8514 4352=248633975459∧localMoment 8514 4352=1805826076138242:=
@@ -132,22 +131,22 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 
 def affineWeight (n₀ n₁ n₃ E N:ℤ):ℤ:=
- 26738186831-756*(n₀+n₁)+3236*n₃-756*E+7296*N
+ 26736824591-756*(n₀+n₁)+3236*n₃-756*E+7296*N
 def localCost (q T H m k:ℕ):ℤ:=
  (rankKerD m 4352:ℤ)*(T+1)-q*(localMoment m 4352) -
   ((rankKerD (m-k) 4351:ℤ)*((T:ℤ)-H+1)-q*(localMoment (m-k) 4351))
 def sourcePart (q h:ℕ) (W tau:ℤ):ℤ:=
- let T:ℤ:=205765654*q
+ let T:ℤ:=204295345*q
  (W+1)*((T+1)*100961678-q*1387147428022-h*0) -
   (T+1)*1454527901542034634+q*24814607220199201409524+h*0 -
   tau*((T+1)*0-q*0-h*0)
 def cofactorPart (q H h:ℕ) (W WF tau:ℤ):ℤ:=
- let T:ℤ:=205765654*q
+ let T:ℤ:=204295345*q
  (W-WF+2)*((T-H+1)*100918900-q*1386283071100-h*0) -
   (T-H+1)*1453621558621347192+q*24794244569910333500836+h*0 -
   tau*((T-H+1)*0-q*0-h*0)
 def groupedDebt (q H:ℕ) (n₀ n₁ n₃ nᵣ E N M zc:ℤ):ℤ:=
- let T:ℕ:=205765654*q
+ let T:ℕ:=204295345*q
  n₀*localCost q T H 8514 0 +
  (n₁-M)*localCost q T H 8514 1 +
  M*localCost q T H 12162 1 +
@@ -158,7 +157,7 @@ def groupedDebt (q H:ℕ) (n₀ n₁ n₃ nᵣ E N M zc:ℤ):ℤ:=
  n₃*localCost q T H 10510 3 +
  nᵣ*((feeRows 8892 4352 378 25371)*((T:ℤ)+4352*H+1)-170492002317*q) +
  N*(3052350*((T:ℤ)+1)+5000000000000*q+16780800*((T:ℤ)+1)+657908420544*H)-zc*16780800*((T:ℤ)+1)
-def outerCost (q:ℕ) (de:ℤ):ℤ:=4672*5*(160*de*(206831068*q+1)+19500000000*(320*42*q))
+def outerCost (q:ℕ) (de:ℤ):ℤ:=4672*5*(160*de*(205360759*q+1)+19500000000*(320*42*q))
 def rawMargin (q H h:ℕ) (t n₀ n₁ n₃ E tau N M zc de:ℤ):ℤ:=
  let W:=affineWeight n₀ n₁ n₃ E (N+M)+320*de
  sourcePart q h W tau-cofactorPart q H h W (t+5242874) tau -
@@ -172,9 +171,9 @@ def AffinePassH41 (q:ℕ) (t n₀ n₁ n₃ E tau N M zc de:ℤ):Prop:=
 attribute [local irreducible] rankKerD localMoment in
 theorem cross_pass (q:ℕ) (hq:q=1∨q=2) (t n₀ n₁ n₃ E tau N M zc de:ℤ)
   (hn0:0≤n₀) (hn1:0≤n₁) (hv:0≤n₃) (he:0≤E) (hz:0≤tau) (ht:0≤t)
-  (ec:E+3*n₃≤268688) (mn:0≤M) (small:0≤N) (nt:N≤35000) (zn:0≤zc) (dn:0≤de) (mm:M≤35000) (dd:de≤418626)
-  (room:0≤(-68337622:ℤ)-t-0*tau+7296*N-756*n₀-756*n₁+5504*n₃)
-  (row:315359*1000000≤1000000*t+2561511*n₀+1280670*n₁-1201544*n₃+0*tau+258500*N+182000*M+330000*zc+60000*de):
+  (ec:E+3*n₃≤272093) (mn:0≤M) (small:0≤N) (nt:N≤43000) (zn:0≤zc) (dn:0≤de) (mm:M≤43000) (dd:de≤421126) (mix73:7296*(N+M)+320*de≤390120320)
+  (room:0≤(-72274042:ℤ)-t-0*tau+7296*(N+M)+320*de-756*n₀-756*n₁+5504*n₃)
+  (row:315797*1000000≤1000000*t+2561511*n₀+1280670*n₁-1201544*n₃+0*tau+258500*N+182000*M+330000*zc+60000*de):
   AffinePassH41 q t n₀ n₁ n₃ E tau N M zc de:=by
  refine ⟨?_,?_,?_,?_,?_⟩
  ·unfold affineWeight;linarith only[mn,dn,room,ec,ht]
@@ -183,7 +182,7 @@ theorem cross_pass (q:ℕ) (hq:q=1∨q=2) (t n₀ n₁ n₃ E tau N M zc de:ℤ)
   rcases hq with rfl | rfl <;>
    norm_num[rawMargin,outerCost,affineWeight,sourcePart,cofactorPart,groupedDebt,localCost,feeRows,
     local_12161_4351.1,local_12161_4351.2,local_8514_4352.1,local_8514_4352.2,local_8513_4351.1,local_8513_4351.2,local_8514_4351.1,local_8514_4351.2,local_8512_4351.1,local_8512_4351.2,local_12162_4352.1,local_12162_4352.2,local_12160_4351.1,local_12160_4351.2,local_8892_4352.1,local_8892_4352.2,local_8890_4351.1,local_8890_4351.2,local_10510_4352.1,local_10510_4352.2,local_10507_4351.1,local_10507_4351.2] <;>
-   linarith only[zn,dn,dd,mm,ec,mn,small,nt,row,hn0,hn1,hv,he,hz]
+   linarith only[zn,dn,dd,mm,mix73,ec,mn,small,nt,row,hn0,hn1,hv,he,hz]
 theorem raw_margin_positive_H41 (q H h:ℕ) (hq:q=1∨q=2)
   (hlo:5*q≤H) (hhi:H≤42*q) (hseed:h+5*q≤H)
   (t n₀ n₁ n₃ E tau N M zc de:ℤ) (pass:AffinePassH41 q t n₀ n₁ n₃ E tau N M zc de):

@@ -2,11 +2,10 @@ import ProximityPrize.SubmissionBinaryLower.QuarticRange68
 import ProximityPrize.SubmissionBinaryLower.JointMain67
 import ProximityPrize.SubmissionBinaryLower.CubicLayer67
 import ProximityPrize.SubmissionBinaryLower.JointInject67
-import ProximityPrize.SubmissionBinaryLower.JointSixteen65
+import ProximityPrize.SubmissionBinaryLower.Root67
 import ProximityPrize.SubmissionBinaryLower.JAffine53
-
 set_option linter.all false
-
+set_option Elab.async false
 section UnitMidRange68
 section
 set_option maxHeartbeats 5000000
@@ -1794,14 +1793,54 @@ private theorem secondMix {x y:F[X]} (dx:x.natDegree=2048) (dy:y.natDegree=3072)
   top 4608 (by decide) (by decide) (by decide)]
  have d:(x^2).natDegree=4096:=by norm_num[natDegree_pow,dx]
  exact mul_ne_zero (topHit d (by decide)) hit
-private theorem grid4608 (u:Axis S 0 0 4 0 2048) (v:Axis S 0 0 8 0 3072)
-  (w:Axis S 0 0 16 0 4608) (lim:27≤S.ℓ):Cut S 834:=by
- apply grid u v w 2 4 1 511 27 _ (by decide) lim
- ·rintro ⟨i,j,k,x⟩ ⟨i',j',k',x'⟩ eq
-  dsimp only at eq
-  ext<;>dsimp only<;>omega
- ·decide
- ·decide
+private def block73 (i:Fin 24):ℕ:=
+ if i.val=0 then 0 else if i.val=1 then 4 else if i.val=2 then 6 else
+ if i.val=3 then 8 else if i.val=4 then 9 else if i.val=5 then 10 else i.val+6
+private theorem blocks73 (u:Axis S 0 0 4 0 2048) (v:Axis S 0 0 8 0 3072)
+  (w:Axis S 0 0 16 0 4608) (i:Fin 24):Offers S 0 0 36 (512*block73 i):=by
+ fin_cases i
+ ·exact (Offers.mul (Offers.mul (u.2.pow 0) (v.2.pow 0)) (w.2.pow 0)).raise (by decide)
+ ·exact (Offers.mul (Offers.mul (u.2.pow 1) (v.2.pow 0)) (w.2.pow 0)).raise (by decide)
+ ·exact (Offers.mul (Offers.mul (u.2.pow 0) (v.2.pow 1)) (w.2.pow 0)).raise (by decide)
+ ·exact (Offers.mul (Offers.mul (u.2.pow 2) (v.2.pow 0)) (w.2.pow 0)).raise (by decide)
+ ·exact (Offers.mul (Offers.mul (u.2.pow 0) (v.2.pow 0)) (w.2.pow 1)).raise (by decide)
+ ·exact (Offers.mul (Offers.mul (u.2.pow 1) (v.2.pow 1)) (w.2.pow 0)).raise (by decide)
+ ·exact (Offers.mul (Offers.mul (u.2.pow 3) (v.2.pow 0)) (w.2.pow 0)).raise (by decide)
+ ·exact (Offers.mul (Offers.mul (u.2.pow 1) (v.2.pow 0)) (w.2.pow 1)).raise (by decide)
+ ·exact (Offers.mul (Offers.mul (u.2.pow 2) (v.2.pow 1)) (w.2.pow 0)).raise (by decide)
+ ·exact (Offers.mul (Offers.mul (u.2.pow 0) (v.2.pow 1)) (w.2.pow 1)).raise (by decide)
+ ·exact (Offers.mul (Offers.mul (u.2.pow 4) (v.2.pow 0)) (w.2.pow 0)).raise (by decide)
+ ·exact (Offers.mul (Offers.mul (u.2.pow 2) (v.2.pow 0)) (w.2.pow 1)).raise (by decide)
+ ·exact (Offers.mul (Offers.mul (u.2.pow 3) (v.2.pow 1)) (w.2.pow 0)).raise (by decide)
+ ·exact (Offers.mul (Offers.mul (u.2.pow 1) (v.2.pow 1)) (w.2.pow 1)).raise (by decide)
+ ·exact (Offers.mul (Offers.mul (u.2.pow 5) (v.2.pow 0)) (w.2.pow 0)).raise (by decide)
+ ·exact (Offers.mul (Offers.mul (u.2.pow 3) (v.2.pow 0)) (w.2.pow 1)).raise (by decide)
+ ·exact (Offers.mul (Offers.mul (u.2.pow 4) (v.2.pow 1)) (w.2.pow 0)).raise (by decide)
+ ·exact (Offers.mul (Offers.mul (u.2.pow 2) (v.2.pow 1)) (w.2.pow 1)).raise (by decide)
+ ·exact (Offers.mul (Offers.mul (u.2.pow 6) (v.2.pow 0)) (w.2.pow 0)).raise (by decide)
+ ·exact (Offers.mul (Offers.mul (u.2.pow 4) (v.2.pow 0)) (w.2.pow 1)).raise (by decide)
+ ·exact (Offers.mul (Offers.mul (u.2.pow 5) (v.2.pow 1)) (w.2.pow 0)).raise (by decide)
+ ·exact (Offers.mul (Offers.mul (u.2.pow 3) (v.2.pow 1)) (w.2.pow 1)).raise (by decide)
+ ·exact (Offers.mul (Offers.mul (u.2.pow 7) (v.2.pow 0)) (w.2.pow 0)).raise (by decide)
+ ·exact (Offers.mul (Offers.mul (u.2.pow 5) (v.2.pow 0)) (w.2.pow 1)).raise (by decide)
+private theorem grid73 (u:Axis S 0 0 4 0 2048) (v:Axis S 0 0 8 0 3072)
+  (w:Axis S 0 0 16 0 4608) (lim:22≤S.ℓ):Cut S 698:=by
+ let key (i:Fin 24 × Fin 512):ℕ:=512*block73 i.1+i.2.val
+ have good (i:Fin 24 × Fin 512):Offers S 0 0 547 (key i):=
+  ((blocks73 u v w i.1).shift i.2.val).raise (by omega)
+ have uniq:∀ i j:Fin 24,block73 i=block73 j→i=j:=by decide +kernel
+ have bds:∀ i:Fin 24,block73 i≤29:=by decide +kernel
+ apply schedule key good 22 698 (by decide) lim
+ ·rintro ⟨i,k⟩ ⟨j,l⟩ eq
+  change 512*block73 i+k.val=512*block73 j+l.val at eq
+  have ij:=uniq i j (by omega)
+  have kl:k=l:=Fin.ext (by omega)
+  rw[ij,kl]
+ ·intro z
+  have b:=bds z.1
+  unfold key
+  omega
+ ·simp [Fintype.card_prod]
 private theorem grid5632 (u:Axis S 0 512 0 (512*0) 2048) (v:Axis S 0 0 8 0 3072)
   (w:Axis S 0 0 16 0 5632) (lim:489≤S.ℓ):Cut S 550:=by
  apply grid u v w 127 1 1 510 489 _ (by decide) lim
@@ -1833,7 +1872,7 @@ private theorem bitSquare (dx:p.natDegree=2048)
  omega
 theorem cut83 (η:BF64 →+* F)
   (f:Frame S 1024 2048 (linear η high8) (linear η low8) p)
-  (e:S.e.natDegree=0) (dp:p.natDegree=3):Cut S 834:=by
+  (e:S.e.natDegree=0) (dp:p.natDegree=3):Cut S 698:=by
  have dx:S.J.natDegree=2048:=by rw[f.jd,e,zero_add]
  have dy:S.U.natDegree=3072:=by
   have t:=f.top
@@ -1857,18 +1896,18 @@ theorem cut83 (η:BF64 →+* F)
   have lo: (linear η low8).natDegree≤512:=linear_degree_le η _ 9 (by decide)
   have :=ubit f e (i:=10) (by decide) (by omega) ne
   omega
- exact grid4608 (axis x dx (by decide)) (axis y dy (by decide))
+ exact grid73 (axis x dx (by decide)) (axis y dy (by decide))
   (secondMix dx dy x y sx hit sy) (by rw[f.len];decide)
 theorem cut84 (η:BF64 →+* F)
   (f:Frame S 1024 2048 (linear η high8) (linear η low8) p)
-  (e:S.e.natDegree=0) (dp:p.natDegree=4) (nz:p.coeff 3≠0):Cut S 1240:=by
+  (e:S.e.natDegree=0) (dp:p.natDegree=4) (nz:p.coeff 3≠0):Cut S 698:=by
  have dx:S.J.natDegree=2048:=by rw[f.jd,e,zero_add]
  have dy:S.U.natDegree=4096:=by have t:=f.top;omega
  have sq:(S.J^2).natDegree=4096:=by norm_num[natDegree_pow,dx]
  obtain ⟨pack,_,pu,_⟩:=f.pack (c:=4) (by omega)
  have x:=plain pack e f.en
  have y:Packed S 0 0 8 S.U:=(plain pu e f.en).raise (by decide)
- have sx:∀ j,1024<j→S.J.coeff j≠0→j=2048:=by
+ have sx0:∀ j,1024<j→S.J.coeff j≠0→j=2048:=by
   intro j hj ne
   have b:=le_natDegree_of_ne_zero ne
   have h:=jbit f e (sparse_linear η high8) (by omega) ne
@@ -1881,14 +1920,19 @@ theorem cut84 (η:BF64 →+* F)
   have :=ubit f e (i:=10) (by decide) (by omega) ne
   omega
  have hit:S.U.coeff 3072≠0:=uhit f e (i:=10) (by decide) (by omega) nz
- obtain ⟨v,dv,pv,_⟩:=make3072 sq dy y (x.pow 2) sy (bitSquare dx sx) hit
- apply grid (axis x dx (by decide)) (axis pv dv (by decide)) (flat S) 2 6 0 1023 19 _
-  (by decide) (by rw[f.len];decide)
- ·rintro ⟨i,j,k,z⟩ ⟨i',j',k',z'⟩ eq
-  dsimp only at eq
-  ext<;>dsimp only<;>omega
- ·decide
- ·decide
+ obtain ⟨v,dv,pv,sv⟩:=make3072 sq dy y (x.pow 2) sy (bitSquare dx sx0) hit
+ have sx:∀ j,512<j→S.J.coeff j≠0→j=1024∨j=2048:=by
+  intro j hj ne
+  have b:=le_natDegree_of_ne_zero ne
+  have h:=jbit f e (sparse_linear η high8) (by omega) ne
+  have :=powerWindow j (by omega) hj h
+  omega
+ have hitx:S.J.coeff 512≠0:=by
+  apply jhit f e (by omega)
+  rw[show (512:ℕ)=2^9 by decide,coeff_linear]
+  exact (map_ne_zero η).mpr (by decide +kernel)
+ exact grid73 (axis x dx (by decide)) (axis pv dv (by decide))
+  (secondMix dx dv x pv sx hitx sv) (by rw[f.len];decide)
 private theorem prod70 {x y:F[X]} {m n i g k:ℕ}
  (dx:x.natDegree=m) (dy:y.natDegree=n)
  (sx:∀ j,g<j→x.coeff j≠0→j=m) (sy:∀ j,k<j→y.coeff j≠0→j=n)

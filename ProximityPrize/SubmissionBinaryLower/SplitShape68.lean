@@ -1,1020 +1,402 @@
-import ProximityPrize.SubmissionBinaryLower.FourthPrRate48
-import ProximityPrize.SubmissionBinaryLower.PayShape68
-import ProximityPrize.SubmissionBinaryLower.ActiveShape68
-
+import ProximityPrize.SubmissionBinaryLower.GateWr72
+import ProximityPrize.SubmissionBinaryLower.ExcRows73
 set_option linter.all false
-
-section UnitBlockInfNatPartition51
-section
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
-open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
-open B6407HomogeneousShear (reduced_coprime)
-open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B6407P0Profile
-open B6407ProfileTowerMinors
-open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+set_option Elab.async false
+namespace ProximityPrize.SubmissionBinaryLower.B6430StrongFourthGates
+open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+open B6401Params (wY N)
+open B6401ContactKerD B6401QuotInterp B6401ResLineOrd B6402HardFactor
+open B6401FactorBound (G_val)
+open B6402MixedDegree B6402SeedCoordinates B6402PrimarySystem B6402ExceptionalSystem B6402LocalMoments
+open B6407TotalDegree B6407MixedGradedShear B6407GradedShear
+open B6407HomogeneousShear (cut)
+open B6407MixedTotal (regular three interpolate)
+open B6407GateOrdinary (count)
+open B6407HybridP64 (linePow eval_linePow)
+open B6407IntFarkas (CapWitness)
+open P64LineOrder (evalXAt lineOrd)
+open P64Caps.Weighted (weightedSupportDegree)
 open scoped Classical BigOperators
 set_option maxHeartbeats 2000000
-set_option maxRecDepth 6300
+set_option maxRecDepth 13000
+private theorem fixed_tests_sumExc191 {R:Type} [Fintype R] (m s b J T:ℕ)
+  (lo:2*m≤ J+s) (hi:b≤ m) (n:ℕ) (g:R→ℕ)
+  (cnt:Fintype.card R=n) (eq: ∀j,g j=m):
+  (∑j,Fintype.card (B6402RegularSystem.Tests (g j) s b J T)) =
+  n*(feeRows m s b J*(T+1)):=by
+ simp only[eq,Finset.sum_const,Finset.card_univ,nsmul_eq_mul,Nat.cast_id,cnt,
+  B6402RegularSystem.card_tests m s b J T lo hi]
+ rfl
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
-local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
-local notation (priority := high) "X" => Polynomial.X
-variable {D:KerD45Data}
-attribute [local irreducible] Ndom
-set_option maxHeartbeats 1550000
-local notation "L₀" => AlgebraicClosure K
-local notation "ι₀" => algebraMap K L₀
-open B6407Prefix B6430Wall1R B6401QuotInterp N47 B6402HardFactor B6402MixedDegree B6407NativeLabelAssembly
-open Family47 Projective47 Pole48
-namespace Motion48
-noncomputable section
-set_option maxHeartbeats 850000
-variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
-variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
-open AlphaTerminalLog6430
-open B6407H16Total (nativeExceptional)
-open B6407GateOrdinary
-open B6407MixedTotal (regular three)
-open B6407HybridP64 (linePow)
-open B6430StrongFourthGates.Motion48 (Pressure Toll effective workload gate2Weight A48)
-open Family47.LinearJet.Pencil.Reduced
-open Family47.LinearJet.Pencil.Reduced.Equiv
-open B6407Prefix.Sphere47 (Tloss47)
-open Tangent47 (fit_unit)
-section
-variable (u:v.Equiv w) (x:Pin f w g P Az)
-def Plan51 (u:v.Equiv w) (x:Pin f w g P Az) (lite:Bool) (V:Finset K) (o d β:ℕ) (tax:K→ℕ):Prop:=
- β≤1∧(β=0→p.r₀.derivative=0∧p.r₁.derivative=0) ∧
- (∀y∈V,tax y≤10240*(p.r u.z).natDegree) ∧
- ((o=0∧d=0∧tax=0∧((β=0∧(p.r u.z).natDegree≤36) ∨
-  β=1∧∀y∈V,(gap u y).natDegree=(p.r u.z).natDegree)) ∨
-  (o=1∧d=(p.r u.z).natDegree∧36≤ d∧tax=gain u lite∧β=0 ∧
-  ∀y∈V,IsCoprime (p.r y) (x.d u.z u.hz.mem).D.ResY))
-theorem prepare51 (lite:Bool) (hq:q=1∨q=2) (wh:g.WF≤5604747) {U:Finset K} {B:K→ K[X]}
-  (ok:∀y∈U,u.Admit B g y):
-  ∃V⊆U,U.card≤ V.card+30000000∧∃o d β:ℕ,∃tax:K→ℕ,Plan51 u x lite V o d β tax:=by
- by_cases z:(p.r₀*p.r₁).derivative=0
- ·have flat:=split_flat z
-  by_cases sm:(p.r u.z).natDegree≤36
-  ·exact ⟨U,Finset.Subset.refl U,by omega,0,0,0,0,by decide,fun _=>flat,fun _ _=>Nat.zero_le _,
-    .inl ⟨rfl,rfl,rfl,.inl ⟨rfl,sm⟩⟩⟩
-  let a:=x.d u.z u.hz.mem
-  obtain ⟨V,sub,sz,cl⟩:=p.clean hq U _ a.D.ResY_ne_zero
-  have ub:=a.D.natDegree_ResY_le
-  rw[a.weight] at ub
-  norm_num[wY] at ub
-  exact ⟨V,sub,by omega,1,_,0,gain u lite,by decide,fun _=>flat,fun y _=>by unfold gain;cases lite<;>norm_num[Pole48.Count.factor53]<;>omega,
-   .inr ⟨rfl,rfl,by omega,rfl,rfl,cl⟩⟩
- obtain ⟨V,sub,sz,cl⟩:=p.clean hq U _ z
- have wd:=derivative_size (p:=p)
- exact ⟨V,sub,by omega,0,0,1,0,by decide,by intro h;contradiction,fun _ _=>Nat.zero_le _,
-  .inl ⟨rfl,rfl,rfl,.inr ⟨rfl,fun y h=>full_gap u x (ok y (sub h)) (cl y h)⟩⟩⟩
-end
-
-end
-end Motion48
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end
-end UnitBlockInfNatPartition51
-
-section UnitSplitShape68
-section EarlierProof
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
-open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
-open B6407HomogeneousShear (reduced_coprime)
-open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B6407P0Profile
-open B6407ProfileTowerMinors
-open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open scoped Classical BigOperators
-set_option maxHeartbeats 2000000
-set_option maxRecDepth 6300
-local notation "K" => BinaryIRSProfile.Field
-local notation "I" => BinaryIRSProfile.Index
-local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
-local notation (priority := high) "X" => Polynomial.X
-variable {D:KerD45Data}
-attribute [local irreducible] Ndom
-set_option maxHeartbeats 1550000
-local notation "L₀" => AlgebraicClosure K
-local notation "ι₀" => algebraMap K L₀
-open B6407Prefix B6430Wall1R B6401QuotInterp N47 B6402HardFactor B6402MixedDegree B6407NativeLabelAssembly
-open Family47 Projective47 Pole48
-namespace Motion48
-noncomputable section
-set_option maxHeartbeats 850000
-variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
-variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
-open Family47.LinearJet.Pencil.Reduced.Equiv
-variable (u:v.Equiv w) (x:Pin f w g P Az)
-section
-def gain68 (lite:Bool) (y:K):=5*Pole48.Count68.factor53 lite*(p.r u.z).natDegree -
-    4*Pole48.Count68.factor53 lite*(gap u y).natDegree
-def gain71 (lite:Bool) (y:K):=(5*Pole48.Count68.factor53 lite+620)*(p.r u.z).natDegree -
-    (4*Pole48.Count68.factor53 lite+620)*(gap u y).natDegree
-def gainCold71 (lite:Bool) (y:K):=(5*Pole48.Count.factor53 lite+620)*(p.r u.z).natDegree -
-    (4*Pole48.Count.factor53 lite+620)*(gap u y).natDegree
-theorem composeFor71 {B:K→ K[X]} {y:K} (hy:u.Admit B g y)
-  (clean:IsCoprime (p.r y) (x.d u.z u.hz.mem).D.ResY)
-  (dr:(p.r y).derivative=0) (dz:(p.r u.z).derivative=0):
-  ∃μ e h:K[X],Nonempty (Pole48.Frame (p.r y) (f.a u.z) μ (evalZContact g.F y)) ∧
-  p.r y=gap u y*e∧gap u y∣P y-μ∧IsCoprime (p.r y) h ∧
-  ((evalZContact g.F y).coeff 1).eval (P y)=gap u y^4*h:=by
- have s:=bridge u x hy clean dr
- obtain ⟨μ,V,vm⟩:=s.fit_mu
- have af:=fa u hy.mem dr dz
- have ca:=hy.sa
- rw[j.ea _ u.hz.mem] at ca
- have ac:=s.jcop.mul_right ca.of_mul_right_right
- rw[←j.ea _ hy.good.mem,x.a _ hy.good.mem] at ac
- rw[x.a _ hy.good.mem] at af
- have fr:=s.frame vm ac af
- have ct:=u.imagecon x hy.mem
- rw[x.cform p _ u.hz.mem,image u x hy.mem] at ct
- obtain ⟨n,e,cp,re,ne⟩:=split_gap u hy.mem
- rw[image u x hy.mem] at ne
- obtain ⟨hit,h,hc,he⟩:=s.journey vm cp re ne ct
- rw[←(x.d y hy.good.mem).contact]
- rw[(x.d y hy.good.mem).message] at hit he
- refine ⟨μ,e,h,fr,re,hit,hc,?_⟩
- ·rw[←KerD45Data.f1]
-  exact he
-end
-section
-theorem route71 (lite:Bool) (hq:q=1∨q=2) (hd:0<(p.r u.z).natDegree) (m:p.r₀.derivative=0)
-  (n:p.r₁.derivative=0) {U:Finset K} {B:K→ K[X]} (ok:∀y∈U,u.Admit B g y)
-  (clean:∀y∈U,IsCoprime (p.r y) (x.d u.z u.hz.mem).D.ResY) {V:Finset K} (pk:ResiduePacket71 u V):
-  ∃G:Pole48.Graph K q (p.r u.z).natDegree,G.S=U ∧
-   ∃A:K[X],A≠0∧A.natDegree≤361873 ∧
-   G.Passage71 A g.F BinaryIRSProfile.domain P (normalize v.t) (Pole48.Count68.factor53 lite) (fun y=>if y∈V then gain71 u lite y else gain68 u lite y):=by
- refine ⟨path u hq hd m n (show U⊆u.V from fun y h=>(ok y h).mem),rfl,
-  f.a u.z,f.an _ u.hz.mem,(f.ad _ u.hz.mem).trans (by decide),?_⟩
- obtain ⟨N,H,nd,hd₁,test⟩:=pk
- refine ⟨N,H,nd,hd₁,?_⟩
- intro y hy
- have d (z:K):(p.r z).derivative=0:=by
-  rw[LinearJet.Pencil.r,LinearJet.x,derivative_add,derivative_mul,m,n,derivative_C]
-  ring
- obtain ⟨μ,e,h,fr,re,hit,hc,he⟩:=composeFor71 u x (ok y hy) (clean y hy) (d y) (d _)
- refine ⟨μ,gap u y,e,h,fr,?_,?_,re,hit,hc,he,?_⟩
- ·exact subcop (ok y hy).st (normalize_associated v.t).dvd
- ·intro i
-  have h:(X-C (BinaryIRSProfile.domain i))∣Ndom:=by
-   unfold Ndom
-   exact Finset.dvd_prod_of_mem (fun j:I=>X-C (BinaryIRSProfile.domain j)) (Finset.mem_univ i)
-  exact (subcop (ok y hy).sn h).symm
- ·have eq:=congrArg Polynomial.natDegree re
-  have hn:gap u y*e≠0:=by rw[←re];exact (ok y hy).good.rn
-  rw[natDegree_mul (left_ne_zero_of_mul hn) (right_ne_zero_of_mul hn)] at eq
-  by_cases pos:y∈V
-  ·obtain ⟨be,eh,dv⟩:=test y pos e re
-   rw[x.msg _ (ok y hy).good.mem,(x.d y _).message] at dv
-   refine Or.inl ⟨be,eh,dv,?_⟩
-   dsimp only
-   rw[if_pos pos,gain71,u.same _ (ok y hy).mem]
-   clear * - eq
-   cases lite<;>norm_num[Pole48.Count68.factor53]<;>omega
-  right
-  dsimp only
-  rw[if_neg pos,gain68,u.same _ (ok y hy).mem]
-  clear * - eq
-  cases lite<;>norm_num[Pole48.Count68.factor53]<;>omega
-end
-section
-theorem routeCold71 (lite:Bool) (hq:q=1∨q=2) (hd:0<(p.r u.z).natDegree) (m:p.r₀.derivative=0)
-  (n:p.r₁.derivative=0) {U:Finset K} {B:K→ K[X]} (ok:∀y∈U,u.Admit B g y)
-  (clean:∀y∈U,IsCoprime (p.r y) (x.d u.z u.hz.mem).D.ResY) {V:Finset K} (pk:ResiduePacket71 u V):
-  ∃G:Pole48.Graph K q (p.r u.z).natDegree,G.S=U ∧
-   ∃A:K[X],A≠0∧A.natDegree≤361873 ∧
-   G.Passage71 A g.F BinaryIRSProfile.domain P (normalize v.t) (Pole48.Count.factor53 lite) (fun y=>if y∈V then gainCold71 u lite y else gain u lite y):=by
- refine ⟨path u hq hd m n (show U⊆u.V from fun y h=>(ok y h).mem),rfl,
-  f.a u.z,f.an _ u.hz.mem,(f.ad _ u.hz.mem).trans (by decide),?_⟩
- obtain ⟨N,H,nd,hd₁,test⟩:=pk
- refine ⟨N,H,nd,hd₁,?_⟩
- intro y hy
- have d (z:K):(p.r z).derivative=0:=by
-  rw[LinearJet.Pencil.r,LinearJet.x,derivative_add,derivative_mul,m,n,derivative_C]
-  ring
- obtain ⟨μ,e,h,fr,re,hit,hc,he⟩:=composeFor71 u x (ok y hy) (clean y hy) (d y) (d _)
- refine ⟨μ,gap u y,e,h,fr,?_,?_,re,hit,hc,he,?_⟩
- ·exact subcop (ok y hy).st (normalize_associated v.t).dvd
- ·intro i
-  have h:(X-C (BinaryIRSProfile.domain i))∣Ndom:=by
-   unfold Ndom
-   exact Finset.dvd_prod_of_mem (fun j:I=>X-C (BinaryIRSProfile.domain j)) (Finset.mem_univ i)
-  exact (subcop (ok y hy).sn h).symm
- ·have eq:=congrArg Polynomial.natDegree re
-  have hn:gap u y*e≠0:=by rw[←re];exact (ok y hy).good.rn
-  rw[natDegree_mul (left_ne_zero_of_mul hn) (right_ne_zero_of_mul hn)] at eq
-  by_cases pos:y∈V
-  ·obtain ⟨be,eh,dv⟩:=test y pos e re
-   rw[x.msg _ (ok y hy).good.mem,(x.d y _).message] at dv
-   refine Or.inl ⟨be,eh,dv,?_⟩
-   dsimp only
-   rw[if_pos pos,gainCold71,u.same _ (ok y hy).mem]
-   clear * - eq
-   cases lite<;>norm_num[Pole48.Count.factor53]<;>omega
-  right
-  dsimp only
-  rw[if_neg pos,gain,u.same _ (ok y hy).mem]
-  clear * - eq
-  cases lite<;>norm_num[Pole48.Count.factor53]<;>omega
-end
-section
-theorem compose68 (lite:Bool) {B:K→ K[X]} {y:K} (hy:u.Admit B g y)
-  (clean:IsCoprime (p.r y) (x.d u.z u.hz.mem).D.ResY)
-  (dr:(p.r y).derivative=0) (dz:(p.r u.z).derivative=0):
-  ∃μ b e h:K[X],Nonempty (Pole48.Frame (p.r y) (f.a u.z) μ (evalZContact g.F y)) ∧
-  p.r y=b*e∧b∣P y-μ∧IsCoprime (p.r y) h ∧
-  ((evalZContact g.F y).coeff 1).eval (P y)=b^4*h ∧
-  gain68 u lite y≤Pole48.Count68.factor53 lite*(p.r u.z).natDegree+4*Pole48.Count68.factor53 lite*e.natDegree:=by
- have s:=bridge u x hy clean dr
- obtain ⟨μ,V,vm⟩:=s.fit_mu
- have af:=fa u hy.mem dr dz
- have ca:=hy.sa
- rw[j.ea _ u.hz.mem] at ca
- have ac:=s.jcop.mul_right ca.of_mul_right_right
- rw[←j.ea _ hy.good.mem,x.a _ hy.good.mem] at ac
- rw[x.a _ hy.good.mem] at af
- have fr:=s.frame vm ac af
- have ct:=u.imagecon x hy.mem
- rw[x.cform p _ u.hz.mem,image u x hy.mem] at ct
- obtain ⟨n,e,cp,re,ne⟩:=split_gap u hy.mem
- rw[image u x hy.mem] at ne
- obtain ⟨hit,h,hc,he⟩:=s.journey vm cp re ne ct
- rw[←(x.d y hy.good.mem).contact]
- rw[(x.d y hy.good.mem).message] at hit he
- refine ⟨μ,gap u y,e,h,fr,re,hit,hc,?_,?_⟩
- ·rw[←KerD45Data.f1]
-  exact he
- ·have eq:=congrArg Polynomial.natDegree re
-  have hn:gap u y*e≠0:=by rw[←re];exact hy.good.rn
-  rw[natDegree_mul (left_ne_zero_of_mul hn) (right_ne_zero_of_mul hn)] at eq
-  rw[gain68,u.same _ hy.mem]
-  cases lite<;>norm_num[Pole48.Count68.factor53]<;>omega
-end
-section
-include x in
-theorem route68 (lite:Bool) (hq:q=1∨q=2) (hd:0<(p.r u.z).natDegree) (m:p.r₀.derivative=0)
-  (n:p.r₁.derivative=0) {U:Finset K} {B:K→ K[X]} (ok:∀y∈U,u.Admit B g y)
-  (clean:∀y∈U,IsCoprime (p.r y) (x.d u.z u.hz.mem).D.ResY):
-  ∃G:Pole48.Graph K q (p.r u.z).natDegree,G.S=U ∧
-   ∃A:K[X],A≠0∧A.natDegree≤361873 ∧
-   G.Passage A g.F BinaryIRSProfile.domain P (normalize v.t) (Pole48.Count68.factor53 lite) (gain68 u lite):=by
- refine ⟨path u hq hd m n (show U⊆u.V from fun y h=>(ok y h).mem),rfl,
-  f.a u.z,f.an _ u.hz.mem,(f.ad _ u.hz.mem).trans (by decide),?_⟩
- intro y hy
- have d (z:K):(p.r z).derivative=0:=by
-  rw[LinearJet.Pencil.r,LinearJet.x,derivative_add,derivative_mul,m,n,derivative_C]
-  ring
- obtain ⟨μ,b,e,h,fr,re,hit,hc,he,gn⟩:=compose68 u x lite (ok y hy) (clean y hy) (d y) (d _)
- refine ⟨μ,b,e,h,fr,?_,?_,re,hit,hc,he,gn⟩
- ·exact subcop (ok y hy).st (normalize_associated v.t).dvd
- ·intro i
-  have h:(X-C (BinaryIRSProfile.domain i))∣Ndom:=by
-   unfold Ndom
-   exact Finset.dvd_prod_of_mem (fun j:I=>X-C (BinaryIRSProfile.domain j)) (Finset.mem_univ i)
-  exact (subcop (ok y hy).sn h).symm
-end
-end
-end Motion48
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
-open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
-open B6407HomogeneousShear (reduced_coprime)
-open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B6407P0Profile
-open B6407ProfileTowerMinors
-open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open scoped Classical BigOperators
-set_option maxHeartbeats 2000000
-set_option maxRecDepth 6300
-local notation "K" => BinaryIRSProfile.Field
-local notation "I" => BinaryIRSProfile.Index
-local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
-local notation (priority := high) "X" => Polynomial.X
-variable {D:KerD45Data}
-attribute [local irreducible] Ndom
-set_option maxHeartbeats 1550000
-local notation "L₀" => AlgebraicClosure K
-local notation "ι₀" => algebraMap K L₀
-open B6407Prefix B6430Wall1R B6401QuotInterp N47 B6402HardFactor B6402MixedDegree B6407NativeLabelAssembly
-open Family47 Projective47 Pole48
-namespace Motion48
-noncomputable section
-set_option maxHeartbeats 850000
-variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
-variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
-open AlphaTerminalLog6430
-open B6407H16Total (nativeExceptional)
-open B6407GateOrdinary
-open B6407MixedTotal (regular three)
-open B6407HybridP64 (linePow)
-section
-open B6430StrongFourthGates.Motion68 (Toll effective workload gate2Weight A48)
-open Family47.LinearJet.Pencil.Reduced
-open Family47.LinearJet.Pencil.Reduced.Equiv
-open B6407Prefix.Sphere47 (Tloss47)
-open Tangent47 (fit_unit)
-section
-set_option maxHeartbeats 2000000
-theorem payment68 (u:v.Equiv w) (x:Pin f w g P Az)
-  (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5604747)
-  {U₀:K[X]} {ix:ℕ} {eligible:ℕ→ℕ→Prop} {lite:Bool} {packet:ℕ→Prop} (led:Ledger68 (x.d u.z u.hz.mem).D v.t (p.r u.z).natDegree U₀.natDegree ix (p.r u.z) U₀ eligible lite packet)
-  (safe:Bound68 (x.d u.z u.hz.mem).D v.t (p.r u.z).natDegree ix lite)
-  {W:Finset K} (sub:W⊆S) (sz:100000000000≤ W.card)
-  (gap52:∀z∈W,B6401FactorBound.G_val g.WF g.k (Az z)<79501)
-  (p0:B6430StrongFourthGates.Motion68.Data g (sites g (normalize v.t)) W P (normalize v.t))
-  (ed:p0.E.natDegree=(sites g (normalize v.t)).card)
-  (dd:p0.D.natDegree+p0.E.natDegree≤(normalize v.t).natDegree)
-  (o d B:ℕ) (tax:K→ℕ)
-  {β:ℕ} (bl:β≤1) (tight:β=0→ p0.tight=true)
-  (ready:Pole48.Infinity51.Ready g.F W (g.WF-1048574) ix β)
-  (pass:Pulse68 (x.d u.z u.hz.mem).D v.t B o (Pole48.Count68.charged53 lite d) ix β)
-  (cost:B≤5580*(x.d u.z u.hz.mem).D.n0+8830*(p.r u.z).natDegree)
-  (tl:8800*v.t.natDegree+B≤57000000 ∨
-   2200*((x.d u.z u.hz.mem).D.W_F-5242874+4*(x.d u.z u.hz.mem).D.n0+2*(x.d u.z u.hz.mem).D.n1)+
-   8800*v.t.natDegree+B≤2200*(237120+2*(x.d u.z u.hz.mem).D.n3)+231900000)
-  (low:∀ z∈W,B≤5580*mass g Az z+tax z)
-  (mode:(o=0∧d=0∧tax=0)∨(o=1∧36≤ d∧d≤8690 ∧
-    ∃a:Pole48.Graph K q d,a.S=W∧∃A:K[X],A≠0∧A.natDegree≤361873 ∧
-     a.Passage A g.F BinaryIRSProfile.domain P (normalize v.t) (Pole48.Count68.factor53 lite) tax)):
-  FamilyPayment u₀ u₁ q W P Az (4282000000000000000*q):=by
- let a:=x.d u.z u.hz.mem
- have cap:∀ i,g.k i≤3:=by rw[←a.orders];exact x.kcap _ _
- obtain ⟨n0,n1,_,n3⟩:=same_counts a cap
- have ex:=nascent (P:=P) (Az:=Az) a
- have js:=joint_positions (P:=P) (Az:=Az) a v.t
- have small:=safe.marked B o _ β pass cost
- have high:B≤120000000:=by have:=led.room;omega
- have blend:=safe.blend
- have mid:=safe.mid
- have tr:=led.small
- have eff:=safe.eff
- unfold Pulse68 at pass
- rw[n0,n1,n3,a.weight,js] at pass
- rw[n0,n1,n3,a.weight] at tl
- rw[n0,n1,n3,ex,a.weight,js] at eff
- rw[n0,n1,n3,ex,a.weight,js] at blend
- rw[n0,n1,n3,ex,a.weight,js] at mid
- rw[n0,n1,n3,ex] at small
- rw[n0] at cost
- let pick (y:K) (hy:y∈W):NativeAt g y (P y) (Az y):=x.d y (sub hy)
- refine B6430StrongFourthGates.Motion68.pay51 g hq win.lower wh (by have:=win.height;omega) (quartic_lower _ _ g.quartic) cap
-  _ W P _ p0 (fun i h=>(Finset.mem_filter.mp h).2.1) ed dd 0 B o d ix β lite bl
-  (B6430StrongFourthGates.Motion68.charge50 g _ _ _ _ p0 ed dd bl tight) ⟨by rw[natDegree_normalize];exact small,high⟩ ready ?_ Az
-  ?_ ?_ ?_ ?_ ?_ tax ?_ ?_ sz ?_ ?_ ?_ ?_ ?_ mode
- ·rw[natDegree_normalize]
-  exact pass
- ·intro y hy
-  rw[← (pick y hy).message]
-  exact (pick y hy).D.hPdeg
- ·intro y hy
-  have h:=(pick y hy).D.hFvan
-  rw[←KerD45Data.F,(pick y hy).contact,(pick y hy).message] at h
-  exact h
- ·intro y hy
-  rw[←(pick y hy).fitSet]
-  exact (show A48≤ B6407HybridP64.A by decide).trans (pick y hy).D.hAz_card
- ·intro y hy i
-  have h:=(pick y hy).fullFits i
-  rw[(pick y hy).fitSet,(pick y hy).message,(pick y hy).received] at h
-  exact h
- ·intro y hy i hi
-  rw[←(pick y hy).fitSet]
-  exact (pick y hy).forcedFits i (by rw[(pick y hy).orders];exact (Finset.mem_filter.mp hi).2)
- ·simpa only [mul_zero,zero_add,mass] using low
- ·exact fun y hy i hk hit=>fit_unit (pick y hy) i hk hit
- ·intro y hy
-  rw[natDegree_normalize]
-  rcases tl with tl|tl
-  ·have:=gap52 y hy
+attribute [local irreducible] rankKerD localMoment
+open Tangent47
+namespace Motion68.Exc73
+open Pole48.Infinity68
+variable {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q)
+open B6402ExceptionalSupport
+private theorem tail_col_sum:(∑ i∈Finset.range 191,((2200:ℤ)+2*i+1))=456681:=by
+ decide +kernel
+private theorem tail_spec_sum:
+  (∑ i∈Finset.range 191,((2200:ℤ)+2*i+1)*(2*(i:ℤ)+25000+5*i+1))=11729303506:=by
+ decide +kernel
+private theorem tail_debt (n T H:ℕ) (ht:H≤T):
+  (Fintype.card (ExceptionalRows49 (Fin n) 2200 25000 T H (fun _=> 191)):ℤ) -
+   Fintype.card (ExceptionalColumns49 (Fin n) 2200 25000 T H (fun _=> 191) (fun _=> 2)) ≤
+   n*(913362*((T:ℤ)+1)+11729303506*H):=by
+ have single:
+   (∑ i:Fin 191,(((testBox49 2200 25000 T H i.val).card:ℤ)-(auxBox49 2200 25000 T H 2 i.val).card)) ≤
+    913362*((T:ℤ)+1)+11729303506*H:=by
+  have hsum:(∑ i∈Finset.range 191,((2200:ℤ)+2*i+1)*(2*((T:ℤ)+i*H+1)+(25000+5*(i:ℤ)+1)*H)) =
+    913362*((T:ℤ)+1)+11729303506*H:=by
+   have hsplit:(∑ i∈Finset.range 191,((2200:ℤ)+2*i+1)*(2*((T:ℤ)+i*H+1)+(25000+5*(i:ℤ)+1)*H)) =
+     (2*((T:ℤ)+1))*(∑ i∈Finset.range 191,((2200:ℤ)+2*i+1)) +
+     (H:ℤ)*(∑ i∈Finset.range 191,((2200:ℤ)+2*i+1)*(2*(i:ℤ)+25000+5*i+1)):=by
+    rw[Finset.mul_sum,Finset.mul_sum,← Finset.sum_add_distrib]
+    apply Finset.sum_congr rfl;intro i _;ring
+   rw[hsplit,tail_col_sum,tail_spec_sum];ring
+  rw[← hsum,← Fin.sum_univ_eq_sum_range]
+  apply Finset.sum_le_sum;intro i _
+  unfold testBox49 auxBox49;rw[card_box,card_box]
+  have h1:H≤T+i.val*H:=ht.trans (Nat.le_add_right ..)
+  have h2:2≤25000+5*i.val:=by omega
+  push_cast [Nat.cast_sub h1,Nat.cast_sub h2]
+  have nn:0≤((2200:ℤ)+2*(i:ℕ)+1)*(2*(H:ℤ)):=by positivity
+  nlinarith only[nn]
+ have hr:(Fintype.card (ExceptionalRows49 (Fin n) 2200 25000 T H (fun _=> 191)):ℤ) =
+   (n:ℤ)*(∑ i:Fin 191,((testBox49 2200 25000 T H i.val).card:ℤ)):=by
+  simp only[ExceptionalRows49,Fintype.card_sigma,Fintype.card_coe,Finset.sum_const,
+   Finset.card_univ,Fintype.card_fin,nsmul_eq_mul,Nat.cast_mul,Nat.cast_sum,Nat.cast_id]
+ have hc:(Fintype.card (ExceptionalColumns49 (Fin n) 2200 25000 T H (fun _=> 191) (fun _=> 2)):ℤ) =
+   (n:ℤ)*(∑ i:Fin 191,((auxBox49 2200 25000 T H 2 i.val).card:ℤ)):=by
+  simp only[ExceptionalColumns49,Fintype.card_sigma,Fintype.card_coe,Finset.sum_const,
+   Finset.card_univ,Fintype.card_fin,nsmul_eq_mul,Nat.cast_mul,Nat.cast_sum,Nat.cast_id]
+ rw[hr,hc,← mul_sub,← Finset.sum_sub_distrib]
+ exact mul_le_mul_of_nonneg_left single (Nat.cast_nonneg n)
+private theorem finalize51 {x y u v W R C cheap paid tests er ec:ℕ} {ct dt cost discount miss:ℤ}
+  (h1:u≤2*x) (h2:2*y≤ v) (h3:2*(cheap:ℤ)≤ ct) (h4:(paid:ℤ)+discount≤ dt)
+  (h5:2*(tests:ℤ)≤ cost)
+  (h6:(er:ℤ)-ec≤miss)
+  (p:(v:ℤ)+2*(((W:ℤ)-R)+C+miss+dt)+ct+cost-2*discount<(u:ℤ)):
+  W+C+er+(tests+(cheap+paid))+y< x+R+ec:=by omega
+theorem tester_cap (q H e β:ℕ):
+  2*(Fintype.card (Rows e (β*2200) (260000000*q+2200*H)):ℤ)≤ tester51 q H e β:=by
+ have t:=card_bound e (β*2200) (260000000*q+2200*H)
+ zify at t
+ unfold tester51
+ linarith only[t]
+theorem surplus51 (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5607050)
+  (height:mixed q f.F≤42*q) (lower:5*q≤ mixed q f.F) (kcap:∀i,f.k i≤3)
+  (U:Finset I) (S:Finset K) (P:K→ K[X]) (t:K[X]) (p:Data f U S P t)
+  (u1:∀i∈U,f.k i=1) (ed:p.E.natDegree=U.card) (dd:p.D.natDegree+p.E.natDegree≤ t.natDegree)
+  (L B o d e β:ℕ) (bl:β≤1) (rule:Allowance f U S P t p β)
+  (small:382*(count f.k 0+count f.k 1+count f.k 3)≤382*320600+B+8800*t.natDegree∧B≤120000000) (E:Type) [Fintype E] (cheap:(2:ℤ)*Fintype.card E≤ graphBill q o d)
+  (pass:Pressure51 (f.WF-5242874) (count f.k 0) (count f.k 1) (count f.k 3) L U.card t.natDegree B o d e β (missed73 f).card):
+  let H:=mixed q f.F
+  let T:=260000000*q
+  let W:=workload f U L t.natDegree B+11000*e
+  let R:=↥(regular f);
+    (∑ i,Fintype.card (Seeds (gate2Depth f U i) 2200 q T)) +
+     (∑ r:R,Fintype.card (B6402RegularSystem.Tests (gate2Depth f U r.val) 2200 191 10789 (T+2200*H))) +
+     Fintype.card (ExceptionalRows49 (Fin (missed73 f).card) 2200 25000 T H (fun _=>191))+
+     Fintype.card (Rows e (β*2200) (T+2200*H)⊕E⊕p.Charge 2200 10789 (T+2200*H) 6390 9761) +
+     Fintype.card (TotalSlots wY (W-wdeg wY f.F) 2199 q (T-H) 10784) <
+    Fintype.card (TotalSlots wY W 2200 q T 10789) +
+     (∑ i,Fintype.card (Seeds (gate2Depth f U i-f.k i) 2199 q (T-H))) +
+     Fintype.card (ExceptionalColumns49 (Fin (missed73 f).card) 2200 25000 T H (fun _=>191) (fun _=>2)):=by
+  let H:=mixed q f.F
+  let T:=260000000*q
+  let W:=workload f U L t.natDegree B+11000*e
+  have hpos:=positive51 f hq wfLo U L t.natDegree B o d e β bl height lower _ rfl (part f kcap) pass
+  have hT:H≤ T:=height.trans (Nat.mul_le_mul_right q (by decide))
+  have hRegLo:382*1776552≤382*(regular f).card+382*(missed73 f).card+B+8800*t.natDegree:=by have part73:=part f kcap;change count f.k 0+count f.k 1+count f.k 3+(regular f).card+(missed73 f).card=2097152 at part73;omega
+  have hd:1048575*10789≤ W∧1048575*10784≤ W-f.WF∧f.WF≤ W:=by
+   unfold W workload gate2Weight A48
    omega
-  exact B6430StrongFourthGates.Motion68.toll g win.lower cap _ _ (by unfold Toll;omega) _ (by
-   rw[←(pick y hy).fitSet]
-   exact (show A48≤ B6407HybridP64.A by decide).trans (pick y hy).D.hAz_card)
-   (fun i hi=>by
-    rw[←(pick y hy).fitSet]
-    exact (pick y hy).forcedFits i (by rw[(pick y hy).orders];exact (Finset.mem_filter.mp hi).2))
- ·rw[natDegree_normalize]
-  omega
- all_goals
-  have eq:=B6430StrongFourthGates.Motion68.part g cap
-  rw[show B6430StrongFourthGates.Motion68.exceptional g=B6430StrongFourthGates.Motion48.exceptional g from rfl] at eq
-  have te:(three g).card=count g.k 3:=rfl
-  unfold effective workload gate2Weight A48
-  rw[natDegree_normalize,te]
-  omega
-theorem paymentHot71 (u:v.Equiv w) (x:Pin f w g P Az)
-  (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5604747)
-  {U₀:K[X]} {ix:ℕ} {eligible:ℕ→ℕ→Prop} {lite:Bool} {packet:ℕ→Prop} (led:Ledger68 (x.d u.z u.hz.mem).D v.t (p.r u.z).natDegree U₀.natDegree ix (p.r u.z) U₀ eligible lite packet)
-  (safe:Bound68 (x.d u.z u.hz.mem).D v.t (p.r u.z).natDegree ix lite)
-  {W:Finset K} (sub:W⊆S) (sz:7000000000≤ W.card)
-  (gap52:∀z∈W,B6401FactorBound.G_val g.WF g.k (Az z)<79501)
-  (p0:B6430StrongFourthGates.Motion68.Data g (sites g (normalize v.t)) W P (normalize v.t))
-  (ed:p0.E.natDegree=(sites g (normalize v.t)).card)
-  (dd:p0.D.natDegree+p0.E.natDegree≤(normalize v.t).natDegree)
-  (o d B:ℕ) (tax:K→ℕ)
-  {β:ℕ} (bl:β≤1) (tight:β=0→ p0.tight=true)
-  (ready:Pole48.Infinity51.Ready g.F W (g.WF-1048574) ix β)
-  (pass:Pulse68 (x.d u.z u.hz.mem).D v.t B o (Pole48.Count68.charged53 lite d) ix β)
-  (cost:B≤5580*(x.d u.z u.hz.mem).D.n0+8830*(p.r u.z).natDegree)
-  (tl:8800*v.t.natDegree+B≤57000000 ∨
-   2200*((x.d u.z u.hz.mem).D.W_F-5242874+4*(x.d u.z u.hz.mem).D.n0+2*(x.d u.z u.hz.mem).D.n1)+
-   8800*v.t.natDegree+B≤2200*(237120+2*(x.d u.z u.hz.mem).D.n3)+231900000)
-  (low:∀ z∈W,B≤5580*mass g Az z+tax z)
-  (mode:(o=0∧d=0∧tax=0)∨(o=4∧36≤ d∧d≤8690 ∧
-    ∃a:Pole48.Graph K q d,a.S=W∧∃A:K[X],A≠0∧A.natDegree≤361873 ∧
-     a.Passage71 A g.F BinaryIRSProfile.domain P (normalize v.t) (Pole48.Count68.factor53 lite) tax)):
-  FamilyPayment u₀ u₁ q W P Az (4282000000000000000*q):=by
- let a:=x.d u.z u.hz.mem
- have cap:∀ i,g.k i≤3:=by rw[←a.orders];exact x.kcap _ _
- obtain ⟨n0,n1,_,n3⟩:=same_counts a cap
- have ex:=nascent (P:=P) (Az:=Az) a
- have js:=joint_positions (P:=P) (Az:=Az) a v.t
- have small:=safe.marked B o _ β pass cost
- have high:B≤120000000:=by have:=led.room;omega
- have blend:=safe.blend
- have mid:=safe.mid
- have tr:=led.small
- have eff:=safe.eff
- unfold Pulse68 at pass
- rw[n0,n1,n3,a.weight,js] at pass
- rw[n0,n1,n3,a.weight] at tl
- rw[n0,n1,n3,ex,a.weight,js] at eff
- rw[n0,n1,n3,ex,a.weight,js] at blend
- rw[n0,n1,n3,ex,a.weight,js] at mid
- rw[n0,n1,n3,ex] at small
- rw[n0] at cost
- let pick (y:K) (hy:y∈W):NativeAt g y (P y) (Az y):=x.d y (sub hy)
- refine B6430StrongFourthGates.Motion68.pay71 g hq win.lower wh (by have:=win.height;omega) (quartic_lower _ _ g.quartic) cap
-  _ W P _ p0 (fun i h=>(Finset.mem_filter.mp h).2.1) ed dd 0 B o d ix β lite bl
-  (B6430StrongFourthGates.Motion68.charge50 g _ _ _ _ p0 ed dd bl tight) ⟨by rw[natDegree_normalize];exact small,high⟩ ready ?_ Az
-  ?_ ?_ ?_ ?_ ?_ tax ?_ ?_ sz ?_ ?_ ?_ ?_ ?_ mode
- ·rw[natDegree_normalize]
-  exact pass
- ·intro y hy
-  rw[← (pick y hy).message]
-  exact (pick y hy).D.hPdeg
- ·intro y hy
-  have h:=(pick y hy).D.hFvan
-  rw[←KerD45Data.F,(pick y hy).contact,(pick y hy).message] at h
-  exact h
- ·intro y hy
-  rw[←(pick y hy).fitSet]
-  exact (show A48≤ B6407HybridP64.A by decide).trans (pick y hy).D.hAz_card
- ·intro y hy i
-  have h:=(pick y hy).fullFits i
-  rw[(pick y hy).fitSet,(pick y hy).message,(pick y hy).received] at h
-  exact h
- ·intro y hy i hi
-  rw[←(pick y hy).fitSet]
-  exact (pick y hy).forcedFits i (by rw[(pick y hy).orders];exact (Finset.mem_filter.mp hi).2)
- ·simpa only [mul_zero,zero_add,mass] using low
- ·exact fun y hy i hk hit=>fit_unit (pick y hy) i hk hit
- ·intro y hy
-  rw[natDegree_normalize]
-  rcases tl with tl|tl
-  ·have:=gap52 y hy
-   omega
-  exact B6430StrongFourthGates.Motion68.toll g win.lower cap _ _ (by unfold Toll;omega) _ (by
-   rw[←(pick y hy).fitSet]
-   exact (show A48≤ B6407HybridP64.A by decide).trans (pick y hy).D.hAz_card)
-   (fun i hi=>by
-    rw[←(pick y hy).fitSet]
-    exact (pick y hy).forcedFits i (by rw[(pick y hy).orders];exact (Finset.mem_filter.mp hi).2))
- ·rw[natDegree_normalize]
-  omega
- all_goals
-  have eq:=B6430StrongFourthGates.Motion68.part g cap
-  rw[show B6430StrongFourthGates.Motion68.exceptional g=B6430StrongFourthGates.Motion48.exceptional g from rfl] at eq
-  have te:(three g).card=count g.k 3:=rfl
-  unfold effective workload gate2Weight A48
-  rw[natDegree_normalize,te]
-  omega
-end
-end
-end
-end Motion48
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end EarlierProof
-
-section
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
-open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
-open B6407HomogeneousShear (reduced_coprime)
-open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B6407P0Profile
-open B6407ProfileTowerMinors
-open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+  obtain ⟨hsr,hcr,hWle⟩:=hd
+  have hrt:q*10789≤ T+1:=by rcases hq with rfl | rfl<;>decide
+  have hrc:q*10784≤ T-H+1:=by rcases hq with rfl | rfl<;>omega
+  have hloc (i:I):
+    gate2LocalCost q T H (gate2Depth f U i) (f.k i) =
+     (Fintype.card (Seeds (gate2Depth f U i) 2200 q T):ℤ) -
+      Fintype.card (Seeds (gate2Depth f U i-f.k i) 2199 q (T-H)):=by
+   have hd:gate2Depth f U i≤7200:=by unfold gate2Depth;split_ifs<;>omega
+   have hr1:q*(2200+2*gate2Depth f U i)≤ T+1:=by rcases hq with rfl | rfl<;>omega
+   have hr2:q*(2199+2*(gate2Depth f U i-f.k i))≤ T-H+1:=by
+    have:=Nat.sub_le (gate2Depth f U i) (f.k i)
+    rcases hq with rfl | rfl<;>omega
+   have a:=seeds_exact (gate2Depth f U i) 2200 q T hr1
+   have b:=seeds_exact (gate2Depth f U i-f.k i) 2199 q (T-H) hr2
+   unfold gate2LocalCost
+   zify [hT] at a b
+   linarith only[a,b]
+  have hlow:=(linearDimension_bounds wY W 2200 q T 10789 (by decide) hsr).1
+  have hhigh:=(linearDimension_bounds wY (W-f.WF) 2199 q (T-H) 10784 (by decide) hcr).2
+  have hse:=gate2_src_linear_eq W q T hsr hrt
+  have hce:=gate2_cof_linear_eq W f.WF q T H hWle hT hcr hrc
+  let R:= ↥(regular f)
+  have hRcard:Fintype.card R=(regular f).card:=Fintype.card_coe _
+  have hRdepth (r:R):gate2Depth f U r.val=3791:=by
+   have hr:=(Finset.mem_filter.mp r.property).2.1
+   simp[gate2Depth,hr,r.property]
+  have hTestsSum:
+    (∑ r:R,Fintype.card (B6402RegularSystem.Tests (gate2Depth f U r.val) 2200 191 10789 (T+2200*H))) =
+     (regular f).card*(feeRows 3791 2200 191 10789*(T+2200*H+1)):=by
+   exact fixed_tests_sumExc191 3791 2200 191 10789 (T+2200*H) (by decide)
+    (by decide) _ (fun r:R=> gate2Depth f U r.val) hRcard hRdepth
+  dsimp only
+  rw[f.fw,hTestsSum,Fintype.card_sum,Fintype.card_sum]
+  have hlin:(linearDimension wY (W-f.WF) 2199 q (T-H) 10784 2:ℤ) +
+     2*((∑ i,gate2LocalCost q T H (gate2Depth f U i) (f.k i)) +
+      ((regular f).card:ℤ)*(feeRows 3791 2200 191 10789:ℤ)*((T:ℤ)+2200*H+1) +
+      ((missed73 f).card:ℤ)*(913362*((T:ℤ)+1)+11729303506*H)+slot q H (count f.k 0) U.card t.natDegree)+graphBill q o d+
+       tester51 q H e β-2*taper51 q H U.card t.natDegree β <
+     (linearDimension wY W 2200 q T 10789 1:ℤ):=by
+    rw[gate2_local_cost_grouped f U u1 T H kcap]
+    change (linearDimension 1048575 (W-f.WF) 2199 q (T-H) 10784 2:ℤ)+_+_+_-_ <
+     (linearDimension 1048575 W 2200 q T 10789 1:ℤ)
+    rw[hse,hce]
+    unfold margin51 gate2ExactMargin at hpos
+    dsimp only[T,H,W,exceptional,missed73,workload] at hpos ⊢
+    push_cast at hpos ⊢
+    linarith only[hpos]
+  simp only[hloc,Finset.sum_sub_distrib,← Nat.cast_sum] at hlin
+  have hcast:(((regular f).card*(feeRows 3791 2200 191 10789*(T+2200*H+1)):ℕ):ℤ) =
+     ((regular f).card:ℤ)*(feeRows 3791 2200 191 10789:ℤ)*((T:ℤ)+2200*H+1):=by
+    push_cast;ring
+  rw[←hcast] at hlin
+  exact finalize51 hlow hhigh cheap rule (tester_cap q H e β) (tail_debt (missed73 f).card T H hT) hlin
+end Motion68.Exc73
+end ProximityPrize.SubmissionBinaryLower.B6430StrongFourthGates
+namespace ProximityPrize.SubmissionBinaryLower.B6430StrongFourthGates
+open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+open B6401Params (wY N)
+open B6401ContactKerD B6401QuotInterp B6401ResLineOrd B6402HardFactor
+open B6401FactorBound (G_val)
+open B6402MixedDegree B6402SeedCoordinates B6402PrimarySystem B6402ExceptionalSystem B6402LocalMoments
+open B6407TotalDegree B6407MixedGradedShear B6407GradedShear
+open B6407HomogeneousShear (cut)
+open B6407MixedTotal (regular three interpolate)
+open B6407GateOrdinary (count)
+open B6407HybridP64 (linePow eval_linePow)
+open B6407IntFarkas (CapWitness)
+open P64LineOrder (evalXAt lineOrd)
+open P64Caps.Weighted (weightedSupportDegree)
 open scoped Classical BigOperators
 set_option maxHeartbeats 2000000
-set_option maxRecDepth 6300
+set_option maxRecDepth 13000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
-local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
-local notation (priority := high) "X" => Polynomial.X
-variable {D:KerD45Data}
-attribute [local irreducible] Ndom
-set_option maxHeartbeats 1550000
-local notation "L₀" => AlgebraicClosure K
-local notation "ι₀" => algebraMap K L₀
-open B6407Prefix B6430Wall1R B6401QuotInterp N47 B6402HardFactor B6402MixedDegree B6407NativeLabelAssembly
-open Family47 Projective47 Pole48
-namespace Motion48
-noncomputable section
-set_option maxHeartbeats 850000
-variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
-variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
-open AlphaTerminalLog6430
-open B6407H16Total (nativeExceptional)
-open B6407GateOrdinary
-open B6407MixedTotal (regular three)
-open B6407HybridP64 (linePow)
-open B6430StrongFourthGates.Motion68 (Toll effective workload gate2Weight A48)
-open Family47.LinearJet.Pencil.Reduced
-open Family47.LinearJet.Pencil.Reduced.Equiv
-open B6407Prefix.Sphere47 (Tloss47)
-open Tangent47 (fit_unit)
+attribute [local irreducible] rankKerD localMoment
+open Tangent47
+namespace Motion68.Exc73
+open B6402ExceptionalSupport
+private theorem enum_finset (S:Finset I):
+  ∃ r:Fin S.card→I,(∀ j,r j∈S)∧(∀ i∈S,∃ j,r j=i):=by
+ classical
+ let e:Fin S.card ≃ ↥S:=(Fintype.equivFinOfCardEq (Fintype.card_coe S)).symm
+ refine ⟨fun r=> (e r).val,fun r=> (e r).property, ?_⟩
+ intro i hi;exact ⟨e.symm ⟨i,hi⟩,congrArg Subtype.val (e.apply_symm_apply ⟨i,hi⟩)⟩
+variable {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q)
 section
-variable (u:v.Equiv w) (x:Pin f w g P Az)
-def Plan68 (u:v.Equiv w) (x:Pin f w g P Az) (lite:Bool) (V:Finset K) (o d β:ℕ) (tax:K→ℕ):Prop:=
- β≤1∧(β=0→p.r₀.derivative=0∧p.r₁.derivative=0) ∧
- (∀y∈V,tax y≤8210*(p.r u.z).natDegree) ∧
- ((o=0∧d=0∧tax=0∧((β=0∧(p.r u.z).natDegree≤36) ∨
-  β=1∧∀y∈V,(gap u y).natDegree=(p.r u.z).natDegree)) ∨
-  (o=1∧d=(p.r u.z).natDegree∧36≤ d∧tax=gain68 u lite∧β=0 ∧
-  ∀y∈V,IsCoprime (p.r y) (x.d u.z u.hz.mem).D.ResY))
-theorem prepare68 (lite:Bool) (hq:q=1∨q=2) (wh:g.WF≤5604747) {U:Finset K} {B:K→ K[X]}
-  (ok:∀y∈U,u.Admit B g y):
-  ∃V⊆U,U.card≤ V.card+30000000∧∃o d β:ℕ,∃tax:K→ℕ,Plan68 u x lite V o d β tax:=by
- by_cases z:(p.r₀*p.r₁).derivative=0
- ·have flat:=split_flat z
-  by_cases sm:(p.r u.z).natDegree≤36
-  ·exact ⟨U,Finset.Subset.refl U,by omega,0,0,0,0,by decide,fun _=>flat,fun _ _=>Nat.zero_le _,
-    .inl ⟨rfl,rfl,rfl,.inl ⟨rfl,sm⟩⟩⟩
-  let a:=x.d u.z u.hz.mem
-  obtain ⟨V,sub,sz,cl⟩:=p.clean hq U _ a.D.ResY_ne_zero
-  have ub:=a.D.natDegree_ResY_le
-  rw[a.weight] at ub
-  norm_num[wY] at ub
-  exact ⟨V,sub,by omega,1,_,0,gain68 u lite,by decide,fun _=>flat,fun y _=>by unfold gain68;cases lite<;>norm_num[Pole48.Count68.factor53]<;>omega,
-   .inr ⟨rfl,rfl,by omega,rfl,rfl,cl⟩⟩
- obtain ⟨V,sub,sz,cl⟩:=p.clean hq U _ z
- have wd:=derivative_size (p:=p)
- exact ⟨V,sub,by omega,0,0,1,0,by decide,by intro h;contradiction,fun _ _=>Nat.zero_le _,
-  .inl ⟨rfl,rfl,rfl,.inr ⟨rfl,fun y h=>full_gap u x (ok y (sub h)) (cl y h)⟩⟩⟩
+theorem cert51 (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5607050)
+  (height:mixed q f.F≤42*q) (lower:5*q≤ mixed q f.F) (kcap:∀i,f.k i≤3)
+  (U:Finset I) (S:Finset K) (P:K→ K[X]) (t:K[X]) (p:Data f U S P t)
+  (u1:∀i∈U,f.k i=1) (ed:p.E.natDegree=U.card) (dd:p.D.natDegree+p.E.natDegree≤ t.natDegree)
+  (L B o d e β:ℕ) (bl:β≤1) (rule:Allowance f U S P t p β)
+  (bnd73:e≤10000 ∧ (missed73 f).card≤395000)
+  (small:382*(count f.k 0+count f.k 1+count f.k 3)≤382*320600+B+8800*t.natDegree∧B≤120000000) (E:Type) [Fintype E] (cheap:(2:ℤ)*Fintype.card E≤ graphBill q o d)
+  (ready:Pole48.Infinity51.Ready f.F S (f.WF-1048574) e β)
+  (pass:Pressure51 (f.WF-5242874) (count f.k 0) (count f.k 1) (count f.k 3) L U.card t.natDegree B o d e β (missed73 f).card)
+  (Az:K→ Finset I) (deg:∀z∈S,(P z).natDegree≤ wY) (van:∀z∈S,evalContact (evalZContact f.F z) (P z)=0)
+  (many:∀z∈S,A48≤(Az z).card)
+  (agree:∀z∈S,∀i,i∈Az z↔(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
+  (forced:∀z∈S,three f⊆Az z)
+  (gain:K→ℕ) (low:∀ z∈S,5580*L+B≤5580*((Az z).filter fun i=>f.k i=0).card+gain z)
+  (unitfit:∀ z∈S,∀ i,f.k i=0→i∈Az z→(fibre f.F (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) 1).eval z≠0)
+  (sz:7000000000≤ S.card) (tl:∀z∈S,2200*G_val f.WF f.k (Az z)+0*(count f.k 0:ℤ)+8800*t.natDegree+(5580*L+B:ℕ)≤231900000)
+  (tr:t.natDegree≤5320) (eff:effective f U L t.natDegree B≤21805000000)
+  (mov:Pole48.Travel E f.F BinaryIRSProfile.domain (linePow u₀ u₁ q)
+   (high f) S P t 2200 19589 wY (effective f U L t.natDegree B)
+   (260000000*q+2200*mixed q f.F) 12990 gain):Gate2Certificate u₀ u₁ q S P Az:=by
+  let H:=mixed q f.F
+  let T:=260000000*q
+  let W:=workload f U L t.natDegree B
+  let R:=↥(regular f)
+  have hRcard:Fintype.card R=(regular f).card:=Fintype.card_coe _
+  have hT:H≤ T:=height.trans (Nat.mul_le_mul_right q (by decide))
+  have hsurp:=surplus51 f hq wfLo wfHi height lower kcap U S P t p u1 ed dd L B o d e β bl rule small E cheap pass
+  have room:T+2200*H+H< Fintype.card K:=by
+   rw[BF64.card_ext3]
+   unfold T H
+   omega
+  have hsize:T+2200*H+(10789+4*2200)*H< S.card:=by unfold T H;omega
+  have joint (z:K) (hz:z∈S):U⊆Az z:=by
+   intro i hi
+   apply (agree z hz i).mpr
+   rw[←eval_linePow]
+   exact p.force i hi z hz
+  have edge:wY*(10789+4*2200)≤ W+2200*(f.WF-(wY-1)):=by
+   have hRegLo:382*1776552≤382*(regular f).card+382*(missed73 f).card+B+8800*t.natDegree:=by have part73:=part f kcap;change count f.k 0+count f.k 1+count f.k 3+(regular f).card+(missed73 f).card=2097152 at part73;omega
+   unfold W workload gate2Weight A48 wY
+   omega
+  obtain ⟨ex,he,cover⟩:=enum_finset (missed73 f)
+  have kh (j:Fin (missed73 f).card):f.k (ex j)=2:=(Finset.mem_filter.mp (he j)).2.1
+  have bad (j:Fin (missed73 f).card):B6407LabelFibre.exceptional f (ex j):=by
+   by_contra ok
+   exact (Finset.mem_filter.mp (he j)).2.2 (Finset.mem_filter.mpr ⟨Finset.mem_univ _,kh j,ok⟩)
+  have xt (j:Fin (missed73 f).card):
+    ∃L:Fibre K,L≠0∧Bounds L 0 2 H∧
+     (localized (BinaryIRSProfile.domain (ex j)) (linePow u₀ u₁ q (ex j)) f.fc).coeff 0=(Polynomial.X:Fibre K)^3*L:=by
+   obtain ⟨L,ne,bd,eq⟩:=exceptional_fibre f (show mixed q f.F≤H from le_rfl) (ex j) (bad j)
+   rw[kh j] at bd eq
+   exact ⟨L,ne,bd,eq⟩
+  choose lg hn hb hx using xt
+  have htr73:t.natDegree< Fintype.card K:=by rw[BF64.card_ext3]; omega
+  have max73:(W+11000*e)/(wY-1)≤25000:=by
+   change W+2200*(f.WF-1048574)≤_ at eff
+   rw[show wY=1048575 by rfl]
+   omega
+  obtain ⟨Q,E,qn,qd,exc,zcap,wt,ord,roots⟩:=Pole48.capture68Exc73
+   (w:=wY) (W:=W) (WF:=f.WF) (s:=2200) (q:=q) (T:=T) (H:=H) (J:=10789) (d:=6390)
+   (by decide) (by decide) hT BinaryIRSProfile.domain (linePow u₀ u₁ q)
+   (B6407HybridP64.linePow_natDegree_le u₀ u₁ q) f.k (gate2Depth f U) (gate2Miss f)
+   (Subtype.val:R→I) (fun _=> 191) (regular f) 191
+   (fun i hi=> ⟨⟨i,hi⟩,rfl,rfl⟩)
+   ex kh
+   (fun i hi=> by
+    by_cases hr:i∈regular f
+    ·exact .inl ⟨⟨i,hr⟩,rfl,by simp[gate2Miss,hr]⟩
+    have hm:i∈missed73 f:=by by_contra hh;exact hi (by simp[gate2Miss,hr,hh])
+    obtain ⟨j,hj⟩:=cover i hm
+    exact .inr ⟨j,hj,by simp[gate2Miss,hr,hm]⟩)
+   f.fc f.F f.eq le_rfl f.irreducible f.slope f.invariant f.fw.le f.lower f.lifted
+   (slope_one_quartic f.F f.slope (f.degree 0) f.quartic) f.quartic f.degree f.ord f.exactOrd
+   (fun r=> (Finset.mem_filter.mp r.property).2.1)
+   (fun r=> (Finset.mem_filter.mp r.property).2.2) lg hx hn hb bad max73 (by decide) U S P t p room
+   htr73 hsize (by unfold H;omega) (by decide) (by decide)
+   (high f) (by intro i hi;have h:f.k i=2:=(Finset.mem_filter.mp hi).2;simp[gate2Depth,resultantOrder,h]<;>decide) mov rfl rfl rfl edge ready hsurp
+  clear hsurp edge rule ready pass
+  have hEcard:E.card≤2097152*(42*q):=by
+   have hRle:Fintype.card R≤2097152:=by
+    rw[hRcard];exact (Finset.card_le_univ _).trans (le_of_eq BinaryLargeGap.index_card)
+   exact exc.trans (Nat.mul_le_mul hRle height)
+  have hSeed: ∀ j a,((Q.coeff j).coeff a).natDegree≤260092400*q:=by
+   intro j a
+   have:T+2200*H≤260092400*q:=by dsimp only[T,H];omega
+   exact (zcap j a).trans this
+  have hWmax:weightedSupportDegree Q wY≤24500000000:=by
+   change W+2200*(f.WF-1048574)≤_ at eff
+   rw[show wY-1=1048574 by decide] at wt
+   omega
+  have hRoot: ∀z∈S,z∉E→BCHKSSubstitutionVanish.triEval Q z (P z)=0:=by
+   intro z hz he
+   refine roots z he hz (Az z) (deg z hz) (van z hz)
+    (fun i=>by rw[eval_linePow];exact agree z hz i) (unitfit z hz) ?_
+   have hload:=gate2_load f U u1 kcap wfLo wfHi _ (Az z) (le_refl _) (many z hz) (forced z hz) (joint z hz)
+   unfold W workload
+   have hl:=low z hz
+   unfold gate2Weight A48 at hload ⊢
+   omega
+  have hWint:(W:ℤ)=7200*A48-1+382*((regular f).card:ℤ)+382*((missed73 f).card:ℤ)+5580*L+
+    1400*((three f).card:ℤ)+12322*U.card+8800*t.natDegree+B:=by
+   unfold W workload gate2Weight A48
+   omega
+  have hDef: ∀ z∈S,(weightedSupportDegree Q wY:ℤ) -
+    (∑ i∈Az z,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ)) +
+    2*(3600:ℤ)*((Az z).card-(A48:ℤ))≤390000000:=by
+   intro z hz
+   have hsite (i:I) (hi:i∈Az z):
+     (7200:ℤ)+2200*B6402ResidualGap.charge (f.k i) +
+      (if i∈three f then (1400:ℤ) else 0)+(if i∈U then (12322:ℤ) else 0)-(if f.k i=0 then (0:ℤ) else 0) ≤
+      lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):=by
+    have o:=ord i (fun hk h=> unitfit z hz i hk hi (by rw[h,eval_zero]))
+    have hk:=kcap i
+    have notreg (h:f.k i≠2):i ∉ regular f:=fun hr=> h (Finset.mem_filter.mp hr).2.1
+    unfold Pole48.bill resultantOrder gate2Depth at o
+    unfold B6402ResidualGap.charge
+    rw[min_eq_left hk]
+    by_cases hj:i∈U
+    ·have h:=u1 i hj
+     have nr:=notreg (by omega)
+     simp[h,hj,three,nr] at o ⊢
+     omega
+    interval_cases h:f.k i
+    ·have nr:=notreg (by decide);simp[h,nr,three,hj] at o ⊢;omega
+    ·have nr:=notreg (by decide);simp[h,nr,three,hj] at o ⊢;omega
+    ·by_cases hr:i∈regular f<;>simp[h,hr,three,hj] at o ⊢<;>omega
+    ·have nr:=notreg (by decide);simp[h,nr,three,hj] at o ⊢;omega
+   have hsumL:=Finset.sum_le_sum (fun i hi=> hsite i hi)
+   rw[Finset.sum_sub_distrib,Finset.sum_add_distrib,Finset.sum_add_distrib,Finset.sum_add_distrib,← Finset.sum_filter,
+    Finset.filter_mem_eq_inter,Finset.inter_eq_right.mpr (forced z hz),
+    ← Finset.sum_filter,Finset.filter_mem_eq_inter,Finset.inter_eq_right.mpr (joint z hz),
+    ← Finset.sum_filter,Finset.sum_const,Finset.sum_const,Finset.sum_const,Finset.sum_const,← Finset.mul_sum] at hsumL
+   simp only[nsmul_eq_mul] at hsumL
+   have hcg:=charge_gap_identity f kcap (Az z)
+   have hgg:=tl z hz
+   rw[←hcg] at hgg
+   have hfl:wY-1≤ f.WF:=f.lower
+   have hintW:=Int.ofNat_le.mpr wt
+   push_cast [Nat.cast_sub hfl] at hintW
+   rw[hWint,show ((wY-1:ℕ):ℤ)=1048574 by decide] at hintW
+   push_cast at hsumL ⊢
+   have aa:((Az z).filter fun i=>f.k i=0).card≤ count f.k 0:=by
+    apply Finset.card_le_card
+    intro i hi
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,(Finset.mem_filter.mp hi).2⟩
+   have bb:=low z hz
+   omega
+  exact ⟨Q,E,qn,qd,hEcard,hSeed,hWmax,hRoot,hDef⟩
 end
-def Pool71 (u:v.Equiv w) (W:Finset K) (c:ℕ):Prop:=
- (p.r₀*p.r₁).derivative=0 →
- ∀T₇₁⊆W,90000010000<(T₇₁.image u.tag47).card →
-  (∀y∈T₇₁,c≤(gap u y).natDegree) →
-  ∃V⊆T₇₁,T₇₁.card≤V.card+40000000∧ResiduePacket71 u V
-
 section
-set_option maxHeartbeats 2000000
-variable (u:v.Equiv w) (x:Pin f w g P Az)
-variable {U₀:K[X]} {ix:ℕ} {B:K→ K[X]} {U V:Finset K}
-variable {W₇₁:Finset K} {eligible:ℕ→ℕ→Prop} {lite:Bool} (led:Ledger52 (x.d u.z u.hz.mem).D v.t (p.r u.z).natDegree U₀.natDegree ix (p.r u.z) U₀ eligible lite (Pool71 u W₇₁))
-include led in
-theorem escape51 (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5604747)
-  (ceil:∀y∈U,eligible (mass g Az y) (gap u y).natDegree)
-  (gap52:∀z∈U,B6401FactorBound.G_val g.WF g.k (Az z)<79501)
-  (ok:∀y∈U,u.Admit B g y)
-  (sz:100000000000≤ U.card)
-  (p0:B6430StrongFourthGates.Motion48.Data g (sites g (normalize v.t)) U P (normalize v.t))
-  (ed:p0.E.natDegree=(sites g (normalize v.t)).card)
-  (dd:p0.D.natDegree+p0.E.natDegree≤(normalize v.t).natDegree)
-  (tight:p.r₀.derivative=0→ p.r₁.derivative=0→ p0.tight=true)
-  (pa:Span47.Param47 S 84 f.a) (idx:ix=Roof47.excess v u.z)
-  {o d β:ℕ} {tax:K→ℕ} (plan:Plan51 u x lite V o d β tax) (us:U⊆V)
-  (passed:∀y∈U,Pulse51 (x.d u.z u.hz.mem).D v.t (6262*mass g Az y+tax y) o (Pole48.Count.charged53 lite d) ix β)
-  (no:∀y∈U,¬BillPay70 507 u x U₀ ix y):
-  FamilyPayment u₀ u₁ q U P Az (4282000000000000000*q):=by
- obtain ⟨y,hy,min⟩:=Finset.exists_min_image U (fun y=>6262*mass g Az y+tax y)
-  (Finset.card_pos.mp (by omega))
- obtain ⟨bl,flat,price,plan⟩:=plan
- have a:=price y (us hy)
- have lm:mass g Az y≤(x.d u.z u.hz.mem).D.n0:=by
-  obtain ⟨e,_⟩:=same_counts (x.d u.z u.hz.mem) (by rw[←(x.d u.z u.hz.mem).orders];exact x.kcap _ _)
-  rw[e]
-  exact mass_low Az
- have pass:=passed y hy
- have ck:o≤1∧d≤(p.r u.z).natDegree∧tax y≤10240*d:=by
-  rcases plan with ⟨rfl,rfl,rfl,_⟩|⟨rfl,rfl,ge,rfl,_⟩
-  ·simp
-  ·exact ⟨le_rfl,le_rfl,a⟩
- have bd:6262*mass g Az y+tax y≤6262*(x.d u.z u.hz.mem).D.n0+10240*d:=by omega
- have safe:=led.active _ _ lm (no y hy)
- obtain ⟨C,cB,pass',tl⟩:=safe.reduce pass (by have:=ck.1;omega) ck.2.1
- have ready:Pole48.Infinity51.Ready g.F U (g.WF-1048574) ix β:=by
-  rw[idx]
-  exact Roof47.ready51 u x hq pa U (fun z hz=>⟨(ok z hz).mem,(ok z hz).safe⟩) β flat
- refine payment51 u x hq win wh led safe (fun z hz=>(ok z hz).good.mem) sz gap52 p0 ed dd o d C
-  tax bl (fun z=>tight (flat z).1 (flat z).2) ready pass' (by omega) tl
-  (fun z hz=>cB.trans (min z hz)) ?_
- rcases plan with ⟨rfl,rfl,rfl,_⟩|⟨rfl,rfl,ge,rfl,rfl,cl⟩
- ·exact .inl ⟨rfl,rfl,rfl⟩
- exact .inr ⟨rfl,ge,by have:=led.small;omega,route u x lite hq (by omega)
-  (flat rfl).1 (flat rfl).2 ok (fun z hz=>cl z (us hz))⟩
-include led in
-theorem payCold71 (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5604747)
-  (ceil:∀y∈U,eligible (mass g Az y) (gap u y).natDegree)
-  (gap52:∀z∈U,B6401FactorBound.G_val g.WF g.k (Az z)<79501)
-  (ok:∀y∈U,u.Admit B g y)
-  (sz:100000000000≤ U.card)
-  (p0:B6430StrongFourthGates.Motion48.Data g (sites g (normalize v.t)) U P (normalize v.t))
-  (ed:p0.E.natDegree=(sites g (normalize v.t)).card)
-  (dd:p0.D.natDegree+p0.E.natDegree≤(normalize v.t).natDegree)
-  (tight:p.r₀.derivative=0→ p.r₁.derivative=0→ p0.tight=true)
-  (pa:Span47.Param47 S 84 f.a) (idx:ix=Roof47.excess v u.z)
-  (ge:36≤(p.r u.z).natDegree)
-  (flat:p.r₀.derivative=0∧p.r₁.derivative=0)
-  (cl:∀y∈U,IsCoprime (p.r y) (x.d u.z u.hz.mem).D.ResY)
-  {T:Finset K} (pk:ResiduePacket71 u T)
-  (passed:∀y∈U,Pulse51 (x.d u.z u.hz.mem).D v.t
-    (6262*mass g Az y+(if y∈T then gainCold71 u lite y else gain u lite y)) 4
-    (Pole48.Count.charged53 lite (p.r u.z).natDegree) ix 0)
-  (no:∀y∈U,¬BillPay70 507 u x U₀ ix y):
-  FamilyPayment u₀ u₁ q U P Az (4282000000000000000*q):=by
- let tax:K→ℕ:=fun y=>if y∈T then gainCold71 u lite y else gain u lite y
- obtain ⟨y,hy,min⟩:=Finset.exists_min_image U (fun y=>6262*mass g Az y+tax y)
-  (Finset.card_pos.mp (by omega))
- have a:tax y≤10860*(p.r u.z).natDegree:=by
-  unfold tax gainCold71 gain
-  split<;>cases lite<;>norm_num[Pole48.Count.factor53]<;>omega
- have lm:mass g Az y≤(x.d u.z u.hz.mem).D.n0:=by
-  obtain ⟨e,_⟩:=same_counts (x.d u.z u.hz.mem) (by rw[←(x.d u.z u.hz.mem).orders];exact x.kcap _ _)
-  rw[e]
-  exact mass_low Az
- have safe:=led.active _ _ lm (no y hy)
- have pass:Pulse51 (x.d u.z u.hz.mem).D v.t (6262*mass g Az y+tax y) 4 (Pole48.Count.charged53 lite (p.r u.z).natDegree) ix 0:=passed y hy
- obtain ⟨C,cB,pass',tl⟩:=safe.reduce pass le_rfl le_rfl
- have ready:Pole48.Infinity51.Ready g.F U (g.WF-1048574) ix 0:=by
-  rw[idx]
-  exact Roof47.ready51 u x hq pa U (fun z hz=>⟨(ok z hz).mem,(ok z hz).safe⟩) 0 (fun _=>flat)
- refine paymentCold71 u x hq win wh led safe (fun z hz=>(ok z hz).good.mem) (by omega) gap52 p0 ed dd 4 _ C
-  tax (by decide) (fun _=>tight flat.1 flat.2) ready pass' (by omega) tl
-  (fun z hz=>cB.trans (min z hz)) ?_
- exact .inr ⟨rfl,ge,by have:=led.small;omega,routeCold71 u x lite hq (by omega)
-  flat.1 flat.2 ok cl pk⟩
-
-end
-section
-set_option maxHeartbeats 2000000
-variable (u:v.Equiv w) (x:Pin f w g P Az)
-variable {U₀:K[X]} {ix:ℕ} {B:K→ K[X]} {U V:Finset K}
-variable {W₇₁:Finset K} {eligible:ℕ→ℕ→Prop} {lite:Bool} (led:Ledger52 (x.d u.z u.hz.mem).D v.t (p.r u.z).natDegree U₀.natDegree ix (p.r u.z) U₀ eligible lite (Pool71 u W₇₁))
-include led in
-theorem slice51 (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5604747)
-  (ceil:∀y∈U,eligible (mass g Az y) (gap u y).natDegree)
-  (gap52:∀z∈U,B6401FactorBound.G_val g.WF g.k (Az z)<79501)
-  (ok:∀y∈U,u.Admit B g y)
-  (pa:Span47.Param47 S 84 f.a) (idx:ix=Roof47.excess v u.z) (incl:U⊆W₇₁)
-  : ∃E⊆U,∃V⊆U\E,U.card≤ V.card+E.card+200000000000 ∧
-    FamilyPayment u₀ u₁ q E P Az (4282000000000000000*q)∧∀y∈V,BillPay70 507 u x U₀ ix y:=by
- by_cases large:110000000000≤ U.card
- case neg=>
-  exact ⟨U,Finset.Subset.refl U,∅,Finset.empty_subset _,by simp,
-   small_payment47 (by rcases hq with rfl|rfl<;>omega),by simp⟩
- obtain ⟨V,sv,av,o,d,β,tax,plan⟩:=prepare51 u x lite hq wh ok
- have td:v.t.natDegree≤5120:=by have:=led.small;omega
- obtain ⟨ys,sy,ay,good⟩:=batch u x hq win (V:=V) (fun y hy=>(ok _ (sv hy)).mem)
-  (fun y hy=>(ok _ (sv hy)).st) td (by omega)
- let H:=ys.filter (BillPay70 507 u x U₀ ix)
- let E:=ys\H
- have es:E⊆ys:=Finset.sdiff_subset
- have hs:H⊆ys:=Finset.filter_subset _ _
- have sub:ys⊆U:=sy.trans sv
- have finish:∀R⊆E,E.card≤R.card+90000010000 →
-   FamilyPayment u₀ u₁ q R P Az (4282000000000000000*q) →
-   ∃R⊆U,∃T⊆U\R,U.card≤ T.card+R.card+200000000000 ∧
-    FamilyPayment u₀ u₁ q R P Az (4282000000000000000*q)∧∀y∈T,BillPay70 507 u x U₀ ix y:=by
-  intro R re sz pay
-  refine ⟨R,re.trans (es.trans sub),H,?_,?_,pay,fun y hy=>(Finset.mem_filter.mp hy).2⟩
-  ·intro y hy
-   exact Finset.mem_sdiff.mpr ⟨sub (hs hy),fun m=>(Finset.mem_sdiff.mp (re m)).2 hy⟩
-  have c:E.card+H.card=ys.card:=Finset.card_sdiff_add_card_eq_card hs
+open B6407NativeLabelAssembly
+theorem pay51 (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5607050)
+  (height:mixed q f.F≤42*q) (lower:5*q≤ mixed q f.F) (kcap:∀i,f.k i≤3)
+  (U:Finset I) (S:Finset K) (P:K→ K[X]) (t:K[X]) (p:Data f U S P t)
+  (u1:∀i∈U,f.k i=1) (ed:p.E.natDegree=U.card) (dd:p.D.natDegree+p.E.natDegree≤ t.natDegree)
+  (L B o d e β:ℕ) (lite:Bool) (bl:β≤1) (rule:Allowance f U S P t p β)
+  (bnd73:e≤10000 ∧ (missed73 f).card≤395000)
+  (small:382*(count f.k 0+count f.k 1+count f.k 3)≤382*320600+B+8800*t.natDegree∧B≤120000000)
+  (ready:Pole48.Infinity51.Ready f.F S (f.WF-1048574) e β)
+  (pass:Pressure51 (f.WF-5242874) (count f.k 0) (count f.k 1) (count f.k 3) L U.card t.natDegree B o (Pole48.Count68.charged53 lite d) e β (missed73 f).card)
+  (Az:K→ Finset I) (deg:∀z∈S,(P z).natDegree≤ wY) (van:∀z∈S,evalContact (evalZContact f.F z) (P z)=0)
+  (many:∀z∈S,A48≤(Az z).card)
+  (agree:∀z∈S,∀i,i∈Az z↔(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
+  (forced:∀z∈S,three f⊆Az z)
+  (gain:K→ℕ) (low:∀ z∈S,5580*L+B≤5580*((Az z).filter fun i=>f.k i=0).card+gain z)
+  (unitfit:∀ z∈S,∀ i,f.k i=0→i∈Az z→(fibre f.F (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) 1).eval z≠0)
+  (sz:100000000000≤ S.card) (tl:∀z∈S,2200*G_val f.WF f.k (Az z)+0*(count f.k 0:ℤ)+8800*t.natDegree+(5580*L+B:ℕ)≤231900000)
+  (tr:t.natDegree≤5320) (eff:effective f U L t.natDegree B≤21805000000)
+  (mid:effective f U L t.natDegree B+4000*(count f.k 0+count f.k 1+count f.k 3)≤21980000000+4000*13000)
+  (cap:effective f U L t.natDegree B+13028*(count f.k 0+count f.k 1+count f.k 3)≤22225000000+13028*13000)
+  (mode:(o=0∧d=0∧gain=0)∨(o=1∧36≤ d∧d≤9030 ∧
+    ∃g:Pole48.Graph K q d,g.S=S∧∃A:K[X],A≠0∧A.natDegree≤364176 ∧
+     g.Passage A f.F BinaryIRSProfile.domain P t (Pole48.Count68.factor53 lite) gain)):
+  FamilyPayment u₀ u₁ q S P Az (4282000000000000000*q):=by
+ apply pay47 hq
+ have enough (E:Type) [Fintype E] (cheap:(2:ℤ)*Fintype.card E≤ graphBill q o (Pole48.Count68.charged53 lite d)) (mov:Pole48.Travel E f.F BinaryIRSProfile.domain (linePow u₀ u₁ q)
+   (high f) S P t 2200 19589 wY (effective f U L t.natDegree B)
+   (260000000*q+2200*mixed q f.F) 12990 gain):
+   Gate2Certificate u₀ u₁ q S P Az:=
+  cert51 f hq wfLo wfHi height lower kcap U S P t p u1 ed dd L B o (Pole48.Count68.charged53 lite d) e β bl rule bnd73 small E cheap ready pass
+    Az deg van many agree forced gain low unitfit (by omega) tl tr eff mov
+ rcases mode with ⟨rfl,rfl,rfl⟩|⟨rfl,hlo,hhi,g,ge,A,nz,ad,pa⟩
+ ·exact enough Empty (by simp[graphBill,Pole48.Count68.charged53]) (Pole48.travel_zero _ _ _ _ _ _ _ _ _ _ _ _ _)
+ have hc:(2:ℤ)*Fintype.card (Pole48.rows 2200 (Pole48.Count68.factor53 lite) 19589 q (Pole48.Count68Exc73.height (d+1)))≤ graphBill q 1 (Pole48.Count68.charged53 lite d):=by
+  simp only[graphBill,Nat.cast_one,mul_one]
+  exact Pole48.Count68Exc73.costRows60 lite q d hlo
+ apply enough _ hc
+ obtain ⟨l,u⟩:=floor f kcap
+ have H:20500000000≤ effective f U L t.natDegree B:=by
+  have part73:=part f kcap
+  change count f.k 0+count f.k 1+count f.k 3+(regular f).card+(missed73 f).card=2097152 at part73
+  unfold effective workload gate2Weight A48
   omega
- have eu:E⊆U:=es.trans sub
- have ev:E⊆V:=es.trans sy
- have no:∀y∈E,¬BillPay70 507 u x U₀ ix y:=by
-  intro y h b
-  exact (Finset.mem_sdiff.mp h).2 (Finset.mem_filter.mpr ⟨es h,b⟩)
- by_cases big:100000000000≤ E.card
- case neg=>exact finish E (Finset.Subset.refl _) (by omega) (small_payment47 (by rcases hq with rfl|rfl<;>omega))
- by_cases allPass:∀y∈E,Pulse51 (x.d u.z u.hz.mem).D v.t (6262*mass g Az y+tax y) o (Pole48.Count.charged53 lite d) ix β
- ·obtain ⟨p0,ed,dd,tight⟩:=good E es (by omega)
-  apply finish E (Finset.Subset.refl _) (by omega)
-  exact escape51 u x led hq win wh (fun y h=>ceil y (eu h))
-   (fun y h=>gap52 y (eu h)) (fun y h=>ok _ (eu h)) big p0 ed dd tight pa idx plan ev allPass no
- push Not at allPass
- obtain ⟨y,hy,ng⟩:=allPass
- have lm:∀a:K,mass g Az a≤(x.d u.z u.hz.mem).D.n0:=by
-  intro a
-  obtain ⟨e,_⟩:=same_counts (x.d u.z u.hz.mem) (by rw[←(x.d u.z u.hz.mem).orders];exact x.kcap _ _)
-  rw[e]
-  exact mass_low Az
- have alt:AlternativeCold71 (x.d u.z u.hz.mem).D v.t (p.r u.z).natDegree ix (p.r u.z) U₀ lite (Pool71 u W₇₁) (mass g Az y) (gap u y).natDegree:=by
-  refine Or.resolve_left (led.offer _ _ (lm y) (ceil y (eu hy)) ?_) (no y hy)
-  rcases plan.2.2.2 with ⟨rfl,rfl,rfl,det⟩|⟨rfl,rfl,ge,rfl,rfl,_⟩
-  ·rcases det with ⟨rfl,sm⟩|⟨rfl,fg⟩
-   ·exact .inl ⟨by cases lite<;>simpa [Pole48.Count.charged53] using ng,sm⟩
-   ·exact .inr (.inl ⟨by cases lite<;>simpa [Pole48.Count.charged53] using ng,fg y (ev hy)⟩)
-  exact .inr (.inr ⟨ge,ng⟩)
- obtain ⟨_,flat,_,plan'⟩:=plan
- rcases plan' with ⟨_,_,_,det⟩|⟨_,_,ge,_,rfl,cl⟩
- ·rcases det with ⟨_,sm⟩|⟨_,fg⟩
-  ·exact (not_lt_of_ge sm alt.1).elim
-  exact (ne_of_lt alt.2.1 (fg y (ev hy))).elim
- have fb:=flat rfl
- let need (a:K):=¬Pulse51 (x.d u.z u.hz.mem).D v.t
-   (6262*mass g Az a+gain u lite a) 4 (Pole48.Count.charged53 lite (p.r u.z).natDegree) ix 0
- let F₇₁:=E.filter need
- have fe:F₇₁⊆E:=Finset.filter_subset _ _
- have more:∀a∈F₇₁,Pool71 u W₇₁ (gap u a).natDegree ∧
-   (gap u a).natDegree<(p.r u.z).natDegree ∧
-   Pulse51 (x.d u.z u.hz.mem).D v.t (6262*mass g Az a+gainCold71 u lite a) 4
-    (Pole48.Count.charged53 lite (p.r u.z).natDegree) ix 0:=by
-  intro a ha
-  have ca:=(ok a (eu (fe ha))).mem
-  have bound:(gap u a).natDegree≤(p.r u.z).natDegree:=by
-   rw[u.same a ca]
-   exact natDegree_le_of_dvd (EuclideanDomain.gcd_dvd_left _ _) (u.good _ ca).rn
-  obtain ⟨pk,ex⟩:=alt.2.2.2 _ _ (lm a) bound (no a (fe ha)) (Finset.mem_filter.mp ha).2
-  refine ⟨pk,?_⟩
-  by_cases old:Pulse51 (x.d u.z u.hz.mem).D v.t (6262*mass g Az a+gain u lite a) 1
-   (Pole48.Count.charged53 lite (p.r u.z).natDegree) ix 0
-  ·have diff:=ex old
-   refine ⟨by omega,?_⟩
-   clear * - old diff
-   unfold Pulse51 B6430StrongFourthGates.Motion48.Pressure51 at old ⊢
-   unfold gainCold71
-   unfold gain at old
-   cases lite<;>simp only[Pole48.Count.factor53, if_true, Bool.false_eq_true, if_false] at old ⊢<;>omega
-  have extra:=(led.offer _ _ (lm a) (ceil a (eu (fe ha))) (.inr (.inr ⟨alt.1.le,old⟩))).resolve_left (no a (fe ha))
-  exact ⟨extra.2.1,extra.2.2.1⟩
- have packet:∃T⊆F₇₁,F₇₁.card≤T.card+90000010000∧ResiduePacket71 u T:=by
-  by_cases size:90000010000<F₇₁.card
-  ·obtain ⟨z,hz,mn⟩:=Finset.exists_min_image F₇₁ (fun a=>(gap u a).natDegree) (Finset.card_pos.mp (by omega))
-   have inj:=tagInj71 u hq (W:=F₇₁) (fun a ha=>(ok _ (eu (fe ha))).mem) (fun a ha=>(more a ha).2.1)
-   have dv:(p.r₀*p.r₁).derivative=0:=by rw[derivative_mul,fb.1,fb.2,zero_mul,mul_zero,add_zero]
-   obtain ⟨T,tf,st,pk⟩:=(more z hz).1 dv F₇₁ (fe.trans (eu.trans incl))
-    (by rw[Finset.card_image_of_injOn inj];exact size) mn
-   exact ⟨T,tf,by omega,pk⟩
-  exact ⟨∅,Finset.empty_subset _,by simp;omega,0,0,by simp,by simp,by simp⟩
- obtain ⟨T,tf,st,pk⟩:=packet
- let R:=E\(F₇₁\T)
- have re:R⊆E:=Finset.sdiff_subset
- refine finish R re ?_ ?_
- ·have c:=Finset.card_sdiff_add_card_eq_card tf
-  have c':R.card+(F₇₁\T).card=E.card:=Finset.card_sdiff_add_card_eq_card (Finset.sdiff_subset.trans fe)
-  omega
- by_cases sz:100000000000≤R.card
- case neg=>exact small_payment47 (by rcases hq with rfl|rfl<;>omega)
- obtain ⟨p0,ed,dd,tight⟩:=good R (re.trans es) (by omega)
- refine payCold71 u x led hq win wh (fun a ha=>ceil a (eu (re ha))) (fun a ha=>gap52 a (eu (re ha)))
-  (fun a ha=>ok _ (eu (re ha))) sz p0 ed dd tight pa idx alt.1.le fb (fun a ha=>cl a (ev (re ha))) pk ?_ (fun a ha=>no a (re ha))
- intro a ha
- split
- ·next ht=>exact (more a (tf ht)).2.2
- next ht=>
-  by_contra pos
-  exact (Finset.mem_sdiff.mp ha).2 (Finset.mem_sdiff.mpr ⟨Finset.mem_filter.mpr ⟨re ha,pos⟩,ht⟩)
-end
-
-section
-set_option maxHeartbeats 2000000
-variable (u:v.Equiv w) (x:Pin f w g P Az)
-variable {U₀:K[X]} {ix:ℕ} {B:K→ K[X]} {U V:Finset K}
-variable {W₇₁:Finset K} {eligible:ℕ→ℕ→Prop} {lite:Bool} (led:Ledger68 (x.d u.z u.hz.mem).D v.t (p.r u.z).natDegree U₀.natDegree ix (p.r u.z) U₀ eligible lite (Pool71 u W₇₁))
-include led in
-theorem escape68 (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5604747)
-  (ceil:∀y∈U,eligible (mass g Az y) (gap u y).natDegree)
-  (gap52:∀z∈U,B6401FactorBound.G_val g.WF g.k (Az z)<79501)
-  (ok:∀y∈U,u.Admit B g y)
-  (sz:100000000000≤ U.card)
-  (p0:B6430StrongFourthGates.Motion68.Data g (sites g (normalize v.t)) U P (normalize v.t))
-  (ed:p0.E.natDegree=(sites g (normalize v.t)).card)
-  (dd:p0.D.natDegree+p0.E.natDegree≤(normalize v.t).natDegree)
-  (tight:p.r₀.derivative=0→ p.r₁.derivative=0→ p0.tight=true)
-  (pa:Span47.Param47 S 84 f.a) (idx:ix=Roof47.excess v u.z)
-  {o d β:ℕ} {tax:K→ℕ} (plan:Plan68 u x lite V o d β tax) (us:U⊆V)
-  (passed:∀y∈U,Pulse68 (x.d u.z u.hz.mem).D v.t (5580*mass g Az y+tax y) o (Pole48.Count68.charged53 lite d) ix β)
-  (no:∀y∈U,¬BillPay70 507 u x U₀ ix y):
-  FamilyPayment u₀ u₁ q U P Az (4282000000000000000*q):=by
- obtain ⟨y,hy,min⟩:=Finset.exists_min_image U (fun y=>5580*mass g Az y+tax y)
-  (Finset.card_pos.mp (by omega))
- obtain ⟨bl,flat,price,plan⟩:=plan
- have a:=price y (us hy)
- have lm:mass g Az y≤(x.d u.z u.hz.mem).D.n0:=by
-  obtain ⟨e,_⟩:=same_counts (x.d u.z u.hz.mem) (by rw[←(x.d u.z u.hz.mem).orders];exact x.kcap _ _)
-  rw[e]
-  exact mass_low Az
- have pass:=passed y hy
- have ck:o≤1∧d≤(p.r u.z).natDegree∧tax y≤8210*d:=by
-  rcases plan with ⟨rfl,rfl,rfl,_⟩|⟨rfl,rfl,ge,rfl,_⟩
-  ·simp
-  ·exact ⟨le_rfl,le_rfl,a⟩
- have bd:5580*mass g Az y+tax y≤5580*(x.d u.z u.hz.mem).D.n0+8210*d:=by omega
- have safe:=led.active _ _ lm (no y hy)
- obtain ⟨C,cB,pass',tl⟩:=safe.reduce pass (by have:=ck.1;omega) ck.2.1
- have ready:Pole48.Infinity51.Ready g.F U (g.WF-1048574) ix β:=by
-  rw[idx]
-  exact Roof47.ready51 u x hq pa U (fun z hz=>⟨(ok z hz).mem,(ok z hz).safe⟩) β flat
- refine payment68 u x hq win wh led safe (fun z hz=>(ok z hz).good.mem) sz gap52 p0 ed dd o d C
-  tax bl (fun z=>tight (flat z).1 (flat z).2) ready pass' (by omega) tl
-  (fun z hz=>cB.trans (min z hz)) ?_
- rcases plan with ⟨rfl,rfl,rfl,_⟩|⟨rfl,rfl,ge,rfl,rfl,cl⟩
- ·exact .inl ⟨rfl,rfl,rfl⟩
- exact .inr ⟨rfl,ge,by have:=led.small;omega,route68 u x lite hq (by omega)
-  (flat rfl).1 (flat rfl).2 ok (fun z hz=>cl z (us hz))⟩
-include led in
-theorem payHot71 (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5604747)
-  (ceil:∀y∈U,eligible (mass g Az y) (gap u y).natDegree)
-  (gap52:∀z∈U,B6401FactorBound.G_val g.WF g.k (Az z)<79501)
-  (ok:∀y∈U,u.Admit B g y)
-  (sz:100000000000≤ U.card)
-  (p0:B6430StrongFourthGates.Motion68.Data g (sites g (normalize v.t)) U P (normalize v.t))
-  (ed:p0.E.natDegree=(sites g (normalize v.t)).card)
-  (dd:p0.D.natDegree+p0.E.natDegree≤(normalize v.t).natDegree)
-  (tight:p.r₀.derivative=0→ p.r₁.derivative=0→ p0.tight=true)
-  (pa:Span47.Param47 S 84 f.a) (idx:ix=Roof47.excess v u.z)
-  (ge:36≤(p.r u.z).natDegree)
-  (flat:p.r₀.derivative=0∧p.r₁.derivative=0)
-  (cl:∀y∈U,IsCoprime (p.r y) (x.d u.z u.hz.mem).D.ResY)
-  {T:Finset K} (pk:ResiduePacket71 u T)
-  (passed:∀y∈U,Pulse68 (x.d u.z u.hz.mem).D v.t
-    (5580*mass g Az y+(if y∈T then gain71 u lite y else gain68 u lite y)) 4
-    (Pole48.Count68.charged53 lite (p.r u.z).natDegree) ix 0)
-  (no:∀y∈U,¬BillPay70 507 u x U₀ ix y):
-  FamilyPayment u₀ u₁ q U P Az (4282000000000000000*q):=by
- let tax:K→ℕ:=fun y=>if y∈T then gain71 u lite y else gain68 u lite y
- obtain ⟨y,hy,min⟩:=Finset.exists_min_image U (fun y=>5580*mass g Az y+tax y)
-  (Finset.card_pos.mp (by omega))
- have a:tax y≤8830*(p.r u.z).natDegree:=by
-  unfold tax gain71 gain68
-  split<;>cases lite<;>norm_num[Pole48.Count68.factor53]<;>omega
- have lm:mass g Az y≤(x.d u.z u.hz.mem).D.n0:=by
-  obtain ⟨e,_⟩:=same_counts (x.d u.z u.hz.mem) (by rw[←(x.d u.z u.hz.mem).orders];exact x.kcap _ _)
-  rw[e]
-  exact mass_low Az
- have safe:=led.active _ _ lm (no y hy)
- have pass:Pulse68 (x.d u.z u.hz.mem).D v.t (5580*mass g Az y+tax y) 4 (Pole48.Count68.charged53 lite (p.r u.z).natDegree) ix 0:=passed y hy
- obtain ⟨C,cB,pass',tl⟩:=safe.reduce pass le_rfl le_rfl
- have ready:Pole48.Infinity51.Ready g.F U (g.WF-1048574) ix 0:=by
-  rw[idx]
-  exact Roof47.ready51 u x hq pa U (fun z hz=>⟨(ok z hz).mem,(ok z hz).safe⟩) 0 (fun _=>flat)
- refine paymentHot71 u x hq win wh led safe (fun z hz=>(ok z hz).good.mem) (by omega) gap52 p0 ed dd 4 _ C
-  tax (by decide) (fun _=>tight flat.1 flat.2) ready pass' (by omega) tl
-  (fun z hz=>cB.trans (min z hz)) ?_
- exact .inr ⟨rfl,ge,by have:=led.small;omega,route71 u x lite hq (by omega)
-  flat.1 flat.2 ok cl pk⟩
+ rw[←ge]
+ exact Pole48.Count68Exc73.forcePad60 (Pole48.Count68.factor53 lite) (by cases lite<;>decide) g wY _ 19589 12990 gain A BinaryIRSProfile.domain (linePow u₀ u₁ q)
+  (high f) (B6407HybridP64.linePow_natDegree_le _ _ _) hlo hhi nz ad (ge.symm ▸ sz)
+  (by rw[BF64.card_ext3];decide) (by omega) (by omega) (by omega) u eff rfl rfl rfl f.F P t f.slope.le f.invariant pa _ (by omega)
 
 end
-section
-set_option maxHeartbeats 2000000
-variable (u:v.Equiv w) (x:Pin f w g P Az)
-variable {U₀:K[X]} {ix:ℕ} {B:K→ K[X]} {U V:Finset K}
-variable {W₇₁:Finset K} {eligible:ℕ→ℕ→Prop} {lite:Bool} (led:Ledger68 (x.d u.z u.hz.mem).D v.t (p.r u.z).natDegree U₀.natDegree ix (p.r u.z) U₀ eligible lite (Pool71 u W₇₁))
-include led in
-theorem slice68 (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5604747)
-  (ceil:∀y∈U,eligible (mass g Az y) (gap u y).natDegree)
-  (gap52:∀z∈U,B6401FactorBound.G_val g.WF g.k (Az z)<79501)
-  (ok:∀y∈U,u.Admit B g y)
-  (pa:Span47.Param47 S 84 f.a) (idx:ix=Roof47.excess v u.z) (incl:U⊆W₇₁)
-  : ∃E⊆U,∃V⊆U\E,U.card≤ V.card+E.card+200000000000 ∧
-    FamilyPayment u₀ u₁ q E P Az (4282000000000000000*q)∧∀y∈V,BillPay70 507 u x U₀ ix y:=by
- by_cases large:110000000000≤ U.card
- case neg=>
-  exact ⟨U,Finset.Subset.refl U,∅,Finset.empty_subset _,by simp,
-   small_payment47 (by rcases hq with rfl|rfl<;>omega),by simp⟩
- obtain ⟨V,sv,av,o,d,β,tax,plan⟩:=prepare68 u x lite hq wh ok
- have td:v.t.natDegree≤5120:=by have:=led.small;omega
- obtain ⟨ys,sy,ay,good⟩:=batch u x hq win (V:=V) (fun y hy=>(ok _ (sv hy)).mem)
-  (fun y hy=>(ok _ (sv hy)).st) td (by omega)
- let H:=ys.filter (BillPay70 507 u x U₀ ix)
- let E:=ys\H
- have es:E⊆ys:=Finset.sdiff_subset
- have hs:H⊆ys:=Finset.filter_subset _ _
- have sub:ys⊆U:=sy.trans sv
- have finish:∀R⊆E,E.card≤R.card+90000010000 →
-   FamilyPayment u₀ u₁ q R P Az (4282000000000000000*q) →
-   ∃R⊆U,∃T⊆U\R,U.card≤ T.card+R.card+200000000000 ∧
-    FamilyPayment u₀ u₁ q R P Az (4282000000000000000*q)∧∀y∈T,BillPay70 507 u x U₀ ix y:=by
-  intro R re sz pay
-  refine ⟨R,re.trans (es.trans sub),H,?_,?_,pay,fun y hy=>(Finset.mem_filter.mp hy).2⟩
-  ·intro y hy
-   exact Finset.mem_sdiff.mpr ⟨sub (hs hy),fun m=>(Finset.mem_sdiff.mp (re m)).2 hy⟩
-  have c:E.card+H.card=ys.card:=Finset.card_sdiff_add_card_eq_card hs
-  omega
- have eu:E⊆U:=es.trans sub
- have ev:E⊆V:=es.trans sy
- have no:∀y∈E,¬BillPay70 507 u x U₀ ix y:=by
-  intro y h b
-  exact (Finset.mem_sdiff.mp h).2 (Finset.mem_filter.mpr ⟨es h,b⟩)
- by_cases big:100000000000≤ E.card
- case neg=>exact finish E (Finset.Subset.refl _) (by omega) (small_payment47 (by rcases hq with rfl|rfl<;>omega))
- by_cases allPass:∀y∈E,Pulse68 (x.d u.z u.hz.mem).D v.t (5580*mass g Az y+tax y) o (Pole48.Count68.charged53 lite d) ix β
- ·obtain ⟨p0,ed,dd,tight⟩:=good E es (by omega)
-  apply finish E (Finset.Subset.refl _) (by omega)
-  exact escape68 u x led hq win wh (fun y h=>ceil y (eu h))
-   (fun y h=>gap52 y (eu h)) (fun y h=>ok _ (eu h)) big p0 ed dd tight pa idx plan ev allPass no
- push Not at allPass
- obtain ⟨y,hy,ng⟩:=allPass
- have lm:∀a:K,mass g Az a≤(x.d u.z u.hz.mem).D.n0:=by
-  intro a
-  obtain ⟨e,_⟩:=same_counts (x.d u.z u.hz.mem) (by rw[←(x.d u.z u.hz.mem).orders];exact x.kcap _ _)
-  rw[e]
-  exact mass_low Az
- have alt:AlternativeHot71 (x.d u.z u.hz.mem).D v.t (p.r u.z).natDegree ix (p.r u.z) U₀ lite (Pool71 u W₇₁) (mass g Az y) (gap u y).natDegree:=by
-  refine Or.resolve_left (led.offer _ _ (lm y) (ceil y (eu hy)) ?_) (no y hy)
-  rcases plan.2.2.2 with ⟨rfl,rfl,rfl,det⟩|⟨rfl,rfl,ge,rfl,rfl,_⟩
-  ·rcases det with ⟨rfl,sm⟩|⟨rfl,fg⟩
-   ·exact .inl ⟨by cases lite<;>simpa [Pole48.Count68.charged53] using ng,sm⟩
-   ·exact .inr (.inl ⟨by cases lite<;>simpa [Pole48.Count68.charged53] using ng,fg y (ev hy)⟩)
-  exact .inr (.inr ⟨ge,ng⟩)
- obtain ⟨_,flat,_,plan'⟩:=plan
- rcases plan' with ⟨_,_,_,det⟩|⟨_,_,ge,_,rfl,cl⟩
- ·rcases det with ⟨_,sm⟩|⟨_,fg⟩
-  ·exact (not_lt_of_ge sm alt.1).elim
-  exact (ne_of_lt alt.2.1 (fg y (ev hy))).elim
- have fb:=flat rfl
- let need (a:K):=¬Pulse68 (x.d u.z u.hz.mem).D v.t
-   (5580*mass g Az a+gain68 u lite a) 4 (Pole48.Count68.charged53 lite (p.r u.z).natDegree) ix 0
- let F₇₁:=E.filter need
- have fe:F₇₁⊆E:=Finset.filter_subset _ _
- have more:∀a∈F₇₁,Pool71 u W₇₁ (gap u a).natDegree ∧
-   (gap u a).natDegree<(p.r u.z).natDegree ∧
-   Pulse68 (x.d u.z u.hz.mem).D v.t (5580*mass g Az a+gain71 u lite a) 4
-    (Pole48.Count68.charged53 lite (p.r u.z).natDegree) ix 0:=by
-  intro a ha
-  have ca:=(ok a (eu (fe ha))).mem
-  have bound:(gap u a).natDegree≤(p.r u.z).natDegree:=by
-   rw[u.same a ca]
-   exact natDegree_le_of_dvd (EuclideanDomain.gcd_dvd_left _ _) (u.good _ ca).rn
-  obtain ⟨pk,ex⟩:=alt.2.2.2 _ _ (lm a) bound (no a (fe ha)) (Finset.mem_filter.mp ha).2
-  refine ⟨pk,?_⟩
-  by_cases old:Pulse68 (x.d u.z u.hz.mem).D v.t (5580*mass g Az a+gain68 u lite a) 1
-   (Pole48.Count68.charged53 lite (p.r u.z).natDegree) ix 0
-  ·have diff:=ex old
-   refine ⟨by omega,?_⟩
-   clear * - old diff
-   unfold Pulse68 B6430StrongFourthGates.Motion68.Pressure51 at old ⊢
-   unfold gain71
-   unfold gain68 at old
-   cases lite<;>simp only[Pole48.Count68.factor53, if_true, Bool.false_eq_true, if_false] at old ⊢<;>omega
-  have extra:=(led.offer _ _ (lm a) (ceil a (eu (fe ha))) (.inr (.inr ⟨alt.1.le,old⟩))).resolve_left (no a (fe ha))
-  exact ⟨extra.2.1,extra.2.2.1⟩
- have packet:∃T⊆F₇₁,F₇₁.card≤T.card+90000010000∧ResiduePacket71 u T:=by
-  by_cases size:90000010000<F₇₁.card
-  ·obtain ⟨z,hz,mn⟩:=Finset.exists_min_image F₇₁ (fun a=>(gap u a).natDegree) (Finset.card_pos.mp (by omega))
-   have inj:=tagInj71 u hq (W:=F₇₁) (fun a ha=>(ok _ (eu (fe ha))).mem) (fun a ha=>(more a ha).2.1)
-   have dv:(p.r₀*p.r₁).derivative=0:=by rw[derivative_mul,fb.1,fb.2,zero_mul,mul_zero,add_zero]
-   obtain ⟨T,tf,st,pk⟩:=(more z hz).1 dv F₇₁ (fe.trans (eu.trans incl))
-    (by rw[Finset.card_image_of_injOn inj];exact size) mn
-   exact ⟨T,tf,by omega,pk⟩
-  exact ⟨∅,Finset.empty_subset _,by simp;omega,0,0,by simp,by simp,by simp⟩
- obtain ⟨T,tf,st,pk⟩:=packet
- let R:=E\(F₇₁\T)
- have re:R⊆E:=Finset.sdiff_subset
- refine finish R re ?_ ?_
- ·have c:=Finset.card_sdiff_add_card_eq_card tf
-  have c':R.card+(F₇₁\T).card=E.card:=Finset.card_sdiff_add_card_eq_card (Finset.sdiff_subset.trans fe)
-  omega
- by_cases sz:100000000000≤R.card
- case neg=>exact small_payment47 (by rcases hq with rfl|rfl<;>omega)
- obtain ⟨p0,ed,dd,tight⟩:=good R (re.trans es) (by omega)
- refine payHot71 u x led hq win wh (fun a ha=>ceil a (eu (re ha))) (fun a ha=>gap52 a (eu (re ha)))
-  (fun a ha=>ok _ (eu (re ha))) sz p0 ed dd tight pa idx alt.1.le fb (fun a ha=>cl a (ev (re ha))) pk ?_ (fun a ha=>no a (re ha))
- intro a ha
- split
- ·next ht=>exact (more a (tf ht)).2.2
- next ht=>
-  by_contra pos
-  exact (Finset.mem_sdiff.mp ha).2 (Finset.mem_sdiff.mpr ⟨Finset.mem_filter.mpr ⟨re ha,pos⟩,ht⟩)
-end
-
-section
-set_option maxHeartbeats 2000000
-variable (u:v.Equiv w) (x:Pin f w g P Az)
-variable {U₀:K[X]} {ix:ℕ} {B:K→ K[X]} {U V:Finset K}
-variable {W₇₁:Finset K} {eligible:ℕ→ℕ→Prop} {lite:Bool} (led:JoinedLedger68 (x.d u.z u.hz.mem).D v.t (p.r u.z).natDegree U₀.natDegree ix (p.r u.z) U₀ eligible lite (Pool71 u W₇₁))
-include led in
-theorem sliceBoth68 (hq:q=1∨q=2) (win:ResidualWindow g) (wh:g.WF≤5604747)
-  (ceil:∀y∈U,eligible (mass g Az y) (gap u y).natDegree)
-  (gap52:∀z∈U,B6401FactorBound.G_val g.WF g.k (Az z)<79501)
-  (ok:∀y∈U,u.Admit B g y)
-  (pa:Span47.Param47 S 84 f.a) (idx:ix=Roof47.excess v u.z) (incl:U⊆W₇₁)
-  : ∃E⊆U,∃V⊆U\E,U.card≤ V.card+E.card+200000000000 ∧
-    FamilyPayment u₀ u₁ q E P Az (4282000000000000000*q)∧∀y∈V,BillPay70 507 u x U₀ ix y:=by
- rcases led.branch with a|b
- ·exact slice51 u x a hq win wh ceil gap52 ok pa idx incl
- ·exact slice68 u x b hq win wh ceil gap52 ok pa idx incl
-end
-end
-end Motion48
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-end
-end UnitSplitShape68
+end Motion68.Exc73
+end ProximityPrize.SubmissionBinaryLower.B6430StrongFourthGates

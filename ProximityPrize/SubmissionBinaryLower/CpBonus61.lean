@@ -1,9 +1,8 @@
-import ProximityPrize.SubmissionBinaryLower.BonusArithmeticI61
 import ProximityPrize.SubmissionBinaryLower.BonusArithmeticG61
+
 import ProximityPrize.SubmissionBinaryLower.CpTotal60
-
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60
@@ -406,28 +405,8 @@ theorem grade61_raise (c:Tag) (k l s a d o z i b yy P R H T v w j V₀ W₀:ℤ)
     0≤grade61 c k l s a d o z j b yy P R H T V₀ W₀:=by
   cases c<;>simp only[grade61,grade] at *<;>omega
 
-def supplement61 (t:Route) (k l s a d j z p b y R v B u e o:ℤ):Prop:=match t with
- | .root41 => 0≤46*k-28*l-20*s+20*a+40*d-20*j-8*z+148*p+74*y-8*R+16*v+37*(u-y+3) ∨
-              0≤2*k-l-s+a+2*d-j-z+7*p-3*b+2*y+(u-y+3)
- | .even => 0≤16*k-8*l+8*a-8*z+48*p-8*R+16*v+(B+4*R-4194304)+2*(4*u-4*y+B-2*e+4*o) ∨
-            0≤2*(253*k-254*s+260*a-180*d+234*j+180*z+660*p-240*b+50*y-100*v)+25*(B+4*R-4194304)
- | _ => supplement t k l s a d j z p b y R v B u e o
 
-def persist61 (k l s a d j z p b y R v B h P:ℤ):Prop:=
- 0≤4*k+4*d+16*p+4*P+(B+4*R-4194304) ∨
- 0≤7*k-3*l-6*s-d+2*j+24*p+3*P-2*R+2*v ∨
- 0≤8*k-2*l-10*s+2*a+2*d+4*j-2*z+32*p-8*b+2*P-2*R+(a+h-2*j+4*y) ∨
- 0≤k-2*l+2*j-2*z+8*p+4*P
 
-theorem pay61 (c:Tag) (k l s a d j z p b y R v B u e o h P T m D:ℤ)
-    (payoff:0≤grade61 c k l s a d j z p b y P R v T
-     (c.route.cap ((B-2097152)/2+2*T) m R) (c.limit B D m))
-    (zero:c.zero=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o):
-    (c.zero=true→supplement61 c.route k l s a d j z p b y R v B u e o) ∧
-    (c.zero=false→persist61 k l s a d j z p b y R v B h P):=by
-  cases c<;>simp only[Tag.zero,Tag.route,Tag.limit,grade61,grade,Route.cap,
-    Bool.true_eq_false,Bool.false_eq_true,supplement61,supplement,persist61,
-    false_implies,true_implies,and_true,true_and] at *<;>omega
 
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
@@ -455,7 +434,7 @@ theorem collect61 {D:KerD45Data} {s:KerD45Syzygy D}
     (Rn:R≠0) (Tn:T≠0) (Φn:A.secondPhi B≠0)
     (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
      (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<518751)
+    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<520856)
     (cap: ∀ i,D.k i≤3)
     (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
      D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)

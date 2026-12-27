@@ -10,9 +10,8 @@ import CompPoly.ToMathlib.Polynomial.BivariateMultiplicity
 import Mathlib.Algebra.Polynomial.Expand
 import Mathlib.FieldTheory.Perfect
 import ProximityPrize.SubmissionBinaryLower.B6401QuotInterp
-
 set_option linter.all false
-
+set_option Elab.async false
 section
 namespace ProximityPrize.SubmissionBinaryLower
 section
@@ -216,9 +215,7 @@ theorem irreducible_twistPoly (R:Polynomial (Polynomial (Polynomial F)))
  ·intro a b hab
   have h:=hirr.isUnit_or_isUnit (show R=frobLift a*frobLift b by
    rw[← hR,hab,map_mul])
-  rcases h with h | h
-  ·exact Or.inl (isUnit_of_isUnit_frobLift a h)
-  ·exact Or.inr (isUnit_of_isUnit_frobLift b h)
+  rcases h with h | h;exact Or.inl (isUnit_of_isUnit_frobLift a h);exact Or.inr (isUnit_of_isUnit_frobLift b h)
 end Twist
 end
 end ProximityPrize.SubmissionBinaryLower

@@ -42,12 +42,6 @@ private theorem jbit (f:Frame S P D h l p) (e:S.e.natDegree=0)
  obtain ⟨z,hz⟩:=natDegree_eq_zero.mp e
  rw[f.ej,←hz,coeff_add,coeff_mul_C,coeff_eq_zero_of_natDegree_lt lo,add_zero] at ne
  exact sp j (by omega) (left_ne_zero_of_mul ne)
-private theorem ubit (f:Frame S P D h l p) (e:S.e.natDegree=0)
-  {i:ℕ} (pow:P=2^i) {j:ℕ} (lo:l.natDegree<j) (ne:S.U.coeff j≠0):P∣j:=by
- have lt:(l*S.e^S.ℓ).natDegree<j:=natDegree_mul_le.trans_lt (by rw[natDegree_pow,e];omega)
- rw[f.eu,coeff_add,coeff_eq_zero_of_natDegree_lt lt,zero_add,f.len,pow] at ne
- obtain ⟨k,hk,_⟩:=support_pow _ _ _ ne
- exact ⟨k,by rw[pow,hk,Nat.mul_comm]⟩
 
 private theorem mix_bound {n:ℕ} (u:p.natDegree≤n) (v:q.natDegree≤n) (z:F) :
  (p+C z*q).natDegree≤n:=natDegree_add_le _ _ |>.trans (max_le u ((natDegree_C_mul_le _ _).trans v))

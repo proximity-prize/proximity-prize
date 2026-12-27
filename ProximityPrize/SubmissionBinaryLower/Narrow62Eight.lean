@@ -1,8 +1,13 @@
 import ProximityPrize.SubmissionBinaryLower.NarrowPrefix67
-import ProximityPrize.SubmissionBinaryLower.WallMass12868
-
+import ProximityPrize.SubmissionBinaryLower.Joint32Lift71
+import ProximityPrize.SubmissionBinaryLower.LevelBalance71
+import ProximityPrize.SubmissionBinaryLower.HighLayer71
+import ProximityPrize.SubmissionBinaryLower.CubeLayer71
+import ProximityPrize.SubmissionBinaryLower.MassCancelG69
+import ProximityPrize.SubmissionBinaryLower.GridPlusG69
+import ProximityPrize.SubmissionBinaryLower.JAffine53
 set_option linter.all false
-
+set_option Elab.async false
 section UnitNarrow62Coord
 section EarlierProof
 set_option maxRecDepth 6000

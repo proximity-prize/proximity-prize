@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalSSpecial6407
-
 set_option linter.all false
-
+set_option Elab.async false
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 section
@@ -119,10 +118,7 @@ theorem NativeAlphaData.TerminalData.ordinary_S_order {D:KerD45Data} {s:KerD45Sy
  change (e=0∧i=0)∨(e=1∧i=0)∨(e=1∧i=1) at site
  have e0:0≤ e:=by rcases site with s|s|s<;>rw[s.1]<;>decide
  have i0:i=0∨i=1:=by
-  rcases site with s|s|s
-  ·exact Or.inl s.2
-  ·exact Or.inl s.2
-  ·exact Or.inr s.2
+  rcases site with s|s|s;exact Or.inl s.2;exact Or.inl s.2;exact Or.inr s.2
  have ie:i≤ e:=by rcases site with s|s|s<;>rw[s.1,s.2]<;>decide
  have c0:0≤ c:=by unfold c alphaThreeCredit;split<;>decide
  have α0:0≤α:=by unfold α a;rw[extended_polynomial_order];positivity
@@ -404,23 +400,6 @@ theorem NativeAlphaData.TerminalData.S_order_lower {D:KerD45Data} {s:KerD45Syzyg
    exact node ⟨j,h.symm⟩
   rw[zero]
   omega
-theorem NativeAlphaData.TerminalData.S_order_lower_basic {D:KerD45Data} {s:KerD45Syzygy D}
-  {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
-  (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
-  {r:K[X]} (data:A.TerminalData B r)
-  (p0:s.P0≠0) (bn:D.gj 1≠0) (qn:q≠0)
-  (p2:p^2=(D.gj 2*D.gj 0).derivative)
-  (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
-  (Tn:T≠0)
-  (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
-   (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (cap: ∀ i,D.k i≤3)
-  (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
-   D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x:L):
-  4*alphaThreeCredit D x-3*squarePolarAllowance D x≤ ord x (ext data.S):=by
- have h:=data.S_order_lower A B p0 bn qn p2 q2 r2 Tn norm cap primitive x
- have z:0≤ orderOneCredit D x:=by unfold orderOneCredit;split<;>decide
- linarith only[h,z]
 theorem NativeAlphaData.TerminalData.S_degree_lower {D:KerD45Data} {s:KerD45Syzygy D}
   {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)

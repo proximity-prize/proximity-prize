@@ -1,8 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralDegree6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceGeneralTPoleLocal6407
-
 set_option linter.all false
-
+set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 open Polynomial
 local notation (priority := high) "X" => Polynomial.X

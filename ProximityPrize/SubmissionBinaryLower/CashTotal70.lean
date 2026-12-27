@@ -1,152 +1,97 @@
-import ProximityPrize.SubmissionBinaryLower.CashKernel70
+import ProximityPrize.SubmissionBinaryLower.ShiftLayer70
 set_option linter.all false
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
-open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
-open B6407HomogeneousShear (reduced_coprime)
-open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B6407P0Profile
-open B6407ProfileTowerMinors
-open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open scoped Classical BigOperators
-set_option maxHeartbeats 1300000
-set_option maxRecDepth 13000
-local notation "K" => BinaryIRSProfile.Field
-local notation "I" => BinaryIRSProfile.Index
-local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
-local notation (priority := high) "X" => Polynomial.X
-variable {D:KerD45Data}
-attribute [local irreducible] Ndom
-open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
-open B6407Prefix
-open ProximityPrize.SubmissionBinaryLower.Darboux51
-open FifthJet Sections51 Twin.Cool.Link.Root
-namespace Family47
+set_option Elab.async false
+set_option maxHeartbeats 2800000
+set_option maxRecDepth 5500
+namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.Shift73
+open B6444Field Polynomial
+open scoped BigOperators Classical
 noncomputable section
-local notation "φ" => algebraMap K[X] RatK
-local notation "E("y")" => eval₂RingHom φ y
-variable {d:Hasse RatK} (N:Native (F:=K) d)
-open Move51 Module Mirror51 Grove
-local notation "L" => AlgebraicClosure K
-variable {dL:Hasse (FractionRing L[X])} (NL:Native (F:=L) dL)
-open Sphere47 Sphere47.Crop51
-open Push
-local notation "ι" => algebraMap K L
-local notation "μ" => mapRingHom ι
-local notation "Ω" => FractionRing L[X]
-local notation "ψ" => algebraMap L[X] Ω
-local notation "V("y")" => eval₂RingHom ψ y
-namespace Field44
-variable {T:K[X]} {ι':Type} {R S':ι'→ L[X]}
-namespace Survey
-variable {ix b ℓ:ℕ} {r U:K[X]} {a A:BiPoly L} (t:Survey D T ix b dL a A)
-local notation "W₀" => (1048575+ix)
-local notation "H₀" => (4*(1048575+ix)+cost D)
-local notation "h₀" => (D.f1.map μ)
-local notation "n₀" => (Fintype.card (Subtype (·∈t.labels)):ℝ)
-local notation "p₀" => (wage t.P t.Q (target D) (marksLow D T))
-local notation "pZ" => (wage t.P t.Q (target D) (idle70 D))
-local notation "kt" => (metricW W₀ t.tier.G H₀ a h₀ t.P t.Q p₀)
-theorem excessSum70 (he:t.tier.e=13∨t.tier.e=14) (safe:t.Safe70):
-  let z:ℝ:=zFlex60 t.tier.e
-  let n:ℝ:=Fintype.card (↥t.labels)
-  let p:=wage t.P t.Q (target D) (marksLow D T)
-  let η:ℝ:=etaFlex60 t.tier.e
-  let N₀:=2097152-(D.n0:ℝ)-D.n1
-  6*(z/n)*massV H₀ 4 t.Q+6*(z/n)*η*massK t.W p+29*N₀-3*(η+3)^2*N₀+
-  recovery60 t.tier.e*(t.tier.G:ℝ)-
-  ((t.tier.e:ℝ)*(H₀:ℕ)+4*t.tier.J-4*t.tier.e*(W₀:ℕ))-
-  3*(z/n)^2*(3*massV H₀ 4 t.Q+2*n*t.tier.G+2*massK t.W p+n*(N₀+D.n0)+areaD W₀ t.Q)+bonus71 t.tier.e/n*massK t.W pZ-bonus71 t.tier.e*(D.n0:ℝ)/40 ≤
-   (∑x∈places t.W,t.excess60 x)+(∑x∈places t.W,t.home70 x):=by
-  intro z n p η N₀
-  simp only[excess60,Finset.sum_sub_distrib,Finset.sum_add_distrib,←Finset.mul_sum,
-   t.totalA,t.totalG,t.totalToken]
+variable {F:Type} [Field F] [CharP F 2] {S:Source F} {p:F[X]} (η:BF64 →+* F)
+local notation "Hi" => linear η high7
+local notation "Lo" => linear η low7
 
-  have pay:=Finset.sum_le_sum (s:=places t.W) (fun x _=>t.tally70 he safe x)
-  have step:=t.frame.totalMetricW t.W t.ig t.ih p (fun u=>token D u+zero70 D u)
-  simp only[Nat.cast_add,Finset.sum_add_distrib, t.totalToken,zeroPrice70 t.W t.inc] at step
-  have b:=mul_le_mul_of_nonneg_left step (by positivity:0≤3*(z/n)^2)
-  rw[Finset.sum_add_distrib,Finset.sum_add_distrib,Finset.sum_add_distrib,←Finset.mul_sum,
-    ←Finset.mul_sum,←Finset.mul_sum,←Finset.sum_div,←Finset.mul_sum,zeroPrice70 t.W t.inc] at pay
-  unfold z
-  unfold massK at b
-  unfold massK
-  dsimp only[n,N₀,p] at *
-  linarith only [pay,b,t.totalRes]
+private theorem clearLead {e v:F[X]} (en:e≠0) (b:ℕ) (le:v.natDegree≤e.natDegree+b+1):
+ ∃z:F,(v+C z*(Polynomial.X^(b+1)*e)).natDegree≤e.natDegree+b:=by
+ let q:=Polynomial.X^(b+1)*e
+ have dq:q.natDegree=e.natDegree+b+1:=by
+  unfold q;rw[natDegree_mul (pow_ne_zero _ X_ne_zero) en,natDegree_X_pow];omega
+ let z:= -v.coeff (e.natDegree+b+1)/q.leadingCoeff
+ refine ⟨z,?_⟩
+ change (v+C z*q).natDegree≤_
+ have ub:(v+C z*q).natDegree≤e.natDegree+b+1:=
+  (natDegree_add_le _ _).trans (max_le le ((natDegree_C_mul_le _ _).trans dq.le))
+ by_contra! h
+ have eq:(v+C z*q).natDegree=e.natDegree+b+1:=by omega
+ have n:v+C z*q≠0:=by intro hn;rw[hn,natDegree_zero] at eq;omega
+ have nz:(v+C z*q).coeff (v+C z*q).natDegree≠0:=leadingCoeff_ne_zero.mpr n
+ apply nz
+ have qn:q≠0:=by intro z;rw[z,natDegree_zero] at dq;omega
+ rw[eq,coeff_add,coeff_C_mul,show q.coeff (e.natDegree+b+1)=q.leadingCoeff by rw[←dq];rfl,
+  div_mul_cancel₀ _ (leadingCoeff_ne_zero.mpr qn),add_neg_cancel]
 
-theorem extra70 (sd:Joined60 D T r U ℓ t.P t.Q) (he:t.tier.e=13∨t.tier.e=14) (gift:ℝ)
- (safe:t.Safe70) (q:ℕ) (upper:gift≤8*((ℓ:ℝ)-q)-(D.n0:ℝ)/5)
- (cash:∀i:↥t.labels,(1477140:ℝ)-q≤∑j:I,((p₀ (some (point j)) i:ℝ)+(pZ (some (point j)) i:ℝ))):
- let z:=zFlex60 t.tier.e
- let η:=etaFlex60 t.tier.e
- let ax:=need60 D T ℓ
- bonus71 t.tier.e/8*gift+bonus71 t.tier.e*(D.n0:ℝ)/40 ≤ bonus71 t.tier.e/n₀*massK t.W pZ+
-  (6*(z/n₀)*η-6*(z/n₀)^2)*(massK t.W p₀-n₀*ax):=by
- intro z η ax
- have b(i:↥t.labels):(1477140:ℝ)-q≤∑x∈places t.W,((p₀ x i:ℝ)+(pZ x i:ℝ)):=by
-  rw[on_grid t.inc _ (by simp[wage]) (fun x off=>by simp[wage,off_marksLow D T off,idle70_off D off])]
-  exact cash i
- have p:=Finset.sum_le_sum (s:=Finset.univ) (fun i _=>b i)
- rw[Finset.sum_const,Finset.card_univ,nsmul_eq_mul,Finset.sum_comm] at p
- simp only [Finset.sum_add_distrib] at p
- have m:n₀*(1477140-q)≤massK t.W p₀+massK t.W pZ:=p
- have np:(70000000:ℝ)≤n₀:=by rw[Fintype.card_coe]; exact_mod_cast (show 70000000≤t.labels.card from t.n)
- have nn:0<n₀:=by linarith only[np]
- have r:bonus71 t.tier.e/n₀≤6*(z/n₀)*η-6*(z/n₀)^2:=by
-  rw[Fintype.card_coe] at np nn ⊢
-  rcases he with e|e<;>norm_num[z,η,zFlex60,etaFlex60,bonus71,e]<;>field_simp<;>linarith only[np]
- have w:=mul_le_mul_of_nonneg_right r (sub_nonneg.mpr (t.signal60 sd))
- have up:=bonus71_pos t.tier.e
- have g:=mul_le_mul_of_nonneg_left m (show 0≤bonus71 t.tier.e/n₀ by positivity)
- have k:bonus71 t.tier.e/n₀*n₀=bonus71 t.tier.e:=div_mul_cancel₀ _ nn.ne'
- dsimp only[ax]
- rw[←mul_assoc,k] at g
- have u:bonus71 t.tier.e/n₀*(n₀*need60 D T ℓ)=bonus71 t.tier.e*(1477140-(ℓ:ℝ)):=by
-  have dz:Tloss47 D T=0:=by rw[safe.1];simp[Tloss47]
-  rw[←mul_assoc,k,need60,dz,Nat.cast_zero,sub_zero]
- linarith only[g,w,u,mul_le_mul_of_nonneg_left upper up.le]
-
-theorem line70 (sd:Joined60 D T r U ℓ t.P t.Q) (he:t.tier.e=13∨t.tier.e=14) (gift budget:ℝ)
- (valid:t.Gift70 ℓ gift)
- (ax0:0≤need60 D T ℓ) (ax1:need60 D T ℓ≤1477140)
- (width:b+T.natDegree≤8690) (hht:H₀≤4569336)
- (bound:(∑x∈places t.W,t.excess60 x)+(∑x∈places t.W,t.home70 x)≤budget):
- let w:ℝ:=W₀
- let ht:ℝ:=H₀
- let z:ℝ:=zFlex60 t.tier.e
- let η:ℝ:=etaFlex60 t.tier.e
- let r:ℝ:=(b:ℝ)+T.natDegree
- let ax:=need60 D T ℓ
- 6*z*(ht+4*r+η*ax)-3*z^2*(w+2*r)≤
-  budget-bonus71 t.tier.e/8*gift-(29-3*(η+3)^2)*(2097152-(D.n0:ℝ)-D.n1)-
-  recovery60 t.tier.e*t.tier.G+
-  ((t.tier.e:ℝ)*ht+4*t.tier.J-4*t.tier.e*w)+70+(t.tier.G:ℝ)/100000:=by
- rcases valid with rfl|⟨safe,q,upper,cash⟩
- ·rw[mul_zero,sub_zero]
-  exact t.line60 _ _ ax0 ax1 (t.signal60 sd) width hht ((le_add_of_nonneg_right
-   (Finset.sum_nonneg (fun x _=>by have:=bonus71_pos t.tier.e;unfold home70;split<;>positivity))).trans bound)
- intro w ht z η r ax
- have p:=(t.excessSum70 he safe).trans bound
- have paid:=t.extra70 sd he gift safe q upper cash
- have ne:70000000≤n₀:=by rw[Fintype.card_coe]; exact_mod_cast (show 70000000≤t.labels.card from t.n)
- have low:0≤2097152-(D.n0:ℝ)-D.n1+D.n0:=by
-  have k:=D.n_sum_eq_N
-  norm_num[N] at k
-  have nn:(D.n1:ℝ)≤2097152:=by exact_mod_cast (by omega:D.n1≤2097152)
-  linarith
- have up:2097152-(D.n0:ℝ)-D.n1+D.n0≤2097152:=by linarith
- apply scale60 z η (Fintype.card (↥t.labels)) w ht t.tier.G _
-   (n₀*ax) _ ax r _
-   (by unfold z zFlex60;split_ifs<;>norm_num) (by unfold z zFlex60;split_ifs<;>norm_num)
-   (by unfold η etaFlex60;split_ifs<;>norm_num)
-   ne (by unfold w;positivity) (by unfold ht;positivity) (by unfold ht;exact_mod_cast hht)
-   (by positivity) low up ax0 ax1 (by unfold r;exact_mod_cast width) _ t.totalQ le_rfl
- ·norm_num only [massV,areaD,Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat] at p
-  unfold w ht z η ax
-  norm_num only [Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat]
-  linarith only[p,paid]
- exact Finset.sum_nonneg fun _ _=>Nat.cast_nonneg _
-end Survey
-end Field44
-end
-end Family47
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
+private def form (a b c:F):F[X]:=C a*Polynomial.X^4+C b*Polynomial.X^2+C c*Polynomial.X
+private theorem fdeg (a b c:F):(form a b c).natDegree≤4:=by
+ unfold form
+ refine (natDegree_add_le _ _).trans (max_le ((natDegree_add_le _ _).trans (max_le ?_ ?_)) ?_)
+ all_goals apply (natDegree_C_mul_le _ _).trans;simp
+private theorem feval (a b c:F) (R:Type) [CommRing R] [CharP R 2] (σ:F→+*R) (x y:R):
+ (form a b c).eval₂ σ (x+y)=(form a b c).eval₂ σ x+(form a b c).eval₂ σ y:=by
+ simp only [form,eval₂_add,eval₂_mul,eval₂_C,eval₂_pow,eval₂_X]
+ rw[show (4:ℕ)=2^2 by decide,add_pow_char_pow _ _ 2,add_pow_char _ _ 2]
+ ring
+private theorem fee (a b c:F) (k:ℕ) (hk:k=0∨k=4∨k=8):
+ ∃ Q:F[X][X],Q.natDegree≤k ∧
+  ∀ (R:Type) [CommRing R] [CharP R 2] (σ:F→+*R) (x y:R),
+    (Polynomial.X^k*form a b c).eval₂ σ (x+y)=(Polynomial.X^k*form a b c).eval₂ σ x+see σ x y Q:=by
+ rcases hk with rfl|hk
+ ·refine ⟨C (form a b c),by rw[natDegree_C],?_⟩
+  intro R _ _ σ x y
+  rw[pow_zero,one_mul,see_eval,feval]
+ let L:=form a b c
+ refine ⟨Polynomial.X^k*C L + C (Polynomial.X^k)*here L + C (Polynomial.X^k*L),?_,?_⟩
+ ·refine (natDegree_add_le _ _).trans (max_le ((natDegree_add_le _ _).trans (max_le ?_ ?_)) ?_)
+  ·exact natDegree_mul_le.trans (by rw[natDegree_X_pow,natDegree_C,add_zero])
+  ·apply (natDegree_C_mul_le _ _).trans
+   exact (here_deg L).trans ((fdeg _ _ _).trans (by omega))
+  ·rw[natDegree_C];omega
+ intro R _ _ σ x y
+ obtain ⟨i,hi⟩:∃i:ℕ,k=2^i:=by rcases hk with rfl|rfl;exact ⟨2,rfl⟩;exact ⟨3,rfl⟩
+ unfold L
+ simp only [map_pow,map_add,map_mul,see_X,see_eval,see_here,eval₂_mul,eval₂_pow,eval₂_X]
+ rw[hi,add_pow_char_pow _ _ 2,feval]
+ ring
+theorem split (f:Frame S 512 4096 Hi Lo p)
+ (k:ℕ) (hk:k=0∨k=4∨k=8) (dp:p.natDegree=S.e.natDegree+k+4) :
+ (∃z:F,(p+C z*(Polynomial.X^(k+4)*S.e)).natDegree=S.e.natDegree+k+3) ∨
+ (∃T:F[X],T.natDegree≤15 ∧ Packed S 1 0 (S.e.natDegree+k) (Hi+T)):=by
+ obtain ⟨a,ha⟩:=clearLead (v:=p) f.en (k+3) (by omega)
+ by_cases h:(p+C a*(Polynomial.X^(k+4)*S.e)).natDegree=S.e.natDegree+k+3
+ ·exact .inl ⟨a,h⟩
+ right
+ have ha':(p+C a*(Polynomial.X^(k+4)*S.e)).natDegree≤S.e.natDegree+k+2:=by
+  change (p+C a*(Polynomial.X^(k+4)*S.e)).natDegree≤S.e.natDegree+(k+3) at ha
+  omega
+ obtain ⟨b,hb⟩:=clearLead (v:=p+C a*(Polynomial.X^(k+4)*S.e)) f.en (k+1) (by omega)
+ obtain ⟨c,hc⟩:=clearLead (v:=p+C a*(Polynomial.X^(k+4)*S.e)+C b*(Polynomial.X^(k+2)*S.e)) f.en k (by omega)
+ let T:=Polynomial.X^k*form a b c
+ have dc:(p+T*S.e).natDegree≤S.e.natDegree+k:=by
+  rw[show p+T*S.e=p+C a*(Polynomial.X^(k+4)*S.e)+C b*(Polynomial.X^(k+2)*S.e)+C c*(Polynomial.X^(k+1)*S.e) by unfold T form;rw[pow_add,pow_add,pow_add];ring]
+  exact hc
+ obtain ⟨Q,dq,hq⟩:=fee a b c k hk
+ let h:=Hi
+ refine ⟨T,?_,here S.e*(C h+Q)+here (p+T*S.e),?_,?_⟩
+ ·apply natDegree_mul_le.trans
+  rw[natDegree_X_pow]
+  have:=fdeg a b c
+  omega
+ ·refine (natDegree_add_le _ _).trans (max_le (natDegree_mul_le.trans (Nat.add_le_add (here_deg _) ?_)) ((here_deg _).trans dc))
+  exact (natDegree_add_le _ _).trans (max_le (by rw[natDegree_C];omega) dq)
+ intro R _ _ σ x y nil hJ hU he
+ rw[f.ej,eval₂_add,eval₂_mul] at hJ
+ simp only [pow_one,pow_zero,one_mul,map_add,map_mul,see_here,see_eval,eval₂_add,eval₂_mul]
+ change S.e.eval₂ σ x*((Hi).eval₂ σ (x+y)+T.eval₂ σ (x+y))=_
+ have qt:T.eval₂ σ (x+y)=T.eval₂ σ x+see σ x y Q:=hq R σ x y
+ rw[f.high R σ x y,qt]
+ unfold h
+ linear_combination hJ - (p.eval₂ σ x)*CharTwo.two_eq_zero (R:=R)

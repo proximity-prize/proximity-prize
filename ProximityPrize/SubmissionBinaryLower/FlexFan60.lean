@@ -101,32 +101,6 @@ theorem fanPos60 [Infinite L] (v:Inputs g B d e P Q a k M) (pos:∀i,0< M i)
  ·have eq:=(credit h r v.bd v.rn).2
   rw[Fintype.card_fin] at eq ⊢
   linarith only[eq]
-theorem fanZero66 [Infinite L] (v:Inputs g B d e P Q a k M)
-  (pm:∀i,2*p i≤ M i) (sh:fan54 P Q p 5) (bd:∀i,p i=1→a i≤2) (trial:Trial g d P Q p w)
-  (ks:∀i,k i=a i+V+c*p i)
-  (vert:0< V→ B.map (evalRingHom 0)≠0∧Seal g B d e P Q a k)
-  (η z:ℝ) (le:(c:ℝ)≤6*η):
-  6*z*∑i,((a i:ℝ)+V/3)+6*z*η*∑i,(p i:ℝ)-3*η^2*(5/6)+((c:ℝ)-6*η)*(5/6*(2+V/3))
-  ≤ ((resultant g B d e).rootMultiplicity 0:ℝ)+(V:ℝ)/3*e+
-   3*z^2*∑i,∑j,kernel P Q M i j:=by
- let r:=fun i=>0< M i
- letI:DecidablePred r:=fun i=>Nat.decLt 0 (M i)
- have zero (i:I) (hi:¬r i):M i=0:=Nat.eq_zero_of_not_pos hi
- have sm (i:I) (hi:¬r i):(a i:ℝ)+V/3=0:=by
-  have hc:=v.cap i
-  rw[ks,zero i hi] at hc
-  simp[show a i=0 by omega,show V=0 by omega]
- have sp (i:I) (hi:¬r i):(p i:ℝ)=0:=by
-  have hc:=pm i;rw[zero i hi] at hc
-  simp[show p i=0 by omega]
- have sn (i:I) (hi:¬r i):(∑j,kernel P Q M i j)=0:=by
-  simp[kernel,zero i hi]
- have se (i:I):(∑j,kernel P Q M i j)=∑j:Subtype r,kernel P Q M i j:=
-  trim r _ (fun j hj=>by simp[kernel,zero j hj])
- rw[trim r _ sm,trim r _ sp,trim r _ sn]
- simp only[se]
- exact (v.restrict r).fanPos60 (fun i=>i.property) (fun i=>pm i) (sh.restrict r) (K:=2) (by decide) (fun i=>bd i) (trial.restrict r)
-  (fun i=>ks i) (fun h=>⟨(vert h).1,(vert h).2.restrict r⟩) η z le
 end Inputs
 theorem fanMass71 {I:Type} [Fintype I] {D:I→I→ℝ} {p:I→ℕ} {r:I→ℝ} {A:ℝ}
  (dn:∀i j,0≤D i j) (pp:∀i,p i=0∨p i=1) (rn:∀i,0≤r i)

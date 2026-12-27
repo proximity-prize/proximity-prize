@@ -1,320 +1,72 @@
-import ProximityPrize.SubmissionBinaryLower.TEdge70
+import ProximityPrize.SubmissionBinaryLower.TiltedCommon69
 set_option linter.all false
-set_option maxRecDepth 8200
-set_option maxHeartbeats 1800000
-namespace ProximityPrize.SubmissionBinaryLower.T60
-variable {i v k r e w g a c x D h:ℤ}
-private theorem site2case0 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase070 i v k r e w g a c x D h)
- (height:h=8) : 0≤edgeRate2.value i v k r e g c x D:=by
- obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
- obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22⟩:=cur
- have t23:0≤h-8 ∧ 0≤8-h:=by omega
- have hg:¬0<g:=by omega
- suffices answer:0≤4*k+27*r-31*e-18*g+37*i-41*v+12*D+9*c+4*x by
-  simp only[EdgeRate70.value,edgeRate2,if_neg hg]
-  linarith only[answer]
- by_contra! hn
- have bad:0≤-1-(4*k+27*r-31*e-18*g+37*i-41*v+12*D+9*c+4*x):=by clear * - hn;omega
- rcases lt_or_ge ((r-e)/2) (0) with hh0|hh0
- ·linarith only[hh0,t12,t4,t5]
- ·rcases t21 with t21|t21|t21
-  ·rcases t15 with t15|t15
-   ·linarith only[bad,t10,t11,t13,t15,t2,t21,t23,t4,t6,t7,t9]
-   ·linarith only[bad,t0,t10,t11,t13,t15,t2,t21,t23,t4,t7,t9]
-  ·rcases t20 with t20|t20|t20|t20
-   ·rcases t16 with t16|t16
-    ·linarith only[bad,hh0,t0,t10,t12,t13,t14,t16,t20,t21,t23,t4,t9]
-    ·linarith only[bad,t0,t10,t13,t16,t2,t20,t21,t23,t4,t9]
-   ·linarith only[t20,t21,t23]
-   ·rcases lt_or_ge k (25) with hh3|hh3
-    ·rcases t16 with t16|t16
-     ·rcases t19 with t19|t19|t19|t19
-      ·linarith only[bad,t0,t10,t11,t13,t14,t16,t19,t20,t4,t9]
-      ·linarith only[bad,hh0,t0,t10,t11,t12,t13,t14,t16,t19,t20,t9]
-      ·linarith only[bad,t0,t10,t11,t13,t14,t16,t19,t20,t4,t9]
-      ·linarith only[bad,hh0,t0,t10,t11,t12,t13,t16,t19,t20,t9]
-     ·linarith only[hh3,t16,t20,t23]
-    ·rcases t16 with t16|t16
-     ·linarith only[bad,hh0,hh3,t0,t10,t11,t12,t13,t16,t23,t4,t9]
-     ·rcases lt_or_ge ((r-e)/2) (1) with hh5|hh5
-      ·linarith only[hh5,t12,t16,t4]
-      ·linarith only[bad,hh5,t0,t10,t11,t12,t13,t16,t2,t20,t9]
-   ·linarith only[bad,hh0,t0,t11,t12,t13,t14,t2,t20,t21,t23,t4,t9]
-  ·rcases t22 with t22|t22|t22
-   ·rcases lt_or_ge k (1) with hh3|hh3
-    ·linarith only[bad,hh0,hh3,t0,t10,t12,t13,t21,t22,t5,t7,t9]
-    ·rcases t16 with t16|t16
-     ·linarith only[bad,hh0,hh3,t0,t10,t12,t13,t16,t22,t4,t9]
-     ·rcases lt_or_ge ((r-e)/2) (1) with hh5|hh5
-      ·linarith only[hh5,t12,t16,t4]
-      ·linarith only[bad,hh5,t0,t10,t12,t13,t16,t2,t21,t22,t9]
-   ·linarith only[t21,t22,t23]
-   ·linarith only[t21,t22,t23]
-private theorem site2case1 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase170 i v k r e w g a c x D h)
- (height:h=8) : 0≤edgeRate2.value i v k r e g c x D:=by
- obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
- obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28⟩:=cur
- have t29:0≤h-8 ∧ 0≤8-h:=by omega
- have hg:0<g:=by omega
- suffices answer:0≤4*k+27*r-31*e-18*g+37*i-41*v+12*D+9*c+4*x by
-  simp only[EdgeRate70.value,edgeRate2,if_pos hg]
-  linarith only[answer]
- by_contra! hn
- have bad:0≤-1-(4*k+27*r-31*e-18*g+37*i-41*v+12*D+9*c+4*x):=by clear * - hn;omega
- linarith only[bad,t0,t10,t11,t13,t2,t24,t29,t4,t6,t9]
-private theorem site2case2 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase270 i v k r e w g a c x D h)
- (height:h=8) : 0≤edgeRate2.value i v k r e g c x D:=by
- obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
- obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28,t29,t30⟩:=cur
- have t31:0≤h-8 ∧ 0≤8-h:=by omega
- have hg:0<g:=by omega
- suffices answer:0≤4*k+27*r-31*e-18*g+37*i-41*v+12*D+9*c+4*x by
-  simp only[EdgeRate70.value,edgeRate2,if_pos hg]
-  linarith only[answer]
- by_contra! hn
- have bad:0≤-1-(4*k+27*r-31*e-18*g+37*i-41*v+12*D+9*c+4*x):=by clear * - hn;omega
- rcases lt_or_ge ((r-e)/2) (0) with hh0|hh0
- ·linarith only[hh0,t12,t4,t5]
- ·rcases lt_or_ge r (16) with hh1|hh1
-  ·rcases t30 with t30|t30|t30|t30
-   ·rcases t17 with t17|t17|t17
-    ·rcases t26 with t26|t26
-     ·rcases lt_or_ge k (1) with hh5|hh5
-      ·linarith only[bad,hh0,hh5,t10,t12,t16,t17,t24,t25,t26,t7]
-      ·rcases t27 with t27|t27
-       ·linarith only[bad,hh0,hh5,t0,t10,t12,t16,t17,t26,t27,t4]
-       ·rcases lt_or_ge ((r-e)/2) (1) with hh7|hh7
-        ·linarith only[hh7,t12,t27,t4]
-        ·linarith only[bad,hh7,t0,t10,t12,t16,t17,t2,t24,t26,t4,t7]
-     ·linarith only[bad,t0,t10,t16,t17,t2,t24,t25,t26,t31,t4,t7]
-    ·linarith only[t17,t30,t31]
-    ·linarith only[bad,hh0,t0,t10,t12,t14,t17,t24,t25,t30,t31,t4,t7]
-   ·rcases t27 with t27|t27
-    ·rcases t15 with t15|t15
-     ·rcases t26 with t26|t26
-      ·rcases t17 with t17|t17|t17
-       ·rcases lt_or_ge w (1) with hh7|hh7
-        ·linarith only[bad,hh0,hh7,t0,t10,t12,t16,t17,t24,t26,t27]
-        ·linarith only[bad,hh0,hh7,t1,t10,t12,t16,t17,t24,t26,t4,t7]
-       ·linarith only[t15,t17,t31]
-       ·linarith only[bad,t0,t10,t15,t17,t24,t25,t27,t31,t4,t5,t7]
-      ·linarith only[bad,t0,t10,t15,t16,t24,t25,t26,t27,t31,t4,t7]
-     ·rcases lt_or_ge k (1) with hh5|hh5
-      ·linarith only[bad,hh0,hh5,t0,t10,t12,t15,t16,t24,t30,t5,t7]
-      ·linarith only[bad,hh0,hh5,t0,t10,t12,t15,t16,t27,t30,t4]
-    ·rcases lt_or_ge ((r-e)/2) (1) with hh4|hh4
-     ·linarith only[hh4,t12,t27,t4]
-     ·rcases t15 with t15|t15
-      ·rcases t17 with t17|t17|t17
-       ·rcases t26 with t26|t26
-        ·linarith only[bad,hh4,t0,t10,t12,t16,t17,t2,t24,t26,t4,t7]
-        ·linarith only[bad,t0,t10,t16,t17,t2,t24,t25,t26,t31,t4,t7]
-       ·linarith only[t15,t17,t31]
-       ·linarith only[bad,hh4,t0,t10,t12,t15,t17,t2,t24,t25,t31,t4,t7]
-      ·linarith only[bad,hh4,t0,t10,t12,t15,t16,t2,t24,t30,t4,t7]
-   ·linarith only[bad,hh1,t10,t13,t2,t24,t25,t30,t31,t4,t7,t8,t9]
-   ·linarith only[bad,hh1,t10,t13,t2,t24,t25,t30,t31,t4,t7,t9]
-  ·linarith only[bad,hh1,t0,t10,t14,t16,t24,t25,t31,t4,t7,t9]
-private theorem site2case3 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase370 i v k r e w g a c x D h)
- (height:h=8) : 0≤edgeRate2.value i v k r e g c x D:=by
- obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
- obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27⟩:=cur
- have t28:0≤h-8 ∧ 0≤8-h:=by omega
- have hg:0<g:=by omega
- suffices answer:0≤4*k+27*r-31*e-18*g+37*i-41*v+12*D+9*c+4*x by
-  simp only[EdgeRate70.value,edgeRate2,if_pos hg]
-  linarith only[answer]
- by_contra! hn
- have bad:0≤-1-(4*k+27*r-31*e-18*g+37*i-41*v+12*D+9*c+4*x):=by clear * - hn;omega
- rcases t18 with t18|t18|t18|t18
- ·linarith only[bad,t0,t10,t11,t16,t18,t24,t25,t26,t28,t4,t7,t8]
- ·linarith only[bad,t0,t10,t13,t18,t24,t25,t26,t28,t4,t7,t8,t9]
- ·rcases lt_or_ge r (22) with hh1|hh1
-  ·linarith only[hh1,t1,t13,t18,t2,t24,t28,t7,t8]
-  ·rcases lt_or_ge ((r-e)/2) (11) with hh2|hh2
-   ·linarith only[hh1,hh2,t12,t4]
-   ·rcases t23 with t23|t23|t23|t23
-    ·linarith only[bad,t0,t10,t11,t16,t18,t2,t23,t24,t28,t4,t7,t8]
-    ·linarith only[bad,hh2,t0,t10,t12,t14,t23,t24,t25,t4,t7,t8,t9]
-    ·linarith only[bad,t0,t10,t11,t13,t2,t23,t24,t28,t4,t7,t8,t9]
-    ·rcases t27 with t27|t27
-     ·rcases t15 with t15|t15
-      ·linarith only[bad,t0,t10,t11,t15,t16,t18,t24,t27,t28,t4,t7,t8]
-      ·linarith only[bad,hh2,t0,t10,t11,t12,t15,t16,t23,t27,t28,t4,t7]
-     ·rcases lt_or_ge ((r-e)/2) (12) with hh6|hh6
-      ·linarith only[bad,hh6,t0,t10,t11,t12,t13,t18,t24,t27,t28,t4,t7,t9]
-      ·linarith only[bad,hh6,t0,t10,t11,t12,t16,t18,t2,t24,t27,t28,t4,t7]
- ·linarith only[bad,t0,t10,t11,t16,t18,t24,t25,t26,t28,t4,t8,t9]
-theorem edgeRate2_good70 (height:h=8) : edgeRate2.Good h:=by
- refine ⟨by decide,by decide,by decide,by decide,?_⟩
- intro i v k r e w g a c x D facts
- rcases facts with ⟨base,cur|cur|cur|cur⟩
- ·exact site2case0 base cur height
- ·exact site2case1 base cur height
- ·exact site2case2 base cur height
- ·exact site2case3 base cur height
-end ProximityPrize.SubmissionBinaryLower.T60
-
-set_option linter.all false
-set_option maxRecDepth 8200
-set_option maxHeartbeats 1800000
-namespace ProximityPrize.SubmissionBinaryLower.T60
-variable {i v k r e w g a c x D h:ℤ}
-def auxRaterow2_42 : EdgeRate70 :=⟨518,3482,-4000,-2329,4000,-4000,1553,0,1165,259⟩
-private theorem siterow2_42case0 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase070 i v k r e w g a c x D h)
- (height:h=8) : 0≤auxRaterow2_42.value i v k r e g c x D:=by
- obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
- obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22⟩:=cur
- have t23:0≤h-8 ∧ 0≤8-h:=by omega
- have hg:¬0<g:=by omega
- suffices answer:0≤518*k+3482*r-4000*e-2329*g+4000*i-4000*v+1553*D+1165*c+259*x by
-  simp only[EdgeRate70.value,auxRaterow2_42,if_neg hg]
-  linarith only[answer]
- by_contra! hn
- have bad:0≤-1-(518*k+3482*r-4000*e-2329*g+4000*i-4000*v+1553*D+1165*c+259*x):=by clear * - hn;omega
- rcases lt_or_ge ((r-e)/2) (0) with hh0|hh0
- ·linarith only[hh0,t12,t4,t5]
- ·rcases t21 with t21|t21|t21
-  ·rcases t15 with t15|t15
-   ·linarith only[bad,t10,t11,t13,t15,t2,t21,t23,t4,t6,t7,t9]
-   ·linarith only[bad,t0,t10,t11,t13,t15,t2,t21,t23,t4,t7,t9]
-  ·rcases lt_or_ge k (24) with hh2|hh2
-   ·rcases t20 with t20|t20|t20|t20
-    ·rcases t16 with t16|t16
-     ·linarith only[bad,hh0,t0,t10,t12,t13,t14,t16,t20,t21,t23,t4,t9]
-     ·linarith only[bad,t0,t10,t13,t16,t2,t20,t21,t23,t4,t9]
-    ·linarith only[t20,t21,t23]
-    ·linarith only[bad,hh0,hh2,t10,t11,t12,t13,t14,t2,t20,t23,t4,t9]
-    ·rcases t16 with t16|t16
-     ·rcases t19 with t19|t19|t19|t19
-      ·linarith only[bad,t0,t11,t13,t14,t16,t19,t20,t21,t23,t4,t9]
-      ·linarith only[bad,hh0,t0,t11,t12,t13,t14,t16,t19,t20,t21,t23,t9]
-      ·linarith only[bad,t11,t13,t14,t16,t19,t20,t21,t23,t4,t9]
-      ·linarith only[bad,hh0,t0,t11,t12,t13,t16,t19,t20,t21,t23,t9]
-     ·linarith only[bad,t0,t11,t13,t16,t2,t20,t21,t23,t4,t9]
-   ·rcases t20 with t20|t20|t20|t20
-    ·linarith only[bad,hh0,hh2,t0,t10,t12,t13,t2,t20,t4,t9]
-    ·linarith only[t20,t21,t23]
-    ·rcases t19 with t19|t19|t19|t19
-     ·rcases t16 with t16|t16
-      ·linarith only[bad,hh2,t0,t10,t11,t13,t14,t16,t19,t20,t4,t9]
-      ·linarith only[bad,t0,t10,t11,t13,t16,t19,t2,t20,t23,t4,t9]
-     ·rcases t16 with t16|t16
-      ·linarith only[bad,hh0,hh2,t0,t10,t11,t12,t13,t14,t16,t19,t20,t9]
-      ·linarith only[t16,t19]
-     ·rcases t16 with t16|t16
-      ·linarith only[bad,hh2,t0,t10,t11,t13,t14,t16,t19,t20,t4,t9]
-      ·linarith only[t16,t19]
-     ·rcases t16 with t16|t16
-      ·linarith only[bad,hh0,t0,t10,t11,t12,t13,t16,t19,t20,t23,t9]
-      ·linarith only[bad,t0,t10,t11,t13,t16,t19,t2,t20,t23,t4,t9]
-    ·linarith only[bad,hh0,hh2,t0,t11,t12,t13,t2,t20,t23,t4,t9]
-  ·rcases t22 with t22|t22|t22
-   ·rcases lt_or_ge k (1) with hh3|hh3
-    ·linarith only[bad,hh0,hh3,t0,t10,t12,t13,t21,t22,t5,t7,t9]
-    ·rcases t16 with t16|t16
-     ·linarith only[bad,hh0,hh3,t0,t10,t12,t13,t16,t22,t4,t9]
-     ·linarith only[bad,t0,t10,t13,t16,t2,t21,t22,t4,t7,t9]
-   ·linarith only[t21,t22,t23]
-   ·linarith only[t21,t22,t23]
-private theorem siterow2_42case1 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase170 i v k r e w g a c x D h)
- (height:h=8) : 0≤auxRaterow2_42.value i v k r e g c x D:=by
- obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
- obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28⟩:=cur
- have t29:0≤h-8 ∧ 0≤8-h:=by omega
- have hg:0<g:=by omega
- suffices answer:0≤518*k+3482*r-4000*e-2329*g+4000*i-4000*v+1553*D+1165*c+259*x by
-  simp only[EdgeRate70.value,auxRaterow2_42,if_pos hg]
-  linarith only[answer]
- by_contra! hn
- have bad:0≤-1-(518*k+3482*r-4000*e-2329*g+4000*i-4000*v+1553*D+1165*c+259*x):=by clear * - hn;omega
- linarith only[bad,t0,t10,t11,t13,t2,t24,t29,t4,t6,t9]
-private theorem siterow2_42case2 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase270 i v k r e w g a c x D h)
- (height:h=8) : 0≤auxRaterow2_42.value i v k r e g c x D:=by
- obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
- obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27,t28,t29,t30⟩:=cur
- have t31:0≤h-8 ∧ 0≤8-h:=by omega
- have hg:0<g:=by omega
- suffices answer:0≤518*k+3482*r-4000*e-2329*g+4000*i-4000*v+1553*D+1165*c+259*x by
-  simp only[EdgeRate70.value,auxRaterow2_42,if_pos hg]
-  linarith only[answer]
- by_contra! hn
- have bad:0≤-1-(518*k+3482*r-4000*e-2329*g+4000*i-4000*v+1553*D+1165*c+259*x):=by clear * - hn;omega
- rcases lt_or_ge ((r-e)/2) (0) with hh0|hh0
- ·linarith only[hh0,t12,t4,t5]
- ·rcases t30 with t30|t30|t30|t30
-  ·rcases t17 with t17|t17|t17
-   ·rcases t26 with t26|t26
-    ·rcases lt_or_ge w (1) with hh5|hh5
-     ·rcases t27 with t27|t27
-      ·linarith only[bad,hh0,hh5,t0,t10,t12,t16,t17,t24,t26,t27,t31]
-      ·linarith only[bad,t0,t10,t16,t17,t2,t24,t26,t27,t31,t4,t7]
-     ·linarith only[bad,hh0,hh5,t1,t10,t12,t16,t17,t24,t26,t31,t4,t7]
-    ·linarith only[bad,t0,t10,t16,t17,t2,t24,t25,t26,t31,t4,t7]
-   ·linarith only[t17,t30,t31]
-   ·linarith only[bad,hh0,t0,t10,t12,t17,t2,t24,t25,t30,t31,t4,t7]
-  ·rcases lt_or_ge w (1) with hh3|hh3
-   ·rcases t27 with t27|t27
-    ·rcases t26 with t26|t26
-     ·rcases t17 with t17|t17|t17
-      ·linarith only[bad,hh0,hh3,t0,t10,t12,t16,t17,t24,t26,t27,t31]
-      ·linarith only[bad,hh0,hh3,t0,t10,t12,t16,t17,t24,t27,t30,t31]
-      ·linarith only[bad,hh0,t0,t10,t12,t17,t24,t25,t27,t30,t31,t4,t7]
-     ·linarith only[bad,hh3,t10,t16,t24,t25,t26,t27,t30,t31,t4]
-    ·rcases t15 with t15|t15
-     ·rcases t17 with t17|t17|t17
-      ·rcases t26 with t26|t26
-       ·linarith only[bad,t0,t10,t16,t17,t2,t24,t26,t27,t31,t4,t7]
-       ·linarith only[bad,hh3,t0,t10,t16,t17,t2,t24,t25,t26,t31,t4]
-      ·linarith only[t15,t17,t31]
-      ·linarith only[bad,t0,t10,t15,t17,t2,t24,t25,t27,t31,t4,t7]
-     ·linarith only[bad,t0,t10,t15,t16,t2,t24,t27,t30,t31,t4,t7]
-   ·rcases t15 with t15|t15
-    ·rcases t17 with t17|t17|t17
-     ·rcases t26 with t26|t26
-      ·linarith only[bad,hh0,hh3,t1,t10,t12,t16,t17,t24,t26,t31,t4,t7]
-      ·linarith only[bad,t0,t10,t16,t17,t2,t24,t25,t26,t31,t4,t7]
-     ·linarith only[t15,t17,t31]
-     ·linarith only[bad,hh3,t10,t15,t17,t2,t24,t25,t31,t4,t5,t7]
-    ·linarith only[bad,hh0,hh3,t1,t10,t12,t15,t16,t24,t30,t31,t4,t7]
-  ·linarith only[bad,t0,t10,t13,t2,t24,t25,t30,t31,t4,t7,t8,t9]
-  ·linarith only[bad,t0,t10,t13,t2,t24,t25,t30,t31,t4,t7,t9]
-private theorem siterow2_42case3 (base:EdgeCore70 i v k r e w g a c x D h) (cur:EdgeCase370 i v k r e w g a c x D h)
- (height:h=8) : 0≤auxRaterow2_42.value i v k r e g c x D:=by
- obtain ⟨t0,t1,t2,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12⟩:=base
- obtain ⟨t13,t14,t15,t16,t17,t18,t19,t20,t21,t22,t23,t24,t25,t26,t27⟩:=cur
- have t28:0≤h-8 ∧ 0≤8-h:=by omega
- have hg:0<g:=by omega
- suffices answer:0≤518*k+3482*r-4000*e-2329*g+4000*i-4000*v+1553*D+1165*c+259*x by
-  simp only[EdgeRate70.value,auxRaterow2_42,if_pos hg]
-  linarith only[answer]
- by_contra! hn
- have bad:0≤-1-(518*k+3482*r-4000*e-2329*g+4000*i-4000*v+1553*D+1165*c+259*x):=by clear * - hn;omega
- rcases t18 with t18|t18|t18|t18
- ·linarith only[bad,t0,t10,t11,t16,t18,t24,t25,t26,t28,t4,t7,t8]
- ·linarith only[bad,t0,t10,t13,t18,t24,t25,t26,t28,t4,t7,t8,t9]
- ·rcases lt_or_ge r (22) with hh1|hh1
-  ·linarith only[hh1,t1,t13,t18,t2,t24,t28,t7,t8]
-  ·rcases lt_or_ge ((r-e)/2) (11) with hh2|hh2
-   ·linarith only[hh1,hh2,t12,t4]
-   ·rcases t23 with t23|t23|t23|t23
-    ·linarith only[bad,t0,t10,t11,t16,t18,t2,t23,t24,t28,t4,t7,t8]
-    ·linarith only[bad,hh2,t0,t10,t12,t13,t18,t23,t24,t25,t4,t7,t8,t9]
-    ·linarith only[bad,t0,t10,t11,t13,t2,t23,t24,t28,t4,t7,t8,t9]
-    ·rcases t27 with t27|t27
-     ·rcases t15 with t15|t15
-      ·linarith only[bad,t0,t10,t11,t15,t16,t18,t24,t27,t28,t4,t7,t8]
-      ·linarith only[bad,hh2,t0,t10,t11,t12,t15,t16,t23,t27,t28,t4,t7]
-     ·rcases lt_or_ge r (24) with hh6|hh6
-      ·linarith only[bad,hh6,t0,t10,t11,t13,t18,t24,t27,t28,t4,t7,t9]
-      ·linarith only[bad,hh6,t0,t10,t11,t16,t18,t2,t24,t27,t28,t4,t7]
- ·linarith only[bad,t0,t10,t11,t16,t18,t24,t25,t26,t28,t4,t8,t9]
-theorem auxRaterow2_42_good70 (height:h=8) : auxRaterow2_42.Good h:=by
- refine ⟨by decide,by decide,by decide,by decide,?_⟩
- intro i v k r e w g a c x D facts
- rcases facts with ⟨base,cur|cur|cur|cur⟩
- ·exact siterow2_42case0 base cur height
- ·exact siterow2_42case1 base cur height
- ·exact siterow2_42case2 base cur height
- ·exact siterow2_42case3 base cur height
-end ProximityPrize.SubmissionBinaryLower.T60
+set_option Elab.async false
+namespace ProximityPrize.SubmissionBinaryLower.B6410TiltedT3
+open B6401Params
+open B6401ContactKerD B6407IntSmallCerts
+open B6410WeightedQuadratic (A mult mult_le)
+open scoped BigOperators
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 2000
+set_option synthInstance.maxSize 1024
+open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+open B6401Params
+open B6401ContactKerD B6401QuotInterp B6401ResLineOrd
+open B6402DimensionBudget B6402Moments B6402LocalMoments B6402SeedCoordinates B6402MixedDegree
+open B6402FilteredJets (localWeight)
+open B6407WeightedQuadratic (Model)
+open B6410WeightedQuadratic (A mult mult_le)
+open B6407HybridP64 (BadOn6407)
+open BCHKSSubstitutionVanish
+open scoped BigOperators
+set_option maxHeartbeats 1700000
+local notation "K" => BinaryIRSProfile.Field
+local notation "I" => BinaryIRSProfile.Index
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 24000
+def slice49_0can:Plan:=⟨(1203/100),(1569/128),2,10,10,6,9,12,0,97509595,12853236,910524788,18432,64991232,(229279481249/30552142083260416),⟨144,16,16,0,67,0,67,0⟩⟩
+private theorem slice49_0can_ok68 : Valid slice49_0can ∧ Priced slice49_0can :=
+  tested68_sound slice49_0can (by decide +kernel) (fastPoints68 slice49_0can ⟨0,0,0,67,67⟩ ⟨16,0,0,67,67⟩ (by decide +kernel))
+theorem slice49_0can_cover:Covers 10 6 9 12 0 (1203/100) (1569/128):=
+  cover_leaf slice49_0can slice49_0can_ok68.1 slice49_0can_ok68.2
+def slice49_1can:Plan:=⟨(1569/128),(1599/128),2,10,10,6,9,12,0,97018075,13098996,910524788,18432,64991232,(228802788769/30552142083260416),⟨144,16,16,0,67,0,67,0⟩⟩
+private theorem slice49_1can_ok68 : Valid slice49_1can ∧ Priced slice49_1can :=
+  tested68_sound slice49_1can (by decide +kernel) (fastPoints68 slice49_1can ⟨0,0,0,67,67⟩ ⟨16,0,0,67,67⟩ (by decide +kernel))
+theorem slice49_1can_cover:Covers 10 6 9 12 0 (1569/128) (1599/128):=
+  cover_leaf slice49_1can slice49_1can_ok68.1 slice49_1can_ok68.2
+def slice49_2can:Plan:=⟨(1599/128),(407/32),2,10,10,6,9,12,0,96542939,13336564,907133631,82944,292322304,(685025958115/91315061208907776),⟨0,0,0,0,225,48,225,4⟩⟩
+private theorem slice49_2can_ok68 : Valid slice49_2can ∧ Priced slice49_2can :=
+  tested68_sound slice49_2can (by decide +kernel) (fastPoints68 slice49_2can ⟨0,0,48,225,225⟩ ⟨0,0,48,225,225⟩ (by decide +kernel))
+theorem slice49_2can_cover:Covers 10 6 9 12 0 (1599/128) (407/32):=
+  cover_leaf slice49_2can slice49_2can_ok68.1 slice49_2can_ok68.2
+def slice49_3can:Plan:=⟨(407/32),(1657/128),2,10,10,6,9,12,0,96067803,13574132,903767641,82944,292322304,(129943971211/17328805630705664),⟨0,0,0,0,225,48,225,4⟩⟩
+private theorem slice49_3can_ok68 : Valid slice49_3can ∧ Priced slice49_3can :=
+  tested68_sound slice49_3can (by decide +kernel) (fastPoints68 slice49_3can ⟨0,0,48,225,225⟩ ⟨0,0,48,225,225⟩ (by decide +kernel))
+theorem slice49_3can_cover:Covers 10 6 9 12 0 (407/32) (1657/128):=
+  cover_leaf slice49_3can slice49_3can_ok68.1 slice49_3can_ok68.2
+def slice49_4can:Plan:=⟨(1657/128),(1685/128),2,10,10,6,9,12,0,95609053,13803507,900426538,82944,292322304,(2723605114181/362559612483796992),⟨0,0,0,0,225,48,225,4⟩⟩
+private theorem slice49_4can_ok68 : Valid slice49_4can ∧ Priced slice49_4can :=
+  tested68_sound slice49_4can (by decide +kernel) (fastPoints68 slice49_4can ⟨0,0,48,225,225⟩ ⟨0,0,48,225,225⟩ (by decide +kernel))
+theorem slice49_4can_cover:Covers 10 6 9 12 0 (1657/128) (1685/128):=
+  cover_leaf slice49_4can slice49_4can_ok68.1 slice49_4can_ok68.2
+def slice49_5can:Plan:=⟨(1685/128),(107/8),2,10,10,6,9,12,0,95166685,14024691,897110047,82944,292322304,(4069365148853/541836325234409472),⟨0,0,0,0,225,48,225,4⟩⟩
+private theorem slice49_5can_ok68 : Valid slice49_5can ∧ Priced slice49_5can :=
+  tested68_sound slice49_5can (by decide +kernel) (fastPoints68 slice49_5can ⟨0,0,48,225,225⟩ ⟨0,0,48,225,225⟩ (by decide +kernel))
+theorem slice49_5can_cover:Covers 10 6 9 12 0 (1685/128) (107/8):=
+  cover_leaf slice49_5can slice49_5can_ok68.1 slice49_5can_ok68.2
+def slice49_6can:Plan:=⟨(107/8),(869/64),2,10,10,6,9,12,0,94740701,14237683,893817897,82944,292322304,(4062253345973/539847933214851072),⟨0,0,0,0,225,48,225,4⟩⟩
+private theorem slice49_6can_ok68 : Valid slice49_6can ∧ Priced slice49_6can :=
+  tested68_sound slice49_6can (by decide +kernel) (fastPoints68 slice49_6can ⟨0,0,48,225,225⟩ ⟨0,0,48,225,225⟩ (by decide +kernel))
+theorem slice49_6can_cover:Covers 10 6 9 12 0 (107/8) (869/64):=
+  cover_leaf slice49_6can slice49_6can_ok68.1 slice49_6can_ok68.2
+def slice49_7can:Plan:=⟨(869/64),(1767/128),1,10,10,6,9,12,0,82582222,14475251,972316943,20736,55289088,(595391209475/146814942358536192),⟨5670,630,630,0,0,1236,0,103⟩⟩
+private theorem slice49_7can_ok68 : Valid slice49_7can ∧ Priced slice49_7can :=
+  tested68_sound slice49_7can (by decide +kernel) (fastPoints68 slice49_7can ⟨0,0,1236,0,0⟩ ⟨630,0,1236,0,0⟩ (by decide +kernel))
+theorem slice49_7can_cover:Covers 10 6 9 12 0 (869/64) (1767/128):=
+  cover_leaf slice49_7can slice49_7can_ok68.1 slice49_7can_ok68.2
+def slice49_8can:Plan:=⟨(1767/128),(1979/100),0,6,10,6,9,12,0,70898879,20751300,880887428,10368,19049472,(271116248539/118230709209923584),⟨0,0,0,0,0,1356,0,113⟩⟩
+private theorem slice49_8can_ok68 : Valid slice49_8can ∧ Priced slice49_8can :=
+  tested68_sound slice49_8can (by decide +kernel) (fastPoints68 slice49_8can ⟨0,0,1356,0,0⟩ ⟨0,0,1356,0,0⟩ (by decide +kernel))
+theorem slice49_8can_cover:Covers 10 6 9 12 0 (1767/128) (1979/100):=
+  cover_leaf slice49_8can slice49_8can_ok68.1 slice49_8can_ok68.2
+theorem coverX49_cover:Covers 10 6 9 12 0 (1203/100) (1979/100):= (join (join (join slice49_0can_cover slice49_1can_cover) (join slice49_2can_cover slice49_3can_cover)) (join (join slice49_4can_cover slice49_5can_cover) (join slice49_6can_cover (join slice49_7can_cover slice49_8can_cover))))

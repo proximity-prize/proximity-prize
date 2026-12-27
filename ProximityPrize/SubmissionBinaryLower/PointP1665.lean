@@ -1,9 +1,9 @@
 import ProximityPrize.SubmissionBinaryLower.AffineZero68
-set_option Elab.async false
-
-section
 set_option linter.all false
-
+set_option Elab.async false
+section ProofsPointF1665
+set_option linter.all false
+set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 set_option autoImplicit false
 set_option maxHeartbeats 24000000
@@ -31,7 +31,7 @@ theorem pointF1665:Rules53 .f 16 ⟨600496274,300248277,-281846351,100000200,132
     ·rcases h.uCases with d2x0|⟨d2x0,d2x1,d2x2,d2x3,d2x4⟩
      ·rcases h.zeros60 with ⟨d3x0,d3x1⟩|⟨d3x0,d3x1⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩|⟨d3x0,d3x1,d3x2,d3x3⟩
       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hL,h.q.hi,h.q.hv.1,h.bi,h.so,h.cz,ez,y0,d0x0,d1x0,d2x0,d3x0]
-      ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (0) with d4x0|d4x0
+      ·rcases splitGap53 (remAeps73 a) (by decide) (0) with d4x0|d4x0
        ·rcases h.vCases with d5x0|⟨d5x0,d5x1,d5x2,d5x3,d5x4,d5x5⟩
         ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hL,h.q.hi,h.bi,h.so,h.cz,h.pay.pole.1,ay,y0,d0x0,d1x0,d2x0,d3x1,d4x0,d5x0]
         ·obtain ⟨ve,vr,vw,_⟩:=hz.hv d5x0
@@ -65,7 +65,7 @@ theorem pointF1665:Rules53 .f 16 ⟨600496274,300248277,-281846351,100000200,132
   subst H
   obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have rv:2*v≤r:=by have :=h.q.hv;have :=h.q.hr;by_cases t:v=1<;>[have :=hv t;skip]<;>omega
+  have rv:2*v≤r:=h.twoV73 hv
   obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
   rcases h.step hg with g0x0|g0x0
   ·specialize eqn g0x0
@@ -157,10 +157,11 @@ theorem pointF1665:Rules53 .f 16 ⟨600496274,300248277,-281846351,100000200,132
    simp only[Mode53.spec,gSpec45,pSpec45] at y
    linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hL,h.q.he.2,h.q.hi,h.bi,h.cz,un,ut,av,lm,la,high.eq,high.w2,g0x0,g0x1,y]
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
-end
+end ProofsPointF1665
 
+section ProofsPointP1665
 set_option linter.all false
-
+set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
 set_option autoImplicit false
 set_option maxHeartbeats 24000000
@@ -206,7 +207,7 @@ theorem pointP1665:Rules53 .p 16 ⟨560588055,280249196,-263977135,100000200,118
   subst H
   obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have rv:2*v≤r:=by have :=h.q.hv;have :=h.q.hr;by_cases t:v=1<;>[have :=hv t;skip]<;>omega
+  have rv:2*v≤r:=h.twoV73 hv
   obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
   rcases h.step hg with g0x0|g0x0
   ·specialize eqn g0x0
@@ -277,7 +278,7 @@ theorem pointP1665:Rules53 .p 16 ⟨560588055,280249196,-263977135,100000200,118
       ·rcases step53 k (17) with d2x0|d2x0
        ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.he.2,lm,high.eq,g0x0,wax0,d0x0,d1x1,d2x0]
        ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hL,h.q.hX,h.q.he.2,h.q.hi,h.q.ha,h.bi,h.cz,h.pay.pole.1,ut,yn,high.eq,g0x0,wax1,eq7,d0x0,d2x0]
-      ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (0) with d2x0|d2x0
+      ·rcases splitGap53 (remAeps73 a) (by decide) (0) with d2x0|d2x0
        ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hv.1,ay,ie,lm,high.eq,d1x1,d2x0]
        ·rcases step53 p (231) with d3x0|d3x0
         ·rcases step53 w (22) with d4x0|d4x0
@@ -286,7 +287,7 @@ theorem pointP1665:Rules53 .p 16 ⟨560588055,280249196,-263977135,100000200,118
         ·rcases step53 w (22) with d4x0|d4x0
          ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.he.1,ya,hg,high.eq,d1x1,d2x0,d4x0]
          ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.bi,h.cz,h.pay.pole.1,ut,ay,lm,high.eq,g0x0,wax0,wax1,d0x0,d4x0]
-      ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (0) with d2x0|d2x0
+      ·rcases splitGap53 (remAeps73 a) (by decide) (0) with d2x0|d2x0
        ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hv.1,ay,ie,lm,high.eq,d1x1,d2x0]
        ·rcases step53 p (231) with d3x0|d3x0
         ·rcases step53 w (22) with d4x0|d4x0
@@ -320,3 +321,4 @@ theorem pointP1665:Rules53 .p 16 ⟨560588055,280249196,-263977135,100000200,118
    simp only[Mode53.spec,gSpec45,pSpec45] at y
    linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hL,h.q.hX,h.q.he.2,h.q.hi,h.bi,h.so,h.cz,un,ut,yn,cm,lm,la,high.eq,high.w2,g0x1,y]
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
+end ProofsPointP1665

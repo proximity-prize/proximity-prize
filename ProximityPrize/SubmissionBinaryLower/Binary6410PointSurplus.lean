@@ -1,9 +1,8 @@
 import ProximityPrize.SubmissionBinaryLower.ProfileSecant
 import ProximityPrize.SubmissionBinaryLower.Binary6407PointSurplus
 import ProximityPrize.SubmissionBinaryLower.WeightedQuadraticK6410
-
 set_option linter.all false
-
+set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6410PointSurplus
 open Polynomial B6401ContactKerD B6401QuotInterp B6401ResultantOrd B6401ResLineOrd
 open B6401Params
@@ -21,7 +20,7 @@ local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 4000
-private def pointEnabled (d m s:ℕ):=enabled d m s || decide (d=1∧m=10∧s=1) || decide (d=1∧m=10∧s=8) || decide (d=2∧m=9∧s=7) || decide (d=2∧m=50∧s=9) || decide (d=2∧m=59∧s=14) || decide (d=2∧m=80∧s=16) || decide (d=2∧m=91∧s=32) || decide (d=2∧m=100∧s=15) || decide (d=2∧m=100∧s=36) || decide (d=2∧m=310∧s=56) || decide (d=1∧m=8∧s=6) || decide (d=1∧m=21∧s=11) || decide (d=1∧m=50∧s=14) || decide (d=2∧m=8∧s=5) || decide (d=2∧m=9∧s=2) || decide (d=2∧m=9∧s=6) || decide (d=2∧m=12∧s=10) || decide (d=2∧m=13∧s=12) || decide (d=2∧m=19∧s=17) || decide (d=2∧m=28∧s=4) || decide (d=2∧m=50∧s=7) || decide (d=2∧m=91∧s=30) || decide (d=2∧m=150∧s=56) || decide (d=2∧m=330∧s=55) || decide (d=1∧m=40∧s=12) || decide (d=2∧m=14∧s=2) || decide (d=2∧m=90∧s=18) || decide (d=2∧m=100∧s=12) || decide (d=1∧m=9∧s=9) || decide (d=2∧(m=170∧s=12∨m=264∧s=56∨m=70∧s=52∨m=250∧s=42∨m=120∧s=56∨m=220∧s=110∨m=8∧s=2∨m=10∧s=2∨m=8∧s=3∨m=14∧s=5∨m=14∧s=6∨m=18∧s=16∨m=10∧s=8∨m=10∧s=6∨m=10∧s=3)) || decide (d=2∧(m=12∧s=11∨m=70∧s=51∨m=74∧s=26∨m=80∧s=14∨m=91∧s=34∨m=100∧s=16∨m=125∧s=46∨m=240∧s=95∨m=310∧s=76)) || decide (d=2∧(m=74∧s=27∨m=75∧s=36∨m=85∧s=35∨m=99∧s=17∨m=250∧s=92∨m=310∧s=77)) || decide (d=2∧m=100∧s=13) || decide (d=2∧m=100∧s=14) || decide (d=2∧m=250∧s=44) || decide (d=2∧m=10∧s=9) || decide (d=2∧m=12∧s=3) || decide (d=2∧m=14∧s=12) || decide (d=2∧m=59∧s=17) || decide (d=2∧m=91∧s=45) || decide (d=2∧m=117∧s=49) || decide (d=1∧m=50∧s=15) || decide (d=2∧m=568∧s=99) || decide (d=2∧m=10∧s=5) || decide (d=2∧m=11∧s=10) || decide (d=2∧m=13∧s=7) || decide (d=2∧m=15∧s=7) || decide (d=2∧m=15∧s=14) || decide (d=2∧m=74∧s=28) || decide (d=2∧m=240∧s=48)
+private def pointEnabled (d m s:ℕ):=enabled d m s || decide (d=1∧m=10∧s=1) || decide (d=1∧m=10∧s=8) || decide (d=2∧m=9∧s=7) || decide (d=2∧m=50∧s=9) || decide (d=2∧m=59∧s=14) || decide (d=2∧m=80∧s=16) || decide (d=2∧m=91∧s=32) || decide (d=2∧m=100∧s=15) || decide (d=2∧m=100∧s=36) || decide (d=2∧m=310∧s=56) || decide (d=1∧m=8∧s=6) || decide (d=1∧m=21∧s=11) || decide (d=1∧m=50∧s=14) || decide (d=2∧m=8∧s=5) || decide (d=2∧m=9∧s=2) || decide (d=2∧m=9∧s=6) || decide (d=2∧m=12∧s=10) || decide (d=2∧m=13∧s=12) || decide (d=2∧m=19∧s=17) || decide (d=2∧m=28∧s=4) || decide (d=2∧m=50∧s=7) || decide (d=2∧m=91∧s=30) || decide (d=2∧m=150∧s=56) || decide (d=2∧m=330∧s=55) || decide (d=1∧m=40∧s=12) || decide (d=2∧m=14∧s=2) || decide (d=2∧m=90∧s=18) || decide (d=2∧m=100∧s=12) || decide (d=1∧m=9∧s=9) || decide (d=2∧(m=170∧s=12∨m=264∧s=56∨m=70∧s=52∨m=250∧s=42∨m=120∧s=56∨m=220∧s=110∨m=8∧s=2∨m=10∧s=2∨m=8∧s=3∨m=14∧s=5∨m=14∧s=6∨m=18∧s=16∨m=10∧s=8∨m=10∧s=6∨m=10∧s=3)) || decide (d=2∧(m=12∧s=11∨m=70∧s=51∨m=74∧s=26∨m=80∧s=14∨m=91∧s=34∨m=100∧s=16∨m=125∧s=46∨m=240∧s=95∨m=310∧s=76)) || decide (d=2∧(m=74∧s=27∨m=75∧s=36∨m=85∧s=35∨m=99∧s=17∨m=250∧s=92∨m=310∧s=77)) || decide (d=2∧m=100∧s=13) || decide (d=2∧m=100∧s=14) || decide (d=2∧m=250∧s=44) || decide (d=2∧m=10∧s=9) || decide (d=2∧m=12∧s=3) || decide (d=2∧m=14∧s=12) || decide (d=2∧m=59∧s=17) || decide (d=2∧m=91∧s=45) || decide (d=2∧m=117∧s=49) || decide (d=1∧m=50∧s=15) || decide (d=2∧m=568∧s=99) || decide (d=2∧m=10∧s=5) || decide (d=2∧m=11∧s=10) || decide (d=2∧m=13∧s=7) || decide (d=2∧m=15∧s=7) || decide (d=2∧m=15∧s=14) || decide (d=2∧m=74∧s=28) || decide (d=2∧m=240∧s=48) || decide (d=2∧m=8∧s=6) || decide (d=2∧m=10∧s=3) || decide (d=2∧m=10∧s=8) || decide (d=2∧m=17∧s=8) || decide (d=2∧m=80∧s=31) || decide (d=2∧m=180∧s=18) || decide (d=1∧m=8∧s=1)
 def vquotLbQ (d m s:ℕ) (c:ℚ):ℚ:=
  if pointEnabled d m s then
   let W:=2*A*m-1
@@ -204,15 +203,15 @@ def auxiliaryHeight (d m s cHiNum cHiDen δNum δDen q:ℕ):ℕ:=
 def priceLimit (d:ℕ):ℕ:=
  if d=1 then 1199999999999979000 else 8999990000000000000
 def priceNum67 (q B H : ℕ) : ℕ :=
- ((2*B-1)*H+q*1048576*B)*428565+
+ ((2*B-1)*H+q*1048576*B)*428485+
   1048577*(q*B+H*(1+2097149*(2*B-1)+2*(B-2097151)))
-theorem priceNum67_bound (q B H L : ℕ) (hB : 0 < B) (h : priceNum67 q B H ≤ L*428565) :
+theorem priceNum67_bound (q B H L : ℕ) (hB : 0 < B) (h : priceNum67 q B H ≤ L*428485) :
  B6410ArkLib.arklibBoundPowQ q B H ≤ (L : ℚ) := by
- have hh : (priceNum67 q B H:ℚ) ≤ ((L*428565 : ℕ) : ℚ) := by exact_mod_cast h
+ have hh : (priceNum67 q B H:ℚ) ≤ ((L*428485 : ℕ) : ℚ) := by exact_mod_cast h
  have hpos : 1 ≤ 2*B := by omega
  unfold priceNum67 at hh
  push_cast [Nat.cast_sub hpos] at hh
- change (2*(B:ℚ)-1)*(H:ℚ) + (((1048577:ℕ):ℚ)/((428565:ℕ):ℚ)) *
+ change (2*(B:ℚ)-1)*(H:ℚ) + (((1048577:ℕ):ℚ)/((428485:ℕ):ℚ)) *
      ((q:ℚ)*(B:ℚ)+(H:ℚ)*(1+(2*((1048575:ℕ):ℚ)-1)*(2*(B:ℚ)-1)+
        2*((B-2097151:ℕ):ℚ))) + (q:ℚ)*((1048576:ℕ):ℚ)*(B:ℚ) ≤ (L:ℚ)
  simp only [Nat.cast_ofNat]
@@ -220,7 +219,7 @@ theorem priceNum67_bound (q B H L : ℕ) (hB : 0 < B) (h : priceNum67 q B H ≤ 
 def checkPrice (d m s cHiNum cHiDen δNum δDen q:ℕ):Bool:=
  let H:=d*auxiliaryHeight d m s cHiNum cHiDen δNum δDen q+s*(seedBudget66 d)
  let B:=resultantDegree d m s cHiNum cHiDen
- decide (0 < B ∧ H ≤ priceLimit d ∧ priceNum67 q B H ≤ priceLimit d*428565 ∧ B≤1_500_000_000_000)
+ decide (0 < B ∧ H ≤ priceLimit d ∧ priceNum67 q B H ≤ priceLimit d*428485 ∧ B≤1_500_000_000_000)
 theorem checkPrice_sound67 {d m s cHiNum cHiDen δNum δDen q:ℕ}
  (hc : checkPrice d m s cHiNum cHiDen δNum δDen q=true) :
  let H:=d*auxiliaryHeight d m s cHiNum cHiDen δNum δDen q+s*(seedBudget66 d)
@@ -440,82 +439,3 @@ noncomputable def checkT3Cert (c:T3Cert):Bool:=
    if c.m == 0 then true
    else checkPrice 2 c.m c.s c.cHiNum c.cHiDen c.δNum c.δDen 1
   slopeAOk && slopeBOk && ptOk && epOk && capOk
-def checkT3_2BCorner (c:T3_2BCert) (cNum cDen cgNum cgDen cqNum cqDen:ℕ):Bool:=
- let mDen:ℤ:=if c.m == 0 then 1 else (c.m:ℤ)*(c.m:ℤ)
- let uZ:ℤ:=(cDen:ℤ)*(cgDen:ℤ)*(cqDen:ℤ)
- let cZ:ℤ:=(cNum:ℤ)*(cgDen:ℤ)*(cqDen:ℤ)
- let cgZ:ℤ:=(cgNum:ℤ)*(cDen:ℤ)*(cqDen:ℤ)
- let cqZ:ℤ:=(cqNum:ℤ)*(cDen:ℤ)*(cgDen:ℤ)
- let linNum:ℤ:=
-  -(c.ua:ℤ)*(A:ℤ)*uZ +
-  (c.vq:ℤ)*(cqZ*(wY:ℤ)) +
-  (c.vg1:ℤ)*((cgZ-cqZ)*(wY:ℤ)) +
-  (c.vh1:ℤ)*((cZ-uZ-cgZ)*(wY:ℤ)+uZ) +
-  (c.vu:ℤ)*((cZ-2*uZ-cgZ-cqZ)*(wY:ℤ)+2*uZ) +
-  (c.vlcq:ℤ)*((cqZ-2*uZ)*(wY:ℤ)) +
-  (c.vlcg1:ℤ)*((cgZ-cqZ-4*uZ)*(wY:ℤ)) +
-  (c.vlch1:ℤ)*((cZ-5*uZ-cgZ)*(wY:ℤ)+uZ) +
-  (c.vrq:ℤ)*((2*(cZ-uZ-cgZ)+4*cqZ-8*uZ)*(wY:ℤ)+2*uZ) +
-  (c.vrf0q:ℤ)*((2*(cZ-11*uZ)+11*cqZ)*(wY:ℤ)) +
-  (c.vrf0g1:ℤ)*((4*(cZ-11*uZ)+11*(cgZ-cqZ))*(wY:ℤ))
- if c.m == 0 then
-  c.unNum*(N:ℤ)*uZ+linNum<0
- else
-  let vN:ℤ:=vquotNum 2 c.m c.s (cNum:ℤ) (cDen:ℤ)
-  let scale:ℤ:=8*(wY:ℤ)*(cDen:ℤ)
-  let objNum:ℤ:=(c.unNum*(N:ℤ)*uZ+linNum*mDen)*scale -
-   (c.vx:ℤ)*vN*((cgDen:ℤ)*(cqDen:ℤ))
-  let D:ℤ:=(N:ℤ)*mDen*scale*uZ
-  objNum*(c.δDen:ℤ) < -((c.vx:ℤ)*(c.δNum:ℤ)*D)
-def checkT3_2BTri (c:T3_2BCert) (cNum cDen:ℕ):Bool:=
- let dW:=cDen*wY
- let cPlus2:=cNum*wY+2*cDen
- decide (11*dW≤cPlus2∧cPlus2≤12*dW) &&
- checkT3_2BCorner c cNum cDen 6 1 2 1 &&
- checkT3_2BCorner c cNum cDen (cPlus2-5*dW) dW 2 1 &&
- checkT3_2BCorner c cNum cDen (cPlus2-5*dW) dW (cPlus2-9*dW) dW
-noncomputable def checkT3_2BCert (c:T3_2BCert):Bool:=
- if c.cLoDen == 0 || c.cHiDen == 0 then false
- else if !decide ((c.cLoNum:ℤ)*(c.cHiDen:ℤ)<(c.cHiNum:ℤ)*(c.cLoDen:ℤ)) then false
- else if c.m == 0 && c.vx != 0 then false
- else if c.m != 0 && (c.s<2 || c.vx == 0 || c.δNum == 0 || c.δDen == 0) then false
- else if decide (c.unNum<0) then false
- else
-  let K0:ℕ:=14
-  let mDenNat:ℕ:=if c.m == 0 then 1 else c.m*c.m
-  let mDen:ℤ:=(mDenNat:ℤ)
-  let unNat:ℕ:=c.unNum.toNat
-  let slopeNum:ℤ:=rankDiffNum 2 c.m c.s K0-rankDiffNum 2 c.m c.s (K0-1)
-  let sA:Bool:=(c.vx:ℤ)*slopeNum ≤
-   (2*(c.vu:ℤ)+2*(c.vlch1:ℤ)+4*(c.vrq:ℤ)+4*(c.vrf0q:ℤ)+8*(c.vrf0g1:ℤ))*mDen
-  let sB:Bool:=(c.vx:ℤ)*slopeNum ≤
-   (2*(c.vlcg1:ℤ)+4*(c.vrf0q:ℤ)+30*(c.vrf0g1:ℤ))*mDen
-  let sC:Bool:=(c.vx:ℤ)*slopeNum ≤
-   (2*(c.vlcq:ℤ)+8*(c.vrq:ℤ)+26*(c.vrf0q:ℤ)+8*(c.vrf0g1:ℤ))*mDen
-  let sD:Bool:=(c.vx:ℤ)*slopeNum ≤
-   ((c.vlcq:ℤ)+(c.vlch1:ℤ)+6*(c.vrq:ℤ)+15*(c.vrf0q:ℤ)+8*(c.vrf0g1:ℤ))*mDen
-  let ptOk:Bool:=
-   allNat (K0+1) fun k=>
-    let rkN:ℕ:=rkDiffNat 2 c.m c.s k
-    if Nat.ble (c.vx*rkN+c.ua*mDenNat) unNat then true
-    else
-     allNat (2*k+1) fun rr=>
-      allNat (rr+1) fun rq=>
-       let h1:ℕ:=c.ua-(c.vq*rq+c.vg1*(rr-rq)+c.vh1*(2*k-1-rr))
-       let baseSub:ℕ:=
-        c.vu*(2*k-2-rr-rq) +
-        c.vlcq*(rq-2) +
-        c.vlcg1*(rr-rq-4) +
-        c.vlch1*(2*k-1-rr-4) +
-        c.vrq*resOrdExact 4 (2*k-1-rr) 2 rq
-       if Nat.ble (c.vx*rkN+h1*mDenNat) (unNat+baseSub*mDenNat) then true
-       else
-        let rf0q:ℕ:=if k == 14 then 4*k+11*rq-22 else t3_2BVrf0Sub 2 k rq
-        let rf0g1:ℕ:=if k == 14 then 8*k+11*(rr-rq)-44 else t3_2BVrf0Sub 4 k (rr-rq)
-        Nat.ble (c.vx*rkN+h1*mDenNat)
-         (unNat+(baseSub+c.vrf0q*rf0q+c.vrf0g1*rf0g1)*mDenNat)
-  let epOk:Bool:=checkT3_2BTri c c.cLoNum c.cLoDen && checkT3_2BTri c c.cHiNum c.cHiDen
-  let capOk:Bool:=
-   if c.m == 0 then true
-   else checkPrice 2 c.m c.s c.cHiNum c.cHiDen c.δNum c.δDen 1
-  sA && sB && sC && sD && ptOk && epOk && capOk

@@ -1,8 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.BetaLocal64u2x8hi
 import ProximityPrize.SubmissionBinaryLower.BetaInfinity48
-
 set_option linter.all false
-
+set_option Elab.async false
 section UnitBetaEven65
 namespace ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
 open Polynomial B6407Table4Common B6407NativePlace BetaKernel.NativeTypes
@@ -68,12 +67,8 @@ def Check65 (p:Mix) (r:Rate) (h:ℤ) (l:ℕ):Prop:=
  r.den*(a%2)+r.pen k a≤
  p.eval (8*a+20*ρ-8*τ) H a y τ (excess65 h τ) φ+r.node k+(r.i*i+r.m*m)
 
-def corrected65:Rate:=⟨6436220,3094166,4405326,977347,26885,244900,81486⟩
+def corrected65:Rate:=⟨6401377,3077416,4361081,972057,31942,243573,98022⟩
 
-def Total65 (h:ℤ) (l:ℕ) (W n0 n1 v den E i m:ℤ):Prop:=
- ∃ A R H Y₀ S U C B:ℤ,Bounds W A R H Y₀ S U C B ∧
-  ∀ (p:Mix) (r:Rate),Check65 p r h l→
-    r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m
 end ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
 end UnitBetaEven65
 
@@ -159,15 +154,6 @@ set_option maxHeartbeats 6000000
 /- The extended pole estimate keeps a controlled even when the third
    entry of the jet budget is minimal and the numerator vanishes. -/
 def Pole65 (a ρ τ:ℤ):Prop:=20*(-ρ)≤7*a+16*τ+20
-def CheckCut65 (p:Mix) (r:Rate) (h:ℤ) (l:ℕ):Prop:=
- ∀ {k:ℕ} {a H ρ τ y t φ i m:ℤ},Site k l a H ρ τ y t φ i m → h∣τ →
- Pole65 a ρ τ →
- r.den*(a%2)+r.pen k a≤
- p.eval (8*a+20*ρ-8*τ) H a y τ (excess65 h τ) φ+r.node k+(r.i*i+r.m*m)
-def TotalCut65 (h:ℤ) (l:ℕ) (W n0 n1 v den E i m:ℤ):Prop:=
- ∃ A R H Y₀ S U C B:ℤ,Bounds W A R H Y₀ S U C B ∧
-  ∀ (p:Mix) (r:Rate),CheckCut65 p r h l→
-    r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m
 
 theorem clip68 {k l:ℕ} {a H ρ τ y t φ i m D:ℤ}
  (s:Site k l a H ρ τ y t φ i m) (jl:3≤l∧l≤4) (big:32≤τ)

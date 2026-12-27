@@ -1,8 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.Derivations68
 import ProximityPrize.SubmissionBinaryLower.QuotRows67
-
 set_option linter.all false
-
+set_option Elab.async false
 section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 65536
@@ -30,10 +29,6 @@ lemma wdegBiDom_le_iff (wY W:ℕ) (f:BiPoly A) :
  ·intro h j hj
   have hne:f.coeff j≠0:=Polynomial.mem_support_iff.mp hj
   exact h j _ (Polynomial.leadingCoeff_ne_zero.mpr hne)
-lemma wdegBiDom_C (wY:ℕ) (p:Polynomial A):wdegBiDom wY (C p)=p.natDegree:=by
- by_cases hp:p=0
- ·subst hp; simp[wdegBiDom]
- ·unfold wdegBiDom; rw[Polynomial.support_C hp]; simp
 theorem wdegBiDom_mul (wY:ℕ) {p q:BiPoly A} (hp:p≠0) (hq:q≠0) :
   wdegBiDom wY (p*q)=wdegBiDom wY p+wdegBiDom wY q:=by
  classical
@@ -3349,18 +3344,6 @@ lemma foldl_map_min_le_mem {α:Type*} (f:α → ℕ) (l:List α) (init:ℕ) (x:�
   | nil => intro _; rfl
   | cons a t ih => intro z; simp only[List.map_cons,List.foldl_cons]; exact ih _
  rw[hrew]; exact foldl_min_le_mem f l init x hx
-theorem t3_2BVrf0Sub_mono (dSub k:ℕ) {r1 r2:ℕ} (h:r1 ≤ r2) :
-  t3_2BVrf0Sub dSub k r1≤t3_2BVrf0Sub dSub k r2:=by
- unfold t3_2BVrf0Sub
- split_ifs
- ·exact le_rfl
- ·apply max_le_max
-  ·exact Nat.sub_le_sub_right (resOrdWeighted2Fast_mono_mg 11 (4*k+4) (dSub/2) h) _
-  ·exact foldl_min_le_foldl_min _ _ _
-    (fun d0 _ => Nat.add_le_add (resOrdExact_mono_mg d0 (2*k-2) dSub h)
-     (Nat.mul_le_mul_left _ (Nat.sub_le_sub_right h _)))
-    _ _ (Nat.add_le_add (resOrdExact_mono_mg 0 (2*k-2) dSub h)
-     (Nat.mul_le_mul_left _ (Nat.sub_le_sub_right h _)))
 theorem t3Vrf0Ord_mono_std (mode dg dStarEff k:ℕ) (hmode:mode≠3) {r1 r2:ℕ} (h:r1 ≤ r2) :
   t3Vrf0Ord mode dg dStarEff k r1≤t3Vrf0Ord mode dg dStarEff k r2:=by
  unfold t3Vrf0Ord

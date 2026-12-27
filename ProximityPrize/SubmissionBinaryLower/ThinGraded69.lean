@@ -1,249 +1,205 @@
-import ProximityPrize.SubmissionBinaryLower.TailCapture49
-set_option Elab.async false
+import ProximityPrize.SubmissionBinaryLower.SharpThin69Core
+import ProximityPrize.SubmissionBinaryLower.ThinTotal69
+import ProximityPrize.SubmissionBinaryLower.BetaDirectBase6436
 set_option linter.all false
-namespace ProximityPrize.SubmissionBinaryLower.B6407MixedGradedShear
-open Polynomial B6401ContactKerD B6401QuotInterp B6401ResLineOrd
-section
-open B6402SeedCoordinates B6402QuotientSpace B6402MixedDegree B6402PrimarySystem
-open B6402QuotientDimension B6402ExceptionalSupport
-open B6402ExceptionalSystem hiding Aux
-open B6402ExceptionalInterpolation B6402ExceptionalFibres B6402LocalInput B6402JointMissSystem
-open P64LineOrder B6402InterpolationPrice B6407GradedShear B6407HomogeneousShear B6407ScaledShearPullback
-open B6407TotalDegree (BadRows)
+set_option Elab.async false
+namespace ProximityPrize.SubmissionBinaryLower.B64SharpThin69
+open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+open B6401Params (wY Ndom)
+open B6401ContactKerD B6401QuotInterp B6401ResLineOrd B6402HardFactor
+open B6402MixedDegree B6402SeedCoordinates B6402PrimarySystem B6402ExceptionalSystem B6402ExceptionalSupport B6402LocalMoments
+open B6407NativeLabelAssembly B6407GradedShear B6407HomogeneousShear B6407ScaledShearPullback
+open B6407MixedGradedShear B6407Table4Common B6407IntFarkas
+open B6407TotalDegree
+open B6407HomogeneousShear (cut)
+open B6407MixedTotal (regular three)
+open B6407LabelFibre (exceptional)
+open B6407GateOrdinary (count same_counts)
+open B6407HybridP64 (A linePow)
+open B6401FactorBound (G_val)
+open B6407H16Total (exceptionalCount nativeExceptional)
+open P64LineOrder (evalXAt lineOrd)
+open P64Caps.Weighted (weightedSupportDegree)
 open scoped Classical BigOperators
-set_option maxHeartbeats 3500000
-set_option maxRecDepth 5500
-variable {K:Type} [Field K] [CharP K 2] {I R B:Type*} [Fintype I] [Fintype R] [Fintype B]
-theorem interpolate_with_regular_depthsThin69 {w W WF s q T H J JB:ℕ}
-  (hw:1< w) (hs:1≤ s) (hH:H≤ T) (hJB:W/(w-1)≤ JB∨J+s≤ JB)
-  (x:I→ K) (y:I→ K[X]) (hy:∀ i,(y i).natDegree≤ q)
-  (orders primaryOrder:I→ℕ) (reg:R→ I) (bad:B→ I) (regularDepth regularPrimary:R→ℕ) (exceptionalDepth:B→ℕ)
-  (fc:KerDIdx w WF 1→ K[X]) (F:ContactPoly (Polynomial K))
-  (heq:F=∑ e,cC (fc e)*kerDBasisPoly e.1) (height:mixed q F≤ H)
-  (hirr:Irreducible F) (slope:F.natDegree=1) (inv:contactDeriv F=0)
-  (hirrK:Irreducible (liftCRat F))
-  (d:K[X][X]) (dn:d≠0) (dp:(line d d.derivative).IsPrimitive)
-  (cap:(changedOrdinate (shearRatio d) F).natDegree=4)
-  (fdeg:∀ j,(F.coeff j).natDegree≤5)
-  (ord:∀ i,twOrdGE (localized (x i) (y i) fc) (orders i))
-  (exactOrd:∀ i,∃ a b,a+b=orders i∧twCoeff (localized (x i) (y i) fc) a b≠0)
-  (a L:B→ Fibre K) (db:B→ℕ)
-  (hd:∀ i,db i≤ JB) (hLne:∀ i,L i≠0)
-  (ha:∀ i,Bounds (a i) 0 5 0) (hL:∀ i,Bounds (L i) 0 (db i) H)
-  (bad0:∀j,evalXAt (F.coeff 1) (x (bad j))=0)
-  (surplus:(∑ i,Fintype.card (Seeds (primaryOrder i) s q T))+
-    (∑ r,Fintype.card (B6402RegularSystem.TightTests (regularPrimary r) s (regularDepth r) J q (T+s*H)))+
-    Fintype.card (ExceptionalRows49 B s JB T H exceptionalDepth)+
-    Fintype.card (GradedSlots w (W-wdeg w F) (s-1) q (T-mixed q F) (J-4) d.natDegree (seedDegree d)) <
-   Fintype.card (GradedSlots w W s q T J d.natDegree (seedDegree d))+
-    (∑ i,Fintype.card (Seeds (primaryOrder i-orders i) (s-1) q (T-H)))+
-    Fintype.card (ExceptionalColumns49 B s JB T H exceptionalDepth db)) :
-  ∃ (u:Global K w W s q T) (v:Aux K primaryOrder orders s 1 q T H),
-   resultant F (source q T u) 1 s≠0∧(changedOrdinate (shearRatio d) (source q T u)).natDegree≤ J ∧
-   (∀ i,twOrdGE (localized (x i) (y i) (decode (width q T) u)-
-    localized (x i) (y i) fc*multiplier (decode (localWidth q (T-H)) (v i))) (primaryOrder i)) ∧
-   (∀ r:R,∀ l< regularDepth r,∀ j,2*regularPrimary r+3*s≤2*l+j → j≤ J+4*s →
-    ((B6402RegularSystem.phi F (x (reg r)) (y (reg r)) u).coeff j).coeff (2*l)=0) ∧
-   (∀ r:B,remainderConditions (localized (x (bad r)) (y (bad r)) fc) (a r) (L r) (exceptionalDepth r)
-    (localSource (x (bad r)) (y (bad r)) u)):=by
+set_option maxHeartbeats 1950000
+set_option maxRecDepth 6000
+local notation "K" => BinaryIRSProfile.Field
+local notation "I" => BinaryIRSProfile.Index
+theorem payment_of_affine_H41 {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
+  (f:Model u₀ u₁ q) (window:ResidualWindow f)
+  (kcap: ∀ i,f.k i≤3) (hi:f.WF≤5664000) (n3:(three f).card≤90698)
+  (d:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) d)
+  (S:Finset K) (P:K→K[X]) (Az:K→Finset I)
+  (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
+  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<80501)
+  (hexc:(thinTwos46 f).card≤35000)
+  (pass:AffinePassH41 q ((f.WF:ℤ)-5242874) (count f.k 0) (count f.k 1) (count f.k 3) (exceptionalCount f) d.natDegree (thinTwos46 f).card):
+  FamilyPayment u₀ u₁ q S P Az (5936200000000000000*q+2097152*(42*q)):=by
  classical
- let U:=GradedSlots w W s q T J d.natDegree (seedDegree d)→ K
- let V:=Aux K primaryOrder orders s 1 q T H
- let C:=ExceptionalColumns49 B s JB T H exceptionalDepth db→ K
- let bx:=x ∘ bad
- let byv:=y ∘ bad
- let bf (r:B):=localized (bx r) (byv r) fc
- let L₁ : (U×V)→ₗ[K](Global K w W s q T×V) :=
-  ((gradedNative d w W s q T J).comp (LinearMap.fst K U V)).prod (LinearMap.snd K U V)
- let sourceRead:=(gradedNative d w W s q T J).comp
-  ((LinearMap.fst K U V).comp (LinearMap.fst K (U×V) C))
- let primaryRows:=(primary primaryOrder orders x y fc).comp
-  (L₁.comp (LinearMap.fst K (U×V) C))
- let regularRows : ((U×V)×C)→ₗ[K]((r : R)→ B6402RegularSystem.TightTests (regularPrimary r) s (regularDepth r) J q (T+s*H)→ K) :=
-  LinearMap.pi (fun i =>
-   (B6402RegularSystem.tight_equations F (x (reg i)) (y (reg i)) (regularPrimary i) (regularDepth i) J (T+s*H)).comp sourceRead)
- let zread (i : B) : C→ₗ[K] ACols49 K s JB T H (db i) (exceptionalDepth i) :=
-  LinearMap.pi fun j => LinearMap.pi fun t => LinearMap.proj ⟨i,j,t⟩
- let btests (i : B) : ((U×V)×C)→ₗ[K] Eqs49 K s JB T H (exceptionalDepth i) :=
-  (B6402ExceptionalInterpolation.tests49 (bf i) (a i) (L i) (localSource (bx i) (byv i))).comp
-   (sourceRead.prod ((zread i).comp (LinearMap.snd K (U×V) C)))
- let BRows : ((U×V)×C)→ₗ[K](ExceptionalRows49 B s JB T H exceptionalDepth→ K) :=
-  LinearMap.pi fun r => (LinearMap.proj r.2.2).comp ((LinearMap.proj r.2.1).comp (btests r.1))
- let rows:=primaryRows.prod (regularRows.prod BRows)
- have bz (uvz:(U×V)×C) (h:BRows uvz=0) (i:B):btests i uvz=0:=by
-  funext j t
-  exact congrFun h ⟨i,j,t⟩
- let out:=(LinearMap.fst K U V).comp (LinearMap.fst K (U×V) C)
- have hw0:0< w:=by omega
- have hfc:=heq ▸ height
- have hf r j:Bounds ((bf r).coeff (j+1)) (2*(j+1)) 5 H :=
-  B6402LocalInput.Sharp.shifted_factor49 (by omega) _ _ (hy (bad r)) fc F heq height fdeg slope (bad0 r) j
- have unique:∀ u,rows u=0 → out u=0 → u=0:=by
-  rintro ⟨⟨u,v⟩,z⟩ eq eu
-  have p:primary primaryOrder orders x y fc (gradedNative d w W s q T J u,v)=0 :=
-   congrArg Prod.fst eq
-  change u=0 at eu
-  have uu:gradedNative d w W s q T J u=0:=by rw[eu,map_zero]
-  have vz:v=0:=zero_aux primaryOrder orders x y fc hw0 hs hH hy hfc ord exactOrd
-   (gradedNative d w W s q T J u,v) p uu
-  have ez:BRows ((u,v),z)=0:=congrArg (fun p => p.2.2) eq
-  have zz:z=0:=by
-   funext ⟨i,j,t⟩
-   let g:=localSource (w:=w) (W:=W) (s:=s) (q:=q) (T:=T) (bx i) (byv i)
-   have e:sourceRead ((u,v),z)=0:=uu
-   have et:=bz ((u,v),z) ez i
-   change B6402ExceptionalInterpolation.tests49 (bf i) (a i) (L i) g
-    (sourceRead ((u,v),z),zread i z)=0 at et
-   rw[e] at et
-   have hG (j:ℕ):Bounds ((g 0).coeff j) (s+2*j) JB T:=by
-    simp only[map_zero,coeff_zero]
-    exact (in_box _ _ _ _).mp (Submodule.zero_mem _)
-   have h:=B6402ExceptionalInterpolation.unique_aux49 (bf i) (a i) (L i) g (0,zread i z)
-    hH (hd i) (hLne i) (hf i) (ha i) (hL i) hG et g.map_zero
-   exact congrFun (congrFun h j) t
-  simp[eu,vz,zz]
- have sz :
-   Module.finrank K (Rows K primaryOrder s q T ×
-    (((r:R)→ B6402RegularSystem.TightTests (regularPrimary r) s (regularDepth r) J q (T+s*H)→ K)×(ExceptionalRows49 B s JB T H exceptionalDepth→ K)))+
-    Module.finrank K (GradedSlots w (W-wdeg w F) (s-1) q (T-mixed q F)
-     (J-4) d.natDegree (seedDegree d)→ K)<Module.finrank K ((U×V)×C):=by
-  simp only[Rows,U,V,C,Aux,Module.finrank_prod,Module.finrank_pi,Module.finrank_pi_fintype,
-   Finset.card_univ,nsmul_eq_mul]
-  simpa only [Nat.add_assoc,Nat.cast_id] using surplus
- obtain ⟨co,inj⟩:=gradedBad_inj dn dp w W s q T J hw F hirr.ne_zero slope inv cap
- obtain ⟨⟨⟨u,v⟩,z⟩,zero,notBad⟩:=exists_outside_bad rows out _ co inj unique sz
- let U':=gradedNative d w W s q T J u
- have hp:primary primaryOrder orders x y fc (U',v)=0:=congrArg Prod.fst zero
- have proper:=graded_proper dn dp w W s q T J hw F hirr hirrK slope inv u notBad
- have cap':=(gradedSource_bounds dn dp w W s q T J hw u).2.2.2.2
- have r:=reconstructed_native dn dp w W s q T J hw u
- refine ⟨U',v,r.symm ▸ proper,r.symm ▸ cap',?_,?_,?_⟩
- ·exact kernel_contact primaryOrder orders x y fc hw0 hs hH hy hfc (U',v) hp
- ·have er:regularRows ((u,v),z)=0:=congrArg (fun p => p.2.1) zero
-  intro i l hl j lo hi
-  have eo:B6402RegularSystem.tight_equations F (x (reg i)) (y (reg i)) (regularPrimary i) (regularDepth i) J (T+s*H) U'=0 :=
-   congrFun er i
-  exact B6402RegularSystem.tight_tests_zero F (x (reg i)) (y (reg i)) (regularPrimary i) (regularDepth i) J H hw0
-   (hy (reg i)) height U' eo l j hl lo hi
- ·have eb:BRows ((u,v),z)=0:=congrArg (fun p => p.2.2) zero
-  intro i
-  have e:=bz ((u,v),z) eb i
-  let g:=localSource (w:=w) (W:=W) (s:=s) (q:=q) (T:=T) (bx i) (byv i)
-  change B6402ExceptionalInterpolation.tests49 (bf i) (a i) (L i) g (U',zread i z)=0 at e
-  have gr j:Bounds ((g U').coeff j) (s+2*j) JB T:=by
-   rcases hJB with h | h
-   ·exact (shifted_source49 hw (bx i) (byv i) (hy (bad i)) U' j).mono le_rfl h le_rfl
-   ·exact (shifted_graded_native49 dn dp hw (bx i) (byv i) (hy (bad i)) u j).mono le_rfl h le_rfl
-  exact B6402ExceptionalInterpolation.detects49 (bf i) (a i) (L i) g (U',zread i z)
-   hH (hd i) (hf i) (ha i) (hL i) gr e
-theorem interpolate_with_supportThin69 {w W WF s q T H J JB:ℕ}
-  (hw:1< w) (hs:1≤ s) (hH:H≤ T) (hJB:W/(w-1)≤ JB∨J+s≤ JB)
-  (x:I→ K) (y:I→ K[X]) (hy:∀ i,(y i).natDegree≤ q)
-  (orders primaryOrder:I→ℕ) (reg:R→ I) (bad:B→ I) (regularDepth:R→ℕ) (exceptionalDepth:B→ℕ)
-  (fc:KerDIdx w WF 1→ K[X]) (F:ContactPoly (Polynomial K))
-  (heq:F=∑ e,cC (fc e)*kerDBasisPoly e.1) (height:mixed q F≤ H)
-  (hirr:Irreducible F) (slope:F.natDegree=1) (inv:contactDeriv F=0)
-  (hirrK:Irreducible (liftCRat F))
-  (d:K[X][X]) (dn:d≠0) (dp:(line d d.derivative).IsPrimitive)
-  (cap:(changedOrdinate (shearRatio d) F).natDegree=4)
-  (fdeg:∀ j,(F.coeff j).natDegree≤5)
-  (ord:∀ i,twOrdGE (localized (x i) (y i) fc) (orders i))
-  (exactOrd:∀ i,∃ a b,a+b=orders i∧twCoeff (localized (x i) (y i) fc) a b≠0)
-  (a L:B→ Fibre K) (db:B→ℕ)
-  (hd:∀ i,db i≤ JB) (hLne:∀ i,L i≠0)
-  (ha:∀ i,Bounds (a i) 0 5 0) (hL:∀ i,Bounds (L i) 0 (db i) H)
-  (bad0:∀j,evalXAt (F.coeff 1) (x (bad j))=0)
-  (surplus:(∑ i,Fintype.card (Seeds (primaryOrder i) s q T))+
-    (∑ r,Fintype.card (B6402RegularSystem.TightTests (primaryOrder (reg r)) s (regularDepth r) J q (T+s*H)))+
-    Fintype.card (ExceptionalRows49 B s JB T H exceptionalDepth)+
-    Fintype.card (GradedSlots w (W-wdeg w F) (s-1) q (T-mixed q F) (J-4) d.natDegree (seedDegree d)) <
-   Fintype.card (GradedSlots w W s q T J d.natDegree (seedDegree d))+
-    (∑ i,Fintype.card (Seeds (primaryOrder i-orders i) (s-1) q (T-H)))+
-    Fintype.card (ExceptionalColumns49 B s JB T H exceptionalDepth db)) :
-  ∃ (u:Global K w W s q T) (v:Aux K primaryOrder orders s 1 q T H),
-   resultant F (source q T u) 1 s≠0∧(changedOrdinate (shearRatio d) (source q T u)).natDegree≤ J ∧
-   (∀ i,twOrdGE (localized (x i) (y i) (decode (width q T) u)-
-    localized (x i) (y i) fc*multiplier (decode (localWidth q (T-H)) (v i))) (primaryOrder i)) ∧
-   (∀ r:R,∀ l< regularDepth r,∀ j,2*primaryOrder (reg r)+3*s≤2*l+j → j≤ J+4*s →
-    ((B6402RegularSystem.phi F (x (reg r)) (y (reg r)) u).coeff j).coeff (2*l)=0) ∧
-   (∀ r:B,remainderConditions (localized (x (bad r)) (y (bad r)) fc) (a r) (L r) (exceptionalDepth r)
-    (localSource (x (bad r)) (y (bad r)) u)) :=
- interpolate_with_regular_depthsThin69 hw hs hH hJB x y hy orders primaryOrder reg bad regularDepth
-  (fun r => primaryOrder (reg r)) exceptionalDepth fc F heq height hirr slope inv hirrK d dn dp
-  cap fdeg ord exactOrd a L db hd hLne ha hL bad0 surplus
-end
-section
-open B6402MixedDegree B6402SeedCoordinates B6402PrimarySystem B6402RegularSystem B6402FibreSlice
-open B6402ExceptionalSystem B6402ExceptionalFibres B6402ExceptionalSupport P64LineOrder BCHKSSubstitutionVanish
-open scoped BigOperators Classical
-set_option maxHeartbeats 2600000
-set_option maxRecDepth 5500
-local notation (priority := high) "X" => Polynomial.X
-open B6407GradedShear B6407HomogeneousShear B6407ScaledShearPullback
-open P64Caps.Weighted B6402LocatorDivision B6402LocatorOrder
-variable {K:Type} [Field K] [CharP K 2] {I R E:Type*} [Fintype I] [DecidableEq I] [Fintype R] [Fintype E]
-private theorem generic_powerThin69 (n:ℕ) (h:n≤5):
-  Bounds ((X:Fibre K)^n) 0 5 0:=by
- have o:B6402LocalSupport.Series (locW:LocalPoly (Polynomial K)) 0 1 0:=
-  B6402LocalSupport.ordinate
- have b:=(o.pow n) 0
- change Bounds (((Polynomial.C (X:Fibre K))^n).coeff 0) _ _ _ at b
- rw[←map_pow,coeff_C_zero] at b
- exact b.mono (by simp) (by simpa using h) (by simp)
-theorem interpolate_clearedThin69 {w W WF s q T H J JB:ℕ}
-  (hw:1< w) (hs:1≤ s) (hH:H≤ T) (hJB:W/(w-1)≤ JB∨J+s≤ JB)
-  (x:I↪K) (y:I→ K[X]) (reg:R→ I) (ex:E→ I)
-  (regularSites:Finset I) (depth:ℕ)
-  (k m b:I→ℕ) (br:R→ℕ) (be er:E→ℕ)
-  (cover: ∀ i∈regularSites,∃ r,reg r=i∧br r=depth)
-  (mark: ∀ i,b i≠0 →
-   (∃ r:R,reg r=i∧br r=b i)∨(∃ r:E,ex r=i∧be r=b i))
-  (fc:KerDIdx w WF 1→ K[X]) (F:ContactPoly (Polynomial K))
-  (heq:F=∑ e,cC (fc e)*kerDBasisPoly e.1) (height:mixed q F≤ H)
-  (irr:Irreducible F) (slope:F.natDegree=1) (inv:contactDeriv F=0)
-  (fweight:wdeg w F≤ WF) (hwf:w-1≤ WF)
-  (quartic:(F.coeff 1).natDegree=4)
-  (ord: ∀ i,twOrdGE (localized (x i) (y i) fc) (k i))
-  (fdeg: ∀ j,(F.coeff j).natDegree≤5)
-  (hirrK:Irreducible (liftCRat F))
-  (exactOrd: ∀ i,∃ a b,a+b=k i∧twCoeff (localized (x i) (y i) fc) a b≠0)
-  (hy: ∀ i,(y i).natDegree≤ q)
-  (d:K[X][X]) (dn:d≠0) (dp:(line d d.derivative).IsPrimitive)
-  (cap:(changedOrdinate (shearRatio d) F).natDegree=4)
-  (kreg: ∀ r,k (reg r)=2)
-  (regF: ∀ r,evalXAt (F.coeff 1) (x (reg r))≠0)
-  (L:E→ Fibre K) (db:E→ℕ)
-  (hd: ∀ i,db i≤ JB) (hLne: ∀ i,L i≠0)
-  (er5: ∀ i,er i≤5) (hL: ∀ i,Bounds (L i) 0 (db i) H)
-  (exForm: ∀ r,(localized (x (ex r)) (y (ex r)) fc).coeff 0=
-   (X:Fibre K)^(er r)*L r)
-  (bad0: ∀j,evalXAt (F.coeff 1) (x (ex j))=0)
-  (surplus:(∑ i,Fintype.card (Seeds (m i) s q T))+
-    (∑ r:R,Fintype.card (B6402RegularSystem.TightTests (m (reg r)) s (br r) J q (T+s*H)))+
-    Fintype.card (ExceptionalRows49 E s JB T H be)+
-    Fintype.card (GradedSlots w (W-wdeg w F) (s-1) q (T-mixed q F) (J-4) d.natDegree (seedDegree d)) <
-   Fintype.card (GradedSlots w W s q T J d.natDegree (seedDegree d))+
-    (∑ i,Fintype.card (Seeds (m i-k i) (s-1) q (T-H)))+
-    Fintype.card (ExceptionalColumns49 E s JB T H be db)):
-  ∃ (Q':BiPoly (Polynomial K)) (excluded:Finset K),Q'≠0∧Q'.natDegree≤ J+4*s ∧
-   excluded.card≤ Fintype.card R*H ∧
-   (∀ j a,((Q'.coeff j).coeff a).natDegree≤ T+s*H) ∧
-   weightedSupportDegree Q' w+2*depth*regularSites.card≤ W+s*(WF-(w-1)) ∧
-   (∀ i,resultantOrder (m i) (k i) s≤
-    lineOrd Q' (x i) (y i)+(if i∈regularSites then 2*depth else 0)) ∧
-   ∀ z∉excluded,∀ (P:K[X]) (fits:Finset I),P.natDegree≤ w→evalContact (evalZContact F z) P=0 →
-    (∀ i,i∈fits↔P.eval (x i)=(y i).eval z) →
-    W<(∑ i,if i∈fits then 2*m i else 2*b i) →
-    BCHKSSubstitutionVanish.triEval Q' z P=0:=by
- obtain ⟨u,v,proper,capG,primary,rtests,etests⟩:=interpolate_with_supportThin69 hw hs hH hJB x y hy k m reg ex br be
-  fc F heq height irr slope inv hirrK d dn dp cap fdeg ord exactOrd (fun i=> (X:Fibre K)^er i) L db hd hLne
-  (fun i=> generic_powerThin69 (er i) (er5 i)) hL bad0 surplus
- have gs:=(source_bounds ((by decide:0<1).trans hw) u).2.1
- have bound:(resultant F (source q T u) 1 s).natDegree≤ J+4*s:=
-  B6407GradedShear.native_resultant_cap (R:=K[X][X]) (F:=FractionRing K[X][X])
-   (shearRatio d) F (source q T u) s J slope gs cap.le capG
- exact cleared_from_solution hw hs x y reg ex regularSites depth k m b br be er cover mark
-  fc F heq height irr slope inv fweight hwf quartic ord kreg regF u v proper bound primary rtests L exForm etests
+ let H:=mixed q f.F
+ let h:=seedDegree d
+ let T:=470414095*q
+ have height:H≤42*q:=window.height
+ have hT:H≤T:=hT_aux hq height
+ have hseed:h+5*q≤H:=
+  (factor_shear_of_reduction f.F q wY f.slope f.invariant (f.degree 0) f.quartic d red).2.2
+ have hlo:5*q≤H:=Nat.le_trans (Nat.le_add_left _ _) hseed
+ obtain ⟨part,h3⟩:=partition_counts f kcap
+ have hW_eq:(weight f:ℤ)=affineWeight (count f.k 0) (count f.k 1) (count f.k 3) (exceptionalCount f) (thinTwos46 f).card:=by
+  unfold weight;have hA:A=1477060:=rfl
+  rw[hA,h3];exact weight_affine (regular f).card _ _ _ _ _ part
+ have roomS:1048575*(16503+2820)+2820*d.natDegree≤weight f:=by
+  have:=pass.1;rw[← hW_eq] at this;exact_mod_cast this
+ have hWF_le:f.WF≤weight f:=by
+  unfold weight;have hA:A=1477060:=rfl;rw[hA]
+  exact wf_le_weight_aux hi
+ have roomC:1048575*(16503+2820-5)+2819*d.natDegree≤weight f-f.WF:=by
+  have:=pass.2.1;rw[← hW_eq] at this
+  apply Int.ofNat_le.mp;push_cast [Nat.cast_sub hWF_le];linarith only[this]
+ have sr:q*(16503+2820)+h*2820≤T+1:=sr_bound_aux hq height hseed
+ have cr:q*(16503+2820-5)+h*2819≤T-H+1:=cr_bound_aux hq height hseed
+ have lowG:rectangleDimension 1048575 (weight f) 2820 q T 16503 d.natDegree h 1 ≤
+   2*(Fintype.card (GradedSlots wY (weight f) 2820 q T 16503 d.natDegree h):ℤ):=by
+  rw[gradedCount_card _ _ _ _ _ _ _ _ (by decide:1<wY)]
+  exact (rectangle_bounds 1048575 (weight f) 2820 q T 16503 d.natDegree h (by decide)
+   (by simpa only [Nat.mul_comm d.natDegree] using roomS) sr).1
+ have highG:2*(Fintype.card (GradedSlots wY (weight f-f.WF) 2819 q (T-H) 16499 d.natDegree h):ℤ) ≤
+   rectangleDimension 1048575 (weight f-f.WF) 2819 q (T-H) 16499 d.natDegree h 2:=by
+  rw[gradedCount_card _ _ _ _ _ _ _ _ (by decide:1<wY)]
+  exact (rectangle_bounds 1048575 (weight f-f.WF) 2819 q (T-H) 16499 d.natDegree h (by decide)
+   (by simpa only [Nat.mul_comm d.natDegree] using roomC) cr).2
+ have se:rectangleDimension 1048575 (weight f) 2820 q T 16503 d.natDegree h 1=sourcePart q h (weight f) d.natDegree:=by
+  rw[rectangle_moment_formula _ _ _ _ _ _ _ _ _ (by decide) (by decide),source_moments]
+  dsimp only[sourcePart,T,Matrix.cons_val_zero,Matrix.cons_val_one,Matrix.cons_val]
+  push_cast;ring
+ have ce:rectangleDimension 1048575 (weight f-f.WF) 2819 q (T-H) 16499 d.natDegree h 2=cofactorPart q H h (weight f) f.WF d.natDegree:=by
+  rw[rectangle_moment_formula _ _ _ _ _ _ _ _ _ (by decide) (by decide),cofactor_moments,
+   Nat.cast_sub hWF_le,Nat.cast_sub hT]
+  dsimp only[cofactorPart,T,Matrix.cons_val_zero,Matrix.cons_val_one,Matrix.cons_val]
+  push_cast;ring
+ have pos:=raw_margin_positive_H41 q H h hq hlo height hseed _ _ _ _ _ _ _ pass
+ have hnr:((regular f).card:ℤ)=2097152-(count f.k 0:ℤ)-(count f.k 1:ℤ)-(count f.k 3:ℤ)-(exceptionalCount f:ℤ):=
+  nr_eq_aux part
+ have local_eq (i:I):localCost q T H (primaryDepth f i) (f.k i) =
+   (Fintype.card (Seeds (primaryDepth f i) 2820 q T):ℤ) -
+    Fintype.card (Seeds (primaryDepth f i-f.k i) 2819 q (T-H)):=by
+  have hd:=depth_le f i
+  have r1:q*(2820+2*primaryDepth f i)≤T+1:=r1_bound_aux hq hd
+  have r2:q*(2819+2*(primaryDepth f i-f.k i))≤T-H+1:=r2_bound_aux hq height hd
+  have a:=seeds_exact (primaryDepth f i) 2820 q T r1
+  have b:=seeds_exact (primaryDepth f i-f.k i) 2819 q (T-H) r2
+  unfold localCost;zify [hT] at a b;linarith only[a,b]
+ have budget:rectangleDimension 1048575 (weight f-f.WF) 2819 q (T-H) 16499 d.natDegree h 2 +
+   2*((∑ i,localCost q T H (primaryDepth f i) (f.k i)) +
+    ((regular f).card:ℤ)*((feeRows 6840 2820 1288 16503)*((T:ℤ)+2820*H+1)-216733778940*q)+
+    ((thinTwos46 f).card:ℤ)*(5635021*((T:ℤ)+1)+134178826054*H)) <
+   rectangleDimension 1048575 (weight f) 2820 q T 16503 d.natDegree h 1:=by
+  rw[se,ce,local_cost_grouped f T H kcap]
+  unfold rawMargin groupedDebt at pos;rw[← hW_eq,← hnr] at pos
+  have hwf_sub:((f.WF:ℤ)-5242874)+5242874=(f.WF:ℤ):=by ring
+  rw[hwf_sub] at pos;dsimp only[T] at pos ⊢;push_cast at pos ⊢;linarith only[pos]
+ simp only[local_eq] at budget;rw[sum_int_sub] at budget
+ have rr:(Fintype.card (B6402RegularSystem.TightTests 6840 2820 1288 16503 q (T+2820*H)):ℤ) =
+   (feeRows 6840 2820 1288 16503:ℤ)*((T:ℤ)+2820*H+1)-216733778940*q:=by
+  have hc:q*(16503+4*2820)≤T+2820*H+1:=by
+   dsimp only[T]
+   clear * - hq
+   omega
+  have ct:=B6402RegularSystem.card_tight_tests 6840 2820 1288 16503 q (T+2820*H) (by decide) (by decide) hc
+  have tm:B6402RegularSystem.tightRegJSum6 6840 2820 1288 16503=1300402673640:=by decide
+  rw[tm] at ct
+  generalize Fintype.card (B6402RegularSystem.TightTests 6840 2820 1288 16503 q (T+2820*H))=nn at ct ⊢
+  clear * - ct
+  zify at ct
+  norm_num [feeRows] at ct ⊢
+  linarith only[ct]
+ have td:=tail_debt f T H hT
+ have num_surp:
+   (∑ i,Fintype.card (Seeds (primaryDepth f i) 2820 q T)) +
+    (regular f).card*Fintype.card (B6402RegularSystem.TightTests 6840 2820 1288 16503 q (T+2820*H)) +
+    Fintype.card (ExceptionalRows49 ↥(thinTwos46 f) 2820 19323 T H (fun _=> 1351)) +
+    Fintype.card (GradedSlots wY (weight f-f.WF) 2819 q (T-H) 16499 d.natDegree h) <
+   Fintype.card (GradedSlots wY (weight f) 2820 q T 16503 d.natDegree h) +
+    (∑ i,Fintype.card (Seeds (primaryDepth f i-f.k i) 2819 q (T-H))) +
+    Fintype.card (ExceptionalColumns49 ↥(thinTwos46 f) 2820 19323 T H (fun _=> 1351) (fun _=>1)):=by
+  apply Int.ofNat_lt.mp;push_cast;rw[rr];push_cast at budget td ⊢;linarith only[lowG,highG,budget,td]
+ obtain ⟨r,rmem,ronto⟩:=enum_finset (regular f)
+ let e:↥(thinTwos46 f)→I:=Subtype.val
+ have emem (i:↥(thinTwos46 f)):e i∈thinTwos46 f:=i.property
+ have eonto (i:I) (hi:i∈thinTwos46 f):∃ j,e j=i:=⟨⟨i,hi⟩,rfl⟩
+ have ex65 (i:↥(thinTwos46 f)):∃ r:ℕ,r≤5∧∃ L:Fibre K,L≠0∧Bounds L 0 1 H ∧
+    (localized (BinaryIRSProfile.domain (e i)) (linePow u₀ u₁ q (e i)) f.fc).coeff 0=
+       (Polynomial.X:Fibre K)^r*L:=by
+  exact thin_fibre46 f le_rfl _ (emem i)
+ choose er er5 L Ln Lb Lf using ex65
+ have facts (j:Fin (regular f).card):=regular_site f (r j) (rmem j)
+ have num_full:
+   (∑ i,Fintype.card (Seeds (primaryDepth f i) 2820 q T)) +
+    (∑ j,Fintype.card (B6402RegularSystem.TightTests (primaryDepth f (r j)) 2820 1288 16503 q (T+2820*H))) +
+    Fintype.card (ExceptionalRows49 ↥(thinTwos46 f) 2820 19323 T H (fun _=> 1351)) +
+    Fintype.card (GradedSlots wY (weight f-wdeg wY f.F) 2819 q (T-mixed q f.F) 16499 d.natDegree h) <
+   Fintype.card (GradedSlots wY (weight f) 2820 q T 16503 d.natDegree h) +
+    (∑ i,Fintype.card (Seeds (primaryDepth f i-f.k i) 2819 q (T-H))) +
+    Fintype.card (ExceptionalColumns49 ↥(thinTwos46 f) 2820 19323 T H (fun _=> 1351) (fun _=>1)):=by
+  have tc:(∑ j,Fintype.card (B6402RegularSystem.TightTests (primaryDepth f (r j)) 2820 1288 16503 q (T+2820*H))) =
+    (regular f).card*Fintype.card (B6402RegularSystem.TightTests 6840 2820 1288 16503 q (T+2820*H)):=by
+   exact sum_test_card48 (fun j=> primaryDepth f (r j)) _ _ _ _ _ (fun j=> (facts j).2.2.1)
+  have gc:Fintype.card (GradedSlots wY (weight f-wdeg wY f.F) 2819 q (T-mixed q f.F) 16499 d.natDegree h) =
+    Fintype.card (GradedSlots wY (weight f-f.WF) 2819 q (T-H) 16499 d.natDegree h):=
+   card_graded_congr (congrArg (weight f - ·) f.fw) _ _ _ _ _ _ _
+  rw[tc,gc];exact num_surp
+ have cover (i:I) (hi':i∈regular f): ∃ j,r j=i∧(1288:ℕ)=1288:=by
+  obtain ⟨j,hj⟩:=ronto i hi';exact ⟨j,hj,rfl⟩
+ have mark (i:I) (non:missDepth f i≠0):
+   (∃ j,r j=i∧1288=missDepth f i)∨(∃ j,e j=i∧1351=missDepth f i):=by
+  by_cases hr:i∈regular f
+  ·obtain ⟨j,hj⟩:=ronto i hr;exact Or.inl ⟨j,hj,(regular_site f i hr).2.2.2.symm⟩
+  by_cases he:i∈thinTwos46 f
+  ·obtain ⟨j,hj⟩:=eonto i he;exact Or.inr ⟨j,hj,(exc_site f i he).2.2.symm⟩
+  ·simp[missDepth,hr,he] at non
+ have cd:=(factor_shear_of_reduction f.F q wY f.slope f.invariant (f.degree 0) f.quartic d red).1
+ obtain ⟨Q,E,proper,qcap,ec,sc,wt,ordQ,capQ⟩:=interpolate_clearedThin69
+  (J:=16503) (JB:=19323) (by decide:1<wY) (by decide) hT (Or.inr (by decide))
+  BinaryIRSProfile.domain (linePow u₀ u₁ q) r e (regular f) 1288 f.k (primaryDepth f) (missDepth f)
+  (fun _=> 1288) (fun _=> 1351) er cover mark f.fc f.F f.eq le_rfl f.irreducible f.slope f.invariant
+  f.fw.le f.lower f.quartic f.ord f.degree f.lifted f.exactOrd (B6407HybridP64.linePow_natDegree_le u₀ u₁ q)
+  d red.1 red.2.1 cd (fun j=> (facts j).1) (fun j=> (facts j).2.1)
+  L (fun _=>1) (fun _=> by decide) Ln er5 Lb Lf (fun j=> (exc_site f (e j) (emem j)).2.1) num_full
+ have rcard:(regular f).card≤2097152:=by
+  have:=Finset.card_le_univ (regular f);rw[BinaryLargeGap.index_card] at this;exact this
+ rw[Fintype.card_fin] at ec
+ have exc:E.card≤2097152*(42*q):=ec.trans (Nat.mul_le_mul rcard height)
+ have upper: ∀ j a,((Q.coeff j).coeff a).natDegree≤470532535*q:=fun j a=>
+  upper_bound_aux hq height (sc j a)
+ have hcharge: (thinTwos46 f).card≤35000 ∧ (three f).card≤90698:=⟨hexc,n3⟩
+ have qw:weightedSupportDegree Q wY≤30000026384:=cleaned_weight hi hcharge wt
+ have forced (z:K) (hz:z∈S):three f ⊆ Az z:=by
+  obtain ⟨dz⟩:=native z hz;intro i hi';rw[← dz.fitSet];apply dz.forcedFits i;rw[dz.orders];exact three_mem f hi'
+ have roots: ∀ z∈S \ E,BCHKSSubstitutionVanish.triEval Q z (P z)=0:=by
+  intro z hz;have hzS:=(Finset.mem_sdiff.mp hz).1;obtain ⟨dz⟩:=native z hzS
+  have pd:(P z).natDegree≤wY:=dz.message ▸ dz.D.hPdeg
+  have root:evalContact (evalZContact f.F z) (P z)=0:=by
+   rw[← dz.message,← dz.contact];unfold B6407Table4Common.KerD45Data.F;exact dz.D.hFvan
+  have fit (i:I):i∈Az z↔(P z).eval (BinaryIRSProfile.domain i)=(linePow u₀ u₁ q i).eval z:=by
+   rw[B6407HybridP64.eval_linePow,← dz.fitSet,dz.fullFits,dz.message,dz.received]
+  have many:A≤(Az z).card:=dz.fitSet ▸ dz.D.hAz_card
+  exact capQ z (Finset.mem_sdiff.mp hz).2 (P z) (Az z) pd root fit
+   (uniform_load f (Az z) many (forced z hzS))
+ have deficit (z:K) (hz:z∈S \ E):
+   (weightedSupportDegree Q wY:ℤ) -
+    (∑ i∈Az z,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ)) +
+    2*(5552:ℤ)*((Az z).card-(A:ℤ))≤321580000:=by
+  have hzS:=(Finset.mem_sdiff.mp hz).1
+  exact cleaned_deficit kcap (forced z hzS) hexc wt ordQ (gap z hzS)
+ let cost:=5936200000000000000*q
+ have ticket:SliceTicket u₀ u₁ q (S \ E) P Az cost:=
+  SliceTicket.lineOrder Q 5552 27783 (470532535*q) 30000026384 321580000
+   (priceWitness q) (priced q hq) proper qcap upper qw roots deficit
+ refine ⟨E,1,fun _=> S \ E,fun _=> cost,fun _=> Finset.sdiff_subset, ?_,fun _=> ticket, ?_⟩
+ ·intro z hz
+  by_cases zz:z∈E
+  ·exact Finset.mem_union_left _ zz
+  ·exact Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨0,Finset.mem_univ _,Finset.mem_sdiff.mpr ⟨hz,zz⟩⟩)
+ ·rw[Fin.sum_univ_one,Nat.add_comm];exact Nat.add_le_add_left exc cost
 
-end
-end ProximityPrize.SubmissionBinaryLower.B6407MixedGradedShear
+end ProximityPrize.SubmissionBinaryLower.B64SharpThin69

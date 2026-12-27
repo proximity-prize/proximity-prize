@@ -1,11 +1,9 @@
 import ProximityPrize.SubmissionBinaryLower.BetaMarkedRate70
-import ProximityPrize.SubmissionBinaryLower.Beta9bCosts69
-set_option Elab.async false
-
-section
 set_option linter.all false
 set_option Elab.async false
-
+section ProofsBeta9bOne69
+set_option linter.all false
+set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
 open B6407NativePlace.Jet60
 set_option maxRecDepth 6500
@@ -301,7 +299,7 @@ theorem pay9b1 {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
  (invoice:∀ (p:Mix) (r:Rate),Check65 p r h l→
     r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
  (level:h=4) (lev69:l=1) (infty:A+4*R≤W-4):
- Rate.paid marked70 4293300 W n0 n1 v den E i m:=by
+ Rate.paid marked70 4300310 W n0 n1 v den E i m:=by
  have data:=invoice _ _ (cert9b1 level lev69)
  obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
  unfold Rate.paid;simp only[Rate.total,Mix.eval] at data
@@ -309,18 +307,18 @@ theorem pay9b1 {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
 
 
 end ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
-end
+end ProofsBeta9bOne69
 
+section ProofsBeta9bTwo69
 set_option linter.all false
 set_option Elab.async false
-
 namespace ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
 open B6407NativePlace.Jet60
 set_option maxRecDepth 6500
 set_option maxHeartbeats 3800000
 theorem c9b2_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 0 l a H ρ τ y t φ i m) (dv:4∣τ) (lev69:l=2):
- 445000*(a%2)≤437000*(8*a+20*ρ-8*τ)+799000*H-295000*a+203100*y-802700*τ+1078800*max 0 (τ-4)+0*φ+9056000:=by
+ 445000*(a%2)≤437100*(8*a+20*ρ-8*τ)+799070*H-295870*a+203530*y-803550*τ+1079570*max 0 (τ-4)+0*φ+9056000:=by
  have jl:1≤l∧l≤2:=by rw[lev69];decide
  have j:=jl;have jl:l≤2:=j.2
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
@@ -346,7 +344,7 @@ theorem c9b2_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  clear * - big ha ht mh hy pol pl;omega
 theorem c9b2_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 1 l a H ρ τ y t φ i m) (dv:4∣τ) (lev69:l=2):
- 445000*(a%2)≤437000*(8*a+20*ρ-8*τ)+799000*H-295000*a+203100*y-802700*τ+1078800*(if τ=8 then τ else max 0 (τ-4))+0*φ+4527000+116000*i:=by
+ 445000*(a%2)≤437100*(8*a+20*ρ-8*τ)+799070*H-295870*a+203530*y-803550*τ+1079570*(if τ=8 then τ else max 0 (τ-4))+0*φ+4527000+116800*i:=by
  have jl:1≤l∧l≤2:=by rw[lev69];decide
  have j:=jl;have jl:l≤2:=j.2
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
@@ -391,7 +389,7 @@ theorem c9b2_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  clear * - hn pay big ha ht mh hy pol pl;omega
 theorem c9b2_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 2 l a H ρ τ y t φ i m) (dv:4∣τ) (lev69:l=2):
- 445000*(a%2)≤437000*(8*a+20*ρ-8*τ)+799000*H-295000*a+203100*y-802700*τ+1078800*(if τ=8 then τ else max 0 (τ-4))+0*φ+116000*i:=by
+ 445000*(a%2)≤437100*(8*a+20*ρ-8*τ)+799070*H-295870*a+203530*y-803550*τ+1079570*(if τ=8 then τ else max 0 (τ-4))+0*φ+116800*i:=by
  have jl:1≤l∧l≤2:=by rw[lev69];decide
  have j:=jl;have jl:l≤2:=j.2
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
@@ -473,7 +471,7 @@ theorem c9b2_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  by_cases hp:τ=0 <;> grind -ring
 theorem c9b2_3 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 3 l a H ρ τ y t φ i m) (dv:4∣τ) (lev69:l=2):
- 445000*(a%2)≤437000*(8*a+20*ρ-8*τ)+799000*H-295000*a+203100*y-802700*τ+1078800*max 0 (τ-4)+0*φ-4506000:=by
+ 445000*(a%2)≤437100*(8*a+20*ρ-8*τ)+799070*H-295870*a+203530*y-803550*τ+1079570*max 0 (τ-4)+0*φ-4506000:=by
  have jl:1≤l∧l≤2:=by rw[lev69];decide
  have j:=jl;have jl:l≤2:=j.2
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
@@ -499,7 +497,7 @@ theorem c9b2_3 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  rcases (show τ=12∨τ=16∨τ=20 by omega) with rfl|rfl|rfl <;> omega
 theorem c9b2_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 4 l a H ρ τ y t φ i m) (dv:4∣τ) (lev69:l=2):
- 445000*(a%2)≤437000*(8*a+20*ρ-8*τ)+799000*H-295000*a+203100*y-802700*τ+1078800*(if τ=8 then τ else max 0 (τ-4))+0*φ:=by
+ 445000*(a%2)≤437100*(8*a+20*ρ-8*τ)+799070*H-295870*a+203530*y-803550*τ+1079570*(if τ=8 then τ else max 0 (τ-4))+0*φ:=by
  have jl:1≤l∧l≤2:=by rw[lev69];decide
  have j:=jl;have jl:l≤2:=j.2
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
@@ -614,7 +612,7 @@ theorem c9b2_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  have h8:8≤τ:=by omega
  omega
 theorem cert9b2 {h:ℤ} {l:ℕ} (level:h=4) (lev69:l=2):
- Check65 ⟨437000,799000,-295000,203100,-802700,1078800,0⟩ marked70 h l:=by
+ Check65 ⟨437100,799070,-295870,203530,-803550,1079570,0⟩ marked70 h l:=by
  intro k a H ρ τ y t φ i m row dv
  have hi:=row.nn
  have hm:=row.mn
@@ -632,7 +630,7 @@ theorem pay9b2 {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
  (invoice:∀ (p:Mix) (r:Rate),Check65 p r h l→
     r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
  (level:h=4) (lev69:l=2) (infty:A+4*R≤W-4):
- Rate.paid marked70 4293300 W n0 n1 v den E i m:=by
+ Rate.paid marked70 4300310 W n0 n1 v den E i m:=by
  have data:=invoice _ _ (cert9b2 level lev69)
  obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
  unfold Rate.paid;simp only[Rate.total,Mix.eval] at data
@@ -640,3 +638,4 @@ theorem pay9b2 {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
 
 
 end ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
+end ProofsBeta9bTwo69

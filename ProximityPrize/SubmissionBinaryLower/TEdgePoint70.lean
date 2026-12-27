@@ -1,6 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.TEdge70
 import ProximityPrize.SubmissionBinaryLower.TShiftPoint70
 set_option linter.all false
+set_option Elab.async false
 set_option maxHeartbeats 600000
 set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.T60

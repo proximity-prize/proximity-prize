@@ -18,7 +18,7 @@ def lowScope60 (h B:L[X][X]) (e:ℕ) (P Q:I→ L[X]) (a p:I→ℕ) (g:ℕ):ℝ:=
  ((resultant h B 4 e).rootMultiplicity 0:ℝ)-
  3*z^2*(∑i,∑j,kernel P Q (capW a p g 0) i j)
 theorem lowBill60 (e:ℕ) (u:13≤e) (v:e≤15):
- 6*zFlex60 e-(e:ℝ)-(if e=13 then (8:ℝ) else if e=14 then 18 else 123/10)≤(if e=13 then (21:ℝ) else if e=14 then 21 else 27):=by
+ 6*zFlex60 e-(e:ℝ)-(if e=13 then (9:ℝ) else if e=14 then 18 else 123/10)≤(if e=13 then (20:ℝ) else if e=14 then 21 else 27):=by
  interval_cases e<;>norm_num[zFlex60]
 private theorem highVertical63 {S R T A U ρ F:ℝ} (he:13≤e) (hi:e≤15) (hd:0<d) (rn:0≤R)
  (nn:0≤F) (ar:A≤R) (aw:A≤w) (ut:U≤T) (uo:U≤ρ)
@@ -26,7 +26,7 @@ private theorem highVertical63 {S R T A U ρ F:ℝ} (he:13≤e) (hi:e≤15) (hd:
  (vol:3*R+(2*(g:ℝ)+3*d)*T≤(if g=0 then (15:ℝ) else e))
  (bd:∀l:ℝ,S≤3*(etaFlex60 e)^2*ρ+6*etaFlex60 e*A+recovery60 e*g-
      (2*(g:ℝ)+3*d)*R+6*l*(R-zFlex60 e+etaFlex60 e*U)+3*l^2*T):
- S+(if e=13 then (8:ℝ) else if e=14 then 18 else 123/10)*d≤lowCorePrice62 e+F:=by
+ S+(if e=13 then (9:ℝ) else if e=14 then 18 else 123/10)*d≤lowCorePrice62 e+F:=by
  have ev:(if g=0 then (15:ℝ) else e)≤15:=by split<;>norm_cast<;>omega
  have vn:0≤2*(g:ℝ)+3*d:=by positivity
  have box:=vol.trans ev
@@ -67,13 +67,12 @@ theorem Bench.lowCore60 (v:Bench h B e P Q a p x g)
   (tr:Trial H 4 P Q p w) (pos:0<d∨0<g)
   {ρ F:ℝ} (nn:0≤F)
   (kind:(w=1∧ρ=1)∨(w=2∧ρ=5/6∧d=0∧fan54 P Q p 5) ∨
-   (w=3∧ρ=1/2∧d=0∧(if e=14 then 0 else 1)≤F∧shared53 P Q p) ∨
-   (w=4∧ρ=1/2∧((if e=14 then 7 else 8)≤F∨0<d)∧shared53 P Q p))
+   (w=4∧ρ=1/2∧shared53 P Q p))
   (fd:f.natDegree≤5)
   (fp:0<d→f.map (evalRingHom 0)≠0)
-  (fa:0<d→∀i,X^(a i)∣form f 5 (P i) (Q i))
-  (via:0<d→w=4→Trial f 5 P Q p 2):
-  lowScope60 h B e P Q a p g≤lowCorePrice62 e+F+(if e=13 then (21:ℝ) else if e=14 then 21 else 27)*d:=by
+  (fa:0<d∨w=4→∀i,X^(a i)∣form f 5 (P i) (Q i))
+  (via:w=4→Trial f 5 P Q p 2):
+  lowScope60 h B e P Q a p g≤lowCorePrice62 e+F+(if e=13 then (20:ℝ) else if e=14 then 21 else 27)*d:=by
  obtain ⟨u,eq,rc⟩:=v.toWall.reduce fac
  let M:=capW a p g 0
  let V:=2*g+3*d
@@ -98,7 +97,7 @@ theorem Bench.lowCore60 (v:Bench h B e P Q a p x g)
   exact raw j
  have cov:lowCover60 p ρ (kernel P Q M):=by
   intro η
-  rcases kind with ⟨_,rfl⟩|⟨_,rfl,_,fan⟩|⟨_,rfl,_,_,sh⟩|⟨_,rfl,_,sh⟩
+  rcases kind with ⟨_,rfl⟩|⟨_,rfl,_,fan⟩|⟨_,rfl,sh⟩
   ·simpa using tr.covered v.pq (fun i=>show p i≤M i by have:=pm i;omega) η
   ·have r:=cover54 tr v.pq pm fan (.inr (.inl rfl)) η
    norm_num at r ⊢;exact r
@@ -110,8 +109,8 @@ theorem Bench.lowCore60 (v:Bench h B e P Q a p x g)
    ((resultant H B 4 e).rootMultiplicity 0:ℝ)-3*z^2*∑i,∑j,kernel P Q M i j+recovery60 e*g
  have n:(Fintype.card I:ℝ)≠0:=by positivity
  have zn:z*Fintype.card I=zFlex60 e:=div_mul_cancel₀ _ n
- have transfer (r:S+(if e=13 then (8:ℝ) else if e=14 then 18 else 123/10)*d≤lowCorePrice62 e+F):lowScope60 h B e P Q a p g≤
-    lowCorePrice62 e+F+(if e=13 then (21:ℝ) else if e=14 then 21 else 27)*d:=by
+ have transfer (r:S+(if e=13 then (9:ℝ) else if e=14 then 18 else 123/10)*d≤lowCorePrice62 e+F):lowScope60 h B e P Q a p g≤
+    lowCorePrice62 e+F+(if e=13 then (20:ℝ) else if e=14 then 21 else 27)*d:=by
   have ss:(∑i,(a i:ℝ))=∑i,((shade a d i:ℝ)+(d:ℝ)):=by
    apply Finset.sum_congr rfl
    intro i _
@@ -127,16 +126,15 @@ theorem Bench.lowCore60 (v:Bench h B e P Q a p x g)
  have ks (i:I):shade a d i+V=shade a d i+V:=rfl
  have en:(0:ℝ)≤6*etaFlex60 e:=by unfold etaFlex60;split_ifs<;>norm_num
  by_cases gg:0<g
- ·obtain ⟨R,T,A,U,rn,tn,an,_,ar,aw,ut,uo,vol,bd⟩:=data.lowDual60 mp tr ks (.inr rfl)
+ ·obtain ⟨R,T,A,U,rn,tn,an,_,ar,aw,via2,ut,uo,vol,bd⟩:=data.lowProjectedPair67 mp tr ks (.inr rfl)
    (le_refl V) v.bd (v.prim gg) raw (etaFlex60 e) ρ en cov
   unfold V at vol bd
   push_cast at vol bd
   have vo:3*R+2*(g:ℝ)*T≤e:=by linarith only[vol,mul_nonneg (Nat.cast_nonneg (α:=ℝ) d) tn]
   by_cases wide:0<d
   ·refine highVertical63 (g:=g) v.room he wide rn nn ar aw ut uo ?_ (by intro;omega) (by rw[if_neg (by omega)];exact vol) ?_
-   ·rcases kind with h|⟨_,_,h,_⟩|⟨_,_,h,_⟩|⟨u,r,_⟩
+   ·rcases kind with h|⟨_,_,h,_⟩|⟨u,r,_⟩
     ·exact .inl h
-    ·omega
     ·omega
     exact .inr ⟨u,r⟩
    intro l
@@ -144,47 +142,46 @@ theorem Bench.lowCore60 (v:Bench h B e P Q a p x g)
    rw[zn] at b
    unfold S
    linarith only[b]
-  have flat:(if e=13 then (8:ℝ) else if e=14 then 18 else 123/10)*d=0:=by
+  have flat:(if e=13 then (9:ℝ) else if e=14 then 18 else 123/10)*d=0:=by
    rw[show d=0 by omega]
    simp
   rw[flat,add_zero]
-  refine lowPositive60 gg v.room he rn an ar tn ut (D:=3*d) (by positivity) vo aw uo nn ?_ ?_
-  ·rcases kind with ⟨rfl,rfl⟩|⟨rfl,rfl,_⟩|⟨rfl,rfl,_,hf,_⟩|⟨rfl,rfl,hf|hd,_⟩
-   ·exact .inl ⟨by norm_num,rfl⟩
-   ·exact .inr (.inl ⟨by norm_num,rfl⟩)
-   ·exact .inr (.inr (.inl ⟨by norm_num,rfl,hf⟩))
-   ·exact .inr (.inr (.inr (.inl ⟨by norm_num,rfl,hf⟩)))
-   exact .inr (.inr (.inr (.inr ⟨by norm_num,rfl,by
-    linarith only[show (1:ℝ)≤d by exact_mod_cast hd]⟩)))
+  have lim:∃W ρ':ℝ,A≤W∧ρ≤ρ'∧((W=1∧ρ'=1)∨(W=2∧ρ'=5/6)):=by
+   rcases kind with ⟨rfl,rfl⟩|⟨rfl,rfl,_⟩|⟨u,rfl,_⟩
+   ·exact ⟨1,1,by simpa using aw,le_rfl,.inl ⟨rfl,rfl⟩⟩
+   ·exact ⟨2,5/6,by simpa using aw,le_rfl,.inr ⟨rfl,rfl⟩⟩
+   refine ⟨2,5/6,via2 ⟨f,fd,?_,via u⟩,by norm_num,.inr ⟨rfl,rfl⟩⟩
+   intro i
+   exact dvd_trans (pow_dvd_pow _ (by have:=eq i;omega:shade a d i≤a i)) (fa (.inr u) i)
+  obtain ⟨W,ρ',aw',wide',case'⟩:=lim
+  refine lowPositive60 gg v.room he rn an ar tn ut (D:=3*d) (by positivity) vo aw' (uo.trans wide') nn case' ?_
   intro l
   have b:=bd z l
   rw[zn] at b
   unfold S
-  linarith only[b]
+  linarith only[b,mul_le_mul_of_nonneg_left wide' (show 0≤3*(etaFlex60 e)^2 by positivity)]
  have hd:0<d:=by omega
  have pay(i:I):X^(1*shade a d i+d)∣form f 5 (P i) (Q i):=by
-  apply dvd_trans _ (fa hd i)
+  apply dvd_trans _ (fa (.inl hd) i)
   exact pow_dvd_pow _ (by have:=eq i;omega)
  obtain ⟨R,T,A,U,rn,tn,an,_,ar,aw,via2,ut,uo,vol,bd⟩:=data.lowProjectedPair67 mp tr ks (.inl rfl)
    (show d≤V by unfold V;omega) fd (fp hd) pay (etaFlex60 e) ρ en cov
  have g0:g=0:=by omega
  have he':=v.room
  refine highVertical63 (g:=g) he' he hd rn nn ar aw ut uo ?_ ?_ ?_ ?_
- ·rcases kind with h|⟨_,_,h,_⟩|⟨_,_,h,_⟩|⟨u,r,_⟩
+ ·rcases kind with h|⟨_,_,h,_⟩|⟨u,r,_⟩
   ·exact .inl h
-  ·omega
   ·omega
   exact .inr ⟨u,r⟩
  ·intro _
-  rcases kind with ⟨hw,_⟩|⟨_,_,h,_⟩|⟨_,_,h,_⟩|⟨u,_⟩
+  rcases kind with ⟨hw,_⟩|⟨_,_,h,_⟩|⟨u,_⟩
   ·rw[hw] at aw
    norm_num at aw
    linarith only[aw]
   ·omega
-  ·omega
-  refine via2 ⟨f,fd,?_,via hd u⟩
+  refine via2 ⟨f,fd,?_,via u⟩
   intro i
-  exact dvd_trans (pow_dvd_pow _ (by have:=eq i;omega:shade a d i≤a i)) (fa hd i)
+  exact dvd_trans (pow_dvd_pow _ (by have:=eq i;omega:shade a d i≤a i)) (fa (.inl hd) i)
  ·rw[g0]
   norm_num at vol ⊢
   linarith only[vol]
@@ -224,75 +221,6 @@ theorem slopeTwo60 {A B D:L[X]} (src:h=C A*X^4+C B*X^2+C D)
  rw[show (3:ℕ)=1+2 by decide,pow_add,pow_one] at q
  exact (mul_dvd_mul_iff_right (pow_ne_zero _ X_ne_zero)).mp q
 variable [Nonempty I] [Infinite L]
-theorem altFee60 {A B D T:L[X]} {n:ℕ}
-  (src:h=C A*X^4+C B*X^2+C D)
-  (le:n≤3) (thin:¬X^n∣B):
-  ∃R:L[X],X^2∣R-T∧¬X^(n+4)∣h.eval R:=by
- by_cases yes:X^(n+4)∣h.eval T
- case neg=>exact ⟨T,by rw[sub_self];exact dvd_zero _,yes⟩
- refine ⟨T+X^2,by rw[add_sub_cancel_left],fun d=>thin ?_⟩
- rw[walk51 src,←pow_mul,←pow_mul] at d
- have b:X^(n+4)∣B*X^(2*2):=
-  (dvd_add_right (dvd_mul_of_dvd_right (pow_dvd_pow _ (by omega:n+4≤2*4)) A)).mp
-   ((dvd_add_right yes).mp d)
- rw[pow_add] at b
- exact (mul_dvd_mul_iff_right (pow_ne_zero 4 X_ne_zero)).mp b
-theorem nearFee60 {A B D T:L[X]} (src:h=C A*X^4+C B*X^2+C D)
-  (h3:¬(X^2∣B∧X^4∣h.eval (C x))) (tx:T.eval 0=x):
-  ∃R:L[X],X^2∣R-T∧¬X^6∣h.eval R:=by
- by_cases y:X^2∣B
- case neg=>exact altFee60 src (by decide) y
- refine ⟨T,by rw[sub_self];exact dvd_zero _,fun d=>h3 ⟨y,?_⟩⟩
- have t:X∣T-C x:=by rw[X_dvd_iff,coeff_zero_eq_eval_zero,eval_sub,tx,eval_C,sub_self]
- have c:=walk51 src (C x) (T-C x)
- rw[add_sub_cancel] at c
- have u: X^4∣h.eval T:=(pow_dvd_pow _ (by decide:4≤6)).trans d
- rw[c] at u
- apply (dvd_add_left (dvd_add (dvd_mul_of_dvd_right (pow_dvd_pow_of_dvd t 4) A) ?_)).mp u
- rw[show (4:ℕ)=2+2 from rfl,pow_add]
- exact mul_dvd_mul y (pow_dvd_pow_of_dvd t 2)
-theorem liftFee60 {w n:ℕ}
-  (hd:h.natDegree=4) (pq:∀i,(P i).eval 0≠0∨(Q i).eval 0≠0)
-  (hit:∀i,p i=if (P i).eval 0=x*(Q i).eval 0 then 1 else 0) (sh:shared53 P Q p)
-  (up:∀T:L[X],T.eval 0=x→∃R:L[X],X^2∣R-T∧¬X^(n+1)∣h.eval R):
-  Route54 h 4 P Q p w ((n:ℝ)/2):=by
- refine .inr ⟨by positivity,?_⟩
- intro i hi
- have e:(P i).eval 0=x*(Q i).eval 0:=by by_contra ne;simp[hit,ne] at hi
- have nz:(Q i).eval 0≠0:=by
-  rcases pq i with o|o
-  ·exact right_ne_zero_of_mul (e ▸ o)
-  exact o
- have cop:IsCoprime (Q i) (X^2):=by
-  apply IsCoprime.pow_right
-  apply IsCoprime.symm
-  exact irreducible_X.coprime_iff_not_dvd.mpr (by rw[X_dvd_iff,coeff_zero_eq_eval_zero];exact nz)
- obtain ⟨a,b,eq⟩:=cop
- let T:=a*P i
- have t:X^2∣T*Q i-P i:=⟨-b*P i,by
-  unfold T
-  linear_combination P i*eq⟩
- have tx:T.eval 0=x:=by
-  have d:X∣T*Q i-P i:=(dvd_pow_self _ (by decide:2≠0)).trans t
-  rw[X_dvd_iff,coeff_zero_eq_eval_zero,eval_sub,eval_mul,sub_eq_zero,e] at d
-  exact mul_right_cancel₀ nz d
- obtain ⟨R,rt,no⟩:=up T tx
- have hn:h.eval R≠0:=by intro hz;exact no (hz ▸ dvd_zero _)
- have hc:(h.eval R).rootMultiplicity 0≤ n:=by
-  by_contra! h
-  apply no
-  simpa using (le_rootMultiplicity_iff (a:=(0:L)) hn).mp h
- refine ⟨R,by rwa [form_one _ _ _ hd.le],?_,?_⟩
- ·rw[form_one _ _ _ hd.le]
-  linarith only[show ((h.eval R).rootMultiplicity 0:ℝ)≤n by exact_mod_cast hc]
- intro j hj
- apply (IsCoprime.symm (show IsCoprime (Q i) (X^2) from ⟨a,b,eq⟩)).dvd_of_dvd_mul_left
- rw[show Q i*(R*Q j-P j)=(R-T)*(Q i*Q j)+(T*Q i-P i)*Q j+(P i*Q j-Q i*P j) by ring]
- exact dvd_add (dvd_add (dvd_mul_of_dvd_left rt _) (dvd_mul_of_dvd_left t _)) (sh i j hi hj)
-def lowMarker60 (d:ℕ) (A₂:L[X]) (h:BiPoly L) (x:L):ℝ:=
- if d=0∧X^2∣A₂∧X^4∣h.eval (C x) then (if X^3∣A₂ then 23 else 7) else 0
-theorem lowMarkerNN60 (d:ℕ) (A₂:L[X]) (h:BiPoly L) (x:L):
- 0≤lowMarker60 d A₂ h x:=by unfold lowMarker60;split_ifs<;>norm_num
 theorem lowOne60 (r:Repair h B e P Q a p 1 0 0 0):
  lowScope60 h B e P Q a p 0≤lowCorePrice62 e:=by
  have cap (i:I):3*a i+0+0*p i≤capW a p 0 0 i:=by unfold capW capV;omega

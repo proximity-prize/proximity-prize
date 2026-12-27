@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.FourthJetCharge49
-
 set_option linter.all false
-
+set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 set_option maxHeartbeats 3500000
 set_option maxRecDepth 5000
@@ -158,7 +157,4 @@ theorem TPoint47.price49 {kind:TerminalSiteKind} {n:TerminalPointNumbers} {d B m
   exact .inr (by nlinarith only[ht,hH,show 8≤ b by omega])
 theorem MoveAt48.charge49 {db dt:ℤ} {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   (a:MoveAt48 db dt kind n) (pr:TerminalPointRows kind n):MoveCharge49 db dt kind n:=by
- rcases a with ⟨rfl,rfl⟩|⟨rfl,h⟩|⟨rfl,d,B,m,rfl,h⟩
- ·exact MoveCharge49.free pr
- ·exact h.charge49 pr
- ·exact h.price49 pr
+ rcases a with ⟨rfl,rfl⟩|⟨rfl,h⟩|⟨rfl,d,B,m,rfl,h⟩;exact MoveCharge49.free pr;exact h.charge49 pr;exact h.price49 pr

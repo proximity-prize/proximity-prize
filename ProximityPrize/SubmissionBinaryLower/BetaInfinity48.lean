@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.BetaKOne42
-
 set_option linter.all false
-
+set_option Elab.async false
 section
 section
 namespace ProximityPrize.SubmissionBinaryLower.BetaKernel.NativeTypes
@@ -458,9 +457,6 @@ def betaD (a ρ τ:ℤ):ℤ:=8*a+20*ρ-8*τ
 def betaNodeL (k:ℕ) (a ρ τ:ℤ):ℤ:=betaD a ρ τ+betaNodeIndicator k
 end
 section
-def jointIndicator42 (k:ℕ):ℤ:=
- if k=0 then 7417000 else if k=1 then 3694412 else if k=3 then -3738644 else 0
-def penalty47 (k:ℕ) (a:ℤ):=if k=2∧1≤ a then (25948:ℤ) else 0
 theorem node_polar48 {k:ℕ} {a H ρ τ y θ γ m:ℤ}
   (B:BetaNodeOrders k a H ρ τ y θ γ m):
   (τ=0∧a≤ betaD a ρ τ+betaNodePoleAllowance k) ∨

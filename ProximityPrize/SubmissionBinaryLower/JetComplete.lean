@@ -1,7 +1,6 @@
 import Mathlib.Tactic
-
 set_option linter.all false
-
+set_option Elab.async false
 section UnitJetInterface
 namespace ProximityPrize.SubmissionBinaryLower.FifthJet
 inductive Branch where

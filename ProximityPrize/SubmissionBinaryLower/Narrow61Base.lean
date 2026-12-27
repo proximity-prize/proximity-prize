@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.NarrowStart67
-
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 section
 set_option maxHeartbeats 1800000
@@ -1190,11 +1189,7 @@ theorem general_obstruction (η : BF64 →+* F)
     have h0 : a2.coeff 0 = 0 := kill_a2 0 (by decide) d0'
     apply ha2nz
     ext n
-    rcases n with _ | _ | _ | n
-    · exact h0
-    · exact h1
-    · exact h2
-    · exact coeff_eq_zero_of_natDegree_lt (by omega)
+    rcases n with _ | _ | _ | n;exact h0;exact h1;exact h2;exact coeff_eq_zero_of_natDegree_lt (by omega)
   -- Now a1 ≠ 0! Do exact 6-step descent s = 5, 4, 3, 2, 1, 0!
   have kill_d5 (s : ℕ) (hs : s ≤ 5) (ha2 : a2.natDegree ≤ s / 2) (ha1 : a1.natDegree ≤ s / 2)
       (h5 : (a2 * b1 + a1 * b2).natDegree ≤ s) : (a2 * b1 + a1 * b2).coeff s = 0 := by
@@ -1226,11 +1221,7 @@ theorem general_obstruction (η : BF64 →+* F)
   obtain ⟨_, a1_0⟩ := kill_even 0 (by decide) da2_0 da1_0 d5_0 rfl
   apply ha1z
   ext n
-  rcases n with _ | _ | _ | n
-  · exact a1_0
-  · exact a1_1
-  · exact a1_2
-  · exact coeff_eq_zero_of_natDegree_lt (by omega)
+  rcases n with _ | _ | _ | n;exact a1_0;exact a1_1;exact a1_2;exact coeff_eq_zero_of_natDegree_lt (by omega)
 
 -- Main algebraic obstruction 2: a2 = a1 = 0, c0 ≠ 0
 theorem a2a1_zero_obstruction (η : BF64 →+* F)
@@ -1367,11 +1358,7 @@ theorem a2a1_zero_obstruction (η : BF64 →+* F)
       exact eq_zero_of_pow_eq_zero (show c0.coeff 0 ^ 258 = 0 by linear_combination h)
     apply hc0
     ext n
-    rcases n with _ | _ | _ | n
-    · exact c0z
-    · exact c1
-    · exact c2
-    · exact coeff_eq_zero_of_natDegree_lt (by omega)
+    rcases n with _ | _ | _ | n;exact c0z;exact c1;exact c2;exact coeff_eq_zero_of_natDegree_lt (by omega)
   -- Case 2: b2 ≠ 0! Step down d = 2, 1, 0 via solve56!
   have stepA (d : ℕ) (hd : d ≤ 2) (hb2 : b2.natDegree ≤ d) (hb1 : b1.natDegree ≤ d)
       (hc : c0.natDegree ≤ d) :
@@ -1491,11 +1478,7 @@ theorem a2a1_zero_obstruction (η : BF64 →+* F)
   obtain ⟨_, _, c0_0⟩ := stepA 0 (by decide) db2_0 db1_0 dc0_0
   apply hc0
   ext n
-  rcases n with _ | _ | _ | n
-  · exact c0_0
-  · exact c0_1
-  · exact c0_2
-  · exact coeff_eq_zero_of_natDegree_lt (by omega)
+  rcases n with _ | _ | _ | n;exact c0_0;exact c0_1;exact c0_2;exact coeff_eq_zero_of_natDegree_lt (by omega)
 
 end BitHelpers
 end Narrow61

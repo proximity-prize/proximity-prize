@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfWeightedResultant
-
 set_option linter.all false
-
+set_option Elab.async false
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
 section
@@ -103,9 +102,7 @@ theorem raw_deck47 (E:List (Event L)) (distinct:E.Pairwise (fun x y=>x.1≠y.1))
    wt:=w
    pos:=by
     intro k hk
-    rcases Finset.mem_insert.mp hk with rfl | hk
-    ·exact nonempty _ (List.mem_cons_self ..)
-    ·exact d.pos _ hk
+    rcases Finset.mem_insert.mp hk with rfl | hk;exact nonempty _ (List.mem_cons_self ..);exact d.pos _ hk
    unit:=by
     intro k hk
     rcases Finset.mem_insert.mp hk with rfl | hk
@@ -156,9 +153,7 @@ noncomputable def overlay (d e:Deck L):Deck L where
  wt:=fun k => (if k∈d.keys then d.wt k else 0)+(if k∈e.keys then e.wt k else 0)
  pos:=by
   intro k hk
-  rcases Finset.mem_union.mp hk with h|h
-  ·exact d.pos _ h
-  ·exact e.pos _ h
+  rcases Finset.mem_union.mp hk with h|h;exact d.pos _ h;exact e.pos _ h
  unit:=by
   intro k hk
   constructor

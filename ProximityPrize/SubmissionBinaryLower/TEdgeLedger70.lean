@@ -1,7 +1,8 @@
 import ProximityPrize.SubmissionBinaryLower.EdgeBill70
-import ProximityPrize.SubmissionBinaryLower.OrderBills69
+import ProximityPrize.SubmissionBinaryLower.AuxCaps70
 import ProximityPrize.SubmissionBinaryLower.TEdge70
 set_option linter.all false
+set_option Elab.async false
 set_option maxHeartbeats 3700000
 set_option maxRecDepth 7600
 namespace ProximityPrize.SubmissionBinaryLower.T60

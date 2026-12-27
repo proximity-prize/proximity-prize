@@ -1,8 +1,179 @@
+import ProximityPrize.SubmissionBinaryLower.Beta9bTwo69
+
+import ProximityPrize.SubmissionBinaryLower.BetaTapeOne70
+
+import ProximityPrize.SubmissionBinaryLower.BetaTapeSecond70
+
+import ProximityPrize.SubmissionBinaryLower.BetaUniformFirst69
+
 import ProximityPrize.SubmissionBinaryLower.BetaInfinity48
 import ProximityPrize.SubmissionBinaryLower.PointExtension68
 import ProximityPrize.SubmissionBinaryLower.BetaDirectBase6436
-
 set_option linter.all false
+set_option Elab.async false
+section ProofsBetaLocal9bStep63
+set_option linter.all false
+set_option Elab.async false
+namespace ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
+open B6407NativePlace.Jet60
+set_option maxRecDepth 6500
+set_option maxHeartbeats 3800000
+theorem pay9b {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
+ (b:Bounds W A R H Y₀ S U C B)
+ (invoice:∀ (p:Mix) (r:Rate),Check65 p r h l→
+    r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
+ (level:h=4) (jl:1≤l∧l≤2) (infty:A+4*R≤W-4):
+ Rate.paid marked70 4300310 W n0 n1 v den E i m:=by
+ rcases (show l=1∨l=2 by omega) with h₁|h₂
+ ·exact pay9b1 b invoice level h₁ infty
+ exact pay9b2 b invoice level h₂ infty
+end ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
+end ProofsBetaLocal9bStep63
+
+section ProofsBetaLocal2Step63
+set_option linter.all false
+set_option Elab.async false
+namespace ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
+open B6407NativePlace.Jet60
+set_option maxHeartbeats 3000000
+theorem payEarly68 {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l j:ℕ}
+ (b:Bounds W A R H Y₀ S U C B)
+ (invoice:∀ (p:Mix) (r:Rate),CheckTape68 p r h l j→
+    r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
+ (level:h=1∨h=2) (jl:l=5):
+ Rate.paid corrected65 3999910 W n0 n1 v den E i m:=by
+ subst l
+ obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
+ unfold Rate.paid
+ rcases level with rfl|rfl
+ ·have data:=invoice _ _ (certOne68 (j:=j) trivial)
+  simp only[Rate.total,Mix.eval] at data
+  rcases ha with ha|ha<;>linarith only[hm,hu,hy,he,hc,hn,hb,data,ha]
+ rcases (show j=0∨j=1∨2≤j by omega) with sj|sj|sj
+ ·have data:=invoice _ _ (certFirst68 sj)
+  simp only[Rate.total,Mix.eval] at data
+  rcases ha with ha|ha<;>linarith only[hm,hu,hy,he,hc,hn,hb,data,ha]
+ ·have data:=invoice _ _ (certSecond68 sj)
+  simp only[Rate.total,Mix.eval] at data
+  rcases ha with ha|ha<;>linarith only[hm,hu,hy,he,hc,hn,hb,data,ha]
+ ·have data:=invoice _ _ (certLater68 sj)
+  simp only[Rate.total,Mix.eval] at data
+  rcases ha with ha|ha<;>linarith only[hm,hu,hy,he,hc,hn,hb,data,ha]
+end ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
+end ProofsBetaLocal2Step63
+
+section ProofsBetaUniform69
+set_option linter.all false
+set_option Elab.async false
+section UnitBetaHigh65
+namespace ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
+open B6407NativePlace.Jet60
+set_option maxRecDepth 7000
+set_option maxHeartbeats 6000000
+
+theorem uniform65_3 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
+ (s:Site 3 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=4) (pole:Pole72 a H ρ τ):
+ 771437*(a%2)≤512100*(8*a+20*ρ-8*τ)+145600*H-242400*a+7200*τ-3965149:=by
+ have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
+ have mh:=s.mid (by decide)
+ have f:=s.fl (by omega)
+ have az:=f.az (by omega)
+ have sz:=f.sz (by omega)
+ have rz:=f.rz (by omega)
+ have hrz:(a+y+ρ-2*τ+t)%4=0:=by clear * - az sz rz;omega
+ have uz:=f.uz (by omega)
+ have hru:(a+y+ρ-2*τ+3*t)%8=0:=by clear * - az sz rz uz;omega
+ obtain ⟨d,sim,tr⟩:=s.tri rfl
+ have hy:=s.node (by decide)
+ clear * - ha ht tt mh d sim hy
+ omega
+theorem uniform65_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
+ (s:Site 4 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=4) (pole:Pole72 a H ρ τ):
+ 771437*(a%2)≤512100*(8*a+20*ρ-8*τ)+145600*H-242400*a+7200*τ:=by
+ have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
+ have mh:=s.mid (by decide)
+ have f:=s.fl (by omega)
+ have az:=f.az (by omega)
+ have sz:=f.sz (by omega)
+ have rz:=f.rz (by omega)
+ have hrz:(a+y+ρ-2*τ+t)%4=0:=by clear * - az sz rz;omega
+ have uz:=f.uz (by omega)
+ have hru:(a+y+ρ-2*τ+3*t)%8=0:=by clear * - az sz rz uz;omega
+ obtain ⟨⟨yl,yh⟩,yu,d,do0,pol,pos,mi,tr1,tr2⟩:=s.out rfl
+ obtain ⟨_,_,ext0,ext1,ext2,_⟩:=s.extra rfl
+ by_cases zero:τ=0
+ · subst τ
+   have z0:8*a+20*ρ-8*0=0→a=0:=fun e=>ext0 e rfl
+   have pole:=pole.1
+   unfold Pole65 at pole
+   have bound68:a≤8*a+20*ρ+20:=by clear * - pole;omega
+   clear * - ha tt mh yl yh d pol z0 bound68 sz az hrz hru
+   by_cases enough:8≤8*a+20*ρ
+   ·clear * - ha mh yl yh pol bound68 enough
+    omega
+   have cases68:8*a+20*ρ=0∨8*a+20*ρ=4:=by clear * - d enough;omega
+   rcases cases68 with hz|hz
+   ·have aa:a=0:=z0 (by omega)
+    omega
+   ·have choices:a=3∨a=8∨a=13∨a=18∨a=23:=by clear * - ha hz bound68;omega
+    clear * - choices hz tt sz pol yl yh az hrz hru mh
+    rcases choices with rfl|rfl|rfl|rfl|rfl <;> omega
+ have big:64≤τ:=by clear * - dv ht zero;omega
+ have hy:=yu (by omega)
+ have pol':a≤8*a+20*ρ-8*τ∨4*a≤8*a+20*ρ-8*τ+4*H+16:=by clear * - pol hy;omega
+ have cc:=clip72 s (by omega) (by omega) rfl (by omega) (by omega) pol' pole (by omega)
+ by_cases de:8*a+20*ρ-8*τ=0
+ · obtain ⟨hH,ho⟩:=pos (by omega) de
+   have tiny68:2*a≤τ:=by
+    by_contra! large
+    have steps:=s.law64 (by omega) (by omega)
+    have aa:3≤a:=by clear * - big large;omega
+    have th:3≤t:=by clear * - hH tt hy aa;omega
+    apply steps.stop3 (by omega) (by clear * - aa de big hy;omega)
+      (by clear * - hH de big hy ha;omega) (by omega) (by omega) _ th _
+    ·unfold levelBudget64
+     clear * - de aa th big hy
+     omega
+    ·unfold root1
+     clear * - de tt hH big large hy
+     omega
+   have gap69:a=2→128≤τ:=by clear * - dv de big;omega
+   have edge71:a=2→H=2→256≤τ:=by clear * - dv de big tt hy hru;omega
+   clear * - edge71 gap69 de hH ho cc hy big ha tiny68
+   by_cases odd:a%2=1
+   ·omega
+   rcases (show a=0∨a=2∨4≤a by clear * - ha odd;omega) with h|h|h <;> omega
+ have good:4≤8*a+20*ρ-8*τ:=by clear * - de d;omega
+ have h:=ample65 big (by omega) good pol' (by omega) cc
+ clear * - h;omega
+theorem certUniform65 {h:ℤ} {l:ℕ} (level:64∣h) (jl:l=4):
+ CheckCut72 ⟨512100,145600,-242400,0,7200,0,0⟩ steep69 h l:=by
+ intro k a H ρ τ y t φ i m row dv pole
+ have hi:=row.nn;have hm:=row.mn;have cap:=row.kind
+ have dw:=level.trans dv
+ interval_cases k
+ ·have c:=uniform65_0 row dw jl pole;simp [steep69,Rate.pen,Rate.node,Mix.eval];omega
+ ·have c:=uniform65_1 row dw jl pole;simp [steep69,Rate.pen,Rate.node,Mix.eval];omega
+ ·have c:=uniform65_2 row dw jl pole;simp [steep69,Rate.pen,Rate.node,Mix.eval];omega
+ ·have c:=uniform65_3 row dw jl pole;simp [steep69,Rate.pen,Rate.node,Mix.eval];omega
+ ·have c:=uniform65_4 row dw jl pole;simp [steep69,Rate.pen,Rate.node,Mix.eval];omega
+theorem payUniform65 {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
+ (b:Bounds W A R H Y₀ S U C B)
+ (invoice:∀ (p:Mix) (r:Rate),CheckCut72 p r h l→
+    r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
+ (level:64∣h) (jl:l=4):
+ Rate.paid steep69 4089580 W n0 n1 v den E i m:=by
+ have data:=invoice _ _ (certUniform65 level jl)
+ obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
+ unfold Rate.paid;simp only[Rate.total,Mix.eval] at data
+ rcases ha with ha|ha<;>linarith only[hm,hu,hy,he,hc,hn,hb,data,ha]
+end ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
+end UnitBetaHigh65
+end ProofsBetaUniform69
+
+section ProofsBetaMarkedPayer70
+set_option linter.all false
+set_option Elab.async false
 section
 set_option linter.all false
 
@@ -83,13 +254,13 @@ abbrev threeDepth:ℕ:=794
 abbrev finiteDepth:ℕ:=315
 abbrev ordinateCap:ℕ:=8328
 abbrev priceDegree:ℕ:=15728
-abbrev priceWeight:ℕ:=17032604463
-abbrev priceGap:ℕ:=175424999
-abbrev auxSeed (q:ℕ):=861997361*q
-abbrev priceSeed (q:ℕ):=862075061*q
+abbrev priceWeight:ℕ:=17038580803
+abbrev priceGap:ℕ:=177274999
+abbrev auxSeed (q:ℕ):=852932169*q
+abbrev priceSeed (q:ℕ):=853009869*q
 abbrev priceBudget (q:ℕ):=5939900000000000000*q
 def priceWitness6430 (q:ℕ):CapWitness:=
- ⟨true,671,10687086592,102,176,428389,6889204575,(if q=1 then 17574194015 else 31704866806),0,0⟩
+ ⟨true,678,10904687084,100,174,428311,6962921353,(if q=1 then 17865511285 else 32250642967),0,0⟩
 theorem priced_check_6430 (q:ℕ) (hq:q=1∨q=2):
   Binary6407NativeCaps.allowance base priceDegree priceWeight priceGap q (priceSeed q)
    (priceBudget q) (priceWitness6430 q)=true:=by
@@ -101,7 +272,7 @@ theorem height_budget (q H:ℕ) (height:H≤42*q):
 def sourceWeight (nReg nThree nFinite:ℕ):ℕ:=
  2*(base*A6430+(regularDepth*nReg+threeDepth*nThree)+finiteDepth*nFinite)-1
 theorem cleaned_weight {W WF nReg nThree nFinite:ℕ}
-  (wf:WF≤5661500) (three:nFinite≤45000) (hv:nThree≤89563)
+  (wf:WF≤5664000) (three:nFinite≤45000) (hv:nThree≤90698)
   (raw:W+2*regularDepth*nReg≤ sourceWeight nReg nThree nFinite+slopeCap*(WF-1048574)):
   W≤ priceWeight:=by
  have raw':=raw.trans (Nat.add_le_add_left
@@ -118,7 +289,7 @@ theorem cleaned_deficit (W WF nReg nThree nFinite fits fitFinite:ℕ)
   (G lineSum charge:ℤ)
   (raw:W+2*regularDepth*nReg≤ sourceWeight nReg nThree nFinite+slopeCap*(WF-1048574))
   (full:nFinite≤ fitFinite+45000) (wf:1048574≤ WF)
-  (gap:G<79501) (rootGap:G=(WF:ℤ)-1048574-charge)
+  (gap:G<80501) (rootGap:G=(WF:ℤ)-1048574-charge)
   (order:(2*base:ℤ)*fits+2*threeDepth*nThree+2*finiteDepth*fitFinite+slopeCap*charge≤ lineSum):
   (W:ℤ)-lineSum+2*base*(fits-(A6430:ℤ))≤ priceGap:=by
  have sp:1≤2*(base*A6430+(regularDepth*nReg+threeDepth*nThree)+finiteDepth*nFinite):=by
@@ -250,9 +421,7 @@ private theorem regular_site {u₀ u₁:I→K} {q:ℕ} {marks:Bool} (f:Model u�
 private theorem finite_site {u₀ u₁:I→K} {q:ℕ} {marks:Bool} (f:Model u₀ u₁ q)
   (i:I) (hit:i∈selected46 f):missed f i marks=315:=by
  have ex:exceptional f i:=by
-  rcases Finset.mem_union.mp (selected46_sub hit) with ht | h₁
-  ·exact (mem_thinTwos46.mp ht).2.1
-  ·exact (mem_shallowOnes.mp h₁).2.1
+  rcases Finset.mem_union.mp (selected46_sub hit) with ht | h₁;exact (mem_thinTwos46.mp ht).2.1;exact (mem_shallowOnes.mp h₁).2.1
  have hr:i ∉ regular f:=fun m=> (Finset.mem_filter.mp m).2.2 ex
  simp[missed,hr,hit,finiteDepth]
 private theorem tests_const {R:Type} [Fintype R] (m:R→ℕ) (s J T:ℕ)
@@ -527,19 +696,19 @@ private theorem tail_debt (n₁ n₂ n₄ T H:ℕ) (ht:H≤ T):
  rw[add_sub_add_comm,add_sub_add_comm]
  rw[←add_assoc];exact add_le_add (add_le_add a b) c
 def affineWeight (n₀ n₁ n₃ E f:ℤ):ℤ:=
- 11733890167-1624*(n₀+n₁+E)-36*n₃+630*f
+ 11733439127-1624*(n₀+n₁+E)-36*n₃+630*f
 def sourcePart (q h:ℕ) (W tau:ℤ):ℤ:=
- let T:ℤ:=861997361*q
+ let T:ℤ:=852932169*q
  (W+1)*((T+1)*15412815-q*78431963835-h*1056127075) -
   (T+1)*82241782225282950+q*516549675502606818650+h*10247311491515446200 -
   tau*((T+1)*1056127075-q*9772608498925-h*977182218325)
 def cofactorPart (q H h:ℕ) (W WF tau:ℤ):ℤ:=
- let T:ℤ:=861997361*q
+ let T:ℤ:=852932169*q
  (W-WF+2)*((T-H+1)*15397088-q*78313440343-h*1054415825) -
   (T-H+1)*82117501476901138+q*515517303413381698118+h*10225732349452489000 -
   tau*((T-H+1)*1054415825-q*9752029002725-h*975071675425)
 def affineDebt (q H:ℕ) (n₀ n₁ n₃ nReg f r₄:ℤ):ℤ:=
- let T:ℕ:=861997361*q
+ let T:ℕ:=852932169*q
  let c:=primaryCost q T H 2819 2
  let a:=primaryCost q T H 2819 1
  2097152*c+n₀*(primaryCost q T H 2819 0-c)+n₁*(a-c) +
@@ -739,7 +908,7 @@ theorem conservative_of_encodedCorner42 (q:ℕ) (hq:q=1∨q=2) (corner:Fin 3)
   {t n₀ n₁ n₃ E f r₄ tau:ℤ}
   (hn0:0≤ n₀) (hn1:0≤ n₁) (hn3:0≤ n₃) (hE:0≤ E) (htau:0≤ tau)
   (hf:0≤ f) (hr:0≤ r₄) (hfail:encodedCorner42 q corner t n₀ n₁ n₃ E f r₄ tau≤0):
-  -1125472835199+4000000*t+9056000*n₀+4527000*n₁-4506000*n₃-445000*tau+232000*f+708000*r₄-0*E≤0:=by
+  -1127310464639+4000000*t+9056000*n₀+4527000*n₁-4506000*n₃-445000*tau+233600*f+708000*r₄-0*E≤0:=by
  rcases hq with rfl | rfl<;>fin_cases corner <;>
   norm_num[rawMargin,sourcePart,cofactorPart,affineWeight,affineDebt,primaryCost,encodedCorner42,
    localForcedS.1,localForcedS.2,localShallowC.1,localShallowC.2,
@@ -750,19 +919,19 @@ theorem conservative_of_encodedCorner42 (q:ℕ) (hq:q=1∨q=2) (corner:Fin 3)
 private theorem paid42 (q:ℕ) (hq:q=1∨q=2) (corner:Fin 3)
   {t n₀ n₁ n₃ E f r₄ tau:ℤ} (hn0:0≤ n₀) (hn1:0≤ n₁) (hn3:0≤ n₃) (hE:0≤ E)
   (htau:0≤ tau) (hf:0≤ f) (hr:0≤ r₄)
-  (tauCap:tau≤418626) (fCap:f≤45000)
-  (hh:4293300*262144+10000000+445000*tau≤4000000*t+9056000*n₀+4527000*n₁-4506000*n₃+232000*f+708000*r₄-0*E):0<encodedCorner42 q corner t n₀ n₁ n₃ E f r₄ tau:=by
+  (tauCap:tau≤421126) (fCap:f≤45000)
+  (hh:4300310*262144+10000000+445000*tau≤4000000*t+9056000*n₀+4527000*n₁-4506000*n₃+233600*f+708000*r₄-0*E):0<encodedCorner42 q corner t n₀ n₁ n₃ E f r₄ tau:=by
  by_contra! bad
  have hc:=conservative_of_encodedCorner42 q hq corner hn0 hn1 hn3 hE htau hf hr bad
  linarith only[hc,hh,htau,hf,hn3,tauCap,fCap]
 theorem affinePass_of_common (q:ℕ) (hq:q=1∨q=2)
   {t n₀ n₁ n₃ E f r₄ tau:ℤ}
-  (ht0:0≤ t) (hthi:t≤418626)
+  (ht0:0≤ t) (hthi:t≤421126)
   (hn0:0≤ n₀) (hn1:0≤ n₁) (hn3:0≤ n₃) (hE:0≤ E) (htau0:0≤ tau)
-  (h01:t+2*(n₀+n₁)≤518750) (hEn3:E+n₃≤268689) (htau_le:tau≤ t)
-  (hf:0≤ f) (hr:0≤ r₄) (mid47:1000*t+1317*(n₀+n₁)≤318450000+1145*n₃) (ev47:E+3*n₃ ≤268689)
-  (sh69:1000*t+1278*(2*n₀+n₁)≤314489000+1210*n₃) (fCap:f≤45000)
-  (hineq:4293300*262144+10000000+445000*tau≤4000000*t+9056000*n₀+4527000*n₁-4506000*n₃+232000*f+708000*r₄-0*E):
+  (h01:t+2*(n₀+n₁)≤520855) (hEn3:E+n₃≤272094) (htau_le:tau≤ t)
+  (hf:0≤ f) (hr:0≤ r₄) (mid47:1000*t+1317*(n₀+n₁)≤319150000+1145*n₃) (ev47:E+3*n₃ ≤272094)
+  (sh69:1000*t+1278*(2*n₀+n₁)≤315050000+1210*n₃) (fCap:f≤45000)
+  (hineq:4300310*262144+10000000+445000*tau≤4000000*t+9056000*n₀+4527000*n₁-4506000*n₃+233600*f+708000*r₄-0*E):
   AffinePass q t n₀ n₁ n₃ E f r₄ tau:=by
  unfold AffinePass
  refine ⟨?_,?_,?_⟩
@@ -781,14 +950,14 @@ private theorem card_regular {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q):
   (regular f).card≤2097152:=
  (Finset.card_le_univ _).trans (le_of_eq BinaryLargeGap.index_card)
 theorem payment_6430_of_surplus {u₀ u₁:I→K} {q:ℕ} {marks:Bool} (hq:q=1∨q=2)
-  (f:Model u₀ u₁ q) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5661500)
+  (f:Model u₀ u₁ q) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5664000)
   (height:mixed q f.F≤42*q)
   (den:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) den)
-  (cap: ∀ i,f.k i≤3) (ev:exceptionalCount f+3*(three f).card≤268689)
-  (smallOnes:count f.k 1≤259375)
+  (cap: ∀ i,f.k i≤3) (ev:exceptionalCount f+3*(three f).card≤272094)
+  (smallOnes:count f.k 1≤260427)
   (S:Finset K) (P:K→K[X]) (Az:K→Finset I)
   (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
-  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<79501)
+  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<80501)
   (surplus:NativeSurplus f den marks):
   FamilyPayment u₀ u₁ q S P Az
    (5940000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q):=by
@@ -847,3 +1016,4 @@ theorem payment_6430_of_surplus {u₀ u₁:I→K} {q:ℕ} {marks:Bool} (hq:q=1�
 
 end ProximityPrize.SubmissionBinaryLower.BetaDirect6430.MarkedPayer70
 end
+end ProofsBetaMarkedPayer70

@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfBinary6407T4Rows
-
 set_option linter.all false
-
+set_option Elab.async false
 section
 set_option maxHeartbeats 600000
 set_option maxRecDepth 1024
@@ -668,21 +667,15 @@ lemma exists_poly_syzygy_of_det_zero {K:Type*} [Field K]
   rcases hall with ⟨hp0,hc0,hb0⟩
   apply hv_ne;ext r;fin_cases r
   ·have hn0:n0=0:=by
-    rcases mul_eq_zero.mp hp0 with h | h
-    ·exact (mul_eq_zero.mp h).resolve_right hd1_ne
-    ·exact absurd h hd2_ne
+    rcases mul_eq_zero.mp hp0 with h | h;exact (mul_eq_zero.mp h).resolve_right hd1_ne;exact absurd h hd2_ne
    rw[hn0,map_zero] at hd0
    exact (mul_eq_zero.mp hd0).resolve_right (fun h=> hd0_ne (hι (by rw[map_zero];exact h)))
   ·have hn1:n1=0:=by
-    rcases mul_eq_zero.mp hc0 with h | h
-    ·exact (mul_eq_zero.mp h).resolve_left hd0_ne
-    ·exact absurd h hd2_ne
+    rcases mul_eq_zero.mp hc0 with h | h;exact (mul_eq_zero.mp h).resolve_left hd0_ne;exact absurd h hd2_ne
    rw[hn1,map_zero] at hd1
    exact (mul_eq_zero.mp hd1).resolve_right (fun h=> hd1_ne (hι (by rw[map_zero];exact h)))
   ·have hn2:n2=0:=by
-    rcases mul_eq_zero.mp hb0 with h | h
-    ·exact absurd h (mul_ne_zero hd0_ne hd1_ne)
-    ·exact h
+    rcases mul_eq_zero.mp hb0 with h | h;exact absurd h (mul_ne_zero hd0_ne hd1_ne);exact h
    rw[hn2,map_zero] at hd2
    exact (mul_eq_zero.mp hd2).resolve_right (fun h=> hd2_ne (hι (by rw[map_zero];exact h)))
  ·intro j
@@ -721,10 +714,7 @@ lemma coprime_triple_of_nonzero_poly {K:Type*} [Field K] [DecidableEq K]
   rw[hg_eq] at hg0
   have h1:=EuclideanDomain.gcd_eq_zero_iff.mp hg0
   have h2:=EuclideanDomain.gcd_eq_zero_iff.mp h1.2
-  rcases hne0 with h | h | h
-  ·exact h h1.1
-  ·exact h h2.1
-  ·exact h h2.2
+  rcases hne0 with h | h | h;exact h h1.1;exact h h2.1;exact h h2.2
  have hg_p:g∣p0:=by rw[hg_eq];exact EuclideanDomain.gcd_dvd_left p0 (EuclideanDomain.gcd c0 b0)
  have hg_c:g∣c0:=by rw[hg_eq];exact (EuclideanDomain.gcd_dvd_right p0 (EuclideanDomain.gcd c0 b0)).trans (EuclideanDomain.gcd_dvd_left c0 b0)
  have hg_b:g∣b0:=by rw[hg_eq];exact (EuclideanDomain.gcd_dvd_right p0 (EuclideanDomain.gcd c0 b0)).trans (EuclideanDomain.gcd_dvd_right c0 b0)
@@ -2621,10 +2611,7 @@ lemma pow_dvd_of_coprime_triple {x0 y0 t0:Fld} {m:ℕ} {M:Fld[X]}
   have hu1:=S.hcop (X-C t0) hdp hdc hdb
   have hdeg:=natDegree_eq_zero_of_isUnit hu1
   rw[natDegree_X_sub_C] at hdeg;omega
- rcases hne with h | h | h
- ·exact ((Polynomial.irreducible_X_sub_C t0).coprime_iff_not_dvd.mpr (mt dvd_iff_isRoot.mp h)).pow_left.dvd_of_dvd_mul_left hp
- ·exact ((Polynomial.irreducible_X_sub_C t0).coprime_iff_not_dvd.mpr (mt dvd_iff_isRoot.mp h)).pow_left.dvd_of_dvd_mul_left hc
- ·exact ((Polynomial.irreducible_X_sub_C t0).coprime_iff_not_dvd.mpr (mt dvd_iff_isRoot.mp h)).pow_left.dvd_of_dvd_mul_left hu
+ rcases hne with h | h | h;exact ((Polynomial.irreducible_X_sub_C t0).coprime_iff_not_dvd.mpr (mt dvd_iff_isRoot.mp h)).pow_left.dvd_of_dvd_mul_left hp;exact ((Polynomial.irreducible_X_sub_C t0).coprime_iff_not_dvd.mpr (mt dvd_iff_isRoot.mp h)).pow_left.dvd_of_dvd_mul_left hc;exact ((Polynomial.irreducible_X_sub_C t0).coprime_iff_not_dvd.mpr (mt dvd_iff_isRoot.mp h)).pow_left.dvd_of_dvd_mul_left hu
 theorem local_shifted_minor_ords (i:Idx):
   let t0:Fld:=BinaryIRSProfile.domain i^2
   let k:=D.k i

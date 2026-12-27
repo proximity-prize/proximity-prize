@@ -4,9 +4,8 @@ import Mathlib.LinearAlgebra.Prod
 import Mathlib.RingTheory.Polynomial.Basic
 import ProximityPrize.SubmissionBinaryLower.P64Charging
 import ArkLib.Data.Polynomial.ResultantDegree
-
 set_option linter.all false
-
+set_option Elab.async false
 section UnitP64C6Res
 namespace ProximityPrize.SubmissionBinaryLower.B6402ExceptionalFibres
 open Polynomial

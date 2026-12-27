@@ -1,6 +1,35 @@
 import ProximityPrize.SubmissionBinaryLower.Extra53
 set_option linter.all false
+set_option Elab.async false
+section ProofsLiftJetPrice73
+set_option linter.all false
+set_option Elab.async false
+namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
+set_option autoImplicit false
+theorem liftJetPrice73 {mode:FifthJet.Branch} {sel:FifthJet.Trial} {P C E:ℤ} {d:Line53}
+ (h:JEligible72 mode sel P d C E):JEligibleB72 mode sel P d C E:=by
+ obtain ⟨a0,b0,c0,q⟩:=h
+ refine ⟨a0,b0,c0,?_⟩
+ have up {k r e w a G c b v i p T u z L xT yT j yW yJ:ℤ}
+   (v0:0≤d.price k r e w a G c b v i p T u z L xT yT j+C*yW+E*yJ):
+   0≤d.price k r e w a G c b v i (p+25*max (T-2) 0) T u z L xT yT j+C*yW+E*yJ:=by
+  unfold Line53.price Line53.val at v0 ⊢
+  linarith only [v0,mul_nonneg b0 (le_max_right (T-2) 0)]
+ constructor
+ ·intro k r e w a H c b v i p T u z L xT yT yW yJ h lev hb hz cost mix jc jz _ _
+  exact up (q.zero h lev hb hz cost mix jc jz)
+ ·intro k r e w a H G c b v i p T u z L xT yT yW yJ h lev hb hg ie hw hf hp cost mix jc
+  exact up (q.far h lev hb hg ie hw hf hp cost mix jc)
+ ·intro k r e w a H G c b v i p T u z L xT yT yW yJ h lev hg ie hk hs hv hl hx cost mix jc jl
+  exact up (q.near h lev hg ie hk hs hv hl hx cost mix jc jl)
+ ·intro k r e w a H G c b v i p T u z L xT yT yW yJ h lev hb high cost ry my rj mj jl _
+  exact up (q.main h lev hb high cost ry my rj mj jl)
+end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
+end ProofsLiftJetPrice73
 
+section ProofsAuxBudget70
+set_option linter.all false
+set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 set_option maxHeartbeats 2700000
 set_option maxRecDepth 7400
@@ -167,3 +196,4 @@ theorem TMove51.singleCharge70 {db dt δ bc cash:ℤ} {kind:TerminalSiteKind} {n
  exact valid.main fr lev hd ⟨hg,ie,lt_of_not_ge wr,wq,w2,w5⟩ (soloMainOf70 book hH ht mg ht0 hL0 hh4 hh1)
 
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
+end ProofsAuxBudget70

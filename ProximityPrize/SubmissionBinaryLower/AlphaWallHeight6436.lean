@@ -1,54 +1,118 @@
-import ProximityPrize.SubmissionBinaryLower.AuxPrices70
-import ProximityPrize.SubmissionBinaryLower.AuxCaps70
+import ProximityPrize.SubmissionBinaryLower.ProbeClaim72
+import ProximityPrize.SubmissionBinaryLower.Beta9bCosts69
 import ProximityPrize.SubmissionBinaryLower.PoleBonus72
 import ProximityPrize.SubmissionBinaryLower.Charge32Extra71
 import ProximityPrize.SubmissionBinaryLower.FlatJoint71
-import ProximityPrize.SubmissionBinaryLower.PEMoveD48
+import ProximityPrize.SubmissionBinaryLower.DropAux72
+
 import ProximityPrize.SubmissionBinaryLower.PackOfJEApply45
 import ProximityPrize.SubmissionBinaryLower.Strong53
 import ProximityPrize.SubmissionBinaryLower.SKApply60
+set_option linter.all false
 set_option Elab.async false
-
-section
+section ProofsShiftNative73
 set_option linter.all false
+set_option Elab.async false
+set_option maxHeartbeats 2300000
+set_option maxRecDepth 6200
+namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.Probe72
+open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace B6430Wall1R B6430Wall1Hasse2
+open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+open scoped BigOperators Classical
+open B6444Field
+local notation "K" => BinaryIRSProfile.Field
+local notation "L" => AlgebraicClosure K
+local notation "E" => FractionRing K[X]
+local notation "jK" => (algebraMap K L)
+local notation "emb" => (algebraMap BF64 K)
+attribute [local irreducible] Ndom
+variable {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
+theorem nativeShift73 (A:NativeAlphaData s p q R T)
+  (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
+  (j:ℕ) (J e:K[X]) (jn:J≠0) (en:e≠0)
+  (gd:A.secondG B=J^(2^j)) (ed:B.den=e^(2^j))
+  (num:2^j*J.natDegree=524288+B.den.natDegree)
+  (sites:Finset L) (d:ℤ):
+  let U:=alphaY (C A.eta) B.num B.den
+  let y:ℤ:=U.natDegree
+  let z:ℤ:=B.den.natDegree
+  let H:ℤ:=((2^j:ℕ):ℤ)
+  2*H≤d → 4*z+d≤y →
+  (∀i,4*H*((e.map jK*hasseDeriv i (J.map jK)+J.map jK*hasseDeriv i (e.map jK)).natDegree:ℤ)
+     ≤8*z+(y-4*z-d)) →
+  (∀k:ℤ,k=512∨k=4096→4*z+k≤y→
+   (∀i,4*H*((e.map jK*hasseDeriv i (J.map jK)+J.map jK*hasseDeriv i (e.map jK)).natDegree:ℤ)
+     ≤8*z+(y-4*z-k))→k≤d)→ min H 2048=128→Shift73.Shape z y (Mass (A.secondG B) U sites) d:=by
+ intro U y z H early lim cap0 reb hh
+ have hj:j=7:=by
+  have hp:((2^j:ℕ):ℤ)=128:=by unfold H at hh;omega
+  have h:(2:ℕ)^j=2^7:=by exact_mod_cast hp
+  exact Nat.pow_right_injective (by decide:2>(1:ℕ)) h
+ subst j
+ by_cases big:12032≤y
+ ·exact Or.inr (.inl big)
+ have ld: (linear emb low7).natDegree=256:=linear_degree emb low7 8 degreeCheck67low7.1 degreeCheck67low7.2
+ have hd: (linear emb high7).natDegree=4096:=linear_degree emb high7 12 degreeCheck67high7.1 degreeCheck67high7.2
+ obtain ⟨S,a,f,ej,_,dy,_,dz,bound⟩:=prepareExact66 A B 7 J e jn en gd ed num sites low7 high7 4096
+  (by decide) ld split7
+ change S.U.natDegree=U.natDegree at dy
+ change B.den.natDegree=128*S.e.natDegree at dz
+ change Frame S 512 4096 (linear emb high7) (linear emb low7) a at f
+ have de:S.e=e:=by
+  have dx:=A.locator_degree_exact_6422 B 7 J e gd ed (linear emb low7) (linear emb high7) ld split7
+  change U.natDegree=max (256+4*B.den.natDegree) (512*(J+linear emb high7*e).natDegree) at dx
+  have tt:S.U.natDegree=max (512*S.e.natDegree+256) (512*a.natDegree):=f.top
+  have eq:linear emb high7*(S.e-e)=J+linear emb high7*e-a:=by
+   rw[←ej,f.ej]
+   linear_combination -(linear emb high7*e)*CharTwo.two_eq_zero (R:=K[X])
+  by_contra ne
+  have hn:linear emb high7≠0:=by intro n;rw[n,natDegree_zero] at hd;omega
+  have le:=(natDegree_sub_le (J+linear emb high7*e) a)
+  rw[←eq,natDegree_mul hn (sub_ne_zero.mpr ne),hd] at le
+  unfold y at big
+  omega
+ have hh0:H=128:=by unfold H;norm_num
+ have conv (k:ℤ) (ok:k=512∨k=4096) (low:4*z+k≤y)
+    (cap:∀i,512*((hasseD i S.J S.e).natDegree:ℤ)≤8*z+(y-4*z-k)):k≤d:=by
+  apply reb k ok low
+  intro i
+  change 512*((hasseD i (J.map jK) (e.map jK)).natDegree:ℤ)≤_
+  rw[hasseD_map,natDegree_map_eq_of_injective (algebraMap K L).injective,←ej,←de]
+  exact cap i
+ apply Shift73.pass emb f z y _ d (by unfold z;omega) (by unfold y;omega) (by omega) _
+   (fun t ht=>bound t (f.witness ht)) conv
+ intro dv
+ have py:512∣y:=by unfold y;omega
+ have pz:128∣z:=by unfold z;omega
+ apply reb 512 (.inl rfl) (by omega)
+ intro i
+ have h:=cap0 i
+ rw[hh0] at h ⊢
+ omega
+end ProximityPrize.SubmissionBinaryLower.B6444Jet.Probe72
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
-set_option maxHeartbeats 1400000
-set_option maxRecDepth 6600
-open FifthJet
-def alone70:Line53:=⟨261938463,242830696,-237387451,100000000,89415520,-53415097,-20495114,0,26230133,0,0,34459703,-93167253,16312825,7588362,4627385,4077824⟩
-theorem auxInfo70 {m b ν y z:ℤ} (hr:Trial.Local .aux m b ν y)
- (mr:2≤m→0<ν→2*ν-2≤y) (nr:m=1→b=0→3≤ν→4≤y):
- Info solo70 m b ν y z:=by
- simp only[Trial.Local] at hr
- constructor<;>try simp[solo70]
- all_goals grind
-theorem soloTotal70 {db dt δ R z K U y low b v a j c x S k i p L:ℤ}
- (cc:4*c≤4*z+y) (xx:4*x≤8*z+y)
- (hk:2*k=K) (hi:i≤low) (hl:L≤ -16) (db0:0≤db) (dt0:0≤dt) (del:0≤δ)
- (fee:2*S≤3*(4*z+y))
- (sum:0≤alone70.val (k-2*db-dt) (U-db-dt-δ) y (524288+z-R+db-δ) (a-alone70.offset*dt) (524288+z)
-    c b v i p (2*δ) z L x S j):
- ledgerAux70 R z K U y low b v:=by
- norm_num[alone70,Line53.val,Line53.offset] at sum
- unfold ledgerAux70
- have rat (x y:ℤ) (h:x≤y): (x:ℚ)≤y:=by exact_mod_cast h
- replace cc:=rat _ _ cc
- replace xx:=rat _ _ xx
- replace hi:=rat _ _ hi
- replace hl:=rat _ _ hl
- replace db0:=rat _ _ db0
- replace dt0:=rat _ _ dt0
- replace del:=rat _ _ del
- replace fee:=rat _ _ fee
- replace sum:=rat _ _ sum
- replace hk:=congrArg (Int.cast (R:=ℚ)) hk
- push_cast at *
- linarith only[cc,xx,hk,hi,hl,db0,dt0,del,fee,sum]
+theorem plusShift73 (f:ℕ→ℤ) (y z t:ℤ) (nn:0≤t) (bound:4*z+t≤y)
+ (cap:∀i,f i≤8*z+(y-4*z-t)):
+ ∃d:ℤ,0≤d ∧ 0≤y-4*z-d ∧ (∀i,f i≤8*z+(y-4*z-d)) ∧
+ (∀k:ℤ,k=1024∨k=4096→4*z+k≤y→(∀i,f i≤8*z+(y-4*z-k))→k≤d) ∧ t≤d ∧
+ (∀k:ℤ,k=512∨k=4096→4*z+k≤y→(∀i,f i≤8*z+(y-4*z-k))→k≤d):=by
+ obtain ⟨d,dn,rest,ok,top,ex⟩:=plus72 f y z t nn bound cap
+ by_cases h:d<512 ∧ 4*z+512≤y ∧ (∀i,f i≤8*z+(y-4*z-512))
+ ·refine ⟨512,by decide,by omega,h.2.2,?_,by omega,?_⟩
+  ·intro k a b c;exact (top k a b c).trans h.1.le
+  ·rintro k (rfl|rfl) b c
+   ·exact le_rfl
+   ·exact (top _ (.inr rfl) b c).trans h.1.le
+ refine ⟨d,dn,rest,ok,top,ex,?_⟩
+ rintro k (rfl|rfl) b c
+ ·by_contra! bd;exact h ⟨bd,b,c⟩
+ ·exact top _ (.inr rfl) b c
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
-end
+end ProofsShiftNative73
 
+section ProofsAlphaWallHeight6436
 set_option linter.all false
-
+set_option Elab.async false
 section UnitSpecE53
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R
@@ -941,7 +1005,7 @@ theorem native_terminal_wall1_window_global_E45
   (q2:q ^ 2=(D.gj 2*D.gj 1).derivative) (r2:r ^ 2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
    (planeMap Ndom) ^ 3*R ^ 4+(planeMap Ndom) ^ 4*T ^ 4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<518751)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<520856)
   (cap:∀ i,D.k i≤3)
   (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -965,7 +1029,7 @@ theorem native_terminal_wall1_window_global_E45
   let nThree:ℚ:=(D.n3:ℤ)
   (DirectCaps70 degR zDen degK degU degY nLow nOne nThree (((D.gj 2).natDegree:ℚ)-((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ)) ∨
    Point39.Witness53 .p 16 (cut.natDegree:ℚ) (pole.natDegree:ℚ) (rebate49 D cut pole:ℚ) (T₀.natDegree:ℚ) degR zDen degK degU degY nLow nOne nThree (((D.gj 2).natDegree:ℚ)-((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ))) ∨
-  Point39.Extra53 (cut.natDegree:ℚ) (pole.natDegree:ℚ) (rebate49 D cut pole:ℚ) (T₀.natDegree:ℚ) degR zDen degK degU degY nLow nOne nThree (((D.gj 2).natDegree:ℚ)-((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ)) (poleBoost72 T₀):=by
+  Point39.ExtraSp73 (cut.natDegree:ℚ) (pole.natDegree:ℚ) (rebate49 D cut pole:ℚ) (T₀.natDegree:ℚ) degR zDen degK degU degY nLow nOne nThree (((D.gj 2).natDegree:ℚ)-((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ)) (poleBoost72 T₀):=by
  let H:ℤ:=((2 ^ j:ℕ):ℤ)
  let JL:=J.map jK
  let eL:=e.map jK
@@ -1567,18 +1631,28 @@ theorem native_terminal_wall1_window_global_E45
    clear * - hv ye Y41
    unfold Y41 at ye
    omega
-  have total:=Finset.sum_nonneg (s:=sites) (fun x hx=>(hpoint x hx).1 sel70 H70 _ Point39.soloPrices70)
+  have totalHigh:=Finset.sum_nonneg (s:=sites) (fun x hx=>(hpoint x hx).1 sel70 H70 _ Point39.soloPrices73High)
   simp only[Point39.Line53.val,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,
    terminal_sum_degree zV sites hsub_z,terminal_sum_degree gV sites hsub_g,terminal_sum_degree rV sites hsub_r,
    terminal_sum_degree kV sites hsub_k,terminal_sum_degree dV sites hsub_d,terminal_sum_degree yV sites hsub_y,
    terminal_sum_degree log sites hsub_log,terminal_sum_degree V70 sites hsub_V70,terminal_sum_degree dc sites hsub_dc,
    hdC,terminal_sum_degree dp sites hsub_dp,hdP,terminal_sum_degree ds sites hsub_ds,hdS,hone_sum,hth_sum,hdZ,
-   osum,asum] at total
-  rw[hdG,hdY,hdR,hdD] at total
+   osum,asum] at totalHigh
+  rw[hdG,hdY,hdR,hdD] at totalHigh
+  have totalJ:=Finset.sum_nonneg (s:=sites) (fun x hx=>(hpoint x hx).1 sel70 H70 _ Point39.soloPrices73J)
+  simp only[Point39.Line53.val,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,
+   terminal_sum_degree zV sites hsub_z,terminal_sum_degree gV sites hsub_g,terminal_sum_degree rV sites hsub_r,
+   terminal_sum_degree kV sites hsub_k,terminal_sum_degree dV sites hsub_d,terminal_sum_degree yV sites hsub_y,
+   terminal_sum_degree log sites hsub_log,terminal_sum_degree V70 sites hsub_V70,terminal_sum_degree dc sites hsub_dc,
+   hdC,terminal_sum_degree dp sites hsub_dp,hdP,terminal_sum_degree ds sites hsub_ds,hdS,hone_sum,hth_sum,hdZ,
+   osum,asum] at totalJ
+  rw[hdG,hdY,hdR,hdD] at totalJ
+  have band73:= (caps.pair1671 H70).1.imp_left (fun h=>le_trans (by decide : (32255:ℤ)≤32767) h)
+  have simple73:= band73.imp_right (fun h=>h.1)
   exact Point39.soloTotal70 (db:=(cut.natDegree:ℤ)) (dt:=(pole.natDegree:ℤ)) (δ:=(T₀.natDegree:ℤ))
    (a:=(((D.gj 2).natDegree:ℤ)-((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)))
    hc_cap hsum_R_mul hdK hlow_sum (by exact hlog_le0.trans (by rw[H70]))
-   (by positivity) (by positivity) (by positivity) fee70 total
+   (by positivity) (by positivity) (by positivity) fee70 caps.direct simple73 totalHigh totalJ
  have paid:=Point39.beginE53 t sel H (spatialDegree R) (B.den.natDegree:ℤ)
    (spatialDegree (nativeDeterminantValue p q r)) U ((alphaY (C A.eta) B.num B.den).natDegree:ℤ)
    ((D.n0+D.n1:ℕ):ℤ) (D.n1:ℤ) (D.n3:ℤ) _ _ _ _ _ _ _ _ (cut.natDegree:ℤ) (pole.natDegree:ℤ) (rebate49 D cut pole:ℤ) (by positivity) (by positivity) hdK hc_cap hlog_le0 hsum_R_mul hlow_sum
@@ -1651,7 +1725,7 @@ theorem native_terminal_wall1_window_global_E45
  right
  have levels:=(Point39.choose53 j H rfl lo).1
  right
- refine ⟨(Point39.picked53 sel),min H 2048,Point39.picked53.ne sel,levels,(fun h=>False.elim (Point39.picked53.ng sel h)),?_⟩
+ refine ⟨(Point39.picked53 sel),min H 2048,Point39.picked53.ne sel,levels,(fun h=>False.elim (Point39.picked53.nf sel h)),(fun h=>False.elim (Point39.picked53.ng sel h)),?_⟩
  have claim:=claim65 ks
  unfold U at claim
  push_cast at claim ⊢
@@ -1660,3 +1734,4 @@ end GlobalBridge
 end
 end ProximityPrize.SubmissionBinaryLower.B6430Wall1R
 end UnitAlphaWallHeight6436
+end ProofsAlphaWallHeight6436

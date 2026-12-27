@@ -1,205 +1,971 @@
-import ProximityPrize.SubmissionBinaryLower.AffineZero68
-import ProximityPrize.SubmissionBinaryLower.Extra53
-
+import ProximityPrize.SubmissionBinaryLower.BetaClose62
+import ProximityPrize.SubmissionBinaryLower.TLocalF3std64
+import ProximityPrize.SubmissionBinaryLower.BetaLocal64u3x64hi
+import ProximityPrize.SubmissionBinaryLower.TMiddle69
 set_option linter.all false
+set_option Elab.async false
+section
+open ProximityPrize.SubmissionBinaryLower.IntSum73
+private def Za:Proof:=0x20ba0b0602
+private def Zb:Proof:=0x20b20cb070603
+private def Zc:Proof:=0xe21e444c0dd811b20ae41030682183211642bc84e81b078c
+private def Zd:Proof:=0x20e20db0f8603
+private def Ze:Proof:=0x20e30fa0d8603
+private def Zf:Proof:=0x410d310d01c6048387d9110786
+private def Zg:Proof:=0xc889310d01c2080c09070f8786
+end
+section ProofsZhPaySd73
+set_option linter.all false
+set_option Elab.async false
+set_option maxHeartbeats 18500000
+set_option maxRecDepth 6500
+namespace ProximityPrize.SubmissionBinaryLower.T60
+open AstraLog6430
+open ProximityPrize.SubmissionBinaryLower.IntSum73
+set_option maxRecDepth 22000
+set_option maxHeartbeats 125000000 in
+private theorem treeZhPaySd730 {i b v k r e w g a z u n D remU remA remT height c y stepD remN:ℤ}
+ (q0:0 ≤ i)
+ (q1:0 ≤ i-b)
+ (q2:0 ≤ b)
+ (q4:0 ≤ 1-i-v)
+ (q5:0 ≤ e)
+ (q6:0 ≤ 1-e)
+ (q7:0 ≤ r)
+ (q8:0 ≤ k+i)
+ (q9:0 ≤ 2*k-w-4*v+3*i-b)
+ (q10:0 ≤ a)
+ (q12:u ≤ z+k-r+w∧z+k-r+w ≤ u)
+ (q13:0 ≤ D+remU)
+ (q15:0 ≤ 1-remU)
+ (q16:0 ≤ k-a-2*g+2*w∨0 ≤ 2*k-r+2*w)
+ (q21:0 ≤ remT)
+ (q22:0 ≤ 1-remT)
+ (q23:g ≤ 0∧0 ≤ g)
+ (q24:0 ≤ r+i-w)
+ (q26:0 ≤ -v∨0 ≤ r-2)
+ (q27:0 ≤ -v∨0 ≤ -w)
+ (q29:0 ≤ D+k-r+w∨0 ≤ D-k+r-w)
+ (q37:0 ≤ c)
+ (q47:0 ≤ z-e-u-1∨0 ≤ y+e+u-z)
+ (q48:0 ≤ e+u-z∨0 ≤ y-e-u+z+2)
+ (q51:0 ≤ -1-(88552400*i-99711623*v+32565225*k+49841075*r-20724950*e-17857075*w-31702950*g+29116125*D+1074725*c+3449100*y))
+ (extra52:0 ≤ (0)-(e+u-z-remT)∨0 ≤ (e+u-z-remT)-(4))
+ (extra53:0 ≤ (-2)-(r-e)∨0 ≤ (r-e)-(0)):False:=by
+ exact FastIntSum73.sumFalse
+  (ProximityPrize.SubmissionBinaryLower.ContextRows73.Ybj i b v k r e w g a z u n D remU remA remT height c y stepD remN)
+  (open ProximityPrize.SubmissionBinaryLower.ContextRows73 in (Yg (Yp Xfq (Yi (Yu XaT (Yv Xbw X7)) (Yj (Yw XW XZ) (Yf Xbv Xa1)))) (Yq (Yk (Yh XbT (Ym X0 XaD)) (Yl (Yn Xbu Xby) (Yo Xap XcG))) (Yt (Yr Xbo (Ys XaS (Yc (Yd (Yb Xa (Ya (Ya (Ya Xy Xk) Xo) Xc)) (Yb Xa (Ya (Ye (Ye XB Xk) Xo) Xy)))))) (Yy (Yx (Yc (Yd (Yb Xa Xfh) (Yb Xa (Ye (Ye (Ya (Ya XB Xk) Xo) Xy) Xi)))) XgH) (Yz XbW Xav))))))
+  (.d 20 (.d 25 (.d 18 (.d 26 0x302a0d3030603 (.d 22 (.d 13 (.d 23 Za 0x893b50865a65484151e809800681a508602e2a399e90024014c202c020cc4b0aaf8bd438247eacdb90387a02604126f11b75020de236e82800000030c130d) (.d 23 Za 0x13bc6480badafbc99054b567de5080da2ea39002c73f6500b0602c43904006264df0a8b9dce4a090602c439011172fd3806a6464f95020a69a92e0a000000070c140d)) 0x20cc4b0a81a508602c0694219050f1dfd342048ba36900180b10e422be2f50e090b86ef10340ee573d030de236e82800000030c130b)) (.d 22 (.d 23 Za 0x13bc6480b959384520aad59f794201b02a92811940b883000c058872080189937c2a5cee72580c602c43901131bf7c01645cbf4e024534d49705000000070c138d) 0x31326f854ac9c2290546c0aa4a042d59f79420602c438065940b883000c058872082e77392c06301621c808c05887107a2e5fa701204ef19202c534d49705000000070c138e)) (.d 18 (.d 22 Zb 0x83312c2a3788dba0c81a508602c3e1cfd3050f1dfd342065a497f02980b10e42248ba369000de236ec183d01301032f8bd438243788dbb058de236ec1c00000030c130e) (.d 19 (.d 22 Zb 0x1a508602c3788dba0c8f873f4c143c77f4d08196925fc0a3788dbb058083312c2a602c439088de236ec183d0130009122e8da400be2f50e098de236ec1c00000030c130e) (.d 22 Zb 0x34a10c0583788dba0c87c39fa60a0f1dfd342032d24bf8143788dbb058041989615180b10e0261bc46dd8309d2d738092ce2b95e002f8bd43c061bc46dd83800000030c138e)))) (.d 25 (.d 13 (.d 26 0x302a0d3030603 (.d 22 (.d 23 Za 0x10662510ab788dba01424e768cc00d91a08703580a87bd0847cf48f6075f17a874109e1e6b082b7c5ea1d0120f37940160d2843002ed91a08782400000110c138d) (.d 18 0x41fb55083788dba0a0694219051c2c1fc06ae1bbc40d06942180b2c8e16d002972cbd04186421e092972cbd01020cc4b0a9c2c1fd0480000030c120d 0x419896153788dba0a034a10c82870b07f01a5c3778a0506942180b22791c5800a5cb2f410083f6aa102972cbd010c3210f80cb86ef102438583fa0900000030c128e))) (.d 18 (.d 26 0x40d507a0650346065054686 (.d 22 (.d 23 Za 0x13bc6480b94d3525c142d59f794208b97e9c034da2ea39000c058872080189937c2a5cee725048602c439012f4147e81645cbf4e408c6e351e82a00000070c138d) 0x6264df0aa9a6a4b82813bc649052d59f79420466e4f606b68ba8e400602c439042e77392824602c4390104ef19202c466e4f7032294cd303400000070c130d)) (.d 22 (.d 23 Za 0x6264df0a94d3525c1404ef19202e5ab3ef28408b97e9c06b281710600180b10e4105cee72580c602c439010c5b4d781622e5fa70243b4b68282a00000070c138d) 0x6264df0a94d3525c1404ef19202c5ab3ef2840466e4f606b281710600180b10e4105cee72580c602c4390102778c920a343061082445299a681400000070c138d))) (.d 22 Zb 0x34a10c0586f11b740c878efe9a1041ba61dc023788dba83906e9877010c058872110083312c2a1bc46dd0509d2d7390287a02602062f8bd43c063ad2ec682800000030c138e)))
+  ⟨⟨⟨⟨q0,⟨q1,q2⟩⟩,⟨q4,⟨q5,q6⟩⟩⟩,⟨⟨q7,⟨q8,q9⟩⟩,⟨⟨q10,q12⟩,⟨q13,q15⟩⟩⟩⟩,⟨⟨⟨q16,⟨q21,q22⟩⟩,⟨⟨q23,q24⟩,⟨q26,q27⟩⟩⟩,⟨⟨q29,⟨q37,q47⟩⟩,⟨⟨q48,q51⟩,⟨extra52,extra53⟩⟩⟩⟩⟩
+  (by decide +kernel)
 
-namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
-set_option autoImplicit false
-set_option maxHeartbeats 49000000
-set_option maxRecDepth 7200
-set_option linter.unusedVariables false
-set_option linter.unusedSimpArgs false
-theorem earlyPrice70at138:MixRules62 .skip 16 ⟨29009684881,9504843941,-18409402256,5148463509,6732603666,-9398949219,-4356385431,0,1386122637,11775164454,0,50000006000,-2772239274,100,99008760,198017520,198017520⟩ 0:=by
- constructor
- ·intro k r e w a H c b v i p T u z L xT yT yW h lev hb0 hz cost mix
-  norm_num[Level53] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
-  change Zero45 _ _ _ _ _ at cost
-  rcases cost with ⟨z0x0,z0x1,z0x2,z0x3⟩|⟨z0x0,z0x1⟩|⟨z0x0,z0x1⟩|⟨z0x0,z0x1⟩|⟨z0x0,z0x1⟩
-  ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hi,h.q.hv.1,h.bi,h.so,h.cz,un,ut,ezr,erz,z0x0,z0x1,z0x2,z0x3]
-  ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,un,ut,erz,z0x0,z0x1]
-  ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,un,ut,erz,z0x0,z0x1]
-  ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.q.hv.2,h.q.hr,h.bi,h.cz,un,ut,erz,z0x0,z0x1]
-  ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hL,h.q.hX,h.q.he.2,h.q.hi,h.bi,h.so,h.cz,un,ut,ez,kwz,z0x0,z0x1]
- ·intro k r e w a H G c b v i p T u z L xT yT yW h lev hb0 hg ie hw hf hp cost mix
-  norm_num[Level53] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  obtain ⟨ef,gr,her,lf⟩:=h.outside hg hw hf
-  obtain ⟨cost,more⟩:=cost
-  rcases cost with ⟨z0x0,z0x1⟩|⟨z0x0,z0x1⟩|⟨z0x0,z0x1,z0x2⟩|⟨z0x0,z0x1,z0x2⟩|⟨z0x0,z0x1⟩
-  ·rcases hf with d0x0|d0x0
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hL,h.q.hX,h.q.hv.2,h.q.hK,h.bi,h.so,h.cz,un,ut,uv,cm,hg,ie,z0x1,d0x0]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hL,h.q.hX,h.q.he.1,h.q.ha,h.b0,h.bi,h.so,h.cz,un,ut,av,cm,hg,z0x0,z0x1,d0x0]
-  ·rcases h.far1 hg more z0x0 with d0x0|d0x0
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hL,h.q.hi,h.bi,h.so,h.cz,un,ut,cm,hg,ie,gr,her,z0x0,z0x1,d0x0]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hL,h.q.hX,h.q.hi,h.bi,h.so,h.cz,un,ut,uv,cm,ie,gr,z0x0,z0x1,d0x0]
-  ·rcases id hp with d0x0|⟨d0x0,d0x1⟩|d0x0
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[z0x0,d0x0]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hX,h.q.hi,h.bi,h.so,h.cz,un,ut,cm,ie,ef,gr,her,z0x0,z0x2,d0x1]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hL,h.q.hX,h.q.hi,h.bi,h.cz,un,ut,uv,cm,ie,gr,her,hw,z0x2,d0x0]
-  ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hL,h.q.hX,h.q.hi,h.bi,h.cz,un,ut,uv,cm,ie,gr,her,hw,z0x0,z0x2]
-  ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hL,h.q.hX,h.q.hi,h.bi,h.cz,un,ut,uv,cm,ie,gr,her,hw,z0x0,z0x1]
- ·intro k r e w a H G c b v i p T u z L xT yT yW h lev hg ie hk hs hv hL hX cost mix
-  norm_num[Level53] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have rv:2*v≤r:=by have :=h.q.hv;have :=h.q.hr;by_cases t:v=1<;>[have :=hv t;skip]<;>omega
-  obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
-  rcases h.step hg with g0x0|g0x0
-  ·specialize eqn g0x0
-   simp only[Mode53.spec,gSpec45,pSpec45] at eqn
-   rcases eqn with ⟨wax0,wax1⟩|⟨wax0,wax1,wax2,wax3⟩|⟨wax0,wax1,wax2,wax3⟩|⟨wax0,wax1,wax2⟩
-   ·rcases nu with d0x0|d0x0
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.he.1,h.q.ha,h.b0,h.bi,h.so,h.cz,un,ut,av,hg,hk,hL,hX,wax0,wax1,d0x0]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hv.2,h.bi,h.so,h.cz,un,ut,uv,hg,ie,hk,hL,hX,wax0,wax1,d0x0]
-   ·rcases nu with d0x0|d0x0
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.he.1,h.q.ha,h.b0,h.bi,h.so,h.cz,un,ut,av,hg,hk,wax0,wax1,wax2,wax3,d0x0]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hv.2,h.bi,h.so,h.cz,un,ut,uv,hg,ie,hk,wax0,wax1,wax2,wax3,d0x0]
-   ·rcases nu with d0x0|d0x0
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.he.1,h.q.ha,h.b0,h.bi,h.so,h.cz,un,ut,av,hg,hk,wax0,wax1,wax2,wax3,d0x0]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hv.2,h.bi,h.so,h.cz,un,ut,uv,hg,ie,hk,wax0,wax1,wax2,wax3,d0x0]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.he.1,h.q.hi,h.q.hs,h.bi,h.so,h.cz,un,ut,hk,rv,g0x0,wax0,wax1,wax2]
-  ·have y:=rest (by omega)
-   simp only[Mode53.spec,gSpec45,pSpec45] at y
-   rcases nu with d0x0|d0x0
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.he.1,h.q.hi,h.q.ha,h.bi,h.so,h.cz,un,ut,cm,ie,hs,hX,lmu,xmu,g0x0,y,d0x0]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.he.1,h.q.hr,h.b0,h.bi,h.so,h.cz,un,ut,cm,hs,rv,lmu,xmu,g0x0,y,d0x0]
- ·intro k r e w a H G c b v i p T u z L xT yT yW h lev hb0 high cost restY mainY
-  norm_num[Level53] at lev
-  subst H
-  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
-  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have hg:=high.hi
-  have ie:=high.src
-  have hw:r+1≤w:=high.hw
-  obtain ⟨lm,la,lb⟩:=h.peak high
-  obtain ⟨rest,hb2,hb3,one,se⟩:=cost
-  rcases h.bucket hg with g0x0|⟨g0x0,g0x1⟩|⟨g0x0,g0x1⟩|⟨g0x0,g0x1⟩
-  ·have extra:=mainY g0x0
-   simp only[Main,TSpec62,skipSpec] at extra
-   specialize one g0x0
-   simp only[Main,Mode53.spec,gSpec45,pSpec45] at one
-   rcases one with ⟨wax0,wax1,wax2,wax3⟩|⟨wax0,wax1,wax2⟩|⟨wax0,wax1,wax2⟩|⟨wax0,wax1⟩|⟨wax0,wax1,wax2,wax3⟩|⟨wax0,wax1,wax2⟩|⟨wax0,wax1,wax2,_⟩|⟨wax0,wax1⟩
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hv.1,h.q.hv.2,h.q.ha,h.b0,h.so,hg,hw,high.eq,wax0]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hv.1,h.q.hv.2,h.q.ha,h.b0,h.so,hg,hw,high.eq,wax0]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hX,h.q.he.2,h.q.hv.1,h.so,h.cz,un,ut,hg,ie,la,hw,high.eq,wax0,wax1,wax2]
-   ·rcases step53 r (14) with d0x0|d0x0
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hL,h.q.hX,h.q.hv.1,h.q.ha,h.so,h.cz,un,ut,hg,ie,la,high.eq,wax0,wax1,d0x0]
-    ·rcases h.vCases with d1x0|⟨d1x0,d1x1,d1x2,d1x3,d1x4,d1x5⟩
-     ·rcases splitGap53 h.q.hp (by decide) (7) with d2x0|d2x0
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hL,h.q.hX,h.q.hv.1,h.bi,h.so,h.cz,un,ut,hg,la,high.eq,wax0,wax1,d0x0,d2x0]
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.bi,h.so,h.cz,un,ut,g0x0,wax0,wax1,d1x0,d2x0]
-     ·rcases splitGap53 h.q.hp (by decide) (7) with d2x0|d2x0
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.he.2,hg,high.eq,wax0,d1x1,d1x3,d2x0]
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hi,ie,hw,high.eq,g0x0,d1x0,d1x1,d2x0]
-   ·rcases splitGap53 h.q.hp (by decide) (6) with d0x0|d0x0
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hv.1,h.q.ha,h.bi,h.cz,un,ut,hg,ie,la,high.eq,wax0,wax1,wax2,wax3,d0x0]
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.he.1,h.b0,h.bi,h.so,h.cz,un,ut,ie,g0x0,wax0,wax1,wax2,wax3,d0x0]
-   ·rcases splitGap53 h.q.hp (by decide) (5) with d0x0|d0x0
-    ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hL,h.q.hv.1,h.q.ha,h.bi,h.cz,un,ut,hg,ie,la,high.eq,wax0,wax1,wax2,d0x0]
-    ·rcases h.highCash64 high with ⟨d1x0,d1x1⟩|d1x0|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hL,h.q.he.1,h.q.hi,h.bi,h.so,h.cz,av,ie,high.eq,g0x0,wax0,wax1,wax2,d0x0,d1x0]
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hL,h.q.he.1,h.b0,h.bi,h.cz,un,ut,ie,high.eq,g0x0,wax0,wax1,wax2,d0x0,d1x0]
-     ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (0) with d2x0|d2x0
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[ay,d1x1,d2x0]
-      ·rcases step53 r (12) with d3x0|d3x0
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hv.1,h.b0,h.so,hg,ie,high.eq,wax0,d0x0,d1x1,d3x0]
-       ·rcases h.vCases with d4x0|⟨d4x0,d4x1,d4x2,d4x3,d4x4,d4x5⟩
-        ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hL,h.q.he.1,h.q.hi,h.bi,h.so,h.cz,h.pay.pole.1,ut,g0x0,wax0,wax1,wax2,d3x0,d4x0]
-        ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[d1x1,d4x1]
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hL,h.q.he.2,h.b0,h.bi,h.so,h.cz,h.pay.pole.1,ut,hg,high.eq,wax0,wax1,wax2,d0x0,d1x2]
-   ·clear * - wax0 extra
-    rcases extra with _|_|_|_|_|_|⟨_,_,_,bad⟩|_ <;> first | contradiction | omega
-   ·rcases se g0x0 wax0 with ⟨eq7,y7⟩|ge8
-    ·simp only at y7
-     rcases h.vCases with d0x0|⟨d0x0,d0x1,d0x2,d0x3,d0x4,d0x5⟩
-     ·rcases h.mains60 high with ⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3,d1x4⟩|⟨d1x0,d1x1,d1x2,d1x3,d1x4⟩
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.bi,h.cz,av,ie,lm,high.eq,high.w2,g0x0,wax0,y7,d0x0,d1x0]
-      ·rcases splitGap53 h.q.hp (by decide) (5) with d2x0|d2x0
-       ·rcases step53 r (10) with d3x0|d3x0
-        ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hv.1,h.q.hv.2,h.q.ha,hg,lm,high.eq,d1x1,d3x0]
-        ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hL,h.q.hX,h.bi,h.cz,h.pay.pole.1,ut,high.eq,g0x0,wax0,y7,d0x0,d1x1,d1x2,d2x0,d3x0]
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.bi,h.cz,h.pay.pole.1,ut,high.eq,g0x0,wax0,y7,d0x0,d1x1,d2x0]
-      ·rcases step53 k (17) with d2x0|d2x0
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.he.2,lm,high.eq,g0x0,wax0,d0x0,d1x1,d2x0]
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hL,h.q.hX,h.q.hi,h.bi,h.cz,h.pay.pole.1,ut,yn,ya,hg,high.eq,eq7,y7,d0x0,d1x2,d2x0]
-      ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (0) with d2x0|d2x0
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hv.1,ay,ie,lm,high.eq,d1x1,d2x0]
-       ·rcases step53 p (231) with d3x0|d3x0
-        ·rcases step53 w (22) with d4x0|d4x0
-         ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.he.1,h.q.hv.1,ya,hg,ie,high.eq,wax0,d1x3,d2x0,d3x0,d4x0]
-         ·rcases step53 r (12) with d5x0|d5x0
-          ·rcases step53 e (0) with d6x0|d6x0
-           ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hv.1,ie,lm,high.eq,g0x0,d4x0,d5x0,d6x0]
-           ·rcases splitGap53 h.q.hp (by decide) (5) with d7x0|d7x0
-            ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.he.2,h.q.hv.1,h.q.hv.2,ya,lm,high.eq,d2x0,d4x0,d7x0]
-            ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[d5x0,d6x0,d7x0]
-          ·rcases splitGap53 h.q.hp (by decide) (6) with d6x0|d6x0
-           ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hL,h.q.hX,h.q.hv.2,h.bi,h.cz,h.pay.pole.1,ut,high.w5,g0x0,wax0,y7,d0x0,d5x0,d6x0]
-           ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.bi,h.cz,h.pay.pole.1,ut,ie,high.w5,g0x0,wax0,y7,d0x0,d6x0]
-        ·rcases step53 w (22) with d4x0|d4x0
-         ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.he.1,ya,hg,high.eq,d1x1,d2x0,d4x0]
-         ·rcases step53 r (12) with d5x0|d5x0
-          ·rcases step53 e (0) with d6x0|d6x0
-           ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hv.1,ie,lm,high.eq,g0x0,d4x0,d5x0,d6x0]
-           ·rcases splitGap53 h.q.hp (by decide) (5) with d7x0|d7x0
-            ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.he.2,h.q.hv.1,h.q.hv.2,ya,lm,high.eq,d2x0,d4x0,d7x0]
-            ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[d5x0,d6x0,d7x0]
-          ·rcases splitGap53 h.q.hp (by decide) (6) with d6x0|d6x0
-           ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hL,h.q.hX,h.q.hv.2,h.bi,h.cz,h.pay.pole.1,ut,high.w5,g0x0,eq7,y7,d0x0,d5x0,d6x0]
-           ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.bi,h.cz,h.pay.pole.1,ut,ie,high.w5,g0x0,wax0,y7,d0x0,d6x0]
-      ·rcases splitGap53 (show (a-a%2)%2=0 by omega) (by decide) (0) with d2x0|d2x0
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hv.1,ay,ie,lm,high.eq,d1x1,d2x0]
-       ·rcases step53 p (231) with d3x0|d3x0
-        ·rcases step53 w (22) with d4x0|d4x0
-         ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.he.1,h.q.hv.1,ya,hg,ie,high.eq,wax0,d1x3,d2x0,d3x0,d4x0]
-         ·rcases step53 r (12) with d5x0|d5x0
-          ·rcases step53 e (0) with d6x0|d6x0
-           ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hv.1,ie,lm,high.eq,g0x0,d4x0,d5x0,d6x0]
-           ·rcases splitGap53 h.q.hp (by decide) (5) with d7x0|d7x0
-            ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.he.2,h.q.hv.1,h.q.hv.2,ya,lm,high.eq,d2x0,d4x0,d7x0]
-            ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[d5x0,d6x0,d7x0]
-          ·rcases splitGap53 h.q.hp (by decide) (6) with d6x0|d6x0
-           ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hL,h.q.hX,h.q.hv.2,h.bi,h.cz,h.pay.pole.1,ut,high.w5,g0x0,wax0,y7,d0x0,d5x0,d6x0]
-           ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.bi,h.cz,h.pay.pole.1,ut,ie,high.w5,g0x0,wax0,y7,d0x0,d6x0]
-        ·rcases step53 w (22) with d4x0|d4x0
-         ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.he.1,ya,hg,high.eq,d1x1,d2x0,d4x0]
-         ·rcases step53 r (12) with d5x0|d5x0
-          ·rcases step53 e (0) with d6x0|d6x0
-           ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hv.1,ie,lm,high.eq,g0x0,d4x0,d5x0,d6x0]
-           ·rcases splitGap53 h.q.hp (by decide) (5) with d7x0|d7x0
-            ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.he.2,h.q.hv.1,h.q.hv.2,ya,lm,high.eq,d2x0,d4x0,d7x0]
-            ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[d5x0,d6x0,d7x0]
-          ·rcases splitGap53 h.q.hp (by decide) (6) with d6x0|d6x0
-           ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hL,h.q.hX,h.q.hv.2,h.bi,h.cz,h.pay.pole.1,ut,high.w5,g0x0,eq7,y7,d0x0,d5x0,d6x0]
-           ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.bi,h.cz,h.pay.pole.1,ut,ie,high.w5,g0x0,wax0,y7,d0x0,d6x0]
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hL,h.q.hX,h.q.hi,h.bi,h.cz,h.pay.pole.1,ie,high.eq,high.w2,g0x0,wax0,y7,d0x0,d0x1,d0x5]
-    ·rcases h.vCases with d0x0|⟨d0x0,d0x1,d0x2,d0x3,d0x4,d0x5⟩
-     ·rcases h.mains60 high with ⟨d1x0,d1x1⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3⟩|⟨d1x0,d1x1,d1x2,d1x3,d1x4⟩|⟨d1x0,d1x1,d1x2,d1x3,d1x4⟩
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.bi,h.cz,av,ie,lm,high.eq,high.w2,g0x0,wax1,ge8,d0x0,d1x0]
-      ·rcases splitGap53 h.q.hp (by decide) (5) with d2x0|d2x0
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hL,h.q.hX,h.q.hv.1,h.bi,h.cz,h.pay.pole.1,ut,ie,lm,high.eq,high.w2,g0x0,wax1,ge8,d2x0]
-       ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.bi,h.cz,h.pay.pole.1,ut,high.eq,g0x0,wax1,ge8,d0x0,d1x1,d2x0]
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hL,h.q.hX,h.q.hi,h.q.ha,h.bi,h.cz,h.pay.pole.1,ut,lm,high.eq,g0x0,wax1,ge8,d0x0,d1x1]
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.bi,h.cz,h.pay.pole.1,ut,ie,lm,high.eq,g0x0,wax1,ge8,d0x0,d1x1]
-      ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hL,h.q.hX,h.q.he.1,h.bi,h.cz,h.pay.pole.1,ut,ie,lm,high.eq,g0x0,wax1,ge8,d0x0,d1x1]
-     ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hc,h.q.hL,h.q.hX,h.q.hi,h.bi,h.cz,h.pay.pole.1,ie,high.eq,high.w2,g0x0,wax1,ge8,d0x0,d0x1,d0x5]
-  ·have y:=rest (by omega)
-   simp only[Mode53.spec,gSpec45,pSpec45] at y
-   linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hL,h.q.hX,h.q.he.1,h.q.hv.1,h.q.ha,h.b0,h.bi,h.so,h.cz,un,ut,high.eq,high.w2,g0x0,g0x1,y]
-  ·have y:=rest (by omega)
-   simp only[Mode53.spec,gSpec45,pSpec45] at y
-   rcases hb3 g0x0 with d0x0|⟨d0x0,d0x1,d0x2⟩|d0x0
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hL,h.q.hX,h.q.he.1,h.q.ha,h.b0,h.bi,h.so,h.cz,un,ut,av,high.eq,g0x0,g0x1,y,d0x0]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.he.1,h.q.ha,h.b0,h.bi,h.so,h.cz,un,ut,lm,high.w2,g0x0,g0x1,y,d0x0,d0x1,d0x2]
-   ·linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hL,h.q.hX,h.q.hi,h.bi,h.cz,un,ut,ie,lm,high.eq,high.w2,high.w5,g0x0,g0x1,y,d0x0]
-  ·have y:=rest (by omega)
-   simp only[Mode53.spec,gSpec45,pSpec45] at y
-   linarith («discharger» := by first | (clear * -; grind only; done) | ring1) only[h.q.hL,h.q.hX,h.q.he.1,h.q.hi,h.bi,h.so,h.cz,un,ut,cm,lm,la,high.eq,high.w2,g0x1,y]
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1R.Point39
+set_option maxHeartbeats 125000000 in
+private theorem treeZhPaySd731 {i b v k r e w g a z u n D remU remA remT height c y stepD remN:ℤ}
+ (q0:0 ≤ i)
+ (q2:0 ≤ b)
+ (q4:0 ≤ 1-i-v)
+ (q6:0 ≤ 1-e)
+ (q9:0 ≤ 2*k-w-4*v+3*i-b)
+ (q13:0 ≤ D+remU)
+ (q15:0 ≤ 1-remU)
+ (q22:0 ≤ 1-remT)
+ (q23:0 ≤ g-16)
+ (q26:0 ≤ r-g)
+ (q31:0 ≤ 2*r+i-w)
+ (q33:0 ≤ -g∨0 ≤ g-height)
+ (q37:0 ≤ c)
+ (q44:height ≤ 4*stepD∧4*stepD ≤ height)
+ (q45:0 ≤ y+stepD+remT)
+ (q49:0 ≤ -1-(88552400*i-99711623*v+32565225*k+49841075*r-20724950*e-17857075*w-31702950*g+29116125*D+1074725*c+3449100*y)):False:=by
+ exact FastIntSum73.sumFalse
+  (ProximityPrize.SubmissionBinaryLower.ContextRows73.Ybj i b v k r e w g a z u n D remU remA remT height c y stepD remN)
+  (open ProximityPrize.SubmissionBinaryLower.ContextRows73 in (Yv (YP (Yac XcE (YN XaK Xab)) (Yp (YC X7 Xbv) (Yu Xa1 XaD))) (Yf (Yw (Yi Xaw XbB) (Yj XcK Xc5)) (Yh (Yg XaS (Yc (.both (Yb Xn XcO) (Yb XcO Xn)))) (Ym XeW XgH)))))
+  (.d 11 0x205b040602 0xc031f60a1bc46dd40c01a508683683eaad50109e1e6b2030f873f4c08069421881c0d284310707c39fa60100d28430161af1e9a8200419895060de236ea052c877364128aaf8d28000000005079390)
+  ⟨⟨⟨⟨q0,q2⟩,⟨q4,q6⟩⟩,⟨⟨q9,q13⟩,⟨q15,q22⟩⟩⟩,⟨⟨⟨q23,q26⟩,⟨q31,q33⟩⟩,⟨⟨q37,q44⟩,⟨q45,q49⟩⟩⟩⟩
+  (by decide +kernel)
+
+set_option maxHeartbeats 125000000 in
+private theorem treeZhPaySd732 {i b v k r e w g a z u n D remU remA remT height c y stepD remN:ℤ}
+ (q0:0 ≤ i)
+ (q2:0 ≤ b)
+ (q3:0 ≤ v)
+ (q4:0 ≤ 1-i-v)
+ (q5:0 ≤ e)
+ (q6:0 ≤ 1-e)
+ (q7:0 ≤ r)
+ (q9:0 ≤ 2*k-w-4*v+3*i-b)
+ (q10:0 ≤ a)
+ (q11:0 ≤ z)
+ (q12:u ≤ z+k-r+w∧z+k-r+w ≤ u)
+ (q21:0 ≤ remT)
+ (q22:0 ≤ 1-remT)
+ (q23:0 ≤ g-16)
+ (q24:z ≤ 0∧0 ≤ z)
+ (q25:0 ≤ -v∨0 ≤ e-1)
+ (q26:k ≤ r-w∧r-w ≤ k)
+ (q27:0 ≤ r+i+D-g)
+ (q29:0 ≤ n-a-2*g+w+r∨0 ≤ 2*n-2*g+r+i)
+ (q30:u ≤ 0∧0 ≤ u)
+ (q31:0 ≤ -v∨0 ≤ r-2)
+ (q33:0 ≤ -g∨0 ≤ g-height)
+ (q37:0 ≤ c)
+ (q39:0 ≤ height-64)
+ (q42:0 ≤ 1-remN)
+ (q44:height ≤ 4*stepD∧4*stepD ≤ height)
+ (q45:0 ≤ y+stepD+remT)
+ (q46:0 ≤ u-1∨0 ≤ -u-1∨0 ≤ -n∨0 ≤ y-n+stepD+remN)
+ (q49:0 ≤ -1-(88552400*i-99711623*v+32565225*k+49841075*r-20724950*e-17857075*w-31702950*g+29116125*D+1074725*c+3449100*y))
+ (extra50:0 ≤ (-2)-(e+n-g-remN)∨0 ≤ (e+n-g-remN)-(0))
+ (extra51:0 ≤ (0)-(e+u-z-remT)∨0 ≤ (e+u-z-remT)-(4))
+ (extra52:0 ≤ (-2)-(r-e)∨0 ≤ (r-e)-(0))
+ (extra53:0 ≤ (-1)-(D+u-g)∨0 ≤ (D+u-g)-(0))
+ (extra54:0 ≤ (0)-(r-e)∨0 ≤ (r-e)-(2))
+ (extra55:0 ≤ (0)-(e)∨0 ≤ (e)-(1))
+ (extra56:0 ≤ (0)-(i)∨0 ≤ (i)-(1))
+ (extra59:0 ≤ (0)-(k)∨0 ≤ (k)-(1)):False:=by
+ exact FastIntSum73.sumFalse
+  (ProximityPrize.SubmissionBinaryLower.ContextRows73.Ybj i b v k r e w g a z u n D remU remA remT height c y stepD remN)
+  (open ProximityPrize.SubmissionBinaryLower.ContextRows73 in (Yl (Yi (YP (Yac XcE (YN Xbe XaK)) (Yp (YC Xb2 Xab) Xfv)) (Yg (Yj Xfo (Yf X0 XaD)) (Ym (Yh Xaw Xak) (Yk XaA (Yn Xbs XbY))))) (YA (Ys (Yq (Yo XfH Xcm) (Yr Xap Xc5)) (Yx (Yt XaS (Yc (Yb Xa (Ya Xn XaI)))) (Yy XbZ (Yz (Yc (.both (Yb Xn XcO) (Yb XcO Xn))) XeW)))) (YG (YE (YB (Yc (Yd Xer (Yd Xfz (Yd (Yb Xa (.neg XM)) (Yb Xa (Ye (Ye (Ya XB XM) Xm) XD)))))) XgH) (YD (Yc (Yd (Yb Xa (Ya Xu Xd2)) (Yb Xa (Ya Xd2 Xa)))) (YF XbW Xav))) (YJ (YH XbV XaQ) (YK Xar (YI Xaj Xc7)))))))
+  (.d 18 (.d 21 0x20ab068602 (.d 27 0x30720db083050604 (.d 27 0x304a0db057084604 (.d 27 0x20cc4b0b11035ab0801a50870cd6844020d96844030406942190626745ed0b86942190d00000030e27902bf039a9bbc30028196720aa7879ad02a7902bf009684402091feea1701b788dbb089211 0x6264df0b2fd902b40013bc6480d84ca74ac2013bc6490404ef19243004ef1930cc4ef19242e00000070e19b019440e18ab7da0a9da5b4140a66c06510084ef1920249f8c5eb0193ec264c0ca69a92f089311)))) (.d 21 0x20ab068602 (.d 27 0x30730520db080604 (.d 27 0x304a0db057084604 (.d 27 0x18063ec207cdbb4b00013bc64c337696d050284ef192418cd6e1cd0b84ef192434b9dce4b018189937c2cd25d35e0a8000001c38602c439039c25502824e12a8140d980b10e402a69a92f089310 (.d 15 (.d 29 0x6018fb08180b10e40256d74c902180b10e40e00000070e384aa0543013bc6480d9f36ed281e3d01301018189937c2c04ef1920ab35b87303a709540a09013bc64c33a69a92f08930f (.d 30 (.d 31 0x302b0320f8603 (.d 32 (.d 34 0x189937c2c3d01301030ce5042840602c43900a294cd304400000070e04ef19203a13bc6480d8ce5042c15b9dce4a07813bc6482a2d92811084ce5042c12602c43903813bc64c33da2ea39089310 (.d 35 (.d 36 0xc0220f98469010c212110c0e6120708 0x20cc4b0b0883d19c15220f467060000000c3806942180e81a508603605785460f980b10e048220f4660f1c57679c0001a50860a81a508640abe2f50e078069421c333788dbb08930f) 0x189937c2c06018fb054ce504284606018fb060000001c3813bc6480e84ef192036709540a0fae7739281e06018fa0f013bc6482a13bc64902980b10e402602c43903813bc64c33a69a92f089310)) 0x18063ec121fbf83d09818063ec1500000070e04ef19203a13bc6480d9354813400b9dce4a07866f7d0840602c43900813bc6482a06264df0b180b10e40e8a5334c0f813bc64c338cdc9ed089310)) 0x308302b05305a0f0605)) (.d 20 (.d 30 (.d 31 0x302a0fb030603 (.d 29 0x6264df0b018063ec18602c43900980b10e40e00000070e384aa0543013bc6480d818063ec157cdbb4a0a0f404c040606018fa0f013bc6482acd6e1cc0e973637081e709540a09013bc64c33a69a92f089311 (.d 35 (.d 36 0xc023039846308483e207a4046120708 0x20cc4b0b0883d19c1800000030e01a508603a06942180d8883d19c15602c4381201a508640a220f4660f006942182a05785460faf8bd43828715d9e7000069421c333788dbb08930f) 0x189937c2c06018fb060ce5042846602c439038000001c3813bc6480e84ef19203606018fb056e7739282813bc64902818063e83c04ef1920a9c2550283e602c43900813bc64c33a69a92f089310))) 0x308302b05305a0f0605) (.d 30 (.d 33 0x306305708610a0a20f0606 (.d 29 0x6018fb061f36ed2c00cd6e1cc0e8000001c38e12a8150c04ef19203606018fb056e77392c0606264df0b173637081e04ef1920a980b10e402602c439039c2550282406018fa0f013bc64c33a69a92f089311 0x189937c2ced70f5500066f7d0c18b9dce4b018000001c3813bc6480e84ef19203619bdf430544ef192421602c43900813bc6482a709540a10980b10e40e19bdf420f013bc64c33a69a92f089310)) 0x30820f305305b028605))))))))
+  ⟨⟨⟨⟨⟨q0,q2⟩,⟨q3,q4⟩⟩,⟨⟨q5,q6⟩,⟨q7,⟨q9,q10⟩⟩⟩⟩,⟨⟨⟨q11,q12⟩,⟨q21,q22⟩⟩,⟨⟨q23,q24⟩,⟨q25,⟨q26,q27⟩⟩⟩⟩⟩,⟨⟨⟨⟨q29,q30⟩,⟨q31,q33⟩⟩,⟨⟨q37,q39⟩,⟨q42,⟨q44,q45⟩⟩⟩⟩,⟨⟨⟨q46,q49⟩,⟨extra50,⟨extra51,extra52⟩⟩⟩,⟨⟨extra53,extra54⟩,⟨extra55,⟨extra56,extra59⟩⟩⟩⟩⟩⟩
+  (by decide +kernel)
+
+set_option maxHeartbeats 125000000 in
+private theorem treeZhPaySd733 {i b v k r e w g a z u n D remU remA remT height c y stepD remN:ℤ}
+ (q0:0 ≤ i)
+ (q1:0 ≤ i-b)
+ (q2:0 ≤ b)
+ (q3:0 ≤ v)
+ (q4:0 ≤ 1-i-v)
+ (q5:0 ≤ e)
+ (q6:0 ≤ 1-e)
+ (q9:0 ≤ 2*k-w-4*v+3*i-b)
+ (q10:0 ≤ a)
+ (q11:0 ≤ z)
+ (q12:u ≤ z+k-r+w∧z+k-r+w ≤ u)
+ (q13:0 ≤ D+remU)
+ (q14:0 ≤ remU)
+ (q15:0 ≤ 1-remU)
+ (q19:0 ≤ remA)
+ (q20:0 ≤ 1-remA)
+ (q21:0 ≤ remT)
+ (q22:0 ≤ 1-remT)
+ (q23:0 ≤ g-16)
+ (q24:z ≤ 0∧0 ≤ z)
+ (q25:0 ≤ -v∨0 ≤ e-1)
+ (q26:w ≤ 2*g+a-r∧2*g+a-r ≤ w)
+ (q27:0 ≤ 2*r+i-4*v-w)
+ (q28:0 ≤ 4*g+4*r-2*e+5*i+2-5*w)
+ (q29:0 ≤ -v∨0 ≤ a-1)
+ (q30:0 ≤ -v∨0 ≤ 1-a)
+ (q32:0 ≤ -g∨0 ≤ g-height)
+ (q33:0 ≤ height-g∨0 ≤ g-2*height)
+ (q35:0 ≤ height-g∨0 ≤ g-3*height∨0 ≤ c-g)
+ (q36:0 ≤ c)
+ (q37:0 ≤ c-g+height)
+ (q38:0 ≤ height-64)
+ (q39:0 ≤ 3*height-g∨0 ≤ g-4*height)
+ (q43:height ≤ 4*stepD∧4*stepD ≤ height)
+ (q44:0 ≤ y+stepD+remT)
+ (q46:0 ≤ g-e-u-y∨0 ≤ e+u+y-g-2*stepD)
+ (q47:0 ≤ g+2*stepD-e-u-y∨0 ≤ e+u+y-g-4*stepD)
+ (q48:0 ≤ -1-(88552400*i-99711623*v+32565225*k+49841075*r-20724950*e-17857075*w-31702950*g+29116125*D+1074725*c+3449100*y))
+ (extra49:0 ≤ (4)-(3*(r-e)-2*g)∨0 ≤ (3*(r-e)-2*g)-(6))
+ (extra50:0 ≤ (0)-(i)∨0 ≤ (i)-(1))
+ (extra51:0 ≤ (0)-(remT)∨0 ≤ (remT)-(1))
+ (extra52:0 ≤ (-1)-(D)∨0 ≤ (D)-(0))
+ (extra53:0 ≤ (-20)-(3*(e+u-remT)-4*g)∨0 ≤ (3*(e+u-remT)-4*g)-(-16))
+ (extra54:0 ≤ (2)-(3*(r-e)-2*g)∨0 ≤ (3*(r-e)-2*g)-(4))
+ (extra55:0 ≤ (0)-(e)∨0 ≤ (e)-(1))
+ (extra56:0 ≤ (-20)-(3*u-3*remU-4*g)∨0 ≤ (3*u-3*remU-4*g)-(-18))
+ (extra57:0 ≤ (0)-(a-remA)∨0 ≤ (a-remA)-(2))
+ (extra58:0 ≤ (0)-(a)∨0 ≤ (a)-(1))
+ (extra59:0 ≤ (64)-(g)∨0 ≤ (g)-(128))
+ (extra60:0 ≤ (0)-(3*(r-e)-2*g)∨0 ≤ (3*(r-e)-2*g)-(2))
+ (extra61:0 ≤ (-3)-(2*k-w)∨0 ≤ (2*k-w)-(-2))
+ (extra62:0 ≤ (6)-(3*(r-e)-2*g)∨0 ≤ (3*(r-e)-2*g)-(8))
+ (extra63:0 ≤ (12)-(3*(r-e)-2*g)∨0 ≤ (3*(r-e)-2*g)-(14))
+ (extra64:0 ≤ (-1)-(2*k-w)∨0 ≤ (2*k-w)-(0))
+ (extra65:0 ≤ (10)-(3*(r-e)-2*g)∨0 ≤ (3*(r-e)-2*g)-(12))
+ (extra66:0 ≤ (6)-(r-k)∨0 ≤ (r-k)-(7))
+ (extra67:0 ≤ (128)-(g)∨0 ≤ (g)-(192))
+ (extra68:0 ≤ (0)-(remU)∨0 ≤ (remU)-(1))
+ (extra69:0 ≤ (-36)-(3*(e+u-remT)-4*g)∨0 ≤ (3*(e+u-remT)-4*g)-(-32))
+ (extra70:0 ≤ (0)-(2*k-w)∨0 ≤ (2*k-w)-(1))
+ (extra71:0 ≤ (8)-(3*(r-e)-2*g)∨0 ≤ (3*(r-e)-2*g)-(10))
+ (extra72:0 ≤ (-36)-(3*u-3*remU-4*g)∨0 ≤ (3*u-3*remU-4*g)-(-34))
+ (extra73:0 ≤ (16)-(3*(r-e)-2*g)∨0 ≤ (3*(r-e)-2*g)-(18))
+ (extra74:0 ≤ (0)-(v)∨0 ≤ (v)-(1))
+ (extra75:0 ≤ (0)-(3*(e+u-remT)-4*g)∨0 ≤ (3*(e+u-remT)-4*g)-(4))
+ (extra76:0 ≤ (-2)-(3*(r-e)-2*g)∨0 ≤ (3*(r-e)-2*g)-(0))
+ (extra77:0 ≤ (-4)-(3*u-3*remU-4*g)∨0 ≤ (3*u-3*remU-4*g)-(-2))
+ (extra78:0 ≤ (-4)-(3*(e+u-remT)-4*g)∨0 ≤ (3*(e+u-remT)-4*g)-(0))
+ (extra79:0 ≤ (-6)-(3*u-3*remU-4*g)∨0 ≤ (3*u-3*remU-4*g)-(-4))
+ (extra80:0 ≤ (-8)-(3*(e+u-remT)-4*g)∨0 ≤ (3*(e+u-remT)-4*g)-(-4))
+ (extra81:0 ≤ (-4)-(3*(r-e)-2*g)∨0 ≤ (3*(r-e)-2*g)-(-2))
+ (extra82:0 ≤ (0)-(r-k)∨0 ≤ (r-k)-(1))
+ (extra83:0 ≤ (-2)-(3*u-3*remU-4*g)∨0 ≤ (3*u-3*remU-4*g)-(0))
+ (extra84:0 ≤ (0)-(3*k-2*g)∨0 ≤ (3*k-2*g)-(1))
+ (extra85:0 ≤ (-1)-(r-k)∨0 ≤ (r-k)-(0))
+ (extra86:0 ≤ (0)-(3*w-4*g)∨0 ≤ (3*w-4*g)-(1))
+ (extra87:0 ≤ (0)-(3*u-3*remU-4*g)∨0 ≤ (3*u-3*remU-4*g)-(2))
+ (extra88:0 ≤ (4)-(3*(e+u-remT)-4*g)∨0 ≤ (3*(e+u-remT)-4*g)-(8)):False:=by
+ exact FastIntSum73.sumFalse
+  (ProximityPrize.SubmissionBinaryLower.ContextRows73.Ybj i b v k r e w g a z u n D remU remA remT height c y stepD remN)
+  (open ProximityPrize.SubmissionBinaryLower.ContextRows73 in (YO (Yo (Yi (YP Xfp (Yp Xfs Xfu)) (Yh (Yj Xfo (Yf Xbv (Yg XdM Xa1))) (Yk (Ym Xb1 Xbj) (Yn X0 (Yl XaD Xaw))))) (YE (Yx (Yr (Yq Xak XaA) (Ys Xbt (Yt XbA Xbx))) (Yz (Yy Xbp XbU) (YA Xc5 (YB Xgo (Yc (Yd (Yb Xa (Ya Xn Xb)) (Yd (Yb Xa Xcf) (Yb Xa (Ya Xr Xb))))))))) (YJ (YF (YD XaS (Yc (Yb Xa (Ye (Ya Xr Xb) Xn)))) (YG (Yc (Yb Xa (Ya Xn XaI))) (YH (Yc (Yd (Yb Xa (Ya Xdg Xb)) (Yb Xa (Ya Xb Xb7)))) (Yc (.both (Yb Xn XcO) (Yb XcO Xn)))))) (YI (YK XeW (Yc (Yd (Yb Xa (Ya (Ya (Ya Xb Xk) Xo) XB)) (Yb Xa (Ya (Ya (Ye Xc3 XB) Xb) XbD))))) (YL (Yc (Yd (Yb Xa (Ya (Ya (Ya (Ye Xb XbD) Xk) Xo) XB)) (Yb Xa (Ya (Ya (Ye Xc3 XB) Xb) XcO)))) (YM XgH (Yc (Yd (Yb Xa (Ya Xl XS)) (Yb Xa (Ya XS XL)))))))))) (Y9 (YU (YT (YS (YQ Xaj Xa0) (YR Xbc (Yc (Yd (Yb Xa (Ya XdW Xah)) (Yb Xa (Ya Xah Xbf)))))) (YV (YW XeO Xar) (YX (Yc (Yd (Yb Xa (Ya XdW XaN)) (Yb Xa (Ya XaN (.neg Xcz))))) (YY XeI Xbd)))) (Y3 (Y1 (Y0 (Yc (Yd (Yb Xa (Ya XaI Xb)) (Yb Xa (Ya Xb Xdl)))) XeF) (YZ XeB (Y2 (Yc (Yd (Yb Xa (Ya XL XS)) (Yb Xa (Ya XS XC)))) (Yc (Yd (Yb Xa (Ya Xad XS)) (Yb Xa (Ya XS XaV))))))) (Y7 (Y4 Xbb (Yc (Yd (Yb Xa (Ya XaF XS)) (Yb Xa (Ya XS Xad))))) (Y8 (Yc (Yd (Yb Xa (Ya XL XaX)) (Yb Xa (Ya XaX Xat)))) (Y6 (Yc (Yd (Yb Xa (Ya Xdl Xb)) (Yb Xa (Ya Xb XdZ)))) Xa6))))) (Yal (Yad (Y5 (Yaa (Yc (Yd (Yb Xa (Ya (.neg (.num 36)) Xah)) (Yb Xa (Ya Xah (.neg X3))))) XaP) (Yab (Yc (Yd (Yb Xa (Ya XC XS)) (Yb Xa (Ya XS XaF)))) (Yae (Yc (Yd (Yb Xa (Ya (.neg (.num 36)) XaN)) (Yb Xa (Ya XaN (.neg (.num 34)))))) (Yc (Yd (Yb Xa (Ya XO XS)) (Yb Xa (Ya XS Xcz))))))) (Yah (Yaf Xaq Xf8) (Yag Xez (Yai Xf4 Xf3)))) (Yap (Yam (Yak Xf5 Xf6) (Yan XeC (Yaj Xbq XfY))) (Yao (Yaq (Yc (Yd (Yb Xa (Ya Xa XbF)) (Yb Xa (Ya XbF Xc)))) XbK) (Yar Xf9 (Yas Xga Xgl))))))))
+  (.d 26 0x20d3090602 (.d 35 (.d 38 (.d 39 (.d 40 0x710e4138d0118118d03a50419055814030f991125033101880d250ad90494130810 (.d 41 (.d 42 0x1a11484e3808703a608341520a930332034c2b6824a13078c (.d 44 0x710e413990558118d03a5041909d908830f991124163101880d250acd0114130810 (.d 45 0x703383585042d2150685 0x3887811b02c6422187d911101a6052c82c816878a))) (.d 43 0x710e4138d0118118d03a50419055908830f991125033101880d250ad90494158810 (.d 44 0x710e4138d0118118d03a50419055908830f991124163101880d250ad90494130810 (.d 24 (.d 47 (.d 48 0x15edc50606f11b741480d28434433e1cfd3010f873f4c0e04198950e834a10c42206018fa17834a10c4444160d42159d44d1b85806018fb0a80d2843034000000512a0faab50309775fcb001310 0x60d24138710cd0118118d039908990565040218191125033101a50ad90494130810) 0xb958cde15ef11b741489de3248877c0692c0483929e0235f01a4b03820cc4a87507253c4159de32421141c94f109e778c908882a399e85624caa0c2c5cac66e1789de32406800000144a00b01e81834c8063001292) 0x6264de21d534d497014876ac6678871d46f9540462f001f0234751be5503a2d96ade060c5e003e41576ac6672110002c07b0f9dab199c8881f3d23d0561b34e7682c0ed84d480d0000001889516cb56f42b62f001f20927647c05001492))))) (.d 43 (.d 40 0x388694081a0218118681c9410320a98140187c64444a06550184068942b320914158890 (.d 42 0xd0893020701070393040d05441513032b01930acd048a15880c (.d 49 0x38869408320a98118681c9410321399088187c64444a06550184068942b1a0214188890 (.d 44 0x38869408320a98118681c9410321399088187c6444482c550184068942b1a0214158890 (.d 50 (.d 47 0x12179a134c2a90b0c141431186420a8d050789 0x38866415302324178a0ac64273211030f8c8889408aa03250ac4068340e1a0225030890) 0x710e503190558118c19250ad908830f99112504080d1909d415880d))))) (.d 44 (.d 40 0x388694081a0218118681c9410320a98140187c6444482c550184068942b320914130890 (.d 42 0xd0893020701070393040d05441512162b01930acd048a13080c (.d 47 0x107253c08c09de32510c7c39fa6130de236ec1a301621c85497b51f30284ef1922220083312c3a1bc46dd0a054733d015ace2b95c270000000c4a04ef192068602c4381786f11b760b2f8bd43c080fd59b70a83e1cfd3051392 0x38866415302324178a09864273211030f8c8889408aa03250ac4068340e1a0224160890))) (.d 47 (.d 48 0x57b714180de236ea0d00d28434431f0e7e98083e1cfd3038083312a1d034a10c4220300c7d0bc0d2843111082c1a842b1d44d1b8580300c7d854034a10c0d0000000a251bc46dd41641f556a8111b60a9e139391 0x306894080e218d010c08c340e32111905528200860322225032a80c942b321394130890) 0x172b19bc2bde236ea0d13bc64910ef80d2580907253c046be034960704198950ea0e4a7882b3bc64842283929e2094ef192111054733d0ac499541858b958cdc2f13bc6480d0000002895bc46dd41600b01ea043520156139293)))) (.d 44 (.d 51 (.d 39 (.d 40 0x710e4138d0118118d03a50419055814030f991124163101880d250ad90494198810 (.d 42 0x1a11484e3808703a608341520a921632034c2b6824a19878c (.d 20 (.d 47 0x83929e046602c4390a82778c94433e1cfd3098de236ec1aa8e67a10025ed47cc0a2778c91110083312c3a3788dba14151ccf404cbe2f50e0a02778c9034602c438178de236ec161fab36e150000000c4a3e1cfd3051312 0x710d909d9055811b101a4138d039908830f991124162417880d0d01250ad4198810) 0x21620a0602))) (.d 47 (.d 48 0x57b714180de236ea0d00d28434431f0e7e98083e1cfd3038083312a1d034a10c4220300c7d0bc0d2843111082c1a84261d44d1bc0a0300c7d854034a10c0d0000000a251bc46dd41641f556a8111b60a9e139391 0x306894080e218d010c08c340e32111905528200860322224162a80c942b321394198890) 0x172b19bc2bde236ea0d13bc64910ef80d2580907253c046be034960704198950ea0e4a7882b3bc64842283929e2094ef192111054733d098499541c0ab958cdc2f13bc6480d0000002895bc46dd41600b01ea043520156139293)) (.d 20 (.d 46 (.d 48 0x15edc50606f11b750680d28434433e1cfd3010f873f4c0e04198950e834a10c42206018fb07834a10c44406018fa171058350866751346f02818063ec2a034a10c0d000000144a6f11b7505a0faab50289775fcb001312 (.d 40 0x20cc4a43c6f11b748342dce3a710e1c7b20202273a18e046655716081c438f64100939d0c720ab7d65d8410010e3d90c0b738e99110026c0f02c2dce3a60506facbb08560000009129bc46dd20b0d805338344e7431c84e31fb6c9019393 (.d 52 (.d 53 (.d 39 0x6138c04303a40621a8705 (.d 54 (.d 55 Zc 0x41b9c083010c0e304185830afc0621b0709) (.d 47 (.d 56 0x57b7141c0de236ea0d034a10c4441f0e7e98083e1cfd3038083312a1e00d2843443069421884406018fa17907d55aa04018063ec2a20b06a10d80000005128de236ea0b01d8e680343a89a378151b60a9e139391 0xc844940832220d010c08c340e320a8710d2820087032092416128561834aa03141a0890) 0x172b19bc2bde236ea0d4ef1921112f80d2580907253c046be034960704198950f20e4a7882a4ef1924439de32421141c94f109c02c07a81172b19b85e151ccf436000000512b788dba82c5f57b703424caa0e053520156139293))) (.d 58 0xd088c351074682b304242c4c2b684ea1a0789 (.d 54 0x710cc1a9911181199056504060d02181908a416250ad904941b080d (.d 59 (.d 47 0x121798283426981530a9436187620e8d050789 0x710c60d18118c1a99055908821819112417a416250ad904941a080d) 0x5cac66e1d02c67e22887abea75f8280d6855bc1a5f01a4a1000093974d87804812bbc1500000026251f3cfb8b028b19f8888884a0278e0463e79f7160d1172fd381b0f9e7dc582c482132a076024095de0904d39dc7089491)))) (.d 47 (.d 56 0x57b7141c1bc46dd41a0d28431113564be74043e1cfd303810662543c9775fcb0080d28434430d2843108818063e85e83eaad40a018063ec2a4160d421a000000144a6f11b750581d8e68034751346f029311 0x438f641003788dba41ab738e991132ab8b04049ce863811b2ab8b040e08331290f273a18e41531fb6c9018b738e9c43df597610400871ec8709ce863904804d81e058df597610ac00000244ade236e9058d80533834b738e99089313) 0x5cac66f0adbc46dd41a4ef19211124f26ab40441c94f01197c0692c0e04198950f107253c41534c80630084ef1924434ef192108907253c42700580f40a172b19b85e0a8e67a1a000000144a6f11b750585f57b70341265507029313)))) 0x2e56337839bc46dd41a2778c9221dcac66f0aef80d2580907253c046be034960704198950ea0e4a7882b3bc64842283929e213cef192111054733d0cc499541c0ab958cdc2e13bc6480d0000002895bc46dd41600b01e81434c8063001294) 0x21620a0602)) (.d 24 (.d 46 (.d 48 0x15edc50606f11b750680d28434433e1cfd3010f873f4c0e04198950e834a10c42206018fb07834a10c44406018fa17105835084c751346e16018063ec2a034a10c0d000000144a6f11b7505a0faab50309775fcb001312 (.d 54 (.d 39 (.d 55 Zc 0x41b984e3010c0e3041c0c30ae40621b0709) (.d 60 (.d 41 (.d 61 0xd069302070107038d0553041f03130ac41e8d09eb018a1e080c 0x640449021e44479089e04619038c4154904078340a180c4121f10d242b481492416181eaa406281e0912) 0x8065c8dc437cf3ee2814892d8b278347eacdb81011c661f5e0467eacdb810381272e9a43c71987d790568e8bea84108065c8d90880d320188608065c8d91109abc31e40ca3a2faa10ac000001244a71987d7909d3b23e02406151ccf401e1512) (.d 47 (.d 56 0x57b7141c0de236ea0d034a10c4441f0e7e98083e1cfd3038083312a1e00d2843443069421884406018fa17907d55aa04018063ec2a20b06a10f00000005128de236ea0b01d8e680343a89a370b11b60a9e139391 0xc844940832220d010c08c340e320a8710d2820087032092503128561834aa03141b0890) 0x172b19bc2bde236ea0d4ef1921112f80d2580907253c046be034960704198950f20e4a7882a4ef1924439de32421141c94f109c02c07a81172b19b85e151ccf43c000000512b788dba82c5f57b703424caa0c2c3520156139293))) (.d 47 (.d 56 0x57b7141c1bc46dd41a0d28431113564be74043e1cfd303810662543c9775fcb0080d28434430d2843108818063e85e83eaad40c018063ec2a4160d421b000000144a6f11b750581d8e68034751346e161311 (.d 62 0x49cba690e9f3cfb8a41a8065c8d9111fab36e040471987d78119fab36e040e2019723710dc661f5e4154ec8f80901a8e8bea8410034c80621c1c661f5e41226af0c790328e8bea842b00000049129f3cfb8a416201972360d20197236422151ccf401f1513 0x5cac66f041bc46dd41a00580f40c24f26ab40441c94f01197c0692c0e04198950f107253c41512655061613bc64844413bc64910c5f57b70340a8e67a1f0d32018c025cac66f0ac00000144a6f11b7505907253c4124ef1921089313)) 0x5cac66f0adbc46dd41a4ef19211124f26ab40441c94f01197c0692c0e04198950f107253c41534c80630084ef1924434ef192108907253c42700580f40c172b19b85e0a8e67a1b000000144a6f11b750585f57b70341265506161313))) 0x2e56337839bc46dd41a2778c9221dcac66f0aef80d2580907253c046be034960704198950ea0e4a7882b3bc64842283929e213cef192111054733d098499541858b958cdc2e13bc6480d0000002895bc46dd41600b01e81834c8063001294) (.d 46 (.d 63 (.d 48 0x15edc50606f11b750680d28434433e1cfd3010f873f4c0e06018fb0a834a10c42206018fb07834a10c44406018fa17105835084c751346e1600d28430340000005129bc46dd41604198950ea0faab507e9775fcb001312 0x20cc4a43c6f11b748342dce3a710e1c7b20202273a18e046655716081cdf597600c139d0c720a8d80533834010e3d90c0b738e99110026c0f2062dce3a64226facbb08560000009129bc46dd20b10e3d904024e7431c84e31fb6c9019393) 0x20cc4a43a6f11b74834438f64100a1c7b20202273a18e046655716081cdf597600c139d0c720aadce3a6422010e3d987cb738e99110026c0f2060b738e9c4317f55ac0680000009129bc46dd20b37d65d842b4e7431c82431fb6c81f9393) 0x18993788754d3525c41a1dab199e21c5b2d5bc1723a8df2a808c5e003e0468ea37caa0745b2d5bd0718bc007c82aed58cce422000580f61f3b5633391103e7a47a0983669ced0581db09a901a0000003112a9a6a4b882d16cb56f42b62f001f20927647c05001494)))) (.d 64 (.d 65 (.d 66 (.d 67 (.d 68 (.d 40 (.d 27 0xb27ad20d9f3cfb8b0683b352d811a0197236141fab36e103a8e8bea9041c661f5f0541d9a96d108ab3261221854733d02089abc31f031fab36e10101272e9b0f00000013129f3cfb8b05a8e8bea90adc661f5f09d3b23e03019412 (.d 28 Zd (.d 28 (.d 36 0x8065c8d81416396c3cc432802ad000e1f3cfb8a41a7eacdb8103a8e8bea841071987d79055c661f5e0488065c8d91106a166e9c3e151ccf402089abc31e40c7eacdb810101272e9a43c00000049129f3cfb8a416a3a2faa10adc661f5e4274ec8f809019513 (.d 32 0x16e07210201972361401e083b8121f3cfb8b069fab36e103a8e8bea9041c661f5f05416bcff1108a178bb22181d2cf2111054733d02089abc31f031fab36e10101272e9b0f00000013129f3cfb8b05a8e8bea90adc661f5f09d3b23e03019413 0x44a15610201972361400cdfe60121f3cfb8b069fab36e103a8e8bea9041c661f5f054014a9431089bc09ea2182e5547911054733d02089abc31f031fab36e10101272e9b0f00000013129f3cfb8b05a8e8bea90adc661f5f09d3b23e03019413)) 0x85dc1d91120197236050066f8988119f3cfb8a41a7eacdb8103a8e8bea841071987d790540481513c422802ad002180481513c3e151ccf402089abc31e40c7eacdb810101272e9a03800000049129f3cfb8a416a3a2faa10adc661f5e4274ec8f809019513))) (.d 69 0x13020d0887039304070104228d0553030a20930acd09eb01880c (.d 70 0xd088703930413020a230d09d30304218d054701130aeb01880c (.d 44 0x70691118504456160685 (.d 39 0xe023422381d30424272882684f303084334159857901878c (.d 27 0xb27ad20d8090257782a0ecd4b604609a73b8e114bc22986138f9e7dc50b00766a5b442024095de139f3cfb8b0688b97e9c118066f7d088645b2d5be0401272e9b0f090426548087cf3ee2c16241099520700000013129491 (.d 28 Zd (.d 28 (.d 36 0xc889310d01c6048387c8228786 (.d 32 0x2dc0e42012084ca9010269cee384407820ee0489784530c271f3cfb8a1600b5e7f888404812bbc2703a59e42221f3cfb8b0688b97e9c118040113888645b2d5be0401272e9b0f0090257782a7cf3ee2c16241099520700000013129492 0x8942ac2012084ca9010269cee38440337f980489784530c271f3cfb8a16000a54a188404812bbc2705caa8f2221f3cfb8b0688b97e9c11802930c688645b2d5be0401272e9b0f0090257782a7cf3ee2c16241099520700000013129492)) 0x4f53082287c39fa501008c58202200b70f4811a2abe348138bf04dc0160020095f108020095f0f8f873f490687b8c9582300edf91911107d55a902008331280e002670650b8de236e90587c39fa50380000009129411)))))))) (.d 41 0x30b1c22304088622088883021c1630ad852b01870b (.d 27 0xb27ad20d9591386c1483b352d811a9c53555089fab36e103a8e8bea9041c661f5f0541d9a96d108dec671c21854733d0208339410a221fab36e10101272e9b0f000000131289abc31f05a8e8bea90adc661f5f0493b23e03019412 (.d 28 Zd (.d 28 (.d 36 0x5644e1b42ca10b6b2621a409b8c40e3826059c844e09816740ea3a2faa2082a6b6e75057472b2c4091c1302ce44432922f0e1f142447d0208a69a92e110e098167404049cba6a1e00000025129f3cfb8a82d4745f5442b54d6dcea0960e7bd25019493 (.d 32 0x16e072101591386c1481e083b81229c53555089fab36e103a8e8bea9041c661f5f05416bcff1108d50ccbc2181d2cf2111054733d0208339410a221fab36e10101272e9b0f000000131289abc31f05a8e8bea90adc661f5f0493b23e03019413 0x44a156101591386c1480cdfe601229c53555089fab36e103a8e8bea9041c661f5f054014a943108cf54af42182e5547911054733d0208339410a221fab36e10101272e9b0f000000131289abc31f05a8e8bea90adc661f5f0493b23e03019413)) 0x85dc1d9111591386c052066f898811a9c535544227eacdb8103a8e8bea841071987d790540481513c4234e7b1282180481513c3e151ccf40208339410a0887eacdb810101272e9a038000000491289abc31e416a3a2faa10adc661f5e4124ec8f809019513))))) (.d 71 (.d 40 0x30a1c10e0aa20110588ee15f048688 0x2219109c1ae066140685) (.d 70 (.d 57 0xc1c8421070393040d054a231f0307011302130acd04ab01880c (.d 68 0xd068422070393040d054a231f0307011302130acd09eb01880c 0x38107099a061c1438584230c47088830e5f01878a)) (.d 46 (.d 44 0x38112160e0a1c26311c4208e1608863841f01878a (.d 39 0x1082381c7050e021c26911d303242708863841901878b (.d 27 0x13d4c206c0d284310501a50860231bc46dd4164f1d99a81004198950f098af6d44601a5086442069421884c0000005128337be842e1bc46dd41a1bc46dd81c19bdf430a8337be860f2233ead8581bc46dd809496d946139392 (.d 28 Ze (.d 28 (.d 36 0xc889310f0241c3e40708218786 (.d 32 0xf404c100a69a92f0102778c910514d3525d059dab199d0200c4c9bd0f0e50723e2300f28aa11082778c91098067bc40218000000d1284d39dc61714d3525d068a69a92f0384d39dc70a84d39dc70799a6f02216014057d012013734c1113dc48bd2139414 0x1e8098200de236ec0406942188286f11b750593c7666a04010662543c262bdb511800497651081a508621300dba74086000000289419bdf42170de236ea0d0de236ec0e0cdefa185419bdf43079119f56c2c00b71b00480525eb8889496d946139394)) 0x4f53082186f11b750101a50861050de236e90593c7666902008331280e079cb7b8230020095f1081a50861098020095f0f80000009128de236e90686f11b750380a4bfb50b8c98b7801600b70f481180edf9191125f5f408139412))))) 0x2c06b022c2b30bbc0ca172c1c6208708)))) (.d 71 (.d 44 0x3020c2c30408826160c2bb018707 (.d 70 0x3825c10e0aa20111988ee15f088688 (.d 24 (.d 57 (.d 27 0x3b7e460d8662dd3304813bc6481189d2d7382323a8df2a0c009de32510828a367e20000000071292084ca8238a69a92e1c806264df0f1fab36e1000a69a92f058662dd3305479ea37b089c71f5d6161410 (.d 28 Zd (.d 28 (.d 36 0x1e7a8de9088662dd32048093ae0e00e0662dd32427274b5ce02323a8df2a0301e7a8de91105191777c4305c2b14b0f8000000644a482132a0238a69a92e072018993790f1fab36e040029a6a4b9058662dd3241571c7d758161511 (.d 32 0x3b7e4610079ea37b08813bc648120662dd3309c9d2d7382323a8df2a0c013bc64910828a367e200026e6990f800000071292084ca8238a69a92e1c806264df0f1fab36e1000a69a92f058662dd33055c71f5d6161411 0x4ef19310c79ea37b08802dc3d2100662dd3309c9d2d7382323a8df2a0c013bc649110220f466200005b8d90f800000071292084ca8238a69a92e1c806264df0f1fab36e1000a69a92f058662dd33055c71f5d6161411)) 0x2c9eb4911079ea37a42202252dd8118662dd32427274b5ce02323a8df2a03000601c1b10824eb83808000601c1b0f8000000644a482132a0238a69a92e072018993780e1fab36e040029a6a4b9058662dd3241571c7d758161511))) 0x70891018724426160685) 0x3825830e0aa20311dc2be112208688))) (.d 46 (.d 70 (.d 27 0x4f5308360bb90682301a5086046245d1b5038f873f4c261282f3e2100d284344248ba368239451b3f40c245d1b5010f873f4c14020cc4b0f0000000c4a3788dbb058ef3ca142cc281bd3019310 (.d 28 Zd (.d 28 (.d 36 0x800a0704629a6a4b812074ca318070ba56f764224add5cd2071a4409e90ac6f11b74108ba56f7644440f183a62189c97d470f8e23cf7c11c95bab9a404348813d208018993790f0000000c894a69a92e4161cc1a09216409a7e19019492 (.d 32 0x13d4c2100f873f4c260bb9068231451b3f40c245d1b50381a50860481282f3e2101a508644200cf7890f922e8da08e3e1cfd305091746d404020cc4b0f0000000c4a3788dbb058ef3ca142cc281bd3019311 0x1d591608c3788dbb09803d0518403d8a6b50309e9cb040e01a508710c4a0bcf88406942190881a5086444001e8490f922e8da08e3788dbb0509e9cb0404020cc4b0f0000000c4a3788dbb058c7c3d842ca831373019312)) 0x2c9eb4908abcbd2910982252dd8118df5d395031737ac43038ae63ba50acde236e82100601c1b1082c9eb491100601c1b0f88ea872b0b8c7132e90b1737ac43012bcbd291050ae63ba504018993780e0000001912aba56d3c23a9a6a4b9059413))) (.d 27 0x1dbf2306c5146cfd0782778c9023256eae6c0e5d2b7bb84c3788dba21013bc64a214add5cd08e28a367e0b82e1bbc42312b75736022e95bddc1428a367e85406264df0f0000000e2529a6a4bc161cc1a098590269f87019392 (.d 28 Zd (.d 28 (.d 36 0x800a070410e9946300e0d2204f485695bab9a40e534d4970240de236e821174adeec88881e3074c431392fa8e1f1c479ef823974adeec84495bab9a404348813d208018993790f0000000c894a69a92e4161cc1a09216409a7e19019492 (.d 32 0xedf9184028a367e83c13bc6481212b75736072e95bddc261bc46dd10813bc64910804dcd321f4add5cd08e28a367e0b82e1bbc42312b75736022e95bddc1428a367e85406264df0f0000000e2529a6a4bc161cc1a098590269f87019393 0x34a10c88603d051810034a10c22227a72c040e6f11b7484c4a0bcf821034a10c21107b14d6c2e003d09087d22e8da02384062aa84627a72c04046f11b7482808331290f00000012253788dba41616f4e5f858395cac1019392)) 0x8a8aa242b0d039f521105016af811a0e7612081d98c3ad442640ca55904200e04193108340e7d48880381064c3efa3769b0470df5d3942320e7612080998c3ad44140454551208039658180e0000001c89584be01641622cbe2461610269f870b9493)))) 0x2c06b0aec1c620bc0ca172c0830b8708))) (.d 72 (.d 67 (.d 66 (.d 71 (.d 20 (.d 27 0x3b7e460d88a5334d08813bc64811af80d25023a3a8df2a0a1d7885a90402e1bbc421809de32510897b51f22123db62db09dfab36e100006264df0f00000007129d7885a90aca69a92f05a6db9f0506a3db62db055411 (.d 28 Zd (.d 28 (.d 36 0x2294cd32110bbc06ab10c2a63d7e0717c0692808e8ea37ca8143af10b510408a5334c8883b4b68204825ed47c8420364a08f0fa3db62da84efd59b704000189937a1e0000000d129d7885a8856534d4974169b6e7c120d47b6c5b5055492 (.d 32 0x3b7e461008a5334d08813bc648122f80d25023a3a8df2a0a1d7885a90402e1bbc421813bc64910897b51f2210026e6990fa3db62db09dfab36e100006264df0f00000007129d7885a90aca69a92f05a6db9f0506a3db62db055412 0x4ef19310c8a5334d08802dc3d2102f80d25023a3a8df2a0a1d7885a904027879ac21813bc64911097b51f2210005b8d90fa3db62db09dfab36e100006264df0f00000007129d7885a90aca69a92f05a6db9f0506a3db62db055412)) 0xb27ad24220a98f5f82080894b760469e38675823a3a8df2a028561734b90400b27ad244400601c1b10897b51f208400601c1b0f9be8aa604277eacdb8100006264de03800000019129585cd2e42b29a6a4b905a6db9f0441a6fa2a981055512))) (.d 24 (.d 28 0x13d4c20e0de236ec1a069421811bf566dc08e9d2d73904107c124886034a10d10af8bd43830bf3cb9f09ea399e8400020cc4b0f0000000c4a3788dbb05a74b5ce42b97b51f20a317436dc22bf3cb9f055311 (.d 28 (.d 36 0xa02be8120a69a92f0680c7128110ef80d250239d7885a9040bbe67a621806327ca0e23a8df2a0c01dbf2311123db62db09dfab36e100006264df0f00000007128a69a92f059d7885a90adc71f5d60a2517292308a3db62db055412 (.d 32 0x7a026100a69a92f0680a02be8122f80d250239d7885a9040c292f96218079455110a3a8df2a0c009b9a611123db62db09dfab36e100006264df0f00000007128a69a92f059d7885a90adc71f5d60a2517292308a3db62db055412 0x1e8098403788dbb06805b8d8048fd59b7023a74b5ce4104038faa2180092ecc42be2f50e0c01497ae444bf3cb9f09ea399e8400020cc4b0f0000000c4a3788dbb05a74b5ce42b97b51f20a317436dc22bf3cb9f055312)) 0x6327ca0e0de236e90680b70f4811bf566dc023a74b5ce104102cbf40218020095f10af8bd4380c00edf919112fcf2e7909ea399e81000020095f0f00000009128de236e905a74b5ce10ae5ed47c80a317436d908afcf2e79055412)) (.d 28 0x13d4c20e06f11b760d01a50860467eacdb811c9d2d7380c083e09244300d28434425f17a87810bf3cb9f09ece2b95e000083312c3c00000018943788dbb0593a5ae7215a5ed47c82862e86db844bf3cb9f055391 (.d 28 (.d 36 0x14057d0240a69a92f0680638940886be0349408e3af10b50180bbe67a621803193e50708ea37cac0803b7e4622223db62db09e1aa0b058000189937c3c0000000e250a69a92f058ebc42d485671c7d758284a2e52461123db62db055492 (.d 32 0xf404c200a69a92f06805015f4090be0349408e3af10b50180c292f9621803ca2a88848ea37cac08013734c22223db62db09e1aa0b058000189937c3c0000000e250a69a92f058ebc42d485671c7d758284a2e52461123db62db055492 0x3d0130803788dbb06802dc6c0243f566dc08e4e96b9c0604038faa2180049766212f8bd43c080292f5c888bf3cb9f09ece2b95e000083312c3c00000018943788dbb0593a5ae7215a5ed47c82862e86db844bf3cb9f055392)) 0xc64f941c0de236e906805b87a408cfd59b7008e4e96b9c018102cbf4021801004af884be2f50e40801dbf232222fcf2e7909ece2b95c8000080257c3c00000012250de236e90593a5ae7085697b51f202862e86db2112fcf2e79055492)))) (.d 44 (.d 27 0x3b7e460d84ef19242613bc64811aa399e840e2efc4270402778c9442ab32612239a42fd5c06339410a16073a98588213bc649050189937c3c000000712a9a6a4bc162efc4270aea399e8404a69a92f069311 (.d 28 Zd (.d 28 (.d 36 0x15afc9090890c0afe812064c9f400e29a6a4b906aa399e8103a16ed9a1040dcc4a3710d5afc90911151ccf4023839000130f9a42fd59018ce504281610c0afe909c18993790f0000001912a9a6a4b905a16ed9a10aea399e810110c0afe9055413 (.d 32 0xedf918401cea6162084ef192426a69a92f06aa399e840e2efc4270404ef192442ab3261223809b9a643e690bf57018ce504285813bc649050189937c3c000000712a9a6a4bc162efc4270aea399e840413bc648121312 (.d 69 0x4ef19310d5afc90c2202dc3d21029a6a4bc1aa8e67a103a16ed9a41016563fe2284ef19244454733d0238016e3643e690bf57018ce50428584302bfb09c189937c3c000000712a9a6a4bc1685bb6690aea399e84044302bfb055313 0x13bc64909873a98588202dc3d21029a6a4bc1aa8e67a1038bbf109c1013bc6491101a508608aab32612238016e3643e690bf57018ce504285813bc649050189937c3c000000712a9a6a4bc162efc4270aea399e840404ef19310d313))) 0x2c9eb490885958ff82080b70f48212bcbd29106aa399e810390ae29b90402c9eb491100601c1b10a5dd7f282380601c1b0f9a42fd59018f0a320016018993780e0000001912a9a6a4b90590ae29b90aea399e810102252dd8119412))) (.d 24 (.d 27 0xb27ad20d81204aef09c3b352d81192084ca90381272e9b0f019bdf422181d9a96d109f3cfb8a161f3cfb8b06a8e8bea9001172fd382084d39dc70881204aef0540000013129f3cfb8b0592084ca90122d96ade0c1411 (.d 28 Ze (.d 28 (.d 36 0xed58cce42262f001f213a7918d4b10d8bc007c82b1d46f9540e06264de21e317800f8121dab199c8883669ced058163b50de1f534d49710693b23e028001f3d23d08223d6e8701c0000003112a9a6a4b882d16cb56f42b8ea37caa0245b2d5bd041493 (.d 32 0xb27ad21022d96ade0c019bdf422181204aef09d2084ca90381272e9b0f01204aef0543b352d9109f3cfb8a160074b3c90f9f3cfb8b06a8e8bea9001172fd382084d39dc70880000013129f3cfb8b0592084ca90103b352d8121412 0x1204aef04a2d96ade0c03b352d91100894b761012084ca90381272e9b0f006018fa2181204aef055f3cfb8a1600112a890f9f3cfb8b06a8e8bea9001172fd382084d39dc70880000013129f3cfb8b0592084ca90100ecd4b710d412)) 0x3b7e4642283eaad42382dc3d2046be2f50f03820cc4a0380edf919110080257c4218d5956160080257c3ee994631069a42fd5c0040cc51a2080f4146084000000912b788dba41635f23770aef8bd43c0435f2377041312))) (.d 27 0x13d4c20da73a18f09c69421811adce3a708b2ab8b103b7d65d80c0f44be221834a10d108c7edb301b788dbb0690e3d9100004d81f03020cc4b0f000000312b788dbb05b7d65d90af2ab8b101273a18f055212 (.d 28 Ze (.d 28 (.d 36 0xb738e99089f109b0c439ce863909f788dba41acaae2c103b7d65d8030b738e9911273a18e04831fb6c90188f8f65c3e381dc800e10e3d90400013607903020cc4a43c000000912b788dba416df597610af2ab8b04049ce8639055313 (.d 32 0x7a02610225aabcc2275ae4ab09e9a6a4bc1a9802a1103a9e0c620302a905862181e5154442257c91701826e6984440a02be8120caae2c40000e885b030189937c3c000000712a9a6a4bc16a7831890ae600a8440475ae4ab055313 0x7a026102dce3a708a73a18f09f788dbb06b2ab8b103b7d65d80c0d8d6fa218024bb3108c7edb3018525eb911016e3601210e3d9100004d81f03020cc4b0f000000312b788dbb05b7d65d90af2ab8b101273a18f055213)) 0xedf919112dce3a64229ce863909f788dba41acaae2c103b7d65d8030381dc80218080257c4231fb6c9018080257c3e0b70f481190e3d90400013607903020cc4a038000000912b788dba416df597610af2ab8b04049ce8639055313)))))) (.d 49 (.d 27 0xb27ad20d9591386d0283b352d811bf566dc1089fab36e103a8e8bea904151ccf402181d9a96d109c661f5f0493b23e0301854733d0188a69a92e2101272e9b0f00000013129f3cfb8b05a8e8bea90adfab36e1011c661f5f055412 (.d 28 Zd (.d 28 (.d 36 0x5644e1b42cd1cacb10242409b8c40e3826059c844e09816740ea3a2faa2085085b59310f826059c888a9adb9d41232922f0e1f60e7bd25018a1223e80c4534d497084049cba6a1e00000025129f3cfb8a82d4745f5442b704c0b3a022a6b6e75055493 (.d 32 0xb27ad2101591386d0283b352d8123f566dc1089fab36e103a8e8bea904151ccf402183b352d9109c661f5f048074b3c90f93b23e0301854733d0188a69a92e2101272e9b0f00000013129f3cfb8b05a8e8bea90adfab36e1011c661f5f055413 (.d 41 0xc29702b8448864427058686 0xecd4b710d591386c1480894b761029c53555089fab36e103a8e8bea9040cb0a0d42183b352d9111c661f5f0480112a890f93b23e0301854733d0188339410a2101272e9b0f000000131289abc31f05a8e8bea90adfab36e1011c661f5f055413))) 0x593d692220400503818811296ec08c711e7be4022e95bdda071a4409e904074ca31810c0180706c425d2b7bb21100601c1b0fa04d3f0c80c72127f142c1bc46dd042018993780e0000000c894a69a92e416348813d215b3927de5011492))) (.d 27 0x1dbf2300da47853768442778c9004648f0a6ee07143ad4c5098c281bd210c13bc648442c1cf7a4a051bc46dd021368ba8e08007c2b9620622875a98a0a031326f10f000000188954d3525c41648f0a6ee0222d96adf0b1491 (.d 28 Zd (.d 28 (.d 36 0x247853764227e24e958120b3a22ba03848f0a6ed038a1d6a62426638ac82310e4785376444c1cf7a4902874222adc3e3788dba021368ba8e04003e15cb10188a1d6a6241406264de10f0000001844aa69a92e105923c29bb40445b2d5bd0b1512 (.d 32 0x7a02602048f0a6ed088280afa009091e14ddc0e2875a98a1316b146a42181e51540885839ef4940a09b9a602221bc46dd021368ba8e08007c2b9620622875a98a0a031326f10f000000188954d3525c41648f0a6ee0222d96adf0b1492 0x16e07202048f0a6ed088112a88009091e14ddc0e2875a98a1315bd41e421801b8c58885839ef4940a0f71c282221bc46dd021368ba8e08007c2b9620622875a98a0a031326f10f000000188954d3525c41648f0a6ee0222d96adf0b1492)) 0xb27ad222248f0a6ed0882252dd808c91e14ddc0e2875a98a13167445742180601c1a885839ef4940a0180706a1f1bc46dd021368ba8e08007c2b9620622875a98a0a031326f00e000000188954d3525c41648f0a6ee0222d96adf0b1492))))) (.d 57 (.d 27 0xedf9180d8a1d6a630404ef192011974adeed03a9a6a4b90582778c91108244689e242c6e3e7f000c264f4e208c5e003f0b018993790f0000001912974adeed010a1d6a630ac1de20bb083073de921c809f603e219411 (.d 28 Zd (.d 28 (.d 36 0xc889812101c1c3e98868218786 (.d 32 0x3b7e46020143ad4c50984ef192009050eb53141448f0a6ee07534d49710584ef1920884122344f090026e69821f6d1751c1000f8572c41048b65ab7c2c06264de21e0000003112923c29bb8085fdc58e420c1cf7a483907fd0768219492 0x4ef192221943ad4c50980b70f4808050eb53141448f0a6ee07534d49710584ef1920888122344f090005b8d821f6d1751c1000f8572c41048b65ab7c2c06264de21e0000003112923c29bb8085fdc58e420c1cf7a48390b471828219492)) 0xb27ad2222143ad4c50982252dd808c50eb53141448f0a6ee07534d49710580601c1a884122344f0900180706a1f6d1751c1000f8572c41048b65ab7c2c06264de01c0000003112923c29bb8085fdc58e420c1cf7a483909d8f998219492))) (.d 66 (.d 20 (.d 46 (.d 44 0x6161109c20e0d2218685 (.d 27 0x9ea6103619bdf4307834a10c4140d2843011866f7d085c6f11b750681a50864423788dbb039bc46dd416ab32613001315eda88219bdf430a834a10c42604198950f000000144a9e3b3340a0de236ec0488cfab6161312 (.d 28 Zd (.d 28 (.d 36 0xc889310d01c6048387c8218786 (.d 32 0x27a984100de236ec0419bdf4307834a10c41419bdf42171bc46dd41a0d28431108de236ec0e019ef110f9bc46dd416ab32613001315eda88219bdf430a834a10c42604198950f000000144a9e3b3340a034a10c04888cfab6161313 0x1338330b8f873f4c0401e828c101f0e7e941a0462c10218f873f4c0e003d0910f834a10c4446f11b7505a45d1b44003dc64ac208118b0408404198950f000000144a83eaad40a00d28434435f826e0161311)) 0x27a98410c6f11b750101497f6a1706942184146f11b74834020095f108de236ea070080257c3e076fc8c888de236e905a45d1b42001e72dee0820d2843084c08331280e00000012254f1d99a02805b87a408cc98b780161392)))) (.d 27 0x27a9841b2e1bbc5031beb2ec8561a5086046655716207034a10d109955c588089ce863c1521c7b22000c7edb30187a25f1108df597605c04198961e000000312939d0c7824de236ec166facbb20e6557161069292 (.d 28 Ze (.d 28 (.d 36 0x410d310f2226048387c80e0786 (.d 32 0xf404c200b738e988445299a681809b9a611114f0631215cc0150841a4c0150881c079455110930054220200cf7880863ad725582a32ab8b10004af922e0329e0c6205c031326f8780000007128eb5c9560929a6a4bc1653c18c48380a02be8121394 0x3d0130803d12f88845c3778a060525eb9111beb2ec857955c5841a6557162070024bb3109955c5880806dd3a0864e7431e0a90e3d9100063f6d980cdf597605c04198961e000000312939d0c7824de236ec166facbb20e016e360121294)) 0x9ea610430f44be20845c377888180edf919111beb2ec215e55716041a655716081c020095f109955c582020080257c3e4e7431c82a438f64100063f6d920337d65d805c0419894070000000912939d0c72093788dba4166facbb08380b70f48119394)))) (.d 24 (.d 46 (.d 27 0x9ea6103619bdf4307834a10c4140d28430118de236ec0e6f11b750681a50864420d2843109866f7d085cab32613001315eda88219bdf430a8de236ec0404198950f000000144a9e3b3340c1bc46dd41688cfab60a1312 (.d 28 Zd (.d 28 (.d 36 0xc889310d01c6048387c8218786 (.d 32 0x27a984100de236ec0419bdf4307834a10c4143788dbb039bc46dd41a0d2843110834a10c426019ef110f866f7d085cab32613001315eda88219bdf430a834a10c04804198950f000000144a9e3b3340c1bc46dd41688cfab60a1313 0x1338330b8f873f4c0401e828c100f873f4c0e7c39fa5068118b040860462c1021000f42443e0d2843111245d1b44003dc64ac2080d284344304198950f000000144a83eaad40c1bc46dd4165f826e00a1311)) 0x27a98410c6f11b750101497f6a1706942184143788dba81cde236e906804012be21069421842601004af87c0edf91911245d1b42001e72dee08205b87a408c08331280e00000012254f1d99a0306f11b7482cc98b7800a1392))) (.d 27 0x27a9841b2e1bbc5031beb2ec838df597642b0d284302332ab8b103b2ab8b08340d28434426facbb02e10e3d9100063f6d980c9ce863c12655716202020cc4b0f00000018949ce863c156f11b760b0f44be2211292 (.d 28 Zd (.d 28 (.d 36 Zf (.d 32 0xf404c200b738e988445299a6818a7831890714f0631215cc0150841a4c0150881c0a02be81200f28aa22129e0c6205c019ef1010c09b9a61110655716200095f245c063ad72558249802a110100c4c9be1e0000001c4a3ad725582aa69a92f059394 0x3d0130803d12f88845c3778a0637d65d9071beb2ec857955c5841a655716207016e3601200125d9884df597605c036e9d0430525eb9110871ec880031fb6cc064e7431e0932ab8b1010106625878000000c4a4e7431e0ab788dbb059294)) 0x9ea610430f44be20845c37788818df59761071beb2ec215e55716041a655716081c0b70f4811804012be2137d65d805c01004af87c0edf919110871ec82000c7edb24064e7431c824caae2c101010662501c000000244a4e7431c82ade236e9059394)))) (.d 46 (.d 73 (.d 27 0xedf9180d84ef19210984ef192011a3a8df2b03a9a6a4b90582778c911089e3b3342493b23e030017af0ae22084ef192105052e51420c018993790f0000001912852e51430ae3a8df2b01247853760a29a6a4b9069411 (.d 28 Zd (.d 28 (.d 36 0xc889310d01c6048410c70f8786 (.d 32 0xedf9181009e3b3342484ef19210984ef19201223a8df2b03a9a6a4b90584ef192110809b9a610f93b23e030017af0ae22084ef192105052e51420c018993790f0000001912852e51430ae3a8df2b01247853760a29a6a4b9069412 0x1a5086021083eaad42480b70f4810013bc64910e3a8df2b03a9a6a4b90581a50860218016e3610f84ef19211113b23e03001464fa22208a1d6a620c018993790f00000019128a1d6a630ae3a8df2b011a9a21360a2e95bdd9069412)) 0x2c9eb4911083eaad42481a508602102252dd811a3a8df2b03a9a6a4b90580601c1b1080edf9182180601c1b0f93b23e03001464fa22208a1d6a620c018993780e00000019128a1d6a630ae3a8df2b011a9a21360a2e95bdd9069412))) (.d 49 (.d 68 0x70690627055c1260c1c2bd0308882248709 (.d 40 0x6141100888c3960a0685 0x70330a08864427068685)) (.d 68 (.d 27 0xedf9180d8b6eefe181813bc6480464751be560729a6a4b905813bc64888462f001f41527647c060003e7a47a188c5e003e8248b65ab7830031326f21e0000001912916cb56f8568ea37cac0413c76668444751be55069491 (.d 28 Zd (.d 28 (.d 36 0xc889812101c1c3e410d310c786 (.d 32 0x7a0260402dbbbf860603e7a47a18813734c08888ea37cac0e534d49720b01e515411084f1d99a110033de2008605015f402413b23e03000c5e003e8248b65ab7830031326f21e0000001912916cb56f8568ea37cac04317800fa0ac751be55069493 0x16e0720402dbbbf860603e7a47a1881ee38508888ea37cac0e534d49720b001b8c591084f1d99a1100525eb8086022551002413b23e03000c5e003e8248b65ab7830031326f21e0000001912916cb56f8568ea37cac04317800fa0ac751be55069493)) 0x76fc8c0862dbbbf8616170dde201882c9eb48888c1cf7a4c0ea69a92e20b00c03835108244689e1100300e0d43e0894b7602355203b890001de20ba8245fdc58e03006264de01c00000031128bfb8b1c856c1cf7a4c04077882ea0ae0e7bd25069493))) (.d 27 0x9ea6101b30a06f4c1e0d2843008cde236e90581a50862212f8bd43c2c6140de90b9e56a973001273b464313e1cfd24146140de985408331290f00000012253e1cfd24268134fc30504a0bcf8221390 (.d 28 Zd (.d 28 (.d 36 0x410d310d01c6444c09070f8786 (.d 32 0x3d0130202478537707814057d009009b9a60444534d49720b01e51541108067bc4010c8ea37cac2c48f0a6ec2e5b03fc57000dd6c74b0c4ba56f7641448f0a6ee15018993790f0000000c894ba56f7642660e7bd24140de236e8221492 0xf404c080c281bd30780b71b00240525eb84446f11b7482c0092ec91080dba740432f8bd43c2c6140de90b9e56a973001273b464313e1cfd24146140de985408331290f00000012253e1cfd24268134fc30504a0bcf8221392)) 0x27a98410cc281bd307816e1e902303b7e464446f11b7482c020095f10804012be1f2f8bd43c2c6140de90b9e56a973001273b464313e1cfd24146140de985408331280e00000012253e1cfd24268134fc30504a0bcf8221392)))))) (.d 27 0x27a9841b2e1bbc5031beb2ec0b81a50860466557162073788dbb0581a50868849ce863c1521c7b22000c7edb301939d0c7824df597641c04198961e0000003129beb2ec856caae2c4041e897c4426557161069292 (.d 28 Ze (.d 28 (.d 36 0x410d310f2226048387c80e0786 (.d 32 0xf404c200b738e988445299a681809b9a611114f063102e4c0150841a4c0150881ca69a92f0580f28aa22100cf7880863ad725582a32ab8b10004af922e031d6b92ac1253c18c483806264df0f0000000e2529e0c6242b4c015088080a02be8121394 0x3d0130803d12f88845c3778a060525eb9111beb2ec0b9955c5841a6557162073788dbb0580125d988406dd3a0864e7431e0a90e3d9100063f6d980c9ce863c126facbb20e020cc4b0f0000001894df597642b655716202016e360121294)) 0x9ea610430f44be20845c377888180edf919111beb2ec02e655716041a655716081cde236e905804012be210080257c3e4e7431c82a438f64100063f6d9203273a18e4126facbb083808331280e000000122537d65d842b65571608080b70f48119394)))))) (.d 74 (.d 27 0xedf9180d85c377881042fee2c741009de3240235b03fc57012d81fe2b8048ea37cac2c04ef19222129a6a4b90585fdc58e856077882ec1560e7bd244a018993790f00ef105d8240911a2789000000032253073de93069491 (.d 28 Zd (.d 28 (.d 36 Zf (.d 32 0x1dbf230200b86ef102082778c900902fee2c7410b607f8ae025b03fc570091d46f9585813bc648442534d49720b009b9a610f85fdc58e856077882ec1560e7bd244a018993790f00ef105d8240911a2789000000032253073de93069492 0x4ef192443170dde204100b70f481005fdc58e8216c0ff15c04b607f8ae0123a8df2b0b00d2843010ca69a92e416002dc6c21f04ef19211105fdc58e856077882ec1560e7bd244a018993790f00ef105d8240911a2789000000032253073de93069493)) 0x3b7e46086170dde204102252dd81185fdc58e8216c0ff15c04b607f8ae0123a8df2b0b00300e0d884a69a92e41600c038361f02c9eb491105fdc58e856077882ec1560e7bd244a018993780e00ef105d8240911a2789000000032253073de93069493))) (.d 46 (.d 53 (.d 39 0x3012406613886a3038705 (.d 27 0x9ea6101b409a7e1c0a7c39fa48281a50860118000001225020cc4a43c0694218884de236e905985037a42e3e1cfd242649ced19104c281bd30a985037a60f795aa5c84e5f17a878584a0bcf8211390 (.d 28 Ze (.d 28 (.d 36 0x410d310f0241c3ec88880e0786 (.d 32 0x3d01302024785377079839ef49814ba56f764140000003225018993790f00f28aa0884a69a92e416019ef10043026e698111123c29bb0b8ba56f76426375b1d2c41247853770a814057d00916c0ff1584e4751be56160de236e8211492 0xf404c080c281bd307a04d3f0e053e1cfd2414000000489408331290f00125d92213788dba416036e9d010c1497ae111185037a42e3e1cfd242649ced19104c281bd30a80b71b0024795aa5c84e5f17a878584a0bcf8211392)) 0x27a98410cc281bd307a04d3f0e053e1cfd2414000000489408331280e004012be213788dba41601004af87c0edf91911185037a42e3e1cfd242649ced19104c281bd30a816e1e9023795aa5c84e5f17a878584a0bcf8211392)))) (.d 49 (.d 47 0x105e7051c2621a942aa2518722210708 (.d 44 0xd069a13a86230d5217a6159090682be160789 0x7089101872c2c2210685)) (.d 20 (.d 27 0x4f530836602c439078f873f4c14069421811aa399e8400be2f50e0a00d2843442cf3dfad02980b10e05c3e1cfd309951ccf4062602c4390a8083312c3c3788dbb058000000c4a1282f3e211310 (.d 28 Zd (.d 28 (.d 36 Zf (.d 32 0x7a0261012084ca90780a02be8120ba56f77051fab36e10023a8df2a0a0079455110a6db9f05028033de2021809b9a611112084ca8170ba56f77098fd59b701892084ca90a806264df0f0a69a92f05800000071283788dba211412 0x1e809840602c43907805b8d80483e1cfd3052a399e8400be2f50e0a00092ecc42cf3dfad02806dd3a0860525eb911180b10e05c3e1cfd309951ccf4062602c4390a8083312c3c3788dbb058000000c4a1282f3e211312)) 0x4f530821980b10e10780b70f48118f873f49052a399e81002f8bd4380a0020095f10b3cf7eb1028020095f0f80edf91911180b10e0170f873f4909951ccf4018980b10e10a808331280e0de236e905800000091284a0bcf8211412))) 0xe0f705305185ce13218b855894c39221068a))) (.d 27 0x3b7e460d8caae2c400a7831890ac4ef192046000000712895f245c06a5b20d50682778c9442a69a92f058b86ef10809802a1103a9e0c6241ca783188170189937c3c75ae4ab056294cd342275ae4ab09e600a84404004d81e211313 (.d 28 Zd (.d 28 (.d 36 0x410d812101c6444387d310c786 (.d 32 0x1e80984032ab8b1008280afa048a7831890ac000001c4a257c91701a96c83541a079455110a9a6a4bc1609b9a61110ab77690809802a1103a9e0c6241ca783188170189937c3c75ae4ab056294cd342275ae4ab09f2ab8b0404004d81e211314 0x5b81c84032ab8b1008112a88048a7831890ac000001c4a257c91701a96c83541a006e31710a9a6a4bc160f71c29110a3d7430809802a1103a9e0c6241ca783188170189937c3c75ae4ab056294cd342275ae4ab09f2ab8b0404004d81e211314)) 0x2c9eb49110caae2c10082252dd811a9e0c6210ac000001912895f245901a96c83510680601c1b10a9a6a4b90580601c1b0f8a98f5f8202600a84103a9e0c6210729e0c62017018993780e1d6b92a9056294cd31089d6b92a909f2ab8b010100136078211414)))))))) (.d 46 (.d 75 (.d 27 0x1dbf2306c28a367e2582778c90232e95bddc26534d49785809de3251086f11b7448550636cc00170dde2104ba56f770500c4c9be1e0000001c4a534d49782c5fdc58f01938e (.d 28 Zd (.d 28 (.d 36 0x100140e40a4ddc2100e1f0e7e9404f8572c50ac00000244ade236e8121033146896f873f49113b3da8ac0034329c30f9282f3e0907c39fa503907d55ac2cf8572c504020cc4a43cad2eb4710fe1cfd2422de236e9059312 (.d 32 0x76fc8c08013bc64804817f7163a158000001912974adeec84c409a7e189609de3242215b03fc5700004dcd3087c3788dba0904751be56162e95bdd90505fdc58e82006264de43c170dde204129a6a4b9059490 0x4ef192443016e1e902002778c91010875521e856000000644a534d49721310269f862582778c9084558538cdc00002dc6c21f0de236e824013bc64881c84c54a6c2c534d49720a10eaa43d0400c4c9bc87813bc64844413c3cd604129a6a4b9059493)) 0x8a8aa242b0d039f52110340e7d5010280b57c08c000000e44acc61d6a21310269f870b807020c9885f46ed3640001c083261f20652ac82401a073ea81d3fcf2e3c2ccc61d6a20a022a2a890401cb2c0c0701a073ea4441beba72841612f8059059493))) (.d 47 0x702912d85e44170a8685 (.d 44 (.d 49 (.d 28 0x4f5308381f0e7e984c0694218118a8e67a0312a399e842c01a508688448ba3690ac7c39fa60a4add5cd058245d1b40bc1282f3e24004198961e0000000c4a1bc46dd82de56a97301938f (.d 28 (.d 36 0x280afa0481392fa8e13006327ca0e0076fc8c81c3a613d406239c297321601dbf2310880edf918888031c4a04431b45d4721589c97d4705194917860b0368ba8e05e06f11b7448006264df0f0000000389429a6a4bc1601dbf2320253943397019493 (.d 32 0x1e8098401613aa2e1300794551108026e69881c3db77cc0623d839ea216009b9a6108804dcd308880280afa0481b45d472158b09d517051b299b3e0b0368ba8e05e06f11b7448006264df0f0000000389429a6a4bc16009b9a6202589592d7019493 0x1e8098401c7b88d84c0024bb31080525eba0714412800625096cc68580525eb90880a4bd7222005b8d8048245d1b485638f711b05238076182c122e8da05e094179f120020cc4b0f00000006250de236ec1601497ae809d0d2e93019393)) 0x3b7e464221d328c621300b70f4811803b7e4681c51f8a4c06251a951ba160020095f108076fc8c8880080257c3e245d1b42158e994631052409b8c40b048ba36805e094179f048008331280e000000048943788dba41600edf91a0275a2c169019493)) (.d 27 0x4f53080d985037a60f0694218046f2b54b98050269f870281a50862213e1cfd24266140de90b8f873f49051273b4643130a06f4c2a5f17a8785808331290f00000012253788dba416f2b54b98084a0bcf8241391 (.d 28 Zd (.d 28 (.d 36 0x2e95bdd908874ca3180700d7c8dd8962e95bdda072c6e3e7f009d48a47a814ba56f7644440f183a62189c97d470f94d3525c0903e15cb106218bc007e16018993790f0000000c894a69a92e41687723ad6020de236e8241491 (.d 32 0xf404c0808827a7dc1e05015f4024013734c103ac4ac96b804c1cf7a4c0a03ca2a8221026e698111013734c0844b09d5164264413d3ec2e2c275459050d6f0b0b0c48827a7dc2a44e354d616018993790f0000000c894a69a92e416b3998f2e020de236e8241494 0x3d0130202b7a83cc1e02dc6c00900a4bd7103ba1a5d2601409a7e1c0a00497648841497ae1110292f5c21138f711a42656f50790b8e3dc4690511980d24312b7a83cc2a59f1bcf85808331290f00000012253788dba416ed8f6018084a0bcf8241394)) 0x22a2a890ac1a073ea42205016af81180d039f540e7d1bb4d9008409a7e1c2e00e041931081a073ea44400e041930f998c3ad44266630eb5105037d74e5062022a2a881793fcf2e3c2c039658180e0000000e44a612f805905a017272b40420652ac8241513)))) 0xe0f616112d85c44170a8686))) (.d 27 0x2c9eb480d9d81871840a7c1276fd0ac3b352d80466afa9d7f039f049dbf41c4a3401750541d9a96c4424751be54200a69a92e090279083a500357d4ebf4224a340175049f049dbf05c049cba690f0000001244a7cf3ee29059abea75fc0403e7a47b0b9513 (.d 28 Zd (.d 28 (.d 36 0x1d8187182056393f7ce0484487d30c070f824edf90adabea75fa076afa9d7e4227c1276fc838946802e905757d4ebf2224c88a346c432fe9782f87c534d49702409e420e9200251a00ba4127c1276fc0b8093974d10f000000122253e79f7144166afa9d7e80807cf48f50b9594 (.d 32 0x2250ab0205884954841a0b431650091743764f50ae81dfb0f60747f356f5422ba1bb27a838de9c045d054221b7e82211628f8870800af0dac088806edd1c8240ed6315da0037a70117412ba1bb27a0b80dd62f390f0000001b2255db6f29e416a077ec3d8080bb6ed6f0b9594 0x66f2010205884954841a04d3f640091743764f50ae81dfb0f60747f356f5422ba1bb27a838de9c045d05401efde32211516732f080115ffad088806edd1c8240ed6315da0037a70117412ba1bb27a0b80dd62f390f0000001b2255db6f29e416a077ec3d8080bb6ed6f0b9594)) 0x32328b12225884954841a09a74e4c08d743764f50ae81dfb0f60747f356f5422ba1bb27a838de9c045d05406c1f9d62115e4573108001b07e7587c06edd1c8240ed6315da0037a70117412ba1bb27a0b80dd62f380e0000001b2255db6f29e416a077ec3d8080bb6ed6f0b9594)))))) (.d 76 (.d 70 (.d 27 0x13d4c20d86f11b760d0f873f4c26034a10c08c3788dbb0802505e7c4000d28434421f0e7e982962fe4ef0300000006252a399e842c2a399e8118020cc4b0f06f11b760b122e8da42b245d1b4821e56a973019391 (.d 28 Zd (.d 28 (.d 36 Zg (.d 32 0x9ea610803788dbb0680d28430240f873f4c261bc46dd8401282f3e2000d28432210f873f4c140067bc487d62fe4ef0300000006252a399e842c2a399e8118020cc4b0f06f11b760b122e8da42b245d1b4821e56a973019392 0xd28438863788dbb06801e828c200f873f4c261bc46dd84014b45462000d28432220f873f4c14000f42487d62fe4ef0300000006252a399e842c2a399e8118020cc4b0f06f11b760b122e8da42b245d1b4821e56a973019392)) 0x1dbf232220de236e906805b87a408c3e1cfd24261bc46dd21004f0100020001004af8843e1cfd2414004012be1f58bf93b90300000004894a8e67a042c2a399e8046008331280e06f11b7482c48ba36842b245d1b4208795aa5c9019492))) (.d 44 0x706b840880c2c2260685 (.d 24 (.d 46 (.d 47 (.d 27 0x13d4c20d8de236ec1a3e1cfd30981a50860463788dbb0804a0bcf880034a10d108f873f4c143788dbb05af8bd43830a8e67a10025ed47c858020cc4b0f180b10e05e000000312980b10e42a54733d0231311 (.d 28 Zd (.d 28 (.d 36 Zg (.d 32 0x4f5308403788dbb0681a50860483e1cfd3098de236ec201282f3e2001a50864423e1cfd3050033de243e3788dbb05af8bd43830a8e67a10025ed47c858020cc4b0f180b10e05e000000312980b10e42a54733d0231312 0x69421c433788dbb06803d0518403e1cfd3098de236ec2014b45462001a50864443e1cfd3050007a1243e3788dbb05af8bd43830a8e67a10025ed47c858020cc4b0f180b10e05e000000312980b10e42a54733d0231312)) 0xedf919110de236e90680b70f48118f873f49098de236e90804f01000200020095f108f873f49050020095f0f8de236e905af8bd4380c2a399e810025ed47c816008331280e180b10e0178000000912980b10e10a951ccf40231412))) (.d 65 (.d 39 0x1882a13a85eb0acc2ef030706 (.d 28 0x9ea610703788dbb068a8e67a04601a50860461bc46dd8401282f3e200069421a210f873f4c141bc46dd82cbe2f50f0207c39fa61325ed47c8580106625878602c439078000000625180b10e42a301621c0b96715cae139392 (.d 28 (.d 36 0x280afa04814d3525e0d0fd59b7023003193e507029a6a4bc20082e67944001dbf2311105d2b7bb828031c4a044314d3525e0b23a8df2b0205d2b7bb84c71c7d7585800c4c9be1e12084ca90780000003894482132a42a241099502e4354160a139493 (.d 32 0x1e80984014d3525e0d0fd59b7023003ca2a888429a6a4bc200758d7b440009b9a611105d2b7bb8280280afa04814d3525e0b23a8df2b0205d2b7bb84c71c7d7585800c4c9be1e12084ca90780000003894482132a42a241099502e4354160a139493 0x1e8098401bc46dd83454733d02300049766210de236ec200a1d2131000525eb91107c39fa60a005b8d80481bc46dd82cbe2f50f0207c39fa61325ed47c8580106625878602c439078000000625180b10e42a301621c0b96715cae139393)) 0x3b7e464441bc46dd20d151ccf4023005b87a408c3788dba42009e02000400020095f1087c39fa48280080257c3e1bc46dd20b2f8bd4390207c39fa484c97b51f2058010662501c180b10e10780000004894602c43842a301621c02e59c572b8139493))) (.d 28 0x4f5308383788dbb068f873f4c260694218118de236ec201282f3e2000d28434423e1cfd3050de236ec16be2f50e0c2a399e840097b51f2160083312c3c602c439078000000c4a602c4390a980b10e05c54733d0209312 (.d 28 (.d 36 0xa02be8120a69a92f068ba56f7709806327ca0e0a69a92f08041733ca2001dbf231110ba56f770500c7128110ca69a92f05a3a8df2a0c1fab36e1001c71f5d616006264df0f12084ca907800000071292084ca90a92084ca8170fd59b70209413 (.d 32 0x7a026100a69a92f068ba56f770980794551108a69a92f0803ac6bda20009b9a61110ba56f770500a02be8120a69a92f05a3a8df2a0c1fab36e1001c71f5d616006264df0f12084ca907800000071292084ca90a92084ca8170fd59b70209413 0x7a026100de236ec1a3e1cfd30980092ecc423788dbb08050e9098800525eb9110f873f4c14016e360120de236ec16be2f50e0c2a399e840097b51f2160083312c3c602c439078000000c4a602c4390a980b10e05c54733d0209313)) 0xedf919110de236e9068f873f490980b70f48118de236e90804f01000200020095f108f873f49050020095f0f8de236e905af8bd4380c2a399e810025ed47c816008331280e180b10e1078000000912980b10e10a980b10e017151ccf40209413)))) (.d 27 0x3b7e460d854733d1000a69a92f06885bb6690ac13bc648118a69a92f0583788dba200ba56f7709809de325108ba56f7705085bb66817085bb66907006264df0f0a69a92f080000000712854733d10ba3a8df2a0c088074db031412 (.d 28 Zd (.d 28 (.d 36 0x9887812101c2080c88870f8786 (.d 32 0x7a02610054733d10100a02be8120a69a92f06885bb6690aca69a92f0583ac6bda200ba56f770980794551108ba56f7705009b9a6111085bb66817054733d100885bb66907006264df0f0a69a92f080000000712854733d10ba3a8df2a0c088074db031414 0x16e07210054733d1010044aa20120a69a92f06885bb6690aca69a92f0583caec72200ba56f77098006e317108ba56f770500f71c2911085bb66817054733d100885bb66907006264df0f0a69a92f080000000712854733d10ba3a8df2a0c088074db031414)) 0xb27ad2444151ccf410100894b7604629a6a4b906885bb66842b29a6a4b90583b40c000802e95bdd90980180706c422e95bdd90500180706c3e216ed9a017054733d0402216ed9a107006264de03829a6a4b9080000000644a151ccf410ba3a8df2a0302201d369031514)))) (.d 65 (.d 46 (.d 39 0x284ea0c1882b0acc2ef030706 (.d 28 0x9ea610703788dbb0687c39fa61301a50860461bc46dd8401282f3e200069421a210f873f4c14301621c0b897b51f2162ce2b95c27151ccf408c01066258783788dbb058000000625180b10e41e5f17a87810602c4390a9392 (.d 28 (.d 36 0x280afa04814d3525e0d0ba56f7709803193e507029a6a4bc20082e67944001dbf2311105d2b7bb828031c4a0443241099502e1c71f5d61621aa0b0509c3f566dc08c00c4c9be1e0a69a92f0580000003894482132a41e4751be560412084ca90a9493 (.d 32 0x1e80984014d3525e0d0ba56f7709803ca2a888429a6a4bc200758d7b440009b9a611105d2b7bb8280280afa048241099502e1c71f5d61621aa0b0509c3f566dc08c00c4c9be1e0a69a92f0580000003894482132a41e4751be560412084ca90a9493 0x1e8098401bc46dd8343e1cfd30980049766210de236ec200a1d2131000525eb91107c39fa60a005b8d8048301621c0b897b51f2162ce2b95c27151ccf408c01066258783788dbb058000000625180b10e41e5f17a87810602c4390a9393)) 0x3b7e464441bc46dd20d0f873f4909805b87a408c3788dba42009e02000400020095f1087c39fa48280080257c3e301621c02e25ed47c8162ce2b95c09c54733d008c010662501c0de236e90580000004894602c43841e5f17a87204180b10e10a9493))) 0x2c06a172c1c620ac2b30bac08f030708) (.d 25 (.d 46 (.d 28 0x4f5308383788dbb06a5ed47c8580694218118de236ec201282f3e2000d28434423e1cfd3050de236ec163e1cfd309aa399e8400be2f50e0c8083312c3c602c439078000000c4a602c4390a980b10e05c54733d0209312 (.d 28 (.d 36 0xa02be8120a69a92f069c71f5d616006327ca0e0a69a92f08041733ca2001dbf231110ba56f770500c7128110ca69a92f058ba56f77099fab36e10023a8df2a0c806264df0f12084ca907800000071292084ca90a92084ca8170fd59b70209413 (.d 32 0x7a026100a69a92f069c71f5d61600794551108a69a92f0803ac6bda20009b9a61110ba56f770500a02be8120a69a92f058ba56f77099fab36e10023a8df2a0c806264df0f12084ca907800000071292084ca90a92084ca8170fd59b70209413 0x7a026100de236ec1a97b51f21600092ecc423788dbb08050e9098800525eb9110f873f4c14016e360120de236ec163e1cfd309aa399e8400be2f50e0c8083312c3c602c439078000000c4a602c4390a980b10e05c54733d0209313)) 0xedf919110de236e906a5ed47c81600b70f48118de236e90804f01000200020095f108f873f49050020095f0f8de236e9058f873f4909aa399e81002f8bd4380c808331280e180b10e1078000000912980b10e10a980b10e017151ccf40209413)) (.d 27 0x3b7e460d8a69a92f06885bb66907085bb6690ac13bc648118a69a92f0803788dba20009de325108ba56f77050ba56f7709854733d10023a8df2a0c806264df0f0a69a92f058000000712885bb66817054733d10b888074db031412 (.d 28 Zd (.d 28 (.d 36 Zg (.d 32 0x7a026100a69a92f0680a02be812085bb66907085bb6690aca69a92f0803ac6bda2000794551108ba56f7705009b9a61110ba56f7709854733d10023a8df2a0c806264df0f0a69a92f058000000712885bb66817054733d10b888074db031413 0x16e072100a69a92f068044aa2012085bb66907085bb6690aca69a92f0803caec72200006e317108ba56f770500f71c29110ba56f7709854733d10023a8df2a0c806264df0f0a69a92f058000000712885bb66817054733d10b888074db031413)) 0x2c9eb49110a69a92e41a02252dd811885bb66841c216ed9a10aca69a92e4200ed030002000180706c422e95bdd90500180706c3e2e95bdd909854733d04008ea37ca80c806264de03829a6a4b9058000000644a216ed9a017054733d042e2201d369031513)))) (.d 46 (.d 63 (.d 28 0x4f5308383788dbb06a5ed47c8580694218118de236ec201282f3e2000d28434423e1cfd3050de236ec163e1cfd309aa399e8400be2f50e1f8083312c3c602c439078000000c4a602c4390a980b10e05c54733d0209312 (.d 28 (.d 36 0xa02be8120a69a92f069c71f5d616006327ca0e0a69a92f08041733ca2001dbf231110ba56f770500c7128110ca69a92f058ba56f77099fab36e10023a8df2a1f806264df0f12084ca907800000071292084ca90a92084ca8170fd59b70209413 (.d 32 0x7a026100a69a92f069c71f5d61600794551108a69a92f0803ac6bda20009b9a61110ba56f770500a02be8120a69a92f058ba56f77099fab36e10023a8df2a1f806264df0f12084ca907800000071292084ca90a92084ca8170fd59b70209413 0x7a026100de236ec1a97b51f21600092ecc423788dbb08050e9098800525eb9110f873f4c14016e360120de236ec163e1cfd309aa399e8400be2f50e1f8083312c3c602c439078000000c4a602c4390a980b10e05c54733d0209313)) 0xedf919110de236e906a5ed47c81600b70f48118de236e90804f01000200020095f108f873f49050020095f0f8de236e9058f873f4909aa399e81002f8bd4381f808331280e180b10e1078000000912980b10e10a980b10e017151ccf40209413)) (.d 28 0x4f5308380bb906907a4e768c87e0694218118de236ec201282f3e2000d28434423e1cfd30502ee41a42a3e1cfd309951ccf440054733d10b0083312c3c3788dbb058000000c4a65a497f0302ee41a05c3788dbb069312 (.d 28 (.d 36 0x5015f409006327ca0e375b1d2c3f076fc8c444534d49784041733ca2004656270192e95bddc140638940886232b1390a974adeee133f566dc4007eacdb885806264df0f14d3525e0b0000001c4a9876e3d818a69a92f069392 (.d 32 0x3d013080079455110b75b1d2c3f026e698444534d4978403ac6bda2004656270192e95bddc1405015f4090232b1390a974adeee133f566dc4007eacdb885806264df0f14d3525e0b0000001c4a9876e3d818a69a92f069392 0x1e8098400024bb310a4e768c87e0525eb9110de236ec20143a4262002ee41a0323e1cfd305005b8d80480bb90690a8f873f4c2654733d100151ccf442c020cc4b0f0de236ec16000000312996925fc0c3788dbb069312)) 0xedf9191102ee41a107a4e768c81f80b70f48118de236e90804f01000200020095f108f873f49050020095f0f82ee41a10a8f873f4909951ccf4100151ccf410b008331280e0de236e9058000000912996925f90302ee41a0170de236e9069413))) 0x30721720c8603)))))) (.d 70 (.d 28 0x4f530838245d1b482054733d02300d284302304a0bcf8980000001894034a10d1087c39fa60a0f873f4c2654733d08592b7573503004198961e0de236ec16245d1b4857e56a97301938f (.d 28 (.d 36 0xa02be81206d1751c8203f566dc08c00c64f941c03788dba2600000003894027a984080174adeee0a00c7128110c0edf9188882e95bddc263f566dc2163826059d030031326f87829a6a4bc161b45d47215db03fc57019491 (.d 32 0x7a0261006d1751c8203f566dc08c00f28aa22103788dba260000000389400cf788080174adeee0a00a02be812004dcd308882e95bddc263f566dc2163826059d030031326f87829a6a4bc161b45d47215db03fc57019491 0x7a02610091746d208151ccf408c00125d98841282f3e260000000625006dd3a0801f0e7e9828016e3601200a4bd72220f873f4c2654733d08592b7573503004198961e0de236ec16245d1b4857e56a973019391)) 0x4f530820091746d082054733d008c016e1e902304a0bcf826000000048940080257c421f0e7e920a0020095f0f8076fc8c8883e1cfd242654733d02164add5cd103004198940703788dba416245d1b4215f95aa5c9019491)) (.d 46 (.d 77 (.d 74 (.d 57 (.d 27 0x76fc8c1b29a6a4b87209de32484c13bc6481183b95cf2080000001c4a04ef19288413bc6490503b95cf215a5ed47cc2cb17f27780006264df0f14d3525c4a29a6a4bc16170dde2118244689f019390 (.d 28 Zd (.d 28 (.d 36 0x410080e30241c3ec889310c786 (.d 32 0x3d013080a69a92e1c814057d02404ef1924260ee573c82000000071280f28aa22104ef192414019ef1010009b9a611103b95cf215a5ed47cc2cb17f27780006264df0f14d3525c4a29a6a4bc16170dde2118244689f019392 0xb7039080a69a92e1c808954402404ef1924260ee573c820000000712800dc62e2104ef1924140292f5c1000f71c291103b95cf215a5ed47cc2cb17f27780006264df0f14d3525c4a29a6a4bc16170dde2118244689f019392)) 0x1dbf2304029a6a4b81c811296ec08c13bc6484260ee573c208000000191280300e0d88413bc64841400c038361f02c9eb491103b95cf085697b51f242cb17f277200018993780e14d3525c128a69a92e416170dde20460911a279019492))) (.d 27 0xedf91836119589d0bae95bddc2613bc64811967ae4589800000071282778c9442ba56f77050898ad709ac89919d0b368ba8e40006264df0f19ca085072a69a92f0599ca085422e7d6747019310 (.d 28 Zd (.d 28 (.d 36 0x232b1390b87aab4581c5d2b7bb42659eb916130000000d1299ca0852225d2b7bb414125a3f987c86ffcd710d4daef3024644c8ce42cda2ea388000c4c9bd0f19ca085039534d4974166728214845cface8d019391 (.d 32 0x3b7e4610046562742eba56f770984ef19204859eb916260000001c4a13bc64910ae95bddc14026e6990f8898ad709ac89919d0b368ba8e40006264df0f19ca085072a69a92f0599ca085422e7d6747019311 0x4ef19310c0b70f4840ba56f770984ef19244459eb916260000001c4a119589d0bae95bddc14005b8d90f86f3a5109ac89919d0b368ba8e40006264df0f19ca085072a69a92f0599ca085422e7d6747019311)) 0x2c9eb4911046562710bae95bdd90982252dd811967ae45826000000191280601c1b10ae95bdd90500601c1b0f87aab45826b22646710b368ba8e100018993780e19ca08501ca9a6a4b90599ca085108b9f59d19019411)))) (.d 27 0x4a5dd780d8833e37dd07a7ce5397509993f8843c25018ab7da0118c9089708260000000791280c55bed110a7ce53975050091ff6bd080833e37dc170b24c5bd30b0030aa794200833e37dd0a807afe1590f0d04137990598ad88d810605b03fc570b9612 (.d 28 Zd (.d 28 (.d 36 0x9887812101c6444387c8200786 (.d 32 0x9882f8100833e37dd0780c836e201227ce5397509993f8843c250c90897082600000007912809796a4110a7ce539750500c280f81110091ff6bd080833e37dc170b24c5bd30b007180214200833e37dd0a807afe1590f0d04137990598ad88d810605b03fc570b9613 0x1c988e8100833e37dd078055d4a801227ce5397509993f8843c250c9089708260000000791280089bdb910a7ce53975050134e3321110091ff6bd080833e37dc170b24c5bd30b0097a0df4200833e37dd0a807afe1590f0d04137990598ad88d810605b03fc570b9613)) 0xdf19869110833e37dd0780ab9e53811a7ce5397509993f8843c250c90897082600000007912801e08c8310a7ce5397505001e08c830f8091ff6bd080833e37dc170b24c5bd30b007b0850c200833e37dd0a807afe1580e0d04137990598ad88d810605b03fc570b9613)))) (.d 24 (.d 27 0x4f530806d270adea0303e1cfd2213034a10c0118de236e8834000000444a034a10c2211f0e7e910502aa9e1985891746d0400020cc4a21e094179f0268de236e882c2cf5c8b08c3788dba210088cfab70b9490 (.d 28 Zd (.d 28 (.d 36 0xc889310d01c6048387c8268786 (.d 32 0x3d013010375209be03005015f4012174adeec426534d4971068000000c44a03ca2a8110974adeec41404dcd3011103ffed25c2c6d1751c10000c4c9bc43c1d635ed02694d3525c41621b856842314d3525c42019a6f0230b9511 0x3d01301024e15bd406002dc6c00483e1cfd22131bc46dd1068000000889400497644423e1cfd220a0292f5c11102aa9e1985891746d0400020cc4a21e0a1d2130268de236e882c2cf5c8b08c3788dba210088cfab70b9491)) 0x1dbf2311124e15bd406005b87a40463e1cfd22131bc46dd1068000000889401004af4423e1cfd220a004012bd0f82aa9e1985891746d0400020cc4a01c09e02000268de236e882c2cf5c8b08c3788dba210088cfab70b9491))) (.d 27 0xedf9180d8de236e8262e95bdd90984ef19201189a8ef840c000000191282778c9110ae95bdd90523a8df2b0b2ce2b95d00102118cd03018993790f29a6a4b90589a8ef850ac939da330b940f (.d 28 Zd (.d 28 (.d 36 0xc889310d01c6048387c8268786 (.d 32 0x1e8098100de236e8260280afa0122e95bdd90989a8ef840c000000191281e5154110ae95bdd905026e69811123a8df2b0b2ce2b95d00102118cd03018993790f00cf788026a9a6a4b90589a8ef850ac939da330b9411 0x5b81c8100de236e8260112a880122e95bdd90989a8ef840c0000001912801b8c5910ae95bdd90503dc70a11123a8df2b0b2ce2b95d00102118cd03018993790f01497ae026a9a6a4b90589a8ef850ac939da330b9411)) 0x2c9eb49110de236e82602252dd811ae95bdd90989a8ef840c000000191280601c1b10ae95bdd90500601c1b0fa3a8df2b0b2ce2b95d00102118cd03018993780e00edf91826a9a6a4b90589a8ef850ac939da330b9411))))) (.d 27 0xedf9180dae95bdd90989a8ef850709a8ef850ac4ef1920118de236e826000000191282778c9110ae95bdd90523a8df2b0b2ce2b95d0009a8ef8417018993790f102118cd0329a6a4b9058939da330b9410 (.d 28 Zd (.d 28 (.d 36 0x4101812101c6444387d310c786 (.d 32 0x1e8098102e95bdd9098280afa01209a8ef850709a8ef850acde236e826000000191281e5154110ae95bdd90500cf788020026e69811123a8df2b0b2ce2b95d0009a8ef8417018993790f102118cd0329a6a4b9058939da330b9412 0x5b81c8102e95bdd9098112a8801209a8ef850709a8ef850acde236e8260000001912801b8c5910ae95bdd90501497ae02003dc70a11123a8df2b0b2ce2b95d0009a8ef8417018993790f102118cd0329a6a4b9058939da330b9412)) 0xedf918202e95bdd90982252dd81189a8ef850709a8ef850acde236e826000000191280601c1b10ae95bdd90500601c1b0f82c9eb491123a8df2b0b2ce2b95d0009a8ef8417018993780e102118cd0329a6a4b9058939da330b9412)))))))))
+  ⟨⟨⟨⟨⟨⟨q0,q1⟩,⟨q2,q3⟩⟩,⟨⟨q4,q5⟩,⟨q6,⟨q9,q10⟩⟩⟩⟩,⟨⟨⟨q11,q12⟩,⟨q13,⟨q14,q15⟩⟩⟩,⟨⟨q19,q20⟩,⟨q21,⟨q22,q23⟩⟩⟩⟩⟩,⟨⟨⟨⟨q24,q25⟩,⟨q26,⟨q27,q28⟩⟩⟩,⟨⟨q29,q30⟩,⟨q32,⟨q33,q35⟩⟩⟩⟩,⟨⟨⟨q36,q37⟩,⟨q38,⟨q39,q43⟩⟩⟩,⟨⟨q44,q46⟩,⟨q47,⟨q48,extra49⟩⟩⟩⟩⟩⟩,⟨⟨⟨⟨⟨extra50,extra51⟩,⟨extra52,extra53⟩⟩,⟨⟨extra54,extra55⟩,⟨extra56,⟨extra57,extra58⟩⟩⟩⟩,⟨⟨⟨extra59,extra60⟩,⟨extra61,⟨extra62,extra63⟩⟩⟩,⟨⟨extra64,extra65⟩,⟨extra66,⟨extra67,extra68⟩⟩⟩⟩⟩,⟨⟨⟨⟨extra69,extra70⟩,⟨extra71,⟨extra72,extra73⟩⟩⟩,⟨⟨extra74,extra75⟩,⟨extra76,⟨extra77,extra78⟩⟩⟩⟩,⟨⟨⟨extra79,extra80⟩,⟨extra81,⟨extra82,extra83⟩⟩⟩,⟨⟨extra84,extra85⟩,⟨extra86,⟨extra87,extra88⟩⟩⟩⟩⟩⟩⟩
+  (by decide +kernel)
+
+theorem ZhPaySd73 {j:ℕ} {i b v k r e w g a z u n D:ℤ} {height c y:ℤ} {stepD:ℤ}
+ (ft:Frame j 0 i b v k r e w g a z u n D)
+ (hj:4≤j) (mid:Middle69 i v k r e w g a)
+ (tw:(e+u)%4≤1)
+ (hb:16≤height) (hd:16∣height) (lower:g≤0∨height≤g) (upper:g≤height∨2*height≤g)
+ (gt3:g≤2*height ∨ 3*height≤g) (cd:g≤height ∨ 3*height≤g ∨ g≤c) (cn:0≤c) (cg:g-height≤c)
+ (ep:1≤stepD) (es:4*stepD=height)
+ (yl: -stepD-(e+u)%2≤y) (ny0:u=0 → 0<n → n-stepD-(n+e)%2≤y)
+ (zy0:g=0 → (0≤e+u-z → -(e+u-z)≤y) ∧ (e+u-z<0 → e+u-z-2≤y))
+ (roundG:e+u+y≤g ∨ g+2*stepD≤e+u+y) (round2:e+u+y≤g+2*stepD ∨ g+4*stepD≤e+u+y) (h64:64≤height) (hh64:64∣height) (gd64:64∣g) (gt4:g≤3*height ∨ 4*height≤g) :
+ 0≤88552400*i-99711623*v+32565225*k+49841075*r-20724950*e-17857075*w-31702950*g+29116125*D+1074725*c+3449100*y:=by
+ obtain ⟨⟨ii,bi,bn,vn,iv,en,eu,er,rn,ki,so⟩,an,zn,gd,zd,ord,lo,cs⟩:=ft
+ have gd:16∣g:=dvd_trans (show (2:ℤ)^4∣2^j from pow_dvd_pow _ hj) gd
+ have zd:16∣z:=dvd_trans (show (2:ℤ)^4∣2^j from pow_dvd_pow _ (by omega)) zd
+ obtain ⟨ms,mt,mz,ma⟩:=mid
+ norm_num at ord cs
+ by_contra! bd73
+ rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,far|near|high⟩
+ ·refine treeZhPaySd730 (i:=i) (b:=b) (v:=v) (k:=k) (r:=r) (e:=e) (w:=w) (g:=g) (a:=a) (z:=z) (u:=u) (n:=n) (D:=D) (remU:=(u%2)) (remA:=(a%2)) (remT:=((e+u)%4)) (height:=height) (c:=c) (y:=y) (stepD:=stepD) (remN:=((e+n)%2)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+  ·clear * - ii; omega
+  ·clear * - bi; omega
+  ·clear * - bn; omega
+  ·clear * - iv; omega
+  ·clear * - en; omega
+  ·clear * - eu; omega
+  ·clear * - rn; omega
+  ·clear * - ki; omega
+  ·clear * - so; omega
+  ·clear * - an; omega
+  ·clear * - ord; omega
+  ·clear * - lo; omega
+  ·clear * - ; omega
+  ·clear * - ms; omega
+  ·clear * - tw; omega
+  ·clear * - tw; omega
+  ·clear * - g0; omega
+  ·clear * - wi; omega
+  ·clear * - z3 vn iv ii; omega
+  ·clear * - z3 vn iv ii; omega
+  ·clear * - zl; omega
+  ·clear * - cn; omega
+  ·clear * - zy0 g0; have zy:=zy0 g0; omega
+  ·clear * - zy0 g0; have zy:=zy0 g0; omega
+  ·clear * - bd73; omega
+  ·clear * - er gd zd hh64 gd64 hd; omega
+  ·clear * - er gd zd hh64 gd64 hd; omega
+ ·refine treeZhPaySd731 (i:=i) (b:=b) (v:=v) (k:=k) (r:=r) (e:=e) (w:=w) (g:=g) (a:=a) (z:=z) (u:=u) (n:=n) (D:=D) (remU:=(u%2)) (remA:=(a%2)) (remT:=((e+u)%4)) (height:=height) (c:=c) (y:=y) (stepD:=stepD) (remN:=((e+n)%2)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+  ·clear * - ii; omega
+  ·clear * - bn; omega
+  ·clear * - iv; omega
+  ·clear * - eu; omega
+  ·clear * - so; omega
+  ·clear * - lo; omega
+  ·clear * - ; omega
+  ·clear * - tw; omega
+  ·clear * - ge gd; omega
+  ·clear * - far; omega
+  ·clear * - far; omega
+  ·clear * - lower; omega
+  ·clear * - cn; omega
+  ·clear * - es; omega
+  ·clear * - yl tw; omega
+  ·clear * - bd73; omega
+ ·refine treeZhPaySd732 (i:=i) (b:=b) (v:=v) (k:=k) (r:=r) (e:=e) (w:=w) (g:=g) (a:=a) (z:=z) (u:=u) (n:=n) (D:=D) (remU:=(u%2)) (remA:=(a%2)) (remT:=((e+u)%4)) (height:=height) (c:=c) (y:=y) (stepD:=stepD) (remN:=((e+n)%2)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+  ·clear * - ii; omega
+  ·clear * - bn; omega
+  ·clear * - vn; omega
+  ·clear * - iv; omega
+  ·clear * - en; omega
+  ·clear * - eu; omega
+  ·clear * - rn; omega
+  ·clear * - so; omega
+  ·clear * - an; omega
+  ·clear * - zn; omega
+  ·clear * - ord; omega
+  ·clear * - tw; omega
+  ·clear * - tw; omega
+  ·clear * - ge gd; omega
+  ·clear * - zz; omega
+  ·clear * - ve iv ii; omega
+  ·clear * - near; omega
+  ·clear * - near; omega
+  ·clear * - near; omega
+  ·clear * - near; omega
+  ·clear * - near iv ii; omega
+  ·clear * - lower; omega
+  ·clear * - cn; omega
+  ·clear * - h64; omega
+  ·clear * - ; omega
+  ·clear * - es; omega
+  ·clear * - yl tw; omega
+  ·clear * - ny0; by_contra! nope; have :=ny0 (by omega) (by omega); omega
+  ·clear * - bd73; omega
+  ·clear * - er gd zd hh64 gd64 hd; omega
+  ·clear * - er gd zd hh64 gd64 hd; omega
+  ·clear * - er gd zd hh64 gd64 hd; omega
+  ·clear * - er gd zd hh64 gd64 hd; omega
+  ·clear * - er gd zd hh64 gd64 hd; omega
+  ·clear * - er gd zd hh64 gd64 hd; omega
+  ·clear * - er gd zd hh64 gd64 hd; omega
+  ·clear * - er gd zd hh64 gd64 hd; omega
+ ·refine treeZhPaySd733 (i:=i) (b:=b) (v:=v) (k:=k) (r:=r) (e:=e) (w:=w) (g:=g) (a:=a) (z:=z) (u:=u) (n:=n) (D:=D) (remU:=(u%2)) (remA:=(a%2)) (remT:=((e+u)%4)) (height:=height) (c:=c) (y:=y) (stepD:=stepD) (remN:=((e+n)%2)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+  ·clear * - ii; omega
+  ·clear * - bi; omega
+  ·clear * - bn; omega
+  ·clear * - vn; omega
+  ·clear * - iv; omega
+  ·clear * - en; omega
+  ·clear * - eu; omega
+  ·clear * - so; omega
+  ·clear * - an; omega
+  ·clear * - zn; omega
+  ·clear * - ord; omega
+  ·clear * - lo; omega
+  ·clear * - ; omega
+  ·clear * - ; omega
+  ·clear * - ; omega
+  ·clear * - ; omega
+  ·clear * - tw; omega
+  ·clear * - tw; omega
+  ·clear * - ge gd; omega
+  ·clear * - zz; omega
+  ·clear * - ve iv ii; omega
+  ·clear * - high; omega
+  ·clear * - high; omega
+  ·clear * - high; omega
+  ·clear * - high iv ii; omega
+  ·clear * - high iv ii; omega
+  ·clear * - lower; omega
+  ·clear * - upper; omega
+  ·clear * - cd; omega
+  ·clear * - cn; omega
+  ·clear * - cg; omega
+  ·clear * - h64; omega
+  ·clear * - gt4; omega
+  ·clear * - es; omega
+  ·clear * - yl tw; omega
+  ·clear * - roundG; omega
+  ·clear * - round2; omega
+  ·clear * - bd73; omega
+  ·clear * - er gd zd hh64 gd64 hd; omega
+  ·clear * - er gd zd hh64 gd64 hd; omega
+  ·clear * - er gd zd hh64 gd64 hd; omega
+  ·clear * - er gd zd hh64 gd64 hd; omega
+  ·clear * - er gd zd hh64 gd64 hd; omega
+  ·clear * - er gd zd hh64 gd64 hd; omega
+  ·clear * - er gd zd hh64 gd64 hd; omega
+  ·clear * - er gd zd hh64 gd64 hd; omega
+  ·clear * - er gd zd hh64 gd64 hd; omega
+  ·clear * - er gd zd hh64 gd64 hd; omega
+  ·clear * - er gd zd hh64 gd64 hd; omega
+  ·clear * - er gd zd hh64 gd64 hd; omega
+  ·clear * - er gd zd hh64 gd64 hd; omega
+  ·clear * - er gd zd hh64 gd64 hd; omega
+  ·clear * - er gd zd hh64 gd64 hd; omega
+  ·clear * - er gd zd hh64 gd64 hd; omega
+  ·clear * - er gd zd hh64 gd64 hd; omega
+  ·clear * - er gd zd hh64 gd64 hd; omega
+  ·clear * - er gd zd hh64 gd64 hd; omega
+  ·clear * - er gd zd hh64 gd64 hd; omega
+  ·clear * - er gd zd hh64 gd64 hd; omega
+  ·clear * - er gd zd hh64 gd64 hd; omega
+  ·clear * - er gd zd hh64 gd64 hd; omega
+  ·clear * - er gd zd hh64 gd64 hd; omega
+  ·clear * - er gd zd hh64 gd64 hd; omega
+  ·clear * - er gd zd hh64 gd64 hd; omega
+  ·clear * - er gd zd hh64 gd64 hd; omega
+  ·clear * - er gd zd hh64 gd64 hd; omega
+  ·clear * - er gd zd hh64 gd64 hd; omega
+  ·clear * - er gd zd hh64 gd64 hd; omega
+  ·clear * - er gd zd hh64 gd64 hd; omega
+  ·clear * - er gd zd hh64 gd64 hd; omega
+  ·clear * - er gd zd hh64 gd64 hd; omega
+  ·clear * - er gd zd hh64 gd64 hd; omega
+  ·clear * - er gd zd hh64 gd64 hd; omega
+  ·clear * - er gd zd hh64 gd64 hd; omega
+  ·clear * - er gd zd hh64 gd64 hd; omega
+  ·clear * - er gd zd hh64 gd64 hd; omega
+  ·clear * - er gd zd hh64 gd64 hd; omega
+  ·clear * - er gd zd hh64 gd64 hd; omega
+
+end ProximityPrize.SubmissionBinaryLower.T60
+end ProofsZhPaySd73
+
+section ProofsZhPayNil73
+set_option linter.all false
+set_option Elab.async false
+set_option maxHeartbeats 18500000
+set_option maxRecDepth 6500
+namespace ProximityPrize.SubmissionBinaryLower.T60
+open AstraLog6430
+open ProximityPrize.SubmissionBinaryLower.IntSum73
+set_option maxRecDepth 22000
+set_option maxHeartbeats 125000000 in
+private theorem treeZhPayNil730 {i b v k r e w g a z u n D remU remA remT:ℤ}
+ (q0:0 ≤ i)
+ (q1:0 ≤ i-b)
+ (q2:0 ≤ b)
+ (q4:0 ≤ 1-i-v)
+ (q5:0 ≤ e)
+ (q6:0 ≤ 1-e)
+ (q7:0 ≤ r)
+ (q8:0 ≤ k+i)
+ (q9:0 ≤ 2*k-w-4*v+3*i-b)
+ (q10:0 ≤ a)
+ (q12:u ≤ z+k-r+w∧z+k-r+w ≤ u)
+ (q13:0 ≤ D+remU)
+ (q15:0 ≤ 1-remU)
+ (q16:0 ≤ k-a-2*g+2*w∨0 ≤ 2*k-r+2*w)
+ (q21:0 ≤ remT)
+ (q23:0 ≤ -remT)
+ (q24:g ≤ 0∧0 ≤ g)
+ (q25:0 ≤ r+i-w)
+ (q27:0 ≤ -v∨0 ≤ r-2)
+ (q28:0 ≤ -v∨0 ≤ -w)
+ (q30:0 ≤ D+k-r+w∨0 ≤ D-k+r-w)
+ (q33:0 ≤ -1-(46176*i-48400*v+7900*k+32100*r-14381*e-6676*w-17719*g+17719*D))
+ (extra34:0 ≤ (0)-(e+u-z-remT)∨0 ≤ (e+u-z-remT)-(4))
+ (extra35:0 ≤ (-2)-(r-e)∨0 ≤ (r-e)-(0)):False:=by
+ exact FastIntSum73.sumFalse
+  (ProximityPrize.SubmissionBinaryLower.ContextRows73.Ybn i b v k r e w g a z u n D remU remA remT)
+  (open ProximityPrize.SubmissionBinaryLower.ContextRows73 in (Yf (Yp Xfq (Yi (Yu XaT (Yv Xbw X7)) (Yw XW Xej))) (Yl (Ym (Yg Xa1 (Yh XbT X0)) (Yk (Yc XaZ) (Yn Xbu Xby))) (Yr (Yo Xap (Yq XcG Xbo)) (Ys XgP (Yt XbW Xav))))))
+  (.d 22 (.d 20 (.d 18 0x78d50219f4b0819f4a0a2e4a1001c9e305471e1042a6e009071e1011c9e307ac5c1031c9e20b000070a8e0c 0x3c6a81067d2c2033e941458b81000e4f182a1c7841054dc203071e1010e4f183cb170024393c416000070a8e8c) (.d 18 (.d 13 0xf0cc2131a8824635006914dc1424e4400382d82b7a20091aa62071c16c1e382d05800030a8d8b 0x18d401a45378408a6e0a1edc2001c16c15bd1004871e1038e0b60f18d440c382d05800030a8d8b) 0x5d2cc1833e961002a980a2c5c08001c7841054dc203071e1010a887814b1700242e9660b000070a8e8b)) (.d 18 (.d 23 0x20bb02b030603 0x188f0207b720a229bc201edc8388a6f05af440123db84044537830f6e10098d40170f6e02c38f084400030a8d8d) (.d 19 0x8a6f0607b720a229bc201edc8397a20098e3c211229bc165709814f6e10118d40120f6e02c7b7080400030a8d8d 0x8a6f0603db90508a6f0803db90717a2101871e00988a6f058ae1302ae2e101138800903db80b2e2e100800030a8e0d)))
+  ⟨⟨⟨⟨q0,⟨q1,q2⟩⟩,⟨q4,⟨q5,q6⟩⟩⟩,⟨⟨q7,⟨q8,q9⟩⟩,⟨q10,⟨q12,q13⟩⟩⟩⟩,⟨⟨⟨q15,⟨q16,q21⟩⟩,⟨q23,⟨q24,q25⟩⟩⟩,⟨⟨q27,⟨q28,q30⟩⟩,⟨q33,⟨extra34,extra35⟩⟩⟩⟩⟩
+  (by decide +kernel)
+
+set_option maxHeartbeats 125000000 in
+private theorem treeZhPayNil731 {i b v k r e w g a z u n D remU remA remT:ℤ}
+ (q0:0 ≤ i)
+ (q2:0 ≤ b)
+ (q4:0 ≤ 1-i-v)
+ (q6:0 ≤ 1-e)
+ (q9:0 ≤ 2*k-w-4*v+3*i-b)
+ (q13:0 ≤ D+remU)
+ (q15:0 ≤ 1-remU)
+ (q24:0 ≤ g-16)
+ (q27:0 ≤ r-g)
+ (q32:0 ≤ 2*r+i-w)
+ (q33:0 ≤ -1-(46176*i-48400*v+7900*k+32100*r-14381*e-6676*w-17719*g+17719*D)):False:=by
+ exact FastIntSum73.sumFalse
+  (ProximityPrize.SubmissionBinaryLower.ContextRows73.Ybn i b v k r e w g a z u n D remU remA remT)
+  (open ProximityPrize.SubmissionBinaryLower.ContextRows73 in (YC Xhq (Yv (Yp Xbv (Yu Xa1 Xaw)) (Yi XbB (Yw XcK XgP)))))
+  0x553412fac88008a6f0303dba041c16c0622e181cfeb101114de05340c4100f6e8040003050d8b
+  ⟨⟨⟨q0,q2⟩,⟨q4,⟨q6,q9⟩⟩⟩,⟨⟨q13,⟨q15,q24⟩⟩,⟨q27,⟨q32,q33⟩⟩⟩⟩
+  (by decide +kernel)
+
+set_option maxHeartbeats 125000000 in
+private theorem treeZhPayNil732 {i b v k r e w g a z u n D remU remA remT:ℤ}
+ (q0:0 ≤ i)
+ (q2:0 ≤ b)
+ (q6:0 ≤ 1-e)
+ (q7:0 ≤ r)
+ (q9:0 ≤ 2*k-w-4*v+3*i-b)
+ (q12:u ≤ z+k-r+w∧z+k-r+w ≤ u)
+ (q21:0 ≤ remT)
+ (q23:0 ≤ -remT)
+ (q25:z ≤ 0∧0 ≤ z)
+ (q26:0 ≤ -v∨0 ≤ e-1)
+ (q27:k ≤ r-w∧r-w ≤ k)
+ (q28:0 ≤ r+i+D-g)
+ (q31:u ≤ 0∧0 ≤ u)
+ (q33:0 ≤ -1-(46176*i-48400*v+7900*k+32100*r-14381*e-6676*w-17719*g+17719*D))
+ (extra34:0 ≤ (0)-(e+u-z-remT)∨0 ≤ (e+u-z-remT)-(4)):False:=by
+ exact FastIntSum73.sumFalse
+  (ProximityPrize.SubmissionBinaryLower.ContextRows73.Ybn i b v k r e w g a z u n D remU remA remT)
+  (open ProximityPrize.SubmissionBinaryLower.ContextRows73 in (Yu (YN (YaI Xdf (Yac XcL Xab)) (YC (YP XaT X7) (Yp XZ X0))) (Yj (Yi (Yv (Yc XaZ) Xak) (Yw XaA Xbs)) (Yg (Yf XbY Xcm) (Yh XgP XbW)))))
+  (.d 14 (.d 9 0x12677055510f03aa6e004871e10080007069510e071455700071e10212677019510f02d9f4b058e0b 0x306704204a073038605) 0x305301302b032070605)
+  ⟨⟨⟨q0,⟨q2,q6⟩⟩,⟨⟨q7,q9⟩,⟨q12,q21⟩⟩⟩,⟨⟨⟨q23,q25⟩,⟨q26,q27⟩⟩,⟨⟨q28,q31⟩,⟨q33,extra34⟩⟩⟩⟩
+  (by decide +kernel)
+
+set_option maxHeartbeats 125000000 in
+private theorem treeZhPayNil733 {i b v k r e w g a z u n D remU remA remT:ℤ}
+ (q0:0 ≤ i)
+ (q1:0 ≤ i-b)
+ (q2:0 ≤ b)
+ (q3:0 ≤ v)
+ (q4:0 ≤ 1-i-v)
+ (q5:0 ≤ e)
+ (q6:0 ≤ 1-e)
+ (q9:0 ≤ 2*k-w-4*v+3*i-b)
+ (q10:0 ≤ a)
+ (q11:0 ≤ z)
+ (q12:u ≤ z+k-r+w∧z+k-r+w ≤ u)
+ (q13:0 ≤ D+remU)
+ (q15:0 ≤ 1-remU)
+ (q19:0 ≤ remA)
+ (q20:0 ≤ 1-remA)
+ (q21:0 ≤ remT)
+ (q23:0 ≤ -remT)
+ (q24:0 ≤ g-16)
+ (q25:z ≤ 0∧0 ≤ z)
+ (q26:0 ≤ -v∨0 ≤ e-1)
+ (q27:w ≤ 2*g+a-r∧2*g+a-r ≤ w)
+ (q28:0 ≤ 2*r+i-4*v-w)
+ (q29:0 ≤ 4*g+4*r-2*e+5*i+2-5*w)
+ (q30:0 ≤ -v∨0 ≤ a-1)
+ (q31:0 ≤ -v∨0 ≤ 1-a)
+ (q32:0 ≤ -1-(46176*i-48400*v+7900*k+32100*r-14381*e-6676*w-17719*g+17719*D))
+ (extra33:0 ≤ (0)-(r-k)∨0 ≤ (r-k)-(1))
+ (extra34:0 ≤ (0)-(e)∨0 ≤ (e)-(1))
+ (extra35:0 ≤ (0)-(remU)∨0 ≤ (remU)-(1))
+ (extra36:0 ≤ (-1)-(D)∨0 ≤ (D)-(0))
+ (extra37:0 ≤ (1)-(2*k-w)∨0 ≤ (2*k-w)-(2))
+ (extra38:0 ≤ (20)-(e+u-z-remT)∨0 ≤ (e+u-z-remT)-(24))
+ (extra39:0 ≤ (0)-(i)∨0 ≤ (i)-(1))
+ (extra40:0 ≤ (-1)-(r-k)∨0 ≤ (r-k)-(0))
+ (extra41:0 ≤ (16)-(g)∨0 ≤ (g)-(32))
+ (extra42:0 ≤ (40)-(e+u-z-remT)∨0 ≤ (e+u-z-remT)-(44))
+ (extra43:0 ≤ (32)-(g)∨0 ≤ (g)-(48))
+ (extra44:0 ≤ (0)-(2*k-w)∨0 ≤ (2*k-w)-(1))
+ (extra45:0 ≤ (62)-(u-z-remU)∨0 ≤ (u-z-remU)-(64))
+ (extra46:0 ≤ (48)-(g)∨0 ≤ (g)-(64))
+ (extra47:0 ≤ (84)-(e+u-z-remT)∨0 ≤ (e+u-z-remT)-(88))
+ (extra48:0 ≤ (64)-(g)∨0 ≤ (g)-(80))
+ (extra49:0 ≤ (104)-(e+u-z-remT)∨0 ≤ (e+u-z-remT)-(108))
+ (extra50:0 ≤ (80)-(g)∨0 ≤ (g)-(96))
+ (extra51:0 ≤ (126)-(u-z-remU)∨0 ≤ (u-z-remU)-(128))
+ (extra52:0 ≤ (96)-(g)∨0 ≤ (g)-(112))
+ (extra53:0 ≤ (148)-(e+u-z-remT)∨0 ≤ (e+u-z-remT)-(152))
+ (extra54:0 ≤ (112)-(g)∨0 ≤ (g)-(128))
+ (extra55:0 ≤ (168)-(e+u-z-remT)∨0 ≤ (e+u-z-remT)-(172))
+ (extra56:0 ≤ (128)-(g)∨0 ≤ (g)-(144))
+ (extra57:0 ≤ (190)-(u-z-remU)∨0 ≤ (u-z-remU)-(192))
+ (extra58:0 ≤ (144)-(g)∨0 ≤ (g)-(160))
+ (extra59:0 ≤ (212)-(e+u-z-remT)∨0 ≤ (e+u-z-remT)-(216))
+ (extra60:0 ≤ (160)-(g)∨0 ≤ (g)-(176))
+ (extra61:0 ≤ (232)-(e+u-z-remT)∨0 ≤ (e+u-z-remT)-(236))
+ (extra62:0 ≤ (176)-(g)∨0 ≤ (g)-(192))
+ (extra63:0 ≤ (254)-(u-z-remU)∨0 ≤ (u-z-remU)-(256))
+ (extra64:0 ≤ (192)-(g)∨0 ≤ (g)-(208))
+ (extra65:0 ≤ (276)-(e+u-z-remT)∨0 ≤ (e+u-z-remT)-(280))
+ (extra66:0 ≤ (208)-(g)∨0 ≤ (g)-(224))
+ (extra67:0 ≤ (296)-(e+u-z-remT)∨0 ≤ (e+u-z-remT)-(300))
+ (extra68:0 ≤ (224)-(g)∨0 ≤ (g)-(240))
+ (extra69:0 ≤ (318)-(u-z-remU)∨0 ≤ (u-z-remU)-(320))
+ (extra70:0 ≤ (240)-(g)∨0 ≤ (g)-(256))
+ (extra71:0 ≤ (340)-(e+u-z-remT)∨0 ≤ (e+u-z-remT)-(344))
+ (extra72:0 ≤ (256)-(g)∨0 ≤ (g)-(272))
+ (extra73:0 ≤ (360)-(e+u-z-remT)∨0 ≤ (e+u-z-remT)-(364))
+ (extra74:0 ≤ (272)-(g)∨0 ≤ (g)-(288))
+ (extra75:0 ≤ (382)-(u-z-remU)∨0 ≤ (u-z-remU)-(384))
+ (extra76:0 ≤ (288)-(g)∨0 ≤ (g)-(304))
+ (extra77:0 ≤ (404)-(e+u-z-remT)∨0 ≤ (e+u-z-remT)-(408))
+ (extra78:0 ≤ (304)-(g)∨0 ≤ (g)-(320))
+ (extra79:0 ≤ (424)-(e+u-z-remT)∨0 ≤ (e+u-z-remT)-(428))
+ (extra80:0 ≤ (320)-(g)∨0 ≤ (g)-(336))
+ (extra81:0 ≤ (446)-(u-z-remU)∨0 ≤ (u-z-remU)-(448))
+ (extra82:0 ≤ (336)-(g)∨0 ≤ (g)-(352))
+ (extra83:0 ≤ (468)-(e+u-z-remT)∨0 ≤ (e+u-z-remT)-(472))
+ (extra84:0 ≤ (352)-(g)∨0 ≤ (g)-(368))
+ (extra85:0 ≤ (488)-(e+u-z-remT)∨0 ≤ (e+u-z-remT)-(492))
+ (extra86:0 ≤ (368)-(g)∨0 ≤ (g)-(384))
+ (extra87:0 ≤ (2)-(2*k-w)∨0 ≤ (2*k-w)-(3))
+ (extra88:0 ≤ (0)-(a-remA)∨0 ≤ (a-remA)-(2))
+ (extra89:0 ≤ (0)-(a)∨0 ≤ (a)-(1))
+ (extra90:0 ≤ (64)-(e+u-z-remT)∨0 ≤ (e+u-z-remT)-(68))
+ (extra91:0 ≤ (128)-(e+u-z-remT)∨0 ≤ (e+u-z-remT)-(132))
+ (extra92:0 ≤ (192)-(e+u-z-remT)∨0 ≤ (e+u-z-remT)-(196))
+ (extra93:0 ≤ (256)-(e+u-z-remT)∨0 ≤ (e+u-z-remT)-(260))
+ (extra94:0 ≤ (-2)-(r-k)∨0 ≤ (r-k)-(-1))
+ (extra95:0 ≤ (-4)-(k-g)∨0 ≤ (k-g)-(-3))
+ (extra96:0 ≤ (4)-(2*k-w)∨0 ≤ (2*k-w)-(5))
+ (extra97:0 ≤ (-9)-(k-g)∨0 ≤ (k-g)-(-8))
+ (extra98:0 ≤ (30)-(r-e)∨0 ≤ (r-e)-(32))
+ (extra99:0 ≤ (62)-(r-e)∨0 ≤ (r-e)-(64))
+ (extra100:0 ≤ (94)-(r-e)∨0 ≤ (r-e)-(96))
+ (extra101:0 ≤ (126)-(r-e)∨0 ≤ (r-e)-(128))
+ (extra102:0 ≤ (158)-(r-e)∨0 ≤ (r-e)-(160))
+ (extra103:0 ≤ (190)-(r-e)∨0 ≤ (r-e)-(192))
+ (extra104:0 ≤ (222)-(r-e)∨0 ≤ (r-e)-(224))
+ (extra105:0 ≤ (254)-(r-e)∨0 ≤ (r-e)-(256))
+ (extra106:0 ≤ (384)-(g)∨0 ≤ (g)-(400))
+ (extra107:0 ≤ (532)-(e+u-z-remT)∨0 ≤ (e+u-z-remT)-(536))
+ (extra108:0 ≤ (400)-(g)∨0 ≤ (g)-(416))
+ (extra109:0 ≤ (552)-(e+u-z-remT)∨0 ≤ (e+u-z-remT)-(556))
+ (extra110:0 ≤ (416)-(g)∨0 ≤ (g)-(432))
+ (extra111:0 ≤ (286)-(r-e)∨0 ≤ (r-e)-(288))
+ (extra112:0 ≤ (432)-(g)∨0 ≤ (g)-(448))
+ (extra113:0 ≤ (596)-(e+u-z-remT)∨0 ≤ (e+u-z-remT)-(600))
+ (extra114:0 ≤ (448)-(g)∨0 ≤ (g)-(464))
+ (extra115:0 ≤ (616)-(e+u-z-remT)∨0 ≤ (e+u-z-remT)-(620))
+ (extra116:0 ≤ (464)-(g)∨0 ≤ (g)-(480))
+ (extra117:0 ≤ (318)-(r-e)∨0 ≤ (r-e)-(320))
+ (extra118:0 ≤ (480)-(g)∨0 ≤ (g)-(496))
+ (extra119:0 ≤ (660)-(e+u-z-remT)∨0 ≤ (e+u-z-remT)-(664))
+ (extra120:0 ≤ (496)-(g)∨0 ≤ (g)-(512))
+ (extra121:0 ≤ (680)-(e+u-z-remT)∨0 ≤ (e+u-z-remT)-(684))
+ (extra122:0 ≤ (512)-(g)∨0 ≤ (g)-(528))
+ (extra123:0 ≤ (350)-(r-e)∨0 ≤ (r-e)-(352))
+ (extra124:0 ≤ (528)-(g)∨0 ≤ (g)-(544))
+ (extra125:0 ≤ (724)-(e+u-z-remT)∨0 ≤ (e+u-z-remT)-(728))
+ (extra126:0 ≤ (544)-(g)∨0 ≤ (g)-(560))
+ (extra127:0 ≤ (744)-(e+u-z-remT)∨0 ≤ (e+u-z-remT)-(748))
+ (extra128:0 ≤ (560)-(g)∨0 ≤ (g)-(576))
+ (extra129:0 ≤ (382)-(r-e)∨0 ≤ (r-e)-(384))
+ (extra130:0 ≤ (576)-(g)∨0 ≤ (g)-(592))
+ (extra131:0 ≤ (788)-(e+u-z-remT)∨0 ≤ (e+u-z-remT)-(792))
+ (extra132:0 ≤ (592)-(g)∨0 ≤ (g)-(608))
+ (extra133:0 ≤ (808)-(e+u-z-remT)∨0 ≤ (e+u-z-remT)-(812))
+ (extra134:0 ≤ (608)-(g)∨0 ≤ (g)-(624))
+ (extra135:0 ≤ (414)-(r-e)∨0 ≤ (r-e)-(416))
+ (extra136:0 ≤ (624)-(g)∨0 ≤ (g)-(640))
+ (extra137:0 ≤ (852)-(e+u-z-remT)∨0 ≤ (e+u-z-remT)-(856))
+ (extra138:0 ≤ (640)-(g)∨0 ≤ (g)-(656))
+ (extra139:0 ≤ (872)-(e+u-z-remT)∨0 ≤ (e+u-z-remT)-(876))
+ (extra140:0 ≤ (656)-(g)∨0 ≤ (g)-(672))
+ (extra141:0 ≤ (446)-(r-e)∨0 ≤ (r-e)-(448))
+ (extra142:0 ≤ (672)-(g)∨0 ≤ (g)-(688))
+ (extra143:0 ≤ (916)-(e+u-z-remT)∨0 ≤ (e+u-z-remT)-(920))
+ (extra144:0 ≤ (688)-(g)∨0 ≤ (g)-(704))
+ (extra145:0 ≤ (-1)-(2*k-w)∨0 ≤ (2*k-w)-(0))
+ (extra146:0 ≤ (8)-(r-e)∨0 ≤ (r-e)-(10))
+ (extra147:0 ≤ (-10)-(k-g)∨0 ≤ (k-g)-(-9))
+ (extra148:0 ≤ (40)-(r-e)∨0 ≤ (r-e)-(42))
+ (extra149:0 ≤ (-26)-(k-g)∨0 ≤ (k-g)-(-25))
+ (extra150:0 ≤ (72)-(r-e)∨0 ≤ (r-e)-(74))
+ (extra151:0 ≤ (-42)-(k-g)∨0 ≤ (k-g)-(-41))
+ (extra152:0 ≤ (104)-(r-e)∨0 ≤ (r-e)-(106))
+ (extra153:0 ≤ (-58)-(k-g)∨0 ≤ (k-g)-(-57))
+ (extra154:0 ≤ (136)-(r-e)∨0 ≤ (r-e)-(138))
+ (extra155:0 ≤ (-74)-(k-g)∨0 ≤ (k-g)-(-73))
+ (extra156:0 ≤ (168)-(r-e)∨0 ≤ (r-e)-(170))
+ (extra157:0 ≤ (-90)-(k-g)∨0 ≤ (k-g)-(-89))
+ (extra158:0 ≤ (200)-(r-e)∨0 ≤ (r-e)-(202))
+ (extra159:0 ≤ (-106)-(k-g)∨0 ≤ (k-g)-(-105))
+ (extra160:0 ≤ (232)-(r-e)∨0 ≤ (r-e)-(234))
+ (extra161:0 ≤ (-122)-(k-g)∨0 ≤ (k-g)-(-121))
+ (extra162:0 ≤ (264)-(r-e)∨0 ≤ (r-e)-(266))
+ (extra163:0 ≤ (-138)-(k-g)∨0 ≤ (k-g)-(-137))
+ (extra164:0 ≤ (296)-(r-e)∨0 ≤ (r-e)-(298))
+ (extra165:0 ≤ (-154)-(k-g)∨0 ≤ (k-g)-(-153))
+ (extra166:0 ≤ (328)-(r-e)∨0 ≤ (r-e)-(330))
+ (extra167:0 ≤ (-170)-(k-g)∨0 ≤ (k-g)-(-169))
+ (extra168:0 ≤ (-20)-(k-g)∨0 ≤ (k-g)-(-19))
+ (extra169:0 ≤ (-25)-(k-g)∨0 ≤ (k-g)-(-24))
+ (extra170:0 ≤ (-36)-(k-g)∨0 ≤ (k-g)-(-35))
+ (extra171:0 ≤ (-41)-(k-g)∨0 ≤ (k-g)-(-40))
+ (extra172:0 ≤ (-52)-(k-g)∨0 ≤ (k-g)-(-51))
+ (extra173:0 ≤ (-57)-(k-g)∨0 ≤ (k-g)-(-56))
+ (extra174:0 ≤ (-68)-(k-g)∨0 ≤ (k-g)-(-67))
+ (extra175:0 ≤ (-73)-(k-g)∨0 ≤ (k-g)-(-72))
+ (extra176:0 ≤ (-84)-(k-g)∨0 ≤ (k-g)-(-83))
+ (extra177:0 ≤ (-89)-(k-g)∨0 ≤ (k-g)-(-88))
+ (extra178:0 ≤ (-100)-(k-g)∨0 ≤ (k-g)-(-99))
+ (extra179:0 ≤ (-105)-(k-g)∨0 ≤ (k-g)-(-104))
+ (extra180:0 ≤ (-3)-(r-k)∨0 ≤ (r-k)-(-2))
+ (extra181:0 ≤ (6)-(2*k-w)∨0 ≤ (2*k-w)-(7))
+ (extra182:0 ≤ (-19)-(k-g)∨0 ≤ (k-g)-(-18))
+ (extra183:0 ≤ (-24)-(k-g)∨0 ≤ (k-g)-(-23))
+ (extra184:0 ≤ (-35)-(k-g)∨0 ≤ (k-g)-(-34))
+ (extra185:0 ≤ (-40)-(k-g)∨0 ≤ (k-g)-(-39))
+ (extra186:0 ≤ (-51)-(k-g)∨0 ≤ (k-g)-(-50))
+ (extra187:0 ≤ (-56)-(k-g)∨0 ≤ (k-g)-(-55))
+ (extra188:0 ≤ (-4)-(r-k)∨0 ≤ (r-k)-(-3))
+ (extra189:0 ≤ (-8)-(k-g)∨0 ≤ (k-g)-(-7))
+ (extra190:0 ≤ (-3)-(k-g)∨0 ≤ (k-g)-(-2))
+ (extra191:0 ≤ (3)-(2*k-w)∨0 ≤ (2*k-w)-(4))
+ (extra192:0 ≤ (20)-(r-e)∨0 ≤ (r-e)-(22))
+ (extra193:0 ≤ (52)-(r-e)∨0 ≤ (r-e)-(54))
+ (extra194:0 ≤ (84)-(r-e)∨0 ≤ (r-e)-(86))
+ (extra195:0 ≤ (0)-(v)∨0 ≤ (v)-(1))
+ (extra196:0 ≤ (-15)-(k-g)∨0 ≤ (k-g)-(-14))
+ (extra197:0 ≤ (-31)-(k-g)∨0 ≤ (k-g)-(-30))
+ (extra198:0 ≤ (-47)-(k-g)∨0 ≤ (k-g)-(-46))
+ (extra199:0 ≤ (-63)-(k-g)∨0 ≤ (k-g)-(-62))
+ (extra200:0 ≤ (1)-(r-k)∨0 ≤ (r-k)-(2))
+ (extra201:0 ≤ (2)-(D+u-g)∨0 ≤ (D+u-g)-(3))
+ (extra202:0 ≤ (13)-(D+u-g)∨0 ≤ (D+u-g)-(14))
+ (extra203:0 ≤ (18)-(D+u-g)∨0 ≤ (D+u-g)-(19))
+ (extra204:0 ≤ (29)-(D+u-g)∨0 ≤ (D+u-g)-(30))
+ (extra205:0 ≤ (34)-(D+u-g)∨0 ≤ (D+u-g)-(35))
+ (extra206:0 ≤ (45)-(D+u-g)∨0 ≤ (D+u-g)-(46))
+ (extra207:0 ≤ (50)-(D+u-g)∨0 ≤ (D+u-g)-(51))
+ (extra208:0 ≤ (-3)-(2*k-w)∨0 ≤ (2*k-w)-(-2)):False:=by
+ exact FastIntSum73.sumFalse
+  (ProximityPrize.SubmissionBinaryLower.ContextRows73.Ybn i b v k r e w g a z u n D remU remA remT)
+  (open ProximityPrize.SubmissionBinaryLower.ContextRows73 in (YaP (Y1 (Yy (Yf (Yp Xek (Yi Xfu (Yw Xaf Xej))) (Yl (Ym (Yg Xa1 (Yh Xb1 Xbj)) (Yk X0 (Yn (Yc XaZ) Xaw))) (Yr (Yo Xak (Yq XaA Xbt)) (Yt (Ys XbA Xbx) (Yx Xbp XbU))))) (YL (YF (YB (Yz XgP (YA Xbq Xar)) (YE Xa6 (YD Xbc XeL))) (YJ (YG (Yc (Yd (Yb Xa (Ya Xbl Xw)) (Yb Xa (Ya Xw Xcb)))) (YH Xaj XbK)) (YK Xcl (YI (Yc (Yd (Yb Xa (Ya Xdn Xw)) (Yb Xa (Ya Xw (.num 44))))) XdK)))) (YT (YQ (YM XaP (YO (Yc (Yd (Yb Xa (Ya (.num 62) Xaz)) (Yb Xa (Ya Xaz XaI)))) (Yc (Yd (Yb Xa (Ya Xcc Xb)) (Yb Xa (Ya Xb XaI)))))) (YS (Yc (Yd (Yb Xa (Ya (.num 84) Xw)) (Yb Xa (Ya Xw (.num 88))))) (YR (Yc (Yd (Yb Xa (Ya XaI Xb)) (Yb Xa (Ya Xb (.num 80))))) (Yc (Yd (Yb Xa (Ya (.num 104) Xw)) (Yb Xa (Ya Xw (.num 108)))))))) (YX (YW (Yc (Yd (Yb Xa (Ya (.num 80) Xb)) (Yb Xa (Ya Xb (.num 96))))) (YV (Yc (Yd (Yb Xa (Ya (.num 126) Xaz)) (Yb Xa (Ya Xaz Xdl)))) (Yc (Yd (Yb Xa (Ya (.num 96) Xb)) (Yb Xa (Ya Xb (.num 112))))))) (YU (YY (Yc (Yd (Yb Xa (Ya (.num 148) Xw)) (Yb Xa (Ya Xw (.num 152))))) (Yc (Yd (Yb Xa (Ya (.num 112) Xb)) (Yb Xa (Ya Xb Xdl))))) (Y0 (Yc (Yd (Yb Xa (Ya (.num 168) Xw)) (Yb Xa (Ya Xw (.num 172))))) (Yc (Yd (Yb Xa (Ya Xdl Xb)) (Yb Xa (Ya Xb (.num 144))))))))))) (Yao (Yae (Y8 (Y3 (YZ (Yc (Yd (Yb Xa (Ya (.num 190) Xaz)) (Yb Xa (Ya Xaz XdZ)))) (Y2 (Yc (Yd (Yb Xa (Ya (.num 144) Xb)) (Yb Xa (Ya Xb (.num 160))))) (Yc (Yd (Yb Xa (Ya (.num 212) Xw)) (Yb Xa (Ya Xw (.num 216))))))) (Y4 (Yc (Yd (Yb Xa (Ya (.num 160) Xb)) (Yb Xa (Ya Xb (.num 176))))) (Y7 (Yc (Yd (Yb Xa (Ya (.num 232) Xw)) (Yb Xa (Ya Xw (.num 236))))) (Yc (Yd (Yb Xa (Ya (.num 176) Xb)) (Yb Xa (Ya Xb XdZ))))))) (Yaa (Y6 (Yc (Yd (Yb Xa (Ya (.num 254) Xaz)) (Yb Xa (Ya Xaz Xfc)))) (Y9 (Yc (Yd (Yb Xa (Ya XdZ Xb)) (Yb Xa (Ya Xb (.num 208))))) (Yc (Yd (Yb Xa (Ya (.num 276) Xw)) (Yb Xa (Ya Xw (.num 280))))))) (Y5 (Yc (Yd (Yb Xa (Ya (.num 208) Xb)) (Yb Xa (Ya Xb (.num 224))))) (Yab (Yc (Yd (Yb Xa (Ya (.num 296) Xw)) (Yb Xa (Ya Xw (.num 300))))) (Yc (Yd (Yb Xa (Ya (.num 224) Xb)) (Yb Xa (Ya Xb (.num 240))))))))) (Yal (Yah (Yad (Yc (Yd (Yb Xa (Ya (.num 318) Xaz)) (Yb Xa (Ya Xaz (.num 320))))) (Yaf (Yc (Yd (Yb Xa (Ya (.num 240) Xb)) (Yb Xa (Ya Xb Xfc)))) (Yc (Yd (Yb Xa (Ya (.num 340) Xw)) (Yb Xa (Ya Xw (.num 344))))))) (Yag (Yc (Yd (Yb Xa (Ya Xfc Xb)) (Yb Xa (Ya Xb (.num 272))))) (Yai (Yc (Yd (Yb Xa (Ya (.num 360) Xw)) (Yb Xa (Ya Xw (.num 364))))) (Yc (Yd (Yb Xa (Ya (.num 272) Xb)) (Yb Xa (Ya Xb (.num 288)))))))) (Yan (Yak (Yc (Yd (Yb Xa (Ya (.num 382) Xaz)) (Yb Xa (Ya Xaz (.num 384))))) (Yam (Yc (Yd (Yb Xa (Ya (.num 288) Xb)) (Yb Xa (Ya Xb (.num 304))))) (Yc (Yd (Yb Xa (Ya (.num 404) Xw)) (Yb Xa (Ya Xw (.num 408))))))) (Yap (Yaj (Yc (Yd (Yb Xa (Ya (.num 304) Xb)) (Yb Xa (Ya Xb (.num 320))))) (Yc (Yd (Yb Xa (Ya (.num 424) Xw)) (Yb Xa (Ya Xw (.num 428)))))) (Yaq (Yc (Yd (Yb Xa (Ya (.num 320) Xb)) (Yb Xa (Ya Xb (.num 336))))) (Yc (Yd (Yb Xa (Ya (.num 446) Xaz)) (Yb Xa (Ya Xaz (.num 448)))))))))) (YaD (Yax (Yat (Yar (Yc (Yd (Yb Xa (Ya (.num 336) Xb)) (Yb Xa (Ya Xb (.num 352))))) (Yas (Yc (Yd (Yb Xa (Ya (.num 468) Xw)) (Yb Xa (Ya Xw (.num 472))))) (Yc (Yd (Yb Xa (Ya (.num 352) Xb)) (Yb Xa (Ya Xb (.num 368))))))) (Yau (Yc (Yd (Yb Xa (Ya (.num 488) Xw)) (Yb Xa (Ya Xw (.num 492))))) (Yav (Yc (Yd (Yb Xa (Ya (.num 368) Xb)) (Yb Xa (Ya Xb (.num 384))))) Xgj))) (Yaw (Yay XeI (Yaz Xbd (Yc (Yd (Yb Xa (Ya XaI Xw)) (Yb Xa (Ya Xw (.num 68))))))) (YaC (YaA (Yc (Yd (Yb Xa (Ya Xdl Xw)) (Yb Xa (Ya Xw (.num 132))))) (Yc (Yd (Yb Xa (Ya XdZ Xw)) (Yb Xa (Ya Xw (.num 196)))))) (YaB (Yc (Yd (Yb Xa (Ya Xfc Xw)) (Yb Xa (Ya Xw (.num 260))))) XdF)))) (YaK (YaG (YaE (Yc (Yd (Yb Xa (Ya Xs Xt)) (Yb Xa (Ya Xt Xa3)))) (YaF (Yc (Yd (Yb Xa (Ya Xl Xau)) (Yb Xa (Ya Xau XaB)))) (Yc (Yd (Yb Xa (Ya (.neg XaW) Xt)) (Yb Xa (Ya Xt XV)))))) (YaH (Yc (Yd (Yb Xa (Ya XcA Xp)) (Yb Xa (Ya Xp X3)))) (YaJ (Yc (Yd (Yb Xa (Ya (.num 62) Xp)) (Yb Xa (Ya Xp XaI)))) (Yc (Yd (Yb Xa (Ya (.num 94) Xp)) (Yb Xa (Ya Xp (.num 96)))))))) (YaO (YaL (Yc (Yd (Yb Xa (Ya (.num 126) Xp)) (Yb Xa (Ya Xp Xdl)))) (YaN (Yc (Yd (Yb Xa (Ya (.num 158) Xp)) (Yb Xa (Ya Xp (.num 160))))) (Yc (Yd (Yb Xa (Ya (.num 190) Xp)) (Yb Xa (Ya Xp XdZ)))))) (YaQ (YaM (Yc (Yd (Yb Xa (Ya (.num 222) Xp)) (Yb Xa (Ya Xp (.num 224))))) (Yc (Yd (Yb Xa (Ya (.num 254) Xp)) (Yb Xa (Ya Xp Xfc))))) (YaR (Yc (Yd (Yb Xa (Ya (.num 384) Xb)) (Yb Xa (Ya Xb (.num 400))))) (Yc (Yd (Yb Xa (Ya (.num 532) Xw)) (Yb Xa (Ya Xw (.num 536)))))))))))) (.branch 151 (.branch 126 (Ya3 (YaY (YaU (YaT (Yc (Yd (Yb Xa (Ya (.num 400) Xb)) (Yb Xa (Ya Xb (.num 416))))) (YaS (Yc (Yd (Yb Xa (Ya (.num 552) Xw)) (Yb Xa (Ya Xw (.num 556))))) (Yc (Yd (Yb Xa (Ya (.num 416) Xb)) (Yb Xa (Ya Xb (.num 432))))))) (YaW (Yc (Yd (Yb Xa (Ya (.num 286) Xp)) (Yb Xa (Ya Xp (.num 288))))) (YaV (Yc (Yd (Yb Xa (Ya (.num 432) Xb)) (Yb Xa (Ya Xb (.num 448))))) (Yc (Yd (Yb Xa (Ya (.num 596) Xw)) (Yb Xa (Ya Xw (.num 600)))))))) (Ya0 (YaX (Yc (Yd (Yb Xa (Ya (.num 448) Xb)) (Yb Xa (Ya Xb (.num 464))))) (YaZ (Yc (Yd (Yb Xa (Ya (.num 616) Xw)) (Yb Xa (Ya Xw (.num 620))))) (Yc (Yd (Yb Xa (Ya (.num 464) Xb)) (Yb Xa (Ya Xb (.num 480))))))) (Ya2 (Yc (Yd (Yb Xa (Ya (.num 318) Xp)) (Yb Xa (Ya Xp (.num 320))))) (Ya1 (Yc (Yd (Yb Xa (Ya (.num 480) Xb)) (Yb Xa (Ya Xb (.num 496))))) (Yc (Yd (Yb Xa (Ya (.num 660) Xw)) (Yb Xa (Ya Xw (.num 664))))))))) (Yba (Ya8 (Ya6 (Yc (Yd (Yb Xa (Ya (.num 496) Xb)) (Yb Xa (Ya Xb (.num 512))))) (Ya5 (Yc (Yd (Yb Xa (Ya (.num 680) Xw)) (Yb Xa (Ya Xw (.num 684))))) (Yc (Yd (Yb Xa (Ya (.num 512) Xb)) (Yb Xa (Ya Xb (.num 528))))))) (Ya7 (Yc (Yd (Yb Xa (Ya (.num 350) Xp)) (Yb Xa (Ya Xp (.num 352))))) (Ya9 (Yc (Yd (Yb Xa (Ya (.num 528) Xb)) (Yb Xa (Ya Xb (.num 544))))) (Yc (Yd (Yb Xa (Ya (.num 724) Xw)) (Yb Xa (Ya Xw (.num 728)))))))) (Ybb (Ya4 (Yc (Yd (Yb Xa (Ya (.num 544) Xb)) (Yb Xa (Ya Xb (.num 560))))) (Ybc (Yc (Yd (Yb Xa (Ya (.num 744) Xw)) (Yb Xa (Ya Xw (.num 748))))) (Yc (Yd (Yb Xa (Ya (.num 560) Xb)) (Yb Xa (Ya Xb (.num 576))))))) (Ybe (Ybd (Yc (Yd (Yb Xa (Ya (.num 382) Xp)) (Yb Xa (Ya Xp (.num 384))))) (Yc (Yd (Yb Xa (Ya (.num 576) Xb)) (Yb Xa (Ya Xb (.num 592)))))) (.branch 125 (Yc (Yd (Yb Xa (Ya (.num 788) Xw)) (Yb Xa (Ya Xw (.num 792))))) (Yc (Yd (Yb Xa (Ya (.num 592) Xb)) (Yb Xa (Ya Xb (.num 608)))))))))) (.branch 138 (.branch 132 (.branch 129 (.branch 127 (Yc (Yd (Yb Xa (Ya (.num 808) Xw)) (Yb Xa (Ya Xw (.num 812))))) (.branch 128 (Yc (Yd (Yb Xa (Ya (.num 608) Xb)) (Yb Xa (Ya Xb (.num 624))))) (Yc (Yd (Yb Xa (Ya (.num 414) Xp)) (Yb Xa (Ya Xp (.num 416))))))) (.branch 130 (Yc (Yd (Yb Xa (Ya (.num 624) Xb)) (Yb Xa (Ya Xb (.num 640))))) (.branch 131 (Yc (Yd (Yb Xa (Ya (.num 852) Xw)) (Yb Xa (Ya Xw (.num 856))))) (Yc (Yd (Yb Xa (Ya (.num 640) Xb)) (Yb Xa (Ya Xb (.num 656)))))))) (.branch 135 (.branch 133 (Yc (Yd (Yb Xa (Ya (.num 872) Xw)) (Yb Xa (Ya Xw (.num 876))))) (.branch 134 (Yc (Yd (Yb Xa (Ya (.num 656) Xb)) (Yb Xa (Ya Xb (.num 672))))) (Yc (Yd (Yb Xa (Ya (.num 446) Xp)) (Yb Xa (Ya Xp (.num 448))))))) (.branch 136 (Yc (Yd (Yb Xa (Ya (.num 672) Xb)) (Yb Xa (Ya Xb (.num 688))))) (.branch 137 (Yc (Yd (Yb Xa (Ya (.num 916) Xw)) (Yb Xa (Ya Xw (.num 920))))) (Yc (Yd (Yb Xa (Ya (.num 688) Xb)) (Yb Xa (Ya Xb (.num 704))))))))) (.branch 144 (.branch 141 (.branch 139 Xbb (.branch 140 Xdc (Yc (Yd (Yb Xa (Ya Xcy Xt)) (Yb Xa (Ya Xt (.neg XaW))))))) (.branch 142 (Yc (Yd (Yb Xa (Ya Xdn Xp)) (Yb Xa (Ya Xp Xd0)))) (.branch 143 (Yc (Yd (Yb Xa (Ya (.neg Xfd) Xt)) (Yb Xa (Ya Xt (.neg (.num 25)))))) (Yc (Yd (Yb Xa (Ya (.num 72) Xp)) (Yb Xa (Ya Xp (.num 74)))))))) (.branch 147 (.branch 145 (Yc (Yd (Yb Xa (Ya (.neg Xd0) Xt)) (Yb Xa (Ya Xt (.neg (.num 41)))))) (.branch 146 (Yc (Yd (Yb Xa (Ya (.num 104) Xp)) (Yb Xa (Ya Xp (.num 106))))) (Yc (Yd (Yb Xa (Ya (.neg (.num 58)) Xt)) (Yb Xa (Ya Xt (.neg (.num 57)))))))) (.branch 149 (.branch 148 (Yc (Yd (Yb Xa (Ya (.num 136) Xp)) (Yb Xa (Ya Xp (.num 138))))) (Yc (Yd (Yb Xa (Ya (.neg (.num 74)) Xt)) (Yb Xa (Ya Xt (.neg (.num 73))))))) (.branch 150 (Yc (Yd (Yb Xa (Ya (.num 168) Xp)) (Yb Xa (Ya Xp (.num 170))))) (Yc (Yd (Yb Xa (Ya (.neg (.num 90)) Xt)) (Yb Xa (Ya Xt (.neg (.num 89)))))))))))) (.branch 176 (.branch 163 (.branch 157 (.branch 154 (.branch 152 (Yc (Yd (Yb Xa (Ya (.num 200) Xp)) (Yb Xa (Ya Xp (.num 202))))) (.branch 153 (Yc (Yd (Yb Xa (Ya (.neg (.num 106)) Xt)) (Yb Xa (Ya Xt (.neg (.num 105)))))) (Yc (Yd (Yb Xa (Ya (.num 232) Xp)) (Yb Xa (Ya Xp (.num 234))))))) (.branch 155 (Yc (Yd (Yb Xa (Ya (.neg (.num 122)) Xt)) (Yb Xa (Ya Xt (.neg (.num 121)))))) (.branch 156 (Yc (Yd (Yb Xa (Ya (.num 264) Xp)) (Yb Xa (Ya Xp (.num 266))))) (Yc (Yd (Yb Xa (Ya (.neg (.num 138)) Xt)) (Yb Xa (Ya Xt (.neg (.num 137))))))))) (.branch 160 (.branch 158 (Yc (Yd (Yb Xa (Ya (.num 296) Xp)) (Yb Xa (Ya Xp (.num 298))))) (.branch 159 (Yc (Yd (Yb Xa (Ya (.neg (.num 154)) Xt)) (Yb Xa (Ya Xt (.neg (.num 153)))))) (Yc (Yd (Yb Xa (Ya (.num 328) Xp)) (Yb Xa (Ya Xp (.num 330))))))) (.branch 161 (Yc (Yd (Yb Xa (Ya (.neg (.num 170)) Xt)) (Yb Xa (Ya Xt (.neg (.num 169)))))) (.branch 162 (Yc (Yd (Yb Xa (Ya XdW Xt)) (Yb Xa (Ya Xt (.neg (.num 19)))))) (Yc (Yd (Yb Xa (Ya (.neg (.num 25)) Xt)) (Yb Xa (Ya Xt (.neg Xcb))))))))) (.branch 169 (.branch 166 (.branch 164 (Yc (Yd (Yb Xa (Ya (.neg (.num 36)) Xt)) (Yb Xa (Ya Xt (.neg (.num 35)))))) (.branch 165 (Yc (Yd (Yb Xa (Ya (.neg (.num 41)) Xt)) (Yb Xa (Ya Xt (.neg Xdn))))) (Yc (Yd (Yb Xa (Ya (.neg (.num 52)) Xt)) (Yb Xa (Ya Xt (.neg (.num 51)))))))) (.branch 167 (Yc (Yd (Yb Xa (Ya (.neg (.num 57)) Xt)) (Yb Xa (Ya Xt (.neg (.num 56)))))) (.branch 168 (Yc (Yd (Yb Xa (Ya (.neg (.num 68)) Xt)) (Yb Xa (Ya Xt (.neg (.num 67)))))) (Yc (Yd (Yb Xa (Ya (.neg (.num 73)) Xt)) (Yb Xa (Ya Xt (.neg (.num 72))))))))) (.branch 172 (.branch 170 (Yc (Yd (Yb Xa (Ya (.neg (.num 84)) Xt)) (Yb Xa (Ya Xt (.neg (.num 83)))))) (.branch 171 (Yc (Yd (Yb Xa (Ya (.neg (.num 89)) Xt)) (Yb Xa (Ya Xt (.neg (.num 88)))))) (Yc (Yd (Yb Xa (Ya (.neg (.num 100)) Xt)) (Yb Xa (Ya Xt (.neg (.num 99)))))))) (.branch 174 (.branch 173 (Yc (Yd (Yb Xa (Ya (.neg (.num 105)) Xt)) (Yb Xa (Ya Xt (.neg (.num 104)))))) (Yc (Yd (Yb Xa (Ya Xa3 XaX)) (Yb Xa (Ya XaX Xu))))) (.branch 175 (Yc (Yd (Yb Xa (Ya XL Xau)) (Yb Xa (Ya Xau Xat)))) (Yc (Yd (Yb Xa (Ya (.neg (.num 19)) Xt)) (Yb Xa (Ya Xt (.neg Xcz)))))))))) (.branch 189 (.branch 182 (.branch 179 (.branch 177 (Yc (Yd (Yb Xa (Ya (.neg Xcb) Xt)) (Yb Xa (Ya Xt (.neg (.num 23)))))) (.branch 178 (Yc (Yd (Yb Xa (Ya (.neg (.num 35)) Xt)) (Yb Xa (Ya Xt (.neg (.num 34)))))) (Yc (Yd (Yb Xa (Ya (.neg Xdn) Xt)) (Yb Xa (Ya Xt (.neg (.num 39)))))))) (.branch 180 (Yc (Yd (Yb Xa (Ya (.neg (.num 51)) Xt)) (Yb Xa (Ya Xt (.neg (.num 50)))))) (.branch 181 (Yc (Yd (Yb Xa (Ya (.neg (.num 56)) Xt)) (Yb Xa (Ya Xt (.neg (.num 55)))))) (Yc (Yd (Yb Xa (Ya Xs XaX)) (Yb Xa (Ya XaX Xa3))))))) (.branch 185 (.branch 183 (Yc (Yd (Yb Xa (Ya XV Xt)) (Yb Xa (Ya Xt (.neg Xat))))) (.branch 184 (Yc (Yd (Yb Xa (Ya Xa3 Xt)) (Yb Xa (Ya Xt Xu)))) (Yc (Yd (Yb Xa (Ya XU Xau)) (Yb Xa (Ya Xau Xl)))))) (.branch 187 (.branch 186 (Yc (Yd (Yb Xa (Ya Xbl Xp)) (Yb Xa (Ya Xp Xdm)))) (Yc (Yd (Yb Xa (Ya (.num 52) Xp)) (Yb Xa (Ya Xp (.num 54)))))) (.branch 188 (Yc (Yd (Yb Xa (Ya (.num 84) Xp)) (Yb Xa (Ya Xp (.num 86))))) Xaq)))) (.branch 195 (.branch 192 (.branch 190 (Yc (Yd (Yb Xa (Ya (.neg (.num 15)) Xt)) (Yb Xa (Ya Xt (.neg XaV))))) (.branch 191 (Yc (Yd (Yb Xa (Ya (.neg (.num 31)) Xt)) (Yb Xa (Ya Xt (.neg XcA))))) (Yc (Yd (Yb Xa (Ya (.neg (.num 47)) Xt)) (Yb Xa (Ya Xt (.neg (.num 46)))))))) (.branch 193 (Yc (Yd (Yb Xa (Ya (.neg (.num 63)) Xt)) (Yb Xa (Ya Xt (.neg (.num 62)))))) (.branch 194 Xc9 XeN))) (.branch 198 (.branch 196 (Yc (Yd (Yb Xa (Ya Xfb XG)) (Yb Xa (Ya XG XaV)))) (.branch 197 (Yc (Yd (Yb Xa (Ya Xcz XG)) (Yb Xa (Ya XG (.num 19))))) (Yc (Yd (Yb Xa (Ya (.num 29) XG)) (Yb Xa (Ya XG XcA)))))) (.branch 200 (.branch 199 (Yc (Yd (Yb Xa (Ya (.num 34) XG)) (Yb Xa (Ya XG (.num 35))))) (Yc (Yd (Yb Xa (Ya (.num 45) XG)) (Yb Xa (Ya XG (.num 46)))))) (.branch 201 (Yc (Yd (Yb Xa (Ya (.num 50) XG)) (Yb Xa (Ya XG (.num 51))))) XeB)))))))))
+  (.d 26 (.d 27 (.d 28 0x214710005c95038d0310419f4b0599f4a0e110150a9510e0d8011708800070c85c95010d0310a54441018e0c (.d 30 (.d 31 0x7029c15708141060fa42250a683420f0709 (.d 32 (.d 33 0x4108c2a901884020f0705 (.d 34 0x6fec07949c84143b152152b427062a23906cad09c16dba0c2252721078851c8580002c32465b021527200f8e8c (.d 35 0x70820447056834611883c50414297028709 (.d 36 0x6fec07949c8414465b0212b4270615a1382db741848a4e40231d8a90a8851c8580002c32a88e41b52721078e8c (.d 37 (.d 38 0x1c188121410613084a7055429a0d0708 (.d 39 0x2f4480817a240e2c5c2162556702a485c8290192838c2bdc27490b813144040940000c32d42702008a6f058e8c (.d 40 0x702a04e7055c20614283450414292128709 (.d 41 0x6fec09549c8414465b0212b42705b6e830a4ad09c18a4e402810a390b00005864762a42aa4e420f544720d8e8c (.d 42 0x6151c2050420522129c0a50a5c15a0d0709 (.d 43 0x8a6f0611da906c17a240e921720f05e890130af70ac58b842c921720a288081280001865242e054114de0b6a138100e8d (.d 44 0x1c18a0d20567055858504084a50a4708 (.d 45 0x2f44808a20204a921702c4064a0e30af70b458b842c114de0b05e8903800018649559c0a921720a6a138100e8c (.d 46 0x6171c20504205aa0d084a7055c0a50a4709 (.d 47 0x6fec09549c841ea4e420a10a390b1196c084ad09c163b152156dd0617aa23906c0002c32a4e402e2b427060e8c (.d 48 0x7029c157081410618283481794292128709 (.d 49 0x6fec09549c841e21472162b42705aa23906db74186200016191d8a90a9196c084ad09c18a4e403052721050e8c (.d 50 0x1c18705484a619283450a54108188708 (.d 51 0x2f44809242e064921720a000030c8453782d0192838c2bdc336a138101440409458b842c4aace0505e89038e8c (.d 52 0x7082834212986850a54107029c158198709 (.d 53 0x6fec0940002c322147216544720d95a1382db74186a5684e0c1d8a90aa939083d49c8414a4e4034232d8108e8c (.d 54 0x61b1429212a83481a9c2070554107028709 (.d 55 0x6fec094ad09c18a4e420f10a390b00005864ad09c16dba0c37232d810a9390829511c8363b15215527201b0e8c (.d 56 0x1c18705542961c084a81b9410a0d0708 (.d 57 0x8a6e4166da32034427c1c08af5080382d42c0001219218c40e2213e8296b2207234b9c25255670a8e8b (.d 58 0x702a83450a5c2061d14102129c1581c8709 (.d 59 0x6fec09549c841400016192b427060851c858ad09c16dba0c3b1d8a90aaa23906d49c841ea4e403a232d8108e8c (.d 60 0x61e1c2050a484a705683450420767028709 (.d 61 0x6fec09549c84145684e0c10a390b15a1382d49c841edba0c3d544720d80005864762a42a465b021527201e0e8c (.d 62 0x1c1881e987c212a83450a5c155040708 (.d 63 0x8a6e4166da32030e0b50b000048648631038b59103f4427d0508af5081109f07c4aace151a5ce128e8b (.d 64 0x7029c2081f98802129429a0d1c155040709 (.d 65 0x6fec09549c8414a4e420f232d8108851c858ad09c16a88e41b6dd062095a138300002c32a4e40401d8a90a8e8c (.d 66 0x7081410621283421294298209c0a7054709 (.d 67 0x6fec095511c8363b1521510a390b15a1382c0002c32dba0c43527210795a138308cb6042a4e420a52720210e8c (.d 68 0x1c18a0d084a622142970560865040708 (.d 69 0x2f44809242e41400006194064a0e3509c081857b88a921704408a6f058b170858a20204a0bd120725567028e8c (.d 70 0x708188c50a6834212a08a5041c157028709 (.d 71 0x6fec09549c841421472162b4270595a13831b74188e0001619544720d9196c08549c841e3b1521552720230e8c (.d 72 0x702884a708189050a68345041c158238709 (.d 73 0x6fec09549c841ea4e420a10a390b15a1382db7418925684e0c0000b0c8ec54855511c836465b02152720240e8c (.d 74 0x1c182129c1550418948249429a0d0708 (.d 75 0x2f44809242e414921704a2880812b509c0810192838c2bdc4b162e10b00001864229bc160bd120725567028e8c (.d 76 0x626283450414292129c2070560967028709 (.d 77 0x6fec0940002c323b152152b4270615a1382db74189aa4e420f10a390b2a23906d49c8414465b02152720260e8c (.d 78 0x702884a50a5c206271c15a0d14108268709 (.d 79 0x6fec09549c841e5684e0c527210515a1382db74189ea88e41b10a390b00005864762a42a465b02152720270e8c 0x13777c18c1e810180004c3200342278cc0f42a21470128fcca83632a2d0109c2442927091040ca8b40e4dddf058f0c)))))))))))))))))))))))))))))))))))))))))) (.d 19 0xcfa583000458481a0620816ca812a1d20804880a042874820219f4b05a373004c340c4292a21c1b000070c8e8c 0x20da098602)))))) 0xf5ca0d0011705229b9059e6930a9b1c9019c27e0d914dd0a629b9060011707bbc6e10000090c914dd04001160f8e0d)) (.d 19 (.d 33 (.d 80 (.d 31 0x7029c15708141060fa4222281429a108709 (.d 32 (.d 34 0x8a6f06259890510de82805e890a88a6f05b21ae11259880fa598907800030ca32d8100a5d10b17e420d8e0c (.d 35 0x70820445041c1522818467029429a108709 (.d 36 (.d 82 0x8290d05090a0d078c0d862810120b0a8c118a102901880b 0x13777c180068422000130c915bc085f1aa4006a2141b312b029028888593777c166a59215312b10a4e8b) (.d 83 0x702a048708284250408a070554296298709 (.d 39 0x8a6f062485c829a84e040114de0b162e10b02f44809857b84e921705323b520d8000186417a240e5101050490b9078e8d (.d 40 0x708142961408a08139c0aa109c155040709 (.d 41 0x8a6f062598905000030ca59881405e890a8a5d10b08a6f05b21ae14a32d81010de82817e420da5989078e0c (.d 42 0x7081c0a70548a050a585450428428148709 (.d 43 (.d 82 0x8290c0d8d050c152901901586280a100b0a8d07890a080b 0x13777c18456f021352c90aa6eef82cd44283662560527c6a90018958852144442c000261900342148e8b) (.d 84 0x22828427081c0a504142962a1c158158709 (.d 45 0x8a6f063509c08017a240e921720a288082802f44809857b85a2c5c216000030ca485c83d242e0a8114de0b23b520d8e8d (.d 46 0x7081429705605a50408a0702a8426170709 (.d 47 0x8a6f06000030ca59890797e420d8a5d10b08a6f05b21ae1790de82805e890aa5988172598905232d8100e0c (.d 48 0x7029c1570828426181410228205e50a4709 (.d 49 0x114de0c1a0641e58b8854681905114de0b2dd440045370c54ba1019b0e41b1a060600a9814000030c8d8c (.d 85 0x7029c15708206250a58aaa1094102280709 (.d 51 0x8a6f0602f4481d242e41e114de0b000030c82f44809857b86651010506a138102485c8288ed48369217055162e10b0e8d (.d 52 0x7029c158199c2022818685041429a108709 (.d 53 0x8a6f062598905259881a05e890a8a5d10b08a6f05b21ae1a97e420d800030ca32d810259890790de8280e0c (.d 54 0x7029c2081a986c705684222814295040709 (.d 55 0x16ea200361c8360a98140b1710a8d0320a229bc18453782c8a6e1b8d0320f1a0606c00018654ba1018d8c (.d 86 0x70288a050a541062b1c2081b9c15a108709 (.d 57 0x8a6f062485c1588ed4836921720a08a6f0582f44809857b872d427020162e10b02f4481ca2020a0921720f000030c8e8d (.d 58 0x61d08a07081c0aa10941050a60727054709 (.d 59 0x8a6f0605e890a8a5d10b259881d2598905259890788a6f05b21ae1d800030c97e420d90de828232d8100e0c 0x19f4b060d03104017081091b990a800070c851100f19f4b059510e0db1ea9000d0310a401161d8e0b))))))))))))))))))))))))) 0x739c040022d05114dc416229b9040b5d6c2a01ce70388a6e42945371060008b03e0022d07a05fd040000110c8363903c384fc0d8f0e)) (.d 87 (.d 88 (.d 34 0x3bb58442d1821513499040453782c229bc1859b3058428e10189a4c852c2d40ae00006190705a0d8e8b (.d 89 (.d 90 (.d 32 (.d 36 0x8483040c2a210240630a58ae62d0708 0x19f4b0619f4b058d031042cd990096ca90a8011612000070c94441018d0310a4b9282bacd99011510e0d8e0c) 0xeed610229bc1645c3041e7ac2a8a6f060000c326d89019170c293ece2b80458b4705a0d8d0b) 0x7548362b42706293900b40000b0c8ad09c163713a110762a42a10a390b181be0b22f4482b8f0a) 0x19f4b0619f4b058d0310405c942cb2a2d00801161102e1009b2a2d010d0310a5510e0d800070c910150a8e0c)) 0x13590b0d4b242a1de190413777c183cc7a0d82f1ac22000130c93777c161de190a63ed040022b782c0f0b) 0x67d2c1887482000d031042373004c880a0ae0022e11000070c8cfa582c340c4292a21c1b16ca8280e8b)) 0x67d2c1887482000d031042373004c880a0420022e11000070c8cfa582c340c4292a21c1b16ca80f0e8b) 0x20da098602))) (.d 37 (.d 31 0x7081c15504183e908983650a68342128709 (.d 32 (.d 34 0x8a6f062485c82817a240e2c5c21623b530302f44809857b844114de0b490b90780001865a84e0405101025490b80f8e8d (.d 35 0x70820447056834611884a50a541060d8709 (.d 36 0x8a6f062485c82858b842c00006196a1381002f44809242e41e476a60608a6f0582f4481d857b8485101025490b8118e8d (.d 91 0x2840609030b1e062c29582122d8787 (.d 39 0xad09c181d8a90a8ad09c166dd0613b50a2034606f8128428e42c0000b0ca93900b6a30ee0d8f0a (.d 40 0x70814297055850813a834212941060d8709 (.d 41 0x8a6f062485c829857b8520bd120708a6f058b17085817a2404d42702023b53032485c83ca20204a0000619490b8140e8d (.d 42 0x708142921298547056052a0d141060d8709 (.d 43 0x8a6f062485c829857b8560bd120723b53032485c83c17a24042c5c2166a138100453782ca20204a0000619490b8150e8d (.d 92 0x2840585230b182b3c0c582122e0787 (.d 45 0xad09c180000b0c8428e42cd42880d0ad09c166dd06168762a42a606f812a93900b8a30ee0d8f0a (.d 46 0x7082834816985c50a5c15212941060d8709 (.d 47 0x8a6f062485c82858b842cd42702005e8901144040940000c32c2bdc2f490b81711da981817a240e114de0b490b9078e8d (.d 48 0x708183681798605041c1550a484aa0d0709 (.d 49 0x8a6f062485c829242e41ed42702005e89011440409458b842cc2bdc31490b81802f4481c0000c32114de0b23b53030e8d (.d 93 0x284060c4b0406162c299174f030787 (.d 51 0xad09c181d8a90aa93900ba6dd0619a8c3b83610a390b181be04a0000b0c8ad09c16d42880d0f0a (.d 52 0x708206650a586850418362129c15a0d0709 (.d 53 0x8a6f062485c829a84e0405101025615ee1a82f4480817a240e921720f000030ca485c0d0229bc162c5c21623b53030e8d (.d 54 0x708206a504142961b1c152129836a0d0709 (.d 55 0x8a6f062485c829a84e0405101025615ee1b82f448080000c32476a606162e10b2485c0d8229bc16921720f05e89038e8d (.d 94 0x284060dcb0416148c2c9178f030787 (.d 57 0xad09c18a4e402f00002c322b427059b741872d42880d28c3b836606f8128428e42c1d8a90a8f0a (.d 58 0x70814295041874705683460d884a81c8709 (.d 59 0x8a6f062485c829857b8760bd1207000030c82f44809242e074921720f23b53030453782c58b842cd42702028808128e8d (.d 60 0x70814297055878212a83460da0765040709 (.d 61 0x8a6f062485c829857b87a0000619162e10b02f44809242e078510102523b53030453782d242e41ed42702005e89038e8d (.d 95 0x2840585230b245f2c107818c1e8787 (.d 63 0xad09c1810a390b28c3b8362b42705981be04a6dd061fa93900bed42880d0762a42a0000b0c8f0a (.d 64 0x7081c1560d98802129410a0d207e50a4709 (.d 65 0x8a6f062485c8280000c322c5c216490b90782f44809242e080476a60605e890394404095a84e040c2bdc4108a6f058e8d (.d 66 0x7081c1560d9884212a834504208250a4709 (.d 67 0x8a6f062485c82858b842c921720f23b530302f44809242e0845101025000030c82f4481da84e040c2bdc4308a6f058e8d (.d 96 0xad09c1821472167e3fb0309a4c068ad09c16f8d50601d8a90ab037c8200002c32a61d443606f90a4e8b (.d 69 0xad09c18a30ee0d8428e42cd42880d0ad09c16606f8129b74188a1d8a90aa93900c00000b0c8f0a (.d 70 0x7081836a0d188c2129410705608a50a4709 (.d 71 0x8a6f062485c829242e41e2c5c21605e890111da9818a20204a0bd1207490b8233509c081857b88e000061908a6f058e8d (.d 72 0x70818366242834504084a82394297054709 (.d 73 0x8a6f062485c8280000c32921720f05e890382f448088ed4c0c114de0b490b8243509c081857b8922c5c21628808128e8d (.d 97 0xad09c18fc7f6060000b0c95a1382c762a42a269301a7c6a830a987512581be4292147216606f9040e8b (.d 75 0xad09c1810a390b0ad09c161d8a90a9b741896d42880d181be04a0000b0ca8c3b836a4e40308f0a (.d 76 0x7081c158259898a0d084a50a58365040709 (.d 77 0x8a6f062485c829242e0982c5c2166a1381002f44808a20204a114de0b23b530330af71340000c32921720f05e89038e8d (.d 78 0x708084a60da09a6271410a0d14297054709 (.d 79 0x8a6f062485c829242e09c921720f6a1381002f44808a20204a114de0b05e8903b0af713c58b842c476a606000030c8e8d (.d 98 0xad09c18f8d50627e3fb032987513cad09c16c0df2081d8a90a8000586581be4292147216134980d0e8b (.d 99 0xad09c18606f8128428e42c2b42705a93900c46dd06318762a42a0000b0ca8c3b836d42880d0f0a (.d 100 0x708084a50a58c850420c660da8347054709 (.d 101 0x8a6f062485c8288ed4c0c2c5c216615ee3282f44808a20204a114de0b6a1381000001865242e41e0bd1207490b8320e8d (.d 102 0x708283460d942963314108329c152128709 (.d 103 0x8a6f062485c829242e41ec2bdc6705e890102f4481ca20204a114de0b6a138100b1708588ed4c0c0000619490b8330e8d (.d 104 0xad09c183b152157e3fb033037c852ad09c160001619606f9042987519c428e42c269301a7c6a8340e8b (.d 105 0xad09c181d8a90a8428e42c0000b0c8ad09c166dd0634a93900d0a30ee0db50a2034606f8128f0a (.d 106 0x70818d4834941050a5836a0d1c152128709 (.d 107 0x8a6f062485c828a20204a2c5c216000030c82f44809a84e0400bd120708a6f05b0af71ad242e41e921706a23b53030e8d (.d 108 0x708141060d9c1563620d650a484aa0d0709 (.d 109 0x8a6f062485c828a20204a921720f162e10b02f44809a84e040000061908a6f05b0af71b48ed4c0c921706c05e89038e8d (.d 110 0xad09c18c0df2080000b0c8851c858ad09c16a61d46d7e3fb033037c8524d260343b152157c6a8370e8b (.d 111 0xad09c18a4e403728c3b8361d8a90a9b7418de2b427058428e42cd42880d181be04a0000b0c8f0a (.d 112 0x70814108379836638142970568342128709 (.d 113 0x8a6f062485c82817a240ed427020490b90782f44809857b8e22c5c21623b530300001864a20204a921707008a6f058e8d (.d 114 0x70820e2639142960da83470554102128709 (.d 115 0x8a6f062485c8280000c32d42702023b530302f44809857b8e6921720f162e10b1440409417a240e921707208a6f058e8d (.d 116 0xad09c18a61d473134980d15a1382d81be429fc7f6061d8a90a8851c85981be41000016197c6a83a0e8b (.d 117 0xad09c18d42880d0ad09c160000b0c9b7418ea10a390b0762a42aa30ee0da93900e8606f8128f0a (.d 118 0x7081c1550a683463b183650420ea2128709 (.d 119 0x8a6f062485c829242e0ecc2bdc7705e89010000186458b842c5101025490b90782f4481da84e040476a60608a6f058e8d (.d 120 0x708084a50a58f0705583650420eea0d0709 (.d 121 0x8a6f062485c829242e0f0c2bdc7905e89010b170859242e41e510102523b530300001865a84e0400bd120708a6f058e8d (.d 122 0xad09c18f8d507a606f90a4ec54854ad09c1621472160000b0cb037c8204d26034a61d4797e3fb030e8b (.d 123 0xad09c18606f8128428e42c1d8a90aa8c3b8366dd063da93900f4d42880d00002c322b427058f0a (.d 124 0x708084a63e183683d9410a0d1c1550a4709 (.d 125 0x8a6f062485c829242e0f80000619288081282f44809242e41ed42702005e89038b170859857b8fa114de0b23b53030e8d (.d 126 0x708084a705541063f20fa60d9429a0d0709 (.d 127 0x8a6f062485c829242e0fc2c5c216288081282f448088ed4c0cd427020000030ca485c83d857b8fe114de0b05e89038e8d (.d 128 0xad09c18f8d508010a390b3037c820ad09c16269301a530ea3f8ec54855f8fec0cc0df2148000b0c8e8b (.d 129 0xad09c18606f812a8c3b836a4e40400ad09c16d42880d1b7419021d8a90a8428e42c0000b0c8f0a (.d 130 0x708084a60d9410641283450a5c158408709 (.d 131 0x8a6f062485c8288ed4c0c921720f05e890382f44809857b906921708228808128b1708580000c32114de0b6a138100e8d (.d 132 0x70828346421429212941060d9c158418709 (.d 133 0x8a6f062485c8288ed4c0c000061905e890114404095857b90a921708405e8903a485c83c58b842c114de0b6a138100e8d (.d 134 0xad09c183b15215134980d15a1382d81be410c0df214fc6a84300005864428e42cfc7f606530ea428e8b (.d 135 0xad09c18d42880d0762a42aa4e40431b74190e10a390b181be04a0000b0ca8c3b8362b427058f0a (.d 136 0x70828347055910504084a843983650a4709 (.d 137 0x8a6f062485c828a20204a2c5c21605e890102f4481c0000c32921708808a6f05b509c081242e41e476a606615ee448e8d 0x15fdc0c52720820589f90a863d521600007c323e35409481c7305800adc892071cc189958c068a4e410a4f8b))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))))) (.d 138 (.d 34 0x13777c187f4b90513777c16585a10aa32d840690aa3032a6178447f4b90785ba842c000130c8b9281147f4b80f8f0c 0x19f4b0619f4b0596ca90a94441019510f030d0310a40116112cd9810000070c8d031040b9280d0e0b) 0x739c040022d05114dc4162d75b0a83639114384fd0308a6e429453710600739c0e0022d07a05fd040000110c88a6e4100022c0f8f0e))) (.d 23 (.d 33 (.d 80 (.d 139 0x2b4270600002c326a145040762a42a2b4270599960c229958c458428e42c6a1450a4269304a9b2df030f0b (.d 34 0xad09c18c8570459d8a802e2b42705a15c9844606f8283494b8360000b0cb50a2042168c10b0f0a (.d 140 (.d 32 (.d 36 0x8482100c1030a8c2964624066108708 (.d 91 0x2b42706199608486a1450400002c329958c2d8762a42a6a1450a66cb7c0c10a390b0269304a2b427058f0b (.d 39 0xad09c18a4e402d80002c32a30ee0d8762a42a6dd0613981be0a010a390b350a20422b427058f0a (.d 141 0x2b427061996084e6a1450400002c329958c468762a42a6a1450a66cb7c0c10a390b0269304a2b427058f0b (.d 41 0x2840623500d902928a018594108787 (.d 142 (.d 43 0xc2b2840582040d9614c91c18592108788 (.d 92 0x2b42706199608566a1450400002c329958c2e0762a42a6a1450a66cb7c0c10a390b0269304a2b427058f0b (.d 45 0xad09c18a4e402e00002c32a30ee0d8762a42a6dd0616981be0a010a390b350a20422b427058f0a (.d 143 0x2b427061996085a6a1450400002c329958c478762a42a6a1450a66cb7c0c10a390b0269304a2b427058f0b (.d 47 0x2840623d00d902f28a018594108787 (.d 144 (.d 49 0xc312840582040d9614c92018592108788 (.d 93 0x2b42706199608626a1450400002c329958c2e8762a42a6a1450a66cb7c0c10a390b0269304a2b427058f0b (.d 51 0xad09c18a4e402e80002c32a30ee0d8762a42a6dd0619981be0a010a390b350a20422b427058f0a (.d 145 0x2b42706199608666a1450400002c329958c488762a42a6a1450a66cb7c0c10a390b0269304a2b427058f0b (.d 53 0x2840624500d903528a018594108787 (.d 146 (.d 55 0xc372840582040d9614c92418592108788 (.d 94 0xad09c18a61d437606f90400005865f1aa0bc3b15215606f90a7f1fd818428e42c26930212b427058e8b (.d 57 0xad09c18a4e402f00002c32a30ee0d8762a42a6dd061c981be0a010a390b350a20422b427058f0a (.d 147 0x2b42706199608726a1450400002c329958c498762a42a6a1450a66cb7c0c10a390b0269304a2b427058f0b (.d 59 0xad09c18a4e404980002c32a30ee0d8762a42a6dd061d981be0a010a390b350a20422b427058f0a (.d 148 (.d 61 0xc3d2840582040d9614c92818592108788 (.d 95 0xad09c18a61d43d606f90400005865f1aa0be3b15215606f90a7f1fd818428e42c26930212b427058e8b (.d 63 0xad09c18a4e402f80002c32a30ee0d8762a42a6dd061f981be0a010a390b350a20422b427058f0a (.d 149 0xad09c18a61d43f606f90400005865f1aa12a3b15215606f90a7f1fd818428e42c26930212b427058e8b (.d 65 0xad09c18a4e404a80002c32a30ee0d8762a42a6dd0620981be0a010a390b350a20422b427058f0a (.d 150 (.d 67 0xc432840582040d9614c92c18592108788 (.d 96 0xad09c18a61d443606f90400005865f1aa0c03b15215606f90a7f1fd818428e42c26930212b427058e8b (.d 69 0xad09c18a4e403000002c32a30ee0d8762a42a6dd0622981be0a010a390b350a20422b427058f0a (.d 151 0xad09c18a61d445606f90400005865f1aa12e3b15215606f90a7f1fd818428e42c26930212b427058e8b (.d 71 0xad09c18a4e404b80002c32a30ee0d8762a42a6dd0623981be0a010a390b350a20422b427058f0a (.d 152 (.d 73 0xc492840582040d9614c93018592108788 (.d 97 0xad09c18a61d449606f90400005865f1aa0c23b15215606f90a7f1fd818428e42c26930212b427058e8b (.d 75 0xad09c18a4e403080002c32a30ee0d8762a42a6dd0625981be0a010a390b350a20422b427058f0a (.d 153 0xad09c18a61d44b606f90400005865f1aa1323b15215606f90a7f1fd818428e42c26930212b427058e8b (.d 77 0xad09c18a4e404c80002c32a30ee0d8762a42a6dd0626981be0a010a390b350a20422b427058f0a (.d 154 (.d 79 0xc4f2840582040d9614c93418592108788 (.d 98 0xad09c18a61d44f606f90400005865f1aa0c43b15215606f90a7f1fd818428e42c26930212b427058e8b (.d 99 0xad09c18a4e403100002c32a30ee0d8762a42a6dd0631981be0a010a390b350a20422b427058f0a (.d 155 0xad09c18a61d463606f90400005865f1aa1363b15215606f90a7f1fd818428e42c26930212b427058e8b (.d 101 0xad09c18a4e404d80002c32a30ee0d8762a42a6dd0632981be0a010a390b350a20422b427058f0a (.d 156 (.d 103 0xc672840582040d9614c93818592108788 (.d 104 0xad09c18a61d467606f90400005865f1aa0d03b15215606f90a7f1fd818428e42c26930212b427058e8b (.d 105 0xad09c18a4e403400002c32a30ee0d8762a42a6dd0634981be0a010a390b350a20422b427058f0a (.d 157 0xad09c18a61d469606f90400005865f1aa13a3b15215606f90a7f1fd818428e42c26930212b427058e8b (.d 107 0xad09c18a4e404e80002c32a30ee0d8762a42a6dd0635981be0a010a390b350a20422b427058f0a (.d 158 (.d 109 0xc6d2840582040d9614c93c18592108788 (.d 110 0xad09c18a61d46d606f90400005865f1aa0dc3b15215606f90a7f1fd818428e42c26930212b427058e8b (.d 111 0xad09c18a4e403700002c32a30ee0d8762a42a6dd0637981be0a010a390b350a20422b427058f0a (.d 159 0xad09c18a61d46f606f90400005865f1aa13e3b15215606f90a7f1fd818428e42c26930212b427058e8b (.d 113 0xad09c18a4e404f80002c32a30ee0d8762a42a6dd0638981be0a010a390b350a20422b427058f0a (.d 160 (.d 115 0xc732840582040d9614c94018592108788 0x15fdc0c002b71cca4e410400003e192071cc182c4fc854a4e410a4f8d50500c7aa42c9958c08481c73058f8b) 0x754c0c3713a38a93901400000b0c8ad09c181d8a90a981be0a010a390b0bd120422b427058f0a)))))) 0x754c0c3713a35a939013c0000b0c8ad09c181d8a90a981be0a010a390b0bd120422b427058f0a)))))) 0x754c0c3713a32a93901380000b0c8ad09c181d8a90a981be0a010a390b0bd120422b427058f0a)))))) 0x754c0c3713a26a93901340000b0c8ad09c181d8a90a981be0a010a390b0bd120422b427058f0a)))))) 0x754c0c3713a23a93901300000b0c8ad09c181d8a90a981be0a010a390b0bd120422b427058f0a)))))) 0x754c0c3713a20a939012c0000b0c8ad09c181d8a90a981be0a010a390b0bd120422b427058f0a)))))) 0x754c0c3713a1da93901280000b0c8ad09c181d8a90a981be0a010a390b0bd120422b427058f0a)))))) 0x754c0c3713a1aa93901240000b0c8ad09c181d8a90a981be0a010a390b0bd120422b427058f0a)))))) 0x754c0c3713a17a93901200000b0c8ad09c181d8a90a981be0a010a390b0bd120422b427058f0a)))))) 0x754c0c3713a14a939011c0000b0c8ad09c181d8a90a981be0a010a390b0bd120422b427058f0a)))))) 0xeed610229bc1845c3040000c328a6f059e7ac2a45c30a40459186d89018fb3842705b030d0b) 0x754c0c3713a11293901180000b0c8ad09c161d8a90a981be0a02b427060bd1204210a390b0f0a))) (.d 87 (.d 88 (.d 32 (.d 34 0x8449018c1030a884062c0c2962b8708 (.d 90 (.d 36 0xc242c10185840d942048b4585322b8788 (.d 91 0xad09c180001619606f9040851c859f1aa0b6a61d4247e3fb0315a1382d81be42926930571d8a90a8e8b (.d 39 0x6852160000b0c95a1383152780b6ec540173806e0d95a1382ce13184e2693057606f9000e8a (.d 89 (.d 161 (.d 41 0xc294942582040d94200c2c585322b8788 (.d 162 (.d 43 0xc2b4944582040d94200c2c585322b8788 (.d 92 0xad09c18fc7f606606f90400005865f1aa0b8a61d42b10a390b15a1382d81be42926930571d8a90a8e8b (.d 45 0xad09c18606f82ca93900b8a30ee0d9b74185a10a390b0ad09c160000b0cb50a20ae1d8a90a8f0a (.d 163 (.d 47 0xc2f49465820a10081b2c29185922b8788 (.d 164 (.d 49 0xc3149485820a10081b2c29185922b8788 (.d 93 0xad09c18fc7f606606f904298750c5f1aa0ba3b15215606f90a4851c858ad09c1626930570000b0c8e8b (.d 51 0xad09c18606f82ca93900baa30ee0d8762a42a6dd06198428e42c2b42705b50a20ae0000b0c8f0a (.d 165 (.d 53 0xc35494a5820a10081b2c29185922b8788 (.d 166 (.d 55 0xc37494c5820a10081b2c29185922b8788 (.d 94 0xad09c18fc7f606606f904298750ddf1aa0bc3b15215606f90a4851c858ad09c1626930570000b0c8e8b (.d 57 0xad09c18606f82ca93900bca30ee0d8762a42a6dd061c8428e42c2b42705b50a20ae0000b0c8f0a (.d 167 (.d 59 0xc3b494e5820a10081b2c29185922b8788 (.d 168 (.d 61 0xc3d49505820a10081b2c29185922b8788 (.d 95 0xad09c18fc7f606606f904298750f5f1aa0be3b15215606f90a4851c858ad09c1626930570000b0c8e8b (.d 63 0xad09c18606f82ca93900bea30ee0d8762a42a6dd061f8428e42c2b42705b50a20ae0000b0c8f0a (.d 169 (.d 65 0xc4149525820a10081b2c29185922b8788 (.d 170 (.d 67 0xc4349545820a10081b2c29185922b8788 (.d 96 0xad09c18fc7f606606f9042987510df1aa0c03b15215606f90a4851c858ad09c1626930570000b0c8e8b (.d 69 0xad09c18606f82ca93900c0a30ee0d8762a42a6dd06228428e42c2b42705b50a20ae0000b0c8f0a (.d 171 (.d 71 0xc4749565820a10081b2c29185922b8788 (.d 172 (.d 73 0xc4949585820a10081b2c29185922b8788 (.d 97 0xad09c18fc7f606606f90429875125f1aa0c23b15215606f90a4851c858ad09c1626930570000b0c8e8b (.d 75 0xad09c18606f82ca93900c2a30ee0d8762a42a6dd06258428e42c2b42705b50a20ae0000b0c8f0a 0x15fdc0c3e354164a4e4104000adc4b2071cc182c4fc854a4e410a463d52162071cc169958c15c0001f0c8f8b))) 0x754c0c606f82ca93901583713a238ad09c181d8a90a8428e42c2b427058bd120ae0000b0c8f0a)) 0x754c0c606f82ca93901563713a228ad09c181d8a90a8428e42c2b427058bd120ae0000b0c8f0a)))) 0x754c0c606f82ca93901543713a208ad09c181d8a90a8428e42c2b427058bd120ae0000b0c8f0a)) 0x754c0c606f82ca93901523713a1f8ad09c181d8a90a8428e42c2b427058bd120ae0000b0c8f0a)))) 0x754c0c606f82ca93901503713a1d8ad09c181d8a90a8428e42c2b427058bd120ae0000b0c8f0a)) 0x754c0c606f82ca939014e3713a1c8ad09c181d8a90a8428e42c2b427058bd120ae0000b0c8f0a)))) 0x754c0c606f82ca939014c3713a1a8ad09c181d8a90a8428e42c2b427058bd120ae0000b0c8f0a)) 0x754c0c606f82ca939014a3713a198ad09c181d8a90a8428e42c2b427058bd120ae0000b0c8f0a)))) 0x754c0c606f82ca93901483713a178ad09c181d8a90a8428e42c2b427058bd120ae0000b0c8f0a)) 0x754c0c606f82ca93901463713a168ad09c181d8a90a8428e42c2b427058bd120ae0000b0c8f0a)))) 0x754c0c606f82ca93901440000b0c8ad09c183713a148428e42c2b427058bd120ae1d8a90a8f0a)) 0x754c0c606f82ca93901420000b0c8ad09c181d8a90a8dc4e84e10a390b0ad09c162f4482b8f0a) (.d 173 (.d 174 (.d 175 (.d 41 0xc29495e582040d94200c2c58532568788 (.d 176 (.d 43 0xc2b4960582040d94200c2c58532568788 (.d 92 0xad09c18fc7f606606f90400005865f1aa0b8a61d42b10a390b15a1382d81be42926930ad1d8a90a8e8b (.d 45 0xad09c18606f857293900b8a30ee0d9b74185a10a390b0ad09c160000b0cb50a215a1d8a90a8f0a (.d 177 (.d 47 0xc2f49625820a10081b2c2918592568788 (.d 178 (.d 49 0xc3149645820a10081b2c2918592568788 (.d 93 0xad09c18fc7f606606f904298750c5f1aa0bac0df21490a390b15a1382c0002c3226930ad1d8a90a8e8b (.d 51 0xad09c18606f857293900baa30ee0d9b7418660000b0c8428e42c2b42705b50a215a1d8a90a8f0a (.d 179 (.d 53 0xc3549665820b0a481b0c2c50812568788 (.d 180 (.d 55 0xc3749685820b0a481b0c2c50812568788 0x15fdc0c3e3542b8a4e4104149c8214a071cc180000f86431ea90b1038e60b0015b86e9958c2b4589f90a8f8b) 0x754c0c606f857293901682b4270600002c3210a390b0ad09c163713a1a8bd1215a1d8a90a8f0a)) 0x754c0c606f857293901662b4270600002c3210a390b0ad09c163713a198bd1215a1d8a90a8f0a)))) 0x754c0c606f857293901643713a178ad09c1810a390b0ad09c160000b0c8bd1215a1d8a90a8f0a)) 0x754c0c606f857293901623713a168ad09c1810a390b0ad09c160000b0c8bd1215a1d8a90a8f0a)))) 0x754c0c606f857293901600000b0c8ad09c183713a148428e42c2b427058bd1215a1d8a90a8f0a)) 0x754c0c606f8572939015e0000b0c8ad09c183713a138428e42c2b427058bd1215a1d8a90a8f0a) (.d 181 0x119db0300004c32549e10413777c18d4b200b963de400003421393777c16549e10a48ade16a16ca90b0f0b 0x67d2c180000e190d031040b6542b91b9802e874820000116138cfa582c340c4292a21e06220285a8e8b)) 0x67d2c180000e190d031040b6541651b9802e874820000116138cfa582c340c4292a21e0622028568e8b))))) (.d 173 (.d 174 (.d 182 (.d 36 0xc24496c582040d86162c2992b4a100788 0x754c0c3713a12181be15c0000b0c8ad09c1810a390b0ad09c162f44856a93900b41d8a90a8f0a) 0x754c0c606f8572939016c10a390b0ad09c183713a110ad09c162f4485680002c321d8a90a8f0a) (.d 181 0x4676c0c000130c95278410d4b200b93777c180034211163de4024dddf059527842922b785a85b2a42c58f79010f0c 0xcfa58300001c321a0620846e600ba1d208080045844874820119f4b05868188525443c0c2d950ae220285a8e8c)) 0xd0a42c00016192b427063037c809055215a38a3422606f90095a1382dd8a802ea93c05a1c973030e8b))) 0xeed6101b6240645c3041e7ac2a00030ca29bc1801162c229bc1645c30a4fb38ae705b030d0b) (.d 173 (.d 183 (.d 32 (.d 34 0x8449018c1030a884065b8c296568708 0x4dddf061055241022b782c04bbc42c0bc6a11352c802e4dddf05905524296c4110000004c321954b030f0b) 0xeed6101b6240645c3041e7ac2a00030ca29bc1801165ba29bc1645c30a4fb395a705b030d0b) (.d 181 0x4676c0c4dddf061527841058f7901352c802e16ca90b000d0c22000130c93777c16549e10a48ade16a58f79008f0c 0x685216415485a95a13830725cc0cec54017549e05b8e28d8440002c325684e0b606f9000e8a)) (.d 82 0x6850524bbc15a4537830705b032f440175b2a0b01a1485079eb088000619229bc16b46080968c1008d8c 0x4676c0c16ca90b1527842922b782bb52c802e4dddf06152780a4003430880004c324dddf05963de40458f79008f0c))) (.d 184 (.d 31 0x7081c15504183660fa42225c1429a108709 (.d 34 0x114de0c1a064146c3981962e02b93880505e8802e453708868180f914de0b0000c32340c83d68c1000d8c (.d 140 (.d 36 0x4242109140c10614e460686 (.d 83 0x7082842629941025c142960d9c158120709 (.d 39 0x6fec2e1511cc0ca4e420f2b427060ec54855b74184e2147216527210515a1382d49c80a6465b0570000b0c8e8c (.d 40 0x7081c1550a5850a109836504204e25c0709 (.d 41 0xad09c185a2fb0305a3042c03bc0281d8a802e857261480002c32642b9078ad09c16642b905161680ae642b8140f0c (.d 142 (.d 43 0x42b228323884260830a4686 (.d 84 0x70818a825c20567056842504142960d8709 (.d 45 0x6fec2e149c841421472161d8a90ab6e830b4ad09c18a88e6062b42705a939083c8cb60ae0001619527202a0e8c (.d 46 0x6171c208169429a1089705041c1560d8709 (.d 47 0x114de0c1a06414b4608017a200b914dc2f0000c32340c83c8a6f058d0302e58b80ae6c398189c40280d8c (.d 144 (.d 49 0x43122818539206082108686 (.d 85 0x25c1c2062a9429705606260d9410a108709 (.d 51 0x6fec2e149c8414000161910a390b0ec54855b741866a88e6062b4270615a1382d49c80aa465b05752721078e8c (.d 52 0x61a1c208199c15a109836504097050a4709 (.d 53 0xad09c18642b905168bec0c762a00b85a3042c857261a990ae41e0000b0c8ad09c1603bc028161680ae642b81a0f0c (.d 146 (.d 55 0x437228108592460830a4686 0xcfa58305b2a0a02a21e0643a4100a373005c880a0ae0022c3719f4b0580003864340c41087482020d0310a4e8c) 0xd0a42c38a3435606f9008e4b981905520ae5684e0c2b42705800058655278124ec54017606f9010e8b)))))) 0xd0a42c38a342f606f900bb15005c725cc0c82a90572b4270615a1382d81be404a93c0900000b0c8e8b)))))) 0x6852161c51a14b037c8000002c32392e606415482b95a13830ad09c16a93c08e762a00b8e8a)))))) 0x6852161c51a112a4f02300002c32392e606415482bbb15005cad09c165684e0c606f9000e8a))) 0x67d2c182d950b80d0310421d208011b9802e440505700117088000386467d2c161a062149510f030e8b))) (.d 80 (.d 31 0x7081c1560d941060fa4222281429a0d0709 (.d 34 0x6fec14149c84142147216527210795a13830762a42adba0c22527200f95a1382c0002c32465b02154473030e8c (.d 30 (.d 35 0x708083c611942960d9c158111410a0d0709 (.d 36 (.d 81 (.d 185 0x117260a2119095c0cc213078687 0x307182884645141212e4c284213078689) 0x1038e60c3215c429642b88340001f0cac4fc0173215c0a2002b708881c73059d79701a10e9042c2c7bc0781df3a0d8f8c) (.d 91 0x2b4270626cb7c0c10a390b0762a42a6a1450a40002c322b427058269304a66582121a8514109958c2d8f0b (.d 39 0xad09c18168c10b3494b836762a00ba15c984e0000b0c8ad09c16d42880d3215c0b6606f80f0f0a (.d 40 0x7081836705585050a6834813941020f0709 (.d 41 0x6fec07949c8414a88e60652721078851c858762a42adba0c290000b0c9196c084ad09c165684e0c52720140e8c (.d 42 0x708283420f18547055410814942960d8709 (.d 43 (.d 81 (.d 186 0x117460a30790a9c0cc212128687 0x3071828c1e42a228a0ac97442130a0689) 0x1038e60c3215c4290ef9d06cc857106ac4fc0173215c0a275e5c06858f780f1038e60b10e9042c0000f8640056e148f8c) (.d 92 0x2b42706265630b810a390b00002c329b2df030762a42a09a4c129a8514102b42705999608566a1450a4f0b (.d 45 0xad09c18606f80f3494b836168c10b1d8a802e8572616b50a2034c85702e0ad09c160000b0c8f0a (.d 46 0x708083c60d985ca0d141081694297054709 (.d 47 0x6fec07949c8414a4e402e52721079196c085511cc0c3b152156dd061795a13830ad09c16000161910a390b0e8c (.d 48 0x708183620f1410a0d186081794297054709 (.d 49 (.d 81 (.d 187 0x117660a21290c184260f7030687 0x3071828860421307914506261425d8689) 0x1038e60c3215c429002b70bc58f780f03be741b589f802e642b814443a410b00003e192071cc1675e5c068c8571068f8c) (.d 93 0x2b427060428e42c6a14504265630ba1d8a90a999608622b427059a85142909a4c1280002c329b2df030f0b (.d 51 0xad09c180000b0cb494b836c85702e981be03c762a00ba15c98662b42705b50a2034168c10b0f0a (.d 52 0x7081836504083c61a20667055429a0d0709 (.d 53 0x6fec07949c8414a4e420f2b42706293900d0762a42adba0c3510a390b15a1382c0002c32465b02154473030e8c (.d 54 0x708083c60d986c50a5c1581a9410a0d0709 (.d 55 0x8a6f060d0320a5a30402340c0d800030c93880255e8802eb4608088a6e1b914de0b361cc0cb1700846819078d8d (.d 94 0x2b4270626cb7c0c10a390b0762a42a6a1450a40002c322b427058269304a665821b9a8514109958c2f0f0b (.d 57 0xad09c18d252e0d80002c32762a00ba15c9872168c10b0ad09c16d42880d3215c0bc606f80f0f0a (.d 58 0x7081836705587481ca83450a541020f0709 (.d 59 0x6fec07949c8414a88e60652721078851c858762a42adba0c3b232d81095a1382c0002c325684e0c527201d0e8c (.d 60 0x708283420f1878504142981d9c1560d8709 (.d 61 0x114de0c1a06414340c83c68181e2f440175a3040045370f562e010914de0b361cc0c00018649c40128d8c (.d 95 0x2b42706265630be10a390b00002c329b2df030762a42a6a145041a8514292b427059996087a09a4c128f0b (.d 63 0xad09c18606f80f28c3b8361d8a90a9b74187ea4e402f8428e42c2b42705b50a20340000b0c8f0a (.d 64 0x708083c60da07e620141050a68347054709 (.d 65 0x6fec07949c8414a4e40405272107aa239818762a42adba0c412b427061196c084ad09c16000161910a390b0e8c (.d 66 0x708183620f1429a0d18845041c158208709 (.d 67 0x114de0c1a064144e200946818210d0320f5e8802eb4608008a6e21800061958b8042453782cd873030d8c (.d 96 0x2b427060428e42c6a1450a665630c01d8a90a9a8514102b427058269304a665822180002c329b2df030f0b (.d 69 0xad09c180000b0ca8c3b83610a390b181be03c1d8a90a9b74188aa4e40300ad09c16d42880d0f0a (.d 70 0x708183620f188c7055410a0d14298228709 (.d 71 0x6fec07949c8414a4e420f232d810a9390118762a42adba0c4710a390b15a13830ad09c16000161954473030e8c (.d 72 0x708083c5041836624208e7055429a0d0709 (.d 73 0x114de0c1a06414340c12162e01093880255e8802eb4608008a6e248000619229bc166c398186819078d8c (.d 97 0x2b4270626cb7c0c10a390b1a8514101d8a90a80002c322b427059996089209a4c129a8514299958c308f0b (.d 75 0xad09c18a30ee0da93900c20000b0c8762a42a6dd06258ad09c16d42880d0428e42c606f80f0f0a (.d 76 0x708183650418988259c1550a683420f0709 (.d 77 0x6fec07949c8414a88e60652721079196c084762a42adba0c4d2b4270615a1382c428e42c000161952720260e8c 0xcfa58305443c0c0000e190d0310421d208051b9802e440502116ca8128008b13467d2c161a06214c3a41010e8c)))))))))))))))))))))))))))))))))))))))))) 0x67d2c188748200000070c8b654078880a0421a06214c6e600b8cfa582c00458441a062081510f030e8b))) 0x67d2c1887482000d031042373005c880a0420022e11000070c8cfa582c340c4292a21e0616ca8280e8b)) (.d 81 (.d 188 (.d 30 (.d 31 0x7081c1560d902e60fa42220f1429a0d0709 (.d 33 0x2798a0d800ade0a168c042c002b783d0ae4c0ba73a7c21762a0178002b707cad09905a15c9a148000a4323b413078ad099060f8d (.d 34 0x141c7051c1e81110a2212983e50a2842703070a (.d 185 0x2b4270626cb7c0c9958c5c9a85102e1d8a90a80002c3210a390b0ad09c1666582111a85142909a4c128f0b (.d 36 0x183883c824228b06cc28cb940d0688 (.d 83 0x708083c40b98a660d9c158121429a0d0709 (.d 39 0x141c7051c0c629a04e428a842707884a50a070a (.d 40 0x708283460d902e614142920f1c158138709 (.d 41 0x141c7051428707a05242898507032842212870a (.d 186 0x2b42706199608529958c5d1a85102e9b2df030762a42a10a390b0ad09c1609a4c129a8514290000b0c8f0b (.d 43 0x1838c2841e415914583681a65d0688 (.d 84 0x708205620f102e62a1c1560da83450a4709 (.d 45 0x141c705084a62a205a70310a27079428a10870a (.d 46 0x708183640ba834617083c8169c1550a4709 (.d 47 0x141c7052842707a05e50a10a2703185c212870a (.d 187 0x2b427061a8514299958c5d9a85102e66582178762a42a09a4c128428e42c2b4270580002c329b2df030f0b (.d 49 0x183997641e41898508a281a60d8688 (.d 85 0x708142920f102e81898aaa0d18367054709 (.d 51 0x141c70518aa819884a4289428707a842703070a (.d 52 0x7081c1560d902e61a206620f1429a0d0709 (.d 53 0x141c7051428707a06aa1090a22129868703070a 0x67d2c180022c3543a41000681805c340c4298dcc0bc22028108b65409467d2c162a21e06000070c8e8b))))))))))))))))))))) (.d 33 (.d 80 0x2071cc180ef9d06cc85700bac4fc0bc0015bc222c7bc14081c7305990ae214baf2e0420000f86443a410b0f8b (.d 87 0x119db03163de400549e00bb52c817816ca90b000d0c22000130c93777c16549e10a48ade0ae4dddf060f0b 0x67d2c1887482000d0300ba37302f0880a0ae0022e11000070c8cfa582c340c4292a21e0616ca8280e8b)) 0x67d2c1887482000d0300ba37302f0880a0420022e11000070c8cfa582c340c4292a21e0616ca80f0e8b)) (.d 88 (.d 34 0x84420b8c2a62c0c2960d0c08a5e0708 (.d 35 0x8a6f0616ca9054fc4e0d938800b97a210216ca9082e2e1001e6921108a6f05938810a5aa600d16ca811800030c8e0d (.d 33 0xf5ca1080117051c27f030011611914dc0bbbc6f001e6930aa29b906229b905914dd0a4011707800090c9b1c85e0e0d (.d 36 0x114de0c2cd990519ef9818b366046778dc2419900288cc808505a3042a51fc02108a6f058cc80838b36641e0000619428e05e0e8e (.d 89 (.d 189 (.d 39 0x84e60d082e30a8c0865e8c29a5e0708 (.d 40 0x708283460d902e614204e70548b250a4709 (.d 41 0x9070d030b0a8d051014862c8828890a0c140d078b02325e080c (.d 42 0x7082834705502e615205260d88b250a4709 (.d 43 0x9070b0a8d078d031015862c8828890a0c150d050b02325e080c (.d 190 (.d 45 0x85a60d082e30a8c0865f0c29a5e0708 (.d 46 0x6171c20705683440ba05a60d88b250a4709 (.d 47 0x9070d050d030b0a9017862c8828890a0c170d078b02325e080c (.d 48 0x7082834705502e618205e60d88b250a4709 (.d 49 0x9070d050b0a8d031018862c8828890a0c180d078b02325e080c (.d 191 (.d 51 0x86660d082e30a8c0865f8c29a5e0708 (.d 52 0x7081c15a0d102e61a206660d88b250a4709 (.d 53 0x9070d050d030b0a901a862c8828890a0c1a0d078b02325e080c (.d 54 0x7082834705502e61b206a60d88b250a4709 (.d 55 0x9070d050b0a8d03101b862c8828890a0c1b0d078b02325e080c (.d 192 (.d 57 0x87260d082e30a8c086600c29a5e0708 0x13777c183f32b0309c2402e32a2d03800d087232a2d0100004c324dddf058cc0f42a214702c89c24429c1e805e0f0c) 0x453783075ae4282d182151d6b9070eb5c144871e86e000061908a6f058382d818c2d40b2ca8b0c0428e05e0e8c)))))) 0x453783075ae4282d182151d6b9070eb5c144871e862000061908a6f058382d818c2d40b2ca8b0bf428e05e0e8c)))))) 0x453783075ae4282d182151d6b9070eb5c144871e856000061908a6f058382d818c2d40b2ca8b0be428e05e0e8c)))))) 0x453783075ae4280000619168c10a8eb5c83875ae0a2438f42408a6f058382d818c2d40b2ca8b0bd428e05e0e8c) 0x19f4b0605443c0c46e61020340c02e8a8a1000004584819f4b058880a042000070c8340c42916ca82c8f0b))))) (.d 33 (.d 183 (.d 34 0x84430a882e3020c29610a97865b8708 0x4d642c8fb41010778602e22b782c0f31ec0c0bc6a110d4b242a4dddf05877864294dddf0600004c328fb41008f0c) 0x13590b0d4b242a1de180b8f31ec0c0bc6b0880004c324dddf05877864294dddf0608ade16e8fb41000f0b) 0x34290712ef010834290a03428288705b03079eb08800030c88a6f0588a6f0617a210216ca82c2e2e1000e0c))) (.d 24 0x4676c0c549e02893777c18549e106963de400d4b200c000d0c22000130c93777c16549e10a48ade03416ca90b0f0c 0x20c228b068603))))) (.d 29 (.d 193 (.d 27 0x2ef0b163df038d60d0419f4b05a0e940d14b320d8011708800070c963df010d60d0a521190199f4b060e0c (.d 37 (.d 194 0x1c1870559845041c167048c2250a6982212870a (.d 32 (.d 82 (.d 34 0x8446102406a0d183a3038c0442914287091c14661070c (.d 35 0x7081c15212984650a60445041836a608709 (.d 36 0x10a47051c0c3011c1ea0d240661020486119428303870c (.d 195 0x1c18a60998650a5c16704884a7055410212070a (.d 39 0x84e6101c2450a183a70524066618c044292834303870c (.d 196 0x1c187055c166621410704a98250a484e212870a (.d 41 0x8526621428301183aa0d24066101c244291c14303870c (.d 42 0x70829825041429615084a70558368148709 (.d 43 0x10a47050c04815a834707a4067030c0e615184050a070c (.d 197 0x1c1850a54102129c16662a9827055c12215870a (.d 45 0x85a7090c04705183a50a24066100c0e662a834429070c (.d 198 0x1c1850a54107059c126631c15a60884a216870a (.d 47 0x85e50a1c24a0d183a30124066630c0e6101c14429070c (.d 48 0x7081410212986050a698260d9c158178709 (.d 49 0x10a4703206250a1c1e9018c04303a8347051860610070c (.d 199 0x1c18a6094102189c15705998e50a484a704870a (.d 51 0x8666100c04429198e60ea4067090c0e7051428a0d070c (.d 200 0x1c187055429219a98270599907095410212870a (.d 53 0x86a6641c24429184060ea40650a0c0ea0d0c04705070c (.d 54 0x61b298281a9c15504084a50a58367080709 (.d 55 0x10a43010c0e6101c0c901a06e50a1c14a0d1c1e61b070c 0xbb8100d0310a56ca9039510f0319f4b05a20280d14441018d03104001161b99f4b06000070c96ca9010e0c))))))))))))))))))))) 0x2ef0b121190199f4b0619f4b05a0e940d163df038d60d0a40117088d60c29163df01000070c94b33030e0c) (.d 31 0x8a6f0916ca9056e2e010138810417a21021f717081f7160f88a6e612710108986bc0d938810a5aa6060800030c8e0d (.d 34 0x6fec09549c8414a88e6061d8a90a95a1382c428e42cdba0c22232d80d2939083cad09c180001619527200f8e8c (.d 201 (.d 35 0x708204470558462649410a60942960d8709 (.d 36 0x6fec32549c84145684e0c0000b0c95a1382c428e42ca4e40236dd06121196c069511cc0c3b1521552721078e8c (.d 91 0x229bc18851c203134990a4ef61090229bc1600006192cd982d99ef98185a3042a07b70c113499040e8b (.d 39 0xad09c1810a390b00002c322b427058762a42aa30ee0d9b74184e606f864b50a2182a4e402d8f0a (.d 40 0x70814296141836264a04ea609c155040709 (.d 41 0x6fec32549c8414a88e6062b4270615a1382c428e42ca4e420f6dd0614a93900a08cb603400016191d8a90a8e8c (.d 42 0x7082982264985460d941050a60527054709 (.d 43 0x13777c1890aa3031fd2e41e8cb610193777c1616ea10b2a6178567f4b9051616842a2e4a06480004c327f4b8150f0c (.d 92 0x229bc1807b70c1168c10aa147080c229bc16000061933df30309a4c8204d264293bd842b2cd982e0e8b (.d 45 0xad09c18d4288608428e42c2b427058762a42a606f8649b74185aa4e402e00002c32a30ee0d8f0a (.d 46 0x617298270549928169c20504142960d8709 (.d 47 0x6fec3240002c32a4e420f544730315a1382c428e42ca4e402e6dd06179196c068762a42a5684e0c52721050e8c (.d 48 0x6181429705698260da05e70809925040709 (.d 49 0x13777c18000130ca42a8c0c4dddf0585ba842c7f4b907aa6178622e4a0649fd2e0607f4b905232d8406585a10a8f0c (.d 93 0x229bc182693214b3df30301edc3045a3042a114de0b000030c89a4c82077b086259b305d428e1018e8b (.d 51 0xad09c180000b0c981be192d4288608ad09c161d8a90a9b741866a4e402ea8c3b83610a390b0f0a (.d 52 0x7080992a609868705541050a58368198709 (.d 53 0x6fec32549c806800016192b427058851c85949c841edba0c351d8a90a95a1383149c8414465b01a54473030e8c (.d 54 0x708099260d942961b1c15504298281a8709 (.d 55 0x13777c1890aa3031fd2e41416ea10b00004c324dddf059fd2e41ea985e1b9fd2e06c8cb61018b928192585a10a8f0c (.d 94 0x229bc1807b70c1000030c89a4c852229bc162d182152cd982f2147080c4d264103bd843733df3030e8b (.d 57 0xad09c18d4288608762a42a0000b0c8ad09c166dd061ca8c3b83610a390b293900bc606f8648f0a 0x19f4b061444101910150a800070c99f4b0585c9503801161c85c950121470100d031040d0310a5510f030e0c)))))))))))))))))))))) 0x19f4b060004584446e6102067d2c16220280d00001c328a8a0100340c4101510f030340c42916ca8648f0b))))) (.d 23 0x67d2c181a0620819f4b05a373005c880a0340022e11000070ca1d20800340c4292a21e0616ca8128e8b 0x19f4b06220280d0d0300b99f4b0591b990391b99010011708800070c8e779000d0310a5510f0305110128e0c))) 0x2ef0b163df038d60d0419f4b05a0e946094b33030011708800070c963df010d60d0a521190199f4b060e0c) 0x2ef0b163df038d60d0420e940d14b33030011708800070c963df010d60d0a521190199f4a0e8e0b))
+  ⟨⟨⟨⟨⟨⟨⟨q0,⟨q1,q2⟩⟩,⟨q3,⟨q4,q5⟩⟩⟩,⟨⟨q6,⟨q9,q10⟩⟩,⟨q11,⟨q12,q13⟩⟩⟩⟩,⟨⟨⟨q15,⟨q19,q20⟩⟩,⟨q21,⟨q23,q24⟩⟩⟩,⟨⟨q25,⟨q26,q27⟩⟩,⟨⟨q28,q29⟩,⟨q30,q31⟩⟩⟩⟩⟩,⟨⟨⟨⟨q32,⟨extra33,extra34⟩⟩,⟨extra35,⟨extra36,extra37⟩⟩⟩,⟨⟨extra38,⟨extra39,extra40⟩⟩,⟨extra41,⟨extra42,extra43⟩⟩⟩⟩,⟨⟨⟨extra44,⟨extra45,extra46⟩⟩,⟨extra47,⟨extra48,extra49⟩⟩⟩,⟨⟨extra50,⟨extra51,extra52⟩⟩,⟨⟨extra53,extra54⟩,⟨extra55,extra56⟩⟩⟩⟩⟩⟩,⟨⟨⟨⟨⟨extra57,⟨extra58,extra59⟩⟩,⟨extra60,⟨extra61,extra62⟩⟩⟩,⟨⟨extra63,⟨extra64,extra65⟩⟩,⟨extra66,⟨extra67,extra68⟩⟩⟩⟩,⟨⟨⟨extra69,⟨extra70,extra71⟩⟩,⟨extra72,⟨extra73,extra74⟩⟩⟩,⟨⟨extra75,⟨extra76,extra77⟩⟩,⟨⟨extra78,extra79⟩,⟨extra80,extra81⟩⟩⟩⟩⟩,⟨⟨⟨⟨extra82,⟨extra83,extra84⟩⟩,⟨extra85,⟨extra86,extra87⟩⟩⟩,⟨⟨extra88,⟨extra89,extra90⟩⟩,⟨⟨extra91,extra92⟩,⟨extra93,extra94⟩⟩⟩⟩,⟨⟨⟨extra95,⟨extra96,extra97⟩⟩,⟨extra98,⟨extra99,extra100⟩⟩⟩,⟨⟨extra101,⟨extra102,extra103⟩⟩,⟨⟨extra104,extra105⟩,⟨extra106,extra107⟩⟩⟩⟩⟩⟩⟩,⟨⟨⟨⟨⟨⟨extra108,⟨extra109,extra110⟩⟩,⟨extra111,⟨extra112,extra113⟩⟩⟩,⟨⟨extra114,⟨extra115,extra116⟩⟩,⟨extra117,⟨extra118,extra119⟩⟩⟩⟩,⟨⟨⟨extra120,⟨extra121,extra122⟩⟩,⟨extra123,⟨extra124,extra125⟩⟩⟩,⟨⟨extra126,⟨extra127,extra128⟩⟩,⟨⟨extra129,extra130⟩,⟨extra131,extra132⟩⟩⟩⟩⟩,⟨⟨⟨⟨extra133,⟨extra134,extra135⟩⟩,⟨extra136,⟨extra137,extra138⟩⟩⟩,⟨⟨extra139,⟨extra140,extra141⟩⟩,⟨extra142,⟨extra143,extra144⟩⟩⟩⟩,⟨⟨⟨extra145,⟨extra146,extra147⟩⟩,⟨extra148,⟨extra149,extra150⟩⟩⟩,⟨⟨extra151,⟨extra152,extra153⟩⟩,⟨⟨extra154,extra155⟩,⟨extra156,extra157⟩⟩⟩⟩⟩⟩,⟨⟨⟨⟨⟨extra158,⟨extra159,extra160⟩⟩,⟨extra161,⟨extra162,extra163⟩⟩⟩,⟨⟨extra164,⟨extra165,extra166⟩⟩,⟨extra167,⟨extra168,extra169⟩⟩⟩⟩,⟨⟨⟨extra170,⟨extra171,extra172⟩⟩,⟨extra173,⟨extra174,extra175⟩⟩⟩,⟨⟨extra176,⟨extra177,extra178⟩⟩,⟨⟨extra179,extra180⟩,⟨extra181,extra182⟩⟩⟩⟩⟩,⟨⟨⟨⟨extra183,⟨extra184,extra185⟩⟩,⟨extra186,⟨extra187,extra188⟩⟩⟩,⟨⟨extra189,⟨extra190,extra191⟩⟩,⟨⟨extra192,extra193⟩,⟨extra194,extra195⟩⟩⟩⟩,⟨⟨⟨extra196,⟨extra197,extra198⟩⟩,⟨extra199,⟨extra200,extra201⟩⟩⟩,⟨⟨extra202,⟨extra203,extra204⟩⟩,⟨⟨extra205,extra206⟩,⟨extra207,extra208⟩⟩⟩⟩⟩⟩⟩⟩
+  (by decide +kernel)
+
+theorem ZhPayNil73 {j:ℕ} {i b v k r e w g a z u n D:ℤ}
+ (ft:Frame j 0 i b v k r e w g a z u n D)
+ (hj:4≤j) (mid:Middle69 i v k r e w g a)
+ (tw:(e+u)%4=0) :
+ 0≤46176*i-48400*v+7900*k+32100*r-14381*e-6676*w-17719*g+17719*D:=by
+ obtain ⟨⟨ii,bi,bn,vn,iv,en,eu,er,rn,ki,so⟩,an,zn,gd,zd,ord,lo,cs⟩:=ft
+ have gd:16∣g:=dvd_trans (show (2:ℤ)^4∣2^j from pow_dvd_pow _ hj) gd
+ have zd:16∣z:=dvd_trans (show (2:ℤ)^4∣2^j from pow_dvd_pow _ (by omega)) zd
+ obtain ⟨ms,mt,mz,ma⟩:=mid
+ norm_num at ord cs
+ by_contra! bd73
+ rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,far|near|high⟩
+ ·refine treeZhPayNil730 (i:=i) (b:=b) (v:=v) (k:=k) (r:=r) (e:=e) (w:=w) (g:=g) (a:=a) (z:=z) (u:=u) (n:=n) (D:=D) (remU:=(u%2)) (remA:=(a%2)) (remT:=((e+u)%4)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+  ·clear * - ii; omega
+  ·clear * - bi; omega
+  ·clear * - bn; omega
+  ·clear * - iv; omega
+  ·clear * - en; omega
+  ·clear * - eu; omega
+  ·clear * - rn; omega
+  ·clear * - ki; omega
+  ·clear * - so; omega
+  ·clear * - an; omega
+  ·clear * - ord; omega
+  ·clear * - lo; omega
+  ·clear * - ; omega
+  ·clear * - ms; omega
+  ·clear * - tw; omega
+  ·clear * - tw; omega
+  ·clear * - g0; omega
+  ·clear * - wi; omega
+  ·clear * - z3 vn iv ii; omega
+  ·clear * - z3 vn iv ii; omega
+  ·clear * - zl; omega
+  ·clear * - bd73; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+ ·refine treeZhPayNil731 (i:=i) (b:=b) (v:=v) (k:=k) (r:=r) (e:=e) (w:=w) (g:=g) (a:=a) (z:=z) (u:=u) (n:=n) (D:=D) (remU:=(u%2)) (remA:=(a%2)) (remT:=((e+u)%4)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+  ·clear * - ii; omega
+  ·clear * - bn; omega
+  ·clear * - iv; omega
+  ·clear * - eu; omega
+  ·clear * - so; omega
+  ·clear * - lo; omega
+  ·clear * - ; omega
+  ·clear * - ge gd; omega
+  ·clear * - far; omega
+  ·clear * - far; omega
+  ·clear * - bd73; omega
+ ·refine treeZhPayNil732 (i:=i) (b:=b) (v:=v) (k:=k) (r:=r) (e:=e) (w:=w) (g:=g) (a:=a) (z:=z) (u:=u) (n:=n) (D:=D) (remU:=(u%2)) (remA:=(a%2)) (remT:=((e+u)%4)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+  ·clear * - ii; omega
+  ·clear * - bn; omega
+  ·clear * - eu; omega
+  ·clear * - rn; omega
+  ·clear * - so; omega
+  ·clear * - ord; omega
+  ·clear * - tw; omega
+  ·clear * - tw; omega
+  ·clear * - zz; omega
+  ·clear * - ve iv ii; omega
+  ·clear * - near; omega
+  ·clear * - near; omega
+  ·clear * - near; omega
+  ·clear * - bd73; omega
+  ·clear * - er gd zd; omega
+ ·refine treeZhPayNil733 (i:=i) (b:=b) (v:=v) (k:=k) (r:=r) (e:=e) (w:=w) (g:=g) (a:=a) (z:=z) (u:=u) (n:=n) (D:=D) (remU:=(u%2)) (remA:=(a%2)) (remT:=((e+u)%4)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+  ·clear * - ii; omega
+  ·clear * - bi; omega
+  ·clear * - bn; omega
+  ·clear * - vn; omega
+  ·clear * - iv; omega
+  ·clear * - en; omega
+  ·clear * - eu; omega
+  ·clear * - so; omega
+  ·clear * - an; omega
+  ·clear * - zn; omega
+  ·clear * - ord; omega
+  ·clear * - lo; omega
+  ·clear * - ; omega
+  ·clear * - ; omega
+  ·clear * - ; omega
+  ·clear * - tw; omega
+  ·clear * - tw; omega
+  ·clear * - ge gd; omega
+  ·clear * - zz; omega
+  ·clear * - ve iv ii; omega
+  ·clear * - high; omega
+  ·clear * - high; omega
+  ·clear * - high; omega
+  ·clear * - high iv ii; omega
+  ·clear * - high iv ii; omega
+  ·clear * - bd73; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+  ·clear * - er gd zd; omega
+
+end ProximityPrize.SubmissionBinaryLower.T60
+end ProofsZhPayNil73

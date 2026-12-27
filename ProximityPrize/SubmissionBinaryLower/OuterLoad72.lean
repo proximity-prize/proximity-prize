@@ -27,7 +27,6 @@ structure Clear {I:Type*} (x:I→K) (f:P) (h:B) (z:K):Prop where
 def atMessage (z:K) (p:A):P→+*A:=
  (evalRingHom p.derivative).comp ((mapRingHom (evalRingHom p)).comp
   (mapRingHom (mapRingHom (mapRingHom (evalRingHom z)))))
-theorem atMessage_apply (z:K) (p:A) (g:P):atMessage z p g=evalContact (evalZContact g z) p:=rfl
 theorem atMessage_const (z:K) (p:A) (a:B):atMessage z p (C (C a))=atSeed a z:=by
  simp[atMessage,atSeed]
 def sourceMap (w W s q T:ℕ): (Slots w W s q T→ K)→ₗ[K]P where

@@ -1,10 +1,9 @@
-import ProximityPrize.SubmissionBinaryLower.BetaUniformCore69
-set_option Elab.async false
-
-section
+import ProximityPrize.SubmissionBinaryLower.BetaMarkedRate70
 set_option linter.all false
 set_option Elab.async false
-
+section ProofsBetaUniformSecond69
+set_option linter.all false
+set_option Elab.async false
 section UnitBetaHigh65
 namespace ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
 open B6407NativePlace.Jet60
@@ -13,7 +12,7 @@ set_option maxHeartbeats 6000000
 
 theorem uniform65_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 2 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=4) (pole:Pole72 a H ρ τ):
- 771437*(a%2)+(if 1≤a then 39380 else 0)≤511000*(8*a+20*ρ-8*τ)+150000*H-238000*a+3000*τ+155528*i+942184*m:=by
+ 771437*(a%2)+(if 1≤a then 39380 else 0)≤512100*(8*a+20*ρ-8*τ)+145600*H-242400*a+7200*τ+155528*i+942184*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  have f:=s.fl (by omega)
@@ -75,12 +74,12 @@ theorem uniform65_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
     omega
    obtain ⟨r,dr⟩:=d8
    rw [ite_eq_left (show 1≤a by clear * - ha odd68;omega)] at no
-   have listR:r=1∨r=2∨r=3∨r=4∨r=5:=by
+   have listR:r=1∨r=2∨r=3∨r=4∨r=5∨r=6:=by
     clear * - ha odd68 pos68 hill no mn tt de big hy hH dr small67
     omega
    have pair:(a=7∧t=10)∨(a=11∧t=14)∨(a=17∧t=24)∨(a=21∧t=28):=by
     clear * - ha odd68 pos68 hill no mn tt de big hy hH dr small67 listR
-    rcases listR with rfl|rfl|rfl|rfl|rfl <;> omega
+    rcases listR with rfl|rfl|rfl|rfl|rfl|rfl <;> omega
    rcases pair with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩
    · clear * - more68 de dv big hy
      omega
@@ -92,11 +91,11 @@ theorem uniform65_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  clear * - h hn mn;omega
 end ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
 end UnitBetaHigh65
-end
+end ProofsBetaUniformSecond69
 
+section ProofsBetaUniformFirst69
 set_option linter.all false
 set_option Elab.async false
-
 section UnitBetaHigh65
 namespace ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
 open B6407NativePlace.Jet60
@@ -105,7 +104,7 @@ set_option maxHeartbeats 6000000
 
 theorem uniform65_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 1 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=4) (pole:Pole72 a H ρ τ):
- 771437*(a%2)≤511000*(8*a+20*ρ-8*τ)+150000*H-238000*a+3000*τ+3640205+155528*i+942184*m:=by
+ 771437*(a%2)≤512100*(8*a+20*ρ-8*τ)+145600*H-242400*a+7200*τ+3640205+155528*i+942184*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide)
  have f:=s.fl (by omega)
@@ -225,3 +224,4 @@ theorem uniform65_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  omega
 end ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
 end UnitBetaHigh65
+end ProofsBetaUniformFirst69

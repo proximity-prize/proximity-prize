@@ -1,8 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaFirstPayerNative6407
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaFirstThree6407
-
 set_option linter.all false
-
+set_option Elab.async false
 section
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 section
@@ -311,21 +310,3 @@ theorem alpha_plane_high_full (x:F) {p q r V M k U:E}
  ·rw[min_eq_right z] at u
   rw[max_eq_right (by omega)]
   omega
-theorem alpha_plane_high (x:F) {p q r V M k U:E}
-  (qn:q≠0) (Mn:M≠0) (kn:k≠0) (Un:U≠0)
-  (det:M^2*k=p^2+q*r) (quot:M^2*U=r+q*V^2) (me:ord x M=1)
-  (c:ℤ) (c0:0≤ c)
-  (p0:p=0∨1+2*c≤ ord x p) (q0:2*c≤ ord x q) (r0:r=0∨2+2*c≤ ord x r)
-  (mixed:V≠0 → ord x V≤0 →
-   (p=0∨3+4*c≤2*ord x p+ord x V) ∧
-   (1+4*c≤2*ord x q+ord x V)∧(r=0∨5+4*c≤2*ord x r+ord x V)) :
-  ∃ m:ℤ,0≤ m∧m≤2*ord x q∧2*((m+1)/2)+4*c≤ ord x k ∧
-   -ord x U≤ max 0 (2*m-ord x q) ∧
-   (ord x q< m → V≠0∧ord x V=1-m∧(p=0∨(m+1)/2+1≤ ord x p)):=by
- obtain ⟨m,m0,mt,kC,uC,_,pC,vC⟩ :=
-  alpha_plane_high_full x qn Mn kn Un det quot me c c0 p0 q0 r0 mixed
- refine ⟨m,m0,by omega,kC,uC,?_⟩
- intro deep
- have qn:0≤ ord x q:=by omega
- obtain ⟨vn,vo⟩:=vC (lt_of_le_of_lt qn deep)
- exact ⟨vn,vo,pC⟩

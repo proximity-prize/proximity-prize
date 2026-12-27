@@ -1,161 +1,145 @@
-import ProximityPrize.SubmissionBinaryLower.TZH4New66
-
+import ProximityPrize.SubmissionBinaryLower.ContactLog72
 set_option linter.all false
-
-set_option autoImplicit false
+set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.T60
-open AstraLog6430
-set_option maxHeartbeats 8500000
-set_option maxRecDepth 6800
-variable {i b v k r e w g a z u n D y:ℤ} {j:ℕ}
-theorem frf3std64 (ft:Frame 3 0 i b v k r e w g a z u n D) :
-  0≤5*k+10*r-5*e-4*w-5*g+19*i-19*v+5*D+4*(g-g%16):=by
- obtain ⟨st,an,zn,gd,zd,ord,lo,cs⟩:=ft
- obtain ⟨ii,bi,bn,vn,iv,en,eu,er,rn,ki,so⟩:=st
- norm_num at ord cs gd zd
- rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,ht⟩
+open AlphaTerminalLog6430
+open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
+section
+open B6430Wall1R B6430Wall1Hasse2
+open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+open scoped Classical BigOperators
+attribute [local irreducible] Ndom
+set_option maxHeartbeats 2300000
+set_option maxRecDepth 5500
+local notation "K" => BinaryIRSProfile.Field
+local notation "L" => AlgebraicClosure K
+local notation "E" => FractionRing K[X]
+local notation "EL" => FractionRing L[X]
+local notation "ext" => extend (algebraMap K L)
+variable {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]} {R T:E}
+variable {A:NativeAlphaData s p q R T}
+variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
 
- ·have h0: 0≤ i := by omega
-  have h2: 0≤ b := by omega
-  have h4: 0≤ 1-i-v := by omega
-  have h6: 0≤ 1-e := by omega
-  have h7: 0≤ r := by omega
-  have h8: 0≤ k+i := by omega
-  have h9: 0≤ 2*k-w-4*v+3*i-b := by omega
-  have h11: 0≤ r-e-2*((r-e)/2) ∧ 0≤ -(r-e-2*((r-e)/2)) := by omega
-  have h13: 0≤ g-16*(g/16) ∧ 0≤ 15+16*(g/16)-g := by omega
-  have h18: 0≤ D+1 := by omega
-  have h19: 0≤ g ∧ 0≤ -(g) := by omega
-  have h20: 0≤ r+i-w := by omega
-  have h21: 0≤ w ∨ 0≤ w+k := by omega
-  have h22: 0≤ -v ∨ 0≤ r-2 ∧ 0≤ -w := by omega
-  have h24: 0≤ 1*D+k-r+w ∨ 0≤ 1*D-k+r-w := by omega
-  by_contra! bad64
-  have bad: 0≤ -1-((5)*k+(10)*r+(-5)*e+(-4)*w+(-5)*g+(19)*i+(-19)*v+(5)*(1*D)+(4)*(16*(g/16))) := by omega
-  rcases lt_or_ge (g/16) (0) with hh1|hh1
-  ·linarith only[h13,h19,hh1]
-  ·rcases lt_or_ge ((r-e)/2) (0) with hh2|hh2
-   ·linarith only[h11,h6,h7,hh2]
-   ·rcases h24 with h24|h24
-    ·rcases h22 with h22|h22
-     ·linarith only[bad,h0,h11,h19,h20,h22,h24,h7,hh1,hh2]
-     ·linarith only[bad,h0,h19,h22,h24,h4,h6,hh1]
-    ·rcases h21 with h21|h21
-     ·linarith only[bad,h0,h11,h19,h2,h21,h24,h8,h9,hh1,hh2]
-     ·rcases h22 with h22|h22
-      ·linarith only[bad,h0,h11,h19,h2,h21,h22,h24,h9,hh1,hh2]
-      ·linarith only[bad,h0,h18,h19,h2,h22,h24,h4,h6,h9,hh1]
- rcases ht with ⟨gr,far,fd,wf,wc⟩|⟨kn,lg,vr,un,np,nv0⟩|⟨wm,wv,wp,va⟩
- ·have h0: 0≤ i := by omega
-  have h2: 0≤ b := by omega
-  have h4: 0≤ 1-i-v := by omega
-  have h6: 0≤ 1-e := by omega
-  have h9: 0≤ 2*k-w-4*v+3*i-b := by omega
-  have h11: 0≤ z := by omega
-  have h12: 0≤ r-e-2*((r-e)/2) ∧ 0≤ -(r-e-2*((r-e)/2)) := by omega
-  have h14: 0≤ g-16*(g/16) ∧ 0≤ 15+16*(g/16)-g := by omega
-  have h17: 0≤ 1*u-z-k+r-w ∧ 0≤ -(1*u-z-k+r-w) := by omega
-  have h18: 0≤ D+u-2*(u/2) := by omega
-  have h19: 0≤ u-2*(u/2) ∧ 0≤ 1-u+2*(u/2) := by omega
-  have h20: 0≤ D+1 := by omega
-  have h21: 0≤ g-8 := by omega
-  have h22: 0≤ z ∧ 0≤ -(z) := by omega
-  have h24: 0≤ r-g := by omega
-  have h28: 0≤ 2*r+i-w := by omega
-  by_contra! bad64
-  have bad: 0≤ -1-((5)*k+(10)*r+(-5)*e+(-4)*w+(-5)*g+(19)*i+(-19)*v+(5)*(1*D)+(4)*(16*(g/16))) := by omega
-  rcases lt_or_ge (g/16) (0) with hh0|hh0
-  ·linarith only[h14,h21,hh0]
-  ·rcases lt_or_ge ((r-e)/2) (4) with hh2|hh2
-   ·linarith only[h12,h21,h24,h6,hh2]
-   ·rcases lt_or_ge (u/2) (10) with hh3|hh3
-    ·linarith only[bad,h0,h11,h12,h17,h19,h2,h20,h24,h4,h6,h9,hh0,hh2,hh3]
-    ·linarith only[bad,h0,h17,h18,h2,h20,h22,h24,h28,h4,h6,h9,hh0,hh3]
- ·have h0: 0≤ i := by omega
-  have h2: 0≤ b := by omega
-  have h4: 0≤ 1-i-v := by omega
-  have h6: 0≤ 1-e := by omega
-  have h7: 0≤ r := by omega
-  have h9: 0≤ 2*k-w-4*v+3*i-b := by omega
-  have h12: 0≤ r-e-2*((r-e)/2) ∧ 0≤ -(r-e-2*((r-e)/2)) := by omega
-  have h14: 0≤ g-16*(g/16) ∧ 0≤ 15+16*(g/16)-g := by omega
-  have h21: 0≤ g-8 := by omega
-  have h23: 0≤ -v ∨ 0≤ e-1 := by omega
-  have h24: 0≤ k-r+w ∧ 0≤ -(k-r+w) := by omega
-  have h27: 0≤ -v ∨ 0≤ r-2 := by omega
-  have h29: 0≤ r+i-g+1*D := by omega
-  by_contra! bad64
-  have bad: 0≤ -1-((5)*k+(10)*r+(-5)*e+(-4)*w+(-5)*g+(19)*i+(-19)*v+(5)*(1*D)+(4)*(16*(g/16))) := by omega
-  rcases lt_or_ge (g/16) (0) with hh1|hh1
-  ·linarith only[h14,h21,hh1]
-  ·rcases lt_or_ge ((r-e)/2) (0) with hh2|hh2
-   ·linarith only[h12,h6,h7,hh2]
-   ·rcases lt_or_ge w (1) with hh3|hh3
-    ·rcases h23 with h23|h23
-     ·linarith only[bad,h0,h12,h2,h23,h29,h9,hh1,hh2,hh3]
-     ·rcases h27 with h27|h27
-      ·linarith only[bad,h0,h12,h23,h24,h27,h29,hh1,hh2,hh3]
-      ·rcases lt_or_ge ((r-e)/2) (1) with hh6|hh6
-       ·linarith only[h12,h27,h6,hh6]
-       ·linarith only[bad,h0,h12,h23,h24,h29,h4,hh1,hh3,hh6]
-    ·linarith only[bad,h12,h2,h24,h29,h4,h6,h9,hh1,hh2,hh3]
- ·have h0: 0≤ i := by omega
-  have h2: 0≤ b := by omega
-  have h3: 0≤ v := by omega
-  have h4: 0≤ 1-i-v := by omega
-  have h6: 0≤ 1-e := by omega
-  have h9: 0≤ 2*k-w-4*v+3*i-b := by omega
-  have h10: 0≤ a := by omega
-  have h11: 0≤ z := by omega
-  have h12: 0≤ r-e-2*((r-e)/2) ∧ 0≤ -(r-e-2*((r-e)/2)) := by omega
-  have h13: 0≤ g-8*(g/8) ∧ 0≤ -(g-8*(g/8)) := by omega
-  have h14: 0≤ g-16*(g/16) ∧ 0≤ 15+16*(g/16)-g := by omega
-  have h17: 0≤ 1*u-z-k+r-w ∧ 0≤ -(1*u-z-k+r-w) := by omega
-  have h18: 0≤ D+u-2*(u/2) := by omega
-  have h19: 0≤ u-2*(u/2) ∧ 0≤ 1-u+2*(u/2) := by omega
-  have h20: 0≤ D+1 := by omega
-  have h21: 0≤ g-8 := by omega
-  have h22: 0≤ z ∧ 0≤ -(z) := by omega
-  have h23: 0≤ -v ∨ 0≤ e-1 := by omega
-  have h24: 0≤ w-2*g-a+r ∧ 0≤ -(w-2*g-a+r) := by omega
-  have h25: 0≤ 2*r+i-4*v-w := by omega
-  have h26: 0≤ 4*g+4*r-2*e+5*i+2-5*w := by omega
-  have h27: 0≤ -v ∨ 0≤ a-1 ∧ 0≤ 1-a := by omega
-  by_contra! bad64
-  have bad: 0≤ -1-((5)*k+(10)*r+(-5)*e+(-4)*w+(-5)*g+(19)*i+(-19)*v+(5)*(1*D)+(4)*(16*(g/16))) := by omega
-  rcases lt_or_ge (g/16) (0) with hh0|hh0
-  ·linarith only[h14,h21,hh0]
-  ·rcases lt_or_ge (u/2) (6) with hh1|hh1
-   ·rcases lt_or_ge i (1) with hh2|hh2
-    ·rcases lt_or_ge r (6) with hh3|hh3
-     ·linarith only[h10,h21,h24,h25,h3,hh2,hh3]
-     ·rcases lt_or_ge (g/8) (2) with hh4|hh4
-      ·rcases lt_or_ge w (12) with hh5|hh5
-       ·rcases lt_or_ge ((r-e)/2) (3) with hh6|hh6
-        ·linarith only[h12,h6,hh3,hh6]
-        ·rcases lt_or_ge k (6) with hh7|hh7
-         ·linarith only[bad,h10,h12,h2,h20,h24,h3,h9,hh0,hh2,hh3,hh6,hh7]
-         ·rcases h23 with h23|h23
-          ·linarith only[bad,h0,h12,h13,h20,h23,hh0,hh3,hh4,hh5,hh6,hh7]
-          ·rcases h27 with h27|h27
-           ·linarith only[bad,h0,h12,h13,h20,h23,h27,hh0,hh4,hh5,hh6,hh7]
-           ·rcases lt_or_ge (u/2) (5) with hh10|hh10
-            ·linarith only[bad,h0,h11,h12,h17,h19,h2,h20,h21,h24,h27,h6,h9,hh0,hh10,hh6]
-            ·linarith only[bad,h0,h12,h13,h17,h18,h22,h23,h24,h25,h27,hh0,hh10,hh4,hh6]
-       ·linarith only[bad,h11,h13,h17,h19,h2,h20,h3,h6,h9,hh0,hh1,hh2,hh4,hh5]
-      ·linarith only[bad,h0,h10,h11,h13,h14,h17,h19,h2,h20,h24,h3,h6,h9,hh1,hh4]
-    ·rcases lt_or_ge k (5) with hh3|hh3
-     ·rcases lt_or_ge (u/2) (5) with hh4|hh4
-      ·linarith only[bad,h10,h11,h17,h19,h2,h20,h21,h24,h3,h6,h9,hh0,hh2,hh4]
-      ·linarith only[bad,h10,h17,h18,h2,h22,h24,h25,h3,h4,h6,h9,hh0,hh3,hh4]
-     ·linarith only[bad,h10,h11,h17,h19,h20,h24,h25,h4,h6,hh0,hh1,hh2,hh3]
-   ·rcases lt_or_ge ((r-e)/2) (3) with hh2|hh2
-    ·linarith only[bad,h10,h12,h17,h18,h21,h22,h24,h25,h3,h6,hh0,hh1,hh2]
-    ·rcases lt_or_ge g (9) with hh3|hh3
-     ·linarith only[bad,h0,h12,h17,h18,h22,h25,h26,h6,hh0,hh1,hh2,hh3]
-     ·rcases lt_or_ge (g/8) (2) with hh4|hh4
-      ·linarith only[h13,hh3,hh4]
-      ·rcases lt_or_ge (g/16) (1) with hh6|hh6
-       ·linarith only[h13,h14,hh4,hh6]
-       ·linarith only[bad,h0,h10,h14,h2,h20,h24,h25,h26,h6,h9,hh6]
+private def LB73 (x:L) (u:EL) (j:ℤ) : Prop := u=0 ∨ j≤ord x u
+private theorem lb73add {x:L} {u v:EL} {j:ℤ} (a:LB73 x u j) (b:LB73 x v j):LB73 x (u+v) j:=by
+ rcases a with rfl|ha
+ ·rwa[zero_add]
+ rcases b with rfl|hb
+ ·rw[add_zero];exact .inr ha
+ by_cases hu:u=0
+ ·rw[hu,zero_add];exact .inr hb
+ by_cases hv:v=0
+ ·rw[hv,add_zero];exact .inr ha
+ by_cases nn:u+v=0
+ ·exact .inl nn
+ exact .inr ((le_min ha hb).trans (min_le_ord_add x hu hv nn))
+
+private theorem twoSteps73 (x:L) {a b c p q r k:EL}
+ (an:a≠0) (bn:b≠0) (qn:q≠0) (kn:k≠0) (c0:LB73 x c 0)
+ (ao:ord x a=0) (bm:0≤ord x b)
+ (triangle:a*r^2+b*p^2+c*q^2=0) (disc:p^2+q*r=k^2)
+ (lo:ord x k<ord x q) (odd:(ord x q-ord x k)%2=1):2≤ord x b:=by
+ by_contra! small
+ have d2:a*r^2+b*q*r+c*q^2=b*k^2:=by
+  linear_combination triangle + b*disc - (b*p^2)*CharTwo.two_eq_zero (R:=EL)
+ have bk:ord x (b*k^2)=ord x b+2*ord x k:=by rw[ord_mul x bn (pow_ne_zero 2 kn),ord_pow x kn];simp
+ have bkn:=mul_ne_zero bn (pow_ne_zero 2 kn)
+ have cq (j:ℤ) (j0:j≤2*ord x q):LB73 x (c*q^2) j:=by
+  by_cases cn:c=0
+  ·left;rw[cn,zero_mul]
+  right
+  rw[ord_mul x cn (pow_ne_zero 2 qn),ord_pow x qn,Nat.cast_ofNat]
+  have:=c0.resolve_left cn
+  omega
+ have above (hr:r=0 ∨ ord x k<ord x r):False:=by
+  have goal:LB73 x (a*r^2+b*q*r) (2*ord x k+2):=by
+   by_cases rn:r=0
+   ·left;simp[rn]
+   have:=hr.resolve_left rn
+   apply lb73add
+   ·right;rw[ord_mul x an (pow_ne_zero 2 rn),ord_pow x rn,Nat.cast_ofNat];omega
+   right;rw[ord_mul x (mul_ne_zero bn qn) rn,ord_mul x bn qn];omega
+  have u:=lb73add goal (cq _ (by omega))
+  rw[d2] at u
+  have:=u.resolve_left bkn
+  omega
+ have rn:r≠0:=fun e=>above (.inl e)
+ have diff:q*r=(p+k)^2:=by
+  rw[add_pow_char _ _ 2]
+  linear_combination disc - (p^2)*CharTwo.two_eq_zero (R:=EL)
+ have nn:p+k≠0:=by intro e;apply mul_ne_zero qn rn;rw[diff,e];simp
+ have eq:=congrArg (ord x) diff
+ rw[ord_mul x qn rn,ord_pow x nn,Nat.cast_ofNat] at eq
+ have lt:ord x r<ord x k:=by
+  have:=not_or.mp (show ¬(r=0∨ord x k<ord x r) from above)
+  omega
+ have mid:LB73 x (b*q*r) (2*ord x r+1):=by
+  right;rw[ord_mul x (mul_ne_zero bn qn) rn,ord_mul x bn qn];omega
+ have hk:LB73 x (b*k^2) (2*ord x r+1):=.inr (by omega)
+ have u:=lb73add (lb73add mid (cq _ (by omega))) hk
+ have id73:b*q*r+c*q^2+b*k^2=a*r^2:=by
+  linear_combination -d2 + (b*q*r+c*q^2)*CharTwo.two_eq_zero (R:=EL)
+ rw[id73] at u
+ have impossible:=u.resolve_left (mul_ne_zero an (pow_ne_zero 2 rn))
+ rw[ord_mul x an (pow_ne_zero 2 rn),ord_pow x rn,Nat.cast_ofNat] at impossible
+ omega
+
+theorem outerParity73 (data:A.TerminalData B r) (input:NativeInputs A r) (x:L)
+  (outside:ord x (ext (planeMap Ndom))=0) (lead:ord x (ext (planeMap (D.gj 2)))=0)
+  (lo:ord x (ext A.terminalK)<ord x (ext (planeMap q)))
+  (odd:(ord x (ext (planeMap q))-ord x (ext A.terminalK))%2=1):
+  2≤ord x (ext (planeMap (D.gj 1))):=by
+ have dz: D.gj 2*r^2+D.gj 1*p^2+D.gj 0*q^2=0:=by
+  rw[input.r2,input.p2,input.q2,derivative_mul,derivative_mul,derivative_mul]
+  linear_combination (D.gj 2*D.gj 0*derivative (D.gj 1)+D.gj 1*D.gj 0*derivative (D.gj 2)+D.gj 1*D.gj 2*derivative (D.gj 0))*CharTwo.two_eq_zero (R:=K[X])
+ have tri:=congrArg (fun a=>ext (planeMap a)) dz
+ simp only[map_add,map_mul,map_pow,map_zero] at tri
+ have nz:Ndom≠0:=by intro y;have h:=B6407ExteriorNative.locator_degree;rw[y,natDegree_zero] at h;omega
+ have det:=data.det
+ unfold nativeDeterminantValue at det
+ have eq:=congrArg ext ((div_eq_iff (pow_ne_zero 2 (plane_ne nz))).mp det)
+ rw[←mul_pow] at eq
+ simp only[map_add,map_mul,map_pow] at eq
+ have kn:=mul_ne_zero (extend_ne data.root_ne) (extN5 nz)
+ have ko:ord x (ext A.terminalK*ext (planeMap Ndom))=ord x (ext A.terminalK):=by
+  rw[ord_mul x (extend_ne data.root_ne) (extN5 nz),outside,add_zero]
+ refine twoSteps73 x (extN5 D.g2_ne_zero) (extN5 input.bn) (extN5 input.qn) kn ?_ lead ?_ tri eq
+    (by rwa[ko]) (by rwa[ko])
+ ·right;rw[extended_polynomial_order];exact Int.natCast_nonneg _
+ rw[extended_polynomial_order];exact Int.natCast_nonneg _
+theorem criticalF373 (data:A.TerminalData B r) (input:NativeInputs A r) (x:L)
+ {kind:TerminalSiteKind} {m:ℤ} (atx:TerminalSiteAt D x kind)
+ (pr:TerminalPointRows kind (data.pointNumbers x m)) :
+ let n:=data.pointNumbers x m
+ n.secondNumerator=8 → 2*n.terminalDenominator+n.finalSource=6 →
+ n.secondNumerator-n.firstDirection=10 → n.determinantRoot=5 → kind.lowAllowance=0 →
+ n.leading=0 → n.finalSource=0 → 3≤n.middle:=by
+ intro n hg hr _ hw hi ha he
+ have out:kind.isNode=0:=by
+  by_contra h
+  have h1:kind.isNode=1:=by cases kind <;> first | rfl | exact False.elim (h rfl)
+  have no:n.finalSource=if 0<n.secondNumerator then 1 else 0:=pr.originY1 h1
+  rw[hg,if_pos (by decide)] at no
+  omega
+ have t:n.firstCoefficient=2*n.secondCoefficient+n.finalSource:=pr.second_factor
+ have d:n.terminalDenominator=n.secondCoefficient+n.crossPolynomial:=pr.D_eq
+ have non: -kind.lowAllowance≤n.firstCoefficient:=pr.source_lower
+ have cl:min (n.firstNumerator+n.secondDenominator) (n.secondNumerator+n.firstDenominator)≤n.crossPolynomial:=pr.cross_low
+ have cu:min n.crossPolynomial (n.secondNumerator+n.firstDenominator)≤n.firstNumerator+n.secondDenominator:=pr.cross_upper_first
+ have fd:0≤n.firstDenominator:=pr.first_denominator_nonneg
+ have cc:n.secondNumerator=0∨n.secondDenominator=0:=pr.coprime_second
+ have wr:n.wronskianOrder=n.firstCoefficient+2*n.firstNumerator:=pr.wronskian
+ have dq:n.wronskianOrder=6:=by omega
+ have om:=atx.site_values.1.trans out
+ have mm:=outerParity73 data input x om ha
+ have m2:2≤n.middle:=by
+  change ord x (ext (planeMap q))=6 at dq
+  change ord x (ext A.terminalK)=5 at hw
+  specialize mm (by omega) (by omega)
+  change 2≤ord x (ext (planeMap (D.gj 1)))-ord x (ext (planeMap Ndom))
+  omega
+ have e:n.leading+n.middle=2*n.firstCoefficient+n.initialSource:=pr.first_factor
+ have y:n.initialSource=0 ∨ n.initialSource=1:=pr.first_source_simple
+ omega
+end
 end ProximityPrize.SubmissionBinaryLower.T60

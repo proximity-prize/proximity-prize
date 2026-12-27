@@ -1,1064 +1,2275 @@
-import ProximityPrize.SubmissionBinaryLower.FarkasCore
-import ProximityPrize.SubmissionBinaryLower.TMiddle69
-
+import ProximityPrize.SubmissionBinaryLower.Ledger65_s4_joint_01
 set_option linter.all false
-namespace ProximityPrize.SubmissionBinaryLower
-set_option maxRecDepth 8000
-
-
-private noncomputable def fr2:FQ.R:=.le (.k 0) (.v 0)
-
-
-
-
-
-private noncomputable def fr8:FQ.R:=.ge (.v 9) (.k 0)
-
-private noncomputable def fr10:FQ.R:=.le (.k 0) (.neg (.v 11))
-private noncomputable def fr11:FQ.R:=.le (.k 0) (.neg (.v 2))
-
-
-
-
-
-private noncomputable def fr17:FQ.R:=.le (.k 0) (.v 4)
-private noncomputable def fr18:FQ.R:=.le (.k 0) (.v 8)
-private noncomputable def fr19:FQ.R:=.lt (.v 5) (.k 1)
-
-private noncomputable def fr21:FQ.R:=.le (.k 0) (.add (.sub (.v 0) (.v 1)) (.v 3))
-private noncomputable def fr22:FQ.R:=.le (.k 0) (.v 2)
-
-
-private noncomputable def fr25:FQ.R:=.le (.k 0) (.neg (.add (.sub (.v 0) (.v 1)) (.v 3)))
-private noncomputable def fr26:FQ.R:=.le (.k 0) (.neg (.v 7))
-
-private noncomputable def fr28:FQ.R:=.le (.k 0) (.sub (.add (.sub (.sub (.mul 2 (.v 0)) (.v 3)) (.mul 4 (.v 7))) (.mul 3 (.v 5))) (.v 6))
-
-
-private noncomputable def fr31:FQ.R:=.le (.k 0) (.v 6)
-private noncomputable def fr32:FQ.R:=.le (.k 0) (.v 9)
-private noncomputable def fr33:FQ.R:=.lt (.v 1) (.k 1)
-
-private noncomputable def fr35:FQ.R:=.le (.k 0) (.add (.sub (.v 0) (.v 1)) (.v 2))
-
-private noncomputable def fr37:FQ.R:=.le (.k 0) (.v 5)
-private noncomputable def fr38:FQ.R:=.lt (.v 0) (.k 1)
-
-
-private noncomputable def fr41:FQ.R:=.lt (.v 0) (.k 0)
-private noncomputable def fr42:FQ.R:=.ge (.v 0) (.k 0)
-private noncomputable def fr43:FQ.R:=.ge (.v 5) (.k 1)
-private noncomputable def fr44:FQ.R:=.le (.k 0) (.add (.v 10) (.k 1))
-private noncomputable def fr45:FQ.R:=.le (.k 0) (.sub (.k 1) (.v 2))
-private noncomputable def fr46:FQ.R:=.le (.k 0) (.sub (.sub (.k 1) (.v 5)) (.v 7))
-private noncomputable def fr47:FQ.R:=.le (.k 0) (.sub (.v 1) (.k 2))
-private noncomputable def fr48:FQ.R:=.le (.k 0) (.neg (.sub (.sub (.v 0) (.v 1)) (.mul 2 (.v 2))))
-private noncomputable def fr49:FQ.R:=.le (.k 0) (.sub (.k 1) (.v 1))
-private noncomputable def fr50:FQ.R:=.le (.k 0) (.sub (.v 0) (.k 2))
-private noncomputable def fr51:FQ.R:=.lt (.v 2) (.k 1)
-
-private noncomputable def fr53:FQ.R:=.le (.k 0) (.sub (.sub (.v 1) (.v 2)) (.mul 2 (.v 11)))
-private noncomputable def fr54:FQ.R:=.le (.k 0) (.sub (.v 2) (.k 1))
-private noncomputable def fr55:FQ.R:=.lt (.v 0) (.k 3)
-
-private noncomputable def fr57:FQ.R:=.le (.k 0) (.add (.v 8) (.k 1))
-
-
-
-private noncomputable def fr61:FQ.R:=.le (.k 0) (.v 11)
-private noncomputable def fr62:FQ.R:=.le (.k 0) (.v 7)
-
-
-
-private noncomputable def fr66:FQ.R:=.le (.k 0) (.neg (.sub (.sub (.v 1) (.v 2)) (.mul 2 (.v 12))))
-
-
-
-
-
-private noncomputable def fr72:FQ.R:=.le (.k 0) (.sub (.sub (.v 1) (.v 2)) (.mul 2 (.v 12)))
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-private noncomputable def fr91:FQ.R:=.le (.k 0) (.sub (.sub (.add (.mul 2 (.v 1)) (.v 5)) (.mul 4 (.v 7))) (.v 3))
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-private noncomputable def fr109:FQ.R:=.le (.k 0) (.neg (.v 10))
-
-
-private noncomputable def fr112:FQ.R:=.lt (.v 6) (.k 2)
-
-
-
-private noncomputable def fr116:FQ.R:=.le (.k 0) (.add (.v 4) (.v 0))
-
-
-private noncomputable def fr119:FQ.R:=.le (.k 0) (.sub (.sub (.k 1) (.v 0)) (.v 2))
-private noncomputable def fr120:FQ.R:=.le (.k 0) (.v 1)
-private noncomputable def fr121:FQ.R:=.le (.k 0) (.v 3)
-
-private noncomputable def fr123:FQ.R:=.ge (.v 7) (.k 2)
-
-
-
-
-
-
-private noncomputable def fr130:FQ.R:=.le (.k 0) (.add (.v 2) (.v 1))
-
-
-
-
-
-
-
-
-
-
-
-
-private noncomputable def fr143:FQ.R:=.le (.k 0) (.neg (.v 1))
-
-
-
-
-
-
-
-
-
-private noncomputable def fr153:FQ.R:=.le (.k 0) (.neg (.v 8))
-
-
-
-private noncomputable def fr157:FQ.R:=.ge (.v 6) (.k 1)
-
-
-
-
-private noncomputable def fr162:FQ.R:=.ge (.v 7) (.k 1)
-
-
-
-
-
-
-
-private noncomputable def fr170:FQ.R:=.le (.k 0) (.neg (.v 5))
-private noncomputable def fr171:FQ.R:=.le (.k 0) (.sub (.k 1) (.v 3))
-
-
-
-
-
-
-
-
-
-
-private noncomputable def fr182:FQ.R:=.le (.k 0) (.v 10)
-
-
-
-private noncomputable def fr186:FQ.R:=.le (.k 0) (.neg (.v 6))
-
-
-
-private noncomputable def fr190:FQ.R:=.le (.k 0) (.add (.sub (.sub (.v 3) (.mul 2 (.v 4))) (.v 10)) (.v 1))
-
-
-
-
-
-
-
-
-
-private noncomputable def fr200:FQ.R:=.le (.k 0) (.sub (.sub (.k 1) (.v 2)) (.v 3))
-
-
-
-
-
-
-
-
-
-
-
-
-
-private noncomputable def fr214:FQ.R:=.ge (.v 11) (.k 2)
-private noncomputable def fr215:FQ.R:=.ge (.v 12) (.k 0)
-
-
-private noncomputable def fr218:FQ.R:=.le (.k 0) (.sub (.add (.add (.sub (.add (.mul 4 (.v 4)) (.mul 4 (.v 1))) (.mul 2 (.v 2))) (.mul 5 (.v 5))) (.k 2)) (.mul 5 (.v 3)))
-
-
-
-
-
-
-
-
-
-
-
-
-private noncomputable def fr231:FQ.R:=.lt (.v 12) (.k 1)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-private noncomputable def fr259:FQ.R:=.le (.k 0) (.add (.sub (.sub (.v 2) (.mul 2 (.v 3))) (.v 7)) (.v 1))
-private noncomputable def fr260:FQ.R:=.le (.k 0) (.sub (.add (.sub (.sub (.mul 2 (.v 0)) (.v 2)) (.mul 4 (.v 6))) (.mul 3 (.v 4))) (.v 5))
-
-private noncomputable def fr262:FQ.R:=.lt (.v 4) (.k 1)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-private noncomputable def fr283:FQ.R:=.le (.k 0) (.sub (.v 5) (.k 1))
-
-
-
-
-
-
-private noncomputable def fr290:FQ.R:=.ge (.v 13) (.k 0)
-
-
-
-
-
-private noncomputable def fr296:FQ.R:=.le (.k 0) (.sub (.v 0) (.k 1))
-
-
-
-
-
-
-
-
-private noncomputable def fr305:FQ.R:=.le (.k 0) (.sub (.sub (.v 1) (.v 2)) (.mul 2 (.v 10)))
-
-private noncomputable def fr307:FQ.R:=.ge (.v 2) (.k 4)
-
-
-
-
-
-
-private noncomputable def fr314:FQ.R:=.ge (.v 10) (.k 0)
-
-
-
-
-
-
-
-
-
-private noncomputable def fr324:FQ.R:=.ge (.v 8) (.k 0)
-
-
-
-
-
-
-
-
-
-private noncomputable def fr334:FQ.R:=.le (.k 0) (.neg (.sub (.sub (.v 1) (.v 0)) (.mul 2 (.v 4))))
-
-private noncomputable def fr336:FQ.R:=.le (.k 0) (.add (.v 3) (.v 2))
-
-private noncomputable def fr338:FQ.R:=.lt (.v 1) (.k 2)
-private noncomputable def fr339:FQ.R:=.lt (.v 0) (.k 2)
-
-private noncomputable def fr341:FQ.R:=.le (.k 0) (.neg (.sub (.sub (.v 1) (.v 0)) (.mul 2 (.v 2))))
-private noncomputable def fr342:FQ.R:=.le (.k 0) (.sub (.k 1) (.v 0))
-
-
-
-
-
-
-
-
-
-
-private noncomputable def fr353:FQ.R:=.ge (.v 0) (.k 1)
-
-
-
-
-
-private noncomputable def fr359:FQ.R:=.lt (.v 7) (.k 1)
-private noncomputable def fr360:FQ.R:=.ge (.v 3) (.k 1)
-
-
-private noncomputable def fr363:FQ.R:=.ge (.v 10) (.k 1)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-private noncomputable def fr387:FQ.R:=.lt (.v 3) (.k 3)
-private noncomputable def fr388:FQ.R:=.le (.k 0) (.neg (.sub (.sub (.v 1) (.v 2)) (.mul 2 (.v 10))))
-
-private noncomputable def fr390:FQ.R:=.lt (.v 10) (.k 2)
-private noncomputable def fr391:FQ.R:=.ge (.v 10) (.k 2)
-private noncomputable def fr392:FQ.R:=.ge (.v 3) (.k 3)
-
-
-
-
-
-
-
-private noncomputable def fr400:FQ.R:=.lt (.v 1) (.k 0)
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-private noncomputable def fr428:FQ.R:=.le (.k 0) (.sub (.add (.sub (.sub (.mul 2 (.v 0)) (.v 3)) (.mul 4 (.v 6))) (.mul 3 (.v 4))) (.v 5))
-
-private noncomputable def fr430:FQ.R:=.le (.k 0) (.sub (.sub (.k 1) (.v 4)) (.v 6))
-
-
-
-
-
-
-
-
-
-private noncomputable def fr440:FQ.R:=.le (.k 0) (.sub (.v 5) (.v 6))
-private noncomputable def fr441:FQ.R:=.ge (.v 8) (.k 2)
-
-
-
-
-
-
-
-private noncomputable def fr449:FQ.R:=.lt (.v 2) (.k 0)
-private noncomputable def fr450:FQ.R:=.le (.k 0) (.sub (.add (.k 15) (.mul 16 (.v 1))) (.v 0))
-private noncomputable def fr451:FQ.R:=.ge (.v 7) (.k 0)
-private noncomputable def fr452:FQ.R:=.le (.k 0) (.add (.sub (.add (.mul 2 (.v 10)) (.v 5)) (.v 4)) (.v 6))
-private noncomputable def fr453:FQ.R:=.le (.k 0) (.sub (.add (.sub (.sub (.mul 2 (.v 5)) (.v 6)) (.mul 4 (.v 2))) (.mul 3 (.v 0))) (.v 1))
-private noncomputable def fr454:FQ.R:=.le (.k 0) (.sub (.add (.v 4) (.v 0)) (.v 6))
-private noncomputable def fr455:FQ.R:=.le (.k 0) (.sub (.neg (.k 1)) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 5 (.v 5)) (.mul 3 (.v 4))) (.mul (-3) (.v 3))) (.mul (-2) (.v 6))) (.mul (-3) (.v 8))) (.mul 14 (.v 0))) (.mul (-4) (.v 1))) (.mul (-9) (.v 2))) (.mul 2 (.mul 2 (.v 10)))) (.mul 2 (.mul 16 (.v 9)))))
-private noncomputable def fr456:FQ.R:=.le (.k 0) (.sub (.sub (.v 4) (.v 3)) (.mul 2 (.v 7)))
-private noncomputable def fr457:FQ.R:=.le (.k 0) (.sub (.v 0) (.v 1))
-private noncomputable def fr458:FQ.R:=.le (.k 0) (.add (.sub (.add (.mul 2 (.v 9)) (.v 5)) (.v 4)) (.v 6))
-private noncomputable def fr459:FQ.R:=.le (.k 0) (.sub (.neg (.k 1)) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 5 (.v 5)) (.mul 3 (.v 4))) (.mul (-3) (.v 3))) (.mul (-2) (.v 6))) (.mul (-3) (.v 7))) (.mul 14 (.v 0))) (.mul (-4) (.v 1))) (.mul (-9) (.v 2))) (.mul 2 (.mul 2 (.v 9)))) (.mul 2 (.mul 16 (.v 8)))))
-private noncomputable def fr460:FQ.R:=.le (.k 0) (.sub (.v 4) (.k 2))
-private noncomputable def fr461:FQ.R:=.lt (.v 5) (.k 3)
-private noncomputable def fr462:FQ.R:=.le (.k 0) (.add (.v 5) (.v 0))
-private noncomputable def fr463:FQ.R:=.le (.k 0) (.neg (.sub (.sub (.v 4) (.v 3)) (.mul 2 (.v 7))))
-private noncomputable def fr464:FQ.R:=.le (.k 0) (.sub (.add (.sub (.mul 2 (.sub (.v 10) (.v 11))) (.v 5)) (.v 4)) (.v 6))
-private noncomputable def fr465:FQ.R:=.le (.k 0) (.sub (.add (.sub (.mul 2 (.v 12)) (.v 5)) (.v 4)) (.v 6))
-private noncomputable def fr466:FQ.R:=.le (.k 0) (.sub (.neg (.k 1)) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 5 (.v 5)) (.mul 3 (.v 4))) (.mul (-3) (.v 3))) (.mul (-2) (.v 6))) (.mul (-3) (.v 8))) (.mul 14 (.v 0))) (.mul (-4) (.v 1))) (.mul (-9) (.v 2))) (.mul 2 (.mul 2 (.v 12)))) (.mul 2 (.mul 16 (.v 9)))))
-private noncomputable def fr467:FQ.R:=.lt (.sub (.v 10) (.v 11)) (.k 0)
-private noncomputable def fr468:FQ.R:=.ge (.sub (.v 10) (.v 11)) (.k 0)
-private noncomputable def fr469:FQ.R:=.le (.k 0) (.neg (.sub (.add (.sub (.mul 2 (.sub (.v 10) (.v 11))) (.v 5)) (.v 4)) (.v 6)))
-private noncomputable def fr470:FQ.R:=.le (.k 0) (.add (.sub (.k 1) (.sub (.v 5) (.v 6))) (.mul 2 (.v 7)))
-private noncomputable def fr471:FQ.R:=.le (.k 0) (.sub (.add (.sub (.mul 2 (.sub (.v 5) (.v 6))) (.v 2)) (.v 1)) (.v 3))
-private noncomputable def fr472:FQ.R:=.lt (.v 7) (.k 0)
-private noncomputable def fr473:FQ.R:=.le (.k 0) (.sub (.add (.v 12) (.sub (.v 10) (.v 11))) (.mul 2 (.v 13)))
-private noncomputable def fr474:FQ.R:=.le (.k 0) (.add (.v 6) (.v 5))
-private noncomputable def fr475:FQ.R:=.ge (.v 5) (.k 3)
-private noncomputable def fr476:FQ.R:=.le (.k 0) (.sub (.v 0) (.k 8))
-private noncomputable def fr477:FQ.R:=.le (.k 0) (.sub (.add (.v 3) (.v 1)) (.mul 2 (.v 4)))
-private noncomputable def fr478:FQ.R:=.le (.k 0) (.sub (.neg (.k 1)) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 5 (.v 0)) (.mul 3 (.v 1))) (.mul 1 (.v 2))) (.mul (-2) (.v 3))) (.mul (-3) (.v 4))) (.mul 14 (.v 5))) (.mul (-4) (.v 6))) (.mul (-9) (.v 7))) (.mul 2 (.mul 2 (.v 8)))) (.mul 2 (.mul 16 (.v 9)))))
-private noncomputable def fr479:FQ.R:=.le (.k 0) (.sub (.v 1) (.v 4))
-private noncomputable def fr480:FQ.R:=.le (.k 0) (.sub (.v 4) (.k 8))
-private noncomputable def fr481:FQ.R:=.le (.k 0) (.add (.v 0) (.v 5))
-private noncomputable def fr482:FQ.R:=.le (.k 0) (.sub (.add (.k 15) (.mul 16 (.v 9))) (.v 4))
-private noncomputable def fr483:FQ.R:=.le (.k 0) (.sub (.add (.v 1) (.v 5)) (.mul 2 (.v 4)))
-private noncomputable def fr484:FQ.R:=.le (.k 0) (.neg (.sub (.v 0) (.mul 8 (.v 1))))
-private noncomputable def fr485:FQ.R:=.le (.k 0) (.sub (.v 0) (.k 9))
-private noncomputable def fr486:FQ.R:=.ge (.v 2) (.k 2)
-private noncomputable def fr487:FQ.R:=.le (.k 0) (.sub (.v 0) (.mul 8 (.v 2)))
-private noncomputable def fr488:FQ.R:=.ge (.v 9) (.k 1)
-private noncomputable def fr489:FQ.R:=.le (.k 0) (.add (.sub (.add (.v 1) (.v 5)) (.v 4)) (.mul 2 (.v 8)))
-private noncomputable def fr490:FQ.R:=.le (.k 0) (.add (.add (.sub (.sub (.mul 2 (.v 11)) (.v 10)) (.mul 2 (.v 4))) (.v 3)) (.v 1))
-private noncomputable def fr491:FQ.R:=.le (.k 0) (.sub (.k 3) (.v 11))
-private noncomputable def fr492:FQ.R:=.le (.k 0) (.sub (.mul 2 (.v 8)) (.k 12))
-private noncomputable def fr493:FQ.R:=.lt (.v 4) (.k 9)
-private noncomputable def fr494:FQ.R:=.ge (.v 0) (.k 9)
-private noncomputable def fr495:FQ.R:=.lt (.v 8) (.k 2)
-private noncomputable def fr496:FQ.R:=.le (.k 0) (.add (.add (.sub (.mul 4 (.v 10)) (.mul 2 (.v 4))) (.v 1)) (.v 5))
-private noncomputable def fr497:FQ.R:=.le (.k 0) (.sub (.k 3) (.v 10))
-private noncomputable def fr498:FQ.R:=.le (.k 0) (.add (.add (.sub (.mul 4 (.v 11)) (.mul 2 (.v 4))) (.v 1)) (.v 5))
-private noncomputable def fr499:FQ.R:=.ge (.v 0) (.k 2)
-private noncomputable def fr500:FQ.R:=.le (.k 0) (.add (.sub (.k 1) (.v 13)) (.mul 2 (.v 14)))
-private noncomputable def fr501:FQ.R:=.le (.k 0) (.sub (.add (.sub (.sub (.mul 2 (.v 13)) (.v 11)) (.v 0)) (.v 1)) (.v 3))
-private noncomputable def fr502:FQ.R:=.lt (.v 12) (.k 3)
-private noncomputable def fr503:FQ.R:=.lt (.v 14) (.k 3)
-private noncomputable def fr504:FQ.R:=.lt (.v 3) (.k 9)
-private noncomputable def fr505:FQ.R:=.ge (.v 1) (.k 9)
-private noncomputable def fr506:FQ.R:=.le (.k 0) (.sub (.add (.sub (.sub (.mul 2 (.v 0)) (.v 1)) (.mul 4 (.v 4))) (.mul 3 (.v 2))) (.v 3))
-private noncomputable def fr507:FQ.R:=.lt (.v 0) (.k 5)
-private noncomputable def fr508:FQ.R:=.ge (.v 0) (.k 5)
-private noncomputable def fr509:FQ.R:=.ge (.v 3) (.k 9)
-private noncomputable def fr510:FQ.R:=.le (.k 0) (.add (.sub (.k 1) (.v 12)) (.mul 2 (.v 13)))
-private noncomputable def fr511:FQ.R:=.le (.k 0) (.neg (.sub (.v 4) (.mul 8 (.v 11))))
-private noncomputable def fr512:FQ.R:=.le (.k 0) (.sub (.add (.sub (.sub (.mul 2 (.v 12)) (.v 10)) (.v 0)) (.v 1)) (.v 3))
-private noncomputable def fr513:FQ.R:=.lt (.v 11) (.k 2)
-private noncomputable def fr514:FQ.R:=.lt (.v 13) (.k 2)
-private noncomputable def fr515:FQ.R:=.ge (.v 13) (.k 2)
-private noncomputable def fr516:FQ.R:=.le (.k 0) (.sub (.add (.sub (.sub (.mul 2 (.v 12)) (.v 11)) (.v 0)) (.v 1)) (.v 3))
-private noncomputable def fr517:FQ.R:=.le (.k 0) (.sub (.add (.v 8) (.v 12)) (.mul 2 (.v 13)))
-private noncomputable def fr518:FQ.R:=.lt (.v 12) (.k 5)
-private noncomputable def fr519:FQ.R:=.ge (.v 8) (.k 3)
-private noncomputable def fr520:FQ.R:=.ge (.v 9) (.k 5)
-private noncomputable def fr521:FQ.R:=.le (.k 0) (.neg (.sub (.add (.sub (.sub (.mul 2 (.v 9)) (.v 7)) (.v 0)) (.v 1)) (.v 3)))
-private noncomputable def fr522:FQ.R:=.le (.k 0) (.sub (.sub (.v 1) (.v 2)) (.mul 2 (.v 8)))
-private noncomputable def fr523:FQ.R:=.lt (.v 0) (.k 6)
-private noncomputable def fr524:FQ.R:=.ge (.v 11) (.k 3)
-private noncomputable def fr525:FQ.R:=.le (.k 0) (.neg (.sub (.v 4) (.mul 8 (.v 12))))
-private noncomputable def fr526:FQ.R:=.lt (.v 12) (.k 2)
-private noncomputable def fr527:FQ.R:=.ge (.v 0) (.k 6)
-private noncomputable def fr528:FQ.R:=.ge (.v 12) (.k 2)
-private noncomputable def fr529:FQ.R:=.le (.k 0) (.sub (.v 4) (.mul 8 (.v 12)))
-private noncomputable def fr530:FQ.R:=.lt (.v 0) (.k 7)
-private noncomputable def fr531:FQ.R:=.ge (.v 13) (.k 3)
-private noncomputable def fr532:FQ.R:=.le (.k 0) (.neg (.sub (.add (.sub (.sub (.mul 2 (.v 12)) (.v 10)) (.v 0)) (.v 1)) (.v 3)))
-private noncomputable def fr533:FQ.R:=.le (.k 0) (.sub (.v 12) (.mul 2 (.v 13)))
-private noncomputable def fr534:FQ.R:=.le (.k 0) (.sub (.v 4) (.mul 8 (.v 11)))
-private noncomputable def fr535:FQ.R:=.ge (.v 0) (.k 7)
-private noncomputable def fr536:FQ.R:=.lt (.v 1) (.k 6)
-private noncomputable def fr537:FQ.R:=.ge (.v 1) (.k 6)
-private noncomputable def fr538:FQ.R:=.lt (.v 12) (.k 7)
-private noncomputable def fr539:FQ.R:=.le (.k 0) (.neg (.sub (.v 4) (.mul 8 (.v 10))))
-private noncomputable def fr540:FQ.R:=.lt (.v 13) (.k 7)
-private noncomputable def fr541:FQ.R:=.ge (.v 11) (.k 7)
-private noncomputable def fr542:FQ.R:=.le (.k 0) (.neg (.sub (.add (.sub (.sub (.mul 2 (.v 11)) (.v 10)) (.v 0)) (.v 1)) (.v 3)))
-private noncomputable def fr543:FQ.R:=.lt (.v 4) (.k 10)
-private noncomputable def fr544:FQ.R:=.ge (.v 0) (.k 10)
-private noncomputable def fr545:FQ.R:=.lt (.v 1) (.k 14)
-private noncomputable def fr546:FQ.R:=.ge (.v 1) (.k 14)
-private noncomputable def fr547:FQ.R:=.le (.k 0) (.sub (.add (.k 1) (.mul 2 (.v 1))) (.v 0))
-private noncomputable def fr548:FQ.R:=.le (.k 0) (.add (.sub (.add (.mul 2 (.v 11)) (.v 5)) (.v 4)) (.v 6))
-private noncomputable def fr549:FQ.R:=.le (.k 0) (.sub (.neg (.k 1)) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 110 (.v 5)) (.mul 28 (.v 4))) (.mul (-59) (.v 3))) (.mul (-47) (.v 6))) (.mul (-30) (.v 8))) (.mul 276 (.v 0))) (.mul (-97) (.v 1))) (.mul (-157) (.v 2))) (.mul 20 (.mul 2 (.v 11)))) (.mul 12 (.mul 2 (.v 10)))) (.mul 15 (.mul 16 (.v 9)))))
-private noncomputable def fr550:FQ.R:=.le (.k 0) (.add (.sub (.add (.mul 2 (.v 14)) (.v 5)) (.v 4)) (.v 6))
-private noncomputable def fr551:FQ.R:=.le (.k 0) (.neg (.sub (.add (.sub (.mul 2 (.sub (.v 11) (.v 12))) (.v 5)) (.v 4)) (.v 6)))
-private noncomputable def fr552:FQ.R:=.le (.k 0) (.sub (.neg (.k 1)) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 110 (.v 5)) (.mul 28 (.v 4))) (.mul (-59) (.v 3))) (.mul (-47) (.v 6))) (.mul (-30) (.v 8))) (.mul 276 (.v 0))) (.mul (-97) (.v 1))) (.mul (-157) (.v 2))) (.mul 20 (.mul 2 (.v 14)))) (.mul 12 (.mul 2 (.v 10)))) (.mul 15 (.mul 16 (.v 9)))))
-private noncomputable def fr553:FQ.R:=.le (.k 0) (.sub (.sub (.v 11) (.v 12)) (.mul 2 (.v 13)))
-private noncomputable def fr554:FQ.R:=.le (.k 0) (.neg (.v 0))
-private noncomputable def fr555:FQ.R:=.le (.k 0) (.neg (.sub (.sub (.v 3) (.v 2)) (.mul 2 (.v 6))))
-private noncomputable def fr556:FQ.R:=.le (.k 0) (.sub (.add (.sub (.mul 2 (.sub (.v 7) (.v 8))) (.v 4)) (.v 3)) (.v 5))
-private noncomputable def fr557:FQ.R:=.le (.k 0) (.sub (.neg (.v 0)) (.v 1))
-private noncomputable def fr558:FQ.R:=.lt (.sub (.v 7) (.v 8)) (.k 0)
-private noncomputable def fr559:FQ.R:=.lt (.v 6) (.k 1)
-private noncomputable def fr560:FQ.R:=.ge (.sub (.v 8) (.v 9)) (.k 0)
-private noncomputable def fr561:FQ.R:=.le (.k 0) (.neg (.sub (.add (.sub (.mul 2 (.sub (.v 8) (.v 9))) (.v 5)) (.v 4)) (.v 6)))
-private noncomputable def fr562:FQ.R:=.le (.k 0) (.sub (.neg (.v 0)) (.v 2))
-private noncomputable def fr563:FQ.R:=.lt (.sub (.v 5) (.v 6)) (.k 0)
-private noncomputable def fr564:FQ.R:=.le (.k 0) (.sub (.add (.sub (.mul 2 (.sub (.v 3) (.v 4))) (.v 1)) (.v 0)) (.v 2))
-private noncomputable def fr565:FQ.R:=.lt (.sub (.v 3) (.v 4)) (.neg (.k 1))
-private noncomputable def fr566:FQ.R:=.lt (.v 0) (.k 4)
-private noncomputable def fr567:FQ.R:=.le (.k 0) (.sub (.neg (.k 1)) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 110 (.v 5)) (.mul 28 (.v 4))) (.mul (-59) (.v 3))) (.mul (-47) (.v 6))) (.mul (-30) (.v 7))) (.mul 276 (.v 0))) (.mul (-97) (.v 1))) (.mul (-157) (.v 2))) (.mul 20 (.mul 2 (.v 12)))) (.mul 12 (.mul 2 (.v 9)))) (.mul 15 (.mul 16 (.v 8)))))
-private noncomputable def fr568:FQ.R:=.lt (.v 4) (.k 4)
-private noncomputable def fr569:FQ.R:=.ge (.sub (.v 3) (.v 4)) (.k 0)
-private noncomputable def fr570:FQ.R:=.le (.k 0) (.neg (.sub (.add (.sub (.mul 2 (.sub (.v 3) (.v 4))) (.v 1)) (.v 0)) (.v 2)))
-private noncomputable def fr571:FQ.R:=.le (.k 0) (.sub (.add (.sub (.neg (.k 1)) (.v 1)) (.v 0)) (.v 2))
-private noncomputable def fr572:FQ.R:=.le (.k 0) (.sub (.add (.k 1) (.mul 2 (.v 0))) (.v 1))
-private noncomputable def fr573:FQ.R:=.le (.k 0) (.add (.sub (.k 1) (.v 0)) (.mul 2 (.v 1)))
-private noncomputable def fr574:FQ.R:=.le (.k 0) (.neg (.sub (.sub (.v 0) (.v 1)) (.mul 2 (.v 3))))
-private noncomputable def fr575:FQ.R:=.le (.k 0) (.sub (.v 0) (.v 2))
-private noncomputable def fr576:FQ.R:=.le (.k 0) (.sub (.v 2) (.k 8))
-private noncomputable def fr577:FQ.R:=.lt (.v 3) (.k 4)
-private noncomputable def fr578:FQ.R:=.ge (.v 12) (.k 4)
-private noncomputable def fr579:FQ.R:=.ge (.v 13) (.k 1)
-private noncomputable def fr580:FQ.R:=.le (.k 0) (.neg (.sub (.add (.sub (.sub (.mul 2 (.v 13)) (.v 11)) (.v 0)) (.v 1)) (.v 3)))
-private noncomputable def fr581:FQ.R:=.le (.k 0) (.sub (.neg (.k 1)) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 110 (.v 0)) (.mul 28 (.v 1))) (.mul (-59) (.v 2))) (.mul (-47) (.v 3))) (.mul (-30) (.v 4))) (.mul 276 (.v 5))) (.mul (-97) (.v 6))) (.mul (-157) (.v 7))) (.mul 20 (.mul 2 (.v 8)))) (.mul 12 (.mul 2 (.v 9)))) (.mul 15 (.mul 16 (.v 10)))) (.mul 23 (.v 14))))
-private noncomputable def fr582:FQ.R:=.le (.k 0) (.v 14)
-private noncomputable def fr583:FQ.R:=.ge (.v 0) (.k 4)
-private noncomputable def fr584:FQ.R:=.le (.k 0) (.sub (.neg (.k 1)) (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul 110 (.v 0)) (.mul 28 (.v 1))) (.mul (-59) (.v 2))) (.mul (-47) (.v 3))) (.mul (-30) (.v 4))) (.mul 276 (.v 5))) (.mul (-97) (.v 6))) (.mul (-157) (.v 7))) (.mul 20 (.mul 2 (.v 8)))) (.mul 12 (.mul 2 (.v 9)))) (.mul 15 (.mul 16 (.v 10)))) (.mul 23 (.v 11))))
-private noncomputable def fr585:FQ.R:=.le (.k 0) (.neg (.sub (.v 4) (.mul 8 (.v 13))))
-private noncomputable def fr586:FQ.R:=.lt (.v 13) (.k 4)
-private noncomputable def fr587:FQ.R:=.le (.k 0) (.sub (.add (.k 15) (.mul 16 (.v 10))) (.v 4))
-private noncomputable def fr588:FQ.R:=.ge (.v 13) (.k 4)
-private noncomputable def fr589:FQ.R:=.le (.k 0) (.sub (.v 4) (.mul 8 (.v 13)))
-private noncomputable def fr590:FQ.R:=.le (.k 0) (.add (.add (.sub (.sub (.mul 2 (.v 8)) (.v 7)) (.mul 2 (.v 3))) (.v 2)) (.v 1))
-private noncomputable def fr591:FQ.R:=.le (.k 0) (.sub (.k 3) (.v 8))
-private noncomputable def fr592:FQ.R:=.le (.k 0) (.sub (.v 3) (.k 8))
-private noncomputable def fr593:FQ.R:=.lt (.v 8) (.k 4)
-private noncomputable def fr594:FQ.R:=.le (.k 0) (.add (.add (.sub (.sub (.mul 2 (.v 7)) (.v 5)) (.mul 2 (.v 4))) (.v 3)) (.v 1))
-private noncomputable def fr595:FQ.R:=.le (.k 0) (.neg (.sub (.sub (.v 1) (.v 2)) (.mul 2 (.v 6))))
-private noncomputable def fr596:FQ.R:=.le (.k 0) (.sub (.k 3) (.v 7))
-private noncomputable def fr597:FQ.R:=.lt (.v 6) (.k 3)
-private noncomputable def fr598:FQ.R:=.le (.k 0) (.add (.add (.sub (.sub (.mul 2 (.v 14)) (.v 12)) (.mul 2 (.v 4))) (.v 3)) (.v 1))
-private noncomputable def fr599:FQ.R:=.le (.k 0) (.sub (.k 3) (.v 14))
-private noncomputable def fr600:FQ.R:=.le (.k 0) (.sub (.sub (.v 1) (.v 2)) (.mul 2 (.v 13)))
-private noncomputable def fr601:FQ.R:=.le (.k 0) (.v 12)
-private noncomputable def fr602:FQ.R:=.lt (.v 1) (.k 7)
-private noncomputable def fr603:FQ.R:=.ge (.v 1) (.k 7)
-private noncomputable def fr604:FQ.R:=.le (.k 0) (.add (.add (.sub (.sub (.mul 2 (.v 13)) (.v 12)) (.mul 2 (.v 4))) (.v 3)) (.v 1))
-private noncomputable def fr605:FQ.R:=.le (.k 0) (.sub (.k 3) (.v 13))
-private noncomputable def fr606:FQ.R:=.le (.k 0) (.sub (.mul 2 (.v 8)) (.k 4))
-private noncomputable def fr607:FQ.R:=.ge (.v 0) (.k 3)
-private noncomputable def fr608:FQ.R:=.le (.k 0) (.sub (.mul 2 (.v 0)) (.k 12))
-private noncomputable def fr609:FQ.R:=.lt (.v 4) (.k 23)
-private noncomputable def fr610:FQ.R:=.ge (.v 0) (.k 23)
-private noncomputable def fr611:FQ.R:=.lt (.v 1) (.k 3)
-private noncomputable def fr612:FQ.R:=.ge (.v 12) (.k 3)
-private noncomputable def fr613:FQ.R:=.lt (.v 1) (.k 4)
-private noncomputable def fr614:FQ.R:=.lt (.v 8) (.k 11)
-private noncomputable def fr615:FQ.R:=.lt (.v 8) (.k 12)
-private noncomputable def fr616:FQ.R:=.ge (.v 12) (.k 1)
-private noncomputable def fr617:FQ.R:=.ge (.v 8) (.k 11)
-private noncomputable def fr618:FQ.R:=.ge (.v 1) (.k 4)
-private noncomputable def fr619:FQ.R:=.lt (.v 12) (.k 4)
-private noncomputable def fr620:FQ.R:=.ge (.v 8) (.k 12)
-private noncomputable def fr621:FQ.R:=.lt (.v 4) (.k 47)
-private noncomputable def fr622:FQ.R:=.ge (.v 0) (.k 47)
-private noncomputable def fr623:FQ.R:=.ge (.v 2) (.k 6)
-private noncomputable def fr624:FQ.R:=.ge (.v 10) (.k 3)
-private noncomputable def fr625:FQ.R:=.ge (.v 8) (.k 4)
-private noncomputable def fr626:FQ.R:=.le (.k 0) (.add (.add (.sub (.mul 4 (.v 12)) (.mul 2 (.v 4))) (.v 1)) (.v 5))
-private noncomputable def fr627:FQ.R:=.le (.k 0) (.sub (.k 3) (.v 0))
-private noncomputable def fr628:FQ.R:=.le (.k 0) (.add (.add (.sub (.mul 4 (.v 13)) (.mul 2 (.v 4))) (.v 1)) (.v 5))
-private noncomputable def fr629:FQ.R:=.le (.k 0) (.sub (.sub (.v 1) (.v 2)) (.mul 2 (.v 7)))
-private noncomputable def fr630:FQ.R:=.ge (.v 4) (.k 2)
-private noncomputable def fr631:FQ.R:=.le (.k 0) (.add (.add (.sub (.mul 4 (.v 5)) (.mul 2 (.v 1))) (.v 0)) (.v 2))
-private noncomputable def fr632:FQ.R:=.le (.k 0) (.sub (.k 3) (.v 5))
-private noncomputable def fr633:FQ.R:=.le (.k 0) (.sub (.v 1) (.mul 8 (.v 4)))
-private noncomputable def fr634:FQ.R:=.le (.k 0) (.sub (.k 3) (.v 12))
-private noncomputable def fr635:FQ.R:=.lt (.v 1) (.k 5)
-private noncomputable def fr636:FQ.R:=.ge (.v 15) (.k 0)
-private noncomputable def fr637:FQ.R:=.le (.k 0) (.add (.add (.sub (.mul 4 (.v 16)) (.mul 2 (.v 4))) (.v 1)) (.v 5))
-private noncomputable def fr638:FQ.R:=.le (.k 0) (.neg (.sub (.add (.sub (.sub (.mul 2 (.v 13)) (.v 14)) (.v 0)) (.v 1)) (.v 3)))
-private noncomputable def fr639:FQ.R:=.le (.k 0) (.neg (.v 13))
-private noncomputable def fr640:FQ.R:=.le (.k 0) (.neg (.v 14))
-private noncomputable def fr641:FQ.R:=.le (.k 0) (.sub (.add (.v 8) (.v 13)) (.mul 2 (.v 15)))
-private noncomputable def fr642:FQ.R:=.le (.k 0) (.sub (.k 3) (.v 16))
-private noncomputable def fr643:FQ.R:=.ge (.v 4) (.k 9)
-private noncomputable def fr644:FQ.R:=.lt (.v 2) (.k 3)
-private noncomputable def fr645:FQ.R:=.ge (.v 1) (.k 5)
-private noncomputable def fr646:FQ.R:=.le (.k 0) (.add (.sub (.sub (.v 3) (.mul 2 (.v 4))) (.v 12)) (.v 1))
-private noncomputable def fr647:FQ.R:=.le (.k 0) (.sub (.add (.sub (.sub (.mul 2 (.v 14)) (.v 13)) (.v 0)) (.v 1)) (.v 3))
-private noncomputable def fr648:FQ.R:=.le (.k 0) (.v 13)
-private noncomputable def fr649:FQ.R:=.lt (.v 14) (.k 6)
-private noncomputable def fr650:FQ.R:=.ge (.v 14) (.k 3)
-private noncomputable def fr651:FQ.R:=.le (.k 0) (.sub (.add (.sub (.sub (.mul 2 (.v 15)) (.v 13)) (.v 0)) (.v 1)) (.v 3))
-private noncomputable def fr652:FQ.R:=.le (.k 0) (.sub (.sub (.v 1) (.v 2)) (.mul 2 (.v 14)))
-private noncomputable def fr653:FQ.R:=.lt (.v 15) (.k 5)
-private noncomputable def fr654:FQ.R:=.le (.k 0) (.add (.sub (.k 1) (.v 11)) (.mul 2 (.v 12)))
-private noncomputable def fr655:FQ.R:=.le (.k 0) (.add (.sub (.sub (.v 3) (.mul 2 (.v 4))) (.v 8)) (.v 1))
-private noncomputable def fr656:FQ.R:=.le (.k 0) (.sub (.add (.sub (.sub (.mul 2 (.v 11)) (.v 9)) (.v 0)) (.v 1)) (.v 3))
-private noncomputable def fr657:FQ.R:=.lt (.v 10) (.k 4)
-private noncomputable def fr658:FQ.R:=.le (.k 0) (.neg (.sub (.sub (.v 1) (.v 2)) (.mul 2 (.v 13))))
-private noncomputable def fr659:FQ.R:=.le (.k 0) (.add (.sub (.k 1) (.v 15)) (.mul 2 (.v 16)))
-private noncomputable def fr660:FQ.R:=.le (.k 0) (.neg (.sub (.v 4) (.mul 8 (.v 14))))
-private noncomputable def fr661:FQ.R:=.le (.k 0) (.sub (.add (.sub (.sub (.mul 2 (.v 15)) (.v 12)) (.v 0)) (.v 1)) (.v 3))
-private noncomputable def fr662:FQ.R:=.lt (.v 14) (.k 2)
-private noncomputable def fr663:FQ.R:=.lt (.v 16) (.k 2)
-private noncomputable def fr664:FQ.R:=.lt (.v 2) (.k 4)
-private noncomputable def fr665:FQ.R:=.le (.k 0) (.neg (.add (.sub (.sub (.v 2) (.mul 2 (.v 3))) (.v 4)) (.v 1)))
-private noncomputable def fr666:FQ.R:=.le (.k 0) (.neg (.sub (.add (.sub (.sub (.mul 2 (.v 7)) (.v 5)) (.v 0)) (.v 1)) (.v 2)))
-private noncomputable def fr667:FQ.R:=.le (.k 0) (.neg (.sub (.v 3) (.mul 8 (.v 6))))
-private noncomputable def fr668:FQ.R:=.le (.k 0) (.neg (.v 4))
-private noncomputable def fr669:FQ.R:=.le (.k 0) (.sub (.v 7) (.mul 2 (.v 8)))
-private noncomputable def fr670:FQ.R:=.ge (.v 15) (.k 2)
-private noncomputable def fr671:FQ.R:=.le (.k 0) (.neg (.sub (.add (.sub (.sub (.mul 2 (.v 14)) (.v 12)) (.v 0)) (.v 1)) (.v 3)))
-private noncomputable def fr672:FQ.R:=.le (.k 0) (.neg (.v 12))
-private noncomputable def fr673:FQ.R:=.le (.k 0) (.sub (.add (.v 8) (.v 14)) (.mul 2 (.v 15)))
-private noncomputable def fr674:FQ.R:=.lt (.v 14) (.k 5)
-private noncomputable def fr675:FQ.R:=.le (.k 0) (.neg (.sub (.add (.sub (.sub (.mul 2 (.v 9)) (.v 8)) (.v 0)) (.v 1)) (.v 2)))
-private noncomputable def fr676:FQ.R:=.le (.k 0) (.sub (.v 6) (.k 1))
-private noncomputable def fr677:FQ.R:=.le (.k 0) (.sub (.v 9) (.mul 2 (.v 10)))
-private noncomputable def fr678:FQ.R:=.lt (.v 13) (.k 5)
-private noncomputable def fr679:FQ.R:=.le (.k 0) (.neg (.add (.sub (.sub (.v 3) (.mul 2 (.v 4))) (.v 12)) (.v 1)))
-private noncomputable def fr680:FQ.R:=.le (.k 0) (.sub (.add (.k 1) (.mul 2 (.v 9))) (.v 12))
-private noncomputable def fr681:FQ.R:=.ge (.v 15) (.k 5)
-private noncomputable def fr682:FQ.R:=.le (.k 0) (.neg (.sub (.add (.sub (.sub (.mul 2 (.v 15)) (.v 12)) (.v 0)) (.v 1)) (.v 3)))
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-@[reducible] private noncomputable def frc1000:List FQ.C:=[⟨[fr353,fr554],[1,1]⟩,⟨[fr608,fr566],[1,2]⟩,⟨[fr583,fr627],[1,1]⟩,⟨[fr554,fr296],[1,1]⟩,⟨[fr499,fr554],[1,1]⟩,⟨[fr499,fr342],[1,1]⟩]
-private theorem frk1000:FQ.allOk 1 frc1000=true:=by decide +kernel
-@[reducible] private noncomputable def frc2000:List FQ.C:=[⟨[fr450,fr2,fr400],[1,1,16]⟩,⟨[fr450,fr476,fr400],[1,1,16]⟩,⟨[fr484,fr485,fr338],[1,1,8]⟩,⟨[fr494,fr484,fr338],[1,1,8]⟩,⟨[fr544,fr484,fr338],[1,1,8]⟩,⟨[fr547,fr2,fr400],[1,1,2]⟩,⟨[fr547,fr50,fr33],[1,1,2]⟩,⟨[fr572,fr120,fr41],[1,1,2]⟩,⟨[fr42,fr573,fr400],[1,1,2]⟩,⟨[fr499,fr573,fr33],[1,1,2]⟩,⟨[fr573,fr2,fr400],[1,1,2]⟩,⟨[fr610,fr484,fr611],[1,1,8]⟩,⟨[fr622,fr484,fr536],[1,1,8]⟩,⟨[fr527,fr573,fr611],[1,1,2]⟩]
-private theorem frk2000:FQ.allOk 2 frc2000=true:=by decide +kernel
-@[reducible] private noncomputable def frc3000:List FQ.C:=[⟨[fr341,fr342,fr47,fr51],[1,1,1,2]⟩,⟨[fr341,fr342,fr120,fr449],[1,1,1,2]⟩,⟨[fr486,fr450,fr487,fr33],[8,1,1,16]⟩,⟨[fr48,fr49,fr2,fr449],[1,1,1,2]⟩,⟨[fr307,fr450,fr487,fr338],[8,1,1,16]⟩,⟨[fr623,fr450,fr487,fr611],[8,1,1,16]⟩,⟨[fr527,fr48,fr49,fr644],[1,1,1,2]⟩,⟨[fr535,fr48,fr143,fr664],[1,1,1,2]⟩]
-private theorem frk3000:FQ.allOk 3 frc3000=true:=by decide +kernel
-@[reducible] private noncomputable def frc4000:List FQ.C:=[⟨[fr574,fr49,fr575,fr576,fr577],[1,1,1,1,2]⟩]
-private theorem frk4000:FQ.allOk 4 frc4000=true:=by decide +kernel
-@[reducible] private noncomputable def frc5000:List FQ.C:=[⟨[fr505,fr506,fr121,fr17,fr507,fr51],[1,1,1,4,2,3]⟩,⟨[fr130,fr564,fr565,fr566],[1,1,2,1]⟩,⟨[fr569,fr570,fr571],[2,1,1]⟩]
-private theorem frk5000:FQ.allOk 5 frc5000=true:=by decide +kernel
-@[reducible] private noncomputable def frc6000:List FQ.C:=[⟨[fr630,fr631,fr632,fr200,fr633,fr121,fr523],[16,1,4,1,2,1,1]⟩]
-private theorem frk6000:FQ.allOk 6 frc6000=true:=by decide +kernel
-@[reducible] private noncomputable def frc7000:List FQ.C:=[⟨[fr336,fr334,fr471,fr342,fr563,fr262],[1,1,1,1,2,2]⟩]
-private theorem frk7000:FQ.allOk 7 frc7000=true:=by decide +kernel
-@[reducible] private noncomputable def frc8000:List FQ.C:=[⟨[fr470,fr336,fr334,fr471,fr342,fr262,fr472],[2,1,1,1,1,2,4]⟩,⟨[fr353,fr594,fr25,fr595,fr45,fr596,fr480,fr37,fr597],[1,1,1,2,2,2,2,1,4]⟩,⟨[fr123,fr21,fr428,fr629,fr22,fr37,fr31,fr339,fr262],[2,1,1,1,1,1,4,3,3]⟩]
-private theorem frk8000:FQ.allOk 8 frc8000=true:=by decide +kernel
-@[reducible] private noncomputable def frc9000:List FQ.C:=[⟨[fr116,fr555,fr556,fr45,fr557,fr120,fr37,fr558,fr559],[1,1,1,1,1,1,1,2,2]⟩,⟨[fr590,fr35,fr260,fr591,fr430,fr592,fr37,fr31,fr62,fr38],[1,1,2,2,6,2,2,14,1,5]⟩,⟨[fr603,fr441,fr665,fr666,fr667,fr668,fr170,fr669,fr523,fr112],[2,4,1,1,2,1,1,2,1,16]⟩]
-private theorem frk9000:FQ.allOk 9 frc9000=true:=by decide +kernel
-@[reducible] private noncomputable def frc10001:List FQ.C:=[⟨[fr324,fr458,fr186,fr26,fr453,fr171,fr459,fr457,fr460,fr2,fr461],[128,8,7,12,9,12,4,7,20,22,6]⟩,⟨[fr8,fr57,fr28,fr477,fr478,fr479,fr480,fr440,fr22,fr37,fr62],[64,8,5,1,2,5,1,3,2,10,2]⟩,⟨[fr481,fr57,fr482,fr28,fr483,fr478,fr46,fr480,fr440,fr22,fr37],[1,4,2,2,3,1,1,5,2,1,3]⟩,⟨[fr488,fr489,fr21,fr481,fr482,fr28,fr478,fr440,fr120,fr22,fr37],[64,8,1,1,4,9,4,7,5,4,13]⟩,⟨[fr8,fr21,fr481,fr28,fr492,fr478,fr440,fr120,fr22,fr37,fr493],[128,1,1,9,8,4,7,13,4,21,12]⟩,⟨[fr8,fr489,fr21,fr28,fr478,fr480,fr440,fr22,fr37,fr62,fr495],[96,10,1,7,3,1,5,3,6,1,8]⟩,⟨[fr519,fr520,fr521,fr26,fr428,fr522,fr22,fr37,fr31,fr523,fr262],[2,2,1,1,1,1,1,1,4,3,3]⟩,⟨[fr560,fr360,fr451,fr561,fr453,fr562,fr456,fr120,fr22,fr19],[2,1,2,1,1,3,1,1,7,3]⟩]
-private theorem frk10001:FQ.allOk 10 frc10001=true:=by decide +kernel
-@[reducible] private noncomputable def frc11001:List FQ.C:=[⟨[fr451,fr8,fr452,fr11,fr153,fr453,fr454,fr171,fr455,fr456,fr457,fr2],[10,64,4,6,6,3,5,1,2,5,5,9]⟩,⟨[fr162,fr8,fr44,fr462,fr153,fr453,fr455,fr456,fr457,fr2,fr31],[24,128,16,2,12,9,4,12,7,20,1]⟩,⟨[fr162,fr8,fr44,fr462,fr474,fr153,fr453,fr455,fr456,fr457,fr2],[24,128,16,1,1,12,9,4,12,7,21]⟩,⟨[fr475,fr451,fr8,fr44,fr153,fr454,fr171,fr455,fr119,fr456,fr457,fr2],[5,2,32,4,3,2,2,1,9,1,4,17]⟩,⟨[fr8,fr496,fr489,fr21,fr26,fr497,fr478,fr480,fr440,fr22,fr37,fr387],[32,6,2,5,9,24,1,11,4,1,2,7]⟩,⟨[fr392,fr441,fr8,fr496,fr25,fr28,fr497,fr478,fr22,fr31,fr62,fr339],[22,24,192,9,9,25,36,6,6,1,46,11]⟩,⟨[fr499,fr392,fr441,fr8,fr496,fr25,fr28,fr497,fr478,fr440,fr22,fr37],[8,7,16,128,6,6,9,24,4,7,4,16]⟩,⟨[fr8,fr190,fr57,fr28,fr478,fr480,fr440,fr182,fr22,fr37,fr62,fr504],[64,6,8,5,2,6,3,6,2,10,2,5]⟩,⟨[fr535,fr8,fr190,fr57,fr478,fr91,fr480,fr440,fr182,fr22,fr62,fr536],[5,32,8,4,1,10,13,4,8,1,31,25]⟩,⟨[fr535,fr8,fr57,fr539,fr28,fr478,fr91,fr46,fr54,fr440,fr37,fr390],[8,64,8,6,1,2,3,2,2,7,17,48]⟩]
-private theorem frk11001:FQ.allOk 11 frc11001=true:=by decide +kernel
-@[reducible] private noncomputable def frc11002:List FQ.C:=[⟨[fr488,fr190,fr57,fr218,fr28,fr478,fr440,fr182,fr22,fr37,fr62,fr545],[192,13,24,2,15,6,9,13,10,20,6,3]⟩,⟨[fr546,fr190,fr57,fr482,fr28,fr478,fr440,fr182,fr22,fr37,fr62],[5,1,8,4,5,2,3,1,2,10,2]⟩,⟨[fr391,fr259,fr675,fr153,fr260,fr430,fr592,fr676,fr677,fr37,fr62,fr523],[4,1,1,1,2,6,2,14,2,2,1,5]⟩]
-private theorem frk11002:FQ.allOk 11 frc11002=true:=by decide +kernel
-@[reducible] private noncomputable def frc12000:List FQ.C:=[⟨[fr8,fr490,fr489,fr25,fr28,fr491,fr478,fr480,fr440,fr182,fr22,fr37,fr62],[160,4,10,1,13,8,5,3,7,4,5,14,7]⟩,⟨[fr8,fr498,fr489,fr21,fr388,fr45,fr491,fr478,fr46,fr480,fr440,fr390,fr387],[32,17,2,5,11,10,68,1,9,33,4,22,7]⟩]
-private theorem frk12000:FQ.allOk 12 frc12000=true:=by decide +kernel
-@[reducible] private noncomputable def frc12001:List FQ.C:=[⟨[fr391,fr441,fr8,fr498,fr21,fr28,fr491,fr478,fr305,fr54,fr440,fr37,fr387],[16,16,128,6,2,9,24,4,8,12,7,16,1]⟩,⟨[fr214,fr190,fr57,fr482,fr28,fr478,fr46,fr534,fr182,fr22,fr31,fr62,fr530],[40,3,4,2,5,1,1,5,3,1,1,12,5]⟩,⟨[fr541,fr8,fr57,fr542,fr109,fr218,fr28,fr478,fr91,fr440,fr22,fr37,fr543],[148,512,64,74,74,14,3,16,33,61,44,51,104]⟩,⟨[fr314,fr451,fr8,fr548,fr153,fr453,fr454,fr171,fr549,fr456,fr296,fr457,fr22],[24,52,240,20,30,45,22,33,1,26,67,52,23]⟩,⟨[fr583,fr314,fr8,fr57,fr28,fr477,fr45,fr584,fr479,fr283,fr440,fr61,fr62],[12,240,24,40,49,2,59,1,26,81,48,23,39]⟩,⟨[fr42,fr391,fr43,fr8,fr489,fr25,fr587,fr28,fr45,fr584,fr46,fr440,fr61],[40,80,82,24,20,8,10,39,59,1,1,58,23]⟩,⟨[fr499,fr314,fr8,fr25,fr45,fr606,fr584,fr440,fr61,fr37,fr536,fr493,fr359],[157,240,24,47,59,20,1,97,23,179,19,30,157]⟩,⟨[fr645,fr314,fr162,fr8,fr21,fr28,fr45,fr606,fr584,fr440,fr61,fr37,fr493],[100,720,157,72,16,157,177,60,3,134,69,223,90]⟩]
-private theorem frk12001:FQ.allOk 12 frc12001=true:=by decide +kernel
-@[reducible] private noncomputable def frc13000:List FQ.C:=[⟨[fr8,fr462,fr463,fr153,fr464,fr465,fr453,fr171,fr466,fr457,fr31,fr467,fr359],[128,22,8,12,12,8,9,20,4,7,21,24,16]⟩,⟨[fr468,fr451,fr8,fr462,fr469,fr153,fr465,fr453,fr466,fr456,fr457,fr2,fr31],[16,24,128,2,8,12,8,9,4,12,7,20,1]⟩,⟨[fr524,fr43,fr8,fr190,fr57,fr525,fr28,fr478,fr53,fr440,fr182,fr22,fr62,fr526],[10,10,64,1,8,4,5,2,5,3,1,7,2,32]⟩]
-private theorem frk13000:FQ.allOk 13 frc13000=true:=by decide +kernel
-@[reducible] private noncomputable def frc13001:List FQ.C:=[⟨[fr527,fr524,fr8,fr190,fr57,fr525,fr28,fr478,fr53,fr54,fr440,fr182,fr37,fr526],[2,22,128,1,16,10,9,4,11,15,7,1,22,80]⟩,⟨[fr535,fr537,fr8,fr57,fr511,fr26,fr512,fr478,fr440,fr182,fr22,fr37,fr513,fr538],[7,1,32,4,3,9,2,1,4,2,1,10,24,4]⟩,⟨[fr157,fr324,fr8,fr26,fr464,fr465,fr453,fr171,fr567,fr457,fr22,fr467,fr568],[223,480,48,60,98,40,179,118,2,15,402,196,82]⟩,⟨[fr391,fr215,fr8,fr489,fr21,fr587,fr28,fr584,fr72,fr61,fr31,fr62,fr38,fr19],[80,118,24,20,51,10,98,1,59,23,1,235,137,38]⟩,⟨[fr314,fr215,fr8,fr21,fr28,fr492,fr584,fr72,fr440,fr61,fr37,fr62,fr38,fr493],[240,118,24,31,78,20,1,59,19,23,23,155,77,30]⟩,⟨[fr363,fr528,fr8,fr489,fr21,fr28,fr45,fr584,fr529,fr440,fr61,fr37,fr62,fr593],[720,80,72,100,16,157,177,3,10,134,69,123,157,80]⟩,⟨[fr353,fr363,fr215,fr8,fr489,fr25,fr28,fr45,fr584,fr72,fr440,fr61,fr37,fr609],[157,960,2,96,80,31,157,235,4,1,231,92,322,40]⟩,⟨[fr353,fr363,fr612,fr8,fr489,fr25,fr28,fr45,fr584,fr529,fr440,fr61,fr613,fr614],[157,960,2256,96,402,31,157,236,4,282,231,92,321,644]⟩,⟨[fr618,fr363,fr8,fr489,fr21,fr525,fr28,fr45,fr584,fr440,fr61,fr62,fr339,fr619],[81,480,48,40,65,20,159,118,2,35,46,322,163,160]⟩,⟨[fr499,fr363,fr8,fr489,fr25,fr525,fr28,fr45,fr584,fr440,fr61,fr37,fr619,fr615],[157,960,96,81,31,39,157,236,4,231,92,321,312,2]⟩,⟨[fr353,fr391,fr215,fr8,fr489,fr25,fr28,fr45,fr584,fr72,fr440,fr61,fr37,fr621],[157,960,2,96,80,31,157,235,4,1,231,92,322,40]⟩,⟨[fr353,fr624,fr215,fr8,fr489,fr25,fr587,fr28,fr45,fr584,fr72,fr440,fr61,fr37],[157,320,2,96,80,31,40,157,235,4,1,231,92,322]⟩,⟨[fr353,fr314,fr215,fr8,fr25,fr28,fr45,fr492,fr584,fr72,fr440,fr61,fr37,fr493],[157,960,162,96,31,157,155,80,4,81,231,92,402,120]⟩,⟨[fr314,fr8,fr626,fr489,fr21,fr28,fr45,fr584,fr46,fr480,fr61,fr62,fr38,fr619],[240,24,58,20,50,97,59,1,93,106,23,324,134,232]⟩,⟨[fr391,fr215,fr43,fr8,fr489,fr21,fr587,fr28,fr45,fr584,fr72,fr440,fr61,fr62],[240,80,163,72,60,16,30,157,137,3,40,134,69,157]⟩,⟨[fr537,fr314,fr8,fr626,fr489,fr21,fr28,fr45,fr634,fr584,fr46,fr61,fr62,fr339],[53,240,24,5,20,50,97,59,20,1,40,23,271,134]⟩,⟨[fr499,fr314,fr643,fr8,fr626,fr25,fr45,fr634,fr606,fr584,fr440,fr61,fr536,fr359],[157,240,328,24,179,47,59,716,20,1,97,23,198,157]⟩,⟨[fr314,fr643,fr162,fr8,fr626,fr21,fr28,fr45,fr634,fr606,fr584,fr440,fr61,fr37],[720,110,157,72,100,16,157,177,400,60,3,134,69,123]⟩]
-private theorem frk13001:FQ.allOk 13 frc13001=true:=by decide +kernel
-@[reducible] private noncomputable def frc13002:List FQ.C:=[⟨[fr654,fr655,fr388,fr28,fr656,fr45,fr480,fr31,fr62,fr18,fr32,fr657,fr526,fr19],[4,3,5,1,2,5,6,1,4,3,2,10,8,3]⟩]
-private theorem frk13002:FQ.allOk 13 frc13002=true:=by decide +kernel
-@[reducible] private noncomputable def frc14000:List FQ.C:=[⟨[fr290,fr451,fr8,fr469,fr11,fr153,fr453,fr473,fr454,fr171,fr466,fr456,fr457,fr2],[16,10,64,4,6,6,3,8,5,1,2,5,5,9]⟩,⟨[fr508,fr509,fr8,fr510,fr57,fr511,fr28,fr512,fr478,fr440,fr182,fr22,fr37,fr513,fr514],[14,13,128,24,16,12,9,12,4,7,12,4,22,96,48]⟩,⟨[fr508,fr515,fr8,fr190,fr28,fr516,fr517,fr478,fr480,fr440,fr182,fr61,fr22,fr37,fr518],[15,64,256,13,18,11,32,8,2,14,13,11,8,44,54]⟩,⟨[fr531,fr8,fr532,fr511,fr109,fr218,fr517,fr478,fr91,fr533,fr440,fr22,fr62,fr530,fr513],[64,64,16,18,16,3,8,2,5,24,8,8,2,6,144]⟩,⟨[fr528,fr190,fr57,fr482,fr28,fr501,fr478,fr529,fr440,fr182,fr61,fr22,fr37,fr62,fr540],[24,2,4,2,3,1,1,3,1,2,1,1,4,3,2]⟩,⟨[fr363,fr215,fr8,fr489,fr21,fr585,fr28,fr584,fr72,fr61,fr31,fr62,fr38,fr586,fr19],[240,118,24,20,51,10,98,1,59,23,1,235,137,80,38]⟩,⟨[fr363,fr215,fr43,fr8,fr489,fr21,fr585,fr28,fr45,fr584,fr72,fr440,fr61,fr62,fr586],[720,80,163,72,60,16,30,157,137,3,40,134,69,157,240]⟩,⟨[fr215,fr588,fr8,fr489,fr21,fr587,fr28,fr584,fr46,fr72,fr589,fr61,fr31,fr62,fr41],[118,40,24,20,51,15,98,1,38,59,5,23,1,273,137]⟩,⟨[fr603,fr314,fr8,fr604,fr21,fr28,fr45,fr605,fr606,fr584,fr440,fr61,fr601,fr62,fr55],[81,480,48,30,55,179,118,60,40,2,15,46,30,402,193]⟩,⟨[fr607,fr314,fr8,fr604,fr25,fr28,fr45,fr605,fr606,fr584,fr440,fr61,fr601,fr37,fr62],[25,240,24,15,13,49,59,30,20,1,48,23,15,81,39]⟩]
-private theorem frk14000:FQ.allOk 14 frc14000=true:=by decide +kernel
-@[reducible] private noncomputable def frc14001:List FQ.C:=[⟨[fr353,fr363,fr531,fr8,fr489,fr25,fr66,fr45,fr584,fr46,fr589,fr440,fr61,fr231,fr615],[157,240,2448,24,336,47,355,414,1,157,306,97,23,710,632]⟩,⟨[fr353,fr363,fr616,fr617,fr8,fr585,fr28,fr45,fr584,fr72,fr440,fr61,fr37,fr62,fr586],[16,240,56,40,24,30,47,31,1,28,50,23,85,31,240]⟩,⟨[fr353,fr363,fr215,fr620,fr8,fr25,fr585,fr28,fr45,fr584,fr72,fr440,fr61,fr37,fr586],[157,960,162,160,96,31,120,157,155,4,81,231,92,402,960]⟩,⟨[fr314,fr625,fr8,fr604,fr25,fr28,fr45,fr605,fr584,fr480,fr440,fr61,fr601,fr37,fr62],[240,40,24,20,8,59,59,40,1,10,38,23,20,61,79]⟩,⟨[fr353,fr314,fr8,fr628,fr489,fr25,fr66,fr45,fr605,fr584,fr46,fr480,fr440,fr61,fr526],[157,240,24,316,20,47,355,414,1264,1,157,622,97,23,710]⟩,⟨[fr353,fr314,fr528,fr43,fr8,fr585,fr28,fr45,fr606,fr584,fr72,fr440,fr61,fr62,fr514],[16,240,56,85,24,30,47,31,20,1,28,50,23,31,240]⟩,⟨[fr499,fr314,fr528,fr8,fr628,fr489,fr25,fr28,fr605,fr584,fr72,fr440,fr61,fr37,fr635],[157,960,472,96,20,80,31,157,80,4,236,231,92,302,255]⟩,⟨[fr314,fr612,fr8,fr21,fr585,fr28,fr45,fr606,fr584,fr72,fr440,fr61,fr37,fr62,fr514],[720,200,72,16,90,157,77,60,3,100,134,69,223,157,720]⟩,⟨[fr528,fr8,fr628,fr21,fr587,fr28,fr45,fr605,fr606,fr584,fr529,fr440,fr61,fr37,fr62],[1240,72,100,16,45,157,177,400,60,3,155,134,69,123,157]⟩,⟨[fr353,fr314,fr625,fr8,fr628,fr25,fr66,fr28,fr45,fr584,fr480,fr440,fr61,fr526,fr586],[157,960,160,96,402,31,321,157,557,4,684,231,92,642,1608]⟩,⟨[fr314,fr528,fr625,fr8,fr628,fr21,fr28,fr45,fr584,fr72,fr440,fr61,fr37,fr62,fr586],[720,110,120,72,45,16,157,122,3,55,134,69,178,157,180]⟩,⟨[fr314,fr8,fr646,fr57,fr658,fr28,fr45,fr584,fr46,fr480,fr61,fr601,fr62,fr566,fr586],[240,24,50,40,22,97,81,1,15,70,23,50,246,84,44]⟩,⟨[fr314,fr8,fr646,fr57,fr658,fr28,fr45,fr584,fr480,fr440,fr61,fr601,fr62,fr566,fr678],[480,48,85,80,29,179,147,2,110,15,46,85,402,138,58]⟩,⟨[fr583,fr505,fr314,fr8,fr57,fr679,fr585,fr680,fr28,fr45,fr584,fr283,fr440,fr61,fr514],[126,143,960,34,160,31,182,31,157,236,4,402,231,92,1456]⟩]
-private theorem frk14001:FQ.allOk 14 frc14001=true:=by decide +kernel
-@[reducible] private noncomputable def frc15000:List FQ.C:=[⟨[fr8,fr500,fr190,fr57,fr66,fr28,fr501,fr45,fr478,fr480,fr182,fr61,fr31,fr62,fr502,fr503],[96,26,21,12,25,14,13,22,3,33,21,13,2,29,50,52]⟩,⟨[fr527,fr8,fr500,fr190,fr57,fr525,fr26,fr501,fr478,fr440,fr182,fr61,fr22,fr37,fr526,fr503],[15,64,10,1,8,4,18,5,2,8,1,5,2,20,32,20]⟩,⟨[fr528,fr500,fr190,fr57,fr482,fr28,fr501,fr478,fr529,fr182,fr61,fr22,fr31,fr62,fr530,fr503],[224,2,17,24,12,28,1,6,28,17,1,6,4,58,25,4]⟩,⟨[fr363,fr290,fr360,fr451,fr8,fr550,fr551,fr153,fr453,fr552,fr553,fr456,fr457,fr22,fr19],[48,180,23,282,480,40,45,60,179,2,90,141,15,402,223]⟩,⟨[fr314,fr578,fr579,fr8,fr57,fr580,fr10,fr28,fr477,fr45,fr581,fr72,fr440,fr582,fr62,fr566],[480,162,110,48,80,55,55,179,30,37,2,81,15,46,402,193]⟩,⟨[fr314,fr531,fr8,fr598,fr489,fr21,fr28,fr599,fr584,fr600,fr440,fr61,fr601,fr37,fr62,fr602],[240,118,24,5,20,2,54,10,1,59,43,23,5,51,59,54]⟩,⟨[fr515,fr8,fr598,fr489,fr587,fr28,fr45,fr599,fr584,fr589,fr440,fr61,fr601,fr37,fr62],[168,24,8,20,15,55,59,16,1,21,42,23,8,49,63]⟩,⟨[fr314,fr8,fr646,fr57,fr28,fr647,fr45,fr584,fr46,fr480,fr61,fr601,fr648,fr62,fr536,fr649],[240,24,134,40,97,84,59,1,15,238,23,134,84,246,190,168]⟩,⟨[fr527,fr314,fr528,fr646,fr57,fr680,fr28,fr647,fr45,fr584,fr283,fr440,fr61,fr648,fr62,fr649],[25,240,27,15,40,12,49,13,59,1,81,48,23,13,39,26]⟩]
-private theorem frk15000:FQ.allOk 15 frc15000=true:=by decide +kernel
-@[reducible] private noncomputable def frc16000:List FQ.C:=[⟨[fr314,fr650,fr8,fr646,fr57,fr28,fr651,fr584,fr652,fr480,fr440,fr61,fr601,fr648,fr62,fr602,fr653],[480,236,48,223,80,179,138,2,118,386,15,46,223,138,402,423,276]⟩,⟨[fr603,fr314,fr670,fr8,fr671,fr585,fr672,fr28,fr673,fr45,fr584,fr283,fr440,fr61,fr62,fr514,fr674],[100,720,240,72,16,90,16,157,120,177,3,223,134,69,157,720,88]⟩,⟨[fr537,fr314,fr531,fr681,fr8,fr57,fr682,fr660,fr672,fr28,fr584,fr600,fr440,fr61,fr62,fr523,fr662],[23,480,236,170,48,80,85,60,85,179,2,118,15,46,402,223,480]⟩]
-private theorem frk16000:FQ.allOk 16 frc16000=true:=by decide +kernel
-@[reducible] private noncomputable def frc17000:List FQ.C:=[⟨[fr528,fr636,fr8,fr637,fr638,fr639,fr640,fr587,fr28,fr641,fr45,fr642,fr584,fr529,fr440,fr61,fr37,fr62],[1240,240,72,100,16,88,16,45,157,120,177,400,3,155,134,69,123,157]⟩,⟨[fr583,fr314,fr43,fr8,fr659,fr57,fr658,fr660,fr661,fr45,fr584,fr46,fr440,fr61,fr601,fr586,fr662,fr663],[157,240,336,24,94,40,19,30,47,78,1,157,97,23,47,38,240,188]⟩]
-private theorem frk17000:FQ.allOk 17 frc17000=true:=by decide +kernel
-end ProximityPrize.SubmissionBinaryLower
-
-
-set_option autoImplicit false
-namespace ProximityPrize.SubmissionBinaryLower.T60
-open AstraLog6430
-set_option maxHeartbeats 28000000
-set_option maxRecDepth 6800
-variable {i b v k r e w g a z u n D y:ℤ} {j:ℕ}
-theorem frz3low67 (mid:Middle69 i v k r e w g a) (pol:g=0 → w≤0 ∨ 1≤ i ∨ 2≤ a) (src:g=0 → e=1 → i+v=0)
-  (ft:Frame 3 1 i b v k r e w g a z u n D) (hf:HFlat g z u n (2*D)) :
-  0≤6*k+2*r-2*e-2*w-3*g+15*i-5*b-9*v+2*(2*D)+2*(g-g%16)+3*(if 0<g then e else 0):=by
- obtain ⟨st,an,zn,gd,zd,ord,lo,cs⟩:=ft
- obtain ⟨ii,bi,bn,vn,iv,en,eu,er,rn,ki,so⟩:=st
- obtain ⟨ms,mt,mz,ml⟩:=mid
- norm_num at ord cs gd zd
- let c:=g-g%16
- have hc:c=g-g%16:=rfl
- unfold HFlat at hf
- rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,ht⟩
- ·have pl:=pol g0
-  have sc:=src g0
-  have sm0:=mz g0
-  have st3:=mt g0
-  rw[if_neg (by clear * - g0;omega : ¬0<g)]
-  have h0 : 0≤ i := by clear * - ii;omega
-  have h1 : 0≤ i-b := by clear * - bi;omega
-  have h3 : 0≤ v := by clear * - vn;omega
-  have h4 : 0≤1-i-v := by clear * - iv;omega
-  have h6 : 0≤1-e := by clear * - eu;omega
-  have h8 : 0≤ k+i := by clear * - ki;omega
-  have h9 : 0≤2*k-w-4*v+3*i-b := by clear * - so;omega
-  have h10 : 0≤ a := by clear * - an;omega
-  have h11 : 0≤ r-e := by clear * - er rn en eu;omega
-  have h12 : 0≤ r-e-2*((r-e)/2) ∧ 0≤-(r-e-2*((r-e)/2)) := by clear * - er;omega
-  have h16 : 0≤(k-r+w)-k+r-w ∧ 0≤-((k-r+w)-k+r-w) := by omega
-  have h17 : 0≤(2*D)-2*D ∧ 0≤-((2*D)-2*D) := by omega
-  have h21 : 0≤(2*D)+2 := by omega
-  have h26 : 0≤(0:ℤ) ∧ 0≤-((0:ℤ)) := by omega
-  have h31 : 0≤ k-a-2*g+2*w ∨ 0≤2*k-r+2*w := by clear * - ms;omega
-  have h32 : 0≤ g ∧ 0≤-(g) := by omega
-  have h33 : 0≤ r+i-w := by omega
-  have h35 : 0≤-v ∨ 0≤ r-2 ∧ 0≤-w := by omega
-  have h37 : 0≤(2*D)+(k-r+w) ∨ 0≤(2*D)-(k-r+w) := by omega
-  have h39 : 0≤ c := by clear * - hc gd g0;omega
-  by_contra! bad69
-  have bad : 0≤-1-(6*k+2*r-2*e-2*w-3*g+15*i-5*b-9*v+2*(2*D)+2*c+3*(0:ℤ)) := by clear * - bad69 hc;omega
-  rcases h31 with h31|h31
-  ·rcases h37 with h37|h37
-   ·rcases h35 with h35|h35
-    ·linarith only[bad,h0,h1,h11,h16,h26,h32,h33,h35,h37,h39,h9]
-    ·linarith only[bad,h0,h1,h16,h26,h32,h35,h37,h39,h4,h6,h9]
-   ·rcases lt_or_ge (2*D) (0) with hh3|hh3
-    ·rcases lt_or_ge D (0) with hh4|hh4
-     ·rcases lt_or_ge ((r-e)/2) (1) with hh5|hh5
-      ·linarith only[bad,h10,h12,h16,h17,h26,h3,h31,h32,h37,h39,h6,h9,hh4,hh5]
-      ·linarith only[bad,h0,h1,h10,h12,h21,h26,h31,h32,h39,h8,h9,hh5]
-     ·linarith only[h17,hh3,hh4]
-    ·linarith only[bad,h0,h1,h10,h11,h26,h31,h32,h39,h8,h9,hh3]
-  ·rcases h37 with h37|h37
-   ·rcases h35 with h35|h35
-    ·linarith only[bad,h0,h1,h11,h16,h26,h32,h33,h35,h37,h39,h9]
-    ·linarith only[bad,h0,h1,h16,h26,h32,h35,h37,h39,h4,h6,h9]
-   ·linarith only[bad,h0,h1,h11,h16,h26,h3,h31,h32,h37,h39,h6,h9]
- rcases ht with ⟨gr,far,fd,wf,wc⟩|⟨kn,lg,vr,un,np,nv0⟩|⟨wm,wv,wp,va⟩
- ·rw[if_pos (by clear * - ge;omega : 0<g)]
-  have h0 : 0≤ i := by clear * - ii;omega
-  have h1 : 0≤ i-b := by clear * - bi;omega
-  have h3 : 0≤ v := by clear * - vn;omega
-  have h5 : 0≤ e := by clear * - en;omega
-  have h8 : 0≤ k+i := by clear * - ki;omega
-  have h9 : 0≤2*k-w-4*v+3*i-b := by clear * - so;omega
-  have h12 : 0≤ r-e-2*((r-e)/2) ∧ 0≤-(r-e-2*((r-e)/2)) := by clear * - er;omega
-  have h16 : 0≤(k-r+w)-k+r-w ∧ 0≤-((k-r+w)-k+r-w) := by omega
-  have h18 : 0≤(k-r+w)-2*((k-r+w)/2) ∧ 0≤-((k-r+w)-2*((k-r+w)/2)) := by omega
-  have h19 : 0≤((k-r+w)/2)-2*((k-r+w)/4) ∧ 0≤1-((k-r+w)/2)+2*((k-r+w)/4) := by omega
-  have h20 : 0≤(2*D)+(k-r+w)-4*((k-r+w)/4) := by omega
-  have h21 : 0≤(2*D)+2 := by omega
-  have h26 : 0≤ e-e ∧ 0≤-(e-e) := by omega
-  have h29 : 0≤ g-8 := by omega
-  have h31 : 0≤ r-g := by omega
-  have h32 : 0≤ w+r-2*g ∨ 0≤ r+i-2*g := by omega
-  have h37 : 0≤ c := by clear * - hc gd ge;omega
-  have h38 : 0≤ c-g+8 := by clear * - hc gd ge;omega
-  have h39 : 0≤ g-8 ∧ 0≤8-g ∨ 0≤ g-16 := by omega
-  have h40 : 0≤ e-v := by omega
-  by_contra! bad69
-  have bad : 0≤-1-(6*k+2*r-2*e-2*w-3*g+15*i-5*b-9*v+2*(2*D)+2*c+3*e) := by clear * - bad69 hc;omega
-  rcases h32 with h32|h32
-  ·rcases lt_or_ge k (6) with hh1|hh1
-   ·rcases lt_or_ge w (11) with hh2|hh2
-    ·rcases lt_or_ge ((k-r+w)/2) (4) with hh3|hh3
-     ·rcases h39 with h39|h39
-      ·rcases lt_or_ge w (10) with hh6|hh6
-       ·rcases lt_or_ge v (1) with hh8|hh8
-        ·rcases lt_or_ge k (5) with hh9|hh9
-         ·rcases lt_or_ge ((k-r+w)/4) (1) with hh10|hh10
-          ·rcases lt_or_ge k (4) with hh11|hh11
-           ·rcases lt_or_ge ((r-e)/2) (5) with hh12|hh12
-            ·linarith only[bad,h12,h21,h26,h29,h3,h32,h37,h9,hh11,hh12]
-            ·rcases lt_or_ge w (7) with hh13|hh13
-             ·rcases lt_or_ge ((k-r+w)/2) (0) with hh14|hh14
-              ·rcases lt_or_ge k (3) with hh15|hh15
-               ·linarith only[bad,h0,h1,h21,h26,h29,h3,h32,h37,h5,h9,hh15]
-               ·linarith only[bad,h0,h1,h16,h18,h21,h26,h38,h39,h40,hh14,hh15,hh8]
-              ·linarith only[h12,h16,h18,h5,hh11,hh12,hh13,hh14]
-             ·linarith only[bad,h12,h21,h26,h3,h38,h39,h5,h9,hh11,hh12,hh13]
-           ·linarith only[bad,h0,h1,h16,h18,h19,h21,h26,h38,h39,h40,hh10,hh11,hh8]
-          ·linarith only[bad,h0,h1,h16,h20,h26,h29,h3,h31,h37,h5,h9,hh10,hh9]
-         ·linarith only[bad,h0,h1,h21,h26,h31,h37,h38,h40,hh6,hh8,hh9]
-        ·linarith only[bad,h0,h1,h21,h26,h29,h32,h37,h40,h9,hh1,hh8]
-       ·linarith only[bad,h0,h1,h16,h18,h21,h26,h3,h38,h39,h5,h9,hh3,hh6]
-      ·linarith only[bad,h0,h1,h21,h26,h3,h32,h38,h39,h5,h9,hh2]
-     ·linarith only[h16,h18,h29,h31,hh1,hh2,hh3]
-    ·linarith only[bad,h21,h26,h3,h31,h37,h38,h5,h9,hh1,hh2]
-   ·linarith only[bad,h0,h1,h21,h26,h31,h37,h38,h40,h9,hh1]
-  ·linarith only[bad,h0,h1,h21,h26,h29,h32,h37,h40,h8,h9]
- ·rw[if_pos (by clear * - ge;omega : 0<g)]
-  have fl:=hf un np zz
-  have h0 : 0≤ i := by clear * - ii;omega
-  have h1 : 0≤ i-b := by clear * - bi;omega
-  have h2 : 0≤ b := by clear * - bn;omega
-  have h3 : 0≤ v := by clear * - vn;omega
-  have h4 : 0≤1-i-v := by clear * - iv;omega
-  have h5 : 0≤ e := by clear * - en;omega
-  have h6 : 0≤1-e := by clear * - eu;omega
-  have h7 : 0≤ r := by clear * - rn;omega
-  have h8 : 0≤ k+i := by clear * - ki;omega
-  have h9 : 0≤2*k-w-4*v+3*i-b := by clear * - so;omega
-  have h10 : 0≤ a := by clear * - an;omega
-  have h12 : 0≤ r-e-2*((r-e)/2) ∧ 0≤-(r-e-2*((r-e)/2)) := by clear * - er;omega
-  have h24 : 0≤ c-16*(g/16) ∧ 0≤-(c-16*(g/16)) := by omega
-  have h26 : 0≤ e-e ∧ 0≤-(e-e) := by omega
-  have h27 : 0≤ g-16 ∨ 0≤(2*D)-4 := by omega
-  have h28 : 0≤ g-16 ∨ 0≤3-n ∨ 0≤(2*D)-12 := by omega
-  have h31 : 0≤ g-8 := by omega
-  have h33 : 0≤ k-r+w ∧ 0≤-(k-r+w) := by omega
-  have h36 : 0≤2*n-a-2*g+w+r ∨ 0≤4*n-2*g+r+i := by omega
-  have h37 : 0≤ r+i-g+(2*D) := by omega
-  have h39 : 0≤ c := by clear * - hc gd ge;omega
-  have h40 : 0≤ c-g+8 := by clear * - hc gd ge;omega
-  have h43 : 0≤3*k-r+3*i-b-4*v := by omega
-  have h47 : 0≤3*r-3*w-4*v+3*i-b+r := by omega
-  have h49 : 0≤ e-v := by omega
-  by_contra! bad69
-  have bad : 0≤-1-(6*k+2*r-2*e-2*w-3*g+15*i-5*b-9*v+2*(2*D)+2*c+3*e) := by clear * - bad69 hc;omega
-  rcases lt_or_ge (g/16) (1) with hh1|hh1
-  ·rcases h27 with h27|h27
-   ·linarith only[h24,h27,h40,hh1]
-   ·rcases h36 with h36|h36
-    ·rcases h28 with h28|h28|h28
-     ·linarith only[h24,h28,h40,hh1]
-     ·linarith only[bad,h0,h1,h10,h26,h27,h28,h3,h31,h33,h36,h39,h5,h9]
-     ·linarith only[bad,h0,h1,h24,h26,h28,h40,h43,h47,h5,h7,h8,hh1]
-    ·rcases lt_or_ge ((r-e)/2) (2) with hh5|hh5
-     ·rcases h28 with h28|h28|h28
-      ·linarith only[h24,h28,h40,hh1]
-      ·rcases lt_or_ge (k+i) (2) with hh7|hh7
-       ·linarith only[bad,h12,h26,h28,h3,h31,h36,h37,h39,h43,h6,h9,hh5,hh7]
-       ·linarith only[bad,h1,h12,h26,h28,h31,h33,h36,h37,h39,h4,h6,hh5,hh7]
-      ·linarith only[bad,h0,h1,h24,h26,h28,h40,h43,h47,h5,h7,h8,hh1]
-     ·rcases lt_or_ge (k+i) (2) with hh6|hh6
-      ·linarith only[h12,h2,h3,h43,h5,hh5,hh6]
-      ·rcases lt_or_ge (v) (1) with hh7|hh7
-       ·linarith only[bad,h0,h1,h24,h26,h27,h33,h40,h49,hh1,hh6,hh7]
-       ·linarith only[bad,h0,h1,h12,h24,h26,h27,h40,h43,h49,h9,hh1,hh5,hh7]
-  ·linarith only[bad,h0,h1,h24,h26,h37,h40,h43,h47,h5,h8,h9,hh1]
- ·rw[if_pos (by clear * - ge;omega : 0<g)]
-  have h0 : 0≤ i := by clear * - ii;omega
-  have h1 : 0≤ i-b := by clear * - bi;omega
-  have h2 : 0≤ b := by clear * - bn;omega
-  have h3 : 0≤ v := by clear * - vn;omega
-  have h4 : 0≤1-i-v := by clear * - iv;omega
-  have h5 : 0≤ e := by clear * - en;omega
-  have h6 : 0≤1-e := by clear * - eu;omega
-  have h9 : 0≤2*k-w-4*v+3*i-b := by clear * - so;omega
-  have h12 : 0≤ r-e-2*((r-e)/2) ∧ 0≤-(r-e-2*((r-e)/2)) := by clear * - er;omega
-  have h16 : 0≤(k-r+w)-k+r-w ∧ 0≤-((k-r+w)-k+r-w) := by omega
-  have h18 : 0≤(k-r+w)-2*((k-r+w)/2) ∧ 0≤-((k-r+w)-2*((k-r+w)/2)) := by omega
-  have h19 : 0≤((k-r+w)/2)-2*((k-r+w)/4) ∧ 0≤1-((k-r+w)/2)+2*((k-r+w)/4) := by omega
-  have h20 : 0≤(2*D)+(k-r+w)-4*((k-r+w)/4) := by omega
-  have h21 : 0≤(2*D)+2 := by omega
-  have h24 : 0≤ c-16*(g/16) ∧ 0≤-(c-16*(g/16)) := by omega
-  have h26 : 0≤ e-e ∧ 0≤-(e-e) := by omega
-  have h29 : 0≤ g-8 := by omega
-  have h31 : 0≤ w-2*g-a+r ∧ 0≤-(w-2*g-a+r) := by omega
-  have h32 : 0≤2*r+i-4*v-w := by omega
-  have h33 : 0≤4*g+4*r-2*e+5*i+2-5*w := by omega
-  have h36 : 0≤ c := by clear * - hc gd ge;omega
-  have h37 : 0≤ c-g+8 := by clear * - hc gd ge;omega
-  have h39 : 0≤ e-v := by omega
-  have h41 : 0≤ r+w-2*g := by omega
-  have h42 : 0≤3*r+i-2*g-a-4*v := by omega
-  have h43 : 0≤3*r+2*i-2*g-e := by clear * - er wm eu en gd so ii bn vn wv an;omega
-  have h44 : 0≤2*k+4*i+a-w-4*v-e := by clear * - er wm eu en gd so ii bn vn wv an;omega
-  have h45 : 0≤2*k-w+4*i-4*v+e+a := by clear * - er wm eu en gd so ii bn vn wv an;omega
-  by_contra! bad69
-  have bad : 0≤-1-(6*k+2*r-2*e-2*w-3*g+15*i-5*b-9*v+2*(2*D)+2*c+3*e) := by clear * - bad69 hc;omega
-  rcases lt_or_ge (g/16) (1) with hh0|hh0
-  ·rcases lt_or_ge (2*k-w+3*i-b-4*v) (2) with hh1|hh1
-   ·rcases lt_or_ge (k-r) (1) with hh2|hh2
-    ·rcases lt_or_ge (e) (1) with hh3|hh3
-     ·rcases lt_or_ge ((r-e)/2) (3) with hh4|hh4
-      ·linarith only[h12,h29,h3,h32,h4,h41,hh3,hh4]
-      ·rcases lt_or_ge (k+i) (6) with hh5|hh5
-       ·rcases lt_or_ge ((k-r+w)/2) (5) with hh6|hh6
-        ·rcases lt_or_ge (k+i) (3) with hh7|hh7
-         ·linarith only[bad,h1,h21,h26,h29,h3,h31,h36,h44,h45,h9,hh7]
-         ·rcases lt_or_ge (k-r) (-7) with hh8|hh8
-          ·linarith only[bad,h0,h1,h21,h24,h26,h37,h39,h9,hh0,hh7,hh8]
-          ·rcases lt_or_ge (k-r) (-1) with hh9|hh9
-           ·rcases lt_or_ge ((k-r+w)/4) (2) with hh10|hh10
-            ·rcases lt_or_ge (k+i) (5) with hh12|hh12
-             ·rcases lt_or_ge ((k-r+w)/4) (1) with hh13|hh13
-              ·rcases lt_or_ge r (9) with hh14|hh14
-               ·linarith only[bad,h16,h18,h19,h21,h26,h29,h3,h36,h41,h5,h9,hh13,hh14]
-               ·rcases lt_or_ge ((r-e)/2) (5) with hh15|hh15
-                ·linarith only[h12,hh14,hh15,hh3]
-                ·rcases lt_or_ge ((k-r+w)/4) (0) with hh16|hh16
-                 ·linarith only[bad,h0,h1,h16,h18,h19,h21,h26,h29,h36,h39,h41,hh16,hh3,hh8]
-                 ·linarith only[bad,h0,h1,h12,h16,h20,h21,h24,h26,h3,h37,h5,h9,hh0,hh15,hh16]
-              ·linarith only[bad,h16,h20,h26,h29,h3,h31,h36,h41,h44,h45,h9,hh12,hh13]
-             ·linarith only[bad,h0,h1,h16,h18,h19,h21,h24,h26,h37,h39,hh0,hh10,hh12,hh3]
-            ·linarith only[bad,h0,h1,h16,h20,h24,h26,h3,h37,h5,h9,hh0,hh10,hh9]
-           ·linarith only[h0,h16,h18,h29,h41,hh5,hh6,hh9]
-        ·linarith only[h12,h16,h18,h2,h3,h5,h9,hh4,hh5,hh6]
-       ·rcases lt_or_ge ((k-r+w)/2) (6) with hh6|hh6
-        ·linarith only[bad,h0,h1,h16,h18,h21,h24,h26,h37,h39,hh0,hh3,hh5,hh6]
-        ·linarith only[bad,h1,h16,h18,h21,h24,h26,h33,h37,h39,hh0,hh2,hh3,hh6]
-     ·rcases lt_or_ge ((k-r+w)/2) (6) with hh4|hh4
-      ·rcases lt_or_ge (v) (1) with hh5|hh5
-       ·rcases lt_or_ge (k-r) (0) with hh6|hh6
-        ·rcases lt_or_ge ((r-e)/2) (3) with hh7|hh7
-         ·linarith only[bad,h12,h21,h26,h29,h3,h36,h41,h6,h9,hh6,hh7]
-         ·rcases lt_or_ge ((k-r+w)/2) (4) with hh10|hh10
-          ·rcases lt_or_ge (k+i) (5) with hh13|hh13
-           ·rcases lt_or_ge ((k-r+w)/4) (1) with hh14|hh14
-            ·linarith only[bad,h0,h1,h16,h18,h19,h21,h26,h29,h3,h31,h36,h44,h9,hh14,hh3]
-            ·linarith only[bad,h16,h20,h26,h29,h3,h31,h36,h41,h44,h9,hh13,hh14,hh3]
-           ·linarith only[bad,h0,h1,h16,h18,h21,h24,h26,h37,hh0,hh10,hh13,hh3,hh5]
-          ·rcases lt_or_ge ((k-r+w)/4) (2) with hh11|hh11
-           ·linarith only[h19,hh10,hh11]
-           ·rcases lt_or_ge (k+i) (6) with hh12|hh12
-            ·linarith only[bad,h0,h1,h12,h16,h20,h26,h3,h31,h37,h44,h9,hh11,hh12,hh3,hh7]
-            ·linarith only[bad,h0,h1,h16,h18,h21,h24,h26,h37,hh0,hh12,hh3,hh4,hh5]
-        ·linarith only[h0,h1,h16,h18,h29,h41,hh1,hh4,hh5,hh6]
-       ·linarith only[bad,h0,h1,h21,h26,h31,h36,h37,h42,h44,h9,hh3,hh5]
-      ·linarith only[bad,h0,h1,h16,h18,h21,h24,h26,h32,h33,h37,h9,hh0,hh3,hh4]
-    ·linarith only[h0,h1,h32,hh1,hh2]
-   ·linarith only[bad,h0,h1,h21,h26,h3,h36,h37,h41,h43,h5,hh1]
-  ·linarith only[bad,h0,h1,h21,h24,h26,h3,h31,h33,h37,h43,h45,h9,hh0]
-
-end ProximityPrize.SubmissionBinaryLower.T60
+set_option Elab.async false
+set_option maxHeartbeats 6000000
+set_option maxRecDepth 6600
+namespace ProximityPrize.SubmissionBinaryLower.AP73
+open FQ
+noncomputable section
+def jNH:Int:=113022780
+def jNI:Int:=830922487
+def jNJ:Int:=9418565
+def jNK:Int:=408930212
+def jNL:Int:=376742600
+def jNM:Int:=2161011896
+def jNN:Int:=12443217560
+def jNO:Int:=8732426400
+def jNP:Int:=54667214
+def jNQ:Int:=9874632
+def jNR:Int:=8961198
+def jNS:Int:=27725067
+def jNT:Int:=1258325528
+def jNU:Int:=3999713289
+def jNV:Int:=1236091460
+def jNW:Int:=6996792792
+def jNX:Int:=3448582584
+def jNY:Int:=968391740
+def jNZ:Int:=5330022760
+def jNa:Int:=301015600
+def jNb:Int:=304473920
+def jNc:Int:=334895496
+def jNd:Int:=96839174
+def jNe:Int:=30101560
+def jNf:Int:=30447392
+def jNg:Int:=-3165263163
+def jNh:Int:=490793641
+def jNi:Int:=127837386
+def jNj:Int:=2040720540
+def jNk:Int:=1870270692
+def jNl:Int:=1155987840
+def jNm:Int:=87883040
+def jNn:Int:=6768850160
+def jNo:Int:=376047240
+def jNp:Int:=167718600
+def jNq:Int:=890921312
+def jNr:Int:=51049810
+def jNs:Int:=2746020
+def jNt:Int:=489213708
+def jNu:Int:=343676004
+def jNv:Int:=703166747
+def jNw:Int:=40367016
+def jNx:Int:=656154806
+def jNy:Int:=1172523152
+def jNz:Int:=2034266284
+def jO0:Int:=1974664956
+def jO1:Int:=7074096564
+def jO2:Int:=11913540390
+def jO3:Int:=1768524141
+def jO4:Int:=86364759
+def jO5:Int:=522506770
+def jO6:Int:=259028470
+def jO7:Int:=1040563710
+def jO8:Int:=819331170
+def jO9:Int:=411842940
+def jOA:Int:=250327815
+def jOB:Int:=11244511140
+def jOC:Int:=222632008
+def jOD:Int:=1170755580
+def jOE:Int:=16294008048
+def jOF:Int:=692148801
+def jOG:Int:=592549572
+def jOH:Int:=132540264
+def jOI:Int:=51578149
+def jOJ:Int:=45684619
+def jOK:Int:=6765315
+def jOL:Int:=22088377
+def jOM:Int:=2948987178
+def jON:Int:=4454802678
+def jOO:Int:=407407491
+def jOP:Int:=5728788958
+def jOQ:Int:=-786883588
+def jOR:Int:=397620792
+def jOS:Int:=502589433
+def jOT:Int:=154734447
+def jOU:Int:=137053857
+def jOV:Int:=20295945
+def jOW:Int:=66265131
+def jOX:Int:=2018605704
+def jOY:Int:=3258901980
+def jOZ:Int:=10093028520
+def jOa:Int:=1497439140
+def jOb:Int:=224438308
+def jOc:Int:=197269422
+def jOd:Int:=339974293
+def jOe:Int:=999512535
+def jOf:Int:=25779071
+def jOg:Int:=231816822
+def jOh:Int:=154674426
+def jOi:Int:=1113960
+def jOj:Int:=351328374
+def jOk:Int:=9271672047
+def jOl:Int:=648503008
+def jOm:Int:=416204068
+def jOn:Int:=-292652864
+def jOo:Int:=30887802
+def jOp:Int:=30000000040
+def jOq:Int:=30000000000
+def jOr:Int:=96048986
+def jOs:Int:=73661612
+def jOt:Int:=11954076
+def jOu:Int:=52063626
+def jOv:Int:=4992535900
+def jOw:Int:=960489860
+def jOx:Int:=736616120
+def jOy:Int:=7743344948
+def jOz:Int:=300000000000
+def jP0:Int:=4849922560
+def jP1:Int:=300000000400
+def jP2:Int:=119540760
+def jP3:Int:=520636260
+def jP4:Int:=620978162
+def jP5:Int:=1501575780
+def jP6:Int:=91536420
+def jP7:Int:=9979203720
+def jP8:Int:=1659324000
+def jP9:Int:=3465505152
+def jPA:Int:=576361980
+def jPB:Int:=442310472
+def jPC:Int:=147223188
+def jPD:Int:=1873141632
+def jPE:Int:=71822760
+def jPF:Int:=312170268
+def jPG:Int:=144090495
+def jPH:Int:=468285408
+def jPI:Int:=17955690
+def jPJ:Int:=110577618
+def jPK:Int:=78042567
+def jPL:Int:=240150825
+def jPM:Int:=184296030
+def jPN:Int:=1936756173
+def jPO:Int:=780475680
+def jPP:Int:=1211648335
+def jPQ:Int:=29926150
+def jPR:Int:=130070945
+def jPS:Int:=6024586752
+def jPT:Int:=3306886200
+def jPU:Int:=12220561732
+def jPV:Int:=20309770664
+def jPW:Int:=2336692620
+def jPX:Int:=525611640
+def jPY:Int:=2678044440
+def jPZ:Int:=4447848798
+def jPa:Int:=536023737
+def jPb:Int:=390620949
+def jPc:Int:=988410844
+def jPd:Int:=40693483140
+def jPe:Int:=22685858814
+def jPf:Int:=3762554888
+def jPg:Int:=9867095176
+def jPh:Int:=7567715472
+def jPi:Int:=11092406712
+def jPj:Int:=10985383830
+def jPk:Int:=8641783640
+def jPl:Int:=2313609852
+def jPm:Int:=492278044
+def jPn:Int:=2153026472
+def jPo:Int:=504063540
+def jPp:Int:=8080607616
+def jPq:Int:=4438698936
+def jPr:Int:=4289300763
+def jPs:Int:=544555262
+def jPt:Int:=65814835
+def jPu:Int:=1620023028
+def jPv:Int:=4860069084
+def jPw:Int:=753210520
+def jPx:Int:=2538512888
+def jPy:Int:=1532331382
+def jPz:Int:=1720206759
+def jQ0:Int:=1077242907
+def jQ1:Int:=235883646
+def jQ2:Int:=3064662764
+def jQ3:Int:=104803528
+def jQ4:Int:=3896788220
+def jQ5:Int:=5099860393
+def jQ6:Int:=13098130
+def jQ7:Int:=50413631
+def jQ8:Int:=29515160
+def jQ9:Int:=380581234
+def jQA:Int:=745181280
+def jQB:Int:=390109965
+def jQC:Int:=879568005
+def jQD:Int:=3729302230
+def jQE:Int:=472501635
+def jQF:Int:=163944510
+def jQG:Int:=189000654
+def jQH:Int:=973747713
+def jQI:Int:=1333659644
+def jQJ:Int:=2060952364
+def jRK:Int:=70194209
+def jRL:Int:=482959638
+def jRM:Int:=1041999738
+def jRN:Int:=992324752
+def jRO:Int:=575414499
+def jRP:Int:=168381710
+def jRQ:Int:=1951348917
+def jRR:Int:=1334199865
+def jRS:Int:=2147891961
+def jRT:Int:=1642774391
+def jRU:Int:=458990728
+def jRV:Int:=251898195
+def jRW:Int:=152050548
+def jRX:Int:=686625180
+def jRY:Int:=871536172
+def jRZ:Int:=836649810
+def jRa:Int:=7756505830
+def jRb:Int:=334659924
+def jRc:Int:=330248100
+def jRd:Int:=3317517060
+def jRe:Int:=2465214840
+def jRf:Int:=2836928820
+def jRg:Int:=974577766
+def jRh:Int:=1107091000
+def jRi:Int:=1993149912
+def jRj:Int:=2253928221
+def jRk:Int:=498287478
+def jRl:Int:=361238069
+def jRm:Int:=683829290
+def jRn:Int:=-903966496
+def jRo:Int:=644469876
+def jRp:Int:=445832292
+def jRq:Int:=1839766412
+def jRr:Int:=901213558
+def jRs:Int:=124394778
+def jRt:Int:=321265676
+def jRu:Int:=759061194
+def jRv:Int:=149119247
+def jRw:Int:=70080619
+def jRx:Int:=124639455
+def jRy:Int:=1550793664
+def jRz:Int:=4652380992
+def jS0:Int:=2017608176
+def jS1:Int:=15669396080
+def jS2:Int:=1669873800
+def jS3:Int:=82405550940
+def jS4:Int:=55454091
+def jS5:Int:=980128819
+def jS6:Int:=418485405
+def jS7:Int:=32756540
+def jS8:Int:=159706860
+def jS9:Int:=1695696840
+def jSA:Int:=1251964170
+def jSB:Int:=2994389572
+def jSC:Int:=1431671430
+def jSD:Int:=143167143
+def jSE:Int:=15970686
+def jSF:Int:=2036566101
+def jSG:Int:=963102278
+def jSH:Int:=15747540
+def jSI:Int:=81114018
+def jSJ:Int:=13214758
+def jSK:Int:=90034762
+def jSL:Int:=68641656
+def jSM:Int:=2473675844
+def jSN:Int:=159655249
+def jSO:Int:=123745996
+def jSP:Int:=72350704
+def jSQ:Int:=105559540
+def jSR:Int:=1623241248
+def jSS:Int:=56009286
+def jST:Int:=35283565
+def jSU:Int:=82902884
+def jSV:Int:=467985639
+def jSW:Int:=1509296549
+def jSX:Int:=749445297
+def jSY:Int:=260892369
+def jSZ:Int:=14396256
+def jSa:Int:=396828881
+def jSb:Int:=11996880
+def jSc:Int:=82429581
+def jSd:Int:=80968150
+def jSe:Int:=62744611
+def jSf:Int:=894040
+def jSg:Int:=52558944
+def jSh:Int:=25639517
+def jSi:Int:=124931685
+def jSj:Int:=999453480
+def jSk:Int:=4382528768
+def jSl:Int:=2195880060
+def jSm:Int:=366692600
+def jSn:Int:=816332620
+def jSo:Int:=-308905305
+def jSp:Int:=5404640564
+def jSq:Int:=166575580
+def jSr:Int:=236723076
+def jSs:Int:=111886904
+def jSt:Int:=1449436662
+def jSu:Int:=1308333969
+def jSv:Int:=7346496492
+def jSw:Int:=1053627413
+def jSx:Int:=204465106
+def jSy:Int:=324281172
+def jSz:Int:=1493355978
+def jT0:Int:=128866914
+def jT1:Int:=86543856
+def jT2:Int:=478471258
+def jT3:Int:=746677989
+def jT4:Int:=3221007169
+def jT5:Int:=3345678127
+def jT6:Int:=19233006
+def jT7:Int:=36643033
+def jT8:Int:=46410039
+def jT9:Int:=88595797
+def jTA:Int:=1648665180
+def jTB:Int:=1153980360
+def jTC:Int:=200740687620
+def jTD:Int:=2198581980
+def jTE:Int:=2784602340
+def jTF:Int:=6617828313
+def jTG:Int:=-10376739336
+def jTH:Int:=139466703
+def jTI:Int:=157290691
+def jTJ:Int:=39498528
+def jTK:Int:=218668856
+def jTL:Int:=185955604
+def jTM:Int:=35844792
+def jTN:Int:=110900268
+def jTO:Int:=59247792
+def jTP:Int:=328003284
+def jTQ:Int:=53767188
+def jTR:Int:=166350402
+def jTS:Int:=278933406
+def jTT:Int:=290517522
+def jTU:Int:=90304680
+def jTV:Int:=91342176
+def jTW:Int:=1631184128
+def jTX:Int:=1799203560
+def jTY:Int:=7409456880
+def jTZ:Int:=5397610680
+def jTa:Int:=169288224
+def jTb:Int:=393908558
+def jTc:Int:=57068678
+def jTd:Int:=380749055
+def jTe:Int:=13182456
+def jTf:Int:=173398176
+def jTg:Int:=56407086
+def jTh:Int:=3089245732
+def jTi:Int:=883226749
+def jTj:Int:=625948500
+def jTk:Int:=225653508
+def jTl:Int:=74057510
+def jTm:Int:=59455814
+def jTn:Int:=287576784
+def jTo:Int:=1636792608
+def jTp:Int:=3117201292
+def jTq:Int:=55429383
+def jTr:Int:=59987247
+def jTs:Int:=29017543
+def jTt:Int:=14766804
+def jTu:Int:=177201648
+def jTv:Int:=2337900969
+def jTw:Int:=938551076
+def jTx:Int:=11716660388
+def jTy:Int:=4971998306
+def jTz:Int:=8379426596
+def jU0:Int:=163866234
+def jU1:Int:=82368588
+def jU2:Int:=50065563
+def jU3:Int:=655464936
+def jU4:Int:=329474352
+def jU5:Int:=200262252
+def jU6:Int:=284703417
+def jU7:Int:=82239797
+def jU8:Int:=5184923234
+def jU9:Int:=680335747
+def jUA:Int:=156100744
+def jUB:Int:=132798972
+def jUC:Int:=39616356
+def jUD:Int:=166453628
+def jUE:Int:=390251860
+def jUF:Int:=1121600550
+def jUG:Int:=422298150
+def jUH:Int:=931865924
+def jUI:Int:=206312596
+def jUJ:Int:=182738476
+def jUK:Int:=530161056
+def jUL:Int:=27061260
+def jUM:Int:=88353508
+def jUN:Int:=10123128568
+def jUO:Int:=9012868970
+def jUP:Int:=1533397476
+def jUQ:Int:=127783123
+def jUR:Int:=54315033
+def jUS:Int:=25043150
+def jUT:Int:=24957319
+def jUU:Int:=1072534468
+def jUV:Int:=65588275
+def jUW:Int:=510385408
+def jUX:Int:=69930504
+def jUY:Int:=-272202695
+def jUZ:Int:=157884084
+def jUa:Int:=1503036300
+def jUb:Int:=5257127090
+def jUc:Int:=1511860456
+def jUd:Int:=755930228
+def jUe:Int:=997920372
+def jUf:Int:=523635860
+def jUg:Int:=665280248
+def jUh:Int:=2755075080
+def jUi:Int:=231600084
+def jUj:Int:=11889161080
+def jUk:Int:=300315156
+def jUl:Int:=6659442144
+def jUm:Int:=49074396
+def jUn:Int:=969318668
+def jUo:Int:=3023146056
+def jUp:Int:=75153462
+def jUq:Int:=3152645115
+def jUr:Int:=2938355541
+def jUs:Int:=542254360
+def jUt:Int:=962838623
+def jUu:Int:=3471623153
+def jUv:Int:=47180442
+def jUw:Int:=4876016
+def jUx:Int:=9664837
+def jUy:Int:=34221813
+def jUz:Int:=-489137505
+def jV0:Int:=6169626272
+def jV1:Int:=168021180
+def jV2:Int:=38041666
+def jV3:Int:=1266006835
+def jV4:Int:=448088084
+def jV5:Int:=950640704
+def jV6:Int:=150636894
+def jV7:Int:=1025091460
+def jV8:Int:=890987660
+def jV9:Int:=2674439980
+def jVA:Int:=4715555760
+def jVB:Int:=136761360
+def jVC:Int:=445706660
+def jVD:Int:=26282194
+def jVE:Int:=3824440592
+def jVF:Int:=10831495432
+def jVG:Int:=786278820
+def jVH:Int:=67398320
+def jVI:Int:=1572052920
+def jVJ:Int:=1826766184
+def jVK:Int:=5997765742
+def jVL:Int:=865518765
+def jVM:Int:=2958104999
+def jVN:Int:=587884905
+def jVO:Int:=128579985
+def jVP:Int:=661112745
+def jVQ:Int:=88336103
+def jVR:Int:=173103753
+def jVS:Int:=628584712
+def jVT:Int:=1040293240
+def jVU:Int:=201654524
+def jVV:Int:=198715008
+def jVW:Int:=118060640
+def jVX:Int:=126000436
+def jVY:Int:=43718536
+def jVZ:Int:=78021993
+def jVa:Int:=58637867
+def jVb:Int:=690246006
+def jVc:Int:=298072512
+def jVd:Int:=727292720
+def jVe:Int:=-1894382661
+def jVf:Int:=181823180
+def jVg:Int:=3610683036
+def jWl:Int:=670648680
+def jWm:Int:=40219769460
+def jWn:Int:=604555668
+def jWo:Int:=53045124
+def jWp:Int:=279657864
+def jWq:Int:=419280075
+def jWr:Int:=-138759708
+def jWs:Int:=496162376
+def jWt:Int:=3502659276
+def jWu:Int:=5489644528
+def jWv:Int:=148793199
+def jWw:Int:=205148787
+def jWx:Int:=447432240
+def jWy:Int:=115824024
+def jWz:Int:=17827494
+def jX0:Int:=74571990
+def jX1:Int:=949073314
+def jX2:Int:=830376928
+def jX3:Int:=4507856442
+def jX4:Int:=3687261294
+def jX5:Int:=59424980
+def jX6:Int:=248573300
+def jX7:Int:=2504364690
+def jX8:Int:=495977330
+def jX9:Int:=4025726532
+def jXA:Int:=1491440800
+def jXB:Int:=3222521552
+def jXC:Int:=1089490916
+def jXD:Int:=486161100
+def jXE:Int:=386080080
+def jXF:Int:=1042196366
+def jXG:Int:=-791169944
+def jXH:Int:=111412860
+def jXI:Int:=813606892
+def jXJ:Int:=412421020
+def jXK:Int:=167119290
+def jXL:Int:=333141501
+def jXM:Int:=467023656
+def jXN:Int:=194257253
+def jXO:Int:=231351946
+def jXP:Int:=3353110683
+def jXQ:Int:=1652341260
+def jXR:Int:=165234126
+def jXS:Int:=948264752
+def jXT:Int:=791852480
+def jXU:Int:=41546485
+def jXV:Int:=901337136
+def jXW:Int:=6712584279
+def jXX:Int:=131026160
+def jXY:Int:=500785668
+def jXZ:Int:=780135472
+def jXa:Int:=445924518
+def jXb:Int:=4685656794
+def jXc:Int:=5323562
+def jXd:Int:=47722381
+def jXe:Int:=56523228
+def jXf:Int:=5658857642
+def jXg:Int:=505958328
+def jXh:Int:=98269620
+def jXi:Int:=800978226
+def jXj:Int:=557821060
+def jXk:Int:=238624690
+def jXl:Int:=469511840
+def jXm:Int:=52491800
+def jXn:Int:=35401441
+def jXo:Int:=3245734401
+def jXp:Int:=179721786
+def jXq:Int:=481728141
+def jXr:Int:=269990063
+def jXs:Int:=1307581203
+def jXt:Int:=125295390
+def jXu:Int:=836977620
+def jXv:Int:=1904842680
+def jXw:Int:=2367757640
+def jXx:Int:=11740882112
+def jXy:Int:=329933694
+def jXz:Int:=6930380884
+def jY0:Int:=74608290
+def jY1:Int:=1083961724
+def jY2:Int:=242904450
+def jY3:Int:=164859162
+def jY4:Int:=330023340
+def jY5:Int:=2598991481
+def jY6:Int:=-10449550776
+def jY7:Int:=1088837356
+def jY8:Int:=-5251733585
+def jY9:Int:=6839512360
+def jYA:Int:=-161912799
+def jYB:Int:=6780615824
+def jYC:Int:=3975911967
+def jYD:Int:=338764992
+def jYE:Int:=1141220466
+def jYF:Int:=466318704
+def jYG:Int:=352903224
+def jYH:Int:=3541641384
+def jYI:Int:=6914628468
+def jYJ:Int:=5902735640
+def jYK:Int:=3398639744
+def jYL:Int:=1534097616
+def jYM:Int:=1122163556
+def jYN:Int:=56511390
+def jYO:Int:=432374896
+def jYP:Int:=1991141304
+def jYQ:Int:=171822552
+def jYR:Int:=115391808
+def jYS:Int:=2678678544
+def jYT:Int:=528132666
+def jYU:Int:=282556950
+def jYV:Int:=2526486748
+def jYW:Int:=1661844974
+def jYX:Int:=956942516
+def jYY:Int:=169534170
+def jYZ:Int:=1063149564
+def jYa:Int:=1389533392
+def jYb:Int:=290423272
+def jYc:Int:=24930783336
+def jYd:Int:=2205942771
+def jYe:Int:=7465930536
+def jYf:Int:=84952812
+def jYg:Int:=701416889
+def jYh:Int:=629162764
+def jYi:Int:=8417002668
+def jYj:Int:=113270416
+def jYk:Int:=94375014
+def jYl:Int:=483829638
+def jYm:Int:=322553092
+def jYn:Int:=83723874
+def jYo:Int:=866131966
+def jYp:Int:=157046295
+def jYq:Int:=1111236056
+def jYr:Int:=8996017800
+def jYs:Int:=8155920640
+def jYt:Int:=840097160
+def jYu:Int:=-490793641
+def jYv:Int:=114137356
+def jYw:Int:=654220420
+def jYx:Int:=1962661260
+def jYy:Int:=-251634205
+def jYz:Int:=387615046
+def jZ0:Int:=1254246732
+def jZ1:Int:=-492780433
+def jZ2:Int:=492780433
+def jZ3:Int:=117429508
+def jZ4:Int:=103122076
+def jZ5:Int:=170536840
+def jZ6:Int:=-486247929
+def jZ7:Int:=451737904
+def jZ8:Int:=255249050
+def jZ9:Int:=75217836
+def jZA:Int:=171448502
+def jZB:Int:=-9616525714
+def jZC:Int:=6039112464
+def jZD:Int:=1555207710
+def jZE:Int:=1248572094
+def jZF:Int:=11534408088
+def jZG:Int:=3600418542
+def jZH:Int:=9991405620
+def jZI:Int:=12794596
+def jZJ:Int:=272798768
+def jZK:Int:=457670
+def jZL:Int:=81535618
+def jZM:Int:=57279334
+def jZN:Int:=499506600
+def jZO:Int:=1143507896
+def jZP:Int:=1498519800
+def jZQ:Int:=404256984
+def jZR:Int:=170172713
+def jZS:Int:=2356917652
+def jZT:Int:=386177652
+def jZU:Int:=484404192
+def jZV:Int:=313382412
+def jZW:Int:=456801456
+def jZX:Int:=348210516
+def jZY:Int:=70459407
+def jZZ:Int:=38066788
+def jZa:Int:=352126230
+def jZb:Int:=690957747
+def jZc:Int:=1796433465
+def jZd:Int:=359923482
+def jZe:Int:=3446882022
+def jZf:Int:=6612369699
+def jZg:Int:=8787495291
+def jZh:Int:=514814970
+def jZi:Int:=345459036
+def jZj:Int:=1696797657
+def jZk:Int:=1727295180
+def jZl:Int:=1647371760
+def jZm:Int:=1001311260
+def jZn:Int:=562225557
+def jZo:Int:=384819236
+def jZp:Int:=458992810
+def jZq:Int:=231553740
+def jZr:Int:=5860094804
+def jZs:Int:=12663452274
+def jZt:Int:=3368978277
+def jZu:Int:=4395071103
+def jZv:Int:=448854007
+def jZw:Int:=6080682090
+def jZx:Int:=6833589840
+def jZy:Int:=472704252
+def jZz:Int:=250969250
+def ja0:Int:=752907750
+def ja1:Int:=772047780
+def ja2:Int:=2499598282
+def ja3:Int:=2633421841
+def ja4:Int:=1756784750
+def ja5:Int:=270109280
+def ja6:Int:=11457313916
+def ja7:Int:=257890745
+def ja8:Int:=228423095
+def ja9:Int:=2016453393
+def jaA:Int:=662701320
+def jaB:Int:=125484625
+def jaC:Int:=837649055
+def jaD:Int:=1164832405
+def jaE:Int:=33826575
+def jaF:Int:=110441885
+def jaG:Int:=2418271604
+def jaH:Int:=7254814812
+def jaI:Int:=117639363
+def jaJ:Int:=392973237
+def jaK:Int:=114820527
+def jaL:Int:=49875564
+def jaM:Int:=3412272228
+def jaN:Int:=676397028
+def jaO:Int:=548619192
+def jaP:Int:=1393793640
+def jaQ:Int:=41861203512
+def jaR:Int:=61775604
+def jaS:Int:=309752688
+def jaT:Int:=1644167498
+def jaU:Int:=1690992570
+def jaV:Int:=1371547980
+def jaW:Int:=5389869292
+def jaX:Int:=10322506604
+def jaY:Int:=104653008780
+def jaZ:Int:=789420420
+def jaa:Int:=1181990010
+def jab:Int:=8220837490
+def jac:Int:=154439010
+def jad:Int:=774381720
+def jae:Int:=568925350
+def jaf:Int:=192860968
+def jag:Int:=154876344
+def jah:Int:=31542762156
+def jai:Int:=1481888448
+def jaj:Int:=4535581368
+def jak:Int:=3507084700
+def jal:Int:=479864248
+def jam:Int:=2334991892
+def jan:Int:=25050605
+def jao:Int:=5777537692
+def jap:Int:=3563534196
+def jaq:Int:=20807506280
+def jar:Int:=19546621592
+def jas:Int:=9050010044
+def jat:Int:=1249504569
+def jau:Int:=150157578
+def jav:Int:=254763434
+def jaw:Int:=187876634
+def jax:Int:=1925677246
+def jay:Int:=866376288
+def jaz:Int:=726989001
+def jb0:Int:=1443960480
+def jb1:Int:=312382619
+def jb2:Int:=501023080
+def jb3:Int:=65695959
+def jb4:Int:=467338524
+def jb5:Int:=655237704
+def jb6:Int:=4581905916
+def jb7:Int:=4114567392
+def jb8:Int:=7636509860
+def jb9:Int:=913825129
+def jbA:Int:=1192633168
+def jbB:Int:=1683205950
+def jbC:Int:=396340163
+def jbD:Int:=5915109144
+def jbE:Int:=370166070
+def jbF:Int:=790916652
+def jbG:Int:=18508878816
+def jbH:Int:=139808920
+def jbI:Int:=395458326
+def jbJ:Int:=-2572087996
+def jbK:Int:=246170448
+def jbL:Int:=753156390
+def jbM:Int:=13486604484
+def jbN:Int:=3075274380
+def jbO:Int:=8023319940
+def jbP:Int:=14795663120
+def jbQ:Int:=410284080
+def jbR:Int:=2672962980
+def jbS:Int:=1337119980
+def jbT:Int:=39313941
+def jbU:Int:=1576931640
+def jbV:Int:=692913252
+def jbW:Int:=2188758296
+def jbX:Int:=3692452448
+def jbY:Int:=6858574296
+def jbZ:Int:=5400076760
+def jba:Int:=5415747716
+def jbb:Int:=115402502
+def jbc:Int:=17143998
+def jbd:Int:=88148366
+def jbe:Int:=131004410
+def jbf:Int:=255340004
+def jbg:Int:=517348824
+def jbh:Int:=524017640
+def jbi:Int:=1720281693
+def jbj:Int:=78602646
+def jbk:Int:=25715997
+def jbl:Int:=132222549
+def jbm:Int:=8586014
+def jbn:Int:=26196260
+def jbo:Int:=4608422
+def jbp:Int:=4306658
+def jbq:Int:=1309813
+def jbr:Int:=7540710
+def jbs:Int:=6635418
+def jbt:Int:=703654404
+def jbu:Int:=451427652
+def jbv:Int:=548943135
+def jbw:Int:=3131144851
+def jbx:Int:=1731136932
+def jby:Int:=65577804
+def jbz:Int:=1630515183
+def jc0:Int:=22909582800
+def jc1:Int:=414366120
+def jc2:Int:=-1978235295
+def jc3:Int:=60000024000
+def jd4:Int:=3978778296
+def jd5:Int:=2869169188
+def jd6:Int:=2401559757
+def jd7:Int:=2565251
+def jd8:Int:=27888327
+def jd9:Int:=1658427828
+def jdA:Int:=795708732
+def jdB:Int:=958963704
+def jdC:Int:=7876854724
+def jdD:Int:=15513011660
+def jdE:Int:=341603337
+def jdF:Int:=535732881
+def jdG:Int:=6927459552
+def jdH:Int:=1229087098
+def jdI:Int:=3040131144
+def jdJ:Int:=824842040
+def jdK:Int:=4100097600
+def jdL:Int:=334238580
+def jdM:Int:=497579112
+def jdN:Int:=111458073
+def jdO:Int:=965683535
+def jdP:Int:=3459036212
+def jdQ:Int:=13697554308
+def jdR:Int:=444037128
+def jdS:Int:=832465260
+def jdT:Int:=71019821
+def jdU:Int:=7922029280
+def jdV:Int:=336017154
+def jdW:Int:=515201244
+def jdX:Int:=167607330
+def jdY:Int:=2376608784
+def jdZ:Int:=2132298390
+def jda:Int:=5543404874
+def jdb:Int:=2096591360
+def jdc:Int:=1575345764
+def jdd:Int:=2438091964
+def jde:Int:=39592624
+def jdf:Int:=63321523
+def jdg:Int:=20029710
+def jdh:Int:=15739381
+def jdi:Int:=91192342
+def jdj:Int:=10891301956
+def jdk:Int:=15685082824
+def jdl:Int:=2707173532
+def jdm:Int:=3445110120
+def jdn:Int:=92422914988
+def jdo:Int:=126643046
+def jdp:Int:=182384684
+def jdq:Int:=31478762
+def jdr:Int:=40059420
+def jds:Int:=2086650540
+def jdt:Int:=70563460
+def jdu:Int:=2251346080
+def jdv:Int:=3041013736
+def jdw:Int:=3516351824
+def jdx:Int:=1201105364
+def jdy:Int:=10549055472
+def jdz:Int:=4280145120
+def je0:Int:=6268910352
+def je1:Int:=3140483736
+def je2:Int:=79185248
+def je3:Int:=-2687998377
+def je4:Int:=830929700
+def je5:Int:=226092912
+def je6:Int:=190889524
+def je7:Int:=21294248
+def je8:Int:=6023430348
+def je9:Int:=1115961080
+def jeA:Int:=447643046
+def jeB:Int:=1429717454
+def jeC:Int:=2342828397
+def jeD:Int:=610238469
+def jeE:Int:=669385272
+def jeF:Int:=819907482
+def jeG:Int:=417738480
+def jeH:Int:=2459722446
+def jeI:Int:=286277059
+def jeJ:Int:=167346318
+def jeK:Int:=140853552
+def jeL:Int:=5525487056
+def jeM:Int:=2070032338
+def jeN:Int:=1515546794
+def jeO:Int:=2453499278
+def jeP:Int:=4143105044
+def jeQ:Int:=3052055400
+def jeR:Int:=-2746611873
+def jeS:Int:=5028177084
+def jeT:Int:=1888908432
+def jeU:Int:=70738271
+def jeV:Int:=121671027
+def jeW:Int:=-411849936
+def jeX:Int:=1077182673
+def jeY:Int:=335188464
+def jeZ:Int:=205924968
+def jea:Int:=270104286
+def jeb:Int:=39644274
+def jec:Int:=243342054
+def jed:Int:=1664159811
+def jee:Int:=41765130
+def jef:Int:=11320112092
+def jeg:Int:=2859218824
+def jeh:Int:=8370761352
+def jei:Int:=1006693647
+def jej:Int:=190484268
+def jek:Int:=289935000
+def jel:Int:=31542432
+def jem:Int:=250590780
+def jen:Int:=1606794585
+def jeo:Int:=41451442
+def jep:Int:=56066504
+def jeq:Int:=30936499
+def jer:Int:=280046430
+def jes:Int:=3018593098
+def jet:Int:=658483223
+def jeu:Int:=395848275
+def jev:Int:=271315140
+def jew:Int:=840997560
+def jex:Int:=621771630
+def jey:Int:=90962074
+def jez:Int:=2119668156
+def jf0:Int:=192647041
+def jf1:Int:=554996395
+def jf2:Int:=1618390929
+def jf3:Int:=777194019
+def jf4:Int:=165011670
+def jf5:Int:=2498633700
+def jf6:Int:=839978136
+def jf7:Int:=3266512068
+def jf8:Int:=504316716
+def jf9:Int:=905521193
+def jfA:Int:=52461058
+def jfB:Int:=32625470
+def jfC:Int:=209424966
+def jfD:Int:=419989068
+def jfE:Int:=34904144
+def jfF:Int:=10947793
+def jfG:Int:=533716996
+def jfH:Int:=1897557444
+def jfI:Int:=411020985
+def jfJ:Int:=-2646520794
+def jfK:Int:=1587086904
+def jfL:Int:=3068195232
+def jfM:Int:=822041970
+def jfN:Int:=1894648686
+def jfO:Int:=1322572420
+def jfP:Int:=2145302367
+def jfQ:Int:=237842541
+def jfR:Int:=334413940
+def jfS:Int:=3366490668
+def jfT:Int:=167830356
+def jfU:Int:=3256663080
+def jfV:Int:=14270552460
+def jfW:Int:=1327503420
+def jfX:Int:=829676640
+def jfY:Int:=1085554360
+def jfZ:Int:=4756850820
+def jfa:Int:=442501140
+def jfb:Int:=276558880
+def jfc:Int:=83256150
+def jfd:Int:=1056265332
+def jfe:Int:=3044112832
+def jff:Int:=394915503
+def jfg:Int:=1052066392
+def jfh:Int:=526033196
+def jfi:Int:=2159888520
+def jfj:Int:=2465662440
+def jfk:Int:=3891277251
+def jfl:Int:=471875070
+def jfm:Int:=235937535
+def jfn:Int:=629166760
+def jfo:Int:=2805667556
+def jfp:Int:=1333237763
+def jfq:Int:=9485499972
+def jfr:Int:=1116318320
+def jfs:Int:=2045515004
+def jft:Int:=35211270
+def jfu:Int:=112858816
+def jfv:Int:=42004858
+def jfw:Int:=3333708168
+def jfx:Int:=5556180280
+def jfy:Int:=593911053
+def jfz:Int:=126014574
+def jg0:Int:=98985126
+def jg1:Int:=111176790
+def jg2:Int:=165098490
+def jg3:Int:=1141373560
+def jg4:Int:=1724347928
+def jg5:Int:=559062000
+def jg6:Int:=764203839
+def jg7:Int:=94789353
+def jg8:Int:=606797076
+def jg9:Int:=163093527
+def jgA:Int:=1216765272
+def jgB:Int:=83859300
+def jgC:Int:=101132796
+def jgD:Int:=901876896
+def jgE:Int:=1571230340
+def jgF:Int:=415538036
+def jgG:Int:=352288524
+def jgH:Int:=309366228
+def jgI:Int:=511610520
+def jgJ:Int:=76574715
+def jgK:Int:=1355213712
+def jgL:Int:=1842675486
+def jgM:Int:=857267422
+def jgN:Int:=402255207
+def jgO:Int:=3757560009
+def jgP:Int:=24975330
+def jgQ:Int:=-863346249
+def jgR:Int:=360000
+def jgS:Int:=13730100
+def jgT:Int:=22272958500
+def jgU:Int:=29899108116
+def jgV:Int:=11139962432
+def jgW:Int:=18760285684
+def jgX:Int:=9869554320
+def jgY:Int:=1718380020
+def jgZ:Int:=7548841161
+def jga:Int:=8695164136
+def jgb:Int:=1036296626
+def jgc:Int:=179961741
+def jgd:Int:=665152596
+def jge:Int:=522315774
+def jgf:Int:=2109500241
+def jgg:Int:=923167476
+def jgh:Int:=3010778836
+def jgi:Int:=1121435972
+def jgj:Int:=3668750662
+def jgk:Int:=783760155
+def jgl:Int:=4675861950
+def jgm:Int:=94901139
+def jgn:Int:=5964792658
+def jgo:Int:=3277324680
+def jgp:Int:=1174667204
+def jgq:Int:=164479594
+def jgr:Int:=556580020
+def jgs:Int:=99040890
+def jgt:Int:=416134070
+def jgu:Int:=13659444564
+def jgv:Int:=246145700
+def jgw:Int:=12539700
+def jgx:Int:=281532100
+def jgy:Int:=564860600
+def jgz:Int:=976658200
+def jh0:Int:=1205582700
+def jh1:Int:=431097975
+def jh2:Int:=568429678
+def jh3:Int:=6988994430
+def jh4:Int:=1547344470
+def jh5:Int:=1370538570
+def jh6:Int:=19835250
+def jh7:Int:=26986615530
+def jh8:Int:=202959450
+def jh9:Int:=23182922
+def jhA:Int:=341679492
+def jhB:Int:=82766295180
+def jhC:Int:=3976207920
+def jhD:Int:=662651310
+def jhE:Int:=100387700
+def jhF:Int:=5698987130
+def jhG:Int:=2019759268
+def jhH:Int:=4880847872
+def jhI:Int:=2864174479
+def jhJ:Int:=636993140
+def jhK:Int:=12022551820
+def jhL:Int:=861879471
+def jhM:Int:=6206354328
+def jhN:Int:=470557452
+def jhO:Int:=156852484
+def jhP:Int:=168328731
+def jhQ:Int:=24937782
+def jhR:Int:=20699998956
+def jhS:Int:=336657462
+def jhT:Int:=270058218
+def jhU:Int:=38636137
+def jhV:Int:=65856389
+def jhW:Int:=2827453044
+def jhX:Int:=197339105
+def jhY:Int:=20930601756
+def jhZ:Int:=1706136114
+def jha:Int:=338198514
+def jhb:Int:=274309596
+def jhc:Int:=540000000720
+def jhd:Int:=1728881748
+def jhe:Int:=1325909016
+def jhf:Int:=446762268
+def jhg:Int:=540000000000
+def jhh:Int:=215173368
+def jhi:Int:=937145268
+def jhj:Int:=1625627832
+def jhk:Int:=541875944
+def jhl:Int:=4500000006000
+def jhm:Int:=14407347900
+def jhn:Int:=11049241800
+def jho:Int:=3723018900
+def jhp:Int:=269277662880
+def jhq:Int:=261079976
+def jhr:Int:=1793111400
+def jhs:Int:=3365970786
+def jht:Int:=4500000000000
+def jhu:Int:=7809543900
+def jhv:Int:=2424961280
+def jhw:Int:=7568126544
+def jhx:Int:=583747973
+def jhy:Int:=500525260
+def jhz:Int:=7872373980
+def ji0:Int:=1995840744
+def ji1:Int:=7693469823
+def ji2:Int:=135563590
+def ji3:Int:=1261058046
+def ji4:Int:=1539448468
+def ji5:Int:=1134377150
+def ji6:Int:=784806270
+def ji7:Int:=2743044928
+def ji8:Int:=313922508
+def ji9:Int:=1917538162
+def jiA:Int:=311559016
+def jiB:Int:=7134122934
+def jiC:Int:=849247956
+def jiD:Int:=87768288
+def jiE:Int:=2114814744
+def jiF:Int:=62489216754
+def jiG:Int:=173967066
+def jiH:Int:=615992634
+def jiI:Int:=704938248
+def jiJ:Int:=246786740
+def jiK:Int:=279617840
+def jiL:Int:=3283257040
+def jiM:Int:=2592535092
+def jiN:Int:=11890204890
+def jiO:Int:=262187544
+def jiP:Int:=777398284
+def jiQ:Int:=3213114477
+def jiR:Int:=643021999
+def jiS:Int:=1479566312
+def jiT:Int:=9799448540
+def jiU:Int:=67433022420
+def jiV:Int:=33767375976
+def jiW:Int:=24437820048
+def jiX:Int:=24241822848
+def jiY:Int:=13442642520
+def jiZ:Int:=34314406104
+def jia:Int:=753184470
+def jib:Int:=-2654174547
+def jic:Int:=884724849
+def jid:Int:=10129094884
+def jie:Int:=3252024700
+def jif:Int:=6002745970
+def jig:Int:=168382102
+def jih:Int:=196833603
+def jii:Int:=470307924
+def jij:Int:=6208185888
+def jik:Int:=167198734
+def jil:Int:=389678822
+def jim:Int:=350486495
+def jin:Int:=905292
+def jio:Int:=19574788
+def jip:Int:=5239252
+def jiq:Int:=31802024
+def jir:Int:=13157162
+def jis:Int:=9754330
+def jit:Int:=1047426
+def jiu:Int:=5260786
+def jiv:Int:=2513570
+def jiw:Int:=2211806
+def jix:Int:=1045304
+def jiy:Int:=314292356
+def jiz:Int:=104029324
+def jj0:Int:=384632366
+def jj1:Int:=745860446
+def jj2:Int:=1192290048
+def jj3:Int:=1491720892
+def jj4:Int:=155061179
+def jj5:Int:=442667424
+def jj6:Int:=383637104
+def jj7:Int:=72137430
+def jj8:Int:=11164071864
+def jj9:Int:=4000978932
+def jjA:Int:=3636655600
+def jjB:Int:=1090939080
+def jjC:Int:=54545456
+def jjD:Int:=166112237
+def jjE:Int:=180000072000
+def jjF:Int:=707109100
+def jjG:Int:=434313580
+def jjH:Int:=369228600
+def jjI:Int:=982721433
+def jkz:Int:=111808020
+def jl0:Int:=9317335
+def jl1:Int:=372693400
+def jl2:Int:=540704737
+def jl3:Int:=826508293
+def jl4:Int:=968901629
+def jl5:Int:=744243564
+def jl6:Int:=-416279124
+def jl7:Int:=-207257836
+def jl8:Int:=877336218
+def jl9:Int:=70466394
+def jlA:Int:=275900964
+def jlB:Int:=442335608
+def jlC:Int:=239033928
+def jlD:Int:=378257176
+def jlE:Int:=44033080
+def jlF:Int:=9296109
+def jlG:Int:=371844360
+def jlH:Int:=3898311064
+def jlI:Int:=19571787916
+def jlJ:Int:=4385599947
+def jlK:Int:=820755378
+def jlL:Int:=-3275251272
+def jlM:Int:=4982261568
+def jlN:Int:=10635451800
+def jlO:Int:=1772575300
+def jlP:Int:=1717758743
+def jlQ:Int:=991954660
+def jlR:Int:=2982881600
+def jlS:Int:=5471702520
+def jlT:Int:=118849960
+def jlU:Int:=497146600
+def jlV:Int:=885347534
+def jlW:Int:=2735851260
+def jlX:Int:=624826897
+def jlY:Int:=138636282
+def jlZ:Int:=2878087734
+def jla:Int:=429646584
+def jlb:Int:=297221528
+def jlc:Int:=382959680
+def jld:Int:=45896096
+def jle:Int:=2050048800
+def jlf:Int:=1627213784
+def jlg:Int:=9284405
+def jlh:Int:=371376200
+def jli:Int:=289526929
+def jlj:Int:=267537371
+def jlk:Int:=222825720
+def jll:Int:=5383040892
+def jlm:Int:=248789556
+def jln:Int:=222916146
+def jlo:Int:=1165543518
+def jlp:Int:=139922776
+def jlq:Int:=208878112
+def jlr:Int:=3168811712
+def jls:Int:=4753217568
+def jlt:Int:=1117382200
+def jlu:Int:=159416639
+def jlv:Int:=119928911
+def jlw:Int:=231372219
+def jlx:Int:=1676073300
+def jly:Int:=17756283258
+def jlz:Int:=11746478676
+def jm0:Int:=12773596908
+def jm1:Int:=9834253978
+def jm2:Int:=2859303854
+def jm3:Int:=1021797294
+def jm4:Int:=41248610610
+def jm5:Int:=8878141629
+def jm6:Int:=52497352
+def jm7:Int:=244310394
+def jm8:Int:=3915492892
+def jm9:Int:=83803665
+def jmA:Int:=537342529
+def jmB:Int:=4399578696
+def jmC:Int:=1318631934
+def jmD:Int:=407884523
+def jmE:Int:=879087956
+def jmF:Int:=6052824528
+def jmG:Int:=10088040880
+def jmH:Int:=895999459
+def jmI:Int:=8821159371
+def jmJ:Int:=337863939
+def jmK:Int:=529048823
+def jmL:Int:=2687998377
+def jmM:Int:=1742582072
+def jmN:Int:=111596108
+def jmO:Int:=2858097274
+def jmP:Int:=307407939
+def jmQ:Int:=250572601
+def jmR:Int:=2579200114
+def jmS:Int:=2201179668
+def jmT:Int:=2829428821
+def jmU:Int:=2243372633
+def jmV:Int:=1289600057
+def jmW:Int:=1467453112
+def jmX:Int:=286349628
+def jmY:Int:=563414208
+def jmZ:Int:=62990160
+def jma:Int:=5396542188
+def jmb:Int:=-1374642318
+def jmc:Int:=270707581
+def jmd:Int:=20297023
+def jme:Int:=406825646
+def jmf:Int:=492598052
+def jmg:Int:=17342213076
+def jmh:Int:=11883122382
+def jmi:Int:=12319467636
+def jmj:Int:=1608233088
+def jmk:Int:=-47724938
+def jml:Int:=4335553269
+def jmm:Int:=552072147
+def jmn:Int:=121782138
+def jmo:Int:=913780828
+def jmp:Int:=3524686083
+def jmq:Int:=775955632
+def jmr:Int:=1669429200
+def jms:Int:=2458048736
+def jmt:Int:=1980764764
+def jmu:Int:=290724676
+def jmv:Int:=20103178216
+def jmw:Int:=40557009
+def jmx:Int:=6887555724
+def jmy:Int:=1721888931
+def jmz:Int:=2869814885
+def jn0:Int:=2746611873
+def jn1:Int:=278657536
+def jn2:Int:=4041712880
+def jn3:Int:=35222646336
+def jn4:Int:=23579670312
+def jn5:Int:=25224125736
+def jn6:Int:=61889722500
+def jn7:Int:=2555212008
+def jn8:Int:=4402830792
+def jn9:Int:=5660056046
+def jnA:Int:=2935220528
+def jnB:Int:=2680648887
+def jnC:Int:=26389885
+def jnD:Int:=18087676
+def jnE:Int:=706556052
+def jnF:Int:=2798174006
+def jnG:Int:=2263532896
+def jnH:Int:=519577870
+def jnI:Int:=3357121719
+def jnJ:Int:=133876749
+def jnK:Int:=523481225
+def jnL:Int:=9055779294
+def jnM:Int:=5813331663
+def jnN:Int:=4099408975
+def jnO:Int:=6580889199
+def jnP:Int:=4956370319
+def jnQ:Int:=1258148317
+def jnR:Int:=273823017
+def jnS:Int:=20682127620
+def jnT:Int:=4527889647
+def jnU:Int:=494609159
+def jnV:Int:=281211299
+def jnW:Int:=6858776768
+def jnX:Int:=831858830
+def jnY:Int:=59686632
+def jnZ:Int:=375922960
+def jna:Int:=354857109
+def jnb:Int:=61254552
+def jnc:Int:=1792566501
+def jnd:Int:=4636031256
+def jne:Int:=1190486643
+def jnf:Int:=939807400
+def jng:Int:=23993760
+def jnh:Int:=469903700
+def jni:Int:=20939660
+def jnj:Int:=3423842992
+def jnk:Int:=187929480
+def jnl:Int:=153429128
+def jnm:Int:=565004008
+def jnn:Int:=139643140
+def jno:Int:=1867912490
+def jnp:Int:=994661830
+def jnq:Int:=8098632870
+def jnr:Int:=180372506
+def jns:Int:=431774455
+def jnt:Int:=322257508
+def jnu:Int:=3982389252
+def jnv:Int:=12612065540
+def jnw:Int:=489799572
+def jnx:Int:=171479937
+def jny:Int:=3918581541
+def jnz:Int:=435397949
+def jo0:Int:=84052786
+def jo1:Int:=18110423860
+def jo2:Int:=5444186780
+def jo3:Int:=647651196
+def jo4:Int:=2401726482
+def jo5:Int:=84491168
+def jo6:Int:=3174173808
+def jo7:Int:=932637408
+def jo8:Int:=705806448
+def jo9:Int:=529028968
+def joA:Int:=2168388688
+def joB:Int:=1263099124
+def joC:Int:=388598920
+def joD:Int:=294086020
+def joE:Int:=1022731744
+def joF:Int:=1678303560
+def joG:Int:=418752261
+def joH:Int:=140682259
+def joI:Int:=83915178
+def joJ:Int:=330968108
+def joK:Int:=323404224
+def joL:Int:=197059657
+def joM:Int:=506700418
+def joN:Int:=1731142516
+def joO:Int:=415052321
+def joP:Int:=9482646717
+def joQ:Int:=565113900
+def joR:Int:=698129474
+def joS:Int:=817860424
+def joT:Int:=3323689948
+def joU:Int:=1080937240
+def joV:Int:=4977853260
+def joW:Int:=429556380
+def joX:Int:=288479520
+def joY:Int:=166512300
+def joZ:Int:=6442014338
+def joa:Int:=5114370510
+def job:Int:=4148130810
+def joc:Int:=249768450
+def jod:Int:=9663021507
+def joe:Int:=1244321756
+def jof:Int:=824332590
+def jog:Int:=9159251
+def joh:Int:=366370040
+def joi:Int:=1861261424
+def joj:Int:=10376739336
+def jok:Int:=8310261112
+def jol:Int:=432364139
+def jom:Int:=-1169512671
+def jon:Int:=471872073
+def joo:Int:=389493617
+def jop:Int:=1887476304
+def joq:Int:=1887488292
+def jor:Int:=314579384
+def jos:Int:=157291690
+def jot:Int:=197492640
+def jou:Int:=1093344280
+def jov:Int:=929778020
+def jow:Int:=179223960
+def jox:Int:=554501340
+def joy:Int:=14028337780
+def joz:Int:=1572906910
+def jp0:Int:=56635208
+def jp1:Int:=49373160
+def jp2:Int:=273336070
+def jp3:Int:=232444505
+def jp4:Int:=44805990
+def jp5:Int:=138625335
+def jp6:Int:=169905624
+def jp7:Int:=111631832
+def jp8:Int:=1599006828
+def jp9:Int:=5394469964
+def jpA:Int:=1215945944
+def jpB:Int:=13953979
+def jpC:Int:=33896615
+def jpD:Int:=6962684720
+def jpE:Int:=3481342360
+def jpF:Int:=1575638396
+def jpG:Int:=7539612592
+def jpH:Int:=1612765460
+def jpI:Int:=117370900
+def jpJ:Int:=10871814112
+def jpK:Int:=1121707068
+def jpL:Int:=168019432
+def jpM:Int:=330196980
+def jpN:Int:=1187822106
+def jpO:Int:=222353580
+def jpP:Int:=197970252
+def jpQ:Int:=12758395924
+def jpR:Int:=55032830
+def jpS:Int:=37058930
+def jpT:Int:=197970351
+def jpU:Int:=32995042
+def jpV:Int:=346414103
+def jpW:Int:=7524756248
+def jpX:Int:=8928292736
+def jpY:Int:=596474188
+def jpZ:Int:=27807488420
+def jpa:Int:=511349544
+def jpb:Int:=708269541
+def jpc:Int:=2691833744
+def jpd:Int:=6122161620
+def jpe:Int:=5610812076
+def jpf:Int:=1180449235
+def jpg:Int:=5122427340
+def jph:Int:=862173964
+def jpi:Int:=3061080810
+def jpj:Int:=1015327524
+def jpk:Int:=811176848
+def jpl:Int:=627457840
+def jpm:Int:=409967091
+def jpn:Int:=1971121732
+def jpo:Int:=471369102
+def jpp:Int:=102099620
+def jpq:Int:=25483888
+def jpr:Int:=183036791
+def jps:Int:=3372084603
+def jpt:Int:=1228450324
+def jpu:Int:=51178384
+def jpv:Int:=1098515056
+def jpw:Int:=-227358446
+def jpx:Int:=823886292
+def jpy:Int:=713671830
+def jpz:Int:=718941960
+def jq0:Int:=2746287640
+def jq1:Int:=1647772584
+def jq2:Int:=1252520003
+def jq3:Int:=-2505040006
+def jq4:Int:=136399384
+def jq5:Int:=40767809
+def jq6:Int:=28639667
+def jq7:Int:=2446068540
+def jq8:Int:=8183963040
+def jq9:Int:=363839649
+def jqA:Int:=838760129
+def jqB:Int:=2727987680
+def jqC:Int:=-10065121548
+def jqD:Int:=391696015
+def jqE:Int:=684133353
+def jqF:Int:=265802472
+def jqG:Int:=3206549442
+def jqH:Int:=2869855404
+def jqI:Int:=2509931922
+def jqJ:Int:=3592866930
+def jqK:Int:=-242202096
+def jqL:Int:=1515557282
+def jqM:Int:=1487939910
+def jqN:Int:=1128016428
+def jqO:Int:=126656896
+def jqP:Int:=101743832
+def jqQ:Int:=4472314274
+def jqR:Int:=184293184
+def jqS:Int:=235036809
+def jqT:Int:=110283828
+def jqU:Int:=16210584
+def jqV:Int:=88349726
+def jqW:Int:=502728080
+def jqX:Int:=81593331
+def jqY:Int:=17085056148
+def jqZ:Int:=2869900048
+def jqa:Int:=35149981164
+def jqb:Int:=36786454548
+def jqc:Int:=455830052
+def jqd:Int:=2847509358
+def jqe:Int:=2635756152
+def jqf:Int:=276853912
+def jqg:Int:=4110760044
+def jqh:Int:=10875672116
+def jqi:Int:=3487566882
+def jqj:Int:=388510705
+def jqk:Int:=34579145
+def jql:Int:=1647874952
+def jqm:Int:=21356320185
+def jqn:Int:=8901460668
+def jqo:Int:=2863828856
+def jqp:Int:=5050637362
+def jqq:Int:=3896551625
+def jqr:Int:=509061284
+def jqs:Int:=1300134332
+def jqt:Int:=191658188
+def jqu:Int:=2073123766
+def jqv:Int:=5437836058
+def jqw:Int:=1881078974
+def jqx:Int:=1958800580
+def jqy:Int:=32744603
+def jqz:Int:=1360671494
+def jr0:Int:=17580284412
+def jr1:Int:=18317271234
+def jr2:Int:=4175765045
+def jr3:Int:=1373160792
+def jr4:Int:=1132373400
+def jr5:Int:=-214563575
+def jr6:Int:=478997750
+def jr7:Int:=37619100
+def jr8:Int:=121775670
+def jr9:Int:=-3044049997
+def jrA:Int:=16553259036
+def jrB:Int:=2644700
+def jrC:Int:=670119244
+def jrD:Int:=2969868452
+def jrE:Int:=1110259598
+def jrF:Int:=4659329620
+def jrG:Int:=22795948520
+def jrH:Int:=11456697916
+def jrI:Int:=5571317080
+def jrJ:Int:=5558093580
+def jrK:Int:=2650805280
+def jrL:Int:=501938500
+def jrM:Int:=3350596220
+def jrN:Int:=19523391488
+def jrO:Int:=11457577916
+def jrP:Int:=2507719992
+def jrQ:Int:=1031562980
+def jrR:Int:=135306300
+def jrS:Int:=441767540
+def jrT:Int:=1790242466
+def jrU:Int:=6000639482
+def jrV:Int:=15805839018
+def jrW:Int:=2016711812
+def jrX:Int:=336434284
+def jrY:Int:=-843625827
+def jrZ:Int:=536267234
+def jra:Int:=6663956848
+def jrb:Int:=168217142
+def jrc:Int:=25781247852
+def jrd:Int:=12091358020
+def jre:Int:=7756915239
+def jrf:Int:=3799670
+def jrg:Int:=334404666
+def jrh:Int:=262003490
+def jri:Int:=779199684
+def jrj:Int:=510707376
+def jrk:Int:=504255689
+def jrl:Int:=420215358
+def jrm:Int:=1182278376
+def jrn:Int:=2042829504
+def jro:Int:=789077688
+def jrp:Int:=1359897172
+def jrq:Int:=1098458540
+def jrr:Int:=762297216
+def jrs:Int:=1038932912
+def jrt:Int:=918564216
+def jru:Int:=549229270
+def jrv:Int:=381148608
+def jrw:Int:=59477094
+def jrx:Int:=92703177
+def jry:Int:=10349999478
+def jrz:Int:=135029109
+def js0:Int:=185406354
+def js1:Int:=352918089
+def js2:Int:=2019944772
+def js3:Int:=3025451916
+def js4:Int:=124199993736
+def js5:Int:=299253384
+def js6:Int:=1620349308
+def js7:Int:=1240975984
+def js8:Int:=664485992
+def js9:Int:=77337213
+def jsA:Int:=1328971984
+def jsB:Int:=1117887218
+def jsC:Int:=1626781070
+def jsD:Int:=175426760
+def jsE:Int:=4385669
+def jsF:Int:=78942042
+def jsG:Int:=324251504
+def jsH:Int:=208102034
+def jsI:Int:=8533880250
+def jsJ:Int:=15145716636
+def jsK:Int:=15908659818
+def jsL:Int:=12424175718
+def jsM:Int:=8530680570
+def jsN:Int:=18543344094
+def jsO:Int:=169099257
+def jsP:Int:=137154798
+def jsQ:Int:=10465300878
+def jsR:Int:=15443901
+def jsS:Int:=77438172
+def jsT:Int:=1993109109
+def jsU:Int:=17061361140
+def jsV:Int:=17067760500
+def jsW:Int:=30291433272
+def jsX:Int:=10779738584
+def jsY:Int:=20645013208
+def jsZ:Int:=209306017560
+def jsa:Int:=1578840840
+def jsb:Int:=2363980020
+def jsc:Int:=16441674980
+def jsd:Int:=2743095960
+def jse:Int:=308878020
+def jsf:Int:=1548763440
+def jsg:Int:=2529469054
+def jsh:Int:=-6015756107
+def jsi:Int:=16522899420
+def jsj:Int:=3986948948
+def jsk:Int:=1050265807
+def jsl:Int:=15000000020
+def jsm:Int:=48024493
+def jsn:Int:=15000000000
+def jso:Int:=5977038
+def jsp:Int:=36830806
+def jsq:Int:=26031813
+def jsr:Int:=150303630
+def jss:Int:=20788323488
+def jst:Int:=10787729356
+def jsu:Int:=3251255664
+def jsv:Int:=150000000200
+def jsw:Int:=1781767098
+def jsx:Int:=10403753140
+def jsy:Int:=3871672474
+def jsz:Int:=3995773104
+def jt0:Int:=150000000000
+def jt1:Int:=250506050
+def jt2:Int:=9773310796
+def jt3:Int:=4525005022
+def jt4:Int:=2499009138
+def jt5:Int:=480244930
+def jt6:Int:=59770380
+def jt7:Int:=260318130
+def jt8:Int:=5197080872
+def jt9:Int:=812813916
+def jtA:Int:=25026263
+def jtB:Int:=332640124
+def jtC:Int:=9153642
+def jtD:Int:=275507508
+def jtE:Int:=165932400
+def jtF:Int:=-855041635
+def jtG:Int:=2624124660
+def jtH:Int:=1376781696
+def jtI:Int:=82534011780
+def jtJ:Int:=15518630296
+def jtK:Int:=18884718212
+def jtL:Int:=10257959764
+def jtM:Int:=1570907580
+def jtN:Int:=2564489941
+def jtO:Int:=-6016585097
+def jtP:Int:=1511573028
+def jtQ:Int:=755786509
+def jtR:Int:=919419907
+def jtS:Int:=1628871679
+def jtT:Int:=1259644190
+def jtU:Int:=5775841920
+def jtV:Int:=12610580460
+def jtW:Int:=3677679628
+def jtX:Int:=6515486716
+def jtY:Int:=7992396672
+def jtZ:Int:=3121902720
+def jta:Int:=4846593340
+def jtb:Int:=5038576760
+def jtc:Int:=960603300
+def jtd:Int:=119704600
+def jte:Int:=520283780
+def jtf:Int:=-270458708
+def jtg:Int:=36805797
+def jth:Int:=260420344
+def jti:Int:=2008195584
+def jtj:Int:=1046408360
+def jtk:Int:=784742270
+def jtl:Int:=756699220
+def jtm:Int:=1189845008
+def jtn:Int:=899039432
+def jto:Int:=3366411900
+def jtp:Int:=86275173540
+def jtq:Int:=30751826616
+def jtr:Int:=29708605248
+def jts:Int:=25346521608
+def jtt:Int:=35582790384
+def jtu:Int:=1135048830
+def jtv:Int:=43137586770
+def jtw:Int:=15375913308
+def jtx:Int:=6110280866
+def jty:Int:=10154885332
+def jtz:Int:=8040356055
+def ju0:Int:=5859314235
+def ju1:Int:=1168346310
+def ju2:Int:=262805820
+def ju3:Int:=1339022220
+def ju4:Int:=117489708
+def ju5:Int:=78036671
+def ju6:Int:=370180110
+def ju7:Int:=4320891820
+def ju8:Int:=-469548502
+def ju9:Int:=131819442
+def juA:Int:=864178364
+def juB:Int:=598229904
+def juC:Int:=-423234006
+def juD:Int:=336042360
+def juE:Int:=1286043998
+def juF:Int:=644109496
+def juG:Int:=8488000368
+def juH:Int:=1845164628
+def juI:Int:=1603777788
+def juJ:Int:=117598320
+def juK:Int:=4813991964
+def juL:Int:=802271988
+def juM:Int:=-6105550687
+def juN:Int:=739783159
+def juO:Int:=235777788
+def juP:Int:=22477674140
+def juQ:Int:=11255791992
+def juR:Int:=8145940016
+def juS:Int:=4480880840
+def juT:Int:=-11438135368
+def juU:Int:=7073333640
+def juV:Int:=33716511210
+def juW:Int:=16883687988
+def juX:Int:=4011659970
+def juY:Int:=6721321260
+def juZ:Int:=2916950720
+def jua:Int:=1537637190
+def jub:Int:=205142040
+def juc:Int:=668559990
+def jud:Int:=1574776919
+def jue:Int:=788401820
+def juf:Int:=6504049400
+def jug:Int:=8776603584
+def juh:Int:=28892574720
+def jui:Int:=10460284672
+def juj:Int:=8317071832
+def juk:Int:=376605260
+def jul:Int:=14446287360
+def jum:Int:=5064547442
+def jun:Int:=1846226224
+def juo:Int:=3429287148
+def jup:Int:=2867011265
+def juq:Int:=1795404845
+def jur:Int:=262821940
+def jus:Int:=393139410
+def jut:Int:=2700038380
+def juu:Int:=289162630
+def juv:Int:=152975800
+def juw:Int:=505146306
+def jux:Int:=196490615
+def juy:Int:=230805004
+def juz:Int:=134796640
+def jv0:Int:=34287996
+def jv1:Int:=176296732
+def jv2:Int:=21602348730
+def jv3:Int:=7659808677
+def jv4:Int:=7565798331
+def jv5:Int:=6302932566
+def jv6:Int:=2021949600
+def jv7:Int:=86409394920
+def jv8:Int:=30639234708
+def jv9:Int:=11832419996
+def jvA:Int:=20399441572
+def jvB:Int:=16500939780
+def jvC:Int:=11449476720
+def jvD:Int:=2351539620
+def jvE:Int:=15587152880
+def jvF:Int:=13762253544
+def jvG:Int:=514319940
+def jvH:Int:=2644450980
+def jvI:Int:=1650093978
+def jvJ:Int:=1144947672
+def jvK:Int:=176672206
+def jvL:Int:=101097480
+def jvM:Int:=3718950
+def jvN:Int:=1810584
+def jvO:Int:=1431468
+def jvP:Int:=-4731996
+def jvQ:Int:=36739366
+def jvR:Int:=2479300
+def jvS:Int:=2927763462
+def jvT:Int:=14917208920
+def jvU:Int:=708363840
+def jvV:Int:=8950325352
+def jvW:Int:=756002616
+def jvX:Int:=262311216
+def jvY:Int:=390077967
+def jvZ:Int:=175913601
+def jva:Int:=8164972068
+def jvb:Int:=5034427187
+def jvc:Int:=6782279544
+def jvd:Int:=6339552144
+def jve:Int:=302481786
+def jvf:Int:=177090960
+def jvg:Int:=544464752
+def jvh:Int:=4120989796
+def jvi:Int:=9091159
+def jvj:Int:=1091003080
+def jvk:Int:=3574515468
+def jvl:Int:=5030484184
+def jvm:Int:=15091452552
+def jvn:Int:=696945140
+def jvo:Int:=102714520
+def jvp:Int:=502630520
+def jvq:Int:=4897260728
+def jvr:Int:=209083542
+def jvs:Int:=30814356
+def jvt:Int:=150789156
+def jvu:Int:=5091912000
+def jvv:Int:=803443581
+def jvw:Int:=2030492182
+def jvx:Int:=15964689368
+def jvy:Int:=2985321741
+def jvz:Int:=1894382661
+def jw0:Int:=81950842
+def jw1:Int:=70710910
+def jw2:Int:=43431358
+def jw3:Int:=36922860
+def jw4:Int:=655147622
+def jw5:Int:=16385985316
+def jw6:Int:=3069174375
+def jyG:Int:=3034310100
+def jyH:Int:=5048158716
+def jyI:Int:=166455244
+def jyJ:Int:=965919276
+def jyK:Int:=-2162818948
+def jyL:Int:=447099120
+def jyM:Int:=26813179640
+def jyN:Int:=2022873400
+def jyO:Int:=403037112
+def jyP:Int:=35363416
+def jyQ:Int:=186438576
+def jyR:Int:=3202079676
+def jyS:Int:=3365439144
+def jyT:Int:=1989389148
+def jyU:Int:=1249673814
+def jyV:Int:=622719663
+def jyW:Int:=3419738196
+def jyX:Int:=65446281
+def jyY:Int:=420679893
+def jyZ:Int:=3398051117
+def jya:Int:=2133755242
+def jyb:Int:=139828932
+def jyc:Int:=55291951
+def jyd:Int:=47282147
+def jye:Int:=29879241
+def jyf:Int:=1345866596
+def jyg:Int:=3509344872
+def jyh:Int:=5733725436
+def jyi:Int:=5005027068
+def jyj:Int:=4060425816
+def jyk:Int:=2773960908
+def jyl:Int:=1150419442
+def jym:Int:=6934767550
+def jyn:Int:=7902844140
+def jyo:Int:=667252072
+def jyp:Int:=3077372552
+def jyq:Int:=151732766
+def jyr:Int:=12614890
+def jys:Int:=11694933192
+def jyt:Int:=35084799576
+def jyu:Int:=23630564172
+def jyv:Int:=25076018496
+def jyw:Int:=6123375068
+def jyx:Int:=2689522368
+def jyy:Int:=82344667920
+def jyz:Int:=1108783812
+def jz0:Int:=6550276388
+def jz1:Int:=2387126196
+def jz2:Int:=2550800404
+def jz3:Int:=14146015240
+def jz4:Int:=2698109631
+def jz5:Int:=2879666300
+def jz6:Int:=142619952
+def jz7:Int:=3435517486
+def jz8:Int:=772160160
+def jz9:Int:=110709100
+def jzA:Int:=725737652
+def jzB:Int:=145848330
+def jzC:Int:=4409737432
+def jzD:Int:=1190708336
+def jzE:Int:=410297574
+def jzF:Int:=106964964
+def jzG:Int:=-450723662
+def jzH:Int:=659612495
+def jzI:Int:=2885645250
+def jzJ:Int:=2568796880
+def jzK:Int:=417798225
+def jzL:Int:=1454668280
+def jzM:Int:=551687095
+def jzN:Int:=3543033300
+def jzO:Int:=969485320
+def jzP:Int:=451983248
+def jzQ:Int:=404817450
+def jzR:Int:=1931367070
+def jzS:Int:=1186636296
+def jzT:Int:=1236142815
+def jzU:Int:=4111469955
+def jzV:Int:=159123927
+def jzW:Int:=28957627
+def jzX:Int:=1319224990
+def jzY:Int:=2691520446
+def jzZ:Int:=3404873592
+def jza:Int:=2841616818
+def jzb:Int:=2413694388
+def jzc:Int:=419018325
+def jzd:Int:=2003580168
+def jze:Int:=1296312188
+def jzf:Int:=606696431
+def jzg:Int:=6154288536
+def jzh:Int:=15844058560
+def jzi:Int:=447354127
+def jzj:Int:=162873596
+def jzk:Int:=24785731
+def jzl:Int:=166089545
+def jzm:Int:=791836114
+def jzn:Int:=40534992
+def jzo:Int:=13124338
+def jzp:Int:=277488420
+def jzq:Int:=7003459250
+def jzr:Int:=3824329350
+def jzs:Int:=1342062381
+def jzt:Int:=726699677
+def jzu:Int:=-166493052
+def jzv:Int:=-55497684
+def jzw:Int:=1403856996
+def jzx:Int:=118777872
+def jzy:Int:=2371823592
+def jzz:Int:=8257675584
+def xA0:Int:=27064186640
+def xA1:Int:=2489174996
+def xA2:Int:=395926240
+def xA3:Int:=666800535
+def xA4:Int:=2172160832
+def xA5:Int:=866912762
+def xA6:Int:=5708721300
+def xA7:Int:=4919573220
+def xA8:Int:=837203280
+def xA9:Int:=4034314740
+def xAA:Int:=2687031140
+def xAB:Int:=1180404896
+def xAC:Int:=7834698040
+def xAD:Int:=7003768340
+def xAE:Int:=7753968320
+def xAF:Int:=786636060
+def xAG:Int:=947189464
+def xAH:Int:=11761545828
+def xAI:Int:=35284637484
+def xAJ:Int:=23561086728
+def xAK:Int:=25293180444
+def xAL:Int:=2446296132
+def xAM:Int:=-111324920
+def xAN:Int:=37018031028
+def xAO:Int:=336206730
+def xAP:Int:=6462375772
+def xAQ:Int:=14092475036
+def xAR:Int:=55798054
+def xAS:Int:=3123771196
+def xAT:Int:=2473189394
+def xAU:Int:=2021126464
+def xAV:Int:=1357228314
+def xAW:Int:=585419653
+def xAX:Int:=1003905058
+def xAY:Int:=223192216
+def xAZ:Int:=4658984264
+def xAa:Int:=17609437344
+def xAb:Int:=11790590718
+def xAc:Int:=12610070454
+def xAd:Int:=41190288780
+def xAe:Int:=1278774822
+def xAf:Int:=435645518
+def xAg:Int:=3904713995
+def xAh:Int:=111396928
+def xAi:Int:=2889306834
+def xAj:Int:=222793856
+def xAk:Int:=4497118490
+def xAl:Int:=1370260928
+def xAm:Int:=1926912564
+def xAn:Int:=18838135812
+def xAo:Int:=167095392
+def xAp:Int:=18122261742
+def xAq:Int:=539165358
+def xAr:Int:=71587407
+def xAs:Int:=3374041318
+def xAt:Int:=3874989054
+def xAu:Int:=736706426
+def xAv:Int:=1510116432
+def xAw:Int:=16510236776
+def xAx:Int:=14725728380
+def xAy:Int:=273523316
+def xAz:Int:=7154443792
+def xB0:Int:=1667623440
+def xB1:Int:=11479259540
+def xB2:Int:=3009009124
+def xB3:Int:=877771688
+def xB4:Int:=7550677320
+def xB5:Int:=7138827384
+def xB6:Int:=-2295851908
+def xB7:Int:=14483535688
+def xB8:Int:=1559685792
+def xB9:Int:=5715668120
+def xBA:Int:=4944670988
+def xBB:Int:=2008404664
+def xBC:Int:=9373124472
+def xBD:Int:=9320407972
+def xBE:Int:=1057832408
+def xBF:Int:=-380968536
+def xBG:Int:=4483018813
+def xBH:Int:=528916204
+def xBI:Int:=20725721
+def xBJ:Int:=2159341460
+def xBK:Int:=37339524
+def xBL:Int:=4476162292
+def xBM:Int:=247491992
+def xBN:Int:=8198817950
+def xBO:Int:=28503206
+def xBP:Int:=4136425524
+def xBQ:Int:=1736701734
+def xBR:Int:=154682495
+def xBS:Int:=578900578
+def xBT:Int:=-3018593098
+def xBU:Int:=147482308
+def xBV:Int:=1228298185
+def xBW:Int:=1790294913
+def xBX:Int:=280332520
+def xBY:Int:=1699020574
+def xBZ:Int:=140023215
+def xBa:Int:=90438380
+def xBb:Int:=131949425
+def xBc:Int:=207257210
+def xBd:Int:=5103747627
+def xBe:Int:=16674369948
+def xBf:Int:=6357747616
+def xBg:Int:=4880971932
+def xBh:Int:=3239012190
+def xBi:Int:=7273783778
+def xBj:Int:=1308124929
+def xBk:Int:=40836368
+def xBl:Int:=442203253
+def xBm:Int:=273752075
+def xBn:Int:=32243816
+def xBo:Int:=4991152980
+def xBp:Int:=601010721
+def xBq:Int:=971420420
+def xBr:Int:=2913402940
+def xBs:Int:=1175032370
+def xBt:Int:=74380656
+def xBu:Int:=462571398
+def xBv:Int:=698271871
+def xBw:Int:=166927629
+def xBx:Int:=404598227
+def xBy:Int:=274765270
+def xBz:Int:=460287384
+def xC0:Int:=1695012024
+def xC1:Int:=418929420
+def xC2:Int:=6659956740
+def xC3:Int:=824295810
+def xC4:Int:=121452225
+def xC5:Int:=69422033
+def xC6:Int:=731872754
+def xC7:Int:=495870460
+def xC8:Int:=617899391
+def xC9:Int:=374623889
+def xCA:Int:=1650116700
+def xCB:Int:=-1717888410
+def xCC:Int:=825058350
+def xCD:Int:=960770484
+def xCE:Int:=1230493900
+def xCF:Int:=972658052
+def xCG:Int:=13059048712
+def xCH:Int:=4713285004
+def xCI:Int:=8456987192
+def xCJ:Int:=3783619662
+def xCK:Int:=3293820090
+def xCL:Int:=70895271
+def xCM:Int:=3072170228
+def xCN:Int:=14115208
+def xCO:Int:=433551061
+def xCP:Int:=8267228380
+def xCQ:Int:=1693824960
+def xCR:Int:=169382496
+def xCS:Int:=9055211930
+def xCT:Int:=8214684070
+def xCU:Int:=720251276
+def xCV:Int:=1942953588
+def xCW:Int:=1036554967
+def xCX:Int:=161912799
+def xCY:Int:=1325303989
+def xCZ:Int:=3154839052
+def xCa:Int:=632519148
+def xCb:Int:=6847322796
+def xCc:Int:=3795114888
+def xCd:Int:=-5293041588
+def xCe:Int:=13829256936
+def xCf:Int:=155439568
+def xCg:Int:=117634408
+def xCh:Int:=2304876156
+def xCi:Int:=276678405
+def xCj:Int:=2951367820
+def xCk:Int:=3796993893
+def xCl:Int:=116579676
+def xCm:Int:=396771726
+def xCn:Int:=88225806
+def xCo:Int:=699478056
+def xCp:Int:=529354836
+def xCq:Int:=1770820692
+def xCr:Int:=1329963124
+def xCs:Int:=9177883152
+def xCt:Int:=1118869040
+def xCu:Int:=3567701204
+def xCv:Int:=8919253010
+def xCw:Int:=8301046420
+def xCx:Int:=2423063166
+def xCy:Int:=335660712
+def xCz:Int:=485106336
+def xD0:Int:=2044651060
+def xD1:Int:=6696696360
+def xD2:Int:=5052973496
+def xD3:Int:=333024600
+def xD4:Int:=221163021
+def xD5:Int:=9141786370
+def xD6:Int:=18283572740
+def xD7:Int:=226045560
+def xD8:Int:=2492767461
+def xD9:Int:=1238920384
+def xDA:Int:=2557185255
+def xDB:Int:=248892663
+def xDC:Int:=708766376
+def xDD:Int:=1079944260
+def xDE:Int:=4009918920
+def xDF:Int:=164866518
+def xDG:Int:=5315747820
+def xDH:Int:=6221608780
+def xDI:Int:=1349842078
+def xDJ:Int:=31130218008
+def xDK:Int:=20737333368
+def xDL:Int:=8344841364
+def xDM:Int:=80990524680
+def xDN:Int:=970269600
+def xDO:Int:=1248105380
+def xDP:Int:=6912444456
+def xDQ:Int:=2781613788
+def xDR:Int:=26996841560
+def xDS:Int:=11447171552
+def xDT:Int:=177191594
+def xDU:Int:=4875017896
+def xDV:Int:=16198104936
+def xDW:Int:=128973087
+def xDX:Int:=1222214138
+def xDY:Int:=-1558365768
+def xDZ:Int:=3774976584
+def xDa:Int:=-2597276280
+def xDb:Int:=3145813820
+def xDc:Int:=2579461740
+def xDd:Int:=6291627640
+def xDe:Int:=339811248
+def xDf:Int:=1378482528
+def xDg:Int:=28317604
+def xDh:Int:=388302855
+def xDi:Int:=778987234
+def xDj:Int:=2156630202
+def xDk:Int:=2700369652
+def xDl:Int:=3429514100
+def xDm:Int:=1036462842
+def xDn:Int:=1510188356
+def xDo:Int:=290694463
+def xDp:Int:=-1333237763
+def xDq:Int:=78645845
+def xDr:Int:=141588020
+def xDs:Int:=2104250667
+def xDt:Int:=77735217
+def xDu:Int:=3161833324
+def xDv:Int:=1791220164
+def xDw:Int:=5354104934
+def xDx:Int:=3151276792
+def xDy:Int:=161276546
+def xDz:Int:=70422540
+def xE0:Int:=9061622296
+def xE1:Int:=-292020094
+def xE2:Int:=1821860381
+def xE3:Int:=787817116
+def xE4:Int:=1341230800
+def xE5:Int:=2363451348
+def xE6:Int:=252029148
+def xE7:Int:=504058296
+def xE8:Int:=14107352
+def xE9:Int:=3598407120
+def xEA:Int:=197502928
+def xEB:Int:=12349094800
+def xEC:Int:=338576448
+def xED:Int:=5997345200
+def xEE:Int:=6761050724
+def xEF:Int:=2214294292
+def xEG:Int:=374632558
+def xEH:Int:=548448668
+def xEI:Int:=309147042
+def xEJ:Int:=170449848
+def xEK:Int:=4081441080
+def xEL:Int:=171206034
+def xEM:Int:=10203602700
+def xEN:Int:=9351353460
+def xEO:Int:=342412068
+def xEP:Int:=288996960
+def xEQ:Int:=213062310
+def xER:Int:=21970760
+def xES:Int:=142671695
+def xET:Int:=94011810
+def xEU:Int:=1692212540
+def xEV:Int:=2090411220
+def xEW:Int:=404531384
+def xEX:Int:=108729018
+def xEY:Int:=63192902
+def xEZ:Int:=67421864
+def xEa:Int:=1296658996
+def xEb:Int:=372708000
+def xEc:Int:=27953100
+def xEd:Int:=82737355
+def xEe:Int:=2672763936
+def xEf:Int:=-10236690397
+def xEg:Int:=12741944
+end
+end ProximityPrize.SubmissionBinaryLower.AP73

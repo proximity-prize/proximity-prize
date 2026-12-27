@@ -1,7 +1,7 @@
+import ProximityPrize.SubmissionBinaryLower.TZHFirst70
 import ProximityPrize.SubmissionBinaryLower.FourthColorCount48
-
 set_option linter.all false
-
+set_option Elab.async false
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
 open Polynomial B6407Table4Common B6407ExteriorNative B6407TerminalResultant
 open B6407Table4NonK B6401Params
@@ -14,9 +14,6 @@ local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
 noncomputable section
 
-/-- Only copies after the first are charged. -/
-def poleBoost72 (t:K[X]):ℕ :=
- 50*(t.natDegree-(t.map jK).roots.toFinset.card)
 theorem poleBoost_sum72 (t:K[X]) (tn:t≠0) (V:Finset L) :
  (∑ x∈V,25*max (2*ord x (ext (planeMap t))-2) 0)≤(poleBoost72 t:ℤ):=by
  let p:=t.map jK

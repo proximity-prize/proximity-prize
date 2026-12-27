@@ -1,8 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.Narrow62Eight
 import ProximityPrize.SubmissionBinaryLower.NarrowShift62
-
 set_option linter.all false
-
+set_option Elab.async false
 section UnitNarrow62LowSlope
 section EarlierProof
 set_option autoImplicit false
@@ -36,16 +35,6 @@ theorem slope62 (η : BF64 →+* F) (g:F[X]) (dg:g.natDegree=0)
   exact mul_ne_zero non ((map_ne_zero η).mpr (by decide +kernel : atIndex low6 0 ≠ 0))
     (by linear_combination e)
 
-theorem slope262 (η : BF64 →+* F) (s:F) (sq: s^2 * η coj62=η cod62) :
-    s+η coa62+η cob62*η coj62≠0 := by
-  intro e
-  rw [add_assoc] at e
-  have ss := eq_neg_of_add_eq_zero_left e
-  rw [ss,neg_sq,← map_mul,← map_add,← map_pow,← map_mul] at sq
-  have absurd : (coa62 + cob62*coj62)^2 * coj62 ≠ cod62 := by
-    rw [pow_two]
-    decide +kernel
-  exact absurd (η.injective sq)
 end ProximityPrize.SubmissionBinaryLower.B6444Jet.Narrow62
 end EarlierProof
 
@@ -1242,31 +1231,6 @@ theorem derivative_odd60 (p:F[X]) (x:F) (pn:p≠0)
  rw[rootMultiplicity_X_sub_C_pow,add_zero,mp]
 abbrev Split60 (S:Source F) (η:BF64 →+* F) (p:F[X]):=
  Frame S 256 8192 (linear η high6) (linear η low6) p
-theorem reversed60 (f:Split60 S η p) (k:ℕ)
-  (sm:k< S.J.natDegree) (gap:S.J.natDegree+k< S.U.natDegree)
-  (w:Bool × Bool × Fin (k+1)→F) (hn:w≠0):
-  (∑ i,C (w i)*square S.J S.e S.U (S.e^S.ℓ) k i)≠0:=by
- let u:Bool × Bool × Fin (k+1)→F:=fun z=> w (z.2.1,z.1,z.2.2)
- have un:u≠0:=by
-  intro z
-  apply hn
-  funext ⟨i,j,t⟩
-  exact congrFun z (j,i,t)
- have ind:=square_independent k f.un f.jn f.redU f.red (by rw[f.jd];omega) sm gap u un
- have eq:(∑ i,C (w i)*square S.J S.e S.U (S.e^S.ℓ) k i) =
-   ∑ i,C (u i)*square S.U (S.e^S.ℓ) S.J S.e k i:=by
-  simp only[Fintype.sum_prod_type]
-  rw[Finset.sum_comm]
-  apply Finset.sum_congr rfl
-  intro i _
-  apply Finset.sum_congr rfl
-  intro j _
-  apply Finset.sum_congr rfl
-  intro t _
-  unfold u square
-  ring
- rw[eq]
- exact ind
 theorem make_split60 (η:BF64 →+* F) (u v M:F[X])
   (un:u≠0) (vn:v≠0) (red:IsCoprime u v)
   (sm:u.natDegree=v.natDegree+8192)
@@ -1332,162 +1296,12 @@ theorem make_jet60 [IsAlgClosed F] (η:BF64 →+* F) (M B J D:F[X]) (μ:F)
  have degs:=congrArg natDegree src
  rw[natDegree_mul f.un gn,natDegree_C_mul nn] at degs
  exact ⟨S,p,g,f,gn,by rw[us,hj],by rw[vs,hd],degs⟩
-private theorem cut60aux (f:Split60 S η p) {R:Finset F} (rt:Joint S R)
-  (c:ℕ) (b:S.e.natDegree+max S.e.natDegree p.natDegree≤c)
-  (gap:S.J.natDegree+3*c<S.U.natDegree) (sm:3*c<S.J.natDegree):
-  3*R.card≤S.J.natDegree+3*c+S.U.natDegree:=by
- obtain ⟨pj,pe,pu,pv⟩:=f.pack b
- have d:=f.top
- have a:=new_square_cut S c (3*c) ((S.J.natDegree+3*c+S.U.natDegree)/3) pj pe pu pv
-  (by rw[f.jd];omega) (by rw[natDegree_pow,f.len];omega) (reversed60 f _ sm gap)
-  (by rw[f.len];decide) (by omega) (by omega)
- have high:=cut_card a rt
- omega
 def JointPrice62 (L:Type) [Field L] [CharP L 2] : Prop :=
  ∀ {S:Source L} {η:BF64 →+* L} {p:L[X]} (f:Split60 S η p) {R:Finset L},
    Joint S R → 8192<S.U.natDegree → 3*R.card≤4550+S.U.natDegree
 theorem jointPrice62 (L:Type) [Field L] [CharP L 2] [IsAlgClosed L] : JointPrice62 L := by
  intro S η p f R rt _
  exact Narrow62.finish_joint62 η f rt
-theorem finish_jet60 [IsAlgClosed F] (price:JointPrice62 F) (η:BF64 →+* F) (M B J D:F[X]) (μ:F)
-  (eq:M=linear η low6+(linear η high6)^(2^8))
-  (deg:M.natDegree=2097152) (jn:J≠0) (mn:M≠0) (nn:μ≠0)
-  (h:ℕ) (s R:Finset F)
-  (triples exc:Finset F) (sep:Disjoint s exc) (dis:Disjoint (s ∪ exc) triples)
-  (outside:Finset F) (away:Disjoint ((s ∪ exc) ∪ triples) outside)
-  (hit4: ∀ x∈outside,4≤B.rootMultiplicity x)
-  (bn:B≠0) (derB:D=B.derivative) (hit3: ∀ x∈triples,16≤ B.rootMultiplicity x)
-  (bd:B.natDegree≤ s.card+h)
-  (small:s.card+h ≤422222)
-  (der:D.derivative=0)
-  (id:J=M*D+C μ*B) (zero: ∀ i,i<8→hasseD (2^i) J D=0)
-  (hit: ∀ x∈R,M.eval x=0∧B.eval x=0∧D.eval x≠0)
-  (dirty: ∀ x∈s,x∉R→4≤B.rootMultiplicity x)
-  (first: ∀ x∈s ∪ exc,x∉R→B.eval x=0∧D.eval x=0):
-  R.card=0 ∨
-   2*s.card+2*exc.card+16*triples.card+4*outside.card≤4550+h:=by
- by_cases empty:R.card=0
- ·omega
- obtain ⟨x,hx⟩:=Finset.card_pos.mp (Nat.pos_of_ne_zero empty)
- have dn:D≠0:=by intro n;apply (hit _ hx).2.2;rw[n,eval_zero]
- obtain ⟨S,p,g,f,gn,hj,hd,dy⟩:=make_jet60 η M B J D μ eq deg dn jn mn nn (bd.trans small) id zero
- have joint:Joint S R:=by
-  intro y hy
-  obtain ⟨m,b,d⟩:=hit y hy
-  have j:J.eval y=0:=by rw[id,eval_add,eval_mul,eval_mul,m,b,zero_mul,mul_zero,add_zero]
-  rw[hd,eval_mul,eval_pow] at d
-  have ge:=(mul_ne_zero_iff.mp d).1
-  have en:S.e.eval y≠0:=by intro n;apply d;rw[n,zero_pow (by decide:(2:ℕ)^8≠0),mul_zero]
-  rw[hj,eval_mul,eval_pow] at j
-  have j0:=eq_zero_of_pow_eq_zero ((mul_eq_zero.mp j).resolve_left ge)
-  have hs:S.U=M*S.e^(2^8)+S.J^(2^8):=by
-   rw[eq,f.ej,f.eu,f.len,show (256:ℕ)=2^8 by decide,add_pow_char_pow _ _ 2,mul_pow]
-   linear_combination -((linear η high6)^(2^8)*S.e^(2^8))*CharTwo.two_eq_zero (R:=F[X])
-  exact ⟨j0,by rw[hs,eval_add,eval_mul,eval_pow,eval_pow,m,j0,zero_mul,
-   zero_pow (by decide:(2:ℕ)^8≠0),add_zero],en⟩
- have gd:g.derivative=0:=by
-  have ep:S.e^(2^8)≠0:=by
-   intro ez
-   exact dn (by rw[hd,ez,mul_zero])
-  have pd:(S.e^(2^8)).derivative=0:=by
-   rw[derivative_pow]
-   have cast:((2^8:ℕ):F)=0:=by rw[Nat.cast_pow,Nat.cast_ofNat,CharTwo.two_eq_zero,zero_pow (by decide:(8:ℕ)≠0)]
-   rw[cast,C_0,zero_mul,zero_mul]
-  rw[hd,derivative_mul,pd,mul_zero,add_zero] at der
-  exact (mul_eq_zero.mp der).resolve_right ep
- have lost (y:F) (hy:y∈(s ∪ exc) \ R):0< g.rootMultiplicity y:=by
-  obtain ⟨ins,out⟩:=Finset.mem_sdiff.mp hy
-  obtain ⟨b,d⟩:=first y ins out
-  have j:J.eval y=0:=by rw[id,eval_add,eval_mul,eval_mul,d,b,mul_zero,mul_zero,add_zero]
-  apply (rootMultiplicity_pos gn).mpr
-  by_contra ng
-  change g.eval y≠0 at ng
-  rw[hj,eval_mul,eval_pow] at j
-  rw[hd,eval_mul,eval_pow] at d
-  have j0:=eq_zero_of_pow_eq_zero ((mul_eq_zero.mp j).resolve_left ng)
-  have e0:=eq_zero_of_pow_eq_zero ((mul_eq_zero.mp d).resolve_left ng)
-  obtain ⟨u,v,w⟩:=f.red
-  have t:=congrArg (eval y) w
-  simp only[eval_add,eval_mul,j0,e0,mul_zero,add_zero,eval_one] at t
-  exact zero_ne_one t
- have lost2 (y:F) (hy:y∈(s ∪ exc) \ R):2≤ g.rootMultiplicity y:=by
-  have gv:g.IsRoot y:=(rootMultiplicity_pos gn).mp (lost y hy)
-  obtain ⟨q,hq⟩:=dvd_iff_isRoot.mpr gv
-  have qv:=congrArg (eval y) gd
-  rw[hq,derivative_mul,derivative_sub,derivative_X,derivative_C,sub_zero,one_mul,
-   eval_add,eval_mul,eval_sub,eval_X,eval_C,sub_self,zero_mul,add_zero,eval_zero] at qv
-  rw[le_rootMultiplicity_iff gn,_root_.sq,hq]
-  exact mul_dvd_mul_left _ (dvd_iff_isRoot.mpr qv)
- have deep (y:F) (k:ℕ) (hy:k+1≤B.rootMultiplicity y):k≤g.rootMultiplicity y:=by
-  have lowD:k≤D.rootMultiplicity y:=by
-   rw[derB]
-   have d':=der_order48 B y (by rwa [← derB])
-   omega
-  have lowJ:k≤J.rootMultiplicity y:=by
-   rw[le_rootMultiplicity_iff jn,id]
-   exact dvd_add (dvd_mul_of_dvd_right ((le_rootMultiplicity_iff dn).mp lowD) _)
-    (dvd_mul_of_dvd_right ((le_rootMultiplicity_iff bn).mp (by omega)) _)
-  by_contra ng
-  have e0:S.e.eval y=0:=by
-   by_contra nz
-   have ed:(S.e^(2^8)).rootMultiplicity y=0:=by
-    by_contra! h
-    have r:=(rootMultiplicity_pos (pow_ne_zero _ f.en)).mp (Nat.pos_of_ne_zero h)
-    exact pow_ne_zero _ nz (by simpa only [eval_pow] using (show (S.e^(2^8)).eval y=0 from r))
-   rw[hd,rootMultiplicity_mul (show g*S.e^(2^8)≠0 by rwa [← hd]),ed] at lowD
-   omega
-  have j0:S.J.eval y=0:=by
-   by_contra nz
-   have ed:(S.J^(2^8)).rootMultiplicity y=0:=by
-    by_contra! h
-    have r:=(rootMultiplicity_pos (pow_ne_zero _ f.jn)).mp (Nat.pos_of_ne_zero h)
-    exact pow_ne_zero _ nz (by simpa only [eval_pow] using (show (S.J^(2^8)).eval y=0 from r))
-   rw[hj,rootMultiplicity_mul (show g*S.J^(2^8)≠0 by rwa [← hj]),ed] at lowJ
-   omega
-  obtain ⟨u,v,w⟩:=f.red
-  have t:=congrArg (eval y) w
-  simp only[eval_add,eval_mul,j0,e0,mul_zero,add_zero,eval_one] at t
-  exact zero_ne_one t
- have even60 (y:F):g.rootMultiplicity y%2=0:=by
-  by_contra ne
-  exact (derivative_odd60 g y gn (by omega)).1 gd
- have highloss (y:F) (hy:y∈triples):16≤g.rootMultiplicity y:=by
-  have r:=deep y 15 (hit3 y hy)
-  have:=even60 y
-  omega
- have awayloss (y:F) (hy:y∈outside):4≤g.rootMultiplicity y:=by
-  have r:=deep y 3 (hit4 y hy)
-  have:=even60 y
-  omega
- have plus (y:F) (hy:y∈(s ∪ exc) \ R):
-   2+(if y∈s then 2 else 0)≤g.rootMultiplicity y:=by
-  split
-  next hh=>
-   have r:=deep y 3 (dirty y hh (Finset.mem_sdiff.mp hy).2)
-   have:=even60 y
-   omega
-  next=>exact lost2 y hy
- have dis3:Disjoint ((s ∪ exc) \ R) triples:=
-  Finset.disjoint_left.mpr fun _ hy ht=> Finset.disjoint_left.mp dis (Finset.mem_sdiff.mp hy).1 ht
- have dis4:Disjoint (((s ∪ exc) \ R) ∪ triples) outside:=
-  Disjoint.mono_left (Finset.union_subset_union (Finset.sdiff_subset) (Finset.Subset.refl _)) away
- have total:=sum_multiplicities_le_degree g ((((s ∪ exc) \ R) ∪ triples) ∪ outside)
- rw[Finset.sum_union dis4,Finset.sum_union dis3] at total
- have inter:=Finset.card_le_card (show R ∩ (s ∪ exc) ⊆ R from Finset.inter_subset_left)
- have more:=(Nat.add_le_add (Nat.add_le_add (Finset.sum_le_sum plus) (Finset.sum_le_sum highloss))
-    (Finset.sum_le_sum awayloss)).trans total
- rw[Finset.sum_add_distrib,Finset.sum_const,smul_eq_mul,←Finset.sum_filter,
-   Finset.sum_const,smul_eq_mul,Finset.sum_const,smul_eq_mul,Finset.sum_const,smul_eq_mul] at more
- have eq:((s ∪ exc) \ R).filter (fun y=>y∈s)=s \ R:=by ext;simp;tauto
- rw[eq,Finset.card_sdiff,Finset.card_sdiff,Finset.card_union_of_disjoint sep] at more
- have inter2:=Finset.card_le_card (show R ∩ s ⊆ R from Finset.inter_subset_left)
- have inter3:=Finset.card_le_card (show R ∩ s ⊆ s from Finset.inter_subset_right)
- have high:3*R.card≤4550+S.U.natDegree:=by
-  by_cases hi:S.U.natDegree≤8192
-  · have low:=Narrow62.price62 η f joint hi
-    omega
-  exact price f joint (lt_of_not_ge hi)
- omega
 end
 end
 end ProximityPrize.SubmissionBinaryLower.B6445Zero

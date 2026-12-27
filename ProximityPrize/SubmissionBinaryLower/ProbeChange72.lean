@@ -2,6 +2,7 @@ import ProximityPrize.SubmissionBinaryLower.ProbeLayer72
 import ProximityPrize.SubmissionBinaryLower.NarrowStart67
 import ProximityPrize.SubmissionBinaryLower.Root67
 set_option linter.all false
+set_option Elab.async false
 set_option maxHeartbeats 2600000
 set_option maxRecDepth 7800
 namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.Probe72
@@ -16,8 +17,6 @@ def alpha6 : List BF64:=[elt 7018698186103860356,elt 1003383547435114701,elt 135
   elt 15663889868357789165,elt 17466465219561305688]
 theorem checkLow72 : (mix (low6.take 5) inv6).take 5 = [1,0,0,0,0] :=by decide +kernel
 theorem checkHigh72 : (mix (high6.take 5) inv6).take 5 = alpha6 :=by decide +kernel
-theorem checkDet72 : atIndex alpha6 3 * atIndex alpha6 3 ^ 2 ≠
-   atIndex alpha6 4 * atIndex alpha6 2 ^ 2 :=by decide +kernel
 variable {R:Type} [CommRing R] [CharP R 2]
 theorem atZero72 (ι:BF64 →+* R) (xs:List BF64) : leval ι xs 0=0:=by
  induction xs with

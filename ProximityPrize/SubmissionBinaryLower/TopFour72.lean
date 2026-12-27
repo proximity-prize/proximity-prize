@@ -1,160 +1,256 @@
-import ProximityPrize.SubmissionBinaryLower.BlockDarbouxVertPrice51
-
+import ProximityPrize.SubmissionBinaryLower.Mask71
 set_option linter.all false
-noncomputable section
-namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push
-open Polynomial
-open scoped Classical BigOperators
-local notation (priority:=high) "X" => Polynomial.X
-variable {F:Type} [Field F]
-private theorem loss72 {m n:ℕ} {d p:F[X]} (lo:¬ X^m∣d) (h:X^(m+n)∣d*p): X^n∣p:=by
- by_cases pn:p=0
- ·simp[pn]
- have dn:d≠0:=fun z=>lo (by simp[z])
- rw[←sub_zero (X:F[X]),←C_0,←le_rootMultiplicity_iff dn] at lo
- rw[←sub_zero (X:F[X]),←C_0,←le_rootMultiplicity_iff (mul_ne_zero dn pn),rootMultiplicity_mul (mul_ne_zero dn pn)] at h
- rw[←sub_zero (X:F[X]),←C_0,←le_rootMultiplicity_iff pn]
+set_option Elab.async false
+
+/-! Faster kernel evaluation of the `IntSum67` certificate checkers.
+
+`IntSum67.valid` and `IntSum67.M71.check` evaluate integer linear forms through
+`|·|`, `^` and the order instances of `ℤ`; the kernel unfolds these through the
+algebraic hierarchy for every packet of a certificate.  The checkers below read
+exactly the same certificates (the same `RArray Formula` and `Proof` terms) but
+accumulate the positional codes as triples of natural numbers, so every packet
+costs a few primitive `Nat` operations, and they look a fact up only after its
+address has become a numeral, so repeated citations of a fact are answered by
+the kernel's cache instead of a new walk through the store.  Each checker is proved to imply the
+original one, and the `sumFalse` lemmas simply forward to the original ones. -/
+namespace ProximityPrize.SubmissionBinaryLower.FastSum72
+open Int.Internal.Linear
+open Lean (RArray)
+open IntSum67 (Code Formula Store Proof pick project follow direct68 present)
+
+/-- `|a|` computed without type classes. -/
+def iabs : Int → Int
+ | .ofNat n => .ofNat n
+ | .negSucc n => .ofNat (n+1)
+
+theorem iabs_eq (a : Int) : iabs a = |a| := by
+ cases a with
+ | ofNat n => simp [iabs]
+ | negSucc n =>
+   show Int.ofNat (n+1) = |Int.negSucc n|
+   rw [abs_of_neg (Int.negSucc_lt_zero n), Int.negSucc_eq, Int.ofNat_eq_coe]
+   push_cast; ring
+
+theorem hadd (a b : Int) : Int.add a b = a + b := rfl
+theorem hsub (a b : Int) : Int.sub a b = a - b := rfl
+theorem hmul (a b : Int) : Int.mul a b = a * b := rfl
+theorem hneg (a : Int) : Int.neg a = -a := rfl
+theorem hbase : IntSum67.base67 = 33554432 := rfl
+
+/-- `IntSum67.encode` with core arithmetic only. -/
+def encode : Expr → Code
+ | .num k => ⟨k, iabs k⟩
+ | .var i => ⟨Int.ofNat (1 <<< (25*(i+1))), 1⟩
+ | .add a b => ⟨Int.add (encode a).val (encode b).val, Int.add (encode a).rad (encode b).rad⟩
+ | .sub a b => ⟨Int.sub (encode a).val (encode b).val, Int.add (encode a).rad (encode b).rad⟩
+ | .neg a => ⟨Int.neg (encode a).val, (encode a).rad⟩
+ | .mulL k a | .mulR a k => ⟨Int.mul k (encode a).val, Int.mul (iabs k) (encode a).rad⟩
+
+theorem encode_eq (e : Expr) : encode e = IntSum67.encode e := by
+ induction e with
+ | num k => simp only [encode, IntSum67.encode, IntSum67.atom, iabs_eq]
+ | var i =>
+   have h : (Int.ofNat (1 <<< (25*(i+1))) : Int) = (33554432:Int)^(i+1) := by
+     rw [Nat.shiftLeft_eq, one_mul, Int.ofNat_eq_coe, Nat.cast_pow, pow_mul]; norm_num
+   simp only [encode, IntSum67.encode, IntSum67.coeff, hbase, h]
+ | add a b iha ihb => simp only [encode, IntSum67.encode, IntSum67.inc, iha, ihb, hadd]
+ | sub a b iha ihb => simp only [encode, IntSum67.encode, IntSum67.diff, iha, ihb, hsub, hadd]
+ | neg a ih =>
+   simp only [encode, IntSum67.encode, IntSum67.mul, ih, hneg]
+   congr 1 <;> simp
+ | mulL k a ih => simp only [encode, IntSum67.encode, IntSum67.mul, ih, iabs_eq, hmul]
+ | mulR a k ih => simp only [encode, IntSum67.encode, IntSum67.mul, ih, iabs_eq, hmul]
+
+theorem rad_nonneg (e : Expr) : 0 ≤ (IntSum67.encode e).rad := by
+ induction e with
+ | num k => simp [IntSum67.encode, IntSum67.atom]
+ | var i => simp [IntSum67.encode, IntSum67.coeff]
+ | add a b iha ihb => simp only [IntSum67.encode, IntSum67.inc]; omega
+ | sub a b iha ihb => simp only [IntSum67.encode, IntSum67.diff]; omega
+ | neg a ih => simp only [IntSum67.encode, IntSum67.mul]; simpa using ih
+ | mulL k a ih => simp only [IntSum67.encode, IntSum67.mul]; exact mul_nonneg (abs_nonneg _) ih
+ | mulR a k ih => simp only [IntSum67.encode, IntSum67.mul]; exact mul_nonneg (abs_nonneg _) ih
+
+/-- Codes as natural-number triples: value `p - n`, radius `r`. -/
+structure Acc where
+ p : Nat
+ n : Nat
+ r : Nat
+
+def toCode (x : Acc) : Code := ⟨(x.p : Int) - x.n, x.r⟩
+
+def ofCode (c : Code) : Acc := ⟨c.val.toNat, (Int.neg c.val).toNat, c.rad.toNat⟩
+
+def rowF : Formula → Code
+ | .le a b => ⟨Int.sub (encode a).val (encode b).val, Int.add (encode a).rad (encode b).rad⟩
+ | .lt a b => ⟨Int.sub (Int.add (encode a).val 1) (encode b).val,
+              Int.add (Int.add (encode a).rad 1) (encode b).rad⟩
+ | _ => ⟨0, 0⟩
+
+def rowN (f : Formula) : Acc := ofCode (rowF f)
+
+theorem rowF_eq (f : Formula) : rowF f = IntSum67.row f := by
+ cases f with
+ | le a b => simp only [rowF, IntSum67.row, IntSum67.diff, encode_eq, hsub, hadd]
+ | lt a b =>
+   simp only [rowF, IntSum67.row, IntSum67.diff, IntSum67.inc, IntSum67.atom, encode_eq, hsub, hadd]
+   simp
+ | alt l r => simp [rowF, IntSum67.row, IntSum67.atom]
+ | both l r => simp [rowF, IntSum67.row, IntSum67.atom]
+
+theorem row_rad (f : Formula) : 0 ≤ (IntSum67.row f).rad := by
+ cases f with
+ | le a b => simp only [IntSum67.row, IntSum67.diff]; have := rad_nonneg a; have := rad_nonneg b; omega
+ | lt a b =>
+   simp only [IntSum67.row, IntSum67.diff, IntSum67.inc, IntSum67.atom]
+   have := rad_nonneg a; have := rad_nonneg b; simp; omega
+ | alt l r => simp [IntSum67.row, IntSum67.atom]
+ | both l r => simp [IntSum67.row, IntSum67.atom]
+
+theorem rowN_eq (f : Formula) : toCode (rowN f) = IntSum67.row f := by
+ have h := row_rad f
+ rw [← rowF_eq] at h ⊢
+ simp only [rowN, ofCode, toCode]
+ congr 1
+ · exact Int.toNat_sub_toNat_neg _
+ · exact Int.toNat_of_nonneg h
+
+/-- Row of a projected fact.  The match exposes the evaluated fact, so the
+kernel meets the same closed term `rowN f` for every packet citing `f`. -/
+def rowS (s : Bool) : Formula → Acc
+ | .le a b => rowN (.le a b)
+ | .lt a b => rowN (.lt a b)
+ | .alt _ _ => ⟨0,0,0⟩
+ | .both p q => bif s then rowN q else rowN p
+
+theorem rowS_eq (s : Bool) (f : Formula) : rowS s f = rowN (project s f) := by
+ cases f <;> cases s <;> rfl
+
+/-- `g a`, but the kernel first turns `a` into a numeral (the `Nat.rec` step
+exposes it), so every packet citing the same fact meets the same closed term
+and the kernel's cache answers it. -/
+def atN {α : Type} (g : Nat → α) (a : Nat) : α :=
+ Nat.rec (motive := fun _ => α) (g 0) (fun m _ => g (Nat.succ m)) a
+
+theorem atN_eq {α : Type} (g : Nat → α) (a : Nat) : atN g a = g a := by
+ cases a <;> rfl
+
+/-- One packet: add `a` times the row `c`. -/
+def addN (x : Acc) (a : Nat) (c : Acc) : Acc :=
+ ⟨Nat.add x.p (Nat.mul a c.p), Nat.add x.n (Nat.mul a c.n), Nat.add x.r (Nat.mul a c.r)⟩
+
+theorem addN_eq (x : Acc) (a : Nat) (c : Acc) :
+  toCode (addN x a c) = IntSum67.inc (IntSum67.mul (Int.ofNat a) (toCode c)) (toCode x) := by
+ simp only [addN, toCode, IntSum67.inc, IntSum67.mul, Int.ofNat_eq_coe, Nat.add_eq, Nat.mul_eq,
+   Nat.abs_cast]
+ congr 1 <;> push_cast <;> ring
+
+def overN (x : Acc) : Bool := Nat.blt x.n x.p && Nat.blt (Nat.add x.r x.p) (Nat.add 33554432 x.n)
+
+theorem overN_sound (x : Acc) (h : overN x = true) : IntSum67.over (toCode x) = true := by
+ simp only [overN, Bool.and_eq_true, Nat.blt_eq, Nat.add_eq] at h
+ show (decide (0 < ((x.p:Int) - x.n)) && decide ((x.r:Int) + ((x.p:Int) - x.n) < IntSum67.base67)) = true
+ rw [hbase]
+ simp only [Bool.and_eq_true, decide_eq_true_eq]
  omega
 
-private theorem step72 (f:F[X][X]) (m n:ℕ) (a:F[X])
- (base:X^m∣a) (ha:X^(2*m+n)∣f.eval a) :
- ∃g:F[X][X],(∀b:F[X], (¬X^(2*m)∣b-a) → X^(2*m+n)∣f.eval b → X^n∣g.eval b) ∧
-  (∀k:ℕ,k≤n → X^k∣g.eval 0 → X^(m+k)∣f.eval 0):=by
- obtain ⟨g,eq⟩:=X_sub_C_dvd_sub_C_eval (p:=f) (a:=a)
- have id (b:F[X]):f.eval b-f.eval a=(b-a)*g.eval b:=by
-  simpa only[eval_sub,eval_C,eval_mul,eval_X] using congrArg (eval b) eq
- refine ⟨g,fun b sep hb=>loss72 sep ((id b) ▸ dvd_sub hb ha),?_⟩
- intro k hk hg
- have dv:X^(m+k)∣f.eval 0-f.eval a:=by
-  rw[id,pow_add]
-  exact mul_dvd_mul (dvd_sub (dvd_zero _) base) hg
- exact (dvd_sub_left ((pow_dvd_pow _ (by omega:m+k≤2*m+n)).trans ha)).mp dv
+/-! ### The original checker -/
 
-private theorem four72 (f:F[X][X]) (m:ℕ) (a b c d:F[X])
- (ma:X^m∣a) (mb:X^m∣b) (mc:X^m∣c) (md:X^m∣d)
- (fa:X^(10*m)∣f.eval a) (fb:X^(10*m)∣f.eval b)
- (fc:X^(10*m)∣f.eval c) (fd:X^(10*m)∣f.eval d)
- (ab:¬X^(2*m)∣b-a) (ac:¬X^(2*m)∣c-a) (ad:¬X^(2*m)∣d-a)
- (bc:¬X^(2*m)∣c-b) (bd:¬X^(2*m)∣d-b) (cd:¬X^(2*m)∣d-c):
- X^(4*m)∣f.eval 0:=by
- rw[show 10*m=2*m+8*m by omega] at fa fb fc fd
- obtain ⟨g,gg,pg⟩:=step72 f m (8*m) a ma fa
- have gb:=gg b ab fb
- have gc:=gg c ac fc
- have gd:=gg d ad fd
- rw[show 8*m=2*m+6*m by omega] at gb gc gd
- obtain ⟨h,hh,ph⟩:=step72 g m (6*m) b mb gb
- have hc:=hh c bc gc
- have hd:=hh d bd gd
- rw[show 6*m=2*m+4*m by omega] at hc hd
- obtain ⟨j,jj,pj⟩:=step72 h m (4*m) c mc hc
- have jd:=jj d cd hd
- have j0:X^m∣j.eval 0:=by
-  obtain ⟨k,e⟩:=X_sub_C_dvd_sub_C_eval (p:=j) (a:=d)
-  have q:j.eval 0-j.eval d=(0-d)*k.eval 0:=by
-   simpa only[eval_sub,eval_C,eval_mul,eval_X] using congrArg (eval (0:F[X])) e
-  refine (dvd_sub_left ((pow_dvd_pow _ (by omega:m≤4*m)).trans jd)).mp ?_
-  rw[q]
-  exact dvd_mul_of_dvd_left (dvd_sub (dvd_zero _) md) _
- rw[show 4*m=m+(m+(m+m)) by omega]
- exact pg _ (by omega) (ph _ (by omega) (pj _ (by omega) j0))
+def rowAt (initial g : Store) (a : Nat) (s : Bool) : Acc :=
+ bif Nat.ble 512 a then atN (fun j => rowS s (initial j)) (a - 512) else atN (fun j => rowS s (g j)) a
 
-private def turn72 (B:F[X][X]) (e:ℕ) : F[X][X]:=
- ∑k∈Finset.range (e+1),C (B.coeff k)*X^(e-k)
-private theorem turnZero72 (B:F[X][X]) (e:ℕ): (turn72 B e).eval 0=B.coeff e:=by
- rw[turn72,Finset.sum_range_succ,eval_add,eval_finsetSum,Finset.sum_eq_zero,zero_add,
-  Nat.sub_self,pow_zero,mul_one,eval_C]
- intro k hk
- simp only[eval_mul,eval_C,eval_pow,eval_X,zero_pow (Nat.sub_pos_of_lt (Finset.mem_range.mp hk)).ne',mul_zero]
+def pickRow (initial g : Store) (a : Nat) (s : Bool) : Acc :=
+ bif s then rowAt initial g a true else rowAt initial g a false
 
-private theorem normal72 {u v:F[X]} (B:F[X][X]) (m e:ℕ)
- (nu:u.eval 0≠0) (dv:X^m∣v) (h:X^(10*m)∣form B e u v):
- ∃y:F[X],X^m∣y ∧ X^(10*m)∣(turn72 B e).eval y ∧ X^(2*m)∣v-u*y:=by
- have cp:IsCoprime (X:F[X]) u:=irreducible_X.coprime_iff_not_dvd.mpr (by
-   rw[X_dvd_iff,coeff_zero_eq_eval_zero];exact nu)
- obtain ⟨a,w,eq⟩:=cp.pow_left (m:=10*m)
- have d:X^(10*m)∣1-u*w:=⟨a,by linear_combination -eq⟩
- refine ⟨v*w,dvd_mul_of_dvd_left dv _,?_,?_⟩
- ·have dk (k:ℕ):X^(10*m)∣1-(u*w)^k:=by
-   induction k with
-   | zero=>simp
-   | succ k ih=>
-    rw[show 1-(u*w)^(k+1)=1-u*w+u*w*(1-(u*w)^k) by ring]
-    exact dvd_add d (dvd_mul_of_dvd_right ih _)
-  apply (dvd_sub_left (dvd_mul_of_dvd_left h (w^e))).mp
-  rw[turn72,eval_finsetSum,form,Finset.sum_mul,←Finset.sum_sub_distrib]
-  refine Finset.dvd_sum fun k hk=>?_
-  have a:k≤e:=by simpa using Finset.mem_range.mp hk
-  rw[eval_mul,eval_C,eval_pow,eval_X,
-   show B.coeff k*(v*w)^(e-k)-B.coeff k*u^k*v^(e-k)*w^e=
-    (B.coeff k*(v*w)^(e-k))*(1-(u*w)^k) by
-     conv_lhs=>rhs;rhs;rw[←Nat.sub_add_cancel a,pow_add]
-     rw[mul_pow,mul_pow];ring]
-  exact dvd_mul_of_dvd_right (dk k) _
- ·rw[show v-u*(v*w)=v*(1-u*w) by ring]
-  exact (pow_dvd_pow _ (by omega:2*m≤10*m)).trans (dvd_mul_of_dvd_right d _)
+theorem pickRow_eq (initial g : Store) (a : Nat) (s : Bool) :
+  pickRow initial g a s = rowN (project s (direct68 initial g a)) := by
+ have h : rowAt initial g a s = rowN (project s (direct68 initial g a)) := by
+  unfold rowAt direct68
+  cases Nat.ble 512 a <;> simp only [cond, atN_eq, rowS_eq]
+ cases s <;> exact h
 
-private theorem tall72 {m:ℕ} {u v s t a b:F[X]}
- (ia:X^(2*m)∣v-u*a) (ib:X^(2*m)∣t-s*b) (co:X^(2*m)∣b-a) : X^(2*m)∣u*t-v*s:=by
- rw[show u*t-v*s=u*(t-s*b)-s*(v-u*a)+(u*s)*(b-a) by ring]
- exact dvd_add (dvd_sub (dvd_mul_of_dvd_right ib _) (dvd_mul_of_dvd_right ia _))
-  (dvd_mul_of_dvd_right co _)
-variable {I:Type} [Fintype I]
-private theorem total72 (N:ℝ) (np:0<N) (ne:N=Fintype.card I) (k:I→I→ℝ) (m:ℝ)
- (h:∀a b c d:I,7*m≤k a b+k a c+k a d+k b c+k b d+k c d):
- 7*N*N*m≤6*∑i,∑j,k i j:=by
- have g:=Finset.sum_le_sum (s:=Finset.univ) fun a _=>
-  Finset.sum_le_sum (s:=Finset.univ) fun b _=>
-  Finset.sum_le_sum (s:=Finset.univ) fun c _=>
-  Finset.sum_le_sum (s:=Finset.univ) fun d _=>h a b c d
- simp only[Finset.sum_add_distrib,Finset.sum_const,Finset.card_univ,nsmul_eq_mul,
-  ←ne,←Finset.mul_sum] at g
- apply le_of_mul_le_mul_left _ (mul_pos np np)
- linarith only[g]
+def payN (initial g : Store) (bits n k : Nat) : Acc :=
+ Nat.rec (motive := fun _ => Acc) ⟨0,0,0⟩ (fun i acc =>
+   let z := k >>> (i*bits)
+   addN acc ((z % (1 <<< bits)) / 2048) (pickRow initial g (z/2 % 1024) (Nat.beq (z%2) 1))) n
 
-/-- At a denominator of order m four distinct jets of depth 2m already
-give four orders of vanishing of the top coefficient. In the opposite
-case every quadruple contributes at least one additional pair charge. -/
-theorem topFour72 (B:F[X][X]) (U V:I→F[X]) (M:I→ℕ) (m e:ℕ)
- (pos:0<Fintype.card I) (cap:∀i,2*m≤M i)
- (nu:∀i,(U i).eval 0≠0) (dv:∀i,X^m∣V i)
- (val:∀i,X^(10*m)∣form B e (U i) (V i))
- (kl:∀i j,(m:ℝ)≤kernel U V M i j):
- X^(4*m)∣B.coeff e ∨
- 7*(Fintype.card I:ℝ)*Fintype.card I*m≤6*∑i,∑j,kernel U V M i j:=by
- classical
- choose y core hit eq using fun i=>normal72 B m e (nu i) (dv i) (val i)
- have sep (i j:I) (l:kernel U V M i j<2*(m:ℝ)):¬X^(2*m)∣y j-y i:=by
-  intro same
-  have h:=tall72 (eq i) (eq j) same
-  have v:2*m≤min (M i) (M j):=le_min (cap i) (cap j)
-  have t:2*(m:ℝ)≤kernel U V M i j:=by
-   unfold kernel
-   split
-   ·exact_mod_cast v
-   rename_i nz
-   have r:2*m≤rootMultiplicity 0 (U i*V j-V i*U j):=by
-    rw[le_rootMultiplicity_iff nz,C_0,sub_zero]
-    exact h
-   exact_mod_cast le_min v r
-  exact (not_le.mpr l) t
- by_cases top:X^(4*m)∣B.coeff e
- ·exact Or.inl top
- right
- apply total72 _ (by exact_mod_cast pos) rfl
- intro a b c d
- by_contra! low
- apply top
- rw[←turnZero72]
- have ab:=kl a b
- have ac:=kl a c
- have ad:=kl a d
- have bc:=kl b c
- have bd:=kl b d
- have cd:=kl c d
- exact four72 _ _ _ _ _ _ (core a) (core b) (core c) (core d)
-  (hit a) (hit b) (hit c) (hit d)
-  (sep a b (by linarith)) (sep a c (by linarith)) (sep a d (by linarith))
-  (sep b c (by linarith)) (sep b d (by linarith)) (sep c d (by linarith))
-end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
-end
+theorem payN_eq (initial g : Store) (bits n k : Nat) :
+  toCode (payN initial g bits n k) = IntSum67.payment (direct68 initial g) bits n k := by
+ induction n with
+ | zero => simp [payN, IntSum67.payment, toCode, IntSum67.atom]
+ | succ n ih =>
+   change toCode (addN (payN initial g bits n k) _ _) = IntSum67.inc (IntSum67.packetTerm68 (direct68 initial g) bits k n) (IntSum67.payment (direct68 initial g) bits n k)
+   rw [addN_eq, ih, pickRow_eq, rowN_eq]
+   rfl
+
+def validN (initial g : Store) : Proof → Bool
+ | .sum b n k => overN (payN initial g b n k)
+ | .step i p q => validN initial (follow g i false) p && validN initial (follow g i true) q
+
+theorem validN_sound (initial : Store) (p : Proof) :
+  ∀ g, validN initial g p = true → IntSum67.valid initial g p = true := by
+ induction p with
+ | sum b n k =>
+   intro g h
+   simp only [validN] at h
+   simp only [IntSum67.valid, ← payN_eq]
+   exact overN_sound _ h
+ | step i p q ihp ihq =>
+   intro g h
+   simp only [validN, Bool.and_eq_true] at h
+   simp only [IntSum67.valid, Bool.and_eq_true]
+   exact ⟨ihp _ h.1, ihq _ h.2⟩
+
+theorem sumFalse (c : Context) (t : RArray Formula) (p : Proof)
+ (h : present c t) (cert : validN t.get t.get p = true) : False :=
+ IntSum67.sumFalse c t p h (validN_sound _ p _ cert)
+
+/-! ### The `M71` checker -/
+namespace M
+open IntSum67.M71 (get addr required)
+
+def rowAtM (g : Store) (a : Nat) (s : Bool) : Acc := atN (fun j => rowS s (get g j)) a
+
+def pickRowM (g : Store) (a : Nat) (s : Bool) : Acc :=
+ bif s then rowAtM g a true else rowAtM g a false
+
+theorem pickRowM_eq (g : Store) (a : Nat) (s : Bool) :
+  pickRowM g a s = rowN (project s (get g a)) := by
+ cases s <;> simp only [pickRowM, rowAtM, cond, atN_eq, rowS_eq]
+
+def payM (g : Store) (b n k : Nat) : Acc :=
+ Nat.rec (motive := fun _ => Acc) ⟨0,0,0⟩ (fun i acc =>
+   let z := k >>> (i*b)
+   addN acc ((z % (1 <<< b)) / 4096) (pickRowM g (addr z) (Nat.beq (z%2) 1))) n
+
+theorem payM_eq (g : Store) (b n k : Nat) :
+  toCode (payM g b n k) = IntSum67.M71.amount g b n k := by
+ induction n with
+ | zero => simp [payM, IntSum67.M71.amount, toCode, IntSum67.atom]
+ | succ n ih =>
+   change toCode (addN (payM g b n k) _ _) = IntSum67.inc (IntSum67.M71.item g b (k >>> (n*b))) (IntSum67.M71.amount g b n k)
+   rw [addN_eq, ih, pickRowM_eq, rowN_eq]
+   rfl
+
+def checkM (g : Store) : Proof → Bool
+ | .step _ p q => checkM g p && checkM g q
+ | .sum b n k => overN (payM g b n k)
+
+theorem checkM_sound (g : Store) (p : Proof) (h : checkM g p = true) :
+  IntSum67.M71.check g p = true := by
+ induction p with
+ | sum b n k =>
+   simp only [checkM] at h
+   simp only [IntSum67.M71.check, ← payM_eq]
+   exact overN_sound _ h
+ | step i p q ihp ihq =>
+   simp only [checkM, Bool.and_eq_true] at h
+   simp only [IntSum67.M71.check, Bool.and_eq_true]
+   exact ⟨ihp h.1, ihq h.2⟩
+
+theorem sumFalse (c : Context) (t : RArray Formula) (p : Proof)
+ (h : present c t) (cert : (checkM t.get p && Nat.beq (required p) 0) = true) : False := by
+ rw [Bool.and_eq_true] at cert
+ exact IntSum67.M71.sumFalse c t p h (by rw [Bool.and_eq_true]; exact ⟨checkM_sound _ _ cert.1, cert.2⟩)
+end M
+end ProximityPrize.SubmissionBinaryLower.FastSum72

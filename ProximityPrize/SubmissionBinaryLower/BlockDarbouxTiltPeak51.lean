@@ -14,9 +14,8 @@ import Mathlib.Tactic.Positivity
 import ProximityPrize.SubmissionBinaryLower.B6401ContactKerD
 import Mathlib.Algebra.Polynomial.HasseDeriv
 import ProximityPrize.SubmissionBinaryLower.JetComplete
-
 set_option linter.all false
-
+set_option Elab.async false
 section UnitBlockDarbouxEven51
 section
 noncomputable section
@@ -1639,21 +1638,6 @@ theorem oneRankWitness (r:Finset E) (q:∀y:E,y∈r→ Packet K M k)
  have low:R.ker≠⊥:=LinearMap.ker_ne_bot_of_finrank_lt (f.trans_lt room)
  obtain ⟨u,hu,un⟩:=Submodule.exists_mem_ne_zero_of_ne_bot low
  exact ⟨u,un,fun y hy=>(q y hy).zero (congrFun (LinearMap.mem_ker.mp hu) (⟨y,hy⟩:r))⟩
-theorem twoRankWitness (t r:Finset E) (p:∀y:E,y∈t→ Packet K M k)
-  (q:∀y:E,y∈r→ Packet K M j)
-  (room:t.card*k+r.card*j< finrank K M) :
-  ∃u:M,u≠0∧(∀y:E,∀hy:y∈t,(p y hy).pull u=0) ∧
-   (∀y:E,∀hy:y∈r,(q y hy).pull u=0):=by
- let L : M→ₗ[K] ((y:t)→ Fin k→ K) := LinearMap.pi (fun y:t=>(p y.val y.prop).obs)
- let R : M→ₗ[K] ((y:r)→ Fin j→ K) := LinearMap.pi (fun y:r=>(q y.val y.prop).obs)
- have f:finrank K (((y:t)→ Fin k→ K) × ((y:r)→ Fin j→ K))=t.card*k+r.card*j:=by
-  simp[Module.finrank_prod,Module.finrank_pi_fintype]
- have low:(L.prod R).ker≠⊥:=LinearMap.ker_ne_bot_of_finrank_lt (f.trans_lt room)
- obtain ⟨u,hu,un⟩:=Submodule.exists_mem_ne_zero_of_ne_bot low
- have a:L u=0:=congrArg Prod.fst (LinearMap.mem_ker.mp hu)
- have b:R u=0:=congrArg Prod.snd (LinearMap.mem_ker.mp hu)
- exact ⟨u,un,fun y hy=>(p y hy).zero (congrFun a (⟨y,hy⟩:t)),
-  fun y hy=>(q y hy).zero (congrFun b (⟨y,hy⟩:r))⟩
 end
 section
 def R51 (h f:BiPoly K):=C X*(f+X*dXBi h)+X*h

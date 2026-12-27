@@ -1,182 +1,299 @@
-import ProximityPrize.SubmissionBinaryLower.CpBoost62
-
+import ProximityPrize.SubmissionBinaryLower.Pole69
 set_option linter.all false
+set_option Elab.async false
+section UnitLayer67
+section EarlierProof
+set_option maxHeartbeats 4000000
+set_option maxRecDepth 6600
+namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.A73
+open Polynomial B6444Field J65
+open scoped BigOperators Classical
+noncomputable section
+variable {F:Type} [Field F] [CharP F 2]
 
-open ProximityPrize.SubmissionBinaryLower.IntSum67
-set_option autoImplicit false
-set_option linter.unusedVariables false
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60
-open Companion32
-set_option maxRecDepth 19000
-set_option maxHeartbeats 140000000 in
-private theorem tree65fourU {k l s a d o z i b yy R H T v g e m π₀ xr yr uu zz rA fee:ℤ}
- (w:0≤ i)
- (D:0≤ -i+e)
- (j:0≤ H)
- (c6:0≤ 1-i-H)
- (b3:0≤ -H+e)
- (y:0≤ a-z)
- (t:0≤ 1-z)
- (p9:0≤ m)
- (f3:0≤ 2*o+4*g-m)
- (C:0≤ k+2*i-m)
- (d6:0≤ -2*d+o)
- (x:0≤ g)
- (f:0≤ yy)
- (J:0≤ -l+2*s-o)
- (u:0≤ k+3*i+T)
- (b7:0≤ 1+4*R-e+π₀)
- (b1:0≤ 1+4*T+π₀)
- (S:0≤ a+3*i+2*m-π₀∨0≤ 4*i-e+4*m-π₀)
- (h6:0≤ -2*l+4*i+3*m)
- (n:0≤ -s∨0≤ -s-yy-R∨0≤ -s-T-g)
- (rowX63:0≤ a+d-o+R+g∨0≤ 2+2*a+4*d-2*o+2*i+4*R+8*g-2*e-m)
- (I:0≤ -k+2*a+4*R-4*H+2*xr)
- (a0:0≤ k-2*a-4*R+4*H-2*xr)
- (A:0≤ l+2*a-o+4*R-2*g+2*yr)
- (c0:0≤ a-o+2*R-T-2*g+uu)
- (N:0≤ -a+o-2*R+T+2*g-uu)
- (k6:0≤ a-o-yy+R-g+zz)
- (e4:0≤ -a+o+yy-R+g-zz)
- (Q:0≤ -xr∨0≤ -yr)
- (a5:0≤ 9*k-l-10*s+2*a+4*d-o-3*z+31*i+3*H)
- (d3:0≤ 9*k-12*s+2*a+4*d-2*z+30*i+2*H)
- (n4:0≤ -k+2*z+xr∨0≤ -4+k-2*z-xr)
- (e7:0≤ -4-k+2*z+xr∨0≤ k-2*z-xr)
- (l7:0≤ -4-k-2*z+R-T∨0≤ k+2*z-R+T)
- (e2:0≤ -4-k+2*z+R-T∨0≤ k-2*z-R+T)
- (plusadv40:0≤ -8-(xr-2*zz)∨0≤ (xr-2*zz)-(0))
- (plusaug0:0≤ -e∨0≤ -g∨0≤ o-2*d-1)
- (plusaug26:0≤ 1-i)
- (plusaug29:0≤ 1-b)
- (plusaug30:0≤ -b∨0≤ i-1)
- (plusboost63:0≤ b-2∨0≤ -b∨0≤ -m∨0≤ k+2*i-m-1)
- (pluscut30:0≤ (8)-(4*d-2*uu)∨0≤ (4*d-2*uu)-(12))
- (plusmiX:0≤ (xr)∨0≤ -(xr)-8)
- (plusone62:0≤ b-2∨0≤ -b∨0≤ a-2∨0≤ -a∨0≤ k+1∨0≤ -k-3∨0≤ R)
- (plusplG:0≤ -(g-yy)∨0≤ (g-yy)-8)
- (plusplX:0≤ -(xr)∨0≤ (xr)-8)
- (pluspolar62:0≤ 2*o+4*g-3*m∨0≤ o+2*g-m-i-a-2*R∧0≤ -o-2*g+m+i+a+2*R)
- (plusred:0≤ -g∨0≤ -yy):
- 0≤1*k-1*s+1*a-3*z+6*i-4*b+1*R+2*H:=by
- by_contra! bad62
- exact ProximityPrize.SubmissionBinaryLower.IntSum67.sumFalse
-  (.branch 12 (.branch 6 (.branch 3 (.branch 1 (.leaf k) (.branch 2 (.leaf l) (.leaf s))) (.branch 4 (.leaf a) (.branch 5 (.leaf d) (.leaf o)))) (.branch 9 (.branch 7 (.leaf z) (.branch 8 (.leaf i) (.leaf b))) (.branch 10 (.leaf yy) (.branch 11 (.leaf R) (.leaf H))))) (.branch 18 (.branch 15 (.branch 13 (.leaf T) (.branch 14 (.leaf v) (.leaf g))) (.branch 16 (.leaf e) (.branch 17 (.leaf m) (.leaf π₀)))) (.branch 21 (.branch 19 (.leaf xr) (.branch 20 (.leaf yr) (.leaf uu))) (.branch 22 (.leaf zz) (.branch 23 (.leaf rA) (.leaf fee))))))
-  (.branch 24 (.branch 12 (.branch 6 (.branch 3 (.branch 1 row68_6 (.branch 2 row68_11 row68_7)) (.branch 4 row68_9 (.branch 5 row68_32 row68_4))) (.branch 9 (.branch 7 row68_5 (.branch 8 row68_17 row68_13)) (.branch 10 row68_10 (.branch 11 row68_2 row68_26)))) (.branch 18 (.branch 15 (.branch 13 row68_0 (.branch 14 row68_35 row68_1)) (.branch 16 row68_36 (.branch 17 row68_20 row68_39))) (.branch 21 (.branch 19 row68_15 (.branch 20 row68_95 row68_81)) (.branch 22 row68_29 (.branch 23 row68_14 row68_24))))) (.branch 36 (.branch 30 (.branch 27 (.branch 25 row68_22 (.branch 26 row68_40 row68_28)) (.branch 28 row68_37 (.branch 29 row68_70 row68_86))) (.branch 33 (.branch 31 row68_456 (.branch 32 row68_210 row68_156)) (.branch 34 row68_643 (.branch 35 row68_644 (.leaf (.alt (.le (.num 0) (.sub (.neg (.num 8)) (.sub (.var 18) (.mulL 2 (.var 21))))) (.le (.num 0) (.sub (.sub (.var 18) (.mulL 2 (.var 21))) (.num 0))))))))) (.branch 42 (.branch 39 (.branch 37 row68_163 (.branch 38 row68_12 row68_16)) (.branch 40 row68_31 (.branch 41 row68_102 row68_334))) (.branch 45 (.branch 43 (.leaf (.alt (.le (.num 0) (.var 18)) (.le (.num 0) (.sub (.neg (.var 18)) (.num 8))))) (.branch 44 row68_62 row68_813)) (.branch 47 (.branch 46 row68_487 row68_57) (.branch 48 row68_79 (.leaf (.lt (.add (.add (.sub (.add (.sub (.add (.sub (.mulL 1 (.var 0)) (.mulL 1 (.var 2))) (.mulL 1 (.var 3))) (.mulL 3 (.var 6))) (.mulL 6 (.var 7))) (.mulL 4 (.var 8))) (.mulL 1 (.var 10))) (.mulL 2 (.var 11))) (.num 0)))))))))
-  (.step 33 (.step 19 (.sum 14 10 0x3048c6050108422098c0e9130c1c3000c0a) (.step 19 (.step 17 (.sum 18 13 0x12412100882c20070201c1e21180841847010a04220098a40e81130440a) (.sum 16 12 0x2412082214080c1e24602418540420422026844c241c240a)) (.sum 14 8 0x31814042108826913141c3058c0a))) (.step 42 (.step 32 (.step 17 (.step 28 (.step 43 (.sum 12 2 0xc4c856) (.step 43 (.step 19 (.sum 16 13 0x4c121c0218381822142c1c1e2460384020261c0e8056ac0c2c0a) (.step 19 (.sum 15 13 0x2412280420e08110c2c283c5180c201418204d015aa06140a) (.sum 16 15 0x24121402183810220c2c141e24602840240420268056940c241c2416240a))) (.step 43 (.sum 14 11 0x141230088382088c2c307a406610144a215b40c) (.step 43 (.sum 13 7 0x3049070840607512a0ad40a) (.step 43 (.sum 13 4 0x41c21010ad40c) (.step 43 (.sum 13 4 0x609303a894856) (.sum 14 9 0x141220e0c2c9019840503a056903140a))))))) (.step 43 (.sum 12 2 0xc4c856) (.step 43 (.sum 20 15 0x1542e094120441a2a0380d42c0443a20460084141a0400ac1006c24800568040c184000840a) (.step 43 (.step 40 (.sum 12 2 0xc4c850) (.step 40 (.sum 20 15 0x1542e094120441a2a0380d42c0443a20460084141a0400ac1006c2480050080568840c18400) (.step 40 (.sum 14 10 0x3048c022088c2c307a4064100850215a40c) (.sum 15 9 0x142e407050b2203204018203090828440c)))) (.step 43 (.sum 15 10 0xa171412407050b220320401820309202b440a) (.step 43 (.step 45 (.sum 13 4 0x42021590b540c) (.step 40 (.sum 12 2 0xc4c850) (.step 40 (.sum 20 15 0x1542e094120441a2a0380d42c0443a20460084141a0400ac1006c24800508040c184000840a) (.step 40 (.sum 13 10 0x1044c2c604307b80c8408282169818c0a) (.sum 15 9 0x142e407050b2203204018203090828440c))))) (.step 43 (.sum 13 4 0x609303a894856) (.sum 14 9 0xc1230b24064100c0e815940c500140a)))))))) (.step 45 (.sum 15 11 0x9048a0108221858307920328406894616a206140a) (.step 28 (.sum 12 2 0x83885a) (.step 40 (.sum 12 2 0xc4c850) (.step 40 (.sum 20 15 0x1542e094120441a2a0380d42c0443a20460084141a0400ac1006c24800508040c184000840a) (.step 40 (.sum 15 14 0xa172038204490b1204141ec80c81006080c24a0a08169206240a) (.sum 15 9 0x142e407050b2203204018203090828440c))))))) (.step 39 (.step 19 (.sum 16 9 0xc2a2460284064042026804e1854c400140a) (.step 19 (.sum 15 9 0xc2a28c06100a0c4404204d013842a6400) (.step 34 (.sum 14 9 0xc602111404209a04e903141c3058c0a) (.step 45 (.sum 15 10 0x6151460208821022021026809c216b2001416) (.step 28 (.sum 12 2 0x83885a) (.step 20 (.step 17 (.sum 16 17 0x142e1412141a203810220c2c142024600840141024044026804e185a540c74002416) (.step 46 (.sum 21 19 0xc50b85083462038120110800a052858244201220410118020828170400261224009a0009c6905a1a42e209031bc8001040a) (.step 35 (.step 47 (.sum 19 19 0x50b80e010342a040700608860140143a0384041180420a0a040528081809a00270405a0c0b840178ca0642c00) (.sum 17 16 0x609030a8605044600e0a090d94808402608234013810ba205e56061107158001c0a)) (.sum 16 14 0xc02142a08220c202460304024188404243420261046804e205ccc00)))) (.step 46 (.sum 20 18 0xd42e064021a038030280342c204600143c084141404406c2432404140268004e0605a0585c3240c884000440a) (.step 35 (.step 47 (.sum 18 15 0x74020e0a0342c31180143c250501c1029013004e18168505d60179e40c95000440a) (.step 31 (.sum 21 18 0x5f85c0840210e0d17c0e00805011c2c0721d12518048828474361120211a0f84708d2404e0202e91c17a248182c40a) (.sum 20 16 0x342e0240204c2a06038010280343a2446000c3c09414504040903e9004e0105d4540c6b4000b40a))) (.step 17 (.sum 16 17 0x142e1412141a203810220c2c142024600840141024044026804e185a540c74002416) (.sum 16 14 0xc02142a08220c202460304024188404243420261046804e205ccc00)))))))))) (.step 19 (.sum 16 9 0xc2a2460284064042026844cc04e1854140a) (.step 19 (.sum 15 9 0xc2a28c06100a0c4404204d11330270854) (.step 17 (.step 34 (.sum 14 11 0x14122088c2c308240681108407129854b030c0a) (.sum 16 14 0x1412142a08220c20346010442040a4043026c44ce84e2c0c34160c0a)) (.step 46 (.step 34 (.step 40 (.sum 12 2 0xc4c850) (.step 40 (.sum 14 9 0xc602111404209a050903141c3058c0a) (.step 40 (.sum 15 11 0x3008811142c28403021e0340446081014282a240a) (.step 35 (.step 41 (.step 20 (.step 47 (.sum 17 16 0xe01110c830448028161607081480ca0443c201613840a4c854102e601788818140a) (.step 36 (.sum 12 3 0xc0284884e) (.step 36 (.sum 15 10 0xa192028208850d88200846a0902148c2a105e) (.sum 17 18 0x3804142a0c11100a038406460121b04102080860260823081230899384e302808179c818240a)))) (.step 47 (.sum 17 14 0x980444320411080a038580c203203181109080484e10291e15300bc340a) (.step 44 (.sum 17 15 0x13008886408221014070b018406406302212100909c20523c2a6016300bc340a) (.sum 15 14 0x60108221840518082214184808409a226084e40a04162206140a)))) (.step 31 (.sum 16 15 0x1c021822242c1c202430840624144044403e8c4a60501052e40c4416240a) (.step 28 (.sum 15 11 0x30a841c146088084108813083e8899813a2061416) (.sum 18 18 0x90b81c02090a8241a100e0182207080946069010704234098403e91133184e08172040c25058140a)))) (.sum 17 18 0x3804182206160708088c020442c2011060c808443420130811a0899384e242a081708818140a))))) (.step 28 (.sum 15 10 0x615083828c041104204404204d11330271416) (.sum 25 12 0x32d230065a173f8409d96844c32d02219680e065a85c65a0260cb6121969058cb4818cb4404))) (.step 34 (.step 40 (.sum 12 2 0xc4c850) (.step 40 (.sum 14 9 0xc602111404209a050903141c3058c0a) (.step 40 (.sum 15 11 0x3008811142c28403021e0340446081014282a240a) (.step 41 (.step 20 (.step 35 (.step 47 (.sum 16 12 0xc022432082240280c2040444040084e10524054205cc05e) (.sum 17 18 0x28040c2a08110c0a0284044600e0a090d948084026082341131709c4850042e8817958181c0a)) (.sum 16 14 0xc02142a08220c202460304024188404243420261046844cc84e205c)) (.step 47 (.sum 17 14 0x980444320411080a038580c203203181109080484e10291e15300bc340a) (.step 44 (.sum 17 15 0x13008886408221014070b018406406302212100909c20523c2a6016300bc340a) (.sum 15 14 0x60108221840518082214184808409a226084e40a04162206140a)))) (.step 31 (.sum 16 15 0x1c021822242c1c202430840624144044403e8c4a60501052e40c4416240a) (.step 45 (.sum 15 11 0x30a8a3044042084409841f444cc09c216a2061416) (.step 20 (.sum 19 17 0xdc021b0442c0a016160dc202c8c0170510022224042c04c0c0fac22630850100b416173360615c0a) (.sum 17 16 0x1a010808810500c2c1210111802828404432021009a0898304e3c280416a0818440a)))))))) (.step 28 (.sum 15 10 0x615083828c041104204404204d11330271416) (.step 45 (.sum 15 10 0x61514602088210220210268899813842d1416) (.step 35 (.step 20 (.step 47 (.sum 17 17 0xc020a150208880500c202230090506080c404201341132509c105a102e10178c818241c) (.step 40 (.sum 12 2 0xc4c850) (.step 40 (.sum 18 16 0x3008242a0208840280308084600905040406101080267a13a005008170e40c19070240a) (.step 40 (.sum 16 19 0x8226028242c0c200c0824603c063414a43620265046844c684e9050905a705da05e340c340a) (.sum 17 18 0x28040c2a08110c0a0284044600e0a090d948084026082341131709c4850042e8817958181c0a))))) (.step 47 (.sum 16 16 0x2c02082220281c2c0c2024082460441408402026844c884e385ae05e440c140a) (.step 44 (.sum 19 19 0x6b00814110c028148580b08052301440630828090d8501301046508991a13aa02c1505a040bb58178c2060640a) (.step 36 (.sum 12 3 0xc0284884e) (.step 36 (.sum 12 3 0xc18848858) (.step 40 (.sum 12 2 0xc4c850) (.step 40 (.sum 20 16 0x342e0240204c2a06038010280343a2446000c3c0904050404090486b04e900500105d4540c0b40a) (.step 40 (.sum 16 17 0x822242c0c200c0824603c06a436241820265046844c384ec050c058905aa05d640a) (.step 31 (.sum 16 14 0x140208281c2c64064436503e20461048544a3850405d405e840c240a) (.sum 17 15 0x90081854102204140508088c0a4042013040f82091044c70270e1410818240a)))))))))) (.sum 16 14 0xc02142a08220c202460304024188404243420261046844cc84e205c))))))))))) (.step 39 (.step 19 (.sum 16 11 0x2c120c2a2460640420262c0e804e1054540c7400140a) (.step 19 (.sum 15 11 0x70486151460283110108131c0e809c4151a063400) (.sum 15 12 0x182430a8a30440420844098607404e20a95032a001416))) (.step 19 (.sum 16 11 0x2c120c2a2460640420262c0e844c704e1054540c140a) (.step 19 (.sum 15 11 0x70486151460283110108131c0e8898c13882a340c) (.sum 15 12 0x182430a8a30440420844098607444ca09c4152a061416))))))
-  ⟨⟨⟨⟨⟨w,⟨D,j⟩⟩,⟨c6,⟨b3,y⟩⟩⟩,⟨⟨t,⟨p9,f3⟩⟩,⟨C,⟨d6,x⟩⟩⟩⟩,⟨⟨⟨f,⟨J,u⟩⟩,⟨b7,⟨b1,S⟩⟩⟩,⟨⟨h6,⟨n,rowX63⟩⟩,⟨I,⟨a0,A⟩⟩⟩⟩⟩,⟨⟨⟨⟨c0,⟨N,k6⟩⟩,⟨e4,⟨Q,a5⟩⟩⟩,⟨⟨d3,⟨n4,e7⟩⟩,⟨l7,⟨e2,plusadv40⟩⟩⟩⟩,⟨⟨⟨plusaug0,⟨plusaug26,plusaug29⟩⟩,⟨plusaug30,⟨plusboost63,pluscut30⟩⟩⟩,⟨⟨plusmiX,⟨plusone62,plusplG⟩⟩,⟨⟨plusplX,pluspolar62⟩,⟨plusred,bad62⟩⟩⟩⟩⟩⟩
-  (by decide +kernel)
-variable {o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w fee:ℤ}
-set_option maxHeartbeats 7000000 in
-theorem r65fourU (r:Cell .four o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w) (pr:Prior .four k l s a d o i b yy P R H T v)
- (det0:BonusSite63 .four false (k+4*H) o l a g yy R T v fee):
- 0≤1*k-1*s+1*a-3*(a%2)+6*i-4*b+1*R+2*H:=by
- have r0:=r.data.site
- have r3:=r.bs
- have r5:=r.data.leading
- have r6:=r.data.middle
- have r7:=r.data.factor
- have r8:=r.data.wronskian
- have r9:=r.data.plane
- have r10:=r.data.plane_upper
- have r11:=r.data.determinant
- have r12:=r.data.companion
- have r13:=r.data.source
- have r15:=r.data.second_source
- have r17:=r.data.denominator
- have r18:=r.data.second_factor
- have r19:=r.data.second_wronskian
- have r20:=r.data.polar
- have r21:=r.data.polar_lower
- have r22:=r.data.leading_odd
- have r23:=r.data.quartic
- have r24:=r.data.fourth
- have r25:=r.data.second_companion
- have r26:=r.data.parity37
- have r27:=r.g0
- have r28:=r.g1
- have r29:=r.node
- have r30:=r.par
- have r31:=r.s0
- have r32:=r.ke
- have r33:=r.boost
- have r34:=r.h0
- have r35:=r.hc
- have r38:=r.tp
- have r39:=r.ro
- have r40:=r.one
- have r41:=r.sharp
- have r42:=r.sharper
- have tr:=r.tr
- have red:=r.red
- have yr0:=r.yr
- have hh:=r.hh
- have la:=r.large
- obtain ⟨r43,r44,r45,r46,r47,dy⟩:=r.ze rfl
- obtain ⟨J,W,je,we,op⟩:=loc_old r.raw rfl
- simp only[Tag.route,Route.point] at op
- obtain ⟨previous,Ext,old₁,old₂⟩:=pr.2 rfl
- obtain ⟨pa,pc⟩:=old₁ true
- obtain ⟨pb,pd⟩:=old₁ false
- simp only[Tag.route,score,bonus43,ite_true,ite_false,Bool.false_eq_true] at pa pb pc pd
- have pe:=old₂ (by simp[Tag.route])
- simp only[Tag.route,extra53] at pe
- obtain ⟨xr,yr,uu,zz,ex,ey,eu,ez,⟨tx,ty,tz⟩,⟨tu,tv,tw⟩,spec⟩:=r.raw.atPlace
- have he:=spec.new
- simp only[Tag.extra] at he
- have na:=he
- subst zd
- obtain ⟨x₀,y₀,u₀,z₀,hx,hy,hu,hz,det⟩:=det0
- rw[show x₀=xr by omega,show y₀=yr by omega,show u₀=uu by omega,show z₀=zz by omega] at det
- simp only[detail63,Bool.false_eq_true,if_false,if_true] at det
- obtain ⟨a₀,a₁,a₂,a₃,a₄,⟨a₅,a₆,a₇⟩⟩:=det
- refine tree65fourU (k:=k) (l:=l) (s:=s) (a:=a) (d:=d) (o:=o) (z:=(a%2)) (i:=i) (b:=b) (yy:=yy) (R:=R) (H:=H) (T:=T) (v:=v) (g:=g) (e:=e) (m:=m) (π₀:=π₀) (xr:=xr) (yr:=yr) (uu:=uu) (zz:=zz) (rA:=((R-T)%8)) (fee:=fee) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
- ·clear * - r0;omega
- ·clear * - r0;omega
- ·clear * - r34;omega
- ·clear * - r35;omega
- ·clear * - hh;omega
- ·clear * - r5;omega
- ·clear * - ;omega
- ·clear * - r9;omega
- ·clear * - r10 r8;omega
- ·clear * - r11;omega
- ·clear * - r15 r18;omega
- ·clear * - r27;omega
- ·clear * - r17;omega
- ·clear * - r45;omega
- ·clear * - r38;omega
- ·clear * - r39;omega
- ·clear * - r24;omega
- ·clear * - r18 r23 r44 r6 r7 r9;omega
- ·clear * - r10 r12 r8 r9;omega
- ·clear * - r18 r25 r43;omega
- ·clear * - r18 r19 r41 r43 r8;omega
- ·clear * - ex;omega
- ·clear * - ex;omega
- ·clear * - ey;omega
- ·clear * - eu;omega
- ·clear * - eu;omega
- ·clear * - ez;omega
- ·clear * - ez;omega
- ·clear * - tz;omega
- ·clear * - pa;omega
- ·clear * - pc;omega
- ·clear * - ex ey je op we;omega
- ·clear * - ex ey je op we;omega
- ·clear * - ex ey je op we;omega
- ·clear * - ex ey je op we;omega
- ·clear * - r32 r30 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆ a₇;omega
- ·clear * - r29 r44 r18 r0;omega
- ·clear * - r0;omega
- ·clear * - r3 r0;omega
- ·clear * - r3 r0;omega
- ·clear * - r33 r0 r3 r5 r11;omega
- ·clear * - r32 r30 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆ a₇;omega
- ·clear * - r32 r30 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆ a₇;omega
- ·clear * - r40;omega
- ·clear * - r32 r30 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆ a₇;omega
- ·clear * - r32 r30 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆ a₇;omega
- ·clear * - r20 r8;omega
- ·clear * - red;omega
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60
+private theorem gap67 {h x y:F[X]} (dh:h.natDegree=65536) (dy:y.natDegree≤45000)
+ (eq:h*x+y=0):x=0∧y=0:=by
+ have zx:x=0:=by
+  by_contra nz
+  have nh:h≠0:=by intro z;rw[z,natDegree_zero] at dh;omega
+  have el:h*x= -y:=eq_neg_of_add_eq_zero_left eq
+  have dd:=natDegree_mul nh nz
+  rw[el,natDegree_neg] at dd
+  omega
+ exact ⟨zx,by simpa[zx] using eq⟩
+
+private theorem pair67 {a b u v:F[X]} (un:u≠0) (cp:IsCoprime u v)
+ (du:6000<u.natDegree) (db:b.natDegree≤6000) (e:a*u+b*v=0):a=0∧b=0:=by
+ have dv:u∣b:=cp.dvd_of_dvd_mul_right ⟨-a,by linear_combination e⟩
+ have z:b=0:=by
+  by_contra bn
+  exact (not_le.mpr du) ((natDegree_le_of_dvd dv bn).trans db)
+ rw[z,zero_mul,add_zero] at e
+ exact ⟨(mul_eq_zero.mp e).resolve_right un,z⟩
+
+private theorem translate67 {A B C₀ D E G p e u:F[X]} [PerfectRing F 2] (η:BF64 →+* F) (block:Small73 ((algebraMap F (AlgebraicClosure F)).comp η))
+ (en:e≠0) (cp:IsCoprime (e^32) (p^32))
+ (top:12800<max (p^32).natDegree (e^32).natDegree)
+ (eu:u=linear η low3*e^32+p^32)
+ (dA:A.natDegree≤6000) (dB:B.natDegree≤6000) (dC:C₀.natDegree≤6000)
+ (dD:D.natDegree≤6000) (dE:E.natDegree≤6000) (dG:G.natDegree≤6000)
+ (nz:A≠0∨B≠0∨(C₀≠0∧e.natDegree≤500)) (dp:p.natDegree≤1200) (de67:e.natDegree≤500) (large:1000≤max p.natDegree e.natDegree) (cn:C₀≠0)
+ (eq:linear η high3*form65 A B C₀ u (e^32)+form65 D E G u (e^32)=0)
+ (mix:p*C₀=e*G):False:=by
+ let y:=linear η rowY
+ let h:=linear η rowH
+ let l:=linear η low3
+ have dy:y.natDegree≤16:=linear_degree_le η rowY 4 (by decide)
+ have dl:l.natDegree≤16:=linear_degree_le η low3 4 (by decide)
+ let V:=A*l^2+B*l+C₀
+ let W:=D*l^2+E*l+G
+ have bound (a b c:F[X]) (da:a.natDegree≤6000) (db:b.natDegree≤6000) (dc:c.natDegree≤6000):
+    (a*l^2+b*l+c).natDegree≤6032:=by
+  apply (natDegree_add_le _ _).trans
+  refine max_le ((natDegree_add_le _ _).trans (max_le ?_ ?_)) (by omega)
+  ·apply natDegree_mul_le.trans;rw[natDegree_pow];omega
+  apply natDegree_mul_le.trans;omega
+ have dv:V.natDegree≤6032:=bound A B C₀ dA dB dC
+ have dw:W.natDegree≤6032:=bound D E G dD dE dG
+ have dd:(D+A*y).natDegree≤6032:=(natDegree_add_le _ _).trans
+  (max_le (by omega) (natDegree_mul_le.trans (by omega)))
+ have de:(E+B*y).natDegree≤6032:=(natDegree_add_le _ _).trans
+  (max_le (by omega) (natDegree_mul_le.trans (by omega)))
+ have dg:(W+V*y).natDegree≤6048:=(natDegree_add_le _ _).trans
+  (max_le (by omega) (natDegree_mul_le.trans (by omega)))
+ have ident:form65 A B V l 1=C₀:=by
+  unfold form65 V
+  ring_nf
+  simp [CharTwo.two_eq_zero]
+ apply minor67 η block (by exact dA.trans (by decide)) (by exact dB.trans (by decide))
+  dv dd de dg (by by_cases za:A=0 <;> by_cases zb:B=0 <;> simp [V,za,zb] at nz ⊢ <;> tauto) dp de67 large en cp top
+ ·exact ident.symm ▸ cn
+ ·rw[high67 η] at eq
+  change (y+h^32)*form65 A B C₀ u (e^32)+form65 D E G u (e^32)=0 at eq
+  change u=l*e^32+p^32 at eu
+  rw[eu] at eq
+  change form65 A B V (p^32) (e^32)*h^32+form65 (D+A*y) (E+B*y) (W+V*y) (p^32) (e^32)=0
+  unfold form65 at *
+  rw[CharTwo.add_sq] at eq
+  unfold W V
+  linear_combination eq
+ ·change p*form65 A B V l 1=e*(y*form65 A B V l 1+form65 (D+A*y) (E+B*y) (W+V*y) l 1)
+  rw[ident]
+  unfold form65 V W
+  linear_combination (norm := (ring_nf; simp [CharTwo.two_eq_zero])) mix
+
+theorem conic67 [PerfectRing F 2] (η:BF64 →+* F) (block:Small73 ((algebraMap F (AlgebraicClosure F)).comp η)) {S:Source F} {p A B C₀ D E G:F[X]}
+ (f:Frame S 32 65536 (linear η high3) (linear η low3) p)
+ (lo:32000≤S.U.natDegree) (hi:S.U.natDegree≤38000) (den:S.e.natDegree≤500)
+ (dA:A.natDegree≤6000) (dB:B.natDegree≤6000) (dC:C₀.natDegree≤6000)
+ (dD:D.natDegree≤6000) (dE:E.natDegree≤6000) (dG:G.natDegree≤6000)
+ (eq:linear η high3*form65 A B C₀ S.U (S.e^S.ℓ)+form65 D E G S.U (S.e^S.ℓ)=0)
+ (mix:p*C₀=S.e*G):
+ A=0∧B=0∧C₀=0∧D=0∧E=0∧G=0:=by
+ let h:=linear η high3
+ let u:=S.U
+ let v:=S.e^S.ℓ
+ have vn:v≠0:=pow_ne_zero _ f.en
+ have dv:v.natDegree=32*S.e.natDegree:=by unfold v;rw[natDegree_pow,f.len]
+ have t:S.U.natDegree=max (32*S.e.natDegree+16) (32*p.natDegree):=f.top
+ have dh:h.natDegree=65536:=linear_degree η high3 16 (by decide) (by decide +kernel)
+ change h*form65 A B C₀ u v+form65 D E G u v=0 at eq
+ by_cases z:C₀=0
+ ·have zg:G=0:=by rw[z,mul_zero] at mix;exact (mul_eq_zero.mp mix.symm).resolve_left f.en
+  have rel:h*(A*u+B*v)+(D*u+E*v)=0:=by
+   apply mul_right_cancel₀ (show u≠0 from f.un)
+   unfold form65 at eq
+   rw[z,zg] at eq
+   linear_combination eq
+  have cap:(D*u+E*v).natDegree≤45000:=by
+   apply (natDegree_add_le _ _).trans
+   apply max_le <;> apply natDegree_mul_le.trans <;> unfold u at * <;> omega
+  obtain ⟨wa,wd⟩:=gap67 dh cap rel
+  obtain ⟨za,zb⟩:=pair67 f.un f.redU (by omega) dB wa
+  obtain ⟨zd,ze⟩:=pair67 f.un f.redU (by omega) dE wd
+  exact ⟨za,zb,z,zd,ze,zg⟩
+ have nz:A≠0∨B≠0∨(C₀≠0∧S.e.natDegree≤500):=by
+  by_cases sm:S.e.natDegree≤500
+  ·exact .inr (.inr ⟨z,sm⟩)
+  suffices A≠0∨B≠0 from by tauto
+  by_contra! nz
+  unfold form65 at eq
+  rw[nz.1,nz.2] at eq
+  have rel:D*u^2+((h*C₀+G)*v+E*u)*v=0:=by linear_combination eq
+  have cut:6000<v.natDegree:=by omega
+  obtain ⟨w,zd⟩:=pair67 vn f.redU.symm.pow_right cut dD
+   (show ((h*C₀+G)*v+E*u)*v+D*u^2=0 by rw[add_comm];exact rel)
+  obtain ⟨r,_⟩:=pair67 vn f.redU.symm cut dE w
+  exact z (gap67 dh (dG.trans (by decide)) r).1
+ exfalso
+ have cp:IsCoprime (S.e^32) (p^32):=by
+  have a:=f.redU.symm
+  rw[f.eu,f.len,IsCoprime.mul_add_right_right_iff] at a
+  exact a
+ have top:12800<max (p^32).natDegree (S.e^32).natDegree:=by rw[natDegree_pow,natDegree_pow];omega
+ apply translate67 (u:=S.U) η block f.en cp top (by simpa only[f.len] using f.eu)
+  dA dB dC dD dE dG nz (by omega) (by omega) (by omega) z _ mix
+ unfold v at eq
+ rwa[f.len] at eq
+end
+end ProximityPrize.SubmissionBinaryLower.B6444Jet.A73
+end EarlierProof
+
+set_option maxHeartbeats 5400000
+set_option maxRecDepth 5800
+namespace ProximityPrize.SubmissionBinaryLower.B6444Jet
+open Polynomial
+open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+open scoped BigOperators Classical
+noncomputable section
+local notation "K" => BinaryIRSProfile.Field
+local notation "L" => AlgebraicClosure K
+local notation "jK" => (algebraMap K L)
+variable {S:Source K} {P D:ℕ} {h l p:K[X]}
+
+
+open B6444Field J65 A73
+local notation "ηK" => (algebraMap BF64 K)
+local notation "hiK" => linear ηK high3
+local notation "loK" => linear ηK low3
+private theorem vanish67 (block:Small73 ((jK).comp ηK)) (f:Frame S 32 65536 hiK loK p)
+ (lo:32000≤S.U.natDegree) (hi:S.U.natDegree≤38000) (den:S.e.natDegree≤500)
+ (cc:max S.e.natDegree p.natDegree≤1200)
+ {B:ℕ} (cheap:1200+6000≤B) (no:¬Witness S B)
+ (w:Fin 3→Bool→K[X]) (dw:∀j i,(w j i).natDegree≤6000)
+ (eq:(∑j:Fin 3,(w j true+hiK*w j false)*(S.e^S.ℓ)^j.val*S.U^(2-j.val))=0):
+ ∀j i,w j i=0:=by
+ let v:=S.e^S.ℓ
+ change (∑j:Fin 3,(w j true+hiK*w j false)*v^j.val*S.U^(2-j.val))=0 at eq
+ rw[Fin.sum_univ_three] at eq
+ change (w 0 true+hiK*w 0 false)*v^0*S.U^2+
+  (w 1 true+hiK*w 1 false)*v^1*S.U^1+(w 2 true+hiK*w 2 false)*v^2*S.U^0=0 at eq
+ have div:S.U∣w 2 true+hiK*w 2 false:=by
+  apply (f.redU.pow_right (n:=2)).dvd_of_dvd_mul_right
+  refine ⟨-((w 0 true+hiK*w 0 false)*S.U+(w 1 true+hiK*w 1 false)*v),?_⟩
+  change _*v^2=_
+  linear_combination eq
+ have mix:p*w 2 false=S.e*w 2 true:=by
+  let a:=w 2 true
+  let b:=w 2 false
+  have da:=dw 2 true
+  have db:=dw 2 false
+  change a.natDegree≤6000 at da
+  change b.natDegree≤6000 at db
+  change S.U∣a+hiK*b at div
+  have eq:S.e*a-p*b=S.e*(a+hiK*b)-S.J*b:=by rw[f.ej];ring
+  have short:S.e*a-p*b=0:=by
+   by_contra ne
+   apply no
+   apply f.witness
+   refine ⟨1,by decide,_,ne,?_,?_⟩
+   ·rw[Nat.mul_one]
+    exact Nat.lt_succ_of_le (le_trans (natDegree_sub_le _ _) (max_le
+      (natDegree_mul_le.trans ((Nat.add_le_add ((le_max_left _ _).trans cc) da).trans cheap))
+      (natDegree_mul_le.trans ((Nat.add_le_add ((le_max_right _ _).trans cc) db).trans cheap))))
+   intro R _ _ σ x y nil hJ hU _
+   rw[pow_one] at nil
+   rw[nil,add_zero,eq]
+   obtain ⟨z,hz⟩:=div
+   rw[hz]
+   change (S.e*(S.U*z)-S.J*b).eval₂ σ x=_
+   rw[eval₂_sub,eval₂_mul,eval₂_mul,eval₂_mul,hJ,hU,zero_mul,zero_mul,mul_zero,sub_zero]
+  exact (sub_eq_zero.mp short).symm
+ have rel:hiK*form65 (w 0 false) (w 1 false) (w 2 false) S.U v+
+   form65 (w 0 true) (w 1 true) (w 2 true) S.U v=0:=by
+  unfold form65
+  linear_combination eq
+ obtain ⟨z0,z1,z2,z3,z4,z5⟩:=conic67 ηK block f lo hi den (dw 0 false) (dw 1 false) (dw 2 false)
+   (dw 0 true) (dw 1 true) (dw 2 true) rel mix
+ intro j i
+ fin_cases j <;> cases i
+ ·exact z0
+ ·exact z3
+ ·exact z1
+ ·exact z4
+ ·exact z2
+ ·exact z5
+
+theorem Frame.firstU73 (block:Small73 ((jK).comp ηK)) (f:Frame S 32 65536 hiK loK p)
+ (lo:32000≤S.U.natDegree) (hi:S.U.natDegree≤38000) (den:S.e.natDegree≤500)
+ (k n c r B:ℕ) (ek:k≤6000) (ene:n=2) (ec:c≤1200)
+ (cc:max S.e.natDegree p.natDegree≤c)
+ (cheap:1200+6000≤B) (pos:0<r) (low:r≤32)
+ (high:65536+k+n*S.U.natDegree<(B+1)*r)
+ (count:(c+k+1)*r<(n+1)*(2*(k+1))):Witness S B:=by
+ have hd:(hiK).natDegree=65536:=linear_degree ηK high3 16 (by decide) (by decide +kernel)
+ by_contra no
+ have e0:Packed S 1 0 c (1:K[X]):=by
+  refine ⟨here S.e,(here_deg S.e).trans ((le_max_left _ _).trans cc),?_⟩
+  intro R _ _ σ x y nil hJ hU he
+  rw[map_one,see_here,pow_one,pow_zero,mul_one,one_mul]
+ have e1:Packed S 1 0 c hiK:=by
+  refine ⟨here S.e*C hiK-here p,?_,?_⟩
+  ·apply (natDegree_sub_le _ _).trans
+   apply le_trans _ cc
+   apply max_le_max _ (here_deg p)
+   exact natDegree_mul_le.trans (by simpa using Nat.add_le_add (here_deg S.e) (natDegree_C hiK).le)
+  intro R _ _ σ x y nil hJ hU he
+  rw[f.ej,eval₂_add,eval₂_mul] at hJ
+  simp only[pow_one,pow_zero,one_mul,map_sub,map_mul,see_here,see_eval]
+  change S.e.eval₂ σ x*((hiK).eval₂ σ (x+y))=_
+  rw[f.high R σ x y]
+  linear_combination hJ
+ obtain ⟨_,_,pu,pv⟩:=f.pack (le_refl _)
+ have dv:(S.e^S.ℓ).natDegree≤S.U.natDegree:=by rw[natDegree_pow,f.len,f.top];omega
+ let v:=S.e^S.ℓ
+ let I:=Bool × Fin (k+1)
+ let H (i:I):K[X]:=pick 1 hiK i.1 * Polynomial.X^i.2.val
+ let R (z:Fin (n+1) × I):=H z.2*v^z.1.val*S.U^(n-z.1.val)
+ have pk (z:Fin (n+1) × I):Packed S 1 (n*S.ℓ) (c+k) (R z):=by
+  have p0:Packed S 1 0 c (pick 1 hiK z.2.1):=by unfold pick;split;exact e0;exact e1
+  have p1:Packed S 1 0 (c+k) (H z.2):=(p0.shift z.2.2.val).raise
+    (Nat.add_le_add_left (Nat.le_of_lt_succ z.2.2.isLt) c)
+  have u:= (p1.mul (pv.pow z.1.val)).mul (pu.pow (n-z.1.val))
+  simp only[mul_zero,add_zero,zero_add] at u
+  rw[←add_mul,Nat.add_sub_of_le (show z.1.val≤n by omega)] at u
+  exact u
+ have top (z:Fin (n+1) × I):(R z).natDegree≤65536+k+n*S.U.natDegree:=by
+  have d0:(pick (1:K[X]) hiK z.2.1).natDegree≤65536:=by unfold pick;split;simp;exact hd.le
+  have d1:(H z.2).natDegree≤65536+k:=natDegree_mul_le.trans
+    (Nat.add_le_add d0 (by rw[natDegree_X_pow];omega))
+  apply natDegree_mul_le.trans
+  apply (Nat.add_le_add natDegree_mul_le le_rfl).trans
+  rw[add_assoc,natDegree_pow,show (S.U^(n-z.1.val)).natDegree=(n-z.1.val)*S.U.natDegree by rw[natDegree_pow]]
+  refine Nat.add_le_add d1 ((Nat.add_le_add (Nat.mul_le_mul_left _ dv) le_rfl).trans ?_)
+  rw[←add_mul,Nat.add_sub_of_le (show z.1.val≤n by omega)]
+ have inj (u:Fin (n+1) × I→K) (ne:u≠0) :(∑ z,C (u z)*R z)≠0:=by
+  let W (j:Fin (n+1)):=∑i:I,C (u (j,i))*H i
+  let w (j:Fin (n+1)) (i:Bool):=row (fun z:Fin (k+1)=>u (j,i,z))
+  have eq (j):W j=w j true+hiK*w j false:=by
+   change (∑i:Bool × Fin (k+1),C (u (j,i))*H i)=_
+   rw[Fintype.sum_prod_type,Fintype.sum_bool]
+   simp only[H,pick,ite_true,Bool.false_eq_true,ite_false,one_mul,w,row,Finset.mul_sum]
+   apply congrArg (_ + ·)
+   apply Finset.sum_congr rfl
+   intro i _
+   ring
+  intro zero
+  have u0:(∑j:Fin (n+1),W j*v^j.val*S.U^(n-j.val))=0:=by
+   rw[←zero,Fintype.sum_prod_type]
+   apply Finset.sum_congr rfl
+   intro j _
+   unfold W
+   rw[Finset.sum_mul,Finset.sum_mul]
+   apply Finset.sum_congr rfl
+   intro i _
+   simp only[R,mul_assoc]
+  simp only[eq] at u0
+  subst n
+  have z:=vanish67 block f lo hi den (cc.trans ec) cheap no w
+   (fun _ _=>(row_deg _).trans ek) u0
+  apply ne
+  funext ⟨j,i,t⟩
+  exact row_zero _ (z j i) t
+ have nc:(c+k+1)*r<Fintype.card (Fin (n+1) × I):=by
+  simpa only[I,Fintype.card_prod,Fintype.card_fin,Fintype.card_bool] using count
+ obtain ⟨g,gn,dg,hg⟩:=interpolateWith S R 1 (n*S.ℓ) (c+k) r _ pk top inj (by rwa[f.len]) nc
+ exact no (f.witness ⟨r,pos,g,gn,dg.trans_lt high,hg⟩)
+end
+end ProximityPrize.SubmissionBinaryLower.B6444Jet
+end UnitLayer67

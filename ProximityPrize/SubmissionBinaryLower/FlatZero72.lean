@@ -37,9 +37,7 @@ theorem flatZero72 {i b v k r e w g a z u n D:ℤ} (ft:Frame 5 0 i b v k r e w g
   rcases br2 with a2_0_0|a2_1_0
   ·linarith only [a2_0_0, h0, h1, h10, h13, h14, h15, h17, h18, h2, h3, h5]
   ·have br3 : e ≤ 0 ∨ 1 ≤ e := by clear * - i;omega
-   rcases br3 with a3_0_0|a3_1_0
-   ·linarith only [a2_1_0, a3_0_0, h12, h13, h15, h16, h18, h5, h7]
-   ·linarith only [a2_1_0, a3_1_0, h0, h12, h13, h15, h18, h4, h5, h6, h8]
+   rcases br3 with a3_0_0|a3_1_0;linarith only [a2_1_0, a3_0_0, h12, h13, h15, h16, h18, h5, h7];linarith only [a2_1_0, a3_1_0, h0, h12, h13, h15, h18, h4, h5, h6, h8]
  rcases ht with ⟨gr,far,fd,wf,wc⟩|⟨kn,lg,vr,un,np,nv⟩|⟨wm,wv,wp,va⟩
  ·have h0 : -1 ≤ D := by clear * - tw lo en eu;omega
   have h1 : -i ≤ k := by clear * - ki;omega
@@ -66,23 +64,17 @@ theorem flatZero72 {i b v k r e w g a z u n D:ℤ} (ft:Frame 5 0 i b v k r e w g
   have h26 : z = 0 := by clear * - zz;omega
   have br2 : ((e+u)/8) ≤ 0 ∨ 1 ≤ ((e+u)/8) := by clear * - i;omega
   rcases br2 with a2_0_0|a2_1_0
-  ·rcases h8 with a3_0_0|a3_1_0
-   ·linarith only [a2_0_0, a3_0_0, h0, h10, h17, h21, h24, h3, h5, h6, h7, h9]
-   ·linarith only [a2_0_0, a3_1_0, h0, h1, h17, h2, h21, h24, h25, h6, h7, h9]
+  ·rcases h8 with a3_0_0|a3_1_0;linarith only [a2_0_0, a3_0_0, h0, h10, h17, h21, h24, h3, h5, h6, h7, h9];linarith only [a2_0_0, a3_1_0, h0, h1, h17, h2, h21, h24, h25, h6, h7, h9]
   ·have br3 : (g/32) ≤ 1 ∨ 2 ≤ (g/32) := by clear * - i;omega
    rcases br3 with a3_0_0|a3_1_0
    ·rcases h8 with a4_0_0|a4_1_0
     ·have br5 : ((e+u)/8) ≤ 1 ∨ 2 ≤ ((e+u)/8) := by clear * - i;omega
      rcases br5 with a5_0_0|a5_1_0
      ·have br6 : ((r-e)/2) ≤ 17 ∨ 18 ≤ ((r-e)/2) := by clear * - i;omega
-      rcases br6 with a6_0_0|a6_1_0
-      ·linarith only [a4_0_0, a5_0_0, a6_0_0, h10, h18, h21, h22, h23, h24, h5, h6, h7, h9]
-      ·linarith only [a2_1_0, a3_0_0, a6_1_0, h10, h11, h17, h19, h22, h24, h26, h5, h7]
+      rcases br6 with a6_0_0|a6_1_0;linarith only [a4_0_0, a5_0_0, a6_0_0, h10, h18, h21, h22, h23, h24, h5, h6, h7, h9];linarith only [a2_1_0, a3_0_0, a6_1_0, h10, h11, h17, h19, h22, h24, h26, h5, h7]
      ·linarith only [a3_0_0, a5_1_0, h0, h10, h12, h18, h19, h20, h24, h26, h5, h7]
     ·linarith only [a2_1_0, a4_1_0, h0, h10, h12, h18, h21, h24, h26, h4, h5, h7]
-   ·rcases h8 with a4_0_0|a4_1_0
-    ·linarith only [a3_1_0, a4_0_0, h0, h10, h18, h19, h20, h21, h5, h7]
-    ·linarith only [a2_1_0, a3_1_0, a4_1_0, h0, h10, h12, h18, h19, h21, h24, h26, h5, h7]
+   ·rcases h8 with a4_0_0|a4_1_0;linarith only [a3_1_0, a4_0_0, h0, h10, h18, h19, h20, h21, h5, h7];linarith only [a2_1_0, a3_1_0, a4_1_0, h0, h10, h12, h18, h19, h21, h24, h26, h5, h7]
  ·obtain ⟨dn,de⟩:=nd un np (by clear * - ge;omega)
   have h0 : 0 ≤ D := by clear * - dn np;omega
   have h1 : 0 ≤ a := by clear * - an;omega
@@ -128,9 +120,7 @@ theorem flatZero72 {i b v k r e w g a z u n D:ℤ} (ft:Frame 5 0 i b v k r e w g
           ·have br11 : ((r-e)/2) ≤ 6 ∨ 7 ≤ ((r-e)/2) := by clear * - i;omega
            rcases br11 with a11_0_0|a11_1_0
            ·have br12 : ((D+2*e)/8) ≤ 5 ∨ 6 ≤ ((D+2*e)/8) := by clear * - i;omega
-            rcases br12 with a12_0_0|a12_1_0
-            ·linarith only [a11_0_0, a12_0_0, a3_1_0, h1, h19, h21, h23, h24, h25, h26, h3, h4, h6, h7]
-            ·linarith only [a12_1_0, a3_1_0, h1, h19, h21, h24, h25, h26, h3, h4, h5, h6, h7]
+            rcases br12 with a12_0_0|a12_1_0;linarith only [a11_0_0, a12_0_0, a3_1_0, h1, h19, h21, h23, h24, h25, h26, h3, h4, h6, h7];linarith only [a12_1_0, a3_1_0, h1, h19, h21, h24, h25, h26, h3, h4, h5, h6, h7]
            ·linarith only [a10_1_0, a11_1_0, a3_1_0, a6_0_0, h19, h20, h23, h24, h25, h27, h3, h5, h7]
          ·linarith only [a3_1_0, a6_0_0, a8_1_0, a9_1_0, h19, h20, h23, h24, h25, h27, h3, h5, h7]
        ·linarith only [a3_1_0, a5_1_0, a6_0_0, a7_1_0, h19, h20, h23, h24, h25, h27, h3, h5, h7]
@@ -187,9 +177,7 @@ theorem flatZero72 {i b v k r e w g a z u n D:ℤ} (ft:Frame 5 0 i b v k r e w g
              ·have br14 : ((e+u)/8) ≤ 1 ∨ 2 ≤ ((e+u)/8) := by clear * - i;omega
               rcases br14 with a14_0_0|a14_1_0
               ·have br15 : ((r-e)/2) ≤ 17 ∨ 18 ≤ ((r-e)/2) := by clear * - i;omega
-               rcases br15 with a15_0_0|a15_1_0
-               ·linarith only [a14_0_0, a15_0_0, a6_0_0, h1, h23, h28, h29, h3, h31, h32, h4, h6, h7]
-               ·linarith only [a14_0_0, a15_1_0, h0, h1, h2, h23, h28, h29, h3, h31, h32, h4, h5, h7]
+               rcases br15 with a15_0_0|a15_1_0;linarith only [a14_0_0, a15_0_0, a6_0_0, h1, h23, h28, h29, h3, h31, h32, h4, h6, h7];linarith only [a14_0_0, a15_1_0, h0, h1, h2, h23, h28, h29, h3, h31, h32, h4, h5, h7]
               ·linarith only [a13_1_0, a14_1_0, a4_0_0, h0, h2, h26, h29, h3, h31, h35, h5, h7, h9]
             ·linarith only [a10_0_0, a11_1_0, a12_1_0, a4_0_0, a9_1_0, h26, h29, h31, h35, h5, h8]
           ·linarith only [a10_1_0, a4_0_0, a8_0_0, h23, h26, h28, h3, h31, h4, h5, h7, h8]
@@ -205,24 +193,16 @@ theorem flatZero72 {i b v k r e w g a z u n D:ℤ} (ft:Frame 5 0 i b v k r e w g
           rcases br10 with a10_0_0|a10_1_0
           ·linarith only [a10_0_0, a9_0_0, h1, h25, h28, h29, h3, h30, h31, h32, h4, h5, h6, h7]
           ·have br11 : ((e+u)/8) ≤ 1 ∨ 2 ≤ ((e+u)/8) := by clear * - i;omega
-           rcases br11 with a11_0_0|a11_1_0
-           ·linarith only [a11_0_0, a6_1_0, h1, h28, h3, h30, h31, h32, h4, h5, h6, h7, h9]
-           ·linarith only [a10_1_0, a11_1_0, a4_0_0, a6_1_0, h26, h29, h3, h30, h31, h35, h5, h7, h9]
+           rcases br11 with a11_0_0|a11_1_0;linarith only [a11_0_0, a6_1_0, h1, h28, h3, h30, h31, h32, h4, h5, h6, h7, h9];linarith only [a10_1_0, a11_1_0, a4_0_0, a6_1_0, h26, h29, h3, h30, h31, h35, h5, h7, h9]
          ·linarith only [a4_0_0, a6_1_0, a8_1_0, a9_1_0, h26, h29, h3, h30, h31, h35, h5, h7, h9]
        ·have br8 : ((r-e)/2) ≤ 12 ∨ 13 ≤ ((r-e)/2) := by clear * - i;omega
-        rcases br8 with a8_0_0|a8_1_0
-        ·linarith only [a5_0_0, a8_0_0, h1, h25, h28, h29, h3, h30, h31, h32, h4, h5, h6, h7]
-        ·linarith only [a4_0_0, a6_1_0, a7_1_0, a8_1_0, h26, h29, h3, h30, h31, h35, h5, h7, h9]
+        rcases br8 with a8_0_0|a8_1_0;linarith only [a5_0_0, a8_0_0, h1, h25, h28, h29, h3, h30, h31, h32, h4, h5, h6, h7];linarith only [a4_0_0, a6_1_0, a7_1_0, a8_1_0, h26, h29, h3, h30, h31, h35, h5, h7, h9]
      ·linarith only [a3_1_0, a4_0_0, a5_1_0, h0, h2, h26, h29, h3, h31, h35, h5, h7, h8]
     ·linarith only [a2_0_0, a4_1_0, h1, h2, h26, h28, h3, h30, h31, h32, h4, h5, h7, h9]
   ·have br3 : ((e+u)/8) ≤ 10 ∨ 11 ≤ ((e+u)/8) := by clear * - i;omega
    rcases br3 with a3_0_0|a3_1_0
    ·have br4 : (g/32) ≤ 1 ∨ 2 ≤ (g/32) := by clear * - i;omega
-    rcases br4 with a4_0_0|a4_1_0
-    ·linarith only [a2_1_0, a4_0_0, h0, h1, h25, h26, h28, h3, h31, h32, h33, h35, h5, h9]
-    ·linarith only [a3_0_0, a4_1_0, h0, h1, h2, h23, h26, h28, h3, h31, h32, h4, h5, h7]
+    rcases br4 with a4_0_0|a4_1_0;linarith only [a2_1_0, a4_0_0, h0, h1, h25, h26, h28, h3, h31, h32, h33, h35, h5, h9];linarith only [a3_0_0, a4_1_0, h0, h1, h2, h23, h26, h28, h3, h31, h32, h4, h5, h7]
    ·have br4 : (g/32) ≤ 2 ∨ 3 ≤ (g/32) := by clear * - i;omega
-    rcases br4 with a4_0_0|a4_1_0
-    ·linarith only [a3_1_0, a4_0_0, h0, h1, h25, h26, h28, h3, h31, h32, h33, h35, h5, h9]
-    ·linarith only [a4_1_0, h0, h1, h25, h26, h28, h3, h32, h33, h5, h7]
+    rcases br4 with a4_0_0|a4_1_0;linarith only [a3_1_0, a4_0_0, h0, h1, h25, h26, h28, h3, h31, h32, h33, h35, h5, h9];linarith only [a4_1_0, h0, h1, h25, h26, h28, h3, h32, h33, h5, h7]
 end ProximityPrize.SubmissionBinaryLower.T60

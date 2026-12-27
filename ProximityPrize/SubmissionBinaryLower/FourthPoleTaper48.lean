@@ -1,8 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.FourthJetRule49
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthMoveLoss47
-
 set_option linter.all false
-
+set_option Elab.async false
 section UnitFourthJetCell49
 namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
 open Polynomial B6401KerDOrders B6401ContactKerD B6407Table4Common B6401Params
@@ -2137,7 +2136,7 @@ section
 def sites (M:Finset L):=active (places M) fun v=>(b.d v).d
 def row (j:K) (k:Coord L):=(b.d k.1).value j k.2
 def bad (D:KerD45Data):=D.n0+D.n1+D.n3
-theorem bad_cap (ar:Area D):bad D≤92094:=by
+theorem bad_cap (ar:Area D):bad D≤95486:=by
  obtain ⟨l,h,e,_⟩:=ar
  rw[bad]
  omega
@@ -2495,9 +2494,9 @@ noncomputable def drop50 (g:Model u₀ u₁ q):=Finset.univ.filter fun i=>u.devi
 theorem shifted_fits47 (x:Pin f w g P Az) {a y:K} (ha:a∈u.V) (hy:y∈u.V)
   (sn:IsCoprime (p.r y) Ndom) (td:v.t.natDegree=0)
   {A:K[X]} (move:u.shift47 a y=u.denom y*A):
-  1477140≤((fitsProjective47 (x.d a (u.good a ha).mem).D A 1 1)\u.drop50 g).card+(u.bad47 x y).card:=by
+  1477060≤((fitsProjective47 (x.d a (u.good a ha).mem).D A 1 1)\u.drop50 g).card+(u.bad47 x y).card:=by
  let d:=x.d y (u.good y hy).mem
- have n:1477140≤(Az y).card:=by rw[←d.fitSet];have:=d.D.hAz_card;unfold B6407HybridP64.A at this;omega
+ have n:1477060≤(Az y).card:=by rw[←d.fitSet];have:=d.D.hAz_card;unfold B6407HybridP64.A at this;omega
  have sub:Az y ⊆ fitsProjective47 (x.d a (u.good a ha).mem).D A 1 1 \u.drop50 g ∪u.bad47 x y:=by
   intro i hi
   by_cases t:u.deviation47 g i=0
@@ -3408,9 +3407,7 @@ theorem range_zero (E:ℕ→ K[X]) {m:ℕ} (size:d+2*m< g.S.card*d)
   (fun z hz=> by simpa only [h,Finset.sum_range_succ,Finset.sum_range_zero,
    zero_add,pow_zero,pow_one,mul_one,mul_comm (E 1)] using div z hz)
  intro u hu
- rcases (show u=0∨u=1 by omega) with rfl|rfl
- ·exact e.1
- ·exact e.2
+ rcases (show u=0∨u=1 by omega) with rfl|rfl;exact e.1;exact e.2
 theorem layer_head (D j:ℕ) (P:K[X][X]) (hP:∀i,(P.coeff i).natDegree≤ q*D)
   (hd:j≤ D) (zero:∀k< j,∀u< q,g.jet D k u P=0) (z:K):
   ∃R:K[X],g.B^D*P.map (evalRingHom z) =
@@ -4613,6 +4610,60 @@ theorem extra71_apply (A B:K[X]) (J p W top:ℕ) (Q:BiPoly (Polynomial K))
    have:=Nat.mul_le_mul_right d (Nat.sub_le 470114800 (p+l))
    omega
  exact loop (620-k) le_rfl
+
+def fold73 (k l : ℕ) : ℕ × ℕ :=
+ if l < 2200 - k then (k,l) else (2199-k,2200-l)
+abbrev Tail73 (q d:ℕ):=Fin 1100 × Fin 2201 × Fin q × Fin (90000000000+470114800*d)
+def pack73 (D p n:ℕ) (F:ℕ→BiPoly (Polynomial K) →ₗ[K] K[X][X]):
+ BiPoly (Polynomial K) →ₗ[K] (Fin 1100 × Fin 2201 × Fin q × Fin n → K):=
+ LinearMap.pi fun t:Fin 1100 × Fin 2201 × Fin q × Fin n=>
+  (lcoeff K t.2.2.2.val).comp ((g.jet D (p+(fold73 t.1.val t.2.1.val).2) t.2.2.1.val).comp (F (fold73 t.1.val t.2.1.val).1))
+theorem jetCoeffs73 (D p n:ℕ) (F:ℕ→BiPoly (Polynomial K) →ₗ[K] K[X][X]) (Q:BiPoly (Polynomial K))
+ (test:g.pack73 D p n F Q=0)
+ (k l u i:ℕ) (hk:k<2200) (hl:l<2200-k) (hu:u<q) (hi:i<n):
+ (g.jet D (p+l) u (F k Q)).coeff i=0:=by
+ have key : ∃x:Fin 1100, ∃y:Fin 2201, fold73 x.val y.val = (k,l) := by
+  by_cases w:k<1100
+  ·refine ⟨⟨k,w⟩,⟨l,by omega⟩,?_⟩
+   exact if_pos hl
+  ·refine ⟨⟨2199-k,by omega⟩,⟨2200-l,by omega⟩,?_⟩
+   unfold fold73
+   dsimp only
+   rw[if_neg (by omega),show 2199-(2199-k)=k by omega,show 2200-(2200-l)=l by omega]
+ obtain ⟨x,y,key⟩:=key
+ have h:=congrFun test (x,y,⟨u,hu⟩,⟨i,hi⟩)
+ simp only [pack73, LinearMap.pi_apply, LinearMap.comp_apply,lcoeff_apply,Pi.zero_apply,key] at h
+ exact h
+theorem extra73_apply (A B:K[X]) (J p W top:ℕ) (Q:BiPoly (Polynomial K))
+ (ha:A.natDegree≤2500000) (hb:B.natDegree≤3500000) (wj:W≤24500000000) (jj:J≤22337)
+ (wc:∀i,(Q.coeff i).natDegree≤ W-1048575*i) (zc:∀i l,((Q.coeff i).coeff l).natDegree≤ top)
+ (tt:top≤q*470114800) (pp:p+2200≤470114800)
+ (ld:36≤d) (sz:7000000000≤g.S.card)
+ (all:∀z∈g.S,∀i,g.r z^p∣(specialize Q z).coeff i)
+ (test:g.pack73 470114800 p (90000000000+470114800*d) (focus71 A B J) Q=0):
+ ∀k<2200,∀z∈g.S,g.r z^(p+(2200-k))∣(focus71 A B J k Q).map (evalRingHom z):=by
+ intro k hk
+
+ obtain ⟨pm,zm⟩:=focusBound71 A B J k W top Q ha hb wj jj wc zc
+ have size:d+2*(89999999999+470114800*d)<g.S.card*d:=by
+  have:=Nat.mul_le_mul_right d sz
+  omega
+ have loop (l:ℕ) (hl:l≤2200-k):∀z∈g.S,g.r z^(p+l)∣(focus71 A B J k Q).map (evalRingHom z):=by
+  induction l with
+  | zero=>exact fun z hz=>focusBase71 A B _ J k p Q z (all z hz)
+  | succ l ih=>
+   refine g.jet_lift 470114800 (p+l) 89999999999 (focus71 A B J k Q) (fun i=>(zm i).trans tt) pm size (by omega) (ih (by omega)) ?_
+   intro u hu
+   ext i
+   by_cases hi:i<90000000000+470114800*d
+   ·rw[coeff_zero]
+    exact g.jetCoeffs73 470114800 p (90000000000+470114800*d) (focus71 A B J) Q test k l u i hk hl hu hi
+   rw[coeff_zero]
+   apply coeff_eq_zero_of_natDegree_lt
+   apply (g.jet_degree 470114800 (p+l) u 89999999999 (focus71 A B J k Q) pm).trans_lt
+   have:=Nat.mul_le_mul_right d (Nat.sub_le 470114800 (p+l))
+   omega
+ exact loop (2200-k) le_rfl
 end Graph
 end
 end ProximityPrize.SubmissionBinaryLower.Pole48

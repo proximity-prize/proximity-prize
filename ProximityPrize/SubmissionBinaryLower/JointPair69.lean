@@ -1,9 +1,9 @@
 import ProximityPrize.SubmissionBinaryLower.TAsymJet70
-import ProximityPrize.SubmissionBinaryLower.ShiftLayer70
 import ProximityPrize.SubmissionBinaryLower.TwoBand69
+
 import ProximityPrize.SubmissionBinaryLower.Root67
 import ProximityPrize.SubmissionBinaryLower.JGrid53
-
+set_option linter.all false
 set_option Elab.async false
 section
 section
