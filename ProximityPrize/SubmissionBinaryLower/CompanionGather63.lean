@@ -1,3 +1,5 @@
+import ProximityPrize.SubmissionBinaryLower.CompanionQaContact72
+import ProximityPrize.SubmissionBinaryLower.GroupOfThirdGlobal6438
 import ProximityPrize.SubmissionBinaryLower.CompanionCharge71
 import ProximityPrize.SubmissionBinaryLower.CompanionCharge69
 import ProximityPrize.SubmissionBinaryLower.CompanionCharge67
@@ -515,6 +517,66 @@ private theorem exceptional64 {D:KerD45Data} {x:L} (cap:∀ i,D.k i≤3)
  have mem:x∈excSites64 D:=Finset.mem_map.mpr
   ⟨j,Finset.mem_filter.mpr ⟨Finset.mem_univ _,two,root⟩,jx.symm⟩
  simp only[fee64,if_pos mem,le_refl]
+open B6401KerDOrders in
+private theorem oddNarrow72 (D:KerD45Data) (x:K):
+  (D.f0.map (evalRingHom x)).coeff 3=(D.gj 1).derivative.eval x ∧
+  (D.f0.map (evalRingHom x)).coeff 5=(D.gj 2).derivative.eval x:=by
+ have a3:D.f0.coeff 3=(D.gj 1).derivative:=(D.f0_coeff_odd 1).trans (B6407ExteriorNative.gj_derivative D 1).symm
+ have a5:D.f0.coeff 5=(D.gj 2).derivative:=(D.f0_coeff_odd 2).trans (B6407ExteriorNative.gj_derivative D 2).symm
+ rw[coeff_map,coeff_map,a3,a5]
+ exact ⟨rfl,rfl⟩
+private theorem narrow_zero72 (v:K[X]) (x:K) (n:v≠0) (h:2≤ v.rootMultiplicity x):
+  v.eval x=0∧v.derivative.eval x=0:=by
+ refine ⟨(rootMultiplicity_pos n).mp (by omega),?_⟩
+ by_cases z:v.derivative=0
+ ·rw[z,eval_zero]
+ have r:=rootMultiplicity_sub_one_le_derivative_rootMultiplicity_of_ne_zero v x z
+ exact (rootMultiplicity_pos z).mp (by omega)
+private noncomputable def narrowGrid72 (D:KerD45Data):Finset L:=
+ (AlphaTerminalLog6430.narrowSites65 D).map
+  ⟨fun i => (algebraMap K L) (BinaryIRSProfile.domain i),fun _ _ h =>
+   BinaryIRSProfile.domain.injective ((algebraMap K L).injective h)⟩
+private noncomputable def narrowFee72 (D:KerD45Data) (x:L):ℤ:=
+ if x∈narrowGrid72 D then 1 else 0
+private theorem narrowSum72 (D:KerD45Data) (S:Finset L):
+  (∑ x∈S,narrowFee72 D x)≤((AlphaTerminalLog6430.narrowSites65 D).card:ℤ):=by
+ unfold narrowFee72
+ rw[← Finset.sum_filter,Finset.sum_const,nsmul_eq_mul,mul_one]
+ have sub:S.filter (·∈narrowGrid72 D)⊆narrowGrid72 D:=
+  fun _ h => (Finset.mem_filter.mp h).2
+ have le:=Finset.card_le_card sub
+ rw[narrowGrid72,Finset.card_map] at le
+ exact_mod_cast le
+private theorem narrowAt72 {D:KerD45Data} {x:L} (cap:∀ i,D.k i≤3) (bn:D.gj 1≠0)
+  (n:ord x (ext (planeMap Ndom))=1)
+  (lo:squarePolarAllowance D x=0) (hi:alphaThreeCredit D x=0)
+  (a:0<ord x (ext (planeMap (D.gj 2))))
+  (step:2≤ord x (ext (planeMap (D.gj 2)))∨1≤ord x (ext (planeMap (D.gj 1)))-1):
+  1≤narrowFee72 D x:=by
+ have exc:=exceptional64 cap n lo hi a
+ have member:x∈excSites64 D:=by
+  by_contra hn
+  simp only[fee64,if_neg hn] at exc
+  omega
+ obtain ⟨j,hj,hx⟩:=Finset.mem_map.mp member
+ rw[nativeExceptionalTwoSites_fibre] at hj
+ obtain ⟨two,bad⟩:=(Finset.mem_filter.mp hj).2
+ have jx:x=jK (BinaryIRSProfile.domain j):=hx.symm
+ have cond:j∈AlphaTerminalLog6430.narrowSites65 D:=by
+  refine Finset.mem_filter.mpr ⟨Finset.mem_univ _,two,bad,?_⟩
+  rcases step with high|high
+  ·right
+   have lead:2≤(D.gj 2).rootMultiplicity (BinaryIRSProfile.domain j):=by
+    rw[jx,extended_polynomial_order,←eq_rootMultiplicity_map (jK).injective] at high
+    exact_mod_cast high
+   exact (oddNarrow72 D _).2.trans (narrow_zero72 _ _ D.g2_ne_zero lead).2
+  ·left
+   have mid:2≤(D.gj 1).rootMultiplicity (BinaryIRSProfile.domain j):=by
+    rw[jx,extended_polynomial_order,←eq_rootMultiplicity_map (jK).injective] at high
+    omega
+   exact (oddNarrow72 D _).1.trans (narrow_zero72 _ _ bn mid).2
+ have mem:x∈narrowGrid72 D:=Finset.mem_map.mpr ⟨j,cond,hx⟩
+ simp only[narrowFee72,if_pos mem,le_refl]
 theorem collect63 {D:KerD45Data} {s:KerD45Syzygy D}
     {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
     (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
@@ -524,7 +586,7 @@ theorem collect63 {D:KerD45Data} {s:KerD45Syzygy D}
     (Rn:R≠0) (Tn:T≠0) (Φn:A.secondPhi B≠0)
     (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
      (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<516681)
+    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<518826)
     (cap: ∀ i,D.k i≤3)
     (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
      D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -580,10 +642,10 @@ theorem collect63 {D:KerD45Data} {s:KerD45Syzygy D}
      (spatialDegree v)
      (c.limit (NativeAlphaData.bound4 D s) (distance A) (height A))
      (cap63 c flag (NativeAlphaData.bound4 D s) (distance A)) ((NativeAlphaData.bound4 D s-2097152-4*spatialDegree T)/4) (B6407H16Total.nativeExceptional D:ℤ) (2*(max B.num.natDegree B.den.natDegree:ℤ)) ∧
-    ∀ alt, 0≤grade71 c flag flat pure fine even alt k l pole a d o z i b y (spatialDegree A.P) (spatialDegree R) D.n3 (spatialDegree T)
+    ∀ alt plus72, 0≤grade71 c flag flat pure fine even alt plus72 k l pole a d o z i b y (spatialDegree A.P) (spatialDegree R) D.n3 (spatialDegree T)
      (spatialDegree v)
      (c.limit (NativeAlphaData.bound4 D s) (distance A) (height A))
-     (cap63 c flag (NativeAlphaData.bound4 D s) (distance A)) ((NativeAlphaData.bound4 D s-2097152-4*spatialDegree T)/4) (B6407H16Total.nativeExceptional D:ℤ) (2*(max B.num.natDegree B.den.natDegree:ℤ)):=by
+     (cap63 c flag (NativeAlphaData.bound4 D s) (distance A)) ((NativeAlphaData.bound4 D s-2097152-4*spatialDegree T)/4) (B6407H16Total.nativeExceptional D:ℤ) (2*(max B.num.natDegree B.den.natDegree:ℤ)) ((AlphaTerminalLog6430.narrowSites65 D).card:ℤ):=by
   obtain ⟨flag,active,extra,_,limit,info⟩:=j.bonus
   obtain ⟨flat,pure,fine,charge,_,bound67,at67⟩:=rootWitness69 A j Rn Tn norm
   obtain ⟨even,cost2,_,lim2,at2⟩:=secondWitness69 A B bn width
@@ -872,14 +934,14 @@ theorem collect63 {D:KerD45Data} {s:KerD45Syzygy D}
           (fun x=>ord x (ext T)) (fun x=>ord x v) (fun x=>ord x w) (fun x=>ord x extra) (fun x=>ord x charge) (fee64 D) (fun x=>ord x cost2)
        rw[form,vs,Finset.sum_neg_distrib,us,zs,asum',fs,ls,osum,bs,ds,ps,rs,three,tsT,dv,dw,de,dc67,dc2] at cost
        exact grade70_raise _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ cost slots (le_refl _) j.lc limit (by clear * - bound67;omega) (feeSum64 D set) (by clear * - lim2;omega)
-      ·intro alt
+      ·intro alt plus72
        have row (x:L) (_:x∈set):
-         0≤grade71 c flag flat pure fine even alt (val x) (-ord x (ext u)) (pole x) (ord x (ext a)) (ord x (ext B.next))
+         0≤grade71 c flag flat pure fine even alt plus72 (val x) (-ord x (ext u)) (pole x) (ord x (ext a)) (ord x (ext B.next))
           (ord x (ext A.layer.next)) (odd x) (squarePolarAllowance D x) (b x) (ord x (ext den))
-          (ord x (ext A.P)) (ord x (ext R)) (alphaThreeCredit D x) (ord x (ext T)) (ord x v) (ord x w) (ord x extra) (ord x charge) (fee64 D x) (ord x cost2):=by
+          (ord x (ext A.P)) (ord x (ext R)) (alphaThreeCredit D x) (ord x (ext T)) (ord x v) (ord x w) (ord x extra) (ord x charge) (fee64 D x) (ord x cost2) (narrowFee72 D x):=by
         obtain ⟨e,m,π₀,me,local66,rw₀⟩:=site64 A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive x j
         rw[pn]
-        refine charge71 (active:=active) rw₀ (prior A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive x j) ?_ local66 ?_ (at67 x) (show 0≤fee64 D x by unfold fee64;split <;> decide) ?_ (at2 x)
+        refine charge71 (active:=active) rw₀ (prior A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive x j) ?_ local66 ?_ (at67 x) (show 0≤fee64 D x by unfold fee64;split <;> decide) ?_ (show 0≤narrowFee72 D x by unfold narrowFee72;split<;>decide) ?_ ?_ (at2 x)
         ·dsimp only[val]
          rw[sub_add_cancel]
          exact info x
@@ -888,12 +950,31 @@ theorem collect63 {D:KerD45Data} {s:KerD45Syzygy D}
          exact commonOrder67 A B x pn67
         ·intro he hi hv ha
          exact exceptional64 cap (me.trans he) hi hv ha
-       have cost:=Finset.sum_nonneg row; have form:=grade71_total c flag flat pure fine even alt set val (fun x=> -ord x (ext u)) pole (fun x=> ord x (ext a))
+        ·intro he hi hv ha step
+         apply narrowAt72 cap bn (me.trans he) hi hv ha
+         simpa only[he] using step
+        ·intro hz he ha hh ho
+         have wr:=rw₀.data.wronskian
+         have b0:ord x (ext (planeMap (D.gj 1)))=0:=by clear * - hh he;omega
+         have q0:ord x (ext (planeMap q))%2=0:=by clear * - wr ho;omega
+         have t0:=qa_contact72 A p0 bn qn r p2 q2 r2 cap primitive x (j.same.mp hz) (me.trans he) ha b0 q0
+         have l0:=rw₀.hh
+         have l1:=rw₀.h0
+         have av:val x=ord x (ext (nativeDeterminantValue p q r)):=by
+          dsimp only[val,k]
+          clear * - l0 l1 he
+          omega
+         rw[av]
+         rcases t0 with t0|t0
+         ·exact Or.inl t0
+         ·right
+          linarith only [wr,ho,t0]
+       have cost:=Finset.sum_nonneg row; have form:=grade71_total c flag flat pure fine even alt plus72 set val (fun x=> -ord x (ext u)) pole (fun x=> ord x (ext a))
           (fun x=>ord x (ext B.next)) (fun x=>ord x (ext A.layer.next)) odd (squarePolarAllowance D) b
           (fun x=>ord x (ext den)) (fun x=>ord x (ext A.P)) (fun x=>ord x (ext R)) (alphaThreeCredit D)
-          (fun x=>ord x (ext T)) (fun x=>ord x v) (fun x=>ord x w) (fun x=>ord x extra) (fun x=>ord x charge) (fee64 D) (fun x=>ord x cost2)
+          (fun x=>ord x (ext T)) (fun x=>ord x v) (fun x=>ord x w) (fun x=>ord x extra) (fun x=>ord x charge) (fee64 D) (fun x=>ord x cost2) (narrowFee72 D)
        rw[form,vs,Finset.sum_neg_distrib,us,zs,asum',fs,ls,osum,bs,ds,ps,rs,three,tsT,dv,dw,de,dc67,dc2] at cost
-       exact grade71_raise _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ cost slots (le_refl _) j.lc limit (by clear * - bound67;omega) (feeSum64 D set) (by clear * - lim2;omega)
+       exact grade71_raise _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ cost slots (le_refl _) j.lc limit (by clear * - bound67;omega) (feeSum64 D set) (by clear * - lim2;omega) (narrowSum72 D set)
 
 
 

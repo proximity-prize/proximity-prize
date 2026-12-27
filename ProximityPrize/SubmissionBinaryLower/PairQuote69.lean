@@ -495,18 +495,150 @@ theorem tangentFar69 [Infinite L] (v:Inputs g B d e P Q a k M)
  simp only[se]
  exact (v.restrict r).tangentFarPos69 (fun i=>i.property) (fun i=>pm i) (sh.restrict r) (fun h i=>bd h i) (trial.restrict r)
   (fun i=>ks i) (fun h=>⟨(vert h).1,(vert h).2.restrict r⟩) gd pr low top (fun i=>qu i) η z le
+/-- For a single slope and a positive remote reward, save one unit of
+    resultant order before applying the one-class cover. -/
+theorem sharedFarPos72 [Infinite L] (v:Inputs g B d e P Q a a M)
+ (pos:∀i,0<M i) (pm:∀i,2*p i≤M i) (sh:fan54 P Q p 1) (trial:Trial g d P Q p 2)
+ (gd:g.natDegree=d) (pr:g.map (evalRingHom 0)≠0) (low:(g.coeff d).eval 0=0)
+ (top:(B.coeff e).eval 0=0) (qu:∀i,(Q i).eval 0≠0) (z:ℝ) :
+ 6*z*∑i,(a i:ℝ)+6*z*(49/25)*∑i,(p i:ℝ)-
+ ((resultant g B d e).rootMultiplicity 0:ℝ)-
+ 3*z^2*∑i,∑j,kernel P Q M i j+1≤1469/50:=by
+ obtain ⟨m,_⟩:=measure_zero_exists L
+ obtain ⟨h,r⟩:=fac_pad m v.gn v.gd
+ let R:ℝ:=1+∑i,(M i:ℝ)
+ have rp:0<R:=by unfold R;positivity
+ have mr (i:I):(M i:ℝ)≤R:=by
+  exact le_add_of_nonneg_of_le zero_le_one (Finset.single_le_sum (f:=fun i=>(M i:ℝ))
+   (fun i _=>by positivity) (Finset.mem_univ _))
+ have eq:kernel P Q M =
+   fun i j=>(Point.paths m).d (v.tag m pos i) (v.tag m pos j):=by
+  ext i j;exact (v.depth m pos i j).symm
+ obtain ⟨l,ln,lv,lu,lc⟩:=(Point.paths m).projectPlus (F:=Fin e)
+  (v.tag m pos) (fun i=>2*(a i:ℝ)+(a i:ℝ)) (fun i=>(a i:ℝ))
+  (h.points R rp) (m.val h.z)
+  (fun j=>m.val (form (B.map ι) e (h.α j).x (h.α j).y)-min 1 (m.val (h.α j).y))
+  h.nn (v.exacts m pos h rp mr) (v.saveFar60 m pos h r rp mr top qu)
+  (v.chargeVert m pos h rp mr)
+ have mass:∑i,l i*p i≤(2:ℝ):=by
+  simpa using trial.upper v m pos h rp (u:=0) le_rfl ln (by rw[add_zero];exact lu)
+ have cov:=cover54 trial v.pq pm sh (.inl rfl) (49/25)
+ rw[eq] at cov ⊢
+ refine Global72.sharedBill (fun i j=>(Point.paths m).d (v.tag m pos i) (v.tag m pos j)) l (fun i=>(a i:ℝ)) (fun i=>(p i:ℝ)) _ z 1
+   (fun _ _=>Point.sym _ _) lv mass ?_ (by norm_num at cov ⊢;exact cov)
+ apply le_trans _ (lc.trans _)
+ ·apply Finset.sum_le_sum
+  intro i _
+  exact le_of_eq (by ring)
+ have eq:=(credit h r v.bd v.rn).2
+ rw[Fintype.card_fin] at eq ⊢
+ rw[Finset.sum_sub_distrib]
+ linarith only[eq,topSum60 h gd pr low]
+
+/-- At the deeper slope the corrected interpolation demand can vary with
+    the label, while the projected hit mass is still bounded by two. -/
+theorem deepPos72 [Infinite L] {hi:I→ℕ}
+ (v:Inputs g B d e P Q a (fun i=>a i+hi i) M)
+ (pos:∀i,0<M i) (pm:∀i,4*p i≤M i) (sh:Fan69 false true P Q p a)
+ (trial:Trial g d P Q p 2)
+ (slope:∀i,(hi i:ℝ)≠p i→(a i:ℝ)≤2∧∀j,2*(p j:ℝ)-hi j≤kernel P Q M i j)
+ (z reward:ℝ) (paid:reward≤1) :
+ 6*z*∑i,(a i:ℝ)+6*z*(49/25)*∑i,(p i:ℝ)-
+ ((resultant g B d e).rootMultiplicity 0:ℝ)-
+ 3*z^2*∑i,∑j,kernel P Q M i j+reward≤1469/50:=by
+ obtain ⟨m,_⟩:=measure_zero_exists L
+ obtain ⟨h,r⟩:=fac_pad m v.gn v.gd
+ let R:ℝ:=1+∑i,(M i:ℝ)
+ have rp:0<R:=by unfold R;positivity
+ have mr (i:I):(M i:ℝ)≤R:=by
+  exact le_add_of_nonneg_of_le zero_le_one (Finset.single_le_sum (f:=fun i=>(M i:ℝ))
+   (fun i _=>by positivity) (Finset.mem_univ _))
+ have eq:kernel P Q M =
+   fun i j=>(Point.paths m).d (v.tag m pos i) (v.tag m pos j):=by
+  ext i j;exact (v.depth m pos i j).symm
+ obtain ⟨l,ln,lv,lu,lc⟩:=(Point.paths m).projectPlus (F:=Fin e)
+  (v.tag m pos) (fun i=>2*(a i:ℝ)+((a i+hi i:ℕ):ℝ)) (fun i=>(a i:ℝ))
+  (h.points R rp) (m.val h.z)
+  (fun j=>m.val (form (B.map ι) e (h.α j).x (h.α j).y))
+  h.nn (v.exacts m pos h rp mr) (v.chargeRoot m pos h r rp mr)
+  (v.chargeVert m pos h rp mr)
+ have mass:∑i,l i*p i≤(2:ℝ):=by
+  simpa using trial.upper v m pos h rp (u:=0) le_rfl ln (by rw[add_zero];exact lu)
+ have cov:=cover69 trial v.pq pm sh (49/25)
+ rw[eq] at slope cov ⊢
+ refine Global72.deepBill (fun i j=>(Point.paths m).d (v.tag m pos i) (v.tag m pos j)) l (fun i=>(a i:ℝ)) (fun i=>(p i:ℝ)) (fun i=>(hi i:ℝ)) _ z reward
+   (fun _ _=>Point.sym _ _) lv ln mass slope ?_ paid cov
+ apply le_trans _ (lc.trans _)
+ ·apply Finset.sum_le_sum
+  intro i _
+  push_cast
+  exact le_of_eq (by ring)
+ have eq:=(credit h r v.bd v.rn).2
+ rw[Fintype.card_fin] at eq ⊢
+ linarith only[eq]
+
+/-- Preserve the cost at all labels after the positive-cap calculation. -/
+theorem restore72 [Infinite L] (v:Inputs g B d e P Q a k M) (pm:∀i,2*p i≤M i)
+ (z reward:ℝ)
+ (pay:∀r:I→Prop,∀[DecidablePred r],(∀i:Subtype r,0<M i)→
+  6*z*∑i:Subtype r,(a i:ℝ)+6*z*(49/25)*∑i:Subtype r,(p i:ℝ)-
+   ((resultant g B d e).rootMultiplicity 0:ℝ)-
+   3*z^2*∑i:Subtype r,∑j:Subtype r,kernel P Q M i j+reward≤1469/50) :
+ 6*z*∑i,(a i:ℝ)+6*z*(49/25)*∑i,(p i:ℝ)-
+ ((resultant g B d e).rootMultiplicity 0:ℝ)-
+ 3*z^2*∑i,∑j,kernel P Q M i j+reward≤1469/50:=by
+ let r:=fun i=>0<M i
+ letI:DecidablePred r:=fun i=>Nat.decLt 0 (M i)
+ have zero (i:I) (hi:¬r i):M i=0:=Nat.eq_zero_of_not_pos hi
+ have sm (i:I) (hi:¬r i):(a i:ℝ)=0:=by
+  have hc:=v.cap i
+  rw[zero i hi] at hc
+  simp[show a i=0 by omega]
+ have sp (i:I) (hi:¬r i):(p i:ℝ)=0:=by
+  have hc:=pm i;rw[zero i hi] at hc
+  simp[show p i=0 by omega]
+ have sn (i:I) (hi:¬r i):(∑j,kernel P Q M i j)=0:=by
+  simp[kernel,zero i hi]
+ have se (i:I):(∑j,kernel P Q M i j)=∑j:Subtype r,kernel P Q M i j:=
+  trim r _ (fun j hj=>by simp[kernel,zero j hj])
+ rw[trim r _ sm,trim r _ sp,trim r _ sn]
+ simp only[se]
+ exact pay r (fun i=>i.property)
 end Inputs
 section
 variable {I:Type} [Fintype I] [Infinite L] {h B:L[X][X]} {P Q:I→ L[X]} {a p:I→ℕ}
+/-- If all hits share their first slope, pay at cover one half. -/
+theorem sharedPair72 (r:Repair h B 13 P Q a p 2 0 0 0)
+ (sh:shared53 P Q p) (z reward:ℝ)
+ (paid:reward=0∨reward=1∧h.map (evalRingHom 0)≠0∧(h.coeff 4).eval 0=0∧
+   (B.coeff 13).eval 0=0∧∀i,(Q i).eval 0≠0):
+ 6*z*∑i,(a i:ℝ)+6*z*(49/25)*∑i,(p i:ℝ)-
+ ((resultant h B 4 13).rootMultiplicity 0:ℝ)-
+ 3*z^2*∑i,∑j,kernel P Q (capW a p 0 0) i j+reward≤1469/50:=by
+ let M:=capW a p 0 0
+ have cap (i:I):3*a i+0+0*p i≤M i:=by unfold M capW capV;omega
+ have pm (i:I):2*p i≤M i:=by unfold M capW capV;omega
+ have data:Inputs h B 4 13 P Q a a M:=by
+  have same:demand a p 0 0=a:=by funext i;simp[demand]
+  simpa only [same,pow_zero,map_one,one_mul] using r.inputs cap
+ rcases paid with rfl|⟨rfl,pr,low,top,qu⟩
+ ·have v:=data.tangent545 pm sh.fan (.inl rfl) (W:=2) (.inl (by norm_num)) r.trial
+   (c:=0) (V:=0) (fun i=>by simp) (by omega) (49/25) z (by norm_num)
+  norm_num [M] at v ⊢
+  linarith only[v]
+ refine data.restore72 pm z 1 ?_
+ intro t _ pos
+ exact (data.restrict t).sharedFarPos72 pos (fun i=>pm i) (sh.fan.restrict t) (r.trial.restrict t)
+    r.hdeg pr low top (fun i=>qu i) z
 /-- The outside-root credit and the unmarked case share the same
 energy bound with a fourth layer at the deep slope. -/
 theorem lowPair69 (r:Repair h B 13 P Q a p 2 0 0 0)
- (sh:Fan69 wide deep P Q p a) (bd:wide=true → ∀i,p i=1→a i≤3) (marked:∀i,p i=1→0<a i) (z:ℝ)
+ (sh:Fan69 wide false P Q p a) (bd:wide=true → ∀i,p i=1→a i≤3) (marked:∀i,p i=1→0<a i) (z:ℝ)
  (reward:ℝ) (paid:reward=0∨reward=1∧h.map (evalRingHom 0)≠0∧(h.coeff 4).eval 0=0∧
    (B.coeff 13).eval 0=0∧∀i,(Q i).eval 0≠0):
- 6*z*∑i,(a i:ℝ)+6*z*(2147/1000)*∑i,(p i:ℝ)-
+ 6*z*∑i,(a i:ℝ)+6*z*(49/25)*∑i,(p i:ℝ)-
  ((resultant h B 4 13).rootMultiplicity 0:ℝ)-
- 3*z^2*∑i,∑j,kernel P Q (capW a p 0 0) i j+reward≤3367/100:=by
+ 3*z^2*∑i,∑j,kernel P Q (capW a p 0 0) i j+reward≤1469/50:=by
  let M:=capW a p 0 0
  have cap (i:I):3*a i+0+0*p i≤M i:=by unfold M capW capV;omega
  have pp (i:I):p i=0∨p i=1:=by
@@ -524,11 +656,11 @@ theorem lowPair69 (r:Repair h B 13 P Q a p 2 0 0 0)
   simpa only [same,pow_zero,map_one,one_mul] using r.inputs cap
  rcases paid with r0|⟨r0,pr,low,top,qu⟩
  ·have v:=data.tangent69 pm sh bd r.trial (c:=0) (V:=0) (fun i=>by simp)
-    (by omega) (2147/1000) z (by norm_num)
-  cases wide <;>cases deep<;>norm_num[M,r0] at v ⊢ <;>linarith only [v]
+    (by omega) (49/25) z (by norm_num)
+  cases wide <;>norm_num[M,r0] at v ⊢ <;>linarith only [v]
  ·have v:=data.tangentFar69 pm sh bd r.trial (c:=0) (V:=0) (fun i=>by simp)
-    (by omega) r.hdeg pr low top qu (2147/1000) z (by norm_num)
-  cases wide <;>cases deep<;>norm_num[M,r0] at v ⊢ <;>linarith only [v]
+    (by omega) r.hdeg pr low top qu (49/25) z (by norm_num)
+  cases wide <;>norm_num[M,r0] at v ⊢ <;>linarith only [v]
 end
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end
@@ -1019,8 +1151,12 @@ theorem slopePair69 {wide large:Bool} {I:Type} {P Q:I→ L[X]} {p:I→ℕ} {y:I�
   {m:I→ℕ} (lo:large=true→wide=false)
   (actual:∀k,p k=1→∀n:ℕ,n≤m k→high n (V(y k) h))
   (cap:wide=false→large=false→∀k,p k=1→m k≤4)
-  (tall:∃i,p i=1∧high (if wide then 3 else 4) (V(y i) h)∧(large=true→high 5 (V(y i) h))):
-  ∃d:Bool,Fan69 wide d P Q p m:=by
+  (tall:∃i,p i=1∧high (if wide then 3 else 4) (V(y i) h)∧(large=true→5≤m i)):
+  shared53 P Q p ∨ (Fan69 wide large P Q p m ∧
+  (large=true→∃sh:I→Bool,∃k:I,p k=1∧sh k=true∧5≤m k∧
+   (∀i j,p i=1→p j=1→(sh i=sh j ↔ X^2∣P i*Q j-Q i*P j))∧
+   (∀i j,p i=1→p j=1→sh i=true→sh j=true→X^4∣P i*Q j-Q i*P j)∧
+   (∀i j,p i=1→p j=1→3≤m i→3≤m j→X^2∣P i*Q j-Q i*P j))):=by
  obtain ⟨G,gd,⟨k,gg⟩,ge⟩:=fanTermLow66 src cc small fe fd hd
  have gn:G≠0:=fun z=>gg (by rw[z,coeff_zero];exact dvd_zero _)
  obtain ⟨j,T,fac,tn⟩:=primitiveFactor gn
@@ -1065,7 +1201,8 @@ theorem slopePair69 {wide large:Bool} {I:Type} {P Q:I→ L[X]} {p:I→ℕ} {y:I�
   apply fanRootLow66 tn td fac jl qn ve
   rw[ge.2.2 v _ yv]
   exact fanHighLow66 N src cc yv hv (slo i)
- obtain ⟨i,ip,he0,topH⟩:=tall
+ obtain ⟨i,ip,he0,tall5⟩:=tall
+ have topH (b:large=true):high 5 (V(y i) h):=actual i ip 5 (tall5 b)
  have he:high 3 (V(y i) h):=he0.down (by split<;>decide)
  have der:(derivative (T.map (evalRingHom 0))).eval ((R i).eval 0/(Q i).eval 0)=0:=by
   rw[derivative_map]
@@ -1097,13 +1234,9 @@ theorem slopePair69 {wide large:Bool} {I:Type} {P Q:I→ L[X]} {p:I→ℕ} {y:I�
   rw [shiftDvd69 x x ke le 1]
   exact fieldEq69 kn ln
  by_cases first:∀k,p k=1→slope k=β
- ·refine ⟨true,fun _=>false,fun _=>false,fun _ _=>rfl,?_,?_,?_,?_⟩
-  ·intro k l kp lp
-   rw[←eqs k l kp lp,first k kp,first l lp]
-   simp
-  ·intro k l kp lp z;contradiction
-  ·intro _ k l kp lp z;contradiction
-  ·intro _ no;contradiction
+ ·left
+  intro k l kp lp
+  exact (eqs k l kp lp).mp ((first k kp).trans (first l lp).symm)
  push Not at first
  obtain ⟨j₀,jp,neq⟩:=first
  have size:=(degreeDrop66 tn deg _ (root i ip) der)
@@ -1190,8 +1323,8 @@ theorem slopePair69 {wide large:Bool} {I:Type} {P Q:I→ L[X]} {p:I→ℕ} {y:I�
  have bn:=nonzero71 src small (hx i ip) he
  have cross (k l:I)(kp:p k=1)(lp:p l=1)(n:ℕ):high n (y k-y l) ↔ X^n∣P k*Q l-Q k*P l:=
   cross71 (ye k) (ye l) (de k kp).1 (de l lp).1
- refine ⟨large,sh,cl,fixed,two,third,?_,?_⟩
- ·intro large k l kp lp ks ls
+ have fourth : large=true→∀k l,p k=1→p l=1→sh k=true→sh l=true→X^4∣P k*Q l-Q k*P l:=by
+  intro large k l kp lp ks ls
   have hfalse:=lo large
   have sel (k:I)(kp:p k=1)(kk:sh k=true):high 4 (y k-y i):=by
    have kl:=cross k i kp ip 3
@@ -1212,6 +1345,8 @@ theorem slopePair69 {wide large:Bool} {I:Type} {P Q:I→ L[X]} {p:I→ℕ} {y:I�
    simpa only [sub_add_sub_cancel] using high.add w (hk.down (by decide:2≤3))
   exact (cross k l kp lp 4).mp (by
    simpa only [sub_sub_sub_cancel_right] using high.sub (sel k kp ks) (sel l lp ls))
+ right
+ refine ⟨⟨sh,cl,fixed,two,third,fourth,?_⟩,?_⟩
  ·intro w0 low k kp
   by_cases si:sh k=true
   ·rw[if_pos si]
@@ -1221,6 +1356,125 @@ theorem slopePair69 {wide large:Bool} {I:Type} {P Q:I→ L[X]} {p:I→ℕ} {y:I�
   have h3:=actual k kp 3 hi
   have lo:high 1 (y k-y i):=by simpa only [sub_sub_sub_cancel_right] using high.sub (hx k kp) (hx i ip)
   exact si (((two k i kp ip).mpr ((cross k i kp ip 2).mp (splitLow71 src bn he h3 lo))).trans hitβ)
+ intro big
+ refine ⟨sh,i,ip,hitβ,tall5 big,two,fourth big,?_⟩
+ intro k l kp lp hk hl
+ apply (cross k l kp lp 2).mp
+ apply splitLow71 src bn (actual l lp 3 hl) (actual k kp 3 hk)
+ simpa only [sub_sub_sub_cancel_right] using high.sub (hx k kp) (hx l lp)
+
+include N in
+/-- In the order-five branch retain the actual high class. The correction
+    of the recovery polynomial pays one extra order for every hit in it. -/
+theorem deepData72 {I:Type} [Fintype I] [Infinite L] {B:L[X][X]} {P Q:I→ L[X]} {m p:I→ℕ} {y:I→ E}
+  (r:Repair h B 13 P Q m p 2 0 0 0) {R:L[X]}
+  (ye:∀i,φ (Q i)*y i=φ (P i))
+  (recov:∀i,V(y i) B=φ R*(V(y i) h^3*d.d2 (y i)))
+  (hit:∀i,p i=if (P i).eval 0=x*(Q i).eval 0 then 1 else 0)
+  (actual:∀i,p i=1→∀n:ℕ,n≤m i→high n (V(y i) h))
+  (sh:I→Bool)
+  (deep:∀i j,p i=1→p j=1→sh i=true→sh j=true→X^4∣P i*Q j-Q i*P j)
+  : Inputs h B 4 13 P Q m (fun i=>m i+(if sh i then p i else 0)) (capW m p 0 0):=by
+ let hi:I→ℕ:=fun i=>if sh i then p i else 0
+ have pp (i:I):p i=0∨p i=1:=by rw[hit];split <;>simp
+ have hp (i:I) (u:p i=1):(P i).eval 0=x*(Q i).eval 0:=by
+  by_contra ne
+  simp [hit,ne] at u
+ have qu (i:I) (u:p i=1):(Q i).eval 0≠0:=by
+  rcases r.pq i with t|t
+  ·exact right_ne_zero_of_mul (hp i u ▸ t)
+  exact t
+ have active (i:I) (u:hi i=1):p i=1∧sh i=true:=by
+  cases s:sh i <;>simp[hi,s] at u ⊢
+  exact u
+ have binary (i:I):hi i=0∨hi i=1:=by
+  unfold hi
+  split
+  ·exact pp i
+  simp
+ have share (i j:I) (ip:hi i=1) (jp:hi j=1):high 4 (y i-y j):=by
+  obtain ⟨pi,si⟩:=active i ip
+  obtain ⟨pj,sj⟩:=active j jp
+  exact (cross71 (k:=4) (ye i) (ye j) (qu i pi) (qu j pj)).mpr (deep i j pi pj si sj)
+ have corr : ∀ i, ∃ B' : L[X][X], B'.natDegree ≤ 13 ∧ h ∣ B'-B ∧ B'.coeff 13 = B.coeff 13 ∧
+   ∀ j, (P i*Q j-Q i*P j).eval 0 = 0 →
+     X^(2*m j+(m j+hi j)) ∣ Global72.form B' 13 (P j) (Q j) := by
+  apply Global72.deepCorrection φ d.d2 (high (K:=L)) h B R P Q m p hi y r.hdeg.le r.bdeg
+  ·exact r.raw
+  ·exact recov
+  ·exact fun i u=>actual i u _ le_rfl
+  ·intro i u
+   exact high.reg2 N (finiteHit (r.pq i) (hp i u) (ye i)).1
+  ·exact fun i u=>(active i u).1
+  ·exact binary
+  ·exact share
+  ·intro i G n deg hv
+   exact formPay (B:=G) (k:=n) (e:=13) (r.qn i) (ye i) deg hv
+  ·exact high.basic
+  ·exact fun u v=>high.add u v
+  ·exact fun u v=>high.mul u v
+  ·exact fun u e=>high.down u e
+  ·exact fun hv=>high.diff2 (i:=4) N hv
+  ·exact fun hv=>approxTag 1 hv
+  ·exact fun _ _ h=>r.same h
+ constructor
+ ·exact r.hdeg.le
+ ·intro h0
+  have:=r.hdeg
+  simp[h0] at this
+ ·exact r.bdeg
+ ·exact r.rn
+ ·exact r.prim.imp_right (fun k=>k.2)
+ ·exact r.qn
+ ·exact r.pq
+ ·exact r.fn
+ ·exact r.eq
+ ·intro i
+  unfold capW capV
+  split <;>omega
+ intro i
+ obtain ⟨B',deg,dv,top,pay⟩:=corr i
+ exact ⟨B',deg,dv,fun _=>top,pay⟩
+
+include N in
+theorem deepPair72 {I:Type} [Fintype I] [Infinite L] {B:L[X][X]} {P Q:I→ L[X]} {m p:I→ℕ} {y:I→ E}
+  (r:Repair h B 13 P Q m p 2 0 0 0) {R:L[X]}
+  (ye:∀i,φ (Q i)*y i=φ (P i))
+  (recov:∀i,V(y i) B=φ R*(V(y i) h^3*d.d2 (y i)))
+  (hit:∀i,p i=if (P i).eval 0=x*(Q i).eval 0 then 1 else 0)
+  (marked:∀i,p i=1→0<m i) (actual:∀i,p i=1→∀n:ℕ,n≤m i→high n (V(y i) h))
+  (fan:Fan69 false true P Q p m)
+  (sh:I→Bool) (k:I) (kp:p k=1) (ks:sh k=true) (ka:5≤m k)
+  (classes:∀i j,p i=1→p j=1→(sh i=sh j ↔ X^2∣P i*Q j-Q i*P j))
+  (deep:∀i j,p i=1→p j=1→sh i=true→sh j=true→X^4∣P i*Q j-Q i*P j)
+  (split:∀i j,p i=1→p j=1→3≤m i→3≤m j→X^2∣P i*Q j-Q i*P j)
+  (z reward:ℝ) (paid:reward≤1):
+ 6*z*∑i,(m i:ℝ)+6*z*(49/25)*∑i,(p i:ℝ)-
+ ((resultant h B 4 13).rootMultiplicity 0:ℝ)-
+ 3*z^2*∑i,∑j,kernel P Q (capW m p 0 0) i j+reward≤1469/50:=by
+ let hi:I→ℕ:=fun i=>if sh i then p i else 0
+ let M:=capW m p 0 0
+ have pp (i:I):p i=0∨p i=1:=by rw[hit];split <;>simp
+ have hp (i:I) (u:p i=1):(P i).eval 0=x*(Q i).eval 0:=by
+  by_contra ne
+  simp [hit,ne] at u
+ have meet (i j:I) (ip:p i=1) (jp:p j=1):X∣P i*Q j-Q i*P j:=by
+  rw[X_dvd_iff,coeff_zero_eq_eval_zero,eval_sub,eval_mul,eval_mul,hp i ip,hp j jp]
+  ring
+ have slope:∀i,(hi i:ℝ)≠p i→(m i:ℝ)≤2∧∀j,2*(p j:ℝ)-hi j≤kernel P Q M i j:=
+  Global72.deepSlope P Q m p sh pp meet classes split k kp ks ka
+ have pm (i:I):4*p i≤M i:=by
+  unfold M capW capV
+  rcases pp i with h0|h1
+  ·omega
+  have:=marked i h1
+  omega
+ have data:Inputs h B 4 13 P Q m (fun i=>m i+hi i) M:=deepData72 N r ye recov hit actual sh deep
+ refine data.restore72 (p:=p) (fun i=>by have:=pm i;omega) z reward ?_
+ intro t _ pos
+ exact (data.restrict t).deepPos72 (I:=Subtype t) (p:=fun i=>p i) (hi:=fun i=>hi i) pos (fun i=>pm i)
+   (fan.restrict t) (r.trial.restrict t) (fun i h=>⟨(slope i h).1,fun j=>(slope i h).2 j⟩)
+   z reward paid
 include N in
 theorem pairQuote69 {I:Type} [Fintype I] [Infinite L] {B:L[X][X]} {P Q:I→ L[X]} {m p:I→ℕ} {y:I→ E}
   (r:Repair h B 13 P Q m p 2 0 0 0)
@@ -1232,15 +1486,16 @@ theorem pairQuote69 {I:Type} [Fintype I] [Infinite L] {B:L[X][X]} {P Q:I→ L[X]
   (pq:∀i,(P i).eval 0≠0∨(Q i).eval 0≠0)
   (ye:∀i,φ (Q i)*y i=φ (P i))
   (slo:∀i,V(y i) f=V(y i) h*d.d1 (y i))
+  {R:L[X]} (recov:∀i,V(y i) B=φ R*(V(y i) h^3*d.d2 (y i)))
   (hit:∀i,p i=if (P i).eval 0=x*(Q i).eval 0 then 1 else 0)
   (tall:∃i,p i=1∧high 3 (V(y i) h))
  (taller:∀i,p i=1→∀n:ℕ,n≤m i→high n (V(y i) h))
  (z:ℝ)
  (reward:ℝ) (paid:reward=0∨reward=1∧h.map (evalRingHom 0)≠0∧(h.coeff 4).eval 0=0∧
    (B.coeff 13).eval 0=0∧∀i,(Q i).eval 0≠0):
- 6*z*∑i,(m i:ℝ)+6*z*(2147/1000)*∑i,(p i:ℝ)-
+ 6*z*∑i,(m i:ℝ)+6*z*(49/25)*∑i,(p i:ℝ)-
  ((resultant h B 4 13).rootMultiplicity 0:ℝ)-
- 3*z^2*∑i,∑j,kernel P Q (capW m p 0 0) i j+reward≤3367/100:=by
+ 3*z^2*∑i,∑j,kernel P Q (capW m p 0 0) i j+reward≤1469/50:=by
  have marked (i:I) (ip:p i=1):0<m i:=by
   have hit':(P i).eval 0=x*(Q i).eval 0:=by by_contra ne;simp[hit,ne] at ip
   have qn:(Q i).eval 0≠0:=by
@@ -1258,19 +1513,27 @@ theorem pairQuote69 {I:Type} [Fintype I] [Infinite L] {B:L[X][X]} {P Q:I→ L[X]
   rw[eq,mul_zero]
  by_cases bd:∀i,p i=1→m i≤3
  ·obtain ⟨i,ip,ih⟩:=tall
-  obtain ⟨d,sh⟩:=slopePair69 (wide:=true) (large:=false) N src cc small fe fe3 fd hd pq ye slo hit
+  have both:=slopePair69 (wide:=true) (large:=false) N src cc small fe fe3 fd hd pq ye slo hit
    (by simp) taller (by simp) ⟨i,ip,ih,by simp⟩
+  rcases both with one|⟨sh,_⟩
+  ·exact sharedPair72 r one z reward paid
   exact lowPair69 r sh (fun _=>bd) marked z reward paid
  push Not at bd
  obtain ⟨i,ip,lb⟩:=bd
  by_cases q:∀j,p j=1→m j≤4
- ·obtain ⟨d,sh⟩:=slopePair69 (wide:=false) (large:=false) N src cc small fe fe3 fd hd pq ye slo hit
+ ·have both:=slopePair69 (wide:=false) (large:=false) N src cc small fe fe3 fd hd pq ye slo hit
    (by simp) taller (fun _ _=>q) ⟨i,ip,taller i ip 4 lb,by simp⟩
+  rcases both with one|⟨sh,_⟩
+  ·exact sharedPair72 r one z reward paid
   exact lowPair69 r sh (by simp) marked z reward paid
  push Not at q
  obtain ⟨j,jp,jh⟩:=q
- obtain ⟨d,sh⟩:=slopePair69 (wide:=false) (large:=true) N src cc small fe fe3 fd hd pq ye slo hit
-  (by simp) taller (by simp) ⟨j,jp,taller j jp 4 (by omega),fun _=>taller j jp 5 jh⟩
- exact lowPair69 r sh (by simp) marked z reward paid
+ have both:=slopePair69 (wide:=false) (large:=true) N src cc small fe fe3 fd hd pq ye slo hit
+  (by simp) taller (by simp) ⟨j,jp,taller j jp 4 (by omega),fun _=>jh⟩
+ rcases both with one|⟨fan,highs⟩
+ ·exact sharedPair72 r one z reward paid
+ obtain ⟨sh,k,kp,ks,ka,two,four,split⟩:=highs rfl
+ exact deepPair72 N r ye recov hit marked taller fan sh k kp ks ka two four split z reward
+  (by rcases paid with rfl|⟨rfl,_⟩ <;>norm_num)
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end

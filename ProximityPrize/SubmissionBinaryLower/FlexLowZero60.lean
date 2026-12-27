@@ -12,68 +12,72 @@ local notation (priority:=high) "X" => Polynomial.X
 variable {L:Type} [Field L] [CharP L 2]
 variable {I:Type} [Fintype I] [Nonempty I] [Infinite L]
 variable {h H B f:L[X][X]} {e g d w:ℕ} {P Q:I→ L[X]} {a p:I→ℕ} {x:L}
+variable [pricing : Pricing72]
 def lowScope60 (h B:L[X][X]) (e:ℕ) (P Q:I→ L[X]) (a p:I→ℕ) (g:ℕ):ℝ:=
  let z:ℝ:=zFlex60 e/Fintype.card I
  6*z*∑i,(a i:ℝ)+6*z*etaFlex60 e*∑i,(p i:ℝ)+recovery60 e*g-
  ((resultant h B 4 e).rootMultiplicity 0:ℝ)-
  3*z^2*(∑i,∑j,kernel P Q (capW a p g 0) i j)
 theorem lowBill60 (e:ℕ) (u:13≤e) (v:e≤15):
- 6*zFlex60 e-(e:ℝ)-(if e=13 then (8:ℝ) else if e=14 then 33/2 else 123/10)≤(if e=13 then (45/2:ℝ) else if e=14 then 21 else 27):=by
- interval_cases e<;>norm_num[zFlex60]
+ 6*zFlex60 e-(e:ℝ)-(6*zFlex60 e-(e:ℝ)-3*unitPrice72 e)≤(3*unitPrice72 e):=by
+ linarith
+set_option maxHeartbeats 5000000 in
+/-- The scaled volume bound uses V = 2g + 3d. In the zero branch
+    V ≥ 3 and the degree-five trial bounds the hit mass by two.
+    In the positive branch V ≥ 5 and the auxiliary polynomial bounds
+    the volume by e. The unscaled volume controls VU in both branches. -/
 private theorem highVertical63 {S R T A U ρ F:ℝ} (he:13≤e) (hi:e≤15) (hd:0<d) (rn:0≤R)
  (nn:0≤F) (ar:A≤R) (aw:A≤w) (ut:U≤T) (uo:U≤ρ)
  (kind:(w=1∧ρ=1)∨(w=4∧ρ=1/2)) (atZero:g=0→A≤2)
  (vol:3*R+(2*(g:ℝ)+3*d)*T≤(if g=0 then (15:ℝ) else e))
  (bd:∀l:ℝ,S≤3*(etaFlex60 e)^2*ρ+6*etaFlex60 e*A+recovery60 e*g-
      (2*(g:ℝ)+3*d)*R+6*l*(R-zFlex60 e+etaFlex60 e*U)+3*l^2*T):
- S+(if e=13 then (8:ℝ) else if e=14 then 33/2 else 123/10)*d≤lowCorePrice62 e+F:=by
- have ev:(if g=0 then (15:ℝ) else e)≤15:=by split<;>norm_cast<;>omega
+ S+(6*zFlex60 e-(e:ℝ)-3*unitPrice72 e)*d≤lowCorePrice62 e+F:=by
  have vn:0≤2*(g:ℝ)+3*d:=by positivity
- have box:=vol.trans ev
- have bx:=mul_le_mul_of_nonneg_left box vn
  have vu:=mul_le_mul_of_nonneg_left ut vn
  have vp:=mul_le_mul_of_nonneg_left uo vn
  have gd:(1:ℝ)≤d:=by exact_mod_cast hd
  have gn:0≤(g:ℝ):=by positivity
- have ru:ρ≤1:=by rcases kind with ⟨_,rfl⟩|⟨_,rfl⟩<;>norm_num
- have b:=bd ((2*(g:ℝ)+3*d)/3)
- by_cases large:4≤g
- ·have h:(4:ℝ)≤g:=by exact_mod_cast large
-  rw[if_neg (by omega:¬g=0)] at vol
-  have bx:=mul_le_mul_of_nonneg_left vol vn
-  have box:=vol
-  interval_cases e<;>norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at b bx box ⊢<;>
-    linarith only[b,ar,bx,box,vu,ru,nn,h,gd]
- have gh:(g:ℝ)≤3:=by exact_mod_cast (by omega:g≤3)
- rcases kind with ⟨rfl,rfl⟩|⟨rfl,rfl⟩
- ·interval_cases e<;>norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at b vp aw ⊢<;>
-    linarith only[b,aw,bx,vp,nn,gh,gd,gn]
  by_cases zero:g=0
- ·have eq:(g:ℝ)=0:=by rw[zero,Nat.cast_zero]
-  have marked:=atZero zero
-  have r:=bd (7/10*(2*(g:ℝ)+3*d))
-  have floor:=mul_le_mul_of_nonneg_right (show 3≤2*(g:ℝ)+3*d by linarith only[gn,gd]) rn
-  interval_cases e<;>norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r vp aw ⊢<;>
-    linarith only[r,ar,marked,bx,vp,nn,eq,gd,floor]
+ ·subst g
+  have bx:=mul_le_mul_of_nonneg_left vol vn
+  have floor:=mul_le_mul_of_nonneg_right (show 3≤2*((0:ℕ):ℝ)+3*d by norm_num;omega) rn
+  have marked:=atZero rfl
+  rcases kind with ⟨rfl,rfl⟩|⟨rfl,rfl⟩
+  ·have b:=bd (39/100*(2*((0:ℕ):ℝ)+3*d))
+   interval_cases e <;> rcases pricing with ⟨_|_⟩ <;>
+    norm_num[unitPrice72,lowCorePrice62,recovery60,zFlex60,etaFlex60] at b vol bx aw vp vu floor ⊢ <;>
+    linarith only[b,ar,aw,bx,vp,nn,gd,floor,vol,vu,rn]
+  have b:=bd (1/2*(2*((0:ℕ):ℝ)+3*d))
+  interval_cases e <;> rcases pricing with ⟨_|_⟩ <;>
+   norm_num[unitPrice72,lowCorePrice62,recovery60,zFlex60,etaFlex60] at b vol bx vp vu floor ⊢ <;>
+   linarith only[b,ar,marked,bx,vp,nn,gd,floor,vol,vu,rn]
  have go:(1:ℝ)≤g:=by exact_mod_cast (by omega:1≤g)
  rw[if_neg zero] at vol
  have bx:=mul_le_mul_of_nonneg_left vol vn
- have r:=bd (3/4*(2*(g:ℝ)+3*d))
  have floor:=mul_le_mul_of_nonneg_right (show 5≤2*(g:ℝ)+3*d by linarith only[go,gd]) rn
- interval_cases e<;>norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r bx vp aw ⊢<;>
-   linarith only[r,ar,aw,bx,vp,nn,go,gd,gh,floor]
+ rcases kind with ⟨rfl,rfl⟩|⟨rfl,rfl⟩
+ ·have b:=bd (39/100*(2*(g:ℝ)+3*d))
+  interval_cases e <;> rcases pricing with ⟨_|_⟩ <;>
+   norm_num[unitPrice72,lowCorePrice62,recovery60,zFlex60,etaFlex60] at b vol bx aw ⊢ <;>
+   linarith only[b,ar,aw,bx,vp,nn,go,gd,floor,vol,vu,rn]
+ have b:=bd (3/4*(2*(g:ℝ)+3*d))
+ interval_cases e <;> rcases pricing with ⟨_|_⟩ <;>
+  norm_num[unitPrice72,lowCorePrice62,recovery60,zFlex60,etaFlex60] at b vol bx aw ⊢ <;>
+  linarith only[b,ar,aw,bx,vp,nn,go,gd,floor,vol,vu,rn]
+
 theorem Bench.lowCore60 (v:Bench h B e P Q a p x g)
   (he:e≤15) (fac:h=C (X^d)*H) (pr:H.map (evalRingHom 0)≠0)
   (tr:Trial H 4 P Q p w) (pos:0<d∨0<g)
   {ρ F:ℝ} (nn:0≤F)
   (kind:(w=1∧ρ=1)∨(w=2∧ρ=5/6∧d=0∧fan54 P Q p 5) ∨
-   (w=3∧ρ=1/2∧d=0∧shared53 P Q p) ∨
-   (w=4∧ρ=1/2∧(8≤F∨0<d)∧shared53 P Q p))
+   (w=3∧ρ=1/2∧d=0∧lowBase60 e≤lowCorePrice62 e+F∧shared53 P Q p) ∨
+   (w=4∧ρ=1/2∧(lowBase60 e+unitPrice72 e≤lowCorePrice62 e+F∨0<d)∧shared53 P Q p))
   (fd:f.natDegree≤5)
   (fp:0<d→f.map (evalRingHom 0)≠0)
   (fa:0<d→∀i,X^(a i)∣form f 5 (P i) (Q i))
   (via:0<d→w=4→Trial f 5 P Q p 2):
-  lowScope60 h B e P Q a p g≤lowCorePrice62 e+F+(if e=13 then (45/2:ℝ) else if e=14 then 21 else 27)*d:=by
+  lowScope60 h B e P Q a p g≤lowCorePrice62 e+F+(3*unitPrice72 e)*d:=by
  obtain ⟨u,eq,rc⟩:=v.toWall.reduce fac
  let M:=capW a p g 0
  let V:=2*g+3*d
@@ -98,7 +102,7 @@ theorem Bench.lowCore60 (v:Bench h B e P Q a p x g)
   exact raw j
  have cov:lowCover60 p ρ (kernel P Q M):=by
   intro η
-  rcases kind with ⟨_,rfl⟩|⟨_,rfl,_,fan⟩|⟨_,rfl,_,sh⟩|⟨_,rfl,_,sh⟩
+  rcases kind with ⟨_,rfl⟩|⟨_,rfl,_,fan⟩|⟨_,rfl,_,_,sh⟩|⟨_,rfl,_,sh⟩
   ·simpa using tr.covered v.pq (fun i=>show p i≤M i by have:=pm i;omega) η
   ·have r:=cover54 tr v.pq pm fan (.inr (.inl rfl)) η
    norm_num at r ⊢;exact r
@@ -110,8 +114,8 @@ theorem Bench.lowCore60 (v:Bench h B e P Q a p x g)
    ((resultant H B 4 e).rootMultiplicity 0:ℝ)-3*z^2*∑i,∑j,kernel P Q M i j+recovery60 e*g
  have n:(Fintype.card I:ℝ)≠0:=by positivity
  have zn:z*Fintype.card I=zFlex60 e:=div_mul_cancel₀ _ n
- have transfer (r:S+(if e=13 then (8:ℝ) else if e=14 then 33/2 else 123/10)*d≤lowCorePrice62 e+F):lowScope60 h B e P Q a p g≤
-    lowCorePrice62 e+F+(if e=13 then (45/2:ℝ) else if e=14 then 21 else 27)*d:=by
+ have transfer (r:S+(6*zFlex60 e-(e:ℝ)-3*unitPrice72 e)*d≤lowCorePrice62 e+F):lowScope60 h B e P Q a p g≤
+    lowCorePrice62 e+F+(3*unitPrice72 e)*d:=by
   have ss:(∑i,(a i:ℝ))=∑i,((shade a d i:ℝ)+(d:ℝ)):=by
    apply Finset.sum_congr rfl
    intro i _
@@ -144,18 +148,17 @@ theorem Bench.lowCore60 (v:Bench h B e P Q a p x g)
    rw[zn] at b
    unfold S
    linarith only[b]
-  have flat:(if e=13 then (8:ℝ) else if e=14 then 33/2 else 123/10)*d=0:=by
+  have flat:(6*zFlex60 e-(e:ℝ)-3*unitPrice72 e)*d=0:=by
    rw[show d=0 by omega]
    simp
   rw[flat,add_zero]
   refine lowPositive60 gg v.room he rn an ar tn ut (D:=3*d) (by positivity) vo aw uo nn ?_ ?_
-  ·rcases kind with ⟨rfl,rfl⟩|⟨rfl,rfl,_⟩|⟨rfl,rfl,_⟩|⟨rfl,rfl,hf|hd,_⟩
+  ·rcases kind with ⟨rfl,rfl⟩|⟨rfl,rfl,_⟩|⟨rfl,rfl,_,hf,_⟩|⟨rfl,rfl,hf|hd,_⟩
    ·exact .inl ⟨by norm_num,rfl⟩
    ·exact .inr (.inl ⟨by norm_num,rfl⟩)
-   ·exact .inr (.inr (.inl ⟨by norm_num,rfl⟩))
-   ·exact .inr (.inr (.inr (.inl ⟨by norm_num,rfl,hf⟩)))
-   exact .inr (.inr (.inr (.inr ⟨by norm_num,rfl,by
-    linarith only[show (1:ℝ)≤d by exact_mod_cast hd]⟩)))
+   ·exact .inr (.inr (.inl ⟨by norm_num,rfl,hf⟩))
+   ·exact .inr (.inr (.inr ⟨by norm_num,rfl,hf⟩))
+   omega
   intro l
   have b:=bd z l
   rw[zn] at b
@@ -289,10 +292,11 @@ theorem liftFee60 {w n:ℕ}
  apply (IsCoprime.symm (show IsCoprime (Q i) (X^2) from ⟨a,b,eq⟩)).dvd_of_dvd_mul_left
  rw[show Q i*(R*Q j-P j)=(R-T)*(Q i*Q j)+(T*Q i-P i)*Q j+(P i*Q j-Q i*P j) by ring]
  exact dvd_add (dvd_add (dvd_mul_of_dvd_left rt _) (dvd_mul_of_dvd_left t _)) (sh i j hi hj)
-def lowMarker60 (d:ℕ) (A₂:L[X]) (h:BiPoly L) (x:L):ℝ:=
- if d=0∧X^2∣A₂∧X^4∣h.eval (C x) then (if X^3∣A₂ then 23 else 7) else 0
-theorem lowMarkerNN60 (d:ℕ) (A₂:L[X]) (h:BiPoly L) (x:L):
- 0≤lowMarker60 d A₂ h x:=by unfold lowMarker60;split_ifs<;>norm_num
+variable [pricing : Pricing72]
+def lowMarker60 (e d:ℕ) (A₂:L[X]) (h:BiPoly L) (x:L):ℝ:=
+ if d=0∧X^2∣A₂∧X^4∣h.eval (C x) then (if X^3∣A₂ then 23 else unitPrice72 e) else 0
+theorem lowMarkerNN60 (e d:ℕ) (A₂:L[X]) (h:BiPoly L) (x:L):
+ 0≤lowMarker60 e d A₂ h x:=by unfold lowMarker60 unitPrice72;split_ifs<;>norm_num
 theorem lowOne60 (r:Repair h B e P Q a p 1 0 0 0):
  lowScope60 h B e P Q a p 0≤lowCorePrice62 e:=by
  have cap (i:I):3*a i+0+0*p i≤capW a p 0 0 i:=by unfold capW capV;omega

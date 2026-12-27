@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.H16PassP067
 import ProximityPrize.SubmissionBinaryLower.AffineZero68
 import ProximityPrize.SubmissionBinaryLower.Strong53
 
@@ -206,7 +207,7 @@ set_option maxRecDepth 7000
 set_option linter.unusedVariables false
 
 theorem passP167 {x:ℕ→ℚ} {z back joint cr xr sr:ℚ}
- (gate:StableGuard63 x z) (b:Plain53 x z) (ri:wall1RowI x) (le:lossE x)
+ (gate:StableGuard72 x z) (b:Plain53 x z) (ri:wall1RowI x) (le:lossE x)
  (band:Band53 16 ((x 18-x 19)/2) (x 15-2*x 19) joint cr xr)
  (fee:Fee53 .p ((x 18-x 19)/2) (x 15-2*x 19) (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) sr)
  (prices:∀ d:Line53,Eligible53 .p 16 d → 0≤d.total 16 0 0 back 0 (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z) joint cr xr sr)
@@ -218,6 +219,8 @@ theorem passP167 {x:ℕ→ℚ} {z back joint cr xr sr:ℚ}
  simp only[Fee53] at fee
  have row:=prices ⟨463444129,179775701,-388814458,100000200,120385583,-149794431,-79775281,0,23916583,190404483,0,100000000,-51845857,20,2487961,3130016,5417335⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact payP167⟩
  norm_num[Line53.total,Line53.offset] at row
+ have row0:=prices ⟨462809532,179775701,-368229252,100000200,120385583,-220385183,-79775281,0,23916583,260995235,0,100000000,-51845857,20,2487961,3130016,5417335⟩ ⟨by decide,by decide,by decide,by rw[ite_eq_right (by decide)];exact payP067⟩
+ norm_num[Line53.total,Line53.offset] at row0
  rcases le_total (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) 0 with sig|sig
  ·rw[max_eq_left sig] at fee
   constructor
@@ -231,7 +234,7 @@ theorem passP167 {x:ℕ→ℚ} {z back joint cr xr sr:ℚ}
   ·linarith only[sig,b.p14,b.p12,b.p17,b.p13,b.p16,b.p15,b.p9,b.p11,b.n0,b.n3,b.p10,b.r0,gate.short41b,mn,hy,fee,row,band.cc,band.xx,cap]
   ·linarith only[sig,b.p14,b.p12,b.p17,b.p13,b.p16,b.p15,b.p9,b.p11,b.n0,b.n1,b.n3,b.r0,b.r3,gate.cross3,mn,ly,fee,row,band.cc,band.xx,cap]
   ·linarith only[sig,b.p14,b.p12,b.p17,b.p13,b.p16,b.p15,b.p9,b.p11,b.hz,b.n1,b.n3,b.r0,b.r3,gate.short41b,gate.cross15,mn,ly,fee,row,band.cc,band.xx,cap]
-  ·linarith only[sig,b.p14,b.p12,b.p17,b.p13,b.p16,b.p15,b.p9,b.p11,b.n0,b.n1,b.p10,b.r0,gate.short41b,mn,ly,fee,row,band.cc,band.xx,cap]
+  ·linarith only[sig,b.p14,b.p12,b.p17,b.p13,b.p16,b.p15,b.p9,b.p11,b.n0,b.n1,b.p10,b.r0,gate.short41b,mn,ly,fee,row,row0,band.cc,band.xx,cap]
   ·by_contra! bad
    obtain ⟨bad0,bad1⟩:=bad
    linarith only[sig,b.p14,b.p12,b.p17,b.p13,b.p16,b.p15,b.p9,b.p11,b.n0,b.n1,b.n3,b.r0,b.r3,gate.cross3,mn,bad0,ly,fee,row,band.cc,band.xx,cap]
@@ -247,7 +250,7 @@ theorem passP167 {x:ℕ→ℚ} {z back joint cr xr sr:ℚ}
   ·linarith only[sig,b.p14,b.p12,b.p17,b.p13,b.p16,b.p15,b.p9,b.p11,b.n0,b.n3,b.p8,b.p10,gate.short41b,mn,hy,fee,row,band.cc,band.xx,cap]
   ·linarith only[sig,b.p14,b.p12,b.p17,b.p13,b.p16,b.p15,b.p9,b.p11,b.n0,b.n1,b.n3,b.r0,gate.cross3,mn,ly,fee,row,band.cc,band.xx,cap]
   ·linarith only[b.hz,b.n1,b.n3,b.p11,b.p13,b.p16,b.p17,b.r1,gate.short41b,gate.cross15,band.cc,band.xx,fee,ly,cap,mn,row,sig]
-  ·linarith only[sig,b.p14,b.p12,b.p17,b.p13,b.p16,b.p15,b.p9,b.p11,b.n0,b.n1,b.p8,b.p10,gate.short41b,mn,ly,fee,row,band.cc,band.xx,cap]
+  ·linarith only[sig,b.p14,b.p12,b.p17,b.p13,b.p16,b.p15,b.p9,b.p11,b.n0,b.n1,b.p8,b.p10,gate.short41b,mn,ly,fee,row,row0,band.cc,band.xx,cap]
   ·by_contra! bad
    obtain ⟨bad0,bad1⟩:=bad
    linarith only[sig,b.p14,b.p12,b.p17,b.p13,b.p16,b.p15,b.p9,b.p11,b.n0,b.n1,b.n3,b.r0,gate.cross3,mn,bad0,ly,fee,row,band.cc,band.xx,cap]

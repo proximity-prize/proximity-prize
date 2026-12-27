@@ -2,6 +2,7 @@ import ProximityPrize.SubmissionBinaryLower.Pole69
 
 set_option linter.all false
 
+variable [pricing : ProximityPrize.SubmissionBinaryLower.Darboux51.Push.Pricing72]
 section UnitFlexShared60
 section
 section
@@ -92,15 +93,15 @@ end
 end
 namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 section
-theorem earn60 (e:ℕ) (lo:13≤e) (hi:e≤15) (n v j u a k q c t:ℝ) (np:0<n) (jj:0≤j) (uu:0≤u)
+theorem earn60 (e:ℕ) (ne:e≠14) (lo:13≤e) (hi:e≤15) (n v j u a k q c t:ℝ) (np:0<n) (jj:0≤j) (uu:0≤u)
   (te:a=n*(4*j+u)) (ke:n*n*j≤k)
   (fee:6*(zShared60 e/n)*a+v-q-3*(zShared60 e/n)^2*k≤(if e=13 then 1/2 else 31/2)*c+(if e=13 then 16 else 19)*t):
   6*(zFlex60 e/n)*a+v-q-3*(zFlex60 e/n)^2*k≤
-    (if e=13 then 1/2 else 31/2)*c+(if e=13 then 16 else 19)*t+(if e=13 then 18 else if e=14 then 13 else 12)*u-(if e=13 then 63/2 else 44)*j:=by
+    (if e=13 then 1/2 else 31/2)*c+(if e=13 then 16 else 19)*t+(if e=13 then 33/2 else 12)*u-(if e=13 then 429/16 else 44)*j:=by
   rw[te] at fee ⊢
   have p:=mul_nonneg (sq_nonneg n) jj
   have pu:=mul_nonneg (sq_nonneg n) uu
-  interval_cases e <;> norm_num[zFlex60,zShared60] at fee ⊢ <;> field_simp at fee ⊢ <;> linarith only[p,pu,ke,fee]
+  rcases show e=13∨e=15 by omega with rfl|rfl <;> norm_num[zFlex60,zShared60] at fee ⊢ <;> field_simp at fee ⊢ <;> linarith only[p,pu,ke,fee]
 end
 section
 open Polynomial B6401ContactKerD B6407Prefix Sections51.Grove
@@ -256,27 +257,17 @@ theorem collect65 (n j u c v K R:ℝ) (np:0<n) (jj:0≤j) (uu:0≤u)
   (cu:c≤u) (uj:u≤j) (det:n*n*j≤K) (vol:v=0)
   (fee:6*(4/n)*(n*(4*j+u))+20/3*v-R-3*(4/n)^2*K≤0*c+28/3*0):
   6*(zFlex60 14/n)*(n*(4*j+u))+recovery60 14*v-R-3*(zFlex60 14/n)^2*K≤
-   687/25*u-6269/100*j:=by
+   aux72 14*u-rebate72 14*j:=by
   have k:j≤(1/n)^2*K:=by field_simp;linarith only[det]
   have eq (q:ℝ):6*(q/n)*(n*(4*j+u))=6*q*(4*j+u):=by field_simp
   have sq (q:ℝ):3*(q/n)^2*K=3*q^2*((1/n)^2*K):=by ring
   rw[eq,sq] at fee ⊢
-  norm_num[zFlex60,recovery60] at fee k vol ⊢
-  linarith only[vol,k,fee,jj,uu,cu,uj]
+  rcases pricing with ⟨_|_⟩ <;> norm_num[zFlex60,recovery60,aux72,rebate72] at fee k vol ⊢ <;>
+    linarith only[vol,k,fee,jj,uu,cu,uj]
 
-/-- On the denominator divisor the lost order is exactly twice its
-multiplicity.  The residual contact still forces a negative contribution. -/
-theorem collectT67 (n j u c v K R qcost:ℝ) (np:0<n) (jj:0≤j) (uu:0≤u)
-  (cu:3*c≤3*j+qcost) (nn:0≤qcost) (uj:u≤j) (det:n*n*j≤K) (vol:v=0 ∨ 10*j+3*u+2*v≤14*(1/n)^2*K)
-  (fee:6*((14/3)/n)*(n*(4*j+u))+28/3*v-R-3*((14/3)/n)^2*K≤2*c+28/3*j):
-  6*(zFlex60 14/n)*(n*(4*j+u))+recovery60 14*v-R-3*(zFlex60 14/n)^2*K≤
-   (-36)*j+13*u+7*qcost:=by
-  have k:j≤(1/n)^2*K:=by field_simp;linarith only[det]
-  have eq (q:ℝ):6*(q/n)*(n*(4*j+u))=6*q*(4*j+u):=by field_simp
-  have sq (q:ℝ):3*(q/n)^2*K=3*q^2*((1/n)^2*K):=by ring
-  rw[eq,sq] at fee ⊢
-  norm_num[zFlex60,recovery60] at fee k vol ⊢
-  rcases vol with h|h <;>linarith only[h,k,fee,jj,uu,cu,nn,uj]
+private theorem contact72 : Global72.Contact14 L I := by
+ intro P Q B M pos bd pr qn pq D cap raw
+ exact contactDegree65 (P:=P) (Q:=Q) (M:=M) pos bd pr qn pq D cap raw
 
 namespace Frame
 variable {w G H J e:ℕ} {g h:L[X][X]} (f:Frame w G H J e g h B P Q)
@@ -293,7 +284,7 @@ theorem pole65 (pos:0< Fintype.card I) (he:e=14)
    let n:ℝ:=Fintype.card I
    6*(zFlex60 e/n)*(∑i,(valueG w H 4 h P Q x i:ℝ))+recovery60 e*varG w G g x-
     varRes w H J e h B x-3*(zFlex60 e/n)^2*(∑i,∑l,metric w G H g h P Q p x i l)
-      ≤687/25*u₀-6269/100*j):=by
+      ≤aux72 14*u₀-rebate72 14*j):=by
   subst e
   have n:=chart_ne f.hSheet.gn w H x
   obtain ⟨c,u,v,pr⟩:=primitiveFactor n.1
@@ -331,6 +322,8 @@ theorem pole65 (pos:0< Fintype.card I) (he:e=14)
 include f in
 theorem poleT67 (pos:0< Fintype.card I) (he:e=14)
   (x:Option L) (j u₀:ℕ)
+  (pn:∀i,(up w P Q x i).eval 0≠0) (dv:∀i,X^j∣dn Q x i)
+  (top:(chart w J B x).coeff 14≠0)
   (raw:∀i,X^(3*valueG w H 4 h P Q x i+2*varG w G g x) ∣
     X^(2*j)*form (chart w J B x) e (up w P Q x i) (dn Q x i))
   (p:Option L→ I→ℕ) (pe:p x=fun _=>0)
@@ -341,7 +334,7 @@ theorem poleT67 (pos:0< Fintype.card I) (he:e=14)
    let n:ℝ:=Fintype.card I
    6*(zFlex60 e/n)*(∑i,(valueG w H 4 h P Q x i:ℝ))+recovery60 e*varG w G g x-
     varRes w H J e h B x-3*(zFlex60 e/n)^2*(∑i,∑l,metric w G H g h P Q p x i l)
-      ≤(-36)*j+13*u₀+7*qcost):=by
+      ≤pole72 e*j+13*u₀+unitPrice72 e*qcost+leadCost68 e (chart w J B x)):=by
   subst e
   have n:=chart_ne f.hSheet.gn w H x
   obtain ⟨c,u,v,pr⟩:=primitiveFactor n.1
@@ -362,38 +355,42 @@ theorem poleT67 (pos:0< Fintype.card I) (he:e=14)
   have sum:(∑i,(valueG w H 4 h P Q x i:ℝ))=N*(4*j+u₀):=by
    simp only[val,Finset.sum_const,Finset.card_univ,nsmul_eq_mul,Nat.cast_add,Nat.cast_mul,Nat.cast_ofNat,N]
   rw[sum]
-  refine collectT67 N j u₀ c _ _ _ qcost (by unfold N;exact_mod_cast pos) (by positivity)
-   (by positivity) cu nn (by exact_mod_cast uj) ke ?_ ?_
-  ·by_cases zero:varG w G g x=0
-   ·exact Or.inl (by rw[zero,Nat.cast_zero])
-   right
-   have prB:=f.posPrim x (Nat.pos_of_ne_zero zero)
+  let M:I→ℕ:=fun _=>12*j+3*u₀+2*varG w G g x
+  have me:metric w G H g h P Q p x=kernel (up w P Q x) (dn Q x) M:=by
    unfold metric
    rw[pe]
-   have d:=contactDegree65 (P:=up w P Q x) (Q:=dn Q x)
-     (M:=capV (valueG w H 4 h P Q x) (fun _=>0) (varG w G g x))
-     pos bd prB (fun i=>uni_ne (f.sheet.qn i) _ _) (f.sheet.local_pair x)
-     (10*j+3*u₀+2*varG w G g x)
-     (fun i=>by rw[capV,val];omega)
-     (fun i=>by
-       have h0:=raw i
-       rw[val,show 3*(4*j+u₀)+2*varG w G g x=2*j+(10*j+3*u₀+2*varG w G g x) by omega,
-         pow_add,mul_dvd_mul_iff_left (pow_ne_zero _ X_ne_zero)] at h0
-       exact h0)
-   dsimp only[N] at d ⊢
-   push_cast at d
-   linarith only[d]
-  rw[←sum]
-  rw[v] at hd rn
-  unfold valueG at raw
-  rw[v] at fn raw
-  unfold metric valueG varRes
-  rw[pe,v]
-  have pay:=Outside.billed70 (P:=up w P Q x) (Q:=dn Q x) (c:=c) (h:=u) (B:=chart w J B x)
-   (v:=varG w G g x) (t:=j) (e:=14) (bound:=2) (z:=14/3) (rate:=28/3)
-   pos ⟨rfl,.inr ⟨rfl,rfl,rfl⟩⟩ (by decide) (by decide) hd bd rn pr (f.posPrim x)
-   (fun i=>uni_ne (f.sheet.qn i) _ _) (f.sheet.local_pair x) fn (by simpa using raw)
-  simpa only[N,if_neg (by decide:¬(14:ℕ)=13)] using pay
+   congr 1
+   funext i
+   rw[capV,val]
+   unfold M
+   omega
+  have vol:=Global72.pricePole (contact72 (L:=L) (I:=I)) (up w P Q x) (dn Q x) (chart w J B x)
+   j u₀ (varG w G g x) pos pn (fun i=>uni_ne (f.sheet.qn i) _ _) dv top
+   (by intro i;have zi:=raw i;rw[val] at zi;exact zi) (c:ℝ) qcost (varRes w H J 14 h B x) cu nn uj
+  have np:0<N:=by unfold N;exact_mod_cast pos
+  have k:(j:ℝ)≤(1/N)^2*(∑i,∑l,metric w G H g h P Q p x i l):=by
+   field_simp
+   linarith only[ke]
+  have fee:6*((14/3)/N)*(N*(4*j+u₀))+28/3*varG w G g x-varRes w H J 14 h B x-3*((14/3)/N)^2*(∑i,∑l,metric w G H g h P Q p x i l)≤2*c+28/3*j:=by
+   rw[←sum]
+   rw[v] at hd rn
+   unfold valueG at raw
+   rw[v] at fn raw
+   unfold metric valueG varRes
+   rw[pe,v]
+   have pay:=Outside.billed70 (P:=up w P Q x) (Q:=dn Q x) (c:=c) (h:=u) (B:=chart w J B x)
+    (v:=varG w G g x) (t:=j) (e:=14) (bound:=2) (z:=14/3) (rate:=28/3)
+    pos ⟨rfl,.inr ⟨rfl,rfl,rfl⟩⟩ (by decide) (by decide) hd bd rn pr (f.posPrim x)
+    (fun i=>uni_ne (f.sheet.qn i) _ _) (f.sheet.local_pair x) fn (by simpa using raw)
+   simpa only[N,if_neg (by decide:¬(14:ℕ)=13)] using pay
+  have eq (q:ℝ):6*(q/N)*(N*(4*j+u₀))=6*q*(4*j+u₀):=by field_simp
+  have sq (q y:ℝ):3*(q/N)^2*y=3*q^2*((1/N)^2*y):=by ring
+  rw[eq,sq,me] at fee ⊢
+  rw[me] at k
+  have pp:=vol k fee (price72 14) (by cases h:pricing.useB <;> simp [price72,h])
+  rcases pricing with ⟨_|_⟩ <;>
+   norm_num [price72,Global72.priceA,Global72.priceB,leadCost68,Outside.leadRate72,zFlex60,recovery60,pole72,unitPrice72] at pp ⊢ <;>
+   exact pp
 end Frame
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end
@@ -451,7 +448,7 @@ variable {ℓ:ℕ} (sd:Joined60 D T r U ℓ t.P t.Q)
 include NL sd in
 theorem rebate60 (rn:r≠0) (rt:IsCoprime r T) (aux:∃V:K[X],D.gj 2=U*V∧IsCoprime r V)
   (x:L) (rx:(μ r).eval x=0):
-  t.net68 (some x)≤(if t.tier.e=13 then 37/2 else if t.tier.e=14 then 687/25 else 55/2)*(ordK(x,U):ℝ)+(if t.tier.e=14 then ((-40):ℝ) else 3)*ordK(x,T)-(if t.tier.e=13 then 63/2 else if t.tier.e=14 then 6269/100 else 40)*ordK(x,r):=by
+  t.net68 (some x)≤aux72 t.tier.e*(ordK(x,U):ℝ)+pole72 t.tier.e*ordK(x,T)-rebate72 t.tier.e*ordK(x,r):=by
   have off:=t.miss60 sd x rx
   have tx:token D (some x)=0:=by rw[token,off_marks D off]
   let p:=wage t.P t.Q (target D) (marksLow D T)
@@ -534,23 +531,22 @@ theorem rebate60 (rn:r≠0) (rt:IsCoprime r T) (aux:∃V:K[X],D.gj 2=U*V∧IsCop
    simp [he] at bound ⊢
    exact bound
   apply (t.leNet68 _).trans
-  simp only [if_neg he]
-  have pay:=earn60 t.tier.e t.tier.low t.tier.high N _ _ _ _ _ _ _ _ (by unfold N;exact_mod_cast n)
+  have pay:=earn60 t.tier.e he t.tier.low t.tier.high N _ _ _ _ _ _ _ _ (by unfold N;exact_mod_cast n)
    (Nat.cast_nonneg _) (Nat.cast_nonneg _) te ke fee
   have e:(if t.tier.e=13 then 1/2 else 31/2)*(c:ℝ)+(if t.tier.e=13 then 16 else 19)*tord (μ T) (some x)+
-    (if t.tier.e=13 then 18 else if t.tier.e=14 then 13 else 12)*ordK(x,U)-(if t.tier.e=13 then 63/2 else 44)*ordK(x,r)≤
-    (if t.tier.e=13 then 37/2 else if t.tier.e=14 then 687/25 else 55/2)*(ordK(x,U):ℝ)+3*ordK(x,T)-(if t.tier.e=13 then 63/2 else 40)*ordK(x,r):=by
+    (if t.tier.e=13 then 33/2 else 12)*ordK(x,U)-(if t.tier.e=13 then 429/16 else 44)*ordK(x,r)≤
+    aux72 t.tier.e*(ordK(x,U):ℝ)+pole72 t.tier.e*ordK(x,T)-rebate72 t.tier.e*ordK(x,r):=by
    rw[show tord (μ T) (some x)=ordK(x,T) from rfl]
    have hc:(c:ℝ)≤ordK(x,U):=by exact_mod_cast ch
    have hu:0≤(ordK(x,U):ℝ):=Nat.cast_nonneg _
    have ht:0≤(ordK(x,T):ℝ):=Nat.cast_nonneg _
    rw[tz,Nat.cast_zero]
+   simp only [aux72,rebate72,if_neg he]
    split_ifs <;> linarith only[hc,hu,Nat.cast_nonneg (α:=ℝ) (ordK(x,r))]
   unfold excess60
   simp only[←show p=wage t.P t.Q (target D) (marksLow D T) from rfl,metricW,capW,tx,
    Nat.add_zero,px,Nat.cast_zero,Finset.sum_const_zero,mul_zero,add_zero,sub_zero]
   simp only[k,metric,px] at pay
-  simp only [if_neg he] at e pay
   exact pay.trans e
 end Survey
 end Field44

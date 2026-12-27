@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.Rate73
 import ProximityPrize.SubmissionBinaryLower.TEdgePoint70
 import ProximityPrize.SubmissionBinaryLower.TShiftPoint70
 import ProximityPrize.SubmissionBinaryLower.TMovePoint69
@@ -279,6 +280,40 @@ theorem edge_at70 (data:A.TerminalData B r) (input:NativeInputs A r)
  have val:=edge_shift70 (j:=j) (l:=l) (b:=orderOneCredit D x) (u:=ord x f)
   (n:=ord x (f+1)) (D:=ord x (rationalDerivative f/f)) rate paid hl pr (hs x m kind site pr) hj
   ft bonus node sh (near_site70 data x df hf pr)
+ dsimp only[NativeAlphaData.TerminalData.pointNumbers] at val
+ exact val
+set_option maxHeartbeats 600000 in
+theorem rate_at73 (data:A.TerminalData B r) (input:NativeInputs A r)
+    (cut pole T₀:K[X]) (hs:TSupport51 data cut pole T₀)
+    (j l:ℕ) (rate:Rate73) (paid:Eligible73 rate j l) (J e:K[X]) (Jn:J≠0) (en:e≠0)
+    (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j))
+    (f:EL) (df:rationalDerivative f≠0) (hf:rho data=f^((2:ℕ)^l)) (x:L) {c ex:ℤ}
+    (bonus:l+2=j → EdgeBonus70 ((2:ℤ)^l) (ord x (ext (planeMap (A.secondG B))))
+     (ord x (ext (planeMap B.den))) (ord x f) (ord x (f+1)) (ord x (rationalDerivative f/f)) c ex) :
+    let g:=ord x (ext (planeMap (A.secondG B)))
+    let y:=ord x (ext (A.terminalY B))
+    rate.due (ord x (ext (planeMap cut))) (ord x (ext (planeMap pole))) ≤
+    rate.val (ord x (ext A.terminalK)) (2*ord x (ext (A.terminalD B))+y)
+      (g-ord x (ext R)) y g (squarePolarAllowance D x) (alphaThreeCredit D x)
+      ((2:ℤ)^l*ord x (rationalDerivative f/f)) (refund49 D cut pole x:ℤ) c ex:=by
+ have hl:=paid.bounds.1
+ have hj:=paid.bounds.2.1
+ obtain ⟨kind,site⟩:=exists_terminalSiteAt D input.cap x
+ obtain ⟨m,pr⟩:=data.point_rows input.p0 input.bn input.qn input.p2 input.q2 input.r2
+  input.Tn input.norm input.width input.cap input.primitive x site
+ obtain ⟨_,ai,av⟩:=site.site_values
+ have ft:=flex_frame true data input j l (by omega) (by omega) (fun _ => by omega) J e Jn en gPow dPow f df hf x
+ have node:=source_at_zero67 data input x
+ rw[ai,av] at ft node
+ dsimp only
+ rw[ai,av]
+ have sh:=sharp_at68 data input x
+ have direct:=data.direct53 input.p0 input.bn input.qn input.p2 input.q2 input.r2 input.Tn
+  input.norm input.width input.cap input.primitive x site cut pole pr
+ have ticket:=data.ticket53 input.p2 input.q2 input.r2 cut pole x site pr input.bn input.qn direct
+ have val:=point73 (j:=j) (l:=l) (b:=orderOneCredit D x) (u:=ord x f)
+  (n:=ord x (f+1)) (D:=ord x (rationalDerivative f/f)) rate paid pr (hs x m kind site pr) (Int.natCast_nonneg _) ticket
+  bonus ft node sh (near_site70 data x df hf pr)
  dsimp only[NativeAlphaData.TerminalData.pointNumbers] at val
  exact val
 end

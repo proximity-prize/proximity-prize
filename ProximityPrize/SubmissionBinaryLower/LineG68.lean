@@ -1,5 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.Line60
 
+local instance pricingForLineG68 : ProximityPrize.SubmissionBinaryLower.Darboux51.Push.Pricing72 := ⟨false⟩
+
 set_option linter.all false
 
 namespace ProximityPrize.SubmissionBinaryLower.Affine60
@@ -19,10 +21,10 @@ structure RangeG68 (F n j r k reg n3 n1:ℕ):Prop where
  n0:n≤15000
  joint:j≤10000
  motion:r≤k
- extra:k≤10666
+ extra:k≤10887
  many:reg+n3≤2097152
  joint1:j≤n1
- defic:levelG68 F n j r reg n3+2950*n+8900*(n1-j)≤12950*1477220+299000000
+ defic:levelG68 F n j r reg n3+2950*n+8900*(n1-j)≤12950*1477140+300100000
 theorem ceilingG68 {F n j r k reg n3 n1:ℕ} (h:RangeG68 F n j r k reg n3 n1):levelG68 F n j r reg n3≤21500000000:=by
  have:=h.defic
  omega
@@ -52,6 +54,7 @@ theorem funds_ceiling68G68 {F n j r k reg n3 n1:ℕ} (h:RangeG68 F n j r k reg n
  have lo:=(level_boundsG68 F n j r reg n3 many).2
  omega
 theorem fieldEnoughG68 {F n j r k reg n3 n1 A:ℕ} (h:RangeG68 F n j r k reg n3 n1)
+ (shape:reg+n+n1+n3=2097152)
  (a:2500000*(6*A)+
     (3*(364799000+1)*77984887500000+2500000*12949*12950*12951)*reg+
     (3*(364799000+1)*112146625000000+2500000*18849*18850*18851)*n3 ≤
@@ -66,7 +69,9 @@ theorem fieldEnoughG68 {F n j r k reg n3 n1 A:ℕ} (h:RangeG68 F n j r k reg n3 
  obtain ⟨_,hhi⟩:=level_boundsG68 F n j r reg n3 h56
  have hcap:1048575*2790≤levelG68 F n j r reg n3+364799000*r+18378*k+1:=by linarith only[a,hhi,h56]
  have mw:=rows_sizeW_eq 2790 (levelG68 F n j r reg n3+364799000*r+18378*k) 1048575 hcap
- linarith only[c,mw,a,hhi,h4]
+ have hj:n1-j+j=n1:=Nat.sub_add_cancel h7
+ have many:750000≤n+reg+n3:=by linarith only[hhi,shape,h9,h2,hj]
+ linarith only[c,mw,a,hhi,h4,many]
 end
 end
 end ProximityPrize.SubmissionBinaryLower.Affine60
@@ -93,12 +98,12 @@ theorem directBoundG68 {w n m v db dt du ix back j l g reg a h q F E:ℕ}
  (ps:TermsG68 ((w:ℤ)-5242874) n m v db dt du ix back j l g)
  (wf:5242874≤w)
  (shape:reg+n+m+v=2097152)
- (sm:15*(db+dt+ix)+10*(n+dt)+ix≤160000) (few:n≤15000)
+ (sm:15*(db+dt+ix)+10*(n+dt)+ix≤160000 ∨ 15*(db+dt+ix)+2*dt≤163308) (few:n≤15000)
  (jt:j≤dt) (jm:j≤m) (sl:h≤4*ix) (gg:q≤dt)
  (money:F+20000000*(back-(du+9*dt))+10000^2*(20*db+9*du+19*dt+6*q+9*h)+
     3050000000*n+1420000000*m+2580250000*j+820250000*n ≤
     10000^2*(4*w+5*(w-1048574)-20*1048575+20*ix)+3870250000*2097152+3229750000*v)
- (earned:10000*(w-1048574+4*(a+dt+ix))+34750*1477220+9500*v ≤
+ (earned:10000*(w-1048574+4*(a+dt+ix))+34750*1477140+9500*v ≤
     E+10000*(4*db+du+4*dt+q+h)+34750*(l+j)) (degree:db≤g+a):
  RangeG68 F n j db (db+dt+ix) reg v m ∧
  5*levelG68 F n j db reg v<E+5*(10000*l+20000*j+2790*g):=by
@@ -121,10 +126,10 @@ theorem directBoundG68 {w n m v db dt du ix back j l g reg a h q F E:ℕ}
  ·have hmZ:((m-j:ℕ):ℤ)=(m:ℤ)-j:=by clear * - jm;omega
   have hq0:(0:ℤ)≤q:=by positivity
   have hh0:(0:ℤ)≤h:=by positivity
-  have:(levelG68 F n j db reg v:ℤ)+2950*n+8900*((m-j:ℕ):ℤ)≤12950*1477220+299000000:=by
+  have:(levelG68 F n j db reg v:ℤ)+2950*n+8900*((m-j:ℕ):ℤ)≤12950*1477140+300100000:=by
    linarith only[p2,hmon,hbk,hloZ,hshZ,hmZ,hq0,hh0]
   exact_mod_cast this
- ·have hearn:10000*((w:ℤ)-1048574+4*(a+dt+ix))+34750*1477220+9500*v ≤
+ ·have hearn:10000*((w:ℤ)-1048574+4*(a+dt+ix))+34750*1477140+9500*v ≤
      E+10000*(4*db+du+4*dt+q+h)+34750*(l+j):=by
    have h0:((w-1048574:ℕ):ℤ)=(w:ℤ)-1048574:=by clear * - wf;omega
    have h1:=Int.ofNat_le.mpr earned
@@ -305,7 +310,7 @@ theorem priceG68 (cl:∀i,2≤D.k i→t.eval (BinaryIRSProfile.domain i)≠0) (k
  Affine60.billT B.T (b.marksG68 f h u₀ u₁ M)+
   Fintype.card (TriangleW 2790 (B.W+364799000*r.natDegree+18378*(r.natDegree+t.natDegree+ix)) 1048575)<
   Fintype.card (Col B):=by
- apply fieldEnoughG68 a
+ apply fieldEnoughG68 a (sumsR D)
  dsimp only[crateG68]
  rw[b.billTG68,zn]
  have sv:=b.saveG68 w cl kcap
@@ -542,8 +547,8 @@ include w in
 theorem rebateG68 (a:Graph47 D U P S r t u g ix loss) (ct:ChartNative47 D)
  (pay:AccountG68 D r t u ix) (lowG:∀j∈Z₀,D.k j=0) (eq:Z₀.card=D.n0) {i:K} (hi:i∈U) (l k:ℕ)
  (lk:l≤D.n0) (kg:k≤r.natDegree) (deg:r.natDegree≤k+(S i).natDegree)
- (ok:1477220≤good D P S t i Z₀+l+Tloss47 D t)
- (no:¬shade49 D r t u ix (1841+l+Tloss47 D t) k 510):
+ (ok:1477140≤good D P S t i Z₀+l+Tloss47 D t)
+ (no:¬shade49 D r t u ix (1921+l+Tloss47 D t) k 510):
  b.RoomG68 M∧5*(b.boxG68 M).W<b.rewardG68 M i+5*(10000*l+20000*Tloss47 D t+2790*k):=by
  have ps:=pay.work a.tn _ _ lk kg no
  have money:=b.left49 w ct
@@ -567,12 +572,12 @@ open B6407IntFarkas (CapWitness)
 open B6407NativeLabelAssembly P64LineOrder P64Caps.Weighted BCHKSSubstitutionVanish
 open B6407HybridP64 (linePow)
 def capG68 (q:ℕ):CapWitness:=
- if q=1 then ⟨true,1143,11466667896,120,111,428534,11724887410,23189458154,0,0⟩ else ⟨true,1143,11466667896,120,111,428534,11724887410,40517562187,0,0⟩
+ if q=1 then ⟨true,1100,11466667896,120,115,428450,11770256305,23234827049,0,0⟩ else ⟨true,1100,11466667896,120,115,428450,11770256305,40585615529,0,0⟩
 theorem deficitG68 {W:ℕ} {T z0 z1:Finset I} (v:I→ℕ)
  (disj:Disjoint z0 z1)
- (h:W+2950*z0.card+8900*z1.card≤12950*1477220+299000000)
+ (h:W+2950*z0.card+8900*z1.card≤12950*1477140+300100000)
  (k0:∀i∈z0,10000≤v i) (k1:∀i∈z1,4050≤v i) (k2:∀i:I,i∉z0→i∉z1→12950≤v i):
- (W:ℤ)-(∑i∈T,(v i:ℤ))+2*(6475:ℤ)*((T.card:ℤ)-1477220)≤299000000:=by
+ (W:ℤ)-(∑i∈T,(v i:ℤ))+2*(6475:ℤ)*((T.card:ℤ)-1477140)≤300100000:=by
  have lb (i:I):12950≤v i+(if i∈z0 then 2950 else 0)+(if i∈z1 then 8900 else 0):=by
   by_cases h0:i∈z0
   ·have h1:i∉z1:=Finset.disjoint_left.mp disj h0
@@ -600,21 +605,21 @@ theorem payG68 {u₀ u₁:I→ K} {q:ℕ} (hq:q=1∨q=2)
  (k0:∀i∈z0,10000≤lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i))
  (k1:∀i∈oneLive60 D t,4050≤lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i))
  (k2:∀i:I,i∉z0→i∉oneLive60 D t→12950≤lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i)):
- FamilyPayment u₀ u₁ q E P Az (4282000000000000000*q):=by
+ FamilyPayment u₀ u₁ q E P Az (4320000000000000000*q):=by
  have sz:weightedSupportDegree Q wY≤21500000000:=wt.trans (ceilingG68 ok)
  have debt:=ok.defic
  have h1c:=oneLive_card60 D t
- have hd:weightedSupportDegree Q wY+2950*z0.card+8900*(oneLive60 D t).card≤12950*1477220+299000000:=by
+ have hd:weightedSupportDegree Q wY+2950*z0.card+8900*(oneLive60 D t).card≤12950*1477140+300100000:=by
   rw[z0c]
   change weightedSupportDegree Q wY≤levelG68 _ _ _ _ _ _ at wt
   clear * - wt debt h1c
   omega
- have ticket:SliceTicket u₀ u₁ q E P Az (4281999999900000000*q):=
-  SliceTicket.lineOrder Q 6475 18378 (q*364799000) 21500000000 299000000
+ have ticket:SliceTicket u₀ u₁ q E P Az (4319999999900000000*q):=
+  SliceTicket.lineOrder Q 6475 18378 (q*364799000) 21500000000 300100000
    (capG68 q) (by rcases hq with rfl|rfl<;>decide +kernel) qn qd ht sz van
    (fun z _=>deficitG68 (fun i=>lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i))
     disj hd k0 k1 k2)
- refine ⟨∅,1,fun _=>E,fun _=>4281999999900000000*q,fun _=>Finset.Subset.refl _,?_,fun _=>ticket,?_⟩
+ refine ⟨∅,1,fun _=>E,fun _=>4319999999900000000*q,fun _=>Finset.Subset.refl _,?_,fun _=>ticket,?_⟩
  ·intro z hz
   exact Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨0,Finset.mem_univ _,hz⟩)
  rw[Fin.sum_univ_one,Finset.card_empty]

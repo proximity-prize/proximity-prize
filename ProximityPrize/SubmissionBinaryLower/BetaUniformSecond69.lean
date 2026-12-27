@@ -9,8 +9,8 @@ set_option maxRecDepth 7000
 set_option maxHeartbeats 6000000
 
 theorem uniform65_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 2 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=4) (pole:Pole65 a ρ τ):
- 771437*(a%2)+(if 1≤a then 39380 else 0)≤509972*(8*a+20*ρ-8*τ)+173714*H-253490*a+663*τ+155528*i+942184*m:=by
+ (s:Site 2 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=4) (pole:Pole65 a H ρ τ):
+ 771437*(a%2)+(if 1≤a then 39380 else 0)≤510640*(8*a+20*ρ-8*τ)+168370*H-253490*a+750*τ+155528*i+942184*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  have f:=s.fl (by omega)

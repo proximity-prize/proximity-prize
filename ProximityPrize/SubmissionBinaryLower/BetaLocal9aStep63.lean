@@ -68,7 +68,7 @@ def Check65 (p:Mix) (r:Rate) (h:ℤ) (l:ℕ):Prop:=
  r.den*(a%2)+r.pen k a≤
  p.eval (8*a+20*ρ-8*τ) H a y τ (excess65 h τ) φ+r.node k+(r.i*i+r.m*m)
 
-def corrected65:Rate:=⟨6494277,3136755,4145881,953121,9229,218210,24774⟩
+def corrected65:Rate:=⟨6401612,3075233,3568487,977736,33273,248618,104175⟩
 
 def Total65 (h:ℤ) (l:ℕ) (W n0 n1 v den E i m:ℤ):Prop:=
  ∃ A R H Y₀ S U C B:ℤ,Bounds W A R H Y₀ S U C B ∧
@@ -158,10 +158,11 @@ set_option maxHeartbeats 6000000
 
 /- The extended pole estimate keeps a controlled even when the third
    entry of the jet budget is minimal and the numerator vanishes. -/
-def Pole65 (a ρ τ:ℤ):Prop:=20*(-ρ)≤7*a+16*τ+20
+def Pole65 (a H ρ τ:ℤ):Prop:=20*(-ρ)≤7*a+16*τ+20 ∧
+ (3*(-ρ)≤a+2 ∨ 20*(-ρ)+3*H≤7*a+16*τ+20)
 def CheckCut65 (p:Mix) (r:Rate) (h:ℤ) (l:ℕ):Prop:=
  ∀ {k:ℕ} {a H ρ τ y t φ i m:ℤ},Site k l a H ρ τ y t φ i m → h∣τ →
- Pole65 a ρ τ →
+ Pole65 a H ρ τ →
  r.den*(a%2)+r.pen k a≤
  p.eval (8*a+20*ρ-8*τ) H a y τ (excess65 h τ) φ+r.node k+(r.i*i+r.m*m)
 def TotalCut65 (h:ℤ) (l:ℕ) (W n0 n1 v den E i m:ℤ):Prop:=
@@ -169,13 +170,29 @@ def TotalCut65 (h:ℤ) (l:ℕ) (W n0 n1 v den E i m:ℤ):Prop:=
   ∀ (p:Mix) (r:Rate),CheckCut65 p r h l→
     r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m
 
+theorem sitePole72 {k l:ℕ} {a H ρ τ y t φ i m D:ℤ}
+ (s:Site k l a H ρ τ y t φ i m) (de:D=8*a+20*ρ-8*τ)
+ (pol:a≤D∨4*a≤D+4*H+16) (pole:Pole65 a H ρ τ) : a≤D+6*τ+20:=by
+ have lo: -12≤D:=by
+  have cap:=s.kind
+  interval_cases k
+  ·have z:=(s.z rfl).1;clear * - z de;omega
+  ·have z:=(s.o rfl).1;clear * - z de;omega
+  ·have z:=(s.d rfl).1;clear * - z de;omega
+  ·have z:=(s.tri rfl).1;clear * - z de;omega
+  ·have z:=(s.out rfl).2.2.1;clear * - z de;omega
+ have ht:=s.ht
+ have h:=pole.2
+ clear * - h de ht lo pol
+ omega
+
 theorem clip68 {k l:ℕ} {a H ρ τ y t φ i m D:ℤ}
  (s:Site k l a H ρ τ y t φ i m) (jl:3≤l∧l≤4) (big:32≤τ)
  (de:D=8*a+20*ρ-8*τ) (y0:0≤y) (y1:y≤1)
  (pol:a≤D∨4*a≤D+4*H+16)
- (pole:Pole65 a ρ τ) :
+ (pole:Pole65 a H ρ τ) :
  (a≤D ∨ 4*a≤D+12*y ∨ 4*a≤2*H+D+14*y+4 ∨
-   (14*a≤10*H+3*D+40*y+20-16*τ ∧ a≤D+24*τ+20) ∨ (492≤D∧2*a≤5*D+100)):=by
+   (14*a≤10*H+3*D+40*y+20-16*τ ∧ a≤D+6*τ+20) ∨ (492≤D∧2*a≤5*D+100)):=by
  by_cases sm:a≤D
  ·exact Or.inl sm
  by_cases h:4*a≤D+12*y
@@ -186,8 +203,8 @@ theorem clip68 {k l:ℕ} {a H ρ τ y t φ i m D:ℤ}
    (by clear * - hu sm h big de y1;omega)
    (by clear * - pol sm hu h big de y1;omega) (by omega)
  unfold levelBudget64 at c
- unfold Pole65 at pole
- clear * - pole c de tt y0 y1 big hu
+ have hpole:=sitePole72 s de pol pole
+ clear * - hpole c de tt y0 y1 big hu pol
  omega
 
 theorem doubleTwelve70 {l:ℕ} {a H ρ τ y t φ i m:ℤ}

@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionBinaryLower.GroupOfFourthLinearEquiv47
+import ProximityPrize.SubmissionBinaryLower.GroupOfFourthAbCoeffs47
 
 set_option linter.all false
 

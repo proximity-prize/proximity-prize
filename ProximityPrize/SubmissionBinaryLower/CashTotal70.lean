@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.CashKernel70
 set_option linter.all false
+variable [pricing : ProximityPrize.SubmissionBinaryLower.Darboux51.Push.Pricing72]
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
 open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
@@ -75,40 +76,40 @@ theorem excessSum70 (he:t.tier.e=13∨t.tier.e=14) (safe:t.Safe70):
 
 theorem extra70 (sd:Joined60 D T r U ℓ t.P t.Q) (he:t.tier.e=13∨t.tier.e=14) (gift:ℝ)
  (safe:t.Safe70) (q:ℕ) (upper:gift≤8*((ℓ:ℝ)-q)-(D.n0:ℝ)/5)
- (cash:∀i:↥t.labels,(1477220:ℝ)-q≤∑j:I,((p₀ (some (point j)) i:ℝ)+(pZ (some (point j)) i:ℝ))):
+ (cash:∀i:↥t.labels,(1477140:ℝ)-q≤∑j:I,((p₀ (some (point j)) i:ℝ)+(pZ (some (point j)) i:ℝ))):
  let z:=zFlex60 t.tier.e
  let η:=etaFlex60 t.tier.e
  let ax:=need60 D T ℓ
  bonus71 t.tier.e/8*gift+bonus71 t.tier.e*(D.n0:ℝ)/40 ≤ bonus71 t.tier.e/n₀*massK t.W pZ+
   (6*(z/n₀)*η-6*(z/n₀)^2)*(massK t.W p₀-n₀*ax):=by
  intro z η ax
- have b(i:↥t.labels):(1477220:ℝ)-q≤∑x∈places t.W,((p₀ x i:ℝ)+(pZ x i:ℝ)):=by
+ have b(i:↥t.labels):(1477140:ℝ)-q≤∑x∈places t.W,((p₀ x i:ℝ)+(pZ x i:ℝ)):=by
   rw[on_grid t.inc _ (by simp[wage]) (fun x off=>by simp[wage,off_marksLow D T off,idle70_off D off])]
   exact cash i
  have p:=Finset.sum_le_sum (s:=Finset.univ) (fun i _=>b i)
  rw[Finset.sum_const,Finset.card_univ,nsmul_eq_mul,Finset.sum_comm] at p
  simp only [Finset.sum_add_distrib] at p
- have m:n₀*(1477220-q)≤massK t.W p₀+massK t.W pZ:=p
+ have m:n₀*(1477140-q)≤massK t.W p₀+massK t.W pZ:=p
  have np:(70000000:ℝ)≤n₀:=by rw[Fintype.card_coe];exact_mod_cast t.n
  have nn:0<n₀:=by linarith only[np]
  have r:bonus71 t.tier.e/n₀≤6*(z/n₀)*η-6*(z/n₀)^2:=by
   rw[Fintype.card_coe] at np nn ⊢
-  rcases he with e|e<;>norm_num[z,η,zFlex60,etaFlex60,bonus71,e]<;>field_simp<;>linarith only[np]
+  rcases he with e|e<;>rcases pricing with ⟨_|_⟩<;>norm_num[z,η,zFlex60,etaFlex60,bonus71,e]<;>field_simp<;>linarith only[np]
  have w:=mul_le_mul_of_nonneg_right r (sub_nonneg.mpr (t.signal60 sd))
  have up:=bonus71_pos t.tier.e
  have g:=mul_le_mul_of_nonneg_left m (show 0≤bonus71 t.tier.e/n₀ by positivity)
  have k:bonus71 t.tier.e/n₀*n₀=bonus71 t.tier.e:=div_mul_cancel₀ _ nn.ne'
  dsimp only[ax]
  rw[←mul_assoc,k] at g
- have u:bonus71 t.tier.e/n₀*(n₀*need60 D T ℓ)=bonus71 t.tier.e*(1477220-(ℓ:ℝ)):=by
+ have u:bonus71 t.tier.e/n₀*(n₀*need60 D T ℓ)=bonus71 t.tier.e*(1477140-(ℓ:ℝ)):=by
   have dz:Tloss47 D T=0:=by rw[safe.1];simp[Tloss47]
   rw[←mul_assoc,k,need60,dz,Nat.cast_zero,sub_zero]
  linarith only[g,w,u,mul_le_mul_of_nonneg_left upper up.le]
 
 theorem line70 (sd:Joined60 D T r U ℓ t.P t.Q) (he:t.tier.e=13∨t.tier.e=14) (gift budget:ℝ)
  (valid:t.Gift70 ℓ gift)
- (ax0:0≤need60 D T ℓ) (ax1:need60 D T ℓ≤1477220)
- (width:b+T.natDegree≤8360) (hht:H₀≤4566230)
+ (ax0:0≤need60 D T ℓ) (ax1:need60 D T ℓ≤1477140)
+ (width:b+T.natDegree≤8701) (hht:H₀≤4569306)
  (bound:(∑x∈places t.W,t.excess60 x)+(∑x∈places t.W,t.home70 x)≤budget):
  let w:ℝ:=W₀
  let ht:ℝ:=H₀

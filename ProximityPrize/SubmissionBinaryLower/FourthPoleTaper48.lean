@@ -360,11 +360,6 @@ open B6407Prefix B6430Wall1R B6401QuotInterp N47
 open Family47
 namespace Projective47
 noncomputable section
-def zmap (x:L₀):K[X] →+* L₀:=(evalRingHom x).comp (mapRingHom N47.ι)
-theorem zapply (x:L₀) (p:K[X]):zmap x p=(p.map N47.ι).eval x :=rfl
-theorem zcop (p q:K[X]):IsCoprime p q↔∀x:L₀,zmap x p≠0∨zmap x q≠0:=by
- rw[Polynomial.isCoprime_iff_aeval_ne_zero_of_isAlgClosed K L₀]
- simp only[aeval_def,eval₂_eq_eval_map,zapply]
 theorem at_real47 (D:KerD45Data):D.f0.eval D.P+D.P.derivative*D.f1.eval D.P=0:=by
  have hF0:D.f0.eval D.P+D.P.derivative*D.f1.eval D.P=0:=by
   have hFdeg:D.F.natDegree≤1:=by
@@ -682,40 +677,6 @@ open B6430Wall1R B6407NativePlace B6407NativePlace.Fourth47 B6407NativePlace.Fou
 attribute [local irreducible] Ndom
 open B6407NativePlace.Fourth47.Projective47 (zcop zmap zapply)
 section
-def Power52 (D:KerD45Data) (t g:K[X]):Prop:=
- IsCoprime g g.derivative ∧
- t^19*g^6∣D.ResY∧∀i:I,D.k i=1→ t.eval (BinaryIRSProfile.domain i)=0→
-  t^19*g^6*(X-C (BinaryIRSProfile.domain i))^6∣D.ResY
-structure Graph47 (D:KerD45Data) (U:Finset K) (P S:K→ K[X]) (r t u g:K[X]) (ix loss:ℕ):Prop where
- rn:r≠0
- tn:t≠0
- un:u≠0
- gn:g≠0
- ur:u∣r^98000
- gt:g∣t
- rt:IsCoprime r t
- rc:IsCoprime r Ndom
- clear:∀ i:I,2≤ D.k i→ t.eval (BinaryIRSProfile.domain i)≠0
- res:r^20*u^9∣D.ResY
- trs:Power52 D t g
- gc:g∣D.gj 0
- base:∀y∈U,S y≠0∧(S y).natDegree≤ r.natDegree ∧
-  IsCoprime (S y) Ndom∧IsCoprime (S y) (D.gj 2)∧IsCoprime (S y) t∧IsCoprime (S y) r
- cop:∀y∈U,IsCoprime (P y) (S y)
- deg:∀y∈U,(P y).natDegree≤1048575+(S y).natDegree+t.natDegree+ix
- graph:∀y∈U,liftC D (P y) (S y*t)=0∧liftH D (P y) (S y*t)≠0
- rm:∀y∈U,∃M:K[X],liftH D (P y) (S y*t)=r^4*u*M∧IsCoprime M r
- tm:∀y∈U,∃M:K[X],liftH D (P y) (S y*t)=t^4*g*M∧IsCoprime M t
- many:∀y∈U,1479061≤(fitsProjective47 D (P y) (S y*t) t).card+loss
- pair:∀y∈U,∀z∈U,y≠z→
-  P y*S z+P z*S y≠0∧r∣P y*S z+P z*S y
-theorem grid_unit47 {p:K[X]} (h:IsCoprime p Ndom) (i:I) :
-  p.eval (BinaryIRSProfile.domain i)≠0:=by
- obtain ⟨a,b,e⟩:=h
- have v:=congrArg (fun q:K[X]=>q.eval (BinaryIRSProfile.domain i)) e
- intro z
- have l:Ndom.eval (BinaryIRSProfile.domain i)=0:=by exact B6407ExteriorNative.locator_root i
- simp[z,l] at v
 theorem factor47 (p q:K[X]) (qn:q≠0) :
   ∃a b d:K[X],p=d*a∧q=d*b∧IsCoprime a b:=by
  let d:=EuclideanDomain.gcd p q
@@ -748,23 +709,9 @@ end
 section
 variable {U:Finset K} {P S:K→ K[X]} {r t u g:K[X]} {ix loss:ℕ}
 section
-structure Slot47 where
- d:Deck L
- live:K→ Prop
- word:K→ L[X]
 namespace Slot47
 noncomputable section
 variable (a:Slot47)
-def scored (i:K) (k:List L):Prop:=a.live i∧keyMatches k (a.word i)
-def value (i:K) (k:List L):ℤ :=
- (if a.scored i k then 100000 else 0)-(a.d.wt k:ℤ)
-def credit (i:K):ℕ:=if a.live i then a.d.reward (a.word i) else 0
-def both (i j:K):=a.d.keys.filter fun k=>a.scored i k∧a.scored j k
-def cnt (i j:K):=(a.both i j).card
-theorem self (i:K):a.cnt i i=if a.live i then a.d.count (a.word i) else 0:=by
- unfold cnt both Deck.count
- rw[Finset.card_filter]
- by_cases q:a.live i<;>simp[scored,q]
 theorem points (i:K) :
   a.credit i = ∑k∈a.d.keys,if a.scored i k then a.d.wt k else 0:=by
  unfold credit Deck.reward
@@ -900,35 +847,7 @@ namespace Graph47
 noncomputable section
 variable (a:Graph47 D U P S r t u g ix loss)
 section
-def q (t:K[X]) (S:K→ K[X]) (j:K):=S j*t
-def hval (D:KerD45Data) (P S:K→ K[X]) (t:K[X]) (j:K):=liftH D (P j) (S j*t)
-def dif (P S:K→ K[X]) (i j:K):=P i*S j+P j*S i
-def cover (S:K→ K[X]) (t:K[X]) (ix:ℕ) (j:K):=(S j).natDegree+t.natDegree+ix
-def width (S:K→ K[X]) (t:K[X]) (ix:ℕ) (i j:K):=
- 1048575+(S i).natDegree+(S j).natDegree+t.natDegree+ix
-def ord (v:L) (p:K[X]):=rootMultiplicity v (p.map ι)
-def getFit (D:KerD45Data) (P S:K→ K[X]) (t:K[X]) (j:K) (i:I):=
- flag (i∈fitsProjective47 D (P j) (S j*t) t)
-theorem mapped {p:K[X]} (pn:p≠0):p.map ι≠0:=(Polynomial.map_ne_zero_iff ι.injective).mpr pn
-theorem ord_add (v:L) {p q:K[X]} (n:p*q≠0):ord v (p*q)=ord v p+ord v q:=by
- have m:=mapped n
- unfold ord
- rw[Polynomial.map_mul] at m ⊢
- exact rootMultiplicity_mul m
-theorem ord_pow (v:L) {p:K[X]} (pn:p≠0) (k:ℕ):ord v (p^k)=k*ord v p:=by
- induction k with
- | zero => simp[ord]
- | succ k ih =>
-  rw[pow_succ,ord_add v (mul_ne_zero (pow_ne_zero _ pn) pn),ih,Nat.succ_mul]
-theorem ord_zero {v:L} {p:K[X]} (h:zmap v p≠0):ord v p=0:=rootMultiplicity_eq_zero h
-theorem ord_dvd (v:L) {p q:K[X]} (qn:q≠0) (d:p∣q):ord v p≤ ord v q:=by
- obtain ⟨k,rfl⟩:=d
- rw[ord_add v qn]
- omega
 include a
-theorem qn {j:K} (hj:j∈U):q t S j≠0:=mul_ne_zero (a.base j hj).1 a.tn
-theorem hn {j:K} (hj:j∈U):hval D P S t j≠0:=(a.graph j hj).2
-theorem dn {i j:K} (hi:i∈U) (hj:j∈U) (ne:i≠j):dif P S i j≠0:=(a.pair i hi j hj ne).1
 theorem dd {i j:K} (hi:i∈U) (hj:j∈U) :
   (dif P S i j).natDegree≤ width S t ix i j:=by
  unfold dif width
@@ -960,16 +879,6 @@ theorem match_bound {i j:K} (hi:i∈U) (hj:j∈U) (ne:i≠j)
 end
 section
 include a
-theorem pole (v:L) (tt:zmap v t≠0) (i:K) (hi:i∈U) (e:zmap v (S i*t)=0) :
-  ord v (hval D P S t i)=0:=by
- have sm:zmap v (S i)=0:=(mul_eq_zero.mp ((map_mul _ _ _).symm.trans e)).resolve_right tt
- have sn:=(zcop _ _).mp (a.cop i hi) v
- have pn:=sn.resolve_right (not_not.mpr sm)
- have an:=((zcop _ _).mp (a.base i hi).2.2.2.1 v).resolve_left (not_not.mpr sm)
- apply ord_zero
- unfold hval liftH
- simp only[map_add,map_mul,map_pow] at e ⊢
- simp[sm,pn,an]
 end
 section
 include a
@@ -1994,6 +1903,171 @@ theorem infReady47 (ct:ChartNative47 D) (sm:ix≤10000)
  fun c cn=>⟨weighted_height47 ct c cn ix sm,weighted_inf47 ct c cn ix sm ha hb⟩
 end
 section
+def back73 (D : KerD45Data) (r t u : K[X]) : ℕ :=
+  rebate73 D r (t^2*u) - (u.natDegree + 9*t.natDegree)
+
+def earnedBack73 (D : KerD45Data) (r t u : K[X]) : ℕ :=
+  back73 D r t u + (u.natDegree + 9*t.natDegree)
+
+def gain73 (D : KerD45Data) (r t u : K[X]) (v : L) : ℕ :=
+  20000000 * (refund73 D r (t^2*u) v - (ord v u + 9*ord v t))
+
+theorem earnedBack73_eq (D : KerD45Data) (r t u : K[X]) :
+    earnedBack73 D r t u = max (rebate73 D r (t^2*u)) (u.natDegree+9*t.natDegree) := by
+  unfold earnedBack73 back73
+  omega
+
+theorem rebate_mono73 (D : KerD45Data) (r pole : K[X]) :
+    rebate49 D r pole ≤ rebate73 D r pole :=
+  by
+    unfold rebate49 rebate73
+    apply Finset.sum_le_sum
+    intro v _
+    exact le_max_left _ _
+
+theorem refund73_sum (D : KerD45Data) (r pole : K[X]) (S : Finset L) :
+    (∑v∈S, refund73 D r pole v) ≤ rebate73 D r pole := by
+  let V := (D.ResY.map ι).roots.toFinset
+  apply le_trans (Finset.sum_le_sum_of_subset (show S ⊆ V ∪ S from Finset.subset_union_right))
+  apply le_of_eq
+  symm
+  apply Finset.sum_subset (show V ⊆ V ∪ S from Finset.subset_union_left)
+  intro v _ hv
+  have zr : ord v D.ResY = 0 := by
+    unfold ord
+    rw [← count_roots]
+    exact Multiset.count_eq_zero.mpr (fun hm => hv (Multiset.mem_toFinset.mpr hm))
+  have no : ¬Guard73 D r pole v := by
+    intro h
+    have := h.2.2.1
+    rw [re49, zr] at this
+    omega
+  have old := refund49_sum D r pole (insert v V)
+  change (∑z∈insert v V, refund49 D r pole z) ≤ ∑z∈V, refund49 D r pole z at old
+  rw [Finset.sum_insert hv] at old
+  rw [refund73, if_neg no]
+  omega
+
+theorem upgrade73 {v : L}
+    (better : refund49 D r (t^2*u) v < refund73 D r (t^2*u) v) :
+    Guard73 D r (t^2*u) v ∧ refund73 D r (t^2*u) v = 10 := by
+  unfold refund73 at *
+  split at better <;> rename_i h
+  · rw [if_pos h]
+    exact ⟨h,by omega⟩
+  · omega
+
+include a in
+theorem units73 {v : L} (hr : ord v r = 0) (hp : ord v (t^2*u) = 0) :
+    openAt r t v ∧ ord v u = 0 ∧ ord v t = 0 ∧ ord v g = 0 ∧
+    fee r t u g v = 0 ∧ take r t u g v = 0 := by
+  rw [ord_add v (mul_ne_zero (pow_ne_zero _ a.tn) a.un), ord_pow v a.tn] at hp
+  have nt : ord v t = 0 := by omega
+  have nz (p : K[X]) (pn : p ≠ 0) (po : ord v p = 0) : zmap v p ≠ 0 := by
+    intro z
+    have h : 0 < ord v p := (rootMultiplicity_pos (mapped pn)).mpr z
+    omega
+  have op : openAt r t v := ⟨nz r a.rn hr, nz t a.tn nt⟩
+  obtain ⟨_,uo⟩ := a.rzero v op.1
+  obtain ⟨_,go⟩ := a.tzero v op.2
+  exact ⟨op,uo,nt,go,(a.empty v op).1,(a.empty v op).2.1⟩
+
+private theorem value73 (b : ℕ) :
+    let V : ℤ := (if b = 1 then 100000 else 0) - 70500
+    (70500:ℤ)^2 ≤ V*V + 4100000000*(b:ℤ) := by
+  by_cases e : b = 1
+  · subst b
+    norm_num
+  · simp only [if_neg e]
+    norm_num
+
+set_option maxRecDepth 18000 in
+include a in
+theorem grid73 (ct:ChartNative47 D) (i:I) (cap:D.k i≤3) (C:Finset I) (lo:∀j∈C,D.k j=0) :
+  ∃ (d:Slot47) (c:ℕ),c=0∧(t.eval (BinaryIRSProfile.domain i)=0→d=Slot47.blank) ∧
+  (i∈C→∀j∈U,d.cnt j j≤ ord (x i) (hval D P S t j)) ∧
+  d.d.cost+gain73 D r t u (x i)+10000^2*fee r t u g (x i)+3050000000*zero D i+1420000000*one D i+2580250000*pilot D t i+820250000*flag (i∈C) ≤
+   10000^2*rootMultiplicity (x i) (resultant47 D)+3870250000+3229750000*three D i+200000*c ∧
+  (i∈regular D → [y D i]∈d.d.keys∧d.d.wt [y D i]=70500∧∀j∈U,
+   (70500:ℤ)^2≤d.value j [y D i]*d.value j [y D i]+4100000000*(kept50 D P S t j C i:ℤ)) ∧
+  (t.eval (BinaryIRSProfile.domain i)≠0 →
+   (D.k i=3 → [y D i]∈d.d.keys∧d.d.wt [y D i]=100000∧∀j∈U,d.scored j [y D i]→i∈fitsProjective47 D (P j) (S j*t) t) ∧
+   (D.k i=1 → [y D i]∈d.d.keys∧40500≤d.d.wt [y D i]∧∀j∈U,d.scored j [y D i]→i∈fitsProjective47 D (P j) (S j*t) t)) ∧
+  (∀j∈U,10000*ord (x i) (hval D P S t j)+40500*kept50 D P S t j C i+9500*three D i+c ≤
+    d.credit j+10000*take r t u g (x i) ∧
+    d.cnt j j+2*kept50 D P S t j C i≤ord (x i) (hval D P S t j)+4*(zero D i+one D i)) ∧
+  (∀j∈U,∀k∈U,j≠k→ d.cnt j k+ord (x i) r≤ ord (x i) (dif P S j k)):=by
+  by_cases up : refund49 D r (t^2*u) (x i) < refund73 D r (t^2*u) (x i)
+  · obtain ⟨⟨hr,hp,_,ok⟩,ten⟩ := upgrade73 up
+    obtain ⟨_,uo,to',_,fz,tz⟩ := a.units73 hr hp
+    obtain ⟨d,hit,grid,branch,cost,earn,pair⟩ := ok a ct hr hp
+    rcases branch with ⟨_,away,_⟩ | ⟨rfl,j,hj,two,rfl,key,wt,score⟩
+    · exact (away ⟨i,rfl⟩).elim
+    have ij := x_inj hj
+    subst j
+    have tn := a.clear i two.ge
+    have ci : i ∉ C := fun hi => (by decide : (2:ℕ) ≠ 0) (two.symm.trans (lo i hi))
+    have kept (j : K) : kept50 D P S t j C i = getFit D P S t j i := by
+      simp [kept50,getFit,ci]
+    have z0 : zero D i = 0 := by simp [zero,flag,two]
+    have o0 : one D i = 0 := by simp [one,flag,two]
+    have t0 : three D i = 0 := by simp [three,flag,two]
+    have p0 : pilot D t i = 0 := by simp [pilot,flag,two]
+    have c0 : flag (i∈C) = 0 := by simp [flag,ci]
+    have gain : gain73 D r t u (x i) = 200000000 := by
+      simp only [gain73,ten,uo,to',mul_zero,add_zero,Nat.sub_zero]
+      <;> norm_num
+    refine ⟨d,0,rfl,fun z => (tn z).elim,fun h => (ci h).elim,?_,?_,?_,?_,?_⟩
+    · as_aux_lemma =>
+        simp only [gain,fz,z0,o0,t0,p0,c0,mul_zero,add_zero,
+          show (10000:ℕ)^2 = 100000000 by decide]
+        simpa only [mul_one] using cost
+    · intro _
+      refine ⟨key,wt,?_⟩
+      intro j hj
+      as_aux_lemma =>
+        simp only [Slot47.value,wt,kept,score j hj]
+        exact value73 _
+    · intro _
+      exact ⟨fun h => ((by decide : (2:ℕ) ≠ 3) (two.symm.trans h)).elim,
+        fun h => ((by decide : (2:ℕ) ≠ 1) (two.symm.trans h)).elim⟩
+    · intro j hj
+      as_aux_lemma =>
+        simpa only [kept,t0,tz,z0,o0,mul_zero,add_zero] using earn j hj
+    · simpa only [hr,add_zero] using pair
+  · have eq : gain73 D r t u (x i) = gain49 D r t u (x i) := by
+      have hh := le_antisymm (not_lt.mp up)
+        (show refund49 D r (t^2*u) (x i) ≤ refund73 D r (t^2*u) (x i) from le_max_left _ _)
+      rw [gain73,gain49,hh]
+    simp only [eq]
+    exact a.grid50 ct i cap C lo
+
+include a in
+theorem finite_out73 (ct:ChartNative47 D) (v:L) :
+  ∃d:Slot47,(zmap v t=0→d=Slot47.blank)∧(v∉Finset.univ.image x → d.d.cost+gain73 D r t u v+10000^2*fee r t u g v≤10000^2*rootMultiplicity v (resultant47 D) ∧
+   (∀i∈U,10000*ord v (hval D P S t i)≤ d.credit i+10000*take r t u g v ∧
+    d.cnt i i≤ ord v (hval D P S t i)) ∧
+   (∀i∈U,∀j∈U,i≠j→ d.cnt i j+ord v r≤ ord v (dif P S i j))):=by
+  by_cases hv : v ∈ Finset.univ.image x
+  · exact ⟨Slot47.blank,fun _ => rfl,fun hn => (hn hv).elim⟩
+  by_cases up : refund49 D r (t^2*u) v < refund73 D r (t^2*u) v
+  · obtain ⟨⟨hr,hp,_,ok⟩,ten⟩ := upgrade73 up
+    obtain ⟨op,uo,to',_,fz,tz⟩ := a.units73 hr hp
+    obtain ⟨d,hit,grid,branch,cost,earn,pair⟩ := ok a ct hr hp
+    rcases branch with ⟨rfl,_,miss⟩ | ⟨_,j,hj,_⟩
+    · refine ⟨d,fun ht => (op.2 ht).elim,fun _ => ⟨?_,?_,?_⟩⟩
+      · rw [gain73,ten,uo,to',fz]
+        norm_num at cost ⊢
+        exact cost
+      · simpa only [miss,tz,mul_zero,add_zero] using earn
+      · simpa only [hr,add_zero] using pair
+    · exact (hv (Finset.mem_image.mpr ⟨j,Finset.mem_univ _,hj.symm⟩)).elim
+  · obtain ⟨d,dry,old⟩ := a.finite_out47 ct v
+    have hh := le_antisymm (not_lt.mp up)
+      (show refund49 D r (t^2*u) v ≤ refund73 D r (t^2*u) v from le_max_left _ _)
+    refine ⟨d,dry,fun _ => ?_⟩
+    simpa only [gain73,hh,gain49] using old
+
 structure Ledger (U:Finset K) (D:KerD45Data) (P S:K→ K[X]) (r t u g:K[X]) (ix:ℕ) (C:Finset I) where
  d:Option L→ Slot47
  c:I→ℕ
@@ -2007,7 +2081,7 @@ structure Ledger (U:Finset K) (D:KerD45Data) (P S:K→ K[X]) (r t u g:K[X]) (ix:
     10000*(heightH D S t ix i-(hval D P S t i).natDegree)≤(d none).credit i+10000*l ∧
     (d none).cnt i i≤ heightH D S t ix i-(hval D P S t i).natDegree
  inp:∀i∈U,∀j∈U,i≠j→(d none).cnt i j≤ width S t ix i j-(dif P S i j).natDegree
- spend:∀i,(d (some (x i))).d.cost+gain49 D r t u (x i)+10000^2*fee r t u g (x i)+3050000000*zero D i+1420000000*one D i+2580250000*pilot D t i+820250000*flag (i∈C) ≤
+ spend:∀i,(d (some (x i))).d.cost+gain73 D r t u (x i)+10000^2*fee r t u g (x i)+3050000000*zero D i+1420000000*one D i+2580250000*pilot D t i+820250000*flag (i∈C) ≤
    10000^2*rootMultiplicity (x i) (resultant47 D)+3870250000+3229750000*three D i+200000*c i
  mark:∀i,i∈regular D → [y D i]∈(d (some (x i))).d.keys∧(d (some (x i))).d.wt [y D i]=70500∧∀j∈U,
    (70500:ℤ)^2≤(d (some (x i))).value j [y D i]*(d (some (x i))).value j [y D i]+4100000000*(kept50 D P S t j C i:ℤ)
@@ -2020,7 +2094,7 @@ structure Ledger (U:Finset K) (D:KerD45Data) (P S:K→ K[X]) (r t u g:K[X]) (ix:
     (d (some (x i))).credit j+10000*take r t u g (x i) ∧
     (d (some (x i))).cnt j j+2*kept50 D P S t j C i≤ord (x i) (hval D P S t j)+4*(zero D i+one D i)
  atp:∀i,∀j∈U,∀k∈U,j≠k→(d (some (x i))).cnt j k+ord (x i) r≤ ord (x i) (dif P S j k)
- out:∀v∉Finset.univ.image x,(d (some v)).d.cost+gain49 D r t u v+10000^2*fee r t u g v≤10000^2*rootMultiplicity v (resultant47 D) ∧
+ out:∀v∉Finset.univ.image x,(d (some v)).d.cost+gain73 D r t u v+10000^2*fee r t u g v≤10000^2*rootMultiplicity v (resultant47 D) ∧
    (∀i∈U,10000*ord v (hval D P S t i)≤(d (some v)).credit i+10000*take r t u g v ∧
     (d (some v)).cnt i i≤ ord v (hval D P S t i)) ∧
    (∀i∈U,∀j∈U,i≠j→(d (some v)).cnt i j+ord v r≤ ord v (dif P S i j))
@@ -2039,8 +2113,8 @@ include a
 theorem ledger (ct:ChartNative47 D) (cap:∀i,D.k i≤3) (ready:InfReady D ix) (C:Finset I) (lo:∀j∈C,D.k j=0) :
   Nonempty (Ledger U D P S r t u g ix C):=by
  obtain ⟨de,l,lc,inf,ina,inp⟩:=a.infinite47 ready
- choose q0 c cz dry low sp mk mk13 er ap using fun i=>a.grid50 ct i (cap i) C lo
- choose q1 _ out using fun v=>a.finite_out47 ct v
+ choose q0 c cz dry low sp mk mk13 er ap using fun i=>a.grid73 ct i (cap i) C lo
+ choose q1 _ out using fun v=>a.finite_out73 ct v
  obtain ⟨d,hd,hx,hy⟩:=assemble x x_inj de q0 q1
  refine ⟨d,c,cz,?_,?_,l,lc,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
  ·intro i;rw[hx];exact dry i
@@ -2053,7 +2127,7 @@ theorem ledger (ct:ChartNative47 D) (cap:∀i,D.k i≤3) (ready:InfReady D ix) (
  ·intro i;rw[hx];exact mk13 i
  ·intro i;rw[hx];exact er i
  ·intro i;rw[hx];exact ap i
- ·intro v hv;rw[hy v hv];exact out v
+ ·intro v hv;rw[hy v hv];exact out v hv
 end
 section
 variable {M:Finset L}
@@ -2070,7 +2144,7 @@ theorem fits_sum (D:KerD45Data) (P S:K→ K[X]) (t:K[X]) (j:K) :
  simp only[kept50,flag_sum,good,Finset.filter_mem_eq_inter,Finset.univ_inter]
 include w
 theorem left49 (ct:ChartNative47 D) :
-  b.funds M+20000000*back49 D r t u+10000^2*(20*r.natDegree+9*u.natDegree+19*t.natDegree+6*g.natDegree+9*b.l)+
+  b.funds M+20000000*back73 D r t u+10000^2*(20*r.natDegree+9*u.natDegree+19*t.natDegree+6*g.natDegree+9*b.l)+
    3050000000*D.n0+1420000000*D.n1+2580250000*Tloss47 D t+820250000*C.card ≤
   10000^2*(R D+20*ix)+3870250000*2097152+3229750000*D.n3+200000*b.charge:=by
  have grid:=Finset.sum_le_sum (s:=Finset.univ) fun i _=>b.spend i
@@ -2082,15 +2156,15 @@ theorem left49 (ct:ChartNative47 D) :
  have deg:(resultant47 D).natDegree≤ R D:=ct.rd
  have inf:=b.inf
  rw[funds,charge,split_inf,split_fin M w.grid]
- have cash:20000000*back49 D r t u≤∑v∈M,gain49 D r t u v:=by
-  simp only[gain49,←Finset.mul_sum]
+ have cash:20000000*back73 D r t u≤∑v∈M,gain73 D r t u v:=by
+  simp only[gain73,←Finset.mul_sum]
   apply Nat.mul_le_mul_left
-  unfold back49
-  have rr:rebate49 D r (t^2*u)≤∑v∈M,refund49 D r (t^2*u) v:=
+  unfold back73
+  have rr:rebate73 D r (t^2*u)≤∑v∈M,refund73 D r (t^2*u) v:=
    Finset.sum_le_sum_of_subset w.cash
   have le (a b:ℕ):a≤ a-b+b:=by omega
   have de:=Finset.sum_le_sum (s:=M) fun v _=>le
-   (refund49 D r (t^2*u) v) (ord v u+9*ord v t)
+   (refund73 D r (t^2*u) v) (ord v u+9*ord v t)
   simp only[Finset.sum_add_distrib,←Finset.mul_sum] at de
   have ut:=upto_ord M u
   have tt:=upto_ord M t
@@ -2133,7 +2207,7 @@ section
 def sites (M:Finset L):=active (places M) fun v=>(b.d v).d
 def row (j:K) (k:Coord L):=(b.d k.1).value j k.2
 def bad (D:KerD45Data):=D.n0+D.n1+D.n3
-theorem bad_cap (ar:Area D):bad D≤88702:=by
+theorem bad_cap (ar:Area D):bad D≤92088:=by
  obtain ⟨l,h,e,_⟩:=ar
  rw[bad]
  omega
@@ -2174,7 +2248,7 @@ def rate (D:KerD45Data) (r t u:K[X]) (ix loss:ℕ) (s:ℤ) (drop:ℕ):Prop :=
   7000000*((D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+
   8000000000*(r.natDegree:ℤ)+9500000000*(t.natDegree:ℤ)+8400000000*(ix:ℤ)+
   1100000000*((HeightSlack47 D ix:ℤ)+(u.natDegree:ℤ))+8100000000*(loss:ℤ) ≤
-  s*10000000000+2580250000*(Tloss47 D t:ℤ)+820250000*(drop:ℤ)+20000000*(back49 D r t u:ℤ)
+  s*10000000000+2580250000*(Tloss47 D t:ℤ)+820250000*(drop:ℤ)+20000000*(back73 D r t u:ℤ)
 def bill (M:Finset L) (j:K):ℤ :=
  (b.funds M:ℤ)+10000000000*((width S t ix j j:ℤ)-(r.natDegree:ℤ))-200000*(b.reward M j:ℤ)
 variable {s:ℤ} (ct:ChartNative47 D) (ok:rate D r t u ix loss s C.card)
@@ -2491,9 +2565,9 @@ noncomputable def drop50 (g:Model u₀ u₁ q):=Finset.univ.filter fun i=>u.devi
 theorem shifted_fits47 (x:Pin f w g P Az) {a y:K} (ha:a∈u.V) (hy:y∈u.V)
   (sn:IsCoprime (p.r y) Ndom) (td:v.t.natDegree=0)
   {A:K[X]} (move:u.shift47 a y=u.denom y*A):
-  1477220≤((fitsProjective47 (x.d a (u.good a ha).mem).D A 1 1)\u.drop50 g).card+(u.bad47 x y).card:=by
+  1477140≤((fitsProjective47 (x.d a (u.good a ha).mem).D A 1 1)\u.drop50 g).card+(u.bad47 x y).card:=by
  let d:=x.d y (u.good y hy).mem
- have n:1477220≤(Az y).card:=by rw[←d.fitSet];have:=d.D.hAz_card;unfold B6407HybridP64.A at this;omega
+ have n:1477140≤(Az y).card:=by rw[←d.fitSet];have:=d.D.hAz_card;unfold B6407HybridP64.A at this;omega
  have sub:Az y ⊆ fitsProjective47 (x.d a (u.good a ha).mem).D A 1 1 \u.drop50 g ∪u.bad47 x y:=by
   intro i hi
   by_cases t:u.deviation47 g i=0

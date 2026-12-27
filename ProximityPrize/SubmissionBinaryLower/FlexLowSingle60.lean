@@ -24,9 +24,11 @@ variable {D:KerD45Data}
 open B6407Prefix B6407Prefix.N47 B6407Prefix.Sphere47
 open Darboux51.Push
 namespace Twin
-noncomputable def unit60 (e:ℕ):ℝ:=(if e=13 then 45/2 else if e=14 then 21 else 27)/3
+variable [pricing : Pricing72]
+noncomputable def unit60 (e:ℕ):ℝ:=if e=13 then 6 else if e=14 then (if pricing.useB then 6 else 13/2) else 9
+theorem unit60_eq72 (e:ℕ) : unit60 e = (price72 e).unit := unitPrice72_eq72 e
 noncomputable def extra60 (D:KerD45Data) (i:I) (q e:ℕ):ℝ:=
- if markFour51 D i∧q≤2 then 22-unit60 e else 0
+ if markFour51 D i∧q≤2 then 2*unit60 e else 0
 variable {s:KerD45Syzygy D} (f:Twin s)
 include f
 theorem m4All60 (ct:ChartNative47 D) (i:I) (hi:2≤ D.k i) (cap:D.k i≤3) (d e:ℕ) (he:13≤e) (high:e≤15)
@@ -35,7 +37,7 @@ theorem m4All60 (ct:ChartNative47 D) (i:I) (hi:2≤ D.k i) (cap:D.k i≤3) (d e:
    tag60 e*(if i∈tags47 D then (1:ℝ) else 0)+
    unit60 e*(((f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain i):ℝ)-
     11*(if 3≤ D.k i then 1 else 0))+
-    (if e=14 then 273/8 else 37)*(if 3≤ D.k i then 1 else 0)+
+    grossPeak72 e*(if 3≤ D.k i then 1 else 0)+
    extra60 D i ((f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain i)) e:=by
   let x:=BinaryIRSProfile.domain i
   let l:=X-C x
@@ -63,7 +65,7 @@ theorem m4All60 (ct:ChartNative47 D) (i:I) (hi:2≤ D.k i) (cap:D.k i≤3) (d e:
    dsimp only[q,x] at hq'
    rw[if_pos h3]
    refine le_trans ?_ (le_add_of_nonneg_right exn)
-   rcases show d=0∨d=1 by omega with rfl|rfl<;>norm_num[debt60,unit60]<;>split_ifs<;>linarith only[hq']
+   rcases show d=0∨d=1 by omega with rfl|rfl<;>norm_num[debt60,unitPrice72,grossPeak72,unit60]<;>split_ifs<;>linarith only[hq']
   rw[if_neg h3]
   by_cases m:markFour51 D i
   case neg=>
@@ -87,11 +89,11 @@ theorem m4All60 (ct:ChartNative47 D) (i:I) (hi:2≤ D.k i) (cap:D.k i≤3) (d e:
    rw[hd]
    by_cases one:q≤2
    ·dsimp only[q,x] at one
-    norm_num[debt60,extra60,unit60,m,one]<;>split_ifs<;>linarith only[hq']
+    norm_num[debt60,unitPrice72,grossPeak72,extra60,unit60,m,one]<;>split_ifs<;>linarith only[hq']
    have h2:(3:ℝ)≤q:=by exact_mod_cast (by omega:3≤q)
    dsimp only[q,x] at h2
    refine le_trans ?_ (le_add_of_nonneg_right exn)
-   norm_num[debt60,unit60];split_ifs<;>linarith only[h2]
+   norm_num[debt60,unitPrice72,grossPeak72,unit60];split_ifs<;>linarith only[h2]
   refine le_trans ?_ (le_add_of_nonneg_right exn)
   have hh:3≤ q:=f.m4Triple i hi m ((dvd_pow_self _ hd).trans (div 2))
   have ht:3*d≤ q+4:=f.m4Tall i d div
@@ -99,13 +101,13 @@ theorem m4All60 (ct:ChartNative47 D) (i:I) (hi:2≤ D.k i) (cap:D.k i≤3) (d e:
   have ht':3*(d:ℝ)≤ q+4:=by exact_mod_cast ht
   dsimp only[q,x] at hq' ht'
   by_cases d1:d=1
-  ·norm_num[debt60,unit60,d1,h3]<;>split_ifs<;>linarith only[hq']
+  ·norm_num[debt60,unitPrice72,grossPeak72,unit60,d1,h3]<;>split_ifs<;>linarith only[hq']
   by_cases deep:deepFour54 D i d
   ·have s0:(3:ℝ)*d≤q:=by exact_mod_cast f.deepCost54 i hi d deep div
    dsimp only[q,x] at s0
-   norm_num[debt60,unit60,hd,d1,deep]
+   norm_num[debt60,unitPrice72,grossPeak72,unit60,hd,d1,deep]
    split_ifs<;>linarith only[s0]
-  norm_num[debt60,unit60,hd,d1,deep]
+  norm_num[debt60,unitPrice72,grossPeak72,unit60,hd,d1,deep]
   split_ifs<;>linarith only[hq',ht']
 end Twin
 end
@@ -147,6 +149,7 @@ local notation "W₀" => (1048575+ix)
 local notation "H₀" => (4*(1048575+ix)+cost D)
 local notation "h₀" => (D.f1.map μ)
 open Twin (unit60 extra60)
+variable [pricing : Pricing72]
 def excess60 (x:Option L):ℝ:=
  let z:ℝ:=zFlex60 t.tier.e
  let n:ℝ:=Fintype.card (↥t.labels)
@@ -202,7 +205,7 @@ theorem single60 (clear:∀j:I,2≤ D.k j→ T.eval (BinaryIRSProfile.domain j)�
    tag60 t.tier.e*(if j∈tags47 D then (1:ℝ) else 0)+
    unit60 t.tier.e*(((f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain j):ℝ)-
     11*(if 3≤ D.k j then 1 else 0))+
-    (if t.tier.e=14 then 273/8 else 37)*(if 3≤ D.k j then 1 else 0)+
+    grossPeak72 t.tier.e*(if 3≤ D.k j then 1 else 0)+
    extra60 D j ((f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain j)) t.tier.e:=by
   letI:Nonempty (↥t.labels):=Finset.card_pos.mp (lt_of_lt_of_le (by decide:0<70000000) t.n) |>.to_subtype
   let x:=some (point j)
@@ -540,6 +543,7 @@ local notation "E" => FractionRing L[X]
 local notation "φ" => algebraMap L[X] E
 local notation "V("y")" => eval₂RingHom φ y
 variable {d:Hasse (FractionRing L[X])} (N:Native (F:=L) d)
+variable [pricing : Pricing72]
 include N in
 theorem Bench.five60 [Infinite L] {I:Type} [Fintype I] [Nonempty I]
   {h f B:L[X][X]} {e g:ℕ} {P Q:I→ L[X]}
@@ -554,13 +558,13 @@ theorem Bench.five60 [Infinite L] {I:Type} [Fintype I] [Nonempty I]
   (y:I→ FractionRing L[X]) (ye:∀i,φ (Q i)*y i=φ (P i))
   (slo:∀i,V(y i) f=V(y i) h*d.d1 (y i))
   (recov:∀i,V(y i) B=φ r*(V(y i) h^3*d.d2 (y i))):
-  scope60 h B e P Q a p g≤6:=by
+  scope60 h B e P Q a p g≤unitPrice72 e:=by
  have tr:=makeTrial (w:=4) v.hd v.hit (slope4 src pr x)
  by_cases gh:1<g
  ·have kh(i:I):X^(a i)∣form h 4 (P i) (Q i):=by
    rw[v.eq];simpa using pow_rootMultiplicity_dvd (form h 4 (P i) (Q i)) (0:L)
   refine thick60 (v.repair (u:=0) (c:=0+1) (fun _=>pr) tr (fun _=>rfl) ?_)
-    (by omega) v.room he (by norm_num) (.inr (.inl gh))
+    (by omega) v.room he (by linarith only[unitPrice72_ge e]) (.inr (.inl gh))
   intro _
   simp only[PatchFee,pow_zero,map_one,one_mul]
   exact thickFix N x P Q a v.hd.le fd v.bd v.room v.qn v.pq
@@ -634,6 +638,7 @@ local notation "W₀" => (1048575+ix)
 local notation "H₀" => (4*(1048575+ix)+cost D)
 local notation "h₀" => (D.f1.map μ)
 open Twin (unit60 extra60)
+variable [pricing : Pricing72]
 set_option maxHeartbeats 1800000
 include NL in
 theorem singleNet60 (clear:∀j:I,2≤ D.k j→ T.eval (BinaryIRSProfile.domain j)≠0)
@@ -642,7 +647,7 @@ theorem singleNet60 (clear:∀j:I,2≤ D.k j→ T.eval (BinaryIRSProfile.domain 
    tag60 t.tier.e*(if j∈tags47 D then (1:ℝ) else 0)+
    unit60 t.tier.e*(((f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain j):ℝ)-
     11*(if 3≤ D.k j then 1 else 0))+
-    (if t.tier.e=14 then 273/8 else 37)*(if 3≤ D.k j then 1 else 0):=by
+    grossPeak72 t.tier.e*(if 3≤ D.k j then 1 else 0):=by
   by_cases small:markFour51 D j∧(f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain j)≤2
   case neg =>
    have u:=t.single60 NL clear f j hj
@@ -687,7 +692,7 @@ theorem singleNet60 (clear:∀j:I,2≤ D.k j→ T.eval (BinaryIRSProfile.domain 
   have cn:0≤tag60 t.tier.e*(if j∈tags47 D then (1:ℝ) else 0):=mul_nonneg nn (by split<;>norm_num)
   rw[mul_zero,sub_zero,mul_zero,add_zero]
   apply le_trans _ (le_add_of_nonneg_left cn)
-  unfold unit60
+  unfold unit60 unitPrice72
   split_ifs<;>linarith only[mn']
 end Survey
 end Field44
@@ -765,6 +770,7 @@ theorem trialTwo63 (fd:f.natDegree≤5)
  apply no
  simpa using (le_rootMultiplicity_iff (a:=(0:L)) nn).mp (show 3≤(f.eval T).rootMultiplicity 0 by omega)
 
+variable [pricing : Pricing72]
 theorem lowProjected63 [Infinite L] (r:Repair h B e P Q a p w 0 0 0)
  (sh:shared53 P Q p) (fd:f.natDegree≤5)
  (pay:∀i,X^(a i)∣form f 5 (P i) (Q i)) (tr:Trial f 5 P Q p 2):
@@ -800,6 +806,7 @@ local notation "V("y")" => eval₂RingHom φ y
 variable {d:Hasse (FractionRing L[X])} (N:Native (F:=L) d)
 variable {I:Type} [Fintype I] {h H f B:L[X][X]} {e d₀ g w c:ℕ} {P Q:I→ L[X]}
   {a p:I→ℕ} {x:L} {z:ℝ}
+variable [pricing : Pricing72]
 include N in
 theorem Bench.lowQuote60 [Nonempty I] [Infinite L] (v:Bench h B e P Q a p x g)
   (he:e≤15)
@@ -814,9 +821,9 @@ theorem Bench.lowQuote60 [Nonempty I] [Infinite L] (v:Bench h B e P Q a p x g)
   (y:I→ FractionRing L[X]) (ye:∀i,φ (Q i)*y i=φ (P i))
   (slo:∀i,V(y i) f=V(y i) h*d.d1 (y i))
   (recov:∀i,V(y i) B=φ r*(V(y i) h^3*d.d2 (y i)))
-  (reward:ℝ) (paid:reward=0∨reward=1∧A₄.eval 0=0∧(B.coeff e).eval 0=0∧∀i,(Q i).eval 0≠0):
-  lowScope60 h B e P Q a p g+reward≤lowBase60 e+lowMarker60 d₀ A₂ h x+
-   (if e=13 then (45/2:ℝ) else if e=14 then 21 else 27)*d₀:=by
+  (reward:ℝ) (only13:reward≠0→e=13) (paid:reward=0∨reward=1∧A₄.eval 0=0∧(B.coeff e).eval 0=0∧∀i,(Q i).eval 0≠0):
+  lowScope60 h B e P Q a p g+reward≤lowBase60 e+lowMarker60 e d₀ A₂ h x+
+   (3*unitPrice72 e)*d₀:=by
  obtain ⟨v',eq,_⟩:=v.toWall.reduce fac
  have unique:=forced53 N src ex fe v.pq ye slo v.hit
  have kh(i:I):X^(a i)∣form h 4 (P i) (Q i):=by
@@ -829,14 +836,13 @@ theorem Bench.lowQuote60 [Nonempty I] [Infinite L] (v:Bench h B e P Q a p x g)
   have paid:=valForm (h:=h) (k:=a i) qe (v.qn i) (ye i) v.hd.le (kh i)
   have pp:=paid.mul (regular12 N yf).1
   exact pp
- have nn:=lowMarkerNN60 d₀ A₂ h x
- have lift (fee:lowScope60 h B e P Q a p g≤lowCorePrice62 e+lowMarker60 d₀ A₂ h x+
-      (if e=13 then (45/2:ℝ) else if e=14 then 21 else 27)*d₀):
-    lowScope60 h B e P Q a p g+reward≤lowBase60 e+lowMarker60 d₀ A₂ h x+
-      (if e=13 then (45/2:ℝ) else if e=14 then 21 else 27)*d₀:=by
+ have nn:=lowMarkerNN60 e d₀ A₂ h x
+ have lift (fee:lowScope60 h B e P Q a p g≤lowCorePrice62 e+lowMarker60 e d₀ A₂ h x+
+      (3*unitPrice72 e)*d₀):
+    lowScope60 h B e P Q a p g+reward≤lowBase60 e+lowMarker60 e d₀ A₂ h x+
+      (3*unitPrice72 e)*d₀:=by
    have r1:reward≤1:=by rcases paid with u|⟨u,_⟩<;>rw[u]<;>norm_num
-   unfold lowBase60 lowCorePrice62 at *
-   split_ifs at * <;>linarith only[fee,r1]
+   linarith only[fee,lowCoreWithReward72 e reward only13 r1]
  by_cases lo:0<d₀
  ·apply lift
   by_cases cc:X^3∣h.eval (C x)
@@ -863,7 +869,7 @@ theorem Bench.lowQuote60 [Nonempty I] [Infinite L] (v:Bench h B e P Q a p x g)
  subst d₀
  have same:h=H:=by simpa using fac
  subst H
- have base:lowCorePrice62 e≤lowCorePrice62 e+lowMarker60 0 A₂ h x+ (if e=13 then (45/2:ℝ) else if e=14 then 21 else 27)*(0:ℕ):=by
+ have base:lowCorePrice62 e≤lowCorePrice62 e+lowMarker60 e 0 A₂ h x+ (3*unitPrice72 e)*(0:ℕ):=by
   rw[Nat.cast_zero,mul_zero,add_zero]
   exact le_add_of_le_of_nonneg le_rfl nn
  by_cases two:X^2∣h.eval (C x)
@@ -907,7 +913,7 @@ theorem Bench.lowQuote60 [Nonempty I] [Infinite L] (v:Bench h B e P Q a p x g)
        ·exact right_ne_zero_of_mul (hit ▸ t)
        exact t
       exact (valForm (h:=h) (k:=a k) q (v.qn k) (ye k) v.hd.le (kh k)).down lb
-     have r:=pairQuote69 N rr src two thick fe fe3 fd v.hd.le v.pq ye slo v.hit ⟨i,ip,high3⟩ taller
+     have r:=pairQuote69 N rr src two thick fe fe3 fd v.hd.le v.pq ye slo recov v.hit ⟨i,ip,high3⟩ taller
       (zFlex60 13/Fintype.card I) reward (by
        rcases paid with eq|⟨eq,lo,hi,qu⟩
        ·exact .inl eq
@@ -947,7 +953,7 @@ theorem Bench.lowQuote60 [Nonempty I] [Infinite L] (v:Bench h B e P Q a p x g)
   rw[X_dvd_iff,coeff_zero_eq_eval_zero,src] at h0
   simp [a4,a2] at h0
   simp [src,a4,a2,h0]
- have lift':lowCorePrice62 e≤lowBase60 e:=by unfold lowCorePrice62 lowBase60;split_ifs<;>norm_num
+ have lift':=lowCore_le_lowBase72 e
  have r0:reward=0:=paid.resolve_right (fun h=>ne h.2.1)
  rw[r0,add_zero]
  have sh:=unique thick.1 thick.2
@@ -981,13 +987,15 @@ theorem Bench.lowQuote60 [Nonempty I] [Infinite L] (v:Bench h B e P Q a p x g)
  by_cases m:X^2∣A₂∧X^4∣h.eval (C x)
  case neg=>
   have tr:=makeTrial (w:=3) v.hd v.hit (slope3 (x:=x) src (fun a b=>m ⟨a,b⟩))
-  refine le_trans (v.lowCore60 he fac pr tr (.inr gg) nn (ρ:=1/2) (.inr (.inr (.inl ⟨rfl,rfl,rfl,sh⟩))) fd fp fa (by intro;omega)) (by linarith only[lift'])
+  have plus:0≤lowMarker60 e 0 A₂ h x+(lowBase60 e-lowCorePrice62 e):=by linarith only[nn,lift']
+  refine le_trans (v.lowCore60 he fac pr tr (.inr gg) plus (ρ:=1/2) (.inr (.inr (.inl ⟨rfl,rfl,rfl,by linarith only[nn],sh⟩))) fd fp fa (by intro;omega)) (by linarith)
  have tr:=makeTrial (w:=4) v.hd v.hit (slope4 src pr x)
- have extra:8≤lowMarker60 0 A₂ h x+1:=by
+ have extra:unitPrice72 e≤lowMarker60 e 0 A₂ h x:=by
   simp[lowMarker60,m]
-  split<;>norm_num
- refine le_trans (v.lowCore60 he fac pr tr (.inr gg) (show 0≤lowMarker60 0 A₂ h x+1 by linarith only[nn]) (ρ:=1/2)
-   (.inr (.inr (.inr ⟨rfl,rfl,.inl extra,sh⟩))) fd fp fa (by intro;omega)) (by unfold lowCorePrice62 lowBase60;split_ifs<;>linarith)
+  split_ifs <;> unfold unitPrice72 <;> split_ifs <;> norm_num
+ have plus:0≤lowMarker60 e 0 A₂ h x+(lowBase60 e-lowCorePrice62 e):=by linarith only[nn,lift']
+ refine le_trans (v.lowCore60 he fac pr tr (.inr gg) plus (ρ:=1/2)
+   (.inr (.inr (.inr ⟨rfl,rfl,.inl (by linarith only[extra]),sh⟩))) fd fp fa (by intro;omega)) (by linarith)
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end
 end
@@ -1034,14 +1042,15 @@ local notation "W₀" => (1048575+ix)
 local notation "H₀" => (4*(1048575+ix)+cost D)
 local notation "h₀" => (D.f1.map μ)
 set_option maxHeartbeats 2000000
+variable [pricing : Pricing72]
 include NL in
 theorem lowSingle60 (j:I) (hj:D.k j=1)
   (cl:T.eval (BinaryIRSProfile.domain j)≠0)
   (reward:ℝ) (paid:reward=0∨reward=1∧(μ (D.gj 2)).eval (point j)=0∧t.tier.e=13∧μ (D.gj 2)∣A.coeff 13):
   ∃d:ℕ,(C (X^d):BiPoly L)∣Push.chart W₀ H₀ h₀ (some (point j))∧
    t.excess60 (some (point j))+reward≤lowBase60 t.tier.e+
-    (if d=0∧markFour51 D j then (if (X-C (BinaryIRSProfile.domain j))^3∣D.gj 1 then (23:ℝ) else 7) else 0)+
-    (if t.tier.e=13 then (45/2:ℝ) else if t.tier.e=14 then 21 else 27)*d:=by
+    (if d=0∧markFour51 D j then (if (X-C (BinaryIRSProfile.domain j))^3∣D.gj 1 then (23:ℝ) else unitPrice72 t.tier.e) else 0)+
+    (3*unitPrice72 t.tier.e)*d:=by
   letI:Nonempty (↥t.labels):=Finset.card_pos.mp
    (lt_of_lt_of_le (by decide:0<70000000) t.n) |>.to_subtype
   let x:=some (point j)
@@ -1133,7 +1142,8 @@ theorem lowSingle60 (j:I) (hj:D.k j=1)
    have w:=eval_eq_zero_of_dvd_of_eval_eq_zero dv e
    rw[eval_mul] at w
    exact mul_ne_zero rn tx w
-  have q:=b.lowQuote60 NL t.tier.high fac pr (tr_src51 j) ex fe fe3 (natDegree_map_le.trans t.ct.fc) fp clQ rk y ye sl recov reward rebate
+  have only13:reward≠0→t.tier.e=13:=fun hr=>(paid.resolve_left hr).2.2.1
+  have q:=b.lowQuote60 NL t.tier.high fac pr (tr_src51 j) ex fe fe3 (natDegree_map_le.trans t.ct.fc) fp clQ rk y ye sl recov reward only13 rebate
   dsimp only[x] at q fac
   simp only[lowMarker60,tr_type51] at q
   simp only[tr_eval51,tr_dvd51] at q

@@ -27,57 +27,43 @@ set_option maxRecDepth 6000
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 open B6430StrongFourthGates (moments_eq_affineMoments)
-private theorem g2_src_early:
-  affineMoments 1048575 4352 25372 4352 =
-   ![9472128,27475485952,0,28810093944375424,94021741587469196224,0,0,0]:=
+private theorem g2_src_prefix0:affineMoments 1048575 4352 25368 4352 = ![9472128,27475485952,0,28810093944375424,94021741587469196224,0,0,0]:=
  earlyVectorReceipt _ _ _ _ (by decide) (by decide) (by decide) _ (by decide +kernel)
-private theorem g2_src_full:
-  affineMoments 1048575 4352 25372 25372 =
-   ![100961678,1387147428022,0,1454527901542034634,24814607220199201409524,0,0,0]:=by
- apply extendPairReceipt 1048575 4352 25372 4352 10510 0 4353 0 4352 0 0 (by decide) _ _ g2_src_early
- ·intro j hj
-  constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
- ·intro j hj
-  constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
+private theorem g2_src_full:affineMoments 1048575 4352 25368 25368 = ![100944268,1386705745028,0,1454064763834480892,24802857648131198957528,0,0,0]:=by
+ apply extendPairReceipt 1048575 4352 25368 4352 10508 0 4353 0 4352 0 0 (by decide) _ _ g2_src_prefix0
+ ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
+ ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
  ·decide +kernel
 private theorem g2_src_moments:
-  moments 1048575 4352 25372 =
-   (100961678,1387147428022,1454527901542034634,24814607220199201409524):=by
+  moments 1048575 4352 25368 = (100944268,1386705745028,1454064763834480892,24802857648131198957528):=by
  rw[moments_eq_affineMoments,g2_src_full];rfl
-private theorem g2_cof_early:
-  affineMoments 1048575 4351 25367 4351 =
-   ![9467776,27456550400,0,28790238607404800,93935351016310011200,0,0,0]:=
+private theorem g2_cof_prefix0:affineMoments 1048575 4351 25363 4351 = ![9467776,27456550400,0,28790238607404800,93935351016310011200,0,0,0]:=
  earlyVectorReceipt _ _ _ _ (by decide) (by decide) (by decide) _ (by decide +kernel)
-private theorem g2_cof_full:
-  affineMoments 1048575 4351 25367 25367 =
-   ![100918900,1386283071100,0,1453621558621347192,24794244569910333500836,0,0,0]:=by
- apply extendPairReceipt 1048575 4351 25367 4351 10508 0 4352 0 4351 0 0 (by decide) _ _ g2_cof_early
- ·intro j hj
-  constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
- ·intro j hj
-  constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
+private theorem g2_cof_full:affineMoments 1048575 4351 25363 25363 = ![100901494,1385841576614,0,1453158618578552144,24782502327198640711514,0,0,0]:=by
+ apply extendPairReceipt 1048575 4351 25363 4351 10506 0 4352 0 4351 0 0 (by decide) _ _ g2_cof_prefix0
+ ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
+ ·intro j hj;constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
  ·decide +kernel
 private theorem g2_cof_moments:
-  moments 1048575 4351 25367 =
-   (100918900,1386283071100,1453621558621347192,24794244569910333500836):=by
+  moments 1048575 4351 25363 = (100901494,1385841576614,1453158618578552144,24782502327198640711514):=by
  rw[moments_eq_affineMoments,g2_cof_full];rfl
-theorem gate2_src_linear_eq (W q T:ℕ) (h:1048575*25371≤W) (r:q*25371≤T+1):
-  (linearDimension 1048575 W 4352 q T 25371 1:ℤ) =
-   ((W:ℤ)+1)*(((T:ℤ)+1)*100961678-q*1387147428022) -
-    (((T:ℤ)+1)*1454527901542034634-q*24814607220199201409524):=by
- have ss:=dimension_eq_moments 1048575 W 4352 q T 25371 1 (by decide) (by decide) h r
+theorem gate2_src_linear_eq (W q T:ℕ) (h:1048575*25367≤W) (r:q*25367≤T+1):
+  (linearDimension 1048575 W 4352 q T 25367 1:ℤ) =
+   ((W:ℤ)+1)*(((T:ℤ)+1)*100944268-q*1386705745028) -
+    (((T:ℤ)+1)*1454064763834480892-q*24802857648131198957528):=by
+ have ss:=dimension_eq_moments 1048575 W 4352 q T 25367 1 (by decide) (by decide) h r
  dsimp only at ss;rw[g2_src_moments] at ss;dsimp only at ss;zify at ss;linear_combination ss
 theorem gate2_cof_linear_eq (W WF q T H:ℕ) (hW:WF≤W) (hT:H≤T)
-  (h:1048575*25366≤W-WF) (r:q*25366≤T-H+1):
-  (linearDimension 1048575 (W-WF) 4351 q (T-H) 25366 2:ℤ) =
-   ((W:ℤ)-WF+2)*(((T:ℤ)-H+1)*100918900-q*1386283071100) -
-    (((T:ℤ)-H+1)*1453621558621347192-q*24794244569910333500836):=by
- have cs:=dimension_eq_moments 1048575 (W-WF) 4351 q (T-H) 25366 2 (by decide) (by decide) h r
+  (h:1048575*25362≤W-WF) (r:q*25362≤T-H+1):
+  (linearDimension 1048575 (W-WF) 4351 q (T-H) 25362 2:ℤ) =
+   ((W:ℤ)-WF+2)*(((T:ℤ)-H+1)*100901494-q*1385841576614) -
+    (((T:ℤ)-H+1)*1453158618578552144-q*24782502327198640711514):=by
+ have cs:=dimension_eq_moments 1048575 (W-WF) 4351 q (T-H) 25362 2 (by decide) (by decide) h r
  dsimp only at cs;rw[g2_cof_moments] at cs;dsimp only at cs;zify [hW,hT] at cs;linear_combination cs
 def priceWitness (q:ℕ):CapWitness:=
- ⟨true,2196,10777634214,272,84,428561,22533102969,(if q=1 then 33308640031 else 55351864519),0,0⟩
+ ⟨true,2207,12217098787,240,80,428485,22656377125,(if q=1 then 34871378760 else 58415704916),0,0⟩
 theorem priced (q:ℕ) (hq:q=1∨q=2):
-  Binary6407NativeCaps.allowance 8514 42779 45805040912 575104000 q (263334415*q)
+  Binary6407NativeCaps.allowance 8514 42779 45814183312 578150400 q (261898978*q)
    (5936200000000000000*q) (priceWitness q)=true:=by
  rcases hq with rfl | rfl<;>decide +kernel
 theorem local_8514_4352:rankKerD 8514 4352=248633975459∧localMoment 8514 4352=1805826076138242:=
@@ -132,48 +118,48 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 
 def affineWeight (n₀ n₁ n₃ E N:ℤ):ℤ:=
- 26722771855-748*(n₀+n₁)+3244*n₃-748*E+7296*N
+ 26721409615-748*(n₀+n₁)+3244*n₃-748*E+7296*N
 def localCost (q T H m k:ℕ):ℤ:=
  (rankKerD m 4352:ℤ)*(T+1)-q*(localMoment m 4352) -
   ((rankKerD (m-k) 4351:ℤ)*((T:ℤ)-H+1)-q*(localMoment (m-k) 4351))
 def sourcePart (q h:ℕ) (W tau:ℤ):ℤ:=
- let T:ℤ:=263151631*q
- (W+1)*((T+1)*100961678-q*1387147428022-h*0) -
-  (T+1)*1454527901542034634+q*24814607220199201409524+h*0 -
+ let T:ℤ:=261716194*q
+ (W+1)*((T+1)*100944268-q*1386705745028-h*0) -
+  (T+1)*1454064763834480892+q*24802857648131198957528+h*0 -
   tau*((T+1)*0-q*0-h*0)
 def cofactorPart (q H h:ℕ) (W WF tau:ℤ):ℤ:=
- let T:ℤ:=263151631*q
- (W-WF+2)*((T-H+1)*100918900-q*1386283071100-h*0) -
-  (T-H+1)*1453621558621347192+q*24794244569910333500836+h*0 -
+ let T:ℤ:=261716194*q
+ (W-WF+2)*((T-H+1)*100901494-q*1385841576614-h*0) -
+  (T-H+1)*1453158618578552144+q*24782502327198640711514+h*0 -
   tau*((T-H+1)*0-q*0-h*0)
 def groupedDebt (q H:ℕ) (n₀ n₁ n₃ nᵣ E N M:ℤ):ℤ:=
- let T:ℕ:=263151631*q
+ let T:ℕ:=261716194*q
  n₀*localCost q T H 8514 0 +
  (n₁-M)*localCost q T H 8514 1 +
  M*localCost q T H 12162 1 +
- M*(55531680*((T:ℤ)+4352*H+1)) +
+ M*(55517088*((T:ℤ)+4352*H+1)) +
  (E-N)*localCost q T H 8514 2 +
  N*localCost q T H 12162 2 +
  nᵣ*localCost q T H 8888 2 +
  n₃*localCost q T H 10510 3 +
- nᵣ*((feeRows 8888 4352 374 25371)*((T:ℤ)+4352*H+1)-168733610551*q) +
- N*(3052350*((T:ℤ)+1)+5000000000000*q+16780800*((T:ℤ)+1)+657908420544*H)
+ nᵣ*((feeRows 8888 4352 374 25367)*((T:ℤ)+4352*H+1)-168669615411*q) +
+ N*(3052350*((T:ℤ)+1)+5000000000000*q+16780800*((T:ℤ)+1)+657841297344*H)
 def rawMargin (q H h:ℕ) (t n₀ n₁ n₃ E tau N M:ℤ):ℤ:=
  let W:=affineWeight n₀ n₁ n₃ E (N+M)
  sourcePart q h W tau-cofactorPart q H h W (t+5242874) tau -
   2*groupedDebt q H n₀ n₁ n₃ (2097152-n₀-n₁-n₃-E) E N M
 def AffinePassH41 (q:ℕ) (t n₀ n₁ n₃ E tau N M:ℤ):Prop:=
- 1048575*25371+0*tau≤affineWeight n₀ n₁ n₃ E (N+M) ∧
- 1048575*25366+0*tau≤affineWeight n₀ n₁ n₃ E (N+M)-(t+5242874) ∧
+ 1048575*25367+0*tau≤affineWeight n₀ n₁ n₃ E (N+M) ∧
+ 1048575*25362+0*tau≤affineWeight n₀ n₁ n₃ E (N+M)-(t+5242874) ∧
  0 < rawMargin q (5*q) 0 t n₀ n₁ n₃ E tau N M ∧
  0 < rawMargin q (42*q) 0 t n₀ n₁ n₃ E tau N M ∧
  0 < rawMargin q (42*q) (37*q) t n₀ n₁ n₃ E tau N M
 attribute [local irreducible] rankKerD localMoment in
 theorem cross_pass (q:ℕ) (hq:q=1∨q=2) (t n₀ n₁ n₃ E tau N M:ℤ)
   (hn0:0≤n₀) (hn1:0≤n₁) (hv:0≤n₃) (he:0≤E) (hz:0≤tau) (ht:0≤t)
-  (ec:E+3*n₃≤265199) (mn:0≤M) (small:0≤N) (nt:N≤32000)
+  (ec:E+3*n₃≤268799) (mn:0≤M) (small:0≤N) (nt:N≤32000)
   (room:0≤(-78993322:ℤ)-t-0*tau+7296*N-748*n₀-748*n₁+5488*n₃)
-  (row:314028*1000000≤1000000*t+2561511*n₀+1280670*n₁-1201544*n₃+0*tau+258650*N+182000*M):
+  (row:315024201308≤1000000*t+2561511*n₀+1280670*n₁-1201544*n₃+0*tau+258650*N+182000*M):
   AffinePassH41 q t n₀ n₁ n₃ E tau N M:=by
  refine ⟨?_,?_,?_,?_,?_⟩
  ·unfold affineWeight;linarith only[mn,room,ec,ht]
@@ -182,7 +168,7 @@ theorem cross_pass (q:ℕ) (hq:q=1∨q=2) (t n₀ n₁ n₃ E tau N M:ℤ)
   rcases hq with rfl | rfl <;>
    norm_num[rawMargin,affineWeight,sourcePart,cofactorPart,groupedDebt,localCost,feeRows,
     local_12161_4351.1,local_12161_4351.2,local_8514_4352.1,local_8514_4352.2,local_8513_4351.1,local_8513_4351.2,local_8514_4351.1,local_8514_4351.2,local_8512_4351.1,local_8512_4351.2,local_12162_4352.1,local_12162_4352.2,local_12160_4351.1,local_12160_4351.2,local_8888_4352.1,local_8888_4352.2,local_8886_4351.1,local_8886_4351.2,local_10510_4352.1,local_10510_4352.2,local_10507_4351.1,local_10507_4351.2] <;>
-   linarith only[mn,small,nt,row,hn0,hn1,hv,he,hz]
+   linarith only[mn,small,nt,row,hn0,hn1,hv,he,hz,ec,ht,room]
 theorem raw_margin_positive_H41 (q H h:ℕ) (hq:q=1∨q=2)
   (hlo:5*q≤H) (hhi:H≤42*q) (hseed:h+5*q≤H)
   (t n₀ n₁ n₃ E tau N M:ℤ) (pass:AffinePassH41 q t n₀ n₁ n₃ E tau N M):

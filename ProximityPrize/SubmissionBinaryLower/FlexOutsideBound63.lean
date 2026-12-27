@@ -19,48 +19,22 @@ variable {h B:L[X][X]} {e c v t:ℕ} {P Q:I→ L[X]}
 section
 /-- The net order after removing both vertical factors is V-k.
 The opposite shifts in the resultant account for the factor on the right. -/
-theorem fee68 {n z bound credit:ℝ} (pos:0<n) (r:ℕ) (nc:0≤credit)
-  (ze:(z=zFlex60 e ∧ bound=(if e=13 then 24 else 28)) ∨
-      (z=zFlex60 e ∧ bound=(if e=13 then 21 else if e=14 then 21 else 27) ∧ (e=14 → (r:ℝ)≤(50000/210569)*credit)) ∨
-      (z=zShared60 e ∧ bound=(if e=13 then 1/2 else 31/2)))
-  (lo:13≤e) (hi:e≤15) {a b K R S:ℝ} (V k:ℕ)
-  (te:a=b+n*c) (sp:v=0∨r=0)
-  (net:V+2*t+r=3*c+2*v+k)
+theorem fee68 {n z rate:ℝ} (pos:0<n) (r:ℕ)
+  {a b K R S:ℝ} (V k:ℕ)
+  (te:a=b+n*c)
   (rt:S+(c:ℝ)*e+4*r=R+4*k)
   (p:6*(z/n)*(b+n*((V:ℝ)/3))≤ S+(V:ℝ)/3*e+3*(z/n)^2*K):
-  6*(z/n)*a+recovery60 e*v-R-3*(z/n)^2*K+(if e=13∧bound=21 then 8 else if e=14∧bound=21∧t=0 then 8 else 0)*(v:ℝ)≤bound*c+(if e=13∧bound=21 then 17 else (if e=13 then 16 else 19))*t+credit:=by
+  6*(z/n)*a+rate*v-R-3*(z/n)^2*K≤
+   (6*z-e)*c+rate*v-(2*z-(e:ℝ)/3)*V-4*r+4*k:=by
  have h:6*(z/n)*(b+n*((V:ℝ)/3))=6*(z/n)*a-6*z*c+2*z*V:=by
   rw[te];field_simp;ring
  rw[h] at p
- have sum:(V:ℝ)+2*t+r=3*c+2*v+k:=by exact_mod_cast net
- have vp:0≤(v:ℝ):=by positivity
- have tp:0≤(t:ℝ):=by positivity
- have cp:0≤(c:ℝ):=by positivity
- have vp':0≤(V:ℝ):=by positivity
- have kp:0≤(k:ℝ):=by positivity
- rcases ze with ⟨rfl,rfl⟩|⟨rfl,rfl,lead⟩|⟨rfl,rfl⟩
- all_goals
-  first
-  | have ok14:(if e=14 then (r:ℝ) else 0)≤(50000/210569)*credit:=by
-     split
-     ·rename_i eq; exact lead eq
-     linarith only[nc]
-  | have ok14:0≤(50000/210569)*credit:=by linarith only[nc]
- all_goals
-  rcases sp with sp|sp
-  ·have h0:(v:ℝ)=0:=by exact_mod_cast sp
-   interval_cases e <;>norm_num[recovery60,zFlex60,zShared60] at p rt ok14 ⊢<;>
-     (try split)<;>(try have xt : (t:ℝ)=0 := by exact_mod_cast (by assumption:t=0))<;>
-     linarith
-  have h0:(r:ℝ)=0:=by exact_mod_cast sp
-  interval_cases e <;>norm_num[recovery60,zFlex60,zShared60] at p rt ok14 ⊢<;>
-     (try split)<;>(try have xt : (t:ℝ)=0 := by exact_mod_cast (by assumption:t=0))<;>
-    linarith
+ linarith only[p,rt]
 
-theorem billed68 [Fintype I] [Infinite L] {z bound rate credit:ℝ} (pos:0< Fintype.card I) (nc:0≤credit)
-  (ze:(((z=zFlex60 e ∧ bound=(if e=13 then 24 else 28)) ∨
-      (z=zFlex60 e ∧ bound=(if e=13 then 21 else if e=14 then 21 else 27) ∧ (e=14 → ∀r:ℕ, C (X^r)∣B → (r:ℝ)≤(50000/210569)*credit)) ∨
-      (z=zShared60 e ∧ bound=(if e=13 then 1/2 else 31/2))) ∧ rate=recovery60 e) ∨ (e=14 ∧ z=14/3 ∧ bound=2 ∧ rate=28/3)) (lo:13≤ e) (hi:e≤15) (hd:(C (X^c)*h).natDegree=4) (bd:B.natDegree≤ e)
+theorem billed68 [Fintype I] [Infinite L] {z rate budget:ℝ} (pos:0< Fintype.card I)
+  (upper:∀V k r:ℕ, C (X^r)∣B → v=0∨r=0 → V+2*t+r=3*c+2*v+k →
+   (6*z-e)*c+rate*v-(2*z-(e:ℝ)/3)*V-4*r+4*k≤budget)
+  (hd:(C (X^c)*h).natDegree=4) (bd:B.natDegree≤ e)
   (rn:resultant (C (X^c)*h) B 4 e ≠0) (hn:h.map (evalRingHom 0)≠0)
   (vp:0< v→ B.map (evalRingHom 0)≠0) (qn:∀i,Q i≠0)
   (pq:∀i,(P i).eval 0≠0∨(Q i).eval 0≠0)
@@ -72,7 +46,7 @@ theorem billed68 [Fintype I] [Infinite L] {z bound rate credit:ℝ} (pos:0< Fint
   let M:=capV a (fun _=>0) v
   6*(z/n)*(∑i,(a i:ℝ))+rate*v-
    rootMultiplicity 0 (resultant (C (X^c)*h) B 4 e)-3*(z/n)^2*(∑i,∑j,kernel P Q M i j)
-    +(if e=13∧bound=21 then 8 else if e=14∧bound=21∧t=0 then 8 else 0)*(v:ℝ)≤bound*c+(if e=13∧bound=21 then 17 else (if e=13 then 16 else 19))*t+credit:=by
+    ≤budget:=by
   intro n a M
   let b:=fun i=>rootMultiplicity 0 (form h 4 (P i) (Q i))
   have eq (i:I):a i=b i+c:=(charge h _ _ _ _ (fn i)).2
@@ -133,28 +107,8 @@ theorem billed68 [Fintype I] [Infinite L] {z bound rate credit:ℝ} (pos:0< Fint
   simp only[Finset.sum_add_distrib,Finset.sum_const,Finset.card_univ,nsmul_eq_mul,Nat.cast_zero,
    mul_zero,zero_mul,zero_pow (by decide:(2:ℕ)≠0),sub_zero,add_zero] at q
   have np:0<n:=by unfold n;exact_mod_cast pos
-  rcases ze with ⟨ze,rfl⟩|⟨rfl,rfl,rfl,rfl⟩
-  ·apply fee68 (n:=n) (b:=∑i,(b i:ℝ)) np r nc _ lo hi V k te sp net cost q
-   rcases ze with z0|⟨z0,bd0,pay⟩|z0
-   ·exact .inl z0
-   ·exact .inr (.inl ⟨z0,bd0,fun eq=>pay eq r ⟨G,fac⟩⟩)
-   exact .inr (.inr z0)
-  rw[if_neg (by norm_num : ¬((14:ℕ)=13 ∧ (2:ℝ)=21)),
-     if_neg (by norm_num : ¬((14:ℕ)=14 ∧ (2:ℝ)=21 ∧ t=0)),zero_mul,add_zero]
-  apply le_trans _ (le_add_of_nonneg_right nc)
-  rw[if_neg (by decide:¬(14:ℕ)=13)]
-  have sum:(V:ℝ)+2*t+r=3*c+2*v+k:=by exact_mod_cast net
-  have h:6*((14/3)/n)*((∑i,(b i:ℝ))+n*((V:ℝ)/3))=
-    6*((14/3)/n)*(∑i,(a i:ℝ))-28*c+28/3*V:=by rw[te];field_simp;ring
-  rw[h] at q
-  norm_num at q cost
-  rcases sp with sp|sp
-  ·subst v
-   norm_num at q sum ⊢
-   linarith only[q,cost,sum,Nat.cast_nonneg (α:=ℝ) t,Nat.cast_nonneg (α:=ℝ) V]
-  subst r
-  norm_num at cost sum ⊢
-  linarith only[Nat.cast_nonneg (α:=ℝ) t,q,cost,sum,Nat.cast_nonneg (α:=ℝ) t,Nat.cast_nonneg (α:=ℝ) c,Nat.cast_nonneg (α:=ℝ) k]
+  exact (fee68 (e:=e) (n:=n) (c:=c) (b:=∑i,(b i:ℝ)) np r V k te cost q).trans
+    (upper V k r ⟨G,fac⟩ sp net)
 theorem billed70 [Fintype I] [Infinite L] {z bound rate:ℝ} (pos:0< Fintype.card I)
   (ze:e=14 ∧ ((z=4 ∧ bound=0 ∧ rate=20/3) ∨ (z=14/3 ∧ bound=2 ∧ rate=28/3))) (lo:13≤ e) (hi:e≤15) (hd:(C (X^c)*h).natDegree=4) (bd:B.natDegree≤ e)
   (rn:resultant (C (X^c)*h) B 4 e ≠0) (hn:h.map (evalRingHom 0)≠0)
@@ -251,28 +205,7 @@ theorem billed70 [Fintype I] [Infinite L] {z bound rate:ℝ} (pos:0< Fintype.car
   subst r
   norm_num at cost sum ⊢
   linarith only[Nat.cast_nonneg (α:=ℝ) t,q,cost,sum,Nat.cast_nonneg (α:=ℝ) t,Nat.cast_nonneg (α:=ℝ) c,Nat.cast_nonneg (α:=ℝ) k]
-theorem billed65 [Fintype I] [Infinite L] {z bound rate:ℝ} (pos:0< Fintype.card I)
-  (ze:(((z=zFlex60 e ∧ bound=(if e=13 then 24 else 28)) ∨
-      (z=zShared60 e ∧ bound=(if e=13 then 1/2 else 31/2))) ∧ rate=recovery60 e) ∨ (e=14 ∧ z=14/3 ∧ bound=2 ∧ rate=28/3)) (lo:13≤ e) (hi:e≤15) (hd:(C (X^c)*h).natDegree=4) (bd:B.natDegree≤ e)
-  (rn:resultant (C (X^c)*h) B 4 e ≠0) (hn:h.map (evalRingHom 0)≠0)
-  (vp:0< v→ B.map (evalRingHom 0)≠0) (qn:∀i,Q i≠0)
-  (pq:∀i,(P i).eval 0≠0∨(Q i).eval 0≠0)
-  (fn:∀i,form (C (X^c)*h) 4 (P i) (Q i)≠0)
-  (raw:∀i,X^(3*rootMultiplicity 0 (form (C (X^c)*h) 4 (P i) (Q i))+2*v) ∣
-   X^(2*t)*form B e (P i) (Q i)):
-  let n:ℝ:=Fintype.card I
-  let a:=fun i=>rootMultiplicity 0 (form (C (X^c)*h) 4 (P i) (Q i))
-  let M:=capV a (fun _=>0) v
-  6*(z/n)*(∑i,(a i:ℝ))+rate*v-
-   rootMultiplicity 0 (resultant (C (X^c)*h) B 4 e)-3*(z/n)^2*(∑i,∑j,kernel P Q M i j)
-    ≤bound*c+(if e=13 then 16 else 19)*t:=by
-  apply le_trans _ (le_of_eq (add_zero _))
-  have k:=billed68 pos (le_refl (0:ℝ)) (ze.imp_left (fun h=>⟨h.1.imp_right Or.inr,h.2⟩)) lo hi hd bd rn hn vp qn pq fn raw
-  have eb:¬(e=13∧bound=21):=by
-   rcases ze with ⟨⟨_,rfl⟩|⟨_,rfl⟩,_⟩|⟨rfl,_⟩ <;>intro h <;>norm_num [h.1] at h
-  have ef:¬(e=14∧bound=21∧t=0):=by
-   rcases ze with ⟨⟨_,rfl⟩|⟨_,rfl⟩,_⟩|⟨rfl,_,rfl,_⟩ <;>intro h <;>norm_num [h.1] at h
-  simpa only [if_neg eb,if_neg ef,zero_mul,add_zero] using k
+variable [pricing : Pricing72]
 theorem billed63 [Fintype I] [Infinite L] {z bound:ℝ} (pos:0< Fintype.card I)
   (ze:(z=zFlex60 e ∧ bound=(if e=13 then 24 else 28)) ∨
       (z=zShared60 e ∧ bound=(if e=13 then 1/2 else 31/2))) (lo:13≤ e) (hi:e≤15) (hd:(C (X^c)*h).natDegree=4) (bd:B.natDegree≤ e)
@@ -288,8 +221,47 @@ theorem billed63 [Fintype I] [Infinite L] {z bound:ℝ} (pos:0< Fintype.card I)
   6*(z/n)*(∑i,(a i:ℝ))+recovery60 e*v-
    rootMultiplicity 0 (resultant (C (X^c)*h) B 4 e)-3*(z/n)^2*(∑i,∑j,kernel P Q M i j)
     ≤bound*c+(if e=13 then 16 else 19)*t:=by
-  exact billed65 pos (.inl ⟨ze,rfl⟩) lo hi hd bd rn hn vp qn pq fn raw
+  apply billed68 pos _ hd bd rn hn vp qn pq fn raw
+  intro V k r _ sp net
+  have sum:(V:ℝ)+2*t+r=3*c+2*v+k:=by exact_mod_cast net
+  have nn:0≤(v:ℝ):=by positivity
+  have nt:0≤(t:ℝ):=by positivity
+  have nc:0≤(c:ℝ):=by positivity
+  have nv:0≤(V:ℝ):=by positivity
+  have nk:0≤(k:ℝ):=by positivity
+  have nr:0≤(r:ℝ):=by positivity
+  have spr : (v:ℝ)=0 ∨ (r:ℝ)=0 := by exact_mod_cast sp
+  rcases spr with sv|sv <;> rcases ze with ⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> interval_cases e <;>
+    rcases pricing with ⟨_|_⟩ <;> norm_num[zShared60,zFlex60,recovery60] <;> linarith
 end
+
+variable [pricing : Pricing72]
+def leadRate72 : ℝ := if pricing.useB then 356999/100000 else 210569/50000
+theorem leadRate72_pos : 0 < leadRate72 := by unfold leadRate72;split<;>norm_num
+
+def homeRate72 (e:ℕ) : ℝ := if e=13 then 14 else if e=14 then (if pricing.useB then 7 else 8) else 0
+
+def outside72 (e:ℕ) (home:Bool) : ℝ :=
+ if e=13 ∧ home=false then 17 else 3*unitPrice72 e
+
+theorem outsideFee72 (e c v t V k r:ℕ) (credit:ℝ)
+ (nc:0≤credit) (lead:e=14 → leadRate72*r≤credit)
+ (lo:13≤e) (hi:e≤15) (sp:v=0∨r=0) (net:V+2*t+r=3*c+2*v+k):
+ (6*zFlex60 e-e)*c+recovery60 e*v-(2*zFlex60 e-(e:ℝ)/3)*V-4*r+4*k+
+ (if e=14 then homeRate72 e else 0)*v ≤ outside72 e false*c+26*t+credit:=by
+ have sum:(V:ℝ)+2*t+r=3*c+2*v+k:=by exact_mod_cast net
+ have nn:0≤(v:ℝ):=by positivity
+ have nt:0≤(t:ℝ):=by positivity
+ have np:0≤(c:ℝ):=by positivity
+ have nv:0≤(V:ℝ):=by positivity
+ have nk:0≤(k:ℝ):=by positivity
+ have nr:0≤(r:ℝ):=by positivity
+ have spr : (v:ℝ)=0 ∨ (r:ℝ)=0 := by exact_mod_cast sp
+ interval_cases e
+ ·norm_num[zFlex60,recovery60,outside72];rcases spr with sv|sv <;>linarith
+ ·specialize lead rfl
+  rcases pricing with ⟨_|_⟩ <;> norm_num[zFlex60,recovery60,outside72,unitPrice72,homeRate72,leadRate72] at lead ⊢ <;> rcases spr with sv|sv <;> linarith
+ ·norm_num[zFlex60,recovery60,outside72,unitPrice72];rcases spr with sv|sv <;>linarith
 end Outside
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end

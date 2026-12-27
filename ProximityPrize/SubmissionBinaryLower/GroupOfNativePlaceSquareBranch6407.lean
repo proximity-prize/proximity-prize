@@ -721,7 +721,7 @@ theorem NativeFlatBetaData.degree_rootK_Q2 {D:KerD45Data} {S:KerD45Syzygy D} {p 
 theorem native_zero_P0_beta_split {D:KerD45Data} (S:KerD45Syzygy D)
   (p0:S.P0=0) (bn:D.gj 1≠0)
   (highGate:FourthForm47 D)
-  (widthGate:D.W_F+1-5*wY+2*(D.n0+D.n1)<516681)
+  (widthGate:D.W_F+1-5*wY+2*(D.n0+D.n1)<518826)
   (p q r:K[X]) (pd:p^2=(D.gj 2*D.gj 0).derivative) (qd:q^2=(D.gj 2*D.gj 1).derivative)
   (rd:r^2=(D.gj 1*D.gj 0).derivative):
   (∃ u:E,nativeBetaCoefficient D=u^2) ∨
@@ -756,7 +756,7 @@ theorem native_zero_P0_beta_split {D:KerD45Data} (S:KerD45Syzygy D)
 theorem native_zero_P0_beta_trichotomy {D:KerD45Data} (S:KerD45Syzygy D)
   (p0:S.P0=0) (bn:D.gj 1≠0)
   (highGate:FourthForm47 D)
-  (widthGate:D.W_F+1-5*wY+2*(D.n0+D.n1)<516681)
+  (widthGate:D.W_F+1-5*wY+2*(D.n0+D.n1)<518826)
   (p q r:K[X]) (pd:p^2=(D.gj 2*D.gj 0).derivative) (qd:q^2=(D.gj 2*D.gj 1).derivative)
   (rd:r^2=(D.gj 1*D.gj 0).derivative):
   (∃ u:E,nativeBetaCoefficient D=u^2) ∨

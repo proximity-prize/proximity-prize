@@ -4,12 +4,14 @@ namespace ProximityPrize.SubmissionBinaryLower.T60
 open AlphaTerminalLog6430
 def EdgeLine0 (x:ℕ→ℚ) (db dp:ℚ) : Prop :=
  32≤yDegree x ∧
- 6*db+5*dp≤1*(x 10/2)+4*uDegree x-3*yDegree x-3*qDegree x+6*(x 4+x 5)-6*x 6+2*(-4)+2*((x 18-x 19)/2+yDegree x/4)+1*((6*(x 18-x 19)+yDegree x)/8)
+ 6*db+5*dp≤1*(x 10/2)+4*uDegree x-3*yDegree x-3*qDegree x+6*(x 4+x 5)-6*x 6+2*(-4)+2*((x 18-x 19)/2+yDegree x/4)+1*((6*(x 18-x 19)+yDegree x)/8) ∧
+ 33*db+29*dp≤4*(x 10/2)+25*uDegree x-29*yDegree x-18*qDegree x+30*(x 4+x 5)-30*x 6+12*(-4)+26*(yDegree x)+9*((x 18-x 19)/2+yDegree x/4)+2*((6*(x 18-x 19)+yDegree x)/8)
 def EdgeLine1 (x:ℕ→ℚ) (db dp:ℚ) : Prop :=
  64≤yDegree x ∧ yDegree x≤18560 ∧
  17*db+15*dp≤2*(x 10/2)+13*uDegree x-9*yDegree x-9*qDegree x+18*(x 4+x 5)-20*x 6+6*(-8)+4*((17408+yDegree x)/3)+5*((x 18-x 19)/2+yDegree x/4)+1*((6*(x 18-x 19)+yDegree x)/8) ∧
  67*db+59*dp≤8*(x 10/2)+51*uDegree x-54*yDegree x-36*qDegree x+75*(x 4+x 5)-71*x 6+24*(-8)+70*((17408+(yDegree x))/3)+18*((x 18-x 19)/2+yDegree x/4)+4*((6*(x 18-x 19)+yDegree x)/8) ∧
- 4518*db+4000*dp≤518*(x 10/2)+3482*uDegree x-4000*yDegree x-2329*qDegree x+4000*(x 4+x 5)-4000*x 6+1553*(-8)+1165*((x 18-x 19)/2+yDegree x/4)+259*((6*(x 18-x 19)+yDegree x)/8)
+ 4518*db+4000*dp≤518*(x 10/2)+3482*uDegree x-4000*yDegree x-2329*qDegree x+4000*(x 4+x 5)-4000*x 6+1553*(-8)+1165*((x 18-x 19)/2+yDegree x/4)+259*((6*(x 18-x 19)+yDegree x)/8) ∧
+ 100*db+88*dp≤12*(x 10/2)+76*uDegree x-80*yDegree x-54*qDegree x+111*(x 4+x 5)-111*x 6+36*(-8)+105*((17408+yDegree x)/3)+27*((x 18-x 19)/2+yDegree x/4)+6*((6*(x 18-x 19)+yDegree x)/8)
 def EdgeLine2 (x:ℕ→ℚ) (db dp:ℚ) : Prop :=
  18624≤yDegree x ∧
  35*db+31*dp≤4*(x 10/2)+27*uDegree x-31*yDegree x-18*qDegree x+37*(x 4+x 5)-41*x 6+12*(-8)+9*((x 18-x 19)/2+yDegree x/4)+4*((6*(x 18-x 19)+yDegree x)/8) ∧
@@ -22,12 +24,14 @@ def EdgeLine4 (x:ℕ→ℚ) (db dp:ℚ) : Prop :=
  2560≤yDegree x ∧ yDegree x≤9344 ∧
  17*db+15*dp≤2*(x 10/2)+13*uDegree x-15*yDegree x-9*qDegree x+18*(x 4+x 5)-19*x 6+6*(-16)+18*(11*yDegree x/20)+5*((x 18-x 19)/2+yDegree x/4)+2*((6*(x 18-x 19)+yDegree x)/8) ∧
  41*db+36*dp≤5*(x 10/2)+31*uDegree x-36*yDegree x-21*qDegree x+19*(x 4+x 5)-50*x 6+14*(-16)+1*(11*(yDegree x)/20)+11*((x 18-x 19)/2+yDegree x/4)+3*((6*(x 18-x 19)+yDegree x)/8) ∧
- 6697*db+5899*dp≤798*(x 10/2)+5101*uDegree x-5899*yDegree x-3591*qDegree x+6665*(x 4+x 5)-7143*x 6+2394*(-16)+11000*(11*(yDegree x)/20)+1796*((x 18-x 19)/2+yDegree x/4)+399*((6*(x 18-x 19)+yDegree x)/8)
+ 6697*db+5899*dp≤798*(x 10/2)+5101*uDegree x-5899*yDegree x-3591*qDegree x+6665*(x 4+x 5)-7143*x 6+2394*(-16)+11000*(11*(yDegree x)/20)+1796*((x 18-x 19)/2+yDegree x/4)+399*((6*(x 18-x 19)+yDegree x)/8) ∧
+ 34*db+30*dp≤4*(x 10/2)+26*uDegree x-30*yDegree x-18*qDegree x+46*(x 4+x 5)-60*x 6+12*(-16)+56*(11*yDegree x/20)+9*((x 18-x 19)/2+yDegree x/4)+2*((6*(x 18-x 19)+yDegree x)/8)
 def EdgeLine5 (x:ℕ→ℚ) (db dp:ℚ) : Prop :=
  9472≤yDegree x ∧ yDegree x≤11904 ∧
  17*db+15*dp≤2*(x 10/2)+13*uDegree x-15*yDegree x-9*qDegree x+17*(x 4+x 5)-19*x 6+6*(-16)+18*(13*yDegree x/25)+5*((x 18-x 19)/2+yDegree x/4)+1*((6*(x 18-x 19)+yDegree x)/8) ∧
  41*db+36*dp≤5*(x 10/2)+31*uDegree x-36*yDegree x-21*qDegree x+19*(x 4+x 5)-50*x 6+14*(-16)+1*(13*(yDegree x)/25)+11*((x 18-x 19)/2+yDegree x/4)+3*((6*(x 18-x 19)+yDegree x)/8) ∧
- 6697*db+5899*dp≤798*(x 10/2)+5101*uDegree x-5899*yDegree x-3591*qDegree x+6665*(x 4+x 5)-7143*x 6+2394*(-16)+11000*(13*(yDegree x)/25)+1796*((x 18-x 19)/2+yDegree x/4)+399*((6*(x 18-x 19)+yDegree x)/8)
+ 6697*db+5899*dp≤798*(x 10/2)+5101*uDegree x-5899*yDegree x-3591*qDegree x+6665*(x 4+x 5)-7143*x 6+2394*(-16)+11000*(13*(yDegree x)/25)+1796*((x 18-x 19)/2+yDegree x/4)+399*((6*(x 18-x 19)+yDegree x)/8) ∧
+ 34*db+30*dp≤4*(x 10/2)+26*uDegree x-30*yDegree x-18*qDegree x+46*(x 4+x 5)-60*x 6+12*(-16)+56*(13*yDegree x/25)+9*((x 18-x 19)/2+yDegree x/4)+2*((6*(x 18-x 19)+yDegree x)/8)
 def EdgeLine6 (x:ℕ→ℚ) (db dp:ℚ) : Prop :=
  12032≤yDegree x ∧ yDegree x≤14208 ∧
  17*db+15*dp≤2*(x 10/2)+13*uDegree x-15*yDegree x-9*qDegree x+18*(x 4+x 5)-19*x 6+6*(-16)+18*((13056+128*yDegree x)/255)+5*((x 18-x 19)/2+yDegree x/4)+1*((6*(x 18-x 19)+yDegree x)/8) ∧
@@ -47,7 +51,8 @@ def EdgeLine9 (x:ℕ→ℚ) (db dp:ℚ) : Prop :=
  8448≤yDegree x ∧
  58*db+51*dp≤7*(x 10/2)+44*uDegree x-51*yDegree x-30*qDegree x+58*(x 4+x 5)-64*x 6+20*(-32)+15*((x 18-x 19)/2+yDegree x/4)+4*((6*(x 18-x 19)+yDegree x)/8) ∧
  169913*db+150001*dp≤19912*(x 10/2)+130089*uDegree x-150000*yDegree x-89602*qDegree x+73500*(x 4+x 5)-300000*x 6+59735*(-32)+300000*((yDegree x))+44801*((x 18-x 19)/2+yDegree x/4)+9956*((6*(x 18-x 19)+yDegree x)/8) ∧
- 705*db+623*dp≤82*(x 10/2)+541*uDegree x-623*yDegree x-367*qDegree x+800*(x 4+x 5)-754*x 6+245*(-32)+183*((x 18-x 19)/2+yDegree x/4)+41*((6*(x 18-x 19)+yDegree x)/8)
+ 705*db+623*dp≤82*(x 10/2)+541*uDegree x-623*yDegree x-367*qDegree x+800*(x 4+x 5)-754*x 6+245*(-32)+183*((x 18-x 19)/2+yDegree x/4)+41*((6*(x 18-x 19)+yDegree x)/8) ∧
+ 35*db+31*dp≤4*(x 10/2)+27*uDegree x-31*yDegree x-18*qDegree x+46*(x 4+x 5)-62*x 6+12*(-32)+9*((x 18-x 19)/2+yDegree x/4)+2*((6*(x 18-x 19)+yDegree x)/8)
 def EdgeLine10 (x:ℕ→ℚ) (db dp:ℚ) : Prop :=
  512≤yDegree x ∧ yDegree x≤3584 ∧
  154*db+136*dp≤18*(x 10/2)+118*uDegree x-136*yDegree x-81*qDegree x+155*(x 4+x 5)-175*x 6+54*(-64)+133*((yDegree x)/3)+68*((x 18-x 19)/2+yDegree x/4)+9*((6*(x 18-x 19)+yDegree x)/8) ∧

@@ -175,7 +175,7 @@ private theorem padAffine60 (x a b u m W C:ℕ) (ax:a≤x) (xb:x≤b)
   omega
 theorem forcePad60 (a:ℕ) (al:a≤1612) [Fintype K] {ι:Type} {q d:ℕ} (g:Graph K q d)
   (w W j h:ℕ) (B:K→ℕ) (A:K[X]) (x:ι↪K) (y:ι→ K[X]) (U:Finset ι) (yd:∀i,(y i).natDegree≤ q)
-  (lo:36≤ d) (hi:d≤8360) (nz:A≠0) (ad:A.natDegree≤359581)
+  (lo:36≤ d) (hi:d≤8701) (nz:A≠0) (ad:A.natDegree≤361975)
   (sz:100000000000≤ g.S.card) (room:1000000000000000≤ Fintype.card K)
   (hd:W+13028*2097152≤21840000000+385000000+13028*13000+13028*U.card)
   (hm:W+4000*2097152≤21600000000+380000000+4000*13000+4000*U.card)
@@ -222,7 +222,7 @@ theorem forcePad60 (a:ℕ) (al:a≤1612) [Fintype K] {ι:Type} {q d:ℕ} (g:Grap
   omega
 theorem forcePad71 (a:ℕ) (al:a≤1612) [Fintype K] {ι:Type} {q d:ℕ} (g:Graph K q d)
   (w W j h:ℕ) (B:K→ℕ) (A:K[X]) (x:ι↪K) (y:ι→ K[X]) (U:Finset ι) (yd:∀i,(y i).natDegree≤ q)
-  (lo:36≤ d) (hi:d≤8360) (nz:A≠0) (ad:A.natDegree≤359581)
+  (lo:36≤ d) (hi:d≤8701) (nz:A≠0) (ad:A.natDegree≤361975)
   (sz:7000000000≤ g.S.card) (room:1000000000000000≤ Fintype.card K)
   (hd:W+13028*2097152≤21840000000+385000000+13028*13000+13028*U.card)
   (hm:W+4000*2097152≤21600000000+380000000+4000*13000+4000*U.card)
@@ -401,9 +401,9 @@ attribute [local irreducible] rankKerD localMoment
 open Tangent47
 namespace Motion68
 section
-def A48:ℕ:=1477220
+def A48:ℕ:=1477140
 noncomputable def gate2Weight {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (U:Finset I) (L:ℕ):ℕ:=
- 7200*A48+382*(regular f).card+8200*L+1400*(three f).card+12322*(U).card-1
+ 7200*A48+382*(regular f).card+6800*L+1400*(three f).card+12322*(U).card-1
 noncomputable def gate2Depth {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (U:Finset I) (i:I):ℕ:=
  if f.k i=0 then 0
  else if f.k i=1 then (if i∈U then 0 else 3600)
@@ -458,15 +458,15 @@ theorem gate2_local_cost_grouped {u₀ u₁:I→K} {q:ℕ}
 end
 section
 theorem gate2_load {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q)
-  (U:Finset I) (u1:∀i∈U,f.k i=1) (kcap: ∀ i,f.k i≤3) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5602455)
+  (U:Finset I) (u1:∀i∈U,f.k i=1) (kcap: ∀ i,f.k i≤3) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5604849)
   (L:ℕ) (Az:Finset I) (low:L≤(Az.filter fun i=>f.k i=0).card) (many:A48≤ Az.card) (forced:three f ⊆ Az) (joint:U ⊆ Az)
   :
-  gate2Weight f U L < ∑ i:I,if i∈Az then 2*Pole48.fitted (f.k i) (gate2Depth f U i) 7700 (9761) (i∈U) else 2*gate2Miss f i:=by
+  gate2Weight f U L < ∑ i:I,if i∈Az then 2*Pole48.fitted (f.k i) (gate2Depth f U i) 7000 (9761) (i∈U) else 2*gate2Miss f i:=by
  have hsplit (i:I):
-   ((if i∈Az then 2*Pole48.fitted (f.k i) (gate2Depth f U i) 7700 (9761) (i∈U) else 2*gate2Miss f i:ℕ):ℤ) =
+   ((if i∈Az then 2*Pole48.fitted (f.k i) (gate2Depth f U i) 7000 (9761) (i∈U) else 2*gate2Miss f i:ℕ):ℤ) =
     (if i∈regular f then (382:ℤ) else 0) +
     (if i∈three f then (1400:ℤ) else 0) +
-    (if i∈Az then (7200:ℤ)+(if f.k i=0 then 8200 else 0) else 0) +
+    (if i∈Az then (7200:ℤ)+(if f.k i=0 then 6800 else 0) else 0) +
     (if i∈U then (12322:ℤ) else 0):=by
   have hk:=kcap i
   have notreg (h:f.k i≠2):i ∉ regular f:=fun hr=> h (Finset.mem_filter.mp hr).2.1
@@ -483,9 +483,9 @@ theorem gate2_load {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q)
    ·have nr:=notreg (by decide);simp[hA,nr,three,hki,gate2Depth,Pole48.fitted,hj]
   ·have n3:i ∉ three f:=fun h3=> hA (forced h3)
    by_cases hr:i∈regular f<;>simp[hA,hr,n3,gate2Miss,hj]
- have hsum:((∑ i:I,if i∈Az then 2*Pole48.fitted (f.k i) (gate2Depth f U i) 7700 (9761) (i∈U) else 2*gate2Miss f i:ℕ):ℤ) =
+ have hsum:((∑ i:I,if i∈Az then 2*Pole48.fitted (f.k i) (gate2Depth f U i) 7000 (9761) (i∈U) else 2*gate2Miss f i:ℕ):ℤ) =
    382*((regular f).card:ℤ)+1400*((three f).card:ℤ)+7200*(Az.card:ℤ) +
-   8200*((Az.filter fun i=> f.k i=0).card:ℤ)+12322*((U).card:ℤ):=by
+   6800*((Az.filter fun i=> f.k i=0).card:ℤ)+12322*((U).card:ℤ):=by
   rw[Nat.cast_sum]
   simp only[hsplit,Finset.sum_add_distrib,← Finset.sum_filter,
    Finset.filter_mem_eq_inter,Finset.univ_inter,Finset.sum_const,nsmul_eq_mul]
@@ -504,7 +504,7 @@ def Gate2Certificate (u₀ u₁:I→K) (q:ℕ) (S:Finset K) (P:K→K[X]) (Az:K�
    (∑ i∈Az z,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ)) +
    2*(3600:ℤ)*((Az z).card-(A48:ℤ))≤231900000)
 def gateWitness (q:ℕ):CapWitness:=
- ⟨true,886,10282643839,150,143,428502,9098594378,(if q=1 then 19379141065 else 34210079484),0,0⟩
+ ⟨true,886,10282643839,150,143,428422,9100289833,(if q=1 then 19380836520 else 34212622666),0,0⟩
 open B6407NativeLabelAssembly
 theorem pay47 {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   {S:Finset K} {P:K→K[X]} {Az:K→Finset I}
@@ -596,7 +596,7 @@ end
 section
 def slot (q H n₀ M dt:ℕ):ℤ:=
  let T:=470000000*q
- (n₀:ℤ)*29648850*((T:ℤ)+17600*H+1)+
+ (n₀:ℤ)*24503500*((T:ℤ)+16200*H+1)+
  (dt:ℤ)*64670522*((T:ℤ)+2200*H+1)+
  ((dt:ℤ)*1100^2+(M:ℤ)*(10861^2-1100^2))*((T:ℤ)+21789*H+1)
 def graphBill (q o d:ℕ):ℤ:=
@@ -648,7 +648,7 @@ abbrev Data (U:Finset I) (S:Finset K) (P:K→ K[X]) (t:K[X]):=
 theorem charge50 (U:Finset I) (S:Finset K) (P:K→ K[X]) (t:K[X]) (p:Data f U S P t)
   (ed:p.E.natDegree=U.card) (dd:p.D.natDegree+p.E.natDegree≤ t.natDegree)
   {β:ℕ} (bl:β≤1) (tight:β=0→ p.tight=true):
-  (Fintype.card (p.Charge 2200 10789 (470000000*q+2200*mixed q f.F) 7700 9761):ℤ)+
+  (Fintype.card (p.Charge 2200 10789 (470000000*q+2200*mixed q f.F) 7000 9761):ℤ)+
    (1-(β:ℤ))*(1658000*t.natDegree+4425000*U.card)*(470000000*q+2200*mixed q f.F+1)
    ≤ slot q (mixed q f.F) (count f.k 0) U.card t.natDegree:=by
  let H:=mixed q f.F
@@ -686,7 +686,7 @@ theorem charge50 (U:Finset I) (S:Finset K) (P:K→ K[X]) (t:K[X]) (p:Data f U S 
  have h:=mul_le_mul_of_nonneg_right v
   (show (0:ℤ)≤1100^2*((470000000:ℤ)*q+21789*H+1) by positivity)
  dsimp only[H] at h
- rw[show (7700*(7700+1)/2:ℕ)=29648850 by decide,show (2200/2:ℕ)=1100 by decide]
+ rw[show (7000*(7000+1)/2:ℕ)=24503500 by decide,show (2200/2:ℕ)=1100 by decide]
  push_cast
  rw[ed] at pc ⊢
  linarith only[h,pc]
@@ -743,7 +743,7 @@ theorem high_ord (U:Finset I) (i:I) (hi:i∈high f):
  split_ifs<;>decide
 def Toll (dt B:ℕ):Prop:=
  2200*(f.WF-5242874+4*count f.k 0+2*count f.k 1)+0*count f.k 0+8800*dt+B ≤
-  2200*(237360+2*count f.k 3)+231900000
+  2200*(237120+2*count f.k 3)+231900000
 theorem toll (wfLo:5242874≤ f.WF) (kcap:∀i,f.k i≤3) (dt B:ℕ) (tl:Toll f dt B)
   (Az:Finset I) (many:A48≤ Az.card) (forced:three f⊆Az):
   2200*G_val f.WF f.k Az+0*(count f.k 0:ℤ)+8800*dt+B≤231900000:=by

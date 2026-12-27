@@ -17,7 +17,7 @@ structure Caps (t l v D u T e:ℤ):Prop where
  u0:0≤u
  T0:0≤T
  high:3*v≤e
- short:1000*t+1280*l≤313926000+1210*v
+ short:1000*t+1280*l≤314511000+1210*v
  syz:D+2*(l+u)+T≤2*t+4*l-4*v-5
  raw:e≤3*t-2097156+2*(D+2*(l+u)+T)
 structure Site (d h e n l u a r A B y s:ℤ):Prop where
@@ -76,18 +76,18 @@ namespace Caps
 variable {t l v D u T e:ℤ}
 private theorem unpack (b:Caps t l v D u T e) :
   0≤ t∧0≤ l∧0≤ v∧0≤ D∧0≤ u∧0≤ T∧3*v≤ e ∧
-  1000*t+1280*l≤313926000+1210*v∧D+2*(l+u)+T≤2*t+4*l-4*v-5 ∧
+  1000*t+1280*l≤314511000+1210*v∧D+2*(l+u)+T≤2*t+4*l-4*v-5 ∧
   e≤3*t-2097156+2*(D+2*(l+u)+T) :=
  ⟨b.t0,b.l0,b.v0,b.D0,b.u0,b.T0,b.high,b.short,b.syz,b.raw⟩
 theorem smallWr (b:Caps t l v D u T e)
-  (sh63:1000*t+1268*l≤314308000+1186*v)
+  (sh63:1000*t+1268*l≤314895000+1186*v)
   (_top:2*T≤ t+l) {g j p:ℤ}
   (dg:g≤ t+l-2*T) (dj:j≤ D+2*(l+u)+2*t-1048576)
-  (dp:2*p≤ max (t+2*g+e) (2*t+2*l+2*j)):3*p+3*e<3*D+6*u+12*v:=by
+  (dp:2*p≤ max (t+2*g+e) (2*t+2*l+2*j)):3*p+3*e<3*D+6*u+15*v:=by
  have:=unpack b
  omega
 theorem zeroG_large (b:Caps t l v D u T e)
-  (sh63:1000*t+1268*l≤314308000+1186*v) {a h:ℤ}
+  (sh63:1000*t+1268*l≤314895000+1186*v) {a h:ℤ}
   (cross:1000*t+1200*l≤294802000+1090*v+68*e)
   (ad:a≤ t) (ee:e≤2*a+t-2097156+2*(D+2*(l+u)+T))
   (hd:D+2*u+2*v≤ h) (hh:2*h≤ a+e) :
@@ -562,8 +562,8 @@ def Triple54 (B u e n a v:ℤ):Prop:=
  v=0∨(v=1∧1≤B∧3+u≤e∧n=1∧1≤a)
 /-- Retain the order of A and charge marked points only where the pole needs it. -/
 theorem charge66 (p:Site d h e n l u a r A B y s)
-  (tr:Triple54 B u e n a v):
-  5*(d+2*u)+10*v ≤ 4*A+4*e+2*s:=by
+  (pell:n=1→a+e=min (4*A) (1+4*B)) (low: v=1→l=0) (tr:Triple54 B u e n a v):
+  5*(d+2*u)+12*v ≤ 4*A+4*e+2*s:=by
  obtain ⟨d0,d2,hk,e0,nd,l0,u0,dis,ap,rp,An,Bn,df,eq,co,off,pole,out,odd,ev,op,sn,mk⟩:=p
  by_cases dd:0<d
  ·have c:=co dd
@@ -594,8 +594,8 @@ local notation "K" => BinaryIRSProfile.Field
 private theorem caps66 {t l v D u T e A s:ℤ}
  (b:Caps t l v D u T e)
  (da:4*A+3*T≤2*D+4*(l+u)+4*t)
- (mark:26*t+30*l+2*s≤8388648+30*v):
- 4*A+4*e+2*s<5*(D+2*u)+10*v:=by
+ (mark:26*t+30*l+2*s≤8388648+32*v):
+ 4*A+4*e+2*s<5*(D+2*u)+12*v:=by
  obtain ⟨t0,l0,v0,D0,u0,T0,h,sh,y,r⟩:=b
  linarith only[y,r,da,mark]
 omit [CharP F 2] [IsAlgClosed F] in
@@ -624,10 +624,11 @@ theorem impossible (i:K →+* F) (δ L O E a A B:F[X]) (μ:F) (marked:Finset F)
   (top:2*T≤t+(L.natDegree:ℤ))
   (ad:(a.natDegree:ℤ)≤t)
   (upper:4*(A.natDegree:ℤ)+3*T≤2*(δ.natDegree:ℤ)+4*((L.natDegree:ℤ)+O.natDegree)+4*t)
-  (mark:26*t+30*(L.natDegree:ℤ)+2*(marked.card:ℤ)≤8388648+30*v)
+  (mark:26*t+30*(L.natDegree:ℤ)+2*(marked.card:ℤ)≤8388648+32*v)
   (P:F[X]) (degP:(P.natDegree:ℤ)=v)
   (triple:∀x:F,0<mult x P→ mult x P=1∧1≤mult x B ∧
    3+mult x O≤mult x E∧mult x (Ndom.map i)=1∧1≤mult x a)
+  (separate:∀x:F, mult x P=1 → mult x L=0)
   (sites: ∀ x:F,∃ h r y:ℤ,
    Site (mult x δ) h (mult x E) (mult x (Ndom.map i)) (mult x L)
     (mult x O) (mult x a) r (mult x A) (mult x B) y (if x∈marked then 1 else 0)):
@@ -641,10 +642,22 @@ theorem impossible (i:K →+* F) (δ L O E a A B:F[X]) (μ:F) (marked:Finset F)
  have ms:=sum_mark marked s
  have su:=sum_bound A s
  have est (x:F) (_:x∈s):
-   5*(mult x δ+2*mult x O)+10*mult x P ≤
+   5*(mult x δ+2*mult x O)+12*mult x P ≤
     4*mult x A+4*mult x E+2*(if x∈marked then 1 else 0:ℤ):=by
   obtain ⟨h,r,y,p⟩:=sites x
-  exact p.charge66 ((mult_nonneg x P).eq_or_lt.imp Eq.symm (triple x))
+  refine p.charge66 ?_ (separate x) ((mult_nonneg x P).eq_or_lt.imp Eq.symm (triple x))
+  intro node
+  have nn:Ndom.map i≠0:=by
+   intro hz
+   rw[hz] at node
+   simp [mult] at node
+  have eq:=(mult_triangle x (mul_ne_zero (mul_ne_zero (C_ne_zero.mpr mn) aa) en)
+    (pow_ne_zero 4 an) (mul_ne_zero nn (pow_ne_zero 4 bn)) pell).2
+  rw[mult_mul x (mul_ne_zero (C_ne_zero.mpr mn) aa) en,
+     mult_mul x (C_ne_zero.mpr mn) aa,mult_C,zero_add,
+     mult_mul x nn (pow_ne_zero 4 bn),node,mult_pow x an,mult_pow x bn] at eq
+  norm_num at eq
+  exact eq (by omega)
  have h:=Finset.sum_le_sum est
  simp only[Finset.sum_add_distrib,← Finset.mul_sum,ds,os,ps,degP] at h
  omega

@@ -114,20 +114,24 @@ local notation "E" => FractionRing K[X]
 local notation "emb" => (algebraMap BF64 K)
 attribute [local irreducible] Ndom
 variable {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
-theorem joint8Asym70 (A:NativeAlphaData s p q R T)
+/-- Keep the degree of the denominator in the asymmetric interpolation bound. -/
+theorem joint8Rate72 (A:NativeAlphaData s p q R T)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
   (J e:K[X]) (jn:J≠0) (en:e≠0)
   (gd:A.secondG B=J^(2^3)) (ed:B.den=e^(2^3))
   (num:2^3*J.natDegree=524288+B.den.natDegree)
   (sites:Finset L):
   let U:=alphaY (C A.eta) B.num B.den
-  2097152≤34*(U.natDegree:ℤ)+4*(B.den.natDegree:ℤ) ∨ 96*Mass (A.secondG B) U sites≤2097152+35*(U.natDegree:ℤ):=by
+  4*(B.den.natDegree:ℤ)+16≤(U.natDegree:ℤ) ∧
+  (2097152≤34*(U.natDegree:ℤ)+4*(B.den.natDegree:ℤ) ∨ 96*Mass (A.secondG B) U sites≤2097152+33*(U.natDegree:ℤ)+8*(B.den.natDegree:ℤ)):=by
  intro U
  obtain ⟨S,a,f,dy,dz,bound⟩:=prepare A B 3 J e jn en gd ed num sites low3 high3 65536
   (by decide) (linear_degree emb low3 4 (by decide) (by decide +kernel)) split3
  change S.U.natDegree=U.natDegree at dy
  change ∀ M:ℕ,Witness S M→Mass (A.secondG B) U sites≤(M:ℤ) at bound
  have t:S.U.natDegree=max (32*S.e.natDegree+16) (32*a.natDegree):=f.top
+ norm_num at dz
+ refine ⟨by omega,?_⟩
  by_cases hi:2097152≤34*S.U.natDegree+4*B.den.natDegree
  ·left;omega
  right
@@ -139,11 +143,25 @@ theorem joint8Asym70 (A:NativeAlphaData s p q R T)
  have pos:=f.un
  have nz:0<S.U.natDegree:=by omega
  have cut:=f.asym70 hd c k0 k1 M
-  (by unfold c;omega) (by unfold k0 c;omega) (by unfold k0 c;norm_num at dz;omega)
+  (by unfold c;omega) (by unfold k0 c;omega) (by unfold k0 c;omega)
   (by unfold k0 k1;omega) (by unfold k0 k1 c;omega) (by decide)
   (by unfold M;omega) (by unfold k0 k1;omega)
  have v:=bound _ (f.witness cut)
  unfold M k1 c at v
  omega
+theorem joint8Asym70 (A:NativeAlphaData s p q R T)
+  (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
+  (J e:K[X]) (jn:J≠0) (en:e≠0)
+  (gd:A.secondG B=J^(2^3)) (ed:B.den=e^(2^3))
+  (num:2^3*J.natDegree=524288+B.den.natDegree)
+  (sites:Finset L):
+  let U:=alphaY (C A.eta) B.num B.den
+  2097152≤34*(U.natDegree:ℤ)+4*(B.den.natDegree:ℤ) ∨ 96*Mass (A.secondG B) U sites≤2097152+35*(U.natDegree:ℤ):=by
+ intro U
+ obtain ⟨cap,hi|low⟩:=joint8Rate72 A B J e jn en gd ed num sites
+ ·exact .inl hi
+ ·right
+  dsimp only[U]
+  omega
 end ProximityPrize.SubmissionBinaryLower.B6444Jet
 end

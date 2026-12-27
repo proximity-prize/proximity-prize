@@ -1078,11 +1078,11 @@ theorem move_fit47 {s:KerD45Syzygy D} (h:GInput47 s) :
   ∃ (u v w:K[X]) (R T:RatK) (A:NativeAlphaData s u v R T)
    (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q),
    NativeInputs A w ∧
-   1000*((D.W_F:ℤ)-5242874)+1302*(2*(D.n0:ℤ)+(D.n1:ℤ))≤314720000+1197*(D.n3:ℤ) ∧
-   1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))≤317739000+1145*(D.n3:ℤ) ∧
+   1000*((D.W_F:ℤ)-5242874)+1302*(2*(D.n0:ℤ)+(D.n1:ℤ))≤315373000+1197*(D.n3:ℤ) ∧
+   1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))≤318477000+1145*(D.n3:ℤ) ∧
    ¬CrossObjective6430 D∧A.secondPhi B=0∧
-   StableGuard63 (terminalCoordinates A B w) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ) ∧
-   (FitsBare69 (terminalCoordinates A B w) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ) ∧ ((Fits60 (terminalCoordinates A B w) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ) ∧ ¬T60.Bypass69 A B w) ∨ T60.Bypass69 A B w)) ∧Nonempty (A.TerminalData B w):=by
+   StableGuard72 (terminalCoordinates A B w) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ) ∧
+   (FitsBare69 (terminalCoordinates A B w) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ) ∧ ((Fits72 (terminalCoordinates A B w) ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ) ∧ ¬T60.Bypass69 A B w) ∨ T60.Bypass69 A B w)) ∧Nonempty (A.TerminalData B w):=by
  obtain ⟨u,v,w,R,T,A,B,input,On,gate,short39,tight42,bad,zero,extra65,fit65⟩:=h
  exact ⟨u,v,w,R,T,A,B,input,short39,tight42,bad,zero,extra65,fit65,
   A.native_terminal_data B input.p0 input.bn w input.p2 input.q2 input.r2
@@ -1120,9 +1120,6 @@ local notation "ι₀" => algebraMap K L₀
 open B6430Wall1R
 open B6407Prefix
 open B6407NativePlace.Fourth47.Family47
-noncomputable def fitsProjective47 (D:KerD45Data) (P Q T:K[X]):Finset I :=
- Finset.univ.filter fun i=> T.eval (BinaryIRSProfile.domain i)≠0 ∧
-  P.eval (BinaryIRSProfile.domain i)=D.y i*Q.eval (BinaryIRSProfile.domain i)
 structure Projective47 (D:KerD45Data) (V:Finset K) (P S:K→ K[X]) (R T U:K[X]) (ix loss:ℕ):Prop where
  rn:R≠0
  tn:T≠0

@@ -202,19 +202,25 @@ private theorem nodal66 (data:A.TerminalData B r) (x:L) (m:ℤ) {kind:TerminalSi
    z,gm,mul_zero,zero_pow (by decide:(4:ℕ)≠0),add_zero] at H
   exact mul_ne_zero mm (pow_ne_zero 4 dm) H
  rw[rootMultiplicity_eq_zero ym,Nat.cast_zero]
+abbrev EvenSmall53 (x:ℕ→ℚ) (z db dt back δ:ℚ):Prop:=
+ EvenSmall51 x z ∧ Point39.Witness53 .even 16 db dt back δ (x 14) ((x 18-x 19)/2) (x 10)
+   (uDegree x) (yDegree x) (x 4+x 5) (x 5) (x 6) (x 8-z)
 def EvenProof53 (x:ℕ→ℚ) (z db dt back δ:ℚ):Prop:=
  ∃P:ℤ,Point39.Levels53 P∧32≤P ∧
   Point39.Witness53 .even P db dt back δ (x 14) ((x 18-x 19)/2) (x 10) (uDegree x) (yDegree x)
    (x 4+x 5) (x 5) (x 6) (x 8-z)
-theorem evenNative53 (data:A.TerminalData B r) (input:NativeInputs A r)
+theorem evenNativeCore72 (data:A.TerminalData B r) (input:NativeInputs A r)
   (cut pole T₀:K[X]) (cn:cut≠0) (pn:pole≠0) (tn:T₀≠0) (moved:TSupport51 data cut pole T₀)
-  (j:ℕ) (level:4≤j) (large:32≤((2^j:ℕ):ℤ))
+  (j:ℕ) (level:4≤j)
   (J e:K[X]) (Jn:J≠0) (en:e≠0) (df:(J*e).derivative≠0)
   (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j))
   (hpower:EvenPowers47 data j)
-  : EvenProof53 (terminalCoordinates A B r)
-   ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ) cut.natDegree pole.natDegree
-   (rebate49 D cut pole) T₀.natDegree:=by
+  : let x:=terminalCoordinates A B r
+    let z:=((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ)
+    Point39.Witness53 .even (min ((2^j:ℕ):ℤ) 2048) cut.natDegree pole.natDegree
+      (rebate49 D cut pole) T₀.natDegree (x 14) ((x 18-x 19)/2) (x 10)
+      (uDegree x) (yDegree x) (x 4+x 5) (x 5) (x 6) (x 8-z):=by
+ dsimp only[uDegree,yDegree]
  let H:=((2^j:ℕ):ℤ)
  let g:=ext (planeMap (A.secondG B))
  let rv:=ext R
@@ -268,7 +274,6 @@ theorem evenNative53 (data:A.TerminalData B r) (input:NativeInputs A r)
  have extraFlat71:=B6444Jet.charge32x71
    (fun f h y=>B6444Jet.Flat71.flatJoint71 (algebraMap BF64 _) f h y)
    A B j J e Jn en df gPow dPow num43 sites
- have levels:=(Point39.choose53 j H rfl large).1
  let U:=spatialDegree A.P+spatialDegree B.next+((alphaY (C A.eta) B.num B.den).natDegree:ℤ)
  have later (P:ℤ) (d':Point39.Line53) (lev:Point39.Level53 P H)
    (eligible:Point39.Eligible53 .even P d') (x:L) (_:x∈sites):
@@ -340,7 +345,6 @@ theorem evenNative53 (data:A.TerminalData B r) (input:NativeInputs A r)
     terminal_sum_degree ds sites sds,dgdb,dgdt,dgds,Finset.sum_const_zero] at total ⊢
    rw[hg,hy,hr,hd] at total
    exact total)
- refine ⟨min H 2048,levels,le_min large (by decide),?_⟩
  unfold U at claim
  push_cast at claim
  rw[denominator_coordinate (A:=A) (B:=B) (r:=r),
@@ -349,14 +353,27 @@ theorem evenNative53 (data:A.TerminalData B r) (input:NativeInputs A r)
  simp only[terminalCoordinates] at claim ⊢
  push_cast
  exact claim
+theorem evenNative53 (data:A.TerminalData B r) (input:NativeInputs A r)
+  (cut pole T₀:K[X]) (cn:cut≠0) (pn:pole≠0) (tn:T₀≠0) (moved:TSupport51 data cut pole T₀)
+  (j:ℕ) (level:4≤j) (large:32≤((2^j:ℕ):ℤ))
+  (J e:K[X]) (Jn:J≠0) (en:e≠0) (df:(J*e).derivative≠0)
+  (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j))
+  (hpower:EvenPowers47 data j)
+  : EvenProof53 (terminalCoordinates A B r)
+   ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ) cut.natDegree pole.natDegree
+   (rebate49 D cut pole) T₀.natDegree:=by
+ have levels:=(Point39.choose53 j _ rfl large).1
+ exact ⟨_,levels,le_min large (by decide),
+   evenNativeCore72 data input cut pole T₀ cn pn tn moved j level J e Jn en df gPow dPow hpower⟩
 theorem third53 (data:A.TerminalData B r) (input:NativeInputs A r)
   (cut pole T₀:K[X]) (cn:cut≠0) (pn:pole≠0) (tn:T₀≠0) (moved:TSupport51 data cut pole T₀)
   (j:ℕ) (level:4≤ j)
   (J e:K[X]) (Jn:J≠0) (en:e≠0) (df:(J*e).derivative≠0)
   (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j))
   (f:EL) (hf:rho data=f^(2^(j-2))) (hdr:rationalDerivative f=0):
-  EvenSmall51 (terminalCoordinates A B r)
-   ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ) ∨
+  EvenSmall53 (terminalCoordinates A B r)
+   ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ) cut.natDegree pole.natDegree
+   (rebate49 D cut pole) T₀.natDegree ∨
   EvenProof53 (terminalCoordinates A B r)
    ((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℚ) cut.natDegree pole.natDegree
    (rebate49 D cut pole) T₀.natDegree:=by
@@ -382,6 +399,7 @@ theorem third53 (data:A.TerminalData B r) (input:NativeInputs A r)
  by_cases sm:j=4
  ·subst j
   left
+  refine ⟨?_,evenNativeCore72 data input cut pole T₀ cn pn tn moved 4 level J e Jn en df gPow dPow he⟩
   by_cases large:31600 ≤ yDegree (terminalCoordinates A B r)
   ·right;right
    refine ⟨large,?_⟩
@@ -430,7 +448,7 @@ open B6430Wall1R
 def Strong53 (x:ℕ→ℚ) (z db dt back δ:ℚ):Prop:=
  ((wall1RowI x∧lossE x∧Point39.Extra53 db dt back δ (x 14) ((x 18-x 19)/2) (x 10)
   (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z)) ∨
- (wall1RowIII x∧lossEven72 x∧EvenProof53 x z db dt back δ)) ∨
+ (wall1RowIII x∧lossEven72 x∧(EvenSmall53 x z db dt back δ ∨ EvenProof53 x z db dt back δ))) ∨
  (wall1RowI x∧lossE x∧(Point39.Witness53 .f 16 db dt back δ (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z) ∨
   Point39.Witness53 .p 16 db dt back δ (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z)))
 end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430

@@ -9,7 +9,7 @@ set_option maxRecDepth 6500
 set_option maxHeartbeats 3800000
 theorem c10_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 0 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:l=0):
- 433*(a%2)≤431*(8*a+20*ρ-8*τ)+760*H-208*a+301*y-858*τ+941*max 0 (τ-4)+414*φ+9137:=by
+ 433*(a%2)≤431*(8*a+20*ρ-8*τ)+760*H-208*a+301*y-859*τ+941*max 0 (τ-4)+414*φ+9137:=by
  have j:=jl;have jl:l≤2:=by rw [j];decide
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide);obtain ⟨d,pol⟩:=s.z rfl;have hy:=s.node (by decide)
@@ -29,7 +29,7 @@ theorem c10_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  clear * - big ha ht mh hy pol pl;omega
 theorem c10_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 1 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:l=0):
- 433*(a%2)≤431*(8*a+20*ρ-8*τ)+760*H-208*a+301*y-858*τ+941*(if τ=8 then τ else max 0 (τ-4))+414*φ+4567+48*i:=by
+ 433*(a%2)≤431*(8*a+20*ρ-8*τ)+760*H-208*a+301*y-859*τ+941*(if τ=8 then τ else max 0 (τ-4))+414*φ+4567+93*i:=by
  have j:=jl;have jl:l≤2:=by rw [j];decide
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide);obtain ⟨d,pol,pos,first,tr⟩:=s.o rfl;have hy:=s.node (by decide)
@@ -44,7 +44,7 @@ theorem c10_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
    obtain ⟨z,hz⟩:2∣ρ:=by clear * - de1;omega
    subst ρ;have ea:a=4-5*z-1:=by clear * - de1;omega
    subst a;clear * - hn hp ha tt hh pl par hy;omega
- suffices aux:433*(a%2)≤431*(8*a+20*ρ-8*τ)+760*H-208*a+301*y-858*τ+941*(if τ=8 then τ else max 0 (τ-4))+414*φ+4567 by omega
+ suffices aux:433*(a%2)≤431*(8*a+20*ρ-8*τ)+760*H-208*a+301*y-859*τ+941*(if τ=8 then τ else max 0 (τ-4))+414*φ+4567 by omega
  by_cases de1:8*a+20*ρ-8*τ= -8
  · rw[de1]
    obtain ⟨hpos,hh⟩:=pos de1
@@ -114,7 +114,7 @@ theorem c10_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  clear * - h12 ha ht mh hy pol pl;omega
 theorem c10_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 2 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:l=0):
- 433*(a%2)≤431*(8*a+20*ρ-8*τ)+760*H-208*a+301*y-858*τ+941*(if τ=8 then τ else max 0 (τ-4))+414*φ:=by
+ 433*(a%2)≤431*(8*a+20*ρ-8*τ)+760*H-208*a+301*y-859*τ+941*(if τ=8 then τ else max 0 (τ-4))+414*φ:=by
  have j:=jl;have jl:l≤2:=by rw [j];decide
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide);obtain ⟨d,pol,pos,mi,tr,no4⟩:=s.d rfl;have hy:=s.node (by decide)
@@ -170,7 +170,7 @@ theorem c10_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  by_cases hp:τ=0 <;> grind -ring
 theorem c10_3 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 3 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:l=0):
- 433*(a%2)≤431*(8*a+20*ρ-8*τ)+760*H-208*a+301*y-858*τ+941*max 0 (τ-4)+414*φ-4504:=by
+ 433*(a%2)≤431*(8*a+20*ρ-8*τ)+760*H-208*a+301*y-859*τ+941*max 0 (τ-4)+414*φ-4504:=by
  have j:=jl;have jl:l≤2:=by rw [j];decide
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide);obtain ⟨d,sim,tr⟩:=s.tri rfl;have hy:=s.node (by decide)
@@ -180,7 +180,7 @@ theorem c10_3 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  grind -ring
 theorem c10_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 4 l a H ρ τ y t φ i m) (dv:4∣τ) (jl:l=0):
- 433*(a%2)≤431*(8*a+20*ρ-8*τ)+760*H-208*a+301*y-858*τ+941*(if τ=8 then τ else max 0 (τ-4))+414*φ:=by
+ 433*(a%2)≤431*(8*a+20*ρ-8*τ)+760*H-208*a+301*y-859*τ+941*(if τ=8 then τ else max 0 (τ-4))+414*φ:=by
  have j:=jl;have jl:l≤2:=by rw [j];decide
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide);obtain ⟨⟨yl,yh⟩,yu,d,do0,pol,pos,mi,tr1,tr2⟩:=s.out rfl
@@ -243,7 +243,7 @@ theorem c10_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  have h20:20≤8*a+20*ρ-8*τ:=by clear * - big eq;omega
  clear * - h20 ha ht mh yl yh yu pol pl exterior dv;omega
 theorem cert10 {h:ℤ} {l:ℕ} (level:h=4) (jl:l=0):
- Check65 ⟨431000,760000,-208000,301000,-858000,941000,414000⟩ marked70 h l:=by
+ Check65 ⟨431000,760000,-208000,301000,-859000,941000,414000⟩ marked70 h l:=by
  intro k a H ρ τ y t φ i m row dv
  have hi:=row.nn
  have hm:=row.mn
@@ -261,7 +261,7 @@ theorem pay10 {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
  (invoice:∀ (p:Mix) (r:Rate),Check65 p r h l→
     r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
  (level:h=4) (jl:l=0) (infty:3*A+8*R+S-8*U≤3*W-8):
- Rate.paid marked70 4298900 W n0 n1 v den E i m:=by
+ Rate.paid marked70 4306300 W n0 n1 v den E i m:=by
  have data:=invoice _ _ (cert10 level jl)
  obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
  unfold Rate.paid;simp only[Rate.total,Mix.eval] at data

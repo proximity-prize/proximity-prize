@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.Global72
 import ProximityPrize.SubmissionBinaryLower.Dual67
 set_option linter.all false
 set_option Elab.async false
@@ -151,9 +152,48 @@ theorem flexPos60 [Infinite L] (v:Inputs g B d e P Q a k M) (pos:∀i,0< M i)
   push_cast
   exact le_of_eq (by ring)
 end Inputs
-def zFlex60 (e:ℕ):ℝ:=if e=13 then 29/4 else if e=14 then 429/50 else 222/25
-def etaFlex60 (e:ℕ):ℝ:=if e=13 then 2147/1000 else if e=14 then 376/125 else 161/50
-def recovery60 (e:ℕ):ℝ:=if e=13 then 801/100 else if e=14 then 1642277/100000 else 23/2
+/-- The two degree-fourteen estimates use the same geometric survey. -/
+class Pricing72 where
+ useB : Bool
+
+variable [pricing : Pricing72]
+
+def price72 (e:ℕ) : Global72.Rates :=
+ if e=13 then Global72.priceD else if e=14 then
+   if pricing.useB then Global72.priceB else Global72.priceA
+ else Global72.priceLast
+
+def zFlex60 (e:ℕ):ℝ:=if e=13 then 7 else if e=14 then (if pricing.useB then 8 else 429/50) else 222/25
+def etaFlex60 (e:ℕ):ℝ:=if e=13 then 49/25 else if e=14 then (if pricing.useB then 13/5 else 376/125) else 161/50
+def recovery60 (e:ℕ):ℝ:=if e=13 then 801/100 else if e=14 then (if pricing.useB then 1513999/100000 else 1642277/100000) else 23/2
+def unitPrice72 (e:ℕ):ℝ:=if e=13 then 6 else if e=14 then (if pricing.useB then 6 else 13/2) else 9
+def grossPeak72 (e:ℕ):ℝ:=if e=14 then 30+(if pricing.useB then 356999/100000 else 210569/50000) else 37
+
+theorem zFlex60_eq72 (e:ℕ) : zFlex60 e = (price72 e).q := by
+ unfold zFlex60 price72
+ split_ifs <;> first | rfl | omega | norm_num [Global72.priceA, Global72.priceB, Global72.priceD, Global72.priceLast]
+
+theorem etaFlex60_eq72 (e:ℕ) : etaFlex60 e = (price72 e).h := by
+ unfold etaFlex60 price72
+ split_ifs <;> first | rfl | omega | norm_num [Global72.priceA, Global72.priceB, Global72.priceD, Global72.priceLast]
+
+theorem recovery60_eq72 (e:ℕ) : recovery60 e = (price72 e).recovery := by
+ unfold recovery60 price72
+ split_ifs <;> first | rfl | omega | norm_num [Global72.priceA, Global72.priceB, Global72.priceD, Global72.priceLast]
+
+theorem unitPrice72_eq72 (e:ℕ) : unitPrice72 e = (price72 e).unit := by
+ unfold unitPrice72 price72
+ split_ifs <;> first | rfl | omega | norm_num [Global72.priceA, Global72.priceB, Global72.priceD, Global72.priceLast]
+
+theorem grossPeak72_eq72 (e:ℕ) : grossPeak72 e = (price72 e).peak+(price72 e).lead := by
+ unfold grossPeak72 price72
+ split_ifs <;> first | rfl | omega | norm_num [Global72.priceA, Global72.priceB, Global72.priceD, Global72.priceLast]
+
+theorem unitPrice72_ge (e:ℕ) : 6 ≤ unitPrice72 e := by
+ unfold unitPrice72
+ split_ifs <;> norm_num
+
+set_option maxHeartbeats 3200000 in
 theorem flexBound60 {e g:ℕ} (lo:13≤e) (he:e≤15) (hg:0<g)
  {R T H U S:ℝ} (un:0≤U)
  (hr:H≤R) {F:ℝ} (fnn:0≤F) (hw:H≤3∨2≤g∨14≤F) (ut:U≤T) (uo:U≤1)
@@ -161,35 +201,43 @@ theorem flexBound60 {e g:ℕ} (lo:13≤e) (he:e≤15) (hg:0<g)
  (bound:∀l:ℝ,S≤2-18*etaFlex60 e+recovery60 e*g+(6*etaFlex60 e-1)*H-2*g*R+
    6*l*(R-zFlex60 e+etaFlex60 e*U)+3*l^2*T):S≤F:=by
  by_cases small:g≤3
- ·have smallcase (g1:g=1):S≤F:=by
-   subst g
-   interval_cases e
+ ·rcases show g=1∨g=2∨g=3 by omega with rfl|rfl|rfl
+  ·rcases show e=13∨e=14∨e=15 by omega with rfl|rfl|rfl
+   ·norm_num[zFlex60,etaFlex60,recovery60] at vol bound hw
+    rcases hw with hw|hw
+    ·linarith only[bound (34/25),vol,un,hr,hw,ut,uo,fnn]
+    linarith only[bound (1707/1000),vol,un,hr,hw,ut,uo,fnn]
+   ·rcases pricing with ⟨_|_⟩
+    ·norm_num[zFlex60,etaFlex60,recovery60] at vol bound hw
+     rcases hw with hw|hw
+     ·linarith only[bound (643/500),vol,un,hr,hw,ut,uo,fnn]
+     linarith only[bound (381/200),vol,un,hr,hw,ut,uo,fnn]
+    ·norm_num[zFlex60,etaFlex60,recovery60] at vol bound hw
+     rcases hw with hw|hw
+     ·linarith only[bound (6/5),vol,un,hr,hw,ut,uo,fnn]
+     linarith only[bound (1733/1000),vol,un,hr,hw,ut,uo,fnn]
    ·norm_num[zFlex60,etaFlex60,recovery60] at vol bound hw
     rcases hw with hw|hw
     ·linarith only[bound (1),vol,un,hr,hw,ut,uo,fnn]
-    ·linarith only[bound (1),vol,un,hr,hw,ut,uo,fnn]
-   ·norm_num[zFlex60,etaFlex60,recovery60] at vol bound hw
-    rcases hw with hw|hw
-    ·linarith only[bound (169/125),vol,un,hr,hw,ut,uo,fnn]
-    ·linarith only[bound (2),vol,un,hr,hw,ut,uo,fnn]
-   ·norm_num[zFlex60,etaFlex60,recovery60] at vol bound hw
-    rcases hw with hw|hw
-    ·linarith only[bound (1),vol,un,hr,hw,ut,uo,fnn]
-    ·linarith only[bound (5/3),vol,un,hr,hw,ut,uo,fnn]
-  rcases show g=1∨g=2∨g=3 by omega with h|rfl|rfl
-  ·exact smallcase h
-  ·interval_cases e
+    linarith only[bound (5/3),vol,un,hr,hw,ut,uo,fnn]
+  ·rcases show e=13∨e=14∨e=15 by omega with rfl|rfl|rfl
    ·norm_num[zFlex60,etaFlex60,recovery60] at vol bound
-    linarith only[bound (2),vol,un,hr,ut,uo,fnn]
-   ·norm_num[zFlex60,etaFlex60,recovery60] at vol bound
-    linarith only[bound (643/250),vol,un,hr,ut,uo,fnn]
+    linarith only[bound (2373/1000),vol,un,hr,ut,uo,fnn]
+   ·rcases pricing with ⟨_|_⟩
+    ·norm_num[zFlex60,etaFlex60,recovery60] at vol bound
+     linarith only[bound (643/250),vol,un,hr,ut,uo,fnn]
+    ·norm_num[zFlex60,etaFlex60,recovery60] at vol bound
+     linarith only[bound (12/5),vol,un,hr,ut,uo,fnn]
    ·norm_num[zFlex60,etaFlex60,recovery60] at vol bound
     linarith only[bound (7/3),vol,un,hr,ut,uo,fnn]
-  ·interval_cases e
+  ·rcases show e=13∨e=14∨e=15 by omega with rfl|rfl|rfl
    ·norm_num[zFlex60,etaFlex60,recovery60] at vol bound
-    linarith only[bound (2),vol,un,hr,ut,uo,fnn]
-   ·norm_num[zFlex60,etaFlex60,recovery60] at vol bound
-    linarith only[bound (133/40),vol,un,hr,ut,uo,fnn]
+    linarith only[bound (76/25),vol,un,hr,ut,uo,fnn]
+   ·rcases pricing with ⟨_|_⟩
+    ·norm_num[zFlex60,etaFlex60,recovery60] at vol bound
+     linarith only[bound (3239/1000),vol,un,hr,ut,uo,fnn]
+    ·norm_num[zFlex60,etaFlex60,recovery60] at vol bound
+     linarith only[bound (3067/1000),vol,un,hr,ut,uo,fnn]
    ·norm_num[zFlex60,etaFlex60,recovery60] at vol bound
     linarith only[bound (3),vol,un,hr,ut,uo,fnn]
  have gg:(4:ℝ)≤g:=by exact_mod_cast (by omega:4≤g)
@@ -197,7 +245,7 @@ theorem flexBound60 {e g:ℕ} (lo:13≤e) (he:e≤15) (hg:0<g)
  have h:=bound (2*g/3)
  have k:=mul_le_mul_of_nonneg_left ut gn
  have gv:=mul_le_mul_of_nonneg_left vol gn
- interval_cases e
+ interval_cases e <;> rcases pricing with ⟨_|_⟩
  all_goals norm_num[zFlex60,etaFlex60,recovery60] at h vol gv;linarith only[h,hr,vol,k,un,gg,fnn,gv]
 def scope60 (h B:L[X][X]) (e:ℕ) (P Q:I→ L[X]) (a p:I→ℕ) (g:ℕ):ℝ:=
  let z:ℝ:=zFlex60 e/Fintype.card I
@@ -241,7 +289,7 @@ theorem regular60 [Nonempty I] [Infinite L] {h B:L[X][X]} {e g u:ℕ}
  ·have rate:=r.tariff cap pm (etaFlex60 e) (zFlex60 e/Fintype.card I)
     (by push_cast;unfold etaFlex60;split_ifs<;>linarith only[show (u:ℝ)≤1 by exact_mod_cast hu])
   unfold scope60
-  interval_cases e<;>norm_num[etaFlex60] at rate ⊢<;>linarith only[rate,show (u:ℝ)≤1 by exact_mod_cast hu]
+  interval_cases e<;>rcases pricing with ⟨_|_⟩<;>norm_num[etaFlex60] at rate ⊢<;>linarith only[rate,show (u:ℝ)≤1 by exact_mod_cast hu]
  have eq: u=0:=(r.extra (by omega)).1
  subst u
  exact thick60 r hg lo he le_rfl (.inl le_rfl)
@@ -263,6 +311,7 @@ local notation "ι" => emb L
 section
 variable {I:Type} [Fintype I] {h H B:L[X][X]} {e d:ℕ} {P Q:I→ L[X]}
   {a p k M:I→ℕ} {w c u b:ℕ}
+variable [pricing : Pricing72]
 theorem hueScope60 [Infinite L] [Nonempty I] (v:Wall h B e P Q a)
   (fac:h=C (X^d)*H) (pr:H.map (evalRingHom 0)≠0)
   (fixed:quotaV h B e P Q a)
@@ -297,9 +346,11 @@ variable {I:Type} [Fintype I] [Nonempty I] [Infinite L]
 def tag60 (e:ℕ):ℝ:=max ((13:ℝ)-(e:ℝ)) 0
 theorem tag60nn (top:e≤15):0≤tag60 e:=by
  exact le_max_right _ _
+variable [pricing : Pricing72]
 def debt60 (e d:ℕ) (peak deep:Prop):ℝ:=
- if d=0 then (if e=13 then 16 else if e=14 then 17 else 18) else if d=1 then (if peak then (if e=14 then 273/8 else 37) else (if e=13 then 45/2 else if e=14 then 21 else 27)) else if deep then (if e=13 then 45/2 else if e=14 then 21 else 27)*d
- else if d=2 then (if e=13 then 45/2 else if e=14 then 21 else 27) else (if e=13 then 45/2 else if e=14 then 21 else 27)/3*(3*(d:ℝ)-4)
+ if d=0 then 3*unitPrice72 e else if d=1 then (if peak then grossPeak72 e else 3*unitPrice72 e)
+ else if deep then 3*unitPrice72 e*d
+ else if d=2 then 3*unitPrice72 e else unitPrice72 e*(3*(d:ℝ)-4)
 
 end
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push

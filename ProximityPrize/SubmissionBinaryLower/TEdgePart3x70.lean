@@ -8,7 +8,7 @@ namespace ProximityPrize.SubmissionBinaryLower.T60
 open AlphaTerminalLog6430
 
 theorem edgeAccount12x70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ}
- (ac:EdgeLedger70 x h H y m db dp) (row:(H=512 ∧ 1024≤y ∧ y≤3072 ∧ 8*m≤y-1016)):EdgeBill70 x db dp:=by
+ (ac:EdgeLedger70 x h H y m db dp) (row:(H=512 ∧ 1024≤y ∧ y≤3072 ∧ 8*m≤y-1016)):EdgeLine12 x db dp:=by
  have hh₀:=ac.hh
  have ht:=ac.ht
  have mass:=ac.mass
@@ -23,7 +23,7 @@ theorem edgeAccount12x70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ}
  have high:=Int.cast_le (R:=ℚ).mpr (show y≤3072 by omega)
  have fee:=Int.cast_le (R:=ℚ).mpr bound68
  push_cast at cash ds low fee high
- right;right;right;right;right;right;right;right;right;right;right;right;left;refine ⟨by linarith only[low,yd],by linarith only[high,yd],?_,?_,?_⟩
+ refine ⟨by linarith only[low,yd],by linarith only[high,yd],?_,?_,?_⟩
  linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
  ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due auxRaterow12_29 (auxRaterow12_29_good70 (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
@@ -47,7 +47,7 @@ theorem edgeAccount12x70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ}
   linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
 
 theorem edgeAccount13x70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ}
- (ac:EdgeLedger70 x h H y m db dp) (row:(H=512 ∧ 4096≤y)):EdgeBill70 x db dp:=by
+ (ac:EdgeLedger70 x h H y m db dp) (row:(H=512 ∧ 4096≤y)):EdgeLine13 x db dp:=by
  have hh₀:=ac.hh
  have ht:=ac.ht
  have mass:=ac.mass
@@ -61,7 +61,7 @@ theorem edgeAccount13x70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ}
  have low:=Int.cast_le (R:=ℚ).mpr (show 4096≤y by omega)
  have fee:=Int.cast_le (R:=ℚ).mpr mass
  push_cast at cash ds low fee
- right;right;right;right;right;right;right;right;right;right;right;right;right;left;refine ⟨by linarith only[low,yd],?_,?_⟩
+ refine ⟨by linarith only[low,yd],?_,?_⟩
  linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
  ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due auxRaterow12_29 (auxRaterow12_29_good70 (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
@@ -74,7 +74,7 @@ theorem edgeAccount13x70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ}
   linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
 
 theorem edgeAccount14x70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ}
- (ac:EdgeLedger70 x h H y m db dp) (row:(H=1024 ∧ 2048≤y ∧ y≤2048 ∧ 1*m≤1+0*y)):EdgeBill70 x db dp:=by
+ (ac:EdgeLedger70 x h H y m db dp) (row:(H=1024 ∧ 2048≤y ∧ y≤2048 ∧ 1*m≤1+0*y)):EdgeLine14 x db dp:=by
  have hh₀:=ac.hh
  have ht:=ac.ht
  have mass:=ac.mass
@@ -89,7 +89,7 @@ theorem edgeAccount14x70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ}
  have high:=Int.cast_le (R:=ℚ).mpr (show y≤2048 by omega)
  have fee:=Int.cast_le (R:=ℚ).mpr bound68
  push_cast at cash ds low fee high
- right;right;right;right;right;right;right;right;right;right;right;right;right;right;left;refine ⟨by linarith only[low,yd],by linarith only[high,yd],?_,?_⟩
+ refine ⟨by linarith only[low,yd],by linarith only[high,yd],?_,?_⟩
  linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
  ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due auxRaterow14_83 (auxRaterow14_83_good70 (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account
@@ -103,7 +103,7 @@ theorem edgeAccount14x70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ}
   linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
 
 theorem edgeAccount15x70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ}
- (ac:EdgeLedger70 x h H y m db dp) (row:(1024≤H ∧ 4096≤y)):EdgeBill70 x db dp:=by
+ (ac:EdgeLedger70 x h H y m db dp) (row:(1024≤H ∧ 4096≤y)):EdgeLine15 x db dp:=by
  have hh₀:=ac.hh
  have ht:=ac.ht
  have mass:=ac.mass
@@ -117,7 +117,7 @@ theorem edgeAccount15x70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ}
  have low:=Int.cast_le (R:=ℚ).mpr (show 4096≤y by omega)
  have fee:=Int.cast_le (R:=ℚ).mpr mass
  push_cast at cash ds low fee
- right;right;right;right;right;right;right;right;right;right;right;right;right;right;right;refine ⟨by linarith only[low,yd],?_,?_⟩
+ refine ⟨by linarith only[low,yd],?_,?_⟩
  linarith only[ii,iv,ik,ir,ie,ig,ic,cash,ds,bcap,fee,yd]
  ·obtain ⟨i,b,v,k,r,e,w,g,a,z0,c,d,bn,z,account,dn,bcap,pay⟩:=ac.due auxRaterow15_29 (auxRaterow15_29_good70 (by omega))
   obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=account

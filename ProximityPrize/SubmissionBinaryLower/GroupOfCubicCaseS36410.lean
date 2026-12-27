@@ -274,7 +274,7 @@ set_option maxRecDepth 4000
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
 local notation "Tri" => BiPoly (Polynomial Fld)
-abbrev A:ℕ:=1477220
+abbrev A:ℕ:=1477140
 abbrev BadOn6410:=B6407HybridP64.BadOn6407
 def arklibBoundPowQ (q B H:ℕ):ℚ:=
  let theta:ℚ:=((N-wY:ℕ):ℚ)/((A-wY:ℕ):ℚ)
@@ -477,79 +477,151 @@ theorem exists_ticket {ι:Type*} [Fintype ι] (c:Interval) (hc:c.valid) (k:ι→
    exact add_le_add (mul_le_mul_of_nonneg_left (hnone t (by simp)) (by positivity))
     (ih fun v hv=> hnone v (by simp[hv]))
  exact (not_lt_of_ge (hcost.trans tally)) hc.2.2
-def pol71_0:Interval:=⟨3145722,3443209,7932618715466342151,[⟨13,3,0,14833997,38407719,885168951⟩,⟨25,5,1,8266053,68643083,114831049⟩]⟩
-theorem pol71_0_ok:pol71_0.valid:=by decide +kernel
-def pol71_1:Interval:=⟨3443210,3745276,7395438206878616580,[⟨12,3,0,15847064,35453279,887420777⟩,⟨26,5,1,7942674,70993389,112579223⟩]⟩
-theorem pol71_1_ok:pol71_1.valid:=by decide +kernel
-def pol71_2:Interval:=⟨3745277,4053440,7203613641421788212,[⟨12,3,0,15693951,35453279,888625371⟩,⟨24,5,1,8662840,64468181,111374629⟩]⟩
-theorem pol71_2_ok:pol71_2.valid:=by decide +kernel
-def pol71_3:Interval:=⟨4053441,4366826,6931685508281515596,[⟨12,3,0,15693951,35453279,909772754⟩,⟨21,4,1,10120262,54978089,90227246⟩]⟩
-theorem pol71_3_ok:pol71_3.valid:=by decide +kernel
-def pol71_4:Interval:=⟨4366827,4674197,6924249706317347400,[⟨12,3,0,15543768,35453279,910750925⟩,⟨22,4,1,9639762,57317787,89249075⟩]⟩
-theorem pol71_4_ok:pol71_4.valid:=by decide +kernel
-def pol71_5:Interval:=⟨4674198,4981161,7287090825805188200,[⟨13,3,0,14186216,38407719,912387275⟩,⟨15,3,1,15109982,36022779,4902355⟩,⟨21,4,1,10183713,53749419,82710370⟩]⟩
-theorem pol71_5_ok:pol71_5.valid:=by decide +kernel
-def pol71_6:Interval:=⟨4981162,5289444,7254651558720504620,[⟨13,3,0,14063390,38407719,916258766⟩,⟨16,3,1,14186216,38360653,9448305⟩,⟨22,4,1,9697314,56087293,74292929⟩]⟩
-theorem pol71_6_ok:pol71_6.valid:=by decide +kernel
-def pol71_7:Interval:=⟨5289445,5598329,6643169266580640402,[⟨12,3,0,15109982,35453279,916665801⟩,⟨20,4,1,10792722,49560643,83334199⟩]⟩
-theorem pol71_7_ok:pol71_7.valid:=by decide +kernel
-def pol71_8:Interval:=⟨5598330,5917986,6683313633836435390,[⟨12,3,0,14970718,35453279,918088199⟩,⟨22,4,1,9755558,54830209,81911801⟩]⟩
-theorem pol71_8_ok:pol71_8.valid:=by decide +kernel
-def pol71_9:Interval:=⟨5917987,6249335,6674670429352882856,[⟨12,3,0,14833997,35453279,919078856⟩,⟨23,4,1,9308300,57121951,80921144⟩]⟩
-theorem pol71_9_ok:pol71_9.valid:=by decide +kernel
-def pol71_10:Interval:=⟨6249336,6586676,6862155912053824563,[⟨12,3,0,14699751,35453279,904712469⟩,⟨26,5,1,8021124,65310589,95287531⟩]⟩
-theorem pol71_10_ok:pol71_10.valid:=by decide +kernel
-def pol71_11:Interval:=⟨6586677,6922437,6809606310092018293,[⟨12,3,0,14567913,35453279,905909133⟩,⟨26,5,1,8060932,64639067,94090867⟩]⟩
-theorem pol71_11_ok:pol71_11.valid:=by decide +kernel
-def pol71_12:Interval:=⟨6922438,7259608,7027597923313786106,[⟨13,3,0,13479838,38407719,920152739⟩,⟨22,4,1,9934564,52146965,79847261⟩]⟩
-theorem pol71_12_ok:pol71_12.valid:=by decide +kernel
-def pol71_13:Interval:=⟨7259609,7592816,6378732549077457950,[⟨12,3,0,14311206,35453279,922924545⟩,⟨21,4,1,10513292,48526109,77075455⟩]⟩
-theorem pol71_13_ok:pol71_13.valid:=by decide +kernel
-def pol71_14:Interval:=⟨7592817,7929180,6372327164709933184,[⟨12,3,0,14186216,35453279,923776032⟩,⟨22,4,1,9995701,50807821,76223968⟩]⟩
-theorem pol71_14_ok:pol71_14.valid:=by decide +kernel
-def pol71_15:Interval:=⟨7929181,8274083,6253323070466746120,[⟨12,3,0,14063390,35453279,930235586⟩,⟨17,3,1,14186216,35345815,25430459⟩,⟨23,4,1,9526682,53072455,44333955⟩]⟩
-theorem pol71_15_ok:pol71_15.valid:=by decide +kernel
-def pol71_16:Interval:=⟨8274084,8631440,6262963723436715464,[⟨12,3,0,13942672,35453279,928899074⟩,⟨22,4,1,10057596,49403301,71100926⟩]⟩
-theorem pol71_16_ok:pol71_16.valid:=by decide +kernel
-def pol71_17:Interval:=⟨8631441,8995089,5182709054287246596,[⟨10,3,0,16162433,29544399,935768468⟩,⟨23,4,1,9582889,51630443,64231532⟩]⟩
-theorem pol71_17_ok:pol71_17.valid:=by decide +kernel
-def pol71_18:Interval:=⟨8995090,9361018,5193106201518275612,[⟨10,3,0,16003195,29544399,927516622⟩,⟨23,5,1,9308234,50898585,72483378⟩]⟩
-theorem pol71_18_ok:pol71_18.valid:=by decide +kernel
-def pol71_19:Interval:=⟨9361019,9733004,6304727337707041432,[⟨12,3,0,13592642,35453279,921317172⟩,⟨25,5,1,8526412,56063493,78682828⟩]⟩
-theorem pol71_19_ok:pol71_19.valid:=by decide +kernel
-def pol71_20:Interval:=⟨9733005,10111595,6303762551923108180,[⟨12,3,0,13479838,35453279,921896380⟩,⟨26,5,1,8182765,58260751,78103620⟩]⟩
-theorem pol71_20_ok:pol71_20.valid:=by decide +kernel
-def pol71_21:Interval:=⟨10111596,10498227,5993699094561411088,[⟨12,3,0,13368892,35453279,932913922⟩,⟨21,4,1,10864916,42715287,67086078⟩]⟩
-theorem pol71_21_ok:pol71_21.valid:=by decide +kernel
-def pol71_22:Interval:=⟨10498228,10884556,4926157694481442678,[⟨10,3,0,15396431,29544399,940109722⟩,⟨22,4,1,10378933,44897069,59890278⟩]⟩
-theorem pol71_22_ok:pol71_22.valid:=by decide +kernel
-def pol71_23:Interval:=⟨10884557,11276481,4783640508384189876,[⟨10,3,0,15251862,29544399,949398604⟩,⟨20,3,1,12352231,38204339,50601396⟩]⟩
-theorem pol71_23_ok:pol71_23.valid:=by decide +kernel
-def pol71_24:Interval:=⟨11276482,11676592,4825224652591212097,[⟨10,3,0,15109982,29544399,946648519⟩,⟨22,4,1,10445681,43312997,53351481⟩]⟩
-theorem pol71_24_ok:pol71_24.valid:=by decide +kernel
-def pol71_25:Interval:=⟨11676593,12094478,4839822654274571236,[⟨10,3,0,14833997,29544399,942459687⟩,⟨24,5,1,8998808,48386105,57540313⟩]⟩
-theorem pol71_25_ok:pol71_25.valid:=by decide +kernel
-def pol71_26:Interval:=⟨12094479,12533520,4765293797710619778,[⟨10,3,0,14699751,29544399,943324941⟩,⟨23,5,1,9471066,44553581,56675059⟩]⟩
-theorem pol71_26_ok:pol71_26.valid:=by decide +kernel
-def pol71_27:Interval:=⟨12533521,12994364,4726505674087818324,[⟨10,3,0,14567913,29544399,944114043⟩,⟨23,5,1,9526616,43631893,55885957⟩]⟩
-theorem pol71_27_ok:pol71_27.valid:=by decide +kernel
-def pol71_28:Interval:=⟨12994365,13458663,4645052776461818556,[⟨10,3,0,14311206,29544399,950761554⟩,⟨24,4,1,9639762,45657735,49238446⟩]⟩
-theorem pol71_28_ok:pol71_28.valid:=by decide +kernel
-def pol71_29:Interval:=⟨13458664,13908474,4579441315030981204,[⟨10,3,0,14186216,29544399,951223927⟩,⟨23,4,1,10183713,41803673,48776073⟩]⟩
-theorem pol71_29_ok:pol71_29.valid:=by decide +kernel
-def pol71_30:Interval:=⟨13908475,14389215,3929777922242676880,[⟨9,3,0,15109982,26589959,962728476⟩,⟨21,4,1,11479202,34933311,37271524⟩]⟩
-theorem pol71_30_ok:pol71_30.valid:=by decide +kernel
-def pol71_31:Interval:=⟨14389216,14905328,3906607020128801408,[⟨9,3,0,14970718,26589959,961914816⟩,⟨21,5,1,10651109,33901085,38085184⟩]⟩
-theorem pol71_31_ok:pol71_31.valid:=by decide +kernel
-def pol71_32:Interval:=⟨14905329,15477339,4358891487466685078,[⟨10,3,0,13707350,29544399,957073878⟩,⟨20,5,1,11319143,29802623,42926122⟩]⟩
-theorem pol71_32_ok:pol71_32.valid:=by decide +kernel
-def pol71_33:Interval:=⟨15477340,16067211,3224254525843001052,[⟨8,3,0,15693951,23635519,970442386⟩,⟨19,5,1,12076580,25668439,29557614⟩]⟩
-theorem pol71_33_ok:pol71_33.valid:=by decide +kernel
-def pol71_34:Interval:=⟨16067212,16688515,3698560422487159632,[⟨9,3,0,14311206,26589959,964546088⟩,⟨19,5,1,12167044,24425831,35453912⟩]⟩
-theorem pol71_34_ok:pol71_34.valid:=by decide +kernel
-def pol71_35:Interval:=⟨16688516,17315499,3388025854594108192,[⟨8,4,0,13479772,23635519,958423288⟩,⟨21,5,1,10864850,29080743,41576712⟩]⟩
-theorem pol71_35_ok:pol71_35.valid:=by decide +kernel
-def pol71_36:Interval:=⟨17315500,20693413,1938022234000000000,[⟨6,4,0,13942606,17726639,1000000000⟩]⟩
+def pol71_0_sub0:Interval:=⟨3145722,3294465,682907853221839413,[⟨13,3,0,14831229,38405639,76217157⟩,⟨25,5,1,8264511,68936651,9887486⟩]⟩
+theorem pol71_0_sub0_ok:pol71_0_sub0.valid:=by decide +kernel
+def pol71_0_sub1:Interval:=⟨3294466,3443209,682907853221839413,[⟨13,3,0,14831229,38405639,76217157⟩,⟨25,5,1,8264511,68639163,9887486⟩]⟩
+theorem pol71_0_sub1_ok:pol71_0_sub1.valid:=by decide +kernel
+def pol71_1_sub0:Interval:=⟨3443210,3594243,11503349836307831152,[⟨12,3,0,16000208,35451359,1367140631⟩,⟨26,5,1,7902547,71291375,176002288⟩]⟩
+theorem pol71_1_sub0_ok:pol71_1_sub0.valid:=by decide +kernel
+def pol71_1_sub1:Interval:=⟨3594244,3745276,3815608609517375496,[⟨12,3,0,15844107,35451359,457942072⟩,⟨26,5,1,7941192,70989309,58095059⟩]⟩
+theorem pol71_1_sub1_ok:pol71_1_sub1.valid:=by decide +kernel
+def pol71_2_sub0:Interval:=⟨3745277,3899358,3756836263441937023,[⟨12,3,0,15844107,35451359,459044819⟩,⟨24,5,1,8661223,64772585,58095059⟩]⟩
+theorem pol71_2_sub0_ok:pol71_2_sub0.valid:=by decide +kernel
+def pol71_2_sub1:Interval:=⟨3899359,4053440,11161613676314839874,[⟨12,3,0,15691022,35451359,1377134457⟩,⟨24,5,1,8661223,64464421,172601242⟩]⟩
+theorem pol71_2_sub1_ok:pol71_2_sub1.valid:=by decide +kernel
+def pol71_3_sub0:Interval:=⟨4053441,4210133,6587739888050733727,[⟨12,3,0,15691022,35451359,864791834⟩,⟨21,4,1,10055719,55288195,86300621⟩]⟩
+theorem pol71_3_sub0_ok:pol71_3_sub0.valid:=by decide +kernel
+def pol71_3_sub1:Interval:=⟨4210134,4366826,6628786008665871309,[⟨12,3,0,15691022,35451359,870180078⟩,⟨21,4,1,10118373,54974809,86300621⟩]⟩
+theorem pol71_3_sub1_ok:pol71_3_sub1.valid:=by decide +kernel
+def pol71_4_sub0:Interval:=⟨4366827,4520512,6591070590206655300,[⟨12,3,0,15540866,35451359,867089550⟩,⟨22,4,1,9581100,57621717,85474763⟩]⟩
+theorem pol71_4_sub0_ok:pol71_4_sub0.valid:=by decide +kernel
+def pol71_4_sub1:Interval:=⟨4520513,4674197,13260376048428657698,[⟨12,3,0,15540866,35451359,1744471303⟩,⟨22,4,1,9637963,57314347,170949526⟩]⟩
+theorem pol71_4_sub1_ok:pol71_4_sub1.valid:=by decide +kernel
+def pol71_5_sub0:Interval:=⟨4674198,4827679,1172807182525937870,[⟨13,3,0,14308535,38405639,145030013⟩,⟨21,4,1,10118373,54053103,14308535⟩]⟩
+theorem pol71_5_sub0_ok:pol71_5_sub0.valid:=by decide +kernel
+def pol71_5_sub1:Interval:=⟨4827680,4981161,3509559649159548768,[⟨13,3,0,14183568,38405639,437817959⟩,⟨21,4,1,10181813,53746139,42550704⟩]⟩
+theorem pol71_5_sub1_ok:pol71_5_sub1.valid:=by decide +kernel
+def pol71_6_sub0:Interval:=⟨4981162,5135303,126482341674871728,[⟨13,3,0,14183568,38405639,15668627⟩,⟨22,4,1,9695504,56392135,1519668⟩]⟩
+theorem pol71_6_sub0_ok:pol71_6_sub0.valid:=by decide +kernel
+def pol71_6_sub1:Interval:=⟨5135304,5289444,13285261164046173120,[⟨13,3,0,14060765,38405639,1667626688⟩,⟨22,4,1,9695504,56083853,154668415⟩]⟩
+theorem pol71_6_sub1_ok:pol71_6_sub1.valid:=by decide +kernel
+def pol71_7_sub0:Interval:=⟨5289445,5443887,430027132948575284,[⟨12,3,0,15107162,35451359,59348894⟩,⟨20,4,1,10790708,49866407,5395415⟩]⟩
+theorem pol71_7_sub0_ok:pol71_7_sub0.valid:=by decide +kernel
+def pol71_7_sub1:Interval:=⟨5443888,5598329,430027132948575284,[⟨12,3,0,15107162,35451359,59348894⟩,⟨20,4,1,10790708,49557523,5395415⟩]⟩
+theorem pol71_7_sub1_ok:pol71_7_sub1.valid:=by decide +kernel
+def pol71_8_sub0:Interval:=⟨5598330,5758158,440138288188644878,[⟨12,3,0,15107162,35451359,59915813⟩,⟨22,4,1,9753737,55146425,5395415⟩]⟩
+theorem pol71_8_sub0_ok:pol71_8_sub0.valid:=by decide +kernel
+def pol71_8_sub1:Interval:=⟨5758159,5917986,3052571696105737092,[⟨12,3,0,14967924,35451359,419410691⟩,⟨22,4,1,9753737,54826769,37419810⟩]⟩
+theorem pol71_8_sub1_ok:pol71_8_sub1.valid:=by decide +kernel
+def pol71_9_sub0:Interval:=⟨5917987,6083661,6171891582808520772,[⟨12,3,0,14967924,35451359,842243861⟩,⟨23,4,1,9306562,57449699,74839620⟩]⟩
+theorem pol71_9_sub0_ok:pol71_9_sub0.valid:=by decide +kernel
+def pol71_9_sub1:Interval:=⟨6083662,6249335,6115526603943581937,[⟨12,3,0,14831229,35451359,842243861⟩,⟨23,4,1,9306562,57118351,74156145⟩]⟩
+theorem pol71_9_sub1_ok:pol71_9_sub1.valid:=by decide +kernel
+def pol71_10_sub0:Interval:=⟨6249336,6418006,1779792125786197138,[⟨12,3,0,14831229,35451359,232569154⟩,⟨26,5,1,8019626,65643849,24718715⟩]⟩
+theorem pol71_10_sub0_ok:pol71_10_sub0.valid:=by decide +kernel
+def pol71_10_sub1:Interval:=⟨6418007,6586676,2645527802620074064,[⟨12,3,0,14697008,35451359,348853731⟩,⟨26,5,1,8019626,65306509,36742520⟩]⟩
+theorem pol71_10_sub1_ok:pol71_10_sub1.valid:=by decide +kernel
+def pol71_11_sub0:Interval:=⟨6586677,6754557,2645527802620074064,[⟨12,3,0,14697008,35451359,348853731⟩,⟨26,5,1,8019626,64970747,36742520⟩]⟩
+theorem pol71_11_sub0_ok:pol71_11_sub0.valid:=by decide +kernel
+def pol71_11_sub1:Interval:=⟨6754558,6922437,2634812879140197756,[⟨12,3,0,14565194,35451359,350585118⟩,⟨26,5,1,8059428,64634987,36412985⟩]⟩
+theorem pol71_11_sub1_ok:pol71_11_sub1.valid:=by decide +kernel
+def pol71_12_sub0:Interval:=⟨6922438,7091023,12966236102802997692,[⟨13,3,0,13477323,38405639,1698040244⟩,⟨22,4,1,9872327,52480695,148250553⟩]⟩
+theorem pol71_12_sub0_ok:pol71_12_sub0.valid:=by decide +kernel
+def pol71_12_sub1:Interval:=⟨7091024,7259608,13045542656829779160,[⟨13,3,0,13477323,38405639,1708426120⟩,⟨22,4,1,9932710,52143525,148250553⟩]⟩
+theorem pol71_12_sub1_ok:pol71_12_sub1.valid:=by decide +kernel
+def pol71_13_sub0:Interval:=⟨7259609,7426212,11867898289526081436,[⟨12,3,0,14435724,35451359,1702328153⟩,⟨21,4,1,10443731,48856037,144357240⟩]⟩
+theorem pol71_13_sub0_ok:pol71_13_sub0.valid:=by decide +kernel
+def pol71_13_sub1:Interval:=⟨7426213,7592816,1183947403589281445,[⟨12,3,0,14308535,35451359,171334679⟩,⟨21,4,1,10511330,48522829,14308535⟩]⟩
+theorem pol71_13_sub1_ok:pol71_13_sub1.valid:=by decide +kernel
+def pol71_14_sub0:Interval:=⟨7592817,7760998,5979854910292292680,[⟨12,3,0,14308535,35451359,859469896⟩,⟨22,4,1,9993836,51140745,71542675⟩]⟩
+theorem pol71_14_sub0_ok:pol71_14_sub0.valid:=by decide +kernel
+def pol71_14_sub1:Interval:=⟨7760999,7929180,740953552811876208,[⟨12,3,0,14183568,35451359,107433737⟩,⟨22,4,1,9993836,50804381,8864730⟩]⟩
+theorem pol71_14_sub1_ok:pol71_14_sub1.valid:=by decide +kernel
+def pol71_15_sub0:Interval:=⟨7929181,8101632,498806725482105264,[⟨12,3,0,14183568,35451359,71833651⟩,⟨23,4,1,9524904,53413757,5909820⟩]⟩
+theorem pol71_15_sub0_ok:pol71_15_sub0.valid:=by decide +kernel
+def pol71_15_sub1:Interval:=⟨8101633,8274083,3736218346653079840,[⟨12,3,0,14060765,35451359,546094496⟩,⟨23,4,1,9524904,53068855,42182295⟩]⟩
+theorem pol71_15_sub1_ok:pol71_15_sub1.valid:=by decide +kernel
+def pol71_16_sub0:Interval:=⟨8274084,8452762,11144870814425353805,[⟨12,3,0,14060765,35451359,1639082197⟩,⟨22,4,1,10055719,49757217,126546885⟩]⟩
+theorem pol71_16_sub0_ok:pol71_16_sub0.valid:=by decide +kernel
+def pol71_16_sub1:Interval:=⟨8452763,8631440,11049205309529491590,[⟨12,3,0,13940070,35451359,1639082197⟩,⟨22,4,1,10055719,49399861,125460630⟩]⟩
+theorem pol71_16_sub1_ok:pol71_16_sub1.valid:=by decide +kernel
+def pol71_17_sub0:Interval:=⟨8631441,8813265,368683934027682000,[⟨10,3,0,16321825,29542799,65917968⟩,⟨23,4,1,9581100,51990491,4570111⟩]⟩
+theorem pol71_17_sub0_ok:pol71_17_sub0.valid:=by decide +kernel
+def pol71_17_sub1:Interval:=⟨8813266,8995089,380224348282506000,[⟨10,3,0,16159416,29542799,68664550⟩,⟨23,4,1,9581100,51626843,4713163⟩]⟩
+theorem pol71_17_sub1_ok:pol71_17_sub1.valid:=by decide +kernel
+def pol71_18_sub0:Interval:=⟨8995090,9178054,144691612274961024,[⟨10,3,0,16159416,29542799,25592864⟩,⟨23,5,1,9306496,51260913,2019927⟩]⟩
+theorem pol71_18_sub0_ok:pol71_18_sub0.valid:=by decide +kernel
+def pol71_18_sub1:Interval:=⟨9178055,9361018,71633030929296256,[⟨10,3,0,16000208,29542799,12796432⟩,⟨23,5,1,9306496,50894985,1000013⟩]⟩
+theorem pol71_18_sub1_ok:pol71_18_sub1.valid:=by decide +kernel
+def pol71_19_sub0:Interval:=⟨9361019,9547011,1097937761693389441,[⟨12,3,0,13704791,35451359,159129992⟩,⟨25,5,1,8524821,56431559,13704791⟩]⟩
+theorem pol71_19_sub0_ok:pol71_19_sub0.valid:=by decide +kernel
+def pol71_19_sub1:Interval:=⟨9547012,9733004,1088749873301835855,[⟨12,3,0,13590105,35451359,159129992⟩,⟨25,5,1,8524821,56059573,13590105⟩]⟩
+theorem pol71_19_sub1_ok:pol71_19_sub1.valid:=by decide +kernel
+def pol71_20_sub0:Interval:=⟨9733005,9922300,654695236774039119,[⟨12,3,0,13590105,35451359,94969315⟩,⟨26,5,1,8140227,58635261,8154063⟩]⟩
+theorem pol71_20_sub0_ok:pol71_20_sub0.valid:=by decide +kernel
+def pol71_20_sub1:Interval:=⟨9922301,10111595,9787995837024700854,[⟨12,3,0,13477323,35451359,1431716650⟩,⟨26,5,1,8181238,58256671,121295907⟩]⟩
+theorem pol71_20_sub1_ok:pol71_20_sub1.valid:=by decide +kernel
+def pol71_21_sub0:Interval:=⟨10111596,10304911,10834967342575286592,[⟨12,3,0,13477323,35451359,1672884752⟩,⟨21,4,1,10862888,43098639,121295907⟩]⟩
+theorem pol71_21_sub0_ok:pol71_21_sub0.valid:=by decide +kernel
+def pol71_21_sub1:Interval:=⟨10304912,10498227,2686447155490911296,[⟨12,3,0,13366396,35451359,418221188⟩,⟨21,4,1,10862888,42712007,30074391⟩]⟩
+theorem pol71_21_sub1_ok:pol71_21_sub1.valid:=by decide +kernel
+def pol71_22_sub0:Interval:=⟨10498228,10691392,8805250204827225450,[⟨10,3,0,15393558,29542799,1680710767⟩,⟨22,4,1,10311109,45279957,107754906⟩]⟩
+theorem pol71_22_sub0_ok:pol71_22_sub0.valid:=by decide +kernel
+def pol71_22_sub1:Interval:=⟨10691393,10884556,632965350799880700,[⟨10,3,0,15393558,29542799,120817882⟩,⟨22,4,1,10376996,44893629,7696779⟩]⟩
+theorem pol71_22_sub1_ok:pol71_22_sub1.valid:=by decide +kernel
+def pol71_23_sub0:Interval:=⟨10884557,11080519,9773150621756548950,[⟨10,3,0,15249015,29542799,1936561286⟩,⟨20,3,1,12256717,38593143,106743105⟩]⟩
+theorem pol71_23_sub0_ok:pol71_23_sub0.valid:=by decide +kernel
+def pol71_23_sub1:Interval:=⟨11080520,11276481,1729569375414468000,[⟨10,3,0,15249015,29542799,343327915⟩,⟨20,3,1,12349925,38201219,18298818⟩]⟩
+theorem pol71_23_sub1_ok:pol71_23_sub1.valid:=by decide +kernel
+def pol71_24_sub0:Interval:=⟨11276482,11476537,585458451462062350,[⟨10,3,0,15107162,29542799,114881041⟩,⟨22,4,1,10443731,43709667,6474498⟩]⟩
+theorem pol71_24_sub0_ok:pol71_24_sub0.valid:=by decide +kernel
+def pol71_24_sub1:Interval:=⟨11476538,11676592,585458451462062350,[⟨10,3,0,15107162,29542799,114881041⟩,⟨22,4,1,10443731,43309557,6474498⟩]⟩
+theorem pol71_24_sub1_ok:pol71_24_sub1.valid:=by decide +kernel
+def pol71_25_sub0:Interval:=⟨11676593,11885535,104895405246573032,[⟨10,3,0,14967924,29542799,20243538⟩,⟨24,5,1,8997128,48800231,1247327⟩]⟩
+theorem pol71_25_sub0_ok:pol71_25_sub0.valid:=by decide +kernel
+def pol71_25_sub1:Interval:=⟨11885536,12094478,59392825666394584,[⟨10,3,0,14831229,29542799,11567736⟩,⟨24,5,1,8997128,48382345,706249⟩]⟩
+theorem pol71_25_sub1_ok:pol71_25_sub1.valid:=by decide +kernel
+def pol71_26_sub0:Interval:=⟨12094479,12313999,3740373864847176186,[⟨10,3,0,14831229,29542799,733870595⟩,⟨23,5,1,9469298,44989023,44493687⟩]⟩
+theorem pol71_26_sub0_ok:pol71_26_sub0.valid:=by decide +kernel
+def pol71_26_sub1:Interval:=⟨12314000,12533520,3706523890545407072,[⟨10,3,0,14697008,29542799,733870595⟩,⟨23,5,1,9469298,44549981,44091024⟩]⟩
+theorem pol71_26_sub1_ok:pol71_26_sub1.valid:=by decide +kernel
+def pol71_27_sub0:Interval:=⟨12533521,12763942,3673280951567054996,[⟨10,3,0,14565194,29542799,733870595⟩,⟨23,5,1,9469298,44089137,43695582⟩]⟩
+theorem pol71_27_sub0_ok:pol71_27_sub0.valid:=by decide +kernel
+def pol71_27_sub1:Interval:=⟨12763943,12994364,1231608580071512692,[⟨10,3,0,14565194,29542799,246058315⟩,⟨23,5,1,9524838,43628293,14565194⟩]⟩
+theorem pol71_27_sub1_ok:pol71_27_sub1.valid:=by decide +kernel
+def pol71_28_sub0:Interval:=⟨12994365,13226514,338387222719857300,[⟨10,3,0,14435724,29542799,68664550⟩,⟨24,4,1,9581100,46118273,3608931⟩]⟩
+theorem pol71_28_sub0_ok:pol71_28_sub0.valid:=by decide +kernel
+def pol71_28_sub1:Interval:=⟨13226515,13458663,4048756738510144595,[⟨10,3,0,14308535,29542799,828864818⟩,⟨24,4,1,9637963,45653975,42925605⟩]⟩
+theorem pol71_28_sub1_ok:pol71_28_sub1.valid:=by decide +kernel
+def pol71_29_sub0:Interval:=⟨13458664,13683569,2669533458505669460,[⟨10,3,0,14308535,29542799,549764933⟩,⟨23,4,1,10118373,42249883,28617070⟩]⟩
+theorem pol71_29_sub0_ok:pol71_29_sub0.valid:=by decide +kernel
+def pol71_29_sub1:Interval:=⟨13683570,13908474,7988428999790535744,[⟨10,3,0,14183568,29542799,1659635519⟩,⟨23,4,1,10181813,41800073,85101408⟩]⟩
+theorem pol71_29_sub1_ok:pol71_29_sub1.valid:=by decide +kernel
+def pol71_30_sub0:Interval:=⟨13908475,14148845,1596221134920531900,[⟨9,3,0,15249015,26588519,387481544⟩,⟨21,4,1,11396516,35410771,15249015⟩]⟩
+theorem pol71_30_sub0_ok:pol71_30_sub0.valid:=by decide +kernel
+def pol71_30_sub1:Interval:=⟨14148846,14389215,796274238722192615,[⟨9,3,0,15107162,26588519,195110003⟩,⟨21,4,1,11477059,34930031,7553581⟩]⟩
+theorem pol71_30_sub1_ok:pol71_30_sub1.valid:=by decide +kernel
+def pol71_31_sub0:Interval:=⟨14389216,14647272,442667297567248446,[⟨9,3,0,15107162,26588519,108012513⟩,⟨21,5,1,10649121,34413917,4316332⟩]⟩
+theorem pol71_31_sub0_ok:pol71_31_sub0.valid:=by decide +kernel
+def pol71_31_sub1:Interval:=⟨14647273,14905328,1023370532707239948,[⟨9,3,0,14967924,26588519,252029197⟩,⟨21,5,1,10649121,33897805,9978616⟩]⟩
+theorem pol71_31_sub1_ok:pol71_31_sub1.valid:=by decide +kernel
+def pol71_32_sub0:Interval:=⟨14905329,15191334,467740543816796590,[⟨10,3,0,13821429,29542799,101853270⟩,⟨20,5,1,11317030,30371513,4607143⟩]⟩
+theorem pol71_32_sub0_ok:pol71_32_sub0.valid:=by decide +kernel
+def pol71_32_sub1:Interval:=⟨15191335,15477339,1391379949620738830,[⟨10,3,0,13704791,29542799,305559810⟩,⟨20,5,1,11317030,29799503,13704791⟩]⟩
+theorem pol71_32_sub1_ok:pol71_32_sub1.valid:=by decide +kernel
+def pol71_33_sub0:Interval:=⟨15477340,15772275,5184034731099308436,[⟨8,3,0,15844107,23634239,1545513728⟩,⟨19,5,1,12074326,26255351,47532321⟩]⟩
+theorem pol71_33_sub0_ok:pol71_33_sub0.valid:=by decide +kernel
+def pol71_33_sub1:Interval:=⟨15772276,16067211,2566973418395979428,[⟨8,3,0,15691022,23634239,772756864⟩,⟨19,5,1,12074326,25665479,23536533⟩]⟩
+theorem pol71_33_sub1_ok:pol71_33_sub1.valid:=by decide +kernel
+def pol71_34_sub0:Interval:=⟨16067212,16377863,376414259447822562,[⟨9,3,0,14435724,26588519,97318184⟩,⟨19,5,1,12164773,25044175,3608931⟩]⟩
+theorem pol71_34_sub0_ok:pol71_34_sub0.valid:=by decide +kernel
+def pol71_34_sub1:Interval:=⟨16377864,16688515,1492391127956796570,[⟨9,3,0,14308535,26588519,389272736⟩,⟨19,5,1,12164773,24422871,14308535⟩]⟩
+theorem pol71_34_sub1_ok:pol71_34_sub1.valid:=by decide +kernel
+def pol71_35_sub0:Interval:=⟨16688516,17002007,19911739300729209,[⟨8,4,0,13590039,23634239,5395321⟩,⟨21,5,1,10790642,29704447,382818⟩]⟩
+theorem pol71_35_sub0_ok:pol71_35_sub0.valid:=by decide +kernel
+def pol71_35_sub1:Interval:=⟨17002008,17315499,5490185545015864254,[⟨8,4,0,13477257,23634239,1553383546⟩,⟨21,5,1,10862822,29077463,67386285⟩]⟩
+theorem pol71_35_sub1_ok:pol71_35_sub1.valid:=by decide +kernel
+def pol71_36:Interval:=⟨17315500,20693413,1937660556,[⟨6,4,0,13940004,17725679,1⟩]⟩
 theorem pol71_36_ok:pol71_36.valid:=by decide +kernel
 theorem interval_cover (W:ℕ) (hlo:3*(wY-1)≤W) (hhi:W≤20693413):
   ∃ c:Interval,c.valid∧c.lower≤W∧W≤c.upper:=by
@@ -559,73 +631,145 @@ theorem interval_cover (W:ℕ) (hlo:3*(wY-1)≤W) (hhi:W≤20693413):
   ·by_cases cut4:W≤4366826
    ·by_cases cut2:W≤3745276
     ·by_cases cut1:W≤3443209
-     ·exact ⟨pol71_0,pol71_0_ok,by change 3145722≤W; omega,by change W≤3443209; omega⟩
-     ·exact ⟨pol71_1,pol71_1_ok,by change 3443210≤W; omega,by change W≤3745276; omega⟩
+     ·by_cases hpol71_0_3294465:W≤3294465
+      ·exact ⟨pol71_0_sub0,pol71_0_sub0_ok,by change 3145722≤W; omega,by change W≤3294465; omega⟩
+      ·exact ⟨pol71_0_sub1,pol71_0_sub1_ok,by change 3294466≤W; omega,by change W≤3443209; omega⟩
+     ·by_cases hpol71_1_3594243:W≤3594243
+      ·exact ⟨pol71_1_sub0,pol71_1_sub0_ok,by change 3443210≤W; omega,by change W≤3594243; omega⟩
+      ·exact ⟨pol71_1_sub1,pol71_1_sub1_ok,by change 3594244≤W; omega,by change W≤3745276; omega⟩
     ·by_cases cut3:W≤4053440
-     ·exact ⟨pol71_2,pol71_2_ok,by change 3745277≤W; omega,by change W≤4053440; omega⟩
-     ·exact ⟨pol71_3,pol71_3_ok,by change 4053441≤W; omega,by change W≤4366826; omega⟩
+     ·by_cases hpol71_2_3899358:W≤3899358
+      ·exact ⟨pol71_2_sub0,pol71_2_sub0_ok,by change 3745277≤W; omega,by change W≤3899358; omega⟩
+      ·exact ⟨pol71_2_sub1,pol71_2_sub1_ok,by change 3899359≤W; omega,by change W≤4053440; omega⟩
+     ·by_cases hpol71_3_4210133:W≤4210133
+      ·exact ⟨pol71_3_sub0,pol71_3_sub0_ok,by change 4053441≤W; omega,by change W≤4210133; omega⟩
+      ·exact ⟨pol71_3_sub1,pol71_3_sub1_ok,by change 4210134≤W; omega,by change W≤4366826; omega⟩
    ·by_cases cut6:W≤4981161
     ·by_cases cut5:W≤4674197
-     ·exact ⟨pol71_4,pol71_4_ok,by change 4366827≤W; omega,by change W≤4674197; omega⟩
-     ·exact ⟨pol71_5,pol71_5_ok,by change 4674198≤W; omega,by change W≤4981161; omega⟩
+     ·by_cases hpol71_4_4520512:W≤4520512
+      ·exact ⟨pol71_4_sub0,pol71_4_sub0_ok,by change 4366827≤W; omega,by change W≤4520512; omega⟩
+      ·exact ⟨pol71_4_sub1,pol71_4_sub1_ok,by change 4520513≤W; omega,by change W≤4674197; omega⟩
+     ·by_cases hpol71_5_4827679:W≤4827679
+      ·exact ⟨pol71_5_sub0,pol71_5_sub0_ok,by change 4674198≤W; omega,by change W≤4827679; omega⟩
+      ·exact ⟨pol71_5_sub1,pol71_5_sub1_ok,by change 4827680≤W; omega,by change W≤4981161; omega⟩
     ·by_cases cut7:W≤5289444
-     ·exact ⟨pol71_6,pol71_6_ok,by change 4981162≤W; omega,by change W≤5289444; omega⟩
+     ·by_cases hpol71_6_5135303:W≤5135303
+      ·exact ⟨pol71_6_sub0,pol71_6_sub0_ok,by change 4981162≤W; omega,by change W≤5135303; omega⟩
+      ·exact ⟨pol71_6_sub1,pol71_6_sub1_ok,by change 5135304≤W; omega,by change W≤5289444; omega⟩
      ·by_cases cut8:W≤5598329
-      ·exact ⟨pol71_7,pol71_7_ok,by change 5289445≤W; omega,by change W≤5598329; omega⟩
-      ·exact ⟨pol71_8,pol71_8_ok,by change 5598330≤W; omega,by change W≤5917986; omega⟩
+      ·by_cases hpol71_7_5443887:W≤5443887
+       ·exact ⟨pol71_7_sub0,pol71_7_sub0_ok,by change 5289445≤W; omega,by change W≤5443887; omega⟩
+       ·exact ⟨pol71_7_sub1,pol71_7_sub1_ok,by change 5443888≤W; omega,by change W≤5598329; omega⟩
+      ·by_cases hpol71_8_5758158:W≤5758158
+       ·exact ⟨pol71_8_sub0,pol71_8_sub0_ok,by change 5598330≤W; omega,by change W≤5758158; omega⟩
+       ·exact ⟨pol71_8_sub1,pol71_8_sub1_ok,by change 5758159≤W; omega,by change W≤5917986; omega⟩
   ·by_cases cut13:W≤7259608
    ·by_cases cut11:W≤6586676
     ·by_cases cut10:W≤6249335
-     ·exact ⟨pol71_9,pol71_9_ok,by change 5917987≤W; omega,by change W≤6249335; omega⟩
-     ·exact ⟨pol71_10,pol71_10_ok,by change 6249336≤W; omega,by change W≤6586676; omega⟩
+     ·by_cases hpol71_9_6083661:W≤6083661
+      ·exact ⟨pol71_9_sub0,pol71_9_sub0_ok,by change 5917987≤W; omega,by change W≤6083661; omega⟩
+      ·exact ⟨pol71_9_sub1,pol71_9_sub1_ok,by change 6083662≤W; omega,by change W≤6249335; omega⟩
+     ·by_cases hpol71_10_6418006:W≤6418006
+      ·exact ⟨pol71_10_sub0,pol71_10_sub0_ok,by change 6249336≤W; omega,by change W≤6418006; omega⟩
+      ·exact ⟨pol71_10_sub1,pol71_10_sub1_ok,by change 6418007≤W; omega,by change W≤6586676; omega⟩
     ·by_cases cut12:W≤6922437
-     ·exact ⟨pol71_11,pol71_11_ok,by change 6586677≤W; omega,by change W≤6922437; omega⟩
-     ·exact ⟨pol71_12,pol71_12_ok,by change 6922438≤W; omega,by change W≤7259608; omega⟩
+     ·by_cases hpol71_11_6754557:W≤6754557
+      ·exact ⟨pol71_11_sub0,pol71_11_sub0_ok,by change 6586677≤W; omega,by change W≤6754557; omega⟩
+      ·exact ⟨pol71_11_sub1,pol71_11_sub1_ok,by change 6754558≤W; omega,by change W≤6922437; omega⟩
+     ·by_cases hpol71_12_7091023:W≤7091023
+      ·exact ⟨pol71_12_sub0,pol71_12_sub0_ok,by change 6922438≤W; omega,by change W≤7091023; omega⟩
+      ·exact ⟨pol71_12_sub1,pol71_12_sub1_ok,by change 7091024≤W; omega,by change W≤7259608; omega⟩
    ·by_cases cut15:W≤7929180
     ·by_cases cut14:W≤7592816
-     ·exact ⟨pol71_13,pol71_13_ok,by change 7259609≤W; omega,by change W≤7592816; omega⟩
-     ·exact ⟨pol71_14,pol71_14_ok,by change 7592817≤W; omega,by change W≤7929180; omega⟩
+     ·by_cases hpol71_13_7426212:W≤7426212
+      ·exact ⟨pol71_13_sub0,pol71_13_sub0_ok,by change 7259609≤W; omega,by change W≤7426212; omega⟩
+      ·exact ⟨pol71_13_sub1,pol71_13_sub1_ok,by change 7426213≤W; omega,by change W≤7592816; omega⟩
+     ·by_cases hpol71_14_7760998:W≤7760998
+      ·exact ⟨pol71_14_sub0,pol71_14_sub0_ok,by change 7592817≤W; omega,by change W≤7760998; omega⟩
+      ·exact ⟨pol71_14_sub1,pol71_14_sub1_ok,by change 7760999≤W; omega,by change W≤7929180; omega⟩
     ·by_cases cut16:W≤8274083
-     ·exact ⟨pol71_15,pol71_15_ok,by change 7929181≤W; omega,by change W≤8274083; omega⟩
+     ·by_cases hpol71_15_8101632:W≤8101632
+      ·exact ⟨pol71_15_sub0,pol71_15_sub0_ok,by change 7929181≤W; omega,by change W≤8101632; omega⟩
+      ·exact ⟨pol71_15_sub1,pol71_15_sub1_ok,by change 8101633≤W; omega,by change W≤8274083; omega⟩
      ·by_cases cut17:W≤8631440
-      ·exact ⟨pol71_16,pol71_16_ok,by change 8274084≤W; omega,by change W≤8631440; omega⟩
-      ·exact ⟨pol71_17,pol71_17_ok,by change 8631441≤W; omega,by change W≤8995089; omega⟩
+      ·by_cases hpol71_16_8452762:W≤8452762
+       ·exact ⟨pol71_16_sub0,pol71_16_sub0_ok,by change 8274084≤W; omega,by change W≤8452762; omega⟩
+       ·exact ⟨pol71_16_sub1,pol71_16_sub1_ok,by change 8452763≤W; omega,by change W≤8631440; omega⟩
+      ·by_cases hpol71_17_8813265:W≤8813265
+       ·exact ⟨pol71_17_sub0,pol71_17_sub0_ok,by change 8631441≤W; omega,by change W≤8813265; omega⟩
+       ·exact ⟨pol71_17_sub1,pol71_17_sub1_ok,by change 8813266≤W; omega,by change W≤8995089; omega⟩
  ·by_cases cut27:W≤12533520
   ·by_cases cut22:W≤10498227
    ·by_cases cut20:W≤9733004
     ·by_cases cut19:W≤9361018
-     ·exact ⟨pol71_18,pol71_18_ok,by change 8995090≤W; omega,by change W≤9361018; omega⟩
-     ·exact ⟨pol71_19,pol71_19_ok,by change 9361019≤W; omega,by change W≤9733004; omega⟩
+     ·by_cases hpol71_18_9178054:W≤9178054
+      ·exact ⟨pol71_18_sub0,pol71_18_sub0_ok,by change 8995090≤W; omega,by change W≤9178054; omega⟩
+      ·exact ⟨pol71_18_sub1,pol71_18_sub1_ok,by change 9178055≤W; omega,by change W≤9361018; omega⟩
+     ·by_cases hpol71_19_9547011:W≤9547011
+      ·exact ⟨pol71_19_sub0,pol71_19_sub0_ok,by change 9361019≤W; omega,by change W≤9547011; omega⟩
+      ·exact ⟨pol71_19_sub1,pol71_19_sub1_ok,by change 9547012≤W; omega,by change W≤9733004; omega⟩
     ·by_cases cut21:W≤10111595
-     ·exact ⟨pol71_20,pol71_20_ok,by change 9733005≤W; omega,by change W≤10111595; omega⟩
-     ·exact ⟨pol71_21,pol71_21_ok,by change 10111596≤W; omega,by change W≤10498227; omega⟩
+     ·by_cases hpol71_20_9922300:W≤9922300
+      ·exact ⟨pol71_20_sub0,pol71_20_sub0_ok,by change 9733005≤W; omega,by change W≤9922300; omega⟩
+      ·exact ⟨pol71_20_sub1,pol71_20_sub1_ok,by change 9922301≤W; omega,by change W≤10111595; omega⟩
+     ·by_cases hpol71_21_10304911:W≤10304911
+      ·exact ⟨pol71_21_sub0,pol71_21_sub0_ok,by change 10111596≤W; omega,by change W≤10304911; omega⟩
+      ·exact ⟨pol71_21_sub1,pol71_21_sub1_ok,by change 10304912≤W; omega,by change W≤10498227; omega⟩
    ·by_cases cut24:W≤11276481
     ·by_cases cut23:W≤10884556
-     ·exact ⟨pol71_22,pol71_22_ok,by change 10498228≤W; omega,by change W≤10884556; omega⟩
-     ·exact ⟨pol71_23,pol71_23_ok,by change 10884557≤W; omega,by change W≤11276481; omega⟩
+     ·by_cases hpol71_22_10691392:W≤10691392
+      ·exact ⟨pol71_22_sub0,pol71_22_sub0_ok,by change 10498228≤W; omega,by change W≤10691392; omega⟩
+      ·exact ⟨pol71_22_sub1,pol71_22_sub1_ok,by change 10691393≤W; omega,by change W≤10884556; omega⟩
+     ·by_cases hpol71_23_11080519:W≤11080519
+      ·exact ⟨pol71_23_sub0,pol71_23_sub0_ok,by change 10884557≤W; omega,by change W≤11080519; omega⟩
+      ·exact ⟨pol71_23_sub1,pol71_23_sub1_ok,by change 11080520≤W; omega,by change W≤11276481; omega⟩
     ·by_cases cut25:W≤11676592
-     ·exact ⟨pol71_24,pol71_24_ok,by change 11276482≤W; omega,by change W≤11676592; omega⟩
+     ·by_cases hpol71_24_11476537:W≤11476537
+      ·exact ⟨pol71_24_sub0,pol71_24_sub0_ok,by change 11276482≤W; omega,by change W≤11476537; omega⟩
+      ·exact ⟨pol71_24_sub1,pol71_24_sub1_ok,by change 11476538≤W; omega,by change W≤11676592; omega⟩
      ·by_cases cut26:W≤12094478
-      ·exact ⟨pol71_25,pol71_25_ok,by change 11676593≤W; omega,by change W≤12094478; omega⟩
-      ·exact ⟨pol71_26,pol71_26_ok,by change 12094479≤W; omega,by change W≤12533520; omega⟩
+      ·by_cases hpol71_25_11885535:W≤11885535
+       ·exact ⟨pol71_25_sub0,pol71_25_sub0_ok,by change 11676593≤W; omega,by change W≤11885535; omega⟩
+       ·exact ⟨pol71_25_sub1,pol71_25_sub1_ok,by change 11885536≤W; omega,by change W≤12094478; omega⟩
+      ·by_cases hpol71_26_12313999:W≤12313999
+       ·exact ⟨pol71_26_sub0,pol71_26_sub0_ok,by change 12094479≤W; omega,by change W≤12313999; omega⟩
+       ·exact ⟨pol71_26_sub1,pol71_26_sub1_ok,by change 12314000≤W; omega,by change W≤12533520; omega⟩
   ·by_cases cut32:W≤14905328
    ·by_cases cut29:W≤13458663
     ·by_cases cut28:W≤12994364
-     ·exact ⟨pol71_27,pol71_27_ok,by change 12533521≤W; omega,by change W≤12994364; omega⟩
-     ·exact ⟨pol71_28,pol71_28_ok,by change 12994365≤W; omega,by change W≤13458663; omega⟩
+     ·by_cases hpol71_27_12763942:W≤12763942
+      ·exact ⟨pol71_27_sub0,pol71_27_sub0_ok,by change 12533521≤W; omega,by change W≤12763942; omega⟩
+      ·exact ⟨pol71_27_sub1,pol71_27_sub1_ok,by change 12763943≤W; omega,by change W≤12994364; omega⟩
+     ·by_cases hpol71_28_13226514:W≤13226514
+      ·exact ⟨pol71_28_sub0,pol71_28_sub0_ok,by change 12994365≤W; omega,by change W≤13226514; omega⟩
+      ·exact ⟨pol71_28_sub1,pol71_28_sub1_ok,by change 13226515≤W; omega,by change W≤13458663; omega⟩
     ·by_cases cut30:W≤13908474
-     ·exact ⟨pol71_29,pol71_29_ok,by change 13458664≤W; omega,by change W≤13908474; omega⟩
+     ·by_cases hpol71_29_13683569:W≤13683569
+      ·exact ⟨pol71_29_sub0,pol71_29_sub0_ok,by change 13458664≤W; omega,by change W≤13683569; omega⟩
+      ·exact ⟨pol71_29_sub1,pol71_29_sub1_ok,by change 13683570≤W; omega,by change W≤13908474; omega⟩
      ·by_cases cut31:W≤14389215
-      ·exact ⟨pol71_30,pol71_30_ok,by change 13908475≤W; omega,by change W≤14389215; omega⟩
-      ·exact ⟨pol71_31,pol71_31_ok,by change 14389216≤W; omega,by change W≤14905328; omega⟩
+      ·by_cases hpol71_30_14148845:W≤14148845
+       ·exact ⟨pol71_30_sub0,pol71_30_sub0_ok,by change 13908475≤W; omega,by change W≤14148845; omega⟩
+       ·exact ⟨pol71_30_sub1,pol71_30_sub1_ok,by change 14148846≤W; omega,by change W≤14389215; omega⟩
+      ·by_cases hpol71_31_14647272:W≤14647272
+       ·exact ⟨pol71_31_sub0,pol71_31_sub0_ok,by change 14389216≤W; omega,by change W≤14647272; omega⟩
+       ·exact ⟨pol71_31_sub1,pol71_31_sub1_ok,by change 14647273≤W; omega,by change W≤14905328; omega⟩
    ·by_cases cut34:W≤16067211
     ·by_cases cut33:W≤15477339
-     ·exact ⟨pol71_32,pol71_32_ok,by change 14905329≤W; omega,by change W≤15477339; omega⟩
-     ·exact ⟨pol71_33,pol71_33_ok,by change 15477340≤W; omega,by change W≤16067211; omega⟩
+     ·by_cases hpol71_32_15191334:W≤15191334
+      ·exact ⟨pol71_32_sub0,pol71_32_sub0_ok,by change 14905329≤W; omega,by change W≤15191334; omega⟩
+      ·exact ⟨pol71_32_sub1,pol71_32_sub1_ok,by change 15191335≤W; omega,by change W≤15477339; omega⟩
+     ·by_cases hpol71_33_15772275:W≤15772275
+      ·exact ⟨pol71_33_sub0,pol71_33_sub0_ok,by change 15477340≤W; omega,by change W≤15772275; omega⟩
+      ·exact ⟨pol71_33_sub1,pol71_33_sub1_ok,by change 15772276≤W; omega,by change W≤16067211; omega⟩
     ·by_cases cut35:W≤16688515
-     ·exact ⟨pol71_34,pol71_34_ok,by change 16067212≤W; omega,by change W≤16688515; omega⟩
+     ·by_cases hpol71_34_16377863:W≤16377863
+      ·exact ⟨pol71_34_sub0,pol71_34_sub0_ok,by change 16067212≤W; omega,by change W≤16377863; omega⟩
+      ·exact ⟨pol71_34_sub1,pol71_34_sub1_ok,by change 16377864≤W; omega,by change W≤16688515; omega⟩
      ·by_cases cut36:W≤17315499
-      ·exact ⟨pol71_35,pol71_35_ok,by change 16688516≤W; omega,by change W≤17315499; omega⟩
+      ·by_cases hpol71_35_17002007:W≤17002007
+       ·exact ⟨pol71_35_sub0,pol71_35_sub0_ok,by change 16688516≤W; omega,by change W≤17002007; omega⟩
+       ·exact ⟨pol71_35_sub1,pol71_35_sub1_ok,by change 17002008≤W; omega,by change W≤17315499; omega⟩
       ·exact ⟨pol71_36,pol71_36_ok,by change 17315500≤W; omega,by change W≤20693413; omega⟩
 open B6402Moments B6402LocalMoments B6402SeedCoordinates B6402MixedDegree
 open B6402FilteredJets (localWeight)

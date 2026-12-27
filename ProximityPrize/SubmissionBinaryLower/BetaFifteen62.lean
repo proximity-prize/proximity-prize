@@ -7,8 +7,8 @@ open B6407NativePlace.Jet60
 set_option maxRecDepth 7000
 set_option maxHeartbeats 4300000
 theorem cb12_32_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 0 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=3) (pole:Pole65 a ρ τ):
- 771437*(a%2)≤505616*(8*a+20*ρ-8*τ)+179662*H-224590*a-41521*τ+73813*max 0 (τ-32)+38016*φ+7322287+155528*i+942184*m+1264578*y:=by
+ (s:Site 0 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=3) (pole:Pole65 a H ρ τ):
+ 771437*(a%2)≤507073*(8*a+20*ρ-8*τ)+172376*H-228960*a-35101*τ+73813*max 0 (τ-32)+38016*φ+7322287+155528*i+942184*m+1264578*y:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide)
  obtain ⟨d,pol⟩:=s.z rfl
@@ -45,8 +45,8 @@ theorem cb12_32_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  clear * - more mh pol hy big weak hn mn cc68
  omega
 theorem cb12_32_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 1 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=3) (pole:Pole65 a ρ τ):
- 771437*(a%2)≤505616*(8*a+20*ρ-8*τ)+179662*H-224590*a-41521*τ+73813*max 0 (τ-32)+38016*φ+3640205+155528*i+942184*m+1264578*y:=by
+ (s:Site 1 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=3) (pole:Pole65 a H ρ τ):
+ 771437*(a%2)≤507073*(8*a+20*ρ-8*τ)+172376*H-228960*a-35101*τ+73813*max 0 (τ-32)+38016*φ+3640205+155528*i+942184*m+1264578*y:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide)
  obtain ⟨d,pol,pos,first,tr⟩:=s.o rfl
@@ -105,8 +105,8 @@ theorem cb12_32_1 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  clear * - up more ha mh pol weak hn mn hy cc68
  rcases cc68 with c|c|c|c|c <;> omega
 theorem cb12_32_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 2 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=3) (pole:Pole65 a ρ τ):
- 771437*(a%2)+(if 1≤a then 39380 else 0)≤505616*(8*a+20*ρ-8*τ)+179662*H-224590*a-41521*τ+73813*max 0 (τ-32)+38016*φ+155528*i+942184*m+1264578*y:=by
+ (s:Site 2 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=3) (pole:Pole65 a H ρ τ):
+ 771437*(a%2)+(if 1≤a then 39380 else 0)≤507073*(8*a+20*ρ-8*τ)+172376*H-228960*a-35101*τ+73813*max 0 (τ-32)+38016*φ+155528*i+942184*m+1264578*y:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  obtain ⟨d,pol,pos,tr1,tr2,tr3⟩:=s.d rfl
@@ -152,8 +152,8 @@ theorem cb12_32_2 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  clear * - up more ha mh pol weak hn mn hy cc68
  rcases cc68 with c|c|c|c|c <;> omega
 theorem cb12_32_3 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 3 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=3) (pole:Pole65 a ρ τ):
- 771437*(a%2)≤505616*(8*a+20*ρ-8*τ)+179662*H-224590*a-41521*τ+73813*max 0 (τ-32)+38016*φ-3965149+1264578*y:=by
+ (s:Site 3 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=3) (pole:Pole65 a H ρ τ):
+ 771437*(a%2)≤507073*(8*a+20*ρ-8*τ)+172376*H-228960*a-35101*τ+73813*max 0 (τ-32)+38016*φ-3965149+1264578*y:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  obtain ⟨d,sim,tr⟩:=s.tri rfl
@@ -163,8 +163,8 @@ theorem cb12_32_3 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  have weak:-1≤φ:=by clear * - pl;omega
  grind -ring (liaSteps:=2500)
 theorem cb12_32_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 4 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=3) (pole:Pole65 a ρ τ):
- 771437*(a%2)≤505616*(8*a+20*ρ-8*τ)+179662*H-224590*a-41521*τ+73813*max 0 (τ-32)+38016*φ:=by
+ (s:Site 4 l a H ρ τ y t φ i m) (dv:32∣τ) (jl:l=3) (pole:Pole65 a H ρ τ):
+ 771437*(a%2)≤507073*(8*a+20*ρ-8*τ)+172376*H-228960*a-35101*τ+73813*max 0 (τ-32)+38016*φ:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  obtain ⟨⟨yl,yh⟩,yu,d,do0,pol,pos,mi,tr1,tr2⟩:=s.out rfl
@@ -251,9 +251,9 @@ theorem cb12_32_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
    have ts:τ=32∨τ=64:=by clear * - de big dv lo no weak ab pol sy mh;omega
    clear * - de ts pat ha tt sy pol hrz no weak ab
    rcases ts with rfl|rfl <;> omega
-def mix15:Mix:=⟨505616,179662,-224590,0,-41521,73813,38016⟩
+def mix15:Mix:=⟨507073,172376,-228960,0,-35101,73813,38016⟩
 theorem node15 {k l:ℕ} {a H ρ τ y t φ i m h:ℤ}
- (row:Site k l a H ρ τ y t φ i m) (cap:k≤3) (level:h=32) (dv:h∣τ) (jl:l=3) (pole:Pole65 a ρ τ):
+ (row:Site k l a H ρ τ y t φ i m) (cap:k≤3) (level:h=32) (dv:h∣τ) (jl:l=3) (pole:Pole65 a H ρ τ):
  steep69.den*(a%2)+steep69.pen k a ≤
  mix15.eval (8*a+20*ρ-8*τ) H a y τ (max 0 (τ-h)) φ+steep69.node k+(steep69.i*i+steep69.m*m)+1264578*y:=by
  subst h
@@ -264,7 +264,7 @@ theorem node15 {k l:ℕ} {a H ρ τ y t φ i m h:ℤ}
  ·have hi:=row.nn;have hm:=row.mn;have c:=cb12_32_3 row dv jl pole;simp[steep69,mix15,Rate.pen,Rate.node,Mix.eval];omega
 
 theorem outside15 {l:ℕ} {a H ρ τ y t φ i m h:ℤ}
- (s:Site 4 l a H ρ τ y t φ i m) (level:h=32) (dv:h∣τ) (jl:l=3) (pole:Pole65 a ρ τ):
+ (s:Site 4 l a H ρ τ y t φ i m) (level:h=32) (dv:h∣τ) (jl:l=3) (pole:Pole65 a H ρ τ):
  steep69.den*(a%2) ≤ mix15.eval (8*a+20*ρ-8*τ) H a y τ (max 0 (τ-h)) φ:=by
  subst h
  have c:=cb12_32_4 s dv jl pole
@@ -275,7 +275,7 @@ theorem cost15 {W A R H Y₀ S U C B n0 n1 v den E i m Yn:ℤ}
  (data:steep69.den*den+steep69.e*E ≤
  mix15.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B+
  (steep69.z*n0+steep69.o*n1-steep69.v*v)+(steep69.i*i+steep69.m*m)+1264578*Yn):
- Rate.paid steep69 4079110 W n0 n1 v den E i m:=by
+ Rate.paid steep69 4084368 W n0 n1 v den E i m:=by
  obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
  unfold Rate.paid
  simp only [mix15,Mix.eval] at data

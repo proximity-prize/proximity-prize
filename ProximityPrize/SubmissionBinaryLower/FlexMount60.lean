@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.Tier72
 import ProximityPrize.SubmissionBinaryLower.FlexSignal60
 
 set_option linter.all false
@@ -107,18 +108,18 @@ theorem vertSheet60 {ℓ:ℕ} (x:Pin f w g P Az)
   (U:Finset K) (sub:U⊆u.V) (inj:Set.InjOn u.tag47 ↑U) (M:K[X]) (ur68:M∣p.r u.z)
   (limit:ℕ) (cut:∀y∈U,limit≤(EuclideanDomain.gcd (p.r y) (u.numer y)).natDegree)
   (pr:Projective47 (x.d u.z u.hz.mem).D U u.numer p.r (p.r u.z) v.t M
-     (Roof47.excess v u.z) (1841+(x.d u.z u.hz.mem).D.n0+Tloss47 (x.d u.z u.hz.mem).D v.t))
+     (Roof47.excess v u.z) (1921+(x.d u.z u.hz.mem).D.n0+Tloss47 (x.d u.z u.hz.mem).D v.t))
   (tp:B6430Wall1R.TInput47 (x.d u.z u.hz.mem).D v.t)
   (pair:∀i∈U,∀j∈U,i≠j→IsCoprime v.t (u.numer i*p.r j+u.numer j*p.r i))
   (tz:v.t.natDegree≤5000)
   (strong:let D:=(x.d u.z u.hz.mem).D
-      ∀y∈U,1477220≤(fitsProjective47 D (u.numer y) (p.r y*v.t) v.t \
+      ∀y∈U,1477140≤(fitsProjective47 D (u.numer y) (p.r y*v.t) v.t \
         (Finset.univ.filter fun i=>D.k i=0)).card+ℓ+Tloss47 D v.t)
   (V:Finset RatK) (sv:V⊆U.image u.tag47) (many:73000000≤ V.card)
   (A a:BiPoly K)
   (recov:let D:=(x.d u.z u.hz.mem).D
       Recovered d D.f1 D.f0 A a 1300 V)
-  (hq:q=1∨q=2) (ad:a.natDegree=0) (bd:A.natDegree≤15) (sz:(a.coeff 0).natDegree≤1000000∧(A.coeff 14).natDegree+(a.coeff 0).natDegree+cost (x.d u.z u.hz.mem).D≤2700000) (tu:cost (x.d u.z u.hz.mem).D≤356510)
+  (hq:q=1∨q=2) (ad:a.natDegree=0) (bd:A.natDegree≤15) (sz:(a.coeff 0).natDegree≤1000000∧(A.coeff 14).natDegree+(a.coeff 0).natDegree+cost (x.d u.z u.hz.mem).D≤2700000) (tu:cost (x.d u.z u.hz.mem).D≤358934)
   (ct:ChartNative47 (x.d u.z u.hz.mem).D):
   let D:=(x.d u.z u.hz.mem).D
   let W:=1048575+Roof47.excess v u.z
@@ -158,7 +159,7 @@ theorem vertSheet60 {ℓ:ℕ} (x:Pin f w g P Az)
    have t:=natDegree_mul_le (p:=D.gj 2) (q:=a.coeff 0)
    have t71:=natDegree_mul_le (p:=D.gj 2*a.coeff 0) (q:=top71)
    have size71:(A.coeff 14).natDegree+(a.coeff 0).natDegree+cost D≤2700000:=sz.2
-   change cost D≤356510 at tu
+   change cost D≤358934 at tu
    omega
   choose R S cop sn eq cap max hit more using fun i:↥Y₀=>u.one44 pr strong sub (ys i.property) limit (cut i (ys i.property))
   let r:=fun i:↥Y₀=>μ (R i)
@@ -173,7 +174,7 @@ theorem vertSheet60 {ℓ:ℕ} (x:Pin f w g P Az)
     (tracked _ (ys'₁ i (csub i.property)))
   have mi:Function.Injective μ:=Polynomial.map_injective ι (ι).injective
   have gn:a.map μ≠0:=fun z=>recov.jet.gn (Polynomial.map_injective μ mi (by rwa [Polynomial.map_zero]))
-  obtain ⟨c⟩:=vert_of gn ((natDegree_map_eq_of_injective mi a).trans ad) (natDegree_map_le.trans bd)
+  obtain ⟨c⟩:=vert_of72 gn ((natDegree_map_eq_of_injective mi a).trans ad) (natDegree_map_le.trans bd)
     (show 1048575≤ W from Nat.le_add_right _ _) (tu.trans (by decide))
   have eqs (i:↥Y₀):(s i).natDegree=(S i).natDegree:=natDegree_map_eq_of_injective (ι).injective _
   have fn (i:↥Y₀):Push.form (D.f1.map μ) 4 (r i) (s i)≠0:=by
@@ -305,18 +306,18 @@ theorem survey60 {ℓ:ℕ} (x:Pin f w g P Az) (le:ℓ≤(x.d u.z u.hz.mem).D.n0)
   (U:Finset K) (sub:U⊆u.V) (inj:Set.InjOn u.tag47 ↑U) (M:K[X]) (ur68:M∣p.r u.z)
   (limit:ℕ) (cut:∀y∈U,limit≤(EuclideanDomain.gcd (p.r y) (u.numer y)).natDegree)
   (pr:Projective47 (x.d u.z u.hz.mem).D U u.numer p.r (p.r u.z) v.t M
-     (Roof47.excess v u.z) (1841+(x.d u.z u.hz.mem).D.n0+Tloss47 (x.d u.z u.hz.mem).D v.t))
+     (Roof47.excess v u.z) (1921+(x.d u.z u.hz.mem).D.n0+Tloss47 (x.d u.z u.hz.mem).D v.t))
   (tp:B6430Wall1R.TInput47 (x.d u.z u.hz.mem).D v.t)
   (pair:∀i∈U,∀j∈U,i≠j→IsCoprime v.t (u.numer i*p.r j+u.numer j*p.r i))
   (tz:v.t.natDegree≤5000)
   (strong:let D:=(x.d u.z u.hz.mem).D
-      ∀y∈U,1477220≤(fitsProjective47 D (u.numer y) (p.r y*v.t) v.t \
+      ∀y∈U,1477140≤(fitsProjective47 D (u.numer y) (p.r y*v.t) v.t \
         (Finset.univ.filter fun i=>D.k i=0)).card+ℓ+Tloss47 D v.t)
   (V:Finset RatK) (sv:V⊆U.image u.tag47) (many:73000000≤ V.card)
   (A a:BiPoly K)
   (recov:let D:=(x.d u.z u.hz.mem).D
       Recovered d D.f1 D.f0 A a 1300 V)
-  (hq:q=1∨q=2) (ad:a.natDegree=0) (bd:A.natDegree≤15) (sz:(a.coeff 0).natDegree≤1000000∧(A.coeff 14).natDegree+(a.coeff 0).natDegree+cost (x.d u.z u.hz.mem).D≤2700000) (tu:cost (x.d u.z u.hz.mem).D≤356510)
+  (hq:q=1∨q=2) (ad:a.natDegree=0) (bd:A.natDegree≤15) (sz:(a.coeff 0).natDegree≤1000000∧(A.coeff 14).natDegree+(a.coeff 0).natDegree+cost (x.d u.z u.hz.mem).D≤2700000) (tu:cost (x.d u.z u.hz.mem).D≤358934)
   (ct:ChartNative47 (x.d u.z u.hz.mem).D) (cap:∀i,(x.d u.z u.hz.mem).D.k i≤3)
   {s:KerD45Syzygy (x.d u.z u.hz.mem).D} (t:Twin s):
   ∃t₀:Survey (x.d u.z u.hz.mem).D v.t (Roof47.excess v u.z) ((p.r u.z).natDegree-limit)

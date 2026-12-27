@@ -1,4 +1,4 @@
-import ProximityPrize.SubmissionBinaryLower.FlatPivot70
+import ProximityPrize.SubmissionBinaryLower.FlatSimple72
 set_option linter.all false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Flat70
@@ -101,9 +101,14 @@ def Bound (a o k u r t l i b z:ℤ):Prop:=
  dd≤2*p ∨
   dd≤max x y+v-2*i+16*l ∨
   (x=y ∧ z≤p+4*l ∧
-   (2*i-2*(l-i)-a-2*(p+3*l)≤r ∨
-    2*(4*i-(a-i)-2*(p+3*l)-(2*v+8*l+a-i))≤
-     max (max (b+2*o) (7+4*o)) (2*(a+v-p))))
+   ((2*i-2*(l-i)-a-2*(p+3*l)≤r ∧
+       (0≤5*a-2*o-7*v+12*p+3*r-12*i+12*l-6*z ∨
+         ∃ D:ℤ,0≤-a+o-v+6*p-6*r+6*l+3*z+6*D ∧
+           8*D+4*o≤max (max (b+2*o) (15+4*o)) (2*(a+v-p)))) ∨
+    (2*(4*i-(a-i)-2*(p+3*l)-(2*v+8*l+a-i))≤
+      max (max (b+2*o) (7+4*o)) (2*(a+v-p)) ∧
+     2*(4*i-(a-i)-2*(p+3*l)-(2*v+8*l+a-i)+2*(z-i))≤
+      max (max (b+2*o) (7+4*o)) (2*(a+v-p)))))
 
 namespace Data
 variable (d:Data)
@@ -113,8 +118,14 @@ theorem global_bound (D:KerD45Data) (ad:d.a=planeMap (D.gj 2))
    (bn:b≠0) (gl:g^2=d.lam):
    Bound (spatialDegree d.a) (spatialDegree d.o) (spatialDegree d.k) (spatialDegree d.u)
     (spatialDegree d.R) (spatialDegree d.T) (D.n0+D.n1) D.n1 (spatialDegree b) (B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:=by
+ obtain ⟨σ,hY⟩:∃ σ:E,rationalDerivative d.root=0 → d.root/d.o=σ^2:=by
+  by_cases z:rationalDerivative d.root=0
+  ·obtain ⟨σ,h⟩:=(rational_derivative_eq_zero_iff_square (d.root/d.o)).mp (by
+    rw[rationalDerivative_div _ _ d.onz,z,d.od,zero_mul,mul_zero,add_zero,zero_div])
+   exact ⟨σ,fun _=>h⟩
+  exact ⟨0,fun h=>(z h).elim⟩
  let s:=orderOneSites D∪(support (ext d.a)∪(support (ext d.P)∪(support (ext d.V)∪
-   (support (ext d.R)∪(support (ext d.aux)∪(support (ext (rationalDerivative d.root))∪((D.gj 2).map jK).roots.toFinset))))))
+   (support (ext d.R)∪(support (ext d.aux)∪(support (ext (rationalDerivative d.root))∪(((D.gj 2).map jK).roots.toFinset∪(support (ext d.o)∪support (ext (rationalDerivative σ))))))))))
  have oi:=sum_one_credit D s Finset.subset_union_left
  have ol:=sum_allowance_le D s
  rw[Nat.cast_add] at ol
@@ -132,17 +143,17 @@ theorem global_bound (D:KerD45Data) (ad:d.a=planeMap (D.gj 2))
  obtain ⟨dn,hd⟩:=d.dbig (lt_of_not_ge h)
  by_cases nn:d.num=0
  ·right
+  have cover:((D.gj 2).map jK).roots.toFinset ⊆ s:=by
+   intro x hx
+   simp only [s,Finset.mem_union]
+   exact .inr (.inr (.inr (.inr (.inr (.inr (.inr (.inl hx)))))))
+  have odd: (∑ x∈s,ord x (ext d.a)%2)=((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ):=by
+   rw[ad,reduced_leading_degree_eq_odd_sum jK (D.gj 2) D.g2_ne_zero s cover,Nat.cast_sum]
+   apply Finset.sum_congr rfl
+   intro x _
+   rw[extended_polynomial_order];omega
   refine ⟨d.nlim nn,?_,?_⟩
-  ·have cover:((D.gj 2).map jK).roots.toFinset ⊆ s:=by
-    intro x hx
-    simp only [s,Finset.mem_union]
-    exact .inr (.inr (.inr (.inr (.inr (.inr (.inr hx))))))
-   have odd: (∑ x∈s,ord x (ext d.a)%2)=((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ):=by
-    rw[ad,reduced_leading_degree_eq_odd_sum jK (D.gj 2) D.g2_ne_zero s cover,Nat.cast_sum]
-    apply Finset.sum_congr rfl
-    intro x _
-    rw[extended_polynomial_order];omega
-   have ch:=Finset.sum_le_sum (s:=s) (fun x _=>(d.local_root x (sites x) dn nn gl).1)
+  ·have ch:=Finset.sum_le_sum (s:=s) (fun x _=>(d.local_root x (sites x) dn nn gl).1)
    simp only[atX,Finset.sum_add_distrib,←Finset.mul_sum,sp,odd] at ch
    linarith only[ch,ol]
   by_cases z:rationalDerivative d.root=0
@@ -151,14 +162,58 @@ theorem global_bound (D:KerD45Data) (ad:d.a=planeMap (D.gj 2))
     (by intro x hx;simp only[s,Finset.mem_union];exact .inr (.inr (.inr (.inr (.inl hx)))))
    have ch:=Finset.sum_le_sum (s:=s) (fun x _=>d.simple x (sites x) dn nn gl z)
    simp only[atX,Finset.sum_add_distrib,Finset.sum_sub_distrib,←Finset.mul_sum,sp,sa,oi,sr] at ch
-   linarith only[ch,ol]
+   refine ⟨by linarith only[ch,ol],?_⟩
+   have yn:σ≠0:=fun eq=>(div_ne_zero d.nzroot d.onz) ((hY z).trans (by simp[eq]))
+   have sy:=sum_extension _ d.onz s
+    (by intro x hx;simp only[s,Finset.mem_union];exact .inr (.inr (.inr (.inr (.inr (.inr (.inr (.inr (.inl hx)))))))))
+   have ee (x:L):2*atX x σ=atX x d.root-atX x d.o:=by
+    have e:=congrArg (fun u=>atX x u) (hY z)
+    unfold atX at *
+    rw[map_div₀,map_pow,ord_div x (en70 d.nzroot) (en70 d.onz),ord_pow x (en70 yn)] at e
+    simpa using e.symm
+   by_cases yd:rationalDerivative σ=0
+   ·left
+    have point (x:L) (_:x∈s):=
+     (d.descend72 x (sites x) dn nn gl).2.1 (by
+      have ev:atX x σ%2=0:=even70 x yn yd
+      have eq:=ee x
+      clear * - ev eq
+      omega)
+    have hsum:=Finset.sum_le_sum point
+    simp only[atX,Finset.sum_add_distrib,Finset.sum_sub_distrib,←Finset.mul_sum,
+      sp,sa,oi,sv,sr,sy,odd,Finset.sum_const_zero] at hsum
+    linarith only[hsum,ol]
+   right
+   refine ⟨_,?_,d.descended_degree72 bg bn dn nn gl (hY z) yd⟩
+   have sd:=sum_extension _ yd s
+    (by intro x hx;simp only[s,Finset.mem_union];exact .inr (.inr (.inr (.inr (.inr (.inr (.inr (.inr (.inr hx)))))))))
+   have point (x:L) (_:x∈s):
+     0≤-atX x d.a+atX x d.o-atX x d.V+6*atX x d.P-6*atX x d.R+6*squarePolarAllowance D x+
+       3*(atX x d.a%2)+6*atX x (rationalDerivative σ):=by
+    have x0:=(d.descend72 x (sites x) dn nn gl).2.2 _ (ee x)
+    have x1:atX x σ-atX x σ%2≤atX x (rationalDerivative σ):=by
+     unfold atX
+     rw[←rationalDerivative_extend]
+     apply rational_derivative_lower_order x (en70 yn)
+     rw[rationalDerivative_extend]
+     exact en70 yd
+    linarith only[x0,x1]
+   have hsum:=Finset.sum_le_sum point
+   simp only[atX,Finset.sum_neg_distrib,Finset.sum_add_distrib,Finset.sum_sub_distrib,←Finset.mul_sum,
+     sp,sa,oi,sv,sr,sy,odd,sd,Finset.sum_const_zero] at hsum
+   linarith only[hsum,ol]
   right
   have sd:=sum_extension _ z s
    (by intro x hx;simp only[s,Finset.mem_union];exact .inr (.inr (.inr (.inr (.inr (.inr (.inl hx)))))))
   have ch:=Finset.sum_le_sum (s:=s) (fun x _=>d.ramified x (sites x) dn nn gl z)
   simp only[atX,Finset.sum_add_distrib,Finset.sum_sub_distrib,←Finset.mul_sum,sp,sa,oi,sv,sd] at ch
+  have extra:=Finset.sum_le_sum (s:=s) (fun x _=>d.ramified72 x (sites x) dn nn gl z)
+  simp only[atX,Finset.sum_add_distrib,Finset.sum_sub_distrib,←Finset.mul_sum,sp,sa,oi,sv,sd,odd] at extra
+  constructor
+  ·apply le_trans _ (d.derivative_top bg bn dn nn gl z)
+   linarith only[ch,ol]
   apply le_trans _ (d.derivative_top bg bn dn nn gl z)
-  linarith only[ch,ol]
+  linarith only[extra,ol]
  left
  have hn:d.aux≠0:=fun e=>nn (by rw[d.cancel,e,zero_mul])
  have sh:=sum_extension _ hn s

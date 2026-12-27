@@ -61,7 +61,7 @@ theorem grade62_raise (c:Tag) (k l s a d o z i b yy P R H T v w j V₀ W₀:ℤ)
   cases c<;>simp only[grade62,grade] at *<;>omega
 
 set_option maxHeartbeats 58000000 in
-theorem pay63 (c:Tag) (flag active flat pure fine even:Bool) (k l s a d j z p b y R v B u e o h P T m D E V:ℤ)
+theorem pay63 (c:Tag) (flag active flat pure fine even:Bool) (k l s a d j z p b y R v B u e o h P T m D E nn V:ℤ)
     (first:0≤grade c k l s a d j z p b y P R v T
      (c.route.cap ((B-2097152)/2+2*T) m R) (c.limit B D m))
     (snd:0≤grade61 c k l s a d j z p b y P R v T
@@ -86,18 +86,30 @@ theorem pay63 (c:Tag) (flag active flat pure fine even:Bool) (k l s a d j z p b 
      V (c.limit B D m) (cap63 c flag B D) ((B-2097152-4*T)/4) E (2*u))
     (bonus70:0≤grade70 c flag flat pure fine even k l s a d j z p b y P R v T
      V (c.limit B D m) (cap63 c flag B D) ((B-2097152-4*T)/4) E (2*u))
-    (bonus71:∀ alt, 0≤grade71 c flag flat pure fine even alt k l s a d j z p b y P R v T
-     V (c.limit B D m) (cap63 c flag B D) ((B-2097152-4*T)/4) E (2*u))
+    (bonus71:∀ alt plus72, 0≤grade71 c flag flat pure fine even alt plus72 k l s a d j z p b y P R v T
+     V (c.limit B D m) (cap63 c flag B D) ((B-2097152-4*T)/4) E (2*u) nn)
     (bonus67b:0≤grade67b c flag active k l s a d j z p b y P R v T
      V (c.limit B D m) (cap63 c flag B D) E)
     (vc:V≤c.route.cap ((B-2097152)/2+2*T) m R)
     (strong:c=.pb→2*V≤4*T+max (k+4*v-2*o-2*R) (2*m))
     (zero:c.zero=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o):
-    (c.zero=true→supplement63 c.route k l s a d j z p b y R v B u e o) ∧
-    (c.zero=false→persist63 k l s a d j z p b y R v B h P E u):=by
-  have low71:=bonus71 false
+    (c.zero=true→supplement63 c.route k l s a d j z p b y R v B u e o nn) ∧
+    (c.zero=false→persist63 k l s a d j z p b y R v B h P E u nn):=by
+  have low71:=bonus71 false false
   cases c
-  case' ha => have high71:=bonus71 true
+  case' ns => have plus72:=bonus71 false true
+  case' qa => have plus72:=bonus71 false true
+  case' nq =>
+    have plus72:=bonus71 false true
+    have more72:=bonus71 true true
+  case' nr => have plus72:=bonus71 false true
+  case' ha =>
+    have high71:=bonus71 true false
+    have plus72:=bonus71 false true
+  case' pb =>
+    have high71:=bonus71 true false
+    have plus72:=bonus71 false true
+  case' four => have high71:=bonus71 true false
   all_goals
     clear bonus71
     simp only[Tag.zero,Tag.route,Bool.true_eq_false,Bool.false_eq_true,supplement63,persist63,
@@ -163,7 +175,7 @@ theorem collect62 {D:KerD45Data} {s:KerD45Syzygy D}
     (Rn:R≠0) (Tn:T≠0) (Φn:A.secondPhi B≠0)
     (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
      (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<516681)
+    (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<518826)
     (cap: ∀ i,D.k i≤3)
     (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
      D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -329,54 +341,58 @@ theorem native_companion_bound6430 {D:KerD45Data}
   (A:NativeAlphaData s p q R T)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
   (Φn:A.secondPhi B≠0)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<516681)
-  (gateI:1000*((D.W_F:ℤ)-5242874)+1360*((D.n0+D.n1:ℕ):ℤ)<328870001+1053*(D.n3:ℤ))
-  (short46:1000*((D.W_F:ℤ)-5242874)+1302*(2*(D.n0:ℤ)+(D.n1:ℤ))≤314720000+1197*(D.n3:ℤ))
-  (a4:1000000*((D.W_F:ℤ)-5242874)+2294668*(D.n0:ℤ)+1147192*(D.n1:ℤ)-1103801*(D.n3:ℤ)-96674*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)<283732000000)
-  (eft:1000000*((D.W_F:ℤ)-5242874)+1970753*(D.n0:ℤ)+985132*(D.n1:ℤ)-984249*(D.n3:ℤ)-163073*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)<271080000000)
-  (qat:1000000*((D.W_F:ℤ)-5242874)+2231880*(D.n0:ℤ)+1115773*(D.n1:ℤ)-1113741*(D.n3:ℤ)-115585*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)<279594000000)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<518826)
+  (gateI:1000*((D.W_F:ℤ)-5242874)+1360*((D.n0+D.n1:ℕ):ℤ)<329792001+1053*(D.n3:ℤ))
+  (short46:1000*((D.W_F:ℤ)-5242874)+1302*(2*(D.n0:ℤ)+(D.n1:ℤ))≤315373000+1197*(D.n3:ℤ))
+  (a4:1000000*((D.W_F:ℤ)-5242874)+2294668*(D.n0:ℤ)+1147192*(D.n1:ℤ)-1103801*(D.n3:ℤ)-96674*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)<284233892416)
+  (eft:1000000*((D.W_F:ℤ)-5242874)+1970753*(D.n0:ℤ)+985132*(D.n1:ℤ)-984249*(D.n3:ℤ)-163073*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)<271527122073)
+  (qat:1000000*((D.W_F:ℤ)-5242874)+2231880*(D.n0:ℤ)+1115773*(D.n1:ℤ)-1113741*(D.n3:ℤ)-115585*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)<280130035736)
+  (pb72:10000000*((D.W_F:ℤ)-5242874)+24279283*(D.n0:ℤ)+12138407*(D.n1:ℤ)-11476975*(D.n3:ℤ)-820877*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+1269*(B6407H16Total.nativeExceptional D:ℤ)<2903428107340)
+  (nq72:10000000*((D.W_F:ℤ)-5242874)+23210598*(D.n0:ℤ)+11603837*(D.n1:ℤ)-11598137*(D.n3:ℤ)-910757*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+1331*(B6407H16Total.nativeExceptional D:ℤ)<2859298972382)
+  (o22n:1000000*((D.W_F:ℤ)-5242874)+2355321*(D.n0:ℤ)+1177491*(D.n1:ℤ)-1093916*(D.n3:ℤ)-82106*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+146691*((AlphaTerminalLog6430.narrowSites65 D).card:ℤ)<289189282984)
+  (sh:1000*((D.W_F:ℤ)-5242874)+1280*(2*(D.n0:ℤ)+(D.n1:ℤ))≤314511000+1210*(D.n3:ℤ))
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0):
- 294802*1000000≤1000000*((D.W_F:ℤ)-5242874)+2436490*(D.n0:ℤ)+1218181*(D.n1:ℤ)-
+ 295515923869≤1000000*((D.W_F:ℤ)-5242874)+2436490*(D.n0:ℤ)+1218181*(D.n1:ℤ)-
    1087331*(D.n3:ℤ)-67688*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ) ∨
- 297056*1000000≤1000000*((D.W_F:ℤ)-5242874)+2490636*(D.n0:ℤ)+1245221*(D.n1:ℤ)-
+ 297835248260≤1000000*((D.W_F:ℤ)-5242874)+2490636*(D.n0:ℤ)+1245221*(D.n1:ℤ)-
    1108016*(D.n3:ℤ)-63613*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ) ∨
- 276766*1000000≤1000000*((D.W_F:ℤ)-5242874)+2157363*(D.n0:ℤ)+1078506*(D.n1:ℤ)-
+ 277311366975≤1000000*((D.W_F:ℤ)-5242874)+2157363*(D.n0:ℤ)+1078506*(D.n1:ℤ)-
    1072975*(D.n3:ℤ)-131578*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+63*(B6407H16Total.nativeExceptional D:ℤ) ∨
- 280606*1000000≤1000000*((D.W_F:ℤ)-5242874)+2244772*(D.n0:ℤ)+1122289*(D.n1:ℤ)-
+ 281065840378≤1000000*((D.W_F:ℤ)-5242874)+2244772*(D.n0:ℤ)+1122289*(D.n1:ℤ)-
    1101832*(D.n3:ℤ)-109671*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+128*(B6407H16Total.nativeExceptional D:ℤ) ∨
- 281573*1000000≤1000000*((D.W_F:ℤ)-5242874)+2280921*(D.n0:ℤ)+1140374*(D.n1:ℤ)-
+ 282040325851≤1000000*((D.W_F:ℤ)-5242874)+2280921*(D.n0:ℤ)+1140374*(D.n1:ℤ)-
    1126357*(D.n3:ℤ)-109203*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+126*(B6407H16Total.nativeExceptional D:ℤ) ∨
- 281737*1000000≤1000000*((D.W_F:ℤ)-5242874)+2284487*(D.n0:ℤ)+1142110*(D.n1:ℤ)-
+ 282206014689≤1000000*((D.W_F:ℤ)-5242874)+2284487*(D.n0:ℤ)+1142110*(D.n1:ℤ)-
    1125920*(D.n3:ℤ)-108072*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+117*(B6407H16Total.nativeExceptional D:ℤ) ∨
- 283625*1000000≤1000000*((D.W_F:ℤ)-5242874)+2316888*(D.n0:ℤ)+1158323*(D.n1:ℤ)-
+ 284116574502≤1000000*((D.W_F:ℤ)-5242874)+2316888*(D.n0:ℤ)+1158323*(D.n1:ℤ)-
    1124016*(D.n3:ℤ)-98910*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+129*(B6407H16Total.nativeExceptional D:ℤ) ∨
- 293631*1000000≤1000000*((D.W_F:ℤ)-5242874)+2476003*(D.n0:ℤ)+1237926*(D.n1:ℤ)-
+ 294233993343≤1000000*((D.W_F:ℤ)-5242874)+2476003*(D.n0:ℤ)+1237926*(D.n1:ℤ)-
    1146104*(D.n3:ℤ)-72630*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+149*(B6407H16Total.nativeExceptional D:ℤ) ∨
- 281787*1000000≤1000000*((D.W_F:ℤ)-5242874)+2276421*(D.n0:ℤ)+1138094*(D.n1:ℤ)-
+ 282259722475≤1000000*((D.W_F:ℤ)-5242874)+2276421*(D.n0:ℤ)+1138094*(D.n1:ℤ)-
    1113172*(D.n3:ℤ)-105408*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+125*(B6407H16Total.nativeExceptional D:ℤ) ∨
- 293808*1000000≤1000000*((D.W_F:ℤ)-5242874)+2478426*(D.n0:ℤ)+1239127*(D.n1:ℤ)-
+ 294412191820≤1000000*((D.W_F:ℤ)-5242874)+2478426*(D.n0:ℤ)+1239127*(D.n1:ℤ)-
    1147673*(D.n3:ℤ)-72576*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+22780*(B6407H16Total.nativeExceptional D:ℤ) ∨
- 291713*1000000≤1000000*((D.W_F:ℤ)-5242874)+2434298*(D.n0:ℤ)+1217079*(D.n1:ℤ)-
+ 292299319637≤1000000*((D.W_F:ℤ)-5242874)+2434298*(D.n0:ℤ)+1217079*(D.n1:ℤ)-
    1122903*(D.n3:ℤ)-74742*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+31034*(B6407H16Total.nativeExceptional D:ℤ) ∨
- 276467*1000000≤1000000*((D.W_F:ℤ)-5242874)+2137647*(D.n0:ℤ)+1068663*(D.n1:ℤ)-
+ 276885728852≤1000000*((D.W_F:ℤ)-5242874)+2137647*(D.n0:ℤ)+1068663*(D.n1:ℤ)-
    1070781*(D.n3:ℤ)-129025*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+104*(B6407H16Total.nativeExceptional D:ℤ) ∨
- 297386*1000000≤1000000*((D.W_F:ℤ)-5242874)+2521551*(D.n0:ℤ)+1260696*(D.n1:ℤ)-
+ 298085990513≤1000000*((D.W_F:ℤ)-5242874)+2521551*(D.n0:ℤ)+1260696*(D.n1:ℤ)-
    1162101*(D.n3:ℤ)-67279*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+146*(B6407H16Total.nativeExceptional D:ℤ) ∨
- 289957*1000000≤1000000*((D.W_F:ℤ)-5242874)+2409906*(D.n0:ℤ)+1204858*(D.n1:ℤ)-
+ 290662395493≤1000000*((D.W_F:ℤ)-5242874)+2409906*(D.n0:ℤ)+1204858*(D.n1:ℤ)-
    1123419*(D.n3:ℤ)-78860*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+147*(B6407H16Total.nativeExceptional D:ℤ) ∨
- 286550*1000000≤1000000*((D.W_F:ℤ)-5242874)+2355789*(D.n0:ℤ)+1177788*(D.n1:ℤ)-
+ 287150154791≤1000000*((D.W_F:ℤ)-5242874)+2355789*(D.n0:ℤ)+1177788*(D.n1:ℤ)-
    1116839*(D.n3:ℤ)-87874*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+139*(B6407H16Total.nativeExceptional D:ℤ) ∨
- 287229*1000000≤1000000*((D.W_F:ℤ)-5242874)+2350477*(D.n0:ℤ)+1175133*(D.n1:ℤ)-
+ 287864040764≤1000000*((D.W_F:ℤ)-5242874)+2350477*(D.n0:ℤ)+1175133*(D.n1:ℤ)-
    1103560*(D.n3:ℤ)-85519*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+146*(B6407H16Total.nativeExceptional D:ℤ) ∨
- 291906*1000000≤1000000*((D.W_F:ℤ)-5242874)+2446384*(D.n0:ℤ)+1223102*(D.n1:ℤ)-
+ 292510424962≤1000000*((D.W_F:ℤ)-5242874)+2446384*(D.n0:ℤ)+1223102*(D.n1:ℤ)-
    1143624*(D.n3:ℤ)-74742*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+147*(B6407H16Total.nativeExceptional D:ℤ) ∨
- 285876*1000000≤1000000*((D.W_F:ℤ)-5242874)+2325379*(D.n0:ℤ)+1162566*(D.n1:ℤ)-
+ 286519128303≤1000000*((D.W_F:ℤ)-5242874)+2325379*(D.n0:ℤ)+1162566*(D.n1:ℤ)-
    1100485*(D.n3:ℤ)-89951*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+135*(B6407H16Total.nativeExceptional D:ℤ) ∨
- 290898*1000000≤1000000*((D.W_F:ℤ)-5242874)+2418879*(D.n0:ℤ)+1209322*(D.n1:ℤ)-
+ 291539703843≤1000000*((D.W_F:ℤ)-5242874)+2418879*(D.n0:ℤ)+1209322*(D.n1:ℤ)-
    1118652*(D.n3:ℤ)-76475*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+30003*(B6407H16Total.nativeExceptional D:ℤ) ∨
- 285691*1000000≤1000000*((D.W_F:ℤ)-5242874)+2336795*(D.n0:ℤ)+1168273*(D.n1:ℤ)-
+ 286205864369≤1000000*((D.W_F:ℤ)-5242874)+2336795*(D.n0:ℤ)+1168273*(D.n1:ℤ)-
    1114047*(D.n3:ℤ)-90374*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+119*(B6407H16Total.nativeExceptional D:ℤ):=by
  let t:ℤ:=(D.W_F:ℤ)-5242874
  let l:ℤ:=(D.n0+D.n1:ℕ)
@@ -506,7 +522,7 @@ theorem native_companion_bound6430 {D:KerD45Data}
   have ln:0≤l:=by unfold l;positivity
   have en:0≤ε:=le_max_left _ _
   have v0:0≤(D.n3:ℤ):=by positivity
-  change 1000*t+1360*l<328870001+1053*(D.n3:ℤ) at gateI
+  change 1000*t+1360*l<329792001+1053*(D.n3:ℤ) at gateI
   have t0:0≤t:=by unfold t;clear * - w0;omega
   clear * - kcap Rlo' gateI an ln en v0 hCap t0
   omega
@@ -519,7 +535,7 @@ theorem native_companion_bound6430 {D:KerD45Data}
  have bill62:=Cp60.collect62 A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive cp
  obtain ⟨flag,active,bill63,bill64,bill65,bill66,bill66b,bill67b,flat,pure,fine,even,bill67,bill68,bill69,bill70,bill71⟩:=Cp60.collect63 A B p0 bn qn r p2 q2 r2 Rn Tn Φn norm width cap primitive cp
  have eqd:=Cp60.distance_eq A p0 qn r p2 q2 r2 norm φ fdeg qdeg
- have plus:=Cp60.pay63 c flag active flat pure fine even (k-4*(D.n3:ℤ)) (-spatialDegree (nativeShiftedQuotient s q r)) pole a d₂ d₁ z l D.n1 dy ρ D.n3 (NativeAlphaData.bound4 D s) dz e φ h dp (spatialDegree T) (Cp60.height A) (Cp60.distance A) (B6407H16Total.nativeExceptional D:ℤ)
+ have plus:=Cp60.pay63 c flag active flat pure fine even (k-4*(D.n3:ℤ)) (-spatialDegree (nativeShiftedQuotient s q r)) pole a d₂ d₁ z l D.n1 dy ρ D.n3 (NativeAlphaData.bound4 D s) dz e φ h dp (spatialDegree T) (Cp60.height A) (Cp60.distance A) (B6407H16Total.nativeExceptional D:ℤ) ((AlphaTerminalLog6430.narrowSites65 D).card:ℤ)
    (spatialDegree V) bill bill61 bill62 bill63 bill64 bill65 bill66 bill66b bill67 bill68 bill69 bill70 bill71 bill67b cp.vc (by
     intro hv
     have step:=cp.pb hv
@@ -528,11 +544,11 @@ theorem native_companion_bound6430 {D:KerD45Data}
     clear * - step
     omega) (fun g=>Cp60.height_zero B (cp.same.mp g)) (Cp60.height_bound A bn) tr eqd
  refine companion_projection6430 t l D.n3 z D.n0 D.n1 a h k e ε φ ρ d₁ dy dz d₂ dp fo
-  (NativeAlphaData.bound4 D s) pole (B6407H16Total.nativeExceptional D) (by positivity) (by unfold z;positivity) (zCap.trans aCap) zCap qcap (by positivity) (by positivity)
+  (NativeAlphaData.bound4 D s) pole (B6407H16Total.nativeExceptional D) ((AlphaTerminalLog6430.narrowSites65 D).card:ℤ) (by positivity) (by unfold z;positivity) (zCap.trans aCap) zCap qcap (by positivity) (by positivity)
   (by positivity) (by simp[l]) (by unfold dz;positivity) (by unfold dy;positivity)
   aCap hCap (le_max_left _ _)
   kcap phiCap fdeg poleBudget degreeBudget comp polar.1 polar.2 rfl
-  (A.second_plane_degree_cap bn qn Rn p2 q2 width) Rlo' extra den ru short46 a4 eft qat ?_
+  (A.second_plane_degree_cap bn qn Rn p2 q2 width) Rlo' extra den ru short46 a4 eft qat pb72 nq72 sh o22n ?_
  by_cases Pzero:A.P=0
  ·left
   have inf:=A.second_phi_cross_zero_infinity B Pzero Φn bn qn r p2 q2 r2 width norm

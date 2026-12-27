@@ -1,5 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.FourthPrRate48
 
+local instance pricingForNoOverlap60 : ProximityPrize.SubmissionBinaryLower.Darboux51.Push.Pricing72 := ⟨false⟩
+
 set_option linter.all false
 
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47

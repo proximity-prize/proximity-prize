@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.StableGuard72
 import ProximityPrize.SubmissionBinaryLower.AuxCaps70
 set_option linter.all false
 
@@ -9,9 +10,9 @@ set_option maxRecDepth 8000
 section
 theorem ec_enough47 {x:ℕ→ℚ} {z:ℚ} (row:DegreeRows x)
   (hz:z≤x 8)
-  (short39:1000*x 1+1302*(2*x 4+x 5)≤314720000+1197*x 6)
-  (tight42:1000*x 1+1317*(x 4+x 5)≤317739000+1145*x 6)
-  (extra65:StableGuard63 x z)
+  (short39:1000*x 1+1302*(2*x 4+x 5)≤315373000+1197*x 6)
+  (tight42:1000*x 1+1317*(x 4+x 5)≤318477000+1145*x 6)
+  (extra65:StableGuard72 x z)
   (ri:wall1RowI x) (cor:wall1Correction x) (le:lossE x)
   (ar:DirectCaps70 (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19)
    (x 4+x 5) (x 5) (x 6) (x 8-z)):terminalPrices x z:=by

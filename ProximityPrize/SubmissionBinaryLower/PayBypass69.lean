@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.StableGuard72
 import ProximityPrize.SubmissionBinaryLower.Bare69
 import ProximityPrize.SubmissionBinaryLower.Bypass69
 import ProximityPrize.SubmissionBinaryLower.Price71
@@ -20,10 +21,10 @@ open AlphaTerminalLog6430 B6430Wall1R BetaKernel.Table
 /-- The two exceptional rows supply a stationary bound at the unit polynomials,
 and price each actual move with its own cut and pole degrees. -/
 class MoveProof69 : Prop where
- fit {x:ℕ→ℚ} {z:ℚ} (base:BareCore69 x z) (gate:StableGuard63 x z)
+ fit {x:ℕ→ℚ} {z:ℚ} (base:BareCore69 x z) (gate:StableGuard72 x z)
    {cash:ℚ} (pay:MoveBill69 x z 0 0 0 cash) : FitsBare69 x z
  price {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
-   (gate:StableGuard63 x z) (fit:FitsBare69 x z)
+   (gate:StableGuard72 x z) (fit:FitsBare69 x z)
    (mv:MoveBare69 x z ee db dt du ix sl back) (bound:du≤db)
    {cash:ℚ} (pay:MoveBill69 x z db (2*dt+du) dt cash) (paid:cash≤back) :
    Price71 (x 1) (x 4) (x 5) (x 6) db dt du ix back

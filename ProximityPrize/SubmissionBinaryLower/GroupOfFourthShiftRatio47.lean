@@ -222,8 +222,8 @@ theorem costW {c:ℕ} (cc:∀ i j,(a.M i j).natDegree ≤ c)
   omega
 end
 section
-theorem sqA (sm:3*(a.g.natDegree+ht a.d)+4*ht a.p+2456729≤2*f.H.natDegree)
-  (joint:a.e.natDegree+5*ht a.p+5273039≤3*f.H.natDegree) (i:Bool) :
+theorem sqA (sm:3*(a.g.natDegree+ht a.d)+4*ht a.p+2459123≤2*f.H.natDegree)
+  (joint:a.e.natDegree+5*ht a.p+5280221≤3*f.H.natDegree) (i:Bool) :
   ∃n:K[X],a.g*a.χ*b.A i=n^2:=by
  apply (derivative_eq_zero_iff_sq _).mp
  have dv:f.H^2∣(a.g*a.χ*b.A i).derivative:=by
@@ -1026,16 +1026,16 @@ This buys two orders in each terminal polynomial. -/
 private theorem support70 (hard:f.Hard) (hq:q=1∨q=2) (hs:100000000≤S.card)
    (bn:∀ z∈S,f.b z≠0) (P:K[X])
    (tiny:∀ x:L₀, v4 ι₀ x f.H=1 → 2≤v4 ι₀ x a.g → 1≤v4 ι₀ x a.e → 2≤v4 ι₀ x P):
-   2*(a.e.natDegree+ht a.p+1775302)≤2*(f.H.natDegree+ht a.d)+P.natDegree ∧
-   2420*a.g.natDegree≤778877000+1210*P.natDegree:=by
+   2*(a.e.natDegree+ht a.p+1774400)≤2*(f.H.natDegree+ht a.d)+P.natDegree ∧
+   2420*a.g.natDegree≤781060000+1210*P.natDegree:=by
  obtain ⟨_,_,r,costs⟩:=hard
  have card:=a.t.card
  obtain ⟨J,sub,sz,cp⟩:=Span47.good_labels a.gn a.pp hq a.t.I₀
  have gd:=a.dg
  have js:4≤J.card:=by omega
  have paired (z:K) (hz':z∈J):
-    2*(a.e.natDegree+(atx a.p (zc47 q z)).natDegree+1775302)≤2*(f.H.natDegree+ht a.d)+P.natDegree ∧
-    2420*(a.g.natDegree+(atx a.d ((zc47 q z)^2)).natDegree)≤778877000+1210*P.natDegree+2420*ht a.d:=by
+    2*(a.e.natDegree+(atx a.p (zc47 q z)).natDegree+1774400)≤2*(f.H.natDegree+ht a.d)+P.natDegree ∧
+    2420*(a.g.natDegree+(atx a.d ((zc47 q z)^2)).natDegree)≤781060000+1210*P.natDegree+2420*ht a.d:=by
   have hz:=sub hz'
   have mem:=a.t.sub hz
   obtain ⟨u,ha,hb,_⟩:=a.factored z hz
@@ -1187,8 +1187,8 @@ private theorem orderW67 {W:Vec} (e:∀i j,b.A i j=f.H^3*a.p j*W i)
     vmul ι₀ x sq wn,vpow ι₀ x f.hn,vpow ι₀ x pn,hh,p0] at vt
  norm_num at vt
  omega
-theorem low_cross (j:Bool) (fg:a.g.natDegree+ht a.d+1721496≤f.H.natDegree) (fence:a.e.natDegree+ht a.p+1737571≤f.H.natDegree)
-  {m:ℕ} (charge:2*(a.e.natDegree+ht a.p+1775302)≤2*(f.H.natDegree+ht a.d)+m ∧ 2420*a.g.natDegree≤778877000+1210*m) :
+theorem low_cross (j:Bool) (fg:a.g.natDegree+ht a.d+1718441≤f.H.natDegree) (fence:a.e.natDegree+ht a.p+1735177≤f.H.natDegree)
+  {m:ℕ} (charge:2*(a.e.natDegree+ht a.p+1774400)≤2*(f.H.natDegree+ht a.d)+m ∧ 2420*a.g.natDegree≤781060000+1210*m) :
   (b.T^2*det (V47.sq a.p) (col a.M j)+a.e*a.p j*b.s^2*l.L^2+
    f.H*a.g*det (V47.sq a.p) a.d*(b.n j)^2).natDegree <
    3*f.H.natDegree+ht a.p+m:=by
@@ -1200,7 +1200,7 @@ theorem low_cross (j:Bool) (fg:a.g.natDegree+ht a.d+1721496≤f.H.natDegree) (fe
  have ld:=l.ld
  have pj:=at_le a.p j
  apply three_lt
- ·have c:ht (col a.M j)≤2456729+f.H.natDegree:=le_ht (fun i => a.cf i j)
+ ·have c:ht (col a.M j)≤2459123+f.H.natDegree:=le_ht (fun i => a.cf i j)
   have u:=det_deg (V47.sq a.p) (col a.M j)
   rw[ht_sq] at u
   apply natDegree_mul_le.trans_lt
@@ -1218,7 +1218,7 @@ theorem low_cross (j:Bool) (fg:a.g.natDegree+ht a.d+1721496≤f.H.natDegree) (fe
 -- At a parameter attaining the height of d, the same denominator
 -- estimate controls the entire middle column, including the omitted sites.
 private theorem weight69 (hard:f.Hard) (hq:q=1∨q=2) (hs:100000000≤ S.card) (bn:∀z∈S,f.b z≠0):
-  3*(a.g.natDegree+ht a.d)+2*(2097152-f.H.natDegree)≤1079796:=by
+  3*(a.g.natDegree+ht a.d)+2*(2097152-f.H.natDegree)≤1087094:=by
  obtain ⟨_,_,_,costs⟩:=hard
  have card:=a.t.card
  obtain ⟨z,hz,dx⟩:=ht_point a.d hq (by omega:4≤a.t.I₀.card) true
@@ -1241,9 +1241,9 @@ private theorem weight69 (hard:f.Hard) (hq:q=1∨q=2) (hs:100000000≤ S.card) (
  norm_num[N,wY] at size deg
  clear * - deg low size da dc fund dx
  omega
-theorem low_A (i j:Bool) (fg:a.g.natDegree+ht a.d+1721496≤f.H.natDegree) (fence:a.e.natDegree+ht a.p+1737571≤f.H.natDegree)
-  (middle:3*(a.g.natDegree+ht a.d)+2*(2097152-f.H.natDegree)≤1079796)
-  {m:ℕ} (charge:2*(a.e.natDegree+ht a.p+1775302)≤2*(f.H.natDegree+ht a.d)+m ∧ 2420*a.g.natDegree≤778877000+1210*m) :
+theorem low_A (i j:Bool) (fg:a.g.natDegree+ht a.d+1718441≤f.H.natDegree) (fence:a.e.natDegree+ht a.p+1735177≤f.H.natDegree)
+  (middle:3*(a.g.natDegree+ht a.d)+2*(2097152-f.H.natDegree)≤1087094)
+  {m:ℕ} (charge:2*(a.e.natDegree+ht a.p+1774400)≤2*(f.H.natDegree+ht a.d)+m ∧ 2420*a.g.natDegree≤781060000+1210*m) :
   (b.A i j).natDegree<3*f.H.natDegree+3*ht a.p+m:=by
  have h:=f.hd
  have hu:=f.hu
@@ -1269,11 +1269,11 @@ theorem low_A (i j:Bool) (fg:a.g.natDegree+ht a.d+1721496≤f.H.natDegree) (fenc
   rw[natDegree_pow,natDegree_pow]
   omega
 include b in
-theorem impossible (hq:q=1∨q=2) (hs:100000000≤ S.card) (hard:f.Hard) (bn:∀z∈S,f.b z≠0) (fg:a.g.natDegree+ht a.d+1721496≤f.H.natDegree):False:=by
- have fence:a.e.natDegree+ht a.p+1737571≤f.H.natDegree:=by
+theorem impossible (hq:q=1∨q=2) (hs:100000000≤ S.card) (hard:f.Hard) (bn:∀z∈S,f.b z≠0) (fg:a.g.natDegree+ht a.d+1718441≤f.H.natDegree):False:=by
+ have fence:a.e.natDegree+ht a.p+1735177≤f.H.natDegree:=by
   have:=a.t.card
   have ge (z:K) (hz:z∈a.t.I₀):
-    a.e.natDegree+(atx a.p (zc47 q z)).natDegree+1737571≤f.H.natDegree:=by
+    a.e.natDegree+(atx a.p (zc47 q z)).natDegree+1735177≤f.H.natDegree:=by
    obtain ⟨m,ha,_⟩:=a.factored z hz
    have an:=f.an z (a.t.sub hz)
    have d:=f.support z (a.t.sub hz)
@@ -1284,7 +1284,7 @@ theorem impossible (hq:q=1∨q=2) (hs:100000000≤ S.card) (hard:f.Hard) (bn:∀
   have sl:4≤a.t.I₀.card:=by omega
   obtain ⟨z,hz⟩:=Finset.card_pos.mp (by omega:0<a.t.I₀.card)
   have:=ge z hz
-  have le:ht a.p≤f.H.natDegree-1737571-a.e.natDegree:=by
+  have le:ht a.p≤f.H.natDegree-1735177-a.e.natDegree:=by
    apply linearDeg _ hq sl
    intro y hy
    have:=ge y hy
@@ -1344,6 +1344,13 @@ section
 set_option maxHeartbeats 4200000
 local notation "L₀" => AlgebraicClosure K
 local notation "ι₀" => algebraMap K L₀
+/-- Keep the low-site estimate attached to the same label as the marks. -/
+def BandPrice72 {S:Finset K} {q:ℕ} (k den l:ℕ) (f:Family47 S q):Prop:=
+  4*k+l≤1048577+den ∨ ∀z∈S,∃D:KerD45Data,∃ _s:KerD45Syzygy D,
+    f.a z=D.gj 2∧f.H*f.b z=D.gj 1∧f.H=loc (nativeHighSites D) ∧
+    1000*cost D+1280*(2*D.n0+D.n1)≤314511000+1210*D.n3∧
+    cost D+l=k∧1000000*k+223102*l≤292510424962+1143624*D.n3+74742*den
+
 /-- At a triple site, either both core coefficients vanish or the site
 uses up a root of the residual factor of a or of the linear factor of b. -/
 private theorem markCount67 {D:KerD45Data} (s:KerD45Syzygy D)
@@ -1414,9 +1421,11 @@ private theorem markCount67 {D:KerD45Data} (s:KerD45Syzygy D)
  omega
 
 theorem band_values47 (k den mid e g p d c l h r x w a t paid loose:ℕ)
-  (pick:(4*k+l≤1048577+den∨16*k+l≤3311653+7*den)∧4*k+l≤1079796+den∧k+l≤375656)
-  (dues:1210*max (g+d) (e+p+l)+280*l≤313926000+210*k+1210*paid ∧
-    2000*max (g+d) (e+p+l)+560*l≤627852000+2420*paid+1210*loose)
+  (pick:(4*k+l≤1048577+den∨16*k+l≤3336815+7*den)∧4*k+l≤1087094+den∧k+l≤378711)
+  (dues:1210*max (g+d) (e+p+l)+280*l≤314511000+210*k+1210*paid ∧
+    2000*max (g+d) (e+p+l)+560*l≤629022000+2420*paid+1210*loose ∧
+    (4*k+l≤1048577+den ∨ ∃v:ℕ,1000000*k+223102*l≤292510424962+1143624*v+74742*den ∧
+     max (g+d) (e+p+l)+2*v≤k+2*paid+loose))
   (hl:h+l=2097152) (ad:e+p+l≤ k) (bd:g+d≤ k) (cd:c+l≤4194300+k)
   (ps:den+p+l≤ k) (wide:den+e+p+l≤ k+t) (wide2:den+g+d≤ k+t)
   (ub:t≤ e) (md:mid+e+p+l≤ k+g+d) (rd:r+h+d≤ c+p∨r=0)
@@ -1428,8 +1437,9 @@ theorem band_values47 (k den mid e g p d c l h r x w a t paid loose:ℕ)
  have ub':=show e+p+l≤u from le_max_right _ _
  have uc:u≤k:=max_le bd ad
  have ud:den+u≤k+t:=by clear * - wide wide2;unfold u;omega
- have uq:1210*u+280*l≤313926000+210*k+1210*paid:=dues.1
- have uq2:2000*u+560*l≤627852000+2420*paid+1210*loose:=dues.2
+ have uq:1210*u+280*l≤314511000+210*k+1210*paid:=dues.1
+ have uq2:2000*u+560*l≤629022000+2420*paid+1210*loose:=dues.2.1
+ have tight:=dues.2.2
  have ar:a+2*d≤u+2*k+2*p+2097148:=by
   clear * - ua ub' uc aa rd cd hl;omega
  have wr:w+4*d+2097156≤3*u+4*k+p+2*l:=by
@@ -1438,13 +1448,16 @@ theorem band_values47 (k den mid e g p d c l h r x w a t paid loose:ℕ)
   clear * - ua uc ar xd cd hl;omega
  have last:2*e+5*l+4*p+6*k+4*u<4194312+3*d+5*paid ∧
      e+3*l+4*k+3*u+p<2097156+4*d+2*t+5*paid+3*loose:=by
-  clear * - ub' uc ud uq uq2 pick ps ub
+  clear * - ub' uc ud uq uq2 pick ps ub tight
   obtain ⟨main,cap,sz⟩:=pick
   constructor
   ·linarith only[cap,ub',uc,ud,uq,ub,Nat.zero_le p,Nat.zero_le d,Nat.zero_le l]
-  rcases main with pick|pick
-  ·linarith only[pick,ub',uc,ud,Nat.zero_le d,Nat.zero_le paid,Nat.zero_le loose]
-  linarith only[pick,cap,ub',ud,ps,uq2,Nat.zero_le p,Nat.zero_le d,Nat.zero_le paid,Nat.zero_le loose]
+  rcases tight with easy|⟨v,low,credit⟩
+  ·linarith only[easy,ub',uc,ud,Nat.zero_le d,Nat.zero_le paid,Nat.zero_le loose]
+  change u+2*v≤k+2*paid+loose at credit
+  rcases main with easy|bound
+  ·linarith only[easy,ub',uc,ud,Nat.zero_le d,Nat.zero_le paid,Nat.zero_le loose]
+  linarith only[bound,cap,sz,ub',uc,ud,ps,low,credit,Nat.zero_le p,Nat.zero_le d,Nat.zero_le paid,Nat.zero_le loose]
  clear * - last wr mx hl xd
  omega
 end
@@ -1564,12 +1577,14 @@ variable {a} {l:a.Link} (b:a.Project l)
 variable {k den mid:ℕ} (p:f.Bands k den mid)
 local notation "L₀" => AlgebraicClosure K
 local notation "ι₀" => algebraMap K L₀
-theorem dues69 (hq:q=1∨q=2) (hard:f.Hard) (bn:∀z∈S,f.b z≠0) (hs:100000000≤S.card):
+theorem dues69 (bp:BandPrice72 k den p.r.l.natDegree f) (hq:q=1∨q=2) (hard:f.Hard) (bn:∀z∈S,f.b z≠0) (hs:100000000≤S.card):
    ∃ A B:Finset L₀,Rank3.Marked67 ι₀ f.H a.g a.e A ∧ Rank3.Secondary71 ι₀ f.H a.g a.e B ∧
     1210*max (a.g.natDegree+ht a.d) (a.e.natDegree+ht a.p+p.r.l.natDegree)+280*p.r.l.natDegree≤
-       313926000+210*k+1210*A.card ∧
+       314511000+210*k+1210*A.card ∧
     2000*max (a.g.natDegree+ht a.d) (a.e.natDegree+ht a.p+p.r.l.natDegree)+560*p.r.l.natDegree≤
-       627852000+2420*A.card+1210*B.card:=by
+       629022000+2420*A.card+1210*B.card ∧
+    (4*k+p.r.l.natDegree≤1048577+den ∨ ∃v:ℕ,1000000*k+223102*p.r.l.natDegree≤292510424962+1143624*v+74742*den ∧
+     max (a.g.natDegree+ht a.d) (a.e.natDegree+ht a.p+p.r.l.natDegree)+2*v≤k+2*A.card+B.card):=by
  obtain ⟨_,_,_,costs⟩:=hard
  have card:=a.t.card
  obtain ⟨J₀,sub₀,sz₀,cp₀⟩:=Span47.good_labels a.gn a.pp hq a.t.I₀
@@ -1597,7 +1612,17 @@ theorem dues69 (hq:q=1∨q=2) (hard:f.Hard) (bn:∀z∈S,f.b z≠0) (hs:10000000
  change ht a.p≤(atx a.p (zc47 q z)).natDegree at hp
  have mem:=a.t.sub hz
  obtain ⟨h,ha,hb,_⟩:=a.factored z hz
- obtain ⟨_,D,s,fa,fb,_,hh,cap,_⟩:=costs z mem
+ have row:∃D:KerD45Data,∃ _s:KerD45Syzygy D,
+    f.a z=D.gj 2∧f.H*f.b z=D.gj 1∧f.H=loc (nativeHighSites D) ∧
+    1000*cost D+1280*(2*D.n0+D.n1)≤314511000+1210*D.n3∧
+    (4*k+p.r.l.natDegree≤1048577+den ∨ (cost D+p.r.l.natDegree=k ∧
+     1000000*k+223102*p.r.l.natDegree≤292510424962+1143624*D.n3+74742*den)):=by
+  rcases bp with left|right
+  ·obtain ⟨_,D,s,fa,fb,_,hh,cap,_⟩:=costs z mem
+   exact ⟨D,s,fa,fb,hh,cap.2.2.2.1,.inl left⟩
+  obtain ⟨D,s,fa,fb,hh,sh,good⟩:=right z mem
+  exact ⟨D,s,fa,fb,hh,sh,.inr good⟩
+ obtain ⟨D,s,fa,fb,hh,price,case72⟩:=row
  have az:=f.an z mem
  have bz:=bn z mem
  rw[ha] at az
@@ -1616,7 +1641,6 @@ theorem dues69 (hq:q=1∨q=2) (hard:f.Hard) (bn:∀z∈S,f.b z≠0) (hs:10000000
  have hn0:=congrArg natDegree p.r.hl
  have ln:=right_ne_zero_of_mul (show f.H*p.r.l≠0 by rw[p.r.hl];exact ndomN)
  rw[natDegree_mul f.hn ln,locator_degree] at hn0
- have price:=cap.2.2.2.1
  have deg:=p.ad z mem
  have mid:=p.bd z mem
  have cost:=(degABC D).1
@@ -1627,16 +1651,21 @@ theorem dues69 (hq:q=1∨q=2) (hard:f.Hard) (bn:∀z∈S,f.b z≠0) (hs:10000000
  rw[ha,natDegree_mul (mul_ne_zero hn a.en) pn,natDegree_mul hn a.en] at deg cost
  rw[hb,natDegree_mul (mul_ne_zero hn a.gn) rn,natDegree_mul hn a.gn] at mid costB
  have rd:=atx_deg a.d (show ((zc47 q z)^2).natDegree=0 by rw[natDegree_pow,zc47_deg])
- clear * - deg cost mid costB low size hn0 price hp dx rd pay pay2
- constructor <;>omega
+ clear * - deg cost mid costB low size hn0 price hp dx rd pay pay2 case72
+ refine ⟨by omega,by omega,?_⟩
+ rcases case72 with easy|⟨eq,bl⟩
+ ·exact .inl easy
+ exact Or.inr ⟨D.n3,bl,by omega⟩
 
 theorem price_end (hq:q=1∨q=2) (hs:100000000≤ S.card)
-  (bn: ∀z∈S,f.b z≠0) (pick:(4*k+p.r.l.natDegree≤1048577+den∨16*k+p.r.l.natDegree≤3311653+7*den)∧
-    4*k+p.r.l.natDegree≤1079796+den∧k+p.r.l.natDegree≤375656)
+  (bn: ∀z∈S,f.b z≠0) (pick:(4*k+p.r.l.natDegree≤1048577+den∨16*k+p.r.l.natDegree≤3336815+7*den)∧
+    4*k+p.r.l.natDegree≤1087094+den∧k+p.r.l.natDegree≤378711)
   (paid loose:ℕ) (dues:1210*max (a.g.natDegree+ht a.d) (a.e.natDegree+ht a.p+p.r.l.natDegree)+280*p.r.l.natDegree≤
-       313926000+210*k+1210*paid ∧
+       314511000+210*k+1210*paid ∧
     2000*max (a.g.natDegree+ht a.d) (a.e.natDegree+ht a.p+p.r.l.natDegree)+560*p.r.l.natDegree≤
-       627852000+2420*paid+1210*loose)
+       629022000+2420*paid+1210*loose ∧
+    (4*k+p.r.l.natDegree≤1048577+den ∨ ∃v:ℕ,1000000*k+223102*p.r.l.natDegree≤292510424962+1143624*v+74742*den ∧
+     max (a.g.natDegree+ht a.d) (a.e.natDegree+ht a.p+p.r.l.natDegree)+2*v≤k+2*paid+loose))
   (flat: ∀ i,(a.p i).derivative=0)
   {w:K[X]} (e: ∀i j,b.err i j=f.H^3*a.p j*(a.p i)^2*w) (wn:w≠0)
   (s: ∀i,∃n:K[X],a.g*a.χ*b.A i=n^2)
@@ -1664,9 +1693,9 @@ theorem price_end (hq:q=1∨q=2) (hs:100000000≤ S.card)
 end Project
 variable {k den mid:ℕ} (p:f.Bands k den mid)
 include a p in
-theorem impossible (hq:q=1∨q=2) (hs:100000000≤ S.card) (wide:f.Wider)
-  (bn: ∀z∈S,f.b z≠0) (hard:f.Hard) (pick:(4*k+p.r.l.natDegree≤1048577+den∨16*k+p.r.l.natDegree≤3311653+7*den)∧
-    4*k+p.r.l.natDegree≤1079796+den∧k+p.r.l.natDegree≤375656):False:=by
+theorem impossible (bp:BandPrice72 k den p.r.l.natDegree f) (hq:q=1∨q=2) (hs:100000000≤ S.card) (wide:f.Wider)
+  (bn: ∀z∈S,f.b z≠0) (hard:f.Hard) (pick:(4*k+p.r.l.natDegree≤1048577+den∨16*k+p.r.l.natDegree≤3336815+7*den)∧
+    4*k+p.r.l.natDegree≤1087094+den∧k+p.r.l.natDegree≤378711):False:=by
  obtain ⟨l⟩:=a.link
  by_cases flat:(a.p false*a.p true).derivative=0
  ·have fl:=a.flat_of flat
@@ -1676,17 +1705,17 @@ theorem impossible (hq:q=1∨q=2) (hs:100000000≤ S.card) (wide:f.Wider)
   obtain ⟨bound,denom,_,_⟩:=a.pp_cost p fl hq hs
   have h:=congrArg natDegree p.r.hl
   rw[natDegree_mul f.hn (right_ne_zero_of_mul (show f.H*p.r.l≠0 by rw[p.r.hl];exact ndomN)),locator_degree] at h
-  have joint:a.e.natDegree+5*ht a.p+5273039≤3*f.H.natDegree:=by
+  have joint:a.e.natDegree+5*ht a.p+5280221≤3*f.H.natDegree:=by
    clear * - small bound denom pick h
    omega
-  have triple:3*(a.g.natDegree+ht a.d)+4*ht a.p+2456729≤2*f.H.natDegree:=by
+  have triple:3*(a.g.natDegree+ht a.d)+4*ht a.p+2459123≤2*f.H.natDegree:=by
    have boundg:=(a.dd_cost p fl hq hs bn).1
    clear * - small boundg pick h
    omega
   have s:=b.sqA triple joint
   have wn:=b.nonzero hs e s
   obtain ⟨κ,kd,mh⟩:=locator_operator_coefficient
-  obtain ⟨A,B,marks,other,dues⟩:=Project.dues69 (a:=a) p hq hard bn hs
+  obtain ⟨A,B,marks,other,dues⟩:=Project.dues69 (a:=a) p bp hq hard bn hs
   obtain ⟨cap,wd⟩:=b.price_end p hq hs bn pick A.card B.card dues fl e wn s κ kd mh
   obtain ⟨y,dv⟩:=b.fourth_div fl e s p.r.l p.r.hl
   exact rank3_value47 f.H p.r.l a.g a.e w a.χ y κ marks other p.r.hl a.gn a.en wn a.χn

@@ -897,8 +897,8 @@ theorem recovery_of_row {E:Type*} [Fintype E] (c:T3Cert) (W_F d2 dg d1:ℕ)
   have mode:c.mode=1:=by clear * - tag;tauto
   have loN:c.cLoNum=1261:=by clear * - tag;tauto
   have loD:c.cLoDen=100:=by clear * - tag;tauto
-  have hiN:c.cHiNum=631:=by clear * - tag;tauto
-  have hiD:c.cHiDen=50:=by clear * - tag;tauto
+  have hiN:c.cHiNum=1263:=by clear * - tag;tauto
+  have hiD:c.cHiDen=100:=by clear * - tag;tauto
   refine Or.inl ⟨_,_,_,_,_,_,_,coverX35_cover,rr,cgVal,?_,?_,?_,?_,?_⟩
   ·simpa only [loN,loD,Nat.cast_ofNat] using hc_lo
   ·simpa only [hiN,hiD,Nat.cast_ofNat] using hc_hi
@@ -1346,22 +1346,22 @@ theorem labels_of_t2_recovery (v : Window) (ok : Checks v) {u₀ u₁:I→K} (f:
  exact B6410ArkLib.card_le_of_biPoly_pow u₀ u₁ 1 le_rfl R _ _ ne rb cap S P Az deg
   (fun z hz=> zero z _ _ (deg z hz) (many z hz) (matchP z hz) (onF z hz) (nonzero z hz))
   many (fun z hz i hi=> by simpa only [pow_one] using matchP z hz i hi) bad
-def interval0 : Window := ⟨1141/500,239/100,124145576,1021619929,2506095,401767908335/33744253368139776⟩
+def interval0 : Window := ⟨1141/500,239/100,124138616,1021429260,2506095,80350707187/6747591108722688⟩
 private theorem ok0 : Checks interval0 := by
   constructor <;> decide +kernel
-def interval1 : Window := ⟨239/100,5/2,123799547,1017354290,2621438,561474701653/47044702176804864⟩
+def interval1 : Window := ⟨239/100,5/2,123792587,1017164416,2621438,2807272901465/235179609925091328⟩
 private theorem ok1 : Checks interval1 := by
   constructor <;> decide +kernel
-def interval2 : Window := ⟨5/2,13/5,123484976,1017354290,2726295,5591098191653/470447021768048640⟩
+def interval2 : Window := ⟨5/2,13/5,123478016,1017164416,2726295,798700073639/67194174264311808⟩
 private theorem ok2 : Checks interval2 := by
   constructor <;> decide +kernel
-def interval3 : Window := ⟨13/5,27/10,123170402,1017354290,2831153,11164327479097/940894043536097280⟩
+def interval3 : Window := ⟨13/5,27/10,123163442,1017164416,2831153,11163932126737/940718439700365312⟩
 private theorem ok3 : Checks interval3 := by
   constructor <;> decide +kernel
-def interval4 : Window := ⟨27/10,14/5,122855831,1017354290,2936010,11146458741847/940894043536097280⟩
+def interval4 : Window := ⟨27/10,14/5,122848871,1017164416,2936010,11146063389487/940718439700365312⟩
 private theorem ok4 : Checks interval4 := by
   constructor <;> decide +kernel
-def interval5 : Window := ⟨14/5,29/10,122541257,1017354290,3040868,154164911973/13067972826890240⟩
+def interval5 : Window := ⟨14/5,29/10,122534297,1017164416,3040868,154159512753/13065533884727296⟩
 private theorem ok5 : Checks interval5 := by
   constructor <;> decide +kernel
 end T2Intervals

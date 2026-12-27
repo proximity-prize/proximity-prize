@@ -25,110 +25,182 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 24000
-def slice38_0can:Plan:=⟨(10485748/1048575),(327/32),2,6,8,4,7,10,0,78163415,10715126,1141247648,1000000000,2253000000000,(2439544339735/689290498799566848),⟨60763889,8680556,8680556,0,342287699,0,342287699,0⟩⟩
-private theorem slice38_0can_ok68 : Valid slice38_0can ∧ Priced slice38_0can :=
-  tested68_sound slice38_0can (by decide +kernel) (fastPoints68 slice38_0can ⟨0,0,0,342287699,342287699⟩ ⟨8680556,0,0,342287699,342287699⟩ (by decide +kernel))
+def slice38_0canr0:Plan:=⟨(10485748/1048575),(678427961/67108800),2,6,8,4,7,10,0,78387513,10600437,1141034652,1000000000,2253000000000,(2442056702413/689161853523197952),⟨60763889,8680556,8680556,0,342287699,0,342287699,0⟩⟩
+private theorem slice38_0canr0_ok68 : Valid slice38_0canr0 ∧ Priced slice38_0canr0 :=
+  tested68_sound slice38_0canr0 (by decide +kernel) (fastPoints68 slice38_0canr0 ⟨0,0,0,342287699,342287699⟩ ⟨8680556,0,0,342287699,342287699⟩ (by decide +kernel))
+theorem slice38_0canr0_cover:Covers 8 4 7 10 0 (10485748/1048575) (678427961/67108800):=
+  cover_leaf slice38_0canr0 slice38_0canr0_ok68.1 slice38_0canr0_ok68.2
+def slice38_0canr1:Plan:=⟨(678427961/67108800),(327/32),2,10,8,4,7,10,0,101792375,10715126,942401790,1000000000,3523857142272,(708831005621/94865270337699840),⟨297743056,42534723,42534723,0,2553105,620040,2553105,62004⟩⟩
+private theorem slice38_0canr1_ok68 : Valid slice38_0canr1 ∧ Priced slice38_0canr1 :=
+  tested68_sound slice38_0canr1 (by decide +kernel) (fastPoints68 slice38_0canr1 ⟨0,0,620040,2553105,2553105⟩ ⟨42534723,0,620040,2553105,2553105⟩ (by decide +kernel))
+theorem slice38_0canr1_cover:Covers 8 4 7 10 0 (678427961/67108800) (327/32):=
+  cover_leaf slice38_0canr1 slice38_0canr1_ok68.1 slice38_0canr1_ok68.2
 theorem slice38_0can_cover:Covers 8 4 7 10 0 (10485748/1048575) (327/32):=
-  cover_leaf slice38_0can slice38_0can_ok68.1 slice38_0can_ok68.2
-def slice38_1can:Plan:=⟨(327/32),(333/32),2,10,8,4,7,10,0,101405719,10911734,938945420,1000000000,3523857142272,(6618428573/886100069449728),⟨297743056,42534723,42534723,0,2553105,620040,2553105,62004⟩⟩
-private theorem slice38_1can_ok68 : Valid slice38_1can ∧ Priced slice38_1can :=
-  tested68_sound slice38_1can (by decide +kernel) (fastPoints68 slice38_1can ⟨0,0,620040,2553105,2553105⟩ ⟨42534723,0,620040,2553105,2553105⟩ (by decide +kernel))
+  (join slice38_0canr0_cover slice38_0canr1_cover)
+def slice38_1canr0:Plan:=⟨(327/32),(333/32),2,10,8,4,7,10,0,101399159,10911734,938770181,1000000000,3523857142272,(33091167475/4429673465905152),⟨297743056,42534723,42534723,0,2553105,620040,2553105,62004⟩⟩
+private theorem slice38_1canr0_ok68 : Valid slice38_1canr0 ∧ Priced slice38_1canr0 :=
+  tested68_sound slice38_1canr0 (by decide +kernel) (fastPoints68 slice38_1canr0 ⟨0,0,620040,2553105,2553105⟩ ⟨42534723,0,620040,2553105,2553105⟩ (by decide +kernel))
+theorem slice38_1canr0_cover:Covers 8 4 7 10 0 (327/32) (333/32):=
+  cover_leaf slice38_1canr0 slice38_1canr0_ok68.1 slice38_1canr0_ok68.2
 theorem slice38_1can_cover:Covers 8 4 7 10 0 (327/32) (333/32):=
-  cover_leaf slice38_1can slice38_1can_ok68.1 slice38_1can_ok68.2
-def slice38_2can:Plan:=⟨(333/32),(339/32),2,10,8,4,7,10,0,101012503,11108342,935341020,1000000000,3523857142272,(33033676561/4413492654243840),⟨297743056,42534723,42534723,0,2553105,620040,2553105,62004⟩⟩
-private theorem slice38_2can_ok68 : Valid slice38_2can ∧ Priced slice38_2can :=
-  tested68_sound slice38_2can (by decide +kernel) (fastPoints68 slice38_2can ⟨0,0,620040,2553105,2553105⟩ ⟨42534723,0,620040,2553105,2553105⟩ (by decide +kernel))
+  slice38_1canr0_cover
+def slice38_2canr0:Plan:=⟨(333/32),(339/32),2,10,8,4,7,10,0,101005943,11108342,935166453,1000000000,3523857142272,(33032701171/4412668943794176),⟨297743056,42534723,42534723,0,2553105,620040,2553105,62004⟩⟩
+private theorem slice38_2canr0_ok68 : Valid slice38_2canr0 ∧ Priced slice38_2canr0 :=
+  tested68_sound slice38_2canr0 (by decide +kernel) (fastPoints68 slice38_2canr0 ⟨0,0,620040,2553105,2553105⟩ ⟨42534723,0,620040,2553105,2553105⟩ (by decide +kernel))
+theorem slice38_2canr0_cover:Covers 8 4 7 10 0 (333/32) (339/32):=
+  cover_leaf slice38_2canr0 slice38_2canr0_ok68.1 slice38_2canr0_ok68.2
 theorem slice38_2can_cover:Covers 8 4 7 10 0 (333/32) (339/32):=
-  cover_leaf slice38_2can slice38_2can_ok68.1 slice38_2can_ok68.2
-def slice38_3can:Plan:=⟨(339/32),(345/32),2,10,8,4,7,10,0,100619287,11304950,931764188,1000000000,3520682537536,(1052812897547/140691681388265472),⟨280864198,40123457,40123457,0,1,2342373,0,234238⟩⟩
-private theorem slice38_3can_ok68 : Valid slice38_3can ∧ Priced slice38_3can :=
-  tested68_sound slice38_3can (by decide +kernel) (fastPoints68 slice38_3can ⟨0,0,2342373,0,0⟩ ⟨40123457,0,2342373,0,0⟩ (by decide +kernel))
+  slice38_2canr0_cover
+def slice38_3canr0:Plan:=⟨(339/32),(171/16),2,10,8,4,7,10,0,100809335,11206646,935166453,1000000000,3520682537536,(33003468019/4412668943794176),⟨280864198,40123457,40123457,0,1,2342373,0,234238⟩⟩
+private theorem slice38_3canr0_ok68 : Valid slice38_3canr0 ∧ Priced slice38_3canr0 :=
+  tested68_sound slice38_3canr0 (by decide +kernel) (fastPoints68 slice38_3canr0 ⟨0,0,2342373,0,0⟩ ⟨40123457,0,2342373,0,0⟩ (by decide +kernel))
+theorem slice38_3canr0_cover:Covers 8 4 7 10 0 (339/32) (171/16):=
+  cover_leaf slice38_3canr0 slice38_3canr0_ok68.1 slice38_3canr0_ok68.2
+def slice38_3canr1:Plan:=⟨(171/16),(345/32),2,10,8,4,7,10,0,100612727,11304950,931590288,1000000000,3520682537536,(1052782360747/140665423367503872),⟨280864198,40123457,40123457,0,1,2342373,0,234238⟩⟩
+private theorem slice38_3canr1_ok68 : Valid slice38_3canr1 ∧ Priced slice38_3canr1 :=
+  tested68_sound slice38_3canr1 (by decide +kernel) (fastPoints68 slice38_3canr1 ⟨0,0,2342373,0,0⟩ ⟨40123457,0,2342373,0,0⟩ (by decide +kernel))
+theorem slice38_3canr1_cover:Covers 8 4 7 10 0 (171/16) (345/32):=
+  cover_leaf slice38_3canr1 slice38_3canr1_ok68.1 slice38_3canr1_ok68.2
 theorem slice38_3can_cover:Covers 8 4 7 10 0 (339/32) (345/32):=
-  cover_leaf slice38_3can slice38_3can_ok68.1 slice38_3can_ok68.2
-def slice38_4can:Plan:=⟨(345/32),(351/32),2,10,8,4,7,10,0,100226071,11501558,931764188,1000000000,3520682537536,(1050982477067/140691681388265472),⟨280864198,40123457,40123457,0,0,2342373,0,234238⟩⟩
-private theorem slice38_4can_ok68 : Valid slice38_4can ∧ Priced slice38_4can :=
-  tested68_sound slice38_4can (by decide +kernel) (fastPoints68 slice38_4can ⟨0,0,2342373,0,0⟩ ⟨40123457,0,2342373,0,0⟩ (by decide +kernel))
+  (join slice38_3canr0_cover slice38_3canr1_cover)
+def slice38_4canr0:Plan:=⟨(345/32),(87/8),2,10,8,4,7,10,0,100416119,11403254,931590288,1000000000,3520682537536,(1051867150507/140665423367503872),⟨280864198,40123457,40123457,0,0,2342373,0,234238⟩⟩
+private theorem slice38_4canr0_ok68 : Valid slice38_4canr0 ∧ Priced slice38_4canr0 :=
+  tested68_sound slice38_4canr0 (by decide +kernel) (fastPoints68 slice38_4canr0 ⟨0,0,2342373,0,0⟩ ⟨40123457,0,2342373,0,0⟩ (by decide +kernel))
+theorem slice38_4canr0_cover:Covers 8 4 7 10 0 (345/32) (87/8):=
+  cover_leaf slice38_4canr0 slice38_4canr0_ok68.1 slice38_4canr0_ok68.2
+def slice38_4canr1:Plan:=⟨(87/8),(351/32),2,10,8,4,7,10,0,100219511,11501558,931590288,1000000000,3520682537536,(1050951940267/140665423367503872),⟨280864198,40123457,40123457,0,0,2342373,0,234238⟩⟩
+private theorem slice38_4canr1_ok68 : Valid slice38_4canr1 ∧ Priced slice38_4canr1 :=
+  tested68_sound slice38_4canr1 (by decide +kernel) (fastPoints68 slice38_4canr1 ⟨0,0,2342373,0,0⟩ ⟨40123457,0,2342373,0,0⟩ (by decide +kernel))
+theorem slice38_4canr1_cover:Covers 8 4 7 10 0 (87/8) (351/32):=
+  cover_leaf slice38_4canr1 slice38_4canr1_ok68.1 slice38_4canr1_ok68.2
 theorem slice38_4can_cover:Covers 8 4 7 10 0 (345/32) (351/32):=
-  cover_leaf slice38_4can slice38_4can_ok68.1 slice38_4can_ok68.2
-def slice38_5can:Plan:=⟨(351/32),(357/32),2,10,8,4,7,10,0,99832857,11698165,928214607,1000000000,3520682537280,(349717355299/46718570867982336),⟨0,0,0,0,0,2342373,0,234238⟩⟩
-private theorem slice38_5can_ok68 : Valid slice38_5can ∧ Priced slice38_5can :=
-  tested68_sound slice38_5can (by decide +kernel) (fastPoints68 slice38_5can ⟨0,0,2342373,0,0⟩ ⟨0,0,2342373,0,0⟩ (by decide +kernel))
+  (join slice38_4canr0_cover slice38_4canr1_cover)
+def slice38_5canr0:Plan:=⟨(351/32),(357/32),2,10,8,4,7,10,0,99826297,11698165,928041370,1000000000,3520682537280,(1049121529097/140129554692833280),⟨0,0,0,0,0,2342373,0,234238⟩⟩
+private theorem slice38_5canr0_ok68 : Valid slice38_5canr0 ∧ Priced slice38_5canr0 :=
+  tested68_sound slice38_5canr0 (by decide +kernel) (fastPoints68 slice38_5canr0 ⟨0,0,2342373,0,0⟩ ⟨0,0,2342373,0,0⟩ (by decide +kernel))
+theorem slice38_5canr0_cover:Covers 8 4 7 10 0 (351/32) (357/32):=
+  cover_leaf slice38_5canr0 slice38_5canr0_ok68.1 slice38_5canr0_ok68.2
 theorem slice38_5can_cover:Covers 8 4 7 10 0 (351/32) (357/32):=
-  cover_leaf slice38_5can slice38_5can_ok68.1 slice38_5can_ok68.2
-def slice38_6can:Plan:=⟨(357/32),(727/64),2,10,8,4,7,10,0,99406873,11911157,924691968,1000000000,3520682537280,(1044842081087/139623811925409792),⟨0,0,0,0,0,2342373,0,234238⟩⟩
-private theorem slice38_6can_ok68 : Valid slice38_6can ∧ Priced slice38_6can :=
-  tested68_sound slice38_6can (by decide +kernel) (fastPoints68 slice38_6can ⟨0,0,2342373,0,0⟩ ⟨0,0,2342373,0,0⟩ (by decide +kernel))
+  slice38_5canr0_cover
+def slice38_6canr0:Plan:=⟨(357/32),(1441/128),2,10,8,4,7,10,0,99613305,11804661,924519388,1000000000,3520682537280,(348594401525/46532584405991424),⟨0,0,0,0,0,2342373,0,234238⟩⟩
+private theorem slice38_6canr0_ok68 : Valid slice38_6canr0 ∧ Priced slice38_6canr0 :=
+  tested68_sound slice38_6canr0 (by decide +kernel) (fastPoints68 slice38_6canr0 ⟨0,0,2342373,0,0⟩ ⟨0,0,2342373,0,0⟩ (by decide +kernel))
+theorem slice38_6canr0_cover:Covers 8 4 7 10 0 (357/32) (1441/128):=
+  cover_leaf slice38_6canr0 slice38_6canr0_ok68.1 slice38_6canr0_ok68.2
+def slice38_6canr1:Plan:=⟨(1441/128),(727/64),2,10,8,4,7,10,0,99400313,11911157,924519388,1000000000,3520682537280,(1044812174047/139597753217974272),⟨0,0,0,0,0,2342373,0,234238⟩⟩
+private theorem slice38_6canr1_ok68 : Valid slice38_6canr1 ∧ Priced slice38_6canr1 :=
+  tested68_sound slice38_6canr1 (by decide +kernel) (fastPoints68 slice38_6canr1 ⟨0,0,2342373,0,0⟩ ⟨0,0,2342373,0,0⟩ (by decide +kernel))
+theorem slice38_6canr1_cover:Covers 8 4 7 10 0 (1441/128) (727/64):=
+  cover_leaf slice38_6canr1 slice38_6canr1_ok68.1 slice38_6canr1_ok68.2
 theorem slice38_6can_cover:Covers 8 4 7 10 0 (357/32) (727/64):=
-  cover_leaf slice38_6can slice38_6can_ok68.1 slice38_6can_ok68.2
-def slice38_7can:Plan:=⟨(727/64),(185/16),2,10,8,4,7,10,0,98980889,12124149,921195965,1000000000,3520682537280,(1042900020031/139095933148200960),⟨0,0,0,0,0,2342373,0,234238⟩⟩
-private theorem slice38_7can_ok68 : Valid slice38_7can ∧ Priced slice38_7can :=
-  tested68_sound slice38_7can (by decide +kernel) (fastPoints68 slice38_7can ⟨0,0,2342373,0,0⟩ ⟨0,0,2342373,0,0⟩ (by decide +kernel))
+  (join slice38_6canr0_cover slice38_6canr1_cover)
+def slice38_7canr0:Plan:=⟨(727/64),(185/16),2,10,8,4,7,10,0,98974329,12124149,921024038,1000000000,3520682537280,(115874456999/15452219226718208),⟨0,0,0,0,0,2342373,0,234238⟩⟩
+private theorem slice38_7canr0_ok68 : Valid slice38_7canr0 ∧ Priced slice38_7canr0 :=
+  tested68_sound slice38_7canr0 (by decide +kernel) (fastPoints68 slice38_7canr0 ⟨0,0,2342373,0,0⟩ ⟨0,0,2342373,0,0⟩ (by decide +kernel))
+theorem slice38_7canr0_cover:Covers 8 4 7 10 0 (727/64) (185/16):=
+  cover_leaf slice38_7canr0 slice38_7canr0_ok68.1 slice38_7canr0_ok68.2
 theorem slice38_7can_cover:Covers 8 4 7 10 0 (727/64) (185/16):=
-  cover_leaf slice38_7can slice38_7can_ok68.1 slice38_7can_ok68.2
-def slice38_8can:Plan:=⟨(185/16),(1979/100),0,6,8,4,7,10,0,70906559,20751300,881216359,1000000000,1701857140672,(271131856859/118274857581412352),⟨0,0,0,0,0,148189485,0,14818949⟩⟩
-private theorem slice38_8can_ok68 : Valid slice38_8can ∧ Priced slice38_8can :=
-  tested68_sound slice38_8can (by decide +kernel) (fastPoints68 slice38_8can ⟨0,0,148189485,0,0⟩ ⟨0,0,148189485,0,0⟩ (by decide +kernel))
+  slice38_7canr0_cover
+def slice38_8canr0:Plan:=⟨(185/16),(1979/100),0,6,8,4,7,10,0,70902719,20751300,881051893,1000000000,1701857140672,(271124052699/118252783328559104),⟨0,0,0,0,0,148189485,0,14818949⟩⟩
+private theorem slice38_8canr0_ok68 : Valid slice38_8canr0 ∧ Priced slice38_8canr0 :=
+  tested68_sound slice38_8canr0 (by decide +kernel) (fastPoints68 slice38_8canr0 ⟨0,0,148189485,0,0⟩ ⟨0,0,148189485,0,0⟩ (by decide +kernel))
+theorem slice38_8canr0_cover:Covers 8 4 7 10 0 (185/16) (1979/100):=
+  cover_leaf slice38_8canr0 slice38_8canr0_ok68.1 slice38_8canr0_ok68.2
 theorem slice38_8can_cover:Covers 8 4 7 10 0 (185/16) (1979/100):=
-  cover_leaf slice38_8can slice38_8can_ok68.1 slice38_8can_ok68.2
+  slice38_8canr0_cover
 theorem coverX38_cover:Covers 8 4 7 10 0 (10485748/1048575) (1979/100):= (join (join (join slice38_0can_cover slice38_1can_cover) (join slice38_2can_cover slice38_3can_cover)) (join (join slice38_4can_cover slice38_5can_cover) (join slice38_6can_cover (join slice38_7can_cover slice38_8can_cover))))
-def slice39_0can:Plan:=⟨(527/50),(343/32),2,10,8,6,9,10,1,100750359,11239414,935341020,1000000000,3524124993472,(6598939805/882698530848768),⟨299370660,42534723,43077257,0,3095640,3095640,0,54254⟩⟩
-private theorem slice39_0can_ok68 : Valid slice39_0can ∧ Priced slice39_0can :=
-  tested68_sound slice39_0can (by decide +kernel) (fastPoints68 slice39_0can ⟨0,0,3095640,0,2553100⟩ ⟨43077257,0,3095640,0,3095634⟩ (by decide +kernel))
+def slice39_0canr0:Plan:=⟨(527/50),(343/32),2,10,8,6,9,10,1,100743799,11239414,935166453,1000000000,3524124993472,(32993723635/4412668943794176),⟨299370660,42534723,43077257,0,3095640,3095640,0,54254⟩⟩
+private theorem slice39_0canr0_ok68 : Valid slice39_0canr0 ∧ Priced slice39_0canr0 :=
+  tested68_sound slice39_0canr0 (by decide +kernel) (fastPoints68 slice39_0canr0 ⟨0,0,3095640,0,2553100⟩ ⟨43077257,0,3095640,0,3095634⟩ (by decide +kernel))
+theorem slice39_0canr0_cover:Covers 8 6 9 10 1 (527/50) (343/32):=
+  cover_leaf slice39_0canr0 slice39_0canr0_ok68.1 slice39_0canr0_ok68.2
 theorem slice39_0can_cover:Covers 8 6 9 10 1 (527/50) (343/32):=
-  cover_leaf slice39_0can slice39_0can_ok68.1 slice39_0can_ok68.2
-def slice39_1can:Plan:=⟨(343/32),(349/32),2,10,8,6,9,10,1,100357143,11436022,931764188,1000000000,3524124993472,(350530872409/46897227129421824),⟨299370660,42534723,43077257,0,3095640,3095640,0,54254⟩⟩
-private theorem slice39_1can_ok68 : Valid slice39_1can ∧ Priced slice39_1can :=
-  tested68_sound slice39_1can (by decide +kernel) (fastPoints68 slice39_1can ⟨0,0,3095640,0,2553100⟩ ⟨43077257,0,3095640,0,3095634⟩ (by decide +kernel))
+  slice39_0canr0_cover
+def slice39_1canr0:Plan:=⟨(343/32),(173/16),2,10,8,6,9,10,1,100547191,11337718,931590288,1000000000,3524124993472,(1052477290667/140665423367503872),⟨299370660,42534723,43077257,0,3095640,3095640,0,54254⟩⟩
+private theorem slice39_1canr0_ok68 : Valid slice39_1canr0 ∧ Priced slice39_1canr0 :=
+  tested68_sound slice39_1canr0 (by decide +kernel) (fastPoints68 slice39_1canr0 ⟨0,0,3095640,0,2553100⟩ ⟨43077257,0,3095640,0,3095634⟩ (by decide +kernel))
+theorem slice39_1canr0_cover:Covers 8 6 9 10 1 (343/32) (173/16):=
+  cover_leaf slice39_1canr0 slice39_1canr0_ok68.1 slice39_1canr0_ok68.2
+def slice39_1canr1:Plan:=⟨(173/16),(349/32),2,10,8,6,9,10,1,100350583,11436022,931590288,1000000000,3524124993472,(1051562080427/140665423367503872),⟨299370660,42534723,43077257,0,3095640,3095640,0,54254⟩⟩
+private theorem slice39_1canr1_ok68 : Valid slice39_1canr1 ∧ Priced slice39_1canr1 :=
+  tested68_sound slice39_1canr1 (by decide +kernel) (fastPoints68 slice39_1canr1 ⟨0,0,3095640,0,2553100⟩ ⟨43077257,0,3095640,0,3095634⟩ (by decide +kernel))
+theorem slice39_1canr1_cover:Covers 8 6 9 10 1 (173/16) (349/32):=
+  cover_leaf slice39_1canr1 slice39_1canr1_ok68.1 slice39_1canr1_ok68.2
 theorem slice39_1can_cover:Covers 8 6 9 10 1 (343/32) (349/32):=
-  cover_leaf slice39_1can slice39_1can_ok68.1 slice39_1can_ok68.2
-def slice39_2can:Plan:=⟨(349/32),(355/32),2,10,8,6,9,10,1,99963929,11632629,928214607,1000000000,3521694439680,(1049762206057/140155712603947008),⟨6148727,0,2049576,0,2049576,2049576,0,204958⟩⟩
-private theorem slice39_2can_ok68 : Valid slice39_2can ∧ Priced slice39_2can :=
-  tested68_sound slice39_2can (by decide +kernel) (fastPoints68 slice39_2can ⟨0,0,2049576,0,0⟩ ⟨2049576,0,2049576,0,2049572⟩ (by decide +kernel))
+  (join slice39_1canr0_cover slice39_1canr1_cover)
+def slice39_2canr0:Plan:=⟨(349/32),(11),2,10,8,6,9,10,1,100153977,11534325,928041370,1000000000,3521694439680,(350215626499/46709851564277760),⟨6148727,0,2049576,0,2049576,2049576,0,204958⟩⟩
+private theorem slice39_2canr0_ok68 : Valid slice39_2canr0 ∧ Priced slice39_2canr0 :=
+  tested68_sound slice39_2canr0 (by decide +kernel) (fastPoints68 slice39_2canr0 ⟨0,0,2049576,0,0⟩ ⟨2049576,0,2049576,0,2049572⟩ (by decide +kernel))
+theorem slice39_2canr0_cover:Covers 8 6 9 10 1 (349/32) (11):=
+  cover_leaf slice39_2canr0 slice39_2canr0_ok68.1 slice39_2canr0_ok68.2
+def slice39_2canr1:Plan:=⟨(11),(355/32),2,10,8,6,9,10,1,99957369,11632629,928041370,1000000000,3521694439680,(349910556419/46709851564277760),⟨6148727,0,2049576,0,2049576,2049576,0,204958⟩⟩
+private theorem slice39_2canr1_ok68 : Valid slice39_2canr1 ∧ Priced slice39_2canr1 :=
+  tested68_sound slice39_2canr1 (by decide +kernel) (fastPoints68 slice39_2canr1 ⟨0,0,2049576,0,0⟩ ⟨2049576,0,2049576,0,2049572⟩ (by decide +kernel))
+theorem slice39_2canr1_cover:Covers 8 6 9 10 1 (11) (355/32):=
+  cover_leaf slice39_2canr1 slice39_2canr1_ok68.1 slice39_2canr1_ok68.2
 theorem slice39_2can_cover:Covers 8 6 9 10 1 (349/32) (355/32):=
-  cover_leaf slice39_2can slice39_2can_ok68.1 slice39_2can_ok68.2
-def slice39_3can:Plan:=⟨(355/32),(361/32),2,10,8,6,9,10,1,99570713,11829237,924691968,1000000000,3524124991488,(1045589027647/139623811925409792),⟨1627605,0,542535,0,3095640,3095640,0,54254⟩⟩
-private theorem slice39_3can_ok68 : Valid slice39_3can ∧ Priced slice39_3can :=
-  tested68_sound slice39_3can (by decide +kernel) (fastPoints68 slice39_3can ⟨0,0,3095640,0,2553100⟩ ⟨542535,0,3095640,0,3095635⟩ (by decide +kernel))
+  (join slice39_2canr0_cover slice39_2canr1_cover)
+def slice39_3canr0:Plan:=⟨(355/32),(361/32),2,10,8,6,9,10,1,99564153,11829237,924519388,1000000000,3524124991488,(116173235623/15510861468663808),⟨1627605,0,542535,0,3095640,3095640,0,54254⟩⟩
+private theorem slice39_3canr0_ok68 : Valid slice39_3canr0 ∧ Priced slice39_3canr0 :=
+  tested68_sound slice39_3canr0 (by decide +kernel) (fastPoints68 slice39_3canr0 ⟨0,0,3095640,0,2553100⟩ ⟨542535,0,3095640,0,3095635⟩ (by decide +kernel))
+theorem slice39_3canr0_cover:Covers 8 6 9 10 1 (355/32) (361/32):=
+  cover_leaf slice39_3canr0 slice39_3canr0_ok68.1 slice39_3canr0_ok68.2
 theorem slice39_3can_cover:Covers 8 6 9 10 1 (355/32) (361/32):=
-  cover_leaf slice39_3can slice39_3can_ok68.1 slice39_3can_ok68.2
-def slice39_4can:Plan:=⟨(361/32),(735/64),2,10,8,6,9,10,1,99144729,12042229,924691968,1000000000,3524124991488,(347882322197/46541270641803264),⟨0,0,0,0,2553105,3095640,0,54254⟩⟩
-private theorem slice39_4can_ok68 : Valid slice39_4can ∧ Priced slice39_4can :=
-  tested68_sound slice39_4can (by decide +kernel) (fastPoints68 slice39_4can ⟨0,0,3095640,0,2553100⟩ ⟨0,0,3095640,0,2553100⟩ (by decide +kernel))
+  slice39_3canr0_cover
+def slice39_4canr0:Plan:=⟨(361/32),(735/64),2,10,8,6,9,10,1,99138169,12042229,924519388,1000000000,3524124991488,(1043617059551/139597753217974272),⟨0,0,0,0,2553105,3095640,0,54254⟩⟩
+private theorem slice39_4canr0_ok68 : Valid slice39_4canr0 ∧ Priced slice39_4canr0 :=
+  tested68_sound slice39_4canr0 (by decide +kernel) (fastPoints68 slice39_4canr0 ⟨0,0,3095640,0,2553100⟩ ⟨0,0,3095640,0,2553100⟩ (by decide +kernel))
+theorem slice39_4canr0_cover:Covers 8 6 9 10 1 (361/32) (735/64):=
+  cover_leaf slice39_4canr0 slice39_4canr0_ok68.1 slice39_4canr0_ok68.2
 theorem slice39_4can_cover:Covers 8 6 9 10 1 (361/32) (735/64):=
-  cover_leaf slice39_4can slice39_4can_ok68.1 slice39_4can_ok68.2
-def slice39_5can:Plan:=⟨(735/64),(187/16),2,10,8,6,9,10,1,98718745,12255221,921195965,1000000000,3524124991488,(208340981107/27819186629640192),⟨0,0,0,0,2553105,3095640,0,54254⟩⟩
-private theorem slice39_5can_ok68 : Valid slice39_5can ∧ Priced slice39_5can :=
-  tested68_sound slice39_5can (by decide +kernel) (fastPoints68 slice39_5can ⟨0,0,3095640,0,2553100⟩ ⟨0,0,3095640,0,2553100⟩ (by decide +kernel))
+  slice39_4canr0_cover
+def slice39_5canr0:Plan:=⟨(735/64),(187/16),2,10,8,6,9,10,1,98712185,12255221,921024038,1000000000,3524124991488,(1041674998495/139069973040463872),⟨0,0,0,0,2553105,3095640,0,54254⟩⟩
+private theorem slice39_5canr0_ok68 : Valid slice39_5canr0 ∧ Priced slice39_5canr0 :=
+  tested68_sound slice39_5canr0 (by decide +kernel) (fastPoints68 slice39_5canr0 ⟨0,0,3095640,0,2553100⟩ ⟨0,0,3095640,0,2553100⟩ (by decide +kernel))
+theorem slice39_5canr0_cover:Covers 8 6 9 10 1 (735/64) (187/16):=
+  cover_leaf slice39_5canr0 slice39_5canr0_ok68.1 slice39_5canr0_ok68.2
 theorem slice39_5can_cover:Covers 8 6 9 10 1 (735/64) (187/16):=
-  cover_leaf slice39_5can slice39_5can_ok68.1 slice39_5can_ok68.2
-def slice39_6can:Plan:=⟨(187/16),(381/32),2,10,8,6,9,10,1,98259993,12484597,917726297,1000000000,3524124991488,(2074696383793/277144061645684736),⟨0,0,0,0,2553105,3095640,0,54254⟩⟩
-private theorem slice39_6can_ok68 : Valid slice39_6can ∧ Priced slice39_6can :=
-  tested68_sound slice39_6can (by decide +kernel) (fastPoints68 slice39_6can ⟨0,0,3095640,0,2553100⟩ ⟨0,0,3095640,0,2553100⟩ (by decide +kernel))
+  slice39_5canr0_cover
+def slice39_6canr0:Plan:=⟨(187/16),(381/32),2,10,8,6,9,10,1,98253433,12484597,917555018,1000000000,3524124991488,(2074637892373/277092337119657984),⟨0,0,0,0,2553105,3095640,0,54254⟩⟩
+private theorem slice39_6canr0_ok68 : Valid slice39_6canr0 ∧ Priced slice39_6canr0 :=
+  tested68_sound slice39_6canr0 (by decide +kernel) (fastPoints68 slice39_6canr0 ⟨0,0,3095640,0,2553100⟩ ⟨0,0,3095640,0,2553100⟩ (by decide +kernel))
+theorem slice39_6canr0_cover:Covers 8 6 9 10 1 (187/16) (381/32):=
+  cover_leaf slice39_6canr0 slice39_6canr0_ok68.1 slice39_6canr0_ok68.2
 theorem slice39_6can_cover:Covers 8 6 9 10 1 (187/16) (381/32):=
-  cover_leaf slice39_6can slice39_6can_ok68.1 slice39_6can_ok68.2
-def slice39_7can:Plan:=⟨(381/32),(97/8),2,10,8,6,9,10,1,97801243,12713972,914282668,1000000000,3524124991488,(8282423987047/1104416482038644736),⟨0,0,0,0,2553105,3095640,0,54254⟩⟩
-private theorem slice39_7can_ok68 : Valid slice39_7can ∧ Priced slice39_7can :=
-  tested68_sound slice39_7can (by decide +kernel) (fastPoints68 slice39_7can ⟨0,0,3095640,0,2553100⟩ ⟨0,0,3095640,0,2553100⟩ (by decide +kernel))
+  slice39_6canr0_cover
+def slice39_7canr0:Plan:=⟨(381/32),(97/8),2,10,8,6,9,10,1,97794683,12713972,914112031,1000000000,3524124991488,(8282190021367/1104210359444570112),⟨0,0,0,0,2553105,3095640,0,54254⟩⟩
+private theorem slice39_7canr0_ok68 : Valid slice39_7canr0 ∧ Priced slice39_7canr0 :=
+  tested68_sound slice39_7canr0 (by decide +kernel) (fastPoints68 slice39_7canr0 ⟨0,0,3095640,0,2553100⟩ ⟨0,0,3095640,0,2553100⟩ (by decide +kernel))
+theorem slice39_7canr0_cover:Covers 8 6 9 10 1 (381/32) (97/8):=
+  cover_leaf slice39_7canr0 slice39_7canr0_ok68.1 slice39_7canr0_ok68.2
 theorem slice39_7can_cover:Covers 8 6 9 10 1 (381/32) (97/8):=
-  cover_leaf slice39_7can slice39_7can_ok68.1 slice39_7can_ok68.2
-def slice39_8can:Plan:=⟨(97/8),(395/32),2,10,8,6,9,10,1,97342491,12943348,910864786,1000000000,3524124991488,(687352254659/91690651569094656),⟨0,0,0,0,2553105,3095640,0,54254⟩⟩
-private theorem slice39_8can_ok68 : Valid slice39_8can ∧ Priced slice39_8can :=
-  tested68_sound slice39_8can (by decide +kernel) (fastPoints68 slice39_8can ⟨0,0,3095640,0,2553100⟩ ⟨0,0,3095640,0,2553100⟩ (by decide +kernel))
+  slice39_7canr0_cover
+def slice39_8canr0:Plan:=⟨(97/8),(395/32),2,10,8,6,9,10,1,97335931,12943348,910694787,1000000000,3524124991488,(229111056113/30557846303145984),⟨0,0,0,0,2553105,3095640,0,54254⟩⟩
+private theorem slice39_8canr0_ok68 : Valid slice39_8canr0 ∧ Priced slice39_8canr0 :=
+  tested68_sound slice39_8canr0 (by decide +kernel) (fastPoints68 slice39_8canr0 ⟨0,0,3095640,0,2553100⟩ ⟨0,0,3095640,0,2553100⟩ (by decide +kernel))
+theorem slice39_8canr0_cover:Covers 8 6 9 10 1 (97/8) (395/32):=
+  cover_leaf slice39_8canr0 slice39_8canr0_ok68.1 slice39_8canr0_ok68.2
 theorem slice39_8can_cover:Covers 8 6 9 10 1 (97/8) (395/32):=
-  cover_leaf slice39_8can slice39_8can_ok68.1 slice39_8can_ok68.2
-def slice39_9can:Plan:=⟨(395/32),(201/16),2,10,8,6,9,10,1,96883739,13172724,907472363,1000000000,3524124991488,(98002502245/13049879869784064),⟨0,0,0,0,2553105,3095640,0,54254⟩⟩
-private theorem slice39_9can_ok68 : Valid slice39_9can ∧ Priced slice39_9can :=
-  tested68_sound slice39_9can (by decide +kernel) (fastPoints68 slice39_9can ⟨0,0,3095640,0,2553100⟩ ⟨0,0,3095640,0,2553100⟩ (by decide +kernel))
+  slice39_8canr0_cover
+def slice39_9canr0:Plan:=⟨(395/32),(201/16),2,10,8,6,9,10,1,96877179,13172724,907302997,1000000000,3524124991488,(685998429395/91332110148698112),⟨0,0,0,0,2553105,3095640,0,54254⟩⟩
+private theorem slice39_9canr0_ok68 : Valid slice39_9canr0 ∧ Priced slice39_9canr0 :=
+  tested68_sound slice39_9canr0 (by decide +kernel) (fastPoints68 slice39_9canr0 ⟨0,0,3095640,0,2553100⟩ ⟨0,0,3095640,0,2553100⟩ (by decide +kernel))
+theorem slice39_9canr0_cover:Covers 8 6 9 10 1 (395/32) (201/16):=
+  cover_leaf slice39_9canr0 slice39_9canr0_ok68.1 slice39_9canr0_ok68.2
 theorem slice39_9can_cover:Covers 8 6 9 10 1 (395/32) (201/16):=
-  cover_leaf slice39_9can slice39_9can_ok68.1 slice39_9can_ok68.2
-def slice39_10can:Plan:=⟨(201/16),(819/64),1,8,8,6,9,10,1,77740509,13418484,1043496176,1000000000,2292999998848,(2047727601625/630250586637336576),⟨0,0,0,0,0,65104167,0,6510417⟩⟩
-private theorem slice39_10can_ok68 : Valid slice39_10can ∧ Priced slice39_10can :=
-  tested68_sound slice39_10can (by decide +kernel) (fastPoints68 slice39_10can ⟨0,0,65104167,0,0⟩ ⟨0,0,65104167,0,0⟩ (by decide +kernel))
+  slice39_9canr0_cover
+def slice39_10canr0:Plan:=⟨(201/16),(819/64),1,8,8,6,9,10,1,77735629,13418484,1043301423,1000000000,2292999998848,(2047672891945/630132959764021248),⟨0,0,0,0,0,65104167,0,6510417⟩⟩
+private theorem slice39_10canr0_ok68 : Valid slice39_10canr0 ∧ Priced slice39_10canr0 :=
+  tested68_sound slice39_10canr0 (by decide +kernel) (fastPoints68 slice39_10canr0 ⟨0,0,65104167,0,0⟩ ⟨0,0,65104167,0,0⟩ (by decide +kernel))
+theorem slice39_10canr0_cover:Covers 8 6 9 10 1 (201/16) (819/64):=
+  cover_leaf slice39_10canr0 slice39_10canr0_ok68.1 slice39_10canr0_ok68.2
 theorem slice39_10can_cover:Covers 8 6 9 10 1 (201/16) (819/64):=
-  cover_leaf slice39_10can slice39_10can_ok68.1 slice39_10can_ok68.2
-def slice39_11can:Plan:=⟨(819/64),(74448821/4194300),0,6,8,6,9,10,1,70906559,18612206,935341020,1000000000,1765874998656,(271131856859/125539346609602560),⟨0,0,0,0,0,129665799,0,12966580⟩⟩
-private theorem slice39_11can_ok68 : Valid slice39_11can ∧ Priced slice39_11can :=
-  tested68_sound slice39_11can (by decide +kernel) (fastPoints68 slice39_11can ⟨0,0,129665799,0,0⟩ ⟨0,0,129665799,0,0⟩ (by decide +kernel))
+  slice39_10canr0_cover
+def slice39_11canr0:Plan:=⟨(819/64),(74448821/4194300),0,6,8,6,9,10,1,70902719,18612206,935166453,1000000000,1765874998656,(90374684233/41838638874492928),⟨0,0,0,0,0,129665799,0,12966580⟩⟩
+private theorem slice39_11canr0_ok68 : Valid slice39_11canr0 ∧ Priced slice39_11canr0 :=
+  tested68_sound slice39_11canr0 (by decide +kernel) (fastPoints68 slice39_11canr0 ⟨0,0,129665799,0,0⟩ ⟨0,0,129665799,0,0⟩ (by decide +kernel))
+theorem slice39_11canr0_cover:Covers 8 6 9 10 1 (819/64) (74448821/4194300):=
+  cover_leaf slice39_11canr0 slice39_11canr0_ok68.1 slice39_11canr0_ok68.2
 theorem slice39_11can_cover:Covers 8 6 9 10 1 (819/64) (74448821/4194300):=
-  cover_leaf slice39_11can slice39_11can_ok68.1 slice39_11can_ok68.2
+  slice39_11canr0_cover
 theorem coverX39_cover:Covers 8 6 9 10 1 (527/50) (74448821/4194300):= (join (join (join slice39_0can_cover (join slice39_1can_cover slice39_2can_cover)) (join slice39_3can_cover (join slice39_4can_cover slice39_5can_cover))) (join (join slice39_6can_cover (join slice39_7can_cover slice39_8can_cover)) (join slice39_9can_cover (join slice39_10can_cover slice39_11can_cover))))

@@ -10,6 +10,7 @@ open Polynomial
 open B6407Prefix.Jet49
 open scoped Classical BigOperators
 local notation (priority:=high) "X" => Polynomial.X
+variable [pricing : Pricing72]
 variable {L:Type} [Field L] [CharP L 2]
 local notation "E" => Ext L
 local notation "ι" => emb L
@@ -20,7 +21,7 @@ variable {I:Type} {h H B:L[X][X]} {e d:ℕ} {P Q:I→ L[X]}
     one of the denominator the degree of B bounds the unmarked mass. -/
 theorem thinOne67 [Infinite L] [Fintype I] [Nonempty I]
  (r:Repair h B e P Q a p 4 (2*1) 0 0) (he:e=14) (fan:fan54 P Q p 5):
- scope60 h B e P Q a p 1≤17:=by
+ scope60 h B e P Q a p 1≤3*unitPrice72 e:=by
  subst e
  let M:=capW a p 1 1
  have cap (i:I):3*a i+2*1+0*p i≤M i:=by unfold M capW capV;omega
@@ -35,20 +36,20 @@ theorem thinOne67 [Infinite L] [Fintype I] [Nonempty I]
   have h0:=cover54 r.trial r.pq pm fan (.inr (.inl rfl)) η
   norm_num at h0 ⊢
   exact h0
- obtain ⟨R,T,H,U,_,tn,_,_,ar,aw,ut,uo,vol,bill⟩:=data.lowDual60
+ obtain ⟨R,T,H,U,rn,tn,hn,un,ar,aw,ut,uo,vol,bill⟩:=data.lowDual60
   (fun i=>by have:=cap i;omega) r.trial (V:=2) (fun _=>rfl) (.inr rfl)
   (le_refl 2) r.bdeg (r.extra (by decide)).2 (fun i=>by simpa using r.raw i)
-  (etaFlex60 14) (5/6) (by norm_num[etaFlex60]) cov
- have q:=bill (zFlex60 14/Fintype.card I) 2
+  (etaFlex60 14) (5/6) (by unfold etaFlex60;split_ifs<;>norm_num) cov
+ have q:=bill (zFlex60 14/Fintype.card I) (if pricing.useB then 1833/1000 else 2073/1000)
  have n:(Fintype.card I:ℝ)≠0:=by positivity
  rw[div_mul_cancel₀ _ n] at q
  unfold scope60
- norm_num [zFlex60,etaFlex60,recovery60,M] at q aw vol ⊢
- linarith only [ar,aw,ut,uo,vol,q,tn]
+ rcases pricing with ⟨_|_⟩ <;> norm_num [zFlex60,etaFlex60,recovery60,M,unitPrice72] at q aw vol ⊢ <;>
+   linarith only [ar,aw,ut,uo,vol,q,tn,rn,hn,un]
 
 theorem thin60 [Infinite L] [Fintype I] [Nonempty I] (r:Repair h B e P Q a p 4 (2*g) 0 0)
  (lo:13≤e) (he:e≤15) (le:g≤1) (fan:fan54 P Q p 5):
- scope60 h B e P Q a p g≤(if e=13 then 16 else if e=14 then 17 else 18):=by
+ scope60 h B e P Q a p g≤3*unitPrice72 e:=by
  by_cases critical:e=14∧g=1
  ·obtain ⟨rfl,rfl⟩:=critical
   exact thinOne67 r rfl fan
@@ -61,10 +62,10 @@ theorem thin60 [Infinite L] [Fintype I] [Nonempty I] (r:Repair h B e P Q a p 4 (
  have k:=div_mul_cancel₀ (zFlex60 e) n
  unfold scope60
  rcases show g=0∨g=1 by omega with rfl|rfl
- ·interval_cases e<;>first | exact (critical ⟨rfl,rfl⟩).elim | (norm_num[zFlex60,etaFlex60,recovery60] at v ⊢<;>linarith only[v])
+ ·interval_cases e<;>rcases pricing with ⟨_|_⟩<;>first | exact (critical ⟨rfl,rfl⟩).elim | (norm_num[zFlex60,etaFlex60,recovery60,unitPrice72] at v ⊢<;>linarith only[v])
  rw[mul_add,show 6*(zFlex60 e/(Fintype.card I:ℝ))*((Fintype.card I:ℝ)*(((2*1:ℕ):ℝ)/3))=4*zFlex60 e by
    rw[←mul_assoc,mul_assoc 6,k];norm_num;ring] at v
- interval_cases e<;>first | exact (critical ⟨rfl,rfl⟩).elim | (norm_num[zFlex60,etaFlex60,recovery60] at v ⊢<;>linarith only[v])
+ interval_cases e<;>rcases pricing with ⟨_|_⟩<;>first | exact (critical ⟨rfl,rfl⟩).elim | (norm_num[zFlex60,etaFlex60,recovery60,unitPrice72] at v ⊢<;>linarith only[v])
 namespace Bench
 variable (v:Bench h B e P Q a p x g)
 include v
@@ -85,14 +86,15 @@ theorem four60 [Infinite L] [Fintype I] [Nonempty I]
  by_cases hg:1< g∨0< d
  ·have hi:14≤debt60 e d peak deep:=by
    have n:=Nat.cast_nonneg (α:=ℝ) d
-   unfold debt60
+   unfold debt60 unitPrice72 grossPeak72
    split_ifs<;>first | norm_num;done
+                        | linarith only[show (3:ℝ)≤d by exact_mod_cast (by omega:3≤d)]
                         | linarith only[show (2:ℝ)≤d by exact_mod_cast (by omega:2≤d)]
   exact thick60 (v.repair pr tr (fun _=>rfl) (fun _=>pay hg)) (by omega) v.room he
    (by linarith only[hi]) (.inr (.inr hi))
  have z0:d=0:=by omega
  subst d
- rw[show debt60 e 0 peak deep=(if e=13 then 16 else if e=14 then 17 else 18) by simp[debt60]]
+ rw[show debt60 e 0 peak deep=3*unitPrice72 e by simp[debt60]]
  exact thin60 (v.repair pr tr (fun _=>rfl) (by omega)) v.room he (by omega) (fan rfl)
 theorem settle60 [Infinite L] [Fintype I] [Nonempty I]
   (he:e≤15)
@@ -166,6 +168,7 @@ namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 open Polynomial B6401ContactKerD FifthJet Sections51 Sections51.Grove
 open scoped Classical BigOperators
 local notation (priority:=high) "X" => Polynomial.X
+variable [pricing : Pricing72]
 variable {L:Type} [Field L] [CharP L 2]
 local notation "E" => FractionRing L[X]
 local notation "φ" => algebraMap L[X] E

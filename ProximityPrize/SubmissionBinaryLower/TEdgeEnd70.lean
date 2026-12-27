@@ -174,6 +174,17 @@ theorem edge_bypass70 (data:A.TerminalData B r) (input:NativeInputs A r)
   simp only[EdgeRate70.due,EdgeRate70.value,Finset.sum_sub_distrib,Finset.sum_add_distrib,
     ← Finset.mul_sum,cs,ps] at pp
   exact pp
- exact edgePaid70 ledger (edge_range70 B input j level J e Jn en gPow dPow sites)
+ have refund:Refund73 (terminalCoordinates A B r) j l cut.natDegree pole.natDegree
+    (cash73 A B r cut pole) m:=by
+  intro q ok
+  have le:(∑x∈sites,(refund49 D cut pole x:ℤ))≤(cash73 A B r cut pole:ℤ):=by
+   exact_mod_cast (refund49_sum D cut pole sites).trans (old_le_cash73 A B r cut pole)
+  refine ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,_,ac,dn,le,fun _=>bc,?_⟩
+  have p:=Finset.sum_le_sum (s:=sites) (fun x _ =>
+    rate_at73 data input cut pole T₀ (moved data) j l q ok J e Jn en gPow dPow root hdr hf x (fun _=>bp x))
+  simp only [Rate73.due,Rate73.val,Finset.sum_add_distrib,Finset.sum_sub_distrib,
+    ← Finset.mul_sum,cs,ps] at p
+  exact p
+ exact edgePaid70 ledger (edge_range70 B input j level J e Jn en gPow dPow sites) refund lj rfl
 end
 end ProximityPrize.SubmissionBinaryLower.T60

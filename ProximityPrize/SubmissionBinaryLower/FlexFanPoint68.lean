@@ -20,7 +20,7 @@ theorem fifthPos60 [Infinite L] {D b extra:ℕ} (v:Inputs g B d e P Q a k M) (po
   {f:L[X][X]} (fd:f.natDegree≤5) (fp:f.map (evalRingHom 0)≠0)
   (pay:∀i,X^(a i+D)∣form f 5 (P i) (Q i)) (cl:Cluster P Q p b)
   (η:ℝ) (le:0≤6*η):
-  ∃R T H U:ℝ,H≤w∧U≤1∧T≤(b:ℝ)+1∧H≤R∧U≤T∧3*R+3*(D:ℝ)*T≤15 ∧0≤R ∧
+  ∃R T H U:ℝ,H≤w∧U≤1∧T≤(b:ℝ)+1∧H≤R∧U≤T∧3*R+3*(D:ℝ)*T≤15 ∧0≤R ∧0≤H ∧0≤U ∧
    ((Trial f 5 P Q p 4∨(D=1∧Trial g d P Q p 3))→H+D*U≤4) ∧
    ∀z l:ℝ,6*z*∑i,(a i:ℝ)+6*z*η*∑i,(p i:ℝ)-
     ((resultant g B d e).rootMultiplicity 0:ℝ)-3*z^2*∑i,∑j,kernel P Q M i j≤
@@ -120,7 +120,9 @@ theorem fifthPos60 [Infinite L] {D b extra:ℕ} (v:Inputs g B d e P Q a k M) (po
  have a0:=flexible60 (D:=fun i j=>(Point.paths m).d (v.tag m pos i) (v.tag m pos j))
   (a:=fun i=>(a i:ℝ)) (p:=fun i=>(p i:ℝ)) (r:=l) (t:=t) (V:=3*(D:ℝ)) (c:=0)
   (fun _ _=>Point.sym _ _) lv tv bill ect le cov
- refine ⟨∑i,l i,∑i,t i,∑i,l i*p i,∑i,t i*p i,lh,th,two,bd l ln,bd t tn,by simpa using a0.1,Finset.sum_nonneg (fun i _=>ln i),?_,?_⟩
+ refine ⟨∑i,l i,∑i,t i,∑i,l i*p i,∑i,t i*p i,lh,th,two,bd l ln,bd t tn,by simpa using a0.1,Finset.sum_nonneg (fun i _=>ln i),
+    Finset.sum_nonneg (fun i _=>mul_nonneg (ln i) (Nat.cast_nonneg _)),
+    Finset.sum_nonneg (fun i _=>mul_nonneg (tn i) (Nat.cast_nonneg _)),?_,?_⟩
  ·intro tt
   rcases tt with tf|⟨hd,tg⟩
   ·let y:=v.tag m pos
@@ -141,9 +143,11 @@ theorem fifthPos60 [Infinite L] {D b extra:ℕ} (v:Inputs g B d e P Q a k M) (po
  change _-res-_≤_
  linarith only[a0.2 z l0]
 end Inputs
+variable [pricing : Pricing72]
 variable {h H B f:L[X][X]} {e:ℕ} {P Q:I→ L[X]} {a p:I→ℕ} {x:L}
 variable [Infinite L] [Nonempty I]
-theorem heavyQuote62 {d w b D:ℕ} (hd:D≤d) (dp:0<d) (q:(D=1∧d=1∧w≤4)∨(D=d∧(d=2∧w=2∨2≤d∧(d=2→w≠2)))) (v:Wall h B e P Q a)
+set_option maxHeartbeats 5400000 in
+theorem heavyQuote62 {d w b D:ℕ} (ww:w≤4) (hd:D≤d) (dp:0<d) (q:(D=1∧d=1∧w≤4)∨(D=d∧(d=2∧w=2∨2≤d∧(d=2→w≠2)))) (v:Wall h B e P Q a)
   (fac:h=C (X^d)*H) (pr:H.map (evalRingHom 0)≠0)
   (fixed:quotaV h B e P Q a) (unit:∀i,(Q i).eval 0≠0)
   (lo:13≤e) (he:e≤15)
@@ -151,15 +155,15 @@ theorem heavyQuote62 {d w b D:ℕ} (hd:D≤d) (dp:0<d) (q:(D=1∧d=1∧w≤4)∨
   (fd:f.natDegree≤5) (fp:f.map (evalRingHom 0)≠0)
   (pay:∀i,X^(a i)∣form f 5 (P i) (Q i))
   (peak:Prop) (test:d=1→¬peak→Trial f 5 P Q p 4∨Trial H 4 P Q p 3) (third:d=3→Trial f 5 P Q p 4):
-  scope60 h B e P Q a p 0≤(if d=1∧peak then (if e=14 then 273/8 else 37) else (if e=13 then 45/2 else if e=14 then 21 else 27)*(d:ℝ))-
-    (if 3≤d then (if e=13 then 45/2 else if e=14 then 21 else 27)/3*4 else if d=2∧w=2 then (if e=13 then 45/2 else if e=14 then 21 else 27) else 0):=by
+  scope60 h B e P Q a p 0≤(if d=1∧peak then grossPeak72 e else (3*unitPrice72 e)*(d:ℝ))-
+    (if 3≤d then (3*unitPrice72 e)/3*4 else if d=2∧w=2 then (3*unitPrice72 e) else 0):=by
  obtain ⟨_,eq,rc⟩:=v.reduce fac
  have pos (i:I):0<capW a p 0 1 i:=by unfold capW;omega
  have pm (i:I):p i≤capW a p 0 1 i:=by unfold capW capV;omega
  have zf:=(hueWall (p:=p) (c:=3*D+1) v fac pr fixed unit dp (by omega)).fifthPos60 (D:=D) (extra:=1)
   pos pm trial (fun _=>rfl) fd fp (fun i=>dvd_trans (pow_dvd_pow _ (show shade a d i+D≤a i by have:=eq i;omega)) (pay i))
   cl (etaFlex60 e) (by unfold etaFlex60;split_ifs<;>norm_num)
- obtain ⟨R,T,A,U,hu,hz,_,ar,tu,hr,rn,sharp,paid⟩:=zf
+ obtain ⟨R,T,A,U,hu,hz,_,ar,tu,hr,rn,an,un,sharp,paid⟩:=zf
  have n:(Fintype.card I:ℝ)≠0:=by positivity
  have ss:(∑i,(a i:ℝ))=∑i,((shade a d i:ℝ)+(d:ℝ)):=by
   apply Finset.sum_congr rfl
@@ -170,48 +174,45 @@ theorem heavyQuote62 {d w b D:ℕ} (hd:D≤d) (dp:0<d) (q:(D=1∧d=1∧w≤4)∨
  simp only[ss,rc,Nat.cast_add,Nat.cast_mul,Nat.cast_zero,mul_zero,zero_mul,add_zero]
  have dz:=div_mul_cancel₀ (zFlex60 e) n
  rw[mul_add,show 6*(zFlex60 e/(Fintype.card I:ℝ))*((Fintype.card I:ℝ)*d)=6*zFlex60 e*d by rw[←mul_assoc,mul_assoc 6 _ _,dz]]
+ have a4:A≤4:=hu.trans (by exact_mod_cast ww)
  rcases q with ⟨rfl,rfl,l⟩|⟨rfl,l⟩
  ·by_cases big:peak
   case neg=>
    have b4:=sharp ((test rfl big).imp_right (fun tg=>⟨rfl,tg⟩))
    norm_num at b4
-   have h:=paid (zFlex60 e/Fintype.card I) 1
+   have h:=paid (zFlex60 e/Fintype.card I) (if e=13 then 51/50 else if e=14 then (if pricing.useB then 6/5 else 643/500) else 1)
    rw[dz] at h
-   interval_cases e<;>norm_num[zFlex60,etaFlex60,big] at h hr ⊢<;>linarith only[h,b4,hr,rn,ar,hz]
-  have h:=paid (zFlex60 e/Fintype.card I) (if e=13 then 3/2 else if e=14 then 393/250 else 89/50)
+   interval_cases e<;>rcases pricing with ⟨_|_⟩<;>norm_num[zFlex60,etaFlex60,big,unitPrice72] at h hr ⊢<;>linarith only[h,b4,hr,rn,ar,hz,tu,a4,an,un]
+  have h:=paid (zFlex60 e/Fintype.card I) (if e=13 then 26/25 else if e=14 then (if pricing.useB then 7/5 else 393/250) else 89/50)
   rw[dz] at h
-  have h4:A≤4:=hu.trans (by exact_mod_cast l)
-  interval_cases e<;>norm_num[zFlex60,etaFlex60,big] at h hr ⊢<;>linarith only[h,h4,ar,hz,hr,tu]
+  interval_cases e<;>rcases pricing with ⟨_|_⟩<;>norm_num[zFlex60,etaFlex60,big,grossPeak72] at h hr ⊢<;>linarith only[h,a4,ar,hz,hr,tu,rn,an,un]
  rcases l with ⟨rfl,rfl⟩|l
- ·have h:=paid (zFlex60 e/Fintype.card I) (if e=13 then 221/100 else 139/50)
+ ·have h:=paid (zFlex60 e/Fintype.card I) (if e=13 then 2027/1000 else if e=14 then (if pricing.useB then 2267/1000 else 2381/1000) else 139/50)
   rw[dz] at h
-  interval_cases e<;>norm_num[zFlex60,etaFlex60] at h hu hr ⊢<;>linarith only[h,hu,ar,hz,hr,tu]
+  interval_cases e<;>rcases pricing with ⟨_|_⟩<;>norm_num[zFlex60,etaFlex60,unitPrice72] at h hu hr ⊢<;>linarith only[h,hu,ar,hz,hr,tu,rn,an,un]
  obtain ⟨l,not2⟩:=l
  have h1:¬(D=1∧peak):=by omega
  have h2:¬(D=2∧w=2):=by omega
  rw[if_neg h1,if_neg h2]
- -- Retain the full vertical order in the volume inequality.
+ by_cases edge:D=2
+ ·subst D
+  have h:=paid (zFlex60 e/Fintype.card I) (if e=13 then 51/25 else if e=14 then (if pricing.useB then 12/5 else 643/250) else 2)
+  rw[dz] at h
+  interval_cases e<;>rcases pricing with ⟨_|_⟩<;>norm_num[zFlex60,etaFlex60,unitPrice72] at h hr ⊢<;>linarith only[h,a4,ar,hz,hr,tu,rn,an,un]
+ rw[if_pos (show 3≤D by omega)]
+ by_cases three:D=3
+ ·subst D
+  have sharp3:=sharp (.inl (third rfl))
+  have h:=paid (zFlex60 e/Fintype.card I) (if e=13 then 303/100 else if e=14 then (if pricing.useB then 33/10 else 3429/1000) else 3)
+  rw[dz] at h
+  interval_cases e<;>rcases pricing with ⟨_|_⟩<;>norm_num[zFlex60,etaFlex60,unitPrice72] at h hr sharp3 ⊢<;>linarith only[h,a4,ar,hz,hr,tu,rn,an,un,sharp3]
  have h:=paid (zFlex60 e/Fintype.card I) D
  rw[dz] at h
- have nn:(2:ℝ)≤D:=by exact_mod_cast l
+ have nn:(4:ℝ)≤D:=by exact_mod_cast (by omega:4≤D)
  have dn:(0:ℝ)≤D:=by positivity
  have dr:=mul_le_mul_of_nonneg_left hr dn
  have dt:=mul_le_mul_of_nonneg_left tu dn
- by_cases dl:3≤D
- ·rw[if_pos dl]
-  by_cases edge:e=14∧D=3
-  ·obtain ⟨rfl,rfl⟩:=edge
-   have a4:=sharp (.inl (third rfl))
-   norm_num at a4
-   have h:=paid (zFlex60 14/Fintype.card I) (357/100)
-   rw[dz] at h
-   norm_num[zFlex60,etaFlex60] at h hr ⊢
-   linarith only[h,ar,hr,tu,hz,rn,a4]
-  have dn3:(3:ℝ)≤D:=by exact_mod_cast dl
-  have hi14:(if e=14 then (4:ℝ) else 3)≤D:=by split<;>exact_mod_cast (by omega)
-  interval_cases e<;>norm_num[zFlex60,etaFlex60] at h ⊢<;> (first | linarith only[h,ar,hr,dr,dt,dn3,rn] | (rw[if_pos rfl] at hi14;linarith only[h,ar,hr,dr,dt,dn3,rn,hi14]))
- rw[if_neg dl]
- interval_cases e<;>norm_num[zFlex60,etaFlex60] at h ⊢<;>linarith only[h,ar,hr,dr,dt,nn,rn]
+ interval_cases e<;>rcases pricing with ⟨_|_⟩<;>norm_num[zFlex60,etaFlex60,unitPrice72] at h ⊢<;>linarith only[h,ar,hr,dr,dt,nn,rn]
 /-- A reduced direction outside the cubic contact locus has a trial of order two. -/
 theorem slopeTwo63 {a b c:L[X]} {x:L} (src:h=C a*X^4+C b*X^2+C c)
  (thin:X^1∣b→¬X^3∣h.eval (C x)):
@@ -238,38 +239,39 @@ theorem paintFour60 {x:L} {w d:ℕ} {z:ℝ}
   scope60 h B e P Q a p 0≤tag60 e+debt60 e d peak deep:=by
  obtain ⟨v',eq,_⟩:=v.reduce fac
  have he':(13:ℝ)≤ e:=by exact_mod_cast he
+ have un:=unitPrice72_ge e
  have nn:=tag60nn (e:=e) top
  have lower:(13:ℝ)-(e:ℝ)≤tag60 e:=le_max_left _ _
  rcases paint.classes v' with ⟨rfl,⟨u⟩|⟨⟨u⟩,s⟩⟩|⟨ne,⟨u⟩,s⟩
- ·have fee:=heavyQuote62 (D:=1) le_rfl lo (.inl ⟨rfl,rfl,by omega⟩) v fac pr fixed unit he top trial u.some fd fp pay peak test third
+ ·have fee:=heavyQuote62 (D:=1) (by omega) le_rfl lo (.inl ⟨rfl,rfl,by omega⟩) v fac pr fixed unit he top trial u.some fd fp pay peak test third
   norm_num[debt60] at fee ⊢
-  split_ifs at fee ⊢<;>linarith only[fee,nn]
- ·have fee:=heavyQuote62 (D:=1) le_rfl lo (.inl ⟨rfl,rfl,by omega⟩) v fac pr fixed unit he top trial u fd fp pay peak test third
+  split_ifs at fee ⊢<;>linarith only[fee,nn,un]
+ ·have fee:=heavyQuote62 (D:=1) (by omega) le_rfl lo (.inl ⟨rfl,rfl,by omega⟩) v fac pr fixed unit he top trial u fd fp pay peak test third
   norm_num[debt60] at fee ⊢
-  split_ifs at fee ⊢<;>linarith only[fee,nn]
+  split_ifs at fee ⊢<;>linarith only[fee,nn,un]
  ·have dl:(2:ℝ)≤d:=by exact_mod_cast show 2≤d by omega
   subst z
   rcases wh with rfl|rfl
   ·have l3:3≤d ∨ d=2:=by omega
    rcases l3 with l3|rfl
-   ·have fee:=heavyQuote62 (D:=d) le_rfl lo (.inr ⟨rfl,.inr ⟨by omega,by omega⟩⟩) v fac pr fixed unit he top trial u fd fp pay peak test third
+   ·have fee:=heavyQuote62 (D:=d) (by omega) le_rfl lo (.inr ⟨rfl,.inr ⟨by omega,by omega⟩⟩) v fac pr fixed unit he top trial u fd fp pay peak test third
     simp only[if_pos l3,ne,false_and,if_false] at fee
     norm_num[debt60,lo.ne',ne,wd (by omega) rfl]
-    split_ifs at fee ⊢<;>linarith only[fee,nn,dl]
-   have fee:=heavyQuote62 (D:=2) le_rfl lo (.inr ⟨rfl,.inr ⟨by decide,by decide⟩⟩) v fac pr fixed unit he top trial u fd fp pay peak test third
+    linarith only[fee,nn,un,dl]
+   have fee:=heavyQuote62 (D:=2) (by omega) le_rfl lo (.inr ⟨rfl,.inr ⟨by decide,by decide⟩⟩) v fac pr fixed unit he top trial u fd fp pay peak test third
    norm_num[debt60,wd (by omega) rfl] at fee ⊢
-   linarith only[fee,nn]
+   linarith only[fee,nn,un]
   by_cases d2:d=2
   ·subst d
-   have fee:=heavyQuote62 (D:=2) le_rfl lo (.inr ⟨rfl,.inl ⟨rfl,rfl⟩⟩) v fac pr fixed unit he top trial u fd fp pay peak test third
+   have fee:=heavyQuote62 (D:=2) (by omega) le_rfl lo (.inr ⟨rfl,.inl ⟨rfl,rfl⟩⟩) v fac pr fixed unit he top trial u fd fp pay peak test third
    norm_num[debt60] at fee ⊢
-   split_ifs at fee ⊢<;>linarith only[fee,nn]
+   split_ifs at fee ⊢<;>linarith only[fee,nn,un]
   have dl3:3≤d:=by omega
-  have fee:=heavyQuote62 (D:=d) le_rfl lo (.inr ⟨rfl,.inr ⟨by omega,by omega⟩⟩) v fac pr fixed unit he top trial u fd fp pay peak test third
+  have fee:=heavyQuote62 (D:=d) (by omega) le_rfl lo (.inr ⟨rfl,.inr ⟨by omega,by omega⟩⟩) v fac pr fixed unit he top trial u fd fp pay peak test third
   simp only[if_pos dl3,ne,false_and,if_false] at fee
   norm_num[debt60,lo.ne',ne,d2] at fee ⊢
   have d3:(3:ℝ)≤d:=by exact_mod_cast dl3
-  split_ifs at fee ⊢<;>linarith only[fee,nn,d3]
+  split_ifs at fee ⊢<;>linarith only[fee,nn,un,d3]
 section
 variable {h H B f:L[X][X]} {e:ℕ} {P Q:I→ L[X]} {a p:I→ℕ} {x:L}
 variable [Infinite L] [Nonempty I]
@@ -283,7 +285,7 @@ theorem oneMark65 {b:ℕ} (v:Wall h B e P Q a)
   (trial:Trial H 4 P Q p 2) (cl:Cluster P Q p b)
   (fd:f.natDegree≤5) (fp:f.map (evalRingHom 0)≠0)
   (pay:∀i,X^(a i)∣form f 5 (P i) (Q i)):
-  scope60 h B e P Q a p 0≤(13:ℝ)-(e:ℝ):=by
+  scope60 h B e P Q a p 0≤0:=by
  obtain ⟨v',eq,rc⟩:=v.reduce fac
  have pos (i:I):0<capW a p 0 1 i:=by unfold capW;omega
  have pm (i:I):p i≤capW a p 0 1 i:=by unfold capW capV;omega
@@ -321,7 +323,7 @@ theorem oneMark65 {b:ℕ} (v:Wall h B e P Q a)
   rw[mul_add,show 6*(zFlex60 e/(Fintype.card I:ℝ))*(Fintype.card I:ℝ)=6*zFlex60 e by rw[mul_assoc,d]]
   rw[mul_add,show 6*(zFlex60 e/(Fintype.card I:ℝ))*((Fintype.card I:ℝ)*(((4:ℕ):ℝ)/3))=8*zFlex60 e by
     rw[←mul_assoc,mul_assoc 6,d];norm_num;ring] at zf
-  interval_cases e<;>norm_num[zFlex60,etaFlex60] at zf ⊢<;>linarith only[zf]
+  interval_cases e<;>rcases pricing with ⟨_|_⟩<;>norm_num[zFlex60,etaFlex60] at zf ⊢<;>linarith only[zf]
  have dv:C X∣B:=by
   rw[C_dvd_iff_dvd_coeff]
   intro i
@@ -361,7 +363,7 @@ theorem oneMark65 {b:ℕ} (v:Wall h B e P Q a)
   have:=eq j
   dsimp only
   omega
- obtain ⟨R,T,Ht,U,hu,hz,_,_,_,hr,_,_,paid⟩:=
+ obtain ⟨R,T,Ht,U,hu,hz,_,_,_,hr,_,_,_,_,paid⟩:=
    st.fifthPos60 (D:=1) (extra:=0) pos pm trial (fun _=>rfl)
      fd fp (fun i=>by simpa only [eq i] using pay i)
      cl (etaFlex60 e) (by unfold etaFlex60;split_ifs<;>norm_num)
@@ -369,7 +371,7 @@ theorem oneMark65 {b:ℕ} (v:Wall h B e P Q a)
  rw[rd,Nat.cast_add]
  rw[mul_add,show 6*(zFlex60 e/(Fintype.card I:ℝ))*(Fintype.card I:ℝ)=6*zFlex60 e by rw[mul_assoc,d]]
  norm_num at hu hr
- interval_cases e<;>norm_num[zFlex60,etaFlex60] at zf ⊢<;>linarith only[zf,hu,hz,hr]
+ interval_cases e<;>rcases pricing with ⟨_|_⟩<;>norm_num[zFlex60,etaFlex60] at zf ⊢<;>linarith only[zf,hu,hz,hr]
 variable {w d:ℕ} {z:ℝ}
 theorem paintThree60 {x:L}
   (v:Wall h B e P Q a)
@@ -383,18 +385,19 @@ theorem paintThree60 {x:L}
   scope60 h B e P Q a p 0≤tag60 e:=by
  obtain ⟨v',eq,_⟩:=v.reduce fac
  have he':(13:ℝ)≤ e:=by exact_mod_cast he
- apply le_trans _ (show (13:ℝ)-(e:ℝ)≤tag60 e from le_max_left _ _)
+ apply le_trans _ (tag60nn top)
  rcases paint.classes v' with ⟨rfl,⟨u⟩|⟨⟨u⟩,s⟩⟩|⟨ne,⟨u⟩,s⟩
  ·obtain rfl: w=2:=by omega
   exact oneMark65 v fac pr fixed unit he top trial u.some fd fp pay
  ·obtain rfl: w=2:=by omega
   exact oneMark65 v fac pr fixed unit he top trial u fd fp pay
- ·refine (hueScope60 (c:=7) v fac pr fixed unit lo (by omega) trial u _ (22/5) z hz rfl
-    (by unfold etaFlex60;split_ifs<;>norm_num) (Or.inr fun i h=>by rw[s] at h;omega)).trans ?_
+ ·refine (hueScope60 (c:=7) v fac pr fixed unit lo (by omega) trial u _ (zFlex60 e-etaFlex60 e-w) z hz rfl
+    (by have wu:(w:ℝ)≤1:=by exact_mod_cast (by omega:w≤1)
+        norm_num;unfold zFlex60;split_ifs<;>linarith only[wu]) (Or.inr fun i h=>by rw[s] at h;omega)).trans ?_
   rcases show d=2∨d=3 by omega with rfl|rfl<;>subst z
   all_goals first
-   | rw[show w=1 by omega];interval_cases e<;>norm_num[zFlex60,etaFlex60]
-   | rw[show w=0 by omega];interval_cases e<;>norm_num[zFlex60,etaFlex60]
+   | rw[show w=1 by omega];interval_cases e<;>rcases pricing with ⟨_|_⟩<;>norm_num[zFlex60,etaFlex60]
+   | rw[show w=0 by omega];interval_cases e<;>rcases pricing with ⟨_|_⟩<;>norm_num[zFlex60,etaFlex60]
 end
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end

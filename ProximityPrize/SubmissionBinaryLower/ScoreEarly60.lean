@@ -1,3 +1,6 @@
+import ProximityPrize.SubmissionBinaryLower.StableGuard72
+import ProximityPrize.SubmissionBinaryLower.StrongExtraG72
+import ProximityPrize.SubmissionBinaryLower.Fits72
 import ProximityPrize.SubmissionBinaryLower.ScoreEarly60Part0N71
 import ProximityPrize.SubmissionBinaryLower.EarlyJoint70
 import ProximityPrize.SubmissionBinaryLower.EarlySkip70
@@ -20,11 +23,11 @@ set_option maxHeartbeats 22000000
 set_option maxRecDepth 6400
 /-- At height sixteen retain the second valuation from the same
     partition. The bounds on the motion are common to both applications. -/
-theorem early60 {x:ℕ→ℚ} {z back:ℚ} (gate:StableGuard63 x z) (b:Plain53 x z) (ri:wall1RowI x) (le:lossE x)
+theorem early60 {x:ℕ→ℚ} {z back:ℚ} (gate:StableGuard72 x z) (b:Plain53 x z) (ri:wall1RowI x) (le:lossE x)
  (a:Early53 0 0 back 0 (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) ∧
-  MixWitness62 16 0 0 back 0 (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z))
-:Tight71 x z:=by
- obtain ⟨⟨mn,split⟩,sel,joint,cr,xr,sr,w2,band,fee,_,mfee,duo⟩:=a
+  EarlyWitness72 16 0 0 back 0 (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z))
+:Fits72 x z:=by
+ obtain ⟨⟨mn,split⟩,sel,joint,cr,xr,sr,w2,band,wide,fee,_,mfee,duo⟩:=a
  unfold wall1RowI qDegree uDegree yDegree at ri
  unfold lossE at le
  simp only[Fee53] at fee
@@ -41,9 +44,9 @@ theorem early60 {x:ℕ→ℚ} {z back:ℚ} (gate:StableGuard63 x z) (b:Plain53 x
   simp only[MixFee62] at mfee
   rcases split with ⟨cut,h⟩|⟨cut,h⟩
   ·rw[max_eq_left cut] at fee mfee
-   rcases (band.pair1671 rfl).1 with big|⟨slab,small|boundJ⟩
+   rcases wide with big|⟨slab,small|boundJ⟩
    ·exfalso
-    linarith only[b.hz,b.n0,b.p9,b.p10,b.p11,b.p14,b.p15,b.p16,b.p17,b.r0,gate.short41b,gate.cross13,gate.cross15,band.cap,band.cc,band.xx,fee,mfee,s4_big_01,big,b.p8,b.p12,b.p13,b.n1,b.n3,band.zn,cut,mn]
+    linarith only[b.n3,b.p11,gate.cross15,big,s4_big_01,b.p14,band.xx,b.short39,b.p15,mfee,b.p16,b.p10,band.cap,gate.short41b,band.cc,b.p8,b.r0,b.p9,b.n0,fee]
    ·constructor
     ·linarith only[b.n0,b.n3,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.short41b,gate.cross15,fee,mn,band.cap,band.cc,mfee,s4_range_01,slab]
     ·linarith only[b.n0,b.n1,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.short41b,gate.cross15,fee,mn,band.cap,band.cc,band.xx,mfee,s4_high_01,slab]
@@ -73,9 +76,9 @@ theorem early60 {x:ℕ→ℚ} {z back:ℚ} (gate:StableGuard63 x z) (b:Plain53 x
     ·left
      linarith only[b.n0,b.p9,b.p11,b.p13,b.p16,b.p17,b.r0,b.r2,gate.cross15,fee,mn,band.cap,band.cc,band.xx,mfee,s4_high_01,s4_joint_01,s4_range_01,boundJ]
   ·rw[max_eq_right cut] at fee mfee
-   rcases (band.pair1671 rfl).1 with big|⟨slab,small|boundJ⟩
+   rcases wide with big|⟨slab,small|boundJ⟩
    ·exfalso
-    linarith only[b.hz,b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,gate.short41b,gate.cross13,gate.cross15,band.cap,band.cc,band.xx,mn,fee,mfee,s4_big_01,big,b.p12,b.p13,b.p14,b.p16,b.n1,b.n3,band.zn,cut]
+    linarith only[b.n3,b.r0,b.p11,b.p16,band.xx,fee,b.n0,big,s4_range_01,band.cc,b.p15,mfee,gate.short41b,b.p10,mn,gate.cross13,s4_big_01,b.p9,b.p8,band.cap]
    ·constructor
     ·linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,fee,cut,mn,band.cap,band.cc,mfee,s4_range_01,slab]
     ·linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,fee,cut,mn,band.cap,band.cc,band.xx,mfee,s4_high_01,slab]
@@ -127,9 +130,11 @@ theorem early60 {x:ℕ→ℚ} {z back:ℚ} (gate:StableGuard63 x z) (b:Plain53 x
     ·linarith only[b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,gate.short41b,gate.cross15,band.cap,band.cc,band.xx,mn,fee,mfee,hearlyPrice70at111b2,slab,e7160x117z10,e7160x117z3,b.p12,b.p13,b.p14,b.p16,b.hz,b.n0,b.n1,b.n3,band.zn,cut]
     ·linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,gate.short41b,gate.cross15,band.cap,band.cc,band.xx,mn,fee,mfee,slab,e7160x117z3,b.p12,b.p13,b.p14,b.p16,b.hz,b.n1,band.zn,cut]
     ·linarith only[b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,gate.short41b,gate.cross15,band.cap,band.cc,band.xx,mn,fee,mfee,hearlyPrice70at111b2,slab,e7160x117z3,b.p12,b.p13,b.p14,b.p16,b.hz,b.n0,b.n1,band.zn,cut]
-    ·linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,gate.short41b,band.cap,band.cc,band.xx,mn,fee,mfee,slab,e7160x117z3,b.p12,b.p13,b.p14,b.p16,b.hz,b.n1,band.zn,cut]
+    ·rcases (band.pair1671 rfl).2 with alt|alt
+     ·linarith only[mfee,e7160x117z3,b.p11,gate.short41b,b.p10,b.n0,b.p17,b.p8,alt,slab,b.n3,b.p9,mn,band.cc,band.xx,fee,b.p15]
+     ·linarith only[gate.short41b,b.p8,band.xx,mfee,b.p11,alt,b.n3,fee,b.p9,b.p15,b.p10,e7160x117z3,b.n0,mn,b.s,band.cc,b.p17]
     ·linarith only[b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,gate.short41b,gate.cross15,band.cc,band.xx,mn,fee,mfee,hearlyPrice70at111b2,slab,e7160x117z10,e7160x117z3,b.p12,b.p13,b.p14,b.p16,b.hz,b.n0,b.n1,band.zn,band.cap,cut]
-    ·linarith only[b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,gate.short41b,band.cc,band.xx,mn,fee,mfee,hearlyPrice70at111b2,slab,e7160x117z10,e7160x117z3,b.p12,b.p13,b.p14,b.p16,b.hz,b.n0,b.n1,band.zn,band.cap,cut]
+    ·linarith only[mfee,b.p8,b.n3,fee,e7160x117z3,b.n0,b.p9,b.p15,b.p10,b.p11,gate.short41b,slab,hearlyPrice70at111b0,band.xx,b.p16,b.r0,mn,band.cc]
     ·linarith only[b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,gate.short41b,band.cap,band.cc,band.xx,mn,fee,mfee,hearlyPrice70at111b2,slab,e7160x117z10,b.p12,b.p13,b.p14,b.p16,b.hz,b.n0,b.n3,band.zn,cut]
     ·left;linarith only[b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.p17,gate.short41b,gate.cross15,band.cc,band.xx,mn,fee,mfee,hearlyPrice70at111b2,slab,e7160x117z10,e7160x117z3,b.p12,b.p13,b.p14,b.p16,b.hz,b.n0,b.n1,band.zn,band.cap,cut]
   ·rw[max_eq_right cut] at fee
@@ -144,9 +149,11 @@ theorem early60 {x:ℕ→ℚ} {z back:ℚ} (gate:StableGuard63 x z) (b:Plain53 x
     ·linarith only[b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,band.cap,band.cc,band.xx,mn,fee,mfee,hearlyPrice70at111b2,cut,slab,e7160x117z10,e7160x117z3,b.p12,b.p13,b.p14,b.p16,b.p17,b.hz,b.n0,b.n1,b.n3,band.zn]
     ·linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,band.cap,band.cc,band.xx,mn,fee,mfee,cut,slab,e7160x117z3,b.p12,b.p13,b.p14,b.p16,b.p17,b.hz,b.n1,band.zn]
     ·linarith only[b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,band.cap,band.cc,band.xx,mn,fee,mfee,hearlyPrice70at111b2,cut,slab,e7160x117z3,b.p12,b.p13,b.p14,b.p16,b.p17,b.hz,b.n0,b.n1,band.zn]
-    ·linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,band.cap,band.cc,band.xx,mn,fee,mfee,cut,slab,e7160x117z3,b.p12,b.p13,b.p14,b.p16,b.p17,b.hz,b.n1,band.zn]
+    ·rcases (band.pair1671 rfl).2 with alt|alt
+     ·linarith only[gate.short41b,mn,b.n3,alt,e7160x117z3,b.p10,b.p9,slab,fee,band.cc,b.n0,b.p11,band.xx,mfee,b.p15,cut,b.p8]
+     ·linarith only[alt,cut,b.p9,b.p15,gate.short41b,mfee,band.xx,fee,b.n0,b.n3,b.p11,b.p10,b.s,b.p8,e7160x117z3,mn,band.cc]
     ·linarith only[b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,band.cc,band.xx,mn,fee,mfee,hearlyPrice70at111b2,cut,slab,e7160x117z10,e7160x117z3,b.p12,b.p13,b.p14,b.p16,b.p17,b.hz,b.n0,b.n1,band.zn,band.cap]
-    ·linarith only[b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,band.cc,band.xx,mn,fee,mfee,hearlyPrice70at111b2,cut,slab,e7160x117z10,e7160x117z3,b.p12,b.p13,b.p14,b.p16,b.p17,b.hz,b.n0,b.n1,band.zn,band.cap]
+    ·linarith only[cut,mfee,e7160x117z3,b.p8,fee,gate.short41b,b.p15,band.xx,b.n3,b.n0,mn,b.p11,b.p10,b.p9,slab,band.cc,hearlyPrice70at111b0]
     ·linarith only[b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,band.cap,band.cc,band.xx,mn,fee,mfee,hearlyPrice70at111b2,cut,slab,e7160x117z10,b.p12,b.p13,b.p14,b.p16,b.p17,b.hz,b.n0,b.n3,band.zn]
     ·left;linarith only[b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,band.cc,band.xx,mn,fee,mfee,hearlyPrice70at111b2,cut,slab,e7160x117z10,e7160x117z3,b.p12,b.p13,b.p14,b.p16,b.p17,b.hz,b.n0,b.n1,band.zn,band.cap]
  | skip =>
@@ -163,14 +170,14 @@ theorem early60 {x:ℕ→ℚ} {z back:ℚ} (gate:StableGuard63 x z) (b:Plain53 x
   simp only[MixFee62] at mfee
   rcases split with ⟨cut,h⟩|⟨cut,h⟩
   ·rw[max_eq_left cut] at fee
-   rcases band.joint16 rfl with big|⟨slab,small|boundJ⟩
+   rcases (band.pair1671 rfl).1 with big|⟨slab,small|boundJ⟩
    ·exfalso
-    linarith only[b.hz,b.n0,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.short41b,gate.cross13,fee,mn,band.cap,band.cc,band.xx,s6_big_01,s6_range_01,big]
+    linarith only[s6_big_01,b.p15,gate.cross13,band.cc,band.xx,big,b.p11,b.hz,mn,fee,b.s,b.p8,b.p16,gate.short41b,b.n0,b.r0,b.p9,band.cap,b.p10]
    ·constructor
     ·linarith only[b.n3,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.short41b,gate.cross15,band.cc,band.xx,mn,fee,hearlyPrice70at138,s6_joint_01,s6_range_01,slab,b.p8,b.p12,b.p13,b.p14,b.hz,b.n0,b.n1,band.zn,band.cap,cut,mfee]
     ·linarith only[b.n0,b.n1,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.short41b,gate.cross15,fee,mn,band.cc,band.xx,s6_high_01,slab,small]
     ·linarith only[b.n0,b.n3,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.cross15,fee,mn,band.cap,band.cc,band.xx,s6_joint_01,s6_range_01,slab]
-    ·linarith only[b.n0,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.short41b,gate.cross15,fee,mn,band.cc,band.xx,s6_high_01,s6_range_01,slab,small]
+    ·linarith only[b.r0,small,hearlyPrice70at138,b.n3,b.p15,slab,b.p9,fee,band.xx,b.p8,b.p11,b.p16,b.p10,band.cc,b.hz,mn,s6_high_01,gate.cross15]
     ·linarith only[b.n0,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.cross15,fee,mn,band.cc,band.xx,s6_high_01,s6_joint_01,s6_range_01,slab,small]
     ·linarith only[b.n0,b.n3,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.cross15,fee,mn,band.cap,band.cc,band.xx,s6_joint_01,s6_range_01,slab]
     ·linarith only[b.n0,b.n3,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.cross15,fee,mn,band.cap,band.cc,band.xx,s6_joint_01,s6_range_01,slab]
@@ -191,18 +198,18 @@ theorem early60 {x:ℕ→ℚ} {z back:ℚ} (gate:StableGuard63 x z) (b:Plain53 x
     ·linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,b.p16,b.r0,gate.short41b,band.cc,band.xx,mn,fee,s6_joint_01,boundJ,hearlyPrice70at138]
     ·linarith only[b.n0,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.short41b,gate.cross15,fee,mn,band.cc,band.xx,s6_high_01,s6_joint_01,s6_range_01,boundJ]
     ·linarith only[b.n0,b.n3,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.short41b,gate.cross15,fee,mn,band.cc,band.xx,s6_joint_01,s6_range_01,boundJ]
-    ·linarith only[b.n0,b.n1,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.short41b,gate.cross15,fee,mn,band.cc,band.xx,s6_high_01,s6_joint_01,boundJ]
+    ·linarith only[boundJ,gate.short41b,b.p16,b.p9,b.n1,mn,b.p11,fee,b.p15,hearlyPrice70at138,b.r0,s6_joint_01,b.p10,band.xx,b.p17,b.n0,band.cc]
     ·left
      linarith only[b.n0,b.p9,b.p10,b.p11,b.p15,b.p16,b.p17,b.r0,gate.short41b,gate.cross15,fee,mn,band.cc,band.xx,s6_high_01,s6_joint_01,s6_range_01,boundJ]
   ·rw[max_eq_right cut] at fee
-   rcases band.joint16 rfl with big|⟨slab,small|boundJ⟩
+   rcases (band.pair1671 rfl).1 with big|⟨slab,small|boundJ⟩
    ·exfalso
-    linarith only[b.hz,b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross13,fee,cut,mn,band.cap,band.cc,band.xx,s6_big_01,s6_range_01,big]
+    linarith only[b.p15,mn,gate.cross15,b.n0,fee,b.p9,b.p11,b.hz,cut,band.xx,b.p8,gate.short41b,s6_big_01,b.p10,band.cap,gate.cross13,band.cc,big]
    ·constructor
     ·linarith only[b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,band.cc,band.xx,mn,fee,hearlyPrice70at138,s6_joint_01,s6_range_01,cut,slab,b.p12,b.p13,b.p14,b.p16,b.p17,b.hz,b.n0,b.n1,band.zn,band.cap,mfee]
     ·linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,fee,cut,mn,band.cc,band.xx,s6_high_01,slab,small]
     ·linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,gate.cross15,fee,cut,mn,band.cap,band.cc,band.xx,s6_joint_01,s6_range_01,slab]
-    ·linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,fee,cut,mn,band.cc,band.xx,s6_high_01,s6_range_01,slab,small]
+    ·linarith only[b.p9,s6_high_01,b.p11,hearlyPrice70at138,gate.cross15,mn,band.cc,b.hz,b.p15,band.xx,b.p10,fee,b.p8,cut,small,b.n3,slab]
     ·linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,gate.cross15,fee,cut,mn,band.cc,band.xx,s6_high_01,s6_joint_01,s6_range_01,slab,small]
     ·linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,gate.cross15,fee,cut,mn,band.cap,band.cc,band.xx,s6_joint_01,s6_range_01,slab]
     ·linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,gate.cross15,fee,cut,mn,band.cap,band.cc,band.xx,s6_joint_01,s6_range_01,slab]
@@ -223,6 +230,6 @@ theorem early60 {x:ℕ→ℚ} {z back:ℚ} (gate:StableGuard63 x z) (b:Plain53 x
     ·linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,band.cc,band.xx,mn,fee,s6_joint_01,cut,boundJ,hearlyPrice70at138]
     ·linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,fee,cut,mn,band.cc,band.xx,s6_high_01,s6_joint_01,s6_range_01,boundJ]
     ·linarith only[b.n0,b.n3,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,fee,cut,mn,band.cc,band.xx,s6_joint_01,s6_range_01,boundJ]
-    ·linarith only[b.n0,b.n1,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,fee,cut,mn,band.cc,band.xx,s6_high_01,s6_joint_01,boundJ]
+    ·linarith only[cut,b.p15,b.p9,mn,hearlyPrice70at138,fee,gate.short41b,b.p11,s6_joint_01,band.xx,b.p10,b.n0,b.p8,b.n1,boundJ,band.cc]
     ·left
      linarith only[b.n0,b.p8,b.p9,b.p10,b.p11,b.p15,gate.short41b,gate.cross15,fee,cut,mn,band.cc,band.xx,s6_high_01,s6_joint_01,s6_range_01,boundJ]

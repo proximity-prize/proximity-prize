@@ -74,7 +74,7 @@ def recovery33 (c:T3Cert):Bool:=
 def recovery34 (c:T3Cert):Bool:=
  c.d2 == 10 && c.dg == 8 && c.d1 == 12 && c.hasDStar && c.dStar == 13 && c.mode == 0 && c.cLoNum == 1321 && c.cLoDen == 100 && c.cHiNum == 661 && c.cHiDen == 50
 def recovery35 (c:T3Cert):Bool:=
- c.d2 == 10 && c.dg == 10 && c.d1 == 11 && c.hasDStar && c.dStar == 12 && c.mode == 1 && c.cLoNum == 1261 && c.cLoDen == 100 && c.cHiNum == 631 && c.cHiDen == 50
+ c.d2 == 10 && c.dg == 10 && c.d1 == 11 && c.hasDStar && c.dStar == 12 && c.mode == 1 && c.cLoNum == 1261 && c.cLoDen == 100 && c.cHiNum == 1263 && c.cHiDen == 100
 def recovery36 (c:T3Cert):Bool:=
  c.d2 == 6 && c.dg == 2 && c.d1 == 6 && c.hasDStar && c.dStar == 8 && c.mode == 0 && c.cLoNum == 403 && c.cLoDen == 50 && c.cHiNum == 81 && c.cHiDen == 10
 def recovery37 (c:T3Cert):Bool:=

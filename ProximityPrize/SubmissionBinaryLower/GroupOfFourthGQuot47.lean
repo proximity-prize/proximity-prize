@@ -140,8 +140,12 @@ private theorem wide_deg (a b l c A:K[X]) (cn:c≠0) (dn:A≠0) (bn:b≠0) (ln:l
    natDegree_mul cn bn,natDegree_pow] at deg
  have dc:=congrArg natDegree f
  rw[natDegree_mul cn dn] at dc
- rcases wide with gap|⟨E,en,⟨q,hq⟩,gap⟩
+ rcases wide with gap|⟨E,en,⟨q,hq⟩,gap⟩|nd
  ·omega
+ swap
+ ·apply nd
+  obtain ⟨z,hz⟩:=d
+  exact ⟨z,by rw[←f];linear_combination A*hz⟩
  -- After one trimming we can multiply by E, remove the low-site
  -- factor from b E and trim again, keeping just two powers of l.
  have qn:q≠0:=right_ne_zero_of_mul (show l*q≠0 by rw[←hq];exact mul_ne_zero bn en)
@@ -714,7 +718,7 @@ structure Frame where
  gd:G.natDegree=524288+e.natDegree
  yn:G^4+Ndom*e^4≠0
  volume:∃ z∈S,3*(G^4+Ndom*e^4).natDegree+1048576+
-  2*(part m (C (z^q))).natDegree≤160000+2*g.t.natDegree ∧
+  2*(part m (C (z^q))).natDegree≤163308+2*g.t.natDegree ∧
   (12*l.cap+4*peak49 f+6*(G^4+Ndom*e^4).natDegree+4194304+
   8*(part m (C (z^q))).natDegree≤4194303+8*g.t.natDegree+8*f.roots52.natDegree ∨
     8*l.cap+6*peak49 f+6*(part m (C (z^q))).natDegree+8*(G^4+Ndom*e^4).natDegree+1≤

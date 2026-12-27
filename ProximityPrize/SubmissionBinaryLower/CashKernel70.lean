@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionBinaryLower.CashHit70
 set_option linter.all false
+variable [pricing : ProximityPrize.SubmissionBinaryLower.Darboux51.Push.Pricing72]
 namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
 open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
 open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
@@ -20,8 +21,16 @@ open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
 open B6407Prefix
 open ProximityPrize.SubmissionBinaryLower.Darboux51
 open FifthJet Sections51 Twin.Cool.Link.Root
-noncomputable def bonus71 (e:ℕ):ℝ:=if e=13 then 15 else 8
-theorem bonus71_pos (e:ℕ):0<bonus71 e:=by unfold bonus71;split<;>norm_num
+noncomputable def bonus71 (e:ℕ):ℝ:=if e=13 then 14 else if pricing.useB then 7 else 8
+theorem bonus71_pos (e:ℕ):0<bonus71 e:=by unfold bonus71;split_ifs<;>norm_num
+open Push in
+theorem bonus71_eq72 (e:ℕ) (he:e=13∨e=14) : bonus71 e=(price72 e).bonus:=by
+ rcases he with rfl|rfl <;>rcases pricing with ⟨_|_⟩ <;>rfl
+
+open Push in
+theorem bonus71_eq_home72 (e:ℕ) (he:e=13∨e=14) : bonus71 e=Outside.homeRate72 e:=by
+ rcases he with rfl|rfl <;> rfl
+
 namespace Family47
 noncomputable section
 local notation "φ" => algebraMap K[X] RatK
@@ -68,18 +77,13 @@ private theorem earn70 {ι₀:Type} [Fintype ι₀] {P Q:ι₀→ L[X]} {w:ℕ} 
  have p:= (rootMultiplicity_pos c).mpr (show (R i*S j-S i*R j).IsRoot 0 from eq)
  simp[mi,mj,min_eq_left (show 1≤(R i*S j-S i*R j).rootMultiplicity 0 from p)]
 
-private theorem exactFee70 (N M src dst g z u:ℝ) (hz:(z=29/4 ∧ u=15) ∨ (z=429/50 ∧ u=8)) (pos:0<N) (le:M≤N) (gn:0≤g)
+private theorem exactFee70 (e:ℕ) (he:e=13∨e=14) (N M src dst g:ℝ) (pos:0<N) (le:M≤N) (gn:0≤g)
  (paid:src+M^2≤dst ∨ src≤dst ∧ 1≤g):
- 3*(z/N)^2*src+u/N*M≤3*(z/N)^2*dst+u*1/40+u*g:=by
- have up:0<u:=by rcases hz with ⟨_,rfl⟩|⟨_,rfl⟩<;>norm_num
- rcases paid with k|⟨k,b⟩
- ·have v:=mul_le_mul_of_nonneg_left k (by positivity:0≤3*(z/N)^2)
-  have w:u/N*M≤3*(z/N)^2*M^2+u*1/40:=by
-   rcases hz with ⟨rfl,rfl⟩|⟨rfl,rfl⟩<;>field_simp<;>nlinarith only [sq_nonneg (N-20*M),sq_nonneg M]
-  linarith only[v,w,mul_nonneg up.le gn]
- have h:=mul_le_mul_of_nonneg_left k (by positivity:0≤3*(z/N)^2)
- have d:u/N*M≤u:=by field_simp;exact le
- linarith only[h,d,up,mul_le_mul_of_nonneg_left b up.le]
+ 3*(zFlex60 e/N)^2*src+bonus71 e/N*M≤3*(zFlex60 e/N)^2*dst+bonus71 e*1/40+bonus71 e*g:=by
+ have select:price72 e=Global72.priceD ∨ price72 e=Global72.priceA ∨ price72 e=Global72.priceB:=by
+  rcases he with rfl|rfl <;>rcases pricing with ⟨_|_⟩ <;>simp [price72]
+ rw[zFlex60_eq72,bonus71_eq72 e he,mul_one]
+ exact Global72.cash72 select N M src dst g pos le gn paid
 namespace Survey
 variable {ix b ℓ:ℕ} {r U:K[X]} {a A:BiPoly L} (t:Survey D T ix b dL a A)
 local notation "W₀" => (1048575+ix)
@@ -95,7 +99,7 @@ def Safe70:Prop:=T=1∧∀j:I,D.k j=0→∀i:↥t.labels,
  pZ (some (point j)) i=1→valueG W₀ H₀ 4 h₀ t.P t.Q (some (point j)) i=0
 def Gift70 (ℓ:ℕ) (gift:ℝ):Prop:=gift=0 ∨
  t.Safe70 ∧ ∃q:ℕ,gift≤8*((ℓ:ℝ)-q)-(D.n0:ℝ)/5 ∧
-  ∀i:↥t.labels,(1477220:ℝ)-q≤∑j:I,((p₀ (some (point j)) i:ℝ)+(pZ (some (point j)) i:ℝ))
+  ∀i:↥t.labels,(1477140:ℝ)-q≤∑j:I,((p₀ (some (point j)) i:ℝ)+(pZ (some (point j)) i:ℝ))
 theorem tally70 (he:t.tier.e=13∨t.tier.e=14) (safe:t.Safe70) (x:Option L):
  3*(zFlex60 t.tier.e/n₀)^2*(∑i,∑j,kt (token D) x i j)+bonus71 t.tier.e/n₀*(∑i,(pZ x i:ℝ))≤
  3*(zFlex60 t.tier.e/n₀)^2*(∑i,∑j,kt (fun u=>token D u+zero70 D u) x i j)+bonus71 t.tier.e*(zero70 D x:ℝ)/40+t.home70 x:=by
@@ -127,7 +131,7 @@ theorem tally70 (he:t.tier.e=13∨t.tier.e=14) (safe:t.Safe70) (x:Option L):
   have c(i:↥t.labels):(pZ x i:ℝ)≤1:=by exact_mod_cast (by have:=pair i;omega:pZ x i≤1)
   simpa using Finset.sum_le_sum (s:=Finset.univ) (fun i _=>c i)
  rw [show t.home70 x=bonus71 t.tier.e*(g:ℝ) by rw[home70,if_pos ⟨safe.1,one⟩],one,Nat.cast_one]
- refine exactFee70 _ _ _ _ _ _ _ (by rcases he with h|h <;>norm_num[zFlex60,bonus71,h]) n ub (Nat.cast_nonneg _) ?_
+ refine exactFee70 _ he _ _ _ _ _ n ub (Nat.cast_nonneg _) ?_
  have m:(fun i=>M i+1)=capW (valueG W₀ H₀ 4 h₀ t.P t.Q x) (p₀ x) g (token D x+zero70 D x):=by
   funext i;unfold M capW;rw[one,add_assoc]
  change (∑i,∑k,kernel (up W₀ t.P t.Q x) (dn t.Q x) M i k)+_≤_ ∨ _

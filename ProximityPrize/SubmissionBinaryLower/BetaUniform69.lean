@@ -10,8 +10,8 @@ set_option maxRecDepth 7000
 set_option maxHeartbeats 6000000
 
 theorem uniform65_3 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 3 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=4) (pole:Pole65 a ρ τ):
- 771437*(a%2)≤509972*(8*a+20*ρ-8*τ)+173714*H-253490*a+663*τ-3965149:=by
+ (s:Site 3 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=4) (pole:Pole65 a H ρ τ):
+ 771437*(a%2)≤510640*(8*a+20*ρ-8*τ)+168370*H-253490*a+750*τ-3965149:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  have f:=s.fl (by omega)
@@ -26,8 +26,8 @@ theorem uniform65_3 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  clear * - ha ht tt mh d sim hy
  omega
 theorem uniform65_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 4 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=4) (pole:Pole65 a ρ τ):
- 771437*(a%2)≤509972*(8*a+20*ρ-8*τ)+173714*H-253490*a+663*τ:=by
+ (s:Site 4 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=4) (pole:Pole65 a H ρ τ):
+ 771437*(a%2)≤510640*(8*a+20*ρ-8*τ)+168370*H-253490*a+750*τ:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  have f:=s.fl (by omega)
@@ -84,7 +84,7 @@ theorem uniform65_4 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  have h:=ample65 big (by omega) good pol' (by omega) cc
  clear * - h;omega
 theorem certUniform65 {h:ℤ} {l:ℕ} (level:64∣h) (jl:l=4):
- CheckCut65 ⟨509972,173714,-253490,0,663,0,0⟩ steep69 h l:=by
+ CheckCut65 ⟨510640,168370,-253490,0,750,0,0⟩ steep69 h l:=by
  intro k a H ρ τ y t φ i m row dv pole
  have hi:=row.nn;have hm:=row.mn;have cap:=row.kind
  have dw:=level.trans dv
@@ -99,7 +99,7 @@ theorem payUniform65 {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
  (invoice:∀ (p:Mix) (r:Rate),CheckCut65 p r h l→
     r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
  (level:64∣h) (jl:l=4):
- Rate.paid steep69 4079110 W n0 n1 v den E i m:=by
+ Rate.paid steep69 4084368 W n0 n1 v den E i m:=by
  have data:=invoice _ _ (certUniform65 level jl)
  obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
  unfold Rate.paid;simp only[Rate.total,Mix.eval] at data

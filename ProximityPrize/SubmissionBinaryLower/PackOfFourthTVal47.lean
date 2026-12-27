@@ -1,3 +1,5 @@
+import ProximityPrize.SubmissionBinaryLower.MuSupport72
+import ProximityPrize.SubmissionBinaryLower.AstraGraph73
 import ProximityPrize.SubmissionBinaryLower.NativeJetProtocol6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthLinearEquiv47
 
@@ -1274,14 +1276,12 @@ local notation "L" => AlgebraicClosure K
 local notation (priority := high) "X" => Polynomial.X
 variable {D:KerD45Data}
 section
-noncomputable def flag (p:Prop):=if p then (1:ℕ) else 0
 noncomputable def exceptional (D:KerD45Data) (i:I):=flag (D.k i=2∧a D i=0)
 noncomputable def one (D:KerD45Data) (i:I):=flag (D.k i=1)
 noncomputable def zero (D:KerD45Data) (i:I):=flag (D.k i=0)
 noncomputable def three (D:KerD45Data) (i:I):=flag (3≤ D.k i)
 noncomputable def hit (D:KerD45Data) (P:L[X]) (i:I):=flag (P.eval (x i)=y D i)
 noncomputable def regular (D:KerD45Data):=Finset.univ.filter fun i=>D.k i=2
-noncomputable abbrev resultant47 (D:KerD45Data):=resultant (f D) (h D) 5 4
 def Member (D:KerD45Data) (P:L[X]):Prop :=
  P.natDegree≤1048575∧(h D).eval P≠0∧(f D).eval P=(h D).eval P*P.derivative
 structure Cell (D:KerD45Data) (i:I) (d:Deck L) (c:ℕ):Prop where
@@ -1300,12 +1300,12 @@ noncomputable abbrev err (D:KerD45Data) := ∑i,exceptional D i
 def Prices51 (D:KerD45Data):Prop:=
  ((∃s:KerD45Syzygy D,B6407NativePlace.GInput47 s) ∨
   2097163+11*(D.n3:ℤ)≤7*((D.W_F:ℤ)-5242874)+8*((D.n0:ℤ)+D.n1)) ∧
- 1000*(H D+4*(D.n0+D.n1))+1000*D.n0≤4509725000+2680*(D.n0+D.n1+D.n3)
+ 1000*(H D+4*(D.n0+D.n1))+1000*D.n0≤4510400000+2680*(D.n0+D.n1+D.n3)
 structure Area (D:KerD45Data):Prop where
- low:D.n0+D.n1≤88702
- high:D.n3≤38173
- exc:D.n0+D.n1+D.n3≤88702
- cap:H D≤4553881
+ low:D.n0+D.n1≤92088
+ high:D.n3≤39696
+ exc:D.n0+D.n1+D.n3≤92088
+ cap:H D≤4556275
  ok:Prices51 D
 theorem flag_sum (p:I→ Prop) [DecidablePred p]:(∑i,flag (p i))=(Finset.univ.filter p).card:=by
  rw[Finset.card_filter]
@@ -1889,17 +1889,17 @@ namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
 set_option maxHeartbeats 1950000
 set_option maxRecDepth 5500
 def Covers54 (a:ℤ) (B:ℕ) (lo:ℤ):Prop:=
- ∀z:ℤ,lo≤z → z≤88702 →
-  ∃ (N:ℕ),2097152≤(N:ℤ)+z ∧ ∃ (s d m e:ℤ) (x y p:ℝ),m≤746000∧s≤516∧2*d+z≤871000 ∧
-   506710000+1000*s+2680*z≤m*1000∧10000*s≤10000*e+7*z ∧
+ ∀z:ℤ,lo≤z → z≤92088 →
+  ∃ (N:ℕ),2097152≤(N:ℤ)+z ∧ ∃ (s d m e:ℤ) (x y p:ℝ),m≤760000∧s≤516∧2*d+z≤871000 ∧
+   507545000+1000*s+2680*z≤m*1000∧10000*s≤10000*e+7*z ∧
    ((if z≤7707 ∧ 4*a≤132000 then 440000 else 430000):ℤ)-a-z≤1000*s ∧
-   Sphere51.level (B-7461) d e m x y p N
+   Sphere51.level (B-7601) d e m x y p N
 def Ticket54 (a:ℤ) (B:ℕ):Prop:=
- 59000000000≤B∧∀z:ℤ,0≤z → 4*a≤1000*z → z≤88702 →
-  ∃ (N:ℕ),2097152≤(N:ℤ)+z ∧ ∃ (s d m e:ℤ) (x y p:ℝ),m≤746000∧s≤516∧2*d+z≤871000 ∧
-   506710000+1000*s+2680*z≤m*1000∧10000*s≤10000*e+7*z ∧
+ 59000000000≤B∧∀z:ℤ,0≤z → 4*a≤1000*z → z≤92088 →
+  ∃ (N:ℕ),2097152≤(N:ℤ)+z ∧ ∃ (s d m e:ℤ) (x y p:ℝ),m≤760000∧s≤516∧2*d+z≤871000 ∧
+   507545000+1000*s+2680*z≤m*1000∧10000*s≤10000*e+7*z ∧
    ((if z≤7707 ∧ 4*a≤132000 then 440000 else 430000):ℤ)-a-z≤1000*s ∧
-   Sphere51.level (B-7461) d e m x y p N
+   Sphere51.level (B-7601) d e m x y p N
 def Credit54 (a:ℤ) (l c:ℕ):Prop:=
  4*l≤c+300∧2*l≤c∧4*a≤1000*(c:ℤ) ∧
  8100000*(l:ℤ)+10000*a≤2420250*(c:ℤ) ∧
@@ -1909,7 +1909,7 @@ def Coupon54 (l c B:ℕ):Prop:=
 private theorem start54 {a:ℤ} {B:ℕ} (lo:ℤ) (b:59000000000≤B)
   (h:lo=0∨1000*(lo-1)<4*a) (t:Covers54 a B lo):Ticket54 a B:=
  ⟨b,fun z zn za zu=>t z (by omega) zu⟩
-private theorem end54 {a:ℤ} {B:ℕ}:Covers54 a B 88703:=by
+private theorem end54 {a:ℤ} {B:ℕ}:Covers54 a B 92089:=by
  intro z l u
  omega
 private def check54 (N:ℕ) (a:ℤ) (B:ℕ) (lo hi s d m e x y p:ℤ):Bool :=
@@ -1917,12 +1917,12 @@ private def check54 (N:ℕ) (a:ℤ) (B:ℕ) (lo hi s d m e x y p:ℤ):Bool :=
  let c3:=x^2+2*y-2*x*e+p
  let c2:=2*x*y-e*(x^2+2*y)+p*c4
  let c1:=y^2-2*x*y*e+p*c3
- decide (2097152≤(N:ℤ)+lo∧m≤746000∧s≤516∧2*d+hi≤871000 ∧
-  506710000+1000*s+2680*hi≤m*1000∧10000*s≤10000*e+7*lo ∧
+ decide (2097152≤(N:ℤ)+lo∧m≤760000∧s≤516∧2*d+hi≤871000 ∧
+  507545000+1000*s+2680*hi≤m*1000∧10000*s≤10000*e+7*lo ∧
   ((if lo≤7707 ∧ 4*a≤132000 then 440000 else 430000):ℤ)-a-lo≤1000*s ∧
   0<d∧0≤e∧0≤m∧0≤x∧0≤y∧((N:ℤ)+2)*p≤3*d^2 ∧
   0≤c4∧0≤c3∧0≤c2∧0≤c1 ∧
-  (N:ℤ)*(m*(m^2+x*m+y)^2)<((B-7461:ℕ):ℤ)*(c2*d^2-(N:ℤ)*e*y^2))
+  (N:ℤ)*(m*(m^2+x*m+y)^2)<((B-7601:ℕ):ℤ)*(c2*d^2-(N:ℤ)*e*y^2))
 private theorem step54 {a:ℤ} {B:ℕ} {lo:ℤ} (N:ℕ) (hi s d m e x y p:ℤ)
   (v:check54 N a B lo hi s d m e x y p=true) (t:Covers54 a B (hi+1)):Covers54 a B lo:=by
  intro z hz zu
@@ -1946,170 +1946,174 @@ private theorem step54 {a:ℤ} {B:ℕ} {lo:ℤ} (N:ℕ) (hi s d m e x y p:ℤ)
  ·exact_mod_cast top
 theorem ticket54_neg:Ticket54 (-23779) 12000000000000000:=by
  refine start54 0 (by decide) (by decide) ?_
- refine step54 2097152 4442 464 433279 519079 464 659 37620 268550 (by decide +kernel) ?_
- refine step54 2092709 8382 460 431309 529634 457 676 42599 266679 (by decide +kernel) ?_
- refine step54 2088769 16501 446 427249 551379 441 718 54892 262175 (by decide +kernel) ?_
- refine step54 2080650 23700 438 423650 570664 427 763 67878 258783 (by decide +kernel) ?_
- refine step54 2073451 29785 431 420607 586965 415 814 82032 255964 (by decide +kernel) ?_
- refine step54 2067366 35311 424 417844 601768 404 863 95949 253356 (by decide +kernel) ?_
- refine step54 2061840 39914 419 415543 614099 395 912 109615 251245 (by decide +kernel) ?_
- refine step54 2057237 44041 414 413479 625154 387 962 123475 249312 (by decide +kernel) ?_
- refine step54 2053110 47729 410 411635 635034 380 1010 136826 247590 (by decide +kernel) ?_
- refine step54 2049422 50970 407 410015 643717 374 1058 150021 246087 (by decide +kernel) ?_
- refine step54 2046181 54250 403 408375 652503 368 1108 163892 244509 (by decide +kernel) ?_
- refine step54 2042901 57102 400 406949 660144 363 1158 177539 243194 (by decide +kernel) ?_
- refine step54 2040049 59991 397 405504 667883 358 1210 191825 241807 (by decide +kernel) ?_
- refine step54 2037160 62968 394 404016 675859 353 1268 207691 240376 (by decide +kernel) ?_
- refine step54 2034183 66626 391 402187 685659 347 1344 228471 238554 (by decide +kernel) ?_
- refine step54 2030525 69898 388 400551 694425 342 1418 248596 237043 (by decide +kernel) ?_
- refine step54 2027253 73898 384 398551 705141 336 1518 275637 235061 (by decide +kernel) ?_
- refine step54 2023253 78852 380 396074 718414 329 1655 312500 232607 (by decide +kernel) ?_
- refine step54 2018299 85724 375 392638 736826 320 1872 370460 229150 (by decide +kernel) ?_
- refine step54 2011427 88702 369 391149 744801 309 2412 517679 228192 (by decide +kernel) ?_
+ refine step54 2097152 4258 464 433371 519421 464 661 38022 268664 (by decide +kernel) ?_
+ refine step54 2092893 7678 460 431661 528583 458 675 42183 267091 (by decide +kernel) ?_
+ refine step54 2089473 10942 457 430029 537327 452 691 46797 265509 (by decide +kernel) ?_
+ refine step54 2086209 18878 443 426061 558582 436 736 59872 261039 (by decide +kernel) ?_
+ refine step54 2078273 26002 435 422499 577666 422 786 74086 257673 (by decide +kernel) ?_
+ refine step54 2071149 32066 428 419467 593910 410 837 88477 254862 (by decide +kernel) ?_
+ refine step54 2065085 37146 422 416927 607519 400 887 102483 252524 (by decide +kernel) ?_
+ refine step54 2060005 41742 417 414629 619831 391 939 116965 250364 (by decide +kernel) ?_
+ refine step54 2055409 45428 413 412786 629706 384 985 129746 248698 (by decide +kernel) ?_
+ refine step54 2051723 48627 409 411186 638275 378 1029 141921 247217 (by decide +kernel) ?_
+ refine step54 2048524 51853 406 409573 646918 372 1077 155191 245664 (by decide +kernel) ?_
+ refine step54 2045298 55164 402 407918 655787 366 1131 170047 244067 (by decide +kernel) ?_
+ refine step54 2041987 58046 399 406477 663508 361 1181 183792 242739 (by decide +kernel) ?_
+ refine step54 2039105 60972 396 405014 671346 356 1236 198853 241335 (by decide +kernel) ?_
+ refine step54 2036179 63991 393 403504 679434 351 1296 215280 239883 (by decide +kernel) ?_
+ refine step54 2033160 67119 390 401940 687814 346 1364 233788 238381 (by decide +kernel) ?_
+ refine step54 2030032 70372 387 400314 696529 341 1440 254414 236820 (by decide +kernel) ?_
+ refine step54 2026779 74407 384 398296 707340 335 1542 282012 234815 (by decide +kernel) ?_
+ refine step54 2022744 79415 380 395792 720758 328 1682 319696 232334 (by decide +kernel) ?_
+ refine step54 2017736 85617 375 392691 737374 320 1879 372335 229275 (by decide +kernel) ?_
+ refine step54 2011534 92088 369 389456 754710 310 2253 472607 226209 (by decide +kernel) ?_
  exact end54
 theorem ticket54_0:Ticket54 (0) 8000000000000000:=by
  refine start54 0 (by decide) (by decide) ?_
- refine step54 2097152 6225 440 432387 523833 440 749 62607 267446 (by decide +kernel) ?_
- refine step54 2090926 11114 434 429943 536930 430 786 73192 265218 (by decide +kernel) ?_
- refine step54 2086037 19348 419 425826 558982 412 861 94731 260773 (by decide +kernel) ?_
- refine step54 2077803 26144 411 422428 577187 398 938 116523 257645 (by decide +kernel) ?_
- refine step54 2071007 32102 404 419449 593148 386 1020 139534 254857 (by decide +kernel) ?_
- refine step54 2065049 37268 398 416866 606987 376 1104 162932 252454 (by decide +kernel) ?_
- refine step54 2059883 42096 393 414452 619921 367 1188 186545 250165 (by decide +kernel) ?_
- refine step54 2055055 46608 388 412196 632008 359 1279 211874 248030 (by decide +kernel) ?_
- refine step54 2050543 50773 384 410113 643166 352 1375 238381 246070 (by decide +kernel) ?_
- refine step54 2046378 55127 380 407936 654831 345 1482 268003 243960 (by decide +kernel) ?_
- refine step54 2042024 60390 375 405305 668931 337 1630 308654 241337 (by decide +kernel) ?_
- refine step54 2036761 66846 370 402077 686228 328 1838 365411 238121 (by decide +kernel) ?_
- refine step54 2030305 74866 364 398067 707715 318 2142 447660 234137 (by decide +kernel) ?_
- refine step54 2022285 87868 356 391566 742553 304 2764 613520 227451 (by decide +kernel) ?_
- refine step54 2009283 88702 343 391149 744775 282 12664 3343374 228435 (by decide +kernel) ?_
+ refine step54 2097152 6028 440 432486 524141 440 751 63041 267568 (by decide +kernel) ?_
+ refine step54 2091123 10902 434 430049 537197 430 788 73633 265324 (by decide +kernel) ?_
+ refine step54 2086249 18698 420 426151 558076 413 860 94215 261145 (by decide +kernel) ?_
+ refine step54 2078453 25454 412 422773 576174 399 937 115953 257985 (by decide +kernel) ?_
+ refine step54 2071697 30934 405 420033 590854 388 1010 136521 255482 (by decide +kernel) ?_
+ refine step54 2066217 35552 400 417724 603225 379 1080 156200 253351 (by decide +kernel) ?_
+ refine step54 2061599 39779 395 415610 614548 371 1153 176604 251355 (by decide +kernel) ?_
+ refine step54 2057372 43631 391 413684 624868 364 1226 196984 249543 (by decide +kernel) ?_
+ refine step54 2053520 47612 387 411694 635533 357 1310 220331 247611 (by decide +kernel) ?_
+ refine step54 2049539 51795 383 409602 646739 350 1408 247449 245577 (by decide +kernel) ?_
+ refine step54 2045356 56224 379 407388 658605 343 1522 278912 243426 (by decide +kernel) ?_
+ refine step54 2040927 61594 374 404703 672991 335 1678 321719 240749 (by decide +kernel) ?_
+ refine step54 2035557 68201 369 401399 690693 326 1898 381684 237459 (by decide +kernel) ?_
+ refine step54 2028950 77256 362 396872 714954 315 2259 479088 232889 (by decide +kernel) ?_
+ refine step54 2019895 92088 353 389456 754694 299 3126 709974 225272 (by decide +kernel) ?_
  exact end54
 theorem ticket54_16329:Ticket54 (16329) 6300000000000000:=by
  refine start54 66 (by decide) (by decide) ?_
- refine step54 2097086 7179 424 431910 526374 424 828 84759 266864 (by decide +kernel) ?_
- refine step54 2089972 12790 417 429105 541405 412 886 101360 264306 (by decide +kernel) ?_
- refine step54 2084361 21428 401 424786 564539 393 998 133269 259709 (by decide +kernel) ?_
- refine step54 2075723 28896 393 421052 584545 378 1118 167202 256225 (by decide +kernel) ?_
- refine step54 2068255 35785 385 417607 602999 365 1256 205834 252960 (by decide +kernel) ?_
- refine step54 2061366 42643 378 414178 621372 353 1414 250126 249654 (by decide +kernel) ?_
- refine step54 2054508 48950 372 411025 638268 343 1586 297993 246688 (by decide +kernel) ?_
- refine step54 2048201 57163 365 406918 660272 331 1856 372463 242528 (by decide +kernel) ?_
- refine step54 2039988 68334 357 401333 690203 317 2314 497394 236866 (by decide +kernel) ?_
- refine step54 2028817 86326 346 392337 738410 299 3336 770636 227612 (by decide +kernel) ?_
- refine step54 2010825 88702 328 391149 744760 268 79999999997 22712522131517 228260 (by decide +kernel) ?_
+ refine step54 2097086 6978 424 432011 526671 424 831 85428 266989 (by decide +kernel) ?_
+ refine step54 2090173 12149 417 429425 540522 413 884 100615 264675 (by decide +kernel) ?_
+ refine step54 2085002 20740 402 425130 563531 394 995 132225 260050 (by decide +kernel) ?_
+ refine step54 2076411 28180 393 421410 583461 379 1114 165861 256576 (by decide +kernel) ?_
+ refine step54 2068971 34534 386 418233 600483 367 1236 200187 253631 (by decide +kernel) ?_
+ refine step54 2062617 40724 380 415138 617066 356 1375 239161 250661 (by decide +kernel) ?_
+ refine step54 2056427 47418 373 411791 634999 345 1553 288727 247378 (by decide +kernel) ?_
+ refine step54 2049733 54843 367 408078 654892 334 1786 353191 243730 (by decide +kernel) ?_
+ refine step54 2042308 64780 359 403110 681515 321 2170 458308 238696 (by decide +kernel) ?_
+ refine step54 2032371 80631 349 395184 723986 304 2989 678682 230524 (by decide +kernel) ?_
+ refine step54 2016520 92088 334 389456 754675 278 19708 5257051 225649 (by decide +kernel) ?_
  exact end54
 theorem ticket54_25464:Ticket54 (25464) 5250000000000000:=by
  refine start54 102 (by decide) (by decide) ?_
- refine step54 2097050 6313 415 432343 524044 415 887 101378 267404 (by decide +kernel) ?_
- refine step54 2090838 10947 409 430026 536457 405 946 118144 265332 (by decide +kernel) ?_
- refine step54 2086204 19070 394 425965 558212 387 1067 152823 260922 (by decide +kernel) ?_
- refine step54 2078081 26114 386 422443 577082 373 1198 189941 257628 (by decide +kernel) ?_
- refine step54 2071037 32595 379 419202 594444 361 1342 230579 254553 (by decide +kernel) ?_
- refine step54 2064556 39030 372 415985 611683 350 1510 277791 251448 (by decide +kernel) ?_
- refine step54 2058121 46096 366 412452 630614 339 1730 339159 247968 (by decide +kernel) ?_
- refine step54 2051055 54780 359 408110 653880 327 2055 429114 243611 (by decide +kernel) ?_
- refine step54 2042371 67626 350 401687 688298 312 2675 598343 237007 (by decide +kernel) ?_
- refine step54 2029525 88702 337 391149 744769 290 4988 1221251 226157 (by decide +kernel) ?_
+ refine step54 2097050 6110 415 432445 524335 415 890 102070 267530 (by decide +kernel) ?_
+ refine step54 2091041 10729 409 430135 536708 405 948 118629 265440 (by decide +kernel) ?_
+ refine step54 2086422 18855 394 426072 558471 387 1072 154008 261026 (by decide +kernel) ?_
+ refine step54 2078296 25902 386 422549 577349 373 1203 191168 257731 (by decide +kernel) ?_
+ refine step54 2071249 32387 379 419306 594722 361 1347 231846 254654 (by decide +kernel) ?_
+ refine step54 2064764 38266 373 416367 610471 351 1499 274610 251885 (by decide +kernel) ?_
+ refine step54 2058885 44608 367 413196 627462 341 1692 328534 248771 (by decide +kernel) ?_
+ refine step54 2052543 53049 360 408975 650077 329 1999 413639 244468 (by decide +kernel) ?_
+ refine step54 2044102 64680 352 403160 681240 315 2533 559891 238546 (by decide +kernel) ?_
+ refine step54 2032471 86066 340 392467 738542 295 3958 941015 227354 (by decide +kernel) ?_
+ refine step54 2011085 92088 319 389456 754660 259 168159883321 48965532515704 226259 (by decide +kernel) ?_
  exact end54
 theorem ticket54_25057:Ticket54 (25057) 5250000000000000:=by
  refine start54 101 (by decide) (by decide) ?_
- refine step54 2097051 6313 415 432343 524044 415 887 101377 267404 (by decide +kernel) ?_
- refine step54 2090838 10947 409 430026 536457 405 946 118144 265332 (by decide +kernel) ?_
- refine step54 2086204 19070 394 425965 558212 387 1067 152823 260922 (by decide +kernel) ?_
- refine step54 2078081 26114 386 422443 577082 373 1198 189941 257628 (by decide +kernel) ?_
- refine step54 2071037 32595 379 419202 594444 361 1342 230579 254553 (by decide +kernel) ?_
- refine step54 2064556 38470 373 416265 610183 351 1495 273547 251787 (by decide +kernel) ?_
- refine step54 2058681 44807 367 413096 627160 341 1689 327679 248675 (by decide +kernel) ?_
- refine step54 2052344 52539 361 409230 647876 330 1966 404533 244796 (by decide +kernel) ?_
- refine step54 2044612 63108 353 403946 676193 317 2435 533215 239417 (by decide +kernel) ?_
- refine step54 2034043 82541 342 394229 728262 298 3653 860227 229222 (by decide +kernel) ?_
- refine step54 2014610 88702 323 391149 744755 266 79999999997 22840300398614 227831 (by decide +kernel) ?_
+ refine step54 2097051 6110 415 432445 524335 415 890 102070 267530 (by decide +kernel) ?_
+ refine step54 2091041 10729 409 430135 536708 405 948 118629 265440 (by decide +kernel) ?_
+ refine step54 2086422 18410 395 426295 557279 388 1064 151752 261299 (by decide +kernel) ?_
+ refine step54 2078741 24920 387 423040 574718 375 1182 185270 258275 (by decide +kernel) ?_
+ refine step54 2072231 30780 381 420110 590417 364 1308 220881 255510 (by decide +kernel) ?_
+ refine step54 2066371 36481 375 417259 605690 354 1450 260862 252769 (by decide +kernel) ?_
+ refine step54 2060670 42642 369 414179 622195 344 1629 310965 249740 (by decide +kernel) ?_
+ refine step54 2054509 49455 363 410772 640448 334 1860 375233 246385 (by decide +kernel) ?_
+ refine step54 2047696 58654 356 406173 665094 322 2238 479398 241700 (by decide +kernel) ?_
+ refine step54 2038497 73494 347 398753 704856 306 3041 697162 234001 (by decide +kernel) ?_
+ refine step54 2023657 92088 332 389456 754673 281 10365 2689715 224854 (by decide +kernel) ?_
  exact end54
 theorem ticket54_39075:Ticket54 (39075) 3800000000000000:=by
  refine start54 157 (by decide) (by decide) ?_
- refine step54 2096995 8041 391 431479 528651 391 1080 156446 266343 (by decide +kernel) ?_
- refine step54 2089110 14334 383 428333 545509 378 1203 191674 263464 (by decide +kernel) ?_
- refine step54 2082817 19980 377 425510 560634 367 1331 228339 260788 (by decide +kernel) ?_
- refine step54 2077171 24959 371 423020 573972 358 1463 265906 258446 (by decide +kernel) ?_
- refine step54 2072192 30260 366 420370 588173 349 1623 311299 255831 (by decide +kernel) ?_
- refine step54 2066891 36058 361 417471 603707 340 1825 368284 252962 (by decide +kernel) ?_
- refine step54 2061093 43204 355 413898 622852 330 2118 450342 249350 (by decide +kernel) ?_
- refine step54 2053947 53105 348 408947 649380 318 2616 588393 244267 (by decide +kernel) ?_
- refine step54 2044046 70632 338 400184 696342 301 3826 917532 235044 (by decide +kernel) ?_
- refine step54 2026519 88702 321 391149 744753 272 79999999997 22205208186052 226492 (by decide +kernel) ?_
+ refine step54 2096995 7836 391 431582 528937 391 1083 157202 266471 (by decide +kernel) ?_
+ refine step54 2089315 13663 384 428668 544546 379 1195 189360 263851 (by decide +kernel) ?_
+ refine step54 2083488 18761 378 426119 558203 369 1310 222246 261451 (by decide +kernel) ?_
+ refine step54 2078390 23632 373 423684 571252 360 1436 258147 259106 (by decide +kernel) ?_
+ refine step54 2073519 28282 368 421359 583709 352 1571 296522 256872 (by decide +kernel) ?_
+ refine step54 2068869 33260 363 418870 597045 344 1736 343167 254417 (by decide +kernel) ?_
+ refine step54 2063891 39355 358 415822 613375 335 1968 408385 251332 (by decide +kernel) ?_
+ refine step54 2057796 46990 352 412005 633831 325 2310 503825 247470 (by decide +kernel) ?_
+ refine step54 2050161 58616 344 406192 664980 312 2965 684317 241432 (by decide +kernel) ?_
+ refine step54 2038535 82166 333 394417 728083 292 4947 1216550 228935 (by decide +kernel) ?_
+ refine step54 2014985 92088 309 389456 754650 252 168159883321 50227315526926 225821 (by decide +kernel) ?_
  exact end54
 theorem ticket54_33222:Ticket54 (33222) 4400000000000000:=by
  refine start54 133 (by decide) (by decide) ?_
- refine step54 2097019 9292 397 430854 532010 397 1014 137579 265569 (by decide +kernel) ?_
- refine step54 2087859 16486 388 427257 551281 382 1137 172807 262299 (by decide +kernel) ?_
- refine step54 2080665 22596 381 424202 567649 370 1264 208968 259456 (by decide +kernel) ?_
- refine step54 2074555 28046 375 421477 582249 360 1396 246422 256887 (by decide +kernel) ?_
- refine step54 2069105 33868 369 418566 597846 350 1560 292727 254018 (by decide +kernel) ?_
- refine step54 2063283 40266 363 415367 614986 340 1770 351692 250856 (by decide +kernel) ?_
- refine step54 2056885 48133 357 411433 636064 329 2078 437504 246893 (by decide +kernel) ?_
- refine step54 2049018 58986 349 406007 665142 316 2607 583256 241347 (by decide +kernel) ?_
- refine step54 2038165 79204 338 395898 719315 297 4015 962676 230700 (by decide +kernel) ?_
- refine step54 2017947 88702 318 391149 744750 263 79999999997 23062635190314 227455 (by decide +kernel) ?_
+ refine step54 2097019 9088 397 430956 532298 397 1017 138313 265695 (by decide +kernel) ?_
+ refine step54 2088063 16270 388 427365 551537 382 1142 174022 262406 (by decide +kernel) ?_
+ refine step54 2080881 22382 381 424309 567910 370 1269 210220 259560 (by decide +kernel) ?_
+ refine step54 2074769 27837 375 421581 582524 360 1401 247708 256988 (by decide +kernel) ?_
+ refine step54 2069314 33663 369 418668 598131 350 1566 294292 254117 (by decide +kernel) ?_
+ refine step54 2063488 39446 364 415777 613625 341 1754 347142 251327 (by decide +kernel) ?_
+ refine step54 2057705 46482 358 412259 632475 331 2022 421961 247786 (by decide +kernel) ?_
+ refine step54 2050669 56157 351 407421 658397 319 2473 546570 242835 (by decide +kernel) ?_
+ refine step54 2040994 73106 341 398947 703811 302 3546 837650 233942 (by decide +kernel) ?_
+ refine step54 2024045 92088 324 389456 754665 273 168159883321 46158907782911 224810 (by decide +kernel) ?_
  exact end54
 theorem ticket54_51807:Ticket54 (51807) 2730000000000000:=by
  refine start54 208 (by decide) (by decide) ?_
- refine step54 2096944 5192 378 432904 521003 378 1257 207823 268112 (by decide +kernel) ?_
- refine step54 2091959 9221 373 430889 531796 370 1359 237231 266255 (by decide +kernel) ?_
- refine step54 2087930 12910 369 429045 541678 363 1461 266677 264490 (by decide +kernel) ?_
- refine step54 2084241 16260 366 427370 550653 357 1564 296278 262894 (by decide +kernel) ?_
- refine step54 2080891 19767 362 425616 560048 351 1684 330605 261160 (by decide +kernel) ?_
- refine step54 2077384 22910 359 424045 568468 346 1798 363243 259673 (by decide +kernel) ?_
- refine step54 2074241 26824 356 422088 578955 340 1957 408486 257672 (by decide +kernel) ?_
- refine step54 2070327 31094 352 419953 590394 334 2148 462650 255554 (by decide +kernel) ?_
- refine step54 2066057 36491 348 417254 604854 327 2421 539619 252801 (by decide +kernel) ?_
- refine step54 2060660 45154 342 412923 628065 317 2940 684653 248229 (by decide +kernel) ?_
- refine step54 2051997 60106 334 405447 668129 303 4123 1009978 240332 (by decide +kernel) ?_
- refine step54 2037045 88702 319 391149 744751 277 25394 6810387 225322 (by decide +kernel) ?_
+ refine step54 2096944 4988 378 433006 521291 378 1262 209103 268238 (by decide +kernel) ?_
+ refine step54 2092163 8533 374 431233 530788 371 1350 234551 266654 (by decide +kernel) ?_
+ refine step54 2088618 11671 370 429664 539194 365 1436 259355 265167 (by decide +kernel) ?_
+ refine step54 2085480 14926 367 428037 547914 359 1534 287541 263558 (by decide +kernel) ?_
+ refine step54 2082225 17820 364 426590 555667 354 1628 314528 262189 (by decide +kernel) ?_
+ refine step54 2079331 20826 361 425087 563720 349 1734 344871 260707 (by decide +kernel) ?_
+ refine step54 2076325 23998 358 423501 572218 344 1855 379419 259139 (by decide +kernel) ?_
+ refine step54 2073153 27366 355 421817 581241 339 1994 419001 257476 (by decide +kernel) ?_
+ refine step54 2069785 32347 351 419326 594586 332 2225 484385 254858 (by decide +kernel) ?_
+ refine step54 2064804 38750 346 416125 611741 324 2564 579791 251587 (by decide +kernel) ?_
+ refine step54 2058401 48882 340 411059 638889 313 3221 762655 246263 (by decide +kernel) ?_
+ refine step54 2048269 68969 330 401015 692712 296 5070 1266266 235534 (by decide +kernel) ?_
+ refine step54 2028182 92088 310 389456 754651 262 168159883321 47997376203264 224352 (by decide +kernel) ?_
  exact end54
 theorem ticket54_46455:Ticket54 (46455) 3400000000000000:=by
  refine start54 186 (by decide) (by decide) ?_
- refine step54 2096966 8188 384 431406 529038 384 1156 178430 266257 (by decide +kernel) ?_
- refine step54 2088963 14669 376 428165 546399 371 1300 219752 263276 (by decide +kernel) ?_
- refine step54 2082482 21084 369 424958 563585 359 1472 268851 260154 (by decide +kernel) ?_
- refine step54 2076067 27005 363 421997 579447 349 1657 321484 257334 (by decide +kernel) ?_
- refine step54 2070146 33489 357 418755 596818 339 1892 388053 254120 (by decide +kernel) ?_
- refine step54 2063662 41534 351 414733 618373 328 2246 487386 250045 (by decide +kernel) ?_
- refine step54 2055617 53670 343 408665 650889 314 2925 675569 243732 (by decide +kernel) ?_
- refine step54 2043481 78082 330 396459 716300 293 5010 1238295 230752 (by decide +kernel) ?_
- refine step54 2019069 88702 306 391149 744738 252 79999999997 24055962140687 227328 (by decide +kernel) ?_
+ refine step54 2096966 7984 384 431508 529327 384 1161 179670 266383 (by decide +kernel) ?_
+ refine step54 2089167 14454 376 428273 546658 371 1305 221025 263383 (by decide +kernel) ?_
+ refine step54 2082697 20356 370 425322 562470 360 1460 265399 260573 (by decide +kernel) ?_
+ refine step54 2076795 26191 364 422404 578101 350 1640 316653 257740 (by decide +kernel) ?_
+ refine step54 2070960 32606 358 419197 595288 340 1872 382335 254557 (by decide +kernel) ?_
+ refine step54 2064545 40555 351 415222 616584 329 2215 478720 250528 (by decide +kernel) ?_
+ refine step54 2056596 52517 343 409241 648634 315 2872 661042 244303 (by decide +kernel) ?_
+ refine step54 2044634 73940 332 398530 706037 296 4600 1129502 233038 (by decide +kernel) ?_
+ refine step54 2023211 92088 310 389456 754651 259 168159883321 48672172877726 224903 (by decide +kernel) ?_
  exact end54
 theorem ticket54_72443:Ticket54 (72443) 1880000000000000:=by
  refine start54 290 (by decide) (by decide) ?_
- refine step54 2096862 5302 358 432849 521278 358 1641 320218 268054 (by decide +kernel) ?_
- refine step54 2091849 9996 353 430502 533853 350 1822 372614 265791 (by decide +kernel) ?_
- refine step54 2087155 15096 348 427952 547516 342 2044 436685 263242 (by decide +kernel) ?_
- refine step54 2082055 21466 343 424767 564582 333 2370 530098 259974 (by decide +kernel) ?_
- refine step54 2075685 30486 337 420257 588750 322 2930 689160 255263 (by decide +kernel) ?_
- refine step54 2066665 45888 328 412556 630018 307 4222 1050241 247068 (by decide +kernel) ?_
- refine step54 2051263 87984 312 391508 742820 280 11212 2917436 224171 (by decide +kernel) ?_
- refine step54 2009167 88702 270 391149 744702 209 79999999997 29148224796350 228448 (by decide +kernel) ?_
+ refine step54 2096862 5102 358 432949 521577 358 1647 321865 268178 (by decide +kernel) ?_
+ refine step54 2092049 9785 353 430607 534122 350 1827 374027 265895 (by decide +kernel) ?_
+ refine step54 2087366 14889 348 428055 547796 342 2051 438648 263342 (by decide +kernel) ?_
+ refine step54 2082262 21268 343 424866 564887 333 2377 532114 260069 (by decide +kernel) ?_
+ refine step54 2075883 29466 337 420767 586851 323 2881 675427 255859 (by decide +kernel) ?_
+ refine step54 2067685 43451 329 413774 624323 309 4012 992286 248406 (by decide +kernel) ?_
+ refine step54 2053700 78384 315 396308 717930 285 9068 2356821 229429 (by decide +kernel) ?_
+ refine step54 2018767 92088 280 389456 754621 226 168159883321 55896333333810 225398 (by decide +kernel) ?_
  exact end54
 theorem ticket54_67008:Ticket54 (67008) 2400000000000000:=by
  refine start54 269 (by decide) (by decide) ?_
- refine step54 2096883 8942 363 431029 531038 363 1483 273369 265802 (by decide +kernel) ?_
- refine step54 2088209 17011 355 426994 552655 349 1759 352747 261933 (by decide +kernel) ?_
- refine step54 2080140 26318 346 422341 577589 335 2160 467145 257249 (by decide +kernel) ?_
- refine step54 2070833 39324 337 415838 612436 319 2902 676140 250509 (by decide +kernel) ?_
- refine step54 2057827 64049 324 403475 678686 297 5123 1285450 237325 (by decide +kernel) ?_
- refine step54 2033102 88702 299 391149 744731 255 79999999997 23608863695032 225759 (by decide +kernel) ?_
+ refine step54 2096883 8742 363 431129 531337 363 1489 274961 265926 (by decide +kernel) ?_
+ refine step54 2088409 16803 355 427098 552933 349 1765 354386 262035 (by decide +kernel) ?_
+ refine step54 2080348 25448 347 422776 576093 336 2133 459508 257754 (by decide +kernel) ?_
+ refine step54 2071703 37382 338 416809 608067 321 2795 646310 251575 (by decide +kernel) ?_
+ refine step54 2059769 59894 326 405553 668387 300 4689 1168210 239550 (by decide +kernel) ?_
+ refine step54 2037257 92088 304 389456 754645 263 168159883321 47602095743571 223353 (by decide +kernel) ?_
  exact end54
 theorem ticket54_104493:Ticket54 (104493) 900000000000000:=by
  refine start54 418 (by decide) (by decide) ?_
- refine step54 2096734 8346 326 431327 529404 326 3275 802651 266189 (by decide +kernel) ?_
- refine step54 2088805 21517 318 424741 564694 313 4621 1188726 259102 (by decide +kernel) ?_
- refine step54 2075634 57884 304 406558 662144 289 11633 3125809 238899 (by decide +kernel) ?_
- refine step54 2039267 88702 268 391149 744700 228 79999999997 26324824970359 225077 (by decide +kernel) ?_
+ refine step54 2096734 8172 326 431414 529772 326 3287 806242 266296 (by decide +kernel) ?_
+ refine step54 2088979 21350 318 424825 565081 313 4637 1193513 259183 (by decide +kernel) ?_
+ refine step54 2075801 54124 305 408438 652903 291 10664 2864691 241094 (by decide +kernel) ?_
+ refine step54 2043027 92088 272 389456 754613 235 168159883321 53119095756184 222722 (by decide +kernel) ?_
  exact end54
 theorem ticket54_186596:Ticket54 (186596) 90000010000:=by
  refine start54 747 (by decide) (by decide) ?_
- refine step54 2096405 85194 243 392903 735273 243 79999999997 24240622639670 220910 (by decide +kernel) ?_
- refine step54 2011957 88702 159 391149 744591 100 79999999997 60830378869854 228132 (by decide +kernel) ?_
+ refine step54 2096405 85066 243 392967 735765 243 168159883321 50970350391582 220982 (by decide +kernel) ?_
+ refine step54 2012085 92088 159 389456 754500 100 168159883321 126653367329192 226147 (by decide +kernel) ?_
  exact end54
 end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
 end UnitSphere54Tickets
@@ -2154,7 +2158,7 @@ set_option maxHeartbeats 1950000
 theorem g_billed48 (unpaid:GInput47 s)
   (tail:1000000*((D.W_F:ℤ)-5242874)+2416768*(D.n0:ℤ)+1208279*(D.n1:ℤ)-
    1107703*(D.n3:ℤ)-74453*((denominator (D.gj 2)).natDegree:ℤ)+
-   33295*(B6407H16Total.nativeExceptional D:ℤ)<291562000000):
+   33295*(B6407H16Total.nativeExceptional D:ℤ)<292183789608):
   D.n0+D.n1+D.n3≤23300 ∧
   ((D.W_F:ℤ)-5242874+6*((D.n0:ℤ)+D.n1)≤522700):=by
  obtain ⟨p,q,r,R,T,A,B,input,On,gate,short39,tight42,bad,zero,_,fit,_⟩:=unpaid
@@ -2203,7 +2207,7 @@ theorem err_le (D:KerD45Data):err D≤(tags47 D).card:=by
 theorem Area.g47 {s:KerD45Syzygy D} (unpaid:GInput47 s)
   (tail:1000000*((D.W_F:ℤ)-5242874)+2416768*(D.n0:ℤ)+1208279*(D.n1:ℤ)-
    1107703*(D.n3:ℤ)-74453*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+
-   33295*(B6407H16Total.nativeExceptional D:ℤ)<291562000000):Area D:=by
+   33295*(B6407H16Total.nativeExceptional D:ℤ)<292183789608):Area D:=by
  obtain ⟨u,l,r,_⟩:=unpaid.bound
  obtain ⟨en,db⟩:=AlphaTerminalLog6430.g_billed48 unpaid tail
  refine ⟨by omega,by omega,by omega,by unfold H;omega,⟨Or.inl ⟨s,unpaid⟩,?_⟩⟩
@@ -2224,7 +2228,7 @@ theorem Area.ab47 {s:KerD45Syzygy D} (unpaid:AbInput47 s):Area D:=by
  have deg:=Twin.deggcd47 _ D.g2_ne_zero
  have adeg:=(degABC D).1
  have low63:1000000*((D.W_F:ℤ)-5242874)+2446384*(D.n0:ℤ)+1223102*(D.n1:ℤ)-
-   1143624*(D.n3:ℤ)-74742*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)<291906000000:=by
+   1143624*(D.n3:ℤ)-74742*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)<292510424962:=by
   by_contra paid
   apply bad
   unfold CrossObjective6430
@@ -3773,13 +3777,6 @@ namespace Family47
 variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
 noncomputable section
-def liftH (D:KerD45Data) (B C:K[X]):=
- D.gj 2*B^4+D.gj 1*B^2*C^2+D.gj 0*C^4
-def liftF (D:KerD45Data) (B C:K[X]):=
- Mi D 0*C^5+Mi D 1*B^2*C^3+Mi D 2*B^4*C+
-  (D.gj 0).derivative*B*C^4+(D.gj 1).derivative*B^3*C^2+(D.gj 2).derivative*B^5
-def liftC (D:KerD45Data) (B C:K[X]):=
- C*liftF D B C+(B.derivative*C+B*C.derivative)*liftH D B C
 theorem hOne (D:KerD45Data) (B:K[X]):liftH D B 1=D.f1.eval B:=by
  rw[D.f1_eq_sum,Fin.sum_univ_three]
  norm_num[liftH]
@@ -3871,16 +3868,17 @@ open B6407Prefix
 namespace Family47
 variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
 variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
-theorem pinnedRate47 (hq:q=1∨q=2) (win:ResidualWindow g) (hs:S.Nonempty)
+theorem pinnedMu72 (hq:q=1∨q=2) (win:ResidualWindow g) (hs:S.Nonempty)
   (clean: ∀z∈S,N47.Clean g z)
+  (safe:∀z∈S,∀d:NativeAt g z (P z) (Az z),(∀i,d.D.k i≤3) → ∀σ:KerD45Syzygy d.D,AbInput47 σ→MuSafe72 d.D)
   (rate:ℕ)
   (lab:((∀z∈S,Labels47 g P Az (@GTame47) z)∧rate=1700000000000000000) ∨
    ((∀z∈S,Labels47 g P Az (@AbInput47) z)∧rate=280000000000000000)):
-  ∃f:Family47 S q,f.Hard∧f.Wider∧(f.GHard47∨f.AbHard47)∧∃w:f.Rich,∃x:Pin f w g P Az,
+  ∃f:Family47 S q,f.Hard∧f.Wider∧(f.GHard47∨(f.AbHard47∧f.MuFamily72))∧∃w:f.Rich,∃x:Pin f w g P Az,
   ((∀z h,∃s:KerD45Syzygy (x.d z h).D,GTame47 s)∧rate=1700000000000000000) ∨
   ((∀z h,∃s:KerD45Syzygy (x.d z h).D,AbInput47 s)∧rate=280000000000000000):=by
  have start: ∃ T:KerD45Data→Prop,(((∀D,T D→∃s:KerD45Syzygy D,GTame47 s)∧rate=1700000000000000000) ∨
-   ((∀D,T D→∃s:KerD45Syzygy D,AbInput47 s)∧rate=280000000000000000))∧∃ f:Family47 S q,f.Hard∧f.Wider∧(f.GHard47∨f.AbHard47) ∧
+   ((∀D,T D→∃s:KerD45Syzygy D,AbInput47 s)∧rate=280000000000000000))∧∃ f:Family47 S q,f.Hard∧f.Wider∧((f.GHard47∧rate=1700000000000000000)∨(f.AbHard47∧rate=280000000000000000)) ∧
    ∃ r:f.Rich,∀z∈S,∃d:NativeAt g z (P z) (Az z),
    T d.D∧f.a z=d.D.gj 2∧f.H*f.b z=d.D.gj 1∧f.c z=d.D.gj 0 ∧
    r.M0 z=Mi d.D 0∧r.M1 z=Mi d.D 1∧r.M2 z=Mi d.D 2∧r.P z=d.D.P ∧
@@ -3888,10 +3886,10 @@ theorem pinnedRate47 (hq:q=1∨q=2) (win:ResidualWindow g) (hs:S.Nonempty)
   rcases lab with ⟨gl,bud⟩|⟨al,bud⟩
   ·obtain ⟨f,h,b,l,r,m⟩:=nativeHardG47 (g:=g) (P:=P) (Az:=Az) hq win.height hs (fun D=>∃s:KerD45Syzygy D,GTame47 s)
     (fun z hz=> by obtain ⟨d,s,t⟩:=gl z hz;exact ⟨d,s,t.1,s,t⟩)
-   exact ⟨(fun D=>∃s:KerD45Syzygy D,GTame47 s), .inl ⟨fun _ x=>x,bud⟩,f,h,b,.inl l,r,m⟩
+   exact ⟨(fun D=>∃s:KerD45Syzygy D,GTame47 s), .inl ⟨fun _ x=>x,bud⟩,f,h,b,.inl ⟨l,bud⟩,r,m⟩
   ·obtain ⟨f,h,b,l,r,m⟩:=nativeHardAb47 (g:=g) (P:=P) (Az:=Az) hq win.height hs (fun D=>∃s:KerD45Syzygy D,AbInput47 s)
     (fun z hz=> by obtain ⟨d,s,t⟩:=al z hz;exact ⟨d,s,t,s,t⟩)
-   exact ⟨(fun D=>∃s:KerD45Syzygy D,AbInput47 s), .inr ⟨fun _ x=>x,bud⟩,f,h,b,.inr l,r,m⟩
+   exact ⟨(fun D=>∃s:KerD45Syzygy D,AbInput47 s), .inr ⟨fun _ x=>x,bud⟩,f,h,b,.inr ⟨l,bud⟩,r,m⟩
  obtain ⟨T,side,f,hard,wide,l,w,pp⟩:=start
  have s0:=side.imp And.left And.left
  choose d tag a b c m0 m1 m2 msg high using pp
@@ -3901,16 +3899,29 @@ theorem pinnedRate47 (hq:q=1∨q=2) (win:ResidualWindow g) (hs:S.Nonempty)
    exact ⟨s,.inl t⟩
   ·obtain ⟨s,t⟩:=b _ (tag z h)
    exact ⟨s,.inr t⟩
- refine ⟨f,hard,wide,l,w,⟨d,route,s0.imp (fun t z h=>t _ (tag z h)) (fun t z h=>t _ (tag z h)),
+ have kc (z:K) (hz:z∈S) (i:I):(d z hz).D.k i≤3:=by
+  rw[(d z hz).orders]
+  exact BinaryOrderCap.order_le_three (by decide) _ _ g.fc g.F g.eq g.irreducible g.slope g.degree (g.ord i)
+ have classified:f.GHard47∨(f.AbHard47∧f.MuFamily72):=by
+  rcases l with ⟨l,_⟩|⟨l,bud⟩
+  ·exact .inl l
+  refine .inr ⟨l,w,g.WF,g.k,?_⟩
+  intro z hz
+  have ab:∃σ:KerD45Syzygy (d z hz).D,AbInput47 σ:=by
+   rcases side with ⟨_,bad⟩|⟨yes,_⟩
+   ·omega
+   exact yes _ (tag z hz)
+  obtain ⟨σ,ab⟩:=ab
+  exact ⟨_,σ,ab,(d z hz).weight,(d z hz).orders,a z hz,b z hz,c z hz,m1 z hz,high z hz,
+   safe z hz _ (kc z hz) σ ab⟩
+ refine ⟨f,hard,wide,classified,w,⟨d,route,s0.imp (fun t z h=>t _ (tag z h)) (fun t z h=>t _ (tag z h)),
   fun z h=>N47.chart47 (d z h) (clean z h),?_,?_,
   a,b,c,m0,m1,m2,msg,high⟩,?_⟩
  ·intro z hz
   obtain ⟨s,t|l⟩:=route z hz
-  ·exact Sphere47.Area.g47 t.1 t.2
+  ·exact Sphere47.Area.g47 t.1 t.2.1
   ·exact Sphere47.Area.ab47 l
- ·intro z hz i
-  rw[(d z hz).orders]
-  exact BinaryOrderCap.order_le_three (by decide) _ _ g.fc g.F g.eq g.irreducible g.slope g.degree (g.ord i)
+ ·exact kc
  ·exact side.imp (fun h=> ⟨fun z hz=>h.1 _ (tag z hz),h.2⟩) (fun h=> ⟨fun z hz=>h.1 _ (tag z hz),h.2⟩)
 end Family47
 end

@@ -354,14 +354,45 @@ variable {L:Type} [Field L] [CharP L 2]
 local notation "ι" => emb L
 variable {I:Type} [Fintype I]
 section
-def lowBase60 (e:ℕ):ℝ:=if e=13 then 3367/100 else if e=14 then 125/2 else 70
-def lowCorePrice62 (e:ℕ):ℝ:=if e=13 then 3267/100 else if e=14 then 123/2 else 69
+variable [pricing : Pricing72]
+
+def lowBase60 (e:ℕ):ℝ:=if e=13 then 1469/50 else if e=14 then (if pricing.useB then 53 else 123/2) else 70
+def lowCorePrice62 (e:ℕ):ℝ:=if e=13 then 1419/50 else if e=14 then (if pricing.useB then 53 else 123/2) else 69
+theorem lowBase60_eq72 (e:ℕ) : lowBase60 e = (price72 e).low := by
+ unfold lowBase60 price72
+ split_ifs <;> rfl
+
+/-- The extra unit for a distant zero can only be used in degree thirteen.
+    In degree fourteen the entire allowance is available to the low site. -/
+theorem lowCoreWithReward72 (e:ℕ) (reward:ℝ)
+    (only13:reward≠0→e=13) (r1:reward≤1) :
+    lowCorePrice62 e + reward ≤ lowBase60 e := by
+ by_cases r0:reward=0
+ ·unfold lowBase60 lowCorePrice62
+  split_ifs <;> linarith only[r0]
+ norm_num [only13 r0,lowCorePrice62,lowBase60]
+ linarith only[r1]
+
+theorem lowCore_le_lowBase72 (e:ℕ) : lowCorePrice62 e ≤ lowBase60 e := by
+ simpa using lowCoreWithReward72 e 0 (by simp) zero_le_one
+
+set_option maxHeartbeats 6000000 in
+/-- At each width, choose the tangent proportional to g. For g ≤ 5
+    the products gH are bounded by the two endpoint inequalities.
+    At width four only g = 1 needs a separate tangent.
+
+    In the tail g ≥ 6, substituting l = 2g/3 makes the terms in
+    gR and g²T proportional to the volume bound multiplied by g.
+    The remaining terms in H and gU are bounded by the unscaled
+    volume since H ≤ R and U ≤ T. For g ≤ 5, use the lower bounds
+    gH ≥ H and gH ≥ 5H - (5-g)W. For g ≥ 2 one may replace the first
+    bound by gH ≥ 2H, using H ≥ 0 for each label projection. -/
 theorem lowPositive60 {e g:ℕ} {S D R T H U:ℝ}
  (hg:0<g) (he:13≤e) (hi:e≤15) (rn:0≤R) (hn:0≤H) (hr:H≤R) (tn:0≤T)
  (ut:U≤T) (dn:0≤D) (vol:3*R+2*(g:ℝ)*T≤e)
  {W ρ F:ℝ} (hw:H≤W) (hu:U≤ρ) (fn:0≤F)
- (kind:(W=1∧ρ=1)∨(W=2∧ρ=5/6)∨(W=3∧ρ=1/2) ∨
-  (W=4∧ρ=1/2∧8≤F)∨(W=4∧ρ=1/2∧3≤D))
+ (kind:(W=1∧ρ=1)∨(W=2∧ρ=5/6)∨(W=3∧ρ=1/2∧lowBase60 e≤lowCorePrice62 e+F) ∨
+  (W=4∧ρ=1/2∧lowBase60 e+unitPrice72 e≤lowCorePrice62 e+F))
  (bd:∀l:ℝ,S≤3*(etaFlex60 e)^2*ρ+6*etaFlex60 e*H+recovery60 e*g-
      (2*(g:ℝ)+D)*R+6*l*(R-zFlex60 e+etaFlex60 e*U)+3*l^2*T):
  S≤lowCorePrice62 e+F:=by
@@ -374,73 +405,41 @@ theorem lowPositive60 {e g:ℕ} {S D R T H U:ℝ}
  have gl:(1:ℝ)≤g:=by exact_mod_cast hg
  by_cases large:6≤g
  ·have gg:(6:ℝ)≤g:=by exact_mod_cast large
-  have ru:ρ≤1:=by rcases kind with ⟨_,rfl⟩|⟨_,rfl⟩|⟨_,rfl⟩|⟨_,rfl,_⟩|⟨_,rfl,_⟩<;>norm_num
+  have ru:ρ≤1:=by rcases kind with ⟨_,rfl⟩|⟨_,rfl⟩|⟨_,rfl,_⟩|⟨_,rfl,_⟩<;>norm_num
   have r:=bd (2/3*g)
   have rr:=mul_nonneg gn rn
-  interval_cases e
+  interval_cases e <;> rcases pricing with ⟨_|_⟩
   all_goals norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r vol gv ⊢;linarith only[gg,r,ru,rr,rn,ut',vol,hr,dr,gv,fn]
  have gh:(g:ℝ)≤5:=by exact_mod_cast (by omega:g≤5)
  have box:=mul_nonneg (sub_nonneg.mpr gh) (sub_nonneg.mpr hw)
  have floor:=mul_nonneg (sub_nonneg.mpr gl) hn
- rcases kind with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl,hf⟩|⟨rfl,rfl,hd⟩
- ·interval_cases e
-  ·have r:=bd (887/1000*g)
-   norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r gv ⊢
-   linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn]
-  ·have r:=bd (847/1000*g)
-   norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r gv ⊢
-   linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn]
-  ·have r:=bd (97/125*g)
-   norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r gv ⊢
-   linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn]
- ·interval_cases e
-  ·have r:=bd (223/200*g)
-   norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r gv ⊢
-   linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn]
-  ·have r:=bd (1049/1000*g)
-   norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r gv ⊢
-   linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn]
-  ·have r:=bd (233/250*g)
-   norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r gv ⊢
-   linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn]
- ·interval_cases e
-  ·have r:=bd (43/25*g)
-   norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r gv ⊢
-   linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn]
-  ·have r:=bd (427/250*g)
-   norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r gv ⊢
-   linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn]
-  ·have r:=bd (1423/1000*g)
-   norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r gv ⊢
-   linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn]
- ·interval_cases e
-  ·have r:=bd (9/5*g)
-   norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r gv ⊢
-   linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn,hf]
-  ·by_cases one:g=1
-   ·subst g
-    have r:=bd (5/2)
-    norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r vol ⊢
-    linarith only[dr,r,hr,hn,hw,hu,vol,hf]
-   have g2:(2:ℝ)≤g:=by exact_mod_cast (by omega:2≤g)
-   have fl2:=mul_nonneg (sub_nonneg.mpr g2) hn
-   have r:=bd (181/100*g)
-   norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r gv ⊢
-   linarith only[g2,gh,dr,gr,gv,r,hr,hn,hw,gu,box,fl2,fn,hf]
-  ·have r:=bd (1937/1000*g)
-   norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r gv ⊢
-   linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn,hf]
- ·have dr':=mul_le_mul_of_nonneg_right hd rn
-  interval_cases e
-  ·have r:=bd (9/5*g)
-   norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r gv ⊢
-   linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn,dr']
-  ·have r:=bd (457/250*g)
-   norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r gv ⊢
-   linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn,dr']
-  ·have r:=bd (473/250*g)
-   norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r gv ⊢
-   linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn,dr']
+ rcases kind with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl,hf⟩|⟨rfl,rfl,hf⟩
+ ·have r:=bd (4/5*g)
+  interval_cases e <;> rcases pricing with ⟨_|_⟩ <;>
+   norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r vol gv ⊢ <;>
+   linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn,ut',vol]
+ ·have r:=bd (g:ℝ)
+  interval_cases e <;> rcases pricing with ⟨_|_⟩ <;>
+   norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r vol gv ⊢ <;>
+   linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn,ut',vol]
+ ·refine le_trans ?_ hf
+  have r:=bd ((if e=13 then 151/100 else 3/2)*g)
+  interval_cases e <;> rcases pricing with ⟨_|_⟩ <;>
+   norm_num[lowBase60,recovery60,zFlex60,etaFlex60] at r vol gv ⊢ <;>
+   linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn,ut',vol]
+ refine le_trans ?_ hf
+ by_cases one:g=1
+ ·subst g
+  have r:=bd (if e=13 then 9/4 else 5/2)
+  interval_cases e <;> rcases pricing with ⟨_|_⟩ <;>
+   norm_num[unitPrice72,lowBase60,recovery60,zFlex60,etaFlex60] at r vol ⊢ <;>
+   linarith only[dr,r,hr,hn,hw,hu,ut,vol]
+ have g2:(2:ℝ)≤g:=by exact_mod_cast (by omega:2≤g)
+ have fl2:=mul_nonneg (sub_nonneg.mpr g2) hn
+ have r:=bd (5/3*g)
+ interval_cases e <;> rcases pricing with ⟨_|_⟩ <;>
+  norm_num[unitPrice72,lowBase60,recovery60,zFlex60,etaFlex60] at r vol gv ⊢ <;>
+  linarith only[g2,gh,dr,gr,gv,r,hr,hn,hw,gu,box,fl2,fn,ut',vol]
 end
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end

@@ -273,9 +273,10 @@ theorem tariff60 [Fintype I] [Infinite L] (cap:∀i,3*a i+V+c*p i≤ M i) (pm:�
 end Repair
 variable {I:Type} {h H B:L[X][X]} {e d:ℕ} {P Q:I→ L[X]}
   {a p k M:I→ℕ} {w c u b g:ℕ} {z:ℝ} {x:L}
+variable [pricing : Pricing72]
 theorem discount60 [Infinite L] [Fintype I] [Nonempty I] (r:Repair h B e P Q a p 4 (2*g) 0 0)
  (bd:∀i,p i=1→a i≤4) (lo:13≤e) (he:e≤15) (le:g≤1) (fan:fan54 P Q p 5):
- scope60 h B e P Q a p g≤6:=by
+ scope60 h B e P Q a p g≤unitPrice72 e:=by
  have cap (i:I):3*a i+2*g+0*p i≤capW a p g 1 i:=by unfold capW capV;omega
  have pm (i:I):2*p i≤capW a p g 1 i:=by unfold capW capV;omega
  have v:=r.tariff60 cap pm fan bd (by intro i;unfold capW;omega)
@@ -285,9 +286,9 @@ theorem discount60 [Infinite L] [Fintype I] [Nonempty I] (r:Repair h B e P Q a p
  have k:=div_mul_cancel₀ (zFlex60 e) n
  unfold scope60
  rcases show g=0∨g=1 by omega with rfl|rfl
- ·interval_cases e<;>norm_num[zFlex60,etaFlex60,recovery60] at v ⊢<;>linarith only[v]
+ ·interval_cases e<;>rcases pricing with ⟨_|_⟩<;>norm_num[zFlex60,etaFlex60,recovery60,unitPrice72] at v ⊢<;>linarith only[v]
  rw[mul_add,show 6*(zFlex60 e/(Fintype.card I:ℝ))*((Fintype.card I:ℝ)*(((2*1:ℕ):ℝ)/3))=4*zFlex60 e by
    rw[←mul_assoc,mul_assoc 6,k];norm_num;ring] at v
- interval_cases e<;>norm_num[zFlex60,etaFlex60,recovery60] at v ⊢<;>linarith only[v]
+ interval_cases e<;>rcases pricing with ⟨_|_⟩<;>norm_num[zFlex60,etaFlex60,recovery60,unitPrice72] at v ⊢<;>linarith only[v]
 end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
 end

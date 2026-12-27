@@ -39,9 +39,9 @@ private theorem flat_degree69 {F:Type*} [Field F] [CharP F 2] (p:F[X]) (pn:p≠0
  exact Int.ofNat_le.mpr (Polynomial.natDegree_le_of_dvd dv pn)
 private theorem flat_finish69 (D:KerD45Data)
   (aCap:((D.gj 2).natDegree:ℤ)≤(D.W_F:ℤ)-5242874)
-  (gateI:1000*((D.W_F:ℤ)-5242874)+1360*((D.n0+D.n1:ℕ):ℤ)<328870001+1053*(D.n3:ℤ))
-  (short39:1000*((D.W_F:ℤ)-5242874)+1302*(2*(D.n0:ℤ)+(D.n1:ℤ))≤314720000+1197*(D.n3:ℤ))
-  (pr:290377*1000000≤1000000*((D.W_F:ℤ)-5242874)+2438450*(D.n0:ℤ)+1219161*(D.n1:ℤ)
+  (gateI:1000*((D.W_F:ℤ)-5242874)+1360*((D.n0+D.n1:ℕ):ℤ)<329792001+1053*(D.n3:ℤ))
+  (short39:1000*((D.W_F:ℤ)-5242874)+1302*(2*(D.n0:ℤ)+(D.n1:ℤ))≤315373000+1197*(D.n3:ℤ))
+  (pr:291111936007≤1000000*((D.W_F:ℤ)-5242874)+2438450*(D.n0:ℤ)+1219161*(D.n1:ℤ)
     -1153087*(D.n3:ℤ)-81240*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)):
   CrossObjective6430 D:=by
  let t:ℤ:=(D.W_F:ℤ)-5242874
@@ -52,7 +52,7 @@ private theorem flat_finish69 (D:KerD45Data)
  unfold CrossObjective6430
  iterate 16 right
  refine ⟨?_,pr⟩
- change 1000*t+1360*l<328870001+1053*(D.n3:ℤ) at gateI
+ change 1000*t+1360*l<329792001+1053*(D.n3:ℤ) at gateI
  have lval:l=(D.n0:ℤ)+D.n1:=by simp[l]
  have n0:0≤(D.n0:ℤ):=by positivity
  have n1:0≤(D.n1:ℤ):=by positivity
@@ -63,7 +63,8 @@ open Flat70 in
 private theorem flat_project (t a k e φ ε z v l n0 n1 ρ T u b ex:ℤ)
   (same:4*ρ=2097152+4*T) (loss:(1048576+φ)-e= -u)
   (bc:b≤2*t-2) (ep:0≤ex)
-  (y:1000000*t+2316888*n0+1158323*n1-1124016*v-98910*z+129*ex<283625*1000000)
+  (y:1000000*t+2316888*n0+1158323*n1-1124016*v-98910*z+129*ex<284116574502)
+  (flat72:10000000*t+23528645*n0+11762710*n1-11343166*v-953879*z+1185*ex<2856836434051)
   (bd:Bound a φ k u ρ T l n1 b z)
   (p:l=n0+n1) (n0p:0≤ n0) (n1p:0≤ n1) (vp:0≤ v) (zp:0≤ z)
   (za:z≤a) (aCap:a≤ t) (ecap:0≤ε) (kcap:k+ε+5≤2*t)
@@ -72,26 +73,31 @@ private theorem flat_project (t a k e φ ε z v l n0 n1 ρ T u b ex:ℤ)
   (cmp:e≤φ+t-4∨e≤2*φ+2*ε-2)
   (comb:2097152+2*φ+8*v+z≤2*e+2*k+8*l+a)
   (more:2097152+2*φ+8*v+n1≤2*e+2*k+8*l+a):
-  290377*1000000≤1000000*t+2438450*n0+1219161*n1-1153087*v-81240*z:=by
+  291111936007≤1000000*t+2438450*n0+1219161*n1-1153087*v-81240*z:=by
  rcases le_max_iff.mp pole with h|h
  ·rcases cmp with h1|h1<;>linarith only[p,n0p,n1p,vp,zp,za,aCap,ecap,kcap,phiCap,Rlo,h,h1,comb,more]
  rcases cmp with h1|h1
  ·linarith only[p,n0p,n1p,vp,zp,za,aCap,ecap,kcap,phiCap,Rlo,h,h1,comb,more]
  unfold Bound at bd
  dsimp only at bd
- rcases bd with w|w|⟨eq,odd71,w|w⟩
+ rcases bd with w|w|⟨eq,odd71,⟨w,step⟩|⟨w,wdeep⟩⟩
  ·linarith only[p,n0p,n1p,zp,aCap,kcap,phiCap,Rlo,h,h1,comb,w,same,loss]
  ·rcases max_choice (2*φ+4*(k+u)) (2*a+6*(k+T)) with f|f
   ·rw[f] at w
    linarith only[p,n0p,n1p,vp,zp,za,aCap,kcap,phiCap,Rlo,h,h1,comb,more,w,same,loss]
   rw[f] at w
-  linarith only[p,n0p,n1p,vp,zp,za,aCap,kcap,phiCap,Rlo,h,h1,comb,more,y,ep,w,same,loss]
- ·linarith only[p,n0p,n1p,vp,zp,za,aCap,kcap,phiCap,Rlo,h,h1,comb,more,eq,odd71,w,same,loss]
- ·rcases le_max_iff.mp w with b1|b1
-  ·rcases le_max_iff.mp b1 with b2|b2
-   ·linarith only[p,n0p,vp,aCap,kcap,phiCap,Rlo,h,h1,comb,eq,b2,bc,same,loss]
-   linarith only[p,n0p,vp,za,kcap,phiCap,Rlo,h,h1,comb,eq,b2,same,loss]
-  linarith only[p,n0p,vp,za,kcap,phiCap,Rlo,h,h1,comb,eq,b1,same,loss]
+  linarith only[p,n0p,n1p,vp,zp,za,aCap,ecap,kcap,phiCap,Rlo,h,h1,comb,more,y,ep,w,same,loss,flat72]
+ ·rcases step with step|⟨D,s₀,h₀⟩
+  ·linarith only[p,n0p,n1p,vp,zp,za,aCap,kcap,phiCap,Rlo,h,h1,comb,more,eq,odd71,w,same,loss,step]
+  rcases le_max_iff.mp h₀ with h₂|h₂
+  ·rcases le_max_iff.mp h₂ with h₃|h₃<;>
+    linarith only[p,n0p,n1p,vp,zp,za,aCap,kcap,phiCap,Rlo,h,h1,comb,more,eq,odd71,w,same,loss,s₀,h₃,bc]
+  linarith only[p,n0p,n1p,vp,zp,za,aCap,kcap,phiCap,Rlo,h,h1,comb,more,eq,odd71,w,same,loss,s₀,h₂]
+ ·rcases max_choice (max (b+2*φ) (7+4*φ)) (2*(a+(k+u)-(k+T))) with high|high <;> rw[high] at w wdeep
+  ·rcases max_choice (b+2*φ) (7+4*φ) with middle|middle <;> rw[middle] at w wdeep
+   ·linarith only[p,n0p,vp,aCap,kcap,phiCap,Rlo,h,h1,comb,eq,w,wdeep,bc,same,loss]
+   linarith only[p,n0p,vp,za,kcap,phiCap,Rlo,h,h1,comb,eq,w,same,loss]
+  linarith only[p,n0p,vp,za,kcap,phiCap,Rlo,h,h1,comb,eq,w,same,loss]
 theorem flat_objective6430 {D:KerD45Data}
   (s:KerD45Syzygy D) (p0:s.P0≠0)
   (p q r:K[X]) (qn:q≠0)
@@ -101,9 +107,11 @@ theorem flat_objective6430 {D:KerD45Data}
   (qd:q.derivative=0) (prod:nativeDifferentiatedProduct D q=0)
   (R T:E) (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<516681)
-  (gateI:1000*((D.W_F:ℤ)-5242874)+1360*((D.n0+D.n1:ℕ):ℤ)<328870001+1053*(D.n3:ℤ))
-  (short39:1000*((D.W_F:ℤ)-5242874)+1302*(2*(D.n0:ℤ)+(D.n1:ℤ))≤314720000+1197*(D.n3:ℤ))
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<518826)
+  (gateI:1000*((D.W_F:ℤ)-5242874)+1360*((D.n0+D.n1:ℕ):ℤ)<329792001+1053*(D.n3:ℤ))
+  (short39:1000*((D.W_F:ℤ)-5242874)+1302*(2*(D.n0:ℤ)+(D.n1:ℤ))≤315373000+1197*(D.n3:ℤ))
+  (flat72:10000000*((D.W_F:ℤ)-5242874)+23528645*(D.n0:ℤ)+11762710*(D.n1:ℤ)-11343166*(D.n3:ℤ)-
+     953879*((B6407ScaledShearPullback.denominator (D.gj 2)).natDegree:ℤ)+1185*(B6407H16Total.nativeExceptional D:ℤ)<2856836434051)
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0):
@@ -267,7 +275,7 @@ theorem flat_objective6430 {D:KerD45Data}
   linarith only[sum1,slots,loss]
  by_contra no
  have y:1000000*t+2316888*(D.n0:ℤ)+1158323*(D.n1:ℤ)-1124016*(D.n3:ℤ)-98910*z+
-    129*(B6407H16Total.nativeExceptional D:ℤ)<283625*1000000:=by
+    129*(B6407H16Total.nativeExceptional D:ℤ)<284116574502:=by
   apply lt_of_not_ge;intro bad;apply no
   unfold CrossObjective6430
   iterate 6 right
@@ -276,7 +284,7 @@ theorem flat_objective6430 {D:KerD45Data}
  have lval:l=(D.n0:ℤ)+D.n1:=by simp[l]
  rw[←lval] at bound
  have pr:=flat_project t a k e φ ε z D.n3 l D.n0 D.n1 ρ _ _ _ _ same loss
-  (native_beta_coefficient_degree bn) (by exact Int.ofNat_nonneg _) y bound lval
+  (native_beta_coefficient_degree bn) (by exact Int.ofNat_nonneg _) y flat72 bound lval
   (by positivity) (by positivity) (by positivity) (by unfold z;positivity)
   (flat_degree69 _ D.g2_ne_zero) aCap (le_max_left _ _) kcap phiCap Rlo' polar cmp combo combo1
  exact no (flat_finish69 D aCap gateI short39 pr)

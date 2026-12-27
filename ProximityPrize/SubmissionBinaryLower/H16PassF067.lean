@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.StableGuard72
 import ProximityPrize.SubmissionBinaryLower.AffineZero68
 import ProximityPrize.SubmissionBinaryLower.Strong53
 
@@ -206,7 +207,7 @@ set_option maxRecDepth 7000
 set_option linter.unusedVariables false
 
 theorem passF067 {x:ℕ→ℚ} {z back joint cr xr sr:ℚ}
- (gate:StableGuard63 x z) (b:Plain53 x z) (ri:wall1RowI x) (le:lossE x)
+ (gate:StableGuard72 x z) (b:Plain53 x z) (ri:wall1RowI x) (le:lossE x)
  (band:Band53 16 ((x 18-x 19)/2) (x 15-2*x 19) joint cr xr)
  (fee:Fee53 .f ((x 18-x 19)/2) (x 15-2*x 19) (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) sr)
  (prices:∀ d:Line53,Eligible53 .f 16 d → 0≤d.total 16 0 0 back 0 (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z) joint cr xr sr)

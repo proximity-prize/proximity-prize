@@ -217,11 +217,11 @@ theorem block_lower (q T H j k u v:ℕ) (hu:u≤v) (h:j+k+2*v≤30000) :
     have w:(T:ℤ)+1-30000*q ≤ len q T j k v:=by unfold len;omega
     rw [e];push_cast;linarith [ih (by omega)]
 
-def gap (j k:ℕ):ℤ:=(newN 25371 j k:ℤ)-newN 25366 j k
+def gap (j k:ℕ):ℤ:=(newN 25367 j k:ℤ)-newN 25362 j k
 theorem gap_sum (j h:ℕ) (he:j+h≤4352):
     2*(∑k∈Finset.range h,gap j k)≤5*h+1:=by
   have e:∑k∈Finset.range h,gap j k =
-      2*h+(newN 25371 j 0:ℤ)-newN 25371 j h:=by
+      2*h+(newN 25367 j 0:ℤ)-newN 25367 j h:=by
     induction h with
     | zero=>simp
     | succ h ih=>
@@ -233,16 +233,16 @@ theorem gap_sum (j h:ℕ) (he:j+h≤4352):
   omega
 
 theorem shared (q T H j k:ℕ) (he:j+k≤4352) (hH:H≤42*q):
-    block q T j k (newN 25371 j k)-block q (T-H) j k (newN 25366 j k) -
+    block q T j k (newN 25367 j k)-block q (T-H) j k (newN 25362 j k) -
     (block q T j k (oldN 12162 j k)-block q (T-H) j k (oldN 12160 j k)) ≤
       (gap j k-2)*(T+1)+610000*q:=by
-  have hu:=block_upper q T H j k (newN 25366 j k) (newN 25371 j k) (by unfold newN;omega)
+  have hu:=block_upper q T H j k (newN 25362 j k) (newN 25367 j k) (by unfold newN;omega)
   have hl:=block_lower q T H j k (oldN 12160 j k) (oldN 12162 j k)
     (by unfold oldN;omega) (by unfold oldN;omega)
   have diff:(oldN 12162 j k:ℤ)-oldN 12160 j k=2:=by unfold oldN;omega
-  have fee:(newN 25366 j k:ℤ)*H≤550000*q:=by
-    have he:=Nat.mul_le_mul (show newN 25366 j k≤13000 by unfold newN;omega) hH
-    exact_mod_cast (show newN 25366 j k *H≤550000*q by omega)
+  have fee:(newN 25362 j k:ℤ)*H≤550000*q:=by
+    have he:=Nat.mul_le_mul (show newN 25362 j k≤13000 by unfold newN;omega) hH
+    exact_mod_cast (show newN 25362 j k *H≤550000*q by omega)
   rw [diff] at hl
   unfold gap
   linarith only [hu,hl,fee]
@@ -267,17 +267,17 @@ def fee (q T H j h:ℕ) (A B:ℕ→ℕ→ℕ) :ℤ :=
   line q T j A (h+1)-line q (T-H) j B h
 
 theorem fee_bound (q T H j h:ℕ) (he:j+h=4352) (hH:H≤42*q):
-    2*(fee q T H j h (newN 25371) (newN 25366)-fee q T H j h (oldN 12162) (oldN 12160))≤
+    2*(fee q T H j h (newN 25367) (newN 25362)-fee q T H j h (oldN 12162) (oldN 12160))≤
     (3*(h:ℤ)-3303)*(T+1)+(1220000*(h:ℤ)+730000000)*q := by
-  have hu:=block_upper q T H j h 0 (newN 25371 j h) (by omega)
+  have hu:=block_upper q T H j h 0 (newN 25367 j h) (by omega)
   have hl:=block_lower q T H j h 0 (oldN 12162 j h) (by omega) (by unfold oldN;omega)
-  have n1:(newN 25371 j h:ℤ)=10510:=by unfold newN;omega
+  have n1:(newN 25367 j h:ℤ)=10508:=by unfold newN;omega
   have n2:(oldN 12162 j h:ℤ)=12162-h:=by unfold oldN;omega
   have z:block q (T-H) j h 0=0:=by simp [block]
   rw[n1,z] at hu
   rw[n2,z] at hl
   push_cast at hu hl
-  have sum:line q T j (newN 25371) h-line q (T-H) j (newN 25366) h-
+  have sum:line q T j (newN 25367) h-line q (T-H) j (newN 25362) h-
       (line q T j (oldN 12162) h-line q (T-H) j (oldN 12160) h) ≤
       ((∑k∈Finset.range h,gap j k)-2*h)*(T+1)+610000*h*q:=by
     have l:=Finset.sum_le_sum (s:=Finset.range h)
@@ -291,7 +291,7 @@ theorem fee_bound (q T H j h:ℕ) (he:j+h=4352) (hH:H≤42*q):
     Finset.sum_range_succ _ _
   unfold fee
   rw[step,step]
-  linarith only[hu,hl,sum,g,show (0:ℤ)≤q by positivity,show (0:ℤ)≤(h:ℤ)*q by positivity]
+  linarith only[hu,hl,sum,g,show (0:ℤ)≤T by positivity,show (0:ℤ)≤q by positivity,show (0:ℤ)≤(h:ℤ)*q by positivity]
 
 theorem fee_sum (q T H r s:ℕ) (hs:r<s) (A B:ℕ→ℕ→ℕ) :
     count s r q T A-count (s-1) r q (T-H) B =
@@ -307,11 +307,11 @@ theorem fee_sum (q T H r s:ℕ) (hs:r<s) (A B:ℕ→ℕ→ℕ) :
   rw [show s-1-h=s-(h+1) by omega]
 
 theorem pay_each (q T H:ℕ) (hH:H≤42*q) :
-    count 4352 952 q T (newN 25371)-count 4351 952 q (T-H) (newN 25366) -
+    count 4352 952 q T (newN 25367)-count 4351 952 q (T-H) (newN 25362) -
     (count 4352 952 q T (oldN 12162)-count 4351 952 q (T-H) (oldN 12160)) ≤
     (3052350:ℤ)*(T+1)+5000000000000*q:=by
   have sumBound (n:ℕ) (hn:n≤3400):
-      4*∑h∈Finset.range n, (fee q T H (4352-h) h (newN 25371) (newN 25366)-
+      4*∑h∈Finset.range n, (fee q T H (4352-h) h (newN 25367) (newN 25362)-
         fee q T H (4352-h) h (oldN 12162) (oldN 12160)) ≤
       (3*(n:ℤ)*(n-1)-6606*n)*(T+1)+(1220000*(n:ℤ)*(n-1)+1460000000*n)*q:=by
     induction n with
@@ -344,8 +344,8 @@ local notation "R" => Polynomial K
 local notation "LP" => LocalPoly (Polynomial K)
 open scoped Classical
 theorem thin_charge (q T H:ℕ) (hH:H≤42*q) :
-    (Fintype.card (Pick (pad 25371) 12162 4352 952 25371 q T):ℤ)-
-      Fintype.card (Pick (pad 25371-2) 12160 4351 952 25366 q (T-H)) ≤
+    (Fintype.card (Pick (pad 25367) 12162 4352 952 25367 q T):ℤ)-
+      Fintype.card (Pick (pad 25367-2) 12160 4351 952 25362 q (T-H)) ≤
     (Fintype.card (Seeds 12162 4352 q T):ℤ)-Fintype.card (Seeds 12160 4351 q (T-H))+
      ((3052350:ℤ)*(T+1)+5000000000000*q):=by
   rw[split_new _ _ _ _ _ _ _ (by decide) (by decide) (by decide) (by decide),
