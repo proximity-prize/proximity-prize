@@ -1,5 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.BetaLocal9aStep63
 
 namespace ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
-def marked70:Rate:=⟨9137000,4567000,4504000,433000,48000,0,77000⟩
+def marked70:Rate:=⟨9056000,4527000,4506000,445000,116000,0,354000⟩
 end ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60

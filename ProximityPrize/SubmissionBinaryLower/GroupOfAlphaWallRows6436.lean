@@ -99,6 +99,7 @@ theorem certificatePole
   (H Z Y:ℤ) (hh:0<H) (hz:Z=H*(e.natDegree:ℤ)) (hy:0≤Y)
   (cap:∀ i:ℕ,4*H*((e*hasseDeriv i J+J*hasseDeriv i e).natDegree:ℤ)≤8*Z+Y) :
   ∃ (k:Branch) (w:E),w≠0 ∧ -(H*ip.ord w)≤Price k Z Y ∧
+   (∀ x:F,k=.d → ((fp x).ord w+2*((fp x).ord f-(fp x).ord (φ J)+(fp x).ord (φ e)))%8=0) ∧
    ∀ x:F,Local k ((fp x).ord (φ J)) ((fp x).ord f) ((fp x).ord (f+1))
     ((fp x).ord (d.d1 f/f)) ((fp x).ord w)∧(1≤(fp x).ord (φ e) → 0≤(fp x).ord w):=by
  let u:=φ J/φ e
@@ -130,7 +131,7 @@ theorem certificatePole
     have h:=p.mul (one_ne_zero:(1:E)≠0) one_ne_zero
     rw[mul_one] at h
     omega
-   refine ⟨.z,1,one_ne_zero,by rw[hperm,mul_zero,neg_zero]; exact le_refl _,?_⟩
+   refine ⟨.z,1,one_ne_zero,by rw[hperm,mul_zero,neg_zero]; exact le_refl _,(fun _ h=>by cases h),?_⟩
    intro x
    refine ⟨?_,fun _ => le_of_eq (hperm _).symm⟩
    refine ⟨hperm _,?_⟩
@@ -147,10 +148,28 @@ theorem certificatePole
    exact zero_local (fp x) s u un du us ds hg dd hd
   ·let w:=A^4*determinant s u/(g s u)^2
    have wn:w≠0:=div_ne_zero (mul_ne_zero (pow_ne_zero 4 hn) dd) (pow_ne_zero 2 hg)
-   refine ⟨.d,w,wn,?_,?_⟩
+   refine ⟨.d,w,wn,?_,?_,?_⟩
    ·have hd : -(4*P) ≤ ip.ord w:=highD.resolve_left wn
     change -(H*ip.ord w)≤8*Z+Y
     linarith only[mul_le_mul_of_nonneg_left hd hh.le,cost]
+   ·intro x _
+    classical
+    have sq:(fp x).ord A%2=0:=by
+     by_contra nz
+     have xt:φ (X-C x)≠0 :=
+      (_root_.map_ne_zero_iff (algebraMap F[X] E) (IsFractionRing.injective F[X] E)).mpr (X_sub_C_ne_zero _)
+     have xv:(fp x).ord (φ (X-C x))=1:=by rw[place,rootMultiplicity_X_sub_C];simp
+     have nz':= ((fp x).odd_derivative d (N.translated_coordinate src x) xt xv hn (by omega)).1
+     have hh:A=d.d1 (φ (J*e)):=by rw[N.map1,hasseDeriv_one]
+     rw[hh,d.second_zero (N.x_coordinate src)] at nz'
+     contradiction
+    obtain ⟨z,hz'⟩:=determinant_eighth_of_detector_zero s u ns ee
+    have zn:z≠0:=by intro h; rw[hz',h,zero_pow (by decide:8≠0)] at dd; contradiction
+    have ur:(fp x).ord u=(fp x).ord (φ J)-(fp x).ord (φ e):=(fp x).div hJ he
+    unfold w
+    rw[(fp x).mul un hg,(fp x).div (mul_ne_zero (pow_ne_zero 4 hn) dd) (pow_ne_zero 2 hg),
+     (fp x).mul (pow_ne_zero 4 hn) dd,(fp x).pow hn,(fp x).pow hg,hz',(fp x).pow zn]
+    omega
    intro x
    obtain ⟨_,low,_,pole,reg,_,unit⟩:=localcap x
    refine ⟨?_,fun h => (pole h).2.resolve_left wn⟩
@@ -169,7 +188,7 @@ theorem certificatePole
    exact ⟨u0,u1,u3⟩
  ·let w:=A^8*detector s u/(g s u)^2
   have wn:w≠0:=div_ne_zero (mul_ne_zero (pow_ne_zero 8 hn) ee) (pow_ne_zero 2 hg)
-  refine ⟨.e,w,wn,?_,?_⟩
+  refine ⟨.e,w,wn,?_,(fun _ h=>by cases h),?_⟩
   ·have he' : -(8*P) ≤ ip.ord w:=highE.resolve_left wn
    change -(H*ip.ord w)≤16*Z+2*Y
    linarith only[mul_le_mul_of_nonneg_left he' hh.le,cost]
@@ -201,6 +220,7 @@ theorem native_certificate39 (J e:F[X]) (hJ:J≠0) (he:e≠0)
   (H Z Y:ℤ) (hh:0<H) (hz:Z=H*(e.natDegree:ℤ)) (hy:0≤Y)
   (cap:∀ i:ℕ,4*H*((e*hasseDeriv i J+J*hasseDeriv i e).natDegree:ℤ)≤8*Z+Y) :
   ∃ (k:Branch) (w:E),w≠0∧H*spatialDegree w≤Price k Z Y ∧
+   (∀ x:F,k=.d → (ord x w+2*(ord x f-(J.rootMultiplicity x:ℤ)+(e.rootMultiplicity x:ℤ)))%8=0) ∧
    ∀ x:F,Local k (J.rootMultiplicity x:ℤ) (ord x f) (ord x (f+1))
     (ord x (rationalDerivative f/f)) (ord x w)∧(1≤(e.rootMultiplicity x:ℤ) → 0≤ord x w):=by
  obtain ⟨d,N⟩:=native_exists F
@@ -215,12 +235,16 @@ theorem native_certificate39 (J e:F[X]) (hJ:J≠0) (he:e≠0)
   congrArg Neg.neg (spatialDegree_algebraMap a)
  have ep (x:F) (a:F[X]):(finite x).ord (φ a)=(a.rootMultiplicity x:ℤ) :=
   ord_algebraMap x a
- obtain ⟨k,w,wn,deg,localBounds⟩:=N.certificatePole rational_square_parity
+ obtain ⟨k,w,wn,deg,div72,localBounds⟩:=N.certificatePole rational_square_parity
   (infinity F) ip finite ep J e (hx J hJ) (hx e he) ha
   (fun x => by rw[ep,ep]; exact cop x) f fn (by rwa [heq]) H Z Y hh hz hy cap
- refine ⟨k,w,wn,?_,?_⟩
+ refine ⟨k,w,wn,?_,?_,?_⟩
  ·change -(H * -spatialDegree w)≤_ at deg
   simpa only [mul_neg,neg_neg] using deg
+ ·intro x h
+  have dx:=div72 x h
+  rw[ep,ep] at dx
+  exact dx
  ·intro x
   have L:=localBounds x
   rw[ep,heq,ep] at L

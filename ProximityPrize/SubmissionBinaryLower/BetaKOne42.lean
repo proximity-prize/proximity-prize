@@ -456,7 +456,10 @@ theorem native_beta_exterior_orders_and_pole_bounds {D:KerD45Data} {S:KerD45Syzy
     BetaExteriorPoleBound (((D.gj 2).map jK).rootMultiplicity x) (((D.gj 1).map jK).rootMultiplicity x)
      (ord x (extend jK data.R)) ((data.source.map jK).rootMultiplicity x)) ∧
    20*(-ord x (extend jK data.R))≤7*(((D.gj 2).map jK).rootMultiplicity x:ℤ)
-     +16*((data.d.map jK).rootMultiplicity x:ℤ)+20:=by
+     +16*((data.d.map jK).rootMultiplicity x:ℤ)+20 ∧
+   (12*(-ord x (extend jK data.R))≤4*(((D.gj 2).map jK).rootMultiplicity x:ℤ)+9 ∨
+    20*(-ord x (extend jK data.R))+3*(((D.gj 1).map jK).rootMultiplicity x:ℤ)≤
+     7*(((D.gj 2).map jK).rootMultiplicity x:ℤ)+16*((data.d.map jK).rootMultiplicity x:ℤ)+10):=by
  let A:=(D.gj 2).map jK
  let B:=(D.gj 1).map jK
  let C0:=(D.gj 0).map jK
@@ -670,7 +673,9 @@ theorem native_beta_exterior_orders_and_pole_bounds {D:KerD45Data} {S:KerD45Syzy
    have b:=poles h
    change d.rootMultiplicity x=0 at td
    simpa only[td,Nat.cast_zero,mul_zero,add_zero,BetaExteriorPoleBound] using b
- change 20*(-ord x rho)≤7*(A.rootMultiplicity x:ℤ)+16*(d.rootMultiplicity x:ℤ)+20
+ change 20*(-ord x rho)≤7*(A.rootMultiplicity x:ℤ)+16*(d.rootMultiplicity x:ℤ)+20 ∧
+   (12*(-ord x rho)≤4*(A.rootMultiplicity x:ℤ)+9 ∨
+    20*(-ord x rho)+3*(B.rootMultiplicity x:ℤ)≤7*(A.rootMultiplicity x:ℤ)+16*(d.rootMultiplicity x:ℤ)+10)
  by_cases h:ord x rho<0
  · have g:=poles h
    have y: (src.rootMultiplicity x:ℤ)≤1:=by exact_mod_cast yBound

@@ -610,6 +610,8 @@ structure NativeAt {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q)
  oddStable: ∀ i j,j=3∨j=5 →
   ((D.f0.map (evalRingHom (BinaryIRSProfile.domain i))).coeff j=0 ↔
    (evalXAt (f.F.coeff 0) (BinaryIRSProfile.domain i)).coeff j=0)
+ shift4Stable72: ∀ i,((taylor (D.y i) (D.f0.map (evalRingHom (BinaryIRSProfile.domain i)))).coeff 4=0 ↔
+   (taylor (linePow u₀ u₁ q i) (evalXAt (f.F.coeff 0) (BinaryIRSProfile.domain i))).coeff 4=0)
  oddStable4: ∀ i,((D.f0.map (evalRingHom (BinaryIRSProfile.domain i))).coeff 4=0 ↔
    (evalXAt (f.F.coeff 0) (BinaryIRSProfile.domain i)).coeff 4=0)
  forcedFits: ∀ i,D.k i=3→i∈D.Az
@@ -624,12 +626,12 @@ private theorem fibre_swap {F:Type*} [Field F] (g:BiPoly (Polynomial F)) (x z:F)
  simpa only [evalXAt,evalZBiPoly,Polynomial.coeff_map,Polynomial.coe_mapRingHom,
   Polynomial.coe_evalRingHom,eval_C] using
   (Polynomial.eval_map_apply (p:=g.coeff j) (evalRingHom z) (C x)).symm
-private theorem odd_seed_cap {u₀ u₁:I→ K} {q H:ℕ} (f:Model u₀ u₁ q)
+private theorem seed_cap72 {u₀ u₁:I→ K} {q H:ℕ} (f:Model u₀ u₁ q)
   (height:mixed q f.F≤ H) (x:K) (j:ℕ):
-  ((evalXAt (f.F.coeff 0) x).coeff j).natDegree≤ H:=by
+  ((evalXAt (f.F.coeff 0) x).coeff j).natDegree≤ H-q*j:=by
  let g:=evalXAt (f.F.coeff 0) x
  let b:=(f.F.coeff 0).coeff j
- change (g.coeff j).natDegree≤ H
+ change (g.coeff j).natDegree≤ H-q*j
  rw[show g.coeff j=Polynomial.eval (C x) b by
   unfold g at ⊢
   simp only[evalXAt,coeff_map,Polynomial.coe_evalRingHom]
@@ -642,7 +644,29 @@ private theorem odd_seed_cap {u₀ u₁:I→ K} {q H:ℕ} (f:Model u₀ u₁ q)
  rw[hp,add_zero]
  by_cases n:b.coeff k=0
  ·simp[n]
- exact ((mixed_le_iff q H f.F).mp height 0 j k n).trans' (Nat.le_add_right _ _)
+ exact Nat.le_sub_of_add_le (by simpa using (mixed_le_iff q H f.F).mp height 0 j k n)
+private theorem moved_seed_cap72 {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q)
+  (ht:mixed q f.F≤42*q) (i:I):
+  ((taylor (linePow u₀ u₁ q i) (evalXAt (f.F.coeff 0) (BinaryIRSProfile.domain i))).coeff 4).natDegree≤38*q:=by
+ let a:=evalXAt (f.F.coeff 0) (BinaryIRSProfile.domain i)
+ let l:=linePow u₀ u₁ q i
+ have hd:a.natDegree<6:=Nat.lt_succ_of_le (natDegree_map_le.trans (f.degree 0))
+ have ha (j:ℕ):(a.coeff j).natDegree≤42*q-q*j:=seed_cap72 f ht _ j
+ have hl:l.natDegree≤q:=B6407HybridP64.linePow_natDegree_le _ _ _ _
+ have h:(taylor l a).coeff 4=∑ j∈Finset.range 6,a.coeff j*(l^(j-4)*(j.choose 4:K[X])):=by
+  nth_rw 1 [a.as_sum_range' 6 hd]
+  simp only[map_sum,Polynomial.finsetSum_coeff,taylor_monomial,coeff_C_mul,coeff_X_add_C_pow]
+ change ((taylor l a).coeff 4).natDegree≤38*q
+ rw[h]
+ apply natDegree_sum_le_of_forall_le
+ intro j hj
+ by_cases small:j<4
+ ·simp[Nat.choose_eq_zero_of_lt small]
+ have low:4≤j:=by omega
+ have high:j≤5:=by have k:=Finset.mem_range.mp hj;omega
+ refine natDegree_mul_le.trans (Nat.add_le_add (ha j) natDegree_mul_le |>.trans ?_)
+ rw[natDegree_pow,natDegree_natCast,add_zero]
+ interval_cases j <;> norm_num <;> omega
 private theorem slope_seed_cap {u₀ u₁:I→ K} {q H:ℕ} (f:Model u₀ u₁ q)
   (height:mixed q f.F≤ H) (x:K):
   (evalXAt (f.F.coeff 1) x).leadingCoeff.natDegree≤ H:=by
@@ -675,6 +699,17 @@ private theorem roots_union_count (p:I→ K[X]) (q:ℕ)
  calc
   _ ≤ ∑ i:I,(p i).roots.toFinset.card:=Finset.card_biUnion_le
   _ ≤ ∑ _i:I,42*q:=by
+   apply Finset.sum_le_sum
+   intro i _
+   exact (Multiset.toFinset_card_le _).trans ((card_roots' _).trans (h i))
+  _=_:=by simp[BinaryIRSProfile.card_index,nsmul_eq_mul]
+private theorem roots_union72 (p:I→ K[X]) (q:ℕ)
+  (h: ∀ i,(p i).natDegree≤q):
+  (Finset.univ.biUnion fun i=> (p i).roots.toFinset).card≤2097152*(q):=by
+ classical
+ calc
+  _ ≤ ∑ i:I,(p i).roots.toFinset.card:=Finset.card_biUnion_le
+  _ ≤ ∑ _i:I,q:=by
    apply Finset.sum_le_sum
    intro i _
    exact (Multiset.toFinset_card_le _).trans ((card_roots' _).trans (h i))
@@ -774,22 +809,27 @@ theorem retained_supply {u₀ u₁:I→ K} {q:ℕ} (hq:q=1∨q=2) (f:Model u₀ 
   (degZ_resultant_biPoly_le f₀ f₁ 5 4 1902 h0 h1) S
  let test (j:ℕ) (i:I):=(evalXAt f₀ (BinaryIRSProfile.domain i)).coeff j
  let forbid (j:ℕ):=Finset.univ.biUnion fun i=> (test j i).roots.toFinset
- have size (j:ℕ):(forbid j).card≤2097152*(42*q):=
-  roots_union_count (test j) q (fun i=> odd_seed_cap f ht _ _)
+ have size (j:ℕ):(forbid j).card≤2097152*(42*q-q*j):=
+  roots_union72 (test j) _ (fun i=> seed_cap72 f ht _ _)
+ let moved (i:I):=(taylor (linePow u₀ u₁ q i) (evalXAt f₀ (BinaryIRSProfile.domain i))).coeff 4
+ let movedBad:=Finset.univ.biUnion fun i=> (moved i).roots.toFinset
+ have cm:movedBad.card≤2097152*(38*q):=roots_union72 moved _ (moved_seed_cap72 f ht)
  let main:=(B₀∪B₁)∪(B₂∪B₃)
- let E:=main∪((forbid 3∪forbid 5)∪forbid 4)
+ let E:=main∪((forbid 3∪forbid 5)∪(forbid 4∪movedBad))
  refine ⟨E,?_,?_⟩
  ·have e:=(Finset.card_union_le (B₀∪B₁) (B₂∪B₃)).trans
    (Nat.add_le_add (Finset.card_union_le B₀ B₁) (Finset.card_union_le B₂ B₃))
   change main.card≤_ at e
-  have e':E.card≤main.card+((2097152*(42*q)+2097152*(42*q))+2097152*(42*q)):=by
+  have e':E.card≤main.card+((2097152*(42*q-q*3)+2097152*(42*q-q*5))+
+    (2097152*(42*q-q*4)+2097152*(38*q))):=by
    exact (Finset.card_union_le _ _).trans (Nat.add_le_add_left
     ((Finset.card_union_le _ _).trans (Nat.add_le_add
-     ((Finset.card_union_le _ _).trans (Nat.add_le_add (size 3) (size 5))) (size 4))) _)
+     ((Finset.card_union_le _ _).trans (Nat.add_le_add (size 3) (size 5)))
+     ((Finset.card_union_le _ _).trans (Nat.add_le_add (size 4) cm)))) _)
   omega
  intro z hz
  have mem:=(Finset.mem_sdiff.mp hz).1
- have outside:z ∉ main∪((forbid 3∪forbid 5)∪forbid 4):=(Finset.mem_sdiff.mp hz).2
+ have outside:z ∉ main∪((forbid 3∪forbid 5)∪(forbid 4∪movedBad)):=(Finset.mem_sdiff.mp hz).2
  simp only[Finset.mem_union,not_or] at outside
  have out:=outside.1
  have no (j:ℕ) (hj:j=3∨j=5):z ∉ forbid j:=by
@@ -843,7 +883,7 @@ theorem retained_supply {u₀ u₁:I→ K} {q:ℕ} (hq:q=1∨q=2) (f:Model u₀ 
     rw[eq₁,←fibre_swap]
     apply natDegree_map_of_leadingCoeff_ne_zero
     simpa only [β,ite_eq_right reg,Polynomial.coe_evalRingHom] using live₁ i,
-  oddStable:=?_,oddStable4:=?_,
+  oddStable:=?_,shift4Stable72:=?_,oddStable4:=?_,
   primitiveFibre:=?_,forcedFits:=?_,fullFits:=fun i=> agree z mem i }⟩
  ·intro i
   by_cases ex:exceptional f i
@@ -858,11 +898,21 @@ theorem retained_supply {u₀ u₁:I→ K} {q:ℕ} (hq:q=1∨q=2) (f:Model u₀ 
    by_contra hn
    exact live_of_no_union_root (test j) z (no j hj) i hn h,fun h=> by rw[h,eval_zero]⟩
  ·intro i
+  rw[eq₀,←fibre_swap]
+  have ey:D.y i=evalRingHom z (linePow u₀ u₁ q i):=by
+   rw[Polynomial.coe_evalRingHom,B6407HybridP64.eval_linePow]
+   rfl
+  rw[ey,←Polynomial.map_taylor,coeff_map,Polynomial.coe_evalRingHom]
+  change (moved i).eval z=0↔moved i=0
+  exact ⟨fun h=> by
+   by_contra hn
+   exact live_of_no_union_root moved z outside.2.2.2 i hn h,fun h=> by rw[h,eval_zero]⟩
+ ·intro i
   rw[eq₀,←fibre_swap,coeff_map,Polynomial.coe_evalRingHom]
   change (test 4 i).eval z=0↔test 4 i=0
   exact ⟨fun h=> by
    by_contra hn
-   exact live_of_no_union_root (test 4) z outside.2.2 i hn h,fun h=> by rw[h,eval_zero]⟩
+   exact live_of_no_union_root (test 4) z outside.2.2.1 i hn h,fun h=> by rw[h,eval_zero]⟩
  ·intro i th
   have t:f.k i=3:=by rw[←d.property.2.1];exact th
   have be:=order_three_exceptional f i t
@@ -956,18 +1006,18 @@ local notation (priority := high) "X" => Polynomial.X
 structure ResidualWindow {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q):Prop where
  lower:5242874≤ f.WF
  upper:f.WF<5872020
- weightCap:f.WF≤5659000
+ weightCap:f.WF≤5661500
  seed:wYZ q f.F≤1902
  height:mixed q f.F≤42*q
- charge:B6407LabelAlphabet.charge f<265200
+ charge:B6407LabelAlphabet.charge f<268689
 theorem gap_native (D:KerD45Data):
   G_val D.W_F D.k D.Az=(D.W_F:ℤ)-1048574-(D.a1+3*D.a2+5*D.a3:ℕ)+(D.a0:ℤ):=by
  unfold G_val
  simp only[KerD45Data.a0,KerD45Data.a1,KerD45Data.a2,KerD45Data.a3]
  rfl
 private theorem weight_from_shell (D:KerD45Data) (few:D.Az.card≤1483004)
-  (gap:G_val D.W_F D.k D.Az<78501):
-  D.W_F≤5576086+2*D.n3:=by
+  (gap:G_val D.W_F D.k D.Az<79501):
+  D.W_F≤5577086+2*D.n3:=by
  have a:=D.a_sum_eq_card
  have b:=D.a_le_n.2.2.2
  rw[gap_native] at gap
@@ -987,19 +1037,19 @@ structure LowRepresentative {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
   {z:K} {P:K[X]} {Az:Finset I} (d:NativeAt f z P Az):Prop where
  shell:d.D.Az.card≤1483004
  gapLo:0≤ G_val d.D.W_F d.D.k d.D.Az
- gapHi:G_val d.D.W_F d.D.k d.D.Az≤78500
+ gapHi:G_val d.D.W_F d.D.k d.D.Az≤79500
  density:2*(d.D.W_F:ℤ)-6*wY+2< B6407Density.density d.D.k d.D.Az
  orderCap: ∀ i,d.D.k i≤3
- weightHi:d.D.W_F≤5576086+2*d.D.n3
- n3Cap:d.D.n3≤88400
- degreeHi:d.D.W_F≤5659000
+ weightHi:d.D.W_F≤5577086+2*d.D.n3
+ n3Cap:d.D.n3≤89563
+ degreeHi:d.D.W_F≤5661500
 theorem make_low_representative {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
   {z:K} {P:K[X]} {Az:Finset I} (window:ResidualWindow f) (d:NativeAt f z P Az)
-  (low:Az.card<1483005) (gap:G_val f.WF f.k Az<78501)
+  (low:Az.card<1483005) (gap:G_val f.WF f.k Az<79501)
   (dense:2*(f.WF:ℤ)-6*wY+2< B6407Density.density f.k Az):
   LowRepresentative d:=by
  have low':d.D.Az.card≤1483004:=by rw[d.fitSet];omega
- have gp:G_val d.D.W_F d.D.k d.D.Az<78501:=by rw[d.weight,d.orders,d.fitSet];exact gap
+ have gp:G_val d.D.W_F d.D.k d.D.Az<79501:=by rw[d.weight,d.orders,d.fitSet];exact gap
  have dense':2*(d.D.W_F:ℤ)-6*wY+2< B6407Density.density d.D.k d.D.Az:=by
   rw[d.weight,d.orders,d.fitSet]
   exact dense
@@ -1013,12 +1063,12 @@ theorem make_low_representative {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
   simp only[Finset.mem_filter,Finset.mem_univ,true_and,←d.orders]
   have cap:=kcap i
   omega
- have n3cap:d.D.n3≤88400:=by
+ have n3cap:d.D.n3≤89563:=by
   have a:=window.charge
   unfold B6407LabelAlphabet.charge at a
   omega
  have hi:=weight_from_shell d.D low' gp
- have degHi:d.D.W_F≤5659000:=d.weight.symm ▸ window.weightCap
+ have degHi:d.D.W_F≤5661500:=d.weight.symm ▸ window.weightCap
  exact ⟨low',nonnegative_gap d.D,by omega,dense',kcap,hi,n3cap,degHi⟩
 theorem native_plane_or_escape (D:KerD45Data)
   (detLoad:3*D.W_F-8*wY+1<2*(∑ i:I,detOrd (D.k i)))
@@ -1062,7 +1112,7 @@ local notation "I" => BinaryIRSProfile.Index
 structure GeometricRepresentative {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
   {z:K} {P:K[X]} {Az:Finset I} (d:NativeAt f z P Az):Prop where
  gapLo:0≤ G_val d.D.W_F d.D.k d.D.Az
- degreeHi:d.D.W_F≤5659000
+ degreeHi:d.D.W_F≤5661500
  orderCap: ∀ i,d.D.k i≤3
 end ProximityPrize.SubmissionBinaryLower.B6407NativeLabelAssembly
 namespace ProximityPrize.SubmissionBinaryLower.B6407ExactP0Weight

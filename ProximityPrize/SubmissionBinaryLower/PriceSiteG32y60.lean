@@ -840,7 +840,7 @@ theorem rG32y62p6:Rules53 .g 32 ⟨5643263,5643263,-5622896,1441668,3363116,-337
    ·exact Int.not_lt.mp fun ζ=>FQ.f17 frk12 6 ζ h.q.hc h.q.he.1 h.q.ha h.q.hK h.pay.pos h.pay.pole.1 h.pay.floor un uv lev hg ie h.q.hL h.q.hX y s0h0
    ·exact Int.not_lt.mp fun ζ=>FQ.f17 frk12 7 ζ h.q.hc h.q.he.1 h.q.hi h.q.hv.1 h.q.ha h.b0 h.so h.pay.pos h.pay.pole.1 uv lev hg h.q.hL h.q.hX re2 y s0h0
   ·rcases (show G=H ∨ 2*H≤G by rcases h.bucket hg with x|x|x|x<;>clear * - x lev<;>omega) with g|g
-   ·have yx:=sx g t
+   ·have yx:=sx.1 g t
     rcases alt with s0h0|s0h0
     ·exact Int.not_lt.mp fun ζ=>FQ.f16 frk10 18 ζ h.q.hc h.q.he.1 h.q.hi h.b0 h.pay.pos h.pay.pole.1 un uv lev hg h.q.hL co t y yx s0h0
     ·exact Int.not_lt.mp fun ζ=>FQ.f17 frk12 8 ζ h.q.hc h.q.he.1 h.q.hi h.q.hv.1 h.q.ha h.b0 h.so h.pay.pos h.pay.pole.1 av hg h.q.hL rg t y yx s0h0
@@ -1031,7 +1031,7 @@ theorem rG32y62p7:Rules53 .g 32 ⟨5826126,5826126,-6570735,1880284,3574810,-545
    ·exact Int.not_lt.mp fun ζ=>FQ.f17 frk13 25 ζ h.q.hc h.q.he.1 h.q.hi h.q.ha h.q.hK h.pay.pos h.pay.pole.1 h.pay.floor un uv lev hg h.q.hL h.q.hX y s0h0
    ·exact Int.not_lt.mp fun ζ=>FQ.f17 frk13 26 ζ h.q.hc h.q.he.1 h.q.hi h.q.hv.1 h.q.ha h.b0 h.so h.pay.pos h.pay.pole.1 uv lev hg h.q.hL h.q.hX re2 y s0h0
   ·rcases (show G=H ∨ 2*H≤G by rcases h.bucket hg with x|x|x|x<;>clear * - x lev<;>omega) with g|g
-   ·have yx:=sx g t
+   ·have yx:=sx.1 g t
     rcases alt with s0h0|s0h0
     ·exact Int.not_lt.mp fun ζ=>FQ.f16 frk11 11 ζ h.q.hc h.q.he.1 h.q.hv.2 h.b0 h.pay.pos h.pay.pole.1 uv lev hg h.q.hL co lb t y yx s0h0
     ·exact Int.not_lt.mp fun ζ=>FQ.f17 frk13 27 ζ h.q.hc h.q.he.1 h.q.hi h.q.hv.1 h.q.ha h.b0 h.so h.pay.pos h.pay.pole.1 av hg h.q.hL rg t y yx s0h0

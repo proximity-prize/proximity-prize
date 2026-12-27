@@ -1,6 +1,37 @@
+import ProximityPrize.SubmissionBinaryLower.TEdgePart2x70
 import ProximityPrize.SubmissionBinaryLower.TJoin60
 import ProximityPrize.SubmissionBinaryLower.TEdgeBonus70
-import ProximityPrize.SubmissionBinaryLower.TEdgePaid70
+set_option Elab.async false
+
+section
+set_option linter.all false
+set_option maxHeartbeats 3700000
+set_option maxRecDepth 7600
+namespace ProximityPrize.SubmissionBinaryLower.T60
+open AlphaTerminalLog6430
+
+theorem edgePaid70 {x:ℕ→ℚ} {h H y m:ℤ} {db dp:ℕ} {fund:ℚ}
+ (ac:EdgeLedger70 x h H y m db dp fund) (rg:EdgeRange70 H y m):EdgeBill70 x db dp fund:=by
+ rcases rg with row|row|row|row|row|row|row|row|row|row|row|row|row|row|row|row
+ ·exact edgeAccount0x70 ac row
+ ·exact edgeAccount1x70 ac row
+ ·exact edgeAccount2x70 ac row
+ ·exact edgeAccount3x70 ac row
+ ·exact edgeAccount4x70 ac row
+ ·exact edgeAccount5x70 ac row
+ ·exact edgeAccount6x70 ac row
+ ·exact edgeAccount7x70 ac row
+ ·exact edgeAccount8x70 ac row
+ ·exact edgeAccount9x70 ac row
+ ·exact edgeAccount10x70 ac row
+ ·exact edgeAccount11x70 ac row
+ ·exact edgeAccount12x70 ac row
+ ·exact edgeAccount13x70 ac row
+ ·exact edgeAccount14x70 ac row
+ ·exact edgeAccount15x70 ac row
+end ProximityPrize.SubmissionBinaryLower.T60
+end
+
 set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open AlphaTerminalLog6430 B6430Wall1R B6430Wall1Hasse2
@@ -165,12 +196,20 @@ theorem edge_bypass70 (data:A.TerminalData B r) (input:NativeInputs A r)
      source_coordinate (A:=A) (B:=B) (r:=r)] at pp
   push_cast
   linarith only[pp]
- have ledger:EdgeLedger70 (terminalCoordinates A B r) h H y m cut.natDegree pole.natDegree:=by
-  refine ⟨?_,ye,hh,ht,B6444Jet.jointDirect53 _ _ _⟩
-  intro q proof
-  refine ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,ac,dn,bc,?_⟩
+ have ledger:EdgeLedger70 (terminalCoordinates A B r) h H y m cut.natDegree pole.natDegree (rebate49 D cut pole):=by
+  refine ⟨?_,?_,ye,hh,ht,B6444Jet.jointDirect53 _ _ _⟩
+  ·intro q proof
+   refine ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,ac,dn,bc,?_⟩
+   have pp:=Finset.sum_le_sum (s:=sites) (fun x _ =>
+     edge_at70 data input cut pole T₀ (moved data) j l q proof hl lj J e Jn en gPow dPow root hdr hf x (bp x))
+   simp only[EdgeRate70.due,EdgeRate70.value,Finset.sum_sub_distrib,Finset.sum_add_distrib,
+     ← Finset.mul_sum,cs,ps] at pp
+   exact pp
+  intro q price proof
+  refine ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,(∑x∈sites,(refund49 D cut pole x:ℤ)),_,ac,dn,bc,?_,?_⟩
+  ·exact_mod_cast refund49_sum D cut pole sites
   have pp:=Finset.sum_le_sum (s:=sites) (fun x _ =>
-    edge_at70 data input cut pole T₀ (moved data) j l q proof hl lj J e Jn en gPow dPow root hdr hf x (bp x))
+    edge_at72 data input cut pole T₀ (moved data) j l q price proof hl lj J e Jn en gPow dPow root hdr hf x (bp x))
   simp only[EdgeRate70.due,EdgeRate70.value,Finset.sum_sub_distrib,Finset.sum_add_distrib,
     ← Finset.mul_sum,cs,ps] at pp
   exact pp
