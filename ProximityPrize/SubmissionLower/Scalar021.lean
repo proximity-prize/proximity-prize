@@ -50,7 +50,7 @@ variable {b₀ u₀ : ℕ} {w₀ : K → ℕ} {a₀ : ℚ}
   [CharP E 2130706433]
 
 def stripFee (s v : ℕ) : ℕ :=
-  if v ≤ s ∧ 25 ≤ v ∧ s ≤ 438 ∧ 79400 ≤ Trace.pulse v then Trace.pulse v * 74879 + 117200 else 7650000000
+  if v ≤ s ∧ 25 ≤ v ∧ s ≤ 438 ∧ 77750 ≤ Trace.slim s v then Trace.slim s v * 74950 + 117300 else 7655000000
 
 theorem stripFee_pos (s v : ℕ) : 0 < stripFee s v := by
   unfold stripFee
@@ -62,7 +62,7 @@ theorem plane_strip (hm : Model B₀ R b₀ u₀)
     (hvar : i₀ ∈ R.vars) (ha : active R i₀) (hi : i₀ < 3)
     (hz : ∀ z ∈ T, ∀ i : Coord, i₀ < i → j₀ z i = 0)
     (hs : Speeds B₀ 6 s v₀) (hb : 2*(b₀-1) ≤ s) (hw : 2*(u₀-i₀.val)+1 ≤ v₀)
-    (hdeg : b₀ ≤ 220) (hR : ShortEq k R) :
+    (hdeg : b₀ ≤ 229) (hR : ShortEq k R) :
     RateCap (B₀.chart E) (Ideal.span {R}) T j₀ (fun _ => 1) 2 ((stripFee s v₀:ℚ)/(6:ℚ)^2) := by
   have hl : Law R i₀ b₀ u₀ := ⟨hm.law.ordinary,hm.law.index,ha⟩
   have hβ := hr.bounds.2.2.2.2.2.2.2.2.2.1
@@ -73,15 +73,15 @@ theorem plane_strip (hm : Model B₀ R b₀ u₀)
   intro P hP hprime hdim
   let U := incident P T j₀
   let C₀ := (r.c+1:ℚ)/6
-  have hpos : 0 < (Trace.pulse v₀:ℚ) := by
-    exact_mod_cast (show 0 < Trace.pulse v₀ by have := (Trace.base_pulse v₀).1; omega)
-  let A : ℚ := if v₀ ≤ s ∧ 25 ≤ v₀ ∧ s ≤ 438 ∧ 79400 ≤ Trace.pulse v₀ then ((Trace.pulse v₀:ℚ)*74879)/6^2 else C₀*((r.surface:ℚ)/6)
-  have hc' : (r.c:ℚ)+1 ≤ 117200 := by exact_mod_cast (show r.c+1 ≤ 117200 by have := hr.tight;omega)
+  have hpos : 0 < (Trace.slim s v₀:ℚ) := by
+    exact_mod_cast (show 0 < Trace.slim s v₀ by have := (Trace.slim_base s v₀).1; omega)
+  let A : ℚ := if v₀ ≤ s ∧ 25 ≤ v₀ ∧ s ≤ 438 ∧ 77750 ≤ Trace.slim s v₀ then ((Trace.slim s v₀:ℚ)*74950)/6^2 else C₀*((r.surface:ℚ)/6)
+  have hc' : (r.c:ℚ)+1 ≤ 117300 := by exact_mod_cast (show r.c+1 ≤ 117300 by have := hr.tight;omega)
   have ha' : C₀*(49584/6) ≤ A := by
     unfold A
     split
     · rename_i hcost
-      have hmin : (79400:ℚ) ≤ Trace.pulse v₀ := by exact_mod_cast hcost.2.2.2
+      have hmin : (77750:ℚ) ≤ Trace.slim s v₀ := by exact_mod_cast hcost.2.2.2
       unfold C₀
       linarith only [hc',hmin]
     exact mul_le_mul_of_nonneg_left (div_le_div_of_nonneg_right
@@ -165,15 +165,15 @@ theorem plane_strip (hm : Model B₀ R b₀ u₀)
       rw [hs.first,mul_one]
       exact hwidth
     apply hneq
-    by_cases hsp : v₀ ≤ s ∧ 25 ≤ v₀ ∧ s ≤ 438 ∧ 79400 ≤ Trace.pulse v₀
+    by_cases hsp : v₀ ≤ s ∧ 25 ≤ v₀ ∧ s ≤ 438 ∧ 77750 ≤ Trace.slim s v₀
     · have hc₂ := Trace.scalar_rate hj' hs hι hd.deriv hd.char hr (by omega) hd.upper (by decide)
         (by decide) hwidth hsp.1 hsp.2.1 hsp.2.2.1 hsp.2.2.2 hprime hdim h₃ htan h₁ h₂ hreg hbase hm.prime
         (hm.law.ordinary.trans hdeg) hR ha (fun z hz => (mem_filter.mp hz).2) hneq
-      have hm' : ((Trace.pulse v₀:ℚ)/(6:ℚ))*(r.surface/6) ≤ A := by
-        rw [show A = ((Trace.pulse v₀:ℚ)*74879)/6^2 from if_pos hsp]
+      have hm' : ((Trace.slim s v₀:ℚ)/(6:ℚ))*(r.surface/6) ≤ A := by
+        rw [show A = ((Trace.slim s v₀:ℚ)*74950)/6^2 from if_pos hsp]
         linarith only [mul_le_mul_of_nonneg_left
-          (show (r.surface:ℚ) ≤ 74879 by exact_mod_cast hr.ceiling) hpos.le]
-      have heavy : Heavy B₀ P S j₀ s v₀ 6 ((Trace.pulse v₀:ℚ)/(6:ℚ)) r.surface :=
+          (show (r.surface:ℚ) ≤ 74950 by exact_mod_cast hr.ceiling) hpos.le]
+      have heavy : Heavy B₀ P S j₀ s v₀ 6 ((Trace.slim s v₀:ℚ)/(6:ℚ)) r.surface :=
         ⟨hprime,hdim,fun z hu => hv z (hS hu),hs.pos,hs.horizontal,hs.vertical,
           by positivity,hc₂,fun h₀ => h' (cap_mono h₀ (fun _ => le_rfl)
             (mul_le_mul_of_nonneg_right hm' hm₀))⟩
@@ -193,7 +193,7 @@ theorem Model.narrowIndex
     (hvar : i₀ ∈ R.vars) (ha : active R i₀) (hi : i₀ < 3)
     (ht : T.Nonempty) (he : ∀ z ∈ T,eval (j₀ z) R = 0)
     (hs : Speeds B₀ 6 s v₀) (hb : 2*(b₀-1) ≤ s) (hw : 2*(u₀-i₀.val)+1 ≤ v₀)
-    (hdeg : b₀ ≤ 220) :
+    (hdeg : b₀ ≤ 229) :
     (T.card:ℚ) ≤ ((stripFee s v₀:ℚ)/(6:ℚ)^2) * mixed B₀.a B₀.b b₀ u₀ 1 3 := by
   have hn := hd.length
   have h₀ := frozen hj i₀
@@ -408,7 +408,7 @@ structure Gate (a w b u r t z n m : ℕ) (s f κ ε τ σ : ℚ) : Prop where
   cap : costM b u s b u ≤ κ
   horizontal : ((a+3:ℕ):ℚ)*20 ≤ τ*s
   vertical : ((w+3:ℕ):ℚ) ≤ τ*vRate u
-  margin : 117200*costM b u s (a+3) (w+3)*τ*(density f n + κ/2) ≤ ε^2*f
+  margin : 117300*costM b u s (a+3) (w+3)*τ*(density f n + κ/2) ≤ ε^2*f
   valid : Valid (costH b u s) (costM b u s b u) (costM b u s r t)
     (costM b u s (a+3) (w+3) + ε + z*costM b u s r t) (density f n)
     a m (occupancy a w b u r t z a) κ σ
@@ -439,8 +439,8 @@ theorem blend (h₁ : Gate a w l u r t z n m s₁ f κ ε τ σ)
 variable (h : Gate a w b u r t z n m s f κ ε τ σ)
 include h
 
-theorem gauge_for {j : ℕ} (hu : 3 ≤ u) (hb : b ≤ 220)
-    (hl : 1 ≤ l) (hl' : l ≤ 220) (he : l*s = j) :
+theorem gauge_for {j : ℕ} (hu : 3 ≤ u) (hb : b ≤ 229)
+    (hl : 1 ≤ l) (hl' : l ≤ 229) (he : l*s = j) :
     ∃ B : Box Coord,∃ l, Gauge B b u l s := by
   apply gauge hu hb h.first _ hl hl' he
   rcases b with _|b
@@ -461,7 +461,7 @@ theorem fit (hg : Gauge B b u l s) (ht : 0 ≤ τ) (hε : 0 < ε) :
     linarith only [h₁,h₂]
   · rw [hg.vert,Nat.cast_mul,←mul_assoc,div_mul_cancel₀ _ hl.ne']
     exact h.vertical
-  apply le_trans _ (show 117200*charge B l b u (a+3) (w+3)*τ*(density f n + κ/2) ≤ ε^2*f by
+  apply le_trans _ (show 117300*charge B l b u (a+3) (w+3)*τ*(density f n + κ/2) ≤ ε^2*f by
     rw [hg.mixed_eq]
     exact h.margin)
   exact mul_le_mul_of_nonneg_left (min_le_left _ _)
@@ -496,9 +496,9 @@ def Licensed (a w b u r t z n : ℕ) (f σ : ℚ) : Prop :=
   ∃ (B : Box Coord) (l m : ℕ) (s κ ε τ : ℚ),
     b ≤ m ∧ 0 < ε ∧ 0 ≤ τ ∧ Gauge B b u l s ∧ Gate a w b u r t z n m s f κ ε τ σ
 
-theorem bracket {s₁ s₂ : ℕ} (hl : l ≤ b) (hv : b ≤ v) (hc : v ≤ 220) :
+theorem bracket {s₁ s₂ : ℕ} (hl : l ≤ b) (hv : b ≤ v) (hc : v ≤ 229) :
     ∃ (p q : ℚ) (i j : ℕ),0 ≤ p ∧ 0 ≤ q ∧ p+q=1 ∧ (b:ℚ)=p*l+q*v ∧
-      1 ≤ i ∧ i ≤ 220 ∧ i*(p*s₁+q*s₂) = (j:ℚ) := by
+      1 ≤ i ∧ i ≤ 229 ∧ i*(p*s₁+q*s₂) = (j:ℚ) := by
   rcases lt_or_eq_of_le (hl.trans hv) with ht|ht
   · have h₀ : (0:ℚ) < (v:ℚ)-l := sub_pos.mpr (by exact_mod_cast ht)
     have h₁ : (l:ℚ) ≤ b := by exact_mod_cast hl
@@ -521,14 +521,14 @@ theorem Licensed.between {s₁ s₂ : ℕ}
     (h₁ : Gate a w l u r t z n v (s₁:ℚ) f κ ε τ σ)
     (h₂ : Gate a w v u r t z n v (s₂:ℚ) f κ ε τ σ)
     (hε : 0 < ε) (hτ : 0 ≤ τ)
-    (hu : 3 ≤ u) (hc : v ≤ 220) (hl : l ≤ b) (hv : b ≤ v) :
+    (hu : 3 ≤ u) (hc : v ≤ 229) (hl : l ≤ b) (hv : b ≤ v) :
     Licensed a w b u r t z n f σ := by
   obtain ⟨p,q,i,j,hp,hq,hs,hb,hi,hi',he⟩ := bracket (s₁:=s₁) (s₂:=s₂) hl hv hc
   have hh := Gate.blend h₁ h₂ hp hq hs hb rfl
   obtain ⟨B,l,hg⟩ := hh.gauge_for hu (hv.trans hc) hi hi' he
   exact ⟨B,l,_,_,_,_,_,hv,hε,hτ,hg,hh⟩
 
-theorem origin_gauge (hu : 3 ≤ u) (hb : b ≤ 220) :
+theorem origin_gauge (hu : 3 ≤ u) (hb : b ≤ 229) :
     ∃ B : Box Coord,∃ l,Gauge B b u l (originRate b u) := by
   have h₁ : 33*vRate u ≤ originRate b u := le_max_left ..
   have h₂ : 40*(b-1) ≤ originRate b u := le_max_right ..

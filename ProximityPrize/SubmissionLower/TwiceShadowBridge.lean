@@ -18,13 +18,14 @@ open scoped Classical
 variable {G C h a₀ b₀ : ℕ} {N : Net Ω (Fin 5)} {F : R}
 variable {t z μ : ℚ} {rows : Layers μ}
 variable {P : Ideal R} {A₀ : Finset (Ideal R)} {φ : Ideal R → R}
-theorem Early.priced_small (he : Early N t P) (th : PricedFactors N t G C)
+variable {loose : Bool}
+theorem Early.priced_small (he : Early N t P) (th : PricedFactors N t G C loose)
     (h : P = Ideal.span {F}) : SmallFactor F := by
   obtain ⟨i,hi,hb,f,hf,hn,hs⟩ := th.rich
   have hm := N.vanish (I:=P) hi (Nat.cast_lt.mp (he.2.2.trans_lt hb)) hf
   rw [h,Ideal.mem_span_singleton] at hm
   exact factorBox hm hn hs
-theorem Roots.priced_static (hs : Roots A₀ φ) (he : ∀ P ∈ A₀, Early N t P) (th : PricedFactors N t G C) :
+theorem Roots.priced_static (hs : Roots A₀ φ) (he : ∀ P ∈ A₀, Early N t P) (th : PricedFactors N t G C loose) :
     staticFee slots (∏ P ∈ A₀, φ P) < 93/10 := by
   apply th.cheap_static
   apply hs.force
@@ -34,8 +35,8 @@ theorem Roots.priced_static (hs : Roots A₀ φ) (he : ∀ P ∈ A₀, Early N t
   have hl := he P hP
   obtain ⟨i,hi⟩ := factor_deriv (hl.priced_small th hx) hp
   exact force_one th.weights.valid hl.1 hp hx hl.2.2 ⟨i,hi,th.weights.high i⟩
-theorem Roots.priced_moving (hs : Roots A₀ φ) (he : ∀ P ∈ A₀, Early N t P) (th : PricedFactors N t G C)
-    (hm : ∀ P ∈ A₀, ¬ Fixed (φ P)) : LightLaw (∏ P ∈ A₀, φ P) := by
+theorem Roots.priced_moving (hs : Roots A₀ φ) (he : ∀ P ∈ A₀, Early N t P) (th : PricedFactors N t G C loose)
+    (hm : ∀ P ∈ A₀, ¬ Fixed (φ P)) : LightLaw (∏ P ∈ A₀, φ P) loose := by
   apply th.moving
   apply hs.force
   intro P hP

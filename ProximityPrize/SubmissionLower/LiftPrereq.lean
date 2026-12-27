@@ -15,7 +15,7 @@ def HasLift (g : Decoders) (w : K) (t : Finset K) (h τ C : ℕ) : Prop :=
   6 ≤ C ∧ C ≤ τ ∧
     ∃ D : PoleData h, Nonempty (CRTLift D) ∧ (∀ j i, (D.block j).eval (nodeL i) ≠ 0) ∧
       (∀ z ∈ t, MarkResidues D (z-w) (g z)) ∧
-      ∃ b, 178373+2*b+2 ≤ 131071+h+τ ∧ ∀ i, SplitAt (D.block i) C b
+      ∃ b, 178363+2*b+2 ≤ 131071+h+τ ∧ ∀ i, SplitAt (D.block i) C b
 
 end Atlas71.Lift
 end

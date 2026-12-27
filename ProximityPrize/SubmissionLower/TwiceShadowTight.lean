@@ -22,33 +22,30 @@ local notation "unitC" => Atlas71.Physical.factor
 
 /-- Scalar equations require only the weaker value estimate. The quartic
 case retains the seed restrictions of the original certificate. -/
-structure LightLaw (F : R) : Prop where
+structure LightLaw (F : R) (loose : Bool) : Prop where
   x : wt (jetF slots) F ≤ 9
   y : wt (idxF slots) F ≤ 1
-  a : wt (seedF slots 0) F ≤ 30000
+  a : wt (seedF slots 0) F ≤ 35000
   b : wt (seedF slots 1) F ≤ 34
   cubic : 0 < wt (idxF slots) F → wt (seedF slots 1) F ≤ 30
   rate : 0 < wt (idxF slots) F → wt (jetF slots) F ≤ 3 ∨
-    (wt (jetF slots) F ≤ 4 ∧ wt (seedF slots 1) F ≤ 5 ∧ wt (seedF slots 0) F ≤ 300)
+    (wt (jetF slots) F ≤ 5 ∧ wt (seedF slots 1) F ≤ (if loose then 7 else 5) ∧
+      wt (seedF slots 0) F ≤ 325 ∧ (4 < wt (jetF slots) F → wt (seedF slots 1) F = 0))
 
-structure PricedFactors (N : Net Ω (Fin 5)) (t : ℚ) (G C : ℕ) : Prop where
+structure PricedFactors (N : Net Ω (Fin 5)) (t : ℚ) (G C : ℕ) (loose : Bool) : Prop where
   weights : Weigh N G C
   rich : ∃ i ≤ N.T, t < (i:ℚ) ∧ ∃ f ∈ N.V i, f ≠ 0 ∧ SmallFactor f
   cheap_static : ∀ {F}, Force N t G F → staticFee slots F < 93/10
-  moving : ∀ {F}, Force N t C F → LightLaw F
+  moving : ∀ {F}, Force N t C F → LightLaw F loose
 
-theorem Tight.priced (h : Tight N t G C) : PricedFactors N t G C := by
+theorem Tight.priced (h : Tight N t G C) : PricedFactors N t G C true := by
   refine ⟨h.weights,h.rich,fun {_} hf => h.cheap_static hf,?_⟩
   intro f hf
   obtain ⟨hx,hy,ha,hb,hr⟩ := h.moving hf
-  refine ⟨by omega,hy,by omega,by omega,fun _ => hb,?_⟩
-  intro h₁
-  rcases hr h₁ with h₂|⟨h₂,h₃⟩
-  · exact .inl h₂
-  exact .inr ⟨h₂,h₃,ha⟩
+  exact ⟨by omega,hy,ha,by omega,fun _ => hb,hr⟩
 
 theorem lightLaw_of_faceLoss (hf : faceLoss F < 256/100)
-    (ha : wt (seedF slots 0) F ≤ 30000) : LightLaw F := by
+    (ha : wt (seedF slots 0) F ≤ 35000) : LightLaw F false := by
   norm_num [faceLoss,staticFee,area_formula,spaceVolume] at hf
   have h₁ := Nat.cast_nonneg (α:=ℚ) (wt (jetF slots) F)
   have h₂ := Nat.cast_nonneg (α:=ℚ) (wt (idxF slots) F)
@@ -82,7 +79,7 @@ theorem lightLaw_of_faceLoss (hf : faceLoss F < 256/100)
 
 theorem high_or_shadow (s₀ : Supply g w₀ Γ h U₁) (sc : Scale h a₀ b₀)
     (sa : Pattern U₁ h rows) (hm : z + 1/100 ≤ μ) (hw : a₀ ≤ 18*b₀) :
-    PricedFactors (sc.net g w₀ Γ) (z*unitC (3*(h-19)*b₀)) (3*(h-19)*a₀) (3*(h-19)*b₀) ∨
+    PricedFactors (sc.net g w₀ Γ) (z*unitC (3*(h-19)*b₀)) (3*(h-19)*a₀) (3*(h-19)*b₀) false ∨
       Shadow (sc.net g w₀ Γ) (3*(h-19)*b₀) z (256/100) := by
   let L := sc.net g w₀ Γ
   have hh : 0 < h-19 := by have := sc.low;omega
@@ -143,7 +140,7 @@ theorem high_or_shadow (s₀ : Supply g w₀ Γ h U₁) (sc : Scale h a₀ b₀)
   have hd := hH.2 _ (L.top_le ⊥) 103 ht _ hf
   have hx := ((box_mem slots).mp (factorBox hd (show f ≠ 0 by simpa using hn) hbox)).2.2 0
   rw [wt_pow (seedF_add slots 0) hH.1] at hx
-  change _ ≤ 3119999 at hx
+  change _ ≤ 3611999 at hx
   omega
 end Iris71.Geo.DivisorBox
 end

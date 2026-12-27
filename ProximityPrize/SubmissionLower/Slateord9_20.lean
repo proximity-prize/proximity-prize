@@ -1,8 +1,9 @@
 -- TripleHigh
 import ProximityPrize.SubmissionLower.Slateord9_21
 import ProximityPrize.SubmissionLower.Slateord9_18
-import ProximityPrize.SubmissionLower.Arc182
+import ProximityPrize.SubmissionLower.QuadraticContact
 set_option linter.all false
+
 set_option autoImplicit false
 set_option Elab.async false
 set_option maxHeartbeats 420000

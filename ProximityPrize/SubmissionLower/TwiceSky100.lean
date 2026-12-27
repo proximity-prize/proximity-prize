@@ -28,7 +28,7 @@ theorem Host.echo_graph (q : Host c E P false z g s t Γ h I D sh cv)
     (hd : z.N*Census.scale+debit z ≤ Γ.card)
     (hv : dim (planeIdeal P) = 3) (p : PlaneLaw P F d)
     (ha : 1 ≤ planeA F) (hb : planeB F = 0) (hy : 1 ≤ planeY F)
-    (hl : c.L₂ ≤ 272964) (hw : (c.L:ℚ) ≤ c.L₂*Plane.a θ)
+    (hl : c.L₂ ≤ 276546) (hw : (c.L:ℚ) ≤ c.L₂*Plane.a θ)
     (u : InGraph P F H) : Outcome c A₀ P z := by
   obtain rfl := Pin.graph_one q.parent p u hy
   have e : Echo.Data P F := ⟨q.parent,base_dim q.parent p u hb,hv,p,ha,hb,hy,
@@ -52,12 +52,14 @@ theorem Host.echo_graph (q : Host c E P false z g s t Γ h I D sh cv)
     exact hf (p.full (.inl (by omega)))
   have hg := q.linkedG.ge.trans (Pin.G_cap q.parent p u hy' hx)
   obtain ⟨_,_,hh⟩ := q.echo_dues hd e u (hg.trans (by norm_num)) hw
-  exact q.small_back (hh.low q.charged hl (e.one.trans q.linkedG.le) hg)
+  exact q.small_back (hh.low q.charged hl (e.one.trans q.linkedG.le) hg (by
+    norm_num [Plane.fee,θ,hy']
+    linarith only [show (planeX F:ℚ) ≤ 5 by exact_mod_cast hx]))
 theorem Host.dormant (q : Host c E P false z g s t Γ h I D sh cv)
     (hd : z.N*Census.scale+debit z ≤ Γ.card)
     (hv : dim (planeIdeal P) = 3) (p : PlaneLaw P F d)
     (ha : 1 ≤ planeA F) (hb : planeB F = 0) (hy : 1 ≤ planeY F)
-    (hl : c.L₂ ≤ 272964) (hw : (c.L:ℚ) ≤ c.L₂*Plane.a θ)
+    (hl : c.L₂ ≤ 276546) (hw : (c.L:ℚ) ≤ c.L₂*Plane.a θ)
     (r : Radial.ValuePrice) : Outcome c A₀ P z := by
   rcases p.branch q.parent.prime ((p.xy.trans (q.direct_width p)).trans_lt
       (by decide)) with h|⟨H,u⟩
@@ -116,7 +118,7 @@ theorem Host.static_link (q : Host c E P false z g s t Γ h I D sh cv)
   linarith only [hd,hh,h₂,h₃,sq_nonneg (planeX F:ℚ)]
 theorem Host.linked (q : Host c E P false z g s t Γ h I D sh cv)
     (hd : z.N*Census.scale+debit z ≤ Γ.card)
-    (hl : c.L₂ ≤ 272964) (hw : (c.L:ℚ) ≤ c.L₂*Plane.a θ)
+    (hl : c.L₂ ≤ 276546) (hw : (c.L:ℚ) ≤ c.L₂*Plane.a θ)
     (r : Radial.ValuePrice) (v : Slope.QuarticPrice) : Outcome c A₀ P z := by
   rcases q.parent.projection with h|⟨hv,F,d,p⟩
   · exact q.hollow h
@@ -367,7 +369,7 @@ theorem axis_cross (hp : Parent P true) :
     ((List.Perm.swap S T []).cons _)
 theorem axis_seed_s (hp : Parent P true) :
     mixed P [S,wideBox,wideBox] = 88024^2*(degreeI P + 2*Dual.B*degreeG P) := by
-  have hv := jet_good.mul (T_good.pow 276800)
+  have hv := jet_good.mul (T_good.pow 277200)
   rw [other_face,full_seed S_good hv S_good hp.size,
     rotate3 hp.size.le hv S_good S_good,rotate3 hp.size.le S_good S_good hv,
     edge_square hp.prime hp.size (seed_first hp.seeds) hv,
@@ -379,7 +381,7 @@ theorem axis_seed_s (hp : Parent P true) :
   ring
 theorem axis_seed_t (hp : Parent P true) :
     mixed P [T,wideBox,wideBox] = 88024^2*(degreeJ P + 2*Dual.A*degreeG P) := by
-  have hv := jet_good.mul (S_good.pow 3120000)
+  have hv := jet_good.mul (S_good.pow 3612000)
   rw [full_face,full_seed T_good hv T_good hp.size,
     rotate3 hp.size.le hv T_good T_good,rotate3 hp.size.le T_good T_good hv,
     axis_zero hp hv,axis_zero hp T_good,
@@ -521,13 +523,13 @@ theorem axis_area (hp : P.IsPrime) (hd : dim P = 2) (hi : seedIdeal P ≠ ⊥) :
   have h₂ := (axis_edges hp hd hi).2
   simp only [edgeCost,List.replicate_succ,List.replicate_zero,pow_one,surfaceH,surfaceJ] at h₁ h₂
   have he : mixed P [wideBox,wideBox] = mixed P [«Y»,wideBox]+
-      3120000*mixed P [S,wideBox]+276800*mixed P [T,wideBox] := by
+      3612000*mixed P [S,wideBox]+277200*mixed P [T,wideBox] := by
     conv_lhs => arg 2; lhs; rw [full_face]
     rw [mixed_plus (proper1 hw) hd.le (jet_good.mul (S_good.pow _)) T_good,
       mixed_plus (proper1 hw) hd.le jet_good S_good]
     push_cast
     rfl
-  have ht : mixed P [«Y»,wideBox] = mixed P [«Y»,«Y»]+3120000*mixed P [«Y»,S]+276800*mixed P [«Y»,T] := by
+  have ht : mixed P [«Y»,wideBox] = mixed P [«Y»,«Y»]+3612000*mixed P [«Y»,S]+277200*mixed P [«Y»,T] := by
     rw [full_face,single_seed jet_good (jet_good.mul (S_good.pow _)) T_good hd,
       mixed_plus (proper1 jet_good) hd.le jet_good S_good,
       mixed_perm (repeat_pair S_good jet_good) hd.le (List.Perm.swap _ _ _)]
@@ -811,7 +813,7 @@ structure AxisBounds (P : Ideal R) (F : R) : Prop where
   front : 0 ≤ degreeI P
   reverse : 0 ≤ degreeJ P
   maxI : degreeI P ≤ 1270
-  maxJ : degreeJ P ≤ 14550
+  maxJ : degreeJ P ≤ 16480
   seedA : (planeA F:ℚ) ≤ 11800
   paired : (planeA F:ℚ)*degreeG P ≤ 11800*93
   seedB : (planeB F:ℚ) ≤ 183/100*degreeI P
@@ -872,12 +874,12 @@ variable {g : Decoders} {s : K} {Γ t : Finset K} {h : ℕ} {A₀ : Catalog}
 variable {ι κ : Type} {I : Finset ι} {D : Finset κ} {sh : ι → Sheet} {cv : κ → Curve}
 variable {k u : ℚ} {L : List (Ideal R)}
 theorem AxisBounds.jets (b : AxisBounds P F) (hp : Parent P true) :
-    thirdJet P ≤ 150000000 := by
+    thirdJet P ≤ 161000000 := by
   have h₀ := degreeG_nn hp
   have hl : 0 ≤ degreeI P+degreeJ P+2*(Dual.A+Dual.B)*degreeG P :=
     add_nonneg (add_nonneg b.front b.reverse) (mul_nonneg
       (by norm_num [Dual.A,Dual.B]) h₀)
-  have hu : degreeI P+degreeJ P+2*(Dual.A+Dual.B)*degreeG P ≤ 16000+78*degreeG P := by
+  have hu : degreeI P+degreeJ P+2*(Dual.A+Dual.B)*degreeG P ≤ 17750+89*degreeG P := by
     rw [Dual.A,Dual.B]; linarith only [b.maxI,b.maxJ,h₀,b.width]
   have hh := (axis_index hp h₀).trans (sq_le_sq' (by linarith only [hl,hu]) hu)
   apply le_of_mul_le_mul_right _ (show 0 < 2*degreeG P by linarith only [b.one])
@@ -885,7 +887,7 @@ theorem AxisBounds.jets (b : AxisBounds P F) (hp : Parent P true) :
 structure AxisExtra (L : List (Ideal R)) : Prop where
   count : axisPairSum L S T ≤ 20520
   reverse : axisPairSum L «Y» T/88024 ≤ 3490000
-  jets : axisPairSum L «Y» «Y»/88024^2 ≤ 14000000000
+  jets : axisPairSum L «Y» «Y»/88024^2 ≤ 14700000000
 theorem AxisSums.extra (h : AxisSums L P F k) (b : AxisBounds P F)
     (hp : Parent P true) (hk : 0 ≤ k) (hk' : k ≤ 90) : AxisExtra L := by
   have hs : (planeB F:ℚ) ≤ 2330 := by linarith only [b.seedB,b.maxI]
@@ -993,7 +995,7 @@ theorem AxisRoom.prod (q : AxisRoom v i y) : v*i ≤ 29/1000*y^2 := by
   linarith only [mul_le_mul_of_nonneg_left q.price hv,sq_nonneg (y-149/10*v),sq_nonneg y]
 theorem AxisRoom.cap (q : AxisRoom v i y) (h : y ≤ 1500) (hv : 1496/100*v ≤ 2*y) : v ≤ 228 :=
   by linarith only [h,hv]
-theorem axis_base_a (q : AxisRoom v i y) (h₁ : 8*v ≤ y) (h₂ : i ≤ 79/100*(y-8*v)) (hb : b ≤ 18)
+theorem axis_base_a (q : AxisRoom v i y) (h₁ : 79/10*v ≤ y) (h₂ : i ≤ 80/100*(y-79/10*v)) (hb : b ≤ 18)
     (h : u*Census.scale ≤ 105*v*Census.p*(2/θ*i+b*v)+3500000000000) :
     u ≤ val 8400*(y+35)*y := by
   have hv : 0 ≤ v := by linarith only [q.one]
@@ -1219,8 +1221,8 @@ theorem Host.axis_cubic (q : Host c E P true z g s t Γ h I D sh cv)
   have hu := p.fee_le q.parent.size
   rw [hy,h₃,Plane.fee,θ] at hu
   norm_num at hu
-  have hm : 42614129160 ≤ p7000*max (planeB F) 20+400010 :=
-    (show 42614129160 ≤ p7000*20+400010 by decide).trans
+  have hm : 42614129160 ≤ p7000*max (planeB F) 20+450010 :=
+    (show 42614129160 ≤ p7000*20+450010 by decide).trans
       (Nat.add_le_add_right (Nat.mul_le_mul_left _ (le_max_right ..)) _)
   have hh := u.general_cubic q.sample hm j.irred.ne_zero ha' (j.width.trans_le hx)
     (j.slope.trans hy).le (by
@@ -1400,7 +1402,7 @@ def TinyLinear : Prop :=
     dim (planeIdeal P) = 3 → PlaneLaw P F 1 → InGraph P F H →
     1 ≤ planeA F → 1 ≤ planeB F → planeA F ≤ 11000 → planeB F ≤ 2000 →
     0 < tinyFee (planeX F) (planeY F) →
-    Γ.card ≤ (if planeY F = 2 then 14400 else 400000) * (2130706433*planeB F+30100)
+    Γ.card ≤ (if planeY F = 2 then 14400 else 402820) * (2130706433*planeB F+30100)
 end Iris71.Geo.Radial
 end
 end
@@ -1626,10 +1628,10 @@ theorem Host.vote_graph (q : Host c E P true z g s t Γ h I D sh cv)
   have nt := tn q hc hv p v ha hb ha' hb'
   by_cases hx : planeY F ≤ 2 → 4 ≤ planeX F
   · have hq (hx' : planeX F = 4) (hy' : planeY F = 1) (hb₀ : planeB F ≤ 30) :
-        Γ.card ≤ 340000*(2130706433*planeB F+30100) :=
+        Γ.card ≤ 342500*(2130706433*planeB F+30100) :=
       Slope.quartic rv vq q.packet q.tuning q.sample p hy' hx' (by omega) hb le_rfl hb₀ q.labels
     have hm (h₃ : 3 ≤ planeY F) (hu : 0 < tinyFee (planeX F) (planeY F)) :
-        Γ.card ≤ 400000*(2130706433*planeB F+30100) := by
+        Γ.card ≤ 402820*(2130706433*planeB F+30100) := by
       have ht' := nt hu
       rw [ite_eq_right (by omega : planeY F ≠ 2)] at ht'
       exact ht'

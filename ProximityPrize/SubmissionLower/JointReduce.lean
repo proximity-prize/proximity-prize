@@ -1,5 +1,6 @@
 import ProximityPrize.SubmissionLower.JointSlots
 set_option linter.all false
+
 section JetPrelude
 set_option autoImplicit false
 set_option maxHeartbeats 1400000

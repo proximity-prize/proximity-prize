@@ -58,13 +58,13 @@ variable {J : Ideal R} [Algebra Ω E] [Algebra (Generic 1) E] [IsScalarTower Ω 
 variable [Module.Finite (Generic 1) E]
 variable {f : R →ₐ[Ω] E} {w : K} {G : Decoders} {Γ t : Finset K} {h : ℕ}
 theorem Fibre.scalar_price (hf : Fibre J f) (hd : dim J ≤ 1) (hu : Nonconstant J 0)
-    (hz : On G w J Γ) (p : Packet G w t h) (hl : 964 ≤ h) (hh : h ≤ 5411) (hΓ : Γ ⊆ t)
+    (hz : On G w J Γ) (p : Packet G w t h) (hl : 980 ≤ h) (hh : h ≤ 5433) (hΓ : Γ ⊆ t)
     (hn : lineN J < p7000)
     (hs : (minpoly (Generic 1) (f (MvPolynomial.X 0))).natDegree ≤ 1001) :
-    (Γ.card : ℚ) ≤ 10287*lineH J := by
+    (Γ.card : ℚ) ≤ 8900*lineH J := by
   obtain ⟨he,hK⟩ := Quartz71.Curve.cost_rectangle
-    ((Quartz71.Curve.lam_mono (T:=178373) (L0:=(1000,0,0,0))
-      (show 131071 + h ≤ 136482 by omega)).trans (by decide))
+    ((Quartz71.Curve.lam_mono (T:=178363) (L0:=(1000,0,0,0))
+      (show 131071 + h ≤ 136504 by omega)).trans (by decide))
   have hspan : ∀ q, MvPolynomial.aeval (R:=Generic 1) (jet f (pick (1000,0,0,0))) q ∈
       space (Generic 1) (jet f (pick (1000,0,0,0))) (Quartz71.Census.Slice (1000,0,0,0)) := by
     have hy : jet f (pick (1000,0,0,0)) = ![f (MvPolynomial.X 0),0,0] := by simp [jet,pick]
@@ -75,7 +75,7 @@ theorem Fibre.scalar_price (hf : Fibre J f) (hd : dim J ≤ 1) (hu : Nonconstant
     (by norm_num)
   have h₁ := hf.direct hd hu hz p hl hh hΓ hn (by unfold Chamber4;decide) (by decide)
     he (q:=1000) le_rfl (by decide) hspan
-  have hk : (Kcost1 178373 (131071 + h) (1000,0,0,0) : ℚ) ≤ 102864 := by exact_mod_cast hK
+  have hk : (Kcost1 178363 (131071 + h) (1000,0,0,0) : ℚ) ≤ 89000 := by exact_mod_cast hK
   norm_num at h₁
   linarith only [h₁,h₀,mul_le_mul_of_nonneg_right hk h₀]
 end Iris71.Geo
@@ -117,22 +117,22 @@ variable [Algebra (Generic 1) E] [IsScalarTower Ω (Generic 1) E] [Module.Finite
 theorem Fibre.slab_weighted (hf : Fibre J f) (hd : dim J ≤ 1) (hu : Nonconstant J 0)
     (hz : On G s J Γ) (p : Packet G s t h) (ht : Tuning P h) (hΓ : Γ ⊆ t)
     (hn : lineN J < p7000) (hw : w ≤ d) (hp : 1 ≤ d)
-    (hx : ((36469+h:ℕ):ℚ)*d+94602*w ≤ x)
+    (hx : ((9920+h:ℕ):ℚ)*d+122920*w ≤ x)
     (hspan : ∀ q, aeval (R:=Generic 1) (jet f (pick (d,w,0,w))) q ∈
       space (Generic 1) (jet f (pick (d,w,0,w))) (Quartz71.Census.Slice (d,w,0,w))) :
     reciprocal x * Γ.card ≤ ((d:ℚ)-w)*mixed J [axisU]+w*mixed J [frame 1 1] := by
   have hh : Chamber4 (d,w,0,w) := flat_chamber true hw
-  have hx' : (lamMode1 178373 (131071+h) (d,w,0,w):ℚ) ≤ x := by
-    rw [lam_formula (show (d,w,0,w).2.1 ≤ (d,w,0,w).1 from hw),Nat.cast_add,Nat.cast_mul,
-      Nat.cast_mul,Nat.cast_ofNat]
-    exact hx
+  have hx' : (lamMode1 178363 (131071+h) (d,w,0,w):ℚ) ≤ max 18720360 x := by
+    apply (Koala7014.IsolatedJet22J.lam_scale (s:=(d,w,0,w)) hw ht.low ht.high).trans
+    apply max_le_max le_rfl
+    simpa only [Nat.cast_add,Nat.cast_ofNat] using hx
   have h₁ := hf.weighted hd hu hz p ht hΓ hn hh hp hx' (slab_good d w 0 0) (slab_value_mem f d w) hspan
   rw [slab_mixed (l:=[]) (by simp [ProperList]) hd hw] at h₁
   simpa only [Nat.cast_zero,zero_mul,add_zero] using h₁
 theorem Fibre.value_weighted (hf : Fibre J f) (hd : dim J ≤ 1) (hu : Nonconstant J 0)
     (hz : On G s J Γ) (p : Packet G s t h) (ht : Tuning P h) (hΓ : Γ ⊆ t)
     (hn : lineN J < p7000) (hd' : 1 ≤ d)
-    (hx : ((36469+h:ℕ):ℚ)*d ≤ x)
+    (hx : ((9920+h:ℕ):ℚ)*d ≤ x)
     (hs : (minpoly (Generic 1) (f (MvPolynomial.X 0))).natDegree ≤ d+1) :
     reciprocal x * Γ.card ≤ d*mixed J [axisU] := by
   have hy : jet f (pick (d,0,0,0)) = ![f (MvPolynomial.X 0),0,0] := by simp [jet,pick]
@@ -148,8 +148,8 @@ theorem scalar_line (hp : J.IsPrime) (hd : dim J = 1) (hs : Nonconstant J 3)
   have h₂ := Nat.floor_le (by linarith only [h₀] : 0 ≤ D)
   apply via_line hp hd hs
   intro E _ _ _ _ _ f hf
-  have hx : ((36469+h:ℕ):ℚ)*⌊D⌋₊ ≤ P.L*D := by
-    have h₃ : 36469+h ≤ P.L := by have := ht.jet;omega
+  have hx : ((9920+h:ℕ):ℚ)*⌊D⌋₊ ≤ P.L*D := by
+    have h₃ : 9920+h ≤ P.L := by have := ht.jet;omega
     exact mul_le_mul (Nat.cast_le.mpr h₃) h₂ (Nat.cast_nonneg _) (Nat.cast_nonneg _)
   rw [hf.degree] at hD
   have h₄ := Nat.le_floor hD
@@ -491,7 +491,7 @@ theorem Panel.away (c : Panel C P G s Γ) (q : PlaneLaw Z₀ F d)
     (u : PolarData Q N D (planeX F) (planeY F) a b) (hn : Q ∉ C)
     (hQ : ∀ v ∈ Γ, MvPolynomial.aeval (point G s v) Q = 0)
     (ha : (a:ℚ) ≤ 1000000) (hb : 2*Plane.a θ*b ≤ 4*B*z.H)
-    (hc : 13/2000*surfaceN C ≤ z.G) :
+    (hc : 57/10000*surfaceN C ≤ z.G) :
     (surfaceSheet C c.size.le Γ.card).PlaneCharge P (val 101000000*(z.G/θ)) z.H := by
   have h₁ := (q.one_le hd u.vertical).trans hg
   rcases le_total (awayDegree z.G) 3252 with hD|hD
@@ -538,7 +538,7 @@ variable {s : K} {G : Decoders} {Γ t : Finset K} {z : Entry} {η τ : ℚ}
 theorem Surface.panel (sC : Surface C) (q : Reading C (cartDegree η τ))
     (hH : surfaceJ C ≤ 3490000) (hn : surfaceN C < p7000)
     (hg : On G s C Γ) (pk : Packet G s t h) (ht : Tuning P h) (hΓ : Γ ⊆ t)
-    (hL : P.L ≤ 72936) (hη : η ≤ E₁) (hτ : val 900000 < τ) :
+    (hL : P.L ≤ 72936) (hη : η ≤ E₁) (hτ : val 820000 < τ) :
     Panel C P G s Γ := by
   refine ⟨sC.prime,sC.size,sC.seeds,hH,hn,hg,⟨t,h,pk,ht,hΓ⟩,hL,?_⟩
   apply (q.payment sC.prime sC.size sC.seeds hH hn hg pk ht hΓ hL
@@ -576,7 +576,7 @@ structure LinkedPanel (Z₀ C : Ideal R) (P : Phase) (G : Decoders) (s : K)
   budget : LinkedBudget Z₀ z
   panel : Panel C P G s Γ
   incident : Z₀ ≤ C
-  active : val 900000 < z.t
+  active : val 820000 < z.t
   count : ∀ r, Active z r → surfaceN C*r ≤ z.G
 theorem LinkedPanel.outside (b : LinkedPanel Z₀ C P G s Γ z) (q : PlaneLaw Z₀ F d)
     (u : PolarData Q N D (planeX F) (planeY F) (planeA F) (planeB F))

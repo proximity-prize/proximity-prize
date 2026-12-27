@@ -9,6 +9,7 @@ import ProximityPrize.SubmissionLower.Grid07
 import ProximityPrize.SubmissionLower.Grid08
 import ProximityPrize.SubmissionLower.Grid09
 set_option linter.all false
+
 set_option autoImplicit false
 set_option Elab.async true
 set_option maxHeartbeats 3500000
@@ -18,7 +19,7 @@ namespace Aster71.Tests
 open Layers Raw Census Finset Biv
 def garden (b u : ℕ) :=
   (u=3 ∧ 10≤b ∧ b≤14) ∨
-  (u=4 ∧ 5≤b ∧ b≤16) ∨
+  (u=4 ∧ 5≤b ∧ b≤17) ∨
   (u=5 ∧ 2≤b ∧ b≤19) ∨
   (u=6 ∧ 2≤b ∧ b≤21) ∨
   (u=7 ∧ 3≤b ∧ b≤24) ∨
@@ -30,7 +31,7 @@ def garden (b u : ℕ) :=
 
 theorem routes {b u : ℕ} (p : possible broad b u) (he : u ≤ 12) :
     garden b u ∨ graphI b u (primary.price u) true ∨
-      Contact.GridCertificate 132038 b u (primary.price u) := by
+      Contact.GridCertificate 132050 b u (primary.price u) := by
   obtain ⟨hl,hu,hb,hx⟩ := p
   interval_cases u
   · have hx' : broad.limit 3 = 45 := by decide +kernel
@@ -78,11 +79,10 @@ theorem routes {b u : ℕ} (p : possible broad b u) (he : u ≤ 12) :
     have hm : 2 ≤ b := by omega
     by_cases h₁ : b < 5
     · right;left;interval_cases b <;> decide +kernel
-    by_cases hg : 5 ≤ b ∧ b ≤ 16
+    by_cases hg : 5 ≤ b ∧ b ≤ 17
     · left;unfold garden;omega
-    have hbl : 16 < b := by omega
+    have hbl : 17 < b := by omega
     right;right;interval_cases b
-    · exact box4_17
     · exact box4_18
     · exact box4_19
     · exact box4_20

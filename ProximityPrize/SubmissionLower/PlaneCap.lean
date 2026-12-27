@@ -2,6 +2,7 @@
 import ProximityPrize.SubmissionLower.Slateord9_3
 import ProximityPrize.SubmissionLower.Slateord9_24
 set_option linter.all false
+
 set_option autoImplicit false
 set_option maxHeartbeats 450000
 set_option maxRecDepth 16000

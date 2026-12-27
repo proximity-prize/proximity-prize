@@ -32,10 +32,10 @@ variable {v₁ : ℕ → Cue} {z₁ : Fan} {T : ℕ}
 
 def shiftCheck (lo A B cap wall : ℕ) : Bool :=
   let w := 4*denRoof*880210*wall
-  decide (3*100000000*lo*A*B*cap + w*(15434978800*A*B + 12810523*880210*lo*(A+B))
-    < w*(57715747*lo*A*B))
+  decide (3*100000000*lo*A*B*cap + w*(16165891900*A*B + 12810523*880210*lo*(A+B))
+    < w*(57713500*lo*A*B))
 def shiftDensity (h a b : ℕ) : ℚ :=
-  57715747/100000000 - 154349788/(1000000*h) -
+  57713500/100000000 - 161658919/(1000000*h) -
     (12810523/100000000)*(880210/a+880210/b)
 theorem shiftDensity_compare {A B c w : ℕ} (hl : 0 < lo) (ha : 0 < A) (hb : 0 < B)
     (hc : shiftCheck lo A B c w = true) :
@@ -67,11 +67,11 @@ theorem full_box (q : Tray) :
   rw [hm]; ring
 
 def hybridBox (g : Decoders) (s : K) (t : Finset K) (h : ℕ) (q : Tray) (n : ℕ) : System :=
-  Atlas71.Physical.Zoom.hybrid (bin q 0 0) g s t h (q.a*q.A) (q.b*q.B) n (45488+h) (3*h)
+  Atlas71.Physical.Zoom.hybrid (bin q 0 0) g s t h (q.a*q.A) (q.b*q.B) n (45478+h) (3*h)
 
 def shiftRank (g : Decoders) (s : K) (t : Finset K) (h : ℕ) (q : Tray) :=
   ∑ n ∈ range (Atlas71.Physical.Zoom.horizon (h+0)), (finrank Ω (hybridBox g s t h q n):ℚ)
-theorem shiftLower (sp : SupplyPrice7101) (pk : Site g s t h) (hl : 964 ≤ h) (hh : h ≤ 5411)
+theorem shiftLower (sp : SupplyPrice7101) (pk : Site g s t h) (hl : 980 ≤ h) (hh : h ≤ 5433)
     (ha : 0 < q.a*q.A) (ha' : q.a*q.A < p7000)
     (hb : 0 < q.b*q.B) (hb' : q.b*q.B < p7000) :
     shiftDensity h (q.a*q.A) (q.b*q.B)*h*880210*wall q*q.a*q.b ≤ 6*shiftRank g s t h q := by
@@ -85,19 +85,19 @@ theorem shiftLower (sp : SupplyPrice7101) (pk : Site g s t h) (hl : 964 ≤ h) (
   ring
 
 theorem basic_floor (hz : z.sound B) (hb : 0 < b)
-    (hmin : 26000*denRoof ≤ 3*z.front.d) (hn : n < 26000*h)
+    (hmin : 18000*denRoof ≤ 3*z.front.d) (hn : n < 18000*h)
     (hj : j ≤ 289350) (e : ℕ) :
     (n+1:ℚ) ≤ mulAt h*z.read b j e := by
-  have hm : (n+1:ℚ) ≤ 26000*h := by exact_mod_cast (Nat.succ_le_of_lt hn)
+  have hm : (n+1:ℚ) ≤ 18000*h := by exact_mod_cast (Nat.succ_le_of_lt hn)
   refine hm.trans (le_trans ?_ (mul_le_mul_of_nonneg_left (Fan.floor hz hb hj) (mul_pos h)))
   unfold mulAt
   rw [div_mul_eq_mul_div]
   apply (le_div_iff₀ denRoof_pos).mpr
-  have hc : (26000:ℚ)*denRoof ≤ 3*z.front.d := by exact_mod_cast hmin
+  have hc : (18000:ℚ)*denRoof ≤ 3*z.front.d := by exact_mod_cast hmin
   linarith only [mul_le_mul_of_nonneg_left hc (Nat.cast_nonneg h : (0:ℚ) ≤ h),
     show (0:ℚ) ≤ h*z.front.v*j by positivity]
 
-theorem shiftExclude (tp : TrimPrice) (pk : Site g s t h) (hl : 964 ≤ h) (hh : h ≤ 5411)
+theorem shiftExclude (tp : TrimPrice) (pk : Site g s t h) (hl : 980 ≤ h) (hh : h ≤ 5433)
     (ht : Γ ⊆ t) (l : PlaneLaw P F d) (gr : InGraph P F H)
     (p : Law F (jetH H) (topH H) (botH H) G)
     (hs : ∀ z ∈ Γ, Regular F (jetH H) (botH H) (point g s z))
@@ -106,10 +106,10 @@ theorem shiftExclude (tp : TrimPrice) (pk : Site g s t h) (hl : 964 ≤ h) (hh :
     (hz₁ : z₁.sound B)
     (arms₁ : ∀ k < z₁.size, Arm r (z₁.duo k) A B lo hi h F Γ (z₁.part k))
     (hd₀ : z.front.d = z₁.front.d) (hv₀ : z.front.v = z₁.front.v)
-    (hb : 0 < planeB F) (hmin : 26000*denRoof ≤ 3*z.front.d) (n i : ℕ) :
+    (hb : 0 < planeB F) (hmin : 18000*denRoof ≤ 3*z.front.d) (n i : ℕ) :
     excludes (envelope (fun j e => mulAt h*z.read (planeB F) j e) (fun j e => mulAt h*z₁.read (planeB F) j e)) F
       (hybridBox g s t h (tray F A B) n) (tray F A B) i n := by
-  by_cases hn : n < 26000*h
+  by_cases hn : n < 18000*h
   · intro Q hQ hd Q₀ h₀ he
     have hne : ¬F ∣ Q₀ := by
       rintro ⟨a,rfl⟩
@@ -179,7 +179,7 @@ def shiftPass (u : Cue) (v v₁ : ℕ → Cue) (r : Ticket) (lo hi T : ℕ) (z z
   let d := z.pitch u.B
   let y := (z₁.pitch u.B).v
   u.pre r lo hi && ready u v r lo hi z && ready u v₁ r lo hi z₁ &&
-    decide (z.size=z₁.size ∧ z.span=z₁.span ∧ z.front.d=z₁.front.d ∧ z.front.v=z₁.front.v ∧ y ≤ d.v ∧ 26000*denRoof ≤ 3*z.front.d) &&
+    decide (z.size=z₁.size ∧ z.span=z₁.span ∧ z.front.d=z₁.front.d ∧ z.front.v=z₁.front.v ∧ y ≤ d.v ∧ 18000*denRoof ≤ 3*z.front.d) &&
     (allN z.size fun k => decide (crossesAt T z z₁ k)) && d.good q u.step u.num &&
     shiftCheck lo (r.al*u.A) (r.bl*u.B) (charge d q T y u.step u.num) (wall q)
 

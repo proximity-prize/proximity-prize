@@ -22,22 +22,22 @@ open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orb
 
 
 def Site (g : Decoders) (w : K) (t : Finset K) (h : ℕ) : Prop :=
-  Packet g w t h ∧ Atlas71.Lift.HasLift g w t h (45488+h) (3*h)
+  Packet g w t h ∧ Atlas71.Lift.HasLift g w t h (45478+h) (3*h)
 def liftSpace (g : Decoders) (w : K) (t : Finset K) (h A B i : ℕ) : System :=
-  Atlas71.Lift.liftLayers g w t h A B i (45488+h) (3*h)
-def rayRadius (h d m : ℕ) : ℚ := (36469+h)*d / ((129/1000)*p7000*m:ℚ)
+  Atlas71.Lift.liftLayers g w t h A B i (45478+h) (3*h)
+def rayRadius (h d m : ℕ) : ℚ := (9920+h)*d / ((129/1000)*p7000*m:ℚ)
 def WideValue : Prop :=
   ∀ {g : Decoders} {w : K} {t Γ : Finset K} {h d e m : ℕ}
     {f : MvPolynomial (Fin 2) Ω},
-  Site g w t h → 964 ≤ h → h ≤ 5411 → Γ ⊆ t →
+  Site g w t h → 980 ≤ h → h ≤ 5433 → Γ ⊆ t →
   0 < m → rayRadius h d m < 1 → f ≠ 0 → degreeOf 0 f ≤ e → degreeOf 1 f ≤ d →
   (∀ z ∈ Γ, f ∈ thick ![point g w z 3,point g w z 0] m) →
   (Γ.card:ℚ)*m^2 ≤ cost (rayRadius h d m)*d*e + (e+(d:ℚ))*m
-def weight134 (h : ℕ) : ℚ := (36469+h)/((134/1000)*p7000:ℚ)
+def weight134 (h : ℕ) : ℚ := (9920+h)/((134/1000)*p7000:ℚ)
 def TightValue : Prop :=
   ∀ {g : Decoders} {w : K} {t Γ : Finset K} {h d e m : ℕ}
     {f : MvPolynomial (Fin 2) Ω},
-  Site g w t h → 964 ≤ h → h ≤ 5411 → Γ ⊆ t →
+  Site g w t h → 980 ≤ h → h ≤ 5433 → Γ ⊆ t →
   0 < m → weight134 h*d ≤ (1/2:ℚ)*m → f ≠ 0 → degreeOf 0 f ≤ e → degreeOf 1 f ≤ d →
   (∀ z ∈ Γ, f ∈ thick ![point g w z 3,point g w z 0] m) →
   (Γ.card:ℚ)*m^2 ≤ cost (max knee134 (weight134 h*d/m))*d*e + (e+(d:ℚ))*m
@@ -57,10 +57,10 @@ structure Fits (r : Tangent) (q : Tray) (h : ℕ) : Prop where
   first : q.a*(q.y*q.A+28892+(2*q.y-1)*14446) < p7000
   second : q.b*q.B < p7000
   Lpos : 0 < r.L
-  Lbound : (36469+h:ℚ) ≤ r.L*((129/1000)*p7000) ∨
-    ((36469+h:ℚ) ≤ r.L*((134/1000)*p7000) ∧ r.L ≤ r.α ∧
+  Lbound : (9920+h:ℚ) ≤ r.L*((129/1000)*p7000) ∨
+    ((9920+h:ℚ) ≤ r.L*((134/1000)*p7000) ∧ r.L ≤ r.α ∧
       10000001 ≤ 4000000*(r.μ*r.β-1)*(r.α+r.L))
-  ebound : (45488+h:ℚ) ≤ r.e*(3*h)
+  ebound : (45478+h:ℚ) ≤ r.e*(3*h)
   α : 0 ≤ r.α
   β : 0 < r.β
   c : 0 ≤ r.c
@@ -81,7 +81,7 @@ def envelope (r : Tangent) (q : Tray) (i j τ : ℕ) : ℚ :=
 def OrderPrice : Prop :=
   ∀ {g : Decoders} {s : K} {t Γ : Finset K} {h n i A B d : ℕ}
     {P : Ideal R} {F Q : R} {G : Root F} {H : Raw} {r : Tangent},
-    Site g s t h → 964 ≤ h → h ≤ 5411 → Γ ⊆ t →
+    Site g s t h → 980 ≤ h → h ≤ 5433 → Γ ⊆ t →
     PlaneLaw P F d → InGraph P F H → Law F (jetH H) (topH H) (botH H) G →
     Fits r (tray F A B) h →
     (∀ z ∈ Γ, Regular F (jetH H) (botH H) (point g s z)) →
@@ -91,10 +91,10 @@ def OrderPrice : Prop :=
 def BadPrice : Prop :=
   ∀ {g : Decoders} {s : K} {t Γ : Finset K} {h d : ℕ}
     {P : Ideal R} {F : R} {G : Root F} {H : Raw} {L : ℚ},
-    Site g s t h → 964 ≤ h → h ≤ 5411 → Γ ⊆ t →
+    Site g s t h → 980 ≤ h → h ≤ 5433 → Γ ⊆ t →
     PlaneLaw P F d → InGraph P F H → Law F (jetH H) (topH H) (botH H) G →
     TwoLight P → On g s P Γ → (∀ z ∈ Γ, ¬Regular F (jetH H) (botH H) (point g s z)) →
-    6*planeY F*planeA F < p7000 → (36469+h:ℚ) ≤ L*((129/1000)*p7000) →
+    6*planeY F*planeA F < p7000 → (9920+h:ℚ) ≤ L*((129/1000)*p7000) →
     L*badDegree (planeX F) (planeY F) < 1 →
     let m : ℚ := badDegree (planeX F) (planeY F)
     let k : ℚ := badHeight (planeY F) (planeA F) (planeB F)
@@ -187,7 +187,7 @@ open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orb
 variable {g : Decoders} {s : K} {t Γ : Finset K} {h m : ℕ}
 variable {H : Raw} {r : Tangent}
 theorem radius_cap {u : ℚ} (hp : 0 < m)
-    (hu : (36469+h:ℚ) ≤ u*((129/1000)*p7000)) :
+    (hu : (9920+h:ℚ) ≤ u*((129/1000)*p7000)) :
     rayRadius h d m ≤ u*d/m := by
   have h₀ : 0 < (129/1000:ℚ)*p7000 := by unfold p7000;norm_num
   have h₁ : 0 < (m:ℚ) := by positivity

@@ -2,6 +2,7 @@ import ProximityPrize.SubmissionLower.JointMotion
 import ProximityPrize.SubmissionLower.JointCap
 import ProximityPrize.SubmissionLower.MotionJ
 set_option linter.all false
+
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 set_option maxHeartbeats 1500000
@@ -19,7 +20,7 @@ theorem jointJTest.sound {V : Residual4 R} (hn : 0 < n) (hS : S = 100000000) (hs
     (hb : 0 < b) (hr : 0 < r)
     (h : jointJTest n S t s b v r z a T «X» p p₂ p₃ u l f i = true)
     (hP : rat S t < w → P.pressureAt (w-rat S t) (rat S s) (rat S b) Q)
-    (hSlope : P.r₁ ≤ 1 - shadowRate (rat S s)*(w-shadowGate))
+    (hSlope : P.r₁ ≤ 1 - shadowRate (rat S s)*(w-shadowEdge (rat S s)))
     (hQ : rat r v ≤ Q) (hR : strip n i < R)
     (hlink : R ≤ min 1 (1+4*P.r₁-4*V.r₁)*V.r₄)
     (hcost : (max 0 (w-rat S z-rat S a*(1-V.r₁)))^2 ≤
@@ -66,7 +67,7 @@ theorem jointTest.sound {a₀ z₀ : ℚ}
     (hn : 0 < n) (hS : S = 100000000) (hs : 0 < s) (hb : 0 < b) (hr : 0 < r)
     (h : jointTest mode n S t s b v r z a T «X» p p₂ p₃ u l f i = true)
     (hP : rat S t < w → P.pressureAt (w-rat S t) (rat S s) (rat S b) Q)
-    (hSlope : P.r₁ ≤ 1 - shadowRate (rat S s)*(w-shadowGate))
+    (hSlope : P.r₁ ≤ 1 - shadowRate (rat S s)*(w-shadowEdge (rat S s)))
     (hQ : rat r v ≤ Q) (hR : strip n i < R)
     (hlink : Motion.Alignment P mode U)
     (ha : a₀ ≤ rat S a) (hz : z₀ ≤ rat S z)

@@ -183,8 +183,8 @@ open Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
 
 theorem lift_cases {r : I → K} {g F : Decoders} {t : Finset K}
     {B V : Polynomial K} {a h : ℕ} {w : K}
-    (c : Chord r g t B V F a w) (lo : 964 ≤ h) (hi : h ≤ B.natDegree) (cap : h ≤ 5411) :
-    HasLift g w t h (45488+h) (3*h) ∨ HasLift g w t h (47304+h) (3*(h-19)) := by
+    (c : Chord r g t B V F a w) (lo : 980 ≤ h) (hi : h ≤ B.natDegree) (cap : h ≤ 5433) :
+    HasLift g w t h (45478+h) (3*h) ∨ HasLift g w t h (47294+h) (3*(h-19)) := by
   obtain ⟨D,hc,hn,hr,b⟩ := lift_charts c hi 908
   rcases b with hs | hs
   · exact Or.inl ⟨by omega,by omega,D,hc,hn,hr,h-908,by omega,hs⟩
@@ -193,9 +193,9 @@ theorem lift_cases {r : I → K} {g F : Decoders} {t : Finset K}
     obtain ⟨R,M,S,h₀,h₁,h₂,h₃,h₄,h₅⟩ := hs i
     exact ⟨R,M,S,h₀,h₁,h₂.trans (by omega),h₃,h₄,h₅⟩
 
-theorem exclude (sea : GoalPacket7101.ExcludeSea 250500000000000000 964 5411)
-    (hill : GoalPacket7101.ExcludeHill 250500000000000000 964 5411) :
-    GoalPacket7101.ExcludeAt 250500000000000000 964 5411 := by
+theorem exclude (sea : GoalPacket7101.ExcludeSea 250500000000000000 980 5433)
+    (hill : GoalPacket7101.ExcludeHill 250500000000000000 980 5433) :
+    GoalPacket7101.ExcludeAt 250500000000000000 980 5433 := by
   intro r g t B V F a w c n u lo hi
   rcases lift_cases (h:=B.natDegree-a) c (by omega) (Nat.sub_le _ _) (by omega) with hs | hr
   · exact sea c n u lo hi hs

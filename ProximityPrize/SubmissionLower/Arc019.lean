@@ -407,7 +407,7 @@ structure Gauge (B : Box Coord) (b u l : ℕ) (s : ℚ) : Prop extends Room B wh
   hor : (B.a:ℚ)*20 = l*s
   vert : B.b = l*vRate u
   low : 3 ≤ u
-  high : b ≤ 220
+  high : b ≤ 229
 
 namespace Gauge
 variable (h : Gauge B b u l s)
@@ -436,9 +436,9 @@ theorem mixed_eq (a w : ℕ) : charge B l b u a w = costM b u s a w := by
 
 end Gauge
 
-theorem gauge {j : ℕ} (hu : 3 ≤ u) (hb : b ≤ 220)
+theorem gauge {j : ℕ} (hu : 3 ≤ u) (hb : b ≤ 229)
     (hv : 33*(vRate u:ℚ) ≤ s) (hs : 40*((b-1:ℕ):ℚ) ≤ s)
-    (hl : 1 ≤ l) (hl' : l ≤ 220) (he : l*s = j) :
+    (hl : 1 ≤ l) (hl' : l ≤ 229) (he : l*s = j) :
     ∃ B : Box Coord,∃ l, Gauge B b u l s := by
   have h₁ : 33*(l*vRate u) ≤ j := by
     have hh := mul_le_mul_of_nonneg_left hv (Nat.cast_nonneg l)
@@ -520,12 +520,12 @@ theorem cube_bound (hl : 0 < l) (hf : 0 < f)
 theorem cube_error (hl : 0 < l) (hf : 0 < f)
     (hτ : 0 ≤ τ) (hy : 0 ≤ Y₀)
     (hs : S₀ ≤ (f/720)*M)
-    (hε : 117200*Y₀*τ*M ≤ ε^2*f) :
-    2*(117200/l*(τ/l))*(Y₀*l^2/(2*720))*S₀ ≤ ((f/720)*ε)^2 := by
+    (hε : 117300*Y₀*τ*M ≤ ε^2*f) :
+    2*(117300/l*(τ/l))*(Y₀*l^2/(2*720))*S₀ ≤ ((f/720)*ε)^2 := by
   calc
-    _ ≤ 2*(117200/l*(τ/l))*(Y₀*l^2/(2*720))*((f/720)*M) :=
+    _ ≤ 2*(117300/l*(τ/l))*(Y₀*l^2/(2*720))*((f/720)*M) :=
       mul_le_mul_of_nonneg_left hs (by positivity)
-    _ = f/720^2 * (117200*Y₀*τ*M) := by field_simp <;> ring
+    _ = f/720^2 * (117300*Y₀*τ*M) := by field_simp <;> ring
     _ ≤ f/720^2 * (ε^2*f) := mul_le_mul_of_nonneg_left hε (by positivity)
     _ = _ := by ring
 
@@ -569,7 +569,7 @@ structure Tested (B : Box Coord) (H : MvPolynomial Coord E) (b u l : ℕ)
   sep : pderiv 3 H ≠ 0
   scale : 0 < l
   price : 0 < f
-  scene : B.Scene H T y e (f/(l:ℚ)^2) (117200/(l:ℚ))
+  scene : B.Scene H T y e (f/(l:ℚ)^2) (117300/(l:ℚ))
   orders : ∀ x ∈ T,Exact (y x) H (e x)
   positive : ∀ x ∈ T,0 < e x
   top : charge B l b u b u ≤ κ
@@ -577,7 +577,7 @@ structure Tested (B : Box Coord) (H : MvPolynomial Coord E) (b u l : ℕ)
 structure Margin (B : Box Coord) (b u l a w : ℕ) (N : ℕ) (f κ ε : ℚ) : Prop where
   pos : 0 < ε
   window : ∃ τ : ℚ,0 ≤ τ ∧ ((a+3:ℕ):ℚ) ≤ (τ/l)*B.a ∧ ((w+3:ℕ):ℚ) ≤ (τ/l)*B.b ∧
-    117200*charge B l b u (a+3) (w+3)*τ*min ((720/f)*N+κ/2) (2*((720/f)*N)+κ/6) ≤ ε^2*f
+    117300*charge B l b u (a+3) (w+3)*τ*min ((720/f)*N+κ/2) (2*((720/f)*N)+κ/6) ≤ ε^2*f
 
 namespace Tested
 variable (h : Tested B H b u l T y e f κ)
@@ -618,7 +618,7 @@ theorem total_min : ((∑ x ∈ T,e x:ℕ):ℚ) ≤ (f/720) *
 
 theorem error (hm : Margin B b u l a w T.card f κ ε) :
     ∃ L : ℚ, 0 ≤ L ∧ ((a+3:ℕ):ℚ) ≤ L*B.a ∧ ((w+3:ℕ):ℚ) ≤ L*B.b ∧
-      2*(117200/l*L)*(charge B l b u (a+3) (w+3)*(l:ℚ)^2/(2*720))*((∑ x ∈ T,e x:ℕ):ℚ) ≤
+      2*(117300/l*L)*(charge B l b u (a+3) (w+3)*(l:ℚ)^2/(2*720))*((∑ x ∈ T,e x:ℕ):ℚ) ≤
       ((f/720)*ε)^2 := by
   obtain ⟨τ,hτ,h₁,h₂,hε⟩ := hm.window
   exact ⟨τ/l,div_nonneg hτ (Nat.cast_nonneg _),h₁,h₂,
@@ -912,9 +912,9 @@ theorem triangle (F : ℕ → ℕ → ℚ) (hF : ∀ i j,0 ≤ F i j) (N : ℕ) 
     (fun x _ _ => hF _ _)
 
 theorem triangle_trim (F : ℕ → ℕ → ℚ) (hF : ∀ i j,0 ≤ F i j)
-    (N R : ℕ) (hn : N ≤ 1440000) :
+    (N R : ℕ) (hn : N ≤ 144500) :
     (∑ j ∈ range N, ∑ i ∈ range (min (j+1) R), F i (j+1)) ≤
-      ∑ i ∈ range R, ∑ x ∈ range 1440000, F i (i+x+1) := by
+      ∑ i ∈ range R, ∑ x ∈ range 144500, F i (i+x+1) := by
   have hh (j) (_ : j ∈ range N) :
       (∑ i ∈ range (min (j+1) R),F i (j+1)) =
       ∑ i ∈ range R, if i < j+1 then F i (j+1) else 0 := by
@@ -940,7 +940,7 @@ def row (h k c Z₀ d : ℚ) (N e i : ℕ) :=
   ∑ x ∈ range N,cell h k c Z₀ d e i (i+x+1)
 
 def bill (h k c Z₀ d : ℚ) (N e : ℕ) :=
-  ∑ i ∈ range N,row h k c Z₀ d 1440000 e i
+  ∑ i ∈ range N,row h k c Z₀ d 144500 e i
 
 def occupancy (a w b u r t z N : ℕ) :=
   ∑ j ∈ range N,roomAt a w b u r t z (j+1)
@@ -1224,7 +1224,7 @@ theorem bill_centered (he : 1 ≤ e) (hc : 0 ≤ c) (hd : 0 < d)
     bill h k c z d N e ≤
       ((e:ℚ)-1)*premium h z (k+c) N + basic h z (k+c) (c+d) N * (c+d)/(c+e*d) := by
   have hq : 0 < c+e*d := by positivity
-  refine (sum_le_sum (s:=range N) (fun i _ => row_centered he hc hd h k z 1440000 i)).trans_eq ?_
+  refine (sum_le_sum (s:=range N) (fun i _ => row_centered he hc hd h k z 144500 i)).trans_eq ?_
   simp only [sum_add_distrib,←sum_div,mul_assoc ((e:ℚ)-1),←mul_sum]
   rw [moment hk]
   unfold basic gross premium
@@ -1240,7 +1240,7 @@ theorem bill_split (he : 1 ≤ e) (hc : 0 < c) (hd : 0 < d)
     bill h k c z d N e ≤
       gross h z (k+c) N / c - e*d*gross h z (k+e*c) N/(c*(c+e*d)) := by
   have hq : 0 < c+e*d := by positivity
-  refine (sum_le_sum (s:=range N) (fun i _ => row_split he hc hd hh k z 1440000 i)).trans_eq ?_
+  refine (sum_le_sum (s:=range N) (fun i _ => row_split he hc hd hh k z 144500 i)).trans_eq ?_
   rw [sum_sub_distrib,←sum_div,←sum_div,←mul_sum]
   unfold gross
   rw [show (∑ i ∈ range N,fourth (z-i*(k+c)))=powers z (k+c) N 4 from rfl,
@@ -1457,7 +1457,7 @@ def meanCell {J : Type} (h k c z d : ℚ) (S : Finset J) (w : J → ℕ) (i j : 
   scaled h (z-i*k-j*c-d*meanDebt S w i j)
 
 def meanBill {J : Type} (h k c z d : ℚ) (N : ℕ) (S : Finset J) (w : J → ℕ) :=
-  ∑ i ∈ range N,∑ j ∈ range 1440000,meanCell h k c z d S w i (i+j+1)
+  ∑ i ∈ range N,∑ j ∈ range 144500,meanCell h k c z d S w i (i+j+1)
 
 theorem mean_bill_le {J : Type} (S : Finset J) (w : J → ℕ) (hS : S.Nonempty)
     (h k c z d : ℚ) (N : ℕ) :
@@ -1609,7 +1609,7 @@ theorem layer [Infinite E] {L : ℕ} (hl : 0 < L) (hb : L ≤ b)
   rw [hdens,le_div_iff₀ (by positivity),mul_comm]
   exact hd.residual_bound hm hp (h.proper j hj) hS hD i
 
-theorem account [Infinite E] {L : ℕ} (hl : 0 < L) (hb : L ≤ b) (hn : N ≤ 1440000)
+theorem account [Infinite E] {L : ℕ} (hl : 0 < L) (hb : L ≤ b) (hn : N ≤ 144500)
     (hd : Tested B H b u l S y e f κ)
     (hp : Prior D T y a w r t z) (hS : S ⊆ T) (hD : ∀ x ∈ S,eval (y x) D ≠ 0)
     (hm : Margin B b u l a w S.card f κ ε)

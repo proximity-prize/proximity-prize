@@ -1,6 +1,7 @@
 -- PairLayer
 import ProximityPrize.SubmissionLower.BevelRows
 set_option linter.all false
+
 set_option autoImplicit false
 set_option Elab.async false
 set_option maxHeartbeats 2100000

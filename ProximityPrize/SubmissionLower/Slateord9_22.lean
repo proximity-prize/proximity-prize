@@ -3,6 +3,7 @@ import ProximityPrize.SubmissionLower.Slateord9_25
 import ProximityPrize.SubmissionLower.Slateord9_20
 import ProximityPrize.SubmissionLower.Slateord9_18
 set_option linter.all false
+
 set_option autoImplicit false
 set_option Elab.async false
 set_option maxHeartbeats 2100000
@@ -44,7 +45,7 @@ theorem Trace.twice_low_reserve (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
     (ht : Clipped.endWeight H=2) (hz : crest H=0)
     (hl : (pd 3 (pd 3 H)).totalDegree ≤ 7)
     (hp : ∀ i,Precision (grid ρ i) (word ρ fam i) H (μ i)) :
-    2*262144+5*178373+2*(131071+D.natDegree) ≤
+    2*262144+5*178363+2*(131071+D.natDegree) ≤
       (∑ i,(9-μ i)) + altitude (131071+D.natDegree) H := by
   let F := pd 3 (pd 3 H)
   have hn : F ≠ 0 := twice_ne ht
@@ -57,7 +58,7 @@ theorem Trace.twice_low_reserve (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
   have hex : ∃ z∈fam.labels, eval (state ((fam.g z).map ρ)) F ≠ 0 := by
     by_contra! he
     exact hh.high.not_ge (regular_section hh.toRich table.toSetup
-      (full_box.mpr ⟨hl.trans (by decide : 7≤220),hw.trans (by decide : 0≤95)⟩)
+      (full_box.mpr ⟨hl.trans (by decide : 7≤229),hw.trans (by decide : 0≤98)⟩)
       hd (fun z hz _ _ => he z hz)).le
   obtain ⟨z,hz',hne⟩ := hex
   obtain ⟨J,hc,hs⟩ := chosen ρ fam hz'
@@ -82,9 +83,9 @@ theorem Trace.twice_low_reserve (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
     rw [hG,map_mul,map_pow,lineX,eval_C]
     exact dvd_mul_right _ _
   have hr := (roots_bound (J:=univ) (μ:=v) (grid_inj ρ) hne (fun i _ => hroot i)).trans hdeg
-  have hsum : 2*262144+5*178373 ≤ (∑ i,(9-μ i)) + ∑ i,v i := by
+  have hsum : 2*262144+5*178363 ≤ (∑ i,(9-μ i)) + ∑ i,v i := by
     have hu' : (∑ _ : I,(2:ℕ)) = 2*262144 := by simp [IRSProfile.card_index]
-    have hj : (∑ i : I, if i∈J then 5 else (0:ℕ)) = 5*178373 := by
+    have hj : (∑ i : I, if i∈J then 5 else (0:ℕ)) = 5*178363 := by
       rw [←sum_filter,filter_mem_eq_inter,univ_inter,sum_const,hc];decide
     rw [←hu',←hj,←sum_add_distrib,←sum_add_distrib]
     exact sum_le_sum (fun i _ => by unfold v;split <;> omega)

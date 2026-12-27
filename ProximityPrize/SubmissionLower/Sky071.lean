@@ -41,7 +41,7 @@ theorem discard (h : Sparse A f Γ q E) :
   simp only [rack,sites] at hd ⊢
   omega
 theorem result_safe : (10000+89000*(rack.jet-1))*(rack.s+rack.w)+10000*3500 ≤
-    10000*339970 := by decide
+    10000*342470 := by decide
 theorem price (hg : GridData A f Γ) (hh : Exact A P q) (hi : Irreducible P)
     (hu : jdeg P = 4) (hv : degreeOf 1 P = 1) (he : degreeOf 3 P ≤ E)
     (hE : 2130706434 ≤ E) (hq : ∀ i, q i ≤ 5)
@@ -49,7 +49,7 @@ theorem price (hg : GridData A f Γ) (hh : Exact A P q) (hi : Irreducible P)
     (hl : 5902 ≤ cnt q 4) (hb : cnt q 4 ≤ ht P-4*d₀)
     (ha : 2*cnt q 3+cnt q 4+3*cnt q 5 ≤ 3*d₀+3*(ht P-4*d₀))
     {D : ℕ} (hd : D ≤ 500*E) :
-    D + Γ.card ≤ 339972*E := by
+    D + Γ.card ≤ 342472*E := by
   let Δ := Γ.filter fun z => ¬rack.μ < lost₄ A (f z) (label z) (bump q)
   have hΔ : Δ ⊆ Γ := filter_subset ..
   have hs : (bad₄ rack.μ A (bump q) f Γ).card + Δ.card = Γ.card :=
@@ -100,11 +100,11 @@ theorem price_or_frequent (hg : GridData A f Γ) (hh : Exact A P q) (hi : Irredu
     (hE : 2130706434 ≤ E) (hq : ∀ i, q i ≤ 5) (hf : Solves f Γ P)
     (hl : 5902 ≤ cnt q 4) (hb : cnt q 4 ≤ ht P-4*d₀)
     (hz : ∃ (z : L) (W : Root P z), W.I₀ ≠ 0) :
-    Γ.card ≤ 339972*E ∨
+    Γ.card ≤ 342472*E ∨
       2*cnt q 3+cnt q 4+3*cnt q 5 ≤ 3*d₀+3*(ht P-4*d₀) ∧ Frequent A f Γ q E := by
   obtain ⟨z,W,hz⟩ := hz
   have ha := W.strong_index hh hg.injective hu hv.le hz
-  by_cases hc : Γ.card ≤ 339972*E
+  by_cases hc : Γ.card ≤ 342472*E
   · exact Or.inl hc
   refine Or.inr ⟨ha,?_⟩
   intro Δ hΔ hs
@@ -113,7 +113,7 @@ theorem price_or_frequent (hg : GridData A f Γ) (hh : Exact A P q) (hi : Irredu
     hm hl hb ha (D := Γ.card-Δ.card) (by omega)
   omega
 theorem flow_limit {a b k x : ℕ} (hk : k ≤ b) (hb : b ≤ x)
-    (ht : 205461*1476+2052*min x 270875 < a*1476+b*1452+k*1428)
+    (ht : 205367*1476+2052*min x 270125 < a*1476+b*1452+k*1428)
     (hf : 3*a+b+4*k ≤ 4*d₀+5*x) :
     32000 < x := by
   unfold d₀ at *
@@ -1089,7 +1089,7 @@ theorem active (hg : GridData A f Γ) (hh : Exact A P q) (hi : Irreducible P)
     (hu : jdeg P = 4) (hv : degreeOf 1 P = 1) (hb : degreeOf 0 (slope P) = 3)
     (he : degreeOf 3 P + 4 ≤ E) (hE : 2130706434 ≤ E) (hf : Solves f Γ P)
     (ht : d₀+3*(Pressure.ht P-4*d₀) < cnt q 3+cnt q 5+cnt q 4+cnt q 4)
-    (hc : 205461*1476+2052*min (Pressure.ht P-4*d₀) 270875 <
+    (hc : 205367*1476+2052*min (Pressure.ht P-4*d₀) 270125 <
       cnt q 3*1476+cnt q 4*1452+cnt q 5*1428)
     (hx : cnt q 4 ≤ Pressure.ht P-4*d₀) (hm : Frequent A f Γ q E) :
     ∃ (z : K) (_ : z ∈ Γ) (W : Root P (label z)),
@@ -1123,11 +1123,11 @@ theorem pressure (hg : GridData A f Γ) (hh : Exact A P q) (hi : Irreducible P)
     (he : degreeOf 3 P + 4 ≤ E) (hE : 2130706434 ≤ E) (hf : Solves f Γ P)
     (hq : ∀ i, q i ≤ 5)
     (ht : d₀+3*(Pressure.ht P-4*d₀) < cnt q 3+cnt q 5+cnt q 4+cnt q 4)
-    (hc : 205461*1476+2052*min (Pressure.ht P-4*d₀) 270875 <
+    (hc : 205367*1476+2052*min (Pressure.ht P-4*d₀) 270125 <
       cnt q 3*1476+cnt q 4*1452+cnt q 5*1428)
     (hl : 5902 ≤ cnt q 4) (hx : cnt q 4 ≤ Pressure.ht P-4*d₀)
     (hz : ∃ (z : L) (W : Root P z), W.I₀ ≠ 0) :
-    Γ.card ≤ 339972*E ∨
+    Γ.card ≤ 342472*E ∨
       2*cnt q 3+cnt q 4+3*cnt q 5 ≤ 3*d₀+3*(Pressure.ht P-4*d₀) ∧
       3*cnt q 3+cnt q 4+4*cnt q 5 ≤ 4*d₀+5*(Pressure.ht P-4*d₀) ∧
       32000 < Pressure.ht P-4*d₀ ∧ Frequent A f Γ q E := by

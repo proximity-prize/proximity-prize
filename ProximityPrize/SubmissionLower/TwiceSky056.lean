@@ -128,7 +128,7 @@ theorem short_eval (g : Decoders) (s z : K) (H : Raw) :
   down_eval (physicalPoint g s z) H
 theorem senses (hz : ∀ z ∈ Γ, eval (pair g s z) (down (includeRaw H)) = 0)
     (hb : ∀ z ∈ Γ, eval (pair g s z) (down (includeRaw (den H))) ≠ 0) :
-    Reads (pair g s) g Γ (down (includeRaw (den H))) (fun i => down (includeRaw (num H i))) 136482 := by
+    Reads (pair g s) g Γ (down (includeRaw (den H))) (fun i => down (includeRaw (num H i))) 136504 := by
   intro z hm i hi
   have he := hz z hm
   have hn := hb z hm
@@ -176,7 +176,7 @@ theorem exact_eval (hx : ∀ i : Fin 5, i ≠ 0 → dX (x i) = 0) (hz : eval x N
   simp only [turn,den,force,map_sub,map_mul,map_pow]
   linear_combination -eval x M*eval x (pderiv 0 F)*hz
 theorem correct (hx : ∀ i : Fin 5, i ≠ 0 → dX (x i) = 0) (hz : eval x N + eval x M * dX (x 0) = 0)
-    (hy : x 0 = ι y) (hb : eval x (den M) ≠ 0) (hi : i ≤ 136482) :
+    (hy : x 0 = ι y) (hb : eval x (den M) ≠ 0) (hi : i ≤ 136504) :
     eval x (num M N i) = eval x (den M) ^ i * ι (Polynomial.hasseDeriv i y) := by
   have hL : eval x (loss M N) = dX (eval x (den M)) := by
     apply mul_left_cancel₀ hb
@@ -286,7 +286,7 @@ theorem ladder (h : Bound M d 0 ![a,0]) (k : Bound N d 0 ![a,0]) (hd : 1 ≤ d) 
   exact descend_fit (fits_box (Nat.zero_le _) hU (den_tile h) (fun i _ => num_tile h k hd i))
 theorem senses (hz : ∀ z ∈ Γ, eval (short g s z) N + eval (short g s z) M * dX (short g s z 0) = 0)
     (hb : ∀ z ∈ Γ, eval (Still.pair g s z) (down (includeRaw (den M))) ≠ 0) :
-    Reads (Still.pair g s) g Γ (down (includeRaw (den M))) (fun i => down (includeRaw (num M N i))) 136482 := by
+    Reads (Still.pair g s) g Γ (down (includeRaw (den M))) (fun i => down (includeRaw (num M N i))) 136504 := by
   intro z hm i hi
   have he := hz z hm
   have hn := hb z hm
@@ -316,22 +316,22 @@ variable {M N : Raw} {i : ℕ} {x : Fin 5 → BaseField} {y : Polynomial L}
 variable {Γ Δ : Finset K} {g : Decoders} {s z : K} {h : ℕ}
 open Still (down panel panel_good panel_le short short_eval)
 theorem panel_cost :
-    mixed (⊥ : Ideal PairRing) [panel 4 300,panel 4 300] ≤ 38400 := by
+    mixed (⊥ : Ideal PairRing) [panel 5 325,panel 5 325] ≤ 52000 := by
   have hh : dim (⊥ : Ideal PairRing) ≤ 1+1 := by simp
   have hl : ProperList ([]:List (Submodule Ω PairRing)) := by simp [ProperList]
-  have hp := panel_good 4 300
-  have hc := cube_good Ω ![4*300,4*4]
-  refine (mixed_mono (hl.cons hp) hh hp hc (panel_le 4 300)).trans ?_
+  have hp := panel_good 5 325
+  have hc := cube_good Ω ![4*325,4*5]
+  refine (mixed_mono (hl.cons hp) hh hp hc (panel_le 5 325)).trans ?_
   rw [mixed_perm (I:=(⊥ : Ideal PairRing)) ((hl.cons hp).cons hc) hh
-    (List.Perm.swap (panel 4 300) (cube Ω ![4*300,4*4]) [])]
-  refine (mixed_mono (hl.cons hc) hh hp hc (panel_le 4 300)).trans ?_
+    (List.Perm.swap (panel 5 325) (cube Ω ![4*325,4*5]) [])]
+  refine (mixed_mono (hl.cons hc) hh hp hc (panel_le 5 325)).trans ?_
   rw [Radial.mixed_cube]
   norm_num
-theorem cost (pk : Geo.Packet g s Γ h) (hh : h ≤ 5411) (hs : Δ ⊆ Γ)
-    (hm : Bound M 4 0 ![300,0]) (hn : Bound N 4 0 ![300,0])
+theorem cost (pk : Geo.Packet g s Γ h) (hh : h ≤ 5433) (hs : Δ ⊆ Γ)
+    (hm : Bound M 5 0 ![325,0]) (hn : Bound N 5 0 ![325,0])
     (hz : ∀ z ∈ Δ, eval (short g 0 z) N + eval (short g 0 z) M * dX (short g 0 z 0) = 0)
     (hb : ∀ z ∈ Δ, eval (short g 0 z) M ≠ 0) :
-    Δ.card ≤ 165100000000000 := by
+    Δ.card ≤ 224100000000000 := by
   have hd : ∀ z ∈ Δ, eval (Still.pair g 0 z) (down (includeRaw (den M))) ≠ 0 := by
     intro z he
     rw [short_eval,map_ne_zero_iff _ (algebraMap BaseField Ω).injective,den,map_pow]
@@ -339,8 +339,8 @@ theorem cost (pk : Geo.Packet g s Γ h) (hh : h ≤ 5411) (hs : Δ ⊆ Γ)
   have h₁ := (ladder hm hn (by decide) (by decide)).total pk hh hs (senses hz hd)
     hd (Still.pair_inj g 0).injOn (J:=⊥) (by infer_instance) le_rfl (n:=2)
     (by simp) (fun z _ => by simp)
-  change (Δ.card:ℚ) ≤ 65554^2 * mixed ⊥ [panel 4 300,panel 4 300] at h₁
-  have hu : (Δ.card:ℚ) ≤ 165100000000000 := by linarith only [h₁,panel_cost]
+  change (Δ.card:ℚ) ≤ 65611^2 * mixed ⊥ [panel 5 325,panel 5 325] at h₁
+  have hu : (Δ.card:ℚ) ≤ 224100000000000 := by linarith only [h₁,panel_cost]
   exact_mod_cast hu
 end Iris71.Geo.Quill
 end
@@ -388,15 +388,15 @@ theorem bring_free (G : Law) : degreeOf 2 (bring G) = 0 := by
   by_contra h
   obtain ⟨i,_,he⟩ := mem_vars_rename _ _ (mem_vars_iff_degreeOf_ne_zero.mpr h)
   exact Fin.succAbove_ne _ _ he
-theorem bring_bound (hu : degreeOf 0 G ≤ 4) (hv : degreeOf 1 G = 0)
-    (ha : degreeOf 2 G ≤ 300) (hb : degreeOf 3 G = 0) :
-    Bound (bring G) 4 0 ![300,0] := by
+theorem bring_bound (hu : degreeOf 0 G ≤ 5) (hv : degreeOf 1 G = 0)
+    (ha : degreeOf 2 G ≤ 325) (hb : degreeOf 3 G = 0) :
+    Bound (bring G) 5 0 ![325,0] := by
   apply bound_iff.mpr
   intro e he
-  have h₀ : e 0 ≤ 4 := (le_degreeOf_of_mem_support (planeVar 0) he).trans ((bring_degree G 0).le.trans hu)
+  have h₀ : e 0 ≤ 5 := (le_degreeOf_of_mem_support (planeVar 0) he).trans ((bring_degree G 0).le.trans hu)
   have h₁ : e 1 ≤ 0 := (le_degreeOf_of_mem_support (planeVar 1) he).trans ((bring_degree G 1).le.trans hv.le)
   have h₂ : e 2 ≤ 0 := (le_degreeOf_of_mem_support 2 he).trans (bring_free G).le
-  have h₃ : e 3 ≤ 300 := (le_degreeOf_of_mem_support (planeVar 2) he).trans ((bring_degree G 2).le.trans ha)
+  have h₃ : e 3 ≤ 325 := (le_degreeOf_of_mem_support (planeVar 2) he).trans ((bring_degree G 2).le.trans ha)
   have h₄ : e 4 ≤ 0 := (le_degreeOf_of_mem_support (planeVar 3) he).trans ((bring_degree G 3).le.trans hb.le)
   exact ⟨by omega,by omega,h₃,h₄⟩
 theorem bring_at (x : Fin 5 → BaseField) (hv : degreeOf 1 G = 0) (hb : degreeOf 3 G = 0) :
@@ -516,25 +516,25 @@ theorem capture (hv : degreeOf 1 G = 1) :
     obtain ⟨H,hd,hi,hv⟩ := ih (by omega)
     exact ⟨H,hd.trans (dvd_mul_left ..),hi,hv⟩
 theorem scalar (q : Input r g Γ B₁ V₁ J a s) (hs : Δ ⊆ Γ) (hn : G ≠ 0)
-    (hu : degreeOf 0 G ≤ 4) (hv : degreeOf 1 G = 0)
-    (ha : degreeOf 2 G ≤ 300) (hb : degreeOf 3 G ≤ 5) (hc : Counts g Δ G) :
-    Δ.card ≤ 296000000000 := by
-  have he : Quartz71.seedDegree G ≤ 10653532465 := by
+    (hu : degreeOf 0 G ≤ 5) (hv : degreeOf 1 G = 0)
+    (ha : degreeOf 2 G ≤ 325) (hb : degreeOf 3 G ≤ 7) (hc : Counts g Δ G) :
+    Δ.card ≤ 550000000000 := by
+  have he : Quartz71.seedDegree G ≤ 14914945356 := by
     unfold Quartz71.seedDegree Soft.Twist.p
     omega
   have ht := q.value_small hs hn hu hv (ha.trans_lt (by decide)) he (by decide) (by decide) hc
   omega
-theorem active (q : Input r g Γ B₁ V₁ J a s) (pk : Geo.Packet g s Γ h) (hh : h ≤ 5411)
-    (hs : Δ ⊆ Γ) (hu : degreeOf 0 G ≤ 4) (hv : degreeOf 1 G = 1)
-    (ha : degreeOf 2 G ≤ 300) (hb : degreeOf 3 G = 0) (hc : Counts g Δ G) :
-    Δ.card ≤ 166000000000000 := by
+theorem active (q : Input r g Γ B₁ V₁ J a s) (pk : Geo.Packet g s Γ h) (hh : h ≤ 5433)
+    (hs : Δ ⊆ Γ) (hu : degreeOf 0 G ≤ 5) (hv : degreeOf 1 G = 1)
+    (ha : degreeOf 2 G ≤ 325) (hb : degreeOf 3 G = 0) (hc : Counts g Δ G) :
+    Δ.card ≤ 225000000000000 := by
   let A := Δ.filter (fun z => eval (Quartz71.point g z) (slopeQ G) = 0)
   let U := Δ.filter (fun z => ¬ eval (Quartz71.point g z) (slopeQ G) = 0)
   have hm : degreeOf 3 (slopeQ G) = 0 := Nat.eq_zero_of_le_zero ((slope_cap 3 G).trans hb.le)
-  have ht : A.card ≤ 296000000000 :=
+  have ht : A.card ≤ 550000000000 :=
     scalar q ((filter_subset ..).trans hs) (slope_ne hv) ((slope_cap 0 G).trans hu) (slope_low hv.le)
       ((slope_cap 2 G).trans ha) (hm.le.trans (by decide)) (fun _ hz => (mem_filter.mp hz).2)
-  have hU : U.card ≤ 165100000000000 := by
+  have hU : U.card ≤ 224100000000000 := by
     refine cost pk hh ((filter_subset ..).trans hs)
       (bring_bound ((slope_cap 0 G).trans hu) (slope_low hv.le) ((slope_cap 2 G).trans ha) hm)
       (bring_bound ((bias_cap (by decide) G).trans hu) (bias_low hv.le) ((bias_cap (by decide) G).trans ha)
@@ -652,10 +652,10 @@ def Heavy (H : R) (u v α β : ℕ) : Prop :=
   u ≤ wt (jetF slots) H ∧ v ≤ wt (idxF slots) H ∧
   α ≤ wt (seedF slots 0) H ∧ β ≤ wt (seedF slots 1) H
 def fits (u v α β n : ℕ) :=
-  n*u ≤ 88021 ∧ n*v ≤ 28892 ∧ n*α ≤ 3119999 ∧ n*β ≤ 276799
+  n*u ≤ 88021 ∧ n*v ≤ 28892 ∧ n*α ≤ 3611999 ∧ n*β ≤ 277199
 instance (u v α β n : ℕ) : Decidable (fits u v α β n) := by unfold fits;infer_instance
 def room (u v α β n : ℕ) : ℕ :=
-  jetSlots (88021-n*u) (28892-n*v) * ((3119999-n*α+1)*(276799-n*β+1))
+  jetSlots (88021-n*u) (28892-n*v) * ((3611999-n*α+1)*(277199-n*β+1))
 theorem Heavy.lower (hh : Heavy H u v α β) (hn : H ≠ 0) (n : ℕ) :
     n*u ≤ wt (jetF slots) (H^n) ∧ n*v ≤ wt (idxF slots) (H^n) ∧
     ∀ i, n*(![α,β] i) ≤ wt (seedF slots i) (H^n) := by
@@ -719,7 +719,7 @@ def clipRoom (a x : ℕ) := min (a*denominator) (6144*x)
 def ticket (a b w v : ℕ) : Prop :=
   100000000*w*v < 1024*b*3*88024*denominator
 instance (a b w v : ℕ) : Decidable (ticket a b w v) := by unfold ticket; infer_instance
-def Tariff (a b : ℕ) := (a = 1024 ∧ b = 6430000) ∨ (a = 776 ∧ b = 6171249) ∨ (a = 638 ∧ b = 5782479)
+def Tariff (a b : ℕ) := (a = 1024 ∧ b = 6283000) ∨ (a = 776 ∧ b = 6171249) ∨ (a = 638 ∧ b = 5782479)
 def Cheap (w u v α β : ℕ) : Prop :=
   ∃ m : ℕ, ¬ fits u v α β (m+1) ∧ ∀ a b : ℕ, Tariff a b →
     ticket a b w (sumN m (fun i => clipRoom a (room u v α β (i+1))))
@@ -760,7 +760,7 @@ theorem jetSlots_bound {d₀ d₁ v₀ v₁ D V : ℕ}
 
 def roomCeiling (u v α β l r : ℕ) :=
   jetCeiling (88021-r*u) (88021-l*u) (28892-r*v) (28892-l*v) *
-    ((3119999-l*α+1)*(276799-l*β+1))
+    ((3611999-l*α+1)*(277199-l*β+1))
 
 theorem room_bound {l r n : ℕ} (hl : l ≤ n) (hr : n ≤ r) :
     room u v α β n ≤ roomCeiling u v α β l r := by
@@ -790,7 +790,7 @@ theorem batch_bound (a n k : ℕ) :
 def batchRoom (a u v α β n k : ℕ) :=
   sumN n (fun i => k*clipRoom a (roomCeiling u v α β (i*k+1) (i*k+k)))
 theorem Cheap.batch {w : ℕ} (n k : ℕ) (he : ¬ fits u v α β (n*k+1))
-    (hs : ticket 1024 6430000 w (batchRoom 1024 u v α β n k) ∧
+    (hs : ticket 1024 6283000 w (batchRoom 1024 u v α β n k) ∧
           ticket 776 6171249 w (batchRoom 776 u v α β n k) ∧
           ticket 638 5782479 w (batchRoom 638 u v α β n k)) : Cheap w u v α β := by
   refine ⟨n*k,he,fun a b hab => ?_⟩
@@ -800,46 +800,50 @@ theorem Cheap.batch {w : ℕ} (n k : ℕ) (he : ¬ fits u v α β (n*k+1))
     · exact hs.2.1
     exact hs.2.2
   exact lt_of_le_of_lt (Nat.mul_le_mul_left _ (batch_bound a n k)) h
-theorem price52_0 : Cheap 52 120 0 0 0 := by
-  exact Cheap.batch 62 12 (by decide +kernel) (by decide +kernel)
-theorem price52_1 : Cheap 52 99 12 0 0 := by
-  exact Cheap.batch 112 8 (by decide +kernel) (by decide +kernel)
-theorem price52_2 : Cheap 52 88 17 0 0 := by
+theorem price51_0 : Cheap 51 120 0 0 0 := by
+  exact Cheap.batch 74 10 (by decide +kernel) (by decide +kernel)
+theorem price51_1 : Cheap 51 99 12 0 0 := by
+  exact Cheap.batch 99 9 (by decide +kernel) (by decide +kernel)
+theorem price51_2 : Cheap 51 88 17 0 0 := by
   exact Cheap.batch 84 12 (by decide +kernel) (by decide +kernel)
-theorem price52_3 : Cheap 52 82 19 0 0 := by
-  exact Cheap.batch 90 12 (by decide +kernel) (by decide +kernel)
-theorem price52_4 : Cheap 52 79 20 0 0 := by
+theorem price51_3 : Cheap 51 82 19 0 0 := by
+  exact Cheap.batch 98 11 (by decide +kernel) (by decide +kernel)
+theorem price51_4 : Cheap 51 79 20 0 0 := by
   exact Cheap.batch 93 12 (by decide +kernel) (by decide +kernel)
-theorem price52_5 : Cheap 52 76 21 0 0 := by
-  exact Cheap.batch 73 16 (by decide +kernel) (by decide +kernel)
-theorem price52_6 : Cheap 52 72 22 0 0 := by
-  exact Cheap.batch 102 12 (by decide +kernel) (by decide +kernel)
-theorem price52_7 : Cheap 52 67 23 0 0 := by
+theorem price51_5 : Cheap 51 76 21 0 0 := by
+  exact Cheap.batch 90 13 (by decide +kernel) (by decide +kernel)
+theorem price51_6 : Cheap 51 72 22 0 0 := by
+  exact Cheap.batch 94 13 (by decide +kernel) (by decide +kernel)
+theorem price51_7 : Cheap 51 67 23 0 0 := by
   exact Cheap.batch 105 12 (by decide +kernel) (by decide +kernel)
-theorem price52_8 : Cheap 52 62 24 0 0 := by
+theorem price51_8 : Cheap 51 62 24 0 0 := by
   exact Cheap.batch 101 12 (by decide +kernel) (by decide +kernel)
-theorem price52_9 : Cheap 52 56 25 0 0 := by
+theorem price51_9 : Cheap 51 56 25 0 0 := by
   exact Cheap.batch 97 12 (by decide +kernel) (by decide +kernel)
-theorem price52_10 : Cheap 52 49 26 0 0 := by
-  exact Cheap.batch 93 12 (by decide +kernel) (by decide +kernel)
-theorem price52_11 : Cheap 52 34 28 0 0 := by
-  exact Cheap.batch 86 12 (by decide +kernel) (by decide +kernel)
-theorem price52_12 : Cheap 52 6 31 0 0 := by
-  exact Cheap.batch 78 12 (by decide +kernel) (by decide +kernel)
-theorem price52_13 : Cheap 52 0 32 0 0 := by
-  exact Cheap.batch 57 16 (by decide +kernel) (by decide +kernel)
-theorem price3_0 : Cheap 3 5 1 0 0 := by
-  exact Cheap.batch 111 160 (by decide +kernel) (by decide +kernel)
-theorem price3_1 : Cheap 3 4 1 0 6 := by
-  exact Cheap.batch 1834 12 (by decide +kernel) (by decide +kernel)
+theorem price51_10 : Cheap 51 49 26 0 0 := by
+  exact Cheap.batch 101 11 (by decide +kernel) (by decide +kernel)
+theorem price51_11 : Cheap 51 34 28 0 0 := by
+  exact Cheap.batch 94 11 (by decide +kernel) (by decide +kernel)
+theorem price51_12 : Cheap 51 6 31 0 0 := by
+  exact Cheap.batch 85 11 (by decide +kernel) (by decide +kernel)
+theorem price51_13 : Cheap 51 0 32 0 0 := by
+  exact Cheap.batch 51 18 (by decide +kernel) (by decide +kernel)
+theorem price3_0 : Cheap 3 6 1 0 0 := by
+  exact Cheap.batch 18 832 (by decide +kernel) (by decide +kernel)
+theorem price3_1 : Cheap 3 4 1 0 8 := by
+  exact Cheap.batch 116 191 (by decide +kernel) (by decide +kernel)
 theorem price3_2 : Cheap 3 0 2 0 0 := by
-  exact Cheap.batch 15 1024 (by decide +kernel) (by decide +kernel)
+  exact Cheap.batch 18 844 (by decide +kernel) (by decide +kernel)
 theorem price3_3 : Cheap 3 7 0 0 0 := by
-  exact Cheap.batch 53 240 (by decide +kernel) (by decide +kernel)
+  exact Cheap.batch 130 97 (by decide +kernel) (by decide +kernel)
 theorem price3_4 : Cheap 3 0 0 0 31 := by
-  exact Cheap.batch 9 1024 (by decide +kernel) (by decide +kernel)
-theorem price3_5 : Cheap 3 0 0 301 0 := by
-  exact Cheap.batch 14 750 (by decide +kernel) (by decide +kernel)
+  exact Cheap.batch 5 2011 (by decide +kernel) (by decide +kernel)
+theorem price3_5 : Cheap 3 0 0 35001 0 := by
+  exact Cheap.batch 1 103 (by decide +kernel) (by decide +kernel)
+theorem price3_6 : Cheap 3 5 1 0 1 := by
+  exact Cheap.batch 140 126 (by decide +kernel) (by decide +kernel)
+theorem price3_7 : Cheap 3 4 1 326 0 := by
+  exact Cheap.batch 4 3319 (by decide +kernel) (by decide +kernel)
 end DivisorBox
 end Iris71.Geo
 end
@@ -918,8 +922,8 @@ def Reserve (rows : Layers μ) (z : ℚ) : Prop :=
   z < μ ∧ ∃ a b, Tariff a b ∧
     ((a:ℚ)*z+1024*((b:ℚ)/100000000))*rows.scale ≤
     ∑ i ∈ range rows.n, min (a:ℚ) (1024*rows.R i)
-theorem reserve_full (rows : Layers μ) (hm : z+643/10000 ≤ μ) : Reserve rows z := by
-  refine ⟨by linarith only [hm],1024,6430000,Or.inl ⟨rfl,rfl⟩,?_⟩
+theorem reserve_full (rows : Layers μ) (hm : z+6283/100000 ≤ μ) : Reserve rows z := by
+  refine ⟨by linarith only [hm],1024,6283000,Or.inl ⟨rfl,rfl⟩,?_⟩
   have he (i : ℕ) (hi : i ∈ range rows.n) : min ((1024:ℕ):ℚ) (1024*rows.R i) = 1024*rows.R i :=
     min_eq_right (by push_cast; linarith only [rows.upper i (mem_range.mp hi)])
   rw [sum_congr rfl he,← mul_sum]
@@ -1158,9 +1162,9 @@ structure Tight (N : Net Ω (Fin 5)) (t : ℚ) (G C : ℕ) : Prop where
   weights : Weigh N G C
   rich : ∃ i ≤ N.T, t < (i:ℚ) ∧ ∃ f ∈ N.V i, f ≠ 0 ∧ SmallFactor f
   forbid : ∀ {H u v α β}, Force N t C H → Cheap 3 u v α β → ¬ Heavy H u v α β
-  reserve : ∀ {H u v α β}, Force N t G H → Cheap 52 u v α β → ¬ Heavy H u v α β
+  reserve : ∀ {H u v α β}, Force N t G H → Cheap 51 u v α β → ¬ Heavy H u v α β
 theorem tight (s₀ : Supply g w₀ Γ h U₁) (sc : Scale h a₀ b₀) (sa : Pattern U₁ h rows)
-    (hz : 0 ≤ z) (hm : Reserve rows z) (hw : 3*a₀ ≤ b₀*52) :
+    (hz : 0 ≤ z) (hm : Reserve rows z) (hw : 3*a₀ ≤ b₀*51) :
     Tight (sc.net g w₀ Γ) (z*unitC (3*(h-19)*b₀)) (3*(h-19)*a₀) (3*(h-19)*b₀) := by
   let L := sc.net g w₀ Γ
   have hh : 0 < h := by have := sc.low;omega
@@ -1195,20 +1199,20 @@ theorem tight (s₀ : Supply g w₀ Γ h U₁) (sc : Scale h a₀ b₀) (sa : Pa
   exact hf.heavy (by nlinarith only [Nat.mul_le_mul_right (h-19) hw]) s₀ sc sa rfl hz hm le_rfl hc
 theorem Tight.cheap_static (th : Tight N t G C) (hf : Force N t G F) :
     staticFee slots F < 93/10 := by
-  have cut0 := th.reserve hf price52_0
-  have cut1 := th.reserve hf price52_1
-  have cut2 := th.reserve hf price52_2
-  have cut3 := th.reserve hf price52_3
-  have cut4 := th.reserve hf price52_4
-  have cut5 := th.reserve hf price52_5
-  have cut6 := th.reserve hf price52_6
-  have cut7 := th.reserve hf price52_7
-  have cut8 := th.reserve hf price52_8
-  have cut9 := th.reserve hf price52_9
-  have cut10 := th.reserve hf price52_10
-  have cut11 := th.reserve hf price52_11
-  have cut12 := th.reserve hf price52_12
-  have cut13 := th.reserve hf price52_13
+  have cut0 := th.reserve hf price51_0
+  have cut1 := th.reserve hf price51_1
+  have cut2 := th.reserve hf price51_2
+  have cut3 := th.reserve hf price51_3
+  have cut4 := th.reserve hf price51_4
+  have cut5 := th.reserve hf price51_5
+  have cut6 := th.reserve hf price51_6
+  have cut7 := th.reserve hf price51_7
+  have cut8 := th.reserve hf price51_8
+  have cut9 := th.reserve hf price51_9
+  have cut10 := th.reserve hf price51_10
+  have cut11 := th.reserve hf price51_11
+  have cut12 := th.reserve hf price51_12
+  have cut13 := th.reserve hf price51_13
   rw [staticFee,jetArea,div_lt_iff₀ (by norm_num)]
   suffices 10 * jetCoef (wt (jetF slots) F) (wt (idxF slots) F) < 93*88024^2 by
     rw [div_mul_eq_mul_div,lt_div_iff₀ (by norm_num),mul_comm]
@@ -1220,10 +1224,11 @@ theorem Tight.cheap_static (th : Tight N t G C) (hf : Force N t G F) :
 structure Slim (F : R) : Prop where
   x : wt (jetF slots) F ≤ 6
   y : wt (idxF slots) F ≤ 1
-  a : wt (seedF slots 0) F ≤ 300
+  a : wt (seedF slots 0) F ≤ 35000
   b : wt (seedF slots 1) F ≤ 30
   rate : 0 < wt (idxF slots) F → wt (jetF slots) F ≤ 3 ∨
-    (wt (jetF slots) F ≤ 4 ∧ wt (seedF slots 1) F ≤ 5)
+    (wt (jetF slots) F ≤ 5 ∧ wt (seedF slots 1) F ≤ 7 ∧ wt (seedF slots 0) F ≤ 325 ∧
+      (4 < wt (jetF slots) F → wt (seedF slots 1) F = 0))
 theorem Tight.moving (th : Tight N t G C) (hf : Force N t C F) : Slim F := by
   have h₀ := th.forbid hf price3_0
   have h₁ := th.forbid hf price3_1
@@ -1231,6 +1236,8 @@ theorem Tight.moving (th : Tight N t G C) (hf : Force N t C F) : Slim F := by
   have h₃ := th.forbid hf price3_3
   have h₄ := th.forbid hf price3_4
   have h₅ := th.forbid hf price3_5
+  have h₆ := th.forbid hf price3_6
+  have h₇ := th.forbid hf price3_7
   unfold Heavy at *
   constructor <;> omega
 end DivisorBox
@@ -1367,11 +1374,11 @@ open Koala6971.Order2 (Source2)
 variable {g : Decoders} {w₀ : K} {Γ : Finset K} {h : ℕ} {U₁ : Submodule K1_14.L Source2}
 variable {J₁ : Ideal R} {Γ' : Finset K} {τ : ℚ}
 open Iris71.Dual (Charged Active Frame Allocation Sheet Curve θ)
-def allowance (x y : ℚ) := 587000000000*x+42000000000*y
+def allowance (x y : ℚ) := 588000000000*x+56000000000*y
 theorem allowance_nn {y : ℚ} (hx : 0 ≤ x) (hy : 0 ≤ y) :
     0 ≤ allowance x y := by unfold allowance;positivity
 theorem allowance_sum (ha : (∑ i ∈ U₀, w i) ≤ 1496) (hb : (∑ i ∈ U₀, t i) ≤ 1496) :
-    (∑ i ∈ U₀, allowance (w i) (t i)) ≤ 941/1000*Census.scale := by
+    (∑ i ∈ U₀, allowance (w i) (t i)) ≤ 964/1000*Census.scale := by
   simp only [allowance,sum_add_distrib,← mul_sum,Census.scale]
   linarith only [ha,hb]
 theorem direct_limit (q : Charged c ρ) (hh : ρ.H ≤ 1500) (hj : ρ.J ≤ 1500) :

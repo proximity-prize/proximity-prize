@@ -40,9 +40,9 @@ structure GraphStop (b u n : ℕ) (both : Bool) : Prop where
   low : 3 ≤ u
   high : u ≤ 5
   degree : b ≤ 18
-  main : 516000000000000*firstCost (graphSpeed b u) (↑(u-2:ℕ))+discard b u ≤ n
+  main : 517500000000000*firstCost (graphSpeed b u) (↑(u-2:ℕ))+discard b u ≤ n
   mixed : both = true → u=5 →
-     516000000000000*secondCost (graphSpeed b u) (↑(u-2:ℕ))+discard b u ≤ n
+     517500000000000*secondCost (graphSpeed b u) (↑(u-2:ℕ))+discard b u ≤ n
 
 def mixedLead (L : Type) [Field L] [Algebra (Polynomial k) L]
     (H : MvPolynomial Coord (Polynomial k)) :=
@@ -57,7 +57,7 @@ theorem graph {both : Bool} (g : Concrete k f y) (hr : Seed f y R)
     (hb : mixedLead E H → both = true) : (hits f y H).card ≤ n := by
   let u := index H
   let b := H.totalDegree
-  let A := ((n:ℚ)-discard b u)/516000000000000
+  let A := ((n:ℚ)-discard b u)/517500000000000
   have hu : 3 ≤ u := hx.low
   have hu' : u ≤ 5 := hx.high
   have h₀ : b ≤ 18 := hx.degree
@@ -105,10 +105,10 @@ variable {f : Family} {y : K → Coord → E} {T S₀ : Finset K}
   {W : Trial} {D : MvPolynomial Coord (Polynomial k)}
   [CharP E 2130706433] [Infinite E]
 
-def primary : Trial := ⟨6540,0,0,0,[14,11,5]⟩
+def primary : Trial := ⟨6400,0,0,0,[15,11,5]⟩
 
 def possible (W : Trial) (b u : ℕ) :=
-  3 ≤ u ∧ u ≤ 37 ∧ u ≤ 3*b ∧ b ≤ W.limit u
+  3 ≤ u ∧ u ≤ 38 ∧ u ≤ 3*b ∧ b ≤ W.limit u
 
 theorem Rich.possible (h : Rich f y R H n) (hr : Seed f y R)
     (hw : H.totalDegree ≤ W.limit (index H)) :
@@ -131,7 +131,7 @@ theorem Seed.initial (hr : Seed f y R) (g : Setup f y) :
     locus_unit isUnit_one _ _
   rw [he,card_empty]
   exact lt_of_le_of_lt (Nat.add_le_add_left
-    (primary.price_mono (Nat.sub_le 37 _)) _) (by decide)
+    (primary.price_mono (Nat.sub_le 38 _)) _) (by decide)
 
 theorem Seed.select (hr : Seed f y R) (g : Concrete k f y) (hp : primary.Checked) :
     ∃ H,Leader f y R H := by
@@ -179,14 +179,14 @@ structure Pair (W V : Trial) (b u n e v : ℕ) : Prop where
   order : V.t ≤ u+v
   first : Offset b u (primary.price u) V.z
   second : Offset e v (W.price v) V.z
-  fee : ∃ m : ℕ,n+m+91+V.price (37-u-v) < target ∧
+  fee : ∃ m : ℕ,n+m+92+V.price (38-u-v) < target ∧
     (GraphStop e v m true ∨ u ≤ 4 ∧ 5 ≤ v ∧ primary.price v ≤ m)
 
 structure Cascade (W V : Trial) (b u n : ℕ) : Prop where
   degree : W.r ≤ b
   order : W.t ≤ u
   initial : Offset b u (primary.price u) W.z
-  need : n+91+W.price (37-u) < target
+  need : n+92+W.price (38-u) < target
   candidates : ∀ e v,possible W e v → GraphStop e v (W.price v) true ∨ Pair W V b u n e v
   last : ∀ e v,possible V e v → GraphStop e v (V.price v) true
 
@@ -198,7 +198,7 @@ theorem second_fee (g : Concrete k f y)
     (hg : Rich f y R G (W.price (index G)))
     (hp : Pair W V H.totalDegree (index H) n G.totalDegree (index G)) :
     ∃ m : ℕ,(hits f y G).card ≤ m ∧
-      n+m+91+V.price (37-index H-index G) < target := by
+      n+m+92+V.price (38-index H-index G) < target := by
   obtain ⟨m,hm,hg'⟩ := hp.fee
   refine ⟨m,?_,hm⟩
   rcases hg' with he|⟨hu,hv,he⟩
@@ -210,7 +210,7 @@ theorem accumulate (g : Concrete k f y) (hw : W.Checked) (hv : V.Checked)
   refine ⟨h.toAtom,h.full,lt_of_not_ge fun hn => ?_⟩
   have hd := h.toRich.reserve g.toSetup hc.degree hc.order hc.initial
   obtain ⟨G,hG⟩ := hr.retry g.toSetup h.divides
-    (lt_of_le_of_lt (Nat.add_le_add_right (Nat.add_le_add_right hn 91) _) hc.need)
+    (lt_of_le_of_lt (Nat.add_le_add_right (Nat.add_le_add_right hn 92) _) hc.need)
   obtain ⟨hg,hg'⟩ := hG.focus g hr hw hd
   rcases hc.candidates _ _ (hg.possible hr hg') with he|hp
   · exact hg.reject g hr he
@@ -242,7 +242,7 @@ def mv (b u s a w : ℕ) :=
   let v := vRate u
   v*(20*v*(6*u*a+6*w*b)+12*u*w*s-220*u*w*v)
 
-def fee (b u a w : ℕ) := 117200^2*mv b u (originRate b u) a w
+def fee (b u a w : ℕ) := 117300^2*mv b u (originRate b u) a w
 
 theorem hv_eq (hs : 33*vRate u ≤ s) (b : ℕ) : (hv b u s:ℚ) = costH b u s := by
   have he : 220*u*vRate u ≤ 120*b*vRate u+18*u*s := by
@@ -308,11 +308,11 @@ def graphI (b u n : ℕ) (both : Bool) :=
   let s := graphSpeed b u
   let v := u-2
   3 ≤ u ∧ u ≤ 5 ∧ b ≤ 18 ∧
-  516000000000000*180*(6*s*v^2)+fee b u b u ≤
-    720*n + 516000000000000*180*(3*v^3) ∧
+  517500000000000*180*(6*s*v^2)+fee b u b u ≤
+    720*n + 517500000000000*180*(3*v^3) ∧
   (both = true → u = 5 →
-    516000000000000*180*(4*s*v^2+(2*v-1)*(4*s*v))+fee b u b u ≤
-      720*n + 516000000000000*180*((2*v-1)*(3*v^2)))
+    517500000000000*180*(4*s*v^2+(2*v-1)*(4*s*v))+fee b u b u ≤
+      720*n + 517500000000000*180*((2*v-1)*(3*v^2)))
 
 instance {both : Bool} : Decidable (graphI b u n both) := by
   unfold graphI
@@ -320,9 +320,9 @@ instance {both : Bool} : Decidable (graphI b u n both) := by
   infer_instance
 
 theorem graph_cleared {p q : ℕ}
-    (h : 516000000000000*180*p+fee b u b u ≤ 720*n+516000000000000*180*q) :
-    516000000000000*(((p:ℚ)-q)/4)+Layers.discard b u ≤ n := by
-  have he : (516000000000000:ℚ)*180*p+fee b u b u ≤ 720*n+516000000000000*180*q := by
+    (h : 517500000000000*180*p+fee b u b u ≤ 720*n+517500000000000*180*q) :
+    517500000000000*(((p:ℚ)-q)/4)+Layers.discard b u ≤ n := by
+  have he : (517500000000000:ℚ)*180*p+fee b u b u ≤ 720*n+517500000000000*180*q := by
     exact_mod_cast h
   rw [fee_eq] at he
   unfold Layers.discard
@@ -388,14 +388,14 @@ theorem checked {p : ℕ → Bool} (h : check p n = true) (hi : i < n) : p i = t
 def limits (W : Trial) (p : ℕ → ℕ → Bool) :=
   check (fun i =>
     let u := i+3
-    check (fun j => if u ≤ 3*(j+1) then p (j+1) u else true) (W.limit u)) 35
+    check (fun j => if u ≤ 3*(j+1) then p (j+1) u else true) (W.limit u)) 36
 
 theorem limits_sound {p : ℕ → ℕ → Bool} (h : limits W p = true)
     (ha : possible W b u) : p b u = true := by
   obtain ⟨hu,hv,ht,hb⟩ := ha
   obtain ⟨i,rfl⟩ : ∃ i,u = i+3 := ⟨u-3,by omega⟩
   obtain ⟨j,rfl⟩ : ∃ j,b = j+1 := ⟨b-1,by omega⟩
-  have hh := checked h (show i < 35 by omega)
+  have hh := checked h (show i < 36 by omega)
   have he := checked hh (show j < W.limit (i+3) from hb)
   exact (ite_eq_left ht).symm.trans he
 
@@ -404,19 +404,19 @@ def checkProjection (W : Trial) :=
     let u := i+1
     let s := 2*(W.width-1)
     let v := 2*u-1
-    decide (v < s ∧ projectedI W.width u s v (W.price u))) (37-W.t)
+    decide (v < s ∧ projectedI W.width u s v (W.price u))) (38-W.t)
 
 theorem projection_sound (h : checkProjection W = true)
-    (hu : 0 < u) (hv : u+W.t ≤ 37) :
+    (hu : 0 < u) (hv : u+W.t ≤ 38) :
     2*u-1 < 2*(W.width-1) ∧
     Scalar7109.Census.projectedCost W.width u (↑(2*(W.width-1):ℕ)) (↑(2*u-1:ℕ)) < W.price u := by
   obtain ⟨i,rfl⟩ : ∃ i,u=i+1 := ⟨u-1,by omega⟩
-  have hh := checked h (show i < 37-W.t by omega)
+  have hh := checked h (show i < 38-W.t by omega)
   dsimp only at hh
   exact ⟨(of_decide_eq_true hh).1,projected_sound (of_decide_eq_true hh).2⟩
 
 def pairI (W V : Trial) (b u n a v : ℕ) :=
-  let burden := n+91+V.price (37-u-v)
+  let burden := n+92+V.price (38-u-v)
   let m := target-burden-1
   V.r ≤ b+a ∧ V.t ≤ u+v ∧ Ahead b u (primary.price u) V.z ∧
     Ahead a v (W.price v) V.z ∧ burden < target ∧
@@ -429,7 +429,7 @@ instance : Decidable (pairI W V b u n a v) := by
 
 theorem pair_sound (h : pairI W V b u n a v) : Pair W V b u n a v := by
   obtain ⟨hb,ht,h₁,h₂,h₃,h₄⟩ := h
-  refine ⟨hb,ht,h₁.sound,h₂.sound,target-(n+91+V.price (37-u-v))-1,by omega,?_⟩
+  refine ⟨hb,ht,h₁.sound,h₂.sound,target-(n+92+V.price (38-u-v))-1,by omega,?_⟩
   exact h₄.imp_left graph_sound
 
 end Scalar7109.Tests
@@ -446,13 +446,13 @@ open Scalar7109.Layers Scalar7109.Raw Census Finset
 variable {a b u v i j m n l r t z s y w d c : ℕ} {W V : Trial}
 
 def backup : Trial := ⟨1300,2,3,34,[]⟩
-def corner : Trial := ⟨778,9,4,27,[]⟩
+def corner : Trial := ⟨764,9,4,27,[]⟩
 def trials := [primary,backup,corner]
 def Complete := ∀ W ∈ trials,W.Checked
 
 def cascadeI (W V : Trial) (b u n : ℕ) :=
   W ∈ trials ∧ V ∈ trials ∧ W.r ≤ b ∧ W.t ≤ u ∧ Ahead b u (primary.price u) W.z ∧
-    n+91+W.price (37-u) < target ∧
+    n+92+W.price (38-u) < target ∧
     limits W (fun e v => decide (graphI e v (W.price v) true ∨ pairI W V b u n e v)) = true ∧
     limits V (fun e v => decide (graphI e v (V.price v) true)) = true
 
@@ -469,7 +469,7 @@ def reserveFor (b u : ℕ) := if b = 9 ∧ u = 4 then corner else backup
 
 def scalarCap (b u : ℕ) :=
   if u = 3 then 11000000000000000 else if u = 4 then
-    (if b = 9 then 21680000000000000 else 18800000000000000) else 20000000000000000
+    (if b = 9 then 21740000000000000 else 18800000000000000) else 19900000000000000
 
 def doneI (b u : ℕ) :=
   (b=10 ∧ u=4) ∨ (b=11 ∧ u=4) ∨ (b=5 ∧ u=5) ∨ graphI b u (primary.price u) true ∨
@@ -512,8 +512,8 @@ variable {f : Family} {y : K → Coord → E} {T S₀ : Finset K}
 open Tests
 theorem scalar_exclusion (hr : Seed f y R) (g : Concrete k f y) (hc : Complete)
     (grid10 : ∀ H, Rich f y R H 19900000000000000 → H.totalDegree=10 → index H=4 → False)
-    (grid : ∀ H, Rich f y R H 19900000000000000 → H.totalDegree=11 → index H=4 → False)
-    (grid5 : ∀ H, Rich f y R H 19900000000000000 → H.totalDegree=5 → index H=5 → False) :
+    (grid : ∀ H, Rich f y R H 14000000000000000 → H.totalDegree=11 → index H=4 → False)
+    (grid5 : ∀ H, Rich f y R H 14000000000000000 → H.totalDegree=5 → index H=5 → False) :
     False := by
   obtain ⟨H,h⟩ := hr.select g (hc primary (by decide))
   rcases allocation_done h.cap with ⟨hb,hu⟩ | ⟨hb,hu⟩ | ⟨hb,hu⟩ | h₀ | ⟨h₁,h₂⟩
@@ -523,15 +523,15 @@ theorem scalar_exclusion (hr : Seed f y R) (g : Concrete k f y) (hc : Complete)
       rw [hb,hu]
       exact hh
     exact grid10 H (h.accumulate hr g hw hv plan) hb hu
-  · have test : cascadeI backup backup 11 4 19900000000000000 := by decide +kernel
+  · have test : cascadeI backup backup 11 4 14000000000000000 := by decide +kernel
     obtain ⟨hw,hv,hh⟩ := cascade_sound test hc
-    have plan : Cascade backup backup H.totalDegree (index H) 19900000000000000 := by
+    have plan : Cascade backup backup H.totalDegree (index H) 14000000000000000 := by
       rw [hb,hu]
       exact hh
     exact grid H (h.accumulate hr g hw hv plan) hb hu
-  · have test : cascadeI backup backup 5 5 19900000000000000 := by decide +kernel
+  · have test : cascadeI backup backup 5 5 14000000000000000 := by decide +kernel
     obtain ⟨hw,hv,hh⟩ := cascade_sound test hc
-    have plan : Cascade backup backup H.totalDegree (index H) 19900000000000000 := by
+    have plan : Cascade backup backup H.totalDegree (index H) 14000000000000000 := by
       rw [hb,hu]
       exact hh
     exact grid5 H (h.accumulate hr g hw hv plan) hb hu
@@ -554,7 +554,7 @@ open Scalar7109.Layers Scalar7109.Raw Census Finset
 variable {a b u v i j m n l r t z s y w d c : ℕ} {W V : Trial}
 
 theorem complete_projection (ht : trials.all checkProjection = true) (hw : W ∈ trials) :
-    ∀ u : ℕ, 0 < u → u+W.t ≤ 37 →
+    ∀ u : ℕ, 0 < u → u+W.t ≤ 38 →
       2*u-1 < 2*(W.width-1) ∧
       Scalar7109.Census.projectedCost W.width u (↑(2*(W.width-1):ℕ)) (↑(2*u-1:ℕ)) < W.price u :=
   fun _ hu hv => projection_sound (List.all_eq_true.mp ht W hw) hu hv
