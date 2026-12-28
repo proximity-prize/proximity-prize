@@ -203,15 +203,15 @@ def auxiliaryHeight (d m s cHiNum cHiDen δNum δDen q:ℕ):ℕ:=
 def priceLimit (d:ℕ):ℕ:=
  if d=1 then 1199999999999979000 else 8999990000000000000
 def u2i (q B H : ℕ) : ℕ :=
- ((2*B-1)*H+q*1048576*B)*428325+
+ ((2*B-1)*H+q*1048576*B)*428245+
   1048577*(q*B+H*(1+2097149*(2*B-1)+2*(B-2097151)))
-theorem uAkb (q B H L : ℕ) (hB : 0 < B) (h : u2i q B H ≤ L*428325) :
+theorem uAkb (q B H L : ℕ) (hB : 0 < B) (h : u2i q B H ≤ L*428245) :
  urM.uhQ q B H ≤ (L : ℚ) := by
- have hh : (u2i q B H:ℚ) ≤ ((L*428325 : ℕ) : ℚ) := by exact_mod_cast h
+ have hh : (u2i q B H:ℚ) ≤ ((L*428245 : ℕ) : ℚ) := by exact_mod_cast h
  have hpos : 1 ≤ 2*B := by omega
  unfold u2i at hh
  push_cast [Nat.cast_sub hpos] at hh
- change (2*(B:ℚ)-1)*(H:ℚ) + (((1048577:ℕ):ℚ)/((428325:ℕ):ℚ)) *
+ change (2*(B:ℚ)-1)*(H:ℚ) + (((1048577:ℕ):ℚ)/((428245:ℕ):ℚ)) *
      ((q:ℚ)*(B:ℚ)+(H:ℚ)*(1+(2*((1048575:ℕ):ℚ)-1)*(2*(B:ℚ)-1)+
        2*((B-2097151:ℕ):ℚ))) + (q:ℚ)*((1048576:ℕ):ℚ)*(B:ℚ) ≤ (L:ℚ)
  simp only [Nat.cast_ofNat]
@@ -219,7 +219,7 @@ theorem uAkb (q B H L : ℕ) (hB : 0 < B) (h : u2i q B H ≤ L*428325) :
 def checkPrice (d m s cHiNum cHiDen δNum δDen q:ℕ):Bool:=
  let H:=d*auxiliaryHeight d m s cHiNum cHiDen δNum δDen q+s*(u8m d)
  let B:=resultantDegree d m s cHiNum cHiDen
- decide (0 < B ∧ H ≤ priceLimit d ∧ u2i q B H ≤ priceLimit d*428325 ∧ B≤1_500_000_000_000)
+ decide (0 < B ∧ H ≤ priceLimit d ∧ u2i q B H ≤ priceLimit d*428245 ∧ B≤1_500_000_000_000)
 theorem uAri {d m s cHiNum cHiDen δNum δDen q:ℕ}
  (hc : checkPrice d m s cHiNum cHiDen δNum δDen q=true) :
  let H:=d*auxiliaryHeight d m s cHiNum cHiDen δNum δDen q+s*(u8m d)

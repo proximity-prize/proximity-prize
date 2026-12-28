@@ -145,7 +145,7 @@ theorem uCEQ75 {kind:TerminalSiteKind} {s:TerminalPointNumbers} {db dp dt b u n 
   let w:=g-s.firstDirection
   let i:=kind.lowAllowance
   let v:=kind.threeCredit
-  0≤(12)*k+(11)*r+(-7)*e+(-13)*w+(-7)*g+(16)*i+(16)*b+(-16)*v+(4)*D+(3)*χ+(120)*d₁+(16)*s.secondDenominator+(4)*d₂+(3)*db+(-24)*dp+(-14)*dt+(9)*(2*r-s.middle):=by
+  0≤(7)*k+(14)*r+(-7)*e+(-16)*w+(-6)*g+(32)*i+(22)*b+(-32)*v+(7)*D+(5)*χ+(196)*d₁+(13)*s.secondDenominator+(6)*db+(-4)*dp+(-10)*dt+(13)*(2*r-s.middle):=by
  dsimp only
  have ki:=ft.st.k
  have si:=ft.st.so

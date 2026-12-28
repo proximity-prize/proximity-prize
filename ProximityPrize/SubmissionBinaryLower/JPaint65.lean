@@ -100,7 +100,7 @@ theorem nonzero [CharP F 2] (η:BF64 →+* F):
  rw[triple (topBits η) (baseBits η) (lowBits η),
   show (16:ℕ)=2^4 by decide,show (32:ℕ)=2^5 by decide,show (64:ℕ)=2^6 by decide]
  simp only[uek,←map_mul,←map_add]
- exact (map_ne_zero η).mpr (show minor top52 base52 low5≠0 by unfold minor; simp only [← FastBF64.fastMul_eq]; decide +kernel)
+ exact (map_ne_zero η).mpr (show minor top52 base52 low5≠0 by decide +kernel)
 variable [CharP F 2]
 private theorem tiny {a b:F[X]} (ha:a.natDegree≤4) {j:ℕ}
   (nz:(a*b^128).coeff j≠0):∃ k:ℕ,128*k≤j∧j≤128*k+4:=by

@@ -68,8 +68,6 @@ private abbrev Jp:=(jU 8425997 0x7fd1e0b0be405ff029a3292b)
 private abbrev Jq:=(jU 7377543 0xfefc80809e33)
 private abbrev Jr:=(jU 8454546 0x1ff82e13e0260efb4442660844f560d8278462951)
 private abbrev Js:=(jU 8425999 0x7fd1e0b0be405ff0299f8f92917)
-private theorem bk {c:Context} {g:Store} (i:Nat) (l:known c (follow g i false) → False) (r:known c (follow g i true) → False) (h:known c g):False :=
- (choose h i).elim l r
 private def bKA:=tree85 d (fun i=>[JB,JC,JD,JE,JF,JG,JH,JI,JJ].getD i JB) (fun i=>[(uFK),((fun t=>jU (t%268435456) (t >>> 28))),(uBS),(uB6),(uad),(uGI),(uCq),(uQk),(uAN),(uAP),(uab)].getD i (uFK)) (uFK) 6 4 4
 theorem uCk1 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 x21 x22 x23 x24 x25 x26 x27 x28 x29 x30:ℤ}
  (r0:bZBg x20 x10)

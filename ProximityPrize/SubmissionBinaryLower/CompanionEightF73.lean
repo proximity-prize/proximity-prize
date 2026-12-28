@@ -14,7 +14,6 @@ namespace ProximityPrize.SubmissionBinaryLower.ubQ.Cp60
 open ucs
 open ProximityPrize.SubmissionBinaryLower.ugQ
 private abbrev WD:=Proof.step
-private abbrev WS:=Proof.sum
 private abbrev JA:=(WD 59 (WD 56 (nGw 0x8041e980318c70750782104ca11e519cde7f670c5a80f08a782c05fc54f6a) (nGk 0x52c403c2847c414666f3f88a42d50a)) (WD 59 (nOp 0x35404fc87607090c056c81464de7d9c876059eca) (WD 56 (nG6 0x1c041e6e005191382fa05c0e207456b8b4dcde7d99c1456a0170fda08c05fc45366a) (nGk 0x52c403c2847c414666f3f88a42d50a))))
 private abbrev JB:=(jI 1750415 0x230210cd9069a5ba19b2d49b2810c72adb139d8df7ddb85ba87be4c7365a2e1aea754)
 private abbrev JC:=(jI 2147476 0x44c20b2d5f96df695428197e21c120488d7d8c6724b391488ccdd7df684705265ecca109978870437da037f7da9)

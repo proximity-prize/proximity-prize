@@ -575,16 +575,9 @@ private def uACe (v : List BF64) : List BF64 :=
   List.ofFn (fun j : Fin 5 =>
     ∑ i : Fin 5, atIndex v i.val * atIndex (mat5.getD i.val []) j.val)
 
-private def uACeFast (v : List BF64) : List BF64 :=
-  List.ofFn (fun j : Fin 5 =>
-    ∑ i : Fin 5, FastBF64.fastMul (atIndex v i.val) (atIndex (mat5.getD i.val []) j.val))
-
-private theorem uACeFast_eq (v : List BF64) : uACeFast v = uACe v := by
-  simp only [uACeFast, uACe, FastBF64.fastMul_eq]
-
-private theorem uBYq : uACe uA0F = [1, 0, 0, 0, 0] := by rw [← uACeFast_eq]; decide +kernel
-private theorem uBYr : uACe uA0G = [0, 0, 0, 1, 0] := by rw [← uACeFast_eq]; decide +kernel
-private theorem uBYs : uACe uA0H = [0, 0, 0, 0, 1] := by rw [← uACeFast_eq]; decide +kernel
+private theorem uBYq : uACe uA0F = [1, 0, 0, 0, 0] := by decide +kernel
+private theorem uBYr : uACe uA0G = [0, 0, 0, 1, 0] := by decide +kernel
+private theorem uBYs : uACe uA0H = [0, 0, 0, 0, 1] := by decide +kernel
 
 private theorem solve5 (η : BF64 →+* F) (x0 x1 x2 x3 x4 : F)
     (h : ∀ i : Fin 5,
@@ -748,18 +741,11 @@ private def u5w (v : List BF64) : List BF64 :=
   List.ofFn (fun j : Fin 6 =>
     ∑ i : Fin 5, atIndex v i.val * atIndex (mat56.getD i.val []) j.val)
 
-private def u5wFast (v : List BF64) : List BF64 :=
-  List.ofFn (fun j : Fin 6 =>
-    ∑ i : Fin 5, FastBF64.fastMul (atIndex v i.val) (atIndex (mat56.getD i.val []) j.val))
-
-private theorem u5wFast_eq (v : List BF64) : u5wFast v = u5w v := by
-  simp only [u5wFast, u5w, FastBF64.fastMul_eq]
-
-private theorem uBYl : u5w (invA5.getD 0 []) = [1, 0, 0, 0, 0, atIndex vNull 0] := by rw [← u5wFast_eq]; decide +kernel
-private theorem uBYm : u5w (invA5.getD 1 []) = [0, 1, 0, 0, 0, atIndex vNull 1] := by rw [← u5wFast_eq]; decide +kernel
-private theorem uBYn : u5w (invA5.getD 2 []) = [0, 0, 1, 0, 0, atIndex vNull 2] := by rw [← u5wFast_eq]; decide +kernel
-private theorem uBYo : u5w (invA5.getD 3 []) = [0, 0, 0, 1, 0, atIndex vNull 3] := by rw [← u5wFast_eq]; decide +kernel
-private theorem uBYp : u5w (invA5.getD 4 []) = [0, 0, 0, 0, 1, atIndex vNull 4] := by rw [← u5wFast_eq]; decide +kernel
+private theorem uBYl : u5w (invA5.getD 0 []) = [1, 0, 0, 0, 0, atIndex vNull 0] := by decide +kernel
+private theorem uBYm : u5w (invA5.getD 1 []) = [0, 1, 0, 0, 0, atIndex vNull 1] := by decide +kernel
+private theorem uBYn : u5w (invA5.getD 2 []) = [0, 0, 1, 0, 0, atIndex vNull 2] := by decide +kernel
+private theorem uBYo : u5w (invA5.getD 3 []) = [0, 0, 0, 1, 0, atIndex vNull 3] := by decide +kernel
+private theorem uBYp : u5w (invA5.getD 4 []) = [0, 0, 0, 0, 1, atIndex vNull 4] := by decide +kernel
 
 private theorem uBYt :
     atIndex vNull 1 * atIndex vNull 4 ^ 2 * atIndex vNull 2 ^ 4 +

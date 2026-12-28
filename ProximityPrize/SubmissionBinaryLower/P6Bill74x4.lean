@@ -14,7 +14,6 @@ set_option autoImplicit false
 set_option maxRecDepth 24500
 set_option maxHeartbeats 300000000
 private abbrev l {α:Type} := @RArray.leaf α
-private abbrev b {α:Type} := @RArray.branch α
 private abbrev q := Formula.le (.num 0)
 private abbrev o := Formula.alt
 private abbrev k := Expr.num
@@ -100,8 +99,6 @@ private abbrev JAL:=(uBd 0x21313c4019523)
 private abbrev JAM:=(uAB 0x9d357021202d4472)
 private abbrev JAN:=(d 131 JAH (uBd 0x14572d1b974f7))
 private abbrev JAO:=(uOI 0x27c7a478d89ab511931b92a233e266d1a00121685cde9d67)
-private theorem bk {c:Context} {g:Store} (i:Nat) (l:known c (follow g i false) → False) (r:known c (follow g i true) → False) (h:known c g):False :=
- (choose h i).elim l r
 private def bKA:=tree85 d (fun i=>[JA,JB,JC,JD,JE,JF,JG,JH,JI,JJ,JK,JL,JM,JN,JO,JP,JQ,JR,JS,JT,JU,JV].getD i JA) (fun i=>[(uB),((fun t=>jU (t%268435456) (t >>> 28))),(uI6),(uQS),(uFm),(uGQ),(uKa),(uVe),(uFi),(uEX),(uI4),(uGP),(uHt),(uAv),(uVz),(uDA),(uB5),(uUH),(uPs),(uIa),(uEb),(uLv),(uG0),(uBo),(uHr),(uFC),(uJp),(uHI),(uA5),(uDT),(uCu),(uau),(uIw),(uMm),(uAu),(uBj),(uGO),(uOO),(uAO),(s 4 7 20),(uQP),(uRc),(uT3),(uRi),(uA9),(uS7),(uMd),(uZ3),(uAS),(uEw),(uSV),(uS1),(uH0),(uIy),(uDw),(uHq),(uJj),(uJ0),(uXe),(uCr),(uB4),(uDV),(uYi),(uC7),(uSD),(uGN),(uO7),(uWF),(uKH),(uSR),(uJk),(uIP),(uAL),(uFB),(uAn),(uA2),(uGJ),(uMl),(uTn),(uBe),(uE7),(uCY),(uHj),(uG1),(uD6),(uDi),(uBD),(uS),(uE9),(uM5),(s 4 18 22),(s 4 7 22),(uNs),(uIo),(uFb),(s 7 9 7)].getD i (uB)) (uB) 7 5 7
 theorem uCjH {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 x21 x22 x23 x24 x25 x26 x27 x28 x29 x30 x31 x32 x33 x34 x35 x36 x37 x38 x39 x40 x41 x42:ℤ}
  (r0:bZAy x8 x28 x10)

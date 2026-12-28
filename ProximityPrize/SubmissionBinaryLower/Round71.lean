@@ -81,9 +81,55 @@ private lemma uju (s:Split Y₀) (df:∂ f≠0) (sm:l<4)
     ord_pow x dw,Nat.cast_pow,Nat.cast_ofNat]
  exact low
 
-theorem uDij (s:Split Y₀) (df:∂ f≠0) (tw:∀x:F,ord x (Y₀*f)%4≤1) :
+def SecondSplit76 (Y₀ f T:E) : Prop :=
+ ((∀x:F, -4≤ord x T) ∧ spatialDegree T≤ -2) ∨
+ ((∀x:F, ord x (Y₀*f)%8≤1) ∧ spatialDegree T≤ -8)
+
+private theorem secondSplit76 (s:Split Y₀) (mn:Y₀*f≠0) (dm:∂ (Y₀*f)≠0)
+    (R:E) (eq:Y₀*f/∂ (Y₀*f)+Y₀/∂ Y₀=R^(16:ℕ))
+    (sm:l<4) (de:∂ (Y₀*f)=W^(2^l)) (dw:∂ W≠0) :
+    SecondSplit76 Y₀ f ((∂ W/W)^(2^l)):=by
+ have wn:=nz dw
+ have ln:=div_ne_zero dw wn
+ have bound:=utG wn dw
+ have pos:0<l:=by
+  by_contra! h
+  have zl:l=0:=by omega
+  rw[zl,pow_zero,pow_one] at de
+  apply dw
+  rw[←de]
+  exact uzS (rationalOdd (Y₀*f))
+ have degree : spatialDegree ((∂ W/W)^(2^l))≤ -((2:ℤ)^l):=by
+  rw[udA ln,Nat.cast_pow,Nat.cast_ofNat]
+  simpa only[mul_neg_one] using mul_le_mul_of_nonneg_left bound (show 0≤(2:ℤ)^l by positivity)
+ by_cases large:l=3
+ ·subst l
+  right
+  constructor
+  ·intro x
+   have b:=uAk3 mn dm x
+   have d:=uDPn s _ R eq (div_ne_zero mn dm) x
+   rw[ord_div x mn dm,de,ord_pow x wn,Nat.cast_pow,Nat.cast_ofNat] at b d
+   norm_num at b d
+   by_cases neg:ord x (Y₀*f)-8*ord x W<0
+   ·obtain ⟨k,hk⟩:=d (by omega)
+    omega
+   omega
+  ·norm_num at degree ⊢
+   exact degree
+ left
+ have small:l=1 ∨ l=2:=by omega
+ constructor
+ ·intro x
+  have lower:=ugV x wn dw
+  rw[ord_pow x ln,ord_div x dw wn,Nat.cast_pow,Nat.cast_ofNat]
+  rcases small with h|h <;> rw[h] <;> norm_num <;> omega
+ ·rcases small with h|h <;> subst l <;> norm_num at degree ⊢ <;> omega
+
+theorem uDij76 (s:Split Y₀) (df:∂ f≠0) (tw:∀x:F,ord x (Y₀*f)%4≤1) :
  (∃R:E,∂ (Y₀*f)=R^(2^4)) ∨
- ∃ T:E, spatialDegree T≤0 ∧ ((First Y₀ f T ∧ uAn4 Y₀ f) ∨ Second Y₀ f T) := by
+ ∃ T:E, spatialDegree T≤0 ∧
+   ((First Y₀ f T ∧ uAn4 Y₀ f) ∨ (Second Y₀ f T ∧ SecondSplit76 Y₀ f T)) := by
  have mn:=mul_ne_zero s.nz (nz df)
  rcases u84 (∂ (Y₀*f)) 4 with ⟨R,dr⟩|⟨l,sm,W,dw,de⟩
  ·exact Or.inl ⟨R,dr⟩
@@ -93,7 +139,7 @@ theorem uDij (s:Split Y₀) (df:∂ f≠0) (tw:∀x:F,ord x (Y₀*f)%4≤1) :
  ·have bound:=utG (nz dw) dw
   have wn:=div_ne_zero dw (nz dw)
   have pay:=fun x=>uA8P s mn dm R dr sm de dw x (tw x)
-  refine ⟨_,?_,Or.inr ⟨pay,?_⟩⟩
+  refine ⟨_,?_,Or.inr ⟨⟨pay,?_⟩,secondSplit76 s mn dm R dr sm de dw⟩⟩
   ·rw[udA wn]
    exact mul_nonpos_of_nonneg_of_nonpos (by positivity) (by omega)
   rintro x ⟨ey,eu,uy,fu,nh⟩

@@ -72,15 +72,15 @@ theorem uCdr {x:ℕ→ℚ} {z:ℚ}
  have mx1:=(le_max_left (x 6) (x 23)).trans (le_max_right (0:ℚ) _)
  have mx2:=(le_max_right (x 6) (x 23)).trans (le_max_right (0:ℚ) _)
  refine ⟨?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ⟩
- ·linarith only[n0,n3,p8,p9,p10,p11,p14,p15,p17,gate.wr72,r7,r8]
+ ·linarith [base.hz,base.short39,base.tight42,gate.short41b,gate.wr72,gate.highPeak72,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossPlus73,le_max_left (max (0:ℚ) (max (x 6) (x 23))) (x 6+x 23-(x 15-2*x 19)),le_max_right (max (0:ℚ) (max (x 6) (x 23))) (x 6+x 23-(x 15-2*x 19))]
  ·linarith only[n0,n1,p8,p9,p10,p11,p14,p15,p17,gate.wr72,r5,r6]
  ·linarith only[n0,n1,n3,p8,p9,p10,p11,p14,p15,p17,gate.crossEven73,r7,r8]
  ·linarith only[n0,p8,p9,p10,p11,p14,p15,p17,gate.short41b,r6,r7,r8]
- ·linarith only[base.hz,n0,n1,p8,p9,p10,p11,p14,p15,p17,gate.crossPlus73,r7,r8]
+ ·linarith [base.hz,base.short39,base.tight42,gate.short41b,gate.wr72,gate.highPeak72,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossPlus73,le_max_left (max (0:ℚ) (max (x 6) (x 23))) (x 6+x 23-(x 15-2*x 19)),le_max_right (max (0:ℚ) (max (x 6) (x 23))) (x 6+x 23-(x 15-2*x 19))]
  ·linarith only[n0,n1,n3,p8,p9,p10,p11,p14,p15,p17,op3,r7,r8]
- ·linarith only[n0,n1,n3,p8,p9,p10,p11,p14,p15,p17,s,op3,r12]
+ ·linarith only[addL83,r12,n0,n3,p8,p9,p10,p11,p14,p15,p17,gate.cross3,gate.crossEven73]
  ·linarith [base.hz,base.short39,base.tight42,gate.short41b,gate.wr72,gate.highPeak72,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossPlus73]
- ·linarith only[n0,n1,n3,p8,p9,p10,p11,p14,p15,p17,op3,gate.short41b,r8]
+ ·linarith [base.hz,base.short39,base.tight42,gate.short41b,gate.wr72,gate.highPeak72,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossPlus73,le_max_left (max (0:ℚ) (max (x 6) (x 23))) (x 6+x 23-(x 15-2*x 19)),le_max_right (max (0:ℚ) (max (x 6) (x 23))) (x 6+x 23-(x 15-2*x 19))]
  ·linarith only[n0,n1,n3,p8,p9,p10,p11,p14,p15,p17,gate.short41b,r10]
  ·linarith [base.hz,base.short39,base.tight42,gate.short41b,gate.wr72,gate.highPeak72,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossPlus73,le_max_left (max (0:ℚ) (max (x 6) (x 23))) (x 6+x 23-(x 15-2*x 19)),le_max_right (max (0:ℚ) (max (x 6) (x 23))) (x 6+x 23-(x 15-2*x 19))]
  ·by_contra! hd; obtain ⟨d0,d1⟩:=hd; linarith only[n0,n1,n3,p9,p10,p14,p15,p17,gate.short41b,gate.crossPlus73,r6,r12,d0]
@@ -113,15 +113,15 @@ theorem uCds {x:ℕ→ℚ} {z:ℚ}
  have mx1:=(le_max_left (x 6) (x 23)).trans (le_max_right (0:ℚ) _)
  have mx2:=(le_max_right (x 6) (x 23)).trans (le_max_right (0:ℚ) _)
  refine ⟨?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ⟩
- ·linarith only[n0,n3,p8,p9,p10,p11,p14,p15,p17,gate.short41b,r7,r8]
+ ·linarith [base.hz,base.short39,base.tight42,gate.short41b,gate.wr72,gate.highPeak72,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossPlus73,le_max_left (max (0:ℚ) (max (x 6) (x 23))) (x 6+x 23-(x 15-2*x 19)),le_max_right (max (0:ℚ) (max (x 6) (x 23))) (x 6+x 23-(x 15-2*x 19))]
  ·linarith only[n0,n1,p8,p9,p10,p11,p14,p15,p17,gate.wr72,r5,r6]
  ·linarith only[n0,n1,n3,p8,p9,p10,p11,p14,p15,p17,gate.crossEven73,r7,r8]
  ·linarith only[n0,p8,p9,p10,p11,p14,p15,p17,gate.short41b,r6,r7,r8]
- ·linarith only[base.hz,n0,n1,p8,p9,p10,p11,p14,p15,p17,gate.crossPlus73,r5,r8]
- ·linarith only[n0,n1,n3,p8,p9,p10,p11,p14,p15,p17,op3,r5,r8]
+ ·linarith [base.hz,base.short39,base.tight42,gate.short41b,gate.wr72,gate.highPeak72,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossPlus73,le_max_left (max (0:ℚ) (max (x 6) (x 23))) (x 6+x 23-(x 15-2*x 19)),le_max_right (max (0:ℚ) (max (x 6) (x 23))) (x 6+x 23-(x 15-2*x 19))]
+ ·linarith only[addL118,addL121,r9,n0,n1,p8,p9,p10,p11,p14,p15,p17,gate.crossEven73]
  ·linarith only[n0,n1,n3,p8,p9,p10,p11,p14,p15,p17,gate.crossFour73,r9]
  ·linarith [base.hz,base.short39,base.tight42,gate.short41b,gate.wr72,gate.highPeak72,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossPlus73]
- ·linarith only[n0,n1,n3,p8,p9,p10,p11,p14,p15,p17,op3,gate.short41b,r8]
+ ·linarith [base.hz,base.short39,base.tight42,gate.short41b,gate.wr72,gate.highPeak72,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossPlus73,le_max_left (max (0:ℚ) (max (x 6) (x 23))) (x 6+x 23-(x 15-2*x 19)),le_max_right (max (0:ℚ) (max (x 6) (x 23))) (x 6+x 23-(x 15-2*x 19))]
  ·linarith only[n0,n1,n3,p8,p9,p10,p11,p14,p15,p17,gate.short41b,r10]
  ·linarith [base.hz,base.short39,base.tight42,gate.short41b,gate.wr72,gate.highPeak72,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossPlus73,le_max_left (max (0:ℚ) (max (x 6) (x 23))) (x 6+x 23-(x 15-2*x 19)),le_max_right (max (0:ℚ) (max (x 6) (x 23))) (x 6+x 23-(x 15-2*x 19))]
  ·by_contra! hd; obtain ⟨d0,d1⟩:=hd; linarith [base.hz,base.short39,base.tight42,gate.short41b,gate.wr72,gate.highPeak72,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossPlus73]
@@ -161,7 +161,7 @@ theorem uCdt {x:ℕ→ℚ} {z:ℚ}
  ·linarith only[n0,n1,n3,p9,p10,p14,p15,p17,gate.short41b,gate.crossFour68,r15,r16]
  ·linarith only[n0,n3,p8,p9,p10,p11,p14,p15,p17,gate.short41b,r15,r17]
  ·linarith [base.hz,base.short39,base.tight42,gate.short41b,gate.wr72,gate.highPeak72,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossPlus73,le_max_left (max (0:ℚ) (max (x 6) (x 23))) (x 6+x 23-(x 15-2*x 19)),le_max_right (max (0:ℚ) (max (x 6) (x 23))) (x 6+x 23-(x 15-2*x 19))]
- ·by_contra! hd; obtain ⟨d0,d1⟩:=hd; linarith only[base.hz,n0,n1,n3,p9,p10,p14,p15,p17,op3,r15,r16,d0]
+ ·by_contra! hd; obtain ⟨d0,d1⟩:=hd; linarith only[r15,r16,r17,n0,n1,p9,p10,p14,p15,p17,d1,gate.cross3,gate.crossEven73]
 theorem uCdu {x:ℕ→ℚ} {z:ℚ}
  (base:BareCore69 x z) (gate:StableGuard63 x z)
  {cash:ℚ} 
@@ -190,11 +190,11 @@ theorem uCdu {x:ℕ→ℚ} {z:ℚ}
  ·linarith only[n0,n3,p8,p9,p10,p11,p14,p15,p17,gate.short41b,r19,r20]
  ·linarith [base.hz,base.short39,base.tight42,gate.short41b,gate.wr72,gate.highPeak72,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossPlus73]
  ·linarith only[n0,n1,n3,p8,p9,p10,p11,p14,p15,p17,op3,r19,r20]
- ·linarith only[base.hz,n0,n1,p8,p9,p10,p11,p14,p15,p17,gate.crossPlus73,r19,r20]
+ ·linarith [base.hz,base.short39,base.tight42,gate.short41b,gate.wr72,gate.highPeak72,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossPlus73,le_max_left (max (0:ℚ) (max (x 6) (x 23))) (x 6+x 23-(x 15-2*x 19)),le_max_right (max (0:ℚ) (max (x 6) (x 23))) (x 6+x 23-(x 15-2*x 19))]
  ·linarith [base.hz,base.short39,base.tight42,gate.short41b,gate.wr72,gate.highPeak72,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossPlus73]
  ·linarith only[n0,n1,n3,p8,p9,p10,p11,p14,p15,p17,gate.crossPlus73,r19,r20]
  ·linarith only[n0,n1,n3,p8,p9,p10,p11,p14,p15,p17,gate.crossFour73,r19,r21]
- ·linarith only[n0,n1,p8,p9,p10,p11,p14,p15,p17,gate.short63,r19,r20]
+ ·linarith [base.hz,base.short39,base.tight42,gate.short41b,gate.wr72,gate.highPeak72,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossPlus73,le_max_left (max (0:ℚ) (max (x 6) (x 23))) (x 6+x 23-(x 15-2*x 19)),le_max_right (max (0:ℚ) (max (x 6) (x 23))) (x 6+x 23-(x 15-2*x 19))]
  ·linarith only[base.hz,n0,n1,n3,p9,p10,p14,p15,p17,op3,r19,r20]
  ·linarith only[n0,n1,n3,p9,p10,p14,p15,p17,gate.short41b,r19,r21]
  ·linarith [base.hz,base.short39,base.tight42,gate.short41b,gate.wr72,gate.highPeak72,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossPlus73,le_max_left (max (0:ℚ) (max (x 6) (x 23))) (x 6+x 23-(x 15-2*x 19)),le_max_right (max (0:ℚ) (max (x 6) (x 23))) (x 6+x 23-(x 15-2*x 19))]
@@ -226,17 +226,17 @@ theorem uCdv {x:ℕ→ℚ} {z:ℚ}
  have mx2:=(le_max_right (x 6) (x 23)).trans (le_max_right (0:ℚ) _)
  refine ⟨?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ⟩
  ·linarith only[n0,n3,p8,p9,p10,p11,p14,p15,p17,gate.wr72,r24,r25]
- ·linarith only[n0,n1,p8,p9,p10,p11,p14,p15,p17,gate.wr72,r24,r25]
+ ·linarith [base.hz,base.short39,base.tight42,gate.short41b,gate.wr72,gate.highPeak72,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossPlus73,le_max_left (max (0:ℚ) (max (x 6) (x 23))) (x 6+x 23-(x 15-2*x 19)),le_max_right (max (0:ℚ) (max (x 6) (x 23))) (x 6+x 23-(x 15-2*x 19))]
  ·linarith only[n0,n1,n3,p8,p9,p10,p11,p14,p15,p17,op3,r24,r25]
- ·linarith only[base.hz,n0,n1,p8,p9,p10,p11,p14,p15,p17,gate.crossFour73,r24,r25]
+ ·linarith [base.hz,base.short39,base.tight42,gate.short41b,gate.wr72,gate.highPeak72,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossPlus73,le_max_left (max (0:ℚ) (max (x 6) (x 23))) (x 6+x 23-(x 15-2*x 19)),le_max_right (max (0:ℚ) (max (x 6) (x 23))) (x 6+x 23-(x 15-2*x 19))]
  ·linarith only[base.hz,n0,n1,p8,p9,p10,p11,p14,p15,p17,gate.crossPlus73,r24,r25]
  ·linarith only[n0,n1,n3,p8,p9,p10,p11,p14,p15,p17,op3,r24,r25]
  ·linarith only[n0,n3,p8,p9,p10,p11,p14,p15,p17,gate.crossFour73,r24,r25,r26]
- ·linarith only[base.hz,n0,n3,p8,p9,p10,p11,p14,p15,p17,gate.crossFour73,r24,r25]
+ ·linarith [base.hz,base.short39,base.tight42,gate.short41b,gate.wr72,gate.highPeak72,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossPlus73,le_max_left (max (0:ℚ) (max (x 6) (x 23))) (x 6+x 23-(x 15-2*x 19)),le_max_right (max (0:ℚ) (max (x 6) (x 23))) (x 6+x 23-(x 15-2*x 19))]
  ·linarith only[base.hz,n0,n1,n3,p9,p10,p14,p15,p17,gate.crossFour68,r24,r25]
  ·linarith only[n0,n3,p9,p10,p14,p15,p17,base.short39,r24,r25,r26]
  ·linarith [base.hz,base.short39,base.tight42,gate.short41b,gate.wr72,gate.highPeak72,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossPlus73,le_max_left (max (0:ℚ) (max (x 6) (x 23))) (x 6+x 23-(x 15-2*x 19)),le_max_right (max (0:ℚ) (max (x 6) (x 23))) (x 6+x 23-(x 15-2*x 19))]
- ·by_contra! hd; obtain ⟨d0,d1⟩:=hd; linarith only[base.hz,n0,n1,n3,p9,p10,p14,p15,p17,op3,r24,r25,d0]
+ ·by_contra! hd; obtain ⟨d0,d1⟩:=hd; linarith only[r24,r25,r26,n0,n3,p9,p10,p14,p15,p17,d1,gate.cross3,gate.crossEven73]
 theorem uCdw {x:ℕ→ℚ} {z:ℚ}
  (base:BareCore69 x z) (gate:StableGuard63 x z)
  {cash:ℚ} 
@@ -269,7 +269,7 @@ theorem uCdw {x:ℕ→ℚ} {z:ℚ}
  ·linarith only[n0,n1,n3,p8,p9,p10,p11,p14,p15,p17,gate.crossFour73,r28,r31]
  ·linarith only[n0,n1,n3,p8,p9,p10,p11,p14,p15,p17,op3,r28,r31]
  ·linarith only[n0,p8,p9,p10,p11,p14,p15,p17,gate.short41b,r28,r29,r31]
- ·linarith only[base.hz,n0,n1,p9,p10,p14,p15,p17,s,op3,r28,r31]
+ ·linarith only[r28,r29,r31,n0,n1,p9,p10,p14,p15,p17,gate.short41b,gate.crossFour73]
  ·linarith [base.hz,base.short39,base.tight42,gate.short41b,gate.wr72,gate.highPeak72,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossPlus73]
  ·linarith [base.hz,base.short39,base.tight42,gate.short41b,gate.wr72,gate.highPeak72,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossPlus73,le_max_left (max (0:ℚ) (max (x 6) (x 23))) (x 6+x 23-(x 15-2*x 19)),le_max_right (max (0:ℚ) (max (x 6) (x 23))) (x 6+x 23-(x 15-2*x 19))]
  ·by_contra! hd; obtain ⟨d0,d1⟩:=hd; linarith [base.hz,base.short39,base.tight42,gate.short41b,gate.wr72,gate.highPeak72,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossPlus73]
@@ -318,8 +318,9 @@ theorem uCdy {x:ℕ→ℚ} {z:ℚ}
  {cash:ℚ} 
  (r40:32≤yDegree x)
  (r41:0≤7*(x 10/2)+8*uDegree x-4*yDegree x-2*(qDegree x-x 14)-7*qDegree x+20*(x 4+x 5)-1*x 5-19*x 6-14)
- (r42:64*0+40*0≤20*(x 10/2)+20*uDegree x+(-9)*yDegree x+(-4)*(qDegree x-x 14)+(-20)*qDegree x+41*(x 4+x 5)+(-63)*x 6-40) : FitsBare69 x z := by
- simp only[qDegree,uDegree,yDegree] at r40 r41 r42
+ (r42:64*0+40*0≤20*(x 10/2)+20*uDegree x+(-9)*yDegree x+(-4)*(qDegree x-x 14)+(-20)*qDegree x+41*(x 4+x 5)+(-63)*x 6-40)
+ (h2:0≤39*(x 10/2)+39*uDegree x-77*yDegree x-7*(qDegree x-x 14)-36*qDegree x+100*(x 4+x 5)-100*x 6-78+65*x 5) : FitsBare69 x z := by
+ simp only[qDegree,uDegree,yDegree] at r40 r41 r42 h2
  obtain ⟨n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,_,_,_,s⟩:=base.row
  unfold terminalSmall.uhg at n0;unfold terminalSmall.uhV at n1;unfold terminalSmall.uhZ at n3
  unfold terminalSmall.uhN at p8;unfold terminalSmall.uhl at p9;unfold terminalSmall.uhW at p10
@@ -345,7 +346,7 @@ theorem uCdy {x:ℕ→ℚ} {z:ℚ}
  ·linarith only[base.hz,n0,n3,p8,p9,p10,p11,p14,p15,p17,gate.crossFour68,r42]
  ·linarith only[n0,n3,p8,p9,p10,p11,p14,p15,p17,gate.short41b,gate.crossFour68,r41,r42]
  ·linarith only[n0,n3,p8,p9,p10,p11,p14,p15,p17,gate.short41b,r41,r42]
- ·linarith [base.hz,base.short39,base.tight42,gate.short41b,gate.wr72,gate.highPeak72,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossPlus73,le_max_left (max (0:ℚ) (max (x 6) (x 23))) (x 6+x 23-(x 15-2*x 19)),le_max_right (max (0:ℚ) (max (x 6) (x 23))) (x 6+x 23-(x 15-2*x 19))]
+ ·linarith only[r42,n0,n1,p8,p9,p10,p11,p14,p15,p17,mx1,gate.short41b,le_max_left (max (0:ℚ) (max (x 6) (x 23))) (x 6+x 23-(x 15-2*x 19)),h2]
  ·by_contra! hd; obtain ⟨d0,d1⟩:=hd; linarith [base.hz,base.short39,base.tight42,gate.short41b,gate.wr72,gate.highPeak72,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossPlus73]
 theorem uCeK {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
  (gate:StableGuard63 x z) (fit:FitsBare69 x z)
@@ -375,15 +376,19 @@ theorem uCeK {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
  ·linarith only[base.hz,n1,n3,p8,p9,p10,p11,p14,p15,p17,gate.crossFour68,mv.dn,mv.tn,mv.un,r1,r2]
  ·intro dn tn un inz; apply or_iff_not_imp_left.mpr; intro d0; push Not at d0; refine ⟨?_,?_,?_⟩
   ·linarith only[base.hz,n0,p8,p9,p10,p11,p14,p15,p17,gate.wr72,fit.den,mv.dn,mv.tn,mv.un,r1,r2]
-  ·linarith only[n0,n1,n3,p8,p9,p10,p11,p14,p15,p17,mv.dn,mv.tn,mv.un,mv.bn,cover,r1,r3,d0]
-  ·linarith only[n0,n1,n3,p8,p9,p10,p11,p14,p15,p17,mv.dn,mv.tn,mv.un,mv.bn,r1,r2,d0]
+  ·have price_nonneg : 0 ≤ unit76 (x 1) (x 4) (x 5) (x 6) back := le_max_left _ _
+   linarith only [price_nonneg,n0,n1,n3,p8,p9,p10,p11,p14,p15,p17,mv.dn,mv.tn,mv.un,mv.bn,cover,r1,r3,d0]
+  ·have price_nonneg : 0 ≤ unit76 (x 1) (x 4) (x 5) (x 6) back := le_max_left _ _
+   linarith only [price_nonneg,cover,addL372,r1,r2,n0,n1,n3,p8,p9,p10,p11,p14,p15,p17,dn,tn,un]
  ·intro j l g jn jt jm ln lm gn gm target
   try simp only[add_zero] at target ⊢
   constructor
   ·by_contra! h
    obtain ⟨d0,d1,d2,d3,d4,d5,d6,d7⟩:=h
-   linarith [base.hz,base.short39,base.tight42,gate.short41b,gate.wr72,gate.highPeak72,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossPlus73,fit.low,fit.high,fit.den,fit.area,fit.size,fit.gap,fit.width,fit.range,fit.spread,fit.volume,mv.dn,mv.tn,mv.un,mv.sn,mv.si,mv.ht,mv.ha,mv.hb,mv.hm,mv.bn,mv.floor71,mv.roof.ldeg,mv.roof.low,mv.roof.lk]
-  ·linarith only[base.hz,n0,n3,p8,p9,p10,p11,p14,p15,gate.short41b,fit.spread,mv.dn,mv.tn,mv.un,mv.sn,mv.hm,cover,r0,r1,r2,lm,gn,target]
+   have price_nonneg : 0 ≤ work76 (x 1) (x 4) (x 5) (x 6) db dt du ix back j := le_max_left _ _
+   linarith [price_nonneg,base.hz,base.short39,base.tight42,gate.short41b,gate.wr72,gate.highPeak72,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossPlus73,fit.low,fit.high,fit.den,fit.area,fit.size,fit.gap,fit.width,fit.range,fit.spread,fit.volume,mv.dn,mv.tn,mv.un,mv.sn,mv.si,mv.ht,mv.ha,mv.hb,mv.hm,mv.bn,mv.floor71,mv.roof.ldeg,mv.roof.low,mv.roof.lk]
+  ·have price_nonneg : 0 ≤ work76 (x 1) (x 4) (x 5) (x 6) db dt du ix back j := le_max_left _ _
+   linarith only [price_nonneg,base.hz,n0,n3,p8,p9,p10,p11,p14,p15,gate.short41b,fit.spread,mv.dn,mv.tn,mv.un,mv.sn,mv.hm,cover,r0,r1,r2,lm,gn,target]
 theorem uCeL {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
  (gate:StableGuard63 x z) (fit:FitsBare69 x z)
  (mv:MoveBare69 x z ee db dt du ix sl back) (bound:du≤db)
@@ -397,9 +402,10 @@ theorem uCeL {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
  (r9:99*db+62*(2*dt+du)≤31*(x 10/2)+31*uDegree x-14*yDegree x-6*(qDegree x-x 14)-31*qDegree x+63*(x 4+x 5)-75*x 6+31*(-4))
  (r10:76*db+47*(2*dt+du)≤24*(x 10/2)+23*uDegree x-14*yDegree x-5*(qDegree x-x 14)-23*qDegree x+50*(x 4+x 5)-64*x 6+23*(-4)+qDegree x/16)
  (r11:16*db+10*(2*dt+du)≤5*(x 10/2)+5*uDegree x-6*yDegree x-(qDegree x-x 14)-5*qDegree x+14*(x 4+x 5)-2*x 6-20*(1)+cash)
- (r12:96*db+60*(2*dt+du)≤30*(x 10/2)+30*uDegree x-13*yDegree x-6*(qDegree x-x 14)-30*qDegree x+62*(x 4+x 5)-73*x 6+30*(-4)) : Price72 (x 1) (x 4) (x 5) (x 6) db dt du ix back := by
+ (r12:96*db+60*(2*dt+du)≤30*(x 10/2)+30*uDegree x-13*yDegree x-6*(qDegree x-x 14)-30*qDegree x+62*(x 4+x 5)-73*x 6+30*(-4))
+ (l76:1272*db+883*(2*dt+du)≤(363)*(x 10/2)+(520)*uDegree x+(-263)*yDegree x+(-26)*(qDegree x-x 14)+(-514)*qDegree x+(1002)*(x 4+x 5)+(-999)*x 6+(515)*(-4)+(22)*(cash+2*(2*dt+du))) : Price72 (x 1) (x 4) (x 5) (x 6) db dt du ix back := by
  have base:=mv.core
- simp only[qDegree,uDegree,yDegree] at addL411 addL83 r5 r6 r7 r8 r9 r10 r11 r12
+ simp only[qDegree,uDegree,yDegree] at addL411 addL83 r5 r6 r7 r8 r9 r10 r11 r12 l76
  obtain ⟨n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,_,_,_,s⟩:=base.row
  unfold terminalSmall.uhg at n0;unfold terminalSmall.uhV at n1;unfold terminalSmall.uhZ at n3
  unfold terminalSmall.uhN at p8;unfold terminalSmall.uhl at p9;unfold terminalSmall.uhW at p10
@@ -415,15 +421,19 @@ theorem uCeL {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
  ·linarith only[n0,n1,n3,p8,p10,p11,p14,p15,p17,s,base.short39,mv.dn,mv.tn,mv.un,mv.sn,mv.ha,r12]
  ·linarith only[n1,n3,p8,p9,p10,p11,p14,p15,p17,s,base.short39,mv.dn,mv.tn,mv.un,r12]
  ·intro dn tn un inz; apply or_iff_not_imp_left.mpr; intro d0; push Not at d0; refine ⟨?_,?_,?_⟩
-  ·linarith only[n0,n1,p8,p9,p10,p11,p14,p15,p17,mv.dn,mv.tn,mv.un,mv.bn,r7,r8,d0]
-  ·linarith only[n0,n1,n3,p8,p9,p10,p11,p14,p15,p17,mv.dn,mv.tn,mv.un,mv.bn,r7,r8,d0]
-  ·linarith only[n0,n1,p8,p9,p10,p11,p14,p15,p17,mv.dn,mv.tn,mv.un,mv.bn,cover,r7,r8,r11,d0]
+  ·have price_nonneg : 0 ≤ unit76 (x 1) (x 4) (x 5) (x 6) back := le_max_left _ _
+   linarith only [price_nonneg,n0,n1,p8,p9,p10,p11,p14,p15,p17,mv.dn,mv.tn,mv.un,mv.bn,r7,r8,d0]
+  ·have price_nonneg : 0 ≤ unit76 (x 1) (x 4) (x 5) (x 6) back := le_max_left _ _
+   linarith only [price_nonneg,cover,addL411,addL83,r7,r12,n0,n1,p8,p9,p10,p11,p14,p15,p17,dn,tn,un]
+  ·have price_nonneg : 0 ≤ unit76 (x 1) (x 4) (x 5) (x 6) back := le_max_left _ _
+   linarith only [price_nonneg,cover,addL411,addL83,r7,r12,n0,n1,p8,p9,p10,p11,p14,p15,p17,dn,tn,un]
  ·intro j l g jn jt jm ln lm gn gm target
   try simp only[add_zero] at target ⊢
   constructor
   ·by_contra! h
    obtain ⟨d0,d1,d2,d3,d4,d5,d6,d7⟩:=h
-   linarith only[bound,cover,n0,n1,p8,p14,p15,p17,jn,ln,gm,d5,mv.dn,mv.sn,mv.ha,mv.hb,mv.roof.low,mv.roof.ldet,target,addL411,r8,r10,r12]
+   have price_nonneg : 0 ≤ work76 (x 1) (x 4) (x 5) (x 6) db dt du ix back j := le_max_left _ _
+   linarith only [price_nonneg,bound,cover,addL83,r7,n0,p8,p9,p10,p14,p15,p17,jn,ln,gm,target,d1,d5,gate.wr72,mv.dn,mv.roof.ldet,mv.roof.lk,l76]
   ·linarith [base.hz,base.short39,base.tight42,gate.short41b,gate.wr72,gate.highPeak72,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossPlus73,fit.low,fit.high,fit.den,fit.area,fit.size,fit.gap,fit.width,fit.range,fit.spread,fit.volume,mv.dn,mv.tn,mv.un,mv.sn,mv.si,mv.ht,mv.ha,mv.hb,mv.hm,mv.bn,mv.floor71,mv.roof.ldeg,mv.roof.low,mv.roof.lk]
 theorem uCeM {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
  (gate:StableGuard63 x z) (fit:FitsBare69 x z)
@@ -438,9 +448,10 @@ theorem uCeM {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
  (r8:76*db+47*(2*dt+du)≤24*(x 10/2)+23*uDegree x-14*yDegree x-5*(qDegree x-x 14)-23*qDegree x+50*(x 4+x 5)-64*x 6+23*(-4)+2*((yDegree x)))
  (r9:99*db+62*(2*dt+du)≤31*(x 10/2)+31*uDegree x-14*yDegree x-6*(qDegree x-x 14)-31*qDegree x+63*(x 4+x 5)-75*x 6+31*(-4))
  (r10:76*db+47*(2*dt+du)≤24*(x 10/2)+23*uDegree x-14*yDegree x-5*(qDegree x-x 14)-23*qDegree x+50*(x 4+x 5)-64*x 6+23*(-4)+qDegree x/16)
- (r13:441*db+285*(2*dt+du)≤135*(x 10/2)+150*uDegree x-75*yDegree x-21*(qDegree x-x 14)-150*qDegree x+276*(x 4+x 5)-350*x 6+150*(-4)+4*cash) : Price72 (x 1) (x 4) (x 5) (x 6) db dt du ix back := by
+ (r13:441*db+285*(2*dt+du)≤135*(x 10/2)+150*uDegree x-75*yDegree x-21*(qDegree x-x 14)-150*qDegree x+276*(x 4+x 5)-350*x 6+150*(-4)+4*cash)
+ (m76:116577*db+77514*(2*dt+du)≤(34946)*(x 10/2)+(42568)*uDegree x+(-23215)*yDegree x+(-4117)*(qDegree x-x 14)+(-42562)*qDegree x+(100002)*(x 4+x 5)+(-95795)*x 6+(42563)*(-8)+(521)*(cash+2*(2*dt+du))) : Price72 (x 1) (x 4) (x 5) (x 6) db dt du ix back := by
  have base:=mv.core
- simp only[qDegree,uDegree,yDegree] at addL118 addL121 addL449 r5 r6 r7 r8 r9 r10 r13
+ simp only[qDegree,uDegree,yDegree] at addL118 addL121 addL449 r5 r6 r7 r8 r9 r10 r13 m76
  obtain ⟨n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,_,_,_,s⟩:=base.row
  unfold terminalSmall.uhg at n0;unfold terminalSmall.uhV at n1;unfold terminalSmall.uhZ at n3
  unfold terminalSmall.uhN at p8;unfold terminalSmall.uhl at p9;unfold terminalSmall.uhW at p10
@@ -456,15 +467,19 @@ theorem uCeM {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
  ·linarith only[base.hz,n0,n1,p8,p10,p11,p14,p15,p17,gate.crossPlus73,fit.den,mv.dn,mv.tn,mv.un,mv.sn,mv.ha,r9]
  ·linarith only[base.hz,n1,n3,p8,p9,p10,p11,p14,p15,p17,gate.crossPlus73,mv.dn,mv.tn,mv.un,r9]
  ·intro dn tn un inz; apply or_iff_not_imp_left.mpr; intro d0; push Not at d0; refine ⟨?_,?_,?_⟩
-  ·linarith only[n0,n1,p8,p9,p10,p11,p14,p15,p17,base.short39,mv.dn,mv.tn,mv.un,cover,r7,r13,d0]
-  ·linarith only[base.hz,n0,n1,p8,p9,p10,p11,p14,p15,p17,fit.den,mv.dn,mv.tn,mv.un,mv.bn,cover,r7,r13,d0]
-  ·linarith only[base.hz,n0,n1,p8,p9,p10,p11,p14,p15,p17,base.short39,fit.den,mv.dn,mv.tn,mv.un,cover,r7,r13,d0]
+  ·have price_nonneg : 0 ≤ unit76 (x 1) (x 4) (x 5) (x 6) back := le_max_left _ _
+   linarith only [price_nonneg,n0,n1,p8,p9,p10,p11,p14,p15,p17,base.short39,mv.dn,mv.tn,mv.un,cover,r7,r13,d0]
+  ·have price_nonneg : 0 ≤ unit76 (x 1) (x 4) (x 5) (x 6) back := le_max_left _ _
+   linarith only [price_nonneg,base.hz,n0,n1,p8,p9,p10,p11,p14,p15,p17,fit.den,mv.dn,mv.tn,mv.un,mv.bn,cover,r7,r13,d0]
+  ·have price_nonneg : 0 ≤ unit76 (x 1) (x 4) (x 5) (x 6) back := le_max_left _ _
+   linarith only [price_nonneg,base.hz,n0,n1,p8,p9,p10,p11,p14,p15,p17,base.short39,fit.den,mv.dn,mv.tn,mv.un,cover,r7,r13,d0]
  ·intro j l g jn jt jm ln lm gn gm target
   try simp only[add_zero] at target ⊢
   constructor
   ·by_contra! h
    obtain ⟨d0,d1,d2,d3,d4,d5,d6,d7⟩:=h
-   linarith [base.hz,base.short39,base.tight42,gate.short41b,gate.wr72,gate.highPeak72,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossPlus73,fit.low,fit.high,fit.den,fit.area,fit.size,fit.gap,fit.width,fit.range,fit.spread,fit.volume,mv.dn,mv.tn,mv.un,mv.sn,mv.si,mv.ht,mv.ha,mv.hb,mv.hm,mv.bn,mv.floor71,mv.roof.ldeg,mv.roof.low,mv.roof.lk]
+   have price_nonneg : 0 ≤ work76 (x 1) (x 4) (x 5) (x 6) db dt du ix back j := le_max_left _ _
+   linarith only [price_nonneg,cover,addL118,addL449,r13,n0,n3,p9,p10,p14,p15,p17,lm,gn,target,d5,gate.short41b,mv.dn,mv.un,mv.roof.lbs,mv.roof.lk,m76]
   ·linarith [base.hz,base.short39,base.tight42,gate.short41b,gate.wr72,gate.highPeak72,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossPlus73,fit.low,fit.high,fit.den,fit.area,fit.size,fit.gap,fit.width,fit.range,fit.spread,fit.volume,mv.dn,mv.tn,mv.un,mv.sn,mv.si,mv.ht,mv.ha,mv.hb,mv.hm,mv.bn,mv.floor71,mv.roof.ldeg,mv.roof.low,mv.roof.lk]
 theorem uCeN {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
  (gate:StableGuard63 x z) (fit:FitsBare69 x z)
@@ -494,15 +509,19 @@ theorem uCeN {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
  ·linarith only[base.hz,n1,n3,p8,p9,p10,p11,p14,p15,p17,gate.crossFour68,mv.dn,mv.tn,mv.un,r15,r16]
  ·intro dn tn un inz; apply or_iff_not_imp_left.mpr; intro d0; push Not at d0; refine ⟨?_,?_,?_⟩
   ·linarith only[n0,n1,p8,p9,p10,p11,p14,p15,p17,gate.wr72,mv.dn,mv.tn,mv.un,r15,r16]
-  ·linarith only[n0,n3,p8,p9,p10,p11,p14,p15,p17,base.short39,mv.dn,mv.tn,mv.un,cover,r14,r15,r16,d0]
-  ·linarith only[n0,n3,p8,p9,p10,p11,p14,p15,p17,odd,base.short39,mv.dn,mv.tn,mv.un,cover,r14,r16,d0]
+  ·have price_nonneg : 0 ≤ unit76 (x 1) (x 4) (x 5) (x 6) back := le_max_left _ _
+   linarith only [price_nonneg,n0,n3,p8,p9,p10,p11,p14,p15,p17,base.short39,mv.dn,mv.tn,mv.un,cover,r14,r15,r16,d0]
+  ·have price_nonneg : 0 ≤ unit76 (x 1) (x 4) (x 5) (x 6) back := le_max_left _ _
+   linarith only [price_nonneg,n0,n3,p8,p9,p10,p11,p14,p15,p17,odd,base.short39,mv.dn,mv.tn,mv.un,cover,r14,r16,d0]
  ·intro j l g jn jt jm ln lm gn gm target
   try simp only[add_zero] at target ⊢
   constructor
   ·by_contra! h
    obtain ⟨d0,d1,d2,d3,d4,d5,d6,d7⟩:=h
-   linarith [base.hz,base.short39,base.tight42,gate.short41b,gate.wr72,gate.highPeak72,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossPlus73,fit.low,fit.high,fit.den,fit.area,fit.size,fit.gap,fit.width,fit.range,fit.spread,fit.volume,mv.dn,mv.tn,mv.un,mv.sn,mv.si,mv.ht,mv.ha,mv.hb,mv.hm,mv.bn,mv.floor71,mv.roof.ldeg,mv.roof.low,mv.roof.lk]
-  ·linarith only[n0,n3,p8,p9,p10,p11,p14,p15,p17,gate.short41b,mv.dn,mv.tn,mv.un,mv.sn,mv.ha,mv.bn,r15,r16,lm,gn,target]
+   have price_nonneg : 0 ≤ work76 (x 1) (x 4) (x 5) (x 6) db dt du ix back j := le_max_left _ _
+   linarith [price_nonneg,base.hz,base.short39,base.tight42,gate.short41b,gate.wr72,gate.highPeak72,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossPlus73,fit.low,fit.high,fit.den,fit.area,fit.size,fit.gap,fit.width,fit.range,fit.spread,fit.volume,mv.dn,mv.tn,mv.un,mv.sn,mv.si,mv.ht,mv.ha,mv.hb,mv.hm,mv.bn,mv.floor71,mv.roof.ldeg,mv.roof.low,mv.roof.lk]
+  ·have price_nonneg : 0 ≤ work76 (x 1) (x 4) (x 5) (x 6) db dt du ix back j := le_max_left _ _
+   linarith only [price_nonneg,n0,n3,p8,p9,p10,p11,p14,p15,p17,gate.short41b,mv.dn,mv.tn,mv.un,mv.sn,mv.ha,mv.bn,r15,r16,lm,gn,target]
 theorem uCeO {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
  (gate:StableGuard63 x z) (fit:FitsBare69 x z)
  (mv:MoveBare69 x z ee db dt du ix sl back) (bound:du≤db)
@@ -530,15 +549,19 @@ theorem uCeO {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
  ·linarith only[base.hz,n0,n1,p8,p10,p11,p14,p15,p17,gate.crossFour73,fit.den,mv.dn,mv.tn,mv.un,mv.sn,mv.ha,r19,r21]
  ·linarith only[base.hz,n1,n3,p8,p9,p10,p11,p14,p15,p17,gate.crossFour73,mv.dn,mv.tn,mv.un,r19,r21]
  ·intro dn tn un inz; apply or_iff_not_imp_left.mpr; intro d0; push Not at d0; refine ⟨?_,?_,?_⟩
-  ·linarith only[n0,n1,p8,p9,p10,p11,p14,p15,odd,fit.volume,mv.dn,mv.tn,mv.un,cover,r20,r22,d0]
-  ·linarith only[n0,n1,n3,p8,p9,p10,p11,p14,p15,p17,mv.dn,mv.tn,mv.un,cover,r19,r20,r22,d0]
-  ·linarith only[n0,n1,n3,p8,p9,p10,p11,p14,p15,p17,mv.dn,mv.tn,mv.un,cover,r19,r21,r22,d0]
+  ·have price_nonneg : 0 ≤ unit76 (x 1) (x 4) (x 5) (x 6) back := le_max_left _ _
+   linarith only [price_nonneg,n0,n1,p8,p9,p10,p11,p14,p15,odd,fit.volume,mv.dn,mv.tn,mv.un,cover,r20,r22,d0]
+  ·have price_nonneg : 0 ≤ unit76 (x 1) (x 4) (x 5) (x 6) back := le_max_left _ _
+   linarith only [price_nonneg,n0,n1,n3,p8,p9,p10,p11,p14,p15,p17,mv.dn,mv.tn,mv.un,cover,r19,r20,r22,d0]
+  ·have price_nonneg : 0 ≤ unit76 (x 1) (x 4) (x 5) (x 6) back := le_max_left _ _
+   linarith only [price_nonneg,n0,n1,n3,p8,p9,p10,p11,p14,p15,p17,mv.dn,mv.tn,mv.un,cover,r19,r21,r22,d0]
  ·intro j l g jn jt jm ln lm gn gm target
   try simp only[add_zero] at target ⊢
   constructor
   ·by_contra! h
    obtain ⟨d0,d1,d2,d3,d4,d5,d6,d7⟩:=h
-   linarith [base.hz,base.short39,base.tight42,gate.short41b,gate.wr72,gate.highPeak72,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossPlus73,fit.low,fit.high,fit.den,fit.area,fit.size,fit.gap,fit.width,fit.range,fit.spread,fit.volume,mv.dn,mv.tn,mv.un,mv.sn,mv.si,mv.ht,mv.ha,mv.hb,mv.hm,mv.bn,mv.floor71,mv.roof.ldeg,mv.roof.low,mv.roof.lk]
+   have price_nonneg : 0 ≤ work76 (x 1) (x 4) (x 5) (x 6) db dt du ix back j := le_max_left _ _
+   linarith [price_nonneg,base.hz,base.short39,base.tight42,gate.short41b,gate.wr72,gate.highPeak72,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossPlus73,fit.low,fit.high,fit.den,fit.area,fit.size,fit.gap,fit.width,fit.range,fit.spread,fit.volume,mv.dn,mv.tn,mv.un,mv.sn,mv.si,mv.ht,mv.ha,mv.hb,mv.hm,mv.bn,mv.floor71,mv.roof.ldeg,mv.roof.low,mv.roof.lk]
   ·linarith only[n0,n1,p8,p9,p10,p11,p14,p15,p17,odd,gate.wr72,mv.dn,mv.tn,mv.un,mv.bn,mv.roof.lk,r20,jn]
 theorem uCeP {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
  (gate:StableGuard63 x z) (fit:FitsBare69 x z)
@@ -568,15 +591,19 @@ theorem uCeP {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
  ·linarith only[base.hz,n0,n1,n3,p8,p10,p11,p14,p15,p17,gate.crossFour68,mv.dn,mv.tn,mv.un,mv.sn,mv.ha,r24,r25]
  ·linarith only[base.hz,n1,n3,p8,p9,p10,p11,p14,p15,p17,gate.crossFour68,mv.dn,mv.tn,mv.un,r24,r25]
  ·intro dn tn un inz; apply or_iff_not_imp_left.mpr; intro d0; push Not at d0; refine ⟨?_,?_,?_⟩
-  ·linarith [base.hz,base.short39,base.tight42,gate.short41b,gate.wr72,gate.highPeak72,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossPlus73,fit.low,fit.high,fit.den,fit.area,fit.size,fit.gap,fit.width,fit.range,fit.spread,fit.volume,mv.dn,mv.tn,mv.un,mv.sn,mv.si,mv.ht,mv.ha,mv.hb,mv.hm,mv.bn,mv.floor71,mv.roof.ldeg,mv.roof.low,mv.roof.lk]
-  ·linarith only[n0,n1,n3,p8,p9,p10,p11,p14,p15,p17,mv.dn,mv.tn,mv.un,cover,r23,r24,r25,d0]
-  ·linarith only[n0,n1,p8,p9,p10,p11,p14,p15,p17,mv.dn,mv.tn,mv.un,mv.bn,cover,r24,r26,r27,d0]
+  ·have price_nonneg : 0 ≤ unit76 (x 1) (x 4) (x 5) (x 6) back := le_max_left _ _
+   linarith [price_nonneg,base.hz,base.short39,base.tight42,gate.short41b,gate.wr72,gate.highPeak72,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossPlus73,fit.low,fit.high,fit.den,fit.area,fit.size,fit.gap,fit.width,fit.range,fit.spread,fit.volume,mv.dn,mv.tn,mv.un,mv.sn,mv.si,mv.ht,mv.ha,mv.hb,mv.hm,mv.bn,mv.floor71,mv.roof.ldeg,mv.roof.low,mv.roof.lk]
+  ·have price_nonneg : 0 ≤ unit76 (x 1) (x 4) (x 5) (x 6) back := le_max_left _ _
+   linarith only [price_nonneg,n0,n1,n3,p8,p9,p10,p11,p14,p15,p17,mv.dn,mv.tn,mv.un,cover,r23,r24,r25,d0]
+  ·have price_nonneg : 0 ≤ unit76 (x 1) (x 4) (x 5) (x 6) back := le_max_left _ _
+   linarith only [price_nonneg,n0,n1,p8,p9,p10,p11,p14,p15,p17,mv.dn,mv.tn,mv.un,mv.bn,cover,r24,r26,r27,d0]
  ·intro j l g jn jt jm ln lm gn gm target
   try simp only[add_zero] at target ⊢
   constructor
   ·by_contra! h
    obtain ⟨d0,d1,d2,d3,d4,d5,d6,d7⟩:=h
-   linarith [base.hz,base.short39,base.tight42,gate.short41b,gate.wr72,gate.highPeak72,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossPlus73,fit.low,fit.high,fit.den,fit.area,fit.size,fit.gap,fit.width,fit.range,fit.spread,fit.volume,mv.dn,mv.tn,mv.un,mv.sn,mv.si,mv.ht,mv.ha,mv.hb,mv.hm,mv.bn,mv.floor71,mv.roof.ldeg,mv.roof.low,mv.roof.lk]
+   have price_nonneg : 0 ≤ work76 (x 1) (x 4) (x 5) (x 6) db dt du ix back j := le_max_left _ _
+   linarith [price_nonneg,base.hz,base.short39,base.tight42,gate.short41b,gate.wr72,gate.highPeak72,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossPlus73,fit.low,fit.high,fit.den,fit.area,fit.size,fit.gap,fit.width,fit.range,fit.spread,fit.volume,mv.dn,mv.tn,mv.un,mv.sn,mv.si,mv.ht,mv.ha,mv.hb,mv.hm,mv.bn,mv.floor71,mv.roof.ldeg,mv.roof.low,mv.roof.lk]
   ·linarith only[n0,n3,p8,p9,p10,p11,p14,p15,p17,gate.short41b,mv.dn,mv.tn,mv.un,mv.bn,mv.roof.lk,r24,r25,jn]
 theorem uCeQ {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
  (gate:StableGuard63 x z) (fit:FitsBare69 x z)
@@ -586,9 +613,10 @@ theorem uCeQ {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
  (r29:51*db+32*(2*dt+du)≤16*(x 10/2)+16*uDegree x-32*yDegree x-3*(qDegree x-x 14)-16*qDegree x+40*(x 4+x 5)-64*x 6+16*(-128)+15*(1))
  (r30:41*db+26*(2*dt+du)≤13*(x 10/2)+13*uDegree x-26*yDegree x-2*(qDegree x-x 14)-13*qDegree x+15*(x 4+x 5)-31*x 6+13*(-128)+37*(1))
  (r31:22322*db+14000*(2*dt+du)≤7000*(x 10/2)+7000*uDegree x-14000*yDegree x-1322*(qDegree x-x 14)-7000*qDegree x+12008*(x 4+x 5)-17061*x 6+7000*(-128)+19678*(1))
- (r32:46*db+33*(2*dt+du)≤13*(x 10/2)+20*uDegree x-33*yDegree x-20*qDegree x+50*(x 4+x 5)-36*x 6+20*(-128)+2*cash) : Price72 (x 1) (x 4) (x 5) (x 6) db dt du ix back := by
+ (r32:46*db+33*(2*dt+du)≤13*(x 10/2)+20*uDegree x-33*yDegree x-20*qDegree x+50*(x 4+x 5)-36*x 6+20*(-128)+2*cash)
+ (q76:126*db+125*(2*dt+du)≤(21)*(x 10/2)+(104)*uDegree x+(-99)*yDegree x+(20)*(qDegree x-x 14)+(-99)*qDegree x+(102)*(x 4+x 5)+(-99)*x 6+(100)*(-128)+(100)*1+(11)*(cash+2*(2*dt+du))) : Price72 (x 1) (x 4) (x 5) (x 6) db dt du ix back := by
  have base:=mv.core
- simp only[qDegree,uDegree,yDegree] at r28 r29 r30 r31 r32
+ simp only[qDegree,uDegree,yDegree] at r28 r29 r30 r31 r32 q76
  obtain ⟨n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,_,_,_,s⟩:=base.row
  unfold terminalSmall.uhg at n0;unfold terminalSmall.uhV at n1;unfold terminalSmall.uhZ at n3
  unfold terminalSmall.uhN at p8;unfold terminalSmall.uhl at p9;unfold terminalSmall.uhW at p10
@@ -605,14 +633,17 @@ theorem uCeQ {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
  ·linarith only[base.hz,n1,n3,p8,p9,p10,p11,p14,p15,p17,gate.crossPlus73,mv.dn,mv.tn,mv.un,r28,r29]
  ·intro dn tn un inz; apply or_iff_not_imp_left.mpr; intro d0; push Not at d0; refine ⟨?_,?_,?_⟩
   ·linarith only[n0,p8,p9,p10,p11,p14,p15,p17,gate.short41b,mv.dn,mv.tn,mv.un,r28,r29,r31]
-  ·linarith only[n0,n1,p8,p9,p10,p11,p14,p15,p17,mv.dn,mv.tn,mv.un,cover,r28,r29,r31,r32,d0]
-  ·linarith only[n0,n1,p8,p9,p10,p11,p14,p15,p17,mv.dn,mv.tn,mv.un,cover,r28,r29,r31,r32,d0]
+  ·have price_nonneg : 0 ≤ unit76 (x 1) (x 4) (x 5) (x 6) back := le_max_left _ _
+   linarith only [price_nonneg,n0,n1,p8,p9,p10,p11,p14,p15,p17,mv.dn,mv.tn,mv.un,cover,r28,r29,r31,r32,d0]
+  ·have price_nonneg : 0 ≤ unit76 (x 1) (x 4) (x 5) (x 6) back := le_max_left _ _
+   linarith only [price_nonneg,n0,n1,p8,p9,p10,p11,p14,p15,p17,mv.dn,mv.tn,mv.un,cover,r28,r29,r31,r32,d0]
  ·intro j l g jn jt jm ln lm gn gm target
   try simp only[add_zero] at target ⊢
   constructor
   ·by_contra! h
    obtain ⟨d0,d1,d2,d3,d4,d5,d6,d7⟩:=h
-   linarith [base.hz,base.short39,base.tight42,gate.short41b,gate.wr72,gate.highPeak72,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossPlus73,fit.low,fit.high,fit.den,fit.area,fit.size,fit.gap,fit.width,fit.range,fit.spread,fit.volume,mv.dn,mv.tn,mv.un,mv.sn,mv.si,mv.ht,mv.ha,mv.hb,mv.hm,mv.bn,mv.floor71,mv.roof.ldeg,mv.roof.low,mv.roof.lk]
+   have price_nonneg : 0 ≤ work76 (x 1) (x 4) (x 5) (x 6) db dt du ix back j := le_max_left _ _
+   linarith only [price_nonneg,bound,cover,r28,r29,r31,n0,n1,p8,p9,p10,p14,p15,p17,jn,ln,gm,target,d3,mv.dn,mv.roof.ldet,mv.roof.lbs,q76]
   ·linarith [base.hz,base.short39,base.tight42,gate.short41b,gate.wr72,gate.highPeak72,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossPlus73,fit.low,fit.high,fit.den,fit.area,fit.size,fit.gap,fit.width,fit.range,fit.spread,fit.volume,mv.dn,mv.tn,mv.un,mv.sn,mv.si,mv.ht,mv.ha,mv.hb,mv.hm,mv.bn,mv.floor71,mv.roof.ldeg,mv.roof.low,mv.roof.lk]
 theorem uCeR {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
  (gate:StableGuard63 x z) (fit:FitsBare69 x z)
@@ -626,9 +657,10 @@ theorem uCeR {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
  (r36:35*db+22*(2*dt+du)≤11*(x 10/2)+11*uDegree x-19*yDegree x-2*(qDegree x-x 14)-11*qDegree x+25*(x 4+x 5)-30*x 6+11*(-16))
  (r37:35*db+22*(2*dt+du)≤11*(x 10/2)+11*uDegree x-22*yDegree x-2*(qDegree x-x 14)-11*qDegree x+23*(x 4+x 5)-28*x 6+11*(-16))
  (r38:484*db+304*(2*dt+du)≤152*(x 10/2)+152*uDegree x-304*yDegree x-28*(qDegree x-x 14)-152*qDegree x+390*(x 4+x 5)-368*x 6+152*(-16))
- (r39:46*db+33*(2*dt+du)≤13*(x 10/2)+20*uDegree x-33*yDegree x-20*qDegree x+50*(x 4+x 5)-36*x 6+20*(-16)+2*cash) : Price72 (x 1) (x 4) (x 5) (x 6) db dt du ix back := by
+ (r39:46*db+33*(2*dt+du)≤13*(x 10/2)+20*uDegree x-33*yDegree x-20*qDegree x+50*(x 4+x 5)-36*x 6+20*(-16)+2*cash)
+ (r76:4232*db+4231*(2*dt+du)≤(762)*(x 10/2)+(3469)*uDegree x+(-4224)*yDegree x+(761)*(qDegree x-x 14)+(-3464)*qDegree x+(10002)*(x 4+x 5)+(-3459)*x 6+(3464)*(-16)+(652)*(cash+2*(2*dt+du))) : Price72 (x 1) (x 4) (x 5) (x 6) db dt du ix back := by
  have base:=mv.core
- simp only[qDegree,uDegree,yDegree] at addL299 addL302 r33 r34 r35 r36 r37 r38 r39
+ simp only[qDegree,uDegree,yDegree] at addL299 addL302 r33 r34 r35 r36 r37 r38 r39 r76
  obtain ⟨n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,_,_,_,s⟩:=base.row
  unfold terminalSmall.uhg at n0;unfold terminalSmall.uhV at n1;unfold terminalSmall.uhZ at n3
  unfold terminalSmall.uhN at p8;unfold terminalSmall.uhl at p9;unfold terminalSmall.uhW at p10
@@ -644,16 +676,20 @@ theorem uCeR {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
  ·linarith [base.hz,base.short39,base.tight42,gate.short41b,gate.wr72,gate.highPeak72,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossPlus73,fit.low,fit.high,fit.den,fit.area,fit.size,fit.gap,fit.width,fit.range,fit.spread,fit.volume,mv.dn,mv.tn,mv.un,mv.sn,mv.si,mv.ht,mv.ha,mv.hb,mv.hm,mv.bn,mv.floor71,mv.roof.ldeg,mv.roof.low,mv.roof.lk]
  ·linarith only[base.hz,n1,n3,p8,p9,p10,p11,p14,p15,p17,gate.cross3,mv.dn,mv.tn,mv.un,r33,r35]
  ·intro dn tn un inz; apply or_iff_not_imp_left.mpr; intro d0; push Not at d0; refine ⟨?_,?_,?_⟩
-  ·linarith only[n0,n1,p8,p9,p10,p11,p14,p15,p17,mv.dn,mv.tn,mv.un,cover,r35,r36,r37,r39,d0]
-  ·linarith only[n0,n1,n3,p8,p9,p10,p11,p14,p15,p17,mv.dn,mv.tn,mv.un,cover,r35,r36,r39,d0]
-  ·linarith only[n0,p8,p9,p10,p11,p14,p15,p17,fit.low,fit.high,mv.dn,mv.tn,mv.un,cover,r35,r38,r39,d0]
+  ·have price_nonneg : 0 ≤ unit76 (x 1) (x 4) (x 5) (x 6) back := le_max_left _ _
+   linarith only [price_nonneg,n0,n1,p8,p9,p10,p11,p14,p15,p17,mv.dn,mv.tn,mv.un,cover,r35,r36,r37,r39,d0]
+  ·have price_nonneg : 0 ≤ unit76 (x 1) (x 4) (x 5) (x 6) back := le_max_left _ _
+   linarith only [price_nonneg,n0,n1,n3,p8,p9,p10,p11,p14,p15,p17,mv.dn,mv.tn,mv.un,cover,r35,r36,r39,d0]
+  ·have price_nonneg : 0 ≤ unit76 (x 1) (x 4) (x 5) (x 6) back := le_max_left _ _
+   linarith only [price_nonneg,n0,p8,p9,p10,p11,p14,p15,p17,fit.low,fit.high,mv.dn,mv.tn,mv.un,cover,r35,r38,r39,d0]
  ·intro j l g jn jt jm ln lm gn gm target
   try simp only[add_zero] at target ⊢
   constructor
   ·by_contra! h
    obtain ⟨d0,d1,d2,d3,d4,d5,d6,d7⟩:=h
-   linarith [base.hz,base.short39,base.tight42,gate.short41b,gate.wr72,gate.highPeak72,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossPlus73,fit.low,fit.high,fit.den,fit.area,fit.size,fit.gap,fit.width,fit.range,fit.spread,fit.volume,mv.dn,mv.tn,mv.un,mv.sn,mv.si,mv.ht,mv.ha,mv.hb,mv.hm,mv.bn,mv.floor71,mv.roof.ldeg,mv.roof.low,mv.roof.lk]
-  ·linarith only[n0,p8,p9,p10,p11,p14,p15,p17,gate.short41b,mv.dn,mv.tn,mv.un,mv.sn,mv.hb,cover,r35,r36,r37,r39,jn]
+   have price_nonneg : 0 ≤ work76 (x 1) (x 4) (x 5) (x 6) db dt du ix back j := le_max_left _ _
+   linarith only [price_nonneg,bound,cover,addL299,r35,r37,r38,n0,p8,p9,p10,p14,p15,p17,jn,ln,gm,target,d5,mv.dn,mv.roof.ldet,mv.roof.lbs,r76]
+  ·linarith [base.hz,base.short39,base.tight42,gate.short41b,gate.wr72,gate.highPeak72,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossPlus73,fit.low,fit.high,fit.den,fit.area,fit.size,fit.gap,fit.width,fit.range,fit.spread,fit.volume,mv.dn,mv.tn,mv.un,mv.sn,mv.si,mv.ht,mv.ha,mv.hb,mv.hm,mv.bn,mv.floor71,mv.roof.ldeg,mv.roof.low,mv.roof.lk,mv.roof.ldet]
 theorem uCeS {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
  (gate:StableGuard63 x z) (fit:FitsBare69 x z)
  (mv:MoveBare69 x z ee db dt du ix sl back) (bound:du≤db)
@@ -680,19 +716,22 @@ theorem uCeS {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
  ·linarith only[base.hz,n1,n3,p8,p9,p10,p11,p14,p15,p17,gate.crossFour68,mv.dn,mv.tn,mv.un,r42]
  ·intro dn tn un inz; apply or_iff_not_imp_left.mpr; intro d0; push Not at d0; refine ⟨?_,?_,?_⟩
   ·linarith only[n0,n3,p8,p9,p10,p11,p14,p15,p17,gate.short41b,mv.dn,mv.tn,mv.un,r42]
-  ·linarith only[n0,n1,n3,p8,p9,p10,p11,p14,p15,p17,mv.dn,mv.tn,mv.un,mv.bn,r42,d0]
-  ·linarith [base.hz,base.short39,base.tight42,gate.short41b,gate.wr72,gate.highPeak72,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossPlus73,fit.low,fit.high,fit.den,fit.area,fit.size,fit.gap,fit.width,fit.range,fit.spread,fit.volume,mv.dn,mv.tn,mv.un,mv.sn,mv.si,mv.ht,mv.ha,mv.hb,mv.hm,mv.bn,mv.floor71,mv.roof.ldeg,mv.roof.low,mv.roof.lk]
+  ·have price_nonneg : 0 ≤ unit76 (x 1) (x 4) (x 5) (x 6) back := le_max_left _ _
+   linarith only [price_nonneg,n0,n1,n3,p8,p9,p10,p11,p14,p15,p17,mv.dn,mv.tn,mv.un,mv.bn,r42,d0]
+  ·have price_nonneg : 0 ≤ unit76 (x 1) (x 4) (x 5) (x 6) back := le_max_left _ _
+   linarith [price_nonneg,base.hz,base.short39,base.tight42,gate.short41b,gate.wr72,gate.highPeak72,gate.short63,gate.cross3,gate.cross13,gate.cross15,gate.cross18,gate.crossFour68,gate.cross22,gate.crossFour73,gate.crossEven73,gate.crossPlus73,fit.low,fit.high,fit.den,fit.area,fit.size,fit.gap,fit.width,fit.range,fit.spread,fit.volume,mv.dn,mv.tn,mv.un,mv.sn,mv.si,mv.ht,mv.ha,mv.hb,mv.hm,mv.bn,mv.floor71,mv.roof.ldeg,mv.roof.low,mv.roof.lk]
  ·intro j l g jn jt jm ln lm gn gm target
   try simp only[add_zero] at target ⊢
   constructor
   ·by_contra! h
    obtain ⟨d0,d1,d2,d3,d4,d5,d6,d7⟩:=h
-   linarith only[bound,cover,n0,n3,p8,p14,p15,p17,jn,ln,gm,d5,mv.dn,mv.sn,mv.ha,mv.hb,mv.roof.low,mv.roof.ldet,target,addL664,r41,r42,d1]
+   have price_nonneg : 0 ≤ work76 (x 1) (x 4) (x 5) (x 6) db dt du ix back j := le_max_left _ _
+   linarith only [price_nonneg,bound,cover,n0,n3,p8,p14,p15,p17,jn,ln,gm,d5,mv.dn,mv.sn,mv.ha,mv.hb,mv.roof.low,mv.roof.ldet,target,addL664,r41,r42,d1]
   ·linarith only[n0,n3,p8,p9,p10,p11,p14,p15,p17,gate.short41b,mv.dn,mv.tn,mv.un,mv.sn,mv.hm,mv.floor71,r42,jn]
 theorem uBSD {x:ℕ→ℚ} {z:ℚ}
  (base:BareCore69 x z) (gate:StableGuard63 x z)
  {cash:ℚ} (pay:uwU x z 0 0 0 cash) : FitsBare69 x z := by
- rcases pay with ⟨addL372,r0,⟨⟨r1,r2,r3⟩,r4⟩⟩|⟨r5,r6,⟨⟨r7,r8,r9,r10⟩,⟨addL411,addL83,r11,r12⟩|⟨addL118,addL121,addL449,r13⟩⟩⟩|⟨addL485,r14,⟨⟨r15,r16,r17⟩,r18⟩⟩|⟨addL183,addL192,⟨r19,r20,r21⟩,r22⟩|⟨addL228,addL556,r23,⟨⟨r24,r25,r26⟩,r27⟩⟩|⟨⟨r28,r29,r30,r31⟩,r32⟩|⟨addL299,addL302,r33,r34,⟨⟨r35,r36,r37,r38⟩,r39⟩⟩|⟨addL664,r40,r41,r42⟩
+ rcases pay with ⟨addL372,r0,⟨⟨r1,r2,r3⟩,r4⟩⟩|⟨r5,r6,⟨⟨r7,r8,r9,r10⟩,⟨addL411,addL83,r11,r12,_⟩|⟨addL118,addL121,addL449,r13,_⟩⟩⟩|⟨addL485,r14,⟨⟨r15,r16,r17⟩,r18⟩⟩|⟨addL183,addL192,⟨r19,r20,r21⟩,r22⟩|⟨addL228,addL556,r23,⟨⟨r24,r25,r26⟩,r27⟩⟩|⟨⟨r28,r29,r30,r31,_⟩,r32⟩|⟨addL299,addL302,r33,r34,⟨⟨r35,r36,r37,r38,_⟩,r39⟩⟩|⟨addL664,r40,r41,r42,h2⟩
  ·exact uCdq base gate (cash:=cash) addL372 r0 r1 r2 r3 r4
  ·exact uCdr base gate (cash:=cash) addL83 r5 r6 r7 r8 r9 r10 r11 r12
  ·exact uCds base gate (cash:=cash) addL118 addL121 addL449 r5 r6 r7 r8 r9 r10 r13
@@ -701,20 +740,20 @@ theorem uBSD {x:ℕ→ℚ} {z:ℚ}
  ·exact uCdv base gate (cash:=cash) addL228 addL556 r23 r24 r25 r26 r27
  ·exact uCdw base gate (cash:=cash) r28 r29 r30 r31 r32
  ·exact uCdx base gate (cash:=cash) addL299 addL302 r33 r34 r35 r36 r37 r38 r39
- ·exact uCdy base gate (cash:=cash) r40 r41 r42
+ ·exact uCdy base gate (cash:=cash) r40 r41 r42 h2
 theorem uBSH {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
  (gate:StableGuard63 x z) (fit:FitsBare69 x z)
  (mv:MoveBare69 x z ee db dt du ix sl back) (bound:du≤db)
  {cash:ℚ} (pay:uwU x z db (2*dt+du) dt cash) (cover:cash≤back) :
  Price72 (x 1) (x 4) (x 5) (x 6) db dt du ix back := by
- rcases pay with ⟨addL372,r0,⟨⟨r1,r2,r3⟩,r4⟩⟩|⟨r5,r6,⟨⟨r7,r8,r9,r10⟩,⟨addL411,addL83,r11,r12⟩|⟨addL118,addL121,addL449,r13⟩⟩⟩|⟨addL485,r14,⟨⟨r15,r16,r17⟩,r18⟩⟩|⟨addL183,addL192,⟨r19,r20,r21⟩,r22⟩|⟨addL228,addL556,r23,⟨⟨r24,r25,r26⟩,r27⟩⟩|⟨⟨r28,r29,r30,r31⟩,r32⟩|⟨addL299,addL302,r33,r34,⟨⟨r35,r36,r37,r38⟩,r39⟩⟩|⟨addL664,r40,r41,r42⟩
+ rcases pay with ⟨addL372,r0,⟨⟨r1,r2,r3⟩,r4⟩⟩|⟨r5,r6,⟨⟨r7,r8,r9,r10⟩,⟨addL411,addL83,r11,r12,l76⟩|⟨addL118,addL121,addL449,r13,m76⟩⟩⟩|⟨addL485,r14,⟨⟨r15,r16,r17⟩,r18⟩⟩|⟨addL183,addL192,⟨r19,r20,r21⟩,r22⟩|⟨addL228,addL556,r23,⟨⟨r24,r25,r26⟩,r27⟩⟩|⟨⟨r28,r29,r30,r31,q76⟩,r32⟩|⟨addL299,addL302,r33,r34,⟨⟨r35,r36,r37,r38,r76⟩,r39⟩⟩|⟨addL664,r40,r41,r42,_⟩
  ·exact uCeK gate fit mv bound cover addL372 r0 r1 r2 r3 r4
- ·exact uCeL gate fit mv bound cover addL411 addL83 r5 r6 r7 r8 r9 r10 r11 r12
- ·exact uCeM gate fit mv bound cover addL118 addL121 addL449 r5 r6 r7 r8 r9 r10 r13
+ ·exact uCeL gate fit mv bound cover addL411 addL83 r5 r6 r7 r8 r9 r10 r11 r12 l76
+ ·exact uCeM gate fit mv bound cover addL118 addL121 addL449 r5 r6 r7 r8 r9 r10 r13 m76
  ·exact uCeN gate fit mv bound cover addL485 r14 r15 r16 r17 r18
  ·exact uCeO gate fit mv bound cover addL183 addL192 r19 r20 r21 r22
  ·exact uCeP gate fit mv bound cover addL228 addL556 r23 r24 r25 r26 r27
- ·exact uCeQ gate fit mv bound cover r28 r29 r30 r31 r32
- ·exact uCeR gate fit mv bound cover addL299 addL302 r33 r34 r35 r36 r37 r38 r39
+ ·exact uCeQ gate fit mv bound cover r28 r29 r30 r31 r32 q76
+ ·exact uCeR gate fit mv bound cover addL299 addL302 r33 r34 r35 r36 r37 r38 r39 r76
  ·exact uCeS gate fit mv bound cover addL664 r40 r41 r42
 end ProximityPrize.SubmissionBinaryLower.T60

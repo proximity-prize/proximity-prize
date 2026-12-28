@@ -113,10 +113,6 @@ private theorem early (U:F[X]) (x y z:F)
  rw[recurrence η U x y z eq j]
  simp only [seed,initial,val,base (j-6) (by omega),base (j-7) (by omega),base (j-8) (by omega)]
  split_ifs <;> simp only [sqBF,map_zero,map_pow,add_zero,zero_mul,mul_zero,mul_one] <;> ring
-private def u0:V:=[(elt 15106501456131604877),0,0,0,0]
-private def u1:V:=[(elt 16495366075478174036),0,0,0,0]
-private def u2:V:=[(elt 6968005807143142718),0,0,0,0]
-private def u3:V:=[(elt 6599959795977431681),0,0,0,0]
 private def u4:V:=[(elt 6318006798845402184),0,0,0,0]
 private def u5:V:=[(elt 9920348466408400594),0,0,0,0]
 private def u6:V:=[(elt 12386826283731707369),(elt 15776615452011589994),0,0,0]

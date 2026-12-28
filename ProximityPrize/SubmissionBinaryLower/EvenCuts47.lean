@@ -60,12 +60,11 @@ def uwR (A0 A1 V D0 U F W AA C0 GG:ℤ) (x:ℕ→ℚ) (z cost:ℚ):Prop:=
   F*yDegree x+AA*(x 8-z)+C0*((qDegree x-524288)+yDegree x/4)+cost-GG*qDegree x
 abbrev u9W (x:ℕ→ℚ) (z:ℚ):Prop:=
  uwR 202568 113359 84205 16375 54000 25000 44250 0 18125 0 x z 0 ∨
- (∃j:ℚ, (4500≤yDegree x ∧ 512*j≤262144+281*yDegree x) ∧
-   uwR 1134137232 567139830 545532108 297614262 151079754 101104816 213329754 49305984 64522623 57704754 x z (137466784*j) ∧
-   uwR 9178672 4589904 4415204 2397478 1215826 2613304 1715826 386696 517087 465826 x z (2886696*j)) ∨
+ (∃j:ℚ, (4500≤yDegree x ∧ 100*j≤51200+53*yDegree x) ∧
+   uwR 10000000 (-1053452) 10851970 5807199 2961673 6306616 4192801 1080152 1289202 1114981 x z (7235792*j)) ∨
  (17248 ≤ yDegree x ∧ uwR 9178672 4589904 4415204 2397478 1215826 2613304 1715826 386696 517087 465826 x z
-    (2886696*((2097152+133*yDegree x)/320))) ∨
- (31600 ≤ yDegree x ∧ uwR 3205167044 1602654522 1526070290 882150250 374611750 1063414000 471285750 48337000 90631875 229600750 x z 0)
+    (2886696*((2097152+265*yDegree x)/576))) ∨
+ (32000 ≤ yDegree x ∧ uwR 3205167044 1602654522 1526070290 882150250 374611750 1063414000 471285750 48337000 90631875 229600750 x z 0)
 def uADC (data:A.TerminalData B r) (j:ℕ):Prop:=
  ∀ (x:L) (m:ℤ) {kind:TerminalSiteKind},TerminalPointRows kind (data.pointNumbers x m) →
   let n:=data.pointNumbers x m
@@ -82,6 +81,626 @@ structure Paid75 (i b v k r e w a g c D db ds H:ℤ) : Prop where
  charge:db=0 ∨ (g=0 ∧ k=a+2*db ∧ r=a+db ∧ w= -db ∧ e=0 ∧ v=0 ∧ ds=0)
  one:i=0 → k=14 → r=11 → w=21 → a=0 → g=16 → 40≤H
  two:i=0 → k=14 → r=12 → w=22 → a=2 → g=16 → 30≤H
+
+theorem payFit76 {i b v k r e w a g c D:ℤ}
+ (h:uADD true i b v k r e w a g c D):
+  0≤17*i-22*v+10*k+5*r-7*w+(a-a%2)+2*c-2*g+16*D:=by
+ obtain ⟨⟨⟨ii,bi,bn,vn,iv,en,eu,er,rn,kn,so⟩,an,av,cn,km,gd,cs⟩,gn,hc,fr⟩:=h
+ have re0:e≤r:=by clear * - rn er eu;omega
+ have ng:g≤c+16:=by clear * - hc;omega
+ have vc0:v=0∨v=1:=by clear * - ii iv vn;omega
+ simp only[if_true] at fr
+ obtain ⟨z,u,n,_,_,zn,_,zd,ord,loU,parts⟩:=fr
+ norm_num at parts zd ord
+ have loD:-1≤D:=by omega
+ let A0:=a/2
+ let U0:=u/2
+ let N0:=n/2
+ let G0:=g/16
+ let G1:=G0/2
+ let Z0:=z/16
+ let R0:=(r-e)/2
+ have g0:g=16*G0:=by dsimp only[G0];omega
+ have g1:c=32*G1:=by dsimp only[G1,G0];omega
+ have gd1:G0-2*G1≤1:=by dsimp only[G1];omega
+ have z0:z=16*Z0:=by dsimp only[Z0];omega
+ have r0:r-e=2*R0:=by dsimp only[R0];omega
+ have ax0:0≤a-2*A0:=by dsimp only[A0];omega
+ have ax1:a-2*A0≤1:=by dsimp only[A0];omega
+ have an0:0≤A0:=by dsimp only[A0];omega
+ have uo0:0≤u-2*U0:=by dsimp only[U0];omega
+ have uo1:u-2*U0≤1:=by dsimp only[U0];omega
+ have no1:n-2*N0≤1:=by dsimp only[N0];omega
+ have rnn:0≤R0:=by dsimp only[R0];omega
+ have uord:8*(u-2*Z0)=k-r+w:=by linarith only[ord,z0]
+ have loU:2*U0-u≤D:=by dsimp only[U0];omega
+ rw[show a-a%2=2*A0 by dsimp only[A0];omega]
+ rcases parts with ⟨gz,hw,neg,three,away⟩|⟨gp,zz,ve0,pp⟩
+ ·have cz:c=0:=by rw[gz] at hc;simpa using hc
+  rcases vc0 with vh|vh
+  ·rcases le_or_gt 0 w with wn|wn
+   ·rcases away with aw|aw
+    ·linarith only[bn,en,so,cn,r0,an0,rnn,gz,hw,vh,aw]
+    ·linarith only[bn,en,kn,so,cn,r0,an0,rnn,gz,vh,aw]
+   ·have wk:=neg wn
+    have wn:w≤ -1:=by omega
+    rcases away with aw|aw
+    ·linarith only[ii,en,cn,r0,an0,rnn,gz,vh,wn,wk,aw]
+    ·linarith only[ii,en,cn,r0,an0,rnn,gz,vh,wn,wk,aw]
+  ·obtain ⟨vr,vl,vneg⟩:=three vh
+   have va:=av vh
+   rcases le_or_gt 0 w with wn|wn
+   ·rcases away with aw|aw
+    ·linarith only[ii,bn,so,cn,an0,gz,vh,vr,vl,aw]
+    ·linarith only[bn,iv,so,cn,an0,gz,vh,vr,wn,aw]
+   ·have wk:=vneg wn
+    have wn:w≤ -1:=by omega
+    rcases away with aw|aw
+    ·linarith only[ii,cn,an0,gz,vh,vr,wn,wk,aw]
+    ·linarith only[ii,cn,an0,gz,vh,vr,wn,wk,aw]
+ have gp1:16≤g:=by clear * - gp gd;omega
+ have zz0:Z0=0:=by simp[Z0,zz]
+ rcases vc0 with vh|vh
+ ·rcases cs with hw|⟨we,wu,wp,hg⟩
+  ·rcases pp with ⟨gr,_,_,_,_⟩|⟨kr,nd,vr0,hu,hn,alt⟩|⟨we,wu,wp,_⟩
+   ·linarith only[bn,so,g0,g1,gd1,an0,loD,gp1,vh,hw,gr]
+   ·have nd:2*N0≤D:=by dsimp only[N0];omega
+    have nr:0≤D:=by dsimp only[N0] at nd;omega
+    have hdp:8≤r∨2≤D:=by
+     dsimp only[N0] at nd
+     clear * - alt nd kr ii iv vn kn an gp1
+     omega
+    rcases alt with ta|ta
+    ·rcases hdp with dp|dp
+     ·linarith only[bn,vn,iv,so,an,zn,g0,g1,gd1,an0,no1,ord,gp1,nd,hu,ta,dp]
+     ·linarith only[bn,vn,iv,so,an,zn,g0,g1,gd1,an0,no1,ord,gp1,hw,nd,hu,ta]
+    ·rcases hdp with dp|dp
+     ·linarith only[bn,vn,iv,so,zn,g0,g1,gd1,an0,no1,ord,gp1,nd,hu,ta,dp]
+     ·linarith only[bn,vn,en,so,zn,g0,g1,gd1,r0,an0,ord,rnn,hu,dp]
+   ·rcases (show (r) ≤ (15 : ℤ) ∨ (16 : ℤ) ≤ (r) by omega) with s0|s0
+    ·linarith only[vn,iv,an,gp1,hw,we,s0]
+    ·linarith only[bn,so,g0,g1,gd1,an0,loD,vh,hw,s0]
+  ·rcases hg with g16|⟨ge,gr⟩
+   ·have cz:c=0:=by rw[g16] at hc;norm_num at hc;exact hc
+    have gu:G0=1:=by simp[G0,g16]
+    have gv:G1=0:=by simp[G1,gu]
+    have rmin:11≤r:=by clear * - we wu iv vn an g16;omega
+    rcases (show u≤2∨3≤u by omega) with ul|ul
+    ·rcases (show (r) ≤ (12 : ℤ) ∨ (13 : ℤ) ≤ (r) by omega) with s0|s0
+     ·linarith only[bn,vn,iv,so,an,zn,ord,gp1,we,ul,s0]
+     ·rcases (show (U0) ≤ (0 : ℤ) ∨ (1 : ℤ) ≤ (U0) by omega) with s1|s1
+      ·rcases (show (r) ≤ (15 : ℤ) ∨ (16 : ℤ) ≤ (r) by omega) with s2|s2
+       ·linarith only[bn,vn,iv,so,an,zn,uo1,ord,gp1,we,s1,s2]
+       ·linarith only[bn,vn,so,cn,zn,an0,uo1,ord,loD,g16,s1,s2]
+      ·rcases (show (w-g) ≤ (3 : ℤ) ∨ (4 : ℤ) ≤ (w-g) by omega) with s2|s2
+       ·linarith only[ii,cn,ax0,an0,uo0,ord,loU,zz,vh,we,g16,s1,s2]
+       ·rcases (show (i) ≤ (0 : ℤ) ∨ (1 : ℤ) ≤ (i) by omega) with s3|s3
+        ·rcases (show (A0) ≤ (0 : ℤ) ∨ (1 : ℤ) ≤ (A0) by omega) with s4|s4
+         ·linarith only[bn,vn,so,zn,ax1,ord,gp1,we,ul,s2,s3,s4]
+         ·linarith only[bn,vn,so,cn,zn,ax0,ord,loU,gp1,we,ul,s1,s3,s4]
+        ·rcases (show (r-w) ≤ (-8 : ℤ) ∨ (-7 : ℤ) ≤ (r-w) by omega) with s4|s4
+         ·linarith only[bn,vn,iv,so,zn,ord,ul,s0,s4]
+         ·linarith only[cn,ax1,uo0,ord,loU,zz,vh,we,g16,s1,s3,s4]
+    ·rcases (show u≤3∨4≤u by omega) with uu|uu
+     ·rcases (show (R0) ≤ (5 : ℤ) ∨ (6 : ℤ) ≤ (R0) by omega) with s0|s0
+      ·rcases (show (k) ≤ (13 : ℤ) ∨ (14 : ℤ) ≤ (k) by omega) with s1|s1
+       ·rcases (show (i) ≤ (0 : ℤ) ∨ (1 : ℤ) ≤ (i) by omega) with s2|s2
+        ·linarith only[r0,ord,zz,wp,g16,rmin,ul,s0,s1,s2]
+        ·rcases (show (r-w) ≤ (-12 : ℤ) ∨ (-11 : ℤ) ≤ (r-w) by omega) with s3|s3
+         ·linarith only[vn,iv,r0,wp,g16,rmin,s0,s3]
+         ·linarith only[eu,cn,r0,an0,uo1,loU,uord,zz0,vh,g16,ul,s0,s2,s3]
+       ·linarith only[ii,eu,cn,r0,an0,uo1,loU,uord,zz0,vh,g16,uu,s0,s1]
+      ·rcases (show (A0) ≤ (0 : ℤ) ∨ (1 : ℤ) ≤ (A0) by omega) with s1|s1
+       ·linarith only[ii,en,cn,r0,ax1,uo1,ord,loU,zz,vh,we,g16,ul,s0,s1]
+       ·rcases (show (w-g) ≤ (6 : ℤ) ∨ (7 : ℤ) ≤ (w-g) by omega) with s2|s2
+        ·linarith only[ii,en,cn,r0,uo1,ord,loU,zz,vh,g16,ul,s0,s1,s2]
+        ·rcases (show (i) ≤ (0 : ℤ) ∨ (1 : ℤ) ≤ (i) by omega) with s3|s3
+         ·rcases (show (r-w) ≤ (-11 : ℤ) ∨ (-10 : ℤ) ≤ (r-w) by omega) with s4|s4
+          ·linarith only[en,wp,g16,s2,s3,s4]
+          ·rcases (show (A0) ≤ (1 : ℤ) ∨ (2 : ℤ) ≤ (A0) by omega) with s5|s5
+           ·linarith only[ax1,we,s2,s4,s5]
+           ·rcases (show (r) ≤ (13 : ℤ) ∨ (14 : ℤ) ≤ (r) by omega) with s6|s6
+            ·linarith only[ii,cn,uo1,loU,uord,zz0,vh,g16,ul,s4,s5,s6]
+            ·rcases (show (A0) ≤ (2 : ℤ) ∨ (3 : ℤ) ≤ (A0) by omega) with s7|s7
+             ·linarith only[ii,cn,ax1,uo1,loU,uord,zz0,vh,we,g16,ul,s6,s7]
+             ·rcases (show (k+w) ≤ (38 : ℤ) ∨ (39 : ℤ) ≤ (k+w) by omega) with s8|s8
+              ·linarith only[ii,cn,uo1,ord,loU,zz,vh,g16,ul,s4,s7,s8]
+              ·rcases (show (A0) ≤ (3 : ℤ) ∨ (4 : ℤ) ≤ (A0) by omega) with s9|s9
+               ·linarith only[ii,cn,zn,ax1,uo1,ord,loU,vh,we,g16,uu,s8,s9]
+               ·rcases (show (R0) ≤ (7 : ℤ) ∨ (8 : ℤ) ≤ (R0) by omega) with s10|s10
+                ·linarith only[eu,r0,ax0,gp1,we,wp,s3,s9,s10]
+                ·rcases (show (A0) ≤ (4 : ℤ) ∨ (5 : ℤ) ≤ (A0) by omega) with s11|s11
+                 ·linarith only[ii,en,cn,r0,ax1,uo1,ord,loU,zz,vh,we,g16,ul,s10,s11]
+                 ·linarith only[ii,en,cn,uo1,ord,loU,zz,vh,wp,g16,ul,s4,s11]
+         ·rcases (show (r-w) ≤ (-12 : ℤ) ∨ (-11 : ℤ) ≤ (r-w) by omega) with s4|s4
+          ·linarith only[vn,iv,en,r0,wp,g16,s0,s4]
+          ·linarith only[cn,ax1,uo1,ord,loU,zz,vh,we,g16,ul,s3,s4]
+     ·have ul:=uu
+      linarith only[en,cn,an0,ord,loD,zz,vh,wp,g16,rmin,ul]
+   ·have cp:32≤c:=by clear * - ge gr g1;omega
+    rcases (show (U0) ≤ (3 : ℤ) ∨ (4 : ℤ) ≤ (U0) by omega) with s0|s0
+    ·rcases (show (G0) ≤ (2 : ℤ) ∨ (3 : ℤ) ≤ (G0) by omega) with s1|s1
+     ·linarith only[bn,vn,iv,so,g0,ax0,an0,loD,we,wu,cp,s1]
+     ·linarith only[bn,vn,iv,so,an,zn,g0,an0,uo1,ord,loD,we,gr,s0,s1]
+    ·rcases (show (G1) ≤ (1 : ℤ) ∨ (2 : ℤ) ≤ (G1) by omega) with s1|s1
+     ·rcases (show (u-2*Z0) ≤ (8 : ℤ) ∨ (9 : ℤ) ≤ (u-2*Z0) by omega) with s2|s2
+      ·linarith only[bn,vn,so,g1,an0,ord,loU,zz,zz0,wu,gr,s0,s1,s2]
+      ·linarith only[en,g1,an0,ord,loD,zz,zz0,vh,wu,wp,gr,s1,s2]
+     ·linarith only[bn,vn,iv,so,an,g0,g1,gd1,an0,loD,we,wu,s1]
+ ·have va:=av vh
+  have ve:=ve0 vh
+  rcases cs with hw|⟨we,wu,wp,hg⟩
+  ·rcases pp with ⟨gr,_,_,_,_⟩|⟨kr,nd,vr0,hu,hn,alt⟩|⟨we,wu,wp,_⟩
+   ·rcases (show (R0) ≤ (7 : ℤ) ∨ (8 : ℤ) ≤ (R0) by omega) with s0|s0
+    ·linarith only[eu,r0,gp1,gr,s0]
+    ·linarith only[bn,so,g0,g1,gd1,r0,an0,loD,vh,ve,hw,s0]
+   ·have vr:=vr0 vh
+    have nd:2*N0≤D:=by dsimp only[N0];omega
+    have nr:0≤D:=by dsimp only[N0] at nd;omega
+    have hdp:8≤r∨2≤D:=by
+     dsimp only[N0] at nd
+     clear * - alt nd kr ii iv vn kn an gp1
+     omega
+    rcases alt with ta|ta
+    ·rcases hdp with dp|dp
+     ·linarith only[bn,iv,so,zn,g0,g1,gd1,an0,no1,ord,gp1,vh,va,nd,hu,ta,dp]
+     ·linarith only[bn,iv,so,zn,g0,g1,gd1,an0,no1,ord,gp1,vh,va,nd,hu,vr,ta]
+    ·rcases hdp with dp|dp
+     ·linarith only[bn,iv,so,zn,g0,g1,gd1,an0,no1,ord,gp1,vh,nd,hu,ta,dp]
+     ·linarith only[bn,so,zn,g0,g1,gd1,an0,ord,vh,hu,vr,dp]
+   ·rcases (show (w-g) ≤ (0 : ℤ) ∨ (1 : ℤ) ≤ (w-g) by omega) with s0|s0
+    ·linarith only[ii,bn,so,g0,g1,gd1,an0,loD,gp1,vh,va,we,s0]
+    ·linarith only[iv,vh,va,hw,we,s0]
+  ·rcases hg with g16|⟨ge,gr⟩
+   ·have cz:c=0:=by rw[g16] at hc;norm_num at hc;exact hc
+    have gu:G0=1:=by simp[G0,g16]
+    have gv:G1=0:=by simp[G1,gu]
+    have rmin:11≤r:=by clear * - we wu iv vn an g16;omega
+    rcases (show u≤2∨3≤u by omega) with ul|ul
+    ·rcases (show (r-e) ≤ (13 : ℤ) ∨ (14 : ℤ) ≤ (r-e) by omega) with s0|s0
+     ·linarith only[bn,iv,eu,so,zn,ord,gp1,vh,va,we,ul,s0]
+     ·rcases (show (U0) ≤ (0 : ℤ) ∨ (1 : ℤ) ≤ (U0) by omega) with s1|s1
+      ·linarith only[bn,iv,so,cn,zn,an0,uo1,ord,loD,gp1,vh,va,we,s1]
+      ·linarith only[ii,cn,an0,uo0,ord,loU,zz,vh,va,ve,we,g16,s0,s1]
+    ·rcases (show u≤3∨4≤u by omega) with uu|uu
+     ·linarith only[ii,cn,an0,uo1,ord,loU,zz,vh,va,we,wu,g16,ul]
+     ·have ul:=uu
+      linarith only[ii,cn,an0,ord,loD,zz,vh,va,we,wu,g16,ul]
+   ·have cp:32≤c:=by clear * - ge gr g1;omega
+    rcases (show (U0) ≤ (3 : ℤ) ∨ (4 : ℤ) ≤ (U0) by omega) with s0|s0
+    ·rcases (show (w-g) ≤ (13 : ℤ) ∨ (14 : ℤ) ≤ (w-g) by omega) with s1|s1
+     ·linarith only[ii,bn,so,an0,loD,vh,va,we,wu,cp,s1]
+     ·linarith only[bn,iv,so,zn,uo1,ord,vh,va,we,wu,s0,s1]
+    ·rcases (show (G1) ≤ (1 : ℤ) ∨ (2 : ℤ) ≤ (G1) by omega) with s1|s1
+     ·linarith only[ii,g1,an0,uo0,ord,loU,zz,vh,va,we,wu,gr,s0,s1]
+     ·linarith only[bn,iv,so,g0,g1,gd1,an0,loD,vh,va,we,wu,s1]
+
+theorem paySpan76 {i b v k r e w a g c D db ds H:ℤ}
+ (h:Paid75 i b v k r e w a g c D db ds H):
+  0≤96*i+91*b+56*v+50*k+30*r-46*w+80*e+48*(a-a%2)+21*c-6*g+48*D-104*db-160*ds:=by
+ obtain ⟨h,hp,dt,d0,bp,raw,one,two⟩:=h
+ obtain ⟨⟨⟨ii,bi,bn,vn,iv,en,eu,er,rn,kn,so⟩,an,av,cn,km,gd,cs⟩,gn,hc,fr⟩:=h
+ have re0:e≤r:=by clear * - rn er eu;omega
+ have ng:g≤c+16:=by clear * - hc;omega
+ have vc0:v=0∨v=1:=by clear * - ii iv vn;omega
+ simp only[if_true] at fr
+ obtain ⟨z,u,n,_,_,zn,_,zd,ord,loU,parts⟩:=fr
+ norm_num at parts zd ord
+ have loD:-1≤D:=by omega
+ let A0:=a/2
+ let U0:=u/2
+ let N0:=n/2
+ let G0:=g/16
+ let G1:=G0/2
+ let Z0:=z/16
+ let R0:=(r-e)/2
+ have g0:g=16*G0:=by dsimp only[G0];omega
+ have g1:c=32*G1:=by dsimp only[G1,G0];omega
+ have gd1:G0-2*G1≤1:=by dsimp only[G1];omega
+ have z0:z=16*Z0:=by dsimp only[Z0];omega
+ have r0:r-e=2*R0:=by dsimp only[R0];omega
+ have ax0:0≤a-2*A0:=by dsimp only[A0];omega
+ have ax1:a-2*A0≤1:=by dsimp only[A0];omega
+ have an0:0≤A0:=by dsimp only[A0];omega
+ have uo0:0≤u-2*U0:=by dsimp only[U0];omega
+ have uo1:u-2*U0≤1:=by dsimp only[U0];omega
+ have no1:n-2*N0≤1:=by dsimp only[N0];omega
+ have rnn:0≤R0:=by dsimp only[R0];omega
+ have uord:8*(u-2*Z0)=k-r+w:=by linarith only[ord,z0]
+ have loU:2*U0-u≤D:=by dsimp only[U0];omega
+ rw[show a-a%2=2*A0 by dsimp only[A0];omega] at dt ⊢
+ rcases raw with bz|⟨rg,kk,rr,ww,ee,vv,ss⟩
+ swap
+ ·have dn:0≤D:=by clear * - ord z0 kk rr ww loU;omega
+  linarith only[ii,bi,bn,an,an0,cn,hp,bp,rg,kk,rr,ww,ee,vv,ss,dn]
+ rcases parts with ⟨gz,hw,neg,three,away⟩|⟨gp,zz,ve0,pp⟩
+ ·have cz:c=0:=by rw[gz] at hc;simpa using hc
+  rcases vc0 with vh|vh
+  ·rcases le_or_gt 0 w with wn|wn
+   ·rcases away with aw|aw
+    ·linarith only[bn,vn,en,so,cn,r0,an0,rnn,bz,dt,gz,hw,aw]
+    ·linarith only[bn,vn,en,so,cn,r0,an0,rnn,bz,dt,gz,hw,aw]
+   ·have wk:=neg wn
+    have wn:w≤ -1:=by omega
+    rcases away with aw|aw
+    ·linarith only[ii,bn,vn,en,cn,r0,an0,rnn,bz,dt,gz,wn,wk,aw]
+    ·linarith only[ii,bn,vn,en,cn,r0,an0,rnn,bz,dt,gz,wn,wk,aw]
+  ·obtain ⟨vr,vl,vneg⟩:=three vh
+   have va:=av vh
+   rcases le_or_gt 0 w with wn|wn
+   ·rcases away with aw|aw
+    ·linarith only[ii,bn,en,so,cn,an0,bz,dt,gz,vh,vr,vl,aw]
+    ·linarith only[ii,bn,en,so,cn,an0,bz,dt,gz,vh,vr,vl,aw]
+   ·have wk:=vneg wn
+    have wn:w≤ -1:=by omega
+    rcases away with aw|aw
+    ·linarith only[ii,bn,en,cn,an0,bz,dt,gz,vh,vr,wn,wk,aw]
+    ·linarith only[ii,bn,en,cn,an0,bz,dt,gz,vh,vr,wn,wk,aw]
+ have gp1:16≤g:=by clear * - gp gd;omega
+ have zz0:Z0=0:=by simp[Z0,zz]
+ rcases vc0 with vh|vh
+ ·rcases cs with hw|⟨we,wu,wp,hg⟩
+  ·rcases pp with ⟨gr,_,_,_,_⟩|⟨kr,nd,vr0,hu,hn,alt⟩|⟨we,wu,wp,_⟩
+   ·linarith only[bn,vn,en,so,g0,g1,gd1,an0,loD,bz,dt,gp1,hw,gr]
+   ·have nd:2*N0≤D:=by dsimp only[N0];omega
+    have nr:0≤D:=by dsimp only[N0] at nd;omega
+    have hdp:8≤r∨2≤D:=by
+     dsimp only[N0] at nd
+     clear * - alt nd kr ii iv vn kn an gp1
+     omega
+    rcases alt with ta|ta
+    ·rcases hdp with dp|dp
+     ·linarith only[bn,vn,iv,en,so,an,zn,g0,g1,gd1,an0,no1,ord,bz,dt,gp1,nd,hu,ta,dp]
+     ·linarith only[bn,vn,iv,en,so,an,zn,g0,g1,gd1,an0,no1,ord,bz,dt,gp1,hw,nd,hu,ta]
+    ·rcases hdp with dp|dp
+     ·linarith only[bn,vn,iv,en,so,zn,g0,g1,gd1,an0,no1,ord,bz,dt,gp1,nd,hu,ta,dp]
+     ·linarith only[bn,vn,en,so,zn,g0,g1,gd1,r0,an0,ord,rnn,bz,dt,gp1,hu,dp]
+   ·rcases (show (r+e) ≤ (15 : ℤ) ∨ (16 : ℤ) ≤ (r+e) by omega) with s0|s0
+    ·linarith only[vn,iv,en,an,gp1,hw,we,s0]
+    ·linarith only[bn,vn,en,so,g0,g1,gd1,an0,loD,bz,dt,gp1,hw,s0]
+  ·rcases hg with g16|⟨ge,gr⟩
+   ·have cz:c=0:=by rw[g16] at hc;norm_num at hc;exact hc
+    have gu:G0=1:=by simp[G0,g16]
+    have gv:G1=0:=by simp[G1,gu]
+    have rmin:11≤r:=by clear * - we wu iv vn an g16;omega
+    rcases (show u≤2∨3≤u by omega) with ul|ul
+    ·rcases (show (r+e) ≤ (12 : ℤ) ∨ (13 : ℤ) ≤ (r+e) by omega) with s0|s0
+     ·linarith only[bn,vn,iv,en,so,an,zn,ord,gp1,we,ul,s0]
+     ·rcases (show (U0) ≤ (0 : ℤ) ∨ (1 : ℤ) ≤ (U0) by omega) with s1|s1
+      ·rcases (show (r+e) ≤ (15 : ℤ) ∨ (16 : ℤ) ≤ (r+e) by omega) with s2|s2
+       ·linarith only[bn,vn,iv,en,so,an,zn,uo1,ord,gp1,we,s1,s2]
+       ·linarith only[bn,vn,en,so,cn,zn,an0,uo1,ord,loD,bz,dt,g16,s1,s2]
+      ·rcases (show (R0) ≤ (6 : ℤ) ∨ (7 : ℤ) ≤ (R0) by omega) with s2|s2
+       ·rcases (show (k+w) ≤ (28 : ℤ) ∨ (29 : ℤ) ≤ (k+w) by omega) with s3|s3
+        ·linarith only[bn,vn,iv,so,an,uo0,ord,gp1,zz,we,s1,s3]
+        ·rcases (show (r-w) ≤ (-7 : ℤ) ∨ (-6 : ℤ) ≤ (r-w) by omega) with s4|s4
+         ·rcases (show (i) ≤ (0 : ℤ) ∨ (1 : ℤ) ≤ (i) by omega) with s5|s5
+          ·linarith only[bn,vn,so,zn,ord,ul,s3,s4,s5]
+          ·rcases (show (r-w) ≤ (-8 : ℤ) ∨ (-7 : ℤ) ≤ (r-w) by omega) with s6|s6
+           ·linarith only[bn,vn,iv,so,zn,ord,ul,s3,s6]
+           ·linarith only[bn,vn,cn,zn,r0,an0,ord,loU,bz,dt,g16,ul,s1,s2,s3,s5,s6]
+         ·linarith only[ii,bn,vn,an,cn,r0,an0,loU,bz,dt,gp1,we,ul,s1,s2,s3,s4]
+       ·rcases (show (A0) ≤ (0 : ℤ) ∨ (1 : ℤ) ≤ (A0) by omega) with s3|s3
+        ·linarith only[ii,bn,vn,en,cn,r0,ax1,uo0,ord,loU,bz,dt,zz,we,g16,s1,s2,s3]
+        ·rcases (show (ds) ≤ (0 : ℤ) ∨ (1 : ℤ) ≤ (ds) by omega) with s4|s4
+         ·linarith only[bn,vn,en,so,cn,zn,r0,ord,loU,bz,g16,ul,s1,s2,s3,s4]
+         ·rcases (show (r-w) ≤ (-7 : ℤ) ∨ (-6 : ℤ) ≤ (r-w) by omega) with s5|s5
+          ·linarith only[bn,vn,iv,so,zn,ax0,ord,dt,gp1,we,ul,s4,s5]
+          ·rcases (show (R0) ≤ (7 : ℤ) ∨ (8 : ℤ) ≤ (R0) by omega) with s6|s6
+           ·linarith only[bn,vn,so,cn,zn,r0,ax0,ord,loU,bz,dt,gp1,we,ul,s1,s4,s5,s6]
+           ·rcases (show (ds) ≤ (1 : ℤ) ∨ (2 : ℤ) ≤ (ds) by omega) with s7|s7
+            ·rcases (show (A0) ≤ (2 : ℤ) ∨ (3 : ℤ) ≤ (A0) by omega) with s8|s8
+             ·linarith only[ii,bn,vn,en,cn,r0,ax1,uo0,ord,loU,bz,zz,we,g16,s1,s6,s7,s8]
+             ·linarith only[bn,vn,en,so,cn,zn,r0,ord,loU,bz,g16,ul,s1,s6,s7,s8]
+            ·linarith only[bn,vn,iv,en,so,cn,zn,ax0,ord,loU,bz,dt,gp1,we,ul,s1,s7]
+    ·rcases (show u≤3∨4≤u by omega) with uu|uu
+     ·rcases (show (R0) ≤ (5 : ℤ) ∨ (6 : ℤ) ≤ (R0) by omega) with s0|s0
+      ·rcases (show (r-w) ≤ (-11 : ℤ) ∨ (-10 : ℤ) ≤ (r-w) by omega) with s1|s1
+       ·rcases (show (i) ≤ (0 : ℤ) ∨ (1 : ℤ) ≤ (i) by omega) with s2|s2
+        ·linarith only[r0,wp,g16,rmin,s0,s1,s2]
+        ·rcases (show (r-w) ≤ (-12 : ℤ) ∨ (-11 : ℤ) ≤ (r-w) by omega) with s3|s3
+         ·linarith only[vn,iv,r0,wp,g16,rmin,s0,s3]
+         ·linarith only[bn,vn,cn,r0,an0,uo1,loU,uord,bz,dt,zz0,g16,rmin,ul,s0,s2,s3]
+       ·linarith only[ii,bn,vn,cn,r0,an0,uo1,loU,uord,bz,dt,zz0,g16,rmin,ul,s0,s1]
+      ·rcases (show (A0) ≤ (0 : ℤ) ∨ (1 : ℤ) ≤ (A0) by omega) with s1|s1
+       ·linarith only[ii,bn,vn,en,cn,r0,ax1,uo1,ord,loU,bz,dt,zz,we,g16,ul,s0,s1]
+       ·rcases (show (ds) ≤ (0 : ℤ) ∨ (1 : ℤ) ≤ (ds) by omega) with s2|s2
+        ·rcases (show (w-g) ≤ (6 : ℤ) ∨ (7 : ℤ) ≤ (w-g) by omega) with s3|s3
+         ·linarith only[ii,bn,vn,en,cn,r0,uo1,ord,loU,bz,zz,g16,ul,s0,s1,s2,s3]
+         ·rcases (show (i) ≤ (0 : ℤ) ∨ (1 : ℤ) ≤ (i) by omega) with s4|s4
+          ·rcases (show (r-w) ≤ (-11 : ℤ) ∨ (-10 : ℤ) ≤ (r-w) by omega) with s5|s5
+           ·linarith only[en,wp,g16,s3,s4,s5]
+           ·linarith only[ii,bn,vn,en,cn,ax1,uo1,ord,loU,bz,zz,we,g16,ul,s2,s3,s5]
+          ·rcases (show (r-w) ≤ (-12 : ℤ) ∨ (-11 : ℤ) ≤ (r-w) by omega) with s5|s5
+           ·linarith only[vn,iv,en,r0,wp,g16,s0,s5]
+           ·linarith only[bn,vn,en,cn,r0,ax1,uo1,ord,loU,bz,zz,we,g16,ul,s0,s2,s4,s5]
+        ·rcases (show (k+w) ≤ (36 : ℤ) ∨ (37 : ℤ) ≤ (k+w) by omega) with s3|s3
+         ·linarith only[vn,iv,en,ax0,ord,dt,gp1,zz,we,wp,ul,s2,s3]
+         ·rcases (show (R0) ≤ (6 : ℤ) ∨ (7 : ℤ) ≤ (R0) by omega) with s4|s4
+          ·rcases (show (a) ≤ (4 : ℤ) ∨ (5 : ℤ) ≤ (a) by omega) with s5|s5
+           ·linarith only[ii,bn,vn,cn,zn,r0,uo1,ord,loU,bz,dt,we,g16,uu,s2,s3,s4,s5]
+           ·rcases (show (i) ≤ (0 : ℤ) ∨ (1 : ℤ) ≤ (i) by omega) with s6|s6
+            ·linarith only[eu,r0,gp1,we,wp,s4,s5,s6]
+            ·rcases (show (r-w) ≤ (-12 : ℤ) ∨ (-11 : ℤ) ≤ (r-w) by omega) with s7|s7
+             ·linarith only[vn,iv,r0,we,wp,g16,s4,s5,s7]
+             ·linarith only[bn,vn,cn,r0,ax1,uo1,loU,bz,dt,gp1,we,s3,s4,s5,s6,s7]
+          ·rcases (show (A0) ≤ (2 : ℤ) ∨ (3 : ℤ) ≤ (A0) by omega) with s5|s5
+           ·linarith only[ii,bn,vn,en,cn,r0,ax1,uo1,ord,loU,bz,dt,zz,we,g16,ul,s4,s5]
+           ·rcases (show (ds) ≤ (1 : ℤ) ∨ (2 : ℤ) ≤ (ds) by omega) with s6|s6
+            ·rcases (show (w-g) ≤ (8 : ℤ) ∨ (9 : ℤ) ≤ (w-g) by omega) with s7|s7
+             ·linarith only[ii,bn,vn,en,cn,r0,uo1,ord,loU,bz,zz,g16,ul,s4,s5,s6,s7]
+             ·rcases (show (i) ≤ (0 : ℤ) ∨ (1 : ℤ) ≤ (i) by omega) with s8|s8
+              ·linarith only[bn,vn,en,cn,ax1,uo1,ord,loU,bz,zz,we,wp,g16,ul,s6,s7,s8]
+              ·rcases (show (r-w) ≤ (-12 : ℤ) ∨ (-11 : ℤ) ≤ (r-w) by omega) with s9|s9
+               ·linarith only[vn,iv,en,r0,wp,g16,s4,s9]
+               ·linarith only[bn,vn,en,cn,ax1,uo1,ord,loU,bz,zz,we,g16,ul,s5,s6,s8,s9]
+            ·rcases (show (k+w) ≤ (38 : ℤ) ∨ (39 : ℤ) ≤ (k+w) by omega) with s7|s7
+             ·linarith only[vn,iv,en,ax0,ord,dt,gp1,zz,we,wp,ul,s6,s7]
+             ·rcases (show (R0) ≤ (7 : ℤ) ∨ (8 : ℤ) ≤ (R0) by omega) with s8|s8
+              ·linarith only[bn,vn,cn,zn,r0,uo1,ord,loU,bz,dt,wp,g16,uu,s6,s7,s8]
+              ·rcases (show (A0) ≤ (4 : ℤ) ∨ (5 : ℤ) ≤ (A0) by omega) with s9|s9
+               ·linarith only[ii,bn,vn,en,cn,r0,ax1,uo1,ord,loU,bz,dt,zz,we,g16,ul,s8,s9]
+               ·rcases (show (ds) ≤ (2 : ℤ) ∨ (3 : ℤ) ≤ (ds) by omega) with s10|s10
+                ·linarith only[bn,vn,en,cn,r0,uo1,ord,loU,bz,zz,wp,g16,ul,s8,s9,s10]
+                ·rcases (show (r-w) ≤ (-11 : ℤ) ∨ (-10 : ℤ) ≤ (r-w) by omega) with s11|s11
+                 ·linarith only[vn,iv,en,ax0,dt,we,wp,g16,s10,s11]
+                 ·rcases (show (R0) ≤ (8 : ℤ) ∨ (9 : ℤ) ≤ (R0) by omega) with s12|s12
+                  ·linarith only[bn,vn,cn,r0,ax0,uo1,ord,loU,bz,dt,gp1,zz,we,wp,ul,s10,s11,s12]
+                  ·rcases (show (A0) ≤ (6 : ℤ) ∨ (7 : ℤ) ≤ (A0) by omega) with s13|s13
+                   ·linarith only[ii,bn,vn,en,cn,r0,ax1,uo1,ord,loU,bz,dt,zz,we,g16,ul,s12,s13]
+                   ·rcases (show (ds) ≤ (3 : ℤ) ∨ (4 : ℤ) ≤ (ds) by omega) with s14|s14
+                    ·linarith only[bn,vn,en,cn,r0,uo1,ord,loU,bz,zz,wp,g16,ul,s12,s13,s14]
+                    ·rcases (show (i) ≤ (0 : ℤ) ∨ (1 : ℤ) ≤ (i) by omega) with s15|s15
+                     ·rcases (show (r-w) ≤ (-10 : ℤ) ∨ (-9 : ℤ) ≤ (r-w) by omega) with s16|s16
+                      ·linarith only[en,ax0,dt,we,wp,g16,s14,s15,s16]
+                      ·linarith only[ii,bn,vn,en,cn,ax1,uo1,ord,loU,bz,dt,zz,we,g16,ul,s16]
+                     ·linarith only[bn,vn,en,cn,ax1,uo1,ord,loU,bz,dt,zz,we,g16,ul,s11,s15]
+     ·have ul:=uu
+      linarith only[bn,vn,en,cn,an0,ord,loD,bz,dt,zz,wp,g16,rmin,ul]
+   ·have cp:32≤c:=by clear * - ge gr g1;omega
+    rcases (show (U0) ≤ (3 : ℤ) ∨ (4 : ℤ) ≤ (U0) by omega) with s0|s0
+    ·linarith only[bn,vn,iv,en,so,an,zn,an0,uo1,ord,loD,bz,dt,we,wu,cp,s0]
+    ·rcases (show (G1) ≤ (1 : ℤ) ∨ (2 : ℤ) ≤ (G1) by omega) with s1|s1
+     ·rcases (show (u-2*Z0) ≤ (8 : ℤ) ∨ (9 : ℤ) ≤ (u-2*Z0) by omega) with s2|s2
+      ·linarith only[bn,vn,en,so,zn,an0,ord,loU,bz,dt,zz0,wu,gr,cp,s0,s2]
+      ·linarith only[bn,vn,en,g1,an0,ord,loD,bz,dt,zz,zz0,wu,wp,gr,s1,s2]
+     ·linarith only[bn,vn,en,so,g0,g1,gd1,an0,loD,bz,dt,wu,wp,s1]
+ ·have va:=av vh
+  have ve:=ve0 vh
+  rcases cs with hw|⟨we,wu,wp,hg⟩
+  ·rcases pp with ⟨gr,_,_,_,_⟩|⟨kr,nd,vr0,hu,hn,alt⟩|⟨we,wu,wp,_⟩
+   ·linarith only[bn,so,g0,g1,gd1,an0,loD,bz,dt,gp1,vh,ve,hw,gr]
+   ·have vr:=vr0 vh
+    have nd:2*N0≤D:=by dsimp only[N0];omega
+    have nr:0≤D:=by dsimp only[N0] at nd;omega
+    have hdp:8≤r∨2≤D:=by
+     dsimp only[N0] at nd
+     clear * - alt nd kr ii iv vn kn an gp1
+     omega
+    rcases alt with ta|ta
+    ·rcases hdp with dp|dp
+     ·linarith only[bn,iv,so,zn,g0,g1,gd1,an0,no1,ord,bz,dt,gp1,vh,va,ve,nd,hu,ta,dp]
+     ·linarith only[bn,iv,so,zn,g0,g1,gd1,an0,no1,ord,bz,dt,gp1,vh,va,ve,nd,hu,vr,ta]
+    ·rcases hdp with dp|dp
+     ·linarith only[bn,iv,so,zn,g0,g1,gd1,an0,no1,ord,bz,dt,gp1,vh,ve,nd,hu,ta,dp]
+     ·linarith only[bn,so,zn,g0,g1,gd1,an0,ord,bz,dt,gp1,vh,ve,hu,vr,dp]
+   ·linarith only[bn,iv,so,g0,g1,gd1,an0,loD,bz,dt,gp1,vh,va,ve,hw,we]
+  ·rcases hg with g16|⟨ge,gr⟩
+   ·have cz:c=0:=by rw[g16] at hc;norm_num at hc;exact hc
+    have gu:G0=1:=by simp[G0,g16]
+    have gv:G1=0:=by simp[G1,gu]
+    have rmin:11≤r:=by clear * - we wu iv vn an g16;omega
+    rcases (show u≤2∨3≤u by omega) with ul|ul
+    ·linarith only[bn,iv,so,cn,zn,an0,ord,loD,bz,dt,gp1,vh,va,ve,we,ul]
+    ·rcases (show u≤3∨4≤u by omega) with uu|uu
+     ·linarith only[ii,bn,cn,an0,uo1,ord,loU,bz,dt,zz,vh,va,ve,we,wu,g16,ul]
+     ·have ul:=uu
+      linarith only[ii,bn,cn,an0,ord,loD,bz,dt,zz,vh,va,ve,we,wu,g16,ul]
+   ·have cp:32≤c:=by clear * - ge gr g1;omega
+    linarith only[ii,bn,so,g0,g1,gd1,an0,loD,bz,dt,vh,va,ve,we,wu,cp]
+
+theorem payWork76 {i b v k r e w a g c D db ds H:ℤ}
+ (h:Paid75 i b v k r e w a g c D db ds H):
+  0≤1000000*i-655756*v+443544*k+263233*r-335355*w+110551*e+91338*(a-a%2)+113583*c-99764*g+798112*D+7370*H-1485671*db:=by
+ obtain ⟨h,hp,dt,d0,bp,raw,one,two⟩:=h
+ obtain ⟨⟨⟨ii,bi,bn,vn,iv,en,eu,er,rn,kn,so⟩,an,av,cn,km,gd,cs⟩,gn,hc,fr⟩:=h
+ have re0:e≤r:=by clear * - rn er eu;omega
+ have ng:g≤c+16:=by clear * - hc;omega
+ have vc0:v=0∨v=1:=by clear * - ii iv vn;omega
+ simp only[if_true] at fr
+ obtain ⟨z,u,n,_,_,zn,_,zd,ord,loU,parts⟩:=fr
+ norm_num at parts zd ord
+ have loD:-1≤D:=by omega
+ let A0:=a/2
+ let U0:=u/2
+ let N0:=n/2
+ let G0:=g/16
+ let G1:=G0/2
+ let Z0:=z/16
+ let R0:=(r-e)/2
+ have g0:g=16*G0:=by dsimp only[G0];omega
+ have g1:c=32*G1:=by dsimp only[G1,G0];omega
+ have gd1:G0-2*G1≤1:=by dsimp only[G1];omega
+ have z0:z=16*Z0:=by dsimp only[Z0];omega
+ have r0:r-e=2*R0:=by dsimp only[R0];omega
+ have ax0:0≤a-2*A0:=by dsimp only[A0];omega
+ have ax1:a-2*A0≤1:=by dsimp only[A0];omega
+ have an0:0≤A0:=by dsimp only[A0];omega
+ have uo0:0≤u-2*U0:=by dsimp only[U0];omega
+ have uo1:u-2*U0≤1:=by dsimp only[U0];omega
+ have no1:n-2*N0≤1:=by dsimp only[N0];omega
+ have rnn:0≤R0:=by dsimp only[R0];omega
+ have uord:8*(u-2*Z0)=k-r+w:=by linarith only[ord,z0]
+ have loU:2*U0-u≤D:=by dsimp only[U0];omega
+ rw[show a-a%2=2*A0 by dsimp only[A0];omega] at dt ⊢
+ rcases raw with bz|⟨rg,kk,rr,ww,ee,vv,ss⟩
+ swap
+ ·have dn:0≤D:=by clear * - ord z0 kk rr ww loU;omega
+  linarith only[ii,bi,bn,an,an0,cn,hp,bp,rg,kk,rr,ww,ee,vv,ss,dn]
+ rcases parts with ⟨gz,hw,neg,three,away⟩|⟨gp,zz,ve0,pp⟩
+ ·have cz:c=0:=by rw[gz] at hc;simpa using hc
+  rcases vc0 with vh|vh
+  ·rcases le_or_gt 0 w with wn|wn
+   ·rcases away with aw|aw
+    ·linarith only[ii,bn,vn,en,so,cn,r0,an0,rnn,bz,hp,gz,hw,aw]
+    ·linarith only[ii,bn,vn,en,so,cn,r0,an0,rnn,bz,hp,gz,wn,aw]
+   ·have wk:=neg wn
+    have wn:w≤ -1:=by omega
+    rcases away with aw|aw
+    ·linarith only[ii,en,cn,r0,an0,rnn,bz,hp,gz,vh,wn,wk,aw]
+    ·linarith only[ii,en,cn,r0,an0,rnn,bz,hp,gz,vh,wn,wk,aw]
+  ·obtain ⟨vr,vl,vneg⟩:=three vh
+   have va:=av vh
+   rcases le_or_gt 0 w with wn|wn
+   ·rcases away with aw|aw
+    ·linarith only[ii,bn,en,so,cn,an0,bz,hp,gz,vh,vr,vl,aw]
+    ·linarith only[ii,bn,en,so,cn,an0,bz,hp,gz,vh,vr,wn,aw]
+   ·have wk:=vneg wn
+    have wn:w≤ -1:=by omega
+    rcases away with aw|aw
+    ·linarith only[ii,en,cn,an0,bz,hp,gz,vh,vr,wn,wk,aw]
+    ·linarith only[ii,en,cn,an0,bz,hp,gz,vh,vr,wn,wk,aw]
+ have gp1:16≤g:=by clear * - gp gd;omega
+ have zz0:Z0=0:=by simp[Z0,zz]
+ rcases vc0 with vh|vh
+ ·rcases cs with hw|⟨we,wu,wp,hg⟩
+  ·rcases pp with ⟨gr,_,_,_,_⟩|⟨kr,nd,vr0,hu,hn,alt⟩|⟨we,wu,wp,_⟩
+   ·linarith only[ii,bn,vn,en,so,g0,g1,gd1,an0,loD,bz,hp,gp1,hw,gr]
+   ·have nd:2*N0≤D:=by dsimp only[N0];omega
+    have nr:0≤D:=by dsimp only[N0] at nd;omega
+    have hdp:8≤r∨2≤D:=by
+     dsimp only[N0] at nd
+     clear * - alt nd kr ii iv vn kn an gp1
+     omega
+    rcases alt with ta|ta
+    ·rcases hdp with dp|dp
+     ·linarith only[ii,bn,vn,en,so,an,zn,g0,g1,gd1,an0,no1,ord,bz,hp,gp1,nd,hu,ta,dp]
+     ·linarith only[ii,bn,vn,en,so,an,zn,g0,g1,gd1,an0,no1,ord,bz,hp,gp1,hw,nd,hu,ta]
+    ·rcases hdp with dp|dp
+     ·linarith only[ii,bn,vn,en,so,zn,g0,g1,gd1,an0,no1,ord,bz,hp,gp1,nd,hu,ta,dp]
+     ·linarith only[ii,bn,vn,en,so,zn,g0,g1,gd1,r0,an0,ord,rnn,bz,hp,gp1,hu,dp]
+   ·linarith only[ii,bn,vn,en,so,g0,g1,gd1,ax0,an0,loD,bz,hp,gp1,hw,we]
+  ·rcases hg with g16|⟨ge,gr⟩
+   ·have cz:c=0:=by rw[g16] at hc;norm_num at hc;exact hc
+    have gu:G0=1:=by simp[G0,g16]
+    have gv:G1=0:=by simp[G1,gu]
+    have rmin:11≤r:=by clear * - we wu iv vn an g16;omega
+    rcases (show u≤2∨3≤u by omega) with ul|ul
+    ·rcases (show (r) ≤ (12 : ℤ) ∨ (13 : ℤ) ≤ (r) by omega) with s0|s0
+     ·linarith only[bn,vn,iv,so,an,zn,ord,gp1,we,ul,s0]
+     ·rcases (show (U0) ≤ (0 : ℤ) ∨ (1 : ℤ) ≤ (U0) by omega) with s1|s1
+      ·linarith only[ii,bn,vn,en,so,cn,zn,ax0,an0,uo1,ord,loD,bz,hp,gp1,we,s1]
+      ·rcases (show (w-g) ≤ (3 : ℤ) ∨ (4 : ℤ) ≤ (w-g) by omega) with s2|s2
+       ·rcases (show (R0) ≤ (6 : ℤ) ∨ (7 : ℤ) ≤ (R0) by omega) with s3|s3
+        ·linarith only[ii,cn,r0,an0,uo0,loU,uord,bz,hp,zz0,vh,g16,s0,s1,s2,s3]
+        ·linarith only[ii,en,cn,r0,an0,uo0,ord,loU,bz,hp,zz,vh,g16,s1,s2,s3]
+       ·rcases (show (R0) ≤ (6 : ℤ) ∨ (7 : ℤ) ≤ (R0) by omega) with s3|s3
+        ·rcases (show (i) ≤ (0 : ℤ) ∨ (1 : ℤ) ≤ (i) by omega) with s4|s4
+         ·linarith only[bn,vn,eu,so,zn,r0,ord,gp1,ul,s2,s3,s4]
+         ·rcases (show (r-w) ≤ (-8 : ℤ) ∨ (-7 : ℤ) ≤ (r-w) by omega) with s5|s5
+          ·linarith only[bn,vn,iv,so,zn,ord,ul,s0,s5]
+          ·linarith only[cn,r0,an0,uo0,loU,uord,bz,hp,zz0,vh,g16,s0,s1,s3,s4,s5]
+        ·rcases (show (A0) ≤ (0 : ℤ) ∨ (1 : ℤ) ≤ (A0) by omega) with s4|s4
+         ·linarith only[en,r0,ax1,we,g16,s2,s3,s4]
+         ·linarith only[ii,bn,vn,en,so,cn,zn,r0,ord,loU,bz,hp,g16,ul,s1,s3,s4]
+    ·rcases (show u≤3∨4≤u by omega) with uu|uu
+
+     ·rcases (show r=11 ∨ r=12 ∨ 13≤r by omega) with hr|hr|hr
+      ·rcases (show a=0 ∨ 1≤a by omega) with ha|ha
+       ·rcases (show i=0 ∨ 1 ≤ i by omega) with hi|hi
+        ·have wk:w=21 := by clear * - we g16 ha hr;omega
+         have kk:k=14 := by clear * - ord zz ul uu wk hr;omega
+         have credit:=one hi kk hr wk ha g16
+         rcases (show (R0) ≤ (5 : ℤ) ∨ (6 : ℤ) ≤ (R0) by omega) with s0|s0
+         ·linarith only[ii,cn,r0,an0,uo1,loU,uord,bz,zz0,vh,we,g16,rmin,ul,ha,credit,s0]
+         ·linarith only[en,r0,hr,s0]
+        ·linarith only[en,cn,an0,uo1,loU,uord,bz,hp,zz0,vh,we,g16,rmin,ul,ha,hi]
+       ·rcases (show (R0) ≤ (5 : ℤ) ∨ (6 : ℤ) ≤ (R0) by omega) with s0|s0
+        ·rcases (show (i) ≤ (0 : ℤ) ∨ (1 : ℤ) ≤ (i) by omega) with s1|s1
+         ·linarith only[r0,gp1,we,wp,hr,ha,s0,s1]
+         ·rcases (show (r-w) ≤ (-12 : ℤ) ∨ (-11 : ℤ) ≤ (r-w) by omega) with s2|s2
+          ·linarith only[vn,iv,r0,wp,g16,rmin,s0,s2]
+          ·linarith only[cn,r0,an0,uo1,loU,uord,bz,hp,zz0,vh,g16,rmin,ul,s0,s1,s2]
+        ·linarith only[en,r0,hr,s0]
+      ·rcases (show a ≤ 1 ∨ a = 2 ∨ 3 ≤ a by omega) with ha|ha|ha
+       ·linarith only[ii,en,cn,an0,uo1,ord,loU,bz,hp,zz,vh,we,g16,ul,hr,ha]
+       ·rcases (show i=0 ∨ 1 ≤ i by omega) with hi|hi
+        ·have wk:w=22 := by clear * - we g16 ha hr;omega
+         have kk:k=14 := by clear * - ord zz ul uu wk hr;omega
+         have credit:=two hi kk hr wk ha g16
+         rcases (show (A0) ≤ (0 : ℤ) ∨ (1 : ℤ) ≤ (A0) by omega) with s0|s0
+         ·linarith only[ax1,ha,s0]
+         ·linarith only[ii,en,cn,uo1,loU,uord,bz,zz0,vh,we,g16,ul,hr,ha,credit,s0]
+        ·linarith only[en,cn,ax1,uo1,loU,uord,bz,hp,zz0,vh,we,g16,ul,hr,ha,hi]
+       ·rcases (show (i) ≤ (0 : ℤ) ∨ (1 : ℤ) ≤ (i) by omega) with s0|s0
+        ·linarith only[en,gp1,we,wp,hr,ha,s0]
+        ·rcases (show (r-w) ≤ (-12 : ℤ) ∨ (-11 : ℤ) ≤ (r-w) by omega) with s1|s1
+         ·linarith only[vn,iv,en,wp,g16,hr,s1]
+         ·linarith only[en,cn,ax1,uo1,loU,uord,bz,hp,zz0,vh,g16,ul,hr,ha,s0,s1]
+      ·rcases (show (A0) ≤ (1 : ℤ) ∨ (2 : ℤ) ≤ (A0) by omega) with s0|s0
+       ·linarith only[ii,en,cn,ax1,uo1,ord,loU,bz,hp,zz,vh,we,g16,ul,hr,s0]
+       ·rcases (show (R0) ≤ (6 : ℤ) ∨ (7 : ℤ) ≤ (R0) by omega) with s1|s1
+        ·rcases (show (k) ≤ (13 : ℤ) ∨ (14 : ℤ) ≤ (k) by omega) with s2|s2
+         ·linarith only[cn,r0,ax1,uo1,ord,loU,bz,hp,zz,vh,we,wp,g16,ul,hr,s1,s2]
+         ·linarith only[ii,cn,r0,uo1,loU,uord,bz,hp,zz0,vh,g16,uu,hr,s0,s1,s2]
+        ·rcases (show (A0) ≤ (2 : ℤ) ∨ (3 : ℤ) ≤ (A0) by omega) with s2|s2
+         ·linarith only[ii,en,cn,r0,ax1,uo1,ord,loU,bz,hp,zz,vh,we,g16,ul,s1,s2]
+         ·rcases (show (w) ≤ (24 : ℤ) ∨ (25 : ℤ) ≤ (w) by omega) with s3|s3
+          ·linarith only[ii,en,cn,r0,uo1,ord,loU,bz,hp,zz,vh,g16,ul,s1,s2,s3]
+          ·rcases (show (R0) ≤ (7 : ℤ) ∨ (8 : ℤ) ≤ (R0) by omega) with s4|s4
+           ·rcases (show (i) ≤ (0 : ℤ) ∨ (1 : ℤ) ≤ (i) by omega) with s5|s5
+            ·linarith only[eu,r0,wp,g16,s3,s4,s5]
+            ·rcases (show (r-w) ≤ (-12 : ℤ) ∨ (-11 : ℤ) ≤ (r-w) by omega) with s6|s6
+             ·linarith only[vn,iv,en,r0,wp,g16,s1,s6]
+             ·linarith only[en,cn,r0,ax1,uo1,ord,loU,bz,hp,zz,vh,we,g16,ul,s1,s5,s6]
+           ·linarith only[ii,en,cn,r0,ax1,uo1,ord,loU,bz,hp,zz,vh,we,wp,g16,ul,s4]
+     ·have ul:=uu
+      linarith only[ii,en,cn,an0,ord,loD,bz,hp,zz,vh,wp,g16,rmin,ul]
+   ·have cp:32≤c:=by clear * - ge gr g1;omega
+    rcases (show (U0) ≤ (3 : ℤ) ∨ (4 : ℤ) ≤ (U0) by omega) with s0|s0
+    ·rcases (show (G0) ≤ (2 : ℤ) ∨ (3 : ℤ) ≤ (G0) by omega) with s1|s1
+     ·linarith only[ii,bn,vn,en,so,g0,ax0,an0,loD,bz,hp,we,wu,cp,s1]
+     ·linarith only[ii,bn,vn,en,so,an,zn,g0,an0,uo1,ord,loD,bz,hp,we,gr,s0,s1]
+    ·rcases (show (G1) ≤ (1 : ℤ) ∨ (2 : ℤ) ≤ (G1) by omega) with s1|s1
+     ·rcases (show (u-2*Z0) ≤ (8 : ℤ) ∨ (9 : ℤ) ≤ (u-2*Z0) by omega) with s2|s2
+      ·linarith only[ii,bn,vn,en,so,zn,ax0,an0,ord,loU,bz,hp,zz0,we,wu,cp,s0,s2]
+      ·linarith only[ii,en,g1,an0,ord,loD,bz,hp,zz,zz0,vh,wu,wp,gr,s1,s2]
+     ·linarith only[ii,bn,vn,en,so,an,g0,g1,gd1,an0,loD,bz,hp,we,wu,s1]
+ ·have va:=av vh
+  have ve:=ve0 vh
+  rcases cs with hw|⟨we,wu,wp,hg⟩
+  ·rcases pp with ⟨gr,_,_,_,_⟩|⟨kr,nd,vr0,hu,hn,alt⟩|⟨we,wu,wp,_⟩
+   ·linarith only[ii,bn,so,g0,g1,gd1,an0,loD,bz,hp,gp1,vh,ve,hw,gr]
+   ·have vr:=vr0 vh
+    have nd:2*N0≤D:=by dsimp only[N0];omega
+    have nr:0≤D:=by dsimp only[N0] at nd;omega
+    have hdp:8≤r∨2≤D:=by
+     dsimp only[N0] at nd
+     clear * - alt nd kr ii iv vn kn an gp1
+     omega
+    rcases alt with ta|ta
+    ·rcases hdp with dp|dp
+     ·linarith only[ii,bn,so,zn,g0,g1,gd1,an0,no1,ord,bz,hp,gp1,vh,va,ve,nd,hu,ta,dp]
+     ·linarith only[ii,bn,so,zn,g0,g1,gd1,an0,no1,ord,bz,hp,gp1,vh,va,ve,nd,hu,vr,ta]
+    ·rcases hdp with dp|dp
+     ·linarith only[ii,bn,so,zn,g0,g1,gd1,an0,no1,ord,bz,hp,gp1,vh,ve,nd,hu,ta,dp]
+     ·linarith only[ii,bn,so,zn,g0,g1,gd1,an0,ord,bz,hp,gp1,vh,ve,hu,vr,dp]
+   ·linarith only[ii,bn,so,g0,g1,gd1,an0,loD,bz,hp,gp1,vh,va,ve,hw,we]
+  ·rcases hg with g16|⟨ge,gr⟩
+   ·have cz:c=0:=by rw[g16] at hc;norm_num at hc;exact hc
+    have gu:G0=1:=by simp[G0,g16]
+    have gv:G1=0:=by simp[G1,gu]
+    have rmin:11≤r:=by clear * - we wu iv vn an g16;omega
+    rcases (show u≤2∨3≤u by omega) with ul|ul
+    ·rcases (show (U0) ≤ (0 : ℤ) ∨ (1 : ℤ) ≤ (U0) by omega) with s0|s0
+     ·linarith only[ii,bn,so,cn,zn,an0,uo1,ord,loD,bz,hp,gp1,vh,va,ve,we,s0]
+     ·linarith only[ii,bn,so,cn,zn,an0,ord,loU,bz,hp,gp1,vh,va,ve,we,ul,s0]
+    ·rcases (show u≤3∨4≤u by omega) with uu|uu
+     ·linarith only[ii,cn,an0,uo1,ord,loU,bz,hp,zz,vh,va,ve,we,wu,g16,ul]
+     ·have ul:=uu
+      linarith only[ii,cn,an0,ord,loD,bz,hp,zz,vh,va,ve,we,wu,g16,ul]
+   ·have cp:32≤c:=by clear * - ge gr g1;omega
+    linarith only[ii,bn,so,g0,g1,gd1,an0,loD,bz,hp,vh,va,ve,we,wu,cp]
 
 theorem pay0 (m:Paid75 i b v k r e w a g c D db ds H):
   11534*v-10000*i≤5818*k+2959*r-4182*w+797*e+1010*(a-a%2)+1273*c-1123*g+8990*D-16800*db-1200*ds:=by
@@ -366,6 +985,9 @@ structure ReserveRows75 (x:ℕ→ℚ) (z db δ back:ℚ):Prop where
  top:yDegree x≤4500
  tier:uwR 10000 0 11534 5818 2959 (-797) 4182 1010 1273 1123 x z (-16800*db-1200*δ)
  care:uwR 10000 0 9810 5214 2799 (-511) 3765 738 1158 1093 x z (34*back-16991*db)
+ fitCover:uwR 17 0 22 10 5 0 7 1 2 2 x z 0
+ spanCover:uwR 96 (-91) (-56) 50 30 (-80) 46 48 21 6 x z (-104*db-160*δ)
+ workCover:uwR 1000000 0 655756 443544 263233 (-110551) 335355 91338 113583 99764 x z (7370*back-1485671*db)
 
 private theorem charge75 {kind:TerminalSiteKind} {n:TerminalPointNumbers}
     {b c Dd db dt ds H:ℤ} (pr:TerminalPointRows kind n)
@@ -690,25 +1312,251 @@ namespace ProximityPrize.SubmissionBinaryLower.ucl
 open BetaKernel.Table ube
 set_option maxHeartbeats 5000000
 set_option maxRecDepth 8000
+theorem paySmall76 {i b v k r e w a g c D:ℤ}
+ (h:uADD true i b v k r e w a g c D):
+  10851970*v-10000000*i-1053452*b≤5807199*k+2961673*r-4192801*w-6306616*e+
+   1080152*(a-a%2)+1289202*c+7235792*(if 0<g then e else 0)-1114981*g+8919848*D:=by
+ obtain ⟨⟨⟨ii,bi,bn,vn,iv,en,eu,er,rn,kn,so⟩,an,av,cn,km,gd,cs⟩,gn,hc,fr⟩:=h
+ have re0:e≤r:=by clear * - rn er eu;omega
+ have ng:g≤c+16:=by clear * - hc;omega
+ have vc0:v=0∨v=1:=by clear * - ii iv vn;omega
+ simp only[if_true] at fr
+ obtain ⟨z,u,n,_,_,zn,_,zd,ord,loU,parts⟩:=fr
+ norm_num at parts zd ord
+ have loD:-1≤D:=by omega
+ let A0:=a/2
+ let U0:=u/2
+ let N0:=n/2
+ let G0:=g/16
+ let G1:=G0/2
+ let Z0:=z/16
+ let R0:=(r-e)/2
+ have g0:g=16*G0:=by dsimp only[G0];omega
+ have g1:c=32*G1:=by dsimp only[G1,G0];omega
+ have gd1:G0-2*G1≤1:=by dsimp only[G1];omega
+ have z0:z=16*Z0:=by dsimp only[Z0];omega
+ have r0:r-e=2*R0:=by dsimp only[R0];omega
+ have ax0:0≤a-2*A0:=by dsimp only[A0];omega
+ have ax1:a-2*A0≤1:=by dsimp only[A0];omega
+ have an0:0≤A0:=by dsimp only[A0];omega
+ have uo0:0≤u-2*U0:=by dsimp only[U0];omega
+ have uo1:u-2*U0≤1:=by dsimp only[U0];omega
+ have no1:n-2*N0≤1:=by dsimp only[N0];omega
+ have rnn:0≤R0:=by dsimp only[R0];omega
+ have uord:8*(u-2*Z0)=k-r+w:=by linarith only[ord,z0]
+ have loU:2*U0-u≤D:=by dsimp only[U0];omega
+ rw[show a-a%2=2*A0 by dsimp only[A0];omega]
+ rcases parts with ⟨gz,hw,neg,three,away⟩|⟨gp,zz,ve0,pp⟩
+ ·simp only[if_neg (show ¬0<g by omega)]
+  have cz:c=0:=by rw[gz] at hc;simpa using hc
+  rcases vc0 with vh|vh
+  ·rcases le_or_gt 0 w with wn|wn
+   ·rcases away with aw|aw
+    ·rcases (show (u-2*Z0) ≤ (0 : ℤ) ∨ (1 : ℤ) ≤ (u-2*Z0) by omega) with s0|s0
+     ·rcases (show (U0) ≤ (-1 : ℤ) ∨ (0 : ℤ) ≤ (U0) by omega) with s1|s1
+      ·linarith only[bn,eu,kn,so,cn,zn,an0,uo1,ord,gz,vh,aw,s1]
+      ·rcases (show (k) ≤ (0 : ℤ) ∨ (1 : ℤ) ≤ (k) by omega) with s2|s2
+       ·rcases (show (i) ≤ (0 : ℤ) ∨ (1 : ℤ) ≤ (i) by omega) with s3|s3
+        ·rcases (show (u-2*Z0) ≤ (-1 : ℤ) ∨ (0 : ℤ) ≤ (u-2*Z0) by omega) with s4|s4
+         ·linarith only[bn,eu,kn,so,cn,z0,an0,ord,gz,vh,aw,s4]
+         ·linarith only[bn,vn,so,cn,r0,an0,rnn,uord,gz,aw,s2,s3,s4]
+        ·rcases (show (r-w) ≤ (-1 : ℤ) ∨ (0 : ℤ) ≤ (r-w) by omega) with s4|s4
+         ·linarith only[bn,vn,iv,so,cn,z0,r0,an0,ord,rnn,gz,aw,s0,s4]
+         ·rcases (show (u-2*Z0) ≤ (-1 : ℤ) ∨ (0 : ℤ) ≤ (u-2*Z0) by omega) with s5|s5
+          ·linarith only[bn,eu,kn,so,cn,z0,an0,ord,gz,vh,aw,s5]
+          ·linarith only[bn,eu,so,cn,an0,uord,gz,vh,aw,s3,s4,s5]
+       ·linarith only[ii,bn,eu,so,cn,z0,an0,ord,gz,vh,aw,s0,s2]
+     ·linarith only[bn,eu,so,cn,z0,an0,ord,loD,gz,hw,vh,s0]
+    ·rcases (show (u-2*Z0) ≤ (-1 : ℤ) ∨ (0 : ℤ) ≤ (u-2*Z0) by omega) with s0|s0
+     ·linarith only[bn,eu,kn,so,cn,z0,an0,ord,loD,gz,vh,s0]
+     ·rcases (show (U0) ≤ (-1 : ℤ) ∨ (0 : ℤ) ≤ (U0) by omega) with s1|s1
+      ·linarith only[zn,z0,uo1,s0,s1]
+      ·rcases (show (r-w) ≤ (0 : ℤ) ∨ (1 : ℤ) ≤ (r-w) by omega) with s2|s2
+       ·rcases (show (i) ≤ (0 : ℤ) ∨ (1 : ℤ) ≤ (i) by omega) with s3|s3
+        ·rcases (show (u-2*Z0) ≤ (0 : ℤ) ∨ (1 : ℤ) ≤ (u-2*Z0) by omega) with s4|s4
+         ·linarith only[bn,vn,so,cn,z0,r0,an0,ord,rnn,gz,aw,s2,s3,s4]
+         ·linarith only[bn,eu,so,cn,z0,an0,ord,gz,hw,vh,aw,s4]
+        ·rcases (show (k) ≤ (-1 : ℤ) ∨ (0 : ℤ) ≤ (k) by omega) with s4|s4
+         ·linarith only[bn,vn,iv,so,cn,z0,r0,an0,ord,rnn,gz,aw,s0,s4]
+         ·rcases (show (u-2*Z0) ≤ (0 : ℤ) ∨ (1 : ℤ) ≤ (u-2*Z0) by omega) with s5|s5
+          ·linarith only[bn,eu,so,cn,z0,an0,ord,gz,vh,aw,s3,s4,s5]
+          ·linarith only[bn,eu,so,cn,z0,an0,ord,gz,hw,vh,aw,s5]
+       ·linarith only[ii,bn,eu,so,cn,z0,an0,ord,gz,vh,aw,s0,s2]
+   ·have wk:=neg wn
+    have wn:w≤ -1:=by omega
+    rcases away with aw|aw
+    ·linarith only[ii,bn,eu,cn,r0,an0,rnn,gz,vh,wn,wk,aw]
+    ·linarith only[ii,bn,eu,cn,r0,an0,rnn,gz,vh,wn,wk,aw]
+  ·obtain ⟨vr,vl,vneg⟩:=three vh
+   have va:=av vh
+   rcases le_or_gt 0 w with wn|wn
+   ·rcases away with aw|aw
+    ·linarith only[ii,bn,eu,so,cn,an0,gz,vh,vr,vl,aw]
+    ·linarith only[bn,iv,eu,so,cn,an0,gz,vh,vr,wn,aw]
+   ·have wk:=vneg wn
+    have wn:w≤ -1:=by omega
+    rcases away with aw|aw
+    ·linarith only[ii,bn,eu,cn,an0,gz,vh,vr,wn,wk,aw]
+    ·linarith only[ii,bn,eu,cn,an0,gz,vh,vr,wn,wk,aw]
+ have gp1:16≤g:=by clear * - gp gd;omega
+ have zz0:Z0=0:=by simp[Z0,zz]
+ simp only[if_pos (show 0<g by omega)]
+ rcases vc0 with vh|vh
+ ·rcases cs with hw|⟨we,wu,wp,hg⟩
+  ·rcases pp with ⟨gr,_,_,_,_⟩|⟨kr,nd,vr0,hu,hn,alt⟩|⟨we,wu,wp,_⟩
+   ·linarith only[bn,vn,en,so,g0,g1,gd1,an0,loD,gp1,hw,gr]
+   ·have nd:2*N0≤D:=by dsimp only[N0];omega
+    have nr:0≤D:=by dsimp only[N0] at nd;omega
+    have hdp:8≤r∨2≤D:=by
+     dsimp only[N0] at nd
+     clear * - alt nd kr ii iv vn kn an gp1
+     omega
+    rcases alt with ta|ta
+    ·rcases hdp with dp|dp
+     ·linarith only[bn,vn,iv,en,so,an,zn,g0,g1,gd1,an0,no1,ord,gp1,nd,hu,ta,dp]
+     ·linarith only[bn,vn,iv,en,so,an,zn,g0,g1,gd1,an0,no1,ord,gp1,hw,nd,hu,ta]
+    ·rcases hdp with dp|dp
+     ·linarith only[bn,vn,iv,en,so,zn,g0,g1,gd1,an0,no1,ord,gp1,nd,hu,ta,dp]
+     ·linarith only[bn,vn,en,so,zn,g0,g1,gd1,r0,an0,ord,rnn,gp1,hu,dp]
+   ·rcases (show (r) ≤ (15 : ℤ) ∨ (16 : ℤ) ≤ (r) by omega) with s0|s0
+    ·linarith only[vn,iv,an,gp1,hw,we,s0]
+    ·linarith only[bn,vn,en,so,g0,g1,gd1,an0,loD,gp1,hw,s0]
+  ·rcases hg with g16|⟨ge,gr⟩
+   ·have cz:c=0:=by rw[g16] at hc;norm_num at hc;exact hc
+    have gu:G0=1:=by simp[G0,g16]
+    have gv:G1=0:=by simp[G1,gu]
+    have rmin:11≤r:=by clear * - we wu iv vn an g16;omega
+    rcases (show u≤2∨3≤u by omega) with ul|ul
+    ·rcases (show (r) ≤ (12 : ℤ) ∨ (13 : ℤ) ≤ (r) by omega) with s0|s0
+     ·linarith only[bn,vn,iv,so,an,zn,ord,gp1,we,ul,s0]
+     ·rcases (show (U0) ≤ (0 : ℤ) ∨ (1 : ℤ) ≤ (U0) by omega) with s1|s1
+      ·rcases (show (r) ≤ (15 : ℤ) ∨ (16 : ℤ) ≤ (r) by omega) with s2|s2
+       ·linarith only[bn,vn,iv,so,an,zn,uo1,ord,gp1,we,s1,s2]
+       ·linarith only[bn,vn,en,so,cn,zn,an0,uo1,ord,loD,g16,s1,s2]
+      ·rcases (show (R0) ≤ (6 : ℤ) ∨ (7 : ℤ) ≤ (R0) by omega) with s2|s2
+       ·rcases (show (k) ≤ (9 : ℤ) ∨ (10 : ℤ) ≤ (k) by omega) with s3|s3
+        ·rcases (show (i) ≤ (0 : ℤ) ∨ (1 : ℤ) ≤ (i) by omega) with s4|s4
+         ·linarith only[bn,vn,eu,so,an,r0,gp1,we,s2,s3,s4]
+         ·rcases (show (r-w) ≤ (-8 : ℤ) ∨ (-7 : ℤ) ≤ (r-w) by omega) with s5|s5
+          ·linarith only[bn,vn,iv,so,zn,ord,ul,s0,s5]
+          ·linarith only[bn,eu,cn,r0,an0,uo0,ord,loU,zz,vh,g16,s1,s2,s4,s5]
+        ·linarith only[ii,bn,eu,cn,r0,an0,loU,uord,zz0,vh,g16,ul,s1,s2,s3]
+       ·rcases (show (A0) ≤ (0 : ℤ) ∨ (1 : ℤ) ≤ (A0) by omega) with s3|s3
+        ·linarith only[ii,bn,en,cn,r0,ax1,uo0,ord,loU,zz,vh,we,g16,s1,s2,s3]
+        ·linarith only[bn,vn,en,so,cn,zn,r0,ord,loU,g16,ul,s1,s2,s3]
+    ·rcases (show u≤3∨4≤u by omega) with uu|uu
+     ·rcases (show (R0) ≤ (5 : ℤ) ∨ (6 : ℤ) ≤ (R0) by omega) with s0|s0
+      ·rcases (show (a) ≤ (0 : ℤ) ∨ (1 : ℤ) ≤ (a) by omega) with s1|s1
+       ·linarith only[ii,bn,cn,r0,an0,uo1,loU,uord,zz0,vh,we,g16,rmin,ul,s0,s1]
+       ·rcases (show (i) ≤ (0 : ℤ) ∨ (1 : ℤ) ≤ (i) by omega) with s2|s2
+        ·linarith only[eu,r0,gp1,we,wp,s0,s1,s2]
+        ·rcases (show (r-w) ≤ (-12 : ℤ) ∨ (-11 : ℤ) ≤ (r-w) by omega) with s3|s3
+         ·linarith only[vn,iv,r0,wp,g16,rmin,s0,s3]
+         ·linarith only[bn,eu,cn,r0,an0,uo1,loU,uord,zz0,vh,g16,ul,s0,s2,s3]
+      ·rcases (show (A0) ≤ (0 : ℤ) ∨ (1 : ℤ) ≤ (A0) by omega) with s1|s1
+       ·linarith only[ii,bn,en,cn,r0,ax1,uo1,ord,loU,zz,vh,we,g16,ul,s0,s1]
+       ·rcases (show (w-g) ≤ (6 : ℤ) ∨ (7 : ℤ) ≤ (w-g) by omega) with s2|s2
+        ·linarith only[ii,bn,en,cn,r0,uo1,ord,loU,zz,vh,g16,ul,s0,s1,s2]
+        ·rcases (show (i) ≤ (0 : ℤ) ∨ (1 : ℤ) ≤ (i) by omega) with s3|s3
+         ·rcases (show (r-w) ≤ (-11 : ℤ) ∨ (-10 : ℤ) ≤ (r-w) by omega) with s4|s4
+          ·linarith only[en,wp,g16,s2,s3,s4]
+          ·rcases (show (A0) ≤ (1 : ℤ) ∨ (2 : ℤ) ≤ (A0) by omega) with s5|s5
+           ·linarith only[ax1,we,s2,s4,s5]
+           ·linarith only[ii,bn,en,cn,ax1,uo1,ord,loU,zz,vh,we,g16,ul,s4,s5]
+         ·rcases (show (r-w) ≤ (-12 : ℤ) ∨ (-11 : ℤ) ≤ (r-w) by omega) with s4|s4
+          ·linarith only[vn,iv,en,r0,wp,g16,s0,s4]
+          ·linarith only[bn,en,cn,r0,ax1,uo1,ord,loU,zz,vh,we,g16,ul,s0,s3,s4]
+     ·have ul:=uu
+      linarith only[bn,en,cn,an0,ord,loD,zz,vh,wp,g16,rmin,ul]
+   ·have cp:32≤c:=by clear * - ge gr g1;omega
+    rcases (show (U0) ≤ (3 : ℤ) ∨ (4 : ℤ) ≤ (U0) by omega) with s0|s0
+    ·rcases (show (G0) ≤ (2 : ℤ) ∨ (3 : ℤ) ≤ (G0) by omega) with s1|s1
+     ·linarith only[bn,vn,iv,en,so,g0,ax0,an0,loD,we,wu,cp,s1]
+     ·linarith only[bn,vn,iv,en,so,an,zn,g0,an0,uo1,ord,loD,we,gr,s0,s1]
+    ·rcases (show (G1) ≤ (1 : ℤ) ∨ (2 : ℤ) ≤ (G1) by omega) with s1|s1
+     ·rcases (show (u-2*Z0) ≤ (8 : ℤ) ∨ (9 : ℤ) ≤ (u-2*Z0) by omega) with s2|s2
+      ·linarith only[bn,vn,en,so,g1,an0,ord,loU,zz,zz0,wu,gr,s0,s1,s2]
+      ·linarith only[bn,en,g1,an0,ord,loD,zz,zz0,vh,wu,wp,gr,s1,s2]
+     ·linarith only[bn,vn,iv,en,so,an,g0,g1,gd1,an0,loD,we,wu,s1]
+ ·have va:=av vh
+  have ve:=ve0 vh
+  rcases cs with hw|⟨we,wu,wp,hg⟩
+  ·rcases pp with ⟨gr,_,_,_,_⟩|⟨kr,nd,vr0,hu,hn,alt⟩|⟨we,wu,wp,_⟩
+   ·linarith only[bn,so,g0,g1,gd1,an0,loD,gp1,vh,ve,hw,gr]
+   ·have vr:=vr0 vh
+    have nd:2*N0≤D:=by dsimp only[N0];omega
+    have nr:0≤D:=by dsimp only[N0] at nd;omega
+    have hdp:8≤r∨2≤D:=by
+     dsimp only[N0] at nd
+     clear * - alt nd kr ii iv vn kn an gp1
+     omega
+    rcases alt with ta|ta
+    ·rcases hdp with dp|dp
+     ·linarith only[bn,iv,so,zn,g0,g1,gd1,an0,no1,ord,gp1,vh,va,ve,nd,hu,ta,dp]
+     ·linarith only[bn,iv,so,zn,g0,g1,gd1,an0,no1,ord,gp1,vh,va,ve,nd,hu,vr,ta]
+    ·rcases hdp with dp|dp
+     ·linarith only[bn,iv,so,zn,g0,g1,gd1,an0,no1,ord,gp1,vh,ve,nd,hu,ta,dp]
+     ·linarith only[bn,so,zn,g0,g1,gd1,an0,ord,gp1,vh,ve,hu,vr,dp]
+   ·linarith only[bn,iv,so,g0,g1,gd1,an0,loD,gp1,vh,va,ve,hw,we]
+  ·rcases hg with g16|⟨ge,gr⟩
+   ·have cz:c=0:=by rw[g16] at hc;norm_num at hc;exact hc
+    have gu:G0=1:=by simp[G0,g16]
+    have gv:G1=0:=by simp[G1,gu]
+    have rmin:11≤r:=by clear * - we wu iv vn an g16;omega
+    rcases (show u≤2∨3≤u by omega) with ul|ul
+    ·rcases (show (U0) ≤ (0 : ℤ) ∨ (1 : ℤ) ≤ (U0) by omega) with s0|s0
+     ·linarith only[bn,iv,so,cn,zn,an0,uo1,ord,loD,gp1,vh,va,ve,we,s0]
+     ·linarith only[bn,iv,so,cn,zn,an0,ord,loU,gp1,vh,va,ve,we,ul,s0]
+    ·rcases (show u≤3∨4≤u by omega) with uu|uu
+     ·linarith only[ii,bn,cn,an0,uo1,ord,loU,zz,vh,va,ve,we,wu,g16,ul]
+     ·have ul:=uu
+      linarith only[ii,bn,cn,an0,ord,loD,zz,vh,va,ve,we,wu,g16,ul]
+   ·have cp:32≤c:=by clear * - ge gr g1;omega
+    rcases (show (U0) ≤ (3 : ℤ) ∨ (4 : ℤ) ≤ (U0) by omega) with s0|s0
+    ·linarith only[bn,iv,so,zn,an0,uo1,ord,loD,vh,va,ve,we,wu,cp,s0]
+    ·linarith only[ii,bn,so,g0,g1,gd1,an0,ord,loU,loD,zz,vh,va,ve,we,wu,s0]
+
 theorem uCBG {x:ℕ→ℚ} {z j:ℚ} (row:DegreeRows x) (le:uo1 x)
- (crossFour68:1000000*x 1+2294668*x 4+1147192*x 5-1103801*x 6-96674*z<285932000000)
- (crossFour73:1000000*x 1+2277384*x 4+1138549*x 5-1095446*x 6-99008*z<285217528652)
- (crossPlus73:1000000*x 1+2308008*x 4+1153875*x 5-1087569*x 6-89769*z<288138749246)
- (hrow:uwR 1134137232 567139830 545532108 297614262 151079754 101104816 213329754 49305984 64522623 57704754 x z (137466784*j))
- (mid:uwR 9178672 4589904 4415204 2397478 1215826 2613304 1715826 386696 517087 465826 x z (2886696*j))
- (caps:(4500≤yDegree x ∧ 512*j≤262144+281*yDegree x)):False:=by
+ (crossFour68:1000000*x 1+2294668*x 4+1147192*x 5-1103801*x 6-96674*z<286580000000)
+ (crossFour73:1000000*x 1+2277384*x 4+1138549*x 5-1095446*x 6-99008*z<285851331335)
+ (crossPlus73:1000000*x 1+2308008*x 4+1153875*x 5-1087569*x 6-89769*z<288774609891)
+ (cross3:1000000*x 1+2244772*x 4+1122289*x 5-1101832*x 6-109671*z<282908000000)
+ (hrow:uwR 10000000 (-1053452) 10851970 5807199 2961673 6306616 4192801 1080152 1289202 1114981 x z (7235792*j))
+ (caps:(4500≤yDegree x ∧ 100*j≤51200+53*yDegree x)):False:=by
  have disj:=uAAX row
- obtain ⟨n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,_,_,_,s⟩:=row;unfold terminalSmall.uhg at n0;unfold terminalSmall.uhV at n1;unfold terminalSmall.uhZ at n3;unfold terminalSmall.uhN at p8;unfold terminalSmall.uhl at p9;unfold terminalSmall.uhW at p10;unfold terminalSmall.uhP at p11;unfold terminalSmall.uhX at p12;unfold terminalSmall.uhh at p13;unfold terminalSmall.uhY at p14;unfold terminalSmall.uhi at p15;unfold terminalSmall.uhj at p16;unfold terminalSmall.uhk at p17;unfold uwR qDegree uDegree yDegree at hrow mid;unfold uo1 qDegree uDegree yDegree at le;unfold yDegree at caps;rcases disj with cc | ⟨c,p,bb⟩;obtain ⟨lo,cap⟩:=caps;linarith only[p11,cc,p10,p16,mid,p17,odd,crossFour68,p13,p15,lo,p9,cap];unfold terminalSmall.umR at c;unfold terminalSmall.utU at p
- obtain ⟨lo,cap⟩:=caps;linarith only[p12,bb,p13,p10,p15,mid,crossFour68,lo,p,p16,c,p9,cap,p11]
+ obtain ⟨n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,_,_,_,s⟩:=row
+ unfold terminalSmall.uhg at n0
+ unfold terminalSmall.uhV at n1
+ unfold terminalSmall.uhZ at n3
+ unfold terminalSmall.uhN at p8
+ unfold terminalSmall.uhl at p9
+ unfold terminalSmall.uhW at p10
+ unfold terminalSmall.uhP at p11
+ unfold terminalSmall.uhX at p12
+ unfold terminalSmall.uhh at p13
+ unfold terminalSmall.uhY at p14
+ unfold terminalSmall.uhi at p15
+ unfold terminalSmall.uhj at p16
+ unfold terminalSmall.uhk at p17
+ unfold uwR qDegree uDegree yDegree at hrow
+ norm_num at hrow
+ unfold uo1 qDegree uDegree yDegree at le
+ unfold yDegree at caps
+ obtain ⟨lo,cap⟩:=caps
+ rcases disj with cc | ⟨c,p,bb⟩
+ ·linarith only[le,crossFour68,cross3,n0,n3,p8,p9,p10,p11,p13,p15,p16,odd,lo,cap,cc,hrow]
+ ·unfold terminalSmall.umR at c
+  unfold terminalSmall.utU at p
+  linarith only[le,crossFour68,cross3,n0,n3,p9,p11,p12,p13,p16,odd,lo,cap,c,p,bb,hrow]
 
 theorem uCBA {x:ℕ→ℚ} {z:ℚ} (row:DegreeRows x)
   (hz:z≤x 8)
-  (short39:1000*x 1+1300*(2*x 4+x 5)≤317102000+1197*x 6)
-  (tight42:1000*x 1+1317*(x 4+x 5)≤320561000+1145*x 6)
+  (short39:1000*x 1+1300*(2*x 4+x 5)≤317720000+1197*x 6)
+  (tight42:1000*x 1+1317*(x 4+x 5)≤321267000+1145*x 6)
   (cf:StableGuard63 x z) (e8:uqt x z) (nx:0≤x 20)
   (cases:(upy x∧uo1 x∧url x∧u9W x z)):
   terminalPrices x z:=by
- have skip (j:ℚ):=uCBG (j:=j) row cases.2.1 cf.crossFour68 cf.crossFour73 cf.crossPlus73
+ have skip (j:ℚ):=uCBG (j:=j) row cases.2.1 cf.crossFour68 cf.crossFour73 cf.crossPlus73 cf.cross3
  have c4:=cf.crossFour68
  unfold uqt at e8
  have disj:=uAAX row
@@ -739,17 +1587,17 @@ theorem uCBA {x:ℕ→ℚ} {z:ℚ} (row:DegreeRows x)
   obtain ⟨objD,objL,objE⟩:=fail
   rcases disj with cc | ⟨c,p,bb⟩
   ·unfold u9W uwR qDegree uDegree yDegree at row
-   rcases row with hrow|⟨j,cap,lo,md⟩|⟨hy,hrow⟩|⟨hy,hrow⟩
+   rcases row with hrow|⟨j,cap,lo⟩|⟨hy,hrow⟩|⟨hy,hrow⟩
    ·linarith only[n0,n1,n3,p9,p10,p11,p13,p15,p16,odd,short39,riii,cc,hrow]
-   ·exact skip j lo md cap
+   ·exact skip j lo cap
    ·linarith only[p9,p10,p11,p13,p15,p16,p17,odd,cf.crossFour68,cc,hy,hrow]
    ·linarith only[p8,p9,p10,p11,p13,p14,p15,p16,cc,hy,hrow,c4,cf.short41b]
   ·unfold terminalSmall.umR at c
    unfold terminalSmall.utU at p
    unfold u9W uwR qDegree uDegree yDegree at row
-   rcases row with hrow|⟨j,cap,lo,md⟩|⟨hy,hrow⟩|⟨hy,hrow⟩
+   rcases row with hrow|⟨j,cap,lo⟩|⟨hy,hrow⟩|⟨hy,hrow⟩
    ·linarith only[n1,n3,p9,p10,p12,p13,p15,p16,p17,riii,c,p,bb,cf.short41b,hrow]
-   ·exact skip j lo md cap
+   ·exact skip j lo cap
    ·linarith only[p8,p9,p11,p12,p13,p16,cf.crossFour68,c,p,bb,hy,hrow]
-   ·linarith only[n0,n1,n3,p9,p10,p11,p12,p13,p14,p15,p16,p17,hz,cf.cross15,c,hy,hrow]
+   ·linarith only[n0,n1,n3,p9,p10,p11,p12,p13,p14,p15,p16,p17,c4,cf.short41b,c,p,bb,hy,hrow]
 end ProximityPrize.SubmissionBinaryLower.ucl

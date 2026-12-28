@@ -14,7 +14,6 @@ set_option autoImplicit false
 set_option maxRecDepth 24500
 set_option maxHeartbeats 300000000
 private abbrev l {α:Type} := @RArray.leaf α
-private abbrev b {α:Type} := @RArray.branch α
 private abbrev q := Formula.le (.num 0)
 private abbrev o := Formula.alt
 private abbrev k := Expr.num

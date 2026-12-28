@@ -68,7 +68,6 @@ theorem apBq (r w v i u:ℤ):let aux2:=max (2*r-w+2*i-4*v-u) 0;(((-2)*r+u+w+(-2)
 theorem apBv (k r e w a H G b v i T:ℤ)(hi:EvenHigh66 k r e w a H G b v i T):(-1)*w+2*G+a+(-1)*r≤0:=by have src:=hi.src;have hw:=hi.hw;have hw1:=hi.eq;have hw2:=hi.w2;have hw5:=hi.w5;clear * - hw hw1 hw2 hw5 src;omega
 theorem apBw (k r e w a H G b v i T:ℤ)(hi:EvenHigh66 k r e w a H G b v i T):w+(-2)*r+(-1)*i+4*v≤0:=by have src:=hi.src;have hw:=hi.hw;have hw1:=hi.eq;have hw2:=hi.w2;have hw5:=hi.w5;clear * - hw hw1 hw2 hw5 src;omega
 theorem apB0 (r w a:ℤ):let q_sz:=(7*a-12*w-4*r+3)/2;2+7*a+(-12)*w+(-4)*r+(-2)*q_sz≤0:=by clear * - ;omega
-theorem apB2 (r w v i u:ℤ):let aux2:=max (2*r-w+2*i-4*v-u) 0;((aux2+(-2)*r+u+w+(-2)*i+4*v≤0∧(-1)*aux2+2*r+(-1)*u+(-1)*w+2*i+(-4)*v≤0)∨1+2*r+(-1)*u+(-1)*w+2*i+(-4)*v≤0):=by clear * - ;omega
 theorem apB3 (k r w H:ℤ)(hb:H∣4*(k-r+w)):let q_div:=4*(k-r+w)/64;(-1)*k+r+(-1)*w+16*q_div≤0:=by clear * - hb;omega
 theorem apB5 (r w a:ℤ):let q_sz:=(7*a-12*w-4*r+3)/2;(-3)+2*q_sz+(-7)*a+12*w+4*r≤0:=by clear * - ;omega
 theorem apB6 {k r e w a H G c b v i p T u:ℤ}(h:uba k r e w a H G c b v i p T u 0 0 0):(T≤0∨(-28)+40*k+(-20)*w+5*a+5*e+(-4)*T+10*u+48*i+(-1)*p≤0):=by have h_0:=h.pay.fixed67;clear * - h_0;omega
@@ -86,33 +85,22 @@ theorem apEf (T:ℤ):let aux10:=max (T-2) 0;(1+aux10≤0∨(-1)*aux10≤0):=by c
 theorem apEp (a:ℤ):let a2:=a/2;((-1)*a2≤0∨1+a2≤0):=by clear * - ;omega
 theorem apEs (r e w a i:ℤ):let q6:=(-a-12*w+8*r+10*(1-e)-3*e+i+8)/6;let q12:=(-4*a-20*w+16*r+19*(1-e)-7*e+16)/12;let aux5:=max q6 q12;let aux6:=max (3*r-2*a+2*(1-e)-e+1) aux5;((-3)+aux6+(-3)*r+2*a+3*e≤0∨(4+3*r+(-2)*a+(-3)*e+(-1)*aux5≤0∧aux6+(-1)*aux5≤0)):=by clear * - ;omega
 theorem apEv (k r e w v i:ℤ)(hz:Zero53 k r e w v i):(2+(-1)*e≤0∨(e≤0∨1+w+(-1)*r≤0)):=by have h_0:=hz.gap;clear * - h_0;omega
-theorem apE0 (r w v i u:ℤ):let aux0:=max (2*r-w+2*i-4*v-u) 0;(((-2)*r+u+w+(-2)*i+4*v≤0∧(-1)*aux0+2*r+(-1)*u+(-1)*w+2*i+(-4)*v≤0)∨(1+2*r+(-1)*u+(-1)*w+2*i+(-4)*v≤0∧(-1)*aux0≤0)):=by clear * - ;omega
-theorem apFC (k r w H:ℤ)(hb:H∣2*(k-r+w)):let q_div:=2*(k-r+w)/1024;(-1)*k+r+(-1)*w+512*q_div≤0:=by clear * - hb;omega
 theorem apFD (w:ℤ):(1+w≤0∨(-1)*w≤0):=by clear * - ;omega
 theorem apFM (k r e w v i:ℤ)(hz:Zero53 k r e w v i):(2+(-1)*i≤0∨(i≤0∨e≤0)):=by have h_0:=hz.src;clear * - h_0;omega
 theorem apFP (r e w a:ℤ):let q12:=(-4*a-20*w+16*r+19*(1-e)-7*e+16)/12;(1+q12≤0∨(-1)*q12≤0):=by clear * - ;omega
 theorem apFU {k r e w a H c b v i p T u:ℤ}(h:uba k r e w a H 0 c b v i p T u 0 0 0):(-34)+8*k+(-4)*w+(-31)*i+a+e+(-1)*p≤0:=by have h_0:=h.pay.floor;clear * - h_0;omega
 theorem apFc (k r e w v i:ℤ)(hz:Zero53 k r e w v i):((-1)*w≤0∨(-1)*w+(-1)*k≤0):=by have h_0:=hz.neg;clear * - h_0;omega
 theorem apFd {k r e w a H c b v i p T u z L xT:ℤ}(h:uba k r e w a H 0 c b v i p T u z L xT):((-34)+8*k+(-4)*w+(-31)*i≤0∨(-104)+40*k+(-20)*w+(-155)*i+(-40)*r+(-3)*p+(-24)*T+(-12)*u≤0):=by have h_0:=h.pay.large;clear * - h_0;omega
-theorem apFe (k r e w v i:ℤ)(hz:Zero53 k r e w v i):((2+(-1)*v≤0∨v≤0)∨((2+(-1)*r≤0∧(w≤0∧(-1)*w≤0))∨(2+(-1)*r≤0∧(w≤0∧1+(-1)*w+(-1)*k≤0)))):=by have h_0:=hz.hv;clear * - h_0;omega
 theorem apFi (k r w H:ℤ)(hb:H∣2*(k-r+w)):let q_div:=2*(k-r+w)/256;(-1)*k+r+(-1)*w+128*q_div≤0:=by clear * - hb;omega
 theorem apFj (k r w H:ℤ)(hb:H∣4*(k-r+w)):let q_div:=4*(k-r+w)/256;(-1)*k+r+(-1)*w+64*q_div≤0:=by clear * - hb;omega
-theorem apFl (T:ℤ):let aux0:=max (T-2) 0;((2+(-1)*T≤0∧(-2)+(-1)*aux0+T≤0)∨(-1)*aux0≤0):=by clear * - ;omega
 theorem apGK (r e w a i:ℤ):let q6:=(-a-12*w+8*r+10*(1-e)-3*e+i+8)/6;let q12:=(-4*a-20*w+16*r+19*(1-e)-7*e+16)/12;let aux4:=min (a+3*(1-e)+e-4*w) (2*(1-e)+r+1-2*w);let aux5:=max q6 q12;let aux6:=max (3*r-2*a+2*(1-e)-e+1) aux5;let aux7:=max aux4 aux6;(aux7+(-1)*aux4≤0∨(1+aux4+(-1)*aux6≤0∧aux7+(-1)*aux6≤0)):=by clear * - ;omega
 theorem apGM (k r e w a H G b v i T:ℤ)(hi:EvenHigh66 k r e w a H G b v i T):i+v+(-1)*e≤0:=by have src:=hi.src;clear * - src;omega
 theorem apGN {k r e w a H G c b v i p T u z L xT:ℤ}(h:uba k r e w a H G c b v i p T u z L xT)(eq:k=r-w):4*v+(-3)*i+b+(-2)*r+3*w≤0:=by have h_0:=h.so;clear * - h_0 eq;omega
-theorem apGO (T:ℤ):let aux10:=max (T-2) 0;((2+(-1)*T≤0∧(-2)+(-1)*aux10+T≤0)∨(-1)*aux10≤0):=by clear * - ;omega
 theorem apGU (k r e w v i:ℤ)(hz:Zero53 k r e w v i):((2+(-1)*v≤0∨v≤0)∨((e≤0∧(2+(-1)*r≤0∧(-1)*w≤0))∨(e≤0∧2+(-1)*r≤0))):=by have h_0:=hz.hv;clear * - h_0;omega
 theorem apGV (r e w a:ℤ):let aux4:=min (a+3*(1-e)+e-4*w) (2*(1-e)+r+1-2*w);((a+(-2)*w+(-1)*r≤0∧((-3)+aux4+(-1)*a+2*e+4*w≤0∧3+(-1)*aux4+a+(-2)*e+(-4)*w≤0))∨(1+(-1)*a+2*w+r≤0∧(-3)+aux4+2*e+(-1)*r+2*w≤0)):=by clear * - ;omega
-theorem apGX (T:ℤ):let aux1:=max (T-2) 0;((2+(-1)*T≤0∧(-2)+(-1)*aux1+T≤0)∨(-1)*aux1≤0):=by clear * - ;omega
-theorem apGY (T:ℤ):let aux2:=max (T-2) 0;((2+(-1)*T≤0∧(-2)+(-1)*aux2+T≤0)∨(-1)*aux2≤0):=by clear * - ;omega
 theorem apGu (r w v i u:ℤ):let aux0:=max (2*r-w+2*i-4*v-u) 0;((-1)*aux0+2*r+(-1)*u+(-1)*w+2*i+(-4)*v≤0∨(1+2*r+(-1)*u+(-1)*w+2*i+(-4)*v≤0∧(-1)*aux0≤0)):=by clear * - ;omega
 theorem apHI (r e:ℤ):let r_half:=(r-e)/2;(1+r_half≤0∨(-1)*r_half≤0):=by clear * - ;omega
 theorem apHJ {k r e w a H G c b v i p T u z L xT:ℤ}(h:uba k r e w a H G c b v i p T u z L xT)(eq:k=r-w):(-1)*i≤0:=by have h_0:=h.q.hi;clear * - h_0 eq;omega
-theorem apHj {k r e w a H G c b v i p T u z L xT:ℤ}(h:uba k r e w a H G c b v i p T u z L xT):((G≤0∨(-1)*r+(-1)*i+w≤0)∨((-1)*r+e+2*w+(-2)*G+(-2)*i≤0∨((-33)+8*k+(-4)*w+(-31)*i+a+e≤0∨(-104)+40*k+(-10)*w+(-155)*i+(-20)*r+(-5)*a+(-3)*p+(-24)*T≤0))):=by have h_0:=h.pay.mid;clear * - h_0;omega
-theorem apHr {k r e w a H G c b v i p T u z L xT:ℤ}(h:uba k r e w a H G c b v i p T u z L xT):(((G≤0∨(-1)*r+(-1)*i+w≤0)∨(1+(-1)*T≤0∨1+T≤0))∨((1+(-1)*e≤0∨1+e≤0)∨((-33)+8*k+(-4)*w+a+e≤0∨(-104)+40*k+(-5)*a+5*e+(-40)*r+(-3)*p≤0))):=by have h_0:=h.pay.direct;clear * - h_0;omega
-theorem apHz (k r w:ℤ):let q_div:=2*(k-r+w)/1024;(1+q_div≤0∨(-1)*q_div≤0):=by clear * - ;omega
-theorem apH0 (r e w a i:ℤ):let q6:=(-a-12*w+8*r+10*(1-e)-3*e+i+8)/6;let q12:=(-4*a-20*w+16*r+19*(1-e)-7*e+16)/12;let aux5:=max q6 q12;let aux6:=max (3*r-2*a+2*(1-e)-e+1) aux5;(((-3)+(-3)*r+2*a+3*e+aux5≤0∧(-3)+aux6+(-3)*r+2*a+3*e≤0)∨(4+3*r+(-2)*a+(-3)*e+(-1)*aux5≤0∧aux6+(-1)*aux5≤0)):=by clear * - ;omega
 theorem apH9 {k r e w a H G c b v i p T u z L xT:ℤ}(h:uba k r e w a H G c b v i p T u z L xT)(eq:k=r-w):(-1)*v≤0:=by have h_0:=h.q.hv.1;clear * - h_0 eq;omega
 theorem apIB (r e G:ℤ):let r_half:=(r-e)/2;let mG:=G/16;(2+(-1)*r_half+(-1)*e+5*mG≤0∨(-1)+r_half+e+(-5)*mG≤0):=by clear * - ;omega
 theorem apIC (r e G:ℤ):let r_half:=(r-e)/2;let mG:=G/16;((-2)+(-1)*r+9*mG+r_half≤0∨3+r+(-9)*mG+(-1)*r_half≤0):=by clear * - ;omega
@@ -124,7 +112,6 @@ theorem apIS (G:ℤ):let mG:=G/128;let mG2:=mG/2;(1+(-1)*mG2≤0∨mG2≤0):=by 
 theorem apIW {k r e w a H G c b v i p T u z L xT:ℤ}(h:uba k r e w a H G c b v i p T u z L xT)(eq:k=r-w):(-34)+8*r+(-12)*w+(-31)*i+a+e+(-1)*p≤0:=by have h_0:=h.pay.floor;clear * - h_0 eq;omega
 theorem apIa (a:ℤ):let a2:=a/2;(1+(-1)*a+a2≤0∨a+(-1)*a2≤0):=by clear * - ;omega
 theorem apIe (T u:ℤ):let qT:=T/4;(1+(-1)*u+(-1)*qT≤0∨u+qT≤0):=by clear * - ;omega
-theorem apIw (r G v i:ℤ):let mG:=G/64;((-31)+(-1)*i+v+(-1)*r+76*mG≤0∨32+i+(-1)*v+r+(-76)*mG≤0):=by clear * - ;omega
 theorem apIx (r e w a:ℤ):let aux4:=min (a+3*(1-e)+e-4*w) (2*(1-e)+r+1-2*w);((a+(-2)*w+(-1)*r≤0∧(-3)+aux4+(-1)*a+2*e+4*w≤0)∨(1+(-1)*a+2*w+r≤0∧((-3)+aux4+2*e+(-1)*r+2*w≤0∧3+(-1)*aux4+(-2)*e+r+(-2)*w≤0))):=by clear * - ;omega
 theorem apI1 (r e G:ℤ):let r_half:=(r-e)/2;let mG:=G/16;((-1)+(-1)*r+9*mG+r_half≤0∨2+r+(-9)*mG+(-1)*r_half≤0):=by clear * - ;omega
 theorem apI5 (G:ℤ):let mG:=G/16;let mG2:=mG/2;(1+(-1)*mG2≤0∨mG2≤0):=by clear * - ;omega
@@ -135,7 +122,6 @@ theorem apJH (k r w H:ℤ)(hb:H∣2*(k-r+w)):let q_div:=2*(k-r+w)/512;(-1)*k+r+(
 theorem apJJ (a u:ℤ):let a2:=a/2;((-1)*a2+u≤0∨1+a2+(-1)*u≤0):=by clear * - ;omega
 theorem apJL (k r w H:ℤ)(hb:H∣2*(k-r+w)):let q_div:=2*(k-r+w)/64;(-1)*k+r+(-1)*w+32*q_div≤0:=by clear * - hb;omega
 theorem apJN (k r w H:ℤ)(hb:H∣2*(k-r+w)):let q_div:=2*(k-r+w)/32;(-1)*k+r+(-1)*w+16*q_div≤0:=by clear * - hb;omega
-theorem apJV (r e G v:ℤ):let r_half:=(r-e)/2;let mG:=G/64;((-15)+(-1)*r+r_half+v+38*mG≤0∨16+r+(-1)*r_half+(-1)*v+(-38)*mG≤0):=by clear * - ;omega
 theorem apJZ (r e w a:ℤ):let aux4:=min (a+3*(1-e)+e-4*w) (2*(1-e)+r+1-2*w);(2+aux4≤0∨(-1)+(-1)*aux4≤0):=by clear * - ;omega
 theorem apJe (r e:ℤ):let r_half:=(r-e)/2;(1+(-1)*r_half+(-1)*e≤0∨r_half+e≤0):=by clear * - ;omega
 theorem apJk (r w a:ℤ):let q_sz:=(7*a-12*w-4*r+3)/2;(1+q_sz≤0∨(-1)*q_sz≤0):=by clear * - ;omega
@@ -154,8 +140,5 @@ theorem apKL (k r w:ℤ):let q_div:=2*(k-r+w)/512;(1+q_div≤0∨(-1)*q_div≤0)
 theorem apKO (k r w:ℤ):let q_div:=2*(k-r+w)/32;(1+q_div≤0∨(-1)*q_div≤0):=by clear * - ;omega
 theorem apKQ (k r w:ℤ):let q_div:=2*(k-r+w)/256;(1+q_div≤0∨(-1)*q_div≤0):=by clear * - ;omega
 theorem apKU (r e w a:ℤ):let q12:=(-4*a-20*w+16*r+19*(1-e)-7*e+16)/12;(2+q12≤0∨(-1)+(-1)*q12≤0):=by clear * - ;omega
-theorem apKc (r e:ℤ):let r_half:=(r-e)/2;(1+(-1)*e+(-1)*r_half≤0∨e+r_half≤0):=by clear * - ;omega
-theorem apKd (k r w H:ℤ)(hb:H∣4*(k-r+w)):let q_div:=4*(k-r+w)/1024;(-1)*k+r+(-1)*w+256*q_div≤0:=by clear * - hb;omega
-theorem apLJ (G:ℤ):let mG:=G/64;let mG2:=mG/2;(1+(-1)*mG2≤0∨mG2≤0):=by clear * - ;omega
 theorem apLW (k r e w v i:ℤ)(src:i+v≤e)(eq:k=r-w):i+v+(-1)*e≤0:=by clear * - src eq;omega
 end ProximityPrize.SubmissionBinaryLower.ube.ubf

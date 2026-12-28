@@ -14,7 +14,6 @@ set_option autoImplicit false
 set_option maxRecDepth 24500
 set_option maxHeartbeats 300000000
 private abbrev l {α:Type} := @RArray.leaf α
-private abbrev b {α:Type} := @RArray.branch α
 private abbrev q := Formula.le (.num 0)
 private abbrev o := Formula.alt
 private abbrev k := Expr.num
@@ -39,8 +38,6 @@ private abbrev JM:=(uHS 0x135722428552062a112e)
 private abbrev JN:=(jU 8591892 0xeba8c670c7a6380cdc67639a91f1334d4a9c1c7c0d2a47701c3c4980)
 private abbrev JO:=(s 4 10 16 0x80c854218141443318801c07d24889601814007b)
 private abbrev JP:=(uAB 0x8a25212f314c212c)
-private theorem bk {c:Context} {g:Store} (i:Nat) (l:known c (follow g i false) → False) (r:known c (follow g i true) → False) (h:known c g):False :=
- (choose h i).elim l r
 private def bKA:=tree85 d (fun i=>[JA,JB].getD i JA) (fun i=>[(uDc),(uAQ),(uKC),(uCx),((fun t=>jU (t%268435456) (t >>> 28))),(s 4 9 12),(uAA),(uEg),(uBP),(uTp),(ua5),(uR7),(uQs),(uB7),(uHS),(uEB),(uGX),(uA6),(uEf),(uA),(uB6),(uR8),(uZ7),(uP7),(uJW),(uBO)].getD i (uDc)) (uDc) 7 1 5
 theorem uCjR {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 x21 x22 x23 x24 x25 x26 x27 x28 x29 x30 x31 x32 x33:ℤ}
  (r0:bZAy x6 x21 x8)

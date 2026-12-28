@@ -342,7 +342,7 @@ theorem uCZT (G₀:PlaceInputs D p q r) (x:L) (liftY:L[X])
   unfold betaD at h
   dsimp only [m]
   clear * - hd hp hw hy hm h e ha ht
-  rcases hm with hm|hm|hm<;> first | lia | omega
+  rcases hm with hm|hm|hm<;>omega
  have vv:At x (ext (planeValue S)) (-m):=by
   have hy:Ge x (algebraMap L[X] G liftY) 0:=by
    right;rw[ord_algebraMap];positivity
@@ -476,7 +476,7 @@ theorem uCCC (G₀:PlaceInputs D p q r) (x:L) (liftY:L[X])
   apply move64 pos rfl
   right;rw[ord_algebraMap];positivity
  intro _ lo hi
- rcases B.minimum_alternative with h|h|h<;> first | lia | omega
+ rcases B.minimum_alternative with h|h|h<;>omega
 
 private theorem uDME (i:I):
   Ndom≠0∧Ndom.rootMultiplicity (BinaryIRSProfile.domain i)=1:=by
@@ -523,7 +523,7 @@ theorem node64 (G₀:PlaceInputs D p q r) (i:I) (liftY:K[X])
   exact uAFe _ _
  intro _ lo hi
  have hc:0≤ufX (D.k i):=by unfold ufX;split_ifs<;>decide
- rcases B.third_term_alternative with h|h|h<;> first | lia | omega
+ rcases B.third_term_alternative with h|h|h<;>omega
 
 variable {x:L} {A T V W J:G} {a H ρ τ y θ:ℤ}
 theorem Ready.test64 (B:Ready x A T V W J a ρ τ y θ)
@@ -1956,7 +1956,7 @@ theorem makeOutside (B:BetaExteriorOrders a H ρ τ y θ γ u)
    unfold betaD at pol
    have e:=B.minimum_alternative
    clear * - e hτ hd y0 hw hc par pol ha hh
-   rcases e with h|h|h<;> first | lia | omega
+   rcases e with h|h|h<;>omega
   ·intro hτ ea er eh
    have y0:=sy (by omega)
    have c:=R (by omega) 0 (by omega) le_rfl (by omega) (by omega)
@@ -1982,11 +1982,11 @@ theorem makeOutside (B:BetaExteriorOrders a H ρ τ y θ γ u)
   ·intro tg de he
    have h0:=sy (by omega)
    clear * - tg de he h0 hw ha hc par hp hd pol
-   rcases par with h|h|h <;> first | lia | omega
+   rcases par with h|h|h <;>omega
   ·intro tg de ea he
    have h0:=sy (by omega)
    clear * - tg de ea he h0 hw ha hc par hp hd pol
-   rcases par with h|h|h <;> first | lia | omega
+   rcases par with h|h|h <;>omega
   ·intro de tg
    by_contra bad
    have pk:=pole tg (by omega)
@@ -2094,7 +2094,7 @@ private theorem dmid (B:BetaNodeOrders 2 a H ρ τ y θ γ u)
   have low:0≤ρ:=by omega
   have hi:ρ≤1:=by omega
   interval_cases ρ<;>omega
- rcases hm with h|h|h<;> first | lia | omega
+ rcases hm with h|h|h<;>omega
 private theorem dsmall (B:BetaNodeOrders 2 a H ρ τ y θ γ u)
  (ht:τ=2∨τ=4) (hr:ρ=0) (hd:8*a+20*ρ-8*τ=8):H≠0:=by
  have hw:=B.wronskian_order
@@ -2102,7 +2102,7 @@ private theorem dsmall (B:BetaNodeOrders 2 a H ρ τ y θ γ u)
  have hy:y=1:=B.source_order.trans (ite_eq_left (by omega))
  have hm:=B.third_term_alternative
  norm_num[ufX,uhx] at hc hm
- rcases hm with h|h|h<;> first | lia | omega
+ rcases hm with h|h|h<;>omega
 theorem makeNode (B:BetaNodeOrders k a H ρ τ y θ γ u) (hk:k≤3)
  (hL:0≤betaNodeL k a ρ τ) (h0:k=0→1≤betaNodeL k a ρ τ)
  (h3:k=3→6≤betaNodeL k a ρ τ) (s3:k=3→a=1) (hi3:k=3→2≤ H)

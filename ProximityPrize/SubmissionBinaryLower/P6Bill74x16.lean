@@ -17,9 +17,7 @@ private abbrev l {α:Type} := @RArray.leaf α
 private abbrev b {α:Type} := @RArray.branch α
 private abbrev q := Formula.le (.num 0)
 private abbrev o := Formula.alt
-private abbrev k := Expr.num
 private abbrev a := Expr.add
-private abbrev m := Expr.mulL
 private abbrev v := Expr.var
 private abbrev s := Gap74.Tree.s
 private abbrev d := Gap74.Tree.d
@@ -153,8 +151,6 @@ private abbrev JBC:=(jU 6361493 0x3fbe307cbe60bc3e3f0b9c98b9e27d47d3f352329)
 private abbrev JBD:=(uBW 0x4f5c99cdf182f749f3c78e2064c882134ea75a8a0641)
 private abbrev JBE:=(uIW 0x3d75af8f661c622e8844f39d4a1e0)
 private abbrev JBF:=(uEW 0x2f9f7f4f8e580bdd9b4471c70c3207b0cd87e3641)
-private theorem bk {c:Context} {g:Store} (i:Nat) (l:known c (follow g i false) → False) (r:known c (follow g i true) → False) (h:known c g):False :=
- (choose h i).elim l r
 private def bKA:=tree85 d (fun i=>[JA,JB,JC,JD,JE,JF,JG,JI,JH,JJ,JK,JL,JM,JN,JO,JP,JQ,JR,JS,JT,JU,JV,JW,JX,JY,JZ].getD i JA) (fun i=>[(uFK),(uAQ),(uIC),(uHR),(uCP),(uBg),(uF1),(uCX),(uAd),((fun t=>jU (t%268435456) (t >>> 28))),(uBH),(s 3 7 19),(uCb),(uOA),(uMf),(uKu),(uCx),(uAm),(uB0),(uBv),(uBP),(uDb),(uWk),(uFb),(uJZ),(uGC),(uQI),(uS0),(uEv),(s 3 8 20),(s 4 7 20),(uCz),(uSL),(uAv),(uR7),(uKo)].getD i (uFK)) (uFK) 6 5 6
 theorem uClB {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 x21 x22 x23 x24 x25 x26 x27 x28 x29 x30 x31 x32 x33:ℤ}
  (r0:bZBg x23 x11)

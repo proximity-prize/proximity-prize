@@ -19,7 +19,6 @@ private abbrev q := Formula.le (.num 0)
 private abbrev o := Formula.alt
 private abbrev k := Expr.num
 private abbrev a := Expr.add
-private abbrev m := Expr.mulL
 private abbrev v := Expr.var
 private abbrev s := Gap74.Tree.s
 private abbrev d := Gap74.Tree.d
@@ -59,8 +58,6 @@ private abbrev Jg:=(d 42 (jU 6296083 0x34f5c4d9c4c261db0d5c113244e33939699c105e5
 private abbrev Jh:=(uL5 0x393278d044006e44e263)
 private abbrev Ji:=(uYN 0x1e13e4042001ca22784c7)
 private abbrev Jj:=(uL6 0x137e48b880ae0984118fc8e446)
-private theorem bk {c:Context} {g:Store} (i:Nat) (l:known c (follow g i false) → False) (r:known c (follow g i true) → False) (h:known c g):False :=
- (choose h i).elim l r
 private def bKA:=tree85 d (fun _=>JA) (fun i=>[(uP),(uCb),((fun t=>jU (t%268435456) (t >>> 28))),(uAI),(s 3 7 18),(s 4 6 7),(s 3 6 21),(s 3 8 23),(s 3 10 18),(s 4 7 8),(s 3 9 18),(s 3 8 18),(uKB),(s 4 6 9),(uNk),(uZY),(s 3 6 20),(s 3 7 19),(uJ8),(uP4),(uFx)].getD i (uP)) (uP) 6 1 5
 theorem uCnR {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 x21 x22 x23 x24 x25 x26 x27:ℤ}
  (r0:bZAz x17 x9)

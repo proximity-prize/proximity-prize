@@ -19,7 +19,6 @@ private abbrev q := Formula.le (.num 0)
 private abbrev o := Formula.alt
 private abbrev k := Expr.num
 private abbrev a := Expr.add
-private abbrev m := Expr.mulL
 private abbrev v := Expr.var
 private abbrev s := Gap74.Tree.s
 private abbrev d := Gap74.Tree.d
@@ -127,8 +126,6 @@ private abbrev JAm:=(uDb 0xbd09080888102e850e04a96018)
 private abbrev JAn:=(uDa 0x43438081060a20492050d91)
 private abbrev JAo:=(uPl 0xe7d5c885878c3e4f1e90f8279)
 private abbrev JAp:=(uAC 0x8341c0208060498a3021)
-private theorem bk {c:Context} {g:Store} (i:Nat) (l:known c (follow g i false) → False) (r:known c (follow g i true) → False) (h:known c g):False :=
- (choose h i).elim l r
 private def bKA:=tree85 d (fun i=>[JA,JB,JC,JD,JE,JF,JG,JH,JI,JJ,JK,JL,JM,JN,JO,JP,JQ,JR,JS,JT,JU,JV,JW,JX,JY,JZ,Ja,Jb].getD i JA) (fun i=>[(uA),((fun t=>jU (t%268435456) (t >>> 28))),(uJf),(s 4 6 8),(uBv),(uDF),(uAm),(uDa),(uA6),(uGW),(uLc),(uBV),(uAG),(uDm),(uIi),(uY4),(uSn),(uIr),(uEJ),(uA9),(uIV),(uBJ),(uPx),(uMA),(uDn),(uCQ),(uDY),(uVS),(uEx),(uCB),(uSY),(uOr),(uAt),(uSC),(uIf),(uST),(uBP),(uIq),(uZ0),(uBm),(uIX),(uOs),(uEH),(uA4),(uDx),(uS4),(uLB),(uVZ),(uC8),(uG7),(uDL),(uDl),(uIW),(s 4 6 13),(uCD),(uEi),(uBz),(uM3),(s 2 7 28),(uBg),(uGX),(s 3 7 25),(uQr),(uJW),(uPw),(uL7),(uAJ),(uAd),(uVt),(uCT),(uB0),(uNh),(uDK),(uSc),(uG8),(uQh),(uDs),(uAV),(uU9),(uCR),(uMB),(uZe),(uIZ),(uCi),(uKn),(uDr),(uYJ),(uPm),(uU8),(uB6),(uAw),(uKg),(uPl)].getD i (uA)) (uA) 7 5 7
 theorem uCl9 {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 x21 x22 x23 x24 x25 x26 x27 x28 x29:ℤ}
  (r0:0≤x21)

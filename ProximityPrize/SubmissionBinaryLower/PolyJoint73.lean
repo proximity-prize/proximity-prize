@@ -18,11 +18,11 @@ def join : Table → Table → Table
  | [],t => t
  | (i,j,a)::s,t => ins i j a (join s t)
 def zoom (i j:ℕ) (a:BF64) (t:Table):Table :=
- t.map fun (u,v,b) => (i+u,j+v,FastBF64.fastMul a b)
+ t.map fun (u,v,b) => (i+u,j+v,a*b)
 def times : Table → Table → Table
  | [],_ => []
  | (i,j,a)::s,t => join (zoom i j a t) (times s t)
-def twice (t:Table):Table:=t.map fun (u,v,b) => (u+u,v+v,FastBF64.fastSq b)
+def twice (t:Table):Table:=t.map fun (u,v,b) => (u+u,v+v,b*b)
 variable {F:Type} [Field F] (η:BF64 →+* F) (x y:F)
 def atPoint : Table → F
  | [] => 0
@@ -57,8 +57,7 @@ theorem zoom_eq (i j:ℕ) (a:BF64) (t:Table) :
  | nil => simp[zoom,atPoint]
  | cons h t ih =>
   obtain ⟨u,v,b⟩:=h
-  change atPoint η x y ((i+u,j+v,FastBF64.fastMul a b)::zoom i j a t)=_
-  rw [FastBF64.fastMul_eq]
+  change atPoint η x y ((i+u,j+v,a*b)::zoom i j a t)=_
   rw[atPoint,atPoint,ih,map_mul,pow_add,pow_add]
   ring
 theorem times_eq (s t:Table) :
@@ -74,8 +73,7 @@ theorem twice_eq [CharP F 2] (s:Table) :
  | nil => simp[twice,atPoint]
  | cons h t ih =>
   obtain ⟨i,j,a⟩:=h
-  change atPoint η x y ((i+i,j+j,FastBF64.fastSq a)::twice t)=_
-  rw [FastBF64.fastSq_eq, _root_.sq]
+  change atPoint η x y ((i+i,j+j,a*a)::twice t)=_
   rw[atPoint,atPoint,ih,map_mul,pow_add,pow_add,add_pow_char _ _ 2]
   ring
 end ProximityPrize.SubmissionBinaryLower.ucG.utT

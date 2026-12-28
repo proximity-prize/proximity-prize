@@ -345,16 +345,6 @@ theorem run_bnd : ∀ (rs : List R) (ws : List Int), bnd (run env rs ws).2.1 (co
     rw [uAHt, combL]
     exact bnd_addL (run_bnd rs ws) (bnd_scaleL w (bnd_nfL r))
 
-theorem uDJz (env' : List Int) : ∀ (rs : List R) (ws : List Int),
-    (run env rs ws).2 = (run env' rs ws).2
-  | [], ws => rfl
-  | r :: rs, [] => rfl
-  | r :: rs, w :: ws => by
-    rw [uAHt, uAHt]
-    have := uDJz env' rs ws
-    simp only [Prod.ext_iff] at this
-    simp [this.1, this.2]
-
 theorem All_cons (r : R) (rs : List R) : All env (r :: rs) = (rden env r ∧ All env rs) := rfl
 
 theorem run_nonneg (envB : List Int) : ∀ (rs : List R) (ws : List Int), All env rs →

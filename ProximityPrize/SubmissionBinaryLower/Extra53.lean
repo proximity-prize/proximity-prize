@@ -1444,6 +1444,12 @@ namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 6000
 structure Band53 (P:ℤ) (z y j c x:ℚ):Prop where
+ joint76x64k0 :P=64→4*z+16384≤y∨1408*j≤2097152+395*y∨((y=4*z+4096∨y=4*z+8192)∧12288≤y∧1792*j≤6291456+277*y)∨(16128<y∧y=4*z+8192)
+ joint76x32k0 :P=32→4*z+4096≤y∨704*j≤2097152+203*y∨(y=4*z+1024∧(32768<y∨896*j≤6291456+149*y))∨y=4*z+2048∨(z=0∧(y=512∨y=1024))
+ joint76x256k0 :P=256→(z=0∨1536<y∨j≤148)
+ joint76x256k1 :P=256→(z=0∨2560<y∨1023*j≤30783+93*y)
+ joint76x256k2 :P=256→(z=0∨3584<y∨1023*j≤30783+108*y)
+ joint76x256k3 :P=256→(z=0∨4608<y∨1023*j≤30783+123*y)
  zn:0≤z
  fine2048:2048≤P→2048*j≤524288+z
  fine512:512≤P→512*j≤524288+z
@@ -1514,7 +1520,7 @@ structure Band53 (P:ℤ) (z y j c x:ℚ):Prop where
  point128x73:P=128→y=1024→c≤256
  eleven73:P=2048→(y=4096∧z=0∧c≤0∧j≤1) ∨ (8192≤y∧c≤0) ∨ 10240≤y
  tight32x74:P=32→y≤20928 ∨ 32768≤y ∨ (7552*j≤2097152+3771*y ∧ (25088≤y ∨ 640*j≤4194304+138*y))
- upper16x74:P=16→34368≤y ∨ 320*j≤2097152+133*y ∧ (y≤17248 ∨ 576*j≤2097152+265*y)
+ joint76x16k0:P=16→36000≤y ∨ 320*j≤2097152+133*y ∧ (y≤17248 ∨ 576*j≤2097152+265*y)
  narrow64x74:P=64→(y≤9856 ∨ 17280≤y ∨ (5*j≤17054+y ∧ 1280*j≤4194304+266*y)) ∧
   (y≤12416 ∨ 14976≤y ∨ 8*j≤17312+2*y ∨ ((y=4*z+2048 ∨ y=4*z+4096) ∧ 7*j≤25794+y) ∨ y=4*z+8192)
  triple64x73:P=64→3*j≤4550+y
@@ -1540,6 +1546,9 @@ structure Band53 (P:ℤ) (z y j c x:ℚ):Prop where
  cut75v7:P=128→z=0∨6656≤y∨512*j≤28735+148*y
  cut75v8:P=64→y≤8192∨4*z+16384≤y∨128*j≤262144+33*y∨((y=4*z+4096∨y=4*z+8192)∧1792*j≤6291456+277*y)∨(16256≤y∧y=4*z+8192)
  cut75v10:P=32→y≤16384∨32768≤y∨4*z+32768≤y∨(y≤21119∧1408*j≤10373120+183*y)∨(21120≤y∧100*j≤245000+37*y)∨(y=4*z+16384∧j≤y-15360)∨(y=4*z+1024∧896*j≤6291456+149*y)
+theorem Band53.upper16x74 {P:ℤ} {z y j c x:ℚ} (band:Band53 P z y j c x)
+ (h:P=16):34368≤y ∨ 320*j≤2097152+133*y ∧ (y≤17248 ∨ 576*j≤2097152+265*y):=
+ (band.joint76x16k0 h).imp_left fun h=>le_trans (by norm_num : (34368:ℚ)≤36000) h
 theorem Band53.uBOe {P:ℤ} {z y j c x:ℚ} (band:Band53 P z y j c x)
  (h:P=128):y≤512 ∨ (y=768∧z=128∧j≤161) ∨ (y=1024∧z≤128∧j≤210) ∨ (y=1280∧z=256∧j≤249) ∨ (y=1536∧z≤256∧j≤316) ∨ (y=1792∧z=384∧j≤350) ∨ (y=2048∧z≤384∧j≤550) ∨ (2304≤y∧2*j+1370≤y∧(y≤3840∨2*j+1460≤y)) ∨ 7936≤y:=by
  rcases band.unp h with a|a|a|a|a|a|⟨r,t,w,_⟩|a|a
@@ -1576,37 +1585,8 @@ theorem Band53.ujm {P:ℤ} {z y j c x:ℚ} (band:Band53 P z y j c x)
  ·exact .inl a
  ·exact .inr (.inl a)
  ·exact .inr (.inr a.1)
-theorem Band53.uD2a {P:ℤ} {z y j c x:ℚ} (band:Band53 P z y j c x)
- (hh:P=32):y≤18624 ∨ 32768≤y ∨ 128*j≤23082+66*y:=by
- rcases band.u8E hh with a|a|⟨_,a|a⟩
- ·exact .inl (by linarith only[a])
- ·exact .inr (.inl a)
- ·exact .inl (by linarith only[a])
- ·exact .inr (.inr a)
-theorem Band53.uD2W {P:ℤ} {z y j c x:ℚ} (band:Band53 P z y j c x)
- (hh:P=32):y≤15744 ∨ 32768≤y ∨ 128*j≤23082+66*y:=by
- rcases band.u8E hh with a|a|⟨_,a|a⟩
- ·exact .inl (by linarith only[a])
- ·exact .inr (.inl a)
- ·exact .inl (by linarith only[a])
- ·exact .inr (.inr a)
 def uwV (P:ℤ):Prop:=P=32∨P=64∨P=128∨P=256∨P=512∨P=1024∨P=2048
 
-theorem Band53.uCdY {P:ℤ} {z y j c x:ℚ}
- (band:Band53 P z y j c x) (level:uwV P) (big:256≤P):
- 2*j≤y ∨ 4096≤y:=by
- have zn:=band.zn
- have mn:=band.mn;unfold uwV at level;rcases level with hp|hp|hp|hp|hp|hp|hp;omega;omega;omega;rcases band.p256 hp with ⟨a,b,_⟩|⟨a,b,_⟩|⟨a,b⟩|⟨a,_,b⟩|⟨a,_,b⟩|⟨a,_⟩|a;left;linarith only[a,b];left;linarith only[a,b];left;linarith only[a,b];left;linarith only[a,b];left;linarith only[a,b];exact Or.inr a;right;linarith only[a];rcases band.p512 hp with ⟨a,b,_⟩|⟨a,b,_⟩|⟨a,b⟩|⟨a,_⟩|a;left;linarith only[a,b];left;linarith only[a,b];left;linarith only[a,b];right;linarith only[a];right;linarith only[a];rcases band.p1024 hp with ⟨a,b,_⟩|a;left;linarith only[a,b];exact Or.inr a;rw[hp] at mn;norm_num at mn;right;linarith only[zn,mn]
-theorem Band53.uD2h {P:ℤ} {z y j c x:ℚ}
- (band:Band53 P z y j c x) (level:uwV P) (hp:128≤P):
- 2*j≤y+300 ∨ 6400≤y:=by
- have zn:=band.zn
- have mn:=band.mn
- have rg:P=128 ∨ 256≤P:=by unfold uwV at level;omega
- rcases rg with h128|big;rcases band.p128 h128 with ⟨a,b,_⟩|⟨a,b,_⟩|⟨a,b⟩|⟨_,_,b⟩|⟨_,_,b,_⟩|a;left;linarith only[a,b];left;linarith only[a,b];left;linarith only[a,b];left;linarith only[b];left;linarith only[b,zn];exact Or.inr a
- have f:=band.fine256 big
- have pp:256≤(P:ℚ):=by exact_mod_cast big
- left;rcases band.uCdY level big with h|h;linarith only[h];linarith only[h,pp,mn,f]
 theorem Band53.cut32 {z y j c x:ℚ} (band:Band53 32 z y j c x):
  y≤5504 ∨ (5568≤y ∧ 640*j≤2097152+261*y) ∨ 20*j≤11*y ∨ 32768≤y:=by
  rcases band.band66 rfl with h|h|h
@@ -1638,8 +1618,20 @@ theorem band53 {H z y j c x:ℤ} (caps:ucG.Joint53 H z y j) (extra:H=32→y=2048
   Band53 (min H 2048) z y j c x:=by
  have hle:=min_le_left H 2048
  have mb:4*z+2*min H 2048≤y:=by omega
- refine ⟨by exact_mod_cast zn,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,by exact_mod_cast mb,by exact_mod_cast caps.direct,
+ refine ⟨?_,?_,?_,?_,?_,?_,by exact_mod_cast zn,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,by exact_mod_cast mb,by exact_mod_cast caps.direct,
   by exact_mod_cast cc,by exact_mod_cast xx,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_⟩
+ ·intro hh
+  exact_mod_cast (caps.joint64_76 (by omega))
+ ·intro hh
+  exact_mod_cast (caps.joint32_76 (by omega))
+ ·intro hh
+  exact_mod_cast (caps.joint256_76 (by omega)).1
+ ·intro hh
+  exact_mod_cast (caps.joint256_76 (by omega)).2.1
+ ·intro hh
+  exact_mod_cast (caps.joint256_76 (by omega)).2.2.1
+ ·intro hh
+  exact_mod_cast (caps.joint256_76 (by omega)).2.2.2
  ·intro hp
   exact_mod_cast caps.fine2048 (by omega)
  ·intro hp
@@ -2030,7 +2022,7 @@ local notation "E" => FractionRing K[X]
 variable {D:ubN} {s:ubh D} {p q:K[X]} {R T:E}
 theorem uAXL (A:NativeAlphaData s p q R T)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
-  (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<525072)
+  (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<527182)
   (j:ℕ) (J e:K[X]) (gd:A.secondG B=J^(2^j)) (ed:B.den=e^(2^j)) (sites:Finset L):
   let H:=((2^j:ℕ):ℤ)
   let z:ℤ:=B.den.natDegree
@@ -2388,11 +2380,3 @@ def uAYs (P:ℤ) (db dt back δ degR zDen degK degU degY nLow nOne nThree:ℚ):P
   819739617974784+340692436*zDen+2447370217*degY+4557541784*db+2630532372*dt+884334496*δ+3308613096*nThree+1123731568*nOne≤568298260*degK+1614476876*degU+669871868*degR+4000002048*nLow+15067628*back) ∧
   (0≤8*zDen+2*degK-4*degU-4*degR →
   819739617974784-987934508*zDen+2447370217*degY+4557541784*db+2630532372*dt+884334496*δ+3308613096*nThree+1123731568*nOne≤900454996*degK+950163404*degU+5558396*degR+4000002048*nLow+15067628*back)))
-def uBRb (db dt back δ degR zDen degK degU degY nLow nOne nThree a:ℚ) (boost:ℚ:=0):Prop:=
- (uAYj db dt back δ degR zDen degK degU degY nLow nOne nThree ∧
-  uADP 16 db dt back δ degR zDen degK degU degY nLow nOne nThree a boost) ∨
-  (∃ (m:Mode53) (P:ℤ),m≠.even∧uwV P ∧
-  (m=.g → uAYs P db dt back δ degR zDen degK degU degY nLow nOne nThree ∧
-   uADP P db dt back δ degR zDen degK degU degY nLow nOne nThree a boost) ∧
-  upH m P db dt back δ degR zDen degK degU degY nLow nOne nThree a ∧
-  (m≠.g → uARa m P db dt back δ degR zDen degK degU degY nLow nOne nThree a boost))

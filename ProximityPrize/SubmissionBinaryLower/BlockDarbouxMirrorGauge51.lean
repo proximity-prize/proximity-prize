@@ -739,8 +739,8 @@ def usW (D:ubN) (P Q:K[X]) (B:ℕ) (v:L) :=
 def utK (D:ubN) (P Q:K[X]) (B:ℕ) (v:L) (plan:Bool) :=
  ucH.uco.Grove.earned plan (hit51 D P Q v) (r51 D P Q v) (usW D P Q B v)
 def area51 (S:ubh D) (i:I):ℕ :=
- (if D.k i=0 then 1260 else if D.k i=1 then 1324 else
-  if D.k i=3 then 2533 else if i∈off S then 1852 else 1755)
+ (if D.k i=0 then 1252 else if D.k i=1 then 1316 else
+  if D.k i=3 then 2543 else if i∈off S then 1856 else 1755)
 def u1j (S:ubh D) (v:L):ℕ :=
  if e:∃i:I,x i=v then area51 S e.choose else 0
 theorem uAp8 (S:ubh D) (i:I):u1j S (x i)=area51 S i:=by
@@ -923,8 +923,8 @@ theorem one_site (ct:ChartNative47 D) (S:ubh D) (k:∀i,D.k i≤3) (B:ℕ)
   (graph:∀j∈U,eval₂RingHom φ (φ (P j)/φ (Q j)) D.f0 =
      eval₂RingHom φ (φ (P j)/φ (Q j)) D.f1*d.d1 (φ (P j)/φ (Q j)))
   (load:Draw51 dL):
-  ∃a:Bool→ _root_.ProximityPrize.SubmissionBinaryLower.ucH.uco.Grove.Rack L,13*(a false).cost+12*(a true).cost≤
-   25*(u1j S v+64*rootMultiplicity v (uho D)) ∧
+  ∃a:Bool→ _root_.ProximityPrize.SubmissionBinaryLower.ucH.uco.Grove.Rack L,29*(a false).cost+21*(a true).cost≤
+   50*(u1j S v+64*rootMultiplicity v (uho D)) ∧
     ∀j∈U,uBQN D (P j) (Q j) B v a dL:=by
   obtain ⟨grid,z,hh,stamp⟩:=target D v
   obtain ⟨g,an,hp,rn,e,gf,gh,b⟩:=uArd ct v z U P Q B qn c cap
@@ -1011,7 +1011,7 @@ theorem fill (ct:ChartNative47 D) (S:ubh D) (k:∀i,D.k i≤3) (B:ℕ)
      eval₂RingHom φ (φ (P j)/φ (Q j)) D.f1*d.d1 (φ (P j)/φ (Q j)))
   (load:Draw51 dL):
   ∃F:Bool→ u9q,
-   13*(F false).cost+12*(F true).cost≤25*∑v∈W,(u1j S v+64*rootMultiplicity v (uho D)) ∧
+   29*(F false).cost+21*(F true).cost≤50*∑v∈W,(u1j S v+64*rootMultiplicity v (uho D)) ∧
    (∀j∈U,∀v∈W,uATC D (P j) (Q j) B v) ∧
    (∀j∈U,∀plan,(F plan).provided D.f1 D.f0 r dL (φ (P j)/φ (Q j))
     (∑v∈W,utK D (P j) (Q j) B v plan) (∑v∈W,usW D (P j) (Q j) B v)):=by

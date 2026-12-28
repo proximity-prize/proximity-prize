@@ -5,12 +5,13 @@ namespace ProximityPrize.SubmissionBinaryLower.T60
 open ucl
 
 def uAQx (x:ℕ→ℚ) (db dp dt:ℚ) : Prop :=
- 27*db+16*dp-32*dt≤9*(x 10/2)+7*uDegree x-2*yDegree x-2*(qDegree x-x 14)-9*qDegree x+17*(x 4+x 5)-22*x 6+2*x 9
+ 27*db+16*dp-32*dt≤9*(x 10/2)+7*uDegree x-2*yDegree x-2*(qDegree x-x 14)-9*qDegree x+17*(x 4+x 5)-22*x 6+2*x 9 ∧
+ 0≤7*(x 10/2)+7*uDegree x-6*yDegree x-3*(qDegree x-x 14)-7*qDegree x+48*(x 4+x 5)-8*x 5-20*x 6+3*x 9+35*((x 18-x 19)/2)
 
 def uAQq (x:ℕ→ℚ) (db dp dt:ℚ) : Prop :=
  1676*db+985*dp-24*dt≤522*(x 10/2)+463*uDegree x-140*yDegree x-169*(qDegree x-x 14)-422*qDegree x+1219*(x 4+x 5)-1198*x 6+
   264*(x 16-(x 17-x 19)/2-1)+2229*(8+yDegree x/128+(x 18-x 19)/32) ∧
- 0≤12*(x 10/2)+11*uDegree x-7*yDegree x-13*(qDegree x-x 14)-7*qDegree x+16*(x 4+x 5)+16*x 5-16*x 6+3*(x 16-(x 17-x 19)/2-1)+120*(8+yDegree x/128+(x 18-x 19)/32)+16*((x 18-x 19)/2)+3*db-24*dp-14*dt+9*(2*uDegree x-x 9)
+ 0≤7*(x 10/2)+14*uDegree x-7*yDegree x-16*(qDegree x-x 14)-6*qDegree x+32*(x 4+x 5)+22*x 5-32*x 6+5*(x 16-(x 17-x 19)/2-1)+196*(8+yDegree x/128+(x 18-x 19)/32)+13*((x 18-x 19)/2)+6*db-4*dp-10*dt+13*(2*uDegree x-x 9)
 
 def uAYo (x:ℕ→ℚ) : Prop :=
  0≤201*(x 10/2)+86*uDegree x-85*yDegree x-68*(qDegree x-x 14)-101*qDegree x+(0)+389*(x 4+x 5)-13*x 5-573*x 6+78*(x 16-(x 17-x 19)/2-1)+(2229*(8+yDegree x/128+(x 18-x 19)/32))+88*x 23 ∧
@@ -24,18 +25,22 @@ variable {x:ℕ→ℚ} {z:ℚ} {i b v k t e w g a z0 c d h p:ℤ} {db dp dt:ℕ}
 
 theorem uCTu (ac:Account x z i b v k t e w g a z0 c)
   (dn:d≤0) (pay:27*(db:ℤ)+16*dp-32*dt≤9*k+7*(2*t+e)-2*e-2*(g-w)-9*g+17*i-22*v+9*d+2*h)
-  (hi:(h:ℚ)≤x 9) : uAQx x db dp dt:=by
+  (hi:(h:ℚ)≤x 9)
+  (extra:0≤7*k+7*(2*t+e)-6*e-3*(g-w)-7*g+48*i-8*b-20*v+7*d+3*h+35*p)
+  (den:(p:ℚ)=(x 18-x 19)/2) : uAQx x db dp dt:=by
   have dn:=Int.cast_le (R:=ℚ).mpr dn
   have pay:=Int.cast_le (R:=ℚ).mpr pay
-  push_cast at dn pay
-  unfold uAQx
-  linarith only[ac.ii,ac.iv,ac.ik,ac.ir,ac.ie,ac.iw,ac.ig,hi,dn,pay]
+  have extra:=Int.cast_le (R:=ℚ).mpr extra
+  push_cast at dn pay extra
+  constructor
+  ·linarith only[ac.ii,ac.iv,ac.ik,ac.ir,ac.ie,ac.iw,ac.ig,hi,dn,pay]
+  ·linarith only[ac.ii,ac.ib,ac.iv,ac.ik,ac.ir,ac.ie,ac.iw,ac.ig,hi,dn,extra,den]
 
 theorem uCEA {h1 h2 L M:ℤ} (ac:Account x z i b v k t e w g a z0 c)
   (dn:d≤0) (pay:1676*(db:ℤ)+985*dp-24*dt≤522*k+463*(2*t+e)-140*e-169*(g-w)-422*g+1219*i-1198*v+322*d+264*p+h)
   (hi:(h:ℚ)≤2229*(8+yDegree x/128+(x 18-x 19)/32))
   (hp:(p:ℚ)≤x 16-(x 17-x 19)/2-1)
-  (pc:0≤12*k+11*(2*t+e)-7*e-13*(g-w)-7*g+16*i+16*b-16*v+4*d+3*p+120*h1+16*L+4*h2+3*db-24*dp-14*dt+9*(2*(2*t+e)-M))
+  (pc:0≤7*k+14*(2*t+e)-7*e-16*(g-w)-6*g+32*i+22*b-32*v+7*d+5*p+196*h1+13*L+6*db-4*dp-10*dt+13*(2*(2*t+e)-M))
   (hi1:(h1:ℚ)≤8+yDegree x/128+(x 18-x 19)/32) (hi2:h2≤0)
   (hl:(L:ℚ)=(x 18-x 19)/2) (hm:(M:ℚ)=x 9) : uAQq x db dp dt:=by
   have dn:=Int.cast_le (R:=ℚ).mpr dn

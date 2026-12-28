@@ -38,460 +38,460 @@ namespace ProximityPrize.SubmissionBinaryLower.T60
 open ugh
 variable {i b v k r e w g a z u n D ht tw height h c y:ℤ}
 theorem R75x77 (ft:Frame 2 0 i b v k r e w g a z u n D) (mid:Middle69 i v k r e w g a):
- 0 ≤ (162000009)*i+(30548997)*b+(-149454771)*v+(72998221)*k+(54000008)*r+(18998218)*e+(-16003566)*w+(-72998215)*g+(13008915)*(a-a%2)+(72998217)*D+(16003566)*(g-g%8)+(45016047)*(if 0<g then e else 0) := by
- obtain ⟨⟨ii,bi,bn,vn,iv,en,eu,er,rn,ki,so⟩,an,zn,gd,zd,ord,lo,cs⟩ := ft
- obtain ⟨sh,mth,msm,ml⟩ := mid
+ 0 ≤ (162000009)*i+(30548997)*b+(-149454771)*v+(72998221)*k+(54000008)*r+(18998218)*e+(-16003566)*w+(-72998215)*g+(13008915)*(a-a%2)+(72998217)*D+(16003566)*(g-g%8)+(45016047)*(if 0<g then e else 0):=by
+ obtain ⟨⟨ii,bi,bn,vn,iv,en,eu,er,rn,ki,so⟩,an,zn,gd,zd,ord,lo,cs⟩:=ft
+ obtain ⟨sh,mth,msm,ml⟩:=mid
  norm_num at cs ord gd zd
 
  by_contra! bad
  rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,far|near|high⟩
- ·have mt := mth g0
-  have mz:¬(r=1 ∧ w=1) := fun p=>msm g0 p.1 p.2
-  have rr0:0 ≤ i := by clear * - ii;omega
-  have rr1:0 ≤ b := by clear * - bn;omega
-  have rr4:i+v ≤ 1 := by clear * - iv;omega
-  have rr5:0 ≤ e := by clear * - en;omega
-  have rr6:e ≤ 1 := by clear * - eu;omega
-  have rr7:0 ≤ r := by clear * - rn;omega
-  have rr8:0 ≤ k+i := by clear * - ki;omega
-  have rr9:4*v-3*i+b ≤ 2*k-w := by clear * - so;omega
-  have rr10:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e := by clear * - er;omega
-  have rr11:0 ≤ a := by clear * - an;omega
-  have rr14:1*(u-z) ≤ k-r+w ∧ k-r+w ≤ 1*(u-z) := by clear * - ord zd;omega
-  have rr15:-1 ≤ D := by clear * - lo;omega
-  have rr16:2*((u-z)/2)-(u-z) ≤ D := by clear * - lo zd;omega
-  have rr17:2*((u-z)/2) ≤ (u-z) ∧ (u-z) ≤ 2*((u-z)/2)+1 := by clear * - ii zd;omega
-  have rr18:a+2*g-2*w ≤ k ∨ r-2*w ≤ 2*k := by clear * - sh;omega
-  have rr20:0 ≤ g ∧ g ≤ 0 := by clear * - g0;omega
-  have rr21:w ≤ r+i := by clear * - wi;omega
-  have rr23:v ≤ 0 ∨ 2 ≤ r ∧ w ≤ 0 := by clear * - z3 vn ii iv;omega
-  have rr25:r-k-w ≤ 1*D ∨ k-r+w ≤ 1*D := by clear * - zl;omega
-  have rr27:r ≤ 0 ∨ 2 ≤ r ∨ w ≤ 0 ∨ 2 ≤ w := by clear * - mz;omega
-  have rr28:8*(g/8) ≤ g ∧ g ≤ 8*(g/8)+4 := by clear * - gd;omega
-  have rr29:2*(a/2) ≤ a ∧ a ≤ 2*(a/2)+1 := by clear * - an;omega
-  have rr30:1+(162000009)*i+(30548997)*b+(-149454771)*v+(72998221)*k+(54000008)*r+(18998218)*e+(-16003566)*w+(-72998215)*g+(13008915)*(2*(a/2))+(72998217)*D+(16003566)*(8*(g/8))+(45016047)*0 ≤ 0 := by clear * - bad g0;simp only [g0,lt_self_iff_false,if_false] at bad;omega
-  obtain rr18|rr18 := rr18
-  ·obtain rr25|rr25 := rr25
-   ·obtain hh4|hh4 := lt_or_ge (g/8) (0:ℤ)
-    ·linarith only[hh4,rr20,rr28]
-    ·obtain hh5|hh5 := lt_or_ge (a/2) (0:ℤ)
-     ·linarith only[hh5,rr11,rr29]
-     ·obtain hh6|hh6 := lt_or_ge v (1:ℤ)
-      ·linarith only[hh4,hh5,hh6,rr0,rr1,rr11,rr18,rr20,rr21,rr25,rr30,rr5,rr7]
-      ·obtain rr23|rr23 := rr23
-       ·linarith only[hh6,rr23]
-       ·linarith only[hh4,hh5,rr0,rr1,rr20,rr23,rr25,rr30,rr4,rr5,rr9]
-   ·obtain hh4|hh4 := lt_or_ge (g/8) (0:ℤ)
-    ·linarith only[hh4,rr20,rr28]
-    ·obtain hh5|hh5 := lt_or_ge ((u-z)/2) (0:ℤ)
-     ·obtain hh6|hh6 := lt_or_ge ((r-e)/2) (1:ℤ)
-      ·obtain hh7|hh7 := lt_or_ge (a/2) (0:ℤ)
-       ·linarith only[hh7,rr11,rr29]
-       ·linarith only[hh4,hh5,hh6,hh7,rr0,rr1,rr10,rr11,rr14,rr17,rr18,rr20,rr25,rr30,rr8,rr9]
-      ·linarith only[hh4,hh6,rr0,rr1,rr10,rr11,rr15,rr18,rr20,rr29,rr30,rr4,rr5,rr9]
-     ·obtain hh6|hh6 := lt_or_ge ((r-e)/2) (1:ℤ)
-      ·obtain rr27|rr27|rr27|rr27 := rr27
-       ·obtain hh8|hh8 := lt_or_ge ((u-z)/2) (1:ℤ)
-        ·obtain hh9|hh9 := lt_or_ge (a/2) (0:ℤ)
-         ·linarith only[hh9,rr11,rr29]
-         ·linarith only[hh4,hh5,hh9,rr0,rr1,rr11,rr14,rr16,rr18,rr20,rr25,rr30,rr5,rr8,rr9]
-        ·linarith only[hh4,hh8,rr0,rr1,rr11,rr14,rr17,rr20,rr25,rr29,rr30,rr4,rr5,rr7,rr9]
-       ·linarith only[hh6,rr10,rr27,rr6]
-       ·obtain hh8|hh8 := lt_or_ge (a/2) (0:ℤ)
-        ·linarith only[hh8,rr11,rr29]
-        ·linarith only[hh4,hh5,hh8,rr0,rr1,rr11,rr14,rr16,rr18,rr20,rr25,rr30,rr5,rr8,rr9]
-       ·linarith only[hh4,hh6,rr1,rr10,rr11,rr20,rr25,rr27,rr29,rr30,rr4,rr5,rr8,rr9]
-      ·linarith only[hh4,hh5,hh6,rr0,rr1,rr10,rr11,rr14,rr16,rr20,rr25,rr29,rr30,rr4,rr5,rr9]
-  ·obtain rr25|rr25 := rr25
-   ·obtain hh4|hh4 := lt_or_ge (g/8) (0:ℤ)
-    ·linarith only[hh4,rr20,rr28]
-    ·obtain hh5|hh5 := lt_or_ge (a/2) (0:ℤ)
-     ·linarith only[hh5,rr11,rr29]
-     ·obtain hh6|hh6 := lt_or_ge v (1:ℤ)
-      ·linarith only[hh4,hh5,hh6,rr0,rr1,rr20,rr21,rr25,rr30,rr5,rr7,rr9]
-      ·obtain rr23|rr23 := rr23
-       ·linarith only[hh6,rr23]
-       ·linarith only[hh4,hh5,rr0,rr1,rr20,rr23,rr25,rr30,rr4,rr5,rr9]
-   ·obtain hh4|hh4 := lt_or_ge (g/8) (0:ℤ)
-    ·linarith only[hh4,rr20,rr28]
-    ·obtain hh5|hh5 := lt_or_ge ((u-z)/2) (0:ℤ)
-     ·linarith only[hh4,hh5,rr0,rr1,rr11,rr14,rr17,rr18,rr20,rr25,rr29,rr30,rr4,rr5,rr9]
-     ·obtain hh6|hh6 := lt_or_ge (a/2) (0:ℤ)
-      ·linarith only[hh6,rr11,rr29]
-      ·obtain hh7|hh7 := lt_or_ge v (1:ℤ)
-       ·linarith only[hh4,hh6,hh7,rr0,rr1,rr18,rr20,rr25,rr30,rr5,rr7,rr9]
-       ·obtain rr23|rr23 := rr23
-        ·linarith only[hh7,rr23]
-        ·linarith only[hh4,hh5,hh6,rr0,rr1,rr14,rr16,rr20,rr23,rr25,rr30,rr4,rr5,rr9]
- ·have gpos:0<g := by omega
-  have rr0:0 ≤ i := by clear * - ii;omega
-  have rr1:0 ≤ b := by clear * - bn;omega
-  have rr2:b ≤ i := by clear * - bi;omega
-  have rr3:0 ≤ v := by clear * - vn;omega
-  have rr4:i+v ≤ 1 := by clear * - iv;omega
-  have rr5:0 ≤ e := by clear * - en;omega
-  have rr6:e ≤ 1 := by clear * - eu;omega
-  have rr7:0 ≤ r := by clear * - rn;omega
-  have rr8:0 ≤ k+i := by clear * - ki;omega
-  have rr9:4*v-3*i+b ≤ 2*k-w := by clear * - so;omega
-  have rr10:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e := by clear * - er;omega
-  have rr11:0 ≤ a := by clear * - an;omega
-  have rr12:0 ≤ z := by clear * - zn;omega
-  have rr13:z ≤ 4*(z/4) ∧ 4*(z/4) ≤ z := by clear * - zd;omega
-  have rr14:1*u ≤ z+k-r+w ∧ z+k-r+w ≤ 1*u := by clear * - ord;omega
-  have rr15:-1 ≤ D := by clear * - lo;omega
-  have rr16:2*(u/2)-u ≤ D := by clear * - lo;omega
-  have rr17:2*(u/2) ≤ u ∧ u ≤ 2*(u/2)+1 := by clear * - ii;omega
-  have rr18:a+2*g-2*w ≤ k ∨ r-2*w ≤ 2*k := by clear * - sh;omega
-  have rr20:4 ≤ g := by clear * - ge gd;omega
-  have rr21:4*(g/4) ≤ g ∧ g ≤ 4*(g/4) := by clear * - gd;omega
-  have rr22:0 ≤ z ∧ z ≤ 0 := by clear * - zz;omega
-  have rr23:v ≤ e := by clear * - ve ii iv en;omega
-  have rr24:g ≤ r := by clear * - far;omega
-  have rr25:2*g ≤ w+r ∨ 2*g-i ≤ r := by clear * - far;omega
-  have rr27:w ≤ r+i ∨ w ≤ 2*g+a-r ∧ 2*g+a-r ≤ w := by clear * - far;omega
-  have rr28:w ≤ 2*r+i := by clear * - far;omega
-  have rr29:8*(g/8) ≤ g ∧ g ≤ 8*(g/8)+4 := by clear * - gd;omega
-  have rr30:2*(a/2) ≤ a ∧ a ≤ 2*(a/2)+1 := by clear * - an;omega
-  have rr31:1+(162000009)*i+(30548997)*b+(-149454771)*v+(72998221)*k+(54000008)*r+(18998218)*e+(-16003566)*w+(-72998215)*g+(13008915)*(2*(a/2))+(72998217)*D+(16003566)*(8*(g/8))+(45016047)*e ≤ 0 := by clear * - bad gpos;simp only [if_pos gpos] at bad;omega
-  obtain rr18|rr18 := rr18
-  ·obtain rr25|rr25 := rr25
-   ·obtain hh4|hh4 := lt_or_ge (u/2) (2:ℤ)
-    ·obtain hh5|hh5 := lt_or_ge ((r-e)/2) (3:ℤ)
-     ·obtain hh6|hh6 := lt_or_ge (a/2) (0:ℤ)
-      ·linarith only[hh6,rr11,rr30]
-      ·obtain hh7|hh7 := lt_or_ge (u/2) (1:ℤ)
-       ·obtain hh8|hh8 := lt_or_ge e (1:ℤ)
-        ·obtain hh9|hh9 := lt_or_ge i (1:ℤ)
-         ·linarith only[hh5,hh7,hh8,hh9,rr1,rr10,rr12,rr14,rr17,rr20,rr25,rr3,rr9]
-         ·obtain hh10|hh10 := lt_or_ge k (1:ℤ)
-          ·linarith only[hh10,rr1,rr11,rr18,rr20,rr3,rr4,rr9]
-          ·linarith only[hh10,hh5,hh6,hh7,hh8,hh9,rr1,rr10,rr12,rr14,rr15,rr17,rr23,rr24,rr29,rr31]
-        ·linarith only[hh6,hh7,hh8,rr0,rr1,rr12,rr14,rr15,rr17,rr20,rr25,rr29,rr3,rr31,rr9]
-       ·obtain rr27|rr27 := rr27
-        ·obtain hh9|hh9 := lt_or_ge (g/4) (2:ℤ)
-         ·obtain hh10|hh10 := lt_or_ge ((r-e)/2) (2:ℤ)
-          ·linarith only[hh10,rr10,rr20,rr24,rr6]
-          ·obtain hh11|hh11 := lt_or_ge v (1:ℤ)
-           ·linarith only[hh11,hh5,hh6,hh7,rr0,rr1,rr10,rr14,rr16,rr22,rr23,rr24,rr27,rr29,rr31,rr9]
-           ·linarith only[hh10,hh11,hh6,hh7,hh9,rr0,rr1,rr10,rr14,rr15,rr16,rr21,rr22,rr23,rr29,rr31,rr9]
-         ·linarith only[hh5,hh9,rr10,rr21,rr24,rr6]
-        ·obtain hh9|hh9 := lt_or_ge D (0:ℤ)
-         ·obtain hh10|hh10 := lt_or_ge k (3:ℤ)
-          ·obtain hh11|hh11 := lt_or_ge i (1:ℤ)
-           ·linarith only[hh10,hh11,hh7,hh9,rr1,rr14,rr16,rr20,rr22,rr24,rr3,rr9]
-           ·linarith only[hh11,hh7,rr1,rr14,rr15,rr16,rr20,rr22,rr23,rr24,rr27,rr29,rr30,rr31,rr5,rr9]
-          ·obtain hh11|hh11 := lt_or_ge ((r-e)/2) (2:ℤ)
-           ·linarith only[hh11,rr10,rr20,rr24,rr6]
-           ·obtain hh12|hh12 := lt_or_ge (g/4) (2:ℤ)
-            ·obtain hh13|hh13 := lt_or_ge v (1:ℤ)
-             ·linarith only[hh10,hh13,hh4,hh5,hh6,rr0,rr1,rr10,rr12,rr14,rr15,rr17,rr23,rr24,rr29,rr31]
-             ·linarith only[hh11,hh12,hh13,hh6,hh7,rr0,rr1,rr10,rr14,rr15,rr16,rr21,rr22,rr23,rr29,rr31,rr9]
-            ·linarith only[hh12,hh5,rr10,rr21,rr24,rr6]
-         ·linarith only[hh6,hh9,rr0,rr1,rr20,rr23,rr24,rr25,rr29,rr31,rr5,rr9]
-     ·obtain hh6|hh6 := lt_or_ge (g/4) (2:ℤ)
-      ·linarith only[hh5,hh6,rr0,rr1,rr10,rr11,rr15,rr18,rr21,rr23,rr29,rr30,rr31,rr5,rr9]
-      ·linarith only[hh4,hh6,rr0,rr1,rr11,rr12,rr14,rr15,rr17,rr21,rr25,rr29,rr3,rr30,rr31,rr5,rr9]
-    ·obtain rr27|rr27 := rr27
-     ·linarith only[hh4,rr0,rr1,rr11,rr14,rr15,rr16,rr22,rr23,rr25,rr27,rr29,rr30,rr31,rr6,rr9]
-     ·obtain hh6|hh6 := lt_or_ge (a/2) (1:ℤ)
-      ·obtain hh7|hh7 := lt_or_ge ((r-e)/2) (2:ℤ)
-       ·linarith only[hh7,rr10,rr20,rr24,rr6]
-       ·linarith only[hh4,hh6,hh7,rr0,rr1,rr10,rr14,rr15,rr16,rr22,rr23,rr24,rr27,rr29,rr30,rr31,rr9]
-      ·linarith only[rr0,rr1,rr2,rr3,rr4,rr5,rr6,rr7,rr8,rr9,rr10,rr11,rr12,rr13,rr14,rr15,rr16,rr17,rr20,rr21,rr22,rr23,rr24,rr28,rr29,rr30,rr31,rr18,rr25,hh4,rr27,hh6]
-   ·linarith only[rr0,rr1,rr11,rr15,rr18,rr20,rr23,rr25,rr29,rr30,rr31,rr5,rr9]
-  ·obtain rr25|rr25 := rr25
-   ·obtain hh4|hh4 := lt_or_ge (u/2) (2:ℤ)
-    ·obtain hh5|hh5 := lt_or_ge ((r-e)/2) (3:ℤ)
-     ·obtain hh6|hh6 := lt_or_ge (a/2) (0:ℤ)
-      ·linarith only[hh6,rr11,rr30]
-      ·obtain rr27|rr27 := rr27
-       ·obtain hh8|hh8 := lt_or_ge (u/2) (1:ℤ)
-        ·obtain hh9|hh9 := lt_or_ge e (1:ℤ)
-         ·obtain hh10|hh10 := lt_or_ge i (1:ℤ)
-          ·linarith only[hh10,hh5,hh8,hh9,rr1,rr10,rr12,rr14,rr17,rr20,rr25,rr3,rr9]
-          ·obtain hh11|hh11 := lt_or_ge (u/2) (0:ℤ)
-           ·linarith only[hh11,hh5,hh9,rr1,rr10,rr12,rr14,rr17,rr20,rr25,rr3,rr4,rr9]
-           ·obtain hh12|hh12 := lt_or_ge D (0:ℤ)
-            ·obtain hh13|hh13 := lt_or_ge k (1:ℤ)
-             ·linarith only[hh11,hh12,hh13,rr1,rr14,rr16,rr20,rr22,rr24,rr3,rr4,rr9]
-             ·linarith only[hh10,hh13,hh5,hh6,hh8,rr1,rr10,rr12,rr14,rr15,rr17,rr23,rr24,rr29,rr31,rr4]
-            ·linarith only[hh10,hh12,hh6,rr1,rr20,rr23,rr24,rr25,rr29,rr31,rr5,rr9]
-         ·linarith only[hh6,hh8,hh9,rr0,rr1,rr12,rr14,rr15,rr17,rr20,rr25,rr29,rr3,rr31,rr9]
-        ·obtain hh9|hh9 := lt_or_ge ((r-e)/2) (2:ℤ)
-         ·linarith only[hh9,rr10,rr20,rr24,rr6]
-         ·obtain hh10|hh10 := lt_or_ge v (1:ℤ)
-          ·linarith only[hh10,hh5,hh6,hh8,rr0,rr1,rr10,rr14,rr16,rr22,rr23,rr25,rr27,rr29,rr31,rr9]
-          ·linarith only[hh10,hh4,hh6,hh9,rr0,rr1,rr10,rr12,rr14,rr15,rr17,rr23,rr25,rr29,rr31,rr9]
-       ·obtain hh8|hh8 := lt_or_ge k (3:ℤ)
-        ·obtain hh9|hh9 := lt_or_ge (u/2) (1:ℤ)
-         ·obtain hh10|hh10 := lt_or_ge e (1:ℤ)
-          ·obtain hh11|hh11 := lt_or_ge i (1:ℤ)
-           ·linarith only[hh10,hh11,hh5,hh9,rr1,rr10,rr12,rr14,rr17,rr20,rr25,rr3,rr9]
-           ·obtain hh12|hh12 := lt_or_ge k (1:ℤ)
-            ·linarith only[hh10,hh12,hh5,rr1,rr10,rr20,rr25,rr3,rr4,rr9]
-            ·linarith only[hh11,hh12,hh5,hh6,hh9,rr1,rr10,rr12,rr14,rr15,rr17,rr23,rr24,rr29,rr31,rr4]
-          ·linarith only[hh10,hh6,hh9,rr0,rr1,rr12,rr14,rr15,rr17,rr20,rr25,rr29,rr3,rr31,rr9]
-         ·obtain hh10|hh10 := lt_or_ge i (1:ℤ)
-          ·linarith only[hh10,hh6,hh8,hh9,rr1,rr14,rr16,rr20,rr22,rr24,rr29,rr3,rr31,rr5,rr9]
-          ·linarith only[hh10,hh9,rr1,rr14,rr15,rr16,rr20,rr22,rr23,rr24,rr27,rr29,rr30,rr31,rr5,rr9]
-        ·obtain hh9|hh9 := lt_or_ge (g/4) (2:ℤ)
-         ·obtain hh10|hh10 := lt_or_ge ((r-e)/2) (2:ℤ)
-          ·linarith only[hh10,rr10,rr20,rr24,rr6]
-          ·obtain hh11|hh11 := lt_or_ge v (1:ℤ)
-           ·linarith only[hh11,hh4,hh5,hh6,hh8,rr0,rr1,rr10,rr12,rr14,rr15,rr17,rr23,rr24,rr29,rr31]
-           ·linarith only[hh10,hh11,hh6,hh9,rr0,rr1,rr10,rr15,rr21,rr23,rr25,rr29,rr31,rr9]
-         ·linarith only[hh5,hh9,rr10,rr21,rr24,rr6]
-     ·obtain hh6|hh6 := lt_or_ge (g/4) (2:ℤ)
-      ·obtain hh7|hh7 := lt_or_ge (u/2) (-1:ℤ)
-       ·obtain hh8|hh8 := lt_or_ge (a/2) (0:ℤ)
-        ·linarith only[hh8,rr11,rr30]
-        ·linarith only[hh5,hh7,hh8,rr0,rr1,rr10,rr12,rr14,rr15,rr17,rr25,rr29,rr3,rr31,rr5,rr9]
-       ·linarith only[hh5,hh6,hh7,rr0,rr1,rr10,rr11,rr14,rr15,rr16,rr21,rr22,rr23,rr29,rr30,rr31,rr5,rr9]
-      ·linarith only[hh4,hh6,rr0,rr1,rr11,rr12,rr14,rr15,rr17,rr21,rr25,rr29,rr3,rr30,rr31,rr5,rr9]
-    ·obtain rr27|rr27 := rr27
-     ·linarith only[hh4,rr0,rr1,rr11,rr14,rr15,rr16,rr22,rr23,rr25,rr27,rr29,rr30,rr31,rr6,rr9]
-     ·obtain hh6|hh6 := lt_or_ge (a/2) (1:ℤ)
-      ·obtain hh7|hh7 := lt_or_ge ((r-e)/2) (2:ℤ)
-       ·linarith only[hh7,rr10,rr20,rr24,rr6]
-       ·linarith only[hh4,hh6,hh7,rr0,rr1,rr10,rr14,rr15,rr16,rr22,rr23,rr24,rr27,rr29,rr30,rr31,rr9]
-      ·linarith only[rr0,rr1,rr2,rr3,rr4,rr5,rr6,rr7,rr8,rr9,rr10,rr11,rr12,rr13,rr14,rr15,rr16,rr17,rr20,rr21,rr22,rr23,rr24,rr28,rr29,rr30,rr31,rr18,rr25,hh4,rr27,hh6]
-   ·linarith only[rr0,rr1,rr11,rr15,rr18,rr20,rr23,rr25,rr29,rr30,rr31,rr5,rr9]
- ·have gpos:0<g := by omega
-  have rr0:0 ≤ i := by clear * - ii;omega
-  have rr1:0 ≤ b := by clear * - bn;omega
-  have rr3:0 ≤ v := by clear * - vn;omega
-  have rr4:i+v ≤ 1 := by clear * - iv;omega
-  have rr5:0 ≤ e := by clear * - en;omega
-  have rr9:4*v-3*i+b ≤ 2*k-w := by clear * - so;omega
-  have rr10:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e := by clear * - er;omega
-  have rr11:0 ≤ a := by clear * - an;omega
-  have rr14:1*u ≤ z+k-r+w ∧ z+k-r+w ≤ 1*u := by clear * - ord;omega
-  have rr16:2*(u/2)-u ≤ D := by clear * - lo;omega
-  have rr17:2*(u/2) ≤ u ∧ u ≤ 2*(u/2)+1 := by clear * - ii;omega
-  have rr20:4 ≤ g := by clear * - ge gd;omega
-  have rr21:4*(g/4) ≤ g ∧ g ≤ 4*(g/4) := by clear * - gd;omega
-  have rr22:0 ≤ z ∧ z ≤ 0 := by clear * - zz;omega
-  have rr23:v ≤ e := by clear * - ve ii iv en;omega
-  have rr24:k ≤ r-w ∧ r-w ≤ k := by clear * - near;omega
-  have rr25:g-1*D ≤ r+i := by clear * - near;omega
-  have rr27:u ≤ 0 ∧ 0 ≤ u ∧ 1 ≤ n := by clear * - near;omega
-  have rr28:a+2*g-w-r ≤ 1*n ∨ 2*g-r-i ≤ 2*n := by clear * - near;omega
-  have rr29:8*(g/8) ≤ g ∧ g ≤ 8*(g/8)+4 := by clear * - gd;omega
-  have rr30:2*(a/2) ≤ a ∧ a ≤ 2*(a/2)+1 := by clear * - an;omega
-  have rr31:1+(162000009)*i+(30548997)*b+(-149454771)*v+(72998221)*k+(54000008)*r+(18998218)*e+(-16003566)*w+(-72998215)*g+(13008915)*(2*(a/2))+(72998217)*D+(16003566)*(8*(g/8))+(45016047)*e ≤ 0 := by clear * - bad gpos;simp only [if_pos gpos] at bad;omega
-  obtain rr28|rr28 := rr28
-  ·obtain hh3|hh3 := lt_or_ge (u/2) (0:ℤ)
-   ·linarith only[hh3,rr17,rr27]
-   ·obtain hh4|hh4 := lt_or_ge (a/2) (0:ℤ)
-    ·linarith only[hh4,rr11,rr30]
-    ·obtain hh5|hh5 := lt_or_ge ((r-e)/2) (1:ℤ)
-     ·linarith only[hh4,hh5,rr0,rr1,rr10,rr20,rr23,rr24,rr25,rr29,rr31,rr5,rr9]
-     ·obtain hh6|hh6 := lt_or_ge n (6:ℤ)
-      ·obtain hh7|hh7 := lt_or_ge k (2:ℤ)
-       ·obtain hh8|hh8 := lt_or_ge k (1:ℤ)
-        ·obtain hh9|hh9 := lt_or_ge ((r-e)/2) (2:ℤ)
-         ·obtain hh10|hh10 := lt_or_ge i (1:ℤ)
-          ·linarith only[hh10,hh5,hh8,rr1,rr10,rr24,rr3,rr5,rr9]
-          ·obtain hh11|hh11 := lt_or_ge k (0:ℤ)
-           ·linarith only[hh11,hh5,rr1,rr10,rr24,rr3,rr4,rr5,rr9]
-           ·linarith only[hh10,hh11,hh4,hh9,rr1,rr10,rr20,rr23,rr24,rr25,rr29,rr31,rr4]
-         ·linarith only[hh8,hh9,rr1,rr10,rr24,rr3,rr4,rr5,rr9]
-        ·obtain hh9|hh9 := lt_or_ge ((r-e)/2) (2:ℤ)
-         ·obtain hh10|hh10 := lt_or_ge v (1:ℤ)
-          ·linarith only[hh10,hh4,hh8,hh9,rr0,rr1,rr10,rr20,rr23,rr24,rr25,rr29,rr31]
-          ·linarith only[hh10,hh5,hh7,rr1,rr10,rr23,rr24,rr4,rr9]
-         ·obtain hh10|hh10 := lt_or_ge (g/4) (2:ℤ)
-          ·linarith only[hh10,hh3,hh4,hh7,hh9,rr1,rr10,rr14,rr16,rr21,rr22,rr27,rr29,rr3,rr31,rr5,rr9]
-          ·linarith only[hh10,hh4,hh7,rr1,rr21,rr24,rr25,rr29,rr3,rr31,rr4,rr5,rr9]
-       ·obtain hh8|hh8 := lt_or_ge ((r-e)/2) (2:ℤ)
-        ·linarith only[hh4,hh7,hh8,rr0,rr1,rr10,rr20,rr23,rr24,rr25,rr29,rr31,rr9]
-        ·obtain hh9|hh9 := lt_or_ge (g/4) (2:ℤ)
-         ·linarith only[hh3,hh4,hh7,hh8,hh9,rr0,rr1,rr10,rr16,rr21,rr23,rr24,rr27,rr29,rr31,rr9]
-         ·linarith only[hh3,hh4,hh9,rr0,rr1,rr16,rr21,rr23,rr24,rr25,rr27,rr29,rr31,rr5,rr9]
-      ·obtain hh7|hh7 := lt_or_ge k (1:ℤ)
-       ·obtain hh8|hh8 := lt_or_ge ((r-e)/2) (2:ℤ)
-        ·obtain hh9|hh9 := lt_or_ge v (1:ℤ)
-         ·obtain hh10|hh10 := lt_or_ge i (1:ℤ)
-          ·linarith only[hh10,hh5,hh7,rr1,rr10,rr24,rr3,rr5,rr9]
-          ·obtain hh11|hh11 := lt_or_ge k (0:ℤ)
-           ·linarith only[hh11,hh5,rr1,rr10,rr24,rr3,rr4,rr5,rr9]
-           ·linarith only[hh10,hh11,hh4,hh8,hh9,rr1,rr10,rr20,rr23,rr24,rr25,rr29,rr31]
-         ·linarith only[hh5,hh7,hh9,rr1,rr10,rr23,rr24,rr4,rr9]
-        ·linarith only[hh7,hh8,rr1,rr10,rr24,rr3,rr4,rr5,rr9]
-       ·obtain hh8|hh8 := lt_or_ge v (1:ℤ)
-        ·obtain hh9|hh9 := lt_or_ge k (2:ℤ)
-         ·obtain hh10|hh10 := lt_or_ge ((r-e)/2) (2:ℤ)
-          ·linarith only[hh10,hh4,hh7,hh8,rr0,rr1,rr10,rr20,rr23,rr24,rr25,rr29,rr31]
-          ·obtain hh11|hh11 := lt_or_ge (g/4) (2:ℤ)
-           ·linarith only[hh10,hh11,hh3,hh4,hh9,rr1,rr10,rr14,rr16,rr21,rr22,rr27,rr29,rr3,rr31,rr5,rr9]
-           ·linarith only[hh11,hh4,hh9,rr1,rr21,rr24,rr25,rr29,rr3,rr31,rr4,rr5,rr9]
-         ·linarith only[hh3,hh4,hh8,hh9,rr0,rr1,rr14,rr16,rr22,rr23,rr25,rr27,rr29,rr31,rr9]
-        ·linarith only[hh3,hh4,hh8,rr0,rr1,rr14,rr16,rr20,rr22,rr23,rr24,rr25,rr29,rr31,rr9]
-  ·obtain hh3|hh3 := lt_or_ge (u/2) (0:ℤ)
-   ·linarith only[hh3,rr17,rr27]
-   ·obtain hh4|hh4 := lt_or_ge (a/2) (0:ℤ)
-    ·linarith only[hh4,rr11,rr30]
-    ·obtain hh5|hh5 := lt_or_ge ((r-e)/2) (1:ℤ)
-     ·linarith only[hh4,hh5,rr0,rr1,rr10,rr20,rr23,rr24,rr25,rr29,rr31,rr5,rr9]
-     ·obtain hh6|hh6 := lt_or_ge k (1:ℤ)
-      ·obtain hh7|hh7 := lt_or_ge ((r-e)/2) (2:ℤ)
-       ·obtain hh8|hh8 := lt_or_ge v (1:ℤ)
-        ·obtain hh9|hh9 := lt_or_ge i (1:ℤ)
-         ·linarith only[hh5,hh6,hh9,rr1,rr10,rr24,rr3,rr5,rr9]
-         ·obtain hh10|hh10 := lt_or_ge n (3:ℤ)
-          ·linarith only[hh10,hh4,hh7,rr1,rr10,rr20,rr24,rr25,rr28,rr29,rr3,rr31,rr4,rr9]
-          ·obtain hh11|hh11 := lt_or_ge k (0:ℤ)
-           ·linarith only[hh11,hh5,rr1,rr10,rr24,rr3,rr4,rr5,rr9]
-           ·linarith only[hh11,hh4,hh7,hh8,hh9,rr1,rr10,rr20,rr23,rr24,rr25,rr29,rr31]
-        ·linarith only[hh5,hh6,hh8,rr1,rr10,rr23,rr24,rr4,rr9]
-       ·linarith only[hh6,hh7,rr1,rr10,rr24,rr3,rr4,rr5,rr9]
-      ·obtain hh7|hh7 := lt_or_ge v (1:ℤ)
-       ·obtain hh8|hh8 := lt_or_ge k (2:ℤ)
-        ·obtain hh9|hh9 := lt_or_ge ((r-e)/2) (2:ℤ)
-         ·linarith only[hh4,hh6,hh7,hh9,rr0,rr1,rr10,rr20,rr23,rr24,rr25,rr29,rr31]
-         ·obtain hh10|hh10 := lt_or_ge (g/4) (2:ℤ)
-          ·linarith only[hh10,hh3,hh4,hh8,hh9,rr1,rr10,rr14,rr16,rr21,rr22,rr27,rr29,rr3,rr31,rr5,rr9]
-          ·linarith only[hh10,hh4,hh8,rr1,rr21,rr24,rr25,rr29,rr3,rr31,rr4,rr5,rr9]
-        ·linarith only[hh3,hh4,hh7,hh8,rr0,rr1,rr14,rr16,rr22,rr23,rr25,rr27,rr29,rr31,rr9]
-       ·linarith only[hh3,hh4,hh7,rr0,rr1,rr14,rr16,rr20,rr22,rr23,rr24,rr25,rr29,rr31,rr9]
- ·have gpos:0<g := by omega
-  have rr0:0 ≤ i := by clear * - ii;omega
-  have rr1:0 ≤ b := by clear * - bn;omega
-  have rr3:0 ≤ v := by clear * - vn;omega
-  have rr4:i+v ≤ 1 := by clear * - iv;omega
-  have rr5:0 ≤ e := by clear * - en;omega
-  have rr6:e ≤ 1 := by clear * - eu;omega
-  have rr9:4*v-3*i+b ≤ 2*k-w := by clear * - so;omega
-  have rr10:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e := by clear * - er;omega
-  have rr11:0 ≤ a := by clear * - an;omega
-  have rr12:0 ≤ z := by clear * - zn;omega
-  have rr14:1*u ≤ z+k-r+w ∧ z+k-r+w ≤ 1*u := by clear * - ord;omega
-  have rr15:-1 ≤ D := by clear * - lo;omega
-  have rr16:2*(u/2)-u ≤ D := by clear * - lo;omega
-  have rr17:2*(u/2) ≤ u ∧ u ≤ 2*(u/2)+1 := by clear * - ii;omega
-  have rr20:4 ≤ g := by clear * - ge gd;omega
-  have rr21:4*(g/4) ≤ g ∧ g ≤ 4*(g/4) := by clear * - gd;omega
-  have rr22:0 ≤ z ∧ z ≤ 0 := by clear * - zz;omega
-  have rr23:v ≤ e := by clear * - ve ii iv en;omega
-  have rr24:w ≤ 2*g+a-r ∧ 2*g+a-r ≤ w := by clear * - high;omega
-  have rr25:w ≤ 2*r+i-4*v := by clear * - high;omega
-  have rr26:5*w ≤ 4*g+4*r-2*e+5*i+2 := by clear * - high;omega
-  have rr27:v ≤ 0 ∨ a ≤ 1 ∧ 1 ≤ a := by clear * - high ii iv;omega
-  have rr28:8*(g/8) ≤ g ∧ g ≤ 8*(g/8)+4 := by clear * - gd;omega
-  have rr29:2*(a/2) ≤ a ∧ a ≤ 2*(a/2)+1 := by clear * - an;omega
-  have rr30:1+(162000009)*i+(30548997)*b+(-149454771)*v+(72998221)*k+(54000008)*r+(18998218)*e+(-16003566)*w+(-72998215)*g+(13008915)*(2*(a/2))+(72998217)*D+(16003566)*(8*(g/8))+(45016047)*e ≤ 0 := by clear * - bad gpos;simp only [if_pos gpos] at bad;omega
-  obtain hh2|hh2 := lt_or_ge ((r-e)/2) (2:ℤ)
-  ·obtain hh3|hh3 := lt_or_ge (u/2) (3:ℤ)
-   ·obtain hh4|hh4 := lt_or_ge (a/2) (0:ℤ)
-    ·linarith only[hh4,rr11,rr29]
-    ·obtain hh5|hh5 := lt_or_ge e (1:ℤ)
-     ·linarith only[hh2,hh5,rr10,rr11,rr20,rr24,rr25,rr3,rr4]
-     ·obtain hh6|hh6 := lt_or_ge ((r-e)/2) (1:ℤ)
-      ·linarith only[hh6,rr10,rr11,rr20,rr24,rr25,rr3,rr4,rr6]
-      ·obtain hh7|hh7 := lt_or_ge k (3:ℤ)
-       ·obtain hh8|hh8 := lt_or_ge (u/2) (2:ℤ)
-        ·linarith only[hh2,hh4,hh5,hh8,rr1,rr10,rr11,rr12,rr14,rr15,rr17,rr20,rr24,rr28,rr3,rr30,rr9]
-        ·obtain hh9|hh9 := lt_or_ge (g/4) (2:ℤ)
-         ·linarith only[hh4,hh5,hh6,hh7,hh8,hh9,rr1,rr10,rr14,rr15,rr16,rr21,rr22,rr28,rr3,rr30,rr9]
-         ·linarith only[hh2,hh3,hh9,rr1,rr10,rr11,rr12,rr14,rr17,rr21,rr24,rr3,rr4,rr6,rr9]
-       ·obtain rr27|rr27 := rr27
-        ·linarith only[hh2,hh3,hh4,hh5,hh7,rr0,rr1,rr10,rr11,rr12,rr14,rr15,rr17,rr24,rr27,rr28,rr30]
-        ·linarith only[hh2,hh3,hh7,rr10,rr12,rr14,rr17,rr20,rr24,rr27,rr6]
-   ·linarith only[hh2,hh3,rr1,rr10,rr11,rr14,rr16,rr22,rr24,rr25,rr26,rr28,rr29,rr3,rr30,rr6,rr9]
-  ·obtain hh3|hh3 := lt_or_ge (u/2) (2:ℤ)
-   ·obtain hh4|hh4 := lt_or_ge (a/2) (0:ℤ)
-    ·linarith only[hh4,rr11,rr29]
-    ·obtain hh5|hh5 := lt_or_ge k (3:ℤ)
-     ·obtain hh6|hh6 := lt_or_ge (u/2) (1:ℤ)
-      ·obtain hh7|hh7 := lt_or_ge ((r-e)/2) (3:ℤ)
-       ·obtain hh8|hh8 := lt_or_ge e (1:ℤ)
-        ·obtain hh9|hh9 := lt_or_ge i (1:ℤ)
-         ·linarith only[hh6,hh7,hh8,hh9,rr1,rr10,rr11,rr12,rr14,rr17,rr20,rr24,rr3,rr9]
-         ·obtain hh10|hh10 := lt_or_ge k (1:ℤ)
-          ·linarith only[hh10,hh7,hh8,rr1,rr10,rr11,rr20,rr24,rr3,rr4,rr9]
-          ·linarith only[hh10,hh4,hh6,hh7,hh8,hh9,rr1,rr10,rr11,rr12,rr14,rr15,rr17,rr23,rr24,rr28,rr30]
-        ·linarith only[hh2,hh4,hh6,hh8,rr0,rr1,rr10,rr11,rr12,rr14,rr15,rr17,rr24,rr28,rr3,rr30,rr9]
-       ·obtain hh8|hh8 := lt_or_ge (g/4) (2:ℤ)
-        ·linarith only[hh4,hh7,hh8,rr0,rr1,rr10,rr11,rr15,rr21,rr23,rr24,rr28,rr30,rr5,rr9]
-        ·linarith only[hh4,hh5,hh6,hh8,rr1,rr11,rr12,rr14,rr15,rr17,rr21,rr24,rr28,rr3,rr30,rr5,rr9]
-      ·obtain hh7|hh7 := lt_or_ge (g/4) (2:ℤ)
-       ·obtain hh8|hh8 := lt_or_ge i (1:ℤ)
-        ·linarith only[hh2,hh4,hh5,hh6,hh8,rr1,rr10,rr11,rr14,rr16,rr22,rr24,rr28,rr3,rr30,rr5,rr9]
-        ·linarith only[hh2,hh6,hh7,hh8,rr1,rr10,rr14,rr15,rr16,rr21,rr22,rr23,rr24,rr28,rr29,rr30,rr5,rr9]
-       ·linarith only[hh4,hh5,hh7,rr1,rr11,rr15,rr21,rr24,rr28,rr3,rr30,rr4,rr5,rr9]
-     ·obtain rr27|rr27 := rr27
-      ·obtain hh7|hh7 := lt_or_ge (g/4) (2:ℤ)
-       ·linarith only[hh3,hh4,hh5,hh7,rr0,rr1,rr11,rr12,rr14,rr15,rr17,rr21,rr23,rr24,rr27,rr28,rr30]
-       ·linarith only[hh3,hh4,hh7,rr0,rr1,rr11,rr12,rr14,rr15,rr17,rr21,rr24,rr28,rr3,rr30,rr5,rr9]
-      ·obtain hh7|hh7 := lt_or_ge ((r-e)/2) (3:ℤ)
-       ·linarith only[hh3,hh4,hh5,hh7,rr0,rr1,rr10,rr12,rr14,rr15,rr17,rr20,rr24,rr27,rr28,rr30,rr9]
-       ·obtain hh8|hh8 := lt_or_ge (g/4) (2:ℤ)
-        ·linarith only[hh4,hh5,hh7,hh8,rr0,rr1,rr10,rr15,rr21,rr23,rr24,rr28,rr29,rr30,rr9]
-        ·linarith only[hh3,hh4,hh8,rr0,rr1,rr12,rr14,rr15,rr17,rr21,rr24,rr27,rr28,rr3,rr30,rr5,rr9]
-   ·obtain hh4|hh4 := lt_or_ge (a/2) (1:ℤ)
-    ·obtain hh5|hh5 := lt_or_ge (g/4) (2:ℤ)
-     ·linarith only[hh2,hh3,hh4,hh5,rr0,rr1,rr10,rr14,rr16,rr21,rr22,rr23,rr24,rr28,rr29,rr30,rr5,rr9]
-     ·obtain hh6|hh6 := lt_or_ge (g/8) (1:ℤ)
-      ·linarith only[hh5,hh6,rr21,rr28]
-      ·obtain hh7|hh7 := lt_or_ge ((r-e)/2) (4:ℤ)
-       ·obtain hh8|hh8 := lt_or_ge (u/2) (4:ℤ)
-        ·linarith only[hh5,hh6,hh7,hh8,rr1,rr10,rr11,rr12,rr14,rr15,rr17,rr21,rr24,rr29,rr3,rr30,rr5,rr9]
-        ·obtain hh9|hh9 := lt_or_ge ((r-e)/2) (3:ℤ)
-         ·linarith only[hh5,hh6,hh9,rr1,rr10,rr11,rr15,rr21,rr24,rr25,rr26,rr29,rr3,rr30,rr9]
-         ·obtain hh10|hh10 := lt_or_ge (g/4) (3:ℤ)
-          ·obtain hh11|hh11 := lt_or_ge (a/2) (0:ℤ)
-           ·linarith only[hh11,rr11,rr29]
-           ·linarith only[hh10,hh11,hh6,hh9,rr0,rr1,rr10,rr11,rr15,rr21,rr23,rr24,rr30,rr5,rr9]
-          ·linarith only[hh10,hh6,hh7,rr1,rr10,rr11,rr15,rr21,rr24,rr25,rr29,rr3,rr30,rr6,rr9]
-       ·obtain hh8|hh8 := lt_or_ge (g/4) (3:ℤ)
-        ·linarith only[hh6,hh7,hh8,rr0,rr1,rr10,rr11,rr15,rr21,rr23,rr24,rr29,rr30,rr5,rr9]
-        ·obtain hh9|hh9 := lt_or_ge ((r-e)/2) (6:ℤ)
-         ·obtain hh10|hh10 := lt_or_ge (u/2) (5:ℤ)
-          ·linarith only[hh10,hh6,hh8,hh9,rr1,rr10,rr11,rr12,rr14,rr15,rr17,rr21,rr24,rr29,rr3,rr30,rr5,rr9]
-          ·obtain hh11|hh11 := lt_or_ge (a/2) (0:ℤ)
-           ·linarith only[hh11,rr11,rr29]
-           ·obtain hh12|hh12 := lt_or_ge ((r-e)/2) (5:ℤ)
-            ·obtain hh13|hh13 := lt_or_ge (u/2) (7:ℤ)
-             ·linarith only[hh11,hh12,hh13,hh6,hh8,rr1,rr10,rr11,rr12,rr14,rr15,rr17,rr21,rr24,rr3,rr30,rr4,rr9]
-             ·obtain hh14|hh14 := lt_or_ge i (1:ℤ)
-              ·obtain hh15|hh15 := lt_or_ge (g/8) (2:ℤ)
-               ·obtain hh16|hh16 := lt_or_ge e (1:ℤ)
-                ·obtain hh17|hh17 := lt_or_ge (u/2) (8:ℤ)
-                 ·linarith only[hh12,hh14,hh16,hh17,hh8,rr1,rr10,rr11,rr12,rr14,rr17,rr21,rr24,rr3,rr9]
-                 ·linarith only[hh11,hh12,hh16,hh17,rr0,rr1,rr10,rr11,rr14,rr16,rr22,rr24,rr25,rr28,rr3,rr30,rr9]
-                ·linarith only[hh11,hh15,hh16,hh7,rr0,rr1,rr10,rr11,rr15,rr24,rr25,rr28,rr30,rr9]
-               ·linarith only[hh11,hh12,hh14,hh15,rr1,rr10,rr11,rr15,rr24,rr25,rr26,rr28,rr30,rr9]
-              ·obtain hh15|hh15 := lt_or_ge e (1:ℤ)
-               ·obtain hh16|hh16 := lt_or_ge (g/8) (2:ℤ)
-                ·obtain hh17|hh17 := lt_or_ge k (7:ℤ)
-                 ·linarith only[hh11,hh13,hh17,hh6,hh7,rr1,rr10,rr11,rr14,rr16,rr22,rr24,rr3,rr30,rr4,rr5,rr9]
-                 ·linarith only[hh11,hh14,hh16,hh17,hh7,rr1,rr10,rr15,rr23,rr25,rr28,rr30,rr5]
-                ·linarith only[hh11,hh12,hh15,hh16,rr1,rr10,rr11,rr15,rr24,rr25,rr28,rr3,rr30,rr9]
-               ·linarith only[hh11,hh14,hh15,hh7,rr1,rr10,rr11,rr15,rr24,rr25,rr28,rr3,rr30,rr9]
-            ·obtain hh13|hh13 := lt_or_ge (g/4) (4:ℤ)
-             ·linarith only[hh11,hh12,hh13,rr0,rr1,rr10,rr11,rr15,rr21,rr23,rr24,rr28,rr30,rr5,rr9]
-             ·linarith only[hh11,hh13,hh9,rr0,rr1,rr10,rr11,rr15,rr21,rr24,rr25,rr28,rr3,rr30,rr9]
-         ·obtain hh10|hh10 := lt_or_ge (g/4) (4:ℤ)
-          ·linarith only[hh10,hh9,rr0,rr1,rr10,rr11,rr15,rr21,rr23,rr24,rr28,rr29,rr30,rr5,rr9]
-          ·obtain hh11|hh11 := lt_or_ge (g/8) (2:ℤ)
-           ·linarith only[hh10,hh11,rr21,rr28]
-           ·obtain hh12|hh12 := lt_or_ge (g/4) (5:ℤ)
-            ·linarith only[hh11,hh12,hh9,rr0,rr1,rr10,rr11,rr15,rr21,rr23,rr24,rr29,rr30,rr5,rr9]
-            ·obtain hh13|hh13 := lt_or_ge ((r-e)/2) (8:ℤ)
-             ·obtain hh14|hh14 := lt_or_ge (u/2) (12:ℤ)
-              ·linarith only[hh11,hh12,hh13,hh14,rr1,rr10,rr11,rr12,rr14,rr15,rr17,rr21,rr24,rr29,rr3,rr30,rr5,rr9]
-              ·obtain hh15|hh15 := lt_or_ge (a/2) (0:ℤ)
-               ·linarith only[hh15,rr11,rr29]
-               ·obtain hh16|hh16 := lt_or_ge ((r-e)/2) (7:ℤ)
-                ·linarith only[hh11,hh12,hh15,hh16,rr1,rr10,rr11,rr15,rr21,rr24,rr25,rr26,rr3,rr30,rr9]
-                ·obtain hh17|hh17 := lt_or_ge (g/4) (6:ℤ)
-                 ·linarith only[hh15,hh16,hh17,rr0,rr1,rr10,rr11,rr15,rr21,rr23,rr24,rr28,rr30,rr5,rr9]
-                 ·linarith only[hh13,hh15,hh17,rr1,rr10,rr11,rr15,rr21,rr24,rr25,rr26,rr28,rr3,rr30,rr9]
-             ·linarith only[hh13,rr0,rr1,rr10,rr11,rr15,rr24,rr25,rr28,rr29,rr3,rr30,rr5,rr9]
-    ·obtain hh5|hh5 := lt_or_ge (g/4) (2:ℤ)
-     ·linarith only[hh2,hh4,hh5,rr0,rr1,rr10,rr15,rr21,rr23,rr24,rr28,rr29,rr30,rr5,rr9]
-     ·linarith only[hh4,hh5,rr0,rr1,rr15,rr21,rr23,rr24,rr26,rr28,rr29,rr30,rr5,rr9]
+ ·have mt:=mth g0
+  have mz:¬(r=1 ∧ w=1):=fun p=>msm g0 p.1 p.2
+  have U:0 ≤ i:=by clear * - ii;omega
+  have A:0 ≤ b:=by clear * - bn;omega
+  have y:i+v ≤ 1:=by clear * - iv;omega
+  have W:0 ≤ e:=by clear * - en;omega
+  have Uf:e ≤ 1:=by clear * - eu;omega
+  have Un:0 ≤ r:=by clear * - rn;omega
+  have Uo:0 ≤ k+i:=by clear * - ki;omega
+  have B:4*v-3*i+b ≤ 2*k-w:=by clear * - so;omega
+  have C:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e:=by clear * - er;omega
+  have P:0 ≤ a:=by clear * - an;omega
+  have V:1*(u-z) ≤ k-r+w ∧ k-r+w ≤ 1*(u-z):=by clear * - ord zd;omega
+  have d:-1 ≤ D:=by clear * - lo;omega
+  have Ua:2*((u-z)/2)-(u-z) ≤ D:=by clear * - lo zd;omega
+  have t:2*((u-z)/2) ≤ (u-z) ∧ (u-z) ≤ 2*((u-z)/2)+1:=by clear * - ii zd;omega
+  have Ug:a+2*g-2*w ≤ k ∨ r-2*w ≤ 2*k:=by clear * - sh;omega
+  have f:0 ≤ g ∧ g ≤ 0:=by clear * - g0;omega
+  have m:w ≤ r+i:=by clear * - wi;omega
+  have S:v ≤ 0 ∨ 2 ≤ r ∧ w ≤ 0:=by clear * - z3 vn ii iv;omega
+  have L:r-k-w ≤ 1*D ∨ k-r+w ≤ 1*D:=by clear * - zl;omega
+  have q:r ≤ 0 ∨ 2 ≤ r ∨ w ≤ 0 ∨ 2 ≤ w:=by clear * - mz;omega
+  have s:8*(g/8) ≤ g ∧ g ≤ 8*(g/8)+4:=by clear * - gd;omega
+  have H:2*(a/2) ≤ a ∧ a ≤ 2*(a/2)+1:=by clear * - an;omega
+  have Q:1+(162000009)*i+(30548997)*b+(-149454771)*v+(72998221)*k+(54000008)*r+(18998218)*e+(-16003566)*w+(-72998215)*g+(13008915)*(2*(a/2))+(72998217)*D+(16003566)*(8*(g/8))+(45016047)*0 ≤ 0:=by clear * - bad g0;simp only [g0,lt_self_iff_false,if_false] at bad;omega
+  obtain Ug|Ug:=Ug
+  ·obtain L|L:=L
+   ·obtain F|F:=lt_or_ge (g/8) 0
+    ·linarith only[F,f,s]
+    ·obtain O|O:=lt_or_ge (a/2) 0
+     ·linarith only[O,P,H]
+     ·obtain G|G:=lt_or_ge v 1
+      ·linarith only[F,O,G,U,A,P,Ug,f,m,L,Q,W,Un]
+      ·obtain S|S:=S
+       ·linarith only[G,S]
+       ·linarith only[F,O,U,A,f,S,L,Q,y,W,B]
+   ·obtain F|F:=lt_or_ge (g/8) 0
+    ·linarith only[F,f,s]
+    ·obtain O|O:=lt_or_ge ((u-z)/2) 0
+     ·obtain G|G:=lt_or_ge ((r-e)/2) 1
+      ·obtain K|K:=lt_or_ge (a/2) 0
+       ·linarith only[K,P,H]
+       ·linarith only[F,O,G,K,U,A,C,P,V,t,Ug,f,L,Q,Uo,B]
+      ·linarith only[F,G,U,A,C,P,d,Ug,f,H,Q,y,W,B]
+     ·obtain G|G:=lt_or_ge ((r-e)/2) 1
+      ·obtain q|q|q|q:=q
+       ·obtain M|M:=lt_or_ge ((u-z)/2) 1
+        ·obtain N|N:=lt_or_ge (a/2) 0
+         ·linarith only[N,P,H]
+         ·linarith only[F,O,N,U,A,P,V,Ua,Ug,f,L,Q,W,Uo,B]
+        ·linarith only[F,M,U,A,P,V,t,f,L,H,Q,y,W,Un,B]
+       ·linarith only[G,C,q,Uf]
+       ·obtain M|M:=lt_or_ge (a/2) 0
+        ·linarith only[M,P,H]
+        ·linarith only[F,O,M,U,A,P,V,Ua,Ug,f,L,Q,W,Uo,B]
+       ·linarith only[F,G,A,C,P,f,L,q,H,Q,y,W,Uo,B]
+      ·linarith only[F,O,G,U,A,C,P,V,Ua,f,L,H,Q,y,W,B]
+  ·obtain L|L:=L
+   ·obtain F|F:=lt_or_ge (g/8) 0
+    ·linarith only[F,f,s]
+    ·obtain O|O:=lt_or_ge (a/2) 0
+     ·linarith only[O,P,H]
+     ·obtain G|G:=lt_or_ge v 1
+      ·linarith only[F,O,G,U,A,f,m,L,Q,W,Un,B]
+      ·obtain S|S:=S
+       ·linarith only[G,S]
+       ·linarith only[F,O,U,A,f,S,L,Q,y,W,B]
+   ·obtain F|F:=lt_or_ge (g/8) 0
+    ·linarith only[F,f,s]
+    ·obtain O|O:=lt_or_ge ((u-z)/2) 0
+     ·linarith only[F,O,U,A,P,V,t,Ug,f,L,H,Q,y,W,B]
+     ·obtain G|G:=lt_or_ge (a/2) 0
+      ·linarith only[G,P,H]
+      ·obtain K|K:=lt_or_ge v 1
+       ·linarith only[F,G,K,U,A,Ug,f,L,Q,W,Un,B]
+       ·obtain S|S:=S
+        ·linarith only[K,S]
+        ·linarith only[F,O,G,U,A,V,Ua,f,S,L,Q,y,W,B]
+ ·have gpos:0<g:=by omega
+  have U:0 ≤ i:=by clear * - ii;omega
+  have A:0 ≤ b:=by clear * - bn;omega
+  have Uq:b ≤ i:=by clear * - bi;omega
+  have j:0 ≤ v:=by clear * - vn;omega
+  have y:i+v ≤ 1:=by clear * - iv;omega
+  have W:0 ≤ e:=by clear * - en;omega
+  have Uf:e ≤ 1:=by clear * - eu;omega
+  have Un:0 ≤ r:=by clear * - rn;omega
+  have Uo:0 ≤ k+i:=by clear * - ki;omega
+  have B:4*v-3*i+b ≤ 2*k-w:=by clear * - so;omega
+  have C:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e:=by clear * - er;omega
+  have P:0 ≤ a:=by clear * - an;omega
+  have Ub:0 ≤ z:=by clear * - zn;omega
+  have Ur:z ≤ 4*(z/4) ∧ 4*(z/4) ≤ z:=by clear * - zd;omega
+  have V:1*u ≤ z+k-r+w ∧ z+k-r+w ≤ 1*u:=by clear * - ord;omega
+  have d:-1 ≤ D:=by clear * - lo;omega
+  have Ua:2*(u/2)-u ≤ D:=by clear * - lo;omega
+  have t:2*(u/2) ≤ u ∧ u ≤ 2*(u/2)+1:=by clear * - ii;omega
+  have Ug:a+2*g-2*w ≤ k ∨ r-2*w ≤ 2*k:=by clear * - sh;omega
+  have f:4 ≤ g:=by clear * - ge gd;omega
+  have m:4*(g/4) ≤ g ∧ g ≤ 4*(g/4):=by clear * - gd;omega
+  have Uc:0 ≤ z ∧ z ≤ 0:=by clear * - zz;omega
+  have S:v ≤ e:=by clear * - ve ii iv en;omega
+  have E:g ≤ r:=by clear * - far;omega
+  have L:2*g ≤ w+r ∨ 2*g-i ≤ r:=by clear * - far;omega
+  have q:w ≤ r+i ∨ w ≤ 2*g+a-r ∧ 2*g+a-r ≤ w:=by clear * - far;omega
+  have s:w ≤ 2*r+i:=by clear * - far;omega
+  have H:8*(g/8) ≤ g ∧ g ≤ 8*(g/8)+4:=by clear * - gd;omega
+  have Q:2*(a/2) ≤ a ∧ a ≤ 2*(a/2)+1:=by clear * - an;omega
+  have o:1+(162000009)*i+(30548997)*b+(-149454771)*v+(72998221)*k+(54000008)*r+(18998218)*e+(-16003566)*w+(-72998215)*g+(13008915)*(2*(a/2))+(72998217)*D+(16003566)*(8*(g/8))+(45016047)*e ≤ 0:=by clear * - bad gpos;simp only [if_pos gpos] at bad;omega
+  obtain Ug|Ug:=Ug
+  ·obtain L|L:=L
+   ·obtain F|F:=lt_or_ge (u/2) 2
+    ·obtain O|O:=lt_or_ge ((r-e)/2) 3
+     ·obtain G|G:=lt_or_ge (a/2) 0
+      ·linarith only[G,P,Q]
+      ·obtain K|K:=lt_or_ge (u/2) 1
+       ·obtain M|M:=lt_or_ge e 1
+        ·obtain N|N:=lt_or_ge i 1
+         ·linarith only[O,K,M,N,A,C,Ub,V,t,f,L,j,B]
+         ·obtain T|T:=lt_or_ge k 1
+          ·linarith only[T,A,P,Ug,f,j,y,B]
+          ·linarith only[T,O,G,K,M,N,A,C,Ub,V,d,t,S,E,H,o]
+        ·linarith only[G,K,M,U,A,Ub,V,d,t,f,L,H,j,o,B]
+       ·obtain q|q:=q
+        ·obtain N|N:=lt_or_ge (g/4) 2
+         ·obtain T|T:=lt_or_ge ((r-e)/2) 2
+          ·linarith only[T,C,f,E,Uf]
+          ·obtain l|l:=lt_or_ge v 1
+           ·linarith only[l,O,G,K,U,A,C,V,Ua,Uc,S,E,q,H,o,B]
+           ·linarith only[T,l,G,K,N,U,A,C,V,d,Ua,m,Uc,S,H,o,B]
+         ·linarith only[O,N,C,m,E,Uf]
+        ·obtain N|N:=lt_or_ge D 0
+         ·obtain T|T:=lt_or_ge k 3
+          ·obtain l|l:=lt_or_ge i 1
+           ·linarith only[T,l,K,N,A,V,Ua,f,Uc,E,j,B]
+           ·linarith only[l,K,A,V,d,Ua,f,Uc,S,E,q,H,Q,o,W,B]
+          ·obtain l|l:=lt_or_ge ((r-e)/2) 2
+           ·linarith only[l,C,f,E,Uf]
+           ·obtain Ue|Ue:=lt_or_ge (g/4) 2
+            ·obtain Uh|Uh:=lt_or_ge v 1
+             ·linarith only[T,Uh,F,O,G,U,A,C,Ub,V,d,t,S,E,H,o]
+             ·linarith only[l,Ue,Uh,G,K,U,A,C,V,d,Ua,m,Uc,S,H,o,B]
+            ·linarith only[Ue,O,C,m,E,Uf]
+         ·linarith only[G,N,U,A,f,S,E,L,H,o,W,B]
+     ·obtain G|G:=lt_or_ge (g/4) 2
+      ·linarith only[O,G,U,A,C,P,d,Ug,m,S,H,Q,o,W,B]
+      ·linarith only[F,G,U,A,P,Ub,V,d,t,m,L,H,j,Q,o,W,B]
+    ·obtain q|q:=q
+     ·linarith only[F,U,A,P,V,d,Ua,Uc,S,L,q,H,Q,o,Uf,B]
+     ·obtain G|G:=lt_or_ge (a/2) 1
+      ·obtain K|K:=lt_or_ge ((r-e)/2) 2
+       ·linarith only[K,C,f,E,Uf]
+       ·linarith only[F,G,K,U,A,C,V,d,Ua,Uc,S,E,q,H,Q,o,B]
+      ·linarith only[U,A,Uq,j,y,W,Uf,Un,Uo,B,C,P,Ub,Ur,V,d,Ua,t,f,m,Uc,S,E,s,H,Q,o,Ug,L,F,q,G]
+   ·linarith only[U,A,P,d,Ug,f,S,L,H,Q,o,W,B]
+  ·obtain L|L:=L
+   ·obtain F|F:=lt_or_ge (u/2) 2
+    ·obtain O|O:=lt_or_ge ((r-e)/2) 3
+     ·obtain G|G:=lt_or_ge (a/2) 0
+      ·linarith only[G,P,Q]
+      ·obtain q|q:=q
+       ·obtain M|M:=lt_or_ge (u/2) 1
+        ·obtain N|N:=lt_or_ge e 1
+         ·obtain T|T:=lt_or_ge i 1
+          ·linarith only[T,O,M,N,A,C,Ub,V,t,f,L,j,B]
+          ·obtain l|l:=lt_or_ge (u/2) 0
+           ·linarith only[l,O,N,A,C,Ub,V,t,f,L,j,y,B]
+           ·obtain Ue|Ue:=lt_or_ge D 0
+            ·obtain Uh|Uh:=lt_or_ge k 1
+             ·linarith only[l,Ue,Uh,A,V,Ua,f,Uc,E,j,y,B]
+             ·linarith only[T,Uh,O,G,M,A,C,Ub,V,d,t,S,E,H,o,y]
+            ·linarith only[T,Ue,G,A,f,S,E,L,H,o,W,B]
+         ·linarith only[G,M,N,U,A,Ub,V,d,t,f,L,H,j,o,B]
+        ·obtain N|N:=lt_or_ge ((r-e)/2) 2
+         ·linarith only[N,C,f,E,Uf]
+         ·obtain T|T:=lt_or_ge v 1
+          ·linarith only[T,O,G,M,U,A,C,V,Ua,Uc,S,L,q,H,o,B]
+          ·linarith only[T,F,G,N,U,A,C,Ub,V,d,t,S,L,H,o,B]
+       ·obtain M|M:=lt_or_ge k 3
+        ·obtain N|N:=lt_or_ge (u/2) 1
+         ·obtain T|T:=lt_or_ge e 1
+          ·obtain l|l:=lt_or_ge i 1
+           ·linarith only[T,l,O,N,A,C,Ub,V,t,f,L,j,B]
+           ·obtain Ue|Ue:=lt_or_ge k 1
+            ·linarith only[T,Ue,O,A,C,f,L,j,y,B]
+            ·linarith only[l,Ue,O,G,N,A,C,Ub,V,d,t,S,E,H,o,y]
+          ·linarith only[T,G,N,U,A,Ub,V,d,t,f,L,H,j,o,B]
+         ·obtain T|T:=lt_or_ge i 1
+          ·linarith only[T,G,M,N,A,V,Ua,f,Uc,E,H,j,o,W,B]
+          ·linarith only[T,N,A,V,d,Ua,f,Uc,S,E,q,H,Q,o,W,B]
+        ·obtain N|N:=lt_or_ge (g/4) 2
+         ·obtain T|T:=lt_or_ge ((r-e)/2) 2
+          ·linarith only[T,C,f,E,Uf]
+          ·obtain l|l:=lt_or_ge v 1
+           ·linarith only[l,F,O,G,M,U,A,C,Ub,V,d,t,S,E,H,o]
+           ·linarith only[T,l,G,N,U,A,C,d,m,S,L,H,o,B]
+         ·linarith only[O,N,C,m,E,Uf]
+     ·obtain G|G:=lt_or_ge (g/4) 2
+      ·obtain K|K:=lt_or_ge (u/2) (-1:ℤ)
+       ·obtain M|M:=lt_or_ge (a/2) 0
+        ·linarith only[M,P,Q]
+        ·linarith only[O,K,M,U,A,C,Ub,V,d,t,L,H,j,o,W,B]
+       ·linarith only[O,G,K,U,A,C,P,V,d,Ua,m,Uc,S,H,Q,o,W,B]
+      ·linarith only[F,G,U,A,P,Ub,V,d,t,m,L,H,j,Q,o,W,B]
+    ·obtain q|q:=q
+     ·linarith only[F,U,A,P,V,d,Ua,Uc,S,L,q,H,Q,o,Uf,B]
+     ·obtain G|G:=lt_or_ge (a/2) 1
+      ·obtain K|K:=lt_or_ge ((r-e)/2) 2
+       ·linarith only[K,C,f,E,Uf]
+       ·linarith only[F,G,K,U,A,C,V,d,Ua,Uc,S,E,q,H,Q,o,B]
+      ·linarith only[U,A,Uq,j,y,W,Uf,Un,Uo,B,C,P,Ub,Ur,V,d,Ua,t,f,m,Uc,S,E,s,H,Q,o,Ug,L,F,q,G]
+   ·linarith only[U,A,P,d,Ug,f,S,L,H,Q,o,W,B]
+ ·have gpos:0<g:=by omega
+  have U:0 ≤ i:=by clear * - ii;omega
+  have A:0 ≤ b:=by clear * - bn;omega
+  have j:0 ≤ v:=by clear * - vn;omega
+  have y:i+v ≤ 1:=by clear * - iv;omega
+  have W:0 ≤ e:=by clear * - en;omega
+  have B:4*v-3*i+b ≤ 2*k-w:=by clear * - so;omega
+  have C:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e:=by clear * - er;omega
+  have P:0 ≤ a:=by clear * - an;omega
+  have V:1*u ≤ z+k-r+w ∧ z+k-r+w ≤ 1*u:=by clear * - ord;omega
+  have Ua:2*(u/2)-u ≤ D:=by clear * - lo;omega
+  have t:2*(u/2) ≤ u ∧ u ≤ 2*(u/2)+1:=by clear * - ii;omega
+  have f:4 ≤ g:=by clear * - ge gd;omega
+  have m:4*(g/4) ≤ g ∧ g ≤ 4*(g/4):=by clear * - gd;omega
+  have Uc:0 ≤ z ∧ z ≤ 0:=by clear * - zz;omega
+  have S:v ≤ e:=by clear * - ve ii iv en;omega
+  have E:k ≤ r-w ∧ r-w ≤ k:=by clear * - near;omega
+  have L:g-1*D ≤ r+i:=by clear * - near;omega
+  have q:u ≤ 0 ∧ 0 ≤ u ∧ 1 ≤ n:=by clear * - near;omega
+  have s:a+2*g-w-r ≤ 1*n ∨ 2*g-r-i ≤ 2*n:=by clear * - near;omega
+  have H:8*(g/8) ≤ g ∧ g ≤ 8*(g/8)+4:=by clear * - gd;omega
+  have Q:2*(a/2) ≤ a ∧ a ≤ 2*(a/2)+1:=by clear * - an;omega
+  have o:1+(162000009)*i+(30548997)*b+(-149454771)*v+(72998221)*k+(54000008)*r+(18998218)*e+(-16003566)*w+(-72998215)*g+(13008915)*(2*(a/2))+(72998217)*D+(16003566)*(8*(g/8))+(45016047)*e ≤ 0:=by clear * - bad gpos;simp only [if_pos gpos] at bad;omega
+  obtain s|s:=s
+  ·obtain Ud|Ud:=lt_or_ge (u/2) 0
+   ·linarith only[Ud,t,q]
+   ·obtain F|F:=lt_or_ge (a/2) 0
+    ·linarith only[F,P,Q]
+    ·obtain O|O:=lt_or_ge ((r-e)/2) 1
+     ·linarith only[F,O,U,A,C,f,S,E,L,H,o,W,B]
+     ·obtain G|G:=lt_or_ge n 6
+      ·obtain K|K:=lt_or_ge k 2
+       ·obtain M|M:=lt_or_ge k 1
+        ·obtain N|N:=lt_or_ge ((r-e)/2) 2
+         ·obtain T|T:=lt_or_ge i 1
+          ·linarith only[T,O,M,A,C,E,j,W,B]
+          ·obtain l|l:=lt_or_ge k 0
+           ·linarith only[l,O,A,C,E,j,y,W,B]
+           ·linarith only[T,l,F,N,A,C,f,S,E,L,H,o,y]
+         ·linarith only[M,N,A,C,E,j,y,W,B]
+        ·obtain N|N:=lt_or_ge ((r-e)/2) 2
+         ·obtain T|T:=lt_or_ge v 1
+          ·linarith only[T,F,M,N,U,A,C,f,S,E,L,H,o]
+          ·linarith only[T,O,K,A,C,S,E,y,B]
+         ·obtain T|T:=lt_or_ge (g/4) 2
+          ·linarith only[T,Ud,F,K,N,A,C,V,Ua,m,Uc,q,H,j,o,W,B]
+          ·linarith only[T,F,K,A,m,E,L,H,j,o,y,W,B]
+       ·obtain M|M:=lt_or_ge ((r-e)/2) 2
+        ·linarith only[F,K,M,U,A,C,f,S,E,L,H,o,B]
+        ·obtain N|N:=lt_or_ge (g/4) 2
+         ·linarith only[Ud,F,K,M,N,U,A,C,Ua,m,S,E,q,H,o,B]
+         ·linarith only[Ud,F,N,U,A,Ua,m,S,E,L,q,H,o,W,B]
+      ·obtain K|K:=lt_or_ge k 1
+       ·obtain M|M:=lt_or_ge ((r-e)/2) 2
+        ·obtain N|N:=lt_or_ge v 1
+         ·obtain T|T:=lt_or_ge i 1
+          ·linarith only[T,O,K,A,C,E,j,W,B]
+          ·obtain l|l:=lt_or_ge k 0
+           ·linarith only[l,O,A,C,E,j,y,W,B]
+           ·linarith only[T,l,F,M,N,A,C,f,S,E,L,H,o]
+         ·linarith only[O,K,N,A,C,S,E,y,B]
+        ·linarith only[K,M,A,C,E,j,y,W,B]
+       ·obtain M|M:=lt_or_ge v 1
+        ·obtain N|N:=lt_or_ge k 2
+         ·obtain T|T:=lt_or_ge ((r-e)/2) 2
+          ·linarith only[T,F,K,M,U,A,C,f,S,E,L,H,o]
+          ·obtain l|l:=lt_or_ge (g/4) 2
+           ·linarith only[T,l,Ud,F,N,A,C,V,Ua,m,Uc,q,H,j,o,W,B]
+           ·linarith only[l,F,N,A,m,E,L,H,j,o,y,W,B]
+         ·linarith only[Ud,F,M,N,U,A,V,Ua,Uc,S,L,q,H,o,B]
+        ·linarith only[Ud,F,M,U,A,V,Ua,f,Uc,S,E,L,H,o,B]
+  ·obtain Ud|Ud:=lt_or_ge (u/2) 0
+   ·linarith only[Ud,t,q]
+   ·obtain F|F:=lt_or_ge (a/2) 0
+    ·linarith only[F,P,Q]
+    ·obtain O|O:=lt_or_ge ((r-e)/2) 1
+     ·linarith only[F,O,U,A,C,f,S,E,L,H,o,W,B]
+     ·obtain G|G:=lt_or_ge k 1
+      ·obtain K|K:=lt_or_ge ((r-e)/2) 2
+       ·obtain M|M:=lt_or_ge v 1
+        ·obtain N|N:=lt_or_ge i 1
+         ·linarith only[O,G,N,A,C,E,j,W,B]
+         ·obtain T|T:=lt_or_ge n 3
+          ·linarith only[T,F,K,A,C,f,E,L,s,H,j,o,y,B]
+          ·obtain l|l:=lt_or_ge k 0
+           ·linarith only[l,O,A,C,E,j,y,W,B]
+           ·linarith only[l,F,K,M,N,A,C,f,S,E,L,H,o]
+        ·linarith only[O,G,M,A,C,S,E,y,B]
+       ·linarith only[G,K,A,C,E,j,y,W,B]
+      ·obtain K|K:=lt_or_ge v 1
+       ·obtain M|M:=lt_or_ge k 2
+        ·obtain N|N:=lt_or_ge ((r-e)/2) 2
+         ·linarith only[F,G,K,N,U,A,C,f,S,E,L,H,o]
+         ·obtain T|T:=lt_or_ge (g/4) 2
+          ·linarith only[T,Ud,F,M,N,A,C,V,Ua,m,Uc,q,H,j,o,W,B]
+          ·linarith only[T,F,M,A,m,E,L,H,j,o,y,W,B]
+        ·linarith only[Ud,F,K,M,U,A,V,Ua,Uc,S,L,q,H,o,B]
+       ·linarith only[Ud,F,K,U,A,V,Ua,f,Uc,S,E,L,H,o,B]
+ ·have gpos:0<g:=by omega
+  have U:0 ≤ i:=by clear * - ii;omega
+  have A:0 ≤ b:=by clear * - bn;omega
+  have j:0 ≤ v:=by clear * - vn;omega
+  have y:i+v ≤ 1:=by clear * - iv;omega
+  have W:0 ≤ e:=by clear * - en;omega
+  have Uf:e ≤ 1:=by clear * - eu;omega
+  have B:4*v-3*i+b ≤ 2*k-w:=by clear * - so;omega
+  have C:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e:=by clear * - er;omega
+  have P:0 ≤ a:=by clear * - an;omega
+  have Ub:0 ≤ z:=by clear * - zn;omega
+  have V:1*u ≤ z+k-r+w ∧ z+k-r+w ≤ 1*u:=by clear * - ord;omega
+  have d:-1 ≤ D:=by clear * - lo;omega
+  have Ua:2*(u/2)-u ≤ D:=by clear * - lo;omega
+  have t:2*(u/2) ≤ u ∧ u ≤ 2*(u/2)+1:=by clear * - ii;omega
+  have f:4 ≤ g:=by clear * - ge gd;omega
+  have m:4*(g/4) ≤ g ∧ g ≤ 4*(g/4):=by clear * - gd;omega
+  have Uc:0 ≤ z ∧ z ≤ 0:=by clear * - zz;omega
+  have S:v ≤ e:=by clear * - ve ii iv en;omega
+  have E:w ≤ 2*g+a-r ∧ 2*g+a-r ≤ w:=by clear * - high;omega
+  have L:w ≤ 2*r+i-4*v:=by clear * - high;omega
+  have Up:5*w ≤ 4*g+4*r-2*e+5*i+2:=by clear * - high;omega
+  have q:v ≤ 0 ∨ a ≤ 1 ∧ 1 ≤ a:=by clear * - high ii iv;omega
+  have s:8*(g/8) ≤ g ∧ g ≤ 8*(g/8)+4:=by clear * - gd;omega
+  have H:2*(a/2) ≤ a ∧ a ≤ 2*(a/2)+1:=by clear * - an;omega
+  have Q:1+(162000009)*i+(30548997)*b+(-149454771)*v+(72998221)*k+(54000008)*r+(18998218)*e+(-16003566)*w+(-72998215)*g+(13008915)*(2*(a/2))+(72998217)*D+(16003566)*(8*(g/8))+(45016047)*e ≤ 0:=by clear * - bad gpos;simp only [if_pos gpos] at bad;omega
+  obtain Uj|Uj:=lt_or_ge ((r-e)/2) 2
+  ·obtain Ud|Ud:=lt_or_ge (u/2) 3
+   ·obtain F|F:=lt_or_ge (a/2) 0
+    ·linarith only[F,P,H]
+    ·obtain O|O:=lt_or_ge e 1
+     ·linarith only[Uj,O,C,P,f,E,L,j,y]
+     ·obtain G|G:=lt_or_ge ((r-e)/2) 1
+      ·linarith only[G,C,P,f,E,L,j,y,Uf]
+      ·obtain K|K:=lt_or_ge k 3
+       ·obtain M|M:=lt_or_ge (u/2) 2
+        ·linarith only[Uj,F,O,M,A,C,P,Ub,V,d,t,f,E,s,j,Q,B]
+        ·obtain N|N:=lt_or_ge (g/4) 2
+         ·linarith only[F,O,G,K,M,N,A,C,V,d,Ua,m,Uc,s,j,Q,B]
+         ·linarith only[Uj,Ud,N,A,C,P,Ub,V,t,m,E,j,y,Uf,B]
+       ·obtain q|q:=q
+        ·linarith only[Uj,Ud,F,O,K,U,A,C,P,Ub,V,d,t,E,q,s,Q]
+        ·linarith only[Uj,Ud,K,C,Ub,V,t,f,E,q,Uf]
+   ·linarith only[Uj,Ud,A,C,P,V,Ua,Uc,E,L,Up,s,H,j,Q,Uf,B]
+  ·obtain Ud|Ud:=lt_or_ge (u/2) 2
+   ·obtain F|F:=lt_or_ge (a/2) 0
+    ·linarith only[F,P,H]
+    ·obtain O|O:=lt_or_ge k 3
+     ·obtain G|G:=lt_or_ge (u/2) 1
+      ·obtain K|K:=lt_or_ge ((r-e)/2) 3
+       ·obtain M|M:=lt_or_ge e 1
+        ·obtain N|N:=lt_or_ge i 1
+         ·linarith only[G,K,M,N,A,C,P,Ub,V,t,f,E,j,B]
+         ·obtain T|T:=lt_or_ge k 1
+          ·linarith only[T,K,M,A,C,P,f,E,j,y,B]
+          ·linarith only[T,F,G,K,M,N,A,C,P,Ub,V,d,t,S,E,s,Q]
+        ·linarith only[Uj,F,G,M,U,A,C,P,Ub,V,d,t,E,s,j,Q,B]
+       ·obtain M|M:=lt_or_ge (g/4) 2
+        ·linarith only[F,K,M,U,A,C,P,d,m,S,E,s,Q,W,B]
+        ·linarith only[F,O,G,M,A,P,Ub,V,d,t,m,E,s,j,Q,W,B]
+      ·obtain K|K:=lt_or_ge (g/4) 2
+       ·obtain M|M:=lt_or_ge i 1
+        ·linarith only[Uj,F,O,G,M,A,C,P,V,Ua,Uc,E,s,j,Q,W,B]
+        ·linarith only[Uj,G,K,M,A,C,V,d,Ua,m,Uc,S,E,s,H,Q,W,B]
+       ·linarith only[F,O,K,A,P,d,m,E,s,j,Q,y,W,B]
+     ·obtain q|q:=q
+      ·obtain K|K:=lt_or_ge (g/4) 2
+       ·linarith only[Ud,F,O,K,U,A,P,Ub,V,d,t,m,S,E,q,s,Q]
+       ·linarith only[Ud,F,K,U,A,P,Ub,V,d,t,m,E,s,j,Q,W,B]
+      ·obtain K|K:=lt_or_ge ((r-e)/2) 3
+       ·linarith only[Ud,F,O,K,U,A,C,Ub,V,d,t,f,E,q,s,Q,B]
+       ·obtain M|M:=lt_or_ge (g/4) 2
+        ·linarith only[F,O,K,M,U,A,C,d,m,S,E,s,H,Q,B]
+        ·linarith only[Ud,F,M,U,A,Ub,V,d,t,m,E,q,s,j,Q,W,B]
+   ·obtain F|F:=lt_or_ge (a/2) 1
+    ·obtain O|O:=lt_or_ge (g/4) 2
+     ·linarith only[Uj,Ud,F,O,U,A,C,V,Ua,m,Uc,S,E,s,H,Q,W,B]
+     ·obtain G|G:=lt_or_ge (g/8) 1
+      ·linarith only[O,G,m,s]
+      ·obtain K|K:=lt_or_ge ((r-e)/2) 4
+       ·obtain M|M:=lt_or_ge (u/2) 4
+        ·linarith only[O,G,K,M,A,C,P,Ub,V,d,t,m,E,H,j,Q,W,B]
+        ·obtain N|N:=lt_or_ge ((r-e)/2) 3
+         ·linarith only[O,G,N,A,C,P,d,m,E,L,Up,H,j,Q,B]
+         ·obtain T|T:=lt_or_ge (g/4) 3
+          ·obtain l|l:=lt_or_ge (a/2) 0
+           ·linarith only[l,P,H]
+           ·linarith only[T,l,G,N,U,A,C,P,d,m,S,E,Q,W,B]
+          ·linarith only[T,G,K,A,C,P,d,m,E,L,H,j,Q,Uf,B]
+       ·obtain M|M:=lt_or_ge (g/4) 3
+        ·linarith only[G,K,M,U,A,C,P,d,m,S,E,H,Q,W,B]
+        ·obtain N|N:=lt_or_ge ((r-e)/2) 6
+         ·obtain T|T:=lt_or_ge (u/2) 5
+          ·linarith only[T,G,M,N,A,C,P,Ub,V,d,t,m,E,H,j,Q,W,B]
+          ·obtain l|l:=lt_or_ge (a/2) 0
+           ·linarith only[l,P,H]
+           ·obtain Ue|Ue:=lt_or_ge ((r-e)/2) 5
+            ·obtain Uh|Uh:=lt_or_ge (u/2) 7
+             ·linarith only[l,Ue,Uh,G,M,A,C,P,Ub,V,d,t,m,E,j,Q,y,B]
+             ·obtain Um|Um:=lt_or_ge i 1
+              ·obtain Ui|Ui:=lt_or_ge (g/8) 2
+               ·obtain Uk|Uk:=lt_or_ge e 1
+                ·obtain Ul|Ul:=lt_or_ge (u/2) 8
+                 ·linarith only[Ue,Um,Uk,Ul,M,A,C,P,Ub,V,t,m,E,j,B]
+                 ·linarith only[l,Ue,Uk,Ul,U,A,C,P,V,Ua,Uc,E,L,s,j,Q,B]
+                ·linarith only[l,Ui,Uk,K,U,A,C,P,d,E,L,s,Q,B]
+               ·linarith only[l,Ue,Um,Ui,A,C,P,d,E,L,Up,s,Q,B]
+              ·obtain Ui|Ui:=lt_or_ge e 1
+               ·obtain Uk|Uk:=lt_or_ge (g/8) 2
+                ·obtain Ul|Ul:=lt_or_ge k 7
+                 ·linarith only[l,Uh,Ul,G,K,A,C,P,V,Ua,Uc,E,j,Q,y,W,B]
+                 ·linarith only[l,Um,Uk,Ul,K,A,C,d,S,L,s,Q,W]
+                ·linarith only[l,Ue,Ui,Uk,A,C,P,d,E,L,s,j,Q,B]
+               ·linarith only[l,Um,Ui,K,A,C,P,d,E,L,s,j,Q,B]
+            ·obtain Uh|Uh:=lt_or_ge (g/4) 4
+             ·linarith only[l,Ue,Uh,U,A,C,P,d,m,S,E,s,Q,W,B]
+             ·linarith only[l,Uh,N,U,A,C,P,d,m,E,L,s,j,Q,B]
+         ·obtain T|T:=lt_or_ge (g/4) 4
+          ·linarith only[T,N,U,A,C,P,d,m,S,E,s,H,Q,W,B]
+          ·obtain l|l:=lt_or_ge (g/8) 2
+           ·linarith only[T,l,m,s]
+           ·obtain Ue|Ue:=lt_or_ge (g/4) 5
+            ·linarith only[l,Ue,N,U,A,C,P,d,m,S,E,H,Q,W,B]
+            ·obtain Uh|Uh:=lt_or_ge ((r-e)/2) 8
+             ·obtain Um|Um:=lt_or_ge (u/2) 12
+              ·linarith only[l,Ue,Uh,Um,A,C,P,Ub,V,d,t,m,E,H,j,Q,W,B]
+              ·obtain Ui|Ui:=lt_or_ge (a/2) 0
+               ·linarith only[Ui,P,H]
+               ·obtain Uk|Uk:=lt_or_ge ((r-e)/2) 7
+                ·linarith only[l,Ue,Ui,Uk,A,C,P,d,m,E,L,Up,j,Q,B]
+                ·obtain Ul|Ul:=lt_or_ge (g/4) 6
+                 ·linarith only[Ui,Uk,Ul,U,A,C,P,d,m,S,E,s,Q,W,B]
+                 ·linarith only[Uh,Ui,Ul,A,C,P,d,m,E,L,Up,s,j,Q,B]
+             ·linarith only[Uh,U,A,C,P,d,E,L,s,H,j,Q,W,B]
+    ·obtain O|O:=lt_or_ge (g/4) 2
+     ·linarith only[Uj,F,O,U,A,C,d,m,S,E,s,H,Q,W,B]
+     ·linarith only[F,O,U,A,d,m,S,E,Up,s,H,Q,W,B]
 
 end ProximityPrize.SubmissionBinaryLower.T60
 namespace ProximityPrize.SubmissionBinaryLower.T60
@@ -525,21 +525,6 @@ end
 section
 end
 section
-lemma psm0 (st:Site i b v k r e w) (an:0≤a) (gn:0≤g)
-  (cg:c=g-g%2∨(c=g-g%4∧g%2=0)) (wi:w≤r+i) :
-  0≤21*k+39*r-15*e-40*w+20*c+100*i-11*b-42*v+8*(a-a%2):=by
- rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
- grind -ring
-lemma psm1 (st:Site i b v k r e w) (an:0≤a) (gn:0≤g)
-  (cg:c=g-g%2∨(c=g-g%4∧g%2=0)) (wm:w=2*g+a-r) (wc:w≤2*r+i)
-  (wp:5*w≤4*g+4*r-2*e+5*i+2) :
-  0≤21*k+39*r-15*e-40*w+20*c+100*i-11*b-42*v+8*(a-a%2):=by
- rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
- have re:e≤r:=by omega
- have ia:i≤1:=by omega
- have az:0≤a-a%2:=by omega
- have cut:g=0∨g=1∨g=2∨g=3∨g=4∨g=5∨g=6∨7≤g:=by omega
- rcases cut with rfl|rfl|rfl|rfl|rfl|rfl|rfl|large<;>first | omega | grind -ring
 end
 section
 lemma psp0 (st:Site i b v k r e w) (an:0≤a) (gn:0≤g) (c4:c=g-g%8) (wi:w≤r+i) :
@@ -1173,7 +1158,15 @@ theorem sum_f2 (data:A.TerminalData B r) (input:NativeInputs A r)
   exact pay
  have e0:((alphaY (C A.eta) B.num B.den).natDegree:ℤ)≤120000:=by omega
  have more73:
-     (59*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)≤4194400+52*(B.den.natDegree:ℤ) ∧ 48*ucG.Mass (A.secondG B) (alphaY (C A.eta) B.num B.den) S≤2097152+8*B.den.natDegree+17*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)) ∨
+     (59*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)≤4194400+52*(B.den.natDegree:ℤ) ∧
+       239*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)≤16777216+196*(B.den.natDegree:ℤ) ∧
+       48*ucG.Mass (A.secondG B) (alphaY (C A.eta) B.num B.den) S≤2097152+8*B.den.natDegree+17*((alphaY (C A.eta) B.num B.den).natDegree:ℤ) ∧
+       (63*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)≤4194304+268*(B.den.natDegree:ℤ) ∨
+        128*ucG.Mass (A.secondG B) (alphaY (C A.eta) B.num B.den) S≤
+        4194304+65*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)+12*(B.den.natDegree:ℤ)) ∧
+       (301*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)≤20971520+236*(B.den.natDegree:ℤ) ∨
+        2560*ucG.Mass (A.secondG B) (alphaY (C A.eta) B.num B.den) S≤
+        20971520+1923*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)+52*(B.den.natDegree:ℤ))) ∨
      (∀x:L,ord x (ext (planeMap (A.secondG B)))=4→ ord x (ext (A.terminalY B))=1) ∨
      240*ucG.Mass (A.secondG B) (alphaY (C A.eta) B.num B.den) S≤2097152+130*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)+12*B.den.natDegree:=by
   by_cases lo:110000≤((alphaY (C A.eta) B.num B.den).natDegree:ℤ)
@@ -1183,14 +1176,39 @@ theorem sum_f2 (data:A.TerminalData B r) (input:NativeInputs A r)
   ·omega
   ·exact .inl h
   exact .inr (.inr h.2)
- rcases more73 with ⟨e0,jj⟩|ng|jj
+ rcases more73 with ⟨e0,short76,jj,axis,step⟩|ng|jj
  ·have pt (x:L):=R75x77 (hp x) (uqy data input x (hp x))
   have qht:=Int.cast_le (R:=ℚ).mpr ht
   have qe0:=Int.cast_le (R:=ℚ).mpr e0
   have qjj:=Int.cast_le (R:=ℚ).mpr jj
   push_cast at qht qe0 qjj
   simp only[umx (A:=A) (B:=B) (r:=r),uqq (A:=A) (B:=B) (r:=r)] at qht qe0 qjj
-  apply ac.uAE4 dn qht qe0 qjj
+  have h76:=Int.cast_le (R:=ℚ).mpr short76
+  push_cast at h76
+  simp only[umx (A:=A) (B:=B) (r:=r),uqq (A:=A) (B:=B) (r:=r)] at h76
+  have qa:F2Axis76 (terminalCoordinates A B r)
+      (ucG.Mass (A.secondG B) (alphaY (C A.eta) B.num B.den) S):=by
+   rcases axis with ha | ha
+   ·left
+    have cast:=Int.cast_le (R:=ℚ).mpr ha
+    push_cast at cast
+    rwa[umx (A:=A) (B:=B) (r:=r),uqq (A:=A) (B:=B) (r:=r)] at cast
+   ·right
+    have cast:=Int.cast_le (R:=ℚ).mpr ha
+    push_cast at cast
+    rwa[umx (A:=A) (B:=B) (r:=r),uqq (A:=A) (B:=B) (r:=r)] at cast
+  have qs:F2Step76 (terminalCoordinates A B r)
+      (ucG.Mass (A.secondG B) (alphaY (C A.eta) B.num B.den) S):=by
+   rcases step with hs | hs
+   ·left
+    have cast:=Int.cast_le (R:=ℚ).mpr hs
+    push_cast at cast
+    rwa[umx (A:=A) (B:=B) (r:=r),uqq (A:=A) (B:=B) (r:=r)] at cast
+   ·right
+    have cast:=Int.cast_le (R:=ℚ).mpr hs
+    push_cast at cast
+    rwa[umx (A:=A) (B:=B) (r:=r),uqq (A:=A) (B:=B) (r:=r)] at cast
+  apply ac.uAE4 more74.1 h76 dn qht qe0 qjj qa qs
   ·have po (x:L):=uCGo (hp x)
    have pay:=Finset.sum_le_sum (s:=S) (fun x _ => po x)
    simp only[←eq] at pay
@@ -1570,7 +1588,7 @@ private theorem uA8U {cash:ℚ} {x:ℕ→ℚ} {z:ℚ} {i b v k t y w g a z0 c d:
   (extra:99*(db:ℤ)+62*dp≤31*k+31*(2*t+y)+(-14)*y+(-6)*(g-w)+(-31)*g+63*i+(-75)*v+31*d)
   (limit:1216*(db:ℤ)+752*dp≤384*k+368*(2*t+y)+(-224)*y+(-80)*(g-w)+(-367)*g+800*i+(-1024)*v+368*d)
   {fund:ℤ} (refund:(fund:ℚ)≤cash)
-  (added:(11601*(db:ℤ)+7816*dp≤(3404)*k+(4412)*(2*t+y)+(-2458)*y+(-381)*(g-w)+(-4397)*g+(10005)*i+(-9382)*v+(4400)*d+1000*(fund+2*dp) ∧ 10881*(db:ℤ)+6802*dp≤(3399)*k+(3403)*(2*t+y)+(-2230)*y+(-680)*(g-w)+(-3397)*g+(8746)*i+(-9999)*v+(3398)*d ∧ 16*(db:ℤ)+10*dp≤(5)*k+(5)*(2*t+y)+(-6)*y+(-1)*(g-w)+(-5)*g+(14)*i+(-2)*v+(5)*d+(1)*fund ∧ 96*(db:ℤ)+60*dp≤30*k+30*(2*t+y)+(-13)*y+(-6)*(g-w)+(-30)*g+62*i+(-73)*v+30*d) ∨ d≤ -8 ∧ 8007*(db:ℤ)+5006*dp≤(2501)*k+(2505)*(2*t+y)+(1)*y+(-500)*(g-w)+(-2499)*g+(3002)*i+(-9999)*v+(2500)*d ∧ 7976*(db:ℤ)+5006*dp≤(2501)*k+(2505)*(2*t+y)+(-2654)*y+(-469)*(g-w)+(-2499)*g+(6551)*i+(-9999)*v+(2500)*d ∧ 196044*(db:ℤ)+196041*dp≤(35516)*k+(160525)*(2*t+y)+(2700)*y+(35513)*(g-w)+(-160510)*g+(1000005)*i+(-176028)*v+(160513)*d+(33334)*fund ∧ 441*(db:ℤ)+285*dp≤135*k+150*(2*t+y)+(-75)*y+(-21)*(g-w)+(-150)*g+276*i+(-350)*v+150*d+4*fund)
+  (added:(11601*(db:ℤ)+7816*dp≤(3404)*k+(4412)*(2*t+y)+(-2458)*y+(-381)*(g-w)+(-4397)*g+(10005)*i+(-9382)*v+(4400)*d+1000*(fund+2*dp) ∧ 10881*(db:ℤ)+6802*dp≤(3399)*k+(3403)*(2*t+y)+(-2230)*y+(-680)*(g-w)+(-3397)*g+(8746)*i+(-9999)*v+(3398)*d ∧ 16*(db:ℤ)+10*dp≤(5)*k+(5)*(2*t+y)+(-6)*y+(-1)*(g-w)+(-5)*g+(14)*i+(-2)*v+(5)*d+(1)*fund ∧ 96*(db:ℤ)+60*dp≤30*k+30*(2*t+y)+(-13)*y+(-6)*(g-w)+(-30)*g+62*i+(-73)*v+30*d ∧ 1272*(db:ℤ)+883*dp≤(363)*k+(520)*(2*t+y)+(-263)*y+(-26)*(g-w)+(-514)*g+(1002)*i+(-999)*v+(515)*d+(22)*(fund+2*dp)) ∨ d≤ -8 ∧ 8007*(db:ℤ)+5006*dp≤(2501)*k+(2505)*(2*t+y)+(1)*y+(-500)*(g-w)+(-2499)*g+(3002)*i+(-9999)*v+(2500)*d ∧ 7976*(db:ℤ)+5006*dp≤(2501)*k+(2505)*(2*t+y)+(-2654)*y+(-469)*(g-w)+(-2499)*g+(6551)*i+(-9999)*v+(2500)*d ∧ 196044*(db:ℤ)+196041*dp≤(35516)*k+(160525)*(2*t+y)+(2700)*y+(35513)*(g-w)+(-160510)*g+(1000005)*i+(-176028)*v+(160513)*d+(33334)*fund ∧ 441*(db:ℤ)+285*dp≤135*k+150*(2*t+y)+(-75)*y+(-21)*(g-w)+(-150)*g+276*i+(-350)*v+150*d+4*fund ∧ 116577*(db:ℤ)+77514*dp≤(34946)*k+(42568)*(2*t+y)+(-23215)*y+(-4117)*(g-w)+(-42562)*g+(100002)*i+(-95795)*v+(42563)*d+(521)*(fund+2*dp))
   (ext0:41*(db:ℤ)+26*dp≤(13)*k+(13)*(2*t+y)+(15)*y+(-2)*(g-w)+(-13)*g+(28)*i+(-50)*v+(13)*d)
   (ext1:45*(db:ℤ)+28*dp≤(14)*k+(14)*(2*t+y)+(-15)*y+(-3)*(g-w)+(-13)*g+(17)*i+(-56)*v+(14)*d):
   uwU x z db dp dt cash:=by
@@ -1597,7 +1615,7 @@ private theorem uA8U {cash:ℚ} {x:ℕ→ℚ} {z:ℚ} {i b v k t y w g a z0 c d:
   have dn:=Int.cast_le (R:=ℚ).mpr dn
   push_cast at h dn
   linarith only[ii,iv,ik,ir,ie,iw,ig,h,dn]
- ·rcases added with ⟨addL411,addL83,sa,added⟩|⟨dn8,addL118,addL121,addL449,added⟩
+ ·rcases added with ⟨addL411,addL83,sa,added,l76⟩|⟨dn8,addL118,addL121,addL449,added,m76⟩
   ·left
    refine ⟨?_,?_⟩
    ·have cv:=Int.cast_le (R:=ℚ).mpr addL411
@@ -1614,7 +1632,12 @@ private theorem uA8U {cash:ℚ} {x:ℕ→ℚ} {z:ℚ} {i b v k t y w g a z0 c d:
     have dn74:=Int.cast_le (R:=ℚ).mpr dn
     push_cast at cv74 dn74
     linear_combination cv74 + (5/2) * ik + (5) * ir - (6) * ie - (6) * ig + iw + (14) * ii - (2) * iv + (5) * dn74 + refund
-   have h:=Int.cast_le (R:=ℚ).mpr added
+   refine ⟨?_,?_⟩
+   ·have h:=Int.cast_le (R:=ℚ).mpr added
+    have dn:=Int.cast_le (R:=ℚ).mpr dn
+    push_cast at h dn
+    linarith only[refund,ii,iv,ik,ir,ie,iw,ig,h,dn]
+   have h:=Int.cast_le (R:=ℚ).mpr l76
    have dn:=Int.cast_le (R:=ℚ).mpr dn
    push_cast at h dn
    linarith only[refund,ii,iv,ik,ir,ie,iw,ig,h,dn]
@@ -1634,8 +1657,13 @@ private theorem uA8U {cash:ℚ} {x:ℕ→ℚ} {z:ℚ} {i b v k t y w g a z0 c d:
     have dn75:=Int.cast_le (R:=ℚ).mpr dn8
     push_cast at cv dn75
     linarith only[cv,dn75,ii,iv,ik,ir,ie,iw,ig,refund]
-   have h:=Int.cast_le (R:=ℚ).mpr added
-   have dn:=Int.cast_le (R:=ℚ).mpr dn
+   refine ⟨?_,?_⟩
+   ·have h:=Int.cast_le (R:=ℚ).mpr added
+    have dn:=Int.cast_le (R:=ℚ).mpr dn
+    push_cast at h dn
+    linarith only[refund,ii,iv,ik,ir,ie,iw,ig,h,dn]
+   have h:=Int.cast_le (R:=ℚ).mpr m76
+   have dn:=Int.cast_le (R:=ℚ).mpr dn8
    push_cast at h dn
    linarith only[refund,ii,iv,ik,ir,ie,iw,ig,h,dn]
 
@@ -1852,10 +1880,11 @@ private theorem uCVr {cash:ℚ} {x:ℕ→ℚ} {z:ℚ} {i b v k t y w g a z0 c d:
   (pay:51*(db:ℤ)+32*dp≤(16)*k+(16)*(2*t+y)+(-32)*y+(-3)*(g-w)+(-16)*g+(40)*i+(-64)*v+(16)*d+(15)*jm)
   (extra:41*(db:ℤ)+26*dp≤13*k+13*(2*t+y)+(-26)*y+(-2)*(g-w)+(-13)*g+15*i+(-31)*v+13*d+37*jm)
   (added:22322*(db:ℤ)+14000*dp≤7000*k+7000*(2*t+y)+(-14000)*y+(-1322)*(g-w)+(-7000)*g+12008*i+(-17061)*v+7000*d+19678*jm)
-  {spent:ℤ} (le:(spent:ℚ)≤cash) (cap73:46*(db:ℤ)+33*dp≤13*k+20*(2*t+y)+(-33)*y+(-20)*g+50*i+(-36)*v+20*d+2*spent):
+  {spent:ℤ} (le:(spent:ℚ)≤cash) (cap73:46*(db:ℤ)+33*dp≤13*k+20*(2*t+y)+(-33)*y+(-20)*g+50*i+(-36)*v+20*d+2*spent)
+  (q76:126*(db:ℤ)+125*dp≤(21)*k+(104)*(2*t+y)+(-99)*y+(20)*(g-w)+(-99)*g+(102)*i+(-99)*v+(100)*d+(100)*jm+(11)*(spent+2*dp)):
   uwU x z db dp dt cash:=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
- right;right;right;right;right;left;refine ⟨⟨lo,?_,?_,?_⟩,?_⟩
+ right;right;right;right;right;left;refine ⟨⟨lo,?_,?_,?_,?_⟩,?_⟩
  ·have h:=Int.cast_le (R:=ℚ).mpr pay
   have dn:=Int.cast_le (R:=ℚ).mpr dn
   push_cast at h dn
@@ -1868,6 +1897,10 @@ private theorem uCVr {cash:ℚ} {x:ℕ→ℚ} {z:ℚ} {i b v k t y w g a z0 c d:
   have dn:=Int.cast_le (R:=ℚ).mpr dn
   push_cast at h dn
   linarith only[ii,iv,ik,ir,ie,iw,ig,h,dn,fee]
+ ·have h:=Int.cast_le (R:=ℚ).mpr q76
+  have dn:=Int.cast_le (R:=ℚ).mpr dn
+  push_cast at h dn
+  linarith only[ii,iv,ik,ir,ie,iw,ig,h,dn,le,fee]
  ·have h:=Int.cast_le (R:=ℚ).mpr cap73
   have dn:=Int.cast_le (R:=ℚ).mpr dn
   push_cast at h dn
@@ -1907,7 +1940,8 @@ private theorem uCVa {cash:ℚ} {x:ℕ→ℚ} {z:ℚ} {i b v k t y w g a z0 c d:
   (ext0:22*(db:ℤ)+14*dp≤(7)*k+(7)*(2*t+y)+(-7)*y+(-1)*(g-w)+(-7)*g+(8)*i+(-28)*v+(7)*d)
   (ext1:22*(db:ℤ)+14*dp≤(7)*k+(7)*(2*t+y)+(-6)*y+(-1)*(g-w)+(-7)*g+(8)*i+(-28)*v+(7)*d)
   (addL299:7948*(db:ℤ)+5006*dp≤(2501)*k+(2505)*(2*t+y)+(-4999)*y+(-441)*(g-w)+(-2499)*g+(2943)*i+(-9999)*v+(2500)*d)
-  (addL302:7948*(db:ℤ)+5006*dp≤(2501)*k+(2505)*(2*t+y)+(-4999)*y+(-441)*(g-w)+(-2500)*g+(6551)*i+(-9999)*v+(2500)*d):
+  (addL302:7948*(db:ℤ)+5006*dp≤(2501)*k+(2505)*(2*t+y)+(-4999)*y+(-441)*(g-w)+(-2500)*g+(6551)*i+(-9999)*v+(2500)*d)
+  (r76:4232*(db:ℤ)+4231*dp≤(762)*k+(3469)*(2*t+y)+(-4224)*y+(761)*(g-w)+(-3464)*g+(10002)*i+(-3459)*v+(3464)*d+(652)*(spent+2*dp)):
   uwU x z db dp dt cash:=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
  right;right;right;right;right;right;left;refine ⟨?_,?_⟩
@@ -1929,7 +1963,7 @@ private theorem uCVa {cash:ℚ} {x:ℕ→ℚ} {z:ℚ} {i b v k t y w g a z0 c d:
   have dn74:=Int.cast_le (R:=ℚ).mpr dn
   push_cast at cv74 dn74
   linear_combination cv74 + (7/2) * ik + (7) * ir - (6) * ie - (8) * ig + iw + (8) * ii - (28) * iv + (7) * dn74
- refine ⟨⟨lo,?_,?_,?_⟩,?_⟩
+ refine ⟨⟨lo,?_,?_,?_,?_⟩,?_⟩
  ·have h:=Int.cast_le (R:=ℚ).mpr pay
   have dn:=Int.cast_le (R:=ℚ).mpr dn
   push_cast at h dn
@@ -1942,6 +1976,10 @@ private theorem uCVa {cash:ℚ} {x:ℕ→ℚ} {z:ℚ} {i b v k t y w g a z0 c d:
   have dn:=Int.cast_le (R:=ℚ).mpr dn
   push_cast at h dn
   linarith only[ii,iv,ik,ir,ie,iw,ig,h,dn]
+ ·have h:=Int.cast_le (R:=ℚ).mpr r76
+  have dn:=Int.cast_le (R:=ℚ).mpr dn
+  push_cast at h dn
+  linarith only[ii,iv,ik,ir,ie,iw,ig,h,dn,le]
  ·have h:=Int.cast_le (R:=ℚ).mpr cap73
   have dn:=Int.cast_le (R:=ℚ).mpr dn
   push_cast at h dn
@@ -1953,7 +1991,8 @@ private theorem uCcV {cash:ℚ} {x:ℕ→ℚ} {z:ℚ} {i b v k t y w g a z0 c d:
   {fund:ℤ} (refund:(fund:ℚ)≤cash)
   (addL664:15061*(db:ℤ)+10686*dp≤(4245)*k+(6441)*(2*t+y)+(-3179)*y+(-130)*(g-w)+(-6426)*g+(10005)*i+(2)*v+(6429)*d+1094*(fund+2*dp))
   (plain:0≤7*k+8*(2*t+y)-4*y-2*(g-w)-7*g+20*i-1*b-19*v+7*d)
-  (pay:64*(db:ℤ)+40*dp≤20*k+20*(2*t+y)+(-9)*y+(-4)*(g-w)+(-20)*g+41*i+(-63)*v+20*d):
+  (pay:64*(db:ℤ)+40*dp≤20*k+20*(2*t+y)+(-9)*y+(-4)*(g-w)+(-20)*g+41*i+(-63)*v+20*d)
+  (variation:0≤39*k+39*(2*t+y)-77*y-7*(g-w)-36*g+100*i-100*v+39*d+65*b):
   uwU x z db dp dt cash:=by
  obtain ⟨ii,ib,iv,ik,ir,ie,iw,ig,ia,iz,ic⟩:=ac
  right;right;right;right;right;right;right
@@ -1962,15 +2001,19 @@ private theorem uCcV {cash:ℚ} {x:ℕ→ℚ} {z:ℚ} {i b v k t y w g a z0 c d:
   have dn75:=Int.cast_le (R:=ℚ).mpr dn
   push_cast at cv dn75
   linarith only[cv,dn75,ii,iv,ik,ir,ie,iw,ig,refund]
- refine ⟨lo,?_,?_⟩
+ refine ⟨lo,?_,?_,?_⟩
  ·have h:=Int.cast_le (R:=ℚ).mpr plain
   have dn:=Int.cast_le (R:=ℚ).mpr dn
   push_cast at h dn
   linarith only[ii,ib,iv,ik,ir,ie,iw,ig,h,dn]
- have h:=Int.cast_le (R:=ℚ).mpr pay
+ ·have h:=Int.cast_le (R:=ℚ).mpr pay
+  have dn:=Int.cast_le (R:=ℚ).mpr dn
+  push_cast at h dn
+  linarith only[ii,iv,ik,ir,ie,iw,ig,h,dn]
+ have h:=Int.cast_le (R:=ℚ).mpr variation
  have dn:=Int.cast_le (R:=ℚ).mpr dn
  push_cast at h dn
- linarith only[ii,iv,ik,ir,ie,iw,ig,h,dn]
+ linarith only[ii,ib,iv,ik,ir,ie,iw,ig,h,dn]
 
 theorem sum_ll (data:A.TerminalData B r) (input:NativeInputs A r)
   (j:ℕ) (J e:K[X]) (Jn:J≠0) (en:e≠0)
@@ -2013,7 +2056,10 @@ theorem sum_ll (data:A.TerminalData B r) (input:NativeInputs A r)
     Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,cs,ps] at payL664
   have refund75:((∑x∈S,(uhB D cut pole x:ℤ):ℤ):ℚ)≤(ujD D cut pole:ℚ):=by
    exact_mod_cast usT D cut pole S
-  exact uCcV ac bound small refund75 payL664 plain paid
+  have variation:=Finset.sum_le_sum (s:=S) (fun x _ =>
+   h2VariationRow (hp x) lj h (u26 data input x) (uAB1 data input x))
+  simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum] at variation
+  exact uCcV ac bound small refund75 payL664 plain paid variation
  right
  by_cases special:l=6 ∧ yDegree (terminalCoordinates A B r)=1024
  ·obtain ⟨rfl,gap⟩:=special
@@ -2090,7 +2136,12 @@ theorem sum_ll (data:A.TerminalData B r) (input:NativeInputs A r)
      urc75 data input cut pole T₀ (moved data) j l T75L411 1000 gdL411 hl lj J e Jn en gPow dPow f df hf x)
    simp only[ueU.due,ueU.value,T75L411,zero_mul,add_zero,
      Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,cs,ps] at payL411
-   exact uA8U ac (bound 4 h2) small paid uju limit73 refund72 (Or.inl ⟨payL411,payL83,pay742,extra72⟩) pay740 pay741
+   have goodL:=T75gL76 (l:=l) lj atS
+   have payL:=Finset.sum_le_sum (s:=S) (fun x _ =>
+     urc75 data input cut pole T₀ (moved data) j l T75L76 22 goodL hl lj J e Jn en gPow dPow f df hf x)
+   simp only[ueU.due,ueU.value,T75L76,zero_mul,add_zero,
+     Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,cs,ps] at payL
+   exact uA8U ac (bound 4 h2) small paid uju limit73 refund72 (Or.inl ⟨payL411,payL83,pay742,extra72,payL⟩) pay740 pay741
   have gd72:=uCVq lj two atS
   have extra72:=Finset.sum_le_sum (s:=S) (fun x _ =>
     urc data input cut pole T₀ (moved data) j l uAVD 4 gd72 hl lj J e Jn en gPow dPow f df hf x)
@@ -2121,7 +2172,12 @@ theorem sum_ll (data:A.TerminalData B r) (input:NativeInputs A r)
     urc data input cut pole T₀ (moved data) j l T75L449 33334 gdL449 hl lj J e Jn en gPow dPow f df hf x)
   simp only[ueU.due,ueU.value,T75L449,zero_mul,add_zero,
     Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,cs,ps] at payL449
-  exact uA8U ac (bound 4 h2) small paid uju limit73 refund72 (Or.inr ⟨bound 8 (by rw[atS];decide),payL118,payL121,payL449,extra72⟩) pay740 pay741
+  have goodM:=T75gM76 (l:=l) lj atS
+  have payM:=Finset.sum_le_sum (s:=S) (fun x _ =>
+    urc75 data input cut pole T₀ (moved data) j l T75M76 521 goodM hl lj J e Jn en gPow dPow f df hf x)
+  simp only[ueU.due,ueU.value,T75M76,zero_mul,add_zero,
+    Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,cs,ps] at payM
+  exact uA8U ac (bound 4 h2) small paid uju limit73 refund72 (Or.inr ⟨bound 8 (by rw[atS];decide),payL118,payL121,payL449,extra72,payM⟩) pay740 pay741
  have late:4≤l:=by omega
  have h4:(2:ℤ)^4≤2^l:=pow_le_pow_right₀ (by decide) late
  have wide (h:4096≤yDegree (terminalCoordinates A B r)) : uwU (terminalCoordinates A B r)
@@ -2169,7 +2225,12 @@ theorem sum_ll (data:A.TerminalData B r) (input:NativeInputs A r)
     urc data input cut pole T₀ (moved data) j l T75L302 0 gdL302 hl lj J e Jn en gPow dPow f df hf x)
   simp only[ueU.due,ueU.value,T75L302,zero_mul,add_zero,
     Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,cs,ps] at payL302
-  exact uCVa ac (bound 16 h4) h paid uju extra72 refund73 pay73 pay740 pay741 payL299 payL302
+  have goodR:=T75gR76 (l:=l) lj late
+  have payR:=Finset.sum_le_sum (s:=S) (fun x _ =>
+    urc75 data input cut pole T₀ (moved data) j l T75R76 652 goodR hl lj J e Jn en gPow dPow f df hf x)
+  simp only[ueU.due,ueU.value,T75R76,zero_mul,add_zero,
+    Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,cs,ps] at payR
+  exact uCVa ac (bound 16 h4) h paid uju extra72 refund73 pay73 pay740 pay741 payL299 payL302 payR
  by_cases at4:l=4
  ·rcases uBj7 (B:=B) input j (by omega) J e Jn en gPow dPow S with ⟨lo,hi,mass⟩|up
   ·have gd:=uCVX lj two at4
@@ -2300,7 +2361,12 @@ theorem sum_ll (data:A.TerminalData B r) (input:NativeInputs A r)
     urc data input cut pole T₀ (moved data) j l u4n 2 gd73 hl lj J e Jn en gPow dPow f df hf x)
   simp only[ueU.due,ueU.value,u4n,zero_mul,add_zero,
     Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,cs,ps] at pay73
-  exact uCVr ac (bound 128 h7) lo.ge mass paid uju extra72 refund73 pay73
+  have goodQ:=T75gQ76 (l:=l) lj at7
+  have payQ:=Finset.sum_le_sum (s:=S) (fun x _ =>
+    urc75 data input cut pole T₀ (moved data) j l T75Q76 11 goodQ hl lj J e Jn en gPow dPow f df hf x)
+  simp only[ueU.due,ueU.value,T75Q76,zero_mul,add_zero,
+    Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,cs,ps] at payQ
+  exact uCVr ac (bound 128 h7) lo.ge mass paid uju extra72 refund73 pay73 payQ
  exact wide up
 
 end

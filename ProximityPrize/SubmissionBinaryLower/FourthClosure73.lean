@@ -45,7 +45,7 @@ theorem uCN7 (M:F[X]) (mdegree:M.natDegree=2097152) (δ L O E a A B:F[X]) (μ:F)
   (budgetPoly:F[X]) (bh:2*(budgetPoly.natDegree:ℤ)+T≤2*t+2*L.natDegree)
   (P:F[X]) (degP:(P.natDegree:ℤ)=v)
   (triple:∀x:F,0<mult x P→ mult x P=1∧1≤mult x B ∧
-   3+mult x O≤mult x E∧mult x (M)=1∧1≤mult x a)
+   3+mult x O≤mult x E∧mult x (M)=1∧1≤mult x a ∧ 2*mult x a+2*mult x O≤mult x E)
   (sites: ∀ x:F,∃ h r y:ℤ,h+mult x L=mult x budgetPoly ∧
    Site (mult x δ) h (mult x E) (mult x (M)) (mult x L)
     (mult x O) (mult x a) r (mult x A) (mult x B) y (if x∈marked then 1 else 0)):
@@ -60,7 +60,11 @@ theorem uCN7 (M:F[X]) (mdegree:M.natDegree=2097152) (δ L O E a A B:F[X]) (μ:F)
 
  have ls:=sum_bound L s
  have tr (x:F):Site.u3k (mult x B) (mult x O) (mult x E) (mult x (M)) (mult x a) (mult x P):=
-  (uABH x P).eq_or_lt.imp Eq.symm (triple x)
+  (uABH x P).eq_or_lt.imp Eq.symm (fun h=>by
+   obtain ⟨u,b,c,d,e,_⟩:=triple x h
+   exact ⟨u,b,c,d,e⟩)
+ have extra (x:F) (h:mult x P=1):2*mult x a+2*mult x O≤mult x E:=
+  (triple x (by omega)).2.2.2.2.2
  have domAux (x:F) (_:x∈s):(mult x δ+2*mult x O)≤mult x A:=by
   obtain ⟨h,r,y,hZ,p⟩:=sites x
   exact p.dom73
@@ -119,26 +123,23 @@ theorem uCN7 (M:F[X]) (mdegree:M.natDegree=2097152) (δ L O E a A B:F[X]) (μ:F)
   unfold G;rw[mult_mul _ bn (pow_ne_zero 2 rn),mult_pow _ rn,rv];norm_num
  have kn:Jet73.knot (C c^2) A G≠0:=by
   intro z
-  have kzAux (x:F) (_:x∈s):12*(mult x δ+2*mult x O)+18*mult x P≤10*mult x A+4*mult x E+4*(if x∈marked then 1 else 0:ℤ)+4*mult x L:=by
+  have kzAux (x:F) (_:x∈s):20*(mult x δ+2*mult x O)+33*mult x P≤16*mult x A+6*mult x E+7*(if x∈marked then 1 else 0:ℤ)+mult x budgetPoly:=by
    obtain ⟨h,r,y,hZ,p⟩:=sites x
-   refine p.uCRw (tr x) (pc x) (parity x) ?_ ?_ ?_
+   rw[←hZ]
+   refine p.off76 (tr x) (pc x) (parity x) (extra x) ?_ ?_ ?_ ?_ ?_
    ·rw[←gv];exact fun h=>Jet73.knot_ne x an gn gf _ h z
    ·rw[←gv];exact fun h=>Jet73.uA2n x an gn gf _ (.inl h) z
    ·rw[←gv];exact fun h=>Jet73.uA2n x an gn gf _ (.inr h) z
+   ·rw[←gv];exact fun h=>Jet73.knot76 x an gn gf _ (.inl h) z
+   ·rw[←gv];exact fun h=>Jet73.knot76 x an gn gf _ (.inr h) z
   have kz:=Finset.sum_le_sum kzAux
   simp only[Finset.sum_add_distrib,← Finset.mul_sum,ds,os,ps,degP] at kz
-  have kz75Aux (x:F) (_:x∈s):12*(mult x δ+2*mult x O)+20*mult x P≤10*mult x A+4*mult x E+4*(if x∈marked then 1 else 0:ℤ)+6*mult x L:=by
-   obtain ⟨h,r,y,hZ,p⟩:=sites x
-   refine p.knot75 (tr x) (pc x) (parity x) ?_ ?_ ?_
-   ·rw[←gv];exact fun h=>Jet73.knot_ne x an gn gf _ h z
-   ·rw[←gv];exact fun h=>Jet73.uA2n x an gn gf _ (.inl h) z
-   ·rw[←gv];exact fun h=>Jet73.uA2n x an gn gf _ (.inr h) z
-  have kz75:=Finset.sum_le_sum kz75Aux
-  simp only[Finset.sum_add_distrib,← Finset.mul_sum,ds,os,ps,degP] at kz75
-  rcases nk with nk|nk <;>linarith only[kz,kz75,nk,su,es,ms,ls]
- have wkAux (x:F) (_:x∈s):24*(mult x δ+2*mult x O)+74*mult x P≤
-     5*mult x E+11*(if x∈marked then 1 else 0:ℤ)+25*mult x L+
-      12*mult x (hasseD 2 A B)+5*mult x (Jet73.knot (C c^2) A G)+7*mult x budgetPoly:=by
+  have zs:=sum_bound budgetPoly s
+  specialize nk _ bh
+  linarith only[kz,nk,su,es,ms,zs]
+ have wkAux (x:F) (_:x∈s):34*(mult x δ+2*mult x O)+104*mult x P≤
+     8*mult x E+17*(if x∈marked then 1 else 0:ℤ)+14*mult x L+
+      17*mult x (hasseD 2 A B)+7*mult x (Jet73.knot (C c^2) A G)+9*mult x budgetPoly:=by
   obtain ⟨h,r,y,hZ,p⟩:=sites x
   rw[←hZ]
   have hk:=Jet73.knot_order x an gn gf _ kn
@@ -177,7 +178,7 @@ theorem uCN8 (i:K →+* F) (T₀:K[X]) (input:IsLinearized T₀ ∧ T₀.coeff 1
   (budgetPoly:F[X]) (bh:2*(budgetPoly.natDegree:ℤ)+T≤2*t+2*L.natDegree)
   (P:F[X]) (degP:(P.natDegree:ℤ)=v)
   (triple:∀x:F,0<mult x P→ mult x P=1∧1≤mult x B ∧
-   3+mult x O≤mult x E∧mult x (T₀.map i)=1∧1≤mult x a)
+   3+mult x O≤mult x E∧mult x (T₀.map i)=1∧1≤mult x a ∧ 2*mult x a+2*mult x O≤mult x E)
   (sites: ∀ x:F,∃ h r y:ℤ,h+mult x L=mult x budgetPoly ∧
    Site (mult x δ) h (mult x E) (mult x (T₀.map i)) (mult x L)
     (mult x O) (mult x a) r (mult x A) (mult x B) y (if x∈marked then 1 else 0)):
@@ -207,7 +208,7 @@ def uAol (i:K →+* F) (T₀:K[X]):Prop:=
   (budgetPoly:F[X]) (bh:2*(budgetPoly.natDegree:ℤ)+T≤2*t+2*L.natDegree)
   (P:F[X]) (degP:(P.natDegree:ℤ)=v)
   (triple:∀x:F,0<mult x P→ mult x P=1∧1≤mult x B ∧
-   3+mult x O≤mult x E∧mult x (T₀.map i)=1∧1≤mult x a)
+   3+mult x O≤mult x E∧mult x (T₀.map i)=1∧1≤mult x a ∧ 2*mult x a+2*mult x O≤mult x E)
   (sites: ∀ x:F,∃ h r y:ℤ,h+mult x L=mult x budgetPoly ∧
    Site (mult x δ) h (mult x E) (mult x (T₀.map i)) (mult x L)
     (mult x O) (mult x a) r (mult x A) (mult x B) y (if x∈marked then 1 else 0)), False

@@ -830,7 +830,6 @@ private abbrev T := Formula.lt
 private abbrev O := Formula.alt
 private abbrev P := Formula.both
 private abbrev Q := Formula.le (.num 0)
-private abbrev H (e:Expr):RArray Formula:=.leaf (.le (.num 0) e)
 private abbrev C (t:ℤ) (i:ℕ) := Expr.mulL t (.var i)
 private abbrev D (i:ℕ) := Expr.neg (.var i)
 abbrev jSm:=(L (Q (V 7)))

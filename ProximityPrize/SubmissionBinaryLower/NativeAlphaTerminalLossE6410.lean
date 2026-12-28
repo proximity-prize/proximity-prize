@@ -780,12 +780,6 @@ theorem sumFalse (shift : Nat) (c : Context) (t : RArray Formula) (ds : RArray D
     rw [heq]; exact encDivTree_sound shift hd
   exact validEnc_sound shift (Nat.shiftLeft 1 shift) heq h2 p (encTree shift t) h1 cert
 
-theorem sumFalseEnc (shift baseN : Nat) (heq : (baseN : ℤ) = (2 : Int) ^ shift)
-    (c : Context) (et : RArray EncF) (ed : RArray EncDiv) (p : Proof)
-    (h : presentEnc (baseN : ℤ) c et) (hd : divsHoldEnc (baseN : ℤ) c ed)
-    (cert : validEnc shift baseN ed p et = true) : False :=
-  validEnc_sound shift baseN heq hd p et h cert
-
 /-! v2 Ultra-compact auto-unpacking + varint proof tree checker (`UProof`). -/
 
 inductive UProof where
@@ -1057,12 +1051,6 @@ theorem validU_sound (shift baseN : Nat) (heq : (baseN : ℤ) = (2 : Int) ^ shif
       rcases div_sound hdd k with hl | hr
       · exact validU_sound shift baseN heq hd l _ _ (rset_present h1 nf (v := .atom _) hl) h.1
       · exact validU_sound shift baseN heq hd r _ _ (rset_present h1 nf (v := .atom _) hr) h.2
-
-theorem sumFalseEncU (shift baseN : Nat) (heq : (baseN : ℤ) = (2 : Int) ^ shift)
-    (c : Context) (et : RArray EncF) (ed : RArray EncDiv) (p : UProof) (nf : Nat)
-    (h : presentEnc (baseN : ℤ) c et) (hd : divsHoldEnc (baseN : ℤ) c ed)
-    (cert : validU shift baseN ed p et nf = true) : False :=
-  validU_sound shift baseN heq hd p et nf h cert
 
 theorem sumFalseU (shift : Nat) (c : Context) (t : RArray Formula) (ds : RArray DivSpec)
     (p : UProof) (nf : Nat) (h : present c t) (hd : divsHold c ds)

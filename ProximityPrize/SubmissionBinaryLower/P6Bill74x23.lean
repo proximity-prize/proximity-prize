@@ -143,8 +143,6 @@ private abbrev JA2:=(s 3 12 28 0xd620a15013a00a39201434e04474402715033893890a00a
 private abbrev JA3:=(uDk 0x79dd38978586c1270544aa3c0ec95)
 private abbrev JA4:=(d 64 (jU 6296085 0x5db1ccd2d0cad3ae54f1c6e19f1944bc2d1577d35c1bb465d) (uIB 0x9e0b289092422cc08a080852b46079121))
 private abbrev JA5:=(uGt 0x1fbe7d33e99fb9f65933f70fc87af64e823c9a68e91)
-private theorem bk {c:Context} {g:Store} (i:Nat) (l:known c (follow g i false) → False) (r:known c (follow g i true) → False) (h:known c g):False :=
- (choose h i).elim l r
 private def bKA:=tree85 d (fun i=>[JA,JC,JD,JE,JF,JG,JH,JI,JM,JN,JO,JP,JQ,JR,JS,JT,JU,JV,JW,JX,JY,JZ,JB,JJ,JK,JL].getD i JA) (fun i=>[(uAU),(uL6),((fun t=>jU (t%268435456) (t >>> 28))),(uDl),(uHR),(uCb),(uOq),(s 3 6 20),(s 3 8 25),(uAj),(uCA),(uSb),(uIA),(uDb),(uB6),(uR),(uLc),(s 3 7 19),(uAG),(uYz),(s 3 11 28),(uCQ),(uD),(uEh),(uSr),(uGV),(ua6),(uV0),(uDF),(s 4 6 17),(uFx),(uP3),(s 3 6 17),(uST),(uSl),(s 2 8 27),(uG),(uAk),(uAw),(uIY),(uOs),(uU0),(uGW),(uBk),(uNf),(uDa),(uNl),(s 3 5 16),(uBz),(uAm),(s 3 7 25),(uA),(s 3 8 23),(uA6)].getD i (uAU)) (uAU) 7 5 6
 theorem uClz {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 x21 x22 x23 x24 x25 x26 x27 x28 x29 x30 x31 x32 x33 x34 x35 x36 x37:ℤ}
  (r0:bZAz x23 x11)

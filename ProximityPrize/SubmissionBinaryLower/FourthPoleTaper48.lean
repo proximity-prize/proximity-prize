@@ -2164,7 +2164,7 @@ section
 def sites (M:Finset L):=active (places M) fun v=>(b.d v).d
 def row (j:K) (k:Coord L):=(b.d k.1).value j k.2
 def bad (D:ubN):=D.n0+D.n1+D.n3
-theorem bad_cap (ar:Area D):bad D≤102047:=by
+theorem bad_cap (ar:Area D):bad D≤105441:=by
  obtain ⟨l,h,e,_⟩:=ar
  rw[bad]
  omega
@@ -2199,13 +2199,203 @@ theorem diag (j:K) (hj:j∈U) (lim:good D P S t j C≤1480000) :
  omega
 end
 section
+set_option maxHeartbeats 3500000
+def live76 (D:ubN) (t:K[X]) := Finset.univ.filter fun i:I =>
+ D.k i≠0 ∧ t.eval (BinaryIRSProfile.domain i)≠0
+def tags76 (D:ubN) (t:K[X]) := (live76 D t).image (target D)
+def wt76 (k:Coord L):ℤ := (b.d k.1).d.wt k.2
+def hit76 (j:K) (k:Coord L):ℤ := if (b.d k.1).scored j k.2 then 1 else 0
+def row76 (p:ℤ) (j:K) (k:Coord L):ℤ :=
+ 100*b.row j k-p*(b.wt76 k-(if k∈tags76 D t then 70500 else 0))
+def adj76 (p:ℤ) (j k:K) (x:Coord L):ℤ :=
+ 2*p*(100+p)*70500*b.wt76 x-p^2*70500^2-
+ 100*p*70500*100000*(b.hit76 j x+b.hit76 k x)
+theorem sum76 (M:Finset L) (j:K) :
+ (∑k∈b.sites M,b.wt76 k^2)=(b.funds M:ℤ) ∧
+ (∑k∈b.sites M,b.hit76 j k*b.wt76 k)=(b.reward M j:ℤ):=by
+ unfold sites active funds reward
+ rw[Finset.sum_sigma,Finset.sum_sigma]
+ simp only[Deck.cost,uc7.points,wt76,hit76]
+ push_cast
+ constructor
+ ·rfl
+ apply Finset.sum_congr rfl
+ intro v _
+ apply Finset.sum_congr rfl
+ intro x _
+ split <;> simp
+theorem tag76 (cap:∀i,D.k i≤3) (i:I) (hi:i∈live76 D t):
+ [y D i]∈(b.d (some (x i))).d.keys ∧
+ (D.k i=1 → 40500≤b.wt76 (target D i)) ∧
+ (D.k i=2 → b.wt76 (target D i)=70500) ∧
+ (D.k i=3 → b.wt76 (target D i)=100000) :=by
+ obtain ⟨nh,ht⟩:=(Finset.mem_filter.mp hi).2
+ have := cap i
+ change _ ∧ (_→40500≤((b.d (some (x i))).d.wt [y D i]:ℤ)) ∧
+  (_→((b.d (some (x i))).d.wt [y D i]:ℤ)=70500) ∧ (_→((b.d (some (x i))).d.wt [y D i]:ℤ)=100000)
+ rcases (show D.k i=1 ∨ D.k i=2 ∨ D.k i=3 by omega) with h|h|h
+ ·obtain ⟨m,q,_⟩:=(b.mark13 i ht).2 h
+  exact ⟨m,by omega⟩
+ ·obtain ⟨m,q,_⟩:=b.mark i (Finset.mem_filter.mpr ⟨Finset.mem_univ _,h⟩)
+  exact ⟨m,by omega⟩
+ ·obtain ⟨m,q,_⟩:=(b.mark13 i ht).1 h
+  exact ⟨m,by omega⟩
+theorem cost76 (cap:∀i,D.k i≤3) (lo:∀i∈C,D.k i=0)
+ (j:K) (hj:j∈U) (i:I) (hi:i∈live76 D t) :
+ b.hit76 j (target D i)≤(kept50 D P S t j C i:ℤ):=by
+ obtain ⟨nh,ht⟩:=(Finset.mem_filter.mp hi).2
+ have := cap i
+ change (if (b.d (some (x i))).scored j [y D i] then (1:ℤ) else 0)≤_
+ split
+ ·next sc=>
+   have nc:i∉C:=fun hh=>nh (lo i hh)
+   have good:i∈uff D (P j) (S j*t) t:=by
+    rcases (show D.k i=1 ∨ D.k i=2 ∨ D.k i=3 by omega) with h|h|h
+    ·exact ((b.mark13 i ht).2 h).2.2 j hj sc
+    ·obtain ⟨_,wt,q⟩:=b.mark i (Finset.mem_filter.mpr ⟨Finset.mem_univ _,h⟩)
+     have bd:=q j hj
+     rw[uc7.value,wt,ite_eq_left sc] at bd
+     by_contra ne
+     have fail:kept50 D P S t j C i=0:=ite_eq_right fun ht=>ne (Finset.mem_sdiff.mp ht).1
+     rw[fail] at bd
+     norm_num at bd
+    ·exact ((b.mark13 i ht).1 h).2.2 j hj sc
+   have z:kept50 D P S t j C i=1:=ite_eq_left (Finset.mem_sdiff.mpr ⟨good,nc⟩)
+   omega
+ ·omega
+include w in
+theorem raw76 (cap:∀i,D.k i≤3) (p:ℤ) (j k:K) :
+ gram (b.sites M) (b.row76 p) j k +
+ (∑i∈live76 D t,b.adj76 p j k (target D i)) =
+ 10000*gram (b.sites M) b.row j k+p*(200+p)*(b.funds M:ℤ)-
+ 100*p*100000*((b.reward M j:ℤ)+b.reward M k):=by
+ have sub:tags76 D t⊆b.sites M:=by
+  intro y' hx
+  obtain ⟨i,hi,rfl⟩:=Finset.mem_image.mp hx
+  have hm:some (x i)∈places M:=Finset.mem_insert_of_mem (Finset.mem_image.mpr
+    ⟨_,w.grid (Finset.mem_image.mpr ⟨i,Finset.mem_univ _,rfl⟩),rfl⟩)
+  exact Finset.mem_sigma.mpr ⟨hm,(b.tag76 cap i hi).1⟩
+ have eq:(∑i∈live76 D t,b.adj76 p j k (target D i))=
+   ∑x∈b.sites M,if x∈tags76 D t then b.adj76 p j k x else 0:=by
+  rw[←Finset.sum_filter,Finset.filter_mem_eq_inter,Finset.inter_eq_right.mpr sub,tags76,
+   Finset.sum_image (target_inj D).injOn]
+ rw[eq,←(b.sum76 M j).1,←(b.sum76 M j).2,←(b.sum76 M k).2]
+ unfold gram
+ simp only[Finset.mul_sum,←Finset.sum_add_distrib,←Finset.sum_sub_distrib]
+ apply Finset.sum_congr rfl
+ intro x _
+ have v (j:K): b.row j x=100000*b.hit76 j x-b.wt76 x:=by
+  unfold row uc7.value hit76 wt76
+  split <;> ring
+ unfold row76 adj76
+ rw[v,v]
+ split <;> ring
+def price76 (p m:ℤ) := 2*p*(100+p)*70500*m-p^2*70500^2
+include a in
+theorem diag76 (p:ℤ) (j:K):
+ gram (targets D) (b.row76 p) j j=10000*gram (targets D) b.row j j:=by
+ rw[gram,gram,Finset.mul_sum]
+ apply Finset.sum_congr rfl
+ intro k hk
+ obtain ⟨i,hi,rfl⟩:=Finset.mem_image.mp hk
+ have e:D.k i=2:=(Finset.mem_filter.mp hi).2
+ have tags:target D i∈tags76 D t:=Finset.mem_image.mpr ⟨i,Finset.mem_filter.mpr
+  ⟨Finset.mem_univ _,by omega,a.clear i (by omega)⟩,rfl⟩
+ have wt:b.wt76 (target D i)=70500:=by
+  change ((b.d (some (x i))).d.wt [y D i]:ℤ)=_
+  rw[(b.mark i hi).2.1];rfl
+ rw[row76,ite_eq_left tags,wt]
+ ring
+include a in
+theorem save76 (cap:∀i,D.k i≤3) (lo:∀i∈C,D.k i=0)
+ (j:K) (hj:j∈U) (k:K) (hk:k∈U) (p:ℤ) (hp:0≤p):
+ price76 p 70500*(2097152-(D.n0:ℤ)-D.n1-D.n3)+
+ price76 p 40500*((D.n1:ℤ)-ucL D t)+price76 p 100000*D.n3-
+ 100*p*70500*100000*((good D P S t j C:ℤ)+good D P S t k C) ≤
+ ∑i∈live76 D t,b.adj76 p j k (target D i):=by
+ have step (i:I) :
+  price76 p 70500*(1-(zero D i:ℤ)-one D i-three D i)+
+  price76 p 40500*((one D i:ℤ)-pilot D t i)+price76 p 100000*three D i-
+  100*p*70500*100000*((kept50 D P S t j C i:ℤ)+kept50 D P S t k C i) ≤
+  if i∈live76 D t then b.adj76 p j k (target D i) else 0:=by
+   have hc:=cap i
+   have e:=a.clear i
+   split
+   ·next hi=>
+     have z:=(Finset.mem_filter.mp hi).2
+     obtain ⟨_,m,n,v⟩:=b.tag76 cap i hi
+     have q:=mul_le_mul_of_nonneg_left
+       (add_le_add (b.cost76 cap lo j hj i hi) (b.cost76 cap lo k hk i hi))
+       (show 0≤100*p*70500*100000 by positivity)
+     have u:1≤D.k i:=by omega
+     interval_cases hn:D.k i
+     ·have l:=mul_le_mul_of_nonneg_left (m rfl) (show 0≤2*p*(100+p)*70500 by positivity)
+      norm_num[zero,one,three,pilot,flag,hn,z.2,adj76,price76]
+      linarith only[q,l]
+     ·norm_num[zero,one,three,pilot,flag,hn,z.2,adj76,price76,n rfl]
+      linarith only[q]
+     ·norm_num[zero,one,three,pilot,flag,hn,z.2,adj76,price76,v rfl]
+      linarith only[q]
+   ·next hi=>
+     have nn:0≤100*p*70500*100000*((kept50 D P S t j C i:ℤ)+kept50 D P S t k C i):=by positivity
+     simp only[live76,Finset.mem_filter,Finset.mem_univ,true_and] at hi
+     by_cases z:D.k i=0
+     ·simpa [zero,one,three,pilot,flag,z] using nn
+     have dry:t.eval (BinaryIRSProfile.domain i)=0:=by by_contra h; exact hi ⟨z,h⟩
+     have oo:D.k i=1:=by by_contra h;exact e (by omega) dry
+     simpa [zero,one,three,pilot,flag,oo,dry] using nn
+ have q:=Finset.sum_le_sum (s:=Finset.univ) fun i _=>step i
+ simp only[←Finset.sum_filter,Finset.sum_add_distrib,Finset.sum_sub_distrib,←Finset.mul_sum,
+  ←Nat.cast_sum,sums0,sums1,sums3,pilot_sum,fits_sum,Finset.sum_const,Finset.card_univ,
+  BinaryIRSProfile.card_index,nsmul_eq_mul,mul_one] at q
+ simpa only[Finset.filter_mem_eq_inter,Finset.univ_inter,Nat.cast_ofNat] using q
+def boost76 (D:ubN) (r t u:K[X]) (ix dr:ℕ) (p:ℤ):ℤ:=
+ if p=11 ∧ 42000<bad D then 0 else max 0 (if p=8 then -2888591360+10240*((D.W_F:ℤ)-5242874)+3328*((back49 D r t u:ℤ)+u.natDegree+9*t.natDegree)-183040*D.n0-129184*D.n1-26050*D.n3-307200*r.natDegree+226048*t.natDegree-13568*u.natDegree+266240*ix-32224*ucL D t-136490*((D.n0:ℤ)-dr)
+ else -3279745040+11110*((D.W_F:ℤ)-5242874)+4642*((back49 D r t u:ℤ)+u.natDegree+9*t.natDegree)-255310*D.n0-186901*D.n1-32751*D.n3-415800*r.natDegree+318472*t.natDegree-15752*u.natDegree+371360*ix-38236*ucL D t-190381*((D.n0:ℤ)-dr))
+def choose76 (D:ubN) (r t u:K[X]) (ix dr:ℕ) (p:ℤ) :=
+ if 0<boost76 D r t u ix dr p then p else 0
+include a w in
+theorem adjust76 (ct:ChartNative47 D) (cap:∀i,D.k i≤3) (lo:∀i∈C,D.k i=0)
+ (cl:C.card≤D.n0) (j:K) (hj:j∈U) (k:K) (hk:k∈U) (p:ℤ) (hp:p=8∨p=11):
+ gram (b.sites M) (b.row76 (choose76 D r t u ix C.card p)) j k ≤
+ 10000*(gram (b.sites M) b.row j k-1000*boost76 D r t u ix C.card p+
+ (if p=11 ∧ 42000<bad D then 0 else 330000000)*(max 0 ((good D P S t j C:ℤ)-1476820)+max 0 ((good D P S t k C:ℤ)-1476820))):=by
+ unfold choose76
+ split
+ ·next pos=>
+   have raw:=b.raw76 w cap p j k
+   have paid:=b.save76 a cap lo j hj k hk p (by omega)
+   have sp:=b.left49 w ct
+   have rj:=(b.right w j hj).1
+   have rk:=(b.right w k hk).1
+   have sz:=D.hWF_lo
+   norm_num[wY] at sz
+   unfold R N47.H at sp
+   unfold heightH cover N47.H at rj rk
+   have lc:=b.lc
+   have gd:=natDegree_le_of_dvd a.gt a.tn
+   unfold boost76 at pos ⊢
+   have cz:b.charge=0:=by simp[charge,b.cz]
+   by_cases test:p=11 ∧ 42000<bad D
+   ·rw[if_pos test] at pos;omega
+   rw[if_neg test] at pos
+   simp only[if_neg test]
+   clear * - hp pos raw paid sp rj rk sz lc gd cl cz
+   rcases hp with rfl|rfl <;> simp only[price76,if_pos rfl,if_neg (by decide : (11:ℤ)≠8)] at paid pos ⊢ <;> lia
+ ·next neg=>
+   have raw:=b.raw76 w cap 0 j k
+   simp [adj76] at raw
+   split <;> omega
+
+end
+section
 def rate (D:ubN) (r t u:K[X]) (ix loss:ℕ) (s:ℤ) (drop:ℕ):Prop :=
  330408028000000-1100000000*((D.W_F:ℤ)-5242874)-3050000000*(D.n0:ℤ)-1420000000*(D.n1:ℤ)+
   1329750000*(D.n3:ℤ)+
   7000000*((D.n0:ℤ)+(D.n1:ℤ)+(D.n3:ℤ))+
   8000000000*(r.natDegree:ℤ)+9500000000*(t.natDegree:ℤ)+8400000000*(ix:ℤ)+
   1100000000*((uhK D ix:ℤ)+(u.natDegree:ℤ))+8100000000*(loss:ℤ) ≤
-  s*10000000000+2580250000*(ucL D t:ℤ)+820250000*(drop:ℤ)+20000000*(back49 D r t u:ℤ)
+  s*10000000000+2580250000*(ucL D t:ℤ)+820250000*(drop:ℤ)+20000000*(back49 D r t u:ℤ)+1000*boost76 D r t u ix drop 8
 def bill (M:Finset L) (j:K):ℤ :=
  (b.funds M:ℤ)+10000000000*((width S t ix j j:ℤ)-(r.natDegree:ℤ))-200000*(b.reward M j:ℤ)
 variable {s:ℤ} (ct:ChartNative47 D) (ok:rate D r t u ix loss s C.card)
@@ -2213,7 +2403,7 @@ variable (fm:∀j∈U,1479061≤ good D P S t j C+loss)
 include a w ct ok fm
 theorem fee_bound (j:K) (hj:j∈U) :
   b.bill M j+8100000000*((good D P S t j C:ℤ)+(loss:ℤ)-1479061) ≤
-   s*10000000000-7000000*(bad D:ℤ):=by
+   s*10000000000-7000000*(bad D:ℤ)+1000*boost76 D r t u ix C.card 8:=by
  have sp:=b.left49 w ct
  have er:=(b.right w j hj).1
  have sz:=D.hWF_lo
@@ -2226,10 +2416,10 @@ theorem fee_bound (j:K) (hj:j∈U) :
  unfold rate at ok
  unfold bill bad width
  omega
-theorem side (j:K) (hj:j∈U) (k:K) (hk:k∈U) (ne:j≠k) :
-  gram (b.sites M) b.row j k ≤ s*10000000000-7000000*(bad D:ℤ) ∧
+theorem side (cap:∀i,D.k i≤3) (loC:∀i∈C,D.k i=0) (cl:C.card≤D.n0) (wide:2241≤loss) (j:K) (hj:j∈U) (k:K) (hk:k∈U) (ne:j≠k) :
+  gram (b.sites M) (b.row76 (choose76 D r t u ix C.card 8)) j k ≤ 10000*(s*10000000000-7000000*(bad D:ℤ)) ∧
   (s≤516 → 1480000< good D P S t j C → 1480000< good D P S t k C →
-   gram (b.sites M) b.row j k ≤ -1000000000000):=by
+   gram (b.sites M) (b.row76 (choose76 D r t u ix C.card 8)) j k ≤ -10000000000000000):=by
  have jp:=b.fee_bound a w ct ok fm j hj
  have kp:=b.fee_bound a w ct ok fm k hk
  have js:1479061≤ good D P S t j C+loss:=fm j hj
@@ -2237,8 +2427,10 @@ theorem side (j:K) (hj:j∈U) (k:K) (hk:k∈U) (ne:j≠k) :
  have pair:=b.pair a w j hj k hk ne
  unfold bill width at jp kp
  unfold width at pair
- rw[gs]
- omega
+ have ad:=b.adjust76 a w ct cap loC cl j hj k hk 8 (by decide)
+ rw[gs] at ad
+ clear * - ad jp kp js ks pair wide
+ split at ad <;> omega
 end
 end Ledger
 end
@@ -2522,9 +2714,9 @@ noncomputable def drop50 (g:Model u₀ u₁ q):=Finset.univ.filter fun i=>u.u1x 
 theorem uDLj (x:Pin f w g P Az) {a y:K} (ha:a∈u.V) (hy:y∈u.V)
   (sn:IsCoprime (p.r y) Ndom) (td:v.t.natDegree=0)
   {A:K[X]} (move:u.umv a y=u.denom y*A):
-  1476900≤((uff (x.d a (u.good a ha).mem).D A 1 1)\u.drop50 g).card+(u.bad47 x y).card:=by
+  1476820≤((uff (x.d a (u.good a ha).mem).D A 1 1)\u.drop50 g).card+(u.bad47 x y).card:=by
  let d:=x.d y (u.good y hy).mem
- have n:1476900≤(Az y).card:=by rw[←d.fitSet];have:=d.D.hAz_card;unfold ubx.A at this;omega
+ have n:1476820≤(Az y).card:=by rw[←d.fitSet];have:=d.D.hAz_card;unfold ubx.A at this;omega
  have sub:Az y ⊆ uff (x.d a (u.good a ha).mem).D A 1 1 \u.drop50 g ∪u.bad47 x y:=by
   intro i hi
   by_cases t:u.u1x g i=0
@@ -4641,59 +4833,89 @@ theorem uCCQ (A B:K[X]) (J p W top:ℕ) (Q:BiPoly (Polynomial K))
    omega
  exact loop (1390-k) le_rfl
 
-def fold73 (k l : ℕ) : ℕ × ℕ :=
- if l < 2000 - k then (k,l) else (1999-k,2000-l)
-abbrev Tail73 (q d:ℕ):=Fin 1000 × Fin 2001 × Fin q × Fin (90000000000+460114800*d)
-def pack73 (D p n:ℕ) (F:ℕ→BiPoly (Polynomial K) →ₗ[K] K[X][X]):
- BiPoly (Polynomial K) →ₗ[K] (Fin 1000 × Fin 2001 × Fin q × Fin n → K):=
- LinearMap.pi fun t:Fin 1000 × Fin 2001 × Fin q × Fin n=>
-  (lcoeff K t.2.2.2.val).comp ((g.jet D (p+(fold73 t.1.val t.2.1.val).2) t.2.2.1.val).comp (F (fold73 t.1.val t.2.1.val).1))
-theorem uCQ1 (D p n:ℕ) (F:ℕ→BiPoly (Polynomial K) →ₗ[K] K[X][X]) (Q:BiPoly (Polynomial K))
- (test:g.pack73 D p n F Q=0)
- (k l u i:ℕ) (hk:k<2000) (hl:l<2000-k) (hu:u<q) (hi:i<n):
+theorem uAvJ76 (A B:K[X]) (J k W top:ℕ) (Q:BiPoly (Polynomial K))
+ (ha:A.natDegree≤780000) (hb:B.natDegree≤1831000) (wj:W≤21815000000) (jj:J≤19589)
+ (wc:∀i,(Q.coeff i).natDegree≤ W-1048575*i) (zc:∀i l,((Q.coeff i).coeff l).natDegree≤ top):
+ (uqF A B J k Q).natDegree≤37999999999 ∧
+  ∀i,((uqF A B J k Q).coeff i).natDegree≤top:=by
+ change (∑i∈Finset.range (J+1), Q.coeff i*(u3R A B J i k).map C).natDegree≤_ ∧
+  ∀l,((∑i∈Finset.range (J+1), Q.coeff i*(u3R A B J i k).map C).coeff l).natDegree≤_
+ constructor
+ ·apply natDegree_sum_le_of_forall_le
+  intro i hi
+  replace hi:=Finset.mem_range.mp hi
+  refine natDegree_mul_le.trans ((Nat.add_le_add (wc i) natDegree_map_le).trans ?_)
+  unfold u3R
+  refine (Nat.add_le_add_left (natDegree_mul_le.trans (Nat.add_le_add natDegree_mul_le (le_refl _))) _).trans ?_
+  rw[natDegree_natCast,natDegree_pow,natDegree_pow]
+  have h1:=Nat.mul_le_mul_left (i-k) hb
+  have h2:=Nat.mul_le_mul_left (J-i) ha
+  have ih:1048575*i≤21815000000:=by omega
+  omega
+ intro l
+ rw[udi]
+ apply natDegree_sum_le_of_forall_le
+ intro i _
+ rw[coeff_mul]
+ apply natDegree_sum_le_of_forall_le
+ intro ab _
+ rw[coeff_map]
+ exact (natDegree_mul_C_le _ _).trans (zc _ _)
+def k76 (d:ℕ):ℕ:=if d≤1250 then 2600 else if d≤3770 then 1500 else 1000
+theorem k76_le (d:ℕ):k76 d≤2600:=by unfold k76;split_ifs<;>omega
+def fold73 (w k l : ℕ) : ℕ × ℕ :=
+ if l < (2*w) - k then (k,l) else ((2*w-1)-k,(2*w)-l)
+abbrev Tail73 (q d:ℕ):=Fin (k76 d) × Fin (2*k76 d+1) × Fin q × Fin (38000000000+460114800*d)
+def pack73 (w D p n:ℕ) (F:ℕ→BiPoly (Polynomial K) →ₗ[K] K[X][X]):
+ BiPoly (Polynomial K) →ₗ[K] (Fin w × Fin (2*w+1) × Fin q × Fin n → K):=
+ LinearMap.pi fun t:Fin w × Fin (2*w+1) × Fin q × Fin n=>
+  (lcoeff K t.2.2.2.val).comp ((g.jet D (p+(fold73 w t.1.val t.2.1.val).2) t.2.2.1.val).comp (F (fold73 w t.1.val t.2.1.val).1))
+theorem uCQ1 (w D p n:ℕ) (F:ℕ→BiPoly (Polynomial K) →ₗ[K] K[X][X]) (Q:BiPoly (Polynomial K))
+ (test:g.pack73 w D p n F Q=0)
+ (k l u i:ℕ) (hk:k<(2*w)) (hl:l<(2*w)-k) (hu:u<q) (hi:i<n):
  (g.jet D (p+l) u (F k Q)).coeff i=0:=by
- have key : ∃x:Fin 1000, ∃y:Fin 2001, fold73 x.val y.val = (k,l) := by
-  by_cases w:k<1000
-  ·refine ⟨⟨k,w⟩,⟨l,by omega⟩,?_⟩
+ have key : ∃x:Fin w, ∃y:Fin (2*w+1), fold73 w x.val y.val = (k,l) := by
+  by_cases hw:k<w
+  ·refine ⟨⟨k,hw⟩,⟨l,by omega⟩,?_⟩
    exact if_pos hl
-  ·refine ⟨⟨1999-k,by omega⟩,⟨2000-l,by omega⟩,?_⟩
+  ·refine ⟨⟨(2*w-1)-k,by omega⟩,⟨(2*w)-l,by omega⟩,?_⟩
    unfold fold73
    dsimp only
-   rw[if_neg (by omega),show 1999-(1999-k)=k by omega,show 2000-(2000-l)=l by omega]
+   rw[if_neg (by omega),show (2*w-1)-((2*w-1)-k)=k by omega,show (2*w)-((2*w)-l)=l by omega]
  obtain ⟨x,y,key⟩:=key
  have h:=congrFun test (x,y,⟨u,hu⟩,⟨i,hi⟩)
  simp only [pack73, LinearMap.pi_apply, LinearMap.comp_apply,lcoeff_apply,Pi.zero_apply,key] at h
  exact h
 theorem uCCR (A B:K[X]) (J p W top:ℕ) (Q:BiPoly (Polynomial K))
- (ha:A.natDegree≤2500000) (hb:B.natDegree≤3500000) (wj:W≤24500000000) (jj:J≤22337)
+ (ha:A.natDegree≤780000) (hb:B.natDegree≤1831000) (wj:W≤21815000000) (jj:J≤19589)
  (wc:∀i,(Q.coeff i).natDegree≤ W-1048575*i) (zc:∀i l,((Q.coeff i).coeff l).natDegree≤ top)
- (tt:top≤q*460114800) (pp:p+2000≤460114800)
+ (tt:top≤q*460114800) (pp:p+(2*k76 d)≤460114800)
  (ld:36≤d) (sz:7000000000≤g.S.card)
  (all:∀z∈g.S,∀i,g.r z^p∣(specialize Q z).coeff i)
- (test:g.pack73 460114800 p (90000000000+460114800*d) (uqF A B J) Q=0):
- ∀k<2000,∀z∈g.S,g.r z^(p+(2000-k))∣(uqF A B J k Q).map (evalRingHom z):=by
+ (test:g.pack73 (k76 d) 460114800 p (38000000000+460114800*d) (uqF A B J) Q=0):
+ ∀k<(2*k76 d),∀z∈g.S,g.r z^(p+((2*k76 d)-k))∣(uqF A B J k Q).map (evalRingHom z):=by
  intro k hk
 
- obtain ⟨pm,zm⟩:=uAvJ A B J k W top Q ha hb wj jj wc zc
- have size:d+2*(89999999999+460114800*d)<g.S.card*d:=by
+ obtain ⟨pm,zm⟩:=uAvJ76 A B J k W top Q ha hb wj jj wc zc
+ have size:d+2*(37999999999+460114800*d)<g.S.card*d:=by
   have:=Nat.mul_le_mul_right d sz
   omega
- have loop (l:ℕ) (hl:l≤2000-k):∀z∈g.S,g.r z^(p+l)∣(uqF A B J k Q).map (evalRingHom z):=by
+ have loop (l:ℕ) (hl:l≤(2*k76 d)-k):∀z∈g.S,g.r z^(p+l)∣(uqF A B J k Q).map (evalRingHom z):=by
   induction l with
   | zero=>exact fun z hz=>uAel A B _ J k p Q z (all z hz)
   | succ l ih=>
-   refine g.jet_lift 460114800 (p+l) 89999999999 (uqF A B J k Q) (fun i=>(zm i).trans tt) pm size (by omega) (ih (by omega)) ?_
+   refine g.jet_lift 460114800 (p+l) 37999999999 (uqF A B J k Q) (fun i=>(zm i).trans tt) pm size (by omega) (ih (by omega)) ?_
    intro u hu
    ext i
-   by_cases hi:i<90000000000+460114800*d
+   by_cases hi:i<38000000000+460114800*d
    ·rw[coeff_zero]
-    exact g.uCQ1 460114800 p (90000000000+460114800*d) (uqF A B J) Q test k l u i hk hl hu hi
+    exact g.uCQ1 (k76 d) 460114800 p (38000000000+460114800*d) (uqF A B J) Q test k l u i hk hl hu hi
    rw[coeff_zero]
    apply coeff_eq_zero_of_natDegree_lt
-   apply (g.jet_degree 460114800 (p+l) u 89999999999 (uqF A B J k Q) pm).trans_lt
+   apply (g.jet_degree 460114800 (p+l) u 37999999999 (uqF A B J k Q) pm).trans_lt
    have:=Nat.mul_le_mul_right d (Nat.sub_le 460114800 (p+l))
    omega
- exact loop (2000-k) le_rfl
+ exact loop ((2*k76 d)-k) le_rfl
 end Graph
 end
 end ProximityPrize.SubmissionBinaryLower.ub7

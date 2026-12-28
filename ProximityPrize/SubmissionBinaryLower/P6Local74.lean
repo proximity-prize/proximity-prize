@@ -11,15 +11,6 @@ noncomputable def pay (g : Store) (d b : Nat) : Nat → Nat → Nat → Code :=
    let w := (k % (1 <<< b)) >>> d
    inc (mul (Int.ofNat w) (row (project false (g atRow)))) (rest (atRow+1) (k >>> b)))
 
-theorem pay_ok {c : Context} {g : Store} (h : known c g) (d b n pos k : Nat) :
-    Can c (pay g d b n pos k) := by
- induction n generalizing pos k with
- | zero => exact zero_ok _
- | succ n ih =>
-   let idx := pos + k % (1 <<< d)
-   let w := (k % (1 <<< b)) >>> d
-   exact combine w (extract (h idx) false) (ih (idx+1) (k >>> b))
-
 inductive Tree where
  | s (d b n k : Nat)
  | d (i : Nat) (p q : Tree)
@@ -3964,16 +3955,6 @@ abbrev jV5y:=(a (a (a jVHq jVf) (v 5)) jVB9)
 end ProximityPrize.SubmissionBinaryLower.uhf
 
 namespace ProximityPrize.SubmissionBinaryLower.ubP
-def uCON (d w q t : Nat) : Nat → Nat → Nat :=
- Nat.rec (motive := fun _ => Nat → Nat) (fun _ => 0)
-  (fun _ rest k =>
-    let g := k % (1 <<< t)
-    let large := Nat.beq (g+1) (1 <<< t)
-    let gap := bif large then (k >>> t) % (1 <<< d) else g
-    let rem := k >>> (bif large then t+d else t)
-    let wid := bif Nat.beq q 0 then w else bif Nat.beq (rem % 2) 0 then q else w
-    let u := bif Nat.beq q 0 then rem else rem >>> 1
-    gap + (((u % (1 <<< wid)) + 1) <<< d) + (rest (u >>> wid) <<< (d+w)))
 abbrev jU (h k : Nat) : Gap74.Tree :=
  Gap74.Tree.c h k
 end ProximityPrize.SubmissionBinaryLower.ubP

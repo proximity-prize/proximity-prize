@@ -1142,7 +1142,7 @@ variable {M:Type} [AddCommGroup M] [Module K M] [FiniteDimensional K M]
 namespace Grove
 theorem extraDue (x t r:ℕ) (xp:0< x) (x5:x≤5)
   (rl:x≤2*r) (ru:2*r≤ x+2) (tl:3*x≤2*t+1) (tu:2*t≤3*x+3):
-  13*stepDue false x t r+12*stepDue true x t r≤1920*x^2:=by
+  29*stepDue false x t r+21*stepDue true x t r≤3840*x^2:=by
  interval_cases x
  ·have u:1≤ t:=by omega
   have v:t≤3:=by omega
@@ -1170,7 +1170,7 @@ theorem extraDue (x t r:ℕ) (xp:0< x) (x5:x≤5)
   have b:r≤3:=by omega
   interval_cases r<;>interval_cases t<;>decide +kernel
 theorem extraPrice (hit mode:Bool) (x j y:ℕ) (jy:j≤ x) (yp:0< y) (y5:y≤5):
-  13*rising false hit mode x j y+12*rising true hit mode x j y ≤1920*y^2:=by
+  29*rising false hit mode x j y+21*rising true hit mode x j y ≤3840*y^2:=by
  apply le_trans (Nat.add_le_add (Nat.mul_le_mul_left _ (changeFee _ _ _ _ _ _ jy yp)) (Nat.mul_le_mul_left _ (changeFee _ _ _ _ _ _ jy yp)))
  have:=stepBand mode x j y jy;dsimp only at this
  exact extraDue _ _ _ yp y5 this.2.2.1 this.2.2.2.1 this.2.2.2.2.1 this.2.2.2.2.2
@@ -1210,8 +1210,10 @@ section
 def mode51 (hit:Bool) (n:ℕ):Bool:=(hit && decide (n=4)) || decide (n=3)
 def billRate (hit:Bool) (n j M:ℕ):ℕ :=
  if hit∧n=3∧j=2∧M=4 then 7 else tStep (mode51 hit n) j M
-def billMass (plan hit:Bool) (n j M:ℕ):ℕ :=
- if hit∧(n=4∨n=2)∧j=1 then (if n=2 then 26 else 45)
+def light76 (g:Curve K):Bool:=by classical exact decide (g.a.eval 0=0)
+def head76 (small plan:Bool):ℕ:=if small || plan then 45 else 46
+def billMass (small plan hit:Bool) (n j M:ℕ):ℕ :=
+ if hit∧(n=4∨n=2)∧j=1 then (if n=2 then 26 else head76 small plan)
  else earned plan hit M (billRate hit n j M)
 def last51 (m:ℕ→ℕ) (r cap:ℕ):ℕ :=
  (Finset.range cap).sup (fun i=>if m i< r then i+1 else 0)
@@ -1295,8 +1297,8 @@ end
 section
 def bounty (grid:Bool) (n:ℕ) (off:Bool) :=
  if grid then
-  if n=0 then 1260 else if n≤2 then 1324 else
-  if n=5 then 2533 else if n=4∧off then 1852 else 1755
+  if n=0 then 1252 else if n≤2 then 1316 else
+  if n=5 then 2543 else if n=4∧off then 1856 else 1755
  else 0
 def fit51 (grid:Bool) (p:K[X]):Bool:=grid && decide (p.eval 0=0)
 structure Rack (K:Type) [Field K] where
@@ -1319,8 +1321,8 @@ def Scene.inputs (v:Curve K) (grid:Bool) (n:ℕ) (off:Bool) :=
   (n=4 → off=false→ v.a.eval 0≠0→∃z:K,OrdinaryOrder (v.f+C (C z)*v.h) 5))
 def Rack.contract (b:Scene v cap h f) (grid:Bool) (n:ℕ) (off:Bool)
   (d:Hasse E) (S:Finset (v.Sect cap)) :=
- ∃a:Bool→ Rack K,13*(a false).cost+12*(a true).cost≤
-  25*(bounty grid n off+64*(resultant v.f v.h 5 4).rootMultiplicity 0) ∧
+ ∃a:Bool→ Rack K,29*(a false).cost+21*(a true).cost≤
+  50*(bounty grid n off+64*(resultant v.f v.h 5 4).rootMultiplicity 0) ∧
   Rack.built a grid b d S
 end
 section
@@ -1515,7 +1517,7 @@ theorem firstMode {s t:v.Sect cap} {j:ℕ} (u:s.key j=t.key j) :
 theorem terminalPay (plan:Bool) (s:v.Sect cap) :
   let hit:=fit51 grid s.P
   let j:=uuM hit s.M s.r cap
-  billMass plan hit (s.M 1) j s.r=earned plan hit s.r (billRate hit (s.M 1) j s.r):=by
+  billMass (light76 v) plan hit (s.M 1) j s.r=earned plan hit s.r (billRate hit (s.M 1) j s.r):=by
  dsimp only[billMass]
  split
  ·next h =>
@@ -1616,7 +1618,7 @@ def cell (a:Scene v cap h f) (grid plan:Bool) (j:ℕ) (s:v.Sect cap) :=
   let H:=s.M 1
   let M:=s.M (j+1)
   (((a.atLevel s (j+1) (by omega) (by omega)).stamp (mode51 x H)
-   (billMass plan x H (j+1) M)).bend
+   (billMass (light76 v) plan x H (j+1) M)).bend
    (chooseDial grid v cap (s.P.eval 0)) (billRate x H (j+1) M))
  else empty K
 theorem coreCell {j:ℕ} (plan:Bool) (s:v.Sect cap) (hj:j≤ cap) :
@@ -1625,7 +1627,7 @@ theorem coreCell {j:ℕ} (plan:Bool) (s:v.Sect cap) (hj:j≤ cap) :
   let M:=s.M (j+1)
   cell a grid plan j s =
   (((a.atLevel s (j+1) (by omega) (by omega)).stamp (mode51 x H)
-   (billMass plan x H (j+1) M)).bend
+   (billMass (light76 v) plan x H (j+1) M)).bend
    (chooseDial grid v cap (s.P.eval 0)) (billRate x H (j+1) M)):=by
  rw[cell,dite_eq_left hj]
 theorem ties (p q:Stamp K) (h:p.link q) (c:K[X]) (sz:X^3∣c)
@@ -1801,7 +1803,7 @@ theorem shortHit {j:ℕ} (plan:Bool) (s:v.Sect cap) (hs:s∈w.all j)
   φ (X*chooseDial grid v cap (s.P.eval 0)) from eval₂_C φ y,map_mul] at late
  rw[coreCell _ _ _ (w.reachCap s hs),w.modeAt s hs,hts,eq,s4]
  refine Patch.peakHit N (a.atLevel s (1+1) (by decide) (Nat.succ_le_succ (w.reachCap _ hs))) y
-  a.plane (billMass plan true 3 (1+1) 4) dy hy (Scene.axis sz) ?_ late
+  a.plane (billMass (light76 v) plan true 3 (1+1) 4) dy hy (Scene.axis sz) ?_ late
  change 3=rRate (1+1) (s.M (1+1))
  rw[s4];decide
 include N in
@@ -1817,7 +1819,7 @@ theorem cellHit {j:ℕ} (plan:Bool) (s:v.Sect cap) (hs:s∈w.all j)
  obtain ⟨sz,⟨z,_⟩|⟨t,nt,_⟩⟩:=specDial (grid:=grid) (cap:=cap) (v:=v) (s.P.eval 0)
  ·let u:=a.atLevel s (j+1) (by omega) (Nat.succ_le_succ (w.reachCap _ hs))
   let mode:=mode51 (fit51 grid s.P) (s.M 1)
-  let pay:=billMass plan (fit51 grid s.P) (s.M 1) (j+1) (s.M (j+1))
+  let pay:=billMass (light76 v) plan (fit51 grid s.P) (s.M 1) (j+1) (s.M (j+1))
   rw[z,altered,map_zero,zero_pow (by decide:2≠0),add_zero]
   change ((u.stamp mode pay).bend 0 (u.stamp mode pay).t).hit h f (tiltAt mode h) d y
   rw[(u.stamp mode pay).bendZero _ rfl]
@@ -1830,7 +1832,7 @@ theorem cellHit {j:ℕ} (plan:Bool) (s:v.Sect cap) (hs:s∈w.all j)
  have first:s.M 1=3:=(firstMode eq).symm.trans q.1
  have hit:fit51 grid s.P=true:=(firstFit eq).symm.trans ft
  refine Patch.shiftedHit N (a.atLevel s (j+1) (by omega) (Nat.succ_le_succ (w.reachCap _ hs))) y
-  a.plane (mode51 (fit51 grid s.P) (s.M 1)) (billMass plan (fit51 grid s.P) (s.M 1) (j+1) (s.M (j+1)))
+  a.plane (mode51 (fit51 grid s.P) (s.M 1)) (billMass (light76 v) plan (fit51 grid s.P) (s.M 1) (j+1) (s.M (j+1)))
   dy hy (Scene.axis sz) ?_
  change tStep (mode51 (fit51 grid s.P) (s.M 1)) (j+1) (s.M (j+1))≤3+rRate (j+1) (s.M (j+1))
  rw[jz,show 0+1=1 by decide,first,hit];decide
@@ -1883,15 +1885,15 @@ theorem built (S:Finset (v.Sect cap)) (cov:w.cover S):Rack.built (w.rack a) grid
 end
 section
 variable (w:Stands v cap grid n off) (a:Scene v cap h f)
-def cfee (plan hit:Bool) (H j x z:ℕ):ℕ:=
- fee (if j=0 then 0 else billMass plan hit H j x)
+def cfee (small plan hit:Bool) (H j x z:ℕ):ℕ:=
+ fee (if j=0 then 0 else billMass small plan hit H j x)
    (if j=0 then 0 else billRate hit H j x)
    (if j=0 then 0 else rRate j x)
-   (billMass plan hit H (j+1) z) (billRate hit H (j+1) z) (rRate (j+1) z)
+   (billMass small plan hit H (j+1) z) (billRate hit H (j+1) z) (rRate (j+1) z)
 def cost (grid plan:Bool) (j:ℕ) (s:v.Sect cap):=
- cfee plan (fit51 grid s.P) (s.M 1) j (s.M j) (s.M (j+1))
+ cfee (light76 v) plan (fit51 grid s.P) (s.M 1) j (s.M j) (s.M (j+1))
 def mix (grid:Bool) (j:ℕ) (s:v.Sect cap):=
- 13*cost grid false j s+12*cost grid true j s
+ 29*cost grid false j s+21*cost grid true j s
 theorem standard (plan:Bool) (j:ℕ) (s:v.Sect cap) (hs:s∈w.all j):
   (w.prev a plan j s).charge (cell a grid plan j s)=cost grid plan j s:=by
  have b:=w.reachCap _ hs
@@ -1934,7 +1936,7 @@ theorem rackCost (plan:Bool):
  intro s hs
  rw[Finset.sum_ite_eq,ite_eq_left (w.included s hs)]
 theorem costTotal:
-  13*(w.rack a false).cost+12*(w.rack a true).cost=
+  29*(w.rack a false).cost+21*(w.rack a true).cost=
    ∑j∈Finset.range (cap+1),∑s∈w.all j,mix grid j s:=by
  simp only[rackCost,mix,Finset.sum_add_distrib,Finset.mul_sum]
 end
@@ -1956,7 +1958,7 @@ theorem usual (plan:Bool) (j:ℕ) (s:v.Sect cap) (hs:s∈w.all (j+1))
 theorem ordinary (j:ℕ) (s:v.Sect cap) (hs:s∈w.all (j+1))
   (no4: ¬ (fit51 grid s.P=true∧(s.M 1=4∨s.M 1=2)∧j=0))
   (notop:¬peer grid (j+1) s):
-  mix grid (j+1) s≤1920*(s.m (j+1))^2:=by
+  mix grid (j+1) s≤3840*(s.m (j+1))^2:=by
  rw[mix,w.usual false j s hs no4 notop,w.usual true j s hs no4 notop]
  have pos:0< s.m (j+1):=by
   rcases Finset.mem_union.mp hs with x|x
@@ -1967,7 +1969,7 @@ theorem ordinary (j:ℕ) (s:v.Sect cap) (hs:s∈w.all (j+1))
  exact extraPrice _ _ _ _ _ (CurveBill.live s j (w.once s hs)) pos (s.uBPv w.p.hp _)
 theorem second (s:v.Sect cap) (hs:s∈w.all 1)
   (ht:fit51 grid s.P=true) (eq:s.M 1=3):
-  mix grid 1 s≤1600*(s.m 1)^2:=by
+  mix grid 1 s≤3200*(s.m 1)^2:=by
  have lp:0< s.m 1:=by
   rcases Finset.mem_union.mp hs with x|x
   ·exact (w.p.row _).pos s x
@@ -1977,20 +1979,20 @@ theorem second (s:v.Sect cap) (hs:s∈w.all 1)
  have st:=s.step 1
  unfold mix cost
  rw[ht,eq,←st,eq]
- rcases (show s.m 1=1∨s.m 1=2 by omega) with u|u<;>rw[u]<;> decide +kernel
+ rcases (show s.m 1=1∨s.m 1=2 by omega) with u|u<;>rw[u]<;> (generalize light76 v=b<;>cases b<;>decide +kernel)
 end
 section
 variable (w:Stands v cap grid n off) (a:Scene v cap h f)
 open ucD.Jet49.Curve.Forest
-def budget (j:ℕ) (s:v.Sect cap):=320*(pay51 1 j*(s.m j)^2)
+def budget (j:ℕ) (s:v.Sect cap):=640*(pay51 1 j*(s.m j)^2)
 def hitSet (j:ℕ):=(w.all j).filter (fun s=>fit51 grid s.P=true)
-theorem lowFirst (x:ℕ) (le:x≤5):
-  13*cfee false false x 0 0 x+12*cfee true false x 0 0 x≤1600*x^2:=by
- interval_cases x<;>decide +kernel
-theorem hitFirst (x:ℕ) (le:x≤5) (k:x≠3) (v:x≠4) (v2:x≠2) (off:Bool):
-  13*cfee false true x 0 0 x+12*cfee true true x 0 0 x≤
-   1600*x^2+25*bounty true x off:=by
- interval_cases x<;>cases off<;> first|contradiction|decide +kernel
+theorem lowFirst (small:Bool) (x:ℕ) (le:x≤5):
+  29*cfee small false false x 0 0 x+21*cfee small true false x 0 0 x≤3200*x^2:=by
+ cases small<;>interval_cases x<;>decide +kernel
+theorem hitFirst (small:Bool) (x:ℕ) (le:x≤5) (k:x≠3) (v:x≠4) (v2:x≠2) (off:Bool):
+  29*cfee small false true x 0 0 x+21*cfee small true true x 0 0 x≤
+   3200*x^2+50*bounty true x off:=by
+ cases small<;>interval_cases x<;>cases off<;> first|contradiction|decide +kernel
 include w in
 theorem early (s:v.Sect cap) (miss:fit51 grid s.P=false):
   mix grid 0 s≤ budget 0 s:=by
@@ -1998,7 +2000,7 @@ theorem early (s:v.Sect cap) (miss:fit51 grid s.P=false):
  rw[Curve.Sect.m,s.zero,Nat.sub_zero] at h
  simp only[mix,cost,budget,miss,s.zero,Curve.Sect.m,Nat.sub_zero]
  rw[show 0+1=1 by decide]
- have z:=lowFirst (s.M 1) h
+ have z:=lowFirst (light76 v) (s.M 1) h
  rw[show pay51 1 0=5 from rfl]
  omega
 theorem late {j:ℕ} (s:v.Sect cap) (hs:s∈w.all (j+1))
@@ -2036,7 +2038,7 @@ variable (w:Stands v cap grid n off) (a:Scene v cap h f)
 open ucD.Jet49.Curve.Forest
 def premiumCost (j:ℕ):= ∑s∈w.hitSet j,mix grid j s
 def premiumBase (j:ℕ):= ∑s∈w.hitSet j,budget j s
-def gross:=320*(∑j∈Finset.range cap,pay51 1 j*∑s∈w.p.S j,(s.m j)^2)
+def gross:=640*(∑j∈Finset.range cap,pay51 1 j*∑s∈w.p.S j,(s.m j)^2)
 theorem finalEnd:w.all (cap+1)=∅ :=by
  apply Finset.not_nonempty_iff_eq_empty.mp
  rintro ⟨s,hs⟩
@@ -2048,7 +2050,7 @@ theorem atEnd:w.p.S cap=∅ :=by
  have:=s.leR (cap+1)
  have:=s.rc;omega
 theorem budgetAll (j:ℕ):
-  (∑s∈w.all j,budget j s)=320*(pay51 1 j*∑s∈w.p.S j,(s.m j)^2):=by
+  (∑s∈w.all j,budget j s)=640*(pay51 1 j*∑s∈w.p.S j,(s.m j)^2):=by
  rw[all,Finset.sum_union (w.disj j),Finset.sum_eq_zero (s:=w.added j)
   (fun s h=>by simp[budget,(w.zero _ s h).1]),add_zero]
  simp only[budget,Finset.mul_sum]
@@ -2059,10 +2061,10 @@ theorem grossAll:
  simp only[w.budgetAll,gross,Finset.mul_sum]
 theorem paidAll:
   (∑j∈Finset.range (cap+1+1),∑s∈w.all j,mix grid j s)=
-   13*(w.rack a false).cost+12*(w.rack a true).cost:=by
+   29*(w.rack a false).cost+21*(w.rack a true).cost:=by
  rw[Finset.sum_range_succ,w.finalEnd,Finset.sum_empty,add_zero,w.costTotal a]
 theorem compare:
-  13*(w.rack a false).cost+12*(w.rack a true).cost+w.premiumBase 0+w.premiumBase 1 ≤
+  29*(w.rack a false).cost+21*(w.rack a true).cost+w.premiumBase 0+w.premiumBase 1 ≤
     w.gross+w.premiumCost 0+w.premiumCost 1:=by
  rw[←w.paidAll a,←w.grossAll,Finset.sum_range_succ',Finset.sum_range_succ',
   Finset.sum_range_succ',Finset.sum_range_succ']
@@ -2103,8 +2105,8 @@ theorem firstStatus (s:v.Sect cap) (hs:s∈w.hitSet 0):
  simp only[fit51,Bool.and_eq_true,decide_eq_true_eq] at v
  exact ⟨v.1,v.2,eq,(w.u.2.2.2 v.1).1.top⟩
 theorem lit (s:v.Sect cap) (hs:s∈w.hitSet 0):
-  w.premiumCost 0=13*cfee false true n 0 0 n+12*cfee true true n 0 0 n ∧
-  w.premiumBase 0=1600*n^2:=by
+  w.premiumCost 0=29*cfee (light76 v) false true n 0 0 n+21*cfee (light76 v) true true n 0 0 n ∧
+  w.premiumBase 0=3200*n^2:=by
  have v:=(Finset.mem_filter.mp hs).2
  have eq:=markedLevel w.u s v
  simp only[premiumCost,premiumBase,w.firstSolo s hs,Finset.sum_singleton,mix,cost,budget,
@@ -2112,13 +2114,13 @@ theorem lit (s:v.Sect cap) (hs:s∈w.hitSet 0):
  constructor<;>first|trivial|ring
 def balanced:=
  w.gross+w.premiumCost 0+w.premiumCost 1 ≤
-  25*(bounty grid n off+64*(resultant v.f v.h 5 4).rootMultiplicity 0)+w.premiumBase 0+w.premiumBase 1
+  50*(bounty grid n off+64*(resultant v.f v.h 5 4).rootMultiplicity 0)+w.premiumBase 0+w.premiumBase 1
 theorem plain
-  (b:w.gross≤1600*(resultant v.f v.h 5 4).rootMultiplicity 0)
+  (b:w.gross≤3200*(resultant v.f v.h 5 4).rootMultiplicity 0)
   (s:v.Sect cap) (hs:s∈w.hitSet 0) (n3:n≠3) (n4:n≠4) (n2:n≠2):w.balanced:=by
  obtain ⟨ft,_,_,le⟩:=w.firstStatus s hs
  obtain ⟨fst0,fst1⟩:=w.lit s hs
- have hc:=hitFirst n le n3 n4 n2 off
+ have hc:=hitFirst (light76 v) n le n3 n4 n2 off
  have sec:w.premiumCost 1≤ w.premiumBase 1:=by
   exact Finset.sum_le_sum (fun t ht=>w.late (j:=0) t (Finset.mem_filter.mp ht).1
    (Or.inr (Or.inr ⟨n3,n4,n2⟩)))
@@ -2264,8 +2266,8 @@ theorem pay44 (P:Planting L I J) (R:Rack L) {k S T cut:ℕ} (kp:0< k)
   (md:m.natDegree≤ w) (rn:r≠0) (bn:B≠0) (rd:r.natDegree=b)
   (dy:u7E h f y dL) (st:4*T≤ S)
   (red:B.natDegree+cut≤q.D)
-  (p₀:2*q.L+12*q.D<2*S+100*z+64*cut)
-  (p₁:2*q.L+12*q.D<2*(k+(S-4*T))+4*(q.W+3*q.D)+100*z)
+  (p₀:2*q.L+12*q.D<2*S+136*z+64*cut)
+  (p₁:2*q.L+12*q.D<2*(k+(S-4*T))+4*(q.W+3*q.D)+136*z)
   (ok:uAEm P R h f h' f' r B t dL y w q.D z S T)
   (U:Submodule L (q.space L)) (pad:∀a∈U,q.u3f (μ t) a) (all:∀u∈U,work44 P R h f h' f' r m dL q w H z δ u):
   let F:=q.family h f r m
@@ -2291,8 +2293,8 @@ theorem pay73 (P:Planting L I J) (R:Rack L) {k S T cut:ℕ} (kp:0< k)
   (tt:Travel51 d h f r m B y q.D q.ws q.R q.W)
   (md:m.natDegree≤ w) (rn:r≠0) (bn:B≠0) (rd:r.natDegree=b)
   (dy:u7E h f y dL) (st:4*T≤ S)
-  (p₀:2*q.L+12*q.D<2*S+100*z+64*cut)
-  (p₁:2*q.L+12*q.D<2*(k+(S-4*T))+4*(q.W+3*q.D)+100*z)
+  (p₀:2*q.L+12*q.D<2*S+136*z+64*cut)
+  (p₁:2*q.L+12*q.D<2*(k+(S-4*T))+4*(q.W+3*q.D)+136*z)
   (ok:uAEn cut P R h f h' f' r B t dL y w q.D z S T)
   (U:Submodule L (q.space L)) (pad:∀a∈U,q.u3f (μ t) a) (all:∀u∈U,work44 P R h f h' f' r m dL q w H z δ u):
   let F:=q.family h f r m
@@ -2748,56 +2750,57 @@ set_option linter.unusedSectionVars false
 variable {g:Curve L} {m:Measure L} {B:ℕ}
 namespace Curve.Forest
 open ProximityPrize.SubmissionBinaryLower.ucH.uco.Grove
-def limb51 (plan:Bool) (j:ℕ):ℕ:=
+def limb51 (small plan:Bool) (j:ℕ):ℕ:=
  let t:=tStep true 2 (4+j)
  let r:=rRate 2 (4+j)
- fee 45 6 3
+ fee (head76 small plan) 6 3
   (if plan then 21+6*(4+j)+t else 20+8*(4+j)) t r
-def disc51 (j:ℕ):ℕ:=if 4≤ j then 2100 else if 3≤ j then 1780 else if 2≤ j then 820 else 0
-theorem uCSX (j:ℕ) (h:j≤4):
-  13*limb51 false j+12*limb51 true j+disc51 j ≤
-   2679*(j+1)+1920*j^2:=by
-  interval_cases j<;>decide +kernel
-theorem uCCl:
-  13*fee 0 0 0 45 6 3+12*fee 0 0 0 45 6 3=58500:=by decide +kernel
+def disc51 (j:ℕ):ℕ:=if 4≤ j then 4405 else if 3≤ j then 3765 else if 2≤ j then 1845 else 0
+theorem uCSX (small:Bool) (j:ℕ) (h:j≤4):
+  29*limb51 small false j+21*limb51 small true j+disc51 j ≤
+   (if small then 5457 else 4645)*(j+1)+3840*j^2:=by
+  cases small<;>interval_cases j<;>decide +kernel
+theorem uCCl (small:Bool):
+  29*fee 0 0 0 (head76 small false) 6 3+21*fee 0 0 0 (head76 small true) 6 3=(if small then 117000 else 120770):=by cases small<;> decide +kernel
 variable (p:Forest g B) (f:Factors g m)
 theorem uCSY (a:g.Core 4) (S:Finset (g.Sect B))
   (z:∀s∈S,s.P.eval 0=0)
   (inj:Set.InjOn (fun s:g.Sect B=>s.key 1) ↑S):
-  13*(∑s∈S,limb51 false (s.m 1))+12*(∑s∈S,limb51 true (s.m 1))+
-   (∑s∈S,disc51 (s.m 1))≤2679*(if g.a.eval 0=0 then 4 else 5)+
-    1920*∑s∈S,(s.m 1)^2:=by
+  29*(∑s∈S,limb51 (light76 g) false (s.m 1))+21*(∑s∈S,limb51 (light76 g) true (s.m 1))+
+   (∑s∈S,disc51 (s.m 1))≤(if light76 g then 5457*4 else 4645*5)+
+    3840*∑s∈S,(s.m 1)^2:=by
   have slope:=uDa6 a S z inj
   have loc (s:g.Sect B) (h:s∈S):=
-   uCSX (s.m 1) ((s.conc 1 (by decide)).trans (by simpa using (a.first s (z s h)).le))
+   uCSX (light76 g) (s.m 1) ((s.conc 1 (by decide)).trans (by simpa using (a.first s (z s h)).le))
   have v:=Finset.sum_le_sum loc
   rw[Finset.sum_add_distrib,Finset.sum_add_distrib,Finset.sum_add_distrib,
    ←Finset.mul_sum,←Finset.mul_sum,←Finset.mul_sum,←Finset.mul_sum] at v
-  omega
-private theorem uAeS {hd₀ hd₁ t₀ t₁ s E v r u P:ℕ}
-  (h:13*hd₀+12*hd₁=58500)
-  (b:13*t₀+12*t₁+s≤2679*P+1920*v)
+  unfold light76 at v ⊢
+  split_ifs at slope v ⊢ <;> simp_all only [decide_true,decide_false,Bool.false_eq_true,ite_true,ite_false] <;> omega
+private theorem uAeS {hd₀ hd₁ t₀ t₁ s E v r u:ℕ} {P:Bool}
+  (h:29*hd₀+21*hd₁=(if P then 117000 else 120770))
+  (b:29*t₀+21*t₁+s≤(if P then 5457*4 else 4645*5)+3840*v)
   (k:E≤5*r)
-  (extra:P≤4 ∨(P=5∧(u=97∨E+8≤5*r∨(E+5≤5*r∧820≤ s)∨(E+2≤5*r∧1780≤ s)∨(E+1≤5*r∧2100≤ s)))):
-  13*(hd₀+t₀)+12*(hd₁+t₁)+320*E≤25*(1755+64*16+u)+1920*v+1600*r:=by omega
+  (extra:P=true ∨(P=false∧(u=101∨E+8≤5*r∨(E+5≤5*r∧1845≤ s)∨(E+2≤5*r∧3765≤ s)∨(E+1≤5*r∧4405≤ s)))):
+  29*(hd₀+t₀)+21*(hd₁+t₁)+640*E≤50*(1755+64*16+u)+3840*v+3200*r:=by cases P<;>norm_num at *<;>omega
 include p f in
 theorem uCGN [Infinite L] (a:g.Core 4) (off:Bool)
   (on:off=false→ g.a.eval 0≠0→∃z:L,OrdinaryOrder (g.f+C (C z)*g.h) 5)
   (S:Finset (g.Sect B)) (z:∀s∈S,s.P.eval 0=0)
   (inj:Set.InjOn (fun s:g.Sect B=>s.key 1) ↑S)
   (cover:∀s:g.Sect B,s.P.eval 0=0→2≤ s.m 1→∃r∈S,r.key 1=s.key 1):
-  13*(fee 0 0 0 45 6 3+∑s∈S,limb51 false (s.m 1))+
-  12*(fee 0 0 0 45 6 3+∑s∈S,limb51 true (s.m 1))+
-  320*(∑j∈Finset.range B,pay51 1 j*∑s∈p.S j,(s.m j)^2) ≤
-   25*(1755+64*16+(if off then 97 else 0))+
-   1920*(∑s∈S,(s.m 1)^2)+1600*(resultant g.f g.h 5 4).rootMultiplicity 0:=by
+  29*(fee 0 0 0 (head76 (light76 g) false) 6 3+∑s∈S,limb51 (light76 g) false (s.m 1))+
+  21*(fee 0 0 0 (head76 (light76 g) true) 6 3+∑s∈S,limb51 (light76 g) true (s.m 1))+
+  640*(∑j∈Finset.range B,pay51 1 j*∑s∈p.S j,(s.m j)^2) ≤
+   50*(1755+64*16+(if off then 101 else 0))+
+   3840*(∑s∈S,(s.m 1)^2)+3200*(resultant g.f g.h 5 4).rootMultiplicity 0:=by
   have h:=uCSY a S z inj
-  have head:=uCCl
+  have head:=uCCl (light76 g)
   have base:=p.uAXE f
   apply uAeS head h base
   by_cases ha:g.a.eval 0=0
-  ·exact Or.inl (by simp[ha])
-  rw[ite_eq_right ha]
+  ·exact Or.inl (by simp[light76,ha])
+  rw[show light76 g=false by simp[light76,ha]]
   refine Or.inr ⟨rfl,?_⟩
   by_cases active:off=false
   case neg=> exact Or.inl (by cases off<;>first | contradiction | rfl)
@@ -2866,7 +2869,7 @@ variable (w:Stands v cap grid n off) (a:Scene v cap h f)
 open ucD.Jet49.Curve.Forest
 variable {m:Measure K} (F:Factors v m)
 theorem perSecond:
-  w.premiumBase 1=1920*(∑s∈w.hitSet 1,(s.m 1)^2):=by
+  w.premiumBase 1=3840*(∑s∈w.hitSet 1,(s.m 1)^2):=by
  simp only[premiumBase,budget,Finset.mul_sum,show pay51 1 1=6 by decide]
  apply Finset.sum_congr rfl
  intros;ring
@@ -2925,14 +2928,14 @@ theorem triple [Infinite K] (s:v.Sect cap) (hs:s∈w.hitSet 0) (hn:n=3):
  have core:=(w.u.2.2.2 rfl).1
  have b:=w.p.uAsQ F s q mem fit core.pf core.ph
  rw[←w.cohort s hs rfl] at b
- have sc:w.premiumCost 1≤1600*(∑s∈w.hitSet 1,(s.m 1)^2):=by
+ have sc:w.premiumCost 1≤3200*(∑s∈w.hitSet 1,(s.m 1)^2):=by
   rw[premiumCost,Finset.mul_sum]
   apply Finset.sum_le_sum
   intro t ht
   obtain ⟨ta,tk⟩:=Finset.mem_filter.mp ht
   exact w.second t ta tk (markedLevel w.u t tk)
  obtain ⟨fst0,fst1⟩:=w.lit s hs
- have k:w.premiumCost 0=25*2459:=by rw[fst0];decide +kernel
+ have k:w.premiumCost 0=50*2459:=by rw[fst0];generalize light76 v=b;cases b<;>decide +kernel
  clear fst0
  rw[balanced,gross,w.perSecond,show bounty true 3 off=1755 by rfl]
  omega
@@ -2968,12 +2971,12 @@ namespace Stands
 variable (w:Stands v cap grid n off) (a:Scene v cap h f)
 open ucD.Jet49.Curve.Forest
 variable {m:Measure K} (F:Factors v m)
-theorem small2 (j:ℕ) (h:j≤2):
-  13*cfee false true 2 1 2 (2+j)+12*cfee true true 2 1 2 (2+j)≤
-    4551*(j+1)+1920*j^2:=by
- interval_cases j<;>decide +kernel
+theorem small2 (small:Bool) (j:ℕ) (h:j≤2):
+  29*cfee small false true 2 1 2 (2+j)+21*cfee small true true 2 1 2 (2+j)≤
+    9102*(j+1)+3840*j^2:=by
+ cases small<;>interval_cases j<;>decide +kernel
 theorem uB7Y (s:v.Sect cap) (hs:s∈w.hitSet 0) (hn:n=2)
-  (b:w.gross≤1600*(resultant v.f v.h 5 4).rootMultiplicity 0):
+  (b:w.gross≤3200*(resultant v.f v.h 5 4).rootMultiplicity 0):
   w.balanced:=by
  subst n
  obtain ⟨ft,fit,eq,_⟩:=w.firstStatus s hs
@@ -2985,8 +2988,8 @@ theorem uB7Y (s:v.Sect cap) (hs:s∈w.hitSet 0) (hn:n=2)
   intro t ht r hr
   exact w.unique _ (Finset.mem_filter.mp ht).1 (Finset.mem_filter.mp hr).1
  have slope:=Curve.uBNy (w.u.2.2.2 rfl).1 (w.hitSet 1) z inj
- have pc:w.premiumCost 1≤ 4551*(∑t∈w.hitSet 1,(t.m 1+1))+
-    1920*(∑t∈w.hitSet 1,(t.m 1)^2):=by
+ have pc:w.premiumCost 1≤ 9102*(∑t∈w.hitSet 1,(t.m 1+1))+
+    3840*(∑t∈w.hitSet 1,(t.m 1)^2):=by
   simp only[premiumCost,Finset.mul_sum,←Finset.sum_add_distrib]
   apply Finset.sum_le_sum
   intro t ht
@@ -2997,9 +3000,9 @@ theorem uB7Y (s:v.Sect cap) (hs:s∈w.hitSet 0) (hn:n=2)
   apply small2
   exact (t.conc 1 (by decide)).trans (by simpa using ((w.u.2.2.2 rfl).1.first t (z t ht)).le)
  obtain ⟨fst0,fst1⟩:=w.lit s hs
- have k:w.premiumCost 0=20925:=by rw[fst0];decide +kernel
+ have k:w.premiumCost 0=41850:=by rw[fst0];generalize light76 v=b;cases b<;>decide +kernel
  clear fst0
- rw[balanced,w.perSecond,show bounty true 2 off=1324 by rfl]
+ rw[balanced,w.perSecond,show bounty true 2 off=1316 by rfl]
  omega
 include F in
 theorem quadruple [Infinite K] (s:v.Sect cap) (hs:s∈w.hitSet 0) (hn:n=4):
@@ -3019,8 +3022,8 @@ theorem quadruple [Infinite K] (s:v.Sect cap) (hs:s∈w.hitSet 0) (hn:n=4):
   exact ⟨r,Finset.mem_filter.mpr ⟨Finset.mem_union_left _ hr,by simp[fit51,firstKey k,ht]⟩,k⟩
  have c:=w.u.2.2.2 rfl
  have b:=w.p.uCGN F c.1 off (c.2.2 rfl) (w.hitSet 1) z inj cv
- have pc:w.premiumCost 1=13*(∑s∈w.hitSet 1,limb51 false (s.m 1))+
-    12*(∑s∈w.hitSet 1,limb51 true (s.m 1)):=by
+ have pc:w.premiumCost 1=29*(∑s∈w.hitSet 1,limb51 (light76 v) false (s.m 1))+
+    21*(∑s∈w.hitSet 1,limb51 (light76 v) true (s.m 1)):=by
   simp only[premiumCost,Finset.mul_sum,←Finset.sum_add_distrib]
   apply Finset.sum_congr rfl
   intro t ht
@@ -3030,8 +3033,8 @@ theorem quadruple [Infinite K] (s:v.Sect cap) (hs:s∈w.hitSet 0) (hn:n=4):
   rw[tk,e,←t.step 1,e]
   rfl
  obtain ⟨fst0,fst1⟩:=w.lit s hs
- have k:w.premiumCost 0=13*fee 0 0 0 45 6 3+12*fee 0 0 0 45 6 3:=by rw[fst0];rfl
- rw[balanced,gross,w.perSecond,pc,k,fst1,show bounty true 4 off=1755+(if off then 97 else 0)
+ have k:w.premiumCost 0=29*fee 0 0 0 (head76 (light76 v) false) 6 3+21*fee 0 0 0 (head76 (light76 v) true) 6 3:=by rw[fst0];rfl
+ rw[balanced,gross,w.perSecond,pc,k,fst1,show bounty true 4 off=1755+(if off then 101 else 0)
    by cases off<;> rfl]
  omega
 end Stands
@@ -3040,7 +3043,7 @@ end uco
 end
 end
 section
-set_option maxHeartbeats 185000
+set_option maxHeartbeats 181000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
@@ -3068,7 +3071,7 @@ open ucD.Jet49.Curve.Forest
 variable {m:Measure K} (F:Factors v m)
 include F in
 theorem approved [Infinite K]:w.balanced:=by
- have b:w.gross≤1600*(resultant v.f v.h 5 4).rootMultiplicity 0:=by
+ have b:w.gross≤3200*(resultant v.f v.h 5 4).rootMultiplicity 0:=by
   have:=w.p.uAXE F
   unfold gross
   omega

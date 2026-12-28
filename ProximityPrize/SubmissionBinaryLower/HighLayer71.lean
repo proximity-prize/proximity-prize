@@ -762,7 +762,7 @@ local notation "ηK" => (algebraMap BF64 K)
 local notation "hiK" => linear ηK ujv
 local notation "loK" => linear ηK ueg
 theorem Frame.uD0I (f:Frame S 64 32768 hiK loK p)
-  (sep:S.U.Separable) (lo:17248≤S.U.natDegree) (hi:S.U.natDegree≤34368):
+  (sep:S.U.Separable) (lo:17248≤S.U.natDegree) (hi:S.U.natDegree≤36000):
   ∃ M:ℕ, Witness S M ∧ 576*M≤2097152+265*S.U.natDegree:=by
  have hd:(hiK).natDegree=32768:=udv ηK ujv 15 (by decide) (by decide +kernel)
  have top:S.U.natDegree=max (64*S.e.natDegree+32) (64*p.natDegree):=f.top
@@ -816,16 +816,16 @@ local notation "E" => FractionRing K[X]
 local notation "emb" => (algebraMap BF64 K)
 attribute [local irreducible] Ndom
 variable {D:ubN} {s:ubh D} {p q:K[X]} {R T:E}
-theorem uA2f (A:NativeAlphaData s p q R T)
+theorem uA2fStrict (A:NativeAlphaData s p q R T)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
   (J e:K[X]) (jn:J≠0) (en:e≠0)
   (gd:A.secondG B=J^(2^4)) (ed:B.den=e^(2^4))
   (num:2^4*J.natDegree=524288+B.den.natDegree)
   (sites:Finset L):
   let U:=alphaY (C A.eta) B.num B.den
-  34368≤(U.natDegree:ℤ) ∨
+  36000≤(U.natDegree:ℤ) ∨
     320*Mass (A.secondG B) U sites≤2097152+133*(U.natDegree:ℤ) ∧
-     ((U.natDegree:ℤ)≤17248 ∨
+     ((U.natDegree:ℤ)<17248 ∨
        576*Mass (A.secondG B) U sites≤2097152+265*(U.natDegree:ℤ)):=by
  intro U
  obtain ⟨S,a,f,dy,sep,dz,bound⟩:=urb A B 4 J e jn en gd ed num sites ueg ujv 32768
@@ -834,7 +834,7 @@ theorem uA2f (A:NativeAlphaData s p q R T)
  change ∀ M:ℕ,Witness S M→Mass (A.secondG B) U sites≤(M:ℤ) at bound
  have t:S.U.natDegree=max (64*S.e.natDegree+32) (64*a.natDegree):=f.top
 
- by_cases hi:34368≤S.U.natDegree
+ by_cases hi:36000≤S.U.natDegree
  ·left;omega
  right
  have hd:(linear emb ujv).natDegree=32768:=udv emb ujv 15 (by decide) (by decide +kernel)
@@ -858,6 +858,23 @@ theorem uA2f (A:NativeAlphaData s p q R T)
  unfold M c at pay
  omega
 
+theorem uA2f (A:NativeAlphaData s p q R T)
+  (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
+  (J e:K[X]) (jn:J≠0) (en:e≠0)
+  (gd:A.secondG B=J^(2^4)) (ed:B.den=e^(2^4))
+  (num:2^4*J.natDegree=524288+B.den.natDegree)
+  (sites:Finset L):
+  let U:=alphaY (C A.eta) B.num B.den
+  36000≤(U.natDegree:ℤ) ∨
+    320*Mass (A.secondG B) U sites≤2097152+133*(U.natDegree:ℤ) ∧
+     ((U.natDegree:ℤ)≤17248 ∨
+       576*Mass (A.secondG B) U sites≤2097152+265*(U.natDegree:ℤ)):=by
+ intro U
+ rcases uA2fStrict A B J e jn en gd ed num sites with hi|⟨lo,sm|price⟩
+ ·exact Or.inl hi
+ ·exact Or.inr ⟨lo,Or.inl (le_of_lt sm)⟩
+ ·exact Or.inr ⟨lo,Or.inr price⟩
+
 theorem uA2e (A:NativeAlphaData s p q R T)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
   (J e:K[X]) (jn:J≠0) (en:e≠0)
@@ -871,7 +888,7 @@ theorem uA2e (A:NativeAlphaData s p q R T)
        576*Mass (A.secondG B) U sites≤2097152+265*(U.natDegree:ℤ)):=by
  intro U
  rcases uA2f A B J e jn en gd ed num sites with hi|lo
- ·exact .inl ((by decide:(32767:ℤ)≤34368).trans hi)
+ ·exact .inl ((by decide:(32767:ℤ)≤36000).trans hi)
  exact .inr lo
 end ProximityPrize.SubmissionBinaryLower.ucG
 end

@@ -403,23 +403,6 @@ theorem NativeAlphaData.TerminalData.S_order_lower {D:ubN} {s:ubh D}
    exact node ⟨j,h.symm⟩
   rw[zero]
   omega
-theorem NativeAlphaData.TerminalData.S_order_lower_basic {D:ubN} {s:ubh D}
-  {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
-  (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
-  {r:K[X]} (data:A.TerminalData B r)
-  (p0:s.P0≠0) (bn:D.gj 1≠0) (qn:q≠0)
-  (p2:p^2=(D.gj 2*D.gj 0).derivative)
-  (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
-  (Tn:T≠0)
-  (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
-   (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (cap: ∀ i,D.k i≤3)
-  (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
-   D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x:L):
-  4*udQ D x-3*ucY D x≤ ord x (ext data.S):=by
- have h:=data.S_order_lower A B p0 bn qn p2 q2 r2 Tn norm cap primitive x
- have z:0≤ uem D x:=by unfold uem;split<;>decide
- linarith only[h,z]
 theorem NativeAlphaData.TerminalData.S_degree_lower {D:ubN} {s:ubh D}
   {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)

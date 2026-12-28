@@ -10,9 +10,6 @@ open scoped Classical BigOperators
 noncomputable section
 variable {F:Type} [Field F] [CharP F 2] {S:Source F} {η:BF64 →+* F} {p:F[X]}
 local notation "Split" => Frame S 256 8192 (linear η high6) (linear η low6) p
-private def uAWA:uk4.Certificate 6 2 high6:=
- ⟨[elt 16159883573197050522,elt 2523204786373641144],
-  [elt 2822645208414217044,elt 15326909119535608888],by decide,by decide,by decide +kernel,by decide +kernel⟩
 section
 local notation "Ix" => Fin 7 ⊕ Fin 1
 private def u1u : Ix → List BF64

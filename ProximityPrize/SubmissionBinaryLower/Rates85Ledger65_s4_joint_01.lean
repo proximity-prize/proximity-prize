@@ -27,17 +27,12 @@ def vw14:E:=.v 14
 def vw15:E:=.v 15
 def vw16:E:=.v 16
 def vw17:E:=.v 17
-def vw18:E:=.v 18
-def vw19:E:=.v 19
-def vw20:E:=.v 20
 def kw0:E:=.k 0
 def kw1:E:=.k 1
 def kw2:E:=.k 2
 def kw3:E:=.k 3
 def kw4:E:=.k 4
 def kw6:E:=.k 6
-def kw8:E:=.k 8
 def kw10:E:=.k 10
-def kw11:E:=.k 11
 end
 end ProximityPrize.SubmissionBinaryLower.AP73

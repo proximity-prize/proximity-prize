@@ -95,11 +95,6 @@ private theorem highPack {c:ℕ} (f:Frame S 512 4096 Hi Lo p)
   unfold h;rw[f.high R σ x y]
   linear_combination hJ
  exact ⟨e0,e1⟩
-private theorem axisHi {c:ℕ} (f:Frame S 512 4096 Hi Lo p)
- (cc:max S.e.natDegree p.natDegree≤c):Axis S 1 0 c 0 4096:=by
- obtain ⟨a,b⟩:=highPack η f cc
- have d:=highD η
- exact ⟨⟨1,one_ne_zero,natDegree_one,a⟩,⟨Hi,by intro e;rw[e,natDegree_zero] at d;omega,d,b⟩⟩
 theorem edgeAxis (f:Frame S 512 4096 Hi Lo p) (n:ℕ) (a:F)
  (e:(p+C a*(xx^(4*(n+1))*S.e)).natDegree=S.e.natDegree+4*n+3)
  (c:ℕ) (cc:max S.e.natDegree p.natDegree≤c):

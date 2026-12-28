@@ -84,8 +84,6 @@ private abbrev J5:=(uTp 0x2c9d72677dfa6e1470a3aa3e2e0a3d448b277d1c071ba2097d455b
 private abbrev J6:=(uAC 0x9441414440412c213820)
 private abbrev J7:=(uYW 0xed1e63ce4ea45702279959d0)
 private abbrev J8:=(d 5 (uNu 0x1f8e845e3df53530fa384c7a54886121422e7983cfaa38) (uNv 0x1f8e845e3df53530fa384c7a54886021421133cc1e7d5124))
-private theorem bk {c:Context} {g:Store} (i:Nat) (l:known c (follow g i false) → False) (r:known c (follow g i true) → False) (h:known c g):False :=
- (choose h i).elim l r
 private def bKA:=tree85 d (fun i=>[JA,JB,JC,JD].getD i JA) (fun i=>[(uP),((fun t=>jU (t%268435456) (t >>> 28))),(uS4),(s 4 7 5),(uEs),(uIZ),(uCD),(uD),(uAa),(uA),(uAI),(uPl),(s 3 8 24),(uNk),(uS5),(uCw)].getD i (uP)) (uP) 6 2 4
 theorem uClL {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 x21 x22 x23 x24 x25 x26 x27 x28 x29 x30 x31 x32 x33:ℤ}
  (r0:bZAz x22 x10)

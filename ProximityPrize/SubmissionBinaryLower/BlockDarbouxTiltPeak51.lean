@@ -1738,22 +1738,6 @@ def paid {M:Type} (k:ℕ) (Q:M→ FractionRing K[X]) :=
  ∃P T:K[X],P≠0∧T≠0∧∀u,∃G:K[X],G.natDegree<2*(k+T.natDegree) ∧
   T^2∣G∧φ G=φ P^2*Q u
 include N in
-theorem packetPair {k:ℕ} (kp:0< k) (y z:E)
-  (dy:V(y) f=V(y) h*d.d1 y) (ny:V(y) h≠0) (dz:d.d1 z=0)
-  (A B:M→ₗ[K] BiPoly K) (da:∀u,D51 h f (A u)=0) (db:∀u,D51 h f (B u)=0)
-  (pay:paid k (fun u=>V(y) (A u)+V(y) (B u)*z)) :
-  ∃ q:Packet K M k,∀u,q.pull u=0→ V(y) (A u)+V(y) (B u)*z=0:=by
- obtain ⟨P,T,pn,tn,cap⟩:=pay
- refine packetValue N kp (fun u=>V(y) (A u)+V(y) (B u)*z) ?_ ?_ ?_ P T pn tn cap
- ·intro a b
-  simp only[map_add,add_mul];ring
- ·intro a u
-  simp only[map_smul,mulScalar,map_mul,evC];ring
- ·intro u
-  have e (U:BiPoly K) (en:D51 h f U=0):d.d1 (V(y) U)=0:=by
-   apply mul_left_cancel₀ ny
-   rw[←evD N y dy,en,map_zero,mul_zero]
-  rw[map_add,d.m1,e _ (da u),e _ (db u),dz,zero_mul,mul_zero,add_zero,add_zero]
 include N in
 theorem packetSingle {k:ℕ} (kp:0< k) (y:E)
   (dy:V(y) f=V(y) h*d.d1 y) (ny:V(y) h≠0)
@@ -2445,9 +2429,9 @@ def price (D ws R W n M j k L:ℕ) (A:BiPoly K):Prop:=
 include u in
 theorem Travel51.clear (n M j k L i:ℕ) (A:BiPoly K) (hi:i≤ j)
   {t:K[X]} (tb:t∣b)
-  (pd:∀l≤n,t^(2*(50-(n-l)))∣A.coeff (2*l))
+  (pd:∀l≤n,t^(2*(68-(n-l)))∣A.coeff (2*l))
   (pay:price D ws R W n M j k L A):
-  ∃ G:K[X],t^(2*50)∣G ∧
+  ∃ G:K[X],t^(2*68)∣G ∧
    φ G*(φ r)^(2*(M-6*i))=(φ b)^(2*(M-8*i))*V(y) (turn r μ n (M-6*j-2*k) A) *
     V(y) (R51 h f)^k*(uiC h f d y)^(j-i):=by
  let T:=fun l:ℕ=> A.coeff (2*l)*u.a^(2*l)*b^(2*(M-l-3*k-8*j))*u.e^k*u.g^(j-i)
@@ -2456,7 +2440,7 @@ theorem Travel51.clear (n M j k L i:ℕ) (A:BiPoly K) (hi:i≤ j)
   intro l hl
   have le:=Nat.le_of_lt_succ (Finset.mem_range.mp hl)
   have m:=pay.1
-  have o:2*50≤2*(50-(n-l))+2*(M-l-3*k-8*j):=by omega
+  have o:2*68≤2*(68-(n-l))+2*(M-l-3*k-8*j):=by omega
   apply (pow_dvd_pow t o).trans
   rw[pow_add]
   exact dvd_mul_of_dvd_left (dvd_mul_of_dvd_left (mul_dvd_mul
@@ -2903,9 +2887,9 @@ local notation "V("y")" => eval₂RingHom φ y
 namespace Layout
 def Padded (q:Layout) (t:K[X]) (a:q.space K):Prop:=
  ∀(j:Fin 3) (k:Fin 2) (l:ℕ),l≤q.n j k→
-  t^(2*(50-(q.n j k-l)))∣(q.base j k a).coeff (2*l)
+  t^(2*(68-(q.n j k-l)))∣(q.base j k a).coeff (2*l)
 def Bounded (q:Layout) (r b t:K[X]) (i:ℕ) (v:E):Prop:=
- ∃G:K[X],t^(2*50)∣G ∧
+ ∃G:K[X],t^(2*68)∣G ∧
   φ G*φ r^(2*(q.M-24*i))=φ b^(2*(q.M-32*i))*v
 variable {q:Layout} {r b t:K[X]} {i:ℕ}
 omit [CharP K 2] in

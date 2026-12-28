@@ -14,12 +14,10 @@ set_option autoImplicit false
 set_option maxRecDepth 24500
 set_option maxHeartbeats 300000000
 private abbrev l {α:Type} := @RArray.leaf α
-private abbrev b {α:Type} := @RArray.branch α
 private abbrev q := Formula.le (.num 0)
 private abbrev o := Formula.alt
 private abbrev k := Expr.num
 private abbrev a := Expr.add
-private abbrev m := Expr.mulL
 private abbrev v := Expr.var
 private abbrev s := Gap74.Tree.s
 private abbrev d := Gap74.Tree.d
@@ -83,8 +81,6 @@ private abbrev J4:=(s 2 6 11 0x1114441044c8841d0)
 private abbrev J5:=(s 3 4 2 0x8e)
 private abbrev J6:=(s 2 5 13 0x18810842c255210f0)
 private abbrev J7:=(s 2 5 13 0x18810842c254290f0)
-private theorem bk {c:Context} {g:Store} (i:Nat) (l:known c (follow g i false) → False) (r:known c (follow g i true) → False) (h:known c g):False :=
- (choose h i).elim l r
 private def bKA:=tree85 d (fun i=>[JA,JB,JC,JD,JE,JF,JG,JH].getD i JA) (fun i=>[(uD),(s 3 6 9),(uB6),(s 4 7 8),(s 3 6 8),((fun t=>jU (t%268435456) (t >>> 28))),(s 3 7 17),(s 2 8 22),(s 4 7 5),(s 3 7 14),(s 3 6 15),(s 2 8 23),(s 3 7 11),(s 3 6 14),(s 3 6 13),(s 3 7 13),(s 3 8 14),(s 3 6 18),(s 3 5 13),(s 3 8 16),(s 2 6 17),(s 3 5 12)].getD i (uD)) (uD) 6 3 5
 theorem uCnM {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 x21 x22 x23 x24:ℤ}
  (r0:bZAy x4 x14 x5)

@@ -44,38 +44,6 @@ private theorem root67 (u:G) (un:u≠0) (e:∀x:L,ord x u%2=0) :
  rw[ujp _ _ Finset.subset_union_left Finset.subset_union_right] at nonneg
  exact (not_lt.mpr nonneg) neg
 
-private theorem uDH8 {R T ν h:G} {b:ℤ}
-  (tn:T≠0) (eq:R/T=h^4)
-  (td:4*deg T≤b-2097152)
-  (rd:R+ν*T=0∨4*deg (R+ν*T)≤b-2097152)
-  (low:∃ a:G,deg (ν+a^8)<8) (dn:∂ h≠0) :
-  4*deg ((∂ h)^4)≤b-2097152-4*deg T:=by
- obtain ⟨a,ha⟩:=low
- let v:=h+a^2
- have dv:∂ v=∂ h:=by unfold v;rw[ufR,uhJ,add_zero]
- have vn:v≠0:=by
-  intro z;apply dn;rw[←dv,z]
-  exact (uh9 _).mpr ⟨0,by simp⟩
- have cap:deg (v^4)≤max 7 ((b-2097152-4*deg T)/4):=by
-  have form:v^4=(R/T+ν)+(ν+a^8):=by
-   unfold v
-   rw[show (h+a^2)^4=h^4+(a^2)^4 from add_pow_char_pow _ _ 2 2,
-    ←pow_mul,eq,add_assoc,←add_assoc ν,CharTwo.add_self_eq_zero,zero_add]
-  have nz:=pow_ne_zero 4 vn
-  rw[form] at nz ⊢
-  refine cap_add ?_ (fun _=>le_max_of_le_left (by omega)) nz
-  rw[show R/T+ν=(R+ν*T)/T by rw[add_div,mul_div_cancel_right₀ _ tn]]
-  intro n
-  have rt:R+ν*T≠0:=by intro y;apply n;rw[y,zero_div]
-  rw[ufz rt tn]
-  have z:=rd.resolve_left rt
-  omega
- have bound:=ujh v (dv ▸ dn)
- rw[dv] at bound
- rw[udA vn] at cap
- rw[udA dn]
- omega
-
 private theorem uBE2 {R T ν h:G} {b:ℤ}
   (tn:T≠0) (eq:R/T=h^2)
   (td:4*deg T≤b-2097152)
@@ -178,71 +146,6 @@ If both derivatives vanish the local order differences are multiples of eight. -
 def u0s (flat pure:Bool) (R T pay:ℤ):Prop:=
  if flat then ((R-T)%4=0 ∧ (if pure then (R-T)%8=0 else R-T-(R-T)%8≤pay))
  else R-T-(R-T)%4≤pay
-
-private theorem uw7 (u v:K[X]):(u*v).natDegree≤u.natDegree+v.natDegree:=natDegree_mul_le
-private theorem u6E (u v:K[X]):(u+v).natDegree≤max u.natDegree v.natDegree:=natDegree_add_le _ _
-private theorem uAGu {D:ubN} {s:ubh D}
-  {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
-  : ∃ h:G,deg (ext (planeMap A.nu)+h^16)<16:=by
- obtain ⟨l,m,_,bound,_,split⟩:=usP 6 (by decide)
- change l.natDegree<64 at bound
- change Ndom=l+m^64 at split
- let P:=(C A.gamma)^4*((Polynomial.X:K[X])+(C A.eta)^2*Polynomial.X^2)
- have sd:P.natDegree≤2:=by
-  have r:=uw7 (C A.gamma^4)
-   ((Polynomial.X:K[X])+(C A.eta)^2*Polynomial.X^2)
-  have h:=u6E (Polynomial.X:K[X]) ((C A.eta)^2*Polynomial.X^2)
-  have e:=uw7 ((C A.eta)^2) ((Polynomial.X:K[X])^2)
-  simp only[natDegree_pow,natDegree_C,natDegree_X,mul_zero,zero_add,mul_one] at r h e
-  exact r.trans (h.trans (max_le (by decide) e))
- have form:(A.nu+m^16)^4=l+P:=by
-  have h:Ndom=A.nu^4+P:=A.loc
-  rw[show (A.nu+m^16)^4=A.nu^4+(m^16)^4 from add_pow_char_pow _ _ 2 2,←pow_mul]
-  rw[split] at h
-  linear_combination -h+((m^64)-P)*CharTwo.two_eq_zero (R:=K[X])
- have sm:(A.nu+m^16).natDegree<16:=by
-  have dc:=natDegree_add_le l P
-  rw[← form,natDegree_pow] at dc
-  omega
- refine ⟨ext (planeMap m),?_⟩
- rw[←map_pow,←map_add,←map_pow,←map_add]
- by_cases z:A.nu+m^16=0
- ·rw[z,map_zero,map_zero]
-  simp[spatialDegree]
- rw[uec jK _ (show planeMap (A.nu+m^16)≠0 from fun hz=>z ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using hz))),spatialDegree_algebraMap]
- exact_mod_cast sm
-private theorem uAHm {R T ν h:G} {b:ℤ}
-  (tn:T≠0) (eq:R/T=h^8)
-  (td:4*deg T≤b-2097152)
-  (rd:R+ν*T=0∨4*deg (R+ν*T)≤b-2097152)
-  (low:∃ a:G,deg (ν+a^16)<16) (dn:∂ h≠0) :
-  4*deg ((∂ h)^8)≤b-2097152-4*deg T:=by
- obtain ⟨a,ha⟩:=low
- let v:=h+a^2
- have dv:∂ v=∂ h:=by unfold v;rw[ufR,uhJ,add_zero]
- have vn:v≠0:=by
-  intro z;apply dn;rw[←dv,z]
-  exact (uh9 _).mpr ⟨0,by simp⟩
- have cap:deg (v^8)≤max 15 ((b-2097152-4*deg T)/4):=by
-  have form:v^8=(R/T+ν)+(ν+a^16):=by
-   unfold v
-   rw[show (h+a^2)^8=h^8+(a^2)^8 from add_pow_char_pow _ _ 2 3,
-    ←pow_mul,eq,add_assoc,←add_assoc ν,CharTwo.add_self_eq_zero,zero_add]
-  have nz:=pow_ne_zero 8 vn
-  rw[form] at nz ⊢
-  refine cap_add ?_ (fun _=>le_max_of_le_left (by omega)) nz
-  rw[show R/T+ν=(R+ν*T)/T by rw[add_div,mul_div_cancel_right₀ _ tn]]
-  intro n
-  have rt:R+ν*T≠0:=by intro y;apply n;rw[y,zero_div]
-  rw[ufz rt tn]
-  have z:=rd.resolve_left rt
-  omega
- have bound:=ujh v (dv ▸ dn)
- rw[dv] at bound
- rw[udA vn] at cap
- rw[udA dn]
- omega
-
 
 /-- The same root controls both nonzero cases. If its fourth power
 has zero differential, use the derivative of the eighth root. -/

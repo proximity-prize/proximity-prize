@@ -12,7 +12,6 @@ namespace ProximityPrize.SubmissionBinaryLower.ubQ.Cp60
 open ucs
 open ProximityPrize.SubmissionBinaryLower.ugQ
 private abbrev WD:=Proof.step
-private abbrev WS:=Proof.sum
 private abbrev JA:=(nIB 0xcca84202b0edb3ffe05b562cd6)
 private abbrev JB:=(nAd 0x9c186cffc09a4d23)
 private abbrev JC:=(jI 394121 0x160a60d8fe5840a384c107)

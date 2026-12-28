@@ -18,7 +18,6 @@ private abbrev q := Formula.le (.num 0)
 private abbrev o := Formula.alt
 private abbrev k := Expr.num
 private abbrev a := Expr.add
-private abbrev m := Expr.mulL
 private abbrev v := Expr.var
 private abbrev s := Gap74.Tree.s
 private abbrev d := Gap74.Tree.d
@@ -33,8 +32,6 @@ private abbrev JH:=(s 4 7 7 0x134c102885210)
 private abbrev JI:=(jU 3183116 0x1d99931f98092708)
 private abbrev JJ:=(s 4 7 7 0x134b902885190)
 private abbrev JK:=(jU 3183116 0x1d99931b98092308)
-private theorem bk {c:Context} {g:Store} (i:Nat) (l:known c (follow g i false) → False) (r:known c (follow g i true) → False) (h:known c g):False :=
- (choose h i).elim l r
 theorem uCkh {x0 x1 x2 x3 x4 x5 x6 x7 x8 x9 x10 x11 x12 x13 x14 x15 x16 x17 x18 x19 x20 x21 x22 x23 x24 x25 x26 x27:ℤ}
  (r0:bZAz x17 x9)
  (r1:bZAg x18 x17 x23)

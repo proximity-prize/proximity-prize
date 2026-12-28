@@ -14,7 +14,7 @@ set_option maxRecDepth 6500
 set_option maxHeartbeats 3800000
 theorem pay9b {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
  (b:Bounds W A R H Y₀ S U C B)
- (invoice:∀ (p:Mix) (r:Rate),uik p r h l→
+ (invoice:∀ (p:Mix) (r:Rate),uik9 p r h l→
     r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
  (level:h=4) (jl:1≤l∧l≤2) (infty:A+4*R≤W-4):
  paid74 W n0 n1 v den E i m:=by
@@ -61,9 +61,338 @@ open ubQ.Jet60
 set_option maxRecDepth 7000
 set_option maxHeartbeats 6000000
 
-theorem uDzQ {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 3 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=4) (pole:Pole72 a H ρ τ):
- 771437*(a%2)≤512518*(8*a+20*ρ-8*τ)+150246*H-250390*a+424479*y-3965147:=by
+section SteepReceipt76
+set_option maxRecDepth 7000
+set_option maxHeartbeats 6000000
+def SlopeGuard (k:ℕ) (a H ρ τ y:ℤ):Prop:=
+  8≤τ→a<4*(2*τ-ρ-y)→a-H-y<2*(2*τ-ρ-y)→8*a+20*ρ-8*τ+12*y<4*a→
+  let j:=min a (-a-4*ρ-2+(if k=4 then 0 else ubQ.ufX k))-1
+  4*j≤8*a+20*ρ-8*τ+12*y∧(1≤j→8≤8*a+20*ρ-8*τ+12*y)
+
+private theorem slopeCases {k:ℕ} {a H ρ τ y D B:ℤ} (de:D=8*a+20*ρ-8*τ)
+ (ht:8≤τ) (g:SlopeGuard k a H ρ τ y)
+ (hb:B=if D+12*y<8 then 4 else D+12*y+4) :
+ 4*a≤B ∨ 3*a≤D+20*y-32*τ ∨ 32*τ≤2*a+D+10*y-10*H ∨
+   12*a≤32*τ+4*D+40+5*B:=by
+ by_cases h₁:a<4*(2*τ-ρ-y)
+ ·by_cases h₂:a-H-y<2*(2*τ-ρ-y)
+  ·by_cases h₃:D+12*y<4*a
+   ·have z:0≤(if k=4 then 0 else ubQ.ufX k):=by unfold ubQ.ufX;split_ifs <;> decide
+    have h:=g ht h₁ h₂ (de ▸ h₃)
+    rw[←de] at h
+    have hh:4*min a (-a-4*ρ-2+(if k=4 then 0 else ubQ.ufX k))≤B:=by
+     rcases h with ⟨lo,hi⟩
+     split_ifs at hb <;> omega
+    clear * - z hh de
+    by_cases hg:a≤-a-4*ρ-2+(if k=4 then 0 else ubQ.ufX k)
+    ·rw[min_eq_left hg] at hh;omega
+    ·rw[min_eq_right (by omega)] at hh;omega
+   ·split_ifs at hb <;> omega
+  ·omega
+ ·omega
+private theorem steepGoodSlope {k:ℕ} {a H ρ τ y t D ex:ℤ}
+ (big:64≤τ) (htmod:(64:ℤ)∣τ) (ha:0≤a) (y1:0≤y∧y≤1) (lo:4≤D)
+ (de:D=8*a+20*ρ-8*τ) (tt:2*t=a+H+y)
+ (az:(a+y+ρ-2*τ)%2=0) (sz:t%2=0) (rz:(a+y+ρ-2*τ+t)%4=0)
+ (uz:(a+y+ρ-2*τ+3*t)%8=0) (hp:0≤ex) 
+ (pol:a≤D∨4*a≤D+4*H+16) (mh:-1≤H) (slope:SlopeGuard k a H ρ τ y)
+ (cc:a≤D ∨ 4*a≤D+12*y ∨ 4*a≤2*H+D+14*y+4 ∨
+   (14*a≤10*H+3*D+40*y+20-16*τ ∧ 4*a≤3*D+24*τ+45) ∨ (492≤D∧2*a≤5*D+100)):
+  771437*(a%2)+39378≤513155*D+143876*H-249116*a+424479*y+10000*ex:=by
+ let B:ℤ:=if D+12*y<8 then 4 else D+12*y+4
+ have cut:=slopeCases de (by omega) slope (rfl:B=(if D+12*y<8 then 4 else D+12*y+4))
+ clear slope
+ dsimp[B] at cut
+ split_ifs at cut <;> rcases cut with h|h|h|h <;> rcases cc with b|b|b|b|b <;> omega
+private theorem uDzNNewUnified {l:ℕ} {a H ρ τ y t φ i m:ℤ}
+ (s:Site 0 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=4) (pole:Pole72 a H ρ τ) (slope:SlopeGuard 0 a H ρ τ y):
+ 771437*(a%2)≤513155*(8*a+20*ρ-8*τ)+143876*H-249116*a+424479*y+7322290+155522*i+942187*m:=by
+ have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
+ have mh:=s.low (by decide)
+ have f:=s.fl (by omega)
+ have az:=f.az (by omega)
+ have sz:=f.sz (by omega)
+ have rz:=f.rz (by omega)
+ have hrz:(a+y+ρ-2*τ+t)%4=0:=by clear * - az sz rz;omega
+ have uz:=f.uz (by omega)
+ have hru:(a+y+ρ-2*τ+3*t)%8=0:=by clear * - az sz rz uz;omega
+ obtain ⟨d,pol⟩:=s.z rfl
+ have hy:=s.node (by decide)
+ by_cases zero:τ=0
+ · subst τ
+   simp at hy pol ⊢;subst y
+   clear * - ha tt hn mn mh d pol hrz az sz hru
+   omega
+ have big:64≤τ:=by clear * - dv ht zero;omega
+ rw[ite_eq_left (by omega:0<τ)] at hy
+ rcases pol with ⟨z,_⟩|⟨_,pol⟩
+ · omega
+ have pol':a≤8*a+20*ρ-8*τ∨4*a≤8*a+20*ρ-8*τ+4*H+16:=by clear * - pol hy;omega
+ have cc:=clip72 s (by omega) (by omega) rfl (by omega) (by omega) pol' pole (by omega)
+ by_cases good:4≤8*a+20*ρ-8*τ
+ · have h:=steepGoodSlope (ex:=0) big dv ha (by omega) good rfl tt az sz hrz hru (by decide) pol' (by omega) slope cc
+   clear * - h hn mn;omega
+ have guard:=slopeCases (D:=8*a+20*ρ-8*τ)
+   (B:=if 8*a+20*ρ-8*τ+12*y<8 then 4 else 8*a+20*ρ-8*τ+12*y+4)
+   rfl (by omega) slope rfl
+ clear * - big mh d cc hy pol' ha hn mn good guard
+ split_ifs at guard <;> rcases guard with h|h|h|h <;>
+   rcases cc with c|c|c|c|c <;> omega
+
+private theorem uDzPNewUnified {l:ℕ} {a H ρ τ y t φ i m:ℤ}
+ (s:Site 2 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=4) (pole:Pole72 a H ρ τ) (slope:SlopeGuard 2 a H ρ τ y):
+ 771437*(a%2)+(if 1≤a then 39378 else 0)≤513155*(8*a+20*ρ-8*τ)+143876*H-249116*a+424479*y+155522*i+942187*m:=by
+ have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
+ have mh:=s.mid (by decide)
+ have f:=s.fl (by omega)
+ have az:=f.az (by omega)
+ have sz:=f.sz (by omega)
+ have rz:=f.rz (by omega)
+ have hrz:(a+y+ρ-2*τ+t)%4=0:=by clear * - az sz rz;omega
+ have uz:=f.uz (by omega)
+ have hru:(a+y+ρ-2*τ+3*t)%8=0:=by clear * - az sz rz uz;omega
+ obtain ⟨d,pol,pos,mi,tr,n4⟩:=s.d rfl
+ have hy:=s.node (by decide)
+ by_cases zero:τ=0
+ · subst τ
+   simp at hy pol ⊢;subst y
+   have z0:8*a+20*ρ-8*0=0→a=0:=fun e=>(pos e).2 rfl
+   clear * - ha tt hn mn mh d pol hrz az sz hru z0
+   omega
+ have big:64≤τ:=by clear * - dv ht zero;omega
+ rw[ite_eq_left (by omega:0<τ)] at hy
+ rcases pol with ⟨z,_⟩|⟨_,pol⟩
+ · omega
+ have pol':a≤8*a+20*ρ-8*τ∨4*a≤8*a+20*ρ-8*τ+4*H+16:=by clear * - pol hy;omega
+ have cc:=clip72 s (by omega) (by omega) rfl (by omega) (by omega) pol' pole (by omega)
+ by_cases de:8*a+20*ρ-8*τ=0
+ · have hH:=(pos de).1 (by omega)
+   have pay:1≤a→1≤ i:=fun aa=>s.two rfl aa (by omega) (by omega)
+   have hard68:=s.hard (by omega) (by omega) (Or.inr ⟨rfl,de⟩)
+   have tiny68:2*a≤τ:=by
+    by_contra! large
+    have biga:2≤a:=by clear * - big large;omega
+    have high:3≤t:=by clear * - hH tt hy biga;omega
+    have q:3≤t+root1 (a+y+ρ-2*τ) t:=by
+     unfold root1
+     clear * - large big de hy hH tt
+     omega
+    rcases hard68.plus (by omega) biga high q with lo|⟨k,_⟩ <;> omega
+   have hill:2*a≤H+9:=by
+    clear * - cc hH de hy tiny68 big
+    rcases cc with c|c|c|c|c <;> omega
+   have odd68:a%2=1:=by clear * - az de hy dv;omega
+   have pos68:=pay (by clear * - odd68 ha;omega)
+   have more68:=hard68.more (by omega)
+   unfold root2 root1 at more68
+   have tip68:=hard68.tip (by omega)
+   have avoid68:5≤a → 3*a≥2*t+3 → a+y+ρ-2*τ≤ -5 → False:=by
+    intro hh1 hh2 hh3
+    rcases tip68 hh1 hh2 hh3 with q|⟨q,_⟩ <;> clear * - q hh1 <;> omega
+   have pattern64:(τ-a-5)%10=0:=by clear * - az de hy dv;omega
+   clear * - ha hn mn tt de dv big hy hH hru az sz hill odd68 pos68 pattern64 more68 avoid68
+   by_contra! no
+   have u5Z:a≤39:=by
+    clear * - no mn big hill pos68 odd68 de hy
+    omega
+   -- The budget equation and the jet residue determine t modulo eight.
+   have d8 : (8:ℤ) ∣ 3*a+5-t := by
+    obtain ⟨u,hu⟩:=Int.dvd_of_emod_eq_zero hru
+    refine ⟨5*u+τ-2*t, ?_⟩
+    clear * - hu de hy
+    omega
+   obtain ⟨r,dr⟩:=d8
+   rw [ite_eq_left (show 1≤a by clear * - ha odd68;omega)] at no
+   have listR:r=1∨r=2∨r=3∨r=4∨r=5∨r=6∨r=7∨r=8:=by
+    clear * - ha odd68 pos68 hill no mn tt de big hy hH dr u5Z sz
+    omega
+   have pair:(a=7∧t=10)∨(a=11∧t=14)∨(a=17∧t=24)∨(a=21∧t=28)∨(a=3∧t=6)∨(a=27∧t=38):=by
+    clear * - ha odd68 pos68 hill no mn tt de big hy hH dr u5Z listR sz
+    rcases listR with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> omega
+   rcases pair with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩
+   · clear * - more68 de dv big hy
+     omega
+   · exact avoid68 (by decide) (by decide) (by clear * - de big hy;omega)
+   · exact avoid68 (by decide) (by decide) (by clear * - de big hy;omega)
+   · exact avoid68 (by decide) (by decide) (by clear * - de big hy;omega)
+   · have bound:τ≤127:=by clear * - no mn pos68 tt de hy;omega
+     have choice:τ=64:=by clear * - bound dv big;omega
+     clear * - choice pattern64
+     rcases choice with rfl <;> omega
+   · exact avoid68 (by decide) (by decide) (by clear * - de big hy;omega)
+ have good:4≤8*a+20*ρ-8*τ:=by clear * - de d;omega
+ have h:=steepGoodSlope (ex:=0) big dv ha (by omega) good rfl tt az sz hrz hru (by decide) pol' (by omega) slope cc
+ clear * - h hn mn;omega
+
+private theorem uDzONewUnified {l:ℕ} {h a H ρ τ y t φ i m:ℤ}
+ (s:Site 1 l a H ρ τ y t φ i m) (level:64∣h) (hpos:0<h) (h5:¬(5:ℤ)∣h) (dvh:h∣τ) (jl:l=4) (pole:Pole72 a H ρ τ) (slope:SlopeGuard 1 a H ρ τ y):
+ 771437*(a%2)≤513155*(8*a+20*ρ-8*τ)+143876*H-249116*a+424479*y+10000*ucQ h τ+3640208+155522*i+942187*m:=by
+ have dv:64∣τ:=level.trans dvh
+ have hq0:0≤ucQ h τ:=by have ht:=s.ht;unfold ucQ;split_ifs <;> omega
+ have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
+ have mh:=s.low (by decide)
+ have f:=s.fl (by omega)
+ have az:=f.az (by omega)
+ have sz:=f.sz (by omega)
+ have rz:=f.rz (by omega)
+ have hrz:(a+y+ρ-2*τ+t)%4=0:=by clear * - az sz rz;omega
+ have uz:=f.uz (by omega)
+ have hru:(a+y+ρ-2*τ+3*t)%8=0:=by clear * - az sz rz uz;omega
+ obtain ⟨d,pol,pos,first,tr⟩:=s.o rfl
+ have hy:=s.node (by decide)
+ by_cases zero:τ=0
+ · subst τ
+   simp at hy pol ⊢;subst y
+   have ex:8*a+20*ρ-8*0≠ -8:=by intro hh;have:=(pos hh).1;omega
+   have first0:8*a+20*ρ-8*0= -4→a=7→5≤H:=fun eq=> (first eq).1 rfl
+   have dk:8*a+20*ρ-8*0= -4 ∨ 0≤8*a+20*ρ-8*0:=by clear * - ex d;omega
+   clear * - ha hn mn mh pol dk first0 tt hru sz az hq0
+   rcases dk with dk|dk
+   · have alt:a≤2 ∨ a=7:=by clear * - ha pol dk;omega
+     rcases alt with alt|rfl <;> omega
+   ·omega
+ have big:64≤τ:=by clear * - dv ht zero;omega
+ rw[ite_eq_left (by omega:0<τ)] at hy
+ rcases pol with ⟨z,_⟩|⟨_,pol⟩
+ · omega
+ have pol':a≤8*a+20*ρ-8*τ∨4*a≤8*a+20*ρ-8*τ+4*H+16:=by clear * - pol hy;omega
+ have cc:=clip72 s (by omega) (by omega) rfl (by omega) (by omega) pol' pole (by omega)
+ by_cases de:8*a+20*ρ-8*τ= -8
+ · have hH:=(pos de).2
+   have pay:2≤a→1≤ i:=fun aa=>s.one rfl aa (by omega) (by omega)
+   have steps:=s.law64 (by omega) (by omega)
+   have stop:2≤a→3≤t→t+(a+y+ρ-2*τ+t)/2≤2:=by
+    intro aa th
+    by_contra! n
+    apply steps.stop3 (by omega) (by clear * - de aa big hy;omega) (by clear * - de aa big hy mh pol;omega)
+      (by clear * - de aa hy;omega) (by clear * - de hy;omega) _ th n
+    unfold ufA
+    clear * - de aa th big hy
+    omega
+   have stopB:2≤a→3≤t→t+((a+y+ρ-2*τ+t)/2+t)/2≤2:=by
+    intro aa th
+    by_contra! n
+    apply steps.stop (by omega) (by clear * - de aa big hy;omega) (by clear * - de aa big hy mh pol;omega)
+      (by clear * - de aa hy;omega) (by clear * - de hy;omega) _ th n
+    unfold ufA
+    clear * - de aa th big hy
+    omega
+   have cp:2≤a→4*(ufA a ρ τ y t-1-t)≤4:=by
+    intro aa
+    have b:=steps.cap (by omega) (by clear * - de aa big hy;omega) (by clear * - de aa big hy mh pol;omega) (by clear * - de aa hy;omega)
+    rw[de,hy] at b
+    rw[hy];clear * - b;omega
+   have tip:2≤a→3*a≤2*t+4:=by
+    intro aa
+    have b:=cp aa
+    unfold ufA at b
+    have st:=stop aa (by clear * - aa hH tt hy;omega)
+    clear * - de aa b big hy st tt hH
+    omega
+   have hard:=s.hard (by omega) (by omega) (Or.inl ⟨rfl,de⟩)
+   have grade:5≤a→3*a≥2*t+3→a+y+ρ-2*τ≤ -5→1≤m:=by
+    intro hi he ht'
+    rcases hard.tip (by omega) hi he ht' with le|⟨_,b⟩
+    ·clear * - le hi;omega
+    exact b
+   have odd:=hard.odd (by omega)
+   simp only [root1] at odd
+   have more:=hard.more (by omega)
+   simp only [root2,root1] at more
+   have small:2*a≤τ:=by clear * - de ha hH big tt hy stop;omega
+   have residue:(τ-a-1)%10=0:=by clear * - de az hy dv;omega
+   have compact64:4*a≤τ+4:=by clear * - ha hH mh big de hy tt stopB;omega
+   have pattern64:(τ-a-1)%10=0:=by clear * - az hy de dv;omega
+   clear * - ha hn mn tt mh de dv dvh hpos h5 level hq0 big hy hH hru stopB tip more pay compact64 pattern64 odd az sz hrz grade
+   by_contra! no
+   have u5Z:a≤35:=by
+    clear * - ha hn mn mh de big hy hH no tip tt pay compact64 dv hq0
+    by_contra! high
+    have h128:128≤τ:=by clear * - high dv compact64;omega
+    have px:=pay (by omega)
+    have tx:=tip (by omega)
+    clear * - high px tx tt hy de no mn h128 hq0
+    omega
+   -- The budget equation and the jet residue determine t modulo eight.
+   have d8 : (8:ℤ) ∣ 3*a+3-t := by
+    obtain ⟨u,hu⟩:=Int.dvd_of_emod_eq_zero hru
+    refine ⟨5*u+τ-2*t, ?_⟩
+    clear * - hu de hy
+    omega
+   obtain ⟨r,dr⟩:=d8
+   have odd69:a%2=1:=by clear * - dv pattern64;omega
+   have large:2≤a:=by clear * - no ha odd69 hn mn tt de big hy hH dr hq0;omega
+   have px:=pay large
+   have tx:=tip large
+   have listR:r=1∨r=2∨r=3∨r=4∨r=5∨r=6:=by
+    clear * - ha odd69 px tx no mn tt de big hy hH dr u5Z hq0 sz
+    omega
+   have pair:(a=3∧t=4)∨(a=9∧t=14)∨(a=13∧t=18)∨(a=5∧t=10)∨(a=19∧t=28)∨(a=29∧t=42):=by
+    clear * - ha odd69 px tx no mn tt de big hy hH dr u5Z hq0 listR sz
+    rcases listR with rfl|rfl|rfl|rfl|rfl|rfl <;> omega
+   rcases pair with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩
+   · clear * - more de dv big hy
+     omega
+   · have h5t:(5:ℤ)∣τ:=by clear * - pattern64;omega
+     have hne:τ≠h:=by intro heq;exact h5 (heq ▸ h5t)
+     have hqbig:64≤ucQ h τ:=by
+      rcases dvh with ⟨q,hq⟩
+      rcases level with ⟨q0,hq0x⟩
+      have h64:64≤h:=by clear * - hpos hq0x;omega
+      have hge2:2≤q:=by
+       by_contra hlt
+       have hle:q≤1:=by omega
+       rcases (show q≤0 ∨ q=1 by omega) with hq00|rfl
+       · nlinarith
+       · exact hne (by linarith)
+      have hge:64≤τ-h:=by nlinarith
+      unfold ucQ;split_ifs
+      · exact big
+      · omega
+      · exact le_trans hge (le_max_right _ _)
+     clear * - no mn px tt de hy hqbig;omega
+   · have pm:=grade (by decide) (by decide) (by clear * - de big hy;omega)
+     clear * - no pm px tt de big hy hq0
+     omega
+   · have bound:τ≤127:=by clear * - no mn px tt de hy hq0;omega
+     have choice:τ=64:=by clear * - bound dv big;omega
+     clear * - choice pattern64
+     rcases choice with rfl <;> omega
+   · have h5t:(5:ℤ)∣τ:=by clear * - pattern64;omega
+     have hne:τ≠h:=by intro heq;exact h5 (heq ▸ h5t)
+     have hqbig:64≤ucQ h τ:=by
+      rcases dvh with ⟨q,hq⟩
+      rcases level with ⟨q0,hq0x⟩
+      have h64:64≤h:=by clear * - hpos hq0x;omega
+      have hge2:2≤q:=by
+       by_contra hlt
+       have hle:q≤1:=by omega
+       rcases (show q≤0 ∨ q=1 by omega) with hq00|rfl
+       · nlinarith
+       · exact hne (by linarith)
+      have hge:64≤τ-h:=by nlinarith
+      unfold ucQ;split_ifs
+      · exact big
+      · omega
+      · exact le_trans hge (le_max_right _ _)
+     clear * - no mn px tt de hy hqbig;omega
+   · have pm:=grade (by decide) (by decide) (by clear * - de big hy;omega)
+     clear * - no pm px tt de big hy hq0
+     omega
+ have ge12:-4≤8*a+20*ρ-8*τ:=by clear * - d de;omega
+ by_cases good:4≤8*a+20*ρ-8*τ
+ · have h:=steepGoodSlope (ex:=0) big dv ha (by omega) good rfl tt az sz hrz hru (by decide) pol' (by omega) slope cc
+   clear * - h hn mn hq0;omega
+ have guard:=slopeCases (D:=8*a+20*ρ-8*τ)
+   (B:=if 8*a+20*ρ-8*τ+12*y<8 then 4 else 8*a+20*ρ-8*τ+12*y+4)
+   rfl (by omega) slope rfl
+ clear * - big mh ge12 cc hy pol ha hn mn good hq0 guard
+ split_ifs at guard <;> rcases guard with h|h|h|h <;>
+   rcases cc with c|c|c|c|c <;> omega
+
+private theorem uDzQNewUnified {l:ℕ} {a H ρ τ y t φ i m:ℤ}
+ (s:Site 3 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=4) (pole:Pole72 a H ρ τ) (slope:SlopeGuard 3 a H ρ τ y):
+ 771437*(a%2)≤513155*(8*a+20*ρ-8*τ)+143876*H-249116*a+424479*y-3965147:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  have f:=s.fl (by omega)
@@ -77,9 +406,9 @@ theorem uDzQ {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  have hy:=s.node (by decide)
  clear * - ha ht tt mh d sim hy
  omega
-theorem uDzR {l:ℕ} {a H ρ τ y t φ i m:ℤ}
- (s:Site 4 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=4) (pole:Pole72 a H ρ τ):
- 771437*(a%2)≤512518*(8*a+20*ρ-8*τ)+150246*H-250390*a+424479*y:=by
+private theorem uDzRNewUnified {l:ℕ} {a H ρ τ y t φ i m:ℤ}
+ (s:Site 4 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=4) (pole:Pole72 a H ρ τ) (slope:SlopeGuard 4 a H ρ τ y):
+ 771437*(a%2)≤513155*(8*a+20*ρ-8*τ)+143876*H-249116*a+424479*y:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.mid (by decide)
  have f:=s.fl (by omega)
@@ -135,30 +464,38 @@ theorem uDzR {l:ℕ} {a H ρ τ y t φ i m:ℤ}
    ·omega
    rcases (show a=0∨a=2∨4≤a by clear * - ha odd;omega) with h|h|h <;> omega
  have good:4≤8*a+20*ρ-8*τ:=by clear * - de d;omega
- have h:=uARj big (by omega) good pol' (by omega) cc
+ have h:=steepGoodSlope (ex:=0) big dv ha (by omega) good rfl tt az sz hrz hru (by decide) pol' (by omega) slope cc
  clear * - h;omega
-theorem uBYj {h:ℤ} {l:ℕ} (level:64∣h) (hpos:0<h) (h5:¬(5:ℤ)∣h) (jl:l=4):
- u9R ⟨512518,150246,-250390,424479,0,10000,0⟩ uka h l:=by
- intro k a H ρ τ y t φ i m row dv pole
+def u9RSlope (p:Mix) (r:Rate) (h:ℤ) (l:ℕ) : Prop :=
+ ∀ {k:ℕ} {a H ρ τ y t φ i m:ℤ}, Site k l a H ρ τ y t φ i m → h∣τ →
+  Pole72 a H ρ τ → SlopeGuard k a H ρ τ y →
+  r.den*(a%2)+r.pen k a≤p.eval (8*a+20*ρ-8*τ) H a y τ (ucQ h τ) φ+r.node k+(r.i*i+r.m*m)
+private theorem uBYjNewUnified {h:ℤ} {l:ℕ} (level:64∣h) (hpos:0<h) (h5:¬(5:ℤ)∣h) (jl:l=4):
+ u9RSlope ⟨513155,143876,-249116,424479,0,10000,0⟩ uka h l:=by
+ intro k a H ρ τ y t φ i m row dv pole slope
  have hi:=row.nn;have hm:=row.mn;have cap:=row.kind
  have dw:=level.trans dv
  have hq0:0≤ucQ h τ:=by have ht:=row.ht;unfold ucQ;split_ifs <;> omega
  interval_cases k
- ·have c:=uDzN row dw jl pole;simp [uka,Rate.pen,Rate.node,Mix.eval];omega
- ·have c:=uDzO row level hpos h5 dv jl pole;simp [uka,Rate.pen,Rate.node,Mix.eval];omega
- ·have c:=uDzP row dw jl pole;simp [uka,Rate.pen,Rate.node,Mix.eval];omega
- ·have c:=uDzQ row dw jl pole;simp [uka,Rate.pen,Rate.node,Mix.eval];omega
- ·have c:=uDzR row dw jl pole;simp [uka,Rate.pen,Rate.node,Mix.eval];omega
-theorem uChd {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
- (b:Bounds W A R H Y₀ S U C B)
- (invoice:∀ (p:Mix) (r:Rate),u9R p r h l→
+ ·have c:=uDzNNewUnified row dw jl pole slope;simp [uka,Rate.pen,Rate.node,Mix.eval];omega
+ ·have c:=uDzONewUnified row level hpos h5 dv jl pole slope;simp [uka,Rate.pen,Rate.node,Mix.eval];omega
+ ·have c:=uDzPNewUnified row dw jl pole slope;simp [uka,Rate.pen,Rate.node,Mix.eval];omega
+ ·have c:=uDzQNewUnified row dw jl pole slope;simp [uka,Rate.pen,Rate.node,Mix.eval];omega
+ ·have c:=uDzRNewUnified row dw jl pole slope;simp [uka,Rate.pen,Rate.node,Mix.eval];omega
+theorem steepUnifiedReceipt {W A R H Y₀ S U C B n0 n1 v den E i m h:ℤ} {l:ℕ}
+ (b:Bounds W A R H Y₀ S U C B) (gap:8*U+256≤S)
+ (invoice:∀ (p:Mix) (r:Rate),u9RSlope p r h l→
     r.total (p.eval (8*A+20*R-8*(262144+U)) H A Y₀ (262144+U) C B) n0 n1 v den E i m)
  (level:64∣h) (hpos:0<h) (h5:¬(5:ℤ)∣h) (jl:l=4):
- Rate.paid uka 4100005 W n0 n1 v den E i m:=by
- have data:=invoice _ _ (uBYj level hpos h5 jl)
+ Rate.paid uka 4105250 W n0 n1 v den E i m:=by
+ have data:=invoice _ _ (uBYjNewUnified level hpos h5 jl)
  obtain ⟨hm,hu,hy,he,hc,hn,hb,ha⟩:=b
  unfold Rate.paid;simp only[Rate.total,Mix.eval] at data
- rcases ha with ha|ha<;>linarith only[hm,hu,hy,he,hc,hn,hb,data,ha]
+ rcases ha with ha|ha<;>linarith only[hm,hu,hy,he,hc,hn,hb,data,ha,gap]
+
+
+end SteepReceipt76
+
 end ProximityPrize.SubmissionBinaryLower.ufn.J60
 end UnitBetaHigh65
 end ProofsBetaUniform69
@@ -248,13 +585,13 @@ abbrev threeDepth:ℕ:=786
 abbrev finiteDepth:ℕ:=318
 abbrev ordinateCap:ℕ:=8304
 abbrev priceDegree:ℕ:=15624
-abbrev priceWeight:ℕ:=16864709885
-abbrev priceGap:ℕ:=175934999
-abbrev auxSeed (q:ℕ):=859089846*q
-abbrev priceSeed (q:ℕ):=859166706*q
+abbrev priceWeight:ℕ:=16869814175
+abbrev priceGap:ℕ:=177398999
+abbrev auxSeed (q:ℕ):=851863271*q
+abbrev priceSeed (q:ℕ):=851940131*q
 abbrev priceBudget (q:ℕ):=5939900000000000000*q
 def usQ (q:ℕ):CapWitness:=
- ⟨true,673,9467795061,114,177,428148,6913055805,(if q=1 then 16378753714 else 29302060268),0,0⟩
+ ⟨true,679,10584942954,102,174,428071,6971673767,(if q=1 then 17554519569 else 31624283007),0,0⟩
 theorem uzE (q:ℕ) (hq:q=1∨q=2):
   uhe.allowance base priceDegree priceWeight priceGap q (priceSeed q)
    (priceBudget q) (usQ q)=true:=by
@@ -266,7 +603,7 @@ theorem uyx (q H:ℕ) (height:H≤42*q):
 def sourceWeight (nReg nThree nFinite:ℕ):ℕ:=
  2*(base*A6430+(regularDepth*nReg+threeDepth*nThree)+finiteDepth*nFinite)-1
 theorem ufw {W WF nReg nThree nFinite:ℕ}
-  (wf:WF≤5665389) (three:nFinite≤45000) (hv:nThree≤93013)
+  (wf:WF≤5667430) (three:nFinite≤45000) (hv:nThree≤94168)
   (raw:W+2*regularDepth*nReg≤ sourceWeight nReg nThree nFinite+slopeCap*(WF-1048574)):
   W≤ priceWeight:=by
  have raw':=raw.trans (Nat.add_le_add_left
@@ -283,7 +620,7 @@ theorem ufv (W WF nReg nThree nFinite fits fitFinite:ℕ)
   (G lineSum charge:ℤ)
   (raw:W+2*regularDepth*nReg≤ sourceWeight nReg nThree nFinite+slopeCap*(WF-1048574))
   (full:nFinite≤ fitFinite+45000) (wf:1048574≤ WF)
-  (gap:G<80501) (rootGap:G=(WF:ℤ)-1048574-charge)
+  (gap:G<81301) (rootGap:G=(WF:ℤ)-1048574-charge)
   (order:(2*base:ℤ)*fits+2*threeDepth*nThree+2*finiteDepth*fitFinite+slopeCap*charge≤ lineSum):
   (W:ℤ)-lineSum+2*base*(fits-(A6430:ℤ))≤ priceGap:=by
  have sp:1≤2*(base*A6430+(regularDepth*nReg+threeDepth*nThree)+finiteDepth*nFinite):=by
@@ -692,19 +1029,19 @@ private theorem tail_debt (n₁ n₂ n₄ T H:ℕ) (ht:H≤ T):
  rw[add_sub_add_comm,add_sub_add_comm]
  rw[←add_assoc];exact add_le_add (add_le_add a b) c
 def affineWeight (n₀ n₁ n₃ E f:ℤ):ℤ:=
- 11680431279-1640*(n₀+n₁+E)-68*n₃+636*f
+ 11679984879-1640*(n₀+n₁+E)-68*n₃+636*f
 def sourcePart (q h:ℕ) (W tau:ℤ):ℤ:=
- let T:ℤ:=859089846*q
+ let T:ℤ:=851863271*q
  (W+1)*((T+1)*15202303-q*77026270221-h*1022252335) -
   (T+1)*80767807390676910+q*505304901919884445570+h*9882189317635527635 -
   tau*((T+1)*1022252335-q*9424400467825-h*935617077985)
 def cofactorPart (q H h:ℕ) (W WF tau:ℤ):ℤ:=
- let T:ℤ:=859089846*q
+ let T:ℤ:=851863271*q
  (W-WF+2)*((T-H+1)*15186680-q*76909145685-h*1020577885) -
   (T-H+1)*80644993552225190+q*504289285469161592670+h*9861186599839682825 -
   tau*((T-H+1)*1020577885-q*9404370693265-h*933574247765)
 def affineDebt (q H:ℕ) (n₀ n₁ n₃ nReg f r₄:ℤ):ℤ:=
- let T:ℕ:=859089846*q
+ let T:ℕ:=851863271*q
  let c:=primaryCost q T H 2790 2
  let a:=primaryCost q T H 2790 1
  2097152*c+n₀*(primaryCost q T H 2790 0-c)+n₁*(a-c) +
@@ -904,7 +1241,7 @@ theorem ux3 (q:ℕ) (hq:q=1∨q=2) (corner:Fin 3)
   {t n₀ n₁ n₃ E f r₄ tau:ℤ}
   (hn0:0≤ n₀) (hn1:0≤ n₁) (hn3:0≤ n₃) (hE:0≤ E) (htau:0≤ tau)
   (hf:0≤ f) (hr:0≤ r₄) (hfail:uos q corner t n₀ n₁ n₃ E f r₄ tau≤0):
-  -1129700685799+4000000*t+8990289*n₀+4494195*n₁-4447079*n₃-441041*tau+242887*f+719649*r₄+29*E≤0:=by
+  -1131554376000+4000000*t+8990289*n₀+4494195*n₁-4447079*n₃-441041*tau+242885*f+719649*r₄+29*E≤0:=by
  rcases hq with rfl | rfl<;>fin_cases corner <;>
   norm_num[rawMargin,sourcePart,cofactorPart,affineWeight,affineDebt,primaryCost,uos,
    umq.1,umq.2,umr.1,umr.2,
@@ -915,20 +1252,20 @@ theorem ux3 (q:ℕ) (hq:q=1∨q=2) (corner:Fin 3)
 private theorem paid42 (q:ℕ) (hq:q=1∨q=2) (corner:Fin 3)
   {t n₀ n₁ n₃ E f r₄ tau:ℤ} (hn0:0≤ n₀) (hn1:0≤ n₁) (hn3:0≤ n₃) (hE:0≤ E)
   (htau:0≤ tau) (hf:0≤ f) (hr:0≤ r₄)
-  (tauCap:tau≤422515) (fCap:f≤45000)
-  (hh:4309428*262144+10000000+441041*tau≤4000000*t+8990289*n₀+4494195*n₁-4447079*n₃+242886*f+719648*r₄-0*E):0<uos q corner t n₀ n₁ n₃ E f r₄ tau:=by
+  (tauCap:tau≤424556) (fCap:f≤45000)
+  (hh:4316500*262144+10000000+441041*tau≤4000000*t+8990289*n₀+4494195*n₁-4447079*n₃+242886*f+719648*r₄-0*E):0<uos q corner t n₀ n₁ n₃ E f r₄ tau:=by
  by_contra! bad
  have hc:=ux3 q hq corner hn0 hn1 hn3 hE htau hf hr bad
  linarith only[hc,hh,htau,hf,hr,hE,hn0,hn1,hn3,tauCap,fCap]
 theorem uxc (q:ℕ) (hq:q=1∨q=2)
   {t n₀ n₁ n₃ E f r₄ tau:ℤ}
-  (ht0:0≤ t) (hthi:t≤422515)
+  (ht0:0≤ t) (hthi:t≤424556)
   (hn0:0≤ n₀) (hn1:0≤ n₁) (hn3:0≤ n₃) (hE:0≤ E) (htau0:0≤ tau)
-  (h01:t+2*(n₀+n₁)≤525071) (hEn3:E+n₃≤279039) (htau_le:tau≤ t)
+  (h01:t+2*(n₀+n₁)≤527181) (hEn3:E+n₃≤282504) (htau_le:tau≤ t)
   (hf:0≤ f) (hr:0≤ r₄) (hr_le:r₄≤ f)
-  (mid47:1000*t+1317*(n₀+n₁)≤320561000+1145*n₃) (ev47:E+3*n₃ ≤279039)
-  (sh69:1000*t+1278*(2*n₀+n₁)≤316180000+1210*n₃) (fCap:f≤45000)
-  (hineq:4309428*262144+10000000+441041*tau≤4000000*t+8990289*n₀+4494195*n₁-4447079*n₃+242886*f+719648*r₄-0*E):
+  (mid47:1000*t+1317*(n₀+n₁)≤321267000+1145*n₃) (ev47:E+3*n₃ ≤282504)
+  (sh69:1000*t+1278*(2*n₀+n₁)≤316745000+1210*n₃) (fCap:f≤45000)
+  (hineq:4316500*262144+10000000+441041*tau≤4000000*t+8990289*n₀+4494195*n₁-4447079*n₃+242886*f+719648*r₄-0*E):
   AffinePass q t n₀ n₁ n₃ E f r₄ tau:=by
  unfold AffinePass
  refine ⟨?_,?_,?_⟩
@@ -947,14 +1284,14 @@ private theorem uxt {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q):
   (regular f).card≤2097152:=
  (Finset.card_le_univ _).trans (le_of_eq BinaryLargeGap.index_card)
 theorem uzB {u₀ u₁:I→K} {q:ℕ} {marks:Bool} (hq:q=1∨q=2)
-  (f:Model u₀ u₁ q) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5665389)
+  (f:Model u₀ u₁ q) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5667430)
   (height:mixed q f.F≤42*q)
   (den:K[X][X]) (red:IsReduced ((f.F.coeff 1).coeff 4) den)
-  (cap: ∀ i,f.k i≤3) (ev:exceptionalCount f+3*(three f).card≤279039)
+  (cap: ∀ i,f.k i≤3) (ev:exceptionalCount f+3*(three f).card≤282504)
   (smallOnes:count f.k 1≤262535)
   (S:Finset K) (P:K→K[X]) (Az:K→Finset I)
   (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
-  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<80501)
+  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<81301)
   (surplus:NativeSurplus f den marks):
   FamilyPayment u₀ u₁ q S P Az
    (5940000000000000000*q-500000000*q-escapeReserve q-denominatorReserve q):=by

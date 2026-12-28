@@ -62,6 +62,9 @@ private theorem fine64 (J U:K[X]) (j:ℕ) (jn:J≠0) (ys:U.Separable)
   omega
  exact_mod_cast (sum_rootMultiplicity_le_natDegree (W:=J.map jK) sites).trans natDegree_map_le
 structure Joint53 (H z y m:ℤ):Prop where
+ joint64_76:H=64→4*z+16384≤y∨1408*m≤2097152+395*y∨((y=4*z+4096∨y=4*z+8192)∧12288≤y∧1792*m≤6291456+277*y)∨(16128<y∧y=4*z+8192)
+ joint32_76:H=32→4*z+4096≤y∨704*m≤2097152+203*y∨(y=4*z+1024∧(32768<y∨896*m≤6291456+149*y))∨y=4*z+2048∨(z=0∧(y=512∨y=1024))
+ joint256_76:H=256→(z=0∨1536<y∨m≤148)∧(z=0∨2560<y∨1023*m≤30783+93*y)∧(z=0∨3584<y∨1023*m≤30783+108*y)∧(z=0∨4608<y∨1023*m≤30783+123*y)
  direct:m≤y
  fine2048:2048≤H→2048*m≤524288+z
  fine512:512≤H→512*m≤524288+z
@@ -96,7 +99,7 @@ structure Joint53 (H z y m:ℤ):Prop where
  pole256x73:H=256→y≤5120→z=0 ∨ 1024*m≤30783+139*y
  eleven73:2048≤H→4096≤H ∨ (y=4096 ∧ m≤1) ∨ 8192≤y
  tight32x74:H=32→y≤20928 ∨ 32768≤y ∨ (7552*m≤2097152+3771*y ∧ (25088≤y ∨ 640*m≤4194304+138*y))
- upper16x74:H=16→34368≤y ∨ 320*m≤2097152+133*y ∧ (y≤17248 ∨ 576*m≤2097152+265*y)
+ upper16x74:H=16→36000≤y ∨ 320*m≤2097152+133*y ∧ (y≤17248 ∨ 576*m≤2097152+265*y)
  narrow64x74:H=64→(y≤9856 ∨ 17280≤y ∨ (5*m≤17054+y ∧ 1280*m≤4194304+266*y)) ∧
   (y≤12416 ∨ 14976≤y ∨ 8*m≤17312+2*y ∨ ((y=4*z+2048 ∨ y=4*z+4096) ∧ 7*m≤25794+y) ∨ y=4*z+8192)
  triple64x73:H=64→3*m≤4550+y
@@ -482,6 +485,121 @@ theorem joint32_75 (A:NativeAlphaData s p q R T)
   have pay:=bound _ u
   unfold y m;omega
 
+
+-- === 64.76 Director Overlay: joint64_76, joint32_76, joint256_76 ===
+private def cert84_76 : uk4.Certificate 6 4 high8 :=
+  ⟨[elt 8542211722908621158, elt 10187867019154914841, elt 11861957741012952159, elt 14513158262217778723],
+   [elt 13311555161612622764, elt 11907540216788691547, elt 4127530190234881313, elt 1947129985300564261],
+   by decide, by decide, by decide +kernel, by decide +kernel⟩
+
+theorem joint64_76 (A : NativeAlphaData s p q R T)
+    (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
+    (J e : K[X]) (jn : J ≠ 0) (en : e ≠ 0)
+    (gd : A.secondG B = J ^ (2 ^ 6)) (ed : B.den = e ^ (2 ^ 6))
+    (num : 2 ^ 6 * J.natDegree = 524288 + B.den.natDegree)
+    (sites : Finset L) :
+    let U := alphaY (C A.eta) B.num B.den
+    let y : ℤ := (U.natDegree : ℤ)
+    let z : ℤ := (B.den.natDegree : ℤ)
+    let m : ℤ := Mass (A.secondG B) U sites
+    4 * z + 16384 ≤ y ∨
+    1408 * m ≤ 2097152 + 395 * y ∨
+    ((y = 4 * z + 4096 ∨ y = 4 * z + 8192) ∧ 12288 ≤ y ∧ 1792 * m ≤ 6291456 + 277 * y) ∨
+    (16128 < y ∧ y = 4 * z + 8192) := by
+  intro U y z m
+  obtain ⟨S, a, f, dy, dz, bound⟩ := prepare A B 6 J e jn en gd ed num sites low6 high6 8192
+    (by decide) (udv emb low6 7 ujt.1 ujt.2) split6
+  change S.U.natDegree = U.natDegree at dy
+  change B.den.natDegree = 64 * S.e.natDegree at dz
+  change ∀ M : ℕ, Witness S M → Mass (A.secondG B) U sites ≤ (M : ℤ) at bound
+  obtain ⟨M, wm, hb⟩ := f.uBPV76_64
+  have pay := bound M wm
+  unfold y z m
+  rcases hb with h | h | ⟨h1, h2, h3⟩ | ⟨h1, h2⟩
+  · left; omega
+  · right; left; omega
+  · right; right; left; exact ⟨by rcases h1 with h1 | h1 <;> [left; right] <;> omega, by omega, by omega⟩
+  · right; right; right; exact ⟨by omega, by omega⟩
+
+theorem joint32_76 (A : NativeAlphaData s p q R T)
+    (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
+    (J e : K[X]) (jn : J ≠ 0) (en : e ≠ 0)
+    (gd : A.secondG B = J ^ (2 ^ 5)) (ed : B.den = e ^ (2 ^ 5))
+    (num : 2 ^ 5 * J.natDegree = 524288 + B.den.natDegree)
+    (sites : Finset L) :
+    let U := alphaY (C A.eta) B.num B.den
+    let y : ℤ := (U.natDegree : ℤ)
+    let z : ℤ := (B.den.natDegree : ℤ)
+    let m : ℤ := Mass (A.secondG B) U sites
+    4 * z + 4096 ≤ y ∨
+    704 * m ≤ 2097152 + 203 * y ∨
+    (y = 4 * z + 1024 ∧ (32768 < y ∨ 896 * m ≤ 6291456 + 149 * y)) ∨
+    y = 4 * z + 2048 ∨
+    (z = 0 ∧ (y = 512 ∨ y = 1024)) := by
+  intro U y z m
+  obtain ⟨S, a, f, dy, dz, bound⟩ := prepare A B 5 J e jn en gd ed num sites low5 high5 16384
+    (by decide) (udv emb low5 6 unQ.1 unQ.2) split5
+  change S.U.natDegree = U.natDegree at dy
+  change B.den.natDegree = 32 * S.e.natDegree at dz
+  change ∀ M : ℕ, Witness S M → Mass (A.secondG B) U sites ≤ (M : ℤ) at bound
+  obtain ⟨M, wm, hb⟩ := f.uBPV76_32
+  have pay := bound M wm
+  unfold y z m
+  rcases hb with h | h | ⟨h1, h2⟩ | h | ⟨h1, h2⟩
+  · left; omega
+  · right; left; omega
+  · right; right; left; exact ⟨by omega, by rcases h2 with h2 | h2 <;> [left; right] <;> omega⟩
+  · right; right; right; left; omega
+  · right; right; right; right; exact ⟨by omega, by rcases h2 with h2 | h2 <;> [left; right] <;> omega⟩
+
+theorem joint256_76 (A : NativeAlphaData s p q R T)
+    (B : AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
+    (J e : K[X]) (jn : J ≠ 0) (en : e ≠ 0)
+    (gd : A.secondG B = J ^ (2 ^ 8)) (ed : B.den = e ^ (2 ^ 8))
+    (num : 2 ^ 8 * J.natDegree = 524288 + B.den.natDegree)
+    (sites : Finset L) :
+    let U := alphaY (C A.eta) B.num B.den
+    let y : ℤ := (U.natDegree : ℤ)
+    let z : ℤ := (B.den.natDegree : ℤ)
+    let m : ℤ := Mass (A.secondG B) U sites
+    (z = 0 ∨ 1536 < y ∨ m ≤ 148) ∧
+    (z = 0 ∨ 2560 < y ∨ 1023 * m ≤ 30783 + 93 * y) ∧
+    (z = 0 ∨ 3584 < y ∨ 1023 * m ≤ 30783 + 108 * y) ∧
+    (z = 0 ∨ 4608 < y ∨ 1023 * m ≤ 30783 + 123 * y) := by
+  intro U y z m
+  obtain ⟨S, a, f, dy, dz, bound⟩ := prepare A B 8 J e jn en gd ed num sites low8 high8 2048
+    (by decide) (udv emb low8 9 (by decide) (by decide +kernel)) split8
+  change S.U.natDegree = U.natDegree at dy
+  change B.den.natDegree = 256 * S.e.natDegree at dz
+  change ∀ M : ℕ, Witness S M → Mass (A.secondG B) U sites ≤ (M : ℤ) at bound
+  have top : S.U.natDegree = max (1024 * S.e.natDegree + 512) (1024 * a.natDegree) := f.top
+  have hd : (linear emb high8).natDegree = 2048 := udv emb high8 11 uAS1.1 uAS1.2
+  refine ⟨?_, ?_, ?_, ?_⟩
+  · by_cases out : S.e.natDegree = 0 ∨ 1536 < S.U.natDegree
+    · unfold y z; omega
+    have ep : 0 < S.e.natDegree := by omega
+    have v := bound _ (f.witness (Frame.uv6 emb cert84_76 f hd ep 15 63 1 79 1024 ((30783 + 79 * S.U.natDegree) / 1024)
+      (by decide) (by decide) (by omega) (by decide) (by decide) (by omega) (by decide)))
+    unfold y z m; omega
+  · by_cases out : S.e.natDegree = 0 ∨ 2560 < S.U.natDegree
+    · unfold y z; omega
+    have ep : 0 < S.e.natDegree := by omega
+    have v := bound _ (f.witness (Frame.uv6 emb cert84_76 f hd ep 15 63 2 93 1023 ((30783 + 93 * S.U.natDegree) / 1023)
+      (by decide) (by decide) (by omega) (by decide) (by decide) (by omega) (by decide)))
+    unfold y z m; omega
+  · by_cases out : S.e.natDegree = 0 ∨ 3584 < S.U.natDegree
+    · unfold y z; omega
+    have ep : 0 < S.e.natDegree := by omega
+    have v := bound _ (f.witness (Frame.uv6 emb cert84_76 f hd ep 15 63 3 108 1023 ((30783 + 108 * S.U.natDegree) / 1023)
+      (by decide) (by decide) (by omega) (by decide) (by decide) (by omega) (by decide)))
+    unfold y z m; omega
+  · by_cases out : S.e.natDegree = 0 ∨ 4608 < S.U.natDegree
+    · unfold y z; omega
+    have ep : 0 < S.e.natDegree := by omega
+    have v := bound _ (f.witness (Frame.uv6 emb cert84_76 f hd ep 15 63 4 123 1023 ((30783 + 123 * S.U.natDegree) / 1023)
+      (by decide) (by decide) (by omega) (by decide) (by decide) (by omega) (by decide)))
+    unfold y z m; omega
+
 theorem usJ (A:NativeAlphaData s p q R T)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
   (j:ℕ) (J e:K[X]) (jn:J≠0) (en:e≠0)
@@ -493,7 +611,19 @@ theorem usJ (A:NativeAlphaData s p q R T)
    (Mass (A.secondG B) U sites):=by
  intro U
  have cap:=caps A B j J e jn en gd ed num sites
- refine ⟨uA2h _ _ _,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,cap.level1024,cap.pow,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_ ⟩
+ refine ⟨?_,?_,?_,uA2h _ _ _,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,cap.level1024,cap.pow,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,?_ ⟩
+ ·intro hh
+  have hp:j=6:=uoB _ 6 hh
+  subst j
+  exact joint64_76 A B J e jn en gd ed num sites
+ ·intro hh
+  have hp:j=5:=uoB _ 5 hh
+  subst j
+  exact joint32_76 A B J e jn en gd ed num sites
+ ·intro hh
+  have hp:j=8:=uoB _ 8 hh
+  subst j
+  exact joint256_76 A B J e jn en gd ed num sites
  ·intro large
   rw[gd]
   have ys:U.Separable:=uic (c:=C A.eta) B.coprime
