@@ -224,23 +224,23 @@ set_option linter.unusedSimpArgs false
 private theorem fourth_add (a b:K):(a+b)^4=a^4+b^4:=by
  rw[show (4:ℕ)=2*2 by decide,pow_mul,add_pow_char _ _ 2,add_pow_char _ _ 2,
   ← pow_mul,← pow_mul]
-private theorem term_bound (l:K) (c a b:K[X]) (hc:c.natDegree≤4615426)
-  (ha:a.natDegree≤421126) (hb:b.natDegree≤421126):(C l*c*a*b).natDegree≤5457678:=by
+private theorem term_bound (l:K) (c a b:K[X]) (hc:c.natDegree≤4618856)
+  (ha:a.natDegree≤424556) (hb:b.natDegree≤424556):(C l*c*a*b).natDegree≤5467968:=by
  have t:=natDegree_mul_le (p:=C l*c*a) (q:=b)
  have u:=natDegree_mul_le (p:=C l*c) (q:=a)
  have v:=natDegree_C_mul_le l c
  omega
 private theorem uBld (A B C₀ a b c:K[X]) (l m n:K)
-  (degA:A.natDegree≤4615426) (degB:B.natDegree≤4615426) (degC:C₀.natDegree≤4615426)
-  (dega:a.natDegree≤421126) (degb:b.natDegree≤421126) (degc:c.natDegree≤421126)
-  (T:Finset I) (many:5457678<3*T.card)
+  (degA:A.natDegree≤4618856) (degB:B.natDegree≤4618856) (degC:C₀.natDegree≤4618856)
+  (dega:a.natDegree≤424556) (degb:b.natDegree≤424556) (degc:c.natDegree≤424556)
+  (T:Finset I) (many:5467968<3*T.card)
   (atSite:∀ i∈T,∃ y₀ y₁ y₂:K,
    (X-C (BinaryIRSProfile.domain i))^3∣A+a*C y₀ ∧
    (X-C (BinaryIRSProfile.domain i))^3∣B+b*C y₁ ∧
    (X-C (BinaryIRSProfile.domain i))^3∣C₀+c*C y₂∧l*y₀+m*y₁+n*y₂=0):
   C l*A*b*c+C m*B*c*a+C n*C₀*a*b=0:=by
  let Q:=C l*A*b*c+C m*B*c*a+C n*C₀*a*b
- have deg:Q.natDegree≤5457678:=
+ have deg:Q.natDegree≤5467968:=
   (natDegree_add_le _ _).trans (max_le ((natDegree_add_le _ _).trans
    (max_le (term_bound l A b c degA degb degc) (term_bound m B c a degB degc dega)))
     (term_bound n C₀ a b degC dega degb))
@@ -260,8 +260,8 @@ private theorem uBld (A B C₀ a b c:K[X]) (l m n:K)
   Q bad (fun _=> 3) van
  have exactCount:T.card*3≤ Q.natDegree:=by simpa using h
  omega
-private theorem uAmF (D:ubN) (hi:D.W_F≤5664000):
-  (D.gj 0).natDegree≤4615426∧(D.gj 2).natDegree≤421126:=by
+private theorem uAmF (D:ubN) (hi:D.W_F≤5667430):
+  (D.gj 0).natDegree≤4618856∧(D.gj 2).natDegree≤424556:=by
  have c:=D.uh3 0
  have a:=D.uh3 2
  change (D.gj 0).natDegree≤ D.W_F+1-1048575 at c
@@ -299,18 +299,18 @@ theorem uD2M {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
   unfold T ubN.n2 ubN.n3
   exact high_count Finset.univ d₀.D.k
  have plane:=(uAGn d₀ ⟨low.gapLo,low.degreeHi,low.orderCap⟩ geom).2
- have plane:d₀.D.W_F+1-5*1048575+2*(d₀.D.n0+d₀.D.n1)<522963:=by unfold wY at plane;omega
+ have plane:d₀.D.W_F+1-5*1048575+2*(d₀.D.n0+d₀.D.n1)<527182:=by unfold wY at plane;omega
  have part:=d₀.D.n_sum_eq_N
  change d₀.D.n0+d₀.D.n1+d₀.D.n2+d₀.D.n3=2097152 at part
  have lo:=d₀.D.hWF_lo
  change 5242875≤ d₀.D.W_F+1 at lo
- have many:5457678<3*T.card:=by omega
+ have many:5467968<3*T.card:=by omega
  have hz:=d₀.generic_middle_zero clean mid
  have m₁:d₁.D.gj 1=0:=by rw[d₁.middle_specialization,hz,Polynomial.map_zero]
  have m₂:d₂.D.gj 1=0:=by rw[d₂.middle_specialization,hz,Polynomial.map_zero]
- have dh:d₀.D.W_F≤5664000:=by have:=low.degreeHi;omega
+ have dh:d₀.D.W_F≤5667430:=by have:=low.degreeHi;omega
  have b₀:=uAmF d₀.D dh
- have cap:f.WF≤5664000:=d₀.weight ▸ dh
+ have cap:f.WF≤5667430:=d₀.weight ▸ dh
  have b₁:=uAmF d₁.D (d₁.weight.trans_le cap)
  have b₂:=uAmF d₂.D (d₂.weight.trans_le cap)
  apply uBld _ _ _ _ _ _ _ _ _ b₀.1 b₁.1 b₂.1 b₀.2 b₁.2 b₂.2 T many
@@ -422,7 +422,7 @@ theorem uDGh {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
   unfold ubN.n2 ubN.n3
   exact countHigh _ _
  have plane:=(uAGn d₀ ⟨low.gapLo,low.degreeHi,low.orderCap⟩ geom).2
- have plane:d₀.D.W_F+1-5*1048575+2*(d₀.D.n0+d₀.D.n1)<522963:=by unfold wY at plane;omega
+ have plane:d₀.D.W_F+1-5*1048575+2*(d₀.D.n0+d₀.D.n1)<527182:=by unfold wY at plane;omega
  have part:=d₀.D.n_sum_eq_N
  change d₀.D.n0+d₀.D.n1+d₀.D.n2+d₀.D.n3=2097152 at part
  have wf:d.D.W_F=d₀.D.W_F:=d.weight.trans d₀.weight.symm
@@ -709,8 +709,8 @@ def primaryDebt (p:Plan) (q H:ℕ) (c:Fin 6):ℤ:=
   ((rankKerD a (p.s-1):ℤ)*(T-H+1)-q*localMoment a (p.s-1))
 def regularDebt (p:Plan) (q H:ℕ) (c:Fin 6):ℤ:=
  if c=1∨c=3 then
-  Fintype.card (ubo.Tests
-   (classPrimary p c-(if c=1 then p.s else 0)) p.s (classMiss p c) p.J (q*p.seed+p.s*H))
+  Fintype.card (ubo.TightTests
+   (classPrimary p c-(if c=1 then p.s else 0)) p.s (classMiss p c) p.J q (q*p.seed+p.s*H))
  else 0
 end ProximityPrize.SubmissionBinaryLower.uoj
 end
@@ -1963,7 +1963,7 @@ theorem uAin {u₀ u₁:I→ K} {q:ℕ} (p:Plan) (f:Model u₀ u₁ q)
   let E:= ↥(exceptionalSites f)
   ((∑ i,Fintype.card (Seeds (primary p f i) p.s q T):ℕ):ℤ)-
    (∑ i,Fintype.card (Seeds (primary p f i-f.k i) (p.s-1) q (T-H)):ℕ)+
-   (∑ r:R,Fintype.card (ubo.Tests (primaryTest p f r.val) p.s (missed p f r.val) p.J
+   (∑ r:R,Fintype.card (ubo.TightTests (primaryTest p f r.val) p.s (missed p f r.val) p.J q
     (T+p.s*H)):ℕ)+
    Fintype.card (ud2 E p.s (p.J+p.s) T H (fun e=> missed p f e.val))-
    Fintype.card (ud7 E p.s (p.J+p.s) T H (fun e=> missed p f e.val) (fun e=> tailDegree f e.val)) ≤
@@ -1986,7 +1986,7 @@ theorem uAin {u₀ u₁:I→ K} {q:ℕ} (p:Plan) (f:Model u₀ u₁ q)
   zify [hT] at A B
   omega
  have rFee (i:I) (hi:i∈R₀):
-   (Fintype.card (ubo.Tests (primaryTest p f i) p.s (missed p f i) p.J (T+p.s*H)):ℤ)=
+   (Fintype.card (ubo.TightTests (primaryTest p f i) p.s (missed p f i) p.J q (T+p.s*H)):ℤ)=
     regularDebt p q H (pointClass f i):=by
   have selection:=(uArp f i (cap i)).mp hi
   obtain ⟨o,m,pri⟩:=uAAB p f i (cap i)
@@ -2004,11 +2004,11 @@ theorem uAin {u₀ u₁:I→ K} {q:ℕ} (p:Plan) (f:Model u₀ u₁ q)
   have off: ¬(pointClass f i=2∨pointClass f i=4):=
    fun h=> hi ((uBdZ f i (cap i)).mpr h)
   simp[unv,(not_or.mp off).1,(not_or.mp off).2]
- have regEq:((∑ r:R,Fintype.card (ubo.Tests (primaryTest p f r.val) p.s (missed p f r.val) p.J
+ have regEq:((∑ r:R,Fintype.card (ubo.TightTests (primaryTest p f r.val) p.s (missed p f r.val) p.J q
     (T+p.s*H)):ℕ):ℤ)=∑ i,regularDebt p q H (pointClass f i):=by
   simp only[Nat.cast_sum]
   rw[Finset.sum_coe_sort R₀
-   (fun r:I=> (Fintype.card (ubo.Tests (primaryTest p f r) p.s (missed p f r) p.J
+   (fun r:I=> (Fintype.card (ubo.TightTests (primaryTest p f r) p.s (missed p f r) p.J q
     (T+p.s*H)):ℤ))]
   calc
    _=∑ i∈R₀,regularDebt p q H (pointClass f i):=Finset.sum_congr rfl rFee
@@ -2104,7 +2104,7 @@ theorem uCPK {K₀:Type} [Field K₀] [CharP K₀ 2]
    umZ (rho^(2*depthE))∣resultant F (source q T u) 1 s)
   (bad0: ∀j,evalXAt (F.coeff 1) (x (ex j))=0)
   (surplus:(∑ i,Fintype.card (Seeds (m i) s q T)) +
-    (∑ r:R,Fintype.card (ubo.Tests (m (reg r)) s (br r) J (T+s*H))) +
+    (∑ r:R,Fintype.card (ubo.TightTests (m (reg r)) s (br r) J q (T+s*H))) +
     Fintype.card (ud2 E s JB T H be) +
     Fintype.card (uwS depthE J s (T+s*H) rho.natDegree) +
     Fintype.card (GradedSlots w (W-wdeg w F) (s-1) q (T-mixed q F) (J-4) d.natDegree (seedDegree d)) <

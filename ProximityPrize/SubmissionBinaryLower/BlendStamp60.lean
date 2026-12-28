@@ -270,7 +270,7 @@ theorem priced [Fintype I] (s:I→ g.Sect B) (P Q:I→ L[X]) (M k:I→ℕ) (w:�
 end
 section
 def fee0 (grid:Bool) (n:ℕ):ℕ:=if grid=false∨n=0 then 0 else if n≤2 then 2 else 4
-def allowance (grid:Bool) (n:ℕ):ℕ:=if grid=false∨n=0 then 0 else if n≤2 then 12 else if n=3 then 56 else 16+16*n
+def allowance (grid:Bool) (n:ℕ):ℕ:=if grid=false∨n=0 then 0 else if n≤2 then 12 else if n=3 then 56 else if n=4 then 74 else 16+16*n
 def core (p:g.Forest B):ℕ:=∑j∈Finset.range B,∑s∈p.S j,(s.m j)^2
 variable {grid off:Bool} {n:ℕ} (u:Scene.inputs g grid n off)
 include u in
@@ -333,7 +333,7 @@ theorem reduced [Infinite L] (s:g.Sect B) (hs:s∈p.S 0) (fit:s.P.eval 0=0)
   split_ifs<;>omega
  omega
 include F u in
-theorem cost [Infinite L] (dbl:¬(grid=true∧n=2)):price (fee0 grid n) p≤
+theorem cost [Infinite L] (dbl:¬(grid=true∧n=2)) (quad:¬(grid=true∧n=4)):price (fee0 grid n) p≤
      4*(resultant g.f g.h 5 4).rootMultiplicity 0+allowance grid n:=by
  have b:=basic p F
  rw[costEq]
@@ -343,6 +343,7 @@ theorem cost [Infinite L] (dbl:¬(grid=true∧n=2)):price (fee0 grid n) p≤
   ·cases grid
    ·simp[fee0,allowance];omega
    rw[(u.2.2.2 rfl).1.first s h]
+   have nq:n≠4:=fun e=>quad ⟨rfl,e⟩
    have dn:n≠2:=fun e=>dbl ⟨rfl,e⟩
    by_cases e:n=3
    ·have:=reduced p u F s hs h rfl e
@@ -557,6 +558,148 @@ theorem doublePriced [Fintype I] (s:I→ g.Sect B) (P Q:I→ L[X]) (M k:I→ℕ)
  exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_mono (Nat.le_add_right B _))
   (fun j _ _=>nn_fee (tie P Q M j) c (swap P Q M j) (merge P Q M j pq) _ (fun _ _ _ _=>Finset.mem_univ _))
 end
+section
+open Curve.Forest
+variable {off:Bool} (w:Stands g B true 4 off)
+
+/-- At a fourfold point split four units between the value and the slope. -/
+def quadPrize (j:ℕ) (s:g.Sect B):ℕ:=
+ 2*s.m j+(if j≤1∧s.P.eval 0=0 then (if j=0 then 3 else 1) else 0)
+def quadPrice:ℕ:=∑j∈Finset.range B,∑s∈w.all j,(quadPrize j s)^2
+
+theorem quadSame {j:ℕ} {s t:g.Sect B} (e:s.key j=t.key j):
+ quadPrize j s=quadPrize j t:=by
+ rw[quadPrize,quadPrize,s.same_m t e,Stands.firstKey e]
+
+include w in
+theorem quadWon (s:g.Sect B):
+ (∑j∈Finset.range B,quadPrize j s)=2*s.r+(if s.P.eval 0=0 then 4 else 0):=by
+ have total (n:ℕ):(∑j∈Finset.range n,s.m j)=s.M n:=by
+  induction n with
+  | zero=>simp
+  | succ j ih=>rw[Finset.sum_range_succ,ih,s.step]
+ simp only[quadPrize,Finset.sum_add_distrib,←Finset.mul_sum,total,s.full]
+ by_cases fit:s.P.eval 0=0
+ ·have step:2≤B:=by
+   have:= (w.u.2.2.2 rfl).1.first s fit
+   have:=s.step 0
+   have:=s.leR (0+1)
+   have:=s.rc
+   omega
+  have h (j:ℕ):(if j≤1∧s.P.eval 0=0 then (if j=0 then 3 else 1) else 0:ℕ)=
+    (if j=0 then 3 else 0)+(if j=1 then 1 else 0):=by simp only [fit,and_true];split_ifs<;>omega
+  simp_rw[h,Finset.sum_add_distrib]
+  simp [Finset.sum_ite_eq',fit,show 0<B by omega,show 1<B by omega]
+ simp[fit]
+
+theorem quadSquare (j:ℕ):
+ (∑s∈w.all j,(quadPrize j s)^2) =
+ 4*(∑s∈w.p.S j,(s.m j)^2)+
+   ∑s∈w.hitSet j,if j≤1 then (if j=0 then 12*s.m j+9 else 4*s.m j+1) else 0:=by
+ have r (s:g.Sect B):(quadPrize j s)^2 =
+   4*(s.m j)^2+(if fit51 true s.P=true then (if j≤1 then (if j=0 then 12*s.m j+9 else 4*s.m j+1) else 0) else 0):=by
+  simp only[quadPrize,fit51,Bool.true_and,decide_eq_true_eq]
+  by_cases e:j=0 <;> by_cases h:j≤1 <;> by_cases k:s.P.eval 0=0 <;> simp [e,h,k] <;> ring
+ simp only[Stands.hitSet,Finset.sum_filter,r,Finset.sum_add_distrib,←Finset.mul_sum]
+ have e:(∑s∈w.all j,(s.m j)^2)=∑s∈w.p.S j,(s.m j)^2:=by
+  rw[Stands.all,Finset.sum_union (w.disj j),Finset.sum_eq_zero
+   (s:=w.added j) (f:=fun s=>(s.m j)^2) (fun s h=>by rw[(w.zero j s h).1];decide),add_zero]
+ rw[e]
+theorem quadSurcharge (j:ℕ) (hj:j∈Finset.range B):
+ (∑s∈w.hitSet j,if j≤1 then (if j=0 then 12*s.m j+9 else 4*s.m j+1) else 0)≤
+    (if j=0 then 57 else 0)+(if j=1 then 17 else 0):=by
+ have z:∀s∈w.hitSet j,s.P.eval 0=0:=by
+  intro s hs
+  simpa [fit51] using (Finset.mem_filter.mp hs).2
+ have inj:Set.InjOn (fun s:g.Sect B=>s.key j) ↑(w.hitSet j):=by
+  intro s hs t ht
+  exact w.unique _ (Finset.mem_filter.mp hs).1 (Finset.mem_filter.mp ht).1
+ rcases lt_trichotomy j 1 with k|rfl|k
+ ·obtain rfl: j=0:=by omega
+  by_cases ne:(w.hitSet 0).Nonempty
+  ·obtain ⟨s,hs⟩:=ne
+   rw[Finset.sum_eq_single_of_mem s hs]
+   ·rw[(w.u.2.2.2 rfl).1.first s (z _ hs)]
+    norm_num
+   intro t ht h
+   exact (h (inj ht hs (by simp [Curve.Sect.key0,z _ hs,z _ ht]))).elim
+  simp [Finset.not_nonempty_iff_eq_empty.mp ne]
+ ·have slope:=Curve.uDa6 (w.u.2.2.2 rfl).1 (w.hitSet 1) z inj
+  simp only[Finset.sum_add_distrib,Finset.sum_const,smul_eq_mul,mul_one] at slope
+  simp only[le_refl,ite_true,one_ne_zero,ite_false,zero_add,Finset.sum_add_distrib,
+   ←Finset.mul_sum,Finset.sum_const,smul_eq_mul,mul_one]
+  by_cases s:(w.hitSet 1).Nonempty
+  ·have card:=Finset.card_pos.mpr s
+   split at slope <;> omega
+  simp [Finset.not_nonempty_iff_eq_empty.mp s]
+ simp [not_le.mpr k]
+
+theorem quadCost [Infinite L] {m:Measure L} (F:Factors g m):
+ quadPrice w≤4*(resultant g.f g.h 5 4).rootMultiplicity 0+74:=by
+ have k:=basic w.p F
+ have u:=Finset.sum_le_sum (quadSurcharge w)
+ rw[Finset.sum_add_distrib] at u
+ simp only[Finset.sum_ite_eq',Finset.mem_range] at u
+ unfold quadPrice
+ simp only[quadSquare,Finset.sum_add_distrib,←Finset.mul_sum]
+ unfold core at k
+ split_ifs at u<;>omega
+theorem quadPriced [Fintype I] (s:I→ g.Sect B) (P Q:I→ L[X]) (M k:I→ℕ)
+ (pq:∀i,(P i).eval 0≠0∨(Q i).eval 0≠0)
+ (rel:∀i l j,j<B→ ((s i).key j=(s l).key j↔X^(j+1)∣P i*Q l-Q i*P l))
+ (ke:∀i,k i=2*(s i).r+(if (s i).P.eval 0=0 then 4 else 0)) (cap:∀i,k i≤M i)
+ (cov:w.cover (Finset.univ.image s)):
+ Cover (kernel P Q M) (fun i=>(k i:ℝ)) (quadPrice w):=by
+ intro c
+ let b:=B+∑i,M i
+ have bi (i:I):M i≤b:=Nat.le_add_left_of_le (Finset.single_le_sum
+   (f:=M) (fun _ _=>Nat.zero_le _) (Finset.mem_univ _))
+ rw[rowK60 P Q M c b bi]
+ have h (j:ℕ) (hj:j∈Finset.range B):0≤
+    (∑t∈w.all j,(quadPrize j t:ℝ)^2)+2*(∑i,c i*(quadPrize j (s i):ℝ))+fee (tie P Q M j) c Finset.univ:=by
+  have e:=Finset.mem_range.mp hj
+  have live (i:I) (z:(quadPrize j (s i):ℝ)≠0):
+      (∃t∈w.all j,t.key j=(s i).key j)∧j<M i:=by
+   have h:=cap i
+   rw[ke] at h
+   by_cases pos:0<(s i).m j
+   ·obtain ⟨t,ht,eq⟩:=(w.p.row j).cover _ pos
+    have f:=(CurveBill.live (s i) _ pos).trans ((s i).leR _)
+    exact ⟨⟨t,Finset.mem_union_left _ ht,eq⟩,by omega⟩
+   have a:quadPrize j (s i)≠0:=by exact_mod_cast z
+   unfold quadPrize at a
+   split at a
+   case isFalse=>omega
+   rename_i ok
+   have first:=(w.u.2.2.2 rfl).1.first (s i) ok.2
+   have key:fit51 true (s i).P=true:=by simp [fit51,ok.2]
+   have jl:j=1:=by by_contra neq;rw[show j=0 by omega] at pos;omega
+   obtain ⟨t,ht,eq⟩:=cov (s i) (Finset.mem_image_of_mem _ (Finset.mem_univ i))
+     j (by omega) key (.inr ⟨jl,.inl rfl⟩)
+   rw[if_pos ok.2] at h
+   exact ⟨⟨t,Finset.mem_union_right _ ht,eq⟩,by omega⟩
+  refine uBFL (w.all j) (tie P Q M j) (swap P Q M j) (merge P Q M j pq) c
+    (fun i=>(quadPrize j (s i):ℝ)) (fun t=>(quadPrize j t:ℝ)) _ (fun _ _ _ _=>Finset.mem_univ _)
+    (fun i t=>(s i).key j=t.key j) ?_ ?_
+  ·intro i _ z
+   obtain ⟨⟨t,ht,eq⟩,m⟩:=live i z
+   refine ⟨⟨m,m,(rel i i j e).mp rfl⟩,t,ht,eq.symm,by rw[quadSame eq],?_⟩
+   intro l hl
+   rw[quadSame ((rel i l j e).mpr hl.2.2)]
+  intro i _ l _ ai al t _ eq el
+  exact ⟨(live i ai).2,(live l al).2,(rel i l j e).mp (eq.trans el.symm)⟩
+ have bill:=Finset.sum_nonneg h
+ rw[Finset.sum_add_distrib,Finset.sum_add_distrib,←Finset.mul_sum,Finset.sum_comm (s:=Finset.range B)
+    (f:=fun j i=>c i*(quadPrize j (s i):ℝ))] at bill
+ have kt (i:I):(∑j∈Finset.range B,c i*(quadPrize j (s i):ℝ))=c i*(k i:ℝ):=by
+  rw[←Finset.mul_sum,ke,←quadWon w,Nat.cast_sum]
+ simp_rw[kt] at bill
+ unfold quadPrice
+ push_cast
+ refine bill.trans (add_le_add_right ?_ _)
+ exact Finset.sum_le_sum_of_subset_of_nonneg (Finset.range_mono (Nat.le_add_right B _))
+  (fun j _ _=>nn_fee (tie P Q M j) c (swap P Q M j) (merge P Q M j pq) _ (fun _ _ _ _=>Finset.mem_univ _))
+end
 end Blend
 namespace Blend
 local notation "Fr" => FractionRing L[X]
@@ -612,8 +755,18 @@ theorem span [Fintype I] [Infinite L] {grid off:Bool} {n:ℕ}
    (compat s P Q y z qn rep apx) ke cap cov c) ?_
   norm_num[allowance] at top
   exact add_le_add_left (add_le_add_left (l.trans top) _) _
+ by_cases quad:grid=true∧n=4
+ ·obtain ⟨rfl,rfl⟩:=quad
+  obtain ⟨w,_,cov⟩:=Stands.selects p u (Finset.univ.image s)
+  have l:(quadPrice w:ℝ)≤4*((resultant g.f g.h 5 4).rootMultiplicity 0:ℝ)+74:=
+   by exact_mod_cast quadCost w F
+  intro c
+  refine le_trans (quadPriced w s P Q M k (fun i=>Or.inr (qn i))
+   (compat s P Q y z qn rep apx) ke cap cov c) ?_
+  norm_num[allowance] at top
+  exact add_le_add_left (add_le_add_left (l.trans top) _) _
  have l:(price (fee0 grid n) p:ℝ)≤4*((resultant g.f g.h 5 4).rootMultiplicity 0:ℝ)+allowance grid n:=
-  by exact_mod_cast cost p u F dbl
+  by exact_mod_cast cost p u F dbl quad
  intro c
  refine le_trans (priced p s P Q M k _ (fun i=>Or.inr (qn i)) (may u)
   (compat s P Q y z qn rep apx) ke cap c) ?_
@@ -656,7 +809,7 @@ open ucH.Push
 open ucH.Push.Blend
 def uma (D:ubN) (i:I):ℕ:=if D.k i=0 then 0 else if D.k i=1 then 2 else 4
 def u5u (D:ubN) (i:I):ℕ:=if D.k i=0 then 0 else if D.k i=1 then 12 else
-  if D.k i=3 then 96 else if utl D i then 80 else 56
+  if D.k i=3 then 96 else if utl D i then 74 else 56
 def uvq (D:ubN):L→ℕ:=Function.extend x (uma D) (fun _=>0)
 def ur3 (D:ubN):L→ℕ:=Function.extend x (u5u D) (fun _=>0)
 def u3w (D:ubN):L→L:=Function.extend x (y D) (fun _=>0)

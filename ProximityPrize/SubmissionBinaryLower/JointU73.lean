@@ -24,9 +24,9 @@ theorem uCRW (small:A73.uz1 ((algebraMap K L).comp emb)) (A:NativeAlphaData s p 
 
   let m:=Mass (A.secondG B) U sites
   m≤(U.natDegree:ℤ) ∧
-  (U.natDegree≤32000 ∨ 38000≤U.natDegree ∨ 4000≤B.den.natDegree ∨
-    (32000≤U.natDegree ∧ U.natDegree≤38000 ∧ B.den.natDegree≤4000 ∧
-      5*m≤71536+2*(U.natDegree:ℤ))):=by
+  (U.natDegree≤28672 ∨ 38464≤U.natDegree ∨ U.natDegree≤4*B.den.natDegree+1728 ∨
+    (28672≤U.natDegree ∧ U.natDegree≤38464 ∧ 4*B.den.natDegree+1728≤U.natDegree ∧
+      5*m≤71546+2*(U.natDegree:ℤ))):=by
  intro U m
  obtain ⟨S,a,f,dy,dz,bound⟩:=prepare A B 3 J e jn en gd ed num sites low3 high3 65536
   (by decide) (udv emb low3 4 (by decide) (by decide +kernel)) split3
@@ -37,15 +37,18 @@ theorem uCRW (small:A73.uz1 ((algebraMap K L).comp emb)) (A:NativeAlphaData s p 
 
  have sm:=bound _ (f.witness (f.direct S.U.natDegree le_rfl))
  refine ⟨by rw[←dy];exact sm,?_⟩
- by_cases lo:U.natDegree≤32000
+ by_cases lo:U.natDegree≤28672
  ·exact .inl lo
- by_cases hi:38000≤U.natDegree
+ by_cases hi:38464≤U.natDegree
  ·exact .inr (.inl hi)
- by_cases big:4000≤B.den.natDegree
+ by_cases big:U.natDegree≤4*B.den.natDegree+1728
  ·exact .inr (.inr (.inl big))
- let q0:=(71536+2*S.U.natDegree)/5
- have cert:=Frame.uCDd small f (by omega) (by omega) (by omega)
-   6000 2 1200 5 q0 (by decide) rfl le_rfl (by omega)
+ let q0:=(71546+2*S.U.natDegree)/5
+ have safe:S.e.natDegree≤600∨S.e.natDegree+54≤a.natDegree:=by
+  right
+  omega
+ have cert:=Frame.uCDd small f (by omega) (by omega) (by omega) safe
+   6010 2 1202 5 q0 (by decide) rfl le_rfl (by omega)
    (by unfold q0;omega) (by decide) (by decide) (by unfold q0;omega) (by decide)
  have v:=bound _ cert
  refine .inr (.inr (.inr ⟨by omega,by omega,by omega,?_⟩))

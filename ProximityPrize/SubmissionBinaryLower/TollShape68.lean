@@ -174,7 +174,7 @@ private theorem ups (x a b u m W C:ℕ) (ax:a≤x) (xb:x≤b)
   omega
 theorem u7L (a:ℕ) (al:a≤1642) [Fintype K] {ι:Type} {q d:ℕ} (g:Graph K q d)
   (w W j h:ℕ) (B:K→ℕ) (A:K[X]) (x:ι↪K) (y:ι→ K[X]) (U:Finset ι) (yd:∀i,(y i).natDegree≤ q)
-  (lo:36≤ d) (hi:d≤9360) (nz:A≠0) (ad:A.natDegree≤366488)
+  (lo:36≤ d) (hi:d≤10010) (nz:A≠0) (ad:A.natDegree≤371107)
   (sz:100000000000≤ g.S.card) (room:1000000000000000≤ Fintype.card K)
   (hd:W+13028*2097152≤21840000000+385000000+13028*13000+13028*U.card)
   (hm:W+4000*2097152≤21600000000+380000000+4000*13000+4000*U.card)
@@ -221,7 +221,7 @@ theorem u7L (a:ℕ) (al:a≤1642) [Fintype K] {ι:Type} {q d:ℕ} (g:Graph K q d
   omega
 theorem uAen (a:ℕ) (al:a≤1642) [Fintype K] {ι:Type} {q d:ℕ} (g:Graph K q d)
   (w W j h:ℕ) (B:K→ℕ) (A:K[X]) (x:ι↪K) (y:ι→ K[X]) (U:Finset ι) (yd:∀i,(y i).natDegree≤ q)
-  (lo:36≤ d) (hi:d≤9360) (nz:A≠0) (ad:A.natDegree≤366488)
+  (lo:36≤ d) (hi:d≤10010) (nz:A≠0) (ad:A.natDegree≤371107)
   (sz:7000000000≤ g.S.card) (room:1000000000000000≤ Fintype.card K)
   (hd:W+13028*2097152≤21840000000+385000000+13028*13000+13028*U.card)
   (hm:W+4000*2097152≤21600000000+380000000+4000*13000+4000*U.card)
@@ -234,7 +234,7 @@ theorem uAen (a:ℕ) (al:a≤1642) [Fintype K] {ι:Type} {q d:ℕ} (g:Graph K q 
   Travel (rows 2200 a 19589 q (height (d+1)) ⊕ Graph.Tail73 q d) F x y U g.S P t 2200 j w W top h B:=by
  subst j w h
  refine g.uDji 460114800 2200 a 19589 1048575 W top 12990 B A (height (d+1)) x y U yd
-  ?_ nz ?_ ?_ (by omega) ?_ F P t fd df (by decide) (by omega) pa rfl rfl (by omega) (by decide) lo sz
+  ?_ nz ?_ ?_ (by have:=Graph.k76_le d;omega) ?_ F P t fd df (by decide) (by omega) pa rfl rfl (by omega) (by decide) lo sz
  ·omega
  ·intro k hk
   have hc:=Nat.mul_le_mul (show 12990-k≤13028 by omega) hiU
@@ -400,7 +400,7 @@ attribute [local irreducible] rankKerD localMoment
 open uht
 namespace uiv
 section
-def A48:ℕ:=1476980
+def A48:ℕ:=1476820
 noncomputable def ufJ {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (U:Finset I) (L:ℕ):ℕ:=
  7200*A48+382*(regular f).card+5580*L+1400*(three f).card+12322*(U).card-1
 noncomputable def ucC {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (U:Finset I) (i:I):ℕ:=
@@ -457,7 +457,7 @@ theorem un7 {u₀ u₁:I→K} {q:ℕ}
 end
 section
 theorem un6 {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q)
-  (U:Finset I) (u1:∀i∈U,f.k i=1) (kcap: ∀ i,f.k i≤3) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5609362)
+  (U:Finset I) (u1:∀i∈U,f.k i=1) (kcap: ∀ i,f.k i≤3) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5613981)
   (L:ℕ) (Az:Finset I) (low:L≤(Az.filter fun i=>f.k i=0).card) (many:A48≤ Az.card) (forced:three f ⊆ Az) (joint:U ⊆ Az)
   :
   ufJ f U L < ∑ i:I,if i∈Az then 2*ub7.fitted (f.k i) (ucC f U i) 6390 (9761) (i∈U) else 2*ufg f i:=by
@@ -501,24 +501,24 @@ def uj2 (u₀ u₁:I→K) (q:ℕ) (S:Finset K) (P:K→K[X]) (Az:K→Finset I):Pr
   (∀ z∈S,z ∉ E→BCHKSSubstitutionVanish.triEval Q z (P z)=0) ∧
   (∀ z∈S,(ubm Q wY:ℤ) -
    (∑ i∈Az z,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ)) +
-   2*(3600:ℤ)*((Az z).card-(A48:ℤ))≤236000000)
+   2*(3600:ℤ)*((Az z).card-(A48:ℤ))≤242000000)
 def gateWitness (q:ℕ):CapWitness:=
- ⟨true,902,9887157537,156,141,428264,9264257388,(if q=1 then 19149317773 else 33667601395),0,0⟩
+ ⟨true,925,9824182012,157,138,428107,9502783636,(if q=1 then 19324868496 else 33899439717),0,0⟩
 open ucb
 theorem pay47 {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   {S:Finset K} {P:K→K[X]} {Az:K→Finset I}
   (paid:uj2 u₀ u₁ q S P Az):
-  FamilyPayment u₀ u₁ q S P Az (4283000000000000000*q):=by
+  FamilyPayment u₀ u₁ q S P Az (4580000000000000000*q):=by
  obtain ⟨Q,E,qn,qd,exc,ht,wt,van,deficit⟩:=paid
- have ticket:SliceTicket u₀ u₁ q (S \ E) P Az (4282999999900000000*q):=
-  SliceTicket.lineOrder Q 3600 19589 (460092400*q) 24100000000 236000000
+ have ticket:SliceTicket u₀ u₁ q (S \ E) P Az (4579999999900000000*q):=
+  SliceTicket.lineOrder Q 3600 19589 (460092400*q) 24100000000 242000000
    (gateWitness q) (by rcases hq with rfl|rfl<;>decide +kernel) qn qd ht wt
    (fun z hz=> van z (Finset.mem_sdiff.mp hz).1 (Finset.mem_sdiff.mp hz).2)
    (fun z hz=> by
     have h:=deficit z (Finset.mem_sdiff.mp hz).1
     have ha:A48≤ ubx.A:=by decide
     omega)
- refine ⟨E,1,fun _=> S \ E,fun _=> 4282999999900000000*q,fun _=> Finset.sdiff_subset,?_,fun _=> ticket,?_⟩
+ refine ⟨E,1,fun _=> S \ E,fun _=> 4579999999900000000*q,fun _=> Finset.sdiff_subset,?_,fun _=> ticket,?_⟩
  ·intro z hz
   by_cases he:z∈E
   ·exact Finset.mem_union_left _ he
@@ -599,7 +599,7 @@ def slot (q H n₀ M dt:ℕ):ℤ:=
  (dt:ℤ)*64670522*((T:ℤ)+2200*H+1)+
  ((dt:ℤ)*1100^2+(M:ℤ)*(10861^2-1100^2))*((T:ℤ)+21789*H+1)
 def graphBill (q o d:ℕ):ℤ:=
- (q:ℤ)*(if 2≤o then (906195220487565008+55004623915938000*d) else 546015220487565008*o+53163244486338000*d)
+ (q:ℤ)*(if 2≤o then (546015220487565008+53163244486338000*d+2*(ub7.Graph.k76 d:ℤ)*(2*(ub7.Graph.k76 d:ℤ)+1)*(38000000000+460114800*d)) else 546015220487565008*o+53163244486338000*d)
 def ueB (q:ℕ) (W WF:ℤ) (H n₀ n₁ n₃ nᵣ nₑ M dt o d:ℕ):ℤ:=
  let T:=460000000*q
  ((W+1)*(((T:ℤ)+1)*21323395-q*126310285330) -
@@ -742,10 +742,10 @@ theorem high_ord (U:Finset I) (i:I) (hi:i∈high f):
  split_ifs<;>decide
 def Toll (dt B:ℕ):Prop:=
  2200*(f.WF-5242874+4*count f.k 0+2*count f.k 1)+0*count f.k 0+8800*dt+B ≤
-  2200*(236640+2*count f.k 3)+236000000
+  2200*(236160+2*count f.k 3)+242000000
 theorem toll (wfLo:5242874≤ f.WF) (kcap:∀i,f.k i≤3) (dt B:ℕ) (tl:Toll f dt B)
   (Az:Finset I) (many:A48≤ Az.card) (forced:three f⊆Az):
-  2200*G_val f.WF f.k Az+0*(count f.k 0:ℤ)+8800*dt+B≤236000000:=by
+  2200*G_val f.WF f.k Az+0*(count f.k 0:ℤ)+8800*dt+B≤242000000:=by
  let a i:=(Az.filter fun j=>f.k j=i).card
  have cnt (i:ℕ):a i≤ count f.k i:=Finset.card_le_card fun j hj=>
   Finset.mem_filter.mpr ⟨Finset.mem_univ _,(Finset.mem_filter.mp hj).2⟩

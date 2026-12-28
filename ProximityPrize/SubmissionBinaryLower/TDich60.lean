@@ -1994,7 +1994,7 @@ lemma uAX3
 lemma utx (data:A.TerminalData B r)
   (bn:D.gj 1≠0) (qn:q≠0)
   (q2:q^2=(D.gj 2*D.gj 1).derivative)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<522963):
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<527182):
   spatialDegree (ext (planeMap (A.secondG B)))=524288+(B.den.natDegree:ℤ) ∧
   2*spatialDegree (ext A.terminalK)=spatialDegree (udG p q r) ∧
   spatialDegree (ext (A.terminalY B))=((alphaY (C A.eta) B.num B.den).natDegree:ℤ) ∧

@@ -1,22 +1,26 @@
-import ProximityPrize.SubmissionBinaryLower.BetaLocal9aStep63
+import ProximityPrize.SubmissionBinaryLower.BetaLocal0Step63
 set_option Elab.async false
 set_option linter.all false
 section ProofsBetaMarkedRate70
 namespace ProximityPrize.SubmissionBinaryLower.ufn.J60
+def uik9 (p:Mix) (r:Rate) (h:ℤ) (l:ℕ):Prop:=
+ ∀ {k:ℕ} {a H ρ τ y t φ i m:ℤ},Site k l a H ρ τ y t φ i m → h∣τ → EarlyInfo68 l a ρ τ y t φ →
+ r.den*(a%2)+r.pen k a≤
+ p.eval (8*a+20*ρ-8*τ) H a y τ (ucQ h τ) φ+r.node k+(r.i*i+r.m*m)
 def unn:Rate:=⟨8990289,4494195,4447079,441041,121443,0,359824⟩
 def un9:Rate:=⟨8990289,4494195,4447079,441041,242886,0,359824⟩
 def upR:Rate:=⟨8990289,4494195,4447079,441041,0,0,359824⟩
 def paid74 (W n0 n1 v den E i m:ℤ):Prop:=
  ∀ z:ℤ, i≤2*z → (i≤z ∨ 45000≤z) →
- Rate.paid un9 4302421 W n0 n1 v den E z m
+ Rate.paid un9 4316500 W n0 n1 v den E z m
 theorem paid74.single {W n0 n1 v den E i m:ℤ}
- (p:Rate.paid unn 4302421 W n0 n1 v den E i m):paid74 W n0 n1 v den E i m:=by
+ (p:Rate.paid unn 4316500 W n0 n1 v den E i m):paid74 W n0 n1 v den E i m:=by
  intro z h _
  simp only[Rate.paid,unn,un9] at p ⊢
  omega
 theorem paid74.pair {W n0 n1 v den E i m:ℤ}
- (p:Rate.paid un9 4302421 W n0 n1 v den E i m)
- (q:Rate.paid upR 4260727 W n0 n1 v den E i m):paid74 W n0 n1 v den E i m:=by
+ (p:Rate.paid un9 4316500 W n0 n1 v den E i m)
+ (q:Rate.paid upR 4274806 W n0 n1 v den E i m):paid74 W n0 n1 v den E i m:=by
  intro z _ hz
  simp only[Rate.paid,upR,un9] at p q ⊢
  rcases hz with h|h <;> omega
@@ -110,14 +114,14 @@ theorem clip72 {k l:ℕ} {a H ρ τ y t φ i m D:ℤ}
 
 def uka:Rate:=⟨7322290,3640208,3965147,771437,155522,39378,942187⟩
 theorem uARj {a H τ y D:ℤ}
- (big:64≤τ) (y1:y≤1) (lo:4≤D) (pol:a≤D∨4*a≤D+4*H+16) (mh:-1≤H)
+ (big:64≤τ) (y1:0≤y∧y≤1) (lo:4≤D) (pol:a≤D∨4*a≤D+4*H+16) (mh:-1≤H)
  (cc:a≤D ∨ 4*a≤D+12*y ∨ 4*a≤2*H+D+14*y+4 ∨
    (14*a≤10*H+3*D+40*y+20-16*τ ∧ 4*a≤3*D+24*τ+45) ∨ (492≤D∧2*a≤5*D+100)):
- 771437*(a%2)+39378≤512126*D+150392*H-247400*a+2203*τ:=by
+ 771437*(a%2)+39378≤512518*D+150246*H-250390*a+424479*y:=by
  omega
 theorem uDzN {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 0 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=4) (pole:Pole72 a H ρ τ):
- 771437*(a%2)≤512126*(8*a+20*ρ-8*τ)+150392*H-247400*a+2203*τ+7322290+155522*i+942187*m:=by
+ 771437*(a%2)≤512518*(8*a+20*ρ-8*τ)+150246*H-250390*a+424479*y+7322290+155522*i+942187*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide)
  have f:=s.fl (by omega)

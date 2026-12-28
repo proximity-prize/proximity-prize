@@ -1,6 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.FarkasCore
 import ProximityPrize.SubmissionBinaryLower.TMiddle69
-local macro "om955" xs:ident* : tactic => `(tactic| (clear * - $xs*; omega))
 set_option Elab.async false
 set_option linter.all false
 section ProofsTU3lo70
@@ -31,38 +30,38 @@ theorem uCHK (spill:2*w≤r+2*i ∨ w+e≤r+g+i) (mid:Middle69 i v k r e w g a)
   have hu0:=h0z g0
   have hu3:=adj g0
   rw[if_neg (by omega:¬0<g)]
-  have h0: 0≤ i:=by (om955 ii)
-  have h1: 0≤ i-b:=by (om955 bi)
-  have h2: 0≤ b:=by (om955 bn)
-  have h3: 0≤ v:=by (om955 vn)
-  have h4: 0≤ 1-i-v:=by (om955 iv)
-  have h6: 0≤ 1-e:=by (om955 eu)
-  have h7: 0≤ r:=by (om955 rn)
-  have h8: 0≤ k+i:=by (om955 ki)
-  have h9: 0≤ 2*k-w-4*v+3*i-b:=by (om955 so)
-  have h10: 0≤ a:=by (om955 an)
-  have h11: 0≤ r-e-2*((r-e)/2) ∧ 0≤ -(r-e-2*((r-e)/2)):=by (om955 er)
-  have h12: 0≤ 2*(u-z/2)-k+r-w ∧ 0≤ -(2*(u-z/2)-k+r-w):=by (om955 ord zd4)
-  have h13: 0≤ D+(u-z/2)-2*((u-z/2)/2):=by (om955 lo zd4)
-  have h14: 0≤ (u-z/2)-2*((u-z/2)/2) ∧ 0≤ 1-(u-z/2)+2*((u-z/2)/2):=by (om955 ii)
-  have h15: 0≤ D+1:=by (om955 lo)
-  have h16: 0≤ g ∧ 0≤ -(g):=by (om955 g0)
-  have h17: 0≤ r+i-w:=by (om955 wi)
-  have h18: 0≤ w ∨ 0≤ k+w:=by (om955 zero)
-  have h19: 0≤ -v ∨ 0≤ r-2 ∧ 0≤ -w:=by (om955 z3 iv ii)
-  have h21: 0≤ 2*D+k-r+w ∨ 0≤ 2*D-k+r-w:=by (om955 zl)
-  have h22: 0≤ -v ∨ 0≤ k-1+2*w ∧ 0≤ 1-2*w-k ∨ 0≤ 2*k-2-r+2*w:=by (om955 mt iv ii)
-  have h23: 0≤ -r ∨ 0≤ r-2 ∨ 0≤ -w ∨ 0≤ w-2:=by (om955 avoid)
-  have h24: 0≤ k-a-2*g+2*w ∨ 0≤ 2*k-r+2*w:=by (om955 ms)
-  have h26: 0≤ g-16*(g/16) ∧ 0≤ 15+16*(g/16)-g:=by (om955 ii)
-  have h27: 0≤ y+2:=by (om955 hl)
-  have h28: 0≤ (u-z/2)-4*((u-z/2)/4) ∧ 0≤ 3-(u-z/2)+4*((u-z/2)/4):=by (om955 ii)
-  have h30: 0≤ (u-z/2)-4*((u-z/2)/4)-1 ∨ 0≤ y:=by (om955 hu0 zd4)
-  have h31: 0≤ r+2*i-2*w ∨ 0≤ r+i-w-e:=by (om955 spill g0)
-  have h32: 0≤ 4*((u-z/2)/4)-(u-z/2)+2 ∨ 0≤ y+1:=by (om955 hu3 zd4)
-  have h33: 0≤ k-r+w-1 ∨ 0≤ -1-k+r-w ∨ 0≤ y:=by (om955 hu0 zd4 ord)
+  have h0: 0≤ i:=by clear * - ii;omega
+  have h1: 0≤ i-b:=by clear * - bi;omega
+  have h2: 0≤ b:=by clear * - bn;omega
+  have h3: 0≤ v:=by clear * - vn;omega
+  have h4: 0≤ 1-i-v:=by clear * - iv;omega
+  have h6: 0≤ 1-e:=by clear * - eu;omega
+  have h7: 0≤ r:=by clear * - rn;omega
+  have h8: 0≤ k+i:=by clear * - ki;omega
+  have h9: 0≤ 2*k-w-4*v+3*i-b:=by clear * - so;omega
+  have h10: 0≤ a:=by clear * - an;omega
+  have h11: 0≤ r-e-2*((r-e)/2) ∧ 0≤ -(r-e-2*((r-e)/2)):=by clear * - er;omega
+  have h12: 0≤ 2*(u-z/2)-k+r-w ∧ 0≤ -(2*(u-z/2)-k+r-w):=by clear * - ord zd4;omega
+  have h13: 0≤ D+(u-z/2)-2*((u-z/2)/2):=by clear * - lo zd4;omega
+  have h14: 0≤ (u-z/2)-2*((u-z/2)/2) ∧ 0≤ 1-(u-z/2)+2*((u-z/2)/2):=by clear * - ii;omega
+  have h15: 0≤ D+1:=by clear * - lo;omega
+  have h16: 0≤ g ∧ 0≤ -(g):=by clear * - g0;omega
+  have h17: 0≤ r+i-w:=by clear * - wi;omega
+  have h18: 0≤ w ∨ 0≤ k+w:=by clear * - zero;omega
+  have h19: 0≤ -v ∨ 0≤ r-2 ∧ 0≤ -w:=by clear * - z3 iv ii;omega
+  have h21: 0≤ 2*D+k-r+w ∨ 0≤ 2*D-k+r-w:=by clear * - zl;omega
+  have h22: 0≤ -v ∨ 0≤ k-1+2*w ∧ 0≤ 1-2*w-k ∨ 0≤ 2*k-2-r+2*w:=by clear * - mt iv ii;omega
+  have h23: 0≤ -r ∨ 0≤ r-2 ∨ 0≤ -w ∨ 0≤ w-2:=by clear * - avoid;omega
+  have h24: 0≤ k-a-2*g+2*w ∨ 0≤ 2*k-r+2*w:=by clear * - ms;omega
+  have h26: 0≤ g-16*(g/16) ∧ 0≤ 15+16*(g/16)-g:=by clear * - ii;omega
+  have h27: 0≤ y+2:=by clear * - hl;omega
+  have h28: 0≤ (u-z/2)-4*((u-z/2)/4) ∧ 0≤ 3-(u-z/2)+4*((u-z/2)/4):=by clear * - ii;omega
+  have h30: 0≤ (u-z/2)-4*((u-z/2)/4)-1 ∨ 0≤ y:=by clear * - hu0 zd4;omega
+  have h31: 0≤ r+2*i-2*w ∨ 0≤ r+i-w-e:=by clear * - spill g0;omega
+  have h32: 0≤ 4*((u-z/2)/4)-(u-z/2)+2 ∨ 0≤ y+1:=by clear * - hu3 zd4;omega
+  have h33: 0≤ k-r+w-1 ∨ 0≤ -1-k+r-w ∨ 0≤ y:=by clear * - hu0 zd4 ord;omega
   by_contra! bad64
-  have bad: 0≤ -1-(3250*k+2750*r-6000*e-1750*w-2000*g+9884*i-2288*b-7116*v+1250*(2*D)+7116*0+625*(16*(g/16))+2000*y):=by (om955 bad64)
+  have bad: 0≤ -1-(3250*k+2750*r-6000*e-1750*w-2000*g+9884*i-2288*b-7116*v+1250*(2*D)+7116*0+625*(16*(g/16))+2000*y):=by clear * - bad64;omega
   obtain hh0|hh0:=lt_or_ge (g/16) 0
   ·exfalso;linarith only[h16.1,h26.2,hh0]
   ·obtain hh1|hh1:=lt_or_ge ((r-e)/2) 0
@@ -204,34 +203,34 @@ theorem uCHK (spill:2*w≤r+2*i ∨ w+e≤r+g+i) (mid:Middle69 i v k r e w g a)
         ·exfalso;linarith only[bad,h0,h1,h11.1,h12.2,h16.2,h19.2,h21,h27,h4,hh0,hh3,hh5]
  rcases ht with ⟨gr,far,fd,wf,wc⟩|⟨kn,lg,vr,un,np,nv0⟩|⟨wm,wv,wp,va⟩
  ·rw[if_pos (show 0<g by omega)]
-  have h0: 0≤ i:=by (om955 ii)
-  have h1: 0≤ i-b:=by (om955 bi)
-  have h2: 0≤ b:=by (om955 bn)
-  have h3: 0≤ v:=by (om955 vn)
-  have h4: 0≤ 1-i-v:=by (om955 iv)
-  have h5: 0≤ e:=by (om955 en)
-  have h6: 0≤ 1-e:=by (om955 eu)
-  have h9: 0≤ 2*k-w-4*v+3*i-b:=by (om955 so)
-  have h11: 0≤ r-e-2*((r-e)/2) ∧ 0≤ -(r-e-2*((r-e)/2)):=by (om955 er)
-  have h12: 0≤ 2*u-z-k+r-w ∧ 0≤ -(2*u-z-k+r-w):=by (om955 ord zd4)
-  have h13: 0≤ D+u-2*(u/2):=by (om955 lo)
-  have h14: 0≤ u-2*(u/2) ∧ 0≤ 1-u+2*(u/2):=by (om955 ii)
-  have h15: 0≤ D+1:=by (om955 lo)
-  have h16: 0≤ g-8:=by (om955 ge gd0)
-  have h17: 0≤ g-8*(g/8) ∧ 0≤ -(g-8*(g/8)):=by (om955 gd0)
-  have h18: 0≤ z ∧ 0≤ -(z):=by (om955 zz)
-  have h19: 0≤ e-v:=by (om955 ve iv ii en)
-  have h20: 0≤ r-g:=by (om955 gr)
-  have h21: 0≤ w+r-2*g ∨ 0≤ r+i-2*g:=by (om955 far)
-  have h24: 0≤ 2*r+i-w:=by (om955 wc)
-  have h26: 0≤ r+i-w ∨ 0≤ r+2*g+2*i-2*w-e ∨ 0≤ 8*r+8*g+10*i+4-10*w-4*e:=by (om955 ml)
-  have h27: 0≤ g-16*(g/16) ∧ 0≤ 15+16*(g/16)-g:=by (om955 ii)
-  have h28: 0≤ y+2:=by (om955 hl)
-  have h29: 0≤ u-4*(u/4) ∧ 0≤ 3-u+4*(u/4):=by (om955 ii)
-  have h30: 0≤ u-4*(u/4)-1 ∨ 0≤ y+1:=by (om955 hu1)
-  have h31: 0≤ y ∨ 0≤ g-9 ∨ 0≤ -u ∨ 0≤ u-4*(u/4)-2 ∨ 0≤ 4*(u/4)-u:=by (om955 hs ge gd0)
+  have h0: 0≤ i:=by clear * - ii;omega
+  have h1: 0≤ i-b:=by clear * - bi;omega
+  have h2: 0≤ b:=by clear * - bn;omega
+  have h3: 0≤ v:=by clear * - vn;omega
+  have h4: 0≤ 1-i-v:=by clear * - iv;omega
+  have h5: 0≤ e:=by clear * - en;omega
+  have h6: 0≤ 1-e:=by clear * - eu;omega
+  have h9: 0≤ 2*k-w-4*v+3*i-b:=by clear * - so;omega
+  have h11: 0≤ r-e-2*((r-e)/2) ∧ 0≤ -(r-e-2*((r-e)/2)):=by clear * - er;omega
+  have h12: 0≤ 2*u-z-k+r-w ∧ 0≤ -(2*u-z-k+r-w):=by clear * - ord zd4;omega
+  have h13: 0≤ D+u-2*(u/2):=by clear * - lo;omega
+  have h14: 0≤ u-2*(u/2) ∧ 0≤ 1-u+2*(u/2):=by clear * - ii;omega
+  have h15: 0≤ D+1:=by clear * - lo;omega
+  have h16: 0≤ g-8:=by clear * - ge gd0;omega
+  have h17: 0≤ g-8*(g/8) ∧ 0≤ -(g-8*(g/8)):=by clear * - gd0;omega
+  have h18: 0≤ z ∧ 0≤ -(z):=by clear * - zz;omega
+  have h19: 0≤ e-v:=by clear * - ve iv ii en;omega
+  have h20: 0≤ r-g:=by clear * - gr;omega
+  have h21: 0≤ w+r-2*g ∨ 0≤ r+i-2*g:=by clear * - far;omega
+  have h24: 0≤ 2*r+i-w:=by clear * - wc;omega
+  have h26: 0≤ r+i-w ∨ 0≤ r+2*g+2*i-2*w-e ∨ 0≤ 8*r+8*g+10*i+4-10*w-4*e:=by clear * - ml;omega
+  have h27: 0≤ g-16*(g/16) ∧ 0≤ 15+16*(g/16)-g:=by clear * - ii;omega
+  have h28: 0≤ y+2:=by clear * - hl;omega
+  have h29: 0≤ u-4*(u/4) ∧ 0≤ 3-u+4*(u/4):=by clear * - ii;omega
+  have h30: 0≤ u-4*(u/4)-1 ∨ 0≤ y+1:=by clear * - hu1;omega
+  have h31: 0≤ y ∨ 0≤ g-9 ∨ 0≤ -u ∨ 0≤ u-4*(u/4)-2 ∨ 0≤ 4*(u/4)-u:=by clear * - hs ge gd0;omega
   by_contra! bad64
-  have bad: 0≤ -1-(3250*k+2750*r-6000*e-1750*w-2000*g+9884*i-2288*b-7116*v+1250*(2*D)+7116*e+625*(16*(g/16))+2000*y):=by (om955 bad64)
+  have bad: 0≤ -1-(3250*k+2750*r-6000*e-1750*w-2000*g+9884*i-2288*b-7116*v+1250*(2*D)+7116*e+625*(16*(g/16))+2000*y):=by clear * - bad64;omega
   obtain h21|h21:=h21
   ·obtain hh1|hh1:=lt_or_ge (g/16) 0
    ·exfalso;linarith only[h16,h27.2,hh1]
@@ -274,25 +273,25 @@ theorem uCHK (spill:2*w≤r+2*i ∨ w+e≤r+g+i) (mid:Middle69 i v k r e w g a)
   ·exfalso;linarith only[bad,h0,h1,h15,h16,h19,h21,h24,h27.2,h28,h5,h9]
  ·rw[if_pos (show 0<g by omega)]
   have near:=hnu un np
-  have h0: 0≤ i:=by (om955 ii)
-  have h1: 0≤ i-b:=by (om955 bi)
-  have h3: 0≤ v:=by (om955 vn)
-  have h5: 0≤ e:=by (om955 en)
-  have h7: 0≤ r:=by (om955 rn)
-  have h9: 0≤ 2*k-w-4*v+3*i-b:=by (om955 so)
-  have h10: 0≤ a:=by (om955 an)
-  have h16: 0≤ g-8:=by (om955 ge gd0)
-  have h17: 0≤ g-8*(g/8) ∧ 0≤ -(g-8*(g/8)):=by (om955 gd0)
-  have h19: 0≤ e-v:=by (om955 ve iv ii en)
-  have h20: 0≤ k-r+w ∧ 0≤ -(k-r+w):=by (om955 kn)
-  have h22: 0≤ n-1:=by (om955 np)
-  have h24: 0≤ 2*n-a-2*g+w+r ∨ 0≤ 4*n-2*g+r+i:=by (om955 nv0)
-  have h25: 0≤ r+i-g+2*D:=by (om955 lg)
-  have h29: 0≤ g-16*(g/16) ∧ 0≤ 15+16*(g/16)-g:=by (om955 ii)
-  have h34: 0≤ y-n+2:=by (om955 near)
-  have h35: 0≤ 3-n ∨ 0≤ y-3:=by (om955 near)
+  have h0: 0≤ i:=by clear * - ii;omega
+  have h1: 0≤ i-b:=by clear * - bi;omega
+  have h3: 0≤ v:=by clear * - vn;omega
+  have h5: 0≤ e:=by clear * - en;omega
+  have h7: 0≤ r:=by clear * - rn;omega
+  have h9: 0≤ 2*k-w-4*v+3*i-b:=by clear * - so;omega
+  have h10: 0≤ a:=by clear * - an;omega
+  have h16: 0≤ g-8:=by clear * - ge gd0;omega
+  have h17: 0≤ g-8*(g/8) ∧ 0≤ -(g-8*(g/8)):=by clear * - gd0;omega
+  have h19: 0≤ e-v:=by clear * - ve iv ii en;omega
+  have h20: 0≤ k-r+w ∧ 0≤ -(k-r+w):=by clear * - kn;omega
+  have h22: 0≤ n-1:=by clear * - np;omega
+  have h24: 0≤ 2*n-a-2*g+w+r ∨ 0≤ 4*n-2*g+r+i:=by clear * - nv0;omega
+  have h25: 0≤ r+i-g+2*D:=by clear * - lg;omega
+  have h29: 0≤ g-16*(g/16) ∧ 0≤ 15+16*(g/16)-g:=by clear * - ii;omega
+  have h34: 0≤ y-n+2:=by clear * - near;omega
+  have h35: 0≤ 3-n ∨ 0≤ y-3:=by clear * - near;omega
   by_contra! bad64
-  have bad: 0≤ -1-(3250*k+2750*r-6000*e-1750*w-2000*g+9884*i-2288*b-7116*v+1250*(2*D)+7116*e+625*(16*(g/16))+2000*y):=by (om955 bad64)
+  have bad: 0≤ -1-(3250*k+2750*r-6000*e-1750*w-2000*g+9884*i-2288*b-7116*v+1250*(2*D)+7116*e+625*(16*(g/16))+2000*y):=by clear * - bad64;omega
   obtain h24|h24:=h24
   ·obtain hh1|hh1:=lt_or_ge (g/16) 0
    ·exfalso;linarith only[h16,h29.2,hh1]
@@ -307,35 +306,35 @@ theorem uCHK (spill:2*w≤r+2*i ∨ w+e≤r+g+i) (mid:Middle69 i v k r e w g a)
      ·exfalso;linarith only[bad,h0,h1,h17.2,h19,h20.2,h25,h35,h5,h7,h9,hh2,hh3]
      ·exfalso;linarith only[bad,h0,h1,h17.1,h19,h20.2,h24,h25,h29.2,h34,h5,h7,h9,hh3]
  ·rw[if_pos (show 0<g by omega)]
-  have h0: 0≤ i:=by (om955 ii)
-  have h1: 0≤ i-b:=by (om955 bi)
-  have h2: 0≤ b:=by (om955 bn)
-  have h3: 0≤ v:=by (om955 vn)
-  have h4: 0≤ 1-i-v:=by (om955 iv)
-  have h5: 0≤ e:=by (om955 en)
-  have h6: 0≤ 1-e:=by (om955 eu)
-  have h9: 0≤ 2*k-w-4*v+3*i-b:=by (om955 so)
-  have h10: 0≤ a:=by (om955 an)
-  have h11: 0≤ r-e-2*((r-e)/2) ∧ 0≤ -(r-e-2*((r-e)/2)):=by (om955 er)
-  have h12: 0≤ 2*u-z-k+r-w ∧ 0≤ -(2*u-z-k+r-w):=by (om955 ord zd4)
-  have h13: 0≤ D+u-2*(u/2):=by (om955 lo)
-  have h14: 0≤ u-2*(u/2) ∧ 0≤ 1-u+2*(u/2):=by (om955 ii)
-  have h15: 0≤ D+1:=by (om955 lo)
-  have h16: 0≤ g-8:=by (om955 ge gd0)
-  have h17: 0≤ g-8*(g/8) ∧ 0≤ -(g-8*(g/8)):=by (om955 gd0)
-  have h18: 0≤ z ∧ 0≤ -(z):=by (om955 zz)
-  have h19: 0≤ e-v:=by (om955 ve iv ii en)
-  have h20: 0≤ w-2*g-a+r ∧ 0≤ -(w-2*g-a+r):=by (om955 wm)
-  have h21: 0≤ 2*r+i-4*v-w:=by (om955 wv)
-  have h22: 0≤ 4*g+4*r-2*e+5*i+2-5*w:=by (om955 wp)
-  have h23: 0≤ -v ∨ 0≤ a-1 ∧ 0≤ 1-a:=by (om955 va iv ii)
-  have h26: 0≤ g-16*(g/16) ∧ 0≤ 15+16*(g/16)-g:=by (om955 ii)
-  have h27: 0≤ y+2:=by (om955 hl)
-  have h28: 0≤ u-4*(u/4) ∧ 0≤ 3-u+4*(u/4):=by (om955 ii)
-  have h29: 0≤ u-4*(u/4)-1 ∨ 0≤ y+1:=by (om955 hu1)
-  have h30: 0≤ y ∨ 0≤ g-9 ∨ 0≤ -u ∨ 0≤ u-4*(u/4)-2 ∨ 0≤ 4*(u/4)-u:=by (om955 hs ge gd0)
+  have h0: 0≤ i:=by clear * - ii;omega
+  have h1: 0≤ i-b:=by clear * - bi;omega
+  have h2: 0≤ b:=by clear * - bn;omega
+  have h3: 0≤ v:=by clear * - vn;omega
+  have h4: 0≤ 1-i-v:=by clear * - iv;omega
+  have h5: 0≤ e:=by clear * - en;omega
+  have h6: 0≤ 1-e:=by clear * - eu;omega
+  have h9: 0≤ 2*k-w-4*v+3*i-b:=by clear * - so;omega
+  have h10: 0≤ a:=by clear * - an;omega
+  have h11: 0≤ r-e-2*((r-e)/2) ∧ 0≤ -(r-e-2*((r-e)/2)):=by clear * - er;omega
+  have h12: 0≤ 2*u-z-k+r-w ∧ 0≤ -(2*u-z-k+r-w):=by clear * - ord zd4;omega
+  have h13: 0≤ D+u-2*(u/2):=by clear * - lo;omega
+  have h14: 0≤ u-2*(u/2) ∧ 0≤ 1-u+2*(u/2):=by clear * - ii;omega
+  have h15: 0≤ D+1:=by clear * - lo;omega
+  have h16: 0≤ g-8:=by clear * - ge gd0;omega
+  have h17: 0≤ g-8*(g/8) ∧ 0≤ -(g-8*(g/8)):=by clear * - gd0;omega
+  have h18: 0≤ z ∧ 0≤ -(z):=by clear * - zz;omega
+  have h19: 0≤ e-v:=by clear * - ve iv ii en;omega
+  have h20: 0≤ w-2*g-a+r ∧ 0≤ -(w-2*g-a+r):=by clear * - wm;omega
+  have h21: 0≤ 2*r+i-4*v-w:=by clear * - wv;omega
+  have h22: 0≤ 4*g+4*r-2*e+5*i+2-5*w:=by clear * - wp;omega
+  have h23: 0≤ -v ∨ 0≤ a-1 ∧ 0≤ 1-a:=by clear * - va iv ii;omega
+  have h26: 0≤ g-16*(g/16) ∧ 0≤ 15+16*(g/16)-g:=by clear * - ii;omega
+  have h27: 0≤ y+2:=by clear * - hl;omega
+  have h28: 0≤ u-4*(u/4) ∧ 0≤ 3-u+4*(u/4):=by clear * - ii;omega
+  have h29: 0≤ u-4*(u/4)-1 ∨ 0≤ y+1:=by clear * - hu1;omega
+  have h30: 0≤ y ∨ 0≤ g-9 ∨ 0≤ -u ∨ 0≤ u-4*(u/4)-2 ∨ 0≤ 4*(u/4)-u:=by clear * - hs ge gd0;omega
   by_contra! bad64
-  have bad: 0≤ -1-(3250*k+2750*r-6000*e-1750*w-2000*g+9884*i-2288*b-7116*v+1250*(2*D)+7116*e+625*(16*(g/16))+2000*y):=by (om955 bad64)
+  have bad: 0≤ -1-(3250*k+2750*r-6000*e-1750*w-2000*g+9884*i-2288*b-7116*v+1250*(2*D)+7116*e+625*(16*(g/16))+2000*y):=by clear * - bad64;omega
   obtain hh0|hh0:=lt_or_ge (g/16) 0
   ·exfalso;linarith only[h16,h26.2,hh0]
   ·obtain hh1|hh1:=lt_or_ge r 13
@@ -663,35 +662,35 @@ theorem uCHL (pol:g=0 → w≤0 ∨ 1 ≤ i ∨ 2≤ a) (src:g=0 → e=1 → i+v
   have avoid:¬(r=1 ∧ w=1):=fun p=>mz g0 p.1 p.2
   have pl:=pol g0
   have sc:=src g0
-  have h0: 0≤ i:=by (om955 ii)
-  have h1: 0≤ i-b:=by (om955 bi)
-  have h2: 0≤ b:=by (om955 bn)
-  have h3: 0≤ v:=by (om955 vn)
-  have h4: 0≤ 1-i-v:=by (om955 iv)
-  have h6: 0≤ 1-e:=by (om955 eu)
-  have h7: 0≤ r:=by (om955 rn)
-  have h8: 0≤ k+i:=by (om955 ki)
-  have h9: 0≤ 2*k-w-4*v+3*i-b:=by (om955 so)
-  have h10: 0≤ a:=by (om955 an)
-  have h11: 0≤ r-e-2*((r-e)/2) ∧ 0≤ -(r-e-2*((r-e)/2)):=by (om955 er)
-  have h12: 0≤ 2*(u-z/2)-k+r-w ∧ 0≤ -(2*(u-z/2)-k+r-w):=by (om955 ord zd4)
-  have h13: 0≤ D+(u-z/2)-2*((u-z/2)/2):=by (om955 lo zd4)
-  have h14: 0≤ (u-z/2)-2*((u-z/2)/2) ∧ 0≤ 1-(u-z/2)+2*((u-z/2)/2):=by (om955 ii)
-  have h15: 0≤ D+1:=by (om955 lo)
-  have h16: 0≤ g ∧ 0≤ -(g):=by (om955 g0)
-  have h17: 0≤ r+i-w:=by (om955 wi)
-  have h18: 0≤ w ∨ 0≤ k+w:=by (om955 zero)
-  have h19: 0≤ -v ∨ 0≤ r-2 ∧ 0≤ -w:=by (om955 z3 iv ii)
-  have h21: 0≤ 2*D+k-r+w ∨ 0≤ 2*D-k+r-w:=by (om955 zl)
-  have h23: 0≤ -r ∨ 0≤ r-2 ∨ 0≤ -w ∨ 0≤ w-2:=by (om955 avoid)
-  have h24: 0≤ k-a-2*g+2*w ∨ 0≤ 2*k-r+2*w:=by (om955 ms)
-  have h26: 0≤ g-16*(g/16) ∧ 0≤ 15+16*(g/16)-g:=by (om955 ii)
-  have h27: 0≤ y:=by (om955 yn)
-  have h28: 0≤ -w ∨ 0≤ i-1 ∨ 0≤ a-2:=by (om955 pl)
-  have h29: 0≤ -e ∨ 0≤ -i-v:=by (om955 sc eu)
-  have h30: 0≤ a-2*(a/2) ∧ 0≤ 1+2*(a/2)-a:=by (om955 ii)
+  have h0: 0≤ i:=by clear * - ii;omega
+  have h1: 0≤ i-b:=by clear * - bi;omega
+  have h2: 0≤ b:=by clear * - bn;omega
+  have h3: 0≤ v:=by clear * - vn;omega
+  have h4: 0≤ 1-i-v:=by clear * - iv;omega
+  have h6: 0≤ 1-e:=by clear * - eu;omega
+  have h7: 0≤ r:=by clear * - rn;omega
+  have h8: 0≤ k+i:=by clear * - ki;omega
+  have h9: 0≤ 2*k-w-4*v+3*i-b:=by clear * - so;omega
+  have h10: 0≤ a:=by clear * - an;omega
+  have h11: 0≤ r-e-2*((r-e)/2) ∧ 0≤ -(r-e-2*((r-e)/2)):=by clear * - er;omega
+  have h12: 0≤ 2*(u-z/2)-k+r-w ∧ 0≤ -(2*(u-z/2)-k+r-w):=by clear * - ord zd4;omega
+  have h13: 0≤ D+(u-z/2)-2*((u-z/2)/2):=by clear * - lo zd4;omega
+  have h14: 0≤ (u-z/2)-2*((u-z/2)/2) ∧ 0≤ 1-(u-z/2)+2*((u-z/2)/2):=by clear * - ii;omega
+  have h15: 0≤ D+1:=by clear * - lo;omega
+  have h16: 0≤ g ∧ 0≤ -(g):=by clear * - g0;omega
+  have h17: 0≤ r+i-w:=by clear * - wi;omega
+  have h18: 0≤ w ∨ 0≤ k+w:=by clear * - zero;omega
+  have h19: 0≤ -v ∨ 0≤ r-2 ∧ 0≤ -w:=by clear * - z3 iv ii;omega
+  have h21: 0≤ 2*D+k-r+w ∨ 0≤ 2*D-k+r-w:=by clear * - zl;omega
+  have h23: 0≤ -r ∨ 0≤ r-2 ∨ 0≤ -w ∨ 0≤ w-2:=by clear * - avoid;omega
+  have h24: 0≤ k-a-2*g+2*w ∨ 0≤ 2*k-r+2*w:=by clear * - ms;omega
+  have h26: 0≤ g-16*(g/16) ∧ 0≤ 15+16*(g/16)-g:=by clear * - ii;omega
+  have h27: 0≤ y:=by clear * - yn;omega
+  have h28: 0≤ -w ∨ 0≤ i-1 ∨ 0≤ a-2:=by clear * - pl;omega
+  have h29: 0≤ -e ∨ 0≤ -i-v:=by clear * - sc eu;omega
+  have h30: 0≤ a-2*(a/2) ∧ 0≤ 1+2*(a/2)-a:=by clear * - ii;omega
   by_contra! bad64
-  have bad: 0≤ -1-(307*k+78*r-255*e-143*w-60*g+770*i-292*b-450*v+40*(2*D)+2*(2*(a/2))+30*(16*(g/16))+4*y):=by (om955 bad64)
+  have bad: 0≤ -1-(307*k+78*r-255*e-143*w-60*g+770*i-292*b-450*v+40*(2*D)+2*(2*(a/2))+30*(16*(g/16))+4*y):=by clear * - bad64;omega
   obtain hh0|hh0:=lt_or_ge (a/2) 0
   ·exfalso;linarith only[h10,h30.2,hh0]
   ·obtain hh1|hh1:=lt_or_ge ((r-e)/2) 0
@@ -828,30 +827,30 @@ theorem uCHL (pol:g=0 → w≤0 ∨ 1 ≤ i ∨ 2≤ a) (src:g=0 → e=1 → i+v
              ·exfalso;linarith only[bad,h0,h1,h12.1,h16.2,h21,h27,h29,h6,h9,hh10,hh11,hh2,hh9]
              ·exfalso;linarith only[bad,h0,h1,h12.2,h16.2,h17,h21,h27,h29,h6,h9,hh11,hh2,hh9]
  rcases ht with ⟨gr,far,fd,wf,wc⟩|⟨kn,lg,vr,un,np,nv0⟩|⟨wm,wv,wp,va⟩
- ·have h0: 0≤ i:=by (om955 ii)
-  have h1: 0≤ i-b:=by (om955 bi)
-  have h3: 0≤ v:=by (om955 vn)
-  have h6: 0≤ 1-e:=by (om955 eu)
-  have h8: 0≤ k+i:=by (om955 ki)
-  have h9: 0≤ 2*k-w-4*v+3*i-b:=by (om955 so)
-  have h10: 0≤ a:=by (om955 an)
-  have h11: 0≤ r-e-2*((r-e)/2) ∧ 0≤ -(r-e-2*((r-e)/2)):=by (om955 er)
-  have h12: 0≤ 2*u-z-k+r-w ∧ 0≤ -(2*u-z-k+r-w):=by (om955 ord zd4)
-  have h13: 0≤ D+u-2*(u/2):=by (om955 lo)
-  have h14: 0≤ u-2*(u/2) ∧ 0≤ 1-u+2*(u/2):=by (om955 ii)
-  have h15: 0≤ D+1:=by (om955 lo)
-  have h16: 0≤ g-8:=by (om955 ge gd0)
-  have h17: 0≤ g-8*(g/8) ∧ 0≤ -(g-8*(g/8)):=by (om955 gd0)
-  have h18: 0≤ z ∧ 0≤ -(z):=by (om955 zz)
-  have h20: 0≤ r-g:=by (om955 gr)
-  have h21: 0≤ w+r-2*g ∨ 0≤ r+i-2*g:=by (om955 far)
-  have h23: 0≤ r+i-w ∨ 0≤ w-2*g-a+r ∧ 0≤ -w+2*g+a-r:=by (om955 wf)
-  have h27: 0≤ g-16*(g/16) ∧ 0≤ 15+16*(g/16)-g:=by (om955 ii)
-  have h28: 0≤ y:=by (om955 yn)
-  have h29: 0≤ -e ∨ 0≤ -a ∨ 0≤ i-1 ∨ 0≤ v-1 ∨ 0≤ y-1:=by (om955 ex ge eu ii vn)
-  have h32: 0≤ a-2*(a/2) ∧ 0≤ 1+2*(a/2)-a:=by (om955 ii)
+ ·have h0: 0≤ i:=by clear * - ii;omega
+  have h1: 0≤ i-b:=by clear * - bi;omega
+  have h3: 0≤ v:=by clear * - vn;omega
+  have h6: 0≤ 1-e:=by clear * - eu;omega
+  have h8: 0≤ k+i:=by clear * - ki;omega
+  have h9: 0≤ 2*k-w-4*v+3*i-b:=by clear * - so;omega
+  have h10: 0≤ a:=by clear * - an;omega
+  have h11: 0≤ r-e-2*((r-e)/2) ∧ 0≤ -(r-e-2*((r-e)/2)):=by clear * - er;omega
+  have h12: 0≤ 2*u-z-k+r-w ∧ 0≤ -(2*u-z-k+r-w):=by clear * - ord zd4;omega
+  have h13: 0≤ D+u-2*(u/2):=by clear * - lo;omega
+  have h14: 0≤ u-2*(u/2) ∧ 0≤ 1-u+2*(u/2):=by clear * - ii;omega
+  have h15: 0≤ D+1:=by clear * - lo;omega
+  have h16: 0≤ g-8:=by clear * - ge gd0;omega
+  have h17: 0≤ g-8*(g/8) ∧ 0≤ -(g-8*(g/8)):=by clear * - gd0;omega
+  have h18: 0≤ z ∧ 0≤ -(z):=by clear * - zz;omega
+  have h20: 0≤ r-g:=by clear * - gr;omega
+  have h21: 0≤ w+r-2*g ∨ 0≤ r+i-2*g:=by clear * - far;omega
+  have h23: 0≤ r+i-w ∨ 0≤ w-2*g-a+r ∧ 0≤ -w+2*g+a-r:=by clear * - wf;omega
+  have h27: 0≤ g-16*(g/16) ∧ 0≤ 15+16*(g/16)-g:=by clear * - ii;omega
+  have h28: 0≤ y:=by clear * - yn;omega
+  have h29: 0≤ -e ∨ 0≤ -a ∨ 0≤ i-1 ∨ 0≤ v-1 ∨ 0≤ y-1:=by clear * - ex ge eu ii vn;omega
+  have h32: 0≤ a-2*(a/2) ∧ 0≤ 1+2*(a/2)-a:=by clear * - ii;omega
   by_contra! bad64
-  have bad: 0≤ -1-(307*k+78*r-255*e-143*w-60*g+770*i-292*b-450*v+40*(2*D)+2*(2*(a/2))+30*(16*(g/16))+4*y):=by (om955 bad64)
+  have bad: 0≤ -1-(307*k+78*r-255*e-143*w-60*g+770*i-292*b-450*v+40*(2*D)+2*(2*(a/2))+30*(16*(g/16))+4*y):=by clear * - bad64;omega
   obtain h21|h21:=h21
   ·obtain hh1|hh1:=lt_or_ge (a/2) 0
    ·exfalso;linarith only[h10,h32.2,hh1]
@@ -884,32 +883,32 @@ theorem uCHL (pol:g=0 → w≤0 ∨ 1 ≤ i ∨ 2≤ a) (src:g=0 → e=1 → i+v
          ·exfalso;linarith only[bad,h0,h1,h15,h17.1,h20,h21,h27.2,h28,h3,h6,h9,hh1,hh8]
        ·exfalso;linarith only[bad,h1,h11.1,h15,h20,h28,h3,h6,h9,hh1,hh2,hh3,hh4,hh5]
   ·exfalso;linarith only[bad,h0,h1,h10,h15,h16,h21,h27.2,h28,h3,h32.2,h6,h8,h9]
- ·have h0: 0≤ i:=by (om955 ii)
-  have h1: 0≤ i-b:=by (om955 bi)
-  have h2: 0≤ b:=by (om955 bn)
-  have h3: 0≤ v:=by (om955 vn)
-  have h4: 0≤ 1-i-v:=by (om955 iv)
-  have h6: 0≤ 1-e:=by (om955 eu)
-  have h7: 0≤ r:=by (om955 rn)
-  have h8: 0≤ k+i:=by (om955 ki)
-  have h9: 0≤ 2*k-w-4*v+3*i-b:=by (om955 so)
-  have h10: 0≤ a:=by (om955 an)
-  have h11: 0≤ r-e-2*((r-e)/2) ∧ 0≤ -(r-e-2*((r-e)/2)):=by (om955 er)
-  have h16: 0≤ g-8:=by (om955 ge gd0)
-  have h17: 0≤ g-8*(g/8) ∧ 0≤ -(g-8*(g/8)):=by (om955 gd0)
-  have h19: 0≤ e-v:=by (om955 ve iv ii en)
-  have h20: 0≤ k-r+w ∧ 0≤ -(k-r+w):=by (om955 kn)
-  have h23: 0≤ -v ∨ 0≤ r-2:=by (om955 vr iv ii)
-  have h24: 0≤ 2*n-a-2*g+w+r ∨ 0≤ 4*n-2*g+r+i:=by (om955 nv0)
-  have h25: 0≤ r+i-g+2*D:=by (om955 lg)
-  have h29: 0≤ g-16*(g/16) ∧ 0≤ 15+16*(g/16)-g:=by (om955 ii)
-  have h30: 0≤ y:=by (om955 yn)
-  have h34: 0≤ g-9 ∨ 0≤ D-2:=by (om955 hf zz un np ge gd0)
-  have h35: 0≤ g-9 ∨ 0≤ 3-n ∨ 0≤ D-6:=by (om955 hf zz un np ge gd0)
-  have h36: 0≤ a-2*(a/2) ∧ 0≤ 1+2*(a/2)-a:=by (om955 ii)
-  have h37: 0≤ D-2*(D/2) ∧ 0≤ -(D-2*(D/2)):=by (om955 evD un)
+ ·have h0: 0≤ i:=by clear * - ii;omega
+  have h1: 0≤ i-b:=by clear * - bi;omega
+  have h2: 0≤ b:=by clear * - bn;omega
+  have h3: 0≤ v:=by clear * - vn;omega
+  have h4: 0≤ 1-i-v:=by clear * - iv;omega
+  have h6: 0≤ 1-e:=by clear * - eu;omega
+  have h7: 0≤ r:=by clear * - rn;omega
+  have h8: 0≤ k+i:=by clear * - ki;omega
+  have h9: 0≤ 2*k-w-4*v+3*i-b:=by clear * - so;omega
+  have h10: 0≤ a:=by clear * - an;omega
+  have h11: 0≤ r-e-2*((r-e)/2) ∧ 0≤ -(r-e-2*((r-e)/2)):=by clear * - er;omega
+  have h16: 0≤ g-8:=by clear * - ge gd0;omega
+  have h17: 0≤ g-8*(g/8) ∧ 0≤ -(g-8*(g/8)):=by clear * - gd0;omega
+  have h19: 0≤ e-v:=by clear * - ve iv ii en;omega
+  have h20: 0≤ k-r+w ∧ 0≤ -(k-r+w):=by clear * - kn;omega
+  have h23: 0≤ -v ∨ 0≤ r-2:=by clear * - vr iv ii;omega
+  have h24: 0≤ 2*n-a-2*g+w+r ∨ 0≤ 4*n-2*g+r+i:=by clear * - nv0;omega
+  have h25: 0≤ r+i-g+2*D:=by clear * - lg;omega
+  have h29: 0≤ g-16*(g/16) ∧ 0≤ 15+16*(g/16)-g:=by clear * - ii;omega
+  have h30: 0≤ y:=by clear * - yn;omega
+  have h34: 0≤ g-9 ∨ 0≤ D-2:=by clear * - hf zz un np ge gd0;omega
+  have h35: 0≤ g-9 ∨ 0≤ 3-n ∨ 0≤ D-6:=by clear * - hf zz un np ge gd0;omega
+  have h36: 0≤ a-2*(a/2) ∧ 0≤ 1+2*(a/2)-a:=by clear * - ii;omega
+  have h37: 0≤ D-2*(D/2) ∧ 0≤ -(D-2*(D/2)):=by clear * - evD un;omega
   by_contra! bad64
-  have bad: 0≤ -1-(307*k+78*r-255*e-143*w-60*g+770*i-292*b-450*v+40*(2*D)+2*(2*(a/2))+30*(16*(g/16))+4*y):=by (om955 bad64)
+  have bad: 0≤ -1-(307*k+78*r-255*e-143*w-60*g+770*i-292*b-450*v+40*(2*D)+2*(2*(a/2))+30*(16*(g/16))+4*y):=by clear * - bad64;omega
   obtain hh0|hh0:=lt_or_ge (a/2) 0
   ·exfalso;linarith only[h10,h36.2,hh0]
   ·obtain hh1|hh1:=lt_or_ge (g/16) 0
@@ -1470,34 +1469,34 @@ theorem uCHL (pol:g=0 → w≤0 ∨ 1 ≤ i ∨ 2≤ a) (src:g=0 → e=1 → i+v
                  ·obtain hh19|hh19:=lt_or_ge (g/16) 2
                   ·exfalso;linarith only[h17.1,h29.2,hh17,hh19]
                   ·exfalso;linarith only[bad,h1,h20.2,h25,h29.2,h30,h4,h6,h9,hh0,hh14,hh19,hh4]
- ·have h0: 0≤ i:=by (om955 ii)
-  have h1: 0≤ i-b:=by (om955 bi)
-  have h2: 0≤ b:=by (om955 bn)
-  have h3: 0≤ v:=by (om955 vn)
-  have h4: 0≤ 1-i-v:=by (om955 iv)
-  have h6: 0≤ 1-e:=by (om955 eu)
-  have h9: 0≤ 2*k-w-4*v+3*i-b:=by (om955 so)
-  have h10: 0≤ a:=by (om955 an)
-  have h11: 0≤ r-e-2*((r-e)/2) ∧ 0≤ -(r-e-2*((r-e)/2)):=by (om955 er)
-  have h12: 0≤ 2*u-z-k+r-w ∧ 0≤ -(2*u-z-k+r-w):=by (om955 ord zd4)
-  have h13: 0≤ D+u-2*(u/2):=by (om955 lo)
-  have h14: 0≤ u-2*(u/2) ∧ 0≤ 1-u+2*(u/2):=by (om955 ii)
-  have h15: 0≤ D+1:=by (om955 lo)
-  have h16: 0≤ g-8:=by (om955 ge gd0)
-  have h17: 0≤ g-8*(g/8) ∧ 0≤ -(g-8*(g/8)):=by (om955 gd0)
-  have h18: 0≤ z ∧ 0≤ -(z):=by (om955 zz)
-  have h20: 0≤ w-2*g-a+r ∧ 0≤ -(w-2*g-a+r):=by (om955 wm)
-  have h21: 0≤ 2*r+i-4*v-w:=by (om955 wv)
-  have h22: 0≤ 4*g+4*r-2*e+5*i+2-5*w:=by (om955 wp)
-  have h23: 0≤ -v ∨ 0≤ a-1 ∧ 0≤ 1-a:=by (om955 va iv ii)
-  have h26: 0≤ g-16*(g/16) ∧ 0≤ 15+16*(g/16)-g:=by (om955 ii)
-  have h27: 0≤ y:=by (om955 yn)
-  have h28: 0≤ -e ∨ 0≤ -a ∨ 0≤ i-1 ∨ 0≤ v-1 ∨ 0≤ y-1:=by (om955 ex ge eu ii vn)
-  have h29: 0≤ u-4*(u/4) ∧ 0≤ 3-u+4*(u/4):=by (om955 ii)
-  have h30: 0≤ g-9 ∨ 0≤ u-4*(u/4)-1 ∨ 0≤ D-2:=by (om955 rise zz ge gd0)
-  have h31: 0≤ a-2*(a/2) ∧ 0≤ 1+2*(a/2)-a:=by (om955 ii)
+ ·have h0: 0≤ i:=by clear * - ii;omega
+  have h1: 0≤ i-b:=by clear * - bi;omega
+  have h2: 0≤ b:=by clear * - bn;omega
+  have h3: 0≤ v:=by clear * - vn;omega
+  have h4: 0≤ 1-i-v:=by clear * - iv;omega
+  have h6: 0≤ 1-e:=by clear * - eu;omega
+  have h9: 0≤ 2*k-w-4*v+3*i-b:=by clear * - so;omega
+  have h10: 0≤ a:=by clear * - an;omega
+  have h11: 0≤ r-e-2*((r-e)/2) ∧ 0≤ -(r-e-2*((r-e)/2)):=by clear * - er;omega
+  have h12: 0≤ 2*u-z-k+r-w ∧ 0≤ -(2*u-z-k+r-w):=by clear * - ord zd4;omega
+  have h13: 0≤ D+u-2*(u/2):=by clear * - lo;omega
+  have h14: 0≤ u-2*(u/2) ∧ 0≤ 1-u+2*(u/2):=by clear * - ii;omega
+  have h15: 0≤ D+1:=by clear * - lo;omega
+  have h16: 0≤ g-8:=by clear * - ge gd0;omega
+  have h17: 0≤ g-8*(g/8) ∧ 0≤ -(g-8*(g/8)):=by clear * - gd0;omega
+  have h18: 0≤ z ∧ 0≤ -(z):=by clear * - zz;omega
+  have h20: 0≤ w-2*g-a+r ∧ 0≤ -(w-2*g-a+r):=by clear * - wm;omega
+  have h21: 0≤ 2*r+i-4*v-w:=by clear * - wv;omega
+  have h22: 0≤ 4*g+4*r-2*e+5*i+2-5*w:=by clear * - wp;omega
+  have h23: 0≤ -v ∨ 0≤ a-1 ∧ 0≤ 1-a:=by clear * - va iv ii;omega
+  have h26: 0≤ g-16*(g/16) ∧ 0≤ 15+16*(g/16)-g:=by clear * - ii;omega
+  have h27: 0≤ y:=by clear * - yn;omega
+  have h28: 0≤ -e ∨ 0≤ -a ∨ 0≤ i-1 ∨ 0≤ v-1 ∨ 0≤ y-1:=by clear * - ex ge eu ii vn;omega
+  have h29: 0≤ u-4*(u/4) ∧ 0≤ 3-u+4*(u/4):=by clear * - ii;omega
+  have h30: 0≤ g-9 ∨ 0≤ u-4*(u/4)-1 ∨ 0≤ D-2:=by clear * - rise zz ge gd0;omega
+  have h31: 0≤ a-2*(a/2) ∧ 0≤ 1+2*(a/2)-a:=by clear * - ii;omega
   by_contra! bad64
-  have bad: 0≤ -1-(307*k+78*r-255*e-143*w-60*g+770*i-292*b-450*v+40*(2*D)+2*(2*(a/2))+30*(16*(g/16))+4*y):=by (om955 bad64)
+  have bad: 0≤ -1-(307*k+78*r-255*e-143*w-60*g+770*i-292*b-450*v+40*(2*D)+2*(2*(a/2))+30*(16*(g/16))+4*y):=by clear * - bad64;omega
   obtain hh0|hh0:=lt_or_ge (a/2) 0
   ·exfalso;linarith only[h10,h31.2,hh0]
   ·obtain hh1|hh1:=lt_or_ge (g/16) 0

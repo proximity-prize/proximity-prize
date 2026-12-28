@@ -1,5 +1,4 @@
 import ProximityPrize.SubmissionBinaryLower.BetaLocal0Step63
-local macro "om955" xs:ident* : tactic => `(tactic| (clear * - $xs*; omega))
 set_option Elab.async false
 set_option linter.all false
 section ProofsBetaTapeOne70
@@ -10,7 +9,7 @@ set_option maxHeartbeats 12500000
 private theorem uDJb {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 0 5 a H ρ τ y t φ i m) (dv:(1:ℤ)∣τ)
  (info:EarlyInfo68 j a ρ τ y t φ) (lev:True) :
- 0  ≤  315536*((8*a+20*ρ-8*τ))+1475712*(H)-195726*(y)-1468734*(τ)+2779415*((ucQ 1 τ))+56791*(i)+224671*(m)-1003588*((a%2))+6291243:=by
+ 0  ≤  315536*((8*a+20*ρ-8*τ))+1475712*(H)-190726*(y)-1473322*(τ)+2761709*((ucQ 1 τ))+56791*(i)+224671*(m)-1003588*((a%2))+6291243:=by
  have ha:=s.ha
  have mn:=s.mn
  have hn:=s.nn
@@ -22,27 +21,27 @@ private theorem uDJb {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  have f0 : 0 ≤ (8*a+20*ρ-8*τ)-8*a-20*ρ+8*τ ∧ 0 ≤ -((8*a+20*ρ-8*τ)-8*a-20*ρ+8*τ) := by omega
  have f1 : 0 ≤ (a+y+ρ-2*τ)-a-y-ρ+2*τ ∧ 0 ≤ -((a+y+ρ-2*τ)-a-y-ρ+2*τ) := by omega
  have f4 : 0 ≤ (a%2) ∧ 0 ≤ 1-(a%2) := by omega
- have f5 : 0 ≤ a-(a%2) := by (om955 ha)
- have f7 : 0 ≤ a := by (om955 ha)
- have f9 : 0 ≤ i := by (om955 hn)
- have f10 : 0 ≤ m := by (om955 mn)
+ have f5 : 0 ≤ a-(a%2) := by clear * - ha;omega
+ have f7 : 0 ≤ a := by clear * - ha;omega
+ have f9 : 0 ≤ i := by clear * - hn;omega
+ have f10 : 0 ≤ m := by clear * - mn;omega
  have f11 : 0 ≤ (τ)-2*(τ/2) ∧ 0 ≤ 1-(τ)+2*(τ/2) := by omega
  have f12 : 0 ≤ (ρ)-2*(ρ/2) ∧ 0 ≤ 1-(ρ)+2*(ρ/2) := by omega
- have f13 : 0 ≤ H+1 := by (om955 mh)
- have f14 : 0 ≤ (8*a+20*ρ-8*τ)+12 := by (om955 d)
+ have f13 : 0 ≤ H+1 := by clear * - mh;omega
+ have f14 : 0 ≤ (8*a+20*ρ-8*τ)+12 := by clear * - d;omega
  have f15 : 0 ≤ (ucQ 1 τ) := by unfold ucQ;split_ifs <;> omega
  have f16 : 0 ≤ (ucQ 1 τ)-τ+1 := by unfold ucQ;split_ifs <;> omega
  have f18 : 0 ≤ y ∧ 0 ≤ 1-y := by clear * - hy;split_ifs at hy <;> omega
  have f19 : 0 ≤ -τ ∧ 0 ≤ -y ∨ 0 ≤ τ-1 ∧ 0 ≤ y-1 := by clear * - hy;split_ifs at hy <;> omega
- have f20 : 0 ≤ -τ ∨ 0 ≤ (8*a+20*ρ-8*τ)+4*H-4*a+16 ∨ 0 ≤ (8*a+20*ρ-8*τ)-a-16*τ-3*H+13 ∨ 0 ≤ (8*a+20*ρ-8*τ)-3*a-32*τ+20 := by (om955 hp)
- have f21 : 0 ≤ τ-1 ∨ 0 ≤ (8*a+20*ρ-8*τ)-a+13 := by (om955 pol)
- have f22 : 0 ≤ -τ ∨ 0 ≤ (8*a+20*ρ-8*τ)-a ∨ 0 ≤ (8*a+20*ρ-8*τ)-4*a+4*H+(16) := by (om955 pol)
+ have f20 : 0 ≤ -τ ∨ 0 ≤ (8*a+20*ρ-8*τ)+4*H-4*a+16 ∨ 0 ≤ (8*a+20*ρ-8*τ)-a-16*τ-3*H+13 ∨ 0 ≤ (8*a+20*ρ-8*τ)-3*a-32*τ+20 := by clear * - hp;omega
+ have f21 : 0 ≤ τ-1 ∨ 0 ≤ (8*a+20*ρ-8*τ)-a+13 := by clear * - pol;omega
+ have f22 : 0 ≤ -τ ∨ 0 ≤ (8*a+20*ρ-8*τ)-a ∨ 0 ≤ (8*a+20*ρ-8*τ)-4*a+4*H+(16) := by clear * - pol;omega
  have f98 : 0 ≤ (ucQ 1 τ) := by have hh:=s.ht;clear * - hh;unfold ucQ;split_ifs <;> omega
- have f111 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ a+H+y-2*t := by have xx:=s.intt;(om955 xx)
+ have f111 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ a+H+y-2*t := by have xx:=s.intt;clear * - xx; omega
  have f112 : 0 ≤ τ := by exact s.ht
  have f102 : 0 ≤ 1-τ ∨ 0 ≤ τ-3 ∨ 0 ≤ (ucQ 1 τ)-τ := by have hh:=s.ht;clear * - hh;unfold ucQ;split_ifs <;> omega
  by_contra! bad64
- have bad : 0 ≤ -1-(315536*((8*a+20*ρ-8*τ))+1475712*(H)-195726*(y)-1468734*(τ)+2779415*((ucQ 1 τ))+56791*(i)+224671*(m)-1003588*((a%2))+6291243) := by (om955 bad64)
+ have bad : 0 ≤ -1-(315536*((8*a+20*ρ-8*τ))+1475712*(H)-190726*(y)-1473322*(τ)+2761709*((ucQ 1 τ))+56791*(i)+224671*(m)-1003588*((a%2))+6291243) := by clear * - bad64;omega
  obtain f19|f19:=f19
  ·linarith only[bad,f10,f13,f14,f15,f19,f4,f9]
  ·obtain hh1|hh1:=lt_or_ge ρ 0
@@ -55,7 +54,7 @@ private theorem uDJb {j:ℕ} {a H ρ τ y t φ i m:ℤ}
 private theorem uDJc {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 1 5 a H ρ τ y t φ i m) (dv:(1:ℤ)∣τ)
  (info:EarlyInfo68 j a ρ τ y t φ) (lev:True) :
- 0  ≤  315536*((8*a+20*ρ-8*τ))+1475712*(H)-195726*(y)-1468734*(τ)+2779415*((ucQ 1 τ))+56791*(i)+224671*(m)-1003588*((a%2))+3002490:=by
+ 0  ≤  315536*((8*a+20*ρ-8*τ))+1475712*(H)-190726*(y)-1473322*(τ)+2761709*((ucQ 1 τ))+56791*(i)+224671*(m)-1003588*((a%2))+3002490:=by
  have ha:=s.ha
  have ht:=s.ht
  have mn:=s.mn
@@ -71,31 +70,31 @@ private theorem uDJc {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  have f2 : 0 ≤ (8*a+20*ρ-8*τ)-4*(2*a+5*ρ-2*τ) ∧ 0 ≤ -((8*a+20*ρ-8*τ)-4*(2*a+5*ρ-2*τ)) := by omega
  have f3 : 0 ≤ (a%2)-a+2*(a/2) ∧ 0 ≤ -((a%2)-a+2*(a/2)) := by omega
  have f4 : 0 ≤ (a%2) ∧ 0 ≤ 1-(a%2) := by omega
- have f5 : 0 ≤ a-(a%2) := by (om955 ha)
- have f6 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ -(2*t-a-H-y) := by (om955 tt0)
- have f7 : 0 ≤ a := by (om955 ha)
- have f8 : 0 ≤ τ := by (om955 ht)
- have f9 : 0 ≤ i := by (om955 hn)
- have f10 : 0 ≤ m := by (om955 mn)
+ have f5 : 0 ≤ a-(a%2) := by clear * - ha;omega
+ have f6 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ -(2*t-a-H-y) := by clear * - tt0;omega
+ have f7 : 0 ≤ a := by clear * - ha;omega
+ have f8 : 0 ≤ τ := by clear * - ht;omega
+ have f9 : 0 ≤ i := by clear * - hn;omega
+ have f10 : 0 ≤ m := by clear * - mn;omega
  have f11 : 0 ≤ (τ)-2*(τ/2) ∧ 0 ≤ 1-(τ)+2*(τ/2) := by omega
- have f13 : 0 ≤ H+1 := by (om955 mh)
- have f14 : 0 ≤ (8*a+20*ρ-8*τ)+8 := by (om955 d)
+ have f13 : 0 ≤ H+1 := by clear * - mh;omega
+ have f14 : 0 ≤ (8*a+20*ρ-8*τ)+8 := by clear * - d;omega
  have f15 : 0 ≤ (ucQ 1 τ) := by unfold ucQ;split_ifs <;> omega
  have f16 : 0 ≤ (ucQ 1 τ)-τ+1 := by unfold ucQ;split_ifs <;> omega
  have f17 : 0 ≤ 1-τ ∨ 0 ≤ τ-3 ∨ 0 ≤ (ucQ 1 τ)-τ := by unfold ucQ;split_ifs <;> omega
  have f18 : 0 ≤ y ∧ 0 ≤ 1-y := by clear * - hy;split_ifs at hy <;> omega
  have f19 : 0 ≤ -τ ∧ 0 ≤ -y ∨ 0 ≤ τ-1 ∧ 0 ≤ y-1 := by clear * - hy;split_ifs at hy <;> omega
- have f20 : 0 ≤ -τ ∨ 0 ≤ (8*a+20*ρ-8*τ)+4*H-4*a+12 ∨ 0 ≤ (8*a+20*ρ-8*τ)-a-16*τ-3*H+11 ∨ 0 ≤ (8*a+20*ρ-8*τ)-3*a-32*τ+15 := by (om955 hp)
- have f21 : 0 ≤ τ-1 ∨ 0 ≤ (8*a+20*ρ-8*τ)-a+11 := by (om955 pol)
- have f22 : 0 ≤ -τ ∨ 0 ≤ (8*a+20*ρ-8*τ)-a ∨ 0 ≤ (8*a+20*ρ-8*τ)-4*a+4*H+(12) := by (om955 pol)
- have f25 : 0 ≤ (8*a+20*ρ-8*τ)+7 ∨ 0 ≤ H-a-1 ∧ 0 ≤ τ-1 := by (om955 d pos)
- have f26 : 0 ≤ (8*a+20*ρ-8*τ)-(-3) ∨ 0 ≤ (-5)-(8*a+20*ρ-8*τ) ∨ 0 ≤ τ-(1) ∨ 0 ≤ (-1)-τ ∨ 0 ≤ a-(8) ∨ 0 ≤ (6)-a ∨ 0 ≤ H-5 := by (om955 first)
+ have f20 : 0 ≤ -τ ∨ 0 ≤ (8*a+20*ρ-8*τ)+4*H-4*a+12 ∨ 0 ≤ (8*a+20*ρ-8*τ)-a-16*τ-3*H+11 ∨ 0 ≤ (8*a+20*ρ-8*τ)-3*a-32*τ+15 := by clear * - hp;omega
+ have f21 : 0 ≤ τ-1 ∨ 0 ≤ (8*a+20*ρ-8*τ)-a+11 := by clear * - pol;omega
+ have f22 : 0 ≤ -τ ∨ 0 ≤ (8*a+20*ρ-8*τ)-a ∨ 0 ≤ (8*a+20*ρ-8*τ)-4*a+4*H+(12) := by clear * - pol;omega
+ have f25 : 0 ≤ (8*a+20*ρ-8*τ)+7 ∨ 0 ≤ H-a-1 ∧ 0 ≤ τ-1 := by clear * - d pos;omega
+ have f26 : 0 ≤ (8*a+20*ρ-8*τ)-(-3) ∨ 0 ≤ (-5)-(8*a+20*ρ-8*τ) ∨ 0 ≤ τ-(1) ∨ 0 ≤ (-1)-τ ∨ 0 ≤ a-(8) ∨ 0 ≤ (6)-a ∨ 0 ≤ H-5 := by clear * - first;omega
  have f98 : 0 ≤ (ucQ 1 τ) := by have hh:=s.ht;clear * - hh;unfold ucQ;split_ifs <;> omega
- have f111 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ a+H+y-2*t := by have xx:=s.intt;(om955 xx)
+ have f111 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ a+H+y-2*t := by have xx:=s.intt;clear * - xx; omega
  have f112 : 0 ≤ τ := by exact s.ht
  have f102 : 0 ≤ 1-τ ∨ 0 ≤ τ-3 ∨ 0 ≤ (ucQ 1 τ)-τ := by have hh:=s.ht;clear * - hh;unfold ucQ;split_ifs <;> omega
  by_contra! bad64
- have bad : 0 ≤ -1-(315536*((8*a+20*ρ-8*τ))+1475712*(H)-195726*(y)-1468734*(τ)+2779415*((ucQ 1 τ))+56791*(i)+224671*(m)-1003588*((a%2))+3002490) := by (om955 bad64)
+ have bad : 0 ≤ -1-(315536*((8*a+20*ρ-8*τ))+1475712*(H)-190726*(y)-1473322*(τ)+2761709*((ucQ 1 τ))+56791*(i)+224671*(m)-1003588*((a%2))+3002490) := by clear * - bad64;omega
  obtain f19|f19:=f19
  ·obtain f25|f25:=f25
   ·obtain hh2|hh2:=lt_or_ge H 0
@@ -172,7 +171,7 @@ private theorem uDJc {j:ℕ} {a H ρ τ y t φ i m:ℤ}
 private theorem uDJd {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 2 5 a H ρ τ y t φ i m) (dv:(1:ℤ)∣τ)
  (info:EarlyInfo68 j a ρ τ y t φ) (lev:True) :
- 0  ≤  315536*((8*a+20*ρ-8*τ))+1475712*(H)-195726*(y)-1468734*(τ)+2779415*((ucQ 1 τ))+56791*(i)+224671*(m)-1003588*((a%2))-283376*(if (1:ℤ) ≤ a then (1:ℤ) else 0)+0:=by
+ 0  ≤  315536*((8*a+20*ρ-8*τ))+1475712*(H)-190726*(y)-1473322*(τ)+2761709*((ucQ 1 τ))+56791*(i)+224671*(m)-1003588*((a%2))-283376*(if (1:ℤ) ≤ a then (1:ℤ) else 0)+0:=by
  have ha:=s.ha
  have mn:=s.mn
  have hn:=s.nn
@@ -184,26 +183,26 @@ private theorem uDJd {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  have f2 : 0 ≤ (8*a+20*ρ-8*τ)-4*(2*a+5*ρ-2*τ) ∧ 0 ≤ -((8*a+20*ρ-8*τ)-4*(2*a+5*ρ-2*τ)) := by omega
  have f3 : 0 ≤ (a%2)-a+2*(a/2) ∧ 0 ≤ -((a%2)-a+2*(a/2)) := by omega
  have f4 : 0 ≤ (a%2) ∧ 0 ≤ 1-(a%2) := by omega
- have f5 : 0 ≤ a-(a%2) := by (om955 ha)
- have f7 : 0 ≤ a := by (om955 ha)
- have f9 : 0 ≤ i := by (om955 hn)
- have f10 : 0 ≤ m := by (om955 mn)
- have f13 : 0 ≤ H := by (om955 mh)
- have f14 : 0 ≤ (8*a+20*ρ-8*τ) := by (om955 d)
+ have f5 : 0 ≤ a-(a%2) := by clear * - ha;omega
+ have f7 : 0 ≤ a := by clear * - ha;omega
+ have f9 : 0 ≤ i := by clear * - hn;omega
+ have f10 : 0 ≤ m := by clear * - mn;omega
+ have f13 : 0 ≤ H := by clear * - mh;omega
+ have f14 : 0 ≤ (8*a+20*ρ-8*τ) := by clear * - d;omega
  have f15 : 0 ≤ (ucQ 1 τ) := by unfold ucQ;split_ifs <;> omega
  have f16 : 0 ≤ (ucQ 1 τ)-τ+1 := by unfold ucQ;split_ifs <;> omega
  have f18 : 0 ≤ y ∧ 0 ≤ 1-y := by clear * - hy;split_ifs at hy <;> omega
  have f19 : 0 ≤ -τ ∧ 0 ≤ -y ∨ 0 ≤ τ-1 ∧ 0 ≤ y-1 := by clear * - hy;split_ifs at hy <;> omega
- have f20 : 0 ≤ -τ ∨ 0 ≤ (8*a+20*ρ-8*τ)+4*H-4*a+(-4) ∨ 0 ≤ (8*a+20*ρ-8*τ)-a-16*τ-3*H+3 ∨ 0 ≤ (8*a+20*ρ-8*τ)-3*a-32*τ+5 := by (om955 hp)
- have f23 : 0 ≤ (8*a+20*ρ-8*τ)-a+0 ∨ 0 ≤ (8*a+20*ρ-8*τ)-4*a+4*H+(-4) := by (om955 pol)
+ have f20 : 0 ≤ -τ ∨ 0 ≤ (8*a+20*ρ-8*τ)+4*H-4*a+(-4) ∨ 0 ≤ (8*a+20*ρ-8*τ)-a-16*τ-3*H+3 ∨ 0 ≤ (8*a+20*ρ-8*τ)-3*a-32*τ+5 := by clear * - hp;omega
+ have f23 : 0 ≤ (8*a+20*ρ-8*τ)-a+0 ∨ 0 ≤ (8*a+20*ρ-8*τ)-4*a+4*H+(-4) := by clear * - pol;omega
  have f25 : 0 ≤ -a ∧ 0 ≤ -(if (1:ℤ) ≤ a then (1:ℤ) else 0) ∨ 0 ≤ a-1 ∧ 0 ≤ (if (1:ℤ) ≤ a then (1:ℤ) else 0)-1 ∧ 0 ≤ 1-(if (1:ℤ) ≤ a then (1:ℤ) else 0) := by split_ifs <;> omega
  have f26 : 0 ≤ 1-(if (1:ℤ) ≤ a then (1:ℤ) else 0) := by split_ifs <;> omega
  have f98 : 0 ≤ (ucQ 1 τ) := by have hh:=s.ht;clear * - hh;unfold ucQ;split_ifs <;> omega
- have f111 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ a+H+y-2*t := by have xx:=s.intt;(om955 xx)
+ have f111 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ a+H+y-2*t := by have xx:=s.intt;clear * - xx; omega
  have f112 : 0 ≤ τ := by exact s.ht
  have f102 : 0 ≤ 1-τ ∨ 0 ≤ τ-3 ∨ 0 ≤ (ucQ 1 τ)-τ := by have hh:=s.ht;clear * - hh;unfold ucQ;split_ifs <;> omega
  by_contra! bad64
- have bad : 0 ≤ -1-(315536*((8*a+20*ρ-8*τ))+1475712*(H)-195726*(y)-1468734*(τ)+2779415*((ucQ 1 τ))+56791*(i)+224671*(m)-1003588*((a%2))-283376*(if (1:ℤ) ≤ a then (1:ℤ) else 0)+0) := by (om955 bad64)
+ have bad : 0 ≤ -1-(315536*((8*a+20*ρ-8*τ))+1475712*(H)-190726*(y)-1473322*(τ)+2761709*((ucQ 1 τ))+56791*(i)+224671*(m)-1003588*((a%2))-283376*(if (1:ℤ) ≤ a then (1:ℤ) else 0)+0) := by clear * - bad64;omega
  obtain f25|f25:=f25
  ·obtain f19|f19:=f19
   ·linarith only[bad,f10,f13,f14,f15,f19,f25,f5,f9]
@@ -253,7 +252,7 @@ private theorem uDJd {j:ℕ} {a H ρ τ y t φ i m:ℤ}
 private theorem uDJe {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 3 5 a H ρ τ y t φ i m) (dv:(1:ℤ)∣τ)
  (info:EarlyInfo68 j a ρ τ y t φ) (lev:True) :
- 0  ≤  315536*((8*a+20*ρ-8*τ))+1475712*(H)-195726*(y)-1468734*(τ)+2779415*((ucQ 1 τ))+56791*(i)+224671*(m)-1003588*((a%2))-3936928:=by
+ 0  ≤  315536*((8*a+20*ρ-8*τ))+1475712*(H)-190726*(y)-1473322*(τ)+2761709*((ucQ 1 τ))+56791*(i)+224671*(m)-1003588*((a%2))-3936928:=by
  have ha:=s.ha
  have mn:=s.mn
  have hn:=s.nn
@@ -262,19 +261,19 @@ private theorem uDJe {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  obtain ⟨d,sim,tr⟩:=s.tri rfl
  have f0 : 0 ≤ (8*a+20*ρ-8*τ)-8*a-20*ρ+8*τ ∧ 0 ≤ -((8*a+20*ρ-8*τ)-8*a-20*ρ+8*τ) := by omega
  have f4 : 0 ≤ (a%2) ∧ 0 ≤ 1-(a%2) := by omega
- have f5 : 0 ≤ a-(a%2) := by (om955 ha)
- have f9 : 0 ≤ i := by (om955 hn)
- have f10 : 0 ≤ m := by (om955 mn)
- have f13 : 0 ≤ H := by (om955 mh)
- have f14 : 0 ≤ (8*a+20*ρ-8*τ)-16 := by (om955 d)
+ have f5 : 0 ≤ a-(a%2) := by clear * - ha;omega
+ have f9 : 0 ≤ i := by clear * - hn;omega
+ have f10 : 0 ≤ m := by clear * - mn;omega
+ have f13 : 0 ≤ H := by clear * - mh;omega
+ have f14 : 0 ≤ (8*a+20*ρ-8*τ)-16 := by clear * - d;omega
  have f15 : 0 ≤ (ucQ 1 τ) := by unfold ucQ;split_ifs <;> omega
  have f16 : 0 ≤ (ucQ 1 τ)-τ+1 := by unfold ucQ;split_ifs <;> omega
  have f17 : 0 ≤ 1-τ ∨ 0 ≤ τ-3 ∨ 0 ≤ (ucQ 1 τ)-τ := by unfold ucQ;split_ifs <;> omega
  have f18 : 0 ≤ y ∧ 0 ≤ 1-y := by clear * - hy;split_ifs at hy <;> omega
  have f19 : 0 ≤ -τ ∧ 0 ≤ -y ∨ 0 ≤ τ-1 ∧ 0 ≤ y-1 := by clear * - hy;split_ifs at hy <;> omega
- have f21 : 0 ≤ a-1 ∧ 0 ≤ -(a-1) := by (om955 sim)
+ have f21 : 0 ≤ a-1 ∧ 0 ≤ -(a-1) := by clear * - sim;omega
  have f98 : 0 ≤ (ucQ 1 τ) := by have hh:=s.ht;clear * - hh;unfold ucQ;split_ifs <;> omega
- have f111 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ a+H+y-2*t := by have xx:=s.intt;(om955 xx)
+ have f111 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ a+H+y-2*t := by have xx:=s.intt;clear * - xx; omega
  have f112 : 0 ≤ τ := by exact s.ht
  have f117 : 0 ≤ -τ ∨ 0 ≤ τ-2 ∨ 0 ≤ -ρ ∨ 0 ≤ ρ-2 ∨ 0 ≤ H-1 := by
   obtain ⟨θ,γ,u,B⟩:=s.node63 (by decide)
@@ -291,7 +290,7 @@ private theorem uDJe {j:ℕ} {a H ρ τ y t φ i m:ℤ}
   omega
  have f102 : 0 ≤ 1-τ ∨ 0 ≤ τ-3 ∨ 0 ≤ (ucQ 1 τ)-τ := by have hh:=s.ht;clear * - hh;unfold ucQ;split_ifs <;> omega
  by_contra! bad64
- have bad : 0 ≤ -1-(315536*((8*a+20*ρ-8*τ))+1475712*(H)-195726*(y)-1468734*(τ)+2779415*((ucQ 1 τ))+56791*(i)+224671*(m)-1003588*((a%2))-3936928) := by (om955 bad64)
+ have bad : 0 ≤ -1-(315536*((8*a+20*ρ-8*τ))+1475712*(H)-190726*(y)-1473322*(τ)+2761709*((ucQ 1 τ))+56791*(i)+224671*(m)-1003588*((a%2))-3936928) := by clear * - bad64;omega
  obtain f19|f19:=f19
  ·linarith only[bad,f10,f13,f14,f15,f19,f4,f9]
  ·obtain f117|f117|f117|f117|f117:=f117
@@ -309,7 +308,7 @@ private theorem uDJe {j:ℕ} {a H ρ τ y t φ i m:ℤ}
 private theorem uDJf {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 4 5 a H ρ τ y t φ i m) (dv:(1:ℤ)∣τ)
  (info:EarlyInfo68 j a ρ τ y t φ) (lev:True) :
- 0  ≤  315536*((8*a+20*ρ-8*τ))+1475712*(H)-195726*(y)-1468734*(τ)+2779415*((ucQ 1 τ))+56791*(i)+224671*(m)-1003588*((a%2))+0:=by
+ 0  ≤  315536*((8*a+20*ρ-8*τ))+1475712*(H)-190726*(y)-1473322*(τ)+2761709*((ucQ 1 τ))+56791*(i)+224671*(m)-1003588*((a%2))+0:=by
  have ha:=s.ha
  have mn:=s.mn
  have hn:=s.nn
@@ -323,31 +322,31 @@ private theorem uDJf {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  have f2 : 0 ≤ (8*a+20*ρ-8*τ)-4*(2*a+5*ρ-2*τ) ∧ 0 ≤ -((8*a+20*ρ-8*τ)-4*(2*a+5*ρ-2*τ)) := by omega
  have f3 : 0 ≤ (a%2)-a+2*(a/2) ∧ 0 ≤ -((a%2)-a+2*(a/2)) := by omega
  have f4 : 0 ≤ (a%2) ∧ 0 ≤ 1-(a%2) := by omega
- have f5 : 0 ≤ a-(a%2) := by (om955 ha)
- have f6 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ -(2*t-a-H-y) := by (om955 tt0)
- have f7 : 0 ≤ a := by (om955 ha)
- have f9 : 0 ≤ i := by (om955 hn)
- have f10 : 0 ≤ m := by (om955 mn)
+ have f5 : 0 ≤ a-(a%2) := by clear * - ha;omega
+ have f6 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ -(2*t-a-H-y) := by clear * - tt0;omega
+ have f7 : 0 ≤ a := by clear * - ha;omega
+ have f9 : 0 ≤ i := by clear * - hn;omega
+ have f10 : 0 ≤ m := by clear * - mn;omega
  have f11 : 0 ≤ (τ)-2*(τ/2) ∧ 0 ≤ 1-(τ)+2*(τ/2) := by omega
  have f12 : 0 ≤ (ρ)-2*(ρ/2) ∧ 0 ≤ 1-(ρ)+2*(ρ/2) := by omega
- have f13 : 0 ≤ H := by (om955 mh)
- have f14 : 0 ≤ (8*a+20*ρ-8*τ) := by (om955 d)
+ have f13 : 0 ≤ H := by clear * - mh;omega
+ have f14 : 0 ≤ (8*a+20*ρ-8*τ) := by clear * - d;omega
  have f15 : 0 ≤ (ucQ 1 τ) := by unfold ucQ;split_ifs <;> omega
  have f16 : 0 ≤ (ucQ 1 τ)-τ+1 := by unfold ucQ;split_ifs <;> omega
  have f17 : 0 ≤ 1-τ ∨ 0 ≤ τ-3 ∨ 0 ≤ (ucQ 1 τ)-τ := by unfold ucQ;split_ifs <;> omega
- have f18 : 0 ≤ y ∧ 0 ≤ 1-y := by (om955 yl yh)
- have f19 : 0 ≤ -τ ∨ 0 ≤ -y := by (om955 yu)
- have f20 : 0 ≤ τ-1 ∨ 0 ≤ -(a%2) ∨ 0 ≤ (8*a+20*ρ-8*τ)-1 := by have hn70:=s.ht;(om955 do0 hn70)
- have f21 : 0 ≤ (8*a+20*ρ-8*τ)-a+3*y ∨ 0 ≤ (8*a+20*ρ-8*τ)-4*a+4*H := by (om955 pol)
- have f23 : 0 ≤ -τ ∨ 0 ≤ (8*a+20*ρ-8*τ)-1 ∨ 0 ≤ -(a%2) ∨ 0 ≤ -ρ-2 ∧ 0 ≤ 3*a-8*τ := by (om955 pos d)
- have f29 : 0 ≤ (8*a+20*ρ-8*τ)-1 ∨ 0 ≤ τ-1 ∨ 0 ≤ -a := by have hn70:=s.ht;(om955 d e0 hn70)
- have f30 : 0 ≤ (8*a+20*ρ-8*τ)+4*H-4*a-4*y ∨ 0 ≤ (8*a+20*ρ-8*τ)+3*y-a-16*τ-3*H ∨ 0 ≤ (8*a+20*ρ-8*τ)+5*y-3*a-32*τ := by (om955 ext0)
+ have f18 : 0 ≤ y ∧ 0 ≤ 1-y := by clear * - yl yh;omega
+ have f19 : 0 ≤ -τ ∨ 0 ≤ -y := by clear * - yu;omega
+ have f20 : 0 ≤ τ-1 ∨ 0 ≤ -(a%2) ∨ 0 ≤ (8*a+20*ρ-8*τ)-1 := by have hn70:=s.ht;clear * - do0 hn70;omega
+ have f21 : 0 ≤ (8*a+20*ρ-8*τ)-a+3*y ∨ 0 ≤ (8*a+20*ρ-8*τ)-4*a+4*H := by clear * - pol;omega
+ have f23 : 0 ≤ -τ ∨ 0 ≤ (8*a+20*ρ-8*τ)-1 ∨ 0 ≤ -(a%2) ∨ 0 ≤ -ρ-2 ∧ 0 ≤ 3*a-8*τ := by clear * - pos d;omega
+ have f29 : 0 ≤ (8*a+20*ρ-8*τ)-1 ∨ 0 ≤ τ-1 ∨ 0 ≤ -a := by have hn70:=s.ht;clear * - d e0 hn70;omega
+ have f30 : 0 ≤ (8*a+20*ρ-8*τ)+4*H-4*a-4*y ∨ 0 ≤ (8*a+20*ρ-8*τ)+3*y-a-16*τ-3*H ∨ 0 ≤ (8*a+20*ρ-8*τ)+5*y-3*a-32*τ := by clear * - ext0;omega
  have f98 : 0 ≤ (ucQ 1 τ) := by have hh:=s.ht;clear * - hh;unfold ucQ;split_ifs <;> omega
- have f111 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ a+H+y-2*t := by have xx:=s.intt;(om955 xx)
+ have f111 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ a+H+y-2*t := by have xx:=s.intt;clear * - xx; omega
  have f112 : 0 ≤ τ := by exact s.ht
  have f102 : 0 ≤ 1-τ ∨ 0 ≤ τ-3 ∨ 0 ≤ (ucQ 1 τ)-τ := by have hh:=s.ht;clear * - hh;unfold ucQ;split_ifs <;> omega
  by_contra! bad64
- have bad : 0 ≤ -1-(315536*((8*a+20*ρ-8*τ))+1475712*(H)-195726*(y)-1468734*(τ)+2779415*((ucQ 1 τ))+56791*(i)+224671*(m)-1003588*((a%2))+0) := by (om955 bad64)
+ have bad : 0 ≤ -1-(315536*((8*a+20*ρ-8*τ))+1475712*(H)-190726*(y)-1473322*(τ)+2761709*((ucQ 1 τ))+56791*(i)+224671*(m)-1003588*((a%2))+0) := by clear * - bad64;omega
  obtain hh0|hh0:=lt_or_ge y 1
  ·obtain hh1|hh1:=lt_or_ge (a+y+ρ-2*τ) 0
   ·obtain hh2|hh2:=lt_or_ge τ 1
@@ -435,7 +434,7 @@ private theorem uDJf {j:ℕ} {a H ρ τ y t φ i m:ℤ}
    ·linarith only[f19,hh0]
 
 theorem uBYh {j:ℕ} (lev:True) :
- uAC6 ⟨315536,1475712,0,-195726,-1468734,2779415,0⟩ ulU 1 5 j:=by
+ uAC6 ⟨315536,1475712,0,-190726,-1473322,2761709,0⟩ ulU 1 5 j:=by
  intro k a H ρ τ y t φ i m s div _ info
  have cap:=s.kind
  interval_cases k
@@ -464,7 +463,7 @@ set_option maxHeartbeats 12500000
 private theorem uDJV {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 0 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
  (info:EarlyInfo68 j a ρ τ y t φ) (lev:2 ≤ j) :
- 0  ≤  217232*((8*a+20*ρ-8*τ))+2262144*(H)-274996*(y)-2255169*(τ)+2904316*((ucQ 2 τ))+56791*(i)+224671*(m)-1003588*((a%2))+6291243:=by
+ 0  ≤  217832*((8*a+20*ρ-8*τ))+2257344*(H)-255000*(y)-2255169*(τ)+2904316*((ucQ 2 τ))+56791*(i)+224671*(m)-1003588*((a%2))+6291243:=by
  have ha:=s.ha
  have mn:=s.mn
  have hn:=s.nn
@@ -477,23 +476,23 @@ private theorem uDJV {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  have f0 : 0 ≤ (8*a+20*ρ-8*τ)-8*a-20*ρ+8*τ ∧ 0 ≤ -((8*a+20*ρ-8*τ)-8*a-20*ρ+8*τ) := by omega
  have f1 : 0 ≤ (a+y+ρ-2*τ)-a-y-ρ+2*τ ∧ 0 ≤ -((a+y+ρ-2*τ)-a-y-ρ+2*τ) := by omega
  have f4 : 0 ≤ (a%2) ∧ 0 ≤ 1-(a%2) := by omega
- have f5 : 0 ≤ a-(a%2) := by (om955 ha)
- have f6 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ -(2*t-a-H-y) := by (om955 tt0)
- have f7 : 0 ≤ a := by (om955 ha)
- have f9 : 0 ≤ i := by (om955 hn)
- have f10 : 0 ≤ m := by (om955 mn)
- have f11 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ -(τ-2*(τ/2)) := by (om955 dv)
+ have f5 : 0 ≤ a-(a%2) := by clear * - ha;omega
+ have f6 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ -(2*t-a-H-y) := by clear * - tt0;omega
+ have f7 : 0 ≤ a := by clear * - ha;omega
+ have f9 : 0 ≤ i := by clear * - hn;omega
+ have f10 : 0 ≤ m := by clear * - mn;omega
+ have f11 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ -(τ-2*(τ/2)) := by clear * - dv;omega
  have f12 : 0 ≤ (ρ)-2*(ρ/2) ∧ 0 ≤ 1-(ρ)+2*(ρ/2) := by omega
- have f13 : 0 ≤ H+1 := by (om955 mh)
- have f14 : 0 ≤ (8*a+20*ρ-8*τ)+12 := by (om955 d)
+ have f13 : 0 ≤ H+1 := by clear * - mh;omega
+ have f14 : 0 ≤ (8*a+20*ρ-8*τ)+12 := by clear * - d;omega
  have f15 : 0 ≤ (ucQ 2 τ) := by unfold ucQ;split_ifs <;> omega
  have f16 : 0 ≤ (ucQ 2 τ)-τ+2 := by unfold ucQ;split_ifs <;> omega
  have f17 : 0 ≤ 3-τ ∨ 0 ≤ τ-5 ∨ 0 ≤ (ucQ 2 τ)-τ := by unfold ucQ;split_ifs <;> omega
  have f19 : 0 ≤ y ∧ 0 ≤ 1-y := by clear * - hy;split_ifs at hy <;> omega
  have f20 : 0 ≤ -τ ∧ 0 ≤ -y ∨ 0 ≤ τ-1 ∧ 0 ≤ y-1 := by clear * - hy;split_ifs at hy <;> omega
- have f21 : 0 ≤ -τ ∨ 0 ≤ (8*a+20*ρ-8*τ)+4*H-4*a+16 ∨ 0 ≤ (8*a+20*ρ-8*τ)-a-16*τ-3*H+13 ∨ 0 ≤ (8*a+20*ρ-8*τ)-3*a-32*τ+20 := by (om955 hp)
- have f22 : 0 ≤ τ-1 ∨ 0 ≤ (8*a+20*ρ-8*τ)-a+13 := by (om955 pol)
- have f23 : 0 ≤ -τ ∨ 0 ≤ (8*a+20*ρ-8*τ)-a ∨ 0 ≤ (8*a+20*ρ-8*τ)-4*a+4*H+(16) := by (om955 pol)
+ have f21 : 0 ≤ -τ ∨ 0 ≤ (8*a+20*ρ-8*τ)+4*H-4*a+16 ∨ 0 ≤ (8*a+20*ρ-8*τ)-a-16*τ-3*H+13 ∨ 0 ≤ (8*a+20*ρ-8*τ)-3*a-32*τ+20 := by clear * - hp;omega
+ have f22 : 0 ≤ τ-1 ∨ 0 ≤ (8*a+20*ρ-8*τ)-a+13 := by clear * - pol;omega
+ have f23 : 0 ≤ -τ ∨ 0 ≤ (8*a+20*ρ-8*τ)-a ∨ 0 ≤ (8*a+20*ρ-8*τ)-4*a+4*H+(16) := by clear * - pol;omega
  have f27 : 0 ≤ ((a+y+ρ-2*τ)+t)-2*((a+y+ρ-2*τ+t)/2) ∧ 0 ≤ 1-((a+y+ρ-2*τ)+t)+2*((a+y+ρ-2*τ+t)/2) := by omega
  have f28 : 0 ≤ ((a+y+ρ-2*τ+t)/2)-((a+y+ρ-2*τ+t)/2) ∧ 0 ≤ -(((a+y+ρ-2*τ+t)/2)-((a+y+ρ-2*τ+t)/2)) := by omega
  have f29 : 0 ≤ (((a+y+ρ-2*τ+t)/2))-2*((a+y+ρ-2*τ+t)/4) ∧ 0 ≤ 1-(((a+y+ρ-2*τ+t)/2))+2*((a+y+ρ-2*τ+t)/4) := by omega
@@ -516,15 +515,15 @@ private theorem uDJV {j:ℕ} {a H ρ τ y t φ i m:ℤ}
   omega
  have f97 : 0 ≤ 1-τ ∨ 0 ≤ τ-3 ∨ 0 ≤ 1-t ∨ 0 ≤ t-3 ∨ 0 ≤ 3-a-y ∨ 0 ≤ a+y-5 ∨ 0 ≤ ρ-1 ∨ 0 ≤ -ρ-1 ∨ 0 ≤ -y-1 ∨ 0 ≤ y-2 := by have q0:=info.jet74 lev; clear * - q0; by_contra! bad; apply q0 <;> omega
  have f98 : 0 ≤ (ucQ 2 τ) := by have hh:=s.ht;clear * - hh;unfold ucQ;split_ifs <;> omega
- have f110 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ 2*(τ/2)-τ := by (om955 dv)
- have f111 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ a+H+y-2*t := by have xx:=s.intt;(om955 xx)
+ have f110 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ 2*(τ/2)-τ := by clear * - dv; omega
+ have f111 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ a+H+y-2*t := by have xx:=s.intt;clear * - xx; omega
  have f112 : 0 ≤ τ := by exact s.ht
- have f113 : 0 ≤ (a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) ∧ 0 ≤ 2*((a+y+ρ-2*τ)/2)-(a+y+ρ-2*τ) := by have xx:=info.floor.firstEven (by omega);unfold zz at xx;(om955 xx)
- have f114 : 0 ≤ t-2*(t/2) ∧ 0 ≤ 2*(t/2)-t := by have xx:=info.floor.secondEven lev;(om955 xx)
+ have f113 : 0 ≤ (a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) ∧ 0 ≤ 2*((a+y+ρ-2*τ)/2)-(a+y+ρ-2*τ) := by have xx:=info.floor.firstEven (by omega);unfold zz at xx;clear * - xx;omega
+ have f114 : 0 ≤ t-2*(t/2) ∧ 0 ≤ 2*(t/2)-t := by have xx:=info.floor.secondEven lev;clear * - xx;omega
  have f104 : 0 ≤ 3-τ ∨ 0 ≤ τ-5 ∨ 0 ≤ (ucQ 2 τ)-τ := by have hh:=s.ht;clear * - hh;unfold ucQ;split_ifs <;> omega
  have f108 : 0 ≤ 7-τ ∨ 0 ≤ τ-9 ∨ 0 ≤ (ucQ 2 τ)-τ := by have hh:=s.ht;clear * - hh;unfold ucQ;split_ifs <;> omega
  by_contra! bad64
- have bad : 0 ≤ -1-(217232*((8*a+20*ρ-8*τ))+2262144*(H)-274996*(y)-2255169*(τ)+2904316*((ucQ 2 τ))+56791*(i)+224671*(m)-1003588*((a%2))+6291243) := by (om955 bad64)
+ have bad : 0 ≤ -1-(217832*((8*a+20*ρ-8*τ))+2257344*(H)-255000*(y)-2255169*(τ)+2904316*((ucQ 2 τ))+56791*(i)+224671*(m)-1003588*((a%2))+6291243) := by clear * - bad64;omega
  obtain f20|f20:=f20
  ·linarith only[bad,f10,f13,f14,f15,f20,f4,f9]
  ·obtain hh1|hh1:=lt_or_ge (τ/2) 1
@@ -588,7 +587,7 @@ private theorem uDJV {j:ℕ} {a H ρ τ y t φ i m:ℤ}
 private theorem uDJW {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 1 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
  (info:EarlyInfo68 j a ρ τ y t φ) (lev:2 ≤ j) :
- 0  ≤  217232*((8*a+20*ρ-8*τ))+2262144*(H)-274996*(y)-2255169*(τ)+2904316*((ucQ 2 τ))+56791*(i)+224671*(m)-1003588*((a%2))+3002490:=by
+ 0  ≤  217832*((8*a+20*ρ-8*τ))+2257344*(H)-255000*(y)-2255169*(τ)+2904316*((ucQ 2 τ))+56791*(i)+224671*(m)-1003588*((a%2))+3002490:=by
  have ha:=s.ha
  have ht:=s.ht
  have mn:=s.mn
@@ -607,26 +606,26 @@ private theorem uDJW {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  have f2 : 0 ≤ (8*a+20*ρ-8*τ)-4*(2*a+5*ρ-2*τ) ∧ 0 ≤ -((8*a+20*ρ-8*τ)-4*(2*a+5*ρ-2*τ)) := by omega
  have f3 : 0 ≤ (a%2)-a+2*(a/2) ∧ 0 ≤ -((a%2)-a+2*(a/2)) := by omega
  have f4 : 0 ≤ (a%2) ∧ 0 ≤ 1-(a%2) := by omega
- have f5 : 0 ≤ a-(a%2) := by (om955 ha)
- have f6 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ -(2*t-a-H-y) := by (om955 tt0)
- have f7 : 0 ≤ a := by (om955 ha)
- have f8 : 0 ≤ τ := by (om955 ht)
- have f9 : 0 ≤ i := by (om955 hn)
- have f10 : 0 ≤ m := by (om955 mn)
- have f11 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ -(τ-2*(τ/2)) := by (om955 dv)
- have f13 : 0 ≤ H+1 := by (om955 mh)
- have f14 : 0 ≤ (8*a+20*ρ-8*τ)+8 := by (om955 d)
+ have f5 : 0 ≤ a-(a%2) := by clear * - ha;omega
+ have f6 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ -(2*t-a-H-y) := by clear * - tt0;omega
+ have f7 : 0 ≤ a := by clear * - ha;omega
+ have f8 : 0 ≤ τ := by clear * - ht;omega
+ have f9 : 0 ≤ i := by clear * - hn;omega
+ have f10 : 0 ≤ m := by clear * - mn;omega
+ have f11 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ -(τ-2*(τ/2)) := by clear * - dv;omega
+ have f13 : 0 ≤ H+1 := by clear * - mh;omega
+ have f14 : 0 ≤ (8*a+20*ρ-8*τ)+8 := by clear * - d;omega
  have f15 : 0 ≤ (ucQ 2 τ) := by unfold ucQ;split_ifs <;> omega
  have f16 : 0 ≤ (ucQ 2 τ)-τ+2 := by unfold ucQ;split_ifs <;> omega
  have f17 : 0 ≤ 3-τ ∨ 0 ≤ τ-5 ∨ 0 ≤ (ucQ 2 τ)-τ := by unfold ucQ;split_ifs <;> omega
  have f18 : 0 ≤ 7-τ ∨ 0 ≤ τ-9 ∨ 0 ≤ (ucQ 2 τ)-τ := by unfold ucQ;split_ifs <;> omega
  have f19 : 0 ≤ y ∧ 0 ≤ 1-y := by clear * - hy;split_ifs at hy <;> omega
  have f20 : 0 ≤ -τ ∧ 0 ≤ -y ∨ 0 ≤ τ-1 ∧ 0 ≤ y-1 := by clear * - hy;split_ifs at hy <;> omega
- have f21 : 0 ≤ -τ ∨ 0 ≤ (8*a+20*ρ-8*τ)+4*H-4*a+12 ∨ 0 ≤ (8*a+20*ρ-8*τ)-a-16*τ-3*H+11 ∨ 0 ≤ (8*a+20*ρ-8*τ)-3*a-32*τ+15 := by (om955 hp)
- have f22 : 0 ≤ τ-1 ∨ 0 ≤ (8*a+20*ρ-8*τ)-a+11 := by (om955 pol)
- have f26 : 0 ≤ (8*a+20*ρ-8*τ)+7 ∨ 0 ≤ H-a-1 ∧ 0 ≤ τ-1 := by (om955 d pos)
- have f31 : 0 ≤ (a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) ∧ 0 ≤ -((a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2)) := by (om955 ze)
- have f32 : 0 ≤ t-2*(t/2) ∧ 0 ≤ -(t-2*(t/2)) := by (om955 te)
+ have f21 : 0 ≤ -τ ∨ 0 ≤ (8*a+20*ρ-8*τ)+4*H-4*a+12 ∨ 0 ≤ (8*a+20*ρ-8*τ)-a-16*τ-3*H+11 ∨ 0 ≤ (8*a+20*ρ-8*τ)-3*a-32*τ+15 := by clear * - hp;omega
+ have f22 : 0 ≤ τ-1 ∨ 0 ≤ (8*a+20*ρ-8*τ)-a+11 := by clear * - pol;omega
+ have f26 : 0 ≤ (8*a+20*ρ-8*τ)+7 ∨ 0 ≤ H-a-1 ∧ 0 ≤ τ-1 := by clear * - d pos;omega
+ have f31 : 0 ≤ (a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) ∧ 0 ≤ -((a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2)) := by clear * - ze;omega
+ have f32 : 0 ≤ t-2*(t/2) ∧ 0 ≤ -(t-2*(t/2)) := by clear * - te;omega
  have f33 : 0 ≤ ((a+y+ρ-2*τ)+t)-2*((a+y+ρ-2*τ+t)/2) ∧ 0 ≤ 1-((a+y+ρ-2*τ)+t)+2*((a+y+ρ-2*τ+t)/2) := by omega
  have f34 : 0 ≤ ((a+y+ρ-2*τ+t)/2)-((a+y+ρ-2*τ+t)/2) ∧ 0 ≤ -(((a+y+ρ-2*τ+t)/2)-((a+y+ρ-2*τ+t)/2)) := by omega
  have f35 : 0 ≤ (((a+y+ρ-2*τ+t)/2))-2*((a+y+ρ-2*τ+t)/4) ∧ 0 ≤ 1-(((a+y+ρ-2*τ+t)/2))+2*((a+y+ρ-2*τ+t)/4) := by omega
@@ -649,15 +648,15 @@ private theorem uDJW {j:ℕ} {a H ρ τ y t φ i m:ℤ}
   omega
  have f97 : 0 ≤ 1-τ ∨ 0 ≤ τ-3 ∨ 0 ≤ 1-t ∨ 0 ≤ t-3 ∨ 0 ≤ 3-a-y ∨ 0 ≤ a+y-5 ∨ 0 ≤ ρ-1 ∨ 0 ≤ -ρ-1 ∨ 0 ≤ -y-1 ∨ 0 ≤ y-2 := by have q0:=info.jet74 lev; clear * - q0; by_contra! bad; apply q0 <;> omega
  have f98 : 0 ≤ (ucQ 2 τ) := by have hh:=s.ht;clear * - hh;unfold ucQ;split_ifs <;> omega
- have f110 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ 2*(τ/2)-τ := by (om955 dv)
- have f111 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ a+H+y-2*t := by have xx:=s.intt;(om955 xx)
+ have f110 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ 2*(τ/2)-τ := by clear * - dv; omega
+ have f111 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ a+H+y-2*t := by have xx:=s.intt;clear * - xx; omega
  have f112 : 0 ≤ τ := by exact s.ht
- have f113 : 0 ≤ (a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) ∧ 0 ≤ 2*((a+y+ρ-2*τ)/2)-(a+y+ρ-2*τ) := by have xx:=info.floor.firstEven (by omega);unfold zz at xx;(om955 xx)
- have f114 : 0 ≤ t-2*(t/2) ∧ 0 ≤ 2*(t/2)-t := by have xx:=info.floor.secondEven lev;(om955 xx)
+ have f113 : 0 ≤ (a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) ∧ 0 ≤ 2*((a+y+ρ-2*τ)/2)-(a+y+ρ-2*τ) := by have xx:=info.floor.firstEven (by omega);unfold zz at xx;clear * - xx;omega
+ have f114 : 0 ≤ t-2*(t/2) ∧ 0 ≤ 2*(t/2)-t := by have xx:=info.floor.secondEven lev;clear * - xx;omega
  have f104 : 0 ≤ 3-τ ∨ 0 ≤ τ-5 ∨ 0 ≤ (ucQ 2 τ)-τ := by have hh:=s.ht;clear * - hh;unfold ucQ;split_ifs <;> omega
  have f108 : 0 ≤ 7-τ ∨ 0 ≤ τ-9 ∨ 0 ≤ (ucQ 2 τ)-τ := by have hh:=s.ht;clear * - hh;unfold ucQ;split_ifs <;> omega
  by_contra! bad64
- have bad : 0 ≤ -1-(217232*((8*a+20*ρ-8*τ))+2262144*(H)-274996*(y)-2255169*(τ)+2904316*((ucQ 2 τ))+56791*(i)+224671*(m)-1003588*((a%2))+3002490) := by (om955 bad64)
+ have bad : 0 ≤ -1-(217832*((8*a+20*ρ-8*τ))+2257344*(H)-255000*(y)-2255169*(τ)+2904316*((ucQ 2 τ))+56791*(i)+224671*(m)-1003588*((a%2))+3002490) := by clear * - bad64;omega
  obtain hh0|hh0:=lt_or_ge t 0
  ·linarith only[f13,f19,f6,f7,hh0]
  ·obtain f20|f20:=f20
@@ -844,7 +843,7 @@ private theorem uDJW {j:ℕ} {a H ρ τ y t φ i m:ℤ}
 private theorem uDJX {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 2 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
  (info:EarlyInfo68 j a ρ τ y t φ) (lev:2 ≤ j) :
- 0  ≤  217232*((8*a+20*ρ-8*τ))+2262144*(H)-274996*(y)-2255169*(τ)+2904316*((ucQ 2 τ))+56791*(i)+224671*(m)-1003588*((a%2))-283376*(if (1:ℤ) ≤ a then (1:ℤ) else 0)+0:=by
+ 0  ≤  217832*((8*a+20*ρ-8*τ))+2257344*(H)-255000*(y)-2255169*(τ)+2904316*((ucQ 2 τ))+56791*(i)+224671*(m)-1003588*((a%2))-283376*(if (1:ℤ) ≤ a then (1:ℤ) else 0)+0:=by
  have ha:=s.ha
  have mn:=s.mn
  have hn:=s.nn
@@ -858,34 +857,34 @@ private theorem uDJX {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  have f2 : 0 ≤ (8*a+20*ρ-8*τ)-4*(2*a+5*ρ-2*τ) ∧ 0 ≤ -((8*a+20*ρ-8*τ)-4*(2*a+5*ρ-2*τ)) := by omega
  have f3 : 0 ≤ (a%2)-a+2*(a/2) ∧ 0 ≤ -((a%2)-a+2*(a/2)) := by omega
  have f4 : 0 ≤ (a%2) ∧ 0 ≤ 1-(a%2) := by omega
- have f5 : 0 ≤ a-(a%2) := by (om955 ha)
- have f6 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ -(2*t-a-H-y) := by (om955 tt0)
- have f7 : 0 ≤ a := by (om955 ha)
- have f9 : 0 ≤ i := by (om955 hn)
- have f10 : 0 ≤ m := by (om955 mn)
- have f13 : 0 ≤ H := by (om955 mh)
- have f14 : 0 ≤ (8*a+20*ρ-8*τ) := by (om955 d)
+ have f5 : 0 ≤ a-(a%2) := by clear * - ha;omega
+ have f6 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ -(2*t-a-H-y) := by clear * - tt0;omega
+ have f7 : 0 ≤ a := by clear * - ha;omega
+ have f9 : 0 ≤ i := by clear * - hn;omega
+ have f10 : 0 ≤ m := by clear * - mn;omega
+ have f13 : 0 ≤ H := by clear * - mh;omega
+ have f14 : 0 ≤ (8*a+20*ρ-8*τ) := by clear * - d;omega
  have f15 : 0 ≤ (ucQ 2 τ) := by unfold ucQ;split_ifs <;> omega
  have f16 : 0 ≤ (ucQ 2 τ)-τ+2 := by unfold ucQ;split_ifs <;> omega
  have f17 : 0 ≤ 3-τ ∨ 0 ≤ τ-5 ∨ 0 ≤ (ucQ 2 τ)-τ := by unfold ucQ;split_ifs <;> omega
  have f19 : 0 ≤ y ∧ 0 ≤ 1-y := by clear * - hy;split_ifs at hy <;> omega
  have f20 : 0 ≤ -τ ∧ 0 ≤ -y ∨ 0 ≤ τ-1 ∧ 0 ≤ y-1 := by clear * - hy;split_ifs at hy <;> omega
- have f21 : 0 ≤ -τ ∨ 0 ≤ (8*a+20*ρ-8*τ)+4*H-4*a+(-4) ∨ 0 ≤ (8*a+20*ρ-8*τ)-a-16*τ-3*H+3 ∨ 0 ≤ (8*a+20*ρ-8*τ)-3*a-32*τ+5 := by (om955 hp)
- have f22 : 0 ≤ τ-1 ∨ 0 ≤ (8*a+20*ρ-8*τ)-a+0 := by (om955 pol)
+ have f21 : 0 ≤ -τ ∨ 0 ≤ (8*a+20*ρ-8*τ)+4*H-4*a+(-4) ∨ 0 ≤ (8*a+20*ρ-8*τ)-a-16*τ-3*H+3 ∨ 0 ≤ (8*a+20*ρ-8*τ)-3*a-32*τ+5 := by clear * - hp;omega
+ have f22 : 0 ≤ τ-1 ∨ 0 ≤ (8*a+20*ρ-8*τ)-a+0 := by clear * - pol;omega
  have f26 : 0 ≤ -a ∧ 0 ≤ -(if (1:ℤ) ≤ a then (1:ℤ) else 0) ∨ 0 ≤ a-1 ∧ 0 ≤ (if (1:ℤ) ≤ a then (1:ℤ) else 0)-1 ∧ 0 ≤ 1-(if (1:ℤ) ≤ a then (1:ℤ) else 0) := by split_ifs <;> omega
  have f27 : 0 ≤ 1-(if (1:ℤ) ≤ a then (1:ℤ) else 0) := by split_ifs <;> omega
- have f36 : 0 ≤ t-2*(t/2) ∧ 0 ≤ -(t-2*(t/2)) := by (om955 te)
+ have f36 : 0 ≤ t-2*(t/2) ∧ 0 ≤ -(t-2*(t/2)) := by clear * - te;omega
  have f97 : 0 ≤ 1-τ ∨ 0 ≤ τ-3 ∨ 0 ≤ 1-t ∨ 0 ≤ t-3 ∨ 0 ≤ 3-a-y ∨ 0 ≤ a+y-5 ∨ 0 ≤ ρ-1 ∨ 0 ≤ -ρ-1 ∨ 0 ≤ -y-1 ∨ 0 ≤ y-2 := by have q0:=info.jet74 lev; clear * - q0; by_contra! bad; apply q0 <;> omega
  have f98 : 0 ≤ (ucQ 2 τ) := by have hh:=s.ht;clear * - hh;unfold ucQ;split_ifs <;> omega
- have f110 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ 2*(τ/2)-τ := by (om955 dv)
- have f111 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ a+H+y-2*t := by have xx:=s.intt;(om955 xx)
+ have f110 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ 2*(τ/2)-τ := by clear * - dv; omega
+ have f111 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ a+H+y-2*t := by have xx:=s.intt;clear * - xx; omega
  have f112 : 0 ≤ τ := by exact s.ht
- have f113 : 0 ≤ (a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) ∧ 0 ≤ 2*((a+y+ρ-2*τ)/2)-(a+y+ρ-2*τ) := by have xx:=info.floor.firstEven (by omega);unfold zz at xx;(om955 xx)
- have f114 : 0 ≤ t-2*(t/2) ∧ 0 ≤ 2*(t/2)-t := by have xx:=info.floor.secondEven lev;(om955 xx)
+ have f113 : 0 ≤ (a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) ∧ 0 ≤ 2*((a+y+ρ-2*τ)/2)-(a+y+ρ-2*τ) := by have xx:=info.floor.firstEven (by omega);unfold zz at xx;clear * - xx;omega
+ have f114 : 0 ≤ t-2*(t/2) ∧ 0 ≤ 2*(t/2)-t := by have xx:=info.floor.secondEven lev;clear * - xx;omega
  have f104 : 0 ≤ 3-τ ∨ 0 ≤ τ-5 ∨ 0 ≤ (ucQ 2 τ)-τ := by have hh:=s.ht;clear * - hh;unfold ucQ;split_ifs <;> omega
  have f108 : 0 ≤ 7-τ ∨ 0 ≤ τ-9 ∨ 0 ≤ (ucQ 2 τ)-τ := by have hh:=s.ht;clear * - hh;unfold ucQ;split_ifs <;> omega
  by_contra! bad64
- have bad : 0 ≤ -1-(217232*((8*a+20*ρ-8*τ))+2262144*(H)-274996*(y)-2255169*(τ)+2904316*((ucQ 2 τ))+56791*(i)+224671*(m)-1003588*((a%2))-283376*(if (1:ℤ) ≤ a then (1:ℤ) else 0)+0) := by (om955 bad64)
+ have bad : 0 ≤ -1-(217832*((8*a+20*ρ-8*τ))+2257344*(H)-255000*(y)-2255169*(τ)+2904316*((ucQ 2 τ))+56791*(i)+224671*(m)-1003588*((a%2))-283376*(if (1:ℤ) ≤ a then (1:ℤ) else 0)+0) := by clear * - bad64;omega
  obtain f26|f26:=f26
  ·obtain f20|f20:=f20
   ·linarith only[bad,f10,f13,f14,f15,f20,f26,f5,f9]
@@ -949,7 +948,7 @@ private theorem uDJX {j:ℕ} {a H ρ τ y t φ i m:ℤ}
 private theorem uDJY {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 3 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
  (info:EarlyInfo68 j a ρ τ y t φ) (lev:2 ≤ j) :
- 0  ≤  217232*((8*a+20*ρ-8*τ))+2262144*(H)-274996*(y)-2255169*(τ)+2904316*((ucQ 2 τ))+56791*(i)+224671*(m)-1003588*((a%2))-3936928:=by
+ 0  ≤  217832*((8*a+20*ρ-8*τ))+2257344*(H)-255000*(y)-2255169*(τ)+2904316*((ucQ 2 τ))+56791*(i)+224671*(m)-1003588*((a%2))-3936928:=by
  have ha:=s.ha
  have ht:=s.ht
  have mn:=s.mn
@@ -961,31 +960,31 @@ private theorem uDJY {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  have te:=info.floor.secondEven lev
  have f0 : 0 ≤ (8*a+20*ρ-8*τ)-8*a-20*ρ+8*τ ∧ 0 ≤ -((8*a+20*ρ-8*τ)-8*a-20*ρ+8*τ) := by omega
  have f4 : 0 ≤ (a%2) ∧ 0 ≤ 1-(a%2) := by omega
- have f5 : 0 ≤ a-(a%2) := by (om955 ha)
- have f6 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ -(2*t-a-H-y) := by (om955 tt0)
- have f8 : 0 ≤ τ := by (om955 ht)
- have f9 : 0 ≤ i := by (om955 hn)
- have f10 : 0 ≤ m := by (om955 mn)
- have f11 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ -(τ-2*(τ/2)) := by (om955 dv)
- have f13 : 0 ≤ H := by (om955 mh)
- have f14 : 0 ≤ (8*a+20*ρ-8*τ)-16 := by (om955 d)
+ have f5 : 0 ≤ a-(a%2) := by clear * - ha;omega
+ have f6 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ -(2*t-a-H-y) := by clear * - tt0;omega
+ have f8 : 0 ≤ τ := by clear * - ht;omega
+ have f9 : 0 ≤ i := by clear * - hn;omega
+ have f10 : 0 ≤ m := by clear * - mn;omega
+ have f11 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ -(τ-2*(τ/2)) := by clear * - dv;omega
+ have f13 : 0 ≤ H := by clear * - mh;omega
+ have f14 : 0 ≤ (8*a+20*ρ-8*τ)-16 := by clear * - d;omega
  have f15 : 0 ≤ (ucQ 2 τ) := by unfold ucQ;split_ifs <;> omega
  have f16 : 0 ≤ (ucQ 2 τ)-τ+2 := by unfold ucQ;split_ifs <;> omega
  have f19 : 0 ≤ y ∧ 0 ≤ 1-y := by clear * - hy;split_ifs at hy <;> omega
  have f20 : 0 ≤ -τ ∧ 0 ≤ -y ∨ 0 ≤ τ-1 ∧ 0 ≤ y-1 := by clear * - hy;split_ifs at hy <;> omega
- have f22 : 0 ≤ a-1 ∧ 0 ≤ -(a-1) := by (om955 sim)
- have f25 : 0 ≤ t-2*(t/2) ∧ 0 ≤ -(t-2*(t/2)) := by (om955 te)
+ have f22 : 0 ≤ a-1 ∧ 0 ≤ -(a-1) := by clear * - sim;omega
+ have f25 : 0 ≤ t-2*(t/2) ∧ 0 ≤ -(t-2*(t/2)) := by clear * - te;omega
  have f97 : 0 ≤ 1-τ ∨ 0 ≤ τ-3 ∨ 0 ≤ 1-t ∨ 0 ≤ t-3 ∨ 0 ≤ 3-a-y ∨ 0 ≤ a+y-5 ∨ 0 ≤ ρ-1 ∨ 0 ≤ -ρ-1 ∨ 0 ≤ -y-1 ∨ 0 ≤ y-2 := by have q0:=info.jet74 lev; clear * - q0; by_contra! bad; apply q0 <;> omega
  have f98 : 0 ≤ (ucQ 2 τ) := by have hh:=s.ht;clear * - hh;unfold ucQ;split_ifs <;> omega
- have f110 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ 2*(τ/2)-τ := by (om955 dv)
- have f111 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ a+H+y-2*t := by have xx:=s.intt;(om955 xx)
+ have f110 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ 2*(τ/2)-τ := by clear * - dv; omega
+ have f111 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ a+H+y-2*t := by have xx:=s.intt;clear * - xx; omega
  have f112 : 0 ≤ τ := by exact s.ht
- have f113 : 0 ≤ (a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) ∧ 0 ≤ 2*((a+y+ρ-2*τ)/2)-(a+y+ρ-2*τ) := by have xx:=info.floor.firstEven (by omega);unfold zz at xx;(om955 xx)
- have f114 : 0 ≤ t-2*(t/2) ∧ 0 ≤ 2*(t/2)-t := by have xx:=info.floor.secondEven lev;(om955 xx)
+ have f113 : 0 ≤ (a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) ∧ 0 ≤ 2*((a+y+ρ-2*τ)/2)-(a+y+ρ-2*τ) := by have xx:=info.floor.firstEven (by omega);unfold zz at xx;clear * - xx;omega
+ have f114 : 0 ≤ t-2*(t/2) ∧ 0 ≤ 2*(t/2)-t := by have xx:=info.floor.secondEven lev;clear * - xx;omega
  have f104 : 0 ≤ 3-τ ∨ 0 ≤ τ-5 ∨ 0 ≤ (ucQ 2 τ)-τ := by have hh:=s.ht;clear * - hh;unfold ucQ;split_ifs <;> omega
  have f108 : 0 ≤ 7-τ ∨ 0 ≤ τ-9 ∨ 0 ≤ (ucQ 2 τ)-τ := by have hh:=s.ht;clear * - hh;unfold ucQ;split_ifs <;> omega
  by_contra! bad64
- have bad : 0 ≤ -1-(217232*((8*a+20*ρ-8*τ))+2262144*(H)-274996*(y)-2255169*(τ)+2904316*((ucQ 2 τ))+56791*(i)+224671*(m)-1003588*((a%2))-3936928) := by (om955 bad64)
+ have bad : 0 ≤ -1-(217832*((8*a+20*ρ-8*τ))+2257344*(H)-255000*(y)-2255169*(τ)+2904316*((ucQ 2 τ))+56791*(i)+224671*(m)-1003588*((a%2))-3936928) := by clear * - bad64;omega
  obtain hh0|hh0:=lt_or_ge t 1
  ·linarith only[f13,f19,f22,f6,hh0]
  ·obtain f20|f20:=f20
@@ -1006,7 +1005,7 @@ private theorem uDJY {j:ℕ} {a H ρ τ y t φ i m:ℤ}
 private theorem uDJZ {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 4 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
  (info:EarlyInfo68 j a ρ τ y t φ) (lev:2 ≤ j) :
- 0  ≤  217232*((8*a+20*ρ-8*τ))+2262144*(H)-274996*(y)-2255169*(τ)+2904316*((ucQ 2 τ))+56791*(i)+224671*(m)-1003588*((a%2))+0:=by
+ 0  ≤  217832*((8*a+20*ρ-8*τ))+2257344*(H)-255000*(y)-2255169*(τ)+2904316*((ucQ 2 τ))+56791*(i)+224671*(m)-1003588*((a%2))+0:=by
  have ha:=s.ha
  have ht:=s.ht
  have mn:=s.mn
@@ -1024,27 +1023,27 @@ private theorem uDJZ {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  have f2 : 0 ≤ (8*a+20*ρ-8*τ)-4*(2*a+5*ρ-2*τ) ∧ 0 ≤ -((8*a+20*ρ-8*τ)-4*(2*a+5*ρ-2*τ)) := by omega
  have f3 : 0 ≤ (a%2)-a+2*(a/2) ∧ 0 ≤ -((a%2)-a+2*(a/2)) := by omega
  have f4 : 0 ≤ (a%2) ∧ 0 ≤ 1-(a%2) := by omega
- have f5 : 0 ≤ a-(a%2) := by (om955 ha)
- have f6 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ -(2*t-a-H-y) := by (om955 tt0)
- have f7 : 0 ≤ a := by (om955 ha)
- have f8 : 0 ≤ τ := by (om955 ht)
- have f9 : 0 ≤ i := by (om955 hn)
- have f10 : 0 ≤ m := by (om955 mn)
- have f11 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ -(τ-2*(τ/2)) := by (om955 dv)
+ have f5 : 0 ≤ a-(a%2) := by clear * - ha;omega
+ have f6 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ -(2*t-a-H-y) := by clear * - tt0;omega
+ have f7 : 0 ≤ a := by clear * - ha;omega
+ have f8 : 0 ≤ τ := by clear * - ht;omega
+ have f9 : 0 ≤ i := by clear * - hn;omega
+ have f10 : 0 ≤ m := by clear * - mn;omega
+ have f11 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ -(τ-2*(τ/2)) := by clear * - dv;omega
  have f12 : 0 ≤ (ρ)-2*(ρ/2) ∧ 0 ≤ 1-(ρ)+2*(ρ/2) := by omega
- have f13 : 0 ≤ H := by (om955 mh)
- have f14 : 0 ≤ (8*a+20*ρ-8*τ) := by (om955 d)
+ have f13 : 0 ≤ H := by clear * - mh;omega
+ have f14 : 0 ≤ (8*a+20*ρ-8*τ) := by clear * - d;omega
  have f15 : 0 ≤ (ucQ 2 τ) := by unfold ucQ;split_ifs <;> omega
  have f16 : 0 ≤ (ucQ 2 τ)-τ+2 := by unfold ucQ;split_ifs <;> omega
  have f17 : 0 ≤ 3-τ ∨ 0 ≤ τ-5 ∨ 0 ≤ (ucQ 2 τ)-τ := by unfold ucQ;split_ifs <;> omega
  have f18 : 0 ≤ 7-τ ∨ 0 ≤ τ-9 ∨ 0 ≤ (ucQ 2 τ)-τ := by unfold ucQ;split_ifs <;> omega
- have f19 : 0 ≤ y ∧ 0 ≤ 1-y := by (om955 yl yh)
- have f20 : 0 ≤ -τ ∨ 0 ≤ -y := by (om955 yu)
- have f22 : 0 ≤ (8*a+20*ρ-8*τ)-a+3*y ∨ 0 ≤ (8*a+20*ρ-8*τ)-4*a+4*H := by (om955 pol)
- have f24 : 0 ≤ -τ ∨ 0 ≤ (8*a+20*ρ-8*τ)-1 ∨ 0 ≤ -(a%2) ∨ 0 ≤ -ρ-2 ∧ 0 ≤ 3*a-8*τ := by (om955 pos d)
- have f31 : 0 ≤ (8*a+20*ρ-8*τ)+4*H-4*a-4*y ∨ 0 ≤ (8*a+20*ρ-8*τ)+3*y-a-16*τ-3*H ∨ 0 ≤ (8*a+20*ρ-8*τ)+5*y-3*a-32*τ := by (om955 ext0)
- have f33 : 0 ≤ (a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) ∧ 0 ≤ -((a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2)) := by (om955 ze)
- have f34 : 0 ≤ t-2*(t/2) ∧ 0 ≤ -(t-2*(t/2)) := by (om955 te)
+ have f19 : 0 ≤ y ∧ 0 ≤ 1-y := by clear * - yl yh;omega
+ have f20 : 0 ≤ -τ ∨ 0 ≤ -y := by clear * - yu;omega
+ have f22 : 0 ≤ (8*a+20*ρ-8*τ)-a+3*y ∨ 0 ≤ (8*a+20*ρ-8*τ)-4*a+4*H := by clear * - pol;omega
+ have f24 : 0 ≤ -τ ∨ 0 ≤ (8*a+20*ρ-8*τ)-1 ∨ 0 ≤ -(a%2) ∨ 0 ≤ -ρ-2 ∧ 0 ≤ 3*a-8*τ := by clear * - pos d;omega
+ have f31 : 0 ≤ (8*a+20*ρ-8*τ)+4*H-4*a-4*y ∨ 0 ≤ (8*a+20*ρ-8*τ)+3*y-a-16*τ-3*H ∨ 0 ≤ (8*a+20*ρ-8*τ)+5*y-3*a-32*τ := by clear * - ext0;omega
+ have f33 : 0 ≤ (a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) ∧ 0 ≤ -((a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2)) := by clear * - ze;omega
+ have f34 : 0 ≤ t-2*(t/2) ∧ 0 ≤ -(t-2*(t/2)) := by clear * - te;omega
  have f35 : 0 ≤ ((a+y+ρ-2*τ)+t)-2*((a+y+ρ-2*τ+t)/2) ∧ 0 ≤ 1-((a+y+ρ-2*τ)+t)+2*((a+y+ρ-2*τ+t)/2) := by omega
  have f36 : 0 ≤ ((a+y+ρ-2*τ+t)/2)-((a+y+ρ-2*τ+t)/2) ∧ 0 ≤ -(((a+y+ρ-2*τ+t)/2)-((a+y+ρ-2*τ+t)/2)) := by omega
  have f37 : 0 ≤ (((a+y+ρ-2*τ+t)/2))-2*((a+y+ρ-2*τ+t)/4) ∧ 0 ≤ 1-(((a+y+ρ-2*τ+t)/2))+2*((a+y+ρ-2*τ+t)/4) := by omega
@@ -1067,15 +1066,15 @@ private theorem uDJZ {j:ℕ} {a H ρ τ y t φ i m:ℤ}
   omega
  have f97 : 0 ≤ 1-τ ∨ 0 ≤ τ-3 ∨ 0 ≤ 1-t ∨ 0 ≤ t-3 ∨ 0 ≤ 3-a-y ∨ 0 ≤ a+y-5 ∨ 0 ≤ ρ-1 ∨ 0 ≤ -ρ-1 ∨ 0 ≤ -y-1 ∨ 0 ≤ y-2 := by have q0:=info.jet74 lev; clear * - q0; by_contra! bad; apply q0 <;> omega
  have f98 : 0 ≤ (ucQ 2 τ) := by have hh:=s.ht;clear * - hh;unfold ucQ;split_ifs <;> omega
- have f110 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ 2*(τ/2)-τ := by (om955 dv)
- have f111 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ a+H+y-2*t := by have xx:=s.intt;(om955 xx)
+ have f110 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ 2*(τ/2)-τ := by clear * - dv; omega
+ have f111 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ a+H+y-2*t := by have xx:=s.intt;clear * - xx; omega
  have f112 : 0 ≤ τ := by exact s.ht
- have f113 : 0 ≤ (a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) ∧ 0 ≤ 2*((a+y+ρ-2*τ)/2)-(a+y+ρ-2*τ) := by have xx:=info.floor.firstEven (by omega);unfold zz at xx;(om955 xx)
- have f114 : 0 ≤ t-2*(t/2) ∧ 0 ≤ 2*(t/2)-t := by have xx:=info.floor.secondEven lev;(om955 xx)
+ have f113 : 0 ≤ (a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) ∧ 0 ≤ 2*((a+y+ρ-2*τ)/2)-(a+y+ρ-2*τ) := by have xx:=info.floor.firstEven (by omega);unfold zz at xx;clear * - xx;omega
+ have f114 : 0 ≤ t-2*(t/2) ∧ 0 ≤ 2*(t/2)-t := by have xx:=info.floor.secondEven lev;clear * - xx;omega
  have f104 : 0 ≤ 3-τ ∨ 0 ≤ τ-5 ∨ 0 ≤ (ucQ 2 τ)-τ := by have hh:=s.ht;clear * - hh;unfold ucQ;split_ifs <;> omega
  have f108 : 0 ≤ 7-τ ∨ 0 ≤ τ-9 ∨ 0 ≤ (ucQ 2 τ)-τ := by have hh:=s.ht;clear * - hh;unfold ucQ;split_ifs <;> omega
  by_contra! bad64
- have bad : 0 ≤ -1-(217232*((8*a+20*ρ-8*τ))+2262144*(H)-274996*(y)-2255169*(τ)+2904316*((ucQ 2 τ))+56791*(i)+224671*(m)-1003588*((a%2))+0) := by (om955 bad64)
+ have bad : 0 ≤ -1-(217832*((8*a+20*ρ-8*τ))+2257344*(H)-255000*(y)-2255169*(τ)+2904316*((ucQ 2 τ))+56791*(i)+224671*(m)-1003588*((a%2))+0) := by clear * - bad64;omega
  obtain hh0|hh0:=lt_or_ge y 1
  ·obtain f22|f22:=f22
   ·obtain hh2|hh2:=lt_or_ge a 1
@@ -1331,7 +1330,7 @@ private theorem uDJZ {j:ℕ} {a H ρ τ y t φ i m:ℤ}
    ·linarith only[f20,hh0]
 
 theorem uBYg {j:ℕ} (lev:2≤j) :
- uAC6 ⟨217232,2262144,0,-274996,-2255169,2904316,0⟩ ulU 2 5 j:=by
+ uAC6 ⟨217832,2257344,0,-255000,-2255169,2904316,0⟩ ulU 2 5 j:=by
  intro k a H ρ τ y t φ i m s div _ info
  have cap:=s.kind
  interval_cases k
@@ -1360,7 +1359,7 @@ set_option maxHeartbeats 12500000
 private theorem uDJK {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 0 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
  (info:EarlyInfo68 j a ρ τ y t φ) (lev:j=0) :
- 0  ≤  319071*((8*a+20*ρ-8*τ))+1447432*(H)+138968*(y)-1440824*(τ)+1440824*((ucQ 2 τ))+411664*(φ)+56791*(i)+224671*(m)-1003588*((a%2))+6291243:=by
+ 0  ≤  319600*((8*a+20*ρ-8*τ))+1443200*(H)+139497*(y)-1440824*(τ)+1440824*((ucQ 2 τ))+414000*(φ)+56791*(i)+224671*(m)-1003588*((a%2))+6291243:=by
  have ha:=s.ha
  have ht:=s.ht
  have mn:=s.mn
@@ -1376,26 +1375,26 @@ private theorem uDJK {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  have f0 : 0 ≤ (8*a+20*ρ-8*τ)-8*a-20*ρ+8*τ ∧ 0 ≤ -((8*a+20*ρ-8*τ)-8*a-20*ρ+8*τ) := by omega
  have f1 : 0 ≤ (a+y+ρ-2*τ)-a-y-ρ+2*τ ∧ 0 ≤ -((a+y+ρ-2*τ)-a-y-ρ+2*τ) := by omega
  have f4 : 0 ≤ (a%2) ∧ 0 ≤ 1-(a%2) := by omega
- have f5 : 0 ≤ a-(a%2) := by (om955 ha)
- have f6 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ -(2*t-a-H-y) := by (om955 tt0)
- have f7 : 0 ≤ a := by (om955 ha)
- have f8 : 0 ≤ τ := by (om955 ht)
- have f9 : 0 ≤ i := by (om955 hn)
- have f10 : 0 ≤ m := by (om955 mn)
- have f11 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ -(τ-2*(τ/2)) := by (om955 dv)
+ have f5 : 0 ≤ a-(a%2) := by clear * - ha;omega
+ have f6 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ -(2*t-a-H-y) := by clear * - tt0;omega
+ have f7 : 0 ≤ a := by clear * - ha;omega
+ have f8 : 0 ≤ τ := by clear * - ht;omega
+ have f9 : 0 ≤ i := by clear * - hn;omega
+ have f10 : 0 ≤ m := by clear * - mn;omega
+ have f11 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ -(τ-2*(τ/2)) := by clear * - dv;omega
  have f12 : 0 ≤ (ρ)-2*(ρ/2) ∧ 0 ≤ 1-(ρ)+2*(ρ/2) := by omega
- have f13 : 0 ≤ H+1 := by (om955 mh)
- have f14 : 0 ≤ (8*a+20*ρ-8*τ)+12 := by (om955 d)
+ have f13 : 0 ≤ H+1 := by clear * - mh;omega
+ have f14 : 0 ≤ (8*a+20*ρ-8*τ)+12 := by clear * - d;omega
  have f15 : 0 ≤ (ucQ 2 τ) := by unfold ucQ;split_ifs <;> omega
  have f16 : 0 ≤ (ucQ 2 τ)-τ+2 := by unfold ucQ;split_ifs <;> omega
  have f19 : 0 ≤ y ∧ 0 ≤ 1-y := by clear * - hy;split_ifs at hy <;> omega
  have f20 : 0 ≤ -τ ∧ 0 ≤ -y ∨ 0 ≤ τ-1 ∧ 0 ≤ y-1 := by clear * - hy;split_ifs at hy <;> omega
- have f21 : 0 ≤ -τ ∨ 0 ≤ (8*a+20*ρ-8*τ)+4*H-4*a+16 ∨ 0 ≤ (8*a+20*ρ-8*τ)-a-16*τ-3*H+13 ∨ 0 ≤ (8*a+20*ρ-8*τ)-3*a-32*τ+20 := by (om955 hp)
- have f22 : 0 ≤ τ-1 ∨ 0 ≤ (8*a+20*ρ-8*τ)-a+13 := by (om955 pol)
- have f23 : 0 ≤ -τ ∨ 0 ≤ (8*a+20*ρ-8*τ)-a ∨ 0 ≤ (8*a+20*ρ-8*τ)-4*a+4*H+(16) := by (om955 pol)
+ have f21 : 0 ≤ -τ ∨ 0 ≤ (8*a+20*ρ-8*τ)+4*H-4*a+16 ∨ 0 ≤ (8*a+20*ρ-8*τ)-a-16*τ-3*H+13 ∨ 0 ≤ (8*a+20*ρ-8*τ)-3*a-32*τ+20 := by clear * - hp;omega
+ have f22 : 0 ≤ τ-1 ∨ 0 ≤ (8*a+20*ρ-8*τ)-a+13 := by clear * - pol;omega
+ have f23 : 0 ≤ -τ ∨ 0 ≤ (8*a+20*ρ-8*τ)-a ∨ 0 ≤ (8*a+20*ρ-8*τ)-4*a+4*H+(16) := by clear * - pol;omega
  have f25 : 0 ≤ ((a+y+ρ-2*τ))-2*((a+y+ρ-2*τ)/2) ∧ 0 ≤ 1-((a+y+ρ-2*τ))+2*((a+y+ρ-2*τ)/2) := by omega
- have f27 : 0 ≤ φ+(a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) := by (om955 floor0)
- have f28 : 0 ≤ φ+1 := by (om955 floor0)
+ have f27 : 0 ≤ φ+(a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) := by clear * - floor0;omega
+ have f28 : 0 ≤ φ+1 := by clear * - floor0;omega
  have f34 : 0 ≤ (4*a+3*y+4*ρ+1)-(4*a+3*y+4*ρ+1) ∧ 0 ≤ -((4*a+3*y+4*ρ+1)-(4*a+3*y+4*ρ+1)) := by omega
  have f35 : 0 ≤ (t+4*τ-y)-(t+4*τ-y) ∧ 0 ≤ -((t+4*τ-y)-(t+4*τ-y)) := by omega
  have f36 : 0 ≤ (t+4*τ-y+(a+y+ρ-2*τ))-(t+4*τ-y+(a+y+ρ-2*τ)) ∧ 0 ≤ -((t+4*τ-y+(a+y+ρ-2*τ))-(t+4*τ-y+(a+y+ρ-2*τ))) := by omega
@@ -1414,13 +1413,13 @@ private theorem uDJK {j:ℕ} {a H ρ τ y t φ i m:ℤ}
   unfold uiu ufA at eq
   omega
  have f98 : 0 ≤ (ucQ 2 τ) := by have hh:=s.ht;clear * - hh;unfold ucQ;split_ifs <;> omega
- have f110 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ 2*(τ/2)-τ := by (om955 dv)
- have f111 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ a+H+y-2*t := by have xx:=s.intt;(om955 xx)
+ have f110 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ 2*(τ/2)-τ := by clear * - dv; omega
+ have f111 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ a+H+y-2*t := by have xx:=s.intt;clear * - xx; omega
  have f112 : 0 ≤ τ := by exact s.ht
  have f104 : 0 ≤ 3-τ ∨ 0 ≤ τ-5 ∨ 0 ≤ (ucQ 2 τ)-τ := by have hh:=s.ht;clear * - hh;unfold ucQ;split_ifs <;> omega
  have f108 : 0 ≤ 7-τ ∨ 0 ≤ τ-9 ∨ 0 ≤ (ucQ 2 τ)-τ := by have hh:=s.ht;clear * - hh;unfold ucQ;split_ifs <;> omega
  by_contra! bad64
- have bad : 0 ≤ -1-(319071*((8*a+20*ρ-8*τ))+1447432*(H)+138968*(y)-1440824*(τ)+1440824*((ucQ 2 τ))+411664*(φ)+56791*(i)+224671*(m)-1003588*((a%2))+6291243) := by (om955 bad64)
+ have bad : 0 ≤ -1-(319600*((8*a+20*ρ-8*τ))+1443200*(H)+139497*(y)-1440824*(τ)+1440824*((ucQ 2 τ))+414000*(φ)+56791*(i)+224671*(m)-1003588*((a%2))+6291243) := by clear * - bad64;omega
  obtain hh0|hh0:=lt_or_ge (ρ/2) 0
  ·obtain hh1|hh1:=lt_or_ge ((a+y+ρ-2*τ)/2) 0
   ·obtain f20|f20:=f20
@@ -1505,7 +1504,7 @@ private theorem uDJK {j:ℕ} {a H ρ τ y t φ i m:ℤ}
 private theorem uDJL {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 1 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
  (info:EarlyInfo68 j a ρ τ y t φ) (lev:j=0) :
- 0  ≤  319071*((8*a+20*ρ-8*τ))+1447432*(H)+138968*(y)-1440824*(τ)+1440824*((ucQ 2 τ))+411664*(φ)+56791*(i)+224671*(m)-1003588*((a%2))+3002490:=by
+ 0  ≤  319600*((8*a+20*ρ-8*τ))+1443200*(H)+139497*(y)-1440824*(τ)+1440824*((ucQ 2 τ))+414000*(φ)+56791*(i)+224671*(m)-1003588*((a%2))+3002490:=by
  have ha:=s.ha
  have ht:=s.ht
  have mn:=s.mn
@@ -1523,30 +1522,30 @@ private theorem uDJL {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  have f2 : 0 ≤ (8*a+20*ρ-8*τ)-4*(2*a+5*ρ-2*τ) ∧ 0 ≤ -((8*a+20*ρ-8*τ)-4*(2*a+5*ρ-2*τ)) := by omega
  have f3 : 0 ≤ (a%2)-a+2*(a/2) ∧ 0 ≤ -((a%2)-a+2*(a/2)) := by omega
  have f4 : 0 ≤ (a%2) ∧ 0 ≤ 1-(a%2) := by omega
- have f5 : 0 ≤ a-(a%2) := by (om955 ha)
- have f6 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ -(2*t-a-H-y) := by (om955 tt0)
- have f7 : 0 ≤ a := by (om955 ha)
- have f8 : 0 ≤ τ := by (om955 ht)
- have f9 : 0 ≤ i := by (om955 hn)
- have f10 : 0 ≤ m := by (om955 mn)
- have f11 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ -(τ-2*(τ/2)) := by (om955 dv)
+ have f5 : 0 ≤ a-(a%2) := by clear * - ha;omega
+ have f6 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ -(2*t-a-H-y) := by clear * - tt0;omega
+ have f7 : 0 ≤ a := by clear * - ha;omega
+ have f8 : 0 ≤ τ := by clear * - ht;omega
+ have f9 : 0 ≤ i := by clear * - hn;omega
+ have f10 : 0 ≤ m := by clear * - mn;omega
+ have f11 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ -(τ-2*(τ/2)) := by clear * - dv;omega
  have f12 : 0 ≤ (ρ)-2*(ρ/2) ∧ 0 ≤ 1-(ρ)+2*(ρ/2) := by omega
- have f13 : 0 ≤ H+1 := by (om955 mh)
- have f14 : 0 ≤ (8*a+20*ρ-8*τ)+8 := by (om955 d)
+ have f13 : 0 ≤ H+1 := by clear * - mh;omega
+ have f14 : 0 ≤ (8*a+20*ρ-8*τ)+8 := by clear * - d;omega
  have f15 : 0 ≤ (ucQ 2 τ) := by unfold ucQ;split_ifs <;> omega
  have f16 : 0 ≤ (ucQ 2 τ)-τ+2 := by unfold ucQ;split_ifs <;> omega
  have f17 : 0 ≤ 3-τ ∨ 0 ≤ τ-5 ∨ 0 ≤ (ucQ 2 τ)-τ := by unfold ucQ;split_ifs <;> omega
  have f19 : 0 ≤ y ∧ 0 ≤ 1-y := by clear * - hy;split_ifs at hy <;> omega
  have f20 : 0 ≤ -τ ∧ 0 ≤ -y ∨ 0 ≤ τ-1 ∧ 0 ≤ y-1 := by clear * - hy;split_ifs at hy <;> omega
- have f21 : 0 ≤ -τ ∨ 0 ≤ (8*a+20*ρ-8*τ)+4*H-4*a+12 ∨ 0 ≤ (8*a+20*ρ-8*τ)-a-16*τ-3*H+11 ∨ 0 ≤ (8*a+20*ρ-8*τ)-3*a-32*τ+15 := by (om955 hp)
- have f23 : 0 ≤ -τ ∨ 0 ≤ (8*a+20*ρ-8*τ)-a ∨ 0 ≤ (8*a+20*ρ-8*τ)-4*a+4*H+(12) := by (om955 pol)
- have f24 : 0 ≤ (8*a+20*ρ-8*τ)-a+11 ∨ 0 ≤ (8*a+20*ρ-8*τ)-4*a+4*H+(12) := by (om955 pol)
- have f26 : 0 ≤ (8*a+20*ρ-8*τ)+7 ∨ 0 ≤ H-a-1 ∧ 0 ≤ τ-1 := by (om955 d pos)
- have f27 : 0 ≤ (8*a+20*ρ-8*τ)-(-3) ∨ 0 ≤ (-5)-(8*a+20*ρ-8*τ) ∨ 0 ≤ τ-(1) ∨ 0 ≤ (-1)-τ ∨ 0 ≤ a-(8) ∨ 0 ≤ (6)-a ∨ 0 ≤ H-5 := by (om955 first)
+ have f21 : 0 ≤ -τ ∨ 0 ≤ (8*a+20*ρ-8*τ)+4*H-4*a+12 ∨ 0 ≤ (8*a+20*ρ-8*τ)-a-16*τ-3*H+11 ∨ 0 ≤ (8*a+20*ρ-8*τ)-3*a-32*τ+15 := by clear * - hp;omega
+ have f23 : 0 ≤ -τ ∨ 0 ≤ (8*a+20*ρ-8*τ)-a ∨ 0 ≤ (8*a+20*ρ-8*τ)-4*a+4*H+(12) := by clear * - pol;omega
+ have f24 : 0 ≤ (8*a+20*ρ-8*τ)-a+11 ∨ 0 ≤ (8*a+20*ρ-8*τ)-4*a+4*H+(12) := by clear * - pol;omega
+ have f26 : 0 ≤ (8*a+20*ρ-8*τ)+7 ∨ 0 ≤ H-a-1 ∧ 0 ≤ τ-1 := by clear * - d pos;omega
+ have f27 : 0 ≤ (8*a+20*ρ-8*τ)-(-3) ∨ 0 ≤ (-5)-(8*a+20*ρ-8*τ) ∨ 0 ≤ τ-(1) ∨ 0 ≤ (-1)-τ ∨ 0 ≤ a-(8) ∨ 0 ≤ (6)-a ∨ 0 ≤ H-5 := by clear * - first;omega
  have f31 : 0 ≤ ((a+y+ρ-2*τ))-2*((a+y+ρ-2*τ)/2) ∧ 0 ≤ 1-((a+y+ρ-2*τ))+2*((a+y+ρ-2*τ)/2) := by omega
  have f32 : 0 ≤ (t)-2*(t/2) ∧ 0 ≤ 1-(t)+2*(t/2) := by omega
- have f33 : 0 ≤ φ+(a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) := by (om955 floor0)
- have f34 : 0 ≤ φ+1 := by (om955 floor0)
+ have f33 : 0 ≤ φ+(a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) := by clear * - floor0;omega
+ have f34 : 0 ≤ φ+1 := by clear * - floor0;omega
  have f35 : 0 ≤ ((a+y+ρ-2*τ)+t)-2*((a+y+ρ-2*τ+t)/2) ∧ 0 ≤ 1-((a+y+ρ-2*τ)+t)+2*((a+y+ρ-2*τ+t)/2) := by omega
  have f36 : 0 ≤ ((a+y+ρ-2*τ+t)/2)-((a+y+ρ-2*τ+t)/2) ∧ 0 ≤ -(((a+y+ρ-2*τ+t)/2)-((a+y+ρ-2*τ+t)/2)) := by omega
  have f38 : 0 ≤ (((a+y+ρ-2*τ+t)/2)+t)-2*(((a+y+ρ-2*τ+t)/2+t)/2) ∧ 0 ≤ 1-(((a+y+ρ-2*τ+t)/2)+t)+2*(((a+y+ρ-2*τ+t)/2+t)/2) := by omega
@@ -1583,13 +1582,13 @@ private theorem uDJL {j:ℕ} {a H ρ τ y t φ i m:ℤ}
   unfold uiu ufA at eq
   omega
  have f98 : 0 ≤ (ucQ 2 τ) := by have hh:=s.ht;clear * - hh;unfold ucQ;split_ifs <;> omega
- have f110 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ 2*(τ/2)-τ := by (om955 dv)
- have f111 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ a+H+y-2*t := by have xx:=s.intt;(om955 xx)
+ have f110 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ 2*(τ/2)-τ := by clear * - dv; omega
+ have f111 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ a+H+y-2*t := by have xx:=s.intt;clear * - xx; omega
  have f112 : 0 ≤ τ := by exact s.ht
  have f104 : 0 ≤ 3-τ ∨ 0 ≤ τ-5 ∨ 0 ≤ (ucQ 2 τ)-τ := by have hh:=s.ht;clear * - hh;unfold ucQ;split_ifs <;> omega
  have f108 : 0 ≤ 7-τ ∨ 0 ≤ τ-9 ∨ 0 ≤ (ucQ 2 τ)-τ := by have hh:=s.ht;clear * - hh;unfold ucQ;split_ifs <;> omega
  by_contra! bad64
- have bad : 0 ≤ -1-(319071*((8*a+20*ρ-8*τ))+1447432*(H)+138968*(y)-1440824*(τ)+1440824*((ucQ 2 τ))+411664*(φ)+56791*(i)+224671*(m)-1003588*((a%2))+3002490) := by (om955 bad64)
+ have bad : 0 ≤ -1-(319600*((8*a+20*ρ-8*τ))+1443200*(H)+139497*(y)-1440824*(τ)+1440824*((ucQ 2 τ))+414000*(φ)+56791*(i)+224671*(m)-1003588*((a%2))+3002490) := by clear * - bad64;omega
  obtain hh0|hh0:=lt_or_ge ρ 0
  ·obtain f26|f26:=f26
   ·obtain hh2|hh2:=lt_or_ge (ρ/2) 0
@@ -1938,7 +1937,7 @@ private theorem uDJL {j:ℕ} {a H ρ τ y t φ i m:ℤ}
 private theorem uDJM {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 2 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
  (info:EarlyInfo68 j a ρ τ y t φ) (lev:j=0) :
- 0  ≤  319071*((8*a+20*ρ-8*τ))+1447432*(H)+138968*(y)-1440824*(τ)+1440824*((ucQ 2 τ))+411664*(φ)+56791*(i)+224671*(m)-1003588*((a%2))-283376*(if (1:ℤ) ≤ a then (1:ℤ) else 0)+0:=by
+ 0  ≤  319600*((8*a+20*ρ-8*τ))+1443200*(H)+139497*(y)-1440824*(τ)+1440824*((ucQ 2 τ))+414000*(φ)+56791*(i)+224671*(m)-1003588*((a%2))-283376*(if (1:ℤ) ≤ a then (1:ℤ) else 0)+0:=by
  have ha:=s.ha
  have ht:=s.ht
  have mn:=s.mn
@@ -1955,26 +1954,26 @@ private theorem uDJM {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  have f2 : 0 ≤ (8*a+20*ρ-8*τ)-4*(2*a+5*ρ-2*τ) ∧ 0 ≤ -((8*a+20*ρ-8*τ)-4*(2*a+5*ρ-2*τ)) := by omega
  have f3 : 0 ≤ (a%2)-a+2*(a/2) ∧ 0 ≤ -((a%2)-a+2*(a/2)) := by omega
  have f4 : 0 ≤ (a%2) ∧ 0 ≤ 1-(a%2) := by omega
- have f5 : 0 ≤ a-(a%2) := by (om955 ha)
- have f6 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ -(2*t-a-H-y) := by (om955 tt0)
- have f7 : 0 ≤ a := by (om955 ha)
- have f8 : 0 ≤ τ := by (om955 ht)
- have f9 : 0 ≤ i := by (om955 hn)
- have f10 : 0 ≤ m := by (om955 mn)
- have f11 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ -(τ-2*(τ/2)) := by (om955 dv)
- have f13 : 0 ≤ H := by (om955 mh)
- have f14 : 0 ≤ (8*a+20*ρ-8*τ) := by (om955 d)
+ have f5 : 0 ≤ a-(a%2) := by clear * - ha;omega
+ have f6 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ -(2*t-a-H-y) := by clear * - tt0;omega
+ have f7 : 0 ≤ a := by clear * - ha;omega
+ have f8 : 0 ≤ τ := by clear * - ht;omega
+ have f9 : 0 ≤ i := by clear * - hn;omega
+ have f10 : 0 ≤ m := by clear * - mn;omega
+ have f11 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ -(τ-2*(τ/2)) := by clear * - dv;omega
+ have f13 : 0 ≤ H := by clear * - mh;omega
+ have f14 : 0 ≤ (8*a+20*ρ-8*τ) := by clear * - d;omega
  have f15 : 0 ≤ (ucQ 2 τ) := by unfold ucQ;split_ifs <;> omega
  have f16 : 0 ≤ (ucQ 2 τ)-τ+2 := by unfold ucQ;split_ifs <;> omega
  have f19 : 0 ≤ y ∧ 0 ≤ 1-y := by clear * - hy;split_ifs at hy <;> omega
  have f20 : 0 ≤ -τ ∧ 0 ≤ -y ∨ 0 ≤ τ-1 ∧ 0 ≤ y-1 := by clear * - hy;split_ifs at hy <;> omega
- have f21 : 0 ≤ -τ ∨ 0 ≤ (8*a+20*ρ-8*τ)+4*H-4*a+(-4) ∨ 0 ≤ (8*a+20*ρ-8*τ)-a-16*τ-3*H+3 ∨ 0 ≤ (8*a+20*ρ-8*τ)-3*a-32*τ+5 := by (om955 hp)
- have f22 : 0 ≤ τ-1 ∨ 0 ≤ (8*a+20*ρ-8*τ)-a+0 := by (om955 pol)
+ have f21 : 0 ≤ -τ ∨ 0 ≤ (8*a+20*ρ-8*τ)+4*H-4*a+(-4) ∨ 0 ≤ (8*a+20*ρ-8*τ)-a-16*τ-3*H+3 ∨ 0 ≤ (8*a+20*ρ-8*τ)-3*a-32*τ+5 := by clear * - hp;omega
+ have f22 : 0 ≤ τ-1 ∨ 0 ≤ (8*a+20*ρ-8*τ)-a+0 := by clear * - pol;omega
  have f26 : 0 ≤ -a ∧ 0 ≤ -(if (1:ℤ) ≤ a then (1:ℤ) else 0) ∨ 0 ≤ a-1 ∧ 0 ≤ (if (1:ℤ) ≤ a then (1:ℤ) else 0)-1 ∧ 0 ≤ 1-(if (1:ℤ) ≤ a then (1:ℤ) else 0) := by split_ifs <;> omega
  have f27 : 0 ≤ 1-(if (1:ℤ) ≤ a then (1:ℤ) else 0) := by split_ifs <;> omega
  have f35 : 0 ≤ ((a+y+ρ-2*τ))-2*((a+y+ρ-2*τ)/2) ∧ 0 ≤ 1-((a+y+ρ-2*τ))+2*((a+y+ρ-2*τ)/2) := by omega
- have f37 : 0 ≤ φ+(a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) := by (om955 floor0)
- have f38 : 0 ≤ φ+1 := by (om955 floor0)
+ have f37 : 0 ≤ φ+(a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) := by clear * - floor0;omega
+ have f38 : 0 ≤ φ+1 := by clear * - floor0;omega
  have f43 : 0 ≤ (3*a+1)-(3*a+1) ∧ 0 ≤ -((3*a+1)-(3*a+1)) := by omega
  have f44 : 0 ≤ (4*a+3*y+4*ρ+1)-(4*a+3*y+4*ρ+1) ∧ 0 ≤ -((4*a+3*y+4*ρ+1)-(4*a+3*y+4*ρ+1)) := by omega
  have f45 : 0 ≤ (t+4*τ-y)-(t+4*τ-y) ∧ 0 ≤ -((t+4*τ-y)-(t+4*τ-y)) := by omega
@@ -2001,13 +2000,13 @@ private theorem uDJM {j:ℕ} {a H ρ τ y t φ i m:ℤ}
   unfold uiu ufA at eq
   omega
  have f98 : 0 ≤ (ucQ 2 τ) := by have hh:=s.ht;clear * - hh;unfold ucQ;split_ifs <;> omega
- have f110 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ 2*(τ/2)-τ := by (om955 dv)
- have f111 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ a+H+y-2*t := by have xx:=s.intt;(om955 xx)
+ have f110 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ 2*(τ/2)-τ := by clear * - dv; omega
+ have f111 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ a+H+y-2*t := by have xx:=s.intt;clear * - xx; omega
  have f112 : 0 ≤ τ := by exact s.ht
  have f104 : 0 ≤ 3-τ ∨ 0 ≤ τ-5 ∨ 0 ≤ (ucQ 2 τ)-τ := by have hh:=s.ht;clear * - hh;unfold ucQ;split_ifs <;> omega
  have f108 : 0 ≤ 7-τ ∨ 0 ≤ τ-9 ∨ 0 ≤ (ucQ 2 τ)-τ := by have hh:=s.ht;clear * - hh;unfold ucQ;split_ifs <;> omega
  by_contra! bad64
- have bad : 0 ≤ -1-(319071*((8*a+20*ρ-8*τ))+1447432*(H)+138968*(y)-1440824*(τ)+1440824*((ucQ 2 τ))+411664*(φ)+56791*(i)+224671*(m)-1003588*((a%2))-283376*(if (1:ℤ) ≤ a then (1:ℤ) else 0)+0) := by (om955 bad64)
+ have bad : 0 ≤ -1-(319600*((8*a+20*ρ-8*τ))+1443200*(H)+139497*(y)-1440824*(τ)+1440824*((ucQ 2 τ))+414000*(φ)+56791*(i)+224671*(m)-1003588*((a%2))-283376*(if (1:ℤ) ≤ a then (1:ℤ) else 0)+0) := by clear * - bad64;omega
  obtain f26|f26:=f26
  ·obtain hh1|hh1:=lt_or_ge φ 0
   ·obtain hh2|hh2:=lt_or_ge ((a+y+ρ-2*τ)/2) 0
@@ -2217,7 +2216,7 @@ private theorem uDJM {j:ℕ} {a H ρ τ y t φ i m:ℤ}
 private theorem uDJN {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 3 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
  (info:EarlyInfo68 j a ρ τ y t φ) (lev:j=0) :
- 0  ≤  319071*((8*a+20*ρ-8*τ))+1447432*(H)+138968*(y)-1440824*(τ)+1440824*((ucQ 2 τ))+411664*(φ)+56791*(i)+224671*(m)-1003588*((a%2))-3936928:=by
+ 0  ≤  319600*((8*a+20*ρ-8*τ))+1443200*(H)+139497*(y)-1440824*(τ)+1440824*((ucQ 2 τ))+414000*(φ)+56791*(i)+224671*(m)-1003588*((a%2))-3936928:=by
  have ha:=s.ha
  have mn:=s.mn
  have hn:=s.nn
@@ -2230,21 +2229,21 @@ private theorem uDJN {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  have f0 : 0 ≤ (8*a+20*ρ-8*τ)-8*a-20*ρ+8*τ ∧ 0 ≤ -((8*a+20*ρ-8*τ)-8*a-20*ρ+8*τ) := by omega
  have f1 : 0 ≤ (a+y+ρ-2*τ)-a-y-ρ+2*τ ∧ 0 ≤ -((a+y+ρ-2*τ)-a-y-ρ+2*τ) := by omega
  have f4 : 0 ≤ (a%2) ∧ 0 ≤ 1-(a%2) := by omega
- have f5 : 0 ≤ a-(a%2) := by (om955 ha)
- have f6 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ -(2*t-a-H-y) := by (om955 tt0)
- have f9 : 0 ≤ i := by (om955 hn)
- have f10 : 0 ≤ m := by (om955 mn)
- have f11 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ -(τ-2*(τ/2)) := by (om955 dv)
- have f13 : 0 ≤ H := by (om955 mh)
- have f14 : 0 ≤ (8*a+20*ρ-8*τ)-16 := by (om955 d)
+ have f5 : 0 ≤ a-(a%2) := by clear * - ha;omega
+ have f6 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ -(2*t-a-H-y) := by clear * - tt0;omega
+ have f9 : 0 ≤ i := by clear * - hn;omega
+ have f10 : 0 ≤ m := by clear * - mn;omega
+ have f11 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ -(τ-2*(τ/2)) := by clear * - dv;omega
+ have f13 : 0 ≤ H := by clear * - mh;omega
+ have f14 : 0 ≤ (8*a+20*ρ-8*τ)-16 := by clear * - d;omega
  have f15 : 0 ≤ (ucQ 2 τ) := by unfold ucQ;split_ifs <;> omega
  have f16 : 0 ≤ (ucQ 2 τ)-τ+2 := by unfold ucQ;split_ifs <;> omega
  have f19 : 0 ≤ y ∧ 0 ≤ 1-y := by clear * - hy;split_ifs at hy <;> omega
  have f20 : 0 ≤ -τ ∧ 0 ≤ -y ∨ 0 ≤ τ-1 ∧ 0 ≤ y-1 := by clear * - hy;split_ifs at hy <;> omega
- have f22 : 0 ≤ a-1 ∧ 0 ≤ -(a-1) := by (om955 sim)
+ have f22 : 0 ≤ a-1 ∧ 0 ≤ -(a-1) := by clear * - sim;omega
  have f25 : 0 ≤ (t)-2*(t/2) ∧ 0 ≤ 1-(t)+2*(t/2) := by omega
- have f26 : 0 ≤ φ+(a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) := by (om955 floor0)
- have f27 : 0 ≤ φ+1 := by (om955 floor0)
+ have f26 : 0 ≤ φ+(a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) := by clear * - floor0;omega
+ have f27 : 0 ≤ φ+1 := by clear * - floor0;omega
  have f32 : 0 ≤ (3*a+1)-(3*a+1) ∧ 0 ≤ -((3*a+1)-(3*a+1)) := by omega
  have f33 : 0 ≤ (4*a+3*y+4*ρ+1)-(4*a+3*y+4*ρ+1) ∧ 0 ≤ -((4*a+3*y+4*ρ+1)-(4*a+3*y+4*ρ+1)) := by omega
  have f34 : 0 ≤ (t+4*τ-y)-(t+4*τ-y) ∧ 0 ≤ -((t+4*τ-y)-(t+4*τ-y)) := by omega
@@ -2264,8 +2263,8 @@ private theorem uDJN {j:ℕ} {a H ρ τ y t φ i m:ℤ}
   unfold uiu ufA at eq
   omega
  have f98 : 0 ≤ (ucQ 2 τ) := by have hh:=s.ht;clear * - hh;unfold ucQ;split_ifs <;> omega
- have f110 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ 2*(τ/2)-τ := by (om955 dv)
- have f111 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ a+H+y-2*t := by have xx:=s.intt;(om955 xx)
+ have f110 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ 2*(τ/2)-τ := by clear * - dv; omega
+ have f111 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ a+H+y-2*t := by have xx:=s.intt;clear * - xx; omega
  have f112 : 0 ≤ τ := by exact s.ht
  have f118 : 0 ≤ (a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) := by omega
  have f115 : 0 ≤ -τ ∨ 0 ≤ -t-1 ∨ 0 ≤ 1-a-ρ-6*τ ∨ 0 ≤ -(4*a+3*y+4*ρ+1)-1 ∨ 0 ≤ -(t+4*τ-y)-1 ∨ 0 ≤ -(t+4*τ-y+(a+y+ρ-2*τ))-1 ∨ 0 ≤ (a+y+ρ-2*τ) ∨ 0 ≤ 2*((a+y+ρ-2*τ)/2)-(a+y+ρ-2*τ) := by
@@ -2278,7 +2277,7 @@ private theorem uDJN {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  have f104 : 0 ≤ 3-τ ∨ 0 ≤ τ-5 ∨ 0 ≤ (ucQ 2 τ)-τ := by have hh:=s.ht;clear * - hh;unfold ucQ;split_ifs <;> omega
  have f108 : 0 ≤ 7-τ ∨ 0 ≤ τ-9 ∨ 0 ≤ (ucQ 2 τ)-τ := by have hh:=s.ht;clear * - hh;unfold ucQ;split_ifs <;> omega
  by_contra! bad64
- have bad : 0 ≤ -1-(319071*((8*a+20*ρ-8*τ))+1447432*(H)+138968*(y)-1440824*(τ)+1440824*((ucQ 2 τ))+411664*(φ)+56791*(i)+224671*(m)-1003588*((a%2))-3936928) := by (om955 bad64)
+ have bad : 0 ≤ -1-(319600*((8*a+20*ρ-8*τ))+1443200*(H)+139497*(y)-1440824*(τ)+1440824*((ucQ 2 τ))+414000*(φ)+56791*(i)+224671*(m)-1003588*((a%2))-3936928) := by clear * - bad64;omega
  obtain hh0|hh0:=lt_or_ge t 1
  ·linarith only[f13,f19,f22,f6,hh0]
  ·obtain f20|f20:=f20
@@ -2356,7 +2355,7 @@ private theorem uDJN {j:ℕ} {a H ρ τ y t φ i m:ℤ}
 private theorem uDJO {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 4 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
  (info:EarlyInfo68 j a ρ τ y t φ) (lev:j=0) :
- 0  ≤  319071*((8*a+20*ρ-8*τ))+1447432*(H)+138968*(y)-1440824*(τ)+1440824*((ucQ 2 τ))+411664*(φ)+56791*(i)+224671*(m)-1003588*((a%2))+0:=by
+ 0  ≤  319600*((8*a+20*ρ-8*τ))+1443200*(H)+139497*(y)-1440824*(τ)+1440824*((ucQ 2 τ))+414000*(φ)+56791*(i)+224671*(m)-1003588*((a%2))+0:=by
  have ha:=s.ha
  have ht:=s.ht
  have mn:=s.mn
@@ -2373,26 +2372,26 @@ private theorem uDJO {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  have f2 : 0 ≤ (8*a+20*ρ-8*τ)-4*(2*a+5*ρ-2*τ) ∧ 0 ≤ -((8*a+20*ρ-8*τ)-4*(2*a+5*ρ-2*τ)) := by omega
  have f3 : 0 ≤ (a%2)-a+2*(a/2) ∧ 0 ≤ -((a%2)-a+2*(a/2)) := by omega
  have f4 : 0 ≤ (a%2) ∧ 0 ≤ 1-(a%2) := by omega
- have f5 : 0 ≤ a-(a%2) := by (om955 ha)
- have f6 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ -(2*t-a-H-y) := by (om955 tt0)
- have f7 : 0 ≤ a := by (om955 ha)
- have f8 : 0 ≤ τ := by (om955 ht)
- have f9 : 0 ≤ i := by (om955 hn)
- have f10 : 0 ≤ m := by (om955 mn)
- have f11 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ -(τ-2*(τ/2)) := by (om955 dv)
+ have f5 : 0 ≤ a-(a%2) := by clear * - ha;omega
+ have f6 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ -(2*t-a-H-y) := by clear * - tt0;omega
+ have f7 : 0 ≤ a := by clear * - ha;omega
+ have f8 : 0 ≤ τ := by clear * - ht;omega
+ have f9 : 0 ≤ i := by clear * - hn;omega
+ have f10 : 0 ≤ m := by clear * - mn;omega
+ have f11 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ -(τ-2*(τ/2)) := by clear * - dv;omega
  have f12 : 0 ≤ (ρ)-2*(ρ/2) ∧ 0 ≤ 1-(ρ)+2*(ρ/2) := by omega
- have f13 : 0 ≤ H := by (om955 mh)
- have f14 : 0 ≤ (8*a+20*ρ-8*τ) := by (om955 d)
+ have f13 : 0 ≤ H := by clear * - mh;omega
+ have f14 : 0 ≤ (8*a+20*ρ-8*τ) := by clear * - d;omega
  have f15 : 0 ≤ (ucQ 2 τ) := by unfold ucQ;split_ifs <;> omega
  have f16 : 0 ≤ (ucQ 2 τ)-τ+2 := by unfold ucQ;split_ifs <;> omega
- have f19 : 0 ≤ y ∧ 0 ≤ 1-y := by (om955 yl yh)
- have f20 : 0 ≤ -τ ∨ 0 ≤ -y := by (om955 yu)
- have f22 : 0 ≤ (8*a+20*ρ-8*τ)-a+3*y ∨ 0 ≤ (8*a+20*ρ-8*τ)-4*a+4*H := by (om955 pol)
- have f30 : 0 ≤ (8*a+20*ρ-8*τ)-1 ∨ 0 ≤ τ-1 ∨ 0 ≤ -a := by have hn70:=s.ht;(om955 d e0 hn70)
- have f31 : 0 ≤ (8*a+20*ρ-8*τ)+4*H-4*a-4*y ∨ 0 ≤ (8*a+20*ρ-8*τ)+3*y-a-16*τ-3*H ∨ 0 ≤ (8*a+20*ρ-8*τ)+5*y-3*a-32*τ := by (om955 ext0)
+ have f19 : 0 ≤ y ∧ 0 ≤ 1-y := by clear * - yl yh;omega
+ have f20 : 0 ≤ -τ ∨ 0 ≤ -y := by clear * - yu;omega
+ have f22 : 0 ≤ (8*a+20*ρ-8*τ)-a+3*y ∨ 0 ≤ (8*a+20*ρ-8*τ)-4*a+4*H := by clear * - pol;omega
+ have f30 : 0 ≤ (8*a+20*ρ-8*τ)-1 ∨ 0 ≤ τ-1 ∨ 0 ≤ -a := by have hn70:=s.ht;clear * - d e0 hn70;omega
+ have f31 : 0 ≤ (8*a+20*ρ-8*τ)+4*H-4*a-4*y ∨ 0 ≤ (8*a+20*ρ-8*τ)+3*y-a-16*τ-3*H ∨ 0 ≤ (8*a+20*ρ-8*τ)+5*y-3*a-32*τ := by clear * - ext0;omega
  have f33 : 0 ≤ ((a+y+ρ-2*τ))-2*((a+y+ρ-2*τ)/2) ∧ 0 ≤ 1-((a+y+ρ-2*τ))+2*((a+y+ρ-2*τ)/2) := by omega
- have f35 : 0 ≤ φ+(a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) := by (om955 floor0)
- have f36 : 0 ≤ φ+1 := by (om955 floor0)
+ have f35 : 0 ≤ φ+(a+y+ρ-2*τ)-2*((a+y+ρ-2*τ)/2) := by clear * - floor0;omega
+ have f36 : 0 ≤ φ+1 := by clear * - floor0;omega
  have f42 : 0 ≤ (4*a+3*y+4*ρ+1)-(4*a+3*y+4*ρ+1) ∧ 0 ≤ -((4*a+3*y+4*ρ+1)-(4*a+3*y+4*ρ+1)) := by omega
  have f43 : 0 ≤ (t+4*τ-y)-(t+4*τ-y) ∧ 0 ≤ -((t+4*τ-y)-(t+4*τ-y)) := by omega
  have f44 : 0 ≤ (t+4*τ-y+(a+y+ρ-2*τ))-(t+4*τ-y+(a+y+ρ-2*τ)) ∧ 0 ≤ -((t+4*τ-y+(a+y+ρ-2*τ))-(t+4*τ-y+(a+y+ρ-2*τ))) := by omega
@@ -2411,13 +2410,13 @@ private theorem uDJO {j:ℕ} {a H ρ τ y t φ i m:ℤ}
   unfold uiu ufA at eq
   omega
  have f98 : 0 ≤ (ucQ 2 τ) := by have hh:=s.ht;clear * - hh;unfold ucQ;split_ifs <;> omega
- have f110 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ 2*(τ/2)-τ := by (om955 dv)
- have f111 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ a+H+y-2*t := by have xx:=s.intt;(om955 xx)
+ have f110 : 0 ≤ τ-2*(τ/2) ∧ 0 ≤ 2*(τ/2)-τ := by clear * - dv; omega
+ have f111 : 0 ≤ 2*t-a-H-y ∧ 0 ≤ a+H+y-2*t := by have xx:=s.intt;clear * - xx; omega
  have f112 : 0 ≤ τ := by exact s.ht
  have f104 : 0 ≤ 3-τ ∨ 0 ≤ τ-5 ∨ 0 ≤ (ucQ 2 τ)-τ := by have hh:=s.ht;clear * - hh;unfold ucQ;split_ifs <;> omega
  have f108 : 0 ≤ 7-τ ∨ 0 ≤ τ-9 ∨ 0 ≤ (ucQ 2 τ)-τ := by have hh:=s.ht;clear * - hh;unfold ucQ;split_ifs <;> omega
  by_contra! bad64
- have bad : 0 ≤ -1-(319071*((8*a+20*ρ-8*τ))+1447432*(H)+138968*(y)-1440824*(τ)+1440824*((ucQ 2 τ))+411664*(φ)+56791*(i)+224671*(m)-1003588*((a%2))+0) := by (om955 bad64)
+ have bad : 0 ≤ -1-(319600*((8*a+20*ρ-8*τ))+1443200*(H)+139497*(y)-1440824*(τ)+1440824*((ucQ 2 τ))+414000*(φ)+56791*(i)+224671*(m)-1003588*((a%2))+0) := by clear * - bad64;omega
  obtain hh0|hh0:=lt_or_ge φ 0
  ·obtain hh1|hh1:=lt_or_ge ((a+y+ρ-2*τ)/2) 0
   ·obtain f45|f45|f45|f45|f45|f45|f45|f45:=f45
@@ -2980,7 +2979,7 @@ private theorem uDJO {j:ℕ} {a H ρ τ y t φ i m:ℤ}
       ·linarith only[bad,f10,f13,f15,f20,f30,f5,f6,f9,hh0,hh2,hh3]
 
 theorem uBYX {j:ℕ} (lev:j=0) :
- uAC6 ⟨319071,1447432,0,138968,-1440824,1440824,411664⟩ ulU 2 5 j:=by
+ uAC6 ⟨319600,1443200,0,139497,-1440824,1440824,414000⟩ ulU 2 5 j:=by
  intro k a H ρ τ y t φ i m s div _ info
  have cap:=s.kind
  interval_cases k

@@ -4,6 +4,102 @@ set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.ubP.Gap74
 open Lean (RArray)
 open Int.Internal.Linear
+structure Channels where
+ pos : Nat
+ neg : Nat
+ rad : Nat
+def Channels.read (u : Channels) : Code :=
+ ⟨(u.pos:ℤ) - u.neg, Int.ofNat u.rad⟩
+
+def enough (u : Channels) : Bool :=
+ Nat.ble (Nat.succ u.neg) u.pos &&
+ Nat.ble (Nat.succ (Nat.add u.rad u.pos)) (Nat.add u.neg 1208925819614629174706176)
+theorem excessive {c : Context} {u : Channels} (p : Can c u.read) (b : enough u) : False := by
+ apply excess p
+ simp only [enough, Bool.and_eq_true, Nat.ble_eq] at b
+ change u.neg.succ ≤ u.pos ∧ (u.rad+u.pos).succ ≤ u.neg+1208925819614629174706176 at b
+ simp only [uzV, Channels.read, Bool.and_eq_true, decide_eq_true_eq, base67]
+ constructor
+ ·apply decide_eq_true;omega
+ ·apply decide_eq_true
+  change (u.rad:ℤ) + (↑u.pos - ↑u.neg) < 1208925819614629174706176
+  omega
+
+def Channels.zero : Channels := ⟨0,0,0⟩
+
+def Channels.plus (u v : Channels) : Channels :=
+ ⟨Nat.add u.pos v.pos, Nat.add u.neg v.neg, Nat.add u.rad v.rad⟩
+def Channels.minus (u v : Channels) : Channels :=
+ ⟨Nat.add u.pos v.neg, Nat.add u.neg v.pos, Nat.add u.rad v.rad⟩
+def Channels.times (c : Nat) (u : Channels) : Channels :=
+ ⟨Nat.mul c u.pos, Nat.mul c u.neg, Nat.mul c u.rad⟩
+def Channels.scale : Int → Channels → Channels
+ | .ofNat n, u => u.times n
+ | .negSucc n, u => (Channels.mk u.neg u.pos u.rad).times (Nat.succ n)
+def Channels.constant (x : Int) : Channels :=
+ ⟨x.toNat, (Int.neg x).toNat, x.natAbs⟩
+def Channels.variableAt (i : Nat) : Channels :=
+ ⟨Nat.shiftLeft 1 (Nat.mul 80 (Nat.succ i)), 0, 1⟩
+theorem Channels.plus_ok (u v : Channels) :
+ (u.plus v).read = inc u.read v.read := by
+ change Code.mk ((↑(u.pos+v.pos):ℤ)-↑(u.neg+v.neg)) ↑(u.rad+v.rad) = _
+ simp [inc,read]
+ ring
+theorem Channels.minus_ok (u v : Channels) :
+ (u.minus v).read = diff u.read v.read := by
+ change Code.mk ((↑(u.pos+v.neg):ℤ)-↑(u.neg+v.pos)) ↑(u.rad+v.rad) = _
+ simp [diff,read]
+ ring
+theorem Channels.times_ok (u : Channels) (n : Nat) :
+ (u.times n).read = mul (n:ℤ) u.read := by
+ change Code.mk ((↑(n*u.pos):ℤ)-↑(n*u.neg)) ↑(n*u.rad) = _
+ simp [mul,read,mul_sub]
+theorem Channels.scale_ok (u : Channels) (n : Int) :
+ (scale n u).read = mul n u.read := by
+ cases n with
+ | ofNat m => exact times_ok u m
+ | negSucc m =>
+   rw [scale,times_ok,Int.negSucc_eq]
+   simp only [mul,read,abs_neg,Code.mk.injEq]
+   exact ⟨by simp only [Nat.succ_eq_add_one,Nat.cast_add,Nat.cast_one]; ring,rfl⟩
+theorem Channels.constant_ok (x : Int) : (constant x).read = atom x := by
+ have b : (x.toNat:ℤ) - (-x).toNat = x := by omega
+ change Code.mk ((x.toNat:ℤ) - (-x).toNat) (x.natAbs:ℤ) = _
+ rw [b,Int.natCast_natAbs]
+ rfl
+theorem Channels.var_ok (i : Nat) : (variableAt i).read = coeff (i+1) := by
+ unfold coeff
+ unfold variableAt read
+ rw [Nat.cast_zero,sub_zero]
+ change Code.mk ((1 <<< (80 * (i+1)) : ℕ) : ℤ) 1 = _
+ rw [Nat.shiftLeft_eq,one_mul,pow_mul,Nat.cast_pow]
+ rfl
+noncomputable def encN : Expr → Channels :=
+ Expr.rec (motive := fun _ => Channels) Channels.constant Channels.variableAt
+  (fun _ _ x y => x.plus y) (fun _ _ x y => x.minus y) (fun _ x => Channels.scale (-1) x)
+  (fun k _ x => Channels.scale k x) (fun _ k x => Channels.scale k x)
+theorem encN_ok (a : Expr) : (encN a).read = encode a := by
+ induction a with
+ | num k => exact Channels.constant_ok k
+ | var i => exact Channels.var_ok i
+ | add a b h k => exact (Channels.plus_ok (encN a) (encN b)).trans (congrArg₂ inc h k)
+ | sub a b h k => exact (Channels.minus_ok (encN a) (encN b)).trans (congrArg₂ diff h k)
+ | neg a h => exact (Channels.scale_ok (encN a) (-1)).trans (congrArg (mul (-1)) h)
+ | mulL n a h | mulR a n h => exact (Channels.scale_ok (encN a) n).trans (congrArg (mul n) h)
+noncomputable def rowN : Formula → Channels
+ | .le a b => (encN a).minus (encN b)
+ | .lt a b => ((encN a).plus (Channels.constant 1)).minus (encN b)
+ | _ => Channels.zero
+theorem rowN_ok (a : Formula) : (rowN a).read = row a := by
+ cases a <;> simp only [rowN,row,Channels.plus_ok,Channels.minus_ok,Channels.constant_ok,encN_ok] <;> rfl
+theorem extractN {c : Context} {x : Formula} (h : seen c x) (b : Bool) :
+ Can c (rowN (project b x)).read := by rw [rowN_ok]; exact extract h b
+def accu (m : Nat) (x y : Channels) : Channels := (x.times m).plus y
+theorem accu_ok {c : Context} {x y : Channels} (m : Nat) (p : Can c x.read)
+    (q : Can c y.read) : Can c (accu m x y).read := by
+ rw [accu,Channels.plus_ok,Channels.times_ok]
+ exact combine m p q
+
 noncomputable def atIndex (g : Store) (i : Nat) : Channels :=
  Nat.casesOn (motive := fun _ => Channels) i (rowN (project false (g 0)))
   (fun j => rowN (project false (g (Nat.succ j))))

@@ -878,7 +878,7 @@ local notation "Idx" => BinaryIRSProfile.Index
 local notation "Tri" => Polynomial (Polynomial (Polynomial Fld))
 local notation "wd" => ucT.Weighted.ubm
 local notation "yzd" => ucT.YZ.uiM
-def A:ℕ:=1476980
+def A:ℕ:=1476820
 def ufs (u₀ u₁:Idx→Fld) (Az:Finset Idx):Prop:=
  ¬ ∃ p₀ p₁:Fld[X],p₀.natDegree≤wY∧p₁.natDegree≤wY ∧
   ∀ i∈Az,p₀.eval (BinaryIRSProfile.domain i)=u₀ i ∧

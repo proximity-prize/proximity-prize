@@ -33,26 +33,26 @@ theorem uBci {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q):
  rw[eq]
  rfl
 def uBd4 (q:ℕ):udo.CapWitness:=
- ⟨true,394,11636332066,107,291,428114,4043870982,(if q=1 then 15678105896 else 29335361984),0,0⟩
+ ⟨true,401,10929767550,114,287,427958,4117722378,(if q=1 then 15045392776 else 28033010072),0,0⟩
 def uDG2 (q:ℕ):udo.CapWitness:=
- ⟨true,844,10809761596,250,161,428244,8669624804,(if q=1 then 19477289248 else 34620895209),0,0⟩
+ ⟨true,860,11037353776,245,158,428087,8828370509,(if q=1 then 19863627133 else 35314198177),0,0⟩
 def uCGR (q:ℕ):udo.CapWitness:=
- ⟨true,1069,10698225564,244,133,428272,10977118583,(if q=1 then 21673246995 else 37859061069),0,0⟩
+ ⟨true,1088,11115155474,235,130,428115,11178208656,(if q=1 then 22291266978 else 38994556049),0,0⟩
 def uDLw (q:ℕ):udo.CapWitness:=
- ⟨true,1246,10998443759,240,118,428287,12796627522,(if q=1 then 23792974129 else 41188761739),0,0⟩
+ ⟨true,1268,11144814351,237,116,428129,13031137365,(if q=1 then 24173854564 else 41833267738),0,0⟩
 def uDLv (q:ℕ):udo.CapWitness:=
- ⟨true,1311,10761580023,259,116,428289,13461982829,(if q=1 then 24221465700 else 41713071628),0,0⟩
+ ⟨true,1324,10810184538,258,115,428130,13600619398,(if q=1 then 24408706784 else 42018235564),0,0⟩
 def uCnm (q:ℕ):udo.CapWitness:=
- ⟨true,452,10782268224,303,280,428125,4643772320,(if q=1 then 15423943392 else 28527146565),0,0⟩
+ ⟨true,460,10970553984,298,275,427970,4728617853,(if q=1 then 15697074685 else 29030986449),0,0⟩
 def uCrS (q:ℕ):udo.CapWitness:=
- ⟨true,1121,10278821719,290,134,428271,11510602715,(if q=1 then 21787327282 else 37820490619),0,0⟩
+ ⟨true,1141,10966933023,272,130,428115,11721454930,(if q=1 then 22686290801 else 39512991613),0,0⟩
 private theorem uChe {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   {S:Finset K} {P:K→K[X]} {Az:K→Finset I}
   (paid:uAn6 u₀ u₁ q S P Az):
   FamilyPayment u₀ u₁ q S P Az (5940000000000000000*q-500000000*q):=by
  obtain ⟨Q,qn,qd,ht,wt,van,deficit⟩:=paid
  have ticket:SliceTicket u₀ u₁ q S P Az (5936200000000000000*q):=
-  SliceTicket.lineOrder Q 4621 17633 (1467830564*q) 19454599187 102706000
+  SliceTicket.lineOrder Q 4621 17633 (1441507968*q) 19468726579 104552400
    (uBd4 q) (by rcases hq with rfl|rfl<;>decide +kernel) qn qd ht wt van deficit
  refine ⟨∅,1,fun _=> S,fun _=> 5936200000000000000*q,fun _=> Finset.Subset.refl _,?_,fun _=> ticket,?_⟩
  ·exact fun z hz=> Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨0,Finset.mem_univ _,hz⟩)
@@ -63,7 +63,7 @@ private theorem uChk {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   FamilyPayment u₀ u₁ q S P Az (5940000000000000000*q-500000000*q):=by
  obtain ⟨Q,E,qn,qd,exc,ht,wt,van,deficit⟩:=paid
  have ticket:SliceTicket u₀ u₁ q (S \ E) P Az (5936200000000000000*q):=
-  SliceTicket.lineOrder Q 10198 39340 (684568897*q) 42225720765 220809000
+  SliceTicket.lineOrder Q 10198 39340 (672257291*q) 42252503345 224778600
    (uDG2 q) (by rcases hq with rfl|rfl<;>decide +kernel) qn qd ht wt
    (fun z hz=> van z (Finset.mem_sdiff.mp hz).1 (Finset.mem_sdiff.mp hz).2)
    (fun z hz=> deficit z (Finset.mem_sdiff.mp hz).1)
@@ -79,7 +79,7 @@ private theorem uChf {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   FamilyPayment u₀ u₁ q S P Az (5940000000000000000*q-500000000*q):=by
  obtain ⟨Q,E,qn,qd,exc,ht,wt,van,deficit⟩:=paid
  have ticket:SliceTicket u₀ u₁ q (S \ E) P Az (5936200000000000000*q):=
-  SliceTicket.lineOrder Q 8738 38297 (540655975*q) 40787008239 279727000
+  SliceTicket.lineOrder Q 8738 38297 (530927217*q) 40813584045 284755800
    (uCGR q) (by rcases hq with rfl|rfl<;>decide +kernel) qn qd ht wt
    (fun z hz=> van z (Finset.mem_sdiff.mp hz).1 (Finset.mem_sdiff.mp hz).2)
    (fun z hz=> deficit z (Finset.mem_sdiff.mp hz).1)
@@ -95,7 +95,7 @@ private theorem uChn {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   FamilyPayment u₀ u₁ q S P Az (5940000000000000000*q-500000000*q):=by
  obtain ⟨Q,E,qn,qd,exc,ht,wt,van,deficit⟩:=paid
  have ticket:SliceTicket u₀ u₁ q (S \ E) P Az (5936200000000000000*q):=
-  SliceTicket.lineOrder Q 8110 38628 (463770295*q) 41244356453 326185000
+  SliceTicket.lineOrder Q 8110 38628 (455422529*q) 41270785425 332049000
    (uDLw q) (by rcases hq with rfl|rfl<;>decide +kernel) qn qd ht wt
    (fun z hz=> van z (Finset.mem_sdiff.mp hz).1 (Finset.mem_sdiff.mp hz).2)
    (fun z hz=> deficit z (Finset.mem_sdiff.mp hz).1)
@@ -111,7 +111,7 @@ private theorem uChl {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   FamilyPayment u₀ u₁ q S P Az (5940000000000000000*q-500000000*q):=by
  obtain ⟨Q,E,qn,qd,exc,ht,wt,van,deficit⟩:=paid
  have ticket:SliceTicket u₀ u₁ q (S \ E) P Az (5936200000000000000*q):=
-  SliceTicket.lineOrder Q 7971 40797 (440839323*q) 43550791685 343171500
+  SliceTicket.lineOrder Q 7971 40797 (436344758*q) 43578575589 346581900
    (uDLv q) (by rcases hq with rfl|rfl<;>decide +kernel) qn qd ht wt
    (fun z hz=> van z (Finset.mem_sdiff.mp hz).1 (Finset.mem_sdiff.mp hz).2)
    (fun z hz=> deficit z (Finset.mem_sdiff.mp hz).1)
@@ -122,14 +122,14 @@ private theorem uChl {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   ·exact Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨0,Finset.mem_univ _,Finset.mem_sdiff.mpr ⟨hz,he⟩⟩)
  ·rw[Fin.sum_univ_one];omega
 private def uD1v (q:ℕ):udo.CapWitness:=
- ⟨true,1238,10892263693,244,119,428286,12705248449,(if q=1 then 23595414990 else 40839333538),0,0⟩
+ ⟨true,1248,10989353790,242,118,428127,12836080953,(if q=1 then 23823337591 else 41229762538),0,0⟩
 private theorem uCho {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   {S:Finset K} {P:K→K[X]} {Az:K→Finset I}
   (paid:Wr72.uj2 u₀ u₁ q S P Az):
   FamilyPayment u₀ u₁ q S P Az (5940000000000000000*q-500000000*q):=by
  obtain ⟨Q,E,qn,qd,exc,ht,wt,van,deficit⟩:=paid
  have ticket:SliceTicket u₀ u₁ q (S \ E) P Az (5936200000000000000*q):=
-  SliceTicket.lineOrder Q 7662 38985 (467105592*q) 41526825239 323851500
+  SliceTicket.lineOrder Q 7662 38985 (462343571*q) 41553660205 327069900
    (uD1v q) (by rcases hq with rfl|rfl<;>decide +kernel) qn qd ht wt
    (fun z hz=> van z (Finset.mem_sdiff.mp hz).1 (Finset.mem_sdiff.mp hz).2)
    (fun z hz=> deficit z (Finset.mem_sdiff.mp hz).1)
@@ -140,14 +140,14 @@ private theorem uCho {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   ·exact Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨0,Finset.mem_univ _,Finset.mem_sdiff.mpr ⟨hz,he⟩⟩)
  ·rw[Fin.sum_univ_one];omega
 private def uCNm (q:ℕ):udo.CapWitness:=
- ⟨true,1184,10590151567,243,123,428282,12150354859,(if q=1 then 22738409274 else 39402766388),0,0⟩
+ ⟨true,1195,10957949390,235,121,428124,12275436190,(if q=1 then 23231288428 else 40325984082),0,0⟩
 private theorem uChh {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   {S:Finset K} {P:K→K[X]} {Az:K→Finset I}
   (paid:uAYt.uj2 u₀ u₁ q S P Az):
   FamilyPayment u₀ u₁ q S P Az (5940000000000000000*q-500000000*q):=by
  obtain ⟨Q,E,qn,qd,exc,ht,wt,van,deficit⟩:=paid
  have ticket:SliceTicket u₀ u₁ q (S \ E) P Az (5936200000000000000*q):=
-  SliceTicket.lineOrder Q 7483 37999 (488445057*q) 40209450529 309683500
+  SliceTicket.lineOrder Q 7483 37999 (483466176*q) 40236235013 312761100
    (uCNm q) (by rcases hq with rfl|rfl<;>decide +kernel) qn qd ht wt
    (fun z hz=> van z (Finset.mem_sdiff.mp hz).1 (Finset.mem_sdiff.mp hz).2)
    (fun z hz=> deficit z (Finset.mem_sdiff.mp hz).1)
@@ -158,14 +158,14 @@ private theorem uChh {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   ·exact Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨0,Finset.mem_univ _,Finset.mem_sdiff.mpr ⟨hz,he⟩⟩)
  ·rw[Fin.sum_univ_one];omega
 private def uDL0 (q:ℕ):udo.CapWitness:=
- ⟨true,1220,10852909532,241,120,428285,12522376776,(if q=1 then 23373189156 else 40486316449),0,0⟩
+ ⟨true,1232,10860079878,241,119,428126,12651323367,(if q=1 then 23509306093 else 40694077080),0,0⟩
 private theorem uChm {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   {S:Finset K} {P:K→K[X]} {Az:K→Finset I}
   (paid:uAZG.uj2 u₀ u₁ q S P Az):
   FamilyPayment u₀ u₁ q S P Az (5940000000000000000*q-500000000*q):=by
  obtain ⟨Q,E,qn,qd,exc,ht,wt,van,deficit⟩:=paid
  have ticket:SliceTicket u₀ u₁ q (S \ E) P Az (5936200000000000000*q):=
-  SliceTicket.lineOrder Q 7526 38490 (473929698*q) 40868047383 319182500
+  SliceTicket.lineOrder Q 7526 38490 (469098509*q) 40894961945 322354500
    (uDL0 q) (by rcases hq with rfl|rfl<;>decide +kernel) qn qd ht wt
    (fun z hz=> van z (Finset.mem_sdiff.mp hz).1 (Finset.mem_sdiff.mp hz).2)
    (fun z hz=> deficit z (Finset.mem_sdiff.mp hz).1)
@@ -181,7 +181,7 @@ private theorem uChi {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   FamilyPayment u₀ u₁ q S P Az (5940000000000000000*q-500000000*q):=by
  obtain ⟨Q,E,qn,qd,exc,ht,wt,van,deficit⟩:=paid
  have ticket:SliceTicket u₀ u₁ q (S \ E) P Az (5936200000000000000*q):=
-  SliceTicket.lineOrder Q 14815 48647 (1278036970*q) 51047416791 118014000
+  SliceTicket.lineOrder Q 14815 48647 (1255102631*q) 51081616659 120135600
    (uCnm q) (by rcases hq with rfl|rfl<;>decide +kernel) qn qd ht wt
    (fun z hz=> van z (Finset.mem_sdiff.mp hz).1 (Finset.mem_sdiff.mp hz).2)
    (fun z hz=> deficit z (Finset.mem_sdiff.mp hz).1)
@@ -197,7 +197,7 @@ private theorem uChj {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   FamilyPayment u₀ u₁ q S P Az (5940000000000000000*q-500000000*q):=by
  obtain ⟨Q,E,qn,qd,exc,ht,wt,van,deficit⟩:=paid
  have ticket:SliceTicket u₀ u₁ q (S \ E) P Az (5936200000000000000*q):=
-  SliceTicket.lineOrder Q 10445 42915 (515581800*q) 46575995217 293344000
+  SliceTicket.lineOrder Q 10445 42915 (506303327*q) 46609493623 298617600
    (uCrS q) (by rcases hq with rfl|rfl<;>decide +kernel) qn qd ht wt
    (fun z hz=> van z (Finset.mem_sdiff.mp hz).1 (Finset.mem_sdiff.mp hz).2)
    (fun z hz=> deficit z (Finset.mem_sdiff.mp hz).1)
@@ -208,47 +208,47 @@ private theorem uChj {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   ·exact Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨0,Finset.mem_univ _,Finset.mem_sdiff.mpr ⟨hz,he⟩⟩)
  ·rw[Fin.sum_univ_one];omega
 private theorem uCrU (t x y:ℕ)
-  (plane:1000*t+5000*x+2000*y≤522962000):
-  t+2*(x+y)≤522962:=by omega
+  (plane:1000*t+5000*x+2000*y≤527181000):
+  t+2*(x+y)≤527181:=by omega
 private theorem uCH5 (wf x y v:ℕ)
-  (lo:5242874≤ wf) (hv:v≤91857) (ht:v≤ wf-5242874)
-  (refined:1000*(wf-5242874)+1360*(x+y)≤331268000+1053*v)
-  (peak:1000*(wf-5242874)+1334*(x+y)≤421126000):
-  wf≤5664000∧x+y≤243900+2*v:=by omega
+  (lo:5242874≤ wf) (hv:v≤94168) (ht:v≤ wf-5242874)
+  (refined:1000*(wf-5242874)+1360*(x+y)≤333107000+1053*v)
+  (peak:1000*(wf-5242874)+1334*(x+y)≤424556000):
+  wf≤5667430∧x+y≤244931+2*v:=by omega
 private theorem uCH8 (wf x y z v:ℕ)
-  (lo:5242874≤ wf) (hv:v≤91857) (ht:v≤ wf-5242874)
+  (lo:5242874≤ wf) (hv:v≤94168) (ht:v≤ wf-5242874)
   (part:2097152=x+y+z+v)
-  (refined:1000*(wf-5242874)+1360*(x+y)≤331268000+1053*v)
-  (peak:1000*(wf-5242874)+1334*(x+y)≤421126000)
-  (fourth:1000*(wf-5242874)+1317*(x+y)≤319855000+1145*v)
-  (low46:1000*(wf-5242874)+1300*(2*x+y)≤316483000+1197*v)
-  (pl:wf-5242874+2*(x+y)≤522962)
-  (strict:1000*(wf-5242874)+1360*(x+y)<331268001+1053*v):
+  (refined:1000*(wf-5242874)+1360*(x+y)≤333107000+1053*v)
+  (peak:1000*(wf-5242874)+1334*(x+y)≤424556000)
+  (fourth:1000*(wf-5242874)+1317*(x+y)≤321267000+1145*v)
+  (low46:1000*(wf-5242874)+1300*(2*x+y)≤317720000+1197*v)
+  (pl:wf-5242874+2*(x+y)≤527181)
+  (strict:1000*(wf-5242874)+1360*(x+y)<333107001+1053*v):
   (3*wf-8*1048575+1<2*(z*2+v*5)) ∧
-  (wf-5242874+2*(x+y)<522963) ∧
-  (wf-5242874+2*(x+y)<522963) ∧
+  (wf-5242874+2*(x+y)<527182) ∧
+  (wf-5242874+2*(x+y)<527182) ∧
   (wf-5242874+(x+y)<524288) ∧
-  (1000*(wf-5242874)+1360*(x+y)<331268001+1053*v):=by
+  (1000*(wf-5242874)+1360*(x+y)<333107001+1053*v):=by
  refine ⟨?_,?_,?_,?_,?_⟩<;>omega
 private theorem uCH6 {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q)
   (kcap: ∀ i,f.k i≤3) (lo:5242874≤ f.WF)
-  (hv:count f.k 3≤91857) (ht:count f.k 3≤ f.WF-5242874)
+  (hv:count f.k 3≤94168) (ht:count f.k 3≤ f.WF-5242874)
   (refined:1000*(f.WF-5242874)+1360*(count f.k 0+count f.k 1) ≤
-   331268000+1053*count f.k 3)
-  (peak:1000*(f.WF-5242874)+1334*(count f.k 0+count f.k 1)≤421126000)
-  (fourth:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤319855000+1145*count f.k 3)
-  (short:1000*(f.WF-5242874)+1300*(2*count f.k 0+count f.k 1)≤316483000+1197*count f.k 3)
-  (short41b:1000*(f.WF-5242874)+1278*(2*count f.k 0+count f.k 1)≤315615000+1210*count f.k 3)
-  (short63:1000*(f.WF-5242874)+1266*(2*count f.k 0+count f.k 1)≤316002000+1186*count f.k 3)
-  (wr72:1000*(f.WF-5242874)+1275*(2*count f.k 0+count f.k 1)≤315708000+1200*count f.k 3)
-  (highPeak72:1000*(f.WF-5242874)+1240*(2*count f.k 0+count f.k 1)≤316629000+1170*count f.k 3)
-  (pl:f.WF-5242874+2*(count f.k 0+count f.k 1)≤522962)
-  (strict:1000*(f.WF-5242874)+1360*(count f.k 0+count f.k 1)<331268001+1053*count f.k 3)
+   333107000+1053*count f.k 3)
+  (peak:1000*(f.WF-5242874)+1334*(count f.k 0+count f.k 1)≤424556000)
+  (fourth:1000*(f.WF-5242874)+1317*(count f.k 0+count f.k 1)≤321267000+1145*count f.k 3)
+  (short:1000*(f.WF-5242874)+1300*(2*count f.k 0+count f.k 1)≤317720000+1197*count f.k 3)
+  (short41b:1000*(f.WF-5242874)+1278*(2*count f.k 0+count f.k 1)≤316745000+1210*count f.k 3)
+  (short63:1000*(f.WF-5242874)+1266*(2*count f.k 0+count f.k 1)≤317135000+1186*count f.k 3)
+  (wr72:1000*(f.WF-5242874)+1275*(2*count f.k 0+count f.k 1)≤316847000+1200*count f.k 3)
+  (highPeak72:1000*(f.WF-5242874)+1240*(2*count f.k 0+count f.k 1)≤317774000+1170*count f.k 3)
+  (pl:f.WF-5242874+2*(count f.k 0+count f.k 1)≤527181)
+  (strict:1000*(f.WF-5242874)+1360*(count f.k 0+count f.k 1)<333107001+1053*count f.k 3)
   (save:2097163+11*count f.k 3≤7*(f.WF-5242874)+8*(count f.k 0+count f.k 1) →
-   (952193*(f.WF-5242874)+1268492*(count f.k 0+count f.k 1)+86174*(exceptionalCount f+count f.k 3)≤311142000000+1095181*count f.k 3 ∧
-    925483*(f.WF-5242874)+1209020*(count f.k 0+count f.k 1)+33050*(exceptionalCount f+count f.k 3)≤293299000000+1142317*count f.k 3 ∧
-    945591*(f.WF-5242874)+1241726*(count f.k 0+count f.k 1)+71386*(exceptionalCount f+count f.k 3)≤305906000000+1098115*count f.k 3)):
-  uc1.charge f<275571→Geometry f∧DerivativeGate f:=by
+   (952193*(f.WF-5242874)+1268492*(count f.k 0+count f.k 1)+86174*(exceptionalCount f+count f.k 3)≤312724000000+1095181*count f.k 3 ∧
+    925483*(f.WF-5242874)+1209020*(count f.k 0+count f.k 1)+33050*(exceptionalCount f+count f.k 3)≤294634000000+1142317*count f.k 3 ∧
+    945591*(f.WF-5242874)+1241726*(count f.k 0+count f.k 1)+71386*(exceptionalCount f+count f.k 3)≤307394101404+1098115*count f.k 3)):
+  uc1.charge f<282504→Geometry f∧DerivativeGate f:=by
  intro charge
  have part:=ucg.sum_by_k (Finset.univ:Finset I) f.k kcap (fun _=> 1)
  simp only[Finset.sum_const,smul_eq_mul,Finset.card_univ,BinaryLargeGap.index_card,mul_one] at part
@@ -268,24 +268,24 @@ private theorem uCH7 {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q)
 theorem uAwC {u₀ u₁:I→ K} {q:ℕ} (hq:q=1∨q=2)
   (f:Model u₀ u₁ q) (lower:5242874≤ f.WF) (upper:f.WF<5872020)
   (seed:wYZ q f.F≤1902) (height:mixed q f.F≤42*q)
-  (charge:uc1.charge f<275571)
+  (charge:uc1.charge f<282504)
   (S:Finset K) (P:K→ K[X]) (Az:K→ Finset I)
   (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
-  (gap44: ∀ z∈S,G_val f.WF f.k (Az z)<(if ul9.shortBand f.WF f.k then 80501 else 89001)):
+  (gap44: ∀ z∈S,G_val f.WF f.k (Az z)<(if ul9.shortBand f.WF f.k then 81301 else 90601)):
   FamilyPayment u₀ u₁ q S P Az (5940000000000000000*q-500000000*q) ∨
-   ((∀ z∈S,G_val f.WF f.k (Az z)<80501)∧ResidualWindow f∧Geometry f∧DerivativeGate f ∧
-    f.WF-5242874+2*(count f.k 0+count f.k 1)≤522962):=by
+   ((∀ z∈S,G_val f.WF f.k (Az z)<81301)∧ResidualWindow f∧Geometry f∧DerivativeGate f ∧
+    f.WF-5242874+2*(count f.k 0+count f.k 1)≤527181):=by
  have kcap (i:I):f.k i≤3:=
   BinaryOrderCap.uv1 (by decide) _ _ f.fc f.F f.eq f.irreducible f.slope f.degree (f.ord i)
  have height':mixed q f.F≤42*q:=by omega
  have ev:(Finset.univ.filter fun i:I=> f.k i=2∧i ∉ regular f).card +
-   3*(three f).card≤275570:=by rw[uBci];omega
- have vCap:(three f).card≤91857:=by omega
+   3*(three f).card≤282503:=by rw[uBci];omega
+ have vCap:(three f).card≤94168:=by omega
  have hdegS (z:K) (hz:z∈S):(P z).natDegree≤ wY:=by
   obtain ⟨d⟩:=native z hz;exact d.message ▸ d.D.hPdeg
  have hvanS (z:K) (hz:z∈S):evalContact (ubu f.F z) (P z)=0:=by
   obtain ⟨d⟩:=native z hz;rw[← d.message,← d.contact];unfold ubY.ubN.F;exact d.D.hFvan
- have hmanyS (z:K) (hz:z∈S):1476980≤(Az z).card:=by
+ have hmanyS (z:K) (hz:z∈S):1476820≤(Az z).card:=by
   obtain ⟨d⟩:=native z hz;rw[← d.fitSet];exact d.D.hAz_card
  have hagreeS (z:K) (hz:z∈S) (i:I):
    i∈Az z↔(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i:=by
@@ -293,7 +293,7 @@ theorem uAwC {u₀ u₁:I→ K} {q:ℕ} (hq:q=1∨q=2)
  have hforcedS (z:K) (hz:z∈S):three f ⊆ Az z:=by
   intro i hi;obtain ⟨d⟩:=native z hz;rw[← d.fitSet]
   exact d.forcedFits i (d.orders ▸ (Finset.mem_filter.mp hi).2)
- have hgapS (z:K) (hz:z∈S):G_val f.WF f.k (Az z)≤89000:=by
+ have hgapS (z:K) (hz:z∈S):G_val f.WF f.k (Az z)≤90600:=by
   have h:=gap44 z hz;split at h<;>omega
  have hgap0 (z:K) (hz:z∈S):0≤ G_val f.WF f.k (Az z):=by
   obtain ⟨d⟩:=native z hz
@@ -319,15 +319,16 @@ theorem uAwC {u₀ u₁:I→ K} {q:ℕ} (hq:q=1∨q=2)
  rcases uAY8.usB hq f lower coarseW height' kcap vn coarseP ev vCap S P Az
    hdegS hvanS hmanyS hagreeS hforcedS hgap0 hgapS with paid | peak
  ·exact Or.inl (uChi hq paid)
- have v3:count f.k 3≤91857:=vCap
- obtain ⟨hw,hpp⟩:=uCH5 _ _ _ _ lower v3 vn refined peak
- rcases uAn5.usB hq f lower hw height' kcap vn hpp ev vCap S P Az
+ have v3:count f.k 3≤94168:=vCap
+ obtain ⟨hw,hpp0⟩:=uCH5 _ _ _ _ lower v3 vn refined peak
+ rcases uAn5.usB hq f lower hw height' kcap vn hpp0 ev vCap S P Az
    hdegS hvanS hmanyS hagreeS hforcedS hgap0 hgapS with paid | fourth
  ·exact Or.inl (uChf hq paid)
+ have hpp:count f.k 0+count f.k 1≤244300+2*count f.k 3:=by omega
  rcases uAZE.usB hq f lower hw height' kcap vn hpp ev vCap S P Az
    hdegS hvanS hmanyS hagreeS hforcedS hgap0 hgapS with paid | short
  ·exact Or.inl (uChn hq paid)
- have closed (z:K) (hz:z∈S):G_val f.WF f.k (Az z)<80501:=by
+ have closed (z:K) (hz:z∈S):G_val f.WF f.k (Az z)<81301:=by
   have hg:=gap44 z hz
   by_cases hw44:ul9.shortBand f.WF f.k
   ·simpa only [if_pos hw44] using hg
@@ -335,18 +336,18 @@ theorem uAwC {u₀ u₁:I→ K} {q:ℕ} (hq:q=1∨q=2)
   have fit: ∀ i,f.k i=3→i∈Az z:=fun i hi=>
    hforcedS z hz (Finset.mem_filter.mpr ⟨Finset.mem_univ _,hi⟩)
   have room:=ul9.u2k f.WF lower f.k kcap (Az z) (hmanyS z hz) fit h
-  change 317141+2*count f.k 3≤ f.WF-5242874 +
+  change 317461+2*count f.k 3≤ f.WF-5242874 +
    4*count f.k 0+2*count f.k 1 at room
   apply hw44
   constructor
   ·clear * - room short
    omega
-  ·change 1000*(f.WF-5242874)+1300*(2*count f.k 0+count f.k 1)≤316483000+1197*count f.k 3
+  ·change 1000*(f.WF-5242874)+1300*(2*count f.k 0+count f.k 1)≤317720000+1197*count f.k 3
    clear * - short
    omega
- have hgapS_closed (z:K) (hz:z∈S):G_val f.WF f.k (Az z)≤80500:=by
+ have hgapS_closed (z:K) (hz:z∈S):G_val f.WF f.k (Az z)≤81300:=by
   have:=closed z hz;omega
- have strict:1000*(f.WF-5242874)+1360*(count f.k 0+count f.k 1)<331268001+1053*count f.k 3:=by
+ have strict:1000*(f.WF-5242874)+1360*(count f.k 0+count f.k 1)<333107001+1053*count f.k 3:=by
   clear * - refined
   omega
  rcases uAZF.usB hq f lower hw height' kcap vn hpp ev vCap S P Az
@@ -364,13 +365,13 @@ theorem uAwC {u₀ u₁:I→ K} {q:ℕ} (hq:q=1∨q=2)
  rcases usB hq f lower hw height' kcap vn hpp ev vCap S P Az
    hdegS hvanS hmanyS hagreeS hforcedS hgap0 hgapS with paid | plane52
  ·exact Or.inl (uChj hq paid)
- have pl:f.WF-5242874+2*(count f.k 0+count f.k 1)≤522962:=
+ have pl:f.WF-5242874+2*(count f.k 0+count f.k 1)≤527181:=
   uCrU _ _ _ plane52
  have window:ResidualWindow f:=⟨lower,upper,hw.trans (by decide),seed,height,charge⟩
  by_cases save:2097163+11*count f.k 3≤7*(f.WF-5242874)+8*(count f.k 0+count f.k 1) →
-   (952193*(f.WF-5242874)+1268492*(count f.k 0+count f.k 1)+86174*(exceptionalCount f+count f.k 3)≤311142000000+1095181*count f.k 3 ∧
-    925483*(f.WF-5242874)+1209020*(count f.k 0+count f.k 1)+33050*(exceptionalCount f+count f.k 3)≤293299000000+1142317*count f.k 3 ∧
-    945591*(f.WF-5242874)+1241726*(count f.k 0+count f.k 1)+71386*(exceptionalCount f+count f.k 3)≤305906000000+1098115*count f.k 3)
+   (952193*(f.WF-5242874)+1268492*(count f.k 0+count f.k 1)+86174*(exceptionalCount f+count f.k 3)≤312724000000+1095181*count f.k 3 ∧
+    925483*(f.WF-5242874)+1209020*(count f.k 0+count f.k 1)+33050*(exceptionalCount f+count f.k 3)≤294634000000+1142317*count f.k 3 ∧
+    945591*(f.WF-5242874)+1241726*(count f.k 0+count f.k 1)+71386*(exceptionalCount f+count f.k 3)≤307394101404+1098115*count f.k 3)
  ·have geom:=uCH6 f kcap lower v3 vn refined peak fourth short short41b short63 wr72 highPeak72 pl strict save charge
   exact Or.inr ⟨closed,window,geom.1,geom.2,pl⟩
  obtain ⟨up,more⟩:=not_imp.mp save
@@ -396,7 +397,7 @@ section
 def Tame47 (D:ubN):Prop:=
  1000000*((D.W_F:ℤ)-5242874)+2416768*(D.n0:ℤ)+1208279*(D.n1:ℤ)-
   1107703*(D.n3:ℤ)-74453*((uby.denominator (D.gj 2)).natDegree:ℤ)+
-   33295*(ucu.nativeExceptional D:ℤ)<293453000000
+   33295*(ucu.nativeExceptional D:ℤ)<294803000000
 def unx {D:ubN} (s:ubh D):Prop:=ubQ.uqd s∧Tame47 D
 open ubQ in
 def upe {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q) (P:K→ K[X]) (Az:K→ Finset I)
@@ -411,12 +412,12 @@ open ubQ in
 def uAom:Prop:=
  ∀ {u:I→ K} (f:Model u (fun _=>0) 1) (U:Finset K) (P:K→ K[X]) (Az:K→ Finset I),
   5242874≤f.WF → (∀z y,ubu f.F z=ubu f.F y) → 21000000000<U.card →
-  (∀z∈U,G_val f.WF f.k (Az z)<80501) →
+  (∀z∈U,G_val f.WF f.k (Az z)<81301) →
   (∀z∈U,∃d:NativeAt f z (P z) (Az z),∃s:ubh d.D,
    (∀i,d.D.k i≤3)∧(unx s∨ui1 s)) →
   (U.image P).card<8000000000000001
 def uCNi (q:ℕ):udo.CapWitness:=
- ⟨true,85,530875121,610,1353,427052,869457491,(if q=1 then 1398235460 else 2362800402),0,0⟩
+ ⟨true,83,438205445,739,1399,426846,848412361,(if q=1 then 1284520654 else 2145893354),0,0⟩
 private theorem uCNl (n:ℕ) (A B C D:ℤ):
   6*(∑ j∈Finset.range n,(A-B*j)*(C-D*j))=
    6*n*A*C-3*n*(n-1)*(A*D+B*C)+n*(n-1)*(2*n-1)*B*D:=by
@@ -497,17 +498,17 @@ theorem uCNk {u₀ u₁:I→ K} {q:ℕ} (hq:q=1∨q=2)
  have deficit (z:K) (hz:z∈S):
    (ucT.Weighted.ubm G wY:ℤ) -
     (∑ i∈Az z,(ucV.lineOrd G (BinaryIRSProfile.domain i) (y i):ℤ)) +
-    2*(1706:ℤ)*((Az z).card-(A:ℤ))≤21649139:=by
+    2*(1706:ℤ)*((Az z).card-(A:ℤ))≤21103219:=by
   have lo (i:I):3412≤ ucV.lineOrd G (BinaryIRSProfile.domain i) (y i):=
    (ucV.ordGE_iff Gn _ _ _).mp (Gord i)
   have hsum:((Az z).card:ℤ)*3412≤ ∑ i∈Az z,(ucV.lineOrd G (BinaryIRSProfile.domain i) (y i):ℤ):=by
    calc
     ((Az z).card:ℤ)*3412 = ∑ _i∈Az z,(3412:ℤ):=by simp
     _≤ _:=Finset.sum_le_sum fun i _=>by exact_mod_cast lo i
-  have hA:(A:ℤ)=1476980:=by decide
+  have hA:(A:ℤ)=1476820:=by decide
   omega
  have ticket:SliceTicket u₀ u₁ q S P Az (10000000000000000*q):=
-  SliceTicket.lineOrder G 1706 4825 (11488521*q) 5060013059 21649139
+  SliceTicket.lineOrder G 1706 4825 (11488521*q) 5060013059 21103219
    (uCNi q) (by rcases hq with rfl|rfl<;>decide +kernel) Gn Gd Gz Gwt roots deficit
  refine ⟨∅,1,fun _=> S,fun _=> 10000000000000000*q,fun _=> Finset.Subset.refl _,?_,fun _=> ticket,?_⟩
  ·exact fun z hz=> Finset.mem_union_right _ (Finset.mem_biUnion.mpr ⟨0,Finset.mem_univ _,hz⟩)
@@ -517,7 +518,7 @@ def uAQj:Prop:=uBSh∧uAom ∧
  ∀ {u₀ u₁:I→ K} {q:ℕ},q=1∨q=2 → ∀ f:Model u₀ u₁ q,ResidualWindow f →
   ∀ (S:Finset K) (P:K→ K[X]) (Az:K→ Finset I),
    (∀ z∈S,Nonempty (NativeAt f z (P z) (Az z))) →
-   (∀ z∈S,G_val f.WF f.k (Az z)<80501) →
+   (∀ z∈S,G_val f.WF f.k (Az z)<81301) →
   (∃nn:ℕ,∀ z∈S,∀ d:NativeAt f z (P z) (Az z),(denominator (d.D.gj 2)).natDegree=nn) →
   (∀z∈S,ufs u₀ u₁ (Az z)) →
   ∀ W:Finset K,W ⊆ S→10000000000000000≤ W.card →
@@ -529,12 +530,12 @@ section
 def uAn8:Prop:=
  ∀ {u₀ u₁:I→ K} {q:ℕ},q=1∨q=2 → ∀ f:Model u₀ u₁ q,
   ResidualWindow f→ujF.Geometry f→ujF.DerivativeGate f →
-  (f.WF-5242874+2*(ucg.count f.k 0+ucg.count f.k 1)≤522962) →
+  (f.WF-5242874+2*(ucg.count f.k 0+ucg.count f.k 1)≤527181) →
   ∀ (S:Finset K) (P:K→ K[X]) (Az:K→ Finset I),
    (∀ z∈S,Nonempty (NativeAt f z (P z) (Az z))) →
-   (∀ z∈S,G_val f.WF f.k (Az z)<80501) →
+   (∀ z∈S,G_val f.WF f.k (Az z)<81301) →
   (428600≤ f.WF-5242874+4*ucg.count f.k 0+2*ucg.count f.k 1 →
-    ∀ z∈S,G_val f.WF f.k (Az z)+(((Az z).card-1476980:ℕ):ℤ)<((if 540000≤ f.WF-5242874+4*ucg.count f.k 0+2*ucg.count f.k 1 then (41000-((min 8300 (3*((f.WF-5242874+4*ucg.count f.k 0+2*ucg.count f.k 1)-540000)/10):ℕ):ℤ)-(ucg.count f.k 3:ℤ)/204) else (54600-(ucg.count f.k 3:ℤ)/40-((min 16800 (((f.WF-5242874+4*ucg.count f.k 0+2*ucg.count f.k 1)-428600)/5):ℕ):ℤ)))-(ucg.count f.k 3:ℤ)/3)) →
+    ∀ z∈S,G_val f.WF f.k (Az z)+(((Az z).card-1476820:ℕ):ℤ)<((if 541200≤ f.WF-5242874+4*ucg.count f.k 0+2*ucg.count f.k 1 then (44000-((min 8300 (3*((f.WF-5242874+4*ucg.count f.k 0+2*ucg.count f.k 1)-541200)/10):ℕ):ℤ)-(ucg.count f.k 3:ℤ)/204) else (54600-(ucg.count f.k 3:ℤ)/40-((min 16800 (((f.WF-5242874+4*ucg.count f.k 0+2*ucg.count f.k 1)-428600)/5):ℕ):ℤ)))-(ucg.count f.k 3:ℤ)/3)) →
    (∀ z∈S,2*(f.WF:ℤ)-6*wY+2< u3U.density f.k (Az z)) →
    ∀ z∈S,∀ d:NativeAt f z (P z) (Az z),LowRepresentative d →
     ∀ s:ubh d.D,
@@ -568,7 +569,7 @@ theorem uCXH (core:JetStabilizedPricing)
   {u₀ u₁:I→ K} {q:ℕ} (hq:q=1∨q=2) (f:Model u₀ u₁ q) (window:ResidualWindow f)
   (S:Finset K) (P:K→ K[X]) (Az:K→ Finset I)
   (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
-  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<80501)
+  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<81301)
   (stable49:(∃nn:ℕ,∀ z∈S,∀ d:NativeAt f z (P z) (Az z),(denominator (d.D.gj 2)).natDegree=nn))
   (bad:∀z∈S,ufs u₀ u₁ (Az z))
   (W:Finset K) (sub:W ⊆ S)
@@ -625,7 +626,7 @@ theorem uCRx {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
 theorem uAs9 {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
   {z:K} {P:K[X]} {Az:Finset I} (d:NativeAt f z P Az)
   (deriv:ujF.DerivativeGate f)
-  (gap:G_val f.WF f.k Az<80501):
+  (gap:G_val f.WF f.k Az<81301):
   2*(f.WF:ℤ)-6*wY+2< u3U.density f.k Az:=by
  have cap (i:I):f.k i≤3:=
   BinaryOrderCap.uv1 (by decide) _ _ f.fc f.F f.eq f.irreducible f.slope f.degree (f.ord i)
@@ -647,7 +648,7 @@ theorem uAs9 {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
  have ns:=d.D.n_sum_eq_N
  have az:=d.D.u9z
  have many:=d.D.hAz_card
- change 1476980≤ d.D.Az.card at many
+ change 1476820≤ d.D.Az.card at many
  change d.D.n0+d.D.n1+d.D.n2+d.D.n3=2097152 at ns
  push_cast at gap
  norm_num[wY]
@@ -656,13 +657,13 @@ theorem uCal (core:JetStabilizedPricing)
   {u₀ u₁:I→ K} {q:ℕ} (hq:q=1∨q=2) (f:Model u₀ u₁ q)
   (lower:5242874≤ f.WF) (upper:f.WF<5872020)
   (seed:wYZ q f.F≤1902) (height:ucK.mixed q f.F≤42*q)
-  (charge:uc1.charge f<275571)
+  (charge:uc1.charge f<282504)
   (S:Finset K) (P:K→ K[X]) (Az:K→ Finset I)
   (native: ∀ z∈S,Nonempty (NativeAt f z (P z) (Az z)))
   (bad: ∀ z∈S,ufs u₀ u₁ (Az z))
-  (gap44: ∀ z∈S,G_val f.WF f.k (Az z)<(if ul9.shortBand f.WF f.k then 80501 else 89001))
+  (gap44: ∀ z∈S,G_val f.WF f.k (Az z)<(if ul9.shortBand f.WF f.k then 81301 else 90601))
   (gap49:428600≤ f.WF-5242874+4*ucg.count f.k 0+2*ucg.count f.k 1 →
-   ∀ z∈S,G_val f.WF f.k (Az z)+(((Az z).card-1476980:ℕ):ℤ)<((if 540000≤ f.WF-5242874+4*ucg.count f.k 0+2*ucg.count f.k 1 then (41000-((min 8300 (3*((f.WF-5242874+4*ucg.count f.k 0+2*ucg.count f.k 1)-540000)/10):ℕ):ℤ)-(ucg.count f.k 3:ℤ)/204) else (54600-(ucg.count f.k 3:ℤ)/40-((min 16800 (((f.WF-5242874+4*ucg.count f.k 0+2*ucg.count f.k 1)-428600)/5):ℕ):ℤ)))-(ucg.count f.k 3:ℤ)/3)):
+   ∀ z∈S,G_val f.WF f.k (Az z)+(((Az z).card-1476820:ℕ):ℤ)<((if 541200≤ f.WF-5242874+4*ucg.count f.k 0+2*ucg.count f.k 1 then (44000-((min 8300 (3*((f.WF-5242874+4*ucg.count f.k 0+2*ucg.count f.k 1)-541200)/10):ℕ):ℤ)-(ucg.count f.k 3:ℤ)/204) else (54600-(ucg.count f.k 3:ℤ)/40-((min 16800 (((f.WF-5242874+4*ucg.count f.k 0+2*ucg.count f.k 1)-428600)/5):ℕ):ℤ)))-(ucg.count f.k 3:ℤ)/3)):
   FamilyPayment u₀ u₁ q S P Az (5940000000000000000*q-500000000*q):=by
  classical
  rcases uAwC hq f lower upper seed height charge S P Az native gap44 with paid|⟨gap,window,geometry,derivativeGate,plane⟩
@@ -678,7 +679,7 @@ theorem uCal (core:JetStabilizedPricing)
   apply ((D z hz).fullFits i).mp
   rwa [(D z hz).fitSet]
  obtain ⟨EE,escapeLoss,avoids⟩:=uDHM hq f window.seed window.upper S P Az D geometry.determinant gap pd agree bad
- have WFhi:f.WF≤5664000:=window.weightCap
+ have WFhi:f.WF≤5667430:=window.weightCap
  have hht106:ucK.mixed q f.F<106*q:=window.height.trans_lt (by omega)
  obtain ⟨den,ED,red,denLoss,stays⟩:=uAmW f WFhi hht106
  obtain ⟨EJ,jetLoss,cleanJet⟩:=uBOS f hht106.le
@@ -727,7 +728,7 @@ theorem uCal (core:JetStabilizedPricing)
     (avoids z zS (fun he=> (Finset.mem_sdiff.mp h).2 (Finset.mem_union_left _ he)))
    have cap (i:I):f.k i≤3:=r.orders ▸ rLow.orderCap i
    have cs:=ucg.ueQ r cap
-   have affineLoad:r.D.W_F+1-5*wY+2*(r.D.n0+r.D.n1)<522963:=by
+   have affineLoad:r.D.W_F+1-5*wY+2*(r.D.n0+r.D.n1)<527182:=by
     rw[r.weight,cs.1,cs.2.1]
     have pl:=geometry.plane
     norm_num[wY]

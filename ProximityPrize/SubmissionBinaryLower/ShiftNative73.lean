@@ -1,3 +1,4 @@
+import ProximityPrize.SubmissionBinaryLower.Layer74
 import ProximityPrize.SubmissionBinaryLower.ProbeClaim72
 import ProximityPrize.SubmissionBinaryLower.ShiftPass73
 import ProximityPrize.SubmissionBinaryLower.PoleBonus72
@@ -91,7 +92,7 @@ namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
 theorem uCrW (f:ℕ→ℤ) (y z t:ℤ) (nn:0≤t) (bound:4*z+t≤y)
  (cap:∀i,f i≤8*z+(y-4*z-t)):
  ∃d:ℤ,0≤d ∧ 0≤y-4*z-d ∧ (∀i,f i≤8*z+(y-4*z-d)) ∧
- (∀k:ℤ,k=1024∨k=4096→4*z+k≤y→(∀i,f i≤8*z+(y-4*z-k))→k≤d) ∧ t≤d ∧
+ (∀k:ℤ,k=1024∨k=2048∨k=4096→4*z+k≤y→(∀i,f i≤8*z+(y-4*z-k))→k≤d) ∧ t≤d ∧
  (∀k:ℤ,k=512∨k=4096→4*z+k≤y→(∀i,f i≤8*z+(y-4*z-k))→k≤d):=by
  obtain ⟨d,dn,rest,ok,top,ex⟩:=plus72 f y z t nn bound cap
  by_cases h:d<512 ∧ 4*z+512≤y ∧ (∀i,f i≤8*z+(y-4*z-512))
@@ -99,11 +100,11 @@ theorem uCrW (f:ℕ→ℤ) (y z t:ℤ) (nn:0≤t) (bound:4*z+t≤y)
   ·intro k a b c;exact (top k a b c).trans h.1.le
   ·rintro k (rfl|rfl) b c
    ·exact le_rfl
-   ·exact (top _ (.inr rfl) b c).trans h.1.le
+   ·exact (top _ (.inr (.inr rfl)) b c).trans h.1.le
  refine ⟨d,dn,rest,ok,top,ex,?_⟩
  rintro k (rfl|rfl) b c
  ·by_contra! bd;exact h ⟨bd,b,c⟩
- ·exact top _ (.inr rfl) b c
+ ·exact top _ (.inr (.inr rfl)) b c
 end ProximityPrize.SubmissionBinaryLower.ube.ubf
 end ProofsShiftNative73
 
@@ -1000,7 +1001,7 @@ theorem uCau
   (q2:q ^ 2=(D.gj 2*D.gj 1).derivative) (r2:r ^ 2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
    (planeMap Ndom) ^ 3*R ^ 4+(planeMap Ndom) ^ 4*T ^ 4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<522963)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<527182)
   (cap:∀ i,D.k i≤3)
   (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -1022,7 +1023,8 @@ theorem uCau
   let nLow:ℚ:=((D.n0+D.n1:ℕ):ℤ)
   let nOne:ℚ:=(D.n1:ℤ)
   let nThree:ℚ:=(D.n3:ℤ)
-  (DirectCaps70 degR zDen degK degU degY nLow nOne nThree (((D.gj 2).natDegree:ℚ)-((uby.denominator (D.gj 2)).natDegree:ℚ)) ∨
+  ((DirectCaps70 degR zDen degK degU degY nLow nOne nThree (((D.gj 2).natDegree:ℚ)-((uby.denominator (D.gj 2)).natDegree:ℚ)) ∨
+    ubf.AuxNear76 (cut.natDegree:ℚ) (pole.natDegree:ℚ) (ujD D cut pole:ℚ) (T₀.natDegree:ℚ) degR zDen degK degU degY nLow nOne nThree) ∨
    ubf.uiR .p 16 (cut.natDegree:ℚ) (pole.natDegree:ℚ) (ujD D cut pole:ℚ) (T₀.natDegree:ℚ) degR zDen degK degU degY nLow nOne nThree (((D.gj 2).natDegree:ℚ)-((uby.denominator (D.gj 2)).natDegree:ℚ)) (ukG T₀) (ucl.uqW A B)) ∨
   ubf.uADF (cut.natDegree:ℚ) (pole.natDegree:ℚ) (ujD D cut pole:ℚ) (T₀.natDegree:ℚ) degR zDen degK degU degY nLow nOne nThree (((D.gj 2).natDegree:ℚ)-((uby.denominator (D.gj 2)).natDegree:ℚ)) (ukG T₀) (ucl.uqW A B):=by
  let H:ℤ:=((2 ^ j:ℕ):ℤ)
@@ -1652,6 +1654,14 @@ theorem uCau
     osum,asum] at total
    rw[hdG,hdY,hdR,hdD] at total
    exact total)
+ by_cases use76:ubf.AuxNear76 (cut.natDegree:ℤ) (pole.natDegree:ℤ) (ujD D cut pole:ℤ) (T₀.natDegree:ℤ) (spatialDegree R) (B.den.natDegree:ℤ)
+   (spatialDegree (udG p q r)) U ((alphaY (C A.eta) B.num B.den).natDegree:ℤ)
+   ((D.n0+D.n1:ℕ):ℤ) (D.n1:ℤ) (D.n3:ℤ)
+ ·dsimp only
+  left;left;right
+  unfold U at use76
+  push_cast at use76 ⊢
+  exact use76
  have paid70 (sel70:sel=.aux) (H70:H=16):u7d (spatialDegree R) (B.den.natDegree:ℤ)
    (spatialDegree (udG p q r)) U ((alphaY (C A.eta) B.num B.den).natDegree:ℤ)
    ((D.n0+D.n1:ℕ):ℤ) (D.n1:ℤ) (D.n3:ℤ):=by
@@ -1677,12 +1687,51 @@ theorem uCau
    hdC,ucW dp sites hsub_dp,hdP,ucW ds sites hsub_ds,hdS,hone_sum,hth_sum,hdZ,
    osum,asum] at totalJ
   rw[hdG,hdY,hdR,hdD] at totalJ
+  have totalT:=Finset.sum_nonneg (s:=sites) (fun x hx=>(hpoint x hx).1 sel70 H70 _ ubf.uTiny76)
+  simp only[ubf.Line53.val,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,
+   ucW zV sites hsub_z,ucW gV sites hsub_g,ucW rV sites hsub_r,
+   ucW kV sites hsub_k,ucW dV sites hsub_d,ucW yV sites hsub_y,
+   ucW log sites hsub_log,ucW V70 sites hsub_V70,ucW dc sites hsub_dc,
+   hdC,ucW dp sites hsub_dp,hdP,ucW ds sites hsub_ds,hdS,hone_sum,hth_sum,hdZ,
+   osum,asum] at totalT
+  rw[hdG,hdY,hdR,hdD] at totalT
+  by_cases sm:((alphaY (C A.eta) B.num B.den).natDegree:ℤ)≤4500
+  ·exfalso
+   apply use76
+   have totalF:=Finset.sum_nonneg (s:=sites) (fun x hx=>(hpoint x hx).1 sel70 H70 _ ubf.uFit76)
+   simp only[ubf.Line53.val,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,
+    ucW zV sites hsub_z,ucW gV sites hsub_g,ucW rV sites hsub_r,
+    ucW kV sites hsub_k,ucW dV sites hsub_d,ucW yV sites hsub_y,
+    ucW log sites hsub_log,ucW V70 sites hsub_V70,ucW dc sites hsub_dc,
+    hdC,ucW dp sites hsub_dp,hdP,ucW ds sites hsub_ds,hdS,hone_sum,hth_sum,hdZ,
+    osum,asum] at totalF
+   rw[hdG,hdY,hdR,hdD] at totalF
+   have totalN:=Finset.sum_nonneg (s:=sites) (fun x hx=>(hpoint x hx).1 sel70 H70 _ ubf.uBack76)
+   simp only[ubf.Line53.val,Finset.sum_sub_distrib,Finset.sum_add_distrib,← Finset.mul_sum,
+    ucW zV sites hsub_z,ucW gV sites hsub_g,ucW rV sites hsub_r,
+    ucW kV sites hsub_k,ucW dV sites hsub_d,ucW yV sites hsub_y,
+    ucW log sites hsub_log,ucW V70 sites hsub_V70,ucW dc sites hsub_dc,
+    hdC,ucW dp sites hsub_dp,hdP,ucW ds sites hsub_ds,hdS,hone_sum,hth_sum,hdZ,
+    osum,asum] at totalN
+   rw[hdG,hdY,hdR,hdD] at totalN
+   exact ubf.nearBill76 (db:=(cut.natDegree:ℤ)) (dt:=(pole.natDegree:ℤ)) (δ:=(T₀.natDegree:ℤ))
+    (a:=(((D.gj 2).natDegree:ℤ)-((uby.denominator (D.gj 2)).natDegree:ℤ)))
+    hc_cap hdK hlow_sum (by exact hlog_le0.trans (by rw[H70]))
+    fee70 caps.direct (by rw[H70] at min43;exact min43) sm rec49 totalT totalF totalN
+  have auxPair:=ucG.pair76 A B j J e Jn en gPow dPow num43 sites H70
+  dsimp only at auxPair
+  have band76:17248≤((alphaY (C A.eta) B.num B.den).natDegree:ℤ) ∨
+   ((alphaY (C A.eta) B.num B.den).natDegree:ℤ)≤2000 ∨
+   100*ucG.Mass (A.secondG B) (alphaY (C A.eta) B.num B.den) sites≤
+    51200+53*((alphaY (C A.eta) B.num B.den).natDegree:ℤ):=by
+   clear * - auxPair sm
+   omega
   have band73:= (caps.pair1671 H70).1.imp_left (fun h=>le_trans (by decide : (32255:ℤ)≤32767) h)
   have uAl1:= band73.imp_right (fun h=>h.1)
   exact ubf.uDbP (db:=(cut.natDegree:ℤ)) (dt:=(pole.natDegree:ℤ)) (δ:=(T₀.natDegree:ℤ))
    (a:=(((D.gj 2).natDegree:ℤ)-((uby.denominator (D.gj 2)).natDegree:ℤ)))
    hc_cap hsum_R_mul hdK hlow_sum (by exact hlog_le0.trans (by rw[H70]))
-   (by positivity) (by positivity) (by positivity) fee70 caps.direct uAl1 (caps.pair1671 H70).2 totalHigh totalJ
+   (by positivity) (by positivity) (by positivity) fee70 caps.direct uAl1 band76 totalHigh totalJ totalT
  have paid:=ubf.uBU5 t sel H (spatialDegree R) (B.den.natDegree:ℤ)
    (spatialDegree (udG p q r)) U ((alphaY (C A.eta) B.num B.den).natDegree:ℤ)
    ((D.n0+D.n1:ℕ):ℤ) (D.n1:ℤ) (D.n3:ℤ) _ _ _ _ _ _ _ _ (cut.natDegree:ℤ) (pole.natDegree:ℤ) (ujD D cut pole:ℤ) (by positivity) (by positivity) hdK hc_cap hlog_le0 hsum_R_mul hlow_sum
@@ -1743,7 +1792,7 @@ theorem uCau
  rcases paid with src|⟨lo,ks⟩
  ·left
   rcases src with easy|⟨hh,psi⟩
-  ·left;unfold U at easy;push_cast at easy ⊢;exact easy
+  ·left;left;unfold U at easy;push_cast at easy ⊢;exact easy
   right
   have w:=claim65 (by rw[psi];intro h;cases h)
   rw[psi] at w

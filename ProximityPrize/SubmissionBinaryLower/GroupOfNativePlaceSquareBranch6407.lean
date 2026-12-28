@@ -192,7 +192,7 @@ theorem uCaD {D:ubN} (S:ubh D)
 end
 section
 def uwT (D:ubN):Prop:=
- 291771*1000000≤1000000*((D.W_F:ℤ)-5242874)+2378381*(D.n0:ℤ)+1189100*(D.n1:ℤ)-
+ 293160*1000000≤1000000*((D.W_F:ℤ)-5242874)+2378381*(D.n0:ℤ)+1189100*(D.n1:ℤ)-
    1098466*(D.n3:ℤ)-78933*((uby.denominator (D.gj 2)).natDegree:ℤ)
 def u1W {D:ubN} (S:ubh D):Prop:=
  ∃ κ:K[X],κ.natDegree≤0∧hasseDeriv 2 Ndom=κ*Ndom.derivative ∧
@@ -720,7 +720,7 @@ theorem NativeFlatBetaData.uBkw {D:ubN} {S:ubh D} {p q r:K[X]}
 theorem uCa1 {D:ubN} (S:ubh D)
   (p0:S.P0=0) (bn:D.gj 1≠0)
   (highGate:utS D)
-  (widthGate:D.W_F+1-5*wY+2*(D.n0+D.n1)<522963)
+  (widthGate:D.W_F+1-5*wY+2*(D.n0+D.n1)<527182)
   (p q r:K[X]) (pd:p^2=(D.gj 2*D.gj 0).derivative) (qd:q^2=(D.gj 2*D.gj 1).derivative)
   (rd:r^2=(D.gj 1*D.gj 0).derivative):
   (∃ u:E,udN D=u^2) ∨
@@ -755,7 +755,7 @@ theorem uCa1 {D:ubN} (S:ubh D)
 theorem uCa2 {D:ubN} (S:ubh D)
   (p0:S.P0=0) (bn:D.gj 1≠0)
   (highGate:utS D)
-  (widthGate:D.W_F+1-5*wY+2*(D.n0+D.n1)<522963)
+  (widthGate:D.W_F+1-5*wY+2*(D.n0+D.n1)<527182)
   (p q r:K[X]) (pd:p^2=(D.gj 2*D.gj 0).derivative) (qd:q^2=(D.gj 2*D.gj 1).derivative)
   (rd:r^2=(D.gj 1*D.gj 0).derivative):
   (∃ u:E,udN D=u^2) ∨

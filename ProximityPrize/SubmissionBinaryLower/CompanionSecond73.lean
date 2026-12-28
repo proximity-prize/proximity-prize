@@ -9,7 +9,6 @@ import ProximityPrize.SubmissionBinaryLower.CompanionHaXBase72
 import ProximityPrize.SubmissionBinaryLower.CompanionHaXAlt71
 import ProximityPrize.SubmissionBinaryLower.IntSum73
 import ProximityPrize.SubmissionBinaryLower.CompanionCharge70
-local macro "om955" xs:ident* : tactic => `(tactic| (clear * - $xs*; omega))
 set_option Elab.async false
 set_option linter.all false
 open ProximityPrize.SubmissionBinaryLower.ue5
@@ -784,129 +783,129 @@ theorem r73haX (r:Cell .ha o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H 
  simp only[ujk,Bool.false_eq_true,if_false,if_true] at det
  obtain ⟨a₀,a₁,a₂,a₃⟩:=det
  refine uDxp (k:=k) (l:=l) (s:=s) (a:=a) (d:=d) (o:=o) (z:=(a%2)) (i:=i) (b:=b) (yy:=yy) (R:=R) (H:=H) (T:=T) (v:=v) (w:=w) (g:=g) (e:=e) (m:=m) (π₀:=π₀) (xr:=xr) (yr:=yr) (uu:=uu) (zz:=zz) (rA:=((-yy+g)%4)) (rB:=((xr+uu)%4)) (rD:=((R-T+xr+uu)%4)) (rE:=((xr)%4)) (rF:=((yr)%4)) (fee:=fee) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
- ·(om955 r0)
- ·(om955 r3)
- ·(om955 r0)
- ·(om955 r0)
- ·(om955 r34)
- ·(om955 r35)
- ·(om955 r5)
- ·(om955 r5)
- ·(om955)
- ·(om955)
- ·(om955 r9)
- ·(om955 r10 r8)
- ·(om955 r11)
- ·(om955 r15 r18)
- ·(om955 r15 r18)
- ·(om955 r18 r44 r6 r7)
- ·(om955 r27)
- ·(om955 r17)
- ·(om955 r45)
- ·(om955 r38)
- ·(om955 r10 r12 r8 r9)
- ·(om955 r20 r8)
- ·(om955 r18 r25 r43)
- ·(om955 r18 r19 r41 r43 r8)
- ·(om955 ex)
- ·(om955 ex)
- ·(om955 ey)
- ·(om955 ey)
- ·(om955 ez)
- ·(om955 ez)
- ·(om955 ty)
- ·(om955 ex ey je op we)
- ·(om955 previous)
- ·(om955 pa)
- ·(om955 pc)
- ·(om955 pe)
- ·(om955 na nb nc nd ne nf)
- ·(om955 ex ey je op we)
- ·(om955 na nb nc nd ne nf)
- ·(om955 na nb nc nd ne nf)
- ·(om955 nd)
- ·(om955)
- ·(om955 na nb nc nd ne nf)
- ·(om955 eu ex ey ez je na nb nc nd ne nf op we)
- ·(om955 eu ex ey ez je na nb nc nd ne nf op we)
- ·(om955 na nb nc nd ne nf)
- ·(om955 na nb nc nd ne nf)
- ·(om955)
- ·(om955 na nb nc nd ne nf)
- ·(om955)
- ·(om955 na nb nc nd ne nf)
- ·(om955 ex ey je na nb nc nd ne nf op we)
- ·(om955 ex ey je na nb nc nd ne nf op we)
- ·(om955 ex ey je na nb nc nd ne nf op we)
- ·(om955 ex ey je na nb nc nd ne nf op we)
- ·(om955 eu ex ey ez je na nb nc nd ne nf op we)
- ·(om955 ex ey je na nb nc nd ne nf op we)
- ·(om955 r26 r32 r0 r11)
- ·(om955 r26)
- ·(om955 r26)
- ·(om955 r29 r44 r18 r0)
- ·(om955)
- ·(om955 r0)
- ·(om955 r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂ a₃)
- ·(om955 r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂ a₃)
- ·(om955)
- ·(om955 prev67)
- ·(om955 r31)
- ·(om955 r39)
- ·(om955 r24)
- ·(om955 r10 r21 r8 r9)
- ·(om955 eu)
- ·(om955 tz)
- ·(om955 tu)
- ·(om955 r26)
- ·(om955 r23 r6)
- ·(om955 r32 r30 r18 na nb nc nd ne nf ng nh ni op we je ex ey)
- ·(om955 r32 r30 r18 na nb nc nd ne nf ng nh ni op we je ex ey)
- ·(om955 red)
- ·(om955 r3)
- ·(om955 r3)
- ·(om955)
- ·(om955 eu)
- ·(om955 ez)
- ·(om955 tx ty tz)
- ·(om955 tu tv tw)
- ·(om955 r47)
- ·(om955 r8 r12)
- ·(om955 r18 r25)
- ·(om955 hh)
- ·(om955 r23 r7 r44 r18)
+ ·clear * - r0;omega
+ ·clear * - r3;omega
+ ·clear * - r0;omega
+ ·clear * - r0;omega
+ ·clear * - r34;omega
+ ·clear * - r35;omega
+ ·clear * - r5;omega
+ ·clear * - r5;omega
+ ·clear * - ;omega
+ ·clear * - ;omega
+ ·clear * - r9;omega
+ ·clear * - r10 r8;omega
+ ·clear * - r11;omega
+ ·clear * - r15 r18;omega
+ ·clear * - r15 r18;omega
+ ·clear * - r18 r44 r6 r7;omega
+ ·clear * - r27;omega
+ ·clear * - r17;omega
+ ·clear * - r45;omega
+ ·clear * - r38;omega
+ ·clear * - r10 r12 r8 r9;omega
+ ·clear * - r20 r8;omega
+ ·clear * - r18 r25 r43;omega
+ ·clear * - r18 r19 r41 r43 r8;omega
+ ·clear * - ex;omega
+ ·clear * - ex;omega
+ ·clear * - ey;omega
+ ·clear * - ey;omega
+ ·clear * - ez;omega
+ ·clear * - ez;omega
+ ·clear * - ty;omega
+ ·clear * - ex ey je op we;omega
+ ·clear * - previous;omega
+ ·clear * - pa;omega
+ ·clear * - pc;omega
+ ·clear * - pe;omega
+ ·clear * - na nb nc nd ne nf;omega
+ ·clear * - ex ey je op we;omega
+ ·clear * - na nb nc nd ne nf;omega
+ ·clear * - na nb nc nd ne nf;omega
+ ·clear * - nd;omega
+ ·clear * - ;omega
+ ·clear * - na nb nc nd ne nf;omega
+ ·clear * - eu ex ey ez je na nb nc nd ne nf op we;omega
+ ·clear * - eu ex ey ez je na nb nc nd ne nf op we;omega
+ ·clear * - na nb nc nd ne nf;omega
+ ·clear * - na nb nc nd ne nf;omega
+ ·clear * - ;omega
+ ·clear * - na nb nc nd ne nf;omega
+ ·clear * - ;omega
+ ·clear * - na nb nc nd ne nf;omega
+ ·clear * - ex ey je na nb nc nd ne nf op we;omega
+ ·clear * - ex ey je na nb nc nd ne nf op we;omega
+ ·clear * - ex ey je na nb nc nd ne nf op we;omega
+ ·clear * - ex ey je na nb nc nd ne nf op we;omega
+ ·clear * - eu ex ey ez je na nb nc nd ne nf op we;omega
+ ·clear * - ex ey je na nb nc nd ne nf op we;omega
+ ·clear * - r26 r32 r0 r11;omega
+ ·clear * - r26;omega
+ ·clear * - r26;omega
+ ·clear * - r29 r44 r18 r0;omega
+ ·clear * - ;omega
+ ·clear * - r0;omega
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂ a₃;omega
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂ a₃;omega
+ ·clear * - ;omega
+ ·clear * - prev67;omega
+ ·clear * - r31;omega
+ ·clear * - r39;omega
+ ·clear * - r24;omega
+ ·clear * - r10 r21 r8 r9;omega
+ ·clear * - eu;omega
+ ·clear * - tz;omega
+ ·clear * - tu;omega
+ ·clear * - r26;omega
+ ·clear * - r23 r6;omega
+ ·clear * - r32 r30 r18 na nb nc nd ne nf ng nh ni op we je ex ey;omega
+ ·clear * - r32 r30 r18 na nb nc nd ne nf ng nh ni op we je ex ey;omega
+ ·clear * - red;omega
+ ·clear * - r3;omega
+ ·clear * - r3;omega
+ ·clear * - ;omega
+ ·clear * - eu;omega
+ ·clear * - ez;omega
+ ·clear * - tx ty tz;omega
+ ·clear * - tu tv tw;omega
+ ·clear * - r47;omega
+ ·clear * - r8 r12;omega
+ ·clear * - r18 r25;omega
+ ·clear * - hh;omega
+ ·clear * - r23 r7 r44 r18;omega
  ·exact uDBu r pr det73
  ·exact r71haX r pr det73
- ·(om955 op)
+ ·clear * - op;omega
  ·omega
- ·(om955 na nb nc nd ne nf)
+ ·clear * - na nb nc nd ne nf;omega
  ·omega
- ·(om955 na nb nc nd ne nf)
+ ·clear * - na nb nc nd ne nf;omega
  ·omega
- ·(om955 na nb nc nd ne nf)
- ·(om955 r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂)
- ·(om955 r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂)
- ·(om955 r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂)
- ·(om955 r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂)
- ·(om955 r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂)
- ·(om955 r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂)
- ·(om955 r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂)
- ·(om955 r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂)
- ·(om955 r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂)
- ·(om955 r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂)
- ·(om955 r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂)
- ·(om955 r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂)
- ·(om955 r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂)
- ·(om955 r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂)
- ·(om955 r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂)
- ·(om955 r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂)
- ·(om955 r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂)
- ·(om955 r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂)
- ·(om955 r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂)
- ·(om955 r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂)
- ·(om955 r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂)
- ·(om955 r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂)
- ·(om955 r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂)
- ·(om955 r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂)
+ ·clear * - na nb nc nd ne nf;omega
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;omega
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;omega
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;omega
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;omega
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;omega
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;omega
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;omega
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;omega
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;omega
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;omega
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;omega
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;omega
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;omega
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;omega
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;omega
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;omega
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;omega
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;omega
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;omega
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;omega
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;omega
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;omega
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;omega
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂;omega
 end ProximityPrize.SubmissionBinaryLower.ubQ.Cp60
 end ProofsCompanionHaX73

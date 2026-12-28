@@ -25,8 +25,8 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "E" => FractionRing K[X]
 section
 private theorem uCR4 {D:ubN} (miss:¬ujH D):
-  ((ucu.nativeExceptional D:ℤ)+3*(D.n3:ℤ)≤275570∧1790421374<((D.W_F:ℤ)-5242874)+3288*((uby.denominator (D.gj 2)).natDegree:ℤ)+2770*((D.n0:ℤ)+(D.n1:ℤ))+66*(D.n3:ℤ)+2770*(ucu.nativeExceptional D:ℤ))∨1000000*((D.W_F:ℤ)-5242874)+2438450*(D.n0:ℤ)+1219161*(D.n1:ℤ)-1153087*(D.n3:ℤ)-81240*((uby.denominator (D.gj 2)).natDegree:ℤ)<292100000000:=by
- by_cases small:1000000*((D.W_F:ℤ)-5242874)+2438450*(D.n0:ℤ)+1219161*(D.n1:ℤ)-1153087*(D.n3:ℤ)-81240*((uby.denominator (D.gj 2)).natDegree:ℤ)<292100000000
+  ((ucu.nativeExceptional D:ℤ)+3*(D.n3:ℤ)≤282503∧1788184254<((D.W_F:ℤ)-5242874)+3288*((uby.denominator (D.gj 2)).natDegree:ℤ)+2770*((D.n0:ℤ)+(D.n1:ℤ))+66*(D.n3:ℤ)+2770*(ucu.nativeExceptional D:ℤ))∨1000000*((D.W_F:ℤ)-5242874)+2438450*(D.n0:ℤ)+1219161*(D.n1:ℤ)-1153087*(D.n3:ℤ)-81240*((uby.denominator (D.gj 2)).natDegree:ℤ)<293214000000:=by
+ by_cases small:1000000*((D.W_F:ℤ)-5242874)+2438450*(D.n0:ℤ)+1219161*(D.n1:ℤ)-1153087*(D.n3:ℤ)-81240*((uby.denominator (D.gj 2)).natDegree:ℤ)<293214000000
  ·exact Or.inr small
  left
  by_contra unpaid
@@ -66,37 +66,62 @@ theorem uATH {D:ubN} {s:ubh D}
   push_cast at bad ⊢
   linarith only[bad]
  constructor
- ·intro small line73 w
-  by_contra! bad
-  apply hx
-  right;right;left
-  refine ⟨?_,?_,?_,?_⟩
-  ·apply (Int.cast_le (R:=ℚ)).mp;push_cast at small ⊢;exact small
-  ·apply (Int.cast_le (R:=ℚ)).mp;push_cast at line73 ⊢;linarith only[line73]
-  ·apply (Int.cast_le (R:=ℚ)).mp;push_cast at w ⊢;linarith only[w]
-  ·apply (Int.cast_le (R:=ℚ)).mp;push_cast at bad ⊢;linarith only[bad]
- ·intro small w
-  by_contra! bad
-  apply hx
-  right;right;right;left
-  refine ⟨?_,?_,?_⟩
-  ·apply (Int.cast_le (R:=ℚ)).mp;push_cast at small ⊢;exact small
-  ·apply (Int.cast_le (R:=ℚ)).mp;push_cast at w ⊢;linarith only[w]
-  ·apply (Int.cast_le (R:=ℚ)).mp;push_cast at bad ⊢;linarith only[bad]
+ ·constructor
+  ·intro small line73 w
+   by_contra! bad
+   apply hx
+   right;right;left;left
+   refine ⟨?_,?_,?_,?_⟩
+   ·apply (Int.cast_le (R:=ℚ)).mp;push_cast at small ⊢;exact small
+   ·apply (Int.cast_le (R:=ℚ)).mp;push_cast at line73 ⊢;linarith only[line73]
+   ·apply (Int.cast_le (R:=ℚ)).mp;push_cast at w ⊢;linarith only[w]
+   ·apply (Int.cast_le (R:=ℚ)).mp;push_cast at bad ⊢;linarith only[bad]
+  ·intro small line73 w
+   by_contra! bad
+   apply hx
+   right;right;left;right
+   refine ⟨?_,?_,?_,?_⟩
+   ·apply (Int.cast_le (R:=ℚ)).mp;push_cast at small ⊢;exact small
+   ·apply (Int.cast_le (R:=ℚ)).mp;push_cast at line73 ⊢;linarith only[line73]
+   ·apply (Int.cast_le (R:=ℚ)).mp;push_cast at w ⊢;linarith only[w]
+   ·apply (Int.cast_le (R:=ℚ)).mp;push_cast at bad ⊢;linarith only[bad]
+ ·constructor
+  ·intro small w
+   by_contra! bad
+   apply hx
+   right;right;right;left;left
+   refine ⟨?_,?_,?_⟩
+   ·apply (Int.cast_le (R:=ℚ)).mp;push_cast at small ⊢;exact small
+   ·apply (Int.cast_le (R:=ℚ)).mp;push_cast at w ⊢;linarith only[w]
+   ·apply (Int.cast_le (R:=ℚ)).mp;push_cast at bad ⊢;linarith only[bad]
+  ·intro small line76 w
+   by_contra! bad
+   apply hx
+   right;right;right;left;right
+   refine ⟨?_,?_,?_,?_⟩
+   ·apply (Int.cast_le (R:=ℚ)).mp;push_cast at small ⊢;exact small
+   ·apply (Int.cast_le (R:=ℚ)).mp;push_cast at line76 ⊢;linarith only[line76]
+   ·apply (Int.cast_le (R:=ℚ)).mp;push_cast at w ⊢;linarith only[w]
+   ·apply (Int.cast_le (R:=ℚ)).mp;push_cast at bad ⊢;linarith only[bad]
 theorem uDKf [ProximityPrize.SubmissionBinaryLower.ucl.ExpenseProof69] {D:ubN} {s:ubh D}
   {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
   (r:K[X]) (input:NativeInputs A r)
   (On:rationalOdd (udN D)≠0)
-  (gate:1000*((D.W_F:ℤ)-5242874)+1360*((D.n0+D.n1:ℕ):ℤ)<331268001+1053*(D.n3:ℤ))
-  (short39:1000*((D.W_F:ℤ)-5242874)+1300*(2*(D.n0:ℤ)+(D.n1:ℤ))≤316483000+1197*(D.n3:ℤ))
+  (gate:1000*((D.W_F:ℤ)-5242874)+1360*((D.n0+D.n1:ℕ):ℤ)<333107001+1053*(D.n3:ℤ))
+  (short39:1000*((D.W_F:ℤ)-5242874)+1300*(2*(D.n0:ℤ)+(D.n1:ℤ))≤317720000+1197*(D.n3:ℤ))
   (extra65:StableGuard63 (terminalCoordinates A B r) ((uby.denominator (D.gj 2)).natDegree:ℚ))
-  (eft:1000000*((D.W_F:ℤ)-5242874)+1970753*(D.n0:ℤ)+985132*(D.n1:ℤ)-984249*(D.n3:ℤ)-163073*((uby.denominator (D.gj 2)).natDegree:ℤ)<272629000000)
-  (qat:1000000*((D.W_F:ℤ)-5242874)+2231880*(D.n0:ℤ)+1115773*(D.n1:ℤ)-1113741*(D.n3:ℤ)-115585*((uby.denominator (D.gj 2)).natDegree:ℤ)<281259000000)
-  (tight42:1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))≤319855000+1145*(D.n3:ℤ))
-  (pcH182:(0≤-1243640781+((D.W_F:ℤ)-5242874)+530*(D.n3:ℤ)+1576*(ucu.nativeExceptional D:ℤ)+2510*((uby.denominator (D.gj 2)).natDegree:ℤ)+2238*(D.n0:ℤ)+2238*(D.n1:ℤ)∨0≤286834135646637+(-1000000000)*((D.W_F:ℤ)-5242874)+1097861693*(D.n3:ℤ)+(-19751674)*(ucu.nativeExceptional D:ℤ)+91522917*((uby.denominator (D.gj 2)).natDegree:ℤ)+(-2312719386)*(D.n0:ℤ)+(-1156215107)*(D.n1:ℤ)))
-  (pcH205:(0≤-1303511175+((D.W_F:ℤ)-5242874)+504*(D.n3:ℤ)+1674*(ucu.nativeExceptional D:ℤ)+2622*((uby.denominator (D.gj 2)).natDegree:ℤ)+2330*(D.n0:ℤ)+2330*(D.n1:ℤ)∨0≤287046973328848+(-1000000000)*((D.W_F:ℤ)-5242874)+1101088056*(D.n3:ℤ)+(-19823068)*(ucu.nativeExceptional D:ℤ)+90825385*((uby.denominator (D.gj 2)).natDegree:ℤ)+(-2320632483)*(D.n0:ℤ)+(-1160179016)*(D.n1:ℤ)))
-  (pcH212:0≤287511314694+(-1000000)*((D.W_F:ℤ)-5242874)+1087569*(D.n3:ℤ)+89769*((uby.denominator (D.gj 2)).natDegree:ℤ)+(-2308008)*(D.n0:ℤ)+(-1153875)*(D.n1:ℤ)):
+  (eft:1000000*((D.W_F:ℤ)-5242874)+1978040*(D.n0:ℤ)+988800*(D.n1:ℤ)-987960*(D.n3:ℤ)-163660*((uby.denominator (D.gj 2)).natDegree:ℤ)<273291000000)
+  (qat:1000000*((D.W_F:ℤ)-5242874)+2231880*(D.n0:ℤ)+1115773*(D.n1:ℤ)-1113741*(D.n3:ℤ)-115585*((uby.denominator (D.gj 2)).natDegree:ℤ)<282503000000)
+  (tight42:1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))≤321267000+1145*(D.n3:ℤ))
+  (pcH182:(0≤-1242171021+((D.W_F:ℤ)-5242874)+530*(D.n3:ℤ)+1576*(ucu.nativeExceptional D:ℤ)+2510*((uby.denominator (D.gj 2)).natDegree:ℤ)+2238*(D.n0:ℤ)+2238*(D.n1:ℤ)∨0≤287850341906059+(-1000000000)*((D.W_F:ℤ)-5242874)+1097861693*(D.n3:ℤ)+(-19751674)*(ucu.nativeExceptional D:ℤ)+91522917*((uby.denominator (D.gj 2)).natDegree:ℤ)+(-2312719386)*(D.n0:ℤ)+(-1156215107)*(D.n1:ℤ)))
+  (pcH205:(0≤-1301961095+((D.W_F:ℤ)-5242874)+504*(D.n3:ℤ)+1674*(ucu.nativeExceptional D:ℤ)+2622*((uby.denominator (D.gj 2)).natDegree:ℤ)+2330*(D.n0:ℤ)+2330*(D.n1:ℤ)∨0≤288069685107353+(-1000000000)*((D.W_F:ℤ)-5242874)+1101088056*(D.n3:ℤ)+(-19823068)*(ucu.nativeExceptional D:ℤ)+90825385*((uby.denominator (D.gj 2)).natDegree:ℤ)+(-2320632483)*(D.n0:ℤ)+(-1160179016)*(D.n1:ℤ)))
+  (eighthPrice:1000000*((D.W_F:ℤ)-5242874)+1924341*(D.n0:ℤ)+961526*(D.n1:ℤ)-961668*(D.n3:ℤ)-592*(ucu.nativeExceptional D:ℤ)-171022*((uby.denominator (D.gj 2)).natDegree:ℤ)<271704287956)
+  (eighthEF:1000000*((D.W_F:ℤ)-5242874)+1980449*(D.n0:ℤ)+989979*(D.n1:ℤ)-989228*(D.n3:ℤ)+11*(ucu.nativeExceptional D:ℤ)-163876*((uby.denominator (D.gj 2)).natDegree:ℤ)<273102710215)
+  (nqFourPrice:1000000*((D.W_F:ℤ)-5242874)+2282276*(D.n0:ℤ)+1140995*(D.n1:ℤ)-1098913*(D.n3:ℤ)-99221*((uby.denominator (D.gj 2)).natDegree:ℤ)+95*(ucu.nativeExceptional D:ℤ)<285456547041)
+  (nqNonflatPrice:(0≤282527535786-1000000*((D.W_F:ℤ)-5242874)+1112974*(D.n3:ℤ)+110522*((uby.denominator (D.gj 2)).natDegree:ℤ)-2228049*(D.n0:ℤ)-1113873*(D.n1:ℤ)-92*(ucu.nativeExceptional D:ℤ)∨0≤-1304854195+2796*((uby.denominator (D.gj 2)).natDegree:ℤ)+2400*((D.n0:ℤ)+(D.n1:ℤ))-414*(D.n3:ℤ)+2398*(ucu.nativeExceptional D:ℤ)∨0≤-1304854196+2795*((uby.denominator (D.gj 2)).natDegree:ℤ)+((D.W_F:ℤ)-5242874)+2400*((D.n0:ℤ)+(D.n1:ℤ))-414*(D.n3:ℤ)+2398*(ucu.nativeExceptional D:ℤ)))
+  (haRootPrice:1000000*((D.W_F:ℤ)-5242874)+2062239*(D.n0:ℤ)+1030870*(D.n1:ℤ)-1026443*(D.n3:ℤ)+42*(ucu.nativeExceptional D:ℤ)-145541*((uby.denominator (D.gj 2)).natDegree:ℤ)<275715029302)
+  (pcH212:0≤288774609890+(-1000000)*((D.W_F:ℤ)-5242874)+1087569*(D.n3:ℤ)+89769*((uby.denominator (D.gj 2)).natDegree:ℤ)+(-2308008)*(D.n0:ℤ)+(-1153875)*(D.n1:ℤ)):
   ujH D∨(A.secondPhi B=0∧((Core48 (terminalCoordinates A B r) ((denominator (D.gj 2)).natDegree:ℚ) ∧ ¬T60.uoJ A B r) ∨ (BareCore69 (terminalCoordinates A B r) ((denominator (D.gj 2)).natDegree:ℚ) ∧ T60.uoJ A B r))):=by
  by_cases h:A.secondPhi B=0
  ·by_cases e8gate:uqt (terminalCoordinates A B r) ((uby.denominator (D.gj 2)).natDegree:ℚ)
@@ -126,7 +151,7 @@ theorem uDKf [ProximityPrize.SubmissionBinaryLower.ucl.ExpenseProof69] {D:ubN} {
    push_cast at h₃ ⊢
    linarith only[h₃]
  ·left
-  have a4:1000000*((D.W_F:ℤ)-5242874)+2294668*(D.n0:ℤ)+1147192*(D.n1:ℤ)-1103801*(D.n3:ℤ)-96674*((uby.denominator (D.gj 2)).natDegree:ℤ)<285316000000:=by
+  have a4:1000000*((D.W_F:ℤ)-5242874)+2294668*(D.n0:ℤ)+1147192*(D.n1:ℤ)-1103801*(D.n3:ℤ)-96674*((uby.denominator (D.gj 2)).natDegree:ℤ)<286580000000:=by
    have ht:=extra65.crossFour68
    simp only[terminalCoordinates] at ht
    apply (Int.cast_lt (R:=ℚ)).mp
@@ -135,7 +160,7 @@ theorem uDKf [ProximityPrize.SubmissionBinaryLower.ucl.ExpenseProof69] {D:ubN} {
   by_cases paid73:ujH D
   ·exact paid73
   have hComp:=uCZy s input.p0 p q r input.qn input.p2 input.q2 input.r2
-   On R T input.Tn input.norm A B h input.width gate short39 a4 eft qat (uCR4 paid73) pcH182 pcH205 pcH212 input.cap input.primitive
+   On R T input.Tn input.norm A B h input.width gate short39 a4 eft qat (uCR4 paid73) pcH182 pcH205 eighthPrice eighthEF nqFourPrice nqNonflatPrice haRootPrice pcH212 input.cap input.primitive
   unfold ujH
   exact Or.imp_right (Or.imp_right (Or.imp_right (Or.imp_right
    (Or.imp_right (Or.imp_right (Or.imp_right (Or.imp_right (Or.imp_right Or.inl)))))))) hComp
@@ -178,7 +203,7 @@ theorem uCav
   (q2:q ^ 2=(D.gj 2*D.gj 1).derivative) (r2:r ^ 2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
    (planeMap Ndom) ^ 3*R ^ 4+(planeMap Ndom) ^ 4*T ^ 4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<522963)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<527182)
   (cap:∀ i,D.k i≤3)
   (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -367,7 +392,7 @@ theorem uCav
      (uem D x) (udQ D x) (ucY D x) (uhB D cut pole x:ℤ)
      (2*ord x ds) (ord x zV) (H*ord x log) (H*(ord x Rexpr-|ord x root|)) (H*ord x Wg)
      (if 0<ord x gV then ord x yV else 0)+C'*(H*ord x W)+E'*(H*ord x jet)) ∧
-   (mode=.e → sel=.skip → ∀(p':ℤ) (d':ubf.Line53) (C' E':ℤ),ubf.ubJ p' H → ubf.u9u sel p' d' C' E' →
+   (mode≠.z → sel=.skip → ∀(p':ℤ) (d':ubf.Line53) (C' E':ℤ),ubf.ubJ p' H → ubf.u9u sel p' d' C' E' →
     0≤d'.val (ord x kV-2*ord x dc-ord x dp) (2*ord x dV+ord x yV-ord x dc-ord x dp-ord x ds)
      (ord x yV) (ord x gV-ord x rV+ord x dc-ord x ds) (ord x (ext lead)-odd x-d'.offset*ord x dp) (ord x gV) (uf0 j J x)
      (uem D x) (udQ D x) (ucY D x) (uhB D cut pole x:ℤ)
@@ -683,13 +708,13 @@ theorem uCav
         hH h16 hGdiv hzdiv hc_eq hb_eq hΛ_lo hΛ_ev hh_lo hh_unit hh_4 hh_mod1
         (ubf.u33 gloc lowg) hh_pole (ubf.u0R wloc.forget strongPole)
         (fun h=>by cases h) rfl
-        (ubf.uDyj (tloc (by rw[em73];intro h;cases h) sk73))
+        (ubf.uDyj (tloc em73 sk73))
         (fun h=>by cases h) (fun h=>by cases h)
         (by
          intro h1 h2 h3
          obtain ⟨w,z,wt,jt,yt,xt,uv,fine,aux1,fresh,sk⟩:=hnearAll h1 h2 h3
          exact ⟨w,z,wt,jt,yt,xt,uv,fresh,ubf.u0R aux1 strongPole,
-           ubf.uBPZ (sk (by rw[em73];intro h;cases h) sk73)⟩)
+           ubf.uBPZ (sk em73 sk73)⟩)
         lev valid
        unfold ubf.Line53.atSite at value
        exact value
@@ -974,7 +999,8 @@ namespace ProximityPrize.SubmissionBinaryLower.ube
 def u9g (uAHq:Prop) (db dt back δ boost:ℚ) (_count:ℕ) (a degR zDen degK degU degY nLow nOne nThree sp:ℚ):Prop :=
   (ubf.uADF db dt back δ degR zDen degK degU degY nLow nOne nThree a boost sp ∨ uAHq) ∨
   ubf.uiR .f 16 db dt back δ degR zDen degK degU degY nLow nOne nThree a boost sp ∨
-  DirectCaps70 degR zDen degK degU degY nLow nOne nThree a ∨
+  (DirectCaps70 degR zDen degK degU degY nLow nOne nThree a ∨
+   ubf.AuxNear76 db dt back δ degR zDen degK degU degY nLow nOne nThree) ∨
   ubf.uiR .p 16 db dt back δ degR zDen degK degU degY nLow nOne nThree a boost sp
 def uAQz (uAHq:Prop) (db dt back δ boost:ℚ) (count:ℕ) (a:ℚ) (x:ℕ → ℚ):Prop :=
  u9g uAHq db dt back δ boost count a (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19)
@@ -1005,7 +1031,7 @@ theorem uCar
   (q2:q ^ 2=(D.gj 2*D.gj 1).derivative) (r2:r ^ 2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
    (planeMap Ndom) ^ 3*R ^ 4+(planeMap Ndom) ^ 4*T ^ 4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<522963)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<527182)
   (cap:∀ i,D.k i≤3)
   (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -1114,7 +1140,7 @@ theorem uCao
   (q2:q ^ 2=(D.gj 2*D.gj 1).derivative) (r2:r ^ 2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2) =
    (planeMap Ndom) ^ 3*R ^ 4+(planeMap Ndom) ^ 4*T ^ 4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<522963)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<527182)
   (cap:∀ i,D.k i≤3)
   (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -1218,26 +1244,26 @@ private theorem uCXw (data:A.TerminalData B r) (cut pole T₀:K[X]) (tn:T₀≠0
     j j4 J e Jn en df gPow dPow f hf hdr⟩
 /-  The native terminal case yields one of the 64.47 leading objectives or the nonflat Hasse case at the exact maximal level. -/
 theorem uBPA [ProximityPrize.SubmissionBinaryLower.ucl.ExpenseProof69] (cut pole T₀:K[X]) (tn:T₀≠0) (cn:cut≠0) (pn:pole≠0) (moved:∀data:A.TerminalData B r,um0 data cut pole T₀) (input:NativeInputs A r) (zero:A.secondPhi B=0) (nb:¬T60.uoJ A B r)
-  (short39:1000*((D.W_F:ℤ)-5242874)+1300*(2*(D.n0:ℤ)+(D.n1:ℤ))≤316483000+1197*(D.n3:ℤ))
-  (tight42:1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))≤319855000+1145*(D.n3:ℤ))
+  (short39:1000*((D.W_F:ℤ)-5242874)+1300*(2*(D.n0:ℤ)+(D.n1:ℤ))≤317720000+1197*(D.n3:ℤ))
+  (tight42:1000*((D.W_F:ℤ)-5242874)+1317*((D.n0:ℤ)+(D.n1:ℤ))≤321267000+1145*(D.n3:ℤ))
   (extra65:StableGuard63 (terminalCoordinates A B r) ((uby.denominator (D.gj 2)).natDegree:ℚ))
   (e8gate:uqt (terminalCoordinates A B r) ((uby.denominator (D.gj 2)).natDegree:ℚ)) :
   terminalPrices (terminalCoordinates A B r)
    ((uby.denominator (D.gj 2)).natDegree:ℚ) ∨
    (let x:=terminalCoordinates A B r
-    url x∧(uAZH x ((uby.denominator (D.gj 2)).natDegree:ℚ) (cut.natDegree:ℚ) (pole.natDegree:ℚ) (ujD D cut pole) (T₀.natDegree:ℚ) (ukG T₀) ∨ T60.u9Z A B r)):=by
+    url x∧(ubf.shift76 x ((uby.denominator (D.gj 2)).natDegree:ℚ) (cut.natDegree:ℚ) (pole.natDegree:ℚ) (ujD D cut pole) (T₀.natDegree:ℚ) (ukG T₀) ∨ T60.u9Z A B r)):=by
  obtain ⟨data⟩:=A.u4y B input.p0 input.bn r input.p2 input.q2 input.r2
   input.Tn zero input.norm input.width
  have rows:=u7r data input
  have hz:=uAHe (A:=A) (B:=B) (r:=r)
  have hshort:let x:=terminalCoordinates A B r
-        1000*x 1+1300*(2*x 4+x 5)≤316483000+1197*x 6:=by
+        1000*x 1+1300*(2*x 4+x 5)≤317720000+1197*x 6:=by
   have c:=Int.cast_le (R:=ℚ).mpr short39
   simp only[terminalCoordinates]
   push_cast at c ⊢
   exact c
  have htight:let x:=terminalCoordinates A B r
-        1000*x 1+1317*(x 4+x 5)≤319855000+1145*x 6:=by
+        1000*x 1+1317*(x 4+x 5)≤321267000+1145*x 6:=by
   have c:=Int.cast_le (R:=ℚ).mpr tight42
   simp only[terminalCoordinates]
   push_cast at c ⊢
@@ -1250,19 +1276,20 @@ theorem uBPA [ProximityPrize.SubmissionBinaryLower.ucl.ExpenseProof69] (cut pole
  ·rcases uCXw data cut pole T₀ tn cn pn (moved data) input j j4 J e Jn en df gPow dPow f hf with h | h | h
   ·obtain ⟨ri,cor,le,ar⟩:=h
    unfold uAQz u9g at ar
-   rcases ar with (g|fast)|p|e|f
+   rcases ar with (g|fast)|p|(e|near76)|f
    ·have ag:=g
     rw[show ((D.gj 2).natDegree:ℚ)=(terminalCoordinates A B r) 8 by simp[terminalCoordinates]] at ag
-    exact Or.inr ⟨cor,.inl (.inl (.inl ⟨ri,le,ag⟩))⟩
+    exact Or.inr ⟨cor,.inl (.inl (.inl (.inl ⟨ri,le,ag⟩)))⟩
    ·exact Or.inr ⟨cor,.inr ⟨ri,le,fast⟩⟩
    ·rw[show ((D.gj 2).natDegree:ℚ)=(terminalCoordinates A B r) 8 by simp[terminalCoordinates]] at p
-    exact Or.inr ⟨cor,.inl (.inr ⟨ri,le,.inl p⟩)⟩
+    exact Or.inr ⟨cor,.inl (.inl (.inr ⟨ri,le,.inl p⟩))⟩
    ·rw[show ((D.gj 2).natDegree:ℚ)=(terminalCoordinates A B r) 8 by simp[terminalCoordinates]] at e
     exact Or.inl (uB73 rows hz hshort htight extra65 ri cor le e)
+   ·exact Or.inr ⟨cor,.inl (.inr near76)⟩
    ·rw[show ((D.gj 2).natDegree:ℚ)=(terminalCoordinates A B r) 8 by simp[terminalCoordinates]] at f
-    exact Or.inr ⟨cor,.inl (.inr ⟨ri,le,.inr f⟩)⟩
+    exact Or.inr ⟨cor,.inl (.inl (.inr ⟨ri,le,.inr f⟩))⟩
   ·exact (nb h).elim
   ·rcases h with ⟨ri,le,cor,h|h⟩
    ·exact Or.inl (even ⟨ri,le,cor,h⟩)
-   exact Or.inr ⟨cor,.inl (.inl (.inr ⟨ri,le,h⟩))⟩
+   exact Or.inr ⟨cor,.inl (.inl (.inl (.inr ⟨ri,le,h⟩)))⟩
 end ProximityPrize.SubmissionBinaryLower.ucl

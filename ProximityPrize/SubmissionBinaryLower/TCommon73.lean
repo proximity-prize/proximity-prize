@@ -232,13 +232,12 @@ theorem uDbI (G v w:F[X]) (gn:G≠0) (dv:G∣v-w)
  have ge:=natDegree_le_of_dvd dv h
  exact (not_le.mpr ((natDegree_sub_le _ _).trans_lt (max_lt le lt))) ge
 
-theorem common (J e U h l p G A B:F[X]) (jj:J=G*A) (gg:U=G*B)
+private theorem cross76 (J e U h l p G A B:F[X]) (jj:J=G*A) (gg:U=G*B)
     (uu:U=l*e^32+p^32) (add:AddPoly l) (eq:J=h*e+p) (high:AddPoly h)
     (gn:G≠0) (an:A≠0) (ab:IsCoprime A B) (wn:(J*e).derivative≠0) (l1:l.coeff 1≠0)
     (cost:e.natDegree+max e.natDegree p.natDegree+B.natDegree+A.natDegree<G.natDegree) :
-    30*A.natDegree ≤ 31*(J*e).derivative.natDegree:=by
- have l0:=lin_zero add
- refine charge l A (J*e) an wn (dvd_mul_of_dvd_left (by rw[jj];exact dvd_mul_left _ _) _) l0 l1 ?_
+    ∀ i:ℕ, i<32 →
+    (beam J e B).coeff i*(line l A).coeff 1=(beam J e B).coeff 1*(line l A).coeff i:=by
  intro i hi
  let R:=beam J e B
  let L:=line l A
@@ -250,8 +249,16 @@ theorem common (J e U h l p G A B:F[X]) (jj:J=G*A) (gg:U=G*B)
   ring
  have top (k m:ℕ):(R.coeff k*L.coeff m).natDegree<G.natDegree:=
   natDegree_mul_le.trans_lt ((Nat.add_le_add (uApm J e B h p eq high k) (uCS1 l A m)).trans_lt cost)
- have ex:=uDbI _ _ _ gn dv (top i 1) (top 1 i)
- unfold L R at ex
+ exact uDbI _ _ _ gn dv (top i 1) (top 1 i)
+theorem common (J e U h l p G A B:F[X]) (jj:J=G*A) (gg:U=G*B)
+    (uu:U=l*e^32+p^32) (add:AddPoly l) (eq:J=h*e+p) (high:AddPoly h)
+    (gn:G≠0) (an:A≠0) (ab:IsCoprime A B) (wn:(J*e).derivative≠0) (l1:l.coeff 1≠0)
+    (cost:e.natDegree+max e.natDegree p.natDegree+B.natDegree+A.natDegree<G.natDegree) :
+    30*A.natDegree ≤ 31*(J*e).derivative.natDegree:=by
+ have l0:=lin_zero add
+ refine charge l A (J*e) an wn (dvd_mul_of_dvd_left (by rw[jj];exact dvd_mul_left _ _) _) l0 l1 ?_
+ intro i hi
+ have ex:=cross76 J e U h l p G A B jj gg uu add eq high gn an ab wn l1 cost i (by omega)
  rw[line_one l A l0,beam_one] at ex
  apply ab.dvd_of_dvd_mul_left
  rw[←mul_assoc,mul_comm B,←ex]
@@ -273,9 +280,296 @@ theorem uDdY (J U:F[X]) (jn:J≠0) :
  rw[ha,hb] at eq
  linear_combination -eq
 
+set_option maxHeartbeats 2200000
+set_option maxRecDepth 6200
+/-- The first 31 nonconstant Taylor coefficients vanish. -/
+private def Still75 (p : F[X]) : Prop :=
+ ∀ i : ℕ, 0 < i → i < 32 → (jet p).coeff i = 0
+private theorem bin75 (F : Type) [Field F] [CharP F 2] (d : ℕ) :
+    (d.choose (d%32) : F) = 1 := by
+ let x0 : F[X] := Polynomial.X
+ have ht : (x0+1)^32 = x0^32+1 := by
+  rw[show (32:ℕ)=2^5 by decide,add_pow_char_pow _ _ 2,one_pow]
+ have dv : x0^32 ∣ (x0+1)^(32*(d/32))-1 := by
+  rw[pow_mul,ht]
+  have sq := sub_dvd_pow_sub_pow (x0^32+1) 1 (d/32)
+  simpa using sq
+ obtain ⟨r,hr⟩:=dv
+ have eq : (x0+1)^d = (x0+1)^(d%32)+x0^32*(r*(x0+1)^(d%32)) := by
+  calc
+   _=(x0+1)^(32*(d/32)+d%32) := by rw[Nat.div_add_mod _ _]
+   _=(x0+1)^(32*(d/32))*(x0+1)^(d%32) := pow_add _ _ _
+   _=_ := by rw[sub_eq_iff_eq_add.mp hr];ring
+ have ex:=congrArg (fun p : F[X] => p.coeff (d%32)) eq
+ dsimp only[x0] at ex
+ rw[coeff_X_add_one_pow,coeff_add,coeff_X_add_one_pow,Nat.choose_self,Nat.cast_one,
+    coeff_X_pow_mul',if_neg (by omega),add_zero] at ex
+ exact ex
+private theorem Still75.mod32 {p:F[X]} (h:Still75 p) : p.natDegree%32=0 := by
+ by_contra ne
+ have hz:=h (p.natDegree%32) (by omega) (by omega)
+ rw[jet_coeff] at hz
+ have eq:=congrArg (fun q:F[X]=>q.coeff (p.natDegree-p.natDegree%32)) hz
+ rw[hasseDeriv_coeff,show p.natDegree-p.natDegree%32+p.natDegree%32=p.natDegree by omega,
+    bin75,one_mul,coeff_zero] at eq
+ have hpn:p≠0:=by intro z;rw[z,natDegree_zero] at ne;contradiction
+ exact leadingCoeff_ne_zero.mpr hpn eq
+private theorem Still75.mul {p q:F[X]} (hp:Still75 p) (hq:Still75 q):Still75 (p*q):=by
+ intro i hi lt
+ rw[jet_mul,coeff_mul]
+ apply Finset.sum_eq_zero
+ rintro ⟨j,k⟩ hjk
+ have eq : j+k=i := Finset.mem_antidiagonal.mp hjk
+ change (jet p).coeff j*(jet q).coeff k=0
+ rcases eq_zero_or_pos j with h|h
+ ·rw[hq k (by omega) (by omega),mul_zero]
+ rw[hp j h (by omega),zero_mul]
+private theorem Still75.add {p q:F[X]} (hp:Still75 p) (hq:Still75 q):Still75 (p+q):=by
+ intro i hi lt
+ rw[jet_add,coeff_add,hp i hi lt,hq i hi lt,add_zero]
+private theorem stillpow75 (p:F[X]): Still75 (p^32):=by
+ intro i hi lt
+ obtain ⟨q,hq⟩:=jet_freeze p
+ rw[hq,coeff_add,coeff_X_pow_mul',if_neg (by omega),coeff_C,if_neg (by omega),add_zero]
+private theorem still75_of_rel {A T : F[X]} (cop : IsCoprime A T)
+    (rel : ∀ i:ℕ, 0 < i → i<32 → T*(jet A).coeff i=A*(jet T).coeff i) :
+    Still75 A := by
+ intro i lo hi
+ by_cases h:A.natDegree < i
+ ·rw[jet_coeff,hasseDeriv_eq_zero_of_lt_natDegree A i h]
+ have d:A∣(jet A).coeff i:=cop.dvd_of_dvd_mul_left (by rw[rel i lo hi]; exact dvd_mul_right _ _)
+ by_contra n
+ have g:=natDegree_le_of_dvd d n
+ rw[jet_coeff] at g
+ have u:=natDegree_hasseDeriv_le A i
+ omega
+private theorem res76 {e J U l p G A B:F[X]} (jj:J=G*A) (gg:U=G*B)
+    (uu:U=l*e^32+p^32) (add:AddPoly l) (gn:G≠0) (i:ℕ) (hi:i<32)
+    : (beam J e B).coeff i-e^33*(line l A).coeff i=G*(beam A (e*B) 1).coeff i:=by
+ obtain ⟨q,eq⟩:=jet_fiber e p U l uu add
+ have step:jet J*jet B=jet U*jet A:=by rw[gg,jj,jet_mul,jet_mul];ring
+ let t:=C (e*B)*jet A-C A*jet (e*B)
+ have ht:beam J e B-C (e^33)*line l A =
+     C G*t + Polynomial.X^32*(C e*q*jet A):=by
+  unfold t beam line
+  rw[sub_mul,mul_assoc (C e),step,eq,gg,jj,map_mul,map_mul,map_mul,jet_mul]
+  simp only[map_pow]
+  ring
+ have h:=congrArg (fun v:F[X][X]=>v.coeff i) ht
+ have th:t=beam A (e*B) 1:=by simp[beam,jet,t]
+ rw[th] at h
+ simpa only[coeff_sub,coeff_C_mul,coeff_add,coeff_X_pow_mul',if_neg (not_le_of_gt hi),add_zero] using h
+private theorem residue75 {e J U l p G A B:F[X]} (jj:J=G*A) (gg:U=G*B)
+    (uu:U=l*e^32+p^32) (add:AddPoly l) (gn:G≠0) (i:ℕ) (hi:i<32)
+    (ex:(beam J e B).coeff i=e^33*(line l A).coeff i) :
+    (e*B)*(jet A).coeff i=A*(jet (e*B)).coeff i := by
+ have h:=res76 jj gg uu add gn i hi
+ rw[ex,sub_self] at h
+ have hz:= (mul_eq_zero.mp h.symm).resolve_left gn
+ simp only[beam,show jet (1:F[X])=1 by simp[jet],mul_one,coeff_sub,coeff_C_mul] at hz
+ exact sub_eq_zero.mp hz
+
+private theorem dk76 {h:F[X]} (add:AddPoly h) : h.derivative.natDegree=0:=by
+ have hh:=congrArg (fun t:F[X][X]=>t.coeff 1) (jet_lin add)
+ simp only[jet_coeff,hasseDeriv_one,coeff_add,coeff_map,coeff_C,if_neg (by decide:(1:ℕ)≠0),add_zero] at hh
+ rw[hh,natDegree_C]
+private theorem sharper76 (J e h p:F[X]) (eq:J=h*e+p) (high:AddPoly h) (lt:e.natDegree<p.natDegree):
+ (J*e).derivative.natDegree<e.natDegree+p.natDegree:=by
+ have wd:(J*e).derivative=h.derivative*e^2+(p*e).derivative:=by
+  rw[eq,add_mul,mul_assoc,←pow_two,derivative_add,derivative_mul,derivative_pow]
+  simp[CharTwo.two_eq_zero]
+ rw[wd]
+ refine natDegree_add_le _ _ |>.trans_lt (max_lt ?_ ?_)
+ ·apply natDegree_mul_le.trans_lt
+  rw[dk76 high,natDegree_pow];omega
+ have dd:=natDegree_mul_le (p:=p) (q:=e)
+ by_cases h0:(p*e).natDegree=0
+ ·rw[derivative_of_natDegree_zero h0,natDegree_zero];omega
+ have de:=natDegree_derivative_lt h0
+ omega
+
+private theorem full76 {S:Source F} {h l p G A B:F[X]} (f:Frame S 32 65536 h l p)
+ (l1:l.coeff 1≠0) (jj:S.J=G*A) (gg:S.U=G*B)
+ (ab:IsCoprime A B) (gn:G≠0) (an:A≠0) (bn:B≠0) (wn:(S.J*S.e).derivative≠0)
+ (cost:S.e.natDegree+max S.e.natDegree p.natDegree+B.natDegree+A.natDegree<G.natDegree)
+ (hi:S.U.natDegree+S.e.natDegree≤65350)
+ (ch:30*A.natDegree ≤31*(S.J*S.e).derivative.natDegree)
+ (wd:(S.J*S.e).derivative.natDegree ≤ S.e.natDegree+max S.e.natDegree p.natDegree) :
+ ∀ i:ℕ,i<32 → (beam S.J S.e B).coeff i=S.e^33*(line l A).coeff i:=by
+ have ud:S.U.natDegree=G.natDegree+B.natDegree:=by rw[gg,natDegree_mul gn bn]
+ have jd:=f.jd
+ rw[jj,natDegree_mul gn an] at jd
+ have top:S.U.natDegree=max (32*S.e.natDegree+16) (32*p.natDegree):=f.top
+ have uu:S.U=l*S.e^32+p^32:=by rw[f.eu,f.len]
+ have cr:=cross76 _ _ _ _ _ _ _ _ _ jj gg uu f.low f.ej f.high gn an ab wn l1 cost
+ have rs:=res76 jj gg uu f.low gn
+ have l0:=lin_zero f.low
+ have tc (i:ℕ) (hi:i<32) :
+   (beam A (S.e*B) 1).coeff i*(line l A).coeff 1 =
+   (beam A (S.e*B) 1).coeff 1*(line l A).coeff i:=by
+  apply mul_left_cancel₀ gn
+  rw[←mul_assoc,←mul_assoc,←rs i hi,←rs 1 (by decide),sub_mul,sub_mul,cr i hi]
+  ring
+ have tz:(A*(S.e*B)).derivative=0:=by
+  by_contra nz
+  have c:=charge l A (A*(S.e*B)) an nz (dvd_mul_right _ _) l0 l1 (by
+   intro i lt
+   have t:=tc i (by omega)
+   rw[line_one _ _ l0,beam_one,mul_one] at t
+   rw[←t,mul_comm _ (C _ * A)]
+   exact dvd_mul_of_dvd_left (dvd_mul_left _ _) _)
+  have d:=rs 1 (by decide)
+  rw[beam_one,beam_one,mul_one,line_one _ _ l0] at d
+  have sd:=natDegree_sub_le ((S.J*S.e).derivative*B) (S.e^33*(C (l.coeff 1)*A))
+  rw[d,natDegree_mul gn nz] at sd
+  have le:=natDegree_mul_le (p:=(S.J*S.e).derivative) (q:=B)
+  have ce:=natDegree_mul_le (p:=S.e^33) (q:=C (l.coeff 1)*A)
+  rw[natDegree_pow] at ce
+  have cc:=natDegree_mul_le (p:=C (l.coeff 1)) (q:=A)
+  rw[natDegree_C] at cc
+  have lt:S.e.natDegree<p.natDegree:=by omega
+  have dp:=sharper76 _ _ _ _ f.ej f.high lt
+  have bo:S.e.natDegree≤1917:=by
+   by_contra! h
+   have pm:p.natDegree≤1982:=by omega
+   omega
+  by_cases hi:S.e.natDegree<1900
+  ·omega
+  have pm:p.natDegree≤1982:=by omega
+  omega
+ intro i lt
+ have t:=tc i lt
+ rw[beam_one,tz,zero_mul,zero_mul,line_one _ _ l0] at t
+ have eq:=(mul_eq_zero.mp t).resolve_right (mul_ne_zero (C_ne_zero.mpr l1) an)
+ have d:=rs i lt
+ rw[eq,mul_zero] at d
+ exact sub_eq_zero.mp d
+
+private theorem jet32x76 (b c : F[X]) :
+ (jet (b^32*c)).coeff 32 = b^32*(jet c).coeff 32 + (b.derivative)^32*c:=by
+ obtain ⟨q,hq⟩:=jet_freeze b
+ have co:(jet (b^32)).coeff 32=(b.derivative)^32:=by
+  have hh:(jet b^(2^5)).coeff (1*2^5)=(jet b).coeff 1^(2^5):=by
+   rw[←map_iterateFrobenius_expand 2,coeff_map,coeff_expand_mul (by positivity),iterateFrobenius_def]
+  rw[jet_pow]
+  rw[jet_coeff,hasseDeriv_one] at hh
+  exact hh
+ rw[hq,coeff_add,coeff_X_pow_mul',coeff_C,if_neg (by decide),if_pos le_rfl,Nat.sub_self,zero_add] at co
+ rw[jet_mul,hq,add_mul,mul_assoc,coeff_add,coeff_C_mul,coeff_X_pow_mul',if_pos le_rfl,Nat.sub_self,
+  coeff_mul]
+ simp [co,jet_zero]
+
+private theorem absurd76 {H h e p J A B:F[X]} (high:AddPoly h) (ej:J=h*e+p)
+ (dh:H.derivative.natDegree=0) (ee:e.natDegree=0) (db:B.natDegree=0) (an:A≠0)
+ (en:e≠0) (pd:p.natDegree=2016) (da:A.natDegree=1024)
+ (wd:(J*e).derivative.natDegree=1024)
+ (sm:(H^32*(e*B)+p^32*A).natDegree=2016):False:=by
+ have dp:p.derivative.natDegree=1024:=by
+  have de:e.derivative=0:=derivative_of_natDegree_zero ee
+  rw[ej,derivative_mul,de,mul_zero,add_zero,derivative_add,derivative_mul,
+    de,mul_zero,add_zero] at wd
+  have ne0:h.derivative*e+p.derivative≠0:=by intro z;rw[z,zero_mul,natDegree_zero] at wd;omega
+  rw[natDegree_mul ne0 en,ee,add_zero] at wd
+  have dx:=natDegree_mul_le (p:=h.derivative) (q:=e)
+  rw[dk76 high,ee] at dx
+  have ne:(h.derivative*e).natDegree≠p.derivative.natDegree:=by
+   have g:=natDegree_add_le (h.derivative*e) (p.derivative)
+   omega
+  rw[A73.dom67 ne] at wd
+  omega
+ have eb:(e*B).natDegree=0:=by have:=natDegree_mul_le (p:=e) (q:=B);omega
+ have zb:(jet (e*B)).coeff 32=0:=by rw[jet_coeff,hasseDeriv_eq_zero_of_lt_natDegree _ _ (by omega)]
+ have bd:=Small.jetS (H^32*(e*B)+p^32*A) 32
+ rw[sm,jet_add,coeff_add,jet32x76,jet32x76,zb,mul_zero,zero_add] at bd
+ have h0:((H.derivative)^32*(e*B)).natDegree=0:=by
+  have le:=natDegree_mul_le (p:=H.derivative^32) (q:=e*B)
+  rw[natDegree_pow,dh,eb] at le
+  omega
+ have h1:((p.derivative)^32*A).natDegree=33792:=by
+  have pn:p.derivative≠0:=by intro z;rw[z,natDegree_zero] at dp;omega
+  rw[natDegree_mul (pow_ne_zero _ pn) an,natDegree_pow,dp,da]
+ have h2:(p^32*(jet A).coeff 32).natDegree=0 ∨ 64512≤(p^32*(jet A).coeff 32).natDegree:=by
+  by_cases z:(jet A).coeff 32=0
+  ·left;rw[z,mul_zero,natDegree_zero]
+  have pn:p≠0:=by intro n;rw[n,natDegree_zero] at pd;omega
+  right
+  rw[natDegree_mul (pow_ne_zero _ pn) z,natDegree_pow,pd]
+  omega
+ have h3:=A73.dom67 (p:=p^32*(jet A).coeff 32) (q:=p.derivative^32*A) (by omega)
+ rw[A73.dom67 (by omega),h3] at bd
+ omega
+
+
+private theorem impossible76 {S:Source F} {h l p G A B:F[X]} (f:Frame S 32 65536 h l p)
+    (l1:l.coeff 1≠0) (dl:l.natDegree=16) (hs:∃y H:F[X], h=y+H^32 ∧ y.natDegree=16 ∧ H.derivative.natDegree=0)
+    (jj:S.J=G*A) (gg:S.U=G*B) (ab:IsCoprime A B) (gn:G≠0) (an:A≠0) (bn:B≠0)
+    (wn:(S.J*S.e).derivative≠0)
+    (cost:S.e.natDegree+max S.e.natDegree p.natDegree+B.natDegree+A.natDegree<G.natDegree)
+    (hi:S.U.natDegree+S.e.natDegree≤65350)
+    (ch:30*A.natDegree ≤31*(S.J*S.e).derivative.natDegree)
+    (wd:(S.J*S.e).derivative.natDegree ≤ S.e.natDegree+max S.e.natDegree p.natDegree) : False := by
+ have ud:S.U.natDegree=G.natDegree+B.natDegree:=by rw[gg,natDegree_mul gn bn]
+ have jd:=f.jd
+ rw[jj,natDegree_mul gn an] at jd
+ have top:S.U.natDegree=max (32*S.e.natDegree+16) (32*p.natDegree):=f.top
+ have uu:S.U=l*S.e^32+p^32:=by rw[f.eu,f.len]
+ have ex:=full76 f l1 jj gg ab gn an bn wn cost hi ch wd
+ have ex1:=ex 1 (by decide)
+ rw[beam_one,line_one _ _ (lin_zero f.low)] at ex1
+ have cop:IsCoprime B S.e :=
+  (f.redU.of_isCoprime_of_dvd_left (show B∣S.U by rw[gg]; exact dvd_mul_left _ _)).of_isCoprime_of_dvd_right
+    (by rw[f.len]; exact dvd_pow_self _ (by decide))
+ have dv:B∣C (l.coeff 1):=by
+  apply ab.symm.dvd_of_dvd_mul_right
+  apply (show IsCoprime B (S.e^33) from cop.pow_right).dvd_of_dvd_mul_left
+  rw[←ex1]
+  exact dvd_mul_left _ _
+ have cn:C (l.coeff 1)≠0:=C_ne_zero.mpr l1
+ have db:B.natDegree=0:=by
+  have g:=natDegree_le_of_dvd dv cn
+  rw[natDegree_C] at g
+  omega
+ have ac:IsCoprime A (S.e*B):=
+   (f.red.of_isCoprime_of_dvd_left (show A∣S.J by rw[jj];exact dvd_mul_left _ _)).mul_right ab
+ have rel (i:ℕ) (hi:i<32) := residue75 jj gg uu f.low gn i hi (ex i hi)
+ have sa:=still75_of_rel ac (fun i _ hi=>rel i hi)
+ have st:=still75_of_rel ac.symm (fun i _ hi=>(rel i hi).symm)
+ have ma:=sa.mod32
+ have mt:=st.mod32
+ rw[natDegree_mul f.en bn] at mt
+ have sep:=congrArg natDegree ex1
+ rw[natDegree_mul wn bn,natDegree_mul (pow_ne_zero _ f.en) (mul_ne_zero cn an),natDegree_pow,natDegree_mul cn an,natDegree_C,db] at sep
+ have ey:S.e.natDegree=0 ∨ S.e.natDegree=32:=by omega
+ obtain ⟨y,H,hh,dy,dh⟩:=hs
+ have r:=((stillpow75 H).mul st).add ((stillpow75 p).mul sa)
+ have md:=r.mod32
+ have je:(y+H^32)*S.e*B+p*B=l*S.e^32*A+p^32*A:=by
+  have t:S.J*B=S.U*A:=by rw[jj,gg];ring
+  rw[f.ej,hh,uu,add_mul,add_mul _ _ A] at t
+  exact t
+ have de:H^32*(S.e*B)+p^32*A=p*B+(l*(S.e^32*A)+y*(S.e*B)):=by
+  linear_combination je + (p^32*A-p*B-y*(S.e*B))*CharTwo.two_eq_zero (R:=F[X])
+ have pn:p≠0:=by intro z;rw[z,natDegree_zero] at top;omega
+ have ln:l≠0:=by intro z;rw[z,natDegree_zero] at dl;omega
+ have yn:y≠0:=by intro z;rw[z,natDegree_zero] at dy;omega
+ have lp:(l*(S.e^32*A)).natDegree=16+32*S.e.natDegree+A.natDegree:=by
+  rw[natDegree_mul ln (mul_ne_zero (pow_ne_zero _ f.en) an),natDegree_mul (pow_ne_zero _ f.en) an,
+   natDegree_pow,dl];omega
+ have yp:(y*(S.e*B)).natDegree=16+S.e.natDegree:=by
+  rw[natDegree_mul yn (mul_ne_zero f.en bn),natDegree_mul f.en bn,db,dy];omega
+ have d0:(l*(S.e^32*A)+y*(S.e*B)).natDegree=16+32*S.e.natDegree+A.natDegree:=by
+  rw[A73.dom67 (by omega),lp,yp];omega
+ have d1:(p*B).natDegree=p.natDegree:=by rw[natDegree_mul pn bn,db,add_zero]
+ have d2:(H^32*(S.e*B)+p^32*A).natDegree=max p.natDegree (16+32*S.e.natDegree+A.natDegree):=by
+  rw[de,A73.dom67 (by omega),d1,d0]
+ rw[d2] at md
+ have ee:S.e.natDegree=0:=by omega
+ exact absurd76 f.high f.ej dh ee db an f.en (by omega) (by omega) (by omega) (by omega)
+
 theorem uBkn {S:Source F} {h l p:F[X]} (f:Frame S 32 65536 h l p)
     (wn:(S.J*S.e).derivative≠0) (l1:l.coeff 1≠0)
-    (hi:991*S.U.natDegree+32*S.e.natDegree < 30*2097152) : Cut S ((2097152+33*S.U.natDegree+96*S.e.natDegree)/96):=by
+    (dl:l.natDegree=16) (hs:∃y H:F[X], h=y+H^32 ∧ y.natDegree=16 ∧ H.derivative.natDegree=0)
+    (hi:S.U.natDegree+S.e.natDegree≤65350) : Cut S ((2097152+33*S.U.natDegree+96*S.e.natDegree)/96):=by
  obtain ⟨G,A,B,m,n,gn,jj,gg,ab,bez⟩:=uDdY S.J S.U f.jn
  have an:A≠0:=by intro z;exact f.jn (by rw[jj,z,mul_zero])
  have bn:B≠0:=by intro z;exact f.un (by rw[gg,z,mul_zero])
@@ -290,7 +584,7 @@ theorem uBkn {S:Source F} {h l p:F[X]} (f:Frame S 32 65536 h l p)
   have ch:=common S.J S.e S.U h l p G A B jj gg uu f.low f.ej f.high gn an ab wn l1 cost
   have wd:=uApm S.J S.e 1 h p f.ej f.high 1
   rw[beam_one,mul_one,natDegree_one,add_zero] at wd
-  omega
+  exact impossible76 f l1 dl hs jj gg ab gn an bn wn cost hi ch wd
  intro R _ _ σ x y nil hj hu _
  rw[pow_one] at nil
  rw[nil,add_zero,bez,map_add,map_mul,map_mul]
@@ -383,23 +677,22 @@ theorem uCRR (A:NativeAlphaData s p q R T)
   (num:2^3*J.natDegree=524288+B.den.natDegree)
   (wn:(J*e).derivative≠0) (sites:Finset L):
   let U:=alphaY (C A.eta) B.num B.den
-  (30*2097152≤991*U.natDegree+4*B.den.natDegree ∧ (U.natDegree≤63472 ∨ 63488≤U.natDegree)) ∨
+  (8*65351≤8*U.natDegree+B.den.natDegree) ∨
   96*Mass (A.secondG B) U sites ≤ 2097152+33*(U.natDegree:ℤ)+12*(B.den.natDegree:ℤ):=by
  intro U
  obtain ⟨S,a,f,sj,se,dy,dz,bound⟩:=uC8q A B 3 J e jn en gd ed num sites low3 high3 65536
   (by decide) (udv emb low3 4 (by decide) (by decide +kernel)) split3
  change S.U.natDegree=U.natDegree at dy
  change B.den.natDegree=8*S.e.natDegree at dz
- by_cases d:30*2097152≤991*U.natDegree+4*B.den.natDegree
- ·have top:=f.top
-  exact .inl ⟨d,by omega⟩
+ by_cases d:8*65351≤8*U.natDegree+B.den.natDegree
+ ·exact .inl d
  right
  change ∀ M:ℕ,Witness S M→Mass (A.secondG B) U sites≤(M:ℤ) at bound
  have l1:(linear emb low3).coeff 1≠0:=by
   rw[show 1=(2:ℕ)^0 by decide,uek]
   exact (map_ne_zero_iff emb (emb).injective).mpr (by decide +kernel)
  have dn:(S.J*S.e).derivative≠0:=by rwa[sj,se]
- have cut:=uAny.uBkn f dn l1 (by omega)
+ have cut:=uAny.uBkn f dn l1 (A73.unt emb).dl ⟨_,_,A73.high67 emb,(A73.unt emb).dy,by rw[A73.u0G,natDegree_C]⟩ (by omega)
  have le:=bound _ (f.witness cut)
  omega
 end ProximityPrize.SubmissionBinaryLower.ucG

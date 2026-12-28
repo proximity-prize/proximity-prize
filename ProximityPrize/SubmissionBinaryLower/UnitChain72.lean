@@ -14,9 +14,10 @@ def ulC (a w:ℤ) (B:ℕ) (lo:ℤ):Prop:=
    umd.level (B-7651) d ((e:ℝ)/10000) m x y p N
 def uAot (l c B:ℕ):Prop:=
  ∃ (a:ℤ) (r:ℕ),l≤r ∧ 8100000*(l:ℤ)+10000*a≤2420250*(c:ℤ) ∧
- ulC (455230-a) (503551+2*r) B c ∧
- ulC (456760-a) (500460+2*r) B c ∧
- ulC (458300-a) (497369+2*r) B c
+ ulC (454735-a) (505049+2*r) B c ∧
+ ulC (455905-a) (502959+2*r) B c ∧
+ ulC (457120-a) (500595+2*r) B c ∧
+ ulC (458300-a) (498140+2*r) B c
 def uvC (l c B:ℕ):Prop:=
  (∃B'≤B,uBRB l c B') ∧ (c≤16500 → uAot l c B)
 theorem unZ {a w:ℤ} {B:ℕ}:ulC a w B 16501:=by

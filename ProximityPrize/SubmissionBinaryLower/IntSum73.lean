@@ -4,7 +4,6 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 set_option Elab.async false
 set_option linter.all false
-/-! Bounded positional representation of integer linear forms. -/
 namespace ProximityPrize.SubmissionBinaryLower.ugQ
 open Int.Internal.Linear
 open Lean (RArray)
@@ -12,22 +11,18 @@ abbrev base67 : ℤ := 4503599627370496
 abbrev Vec := ℕ → ℤ
 abbrev LinearForm := Vec → ℤ
 def tail67 (x : Vec) : Vec := fun i => x (i+1)
-
 inductive Fits : ℤ → ℤ → LinearForm → Prop
  | done {r : ℤ} (h : 0 ≤ r) : Fits 0 r (fun _ => 0)
  | put {p r : ℤ} {f : LinearForm} (a : ℤ) (ha : |a| ≤ r) (h : Fits p r f) :
    Fits (a + base67*p) r (fun x => a*x 0 + f (tail67 x))
-
 theorem Fits.nonnegative {p r f} (u : Fits p r f) : 0 ≤ r := by
  cases u with
  | done h => exact h
  | put a ha => exact (abs_nonneg _).trans ha
-
 theorem Fits.weaken {p r s f} (u : Fits p r f) (h : r ≤ s) : Fits p s f := by
  induction u with
  | done hn => exact .done (hn.trans h)
  | put a ha _ ih => exact .put a (ha.trans h) (ih h)
-
 theorem Fits.total {p q r t f g} (u : Fits p r f) (v : Fits q t g) :
  Fits (p+q) (r+t) (fun x => f x + g x) := by
  induction u generalizing q g t with
@@ -45,7 +40,6 @@ theorem Fits.total {p q r t f g} (u : Fits p r f) (v : Fits q t g) :
      convert h using 1
      funext x
      ring
-
 theorem Fits.scale {p r f} (k : ℤ) (u : Fits p r f) :
  Fits (k*p) (|k| *r) (fun x => k*f x) := by
  induction u with
@@ -58,7 +52,6 @@ theorem Fits.scale {p r f} (k : ℤ) (u : Fits p r f) :
    convert h using 1
    funext x
    ring
-
 theorem Fits.zero {p r f} (u : Fits p r f) (bound : r < base67) (balance : p = 0)
  (x : Vec) : f x = 0 := by
  induction u generalizing x with
@@ -68,19 +61,15 @@ theorem Fits.zero {p r f} (u : Fits p r f) (bound : r < base67) (balance : p = 0
    have z : a = 0 ∧ p = 0 := by unfold base67 at *;omega
    simp only [z.1, zero_mul, zero_add]
    exact ih bound z.2 _
-
 structure Code where
  val : ℤ
  rad : ℤ
-
 def coeff (i : ℕ) : Code := ⟨base67 ^ i,1⟩
 def inc (u v : Code) : Code := ⟨u.val + v.val,u.rad + v.rad⟩
 def mul (a : ℤ) (u : Code) : Code := ⟨a * u.val, |a| * u.rad⟩
 def atom (n : ℤ) : Code := ⟨n,|n|⟩
 def diff (u v : Code) : Code := ⟨u.val - v.val,u.rad + v.rad⟩
-
 abbrev HasCode (q : Code) (f : LinearForm) := Fits q.val q.rad f
-
 theorem coeff_ok (i : ℕ) : HasCode (coeff i) (fun x => x i) := by
  induction i with
  | zero =>
@@ -89,15 +78,12 @@ theorem coeff_ok (i : ℕ) : HasCode (coeff i) (fun x => x i) := by
  | succ i ih =>
    have a := Fits.put 0 (show |(0:ℤ)| ≤ (coeff i).rad by simp [coeff]) ih
    simpa [HasCode,coeff,tail67,pow_succ',base67] using a
-
 theorem atom_ok (n : ℤ) : HasCode (atom n) (fun x => n*x 0) := by
  have h := Fits.put n le_rfl (.done (abs_nonneg _))
  simpa [HasCode,atom] using h
-
 theorem diff_ok {u v f g} (a : HasCode u f) (b : HasCode v g) :
  HasCode (diff u v) (fun x => f x - g x) := by
  simpa [diff,HasCode,sub_eq_add_neg] using a.total (b.scale (-1))
-
 def encode : Expr → Code
  | .num k => atom k
  | .var i => coeff (i+1)
@@ -105,7 +91,6 @@ def encode : Expr → Code
  | .sub a b => diff (encode a) (encode b)
  | .neg a => mul (-1) (encode a)
  | .mulL k a | .mulR a k => mul k (encode a)
-
 def eval : Expr → LinearForm
  | .num k => fun x => k * x 0
  | .var i => fun x => x (i+1)
@@ -113,7 +98,6 @@ def eval : Expr → LinearForm
  | .sub a b => fun x => eval a x - eval b x
  | .neg a => fun x => -eval a x
  | .mulL k a | .mulR a k => fun x => k * eval a x
-
 theorem enc_ok (e : Expr) : HasCode (encode e) (eval e) := by
  induction e with
  | num k => exact atom_ok k
@@ -122,11 +106,9 @@ theorem enc_ok (e : Expr) : HasCode (encode e) (eval e) := by
  | sub _ _ a b => exact diff_ok a b
  | neg _ a => simpa [HasCode,eval,encode,mul] using a.scale (-1)
  | mulL k _ a | mulR _ k a => exact a.scale k
-
 def inputs (c : Context) : Vec
  | 0 => 1
  | i+1 => c.get i
-
 theorem eval_ok (c : Context) (e : Expr) : eval e (inputs c) = e.denote c := by
  induction e <;> simp [eval,inputs,Expr.denote,Var.denote, *,mul_comm]
 inductive Formula where
@@ -134,34 +116,28 @@ inductive Formula where
  | lt (a b : Expr)
  | alt (l r : Formula)
  | both (l r : Formula)
-
 def seen (c : Context) : Formula → Prop
  | .le a b => a.denote c ≤ b.denote c
  | .lt a b => a.denote c < b.denote c
  | .alt p q => seen c p ∨ seen c q
  | .both p q => seen c p ∧ seen c q
-
 def pick (s : Bool) : Formula → Formula
  | .alt p q => bif s then q else p
  | p => p
 def project (s : Bool) : Formula → Formula
  | .both p q => bif s then q else p
  | p => p
-
 def row : Formula → Code
  | .le a b => diff (encode a) (encode b)
  | .lt a b => diff (inc (encode a) (atom 1)) (encode b)
  | _ => atom 0
-
 def Can (c : Context) (q : Code) := ∃ f, HasCode q f ∧ f (inputs c) ≤ 0
 theorem zero_ok (c : Context) : Can c (atom 0) :=
  ⟨_, atom_ok 0, by simp⟩
-
 abbrev Store := Nat → Formula
 def known (c : Context) (g : Store) : Prop := ∀ i, seen c (g i)
 def follow (g : Store) (i : Nat) (s : Bool) : Store :=
  fun j => bif Nat.beq j i then pick s (g i) else g j
-
 theorem choose {c : Context} {g : Store} (h : known c g) (i : Nat) :
   known c (follow g i false) ∨ known c (follow g i true) := by
  have step (s : Bool) (hs : seen c (pick s (g i))) : known c (follow g i s) := by
@@ -174,7 +150,6 @@ theorem choose {c : Context} {g : Store} (h : known c g) (i : Nat) :
   cases eq : g i <;> rw [eq] at u <;> simp_all only [pick, seen, Bool.cond_false, Bool.cond_true, or_self]
   tauto
  exact split.imp (step false) (step true)
-
 theorem extract {c : Context} {u : Formula} (h : seen c u) (s : Bool) :
  Can c (row (project s u)) := by
  have a : seen c (project s u) := by
@@ -192,17 +167,14 @@ theorem extract {c : Context} {u : Formula} (h : seen c u) (s : Bool) :
    simp only [eval_ok,inputs,one_mul]
    exact sub_nonpos.mpr (Int.add_one_le_of_lt a)
  | alt | both => exact zero_ok _
-
 theorem combine {c : Context} {x y : Code} (m : ℕ) (p : Can c x) (q : Can c y) :
  Can c (inc (mul m x) y) := by
  obtain ⟨f,a,u⟩ := p
  obtain ⟨g,b,v⟩ := q
  exact ⟨_,(a.scale (m:ℤ)).total b,
    add_nonpos (mul_nonpos_of_nonneg_of_nonpos (Int.natCast_nonneg _) u) v⟩
-
 def over (x : Code) : Bool :=
  decide (0 < x.val) && decide (x.rad + x.val < base67)
-
 theorem excess {c : Context} {x : Code} (p : Can c x) (b : over x) : False := by
  obtain ⟨f,a,u⟩ := p
  simp only [over,Bool.and_eq_true, decide_eq_true_eq] at b
@@ -212,70 +184,26 @@ theorem excess {c : Context} {x : Code} (p : Can c x) (b : over x) : False := by
  have eq := d.zero small (sub_self _) (inputs c)
  simp only [inputs,mul_one,sub_eq_zero] at eq
  exact b.1.not_ge (eq ▸ u)
-
-
-structure Channels where
- pos : Nat
- neg : Nat
- rad : Nat
-def Channels.read (u : Channels) : Code :=
- ⟨(u.pos:ℤ) - u.neg, Int.ofNat u.rad⟩
-def Channels.zero : Channels := ⟨0,0,0⟩
-def accu (m : Nat) (x : Code) (y : Channels) : Channels :=
- ⟨Nat.add (Nat.mul m x.val.toNat) y.pos, Nat.add (Nat.mul m (Int.neg x.val).toNat) y.neg,
-  Nat.add (Nat.mul m x.rad.toNat) y.rad⟩
-theorem accu_ok {c : Context} {x : Code} {y : Channels} (m : Nat) (p : Can c x)
-    (q : Can c y.read) : Can c (accu m x y).read := by
- have rad : 0 ≤ x.rad := by
-  obtain ⟨f,h,_⟩ := p
-  exact Fits.nonnegative h
- have bal : (x.val.toNat:ℤ) - (-x.val).toNat = x.val := by omega
- have eq : (accu m x y).read = inc (mul m x) y.read := by
-  unfold inc mul Channels.read
-  rw [abs_of_nonneg (Int.natCast_nonneg m)]
-  congr 1
-  ·change (↑(m*x.val.toNat+y.pos):ℤ) - ↑(m*(-x.val).toNat+y.neg) =
-    ↑m*x.val + (↑y.pos-↑y.neg)
-   push_cast
-   rw [show (m:ℤ)*x.val = (m:ℤ)*(↑x.val.toNat-↑(-x.val).toNat) from congrArg ((m:ℤ)*·) bal.symm]
-   ring
-  ·change (↑(m*x.rad.toNat+y.rad):ℤ) = ↑m*x.rad + ↑y.rad
-   rw [Nat.cast_add,Nat.cast_mul,Int.toNat_of_nonneg rad]
- rw [eq]
- exact combine m p q
-/-- The low eleven bits in a slot select a hypothesis and projection.
-The remaining bits give the multiplier. The soundness proof works for
-every packet and does not assume any property of the encoding. -/
-noncomputable def rowAt (g : Store) (i : Nat) : Code :=
- Nat.casesOn (motive := fun _ => Code) i (row (project false (g 0)))
-  (fun j => row (project (Nat.beq (Nat.mod (Nat.succ j) 2) 1) (g (Nat.shiftRight (Nat.succ j) 1))))
-theorem rowAt_ok {c : Context} {g : Store} (h : known c g) (i : Nat) :
-    Can c (rowAt g i) := by
- cases i <;> exact extract (h _) _
-
-noncomputable def payment (g : Store) (bits n packet : Nat) : Channels :=
- Nat.rec (motive := fun _ => Channels) Channels.zero
-  (fun i acc =>
-   let z := Nat.shiftRight packet (Nat.mul i bits)
-   accu (Nat.shiftRight (Nat.mod z (Nat.shiftLeft 1 bits)) 11) (rowAt g (Nat.mod z 2048)) acc) n
-
+def uq0 (g : Store) (bits packet i : Nat) : Code :=
+ let z := packet >>> (i * bits)
+ let a := (z % (1 <<< bits)) / 2048
+ mul (Int.ofNat a) (row (project (Nat.beq (z % 2) 1) (g (z / 2 % 1024))))
+noncomputable def payment (g : Store) (bits n packet : Nat) : Code :=
+ Nat.rec (motive := fun _ => Code) (atom 0)
+  (fun i acc => inc (uq0 g bits packet i) acc) n
 theorem nonpos {c : Context} {g : Store} (h : known c g) (b n k : Nat) :
- Can c (payment g b n k).read := by
+ Can c (payment g b n k) := by
  induction n with
  | zero => exact zero_ok _
  | succ n ih =>
-   let z := Nat.shiftRight k (Nat.mul n b)
-   exact accu_ok (Nat.shiftRight (Nat.mod z (Nat.shiftLeft 1 b)) 11) (rowAt_ok h (Nat.mod z 2048)) ih
+   change Can c (inc (uq0 g b k n) (payment g b n k))
+   unfold uq0
+   exact combine _ (extract (h _) _) ih
 inductive Proof where
  | step (i : Nat) (l r : Proof)
  | sum (bits n k : Nat)
-/-- A proof can also cite an original assumption directly. The first 512
-positions of the initial context have a second address, starting at 512.
-Both contexts contain true formulas, so soundness is independent of the
-choice of address. -/
 def uqs (initial g : Store) : Store :=
  fun i => bif Nat.ble 512 i then initial (i-512) else g i
-
 theorem u1y {c : Context} {initial g : Store}
  (h₀ : known c initial) (h : known c g) :
  known c (uqs initial g) := by
@@ -284,11 +212,9 @@ theorem u1y {c : Context} {initial g : Store}
  cases Nat.ble 512 i
  ·exact h i
  ·exact h₀ (i-512)
-
 noncomputable def valid (initial g : Store) : Proof → Bool
- | .sum b n k => over (payment (uqs initial g) b n k).read
+ | .sum b n k => over (payment (uqs initial g) b n k)
  | .step i p q => valid initial (follow g i false) p && valid initial (follow g i true) q
-
 theorem impossible {c : Context} {initial g : Store} (h₀ : known c initial)
  (t : Proof) (h : known c g) (check : valid initial g t) : False := by
  induction t generalizing g with
@@ -297,11 +223,9 @@ theorem impossible {c : Context} {initial g : Store} (h₀ : known c initial)
  | step i p q ih jh =>
    rw [valid, Bool.and_eq_true] at check
    exact (choose h i).elim (fun l => ih l check.1) (fun r => jh r check.2)
-
 def present (c : Context) : RArray Formula → Prop
  | .leaf f => seen c f
  | .branch _ a b => present c a ∧ present c b
-
 theorem load {c : Context} {t : RArray Formula} (h : present c t) :
  known c t.get := by
  intro i
@@ -314,17 +238,175 @@ theorem load {c : Context} {t : RArray Formula} (h : present c t) :
    split
    ·rw [← RArray.get_eq_getImpl]; exact l h.1
    ·rw [← RArray.get_eq_getImpl]; exact r h.2
-
-theorem sumFalse (c : Context) (t : RArray Formula) (p : Proof)
+theorem sumFalse0 (c : Context) (t : RArray Formula) (p : Proof)
  (h : present c t) (cert : valid t.get t.get p) : False :=
  impossible (load h) p (load h) cert
 end ProximityPrize.SubmissionBinaryLower.ugQ
-
+namespace ProximityPrize.SubmissionBinaryLower.FastSum73
+open Int.Internal.Linear
+open Lean (RArray)
+open ugQ (Code Formula Store Proof pick project follow uqs present)
+def iabs : Int → Int
+ | .ofNat n => .ofNat n
+ | .negSucc n => .ofNat (n+1)
+theorem iabs_eq (a : Int) : iabs a = |a| := by
+ cases a with
+ | ofNat n => simp [iabs]
+ | negSucc n =>
+   show Int.ofNat (n+1) = |Int.negSucc n|
+   rw [abs_of_neg (Int.negSucc_lt_zero n), Int.negSucc_eq, Int.ofNat_eq_coe]
+   push_cast; ring
+theorem hadd (a b : Int) : Int.add a b = a + b := rfl
+theorem hsub (a b : Int) : Int.sub a b = a - b := rfl
+theorem hmul (a b : Int) : Int.mul a b = a * b := rfl
+theorem hneg (a : Int) : Int.neg a = -a := rfl
+theorem hbase : ugQ.base67 = 4503599627370496 := rfl
+def encode : Expr → Code
+ | .num k => ⟨k, iabs k⟩
+ | .var i => ⟨Int.ofNat (1 <<< (52*(i+1))), 1⟩
+ | .add a b => ⟨Int.add (encode a).val (encode b).val, Int.add (encode a).rad (encode b).rad⟩
+ | .sub a b => ⟨Int.sub (encode a).val (encode b).val, Int.add (encode a).rad (encode b).rad⟩
+ | .neg a => ⟨Int.neg (encode a).val, (encode a).rad⟩
+ | .mulL k a | .mulR a k => ⟨Int.mul k (encode a).val, Int.mul (iabs k) (encode a).rad⟩
+theorem encode_eq (e : Expr) : encode e = ugQ.encode e := by
+ induction e with
+ | num k => simp only [encode, ugQ.encode, ugQ.atom, iabs_eq]
+ | var i =>
+   have h : (Int.ofNat (1 <<< (52*(i+1))) : Int) = (4503599627370496:Int)^(i+1) := by
+     rw [Nat.shiftLeft_eq, one_mul, Int.ofNat_eq_coe, Nat.cast_pow, pow_mul]; norm_num
+   simp only [encode, ugQ.encode, ugQ.coeff, hbase, h]
+ | add a b iha ihb => simp only [encode, ugQ.encode, ugQ.inc, iha, ihb, hadd]
+ | sub a b iha ihb => simp only [encode, ugQ.encode, ugQ.diff, iha, ihb, hsub, hadd]
+ | neg a ih =>
+   simp only [encode, ugQ.encode, ugQ.mul, ih, hneg]
+   congr 1 <;> simp
+ | mulL k a ih => simp only [encode, ugQ.encode, ugQ.mul, ih, iabs_eq, hmul]
+ | mulR a k ih => simp only [encode, ugQ.encode, ugQ.mul, ih, iabs_eq, hmul]
+theorem rad_nonneg (e : Expr) : 0 ≤ (ugQ.encode e).rad := by
+ induction e with
+ | num k => simp [ugQ.encode, ugQ.atom]
+ | var i => simp [ugQ.encode, ugQ.coeff]
+ | add a b iha ihb => simp only [ugQ.encode, ugQ.inc]; omega
+ | sub a b iha ihb => simp only [ugQ.encode, ugQ.diff]; omega
+ | neg a ih => simp only [ugQ.encode, ugQ.mul]; simpa using ih
+ | mulL k a ih => simp only [ugQ.encode, ugQ.mul]; exact mul_nonneg (abs_nonneg _) ih
+ | mulR a k ih => simp only [ugQ.encode, ugQ.mul]; exact mul_nonneg (abs_nonneg _) ih
+structure Acc where
+ p : Nat
+ n : Nat
+ r : Nat
+def toCode (x : Acc) : Code := ⟨(x.p : Int) - x.n, x.r⟩
+def ofCode (c : Code) : Acc := ⟨c.val.toNat, (Int.neg c.val).toNat, c.rad.toNat⟩
+def rowF : Formula → Code
+ | .le a b => ⟨Int.sub (encode a).val (encode b).val, Int.add (encode a).rad (encode b).rad⟩
+ | .lt a b => ⟨Int.sub (Int.add (encode a).val 1) (encode b).val,
+              Int.add (Int.add (encode a).rad 1) (encode b).rad⟩
+ | _ => ⟨0, 0⟩
+def rowN (f : Formula) : Acc := ofCode (rowF f)
+theorem rowF_eq (f : Formula) : rowF f = ugQ.row f := by
+ cases f with
+ | le a b => simp only [rowF, ugQ.row, ugQ.diff, encode_eq, hsub, hadd]
+ | lt a b =>
+   simp only [rowF, ugQ.row, ugQ.diff, ugQ.inc, ugQ.atom, encode_eq, hsub, hadd]
+   simp
+ | alt l r => simp [rowF, ugQ.row, ugQ.atom]
+ | both l r => simp [rowF, ugQ.row, ugQ.atom]
+theorem row_rad (f : Formula) : 0 ≤ (ugQ.row f).rad := by
+ cases f with
+ | le a b => simp only [ugQ.row, ugQ.diff]; have := rad_nonneg a; have := rad_nonneg b; omega
+ | lt a b =>
+   simp only [ugQ.row, ugQ.diff, ugQ.inc, ugQ.atom]
+   have := rad_nonneg a; have := rad_nonneg b; simp; omega
+ | alt l r => simp [ugQ.row, ugQ.atom]
+ | both l r => simp [ugQ.row, ugQ.atom]
+theorem rowN_eq (f : Formula) : toCode (rowN f) = ugQ.row f := by
+ have h := row_rad f
+ rw [← rowF_eq] at h ⊢
+ simp only [rowN, ofCode, toCode]
+ congr 1
+ · exact Int.toNat_sub_toNat_neg _
+ · exact Int.toNat_of_nonneg h
+def rowS (s : Bool) : Formula → Acc
+ | .le a b => rowN (.le a b)
+ | .lt a b => rowN (.lt a b)
+ | .alt _ _ => ⟨0,0,0⟩
+ | .both p q => bif s then rowN q else rowN p
+theorem rowS_eq (s : Bool) (f : Formula) : rowS s f = rowN (project s f) := by
+ cases f <;> cases s <;> rfl
+def atN {α : Type} (g : Nat → α) (a : Nat) : α :=
+ Nat.rec (motive := fun _ => α) (g 0) (fun m _ => g (Nat.succ m)) a
+theorem atN_eq {α : Type} (g : Nat → α) (a : Nat) : atN g a = g a := by
+ cases a <;> rfl
+def addN (x : Acc) (a : Nat) (c : Acc) : Acc :=
+ ⟨Nat.add x.p (Nat.mul a c.p), Nat.add x.n (Nat.mul a c.n), Nat.add x.r (Nat.mul a c.r)⟩
+theorem addN_eq (x : Acc) (a : Nat) (c : Acc) :
+  toCode (addN x a c) = ugQ.inc (ugQ.mul (Int.ofNat a) (toCode c)) (toCode x) := by
+ simp only [addN, toCode, ugQ.inc, ugQ.mul, Int.ofNat_eq_coe, Nat.add_eq, Nat.mul_eq,
+   Nat.abs_cast]
+ congr 1 <;> push_cast <;> ring
+def overN (x : Acc) : Bool := Nat.blt x.n x.p && Nat.blt (Nat.add x.r x.p) (Nat.add 4503599627370496 x.n)
+theorem overN_sound (x : Acc) (h : overN x = true) : ugQ.over (toCode x) = true := by
+ simp only [overN, Bool.and_eq_true, Nat.blt_eq, Nat.add_eq] at h
+ show (decide (0 < ((x.p:Int) - x.n)) && decide ((x.r:Int) + ((x.p:Int) - x.n) < ugQ.base67)) = true
+ rw [hbase]
+ simp only [Bool.and_eq_true, decide_eq_true_eq]
+ omega
+def rowAt (initial g : Store) (a : Nat) (s : Bool) : Acc :=
+ bif Nat.ble 512 a then atN (fun j => rowS s (initial j)) (a - 512) else atN (fun j => rowS s (g j)) a
+def pickRow (initial g : Store) (a : Nat) (s : Bool) : Acc :=
+ bif s then rowAt initial g a true else rowAt initial g a false
+theorem pickRow_eq (initial g : Store) (a : Nat) (s : Bool) :
+  pickRow initial g a s = rowN (project s (uqs initial g a)) := by
+ have h : rowAt initial g a s = rowN (project s (uqs initial g a)) := by
+  unfold rowAt uqs
+  cases Nat.ble 512 a <;> simp only [cond, atN_eq, rowS_eq]
+ cases s <;> exact h
+def payN (initial g : Store) (bits n k : Nat) : Acc :=
+ Nat.rec (motive := fun _ => Acc) ⟨0,0,0⟩ (fun i acc =>
+   let z := k >>> (i*bits)
+   addN acc ((z % (1 <<< bits)) / 2048) (pickRow initial g (z/2 % 1024) (Nat.beq (z%2) 1))) n
+theorem payN_eq (initial g : Store) (bits n k : Nat) :
+  toCode (payN initial g bits n k) = ugQ.payment (uqs initial g) bits n k := by
+ induction n with
+ | zero => simp [payN, ugQ.payment, toCode, ugQ.atom]
+ | succ n ih =>
+   change toCode (addN (payN initial g bits n k) _ _) = ugQ.inc (ugQ.uq0 (uqs initial g) bits k n) (ugQ.payment (uqs initial g) bits n k)
+   rw [addN_eq, ih, pickRow_eq, rowN_eq]
+   rfl
+def followN (g : Store) (i : Nat) (s : Bool) : Store :=
+ fun j => @Bool.rec (fun _ => Formula) (g j) (pick s (g i)) (Nat.beq j i)
+theorem followN_eq (g : Store) (i : Nat) (s : Bool) : followN g i s = follow g i s := by
+ funext j; unfold followN follow; cases Nat.beq j i <;> rfl
+def validN (initial g : Store) : Proof → Bool
+ | .sum b n k => overN (payN initial g b n k)
+ | .step i p q => validN initial (followN g i false) p && validN initial (followN g i true) q
+theorem validN_sound (initial : Store) (p : Proof) :
+  ∀ g, validN initial g p = true → ugQ.valid initial g p = true := by
+ induction p with
+ | sum b n k =>
+   intro g h
+   simp only [validN] at h
+   simp only [ugQ.valid, ← payN_eq]
+   exact overN_sound _ h
+ | step i p q ihp ihq =>
+   intro g h
+   simp only [validN, Bool.and_eq_true] at h
+   simp only [ugQ.valid, Bool.and_eq_true]
+   rw [← followN_eq g i false, ← followN_eq g i true]
+   exact ⟨ihp _ h.1, ihq _ h.2⟩
+theorem sumFalse (c : Context) (t : RArray Formula) (p : Proof)
+ (h : present c t) (cert : validN t.get t.get p = true) : False :=
+ ugQ.sumFalse0 c t p h (validN_sound _ p _ cert)
+end ProximityPrize.SubmissionBinaryLower.FastSum73
+namespace ProximityPrize.SubmissionBinaryLower.ugQ
+theorem sumFalse (c : Int.Internal.Linear.Context) (t : Lean.RArray Formula) (p : Proof)
+ (h : present c t) (cert : FastSum73.validN t.get t.get p = true) : False :=
+ FastSum73.sumFalse c t p h cert
+end ProximityPrize.SubmissionBinaryLower.ugQ
 namespace ProximityPrize.SubmissionBinaryLower.ugQ
 abbrev jI (h k:Nat) : Proof :=
  Proof.sum (11 + (h >>> 17) + 1) (h%128) (uAWu 11 h k)
 end ProximityPrize.SubmissionBinaryLower.ugQ
-
 namespace ProximityPrize.SubmissionBinaryLower.ugQ
 noncomputable section
 open Lean (RArray)
@@ -1105,7 +1187,6 @@ abbrev jN2:=(B 7 (B 3 (B 1 jSBn (B 2 jSBY jSn)) (B 5 (B 4 jSAZ jSj) (B 6 jSb jSW
 abbrev jN3:=(B 101 (B 50 (B 25 (B 12 (B 6 jSCl (B 9 jSEH (B 10 jSh jSCx))) (B 18 (B 15 (B 13 jSAb (B 14 jSBM jSAW)) (B 16 jSW (B 17 (L jSAV) jSw))) (B 21 (B 19 jSe (B 20 jSv jSAk)) (B 23 (B 22 jSAl jSAm) (B 24 jSAn jSA2))))) (B 37 (B 31 (B 28 (B 26 jSEt (B 27 jSAo jSm)) (B 29 jSAF (B 30 jSAa (L jSCj)))) (B 34 (B 32 (L jSKO) (B 33 jSf jSAt)) (B 35 jSBK (B 36 (L (O (Q (S (K 40) jSE)) (Q (S jSE (K 44))))) (L jSCF))))) (B 43 (B 40 (B 38 jSAA (B 39 (L (O (Q (S (K 62) jSy)) (Q (S jSy (K 64))))) (L jSGv))) (B 41 (L (O (Q (S (K 84) jSE)) (Q (S jSE (K 88))))) (B 42 (L jSGw) (L (O (Q (S (K 104) jSE)) (Q (S jSE (K 108)))))))) (B 46 (B 44 (L jSJv) (B 45 (L (O (Q (S (K 126) jSy)) (Q (S jSy (K 128))))) (L (O (Q (S (K 96) (V 7))) (Q (S (V 7) (K 112))))))) (B 48 (B 47 (L (O (Q (S (K 148) jSE)) (Q (S jSE (K 152))))) (L (O (Q (S (K 112) (V 7))) (Q (S (V 7) (K 128)))))) (B 49 (L (O (Q (S (K 168) jSE)) (Q (S jSE (K 172))))) (L (O (Q (S (K 128) (V 7))) (Q (S (V 7) (K 144))))))))))) (B 75 (B 62 (B 56 (B 53 (B 51 (L (O (Q (S (K 190) jSy)) (Q (S jSy (K 192))))) (B 52 (L (O (Q (S (K 144) (V 7))) (Q (S (V 7) (K 160))))) (L (O (Q (S (K 212) jSE)) (Q (S jSE (K 216))))))) (B 54 (L (O (Q (S (K 160) (V 7))) (Q (S (V 7) (K 176))))) (B 55 (L (O (Q (S (K 232) jSE)) (Q (S jSE (K 236))))) (L (O (Q (S (K 176) (V 7))) (Q (S (V 7) (K 192)))))))) (B 59 (B 57 (L (O (Q (S (K 254) jSy)) (Q (S jSy (K 256))))) (B 58 (L (O (Q (S (K 192) (V 7))) (Q (S (V 7) (K 208))))) (L (O (Q (S (K 276) jSE)) (Q (S jSE (K 280))))))) (B 60 (L (O (Q (S (K 208) (V 7))) (Q (S (V 7) (K 224))))) (B 61 (L (O (Q (S (K 296) jSE)) (Q (S jSE (K 300))))) (L (O (Q (S (K 224) (V 7))) (Q (S (V 7) (K 240))))))))) (B 68 (B 65 (B 63 (L (O (Q (S (K 318) jSy)) (Q (S jSy (K 320))))) (B 64 (L (O (Q (S (K 240) (V 7))) (Q (S (V 7) (K 256))))) (L (O (Q (S (K 340) jSE)) (Q (S jSE (K 344))))))) (B 66 (L (O (Q (S (K 256) (V 7))) (Q (S (V 7) (K 272))))) (B 67 (L (O (Q (S (K 360) jSE)) (Q (S jSE (K 364))))) (L (O (Q (S (K 272) (V 7))) (Q (S (V 7) (K 288)))))))) (B 71 (B 69 (L (O (Q (S (K 382) jSy)) (Q (S jSy (K 384))))) (B 70 (L (O (Q (S (K 288) (V 7))) (Q (S (V 7) (K 304))))) (L (O (Q (S (K 404) jSE)) (Q (S jSE (K 408))))))) (B 73 (B 72 (L (O (Q (S (K 304) (V 7))) (Q (S (V 7) (K 320))))) (L (O (Q (S (K 424) jSE)) (Q (S jSE (K 428)))))) (B 74 (L (O (Q (S (K 320) (V 7))) (Q (S (V 7) (K 336))))) (L (O (Q (S (K 446) jSy)) (Q (S jSy (K 448)))))))))) (B 88 (B 81 (B 78 (B 76 (L (O (Q (S (K 336) (V 7))) (Q (S (V 7) (K 352))))) (B 77 (L (O (Q (S (K 468) jSE)) (Q (S jSE (K 472))))) (L (O (Q (S (K 352) (V 7))) (Q (S (V 7) (K 368))))))) (B 79 (L (O (Q (S (K 488) jSE)) (Q (S jSE (K 492))))) (B 80 (L (O (Q (S (K 368) (V 7))) (Q (S (V 7) (K 384))))) (L jSEE)))) (B 84 (B 82 (L jSCw) (B 83 jSAX (L (O (Q (S (K 64) jSE)) (Q (S jSE (K 68))))))) (B 86 (B 85 (L (O (Q (S (K 128) jSE)) (Q (S jSE (K 132))))) (L (O (Q (S (K 192) jSE)) (Q (S jSE (K 196)))))) (B 87 (L (O (Q (S (K 256) jSE)) (Q (S jSE (K 260))))) (L jSCC))))) (B 94 (B 91 (B 89 (L (O (Q (S jSF jSB)) (Q (S jSB jSAY)))) (B 90 jSGe (L (O (Q (S (N (K 9)) jSB)) (Q (S jSB jSY)))))) (B 92 jSGc (B 93 (L (O (Q (S (K 62) jSD)) (Q (S jSD (K 64))))) (L (O (Q (S (K 94) jSD)) (Q (S jSD (K 96)))))))) (B 97 (B 95 (L (O (Q (S (K 126) jSD)) (Q (S jSD (K 128))))) (B 96 (L (O (Q (S (K 158) jSD)) (Q (S jSD (K 160))))) (L (O (Q (S (K 190) jSD)) (Q (S jSD (K 192))))))) (B 99 (B 98 (L (O (Q (S (K 222) jSD)) (Q (S jSD (K 224))))) (L (O (Q (S (K 254) jSD)) (Q (S jSD (K 256)))))) (B 100 (L (O (Q (S (K 384) (V 7))) (Q (S (V 7) (K 400))))) (L (O (Q (S (K 532) jSE)) (Q (S jSE (K 536)))))))))))) (B 151 (B 126 (B 113 (B 107 (B 104 (B 102 (L (O (Q (S (K 400) (V 7))) (Q (S (V 7) (K 416))))) (B 103 (L (O (Q (S (K 552) jSE)) (Q (S jSE (K 556))))) (L (O (Q (S (K 416) (V 7))) (Q (S (V 7) (K 432))))))) (B 105 (L (O (Q (S (K 286) jSD)) (Q (S jSD (K 288))))) (B 106 (L (O (Q (S (K 432) (V 7))) (Q (S (V 7) (K 448))))) (L (O (Q (S (K 596) jSE)) (Q (S jSE (K 600)))))))) (B 110 (B 108 (L (O (Q (S (K 448) (V 7))) (Q (S (V 7) (K 464))))) (B 109 (L (O (Q (S (K 616) jSE)) (Q (S jSE (K 620))))) (L (O (Q (S (K 464) (V 7))) (Q (S (V 7) (K 480))))))) (B 111 (L (O (Q (S (K 318) jSD)) (Q (S jSD (K 320))))) (B 112 (L (O (Q (S (K 480) (V 7))) (Q (S (V 7) (K 496))))) (L (O (Q (S (K 660) jSE)) (Q (S jSE (K 664))))))))) (B 119 (B 116 (B 114 (L (O (Q (S (K 496) (V 7))) (Q (S (V 7) (K 512))))) (B 115 (L (O (Q (S (K 680) jSE)) (Q (S jSE (K 684))))) (L (O (Q (S (K 512) (V 7))) (Q (S (V 7) (K 528))))))) (B 117 (L (O (Q (S (K 350) jSD)) (Q (S jSD (K 352))))) (B 118 (L (O (Q (S (K 528) (V 7))) (Q (S (V 7) (K 544))))) (L (O (Q (S (K 724) jSE)) (Q (S jSE (K 728)))))))) (B 122 (B 120 (L (O (Q (S (K 544) (V 7))) (Q (S (V 7) (K 560))))) (B 121 (L (O (Q (S (K 744) jSE)) (Q (S jSE (K 748))))) (L (O (Q (S (K 560) (V 7))) (Q (S (V 7) (K 576))))))) (B 124 (B 123 (L (O (Q (S (K 382) jSD)) (Q (S jSD (K 384))))) (L (O (Q (S (K 576) (V 7))) (Q (S (V 7) (K 592)))))) (B 125 (L (O (Q (S (K 788) jSE)) (Q (S jSE (K 792))))) (L (O (Q (S (K 592) (V 7))) (Q (S (V 7) (K 608)))))))))) (B 138 (B 132 (B 129 (B 127 (L (O (Q (S (K 808) jSE)) (Q (S jSE (K 812))))) (B 128 (L (O (Q (S (K 608) (V 7))) (Q (S (V 7) (K 624))))) (L (O (Q (S (K 414) jSD)) (Q (S jSD (K 416))))))) (B 130 (L (O (Q (S (K 624) (V 7))) (Q (S (V 7) (K 640))))) (B 131 (L (O (Q (S (K 852) jSE)) (Q (S jSE (K 856))))) (L (O (Q (S (K 640) (V 7))) (Q (S (V 7) (K 656)))))))) (B 135 (B 133 (L (O (Q (S (K 872) jSE)) (Q (S jSE (K 876))))) (B 134 (L (O (Q (S (K 656) (V 7))) (Q (S (V 7) (K 672))))) (L (O (Q (S (K 446) jSD)) (Q (S jSD (K 448))))))) (B 136 (L (O (Q (S (K 672) (V 7))) (Q (S (V 7) (K 688))))) (B 137 (L (O (Q (S (K 916) jSE)) (Q (S jSE (K 920))))) (L (O (Q (S (K 688) (V 7))) (Q (S (V 7) (K 704))))))))) (B 144 (B 141 (B 139 jSAS (B 140 jSBs (L (O (Q (S jSBD jSB)) (Q (S jSB (N (K 9)))))))) (B 142 (L jSJu) (B 143 (L (O (Q (S (N (K 26)) jSB)) (Q (S jSB (N (K 25)))))) (L (O (Q (S (K 72) jSD)) (Q (S jSD (K 74)))))))) (B 147 (B 145 (L (O (Q (S (N (K 42)) jSB)) (Q (S jSB (N (K 41)))))) (B 146 (L (O (Q (S (K 104) jSD)) (Q (S jSD (K 106))))) (L (O (Q (S (N (K 58)) jSB)) (Q (S jSB (N (K 57)))))))) (B 149 (B 148 (L (O (Q (S (K 136) jSD)) (Q (S jSD (K 138))))) (L (O (Q (S (N (K 74)) jSB)) (Q (S jSB (N (K 73))))))) (B 150 (L (O (Q (S (K 168) jSD)) (Q (S jSD (K 170))))) (L (O (Q (S (N (K 90)) jSB)) (Q (S jSB (N (K 89)))))))))))) (B 176 (B 163 (B 157 (B 154 (B 152 (L (O (Q (S (K 200) jSD)) (Q (S jSD (K 202))))) (B 153 (L (O (Q (S (N (K 106)) jSB)) (Q (S jSB (N (K 105)))))) (L (O (Q (S (K 232) jSD)) (Q (S jSD (K 234))))))) (B 155 (L (O (Q (S (N (K 122)) jSB)) (Q (S jSB (N (K 121)))))) (B 156 (L (O (Q (S (K 264) jSD)) (Q (S jSD (K 266))))) (L (O (Q (S (N (K 138)) jSB)) (Q (S jSB (N (K 137))))))))) (B 160 (B 158 (L (O (Q (S (K 296) jSD)) (Q (S jSD (K 298))))) (B 159 (L (O (Q (S (N (K 154)) jSB)) (Q (S jSB (N (K 153)))))) (L (O (Q (S (K 328) jSD)) (Q (S jSD (K 330))))))) (B 161 (L (O (Q (S (N (K 170)) jSB)) (Q (S jSB (N (K 169)))))) (B 162 (L (O (Q (S jSB6 jSB)) (Q (S jSB (N (K 19)))))) (L (O (Q (S (N (K 25)) jSB)) (Q (S jSB (N (K 24)))))))))) (B 169 (B 166 (B 164 (L (O (Q (S (N (K 36)) jSB)) (Q (S jSB (N (K 35)))))) (B 165 (L (O (Q (S (N (K 41)) jSB)) (Q (S jSB (N (K 40)))))) (L (O (Q (S (N (K 52)) jSB)) (Q (S jSB (N (K 51)))))))) (B 167 (L (O (Q (S (N (K 57)) jSB)) (Q (S jSB (N (K 56)))))) (B 168 (L (O (Q (S (N (K 68)) jSB)) (Q (S jSB (N (K 67)))))) (L (O (Q (S (N (K 73)) jSB)) (Q (S jSB (N (K 72))))))))) (B 172 (B 170 (L (O (Q (S (N (K 84)) jSB)) (Q (S jSB (N (K 83)))))) (B 171 (L (O (Q (S (N (K 89)) jSB)) (Q (S jSB (N (K 88)))))) (L (O (Q (S (N (K 100)) jSB)) (Q (S jSB (N (K 99)))))))) (B 174 (B 173 (L (O (Q (S (N (K 105)) jSB)) (Q (S jSB (N (K 104)))))) (L (O (Q (S jSAY jSAB)) (Q (S jSAB jSI))))) (B 175 (L (O (Q (S (K 6) jS1)) (Q (S jS1 (K 7))))) (L (O (Q (S (N (K 19)) jSB)) (Q (S jSB (N (K 18))))))))))) (B 189 (B 182 (B 179 (B 177 (L (O (Q (S (N (K 24)) jSB)) (Q (S jSB (N (K 23)))))) (B 178 (L (O (Q (S (N (K 35)) jSB)) (Q (S jSB (N (K 34)))))) (L (O (Q (S (N (K 40)) jSB)) (Q (S jSB (N (K 39)))))))) (B 180 (L (O (Q (S (N (K 51)) jSB)) (Q (S jSB (N (K 50)))))) (B 181 (L (O (Q (S (N (K 56)) jSB)) (Q (S jSB (N (K 55)))))) (L (O (Q (S jSF jSAB)) (Q (S jSAB jSAY))))))) (B 185 (B 183 (L (O (Q (S jSY jSB)) (Q (S jSB (N (K 7)))))) (B 184 (L jSKP) (L (O (Q (S (K 3) jS1)) (Q (S jS1 (K 4))))))) (B 187 (B 186 (L jSJw) (L (O (Q (S (K 52) jSD)) (Q (S jSD (K 54)))))) (B 188 (L (O (Q (S (K 84) jSD)) (Q (S jSD (K 86))))) jSi)))) (B 195 (B 192 (B 190 (L jSJz) (B 191 (L (O (Q (S (N (K 31)) jSB)) (Q (S jSB (N (K 30)))))) (L (O (Q (S (N (K 47)) jSB)) (Q (S jSB (N (K 46)))))))) (B 193 (L (O (Q (S (N (K 63)) jSB)) (Q (S jSB (N (K 62)))))) (B 194 jSBq (L jSCk)))) (B 198 (B 196 (L jSJ0) (B 197 (L (O (Q (S (K 18) jSR)) (Q (S jSR (K 19))))) (L (O (Q (S (K 29) jSR)) (Q (S jSR (K 30))))))) (B 200 (B 199 (L (O (Q (S (K 34) jSR)) (Q (S jSR (K 35))))) (L (O (Q (S (K 45) jSR)) (Q (S jSR (K 46)))))) (B 201 (L (O (Q (S (K 50) jSR)) (Q (S jSR (K 51))))) (L jSCu)))))))))
 end
 end ProximityPrize.SubmissionBinaryLower.ugQ
-
 namespace ProximityPrize.SubmissionBinaryLower.ugQ
 abbrev nG:=Proof.sum 12 2
 abbrev nI:=Proof.sum 12 3

@@ -1,6 +1,5 @@
 import ProximityPrize.SubmissionBinaryLower.LightIdentity54
 import ProximityPrize.SubmissionBinaryLower.FarkasCore
-local macro "om955" xs:ident* : tactic => `(tactic| (clear * - $xs*; omega))
 set_option Elab.async false
 set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower
@@ -45,394 +44,394 @@ private theorem uCVx
    ·rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hcr1,hdl,hep0,hg,hloss,hm,ho,hpeq,hsc2,hsf,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hcf,hchg,hcr1,hdl,he2_lo,hep0,hg,hg1,hm,hmp,hpb2,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hdl,hep0,hloss,hm,ho,hpeq,hsc2,hsf,hwp,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchgLo,hdl,hep0,hg1,hloss,hm,ho,hpeq,hsc2,hsf,hwp,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hdl,hep0,hloss,hm,ho,hpeq,hsc2,hsf,hwp,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hcf,hchg,hdl,he2_lo,hep0,hg,hg1,hm,hmp,hpb2,hwp,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep1,hff,hg1,hpb1,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep1,hff,hg1,hpb1,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hdl,hep0,hloss,hm,ho,hpeq,hsc2,hsf,hwp,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hcf,hchg,hdl,he2_lo,hep0,hg,hg1,hm,hmp,hpb2,hwp,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep1,hff,hg1,hpb1,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep1,hff,hg1,hpb1,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
    ·rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hcr1,hdl,hep0,hg,hloss,hm,ho,hpeq,hsc2,hsf,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hcr1,hdl,he2_lo,hep0,hg,hloss,hm,hpeq,hsc2,hsf,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hdl,hep0,hloss,hm,ho,hpeq,hsc2,hsf,hwp,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchgLo,hdl,hep0,hg1,hloss,hm,ho,hpeq,hsc2,hsf,hwp,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hdl,hep0,hloss,hm,ho,hpeq,hsc2,hsf,hwp,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hdl,he2_lo,hep0,hloss,hm,hpeq,hsc2,hsf,hwp,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchg,hcr1,hdl,hep0,hg1,hloss,hm,ho,hpeq,hsc2,hsf,hyd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchgLo,hcr1,hdl,hep0,hg1,hloss,hm,ho,hpeq,hsc2,hsf,hyd,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hcr2,hdl,hep0,hg,hloss,hm,ho,hpeq,hsc2,hsf,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hcr2,hdl,he2_lo,hep0,hg,hloss,hm,hpeq,hsc2,hsf,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchg,hcr1,hcr2,hdl,hep0,hg1,hloss,hm,ho,hpeq,hsc2,hsf,hyd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchgLo,hcr1,hcr2,hdl,hep0,hg1,hloss,hm,ho,hpeq,hsc2,hsf,hyd,hzz]
-   ·have hpb_pos:1≤pb:=by (om955 hpb1 hpb2)
+   ·have hpb_pos:1≤pb:=by clear * - hpb1 hpb2;omega
     rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hcr1,hdl,hep0,hh,hloss,hm,hpb2,hpb_pos,hpeq,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hcr1,hdl,he2_lo,hep0,hg,hloss,hm,hpeq,hsc2,hsf,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hcr1,hdl,hep0,hh,hloss,hm,hpb2,hpb_pos,hpeq,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchgLo,hcr1,hdl,hep0,hg1,hh,hloss,hm,hpb2,hpb_pos,hpeq,hsc2,hsf,hwr,hzd,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hdl,hep0,hloss,hm,ho,hpeq,hsc2,hsf,hwp,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hdl,he2_lo,hep0,hloss,hm,hpeq,hsc2,hsf,hwp,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchg,hcr1,hdl,hep0,hg1,hloss,hm,ho,hpeq,hsc2,hsf,hyd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchgLo,hcr1,hdl,hep0,hg1,hloss,hm,ho,hpeq,hsc2,hsf,hyd,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hcr2,hdl,hep0,hh,hloss,hm,hpb2,hpb_pos,hpeq,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hdl,he2_lo,hep0,hloss,hm,hpeq,hsc2,hsf,hwp,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchg,hcr1,hcr2,hdl,hep0,hg1,hloss,hm,ho,hpeq,hsc2,hsf,hyd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchgLo,hcr1,hcr2,hdl,hep0,hg1,hloss,hm,ho,hpeq,hsc2,hsf,hyd,hzz]
   ·rcases hpb with ⟨hpb1,hpb2⟩ | ⟨hpb1,hpb2⟩ | ⟨hpb1,hpb2⟩
    ·rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hcr1,hdl,hep0,hg,hloss,hm,ho,hpeq,hsc2,hsf,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hcf,hchg,hcr1,hdl,he2_lo,hep0,hg,hg1,hm,hmp,hpb2,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hdl,hep0,hg1,hloss,hm,hp,hpeq,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hdl,hep0,hg1,hloss,hm,hp,hpeq,hsc2,hsf,hwr,hzd,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hdl,hep0,hloss,hm,ho,hpeq,hsc2,hsf,hwp,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hcf,hchg,hdl,he2_lo,hep0,hg,hg1,hm,hmp,hpb2,hwp,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep1,hff,hg1,hp,hpb1,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep1,hff,hg1,hp,hpb1,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hdl,hep0,hloss,hm,ho,hpeq,hsc2,hsf,hwp,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hcf,hchg,hdl,he2_lo,hep0,hg,hg1,hm,hmp,hpb2,hwp,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep1,hff,hg1,hp,hpb1,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep1,hff,hg1,hp,hpb1,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
    ·rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hcr1,hdl,hep0,hg,hloss,hm,ho,hpeq,hsc2,hsf,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hcr1,hdl,he2_lo,hep0,hg,hloss,hm,hpeq,hsc2,hsf,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hdl,hep0,hg1,hloss,hm,hp,hpeq,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hdl,hep0,hg1,hloss,hm,hp,hpeq,hsc2,hsf,hwr,hzd,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hdl,hep0,hloss,hm,ho,hpeq,hsc2,hsf,hwp,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hdl,he2_lo,hep0,hloss,hm,hpeq,hsc2,hsf,hwp,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hh,ho,hp,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hh,ho,hp,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hdl,hep0,hloss,hm,ho,hpeq,hsc2,hsf,hwp,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hdl,he2_lo,hep0,hloss,hm,hpeq,hsc2,hsf,hwp,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hh,ho,hp,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hh,ho,hp,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-   ·have hpb_pos:1≤pb:=by (om955 hpb1 hpb2)
+   ·have hpb_pos:1≤pb:=by clear * - hpb1 hpb2;omega
     rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hcr1,hdl,hep0,hh,hloss,hm,hpb2,hpb_pos,hpeq,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hcr1,hdl,he2_lo,hep0,hg,hloss,hm,hpeq,hsc2,hsf,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hdl,hep0,hg1,hloss,hm,hp,hpeq,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hdl,hep0,hg1,hloss,hm,hp,hpeq,hsc2,hsf,hwr,hzd,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hdl,hep0,hff,hg1,hh,hm,ho,hp,hpb2,hpb_pos,hsf,hwp,hyy1,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hdl,he2_lo,hep0,hloss,hm,hpeq,hsc2,hsf,hwp,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hh,ho,hp,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hh,ho,hp,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hcr2,hdl,hep0,hh,hloss,hm,hpb2,hpb_pos,hpeq,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hdl,he2_lo,hep0,hloss,hm,hpeq,hsc2,hsf,hwp,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hh,ho,hp,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hh,ho,hp,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
  ·rcases hpe with ⟨hp,hpl⟩ | hp
   ·rcases hpb with ⟨hpb1,hpb2⟩ | ⟨hpb1,hpb2⟩ | ⟨hpb1,hpb2⟩
    ·rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hcr1,hdl,hep0,hg,hloss,ho,hp,hpeq,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hcf,hchg,hcr1,hdl,he2_lo,hep0,hg,hg1,hmp,hpb2,hsc1,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hcr1,hdl,hep0,hloss,ho,hp,hpeq,hsc2,hsf,hwp,hwr,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchgLo,hcr1,hdl,hep0,hg1,hloss,ho,hp,hpeq,hsc2,hsf,hwp,hwr,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hdl,hep0,hg,hloss,ho,hp,hpeq,hsc2,hsf,hwp,hwr,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hcf,hchg,hdl,he2_lo,hep0,hg,hg1,hmp,hpb2,hsc1,hsf,hwp,hwr,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep1,hff,hg1,hp,hpb1,hpl,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep1,hff,hg1,hp,hpb1,hpl,hsf,hwr,hyd,hyy1,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hdl,hep0,hg,hloss,ho,hp,hpeq,hsc2,hsf,hwp,hwr,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hcf,hchg,hdl,he2_lo,hep0,hg,hg1,hmp,hpb2,hsc1,hsf,hwp,hwr,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep1,hff,hg1,hp,hpb1,hpl,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep1,hff,hg1,hp,hpb1,hpl,hsf,hwr,hyd,hyy1,hzd0,hzz]
    ·rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hcr1,hdl,hep0,hg,hloss,ho,hp,hpeq,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hcf,hchg,hcr1,hdl,he2_lo,hep0,hg,hg1,hh,hmp,hpb2,hsc1,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hcr1,hdl,hep0,hloss,ho,hp,hpeq,hsc2,hsf,hwp,hwr,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchgLo,hcr1,hdl,hep0,hg1,hloss,ho,hp,hpeq,hsc2,hsf,hwp,hwr,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hdl,hep0,hg,hloss,ho,hp,hpeq,hsc2,hsf,hwp,hwr,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hcf,hchg,hdl,he2_lo,hep0,hg,hg1,hh,hmp,hpb2,hsc1,hsf,hwp,hwr,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hh,ho,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hh,ho,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hdl,hep0,hg,hloss,ho,hp,hpeq,hsc2,hsf,hwp,hwr,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hcf,hchg,hdl,he2_lo,hep0,hg,hg1,hh,hmp,hpb2,hsc1,hsf,hwp,hwr,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hh,ho,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hh,ho,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-   ·have hpb_pos:1≤pb:=by (om955 hpb1 hpb2)
+   ·have hpb_pos:1≤pb:=by clear * - hpb1 hpb2;omega
     rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hcr1,hdl,hep0,hh,hloss,hp,hpb2,hpb_pos,hpeq,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hcr1,hdl,hep0,hh,hloss,hp,hpb2,hpb_pos,hpeq,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hcr1,hdl,hep0,hh,hloss,hp,hpb2,hpb_pos,hpeq,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchgLo,hcr1,hdl,hep0,hg1,hh,hloss,hp,hpb2,hpb_pos,hpeq,hsc2,hsf,hwr,hzd,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hdl,hep0,hff,hg1,hh,hloss,ho,hpb2,hpb_pos,hpeq,hpl,hsc2,hsf,hwp,hyy1,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hcf,hchg,hdl,he2_lo,hep0,hg1,hh,hloss,hmp,hpb2,hpb_pos,hpeq,hsc2,hsf,hwp,hwr,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hh,ho,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hh,ho,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hcr2,hdl,hep0,hh,hloss,hp,hpb2,hpb_pos,hpeq,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hcr2,hdl,hep0,hh,hloss,hp,hpb2,hpb_pos,hpeq,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hh,ho,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hh,ho,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
   ·rcases hpb with ⟨hpb1,hpb2⟩ | ⟨hpb1,hpb2⟩ | ⟨hpb1,hpb2⟩
    ·rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hcf,hchg,hcr1,hdl,hep0,hg1,hloss,hmcap,hmp,hpb2,hpeq,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hcf,hchg,hcr1,hdl,he2_lo,hep0,hg,hg1,hmp,hpb2,hsc1,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       rcases hrg with hrg | hrg
       ·
        linarith only[hDeq,hH,hSeq,hVeq,ha,hchg,hcr1,hdeq,hdl,hep0,hg1,hloss,hp,hpeq,hratio,hrg,hsc2,hsf,hwr,hzd,hzz]
       ·
        linarith only[hDeq,hH,hSeq,hVeq,ha,hcf,hchg,hcr1,hdeq,hg1,hloss,hmp,hp,hpb2,hpeq,hratio,hrg,hsc2,hsf,hwr,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hcf,hchgLo,hcr1,hdl,hep0,hg1,hloss,hmp,hp,hpb2,hpeq,hsc2,hsf,hwr,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hcf,hchg,hdl,hep0,hg1,hloss,hmcap,hmp,ho,hpb2,hpeq,hsc2,hsf,hwp,hwr,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hcf,hchg,hdl,he2_lo,hep0,hg,hg1,hmp,hpb2,hsc1,hsf,hwp,hwr,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hcf,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hmp,ho,hp,hpb1,hpb2,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hcf,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hmp,ho,hp,hpb1,hpb2,hsf,hwr,hyd,hyy1,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hcf,hchg,hdl,hep0,hg,hg1,hm,hmp,ho,hpb2,hsf,hwp,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hcf,hchg,hdl,he2_lo,hep0,hg,hg1,hmp,hpb2,hsc1,hsf,hwp,hwr,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hcf,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hmp,ho,hp,hpb1,hpb2,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hcf,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hmp,ho,hp,hpb1,hpb2,hsf,hwr,hyd,hyy1,hzd0,hzz]
    ·rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hcf,hchg,hcr1,hdl,hep0,hg,hg1,hh,hm,hmp,ho,hpb2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hcf,hchg,hdl,he2_lo,hep0,hff,hg,hg1,hh,hloss,hmp,hp,hpb2,hpeq,hsc2,hsf,hwr,hyy0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       rcases hrg with hrg | hrg
       ·
        linarith only[hDeq,hH,hSeq,hVeq,ha,hchg,hcr1,hdeq,hdl,hep0,hg1,hloss,hp,hpeq,hratio,hrg,hsc2,hsf,hwr,hzd,hzz]
       ·
        linarith only[hDeq,hH,hSeq,hVeq,ha,hcf,hchg,hcr1,hdeq,hep0,hg1,hh,hloss,hmp,hp,hpb2,hpeq,hratio,hrg,hsc2,hsf,hwr,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hcf,hchgLo,hcr1,hdl,hep0,hg1,hh,hloss,hmp,hp,hpb2,hpeq,hsc2,hsf,hwr,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hcf,hchg,hdl,hep0,hg1,hh,hm,hmp,ho,hpb2,hsf,hwp,hwr,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hcf,hchg,hdl,he2_lo,hep0,hff,hg,hg1,hh,hloss,hmp,hp,hpb2,hpeq,hsc2,hsf,hwr,hyy0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hcf,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hmp,ho,hp,hpb2,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hcf,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hmp,ho,hp,hpb2,hsf,hwr,hyd,hyy1,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hcf,hchg,hdl,hep0,hg1,hh,hm,hmp,ho,hpb2,hsf,hwp,hwr,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hcf,hchg,hdl,he2_lo,hep0,hff,hg,hg1,hh,hloss,hmp,hp,hpb2,hpeq,hsc2,hsf,hwr,hyy0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hcf,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hmp,ho,hp,hpb2,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hcf,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hmp,ho,hp,hpb2,hsf,hwr,hyd,hyy1,hzd0,hzz]
-   ·have hpb_pos:1≤pb:=by (om955 hpb1 hpb2)
+   ·have hpb_pos:1≤pb:=by clear * - hpb1 hpb2;omega
     rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hcf,hchg,hcr1,hdl,hep0,hg1,hh,hloss,hmp,hpb2,hpb_pos,hpeq,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hcf,hchg,hcr1,hdl,hep0,hg1,hh,hloss,hmp,hpb2,hpb_pos,hpeq,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       rcases hrg with hrg | hrg
       ·
        linarith only[hDeq,hSeq,hVeq,ha,hchg,hcr1,hdeq,hdl,hep0,hg1,hh,hloss,hp,hpb2,hpb_pos,hpeq,hratio,hrg,hsc2,hsf,hwr,hzd,hzz]
       ·
        linarith only[hDeq,hH,hSeq,hVeq,hcf,hchg,hcr1,hdeq,hep0,hg1,hh,hloss,hmp,hpb2,hpb_pos,hpeq,hratio,hrg,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hcf,hchgLo,hcr1,hdl,hep0,hg1,hh,hloss,hmp,hpb2,hpb_pos,hpeq,hsc2,hsf,hwr,hzd,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hcf,hchg,hdl,hep0,hg1,hh,hloss,hmp,ho,hpb2,hpb_pos,hpeq,hsc2,hsf,hwp,hwr,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hcf,hchg,hdl,he2_lo,hep0,hg1,hh,hloss,hmp,hpb2,hpb_pos,hpeq,hsc2,hsf,hwp,hwr,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hh,ho,hp,hpb2,hpb_pos,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hh,ho,hp,hpb2,hpb_pos,hsf,hwr,hyd,hyy1,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hcf,hchg,hcr2,hdl,hep0,hg1,hh,hloss,hmp,hpb2,hpb_pos,hpeq,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hcf,hchg,hcr2,hdl,hep0,hg1,hh,hloss,hmp,hpb2,hpb_pos,hpeq,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hh,ho,hp,hpb2,hpb_pos,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hh,ho,hp,hpb2,hpb_pos,hsf,hwr,hyd,hyy1,hzd0,hzz]
 private theorem uCVy
   (a h o g g1 yd zd P wp m yy zz e2 th k kr loss R fw x Vv sc ep pb:ℤ)
@@ -466,352 +465,352 @@ private theorem uCVy
    ·rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hchg,hcr1,hep0,hg,hg1,hm,ho,hpl,hres,hsf,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hchg,he2_lo,hloss,hpeq,hres,hsc2,hsf,hwp,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hchgLo,he2_lo,hg1,hloss,hpeq,hres,hsc2,hsf,hwp,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hchg,hep0,hg1,hm,ho,hpl,hres,hsf,hwp,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep1,hff,hg1,hpb1,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep1,hff,hg1,hpb1,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hchg,hep0,hg1,hm,ho,hpl,hres,hsf,hwp,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep1,hff,hg1,hpb1,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep1,hff,hg1,hpb1,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
    ·rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,ha,hchg,hcr1,hdl,hep0,hg,hg1,hm,ho,hpl,hsf,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hchg,hcr1,he2_lo,hep0,hff,hloss,hm,hpb1,hpeq,hres,hsc2,hsf,hwr,hyy0,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hchgLo,hcr1,he2_lo,hep0,hff,hg1,hloss,hm,hpb1,hpeq,hres,hsc2,hsf,hwr,hyy0,hzd,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,ha,hchg,hdl,hep0,hg1,hm,ho,hpl,hsf,hwp,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hchg,hcr1,he2_lo,hep0,hg1,hm,hpl,hres,hyd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hchgLo,hcr1,he2_lo,hep0,hg1,hm,hpl,hres,hyd,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,ha,hchg,hcr2,hdl,hep0,hg,hg1,hm,ho,hpl,hsf,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hchg,hcr1,hcr2,he2_lo,hep0,hg1,hm,hpl,hres,hyd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hchgLo,hcr1,hcr2,he2_lo,hep0,hg1,hm,hpl,hres,hyd,hzz]
-   ·have hpb_pos:1≤pb:=by (om955 hpb1 hpb2)
+   ·have hpb_pos:1≤pb:=by clear * - hpb1 hpb2;omega
     rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hchg,hcr1,hep0,hff,hg1,hm,ho,hpb2,hpb_pos,hpl,hres,hsf,hwr,hyy0,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hchg,hcr1,he2_lo,hep0,hff,hloss,hm,hpb2,hpb_pos,hpeq,hres,hsc2,hsf,hwr,hyy0,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hchgLo,hcr1,he2_lo,hep0,hff,hg1,hloss,hm,hpb2,hpb_pos,hpeq,hres,hsc2,hsf,hwr,hyy0,hzd,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,ha,hchg,hdl,hep0,hg1,hm,ho,hpl,hsf,hwp,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hchg,hcr1,he2_lo,hep0,hg1,hm,hpl,hres,hyd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hchgLo,hcr1,he2_lo,hep0,hg1,hm,hpl,hres,hyd,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,ha,hchg,hcr2,hdl,hep0,hff,hg1,hm,ho,hpb2,hpb_pos,hpl,hsf,hwr,hyy0,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hchg,hcr1,hcr2,he2_lo,hep0,hg1,hm,hpl,hres,hyd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hchgLo,hcr1,hcr2,he2_lo,hep0,hg1,hm,hpl,hres,hyd,hzz]
   ·rcases hpb with ⟨hpb1,hpb2⟩ | ⟨hpb1,hpb2⟩ | ⟨hpb1,hpb2⟩
    ·rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hchg,hcr1,hg,hg1,ho,hp,hres,hsc1,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hchg,hcr1,hg1,hloss,hm,hp,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hchgLo,hcr1,hg1,hloss,hm,hp,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hchg,hg,hg1,ho,hp,hres,hsc1,hsf,hwp,hwr,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep1,hff,hg1,hp,hpb1,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep1,hff,hg1,hp,hpb1,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hchg,hg,hg1,ho,hp,hres,hsc1,hsf,hwp,hwr,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep1,hff,hg1,hp,hpb1,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep1,hff,hg1,hp,hpb1,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
    ·rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,ha,hchg,hcr1,hdl,hep0,hg1_0,hloss,hm,hp,hpeq,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hchg,hcr1,hg1,hloss,hm,hp,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hchgLo,hcr1,hg1,hloss,hm,hp,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hdl,hep0,hloss,hm,ho,hpeq,hsc2,hsf,hwp,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,he2_lo,hep0,hg1,hp,hsc1,hsf,hwr,hyd,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,he2_lo,hep0,hg1,hp,hsc1,hsf,hwr,hyd,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hdl,hep0,hloss,hm,ho,hpeq,hsc2,hsf,hwp,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,he2_lo,hep0,hg1,hp,hsc1,hsf,hwr,hyd,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,he2_lo,hep0,hg1,hp,hsc1,hsf,hwr,hyd,hzd0,hzz]
-   ·have hpb_pos:1≤pb:=by (om955 hpb1 hpb2)
+   ·have hpb_pos:1≤pb:=by clear * - hpb1 hpb2;omega
     rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,ha,hchg,hcr1,hdl,hep0,hff,hg1,hm,ho,hp,hpb2,hpb_pos,hsf,hwr,hyy0,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hchg,hcr1,hg1,hloss,hm,hp,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hchgLo,hcr1,hg1,hloss,hm,hp,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,ha,hchg,hdl,hep0,hff,hg1,hm,ho,hp,hpb2,hpb_pos,hsf,hwp,hyy0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,he2_lo,hep0,hg1,hp,hsc1,hsf,hwr,hyd,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,he2_lo,hep0,hg1,hp,hsc1,hsf,hwr,hyd,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,ha,hchg,hcr2,hdl,hep0,hff,hg1,hm,ho,hp,hpb2,hpb_pos,hsf,hwr,hyy0,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,he2_lo,hep0,hg1,hp,hsc1,hsf,hwr,hyd,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,he2_lo,hep0,hg1,hp,hsc1,hsf,hwr,hyd,hzd0,hzz]
  ·rcases hpe with ⟨hp,hpl⟩ | hp
   ·rcases hpb with ⟨hpb1,hpb2⟩ | ⟨hpb1,hpb2⟩ | ⟨hpb1,hpb2⟩
    ·rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hchg,hcr1,hep0,hg,hg1,hm,ho,hpl,hres,hsf,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hcr1,hdl,he2_lo,hep0,hloss,hp,hpeq,hsc2,hsf,hwp,hwr,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchgLo,hcr1,hdl,he2_lo,hep0,hg1,hloss,hp,hpeq,hsc2,hsf,hwp,hwr,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hchg,hep0,hg1,hm,ho,hpl,hres,hsf,hwp,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep1,hff,hg1,hp,hpb1,hpl,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep1,hff,hg1,hp,hpb1,hpl,hsf,hwr,hyd,hyy1,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hchg,hep0,hg1,hm,ho,hpl,hres,hsf,hwp,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep1,hff,hg1,hp,hpb1,hpl,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep1,hff,hg1,hp,hpb1,hpl,hsf,hwr,hyd,hyy1,hzd0,hzz]
    ·rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hchg,hcr1,hep0,hg,hg1,hloss,ho,hpeq,hpl,hres,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,ha,hchg,hcr1,hdl,he2_lo,hep0,hff,hloss,hp,hpb1,hpeq,hsc2,hsf,hwr,hyy0,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hdl,he2_lo,hep0,hff,hg1,hloss,hp,hpb1,hpeq,hsc2,hsf,hwr,hyy0,hzd,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hchg,hep0,hg,hg1,hloss,ho,hpeq,hpl,hres,hsc2,hsf,hwp,hwr,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,he2_lo,hep0,hg1,hpl,hsc1,hsf,hwr,hyd,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,he2_lo,hep0,hg1,hpl,hsc1,hsf,hwr,hyd,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hchg,hep0,hg,hg1,hloss,ho,hpeq,hpl,hres,hsc2,hsf,hwp,hwr,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,he2_lo,hep0,hg1,hpl,hsc1,hsf,hwr,hyd,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,he2_lo,hep0,hg1,hpl,hsc1,hsf,hwr,hyd,hzd0,hzz]
-   ·have hpb_pos:1≤pb:=by (om955 hpb1 hpb2)
+   ·have hpb_pos:1≤pb:=by clear * - hpb1 hpb2;omega
     rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,ha,hchg,hcr1,hdl,hep0,hff,hg1,ho,hpb2,hpb_pos,hpl,hsc1,hsf,hwr,hyy0,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,ha,hchg,hcr1,hdl,he2_lo,hep0,hff,hloss,hp,hpb2,hpb_pos,hpeq,hsc2,hsf,hwr,hyy0,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hdl,he2_lo,hep0,hff,hg1,hloss,hp,hpb2,hpb_pos,hpeq,hsc2,hsf,hwr,hyy0,hzd,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,ha,hchg,hdl,hep0,hff,hg1,ho,hpb2,hpb_pos,hpl,hsc1,hsf,hwp,hyy0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,he2_lo,hep0,hg1,hpl,hsc1,hsf,hwr,hyd,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,he2_lo,hep0,hg1,hpl,hsc1,hsf,hwr,hyd,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,ha,hchg,hcr2,hdl,hep0,hff,hg1,ho,hpb2,hpb_pos,hpl,hsc1,hsf,hwr,hyy0,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,he2_lo,hep0,hg1,hpl,hsc1,hsf,hwr,hyd,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,he2_lo,hep0,hg1,hpl,hsc1,hsf,hwr,hyd,hzd0,hzz]
   ·rcases hpb with ⟨hpb1,hpb2⟩ | ⟨hpb1,hpb2⟩ | ⟨hpb1,hpb2⟩
    ·rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hchg,hcr1,hg,hg1,hmcap,ho,hp,hres,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       rcases hrg with hrg | hrg
       ·
        rcases hyy with hyy | hyy
        ·rcases hep with hep | hep
         ·
-         exfalso;(om955 ha hep hp hsf hwr hzz)
+         exfalso;clear * - ha hep hp hsf hwr hzz;omega
         ·
          linarith only[hDeq,hH,hSeq,hVeq,ha,hchg,hcr1,hdeq,hdl,hep,hg1,hloss,hp,hpeq,hratio,hrg,hsc2,hsf,hwr,hzd,hzz]
        ·rcases hep with hep | hep
         ·
-         exfalso;(om955 ha hep hp hsf hwr hzz)
+         exfalso;clear * - ha hep hp hsf hwr hzz;omega
         ·
          linarith only[hDeq,hH,hSeq,hVeq,ha,hchg,hcr1,hdeq,hdl,hep,hg1,hloss,hp,hpeq,hratio,hrg,hsc2,hsf,hwr,hzd,hzz]
       ·
        linarith only[hDeq,hH,hSeq,hVeq,ha,hcf,hchg,hcr1,hdeq,hg1,hloss,hmp,hp,hpb2,hpeq,hratio,hrg,hsc2,hsf,hwr,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hcf,hchgLo,hcr1,hdl,hep0,hg1,hloss,hmp,hp,hpb2,hpeq,hsc2,hsf,hwr,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hchg,hdl,hep0,hg1,hmcap,ho,hp,hres,hsf,hwp,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hcf,hchg,hcr1,hcr2,hdl,he2_lo,hep0,hg1,hmp,hp,hpb2,hsf,hwr,hyd,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hcf,hchgLo,hcr1,hcr2,hdl,he2_lo,hep0,hg1,hmp,hp,hpb2,hsf,hwr,hyd,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hchg,hdl,hep0,hg1,hmcap,ho,hp,hres,hsf,hwp,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hcf,hchg,hcr1,hcr2,hdl,he2_lo,hep0,hg1,hmp,hp,hpb2,hsf,hwr,hyd,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hcf,hchgLo,hcr1,hcr2,hdl,he2_lo,hep0,hg1,hmp,hp,hpb2,hsf,hwr,hyd,hzd0,hzz]
    ·rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,ha,hchg,hcr1,hdl,hep0,hg,hg1,hmcap,ho,hp,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       rcases hrg with hrg | hrg
       ·
        rcases hyy with hyy | hyy
        ·rcases hep with hep | hep
         ·
-         exfalso;(om955 ha hep hp hsf hwr hzz)
+         exfalso;clear * - ha hep hp hsf hwr hzz;omega
         ·
          linarith only[hDeq,hSeq,hVeq,ha,hchg,hcr1,hdeq,hdl,he2_lo,hep,hff,hg1,hloss,hp,hpb1,hpeq,hratio,hrg,hsc2,hsf,hwr,hyy,hzd,hzz]
        ·rcases hep with hep | hep
         ·
-         exfalso;(om955 ha hep hp hsf hwr hzz)
+         exfalso;clear * - ha hep hp hsf hwr hzz;omega
         ·
          linarith only[hDeq,hSeq,hVeq,ha,hchg,hcr1,hdeq,hdl,he2_lo,hep,hff,hg1,hloss,hp,hpb1,hpeq,hratio,hrg,hsc2,hsf,hwr,hyy,hzd,hzz]
       ·
        linarith only[hDeq,hH,hSeq,hVeq,ha,hchg,hcr1,hdeq,he2_lo,hep0,hff,hg1,hloss,hp,hpb1,hpeq,hratio,hrg,hsc2,hsf,hwr,hyy0,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hdl,he2_lo,hep0,hff,hg1,hloss,hp,hpb1,hpeq,hsc2,hsf,hwr,hyy0,hzd,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,ha,hchg,hdl,hep0,hg,hg1,hmcap,ho,hp,hsf,hwp,hwr,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,he2_lo,hep0,hff,hg1,hp,hpb1,hsf,hwr,hyd,hyy0,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,he2_lo,hep0,hff,hg1,hp,hpb1,hsf,hwr,hyd,hyy0,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,ha,hchg,hdl,hep0,hg,hg1,hmcap,ho,hp,hsf,hwp,hwr,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,he2_lo,hep0,hff,hg1,hp,hpb1,hsf,hwr,hyd,hyy0,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,he2_lo,hep0,hff,hg1,hp,hpb1,hsf,hwr,hyd,hyy0,hzd0,hzz]
-   ·have hpb_pos:1≤pb:=by (om955 hpb1 hpb2)
+   ·have hpb_pos:1≤pb:=by clear * - hpb1 hpb2;omega
     rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,ha,hchg,hcr1,hdl,hep0,hff,hg1,ho,hp,hpb2,hpb_pos,hsc1,hsf,hwr,hyy0,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       rcases hrg with hrg | hrg
       ·
        rcases hyy with hyy | hyy
        ·rcases hep with hep | hep
         ·
-         exfalso;(om955 ha hep hp hsf hwr hzz)
+         exfalso;clear * - ha hep hp hsf hwr hzz;omega
         ·
          linarith only[hDeq,hSeq,hVeq,ha,hchg,hcr1,hdeq,hdl,he2_lo,hep,hff,hg1,hloss,hp,hpb2,hpb_pos,hpeq,hratio,hrg,hsc2,hsf,hwr,hyy,hzd,hzz]
        ·rcases hep with hep | hep
         ·
-         exfalso;(om955 ha hep hp hsf hwr hzz)
+         exfalso;clear * - ha hep hp hsf hwr hzz;omega
         ·
          linarith only[hDeq,hSeq,hVeq,ha,hchg,hcr1,hdeq,hdl,he2_lo,hep,hff,hg1,hloss,hp,hpb2,hpb_pos,hpeq,hratio,hrg,hsc2,hsf,hwr,hyy,hzd,hzz]
       ·
        linarith only[hDeq,hH,hSeq,hVeq,ha,hchg,hcr1,hdeq,he2_lo,hep0,hff,hg1,hloss,hp,hpb2,hpb_pos,hpeq,hratio,hrg,hsc2,hsf,hwr,hyy0,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hdl,he2_lo,hep0,hff,hg1,hloss,hp,hpb2,hpb_pos,hpeq,hsc2,hsf,hwr,hyy0,hzd,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,ha,hchg,hdl,hep0,hff,hg1,ho,hp,hpb2,hpb_pos,hsc1,hsf,hwp,hyy0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,he2_lo,hep0,hff,hg1,hp,hpb2,hpb_pos,hsf,hwr,hyd,hyy0,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,he2_lo,hep0,hff,hg1,hp,hpb2,hpb_pos,hsf,hwr,hyd,hyy0,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,ha,hchg,hcr2,hdl,hep0,hff,hg1,ho,hp,hpb2,hpb_pos,hsc1,hsf,hwr,hyy0,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,he2_lo,hep0,hff,hg1,hp,hpb2,hpb_pos,hsf,hwr,hyd,hyy0,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,he2_lo,hep0,hff,hg1,hp,hpb2,hpb_pos,hsf,hwr,hyd,hyy0,hzd0,hzz]
 private theorem uCVw
   (a h o g g1 yd zd P wp m yy zz e2 th k kr loss R fw x Vv sc ep pb:ℤ)
@@ -845,241 +844,241 @@ private theorem uCVw
    ·rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,ha,hchg,hcr1,hdl,hep0,hff,hg,hh,hloss,hm,hpeq,hsc2,hsf,hyy1,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hdl,he2_lo,hep0,hloss,hm,hpeq,hsc2,hsf,hwp,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchgLo,hdl,he2_lo,hep0,hg1,hloss,hm,hpeq,hsc2,hsf,hwp,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,ha,hchg,hdl,hep0,hff,hh,hloss,hm,hpeq,hsc2,hsf,hwp,hyy1,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep1,hff,hg1,hpb1,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep1,hff,hg1,hpb1,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,ha,hchg,hdl,hep0,hff,hh,hloss,hm,hpeq,hsc2,hsf,hwp,hyy1,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep1,hff,hg1,hpb1,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep1,hff,hg1,hpb1,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
    ·rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hcr1,hdl,hep0,hg,hloss,hm,ho,hpeq,hsc2,hsf,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hdl,he2_lo,hep0,hloss,hm,hpeq,hsc2,hsf,hwp,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchgLo,hdl,he2_lo,hep0,hg1,hloss,hm,hpeq,hsc2,hsf,hwp,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hdl,hep0,hloss,hm,ho,hpeq,hsc2,hsf,hwp,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,hchg,hcr1,he2_lo,hff,hg1,hh,hloss,hpeq,hres,hsc2,hsf,hyd,hyy1,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,hchgLo,hcr1,he2_lo,hff,hg1,hh,hloss,hpeq,hres,hsc2,hsf,hyd,hyy1,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hcr2,hdl,hep0,hg,hloss,hm,ho,hpeq,hsc2,hsf,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,hchg,hcr1,hcr2,he2_lo,hff,hg1,hh,hloss,hpeq,hres,hsc2,hsf,hyd,hyy1,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,hchgLo,hcr1,hcr2,he2_lo,hff,hg1,hh,hloss,hpeq,hres,hsc2,hsf,hyd,hyy1,hzz]
-   ·have hpb_pos:1≤pb:=by (om955 hpb1 hpb2)
+   ·have hpb_pos:1≤pb:=by clear * - hpb1 hpb2;omega
     rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hcr1,hdl,hep0,hh,hloss,hm,hpb2,hpb_pos,hpeq,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hdl,he2_lo,hep0,hloss,hm,hpeq,hsc2,hsf,hwp,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchgLo,hdl,he2_lo,hep0,hg1,hloss,hm,hpeq,hsc2,hsf,hwp,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hdl,hep0,hloss,hm,ho,hpeq,hsc2,hsf,hwp,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,hchg,hcr1,he2_lo,hff,hg1,hh,hloss,hpeq,hres,hsc2,hsf,hyd,hyy1,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,hchgLo,hcr1,he2_lo,hff,hg1,hh,hloss,hpeq,hres,hsc2,hsf,hyd,hyy1,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hcr2,hdl,hep0,hh,hloss,hm,hpb2,hpb_pos,hpeq,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,hchg,hcr1,hcr2,he2_lo,hff,hg1,hh,hloss,hpeq,hres,hsc2,hsf,hyd,hyy1,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,hchgLo,hcr1,hcr2,he2_lo,hff,hg1,hh,hloss,hpeq,hres,hsc2,hsf,hyd,hyy1,hzz]
   ·rcases hpb with ⟨hpb1,hpb2⟩ | ⟨hpb1,hpb2⟩ | ⟨hpb1,hpb2⟩
    ·rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hchg,hcr1,hg1_0,hloss,hm,hp,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hchg,hcr1,hg1,hloss,hm,hp,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hchgLo,hcr1,hg1,hloss,hm,hp,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,ha,hcf,hchg,hdl,hep0,hloss,hm,hmp,hp,hpb2,hpeq,hsc2,hsf,hwr,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep1,hff,hg1,hp,hpb1,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep1,hff,hg1,hp,hpb1,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,ha,hchg,hcr2,hdl,hep0,hg1_0,hloss,hm,hp,hpeq,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep1,hff,hg1,hp,hpb1,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep1,hff,hg1,hp,hpb1,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
    ·rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hchg,hcr1,hg1_0,hloss,hm,hp,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hchg,hcr1,hg1,hloss,hm,hp,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hchgLo,hcr1,hg1,hloss,hm,hp,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,ha,hchg,hdl,hep0,hff,hh,hloss,hm,hpeq,hsc2,hsf,hwp,hyy1,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchg,hcr1,hcr2,hdl,he2_lo,hep0,hff,hg1,hh,hp,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchgLo,hcr1,hcr2,hdl,he2_lo,hep0,hff,hg1,hh,hp,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hchg,hcr2,hg1_0,hloss,hm,hp,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchg,hcr1,hcr2,hdl,he2_lo,hep0,hff,hg1,hh,hp,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchgLo,hcr1,hcr2,hdl,he2_lo,hep0,hff,hg1,hh,hp,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-   ·have hpb_pos:1≤pb:=by (om955 hpb1 hpb2)
+   ·have hpb_pos:1≤pb:=by clear * - hpb1 hpb2;omega
     rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,hchg,hcr1,hep0,hg1_0,hh,hloss,hm,hp,hpb2,hpb_pos,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hchg,hcr1,hg1,hloss,hm,hp,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hchgLo,hcr1,hg1,hloss,hm,hp,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,ha,hchg,hdl,hep0,hff,hg1,hh,hm,hp,hpb2,hpb_pos,hsf,hwp,hyy1,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchg,hcr1,hcr2,hdl,he2_lo,hep0,hff,hg1,hh,hp,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchgLo,hcr1,hcr2,hdl,he2_lo,hep0,hff,hg1,hh,hp,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,hchg,hcr2,hep0,hg1_0,hh,hloss,hm,hp,hpb2,hpb_pos,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchg,hcr1,hcr2,hdl,he2_lo,hep0,hff,hg1,hh,hp,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchgLo,hcr1,hcr2,hdl,he2_lo,hep0,hff,hg1,hh,hp,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
  ·rcases hpe with ⟨hp,hpl⟩ | hp
   ·rcases hpb with ⟨hpb1,hpb2⟩ | ⟨hpb1,hpb2⟩ | ⟨hpb1,hpb2⟩
    ·rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,ha,hchg,hcr1,hdl,hep0,hff,hg,hh,hloss,hp,hpeq,hsc2,hsf,hwr,hyy1,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hcr1,hdl,he2_lo,hep0,hloss,hp,hpeq,hsc2,hsf,hwp,hwr,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchgLo,hcr1,hdl,he2_lo,hep0,hg1,hloss,hp,hpeq,hsc2,hsf,hwp,hwr,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,ha,hchg,hdl,hep0,hff,hh,hloss,hmcap,hp,hpeq,hsc2,hsf,hwp,hyy1,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep1,hff,hg1,hp,hpb1,hpl,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep1,hff,hg1,hp,hpb1,hpl,hsf,hwr,hyd,hyy1,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,ha,hchg,hdl,hep0,hff,hh,hloss,hmcap,hp,hpeq,hsc2,hsf,hwp,hyy1,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep1,hff,hg1,hp,hpb1,hpl,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep1,hff,hg1,hp,hpb1,hpl,hsf,hwr,hyd,hyy1,hzd0,hzz]
    ·rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hcr1,hdl,hep0,hg,hloss,ho,hp,hpeq,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hcr1,hdl,he2_lo,hep0,hloss,hp,hpeq,hsc2,hsf,hwp,hwr,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchgLo,hcr1,hdl,he2_lo,hep0,hg1,hloss,hp,hpeq,hsc2,hsf,hwp,hwr,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hdl,hep0,hg,hloss,ho,hp,hpeq,hsc2,hsf,hwp,hwr,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchg,hcr1,hcr2,hdl,he2_lo,hep0,hff,hg1,hh,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchgLo,hcr1,hcr2,hdl,he2_lo,hep0,hff,hg1,hh,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hdl,hep0,hg,hloss,ho,hp,hpeq,hsc2,hsf,hwp,hwr,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchg,hcr1,hcr2,hdl,he2_lo,hep0,hff,hg1,hh,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchgLo,hcr1,hcr2,hdl,he2_lo,hep0,hff,hg1,hh,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-   ·have hpb_pos:1≤pb:=by (om955 hpb1 hpb2)
+   ·have hpb_pos:1≤pb:=by clear * - hpb1 hpb2;omega
     rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hcr1,hdl,hep0,hh,hloss,hp,hpb2,hpb_pos,hpeq,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hcr1,hdl,hep0,hh,hloss,hp,hpb2,hpb_pos,hpeq,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchgLo,hcr1,hdl,hep0,hg1,hh,hloss,hp,hpb2,hpb_pos,hpeq,hsc2,hsf,hwr,hzd,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hdl,hep0,hff,hg1,hh,hloss,ho,hpb2,hpb_pos,hpeq,hpl,hsc2,hsf,hwp,hyy1,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchg,hcr1,hcr2,hdl,he2_lo,hep0,hff,hg1,hh,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchgLo,hcr1,hcr2,hdl,he2_lo,hep0,hff,hg1,hh,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hcr2,hdl,hep0,hh,hloss,hp,hpb2,hpb_pos,hpeq,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchg,hcr1,hcr2,hdl,he2_lo,hep0,hff,hg1,hh,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchgLo,hcr1,hcr2,hdl,he2_lo,hep0,hff,hg1,hh,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
   ·rcases hpb with ⟨hpb1,hpb2⟩ | ⟨hpb1,hpb2⟩ | ⟨hpb1,hpb2⟩
    ·rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hcf,hchg,hg1,hloss,hmcap,hmp,hp,hpb2,hpeq,hres,hsc2,hsf,hwr,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       rcases hrg with hrg | hrg
       ·
        rcases hyy with hyy | hyy
@@ -1107,30 +1106,30 @@ private theorem uCVw
          linarith only[hDeq,hH,hSeq,hVeq,ha,hchg,hcr1,hdeq,hdl,hep,hg1,hloss,hp,hpeq,hratio,hrg,hsc2,hsf,hwr,hzd,hzz]
       ·
        linarith only[hDeq,hH,hSeq,hVeq,ha,hcf,hchg,hcr1,hdeq,hg1,hloss,hmp,hp,hpb2,hpeq,hratio,hrg,hsc2,hsf,hwr,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hcf,hchgLo,hcr1,hdl,hep0,hg1,hloss,hmp,hp,hpb2,hpeq,hsc2,hsf,hwr,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hcf,hchg,hg1,hloss,hmcap,hmp,hp,hpb2,hpeq,hres,hsc2,hsf,hwr,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hcf,hchg,hcr1,hcr2,hdl,he2_lo,hep0,hff,hg1,hmp,hp,hpb1,hpb2,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hcf,hchgLo,hcr1,hcr2,hdl,he2_lo,hep0,hff,hg1,hmp,hp,hpb1,hpb2,hwr,hyd,hyy1,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hcf,hchg,hg1,hloss,hmcap,hmp,hp,hpb2,hpeq,hres,hsc2,hsf,hwr,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hcf,hchg,hcr1,hcr2,hdl,he2_lo,hep0,hff,hg1,hmp,hp,hpb1,hpb2,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hcf,hchgLo,hcr1,hcr2,hdl,he2_lo,hep0,hff,hg1,hmp,hp,hpb1,hpb2,hwr,hyd,hyy1,hzd0,hzz]
    ·rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hcf,hchg,hdl,hep0,hg1,hh,hloss,hmp,hp,hpb2,hpeq,hres,hsc2,hsf,hwr,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       rcases hrg with hrg | hrg
       ·
        rcases hyy with hyy | hyy
@@ -1151,53 +1150,53 @@ private theorem uCVw
         linarith only[hDeq,hSeq,hVeq,ha,hchg,hcr1,hdeq,hdl,he2_lo,hep0,hff,hg1,hloss,hp,hpb1,hpeq,hratio,hrg,hsc2,hsf,hwr,hyy,hzd,hzz]
       ·
        linarith only[hDeq,hH,hSeq,hVeq,hcf,hchg,hcr1,hdeq,he2_lo,hep0,hff,hg1,hh,hloss,hmp,hp,hpb2,hpeq,hratio,hrg,hsc2,hsf,hwr,hyy0,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hcf,hchgLo,hcr1,hdl,he2_lo,hep0,hff,hg1,hh,hloss,hmp,hp,hpb2,hpeq,hsc2,hsf,hwr,hyy0,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hcf,hchg,hdl,hep0,hg1,hh,hloss,hmp,hp,hpb2,hpeq,hres,hsc2,hsf,hwr,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hcf,hchg,hcr1,hcr2,hdl,he2_lo,hep0,hff,hg1,hh,hmp,hp,hpb2,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hcf,hchgLo,hcr1,hcr2,hdl,he2_lo,hep0,hff,hg1,hh,hmp,hp,hpb2,hsf,hwr,hyd,hyy1,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hcf,hchg,hdl,hep0,hg1,hh,hloss,hmp,hp,hpb2,hpeq,hres,hsc2,hsf,hwr,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hcf,hchg,hcr1,hcr2,hdl,he2_lo,hep0,hff,hg1,hh,hmp,hp,hpb2,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hcf,hchgLo,hcr1,hcr2,hdl,he2_lo,hep0,hff,hg1,hh,hmp,hp,hpb2,hsf,hwr,hyd,hyy1,hzd0,hzz]
-   ·have hpb_pos:1≤pb:=by (om955 hpb1 hpb2)
+   ·have hpb_pos:1≤pb:=by clear * - hpb1 hpb2;omega
     rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hcf,hchg,hcr1,hdl,hep0,hg1,hh,hloss,hmp,hpb2,hpb_pos,hpeq,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       rcases hrg with hrg | hrg
       ·
        linarith only[hDeq,hSeq,hVeq,ha,hchg,hcr1,hdeq,hdl,he2_lo,hep0,hff,hg1,hloss,hp,hpb2,hpb_pos,hpeq,hratio,hrg,hsc2,hsf,hwr,hyy0,hzd,hzz]
       ·
        linarith only[hDeq,hH,hSeq,hVeq,hcf,hchg,hcr1,hdeq,hep0,hg1,hh,hloss,hmp,hpb2,hpb_pos,hpeq,hratio,hrg,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hcf,hchgLo,hcr1,hdl,hep0,hg1,hh,hloss,hmp,hpb2,hpb_pos,hpeq,hsc2,hsf,hwr,hzd,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,ha,hchg,hdl,hep0,hff,hg1,hh,hloss,hp,hpb2,hpb_pos,hpeq,hsc2,hsf,hwp,hyy1,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hcf,hchg,hcr1,hcr2,hdl,he2_lo,hep0,hff,hg1,hh,hmp,hp,hpb2,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hcf,hchgLo,hcr1,hcr2,hdl,he2_lo,hep0,hff,hg1,hh,hmp,hp,hpb2,hsf,hwr,hyd,hyy1,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hcf,hchg,hcr2,hdl,hep0,hg1,hh,hloss,hmp,hpb2,hpb_pos,hpeq,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hcf,hchg,hcr1,hcr2,hdl,he2_lo,hep0,hff,hg1,hh,hmp,hp,hpb2,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hcf,hchgLo,hcr1,hcr2,hdl,he2_lo,hep0,hff,hg1,hh,hmp,hp,hpb2,hsf,hwr,hyd,hyy1,hzd0,hzz]
 private theorem uCV0
   (a h o g g1 yd zd P wp m yy zz e2 th k kr loss R fw x Vv sc ep pb:ℤ)
@@ -1231,323 +1230,323 @@ private theorem uCV0
    ·rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hchg,hcr1,hep0,hff,hg,hg1,hh,hm,hpl,hres,hsf,hyy1,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hchg,he2_lo,hloss,hpeq,hres,hsc2,hsf,hwp,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hchgLo,he2_lo,hg1,hloss,hpeq,hres,hsc2,hsf,hwp,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hchg,hep0,hff,hg1,hh,hm,hpl,hres,hsf,hwp,hyy1,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep1,hff,hg1,hpb1,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep1,hff,hg1,hpb1,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hchg,hep0,hff,hg1,hh,hm,hpl,hres,hsf,hwp,hyy1,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep1,hff,hg1,hpb1,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep1,hff,hg1,hpb1,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
    ·rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hchg,hcr1,hep0,hg1,hh,hm,hpb1,hpl,hres,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hchg,hcr1,hep0,hh,hloss,hm,hpb1,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hchgLo,hcr1,hep0,hg1,hh,hloss,hm,hpb1,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hcf,hchg,hep0,hff,hg1,hh,hm,hmp,hpb2,hres,hsf,hwp,hwr,hyy1,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hchg,hcr1,hff,hg1,hh,hloss,hpeq,hres,hsc2,hsf,hyd,hyy1,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hchgLo,hcr1,hff,hg1,hh,hloss,hpeq,hres,hsc2,hsf,hyd,hyy1,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hchg,hcr2,hep0,hg1,hh,hm,hpb1,hpl,hres,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hchg,hcr1,hcr2,hff,hg1,hh,hloss,hpeq,hres,hsc2,hsf,hyd,hyy1,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hchgLo,hcr1,hcr2,hff,hg1,hh,hloss,hpeq,hres,hsc2,hsf,hyd,hyy1,hzz]
-   ·have hpb_pos:1≤pb:=by (om955 hpb1 hpb2)
+   ·have hpb_pos:1≤pb:=by clear * - hpb1 hpb2;omega
     rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hchg,hcr1,hep0,hg1,hh,hm,hpb2,hpb_pos,hpl,hres,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hchg,hcr1,hep0,hh,hloss,hm,hpb2,hpb_pos,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hchgLo,hcr1,hep0,hg1,hh,hloss,hm,hpb2,hpb_pos,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hchg,hff,hh,hloss,hpeq,hres,hsc2,hsf,hwp,hyy1,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hchg,hcr1,hff,hg1,hh,hloss,hpeq,hres,hsc2,hsf,hyd,hyy1,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hchgLo,hcr1,hff,hg1,hh,hloss,hpeq,hres,hsc2,hsf,hyd,hyy1,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hchg,hcr2,hep0,hg1,hh,hm,hpb2,hpb_pos,hpl,hres,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hchg,hcr1,hcr2,hff,hg1,hh,hloss,hpeq,hres,hsc2,hsf,hyd,hyy1,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hchgLo,hcr1,hcr2,hff,hg1,hh,hloss,hpeq,hres,hsc2,hsf,hyd,hyy1,hzz]
   ·rcases hpb with ⟨hpb1,hpb2⟩ | ⟨hpb1,hpb2⟩ | ⟨hpb1,hpb2⟩
    ·rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hchg,hcr1,hff,hg,hg1,hh,hp,hres,hsc1,hsf,hwr,hyy1,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hchg,hcr1,hg1,hloss,hm,hp,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hchgLo,hcr1,hg1,hloss,hm,hp,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hchg,hff,hg,hg1,hh,hp,hres,hsc1,hsf,hwp,hwr,hyy1,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep1,hff,hg1,hp,hpb1,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep1,hff,hg1,hp,hpb1,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hchg,hff,hg,hg1,hh,hp,hres,hsc1,hsf,hwp,hwr,hyy1,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep1,hff,hg1,hp,hpb1,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep1,hff,hg1,hp,hpb1,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
    ·rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hchg,hcr1,hep0,hg1,hh,hm,hp,hpb1,hres,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hchg,hcr1,hg1,hloss,hm,hp,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hchgLo,hcr1,hg1,hloss,hm,hp,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hcf,hchg,hep0,hff,hg1,hh,hmp,hp,hpb1,hpb2,hres,hsf,hwp,hwr,hyy1,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hp,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hp,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hchg,hcr2,hep0,hg1,hh,hm,hp,hpb1,hres,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hp,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hp,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-   ·have hpb_pos:1≤pb:=by (om955 hpb1 hpb2)
+   ·have hpb_pos:1≤pb:=by clear * - hpb1 hpb2;omega
     rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hchg,hcr1,hep0,hg1,hh,hm,hp,hpb2,hpb_pos,hres,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hchg,hcr1,hg1,hloss,hm,hp,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hchgLo,hcr1,hg1,hloss,hm,hp,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hchg,hep0,hff,hg1,hh,hp,hpb2,hpb_pos,hres,hsc1,hsf,hwp,hyy1,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hp,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hp,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hchg,hcr2,hep0,hg1,hh,hm,hp,hpb2,hpb_pos,hres,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hp,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hp,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
  ·rcases hpe with ⟨hp,hpl⟩ | hp
   ·rcases hpb with ⟨hpb1,hpb2⟩ | ⟨hpb1,hpb2⟩ | ⟨hpb1,hpb2⟩
    ·rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hchg,hcr1,hep0,hff,hg,hg1,hh,hpl,hres,hsc1,hsf,hwr,hyy1,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       have h_rd:(3:ℤ)*(11*(g1-R)-(3*k+30*x+6*zz+3*chg))≤(3:ℤ)*(-13)+1:=by linarith only[hDeq,hSeq,ha,hchg,hcr1,he2_lo,hep0,hloss,hp,hpeq,hres,hsc2,hsf,hwp,hwr,hzd,hzz]
-      (om955 h_rd)
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+      clear * - h_rd;omega
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hchgLo,hcr1,he2_lo,hep0,hg1,hloss,hp,hpeq,hres,hsc2,hsf,hwp,hwr,hzd,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hchg,hep0,hff,hg,hg1,hh,hpl,hres,hsc1,hsf,hwp,hwr,hyy1,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep1,hff,hg1,hp,hpb1,hpl,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep1,hff,hg1,hp,hpb1,hpl,hsf,hwr,hyd,hyy1,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hchg,hep0,hff,hg,hg1,hh,hpl,hres,hsc1,hsf,hwp,hwr,hyy1,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep1,hff,hg1,hp,hpb1,hpl,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep1,hff,hg1,hp,hpb1,hpl,hsf,hwr,hyd,hyy1,hzd0,hzz]
    ·rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hchg,hcr1,hep0,hg1,hh,hpb1,hpl,hres,hsc1,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hchg,hcr1,hep0,hh,hloss,hp,hpb1,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hchgLo,hcr1,hep0,hg1,hh,hloss,hp,hpb1,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hcf,hchg,hep0,hff,hg1,hh,hmp,hpb1,hpb2,hres,hsc1,hsf,hwp,hwr,hyy1,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hchg,hcr2,hep0,hg1,hh,hpb1,hpl,hres,hsc1,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-   ·have hpb_pos:1≤pb:=by (om955 hpb1 hpb2)
+   ·have hpb_pos:1≤pb:=by clear * - hpb1 hpb2;omega
     rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hchg,hcr1,hep0,hg1,hh,hpb2,hpb_pos,hpl,hres,hsc1,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hchg,hcr1,hep0,hh,hloss,hp,hpb2,hpb_pos,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hchgLo,hcr1,hep0,hg1,hh,hloss,hp,hpb2,hpb_pos,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hcf,hchg,hep0,hff,hg1,hh,hmp,hpb2,hpb_pos,hres,hsc1,hsf,hwp,hwr,hyy1,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hchg,hcr2,hep0,hg1,hh,hpb2,hpb_pos,hpl,hres,hsc1,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
   ·rcases hpb with ⟨hpb1,hpb2⟩ | ⟨hpb1,hpb2⟩ | ⟨hpb1,hpb2⟩
    ·rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hcf,hchg,hcr1,hff,hg,hg1,hh,hmp,hpb2,hres,hsf,hyy1,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       rcases hrg with hrg | hrg
       ·
        linarith only[hDeq,hH,hSeq,hVeq,ha,hchg,hcr1,hdeq,hg1,hloss,hp,hpeq,hratio,hres,hrg,hsc2,hsf,hwr,hzd,hzz]
       ·
        linarith only[hDeq,hH,hSeq,hVeq,ha,hcf,hchg,hcr1,hdeq,hg1,hloss,hmp,hp,hpb2,hpeq,hratio,hrg,hsc2,hsf,hwr,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hcf,hchgLo,hcr1,hg1,hloss,hmp,hp,hpb2,hpeq,hres,hsc2,hsf,hwr,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hcf,hchg,hff,hg,hg1,hh,hmp,hpb2,hres,hsf,hwp,hyy1,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hcf,hchg,hcr1,hcr2,hdl,he2_lo,hep0,hg1,hmp,hp,hpb2,hsf,hwr,hyd,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hcf,hchgLo,hcr1,hcr2,hdl,he2_lo,hep0,hg1,hmp,hp,hpb2,hsf,hwr,hyd,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hcf,hchg,hff,hg,hg1,hh,hmp,hpb2,hres,hsf,hwp,hyy1,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hcf,hchg,hcr1,hcr2,hdl,he2_lo,hep0,hg1,hmp,hp,hpb2,hsf,hwr,hyd,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hcf,hchgLo,hcr1,hcr2,hdl,he2_lo,hep0,hg1,hmp,hp,hpb2,hsf,hwr,hyd,hzd0,hzz]
    ·rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hchg,hcr1,hep0,hg1,hh,hp,hpb1,hres,hsc1,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       rcases hrg with hrg | hrg
       ·
        linarith only[hDeq,hH,hSeq,hVeq,ha,hchg,hcr1,hdeq,hg1,hloss,hp,hpeq,hratio,hres,hrg,hsc2,hsf,hwr,hzd,hzz]
       ·
        linarith only[hDeq,hH,hSeq,hVeq,ha,hchg,hcr1,hdeq,hep0,hg1,hh,hloss,hp,hpb1,hpeq,hratio,hrg,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hchgLo,hcr1,hep0,hg1,hh,hloss,hp,hpb1,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hcf,hchg,hep0,hg1,hh,hmp,hp,hpb1,hpb2,hres,hsc1,hsf,hwr,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hp,hpb1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hp,hpb1,hsf,hwr,hyd,hyy1,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hchg,hcr2,hep0,hg1,hh,hp,hpb1,hres,hsc1,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hp,hpb1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hp,hpb1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-   ·have hpb_pos:1≤pb:=by (om955 hpb1 hpb2)
+   ·have hpb_pos:1≤pb:=by clear * - hpb1 hpb2;omega
     rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hchg,hcr1,hep0,hg1,hh,hp,hpb2,hpb_pos,hres,hsc1,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       rcases hrg with hrg | hrg
       ·
        linarith only[hDeq,hSeq,hVeq,ha,hchg,hcr1,hdeq,hep0,hg1,hh,hloss,hp,hpb2,hpb_pos,hpeq,hratio,hres,hrg,hsc2,hsf,hwr,hzd,hzz]
       ·
        linarith only[hDeq,hH,hSeq,hVeq,ha,hchg,hcr1,hdeq,hep0,hg1,hh,hloss,hp,hpb2,hpb_pos,hpeq,hratio,hrg,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hchgLo,hcr1,hep0,hg1,hh,hloss,hp,hpb2,hpb_pos,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hcf,hchg,hep0,hff,hg1,hh,hmp,hp,hpb2,hpb_pos,hres,hsf,hwp,hwr,hyy1,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hp,hpb2,hpb_pos,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hp,hpb2,hpb_pos,hsf,hwr,hyd,hyy1,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,ha,hchg,hcr2,hep0,hg1,hh,hp,hpb2,hpb_pos,hres,hsc1,hsf,hwr,hzd,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hp,hpb2,hpb_pos,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:0≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:0≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hp,hpb2,hpb_pos,hsf,hwr,hyd,hyy1,hzd0,hzz]
 private theorem uCVz
   (a h o g g1 yd zd P wp m yy zz e2 th k kr loss R fw x Vv sc ep pb:ℤ)
@@ -1581,324 +1580,324 @@ private theorem uCVz
    ·rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,hchg,hcr1,hff,hg,hh,hloss,hm,hmcap,hpeq,hres,hsc2,hsf,hwr,hyy1,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hP,hSeq,hcf,hchg,hcr1,hff,hh,hloss,hm,hmcap,hpeq,hres,hsc2,hsf,hwr,hyy1,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hP,hSeq,ha,hcf,hchgLo,hff,hg1,hh,hloss,hpeq,hres,hsc2,hsf,hyy1,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hP,hSeq,hcf,hchg,hep0,hff,hg1,hh,hm,hmcap,hmp,hpb2,hpl,hres,hsf,hwr,hyy1,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep1,hff,hg1,hpb1,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep1,hff,hg1,hpb1,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hP,hSeq,hcf,hchg,hcr2,hff,hg1,hh,hm,hmcap,hmp,hpb2,hres,hsf,hwr,hyy1,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep1,hff,hg1,hpb1,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep1,hff,hg1,hpb1,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
    ·rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,hchg,hcr1,hff,hg,hh,hloss,hm,hmcap,hpeq,hres,hsc2,hsf,hwr,hyy1,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hP,hSeq,hcf,hchg,hcr1,hff,hh,hloss,hm,hmcap,hpeq,hres,hsc2,hsf,hwr,hyy1,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hP,hSeq,hcf,hchgLo,hcr1,hff,hg1,hh,hloss,hm,hmcap,hpeq,hres,hsc2,hsf,hwr,hyy1,hzd,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hP,hSeq,hcf,hchg,hep0,hff,hg1,hh,hm,hmp,hpb2,hpl,hres,hsf,hwr,hyy1,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,hchg,hcr1,hff,hg1,hh,hloss,ho,hpeq,hres,hsc2,hsf,hyd,hyy1,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,hchgLo,hcr1,hff,hg1,hh,hloss,ho,hpeq,hres,hsc2,hsf,hyd,hyy1,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hP,hSeq,hcf,hchg,hcr2,hff,hh,hloss,hm,hmcap,hpeq,hres,hsc2,hsf,hwr,hyy1,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,hchg,hcr1,hcr2,hff,hg1,hh,hloss,ho,hpeq,hres,hsc2,hsf,hyd,hyy1,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,hchgLo,hcr1,hcr2,hff,hg1,hh,hloss,ho,hpeq,hres,hsc2,hsf,hyd,hyy1,hzz]
-   ·have hpb_pos:1≤pb:=by (om955 hpb1 hpb2)
+   ·have hpb_pos:1≤pb:=by clear * - hpb1 hpb2;omega
     rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,hchg,hcr1,hep0,hff,hg,hh,hloss,hm,hpb2,hpb_pos,hpeq,hres,hsc2,hsf,hwr,hyy1,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hcr1,hdl,hep0,hh,hloss,hm,hpb2,hpb_pos,hpeq,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchgLo,hcr1,hdl,hep0,hg1,hh,hloss,hm,hpb2,hpb_pos,hpeq,hsc2,hsf,hwr,hzd,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hP,hSeq,hcf,hchg,hep0,hff,hg1,hh,hloss,hm,hpeq,hpl,hres,hsc2,hsf,hyy1,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,hchg,hcr1,hff,hg1,hh,hloss,ho,hpeq,hres,hsc2,hsf,hyd,hyy1,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,hchgLo,hcr1,hff,hg1,hh,hloss,ho,hpeq,hres,hsc2,hsf,hyd,hyy1,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hcr2,hdl,hep0,hh,hloss,hm,hpb2,hpb_pos,hpeq,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,hchg,hcr1,hcr2,hff,hg1,hh,hloss,ho,hpeq,hres,hsc2,hsf,hyd,hyy1,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,hchgLo,hcr1,hcr2,hff,hg1,hh,hloss,ho,hpeq,hres,hsc2,hsf,hyd,hyy1,hzz]
   ·rcases hpb with ⟨hpb1,hpb2⟩ | ⟨hpb1,hpb2⟩ | ⟨hpb1,hpb2⟩
    ·rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,hchg,hcr1,hg1_0,hloss,hm,hmcap,hp,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hchg,hcr1,hg1,hloss,hm,hp,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hchgLo,hcr1,hg1,hloss,hm,hp,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hP,hSeq,hcf,hchg,hff,hg1,hh,hmcap,hmp,hp,hpb2,hres,hsf,hwr,hyy1,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep1,hff,hg1,hp,hpb1,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep1,hff,hg1,hp,hpb1,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,hchg,hcr2,hg1_0,hloss,hm,hmcap,hp,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep1,hff,hg1,hp,hpb1,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep1,hff,hg1,hp,hpb1,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
    ·rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,hchg,hcr1,hg1_0,hloss,hm,hmcap,hp,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hchg,hcr1,hg1,hloss,hm,hp,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hchgLo,hcr1,hg1,hloss,hm,hp,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hP,hSeq,hcf,hchg,hep0,hff,hg1,hh,hmcap,hmp,hp,hpb2,hres,hsf,hwr,hyy1,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hp,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hp,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,hchg,hcr2,hg1_0,hloss,hm,hmcap,hp,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hp,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hp,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-   ·have hpb_pos:1≤pb:=by (om955 hpb1 hpb2)
+   ·have hpb_pos:1≤pb:=by clear * - hpb1 hpb2;omega
     rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,hchg,hcr1,hep0,hg1_0,hh,hloss,hm,hp,hpb2,hpb_pos,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hchg,hcr1,hg1,hloss,hm,hp,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hchgLo,hcr1,hg1,hloss,hm,hp,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hP,hSeq,hcf,hchg,hdl,hep0,hff,hg1,hh,hp,hpb2,hpb_pos,hres,hsf,hwp,hyy1,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hp,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hp,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,hchg,hcr2,hep0,hg1_0,hh,hloss,hm,hp,hpb2,hpb_pos,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hp,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hp,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
  ·rcases hpe with ⟨hp,hpl⟩ | hp
   ·rcases hpb with ⟨hpb1,hpb2⟩ | ⟨hpb1,hpb2⟩ | ⟨hpb1,hpb2⟩
    ·rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,hchg,hcr1,hep0,hff,hg,hh,hloss,hmcap,hp,hpeq,hres,hsc2,hsf,hwr,hyy1,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hP,hSeq,hcf,hchg,hcr1,hep0,hff,hh,hloss,hmcap,hp,hpeq,hres,hsc2,hsf,hwr,hyy1,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hP,hSeq,hcf,hchgLo,hcr1,hep0,hff,hg1,hh,hloss,hm,hp,hpeq,hres,hsc2,hsf,hwr,hyy1,hzd,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hP,hSeq,hcf,hchg,hep0,hff,hg1,hh,hm,hmcap,hmp,hpb2,hpl,hres,hsf,hwr,hyy1,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep1,hff,hg1,hp,hpb1,hpl,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep1,hff,hg1,hp,hpb1,hpl,hsf,hwr,hyd,hyy1,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hP,hSeq,hcf,hchg,hcr2,hff,hg1,hh,hm,hmcap,hmp,hpb2,hres,hsf,hwr,hyy1,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep1,hff,hg1,hp,hpb1,hpl,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep1,hff,hg1,hp,hpb1,hpl,hsf,hwr,hyd,hyy1,hzd0,hzz]
    ·rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,hchg,hcr1,hep0,hff,hg,hh,hloss,hmcap,hp,hpeq,hres,hsc2,hsf,hwr,hyy1,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hP,hSeq,hcf,hchg,hcr1,hep0,hff,hh,hloss,hmcap,hp,hpeq,hres,hsc2,hsf,hwr,hyy1,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hP,hSeq,hcf,hchgLo,hcr1,hep0,hff,hg1,hh,hloss,hmcap,hp,hpeq,hres,hsc2,hsf,hwr,hyy1,hzd,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hP,hSeq,hcf,hchg,hep0,hff,hg1,hh,hm,hmp,hpb2,hpl,hres,hsf,hwr,hyy1,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hh,ho,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hh,ho,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hP,hSeq,hcf,hchg,hcr2,hep0,hff,hg1,hh,hloss,hmcap,hmp,hpb2,hpeq,hres,hsc2,hsf,hwr,hyy1,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hh,ho,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hh,ho,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-   ·have hpb_pos:1≤pb:=by (om955 hpb1 hpb2)
+   ·have hpb_pos:1≤pb:=by clear * - hpb1 hpb2;omega
     rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hcr1,hdl,hep0,hh,hloss,hp,hpb2,hpb_pos,hpeq,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hcr1,hdl,hep0,hh,hloss,hp,hpb2,hpb_pos,hpeq,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchgLo,hcr1,hdl,hep0,hg1,hh,hloss,hp,hpb2,hpb_pos,hpeq,hsc2,hsf,hwr,hzd,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hP,hcf,hchg,hdl,hep0,hff,hg1,hh,hloss,hpb2,hpb_pos,hpeq,hpl,hsc1,hsc2,hsf,hyy1,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hh,ho,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hh,ho,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hcr2,hdl,hep0,hh,hloss,hp,hpb2,hpb_pos,hpeq,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hh,ho,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hh,ho,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
   ·rcases hpb with ⟨hpb1,hpb2⟩ | ⟨hpb1,hpb2⟩ | ⟨hpb1,hpb2⟩
    ·rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,hcf,hchg,hcr1,hg1,hloss,hmcap,hmp,hp,hpb2,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       rcases hrg with hrg | hrg
       ·
        have h_rd:(10:ℤ)*(11*(g1-R)-(3*k+30*x+6*zz+3*chg))≤(10:ℤ)*(28)+3:=by linarith only[hDeq,hH,hSeq,hVeq,ha,hchg,hcr1,hdeq,hg1,hloss,hp,hpeq,hratio,hres,hrg,hsc2,hsf,hwr,hzd,hzz]
-       (om955 h_rd)
+       clear * - h_rd;omega
       ·
        linarith only[hDeq,hH,hSeq,hVeq,ha,hcf,hchg,hcr1,hdeq,hg1,hloss,hmp,hp,hpb2,hpeq,hratio,hrg,hsc2,hsf,hwr,hzd0,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hcf,hchgLo,hcr1,hg1,hloss,hmp,hp,hpb2,hpeq,hres,hsc2,hsf,hwr,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hP,hSeq,hcf,hchg,hff,hg1,hh,hmcap,hmp,hp,hpb2,hres,hsf,hwr,hyy1,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hmcap,hp,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hmcap,hp,hsf,hwr,hyd,hyy1,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,hcf,hchg,hcr2,hg1,hm,hmcap,hmp,hp,hpb2,hres,hsf,hwr,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hcf,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hmp,hp,hpb2,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hcf,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hmp,hp,hpb2,hsf,hwr,hyd,hyy1,hzd0,hzz]
    ·rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,hcf,hchg,hcr1,hep0,hg1,hh,hloss,hmcap,hmp,hp,hpb2,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       rcases hrg with hrg | hrg
       ·
        have h_rd:(10:ℤ)*(11*(g1-R)-(3*k+30*x+6*zz+3*chg))≤(10:ℤ)*(28)+3:=by linarith only[hDeq,hH,hSeq,hVeq,ha,hchg,hcr1,hdeq,hg1,hloss,hp,hpeq,hratio,hres,hrg,hsc2,hsf,hwr,hzd,hzz]
-       (om955 h_rd)
+       clear * - h_rd;omega
       ·
        linarith only[hDeq,hH,hSeq,hVeq,hcf,hchg,hcr1,hdeq,hep0,hg1,hh,hloss,hmp,hpb1,hpb2,hpeq,hratio,hrg,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hcf,hchgLo,hcr1,hep0,hg1,hh,hloss,hmp,hp,hpb2,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hP,hSeq,hcf,hchg,hep0,hff,hg1,hh,hmcap,hmp,hp,hpb2,hres,hsf,hwr,hyy1,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hmcap,hp,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hmcap,hp,hsf,hwr,hyd,hyy1,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,hcf,hchg,hcr2,hep0,hg1,hh,hm,hmcap,hmp,hp,hpb2,hres,hsf,hwr,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hcf,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hmp,hp,hpb2,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hcf,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hmp,hp,hpb2,hsf,hwr,hyd,hyy1,hzd0,hzz]
-   ·have hpb_pos:1≤pb:=by (om955 hpb1 hpb2)
+   ·have hpb_pos:1≤pb:=by clear * - hpb1 hpb2;omega
     rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hcf,hchg,hcr1,hdl,hep0,hg1,hh,hloss,hmp,hpb2,hpb_pos,hpeq,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       rcases hrg with hrg | hrg
       ·
        linarith only[hDeq,hSeq,hVeq,ha,hchg,hcr1,hdeq,hep0,hg1,hh,hloss,hp,hpb2,hpb_pos,hpeq,hratio,hres,hrg,hsc2,hsf,hwr,hzd,hzz]
       ·
        linarith only[hDeq,hH,hSeq,hVeq,hcf,hchg,hcr1,hdeq,hep0,hg1,hh,hloss,hmp,hpb2,hpb_pos,hpeq,hratio,hrg,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hcf,hchgLo,hcr1,hdl,hep0,hg1,hh,hloss,hmp,hpb2,hpb_pos,hpeq,hsc2,hsf,hwr,hzd,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hP,hcf,hchg,hdl,hep0,hff,hg1,hh,hloss,hp,hpb2,hpb_pos,hpeq,hsc2,hsf,hwp,hyy1,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hp,hpb2,hpb_pos,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hp,hpb2,hpb_pos,hsf,hwr,hyd,hyy1,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hcf,hchg,hcr2,hdl,hep0,hg1,hh,hloss,hmp,hpb2,hpb_pos,hpeq,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hp,hpb2,hpb_pos,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hp,hpb2,hpb_pos,hsf,hwr,hyd,hyy1,hzd0,hzz]
 private theorem uCV1
   (a h o g g1 yd zd P wp m yy zz e2 th k kr loss R fw x Vv sc ep pb:ℤ)
@@ -1932,324 +1931,324 @@ private theorem uCV1
    ·rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hcr1,hdl,hep0,hloss,hm,hmcap,hpeq,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hP,hSeq,hcf,hchg,hcr1,hff,hh,hloss,hm,hmcap,hpeq,hres,hsc2,hsf,hwr,hyy1,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hP,hSeq,ha,hcf,hchgLo,hff,hg1,hh,hloss,hpeq,hres,hsc2,hsf,hyy1,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hP,hcf,hchg,hdl,hep0,hff,hg1,hh,hm,hmcap,hmp,hpb2,hpl,hsf,hwr,hyy1,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep1,hff,hg1,hpb1,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep1,hff,hg1,hpb1,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hcf,hchg,hcr2,hdl,hep0,hg1,hm,hmcap,hmp,hpb2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep1,hff,hg1,hpb1,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep1,hff,hg1,hpb1,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
    ·rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hcr1,hdl,hep0,hloss,hm,hmcap,hpeq,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hP,hSeq,hcf,hchg,hcr1,hff,hh,hloss,hm,hmcap,hpeq,hres,hsc2,hsf,hwr,hyy1,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hP,hSeq,hcf,hchgLo,hcr1,hff,hg1,hh,hloss,hm,hmcap,hpeq,hres,hsc2,hsf,hwr,hyy1,hzd,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hP,hcf,hchg,hdl,hep0,hff,hg1,hh,hm,hmp,hpb2,hpl,hsf,hwr,hyy1,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,hchg,hcr1,hff,hg1,hh,hloss,ho,hpeq,hres,hsc2,hsf,hyd,hyy1,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,hchgLo,hcr1,hff,hg1,hh,hloss,ho,hpeq,hres,hsc2,hsf,hyd,hyy1,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hcr2,hdl,hep0,hloss,hm,hmcap,hpeq,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,hchg,hcr1,hcr2,hff,hg1,hh,hloss,ho,hpeq,hres,hsc2,hsf,hyd,hyy1,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,hchgLo,hcr1,hcr2,hff,hg1,hh,hloss,ho,hpeq,hres,hsc2,hsf,hyd,hyy1,hzz]
-   ·have hpb_pos:1≤pb:=by (om955 hpb1 hpb2)
+   ·have hpb_pos:1≤pb:=by clear * - hpb1 hpb2;omega
     rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hcr1,hdl,hep0,hh,hloss,hm,hpb2,hpb_pos,hpeq,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hcr1,hdl,hep0,hh,hloss,hm,hpb2,hpb_pos,hpeq,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchgLo,hcr1,hdl,hep0,hg1,hh,hloss,hm,hpb2,hpb_pos,hpeq,hsc2,hsf,hwr,hzd,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hP,hcf,hchg,hdl,hep0,hff,hg1,hh,hloss,hm,hpeq,hpl,hsc2,hsf,hyy1,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,hchg,hcr1,hff,hg1,hh,hloss,ho,hpeq,hres,hsc2,hsf,hyd,hyy1,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,hchgLo,hcr1,hff,hg1,hh,hloss,ho,hpeq,hres,hsc2,hsf,hyd,hyy1,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hcr2,hdl,hep0,hh,hloss,hm,hpb2,hpb_pos,hpeq,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,hchg,hcr1,hcr2,hff,hg1,hh,hloss,ho,hpeq,hres,hsc2,hsf,hyd,hyy1,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,hchgLo,hcr1,hcr2,hff,hg1,hh,hloss,ho,hpeq,hres,hsc2,hsf,hyd,hyy1,hzz]
   ·rcases hpb with ⟨hpb1,hpb2⟩ | ⟨hpb1,hpb2⟩ | ⟨hpb1,hpb2⟩
    ·rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,hchg,hcr1,hg1_0,hloss,hm,hmcap,hp,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hchg,hcr1,hg1,hloss,hm,hp,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hchgLo,hcr1,hg1,hloss,hm,hp,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hP,hcf,hchg,hdl,hep0,hff,hg1,hh,hm,hmcap,hmp,hp,hpb2,hsf,hwr,hyy1,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep1,hff,hg1,hp,hpb1,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep1,hff,hg1,hp,hpb1,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,hchg,hcr2,hg1_0,hloss,hm,hmcap,hp,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep1,hff,hg1,hp,hpb1,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep1,hff,hg1,hp,hpb1,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
    ·rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,hchg,hcr1,hg1_0,hloss,hm,hmcap,hp,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hchg,hcr1,hg1,hloss,hm,hp,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hchgLo,hcr1,hg1,hloss,hm,hp,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hP,hcf,hchg,hdl,hep0,hff,hg1,hh,hm,hmcap,hmp,hp,hpb2,hsf,hwr,hyy1,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hp,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hp,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,hchg,hcr2,hg1_0,hloss,hm,hmcap,hp,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hp,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hp,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-   ·have hpb_pos:1≤pb:=by (om955 hpb1 hpb2)
+   ·have hpb_pos:1≤pb:=by clear * - hpb1 hpb2;omega
     rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,hchg,hcr1,hep0,hg1_0,hh,hloss,hm,hp,hpb2,hpb_pos,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hchg,hcr1,hg1,hloss,hm,hp,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hchgLo,hcr1,hg1,hloss,hm,hp,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hP,hcf,hchg,hdl,hep0,hff,hg1,hh,hm,hp,hpb2,hpb_pos,hsf,hwp,hyy1,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hp,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hp,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,hchg,hcr2,hep0,hg1_0,hh,hloss,hm,hp,hpb2,hpb_pos,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hp,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hp,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
  ·rcases hpe with ⟨hp,hpl⟩ | hp
   ·rcases hpb with ⟨hpb1,hpb2⟩ | ⟨hpb1,hpb2⟩ | ⟨hpb1,hpb2⟩
    ·rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hcr1,hdl,hep0,hloss,hmcap,hp,hpeq,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hP,hSeq,hcf,hchg,hcr1,hep0,hff,hh,hloss,hmcap,hp,hpeq,hres,hsc2,hsf,hwr,hyy1,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hP,hSeq,hcf,hchgLo,hcr1,hep0,hff,hg1,hh,hloss,hm,hp,hpeq,hres,hsc2,hsf,hwr,hyy1,hzd,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hP,hcf,hchg,hdl,hep0,hff,hg1,hh,hm,hmcap,hmp,hpb2,hpl,hsf,hwr,hyy1,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep1,hff,hg1,hp,hpb1,hpl,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep1,hff,hg1,hp,hpb1,hpl,hsf,hwr,hyd,hyy1,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hcf,hchg,hcr2,hdl,hep0,hg1,hm,hmcap,hmp,hpb2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep1,hff,hg1,hp,hpb1,hpl,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep1,hff,hg1,hp,hpb1,hpl,hsf,hwr,hyd,hyy1,hzd0,hzz]
    ·rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hcr1,hdl,hep0,hloss,hmcap,hp,hpeq,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hcr1,hdl,hep0,hloss,hmcap,hp,hpeq,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchgLo,hcr1,hdl,hep0,hg1,hloss,hmcap,hp,hpeq,hsc2,hsf,hwr,hzd,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hP,hcf,hchg,hdl,hep0,hff,hg1,hh,hm,hmp,hpb2,hpl,hsf,hwr,hyy1,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hh,ho,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hh,ho,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hcf,hchg,hcr2,hdl,hep0,hg1,hh,hloss,hmcap,hmp,hpb2,hpeq,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hh,ho,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hh,ho,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-   ·have hpb_pos:1≤pb:=by (om955 hpb1 hpb2)
+   ·have hpb_pos:1≤pb:=by clear * - hpb1 hpb2;omega
     rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hcr1,hdl,hep0,hh,hloss,hp,hpb2,hpb_pos,hpeq,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hcr1,hdl,hep0,hh,hloss,hp,hpb2,hpb_pos,hpeq,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchgLo,hcr1,hdl,hep0,hg1,hh,hloss,hp,hpb2,hpb_pos,hpeq,hsc2,hsf,hwr,hzd,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hP,hcf,hchg,hdl,hep0,hff,hg1,hh,hloss,hpb2,hpb_pos,hpeq,hpl,hsc1,hsc2,hsf,hyy1,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hh,ho,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hh,ho,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hchg,hcr2,hdl,hep0,hh,hloss,hp,hpb2,hpb_pos,hpeq,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hh,ho,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hh,ho,hpl,hsc1,hsf,hwr,hyd,hyy1,hzd0,hzz]
   ·rcases hpb with ⟨hpb1,hpb2⟩ | ⟨hpb1,hpb2⟩ | ⟨hpb1,hpb2⟩
    ·rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,hcf,hchg,hcr1,hg1,hloss,hmcap,hmp,hp,hpb2,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       rcases hrg with hrg | hrg
       ·
        have h_rd:(5:ℤ)*(11*(g1-R)-(3*k+30*x+6*zz+3*chg))≤(5:ℤ)*(30)+1:=by linarith only[hDeq,hH,hSeq,hVeq,ha,hchg,hcr1,hdeq,hg1,hloss,hp,hpeq,hratio,hres,hrg,hsc2,hsf,hwr,hzd,hzz]
-       (om955 h_rd)
+       clear * - h_rd;omega
       ·
        linarith only[hDeq,hH,hSeq,hVeq,ha,hcf,hchg,hcr1,hdeq,hg1,hloss,hmp,hp,hpb2,hpeq,hratio,hrg,hsc2,hsf,hwr,hzd0,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hSeq,ha,hcf,hchgLo,hcr1,hg1,hloss,hmp,hp,hpb2,hpeq,hres,hsc2,hsf,hwr,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hP,hcf,hchg,hdl,hep0,hff,hg1,hh,hm,hmcap,hmp,hp,hpb2,hsf,hwr,hyy1,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hmcap,hp,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hmcap,hp,hsf,hwr,hyd,hyy1,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,hcf,hchg,hcr2,hg1,hm,hmcap,hmp,hp,hpb2,hres,hsf,hwr,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hcf,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hmp,hp,hpb2,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hcf,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hmp,hp,hpb2,hsf,hwr,hyd,hyy1,hzd0,hzz]
    ·rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,hcf,hchg,hcr1,hep0,hg1,hh,hloss,hmcap,hmp,hp,hpb2,hpeq,hres,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       rcases hrg with hrg | hrg
       ·
        have h_rd:(5:ℤ)*(11*(g1-R)-(3*k+30*x+6*zz+3*chg))≤(5:ℤ)*(30)+1:=by linarith only[hDeq,hH,hSeq,hVeq,ha,hchg,hcr1,hdeq,hg1,hloss,hp,hpeq,hratio,hres,hrg,hsc2,hsf,hwr,hzd,hzz]
-       (om955 h_rd)
+       clear * - h_rd;omega
       ·
        linarith only[hDeq,hH,hSeq,hVeq,ha,hcf,hchg,hcr1,hdeq,hep0,hg1,hh,hloss,hmp,hp,hpb2,hpeq,hratio,hrg,hsc2,hsf,hwr,hzd0,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hcf,hchgLo,hcr1,hdl,hep0,hg1,hh,hloss,hmp,hp,hpb2,hpeq,hsc2,hsf,hwr,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hP,hcf,hchg,hdl,hep0,hff,hg1,hh,hm,hmcap,hmp,hp,hpb2,hsf,hwr,hyy1,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hmcap,hp,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hmcap,hp,hsf,hwr,hyd,hyy1,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hSeq,hcf,hchg,hcr2,hep0,hg1,hh,hm,hmcap,hmp,hp,hpb2,hres,hsf,hwr,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hcf,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hmp,hp,hpb2,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hcf,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hmp,hp,hpb2,hsf,hwr,hyd,hyy1,hzd0,hzz]
-   ·have hpb_pos:1≤pb:=by (om955 hpb1 hpb2)
+   ·have hpb_pos:1≤pb:=by clear * - hpb1 hpb2;omega
     rcases hcr with ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩ | ⟨hcr1,hcr2⟩
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hcf,hchg,hcr1,hdl,hep0,hg1,hh,hloss,hmp,hpb2,hpb_pos,hpeq,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       rcases hrg with hrg | hrg
       ·
        linarith only[hDeq,hSeq,hVeq,ha,hchg,hcr1,hdeq,hep0,hg1,hh,hloss,hp,hpb2,hpb_pos,hpeq,hratio,hres,hrg,hsc2,hsf,hwr,hzd,hzz]
       ·
        linarith only[hDeq,hH,hSeq,hVeq,hcf,hchg,hcr1,hdeq,hep0,hg1,hh,hloss,hmp,hpb2,hpb_pos,hpeq,hratio,hrg,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,hcf,hchgLo,hcr1,hdl,hep0,hg1,hh,hloss,hmp,hpb2,hpb_pos,hpeq,hsc2,hsf,hwr,hzd,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hP,hcf,hchg,hdl,hep0,hff,hg1,hh,hloss,hp,hpb2,hpb_pos,hpeq,hsc2,hsf,hwp,hyy1,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hp,hpb2,hpb_pos,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hp,hpb2,hpb_pos,hsf,hwr,hyd,hyy1,hzd0,hzz]
     ·
      rcases hg1c with ⟨hg1,hzz⟩ | ⟨hg1,hzd0,hzz⟩ | ⟨hg1,hzd0,hzz⟩
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hcf,hchg,hcr2,hdl,hep0,hg1,hh,hloss,hmp,hpb2,hpb_pos,hpeq,hsc2,hsf,hwr,hzd,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchg,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hp,hpb2,hpb_pos,hsf,hwr,hyd,hyy1,hzd0,hzz]
-     ·have he2_lo:(-1)≤e2:=by (om955 ho hsf hzz)
+     ·have he2_lo:(-1)≤e2:=by clear * - ho hsf hzz;omega
       linarith only[hDeq,hH,ha,hchgLo,hcr1,hcr2,hdl,hep0,hff,hg1,hh,hp,hpb2,hpb_pos,hsf,hwr,hyd,hyy1,hzd0,hzz]
 private theorem hcr_of {k:TerminalSiteKind} {n:TerminalPointNumbers}
   (data:TerminalPointRows k n):

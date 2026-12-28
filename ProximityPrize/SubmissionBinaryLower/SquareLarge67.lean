@@ -60,20 +60,20 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 variable {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
 theorem uASe (f:Model u₀ u₁ q):
-  ∃ S ⊆ umK f,S.card=min 275571 (umK f).card ∧
-   min 275571 (udc f).card≤(S ∩ udc f).card:=by
+  ∃ S ⊆ umK f,S.card=min 282504 (umK f).card ∧
+   min 282504 (udc f).card≤(S ∩ udc f).card:=by
  have h:udc f⊆umK f:=by
   intro i hi
   exact Finset.mem_union_left _ hi
- obtain ⟨T,sub,eq⟩:=Finset.le_card_iff_exists_subset_card.mp (min_le_right 275571 (udc f).card)
+ obtain ⟨T,sub,eq⟩:=Finset.le_card_iff_exists_subset_card.mp (min_le_right 282504 (udc f).card)
  obtain ⟨S,ss,su,size⟩:=Finset.exists_subsuperset_card_eq (sub.trans h)
-   (show T.card≤min 275571 (umK f).card by rw[eq];exact min_le_min le_rfl (Finset.card_le_card h))
+   (show T.card≤min 282504 (umK f).card by rw[eq];exact min_le_min le_rfl (Finset.card_le_card h))
    (min_le_right _ _)
  exact ⟨S,su,size,eq.ge.trans (Finset.card_le_card (Finset.subset_inter ss sub))⟩
 noncomputable def uoD {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q):Finset I:=
  (uASe f).choose
 theorem uAlh:uoD f ⊆ umK f:=(uASe f).choose_spec.1
-theorem uBFq:(uoD f).card=min 275571 (umK f).card:=
+theorem uBFq:(uoD f).card=min 282504 (umK f).card:=
  (uASe f).choose_spec.2.1
 noncomputable def usc {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q):Finset I:=
  uoD f ∩ utI f

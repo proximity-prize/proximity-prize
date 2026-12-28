@@ -28,16 +28,16 @@ variable {S:Finset K} {q:ℕ} {f:ubr S q}
 theorem Hard.uBUs (hard:f.Hard) (wide:f.Wider) (hs:S.Nonempty)
   (stable:∃den:ℕ,∀z∈S,(denominator (f.a z)).natDegree=den) :
   (∃k den:ℕ,∃p:f.Bands k den 0,
-   k≤366488∧186842≤den∧(4*k+p.r.l.natDegree≤1048577+den∨16*k+p.r.l.natDegree≤3386742+7*den)∧
-    4*k+p.r.l.natDegree≤1101568+den∧k+p.r.l.natDegree≤384664)∧∀ z∈S,f.b z≠0:=by
+   k≤371107∧179091≤den∧(4*k+p.r.l.natDegree≤1048577+den∨16*k+p.r.l.natDegree≤3436485+7*den)∧
+    4*k+p.r.l.natDegree≤1115650+den∧k+p.r.l.natDegree≤390619)∧∀ z∈S,f.b z≠0:=by
  obtain ⟨den,st⟩:=stable
  obtain ⟨_,_,r,w⟩:=hard
- let k:=min (min 366488 ((1101568+den-r.l.natDegree)/4))
-    (min (max ((1048577+den-r.l.natDegree)/4) ((3386742+7*den-r.l.natDegree)/16)) (384664-r.l.natDegree))
+ let k:=min (min 371107 ((1115650+den-r.l.natDegree)/4))
+    (min (max ((1048577+den-r.l.natDegree)/4) ((3436485+7*den-r.l.natDegree)/16)) (390619-r.l.natDegree))
  have ln:r.l≠0:=right_ne_zero_of_mul (show f.H*r.l≠0 by rw[r.hl];exact ndomN)
  have hn:=congrArg natDegree r.hl
  rw[natDegree_mul f.hn ln,udu] at hn
- have wd:186842≤den:=by
+ have wd:179091≤den:=by
   obtain ⟨z,hz⟩:=hs
   rw[←st z hz]
   exact wide z hz
@@ -60,8 +60,8 @@ theorem Hard.uBUs (hard:f.Hard) (wide:f.Wider) (hs:S.Nonempty)
  refine ⟨⟨k,den,⟨r,fun z hz=>(costs z hz).1,fun z hz=>(costs z hz).2.1,
    fun z hz=>(costs z hz).2.2,fun z hz=>le_of_eq (st z hz).symm,
    fun z _=>Nat.zero_le _,fun _=>r.ld⟩,?_⟩,fun z h=>(w z h).1⟩
- change _∧_∧(4*k+r.l.natDegree≤1048577+den∨16*k+r.l.natDegree≤3386742+7*den)∧
-    4*k+r.l.natDegree≤1101568+den∧k+r.l.natDegree≤384664
+ change _∧_∧(4*k+r.l.natDegree≤1048577+den∨16*k+r.l.natDegree≤3436485+7*den)∧
+    4*k+r.l.natDegree≤1115650+den∧k+r.l.natDegree≤390619
  have:=r.ld
  unfold k
  omega
@@ -166,9 +166,9 @@ structure GRecord47 {D:ubN} (s:ubh D) where
  B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q
  input:NativeInputs A r
  data:A.TerminalData B r
- variation:uAg7 A B<4*(D.n3:ℤ)+max (D.n3:ℤ) (uqW A B)
+ variation:uAg7 A B<6*(D.n3:ℤ)+max (max (D.n3:ℤ) (uqW A B)) ((D.n3:ℤ)+uqW A B-spatialDegree (ext (A.terminalY B)))
  volume:2*spatialDegree R+3*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)+
-  2*(D.n0:ℤ)+2*(D.n1:ℤ)≤169077
+  2*(D.n0:ℤ)+2*(D.n1:ℤ)≤174500
  joint:4*(((D.gj 2).natDegree:ℤ)-(denominator (D.gj 2)).natDegree)+
    6*((alphaY (C A.eta) B.num B.den).natDegree:ℤ)+8*spatialDegree R+
    8*((D.n0:ℤ)+(D.n1:ℤ))+
@@ -195,13 +195,15 @@ theorem uAzd (unpaid:uqd s):Nonempty (GRecord47 s):=by
  ·have t:2*spatialDegree (udG p q r)+
     4*(spatialDegree A.P+spatialDegree B.next+((alphaY (C A.eta) B.num B.den).natDegree:ℤ))+
     spatialDegree R-5*(524288+(B.den.natDegree:ℤ))+4*(B.den.natDegree:ℤ)+
-    10*((D.n0:ℤ)+(D.n1:ℤ))<4*(D.n3:ℤ)+max (D.n3:ℤ) (uqW A B):=by
+    10*((D.n0:ℤ)+(D.n1:ℤ))<6*(D.n3:ℤ)+max (max (D.n3:ℤ) (uqW A B)) ((D.n3:ℤ)+uqW A B-((alphaY (C A.eta) B.num B.den).natDegree:ℤ)):=by
    apply (Int.cast_lt (R:=ℚ)).mp
    simp only[terminalCoordinates] at var
    push_cast at var ⊢
    rw[max_eq_right (show (0:ℚ)≤max (D.n3:ℚ) (uqW A B:ℚ) from (Nat.cast_nonneg _).trans (le_max_left _ _))] at var
-   exact var
+   have hn3:(0:ℚ)≤(D.n3:ℚ):=Nat.cast_nonneg _
+   linarith only[var,hn3]
   unfold uAg7
+  rw[hy]
   linarith only[t,hg,hk,hy,hr,hd]
  ·apply (Int.cast_le (R:=ℚ)).mp
   simp only[terminalCoordinates] at vol
@@ -340,7 +342,7 @@ theorem uCHq {k u w i v:ℤ} (ui:0 ≤ i) (ku : -i≤k) (un:0≤u)
   (wu:w≤u+i) (neg:w<0 → -w≤k)
   (vn:0≤v) (vu:v≤1) (sh:v=1→2≤u∧w≤0∧(w<0→1-w≤k))
   (so:w+4*v-3*i≤2*k) :
-  4*|k-u+w|+v≤4*k+4*u-w+10*i-4*v:=by
+  4*|k-u+w|+v≤4*k+4*u-w+10*i-6*v:=by
  by_cases z:0≤k-u+w
  ·rw[abs_of_nonneg z];omega
  rw[abs_of_nonpos (le_of_not_ge z)]
@@ -350,8 +352,8 @@ theorem uCHp {k u w i g h v:ℤ}
   (wu:w≤2*u+i) (so:w+4*v-3*i≤2*k)
   (vn:0≤v) (iv:i+v≤1) (gp:0<g)
   (mn:min (4*(2*g-w-u)) (4*g-2*(u+i))  ≤  4*h)
-  (eq:0< h → k=u-w) :
-  max v (2*u-w+2*i-4*v)≤4*k+4*u-w-4*g+10*i-4*v+4*max 0 h:=by
+  (eq:0< h → k=u-w) (vodd:v=1 → u%2=1) :
+  max v (2*u-w+2*i-4*v)≤4*k+4*u-w-4*g+10*i-6*v+4*max 0 h:=by
  apply max_le <;> omega
 theorem g_local_w {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   (pr:TerminalPointRows kind n) (gp:0< n.secondNumerator)
@@ -415,7 +417,7 @@ noncomputable def fee47 (A:NativeAlphaData s p q R T)
    4*ord x (ext A.terminalK)+4*(2*ord x (ext (A.terminalD B))+
     ord x (ext (A.terminalY B)))+ord x (ext R)-
     5*ord x (ext (planeMap (A.secondG B)))+
-    4*ord x (ext (planeMap B.den))+10*ucY D x-4*udQ D x
+    4*ord x (ext (planeMap B.den))+10*ucY D x-6*udQ D x
 theorem uCHl (data:A.TerminalData B r) (input:NativeInputs A r) (x:L)
   (zero:ord x (ext (planeMap (A.secondG B)))=0) :
   |ord x ((rho data)^4)|+udQ D x≤fee47 A B x:=by
@@ -437,7 +439,7 @@ theorem uCHl (data:A.TerminalData B r) (input:NativeInputs A r) (x:L)
  change |((4:ℕ):ℤ)*(n.secondDenominator+n.determinantRoot-
   (2*n.terminalDenominator+n.finalSource)+(n.secondNumerator-n.firstDirection))|+kind.threeCredit ≤
   4*n.determinantRoot+4*(2*n.terminalDenominator+n.finalSource)+n.firstDirection-
-   5*n.secondNumerator+4*n.secondDenominator+10*kind.lowAllowance-4*kind.threeCredit
+   5*n.secondNumerator+4*n.secondDenominator+10*kind.lowAllowance-6*kind.threeCredit
  clear * - bound zd zero
  have pos71:=le_abs_self (n.determinantRoot-(2*n.terminalDenominator+n.finalSource)+
    (n.secondNumerator-n.firstDirection))
@@ -481,13 +483,16 @@ theorem uCHm (data:A.TerminalData B r) (input:NativeInputs A r) (x:L)
  have o:=rho_order data x m pr
  change ord x (rho data)=n.secondDenominator+n.determinantRoot-
   (2*n.terminalDenominator+n.finalSource)+(n.secondNumerator-n.firstDirection) at o
- specialize bound (by intro h;have:=hunit h;unfold n at *;omega)
+ have hvo:kind.threeCredit=1 → (2*n.terminalDenominator+n.finalSource)%2=1:=by
+  intro hv; have hn:=pr.originY1; cases kind <;> try (norm_num [TerminalSiteKind.threeCredit] at hv)
+  norm_num [TerminalSiteKind.isNode,gp] at hn; omega
+ specialize bound (by intro h;have:=hunit h;unfold n at *;omega) hvo
  unfold upo uhd
  rw[fee47,ai,av,pw,ord_pow x h1]
  change max kind.threeCredit (if n.secondNumerator=0 then 0 else max 0
    (2*(2*n.terminalDenominator+n.finalSource)-(n.secondNumerator-n.firstDirection)+
    2*kind.lowAllowance-4*kind.threeCredit))≤4*n.determinantRoot+4*(2*n.terminalDenominator+n.finalSource)+n.firstDirection-
-   5*n.secondNumerator+4*n.secondDenominator+10*kind.lowAllowance-4*kind.threeCredit+
+   5*n.secondNumerator+4*n.secondDenominator+10*kind.lowAllowance-6*kind.threeCredit+
     max 0 (((4:ℕ):ℤ)*ord x (rho data+1))
  unfold n at *
  omega
@@ -497,8 +502,29 @@ noncomputable def u5S (G:K[X]) (P:EL) (x:L):ℤ :=
   if ord x (ext (planeMap G))=0 then -|ord x P| else max 0 (ord x (P+1))
 def u3h (G:K[X]) (P:EL):Prop :=
  P≠0∧(P+1≠0 → ∃ A:Finset L,∀ S:Finset L,A⊆S → 0 < ∑ x∈S,u5S G P x)
+theorem ov75 (data:A.TerminalData B r) (input:NativeInputs A r) (x:L):
+ udQ D x+upo A B x-ord x (ext (A.terminalY B))≤max (udQ D x) (upo A B x):=by
+  obtain ⟨kind,atSite⟩:=ujT D input.cap x
+  obtain ⟨m,pr⟩:=data.point_rows input.p0 input.bn input.qn input.p2 input.q2 input.r2
+   input.Tn input.norm input.width input.cap input.primitive x atSite
+  let n:=data.pointNumbers x m
+  change TerminalPointRows kind n at pr
+  have he:=pr.second_source_simple
+  change udQ D x+upo A B x-n.finalSource≤_
+  by_cases hz:n.secondNumerator=0
+  ·have hu:upo A B x=0:=by unfold upo uhd; exact if_pos hz
+   clear * - hu he;omega
+  obtain ⟨_,_,hv⟩:=atSite.site_values
+  have gp:=lt_of_le_of_ne pr.second_numerator_nonneg (Ne.symm hz)
+  have h:kind.threeCredit≤n.finalSource:=by
+   have hn:=pr.originY1
+   clear * - hn gp he
+   cases kind <;> norm_num [TerminalSiteKind.isNode,TerminalSiteKind.threeCredit,gp] at * <;> omega
+  rw[hv]
+  clear * - h;omega
+
 theorem uCHr (data:A.TerminalData B r) (input:NativeInputs A r)
-  (var:uAg7 A B<4*(D.n3:ℤ)+max (D.n3:ℤ) (uqW A B)) :
+  (var:uAg7 A B<6*(D.n3:ℤ)+max (max (D.n3:ℤ) (uqW A B)) ((D.n3:ℤ)+uqW A B-spatialDegree (ext (A.terminalY B)))) :
   u3h (A.secondG B) ((rho data)^4):=by
  refine ⟨pow_ne_zero _ (rho_ne data),?_⟩
  intro sn
@@ -535,19 +561,22 @@ theorem uCHr (data:A.TerminalData B r) (input:NativeInputs A r)
  have ed:spatialDegree e=(B.den.natDegree:ℤ):=by
   rw[show e=ext (planeMap B.den) from rfl,uec _ _ (plane_ne B.den_ne),
    spatialDegree_algebraMap]
- have sm:=le_trans (max_le
+ have ov (x:L) (_:x∈S):udQ D x+upo A B x-ord x y≤max (udQ D x) (upo A B x):=ov75 data input x
+ have ovsum:=Finset.sum_le_sum ov
+ rw[Finset.sum_sub_distrib,Finset.sum_add_distrib,ucW y S sy] at ovsum
+ have sm:=le_trans (max_le (max_le
     (Finset.sum_le_sum (s:=S) (fun x _ => le_max_left (udQ D x) (upo A B x)))
-    (Finset.sum_le_sum (s:=S) (fun x _ => le_max_right (udQ D x) (upo A B x)))) sm₀
+    (Finset.sum_le_sum (s:=S) (fun x _ => le_max_right (udQ D x) (upo A B x)))) ovsum) sm₀
  rw[uACI A B S sg,cv] at sm
- change max (D.n3:ℤ) (uqW A B) ≤ ∑ x∈S,(4*ord x k+4*(2*ord x d+ord x y)+ord x rv-
-   5*ord x g+4*ord x e+10*ucY D x-4*udQ D x+
+ change max (max (D.n3:ℤ) (uqW A B)) ((D.n3:ℤ)+uqW A B-spatialDegree (ext (A.terminalY B))) ≤ ∑ x∈S,(4*ord x k+4*(2*ord x d+ord x y)+ord x rv-
+   5*ord x g+4*ord x e+10*ucY D x-6*udQ D x+
    u5S (A.secondG B) ((rho data)^4) x) at sm
  simp only[Finset.sum_const_zero,Finset.sum_sub_distrib,
    Finset.sum_add_distrib,← Finset.mul_sum,
    ucW g S sg,ucW rv S sr,ucW k S sk,
    ucW d S sd,ucW y S sy,ucW e S se] at sm
  change 4*spatialDegree k+4*(2*spatialDegree d+spatialDegree y)+spatialDegree rv-
-    5*spatialDegree g+4*(B.den.natDegree:ℤ)+10*((D.n0:ℤ)+(D.n1:ℤ))<4*(D.n3:ℤ)+max (D.n3:ℤ) (uqW A B) at var
+    5*spatialDegree g+4*(B.den.natDegree:ℤ)+10*((D.n0:ℤ)+(D.n1:ℤ))<6*(D.n3:ℤ)+max (max (D.n3:ℤ) (uqW A B)) ((D.n3:ℤ)+uqW A B-spatialDegree (ext (A.terminalY B))) at var
  push_cast at av
  linarith only[sm,ed,var,av,cv]
 end
@@ -637,9 +666,9 @@ def uAC9 (a b l A:K[X]):Prop:=
  ∃E:K[X],E≠0∧l∣b*E∧(a.natDegree+b.natDegree+l.natDegree+E.natDegree<3*A.natDegree ∨
    a.natDegree+b.natDegree+3*E.natDegree<3*A.natDegree+l.natDegree)
 structure Mass60:Prop where
- dd:s.D.natDegree+4*(2097152-f.H.natDegree)≤1347384
- ud:∀i,(s.U i).natDegree+4*(2097152-f.H.natDegree)≤3444532
- vd:∀i,(s.V i).natDegree+4*(2097152-f.H.natDegree)≤5541684
+ dd:s.D.natDegree+4*(2097152-f.H.natDegree)≤1352612
+ ud:∀i,(s.U i).natDegree+4*(2097152-f.H.natDegree)≤3449760
+ vd:∀i,(s.V i).natDegree+4*(2097152-f.H.natDegree)≤5546912
  wide:∀z∈S,∀r:f.Rich,uAC9 (f.a z) (f.b z) r.l (denominator (f.a z))
 structure Square where
  mass:s.Mass60
@@ -680,13 +709,13 @@ theorem tt60:g.t.natDegree+2*(2097152-f.H.natDegree)≤684200:=by
  have b:=g.mass.dd
  rw[g.dn,natDegree_pow] at b
  omega
-theorem tt74:g.t.natDegree+2*(2097152-f.H.natDegree)≤673692:=by
+theorem tt74:g.t.natDegree+2*(2097152-f.H.natDegree)≤676306:=by
  have b:=g.mass.dd
  rw[g.dn,natDegree_pow] at b
  omega
-theorem nd (z:K):(g.nz z).natDegree+2*(2097152-f.H.natDegree)≤1722266:=by
+theorem nd (z:K):(g.nz z).natDegree+2*(2097152-f.H.natDegree)≤1724880:=by
  have u:=g.mass.ud
- have b:=part_deg (n:=3444532-4*(2097152-f.H.natDegree)) (A:=s.U)
+ have b:=part_deg (n:=3449760-4*(2097152-f.H.natDegree)) (A:=s.U)
   (fun i=>by have:=u i;omega) (z^q) 2
  rw[g.nz_sq,natDegree_pow] at b
  have:=f.hd
@@ -726,12 +755,12 @@ end
 section
 theorem uBj0 (κ P t V e n:K[X]) (kd:κ.natDegree≤0)
   (mh:hasseDeriv 2 Ndom=κ*Ndom.derivative)
-  (h:Ndom^3*P=n^4+t^2*e^4*V) (vd:V.natDegree+3*e.natDegree≤5541684)
-  (pn:L κ P≠0):(L κ P).natDegree+749772≤2*t.natDegree+e.natDegree:=by
+  (h:Ndom^3*P=n^4+t^2*e^4*V) (vd:V.natDegree+3*e.natDegree≤5546912)
+  (pn:L κ P≠0):(L κ P).natDegree+744544≤2*t.natDegree+e.natDegree:=by
  have E:=congrArg natDegree (cubic_flat κ Ndom P t V e n mh h)
  rw[natDegree_mul (pow_ne_zero _ ndomN) pn,natDegree_pow,udu] at E
  let R:=t^2*e^4*V
- have rd:R.natDegree≤2*t.natDegree+5541684+e.natDegree:=by
+ have rd:R.natDegree≤2*t.natDegree+5546912+e.natDegree:=by
   have d:=natDegree_mul_le (p:=t^2*e^4) (q:=V)
   have d':=natDegree_mul_le (p:=t^2) (q:=e^4)
   rw[natDegree_pow,natDegree_pow] at d'
@@ -752,9 +781,9 @@ theorem uBj0 (κ P t V e n:K[X]) (kd:κ.natDegree≤0)
  omega
 theorem msg_bound (t B H N y h zz:K[X])
   (m1:H^2∣zz+(H*B*y).derivative) (e:N=t*y+H*h)
-  (td:t.natDegree+2*(2097152-H.natDegree)≤673692) (bd:B.natDegree≤366488)
-  (hd:1998493≤ H.natDegree) (hu:H.natDegree≤2097152)
-  (nd:N.natDegree+2*(2097152-H.natDegree)≤1722266) (zd:zz.natDegree+(2097152-H.natDegree)≤3512212)
+  (td:t.natDegree+2*(2097152-H.natDegree)≤676306) (bd:B.natDegree≤371107)
+  (hd:1991711≤ H.natDegree) (hu:H.natDegree≤2097152)
+  (nd:N.natDegree+2*(2097152-H.natDegree)≤1724880) (zd:zz.natDegree+(2097152-H.natDegree)≤3516831)
   (zflat:zz.derivative=0) :
   ∃R:K[X],R.derivative=0∧H^2*R=t^2*zz+(H*B*t*N).derivative∧t∣R+t.derivative*B*h ∧
    (R≠0 → R.natDegree+(2097152-H.natDegree)+147≤ t.natDegree):=by
@@ -794,12 +823,12 @@ theorem msg_bound (t B H N y h zz:K[X])
 namespace Square
 variable {s} (g:s.Square) (r:f.Rich)
 def Mz (z:K):=L g.κ (r.l*s.wz z)
-theorem md (z:K) (mn:g.Mz r z≠0):(g.Mz r z).natDegree+749772≤2*g.t.natDegree+r.l.natDegree:=by
+theorem md (z:K) (mn:g.Mz r z≠0):(g.Mz r z).natDegree+744544≤2*g.t.natDegree+r.l.natDegree:=by
  refine uBj0 g.κ _ g.t (part s.V (C (z^q)^4)) r.l (r.l*g.nz z)
   g.kd g.mh ?_ ?_ mn
  swap
  ·rw[rl60 r]
-  have v:=part_deg (n:=5541684-4*(2097152-f.H.natDegree)) (A:=s.V)
+  have v:=part_deg (n:=5546912-4*(2097152-f.H.natDegree)) (A:=s.V)
    (fun i=>by have:=g.mass.vd i;omega) (z^q) 4
   have:=f.hd
   omega

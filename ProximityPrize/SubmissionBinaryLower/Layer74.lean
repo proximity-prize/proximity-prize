@@ -627,5 +627,128 @@ theorem uCRM (A:NativeAlphaData s p q R T)
   all_goals simp only[up8,c] <;> omega
  apply f.uAsn (by omega) (by omega) (7*c) 3 c 7 _ (by unfold c;omega) rfl (by unfold c;omega) cc _ (by decide) (by decide)
  all_goals simp only[up8,c] <;> omega
+
+def cap75 (y:ℕ):ℕ:=
+ if y<4500 then y else (32768+19*(y/64)+33*y)/64
+theorem uCRM75 (A:NativeAlphaData s p q R T)
+  (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
+  (J e:K[X]) (jn:J≠0) (en:e≠0)
+  (gd:A.secondG B=J^(2^4)) (ed:B.den=e^(2^4))
+  (num:2^4*J.natDegree=524288+B.den.natDegree)
+  (sites:Finset L):
+  let U:=alphaY (C A.eta) B.num B.den
+  17248≤(U.natDegree:ℤ) ∨ Mass (A.secondG B) U sites≤(cap75 U.natDegree:ℤ):=by
+ intro U
+ obtain ⟨S,a,f,dy,sep,dz,bound⟩:=urb A B 4 J e jn en gd ed num sites ueg ujv 32768
+  (by decide) (udv emb ueg 5 (by decide) (by decide +kernel)) uAPo
+ change S.U.natDegree=U.natDegree at dy
+ change ∀ M:ℕ,Witness S M→Mass (A.secondG B) U sites≤(M:ℤ) at bound
+ have t:S.U.natDegree=max (64*S.e.natDegree+32) (64*a.natDegree):=f.top
+
+ by_cases hi:17248≤S.U.natDegree
+ ·left;omega
+ right
+ let c:=S.U.natDegree/64
+ have eq:c=max a.natDegree S.e.natDegree:=by unfold c;omega
+ have cc:max S.e.natDegree a.natDegree≤c:=by omega
+ have cp:IsCoprime S.e a:=by
+  have d:=f.redU.symm
+  rw[f.eu,f.len,IsCoprime.mul_add_right_right_iff] at d
+  exact (IsCoprime.pow_iff (by decide:0<(64:ℕ)) (by decide:0<(64:ℕ))).mp d
+ have st (n:ℕ) (rg:Range c n):Step μ (ψ a) (ψ S.e) n:=by
+  have hd (a:K[X]):(ψ a).natDegree=a.natDegree:=natDegree_map _
+  have rn:Range (max (ψ a).natDegree (ψ S.e).natDegree) n:=by rwa[hd,hd,←eq]
+  intro P Q dp dq av al low high
+  exact cancelled μ (A74.uCbT μ) rn dp dq ((Polynomial.map_ne_zero_iff (algebraMap K L).injective).mpr f.en) (cp.map ψ) av al low high
+ rw[←dy]
+ apply bound
+ unfold cap75
+ split
+ ·exact f.witness (f.direct _ le_rfl)
+ have hd:(linear emb ujv).natDegree=32768:=udv emb ujv 15 (by decide) (by decide +kernel)
+ have boot {M:ℕ} (init:Witness S M) (room:M+2*c<S.U.natDegree):
+    Witness S ((32768+19*c+33*S.U.natDegree)/64):=by
+  let B:=(32768+2*c+47*S.U.natDegree)/64
+  have mid:=f.ujm sep hd init c (2*c) 47 64 B cc room
+    (by unfold B c;omega) (by decide) (by decide) (by unfold B;omega) (by omega)
+  let B2:=(32768+8*c+35*S.U.natDegree)/64
+  have mid2:=f.ujm sep hd mid c (8*c) 35 64 B2 cc
+   (by unfold B c;omega) (by unfold B2 c;omega) (by decide) (by decide) (by unfold B2;omega) (by omega)
+  exact f.ujm sep hd mid2 c (19*c) 33 64 _ cc
+   (by unfold B2 c;omega) (by unfold c;omega) (by decide) (by decide) (by omega) (by omega)
+ by_cases h7:S.U.natDegree<5200
+ ·apply boot (M:=(32768+15*c+7*S.U.natDegree)/15) _ (by unfold c;omega)
+  apply f.uAUa (15*c) 7 c 15 _ (st 7 (by unfold Range c;omega)) _ cc _ (by decide) (by decide)
+  all_goals unfold c
+  all_goals omega
+ by_cases h6:S.U.natDegree<6500
+ ·apply boot (M:=(32768+13*c+6*S.U.natDegree)/13) _ (by unfold c;omega)
+  apply f.uAUa (13*c) 6 c 13 _ (st 6 (by unfold Range c;omega)) _ cc _ (by decide) (by decide)
+  all_goals unfold c
+  all_goals omega
+ by_cases h5:S.U.natDegree<8300
+ ·apply boot (M:=(32768+11*c+5*S.U.natDegree)/11) _ (by unfold c;omega)
+  apply f.uAUa (11*c) 5 c 11 _ (st 5 (by unfold Range c;omega)) _ cc _ (by decide) (by decide)
+  all_goals unfold c
+  all_goals omega
+ by_cases h4:S.U.natDegree<10900
+ ·apply boot (M:=(32768+9*c+4*S.U.natDegree)/9) _ (by unfold c;omega)
+  apply f.uAUa (9*c) 4 c 9 _ (st 4 (by unfold Range c;omega)) _ cc _ (by decide) (by decide)
+  all_goals unfold c
+  all_goals omega
+ by_cases h3:S.U.natDegree<15232
+ ·apply boot (M:=(32768+7*c+3*S.U.natDegree)/7) _ (by unfold c;omega)
+  apply f.uAsn (by omega) (by omega) (7*c) 3 c 7 _ (by unfold c;omega) rfl (by unfold c;omega) cc _ (by decide) (by decide)
+  all_goals unfold c
+  all_goals omega
+ by_cases h2:S.U.natDegree<15776
+ ·apply boot (M:=(32768+5*c+2*S.U.natDegree)/5) _ (by unfold c;omega)
+  apply f.u0e hd c (5*c) 2 5 _ cc _ _ (by decide) (by decide)
+  all_goals unfold c
+  all_goals omega
+ apply boot (M:=(32768+5*c+2*S.U.natDegree)/5) _ (by unfold c;omega)
+ apply f.uATS (by omega) (by omega) (5*c) 2 c 5 _ (by unfold c;omega) rfl (by unfold c;omega) cc
+   _ (by decide) (by decide)
+ all_goals unfold c
+ all_goals omega
+theorem pair75 (A:NativeAlphaData s p q R T)
+  (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
+  (j:ℕ) (J e:K[X]) (jn:J≠0) (en:e≠0)
+  (gd:A.secondG B=J^(2^j)) (ed:B.den=e^(2^j))
+  (num:2^j*J.natDegree=524288+B.den.natDegree)
+  (sites:Finset L) (hj:((2^j:ℕ):ℤ)=16):
+  let U:=alphaY (C A.eta) B.num B.den
+  17248≤(U.natDegree:ℤ) ∨ (U.natDegree:ℤ)≤4500 ∨
+    512*Mass (A.secondG B) U sites≤262144+281*(U.natDegree:ℤ):=by
+ intro U
+ have x:(2:ℕ)^j=2^4:=by exact_mod_cast hj
+ have eq:=Nat.pow_right_injective (by decide:2>(1:ℕ)) x
+ subst j
+ rcases uCRM75 A B J e jn en gd ed num sites with hi|pay
+ ·exact .inl hi
+ right
+ unfold U
+ unfold cap75 at pay
+ split at pay <;>omega
+
+theorem pair76 (A:NativeAlphaData s p q R T)
+  (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
+  (j:ℕ) (J e:K[X]) (jn:J≠0) (en:e≠0)
+  (gd:A.secondG B=J^(2^j)) (ed:B.den=e^(2^j))
+  (num:2^j*J.natDegree=524288+B.den.natDegree)
+  (sites:Finset L) (hj:((2^j:ℕ):ℤ)=16):
+  let U:=alphaY (C A.eta) B.num B.den
+  17248≤(U.natDegree:ℤ) ∨ (U.natDegree:ℤ)<4500 ∨
+    4096*Mass (A.secondG B) U sites≤2097152+2131*(U.natDegree:ℤ):=by
+ intro U
+ have x:(2:ℕ)^j=2^4:=by exact_mod_cast hj
+ have eq:=Nat.pow_right_injective (by decide:2>(1:ℕ)) x
+ subst j
+ rcases uCRM75 A B J e jn en gd ed num sites with hi|pay
+ ·exact .inl hi
+ right
+ unfold U
+ unfold cap75 at pay
+ split at pay <;> omega
 end ProximityPrize.SubmissionBinaryLower.ucG
 end

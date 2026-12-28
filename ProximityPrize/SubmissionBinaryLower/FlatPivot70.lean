@@ -218,6 +218,8 @@ structure Site (d:Data) (x:L) (i l:ℤ):Prop where
  fj:2*max 0 (-(atX x d.a+2*atX x d.R))≤atX x d.a-atX x d.a%2+2*l
  v0:-4*l≤atX x d.V+max 0 (-(atX x d.a+2*atX x d.R))
  reg:i=1→atX x d.a=1→atX x d.V= -4→0≤atX x d.R
+ qord:atX x d.a-atX x d.a%2≤2*atX x d.Q
+ neg:i=1→atX x d.a+2*atX x d.R< -1→atX x d.a+2*atX x d.R-2≤atX x d.V
 
 theorem atV (x:L):atX x d.V=atX x d.k+atX x d.u:=by
  unfold V atX;rw[map_mul,ord_mul x (en70 d.kn) (en70 d.un)]

@@ -151,8 +151,8 @@ theorem uAAz {d w b D:ℕ} (hd:D≤d) (dp:0<d) (q:(D=1∧d=1∧w≤4)∨(D=d∧(
   (fd:f.natDegree≤5) (fp:f.map (evalRingHom 0)≠0)
   (pay:∀i,X^(a i)∣form f 5 (P i) (Q i))
   (peak:Prop) (test:d=1→¬peak→Trial f 5 P Q p 4∨Trial H 4 P Q p 3) (third:d=3→Trial f 5 P Q p 4):
-  umF h B e P Q a p 0≤(if d=1∧peak then (if e=14 then 37 else 37) else (if e=13 then 19 else if e=14 then 102/5 else 27)*(d:ℝ))-
-    (if 3≤d then (if e=13 then 19 else if e=14 then 102/5 else 27)/3*4 else if d=2∧w=2 then (if e=13 then 19 else if e=14 then 102/5 else 27) else 0):=by
+  umF h B e P Q a p 0≤(if d=1∧peak then (if e=14 then 182/5 else 37) else (if e=13 then 18 else if e=14 then (if d=1 then 468/25 else 387/20) else 27)*(d:ℝ))-
+    (if 3≤d then (if e=13 then 18 else if e=14 then 16 else 27)/3*4 else if d=2∧w=2 then (if e=13 then 18 else if e=14 then 18 else 27) else 0):=by
  obtain ⟨_,eq,rc⟩:=v.reduce fac
  have pos (i:I):0<capW a p 0 1 i:=by unfold capW;omega
  have pm (i:I):p i≤capW a p 0 1 i:=by unfold capW capV;omega
@@ -175,7 +175,7 @@ theorem uAAz {d w b D:ℕ} (hd:D≤d) (dp:0<d) (q:(D=1∧d=1∧w≤4)∨(D=d∧(
   case neg=>
    have b4:=sharp ((test rfl big).imp_right (fun tg=>⟨rfl,tg⟩))
    norm_num at b4
-   have h:=paid (ueJ e/Fintype.card I) 1
+   have h:=paid (ueJ e/Fintype.card I) (if e=14 then 67/50 else 1)
    rw[dz] at h
    interval_cases e<;>norm_num[ueJ,ue3,big] at h hr ⊢<;>linarith only[h,b4,hr,rn,ar,hz]
   have h:=paid (ueJ e/Fintype.card I) (if e=13 then 3/2 else if e=14 then 1623/1000 else 89/50)
@@ -189,7 +189,7 @@ theorem uAAz {d w b D:ℕ} (hd:D≤d) (dp:0<d) (q:(D=1∧d=1∧w≤4)∨(D=d∧(
  obtain ⟨l,not2⟩:=l
  have h1:¬(D=1∧peak):=by omega
  have h2:¬(D=2∧w=2):=by omega
- rw[if_neg h1,if_neg h2]
+ rw[if_neg h1,if_neg h2,if_neg (show D≠1 by omega)]
  -- Retain the full vertical order in the volume inequality.
  have h:=paid (ueJ e/Fintype.card I) D
  rw[dz] at h
@@ -199,6 +199,15 @@ theorem uAAz {d w b D:ℕ} (hd:D≤d) (dp:0<d) (q:(D=1∧d=1∧w≤4)∨(D=d∧(
  have dt:=mul_le_mul_of_nonneg_left tu dn
  by_cases dl:3≤D
  ·rw[if_pos dl]
+  by_cases he13:e=13
+  ·subst e
+   have du:=mul_le_mul_of_nonneg_left hz dn
+   rcases show D=3 ∨ 4≤D by omega with rfl|large
+   ·norm_num[ueJ,ue3] at h dr dt du hr ⊢
+    linarith only[h,ar,hr,dr,dt,du,rn]
+   have largeR:(4:ℝ)≤D:=by exact_mod_cast large
+   norm_num[ueJ,ue3] at h ⊢
+   linarith only[h,ar,hr,dr,dt,largeR,rn]
   by_cases edge:e=14∧D=3
   ·obtain ⟨rfl,rfl⟩:=edge
    have a4:=sharp (.inl (third rfl))
@@ -209,7 +218,7 @@ theorem uAAz {d w b D:ℕ} (hd:D≤d) (dp:0<d) (q:(D=1∧d=1∧w≤4)∨(D=d∧(
    linarith only[h,ar,hr,tu,hz,rn,a4]
   have dn3:(3:ℝ)≤D:=by exact_mod_cast dl
   have hi14:(if e=14 then (4:ℝ) else 3)≤D:=by split<;>exact_mod_cast (by omega)
-  interval_cases e<;>norm_num[ueJ,ue3] at h ⊢<;> (first | linarith only[h,ar,hr,dr,dt,dn3,rn] | (rw[if_pos rfl] at hi14;linarith only[h,ar,hr,dr,dt,dn3,rn,hi14]))
+  interval_cases e<;>norm_num[ueJ,ue3] at h ⊢<;> (first | contradiction | linarith only[h,ar,hr,dr,dt,dn3,rn] | (rw[if_pos rfl] at hi14;linarith only[h,ar,hr,dr,dt,dn3,rn,hi14]))
  rw[if_neg dl]
  by_cases he:e=14
  ·have hl:D=2:=by omega

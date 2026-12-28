@@ -32,7 +32,7 @@ private theorem sum_mark (marked s:Finset F):
  have sm':=Finset.card_le_card ss
  omega
 set_option maxHeartbeats 1950000 in
-theorem uCN7 (M:F[X]) (δ L O E a A B:F[X]) (μ:F) (marked:Finset F)
+theorem uCN7 (M:F[X]) (mdegree:M.natDegree=2097152) (δ L O E a A B:F[X]) (μ:F) (marked:Finset F)
   (an:A≠0) (bn:B≠0) (aa:a≠0) (en:E≠0) (mn:μ≠0)
   (lin:∀n, (M).coeff n≠0 → ∃r:ℕ, n=2^r) (one:(M).coeff 1≠0)
   (pell:C μ*a*E=A^4+M*B^4)
@@ -42,10 +42,11 @@ theorem uCN7 (M:F[X]) (δ L O E a A B:F[X]) (μ:F) (marked:Finset F)
   (ad:(a.natDegree:ℤ)≤t)
   (upper:4*(A.natDegree:ℤ)+3*T≤2*(δ.natDegree:ℤ)+4*((L.natDegree:ℤ)+O.natDegree)+4*t)
   (mark:Jet73.Band t L.natDegree marked.card v)
+  (budgetPoly:F[X]) (bh:2*(budgetPoly.natDegree:ℤ)+T≤2*t+2*L.natDegree)
   (P:F[X]) (degP:(P.natDegree:ℤ)=v)
   (triple:∀x:F,0<mult x P→ mult x P=1∧1≤mult x B ∧
-   3+mult x O≤mult x E∧mult x (M)=1∧1≤mult x a)
-  (sites: ∀ x:F,∃ h r y:ℤ,
+   3+mult x O≤mult x E∧mult x (M)=1∧1≤mult x a ∧ 2*mult x a+2*mult x O≤mult x E)
+  (sites: ∀ x:F,∃ h r y:ℤ,h+mult x L=mult x budgetPoly ∧
    Site (mult x δ) h (mult x E) (mult x (M)) (mult x L)
     (mult x O) (mult x a) r (mult x A) (mult x B) y (if x∈marked then 1 else 0)):
   False:=by
@@ -59,14 +60,18 @@ theorem uCN7 (M:F[X]) (δ L O E a A B:F[X]) (μ:F) (marked:Finset F)
 
  have ls:=sum_bound L s
  have tr (x:F):Site.u3k (mult x B) (mult x O) (mult x E) (mult x (M)) (mult x a) (mult x P):=
-  (uABH x P).eq_or_lt.imp Eq.symm (triple x)
+  (uABH x P).eq_or_lt.imp Eq.symm (fun h=>by
+   obtain ⟨u,b,c,d,e,_⟩:=triple x h
+   exact ⟨u,b,c,d,e⟩)
+ have extra (x:F) (h:mult x P=1):2*mult x a+2*mult x O≤mult x E:=
+  (triple x (by omega)).2.2.2.2.2
  have domAux (x:F) (_:x∈s):(mult x δ+2*mult x O)≤mult x A:=by
-  obtain ⟨h,r,y,p⟩:=sites x
+  obtain ⟨h,r,y,hZ,p⟩:=sites x
   exact p.dom73
  have dom:=Finset.sum_le_sum domAux
  simp only[Finset.sum_add_distrib,← Finset.mul_sum,ds,os,ps,degP] at dom
  have remAux (x:F) (_:x∈s):5*(mult x δ+2*mult x O)+12*mult x P≤4*mult x A+4*mult x E+2*(if x∈marked then 1 else 0:ℤ)+2*mult x L:=by
-  obtain ⟨h,r,y,p⟩:=sites x
+  obtain ⟨h,r,y,hZ,p⟩:=sites x
   exact p.rem73 (tr x)
  have rem:=Finset.sum_le_sum remAux
  simp only[Finset.sum_add_distrib,← Finset.mul_sum,ds,os,ps,degP] at rem
@@ -88,24 +93,24 @@ theorem uCN7 (M:F[X]) (δ L O E a A B:F[X]) (μ:F) (marked:Finset F)
   have h:=uA9H x rn (pow_ne_zero 4 an) (mul_ne_zero nn (pow_ne_zero 4 bn)) pell
   rw[rv,mult_pow _ an,mult_mul _ nn (pow_ne_zero 4 bn),mult_pow _ bn] at h
   exact ⟨h.2,h.1⟩
- obtain ⟨_,sdeg,c,c2⟩:=Jet73.prep lin one (show R=A^4+M*B^4 from pell) bn
+ obtain ⟨_,sdeg,sdeg75,c,c2⟩:=Jet73.prep lin one (show R=A^4+M*B^4 from pell) bn
  have flat:hasseD 1 A B=0:=by
   by_contra nz
-  have firstAux (x:F) (_:x∈s):(mult x δ+2*mult x O)≤2*mult x (hasseD 1 A B):=by
-   obtain ⟨h,r,y,p⟩:=sites x
-   exact p.first _ (uABH _ _) (Jet73.w_order x A B 1 nz)
+  have firstAux (x:F) (_:x∈s):2*(mult x δ+2*mult x O)+5*mult x P≤mult x E+(if x∈marked then 1 else 0:ℤ)+mult x L+3*mult x (hasseD 1 A B):=by
+   obtain ⟨h,r,y,hZ,p⟩:=sites x
+   exact p.first75 (tr x) (pc x) (uABH _ _) (Jet73.w_order x A B 1 nz)
   have first:=Finset.sum_le_sum firstAux
   simp only[Finset.sum_add_distrib,← Finset.mul_sum,ds,os,ps,degP] at first
   have top1:=sum_bound (hasseD 1 A B) s
   specialize sdeg 1
-  clear * - first small top1 sdeg rd
+  clear * - first small top1 sdeg rd es ms ls
   omega
 
  have parity (x:F):=(Jet73.pair x an bn flat)
  have wn:hasseD 2 A B≠0:=by
   intro z
   have wzAux (x:F) (_:x∈s):12*(mult x δ+2*mult x O)+24*mult x P≤10*mult x A+8*mult x E+2*(if x∈marked then 1 else 0:ℤ)+2*mult x L:=by
-   obtain ⟨h,r,y,p⟩:=sites x
+   obtain ⟨h,r,y,hZ,p⟩:=sites x
    exact p.uD1z (tr x) (pc x) (parity x) (Jet73.w_zero x an bn z)
   have wz:=Finset.sum_le_sum wzAux
   simp only[Finset.sum_add_distrib,← Finset.mul_sum,ds,os,ps,degP] at wz
@@ -118,22 +123,25 @@ theorem uCN7 (M:F[X]) (δ L O E a A B:F[X]) (μ:F) (marked:Finset F)
   unfold G;rw[mult_mul _ bn (pow_ne_zero 2 rn),mult_pow _ rn,rv];norm_num
  have kn:Jet73.knot (C c^2) A G≠0:=by
   intro z
-  have kzAux (x:F) (_:x∈s):12*(mult x δ+2*mult x O)+18*mult x P≤10*mult x A+4*mult x E+4*(if x∈marked then 1 else 0:ℤ)+4*mult x L:=by
-   obtain ⟨h,r,y,p⟩:=sites x
-   refine p.uCRw (tr x) (pc x) (parity x) ?_ ?_ ?_
+  have kzAux (x:F) (_:x∈s):20*(mult x δ+2*mult x O)+33*mult x P≤16*mult x A+6*mult x E+7*(if x∈marked then 1 else 0:ℤ)+mult x budgetPoly:=by
+   obtain ⟨h,r,y,hZ,p⟩:=sites x
+   rw[←hZ]
+   refine p.off76 (tr x) (pc x) (parity x) (extra x) ?_ ?_ ?_ ?_ ?_
    ·rw[←gv];exact fun h=>Jet73.knot_ne x an gn gf _ h z
    ·rw[←gv];exact fun h=>Jet73.uA2n x an gn gf _ (.inl h) z
    ·rw[←gv];exact fun h=>Jet73.uA2n x an gn gf _ (.inr h) z
+   ·rw[←gv];exact fun h=>Jet73.knot76 x an gn gf _ (.inl h) z
+   ·rw[←gv];exact fun h=>Jet73.knot76 x an gn gf _ (.inr h) z
   have kz:=Finset.sum_le_sum kzAux
   simp only[Finset.sum_add_distrib,← Finset.mul_sum,ds,os,ps,degP] at kz
-  linarith only[kz,nk,su,es,ms,ls]
- have advAux (x:F) (_:x∈s):9*(mult x δ+2*mult x O)+16*mult x P≤8*mult x A+4*mult x E+2*(if x∈marked then 1 else 0:ℤ)+2*mult x L:=by
-  obtain ⟨h,r,y,p⟩:=sites x
-  exact p.adv73 (tr x) (pc x) (parity x)
- have adv:=Finset.sum_le_sum advAux
- simp only[Finset.sum_add_distrib,← Finset.mul_sum,ds,os,ps,degP] at adv
- have wkAux (x:F) (_:x∈s):459*(mult x δ+2*mult x O)+1000*mult x P≤347*mult x A+140*mult x E+104*(if x∈marked then 1 else 0:ℤ)+205*mult x L+47*mult x (hasseD 2 A B)+20*mult x (Jet73.knot (C c^2) A G):=by
-  obtain ⟨h,r,y,p⟩:=sites x
+  have zs:=sum_bound budgetPoly s
+  specialize nk _ bh
+  linarith only[kz,nk,su,es,ms,zs]
+ have wkAux (x:F) (_:x∈s):34*(mult x δ+2*mult x O)+104*mult x P≤
+     8*mult x E+17*(if x∈marked then 1 else 0:ℤ)+14*mult x L+
+      17*mult x (hasseD 2 A B)+7*mult x (Jet73.knot (C c^2) A G)+9*mult x budgetPoly:=by
+  obtain ⟨h,r,y,hZ,p⟩:=sites x
+  rw[←hZ]
   have hk:=Jet73.knot_order x an gn gf _ kn
   have hks:=Jet73.knot_sym x an gn gf _ kn
   rw[gv,←add_assoc (2*mult x A) (mult x B)] at hk hks
@@ -144,13 +152,21 @@ theorem uCN7 (M:F[X]) (δ L O E a A B:F[X]) (μ:F) (marked:Finset F)
  simp only[Finset.sum_add_distrib,← Finset.mul_sum,ds,os,ps,degP] at wk
  have bd2:=sum_bound (hasseD 2 A B) s
  have bd4:=sum_bound (Jet73.knot (C c^2) A G) s
- have dk:2*(Jet73.knot (C c^2) A G).natDegree≤2*A.natDegree+5*R.natDegree:=
-  Jet73.uBkv c A B R c2 sdeg
- specialize sdeg 2
- have done:=final (by linarith only[adv,su,es,ls,ms]) (hasseD 2 A B).natDegree
-  (Jet73.knot (C c^2) A G).natDegree (by omega) (by omega)
- linarith only[done,wk,bd2,bd4,su,es,ms,ls]
-theorem uCN8 (i:K →+* F) (T₀:K[X]) (input:IsLinearized T₀ ∧ T₀.coeff 1≠0) (δ L O E a A B:F[X]) (μ:F) (marked:Finset F)
+ have dk:4*(Jet73.knot (C c^2) A G).natDegree≤4*A.natDegree+4*B.natDegree+9*R.natDegree:=
+  Jet73.uBkv c A B R c2 sdeg75
+ specialize sdeg75 2
+ have main:2097152+4*B.natDegree≤4*A.natDegree:=by
+  have eq:M*B^4=R-A^4:=by unfold R;rw[pell,add_sub_cancel_left]
+  have bd:=natDegree_sub_le R (A^4)
+  rw[←eq,natDegree_mul nn (pow_ne_zero _ bn),mdegree,natDegree_pow,natDegree_pow] at bd
+  have lt:=final.1
+  clear * - lt rd bd
+  omega
+ have done:=final.2 (hasseD 2 A B).natDegree
+  (Jet73.knot (C c^2) A G).natDegree budgetPoly.natDegree (by omega) (by omega) bh
+ have zs:=sum_bound budgetPoly s
+ linarith only[done,wk,bd2,bd4,es,ms,ls,zs]
+theorem uCN8 (i:K →+* F) (T₀:K[X]) (input:IsLinearized T₀ ∧ T₀.coeff 1≠0) (mdegree:T₀.natDegree=2097152) (δ L O E a A B:F[X]) (μ:F) (marked:Finset F)
   (an:A≠0) (bn:B≠0) (aa:a≠0) (en:E≠0) (mn:μ≠0)
   (pell:C μ*a*E=A^4+T₀.map i*B^4)
   {t v T:ℤ}
@@ -159,16 +175,17 @@ theorem uCN8 (i:K →+* F) (T₀:K[X]) (input:IsLinearized T₀ ∧ T₀.coeff 1
   (ad:(a.natDegree:ℤ)≤t)
   (upper:4*(A.natDegree:ℤ)+3*T≤2*(δ.natDegree:ℤ)+4*((L.natDegree:ℤ)+O.natDegree)+4*t)
   (mark:Jet73.Band t L.natDegree marked.card v)
+  (budgetPoly:F[X]) (bh:2*(budgetPoly.natDegree:ℤ)+T≤2*t+2*L.natDegree)
   (P:F[X]) (degP:(P.natDegree:ℤ)=v)
   (triple:∀x:F,0<mult x P→ mult x P=1∧1≤mult x B ∧
-   3+mult x O≤mult x E∧mult x (T₀.map i)=1∧1≤mult x a)
-  (sites: ∀ x:F,∃ h r y:ℤ,
+   3+mult x O≤mult x E∧mult x (T₀.map i)=1∧1≤mult x a ∧ 2*mult x a+2*mult x O≤mult x E)
+  (sites: ∀ x:F,∃ h r y:ℤ,h+mult x L=mult x budgetPoly ∧
    Site (mult x δ) h (mult x E) (mult x (T₀.map i)) (mult x L)
     (mult x O) (mult x a) r (mult x A) (mult x B) y (if x∈marked then 1 else 0)):
   False:=by
  have base:=Jet73.moveLin i T₀ input
- exact uCN7 (T₀.map i) δ L O E a A B μ marked an bn aa en mn base.1 base.2
-  pell cap top ad upper mark P degP triple sites
+ exact uCN7 (T₀.map i) (by rw[natDegree_map];exact mdegree) δ L O E a A B μ marked an bn aa en mn base.1 base.2
+  pell cap top ad upper mark budgetPoly bh P degP triple sites
 
 /-- Use the identity for all prefix subspaces before setting k = 21.
 This keeps the large product defining the locator out of the reduction. -/
@@ -188,15 +205,16 @@ def uAol (i:K →+* F) (T₀:K[X]):Prop:=
   (ad:(a.natDegree:ℤ)≤t)
   (upper:4*(A.natDegree:ℤ)+3*T≤2*(δ.natDegree:ℤ)+4*((L.natDegree:ℤ)+O.natDegree)+4*t)
   (mark:Jet73.Band t L.natDegree marked.card v)
+  (budgetPoly:F[X]) (bh:2*(budgetPoly.natDegree:ℤ)+T≤2*t+2*L.natDegree)
   (P:F[X]) (degP:(P.natDegree:ℤ)=v)
   (triple:∀x:F,0<mult x P→ mult x P=1∧1≤mult x B ∧
-   3+mult x O≤mult x E∧mult x (T₀.map i)=1∧1≤mult x a)
-  (sites: ∀ x:F,∃ h r y:ℤ,
+   3+mult x O≤mult x E∧mult x (T₀.map i)=1∧1≤mult x a ∧ 2*mult x a+2*mult x O≤mult x E)
+  (sites: ∀ x:F,∃ h r y:ℤ,h+mult x L=mult x budgetPoly ∧
    Site (mult x δ) h (mult x E) (mult x (T₀.map i)) (mult x L)
     (mult x O) (mult x a) r (mult x A) (mult x B) y (if x∈marked then 1 else 0)), False
 theorem uAHq (i:K →+* F) : uAol i Ndom:=by
- apply uD0b (uAol i)
- intro T₀ u
- exact @uCN8 F _ _ _ i T₀ u
+ refine uD0b (fun M=> M.natDegree=2097152 → uAol i M) ?_ ucP.udu
+ intro T₀ u md
+ exact @uCN8 F _ _ _ i T₀ u md
 end
 end ProximityPrize.SubmissionBinaryLower.ubQ.ub2

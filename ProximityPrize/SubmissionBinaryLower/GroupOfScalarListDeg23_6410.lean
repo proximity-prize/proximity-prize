@@ -2,6 +2,106 @@ import ProximityPrize.SubmissionBinaryLower.PayBypass69
 import ProximityPrize.SubmissionBinaryLower.ScalarTickets65
 import ProximityPrize.SubmissionBinaryLower.QuadraticCase6410
 set_option Elab.async false
+section ReplayNew76
+namespace ProximityPrize.SubmissionBinaryLower.uje
+open ubl
+open ubi uke
+open ukM (A mult mult_le)
+open scoped BigOperators
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 2000
+set_option synthInstance.maxSize 1024
+open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
+open ubl
+open ubi ubw ucq
+open ubt unw ueS uck ucK
+open ukq (localWeight)
+open up4 (Model)
+open ukM (A mult mult_le)
+open ubx (ufs)
+open BCHKSSubstitutionVanish
+open scoped BigOperators
+set_option maxHeartbeats 1700000
+local notation "K" => BinaryIRSProfile.Field
+local notation "I" => BinaryIRSProfile.Index
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 24000
+
+namespace win76
+private theorem fee76 (k T H:ℕ) (ht:H≤T) (hh:H≤197):
+  localSize (mult 16 7 12 k) 19 1 T-localSize (mult 16 7 12 k-k) 17 1 (T-H) ≤
+   (cost76 k:ℤ)*(T+1)+(rankKerD 93 17:ℤ)*((197+19+2*93:ℕ):ℤ):=by
+ let μ:=mult 16 7 12 k
+ let a:=rankKerD (μ-k) 17
+ have μmax:μ≤93:=mult_le 16 7 12 k (by decide)
+ have hA:a≤rankKerD 93 17:=
+  u04 17 ((Nat.sub_le μ k).trans μmax)
+ have L:=local_cost (μ-k) 17
+ have LL:localMoment (μ-k) 17+a*H≤rankKerD 93 17*(197+19+2*93):=by
+  have h₁:17+2*(μ-k)+H≤197+19+2*93:=by omega
+  have h₂:=Nat.mul_le_mul hA h₁
+  rw[Nat.mul_add] at h₂
+  exact (Nat.add_le_add_right L _).trans h₂
+ have rf:(cost76 k:ℤ)=(rankKerD μ 19:ℤ)-a:=by
+  rw[cost76_eq]
+  exact Nat.cast_sub ((u04 17 (Nat.sub_le μ k)).trans (uAHZ μ (by decide)))
+ have LC:(localMoment (μ-k) 17:ℤ)+a*H≤(rankKerD 93 17:ℤ)*((197+19+2*93:ℕ):ℤ):=by
+  exact_mod_cast LL
+ have nn:(0:ℤ)≤localMoment μ 19:=Int.natCast_nonneg _
+ change localSize μ 19 1 T-localSize (μ-k) 17 1 (T-H)≤_
+ unfold localSize
+ rw[rf,Nat.cast_sub ht]
+ dsimp only[a] at LC ⊢
+ simp only[Nat.cast_one,one_mul]
+ nlinarith only[LC,nn]
+
+theorem scalarEq76 {u₀ u₁:I→K} (f:Model u₀ u₁) (seed:mixed 1 f.F≤197)
+  (lo:(518:ℚ)/100≤(f.WF:ℚ)/wY) (hi:(f.WF:ℚ)/wY≤526/100):
+  ∃ R:BiPoly (Polynomial K),R≠0 ∧
+   R.natDegree≤(2*233082262+19*(5515505-2*(wY-1)))/wY ∧
+   (∀ j a,((R.coeff j).coeff a).natDegree≤2*350000000+19*197) ∧
+   ∀ (z:K) (P:K[X]) (S:Finset I),P.natDegree≤ wY→A≤ S.card →
+    (∀ i∈S,P.eval (BinaryIRSProfile.domain i)=u₀ i+z*u₁ i) →
+    evalContact (ubu f.F z) P=0→triEval (f.F.coeff 1) z P≠0 →
+    triEval R z P=0:=by
+ have wf:f.WF≤5515505:=by norm_num[wY] at hi;exact_mod_cast (show (f.WF:ℚ)≤5515505 by linarith)
+ have wl:5431618≤f.WF:=by norm_num[wY] at lo;exact_mod_cast (show (5431618:ℚ)≤f.WF by linarith)
+ let H:=mixed 1 f.F
+ have ht:H≤350000000:=seed.trans (by decide)
+ have n:Fintype.card I=N:=by rw[BinaryIRSProfile.card_index];rfl
+ have budget:
+   (∑ i,(localSize (mult 16 7 12 (f.k i)) 19 1 350000000 -
+    localSize (mult 16 7 12 (f.k i)-f.k i) 17 1 (350000000-H))) <
+   sourceSize wY 233082262 19 1 350000000-sourceSize wY (233082262-f.WF) 17 1 (350000000-H):=by
+  have each:=Finset.sum_le_sum (s:=Finset.univ) (fun i _=>
+   (fee76 (f.k i) 350000000 H ht seed).trans
+    (add_le_add_left (mul_le_mul_of_nonneg_right (Int.ofNat_le.mpr (bound76 (f.k i))) (by positivity)) _))
+  simp only[Finset.sum_const,Finset.card_univ,n,nsmul_eq_mul] at each
+  apply lt_of_le_of_lt each
+  have v:udw wY (233082262-f.WF) 17≤udw wY (233082262-5431618) 17:=
+   u9M.uACd wY 17 (by decide) (Nat.sub_le_sub_left wl _)
+  have cm:(0:ℤ)≤gMoment wY (233082262-f.WF) 17:=by positivity
+  have cf:((udw wY (233082262-f.WF) 17:ℤ)*((350000000-H:ℕ)+1)≤
+    (udw wY (233082262-5431618) 17:ℤ)*(350000000+1)):=by
+   exact_mod_cast Nat.mul_le_mul v (Nat.add_le_add_right (Nat.sub_le 350000000 H) 1)
+  have gm:(gMoment wY 233082262 19:ℤ)≤(udw wY 233082262 19:ℤ)*↑(233082262/(wY-1)):=by
+   exact_mod_cast uAUF _ _
+  have cert:(N:ℤ)*(15230*((350000000:ℤ)+1)+(rankKerD 93 17:ℤ)*((197+19+2*93:ℕ):ℤ))<
+    (udw wY 233082262 19:ℤ)*(350000000+1)-(udw wY 233082262 19:ℤ)*↑(233082262/(wY-1))-
+    (udw wY (233082262-5431618) 17:ℤ)*(350000000+1):=by
+   rw[ubt.fmE_eq,ubt.fmE_eq,ubt.fmR_eq]
+   decide +kernel
+  unfold sourceSize
+  simp only[Nat.cast_one,one_mul,Nat.cast_ofNat]
+  linarith only[cert,cm,cf,gm]
+ exact ukM.uBEr f 16 19 7 12 233082262 350000000 5515505
+   (by decide) (by decide) wf (by decide) seed ht
+   (by apply le_trans _ (Nat.succ_le_succ (Nat.sub_le_sub_left seed _));decide)
+   (by omega) budget (by decide)
+end win76
+end ProximityPrize.SubmissionBinaryLower.uje
+end ReplayNew76
+
 set_option linter.all false
 section
 section
@@ -61,21 +161,21 @@ private theorem u2v {u:I→K} {F₀:ContactPoly K} (f:Model u (fun _=> 0) 1)
 theorem uzN {u:I→K} {F₀:ContactPoly K}
   (f:Model u (fun _=> 0) 1) (lift:f.F=cLiftZ F₀)
   (lo:5242874≤ f.WF) (hi:f.WF<5872020)
-  (charge:uc1.charge f<275571) (S:Finset (K[X]))
+  (charge:uc1.charge f<282504) (S:Finset (K[X]))
   (deg: ∀ P∈S,P.natDegree≤ wY)
   (many: ∀ P∈S,A≤(fits u P).card)
   (roots: ∀ P∈S,evalContact F₀ P=0)
   (hl:5242874≤ f.WF) (hu:f.WF<5872020)
-  (profile:540000+0*orderCount f.k 3 ≤
+  (profile:541200+0*orderCount f.k 3 ≤
    f.WF-5242874+4*orderCount f.k 0+2*orderCount f.k 1)
-  (gap: ∀ P∈S,((41000-((min 8300 (3*((f.WF-5242874+4*orderCount f.k 0+2*orderCount f.k 1)-540000)/10):ℕ):ℤ)-(orderCount f.k 3:ℤ)/204)-(orderCount f.k 3:ℤ)/3)≤ G_val f.WF f.k (fits u P)+(((fits u P).card-1476980:ℕ):ℤ)):
+  (gap: ∀ P∈S,((44000-((min 8300 (3*((f.WF-5242874+4*orderCount f.k 0+2*orderCount f.k 1)-541200)/10):ℕ):ℤ)-(orderCount f.k 3:ℤ)/204)-(orderCount f.k 3:ℤ)/3)≤ G_val f.WF f.k (fits u P)+(((fits u P).card-1476820:ℕ):ℤ)):
   S.card≤5519:=by
  by_cases nonempty:S.Nonempty
  ·obtain ⟨P₀,hP₀⟩:=nonempty
   have forced (P:K[X]) (hP:P∈S) (i:I) (h:f.k i=3):i∈fits u P:=
    Finset.mem_filter.mpr ⟨Finset.mem_univ _,u2v f lift i h P (roots P hP)⟩
-  have cap3:orderCount f.k 3≤91857:=by
-   change (uc1.exceptions f).card+3*orderCount f.k 3<275571 at charge
+  have cap3:orderCount f.k 3≤94168:=by
+   change (uc1.exceptions f).card+3*orderCount f.k 3<282504 at charge
    omega
   obtain ⟨Q,cert⟩:=capture (Or.inl rfl) f lo hi hl hu
    ((uq6 f lift).trans (by decide)) cap3 profile
@@ -86,7 +186,7 @@ theorem uzN {u:I→K} {F₀:ContactPoly K}
     exact roots P hP
    exact cert.roots z P (fits u P) (deg P hP) onF
     (fun i=> by rw[udz];simp[fits]) (many P hP) (forced P hP) (gap P hP)
-  have room:(∅ :Finset K).card+2405412*1<Fintype.card K:=by
+  have room:(∅ :Finset K).card+2403775*1<Fintype.card K:=by
    rw[BF64.card_ext3]
    norm_num
   exact (uzo.count Q cert.nonzero _ cert.seed ∅ room S vanish).trans (cert.degree.trans (by decide))
@@ -175,7 +275,7 @@ private theorem uDir {u₀ u₁:I→K} {S:Finset K}
    exact ⟨Q,deg,height,nonzero,hdeg,hseed,hcap,hH,hD⟩
   ·simp only[uhe.allowance,ite_eq_right hp64,decide_eq_true_eq] at chk
    rcases chk with ⟨hdeg1,hprice⟩
-   set den:ℕ:=1476980-1048575
+   set den:ℕ:=1476820-1048575
    have hden_pos:0<den:=by decide
    have hH:height≤ budget:=by
     have h1:1≤2*deg-1:=by omega
@@ -522,7 +622,7 @@ theorem uAqE (u:I→K)
     simpa [Fpoly,fc] using ukB.usp fc z
    rw[heq];exact (hT P hP).2.2
   have hGz:evalContact (ubu G z) P=0:=by
-   refine hGvan A (by unfold W A;have h1:1≤2*1476980*m:=Nat.le_trans (by decide) (Nat.mul_le_mul_left _ hm);omega)
+   refine hGvan A (by unfold W A;have h1:1≤2*1476820*m:=Nat.le_trans (by decide) (Nat.mul_le_mul_left _ hm);omega)
     z P (hT P hP).1 (fits u P) (hT P hP).2.1 (fun i hi=> by simpa [fits] using (Finset.mem_filter.mp hi).2) hFP
   exact uxP Fpoly G d s hFdeg.le hGdeg (by omega) z P hFP hGz
  exact (uzo.count Φ hΦne 0 hHZ ∅ hroom T hvan).trans (hB.trans hdeg_cap)
@@ -575,9 +675,9 @@ theorem uBFU {u:I→K} {F₀:ContactPoly K}
  omega
 theorem uCNE {u:I→K} {F₀:ContactPoly K}
   (f:Model u (fun _=> 0) 1) (lift:f.F=cLiftZ F₀)
-  (big:551142≤ ujq.twiceCharge f)
+  (big:565008≤ ujq.twiceCharge f)
   (S:Finset (K[X])) (deg: ∀ P∈S,P.natDegree≤ wY)
-  (many: ∀ P∈S,1476980≤(fits u P).card)
+  (many: ∀ P∈S,1476820≤(fits u P).card)
   (roots: ∀ P∈S,evalContact F₀ P=0):
   S.card≤31942:=by
  classical
@@ -629,7 +729,7 @@ theorem uCNE {u:I→K} {F₀:ContactPoly K}
    (fun i hi=>by unfold ujq.primary;rw[if_pos (show i∈E∪F from hi)];omega) width heightRoom fee
  let sites:=tails ∪ B
  let Ebad:=sites.biUnion fun i=> (leading f i).roots.toFinset
- have hEbad:Ebad.card≤551142*(40*1):=by
+ have hEbad:Ebad.card≤565008*(40*1):=by
   calc
    Ebad.card
     ≤ ∑ i∈sites,(leading f i).roots.toFinset.card:=Finset.card_biUnion_le
@@ -637,20 +737,20 @@ theorem uCNE {u:I→K} {F₀:ContactPoly K}
      apply Finset.sum_le_sum;intro i hi
      exact (Multiset.toFinset_card_le _).trans ((Polynomial.card_roots' _).trans (usK f Hcap i))
    _=sites.card*(40*1):=by simp
-   _≤551142*(40*1):=Nat.mul_le_mul_right _
+   _≤565008*(40*1):=Nat.mul_le_mul_right _
      ((Finset.card_union_le tails B).trans ((Nat.add_le_add_right (Finset.card_union_le E F) _).trans
       (by rcases charge with h | ⟨he,hh,hb⟩<;>omega)))
  have hroom:Ebad.card+ujq.seedG 1<Fintype.card K:=by
   rw[BF64.card_ext3]
   exact (Nat.add_le_add_right hEbad _).trans_lt (by norm_num)
- have tailLoad:2358*275571≤(∑ i∈tails,ujq.tailDepth E i)+7074*B.card:=by
-  change 2358*275571≤(∑ i∈E ∪ F,ujq.tailDepth E i)+7074*B.card
+ have tailLoad:2342*282504≤(∑ i∈tails,ujq.tailDepth E i)+7026*B.card:=by
+  change 2342*282504≤(∑ i∈E ∪ F,ujq.tailDepth E i)+7026*B.card
   rw[Finset.sum_union ef]
-  have ee:(∑ i∈E,ujq.tailDepth E i)=2358*E.card:=by
-   rw[show 2358*E.card = ∑ _i∈E,2358 by simp[nsmul_eq_mul,Nat.mul_comm]]
+  have ee:(∑ i∈E,ujq.tailDepth E i)=2342*E.card:=by
+   rw[show 2342*E.card = ∑ _i∈E,2342 by simp[nsmul_eq_mul,Nat.mul_comm]]
    exact Finset.sum_congr rfl fun i h=> by simp[ujq.tailDepth,h]
-  have ff:(∑ i∈F,ujq.tailDepth E i)=1179*F.card:=by
-   rw[show 1179*F.card = ∑ _i∈F,1179 by simp[nsmul_eq_mul,Nat.mul_comm]]
+  have ff:(∑ i∈F,ujq.tailDepth E i)=1171*F.card:=by
+   rw[show 1171*F.card = ∑ _i∈F,1171 by simp[nsmul_eq_mul,Nat.mul_comm]]
    apply Finset.sum_congr rfl;intro i hi
    have n:i ∉ E:=fun h=> Finset.disjoint_left.mp ef h hi
    simp[ujq.tailDepth,n]
@@ -679,12 +779,12 @@ theorem uCNE {u:I→K} {F₀:ContactPoly K}
    ·exact False.elim (no (Finset.mem_filter.mpr ⟨Finset.mem_univ _,by simpa using matchFit⟩))
    ·exact bad
   have load:ujq.WG<ujq.mG*(fits u P).card +
-    (∑ i∈tails,ujq.tailDepth E i)+7074*B.card:=by
+    (∑ i∈tails,ujq.tailDepth E i)+7026*B.card:=by
    rw[add_assoc]
-   exact (by decide:ujq.WG<ujq.mG*1476980+2358*275571).trans_le
+   exact (by decide:ujq.WG<ujq.mG*1476820+2342*282504).trans_le
     (Nat.add_le_add (Nat.mul_le_mul_left ujq.mG (many P hP)) tailLoad)
   exact uACt.capture BinaryIRSProfile.domain (linePow u (fun _=> 0) 1) G z P
-   ujq.mG 7074 ujq.WG (fits u P) tails B bfit Tfun
+   ujq.mG 7026 ujq.WG (fits u P) tails B bfit Tfun
    (ujq.tailDepth E) on Gord Gjet miss (Gspace z P (deg P hP)) load
  exact ((uzo.count G Gn (ujq.seedG 1) Gz Ebad hroom S hvan).trans Gd).trans (by decide)
 end ProximityPrize.SubmissionBinaryLower.uAYT
@@ -810,7 +910,7 @@ private theorem uCAm {u₀ u₁:I→K} {q:ℕ}
   (S:Finset K) (hSbig:5706<S.card) (P:K→K[X]) (Az:K→Finset I)
   (d: ∀ z∈S,NativeAt f z (P z) (Az z))
   (detLoad:3*f.WF-8*wY+1<2*(∑ i:I,ubN.detOrd (f.k i)))
-  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<80501):
+  (gap: ∀ z∈S,G_val f.WF f.k (Az z)<81301):
   ∃ (Q:BiPoly (Polynomial K)) (E₀:Finset K),
    Q≠0∧Q.natDegree≤1∧(∀ j a,((Q.coeff j).coeff a).natDegree≤3804) ∧
    E₀.card≤3804 ∧
@@ -1023,13 +1123,13 @@ theorem uDbJ [ProximityPrize.SubmissionBinaryLower.ucl.ExpenseProof69] [Proximit
   {u:I→K} {F₀:ContactPoly K} (f:Model u (fun _=> 0) 1)
   (lift:f.F=cLiftZ F₀)
   (lo:5242874≤ f.WF) (hi:f.WF<5872020)
-  (charge:uc1.charge f<275571)
+  (charge:uc1.charge f<282504)
   (S:Finset (K[X]))
   (deg: ∀ P∈S,P.natDegree≤ wY)
   (many: ∀ P∈S,A≤(fits u P).card)
   (roots: ∀ P∈S,evalContact F₀ P=0)
-  (gap: ∀ P∈S,G_val f.WF f.k (fits u P)<(if ul9.shortBand f.WF f.k then 80501 else 89001))
-  (gap49:428600≤ f.WF-5242874+4*ucg.count f.k 0+2*ucg.count f.k 1 → ∀ P∈S,G_val f.WF f.k (fits u P)+(((fits u P).card-1476980:ℕ):ℤ)<((if 540000≤ f.WF-5242874+4*ucg.count f.k 0+2*ucg.count f.k 1 then (41000-((min 8300 (3*((f.WF-5242874+4*ucg.count f.k 0+2*ucg.count f.k 1)-540000)/10):ℕ):ℤ)-(ucg.count f.k 3:ℤ)/204) else (54600-(ucg.count f.k 3:ℤ)/40-((min 16800 (((f.WF-5242874+4*ucg.count f.k 0+2*ucg.count f.k 1)-428600)/5):ℕ):ℤ)))-(ucg.count f.k 3:ℤ)/3))
+  (gap: ∀ P∈S,G_val f.WF f.k (fits u P)<(if ul9.shortBand f.WF f.k then 81301 else 90601))
+  (gap49:428600≤ f.WF-5242874+4*ucg.count f.k 0+2*ucg.count f.k 1 → ∀ P∈S,G_val f.WF f.k (fits u P)+(((fits u P).card-1476820:ℕ):ℤ)<((if 541200≤ f.WF-5242874+4*ucg.count f.k 0+2*ucg.count f.k 1 then (44000-((min 8300 (3*((f.WF-5242874+4*ucg.count f.k 0+2*ucg.count f.k 1)-541200)/10):ℕ):ℤ)-(ucg.count f.k 3:ℤ)/204) else (54600-(ucg.count f.k 3:ℤ)/40-((min 16800 (((f.WF-5242874+4*ucg.count f.k 0+2*ucg.count f.k 1)-428600)/5):ℕ):ℤ)))-(ucg.count f.k 3:ℤ)/3))
   (shell: ∀ P∈S,u58 u P):
   S.card≤8_000_000_000_000_001:=by
  classical
@@ -1052,7 +1152,7 @@ theorem uDbJ [ProximityPrize.SubmissionBinaryLower.ucl.ExpenseProof69] [Proximit
  have hpa (z:K) (hz:z∈Sz):A≤(Az z).card:=many _ (hmemS z hz)
  have hagree (z:K) (_:z∈Sz) (i:I):
    i∈Az z↔(P_map z).eval (BinaryIRSProfile.domain i)=u i+z^1*0:=by simp[Az,fits]
- have hgapz (z:K) (hz:z∈Sz):G_val f.WF f.k (Az z)<(if ul9.shortBand f.WF f.k then 80501 else 89001):=gap _ (hmemS z hz)
+ have hgapz (z:K) (hz:z∈Sz):G_val f.WF f.k (Az z)<(if ul9.shortBand f.WF f.k then 81301 else 90601):=gap _ (hmemS z hz)
  have hlowfit (z:K) (hz:z∈Sz):(Az z).card<1483005:=
   shell _ (hmemS z hz)
  obtain ⟨E_ret,hEret_card,hsupply⟩:=
@@ -1068,7 +1168,7 @@ theorem uDbJ [ProximityPrize.SubmissionBinaryLower.ucl.ExpenseProof69] [Proximit
   have h1:(B P).card≤(B1 P).card+E_ret.card:=Finset.card_le_card_sdiff_add_card
   have h2:=hBcard P hP
   unfold bud6410 M at *;omega
- have lowGap44 (z:K) (hz:z∈Sz \ E_ret):G_val f.WF f.k (Az z)<(if ul9.shortBand f.WF f.k then 80501 else 89001):=
+ have lowGap44 (z:K) (hz:z∈Sz \ E_ret):G_val f.WF f.k (Az z)<(if ul9.shortBand f.WF f.k then 81301 else 90601):=
   hgapz z (Finset.mem_sdiff.mp hz).1
  rcases uAwC (Or.inl rfl) f lo hi seed ht.le charge
    (Sz \ E_ret) P_map Az hsupply lowGap44 with paid | ⟨lowGap,window,geometry,derivativeGate,plane⟩
@@ -1189,7 +1289,7 @@ theorem uDbJ [ProximityPrize.SubmissionBinaryLower.ucl.ExpenseProof69] [Proximit
    obtain ⟨s⟩:=(uA9o r.D dt ft).resolve_left hnoEsc
    have cap (i:I):f.k i≤3:=r.orders ▸ rLow.orderCap i
    have cs:=ucg.ueQ r cap
-   have affineLoad:r.D.W_F+1-5*wY+2*(r.D.n0+r.D.n1)<522963:=by
+   have affineLoad:r.D.W_F+1-5*wY+2*(r.D.n0+r.D.n1)<527182:=by
     rw[r.weight,cs.1,cs.2.1];have pl:=geometry.plane;norm_num[wY];omega
    refine ⟨r,s,rLow.orderCap,Or.resolve_left ?_ no⟩
    exact core.1 (Or.inl rfl) f window geometry derivativeGate plane
@@ -1646,27 +1746,28 @@ theorem uDA1 (u:I→K) (F₀:ContactPoly K)
      have seedRoom:mixed 1 model.F≤197:=seed.trans (by decide)
      have tiny:TF_cl.card≤99950:=by
       rcases recovery with ⟨d2,dg,d1,ds,mode,l,uq,cover,rr,g,lo,hi,gl,gu,prof⟩ |
-       ⟨lo,hi,prof⟩
+       ⟨lo,hi⟩ | ⟨lo,hi,prof⟩
       ·obtain ⟨p,ok,price,rfl,rfl,rfl,rfl,rfl,low,high⟩:=cover _ lo hi
        exact count (by rw[BF64.card_ext3];exact price.2.2) price.2.1
         (uje.from_plan model seedRoom p ok rr (fits u P₀) g low high gl gu prof)
-      ·rcases le_total ((W_F:ℚ)/wY) (2381/1000) with cut0 | cut0
+      ·exact count (by rw[BF64.card_ext3];decide) (by decide) (uje.win76.scalarEq76 model seedRoom lo hi)
+      ·rcases le_total ((W_F:ℚ)/wY) (237/100) with cut0 | cut0
        ·exact count (by rw[BF64.card_ext3];exact uje.uARO.usY.2.2)
          uje.uARO.usY.2.1
          (uje.uARO.uqv model seedRoom (fits u P₀) lo cut0 prof)
-       rcases le_total ((W_F:ℚ)/wY) (1243/500) with cut1 | cut1
+       rcases le_total ((W_F:ℚ)/wY) (2471/1000) with cut1 | cut1
        ·exact count (by rw[BF64.card_ext3];exact uje.uARP.usY.2.2)
          uje.uARP.usY.2.1
          (uje.uARP.uqv model seedRoom (fits u P₀) cut0 cut1 prof)
-       rcases le_total ((W_F:ℚ)/wY) (519/200) with cut2 | cut2
+       rcases le_total ((W_F:ℚ)/wY) (103/40) with cut2 | cut2
        ·exact count (by rw[BF64.card_ext3];exact uje.uARQ.usY.2.2)
          uje.uARQ.usY.2.1
          (uje.uARQ.uqv model seedRoom (fits u P₀) cut1 cut2 prof)
-       rcases le_total ((W_F:ℚ)/wY) (2707/1000) with cut3 | cut3
+       rcases le_total ((W_F:ℚ)/wY) (1341/500) with cut3 | cut3
        ·exact count (by rw[BF64.card_ext3];exact uje.uARR.usY.2.2)
          uje.uARR.usY.2.1
          (uje.uARR.uqv model seedRoom (fits u P₀) cut2 cut3 prof)
-       rcases le_total ((W_F:ℚ)/wY) (141/50) with cut4 | cut4
+       rcases le_total ((W_F:ℚ)/wY) (2791/1000) with cut4 | cut4
        ·exact count (by rw[BF64.card_ext3];exact uje.uARS.usY.2.2)
          uje.uARS.usY.2.1
          (uje.uARS.uqv model seedRoom (fits u P₀) cut3 cut4 prof)

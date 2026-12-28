@@ -101,11 +101,11 @@ section
 open udK
 -- Keep the support size on both sides of the root degree comparison.
 private theorem uDIK {a b c H n t p:K[X]}
-  (an:a≠0) (ad:a.natDegree+2*t.natDegree+1730664≤H.natDegree)
-  (bd:b.natDegree≤366488) (cd:c.natDegree≤2463636+H.natDegree) (hd:H.natDegree≤2097152)
+  (an:a≠0) (ad:a.natDegree+2*t.natDegree+1726045≤H.natDegree)
+  (bd:b.natDegree≤371107) (cd:c.natDegree≤2468255+H.natDegree) (hd:H.natDegree≤2097152)
   (pd:p.natDegree≤1048575) (e:a*n^4+H*b*n^2+c*t^2=0):
-  (a*(t*p+n)).natDegree+620172<H.natDegree:=by
- have cap:a.natDegree+n.natDegree+620172<H.natDegree:=by
+  (a*(t*p+n)).natDegree+620332<H.natDegree:=by
+ have cap:a.natDegree+n.natDegree+620332<H.natDegree:=by
   by_cases nn:n=0
   ·rw[nn,natDegree_zero];omega
   have d:a*n^4= -(H*b*n^2+c*t^2):=by linear_combination e
@@ -122,9 +122,9 @@ private theorem uDIK {a b c H n t p:K[X]}
  have h3:=natDegree_mul_le (p:=t) (q:=p)
  omega
 theorem uCbW {a b c H J p:K[X]} (an:a≠0)
-  (ad:a.natDegree+1730664≤H.natDegree) (bd:b.natDegree≤366488) (cd:c.natDegree≤2463636+H.natDegree)
+  (ad:a.natDegree+1726045≤H.natDegree) (bd:b.natDegree≤371107) (cd:c.natDegree≤2468255+H.natDegree)
   (hd:H.natDegree≤2097152) (hs:Squarefree H) (pd:p.natDegree≤1048575)
-  (jd:H.natDegree≤J.natDegree+620172) (jh:J∣H)
+  (jd:H.natDegree≤J.natDegree+620332) (jh:J∣H)
   (fp:J^3∣a*p^4+H*b*p^2+c) (fn:a*p^4+H*b*p^2+c≠0)
   (N T:K[X]) (tn:T≠0) (eq:a*N^4+H*b*T^2*N^2+c*T^4=0):False:=by
  obtain ⟨g,n,t,gn,cop,e,e'⟩:=split_pair (A:=N) (B:=T) (Or.inr tn)
@@ -140,7 +140,7 @@ theorem uCbW {a b c H J p:K[X]} (an:a≠0)
   apply mul_left_cancel₀ (pow_ne_zero 2 t0)
   rw[hA] at r
   linear_combination r
- have dA:A.natDegree+2*t.natDegree+1730664≤H.natDegree:=by
+ have dA:A.natDegree+2*t.natDegree+1726045≤H.natDegree:=by
   rw[hA,natDegree_mul (pow_ne_zero _ t0) A0,natDegree_pow] at ad
   omega
  let W:=t*p+n
@@ -218,7 +218,7 @@ theorem uCQ9 (D:ubN) (A:Finset I) (Yp:K[X])
 theorem uCQ5 (D:ubN) (A:Finset I) (Yp:K[X])
   (high:A=ugY D) (fit: ∀i∈A,Yp.eval (BinaryIRSProfile.domain i)=D.y i):
   let J:=loc (A∩D.Az)
-  (loc A).natDegree≤J.natDegree+620172∧J∣loc A∧J∣D.P+Yp∧J^3∣D.f1.eval D.P:=by
+  (loc A).natDegree≤J.natDegree+620332∧J∣loc A∧J∣D.P+Yp∧J^3∣D.f1.eval D.P:=by
  intro J
  have sites (i:I) (hi:i∈A∩D.Az):i∈ugY D:=
   high ▸ (Finset.mem_inter.mp hi).1
@@ -226,7 +226,7 @@ theorem uCQ5 (D:ubN) (A:Finset I) (Yp:K[X])
  ·have u:=Finset.card_union_add_card_inter A D.Az
   have m:(A∪D.Az).card≤2097152:=
    (Finset.card_le_univ _).trans (by rw[BinaryLargeGap.index_card];decide)
-  have k:1476980≤ D.Az.card:=le_trans (by decide) D.hAz_card
+  have k:1476820≤ D.Az.card:=le_trans (by decide) D.hAz_card
   unfold J;rw[loc_deg,loc_deg];omega
  ·rw[←pow_one J]
   apply umV
@@ -244,11 +244,11 @@ theorem uCQ5 (D:ubN) (A:Finset I) (Yp:K[X])
   exact (pow_dvd_pow _ (by omega:3≤2*D.k i-1)).trans
     (D.uABc i (Finset.mem_inter.mp hi).2)
 theorem uCQ6 (D:ubN) (A:Finset I) (b:K[X]) (hb:D.gj 1=loc A*b)
-  (high:A=ugY D) (cap:cost D+(D.n0+D.n1)≤366488):
-  (D.gj 2).natDegree≤366488∧b.natDegree≤366488∧(D.gj 0).natDegree≤4560788 ∧
-  (Mi D 0).natDegree≤5609362∧(Mi D 1).natDegree≤3512212∧(Mi D 2).natDegree≤1415062:=by
+  (high:A=ugY D) (cap:cost D+(D.n0+D.n1)≤371107):
+  (D.gj 2).natDegree≤371107∧b.natDegree≤371107∧(D.gj 0).natDegree≤4565407 ∧
+  (Mi D 0).natDegree≤5613981∧(Mi D 1).natDegree≤3516831∧(Mi D 2).natDegree≤1419681:=by
  obtain ⟨a,d,c⟩:=degABC D
- have h:b.natDegree≤366488:=by
+ have h:b.natDegree≤371107:=by
   by_cases bn:b=0
   ·simp[bn]
   have s:=D.n_sum_eq_N
@@ -266,9 +266,9 @@ section
 private theorem uDIM (D:ubN) (A B:Finset I) (b:K[X])
   (hb:D.gj 1=loc A*b) (high:A=ugY D)
   (bt:B=Finset.univ.filter (fun j:I=>3≤D.k j))
-  (cap:cost D+(D.n0+D.n1)≤(min 323920 (315615+21*D.n3/100))+D.n3):
+  (cap:cost D+(D.n0+D.n1)≤(min 325600 (316745+21*D.n3/100))+D.n3):
   loc B∣D.gj 2∧loc B^2∣b ∧
-  (D.gj 2).natDegree≤(min 323920 (315615+21*(loc B).natDegree/100))+(loc B).natDegree∧b.natDegree≤(min 323920 (315615+21*(loc B).natDegree/100))+(loc B).natDegree:=by
+  (D.gj 2).natDegree≤(min 325600 (316745+21*(loc B).natDegree/100))+(loc B).natDegree∧b.natDegree≤(min 325600 (316745+21*(loc B).natDegree/100))+(loc B).natDegree:=by
  have cnt:(loc B).natDegree=D.n3:=by
   rw[bt]
   unfold ubN.n3
@@ -304,15 +304,15 @@ private theorem uDIM (D:ubN) (A B:Finset I) (b:K[X])
   norm_num[wY,N] at s d
   omega
 theorem uA8g (S:Finset K) (q:ℕ) (D:K→ ubN) (A:Finset I)
-  (Y0 Y1:K[X]) (hd:1998493≤ A.card)
+  (Y0 Y1:K[X]) (hd:1991711≤ A.card)
   (high: ∀z∈S,A=ugY (D z))
   (fit: ∀z∈S,∀i∈A,(Y0+C (z^q)*Y1).eval (BinaryIRSProfile.domain i)=(D z).y i)
-  (cap: ∀z∈S,cost (D z)+((D z).n0+(D z).n1)≤366488)
+  (cap: ∀z∈S,cost (D z)+((D z).n0+(D z).n1)≤371107)
   (B:Finset I) (bt:∀z∈S,B=Finset.univ.filter (fun j:I=>3≤(D z).k j))
-  (sh:∀z∈S,cost (D z)+((D z).n0+(D z).n1)≤(min 323920 (315615+21*(D z).n3/100))+(D z).n3)
-  (cut:∀z∈S,0≤(D z).n0+(D z).n1→cost (D z)+((D z).n0+(D z).n1)≤min ((3239197-3*((D z).n0+(D z).n1))/10) ((315615000-278*((D z).n0+(D z).n1)+210*(D z).n3)/1000)+(D z).n3)
-  (rel72:∀x∈S,99500+(denominator ((D x).gj 2)).natDegree <
-    cost (D x)+((D x).n0+(D x).n1) → ∀z∈S,cost (D z)+((D z).n0+(D z).n1)≤340196):
+  (sh:∀z∈S,cost (D z)+((D z).n0+(D z).n1)≤(min 325600 (316745+21*(D z).n3/100))+(D z).n3)
+  (cut:∀z∈S,0≤(D z).n0+(D z).n1→cost (D z)+((D z).n0+(D z).n1)≤min ((676306-((D z).n0+(D z).n1))/2) ((316745000-278*((D z).n0+(D z).n1)+210*(D z).n3)/1000)+(D z).n3)
+  (rel72:∀x∈S,94000+(denominator ((D x).gj 2)).natDegree <
+    cost (D x)+((D x).n0+(D x).n1) → ∀z∈S,cost (D z)+((D z).n0+(D z).n1)≤342071):
   ∃ f:ubr S q,∃ r:f.Rich,f.H=loc A∧f.roots52=loc B ∧
    (∀z∈S,r.M0 z=Mi (D z) 0∧r.M1 z=Mi (D z) 1∧r.M2 z=Mi (D z) 2∧r.P z=(D z).P) ∧
    ∀z∈S,f.a z=(D z).gj 2∧f.H*f.b z=(D z).gj 1∧f.c z=(D z).gj 0:=by
@@ -336,7 +336,7 @@ theorem uA8g (S:Finset K) (q:ℕ) (D:K→ ubN) (A:Finset I)
    (D z).gj 2*(D z).P^4+loc A*b z*(D z).P^2+(D z).gj 0≠0:=by
   rw[←hb z hz,←fp_eq]
   exact (D z).u0K
- have joint (z:K) (hz:z∈S):((D z).gj 0).natDegree≤2463636+(loc A).natDegree:=by
+ have joint (z:K) (hz:z∈S):((D z).gj 0).natDegree≤2468255+(loc A).natDegree:=by
   have:=cap z hz
   have c:=(degABC (D z)).2.2
   have g:=(D z).n_sum_eq_N
@@ -344,7 +344,7 @@ theorem uA8g (S:Finset K) (q:ℕ) (D:K→ ubN) (A:Finset I)
   unfold N at g
   rw[loc_deg,high _ hz,uk0]
   omega
- have support (z:K) (hz:z∈S):((D z).gj 2).natDegree+1730664≤(loc A).natDegree:=by
+ have support (z:K) (hz:z∈S):((D z).gj 2).natDegree+1726045≤(loc A).natDegree:=by
   have bound:=cap z hz
   have a:=(degABC (D z)).1
   have g:=(D z).n_sum_eq_N
@@ -352,7 +352,7 @@ theorem uA8g (S:Finset K) (q:ℕ) (D:K→ ubN) (A:Finset I)
   rw[loc_deg,high _ hz,uk0]
   omega
  have support53 (z:K) (hz:z∈S):
-   ((D z).gj 2).natDegree+2097152≤(min 323920 (315615+21*(loc B).natDegree/100))+(loc B).natDegree+(loc A).natDegree:=by
+   ((D z).gj 2).natDegree+2097152≤(min 325600 (316745+21*(loc B).natDegree/100))+(loc B).natDegree+(loc A).natDegree:=by
   have h:=(degABC (D z)).1
   have m:=sh z hz
   have g:=(D z).n_sum_eq_N
@@ -364,7 +364,7 @@ theorem uA8g (S:Finset K) (q:ℕ) (D:K→ ubN) (A:Finset I)
   rw[cnt,loc_deg,high _ hz,uk0]
   omega
  have cf60 (z:K) (hz:z∈S):
-   ((D z).gj 0).natDegree≤2097148+(min 323920 (315615+21*(loc B).natDegree/100))+(loc B).natDegree+(loc A).natDegree:=by
+   ((D z).gj 0).natDegree≤2097148+(min 325600 (316745+21*(loc B).natDegree/100))+(loc B).natDegree+(loc A).natDegree:=by
   have h:=(degABC (D z)).2.2
   unfold wY at h
   have m:=sh z hz
@@ -377,9 +377,9 @@ theorem uA8g (S:Finset K) (q:ℕ) (D:K→ ubN) (A:Finset I)
   rw[cnt,loc_deg,high _ hz,uk0]
   omega
  have tight70 (z:K) (hz:z∈S) (hi:0≤2097152-(loc A).natDegree):
-   ((D z).gj 2).natDegree+2097152≤min ((3239197-3*(2097152-(loc A).natDegree))/10) ((315615000-278*(2097152-(loc A).natDegree)+210*(loc B).natDegree)/1000)+(loc B).natDegree+(loc A).natDegree ∧
-   ((D z).gj 0).natDegree≤2097148+min ((3239197-3*(2097152-(loc A).natDegree))/10) ((315615000-278*(2097152-(loc A).natDegree)+210*(loc B).natDegree)/1000)+(loc B).natDegree+(loc A).natDegree ∧
-   (b z).natDegree≤min ((3239197-3*(2097152-(loc A).natDegree))/10) ((315615000-278*(2097152-(loc A).natDegree)+210*(loc B).natDegree)/1000)+(loc B).natDegree:=by
+   ((D z).gj 2).natDegree+2097152≤min ((676306-(2097152-(loc A).natDegree))/2) ((316745000-278*(2097152-(loc A).natDegree)+210*(loc B).natDegree)/1000)+(loc B).natDegree+(loc A).natDegree ∧
+   ((D z).gj 0).natDegree≤2097148+min ((676306-(2097152-(loc A).natDegree))/2) ((316745000-278*(2097152-(loc A).natDegree)+210*(loc B).natDegree)/1000)+(loc B).natDegree+(loc A).natDegree ∧
+   (b z).natDegree≤min ((676306-(2097152-(loc A).natDegree))/2) ((316745000-278*(2097152-(loc A).natDegree)+210*(loc B).natDegree)/1000)+(loc B).natDegree:=by
   have cnt:(loc B).natDegree=(D z).n3:=by
    rw[bt _ hz]
    unfold ubN.n3
@@ -430,11 +430,11 @@ theorem uA8g (S:Finset K) (q:ℕ) (D:K→ ubN) (A:Finset I)
     ub (uAGD _) (D z).hPdeg (agree z hz).1 (agree z hz).2.1
     (fp z hz) (fn z hz),loc B,
    fun z hz=>uDIM (D z) A B (b z) (hb z hz) (high z hz) (bt z hz) (sh z hz),support53,cf60,rootHigh,full67,tight70⟩
- have strong (z:K) (hz:z∈S):f.H.natDegree≤(J z).natDegree+620172:=(agree z hz).1
+ have strong (z:K) (hz:z∈S):f.H.natDegree≤(J z).natDegree+620332:=(agree z hz).1
  have md54 (z:K) (hz:z∈S):
-   (Mi (D z) 0).natDegree+(2097152-f.H.natDegree)≤5609362 ∧
-   (Mi (D z) 1).natDegree+(2097152-f.H.natDegree)≤3512212 ∧
-   (Mi (D z) 2).natDegree+(2097152-f.H.natDegree)≤1415062:=by
+   (Mi (D z) 0).natDegree+(2097152-f.H.natDegree)≤5613981 ∧
+   (Mi (D z) 1).natDegree+(2097152-f.H.natDegree)≤3516831 ∧
+   (Mi (D z) 2).natDegree+(2097152-f.H.natDegree)≤1419681:=by
   have hh:f.H.natDegree+(D z).n0+(D z).n1=2097152:=by
    change (loc A).natDegree+_+_=_
    rw[loc_deg,high z hz,uk0]
@@ -448,11 +448,11 @@ theorem uA8g (S:Finset K) (q:ℕ) (D:K→ ubN) (A:Finset I)
   unfold cost at cc
   norm_num[Mi,ujX,wY] at d0 d1 d2 cc ⊢
   omega
- have strongCore72 (x:K) (hx:x∈S) (big:99500+(denominator (f.a x)).natDegree <
+ have strongCore72 (x:K) (hx:x∈S) (big:94000+(denominator (f.a x)).natDegree <
    (f.a x).natDegree+(2097152-f.H.natDegree)) (z:K) (hz:z∈S):
-   (Mi (D z) 0).natDegree+(2097152-f.H.natDegree)≤5583311 ∧
-   (Mi (D z) 1).natDegree+(2097152-f.H.natDegree)≤3486161 ∧
-   (Mi (D z) 2).natDegree+(2097152-f.H.natDegree)≤1389011:=by
+   (Mi (D z) 0).natDegree+(2097152-f.H.natDegree)≤5584945 ∧
+   (Mi (D z) 1).natDegree+(2097152-f.H.natDegree)≤3487795 ∧
+   (Mi (D z) 2).natDegree+(2097152-f.H.natDegree)≤1390645:=by
   have hh:f.H.natDegree+(D z).n0+(D z).n1=2097152:=by
    change (loc A).natDegree+_+_=_
    rw[loc_deg,high z hz,uk0]
@@ -466,7 +466,7 @@ theorem uA8g (S:Finset K) (q:ℕ) (D:K→ ubN) (A:Finset I)
    unfold N at *
    omega
   have cc:=rel72 x hx (by
-   change 99500+(denominator ((D x).gj 2)).natDegree < ((D x).gj 2).natDegree+(2097152-f.H.natDegree) at big
+   change 94000+(denominator ((D x).gj 2)).natDegree < ((D x).gj 2).natDegree+(2097152-f.H.natDegree) at big
    have da:=(degABC (D x)).1
    clear * - big hhx da
    omega) z hz
@@ -543,6 +543,24 @@ private theorem uCXP {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
   rfl
  rw[←even,eq]
  simp only[ubu,Polynomial.coeff_map,Polynomial.coe_mapRingHom]
+private theorem linearPrice76 {D:ubN} (bad:¬ujH D):
+    924707*cost D+2460846*D.n0+1230349*D.n1≤295336000000+1146553*D.n3:=by
+ have gross:1000000*((D.W_F:ℤ)-5242874)+2460846*(D.n0:ℤ)+1230349*(D.n1:ℤ)-
+     1146553*(D.n3:ℤ)-75293*((denominator (D.gj 2)).natDegree:ℤ)<295336000000:=by
+  by_contra paid
+  apply bad
+  unfold ujH
+  iterate 7 right
+  left
+  have ex:=Int.natCast_nonneg (ucu.nativeExceptional D)
+  omega
+ have degree:=Twin.unP _ D.ucc
+ have leading:=(degABC D).1
+ have lo:=D.hWF_lo
+ unfold cost at leading ⊢
+ unfold wY at lo leading ⊢
+ omega
+
 theorem uCZW {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
   (hq:q=1∨q=2) (height:mixed q g.F≤42*q) (hs:S.Nonempty)
   (route:ubN→Prop)
@@ -556,31 +574,31 @@ theorem uCZW {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Fin
  obtain ⟨z,hz⟩:=hs
  choose w s giv keep using native
  have cap (x:K) (h:x∈S):
-   cost (w x h).D+((w x h).D.n0+(w x h).D.n1)≤366488:=by
+   cost (w x h).D+((w x h).D.n0+(w x h).D.n1)≤371107:=by
   have e:=(giv x h).bound
   have d:=e.1
   have n:=e.2.1
   unfold cost wY
   omega
  have stronger (x:K) (h:x∈S):
-   100*cost (w x h).D+200*((w x h).D.n0+(w x h).D.n1)≤38466429 ∧
-    (4*(cost (w x h).D+((w x h).D.n0+(w x h).D.n1))+((w x h).D.n0+(w x h).D.n1)≤1101568+(denominator ((w x h).D.gj 2)).natDegree ∧
+   (100*cost (w x h).D+200*((w x h).D.n0+(w x h).D.n1)≤39061900∧250*cost (w x h).D+493*((w x h).D.n0+(w x h).D.n1)≤97064200) ∧
+    (4*(cost (w x h).D+((w x h).D.n0+(w x h).D.n1))+((w x h).D.n0+(w x h).D.n1)≤1115650+(denominator ((w x h).D.gj 2)).natDegree ∧
      (4*(cost (w x h).D+((w x h).D.n0+(w x h).D.n1))+((w x h).D.n0+(w x h).D.n1)≤1048577+(denominator ((w x h).D.gj 2)).natDegree ∨
-       16*(cost (w x h).D+((w x h).D.n0+(w x h).D.n1))+((w x h).D.n0+(w x h).D.n1)≤3386742+7*(denominator ((w x h).D.gj 2)).natDegree)) ∧
-    1000*cost (w x h).D+1278*(2*(w x h).D.n0+(w x h).D.n1)≤315615000+1210*(w x h).D.n3∧
+       16*(cost (w x h).D+((w x h).D.n0+(w x h).D.n1))+((w x h).D.n0+(w x h).D.n1)≤3436485+7*(denominator ((w x h).D.gj 2)).natDegree)) ∧
+    1000*cost (w x h).D+1278*(2*(w x h).D.n0+(w x h).D.n1)≤316745000+1210*(w x h).D.n3∧
     cost (w x h).D+((w x h).D.n0+(w x h).D.n1)≤106850+(denominator ((w x h).D.gj 2)).natDegree ∧
     u9c (w x h).D:=by
   have bound:=(giv x h).uu3
   obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,_,_,sg,_⟩:=giv x h
   have sh:=sg.short41b
   simp only[ucl.terminalCoordinates] at sh
-  have short:1000*(((w x h).D.W_F:ℤ)-5242874)+1278*(2*((w x h).D.n0:ℤ)+(w x h).D.n1)≤315615000+1210*((w x h).D.n3:ℤ):=by
+  have short:1000*(((w x h).D.W_F:ℤ)-5242874)+1278*(2*((w x h).D.n0:ℤ)+(w x h).D.n1)≤316745000+1210*((w x h).D.n3:ℤ):=by
    exact_mod_cast sh
   have lo:=(w x h).D.hWF_lo
   have d:=Twin.unP _ (w x h).D.ucc
   have a:=(degABC (w x h).D).1
   refine ⟨?_,?_,?_,?_,Or.inl ?_⟩ <;> unfold cost at a ⊢ <;> norm_num[wY] at lo a ⊢ <;> omega
- have small (x:K) (h:x∈S):(w x h).D.n0+(w x h).D.n1≤98659:=by have:=(giv x h).bound.2.1;omega
+ have small (x:K) (h:x∈S):(w x h).D.n0+(w x h).D.n1≤105441:=by have:=(giv x h).bound.2.1;omega
  have big:=fun x h=> (giv x h).bound.2.2.2
  have mid:=fun x h=> (giv x h).nonzero
  let d:=w z hz
@@ -588,8 +606,8 @@ theorem uCZW {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Fin
  have ed (x:K) (h:x∈S):D x=(w x h).D:=dite_eq_left h
  have same (x:K) (h:x∈S):(D x).k=d.D.k:=by rw[ed _ h,(w x h).orders,d.orders]
  let A:=ugY d.D
- have hd:1998493≤ A.card:=by
-  have m:d.D.n0+d.D.n1≤98659:=small z hz
+ have hd:1991711≤ A.card:=by
+  have m:d.D.n0+d.D.n1≤105441:=small z hz
   have:=d.D.n_sum_eq_N
   unfold A
   rw[uk0]
@@ -607,40 +625,48 @@ theorem uCZW {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Fin
   have e1:Y1.eval (BinaryIRSProfile.domain i)=u₁ i:=
    Lagrange.eval_interpolate_at_node u₁ BinaryIRSProfile.domain.injective.injOn hi
   rw[eval_add,eval_mul,eval_C,e0,e1,ed _ h,(w x h).received]
- have bd (x:K) (h:x∈S):cost (D x)+((D x).n0+(D x).n1)≤366488:=by
+ have bd (x:K) (h:x∈S):cost (D x)+((D x).n0+(D x).n1)≤371107:=by
   rw[ed _ h];exact cap x h
  let B:=Finset.univ.filter (fun j:I=>3≤d.D.k j)
  have bt (x:K) (h:x∈S):B=Finset.univ.filter (fun j:I=>3≤(D x).k j):=by rw[same x h]
- have sh (x:K) (h:x∈S):cost (D x)+((D x).n0+(D x).n1)≤(min 323920 (315615+21*(D x).n3/100))+(D x).n3:=by
+ have sh (x:K) (h:x∈S):cost (D x)+((D x).n0+(D x).n1)≤(min 325600 (316745+21*(D x).n3/100))+(D x).n3:=by
   rw[ed x h]
   have bnd:=(giv x h).bound
   have v:=bnd.2.2.1
   obtain ⟨_,_,_,_,_,_,_,_,_,_,short,_,_,_,guard,_⟩:=giv x h
   have le:=guard.short41b
   simp only[ucl.terminalCoordinates] at le
-  have pr:1000*(((w x h).D.W_F:ℤ)-5242874)+1278*(2*((w x h).D.n0:ℤ)+(w x h).D.n1)≤315615000+1210*((w x h).D.n3:ℤ):=by exact_mod_cast le
+  have pr:1000*(((w x h).D.W_F:ℤ)-5242874)+1278*(2*((w x h).D.n0:ℤ)+(w x h).D.n1)≤316745000+1210*((w x h).D.n3:ℤ):=by exact_mod_cast le
   unfold cost wY
   clear * - pr v bnd short
   omega
- have cut (x:K) (h:x∈S):0≤(D x).n0+(D x).n1→cost (D x)+((D x).n0+(D x).n1)≤min ((3239197-3*((D x).n0+(D x).n1))/10) ((315615000-278*((D x).n0+(D x).n1)+210*(D x).n3)/1000)+(D x).n3:=by
+ have cut (x:K) (h:x∈S):0≤(D x).n0+(D x).n1→cost (D x)+((D x).n0+(D x).n1)≤min ((676306-((D x).n0+(D x).n1))/2) ((316745000-278*((D x).n0+(D x).n1)+210*(D x).n3)/1000)+(D x).n3:=by
   rw[ed x h]
   have bnd:=(giv x h).bound
   have v:=bnd.2.2.1
   obtain ⟨_,_,_,_,_,_,_,_,_,_,short,_,_,_,guard,_⟩:=giv x h
   have le:=guard.short41b
   simp only[ucl.terminalCoordinates] at le
-  have pr:1000*(((w x h).D.W_F:ℤ)-5242874)+1278*(2*((w x h).D.n0:ℤ)+(w x h).D.n1)≤315615000+1210*((w x h).D.n3:ℤ):=by exact_mod_cast le
+  have pr:1000*(((w x h).D.W_F:ℤ)-5242874)+1278*(2*((w x h).D.n0:ℤ)+(w x h).D.n1)≤316745000+1210*((w x h).D.n3:ℤ):=by exact_mod_cast le
   unfold cost wY
   intro _
   clear * - pr short v bnd
   omega
- have rel72:∀x∈S,99500+(denominator ((D x).gj 2)).natDegree <
-    cost (D x)+((D x).n0+(D x).n1) → ∀z∈S,cost (D z)+((D z).n0+(D z).n1)≤340196:=by
+ have rel72:∀x∈S,94000+(denominator ((D x).gj 2)).natDegree <
+    cost (D x)+((D x).n0+(D x).n1) → ∀z∈S,cost (D z)+((D z).n0+(D z).n1)≤342071:=by
   intro x hx big72 y hy
-  rw[ed y hy]
-  have b72:=(giv y hy).bound
-  unfold cost wY
-  clear * - b72
+  rw[ed x hx] at big72
+  have b72:=(giv x hx).uu3
+  have common73:cost (D y)+((D y).n0+(D y).n1)=
+      cost (w x hx).D+((w x hx).D.n0+(w x hx).D.n1):=by
+   rw[ed y hy]
+   unfold cost ubN.n0 ubN.n1
+   rw[(w y hy).weight,(w x hx).weight,(w y hy).orders,(w x hx).orders]
+  rw[common73]
+  have lo:=(w x hx).D.hWF_lo
+  clear * - b72 big72 lo
+  unfold cost wY at big72 ⊢
+  unfold wY at lo
   omega
  obtain ⟨f,r,hA,hB,Mc,rp⟩:=uA8g S q D A Y0 Y1 hd high fit bd B bt sh cut rel72
  have wide:f.Wider:=by
@@ -669,7 +695,7 @@ theorem uCZW {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Fin
    dsimp only
    rw[(rp x h).2.1,ed _ h,uCXP (w x h),Polynomial.coeff_map]
    rfl
- refine ⟨f,⟨fun x h=> le_trans (by decide:186842≤186842) (wide x h),?_,r,?_⟩,wide,⟨pa,pb,r,cost d.D,?_⟩,r,?_⟩
+ refine ⟨f,⟨fun x h=> le_trans (by decide:179091≤179091) (wide x h),?_,r,?_⟩,wide,⟨pa,pb,r,cost d.D,?_⟩,r,?_⟩
  ·intro T sub many B all x h
   rw[pa.interpolate sub (by omega) x h]
   exact Finset.dvd_sum fun y hy=> dvd_mul_of_dvd_right (all y hy) _
@@ -678,7 +704,15 @@ theorem uCZW {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Fin
   have b:=Mc x h
   have l:=high x h
   rw[ed _ h] at a b l
-  refine ⟨?_,(w x h).D,s x h,a.1,a.2.1,a.2.2,by rw[hA,l],⟨cap x h,stronger x h⟩,small x h,b.1,b.2.1,b.2.2.1,
+  obtain ⟨cSpan,cFund,cShort,cGap,cSim⟩:=stronger x h
+  have cRoot:f.roots52.natDegree=(w x h).D.n3:=by
+   rw[hB,bt x h,ed x h]
+   unfold ubN.n3
+   exact loc_deg _
+  have extra:=linearPrice76 (by
+   obtain ⟨_,_,_,_,_,_,_,_,_,_,_,_,bad,_⟩:=giv x h
+   exact bad)
+  refine ⟨?_,(w x h).D,s x h,a.1,a.2.1,a.2.2,by rw[hA,l],⟨cap x h,cSpan,cFund,cShort,cGap,cSim,cRoot,extra⟩,small x h,b.1,b.2.1,b.2.2.1,
    ucg.u7M (w x h) (fun i=>BinaryOrderCap.uv1
     (by decide) _ _ g.fc g.F g.eq g.irreducible g.slope g.degree (g.ord i)),?_⟩
   ·intro n
@@ -754,7 +788,7 @@ private theorem uCXO {u₀ u₁:I→ K} {q:ℕ} {f:Model u₀ u₁ q}
 private theorem uCc1 {D:ubN} {s:ubh D} (h:ui1 s):u9c D:=by
  obtain ⟨f,flat,bad,_⟩:=h
  apply f.uCc0 flat
- have bonus: ¬ 293474*1000000≤1000000*((D.W_F:ℤ)-5242874)+2434298*(D.n0:ℤ)+
+ have bonus: ¬ 294648*1000000≤1000000*((D.W_F:ℤ)-5242874)+2434298*(D.n0:ℤ)+
    1217079*(D.n1:ℤ)-1122903*(D.n3:ℤ)-74742*((denominator (D.gj 2)).natDegree:ℤ):=by
   intro paid
   apply bad
@@ -781,18 +815,18 @@ theorem uCZV {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Fin
  obtain ⟨z,hz⟩:=hs
  choose w s giv keep using native
  have cap (x:K) (h:x∈S):
-   cost (w x h).D+((w x h).D.n0+(w x h).D.n1)≤366488:=by
+   cost (w x h).D+((w x h).D.n0+(w x h).D.n1)≤371107:=by
   have e:=(giv x h).bound
   have d:=e.1
   have n:=e.2.1
   unfold cost wY
   omega
  have stronger (x:K) (h:x∈S):
-   100*cost (w x h).D+200*((w x h).D.n0+(w x h).D.n1)≤38466429 ∧
-    (4*(cost (w x h).D+((w x h).D.n0+(w x h).D.n1))+((w x h).D.n0+(w x h).D.n1)≤1101568+(denominator ((w x h).D.gj 2)).natDegree ∧
+   (100*cost (w x h).D+200*((w x h).D.n0+(w x h).D.n1)≤39061900∧250*cost (w x h).D+493*((w x h).D.n0+(w x h).D.n1)≤97064200) ∧
+    (4*(cost (w x h).D+((w x h).D.n0+(w x h).D.n1))+((w x h).D.n0+(w x h).D.n1)≤1115650+(denominator ((w x h).D.gj 2)).natDegree ∧
      (4*(cost (w x h).D+((w x h).D.n0+(w x h).D.n1))+((w x h).D.n0+(w x h).D.n1)≤1048577+(denominator ((w x h).D.gj 2)).natDegree ∨
-       16*(cost (w x h).D+((w x h).D.n0+(w x h).D.n1))+((w x h).D.n0+(w x h).D.n1)≤3386742+7*(denominator ((w x h).D.gj 2)).natDegree)) ∧
-    1000*cost (w x h).D+1278*(2*(w x h).D.n0+(w x h).D.n1)≤315615000+1210*(w x h).D.n3∧
+       16*(cost (w x h).D+((w x h).D.n0+(w x h).D.n1))+((w x h).D.n0+(w x h).D.n1)≤3436485+7*(denominator ((w x h).D.gj 2)).natDegree)) ∧
+    1000*cost (w x h).D+1278*(2*(w x h).D.n0+(w x h).D.n1)≤316745000+1210*(w x h).D.n3∧
     cost (w x h).D+((w x h).D.n0+(w x h).D.n1)≤106850+(denominator ((w x h).D.gj 2)).natDegree ∧
     u9c (w x h).D:=by
   have v:=(giv x h).narrow.2.2.1
@@ -812,8 +846,8 @@ theorem uCZV {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Fin
  have ed (x:K) (h:x∈S):D x=(w x h).D:=dite_eq_left h
  have same (x:K) (h:x∈S):(D x).k=d.D.k:=by rw[ed _ h,(w x h).orders,d.orders]
  let A:=ugY d.D
- have hd:1998493≤ A.card:=by
-  have m:d.D.n0+d.D.n1≤98659:=small z hz
+ have hd:1991711≤ A.card:=by
+  have m:d.D.n0+d.D.n1≤105441:=small z hz
   have:=d.D.n_sum_eq_N
   unfold A
   rw[uk0]
@@ -831,11 +865,11 @@ theorem uCZV {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Fin
   have e1:Y1.eval (BinaryIRSProfile.domain i)=u₁ i:=
    Lagrange.eval_interpolate_at_node u₁ BinaryIRSProfile.domain.injective.injOn hi
   rw[eval_add,eval_mul,eval_C,e0,e1,ed _ h,(w x h).received]
- have bd (x:K) (h:x∈S):cost (D x)+((D x).n0+(D x).n1)≤366488:=by
+ have bd (x:K) (h:x∈S):cost (D x)+((D x).n0+(D x).n1)≤371107:=by
   rw[ed _ h];exact cap x h
  let B:=Finset.univ.filter (fun j:I=>3≤d.D.k j)
  have bt (x:K) (h:x∈S):B=Finset.univ.filter (fun j:I=>3≤(D x).k j):=by rw[same x h]
- have sh (x:K) (h:x∈S):cost (D x)+((D x).n0+(D x).n1)≤(min 323920 (315615+21*(D x).n3/100))+(D x).n3:=by
+ have sh (x:K) (h:x∈S):cost (D x)+((D x).n0+(D x).n1)≤(min 325600 (316745+21*(D x).n3/100))+(D x).n3:=by
   rw[ed x h]
   have broad:=(giv x h).all60
   have lim:=broad.2.2.2.2.1
@@ -844,7 +878,7 @@ theorem uCZV {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Fin
   have wr:=cheap
   clear * - v lim wr
   omega
- have cut (x:K) (h:x∈S):0≤(D x).n0+(D x).n1→cost (D x)+((D x).n0+(D x).n1)≤min ((3239197-3*((D x).n0+(D x).n1))/10) ((315615000-278*((D x).n0+(D x).n1)+210*(D x).n3)/1000)+(D x).n3:=by
+ have cut (x:K) (h:x∈S):0≤(D x).n0+(D x).n1→cost (D x)+((D x).n0+(D x).n1)≤min ((676306-((D x).n0+(D x).n1))/2) ((316745000-278*((D x).n0+(D x).n1)+210*(D x).n3)/1000)+(D x).n3:=by
   rw[ed x h]
   have broad:=(giv x h).all60
   have lim:=broad.2.2.2.2.1
@@ -854,8 +888,8 @@ theorem uCZV {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Fin
   intro _
   clear * - v short broad wr
   omega
- have rel72:∀x∈S,99500+(denominator ((D x).gj 2)).natDegree <
-    cost (D x)+((D x).n0+(D x).n1) → ∀z∈S,cost (D z)+((D z).n0+(D z).n1)≤340196:=by
+ have rel72:∀x∈S,94000+(denominator ((D x).gj 2)).natDegree <
+    cost (D x)+((D x).n0+(D x).n1) → ∀z∈S,cost (D z)+((D z).n0+(D z).n1)≤342071:=by
   intro x hx big72 y hy
   rw[ed x hx] at big72
   have b72:=(giv x hx).all60
@@ -893,7 +927,7 @@ theorem uCZV {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Fin
    dsimp only
    rw[(rp x h).2.1,ed _ h,uCXO (w x h),Polynomial.coeff_map]
    rfl
- refine ⟨f,⟨fun x h=> le_trans (by decide:186842≤186842) (wide x h),?_,r,?_⟩,wide,⟨pa,pb,r,g.WF,g.k,?_⟩,r,?_⟩
+ refine ⟨f,⟨fun x h=> le_trans (by decide:179091≤179091) (wide x h),?_,r,?_⟩,wide,⟨pa,pb,r,g.WF,g.k,?_⟩,r,?_⟩
  ·intro T sub many B all x h
   rw[pa.interpolate sub (by omega) x h]
   exact Finset.dvd_sum fun y hy=> dvd_mul_of_dvd_right (all y hy) _
@@ -902,7 +936,15 @@ theorem uCZV {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Fin
   have b:=Mc x h
   have l:=high x h
   rw[ed _ h] at a b l
-  refine ⟨?_,(w x h).D,s x h,a.1,a.2.1,a.2.2,by rw[hA,l],⟨cap x h,stronger x h⟩,small x h,b.1,b.2.1,b.2.2.1,
+  obtain ⟨cSpan,cFund,cShort,cGap,cSim⟩:=stronger x h
+  have cRoot:f.roots52.natDegree=(w x h).D.n3:=by
+   rw[hB,bt x h,ed x h]
+   unfold ubN.n3
+   exact loc_deg _
+  have extra:=linearPrice76 (by
+   obtain ⟨_,_,bad,_⟩:=giv x h
+   exact bad)
+  refine ⟨?_,(w x h).D,s x h,a.1,a.2.1,a.2.2,by rw[hA,l],⟨cap x h,cSpan,cFund,cShort,cGap,cSim,cRoot,extra⟩,small x h,b.1,b.2.1,b.2.2.1,
    ucg.u7M (w x h) (fun i=>BinaryOrderCap.uv1
     (by decide) _ _ g.fc g.F g.eq g.irreducible g.slope g.degree (g.ord i)),?_⟩
   ·intro n

@@ -8,7 +8,7 @@ set_option maxHeartbeats 12500000
 private theorem uDJg {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 0 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
  (info:EarlyInfo68 j a ρ τ y t φ) (lev:j=1) :
- 0  ≤  315536*((8*a+20*ρ-8*τ))+1475712*(H)+315536*(y)-1468734*(τ)+1566816*(φ)+56791*(i)+224671*(m)-1003588*((a%2))+6291243:=by
+ 0  ≤  316136*((8*a+20*ρ-8*τ))+1470912*(H)+316136*(y)-1468734*(τ)+1562000*(φ)+56791*(i)+224671*(m)-1003588*((a%2))+6291243:=by
  have ha:=s.ha
  have ht:=s.ht
  have mn:=s.mn
@@ -63,7 +63,7 @@ private theorem uDJg {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  have f104 : 0 ≤ 3-τ ∨ 0 ≤ τ-5 ∨ 0 ≤ (ucQ 2 τ)-τ := by have hh:=s.ht;clear * - hh;unfold ucQ;split_ifs <;> omega
  have f108 : 0 ≤ 7-τ ∨ 0 ≤ τ-9 ∨ 0 ≤ (ucQ 2 τ)-τ := by have hh:=s.ht;clear * - hh;unfold ucQ;split_ifs <;> omega
  by_contra! bad64
- have bad : 0 ≤ -1-(315536*((8*a+20*ρ-8*τ))+1475712*(H)+315536*(y)-1468734*(τ)+1566816*(φ)+56791*(i)+224671*(m)-1003588*((a%2))+6291243) := by clear * - bad64;omega
+ have bad : 0 ≤ -1-(316136*((8*a+20*ρ-8*τ))+1470912*(H)+316136*(y)-1468734*(τ)+1562000*(φ)+56791*(i)+224671*(m)-1003588*((a%2))+6291243) := by clear * - bad64;omega
  obtain hh0|hh0:=lt_or_ge (t/2) 0
  ·linarith only[f13,f19,f26,f6,f7,hh0]
  ·obtain f20|f20:=f20
@@ -122,7 +122,7 @@ private theorem uDJg {j:ℕ} {a H ρ τ y t φ i m:ℤ}
 private theorem uDJh {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 1 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
  (info:EarlyInfo68 j a ρ τ y t φ) (lev:j=1) :
- 0  ≤  315536*((8*a+20*ρ-8*τ))+1475712*(H)+315536*(y)-1468734*(τ)+1566816*(φ)+56791*(i)+224671*(m)-1003588*((a%2))+3002490:=by
+ 0  ≤  316136*((8*a+20*ρ-8*τ))+1470912*(H)+316136*(y)-1468734*(τ)+1562000*(φ)+56791*(i)+224671*(m)-1003588*((a%2))+3002490:=by
  have ha:=s.ha
  have ht:=s.ht
  have mn:=s.mn
@@ -183,7 +183,7 @@ private theorem uDJh {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  have f104 : 0 ≤ 3-τ ∨ 0 ≤ τ-5 ∨ 0 ≤ (ucQ 2 τ)-τ := by have hh:=s.ht;clear * - hh;unfold ucQ;split_ifs <;> omega
  have f108 : 0 ≤ 7-τ ∨ 0 ≤ τ-9 ∨ 0 ≤ (ucQ 2 τ)-τ := by have hh:=s.ht;clear * - hh;unfold ucQ;split_ifs <;> omega
  by_contra! bad64
- have bad : 0 ≤ -1-(315536*((8*a+20*ρ-8*τ))+1475712*(H)+315536*(y)-1468734*(τ)+1566816*(φ)+56791*(i)+224671*(m)-1003588*((a%2))+3002490) := by clear * - bad64;omega
+ have bad : 0 ≤ -1-(316136*((8*a+20*ρ-8*τ))+1470912*(H)+316136*(y)-1468734*(τ)+1562000*(φ)+56791*(i)+224671*(m)-1003588*((a%2))+3002490) := by clear * - bad64;omega
  obtain hh0|hh0:=lt_or_ge t 0
  ·linarith only[f13,f19,f6,f7,hh0]
  ·obtain f20|f20:=f20
@@ -391,7 +391,7 @@ private theorem uDJh {j:ℕ} {a H ρ τ y t φ i m:ℤ}
 private theorem uDJi {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 2 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
  (info:EarlyInfo68 j a ρ τ y t φ) (lev:j=1) :
- 0  ≤  315536*((8*a+20*ρ-8*τ))+1475712*(H)+315536*(y)-1468734*(τ)+1566816*(φ)+56791*(i)+224671*(m)-1003588*((a%2))-283376*(if (1:ℤ) ≤ a then (1:ℤ) else 0)+0:=by
+ 0  ≤  316136*((8*a+20*ρ-8*τ))+1470912*(H)+316136*(y)-1468734*(τ)+1562000*(φ)+56791*(i)+224671*(m)-1003588*((a%2))-283376*(if (1:ℤ) ≤ a then (1:ℤ) else 0)+0:=by
  have ha:=s.ha
  have ht:=s.ht
  have mn:=s.mn
@@ -460,7 +460,7 @@ private theorem uDJi {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  have f104 : 0 ≤ 3-τ ∨ 0 ≤ τ-5 ∨ 0 ≤ (ucQ 2 τ)-τ := by have hh:=s.ht;clear * - hh;unfold ucQ;split_ifs <;> omega
  have f108 : 0 ≤ 7-τ ∨ 0 ≤ τ-9 ∨ 0 ≤ (ucQ 2 τ)-τ := by have hh:=s.ht;clear * - hh;unfold ucQ;split_ifs <;> omega
  by_contra! bad64
- have bad : 0 ≤ -1-(315536*((8*a+20*ρ-8*τ))+1475712*(H)+315536*(y)-1468734*(τ)+1566816*(φ)+56791*(i)+224671*(m)-1003588*((a%2))-283376*(if (1:ℤ) ≤ a then (1:ℤ) else 0)+0) := by clear * - bad64;omega
+ have bad : 0 ≤ -1-(316136*((8*a+20*ρ-8*τ))+1470912*(H)+316136*(y)-1468734*(τ)+1562000*(φ)+56791*(i)+224671*(m)-1003588*((a%2))-283376*(if (1:ℤ) ≤ a then (1:ℤ) else 0)+0) := by clear * - bad64;omega
  obtain f26|f26:=f26
  ·obtain hh1|hh1:=lt_or_ge φ 0
   ·obtain hh2|hh2:=lt_or_ge (t/2) 0
@@ -638,7 +638,7 @@ private theorem uDJi {j:ℕ} {a H ρ τ y t φ i m:ℤ}
 private theorem uDJj {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 3 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
  (info:EarlyInfo68 j a ρ τ y t φ) (lev:j=1) :
- 0  ≤  315536*((8*a+20*ρ-8*τ))+1475712*(H)+315536*(y)-1468734*(τ)+1566816*(φ)+56791*(i)+224671*(m)-1003588*((a%2))-3936928:=by
+ 0  ≤  316136*((8*a+20*ρ-8*τ))+1470912*(H)+316136*(y)-1468734*(τ)+1562000*(φ)+56791*(i)+224671*(m)-1003588*((a%2))-3936928:=by
  have ha:=s.ha
  have mn:=s.mn
  have hn:=s.nn
@@ -682,7 +682,7 @@ private theorem uDJj {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  have f104 : 0 ≤ 3-τ ∨ 0 ≤ τ-5 ∨ 0 ≤ (ucQ 2 τ)-τ := by have hh:=s.ht;clear * - hh;unfold ucQ;split_ifs <;> omega
  have f108 : 0 ≤ 7-τ ∨ 0 ≤ τ-9 ∨ 0 ≤ (ucQ 2 τ)-τ := by have hh:=s.ht;clear * - hh;unfold ucQ;split_ifs <;> omega
  by_contra! bad64
- have bad : 0 ≤ -1-(315536*((8*a+20*ρ-8*τ))+1475712*(H)+315536*(y)-1468734*(τ)+1566816*(φ)+56791*(i)+224671*(m)-1003588*((a%2))-3936928) := by clear * - bad64;omega
+ have bad : 0 ≤ -1-(316136*((8*a+20*ρ-8*τ))+1470912*(H)+316136*(y)-1468734*(τ)+1562000*(φ)+56791*(i)+224671*(m)-1003588*((a%2))-3936928) := by clear * - bad64;omega
  obtain hh0|hh0:=lt_or_ge t 1
  ·linarith only[f13,f19,f22,f6,hh0]
  ·obtain f20|f20:=f20
@@ -720,7 +720,7 @@ private theorem uDJj {j:ℕ} {a H ρ τ y t φ i m:ℤ}
 private theorem uDJk {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 4 5 a H ρ τ y t φ i m) (dv:(2:ℤ)∣τ)
  (info:EarlyInfo68 j a ρ τ y t φ) (lev:j=1) :
- 0  ≤  315536*((8*a+20*ρ-8*τ))+1475712*(H)+315536*(y)-1468734*(τ)+1566816*(φ)+56791*(i)+224671*(m)-1003588*((a%2))+0:=by
+ 0  ≤  316136*((8*a+20*ρ-8*τ))+1470912*(H)+316136*(y)-1468734*(τ)+1562000*(φ)+56791*(i)+224671*(m)-1003588*((a%2))+0:=by
  have ha:=s.ha
  have ht:=s.ht
  have mn:=s.mn
@@ -781,7 +781,7 @@ private theorem uDJk {j:ℕ} {a H ρ τ y t φ i m:ℤ}
  have f104 : 0 ≤ 3-τ ∨ 0 ≤ τ-5 ∨ 0 ≤ (ucQ 2 τ)-τ := by have hh:=s.ht;clear * - hh;unfold ucQ;split_ifs <;> omega
  have f108 : 0 ≤ 7-τ ∨ 0 ≤ τ-9 ∨ 0 ≤ (ucQ 2 τ)-τ := by have hh:=s.ht;clear * - hh;unfold ucQ;split_ifs <;> omega
  by_contra! bad64
- have bad : 0 ≤ -1-(315536*((8*a+20*ρ-8*τ))+1475712*(H)+315536*(y)-1468734*(τ)+1566816*(φ)+56791*(i)+224671*(m)-1003588*((a%2))+0) := by clear * - bad64;omega
+ have bad : 0 ≤ -1-(316136*((8*a+20*ρ-8*τ))+1470912*(H)+316136*(y)-1468734*(τ)+1562000*(φ)+56791*(i)+224671*(m)-1003588*((a%2))+0) := by clear * - bad64;omega
  obtain hh0|hh0:=lt_or_ge φ 0
  ·obtain hh1|hh1:=lt_or_ge (t/2) 0
   ·linarith only[f13,f19,f34,f6,f7,hh1]
@@ -955,7 +955,7 @@ private theorem uDJk {j:ℕ} {a H ρ τ y t φ i m:ℤ}
        ·linarith only[f47,hh4]
        ·obtain f20|f20:=f20
         ·linarith only[bad,f10,f13,f19,f20,f30,f5,f9,hh0,hh3]
-        ·linarith only[bad,f10,f13,f20,f30,f33,f47,f5,f6,f7,f9,hh5]
+        ·clear * - bad ha ht mn hn tt0 mh yl yh yu dv d mi hh0 hh3 hh4 hh5 f20 f30 f47 ze; omega
        ·linarith only[bad,f10,f13,f19,f30,f33,f47,f5,f6,f7,f9,hh5]
        ·linarith only[bad,f10,f13,f19,f30,f33,f47,f5,f7,f9,hh5]
        ·linarith only[bad,f10,f13,f19,f30,f33,f47,f5,f7,f9,hh5]
@@ -1126,7 +1126,7 @@ private theorem uDJk {j:ℕ} {a H ρ τ y t φ i m:ℤ}
       ·linarith only[bad,f10,f13,f20,f30,f5,f6,f9,hh0,hh2,hh3]
 
 theorem uBYi {j:ℕ} (lev:j=1) :
- uAC6 ⟨315536,1475712,0,315536,-1468734,0,1566816⟩ ulU 2 5 j:=by
+ uAC6 ⟨316136,1470912,0,316136,-1468734,0,1562000⟩ ulU 2 5 j:=by
  intro k a H ρ τ y t φ i m s div _ info
  have cap:=s.kind
  interval_cases k

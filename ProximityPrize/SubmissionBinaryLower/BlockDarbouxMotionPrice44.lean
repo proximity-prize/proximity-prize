@@ -187,10 +187,10 @@ theorem uDA6 (p:Plane51 h f) (hn:h≠0)
   (P:M→Block K) (q:∀u,(P u).holds h d s)
   (inj:∀u,(P u).mid=0→(P u).e=0→(P u).top=0→u=0)
   (tc:∀u,(P u).cap 124) (pc:∀u,(P u).top.natDegree≤14)
-  (topRows:∀w:Finset E,∃t⊆w,t.card≤13∧∀u,(∀y∈t,V(y) (P u).top=0)→
+  (topRows:∀w:Finset E,∃t⊆w,t.card≤11∧∀u,(∀y∈t,V(y) (P u).top=0)→
    ∀y∈w,V(y) (P u).top=0)
   (Z:Finset E) (cheap71:Z⊆s) (nd71:140≤Z.card)
-  (find:∀r:Finset E,r⊆Z→ r.card≤13→
+  (find:∀r:Finset E,r⊆Z→ r.card≤11→
     ∃u:M,u≠0∧∀y∈r,V(y) (P u).mid=0):
   ∃ F g:BiPoly K,Recovered d h f F g 1300 s:=by
  by_contra no
@@ -268,9 +268,9 @@ theorem uAuo (p:Plane51 h f) (hn:h≠0)
   (kp:0< k)
   (Z:Finset E) (ss:Z⊆s) (sz:140≤Z.card)
   (d4:∀y∈Z,paid k (F.four y))
-  (topRows:∀w:Finset E,∃t⊆w,t.card≤13∧∀u,(∀y∈t,V(y) (F.top u)=0)→
+  (topRows:∀w:Finset E,∃t⊆w,t.card≤11∧∀u,(∀y∈t,V(y) (F.top u)=0)→
    ∀y∈w,V(y) (F.top u)=0)
-  (room:13*k<finrank K M):
+  (room:11*k<finrank K M):
   ∃ A g:BiPoly K,Recovered d h f A g 1300 s:=by
  refine uDA6 N p hn root hm fm many dy (F.shift (S51 h f))
    (fun u=>F.ok u (q u)) (F.shiftInj _ inj) tc pc topRows Z ss sz ?_
@@ -762,21 +762,21 @@ set_option maxHeartbeats 2000000
 set_option maxRecDepth 8192
 noncomputable section
 structure uol (t b z ix:ℕ):Prop where
- tlo:189000≤t
- thi:t≤364000
- blo:b≤9360
- zlo:z≤4500
- ilo:ix≤4400
- mix:b+z≤9360
- room65:4*b+17*z+13*ix+186000≤t
+ tlo:181000≤t
+ thi:t≤369000
+ blo:b≤10010
+ zlo:z≤4800
+ ilo:ix≤4700
+ mix:b+z≤10010
+ room65:4*b+17*z+13*ix+179000≤t
 def uADR (t b z ix δ S T c cut:ℕ):Prop:=
  ∃ (q:Layout) (k:ℕ),
   q.ws=1048575+b+2*z+ix∧q.D=b+z ∧
   q.R=q.ws+(4*1048575+t+δ+4*z)∧q.W=q.ws+3*(4*1048575+t+δ+4*z)-2 ∧
-  q.M=70∧q.ceiling≤124∧q.col 1≤69∧q.col 2≤14 ∧
-  0< k∧2*q.L+12*q.D<2*S+100*z+64*cut ∧
-  2*q.L+12*q.D<2*(k+(S-4*T))+4*(q.W+3*q.D)+100*z ∧
-  13*k+c+4367*z<q.count
+  q.M=70∧q.ceiling≤124∧q.col 1≤69∧q.col 2≤12 ∧
+  0< k∧2*q.L+12*q.D<2*S+136*z+64*cut ∧
+  2*q.L+12*q.D<2*(k+(S-4*T))+4*(q.W+3*q.D)+136*z ∧
+  11*k+c+7643*z<q.count
 namespace uol
 variable {t b z ix δ S T c₀ c₁ E:ℕ}
 private def nn (j:Fin 3) (k:Fin 2):ℕ:=
@@ -791,7 +791,7 @@ private def ws (b z ix:ℕ):=1048575+b+2*z+ix
 private def W (t b z ix δ:ℕ):=13631473+b+14*z+ix+3*t+3*δ
 private def R (t b z ix δ:ℕ):=ws b z ix+(4*1048575+t+δ+4*z)
 private def pp (t b z ix δ S:ℕ) (j:Fin 3) (k:Fin 2):ℕ:=
- (2*(S+50*z)-2+(52*j.val+5*k.val)*(b+z)-
+ (2*(S+68*z)-2+(52*j.val+5*k.val)*(b+z)-
   (2*70*(b+z)+4*j.val*W t b z ix δ+k.val*R t b z ix δ))/2
 private def trim (n a p:ℕ):=if n*a≤p then n else n-1
 private theorem trimLe (n a p:ℕ):trim n a p≤n:=by unfold trim;split<;>omega
@@ -811,26 +811,26 @@ private theorem trimCost (n a p:ℕ):
     omega
    rw[v,add_mul (n+1) 1 (p+1),one_mul,add_mul _ (n+1) a]
    omega
-private theorem fit (f:uol t b z ix) (de:δ≤4*ix+2) (s:63094000+8*t≤ S+220000)
+private theorem fit (f:uol t b z ix) (de:δ≤4*ix+2) (s:63090800+8*t≤ S+231000)
   (j:Fin 3) (k:Fin 2):trim (nn j k) (ws b z ix-2*(b+z)) (pp t b z ix δ S j k)*(ws b z ix-2*(b+z))≤ pp t b z ix δ S j k:=by
  unfold trim
  split
  ·assumption
  rcases f with ⟨ta,tb,bb,zz,ii,bz,cost65⟩
  fin_cases j<;>fin_cases k<;>norm_num[nn,pp,W,R,ws]<;>ring_nf<;>omega
-private theorem pay (f:uol t b z ix) (de:δ≤4*ix+2) (s:63094000+8*t≤ S+220000)
+private theorem pay (f:uol t b z ix) (de:δ≤4*ix+2) (s:63090800+8*t≤ S+231000)
   (j:Fin 3) (k:Fin 2):
   2*pp t b z ix δ S j k+2*70*(b+z)+4*j.val*W t b z ix δ+k.val*R t b z ix δ ≤
-  2*(S+50*z-1-6*(b+z))+12*(b+z)+(52*j.val+5*k.val)*(b+z):=by
+  2*(S+68*z-1-6*(b+z))+12*(b+z)+(52*j.val+5*k.val)*(b+z):=by
  rcases f with ⟨ta,tb,bb,zz,ii,bz,cost65⟩
  fin_cases j<;>fin_cases k<;>norm_num[pp,W,R,ws]<;>ring_nf<;>omega
-private def lay (f:uol t b z ix) (de:δ≤4*ix+2) (s:63094000+8*t≤ S+220000):Layout where
+private def lay (f:uol t b z ix) (de:δ≤4*ix+2) (s:63090800+8*t≤ S+231000):Layout where
  D:=b+z
  ws:=ws b z ix
  R:=R t b z ix δ
  W:=W t b z ix δ
  M:=70
- L:=S+50*z-1-6*(b+z)
+ L:=S+68*z-1-6*(b+z)
  n:=fun j k=>trim (nn j k) (ws b z ix-2*(b+z)) (pp t b z ix δ S j k)
  P:=pp t b z ix δ S
  wide:=by have:=f.blo;unfold ws;omega
@@ -841,8 +841,8 @@ private def lay (f:uol t b z ix) (de:δ≤4*ix+2) (s:63094000+8*t≤ S+220000):L
     (by fin_cases j<;>fin_cases k<;>decide)
  fit:=fit f de s
  pay:=pay f de s
-private theorem dim (f:uol t b z ix) (de:δ≤4*ix+2) (s:63094000+8*t≤ S+220000):
-  (lay f de s).ceiling≤124∧(lay f de s).col 1≤69∧(lay f de s).col 2≤14:=by
+private theorem dim (f:uol t b z ix) (de:δ≤4*ix+2) (s:63090800+8*t≤ S+231000):
+  (lay f de s).ceiling≤124∧(lay f de s).col 1≤69∧(lay f de s).col 2≤12:=by
  have col (j:Fin 3):(lay f de s).col j≤max (2*nn j 0) (5+2*nn j 1):=
   max_le_max (Nat.mul_le_mul_left _ (trimLe _ _ _)) (Nat.add_le_add_left (Nat.mul_le_mul_left _ (trimLe _ _ _)) _)
  have c0:(lay f de s).col 0≤124:=col 0
@@ -850,7 +850,7 @@ private theorem dim (f:uol t b z ix) (de:δ≤4*ix+2) (s:63094000+8*t≤ S+22000
  have c2:(lay f de s).col 2≤12:=col 2
  unfold Layout.ceiling
  omega
-private def fee (t b z ix δ:ℕ):=15635301307+13826*b+17271*z+1177*t+1177*δ+10203*ix
+private def fee (t b z ix δ:ℕ):=15635301307+13826*b+16551*z+1177*t+1177*δ+10203*ix
 private def cell (q:Layout) (j:Fin 3) (k:Fin 2):ℕ:=
  (q.n j k+1)*(q.P j k+1)-((q.n j k+1)*q.n j k/2)*(q.ws-2*q.D)
 private theorem flatCount (q:Layout):
@@ -863,14 +863,14 @@ private theorem cents (N U S V C:ℕ):
  have y:=Nat.mul_le_mul_left (N+1) p
  have z:=(show ∀ x y:ℕ,x≤ x-y+y from by omega) ((N+1)*((2*S-2+V-C)/2+1)) (((N+1)*N/2)*U)
  linarith only[y,z]
-private theorem cells (f:uol t b z ix) (de:δ≤4*ix+2) (s:63094000+8*t≤ S+220000):
-  404*S+8734*z≤2*(lay f de s).count+fee t b z ix δ:=by
- have each (j:Fin 3) (k:Fin 2):2*(nn j k+1)*(S+50*z)+(nn j k+1)*((52*j.val+5*k.val)*(b+z))
+private theorem cells (f:uol t b z ix) (de:δ≤4*ix+2) (s:63090800+8*t≤ S+231000):
+  404*S+15286*z≤2*(lay f de s).count+fee t b z ix δ:=by
+ have each (j:Fin 3) (k:Fin 2):2*(nn j k+1)*(S+68*z)+(nn j k+1)*((52*j.val+5*k.val)*(b+z))
    ≤2*cell (lay f de s) j k+(nn j k+1)*(1+(2*70*(b+z)+4*j.val*W t b z ix δ+k.val*R t b z ix δ))
     +2*((nn j k+1)*nn j k/2)*(ws b z ix-2*(b+z)):=by
   apply le_trans _ (Nat.add_le_add_right (Nat.add_le_add_right (Nat.mul_le_mul_left 2
    (trimCost (nn j k) (ws b z ix-2*(b+z)) (pp t b z ix δ S j k))) _) _)
-  exact cents (nn j k) (ws b z ix-2*(b+z)) (S+50*z) ((52*j.val+5*k.val)*(b+z))
+  exact cents (nn j k) (ws b z ix-2*(b+z)) (S+68*z) ((52*j.val+5*k.val)*(b+z))
    (2*70*(b+z)+4*j.val*W t b z ix δ+k.val*R t b z ix δ)
  have bu:(ws b z ix-2*(b+z))+b=1048575+ix:=by have:=f.blo;unfold ws;omega
  have a00:=each 0 0
@@ -884,7 +884,7 @@ private theorem cells (f:uol t b z ix) (de:δ≤4*ix+2) (s:63094000+8*t≤ S+220
  unfold fee
  linarith only[bu,a00,a01,a10,a11,a20,a21]
 private def amt (t b z ix δ T:ℕ):=2*T-(W t b z ix δ+3*(b+z))
-private theorem positive (f:uol t b z ix) (de:δ≤4*ix+2) (tr:6911620+2*t≤ T+220000) (tight:13631475+4*b+17*z+ix+3*t+3*δ≤2*T):
+private theorem positive (f:uol t b z ix) (de:δ≤4*ix+2) (tr:6911780+2*t≤ T+231000) (tight:13631475+4*b+17*z+ix+3*t+3*δ≤2*T):
   2≤ amt t b z ix δ T:=by
  rcases f with ⟨ta,tb,bb,zz,ii,bz,cost65⟩
  unfold amt W
@@ -892,11 +892,11 @@ private theorem positive (f:uol t b z ix) (de:δ≤4*ix+2) (tr:6911620+2*t≤ T+
 -- Spend the extra 32 orders once on the length. Raising k by the same
 -- amount keeps the second inequality valid even without any new credit there.
 private theorem offer {c cut:ℕ} (f:uol t b z ix) (de:δ≤4*ix+2)
-  (s:63094000+8*t≤ S+220000)
-  (tr:6911620+2*t≤ T+220000)
+  (s:63090800+8*t≤ S+231000)
+  (tr:6911780+2*t≤ T+231000)
   (tight:13631475+4*b+17*z+ix+3*t+3*δ≤2*T)
-  (room:2*c+52*amt t b z ix δ T+fee t b z ix δ<404*S+12096*cut):uADR t b z ix δ S T c cut:=by
- have s₁:63094000+8*t≤ (S+32*cut)+220000:=by omega
+  (room:2*c+44*amt t b z ix δ T+fee t b z ix δ<404*S+12224*cut):uADR t b z ix δ S T c cut:=by
+ have s₁:63090800+8*t≤ (S+32*cut)+231000:=by omega
  obtain ⟨ht,hc,hd⟩:=dim f de s₁
  have hk:=positive f de tr tight
  refine ⟨lay f de s₁,2*amt t b z ix δ T+32*cut,rfl,rfl,rfl,?_,rfl,ht,hc,hd,
@@ -904,7 +904,7 @@ private theorem offer {c cut:ℕ} (f:uol t b z ix) (de:δ≤4*ix+2)
  ·change W t b z ix δ=ws b z ix+3*(4*1048575+t+δ+4*z)-2
   unfold W ws
   omega
- ·change 2*((S+32*cut)+50*z-1-6*(b+z))+12*(b+z)<2*S+100*z+64*cut
+ ·change 2*((S+32*cut)+68*z-1-6*(b+z))+12*(b+z)<2*S+136*z+64*cut
   have:=f.blo
   have:=f.zlo
   have:=f.tlo
@@ -917,21 +917,21 @@ private theorem offer {c cut:ℕ} (f:uol t b z ix) (de:δ≤4*ix+2)
  ·have:=cells f de s₁
   omega
 def uABt (t b z ix δ S T E cut c₀ c₁:ℕ) (bonus:ℕ:=0):Prop:=
- 2*(13*c₀+12*c₁)+25*fee t b z ix δ+4848*(7289620+2*E) <
-   25*(404*S+52*(W t b z ix δ+3*(b+z)))+2248*T+341184*cut+302400*bonus
+ 2*(29*c₀+21*c₁)+50*fee t b z ix δ+8484*(7273780+2*E) <
+   50*(404*S+44*(W t b z ix δ+3*(b+z)))+4084*T+679072*cut+611200*bonus
 theorem uDKV {t b z ix δ S T E cut c₀ c₁ bonus:ℕ}
-  (cost:2*(13*c₀+12*c₁)+25*(15635301307+13826*b+17271*z+1177*t+1177*δ+10203*ix)+4848*(7289620+2*E) <
-   25*(404*S+52*(13631473+b+14*z+ix+3*t+3*δ+3*(b+z)))+2248*T+341184*cut+302400*bonus):
+  (cost:2*(29*c₀+21*c₁)+50*(15635301307+13826*b+16551*z+1177*t+1177*δ+10203*ix)+8484*(7273780+2*E) <
+   50*(404*S+44*(13631473+b+14*z+ix+3*t+3*δ+3*(b+z)))+4084*T+679072*cut+611200*bonus):
   uABt t b z ix δ S T E cut c₀ c₁ bonus:=cost
 /-- With six copies of the residual degree in the second plan, each
     cancelled degree supplies eight additional units to the second offer. -/
-theorem offers {cut bonus:ℕ} (f:uol t b z ix) (de:δ≤4*ix+2) (e:E+3*1476980=4*1048575+t+47640)
-  {Debt:ℕ} (s:64606000+8*E≤ S+Debt) (sd:Debt≤118000) (tr:7289620+2*E+Debt≤ T+220000)
+theorem offers {cut bonus:ℕ} (f:uol t b z ix) (de:δ≤4*ix+2) (e:E+3*1476820=4*1048575+t+55160)
+  {Debt:ℕ} (s:64538800+8*E≤ S+Debt) (sd:Debt≤125700) (tr:7273780+2*E+Debt≤ T+231000)
   (tight:13631475+4*b+17*z+ix+3*t+3*δ≤2*T)
   (cost:uABt t b z ix δ S T E cut c₀ c₁ bonus):
-  uADR t b z ix δ S T c₀ (cut+bonus)∨uADR t b z ix δ (S+T+8*cut-(7289620+2*E)) T c₁ (cut+bonus):=by
- have ht:6911620+2*t≤ T+220000:=by omega
- by_cases a:2*c₀+52*amt t b z ix δ T+fee t b z ix δ<404*S+12096*(cut+bonus)
+  uADR t b z ix δ S T c₀ (cut+bonus)∨uADR t b z ix δ (S+T+8*cut-(7273780+2*E)) T c₁ (cut+bonus):=by
+ have ht:6911780+2*t≤ T+231000:=by omega
+ by_cases a:2*c₀+44*amt t b z ix δ T+fee t b z ix δ<404*S+12224*(cut+bonus)
  ·exact Or.inl (offer f de (by omega) ht tight a)
  refine Or.inr (offer f de (by omega) ht tight ?_)
  have:=positive f de ht tight

@@ -1,5 +1,4 @@
 import ProximityPrize.SubmissionBinaryLower.TZH4New66
-local macro "om955" xs:ident* : tactic => `(tactic| (clear * - $xs*; omega))
 set_option Elab.async false
 set_option linter.all false
 section ProofsTLongWide69
@@ -40,18 +39,18 @@ private theorem uCUT (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
   (ge:4≤g) (ve:v=1→e=1) (gr:g≤r) (far:2*g≤w+r∨2*g-i≤r) (fd:5*g≤4*r∨2*g≤w+r) (wf:w≤r+i∨w=2*g+a-r) (wc:w≤2*r+i) (db:-128≤d) (gp:1024∣g) (pd:128∣d) (pt:128∣k-r+w) :
   0≤16*k+16*r-17*e-3*w-16*g+40*i-64*v+16*d:=by
  rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
- have h0 : 0 ≤ i := by (om955 ii)
- have h2 : 0 ≤ b := by (om955 bn)
- have h4 : 0 ≤ 1-i-v := by (om955 iv)
- have h6 : 0 ≤ 1-e := by (om955 eu)
- have h8 : 0 ≤ k+i := by (om955 k0)
- have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by (om955 so)
- have h16 : 0 ≤ g+8*d := by (om955 dp ge)
+ have h0 : 0 ≤ i := by clear * - ii;omega
+ have h2 : 0 ≤ b := by clear * - bn;omega
+ have h4 : 0 ≤ 1-i-v := by clear * - iv;omega
+ have h6 : 0 ≤ 1-e := by clear * - eu;omega
+ have h8 : 0 ≤ k+i := by clear * - k0;omega
+ have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by clear * - so;omega
+ have h16 : 0 ≤ g+8*d := by clear * - dp ge;omega
  have h18 : 0 ≤ g-1024 := by omega
  have h20 : 0 ≤ r-g := by omega
  have h21 : 0 ≤ w+r-2*g ∨ 0 ≤ r+i-2*g := by omega
  by_contra! bad65
- have bad : 0 ≤ -1-((16)*k+(16)*r+(-17)*e+(-3)*w+(-16)*g+(40)*i+(-64)*v+(16)*d) := by (om955 bad65)
+ have bad : 0 ≤ -1-((16)*k+(16)*r+(-17)*e+(-3)*w+(-16)*g+(40)*i+(-64)*v+(16)*d) := by clear * - bad65;omega
  obtain h21|h21:=h21
  ·linarith only[bad,h0,h16,h18,h2,h20,h21,h4,h6,h9]
  ·linarith only[bad,h0,h16,h18,h2,h21,h4,h6,h8,h9]
@@ -60,21 +59,21 @@ private theorem uCUU (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
   (ge:4≤g) (ve:v=1 → e=1) (kn:k=r-w) (vr:v=1 → 2≤r) (lg:g-d≤r+i) (db:-128≤d) (gp:1024∣g) (pd:128∣d) (pt:128∣k-r+w) :
   0≤16*k+16*r-17*e-3*w-16*g+40*i-64*v+16*d:=by
  rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
- have h0 : 0 ≤ i := by (om955 ii)
- have h2 : 0 ≤ b := by (om955 bn)
- have h4 : 0 ≤ 1-i-v := by (om955 iv)
- have h6 : 0 ≤ 1-e := by (om955 eu)
- have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by (om955 so)
- have h20 : 0 ≤ k-r+w ∧ 0 ≤ -(k-r+w) := by (om955 ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve)
- have h21 : 0 ≤ -v ∨ 0 ≤ r-2 := by (om955 ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve)
- have h23 : 0 ≤ d+r+2*i-g-e := by (om955 ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve)
- have h24 : 0 ≤ r-3*v := by (om955 ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve)
- have h25 : 0 ≤ k+i-3*v := by (om955 ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve)
- have h30 : 0 ≤ r-1 ∨ 0 ≤ -e := by (om955 ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve)
- have h34 : 0 ≤ d-g ∨ 0 ≤ r-15 := by (om955 ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve)
- have h36 : 0 ≤ 3*k+3*i-r-4*v-b := by (om955 ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve)
+ have h0 : 0 ≤ i := by clear * - ii;omega
+ have h2 : 0 ≤ b := by clear * - bn;omega
+ have h4 : 0 ≤ 1-i-v := by clear * - iv;omega
+ have h6 : 0 ≤ 1-e := by clear * - eu;omega
+ have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by clear * - so;omega
+ have h20 : 0 ≤ k-r+w ∧ 0 ≤ -(k-r+w) := by clear * - ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve;omega
+ have h21 : 0 ≤ -v ∨ 0 ≤ r-2 := by clear * - ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve;omega
+ have h23 : 0 ≤ d+r+2*i-g-e := by clear * - ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve;omega
+ have h24 : 0 ≤ r-3*v := by clear * - ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve;omega
+ have h25 : 0 ≤ k+i-3*v := by clear * - ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve;omega
+ have h30 : 0 ≤ r-1 ∨ 0 ≤ -e := by clear * - ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve;omega
+ have h34 : 0 ≤ d-g ∨ 0 ≤ r-15 := by clear * - ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve;omega
+ have h36 : 0 ≤ 3*k+3*i-r-4*v-b := by clear * - ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve;omega
  by_contra! bad65
- have bad : 0 ≤ -1-((16)*k+(16)*r+(-17)*e+(-3)*w+(-16)*g+(40)*i+(-64)*v+(16)*d) := by (om955 bad65)
+ have bad : 0 ≤ -1-((16)*k+(16)*r+(-17)*e+(-3)*w+(-16)*g+(40)*i+(-64)*v+(16)*d) := by clear * - bad65;omega
  obtain h34|h34:=h34;obtain h21|h21:=h21;obtain h30|h30:=h30;linarith only[bad,h2,h21,h23,h30,h34,h36,h6,h9];linarith only[bad,h2,h20,h23,h24,h25,h30,h34,h9];linarith only[bad,h0,h20,h21,h24,h25,h34,h6];linarith only[bad,h0,h2,h23,h34,h36,h4,h6,h9]
 private theorem uCUV (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
   (te:(k-r+w)%2=0)  (par:4∣d) (dp:32∣g∧(k-r+w)%4=0∧(0<g → -g≤8*d))
@@ -84,35 +83,35 @@ private theorem uCUV (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
    (d = -2∧g≤40∧(k-r+w)%4=2)) (db:-128≤d) (gp:1024∣g) (pd:128∣d) (pt:128∣k-r+w) :
   0≤16*k+16*r-17*e-3*w-16*g+40*i-64*v+16*d:=by
  rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
- have h0 : 0 ≤ i := by (om955 ii)
- have h2 : 0 ≤ b := by (om955 bn)
- have h4 : 0 ≤ 1-i-v := by (om955 iv)
- have h6 : 0 ≤ 1-e := by (om955 eu)
- have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by (om955 so)
- have h10 : 0 ≤ a := by (om955 an)
- have h11 : 0 ≤ r-e-2*((r-e)/2) ∧ 0 ≤ -(r-e-2*((r-e)/2)) := by (om955 er)
- have h16 : 0 ≤ g+8*d := by (om955 dp ge)
+ have h0 : 0 ≤ i := by clear * - ii;omega
+ have h2 : 0 ≤ b := by clear * - bn;omega
+ have h4 : 0 ≤ 1-i-v := by clear * - iv;omega
+ have h6 : 0 ≤ 1-e := by clear * - eu;omega
+ have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by clear * - so;omega
+ have h10 : 0 ≤ a := by clear * - an;omega
+ have h11 : 0 ≤ r-e-2*((r-e)/2) ∧ 0 ≤ -(r-e-2*((r-e)/2)) := by clear * - er;omega
+ have h16 : 0 ≤ g+8*d := by clear * - dp ge;omega
  have h17 : 0 ≤ d+128 := by omega
  have h18 : 0 ≤ g-1024 := by omega
  have h20 : 0 ≤ w-2*g-a+r ∧ 0 ≤ -(w-2*g-a+r) := by omega
  have h21 : 0 ≤ 2*r+i-4*v-w := by omega
  have h22 : 0 ≤ 4*g+4*r-2*e+5*i+2-5*w := by omega
  have h23 : 0 ≤ -v ∨ 0 ≤ a-1 ∧ 0 ≤ 1-a := by omega
- have h25 : 0 ≤ g+24*d ∨ 0 ≤ 8*d+g ∧ 0 ≤ -8*d-g ∧ 0 ≤ g-3*(g/3)-1 ∨ 0 ≤ 16*d+g ∧ 0 ≤ -16*d-g ∧ 0 ≤ g-3*(g/3)-1 := by (om955 bl pd)
- have h26 : 0 ≤ g+24*d ∨ 0 ≤ 8*d+g-1 ∨ 0 ≤ -8*d-g-1 ∨ 0 ≤ 9*g-8*(k-r+w) ∨ 0 ≤ 8*(k-r+w)-11*g := by (om955 bl pd)
+ have h25 : 0 ≤ g+24*d ∨ 0 ≤ 8*d+g ∧ 0 ≤ -8*d-g ∧ 0 ≤ g-3*(g/3)-1 ∨ 0 ≤ 16*d+g ∧ 0 ≤ -16*d-g ∧ 0 ≤ g-3*(g/3)-1 := by clear * - bl pd;omega
+ have h26 : 0 ≤ g+24*d ∨ 0 ≤ 8*d+g-1 ∨ 0 ≤ -8*d-g-1 ∨ 0 ≤ 9*g-8*(k-r+w) ∨ 0 ≤ 8*(k-r+w)-11*g := by clear * - bl pd;omega
  have h31 : 0 ≤ 3*r-2*g-a+2*i-3*v-1 ∨ 0 ≤ 3*(g/3)-g := by
   by_cases cap : 0 ≤ 3*r-2*g-a+2*i-3*v-1
   ·exact Or.inl cap
-  have ie:i=0∧v=0∧w=2*r:=by (om955 cap wm wv ii vn)
-  have small:a+e≤1:=by (om955 wp wm ie)
-  have par:3*(r-e)=2*g+a-3*e:=by (om955 wm ie)
-  have eq:a=e:=by (om955 er par small an en)
-  have ze:a=0∧e=0:=by (om955 eq small an en)
+  have ie:i=0∧v=0∧w=2*r:=by clear * - cap wm wv ii vn;omega
+  have small:a+e≤1:=by clear * - wp wm ie;omega
+  have par:3*(r-e)=2*g+a-3*e:=by clear * - wm ie;omega
+  have eq:a=e:=by clear * - er par small an en;omega
+  have ze:a=0∧e=0:=by clear * - eq small an en;omega
   right
   clear * - ze wm ie
   omega
  by_contra! bad65
- have bad : 0 ≤ -1-((16)*k+(16)*r+(-17)*e+(-3)*w+(-16)*g+(40)*i+(-64)*v+(16)*d) := by (om955 bad65)
+ have bad : 0 ≤ -1-((16)*k+(16)*r+(-17)*e+(-3)*w+(-16)*g+(40)*i+(-64)*v+(16)*d) := by clear * - bad65;omega
  obtain h25|h25|h25:=h25
  ·linarith only[bad,h0,h10,h18,h2,h20,h21,h25,h4,h6,h9]
  ·obtain h31|h31:=h31
@@ -218,18 +217,18 @@ private theorem uCUv (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
   (ge:4≤g) (ve:v=1→e=1) (gr:g≤r) (far:2*g≤w+r∨2*g-i≤r) (fd:5*g≤4*r∨2*g≤w+r) (wf:w≤r+i∨w=2*g+a-r) (wc:w≤2*r+i) (db:-128≤d) (gp:1024∣g) (pd:128∣d) (pt:128∣k-r+w) :
   0≤13*k+13*r+11*e-2*w-13*g+15*i-31*v+13*d:=by
  rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
- have h0 : 0 ≤ i := by (om955 ii)
- have h2 : 0 ≤ b := by (om955 bn)
- have h4 : 0 ≤ 1-i-v := by (om955 iv)
- have h5 : 0 ≤ e := by (om955 en)
- have h8 : 0 ≤ k+i := by (om955 k0)
- have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by (om955 so)
- have h16 : 0 ≤ g+8*d := by (om955 dp ge)
+ have h0 : 0 ≤ i := by clear * - ii;omega
+ have h2 : 0 ≤ b := by clear * - bn;omega
+ have h4 : 0 ≤ 1-i-v := by clear * - iv;omega
+ have h5 : 0 ≤ e := by clear * - en;omega
+ have h8 : 0 ≤ k+i := by clear * - k0;omega
+ have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by clear * - so;omega
+ have h16 : 0 ≤ g+8*d := by clear * - dp ge;omega
  have h18 : 0 ≤ g-1024 := by omega
  have h20 : 0 ≤ r-g := by omega
  have h21 : 0 ≤ w+r-2*g ∨ 0 ≤ r+i-2*g := by omega
  by_contra! bad65
- have bad : 0 ≤ -1-((13)*k+(13)*r+(11)*e+(-2)*w+(-13)*g+(15)*i+(-31)*v+(13)*d) := by (om955 bad65)
+ have bad : 0 ≤ -1-((13)*k+(13)*r+(11)*e+(-2)*w+(-13)*g+(15)*i+(-31)*v+(13)*d) := by clear * - bad65;omega
  obtain h21|h21:=h21
  ·linarith only[bad,h0,h16,h18,h2,h20,h21,h4,h5,h9]
  ·linarith only[bad,h0,h16,h18,h2,h21,h4,h5,h8,h9]
@@ -238,19 +237,19 @@ private theorem uCUw (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
   (ge:4≤g) (ve:v=1 → e=1) (kn:k=r-w) (vr:v=1 → 2≤r) (lg:g-d≤r+i) (db:-128≤d) (gp:1024∣g) (pd:128∣d) (pt:128∣k-r+w) :
   0≤13*k+13*r+11*e-2*w-13*g+15*i-31*v+13*d:=by
  rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
- have h2 : 0 ≤ b := by (om955 bn)
- have h3 : 0 ≤ v := by (om955 vn)
- have h4 : 0 ≤ 1-i-v := by (om955 iv)
- have h5 : 0 ≤ e := by (om955 en)
- have h7 : 0 ≤ r := by (om955 rn)
- have h8 : 0 ≤ k+i := by (om955 k0)
- have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by (om955 so)
- have h22 : 0 ≤ r+i-g+d := by (om955 ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve)
- have h24 : 0 ≤ r-3*v := by (om955 ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve)
- have h34 : 0 ≤ d-g ∨ 0 ≤ r-15 := by (om955 ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve)
- have h36 : 0 ≤ 3*k+3*i-r-4*v-b := by (om955 ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve)
+ have h2 : 0 ≤ b := by clear * - bn;omega
+ have h3 : 0 ≤ v := by clear * - vn;omega
+ have h4 : 0 ≤ 1-i-v := by clear * - iv;omega
+ have h5 : 0 ≤ e := by clear * - en;omega
+ have h7 : 0 ≤ r := by clear * - rn;omega
+ have h8 : 0 ≤ k+i := by clear * - k0;omega
+ have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by clear * - so;omega
+ have h22 : 0 ≤ r+i-g+d := by clear * - ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve;omega
+ have h24 : 0 ≤ r-3*v := by clear * - ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve;omega
+ have h34 : 0 ≤ d-g ∨ 0 ≤ r-15 := by clear * - ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve;omega
+ have h36 : 0 ≤ 3*k+3*i-r-4*v-b := by clear * - ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve;omega
  by_contra! bad65
- have bad : 0 ≤ -1-((13)*k+(13)*r+(11)*e+(-2)*w+(-13)*g+(15)*i+(-31)*v+(13)*d) := by (om955 bad65)
+ have bad : 0 ≤ -1-((13)*k+(13)*r+(11)*e+(-2)*w+(-13)*g+(15)*i+(-31)*v+(13)*d) := by clear * - bad65;omega
  obtain h34|h34:=h34
  ·linarith only[bad,h2,h24,h34,h5,h7,h8,h9]
  ·linarith only[bad,h2,h22,h3,h34,h36,h4,h5,h9]
@@ -262,18 +261,18 @@ private theorem uCUx (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
    (d = -2∧g≤40∧(k-r+w)%4=2)) (db:-128≤d) (gp:1024∣g) (pd:128∣d) (pt:128∣k-r+w) :
   0≤13*k+13*r+11*e-2*w-13*g+15*i-31*v+13*d:=by
  rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
- have h2 : 0 ≤ b := by (om955 bn)
- have h3 : 0 ≤ v := by (om955 vn)
- have h4 : 0 ≤ 1-i-v := by (om955 iv)
- have h5 : 0 ≤ e := by (om955 en)
- have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by (om955 so)
- have h10 : 0 ≤ a := by (om955 an)
- have h16 : 0 ≤ g+8*d := by (om955 dp ge)
+ have h2 : 0 ≤ b := by clear * - bn;omega
+ have h3 : 0 ≤ v := by clear * - vn;omega
+ have h4 : 0 ≤ 1-i-v := by clear * - iv;omega
+ have h5 : 0 ≤ e := by clear * - en;omega
+ have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by clear * - so;omega
+ have h10 : 0 ≤ a := by clear * - an;omega
+ have h16 : 0 ≤ g+8*d := by clear * - dp ge;omega
  have h18 : 0 ≤ g-1024 := by omega
  have h20 : 0 ≤ w-2*g-a+r ∧ 0 ≤ -(w-2*g-a+r) := by omega
  have h21 : 0 ≤ 2*r+i-4*v-w := by omega
  by_contra! bad65
- have bad : 0 ≤ -1-((13)*k+(13)*r+(11)*e+(-2)*w+(-13)*g+(15)*i+(-31)*v+(13)*d) := by (om955 bad65)
+ have bad : 0 ≤ -1-((13)*k+(13)*r+(11)*e+(-2)*w+(-13)*g+(15)*i+(-31)*v+(13)*d) := by clear * - bad65;omega
  linarith only[bad,h10,h16,h18,h2,h20,h21,h3,h4,h5,h9]
 theorem uCG9 (node:g=0 → (i=1 ∨ v=1) → e=0) (sharp:g=0 → r=1 → w=1 → k≤1) (ft:Frame j l i b v k r e w g a z u n D) (hj:4≤j) (hl:1≤l) (lj:l+3≤j) (h:2≤l) (mid:l=7) :
   0≤13*k+13*r-26*e-2*w-13*g+15*i-31*v+13*((2:ℤ)^l*D)+37*(if 0<g then e else 0):=by
@@ -361,18 +360,18 @@ private theorem uCVJ (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
   (ge:4≤g) (ve:v=1→e=1) (gr:g≤r) (far:2*g≤w+r∨2*g-i≤r) (fd:5*g≤4*r∨2*g≤w+r) (wf:w≤r+i∨w=2*g+a-r) (wc:w≤2*r+i) (db:-128≤d) (gp:1024∣g) (pd:128∣d) (pt:128∣k-r+w) :
   0≤7000*k+7000*r+5678*e-1322*w-7000*g+12008*i-17061*v+7000*d:=by
  rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
- have h0 : 0 ≤ i := by (om955 ii)
- have h2 : 0 ≤ b := by (om955 bn)
- have h4 : 0 ≤ 1-i-v := by (om955 iv)
- have h5 : 0 ≤ e := by (om955 en)
- have h8 : 0 ≤ k+i := by (om955 k0)
- have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by (om955 so)
- have h16 : 0 ≤ g+8*d := by (om955 dp ge)
+ have h0 : 0 ≤ i := by clear * - ii;omega
+ have h2 : 0 ≤ b := by clear * - bn;omega
+ have h4 : 0 ≤ 1-i-v := by clear * - iv;omega
+ have h5 : 0 ≤ e := by clear * - en;omega
+ have h8 : 0 ≤ k+i := by clear * - k0;omega
+ have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by clear * - so;omega
+ have h16 : 0 ≤ g+8*d := by clear * - dp ge;omega
  have h18 : 0 ≤ g-1024 := by omega
  have h20 : 0 ≤ r-g := by omega
  have h21 : 0 ≤ w+r-2*g ∨ 0 ≤ r+i-2*g := by omega
  by_contra! bad65
- have bad : 0 ≤ -1-((7000)*k+(7000)*r+(5678)*e+(-1322)*w+(-7000)*g+(12008)*i+(-17061)*v+(7000)*d) := by (om955 bad65)
+ have bad : 0 ≤ -1-((7000)*k+(7000)*r+(5678)*e+(-1322)*w+(-7000)*g+(12008)*i+(-17061)*v+(7000)*d) := by clear * - bad65;omega
  obtain h21|h21:=h21
  ·linarith only[bad,h0,h16,h18,h2,h20,h21,h4,h5,h9]
  ·linarith only[bad,h0,h16,h18,h2,h21,h4,h5,h8,h9]
@@ -381,18 +380,18 @@ private theorem uCVK (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
   (ge:4≤g) (ve:v=1 → e=1) (kn:k=r-w) (vr:v=1 → 2≤r) (lg:g-d≤r+i) (db:-128≤d) (gp:1024∣g) (pd:128∣d) (pt:128∣k-r+w) :
   0≤7000*k+7000*r+5678*e-1322*w-7000*g+12008*i-17061*v+7000*d:=by
  rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
- have h0 : 0 ≤ i := by (om955 ii)
- have h2 : 0 ≤ b := by (om955 bn)
- have h4 : 0 ≤ 1-i-v := by (om955 iv)
- have h5 : 0 ≤ e := by (om955 en)
- have h7 : 0 ≤ r := by (om955 rn)
- have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by (om955 so)
- have h22 : 0 ≤ r+i-g+d := by (om955 ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve)
- have h24 : 0 ≤ r-3*v := by (om955 ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve)
- have h34 : 0 ≤ d-g ∨ 0 ≤ r-15 := by (om955 ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve)
- have h36 : 0 ≤ 3*k+3*i-r-4*v-b := by (om955 ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve)
+ have h0 : 0 ≤ i := by clear * - ii;omega
+ have h2 : 0 ≤ b := by clear * - bn;omega
+ have h4 : 0 ≤ 1-i-v := by clear * - iv;omega
+ have h5 : 0 ≤ e := by clear * - en;omega
+ have h7 : 0 ≤ r := by clear * - rn;omega
+ have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by clear * - so;omega
+ have h22 : 0 ≤ r+i-g+d := by clear * - ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve;omega
+ have h24 : 0 ≤ r-3*v := by clear * - ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve;omega
+ have h34 : 0 ≤ d-g ∨ 0 ≤ r-15 := by clear * - ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve;omega
+ have h36 : 0 ≤ 3*k+3*i-r-4*v-b := by clear * - ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve;omega
  by_contra! bad65
- have bad : 0 ≤ -1-((7000)*k+(7000)*r+(5678)*e+(-1322)*w+(-7000)*g+(12008)*i+(-17061)*v+(7000)*d) := by (om955 bad65)
+ have bad : 0 ≤ -1-((7000)*k+(7000)*r+(5678)*e+(-1322)*w+(-7000)*g+(12008)*i+(-17061)*v+(7000)*d) := by clear * - bad65;omega
  obtain h34|h34:=h34
  ·linarith only[bad,h2,h22,h24,h34,h36,h5,h7,h9]
  ·linarith only[bad,h0,h2,h22,h34,h36,h4,h5,h9]
@@ -404,17 +403,17 @@ private theorem uCVL (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
    (d = -2∧g≤40∧(k-r+w)%4=2)) (db:-128≤d) (gp:1024∣g) (pd:128∣d) (pt:128∣k-r+w) :
   0≤7000*k+7000*r+5678*e-1322*w-7000*g+12008*i-17061*v+7000*d:=by
  rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
- have h0 : 0 ≤ i := by (om955 ii)
- have h2 : 0 ≤ b := by (om955 bn)
- have h3 : 0 ≤ v := by (om955 vn)
- have h4 : 0 ≤ 1-i-v := by (om955 iv)
- have h5 : 0 ≤ e := by (om955 en)
- have h6 : 0 ≤ 1-e := by (om955 eu)
- have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by (om955 so)
- have h10 : 0 ≤ a := by (om955 an)
- have h11 : 0 ≤ r-e-2*((r-e)/2) ∧ 0 ≤ -(r-e-2*((r-e)/2)) := by (om955 er)
- have h12 : 0 ≤ a-2*(a/2) ∧ 0 ≤ 1+2*(a/2)-a := by (om955 an)
- have h16 : 0 ≤ g+8*d := by (om955 dp ge)
+ have h0 : 0 ≤ i := by clear * - ii;omega
+ have h2 : 0 ≤ b := by clear * - bn;omega
+ have h3 : 0 ≤ v := by clear * - vn;omega
+ have h4 : 0 ≤ 1-i-v := by clear * - iv;omega
+ have h5 : 0 ≤ e := by clear * - en;omega
+ have h6 : 0 ≤ 1-e := by clear * - eu;omega
+ have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by clear * - so;omega
+ have h10 : 0 ≤ a := by clear * - an;omega
+ have h11 : 0 ≤ r-e-2*((r-e)/2) ∧ 0 ≤ -(r-e-2*((r-e)/2)) := by clear * - er;omega
+ have h12 : 0 ≤ a-2*(a/2) ∧ 0 ≤ 1+2*(a/2)-a := by clear * - an;omega
+ have h16 : 0 ≤ g+8*d := by clear * - dp ge;omega
  have h17 : 0 ≤ d+128 := by omega
  have h18 : 0 ≤ g-1024 := by omega
  have h19 : 0 ≤ -v ∨ 0 ≤ e-1 := by omega
@@ -422,21 +421,21 @@ private theorem uCVL (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
  have h21 : 0 ≤ 2*r+i-4*v-w := by omega
  have h22 : 0 ≤ 4*g+4*r-2*e+5*i+2-5*w := by omega
  have h23 : 0 ≤ -v ∨ 0 ≤ a-1 ∧ 0 ≤ 1-a := by omega
- have h25 : 0 ≤ g+24*d ∨ 0 ≤ 8*d+g ∧ 0 ≤ -8*d-g ∧ 0 ≤ g-3*(g/3)-1 ∨ 0 ≤ 16*d+g ∧ 0 ≤ -16*d-g ∧ 0 ≤ g-3*(g/3)-1 := by (om955 bl pd)
- have h26 : 0 ≤ g+24*d ∨ 0 ≤ 8*d+g-1 ∨ 0 ≤ -8*d-g-1 ∨ 0 ≤ 9*g-8*(k-r+w) ∨ 0 ≤ 8*(k-r+w)-11*g := by (om955 bl pd)
+ have h25 : 0 ≤ g+24*d ∨ 0 ≤ 8*d+g ∧ 0 ≤ -8*d-g ∧ 0 ≤ g-3*(g/3)-1 ∨ 0 ≤ 16*d+g ∧ 0 ≤ -16*d-g ∧ 0 ≤ g-3*(g/3)-1 := by clear * - bl pd;omega
+ have h26 : 0 ≤ g+24*d ∨ 0 ≤ 8*d+g-1 ∨ 0 ≤ -8*d-g-1 ∨ 0 ≤ 9*g-8*(k-r+w) ∨ 0 ≤ 8*(k-r+w)-11*g := by clear * - bl pd;omega
  have h31 : 0 ≤ 3*r-2*g-a+2*i-3*v-1 ∨ 0 ≤ 3*(g/3)-g := by
   by_cases cap : 0 ≤ 3*r-2*g-a+2*i-3*v-1
   ·exact Or.inl cap
-  have ie:i=0∧v=0∧w=2*r:=by (om955 cap wm wv ii vn)
-  have small:a+e≤1:=by (om955 wp wm ie)
-  have par:3*(r-e)=2*g+a-3*e:=by (om955 wm ie)
-  have eq:a=e:=by (om955 er par small an en)
-  have ze:a=0∧e=0:=by (om955 eq small an en)
+  have ie:i=0∧v=0∧w=2*r:=by clear * - cap wm wv ii vn;omega
+  have small:a+e≤1:=by clear * - wp wm ie;omega
+  have par:3*(r-e)=2*g+a-3*e:=by clear * - wm ie;omega
+  have eq:a=e:=by clear * - er par small an en;omega
+  have ze:a=0∧e=0:=by clear * - eq small an en;omega
   right
   clear * - ze wm ie
   omega
  by_contra! bad65
- have bad : 0 ≤ -1-((7000)*k+(7000)*r+(5678)*e+(-1322)*w+(-7000)*g+(12008)*i+(-17061)*v+(7000)*d) := by (om955 bad65)
+ have bad : 0 ≤ -1-((7000)*k+(7000)*r+(5678)*e+(-1322)*w+(-7000)*g+(12008)*i+(-17061)*v+(7000)*d) := by clear * - bad65;omega
  obtain h25|h25|h25:=h25
  ·linarith only[bad,h10,h18,h2,h20,h21,h22,h25,h4,h5,h9]
  ·obtain h31|h31:=h31
@@ -642,12 +641,12 @@ private theorem uCUO (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
   0≤24*k+23*r-14*e-5*w-23*g+50*i-64*v+23*d:=by
  rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
  have ne:i≠1 ∧ v≠1 ∨ e=0:=by by_cases h:i=1 ∨ v=1;exact Or.inr (node h);push Not at h;exact Or.inl h
- have h0 : 0 ≤ i := by (om955 ii)
- have h2 : 0 ≤ b := by (om955 bn)
- have h4 : 0 ≤ 1-i-v := by (om955 iv)
- have h6 : 0 ≤ 1-e := by (om955 eu)
- have h8 : 0 ≤ k+i := by (om955 k0)
- have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by (om955 so)
+ have h0 : 0 ≤ i := by clear * - ii;omega
+ have h2 : 0 ≤ b := by clear * - bn;omega
+ have h4 : 0 ≤ 1-i-v := by clear * - iv;omega
+ have h6 : 0 ≤ 1-e := by clear * - eu;omega
+ have h8 : 0 ≤ k+i := by clear * - k0;omega
+ have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by clear * - so;omega
  have h17 : 0 ≤ -i ∨ 0 ≤ -e := by omega
  have h18 : 0 ≤ -v ∨ 0 ≤ -e := by omega
  have h19 : 0 ≤ g ∧ 0 ≤ -(g) := by omega
@@ -660,25 +659,25 @@ private theorem uCUO (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
  have h28 : 0 ≤ r-2*v := by omega
  have h31 : 0 ≤ k+w+i-v := by omega
  by_contra! bad65
- have bad : 0 ≤ -1-((24)*k+(23)*r+(-14)*e+(-5)*w+(-23)*g+(50)*i+(-64)*v+(23)*d) := by (om955 bad65)
+ have bad : 0 ≤ -1-((24)*k+(23)*r+(-14)*e+(-5)*w+(-23)*g+(50)*i+(-64)*v+(23)*d) := by clear * - bad65;omega
  obtain h24|h24:=h24;obtain h22|h22:=h22;linarith only[bad,h0,h19,h2,h20,h22,h24,h27,h28,h9];linarith only[bad,h0,h19,h2,h22,h24,h28,h6,h9];obtain h17|h17:=h17;obtain h18|h18:=h18;linarith only[bad,h17,h18,h19,h2,h24,h25,h26,h9];linarith only[bad,h17,h18,h19,h2,h24,h25,h26,h9];obtain hh2|hh2:=lt_or_ge i 1;linarith only[bad,h17,h19,h2,h24,h25,h26,h9,hh2];linarith only[bad,h17,h19,h24,h31,h4,h8,hh2]
 private theorem uCUP (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
   (te:(k-r+w)%2=0)  (par:4∣d) (dp:32∣g∧(k-r+w)%4=0∧(0<g → -g≤8*d))
   (ge:4≤g) (ve:v=1→e=1) (gr:g≤r) (far:2*g≤w+r∨2*g-i≤r) (fd:5*g≤4*r∨2*g≤w+r) (wf:w≤r+i∨w=2*g+a-r) (wc:w≤2*r+i) (db:-8≤d) :
   0≤24*k+23*r-12*e-5*w-23*g+50*i-64*v+23*d:=by
  rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
- have h0 : 0 ≤ i := by (om955 ii)
- have h2 : 0 ≤ b := by (om955 bn)
- have h4 : 0 ≤ 1-i-v := by (om955 iv)
- have h6 : 0 ≤ 1-e := by (om955 eu)
- have h8 : 0 ≤ k+i := by (om955 k0)
- have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by (om955 so)
+ have h0 : 0 ≤ i := by clear * - ii;omega
+ have h2 : 0 ≤ b := by clear * - bn;omega
+ have h4 : 0 ≤ 1-i-v := by clear * - iv;omega
+ have h6 : 0 ≤ 1-e := by clear * - eu;omega
+ have h8 : 0 ≤ k+i := by clear * - k0;omega
+ have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by clear * - so;omega
  have h16 : 0 ≤ g+8*d := by omega
  have h18 : 0 ≤ g-32 := by omega
  have h20 : 0 ≤ r-g := by omega
  have h21 : 0 ≤ w+r-2*g ∨ 0 ≤ r+i-2*g := by omega
  by_contra! bad65
- have bad : 0 ≤ -1-((24)*k+(23)*r+(-12)*e+(-5)*w+(-23)*g+(50)*i+(-64)*v+(23)*d) := by (om955 bad65)
+ have bad : 0 ≤ -1-((24)*k+(23)*r+(-12)*e+(-5)*w+(-23)*g+(50)*i+(-64)*v+(23)*d) := by clear * - bad65;omega
  obtain h21|h21:=h21
  ·linarith only[bad,h0,h16,h18,h2,h20,h21,h4,h6,h9]
  ·linarith only[bad,h0,h16,h18,h2,h21,h4,h6,h8,h9]
@@ -687,13 +686,13 @@ private theorem uCUQ (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
   (ge:4≤g) (ve:v=1 → e=1) (kn:k=r-w) (vr:v=1 → 2≤r) (lg:g-d≤r+i) (db:-8≤d) :
   0≤24*k+23*r-12*e-5*w-23*g+50*i-64*v+23*d:=by
  rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
- have h0 : 0 ≤ i := by (om955 ii)
- have h2 : 0 ≤ b := by (om955 bn)
- have h4 : 0 ≤ 1-i-v := by (om955 iv)
- have h5 : 0 ≤ e := by (om955 en)
- have h6 : 0 ≤ 1-e := by (om955 eu)
- have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by (om955 so)
- have h11 : 0 ≤ r-e-2*((r-e)/2) ∧ 0 ≤ -(r-e-2*((r-e)/2)) := by (om955 er)
+ have h0 : 0 ≤ i := by clear * - ii;omega
+ have h2 : 0 ≤ b := by clear * - bn;omega
+ have h4 : 0 ≤ 1-i-v := by clear * - iv;omega
+ have h5 : 0 ≤ e := by clear * - en;omega
+ have h6 : 0 ≤ 1-e := by clear * - eu;omega
+ have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by clear * - so;omega
+ have h11 : 0 ≤ r-e-2*((r-e)/2) ∧ 0 ≤ -(r-e-2*((r-e)/2)) := by clear * - er;omega
  have h20 : 0 ≤ k-r+w ∧ 0 ≤ -(k-r+w) := by omega
  have h22 : 0 ≤ r+i-g+d := by omega
  have h23 : 0 ≤ d+r+2*i-g-e := by omega
@@ -701,7 +700,7 @@ private theorem uCUQ (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
  have h30 : 0 ≤ r-1 ∨ 0 ≤ -e := by omega
  have h33 : 0 ≤ d-g+r ∨ 0 ≤ -i ∨ 0 ≤ r-3 := by omega
  by_contra! bad65
- have bad : 0 ≤ -1-((24)*k+(23)*r+(-12)*e+(-5)*w+(-23)*g+(50)*i+(-64)*v+(23)*d) := by (om955 bad65)
+ have bad : 0 ≤ -1-((24)*k+(23)*r+(-12)*e+(-5)*w+(-23)*g+(50)*i+(-64)*v+(23)*d) := by clear * - bad65;omega
  obtain hh0|hh0:=lt_or_ge r 6;obtain hh1|hh1:=lt_or_ge w 3;obtain hh2|hh2:=lt_or_ge ((r-e)/2) 3;obtain hh3|hh3:=lt_or_ge k 3;obtain hh4|hh4:=lt_or_ge v 1;obtain h33|h33|h33:=h33;obtain h30|h30:=h30;linarith only[bad,h2,h20,h23,h30,h33,h6,h9,hh4];linarith only[bad,h2,h23,h25,h30,h33,h9,hh4];linarith only[bad,h2,h22,h23,h25,h33,h9,hh4];linarith only[bad,h2,h20,h22,h23,h33,h9,hh1,hh4];linarith only[h25,h4,hh3,hh4];linarith only[bad,h11,h20,h22,h23,h25,h4,hh2,hh3];linarith only[h11,h5,hh0,hh2];linarith only[bad,h2,h22,h23,h4,h6,h9,hh1];linarith only[bad,h0,h2,h20,h22,h23,h4,h9,hh0]
 private theorem uCUR (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
   (te:(k-r+w)%2=0)  (par:4∣d) (dp:32∣g∧(k-r+w)%4=0∧(0<g → -g≤8*d))
@@ -711,15 +710,15 @@ private theorem uCUR (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
    (d = -2∧g≤40∧(k-r+w)%4=2)) (db:-8≤d) :
   0≤24*k+23*r-12*e-5*w-23*g+50*i-64*v+23*d:=by
  rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
- have h0 : 0 ≤ i := by (om955 ii)
- have h2 : 0 ≤ b := by (om955 bn)
- have h3 : 0 ≤ v := by (om955 vn)
- have h4 : 0 ≤ 1-i-v := by (om955 iv)
- have h5 : 0 ≤ e := by (om955 en)
- have h6 : 0 ≤ 1-e := by (om955 eu)
- have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by (om955 so)
- have h10 : 0 ≤ a := by (om955 an)
- have h11 : 0 ≤ r-e-2*((r-e)/2) ∧ 0 ≤ -(r-e-2*((r-e)/2)) := by (om955 er)
+ have h0 : 0 ≤ i := by clear * - ii;omega
+ have h2 : 0 ≤ b := by clear * - bn;omega
+ have h3 : 0 ≤ v := by clear * - vn;omega
+ have h4 : 0 ≤ 1-i-v := by clear * - iv;omega
+ have h5 : 0 ≤ e := by clear * - en;omega
+ have h6 : 0 ≤ 1-e := by clear * - eu;omega
+ have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by clear * - so;omega
+ have h10 : 0 ≤ a := by clear * - an;omega
+ have h11 : 0 ≤ r-e-2*((r-e)/2) ∧ 0 ≤ -(r-e-2*((r-e)/2)) := by clear * - er;omega
  have h16 : 0 ≤ g+8*d := by omega
  have h17 : 0 ≤ d+8 := by omega
  have h18 : 0 ≤ g-32 := by omega
@@ -733,26 +732,26 @@ private theorem uCUR (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
  have h28 : 0 ≤ 3*r-2*g-a+2*i-3*v-1 ∨ 0 ≤ -e := by
   by_cases cap : 0 ≤ 3*r-2*g-a+2*i-3*v-1
   ·exact Or.inl cap
-  have ie:i=0∧v=0∧w=2*r:=by (om955 cap wm wv ii vn)
-  have small:a+e≤1:=by (om955 wp wm ie)
-  have par:3*(r-e)=2*g+a-3*e:=by (om955 wm ie)
-  have eq:a=e:=by (om955 er par small an en)
-  have ze:a=0∧e=0:=by (om955 eq small an en)
-  right; (om955 ze)
+  have ie:i=0∧v=0∧w=2*r:=by clear * - cap wm wv ii vn;omega
+  have small:a+e≤1:=by clear * - wp wm ie;omega
+  have par:3*(r-e)=2*g+a-3*e:=by clear * - wm ie;omega
+  have eq:a=e:=by clear * - er par small an en;omega
+  have ze:a=0∧e=0:=by clear * - eq small an en;omega
+  right; clear * - ze;omega
  have h31 : 0 ≤ 3*r-2*g-a+2*i-3*v-1 ∨ 0 ≤ 3*(g/3)-g := by
   by_cases cap : 0 ≤ 3*r-2*g-a+2*i-3*v-1
   ·exact Or.inl cap
-  have ie:i=0∧v=0∧w=2*r:=by (om955 cap wm wv ii vn)
-  have small:a+e≤1:=by (om955 wp wm ie)
-  have par:3*(r-e)=2*g+a-3*e:=by (om955 wm ie)
-  have eq:a=e:=by (om955 er par small an en)
-  have ze:a=0∧e=0:=by (om955 eq small an en)
+  have ie:i=0∧v=0∧w=2*r:=by clear * - cap wm wv ii vn;omega
+  have small:a+e≤1:=by clear * - wp wm ie;omega
+  have par:3*(r-e)=2*g+a-3*e:=by clear * - wm ie;omega
+  have eq:a=e:=by clear * - er par small an en;omega
+  have ze:a=0∧e=0:=by clear * - eq small an en;omega
   right
   clear * - ze wm ie
   omega
  have h33 : 0 ≤ g-64 ∨ 0 ≤ 32-g := by omega
  by_contra! bad65
- have bad : 0 ≤ -1-((24)*k+(23)*r+(-12)*e+(-5)*w+(-23)*g+(50)*i+(-64)*v+(23)*d) := by (om955 bad65)
+ have bad : 0 ≤ -1-((24)*k+(23)*r+(-12)*e+(-5)*w+(-23)*g+(50)*i+(-64)*v+(23)*d) := by clear * - bad65;omega
  obtain h25|h25|h25:=h25
  ·linarith only[bad,h0,h10,h18,h2,h20,h21,h22,h25,h6,h9]
  ·obtain h31|h31:=h31
@@ -884,12 +883,12 @@ private theorem uCUq (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
   0≤31*k+31*r-14*e-6*w-31*g+63*i-75*v+31*d:=by
  rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
  have ne:i≠1 ∧ v≠1 ∨ e=0:=by by_cases h:i=1 ∨ v=1;exact Or.inr (node h);push Not at h;exact Or.inl h
- have h0 : 0 ≤ i := by (om955 ii)
- have h2 : 0 ≤ b := by (om955 bn)
- have h4 : 0 ≤ 1-i-v := by (om955 iv)
- have h6 : 0 ≤ 1-e := by (om955 eu)
- have h8 : 0 ≤ k+i := by (om955 k0)
- have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by (om955 so)
+ have h0 : 0 ≤ i := by clear * - ii;omega
+ have h2 : 0 ≤ b := by clear * - bn;omega
+ have h4 : 0 ≤ 1-i-v := by clear * - iv;omega
+ have h6 : 0 ≤ 1-e := by clear * - eu;omega
+ have h8 : 0 ≤ k+i := by clear * - k0;omega
+ have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by clear * - so;omega
  have h17 : 0 ≤ -i ∨ 0 ≤ -e := by omega
  have h18 : 0 ≤ -v ∨ 0 ≤ -e := by omega
  have h19 : 0 ≤ g ∧ 0 ≤ -(g) := by omega
@@ -902,25 +901,25 @@ private theorem uCUq (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
  have h28 : 0 ≤ r-2*v := by omega
  have h31 : 0 ≤ k+w+i-v := by omega
  by_contra! bad65
- have bad : 0 ≤ -1-((31)*k+(31)*r+(-14)*e+(-6)*w+(-31)*g+(63)*i+(-75)*v+(31)*d) := by (om955 bad65)
+ have bad : 0 ≤ -1-((31)*k+(31)*r+(-14)*e+(-6)*w+(-31)*g+(63)*i+(-75)*v+(31)*d) := by clear * - bad65;omega
  obtain h24|h24:=h24;obtain h22|h22:=h22;linarith only[bad,h0,h19,h20,h22,h24,h27,h28];linarith only[bad,h0,h19,h22,h24,h28,h6];obtain h17|h17:=h17;obtain h18|h18:=h18;linarith only[bad,h17,h18,h19,h2,h24,h25,h26,h9];linarith only[bad,h17,h18,h19,h2,h24,h25,h26,h9];obtain hh2|hh2:=lt_or_ge i 1;linarith only[bad,h17,h19,h2,h24,h25,h26,h9,hh2];linarith only[bad,h17,h19,h24,h31,h4,h8,hh2]
 private theorem uCUr (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
   (te:(k-r+w)%2=0)  (par:4∣d) (dp:32∣g∧(k-r+w)%4=0∧(0<g → -g≤8*d))
   (ge:4≤g) (ve:v=1→e=1) (gr:g≤r) (far:2*g≤w+r∨2*g-i≤r) (fd:5*g≤4*r∨2*g≤w+r) (wf:w≤r+i∨w=2*g+a-r) (wc:w≤2*r+i) (db:-8≤d) :
   0≤31*k+31*r-14*e-6*w-31*g+63*i-75*v+31*d:=by
  rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
- have h0 : 0 ≤ i := by (om955 ii)
- have h2 : 0 ≤ b := by (om955 bn)
- have h4 : 0 ≤ 1-i-v := by (om955 iv)
- have h6 : 0 ≤ 1-e := by (om955 eu)
- have h8 : 0 ≤ k+i := by (om955 k0)
- have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by (om955 so)
+ have h0 : 0 ≤ i := by clear * - ii;omega
+ have h2 : 0 ≤ b := by clear * - bn;omega
+ have h4 : 0 ≤ 1-i-v := by clear * - iv;omega
+ have h6 : 0 ≤ 1-e := by clear * - eu;omega
+ have h8 : 0 ≤ k+i := by clear * - k0;omega
+ have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by clear * - so;omega
  have h16 : 0 ≤ g+8*d := by omega
  have h18 : 0 ≤ g-32 := by omega
  have h20 : 0 ≤ r-g := by omega
  have h21 : 0 ≤ w+r-2*g ∨ 0 ≤ r+i-2*g := by omega
  by_contra! bad65
- have bad : 0 ≤ -1-((31)*k+(31)*r+(-14)*e+(-6)*w+(-31)*g+(63)*i+(-75)*v+(31)*d) := by (om955 bad65)
+ have bad : 0 ≤ -1-((31)*k+(31)*r+(-14)*e+(-6)*w+(-31)*g+(63)*i+(-75)*v+(31)*d) := by clear * - bad65;omega
  obtain h21|h21:=h21
  ·linarith only[bad,h0,h16,h18,h2,h20,h21,h4,h6,h9]
  ·linarith only[bad,h0,h16,h18,h2,h21,h4,h6,h8,h9]
@@ -929,18 +928,18 @@ private theorem uCUs (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
   (ge:4≤g) (ve:v=1 → e=1) (kn:k=r-w) (vr:v=1 → 2≤r) (lg:g-d≤r+i) (db:-8≤d) :
   0≤31*k+31*r-14*e-6*w-31*g+63*i-75*v+31*d:=by
  rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
- have h2 : 0 ≤ b := by (om955 bn)
- have h4 : 0 ≤ 1-i-v := by (om955 iv)
- have h6 : 0 ≤ 1-e := by (om955 eu)
- have h8 : 0 ≤ k+i := by (om955 k0)
- have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by (om955 so)
+ have h2 : 0 ≤ b := by clear * - bn;omega
+ have h4 : 0 ≤ 1-i-v := by clear * - iv;omega
+ have h6 : 0 ≤ 1-e := by clear * - eu;omega
+ have h8 : 0 ≤ k+i := by clear * - k0;omega
+ have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by clear * - so;omega
  have h20 : 0 ≤ k-r+w ∧ 0 ≤ -(k-r+w) := by omega
  have h22 : 0 ≤ r+i-g+d := by omega
  have h23 : 0 ≤ d+r+2*i-g-e := by omega
  have h25 : 0 ≤ k+i-3*v := by omega
  have h33 : 0 ≤ d-g+r ∨ 0 ≤ -i ∨ 0 ≤ r-3 := by omega
  by_contra! bad65
- have bad : 0 ≤ -1-((31)*k+(31)*r+(-14)*e+(-6)*w+(-31)*g+(63)*i+(-75)*v+(31)*d) := by (om955 bad65)
+ have bad : 0 ≤ -1-((31)*k+(31)*r+(-14)*e+(-6)*w+(-31)*g+(63)*i+(-75)*v+(31)*d) := by clear * - bad65;omega
  obtain hh0|hh0:=lt_or_ge i 1;linarith only[bad,h2,h22,h23,h25,h8,h9,hh0];obtain h33|h33|h33:=h33;linarith only[bad,h2,h25,h33,h6,h8,h9,hh0];linarith only[h33,hh0];linarith only[bad,h2,h20,h22,h23,h33,h4,h9,hh0]
 private theorem uCUt (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
   (te:(k-r+w)%2=0)  (par:4∣d) (dp:32∣g∧(k-r+w)%4=0∧(0<g → -g≤8*d))
@@ -950,14 +949,14 @@ private theorem uCUt (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
    (d = -2∧g≤40∧(k-r+w)%4=2)) (db:-8≤d) :
   0≤31*k+31*r-14*e-6*w-31*g+63*i-75*v+31*d:=by
  rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
- have h0 : 0 ≤ i := by (om955 ii)
- have h2 : 0 ≤ b := by (om955 bn)
- have h3 : 0 ≤ v := by (om955 vn)
- have h4 : 0 ≤ 1-i-v := by (om955 iv)
- have h6 : 0 ≤ 1-e := by (om955 eu)
- have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by (om955 so)
- have h10 : 0 ≤ a := by (om955 an)
- have h11 : 0 ≤ r-e-2*((r-e)/2) ∧ 0 ≤ -(r-e-2*((r-e)/2)) := by (om955 er)
+ have h0 : 0 ≤ i := by clear * - ii;omega
+ have h2 : 0 ≤ b := by clear * - bn;omega
+ have h3 : 0 ≤ v := by clear * - vn;omega
+ have h4 : 0 ≤ 1-i-v := by clear * - iv;omega
+ have h6 : 0 ≤ 1-e := by clear * - eu;omega
+ have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by clear * - so;omega
+ have h10 : 0 ≤ a := by clear * - an;omega
+ have h11 : 0 ≤ r-e-2*((r-e)/2) ∧ 0 ≤ -(r-e-2*((r-e)/2)) := by clear * - er;omega
  have h16 : 0 ≤ g+8*d := by omega
  have h17 : 0 ≤ d+8 := by omega
  have h18 : 0 ≤ g-32 := by omega
@@ -970,17 +969,17 @@ private theorem uCUt (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
  have h31 : 0 ≤ 3*r-2*g-a+2*i-3*v-1 ∨ 0 ≤ 3*(g/3)-g := by
   by_cases cap : 0 ≤ 3*r-2*g-a+2*i-3*v-1
   ·exact Or.inl cap
-  have ie:i=0∧v=0∧w=2*r:=by (om955 cap wm wv ii vn)
-  have small:a+e≤1:=by (om955 wp wm ie)
-  have par:3*(r-e)=2*g+a-3*e:=by (om955 wm ie)
-  have eq:a=e:=by (om955 er par small an en)
-  have ze:a=0∧e=0:=by (om955 eq small an en)
+  have ie:i=0∧v=0∧w=2*r:=by clear * - cap wm wv ii vn;omega
+  have small:a+e≤1:=by clear * - wp wm ie;omega
+  have par:3*(r-e)=2*g+a-3*e:=by clear * - wm ie;omega
+  have eq:a=e:=by clear * - er par small an en;omega
+  have ze:a=0∧e=0:=by clear * - eq small an en;omega
   right
   clear * - ze wm ie
   omega
  have h33 : 0 ≤ g-64 ∨ 0 ≤ 32-g := by omega
  by_contra! bad65
- have bad : 0 ≤ -1-((31)*k+(31)*r+(-14)*e+(-6)*w+(-31)*g+(63)*i+(-75)*v+(31)*d) := by (om955 bad65)
+ have bad : 0 ≤ -1-((31)*k+(31)*r+(-14)*e+(-6)*w+(-31)*g+(63)*i+(-75)*v+(31)*d) := by clear * - bad65;omega
  obtain h25|h25|h25:=h25
  ·linarith only[bad,h0,h10,h18,h2,h20,h21,h22,h25,h6,h9]
  ·obtain h31|h31:=h31
@@ -1062,43 +1061,43 @@ private theorem uCVE (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
   0≤30*k+30*r-13*e-6*w-30*g+62*i-73*v+30*d:=by
  rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
  have ne:i≠1 ∧ v≠1 ∨ e=0:=by by_cases h:i=1 ∨ v=1;exact Or.inr (node h);push Not at h;exact Or.inl h
- have h0 : 0 ≤ i := by (om955 ii)
- have h2 : 0 ≤ b := by (om955 bn)
- have h4 : 0 ≤ 1-i-v := by (om955 iv)
- have h6 : 0 ≤ 1-e := by (om955 eu)
- have h8 : 0 ≤ k+i := by (om955 k0)
- have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by (om955 so)
- have h17 : 0 ≤ -i ∨ 0 ≤ -e := by (om955 ne ii iv vn)
- have h19 : 0 ≤ -v ∨ 0 ≤ -e := by (om955 ne ii iv vn)
- have h20 : 0 ≤ g ∧ 0 ≤ -(g) := by (om955 g0)
- have h21 : 0 ≤ r+i-w := by (om955 wi)
- have h23 : 0 ≤ -v ∨ 0 ≤ r-2 ∧ 0 ≤ -w := by (om955 vn ii iv z3)
- have h25 : 0 ≤ d+k-r+w ∨ 0 ≤ d-k+r-w := by (om955 zl)
- have h26 : 0 ≤ w+2*k+3*i-e := by (om955 ii te er eu zero k0)
- have h27 : 0 ≤ w+2*k+3*i-3*v := by (om955 ii vn iv z3 zero k0 so bn)
- have h28 : 0 ≤ r-e := by (om955 er eu en rn)
- have h29 : 0 ≤ r-2*v := by (om955 iv ii vn z3 rn)
- have h32 : 0 ≤ k+w+i-v := by (om955 ii k0 zero z3 so bn vn iv)
+ have h0 : 0 ≤ i := by clear * - ii;omega
+ have h2 : 0 ≤ b := by clear * - bn;omega
+ have h4 : 0 ≤ 1-i-v := by clear * - iv;omega
+ have h6 : 0 ≤ 1-e := by clear * - eu;omega
+ have h8 : 0 ≤ k+i := by clear * - k0;omega
+ have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by clear * - so;omega
+ have h17 : 0 ≤ -i ∨ 0 ≤ -e := by clear * - ne ii iv vn;omega
+ have h19 : 0 ≤ -v ∨ 0 ≤ -e := by clear * - ne ii iv vn;omega
+ have h20 : 0 ≤ g ∧ 0 ≤ -(g) := by clear * - g0;omega
+ have h21 : 0 ≤ r+i-w := by clear * - wi;omega
+ have h23 : 0 ≤ -v ∨ 0 ≤ r-2 ∧ 0 ≤ -w := by clear * - vn ii iv z3;omega
+ have h25 : 0 ≤ d+k-r+w ∨ 0 ≤ d-k+r-w := by clear * - zl;omega
+ have h26 : 0 ≤ w+2*k+3*i-e := by clear * - ii te er eu zero k0;omega
+ have h27 : 0 ≤ w+2*k+3*i-3*v := by clear * - ii vn iv z3 zero k0 so bn;omega
+ have h28 : 0 ≤ r-e := by clear * - er eu en rn;omega
+ have h29 : 0 ≤ r-2*v := by clear * - iv ii vn z3 rn;omega
+ have h32 : 0 ≤ k+w+i-v := by clear * - ii k0 zero z3 so bn vn iv;omega
  by_contra! bad65
- have bad : 0 ≤ -1-((30)*k+(30)*r+(-13)*e+(-6)*w+(-30)*g+(62)*i+(-73)*v+(30)*d) := by (om955 bad65)
+ have bad : 0 ≤ -1-((30)*k+(30)*r+(-13)*e+(-6)*w+(-30)*g+(62)*i+(-73)*v+(30)*d) := by clear * - bad65;omega
  obtain h25|h25:=h25;obtain h23|h23:=h23;linarith only[bad,h0,h20,h21,h23,h25,h28,h29];linarith only[bad,h0,h20,h23,h25,h29,h6];obtain h17|h17:=h17;obtain h19|h19:=h19;linarith only[bad,h17,h19,h2,h20,h25,h26,h27,h9];linarith only[bad,h17,h19,h2,h20,h25,h26,h27,h9];obtain hh2|hh2:=lt_or_ge i 1;linarith only[bad,h17,h2,h20,h25,h26,h27,h9,hh2];linarith only[bad,h17,h20,h25,h32,h4,h8,hh2]
 private theorem uCVF (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
   (te:(k-r+w)%2=0)  (par:4∣d) (dp:32∣g∧(k-r+w)%4=0∧(0<g → -g≤8*d))
   (ge:4≤g) (ve:v=1→e=1) (gr:g≤r) (far:2*g≤w+r∨2*g-i≤r) (fd:5*g≤4*r∨2*g≤w+r) (wf:w≤r+i∨w=2*g+a-r) (wc:w≤2*r+i) (db:-4≤d) (gp:32∣g) (pd:4∣d) (pt:4∣k-r+w) {cash:ℤ} (pos:0≤cash) (floor:8*k-4*w-34-31*i≤cash) :
   0≤30*k+30*r-13*e-6*w-30*g+62*i-73*v+30*d:=by
  rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
- have h0 : 0 ≤ i := by (om955 ii)
- have h2 : 0 ≤ b := by (om955 bn)
- have h4 : 0 ≤ 1-i-v := by (om955 iv)
- have h6 : 0 ≤ 1-e := by (om955 eu)
- have h8 : 0 ≤ k+i := by (om955 k0)
- have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by (om955 so)
- have h16 : 0 ≤ g+8*d := by (om955 dp ge)
+ have h0 : 0 ≤ i := by clear * - ii;omega
+ have h2 : 0 ≤ b := by clear * - bn;omega
+ have h4 : 0 ≤ 1-i-v := by clear * - iv;omega
+ have h6 : 0 ≤ 1-e := by clear * - eu;omega
+ have h8 : 0 ≤ k+i := by clear * - k0;omega
+ have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by clear * - so;omega
+ have h16 : 0 ≤ g+8*d := by clear * - dp ge;omega
  have h18 : 0 ≤ g-32 := by omega
  have h20 : 0 ≤ r-g := by omega
  have h21 : 0 ≤ w+r-2*g ∨ 0 ≤ r+i-2*g := by omega
  by_contra! bad65
- have bad : 0 ≤ -1-((30)*k+(30)*r+(-13)*e+(-6)*w+(-30)*g+(62)*i+(-73)*v+(30)*d) := by (om955 bad65)
+ have bad : 0 ≤ -1-((30)*k+(30)*r+(-13)*e+(-6)*w+(-30)*g+(62)*i+(-73)*v+(30)*d) := by clear * - bad65;omega
  obtain h21|h21:=h21
  ·linarith only[bad,h0,h16,h18,h2,h20,h21,h4,h6,h9]
  ·linarith only[bad,h0,h16,h18,h2,h21,h4,h6,h8,h9]
@@ -1107,19 +1106,19 @@ private theorem uCVG (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
   (ge:4≤g) (ve:v=1 → e=1) (kn:k=r-w) (vr:v=1 → 2≤r) (lg:g-d≤r+i) (db:-4≤d) (gp:32∣g) (pd:4∣d) (pt:4∣k-r+w) {cash:ℤ} (pos:0≤cash) (floor:8*k-4*w-34-31*i≤cash) :
   0≤30*k+30*r-13*e-6*w-30*g+62*i-73*v+30*d:=by
  rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
- have h2 : 0 ≤ b := by (om955 bn)
- have h4 : 0 ≤ 1-i-v := by (om955 iv)
- have h7 : 0 ≤ r := by (om955 rn)
- have h8 : 0 ≤ k+i := by (om955 k0)
- have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by (om955 so)
- have h19 : 0 ≤ -v ∨ 0 ≤ e-1 := by (om955 ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve)
- have h22 : 0 ≤ r+i-g+d := by (om955 ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve)
- have h23 : 0 ≤ d+r+2*i-g-e := by (om955 ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve)
- have h24 : 0 ≤ r-3*v := by (om955 ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve)
- have h34 : 0 ≤ d-g ∨ 0 ≤ r-3 := by (om955 ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve)
- have h36 : 0 ≤ 3*k+3*i-r-4*v-b := by (om955 ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve)
+ have h2 : 0 ≤ b := by clear * - bn;omega
+ have h4 : 0 ≤ 1-i-v := by clear * - iv;omega
+ have h7 : 0 ≤ r := by clear * - rn;omega
+ have h8 : 0 ≤ k+i := by clear * - k0;omega
+ have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by clear * - so;omega
+ have h19 : 0 ≤ -v ∨ 0 ≤ e-1 := by clear * - ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve;omega
+ have h22 : 0 ≤ r+i-g+d := by clear * - ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve;omega
+ have h23 : 0 ≤ d+r+2*i-g-e := by clear * - ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve;omega
+ have h24 : 0 ≤ r-3*v := by clear * - ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve;omega
+ have h34 : 0 ≤ d-g ∨ 0 ≤ r-3 := by clear * - ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve;omega
+ have h36 : 0 ≤ 3*k+3*i-r-4*v-b := by clear * - ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve;omega
  by_contra! bad65
- have bad : 0 ≤ -1-((30)*k+(30)*r+(-13)*e+(-6)*w+(-30)*g+(62)*i+(-73)*v+(30)*d) := by (om955 bad65)
+ have bad : 0 ≤ -1-((30)*k+(30)*r+(-13)*e+(-6)*w+(-30)*g+(62)*i+(-73)*v+(30)*d) := by clear * - bad65;omega
  obtain h34|h34:=h34
  ·linarith only[bad,h2,h23,h24,h34,h7,h8,h9]
  ·obtain h19|h19:=h19
@@ -1133,37 +1132,37 @@ private theorem uCVH (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
    (d = -2∧g≤40∧(k-r+w)%4=2)) (db:-4≤d) (gp:32∣g) (pd:4∣d) (pt:4∣k-r+w) {cash:ℤ} (pos:0≤cash) (floor:8*k-4*w-34-31*i≤cash) :
   0≤30*k+30*r-13*e-6*w-30*g+62*i-73*v+30*d:=by
  rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
- have h0 : 0 ≤ i := by (om955 ii)
- have h2 : 0 ≤ b := by (om955 bn)
- have h3 : 0 ≤ v := by (om955 vn)
- have h4 : 0 ≤ 1-i-v := by (om955 iv)
- have h6 : 0 ≤ 1-e := by (om955 eu)
- have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by (om955 so)
- have h10 : 0 ≤ a := by (om955 an)
- have h11 : 0 ≤ r-e-2*((r-e)/2) ∧ 0 ≤ -(r-e-2*((r-e)/2)) := by (om955 er)
- have h14 : 0 ≤ d-4*(d/4) ∧ 0 ≤ -(d-4*(d/4)) := by (om955 pd)
- have h16 : 0 ≤ g+8*d := by (om955 dp ge)
+ have h0 : 0 ≤ i := by clear * - ii;omega
+ have h2 : 0 ≤ b := by clear * - bn;omega
+ have h3 : 0 ≤ v := by clear * - vn;omega
+ have h4 : 0 ≤ 1-i-v := by clear * - iv;omega
+ have h6 : 0 ≤ 1-e := by clear * - eu;omega
+ have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by clear * - so;omega
+ have h10 : 0 ≤ a := by clear * - an;omega
+ have h11 : 0 ≤ r-e-2*((r-e)/2) ∧ 0 ≤ -(r-e-2*((r-e)/2)) := by clear * - er;omega
+ have h14 : 0 ≤ d-4*(d/4) ∧ 0 ≤ -(d-4*(d/4)) := by clear * - pd;omega
+ have h16 : 0 ≤ g+8*d := by clear * - dp ge;omega
  have h17 : 0 ≤ d+4 := by omega
  have h18 : 0 ≤ g-32 := by omega
  have h20 : 0 ≤ w-2*g-a+r ∧ 0 ≤ -(w-2*g-a+r) := by omega
  have h21 : 0 ≤ 2*r+i-4*v-w := by omega
  have h22 : 0 ≤ 4*g+4*r-2*e+5*i+2-5*w := by omega
  have h23 : 0 ≤ -v ∨ 0 ≤ a-1 ∧ 0 ≤ 1-a := by omega
- have h25 : 0 ≤ g+24*d ∨ 0 ≤ 8*d+g ∧ 0 ≤ -8*d-g ∧ 0 ≤ g-3*(g/3)-1 ∨ 0 ≤ 16*d+g ∧ 0 ≤ -16*d-g ∧ 0 ≤ g-3*(g/3)-1 := by (om955 bl pd)
- have h26 : 0 ≤ g+24*d ∨ 0 ≤ 8*d+g-1 ∨ 0 ≤ -8*d-g-1 ∨ 0 ≤ 9*g-8*(k-r+w) ∨ 0 ≤ 8*(k-r+w)-11*g := by (om955 bl pd)
+ have h25 : 0 ≤ g+24*d ∨ 0 ≤ 8*d+g ∧ 0 ≤ -8*d-g ∧ 0 ≤ g-3*(g/3)-1 ∨ 0 ≤ 16*d+g ∧ 0 ≤ -16*d-g ∧ 0 ≤ g-3*(g/3)-1 := by clear * - bl pd;omega
+ have h26 : 0 ≤ g+24*d ∨ 0 ≤ 8*d+g-1 ∨ 0 ≤ -8*d-g-1 ∨ 0 ≤ 9*g-8*(k-r+w) ∨ 0 ≤ 8*(k-r+w)-11*g := by clear * - bl pd;omega
  have h31 : 0 ≤ 3*r-2*g-a+2*i-3*v-1 ∨ 0 ≤ 3*(g/3)-g := by
   by_cases cap : 0 ≤ 3*r-2*g-a+2*i-3*v-1
   ·exact Or.inl cap
-  have ie:i=0∧v=0∧w=2*r:=by (om955 cap wm wv ii vn)
-  have small:a+e≤1:=by (om955 wp wm ie)
-  have par:3*(r-e)=2*g+a-3*e:=by (om955 wm ie)
-  have eq:a=e:=by (om955 er par small an en)
-  have ze:a=0∧e=0:=by (om955 eq small an en)
+  have ie:i=0∧v=0∧w=2*r:=by clear * - cap wm wv ii vn;omega
+  have small:a+e≤1:=by clear * - wp wm ie;omega
+  have par:3*(r-e)=2*g+a-3*e:=by clear * - wm ie;omega
+  have eq:a=e:=by clear * - er par small an en;omega
+  have ze:a=0∧e=0:=by clear * - eq small an en;omega
   right
   clear * - ze wm ie
   omega
  by_contra! bad65
- have bad : 0 ≤ -1-((30)*k+(30)*r+(-13)*e+(-6)*w+(-30)*g+(62)*i+(-73)*v+(30)*d) := by (om955 bad65)
+ have bad : 0 ≤ -1-((30)*k+(30)*r+(-13)*e+(-6)*w+(-30)*g+(62)*i+(-73)*v+(30)*d) := by clear * - bad65;omega
  obtain h25|h25|h25:=h25
  ·linarith only[bad,h0,h10,h18,h2,h20,h21,h22,h25,h6,h9]
  ·obtain h31|h31:=h31
@@ -1245,51 +1244,51 @@ private theorem uCVM (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
   0≤135*k+150*r-75*e-21*w-150*g+276*i-350*v+150*d+4*cash:=by
  rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
  have ne:i≠1 ∧ v≠1 ∨ e=0:=by by_cases h:i=1 ∨ v=1;exact Or.inr (node h);push Not at h;exact Or.inl h
- have h0 : 0 ≤ i := by (om955 ii)
- have h2 : 0 ≤ b := by (om955 bn)
- have h3 : 0 ≤ v := by (om955 vn)
- have h4 : 0 ≤ 1-i-v := by (om955 iv)
- have h5 : 0 ≤ e := by (om955 en)
- have h6 : 0 ≤ 1-e := by (om955 eu)
- have h8 : 0 ≤ k+i := by (om955 k0)
- have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by (om955 so)
- have h11 : 0 ≤ r-e-2*((r-e)/2) ∧ 0 ≤ -(r-e-2*((r-e)/2)) := by (om955 er)
- have h15 : 0 ≤ k-r+w-8*((k-r+w)/8) ∧ 0 ≤ -(k-r+w-8*((k-r+w)/8)) := by (om955 pt)
- have h16 : 0 ≤ d+8 := by (om955 db)
- have h17 : 0 ≤ -i ∨ 0 ≤ -e := by (om955 ne ii iv vn)
- have h19 : 0 ≤ -v ∨ 0 ≤ -e := by (om955 ne ii iv vn)
- have h20 : 0 ≤ g ∧ 0 ≤ -(g) := by (om955 g0)
- have h21 : 0 ≤ r+i-w := by (om955 wi)
- have h23 : 0 ≤ -v ∨ 0 ≤ r-2 ∧ 0 ≤ -w := by (om955 vn ii iv z3)
- have h25 : 0 ≤ d+k-r+w ∨ 0 ≤ d-k+r-w := by (om955 zl)
- have h26 : 0 ≤ w+2*k+3*i-e := by (om955 ii te er eu zero k0)
- have h27 : 0 ≤ w+2*k+3*i-3*v := by (om955 ii vn iv z3 zero k0 so bn)
- have h28 : 0 ≤ r-e := by (om955 er eu en rn)
- have h29 : 0 ≤ r-2*v := by (om955 iv ii vn z3 rn)
- have h31 : 0 ≤ k+w+i := by (om955 ii k0 zero)
- have h34 : 0 ≤ cash := by (om955 pos floor)
- have h35 : 0 ≤ cash-8*k+4*w+34+31*i := by (om955 pos floor)
+ have h0 : 0 ≤ i := by clear * - ii;omega
+ have h2 : 0 ≤ b := by clear * - bn;omega
+ have h3 : 0 ≤ v := by clear * - vn;omega
+ have h4 : 0 ≤ 1-i-v := by clear * - iv;omega
+ have h5 : 0 ≤ e := by clear * - en;omega
+ have h6 : 0 ≤ 1-e := by clear * - eu;omega
+ have h8 : 0 ≤ k+i := by clear * - k0;omega
+ have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by clear * - so;omega
+ have h11 : 0 ≤ r-e-2*((r-e)/2) ∧ 0 ≤ -(r-e-2*((r-e)/2)) := by clear * - er;omega
+ have h15 : 0 ≤ k-r+w-8*((k-r+w)/8) ∧ 0 ≤ -(k-r+w-8*((k-r+w)/8)) := by clear * - pt;omega
+ have h16 : 0 ≤ d+8 := by clear * - db;omega
+ have h17 : 0 ≤ -i ∨ 0 ≤ -e := by clear * - ne ii iv vn;omega
+ have h19 : 0 ≤ -v ∨ 0 ≤ -e := by clear * - ne ii iv vn;omega
+ have h20 : 0 ≤ g ∧ 0 ≤ -(g) := by clear * - g0;omega
+ have h21 : 0 ≤ r+i-w := by clear * - wi;omega
+ have h23 : 0 ≤ -v ∨ 0 ≤ r-2 ∧ 0 ≤ -w := by clear * - vn ii iv z3;omega
+ have h25 : 0 ≤ d+k-r+w ∨ 0 ≤ d-k+r-w := by clear * - zl;omega
+ have h26 : 0 ≤ w+2*k+3*i-e := by clear * - ii te er eu zero k0;omega
+ have h27 : 0 ≤ w+2*k+3*i-3*v := by clear * - ii vn iv z3 zero k0 so bn;omega
+ have h28 : 0 ≤ r-e := by clear * - er eu en rn;omega
+ have h29 : 0 ≤ r-2*v := by clear * - iv ii vn z3 rn;omega
+ have h31 : 0 ≤ k+w+i := by clear * - ii k0 zero;omega
+ have h34 : 0 ≤ cash := by clear * - pos floor;omega
+ have h35 : 0 ≤ cash-8*k+4*w+34+31*i := by clear * - pos floor;omega
  by_contra! bad65
- have bad : 0 ≤ -1-((135)*k+(150)*r+(-75)*e+(-21)*w+(-150)*g+(276)*i+(-350)*v+(150)*d+(4)*cash) := by (om955 bad65)
+ have bad : 0 ≤ -1-((135)*k+(150)*r+(-75)*e+(-21)*w+(-150)*g+(276)*i+(-350)*v+(150)*d+(4)*cash) := by clear * - bad65;omega
  obtain h25|h25:=h25;obtain h23|h23:=h23;obtain hh2|hh2:=lt_or_ge k 8;obtain hh3|hh3:=lt_or_ge i 1;obtain hh4|hh4:=lt_or_ge ((k-r+w)/8) 1;linarith only[bad,h0,h15,h20,h21,h23,h25,h28,h29,h34,hh4];linarith only[h15,h21,hh2,hh3,hh4];linarith only[bad,h16,h20,h21,h23,h25,h28,h29,h34,hh3];linarith only[bad,h16,h20,h21,h23,h25,h28,h29,h35,hh2];linarith only[bad,h0,h20,h23,h25,h29,h34,h35,h6];obtain h17|h17:=h17;obtain h19|h19:=h19;linarith only[bad,h17,h19,h2,h20,h25,h26,h27,h34,h9];linarith only[bad,h17,h19,h2,h20,h25,h26,h27,h34,h9];obtain hh2|hh2:=lt_or_ge i 1;linarith only[bad,h17,h2,h20,h25,h26,h27,h34,h9,hh2];obtain hh4|hh4:=lt_or_ge ((k-r+w)/8) 0;obtain hh5|hh5:=lt_or_ge ((r-e)/2) 4;linarith only[h11,h15,h17,h3,h31,h4,hh4,hh5];linarith only[bad,h11,h16,h2,h20,h34,h4,h5,h8,h9,hh2,hh5];linarith only[bad,h15,h17,h2,h20,h25,h29,h34,h8,h9,hh2,hh4]
 private theorem uCVN (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
   (te:(k-r+w)%2=0)  (par:4∣d) (dp:32∣g∧(k-r+w)%4=0∧(0<g → -g≤8*d))
   (ge:4≤g) (ve:v=1→e=1) (gr:g≤r) (far:2*g≤w+r∨2*g-i≤r) (fd:5*g≤4*r∨2*g≤w+r) (wf:w≤r+i∨w=2*g+a-r) (wc:w≤2*r+i) (db:-8≤d) (gp:64∣g) (pd:8∣d) (pt:8∣k-r+w) {cash:ℤ} (pos:0≤cash) (floor:8*k-4*w-34-31*i≤cash) :
   0≤135*k+150*r-75*e-21*w-150*g+276*i-350*v+150*d+4*cash:=by
  rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
- have h2 : 0 ≤ b := by (om955 bn)
- have h4 : 0 ≤ 1-i-v := by (om955 iv)
- have h6 : 0 ≤ 1-e := by (om955 eu)
- have h8 : 0 ≤ k+i := by (om955 k0)
- have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by (om955 so)
- have h16 : 0 ≤ g+8*d := by (om955 dp ge)
+ have h2 : 0 ≤ b := by clear * - bn;omega
+ have h4 : 0 ≤ 1-i-v := by clear * - iv;omega
+ have h6 : 0 ≤ 1-e := by clear * - eu;omega
+ have h8 : 0 ≤ k+i := by clear * - k0;omega
+ have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by clear * - so;omega
+ have h16 : 0 ≤ g+8*d := by clear * - dp ge;omega
  have h18 : 0 ≤ g-64 := by omega
  have h20 : 0 ≤ r-g := by omega
  have h21 : 0 ≤ w+r-2*g ∨ 0 ≤ r+i-2*g := by omega
- have h25 : 0 ≤ cash := by (om955 pos floor)
- have h26 : 0 ≤ cash-8*k+4*w+34+31*i := by (om955 pos floor)
+ have h25 : 0 ≤ cash := by clear * - pos floor;omega
+ have h26 : 0 ≤ cash-8*k+4*w+34+31*i := by clear * - pos floor;omega
  by_contra! bad65
- have bad : 0 ≤ -1-((135)*k+(150)*r+(-75)*e+(-21)*w+(-150)*g+(276)*i+(-350)*v+(150)*d+(4)*cash) := by (om955 bad65)
+ have bad : 0 ≤ -1-((135)*k+(150)*r+(-75)*e+(-21)*w+(-150)*g+(276)*i+(-350)*v+(150)*d+(4)*cash) := by clear * - bad65;omega
  obtain h21|h21:=h21
  ·linarith only[bad,h16,h18,h2,h20,h21,h25,h26,h4,h6,h9]
  ·linarith only[bad,h16,h18,h2,h21,h25,h26,h4,h6,h8,h9]
@@ -1298,21 +1297,21 @@ private theorem uCVO (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
   (ge:4≤g) (ve:v=1 → e=1) (kn:k=r-w) (vr:v=1 → 2≤r) (lg:g-d≤r+i) (db:-8≤d) (gp:64∣g) (pd:8∣d) (pt:8∣k-r+w) {cash:ℤ} (pos:0≤cash) (floor:8*k-4*w-34-31*i≤cash) :
   0≤135*k+150*r-75*e-21*w-150*g+276*i-350*v+150*d+4*cash:=by
  rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
- have h2 : 0 ≤ b := by (om955 bn)
- have h4 : 0 ≤ 1-i-v := by (om955 iv)
- have h6 : 0 ≤ 1-e := by (om955 eu)
- have h7 : 0 ≤ r := by (om955 rn)
- have h8 : 0 ≤ k+i := by (om955 k0)
- have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by (om955 so)
- have h22 : 0 ≤ r+i-g+d := by (om955 ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve)
- have h23 : 0 ≤ d+r+2*i-g-e := by (om955 ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve)
- have h25 : 0 ≤ k+i-3*v := by (om955 ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve)
- have h30 : 0 ≤ r-1 ∨ 0 ≤ -e := by (om955 ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve)
- have h34 : 0 ≤ d-g ∨ 0 ≤ r-7 := by (om955 ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve)
- have h36 : 0 ≤ 3*k+3*i-r-4*v-b := by (om955 ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve)
- have h37 : 0 ≤ cash := by (om955 pos floor)
+ have h2 : 0 ≤ b := by clear * - bn;omega
+ have h4 : 0 ≤ 1-i-v := by clear * - iv;omega
+ have h6 : 0 ≤ 1-e := by clear * - eu;omega
+ have h7 : 0 ≤ r := by clear * - rn;omega
+ have h8 : 0 ≤ k+i := by clear * - k0;omega
+ have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by clear * - so;omega
+ have h22 : 0 ≤ r+i-g+d := by clear * - ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve;omega
+ have h23 : 0 ≤ d+r+2*i-g-e := by clear * - ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve;omega
+ have h25 : 0 ≤ k+i-3*v := by clear * - ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve;omega
+ have h30 : 0 ≤ r-1 ∨ 0 ≤ -e := by clear * - ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve;omega
+ have h34 : 0 ≤ d-g ∨ 0 ≤ r-7 := by clear * - ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve;omega
+ have h36 : 0 ≤ 3*k+3*i-r-4*v-b := by clear * - ii bn vn iv en eu er rn k0 so lg kn vr gp pd ve;omega
+ have h37 : 0 ≤ cash := by clear * - pos floor;omega
  by_contra! bad65
- have bad : 0 ≤ -1-((135)*k+(150)*r+(-75)*e+(-21)*w+(-150)*g+(276)*i+(-350)*v+(150)*d+(4)*cash) := by (om955 bad65)
+ have bad : 0 ≤ -1-((135)*k+(150)*r+(-75)*e+(-21)*w+(-150)*g+(276)*i+(-350)*v+(150)*d+(4)*cash) := by clear * - bad65;omega
  obtain h34|h34:=h34
  ·obtain h30|h30:=h30
   ·linarith only[bad,h2,h23,h25,h30,h34,h36,h37,h6,h9]
@@ -1326,36 +1325,36 @@ private theorem uCVP (st:Site i b v k r e w) (an:0≤a) (dv16:g%16=0)
    (d = -2∧g≤40∧(k-r+w)%4=2)) (db:-8≤d) (gp:64∣g) (pd:8∣d) (pt:8∣k-r+w) {cash:ℤ} (pos:0≤cash) (floor:8*k-4*w-34-31*i≤cash) :
   0≤135*k+150*r-75*e-21*w-150*g+276*i-350*v+150*d+4*cash:=by
  rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
- have h2 : 0 ≤ b := by (om955 bn)
- have h3 : 0 ≤ v := by (om955 vn)
- have h4 : 0 ≤ 1-i-v := by (om955 iv)
- have h5 : 0 ≤ e := by (om955 en)
- have h6 : 0 ≤ 1-e := by (om955 eu)
- have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by (om955 so)
- have h10 : 0 ≤ a := by (om955 an)
- have h11 : 0 ≤ r-e-2*((r-e)/2) ∧ 0 ≤ -(r-e-2*((r-e)/2)) := by (om955 er)
- have h16 : 0 ≤ g+8*d := by (om955 dp ge)
+ have h2 : 0 ≤ b := by clear * - bn;omega
+ have h3 : 0 ≤ v := by clear * - vn;omega
+ have h4 : 0 ≤ 1-i-v := by clear * - iv;omega
+ have h5 : 0 ≤ e := by clear * - en;omega
+ have h6 : 0 ≤ 1-e := by clear * - eu;omega
+ have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by clear * - so;omega
+ have h10 : 0 ≤ a := by clear * - an;omega
+ have h11 : 0 ≤ r-e-2*((r-e)/2) ∧ 0 ≤ -(r-e-2*((r-e)/2)) := by clear * - er;omega
+ have h16 : 0 ≤ g+8*d := by clear * - dp ge;omega
  have h17 : 0 ≤ d+8 := by omega
  have h18 : 0 ≤ g-64 := by omega
  have h20 : 0 ≤ w-2*g-a+r ∧ 0 ≤ -(w-2*g-a+r) := by omega
  have h21 : 0 ≤ 2*r+i-4*v-w := by omega
  have h22 : 0 ≤ 4*g+4*r-2*e+5*i+2-5*w := by omega
- have h25 : 0 ≤ g+24*d ∨ 0 ≤ 8*d+g ∧ 0 ≤ -8*d-g ∧ 0 ≤ g-3*(g/3)-1 ∨ 0 ≤ 16*d+g ∧ 0 ≤ -16*d-g ∧ 0 ≤ g-3*(g/3)-1 := by (om955 bl pd)
- have h26 : 0 ≤ g+24*d ∨ 0 ≤ 8*d+g-1 ∨ 0 ≤ -8*d-g-1 ∨ 0 ≤ 9*g-8*(k-r+w) ∨ 0 ≤ 8*(k-r+w)-11*g := by (om955 bl pd)
+ have h25 : 0 ≤ g+24*d ∨ 0 ≤ 8*d+g ∧ 0 ≤ -8*d-g ∧ 0 ≤ g-3*(g/3)-1 ∨ 0 ≤ 16*d+g ∧ 0 ≤ -16*d-g ∧ 0 ≤ g-3*(g/3)-1 := by clear * - bl pd;omega
+ have h26 : 0 ≤ g+24*d ∨ 0 ≤ 8*d+g-1 ∨ 0 ≤ -8*d-g-1 ∨ 0 ≤ 9*g-8*(k-r+w) ∨ 0 ≤ 8*(k-r+w)-11*g := by clear * - bl pd;omega
  have h31 : 0 ≤ 3*r-2*g-a+2*i-3*v-1 ∨ 0 ≤ 3*(g/3)-g := by
   by_cases cap : 0 ≤ 3*r-2*g-a+2*i-3*v-1
   ·exact Or.inl cap
-  have ie:i=0∧v=0∧w=2*r:=by (om955 cap wm wv ii vn)
-  have small:a+e≤1:=by (om955 wp wm ie)
-  have par:3*(r-e)=2*g+a-3*e:=by (om955 wm ie)
-  have eq:a=e:=by (om955 er par small an en)
-  have ze:a=0∧e=0:=by (om955 eq small an en)
+  have ie:i=0∧v=0∧w=2*r:=by clear * - cap wm wv ii vn;omega
+  have small:a+e≤1:=by clear * - wp wm ie;omega
+  have par:3*(r-e)=2*g+a-3*e:=by clear * - wm ie;omega
+  have eq:a=e:=by clear * - er par small an en;omega
+  have ze:a=0∧e=0:=by clear * - eq small an en;omega
   right
   clear * - ze wm ie
   omega
- have h34 : 0 ≤ cash := by (om955 pos floor)
+ have h34 : 0 ≤ cash := by clear * - pos floor;omega
  by_contra! bad65
- have bad : 0 ≤ -1-((135)*k+(150)*r+(-75)*e+(-21)*w+(-150)*g+(276)*i+(-350)*v+(150)*d+(4)*cash) := by (om955 bad65)
+ have bad : 0 ≤ -1-((135)*k+(150)*r+(-75)*e+(-21)*w+(-150)*g+(276)*i+(-350)*v+(150)*d+(4)*cash) := by clear * - bad65;omega
  obtain h25|h25|h25:=h25
  ·first | linarith | omega
  ·obtain h31|h31:=h31

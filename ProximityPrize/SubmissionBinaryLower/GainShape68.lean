@@ -536,8 +536,10 @@ def ula (q H M dt β:ℕ):ℤ:=
 def uhF (q:ℕ) (W WF:ℤ) (H n₀ n₁ n₃ nᵣ nₑ M dt o d e β:ℕ):ℤ:=
  ueB q (W+11000*e) WF H n₀ n₁ n₃ nᵣ nₑ M dt o d
     + 2*ula q H M dt β-uky q H e β
+def toll76 (d:ℕ):ℕ:=
+ if d≤1250 then 16059113970+669486299*d else if d≤3770 then 9062890592+584774038*d else 7123652965+561293197*d
 def ugR (t n₀ n₁ n₃ L M dt B o d e β:ℕ):Prop:=
- 31592890804176+121346493*n₃+(if 2≤o then 9247244609+561293197*d else 5571797544*o+542502890*d) <
+ 31698832596176+121346493*n₃+(if 2≤o then toll76 d else 5571797544*o+542502890*d) <
  100000000*t+130003752*n₀+125922976*n₁+513061465*L+230849054*M+190561562*dt+91946*B+
   (if β=0 then 226996932*e+15568622*dt+41550754*M else 204273130*e)
 theorem u7U (q:ℕ) (W WF:ℤ) (H n₀ n₁ n₃ nᵣ nₑ M dt o d e β:ℕ)
@@ -568,7 +570,7 @@ theorem u7B
     ((t:ℤ)+5242874) (5*1) n₀ n₁ n₃ nᵣ nₑ M dt o d e β:=by
  have nr:(nᵣ:ℤ)=2097152-(n₀:ℤ)-n₁-n₃-nₑ:=by omega
  rcases (show β=0∨β=1 by omega) with rfl|rfl <;>
-  norm_num[ugR,uhF,ula,uky,ueB,uhE,uc6,feeRows,A48,slot,graphBill,
+  norm_num[ugR,uhF,ula,uky,ueB,uhE,uc6,feeRows,A48,slot,graphBill,toll76,ub7.Graph.k76,
    ulu.1,ulu.2,
    ult.1,ult.2,
    ulx.1,ulx.2,
@@ -586,7 +588,7 @@ theorem u7A
     ((t:ℤ)+5242874) (42*1) n₀ n₁ n₃ nᵣ nₑ M dt o d e β:=by
  have nr:(nᵣ:ℤ)=2097152-(n₀:ℤ)-n₁-n₃-nₑ:=by omega
  rcases (show β=0∨β=1 by omega) with rfl|rfl <;>
-  norm_num[ugR,uhF,ula,uky,ueB,uhE,uc6,feeRows,A48,slot,graphBill,
+  norm_num[ugR,uhF,ula,uky,ueB,uhE,uc6,feeRows,A48,slot,graphBill,toll76,ub7.Graph.k76,
    ulu.1,ulu.2,
    ult.1,ult.2,
    ulx.1,ulx.2,
@@ -606,7 +608,7 @@ theorem u7D
     ((t:ℤ)+5242874) (5*2) n₀ n₁ n₃ nᵣ nₑ M dt o d e β:=by
  have nr:(nᵣ:ℤ)=2097152-(n₀:ℤ)-n₁-n₃-nₑ:=by omega
  rcases (show β=0∨β=1 by omega) with rfl|rfl <;>
-  norm_num[ugR,uhF,ula,uky,ueB,uhE,uc6,feeRows,A48,slot,graphBill,
+  norm_num[ugR,uhF,ula,uky,ueB,uhE,uc6,feeRows,A48,slot,graphBill,toll76,ub7.Graph.k76,
    ulu.1,ulu.2,
    ult.1,ult.2,
    ulx.1,ulx.2,
@@ -624,7 +626,7 @@ theorem u7C
     ((t:ℤ)+5242874) (42*2) n₀ n₁ n₃ nᵣ nₑ M dt o d e β:=by
  have nr:(nᵣ:ℤ)=2097152-(n₀:ℤ)-n₁-n₃-nₑ:=by omega
  rcases (show β=0∨β=1 by omega) with rfl|rfl <;>
-  norm_num[ugR,uhF,ula,uky,ueB,uhE,uc6,feeRows,A48,slot,graphBill,
+  norm_num[ugR,uhF,ula,uky,ueB,uhE,uc6,feeRows,A48,slot,graphBill,toll76,ub7.Graph.k76,
    ulu.1,ulu.2,
    ult.1,ult.2,
    ulx.1,ulx.2,

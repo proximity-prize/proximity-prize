@@ -248,7 +248,7 @@ theorem NativeAlphaData.TerminalData.point_rows {D:ubN} {s:ubh D}
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<522963)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<527182)
   (cap: ∀ i,D.k i≤3)
   (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x:L)
@@ -543,9 +543,17 @@ def light (D:ubN) (x:L) (R:ℕ):ℕ:=
  if h:∃O,Valid D x O then (3*R+20+(if ((D.gj 2).map jK).rootMultiplicity x≠1 then 10 else 0)-(20*Nat.find h+15*min (((D.gj 2).map jK).rootMultiplicity x) (max 1 (((D.gj 1).map jK).rootMultiplicity x))))/2 else 0
 def amount (D:ubN) (x:L) (R:ℕ):ℕ:=
  if Valid D x 0 then 4*R else light D x R
+/-- When the middle coefficient has a simple root, a grid site of order at
+least three has order exactly three. The order-three estimate in inkN0
+has ten extra units. We use eight and taper away from the grid. -/
+def credit75 (D:ubN) (x:L) (due:ℕ):ℕ:=
+ if ((D.gj 1).map jK).rootMultiplicity x=1 ∧ due≤45 then min 8 (due-25) else 0
+theorem cap75 (D:ubN) (x:L) (due:ℕ): credit75 D x due ≤ 8:=by
+ unfold credit75;split_ifs <;> omega
 def cash (D:ubN) (x:L) (R due:ℕ):ℕ:=
- R+amount D x R-due
+ R+amount D x R+credit75 D x due-due
 theorem cash_le (D:ubN) (x:L) {R due:ℕ} (h:25≤due):cash D x R due≤5*R:=by
+ have := cap75 D x due
  unfold cash amount light
  split_ifs<;>omega
 theorem uBX9 {D:ubN} {x:L} {O R due:ℕ} (h:Valid D x O) (hd:25≤due) (ok:0<O∨R≠5∨0<((D.gj 2).map jK).rootMultiplicity x∨27≤due):

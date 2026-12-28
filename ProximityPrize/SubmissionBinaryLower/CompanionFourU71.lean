@@ -2,7 +2,6 @@ import ProximityPrize.SubmissionBinaryLower.TreePack85
 import ProximityPrize.SubmissionBinaryLower.Props85
 import ProximityPrize.SubmissionBinaryLower.Mask71
 import ProximityPrize.SubmissionBinaryLower.CpBoost62
-local macro "om955" xs:ident* : tactic => `(tactic| (clear * - $xs*; omega))
 set_option Elab.async false
 set_option linter.all false
 open ProximityPrize.SubmissionBinaryLower.ue5
@@ -218,245 +217,7 @@ private abbrev JCM:=(WD 19 (wAE 0x32d17e66ee25e0ad0ee9d7c1bff2f837fef038f2f2b770
 private abbrev JCN:=(WD 19 (wII 0x483bbf9da64e2b783250a8ec120e1dbef3e60f8087c2e045eb6f071e879664e05fcc75b3e667c8ec7099391c602dd5a589b70c1ebd1f954e0) (jD 2020505 0x82aefaab326bb9599433c1020ab82efaff822f8dac35abe053ddae0b7e7af2a6bb817f2bfad81e660791055c135dc8c1e0383aaf3e2587866fe0297aac1fcab9e0))
 set_option maxRecDepth 19000
 private def bKA:=tree85 WD (fun i=>[JA,JB,JC,JD,JE,JF,JG,JH,JI,JJ,JK,JM,JN,JO,JP,JQ,JS,JT,JU,JV,JW,JX,JY,JZ,Ja,Jb,Jc,Jd,Je,Jf,JR,Jg,Jh,Ji,Jj,Jk,Jl,Jm,JL,Jn,Jo,Jp,Jq,Jr,Js,Jt,Ju,Jv,Jw,Jx,Jy,Jz,J1,J2,J3,J4,J5,J6,J7,J8,JAA,JAB,JAC,JAD,JAE,JAF,JAG,JAH,JAI,JAJ,JAK,JAL,JAM,JAN,J9,J0,JAO,JAP,JAQ].getD i JA) (fun i=>[(wBG),(wM),(wAj),(wEm),(wBv),(wCi),(wPO),(wIK),(wC3),(wAC),(wAJ),(wBU),(wLv),((fun t=>jD (t%268435456) (t >>> 28))),(wLd),(wGH),(wEY),(wB3),(wNB),(wDi),(wBQ),(wTU),(wXU),(wFa),(wCJ),(wS),(wDZ),(wbz),(wWb),(wGz),(wR4),(wV),(wCK),(wDy),(wLr),(wLn),(wAE),(wC4),(wAY),(wEh),(wU6),(wZo),(wCV),(wAS),(wAP),(wFI),(wWk),(wAG),(wHX),(wCC),(wBV),(wBL),(wEt),(wC5),(wCn),(wFB),(wC8),(wL2),(wWs),(wOH),(wAM),(wJM),(wHC),(wBo),(wCo),(wAn),(wIM),(wFm),(wT),(wFF),(wAi),(wLm),(wBk),(wHI),(wIo),(wIg),(wIG),(wIs),(wPq),(wMY),(wGF),(wKP),(wBr),(wLG),(wHQ),(wTv),(wZM),(wEi),(wCQ),(wPj),(wBJ),(wAV),(wPD),(wMr),(wTr),(wTT),(wGE),(wCI),(wAR),(wCW),(wXT),(wHS),(wXv),(wAF),(wAv),(wCP),(wU4),(wKW),(wJl),(wFq),(wGx),(wDu),(wOa),(wTL),(wGG),(wCj)].getD i (wBG)) (wBG) 9 7 7
-set_option maxHeartbeats 140000000 in
-private theorem uDwU {k l s a d o z i b yy R H T v g e m π₀ xr yr uu zz rA fee restU restZ:ℤ}
- (w:0≤ i)
- (D:0≤ -i+e)
- (j:0≤ H)
- (c6:0≤ 1-i-H)
- (b3:0≤ -H+e)
- (e0:0≤ a)
- (y:0≤ a-z)
- (f7:0≤ z)
- (t:0≤ 1-z)
- (p9:0≤ m)
- (f3:bZAT o g m)
- (C:0≤ k+2*i-m)
- (d6:0≤ -2*d+o)
- (r:0≤ 1+2*d-o)
- (b6:bZDN a d o i)
- (x:0≤ g)
- (q0:0≤ s)
- (f:0≤ yy)
- (g6:bZAC g yy)
- (J:0≤ -l+2*s-o)
- (u:0≤ k+3*i+T)
- (b7:bZBl R e π₀)
- (b1:bZAh T π₀)
- (S:bZN a i m π₀ e)
- (h6:bZm l i m)
- (c1:bZAK a i R m)
- (f6:bZd b m k i)
- (rowX63:bZ7 a d o R g i e m)
- (I:bZq k a R H xr)
- (a0:bZj k a R H xr)
- (A:bZl l a o R g yr)
- (P:bZh l a o R g yr)
- (N:bZBJ a o R T g uu)
- (k6:0≤ a-o-yy+R-g+zz)
- (e4:bZF3 a o yy R g zz)
- (Q:bZAC xr yr)
- (c9:bZAZ uu zz yr)
- (b2:bZGC l o yy R T g)
- (L:0≤ 4-R-T+v)
- (p7:bZBE k s a d o z i b)
- (a5:bZC7 k l s a d o z i H)
- (f4:bZEM k s a d z i b yy R H)
- (d2:0≤ 10*k-2*l-7*s+3*a+5*d-3*o-2*z+33*i-4*b+2*yy+R+2*H+v)
- (h:bZEC k l s a d o z i b yy R v)
- (p6:0≤ rA)
- (b0:0≤ 4-rA)
- (b4:bZQZ R T v rA)
- (a4:bZAB d)
- (c5:bZFu rA)
- (g0:bZJK R T rA)
- (k9:0≤ -2*k+R-T∨0≤ -4+2*k-R+T)
- (n4:bZFR k z xr)
- (e7:bZDY k z xr)
- (f5:bZH d)
- (m4:0≤ -4-2*k+R-T∨0≤ 2*k-R+T)
- (old62:bZE1 k l s a d o z i b yy R H v)
- (score62:bZJy k s a d z i v)
- (ucr:bZR e g o d)
- (u78:0≤ -(xr)+(8)∨0≤ (xr)-(16))
- (ud9:0≤ 1+o)
- (ull:bZE7 zz restZ g yy)
- (ubW:bZBY o d)
- (ub3:0≤ 1-i)
- (ubn:0≤ 1-b)
- (ubd:bZs b i)
- (uiT:bZZ d)
- (plusboost62:bZGI b a k i m)
- (plushirestU:0≤ 4-restU)
- (plushirestZ:0≤ 4-restZ)
- (pluslorestU:0≤ restU)
- (pluslorestZ:0≤ restZ)
- (plusmiG:0≤ (g-yy)∨0≤ -(g-yy)-8)
- (plusmiX:bZLL xr)
- (uce:bZAd a z)
- (plusplG:0≤ -(g-yy)∨0≤ (g-yy)-8)
- (plusplX:bZJL xr)
- (plustail2:bZPV rA restZ restU)
- (plustail35:bZKM yr uu restU)
- (plustail43:bZKM yr zz restZ)
- (plusuu:0≤ 4*fee+restU):
- 0≤13*k-2*l+3*s+8*a-20*d+9*o+14*z+26*i-15*b+5*yy+4*R+3*H+1*T+8*v+2*fee:=by
- by_contra! bad62
- exact IntSum67.M71.sumFalse
-  (.branch 13 (.branch 6 (.branch 3 (.branch 1 (.leaf k) (.branch 2 (.leaf l) (.leaf s))) (.branch 4 (.leaf a) (.branch 5 (.leaf d) (.leaf o)))) (.branch 9 (.branch 7 (.leaf z) (.branch 8 (.leaf i) (.leaf b))) (.branch 11 (.branch 10 (.leaf yy) (.leaf R)) (.branch 12 (.leaf H) (.leaf T))))) (.branch 19 (.branch 16 (.branch 14 (.leaf v) (.branch 15 (.leaf g) (.leaf e))) (.branch 17 (.leaf m) (.branch 18 (.leaf π₀) (.leaf xr)))) (.branch 22 (.branch 20 (.leaf yr) (.branch 21 (.leaf uu) (.leaf zz))) (.branch 24 (.branch 23 (.leaf rA) (.leaf fee)) (.branch 25 (.leaf restU) (.leaf restZ))))))
-  jFAg
-  (WD 66 (wBG 0x20fd184) (WD 35 (WD 36 (WD 60 (WD 74 (wM 0xa7ea0e05fe3053f1c01a90700c67781be05fff229e119c11c602c32f910e2580871f426fa2e2) (WD 18 JA (bKA 0x260621289a2702e0d134133c65fe7c19f6bfd999073fdf8297c9c0132ecc395e0a86f5f1f7c49f053c25f1664459e077044c15ee48be19309f782641190673784bff09f81af6f033fa18de60147890cddc2ad5d25f9e174684dc91c0dcd5d17c4bcac1a112c5f2786780d7ff08dfbe895c24f930095d9267603fd79f79278538979e67259c1d844857b48bc6489f72144571fc3fc063d77dbf08df30e11bcf807a3f888f9bbf09a6a1d27bc0bf987447e1bc23429ac1879b6f1822be21584f369a4901c97210874ca360cc32100392e4610e864ba392e4590e954725c8a21d2692490228c8411c8681e8e46a4e0cc311885a170e4b925c757f81b778257180d78f0c1ce0300ae8f3bc67810f0f9fe7c5ea86de71e2e232cf251df970f889e2387441f836f12825720c04bb84e01fa51e183a0e0418057251e3cde047a30ec07241fe107e60f5223dc4a693f8f1c47714f7c337edd2f9778497e4720fc801c9721a25c757fec91c33fc6d23f3f046f9c01944723bc1f410e63f93e0bc288df0d1e0b82309561a836f22fc1f04550dc4b8eaff081e3017e6f48f033fe08dce0300ae478ef0ff021d0f8ff3e2f1d996dfcd1e2e232839aaabcfc4550bc3a19f840f8d7dfd1e067fe08de700d48eb9e043e1d9fd3e179623f8e3c2e11865c33c6a1df4b83e1130271a062200725c86c1284be3bbef29c4a17e0adfff07fc09fe82c083c297c7c00f27bc577f0ff3014041617f060c743e247e05f043c66fe1070a6f886407c524809425108343a191287f024fee0ade9f8a7f72b81bfde0be0a5e4c025295b67603fd3fb5e1de19e15e799c96707611215ed22f19227dc85c05c900a8d811068240a5f))) (WD 49 (bKA 0x90229344e11df64f8a2e7053e7018057f80cdde21e05f9fe13c1c1ea4387f77047818a5c13c945bf2e42394e35130173e3f016ef01df1065f1e1839c06017d1df78c7021f3f3fcf8bd7e7138f173af19ef7e5c11c8944ffc9f02dc7883f1c0cf4611b8700c05f46fb8c6043e7cfe1f23e8d68dc705dd719c913be1708c8984b85cf40c093ee095f47a8ecf053f98025689dc19e08ccfc960b8a8c6e1af0580614f0670883bc9607820188b342b0de7a060dff47a8ecf33c11be60095a27706782333f2582e2c87e1af0580614f0670c83bc9607820188b34298de7e891e1d3e47c5ff1a3e183e780390384386ef821f823e63fc6384f8a75a2f063003059f096616fc97842a11e6d2604a3490032204fa321e4681e85c751807fdc1bbeec95f683c92f819f12e11bc2784d1b3c775fa933b23f3b86e15808399f3312e22dc47fa33f08ae24cd59788971014549b1b06f128680b979ca1fadb6f8257af01af4bf0c1ebc05d25caabe047d17c4190bbcd79450c968ef8eb804fc073c8f3c0d6ce97d18bc05fc46321f1c9dce0b1f3699f3e08df30049115dc1682f98fc662c8de1b816013893c0a61906fc8ce0f044b1dc2e3ac79b38257c75c9f119ed21c297c700324314ef041f02fcdf86388286887386780b813844f816325e213e115c7f6b382c7cd737133e7c11be6009222bb81fe0be63f1989a1978fc3702c027127820c322ab87c113077270e22abcd5781ae9de02f9d1854e16e016c04fa53b28e2bfc07f5bf805faabdaabc271830e0c8e00997ab093e48b4d7fc1374030072c340de29) (bKA 0x982504a1c9722718f1d5f3c2ec24da4d48388dfce0a5e4c02571472b867e03fe39eb91d8538999e6f245c1da22f196285c85459d8f1dde97e93016f820adecc0abf38297930094471091cae19f817f4fce38cc8599e6f245c1da22f196285c85715c3ac7d4d59ae706bfcfc0af99e14bd301284c448e57021f99cd734cb99e6f245c3b1b1e917892e50b867e22999e4d1383617863096d2cb992f08df67852f2c02ae91d9c08796753a4615c599d9e4a708c6ef4a78862f39098afbc361369a8a61ebc66197cc02bd19dc33e03fc76e24b0ba99e4370b193d0de2472b1088ab9b4901c28bdf8377b813f88e153fc0e8f33be113817f3fcfc2e130916e8791be02f9a7e08d8a362df898a8f214d4f1b066200725c93e3b3dac6e7cac48f0cbfc09fc46153f81a02ecef023ecc7f3e1e16123b9dc084ce0278ffa53c8040d260551bc3a19edb419e197cd8b381af0cc2a7d815162101cf2fcec261108cee67914e02399de9778989e72129471c97277c777ddb72af68b587df5ef561b4c297dc0b45c4b1d9e043d6b748ee52add9f011c4bfa15cf3f213d3f0e934928d200721b09a1f63c67292d3a0c9e4304fff023c2979c03564011bbc0879ff2e17888ee7f22f85c07127d1be94f2141370b8945c89c27c757fc674bc67292d3a0c9e3028f47852f3806ad91de043c86fd25c2f111dcfe46f0ba1be94f213cff128778eef9ddb6299e02f0b1fb028fb3c297ec052545b3c2c7538ec5339d9e253808e8a784c2f3884d4be5f1f1ea7e70c8860c5f761bb026f6d0a1f0a5e3e00f4d595df810fff5dd8d7430e79f01786fc41e66fe93fc85849c3a1a268a71b3d876752fe1de067c412b9c53f04bd4f087852ef03807f77c0873fc0674fc29ec8763288dc47f89fc6fe4fe04722fa3e2982cfb5d87544e77019e4412b871ea04bfe821e14b8f00e01fddf021ff8067ea1f4e198322225c5fa27f1bf93f84622fa2e891989bd97ab29127995064e5e04fcbc033b382372f017009e2eaa3e043e2903a54a979c9ab392b8bfa1ef8cf39ff8b7e85d43c94532543c6a62afb9117c327d4d84b37cc5ad3c11bea601492522c7bc141c41a4298a4d654f072c099077c46c704f9174e2185075c87b8f8f679acadf44f864f584e02deabe982e614bd602a4a5a3810f5b9052704c6637338543f775c8503fc342093412af1b1f1e07e98247eb0a15fe0c516cddd3417d65c237c3801bfbc1fb2682884084998b84585792ba7380b8403816685d1bef1b1f1e07e98247e18fe0c516cdda1410417d65c237c3801bfbc1fb2082284084998b84585792ba7380b8403816685d1bc5982c7c3c09fe95b64ff063f878562b6f9d42032f5a38237c7c00f3ddfc3fcca102c4107056c30b091c12f063c451e973e04704673dff7078f807cdd7973a93f68327857562f01cff4e0483c2978af005743573283e043ebf856288039dfb83d38e41a0af99ef9138f49fbc86c3bd12341202547bc05bc3c2c7e04fe4e14ff0294aee10e03ff39ba0f813991b9f91b80b9a78258a58b7a53909673a3de0dff813787860a7f814a57708701ff9cdd7191b9f91b80b9a78258a58b7a5390866f8349cfd11e577064f875c91c2e8297c7801ca6e21df047f7ff317827c1321bf11078af80bc01e113f03f12184dc315cd70900a77062fa8f08f5d2fbd1f81da08fc20fcf803c84de7cdef21e276427051f84a383c87d4529e41e0b4f07511384c3c62e9ae191a0241a8942709f34da9a9070c9e4ae57039e67852f4c04a88b5cfc07fa36e893b0ce2ccf37922e1d8d8f48bc497285c85433c4ac7d4d59ae7058f4d72b81cf33c297a6025249b3f01fe47b95e699733cde48b876363d22f125ca1721400f1810a2ed5ce48c33f96b51e03fcabe020a5eb80b416719e03fcb790685ca24dccf8561fc87bd27b8e625be42918f198470426280c193c230d669f5c06fed7053f11c0118107c4e202d35982d71a12766c041850726160284250860be20f893fe43297f9ce64ca580f7d7045fceb59f455c087e7001052f2e0169b6c1692cfb9c794e57c17989fa5af19e277e42989f6395711370c9f596b3f66fe269c20fee02d6b9253d869c06fc62ace3dc017c299c170cfb83a0f41a3e1384cfc42d16e5d46bc327dd6efed2980ffb8091852ff81e939bd7abd277f6e212e63ed1cf807f11be8a3c07da147233e62a95e5f))) (WD 77 (WD 49 (bKA 0x2408a3c130251a46420102793e938711a0131ca3817ec695c3070f00e0279fdcf1ef47c0570f20715da3b23062d660783fd6e1c48bd976252ee4a0c8411a07a390e46b5896a7aafba175860f57015a95f689ef04e7810f1759058cace8afb02b08aa45a615a1c6f9170c6ac052b12958a73d3bc4312de19) (WD 76 (WD 74 (WD 78 (WD 64 (bKA 0x9027047e415b895804fee1bf9808087cf5c047afb62a3200ffc345d2b856559be4cb3a111a7190d1032b36c157c6c2361db4e0f039e9bc2979b806c05bd7c00e8813e68c6c3b617b0cd9cfc1c669fe967d2f78bb805c67c8e31ea57b31056f9264afcdc14be9804a12f96724af3be2f60ba0b63a9e022c7384db91df0fe12ae213d971802e1e02419942366c56cc8a580d2ccf8fe08bf6c125d2f3b1b37df614bed806926acb389521b04cf0e609467cc02acd43a73710aec7a64664e8d86c56cc8a581a599e15ffb0564bcec6cdf7dc07f083fd80d25ab2ce2a91b04cf08ce128ce3380ab350e9cdc42bb0e99147e54123cbbc3e07864fe6cfccb3c35f85f802f810f713533f979ca7cde12cf12df7a8917d0e190f10e70d85cfd08fc2a1016549a1a86f4a8d0361cf868f3f14fa73fc07fbbfe20b852f7f01f8107bbf90fa8fc23e120b2cd222f87f84cfc89c345e16a017173fa59790bcbf835221b) (bKA 0xe4360f04877ee85e6cca536944193d983dfb701b4972b27b834085b9319b328efb8f386b0eb0b3123fa31fa45790a50391c276f4f91d920ade2053ebc297980403ffbb3a5cfe5b0a86cee0d1b8aba5f4ee4203fe170c0120cc32345423e28f3223301635a8f8abf08bf7c149f64bef4de14bef8079278d6bde43c5d90f82a3c251c219053ccdbcb38637c42ebee330c8d14e8f8a3cc88cc058d6a3c2bfdf1374d2fbd37c15f841fbe01e49e35af790f17643e0a8f0947086414f336f2ce18df10b8fb8689a29c6cfd6f19c52ffd104af9db3bd887852fbc039eefc0ff59c521c630560141b823784e127e46fc93f82e08acc3a9f0b3fb5319f1513fd1c12be7db3bf621f852fbf00f9eeff03ff59f1487c63c10a04106f8237e13e127f91bfc93fe011308c6f7d5cdca5f81ef504af701bf3bf10f877c24ff81c083cffb7290e662500be01788de2e24fc04736fd27f0b08aaa78c833bcd9e94bd824ec327b3c0a3d65f7e7046f6f80de92f9727ee0f42b6dee236794b2ebe716bc3af0b3c51ff03cf9e3fd363e432bce302546666ae43de3e3d9f35ca89a420c9e580dfa278c7852f5c05a0b351e043d6f20d0b94c7733c2b0ce15cf57a75e42981e410689a094bf8d8f8fe078d307c2e0aff7b2df89ff65feb2fc237fe03cfefe0ffb5e09c127cad00a308be14fc3f0abf4e7e028c22f3be5f8d8f8fc0ff4c1e260adf70ad66f89fead06feb2f846ff80e7f7e0ff6d82a093cc5f08bc2bf257d39f017c22c3ae2cf858ffe04f6d27ef0d1ffc2fd93ffb0b7eb11f846f83fc1f9eeff81ffdbf82f822df1de0a20086c217f091fc8a3f237fc8e7f0086c2030cb323a0de22f825ff274da77418bd5e15780dfa1c78a87c4f7e127ebe0578107abfe81732bc6570950ee6ef80c5e2617a3c7e93b7a62de43339efdc1e3e01f3ebca675a08a0c9fd790f4f5317c087b12c483c29795e015d3ab9541f021e57fa00e6ebca483c2be6f7c89c7a4fde43438ec91a090129841e98a3c124c93057b4205cb91033f3e67b7016f3058f7034f13846f701a4caef06f80ff739bcdca335139587c3e24f92cc5be8ff2145bf568d4b52499281924f9c157d7006243eae0d7e380300ff9c10351d849232d61855390d0acd451ae2111b758d086643be1056e0949c1e019ef06be1802015ef4ec27017efa5e118a2a4a0a27a4e2784a3ba16425b5ead54a941a12017b988fc2afd3823d74bf076823f083f3e00f20b8f9bde43c4ec84e0a3f09470790fa8a53c83c169e0ea22709878c5b35c324b)) (jD 133256 0x8e432b3858bc2a0120)) (bKA 0x909c198622d1a06c1904a36c05ffed8da0adf3619b028f35f0a5e7e01f4bd95dfc087cd9cb1ce6c69a1d73a1f82f84bfc87c297e8dfe2de283f217d7f30c0860c5f761bb026f6d0a1f0a5e3e00f4d595df810fff5dd8d7430e79f01786fc41e14be8dfd27f8a9f015927200725c84a4b8eef21c127c20adfd87b019f8c187c70069dca77850e03ffb3863ec6ea55f02c3788331be24392e21480f148743225087049f082b7f61ed677ec60c3e38034ee6a1c07ff670c7d8dd4abe0586f106125d0df121c97109a07844901284aa506814021d)) (bKA 0x128d2480e4b9085aa651b066190801c97230b54325d1c9722cb54aa392e4516a934921d))) J3)) (WD 23 (WD 64 (bKA 0x128b704de5b862f95c1479e08de9809592482d77011f33ded39e1ec0558afe54857307c6df8ca2ec42748e3113024134d974a349c7292015239c24b16f977c327cf2fbf051f41c237df00f28f17477bff0b4328c0382838af053f10e0cde0b8c7bf87b04af18a8cb8d0360c03c2d4c3815e18fed6ef828f24c237f81d26688d5d277ddac93111c03f115c6c4a3824e6d788e642f909f1f8e4b95bc827dc4769c153d1e28fbef828fc8237bc0749fda56a5f94fda3cc9e2b2e448f1384e3339efc6a25f90a91b8bc4ee227ca3860f2fe29ae579957049e88237ce04c043dc9a8e794ce5bcd318bf744255c0af8c17486e3189bb89a21de42fc5eb832ff61ed767021f7702fe88237960153a9a46b1a7b5f63742595116a4ac518ece3e894e42544ef054fef0f7811c61e6a3ed48c10f92823797805d3aec7f4f7881d1de37f091949430e0d7345f04b1c5f161123f0a4622fc3edd06c67054f98e198e06c2a95fefbe831f93f009f4c27365feb4dd331d731c725c08346464981c1c5c25dc41ac2eaf89191ab3147718cf0b8d03e7021e0e0c5ea4fe2e7819fb7046f57015acad45ea2e7b147dc0c3f26b70d9846de20e02309b1c0bb622fb1887a277c2dc2322deede18bf0bece7c8cbc0cf928237b380cd6664963541fa32f625f73b70e73928555c503c7fc1ba18731ad0309533c49423041e23) (bKA 0x390c44c3c49c7291ce11b0681804a0d134538e3f134c3053ae0adfc3c0d3d5c237f034b2f785b80ff7fbe3675721713f49f162df12722f2136a7b5859e8f809e67c8fc29e187f1e069ca308dc1f1c03fbbe0439fe02ff36b44a3417923d114ee37e45f42fa01233971746f134c3053ae0adfc3c0c7fbc95c237f034b35b80ff7fbe3675721713f49f0a7062df12722f212aa74292880be703d2405e1cbe95ff110411be95c0256592b0e14f815dfbd2bf987590405cf104232ee16f3e2dd20a693011071c3770a8b0b83843653e3c12c342513bd675b0cff15b6527c31411be57005650ac4507c0afe4019905158a12bc1d9842504d560c58787f2285c42dd2e333346a5c840f1f1f55e35c54060bc3126193eb80bbf486c2ffef0173e8fc16f88721714bb9ce7805784978571eaf937f8859a3c82129bea8d0741bc153e1821808fbee1760bff1c00cf77813effcb0c36411c75f80b06305ae287a77084ea1f3ef47b57e153e609802fb9bda6b0a9f700cf7782def3f86c930cc60f223e0b063e15f8ade8278c4e9fff7078f00fb75eb9d502283270ae0907bf4eb8bc043ce105fe2bc02b80476aeca0f810f5fd003b3af5906011cafb3df44e3e4fde8689dcb1e948640418be782780a3c047e8cfc876c2ffdf00f3ddfc0ffacf0c704a38cb12f104786706309bf92ef88579bd925e2779a9ef0a9f0f043d7577f1dc11be3e007a03277ff887630786507015dc69a13b845870a985e60ff8227b0be7c26615ddc6334ce34120251282512184269b23d31492649823c2f46a5aac6847f9f9f5f0f7ec3c040c7c8c237f035327786d80ff677792f3212321713f49f120af1df4ef212a5f56aa5daa506976d11ee153deb0bd6448c043dc708def0c7e4f804f4b3602df53892b43d63ccc1bd8cd520b970d1c8db846df89aa3b5c517fc16ef90d727920451a0344d0521b3f26d65586bfcab11f94411be38019618677c48f37e4ae1821220960ce102093648dc877811045165e9859fa86b3fc35fc9fb11f988237ce00cb18677c48f30fe9b8610a20ac113c41049b25be43bc11045095e6d65586bfcab11f63bc488237c70032c3548f37e4ae1821220960ce10209360a438dc877811044d65db3785af8ec04fd45b9160f033f608237cbe04bd6979289daadea2c1e2239d08a7b9b3702d2ef6084de78dee21e862cdec46cd82925983e360847393c3249)) (WD 64 (WD 49 (WD 52 Jf (wAM 0x179c087c5d65b056f7f7f1fbc307a1c043590d4cf51fbd8dbee8b0de4c5b0e6c254f18b8136151b817ec71a1c87a3bfc16e1)) (WD 76 (WD 78 (bKA 0x12015239dc0afbb4cf6a095eabb386ffb02a94b1b51fce9cc6e337509dc0c67e28788bca1e3622382844bc1c6c1804a090781209a6c8c84b0d01b128330db6e82cfa1058fbada386ffd81a94986580ffb942131e7728b373fe019c45fa2374bd621fc9b5909f7f8e4b92a3e3bbc3fb7dfaddfa9ef879f9d638c589287f08bfefd7dfd97bc18bc3f801fa7bf9b8e807fbff5fbf1b9f02f730b10a5de02fd937c4a5f8e4108eb7b8744bda4d7f73bec2c1f750718a09197fc22f935fd91cfb52cdafa783178978025d24b1e05be5fca3de526bf3b0703d3985042b4e0b77319cfac178506fc9e9fc47fbbe32332e47c0ac9d521b010faf845f47dbbc127b3c257b80d28764380ff3fda3cd43275b859a0e93743f909edf8e823c44a2b375486c043ebe117d1f6ef049ecf095ee034a1d90e03fcff68f350c9d6e16683a4dd0fe42837fa7566014f5360d6847f08bf34eb2ce58c614f74de12be58029266cc89de2fd669c6a80b906bc088c89d1d862bcdf21829291d199421b12d198ac45fa4a0e4b90cd2c777f58bda82c7d2ddc37ff0129148de8e769173a7802c25e246cf08989dc41fdce493251e03fe61dde3024f38560ade15bb9dc1afc600ab258f01fe13f4971152ce050df94cef1ac4255beb41fbc7024f743982b786b3bcccf8dc18bc7006a35d56b01fe19fb219e4c81b420e0586cf228c01495e62a19f0d0eb024f38560ade15bb9dc51e1a3c600ab202be13f4971152ce050df94c332378bc4b047888f6bbe494008f024134d91909619a124106c221f212bd116a01adb61b19c4af9cac12bd16b13ae0b7e1d7841f29805293080b7a3ce107cd1635880443b4ac47d31ba74125e2ef015170161e603929343d8de3a0d0dbca48fc0e78ea095e57ad41f824f13ff062fc20fabe02bd45794d900ff2bc80788a4fcdae51d42543c2bf08d9f441be2eb8a5cfa1e5f01d423949e378482e1b7f7af27f6c7f031e71f876f841f0df86f010fac7b0f46f3b37cf7910966bdb47bf80d7c4b3e958f04d98089db8de63359e6ea7c1ba81058fdc9276eca599b017f67c5fc20f860053a996e03fdf5ee41d08f014cb784c625c4e287f01c05ffae0afe21544bc39605bf4cf083e430085419015f10888a4b88c0e1eb85d60a18f9600e91e21578e2e22259221cd10e63558f051993a4b06c3f5ead1e3f7fa781a82783d833800807b032020188f18168df01f95b3450c1ab31c060adff05f74f3e366083c7f083fb03531016f59caa8f84c7119c4a3719c0ab6a1e737215abf7ebe50a34129aa4f0c18beeef3f0bffc04b443379fbd044c6868e00b09789052c0163bf089899c421d6e4b77ac48ff8128257caf065f2541fbca4f85ffabe015e515e2f52795ff201e6082f284a0978f057e088df21bdf092e14b9f0cfe1285f004a08df57b752234035ea5f) JAN) (bKA 0x9c9f33e0a3bf8d2e602017e8dbb887021e7f1fc9f2e015d1d638b06f07e5c3c0408cb7cb211f0f2504a268486c9b4d329268486c9b5d20f))) (WD 57 JG (WD 49 (bKA 0x251a3c137b47871f59f0c1e13e009f609e714e13c2043d67d416c13fdcd1e921c66bc8ac452840aec4aec646c4034877c80601254661bc682408a1a268a61b3f2feb2f7c2209df72b11f0c1f1e0072c38677e247cdfc982183088825c19e103049b925b9137811822b63e53859facf5a23e4413be46ec47c307de01cb38677e247cc3fd220c630a20dc113e21824dc981c89bc011c22b64e5fd65ef84413bee5623f63be127e3c00e587548f9bf930430611104b833c20609370530e5b91378118229e3f47da504cf4e02be93c8a7860f3e01eb1e498e043ca78bb210f728e049ccb8d284a7a570abf0a60b632e27be32c22de2e0b) (WD 76 (WD 78 (WD 54 (bKA 0x34120251282512184269b3422e492649823d314785e8d4b558ab552ed52835ea1b) (WD 52 (bKA 0x1e096092423d90b7b505ebce091f1e08f5d07e087e53f083f3e00f4065e6364063c87c61e1909c042f18d0b38446f22f0477e11ad855be490f8738236e6f042cac59c3923e1000c110c0b8de2e0cdf73a386ffb94a02be135c4b045290c79541123b894536619e5e07) (WD 36 (bKA 0xf04a0cef5ef528097dde15bd7f04fed1853fb81681bc16759fc32301febfb4c8258b462bbd3ae990c469638f444790b3a78689a29c6cf61d9d76287a3bc0cf8825738b8e097bae14fbc0e01fddf021cff019dc70ebb21d8ca23711fe27f3df93f811c8bc8fa9c2cfb5d9d48b287a3bc0cf8825738ae6097b0614fbc0e01fddf021cff019d730c1b21d8ca23711fe27f3df93f811c8be8ff6c627294439f155c193c4e1da812ff752b3e127c5e00ba41e02df7f280cdb507746cf3b5c05b0a7c9e725eba3c390bba38943927a1983082a7d0617cf85767853f860024ba2f683e623c0cf0e24a600a0cfc5182189b8858426d0ee49e9420a9f4185f3e15b3054f860024ba2f683e5be1e24a600a0cfc5182189b8858422e7e0b) (WD 77 (WD 71 (WD 48 (bKA 0x1e096090945c8cff1ddfa3365c7207e0160adf516c99b0bffa30144845192b7009cef28fc80e34b860a0881e72e1c014d8440f4c4fe10b9c49e38806a165c701bc3a5aad1c9f55800fa099822fc25068b663905ff896004a504a26a600de7cbe204645560aca098243fa36c624a7c203859b84316be5aad1c9f55800f82b7c256e39768b041f896004a504a26a600de7cbe204645560aca098243fa0aae26c624a7c203859b84316be1a268a71b3f5bc6714bff4412be7010fd1de17fef00e7bbf03fd67148718c1580506e08de13849f91bf24fe0b822b30ea7c2cfed4c67c544ff4704af9f010ff477e17fefc03e7bbfc0ffd67c521f18f04281041be08df84f849fe46ff24ff8044c231bde55dba97e07ba82577043c0d73bc0af77c24ff07020e7f80beea43b325017c05e46f2e49f811db7f27f1622aeae4a094330e237fae82bfa6021f3ad3f85ff9c09aa724af02be03fd3fe4e04c24846fbb0f0ec29fca70acf4fbe22fca3790b317a1a16ac153c1b0036021fd5a23f137e0bfe1b801b571e4d1c0a4f01fedfb38f003613c408fa3f700a61bff958e025ccb78bd718cc5fca59215) (bKA 0x4a24087ba9f261a4567058f383dfbc0751c8ef810fc9ccb921dc9f0b849f1780e14bd1bf49fc848e5c241e06619096251720d1349ccb66a1dcae55b8c788ce117e504c70f3f580528a21ce0b9e508608c228ca6384630f4822cc8b92df221e213a57989291d5092c1b2e5594f1f9e80dfdc6775a577023b5ee751c61d44968af845f406fc0c7e6af062f10ae008569f9665408e0feaa01fee99c410ac21dbcc80df8a5770da270335730751166ab62b0713661e307842045e9364f8df2d7f0dbe3ddfe31ea094f835f50c7089f389a7ce69825798f018fd1e0c5e3bc01dd245ca1c1f021fdfd663c613c0257f69a622ce62fffb74f01484c07c9629a420416934440deb910e3f3d1dcc6eb9068087df845f47061e9e12bcc0294355706f6141bda38c86c2272b023b8f4b109c2f8c81a2683a10f811fe120b305339c8a50cc3e947001850c11de4060e7712f03080c4096024f08bf02902d78457808808082bcc0b83788f0c1fac1f3fb94f81b9409a8892708bfdd12c66d76784af860024ea2f6024def97b8838c88428cb74260a208b3c7cb474317e1fbedea48fc0e71d412b95e061c4ff8507e127abe05780572bd4d900fe57a01e4527c04fb5d47512a1e2bf11b3f106f975ca5cfc3cbe07511d387560f9fdca7c0dca05293845fee896336bb3c1d824fc3001275196ef7cbdc41c847805196e84c31377f88c54945c8960d13419a727ef19fe6e049ffe11c7dfe82578d807f9c7e08fe18bcdc036a3aba1a3c10a603fc6ce347438f9718047edfa2530dffc8b1e12e616f91ebc7f4239eef69e13be67f043fd2416890e13f7aed2091f07820f07bf87c0079fdf401e3bbc30786407067c6b48921f017c120b81962efc125382d2025ac638ede334d49264b8de963bbfaa5ee4163e818fddc24ff0129148de8e769173a7802c25e247131bb8842b9d683f7c7024fba0e60adf0cf33d1bb077849f8e00651ae55ade18fd886789901b21070160d9e228c0092578c5723e1a3b1dde8e093c4c47c2b790707af602a247709301fe4e76fc2cede142de426cde24646e423ece1d64928011e0661909684cc53a4b1041b0947d2253e07f433bd6b2c10a0f38aa78ea904af9dec7de041f935f083f23c011c929c510df81de3f1e19de1d0600b3f9aa908d718fcbcccb805fe6026ab180f52cd108378c81a2683a438d9f496653381cf882578c0c3fe847841f3806a191de043c673bcbc610c44b093d17e2916bd15e1108a69bc78ddf37d7c06fa0b62095e6f493e2cdb017f67c5fc20f8c0149ad4ee09301fff59bd0e6888a65bc4c3108ab1bcb4746de5247e073c7504af2bc0c3c4ff8283f7317e107d5f015ea2bca6c807f95e403c4527e6d728ea12a1e15f846cfa20df175c52e7d0f2f80ea11ca4f3753e0dd4082c7ee493e1666c05fd9e1d9efe107c30029d4cb701fefaf720e84780a65bc26312e278089fa48ecff039f104af1aa5f05df37841f3806a190ef021e338ef371843112c227991e44d95be2f11de1108ad5f9f28f34466058ed47857f7c09bcf7013f4be083d5f841f7c07a4f35af01fe43cbb43e151e251c43414f66deb38c6f90bd17b250a57)) (wCj 0x12b812f29e53b15b86e0adee83dff60754e9383824f539f222dcb1aab71326229e14198e2b2e9d7c5714072)) J3)))) JAN) JAA)))))))
-  ⟨⟨⟨⟨⟨⟨w,D⟩,⟨j,⟨c6,b3⟩⟩⟩,⟨⟨e0,y⟩,⟨f7,⟨t,p9⟩⟩⟩⟩,⟨⟨⟨f3,C⟩,⟨d6,⟨r,b6⟩⟩⟩,⟨⟨x,q0⟩,⟨f,⟨g6,J⟩⟩⟩⟩⟩,⟨⟨⟨⟨u,b7⟩,⟨b1,⟨S,h6⟩⟩⟩,⟨⟨c1,f6⟩,⟨rowX63,⟨I,a0⟩⟩⟩⟩,⟨⟨⟨A,P⟩,⟨N,⟨k6,e4⟩⟩⟩,⟨⟨Q,c9⟩,⟨b2,⟨L,p7⟩⟩⟩⟩⟩⟩,⟨⟨⟨⟨⟨a5,f4⟩,⟨d2,⟨h,p6⟩⟩⟩,⟨⟨b0,b4⟩,⟨a4,⟨c5,g0⟩⟩⟩⟩,⟨⟨⟨k9,n4⟩,⟨e7,⟨f5,m4⟩⟩⟩,⟨⟨old62,score62⟩,⟨ucr,⟨u78,ud9⟩⟩⟩⟩⟩,⟨⟨⟨⟨ull,ubW⟩,⟨ub3,⟨ubn,ubd⟩⟩⟩,⟨⟨uiT,plusboost62⟩,⟨plushirestU,⟨plushirestZ,pluslorestU⟩⟩⟩⟩,⟨⟨⟨pluslorestZ,plusmiG⟩,⟨plusmiX,⟨uce,plusplG⟩⟩⟩,⟨⟨plusplX,⟨plustail2,plustail35⟩⟩,⟨plustail43,⟨plusuu,bad62⟩⟩⟩⟩⟩⟩⟩
-  (by decide +kernel)
-
 variable {o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w fee:ℤ}
-set_option maxHeartbeats 7000000 in
-theorem uD2o (r:Cell .four o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w) (pr:Prior .four k l s a d o i b yy P R H T v)
- (det0:umA .four false (k+4*H) o l a g yy R T v fee):
- 0≤13*k-2*l+3*s+8*a-20*d+9*o+14*(a%2)+26*i-15*b+5*yy+4*R+3*H+1*T+8*v+2*fee:=by
- have old62:=row_k r pr
- simp only[grade] at old62
- have score62:=row62k r pr
- have r0:=r.data.site
- have r3:=r.bs
- have r5:=r.data.leading
- have r6:=r.data.middle
- have r7:=r.data.factor
- have r8:=r.data.wronskian
- have r9:=r.data.plane
- have r10:=r.data.plane_upper
- have r11:=r.data.determinant
- have r12:=r.data.companion
- have r13:=r.data.source
- have r15:=r.data.second_source
- have r17:=r.data.denominator
- have r18:=r.data.second_factor
- have r19:=r.data.second_wronskian
- have r20:=r.data.polar
- have r21:=r.data.polar_lower
- have r22:=r.data.leading_odd
- have r23:=r.data.quartic
- have r24:=r.data.fourth
- have r25:=r.data.second_companion
- have r26:=r.data.parity37
- have r27:=r.g0
- have r28:=r.g1
- have r29:=r.node
- have r30:=r.par
- have r31:=r.s0
- have r32:=r.ke
- have r33:=r.boost
- have r34:=r.h0
- have r35:=r.hc
- have r38:=r.tp
- have r39:=r.ro
- have r40:=r.one
- have r41:=r.sharp
- have r42:=r.sharper
- have tr:=r.tr
- have red:=r.red
- have yr0:=r.yr
- have hh:=r.hh
- have la:=r.large
- obtain ⟨r43,r44,r45,r46,r47,dy⟩:=r.ze rfl
- obtain ⟨J,W,je,we,op⟩:=loc_old r.raw rfl
- simp only[Tag.route,Route.point] at op
- obtain ⟨previous,Ext,old₁,old₂⟩:=pr.2 rfl
- obtain ⟨pa,pc⟩:=old₁ true
- obtain ⟨pb,pd⟩:=old₁ false
- simp only[Tag.route,score,ufZ,ite_true,ite_false,Bool.false_eq_true] at pa pb pc pd
- have pe:=old₂ (by simp[Tag.route])
- simp only[Tag.route,uey] at pe
- obtain ⟨xr,yr,uu,zz,ex,ey,eu,ez,⟨tx,ty,tz⟩,⟨tu,tv,tw⟩,spec⟩:=r.raw.atPlace
- have he:=spec.new
- simp only[Tag.extra] at he
- have na:=he
- subst zd
- obtain ⟨x₀,y₀,u₀,z₀,hx,hy,hu,hz,det⟩:=det0
- rw[show x₀=xr by omega,show y₀=yr by omega,show u₀=uu by omega,show z₀=zz by omega] at det
- simp only[ujk,Bool.false_eq_true,if_false,if_true] at det
- obtain ⟨a₀,a₁,a₂,a₃,a₄,⟨a₅,a₆,a₇⟩⟩:=det
- refine uDwU (k:=k) (l:=l) (s:=s) (a:=a) (d:=d) (o:=o) (z:=(a%2)) (i:=i) (b:=b) (yy:=yy) (R:=R) (H:=H) (T:=T) (v:=v) (g:=g) (e:=e) (m:=m) (π₀:=π₀) (xr:=xr) (yr:=yr) (uu:=uu) (zz:=zz) (rA:=((R-T)%8)) (fee:=fee) (restU:=((uu)%8)) (restZ:=((zz)%8)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
- ·(om955 r0)
- ·(om955 r0)
- ·(om955 r34)
- ·(om955 r35)
- ·(om955 hh)
- ·(om955 r5)
- ·(om955 r5)
- ·(om955)
- ·(om955)
- ·(om955 r9)
- ·(om955 r10 r8)
- ·(om955 r11)
- ·(om955 r15 r18)
- ·(om955 r15 r18)
- ·(om955 r18 r44 r6 r7)
- ·(om955 r27)
- ·(om955 r31)
- ·(om955 r17)
- ·(om955 red)
- ·(om955 r45)
- ·(om955 r38)
- ·(om955 r39)
- ·(om955 r24)
- ·(om955 r18 r23 r44 r6 r7 r9)
- ·(om955 r10 r12 r8 r9)
- ·(om955 r10 r21 r8 r9)
- ·(om955 r0 r3 r33)
- ·(om955 r18 r19 r41 r43 r8)
- ·(om955 ex)
- ·(om955 ex)
- ·(om955 ey)
- ·(om955 ey)
- ·(om955 eu)
- ·(om955 ez)
- ·(om955 ez)
- ·(om955 tz)
- ·(om955 tu)
- ·(om955 la)
- ·(om955 ex ey je op we)
- ·(om955 previous)
- ·(om955 pa)
- ·(om955 pd)
- ·(om955 pb)
- ·(om955 pe)
- ·(om955 ex ey je op we)
- ·(om955 ex ey je op we)
- ·(om955 ex ey je op we)
- ·(om955)
- ·(om955 ex ey je op we)
- ·(om955 ex ey je op we)
- ·(om955 ex ey je op r32 we)
- ·(om955 ex ey je op we)
- ·(om955 ex ey je op we)
- ·(om955)
- ·(om955 ex ey je op r32 we)
- ·(om955 old62)
- ·(om955 score62)
- ·(om955 r29 r44 r18 r0)
- ·(om955 r32 r30 r18 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆ a₇)
- ·(om955 r0 r7 r6 r5 r13)
- ·(om955 r32 r30 r18 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆ a₇)
- ·(om955)
- ·(om955 r0)
- ·(om955 r3 r0)
- ·(om955 r3 r0)
- ·(om955 r32 r30 r18 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆ a₇)
- ·(om955 r33 r0 r3 r5 r11)
- ·(om955 r32 r30 r18 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆ a₇)
- ·(om955 r32 r30 r18 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆ a₇)
- ·(om955 r32 r30 r18 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆ a₇)
- ·(om955 r32 r30 r18 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆ a₇)
- ·(om955 r32 r30 r18 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆ a₇)
- ·(om955 r32 r30 r18 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆ a₇)
- ·(om955)
- ·(om955 r32 r30 r18 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆ a₇)
- ·(om955 r32 r30 r18 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆ a₇)
- ·(om955 r32 r30 r18 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆ a₇ eu ez)
- ·(om955 r32 r30 r18 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆ a₇)
- ·(om955 r32 r30 r18 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆ a₇)
- ·(om955 r32 r30 r18 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆ a₇)
 end ProximityPrize.SubmissionBinaryLower.ubQ.Cp60
 end ProofsCompanionFourU71
 
@@ -637,95 +398,95 @@ theorem uDBo (r:Cell .four o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H 
  simp only[ujk,Bool.false_eq_true,if_false,if_true] at det
  obtain ⟨a₀,a₁,⟨a₂,a₃,a₄,a₅,a₆⟩⟩:=det
  refine uDwT (k:=k) (l:=l) (s:=s) (a:=a) (d:=d) (o:=o) (z:=(a%2)) (i:=i) (b:=b) (yy:=yy) (R:=R) (H:=H) (T:=T) (v:=v) (g:=g) (e:=e) (m:=m) (π₀:=π₀) (xr:=xr) (yr:=yr) (uu:=uu) (zz:=zz) (rA:=((R-T)%8)) (fee:=fee) (restG:=((g-yy)%8)) (restM:=((xr+uu)%8)) (restX:=((xr)%8)) (restD:=((xr+uu+R-T)%8)) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
- ·(om955 r0)
- ·(om955 r0)
- ·(om955 r0)
- ·(om955 r34)
- ·(om955 r35)
- ·(om955 hh)
- ·(om955 r5)
- ·(om955 r5)
- ·(om955)
- ·(om955)
- ·(om955 r9)
- ·(om955 r10 r8)
- ·(om955 r11)
- ·(om955 r15 r18)
- ·(om955 r15 r18)
- ·(om955 r18 r44 r6 r7)
- ·(om955 r27)
- ·(om955 r31)
- ·(om955 r17)
- ·(om955 red)
- ·(om955 r45)
- ·(om955 r0 r13 r15 r18 r44 r5 r6 r7)
- ·(om955 r38)
- ·(om955 r39)
- ·(om955 r24)
- ·(om955 r18 r23 r44 r6 r7 r9)
- ·(om955 r10 r12 r8 r9)
- ·(om955 r10 r21 r8 r9)
- ·(om955 r0 r3 r33)
- ·(om955 r18 r19 r41 r43 r8)
- ·(om955 ex)
- ·(om955 ex)
- ·(om955 ey)
- ·(om955 ey)
- ·(om955 eu)
- ·(om955 eu)
- ·(om955 ez)
- ·(om955 ez)
- ·(om955 tx)
- ·(om955 tz)
- ·(om955 la)
- ·(om955 ex ey je op we)
- ·(om955 previous)
- ·(om955 pa)
- ·(om955 pd)
- ·(om955 pc)
- ·(om955 pe)
- ·(om955 ex ey je op we)
- ·(om955 ex ey je op we)
- ·(om955 ex ey je op we)
- ·(om955)
- ·(om955)
- ·(om955 ex ey je op we)
- ·(om955 ex ey je op we)
- ·(om955 ex ey je op we)
- ·(om955 ex ey je op we)
- ·(om955 ex ey je op we)
- ·(om955 ex ey je op we)
- ·(om955 ex ey je op we)
- ·(om955 ex ey je op we)
- ·(om955 old62)
- ·(om955 score62)
- ·(om955 r26 r32 r0 r11)
- ·(om955 r32 r30 r18 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆)
- ·(om955 r32 r30 r18 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆)
- ·(om955 r0 r7 r6 r5 r13)
- ·(om955 r32 r30 r18 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆)
- ·(om955 r32 r30 r18 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆)
- ·(om955 r29 r44 r18 r0)
- ·(om955 r32 r30 r18 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆)
- ·(om955 r32 r30 r18 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆)
- ·(om955 r32 r30 r18 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆)
- ·(om955 r32 r30 r18 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆)
- ·(om955 r0)
- ·(om955 r3 r0)
- ·(om955 r3 r0)
- ·(om955 r32 r30 r18 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆)
- ·(om955 r32 r30 r18 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆)
- ·(om955 r32 r30 r18 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆)
- ·(om955 r32 r30 r18 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆)
- ·(om955 r32 r30 r18 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆)
- ·(om955 r32 r30 r18 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆)
- ·(om955 r32 r30 r18 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆)
- ·(om955 r32 r30 r18 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆)
- ·(om955 r32 r30 r18 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆)
- ·(om955 r32 r30 r18 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆)
- ·(om955 r32 r30 r18 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆)
- ·(om955 r32 r30 r18 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆)
- ·(om955 r32 r30 r18 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆)
- ·(om955 r40)
+ ·clear * - r0;omega
+ ·clear * - r0;omega
+ ·clear * - r0;omega
+ ·clear * - r34;omega
+ ·clear * - r35;omega
+ ·clear * - hh;omega
+ ·clear * - r5;omega
+ ·clear * - r5;omega
+ ·clear * - ;omega
+ ·clear * - ;omega
+ ·clear * - r9;omega
+ ·clear * - r10 r8;omega
+ ·clear * - r11;omega
+ ·clear * - r15 r18;omega
+ ·clear * - r15 r18;omega
+ ·clear * - r18 r44 r6 r7;omega
+ ·clear * - r27;omega
+ ·clear * - r31;omega
+ ·clear * - r17;omega
+ ·clear * - red;omega
+ ·clear * - r45;omega
+ ·clear * - r0 r13 r15 r18 r44 r5 r6 r7;omega
+ ·clear * - r38;omega
+ ·clear * - r39;omega
+ ·clear * - r24;omega
+ ·clear * - r18 r23 r44 r6 r7 r9;omega
+ ·clear * - r10 r12 r8 r9;omega
+ ·clear * - r10 r21 r8 r9;omega
+ ·clear * - r0 r3 r33;omega
+ ·clear * - r18 r19 r41 r43 r8;omega
+ ·clear * - ex;omega
+ ·clear * - ex;omega
+ ·clear * - ey;omega
+ ·clear * - ey;omega
+ ·clear * - eu;omega
+ ·clear * - eu;omega
+ ·clear * - ez;omega
+ ·clear * - ez;omega
+ ·clear * - tx;omega
+ ·clear * - tz;omega
+ ·clear * - la;omega
+ ·clear * - ex ey je op we;omega
+ ·clear * - previous;omega
+ ·clear * - pa;omega
+ ·clear * - pd;omega
+ ·clear * - pc;omega
+ ·clear * - pe;omega
+ ·clear * - ex ey je op we;omega
+ ·clear * - ex ey je op we;omega
+ ·clear * - ex ey je op we;omega
+ ·clear * - ;omega
+ ·clear * - ;omega
+ ·clear * - ex ey je op we;omega
+ ·clear * - ex ey je op we;omega
+ ·clear * - ex ey je op we;omega
+ ·clear * - ex ey je op we;omega
+ ·clear * - ex ey je op we;omega
+ ·clear * - ex ey je op we;omega
+ ·clear * - ex ey je op we;omega
+ ·clear * - ex ey je op we;omega
+ ·clear * - old62;omega
+ ·clear * - score62;omega
+ ·clear * - r26 r32 r0 r11;omega
+ ·clear * - r32 r30 r18 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆;omega
+ ·clear * - r32 r30 r18 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆;omega
+ ·clear * - r0 r7 r6 r5 r13;omega
+ ·clear * - r32 r30 r18 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆;omega
+ ·clear * - r32 r30 r18 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆;omega
+ ·clear * - r29 r44 r18 r0;omega
+ ·clear * - r32 r30 r18 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆;omega
+ ·clear * - r32 r30 r18 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆;omega
+ ·clear * - r32 r30 r18 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆;omega
+ ·clear * - r32 r30 r18 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆;omega
+ ·clear * - r0;omega
+ ·clear * - r3 r0;omega
+ ·clear * - r3 r0;omega
+ ·clear * - r32 r30 r18 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆;omega
+ ·clear * - r32 r30 r18 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆;omega
+ ·clear * - r32 r30 r18 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆;omega
+ ·clear * - r32 r30 r18 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆;omega
+ ·clear * - r32 r30 r18 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆;omega
+ ·clear * - r32 r30 r18 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆;omega
+ ·clear * - r32 r30 r18 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆;omega
+ ·clear * - r32 r30 r18 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆;omega
+ ·clear * - r32 r30 r18 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆;omega
+ ·clear * - r32 r30 r18 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆;omega
+ ·clear * - r32 r30 r18 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆;omega
+ ·clear * - r32 r30 r18 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆;omega
+ ·clear * - r32 r30 r18 na op we je ex ey a₀ a₁ a₂ a₃ a₄ a₅ a₆;omega
+ ·clear * - r40;omega
 end ProximityPrize.SubmissionBinaryLower.ubQ.Cp60
 end ProofsCompanionFourM71

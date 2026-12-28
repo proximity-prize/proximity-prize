@@ -505,7 +505,7 @@ def uhF (q:ℕ) (W WF:ℤ) (H n₀ n₁ n₃ nᵣ nₑ M dt o d e β:ℕ):ℤ:=
  ueB q (W+11000*e) WF H n₀ n₁ n₃ nᵣ nₑ M dt o d
     + 2*ula q H M dt β-uky q H e β
 def ugR (t n₀ n₁ n₃ L M dt B o d e β:ℕ):Prop:=
- 31606721820281+120384304*n₃+(if 2≤o then 6226023222+562117906*d else 4872183446*o+555046127*d) <
+ 31726154280121+120384304*n₃+(if 2≤o then 6226023222+562117906*d else 4872183446*o+555046127*d) <
  100000000*t+138298658*n₀+129266102*n₁+511440277*L+218679125*M+148440476*dt+81673*B+
   (if β=0 then 176824320*e+12127759*dt+32367513*M else 159122765*e)
 theorem u7U (q:ℕ) (W WF:ℤ) (H n₀ n₁ n₃ nᵣ nₑ M dt o d e β:ℕ)

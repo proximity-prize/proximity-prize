@@ -18,7 +18,7 @@ def uqx (h B:L[X][X]) (e:ℕ) (P Q:I→ L[X]) (a p:I→ℕ) (g:ℕ):ℝ:=
  ((resultant h B 4 e).rootMultiplicity 0:ℝ)-
  3*z^2*(∑i,∑j,kernel P Q (capW a p g 0) i j)
 theorem uCV4 (e:ℕ) (u:13≤e) (v:e≤15):
- 6*ueJ e-(e:ℝ)-(if e=13 then (10:ℝ) else if e=14 then 19 else 123/10)≤(if e=13 then (19:ℝ) else if e=14 then 102/5 else 27):=by
+ 6*ueJ e-(e:ℝ)-(if e=13 then (11:ℝ) else if e=14 then 401/20 else 123/10)≤(if e=13 then (18:ℝ) else if e=14 then 387/20 else 27):=by
  interval_cases e<;>norm_num[ueJ]
 private theorem uAzs {S R T A U ρ F:ℝ} (he:13≤e) (hi:e≤15) (hd:0<d) (rn:0≤R)
  (nn:0≤F) (ar:A≤R) (aw:A≤w) (ut:U≤T) (uo:U≤ρ)
@@ -26,7 +26,7 @@ private theorem uAzs {S R T A U ρ F:ℝ} (he:13≤e) (hi:e≤15) (hd:0<d) (rn:0
  (vol:3*R+(2*(g:ℝ)+3*d)*T≤(if g=0 then (15:ℝ) else e))
  (bd:∀l:ℝ,S≤3*(ue3 e)^2*ρ+6*ue3 e*A+uhc e*g-
      (2*(g:ℝ)+3*d)*R+6*l*(R-ueJ e+ue3 e*U)+3*l^2*T):
- S+(if e=13 then (10:ℝ) else if e=14 then 19 else 123/10)*d≤unT e+F:=by
+ S+(if e=13 then (11:ℝ) else if e=14 then 401/20 else 123/10)*d≤unT e+F:=by
  have ev:(if g=0 then (15:ℝ) else e)≤15:=by split<;>norm_cast<;>omega
  have vn:0≤2*(g:ℝ)+3*d:=by positivity
  have box:=vol.trans ev
@@ -47,7 +47,7 @@ private theorem uAzs {S R T A U ρ F:ℝ} (he:13≤e) (hi:e≤15) (hd:0<d) (rn:0
  have gh:(g:ℝ)≤3:=by exact_mod_cast (by omega:g≤3)
  rcases kind with ⟨rfl,rfl⟩|⟨rfl,rfl⟩
  ·interval_cases e<;>norm_num[unT,uhc,ueJ,ue3] at b vp aw ⊢<;>
-    linarith only[b,aw,bx,vp,nn,gh,gd,gn]
+    linarith only[b,aw,bx,vp,nn,gh,gd,gn,vu,box,ar]
  by_cases zero:g=0
  ·have eq:(g:ℝ)=0:=by rw[zero,Nat.cast_zero]
   have marked:=atZero zero
@@ -66,13 +66,13 @@ theorem Bench.uAGP (v:Bench h B e P Q a p x g)
   (he:e≤15) (fac:h=C (X^d)*H) (pr:H.map (evalRingHom 0)≠0)
   (tr:Trial H 4 P Q p w) (pos:0<d∨0<g)
   {ρ F:ℝ} (nn:0≤F)
-  (kind:(w=1∧ρ=1)∨(w=2∧ρ=5/6∧d=0∧fan54 P Q p 5) ∨
+  (kind:(w=1∧ρ=1)∨(w=2∧ρ=3/4∧d=0∧fan54 P Q p 3) ∨
    (w=4∧ρ=1/2∧uwB P Q p))
   (fd:f.natDegree≤5)
   (fp:0<d→f.map (evalRingHom 0)≠0)
   (fa:0<d∨w=4→∀i,X^(a i)∣form f 5 (P i) (Q i))
   (via:w=4→Trial f 5 P Q p 2):
-  uqx h B e P Q a p g≤unT e+F+(if e=13 then (19:ℝ) else if e=14 then 102/5 else 27)*d:=by
+  uqx h B e P Q a p g≤unT e+F+(if e=13 then (18:ℝ) else if e=14 then 387/20 else 27)*d:=by
  obtain ⟨u,eq,rc⟩:=v.toWall.reduce fac
  let M:=capW a p g 0
  let V:=2*g+3*d
@@ -99,7 +99,7 @@ theorem Bench.uAGP (v:Bench h B e P Q a p x g)
   intro η
   rcases kind with ⟨_,rfl⟩|⟨_,rfl,_,fan⟩|⟨_,rfl,sh⟩
   ·simpa using tr.covered v.pq (fun i=>show p i≤M i by have:=pm i;omega) η
-  ·have r:=ux5 tr v.pq pm fan (.inr (.inl rfl)) η
+  ·have r:=ux5 tr v.pq pm fan (.inr (.inr (.inl rfl))) η
    norm_num at r ⊢;exact r
   all_goals
    have r:=ux5 tr v.pq pm sh.fan (.inl rfl) η
@@ -109,8 +109,8 @@ theorem Bench.uAGP (v:Bench h B e P Q a p x g)
    ((resultant H B 4 e).rootMultiplicity 0:ℝ)-3*z^2*∑i,∑j,kernel P Q M i j+uhc e*g
  have n:(Fintype.card I:ℝ)≠0:=by positivity
  have zn:z*Fintype.card I=ueJ e:=div_mul_cancel₀ _ n
- have transfer (r:S+(if e=13 then (10:ℝ) else if e=14 then 19 else 123/10)*d≤unT e+F):uqx h B e P Q a p g≤
-    unT e+F+(if e=13 then (19:ℝ) else if e=14 then 102/5 else 27)*d:=by
+ have transfer (r:S+(if e=13 then (11:ℝ) else if e=14 then 401/20 else 123/10)*d≤unT e+F):uqx h B e P Q a p g≤
+    unT e+F+(if e=13 then (18:ℝ) else if e=14 then 387/20 else 27)*d:=by
   have ss:(∑i,(a i:ℝ))=∑i,((shade a d i:ℝ)+(d:ℝ)):=by
    apply Finset.sum_congr rfl
    intro i _
@@ -142,15 +142,15 @@ theorem Bench.uAGP (v:Bench h B e P Q a p x g)
    rw[zn] at b
    unfold S
    linarith only[b]
-  have flat:(if e=13 then (10:ℝ) else if e=14 then 19 else 123/10)*d=0:=by
+  have flat:(if e=13 then (11:ℝ) else if e=14 then 401/20 else 123/10)*d=0:=by
    rw[show d=0 by omega]
    simp
   rw[flat,add_zero]
-  have lim:∃W ρ':ℝ,A≤W∧ρ≤ρ'∧((W=1∧ρ'=1)∨(W=2∧ρ'=5/6)):=by
+  have lim:∃W ρ':ℝ,A≤W∧ρ≤ρ'∧((W=1∧ρ'=1)∨(W=2∧ρ'=3/4)):=by
    rcases kind with ⟨rfl,rfl⟩|⟨rfl,rfl,_⟩|⟨u,rfl,_⟩
    ·exact ⟨1,1,by simpa using aw,le_rfl,.inl ⟨rfl,rfl⟩⟩
-   ·exact ⟨2,5/6,by simpa using aw,le_rfl,.inr ⟨rfl,rfl⟩⟩
-   refine ⟨2,5/6,via2 ⟨f,fd,?_,via u⟩,by norm_num,.inr ⟨rfl,rfl⟩⟩
+   ·exact ⟨2,3/4,by simpa using aw,le_rfl,.inr ⟨rfl,rfl⟩⟩
+   refine ⟨2,3/4,via2 ⟨f,fd,?_,via u⟩,by norm_num,.inr ⟨rfl,rfl⟩⟩
    intro i
    exact dvd_trans (pow_dvd_pow _ (by have:=eq i;omega:shade a d i≤a i)) (fa (.inr u) i)
   obtain ⟨W,ρ',aw',wide',case'⟩:=lim

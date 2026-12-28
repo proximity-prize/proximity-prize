@@ -3,7 +3,6 @@ import ProximityPrize.SubmissionBinaryLower.Props85
 import ProximityPrize.SubmissionBinaryLower.CompanionHaX67
 import ProximityPrize.SubmissionBinaryLower.CpBoost62
 import ProximityPrize.SubmissionBinaryLower.Mask71
-local macro "om955" xs:ident* : tactic => `(tactic| (clear * - $xs*; omega))
 set_option Elab.async false
 set_option linter.all false
 open ProximityPrize.SubmissionBinaryLower.ue5
@@ -14,258 +13,7 @@ set_option linter.unusedVariables false
 namespace ProximityPrize.SubmissionBinaryLower.ubQ.Cp60
 open ucs
 set_option maxRecDepth 19000
-set_option maxHeartbeats 140000000 in
-private theorem uDwX {k l s a d o z i b yy R H T v w g e m π₀ xr yr uu zz rA rB rD rE rF fee:ℤ}
- (d3:0≤ i)
- (x:0≤ -i+e)
- (b1:0≤ 1-e)
- (B:0≤ H)
- (b5:0≤ a)
- (I:0≤ a-z)
- (d0:0≤ z)
- (b0:0≤ 1-z)
- (e4:0≤ m)
- (d5:bZAT o g m)
- (C:0≤ k+2*i-m)
- (g5:0≤ -2*d+o)
- (p:0≤ 1+2*d-o)
- (a2:bZDN a d o i)
- (E:0≤ g)
- (t:0≤ yy)
- (b2:bZAC g yy)
- (q:0≤ -l+2*s-o)
- (h1:0≤ -d+o-z+i)
- (L:0≤ k+3*i+T)
- (e5:bZm l i m)
- (f6:bZAK a i R m)
- (A:bZAI o g m a i R)
- (Xh:bZG s yy R T g)
- (W:bZ7 a d o R g i e m)
- (c0:bZq k a R H xr)
- (M:bZj k a R H xr)
- (h:bZh l a o R g yr)
- (Q:bZAs a o R T g uu)
- (a5:bZBJ a o R T g uu)
- (F:0≤ a-o-yy+R-g+zz)
- (c4:bZF3 a o yy R g zz)
- (d4:bZAR xr yr)
- (y:bZ2 yr uu zz)
- (J:0≤ 2+yy+v-g)
- (b9:0≤ 2+2*w)
- (g7:bZBE k s a d o z i b)
- (g0:bZC1 k l s a d o z i b yy H v)
- (G:bZEK k l s a d z i b yy v)
- (j2:bZHU k s a d z i b yy v)
- (a6:bZC5 k s a d z i b yy v)
- (s2:0≤ rA)
- (S:0≤ 2-rA)
- (V:0≤ yy+v-g+rA)
- (h9:0≤ 2-rB)
- (c6:0≤ 2*w+rB)
- (j3:0≤ rE)
- (a3:0≤ 2-rE)
- (r:bZJc w yr rE zz rA)
- (y4:0≤ 4-R+T∨0≤ -8+R-T)
- (c3:bZAi rA)
- (e3:bZGY k z)
- (n:bZHV yy g rA)
- (P:bZH i)
- (w8:bZM2 l a o g)
- (B8:bZF7 yy g xr rA rE)
- (r0:bZPP l a o g)
- (j5:bZEo yy g rA)
- (C8:bZJ2 k z)
- (x9:bZHG R T)
- (p2:0≤ -R+T+xr-rE∨0≤ -4+R-T-xr+rE)
- (n9:bZJY yy g rA)
- (l0:bZEG yy g xr rA rE)
- (C3:bZMK yy R T g uu rA rB rE)
- (D4:bZHu yy R T g zz rA)
- (x7:0≤ 4-R+T+xr-rE∨0≤ -8+R-T-xr+rE)
- (old62:bZGR k l s a d o z i yy R H T v w)
- (score61:bZGB k l s a d o z i yy R H v w)
- (score62:0≤ 12*k-17*s+6*a-d+7*o-11*z+49*i-2*b+22*yy-R+2*H+2*T+11*v+2*w)
- (ubc:bZC a e i m k z)
- (ud9:0≤ 1+o)
- (ub3:0≤ 1-i)
- (ubn:0≤ 1-b)
- (ubd:bZs b i)
- (uh5:bZEu rE)
- (plusboost63:bZo b m k i)
- (plush1:0≤ v-g+yy+zz-xr+rE)
- (plusintD:bZEt d)
- (udJ:bZFG k s a d o z i b yy H v)
- (plusumn:0≤ -uu-4∨0≤ uu):
- 0≤9*k-3*l-9*s+4*a+6*d-3*z+38*i-8*b+8*yy-3*R+9*H+4*v+6*w:=by
- by_contra! bad62;obtain e3|e3:=e3;linarith only[C,d0,e3,e4,ub3];rcases r with r|r;obtain w8|w8:=w8;rcases n with n|n;obtain p2|p2:=p2;rcases y with y|y;obtain b2|b2:=b2;rcases W with W|W;linarith only[B,M,Q,W,a6,b2,bad62,d5,e3,e5,f6,g5,g7,h,p2,ubn,udJ,q,r,w8,y];obtain ubd|ubd:=ubd;obtain uh5|uh5:=uh5;linarith only[B,C,W,b2,b5,bad62,d0,f6,g0,g5,h,j2,ubd,uh5,udJ,r,score61,w8,x];linarith only[I,M,Q,W,a6,b2,b9,bad62,d3,d5,f6,g5,h,j2,p2,ubd,uh5,r,score61,score62,x,y];linarith only[B,C,I,J,M,Q,S,W,a6,b2,bad62,d5,e3,f6,g5,h,n,p2,ubn,ubd,r,x,y];linarith only[E,S,b2,n];linarith only[B,E,F,I,J,S,a6,b5,b9,bad62,d5,e3,e4,f6,h,n,ubn,udJ,w8,y];obtain b2|b2:=b2;rcases plusumn with plusumn|plusumn;obtain ubd|ubd:=ubd;linarith only[B,I,L,Q,a3,a6,b2,b5,bad62,c0,d3,d5,e5,g0,g5,h,p2,ubd,plusumn,q,r];linarith only[B,I,L,Q,a3,a6,b2,b5,bad62,c0,d5,e5,g5,h,j2,p2,ubn,ubd,plusumn,r,score61];rcases y with y|y;rcases Xh with Xh|Xh|Xh;linarith only[B,I,Xh,a3,a5,b2,b5,c0,e3,h,p2,plusumn,q,w8,y];linarith only[B,I,S,Xh,a3,a5,c0,e3,n,p2,plusumn,q,w8];rcases P with P|P;rcases W with W|W;linarith only[B,L,P,W,a3,a5,b2,b5,c0,g5,h,p2,plusumn,w8,y];linarith only[B,P,W,a3,a5,b2,b5,bad62,c0,d0,e5,g0,g5,g7,h,p2,plusumn,q,r,w8,x,y]
- rcases W with W|W;linarith only[B,I,W,a3,a5,b2,c0,e3,g5,h,p2,plusumn,w8,y];obtain plusboost63|plusboost63|plusboost63|plusboost63:=plusboost63;linarith only[ubn,plusboost63];linarith only[B,I,P,Xh,a3,a5,b2,b5,b9,bad62,c0,e3,g7,j2,p,p2,plusboost63,plusumn,score61];linarith only[B,I,J,P,S,W,Xh,a3,a5,b2,b5,b9,bad62,c0,e3,e5,n,p2,ubn,plusboost63,plusumn,w8,x];obtain ubc|ubc|ubc|ubc:=ubc;linarith only[B,I,P,W,Xh,a3,a5,b1,b2,bad62,c0,e3,e5,h,p2,ubc,ubn,plusumn,r,score61,w8,y];linarith only[B,I,J,P,S,W,Xh,a3,a5,b2,b5,b9,bad62,c0,e3,e5,n,p2,ubc,ubn,plusumn,w8,x];obtain x7|x7:=x7;obtain uh5|uh5:=uh5;linarith only[B,I,J,L,P,S,a5,a6,b2,b5,bad62,c0,g0,h,n,p2,ubn,uh5,plusumn,r,score61,w8];linarith only[B,I,J,M,P,S,W,Xh,a5,b1,b2,b9,bad62,e5,g5,j2,n,ubc,ubn,uh5,plusumn,w8,x7];linarith only[B,I,J,P,S,W,a3,a5,b2,b5,bad62,c0,e5,g0,g5,h,n,ubn,plusumn,r,score61,w8,x,x7];linarith only[d0,ubc,plusboost63,x];linarith only[B,F,I,S,a3,a5,c0,e3,h,n,p2,plusumn,w8,y];linarith only[E,S,b2,n];obtain B8|B8:=B8;obtain p2|p2:=p2;obtain j5|j5:=j5;rcases y with y|y;linarith only[B,B8,I,Q,V,a2,a6,b5,b9,bad62,d5,e3,e4,f6,h,j5,p2,ubn,udJ,t,w8,y];linarith only[B,B8,F,I,V,a2,a3,a6,bad62,c0,d5,e3,e4,h,j5,p,ub3,udJ,r,t,w8,y]
- rcases Xh with Xh|Xh|Xh;linarith only[Xh,b5,j5,ud9,q,s2,t,w8];linarith only[B,C,I,V,Xh,b5,b9,bad62,f6,j5,p,ud9,ubn,udJ,q,s2,t,w8];linarith only[B,B8,I,L,Xh,a3,b5,b9,bad62,c0,c4,h,j5,p,p2,ubn,plush1,udJ,q,r,s2,t];rcases plusumn with plusumn|plusumn;obtain d4|d4:=d4;rcases P with P|P;linarith only[B,L,P,Q,a2,a3,b5,bad62,c0,d0,d4,g5,g7,h,udJ,plusumn,q,r,score61,w8];obtain y4|y4:=y4;linarith only[B,I,L,P,Q,a2,a3,a6,bad62,c0,d4,e3,g7,h,old62,ubn,udJ,plusumn,r,y4];linarith only[B,I,J,L,a3,b5,bad62,c0,d4,g0,g7,h,p,ubn,q,r,t,w8,y4];linarith only[B,B8,I,L,Q,a3,a6,b5,bad62,c0,c4,d4,g5,g7,h,j2,ubn,plush1,udJ,plusumn,r,s2,t];rcases y with y|y;obtain j5|j5:=j5;linarith only[B,B8,I,a3,c0,e3,h,j5,plusumn,w8,y];rcases Xh with Xh|Xh|Xh;linarith only[Xh,b5,j5,ud9,q,s2,t,w8];linarith only[B,I,L,Q,V,Xh,a2,a3,b5,b9,bad62,c0,h,j5,p2,ud9,ubn,udJ,s2,t,w8,y];obtain x9|x9:=x9;obtain ubd|ubd:=ubd;linarith only[B,B8,I,L,V,Xh,a3,b0,bad62,c0,h,j5,p,p2,ubd,plusumn,r,s2,t,x9,y];rcases A with A|A;linarith only[A,B,I,L,V,Xh,a2,b5,b9,bad62,e5,j5,p,ubn,ubd,q,s2,t,x9];obtain plusboost63|plusboost63|plusboost63|plusboost63:=plusboost63;linarith only[ubn,plusboost63];linarith only[B,B8,I,L,V,Xh,a3,b5,bad62,c0,c4,h,p,p2,ubd,plusboost63,plush1,plusumn,q,r,s2,t,y]
- linarith only[A,Xh,h,j5,ud9,ub3,plusboost63,plusumn,q,s2,t,w8,x9,y];linarith only[A,B,B8,I,V,Xh,a3,a5,bad62,c0,h,j5,p,p2,ubn,ubd,plusboost63,plusumn,r,s2,t,x9,y];obtain x7|x7:=x7;obtain ubd|ubd:=ubd;linarith only[B,B8,I,L,M,V,Xh,b5,b9,bad62,c4,d3,h,p,ubd,plush1,q,r,s2,t,x7,x9];linarith only[B,B8,I,L,M,V,Xh,b5,b9,bad62,c4,h,p,ubn,ubd,plush1,q,r,s2,t,x7,x9];obtain ubd|ubd:=ubd;linarith only[B,B8,I,L,V,Xh,a3,b5,bad62,c0,c4,d3,h,p,ubd,plush1,plusumn,q,r,s2,t,x7,y];linarith only[B,B8,I,L,V,Xh,a3,b5,bad62,c0,c4,h,p,ubn,ubd,plush1,plusumn,q,r,s2,t,x7,y];linarith only[B,F,I,L,a3,a5,b5,c0,e3,h,p2,ud9,ub3,plusumn,t,w8,y];obtain uh5|uh5:=uh5;obtain ubd|ubd:=ubd;rcases y with y|y;rcases A with A|A;linarith only[A,B,I,L,Q,a6,b5,b9,bad62,c0,c4,d3,e5,f6,h,old62,ubd,uh5,plush1,udJ,r,y];linarith only[A,B,C,I,L,Q,a6,b5,bad62,c0,c4,g0,g5,h,j2,ubd,uh5,plush1,udJ,r,score61,y];linarith only[B,C,F,I,a2,b5,bad62,c0,f6,g5,g7,h,ubd,uh5,plush1,udJ,r,score61,t,w8,y];rcases y with y|y;rcases plusintD with plusintD|plusintD;linarith only[B,I,L,Q,b5,bad62,c0,c4,e3,g7,h,p,ubn,ubd,uh5,plush1,plusintD,udJ,r,y]
- obtain plusboost63|plusboost63|plusboost63|plusboost63:=plusboost63;linarith only[ubn,plusboost63];linarith only[B,I,L,Q,b5,b9,bad62,c0,c4,g0,g7,h,j2,p,ubd,uh5,plusboost63,plush1,r,score61,y];linarith only[B,I,a2,a6,bad62,e3,e5,f6,g7,h,ubn,ubd,uh5,plusboost63,plusintD,r,score61,w8];obtain p2|p2:=p2;rcases A with A|A;linarith only[A,B,I,L,M,Q,a6,b9,bad62,c4,f6,h,j3,old62,p,p2,ubn,ubd,plusboost63,plush1,r,y];linarith only[A,B,I,Q,a6,b5,bad62,c0,c4,e5,g0,h,p2,ubn,ubd,uh5,plusboost63,plush1,udJ,r,score61,y];linarith only[B,I,J,L,Q,b5,b9,bad62,c0,c4,h,j2,old62,p,p2,ubn,ubd,uh5,plush1,r,t,y];linarith only[B,C,F,I,bad62,c0,e3,f6,g7,h,ubn,ubd,uh5,plush1,udJ,q,r,score61,t,w8,y];obtain ubd|ubd:=ubd;rcases Xh with Xh|Xh|Xh;linarith only[B8,C,I,M,Xh,a2,b5,b9,bad62,d3,f6,g7,n,ubd,uh5,udJ,q,score61];linarith only[B8,C,M,Xh,a2,b9,bad62,d3,d5,f6,g7,h1,n,ubd,uh5,udJ,q,score61,t,w8];rcases plusintD with plusintD|plusintD;linarith only[B,I,L,Xh,a2,a3,b5,b9,bad62,c0,c4,g7,h,j2,p,ubd,plush1,plusintD,r,score61];obtain r0|r0:=r0;rcases P with P|P;rcases A with A|A;linarith only[A,P,b5,e5,r0];obtain p2|p2:=p2;obtain C3|C3:=C3;obtain j5|j5:=j5
- linarith only[A,C3,P,Q,b5,d5,e5,h9,j5,uh5,r0];linarith only[B,B8,C3,I,Q,Xh,b5,b9,bad62,c0,c4,d3,g7,h9,j5,p,p2,ubd,uh5,plush1,q,s2,t];obtain j5|j5:=j5;obtain b2|b2:=b2;rcases W with W|W;linarith only[A,P,W,b2,b5,d5,e5,g5,r0];linarith only[A,P,W,b2,b5,e5,g5,r0,x];rcases W with W|W;obtain l0|l0:=l0;obtain c3|c3:=c3;linarith only[A,C3,I,M,W,Xh,a5,a6,b2,b5,bad62,c3,c6,d5,e5,g5,g7,j5,p2,ubd,uh5,q,r0];linarith only[A,B,C,M,Xh,a2,b5,b9,bad62,c3,c4,d3,h1,j5,l0,p2,ubd,uh5,plush1,plusintD,q,t];linarith only[A,B,M,S,W,Xh,a3,b2,bad62,c4,d3,e5,g5,g7,h,h1,l0,n,p2,ubd,plush1,q,r];obtain c3|c3:=c3;linarith only[A,C3,I,M,W,Xh,a5,a6,b2,b5,bad62,c3,c6,d5,e5,g0,g5,j5,p2,ubd,uh5,q,r0,x];obtain l0|l0:=l0;linarith only[A,B,C,M,Xh,a2,b5,b9,bad62,c3,c4,d3,h1,j5,l0,p2,ubd,uh5,plush1,plusintD,q,t];linarith only[A,I,M,S,W,Xh,b2,b5,b9,bad62,c4,d3,g5,g7,h,l0,n,p2,ubd,uh5,plush1,q,r,x];linarith only[B,C3,I,Xh,a3,a5,b5,b9,bad62,c0,c4,c6,d3,g0,g7,h,j5,p,p2,ubd,plush1,q,r];obtain y4|y4:=y4;linarith only[A,B,L,P,Xh,a3,b5,c0,e5,p2,q,r0,y4];obtain d4|d4:=d4;linarith only[A,B,L,P,Xh,b5,c0,d4,e5,h,q,r0,y4];rcases W with W|W;obtain j5|j5:=j5;obtain l0|l0:=l0;linarith only[B,L,P,a3,b5,c0,d4,h,j5,l0,p2,r0];linarith only[B,I,L,W,Xh,a3,b5,b9,bad62,c0,c4,d3,d4,h,l0,n,p,ubd,plush1,q]
- linarith only[B,B8,I,L,W,Xh,a3,b5,b9,bad62,c0,c4,d3,d4,h,j5,p,ubd,plush1,q];obtain j5|j5:=j5;obtain l0|l0:=l0;linarith only[B,L,P,a3,b5,c0,d4,h,j5,l0,p2,r0];obtain b2|b2:=b2;linarith only[A,L,M,W,a6,b2,b5,bad62,d3,d4,g5,h,l0,n,p2,ubd,uh5,udJ,r,r0,score62,x];linarith only[A,I,L,M,S,W,a6,b2,b5,bad62,d3,d4,g5,h,j5,l0,old62,p2,ubd,uh5,r,score62,x];rcases plusumn with plusumn|plusumn;linarith only[A,B,B8,I,L,Q,W,a3,a6,b5,b9,bad62,c0,c4,d4,g5,h,j2,j5,ubd,plush1,udJ,plusumn,x];obtain b2|b2:=b2;linarith only[b2,j5,s2,t];obtain c3|c3:=c3;linarith only[A,B8,I,L,M,V,W,Xh,a5,b2,b5,bad62,c3,c4,d3,d4,g5,h,j5,ubd,uh5,plush1,plusumn,r,x];obtain C8|C8:=C8;linarith only[B,C8,L,V,Xh,a3,b5,bad62,c0,c3,c4,d3,h,j5,p,ubd,plush1,q,r,t];obtain l0|l0:=l0;obtain D4|D4:=D4;linarith only[B,D4,I,L,V,Xh,a3,b5,b9,bad62,c0,c3,c4,d3,d4,h,l0,p,ubd,plush1,q,t];obtain n9|n9:=n9;obtain ubc|ubc|ubc|ubc:=ubc;linarith only[B,C8,W,Xh,a5,b0,b1,b9,bad62,d4,e5,g5,h,h1,ubc,ubd,udJ,plusumn,r0,score62];linarith only[B,B8,C8,I,M,W,Xh,b0,b9,bad62,e5,g5,h,j5,ubc,ubd,udJ,r,r0,score62,x,y4];linarith only[A,B,I,L,V,Xh,a3,a5,b1,b9,bad62,c0,c3,c4,d3,d4,h,j5,l0,p,ubc,ubd,plush1,plusumn,t]
- linarith only[A,B,C,C8,D4,F,J,L,S,Xh,a3,b9,bad62,c0,d3,d4,h,l0,n9,p,ubc,ubd,t,x];linarith only[B,B8,D4,F,I,L,Xh,a3,a5,b5,b9,bad62,c0,c3,d3,d4,h,n9,p,ubd,plush1,plusumn,t];linarith only[A,I,J,M,S,W,Xh,a5,b2,b5,bad62,c4,d3,d4,g0,g5,h,j5,l0,ubd,uh5,plush1,plusumn,r,x];linarith only[B,I,L,P,Xh,a3,b5,b9,bad62,c0,c4,g0,g7,h,j2,p,ubd,plush1,r,score61];rcases plusumn with plusumn|plusumn;linarith only[B,B8,G,L,M,Q,Xh,a2,a3,a6,bad62,d3,h,n,old62,ubd,udJ,plusumn,r,r0,score62];obtain C3|C3:=C3;obtain j5|j5:=j5;linarith only[B8,C3,M,Q,a6,bad62,d3,d5,e5,f6,g7,h,h1,h9,j5,ubd,uh5,plusintD,udJ,q,r,w8];linarith only[B,B8,C3,M,Q,b0,b9,bad62,c4,d3,g0,h,h9,j2,j5,ubd,uh5,plush1,udJ,r,r0,s2,t];obtain p2|p2:=p2;rcases W with W|W;linarith only[B,C,C3,L,M,W,Xh,a3,a5,b9,bad62,c4,c6,d3,f6,h1,n,p2,ubd,plush1,udJ,q,r0];linarith only[C,C3,L,M,W,Xh,a5,b9,bad62,c4,c6,d3,f6,h1,n,p2,ubd,uh5,plush1,udJ,q,r0,score62,x];obtain c3|c3:=c3;rcases P with P|P;obtain y4|y4:=y4;obtain b2|b2:=b2;linarith only[B,I,P,Xh,a3,a5,b2,b5,bad62,c0,g0,g5,h,p2,ubd,plusumn,q,r,w8,y4];linarith only[B,B8,I,P,Xh,a3,a5,b2,b5,bad62,c0,c3,g0,g5,h,p2,ubd,plusumn,q,r,w8,y4];linarith only[B,B8,I,M,V,a3,a5,b0,b9,bad62,c3,d3,g0,h,ubd,udJ,plusumn,q,r,r0,score62,y4]
- linarith only[B,B8,C3,I,M,P,V,Xh,a5,b0,b9,bad62,c3,c6,g7,h,n,p,ubd,plusumn,r,r0,score61];obtain y4|y4:=y4;linarith only[B,I,L,V,Xh,a3,b9,bad62,c0,c3,d3,h,n,p2,ubd,plusintD,q,r,r0,t,y4];obtain x7|x7:=x7;rcases A with A|A;linarith only[A,B,L,M,Xh,b9,bad62,c3,d0,d3,e5,n,old62,ubd,uh5,udJ,r0,score62,t,x7,y4];obtain ubc|ubc|ubc|ubc:=ubc;linarith only[A,I,L,M,a5,a6,b1,b5,bad62,c4,e5,h,ubc,ubd,uh5,plush1,udJ,plusumn,r,score62,w8,x7,y4];linarith only[A,I,L,M,a5,a6,b5,bad62,c4,e5,h,old62,ubc,ubd,uh5,plush1,udJ,plusumn,r,r0,x7,y4];linarith only[A,B,L,Xh,a3,a5,b1,bad62,c0,c3,d3,h,n,p2,ubc,ubd,udJ,plusumn,q,r,r0,score62,t,y4];linarith only[A,B,C,L,M,Xh,a6,b9,bad62,c3,d3,n,old62,ubc,ubd,uh5,udJ,r0,t,x,x7,y4];linarith only[B,I,L,Xh,a3,a5,a6,b5,b9,bad62,c0,c3,d3,n,old62,ubd,udJ,plusumn,r0,t,x7];obtain C3|C3:=C3;obtain j5|j5:=j5;linarith only[B8,C3,M,Q,a2,a6,b0,bad62,d5,e5,f6,g7,h,h9,j5,p,ubn,ubd,uh5,r,score61,w8];linarith only[B,B8,C3,I,Q,b5,b9,bad62,c0,c4,g7,h,h9,j5,p,ubn,ubd,uh5,plush1,q,r,s2,t];rcases Xh with Xh|Xh|Xh;linarith only[B,B8,C,C3,I,M,V,Xh,a2,a5,b9,bad62,c6,e3,f6,n,ubn,ubd,udJ,q,t,w8];linarith only[B,B8,C,C3,I,M,Xh,a2,a5,b9,bad62,c6,f6,n,p,ubn,ubd,uh5,q,score61,t,w8]
- obtain plusboost63|plusboost63|plusboost63|plusboost63:=plusboost63;linarith only[ubn,plusboost63];linarith only[B,I,L,Xh,a3,b5,b9,bad62,c0,c4,g0,g7,h,j2,p,ubd,plusboost63,plush1,r,score61];linarith only[B8,C3,I,J,L,M,Xh,a5,a6,b5,bad62,c6,e3,e5,f6,n,p,ub3,ubn,uh5,plusboost63,t,w8];obtain ubc|ubc|ubc|ubc:=ubc;linarith only[B,B8,C3,G,M,Xh,a2,a5,a6,b1,bad62,c6,e5,f6,n,ubc,ubn,ubd,uh5,plusboost63,udJ,score62,w8];linarith only[B8,C3,I,J,L,M,Xh,a5,a6,b5,bad62,c6,e3,e5,f6,n,p,ubc,ub3,ubn,uh5,t,w8];rcases A with A|A;obtain r0|r0:=r0;linarith only[A,b5,e5,ub3,r0];rcases plusintD with plusintD|plusintD;linarith only[B,B8,C3,I,L,Xh,a2,a3,a5,b1,b9,bad62,c0,c4,c6,e5,n,p,ubc,ubn,ubd,plush1,plusintD,r0];rcases plusumn with plusumn|plusumn;linarith only[A,B,B8,I,J,L,M,Q,S,Xh,a3,a6,bad62,e5,h,n,old62,ubn,ubd,udJ,plusumn,r,r0];obtain c3|c3:=c3;rcases W with W|W;linarith only[A,B,B8,C3,I,L,M,V,W,Xh,a5,b9,bad62,c3,c6,e5,h,n,p,ubn,ubd,plusumn,r,r0];obtain b2|b2:=b2;linarith only[B8,I,M,V,W,Xh,a5,b2,b5,b9,bad62,c3,e5,g0,g5,j2,n,ubn,ubd,uh5,plusumn,r0,x];linarith only[B,B8,I,M,V,W,Xh,a5,b2,b5,b9,bad62,c3,e5,g0,g5,j2,ubn,ubd,uh5,plusumn,r0,x]
- obtain y4|y4:=y4;linarith only[A,B,I,L,V,Xh,b9,bad62,c3,e5,n,ubn,ubd,plusintD,q,r0,t,y4];linarith only[A,B,I,L,Xh,a5,a6,b9,bad62,c3,e5,n,old62,p,ubn,ubd,plusumn,r0,t,y4];obtain d4|d4:=d4;linarith only[A,B,B8,C3,I,V,Xh,a5,a6,b1,b5,bad62,c0,c6,d4,h,n,ubc,ubn,ubd,uh5,udJ,score62,t,w8];rcases plusumn with plusumn|plusumn;linarith only[B,E,I,L,Q,a3,b5,bad62,c0,c4,d4,g0,h,j2,old62,p,ubn,ubd,plush1,plusumn,r];rcases W with W|W;linarith only[A,B,C3,I,W,Xh,a3,a5,b1,b9,bad62,c0,c4,c6,d4,h,n,old62,p,ubc,ubn,ubd,plusboost63,plush1,plusumn];linarith only[A,B,C3,I,W,Xh,a3,a5,b1,b9,bad62,c0,c4,c6,h,n,old62,p,ubc,ubn,ubd,plusboost63,plush1,plusumn,r];linarith only[d0,ubc,plusboost63,x];obtain B8|B8:=B8;obtain p2|p2:=p2;obtain ubd|ubd:=ubd;rcases plusintD with plusintD|plusintD;linarith only[B,C,I,J,a2,a3,b5,b9,bad62,e3,e5,g7,h,p,ubd,plusintD,r,t,w8];obtain j5|j5:=j5;rcases y with y|y;linarith only[B,B8,C,E,Q,V,a2,a6,b9,bad62,e3,e4,f6,g5,h,j5,p2,ubd,udJ,score62,t,y];obtain C3|C3:=C3;linarith only[B,B8,C,C3,F,Q,V,a3,bad62,c0,d3,e4,g7,h,h1,h9,j5,ubd,plusintD,udJ,r,t,w8,y];linarith only[B,B8,C,C3,F,I,J,S,a3,a5,a6,bad62,c0,c6,e3,e4,g5,h,h1,j5,ubd,udJ,t,y]
- rcases y with y|y;linarith only[B,L,M,Q,V,b9,bad62,c4,d3,g5,g7,h,h1,j5,p2,ubd,plush1,udJ,r,s2,t,w8,y];linarith only[B,F,I,V,a2,b5,b9,bad62,d3,g7,h,j5,ubd,plusintD,q,t,y];rcases y with y|y;linarith only[B,B8,C,I,L,M,Q,V,a2,b0,b9,bad62,f6,g7,h,p2,ubn,ubd,udJ,r,t,w8,y];rcases plusintD with plusintD|plusintD;linarith only[B,F,I,J,a2,b9,bad62,e3,g7,h,p,ubn,ubd,plusintD,udJ,t,w8,y];obtain j5|j5:=j5;rcases Xh with Xh|Xh|Xh;linarith only[B,B8,C,F,I,V,Xh,a2,a3,b9,bad62,c0,e3,e4,h,ubn,ubd,plusintD,q,t,y];linarith only[B,B8,C,V,Xh,a2,a3,b0,b9,bad62,c0,e4,e5,j5,ubn,ubd,plusintD,q,t];linarith only[B,B8,C,E,V,Xh,a2,b0,b9,bad62,e4,f6,j5,p,p2,ubn,ubd,udJ,q,t];linarith only[B,C,F,I,V,a2,b9,bad62,e3,f6,g7,h,j5,ubn,ubd,plusintD,q,t,y];rcases plusumn with plusumn|plusumn;rcases y with y|y;linarith only[B,B8,J,L,Q,V,a2,a3,a6,bad62,c0,e3,g5,h,ubn,udJ,plusumn,r,score62,t,w8,y];linarith only[B,B8,E,F,L,Q,V,a2,a3,a6,bad62,c0,e3,g5,h,ubn,udJ,plusumn,r,score62,t,w8,y];rcases y with y|y;obtain j5|j5:=j5;obtain x7|x7:=x7;rcases Xh with Xh|Xh|Xh;linarith only[B,B8,C,Q,V,Xh,a2,a3,b9,bad62,c0,e3,e4,g5,h,j5,udJ,r,t,w8,x7,y];linarith only[B,B8,C,L,Q,V,Xh,a2,a3,bad62,c0,e4,g5,h,j5,ubn,udJ,r,t,x7,y]
- linarith only[B,B8,C,E,L,V,Xh,a3,bad62,c0,e4,g5,h,j5,ubn,udJ,plusumn,q,r,t,x7,y];rcases Xh with Xh|Xh|Xh;linarith only[B,C,I,J,L,Q,Xh,a3,bad62,c0,e3,e4,g5,h,udJ,plusumn,r,t,x7,y];linarith only[B,C,I,J,L,Q,Xh,a3,bad62,c0,e3,e4,g5,h,h1,ubn,udJ,plusumn,r,t,x7,y];linarith only[B,B8,I,L,V,Xh,a3,b5,bad62,c0,g0,h,j5,ubn,udJ,plusumn,q,r,s2,t,x7,y];linarith only[B,J,L,Q,V,a3,b5,b9,bad62,d0,g5,g7,h,j5,ubn,udJ,r,t,w8,y];obtain j5|j5:=j5;obtain c3|c3:=c3;rcases Xh with Xh|Xh|Xh;linarith only[B,B8,C,F,V,Xh,a3,a5,bad62,c0,c3,e3,e4,g5,h,j5,p2,udJ,plusumn,r,t,w8,y];linarith only[B,B8,C,L,V,Xh,a3,a5,bad62,c0,c3,e4,g5,h,j5,p2,ubn,udJ,plusumn,q,r,t];linarith only[B,B8,C,F,L,V,Xh,a3,a5,b9,bad62,c0,c3,e4,g5,h,j5,ubn,udJ,plusumn,r,t,y];rcases plusintD with plusintD|plusintD;linarith only[B,F,I,J,S,a2,a6,b9,bad62,e3,h,j5,p,ub3,plusintD,udJ,t,w8,y];obtain C3|C3:=C3;linarith only[B,B8,C,C3,F,I,Q,V,a2,a6,bad62,c0,c3,e3,e4,h,h9,j5,ubn,plusintD,udJ,r,t,y];rcases Xh with Xh|Xh|Xh;linarith only[B,B8,C,C3,F,J,S,Xh,a3,a5,bad62,c0,c6,e3,e4,g5,h,h1,j5,udJ,t,y];linarith only[B,B8,C,C3,J,L,S,Xh,a2,a3,a5,bad62,c0,c6,e4,g5,j5,p2,ubn,udJ,q,t];linarith only[B,B8,C,C3,F,I,J,L,V,Xh,a3,a5,bad62,c0,c6,e3,e4,g5,h,ubn,udJ,plusumn,q,t,y]
- linarith only[B,F,I,L,V,a2,a3,b9,bad62,c0,e3,g7,h,h1,j5,p2,ubn,udJ,q,t,y];rcases n with n|n;rcases y with y|y;obtain p2|p2:=p2;obtain ubd|ubd:=ubd;linarith only[B,C,J,M,Q,S,b9,bad62,d3,f6,g0,g7,h,j2,n,p2,ubd,udJ,r,score61,score62,w8,y];linarith only[B,C,I,J,M,Q,S,a6,b0,b9,bad62,f6,h,j2,n,old62,p2,ubn,ubd,udJ,r,w8,y];rcases plusumn with plusumn|plusumn;linarith only[B,C,J,L,Q,S,a2,a3,a6,bad62,e3,e4,g5,h,n,ubn,udJ,plusumn,q,r,w8,y];obtain ubd|ubd:=ubd;rcases Xh with Xh|Xh|Xh;linarith only[B,C,E,I,J,L,S,Xh,a3,b9,bad62,c0,d3,e4,h,n,p2,ubd,udJ,q,r,w8];linarith only[B,C,E,J,L,S,Xh,a3,a5,b9,bad62,c0,e4,g5,n,p2,ubd,udJ,plusumn,q];linarith only[B,E,I,J,L,S,Xh,a3,b9,bad62,c0,d3,h,n,p2,ubd,udJ,q,r,score62,w8];obtain x7|x7:=x7;linarith only[B,C,E,J,L,M,Q,S,a3,b0,b9,bad62,e4,h,j2,n,p,ubn,ubd,r,w8,x7,y];linarith only[B,E,I,J,L,S,a3,a5,b9,bad62,c0,e3,g0,h,n,p,ubn,ubd,plusumn,r,w8,x7];linarith only[B,C,E,F,J,S,a2,a6,b9,bad62,e3,e4,f6,g5,h,n,ubn,udJ,w8,y];obtain ubd|ubd:=ubd;rcases plusintD with plusintD|plusintD;linarith only[B,B8,I,J,M,S,a2,b5,b9,bad62,e3,g7,h,p,ubd,plusintD,udJ,r,w8];obtain c3|c3:=c3;linarith only[B,B8,C,G,I,M,V,b9,bad62,c3,d3,f6,g0,g5,h,h1,n,ubd,udJ,r,w8]
- obtain C3|C3:=C3;linarith only[B,B8,C3,M,Q,a2,b9,bad62,c3,c4,d3,g7,h,h1,h9,j3,ubd,plush1,udJ,q,r,t,w8];rcases Xh with Xh|Xh|Xh;linarith only[B8,C,C3,J,M,S,Xh,a2,a5,b5,bad62,c6,d3,f6,g5,g7,h1,n,ubd,udJ,q];linarith only[B,B8,C,C3,J,M,S,Xh,a5,bad62,c6,d3,f6,h1,n,ubd,plusintD,udJ,q,score61,t];linarith only[B,C3,L,V,Xh,a3,a5,b9,bad62,c0,c3,c4,c6,d3,h,n,ubd,plush1,udJ,q,r,score62,t,w8];rcases y with y|y;linarith only[B,B8,J,L,M,Q,S,a6,b0,b9,bad62,c4,h,n,ubn,ubd,plush1,udJ,r,score62,t,w8,y];obtain c3|c3:=c3;linarith only[B,B8,C,I,M,V,b0,b9,bad62,c3,e4,g0,h,j2,n,ubn,ubd,udJ,r,t,w8];rcases plusintD with plusintD|plusintD;linarith only[B,B8,F,I,J,M,S,a2,b9,bad62,e3,g7,h,j3,p,ub3,plusintD,udJ,r,w8,y];obtain C3|C3:=C3;linarith only[B,B8,C,C3,F,M,Q,a2,b0,b9,bad62,c3,f6,g7,h,h9,j3,ubn,ubd,plush1,plusintD,r,t,y];linarith only[B,B8,C,C3,F,I,J,M,S,a5,a6,b0,b9,bad62,c6,f6,h,n,ubn,ubd,plusintD,t,w8,y];rcases n with n|n;linarith only[B,C,F,S,a2,a6,bad62,d5,e3,e4,g5,g7,h,n,ubn,udJ,q,r];obtain c3|c3:=c3;linarith only[B,F,I,a2,a6,bad62,c3,e3,g5,g7,h,h1,ubn,udJ,q,r,t];obtain B8|B8:=B8;obtain C3|C3:=C3;rcases y with y|y;obtain ubd|ubd:=ubd;linarith only[B,F,I,L,Q,V,a2,a6,b5,bad62,e3,h,n,p,ubd,udJ,r,t,y]
- rcases Xh with Xh|Xh|Xh;linarith only[B,C,F,I,L,Q,V,Xh,a2,bad62,e3,e4,h,n,p,ubn,ubd,r,t,y];linarith only[B,B8,C,C3,I,L,Q,V,Xh,a2,b9,bad62,c0,c3,e3,e4,h,h9,p,ubn,ubd,udJ,t,y];linarith only[B,F,I,L,Xh,a2,a6,b5,bad62,c3,h,n,old62,ubn,ubd,udJ,r,t];obtain j5|j5:=j5;rcases Xh with Xh|Xh|Xh;linarith only[B,B8,C,C3,F,J,Q,V,Xh,a2,bad62,c0,e3,e4,h,h1,h9,j5,udJ,r,t,y];linarith only[B,B8,C,C3,F,Q,V,Xh,a2,bad62,c0,c3,d3,e4,g7,h,h9,j5,p,ubn,udJ,q,r,t];linarith only[B,B8,C3,F,I,L,Q,V,Xh,a2,bad62,c0,c3,e3,h,h9,n,p,ubn,udJ,q,r,t,y];linarith only[B,F,I,J,a2,b5,b9,bad62,e3,g5,g7,h,j5,ubn,udJ,q,r,t,y];obtain x7|x7:=x7;rcases y with y|y;linarith only[B,B8,C3,F,I,L,Q,V,a2,a3,a6,b5,bad62,c0,c6,g5,h,ubn,udJ,r,t,x7,y];obtain j5|j5:=j5;rcases Xh with Xh|Xh|Xh;linarith only[B,B8,C,C3,F,J,S,Xh,a3,a5,bad62,c0,c6,e3,e4,g5,h,h1,j5,udJ,t,y];linarith only[B,B8,C,C3,J,S,Xh,a2,a3,a5,bad62,c0,c6,d3,e4,g5,g7,j5,ubn,udJ,q,t];linarith only[B,B8,C3,I,L,V,Xh,a2,a3,a5,b5,bad62,c0,c3,c6,e3,j5,ubn,udJ,q,t,x7];linarith only[B,C,C3,F,I,J,S,a3,a5,b5,bad62,c6,f6,g5,g7,h,j5,ubn,udJ,q,r,t,y];rcases y with y|y;obtain ubd|ubd:=ubd;linarith only[B,C3,F,I,J,L,Q,a2,a3,a6,b5,bad62,c6,h,n,old62,p,ubd,udJ,r,t,y]
- rcases Xh with Xh|Xh|Xh;linarith only[B,C3,I,J,L,Q,Xh,a2,a3,bad62,c6,e3,h,n,old62,ubn,ubd,udJ,q,t,y];linarith only[B,C3,I,J,L,Q,V,Xh,a2,a3,bad62,c0,c6,e3,h,n,ubn,ubd,udJ,q,t,x7,y];linarith only[B,F,I,L,Xh,a2,a6,b5,bad62,c3,h,n,old62,ubn,ubd,udJ,r,t];linarith only[B,C,C3,F,I,L,S,a3,a5,bad62,c0,c6,e3,e4,g5,g7,h,h1,n,ubn,udJ,score62,t,x7,y];obtain C3|C3:=C3;rcases A with A|A;linarith only[A,B8,C3,F,I,M,Q,a2,b5,bad62,c3,e5,g7,h,h9,j3,n,p,ubn,plush1,udJ,q,r,t];linarith only[A,B,B8,C3,F,I,M,Q,a2,b5,bad62,c3,e5,g7,h,h9,j3,p,ubn,plush1,udJ,q,r,t];obtain uh5|uh5:=uh5;obtain w8|w8:=w8;rcases Xh with Xh|Xh|Xh;linarith only[B,C3,I,V,Xh,a2,a5,b5,bad62,c3,c6,e3,n,uh5,udJ,q,score61,t,w8];linarith only[B,C,C3,I,Xh,a2,a5,bad62,c0,c4,c6,e3,f6,n,ub3,ubn,uh5,plush1,udJ,q,score61,t,w8];linarith only[B,B8,F,I,L,Xh,a2,a6,b5,bad62,c0,c3,h,n,old62,ubn,uh5,plush1,udJ,q,r,t];obtain b2|b2:=b2;linarith only[b2,c3,n,t];obtain ubd|ubd:=ubd;rcases y with y|y;linarith only[B,C3,F,L,Q,S,b5,bad62,c6,d0,g5,h,j2,n,ubd,uh5,udJ,r,score62,t,w8,y];linarith only[B,C,C3,F,I,J,S,a5,b2,b5,bad62,c6,e3,f6,g0,g5,h,n,ubd,uh5,udJ,score61,y]
- linarith only[B,C3,F,I,S,a5,b2,bad62,c6,e3,g0,g5,h,j2,n,ubn,ubd,uh5,r,score61,w8];obtain w8|w8:=w8;rcases Xh with Xh|Xh|Xh;linarith only[B8,C,C3,I,M,V,Xh,a2,a3,a5,b5,bad62,c3,c6,e3,f6,n,udJ,q,score61,t,w8];linarith only[B,B8,C,C3,I,M,V,Xh,a2,a5,b5,bad62,c3,c6,f6,h,n,p,ubn,plush1,q,r,t,w8];obtain d4|d4:=d4;linarith only[B,C3,I,L,V,Xh,a2,a3,a5,b5,bad62,c0,c3,c6,d4,h,n,p,ubn,q,t,w8];linarith only[B,B8,F,I,L,Xh,a2,a3,b5,bad62,c0,c3,d4,h,n,old62,ubn,plush1,udJ,q,r,t];obtain ubd|ubd:=ubd;rcases Xh with Xh|Xh|Xh;linarith only[B8,C,F,I,M,S,Xh,a2,a6,b9,bad62,d3,f6,h,n,ubd,uh5,udJ,q,r,score61,w8];linarith only[B,B8,C,M,Xh,a2,b9,bad62,d3,f6,g7,h1,n,ubd,uh5,udJ,q,score61,t];linarith only[B,B8,C3,F,L,M,V,Xh,a2,a5,b9,bad62,c3,c6,d3,h,h1,n,ubd,udJ,q,r,t,w8];linarith only[B,B8,C,F,M,S,a2,a6,b0,bad62,f6,h,j2,n,p,ubn,ubd,uh5,r,score61,t,w8]
-
 variable {o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w fee:ℤ}
-set_option maxHeartbeats 7000000 in
-theorem uD2p (r:Cell .ha o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w) (pr:Prior .ha k l s a d o i b yy P R H T v)
- (det0:umA .ha false (k+4*H) o l a g yy R T v fee):
- 0≤9*k-3*l-9*s+4*a+6*d-3*(a%2)+38*i-8*b+8*yy-3*R+9*H+4*v+6*w:=by
- have old62:=row_i r pr
- simp only[grade] at old62
- have score61:=uAHr r pr
- have score62:=row62i r pr
- have r0:=r.data.site
- have r3:=r.bs
- have r5:=r.data.leading
- have r6:=r.data.middle
- have r7:=r.data.factor
- have r8:=r.data.wronskian
- have r9:=r.data.plane
- have r10:=r.data.plane_upper
- have r11:=r.data.determinant
- have r12:=r.data.companion
- have r13:=r.data.source
- have r15:=r.data.second_source
- have r17:=r.data.denominator
- have r18:=r.data.second_factor
- have r19:=r.data.second_wronskian
- have r20:=r.data.polar
- have r21:=r.data.polar_lower
- have r22:=r.data.leading_odd
- have r23:=r.data.quartic
- have r24:=r.data.fourth
- have r25:=r.data.second_companion
- have r26:=r.data.parity37
- have r27:=r.g0
- have r28:=r.g1
- have r29:=r.node
- have r30:=r.par
- have r31:=r.s0
- have r32:=r.ke
- have r33:=r.boost
- have r34:=r.h0
- have r35:=r.hc
- have r38:=r.tp
- have r39:=r.ro
- have r40:=r.one
- have r41:=r.sharp
- have r42:=r.sharper
- have tr:=r.tr
- have red:=r.red
- have yr0:=r.yr
- have hh:=r.hh
- have la:=r.large
- obtain ⟨r43,r44,r45,r46,r47,dy⟩:=r.ze rfl
- obtain ⟨J,W,je,we,op⟩:=loc_old r.raw rfl
- simp only[Tag.route,Route.point] at op
- obtain ⟨previous,Ext,old₁,old₂⟩:=pr.2 rfl
- obtain ⟨pa,pc⟩:=old₁ true
- obtain ⟨pb,pd⟩:=old₁ false
- simp only[Tag.route,score,ufZ,ite_true,ite_false,Bool.false_eq_true] at pa pb pc pd
- have pe:=old₂ (by simp[Tag.route])
- simp only[Tag.route,uey] at pe
- obtain ⟨xr,yr,uu,zz,ex,ey,eu,ez,⟨tx,ty,tz⟩,⟨tu,tv,tw⟩,spec⟩:=r.raw.atPlace
- have he:=spec.new
- simp only[Tag.extra] at he
- obtain ⟨⟨na,nb,nc,nd,ne,nf⟩,⟨ng,nh,ni,nj,nk⟩,nl⟩:=he
- subst zd
- have prev67:=r67haX r pr det0
- obtain ⟨x₀,y₀,u₀,z₀,hx,hy,hu,hz,det⟩:=det0
- rw[show x₀=xr by omega,show y₀=yr by omega,show u₀=uu by omega,show z₀=zz by omega] at det
- simp only[ujk,Bool.false_eq_true,if_false,if_true] at det
- obtain ⟨a₀,a₁,a₂,a₃⟩:=det
- refine uDwX (k:=k) (l:=l) (s:=s) (a:=a) (d:=d) (o:=o) (z:=(a%2)) (i:=i) (b:=b) (yy:=yy) (R:=R) (H:=H) (T:=T) (v:=v) (w:=w) (g:=g) (e:=e) (m:=m) (π₀:=π₀) (xr:=xr) (yr:=yr) (uu:=uu) (zz:=zz) (rA:=((-yy+g)%4)) (rB:=((xr+uu)%4)) (rD:=((R-T+xr+uu)%4)) (rE:=((xr)%4)) (rF:=((yr)%4)) (fee:=fee) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
- ·(om955 r0)
- ·(om955 r0)
- ·(om955 r0)
- ·(om955 r34)
- ·(om955 r5)
- ·(om955 r5)
- ·(om955)
- ·(om955)
- ·(om955 r9)
- ·(om955 r10 r8)
- ·(om955 r11)
- ·(om955 r15 r18)
- ·(om955 r15 r18)
- ·(om955 r18 r44 r6 r7)
- ·(om955 r27)
- ·(om955 r17)
- ·(om955 red)
- ·(om955 r45)
- ·(om955 r0 r13 r15 r18 r44 r5 r6 r7)
- ·(om955 r38)
- ·(om955 r10 r12 r8 r9)
- ·(om955 r10 r21 r8 r9)
- ·(om955 r20 r8)
- ·(om955 r18 r25 r43)
- ·(om955 r18 r19 r41 r43 r8)
- ·(om955 ex)
- ·(om955 ex)
- ·(om955 ey)
- ·(om955 eu)
- ·(om955 eu)
- ·(om955 ez)
- ·(om955 ez)
- ·(om955 ty)
- ·(om955 tw)
- ·(om955 ex ey je op we)
- ·(om955 na nb nc nd ne nf nl)
- ·(om955 previous)
- ·(om955 pa)
- ·(om955 pc)
- ·(om955 pd)
- ·(om955 pe)
- ·(om955 na nb nc nd ne nf)
- ·(om955 na nb nc nd ne nf)
- ·(om955 ex ey je op we)
- ·(om955 na nb nc nd ne nf)
- ·(om955 na nb nc nd ne nf nl)
- ·(om955 na nb nc nd ne nf)
- ·(om955 na nb nc nd ne nf)
- ·(om955 na nb nc nd ne nf nh)
- ·(om955 ex ey je op we)
- ·(om955 na nb nc nd ne nf)
- ·(om955 eu ex ey ez je na nb nc nd ne nf op we)
- ·(om955 na nb nc nd ne nf)
- ·(om955)
- ·(om955 eu ex ey ez je na nb nc nd ne nf op we)
- ·(om955 ex ey je na nb nc nd ne nf op we)
- ·(om955 eu ex ey ez je na nb nc nd ne nf op we)
- ·(om955 na nb nc nd ne nf)
- ·(om955 eu ex ey ez je na nb nc nd ne nf op we)
- ·(om955 ex ey je na nb nc nd ne nf op we)
- ·(om955 ex ey je na nb nc nd ne nf op we)
- ·(om955 na nb nc nd ne nf)
- ·(om955 ex ey je na nb nc nd ne nf op we)
- ·(om955 ex ey je na nb nc nd ne nf op we)
- ·(om955 ex ey je na nb nc nd ne nf op we)
- ·(om955 ex ey je na nb nc nd ne nf op we)
- ·(om955 old62)
- ·simp only[ue7] at score61;linarith only[score61]
- ·(om955 score62)
- ·(om955 r26 r32 r0 r11)
- ·(om955 r0 r7 r6 r5 r13)
- ·(om955 r0)
- ·(om955 r3 r0)
- ·(om955 r3 r0)
- ·(om955 r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂ a₃)
- ·(om955 r33 r0 r3 r5 r11)
- ·(om955 r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂ a₃)
- ·(om955)
- ·(om955 prev67)
- ·(om955 r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂ a₃)
 end ProximityPrize.SubmissionBinaryLower.ubQ.Cp60
 end ProofsCompanionHaXAlt71
 
@@ -496,89 +244,89 @@ theorem r71haX (r:Cell .ha o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H 
  simp only[ujk,Bool.false_eq_true,if_false,if_true] at det
  obtain ⟨a₀,a₁,a₂,a₃⟩:=det
  refine uDwW (k:=k) (l:=l) (s:=s) (a:=a) (d:=d) (o:=o) (z:=(a%2)) (i:=i) (b:=b) (yy:=yy) (R:=R) (H:=H) (T:=T) (v:=v) (w:=w) (g:=g) (e:=e) (m:=m) (π₀:=π₀) (xr:=xr) (yr:=yr) (uu:=uu) (zz:=zz) (rA:=((-yy+g)%4)) (rB:=((xr+uu)%4)) (rD:=((R-T+xr+uu)%4)) (rE:=((xr)%4)) (rF:=((yr)%4)) (fee:=fee) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
- ·(om955 r0)
- ·(om955 r3)
- ·(om955 r3)
- ·(om955 r0)
- ·(om955 r0)
- ·(om955 r34)
- ·(om955 r35)
- ·(om955 hh)
- ·(om955 r5)
- ·(om955 r5)
- ·(om955)
- ·(om955)
- ·(om955 r10 r8)
- ·(om955 r11)
- ·(om955 r15 r18)
- ·(om955 r15 r18)
- ·(om955 r18 r44 r6 r7)
- ·(om955 r17)
- ·(om955 red)
- ·(om955 r45)
- ·(om955 r0 r13 r15 r18 r44 r5 r6 r7)
- ·(om955 r38)
- ·(om955 r10 r12 r8 r9)
- ·(om955 r18 r25 r43)
- ·(om955 r18 r19 r41 r43 r8)
- ·(om955 ex)
- ·(om955 ex)
- ·(om955 ey)
- ·(om955 ez)
- ·(om955 ez)
- ·(om955 ty)
- ·(om955 ex ey je op we)
- ·(om955 previous)
- ·(om955 pa)
- ·(om955 pb)
- ·(om955 pc)
- ·(om955 pd)
- ·(om955 pe)
- ·(om955 na nb nc nd ne nf)
- ·(om955 na nb nc nd ne nf)
- ·(om955 ex ey je op we)
- ·(om955 na nb nc nd ne nf)
- ·(om955 na nb nc nd ne nf)
- ·(om955 ex ey je op we)
- ·(om955)
- ·(om955)
- ·(om955 na nb nc nd ne nf)
- ·(om955 eu ex ey ez je na nb nc nd ne nf op we)
- ·(om955)
- ·(om955 ex ey je na nb nc nd ne nf op we)
- ·(om955 na nb nc nd ne nf)
- ·(om955 eu ex ey ez je na nb nc nd ne nf op we)
- ·(om955 na nb nc nd ne nf)
- ·(om955 ex ey je na nb nc nd ne nf op we)
- ·(om955 ex ey je na nb nc nd ne nf op we)
- ·(om955 na nb nc nd ne nf)
- ·(om955 ex ey je na nb nc nd ne nf op we)
- ·(om955 na nb nc nd ne nf)
- ·(om955 ex ey je na nb nc nd ne nf op we)
- ·(om955 ex nc)
- ·(om955 eu ex ey ez je na nb nc nd ne nf op we)
- ·(om955 eu ex ey ez je na nb nc nd ne nf op we)
- ·(om955 na nb nc nd ne nf)
- ·(om955 ex ey je na nb nc nd ne nf op we)
- ·(om955 eu ex ey ez je na nb nc nd ne nf op we)
- ·(om955 ex ey je na nb nc nd ne nf op we)
- ·(om955 ex ey je na nb nc nd ne nf op we)
- ·(om955 ex nc)
- ·(om955 eu ex ey ez je na nb nc nd ne nf op we)
- ·(om955 ex ey je na nb nc nd ne nf op we)
- ·(om955 r26 r32 r0 r11)
- ·(om955 r29 r44 r18 r0)
- ·(om955 r0 r7 r6 r5 r13)
- ·(om955)
- ·(om955 r0)
- ·(om955 r3 r0)
- ·(om955 r33 r0 r3 r5 r11)
- ·(om955 r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂ a₃)
- ·(om955 r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂ a₃)
- ·(om955 r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂ a₃)
- ·(om955 r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂ a₃)
- ·(om955 r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂ a₃)
- ·(om955 r20 r8)
- ·(om955 prev67)
+ ·clear * - r0;omega
+ ·clear * - r3;omega
+ ·clear * - r3;omega
+ ·clear * - r0;omega
+ ·clear * - r0;omega
+ ·clear * - r34;omega
+ ·clear * - r35;omega
+ ·clear * - hh;omega
+ ·clear * - r5;omega
+ ·clear * - r5;omega
+ ·clear * - ;omega
+ ·clear * - ;omega
+ ·clear * - r10 r8;omega
+ ·clear * - r11;omega
+ ·clear * - r15 r18;omega
+ ·clear * - r15 r18;omega
+ ·clear * - r18 r44 r6 r7;omega
+ ·clear * - r17;omega
+ ·clear * - red;omega
+ ·clear * - r45;omega
+ ·clear * - r0 r13 r15 r18 r44 r5 r6 r7;omega
+ ·clear * - r38;omega
+ ·clear * - r10 r12 r8 r9;omega
+ ·clear * - r18 r25 r43;omega
+ ·clear * - r18 r19 r41 r43 r8;omega
+ ·clear * - ex;omega
+ ·clear * - ex;omega
+ ·clear * - ey;omega
+ ·clear * - ez;omega
+ ·clear * - ez;omega
+ ·clear * - ty;omega
+ ·clear * - ex ey je op we;omega
+ ·clear * - previous;omega
+ ·clear * - pa;omega
+ ·clear * - pb;omega
+ ·clear * - pc;omega
+ ·clear * - pd;omega
+ ·clear * - pe;omega
+ ·clear * - na nb nc nd ne nf;omega
+ ·clear * - na nb nc nd ne nf;omega
+ ·clear * - ex ey je op we;omega
+ ·clear * - na nb nc nd ne nf;omega
+ ·clear * - na nb nc nd ne nf;omega
+ ·clear * - ex ey je op we;omega
+ ·clear * - ;omega
+ ·clear * - ;omega
+ ·clear * - na nb nc nd ne nf;omega
+ ·clear * - eu ex ey ez je na nb nc nd ne nf op we;omega
+ ·clear * - ;omega
+ ·clear * - ex ey je na nb nc nd ne nf op we;omega
+ ·clear * - na nb nc nd ne nf;omega
+ ·clear * - eu ex ey ez je na nb nc nd ne nf op we;omega
+ ·clear * - na nb nc nd ne nf;omega
+ ·clear * - ex ey je na nb nc nd ne nf op we;omega
+ ·clear * - ex ey je na nb nc nd ne nf op we;omega
+ ·clear * - na nb nc nd ne nf;omega
+ ·clear * - ex ey je na nb nc nd ne nf op we;omega
+ ·clear * - na nb nc nd ne nf;omega
+ ·clear * - ex ey je na nb nc nd ne nf op we;omega
+ ·clear * - ex nc;omega
+ ·clear * - eu ex ey ez je na nb nc nd ne nf op we;omega
+ ·clear * - eu ex ey ez je na nb nc nd ne nf op we;omega
+ ·clear * - na nb nc nd ne nf;omega
+ ·clear * - ex ey je na nb nc nd ne nf op we;omega
+ ·clear * - eu ex ey ez je na nb nc nd ne nf op we;omega
+ ·clear * - ex ey je na nb nc nd ne nf op we;omega
+ ·clear * - ex ey je na nb nc nd ne nf op we;omega
+ ·clear * - ex nc;omega
+ ·clear * - eu ex ey ez je na nb nc nd ne nf op we;omega
+ ·clear * - ex ey je na nb nc nd ne nf op we;omega
+ ·clear * - r26 r32 r0 r11;omega
+ ·clear * - r29 r44 r18 r0;omega
+ ·clear * - r0 r7 r6 r5 r13;omega
+ ·clear * - ;omega
+ ·clear * - r0;omega
+ ·clear * - r3 r0;omega
+ ·clear * - r33 r0 r3 r5 r11;omega
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂ a₃;omega
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂ a₃;omega
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂ a₃;omega
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂ a₃;omega
+ ·clear * - r32 r30 r18 na nb nc nd ne nf op we je ex ey a₀ a₁ a₂ a₃;omega
+ ·clear * - r20 r8;omega
+ ·clear * - prev67;omega
 end ProximityPrize.SubmissionBinaryLower.ubQ.Cp60
 end ProofsCompanionHaX71

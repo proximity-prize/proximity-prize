@@ -2,7 +2,6 @@ import ProximityPrize.SubmissionBinaryLower.TreePack85
 import ProximityPrize.SubmissionBinaryLower.TMiddle69
 import ProximityPrize.SubmissionBinaryLower.Mid72
 import ProximityPrize.SubmissionBinaryLower.IntSum73
-local macro "om955" xs:ident* : tactic => `(tactic| (clear * - $xs*; omega))
 set_option Elab.async false
 set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.ugQ.ZPP8Pay74x1
@@ -340,15 +339,12 @@ private abbrev nPB9:=(pZL (pZQ nPCp))
 private abbrev nPFi:=(pZA (pZA nPa (pZC (3) 12)) nPAr)
 private abbrev nPBh:=(pZC (-4) 16)
 private abbrev nPEG:=(pZL (pZQ (pZA (pZA nPFi nPBh) nPG)))
-private abbrev nPFj:=(pZL (pZQ (pZA (pZA (pZA (pZA nPE nPC) nPBQ) nPG) nPN)))
 private abbrev nPCX:=(pZC (-2) 15)
-private abbrev nPFk:=(pZL (pZQ (pZA (pZA (pZA (pZA nPA nPF) nPCX) nPH) nPO)))
 private abbrev nPCA:=(pZL (pZQ (pZA nPL nPAD)))
 private abbrev nPEH:=(pZA nPAD nPBC)
 private abbrev nPEI:=(pZA nPj (pZC (4) 4))
 private abbrev nPDC:=(pZA nPk nPBg)
 private abbrev nPEJ:=(pZA nPT nPC)
-private abbrev nPFl:=(pZL (pZQ (pZA nPe nPQ)))
 private abbrev nPEK:=(pZA nPL nPQ)
 private abbrev nPBJ:=(pZL (pZO (pZQ (pZA nPB nPAR)) (pZQ nPAE)))
 private abbrev nPFm:=(pZO (pZQ (pZA nPj nPF)) (pZQ (pZA nPu nPC)))
@@ -574,277 +570,277 @@ theorem xzh74 {j:ℕ}
  norm_num at cs ord
  by_contra! bad
  rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,far|near|high⟩
- ·have f0 : 0 ≤ i := by (om955 ii)
-  have f1 : 0 ≤ b := by (om955 bn)
-  have f2 : 0 ≤ 1+(-i)+(-v) := by (om955 iv)
-  have f3 : 0 ≤ e := by (om955 en)
-  have f4 : 0 ≤ 1+(-e) := by (om955 eu)
-  have f5 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by (om955 er)
-  have f6 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by (om955 er)
-  have f7 : 0 ≤ r := by (om955 rn)
-  have f8 : 0 ≤ i+k := by (om955 ki)
-  have f9 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by (om955 so)
-  have f10 : 0 ≤ a := by (om955 an)
-  have f11 : 0 ≤ z := by (om955 zn)
-  have f12 : 0 ≤ (-64)*(z/64)+z := by (om955 zd)
-  have f13 : 0 ≤ (64)*(z/64)+(-z) := by (om955 zd)
-  have f14 : 0 ≤ (-k)+r+u+(-w)+(-z) := by (om955 ord)
-  have f15 : 0 ≤ k+(-r)+(-u)+w+z := by (om955 ord)
-  have f16 : 0 ≤ 1+D := by (om955 lo)
-  have f17 : 0 ≤ D+(-2)*(u/2)+u := by (om955 lo)
-  have f18 : 0 ≤ 1+(2)*(u/2)+(-u) := by (om955)
-  have f19 : 0 ≤ 1+(2)*(a/2)+(-a) := by (om955)
-  have f20 : 0 ≤ (-g) := by (om955 g0)
-  have f21 : 0 ≤ i+r+(-w) := by (om955 wi)
-  have f22 : (0 ≤ (-v) ∨ 0 ≤ (-2)+r) := by (om955 z3 ii vn iv)
-  have f23 : 0 ≤ (-4)*((e+u)/4)+e+u := by (om955 tw4)
-  have f24 : 0 ≤ 1+(4)*((e+u)/4)+(-e)+(-u) := by (om955 tw4)
-  have f25 : 0 ≤ (-16)+h := by (om955 hh)
-  have f26 : 0 ≤ c := by (om955 cn)
-  have f27 : 0 ≤ (-2)*((e+u)/2)+e+h+u+y := by (om955 yl)
-  have f28 : 0 ≤ 1+(2)*((e+u)/2)+(-e)+(-u) := by (om955 yl)
-  have f29 : (0 ≤ (-e)+g+(-2)*h+(-u)+(-y) ∨ 0 ≤ e+(-g)+u+y) := by (om955 rMinus)
-  have f30 : 0 ≤ (-1)+(-30)*(a/2)+(-144)*D+(-70)*b+(-3)*c+(104)*e+(167)*g+(-452)*i+(-167)*k+(-248)*r+(503)*v+(83)*w+(-23)*y+(-69)*z := by (om955 bad g0)
-  have f31 : (0 ≤ (-1)+(-D) ∨ 0 ≤ D) := by (om955)
-  have f32 : (0 ≤ (-1)+(-(u/2)) ∨ 0 ≤ (u/2)) := by (om955)
-  have f33 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := by (om955)
-  have f34 : (0 ≤ (-1)+(-((r-e)/2)) ∨ 0 ≤ ((r-e)/2)) := by (om955)
-  have f35 : (0 ≤ (-1)+(-((e+u)/4)) ∨ 0 ≤ ((e+u)/4)) := by (om955)
-  have f36 : (0 ≤ 1+(-z) ∨ 0 ≤ (-2)+z) := by (om955)
-  have f37 : (0 ≤ (-(z/64)) ∨ 0 ≤ (-1)+(z/64)) := by (om955)
-  have f38 : (0 ≤ (-4)+(-y) ∨ 0 ≤ 3+y) := by (om955)
-  have f39 : (0 ≤ (-((r-e)/2)) ∨ 0 ≤ (-1)+((r-e)/2)) := by (om955)
+ ·have f0 : 0 ≤ i := by clear * - ii;omega
+  have f1 : 0 ≤ b := by clear * - bn;omega
+  have f2 : 0 ≤ 1+(-i)+(-v) := by clear * - iv;omega
+  have f3 : 0 ≤ e := by clear * - en;omega
+  have f4 : 0 ≤ 1+(-e) := by clear * - eu;omega
+  have f5 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by clear * - er;omega
+  have f6 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by clear * - er;omega
+  have f7 : 0 ≤ r := by clear * - rn;omega
+  have f8 : 0 ≤ i+k := by clear * - ki;omega
+  have f9 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+  have f10 : 0 ≤ a := by clear * - an;omega
+  have f11 : 0 ≤ z := by clear * - zn;omega
+  have f12 : 0 ≤ (-64)*(z/64)+z := by clear * - zd;omega
+  have f13 : 0 ≤ (64)*(z/64)+(-z) := by clear * - zd;omega
+  have f14 : 0 ≤ (-k)+r+u+(-w)+(-z) := by clear * - ord;omega
+  have f15 : 0 ≤ k+(-r)+(-u)+w+z := by clear * - ord;omega
+  have f16 : 0 ≤ 1+D := by clear * - lo;omega
+  have f17 : 0 ≤ D+(-2)*(u/2)+u := by clear * - lo;omega
+  have f18 : 0 ≤ 1+(2)*(u/2)+(-u) := by clear * - ;omega
+  have f19 : 0 ≤ 1+(2)*(a/2)+(-a) := by clear * - ;omega
+  have f20 : 0 ≤ (-g) := by clear * - g0;omega
+  have f21 : 0 ≤ i+r+(-w) := by clear * - wi;omega
+  have f22 : (0 ≤ (-v) ∨ 0 ≤ (-2)+r) := by clear * - z3 ii vn iv;omega
+  have f23 : 0 ≤ (-4)*((e+u)/4)+e+u := by clear * - tw4;omega
+  have f24 : 0 ≤ 1+(4)*((e+u)/4)+(-e)+(-u) := by clear * - tw4;omega
+  have f25 : 0 ≤ (-16)+h := by clear * - hh;omega
+  have f26 : 0 ≤ c := by clear * - cn;omega
+  have f27 : 0 ≤ (-2)*((e+u)/2)+e+h+u+y := by clear * - yl;omega
+  have f28 : 0 ≤ 1+(2)*((e+u)/2)+(-e)+(-u) := by clear * - yl;omega
+  have f29 : (0 ≤ (-e)+g+(-2)*h+(-u)+(-y) ∨ 0 ≤ e+(-g)+u+y) := by clear * - rMinus;omega
+  have f30 : 0 ≤ (-1)+(-30)*(a/2)+(-144)*D+(-70)*b+(-3)*c+(104)*e+(167)*g+(-452)*i+(-167)*k+(-248)*r+(503)*v+(83)*w+(-23)*y+(-69)*z := by clear * - bad g0;omega
+  have f31 : (0 ≤ (-1)+(-D) ∨ 0 ≤ D) := by clear * - ;omega
+  have f32 : (0 ≤ (-1)+(-(u/2)) ∨ 0 ≤ (u/2)) := by clear * - ;omega
+  have f33 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := by clear * - ;omega
+  have f34 : (0 ≤ (-1)+(-((r-e)/2)) ∨ 0 ≤ ((r-e)/2)) := by clear * - ;omega
+  have f35 : (0 ≤ (-1)+(-((e+u)/4)) ∨ 0 ≤ ((e+u)/4)) := by clear * - ;omega
+  have f36 : (0 ≤ 1+(-z) ∨ 0 ≤ (-2)+z) := by clear * - ;omega
+  have f37 : (0 ≤ (-(z/64)) ∨ 0 ≤ (-1)+(z/64)) := by clear * - ;omega
+  have f38 : (0 ≤ (-4)+(-y) ∨ 0 ≤ 3+y) := by clear * - ;omega
+  have f39 : (0 ≤ (-((r-e)/2)) ∨ 0 ≤ (-1)+((r-e)/2)) := by clear * - ;omega
   exact certzhA (pZB 10 (pZB 5 (pZB 2 (pZB 1 (pZL (a/2)) (pZL D)) (pZB 3 (pZL ((e+u)/2)) (pZB 4 (pZL ((r-e)/2)) (pZL ((e+u)/4))))) (pZB 7 (pZB 6 (pZL (u/2)) (pZL (z/64))) (pZB 8 (pZL a) (pZB 9 (pZL b) (pZL c))))) (pZB 15 (pZB 12 (pZB 11 (pZL e) (pZL g)) (pZB 13 (pZL h) (pZB 14 (pZL i) (pZL k)))) (pZB 18 (pZB 16 (pZL r) (pZB 17 (pZL u) (pZL v))) (pZB 19 (pZL w) (pZB 20 (pZL y) (pZL z)))))) ⟨⟨⟨⟨⟨f0,f1⟩,⟨f2,⟨f3,f4⟩⟩⟩,⟨⟨f5,f6⟩,⟨f7,⟨f8,f9⟩⟩⟩⟩,⟨⟨⟨f10,f11⟩,⟨f12,⟨f13,f14⟩⟩⟩,⟨⟨f15,f16⟩,⟨f17,⟨f18,f19⟩⟩⟩⟩⟩,⟨⟨⟨⟨f20,f21⟩,⟨f22,⟨f23,f24⟩⟩⟩,⟨⟨f25,f26⟩,⟨f27,⟨f28,f29⟩⟩⟩⟩,⟨⟨⟨f30,f31⟩,⟨f32,⟨f33,f34⟩⟩⟩,⟨⟨f35,f36⟩,⟨f37,⟨f38,f39⟩⟩⟩⟩⟩⟩
- ·have f0 : 0 ≤ i := by (om955 ii)
-  have f1 : 0 ≤ b := by (om955 bn)
-  have f2 : 0 ≤ 1+(-i)+(-v) := by (om955 iv)
-  have f3 : 0 ≤ 1+(-e) := by (om955 eu)
-  have f4 : 0 ≤ i+k := by (om955 ki)
-  have f5 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by (om955 so)
-  have f6 : 0 ≤ a := by (om955 an)
-  have f7 : 0 ≤ z := by (om955 zn)
-  have f8 : 0 ≤ 1+D := by (om955 lo)
-  have f9 : 0 ≤ 1+(2)*(a/2)+(-a) := by (om955)
-  have f10 : 0 ≤ (-64)+g := by (om955 ge gd)
-  have f11 : 0 ≤ (-g)+r := by (om955 far)
-  have f12 : 0 ≤ c := by (om955 cn)
-  have f13 : 0 ≤ (-2)*((e+u)/2)+e+h+u+y := by (om955 yl)
-  have f14 : 0 ≤ 1+(2)*((e+u)/2)+(-e)+(-u) := by (om955 yl)
-  have f15 : (0 ≤ (-g) ∨ 0 ≤ g+(-4)*h) := by (om955 lower es)
-  have f16 : 0 ≤ (-1)+(-30)*(a/2)+(-144)*D+(-70)*b+(-3)*c+(104)*e+(167)*g+(-452)*i+(-167)*k+(-248)*r+(503)*v+(83)*w+(-23)*y+(-69)*z := by (om955 bad ge)
+ ·have f0 : 0 ≤ i := by clear * - ii;omega
+  have f1 : 0 ≤ b := by clear * - bn;omega
+  have f2 : 0 ≤ 1+(-i)+(-v) := by clear * - iv;omega
+  have f3 : 0 ≤ 1+(-e) := by clear * - eu;omega
+  have f4 : 0 ≤ i+k := by clear * - ki;omega
+  have f5 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+  have f6 : 0 ≤ a := by clear * - an;omega
+  have f7 : 0 ≤ z := by clear * - zn;omega
+  have f8 : 0 ≤ 1+D := by clear * - lo;omega
+  have f9 : 0 ≤ 1+(2)*(a/2)+(-a) := by clear * - ;omega
+  have f10 : 0 ≤ (-64)+g := by clear * - ge gd;omega
+  have f11 : 0 ≤ (-g)+r := by clear * - far;omega
+  have f12 : 0 ≤ c := by clear * - cn;omega
+  have f13 : 0 ≤ (-2)*((e+u)/2)+e+h+u+y := by clear * - yl;omega
+  have f14 : 0 ≤ 1+(2)*((e+u)/2)+(-e)+(-u) := by clear * - yl;omega
+  have f15 : (0 ≤ (-g) ∨ 0 ≤ g+(-4)*h) := by clear * - lower es;omega
+  have f16 : 0 ≤ (-1)+(-30)*(a/2)+(-144)*D+(-70)*b+(-3)*c+(104)*e+(167)*g+(-452)*i+(-167)*k+(-248)*r+(503)*v+(83)*w+(-23)*y+(-69)*z := by clear * - bad ge;omega
   exact certzhB (pZB 8 (pZB 4 (pZB 2 (pZB 1 (pZL (a/2)) (pZL D)) (pZB 3 (pZL ((e+u)/2)) (pZL a))) (pZB 6 (pZB 5 (pZL b) (pZL c)) (pZB 7 (pZL e) (pZL g)))) (pZB 12 (pZB 10 (pZB 9 (pZL h) (pZL i)) (pZB 11 (pZL k) (pZL r))) (pZB 14 (pZB 13 (pZL u) (pZL v)) (pZB 15 (pZL w) (pZB 16 (pZL y) (pZL z)))))) ⟨⟨⟨⟨f0,f1⟩,⟨f2,f3⟩⟩,⟨⟨f4,f5⟩,⟨f6,f7⟩⟩⟩,⟨⟨⟨f8,f9⟩,⟨f10,f11⟩⟩,⟨⟨f12,f13⟩,⟨f14,⟨f15,f16⟩⟩⟩⟩⟩
  ·have ny:=ny0 (by omega) (by omega)
-  have f0 : 0 ≤ i := by (om955 ii)
-  have f1 : 0 ≤ b := by (om955 bn)
-  have f2 : 0 ≤ v := by (om955 vn)
-  have f3 : 0 ≤ 1+(-i)+(-v) := by (om955 iv)
-  have f4 : 0 ≤ e := by (om955 en)
-  have f5 : 0 ≤ 1+(-e) := by (om955 eu)
-  have f6 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by (om955 er)
-  have f7 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by (om955 er)
-  have f8 : 0 ≤ r := by (om955 rn)
-  have f9 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by (om955 so)
-  have f10 : 0 ≤ a := by (om955 an)
-  have f11 : 0 ≤ z := by (om955 zn)
-  have f12 : 0 ≤ (-k)+r+u+(-w)+(-z) := by (om955 ord)
-  have f13 : 0 ≤ k+(-r)+(-u)+w+z := by (om955 ord)
-  have f14 : 0 ≤ 1+(2)*(a/2)+(-a) := by (om955)
-  have f15 : 0 ≤ (-64)+g := by (om955 ge gd)
-  have f16 : 0 ≤ (-z) := by (om955 zz)
-  have f17 : 0 ≤ u := by (om955 near)
-  have f18 : 0 ≤ (-u) := by (om955 near)
-  have f19 : (0 ≤ (-a)+(-2)*g+n+r+w ∨ 0 ≤ (-2)*g+i+(2)*n+r) := by (om955 near)
-  have f20 : (0 ≤ (-v) ∨ 0 ≤ (-2)+r) := by (om955 near ii iv vn)
-  have f21 : 0 ≤ D+(-g)+i+r := by (om955 near)
-  have f22 : 0 ≤ (-16)+h := by (om955 hh)
-  have f23 : 0 ≤ c := by (om955 cn)
-  have f24 : 0 ≤ (-2)*((n+e)/2)+e+h+y := by (om955 ny)
-  have f25 : 0 ≤ 1+(2)*((n+e)/2)+(-e)+(-n) := by (om955 ny)
-  have f26 : (0 ≤ (-e)+g+(-2)*h+(-u)+(-y) ∨ 0 ≤ e+(-g)+u+y) := by (om955 rMinus)
-  have f27 : 0 ≤ (-1)+(-30)*(a/2)+(-144)*D+(-70)*b+(-3)*c+(104)*e+(167)*g+(-452)*i+(-167)*k+(-248)*r+(503)*v+(83)*w+(-23)*y+(-69)*z := by (om955 bad ge)
-  have f28 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := by (om955)
-  have f29 : (0 ≤ (-1)+(-((r-e)/2)) ∨ 0 ≤ ((r-e)/2)) := by (om955)
-  have f30 : (0 ≤ (-k) ∨ 0 ≤ (-1)+k) := by (om955)
-  have f31 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := by (om955)
-  have f32 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := by (om955)
-  have f33 : (0 ≤ (-((r-e)/2)) ∨ 0 ≤ (-1)+((r-e)/2)) := by (om955)
+  have f0 : 0 ≤ i := by clear * - ii;omega
+  have f1 : 0 ≤ b := by clear * - bn;omega
+  have f2 : 0 ≤ v := by clear * - vn;omega
+  have f3 : 0 ≤ 1+(-i)+(-v) := by clear * - iv;omega
+  have f4 : 0 ≤ e := by clear * - en;omega
+  have f5 : 0 ≤ 1+(-e) := by clear * - eu;omega
+  have f6 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by clear * - er;omega
+  have f7 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by clear * - er;omega
+  have f8 : 0 ≤ r := by clear * - rn;omega
+  have f9 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+  have f10 : 0 ≤ a := by clear * - an;omega
+  have f11 : 0 ≤ z := by clear * - zn;omega
+  have f12 : 0 ≤ (-k)+r+u+(-w)+(-z) := by clear * - ord;omega
+  have f13 : 0 ≤ k+(-r)+(-u)+w+z := by clear * - ord;omega
+  have f14 : 0 ≤ 1+(2)*(a/2)+(-a) := by clear * - ;omega
+  have f15 : 0 ≤ (-64)+g := by clear * - ge gd;omega
+  have f16 : 0 ≤ (-z) := by clear * - zz;omega
+  have f17 : 0 ≤ u := by clear * - near;omega
+  have f18 : 0 ≤ (-u) := by clear * - near;omega
+  have f19 : (0 ≤ (-a)+(-2)*g+n+r+w ∨ 0 ≤ (-2)*g+i+(2)*n+r) := by clear * - near;omega
+  have f20 : (0 ≤ (-v) ∨ 0 ≤ (-2)+r) := by clear * - near ii iv vn;omega
+  have f21 : 0 ≤ D+(-g)+i+r := by clear * - near;omega
+  have f22 : 0 ≤ (-16)+h := by clear * - hh;omega
+  have f23 : 0 ≤ c := by clear * - cn;omega
+  have f24 : 0 ≤ (-2)*((n+e)/2)+e+h+y := by clear * - ny;omega
+  have f25 : 0 ≤ 1+(2)*((n+e)/2)+(-e)+(-n) := by clear * - ny;omega
+  have f26 : (0 ≤ (-e)+g+(-2)*h+(-u)+(-y) ∨ 0 ≤ e+(-g)+u+y) := by clear * - rMinus;omega
+  have f27 : 0 ≤ (-1)+(-30)*(a/2)+(-144)*D+(-70)*b+(-3)*c+(104)*e+(167)*g+(-452)*i+(-167)*k+(-248)*r+(503)*v+(83)*w+(-23)*y+(-69)*z := by clear * - bad ge;omega
+  have f28 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := by clear * - ;omega
+  have f29 : (0 ≤ (-1)+(-((r-e)/2)) ∨ 0 ≤ ((r-e)/2)) := by clear * - ;omega
+  have f30 : (0 ≤ (-k) ∨ 0 ≤ (-1)+k) := by clear * - ;omega
+  have f31 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := by clear * - ;omega
+  have f32 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := by clear * - ;omega
+  have f33 : (0 ≤ (-((r-e)/2)) ∨ 0 ≤ (-1)+((r-e)/2)) := by clear * - ;omega
   exact certzhT (pZB 9 (pZB 4 (pZB 2 (pZB 1 (pZL (a/2)) (pZL D)) (pZB 3 (pZL ((n+e)/2)) (pZL ((r-e)/2)))) (pZB 6 (pZB 5 (pZL a) (pZL b)) (pZB 7 (pZL c) (pZB 8 (pZL e) (pZL g))))) (pZB 14 (pZB 11 (pZB 10 (pZL h) (pZL i)) (pZB 12 (pZL k) (pZB 13 (pZL n) (pZL r)))) (pZB 16 (pZB 15 (pZL u) (pZL v)) (pZB 17 (pZL w) (pZB 18 (pZL y) (pZL z)))))) ⟨⟨⟨⟨⟨f0,f1⟩,⟨f2,f3⟩⟩,⟨⟨f4,f5⟩,⟨f6,f7⟩⟩⟩,⟨⟨⟨f8,f9⟩,⟨f10,f11⟩⟩,⟨⟨f12,f13⟩,⟨f14,⟨f15,f16⟩⟩⟩⟩⟩,⟨⟨⟨⟨f17,f18⟩,⟨f19,f20⟩⟩,⟨⟨f21,f22⟩,⟨f23,f24⟩⟩⟩,⟨⟨⟨f25,f26⟩,⟨f27,f28⟩⟩,⟨⟨f29,f30⟩,⟨f31,⟨f32,f33⟩⟩⟩⟩⟩⟩
- ·have f0 : 0 ≤ i := by (om955 ii)
-  have f1 : 0 ≤ b := by (om955 bn)
-  have f2 : 0 ≤ (-b)+i := by (om955 bi)
-  have f3 : 0 ≤ v := by (om955 vn)
-  have f4 : 0 ≤ 1+(-i)+(-v) := by (om955 iv)
-  have f5 : 0 ≤ 1+(-e) := by (om955 eu)
-  have f6 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by (om955 er)
-  have f7 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by (om955 er)
-  have f8 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by (om955 so)
-  have f9 : 0 ≤ a := by (om955 an)
-  have f10 : 0 ≤ z := by (om955 zn)
-  have f11 : 0 ≤ (-64)*(g/64)+g := by (om955 gd)
-  have f12 : 0 ≤ (64)*(g/64)+(-g) := by (om955 gd)
-  have f13 : 0 ≤ (-k)+r+u+(-w)+(-z) := by (om955 ord)
-  have f14 : 0 ≤ k+(-r)+(-u)+w+z := by (om955 ord)
-  have f15 : 0 ≤ 1+D := by (om955 lo)
-  have f16 : 0 ≤ D+(-2)*(u/2)+u := by (om955 lo)
-  have f17 : 0 ≤ 1+(2)*(u/2)+(-u) := by (om955)
-  have f18 : 0 ≤ 1+(2)*(a/2)+(-a) := by (om955)
-  have f19 : 0 ≤ (-4)*(u/4)+u := by (om955)
-  have f20 : 0 ≤ 3+(4)*(u/4)+(-u) := by (om955)
-  have f21 : 0 ≤ (-64)+g := by (om955 ge gd)
-  have f22 : 0 ≤ (-z) := by (om955 zz)
-  have f23 : 0 ≤ e+(-v) := by (om955 ve iv ii en vn)
-  have f24 : 0 ≤ (-a)+(-2)*g+r+w := by (om955 high)
-  have f25 : 0 ≤ a+(2)*g+(-r)+(-w) := by (om955 high)
-  have f26 : 0 ≤ i+(2)*r+(-4)*v+(-w) := by (om955 high)
-  have f27 : 0 ≤ 2+(-2)*e+(4)*g+(5)*i+(4)*r+(-5)*w := by (om955 high)
-  have f28 : 0 ≤ (-4)*((e+u)/4)+e+u := by (om955 tw4)
-  have f29 : 0 ≤ 1+(4)*((e+u)/4)+(-e)+(-u) := by (om955 tw4)
-  have f30 : 0 ≤ (-16)*(h/16)+h := by (om955 hs)
-  have f31 : 0 ≤ (16)*(h/16)+(-h) := by (om955 hs)
-  have f32 : 0 ≤ (-16)+h := by (om955 hh)
-  have f33 : 0 ≤ c := by (om955 cn)
-  have f34 : 0 ≤ c+(-g)+(4)*h := by (om955 cg es)
-  have f35 : (0 ≤ (-g)+(4)*h ∨ (0 ≤ g+(-12)*h ∨ 0 ≤ c+(-g))) := by (om955 cd es)
-  have f36 : 0 ≤ (-2)*((e+u)/2)+e+h+u+y := by (om955 yl)
-  have f37 : 0 ≤ (-2)*((e+u)/2)+e+u := by (om955 yl)
-  have f38 : 0 ≤ 1+(2)*((e+u)/2)+(-e)+(-u) := by (om955 yl)
-  have f39 : (0 ≤ (-g) ∨ 0 ≤ g+(-4)*h) := by (om955 lower es)
-  have f40 : (0 ≤ (-g)+(4)*h ∨ 0 ≤ g+(-8)*h) := by (om955 upper es)
-  have f41 : (0 ≤ (-g)+(8)*h ∨ 0 ≤ g+(-12)*h) := by (om955 gt3 es)
-  have f42 : (0 ≤ (-g)+(12)*h ∨ 0 ≤ g+(-16)*h) := by (om955 gt4 es)
-  have f43 : (0 ≤ (-e)+g+(-2)*h+(-u)+(-y) ∨ 0 ≤ e+(-g)+u+y) := by (om955 rMinus)
-  have f44 : (0 ≤ (-e)+g+(-u)+(-y) ∨ 0 ≤ e+(-g)+(-2)*h+u+y) := by (om955 roundG)
-  have f45 : (0 ≤ (-e)+g+(2)*h+(-u)+(-y) ∨ 0 ≤ e+(-g)+(-4)*h+u+y) := by (om955 round2)
-  have f46 : (0 ≤ (-e)+g+(4)*h+(-u)+(-y) ∨ 0 ≤ e+(-g)+(-6)*h+u+y) := by (om955 rPlus)
-  have f47 : 0 ≤ (-1)+(-30)*(a/2)+(-144)*D+(-70)*b+(-3)*c+(104)*e+(167)*g+(-452)*i+(-167)*k+(-248)*r+(503)*v+(83)*w+(-23)*y+(-69)*z := by (om955 bad ge)
-  have f48 : (0 ≤ (-D) ∨ 0 ≤ (-1)+D) := by (om955)
-  have f49 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := by (om955)
-  have f50 : (0 ≤ 40+(-k) ∨ 0 ≤ (-41)+k) := by (om955)
-  have f51 : (0 ≤ 21+(-((r-e)/2)) ∨ 0 ≤ (-22)+((r-e)/2)) := by (om955)
-  have f52 : (0 ≤ (-b) ∨ 0 ≤ (-1)+b) := by (om955)
-  have f53 : (0 ≤ 1+(-a) ∨ 0 ≤ (-2)+a) := by (om955)
-  have f54 : (0 ≤ 39+(-((e+u)/2)) ∨ 0 ≤ (-40)+((e+u)/2)) := by (om955)
-  have f55 : (0 ≤ 39+(-(u/2)) ∨ 0 ≤ (-40)+(u/2)) := by (om955)
-  have f56 : (0 ≤ 19+(-((e+u)/4)) ∨ 0 ≤ (-20)+((e+u)/4)) := by (om955)
-  have f57 : (0 ≤ 19+(-(u/4)) ∨ 0 ≤ (-20)+(u/4)) := by (om955)
-  have f58 : (0 ≤ (-1)+(-D) ∨ 0 ≤ D) := by (om955)
-  have f59 : (0 ≤ 46+(-r) ∨ 0 ≤ (-47)+r) := by (om955)
-  have f60 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := by (om955)
-  have f61 : (0 ≤ (-16)+(-y) ∨ 0 ≤ 15+y) := by (om955)
-  have f62 : (0 ≤ 82+(-w) ∨ 0 ≤ (-83)+w) := by (om955)
-  have f63 : (0 ≤ (-v) ∨ 0 ≤ (-1)+v) := by (om955)
-  have f64 : (0 ≤ 22+(-((r-e)/2)) ∨ 0 ≤ (-23)+((r-e)/2)) := by (om955)
-  have f65 : (0 ≤ 16+(-h) ∨ 0 ≤ (-17)+h) := by (om955)
-  have f66 : (0 ≤ 1+(-(g/64)) ∨ 0 ≤ (-2)+(g/64)) := by (om955)
-  have f67 : (0 ≤ (-33)+(-y) ∨ 0 ≤ 32+y) := by (om955)
-  have f68 : (0 ≤ (-2)+(24)*(g/64)+(-(u/2))+e+(-g)+u ∨ 0 ≤ 1+(-24)*(g/64)+(u/2)+(-e)+g+(-u)) := by (om955)
-  have f69 : (0 ≤ 166+(-w) ∨ 0 ≤ (-167)+w) := by (om955)
-  have f70 : (0 ≤ 2+(-(h/16)) ∨ 0 ≤ (-3)+(h/16)) := by (om955)
-  have f71 : (0 ≤ 88+(-r) ∨ 0 ≤ (-89)+r) := by (om955)
-  have f72 : (0 ≤ 83+(-w) ∨ 0 ≤ (-84)+w) := by (om955)
-  have f73 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := by (om955)
-  have f74 : (0 ≤ 85+(-w) ∨ 0 ≤ (-86)+w) := by (om955)
-  have f75 : (0 ≤ (-2)+(-y) ∨ 0 ≤ 1+y) := by (om955)
-  have f76 : (0 ≤ 127+(-(u/2)) ∨ 0 ≤ (-128)+(u/2)) := by (om955)
-  have f77 : (0 ≤ (-a) ∨ 0 ≤ (-1)+a) := by (om955)
-  have f78 : (0 ≤ 271+(-u) ∨ 0 ≤ (-272)+u) := by (om955)
-  have f79 : (0 ≤ 67+(-((r-e)/2)) ∨ 0 ≤ (-68)+((r-e)/2)) := by (om955)
-  have f80 : (0 ≤ 205+(-g) ∨ 0 ≤ (-206)+g) := by (om955)
-  have f81 : (0 ≤ 3+(-(g/64)) ∨ 0 ≤ (-4)+(g/64)) := by (om955)
-  have f82 : (0 ≤ 85+(-((e+u)/4)) ∨ 0 ≤ (-86)+((e+u)/4)) := by (om955)
-  have f83 : (0 ≤ 21+(-h) ∨ 0 ≤ (-22)+h) := by (om955)
-  have f84 : (0 ≤ 1+(-(h/16)) ∨ 0 ≤ (-2)+(h/16)) := by (om955)
-  have f85 : (0 ≤ 276+(-c) ∨ 0 ≤ (-277)+c) := by (om955)
-  have f86 : (0 ≤ (-8)+(-y) ∨ 0 ≤ 7+y) := by (om955)
-  have f87 : (0 ≤ 330+(-g) ∨ 0 ≤ (-331)+g) := by (om955)
-  have f88 : (0 ≤ 110+(-((r-e)/2)) ∨ 0 ≤ (-111)+((r-e)/2)) := by (om955)
-  have f89 : (0 ≤ 221+(-((e+u)/2)) ∨ 0 ≤ (-222)+((e+u)/2)) := by (om955)
-  have f90 : (0 ≤ 5+(-(g/64)) ∨ 0 ≤ (-6)+(g/64)) := by (om955)
-  have f91 : (0 ≤ 102+(-((r-e)/2)) ∨ 0 ≤ (-103)+((r-e)/2)) := by (om955)
-  have f92 : (0 ≤ 310+(-g) ∨ 0 ≤ (-311)+g) := by (om955)
-  have f93 : (0 ≤ 4+(-(g/64)) ∨ 0 ≤ (-5)+(g/64)) := by (om955)
-  have f94 : (0 ≤ 213+(-r) ∨ 0 ≤ (-214)+r) := by (om955)
-  have f95 : (0 ≤ 127+(-((r-e)/2)) ∨ 0 ≤ (-128)+((r-e)/2)) := by (om955)
-  have f96 : (0 ≤ 385+(-g) ∨ 0 ≤ (-386)+g) := by (om955)
-  have f97 : (0 ≤ 128+(-((e+u)/4)) ∨ 0 ≤ (-129)+((e+u)/4)) := by (om955)
-  have f98 : (0 ≤ 6+(-(g/64)) ∨ 0 ≤ (-7)+(g/64)) := by (om955)
-  have f99 : (0 ≤ (-31)+(-y) ∨ 0 ≤ 30+y) := by (om955)
-  have f100 : (0 ≤ 221+(-((r-e)/2)) ∨ 0 ≤ (-222)+((r-e)/2)) := by (om955)
-  have f101 : (0 ≤ 667+(-g) ∨ 0 ≤ (-668)+g) := by (om955)
-  have f102 : (0 ≤ 10+(-(g/64)) ∨ 0 ≤ (-11)+(g/64)) := by (om955)
-  have f103 : (0 ≤ 85+(-r) ∨ 0 ≤ (-86)+r) := by (om955)
-  have f104 : (0 ≤ 42+(-((e+u)/4)) ∨ 0 ≤ (-43)+((e+u)/4)) := by (om955)
-  have f105 : (0 ≤ (-21)+(-y) ∨ 0 ≤ 20+y) := by (om955)
-  have f106 : (0 ≤ 169+(-(u/2)) ∨ 0 ≤ (-170)+(u/2)) := by (om955)
-  have f107 : (0 ≤ 85+(-((r-e)/2)) ∨ 0 ≤ (-86)+((r-e)/2)) := by (om955)
-  have f108 : (0 ≤ 172+(-k) ∨ 0 ≤ (-173)+k) := by (om955)
-  have f109 : (0 ≤ 3+(-(h/16)) ∨ 0 ≤ (-4)+(h/16)) := by (om955)
-  have f110 : (0 ≤ (-42)+(-y) ∨ 0 ≤ 41+y) := by (om955)
-  have f111 : (0 ≤ 342+(-k) ∨ 0 ≤ (-343)+k) := by (om955)
-  have f112 : (0 ≤ 170+(-((r-e)/2)) ∨ 0 ≤ (-171)+((r-e)/2)) := by (om955)
-  have f113 : (0 ≤ 341+(-(u/2)) ∨ 0 ≤ (-342)+(u/2)) := by (om955)
-  have f114 : (0 ≤ 512+(-c) ∨ 0 ≤ (-513)+c) := by (om955)
-  have f115 : (0 ≤ 512+(-g) ∨ 0 ≤ (-513)+g) := by (om955)
-  have f116 : (0 ≤ 341+(-((e+u)/2)) ∨ 0 ≤ (-342)+((e+u)/2)) := by (om955)
-  have f117 : (0 ≤ 64+(-h) ∨ 0 ≤ (-65)+h) := by (om955)
-  have f118 : (0 ≤ 172+(-((r-e)/2)) ∨ 0 ≤ (-173)+((r-e)/2)) := by (om955)
-  have f119 : (0 ≤ 8+(-(g/64)) ∨ 0 ≤ (-9)+(g/64)) := by (om955)
-  have f120 : (0 ≤ 4+(-(h/16)) ∨ 0 ≤ (-5)+(h/16)) := by (om955)
-  have f121 : (0 ≤ 3+(10)*(h/16)+g+(2)*h+(-2)*r+(2)*v ∨ 0 ≤ (-4)+(-10)*(h/16)+(-g)+(-2)*h+(2)*r+(-2)*v) := by (om955)
-  have f122 : (0 ≤ 468+(-(u/2)) ∨ 0 ≤ (-469)+(u/2)) := by (om955)
-  have f123 : (0 ≤ 939+(-w) ∨ 0 ≤ (-940)+w) := by (om955)
-  have f124 : (0 ≤ 705+(-g) ∨ 0 ≤ (-706)+g) := by (om955)
-  have f125 : (0 ≤ 88+(-h) ∨ 0 ≤ (-89)+h) := by (om955)
-  have f126 : (0 ≤ 5+(-(h/16)) ∨ 0 ≤ (-6)+(h/16)) := by (om955)
-  have f127 : (0 ≤ 255+(-(u/4)) ∨ 0 ≤ (-256)+(u/4)) := by (om955)
-  have f128 : (0 ≤ (-1)+(-((e+u)/2))+b+(-i)+(-k)+u+(2)*v ∨ 0 ≤ ((e+u)/2)+(-b)+i+k+(-u)+(-2)*v) := by (om955)
-  have f129 : (0 ≤ (-1)+(2)*(u/4)+(-(u/2)) ∨ 0 ≤ (-2)*(u/4)+(u/2)) := by (om955)
-  have f130 : (0 ≤ 512+(-((e+u)/2)) ∨ 0 ≤ (-513)+((e+u)/2)) := by (om955)
-  have f131 : (0 ≤ 256+(-((e+u)/4)) ∨ 0 ≤ (-257)+((e+u)/4)) := by (om955)
-  have f132 : (0 ≤ (-1)+((e+u)/4)+(-(u/4)) ∨ 0 ≤ (-((e+u)/4))+(u/4)) := by (om955)
-  have f133 : (0 ≤ 96+(-h) ∨ 0 ≤ (-97)+h) := by (om955)
-  have f134 : (0 ≤ 6+(-(h/16)) ∨ 0 ≤ (-7)+(h/16)) := by (om955)
-  have f135 : (0 ≤ 597+(-k) ∨ 0 ≤ (-598)+k) := by (om955)
-  have f136 : (0 ≤ 1195+(-u) ∨ 0 ≤ (-1196)+u) := by (om955)
-  have f137 : (0 ≤ 597+(-D)+(u/2)+(-u) ∨ 0 ≤ (-598)+D+(-(u/2))+u) := by (om955)
-  have f138 : (0 ≤ 14+(-(g/64)) ∨ 0 ≤ (-15)+(g/64)) := by (om955)
-  have f139 : (0 ≤ 7+(-(h/16)) ∨ 0 ≤ (-8)+(h/16)) := by (om955)
-  have f140 : (0 ≤ 682+(-((e+u)/2)) ∨ 0 ≤ (-683)+((e+u)/2)) := by (om955)
-  have f141 : (0 ≤ 341+(-((e+u)/4)) ∨ 0 ≤ (-342)+((e+u)/4)) := by (om955)
-  have f142 : (0 ≤ 342+(-((r-e)/2)) ∨ 0 ≤ (-343)+((r-e)/2)) := by (om955)
-  have f143 : (0 ≤ 342+(-((e+u)/4)) ∨ 0 ≤ (-343)+((e+u)/4)) := by (om955)
-  have f144 : (0 ≤ (u/2)+b+(-i)+(-k)+(2)*v ∨ 0 ≤ (-1)+(-(u/2))+(-b)+i+k+(-2)*v) := by (om955)
-  have f145 : (0 ≤ 851+(-u) ∨ 0 ≤ (-852)+u) := by (om955)
-  have f146 : (0 ≤ 425+(-(u/2)) ∨ 0 ≤ (-426)+(u/2)) := by (om955)
-  have f147 : (0 ≤ 212+(-(u/4)) ∨ 0 ≤ (-213)+(u/4)) := by (om955)
-  have f148 : (0 ≤ 510+(-(u/2)) ∨ 0 ≤ (-511)+(u/2)) := by (om955)
-  have f149 : (0 ≤ 1023+(-w) ∨ 0 ≤ (-1024)+w) := by (om955)
-  have f150 : (0 ≤ 298+(-((r-e)/2)) ∨ 0 ≤ (-299)+((r-e)/2)) := by (om955)
-  have f151 : (0 ≤ 1024+(-c) ∨ 0 ≤ (-1025)+c) := by (om955)
-  have f152 : (0 ≤ 1024+(-g) ∨ 0 ≤ (-1025)+g) := by (om955)
-  have f153 : (0 ≤ 1366+(-w) ∨ 0 ≤ (-1367)+w) := by (om955)
-  have f154 : (0 ≤ 128+(-h) ∨ 0 ≤ (-129)+h) := by (om955)
-  have f155 : (0 ≤ 343+(-(u/4)) ∨ 0 ≤ (-344)+(u/4)) := by (om955)
-  have f156 : (0 ≤ 1377+(-w) ∨ 0 ≤ (-1378)+w) := by (om955)
-  have f157 : (0 ≤ 129+(-h) ∨ 0 ≤ (-130)+h) := by (om955)
-  have f158 : (0 ≤ 113+(g/64)+(-h) ∨ 0 ≤ (-114)+(-(g/64))+h) := by (om955)
-  have f159 : (0 ≤ 693+(-(u/2)) ∨ 0 ≤ (-694)+(u/2)) := by (om955)
-  have f160 : (0 ≤ 346+((e+u)/4)+(-(u/2)) ∨ 0 ≤ (-347)+(-((e+u)/4))+(u/2)) := by (om955)
-  have f161 : (0 ≤ 1042+(-c) ∨ 0 ≤ (-1043)+c) := by (om955)
-  have f162 : (0 ≤ 1042+(-g) ∨ 0 ≤ (-1043)+g) := by (om955)
-  have f163 : (0 ≤ 16+(-(g/64)) ∨ 0 ≤ (-17)+(g/64)) := by (om955)
-  have f164 : (0 ≤ 8+(15)*(h/16)+(-h) ∨ 0 ≤ (-9)+(-15)*(h/16)+h) := by (om955)
-  have f165 : (0 ≤ 384+(-((e+u)/4)) ∨ 0 ≤ (-385)+((e+u)/4)) := by (om955)
-  have f166 : (0 ≤ (-97)+(-y) ∨ 0 ≤ 96+y) := by (om955)
-  have f167 : (0 ≤ 1153+(-c) ∨ 0 ≤ (-1154)+c) := by (om955)
-  have f168 : (0 ≤ 1153+(-g) ∨ 0 ≤ (-1154)+g) := by (om955)
-  have f169 : (0 ≤ 385+(-((r-e)/2))+(-e)+(-i) ∨ 0 ≤ (-386)+((r-e)/2)+e+i) := by (om955)
-  have f170 : (0 ≤ 144+(-h) ∨ 0 ≤ (-145)+h) := by (om955)
-  have f171 : (0 ≤ 9+(-(h/16)) ∨ 0 ≤ (-10)+(h/16)) := by (om955)
-  have f172 : (0 ≤ 3+(5)*(h/16)+(5)*h+(-r)+v ∨ 0 ≤ (-4)+(-5)*(h/16)+(-5)*h+r+(-v)) := by (om955)
-  have f173 : (0 ≤ 42+(-((r-e)/2)) ∨ 0 ≤ (-43)+((r-e)/2)) := by (om955)
-  have f174 : (0 ≤ 255+(-((r-e)/2)) ∨ 0 ≤ (-256)+((r-e)/2)) := by (om955)
-  have f175 : (0 ≤ 2+(-((r-e)/2))+(5)*(h/16)+g+(5)*h+(-2)*r+(3)*v ∨ 0 ≤ (-3)+((r-e)/2)+(-5)*(h/16)+(-g)+(-5)*h+(2)*r+(-3)*v) := by (om955)
+ ·have f0 : 0 ≤ i := by clear * - ii;omega
+  have f1 : 0 ≤ b := by clear * - bn;omega
+  have f2 : 0 ≤ (-b)+i := by clear * - bi;omega
+  have f3 : 0 ≤ v := by clear * - vn;omega
+  have f4 : 0 ≤ 1+(-i)+(-v) := by clear * - iv;omega
+  have f5 : 0 ≤ 1+(-e) := by clear * - eu;omega
+  have f6 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by clear * - er;omega
+  have f7 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by clear * - er;omega
+  have f8 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+  have f9 : 0 ≤ a := by clear * - an;omega
+  have f10 : 0 ≤ z := by clear * - zn;omega
+  have f11 : 0 ≤ (-64)*(g/64)+g := by clear * - gd;omega
+  have f12 : 0 ≤ (64)*(g/64)+(-g) := by clear * - gd;omega
+  have f13 : 0 ≤ (-k)+r+u+(-w)+(-z) := by clear * - ord;omega
+  have f14 : 0 ≤ k+(-r)+(-u)+w+z := by clear * - ord;omega
+  have f15 : 0 ≤ 1+D := by clear * - lo;omega
+  have f16 : 0 ≤ D+(-2)*(u/2)+u := by clear * - lo;omega
+  have f17 : 0 ≤ 1+(2)*(u/2)+(-u) := by clear * - ;omega
+  have f18 : 0 ≤ 1+(2)*(a/2)+(-a) := by clear * - ;omega
+  have f19 : 0 ≤ (-4)*(u/4)+u := by clear * - ;omega
+  have f20 : 0 ≤ 3+(4)*(u/4)+(-u) := by clear * - ;omega
+  have f21 : 0 ≤ (-64)+g := by clear * - ge gd;omega
+  have f22 : 0 ≤ (-z) := by clear * - zz;omega
+  have f23 : 0 ≤ e+(-v) := by clear * - ve iv ii en vn;omega
+  have f24 : 0 ≤ (-a)+(-2)*g+r+w := by clear * - high;omega
+  have f25 : 0 ≤ a+(2)*g+(-r)+(-w) := by clear * - high;omega
+  have f26 : 0 ≤ i+(2)*r+(-4)*v+(-w) := by clear * - high;omega
+  have f27 : 0 ≤ 2+(-2)*e+(4)*g+(5)*i+(4)*r+(-5)*w := by clear * - high;omega
+  have f28 : 0 ≤ (-4)*((e+u)/4)+e+u := by clear * - tw4;omega
+  have f29 : 0 ≤ 1+(4)*((e+u)/4)+(-e)+(-u) := by clear * - tw4;omega
+  have f30 : 0 ≤ (-16)*(h/16)+h := by clear * - hs;omega
+  have f31 : 0 ≤ (16)*(h/16)+(-h) := by clear * - hs;omega
+  have f32 : 0 ≤ (-16)+h := by clear * - hh;omega
+  have f33 : 0 ≤ c := by clear * - cn;omega
+  have f34 : 0 ≤ c+(-g)+(4)*h := by clear * - cg es;omega
+  have f35 : (0 ≤ (-g)+(4)*h ∨ (0 ≤ g+(-12)*h ∨ 0 ≤ c+(-g))) := by clear * - cd es;omega
+  have f36 : 0 ≤ (-2)*((e+u)/2)+e+h+u+y := by clear * - yl;omega
+  have f37 : 0 ≤ (-2)*((e+u)/2)+e+u := by clear * - yl;omega
+  have f38 : 0 ≤ 1+(2)*((e+u)/2)+(-e)+(-u) := by clear * - yl;omega
+  have f39 : (0 ≤ (-g) ∨ 0 ≤ g+(-4)*h) := by clear * - lower es;omega
+  have f40 : (0 ≤ (-g)+(4)*h ∨ 0 ≤ g+(-8)*h) := by clear * - upper es;omega
+  have f41 : (0 ≤ (-g)+(8)*h ∨ 0 ≤ g+(-12)*h) := by clear * - gt3 es;omega
+  have f42 : (0 ≤ (-g)+(12)*h ∨ 0 ≤ g+(-16)*h) := by clear * - gt4 es;omega
+  have f43 : (0 ≤ (-e)+g+(-2)*h+(-u)+(-y) ∨ 0 ≤ e+(-g)+u+y) := by clear * - rMinus;omega
+  have f44 : (0 ≤ (-e)+g+(-u)+(-y) ∨ 0 ≤ e+(-g)+(-2)*h+u+y) := by clear * - roundG;omega
+  have f45 : (0 ≤ (-e)+g+(2)*h+(-u)+(-y) ∨ 0 ≤ e+(-g)+(-4)*h+u+y) := by clear * - round2;omega
+  have f46 : (0 ≤ (-e)+g+(4)*h+(-u)+(-y) ∨ 0 ≤ e+(-g)+(-6)*h+u+y) := by clear * - rPlus;omega
+  have f47 : 0 ≤ (-1)+(-30)*(a/2)+(-144)*D+(-70)*b+(-3)*c+(104)*e+(167)*g+(-452)*i+(-167)*k+(-248)*r+(503)*v+(83)*w+(-23)*y+(-69)*z := by clear * - bad ge;omega
+  have f48 : (0 ≤ (-D) ∨ 0 ≤ (-1)+D) := by clear * - ;omega
+  have f49 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := by clear * - ;omega
+  have f50 : (0 ≤ 40+(-k) ∨ 0 ≤ (-41)+k) := by clear * - ;omega
+  have f51 : (0 ≤ 21+(-((r-e)/2)) ∨ 0 ≤ (-22)+((r-e)/2)) := by clear * - ;omega
+  have f52 : (0 ≤ (-b) ∨ 0 ≤ (-1)+b) := by clear * - ;omega
+  have f53 : (0 ≤ 1+(-a) ∨ 0 ≤ (-2)+a) := by clear * - ;omega
+  have f54 : (0 ≤ 39+(-((e+u)/2)) ∨ 0 ≤ (-40)+((e+u)/2)) := by clear * - ;omega
+  have f55 : (0 ≤ 39+(-(u/2)) ∨ 0 ≤ (-40)+(u/2)) := by clear * - ;omega
+  have f56 : (0 ≤ 19+(-((e+u)/4)) ∨ 0 ≤ (-20)+((e+u)/4)) := by clear * - ;omega
+  have f57 : (0 ≤ 19+(-(u/4)) ∨ 0 ≤ (-20)+(u/4)) := by clear * - ;omega
+  have f58 : (0 ≤ (-1)+(-D) ∨ 0 ≤ D) := by clear * - ;omega
+  have f59 : (0 ≤ 46+(-r) ∨ 0 ≤ (-47)+r) := by clear * - ;omega
+  have f60 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := by clear * - ;omega
+  have f61 : (0 ≤ (-16)+(-y) ∨ 0 ≤ 15+y) := by clear * - ;omega
+  have f62 : (0 ≤ 82+(-w) ∨ 0 ≤ (-83)+w) := by clear * - ;omega
+  have f63 : (0 ≤ (-v) ∨ 0 ≤ (-1)+v) := by clear * - ;omega
+  have f64 : (0 ≤ 22+(-((r-e)/2)) ∨ 0 ≤ (-23)+((r-e)/2)) := by clear * - ;omega
+  have f65 : (0 ≤ 16+(-h) ∨ 0 ≤ (-17)+h) := by clear * - ;omega
+  have f66 : (0 ≤ 1+(-(g/64)) ∨ 0 ≤ (-2)+(g/64)) := by clear * - ;omega
+  have f67 : (0 ≤ (-33)+(-y) ∨ 0 ≤ 32+y) := by clear * - ;omega
+  have f68 : (0 ≤ (-2)+(24)*(g/64)+(-(u/2))+e+(-g)+u ∨ 0 ≤ 1+(-24)*(g/64)+(u/2)+(-e)+g+(-u)) := by clear * - ;omega
+  have f69 : (0 ≤ 166+(-w) ∨ 0 ≤ (-167)+w) := by clear * - ;omega
+  have f70 : (0 ≤ 2+(-(h/16)) ∨ 0 ≤ (-3)+(h/16)) := by clear * - ;omega
+  have f71 : (0 ≤ 88+(-r) ∨ 0 ≤ (-89)+r) := by clear * - ;omega
+  have f72 : (0 ≤ 83+(-w) ∨ 0 ≤ (-84)+w) := by clear * - ;omega
+  have f73 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := by clear * - ;omega
+  have f74 : (0 ≤ 85+(-w) ∨ 0 ≤ (-86)+w) := by clear * - ;omega
+  have f75 : (0 ≤ (-2)+(-y) ∨ 0 ≤ 1+y) := by clear * - ;omega
+  have f76 : (0 ≤ 127+(-(u/2)) ∨ 0 ≤ (-128)+(u/2)) := by clear * - ;omega
+  have f77 : (0 ≤ (-a) ∨ 0 ≤ (-1)+a) := by clear * - ;omega
+  have f78 : (0 ≤ 271+(-u) ∨ 0 ≤ (-272)+u) := by clear * - ;omega
+  have f79 : (0 ≤ 67+(-((r-e)/2)) ∨ 0 ≤ (-68)+((r-e)/2)) := by clear * - ;omega
+  have f80 : (0 ≤ 205+(-g) ∨ 0 ≤ (-206)+g) := by clear * - ;omega
+  have f81 : (0 ≤ 3+(-(g/64)) ∨ 0 ≤ (-4)+(g/64)) := by clear * - ;omega
+  have f82 : (0 ≤ 85+(-((e+u)/4)) ∨ 0 ≤ (-86)+((e+u)/4)) := by clear * - ;omega
+  have f83 : (0 ≤ 21+(-h) ∨ 0 ≤ (-22)+h) := by clear * - ;omega
+  have f84 : (0 ≤ 1+(-(h/16)) ∨ 0 ≤ (-2)+(h/16)) := by clear * - ;omega
+  have f85 : (0 ≤ 276+(-c) ∨ 0 ≤ (-277)+c) := by clear * - ;omega
+  have f86 : (0 ≤ (-8)+(-y) ∨ 0 ≤ 7+y) := by clear * - ;omega
+  have f87 : (0 ≤ 330+(-g) ∨ 0 ≤ (-331)+g) := by clear * - ;omega
+  have f88 : (0 ≤ 110+(-((r-e)/2)) ∨ 0 ≤ (-111)+((r-e)/2)) := by clear * - ;omega
+  have f89 : (0 ≤ 221+(-((e+u)/2)) ∨ 0 ≤ (-222)+((e+u)/2)) := by clear * - ;omega
+  have f90 : (0 ≤ 5+(-(g/64)) ∨ 0 ≤ (-6)+(g/64)) := by clear * - ;omega
+  have f91 : (0 ≤ 102+(-((r-e)/2)) ∨ 0 ≤ (-103)+((r-e)/2)) := by clear * - ;omega
+  have f92 : (0 ≤ 310+(-g) ∨ 0 ≤ (-311)+g) := by clear * - ;omega
+  have f93 : (0 ≤ 4+(-(g/64)) ∨ 0 ≤ (-5)+(g/64)) := by clear * - ;omega
+  have f94 : (0 ≤ 213+(-r) ∨ 0 ≤ (-214)+r) := by clear * - ;omega
+  have f95 : (0 ≤ 127+(-((r-e)/2)) ∨ 0 ≤ (-128)+((r-e)/2)) := by clear * - ;omega
+  have f96 : (0 ≤ 385+(-g) ∨ 0 ≤ (-386)+g) := by clear * - ;omega
+  have f97 : (0 ≤ 128+(-((e+u)/4)) ∨ 0 ≤ (-129)+((e+u)/4)) := by clear * - ;omega
+  have f98 : (0 ≤ 6+(-(g/64)) ∨ 0 ≤ (-7)+(g/64)) := by clear * - ;omega
+  have f99 : (0 ≤ (-31)+(-y) ∨ 0 ≤ 30+y) := by clear * - ;omega
+  have f100 : (0 ≤ 221+(-((r-e)/2)) ∨ 0 ≤ (-222)+((r-e)/2)) := by clear * - ;omega
+  have f101 : (0 ≤ 667+(-g) ∨ 0 ≤ (-668)+g) := by clear * - ;omega
+  have f102 : (0 ≤ 10+(-(g/64)) ∨ 0 ≤ (-11)+(g/64)) := by clear * - ;omega
+  have f103 : (0 ≤ 85+(-r) ∨ 0 ≤ (-86)+r) := by clear * - ;omega
+  have f104 : (0 ≤ 42+(-((e+u)/4)) ∨ 0 ≤ (-43)+((e+u)/4)) := by clear * - ;omega
+  have f105 : (0 ≤ (-21)+(-y) ∨ 0 ≤ 20+y) := by clear * - ;omega
+  have f106 : (0 ≤ 169+(-(u/2)) ∨ 0 ≤ (-170)+(u/2)) := by clear * - ;omega
+  have f107 : (0 ≤ 85+(-((r-e)/2)) ∨ 0 ≤ (-86)+((r-e)/2)) := by clear * - ;omega
+  have f108 : (0 ≤ 172+(-k) ∨ 0 ≤ (-173)+k) := by clear * - ;omega
+  have f109 : (0 ≤ 3+(-(h/16)) ∨ 0 ≤ (-4)+(h/16)) := by clear * - ;omega
+  have f110 : (0 ≤ (-42)+(-y) ∨ 0 ≤ 41+y) := by clear * - ;omega
+  have f111 : (0 ≤ 342+(-k) ∨ 0 ≤ (-343)+k) := by clear * - ;omega
+  have f112 : (0 ≤ 170+(-((r-e)/2)) ∨ 0 ≤ (-171)+((r-e)/2)) := by clear * - ;omega
+  have f113 : (0 ≤ 341+(-(u/2)) ∨ 0 ≤ (-342)+(u/2)) := by clear * - ;omega
+  have f114 : (0 ≤ 512+(-c) ∨ 0 ≤ (-513)+c) := by clear * - ;omega
+  have f115 : (0 ≤ 512+(-g) ∨ 0 ≤ (-513)+g) := by clear * - ;omega
+  have f116 : (0 ≤ 341+(-((e+u)/2)) ∨ 0 ≤ (-342)+((e+u)/2)) := by clear * - ;omega
+  have f117 : (0 ≤ 64+(-h) ∨ 0 ≤ (-65)+h) := by clear * - ;omega
+  have f118 : (0 ≤ 172+(-((r-e)/2)) ∨ 0 ≤ (-173)+((r-e)/2)) := by clear * - ;omega
+  have f119 : (0 ≤ 8+(-(g/64)) ∨ 0 ≤ (-9)+(g/64)) := by clear * - ;omega
+  have f120 : (0 ≤ 4+(-(h/16)) ∨ 0 ≤ (-5)+(h/16)) := by clear * - ;omega
+  have f121 : (0 ≤ 3+(10)*(h/16)+g+(2)*h+(-2)*r+(2)*v ∨ 0 ≤ (-4)+(-10)*(h/16)+(-g)+(-2)*h+(2)*r+(-2)*v) := by clear * - ;omega
+  have f122 : (0 ≤ 468+(-(u/2)) ∨ 0 ≤ (-469)+(u/2)) := by clear * - ;omega
+  have f123 : (0 ≤ 939+(-w) ∨ 0 ≤ (-940)+w) := by clear * - ;omega
+  have f124 : (0 ≤ 705+(-g) ∨ 0 ≤ (-706)+g) := by clear * - ;omega
+  have f125 : (0 ≤ 88+(-h) ∨ 0 ≤ (-89)+h) := by clear * - ;omega
+  have f126 : (0 ≤ 5+(-(h/16)) ∨ 0 ≤ (-6)+(h/16)) := by clear * - ;omega
+  have f127 : (0 ≤ 255+(-(u/4)) ∨ 0 ≤ (-256)+(u/4)) := by clear * - ;omega
+  have f128 : (0 ≤ (-1)+(-((e+u)/2))+b+(-i)+(-k)+u+(2)*v ∨ 0 ≤ ((e+u)/2)+(-b)+i+k+(-u)+(-2)*v) := by clear * - ;omega
+  have f129 : (0 ≤ (-1)+(2)*(u/4)+(-(u/2)) ∨ 0 ≤ (-2)*(u/4)+(u/2)) := by clear * - ;omega
+  have f130 : (0 ≤ 512+(-((e+u)/2)) ∨ 0 ≤ (-513)+((e+u)/2)) := by clear * - ;omega
+  have f131 : (0 ≤ 256+(-((e+u)/4)) ∨ 0 ≤ (-257)+((e+u)/4)) := by clear * - ;omega
+  have f132 : (0 ≤ (-1)+((e+u)/4)+(-(u/4)) ∨ 0 ≤ (-((e+u)/4))+(u/4)) := by clear * - ;omega
+  have f133 : (0 ≤ 96+(-h) ∨ 0 ≤ (-97)+h) := by clear * - ;omega
+  have f134 : (0 ≤ 6+(-(h/16)) ∨ 0 ≤ (-7)+(h/16)) := by clear * - ;omega
+  have f135 : (0 ≤ 597+(-k) ∨ 0 ≤ (-598)+k) := by clear * - ;omega
+  have f136 : (0 ≤ 1195+(-u) ∨ 0 ≤ (-1196)+u) := by clear * - ;omega
+  have f137 : (0 ≤ 597+(-D)+(u/2)+(-u) ∨ 0 ≤ (-598)+D+(-(u/2))+u) := by clear * - ;omega
+  have f138 : (0 ≤ 14+(-(g/64)) ∨ 0 ≤ (-15)+(g/64)) := by clear * - ;omega
+  have f139 : (0 ≤ 7+(-(h/16)) ∨ 0 ≤ (-8)+(h/16)) := by clear * - ;omega
+  have f140 : (0 ≤ 682+(-((e+u)/2)) ∨ 0 ≤ (-683)+((e+u)/2)) := by clear * - ;omega
+  have f141 : (0 ≤ 341+(-((e+u)/4)) ∨ 0 ≤ (-342)+((e+u)/4)) := by clear * - ;omega
+  have f142 : (0 ≤ 342+(-((r-e)/2)) ∨ 0 ≤ (-343)+((r-e)/2)) := by clear * - ;omega
+  have f143 : (0 ≤ 342+(-((e+u)/4)) ∨ 0 ≤ (-343)+((e+u)/4)) := by clear * - ;omega
+  have f144 : (0 ≤ (u/2)+b+(-i)+(-k)+(2)*v ∨ 0 ≤ (-1)+(-(u/2))+(-b)+i+k+(-2)*v) := by clear * - ;omega
+  have f145 : (0 ≤ 851+(-u) ∨ 0 ≤ (-852)+u) := by clear * - ;omega
+  have f146 : (0 ≤ 425+(-(u/2)) ∨ 0 ≤ (-426)+(u/2)) := by clear * - ;omega
+  have f147 : (0 ≤ 212+(-(u/4)) ∨ 0 ≤ (-213)+(u/4)) := by clear * - ;omega
+  have f148 : (0 ≤ 510+(-(u/2)) ∨ 0 ≤ (-511)+(u/2)) := by clear * - ;omega
+  have f149 : (0 ≤ 1023+(-w) ∨ 0 ≤ (-1024)+w) := by clear * - ;omega
+  have f150 : (0 ≤ 298+(-((r-e)/2)) ∨ 0 ≤ (-299)+((r-e)/2)) := by clear * - ;omega
+  have f151 : (0 ≤ 1024+(-c) ∨ 0 ≤ (-1025)+c) := by clear * - ;omega
+  have f152 : (0 ≤ 1024+(-g) ∨ 0 ≤ (-1025)+g) := by clear * - ;omega
+  have f153 : (0 ≤ 1366+(-w) ∨ 0 ≤ (-1367)+w) := by clear * - ;omega
+  have f154 : (0 ≤ 128+(-h) ∨ 0 ≤ (-129)+h) := by clear * - ;omega
+  have f155 : (0 ≤ 343+(-(u/4)) ∨ 0 ≤ (-344)+(u/4)) := by clear * - ;omega
+  have f156 : (0 ≤ 1377+(-w) ∨ 0 ≤ (-1378)+w) := by clear * - ;omega
+  have f157 : (0 ≤ 129+(-h) ∨ 0 ≤ (-130)+h) := by clear * - ;omega
+  have f158 : (0 ≤ 113+(g/64)+(-h) ∨ 0 ≤ (-114)+(-(g/64))+h) := by clear * - ;omega
+  have f159 : (0 ≤ 693+(-(u/2)) ∨ 0 ≤ (-694)+(u/2)) := by clear * - ;omega
+  have f160 : (0 ≤ 346+((e+u)/4)+(-(u/2)) ∨ 0 ≤ (-347)+(-((e+u)/4))+(u/2)) := by clear * - ;omega
+  have f161 : (0 ≤ 1042+(-c) ∨ 0 ≤ (-1043)+c) := by clear * - ;omega
+  have f162 : (0 ≤ 1042+(-g) ∨ 0 ≤ (-1043)+g) := by clear * - ;omega
+  have f163 : (0 ≤ 16+(-(g/64)) ∨ 0 ≤ (-17)+(g/64)) := by clear * - ;omega
+  have f164 : (0 ≤ 8+(15)*(h/16)+(-h) ∨ 0 ≤ (-9)+(-15)*(h/16)+h) := by clear * - ;omega
+  have f165 : (0 ≤ 384+(-((e+u)/4)) ∨ 0 ≤ (-385)+((e+u)/4)) := by clear * - ;omega
+  have f166 : (0 ≤ (-97)+(-y) ∨ 0 ≤ 96+y) := by clear * - ;omega
+  have f167 : (0 ≤ 1153+(-c) ∨ 0 ≤ (-1154)+c) := by clear * - ;omega
+  have f168 : (0 ≤ 1153+(-g) ∨ 0 ≤ (-1154)+g) := by clear * - ;omega
+  have f169 : (0 ≤ 385+(-((r-e)/2))+(-e)+(-i) ∨ 0 ≤ (-386)+((r-e)/2)+e+i) := by clear * - ;omega
+  have f170 : (0 ≤ 144+(-h) ∨ 0 ≤ (-145)+h) := by clear * - ;omega
+  have f171 : (0 ≤ 9+(-(h/16)) ∨ 0 ≤ (-10)+(h/16)) := by clear * - ;omega
+  have f172 : (0 ≤ 3+(5)*(h/16)+(5)*h+(-r)+v ∨ 0 ≤ (-4)+(-5)*(h/16)+(-5)*h+r+(-v)) := by clear * - ;omega
+  have f173 : (0 ≤ 42+(-((r-e)/2)) ∨ 0 ≤ (-43)+((r-e)/2)) := by clear * - ;omega
+  have f174 : (0 ≤ 255+(-((r-e)/2)) ∨ 0 ≤ (-256)+((r-e)/2)) := by clear * - ;omega
+  have f175 : (0 ≤ 2+(-((r-e)/2))+(5)*(h/16)+g+(5)*h+(-2)*r+(3)*v ∨ 0 ≤ (-3)+((r-e)/2)+(-5)*(h/16)+(-g)+(-5)*h+(2)*r+(-3)*v) := by clear * - ;omega
   exact certzhL (pZB 11 (pZB 5 (pZB 2 (pZB 1 (pZL (a/2)) (pZL D)) (pZB 3 (pZL (g/64)) (pZB 4 (pZL ((e+u)/2)) (pZL ((r-e)/2))))) (pZB 8 (pZB 6 (pZL (h/16)) (pZB 7 (pZL ((e+u)/4)) (pZL (u/4)))) (pZB 9 (pZL (u/2)) (pZB 10 (pZL a) (pZL b))))) (pZB 17 (pZB 14 (pZB 12 (pZL c) (pZB 13 (pZL e) (pZL g))) (pZB 15 (pZL h) (pZB 16 (pZL i) (pZL k)))) (pZB 20 (pZB 18 (pZL r) (pZB 19 (pZL u) (pZL v))) (pZB 21 (pZL w) (pZB 22 (pZL y) (pZL z)))))) ⟨⟨⟨⟨⟨⟨⟨f0,f1⟩,⟨f2,⟨f3,f4⟩⟩⟩,⟨⟨f5,⟨f6,f7⟩⟩,⟨f8,⟨f9,f10⟩⟩⟩⟩,⟨⟨⟨f11,f12⟩,⟨f13,⟨f14,f15⟩⟩⟩,⟨⟨f16,⟨f17,f18⟩⟩,⟨f19,⟨f20,f21⟩⟩⟩⟩⟩,⟨⟨⟨⟨f22,f23⟩,⟨f24,⟨f25,f26⟩⟩⟩,⟨⟨f27,⟨f28,f29⟩⟩,⟨f30,⟨f31,f32⟩⟩⟩⟩,⟨⟨⟨f33,f34⟩,⟨f35,⟨f36,f37⟩⟩⟩,⟨⟨f38,⟨f39,f40⟩⟩,⟨f41,⟨f42,f43⟩⟩⟩⟩⟩⟩,⟨⟨⟨⟨⟨f44,f45⟩,⟨f46,⟨f47,f48⟩⟩⟩,⟨⟨f49,⟨f50,f51⟩⟩,⟨f52,⟨f53,f54⟩⟩⟩⟩,⟨⟨⟨f55,f56⟩,⟨f57,⟨f58,f59⟩⟩⟩,⟨⟨f60,⟨f61,f62⟩⟩,⟨f63,⟨f64,f65⟩⟩⟩⟩⟩,⟨⟨⟨⟨f66,f67⟩,⟨f68,⟨f69,f70⟩⟩⟩,⟨⟨f71,⟨f72,f73⟩⟩,⟨f74,⟨f75,f76⟩⟩⟩⟩,⟨⟨⟨f77,f78⟩,⟨f79,⟨f80,f81⟩⟩⟩,⟨⟨f82,⟨f83,f84⟩⟩,⟨f85,⟨f86,f87⟩⟩⟩⟩⟩⟩⟩,⟨⟨⟨⟨⟨⟨f88,f89⟩,⟨f90,⟨f91,f92⟩⟩⟩,⟨⟨f93,⟨f94,f95⟩⟩,⟨f96,⟨f97,f98⟩⟩⟩⟩,⟨⟨⟨f99,f100⟩,⟨f101,⟨f102,f103⟩⟩⟩,⟨⟨f104,⟨f105,f106⟩⟩,⟨f107,⟨f108,f109⟩⟩⟩⟩⟩,⟨⟨⟨⟨f110,f111⟩,⟨f112,⟨f113,f114⟩⟩⟩,⟨⟨f115,⟨f116,f117⟩⟩,⟨f118,⟨f119,f120⟩⟩⟩⟩,⟨⟨⟨f121,f122⟩,⟨f123,⟨f124,f125⟩⟩⟩,⟨⟨f126,⟨f127,f128⟩⟩,⟨f129,⟨f130,f131⟩⟩⟩⟩⟩⟩,⟨⟨⟨⟨⟨f132,f133⟩,⟨f134,⟨f135,f136⟩⟩⟩,⟨⟨f137,⟨f138,f139⟩⟩,⟨f140,⟨f141,f142⟩⟩⟩⟩,⟨⟨⟨f143,f144⟩,⟨f145,⟨f146,f147⟩⟩⟩,⟨⟨f148,⟨f149,f150⟩⟩,⟨f151,⟨f152,f153⟩⟩⟩⟩⟩,⟨⟨⟨⟨f154,f155⟩,⟨f156,⟨f157,f158⟩⟩⟩,⟨⟨f159,⟨f160,f161⟩⟩,⟨f162,⟨f163,f164⟩⟩⟩⟩,⟨⟨⟨f165,f166⟩,⟨f167,⟨f168,f169⟩⟩⟩,⟨⟨f170,⟨f171,f172⟩⟩,⟨f173,⟨f174,f175⟩⟩⟩⟩⟩⟩⟩⟩
 private def tblu3aA:=(pZB 31 (pZB 15 (pZB 7 (pZB 3 (pZB 1 nPAP (pZB 2 nPAC (pZL (pZQ (pZA nPV nPC))))) (pZB 5 (pZB 4 nPAg (pZL (pZQ (pZA (pZA nPL nPF) nPm)))) (pZB 6 nPAA (pZL (pZQ nPCL))))) (pZB 11 (pZB 9 (pZB 8 (pZL (pZQ (pZA (pZA nP0 nPd) nPP))) (pZL (pZQ (pZA (pZA nP6 nPQ) nPJ)))) (pZB 10 nPAO (pZL (pZQ (pZA nPC nPD))))) (pZB 13 (pZB 12 (pZL (pZQ (pZA (pZA nPE4 nPBr) nPc))) nP9) (pZB 14 nPB1 nPE5)))) (pZB 23 (pZB 19 (pZB 17 (pZB 16 (pZL (pZQ (pZA (pZC (-8) 8) nPg))) (pZL (pZQ (pZA (pZC (8) 8) nPh)))) (pZB 18 (pZL (pZQ (pZA (pZA (pZA (pZA nPI nPP) nPBc) nPc) nPh))) (pZL (pZQ (pZA (pZA (pZA (pZA nPD nPJ) nPB2) nPi) nPg))))) (pZB 21 (pZB 20 nPA0 (pZL (pZQ (pZA (pZA nPr nPAX) nPO)))) (pZB 22 (pZL (pZQ (pZA nPAX nPO))) (pZL (pZQ (pZA nPDx nPN)))))) (pZB 27 (pZB 25 (pZB 24 nPDp (pZL (pZQ (pZA (pZA nPj nPBu) nPN)))) (pZB 26 nPBR (pZL (pZO (pZQ (pZA (pZA (pZA nPX nPBn) nPD) nPBd)) (pZQ (pZA (pZA nPBQ nPJ) nPBd)))))) (pZB 29 (pZB 28 (pZL (pZO (pZQ (pZA (pZA nPAb nPP) nPCy)) (pZQ (pZA (pZA (pZA nPCz nPC) nPP) nPc)))) nPAN) (pZB 30 (pZL nPBz) (pZL (pZO nPBb (pZQ nPC0)))))))) (pZB 47 (pZB 39 (pZB 35 (pZB 33 (pZB 32 (pZL (pZO nPBb (pZQ nPc))) (pZL (pZQ (pZA (pZA nPA7 nPQ) nPN)))) (pZB 34 (pZL (pZQ (pZA (pZA nPC1 nPd) nPO))) (pZL (pZQ (pZA nPe nPH))))) (pZB 37 (pZB 36 (pZL (pZQ (pZA (pZA (pZA nPA7 nPQ) nPH) nPN))) (pZL (pZQ (pZA nPe nPA)))) (pZB 38 (pZL (pZO (pZQ (pZA (pZA nPB nPBt) nPO)) (pZQ nPA))) (pZL (pZO (pZQ (pZA (pZA nPe nPBu) nPN)) (pZQ (pZA nPL nPA))))))) (pZB 43 (pZB 41 (pZB 40 (pZL (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPDy (pZC (-736) 3)) (pZC (243) 10)) (pZC (236) 11)) (pZC (168) 12)) (pZC (-162) 13)) (pZC (-852) 14)) (pZC (-287) 15)) (pZC (-217) 16)) (pZC (-35) 17)) (pZC (597) 19)) (pZC (143) 20)) (pZC (-54) 21)))) nPAT) (pZB 42 nPAd (pZL nPDz))) (pZB 45 (pZB 44 nPAo (pZL nPD0)) (pZB 46 nPq nPB3)))) (pZB 55 (pZB 51 (pZB 49 (pZB 48 nPBS (pZL nPD3)) (pZB 50 (pZL (pZO (pZQ (pZA (pZA (pZA nPCn nPBo) nPN) nPg)) (pZQ (pZA (pZA (pZA nPb nPCN) nPO) nPh)))) nPA6)) (pZB 53 (pZB 52 (pZL nPCt) nPE6) (pZB 54 (pZL (pZO (pZQ (pZA nPB nPc)) (pZQ nPi))) nPBx))) (pZB 59 (pZB 57 (pZB 56 nPB4 nPAU) (pZB 58 nPCQ nPBD)) (pZB 61 (pZB 60 (pZL nPC3) (pZL (pZO (pZQ (pZA (pZK 10) nPh)) (pZQ (pZA nPB0 nPg))))) (pZB 62 (pZL nPC4) nPAe))))))
 private def bKC:=tree85 WD (fun _=>((fun t=>jI (t%268435456) (t >>> 28)) 0)) (fun i=>[((fun t=>jI (t%268435456) (t >>> 28))),(WS 13 3),(WS 15 3)].getD i ((fun t=>jI (t%268435456) (t >>> 28)))) ((fun t=>jI (t%268435456) (t >>> 28))) 6 1 2
@@ -888,507 +884,268 @@ theorem xu3a74
  ·have sm:=msm g0
   have thr:=mth g0
   simp only [g0,lt_self_iff_false,if_false] at bad
-  have f0 : 0 ≤ i := by (om955 ii)
-  have f1 : 0 ≤ b := by (om955 bn)
-  have f2 : 0 ≤ (-b)+i := by (om955 bi)
-  have f3 : 0 ≤ v := by (om955 vn)
-  have f4 : 0 ≤ 1+(-i)+(-v) := by (om955 iv)
-  have f5 : 0 ≤ e := by (om955 en)
-  have f6 : 0 ≤ 1+(-e) := by (om955 eu)
-  have f7 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by (om955 er)
-  have f8 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by (om955 er)
-  have f9 : 0 ≤ r := by (om955 rn)
-  have f10 : 0 ≤ i+k := by (om955 ki)
-  have f11 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by (om955 so)
-  have f12 : 0 ≤ a := by (om955 an)
-  have f13 : 0 ≤ z := by (om955 zn)
-  have f14 : 0 ≤ (8)*(g/8)+(-g) := by (om955 gd)
-  have f15 : 0 ≤ (-8)*(z/8)+z := by (om955 zd)
-  have f16 : 0 ≤ (8)*(z/8)+(-z) := by (om955 zd)
-  have f17 : 0 ≤ (-k)+r+(2)*u+(-w)+(-z) := by (om955 ord)
-  have f18 : 0 ≤ k+(-r)+(-2)*u+w+z := by (om955 ord)
-  have f19 : 0 ≤ 1+D := by (om955 lo)
-  have f20 : 0 ≤ D+(-2)*(u/2)+u := by (om955 lo)
-  have f21 : 0 ≤ (-2)*(u/2)+u := by (om955)
-  have f22 : 0 ≤ 1+(2)*(u/2)+(-u) := by (om955)
-  have f23 : 0 ≤ 1+(2)*(a/2)+(-a) := by (om955)
-  have f24 : 0 ≤ 3+(4)*(u/4)+(-u) := by (om955)
-  have f25 : 0 ≤ 1+(-(g/8))+(2)*(g/16) := by (om955 gd)
-  have f26 : (0 ≤ (-a)+(-2)*g+k+(2)*w ∨ 0 ≤ (2)*k+(-r)+(2)*w) := by (om955 sh)
-  have f27 : (0 ≤ (2)*i+r+(-2)*w ∨ 0 ≤ (-e)+g+i+r+(-w)) := by (om955 sp)
-  have f28 : 0 ≤ g := by (om955 g0)
-  have f29 : 0 ≤ (-g) := by (om955 g0)
-  have f30 : (0 ≤ (-v) ∨ 0 ≤ (-2)+r) := by (om955 z3 ii vn iv)
-  have f31 : (0 ≤ (-v) ∨ 0 ≤ (-w)) := by (om955 z3 ii vn iv)
-  have f32 : 0 ≤ (-4)*((e-u)/4)+e+(-u) := by (om955)
-  have f33 : 0 ≤ 3+(4)*((e-u)/4)+(-e)+u := by (om955)
-  have f34 : 0 ≤ 2+tw := by (om955 tl)
-  have f35 : 0 ≤ (-4)*((e-u)/4)+e+tw+(-u) := by (om955 tc)
-  have f36 : 0 ≤ 2+ht := by (om955 hl)
+  have f0 : 0 ≤ i := by clear * - ii;omega
+  have f1 : 0 ≤ b := by clear * - bn;omega
+  have f2 : 0 ≤ (-b)+i := by clear * - bi;omega
+  have f3 : 0 ≤ v := by clear * - vn;omega
+  have f4 : 0 ≤ 1+(-i)+(-v) := by clear * - iv;omega
+  have f5 : 0 ≤ e := by clear * - en;omega
+  have f6 : 0 ≤ 1+(-e) := by clear * - eu;omega
+  have f7 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by clear * - er;omega
+  have f8 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by clear * - er;omega
+  have f9 : 0 ≤ r := by clear * - rn;omega
+  have f10 : 0 ≤ i+k := by clear * - ki;omega
+  have f11 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+  have f12 : 0 ≤ a := by clear * - an;omega
+  have f13 : 0 ≤ z := by clear * - zn;omega
+  have f14 : 0 ≤ (8)*(g/8)+(-g) := by clear * - gd;omega
+  have f15 : 0 ≤ (-8)*(z/8)+z := by clear * - zd;omega
+  have f16 : 0 ≤ (8)*(z/8)+(-z) := by clear * - zd;omega
+  have f17 : 0 ≤ (-k)+r+(2)*u+(-w)+(-z) := by clear * - ord;omega
+  have f18 : 0 ≤ k+(-r)+(-2)*u+w+z := by clear * - ord;omega
+  have f19 : 0 ≤ 1+D := by clear * - lo;omega
+  have f20 : 0 ≤ D+(-2)*(u/2)+u := by clear * - lo;omega
+  have f21 : 0 ≤ (-2)*(u/2)+u := by clear * - ;omega
+  have f22 : 0 ≤ 1+(2)*(u/2)+(-u) := by clear * - ;omega
+  have f23 : 0 ≤ 1+(2)*(a/2)+(-a) := by clear * - ;omega
+  have f24 : 0 ≤ 3+(4)*(u/4)+(-u) := by clear * - ;omega
+  have f25 : 0 ≤ 1+(-(g/8))+(2)*(g/16) := by clear * - gd;omega
+  have f26 : (0 ≤ (-a)+(-2)*g+k+(2)*w ∨ 0 ≤ (2)*k+(-r)+(2)*w) := by clear * - sh;omega
+  have f27 : (0 ≤ (2)*i+r+(-2)*w ∨ 0 ≤ (-e)+g+i+r+(-w)) := by clear * - sp;omega
+  have f28 : 0 ≤ g := by clear * - g0;omega
+  have f29 : 0 ≤ (-g) := by clear * - g0;omega
+  have f30 : (0 ≤ (-v) ∨ 0 ≤ (-2)+r) := by clear * - z3 ii vn iv;omega
+  have f31 : (0 ≤ (-v) ∨ 0 ≤ (-w)) := by clear * - z3 ii vn iv;omega
+  have f32 : 0 ≤ (-4)*((e-u)/4)+e+(-u) := by clear * - ;omega
+  have f33 : 0 ≤ 3+(4)*((e-u)/4)+(-e)+u := by clear * - ;omega
+  have f34 : 0 ≤ 2+tw := by clear * - tl;omega
+  have f35 : 0 ≤ (-4)*((e-u)/4)+e+tw+(-u) := by clear * - tc;omega
+  have f36 : 0 ≤ 2+ht := by clear * - hl;omega
   have f37 : (0 ≤ (-1)+(-4)*(u/4)+u ∨ 0 ≤ ht) := by clear * - h0 g0;first | omega | (by_contra! tmp;have a0:=h0 (by omega) (by omega);omega)
   have f38 : (0 ≤ 2+(4)*(u/4)+(-u) ∨ 0 ≤ 1+ht) := by clear * - hh3 g0;first | omega | (by_contra! tmp;have a0:=hh3 (by omega) (by omega);omega)
-  have f39 : 0 ≤ (-1)+(-10)*(a/2)+(-180)*D+(-736)*(g/16)+(243)*b+(236)*e+(168)*g+(-162)*ht+(-852)*i+(-287)*k+(-217)*r+(-35)*tw+(597)*v+(143)*w+(-54)*z := by (om955 bad g0)
-  have f40 : (0 ≤ (-1)+(-((r-e)/2)) ∨ 0 ≤ ((r-e)/2)) := by (om955)
-  have f41 : (0 ≤ (-1)+(-D) ∨ 0 ≤ D) := by (om955)
-  have f42 : (0 ≤ (-1)+(-(u/2)) ∨ 0 ≤ (u/2)) := by (om955)
-  have f43 : (0 ≤ (-1)+(-(g/16)) ∨ 0 ≤ (g/16)) := by (om955)
-  have f44 : (0 ≤ 1+(-z) ∨ 0 ≤ (-2)+z) := by (om955)
-  have f45 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := by (om955)
-  have f46 : (0 ≤ (-1)+(-(u/4)) ∨ 0 ≤ (u/4)) := by (om955)
-  have f47 : (0 ≤ (-(z/8)) ∨ 0 ≤ (-1)+(z/8)) := by (om955)
-  have f48 : (0 ≤ (-w) ∨ 0 ≤ (-1)+w) := by (om955)
-  have f49 : (0 ≤ (-1)+(-((r-e)/2))+(-4)*(z/8)+(-u)+z ∨ 0 ≤ ((r-e)/2)+(4)*(z/8)+u+(-z)) := by (om955)
-  have f50 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := by (om955)
-  have f51 : (0 ≤ (-v) ∨ 0 ≤ (-1)+v) := by (om955)
-  have f52 : (0 ≤ 1+(-k) ∨ 0 ≤ (-2)+k) := by (om955)
-  have f53 : (0 ≤ (-1)+(-w) ∨ 0 ≤ w) := by (om955)
-  have f54 : (0 ≤ (-k) ∨ 0 ≤ (-1)+k) := by (om955)
-  have f55 : (0 ≤ (-r) ∨ 0 ≤ (-1)+r) := by (om955)
-  have f56 : (0 ≤ (-b) ∨ 0 ≤ (-1)+b) := by (om955)
-  have f57 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := by (om955)
-  have f58 : (0 ≤ (-(u/4)) ∨ 0 ≤ (-1)+(u/4)) := by (om955)
-  have f59 : (0 ≤ (-2)+(-((e-u)/4)) ∨ 0 ≤ 1+((e-u)/4)) := by (om955)
-  have f60 : (0 ≤ 10+(-z) ∨ 0 ≤ (-11)+z) := by (om955)
-  have f61 : (0 ≤ 1+(-(z/8)) ∨ 0 ≤ (-2)+(z/8)) := by (om955)
-  have f62 : (0 ≤ (-1)+(-((e-u)/4)) ∨ 0 ≤ ((e-u)/4)) := by (om955)
+  have f39 : 0 ≤ (-1)+(-10)*(a/2)+(-180)*D+(-736)*(g/16)+(243)*b+(236)*e+(168)*g+(-162)*ht+(-852)*i+(-287)*k+(-217)*r+(-35)*tw+(597)*v+(143)*w+(-54)*z := by clear * - bad g0;omega
+  have f40 : (0 ≤ (-1)+(-((r-e)/2)) ∨ 0 ≤ ((r-e)/2)) := by clear * - ;omega
+  have f41 : (0 ≤ (-1)+(-D) ∨ 0 ≤ D) := by clear * - ;omega
+  have f42 : (0 ≤ (-1)+(-(u/2)) ∨ 0 ≤ (u/2)) := by clear * - ;omega
+  have f43 : (0 ≤ (-1)+(-(g/16)) ∨ 0 ≤ (g/16)) := by clear * - ;omega
+  have f44 : (0 ≤ 1+(-z) ∨ 0 ≤ (-2)+z) := by clear * - ;omega
+  have f45 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := by clear * - ;omega
+  have f46 : (0 ≤ (-1)+(-(u/4)) ∨ 0 ≤ (u/4)) := by clear * - ;omega
+  have f47 : (0 ≤ (-(z/8)) ∨ 0 ≤ (-1)+(z/8)) := by clear * - ;omega
+  have f48 : (0 ≤ (-w) ∨ 0 ≤ (-1)+w) := by clear * - ;omega
+  have f49 : (0 ≤ (-1)+(-((r-e)/2))+(-4)*(z/8)+(-u)+z ∨ 0 ≤ ((r-e)/2)+(4)*(z/8)+u+(-z)) := by clear * - ;omega
+  have f50 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := by clear * - ;omega
+  have f51 : (0 ≤ (-v) ∨ 0 ≤ (-1)+v) := by clear * - ;omega
+  have f52 : (0 ≤ 1+(-k) ∨ 0 ≤ (-2)+k) := by clear * - ;omega
+  have f53 : (0 ≤ (-1)+(-w) ∨ 0 ≤ w) := by clear * - ;omega
+  have f54 : (0 ≤ (-k) ∨ 0 ≤ (-1)+k) := by clear * - ;omega
+  have f55 : (0 ≤ (-r) ∨ 0 ≤ (-1)+r) := by clear * - ;omega
+  have f56 : (0 ≤ (-b) ∨ 0 ≤ (-1)+b) := by clear * - ;omega
+  have f57 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := by clear * - ;omega
+  have f58 : (0 ≤ (-(u/4)) ∨ 0 ≤ (-1)+(u/4)) := by clear * - ;omega
+  have f59 : (0 ≤ (-2)+(-((e-u)/4)) ∨ 0 ≤ 1+((e-u)/4)) := by clear * - ;omega
+  have f60 : (0 ≤ 10+(-z) ∨ 0 ≤ (-11)+z) := by clear * - ;omega
+  have f61 : (0 ≤ 1+(-(z/8)) ∨ 0 ≤ (-2)+(z/8)) := by clear * - ;omega
+  have f62 : (0 ≤ (-1)+(-((e-u)/4)) ∨ 0 ≤ ((e-u)/4)) := by clear * - ;omega
   exact certu3aA (pZB 11 (pZB 5 (pZB 2 (pZB 1 (pZL (a/2)) (pZL D)) (pZB 3 (pZL (g/8)) (pZB 4 (pZL (g/16)) (pZL ((r-e)/2))))) (pZB 8 (pZB 6 (pZL ((e-u)/4)) (pZB 7 (pZL (u/4)) (pZL (u/2)))) (pZB 9 (pZL (z/8)) (pZB 10 (pZL a) (pZL b))))) (pZB 16 (pZB 13 (pZB 12 (pZL e) (pZL g)) (pZB 14 (pZL ht) (pZB 15 (pZL i) (pZL k)))) (pZB 19 (pZB 17 (pZL r) (pZB 18 (pZL tw) (pZL u))) (pZB 20 (pZL v) (pZB 21 (pZL w) (pZL z)))))) ⟨⟨⟨⟨⟨f0,⟨f1,f2⟩⟩,⟨⟨f3,f4⟩,⟨f5,f6⟩⟩⟩,⟨⟨⟨f7,f8⟩,⟨f9,f10⟩⟩,⟨⟨f11,f12⟩,⟨f13,f14⟩⟩⟩⟩,⟨⟨⟨⟨f15,f16⟩,⟨f17,f18⟩⟩,⟨⟨f19,f20⟩,⟨f21,f22⟩⟩⟩,⟨⟨⟨f23,f24⟩,⟨f25,f26⟩⟩,⟨⟨f27,f28⟩,⟨f29,f30⟩⟩⟩⟩⟩,⟨⟨⟨⟨⟨f31,f32⟩,⟨f33,f34⟩⟩,⟨⟨f35,f36⟩,⟨f37,f38⟩⟩⟩,⟨⟨⟨f39,f40⟩,⟨f41,f42⟩⟩,⟨⟨f43,f44⟩,⟨f45,f46⟩⟩⟩⟩,⟨⟨⟨⟨f47,f48⟩,⟨f49,f50⟩⟩,⟨⟨f51,f52⟩,⟨f53,f54⟩⟩⟩,⟨⟨⟨f55,f56⟩,⟨f57,f58⟩⟩,⟨⟨f59,f60⟩,⟨f61,f62⟩⟩⟩⟩⟩⟩
  ·simp only [if_pos (show 0<g by omega)] at bad
-  have f0 : 0 ≤ i := by (om955 ii)
-  have f1 : 0 ≤ b := by (om955 bn)
-  have f2 : 0 ≤ (-b)+i := by (om955 bi)
-  have f3 : 0 ≤ v := by (om955 vn)
-  have f4 : 0 ≤ 1+(-i)+(-v) := by (om955 iv)
-  have f5 : 0 ≤ 1+(-e) := by (om955 eu)
-  have f6 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by (om955 er)
-  have f7 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by (om955 er)
-  have f8 : 0 ≤ i+k := by (om955 ki)
-  have f9 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by (om955 so)
-  have f10 : 0 ≤ a := by (om955 an)
-  have f11 : 0 ≤ z := by (om955 zn)
-  have f12 : 0 ≤ (-8)*(g/8)+g := by (om955 gd)
-  have f13 : 0 ≤ (8)*(g/8)+(-g) := by (om955 gd)
-  have f14 : 0 ≤ (-k)+r+(2)*u+(-w)+(-z) := by (om955 ord)
-  have f15 : 0 ≤ k+(-r)+(-2)*u+w+z := by (om955 ord)
-  have f16 : 0 ≤ 1+D := by (om955 lo)
-  have f17 : 0 ≤ D+(-2)*(u/2)+u := by (om955 lo)
-  have f18 : 0 ≤ 1+(2)*(u/2)+(-u) := by (om955)
-  have f19 : 0 ≤ 1+(2)*(a/2)+(-a) := by (om955)
-  have f20 : 0 ≤ (-4)*(u/4)+u := by (om955)
-  have f21 : 0 ≤ 3+(4)*(u/4)+(-u) := by (om955)
-  have f22 : 0 ≤ 1+(-(g/8))+(2)*(g/16) := by (om955 gd)
-  have f23 : 0 ≤ (-8)+g := by (om955 ge gd)
-  have f24 : 0 ≤ (-1)+(g/8) := by (om955 ge gd)
-  have f25 : 0 ≤ (-z) := by (om955 zz)
+  have f0 : 0 ≤ i := by clear * - ii;omega
+  have f1 : 0 ≤ b := by clear * - bn;omega
+  have f2 : 0 ≤ (-b)+i := by clear * - bi;omega
+  have f3 : 0 ≤ v := by clear * - vn;omega
+  have f4 : 0 ≤ 1+(-i)+(-v) := by clear * - iv;omega
+  have f5 : 0 ≤ 1+(-e) := by clear * - eu;omega
+  have f6 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by clear * - er;omega
+  have f7 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by clear * - er;omega
+  have f8 : 0 ≤ i+k := by clear * - ki;omega
+  have f9 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+  have f10 : 0 ≤ a := by clear * - an;omega
+  have f11 : 0 ≤ z := by clear * - zn;omega
+  have f12 : 0 ≤ (-8)*(g/8)+g := by clear * - gd;omega
+  have f13 : 0 ≤ (8)*(g/8)+(-g) := by clear * - gd;omega
+  have f14 : 0 ≤ (-k)+r+(2)*u+(-w)+(-z) := by clear * - ord;omega
+  have f15 : 0 ≤ k+(-r)+(-2)*u+w+z := by clear * - ord;omega
+  have f16 : 0 ≤ 1+D := by clear * - lo;omega
+  have f17 : 0 ≤ D+(-2)*(u/2)+u := by clear * - lo;omega
+  have f18 : 0 ≤ 1+(2)*(u/2)+(-u) := by clear * - ;omega
+  have f19 : 0 ≤ 1+(2)*(a/2)+(-a) := by clear * - ;omega
+  have f20 : 0 ≤ (-4)*(u/4)+u := by clear * - ;omega
+  have f21 : 0 ≤ 3+(4)*(u/4)+(-u) := by clear * - ;omega
+  have f22 : 0 ≤ 1+(-(g/8))+(2)*(g/16) := by clear * - gd;omega
+  have f23 : 0 ≤ (-8)+g := by clear * - ge gd;omega
+  have f24 : 0 ≤ (-1)+(g/8) := by clear * - ge gd;omega
+  have f25 : 0 ≤ (-z) := by clear * - zz;omega
   have f26 : 0 ≤ e+(-v) := by clear * - ve iv ii en vn;first | omega | (by_contra! tmp;have a0:=ve (by omega);omega)
-  have f27 : 0 ≤ (-g)+r := by (om955 far)
-  have f28 : (0 ≤ (-2)*g+r+w ∨ 0 ≤ (-2)*g+i+r) := by (om955 far)
-  have f29 : 0 ≤ i+(2)*r+(-w) := by (om955 far)
-  have f30 : 0 ≤ (-4)*((e-u)/4)+e+(-u) := by (om955)
-  have f31 : 0 ≤ 3+(4)*((e-u)/4)+(-e)+u := by (om955)
-  have f32 : 0 ≤ 2+tw := by (om955 tl)
-  have f33 : 0 ≤ (-4)*((e-u)/4)+e+tw+(-u) := by (om955 tc)
-  have f34 : 0 ≤ 2+ht := by (om955 hl)
+  have f27 : 0 ≤ (-g)+r := by clear * - far;omega
+  have f28 : (0 ≤ (-2)*g+r+w ∨ 0 ≤ (-2)*g+i+r) := by clear * - far;omega
+  have f29 : 0 ≤ i+(2)*r+(-w) := by clear * - far;omega
+  have f30 : 0 ≤ (-4)*((e-u)/4)+e+(-u) := by clear * - ;omega
+  have f31 : 0 ≤ 3+(4)*((e-u)/4)+(-e)+u := by clear * - ;omega
+  have f32 : 0 ≤ 2+tw := by clear * - tl;omega
+  have f33 : 0 ≤ (-4)*((e-u)/4)+e+tw+(-u) := by clear * - tc;omega
+  have f34 : 0 ≤ 2+ht := by clear * - hl;omega
   have f35 : (0 ≤ 7+(-g) ∨ (0 ≤ (-9)+g ∨ (0 ≤ (-u) ∨ (0 ≤ (4)*(u/4)+(-u) ∨ (0 ≤ (-2)+(-4)*(u/4)+u ∨ 0 ≤ ht))))) := by clear * - hs;first | omega | (by_contra! tmp;have a0:=hs (by omega) (by omega) (by omega);omega)
-  have f36 : 0 ≤ (-1)+(-10)*(a/2)+(-180)*D+(-736)*(g/16)+(243)*b+(-23)*e+(168)*g+(-162)*ht+(-852)*i+(-287)*k+(-217)*r+(-35)*tw+(597)*v+(143)*w+(-54)*z := by (om955 bad ge)
-  have f37 : (0 ≤ (-b) ∨ 0 ≤ (-1)+b) := by (om955)
-  have f38 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := by (om955)
-  have f39 : (0 ≤ 7+(-w) ∨ 0 ≤ (-8)+w) := by (om955)
-  have f40 : (0 ≤ 4+(-((r-e)/2)) ∨ 0 ≤ (-5)+((r-e)/2)) := by (om955)
-  have f41 : (0 ≤ (-(u/2)) ∨ 0 ≤ (-1)+(u/2)) := by (om955)
-  have f42 : (0 ≤ 4+(-k) ∨ 0 ≤ (-5)+k) := by (om955)
-  have f43 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := by (om955)
-  have f44 : (0 ≤ (-1)+(-D) ∨ 0 ≤ D) := by (om955)
-  have f45 : (0 ≤ 1+(u/4)+(u/2)+(-u) ∨ 0 ≤ (-2)+(-(u/4))+(-(u/2))+u) := by (om955)
-  have f46 : (0 ≤ (-1)+(-tw) ∨ 0 ≤ tw) := by (om955)
-  have f47 : (0 ≤ (-2)+(-((e-u)/4)) ∨ 0 ≤ 1+((e-u)/4)) := by (om955)
-  have f48 : (0 ≤ (-(u/4)) ∨ 0 ≤ (-1)+(u/4)) := by (om955)
-  have f49 : (0 ≤ 1+(-(u/4))+b+(-i)+(-k)+(-r)+(2)*u ∨ 0 ≤ (-2)+(u/4)+(-b)+i+k+r+(-2)*u) := by (om955)
-  have f50 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := by (om955)
-  have f51 : (0 ≤ (-3)+(-((e-u)/4)) ∨ 0 ≤ 2+((e-u)/4)) := by (om955)
-  have f52 : (0 ≤ 7+(-k) ∨ 0 ≤ (-8)+k) := by (om955)
-  have f53 : (0 ≤ (-1)+(-2)*(u/4)+(-(u/2))+u ∨ 0 ≤ (2)*(u/4)+(u/2)+(-u)) := by (om955)
-  have f54 : (0 ≤ (-D)+(2)*(u/4)+(u/2)+(-u) ∨ 0 ≤ (-1)+D+(-2)*(u/4)+(-(u/2))+u) := by (om955)
-  have f55 : (0 ≤ 1+(-(u/4)) ∨ 0 ≤ (-2)+(u/4)) := by (om955)
-  have f56 : (0 ≤ 1+(-(g/8)) ∨ 0 ≤ (-2)+(g/8)) := by (om955)
-  have f57 : (0 ≤ 3+(-((r-e)/2))+(-e)+v ∨ 0 ≤ (-4)+((r-e)/2)+e+(-v)) := by (om955)
-  have f58 : (0 ≤ (-v) ∨ 0 ≤ (-1)+v) := by (om955)
-  have f59 : (0 ≤ 8+(-r) ∨ 0 ≤ (-9)+r) := by (om955)
-  have f60 : (0 ≤ (-5)+(-((r-e)/2))+r ∨ 0 ≤ 4+((r-e)/2)+(-r)) := by (om955)
+  have f36 : 0 ≤ (-1)+(-10)*(a/2)+(-180)*D+(-736)*(g/16)+(243)*b+(-23)*e+(168)*g+(-162)*ht+(-852)*i+(-287)*k+(-217)*r+(-35)*tw+(597)*v+(143)*w+(-54)*z := by clear * - bad ge;omega
+  have f37 : (0 ≤ (-b) ∨ 0 ≤ (-1)+b) := by clear * - ;omega
+  have f38 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := by clear * - ;omega
+  have f39 : (0 ≤ 7+(-w) ∨ 0 ≤ (-8)+w) := by clear * - ;omega
+  have f40 : (0 ≤ 4+(-((r-e)/2)) ∨ 0 ≤ (-5)+((r-e)/2)) := by clear * - ;omega
+  have f41 : (0 ≤ (-(u/2)) ∨ 0 ≤ (-1)+(u/2)) := by clear * - ;omega
+  have f42 : (0 ≤ 4+(-k) ∨ 0 ≤ (-5)+k) := by clear * - ;omega
+  have f43 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := by clear * - ;omega
+  have f44 : (0 ≤ (-1)+(-D) ∨ 0 ≤ D) := by clear * - ;omega
+  have f45 : (0 ≤ 1+(u/4)+(u/2)+(-u) ∨ 0 ≤ (-2)+(-(u/4))+(-(u/2))+u) := by clear * - ;omega
+  have f46 : (0 ≤ (-1)+(-tw) ∨ 0 ≤ tw) := by clear * - ;omega
+  have f47 : (0 ≤ (-2)+(-((e-u)/4)) ∨ 0 ≤ 1+((e-u)/4)) := by clear * - ;omega
+  have f48 : (0 ≤ (-(u/4)) ∨ 0 ≤ (-1)+(u/4)) := by clear * - ;omega
+  have f49 : (0 ≤ 1+(-(u/4))+b+(-i)+(-k)+(-r)+(2)*u ∨ 0 ≤ (-2)+(u/4)+(-b)+i+k+r+(-2)*u) := by clear * - ;omega
+  have f50 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := by clear * - ;omega
+  have f51 : (0 ≤ (-3)+(-((e-u)/4)) ∨ 0 ≤ 2+((e-u)/4)) := by clear * - ;omega
+  have f52 : (0 ≤ 7+(-k) ∨ 0 ≤ (-8)+k) := by clear * - ;omega
+  have f53 : (0 ≤ (-1)+(-2)*(u/4)+(-(u/2))+u ∨ 0 ≤ (2)*(u/4)+(u/2)+(-u)) := by clear * - ;omega
+  have f54 : (0 ≤ (-D)+(2)*(u/4)+(u/2)+(-u) ∨ 0 ≤ (-1)+D+(-2)*(u/4)+(-(u/2))+u) := by clear * - ;omega
+  have f55 : (0 ≤ 1+(-(u/4)) ∨ 0 ≤ (-2)+(u/4)) := by clear * - ;omega
+  have f56 : (0 ≤ 1+(-(g/8)) ∨ 0 ≤ (-2)+(g/8)) := by clear * - ;omega
+  have f57 : (0 ≤ 3+(-((r-e)/2))+(-e)+v ∨ 0 ≤ (-4)+((r-e)/2)+e+(-v)) := by clear * - ;omega
+  have f58 : (0 ≤ (-v) ∨ 0 ≤ (-1)+v) := by clear * - ;omega
+  have f59 : (0 ≤ 8+(-r) ∨ 0 ≤ (-9)+r) := by clear * - ;omega
+  have f60 : (0 ≤ (-5)+(-((r-e)/2))+r ∨ 0 ≤ 4+((r-e)/2)+(-r)) := by clear * - ;omega
   exact certu3aB (pZB 10 (pZB 5 (pZB 2 (pZB 1 (pZL (a/2)) (pZL D)) (pZB 3 (pZL (g/8)) (pZB 4 (pZL (g/16)) (pZL ((r-e)/2))))) (pZB 7 (pZB 6 (pZL ((e-u)/4)) (pZL (u/4))) (pZB 8 (pZL (u/2)) (pZB 9 (pZL a) (pZL b))))) (pZB 15 (pZB 12 (pZB 11 (pZL e) (pZL g)) (pZB 13 (pZL ht) (pZB 14 (pZL i) (pZL k)))) (pZB 18 (pZB 16 (pZL r) (pZB 17 (pZL tw) (pZL u))) (pZB 19 (pZL v) (pZB 20 (pZL w) (pZL z)))))) ⟨⟨⟨⟨⟨f0,⟨f1,f2⟩⟩,⟨⟨f3,f4⟩,⟨f5,f6⟩⟩⟩,⟨⟨⟨f7,f8⟩,⟨f9,f10⟩⟩,⟨⟨f11,f12⟩,⟨f13,f14⟩⟩⟩⟩,⟨⟨⟨f15,⟨f16,f17⟩⟩,⟨⟨f18,f19⟩,⟨f20,f21⟩⟩⟩,⟨⟨⟨f22,f23⟩,⟨f24,f25⟩⟩,⟨⟨f26,f27⟩,⟨f28,f29⟩⟩⟩⟩⟩,⟨⟨⟨⟨f30,⟨f31,f32⟩⟩,⟨⟨f33,f34⟩,⟨f35,f36⟩⟩⟩,⟨⟨⟨f37,f38⟩,⟨f39,f40⟩⟩,⟨⟨f41,f42⟩,⟨f43,f44⟩⟩⟩⟩,⟨⟨⟨⟨f45,f46⟩,⟨f47,f48⟩⟩,⟨⟨f49,f50⟩,⟨f51,f52⟩⟩⟩,⟨⟨⟨f53,f54⟩,⟨f55,f56⟩⟩,⟨⟨f57,f58⟩,⟨f59,f60⟩⟩⟩⟩⟩⟩
  ·have hn:=hn (by omega) (by omega)
   have tn:=tn (by omega) (by omega)
   simp only [if_pos (show 0<g by omega)] at bad
-  have f0 : 0 ≤ i := by (om955 ii)
-  have f1 : 0 ≤ (-b)+i := by (om955 bi)
-  have f2 : 0 ≤ v := by (om955 vn)
-  have f3 : 0 ≤ 1+(-i)+(-v) := by (om955 iv)
-  have f4 : 0 ≤ 1+(-e) := by (om955 eu)
-  have f5 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by (om955 er)
-  have f6 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by (om955 er)
-  have f7 : 0 ≤ r := by (om955 rn)
-  have f8 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by (om955 so)
-  have f9 : 0 ≤ a := by (om955 an)
-  have f10 : 0 ≤ z := by (om955 zn)
-  have f11 : 0 ≤ (-8)*(g/8)+g := by (om955 gd)
-  have f12 : 0 ≤ (8)*(g/8)+(-g) := by (om955 gd)
-  have f13 : 0 ≤ (-k)+r+(2)*u+(-w)+(-z) := by (om955 ord)
-  have f14 : 0 ≤ k+(-r)+(-2)*u+w+z := by (om955 ord)
-  have f15 : 0 ≤ 1+(2)*(a/2)+(-a) := by (om955)
-  have f16 : 0 ≤ 1+(-(g/8))+(2)*(g/16) := by (om955 gd)
-  have f17 : 0 ≤ (-8)+g := by (om955 ge gd)
-  have f18 : 0 ≤ (-1)+(g/8) := by (om955 ge gd)
+  have f0 : 0 ≤ i := by clear * - ii;omega
+  have f1 : 0 ≤ (-b)+i := by clear * - bi;omega
+  have f2 : 0 ≤ v := by clear * - vn;omega
+  have f3 : 0 ≤ 1+(-i)+(-v) := by clear * - iv;omega
+  have f4 : 0 ≤ 1+(-e) := by clear * - eu;omega
+  have f5 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by clear * - er;omega
+  have f6 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by clear * - er;omega
+  have f7 : 0 ≤ r := by clear * - rn;omega
+  have f8 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+  have f9 : 0 ≤ a := by clear * - an;omega
+  have f10 : 0 ≤ z := by clear * - zn;omega
+  have f11 : 0 ≤ (-8)*(g/8)+g := by clear * - gd;omega
+  have f12 : 0 ≤ (8)*(g/8)+(-g) := by clear * - gd;omega
+  have f13 : 0 ≤ (-k)+r+(2)*u+(-w)+(-z) := by clear * - ord;omega
+  have f14 : 0 ≤ k+(-r)+(-2)*u+w+z := by clear * - ord;omega
+  have f15 : 0 ≤ 1+(2)*(a/2)+(-a) := by clear * - ;omega
+  have f16 : 0 ≤ 1+(-(g/8))+(2)*(g/16) := by clear * - gd;omega
+  have f17 : 0 ≤ (-8)+g := by clear * - ge gd;omega
+  have f18 : 0 ≤ (-1)+(g/8) := by clear * - ge gd;omega
   have f19 : 0 ≤ e+(-v) := by clear * - ve iv ii en vn;first | omega | (by_contra! tmp;have a0:=ve (by omega);omega)
-  have f20 : 0 ≤ u := by (om955 near)
-  have f21 : 0 ≤ (-u) := by (om955 near)
-  have f22 : (0 ≤ (-a)+(-2)*g+(2)*n+r+w ∨ 0 ≤ (-2)*g+i+(4)*n+r) := by (om955 near)
-  have f23 : 0 ≤ (2)*D+(-g)+i+r := by (om955 near)
-  have f24 : 0 ≤ (-4)*((e+n)/4)+e+tw := by (om955 tn)
-  have f25 : 0 ≤ 3+(4)*((e+n)/4)+(-e)+(-n) := by (om955 tn)
-  have f26 : 0 ≤ 2+ht := by (om955 hl)
-  have f27 : 0 ≤ 2+ht+(-n) := by (om955 hn)
-  have f28 : (0 ≤ 3+(-n) ∨ 0 ≤ (-3)+ht) := by (om955 hn)
-  have f29 : 0 ≤ (-1)+(-10)*(a/2)+(-180)*D+(-736)*(g/16)+(243)*b+(-23)*e+(168)*g+(-162)*ht+(-852)*i+(-287)*k+(-217)*r+(-35)*tw+(597)*v+(143)*w+(-54)*z := by (om955 bad ge)
-  have f30 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := by (om955)
-  have f31 : (0 ≤ (-((e+n)/4)) ∨ 0 ≤ (-1)+((e+n)/4)) := by (om955)
-  have f32 : (0 ≤ (-1)+(-((r-e)/2)) ∨ 0 ≤ ((r-e)/2)) := by (om955)
-  have f33 : (0 ≤ 8+(-g) ∨ 0 ≤ (-9)+g) := by (om955)
-  have f34 : (0 ≤ 1+(-(g/8)) ∨ 0 ≤ (-2)+(g/8)) := by (om955)
+  have f20 : 0 ≤ u := by clear * - near;omega
+  have f21 : 0 ≤ (-u) := by clear * - near;omega
+  have f22 : (0 ≤ (-a)+(-2)*g+(2)*n+r+w ∨ 0 ≤ (-2)*g+i+(4)*n+r) := by clear * - near;omega
+  have f23 : 0 ≤ (2)*D+(-g)+i+r := by clear * - near;omega
+  have f24 : 0 ≤ (-4)*((e+n)/4)+e+tw := by clear * - tn;omega
+  have f25 : 0 ≤ 3+(4)*((e+n)/4)+(-e)+(-n) := by clear * - tn;omega
+  have f26 : 0 ≤ 2+ht := by clear * - hl;omega
+  have f27 : 0 ≤ 2+ht+(-n) := by clear * - hn;omega
+  have f28 : (0 ≤ 3+(-n) ∨ 0 ≤ (-3)+ht) := by clear * - hn;omega
+  have f29 : 0 ≤ (-1)+(-10)*(a/2)+(-180)*D+(-736)*(g/16)+(243)*b+(-23)*e+(168)*g+(-162)*ht+(-852)*i+(-287)*k+(-217)*r+(-35)*tw+(597)*v+(143)*w+(-54)*z := by clear * - bad ge;omega
+  have f30 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := by clear * - ;omega
+  have f31 : (0 ≤ (-((e+n)/4)) ∨ 0 ≤ (-1)+((e+n)/4)) := by clear * - ;omega
+  have f32 : (0 ≤ (-1)+(-((r-e)/2)) ∨ 0 ≤ ((r-e)/2)) := by clear * - ;omega
+  have f33 : (0 ≤ 8+(-g) ∨ 0 ≤ (-9)+g) := by clear * - ;omega
+  have f34 : (0 ≤ 1+(-(g/8)) ∨ 0 ≤ (-2)+(g/8)) := by clear * - ;omega
   exact certu3aT (pZB 10 (pZB 5 (pZB 2 (pZB 1 (pZL (a/2)) (pZL D)) (pZB 3 (pZL (g/8)) (pZB 4 (pZL ((e+n)/4)) (pZL (g/16))))) (pZB 7 (pZB 6 (pZL ((r-e)/2)) (pZL a)) (pZB 8 (pZL b) (pZB 9 (pZL e) (pZL g))))) (pZB 15 (pZB 12 (pZB 11 (pZL ht) (pZL i)) (pZB 13 (pZL k) (pZB 14 (pZL n) (pZL r)))) (pZB 17 (pZB 16 (pZL tw) (pZL u)) (pZB 18 (pZL v) (pZB 19 (pZL w) (pZL z)))))) ⟨⟨⟨⟨⟨f0,f1⟩,⟨f2,f3⟩⟩,⟨⟨f4,f5⟩,⟨f6,f7⟩⟩⟩,⟨⟨⟨f8,f9⟩,⟨f10,f11⟩⟩,⟨⟨f12,f13⟩,⟨f14,⟨f15,f16⟩⟩⟩⟩⟩,⟨⟨⟨⟨f17,f18⟩,⟨f19,f20⟩⟩,⟨⟨f21,f22⟩,⟨f23,⟨f24,f25⟩⟩⟩⟩,⟨⟨⟨f26,f27⟩,⟨f28,f29⟩⟩,⟨⟨f30,f31⟩,⟨f32,⟨f33,f34⟩⟩⟩⟩⟩⟩
  ·simp only [if_pos (show 0<g by omega)] at bad
-  have f0 : 0 ≤ i := by (om955 ii)
-  have f1 : 0 ≤ b := by (om955 bn)
-  have f2 : 0 ≤ (-b)+i := by (om955 bi)
-  have f3 : 0 ≤ v := by (om955 vn)
-  have f4 : 0 ≤ 1+(-i)+(-v) := by (om955 iv)
-  have f5 : 0 ≤ e := by (om955 en)
-  have f6 : 0 ≤ 1+(-e) := by (om955 eu)
-  have f7 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by (om955 er)
-  have f8 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by (om955 er)
-  have f9 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by (om955 so)
-  have f10 : 0 ≤ a := by (om955 an)
-  have f11 : 0 ≤ z := by (om955 zn)
-  have f12 : 0 ≤ (-8)*(g/8)+g := by (om955 gd)
-  have f13 : 0 ≤ (8)*(g/8)+(-g) := by (om955 gd)
-  have f14 : 0 ≤ (-k)+r+(2)*u+(-w)+(-z) := by (om955 ord)
-  have f15 : 0 ≤ k+(-r)+(-2)*u+w+z := by (om955 ord)
-  have f16 : 0 ≤ 1+D := by (om955 lo)
-  have f17 : 0 ≤ D+(-2)*(u/2)+u := by (om955 lo)
-  have f18 : 0 ≤ (-2)*(u/2)+u := by (om955)
-  have f19 : 0 ≤ 1+(2)*(u/2)+(-u) := by (om955)
-  have f20 : 0 ≤ 1+(2)*(a/2)+(-a) := by (om955)
-  have f21 : 0 ≤ (-4)*(u/4)+u := by (om955)
-  have f22 : 0 ≤ 3+(4)*(u/4)+(-u) := by (om955)
-  have f23 : 0 ≤ (-16)*(g/16)+g := by (om955)
-  have f24 : 0 ≤ 1+(-(g/8))+(2)*(g/16) := by (om955 gd)
-  have f25 : 0 ≤ (-8)+g := by (om955 ge gd)
-  have f26 : 0 ≤ (-z) := by (om955 zz)
+  have f0 : 0 ≤ i := by clear * - ii;omega
+  have f1 : 0 ≤ b := by clear * - bn;omega
+  have f2 : 0 ≤ (-b)+i := by clear * - bi;omega
+  have f3 : 0 ≤ v := by clear * - vn;omega
+  have f4 : 0 ≤ 1+(-i)+(-v) := by clear * - iv;omega
+  have f5 : 0 ≤ e := by clear * - en;omega
+  have f6 : 0 ≤ 1+(-e) := by clear * - eu;omega
+  have f7 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by clear * - er;omega
+  have f8 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by clear * - er;omega
+  have f9 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+  have f10 : 0 ≤ a := by clear * - an;omega
+  have f11 : 0 ≤ z := by clear * - zn;omega
+  have f12 : 0 ≤ (-8)*(g/8)+g := by clear * - gd;omega
+  have f13 : 0 ≤ (8)*(g/8)+(-g) := by clear * - gd;omega
+  have f14 : 0 ≤ (-k)+r+(2)*u+(-w)+(-z) := by clear * - ord;omega
+  have f15 : 0 ≤ k+(-r)+(-2)*u+w+z := by clear * - ord;omega
+  have f16 : 0 ≤ 1+D := by clear * - lo;omega
+  have f17 : 0 ≤ D+(-2)*(u/2)+u := by clear * - lo;omega
+  have f18 : 0 ≤ (-2)*(u/2)+u := by clear * - ;omega
+  have f19 : 0 ≤ 1+(2)*(u/2)+(-u) := by clear * - ;omega
+  have f20 : 0 ≤ 1+(2)*(a/2)+(-a) := by clear * - ;omega
+  have f21 : 0 ≤ (-4)*(u/4)+u := by clear * - ;omega
+  have f22 : 0 ≤ 3+(4)*(u/4)+(-u) := by clear * - ;omega
+  have f23 : 0 ≤ (-16)*(g/16)+g := by clear * - ;omega
+  have f24 : 0 ≤ 1+(-(g/8))+(2)*(g/16) := by clear * - gd;omega
+  have f25 : 0 ≤ (-8)+g := by clear * - ge gd;omega
+  have f26 : 0 ≤ (-z) := by clear * - zz;omega
   have f27 : 0 ≤ e+(-v) := by clear * - ve iv ii en vn;first | omega | (by_contra! tmp;have a0:=ve (by omega);omega)
-  have f28 : 0 ≤ (-a)+(-2)*g+r+w := by (om955 high)
-  have f29 : 0 ≤ a+(2)*g+(-r)+(-w) := by (om955 high)
-  have f30 : 0 ≤ i+(2)*r+(-4)*v+(-w) := by (om955 high)
-  have f31 : 0 ≤ 2+(-2)*e+(4)*g+(5)*i+(4)*r+(-5)*w := by (om955 high)
-  have f32 : (0 ≤ (-v) ∨ 0 ≤ (-1)+a) := by (om955 high ii iv vn)
-  have f33 : (0 ≤ (-v) ∨ 0 ≤ 1+(-a)) := by (om955 high ii iv vn)
-  have f34 : 0 ≤ (-4)*((e-u)/4)+e+(-u) := by (om955)
-  have f35 : 0 ≤ 3+(4)*((e-u)/4)+(-e)+u := by (om955)
-  have f36 : 0 ≤ 2+tw := by (om955 tl)
-  have f37 : 0 ≤ (-4)*((e-u)/4)+e+tw+(-u) := by (om955 tc)
-  have f38 : 0 ≤ 2+ht := by (om955 hl)
+  have f28 : 0 ≤ (-a)+(-2)*g+r+w := by clear * - high;omega
+  have f29 : 0 ≤ a+(2)*g+(-r)+(-w) := by clear * - high;omega
+  have f30 : 0 ≤ i+(2)*r+(-4)*v+(-w) := by clear * - high;omega
+  have f31 : 0 ≤ 2+(-2)*e+(4)*g+(5)*i+(4)*r+(-5)*w := by clear * - high;omega
+  have f32 : (0 ≤ (-v) ∨ 0 ≤ (-1)+a) := by clear * - high ii iv vn;omega
+  have f33 : (0 ≤ (-v) ∨ 0 ≤ 1+(-a)) := by clear * - high ii iv vn;omega
+  have f34 : 0 ≤ (-4)*((e-u)/4)+e+(-u) := by clear * - ;omega
+  have f35 : 0 ≤ 3+(4)*((e-u)/4)+(-e)+u := by clear * - ;omega
+  have f36 : 0 ≤ 2+tw := by clear * - tl;omega
+  have f37 : 0 ≤ (-4)*((e-u)/4)+e+tw+(-u) := by clear * - tc;omega
+  have f38 : 0 ≤ 2+ht := by clear * - hl;omega
   have f39 : (0 ≤ (-1)+(-4)*(u/4)+u ∨ 0 ≤ 1+ht) := by clear * - h1;first | omega | (by_contra! tmp;have a0:=h1 (by omega);omega)
   have f40 : (0 ≤ 7+(-g) ∨ (0 ≤ (-9)+g ∨ (0 ≤ (-u) ∨ (0 ≤ (4)*(u/4)+(-u) ∨ (0 ≤ (-2)+(-4)*(u/4)+u ∨ 0 ≤ ht))))) := by clear * - hs;first | omega | (by_contra! tmp;have a0:=hs (by omega) (by omega) (by omega);omega)
-  have f41 : 0 ≤ (-1)+(-10)*(a/2)+(-180)*D+(-736)*(g/16)+(243)*b+(-23)*e+(168)*g+(-162)*ht+(-852)*i+(-287)*k+(-217)*r+(-35)*tw+(597)*v+(143)*w+(-54)*z := by (om955 bad ge)
-  have f42 : (0 ≤ (-(u/4)) ∨ 0 ≤ (-1)+(u/4)) := by (om955)
-  have f43 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := by (om955)
-  have f44 : (0 ≤ (-1)+(-((e-u)/4)) ∨ 0 ≤ ((e-u)/4)) := by (om955)
-  have f45 : (0 ≤ 2+(-a) ∨ 0 ≤ (-3)+a) := by (om955)
-  have f46 : (0 ≤ (-2)+(-((e-u)/4)) ∨ 0 ≤ 1+((e-u)/4)) := by (om955)
-  have f47 : (0 ≤ 4+(-((r-e)/2)) ∨ 0 ≤ (-5)+((r-e)/2)) := by (om955)
-  have f48 : (0 ≤ (-(u/2)) ∨ 0 ≤ (-1)+(u/2)) := by (om955)
-  have f49 : (0 ≤ 2+(-u) ∨ 0 ≤ (-3)+u) := by (om955)
-  have f50 : (0 ≤ 8+(-r) ∨ 0 ≤ (-9)+r) := by (om955)
-  have f51 : (0 ≤ 9+(-w) ∨ 0 ≤ (-10)+w) := by (om955)
-  have f52 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := by (om955)
-  have f53 : (0 ≤ 4+(-k) ∨ 0 ≤ (-5)+k) := by (om955)
-  have f54 : (0 ≤ 8+(-g) ∨ 0 ≤ (-9)+g) := by (om955)
-  have f55 : (0 ≤ 8+(-w) ∨ 0 ≤ (-9)+w) := by (om955)
-  have f56 : (0 ≤ 6+(-((r-e)/2))+(-u) ∨ 0 ≤ (-7)+((r-e)/2)+u) := by (om955)
-  have f57 : (0 ≤ 9+(-g) ∨ 0 ≤ (-10)+g) := by (om955)
-  have f58 : (0 ≤ (-1)+(-D) ∨ 0 ≤ D) := by (om955)
-  have f59 : (0 ≤ 1+(-(g/8)) ∨ 0 ≤ (-2)+(g/8)) := by (om955)
-  have f60 : (0 ≤ (-(g/16)) ∨ 0 ≤ (-1)+(g/16)) := by (om955)
-  have f61 : (0 ≤ (-3)+(-((e-u)/4)) ∨ 0 ≤ 2+((e-u)/4)) := by (om955)
-  have f62 : (0 ≤ 5+(-(u/2)) ∨ 0 ≤ (-6)+(u/2)) := by (om955)
-  have f63 : (0 ≤ 2+(-(g/8)) ∨ 0 ≤ (-3)+(g/8)) := by (om955)
-  have f64 : (0 ≤ 11+(-k) ∨ 0 ≤ (-12)+k) := by (om955)
-  have f65 : (0 ≤ 5+(-((r-e)/2)) ∨ 0 ≤ (-6)+((r-e)/2)) := by (om955)
-  have f66 : (0 ≤ 10+(-u) ∨ 0 ≤ (-11)+u) := by (om955)
-  have f67 : (0 ≤ 16+(-u) ∨ 0 ≤ (-17)+u) := by (om955)
-  have f68 : (0 ≤ 7+(-((r-e)/2)) ∨ 0 ≤ (-8)+((r-e)/2)) := by (om955)
-  have f69 : (0 ≤ (-13)+(-(u/4))+u ∨ 0 ≤ 12+(u/4)+(-u)) := by (om955)
-  have f70 : (0 ≤ 3+(-(g/8)) ∨ 0 ≤ (-4)+(g/8)) := by (om955)
-  have f71 : (0 ≤ 15+(-k) ∨ 0 ≤ (-16)+k) := by (om955)
-  have f72 : (0 ≤ 17+(-r) ∨ 0 ≤ (-18)+r) := by (om955)
-  have f73 : (0 ≤ (-5)+(-((e-u)/4)) ∨ 0 ≤ 4+((e-u)/4)) := by (om955)
-  have f74 : (0 ≤ 31+(-w) ∨ 0 ≤ (-32)+w) := by (om955)
-  have f75 : (0 ≤ (-9)+(-((r-e)/2))+(-e)+r ∨ 0 ≤ 8+((r-e)/2)+e+(-r)) := by (om955)
-  have f76 : (0 ≤ 7+(-(u/2)) ∨ 0 ≤ (-8)+(u/2)) := by (om955)
-  have f77 : (0 ≤ 1+(-a) ∨ 0 ≤ (-2)+a) := by (om955)
-  have f78 : (0 ≤ 1+(-(g/16)) ∨ 0 ≤ (-2)+(g/16)) := by (om955)
-  have f79 : (0 ≤ 13+(-((r-e)/2)) ∨ 0 ≤ (-14)+((r-e)/2)) := by (om955)
-  have f80 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := by (om955)
-  have f81 : (0 ≤ 2+(-((r-e)/2)) ∨ 0 ≤ (-3)+((r-e)/2)) := by (om955)
-  have f82 : (0 ≤ (-1)+(-((e-u)/4))+(-(u/4)) ∨ 0 ≤ ((e-u)/4)+(u/4)) := by (om955)
-  have f83 : (0 ≤ 2+(-(u/2)) ∨ 0 ≤ (-3)+(u/2)) := by (om955)
-  have f84 : (0 ≤ 1+(-2)*((e-u)/4)+b+e+(-2)*i+(-k)+v ∨ 0 ≤ (-2)+(2)*((e-u)/4)+(-b)+(-e)+(2)*i+k+(-v)) := by (om955)
-  have f85 : (0 ≤ (-(a/2)) ∨ 0 ≤ (-1)+(a/2)) := by (om955)
-  have f86 : (0 ≤ 6+(-u) ∨ 0 ≤ (-7)+u) := by (om955)
-  have f87 : (0 ≤ 6+(-k) ∨ 0 ≤ (-7)+k) := by (om955)
-  have f88 : (0 ≤ 12+(-w) ∨ 0 ≤ (-13)+w) := by (om955)
-  have f89 : (0 ≤ (-1)+(-ht) ∨ 0 ≤ ht) := by (om955)
-  have f90 : (0 ≤ 1+(-(u/4)) ∨ 0 ≤ (-2)+(u/4)) := by (om955)
-  have f91 : (0 ≤ 1+(-(u/2)) ∨ 0 ≤ (-2)+(u/2)) := by (om955)
+  have f41 : 0 ≤ (-1)+(-10)*(a/2)+(-180)*D+(-736)*(g/16)+(243)*b+(-23)*e+(168)*g+(-162)*ht+(-852)*i+(-287)*k+(-217)*r+(-35)*tw+(597)*v+(143)*w+(-54)*z := by clear * - bad ge;omega
+  have f42 : (0 ≤ (-(u/4)) ∨ 0 ≤ (-1)+(u/4)) := by clear * - ;omega
+  have f43 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := by clear * - ;omega
+  have f44 : (0 ≤ (-1)+(-((e-u)/4)) ∨ 0 ≤ ((e-u)/4)) := by clear * - ;omega
+  have f45 : (0 ≤ 2+(-a) ∨ 0 ≤ (-3)+a) := by clear * - ;omega
+  have f46 : (0 ≤ (-2)+(-((e-u)/4)) ∨ 0 ≤ 1+((e-u)/4)) := by clear * - ;omega
+  have f47 : (0 ≤ 4+(-((r-e)/2)) ∨ 0 ≤ (-5)+((r-e)/2)) := by clear * - ;omega
+  have f48 : (0 ≤ (-(u/2)) ∨ 0 ≤ (-1)+(u/2)) := by clear * - ;omega
+  have f49 : (0 ≤ 2+(-u) ∨ 0 ≤ (-3)+u) := by clear * - ;omega
+  have f50 : (0 ≤ 8+(-r) ∨ 0 ≤ (-9)+r) := by clear * - ;omega
+  have f51 : (0 ≤ 9+(-w) ∨ 0 ≤ (-10)+w) := by clear * - ;omega
+  have f52 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := by clear * - ;omega
+  have f53 : (0 ≤ 4+(-k) ∨ 0 ≤ (-5)+k) := by clear * - ;omega
+  have f54 : (0 ≤ 8+(-g) ∨ 0 ≤ (-9)+g) := by clear * - ;omega
+  have f55 : (0 ≤ 8+(-w) ∨ 0 ≤ (-9)+w) := by clear * - ;omega
+  have f56 : (0 ≤ 6+(-((r-e)/2))+(-u) ∨ 0 ≤ (-7)+((r-e)/2)+u) := by clear * - ;omega
+  have f57 : (0 ≤ 9+(-g) ∨ 0 ≤ (-10)+g) := by clear * - ;omega
+  have f58 : (0 ≤ (-1)+(-D) ∨ 0 ≤ D) := by clear * - ;omega
+  have f59 : (0 ≤ 1+(-(g/8)) ∨ 0 ≤ (-2)+(g/8)) := by clear * - ;omega
+  have f60 : (0 ≤ (-(g/16)) ∨ 0 ≤ (-1)+(g/16)) := by clear * - ;omega
+  have f61 : (0 ≤ (-3)+(-((e-u)/4)) ∨ 0 ≤ 2+((e-u)/4)) := by clear * - ;omega
+  have f62 : (0 ≤ 5+(-(u/2)) ∨ 0 ≤ (-6)+(u/2)) := by clear * - ;omega
+  have f63 : (0 ≤ 2+(-(g/8)) ∨ 0 ≤ (-3)+(g/8)) := by clear * - ;omega
+  have f64 : (0 ≤ 11+(-k) ∨ 0 ≤ (-12)+k) := by clear * - ;omega
+  have f65 : (0 ≤ 5+(-((r-e)/2)) ∨ 0 ≤ (-6)+((r-e)/2)) := by clear * - ;omega
+  have f66 : (0 ≤ 10+(-u) ∨ 0 ≤ (-11)+u) := by clear * - ;omega
+  have f67 : (0 ≤ 16+(-u) ∨ 0 ≤ (-17)+u) := by clear * - ;omega
+  have f68 : (0 ≤ 7+(-((r-e)/2)) ∨ 0 ≤ (-8)+((r-e)/2)) := by clear * - ;omega
+  have f69 : (0 ≤ (-13)+(-(u/4))+u ∨ 0 ≤ 12+(u/4)+(-u)) := by clear * - ;omega
+  have f70 : (0 ≤ 3+(-(g/8)) ∨ 0 ≤ (-4)+(g/8)) := by clear * - ;omega
+  have f71 : (0 ≤ 15+(-k) ∨ 0 ≤ (-16)+k) := by clear * - ;omega
+  have f72 : (0 ≤ 17+(-r) ∨ 0 ≤ (-18)+r) := by clear * - ;omega
+  have f73 : (0 ≤ (-5)+(-((e-u)/4)) ∨ 0 ≤ 4+((e-u)/4)) := by clear * - ;omega
+  have f74 : (0 ≤ 31+(-w) ∨ 0 ≤ (-32)+w) := by clear * - ;omega
+  have f75 : (0 ≤ (-9)+(-((r-e)/2))+(-e)+r ∨ 0 ≤ 8+((r-e)/2)+e+(-r)) := by clear * - ;omega
+  have f76 : (0 ≤ 7+(-(u/2)) ∨ 0 ≤ (-8)+(u/2)) := by clear * - ;omega
+  have f77 : (0 ≤ 1+(-a) ∨ 0 ≤ (-2)+a) := by clear * - ;omega
+  have f78 : (0 ≤ 1+(-(g/16)) ∨ 0 ≤ (-2)+(g/16)) := by clear * - ;omega
+  have f79 : (0 ≤ 13+(-((r-e)/2)) ∨ 0 ≤ (-14)+((r-e)/2)) := by clear * - ;omega
+  have f80 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := by clear * - ;omega
+  have f81 : (0 ≤ 2+(-((r-e)/2)) ∨ 0 ≤ (-3)+((r-e)/2)) := by clear * - ;omega
+  have f82 : (0 ≤ (-1)+(-((e-u)/4))+(-(u/4)) ∨ 0 ≤ ((e-u)/4)+(u/4)) := by clear * - ;omega
+  have f83 : (0 ≤ 2+(-(u/2)) ∨ 0 ≤ (-3)+(u/2)) := by clear * - ;omega
+  have f84 : (0 ≤ 1+(-2)*((e-u)/4)+b+e+(-2)*i+(-k)+v ∨ 0 ≤ (-2)+(2)*((e-u)/4)+(-b)+(-e)+(2)*i+k+(-v)) := by clear * - ;omega
+  have f85 : (0 ≤ (-(a/2)) ∨ 0 ≤ (-1)+(a/2)) := by clear * - ;omega
+  have f86 : (0 ≤ 6+(-u) ∨ 0 ≤ (-7)+u) := by clear * - ;omega
+  have f87 : (0 ≤ 6+(-k) ∨ 0 ≤ (-7)+k) := by clear * - ;omega
+  have f88 : (0 ≤ 12+(-w) ∨ 0 ≤ (-13)+w) := by clear * - ;omega
+  have f89 : (0 ≤ (-1)+(-ht) ∨ 0 ≤ ht) := by clear * - ;omega
+  have f90 : (0 ≤ 1+(-(u/4)) ∨ 0 ≤ (-2)+(u/4)) := by clear * - ;omega
+  have f91 : (0 ≤ 1+(-(u/2)) ∨ 0 ≤ (-2)+(u/2)) := by clear * - ;omega
   exact certu3aL (pZB 10 (pZB 5 (pZB 2 (pZB 1 (pZL (a/2)) (pZL D)) (pZB 3 (pZL (g/8)) (pZB 4 (pZL (g/16)) (pZL ((r-e)/2))))) (pZB 7 (pZB 6 (pZL ((e-u)/4)) (pZL (u/4))) (pZB 8 (pZL (u/2)) (pZB 9 (pZL a) (pZL b))))) (pZB 15 (pZB 12 (pZB 11 (pZL e) (pZL g)) (pZB 13 (pZL ht) (pZB 14 (pZL i) (pZL k)))) (pZB 18 (pZB 16 (pZL r) (pZB 17 (pZL tw) (pZL u))) (pZB 19 (pZL v) (pZB 20 (pZL w) (pZL z)))))) ⟨⟨⟨⟨⟨⟨f0,f1⟩,⟨f2,⟨f3,f4⟩⟩⟩,⟨⟨f5,⟨f6,f7⟩⟩,⟨f8,⟨f9,f10⟩⟩⟩⟩,⟨⟨⟨f11,⟨f12,f13⟩⟩,⟨f14,⟨f15,f16⟩⟩⟩,⟨⟨f17,⟨f18,f19⟩⟩,⟨f20,⟨f21,f22⟩⟩⟩⟩⟩,⟨⟨⟨⟨f23,f24⟩,⟨f25,⟨f26,f27⟩⟩⟩,⟨⟨f28,⟨f29,f30⟩⟩,⟨f31,⟨f32,f33⟩⟩⟩⟩,⟨⟨⟨f34,⟨f35,f36⟩⟩,⟨f37,⟨f38,f39⟩⟩⟩,⟨⟨f40,⟨f41,f42⟩⟩,⟨f43,⟨f44,f45⟩⟩⟩⟩⟩⟩,⟨⟨⟨⟨⟨f46,f47⟩,⟨f48,⟨f49,f50⟩⟩⟩,⟨⟨f51,⟨f52,f53⟩⟩,⟨f54,⟨f55,f56⟩⟩⟩⟩,⟨⟨⟨f57,⟨f58,f59⟩⟩,⟨f60,⟨f61,f62⟩⟩⟩,⟨⟨f63,⟨f64,f65⟩⟩,⟨f66,⟨f67,f68⟩⟩⟩⟩⟩,⟨⟨⟨⟨f69,f70⟩,⟨f71,⟨f72,f73⟩⟩⟩,⟨⟨f74,⟨f75,f76⟩⟩,⟨f77,⟨f78,f79⟩⟩⟩⟩,⟨⟨⟨f80,⟨f81,f82⟩⟩,⟨f83,⟨f84,f85⟩⟩⟩,⟨⟨f86,⟨f87,f88⟩⟩,⟨f89,⟨f90,f91⟩⟩⟩⟩⟩⟩⟩
-private def tblu3bA:=(pZB 26 (pZB 13 (pZB 6 (pZB 3 nPFh (pZB 4 nPAO (pZB 5 nPEF nP9))) (pZB 9 (pZB 7 nPB9 (pZB 8 (pZL (pZQ (pZA (pZA nPAc nPX) nPC))) (pZL (pZQ (pZA (pZA nPBV nPR) nPF))))) (pZB 11 (pZB 10 nPAP (pZL (pZQ (pZA nPK nPA)))) (pZB 12 nPEG nPAI)))) (pZB 19 (pZB 16 (pZB 14 (pZL (pZQ (pZA (pZC (-8) 6) nPO))) (pZB 15 (pZL (pZQ (pZA (pZC (8) 6) nPN))) nPFj)) (pZB 17 nPFk (pZB 18 nPCA (pZL (pZQ (pZA nPEH nPD)))))) (pZB 22 (pZB 20 (pZL (pZQ (pZA nPCk nPI))) (pZB 21 (pZL (pZQ (pZA nPBM nPD))) (pZL (pZQ (pZA nPEI nPI))))) (pZB 24 (pZB 23 (pZL (pZQ (pZA (pZA (pZK 15) (pZC (16) 1)) nPV))) (pZL (pZO (pZQ (pZA (pZA nPDC nPA) nPAs)) (pZQ (pZA (pZA nPAr nPF) nPAs))))) (pZB 25 nPAC (pZL nPBq)))))) (pZB 39 (pZB 32 (pZB 29 (pZB 27 (pZL (pZQ (pZA (pZA nPK nPC) nPG))) (pZB 28 (pZL (pZO nPAw (pZQ nPEJ))) (pZL (pZO nPAw nPA1)))) (pZB 30 (pZL (pZO nPBp (pZO (pZQ nPEJ) (pZO nPA1 (pZQ (pZA nPT nPH)))))) (pZB 31 (pZL (pZQ (pZA (pZA nPCT nPR) nPI))) (pZL (pZQ (pZA (pZA (pZA nPL (pZC (4) 3)) nPX) nPD)))))) (pZB 35 (pZB 33 nPFl (pZB 34 (pZL (pZO (pZQ (pZA (pZA nPB nPBM) nPD)) (pZQ nPQ))) (pZL (pZO (pZQ (pZA (pZA nPe (pZC (4) 4)) nPI)) (pZQ nPEK))))) (pZB 37 (pZB 36 (pZL (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPB (pZC (-16) 0)) (pZC (-32) 1)) (pZC (40) 8)) (pZC (9) 9)) (pZC (11) 10)) (pZC (-8) 11)) (pZC (-69) 12)) (pZC (-9) 13)) (pZC (-14) 14)) (pZC (27) 16)) (pZC (4) 17)))) nPBJ) (pZB 38 (pZL nPFm) nPAd)))) (pZB 46 (pZB 42 (pZB 40 (pZL nPDD) (pZB 41 nPAv nPBI)) (pZB 44 (pZB 43 nPq (pZL nPFn)) (pZB 45 nPBi (pZL (pZO (pZQ (pZA nPDf nPM)) (pZQ (pZA nPr nPV))))))) (pZB 49 (pZB 47 (pZL (pZO (pZQ (pZA (pZA (pZA nPl nPb) nPF) nPH)) (pZQ (pZA (pZA (pZA nPBW nPW) nPC) nPG)))) (pZB 48 nPFo (pZL (pZO (pZQ (pZA nPl nPb)) (pZQ (pZA nPBW nPW)))))) (pZB 51 (pZB 50 (pZL nPEL) (pZL (pZO (pZQ (pZA nPBW nPU)) (pZQ (pZA nPl nPZ))))) (pZB 52 (pZL (pZO (pZQ (pZA (pZA (pZA (pZA nPAc nPb) nPU) nPX) nPC)) (pZQ (pZA (pZA (pZA (pZA (pZA nPB nPBV) nPW) nPZ) nPR) nPF)))) (pZL (pZO (pZQ (pZA (pZA nPB nP6) nPn)) (pZQ (pZA nP0 nPp))))))))))
 private def bKF:=tree85 WD (fun _=>((fun t=>jI (t%268435456) (t >>> 28)) 0)) (fun i=>[((fun t=>jI (t%268435456) (t >>> 28))),(WS 12 2),(WS 16 3),(WS 13 3)].getD i ((fun t=>jI (t%268435456) (t >>> 28)))) ((fun t=>jI (t%268435456) (t >>> 28))) 6 1 2
-private theorem certu3bA (c:Int.Internal.Linear.Context) (h:present c tblu3bA) : False :=
- sumFalse c tblu3bA
-  (WD 36 (jI 132484 0xe80046) (WD 33 (WD 27 (bKF 0xa11176654f015fc408176705a1a80502a6ef1152454930ea7868c6aa01463900e0f3047d784fc49c000e0235350c051fc10182bd90093c80391240313fda04b0040ac181a79949806499f98b810276b87410153f00054d172c680418e382d3e645f958090127e41009d2780a8245ce78628628150118e2f9880147201474910f8f1f4aa27e24e0007011b6028fe080c15ec8006a29e401c8920189fed0258020560c0d3e0da08c850040584038ebb30a9eaa7807fe2044b89534e0b43500a9788a922a498753c189635500a31c887a79847919fc27e24e00125070808d430147f04060af6a9e401c8922199fed0258020560c0d3e645f517c03f90810938917aa01500949e3146282a046717c1714200a3a0147392100f3047919d544fc49c0024a0e101e028fe080c15eccd453c80391244343fda04b0040ac181a75d3330a9e0338bf4112e8e0c03509533785e42a48a9261d4f0d194f1e080a31c88787b11f89e9fa01230e86a302801ff840c2bda026f1e201c8720179e7400fc48c004e43503051fce018240818880722468507c8e9d3a8ca0910460020586040ffe0df67e2b60013f070e83026a347f04060ba2b12072201c89221a1ee5011800816100d38c1b51020052400202c382873e401e42412250061488050ff6812c0102b06069ec4c8822f53f4204ed70e820293f00054c8b2c145a0c92024c71c179f06d0464280202c201c763b45ea7e8416027160ae1d040527e000a991722d064901263900d0ff6812c0102b06069dd4c74ea3282441180081618103ce801f8918009c86a060a3f9c030481031100e448d0a0f9311381f52fc526010970920182a1180f784408859099d0568808324806c7b94b33f8ec01fe013d8c022d8b00409c603873c471228cc045d80061489058e7e785f2768d53c3085c38319f00144918109f2c34408002a41c01016201539f200f21209128030a440287b940460020584034ff6812c0102b06069eb60bd90f1f018a1e5042280185224163a3f3803f032366a302084bc3c606124e09bc7880721c805a7b5884011c0c27e2e701c0cd48a4a03e0f469a240e44039123c2e3e43c3e022120018a0400c006158a068e78008f9c042038a00c2b100b1e0169e0c820b00cb9ad1020054380202c30247890890ac033f06d0464280202c201c735a20400a870040586048e5d) (bKF 0x2658c8bb054f389c04fbe4088b81a5402a84c4b5e3506a08c6383a86c800a39c80707712afc2a10545f9048055fa330d49c9d536600400e30283e61f2fd0c761e197e0760081489064e47a6f6b74fd009f871d1c2a007fe1030ac2cd4a796f001c8722199decd53abfa0a2781789e172504402df53275129f1e44049ce3c323c4c0bbcf8ed153fd060f934c6838278bfc6e1b81c068c846147a2024c7241c1d8ed17a9fa1027060984d040527e000a9916ae1a2c24e40498e40343e0da08c850040584038f985deaef68a9fe8327c4bba6838bf8dc370380d1e020f16849f400498e483a3b823d37b5ba7e804fc38e8e15003ff081856166a53cb7800e43910ccfcbf355d5fa085105c4f170a0007f78002011871253c782020c7221a9c47d9f9009c046720c051fc10184400d453c5540039123c2e3e0902300102c201a7fb40960081583034e1b)) (bKF 0x2664b1babf200b9e8fe53000b4280a0c717a0018891a131db60902300102c201a7a04e5f946005d686801ffa980020c2474018871a131ea3cdf946005d6868037980020c26f09c80621c684c75d807c673b070495864200285224183e61f2f9da761e197a0960081489064fa12c47a35233f24e005c808d4605312981857ba9e7c00390e48313a0d0828413015fc03e3798e644d0025ac30020d0014291a0f9f37cbe67324eb00f0c0085b05b0040a4683e7d09623d1a919f927002e4046a3029894c0c2bdd6f1e201c8724189d06841420980af88fb3f200b848d30147f04060923801a8a78aa8007224785c7fb40960081583034e1b)))
-  h (by decide +kernel)
-private def tblu3bB:=(pZB 19 (pZB 9 (pZB 4 (pZB 2 (pZB 1 nPAC nPAq) (pZB 3 nPFp nPAP)) (pZB 6 (pZB 5 (pZL (pZQ (pZA nPCj nPF))) nPAI) (pZB 7 (pZL nPCr) (pZB 8 (pZL (pZQ (pZA nPDk nPK))) (pZL (pZQ (pZA nPDl nPS))))))) (pZB 14 (pZB 11 (pZB 10 nPFq (pZL (pZQ (pZA (pZA nPFr nPBa) nPI)))) (pZB 12 nPAO (pZB 13 nPEM (pZL (pZQ (pZA (pZA (pZA nPCz nPAr) nPI) nPJ)))))) (pZB 16 (pZB 15 (pZL (pZQ (pZA (pZA (pZA nPEN nPBN) nPD) nPP))) nPCA) (pZB 17 (pZL (pZQ (pZA nPEH nPA))) (pZB 18 (pZL (pZQ (pZA nPCk nPE))) nP8))))) (pZB 28 (pZB 23 (pZB 21 (pZB 20 nPEO (pZL nPAw)) (pZB 22 (pZL (pZQ (pZA nPf nPF))) nPEE)) (pZB 25 (pZB 24 (pZL (pZO (pZQ (pZA (pZA nPAp nPK) nPD)) (pZQ (pZA (pZA nPAp nPM) nPK)))) (pZL (pZQ (pZA (pZA nPBM nPf) nPE)))) (pZB 26 (pZL (pZQ (pZA (pZA nPDb nPk) nPA))) (pZB 27 (pZL (pZQ (pZA nPe nPR))) (pZL (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPEP (pZC (40) 6)) (pZC (-10) 7)) (pZC (11) 8)) (pZC (-8) 9)) (pZC (-69) 10)) (pZC (-9) 11)) (pZC (-14) 12)) (pZC (27) 14)) nPB7))))))) (pZB 33 (pZB 30 (pZB 29 nPAT (pZL (pZO (pZQ (pZA nPAL nPS)) (pZQ (pZA nP2 nPK))))) (pZB 31 nPAU (pZB 32 (pZL nPFs) (pZL (pZO (pZQ (pZA nPAW nPI)) (pZQ (pZA nPAj nPD))))))) (pZB 35 (pZB 34 (pZL nPDD) (pZL nPCw)) (pZB 36 (pZL (pZO (pZQ (pZA (pZA (pZA (pZD 0) nPW) nPp) nPE)) (pZQ (pZA (pZA (pZA nPDB nPb) nPn) nPA)))) (pZB 37 (pZL (pZO (pZQ (pZA nPj nPs)) (pZQ (pZA nPu nPl)))) (pZL (pZO (pZQ (pZA (pZA (pZA (pZA nP1 nPl) nP6) nPn) nPA)) (pZQ (pZA (pZA (pZA (pZA nPw nPs) nP0) nPp) nPE))))))))))
-private theorem certu3bB (c:Int.Internal.Linear.Context) (h:present c tblu3bB) : False :=
- sumFalse c tblu3bB
-  (WD 23 (WD 28 (WD 29 (WD 30 (WD 31 (jI 398220 0x50a7d481001066b21) (WD 32 (jI 1069712 0x180050f021e08716435901a1f5f1023009d3e9cc) (WD 33 (jI 132486 0x80004f04b) (WD 34 (WS 13 3 0x4111084822) (WD 35 (jI 263303 0x306031202c3) (WD 36 (jI 132229 0x1d12826) (WD 37 (jI 132229 0x1721927) (jI 930450 0x18473803e817803cd439015f094f01a4661f486d55e4)))))))) (jI 930448 0x3cbc205e14aa1c800f8bf2f80d2320134b56)) (jI 930448 0xf9c205e146a1c80afcbe0348c804d2d55e4)) (jI 1074064 0x35e0409c750a8e804fa4f968090682330c880a39488)) (jI 803469 0x3ad32529ebd09300009818eb0))
-  h (by decide +kernel)
-private def tblu3bT:=(pZB 12 (pZB 6 (pZB 3 (pZB 1 nPAH (pZB 2 (pZL (pZQ (pZA nPW nPY))) nPA3)) (pZB 4 nPAA (pZB 5 (pZL (pZQ (pZA (pZA nPFt nPBE) nPF))) (pZL nPCF)))) (pZB 9 (pZB 7 nP5 (pZB 8 (pZL (pZQ (pZA (pZC (-8) 1) nPZ))) nPFu)) (pZB 10 (pZL (pZQ (pZA (pZA (pZA (pZA nPX nPQ) nPBG) nPF) nPI))) (pZB 11 (pZL (pZQ (pZA (pZA (pZA (pZA nPR nPd) nPBn) nPC) nPD))) nP8)))) (pZB 18 (pZB 15 (pZB 13 nPFv (pZB 14 (pZL nPBY) (pZL (pZQ (pZA nPp nPE))))) (pZB 16 nPAN (pZB 17 (pZL nPBz) (pZL (pZO (pZQ (pZA (pZA (pZA (pZA nPs nPAZ) nPA2) nPQ) nPC)) (pZQ (pZA (pZA (pZA nPAZ nPY) (pZC (4) 10)) nPQ))))))) (pZB 21 (pZB 19 (pZL (pZQ (pZA (pZA (pZA nPCE nPU) nPY) nPQ))) (pZB 20 (pZL (pZQ (pZA nPe nPf))) (pZL (pZQ (pZA (pZA nPe nPf) nPV))))) (pZB 23 (pZB 22 (pZL (pZO (pZQ (pZA nPj nPV)) (pZQ (pZA nPt nPf)))) (pZL (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPEP (pZC (40) 4)) (pZC (-10) 5)) (pZC (11) 6)) (pZC (-8) 7)) (pZC (-69) 8)) (pZC (-9) 9)) nPDE) (pZC (27) 13)) nPAi)))) (pZB 24 (pZL (pZO (pZQ (pZA nPw (pZD 0))) (pZQ (pZA nP1 nPAD)))) nPBT)))))
-private theorem certu3bT (c:Int.Internal.Linear.Context) (h:present c tblu3bT) : False :=
- sumFalse c tblu3bT
-  (WD 17 (jI 1069713 0x84960413c90a9b12089f5412542436742ae184) (WD 21 (jI 926352 0x20ce17a5e12a839008a2f810b0078ca0d508c) (WD 23 (jI 930447 0x14205f1ac41c80af80d003c641f00d510c) (WD 24 (jI 1057679 0x35e0be2017d4072012f80482c320aa006a83c8) (jI 926352 0x23d897a5e05a83902be0a4320c80d50f4)))))
-  h (by decide +kernel)
-private def tblu3bL:=(pZB 39 (pZB 19 (pZB 9 (pZB 4 (pZB 2 (pZB 1 nPAN nPAH) (pZB 3 nPEE nPAO)) (pZB 6 (pZB 5 nPEF nP9) (pZB 7 nPB9 (pZB 8 (pZL (pZQ (pZA nPEQ nPC))) (pZL (pZQ (pZA nPER nPF))))))) (pZB 14 (pZB 11 (pZB 10 nPEG nPAI) (pZB 12 nPBX (pZB 13 (pZL (pZQ (pZA (pZC (-8) 1) nPM))) nPES))) (pZB 16 (pZB 15 nPFj nPFk) (pZB 17 nPCA (pZB 18 (pZL (pZQ (pZA (pZA nPAD nPAZ) nPD))) (pZL (pZQ nPET))))))) (pZB 29 (pZB 24 (pZB 21 (pZB 20 nPFw nPFx) (pZB 22 nPFy (pZB 23 (pZL (pZQ (pZA (pZC (-16) 2) nPM))) nP8))) (pZB 26 (pZB 25 nPDG (pZL nPCs)) (pZB 27 (pZL nPA5) (pZB 28 (pZL (pZQ (pZA nPR nPJ))) (pZL (pZQ (pZA (pZA nPDC nPC) nPH))))))) (pZB 34 (pZB 31 (pZB 30 (pZL (pZQ (pZA (pZA (pZA nPf nPA2) nPF) nPG))) nPFz) (pZB 32 (pZL (pZQ (pZA (pZA (pZA nPEU (pZC (5) 12)) nPAi) (pZC (-5) 17)))) (pZB 33 (pZL (pZQ (pZA (pZA nPBM nPR) nPI))) (pZL (pZQ (pZA (pZA nPDb nPX) nPD)))))) (pZB 36 (pZB 35 nPFl (pZL (pZO (pZQ (pZA (pZA nPB nPA7) nPD)) (pZQ nPEK)))) (pZB 37 (pZL (pZO (pZQ nPDH) (pZO nPCZ (pZO nPBY (pZO (pZQ (pZA (pZC (4) 5) nPI)) (pZO (pZQ (pZA (pZA nPT nPA7) nPD)) (pZQ nPQ))))))) (pZB 38 (pZL (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPEP (pZC (40) 8)) (pZC (-10) 9)) (pZC (11) 10)) (pZC (-8) 11)) (pZC (-69) 12)) (pZC (-9) 13)) (pZC (-14) 14)) (pZC (27) 16)) (pZC (4) 17)))) nPAT)))))) (pZB 59 (pZB 49 (pZB 44 (pZB 41 (pZB 40 nPCR nPAv) (pZB 42 (pZL nPFg) (pZB 43 (pZL (pZO (pZQ (pZA nPw nPs)) (pZQ (pZA nP1 nPl)))) (pZL (pZO (pZQ (pZA nPAW nPG)) (pZQ (pZA nPAj nPH))))))) (pZB 46 (pZB 45 (pZL (pZO (pZQ (pZA nPw nPE)) (pZQ (pZA nP1 nPA)))) (pZL (pZO (pZQ (pZA nPAL nPV)) nPCZ))) (pZB 47 (pZL nPFT) (pZB 48 (pZL nPDI) (pZL (pZO (pZQ (pZA nPAG nPE)) (pZQ (pZA nPAM nPA)))))))) (pZB 54 (pZB 51 (pZB 50 (pZL nPEW) (pZL (pZO (pZQ (pZA nPb nPp)) (pZQ (pZA nPCn nPn))))) (pZB 52 (pZL nPFf) (pZB 53 nPBT nPBi))) (pZB 56 (pZB 55 (pZL (pZO (pZQ (pZA (pZK 18) nPE)) (pZQ (pZA (pZN (pZK 19)) nPA)))) (pZL (pZO (pZQ (pZA (pZK 10) nPF)) (pZQ (pZA nPB0 nPC))))) (pZB 57 (pZL nPF0) (pZB 58 (pZL (pZO (pZQ (pZA (pZK 16) nPV)) (pZQ (pZA nPBy nPM)))) nPBH))))) (pZB 69 (pZB 64 (pZB 61 (pZB 60 (pZL (pZO (pZQ (pZA (pZK 10) nPI)) (pZQ (pZA nPB0 nPD)))) (pZL (pZO (pZQ (pZA (pZK 11) nPI)) (pZQ (pZA nPB8 nPD))))) (pZB 62 (pZL (pZO (pZQ (pZA (pZK 18) nPV)) (pZQ (pZA (pZN (pZK 19)) nPM)))) (pZB 63 nPq (pZL (pZO (pZQ (pZA (pZA (pZA (pZA (pZA nPs (pZC (3) 4)) (pZC (3) 5)) nPX) nPM) nPF)) (pZQ (pZA (pZA (pZA (pZA (pZA nPDi (pZC (-3) 4)) (pZC (-3) 5)) nPR) nPV) nPC))))))) (pZB 66 (pZB 65 (pZL nPF1) (pZL (pZO (pZQ (pZA nPx nPs)) (pZQ (pZA nPv nPl))))) (pZB 67 (pZL (pZO (pZQ (pZA nPu nPW)) (pZQ (pZA nPj nPb)))) (pZB 68 (pZL (pZO (pZQ (pZA (pZA (pZA (pZA nPb nPp) nPE) nPD) nPP)) (pZQ (pZA (pZA (pZA (pZA nPCn nPn) nPA) nPI) nPJ)))) (pZL (pZO (pZQ (pZA nP1 nPW)) (pZQ (pZA nPw nPb)))))))) (pZB 74 (pZB 71 (pZB 70 (pZL (pZO (pZQ (pZA (pZK 25) nPV)) (pZQ (pZA (pZN (pZK 26)) nPM)))) (pZL (pZO (pZQ (pZA nPAL nPs)) (pZQ (pZA nP2 nPl))))) (pZB 72 (pZL (pZO (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPj nPCE) nPBj) (pZC (4) 2)) nPl) nPBo) nPR) nPV) nPQ) (pZC (6) 12)) nPC) nPJ)) (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPu nPCa) (pZC (2) 1)) (pZC (-4) 2)) nPs) nPCN) nPX) nPM) nPd) (pZC (-6) 12)) nPF) nPP)))) (pZB 73 nPAu (pZL (pZO (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPCE nPAJ) (pZC (4) 2)) nPBo) nPR) nPQ) (pZC (5) 12)) nPP)) (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPCb nPr) (pZC (-4) 2)) nPCN) nPX) nPd) (pZC (-5) 12)) nPJ))))))) (pZB 76 (pZB 75 (pZL (pZO (pZQ (pZA (pZK 13) nPs)) (pZQ (pZA nPDA nPl)))) (pZL nPEY)) (pZB 77 (pZL (pZO (pZQ (pZA nPBj nPp)) (pZQ (pZA (pZA nPB (pZC (2) 1)) nPn)))) (pZB 78 (pZL (pZO (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPj nPAD) nPr) nPBV) nPAp) nPV) (pZC (3) 12)) nPC) nPJ)) (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPu (pZD 0)) nPAJ) nPAc) nPAh) nPM) (pZC (-3) 12)) nPF) nPP)))) (pZL (pZO (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZC (-3) 1) nPl) nP6) nPU) nPa) nPK) nPD) nPJ)) (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPB (pZC (3) 1)) nPs) nP0) nPZ) nPY) nPS) nPI) nPP)))))))))))
 private def bKG:=tree85 WD (fun _=>((fun t=>jI (t%268435456) (t >>> 28)) 0)) (fun i=>[((fun t=>jI (t%268435456) (t >>> 28))),(WS 12 2),(WS 13 3),(WS 15 3),(WS 16 3)].getD i ((fun t=>jI (t%268435456) (t >>> 28)))) ((fun t=>jI (t%268435456) (t >>> 28))) 7 1 3
-private theorem certu3bL (c:Int.Internal.Linear.Context) (h:present c tblu3bL) : False :=
- sumFalse c tblu3bL
-  (WD 38 (WD 39 (bKG 0xa0910d72214eb506254027dea49f2d0122d05411af41474020c7221a0ea8a35f88a57ab40c96bf6ff2bf4781627834110d069d1992cf0020c7241c0eac83182e1f100deb8922029882010471a0f8eb0b4880921a0841009000809140b0eb9a10100668621c013810d357e6827cc402ba7939001c8720178e222741a8a0401400809120a8e96b2f940403008e4056662010271a0e8e0d) (WD 47 (jI 263556 0xcec4112) (WD 36 (WS 12 2 0x848830) (WD 44 (jI 1065873 0x42c1f902751589071228f5f1711215821c2689d852) (WD 35 (WD 45 (bKG 0xa0c88fa8f9aa7c824f023900508e6225f3f8fc6223009eaf09f4020a7241b8e909090904f88106cd00384948a88a79f8f9890a90cf40188722158fb41990c0080b08070f09108c031e8ddb0fc80432ea812401ebe50023008a84cf40188722160f0910b4031e90909090c88fd1f6a00f843d11d00a239915f006fe2246013abc4fbf0020a5221b0ec55f0ab6d2862102e159568e00057a821680022998352354f80020c7261c0e5c12087682a2a4e600c29120b8ec4c8a4ccf8167959e380e1049c1642306a582c14f34f02c08949e031e33c0024e9221e0e8a5204a012410974860102b100c8e4788f31e515e1813811bc17f105ede1022a8ed2427939001c87261a8fb41990c0080b08070e5c12087682a2a4e600c29120b8f09108c031e4244139048052f0910b4031e21) (bKG 0xd0d4d9212528d607f823e1223f400575a3fc8fd4c80081d1a39123494f0028a71e1b0eb07c7f04bcfb080c80aefdc4216411fc9d0018271c150ef047c7419060378a9115431e00100716100e4f811f0021c09cd44424dbf79310b302792d001c871c160edca0e0f50104c9106bce8fd6be4912105396a062327c75213e2d05e0340a81197a028e4024c9241f0e90f01bc8f4087093c090d05194013581215f6f809091920027e0b7887f602ca722210e2bade4fc8425a1e12d170c10fd8fc8c5008090f411a401c8922198fde10fd2ff84890a2bc77071597e708710340ec88583524024c91e1a8e2040087a1034063f3a3593fe279443ea02ed1fa802226a67211a401c291c160e278402ff9d1044f1a42a5fcaa0201325411a401ca91c160ee0c9011114501af023f5e0338853ad4189a7cea89f2d0122d05411af41472910020c7241e8f191d21012011141058064ef801411f34e7a45180e6001027180e0ef05041e3001da6401034780c2e00100918110e2627cefec7946844622c434040800108c2020186920158e3fbb736205815250b710201049160e0e9fb9ac8fe03fc22794002ed7c53100080e87c023449e0020a91e1a0ef0f4fce90d1c213c4af002007080d0103737860001844f17200188922178ebc2023fb485001215d2d6104820104918108f0105086bcd1e06b88538ea75213f89f2d0bc0d0541190644028e4910024c7221c8f0c6b04f80d521eef0212983c351a09f37c3000c3002041227c4e60020a9261d8f9a83b3504d2a08020200809180c8e50f031412f860cc00c290e0b0e2040087a1034063f58530905000523029000c0b120c8e2b8158c9791ff29bf81c24dc1f849b89c1954ff0152980cb224d12620028e922200eac7f89ff2dff0709be1f84df11835acff1544a82b05c17c9108a0a0024c9241f0ee4816f120488150a89c600c2b120c8ee866c2cee4dfe1effc1b137c44200f839b5efc6f711f419d2be18a84002d291e1f0eec8f0c02ec27c334bfc07f0c9f3681828c027fe11b4eb3f2b10020c7201c0e622677ee5cd422c104000244496102018491c128ea2fd408f821402460102b100b8e83521a105c052e2034085a1034063e45)) (bKG 0xa8d0d524e1010521049e3861a2ea188000809140b8f111cc848af9ffdbfd268020d38d8538a7250b81410020211812474001889281c0f3538202d276b87027f0c8f904012514ed88e0014291e140e20059e818845188000409140b8e55c81ce807e330c64424000807180e0e218da3035f400cec4022289ba068960014291a130e37fb47ea301be18be223c880d1c64fff7e118fea8891744fcfe0028c7221d8e21d1855a4e047e0c0a2c99d0c091122804e4018691c158e9fb9ac8fe03fc21798002ed7c53100080e87c023449e0020a91e1a0f20b15c198420085ac6820308d06c0820104b1c130e3c11f0e4148180de14908a5150e20140716118e83521a105c052ed7caacb0c117ba440117d5016c00904c3225532b83544f2002049221b8ed47ff015cb9c0223d138a8576a7d540080b832088d88c4028e71c198e9090a0c95fa47d23fbe4117888e401421cc4499fdf088e402795e09f4024a7221c0f308f02de1f447d898de80272899112fcf140005004338e844f4024a7241c0e23e08ffc822f30050aa111687c88efe11127809e6709f4020a7201a8eb835fc2aec610bc03f0e40507d405b00882c19611aa479002447201a0ee8c4c8307d1678fa259e0278414e3644618868584d5fa782c1d4af86e90c799e002ce724210f30909030e047f135f4c388804fc88c3e630be245f58032988b4223a14221247b0024a728210e6044241980e0080b0c090e42f023d525cfa18f015c4fc840a609c989aa466fb3c8d09e03428d4400a3990002ce726238e47e06b94e02f862f99003113e232fc88f7f84624fda45324fcfe0024c7221e0f088d1080140e9e8870c0146b100d0ec4c8c48be847811e447809e008e289983f810493f1e040c8b19c8138b80028c7261f0f0cf88d3d68f002e64048801e8800860086004f17200188920168ead2d0021c690fb11c05f009d463b34bf3ca4b130009e780024a71e190f1d31a0023ff584013d30840e3a0042898a00144720130e3c04043cc10588062c18a00c2b160e0ec0762896f9e408218a03a8321adf382c0870b00024a91c160f303f7184fe43c30081ec881027eb840a54e0184920140ff110e0240600588062c38600c2b180e8f00cf0ea571c81ed41a822501fa8c9124a92193cb900186724188e3c09f99702b84144f9090c608a31820142920128e5c12087682a2a4e600c29120b8e4244139048052e7e031e91a0102b08080e49)))))) (jI 1074066 0x35e0429c753a893e1e04fb4f94fa689a0a82320c880a39488))
-  h (by decide +kernel)
-theorem xu3b74
- (ft:Frame 3 1 i b v k r e w g a z u n D)
- (mid:Middle69 i v k r e w g a)
- (hp:HPass g u n ht)
- (hh3:g=0 → u%4=3 → -1≤ht)
- (tw4:(e-u)%4≤1) :
- 0≤9*k+14*r-9*e-4*w-11*g+69*i-40*b-27*v+8*(2*D)+2*(g-g%16)+8*ht+19*(if 0<g then e else 0) := by
- obtain ⟨⟨ii,bi,bn,vn,iv,en,eu,er,rn,ki,so⟩,an,zn,gd,zd,ord,lo,cs⟩:=ft
- obtain ⟨sh,mth,msm,ml⟩:=mid
- norm_num at cs ord gd zd
- obtain ⟨hl,h0,h1,hs,hn⟩:=hp
- by_contra! bad
- rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,far|near|high⟩
- ·have sm:=msm g0
-  have thr:=mth g0
-  simp only [g0,lt_self_iff_false,if_false] at bad
-  have f0 : 0 ≤ i := by (om955 ii)
-  have f1 : 0 ≤ b := by (om955 bn)
-  have f2 : 0 ≤ (-b)+i := by (om955 bi)
-  have f3 : 0 ≤ v := by (om955 vn)
-  have f4 : 0 ≤ 1+(-i)+(-v) := by (om955 iv)
-  have f5 : 0 ≤ e := by (om955 en)
-  have f6 : 0 ≤ 1+(-e) := by (om955 eu)
-  have f7 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by (om955 er)
-  have f8 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by (om955 er)
-  have f9 : 0 ≤ r := by (om955 rn)
-  have f10 : 0 ≤ i+k := by (om955 ki)
-  have f11 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by (om955 so)
-  have f12 : 0 ≤ a := by (om955 an)
-  have f13 : 0 ≤ (-8)*(z/8)+z := by (om955 zd)
-  have f14 : 0 ≤ (8)*(z/8)+(-z) := by (om955 zd)
-  have f15 : 0 ≤ (-k)+r+(2)*u+(-w)+(-z) := by (om955 ord)
-  have f16 : 0 ≤ k+(-r)+(-2)*u+w+z := by (om955 ord)
-  have f17 : 0 ≤ 1+D := by (om955 lo)
-  have f18 : 0 ≤ D+(-2)*(u/2)+u := by (om955 lo)
-  have f19 : 0 ≤ 1+(2)*(u/2)+(-u) := by (om955)
-  have f20 : 0 ≤ (-4)*(u/4)+u := by (om955)
-  have f21 : 0 ≤ 3+(4)*(u/4)+(-u) := by (om955)
-  have f22 : 0 ≤ 15+(16)*(g/16)+(-g) := by (om955)
-  have f23 : (0 ≤ (-a)+(-2)*g+k+(2)*w ∨ 0 ≤ (2)*k+(-r)+(2)*w) := by (om955 sh)
-  have f24 : 0 ≤ g := by (om955 g0)
-  have f25 : 0 ≤ (-g) := by (om955 g0)
-  have f26 : 0 ≤ i+r+(-w) := by (om955 wi)
-  have f27 : (0 ≤ (-v) ∨ 0 ≤ (-2)+r) := by (om955 z3 ii vn iv)
-  have f28 : (0 ≤ (-v) ∨ 0 ≤ (-w)) := by (om955 z3 ii vn iv)
-  have f29 : (0 ≤ (-r) ∨ (0 ≤ (-2)+r ∨ (0 ≤ (-w) ∨ 0 ≤ (-2)+w))) := by clear * - sm;first | omega | (by_contra! tmp;have a0:=sm (by omega) (by omega);omega)
-  have f30 : 0 ≤ (-4)*((e-u)/4)+e+(-u) := by (om955)
-  have f31 : 0 ≤ 1+(4)*((e-u)/4)+(-e)+u := by (om955 tw4)
-  have f32 : 0 ≤ 2+ht := by (om955 hl)
-  have f33 : (0 ≤ (-1)+(-4)*(u/4)+u ∨ 0 ≤ ht) := by clear * - h0 g0;first | omega | (by_contra! tmp;have a0:=h0 (by omega) (by omega);omega)
-  have f34 : (0 ≤ 2+(4)*(u/4)+(-u) ∨ 0 ≤ 1+ht) := by clear * - hh3 g0;first | omega | (by_contra! tmp;have a0:=hh3 (by omega) (by omega);omega)
-  have f35 : 0 ≤ (-1)+(-16)*D+(-32)*(g/16)+(40)*b+(9)*e+(11)*g+(-8)*ht+(-69)*i+(-9)*k+(-14)*r+(27)*v+(4)*w := by (om955 bad g0)
-  have f36 : (0 ≤ (-1)+(-((r-e)/2)) ∨ 0 ≤ ((r-e)/2)) := by (om955)
-  have f37 : (0 ≤ 3+(-r) ∨ 0 ≤ (-4)+r) := by (om955)
-  have f38 : (0 ≤ (-1)+(-(g/16)) ∨ 0 ≤ (g/16)) := by (om955)
-  have f39 : (0 ≤ 3+(-k) ∨ 0 ≤ (-4)+k) := by (om955)
-  have f40 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := by (om955)
-  have f41 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := by (om955)
-  have f42 : (0 ≤ (-1)+(-D) ∨ 0 ≤ D) := by (om955)
-  have f43 : (0 ≤ (-2)+(-ht) ∨ 0 ≤ 1+ht) := by (om955)
-  have f44 : (0 ≤ (-((r-e)/2)) ∨ 0 ≤ (-1)+((r-e)/2)) := by (om955)
-  have f45 : (0 ≤ (-1)+(-(g/16))+g ∨ 0 ≤ (g/16)+(-g)) := by (om955)
-  have f46 : (0 ≤ ((e-u)/4)+(u/4)+(-r)+w ∨ 0 ≤ (-1)+(-((e-u)/4))+(-(u/4))+r+(-w)) := by (om955)
-  have f47 : (0 ≤ (-1)+(-w) ∨ 0 ≤ w) := by (om955)
-  have f48 : (0 ≤ ((e-u)/4)+(u/4) ∨ 0 ≤ (-1)+(-((e-u)/4))+(-(u/4))) := by (om955)
-  have f49 : (0 ≤ 2+(-k) ∨ 0 ≤ (-3)+k) := by (om955)
-  have f50 : (0 ≤ (-1)+(-((e-u)/4))+(-(z/8)) ∨ 0 ≤ ((e-u)/4)+(z/8)) := by (om955)
-  have f51 : (0 ≤ (-2)*((r-e)/2)+(u/4)+(-(z/8))+(-e)+r ∨ 0 ≤ (-1)+(2)*((r-e)/2)+(-(u/4))+(z/8)+e+(-r)) := by (om955)
-  have f52 : (0 ≤ (-1)+(2)*(u/4)+(-(u/2)) ∨ 0 ≤ (-2)*(u/4)+(u/2)) := by (om955)
-  exact certu3bA (pZB 9 (pZB 4 (pZB 2 (pZB 1 (pZL D) (pZL (g/16))) (pZB 3 (pZL ((r-e)/2)) (pZL ((e-u)/4)))) (pZB 6 (pZB 5 (pZL (u/4)) (pZL (u/2))) (pZB 7 (pZL (z/8)) (pZB 8 (pZL a) (pZL b))))) (pZB 14 (pZB 11 (pZB 10 (pZL e) (pZL g)) (pZB 12 (pZL ht) (pZB 13 (pZL i) (pZL k)))) (pZB 16 (pZB 15 (pZL r) (pZL u)) (pZB 17 (pZL v) (pZB 18 (pZL w) (pZL z)))))) ⟨⟨⟨⟨⟨f0,⟨f1,f2⟩⟩,⟨f3,⟨f4,f5⟩⟩⟩,⟨⟨f6,⟨f7,f8⟩⟩,⟨⟨f9,f10⟩,⟨f11,f12⟩⟩⟩⟩,⟨⟨⟨f13,⟨f14,f15⟩⟩,⟨f16,⟨f17,f18⟩⟩⟩,⟨⟨f19,⟨f20,f21⟩⟩,⟨⟨f22,f23⟩,⟨f24,f25⟩⟩⟩⟩⟩,⟨⟨⟨⟨f26,⟨f27,f28⟩⟩,⟨f29,⟨f30,f31⟩⟩⟩,⟨⟨f32,⟨f33,f34⟩⟩,⟨⟨f35,f36⟩,⟨f37,f38⟩⟩⟩⟩,⟨⟨⟨f39,⟨f40,f41⟩⟩,⟨⟨f42,f43⟩,⟨f44,f45⟩⟩⟩,⟨⟨f46,⟨f47,f48⟩⟩,⟨⟨f49,f50⟩,⟨f51,f52⟩⟩⟩⟩⟩⟩
- ·simp only [if_pos (show 0<g by omega)] at bad
-  have f0 : 0 ≤ i := by (om955 ii)
-  have f1 : 0 ≤ b := by (om955 bn)
-  have f2 : 0 ≤ (-b)+i := by (om955 bi)
-  have f3 : 0 ≤ v := by (om955 vn)
-  have f4 : 0 ≤ 1+(-i)+(-v) := by (om955 iv)
-  have f5 : 0 ≤ e := by (om955 en)
-  have f6 : 0 ≤ 1+(-e) := by (om955 eu)
-  have f7 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by (om955 er)
-  have f8 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by (om955 er)
-  have f9 : 0 ≤ i+k := by (om955 ki)
-  have f10 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by (om955 so)
-  have f11 : 0 ≤ z := by (om955 zn)
-  have f12 : 0 ≤ (8)*(g/8)+(-g) := by (om955 gd)
-  have f13 : 0 ≤ (-k)+r+(2)*u+(-w)+(-z) := by (om955 ord)
-  have f14 : 0 ≤ k+(-r)+(-2)*u+w+z := by (om955 ord)
-  have f15 : 0 ≤ 1+D := by (om955 lo)
-  have f16 : 0 ≤ D+(-2)*(u/2)+u := by (om955 lo)
-  have f17 : 0 ≤ 1+(2)*(u/2)+(-u) := by (om955)
-  have f18 : 0 ≤ 1+(-(g/8))+(2)*(g/16) := by (om955 gd)
-  have f19 : 0 ≤ (-8)+g := by (om955 ge gd)
-  have f20 : 0 ≤ (-z) := by (om955 zz)
-  have f21 : 0 ≤ e+(-v) := by clear * - ve iv ii en vn;first | omega | (by_contra! tmp;have a0:=ve (by omega);omega)
-  have f22 : 0 ≤ (-g)+r := by (om955 far)
-  have f23 : (0 ≤ (-2)*g+r+w ∨ 0 ≤ (-2)*g+i+r) := by (om955 far)
-  have f24 : 0 ≤ (-4)*((e-u)/4)+e+(-u) := by (om955)
-  have f25 : 0 ≤ 1+(4)*((e-u)/4)+(-e)+u := by (om955 tw4)
-  have f26 : 0 ≤ 2+ht := by (om955 hl)
-  have f27 : 0 ≤ (-1)+(-16)*D+(-32)*(g/16)+(40)*b+(-10)*e+(11)*g+(-8)*ht+(-69)*i+(-9)*k+(-14)*r+(27)*v+(4)*w := by (om955 bad ge)
-  have f28 : (0 ≤ (-1)+(-((e-u)/4)) ∨ 0 ≤ ((e-u)/4)) := by (om955)
-  have f29 : (0 ≤ 8+(-r) ∨ 0 ≤ (-9)+r) := by (om955)
-  have f30 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := by (om955)
-  have f31 : (0 ≤ 4+(-k) ∨ 0 ≤ (-5)+k) := by (om955)
-  have f32 : (0 ≤ 9+(-w) ∨ 0 ≤ (-10)+w) := by (om955)
-  have f33 : (0 ≤ 3+(-u) ∨ 0 ≤ (-4)+u) := by (om955)
-  have f34 : (0 ≤ 1+(-(u/2)) ∨ 0 ≤ (-2)+(u/2)) := by (om955)
-  have f35 : (0 ≤ (-D)+(-((e-u)/4))+(u/2)+(-u) ∨ 0 ≤ (-1)+D+((e-u)/4)+(-(u/2))+u) := by (om955)
-  have f36 : (0 ≤ 3+(-((r-e)/2)) ∨ 0 ≤ (-4)+((r-e)/2)) := by (om955)
-  have f37 : (0 ≤ (-5)+((r-e)/2)+(2)*((e-u)/4)+(-(u/2))+u ∨ 0 ≤ 4+(-((r-e)/2))+(-2)*((e-u)/4)+(u/2)+(-u)) := by (om955)
-  exact certu3bB (pZB 8 (pZB 4 (pZB 2 (pZB 1 (pZL D) (pZL (g/8))) (pZB 3 (pZL (g/16)) (pZL ((r-e)/2)))) (pZB 6 (pZB 5 (pZL ((e-u)/4)) (pZL (u/2))) (pZB 7 (pZL b) (pZL e)))) (pZB 12 (pZB 10 (pZB 9 (pZL g) (pZL ht)) (pZB 11 (pZL i) (pZL k))) (pZB 14 (pZB 13 (pZL r) (pZL u)) (pZB 15 (pZL v) (pZB 16 (pZL w) (pZL z)))))) ⟨⟨⟨⟨⟨f0,f1⟩,⟨f2,f3⟩⟩,⟨⟨f4,f5⟩,⟨f6,⟨f7,f8⟩⟩⟩⟩,⟨⟨⟨f9,f10⟩,⟨f11,⟨f12,f13⟩⟩⟩,⟨⟨f14,f15⟩,⟨f16,⟨f17,f18⟩⟩⟩⟩⟩,⟨⟨⟨⟨f19,f20⟩,⟨f21,f22⟩⟩,⟨⟨f23,f24⟩,⟨f25,⟨f26,f27⟩⟩⟩⟩,⟨⟨⟨f28,f29⟩,⟨f30,⟨f31,f32⟩⟩⟩,⟨⟨f33,f34⟩,⟨f35,⟨f36,f37⟩⟩⟩⟩⟩⟩
- ·have hn:=hn (by omega) (by omega)
-  simp only [if_pos (show 0<g by omega)] at bad
-  have f0 : 0 ≤ i := by (om955 ii)
-  have f1 : 0 ≤ (-b)+i := by (om955 bi)
-  have f2 : 0 ≤ e := by (om955 en)
-  have f3 : 0 ≤ r := by (om955 rn)
-  have f4 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by (om955 so)
-  have f5 : 0 ≤ a := by (om955 an)
-  have f6 : 0 ≤ z := by (om955 zn)
-  have f7 : 0 ≤ (-8)*(g/8)+g := by (om955 gd)
-  have f8 : 0 ≤ (8)*(g/8)+(-g) := by (om955 gd)
-  have f9 : 0 ≤ (-k)+r+(2)*u+(-w)+(-z) := by (om955 ord)
-  have f10 : 0 ≤ k+(-r)+(-2)*u+w+z := by (om955 ord)
-  have f11 : 0 ≤ 1+(-(g/8))+(2)*(g/16) := by (om955 gd)
-  have f12 : 0 ≤ (-8)+g := by (om955 ge gd)
-  have f13 : 0 ≤ (-z) := by (om955 zz)
-  have f14 : 0 ≤ e+(-v) := by clear * - ve iv ii en vn;first | omega | (by_contra! tmp;have a0:=ve (by omega);omega)
-  have f15 : 0 ≤ u := by (om955 near)
-  have f16 : 0 ≤ (-u) := by (om955 near)
-  have f17 : (0 ≤ (-a)+(-2)*g+(2)*n+r+w ∨ 0 ≤ (-2)*g+i+(4)*n+r) := by (om955 near)
-  have f18 : 0 ≤ (2)*D+(-g)+i+r := by (om955 near)
-  have f19 : 0 ≤ 2+ht := by (om955 hl)
-  have f20 : 0 ≤ 2+ht+(-n) := by (om955 hn)
-  have f21 : (0 ≤ 3+(-n) ∨ 0 ≤ (-3)+ht) := by (om955 hn)
-  have f22 : 0 ≤ (-1)+(-16)*D+(-32)*(g/16)+(40)*b+(-10)*e+(11)*g+(-8)*ht+(-69)*i+(-9)*k+(-14)*r+(27)*v+(4)*w := by (om955 bad ge)
-  have f23 : (0 ≤ 4+(-D) ∨ 0 ≤ (-5)+D) := by (om955)
-  have f24 : (0 ≤ 1+(-(g/8)) ∨ 0 ≤ (-2)+(g/8)) := by (om955)
-  exact certu3bT (pZB 8 (pZB 4 (pZB 2 (pZB 1 (pZL D) (pZL (g/8))) (pZB 3 (pZL (g/16)) (pZL a))) (pZB 6 (pZB 5 (pZL b) (pZL e)) (pZB 7 (pZL g) (pZL ht)))) (pZB 12 (pZB 10 (pZB 9 (pZL i) (pZL k)) (pZB 11 (pZL n) (pZL r))) (pZB 14 (pZB 13 (pZL u) (pZL v)) (pZB 15 (pZL w) (pZL z))))) ⟨⟨⟨⟨f0,⟨f1,f2⟩⟩,⟨f3,⟨f4,f5⟩⟩⟩,⟨⟨f6,⟨f7,f8⟩⟩,⟨f9,⟨f10,f11⟩⟩⟩⟩,⟨⟨⟨f12,⟨f13,f14⟩⟩,⟨f15,⟨f16,f17⟩⟩⟩,⟨⟨f18,⟨f19,f20⟩⟩,⟨⟨f21,f22⟩,⟨f23,f24⟩⟩⟩⟩⟩
- ·simp only [if_pos (show 0<g by omega)] at bad
-  have f0 : 0 ≤ i := by (om955 ii)
-  have f1 : 0 ≤ b := by (om955 bn)
-  have f2 : 0 ≤ (-b)+i := by (om955 bi)
-  have f3 : 0 ≤ v := by (om955 vn)
-  have f4 : 0 ≤ 1+(-i)+(-v) := by (om955 iv)
-  have f5 : 0 ≤ e := by (om955 en)
-  have f6 : 0 ≤ 1+(-e) := by (om955 eu)
-  have f7 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by (om955 er)
-  have f8 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by (om955 er)
-  have f9 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by (om955 so)
-  have f10 : 0 ≤ a := by (om955 an)
-  have f11 : 0 ≤ z := by (om955 zn)
-  have f12 : 0 ≤ (-8)*(g/8)+g := by (om955 gd)
-  have f13 : 0 ≤ (8)*(g/8)+(-g) := by (om955 gd)
-  have f14 : 0 ≤ (-k)+r+(2)*u+(-w)+(-z) := by (om955 ord)
-  have f15 : 0 ≤ k+(-r)+(-2)*u+w+z := by (om955 ord)
-  have f16 : 0 ≤ 1+D := by (om955 lo)
-  have f17 : 0 ≤ D+(-2)*(u/2)+u := by (om955 lo)
-  have f18 : 0 ≤ (-2)*(u/2)+u := by (om955)
-  have f19 : 0 ≤ 1+(2)*(u/2)+(-u) := by (om955)
-  have f20 : 0 ≤ (-4)*(u/4)+u := by (om955)
-  have f21 : 0 ≤ 3+(4)*(u/4)+(-u) := by (om955)
-  have f22 : 0 ≤ (-16)*(g/16)+g := by (om955)
-  have f23 : 0 ≤ 1+(-(g/8))+(2)*(g/16) := by (om955 gd)
-  have f24 : 0 ≤ (-8)+g := by (om955 ge gd)
-  have f25 : 0 ≤ (-1)+(g/8) := by (om955 ge gd)
-  have f26 : 0 ≤ (-z) := by (om955 zz)
-  have f27 : 0 ≤ e+(-v) := by clear * - ve iv ii en vn;first | omega | (by_contra! tmp;have a0:=ve (by omega);omega)
-  have f28 : 0 ≤ (-a)+(-2)*g+r+w := by (om955 high)
-  have f29 : 0 ≤ a+(2)*g+(-r)+(-w) := by (om955 high)
-  have f30 : 0 ≤ i+(2)*r+(-4)*v+(-w) := by (om955 high)
-  have f31 : 0 ≤ 2+(-2)*e+(4)*g+(5)*i+(4)*r+(-5)*w := by (om955 high)
-  have f32 : 0 ≤ (-4)*((e-u)/4)+e+(-u) := by (om955)
-  have f33 : 0 ≤ 1+(4)*((e-u)/4)+(-e)+u := by (om955 tw4)
-  have f34 : 0 ≤ 2+ht := by (om955 hl)
-  have f35 : (0 ≤ (-1)+(-4)*(u/4)+u ∨ 0 ≤ 1+ht) := by clear * - h1;first | omega | (by_contra! tmp;have a0:=h1 (by omega);omega)
-  have f36 : (0 ≤ 7+(-g) ∨ (0 ≤ (-9)+g ∨ (0 ≤ (-u) ∨ (0 ≤ (4)*(u/4)+(-u) ∨ (0 ≤ (-2)+(-4)*(u/4)+u ∨ 0 ≤ ht))))) := by clear * - hs;first | omega | (by_contra! tmp;have a0:=hs (by omega) (by omega) (by omega);omega)
-  have f37 : 0 ≤ (-1)+(-16)*D+(-32)*(g/16)+(40)*b+(-10)*e+(11)*g+(-8)*ht+(-69)*i+(-9)*k+(-14)*r+(27)*v+(4)*w := by (om955 bad ge)
-  have f38 : (0 ≤ (-1)+(-((e-u)/4)) ∨ 0 ≤ ((e-u)/4)) := by (om955)
-  have f39 : (0 ≤ 1+(-(u/2)) ∨ 0 ≤ (-2)+(u/2)) := by (om955)
-  have f40 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := by (om955)
-  have f41 : (0 ≤ 1+(-a) ∨ 0 ≤ (-2)+a) := by (om955)
-  have f42 : (0 ≤ 4+(-((r-e)/2)) ∨ 0 ≤ (-5)+((r-e)/2)) := by (om955)
-  have f43 : (0 ≤ 9+(-w) ∨ 0 ≤ (-10)+w) := by (om955)
-  have f44 : (0 ≤ 4+(-k) ∨ 0 ≤ (-5)+k) := by (om955)
-  have f45 : (0 ≤ 8+(-g) ∨ 0 ≤ (-9)+g) := by (om955)
-  have f46 : (0 ≤ 7+(-r) ∨ 0 ≤ (-8)+r) := by (om955)
-  have f47 : (0 ≤ (-(u/4)) ∨ 0 ≤ (-1)+(u/4)) := by (om955)
-  have f48 : (0 ≤ 6+(-k) ∨ 0 ≤ (-7)+k) := by (om955)
-  have f49 : (0 ≤ 2+(-((r-e)/2)) ∨ 0 ≤ (-3)+((r-e)/2)) := by (om955)
-  have f50 : (0 ≤ ((e-u)/4)+(u/4) ∨ 0 ≤ (-1)+(-((e-u)/4))+(-(u/4))) := by (om955)
-  have f51 : (0 ≤ 6+(-r) ∨ 0 ≤ (-7)+r) := by (om955)
-  have f52 : (0 ≤ 1+(-(g/8)) ∨ 0 ≤ (-2)+(g/8)) := by (om955)
-  have f53 : (0 ≤ (-(g/16)) ∨ 0 ≤ (-1)+(g/16)) := by (om955)
-  have f54 : (0 ≤ 18+(-k) ∨ 0 ≤ (-19)+k) := by (om955)
-  have f55 : (0 ≤ 10+(-r) ∨ 0 ≤ (-11)+r) := by (om955)
-  have f56 : (0 ≤ 5+(-((r-e)/2)) ∨ 0 ≤ (-6)+((r-e)/2)) := by (om955)
-  have f57 : (0 ≤ 16+(-g) ∨ 0 ≤ (-17)+g) := by (om955)
-  have f58 : (0 ≤ (-a) ∨ 0 ≤ (-1)+a) := by (om955)
-  have f59 : (0 ≤ 10+(-u) ∨ 0 ≤ (-11)+u) := by (om955)
-  have f60 : (0 ≤ 11+(-u) ∨ 0 ≤ (-12)+u) := by (om955)
-  have f61 : (0 ≤ 18+(-g) ∨ 0 ≤ (-19)+g) := by (om955)
-  have f62 : (0 ≤ (-1)+(-D) ∨ 0 ≤ D) := by (om955)
-  have f63 : (0 ≤ (-((r-e)/2))+(3)*((e-u)/4)+(3)*(u/4)+(-e)+g+(-r) ∨ 0 ≤ (-1)+((r-e)/2)+(-3)*((e-u)/4)+(-3)*(u/4)+e+(-g)+r) := by (om955)
-  have f64 : (0 ≤ 2+(-(g/8)) ∨ 0 ≤ (-3)+(g/8)) := by (om955)
-  have f65 : (0 ≤ 7+(-((r-e)/2)) ∨ 0 ≤ (-8)+((r-e)/2)) := by (om955)
-  have f66 : (0 ≤ (-4)+(-((e-u)/4)) ∨ 0 ≤ 3+((e-u)/4)) := by (om955)
-  have f67 : (0 ≤ ((e-u)/4)+(u/4)+(-k)+u+v ∨ 0 ≤ (-1)+(-((e-u)/4))+(-(u/4))+k+(-u)+(-v)) := by (om955)
-  have f68 : (0 ≤ (-5)+(-((e-u)/4)) ∨ 0 ≤ 4+((e-u)/4)) := by (om955)
-  have f69 : (0 ≤ 25+(-g) ∨ 0 ≤ (-26)+g) := by (om955)
-  have f70 : (0 ≤ 8+(-((r-e)/2)) ∨ 0 ≤ (-9)+((r-e)/2)) := by (om955)
-  have f71 : (0 ≤ 3+(2)*D+(-2)*(g/8)+(4)*(g/16)+((r-e)/2)+(-4)*b+e+(-g)+ht+(6)*i+r+(-v) ∨ 0 ≤ (-4)+(-2)*D+(2)*(g/8)+(-4)*(g/16)+(-((r-e)/2))+(4)*b+(-e)+g+(-ht)+(-6)*i+(-r)+v) := by (om955)
-  have f72 : (0 ≤ 1+(-(g/16)) ∨ 0 ≤ (-2)+(g/16)) := by (om955)
-  have f73 : (0 ≤ (2)*D+(-(g/8))+(4)*(g/16)+(-4)*b+e+ht+(5)*i+v ∨ 0 ≤ (-1)+(-2)*D+(g/8)+(-4)*(g/16)+(4)*b+(-e)+(-ht)+(-5)*i+(-v)) := by (om955)
-  have f74 : (0 ≤ 13+(-((r-e)/2)) ∨ 0 ≤ (-14)+((r-e)/2)) := by (om955)
-  have f75 : (0 ≤ 7+(-k) ∨ 0 ≤ (-8)+k) := by (om955)
-  have f76 : (0 ≤ (-2)*(g/8)+(u/4) ∨ 0 ≤ (-1)+(2)*(g/8)+(-(u/4))) := by (om955)
-  have f77 : (0 ≤ 3+D+(g/8)+(2)*(g/16)+(-2)*b+(-g)+(3)*i+r+(-v) ∨ 0 ≤ (-4)+(-D)+(-(g/8))+(-2)*(g/16)+(2)*b+g+(-3)*i+(-r)+v) := by (om955)
-  have f78 : (0 ≤ (-3)*(g/8)+((r-e)/2)+(2)*((e-u)/4)+(-(u/2))+(-b)+i+u+(-v) ∨ 0 ≤ (-1)+(3)*(g/8)+(-((r-e)/2))+(-2)*((e-u)/4)+(u/2)+b+(-i)+(-u)+v) := by (om955)
-  exact certu3bL (pZB 9 (pZB 4 (pZB 2 (pZB 1 (pZL D) (pZL (g/8))) (pZB 3 (pZL (g/16)) (pZL ((r-e)/2)))) (pZB 6 (pZB 5 (pZL ((e-u)/4)) (pZL (u/4))) (pZB 7 (pZL (u/2)) (pZB 8 (pZL a) (pZL b))))) (pZB 14 (pZB 11 (pZB 10 (pZL e) (pZL g)) (pZB 12 (pZL ht) (pZB 13 (pZL i) (pZL k)))) (pZB 16 (pZB 15 (pZL r) (pZL u)) (pZB 17 (pZL v) (pZB 18 (pZL w) (pZL z)))))) ⟨⟨⟨⟨⟨⟨f0,f1⟩,⟨f2,f3⟩⟩,⟨⟨f4,f5⟩,⟨f6,⟨f7,f8⟩⟩⟩⟩,⟨⟨⟨f9,f10⟩,⟨f11,⟨f12,f13⟩⟩⟩,⟨⟨f14,f15⟩,⟨f16,⟨f17,f18⟩⟩⟩⟩⟩,⟨⟨⟨⟨f19,f20⟩,⟨f21,⟨f22,f23⟩⟩⟩,⟨⟨f24,f25⟩,⟨f26,⟨f27,f28⟩⟩⟩⟩,⟨⟨⟨f29,f30⟩,⟨f31,⟨f32,f33⟩⟩⟩,⟨⟨f34,f35⟩,⟨f36,⟨f37,f38⟩⟩⟩⟩⟩⟩,⟨⟨⟨⟨⟨f39,f40⟩,⟨f41,⟨f42,f43⟩⟩⟩,⟨⟨f44,f45⟩,⟨f46,⟨f47,f48⟩⟩⟩⟩,⟨⟨⟨f49,f50⟩,⟨f51,⟨f52,f53⟩⟩⟩,⟨⟨f54,f55⟩,⟨f56,⟨f57,f58⟩⟩⟩⟩⟩,⟨⟨⟨⟨f59,f60⟩,⟨f61,⟨f62,f63⟩⟩⟩,⟨⟨f64,f65⟩,⟨f66,⟨f67,f68⟩⟩⟩⟩,⟨⟨⟨f69,f70⟩,⟨f71,⟨f72,f73⟩⟩⟩,⟨⟨f74,f75⟩,⟨f76,⟨f77,f78⟩⟩⟩⟩⟩⟩⟩
 private def tblz3A:=(pZB 26 (pZB 13 (pZB 6 (pZB 3 (pZB 1 nPAA (pZB 2 nPAH nPF2)) (pZB 4 nP5 (pZB 5 nPEZ nPB9))) (pZB 9 (pZB 7 (pZL (pZQ (pZA nPEQ nPA))) (pZB 8 (pZL (pZQ (pZA nPER nPE))) nPAB)) (pZB 11 (pZB 10 (pZL (pZQ nPEa)) (pZL (pZQ nPF3))) (pZB 12 nPAI nPAk)))) (pZB 19 (pZB 16 (pZB 14 nPES (pZB 15 (pZL (pZQ (pZA (pZC (-8) 6) nPH))) (pZL (pZQ (pZA (pZC (8) 6) nPG))))) (pZB 17 (pZL (pZQ (pZA (pZA (pZA nPBv nPAb) nPJ) nPG))) (pZB 18 (pZL (pZQ (pZA (pZA (pZA nPBw nPAt) nPP) nPH))) nPCA))) (pZB 22 (pZB 20 (pZL (pZQ (pZA nPEH nPC))) (pZB 21 (pZL (pZQ (pZA nPBC nPC))) nPF4)) (pZB 24 (pZB 23 (pZL (pZQ (pZA nPBM nPC))) (pZL (pZQ (pZA nPEI nPF)))) (pZB 25 nP8 (pZL (pZO (pZQ (pZA (pZA nPDC nPK) nPAK)) (pZQ (pZA (pZA nPBG nPE) nPAK))))))))) (pZB 39 (pZB 32 (pZB 29 (pZB 27 nPAC (pZB 28 (pZL nPBq) (pZL (pZQ nPF5)))) (pZB 30 nPE0 (pZB 31 (pZL (pZO nPBY nPAw)) (pZL (pZO nPBY (pZO (pZQ (pZA (pZA nPB nPK) nPAK)) (pZQ (pZA (pZA (pZA nPT nPBG) nPE) nPAK)))))))) (pZB 35 (pZB 33 (pZL (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPDJ (pZC (20) 8)) (pZC (16) 9)) (pZC (6) 10)) (pZC (-41) 11)) (pZC (-12) 12)) nPBE) (pZC (19) 15)) nPCc) nPBO))) (pZB 34 nPBI nPq)) (pZB 37 (pZB 36 nPAe nPAT) (pZB 38 nPBJ (pZL nPFb))))) (pZB 45 (pZB 42 (pZB 40 nPBD (pZB 41 nPAo nPAv)) (pZB 43 nPA6 (pZB 44 (pZL nPC3) (pZL (pZO (pZQ (pZA (pZA (pZA (pZA (pZA nPl nPBt) nPd) nPS) nPC) nPBQ)) (pZQ (pZA (pZA (pZA (pZA (pZA nPBW nPBu) nPQ) nPK) nPF) nPCX))))))) (pZB 48 (pZB 46 nPB4 (pZB 47 nPBx (pZL nPDD))) (pZB 50 (pZB 49 (pZL nPFe) nPCQ) (pZB 51 (pZL nPEL) (pZL (pZO (pZQ (pZA nPED nPX)) (pZQ (pZA (pZA nPT nPl) nPR))))))))))
 private def bKH:=tree85 WD (fun _=>((fun t=>jI (t%268435456) (t >>> 28)) 0)) (fun _=>((fun t=>jI (t%268435456) (t >>> 28)))) ((fun t=>jI (t%268435456) (t >>> 28))) 6 1 1
 private theorem certz3A (c:Int.Internal.Linear.Context) (h:present c tblz3A) : False :=
@@ -1424,160 +1181,160 @@ theorem xz374
  ·have sm:=msm g0
   have thr:=mth g0
   simp only [g0,lt_self_iff_false,if_false] at bad
-  have f0 : 0 ≤ i := by (om955 ii)
-  have f1 : 0 ≤ b := by (om955 bn)
-  have f2 : 0 ≤ (-b)+i := by (om955 bi)
-  have f3 : 0 ≤ v := by (om955 vn)
-  have f4 : 0 ≤ 1+(-i)+(-v) := by (om955 iv)
-  have f5 : 0 ≤ 1+(-e) := by (om955 eu)
-  have f6 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by (om955 er)
-  have f7 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by (om955 er)
-  have f8 : 0 ≤ r := by (om955 rn)
-  have f9 : 0 ≤ i+k := by (om955 ki)
-  have f10 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by (om955 so)
-  have f11 : 0 ≤ a := by (om955 an)
-  have f12 : 0 ≤ z := by (om955 zn)
-  have f13 : 0 ≤ (8)*(g/8)+(-g) := by (om955 gd)
-  have f14 : 0 ≤ (-8)*(z/8)+z := by (om955 zd)
-  have f15 : 0 ≤ (8)*(z/8)+(-z) := by (om955 zd)
-  have f16 : 0 ≤ (-k)+r+(2)*u+(-w)+(-z) := by (om955 ord)
-  have f17 : 0 ≤ k+(-r)+(-2)*u+w+z := by (om955 ord)
-  have f18 : 0 ≤ 1+D := by (om955 lo)
-  have f19 : 0 ≤ D+(-2)*(u/2)+u := by (om955 lo)
-  have f20 : 0 ≤ (-2)*(u/2)+u := by (om955)
-  have f21 : 0 ≤ 1+(2)*(u/2)+(-u) := by (om955)
-  have f22 : 0 ≤ (-4)*(u/4)+u := by (om955)
-  have f23 : 0 ≤ 3+(4)*(u/4)+(-u) := by (om955)
-  have f24 : 0 ≤ 1+(-(g/8))+(2)*(g/16) := by (om955 gd)
-  have f25 : (0 ≤ (-a)+(-2)*g+k+(2)*w ∨ 0 ≤ (2)*k+(-r)+(2)*w) := by (om955 sh)
-  have f26 : 0 ≤ g := by (om955 g0)
-  have f27 : 0 ≤ (-g) := by (om955 g0)
-  have f28 : 0 ≤ i+r+(-w) := by (om955 wi)
-  have f29 : (0 ≤ (-v) ∨ 0 ≤ (-2)+r) := by (om955 z3 ii vn iv)
-  have f30 : (0 ≤ (-v) ∨ 0 ≤ (-w)) := by (om955 z3 ii vn iv)
+  have f0 : 0 ≤ i := by clear * - ii;omega
+  have f1 : 0 ≤ b := by clear * - bn;omega
+  have f2 : 0 ≤ (-b)+i := by clear * - bi;omega
+  have f3 : 0 ≤ v := by clear * - vn;omega
+  have f4 : 0 ≤ 1+(-i)+(-v) := by clear * - iv;omega
+  have f5 : 0 ≤ 1+(-e) := by clear * - eu;omega
+  have f6 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by clear * - er;omega
+  have f7 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by clear * - er;omega
+  have f8 : 0 ≤ r := by clear * - rn;omega
+  have f9 : 0 ≤ i+k := by clear * - ki;omega
+  have f10 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+  have f11 : 0 ≤ a := by clear * - an;omega
+  have f12 : 0 ≤ z := by clear * - zn;omega
+  have f13 : 0 ≤ (8)*(g/8)+(-g) := by clear * - gd;omega
+  have f14 : 0 ≤ (-8)*(z/8)+z := by clear * - zd;omega
+  have f15 : 0 ≤ (8)*(z/8)+(-z) := by clear * - zd;omega
+  have f16 : 0 ≤ (-k)+r+(2)*u+(-w)+(-z) := by clear * - ord;omega
+  have f17 : 0 ≤ k+(-r)+(-2)*u+w+z := by clear * - ord;omega
+  have f18 : 0 ≤ 1+D := by clear * - lo;omega
+  have f19 : 0 ≤ D+(-2)*(u/2)+u := by clear * - lo;omega
+  have f20 : 0 ≤ (-2)*(u/2)+u := by clear * - ;omega
+  have f21 : 0 ≤ 1+(2)*(u/2)+(-u) := by clear * - ;omega
+  have f22 : 0 ≤ (-4)*(u/4)+u := by clear * - ;omega
+  have f23 : 0 ≤ 3+(4)*(u/4)+(-u) := by clear * - ;omega
+  have f24 : 0 ≤ 1+(-(g/8))+(2)*(g/16) := by clear * - gd;omega
+  have f25 : (0 ≤ (-a)+(-2)*g+k+(2)*w ∨ 0 ≤ (2)*k+(-r)+(2)*w) := by clear * - sh;omega
+  have f26 : 0 ≤ g := by clear * - g0;omega
+  have f27 : 0 ≤ (-g) := by clear * - g0;omega
+  have f28 : 0 ≤ i+r+(-w) := by clear * - wi;omega
+  have f29 : (0 ≤ (-v) ∨ 0 ≤ (-2)+r) := by clear * - z3 ii vn iv;omega
+  have f30 : (0 ≤ (-v) ∨ 0 ≤ (-w)) := by clear * - z3 ii vn iv;omega
   have f31 : (0 ≤ (-v) ∨ (0 ≤ (-1)+k+(2)*w ∨ 0 ≤ (-2)+(2)*k+(-r)+(2)*w)) := by clear * - thr vn ii iv;first | omega | (by_contra! tmp;have a0:=thr (by omega);omega)
-  have f32 : 0 ≤ (-1)+(-8)*D+(-48)*(g/16)+(20)*b+(16)*e+(6)*g+(-41)*i+(-12)*k+(-4)*r+(19)*v+(4)*w+(-2)*z := by (om955 bad g0)
-  have f33 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := by (om955)
-  have f34 : (0 ≤ (-1)+(-D) ∨ 0 ≤ D) := by (om955)
-  have f35 : (0 ≤ (-1)+(-(u/2)) ∨ 0 ≤ (u/2)) := by (om955)
-  have f36 : (0 ≤ (-1)+(-(u/4)) ∨ 0 ≤ (u/4)) := by (om955)
-  have f37 : (0 ≤ (-1)+(-(g/16)) ∨ 0 ≤ (g/16)) := by (om955)
-  have f38 : (0 ≤ 2+(-z) ∨ 0 ≤ (-3)+z) := by (om955)
-  have f39 : (0 ≤ (-(z/8)) ∨ 0 ≤ (-1)+(z/8)) := by (om955)
-  have f40 : (0 ≤ (-1)+(-((r-e)/2)) ∨ 0 ≤ ((r-e)/2)) := by (om955)
-  have f41 : (0 ≤ (-k) ∨ 0 ≤ (-1)+k) := by (om955)
-  have f42 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := by (om955)
-  have f43 : (0 ≤ (-2)+(-(u/2)) ∨ 0 ≤ 1+(u/2)) := by (om955)
-  have f44 : (0 ≤ ((r-e)/2)+(-4)*(z/8)+(-i)+(-k)+u+(2)*v ∨ 0 ≤ (-1)+(-((r-e)/2))+(4)*(z/8)+i+k+(-u)+(-2)*v) := by (om955)
-  have f45 : (0 ≤ (-w) ∨ 0 ≤ (-1)+w) := by (om955)
-  have f46 : (0 ≤ (-v) ∨ 0 ≤ (-1)+v) := by (om955)
-  have f47 : (0 ≤ 3+(-r) ∨ 0 ≤ (-4)+r) := by (om955)
-  have f48 : (0 ≤ 1+(-((r-e)/2)) ∨ 0 ≤ (-2)+((r-e)/2)) := by (om955)
-  have f49 : (0 ≤ (-u) ∨ 0 ≤ (-1)+u) := by (om955)
-  have f50 : (0 ≤ 2+(-r) ∨ 0 ≤ (-3)+r) := by (om955)
-  have f51 : (0 ≤ 1+(-((r-e)/2))+(-e) ∨ 0 ≤ (-2)+((r-e)/2)+e) := by (om955)
+  have f32 : 0 ≤ (-1)+(-8)*D+(-48)*(g/16)+(20)*b+(16)*e+(6)*g+(-41)*i+(-12)*k+(-4)*r+(19)*v+(4)*w+(-2)*z := by clear * - bad g0;omega
+  have f33 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := by clear * - ;omega
+  have f34 : (0 ≤ (-1)+(-D) ∨ 0 ≤ D) := by clear * - ;omega
+  have f35 : (0 ≤ (-1)+(-(u/2)) ∨ 0 ≤ (u/2)) := by clear * - ;omega
+  have f36 : (0 ≤ (-1)+(-(u/4)) ∨ 0 ≤ (u/4)) := by clear * - ;omega
+  have f37 : (0 ≤ (-1)+(-(g/16)) ∨ 0 ≤ (g/16)) := by clear * - ;omega
+  have f38 : (0 ≤ 2+(-z) ∨ 0 ≤ (-3)+z) := by clear * - ;omega
+  have f39 : (0 ≤ (-(z/8)) ∨ 0 ≤ (-1)+(z/8)) := by clear * - ;omega
+  have f40 : (0 ≤ (-1)+(-((r-e)/2)) ∨ 0 ≤ ((r-e)/2)) := by clear * - ;omega
+  have f41 : (0 ≤ (-k) ∨ 0 ≤ (-1)+k) := by clear * - ;omega
+  have f42 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := by clear * - ;omega
+  have f43 : (0 ≤ (-2)+(-(u/2)) ∨ 0 ≤ 1+(u/2)) := by clear * - ;omega
+  have f44 : (0 ≤ ((r-e)/2)+(-4)*(z/8)+(-i)+(-k)+u+(2)*v ∨ 0 ≤ (-1)+(-((r-e)/2))+(4)*(z/8)+i+k+(-u)+(-2)*v) := by clear * - ;omega
+  have f45 : (0 ≤ (-w) ∨ 0 ≤ (-1)+w) := by clear * - ;omega
+  have f46 : (0 ≤ (-v) ∨ 0 ≤ (-1)+v) := by clear * - ;omega
+  have f47 : (0 ≤ 3+(-r) ∨ 0 ≤ (-4)+r) := by clear * - ;omega
+  have f48 : (0 ≤ 1+(-((r-e)/2)) ∨ 0 ≤ (-2)+((r-e)/2)) := by clear * - ;omega
+  have f49 : (0 ≤ (-u) ∨ 0 ≤ (-1)+u) := by clear * - ;omega
+  have f50 : (0 ≤ 2+(-r) ∨ 0 ≤ (-3)+r) := by clear * - ;omega
+  have f51 : (0 ≤ 1+(-((r-e)/2))+(-e) ∨ 0 ≤ (-2)+((r-e)/2)+e) := by clear * - ;omega
   exact certz3A (pZB 9 (pZB 4 (pZB 2 (pZB 1 (pZL D) (pZL (g/8))) (pZB 3 (pZL (g/16)) (pZL ((r-e)/2)))) (pZB 6 (pZB 5 (pZL (u/4)) (pZL (u/2))) (pZB 7 (pZL (z/8)) (pZB 8 (pZL a) (pZL b))))) (pZB 13 (pZB 11 (pZB 10 (pZL e) (pZL g)) (pZB 12 (pZL i) (pZL k))) (pZB 15 (pZB 14 (pZL r) (pZL u)) (pZB 16 (pZL v) (pZB 17 (pZL w) (pZL z)))))) ⟨⟨⟨⟨⟨f0,⟨f1,f2⟩⟩,⟨f3,⟨f4,f5⟩⟩⟩,⟨⟨f6,⟨f7,f8⟩⟩,⟨⟨f9,f10⟩,⟨f11,f12⟩⟩⟩⟩,⟨⟨⟨f13,⟨f14,f15⟩⟩,⟨f16,⟨f17,f18⟩⟩⟩,⟨⟨f19,⟨f20,f21⟩⟩,⟨⟨f22,f23⟩,⟨f24,f25⟩⟩⟩⟩⟩,⟨⟨⟨⟨f26,⟨f27,f28⟩⟩,⟨f29,⟨f30,f31⟩⟩⟩,⟨⟨f32,⟨f33,f34⟩⟩,⟨⟨f35,f36⟩,⟨f37,f38⟩⟩⟩⟩,⟨⟨⟨f39,⟨f40,f41⟩⟩,⟨f42,⟨f43,f44⟩⟩⟩,⟨⟨f45,⟨f46,f47⟩⟩,⟨⟨f48,f49⟩,⟨f50,f51⟩⟩⟩⟩⟩⟩
  ·simp only [if_pos (show 0<g by omega)] at bad
-  have f0 : 0 ≤ i := by (om955 ii)
-  have f1 : 0 ≤ b := by (om955 bn)
-  have f2 : 0 ≤ (-b)+i := by (om955 bi)
-  have f3 : 0 ≤ v := by (om955 vn)
-  have f4 : 0 ≤ e := by (om955 en)
-  have f5 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by (om955 er)
-  have f6 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by (om955 er)
-  have f7 : 0 ≤ i+k := by (om955 ki)
-  have f8 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by (om955 so)
-  have f9 : 0 ≤ z := by (om955 zn)
-  have f10 : 0 ≤ (-8)*(g/8)+g := by (om955 gd)
-  have f11 : 0 ≤ (8)*(g/8)+(-g) := by (om955 gd)
-  have f12 : 0 ≤ (-k)+r+(2)*u+(-w)+(-z) := by (om955 ord)
-  have f13 : 0 ≤ k+(-r)+(-2)*u+w+z := by (om955 ord)
-  have f14 : 0 ≤ 1+D := by (om955 lo)
-  have f15 : 0 ≤ D+(-2)*(u/2)+u := by (om955 lo)
-  have f16 : 0 ≤ 1+(2)*(u/2)+(-u) := by (om955)
-  have f17 : 0 ≤ 1+(-(g/8))+(2)*(g/16) := by (om955 gd)
-  have f18 : 0 ≤ (-8)+g := by (om955 ge gd)
-  have f19 : 0 ≤ (-1)+(g/8) := by (om955 ge gd)
-  have f20 : 0 ≤ (-z) := by (om955 zz)
+  have f0 : 0 ≤ i := by clear * - ii;omega
+  have f1 : 0 ≤ b := by clear * - bn;omega
+  have f2 : 0 ≤ (-b)+i := by clear * - bi;omega
+  have f3 : 0 ≤ v := by clear * - vn;omega
+  have f4 : 0 ≤ e := by clear * - en;omega
+  have f5 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by clear * - er;omega
+  have f6 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by clear * - er;omega
+  have f7 : 0 ≤ i+k := by clear * - ki;omega
+  have f8 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+  have f9 : 0 ≤ z := by clear * - zn;omega
+  have f10 : 0 ≤ (-8)*(g/8)+g := by clear * - gd;omega
+  have f11 : 0 ≤ (8)*(g/8)+(-g) := by clear * - gd;omega
+  have f12 : 0 ≤ (-k)+r+(2)*u+(-w)+(-z) := by clear * - ord;omega
+  have f13 : 0 ≤ k+(-r)+(-2)*u+w+z := by clear * - ord;omega
+  have f14 : 0 ≤ 1+D := by clear * - lo;omega
+  have f15 : 0 ≤ D+(-2)*(u/2)+u := by clear * - lo;omega
+  have f16 : 0 ≤ 1+(2)*(u/2)+(-u) := by clear * - ;omega
+  have f17 : 0 ≤ 1+(-(g/8))+(2)*(g/16) := by clear * - gd;omega
+  have f18 : 0 ≤ (-8)+g := by clear * - ge gd;omega
+  have f19 : 0 ≤ (-1)+(g/8) := by clear * - ge gd;omega
+  have f20 : 0 ≤ (-z) := by clear * - zz;omega
   have f21 : 0 ≤ e+(-v) := by clear * - ve iv ii en vn;first | omega | (by_contra! tmp;have a0:=ve (by omega);omega)
-  have f22 : 0 ≤ (-g)+r := by (om955 far)
-  have f23 : (0 ≤ (-2)*g+r+w ∨ 0 ≤ (-2)*g+i+r) := by (om955 far)
-  have f24 : 0 ≤ (-1)+(-8)*D+(-48)*(g/16)+(20)*b+(-3)*e+(6)*g+(-41)*i+(-12)*k+(-4)*r+(19)*v+(4)*w+(-2)*z := by (om955 bad ge)
-  have f25 : (0 ≤ 11+(-r) ∨ 0 ≤ (-12)+r) := by (om955)
-  have f26 : (0 ≤ 5+(-((r-e)/2)) ∨ 0 ≤ (-6)+((r-e)/2)) := by (om955)
-  have f27 : (0 ≤ (-1)+(-u) ∨ 0 ≤ u) := by (om955)
-  have f28 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := by (om955)
-  have f29 : (0 ≤ (-1)+(-(u/2)) ∨ 0 ≤ (u/2)) := by (om955)
-  have f30 : (0 ≤ 3+(-k) ∨ 0 ≤ (-4)+k) := by (om955)
-  have f31 : (0 ≤ 7+(-w) ∨ 0 ≤ (-8)+w) := by (om955)
-  have f32 : (0 ≤ (-1)+(-D) ∨ 0 ≤ D) := by (om955)
-  have f33 : (0 ≤ 3+(u/2)+(-i)+(-r)+(-2)*u+v+w+z ∨ 0 ≤ (-4)+(-(u/2))+i+r+(2)*u+(-v)+(-w)+(-z)) := by (om955)
-  have f34 : (0 ≤ 8+(-g) ∨ 0 ≤ (-9)+g) := by (om955)
-  have f35 : (0 ≤ 1+(-(g/8)) ∨ 0 ≤ (-2)+(g/8)) := by (om955)
+  have f22 : 0 ≤ (-g)+r := by clear * - far;omega
+  have f23 : (0 ≤ (-2)*g+r+w ∨ 0 ≤ (-2)*g+i+r) := by clear * - far;omega
+  have f24 : 0 ≤ (-1)+(-8)*D+(-48)*(g/16)+(20)*b+(-3)*e+(6)*g+(-41)*i+(-12)*k+(-4)*r+(19)*v+(4)*w+(-2)*z := by clear * - bad ge;omega
+  have f25 : (0 ≤ 11+(-r) ∨ 0 ≤ (-12)+r) := by clear * - ;omega
+  have f26 : (0 ≤ 5+(-((r-e)/2)) ∨ 0 ≤ (-6)+((r-e)/2)) := by clear * - ;omega
+  have f27 : (0 ≤ (-1)+(-u) ∨ 0 ≤ u) := by clear * - ;omega
+  have f28 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := by clear * - ;omega
+  have f29 : (0 ≤ (-1)+(-(u/2)) ∨ 0 ≤ (u/2)) := by clear * - ;omega
+  have f30 : (0 ≤ 3+(-k) ∨ 0 ≤ (-4)+k) := by clear * - ;omega
+  have f31 : (0 ≤ 7+(-w) ∨ 0 ≤ (-8)+w) := by clear * - ;omega
+  have f32 : (0 ≤ (-1)+(-D) ∨ 0 ≤ D) := by clear * - ;omega
+  have f33 : (0 ≤ 3+(u/2)+(-i)+(-r)+(-2)*u+v+w+z ∨ 0 ≤ (-4)+(-(u/2))+i+r+(2)*u+(-v)+(-w)+(-z)) := by clear * - ;omega
+  have f34 : (0 ≤ 8+(-g) ∨ 0 ≤ (-9)+g) := by clear * - ;omega
+  have f35 : (0 ≤ 1+(-(g/8)) ∨ 0 ≤ (-2)+(g/8)) := by clear * - ;omega
   exact certz3B (pZB 7 (pZB 3 (pZB 1 (pZL D) (pZB 2 (pZL (g/8)) (pZL (g/16)))) (pZB 5 (pZB 4 (pZL ((r-e)/2)) (pZL (u/2))) (pZB 6 (pZL b) (pZL e)))) (pZB 11 (pZB 9 (pZB 8 (pZL g) (pZL i)) (pZB 10 (pZL k) (pZL r))) (pZB 13 (pZB 12 (pZL u) (pZL v)) (pZB 14 (pZL w) (pZL z))))) ⟨⟨⟨⟨⟨f0,f1⟩,⟨f2,f3⟩⟩,⟨⟨f4,f5⟩,⟨f6,⟨f7,f8⟩⟩⟩⟩,⟨⟨⟨f9,f10⟩,⟨f11,f12⟩⟩,⟨⟨f13,f14⟩,⟨f15,⟨f16,f17⟩⟩⟩⟩⟩,⟨⟨⟨⟨f18,f19⟩,⟨f20,f21⟩⟩,⟨⟨f22,f23⟩,⟨f24,⟨f25,f26⟩⟩⟩⟩,⟨⟨⟨f27,f28⟩,⟨f29,f30⟩⟩,⟨⟨f31,f32⟩,⟨f33,⟨f34,f35⟩⟩⟩⟩⟩⟩
  ·simp only [if_pos (show 0<g by omega)] at bad
-  have f0 : 0 ≤ i := by (om955 ii)
-  have f1 : 0 ≤ (-b)+i := by (om955 bi)
-  have f2 : 0 ≤ v := by (om955 vn)
-  have f3 : 0 ≤ e := by (om955 en)
-  have f4 : 0 ≤ r := by (om955 rn)
-  have f5 : 0 ≤ i+k := by (om955 ki)
-  have f6 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by (om955 so)
-  have f7 : 0 ≤ a := by (om955 an)
-  have f8 : 0 ≤ z := by (om955 zn)
-  have f9 : 0 ≤ (8)*(g/8)+(-g) := by (om955 gd)
-  have f10 : 0 ≤ (-k)+r+(2)*u+(-w)+(-z) := by (om955 ord)
-  have f11 : 0 ≤ k+(-r)+(-2)*u+w+z := by (om955 ord)
-  have f12 : 0 ≤ 1+(-(g/8))+(2)*(g/16) := by (om955 gd)
-  have f13 : 0 ≤ (-8)+g := by (om955 ge gd)
-  have f14 : 0 ≤ (-z) := by (om955 zz)
+  have f0 : 0 ≤ i := by clear * - ii;omega
+  have f1 : 0 ≤ (-b)+i := by clear * - bi;omega
+  have f2 : 0 ≤ v := by clear * - vn;omega
+  have f3 : 0 ≤ e := by clear * - en;omega
+  have f4 : 0 ≤ r := by clear * - rn;omega
+  have f5 : 0 ≤ i+k := by clear * - ki;omega
+  have f6 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+  have f7 : 0 ≤ a := by clear * - an;omega
+  have f8 : 0 ≤ z := by clear * - zn;omega
+  have f9 : 0 ≤ (8)*(g/8)+(-g) := by clear * - gd;omega
+  have f10 : 0 ≤ (-k)+r+(2)*u+(-w)+(-z) := by clear * - ord;omega
+  have f11 : 0 ≤ k+(-r)+(-2)*u+w+z := by clear * - ord;omega
+  have f12 : 0 ≤ 1+(-(g/8))+(2)*(g/16) := by clear * - gd;omega
+  have f13 : 0 ≤ (-8)+g := by clear * - ge gd;omega
+  have f14 : 0 ≤ (-z) := by clear * - zz;omega
   have f15 : 0 ≤ e+(-v) := by clear * - ve iv ii en vn;first | omega | (by_contra! tmp;have a0:=ve (by omega);omega)
-  have f16 : 0 ≤ u := by (om955 near)
-  have f17 : 0 ≤ (-u) := by (om955 near)
-  have f18 : (0 ≤ (-a)+(-2)*g+(2)*n+r+w ∨ 0 ≤ (-2)*g+i+(4)*n+r) := by (om955 near)
-  have f19 : 0 ≤ (2)*D+(-g)+i+r := by (om955 near)
+  have f16 : 0 ≤ u := by clear * - near;omega
+  have f17 : 0 ≤ (-u) := by clear * - near;omega
+  have f18 : (0 ≤ (-a)+(-2)*g+(2)*n+r+w ∨ 0 ≤ (-2)*g+i+(4)*n+r) := by clear * - near;omega
+  have f19 : 0 ≤ (2)*D+(-g)+i+r := by clear * - near;omega
   have f20 : (0 ≤ 7+(-g) ∨ (0 ≤ (-9)+g ∨ (0 ≤ (-1)+z ∨ (0 ≤ (-1)+(-z) ∨ (0 ≤ 3+(-n) ∨ 0 ≤ (-6)+D))))) := by clear * - flat near;by_contra! tmp;obtain ⟨d2,d6⟩:=flat (by omega) (by omega) (by omega);first|omega|have:=d6 (by omega);omega
   have f21 : (0 ≤ 7+(-g) ∨ (0 ≤ (-9)+g ∨ (0 ≤ (-1)+z ∨ (0 ≤ (-1)+(-z) ∨ 0 ≤ (-2)+D)))) := by clear * - flat near;by_contra! tmp;obtain ⟨d2,d6⟩:=flat (by omega) (by omega) (by omega);first|omega|have:=d6 (by omega);omega
-  have f22 : 0 ≤ (-1)+(-8)*D+(-48)*(g/16)+(20)*b+(-3)*e+(6)*g+(-41)*i+(-12)*k+(-4)*r+(19)*v+(4)*w+(-2)*z := by (om955 bad ge)
-  have f23 : (0 ≤ 1+(-(g/8)) ∨ 0 ≤ (-2)+(g/8)) := by (om955)
-  have f24 : (0 ≤ (-(g/16)) ∨ 0 ≤ (-1)+(g/16)) := by (om955)
-  have f25 : (0 ≤ 2+(-w) ∨ 0 ≤ (-3)+w) := by (om955)
-  have f26 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := by (om955)
-  have f27 : (0 ≤ (-v) ∨ 0 ≤ (-1)+v) := by (om955)
-  have f28 : (0 ≤ 1+(-3)*(g/8)+(3)*(g/16)+(-b)+(2)*i+k+(-v) ∨ 0 ≤ (-2)+(3)*(g/8)+(-3)*(g/16)+b+(-2)*i+(-k)+v) := by (om955)
+  have f22 : 0 ≤ (-1)+(-8)*D+(-48)*(g/16)+(20)*b+(-3)*e+(6)*g+(-41)*i+(-12)*k+(-4)*r+(19)*v+(4)*w+(-2)*z := by clear * - bad ge;omega
+  have f23 : (0 ≤ 1+(-(g/8)) ∨ 0 ≤ (-2)+(g/8)) := by clear * - ;omega
+  have f24 : (0 ≤ (-(g/16)) ∨ 0 ≤ (-1)+(g/16)) := by clear * - ;omega
+  have f25 : (0 ≤ 2+(-w) ∨ 0 ≤ (-3)+w) := by clear * - ;omega
+  have f26 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := by clear * - ;omega
+  have f27 : (0 ≤ (-v) ∨ 0 ≤ (-1)+v) := by clear * - ;omega
+  have f28 : (0 ≤ 1+(-3)*(g/8)+(3)*(g/16)+(-b)+(2)*i+k+(-v) ∨ 0 ≤ (-2)+(3)*(g/8)+(-3)*(g/16)+b+(-2)*i+(-k)+v) := by clear * - ;omega
   exact certz3T (pZB 7 (pZB 3 (pZB 1 (pZL D) (pZB 2 (pZL (g/8)) (pZL (g/16)))) (pZB 5 (pZB 4 (pZL a) (pZL b)) (pZB 6 (pZL e) (pZL g)))) (pZB 11 (pZB 9 (pZB 8 (pZL i) (pZL k)) (pZB 10 (pZL n) (pZL r))) (pZB 13 (pZB 12 (pZL u) (pZL v)) (pZB 14 (pZL w) (pZL z))))) ⟨⟨⟨⟨f0,⟨f1,f2⟩⟩,⟨⟨f3,f4⟩,⟨f5,f6⟩⟩⟩,⟨⟨f7,⟨f8,f9⟩⟩,⟨⟨f10,f11⟩,⟨f12,f13⟩⟩⟩⟩,⟨⟨⟨f14,⟨f15,f16⟩⟩,⟨⟨f17,f18⟩,⟨f19,f20⟩⟩⟩,⟨⟨⟨f21,f22⟩,⟨f23,f24⟩⟩,⟨⟨f25,f26⟩,⟨f27,f28⟩⟩⟩⟩⟩
  ·simp only [if_pos (show 0<g by omega)] at bad
-  have f0 : 0 ≤ i := by (om955 ii)
-  have f1 : 0 ≤ b := by (om955 bn)
-  have f2 : 0 ≤ (-b)+i := by (om955 bi)
-  have f3 : 0 ≤ v := by (om955 vn)
-  have f4 : 0 ≤ 1+(-i)+(-v) := by (om955 iv)
-  have f5 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by (om955 so)
-  have f6 : 0 ≤ a := by (om955 an)
-  have f7 : 0 ≤ z := by (om955 zn)
-  have f8 : 0 ≤ (8)*(g/8)+(-g) := by (om955 gd)
-  have f9 : 0 ≤ (-k)+r+(2)*u+(-w)+(-z) := by (om955 ord)
-  have f10 : 0 ≤ k+(-r)+(-2)*u+w+z := by (om955 ord)
-  have f11 : 0 ≤ 1+D := by (om955 lo)
-  have f12 : 0 ≤ D+(-2)*(u/2)+u := by (om955 lo)
-  have f13 : 0 ≤ (-2)*(u/2)+u := by (om955)
-  have f14 : 0 ≤ 1+(2)*(u/2)+(-u) := by (om955)
-  have f15 : 0 ≤ (-4)*(u/4)+u := by (om955)
-  have f16 : 0 ≤ 3+(4)*(u/4)+(-u) := by (om955)
-  have f17 : 0 ≤ 1+(-(g/8))+(2)*(g/16) := by (om955 gd)
-  have f18 : 0 ≤ (-8)+g := by (om955 ge gd)
-  have f19 : 0 ≤ (-z) := by (om955 zz)
+  have f0 : 0 ≤ i := by clear * - ii;omega
+  have f1 : 0 ≤ b := by clear * - bn;omega
+  have f2 : 0 ≤ (-b)+i := by clear * - bi;omega
+  have f3 : 0 ≤ v := by clear * - vn;omega
+  have f4 : 0 ≤ 1+(-i)+(-v) := by clear * - iv;omega
+  have f5 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+  have f6 : 0 ≤ a := by clear * - an;omega
+  have f7 : 0 ≤ z := by clear * - zn;omega
+  have f8 : 0 ≤ (8)*(g/8)+(-g) := by clear * - gd;omega
+  have f9 : 0 ≤ (-k)+r+(2)*u+(-w)+(-z) := by clear * - ord;omega
+  have f10 : 0 ≤ k+(-r)+(-2)*u+w+z := by clear * - ord;omega
+  have f11 : 0 ≤ 1+D := by clear * - lo;omega
+  have f12 : 0 ≤ D+(-2)*(u/2)+u := by clear * - lo;omega
+  have f13 : 0 ≤ (-2)*(u/2)+u := by clear * - ;omega
+  have f14 : 0 ≤ 1+(2)*(u/2)+(-u) := by clear * - ;omega
+  have f15 : 0 ≤ (-4)*(u/4)+u := by clear * - ;omega
+  have f16 : 0 ≤ 3+(4)*(u/4)+(-u) := by clear * - ;omega
+  have f17 : 0 ≤ 1+(-(g/8))+(2)*(g/16) := by clear * - gd;omega
+  have f18 : 0 ≤ (-8)+g := by clear * - ge gd;omega
+  have f19 : 0 ≤ (-z) := by clear * - zz;omega
   have f20 : 0 ≤ e+(-v) := by clear * - ve iv ii en vn;first | omega | (by_contra! tmp;have a0:=ve (by omega);omega)
-  have f21 : 0 ≤ (-a)+(-2)*g+r+w := by (om955 high)
-  have f22 : 0 ≤ i+(2)*r+(-4)*v+(-w) := by (om955 high)
-  have f23 : 0 ≤ 2+(-2)*e+(4)*g+(5)*i+(4)*r+(-5)*w := by (om955 high)
-  have f24 : 0 ≤ (-1)+(-8)*D+(-48)*(g/16)+(20)*b+(-3)*e+(6)*g+(-41)*i+(-12)*k+(-4)*r+(19)*v+(4)*w+(-2)*z := by (om955 bad ge)
-  have f25 : (0 ≤ 1+(-(g/8)) ∨ 0 ≤ (-2)+(g/8)) := by (om955)
-  have f26 : (0 ≤ 2+(-(u/2)) ∨ 0 ≤ (-3)+(u/2)) := by (om955)
-  have f27 : (0 ≤ 5+(-r) ∨ 0 ≤ (-6)+r) := by (om955)
-  have f28 : (0 ≤ 6+(-(u/4))+b+(-2)*i+(-r) ∨ 0 ≤ (-7)+(u/4)+(-b)+(2)*i+r) := by (om955)
-  have f29 : (0 ≤ (-1)+(2)*(u/4)+(-(u/2)) ∨ 0 ≤ (-2)*(u/4)+(u/2)) := by (om955)
-  have f30 : (0 ≤ 6+(-(g/8))+(2)*(g/16)+(u/2)+(-b)+(-g)+(2)*i+r+u+(-v)+(-w) ∨ 0 ≤ (-7)+(g/8)+(-2)*(g/16)+(-(u/2))+b+g+(-2)*i+(-r)+(-u)+v+w) := by (om955)
+  have f21 : 0 ≤ (-a)+(-2)*g+r+w := by clear * - high;omega
+  have f22 : 0 ≤ i+(2)*r+(-4)*v+(-w) := by clear * - high;omega
+  have f23 : 0 ≤ 2+(-2)*e+(4)*g+(5)*i+(4)*r+(-5)*w := by clear * - high;omega
+  have f24 : 0 ≤ (-1)+(-8)*D+(-48)*(g/16)+(20)*b+(-3)*e+(6)*g+(-41)*i+(-12)*k+(-4)*r+(19)*v+(4)*w+(-2)*z := by clear * - bad ge;omega
+  have f25 : (0 ≤ 1+(-(g/8)) ∨ 0 ≤ (-2)+(g/8)) := by clear * - ;omega
+  have f26 : (0 ≤ 2+(-(u/2)) ∨ 0 ≤ (-3)+(u/2)) := by clear * - ;omega
+  have f27 : (0 ≤ 5+(-r) ∨ 0 ≤ (-6)+r) := by clear * - ;omega
+  have f28 : (0 ≤ 6+(-(u/4))+b+(-2)*i+(-r) ∨ 0 ≤ (-7)+(u/4)+(-b)+(2)*i+r) := by clear * - ;omega
+  have f29 : (0 ≤ (-1)+(2)*(u/4)+(-(u/2)) ∨ 0 ≤ (-2)*(u/4)+(u/2)) := by clear * - ;omega
+  have f30 : (0 ≤ 6+(-(g/8))+(2)*(g/16)+(u/2)+(-b)+(-g)+(2)*i+r+u+(-v)+(-w) ∨ 0 ≤ (-7)+(g/8)+(-2)*(g/16)+(-(u/2))+b+g+(-2)*i+(-r)+(-u)+v+w) := by clear * - ;omega
   exact certz3L (pZB 8 (pZB 4 (pZB 2 (pZB 1 (pZL D) (pZL (g/8))) (pZB 3 (pZL (g/16)) (pZL (u/4)))) (pZB 6 (pZB 5 (pZL (u/2)) (pZL a)) (pZB 7 (pZL b) (pZL e)))) (pZB 12 (pZB 10 (pZB 9 (pZL g) (pZL i)) (pZB 11 (pZL k) (pZL r))) (pZB 14 (pZB 13 (pZL u) (pZL v)) (pZB 15 (pZL w) (pZL z))))) ⟨⟨⟨⟨f0,⟨f1,f2⟩⟩,⟨⟨f3,f4⟩,⟨f5,f6⟩⟩⟩,⟨⟨⟨f7,f8⟩,⟨f9,f10⟩⟩,⟨⟨f11,f12⟩,⟨f13,f14⟩⟩⟩⟩,⟨⟨⟨⟨f15,f16⟩,⟨f17,f18⟩⟩,⟨⟨f19,f20⟩,⟨f21,f22⟩⟩⟩,⟨⟨⟨f23,f24⟩,⟨f25,f26⟩⟩,⟨⟨f27,f28⟩,⟨f29,f30⟩⟩⟩⟩⟩
 private def tble8c1A:=(pZB 14 (pZB 7 (pZB 3 (pZB 1 nP9 (pZB 2 nPF8 nPAB)) (pZB 5 (pZB 4 (pZL nPCr) (pZL (pZQ (pZA nPDk nPQ)))) (pZB 6 (pZL (pZQ (pZA nPDl nPd))) nPAA))) (pZB 10 (pZB 8 nPEx (pZB 9 (pZL (pZQ nPF9)) nPA3)) (pZB 12 (pZB 11 nP5 (pZL (pZQ (pZA (pZA (pZA nPDd (pZC (4) 12)) nPF) nPI)))) (pZB 13 (pZL (pZQ (pZA (pZA (pZA nPDe nPCd) nPC) nPD))) (pZL (pZQ (pZA (pZA nPr nP0) nPK))))))) (pZB 21 (pZB 17 (pZB 15 nPGA (pZB 16 nPGB (pZL (pZQ (pZA (pZA (pZK 15) (pZC (16) 2)) nPa))))) (pZB 19 (pZB 18 nPAH (pZL (pZQ nPa))) (pZB 20 (pZL (pZQ (pZA (pZA nPR nPQ) nPF))) (pZL (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPDM (pZC (-64) 2)) (pZC (10) 6)) (pZC (4) 7)) nPY) (pZC (-30) 9)) (pZC (-14) 10)) (pZC (-4) 11)) (pZC (23) 13)) (pZC (10) 14)) nPCX)))))) (pZB 24 (pZB 22 nPBJ (pZB 23 nPAo nPAT)) (pZB 26 (pZB 25 nPq nPAd) (pZB 27 nPAU nPAv)))))
 private theorem certe8c1A (c:Int.Internal.Linear.Context) (h:present c tble8c1A) : False :=
@@ -1615,150 +1372,150 @@ theorem xe8c174
  ·have sm:=msm g0
   have thr:=mth g0
   simp only [g0,lt_self_iff_false,if_false] at bad
-  have f0 : 0 ≤ i := by (om955 ii)
-  have f1 : 0 ≤ (-b)+i := by (om955 bi)
-  have f2 : 0 ≤ v := by (om955 vn)
-  have f3 : 0 ≤ 1+(-e) := by (om955 eu)
-  have f4 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by (om955 er)
-  have f5 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by (om955 er)
-  have f6 : 0 ≤ r := by (om955 rn)
-  have f7 : 0 ≤ i+k := by (om955 ki)
-  have f8 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by (om955 so)
-  have f9 : 0 ≤ a := by (om955 an)
-  have f10 : 0 ≤ z := by (om955 zn)
-  have f11 : 0 ≤ (-k)+r+(4)*u+(-w)+(-z) := by (om955 ord)
-  have f12 : 0 ≤ k+(-r)+(-4)*u+w+z := by (om955 ord)
-  have f13 : 0 ≤ D+(-2)*(u/2)+u := by (om955 lo)
-  have f14 : 0 ≤ 1+(2)*(u/2)+(-u) := by (om955)
-  have f15 : 0 ≤ 1+(2)*(a/2)+(-a) := by (om955)
-  have f16 : 0 ≤ 15+(16)*(g/16)+(-g) := by (om955)
-  have f17 : 0 ≤ g := by (om955 g0)
-  have f18 : 0 ≤ (-g) := by (om955 g0)
-  have f19 : 0 ≤ i+r+(-w) := by (om955 wi)
-  have f20 : 0 ≤ (-1)+(-2)*(a/2)+(-4)*D+(-64)*(g/16)+(10)*b+(4)*e+g+(-30)*i+(-14)*k+(-4)*r+(23)*v+(10)*w+(-2)*z := by (om955 bad g0)
-  have f21 : (0 ≤ (-1)+(-(g/16)) ∨ 0 ≤ (g/16)) := by (om955)
-  have f22 : (0 ≤ (-1)+(-((r-e)/2)) ∨ 0 ≤ ((r-e)/2)) := by (om955)
-  have f23 : (0 ≤ (-1)+(-(u/2)) ∨ 0 ≤ (u/2)) := by (om955)
-  have f24 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := by (om955)
-  have f25 : (0 ≤ (-1)+(-D) ∨ 0 ≤ D) := by (om955)
-  have f26 : (0 ≤ (-k) ∨ 0 ≤ (-1)+k) := by (om955)
-  have f27 : (0 ≤ (-u) ∨ 0 ≤ (-1)+u) := by (om955)
+  have f0 : 0 ≤ i := by clear * - ii;omega
+  have f1 : 0 ≤ (-b)+i := by clear * - bi;omega
+  have f2 : 0 ≤ v := by clear * - vn;omega
+  have f3 : 0 ≤ 1+(-e) := by clear * - eu;omega
+  have f4 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by clear * - er;omega
+  have f5 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by clear * - er;omega
+  have f6 : 0 ≤ r := by clear * - rn;omega
+  have f7 : 0 ≤ i+k := by clear * - ki;omega
+  have f8 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+  have f9 : 0 ≤ a := by clear * - an;omega
+  have f10 : 0 ≤ z := by clear * - zn;omega
+  have f11 : 0 ≤ (-k)+r+(4)*u+(-w)+(-z) := by clear * - ord;omega
+  have f12 : 0 ≤ k+(-r)+(-4)*u+w+z := by clear * - ord;omega
+  have f13 : 0 ≤ D+(-2)*(u/2)+u := by clear * - lo;omega
+  have f14 : 0 ≤ 1+(2)*(u/2)+(-u) := by clear * - ;omega
+  have f15 : 0 ≤ 1+(2)*(a/2)+(-a) := by clear * - ;omega
+  have f16 : 0 ≤ 15+(16)*(g/16)+(-g) := by clear * - ;omega
+  have f17 : 0 ≤ g := by clear * - g0;omega
+  have f18 : 0 ≤ (-g) := by clear * - g0;omega
+  have f19 : 0 ≤ i+r+(-w) := by clear * - wi;omega
+  have f20 : 0 ≤ (-1)+(-2)*(a/2)+(-4)*D+(-64)*(g/16)+(10)*b+(4)*e+g+(-30)*i+(-14)*k+(-4)*r+(23)*v+(10)*w+(-2)*z := by clear * - bad g0;omega
+  have f21 : (0 ≤ (-1)+(-(g/16)) ∨ 0 ≤ (g/16)) := by clear * - ;omega
+  have f22 : (0 ≤ (-1)+(-((r-e)/2)) ∨ 0 ≤ ((r-e)/2)) := by clear * - ;omega
+  have f23 : (0 ≤ (-1)+(-(u/2)) ∨ 0 ≤ (u/2)) := by clear * - ;omega
+  have f24 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := by clear * - ;omega
+  have f25 : (0 ≤ (-1)+(-D) ∨ 0 ≤ D) := by clear * - ;omega
+  have f26 : (0 ≤ (-k) ∨ 0 ≤ (-1)+k) := by clear * - ;omega
+  have f27 : (0 ≤ (-u) ∨ 0 ≤ (-1)+u) := by clear * - ;omega
   exact certe8c1A (pZB 8 (pZB 4 (pZB 2 (pZB 1 (pZL (a/2)) (pZL D)) (pZB 3 (pZL (g/16)) (pZL ((r-e)/2)))) (pZB 6 (pZB 5 (pZL (u/2)) (pZL a)) (pZB 7 (pZL b) (pZL e)))) (pZB 12 (pZB 10 (pZB 9 (pZL g) (pZL i)) (pZB 11 (pZL k) (pZL r))) (pZB 14 (pZB 13 (pZL u) (pZL v)) (pZB 15 (pZL w) (pZL z))))) ⟨⟨⟨⟨f0,⟨f1,f2⟩⟩,⟨⟨f3,f4⟩,⟨f5,f6⟩⟩⟩,⟨⟨f7,⟨f8,f9⟩⟩,⟨⟨f10,f11⟩,⟨f12,f13⟩⟩⟩⟩,⟨⟨⟨f14,⟨f15,f16⟩⟩,⟨⟨f17,f18⟩,⟨f19,f20⟩⟩⟩,⟨⟨f21,⟨f22,f23⟩⟩,⟨⟨f24,f25⟩,⟨f26,f27⟩⟩⟩⟩⟩
  ·simp only [if_pos (show 0<g by omega)] at bad
-  have f0 : 0 ≤ i := by (om955 ii)
-  have f1 : 0 ≤ b := by (om955 bn)
-  have f2 : 0 ≤ (-b)+i := by (om955 bi)
-  have f3 : 0 ≤ v := by (om955 vn)
-  have f4 : 0 ≤ 1+(-e) := by (om955 eu)
-  have f5 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by (om955 er)
-  have f6 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by (om955 er)
-  have f7 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by (om955 so)
-  have f8 : 0 ≤ a := by (om955 an)
-  have f9 : 0 ≤ z := by (om955 zn)
-  have f10 : 0 ≤ (-8)*(g/8)+g := by (om955 gd)
-  have f11 : 0 ≤ (8)*(g/8)+(-g) := by (om955 gd)
-  have f12 : 0 ≤ (-k)+r+(4)*u+(-w)+(-z) := by (om955 ord)
-  have f13 : 0 ≤ k+(-r)+(-4)*u+w+z := by (om955 ord)
-  have f14 : 0 ≤ 1+D := by (om955 lo)
-  have f15 : 0 ≤ 1+(2)*(a/2)+(-a) := by (om955)
-  have f16 : 0 ≤ 1+(-(g/8))+(2)*(g/16) := by (om955 gd)
-  have f17 : 0 ≤ (-8)+g := by (om955 ge gd)
-  have f18 : 0 ≤ (-1)+(g/8) := by (om955 ge gd)
-  have f19 : 0 ≤ (-z) := by (om955 zz)
+  have f0 : 0 ≤ i := by clear * - ii;omega
+  have f1 : 0 ≤ b := by clear * - bn;omega
+  have f2 : 0 ≤ (-b)+i := by clear * - bi;omega
+  have f3 : 0 ≤ v := by clear * - vn;omega
+  have f4 : 0 ≤ 1+(-e) := by clear * - eu;omega
+  have f5 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by clear * - er;omega
+  have f6 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by clear * - er;omega
+  have f7 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+  have f8 : 0 ≤ a := by clear * - an;omega
+  have f9 : 0 ≤ z := by clear * - zn;omega
+  have f10 : 0 ≤ (-8)*(g/8)+g := by clear * - gd;omega
+  have f11 : 0 ≤ (8)*(g/8)+(-g) := by clear * - gd;omega
+  have f12 : 0 ≤ (-k)+r+(4)*u+(-w)+(-z) := by clear * - ord;omega
+  have f13 : 0 ≤ k+(-r)+(-4)*u+w+z := by clear * - ord;omega
+  have f14 : 0 ≤ 1+D := by clear * - lo;omega
+  have f15 : 0 ≤ 1+(2)*(a/2)+(-a) := by clear * - ;omega
+  have f16 : 0 ≤ 1+(-(g/8))+(2)*(g/16) := by clear * - gd;omega
+  have f17 : 0 ≤ (-8)+g := by clear * - ge gd;omega
+  have f18 : 0 ≤ (-1)+(g/8) := by clear * - ge gd;omega
+  have f19 : 0 ≤ (-z) := by clear * - zz;omega
   have f20 : 0 ≤ e+(-v) := by clear * - ve iv ii en vn;first | omega | (by_contra! tmp;have a0:=ve (by omega);omega)
-  have f21 : 0 ≤ (-g)+r := by (om955 far)
-  have f22 : (0 ≤ i+r+(-w) ∨ 0 ≤ a+(2)*g+(-r)+(-w)) := by (om955 far)
-  have f23 : 0 ≤ i+(2)*r+(-w) := by (om955 far)
-  have f24 : 0 ≤ (-4)*((e-u)/4)+e+(-u) := by (om955)
-  have f25 : 0 ≤ 1+(4)*((e-u)/4)+(-e)+u := by (om955 tw4)
+  have f21 : 0 ≤ (-g)+r := by clear * - far;omega
+  have f22 : (0 ≤ i+r+(-w) ∨ 0 ≤ a+(2)*g+(-r)+(-w)) := by clear * - far;omega
+  have f23 : 0 ≤ i+(2)*r+(-w) := by clear * - far;omega
+  have f24 : 0 ≤ (-4)*((e-u)/4)+e+(-u) := by clear * - ;omega
+  have f25 : 0 ≤ 1+(4)*((e-u)/4)+(-e)+u := by clear * - tw4;omega
   have f26 : (0 ≤ 7+(-g) ∨ (0 ≤ (-9)+g ∨ (0 ≤ 7+(-r) ∨ 0 ≤ 4+i+r+(-w)))) := by clear * - limit;first | omega | (by_contra! tmp;have a0:=limit (by omega) (by omega);omega)
-  have f27 : 0 ≤ (-1)+(-2)*(a/2)+(-4)*D+(-64)*(g/16)+(10)*b+(2)*e+g+(-30)*i+(-14)*k+(-4)*r+(23)*v+(10)*w+(-2)*z := by (om955 bad ge)
-  have f28 : (0 ≤ 3+(-((r-e)/2)) ∨ 0 ≤ (-4)+((r-e)/2)) := by (om955)
-  have f29 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := by (om955)
-  have f30 : (0 ≤ (-1)+(-((e-u)/4)) ∨ 0 ≤ ((e-u)/4)) := by (om955)
-  have f31 : (0 ≤ 1+(-(g/8)) ∨ 0 ≤ (-2)+(g/8)) := by (om955)
-  have f32 : (0 ≤ (-(g/16)) ∨ 0 ≤ (-1)+(g/16)) := by (om955)
-  have f33 : (0 ≤ (-3)+(-(a/2))+(-g)+(-i)+w ∨ 0 ≤ 2+(a/2)+g+i+(-w)) := by (om955)
-  have f34 : (0 ≤ (-u) ∨ 0 ≤ (-1)+u) := by (om955)
-  have f35 : (0 ≤ 8+(-w) ∨ 0 ≤ (-9)+w) := by (om955)
-  have f36 : (0 ≤ 4+(-k) ∨ 0 ≤ (-5)+k) := by (om955)
-  have f37 : (0 ≤ (-b) ∨ 0 ≤ (-1)+b) := by (om955)
-  have f38 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := by (om955)
+  have f27 : 0 ≤ (-1)+(-2)*(a/2)+(-4)*D+(-64)*(g/16)+(10)*b+(2)*e+g+(-30)*i+(-14)*k+(-4)*r+(23)*v+(10)*w+(-2)*z := by clear * - bad ge;omega
+  have f28 : (0 ≤ 3+(-((r-e)/2)) ∨ 0 ≤ (-4)+((r-e)/2)) := by clear * - ;omega
+  have f29 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := by clear * - ;omega
+  have f30 : (0 ≤ (-1)+(-((e-u)/4)) ∨ 0 ≤ ((e-u)/4)) := by clear * - ;omega
+  have f31 : (0 ≤ 1+(-(g/8)) ∨ 0 ≤ (-2)+(g/8)) := by clear * - ;omega
+  have f32 : (0 ≤ (-(g/16)) ∨ 0 ≤ (-1)+(g/16)) := by clear * - ;omega
+  have f33 : (0 ≤ (-3)+(-(a/2))+(-g)+(-i)+w ∨ 0 ≤ 2+(a/2)+g+i+(-w)) := by clear * - ;omega
+  have f34 : (0 ≤ (-u) ∨ 0 ≤ (-1)+u) := by clear * - ;omega
+  have f35 : (0 ≤ 8+(-w) ∨ 0 ≤ (-9)+w) := by clear * - ;omega
+  have f36 : (0 ≤ 4+(-k) ∨ 0 ≤ (-5)+k) := by clear * - ;omega
+  have f37 : (0 ≤ (-b) ∨ 0 ≤ (-1)+b) := by clear * - ;omega
+  have f38 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := by clear * - ;omega
   exact certe8c1B (pZB 8 (pZB 4 (pZB 2 (pZB 1 (pZL (a/2)) (pZL D)) (pZB 3 (pZL (g/8)) (pZL (g/16)))) (pZB 6 (pZB 5 (pZL ((r-e)/2)) (pZL ((e-u)/4))) (pZB 7 (pZL a) (pZL b)))) (pZB 12 (pZB 10 (pZB 9 (pZL e) (pZL g)) (pZB 11 (pZL i) (pZL k))) (pZB 14 (pZB 13 (pZL r) (pZL u)) (pZB 15 (pZL v) (pZB 16 (pZL w) (pZL z)))))) ⟨⟨⟨⟨⟨f0,f1⟩,⟨f2,f3⟩⟩,⟨⟨f4,f5⟩,⟨f6,⟨f7,f8⟩⟩⟩⟩,⟨⟨⟨f9,f10⟩,⟨f11,⟨f12,f13⟩⟩⟩,⟨⟨f14,f15⟩,⟨f16,⟨f17,f18⟩⟩⟩⟩⟩,⟨⟨⟨⟨f19,f20⟩,⟨f21,⟨f22,f23⟩⟩⟩,⟨⟨f24,f25⟩,⟨f26,⟨f27,f28⟩⟩⟩⟩,⟨⟨⟨f29,f30⟩,⟨f31,⟨f32,f33⟩⟩⟩,⟨⟨f34,f35⟩,⟨f36,⟨f37,f38⟩⟩⟩⟩⟩⟩
  ·simp only [if_pos (show 0<g by omega)] at bad
-  have f0 : 0 ≤ i := by (om955 ii)
-  have f1 : 0 ≤ (-b)+i := by (om955 bi)
-  have f2 : 0 ≤ v := by (om955 vn)
-  have f3 : 0 ≤ 1+(-e) := by (om955 eu)
-  have f4 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by (om955 er)
-  have f5 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by (om955 er)
-  have f6 : 0 ≤ r := by (om955 rn)
-  have f7 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by (om955 so)
-  have f8 : 0 ≤ a := by (om955 an)
-  have f9 : 0 ≤ z := by (om955 zn)
-  have f10 : 0 ≤ (8)*(g/8)+(-g) := by (om955 gd)
-  have f11 : 0 ≤ (-k)+r+(4)*u+(-w)+(-z) := by (om955 ord)
-  have f12 : 0 ≤ 1+(2)*(a/2)+(-a) := by (om955)
-  have f13 : 0 ≤ 1+(2)*(n/2)+(-n) := by (om955)
-  have f14 : 0 ≤ 1+(-(g/8))+(2)*(g/16) := by (om955 gd)
-  have f15 : 0 ≤ (-8)+g := by (om955 ge gd)
-  have f16 : 0 ≤ (-1)+(g/8) := by (om955 ge gd)
-  have f17 : 0 ≤ (-u) := by (om955 near)
-  have f18 : (0 ≤ (-a)+(-2)*g+(4)*n+r+w ∨ 0 ≤ (-2)*g+i+(8)*n+r) := by (om955 near)
-  have f19 : 0 ≤ D+(-2)*(n/2) := by (om955 near)
-  have f20 : 0 ≤ (-1)+(-2)*(a/2)+(-4)*D+(-64)*(g/16)+(10)*b+(2)*e+g+(-30)*i+(-14)*k+(-4)*r+(23)*v+(10)*w+(-2)*z := by (om955 bad ge)
-  have f21 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := by (om955)
-  have f22 : (0 ≤ (-1)+(-((r-e)/2)) ∨ 0 ≤ ((r-e)/2)) := by (om955)
-  have f23 : (0 ≤ 1+(-D) ∨ 0 ≤ (-2)+D) := by (om955)
-  have f24 : (0 ≤ (-(n/2)) ∨ 0 ≤ (-1)+(n/2)) := by (om955)
+  have f0 : 0 ≤ i := by clear * - ii;omega
+  have f1 : 0 ≤ (-b)+i := by clear * - bi;omega
+  have f2 : 0 ≤ v := by clear * - vn;omega
+  have f3 : 0 ≤ 1+(-e) := by clear * - eu;omega
+  have f4 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by clear * - er;omega
+  have f5 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by clear * - er;omega
+  have f6 : 0 ≤ r := by clear * - rn;omega
+  have f7 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+  have f8 : 0 ≤ a := by clear * - an;omega
+  have f9 : 0 ≤ z := by clear * - zn;omega
+  have f10 : 0 ≤ (8)*(g/8)+(-g) := by clear * - gd;omega
+  have f11 : 0 ≤ (-k)+r+(4)*u+(-w)+(-z) := by clear * - ord;omega
+  have f12 : 0 ≤ 1+(2)*(a/2)+(-a) := by clear * - ;omega
+  have f13 : 0 ≤ 1+(2)*(n/2)+(-n) := by clear * - ;omega
+  have f14 : 0 ≤ 1+(-(g/8))+(2)*(g/16) := by clear * - gd;omega
+  have f15 : 0 ≤ (-8)+g := by clear * - ge gd;omega
+  have f16 : 0 ≤ (-1)+(g/8) := by clear * - ge gd;omega
+  have f17 : 0 ≤ (-u) := by clear * - near;omega
+  have f18 : (0 ≤ (-a)+(-2)*g+(4)*n+r+w ∨ 0 ≤ (-2)*g+i+(8)*n+r) := by clear * - near;omega
+  have f19 : 0 ≤ D+(-2)*(n/2) := by clear * - near;omega
+  have f20 : 0 ≤ (-1)+(-2)*(a/2)+(-4)*D+(-64)*(g/16)+(10)*b+(2)*e+g+(-30)*i+(-14)*k+(-4)*r+(23)*v+(10)*w+(-2)*z := by clear * - bad ge;omega
+  have f21 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := by clear * - ;omega
+  have f22 : (0 ≤ (-1)+(-((r-e)/2)) ∨ 0 ≤ ((r-e)/2)) := by clear * - ;omega
+  have f23 : (0 ≤ 1+(-D) ∨ 0 ≤ (-2)+D) := by clear * - ;omega
+  have f24 : (0 ≤ (-(n/2)) ∨ 0 ≤ (-1)+(n/2)) := by clear * - ;omega
   exact certe8c1T (pZB 9 (pZB 4 (pZB 2 (pZB 1 (pZL (a/2)) (pZL D)) (pZB 3 (pZL (g/8)) (pZL (n/2)))) (pZB 6 (pZB 5 (pZL (g/16)) (pZL ((r-e)/2))) (pZB 7 (pZL a) (pZB 8 (pZL b) (pZL e))))) (pZB 13 (pZB 11 (pZB 10 (pZL g) (pZL i)) (pZB 12 (pZL k) (pZL n))) (pZB 15 (pZB 14 (pZL r) (pZL u)) (pZB 16 (pZL v) (pZB 17 (pZL w) (pZL z)))))) ⟨⟨⟨⟨f0,⟨f1,f2⟩⟩,⟨f3,⟨f4,f5⟩⟩⟩,⟨⟨f6,⟨f7,f8⟩⟩,⟨f9,⟨f10,f11⟩⟩⟩⟩,⟨⟨⟨f12,⟨f13,f14⟩⟩,⟨f15,⟨f16,f17⟩⟩⟩,⟨⟨f18,⟨f19,f20⟩⟩,⟨⟨f21,f22⟩,⟨f23,f24⟩⟩⟩⟩⟩
  ·simp only [if_pos (show 0<g by omega)] at bad
-  have f0 : 0 ≤ i := by (om955 ii)
-  have f1 : 0 ≤ b := by (om955 bn)
-  have f2 : 0 ≤ (-b)+i := by (om955 bi)
-  have f3 : 0 ≤ v := by (om955 vn)
-  have f4 : 0 ≤ 1+(-i)+(-v) := by (om955 iv)
-  have f5 : 0 ≤ 1+(-e) := by (om955 eu)
-  have f6 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by (om955 er)
-  have f7 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by (om955 er)
-  have f8 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by (om955 so)
-  have f9 : 0 ≤ a := by (om955 an)
-  have f10 : 0 ≤ z := by (om955 zn)
-  have f11 : 0 ≤ (8)*(g/8)+(-g) := by (om955 gd)
-  have f12 : 0 ≤ (-k)+r+(4)*u+(-w)+(-z) := by (om955 ord)
-  have f13 : 0 ≤ k+(-r)+(-4)*u+w+z := by (om955 ord)
-  have f14 : 0 ≤ D+(-2)*(u/2)+u := by (om955 lo)
-  have f15 : 0 ≤ 1+(2)*(u/2)+(-u) := by (om955)
-  have f16 : 0 ≤ 1+(2)*(a/2)+(-a) := by (om955)
-  have f17 : 0 ≤ 1+(-(g/8))+(2)*(g/16) := by (om955 gd)
-  have f18 : 0 ≤ (-8)+g := by (om955 ge gd)
-  have f19 : 0 ≤ (-1)+(g/8) := by (om955 ge gd)
-  have f20 : 0 ≤ (-z) := by (om955 zz)
+  have f0 : 0 ≤ i := by clear * - ii;omega
+  have f1 : 0 ≤ b := by clear * - bn;omega
+  have f2 : 0 ≤ (-b)+i := by clear * - bi;omega
+  have f3 : 0 ≤ v := by clear * - vn;omega
+  have f4 : 0 ≤ 1+(-i)+(-v) := by clear * - iv;omega
+  have f5 : 0 ≤ 1+(-e) := by clear * - eu;omega
+  have f6 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by clear * - er;omega
+  have f7 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by clear * - er;omega
+  have f8 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+  have f9 : 0 ≤ a := by clear * - an;omega
+  have f10 : 0 ≤ z := by clear * - zn;omega
+  have f11 : 0 ≤ (8)*(g/8)+(-g) := by clear * - gd;omega
+  have f12 : 0 ≤ (-k)+r+(4)*u+(-w)+(-z) := by clear * - ord;omega
+  have f13 : 0 ≤ k+(-r)+(-4)*u+w+z := by clear * - ord;omega
+  have f14 : 0 ≤ D+(-2)*(u/2)+u := by clear * - lo;omega
+  have f15 : 0 ≤ 1+(2)*(u/2)+(-u) := by clear * - ;omega
+  have f16 : 0 ≤ 1+(2)*(a/2)+(-a) := by clear * - ;omega
+  have f17 : 0 ≤ 1+(-(g/8))+(2)*(g/16) := by clear * - gd;omega
+  have f18 : 0 ≤ (-8)+g := by clear * - ge gd;omega
+  have f19 : 0 ≤ (-1)+(g/8) := by clear * - ge gd;omega
+  have f20 : 0 ≤ (-z) := by clear * - zz;omega
   have f21 : 0 ≤ e+(-v) := by clear * - ve iv ii en vn;first | omega | (by_contra! tmp;have a0:=ve (by omega);omega)
-  have f22 : 0 ≤ (-a)+(-2)*g+r+w := by (om955 high)
-  have f23 : 0 ≤ a+(2)*g+(-r)+(-w) := by (om955 high)
-  have f24 : 0 ≤ i+(2)*r+(-4)*v+(-w) := by (om955 high)
-  have f25 : 0 ≤ 2+(-2)*e+(4)*g+(5)*i+(4)*r+(-5)*w := by (om955 high)
-  have f26 : 0 ≤ (-4)*((e-u)/4)+e+(-u) := by (om955)
-  have f27 : 0 ≤ 1+(4)*((e-u)/4)+(-e)+u := by (om955 tw4)
+  have f22 : 0 ≤ (-a)+(-2)*g+r+w := by clear * - high;omega
+  have f23 : 0 ≤ a+(2)*g+(-r)+(-w) := by clear * - high;omega
+  have f24 : 0 ≤ i+(2)*r+(-4)*v+(-w) := by clear * - high;omega
+  have f25 : 0 ≤ 2+(-2)*e+(4)*g+(5)*i+(4)*r+(-5)*w := by clear * - high;omega
+  have f26 : 0 ≤ (-4)*((e-u)/4)+e+(-u) := by clear * - ;omega
+  have f27 : 0 ≤ 1+(4)*((e-u)/4)+(-e)+u := by clear * - tw4;omega
   have f28 : (0 ≤ (-g) ∨ 0 ≤ e+(-i)) := by clear * - ni;first | omega | (by_contra! tmp;have a0:=ni (by omega);omega)
   have f29 : (0 ≤ 7+(-g) ∨ (0 ≤ (-9)+g ∨ (0 ≤ 7+(-r) ∨ 0 ≤ 4+i+r+(-w)))) := by clear * - limit;first | omega | (by_contra! tmp;have a0:=limit (by omega) (by omega);omega)
-  have f30 : 0 ≤ (-1)+(-2)*(a/2)+(-4)*D+(-64)*(g/16)+(10)*b+(2)*e+g+(-30)*i+(-14)*k+(-4)*r+(23)*v+(10)*w+(-2)*z := by (om955 bad ge)
-  have f31 : (0 ≤ (-1)+(-((e-u)/4)) ∨ 0 ≤ ((e-u)/4)) := by (om955)
-  have f32 : (0 ≤ (-(g/16)) ∨ 0 ≤ (-1)+(g/16)) := by (om955)
-  have f33 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := by (om955)
-  have f34 : (0 ≤ 10+(-w) ∨ 0 ≤ (-11)+w) := by (om955)
-  have f35 : (0 ≤ (-a) ∨ 0 ≤ (-1)+a) := by (om955)
-  have f36 : (0 ≤ (-b) ∨ 0 ≤ (-1)+b) := by (om955)
-  have f37 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := by (om955)
-  have f38 : (0 ≤ 5+(-r) ∨ 0 ≤ (-6)+r) := by (om955)
-  have f39 : (0 ≤ 3+(-u) ∨ 0 ≤ (-4)+u) := by (om955)
-  have f40 : (0 ≤ 6+(-k) ∨ 0 ≤ (-7)+k) := by (om955)
-  have f41 : (0 ≤ 3+(-((r-e)/2)) ∨ 0 ≤ (-4)+((r-e)/2)) := by (om955)
-  have f42 : (0 ≤ (-2)+(-(a/2))+D+(-6)*(g/8)+(16)*(g/16)+(-2)*b+(-e)+(-g)+(7)*i+(3)*k+(2)*r+(2)*u+(-6)*v+(-2)*w ∨ 0 ≤ 1+(a/2)+(-D)+(6)*(g/8)+(-16)*(g/16)+(2)*b+e+g+(-7)*i+(-3)*k+(-2)*r+(-2)*u+(6)*v+(2)*w) := by (om955)
-  have f43 : (0 ≤ 4+(-k) ∨ 0 ≤ (-5)+k) := by (om955)
-  have f44 : (0 ≤ (-u) ∨ 0 ≤ (-1)+u) := by (om955)
-  have f45 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := by (om955)
+  have f30 : 0 ≤ (-1)+(-2)*(a/2)+(-4)*D+(-64)*(g/16)+(10)*b+(2)*e+g+(-30)*i+(-14)*k+(-4)*r+(23)*v+(10)*w+(-2)*z := by clear * - bad ge;omega
+  have f31 : (0 ≤ (-1)+(-((e-u)/4)) ∨ 0 ≤ ((e-u)/4)) := by clear * - ;omega
+  have f32 : (0 ≤ (-(g/16)) ∨ 0 ≤ (-1)+(g/16)) := by clear * - ;omega
+  have f33 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := by clear * - ;omega
+  have f34 : (0 ≤ 10+(-w) ∨ 0 ≤ (-11)+w) := by clear * - ;omega
+  have f35 : (0 ≤ (-a) ∨ 0 ≤ (-1)+a) := by clear * - ;omega
+  have f36 : (0 ≤ (-b) ∨ 0 ≤ (-1)+b) := by clear * - ;omega
+  have f37 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := by clear * - ;omega
+  have f38 : (0 ≤ 5+(-r) ∨ 0 ≤ (-6)+r) := by clear * - ;omega
+  have f39 : (0 ≤ 3+(-u) ∨ 0 ≤ (-4)+u) := by clear * - ;omega
+  have f40 : (0 ≤ 6+(-k) ∨ 0 ≤ (-7)+k) := by clear * - ;omega
+  have f41 : (0 ≤ 3+(-((r-e)/2)) ∨ 0 ≤ (-4)+((r-e)/2)) := by clear * - ;omega
+  have f42 : (0 ≤ (-2)+(-(a/2))+D+(-6)*(g/8)+(16)*(g/16)+(-2)*b+(-e)+(-g)+(7)*i+(3)*k+(2)*r+(2)*u+(-6)*v+(-2)*w ∨ 0 ≤ 1+(a/2)+(-D)+(6)*(g/8)+(-16)*(g/16)+(2)*b+e+g+(-7)*i+(-3)*k+(-2)*r+(-2)*u+(6)*v+(2)*w) := by clear * - ;omega
+  have f43 : (0 ≤ 4+(-k) ∨ 0 ≤ (-5)+k) := by clear * - ;omega
+  have f44 : (0 ≤ (-u) ∨ 0 ≤ (-1)+u) := by clear * - ;omega
+  have f45 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := by clear * - ;omega
   exact certe8c1L (pZB 9 (pZB 4 (pZB 2 (pZB 1 (pZL (a/2)) (pZL D)) (pZB 3 (pZL (g/8)) (pZL (g/16)))) (pZB 6 (pZB 5 (pZL ((r-e)/2)) (pZL ((e-u)/4))) (pZB 7 (pZL (u/2)) (pZB 8 (pZL a) (pZL b))))) (pZB 13 (pZB 11 (pZB 10 (pZL e) (pZL g)) (pZB 12 (pZL i) (pZL k))) (pZB 15 (pZB 14 (pZL r) (pZL u)) (pZB 16 (pZL v) (pZB 17 (pZL w) (pZL z)))))) ⟨⟨⟨⟨⟨f0,f1⟩,⟨f2,⟨f3,f4⟩⟩⟩,⟨⟨f5,⟨f6,f7⟩⟩,⟨f8,⟨f9,f10⟩⟩⟩⟩,⟨⟨⟨f11,⟨f12,f13⟩⟩,⟨f14,⟨f15,f16⟩⟩⟩,⟨⟨f17,⟨f18,f19⟩⟩,⟨f20,⟨f21,f22⟩⟩⟩⟩⟩,⟨⟨⟨⟨f23,f24⟩,⟨f25,⟨f26,f27⟩⟩⟩,⟨⟨f28,⟨f29,f30⟩⟩,⟨f31,⟨f32,f33⟩⟩⟩⟩,⟨⟨⟨f34,⟨f35,f36⟩⟩,⟨f37,⟨f38,f39⟩⟩⟩,⟨⟨f40,⟨f41,f42⟩⟩,⟨f43,⟨f44,f45⟩⟩⟩⟩⟩⟩
 private def tble8dA:=(pZB 27 (pZB 13 (pZB 6 (pZB 3 (pZB 1 nPAB (pZB 2 nP9 nPAk)) (pZB 4 nPEt (pZB 5 nPAA (pZL (pZQ nPCL))))) (pZB 9 (pZB 7 (pZL (pZQ (pZA (pZA nP0 nPd) nPD))) (pZB 8 (pZL (pZQ (pZA (pZA nP6 nPQ) nPI))) nP5)) (pZB 11 (pZB 10 nPDX (pZL (pZQ (pZA (pZA nPFB nPBk) nPN)))) (pZB 12 nPAH nPAg)))) (pZB 20 (pZB 16 (pZB 14 nPE5 (pZB 15 (pZL (pZQ (pZA (pZC (-8) 7) nPo))) (pZL (pZQ (pZA (pZC (8) 7) nPm))))) (pZB 18 (pZB 17 (pZL (pZQ (pZA (pZA (pZA nPDY nPCc) nPN) nPm))) (pZL (pZQ (pZA (pZA (pZA nPDZ nPBh) nPO) nPo)))) (pZB 19 nPA0 (pZL (pZQ (pZA nPDN nPP)))))) (pZB 23 (pZB 21 (pZL (pZQ (pZA nPAZ nPP))) (pZB 22 (pZL (pZQ (pZA nPDF nPJ))) nPC7)) (pZB 25 (pZB 24 (pZL (pZQ (pZA nPA7 nPP))) (pZL (pZQ (pZA nPC1 nPJ)))) (pZB 26 nPBR (pZL (pZO (pZQ (pZA (pZA (pZA nPa nPBn) nPC) nPBc)) (pZQ (pZA (pZA nPAb nPI) nPBc))))))))) (pZB 41 (pZB 34 (pZB 30 (pZB 28 (pZL (pZO (pZQ (pZA (pZA nPAr nPD) nPB2)) (pZQ (pZA (pZA (pZA nPCz nPA) nPD) nPN)))) (pZB 29 nPAN (pZL nPBz))) (pZB 32 (pZB 31 nPEv (pZL nPDa)) (pZB 33 (pZL (pZO nPA5 (pZO (pZQ (pZA nPB nPA)) (pZQ (pZA nPT nPY))))) nPAC))) (pZB 37 (pZB 35 (pZL (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPEf nPBU) (pZC (21) 11)) (pZC (4) 12)) (pZC (-26) 13)) (pZC (-15) 14)) nPCf) (pZC (26) 17)) (pZC (7) 18)) nPm))) (pZB 36 nPA6 nPAe)) (pZB 39 (pZB 38 nPq nPAo) (pZB 40 nPAd nPB3)))) (pZB 48 (pZB 44 (pZB 42 nPBH (pZB 43 nPCB nPCQ)) (pZB 46 (pZB 45 nPBe (pZL (pZO (pZQ (pZA (pZA (pZA nPC2 nPf) nPd) nPC)) (pZQ (pZA (pZA (pZA nPZ nPk) nPQ) nPF))))) (pZB 47 (pZL nPD6) (pZL (pZO (pZQ (pZA nPC2 nPf)) (pZQ (pZA nPZ nPk))))))) (pZB 51 (pZB 49 (pZL (pZO (pZQ (pZA nPB nPN)) (pZQ nPO))) (pZB 50 nPGL (pZL nPEi))) (pZB 53 (pZB 52 (pZL (pZO (pZQ (pZA nPT nPJ)) (pZQ (pZA nPL nPP)))) (pZL (pZO (pZQ nPEd) (pZQ nPC)))) (pZB 54 nPAT nPCW))))))
 private def bKK:=tree85 WD (fun _=>((fun t=>jI (t%268435456) (t >>> 28)) 0)) (fun i=>[((fun t=>jI (t%268435456) (t >>> 28))),(WS 13 3)].getD i ((fun t=>jI (t%268435456) (t >>> 28)))) ((fun t=>jI (t%268435456) (t >>> 28))) 6 1 1
@@ -1800,208 +1557,208 @@ theorem xe8d74
  ·have sm:=msm g0
   have thr:=mth g0
   simp only [g0,lt_self_iff_false,if_false] at bad
-  have f0 : 0 ≤ i := by (om955 ii)
-  have f1 : 0 ≤ b := by (om955 bn)
-  have f2 : 0 ≤ v := by (om955 vn)
-  have f3 : 0 ≤ 1+(-i)+(-v) := by (om955 iv)
-  have f4 : 0 ≤ e := by (om955 en)
-  have f5 : 0 ≤ 1+(-e) := by (om955 eu)
-  have f6 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by (om955 er)
-  have f7 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by (om955 er)
-  have f8 : 0 ≤ r := by (om955 rn)
-  have f9 : 0 ≤ i+k := by (om955 ki)
-  have f10 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by (om955 so)
-  have f11 : 0 ≤ a := by (om955 an)
-  have f12 : 0 ≤ z := by (om955 zn)
-  have f13 : 0 ≤ (8)*(g/8)+(-g) := by (om955 gd)
-  have f14 : 0 ≤ (-8)*(z/8)+z := by (om955 zd)
-  have f15 : 0 ≤ (8)*(z/8)+(-z) := by (om955 zd)
-  have f16 : 0 ≤ (-k)+r+(4)*u+(-w)+(-z) := by (om955 ord)
-  have f17 : 0 ≤ k+(-r)+(-4)*u+w+z := by (om955 ord)
-  have f18 : 0 ≤ 1+D := by (om955 lo)
-  have f19 : 0 ≤ D+(-2)*(u/2)+u := by (om955 lo)
-  have f20 : 0 ≤ (-2)*(u/2)+u := by (om955)
-  have f21 : 0 ≤ 1+(2)*(u/2)+(-u) := by (om955)
-  have f22 : 0 ≤ 1+(2)*(a/2)+(-a) := by (om955)
-  have f23 : 0 ≤ (-4)*(u/4)+u := by (om955)
-  have f24 : 0 ≤ 3+(4)*(u/4)+(-u) := by (om955)
-  have f25 : 0 ≤ 1+(-(g/8))+(2)*(g/16) := by (om955 gd)
-  have f26 : (0 ≤ (-a)+(-2)*g+k+(2)*w ∨ 0 ≤ (2)*k+(-r)+(2)*w) := by (om955 sh)
-  have f27 : (0 ≤ (2)*i+r+(-2)*w ∨ 0 ≤ (-e)+g+i+r+(-w)) := by (om955 sp)
-  have f28 : 0 ≤ g := by (om955 g0)
-  have f29 : 0 ≤ (-g) := by (om955 g0)
-  have f30 : 0 ≤ i+r+(-w) := by (om955 wi)
-  have f31 : (0 ≤ (-v) ∨ 0 ≤ (-2)+r) := by (om955 z3 ii vn iv)
+  have f0 : 0 ≤ i := by clear * - ii;omega
+  have f1 : 0 ≤ b := by clear * - bn;omega
+  have f2 : 0 ≤ v := by clear * - vn;omega
+  have f3 : 0 ≤ 1+(-i)+(-v) := by clear * - iv;omega
+  have f4 : 0 ≤ e := by clear * - en;omega
+  have f5 : 0 ≤ 1+(-e) := by clear * - eu;omega
+  have f6 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by clear * - er;omega
+  have f7 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by clear * - er;omega
+  have f8 : 0 ≤ r := by clear * - rn;omega
+  have f9 : 0 ≤ i+k := by clear * - ki;omega
+  have f10 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+  have f11 : 0 ≤ a := by clear * - an;omega
+  have f12 : 0 ≤ z := by clear * - zn;omega
+  have f13 : 0 ≤ (8)*(g/8)+(-g) := by clear * - gd;omega
+  have f14 : 0 ≤ (-8)*(z/8)+z := by clear * - zd;omega
+  have f15 : 0 ≤ (8)*(z/8)+(-z) := by clear * - zd;omega
+  have f16 : 0 ≤ (-k)+r+(4)*u+(-w)+(-z) := by clear * - ord;omega
+  have f17 : 0 ≤ k+(-r)+(-4)*u+w+z := by clear * - ord;omega
+  have f18 : 0 ≤ 1+D := by clear * - lo;omega
+  have f19 : 0 ≤ D+(-2)*(u/2)+u := by clear * - lo;omega
+  have f20 : 0 ≤ (-2)*(u/2)+u := by clear * - ;omega
+  have f21 : 0 ≤ 1+(2)*(u/2)+(-u) := by clear * - ;omega
+  have f22 : 0 ≤ 1+(2)*(a/2)+(-a) := by clear * - ;omega
+  have f23 : 0 ≤ (-4)*(u/4)+u := by clear * - ;omega
+  have f24 : 0 ≤ 3+(4)*(u/4)+(-u) := by clear * - ;omega
+  have f25 : 0 ≤ 1+(-(g/8))+(2)*(g/16) := by clear * - gd;omega
+  have f26 : (0 ≤ (-a)+(-2)*g+k+(2)*w ∨ 0 ≤ (2)*k+(-r)+(2)*w) := by clear * - sh;omega
+  have f27 : (0 ≤ (2)*i+r+(-2)*w ∨ 0 ≤ (-e)+g+i+r+(-w)) := by clear * - sp;omega
+  have f28 : 0 ≤ g := by clear * - g0;omega
+  have f29 : 0 ≤ (-g) := by clear * - g0;omega
+  have f30 : 0 ≤ i+r+(-w) := by clear * - wi;omega
+  have f31 : (0 ≤ (-v) ∨ 0 ≤ (-2)+r) := by clear * - z3 ii vn iv;omega
   have f32 : (0 ≤ (-w) ∨ (0 ≤ (-1)+i ∨ 0 ≤ (-2)+a)) := by clear * - pol g0;first | omega | (by_contra! tmp;have a0:=pol (by omega);omega)
-  have f33 : 0 ≤ cr := by (om955 crn)
-  have f34 : 0 ≤ (-1)+(-2)*(a/2)+(-16)*D+(-32)*(g/16)+(-4)*cr+(21)*e+(4)*g+(-26)*i+(-15)*k+(-6)*r+(26)*v+(7)*w+(-z) := by (om955 bad g0)
-  have f35 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := by (om955)
-  have f36 : (0 ≤ (-1)+(-(u/4)) ∨ 0 ≤ (u/4)) := by (om955)
-  have f37 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := by (om955)
-  have f38 : (0 ≤ (-1)+(-(g/16)) ∨ 0 ≤ (g/16)) := by (om955)
-  have f39 : (0 ≤ (-1)+(-D) ∨ 0 ≤ D) := by (om955)
-  have f40 : (0 ≤ (-1)+(-(u/2)) ∨ 0 ≤ (u/2)) := by (om955)
-  have f41 : (0 ≤ (-(z/8)) ∨ 0 ≤ (-1)+(z/8)) := by (om955)
-  have f42 : (0 ≤ (-((r-e)/2)) ∨ 0 ≤ (-1)+((r-e)/2)) := by (om955)
-  have f43 : (0 ≤ (-k) ∨ 0 ≤ (-1)+k) := by (om955)
-  have f44 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := by (om955)
-  have f45 : (0 ≤ (-1)+(-(u/2))+(z/8)+(-e)+k ∨ 0 ≤ (u/2)+(-(z/8))+e+(-k)) := by (om955)
-  have f46 : (0 ≤ (-w) ∨ 0 ≤ (-1)+w) := by (om955)
-  have f47 : (0 ≤ (-1)+(-(u/2))+(z/8) ∨ 0 ≤ (u/2)+(-(z/8))) := by (om955)
-  have f48 : (0 ≤ (-1)+(-w) ∨ 0 ≤ w) := by (om955)
-  have f49 : (0 ≤ (-v) ∨ 0 ≤ (-1)+v) := by (om955)
-  have f50 : (0 ≤ 1+(-((r-e)/2)) ∨ 0 ≤ (-2)+((r-e)/2)) := by (om955)
-  have f51 : (0 ≤ (-2)+(-u) ∨ 0 ≤ 1+u) := by (om955)
-  have f52 : (0 ≤ (-1)+(-k) ∨ 0 ≤ k) := by (om955)
-  have f53 : (0 ≤ (-1)+(-((r-e)/2)) ∨ 0 ≤ ((r-e)/2)) := by (om955)
-  have f54 : (0 ≤ (-(a/2)) ∨ 0 ≤ (-1)+(a/2)) := by (om955)
+  have f33 : 0 ≤ cr := by clear * - crn;omega
+  have f34 : 0 ≤ (-1)+(-2)*(a/2)+(-16)*D+(-32)*(g/16)+(-4)*cr+(21)*e+(4)*g+(-26)*i+(-15)*k+(-6)*r+(26)*v+(7)*w+(-z) := by clear * - bad g0;omega
+  have f35 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := by clear * - ;omega
+  have f36 : (0 ≤ (-1)+(-(u/4)) ∨ 0 ≤ (u/4)) := by clear * - ;omega
+  have f37 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := by clear * - ;omega
+  have f38 : (0 ≤ (-1)+(-(g/16)) ∨ 0 ≤ (g/16)) := by clear * - ;omega
+  have f39 : (0 ≤ (-1)+(-D) ∨ 0 ≤ D) := by clear * - ;omega
+  have f40 : (0 ≤ (-1)+(-(u/2)) ∨ 0 ≤ (u/2)) := by clear * - ;omega
+  have f41 : (0 ≤ (-(z/8)) ∨ 0 ≤ (-1)+(z/8)) := by clear * - ;omega
+  have f42 : (0 ≤ (-((r-e)/2)) ∨ 0 ≤ (-1)+((r-e)/2)) := by clear * - ;omega
+  have f43 : (0 ≤ (-k) ∨ 0 ≤ (-1)+k) := by clear * - ;omega
+  have f44 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := by clear * - ;omega
+  have f45 : (0 ≤ (-1)+(-(u/2))+(z/8)+(-e)+k ∨ 0 ≤ (u/2)+(-(z/8))+e+(-k)) := by clear * - ;omega
+  have f46 : (0 ≤ (-w) ∨ 0 ≤ (-1)+w) := by clear * - ;omega
+  have f47 : (0 ≤ (-1)+(-(u/2))+(z/8) ∨ 0 ≤ (u/2)+(-(z/8))) := by clear * - ;omega
+  have f48 : (0 ≤ (-1)+(-w) ∨ 0 ≤ w) := by clear * - ;omega
+  have f49 : (0 ≤ (-v) ∨ 0 ≤ (-1)+v) := by clear * - ;omega
+  have f50 : (0 ≤ 1+(-((r-e)/2)) ∨ 0 ≤ (-2)+((r-e)/2)) := by clear * - ;omega
+  have f51 : (0 ≤ (-2)+(-u) ∨ 0 ≤ 1+u) := by clear * - ;omega
+  have f52 : (0 ≤ (-1)+(-k) ∨ 0 ≤ k) := by clear * - ;omega
+  have f53 : (0 ≤ (-1)+(-((r-e)/2)) ∨ 0 ≤ ((r-e)/2)) := by clear * - ;omega
+  have f54 : (0 ≤ (-(a/2)) ∨ 0 ≤ (-1)+(a/2)) := by clear * - ;omega
   exact certe8dA (pZB 10 (pZB 5 (pZB 2 (pZB 1 (pZL (a/2)) (pZL D)) (pZB 3 (pZL (g/8)) (pZB 4 (pZL (g/16)) (pZL ((r-e)/2))))) (pZB 7 (pZB 6 (pZL (u/4)) (pZL (u/2))) (pZB 8 (pZL (z/8)) (pZB 9 (pZL a) (pZL b))))) (pZB 15 (pZB 12 (pZB 11 (pZL cr) (pZL e)) (pZB 13 (pZL g) (pZB 14 (pZL i) (pZL k)))) (pZB 17 (pZB 16 (pZL r) (pZL u)) (pZB 18 (pZL v) (pZB 19 (pZL w) (pZL z)))))) ⟨⟨⟨⟨⟨f0,⟨f1,f2⟩⟩,⟨f3,⟨f4,f5⟩⟩⟩,⟨⟨f6,⟨f7,f8⟩⟩,⟨⟨f9,f10⟩,⟨f11,f12⟩⟩⟩⟩,⟨⟨⟨f13,⟨f14,f15⟩⟩,⟨⟨f16,f17⟩,⟨f18,f19⟩⟩⟩,⟨⟨f20,⟨f21,f22⟩⟩,⟨⟨f23,f24⟩,⟨f25,f26⟩⟩⟩⟩⟩,⟨⟨⟨⟨f27,⟨f28,f29⟩⟩,⟨⟨f30,f31⟩,⟨f32,f33⟩⟩⟩,⟨⟨f34,⟨f35,f36⟩⟩,⟨⟨f37,f38⟩,⟨f39,f40⟩⟩⟩⟩,⟨⟨⟨f41,⟨f42,f43⟩⟩,⟨⟨f44,f45⟩,⟨f46,f47⟩⟩⟩,⟨⟨f48,⟨f49,f50⟩⟩,⟨⟨f51,f52⟩,⟨f53,f54⟩⟩⟩⟩⟩⟩
  ·simp only [if_pos (show 0<g by omega)] at bad
-  have f0 : 0 ≤ i := by (om955 ii)
-  have f1 : 0 ≤ b := by (om955 bn)
-  have f2 : 0 ≤ v := by (om955 vn)
-  have f3 : 0 ≤ 1+(-i)+(-v) := by (om955 iv)
-  have f4 : 0 ≤ 1+(-e) := by (om955 eu)
-  have f5 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by (om955 er)
-  have f6 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by (om955 er)
-  have f7 : 0 ≤ i+k := by (om955 ki)
-  have f8 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by (om955 so)
-  have f9 : 0 ≤ a := by (om955 an)
-  have f10 : 0 ≤ z := by (om955 zn)
-  have f11 : 0 ≤ (-8)*(g/8)+g := by (om955 gd)
-  have f12 : 0 ≤ (8)*(g/8)+(-g) := by (om955 gd)
-  have f13 : 0 ≤ (-k)+r+(4)*u+(-w)+(-z) := by (om955 ord)
-  have f14 : 0 ≤ k+(-r)+(-4)*u+w+z := by (om955 ord)
-  have f15 : 0 ≤ 1+D := by (om955 lo)
-  have f16 : 0 ≤ D+(-2)*(u/2)+u := by (om955 lo)
-  have f17 : 0 ≤ 1+(2)*(u/2)+(-u) := by (om955)
-  have f18 : 0 ≤ 1+(2)*(a/2)+(-a) := by (om955)
-  have f19 : 0 ≤ 1+(-(g/8))+(2)*(g/16) := by (om955 gd)
-  have f20 : 0 ≤ (-8)+g := by (om955 ge gd)
-  have f21 : 0 ≤ (-1)+(g/8) := by (om955 ge gd)
-  have f22 : 0 ≤ (-z) := by (om955 zz)
-  have f23 : 0 ≤ (-g)+r := by (om955 far)
-  have f24 : (0 ≤ (-2)*g+r+w ∨ 0 ≤ (-2)*g+i+r) := by (om955 far)
-  have f25 : (0 ≤ i+r+(-w) ∨ 0 ≤ a+(2)*g+(-r)+(-w)) := by (om955 far)
-  have f26 : 0 ≤ cr := by (om955 crn)
-  have f27 : 0 ≤ (-1)+(-2)*(a/2)+(-16)*D+(-32)*(g/16)+(-4)*cr+(19)*e+(4)*g+(-26)*i+(-15)*k+(-6)*r+(26)*v+(7)*w+(-z) := by (om955 bad ge)
-  have f28 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := by (om955)
-  have f29 : (0 ≤ (-1)+(-(u/2)) ∨ 0 ≤ (u/2)) := by (om955)
-  have f30 : (0 ≤ (-1)+(-D) ∨ 0 ≤ D) := by (om955)
-  have f31 : (0 ≤ 9+(-w) ∨ 0 ≤ (-10)+w) := by (om955)
-  have f32 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := by (om955)
-  have f33 : (0 ≤ 4+(-((r-e)/2)) ∨ 0 ≤ (-5)+((r-e)/2)) := by (om955)
-  have f34 : (0 ≤ 1+(-(g/8)) ∨ 0 ≤ (-2)+(g/8)) := by (om955)
-  have f35 : (0 ≤ 4+(-k) ∨ 0 ≤ (-5)+k) := by (om955)
-  have f36 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := by (om955)
-  have f37 : (0 ≤ 4+(-((r-e)/2))+(-e) ∨ 0 ≤ (-5)+((r-e)/2)+e) := by (om955)
-  have f38 : (0 ≤ 1+(-u) ∨ 0 ≤ (-2)+u) := by (om955)
-  have f39 : (0 ≤ 7+(-w) ∨ 0 ≤ (-8)+w) := by (om955)
-  have f40 : (0 ≤ (-v) ∨ 0 ≤ (-1)+v) := by (om955)
-  have f41 : (0 ≤ (-(u/2)) ∨ 0 ≤ (-1)+(u/2)) := by (om955)
+  have f0 : 0 ≤ i := by clear * - ii;omega
+  have f1 : 0 ≤ b := by clear * - bn;omega
+  have f2 : 0 ≤ v := by clear * - vn;omega
+  have f3 : 0 ≤ 1+(-i)+(-v) := by clear * - iv;omega
+  have f4 : 0 ≤ 1+(-e) := by clear * - eu;omega
+  have f5 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by clear * - er;omega
+  have f6 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by clear * - er;omega
+  have f7 : 0 ≤ i+k := by clear * - ki;omega
+  have f8 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+  have f9 : 0 ≤ a := by clear * - an;omega
+  have f10 : 0 ≤ z := by clear * - zn;omega
+  have f11 : 0 ≤ (-8)*(g/8)+g := by clear * - gd;omega
+  have f12 : 0 ≤ (8)*(g/8)+(-g) := by clear * - gd;omega
+  have f13 : 0 ≤ (-k)+r+(4)*u+(-w)+(-z) := by clear * - ord;omega
+  have f14 : 0 ≤ k+(-r)+(-4)*u+w+z := by clear * - ord;omega
+  have f15 : 0 ≤ 1+D := by clear * - lo;omega
+  have f16 : 0 ≤ D+(-2)*(u/2)+u := by clear * - lo;omega
+  have f17 : 0 ≤ 1+(2)*(u/2)+(-u) := by clear * - ;omega
+  have f18 : 0 ≤ 1+(2)*(a/2)+(-a) := by clear * - ;omega
+  have f19 : 0 ≤ 1+(-(g/8))+(2)*(g/16) := by clear * - gd;omega
+  have f20 : 0 ≤ (-8)+g := by clear * - ge gd;omega
+  have f21 : 0 ≤ (-1)+(g/8) := by clear * - ge gd;omega
+  have f22 : 0 ≤ (-z) := by clear * - zz;omega
+  have f23 : 0 ≤ (-g)+r := by clear * - far;omega
+  have f24 : (0 ≤ (-2)*g+r+w ∨ 0 ≤ (-2)*g+i+r) := by clear * - far;omega
+  have f25 : (0 ≤ i+r+(-w) ∨ 0 ≤ a+(2)*g+(-r)+(-w)) := by clear * - far;omega
+  have f26 : 0 ≤ cr := by clear * - crn;omega
+  have f27 : 0 ≤ (-1)+(-2)*(a/2)+(-16)*D+(-32)*(g/16)+(-4)*cr+(19)*e+(4)*g+(-26)*i+(-15)*k+(-6)*r+(26)*v+(7)*w+(-z) := by clear * - bad ge;omega
+  have f28 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := by clear * - ;omega
+  have f29 : (0 ≤ (-1)+(-(u/2)) ∨ 0 ≤ (u/2)) := by clear * - ;omega
+  have f30 : (0 ≤ (-1)+(-D) ∨ 0 ≤ D) := by clear * - ;omega
+  have f31 : (0 ≤ 9+(-w) ∨ 0 ≤ (-10)+w) := by clear * - ;omega
+  have f32 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := by clear * - ;omega
+  have f33 : (0 ≤ 4+(-((r-e)/2)) ∨ 0 ≤ (-5)+((r-e)/2)) := by clear * - ;omega
+  have f34 : (0 ≤ 1+(-(g/8)) ∨ 0 ≤ (-2)+(g/8)) := by clear * - ;omega
+  have f35 : (0 ≤ 4+(-k) ∨ 0 ≤ (-5)+k) := by clear * - ;omega
+  have f36 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := by clear * - ;omega
+  have f37 : (0 ≤ 4+(-((r-e)/2))+(-e) ∨ 0 ≤ (-5)+((r-e)/2)+e) := by clear * - ;omega
+  have f38 : (0 ≤ 1+(-u) ∨ 0 ≤ (-2)+u) := by clear * - ;omega
+  have f39 : (0 ≤ 7+(-w) ∨ 0 ≤ (-8)+w) := by clear * - ;omega
+  have f40 : (0 ≤ (-v) ∨ 0 ≤ (-1)+v) := by clear * - ;omega
+  have f41 : (0 ≤ (-(u/2)) ∨ 0 ≤ (-1)+(u/2)) := by clear * - ;omega
   exact certe8dB (pZB 9 (pZB 4 (pZB 2 (pZB 1 (pZL (a/2)) (pZL D)) (pZB 3 (pZL (g/8)) (pZL (g/16)))) (pZB 6 (pZB 5 (pZL ((r-e)/2)) (pZL (u/2))) (pZB 7 (pZL a) (pZB 8 (pZL b) (pZL cr))))) (pZB 13 (pZB 11 (pZB 10 (pZL e) (pZL g)) (pZB 12 (pZL i) (pZL k))) (pZB 15 (pZB 14 (pZL r) (pZL u)) (pZB 16 (pZL v) (pZB 17 (pZL w) (pZL z)))))) ⟨⟨⟨⟨⟨f0,f1⟩,⟨f2,⟨f3,f4⟩⟩⟩,⟨⟨f5,f6⟩,⟨f7,⟨f8,f9⟩⟩⟩⟩,⟨⟨⟨f10,f11⟩,⟨f12,⟨f13,f14⟩⟩⟩,⟨⟨f15,⟨f16,f17⟩⟩,⟨f18,⟨f19,f20⟩⟩⟩⟩⟩,⟨⟨⟨⟨f21,f22⟩,⟨f23,⟨f24,f25⟩⟩⟩,⟨⟨f26,f27⟩,⟨f28,⟨f29,f30⟩⟩⟩⟩,⟨⟨⟨f31,f32⟩,⟨f33,⟨f34,f35⟩⟩⟩,⟨⟨f36,⟨f37,f38⟩⟩,⟨f39,⟨f40,f41⟩⟩⟩⟩⟩⟩
  ·have tn:=tn (by omega) (by omega)
   simp only [if_pos (show 0<g by omega)] at bad
-  have f0 : 0 ≤ i := by (om955 ii)
-  have f1 : 0 ≤ b := by (om955 bn)
-  have f2 : 0 ≤ (-b)+i := by (om955 bi)
-  have f3 : 0 ≤ v := by (om955 vn)
-  have f4 : 0 ≤ 1+(-i)+(-v) := by (om955 iv)
-  have f5 : 0 ≤ 1+(-e) := by (om955 eu)
-  have f6 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by (om955 er)
-  have f7 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by (om955 er)
-  have f8 : 0 ≤ r := by (om955 rn)
-  have f9 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by (om955 so)
-  have f10 : 0 ≤ a := by (om955 an)
-  have f11 : 0 ≤ z := by (om955 zn)
-  have f12 : 0 ≤ (-8)*(g/8)+g := by (om955 gd)
-  have f13 : 0 ≤ (8)*(g/8)+(-g) := by (om955 gd)
-  have f14 : 0 ≤ (-k)+r+(4)*u+(-w)+(-z) := by (om955 ord)
-  have f15 : 0 ≤ k+(-r)+(-4)*u+w+z := by (om955 ord)
-  have f16 : 0 ≤ 1+(2)*(a/2)+(-a) := by (om955)
-  have f17 : 0 ≤ (-2)*(n/2)+n := by (om955)
-  have f18 : 0 ≤ 1+(2)*(n/2)+(-n) := by (om955)
-  have f19 : 0 ≤ 1+(-(g/8))+(2)*(g/16) := by (om955 gd)
-  have f20 : 0 ≤ (-8)+g := by (om955 ge gd)
-  have f21 : 0 ≤ (-z) := by (om955 zz)
+  have f0 : 0 ≤ i := by clear * - ii;omega
+  have f1 : 0 ≤ b := by clear * - bn;omega
+  have f2 : 0 ≤ (-b)+i := by clear * - bi;omega
+  have f3 : 0 ≤ v := by clear * - vn;omega
+  have f4 : 0 ≤ 1+(-i)+(-v) := by clear * - iv;omega
+  have f5 : 0 ≤ 1+(-e) := by clear * - eu;omega
+  have f6 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by clear * - er;omega
+  have f7 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by clear * - er;omega
+  have f8 : 0 ≤ r := by clear * - rn;omega
+  have f9 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+  have f10 : 0 ≤ a := by clear * - an;omega
+  have f11 : 0 ≤ z := by clear * - zn;omega
+  have f12 : 0 ≤ (-8)*(g/8)+g := by clear * - gd;omega
+  have f13 : 0 ≤ (8)*(g/8)+(-g) := by clear * - gd;omega
+  have f14 : 0 ≤ (-k)+r+(4)*u+(-w)+(-z) := by clear * - ord;omega
+  have f15 : 0 ≤ k+(-r)+(-4)*u+w+z := by clear * - ord;omega
+  have f16 : 0 ≤ 1+(2)*(a/2)+(-a) := by clear * - ;omega
+  have f17 : 0 ≤ (-2)*(n/2)+n := by clear * - ;omega
+  have f18 : 0 ≤ 1+(2)*(n/2)+(-n) := by clear * - ;omega
+  have f19 : 0 ≤ 1+(-(g/8))+(2)*(g/16) := by clear * - gd;omega
+  have f20 : 0 ≤ (-8)+g := by clear * - ge gd;omega
+  have f21 : 0 ≤ (-z) := by clear * - zz;omega
   have f22 : 0 ≤ e+(-v) := by clear * - ve iv ii en vn;first | omega | (by_contra! tmp;have a0:=ve (by omega);omega)
-  have f23 : 0 ≤ u := by (om955 near)
-  have f24 : 0 ≤ (-u) := by (om955 near)
-  have f25 : 0 ≤ (-1)+n := by (om955 near)
-  have f26 : (0 ≤ (-a)+(-2)*g+(4)*n+r+w ∨ 0 ≤ (-2)*g+i+(8)*n+r) := by (om955 near)
-  have f27 : (0 ≤ (-v) ∨ 0 ≤ (-2)+r) := by (om955 near ii iv vn)
-  have f28 : 0 ≤ D+(-2)*(n/2) := by (om955 near)
-  have f29 : 0 ≤ (-4)*((e+n)/4)+e+n := by (om955 tn)
-  have f30 : 0 ≤ 3+(4)*((e+n)/4)+(-e)+(-n) := by (om955 tn)
-  have f31 : 0 ≤ cr := by (om955 crn)
-  have f32 : 0 ≤ (-1)+(-2)*(a/2)+(-16)*D+(-32)*(g/16)+(-4)*cr+(19)*e+(4)*g+(-26)*i+(-15)*k+(-6)*r+(26)*v+(7)*w+(-z) := by (om955 bad ge)
-  have f33 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := by (om955)
-  have f34 : (0 ≤ 3+(-((r-e)/2)) ∨ 0 ≤ (-4)+((r-e)/2)) := by (om955)
-  have f35 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := by (om955)
-  have f36 : (0 ≤ 1+(-(n/2)) ∨ 0 ≤ (-2)+(n/2)) := by (om955)
-  have f37 : (0 ≤ 1+(-w) ∨ 0 ≤ (-2)+w) := by (om955)
-  have f38 : (0 ≤ (-((e+n)/4)) ∨ 0 ≤ (-1)+((e+n)/4)) := by (om955)
-  have f39 : (0 ≤ (-(n/2)) ∨ 0 ≤ (-1)+(n/2)) := by (om955)
-  have f40 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := by (om955)
-  have f41 : (0 ≤ 1+(-k) ∨ 0 ≤ (-2)+k) := by (om955)
-  have f42 : (0 ≤ (-1)+(-k) ∨ 0 ≤ k) := by (om955)
-  have f43 : (0 ≤ 8+(-g) ∨ 0 ≤ (-9)+g) := by (om955)
-  have f44 : (0 ≤ (-1)+(-((r-e)/2)) ∨ 0 ≤ ((r-e)/2)) := by (om955)
-  have f45 : (0 ≤ (-k) ∨ 0 ≤ (-1)+k) := by (om955)
-  have f46 : (0 ≤ 1+(-(g/8)) ∨ 0 ≤ (-2)+(g/8)) := by (om955)
-  have f47 : (0 ≤ (-((r-e)/2)) ∨ 0 ≤ (-1)+((r-e)/2)) := by (om955)
+  have f23 : 0 ≤ u := by clear * - near;omega
+  have f24 : 0 ≤ (-u) := by clear * - near;omega
+  have f25 : 0 ≤ (-1)+n := by clear * - near;omega
+  have f26 : (0 ≤ (-a)+(-2)*g+(4)*n+r+w ∨ 0 ≤ (-2)*g+i+(8)*n+r) := by clear * - near;omega
+  have f27 : (0 ≤ (-v) ∨ 0 ≤ (-2)+r) := by clear * - near ii iv vn;omega
+  have f28 : 0 ≤ D+(-2)*(n/2) := by clear * - near;omega
+  have f29 : 0 ≤ (-4)*((e+n)/4)+e+n := by clear * - tn;omega
+  have f30 : 0 ≤ 3+(4)*((e+n)/4)+(-e)+(-n) := by clear * - tn;omega
+  have f31 : 0 ≤ cr := by clear * - crn;omega
+  have f32 : 0 ≤ (-1)+(-2)*(a/2)+(-16)*D+(-32)*(g/16)+(-4)*cr+(19)*e+(4)*g+(-26)*i+(-15)*k+(-6)*r+(26)*v+(7)*w+(-z) := by clear * - bad ge;omega
+  have f33 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := by clear * - ;omega
+  have f34 : (0 ≤ 3+(-((r-e)/2)) ∨ 0 ≤ (-4)+((r-e)/2)) := by clear * - ;omega
+  have f35 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := by clear * - ;omega
+  have f36 : (0 ≤ 1+(-(n/2)) ∨ 0 ≤ (-2)+(n/2)) := by clear * - ;omega
+  have f37 : (0 ≤ 1+(-w) ∨ 0 ≤ (-2)+w) := by clear * - ;omega
+  have f38 : (0 ≤ (-((e+n)/4)) ∨ 0 ≤ (-1)+((e+n)/4)) := by clear * - ;omega
+  have f39 : (0 ≤ (-(n/2)) ∨ 0 ≤ (-1)+(n/2)) := by clear * - ;omega
+  have f40 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := by clear * - ;omega
+  have f41 : (0 ≤ 1+(-k) ∨ 0 ≤ (-2)+k) := by clear * - ;omega
+  have f42 : (0 ≤ (-1)+(-k) ∨ 0 ≤ k) := by clear * - ;omega
+  have f43 : (0 ≤ 8+(-g) ∨ 0 ≤ (-9)+g) := by clear * - ;omega
+  have f44 : (0 ≤ (-1)+(-((r-e)/2)) ∨ 0 ≤ ((r-e)/2)) := by clear * - ;omega
+  have f45 : (0 ≤ (-k) ∨ 0 ≤ (-1)+k) := by clear * - ;omega
+  have f46 : (0 ≤ 1+(-(g/8)) ∨ 0 ≤ (-2)+(g/8)) := by clear * - ;omega
+  have f47 : (0 ≤ (-((r-e)/2)) ∨ 0 ≤ (-1)+((r-e)/2)) := by clear * - ;omega
   exact certe8dT (pZB 10 (pZB 5 (pZB 2 (pZB 1 (pZL (a/2)) (pZL D)) (pZB 3 (pZL (g/8)) (pZB 4 (pZL ((e+n)/4)) (pZL (n/2))))) (pZB 7 (pZB 6 (pZL (g/16)) (pZL ((r-e)/2))) (pZB 8 (pZL a) (pZB 9 (pZL b) (pZL cr))))) (pZB 15 (pZB 12 (pZB 11 (pZL e) (pZL g)) (pZB 13 (pZL i) (pZB 14 (pZL k) (pZL n)))) (pZB 17 (pZB 16 (pZL r) (pZL u)) (pZB 18 (pZL v) (pZB 19 (pZL w) (pZL z)))))) ⟨⟨⟨⟨⟨f0,⟨f1,f2⟩⟩,⟨f3,⟨f4,f5⟩⟩⟩,⟨⟨f6,⟨f7,f8⟩⟩,⟨f9,⟨f10,f11⟩⟩⟩⟩,⟨⟨⟨f12,⟨f13,f14⟩⟩,⟨f15,⟨f16,f17⟩⟩⟩,⟨⟨f18,⟨f19,f20⟩⟩,⟨f21,⟨f22,f23⟩⟩⟩⟩⟩,⟨⟨⟨⟨f24,⟨f25,f26⟩⟩,⟨f27,⟨f28,f29⟩⟩⟩,⟨⟨f30,⟨f31,f32⟩⟩,⟨f33,⟨f34,f35⟩⟩⟩⟩,⟨⟨⟨f36,⟨f37,f38⟩⟩,⟨f39,⟨f40,f41⟩⟩⟩,⟨⟨f42,⟨f43,f44⟩⟩,⟨f45,⟨f46,f47⟩⟩⟩⟩⟩⟩
  ·simp only [if_pos (show 0<g by omega)] at bad
-  have f0 : 0 ≤ i := by (om955 ii)
-  have f1 : 0 ≤ b := by (om955 bn)
-  have f2 : 0 ≤ v := by (om955 vn)
-  have f3 : 0 ≤ 1+(-i)+(-v) := by (om955 iv)
-  have f4 : 0 ≤ 1+(-e) := by (om955 eu)
-  have f5 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by (om955 er)
-  have f6 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by (om955 er)
-  have f7 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by (om955 so)
-  have f8 : 0 ≤ a := by (om955 an)
-  have f9 : 0 ≤ z := by (om955 zn)
-  have f10 : 0 ≤ (-8)*(g/8)+g := by (om955 gd)
-  have f11 : 0 ≤ (8)*(g/8)+(-g) := by (om955 gd)
-  have f12 : 0 ≤ (-k)+r+(4)*u+(-w)+(-z) := by (om955 ord)
-  have f13 : 0 ≤ k+(-r)+(-4)*u+w+z := by (om955 ord)
-  have f14 : 0 ≤ 1+D := by (om955 lo)
-  have f15 : 0 ≤ D+(-2)*(u/2)+u := by (om955 lo)
-  have f16 : 0 ≤ (-2)*(u/2)+u := by (om955)
-  have f17 : 0 ≤ 1+(2)*(u/2)+(-u) := by (om955)
-  have f18 : 0 ≤ 1+(2)*(a/2)+(-a) := by (om955)
-  have f19 : 0 ≤ (-4)*(u/4)+u := by (om955)
-  have f20 : 0 ≤ 3+(4)*(u/4)+(-u) := by (om955)
-  have f21 : 0 ≤ 1+(-(g/8))+(2)*(g/16) := by (om955 gd)
-  have f22 : 0 ≤ (-8)+g := by (om955 ge gd)
-  have f23 : 0 ≤ (-z) := by (om955 zz)
+  have f0 : 0 ≤ i := by clear * - ii;omega
+  have f1 : 0 ≤ b := by clear * - bn;omega
+  have f2 : 0 ≤ v := by clear * - vn;omega
+  have f3 : 0 ≤ 1+(-i)+(-v) := by clear * - iv;omega
+  have f4 : 0 ≤ 1+(-e) := by clear * - eu;omega
+  have f5 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by clear * - er;omega
+  have f6 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by clear * - er;omega
+  have f7 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+  have f8 : 0 ≤ a := by clear * - an;omega
+  have f9 : 0 ≤ z := by clear * - zn;omega
+  have f10 : 0 ≤ (-8)*(g/8)+g := by clear * - gd;omega
+  have f11 : 0 ≤ (8)*(g/8)+(-g) := by clear * - gd;omega
+  have f12 : 0 ≤ (-k)+r+(4)*u+(-w)+(-z) := by clear * - ord;omega
+  have f13 : 0 ≤ k+(-r)+(-4)*u+w+z := by clear * - ord;omega
+  have f14 : 0 ≤ 1+D := by clear * - lo;omega
+  have f15 : 0 ≤ D+(-2)*(u/2)+u := by clear * - lo;omega
+  have f16 : 0 ≤ (-2)*(u/2)+u := by clear * - ;omega
+  have f17 : 0 ≤ 1+(2)*(u/2)+(-u) := by clear * - ;omega
+  have f18 : 0 ≤ 1+(2)*(a/2)+(-a) := by clear * - ;omega
+  have f19 : 0 ≤ (-4)*(u/4)+u := by clear * - ;omega
+  have f20 : 0 ≤ 3+(4)*(u/4)+(-u) := by clear * - ;omega
+  have f21 : 0 ≤ 1+(-(g/8))+(2)*(g/16) := by clear * - gd;omega
+  have f22 : 0 ≤ (-8)+g := by clear * - ge gd;omega
+  have f23 : 0 ≤ (-z) := by clear * - zz;omega
   have f24 : 0 ≤ e+(-v) := by clear * - ve iv ii en vn;first | omega | (by_contra! tmp;have a0:=ve (by omega);omega)
-  have f25 : 0 ≤ (-a)+(-2)*g+r+w := by (om955 high)
-  have f26 : 0 ≤ a+(2)*g+(-r)+(-w) := by (om955 high)
-  have f27 : 0 ≤ i+(2)*r+(-4)*v+(-w) := by (om955 high)
-  have f28 : 0 ≤ 2+(-2)*e+(4)*g+(5)*i+(4)*r+(-5)*w := by (om955 high)
-  have f29 : 0 ≤ cr := by (om955 crn)
+  have f25 : 0 ≤ (-a)+(-2)*g+r+w := by clear * - high;omega
+  have f26 : 0 ≤ a+(2)*g+(-r)+(-w) := by clear * - high;omega
+  have f27 : 0 ≤ i+(2)*r+(-4)*v+(-w) := by clear * - high;omega
+  have f28 : 0 ≤ 2+(-2)*e+(4)*g+(5)*i+(4)*r+(-5)*w := by clear * - high;omega
+  have f29 : 0 ≤ cr := by clear * - crn;omega
   have f30 : (0 ≤ (-g) ∨ (0 ≤ (-e) ∨ (0 ≤ (-2)+e ∨ (0 ≤ (-a) ∨ (0 ≤ (-1)+(-i) ∨ (0 ≤ (-1)+i ∨ (0 ≤ (-1)+(-v) ∨ (0 ≤ (-1)+v ∨ 0 ≤ (-1)+cr)))))))) := by clear * - cre;first | omega | (by_contra! tmp;have a0:=cre (by omega) (by omega) (by omega) (by omega) (by omega);omega)
-  have f31 : 0 ≤ (-1)+(-2)*(a/2)+(-16)*D+(-32)*(g/16)+(-4)*cr+(19)*e+(4)*g+(-26)*i+(-15)*k+(-6)*r+(26)*v+(7)*w+(-z) := by (om955 bad ge)
-  have f32 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := by (om955)
-  have f33 : (0 ≤ (-1)+(-D) ∨ 0 ≤ D) := by (om955)
-  have f34 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := by (om955)
-  have f35 : (0 ≤ 2+(-((r-e)/2)) ∨ 0 ≤ (-3)+((r-e)/2)) := by (om955)
-  have f36 : (0 ≤ (-(u/2)) ∨ 0 ≤ (-1)+(u/2)) := by (om955)
-  have f37 : (0 ≤ 11+(-w) ∨ 0 ≤ (-12)+w) := by (om955)
-  have f38 : (0 ≤ 1+(-(g/8)) ∨ 0 ≤ (-2)+(g/8)) := by (om955)
-  have f39 : (0 ≤ 2+(-u) ∨ 0 ≤ (-3)+u) := by (om955)
-  have f40 : (0 ≤ (-1)+(-(u/4)) ∨ 0 ≤ (u/4)) := by (om955)
-  have f41 : (0 ≤ 3+(-((r-e)/2)) ∨ 0 ≤ (-4)+((r-e)/2)) := by (om955)
-  have f42 : (0 ≤ (-1)+(-(u/2)) ∨ 0 ≤ (u/2)) := by (om955)
-  have f43 : (0 ≤ 3+(-k) ∨ 0 ≤ (-4)+k) := by (om955)
-  have f44 : (0 ≤ (-a) ∨ 0 ≤ (-1)+a) := by (om955)
-  have f45 : (0 ≤ 7+(-w) ∨ 0 ≤ (-8)+w) := by (om955)
-  have f46 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := by (om955)
-  have f47 : (0 ≤ 3+(-i)+(-k)+u+v ∨ 0 ≤ (-4)+i+k+(-u)+(-v)) := by (om955)
-  have f48 : (0 ≤ (-(g/16)) ∨ 0 ≤ (-1)+(g/16)) := by (om955)
-  have f49 : (0 ≤ (-v) ∨ 0 ≤ (-1)+v) := by (om955)
+  have f31 : 0 ≤ (-1)+(-2)*(a/2)+(-16)*D+(-32)*(g/16)+(-4)*cr+(19)*e+(4)*g+(-26)*i+(-15)*k+(-6)*r+(26)*v+(7)*w+(-z) := by clear * - bad ge;omega
+  have f32 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := by clear * - ;omega
+  have f33 : (0 ≤ (-1)+(-D) ∨ 0 ≤ D) := by clear * - ;omega
+  have f34 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := by clear * - ;omega
+  have f35 : (0 ≤ 2+(-((r-e)/2)) ∨ 0 ≤ (-3)+((r-e)/2)) := by clear * - ;omega
+  have f36 : (0 ≤ (-(u/2)) ∨ 0 ≤ (-1)+(u/2)) := by clear * - ;omega
+  have f37 : (0 ≤ 11+(-w) ∨ 0 ≤ (-12)+w) := by clear * - ;omega
+  have f38 : (0 ≤ 1+(-(g/8)) ∨ 0 ≤ (-2)+(g/8)) := by clear * - ;omega
+  have f39 : (0 ≤ 2+(-u) ∨ 0 ≤ (-3)+u) := by clear * - ;omega
+  have f40 : (0 ≤ (-1)+(-(u/4)) ∨ 0 ≤ (u/4)) := by clear * - ;omega
+  have f41 : (0 ≤ 3+(-((r-e)/2)) ∨ 0 ≤ (-4)+((r-e)/2)) := by clear * - ;omega
+  have f42 : (0 ≤ (-1)+(-(u/2)) ∨ 0 ≤ (u/2)) := by clear * - ;omega
+  have f43 : (0 ≤ 3+(-k) ∨ 0 ≤ (-4)+k) := by clear * - ;omega
+  have f44 : (0 ≤ (-a) ∨ 0 ≤ (-1)+a) := by clear * - ;omega
+  have f45 : (0 ≤ 7+(-w) ∨ 0 ≤ (-8)+w) := by clear * - ;omega
+  have f46 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := by clear * - ;omega
+  have f47 : (0 ≤ 3+(-i)+(-k)+u+v ∨ 0 ≤ (-4)+i+k+(-u)+(-v)) := by clear * - ;omega
+  have f48 : (0 ≤ (-(g/16)) ∨ 0 ≤ (-1)+(g/16)) := by clear * - ;omega
+  have f49 : (0 ≤ (-v) ∨ 0 ≤ (-1)+v) := by clear * - ;omega
   exact certe8dL (pZB 9 (pZB 4 (pZB 2 (pZB 1 (pZL (a/2)) (pZL D)) (pZB 3 (pZL (g/8)) (pZL (g/16)))) (pZB 6 (pZB 5 (pZL ((r-e)/2)) (pZL (u/4))) (pZB 7 (pZL (u/2)) (pZB 8 (pZL a) (pZL b))))) (pZB 14 (pZB 11 (pZB 10 (pZL cr) (pZL e)) (pZB 12 (pZL g) (pZB 13 (pZL i) (pZL k)))) (pZB 16 (pZB 15 (pZL r) (pZL u)) (pZB 17 (pZL v) (pZB 18 (pZL w) (pZL z)))))) ⟨⟨⟨⟨⟨f0,⟨f1,f2⟩⟩,⟨f3,⟨f4,f5⟩⟩⟩,⟨⟨f6,⟨f7,f8⟩⟩,⟨f9,⟨f10,f11⟩⟩⟩⟩,⟨⟨⟨f12,⟨f13,f14⟩⟩,⟨f15,⟨f16,f17⟩⟩⟩,⟨⟨f18,⟨f19,f20⟩⟩,⟨⟨f21,f22⟩,⟨f23,f24⟩⟩⟩⟩⟩,⟨⟨⟨⟨f25,⟨f26,f27⟩⟩,⟨f28,⟨f29,f30⟩⟩⟩,⟨⟨f31,⟨f32,f33⟩⟩,⟨f34,⟨f35,f36⟩⟩⟩⟩,⟨⟨⟨f37,⟨f38,f39⟩⟩,⟨f40,⟨f41,f42⟩⟩⟩,⟨⟨f43,⟨f44,f45⟩⟩,⟨⟨f46,f47⟩,⟨f48,f49⟩⟩⟩⟩⟩⟩
 private def tble8dfA:=(pZB 35 (pZB 17 (pZB 8 (pZB 4 (pZB 2 (pZB 1 nPBX nPAP) (pZB 3 (pZL (pZQ (pZA nPDO (pZD 23)))) nP5)) (pZB 6 (pZB 5 (pZL (pZQ nPCH)) (pZL (pZQ (pZA (pZA nPAp nPI) nPi)))) (pZB 7 (pZL (pZQ (pZA (pZA nPAh nPD) nPc))) nPBL))) (pZB 12 (pZB 10 (pZB 9 (pZL (pZQ (pZA nPO nPo))) (pZL (pZQ (pZA (pZA (pZA (pZA nPF (pZC (3) 18)) nPCK) (pZC (-4) 23)) nPz)))) (pZB 11 nPAB (pZL (pZQ (pZA (pZC (-8) 12) nPAx))))) (pZB 14 (pZB 13 (pZL (pZQ (pZA (pZC (8) 12) nPA9))) (pZL (pZQ (pZA (pZA (pZA (pZA nPm nPi) (pZC (4) 22)) nPz) nPA9)))) (pZB 15 (pZL (pZQ (pZA (pZA (pZA (pZA nPo nPc) (pZC (-4) 22)) nPy) nPAx))) (pZB 16 (pZL (pZQ (pZA nPEk nP7))) (pZL (pZQ (pZA nPAY nP7)))))))) (pZB 26 (pZB 21 (pZB 19 (pZB 18 (pZL (pZQ (pZA nPEl nP3))) nPGP) (pZB 20 nPGQ (pZL (pZQ (pZA nPBU nP7))))) (pZB 23 (pZB 22 (pZL (pZQ (pZA nPDP nP3))) (pZL (pZQ (pZA (pZA (pZK 15) (pZC (16) 7)) nPG)))) (pZB 24 nPAk (pZB 25 (pZL nPA1) (pZL (pZQ (pZA (pZA nPO nPi) nPz))))))) (pZB 30 (pZB 28 (pZB 27 (pZL (pZQ (pZA (pZA (pZC (-4) 9) nPD) nP3))) (pZL (pZQ (pZA (pZA (pZA nPj (pZC (4) 9)) nPI) nP7)))) (pZB 29 (pZL (pZQ (pZA nPp nPO))) (pZL (pZQ (pZA (pZA (pZA nPp nPA) nPA8) nPh))))) (pZB 32 (pZB 31 (pZL (pZQ (pZA (pZA (pZA nPn nPE) nPAK) nPg))) (pZL (pZQ (pZA nPP nPO)))) (pZB 33 (pZL (pZQ (pZA (pZA nP0 nPI) nPP))) (pZB 34 (pZL (pZQ (pZA (pZA nP6 nPD) nPJ))) (pZL (pZQ (pZA nPJ nPi))))))))) (pZB 52 (pZB 43 (pZB 39 (pZB 37 (pZB 36 nPB1 (pZL (pZQ (pZA nPL nPh)))) (pZB 38 (pZL (pZQ (pZA (pZA nPBj nPJ) nPi))) (pZL (pZQ (pZA (pZA nPCC nPP) nPc))))) (pZB 41 (pZB 40 nPDQ nP8) (pZB 42 (pZL (pZQ (pZA (pZA nPp nPAZ) nPz))) (pZL (pZQ (pZA (pZA (pZA (pZA (pZA (pZA nPAc nPn) nPI) nPJ) nPH) nPBd) nPz)))))) (pZB 47 (pZB 45 (pZB 44 (pZL (pZQ (pZA (pZA nPn nPBf) nPy))) (pZL (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPDR (pZC (3) 5)) (pZC (-32) 7)) (pZC (6) 15)) nPH) (pZC (-12) 18)) nPBr) (pZC (-8) 20)) (pZC (11) 23)) (pZC (5) 24))))) (pZB 46 nPq nPGR)) (pZB 49 (pZB 48 (pZL nPD6) nPBJ) (pZB 50 nPAT (pZB 51 (pZL nPDz) nPBx))))) (pZB 61 (pZB 56 (pZB 54 (pZB 53 (pZL nPDs) (pZL nPCo)) (pZB 55 nPB4 nPB3)) (pZB 58 (pZB 57 (pZL (pZO (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPB nPp) nPY) nPD) nPA8) (pZC (-3) 18)) nPCx) nPc) (pZC (3) 23)) nPy)) (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPn nPa) nPI) nPAK) (pZC (3) 18)) nPCK) nPi) (pZC (-3) 23)) nPz)))) (pZL (pZO (pZQ (pZD 23)) (pZQ (pZA nPB (pZV 23)))))) (pZB 59 nPAo (pZB 60 (pZL (pZO (pZQ (pZA nPT nPz)) (pZQ (pZA nPL nPy)))) (pZL (pZO (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPl nPn) (pZC (6) 7)) nPI) nPO) nPi) (pZC (-2) 23)) nPz)) (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPBW nPp) (pZC (-6) 7)) nPD) nPN) nPc) (pZC (2) 23)) nPy)))))))) (pZB 65 (pZB 63 (pZB 62 (pZL nPCt) (pZL (pZO (pZQ (pZA (pZA (pZA (pZA nPT nPBg) nPS) nPN) nP7)) (pZQ (pZA (pZA (pZA (pZA nPL nPA2) nPK) nPO) nP3))))) (pZB 64 (pZL (pZO (pZQ (pZA (pZA (pZA (pZA (pZA (pZA nPT nPAQ) nPK) nPN) nPc) nP3) nPy)) (pZQ (pZA (pZA (pZA (pZA (pZA (pZA nPL nPAa) nPS) nPO) nPi) nP7) nPz)))) (pZL (pZO (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPDB nPl) (pZC (3) 7)) nPAQ) nPK) nPI) nPJ) nPO) nPo) nP3) (pZD 23))) (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZD 0) nPs) (pZC (-3) 7)) nPAa) nPS) nPD) nPP) nPN) nPm) nP7) (pZV 23))))))) (pZB 67 (pZB 66 (pZL (pZO (pZQ (pZA (pZA (pZA (pZA nPB nPBP) nPAQ) nPQ) nP3)) (pZQ (pZA (pZA (pZA nPAX nPAa) nPd) nP7)))) (pZL (pZO (pZQ (pZA (pZA (pZA (pZA nPB nPf) nPX) nPM) nPd)) (pZQ (pZA (pZA (pZA nPk nPR) nPV) nPQ))))) (pZB 68 (pZL (pZO (pZQ (pZA nPEa nP3)) (pZQ (pZA (pZA nPDK nPS) nP7)))) (pZB 69 (pZL nPEj) (pZL nPGS))))))))
 private def bKN:=tree85 WD (fun _=>(WS 13 3 0)) (fun i=>[(WS 13 3),((fun t=>jI (t%268435456) (t >>> 28)))].getD i (WS 13 3)) (WS 13 3) 7 1 1
@@ -2049,258 +1806,258 @@ theorem xe8df74
  ·have sm:=msm g0
   have thr:=mth g0
   simp only [g0,lt_self_iff_false,if_false] at bad
-  have f0 : 0 ≤ i := by (om955 ii)
-  have f1 : 0 ≤ b := by (om955 bn)
-  have f2 : 0 ≤ 1+(-i)+(-v) := by (om955 iv)
-  have f3 : 0 ≤ e := by (om955 en)
-  have f4 : 0 ≤ 1+(-e) := by (om955 eu)
-  have f5 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by (om955 er)
-  have f6 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by (om955 er)
-  have f7 : 0 ≤ r := by (om955 rn)
-  have f8 : 0 ≤ i+k := by (om955 ki)
-  have f9 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by (om955 so)
-  have f10 : 0 ≤ a := by (om955 an)
-  have f11 : 0 ≤ (-8)*(z/8)+z := by (om955 zd)
-  have f12 : 0 ≤ (8)*(z/8)+(-z) := by (om955 zd)
-  have f13 : 0 ≤ (-k)+r+(4)*u+(-w)+(-z) := by (om955 ord)
-  have f14 : 0 ≤ k+(-r)+(-4)*u+w+z := by (om955 ord)
-  have f15 : 0 ≤ D+(-2)*(u/2)+u := by (om955 lo)
-  have f16 : 0 ≤ (-2)*(u/2)+u := by (om955)
-  have f17 : 0 ≤ 1+(2)*(u/2)+(-u) := by (om955)
-  have f18 : 0 ≤ (-2)*(a/2)+a := by (om955)
-  have f19 : 0 ≤ 1+(2)*(a/2)+(-a) := by (om955)
-  have f20 : 0 ≤ (-4)*(u/4)+u := by (om955)
-  have f21 : 0 ≤ 3+(4)*(u/4)+(-u) := by (om955)
-  have f22 : 0 ≤ 15+(16)*(g/16)+(-g) := by (om955)
-  have f23 : 0 ≤ g := by (om955 g0)
-  have f24 : 0 ≤ (-g) := by (om955 g0)
-  have f25 : 0 ≤ i+r+(-w) := by (om955 wi)
-  have f26 : 0 ≤ (-4)*((e-u)/4)+e+(-u) := by (om955)
-  have f27 : 0 ≤ 3+(4)*((e-u)/4)+(-e)+u := by (om955)
-  have f28 : 0 ≤ M+i := by (om955 mr)
-  have f29 : 0 ≤ M+a+(-2)*fer+(-sy) := by (om955 fct)
-  have f30 : 0 ≤ (-M)+(-a)+(2)*fer+sy := by (om955 fct)
-  have f31 : 0 ≤ fer+i := by (om955 ferLo)
-  have f32 : 0 ≤ (-2)*(fer/2)+(-e)+fer := by (om955 ferPar)
-  have f33 : 0 ≤ (2)*(fer/2)+e+(-fer) := by (om955 ferPar)
-  have f34 : 0 ≤ (-fer)+r := by (om955 ferHi)
-  have f35 : 0 ≤ sy := by (om955 syLo)
-  have f36 : 0 ≤ 1+(-sy) := by (om955 syHi)
-  have f37 : 0 ≤ (-2)*((r-fer)/2)+(-fer)+r := by (om955)
-  have f38 : 0 ≤ 1+(2)*((r-fer)/2)+fer+(-r) := by (om955)
-  have f39 : 0 ≤ ((r-fer)/2)+(-2)*(((r-fer)/2)/2) := by (om955)
-  have f40 : 0 ≤ 1+(-((r-fer)/2))+(2)*(((r-fer)/2)/2) := by (om955)
-  have f41 : 0 ≤ M+(-2)*((M-w)/2)+(-w) := by (om955)
-  have f42 : 0 ≤ (-2)*(((r-fer)/2)/2)+(-M)+(-e)+(-fer)+g+(2)*r+(-w) := by (om955 contact1)
-  have f43 : 0 ≤ (-M)+(2)*((M-w)/2)+w := by (om955 contact2)
-  have f44 : 0 ≤ (-1)+(-2)*(a/2)+(-4)*D+(3)*M+(-32)*(g/16)+(6)*e+g+(-12)*i+(-4)*k+(-8)*r+(11)*v+(5)*w := by (om955 bad g0)
-  have f45 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := by (om955)
-  have f46 : (0 ≤ (-1)+(-((r-e)/2)) ∨ 0 ≤ ((r-e)/2)) := by (om955)
-  have f47 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := by (om955)
-  have f48 : (0 ≤ (-1)+(-(((r-fer)/2)/2)) ∨ 0 ≤ (((r-fer)/2)/2)) := by (om955)
-  have f49 : (0 ≤ (-1)+(-(fer/2)) ∨ 0 ≤ (fer/2)) := by (om955)
-  have f50 : (0 ≤ (-1)+(-(g/16)) ∨ 0 ≤ (g/16)) := by (om955)
-  have f51 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := by (om955)
-  have f52 : (0 ≤ (-((r-fer)/2)) ∨ 0 ≤ (-1)+((r-fer)/2)) := by (om955)
-  have f53 : (0 ≤ 1+(-r) ∨ 0 ≤ (-2)+r) := by (om955)
-  have f54 : (0 ≤ (-fer) ∨ 0 ≤ (-1)+fer) := by (om955)
-  have f55 : (0 ≤ (-1)+(-((M-w)/2)) ∨ 0 ≤ ((M-w)/2)) := by (om955)
-  have f56 : (0 ≤ (-1)+M+((r-e)/2)+e+(-2)*fer+(-3)*i+(-2)*k+(-r)+(3)*v+w ∨ 0 ≤ (-M)+(-((r-e)/2))+(-e)+(2)*fer+(3)*i+(2)*k+r+(-3)*v+(-w)) := by (om955)
-  have f57 : (0 ≤ (-v) ∨ 0 ≤ (-1)+v) := by (om955)
-  have f58 : (0 ≤ (-1)+(-D) ∨ 0 ≤ D) := by (om955)
-  have f59 : (0 ≤ (-2)+(-w) ∨ 0 ≤ 1+w) := by (om955)
-  have f60 : (0 ≤ D+(-M)+(6)*(g/16)+(-e)+i+r+(-2)*v+(-w) ∨ 0 ≤ (-1)+(-D)+M+(-6)*(g/16)+e+(-i)+(-r)+(2)*v+w) := by (om955)
-  have f61 : (0 ≤ (-k) ∨ 0 ≤ (-1)+k) := by (om955)
-  have f62 : (0 ≤ (-2)+(-2)*(u/4)+(-(z/8))+(-i)+u ∨ 0 ≤ 1+(2)*(u/4)+(z/8)+i+(-u)) := by (om955)
-  have f63 : (0 ≤ (-2)+(-2)*((e-u)/4)+(z/8)+(-i)+(-r)+(-u)+w ∨ 0 ≤ 1+(2)*((e-u)/4)+(-(z/8))+i+r+u+(-w)) := by (om955)
-  have f64 : (0 ≤ (-1)+(a/2)+D+(3)*(g/16)+(-2)*((e-u)/4)+(z/8)+(-e)+(-fer)+i+k+(-u)+(-v) ∨ 0 ≤ (-(a/2))+(-D)+(-3)*(g/16)+(2)*((e-u)/4)+(-(z/8))+e+fer+(-i)+(-k)+u+v) := by (om955)
-  have f65 : (0 ≤ (-1)+(2)*(g/16)+(-2)*((e-u)/4)+(u/2)+(-u) ∨ 0 ≤ (-2)*(g/16)+(2)*((e-u)/4)+(-(u/2))+u) := by (om955)
-  have f66 : (0 ≤ (-1)+(g/16)+(-((e-u)/4))+(u/4)+(-(u/2)) ∨ 0 ≤ (-(g/16))+((e-u)/4)+(-(u/4))+(u/2)) := by (om955)
-  have f67 : (0 ≤ (u/2)+(z/8)+(-u) ∨ 0 ≤ (-1)+(-(u/2))+(-(z/8))+u) := by (om955)
-  have f68 : (0 ≤ 3+(-((M-w)/2)) ∨ 0 ≤ (-4)+((M-w)/2)) := by (om955)
-  have f69 : (0 ≤ (u/2)+(-(z/8)) ∨ 0 ≤ (-1)+(-(u/2))+(z/8)) := by (om955)
+  have f0 : 0 ≤ i := by clear * - ii;omega
+  have f1 : 0 ≤ b := by clear * - bn;omega
+  have f2 : 0 ≤ 1+(-i)+(-v) := by clear * - iv;omega
+  have f3 : 0 ≤ e := by clear * - en;omega
+  have f4 : 0 ≤ 1+(-e) := by clear * - eu;omega
+  have f5 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by clear * - er;omega
+  have f6 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by clear * - er;omega
+  have f7 : 0 ≤ r := by clear * - rn;omega
+  have f8 : 0 ≤ i+k := by clear * - ki;omega
+  have f9 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+  have f10 : 0 ≤ a := by clear * - an;omega
+  have f11 : 0 ≤ (-8)*(z/8)+z := by clear * - zd;omega
+  have f12 : 0 ≤ (8)*(z/8)+(-z) := by clear * - zd;omega
+  have f13 : 0 ≤ (-k)+r+(4)*u+(-w)+(-z) := by clear * - ord;omega
+  have f14 : 0 ≤ k+(-r)+(-4)*u+w+z := by clear * - ord;omega
+  have f15 : 0 ≤ D+(-2)*(u/2)+u := by clear * - lo;omega
+  have f16 : 0 ≤ (-2)*(u/2)+u := by clear * - ;omega
+  have f17 : 0 ≤ 1+(2)*(u/2)+(-u) := by clear * - ;omega
+  have f18 : 0 ≤ (-2)*(a/2)+a := by clear * - ;omega
+  have f19 : 0 ≤ 1+(2)*(a/2)+(-a) := by clear * - ;omega
+  have f20 : 0 ≤ (-4)*(u/4)+u := by clear * - ;omega
+  have f21 : 0 ≤ 3+(4)*(u/4)+(-u) := by clear * - ;omega
+  have f22 : 0 ≤ 15+(16)*(g/16)+(-g) := by clear * - ;omega
+  have f23 : 0 ≤ g := by clear * - g0;omega
+  have f24 : 0 ≤ (-g) := by clear * - g0;omega
+  have f25 : 0 ≤ i+r+(-w) := by clear * - wi;omega
+  have f26 : 0 ≤ (-4)*((e-u)/4)+e+(-u) := by clear * - ;omega
+  have f27 : 0 ≤ 3+(4)*((e-u)/4)+(-e)+u := by clear * - ;omega
+  have f28 : 0 ≤ M+i := by clear * - mr;omega
+  have f29 : 0 ≤ M+a+(-2)*fer+(-sy) := by clear * - fct;omega
+  have f30 : 0 ≤ (-M)+(-a)+(2)*fer+sy := by clear * - fct;omega
+  have f31 : 0 ≤ fer+i := by clear * - ferLo;omega
+  have f32 : 0 ≤ (-2)*(fer/2)+(-e)+fer := by clear * - ferPar;omega
+  have f33 : 0 ≤ (2)*(fer/2)+e+(-fer) := by clear * - ferPar;omega
+  have f34 : 0 ≤ (-fer)+r := by clear * - ferHi;omega
+  have f35 : 0 ≤ sy := by clear * - syLo;omega
+  have f36 : 0 ≤ 1+(-sy) := by clear * - syHi;omega
+  have f37 : 0 ≤ (-2)*((r-fer)/2)+(-fer)+r := by clear * - ;omega
+  have f38 : 0 ≤ 1+(2)*((r-fer)/2)+fer+(-r) := by clear * - ;omega
+  have f39 : 0 ≤ ((r-fer)/2)+(-2)*(((r-fer)/2)/2) := by clear * - ;omega
+  have f40 : 0 ≤ 1+(-((r-fer)/2))+(2)*(((r-fer)/2)/2) := by clear * - ;omega
+  have f41 : 0 ≤ M+(-2)*((M-w)/2)+(-w) := by clear * - ;omega
+  have f42 : 0 ≤ (-2)*(((r-fer)/2)/2)+(-M)+(-e)+(-fer)+g+(2)*r+(-w) := by clear * - contact1;omega
+  have f43 : 0 ≤ (-M)+(2)*((M-w)/2)+w := by clear * - contact2;omega
+  have f44 : 0 ≤ (-1)+(-2)*(a/2)+(-4)*D+(3)*M+(-32)*(g/16)+(6)*e+g+(-12)*i+(-4)*k+(-8)*r+(11)*v+(5)*w := by clear * - bad g0;omega
+  have f45 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := by clear * - ;omega
+  have f46 : (0 ≤ (-1)+(-((r-e)/2)) ∨ 0 ≤ ((r-e)/2)) := by clear * - ;omega
+  have f47 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := by clear * - ;omega
+  have f48 : (0 ≤ (-1)+(-(((r-fer)/2)/2)) ∨ 0 ≤ (((r-fer)/2)/2)) := by clear * - ;omega
+  have f49 : (0 ≤ (-1)+(-(fer/2)) ∨ 0 ≤ (fer/2)) := by clear * - ;omega
+  have f50 : (0 ≤ (-1)+(-(g/16)) ∨ 0 ≤ (g/16)) := by clear * - ;omega
+  have f51 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := by clear * - ;omega
+  have f52 : (0 ≤ (-((r-fer)/2)) ∨ 0 ≤ (-1)+((r-fer)/2)) := by clear * - ;omega
+  have f53 : (0 ≤ 1+(-r) ∨ 0 ≤ (-2)+r) := by clear * - ;omega
+  have f54 : (0 ≤ (-fer) ∨ 0 ≤ (-1)+fer) := by clear * - ;omega
+  have f55 : (0 ≤ (-1)+(-((M-w)/2)) ∨ 0 ≤ ((M-w)/2)) := by clear * - ;omega
+  have f56 : (0 ≤ (-1)+M+((r-e)/2)+e+(-2)*fer+(-3)*i+(-2)*k+(-r)+(3)*v+w ∨ 0 ≤ (-M)+(-((r-e)/2))+(-e)+(2)*fer+(3)*i+(2)*k+r+(-3)*v+(-w)) := by clear * - ;omega
+  have f57 : (0 ≤ (-v) ∨ 0 ≤ (-1)+v) := by clear * - ;omega
+  have f58 : (0 ≤ (-1)+(-D) ∨ 0 ≤ D) := by clear * - ;omega
+  have f59 : (0 ≤ (-2)+(-w) ∨ 0 ≤ 1+w) := by clear * - ;omega
+  have f60 : (0 ≤ D+(-M)+(6)*(g/16)+(-e)+i+r+(-2)*v+(-w) ∨ 0 ≤ (-1)+(-D)+M+(-6)*(g/16)+e+(-i)+(-r)+(2)*v+w) := by clear * - ;omega
+  have f61 : (0 ≤ (-k) ∨ 0 ≤ (-1)+k) := by clear * - ;omega
+  have f62 : (0 ≤ (-2)+(-2)*(u/4)+(-(z/8))+(-i)+u ∨ 0 ≤ 1+(2)*(u/4)+(z/8)+i+(-u)) := by clear * - ;omega
+  have f63 : (0 ≤ (-2)+(-2)*((e-u)/4)+(z/8)+(-i)+(-r)+(-u)+w ∨ 0 ≤ 1+(2)*((e-u)/4)+(-(z/8))+i+r+u+(-w)) := by clear * - ;omega
+  have f64 : (0 ≤ (-1)+(a/2)+D+(3)*(g/16)+(-2)*((e-u)/4)+(z/8)+(-e)+(-fer)+i+k+(-u)+(-v) ∨ 0 ≤ (-(a/2))+(-D)+(-3)*(g/16)+(2)*((e-u)/4)+(-(z/8))+e+fer+(-i)+(-k)+u+v) := by clear * - ;omega
+  have f65 : (0 ≤ (-1)+(2)*(g/16)+(-2)*((e-u)/4)+(u/2)+(-u) ∨ 0 ≤ (-2)*(g/16)+(2)*((e-u)/4)+(-(u/2))+u) := by clear * - ;omega
+  have f66 : (0 ≤ (-1)+(g/16)+(-((e-u)/4))+(u/4)+(-(u/2)) ∨ 0 ≤ (-(g/16))+((e-u)/4)+(-(u/4))+(u/2)) := by clear * - ;omega
+  have f67 : (0 ≤ (u/2)+(z/8)+(-u) ∨ 0 ≤ (-1)+(-(u/2))+(-(z/8))+u) := by clear * - ;omega
+  have f68 : (0 ≤ 3+(-((M-w)/2)) ∨ 0 ≤ (-4)+((M-w)/2)) := by clear * - ;omega
+  have f69 : (0 ≤ (u/2)+(-(z/8)) ∨ 0 ≤ (-1)+(-(u/2))+(z/8)) := by clear * - ;omega
   exact certe8dfA (pZB 13 (pZB 6 (pZB 3 (pZB 1 (pZL (a/2)) (pZB 2 (pZL ((r-fer)/2)) (pZL (((r-fer)/2)/2)))) (pZB 4 (pZL D) (pZB 5 (pZL (fer/2)) (pZL M)))) (pZB 9 (pZB 7 (pZL ((M-w)/2)) (pZB 8 (pZL (g/16)) (pZL ((r-e)/2)))) (pZB 11 (pZB 10 (pZL ((e-u)/4)) (pZL (u/4))) (pZB 12 (pZL (u/2)) (pZL (z/8)))))) (pZB 19 (pZB 16 (pZB 14 (pZL a) (pZB 15 (pZL b) (pZL e))) (pZB 17 (pZL fer) (pZB 18 (pZL g) (pZL i)))) (pZB 22 (pZB 20 (pZL k) (pZB 21 (pZL r) (pZL sy))) (pZB 24 (pZB 23 (pZL u) (pZL v)) (pZB 25 (pZL w) (pZL z)))))) ⟨⟨⟨⟨⟨⟨f0,f1⟩,⟨f2,f3⟩⟩,⟨⟨f4,f5⟩,⟨f6,f7⟩⟩⟩,⟨⟨⟨f8,f9⟩,⟨f10,f11⟩⟩,⟨⟨f12,f13⟩,⟨f14,⟨f15,f16⟩⟩⟩⟩⟩,⟨⟨⟨⟨f17,f18⟩,⟨f19,f20⟩⟩,⟨⟨f21,f22⟩,⟨f23,⟨f24,f25⟩⟩⟩⟩,⟨⟨⟨f26,f27⟩,⟨f28,f29⟩⟩,⟨⟨f30,f31⟩,⟨f32,⟨f33,f34⟩⟩⟩⟩⟩⟩,⟨⟨⟨⟨⟨f35,f36⟩,⟨f37,f38⟩⟩,⟨⟨f39,f40⟩,⟨f41,f42⟩⟩⟩,⟨⟨⟨f43,f44⟩,⟨f45,f46⟩⟩,⟨⟨f47,f48⟩,⟨f49,⟨f50,f51⟩⟩⟩⟩⟩,⟨⟨⟨⟨f52,f53⟩,⟨f54,f55⟩⟩,⟨⟨f56,f57⟩,⟨f58,⟨f59,f60⟩⟩⟩⟩,⟨⟨⟨f61,f62⟩,⟨f63,f64⟩⟩,⟨⟨f65,f66⟩,⟨f67,⟨f68,f69⟩⟩⟩⟩⟩⟩⟩
  ·simp only [if_pos (show 0<g by omega)] at bad
-  have f0 : 0 ≤ i := by (om955 ii)
-  have f1 : 0 ≤ b := by (om955 bn)
-  have f2 : 0 ≤ v := by (om955 vn)
-  have f3 : 0 ≤ 1+(-i)+(-v) := by (om955 iv)
-  have f4 : 0 ≤ e := by (om955 en)
-  have f5 : 0 ≤ 1+(-e) := by (om955 eu)
-  have f6 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by (om955 er)
-  have f7 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by (om955 er)
-  have f8 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by (om955 so)
-  have f9 : 0 ≤ a := by (om955 an)
-  have f10 : 0 ≤ z := by (om955 zn)
-  have f11 : 0 ≤ (8)*(g/8)+(-g) := by (om955 gd)
-  have f12 : 0 ≤ (-k)+r+(4)*u+(-w)+(-z) := by (om955 ord)
-  have f13 : 0 ≤ k+(-r)+(-4)*u+w+z := by (om955 ord)
-  have f14 : 0 ≤ 1+D := by (om955 lo)
-  have f15 : 0 ≤ D+(-2)*(u/2)+u := by (om955 lo)
-  have f16 : 0 ≤ 1+(2)*(u/2)+(-u) := by (om955)
-  have f17 : 0 ≤ 1+(2)*(a/2)+(-a) := by (om955)
-  have f18 : 0 ≤ 1+(-(g/8))+(2)*(g/16) := by (om955 gd)
-  have f19 : 0 ≤ (-8)+g := by (om955 ge gd)
-  have f20 : 0 ≤ (-1)+(g/8) := by (om955 ge gd)
-  have f21 : 0 ≤ (-z) := by (om955 zz)
+  have f0 : 0 ≤ i := by clear * - ii;omega
+  have f1 : 0 ≤ b := by clear * - bn;omega
+  have f2 : 0 ≤ v := by clear * - vn;omega
+  have f3 : 0 ≤ 1+(-i)+(-v) := by clear * - iv;omega
+  have f4 : 0 ≤ e := by clear * - en;omega
+  have f5 : 0 ≤ 1+(-e) := by clear * - eu;omega
+  have f6 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by clear * - er;omega
+  have f7 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by clear * - er;omega
+  have f8 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+  have f9 : 0 ≤ a := by clear * - an;omega
+  have f10 : 0 ≤ z := by clear * - zn;omega
+  have f11 : 0 ≤ (8)*(g/8)+(-g) := by clear * - gd;omega
+  have f12 : 0 ≤ (-k)+r+(4)*u+(-w)+(-z) := by clear * - ord;omega
+  have f13 : 0 ≤ k+(-r)+(-4)*u+w+z := by clear * - ord;omega
+  have f14 : 0 ≤ 1+D := by clear * - lo;omega
+  have f15 : 0 ≤ D+(-2)*(u/2)+u := by clear * - lo;omega
+  have f16 : 0 ≤ 1+(2)*(u/2)+(-u) := by clear * - ;omega
+  have f17 : 0 ≤ 1+(2)*(a/2)+(-a) := by clear * - ;omega
+  have f18 : 0 ≤ 1+(-(g/8))+(2)*(g/16) := by clear * - gd;omega
+  have f19 : 0 ≤ (-8)+g := by clear * - ge gd;omega
+  have f20 : 0 ≤ (-1)+(g/8) := by clear * - ge gd;omega
+  have f21 : 0 ≤ (-z) := by clear * - zz;omega
   have f22 : 0 ≤ e+(-v) := by clear * - ve iv ii en vn;first | omega | (by_contra! tmp;have a0:=ve (by omega);omega)
-  have f23 : 0 ≤ (-g)+r := by (om955 far)
-  have f24 : (0 ≤ i+r+(-w) ∨ 0 ≤ a+(2)*g+(-r)+(-w)) := by (om955 far)
-  have f25 : 0 ≤ M+a+(-2)*fer+(-sy) := by (om955 fct)
-  have f26 : 0 ≤ (-M)+(-a)+(2)*fer+sy := by (om955 fct)
-  have f27 : 0 ≤ (-2)*(fer/2)+(-e)+fer := by (om955 ferPar)
-  have f28 : 0 ≤ (2)*(fer/2)+e+(-fer) := by (om955 ferPar)
-  have f29 : 0 ≤ (-fer)+r := by (om955 ferHi)
-  have f30 : 0 ≤ sy := by (om955 syLo)
-  have f31 : 0 ≤ 1+(-sy) := by (om955 syHi)
-  have f32 : 0 ≤ (-2)*((r-fer)/2)+(-fer)+r := by (om955)
-  have f33 : 0 ≤ 1+(2)*((r-fer)/2)+fer+(-r) := by (om955)
-  have f34 : 0 ≤ 1+(-((r-fer)/2))+(2)*(((r-fer)/2)/2) := by (om955)
-  have f35 : 0 ≤ (-2)*(((r-fer)/2)/2)+(-M)+(-e)+(-fer)+g+(2)*r+(-w) := by (om955 contact1)
-  have f36 : 0 ≤ (-1)+(-2)*(a/2)+(-4)*D+(3)*M+(-32)*(g/16)+g+(-12)*i+(-4)*k+(-8)*r+(11)*v+(5)*w := by (om955 bad ge)
-  have f37 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := by (om955)
-  have f38 : (0 ≤ 3+(-((r-e)/2)) ∨ 0 ≤ (-4)+((r-e)/2)) := by (om955)
-  have f39 : (0 ≤ 2+(-(fer/2)) ∨ 0 ≤ (-3)+(fer/2)) := by (om955)
-  have f40 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := by (om955)
-  have f41 : (0 ≤ 6+(-k) ∨ 0 ≤ (-7)+k) := by (om955)
-  have f42 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := by (om955)
-  have f43 : (0 ≤ 1+(-u) ∨ 0 ≤ (-2)+u) := by (om955)
-  have f44 : (0 ≤ (-(u/2)) ∨ 0 ≤ (-1)+(u/2)) := by (om955)
-  have f45 : (0 ≤ (-2)+(-u) ∨ 0 ≤ 1+u) := by (om955)
-  have f46 : (0 ≤ 7+(-fer) ∨ 0 ≤ (-8)+fer) := by (om955)
-  have f47 : (0 ≤ (-1)+(-(((r-fer)/2)/2)) ∨ 0 ≤ (((r-fer)/2)/2)) := by (om955)
-  have f48 : (0 ≤ 13+(-M) ∨ 0 ≤ (-14)+M) := by (om955)
-  have f49 : (0 ≤ (-((r-fer)/2)) ∨ 0 ≤ (-1)+((r-fer)/2)) := by (om955)
-  have f50 : (0 ≤ (-1)+(-(u/2)) ∨ 0 ≤ (u/2)) := by (om955)
-  have f51 : (0 ≤ 9+(-g) ∨ 0 ≤ (-10)+g) := by (om955)
-  have f52 : (0 ≤ (a/2)+(2)*D+(fer/2)+(-M)+(16)*(g/16)+(-g)+(6)*i+(2)*k+(3)*r+(-5)*v+(-2)*w ∨ 0 ≤ (-1)+(-(a/2))+(-2)*D+(-(fer/2))+M+(-16)*(g/16)+g+(-6)*i+(-2)*k+(-3)*r+(5)*v+(2)*w) := by (om955)
-  have f53 : (0 ≤ 8+(-r) ∨ 0 ≤ (-9)+r) := by (om955)
-  have f54 : (0 ≤ 4+(-k) ∨ 0 ≤ (-5)+k) := by (om955)
+  have f23 : 0 ≤ (-g)+r := by clear * - far;omega
+  have f24 : (0 ≤ i+r+(-w) ∨ 0 ≤ a+(2)*g+(-r)+(-w)) := by clear * - far;omega
+  have f25 : 0 ≤ M+a+(-2)*fer+(-sy) := by clear * - fct;omega
+  have f26 : 0 ≤ (-M)+(-a)+(2)*fer+sy := by clear * - fct;omega
+  have f27 : 0 ≤ (-2)*(fer/2)+(-e)+fer := by clear * - ferPar;omega
+  have f28 : 0 ≤ (2)*(fer/2)+e+(-fer) := by clear * - ferPar;omega
+  have f29 : 0 ≤ (-fer)+r := by clear * - ferHi;omega
+  have f30 : 0 ≤ sy := by clear * - syLo;omega
+  have f31 : 0 ≤ 1+(-sy) := by clear * - syHi;omega
+  have f32 : 0 ≤ (-2)*((r-fer)/2)+(-fer)+r := by clear * - ;omega
+  have f33 : 0 ≤ 1+(2)*((r-fer)/2)+fer+(-r) := by clear * - ;omega
+  have f34 : 0 ≤ 1+(-((r-fer)/2))+(2)*(((r-fer)/2)/2) := by clear * - ;omega
+  have f35 : 0 ≤ (-2)*(((r-fer)/2)/2)+(-M)+(-e)+(-fer)+g+(2)*r+(-w) := by clear * - contact1;omega
+  have f36 : 0 ≤ (-1)+(-2)*(a/2)+(-4)*D+(3)*M+(-32)*(g/16)+g+(-12)*i+(-4)*k+(-8)*r+(11)*v+(5)*w := by clear * - bad ge;omega
+  have f37 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := by clear * - ;omega
+  have f38 : (0 ≤ 3+(-((r-e)/2)) ∨ 0 ≤ (-4)+((r-e)/2)) := by clear * - ;omega
+  have f39 : (0 ≤ 2+(-(fer/2)) ∨ 0 ≤ (-3)+(fer/2)) := by clear * - ;omega
+  have f40 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := by clear * - ;omega
+  have f41 : (0 ≤ 6+(-k) ∨ 0 ≤ (-7)+k) := by clear * - ;omega
+  have f42 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := by clear * - ;omega
+  have f43 : (0 ≤ 1+(-u) ∨ 0 ≤ (-2)+u) := by clear * - ;omega
+  have f44 : (0 ≤ (-(u/2)) ∨ 0 ≤ (-1)+(u/2)) := by clear * - ;omega
+  have f45 : (0 ≤ (-2)+(-u) ∨ 0 ≤ 1+u) := by clear * - ;omega
+  have f46 : (0 ≤ 7+(-fer) ∨ 0 ≤ (-8)+fer) := by clear * - ;omega
+  have f47 : (0 ≤ (-1)+(-(((r-fer)/2)/2)) ∨ 0 ≤ (((r-fer)/2)/2)) := by clear * - ;omega
+  have f48 : (0 ≤ 13+(-M) ∨ 0 ≤ (-14)+M) := by clear * - ;omega
+  have f49 : (0 ≤ (-((r-fer)/2)) ∨ 0 ≤ (-1)+((r-fer)/2)) := by clear * - ;omega
+  have f50 : (0 ≤ (-1)+(-(u/2)) ∨ 0 ≤ (u/2)) := by clear * - ;omega
+  have f51 : (0 ≤ 9+(-g) ∨ 0 ≤ (-10)+g) := by clear * - ;omega
+  have f52 : (0 ≤ (a/2)+(2)*D+(fer/2)+(-M)+(16)*(g/16)+(-g)+(6)*i+(2)*k+(3)*r+(-5)*v+(-2)*w ∨ 0 ≤ (-1)+(-(a/2))+(-2)*D+(-(fer/2))+M+(-16)*(g/16)+g+(-6)*i+(-2)*k+(-3)*r+(5)*v+(2)*w) := by clear * - ;omega
+  have f53 : (0 ≤ 8+(-r) ∨ 0 ≤ (-9)+r) := by clear * - ;omega
+  have f54 : (0 ≤ 4+(-k) ∨ 0 ≤ (-5)+k) := by clear * - ;omega
   exact certe8dfB (pZB 11 (pZB 5 (pZB 2 (pZB 1 (pZL (a/2)) (pZL ((r-fer)/2))) (pZB 3 (pZL (((r-fer)/2)/2)) (pZB 4 (pZL D) (pZL (fer/2))))) (pZB 8 (pZB 6 (pZL (g/8)) (pZB 7 (pZL M) (pZL (g/16)))) (pZB 9 (pZL ((r-e)/2)) (pZB 10 (pZL (u/2)) (pZL a))))) (pZB 17 (pZB 14 (pZB 12 (pZL b) (pZB 13 (pZL e) (pZL fer))) (pZB 15 (pZL g) (pZB 16 (pZL i) (pZL k)))) (pZB 20 (pZB 18 (pZL r) (pZB 19 (pZL sy) (pZL u))) (pZB 21 (pZL v) (pZB 22 (pZL w) (pZL z)))))) ⟨⟨⟨⟨⟨f0,⟨f1,f2⟩⟩,⟨f3,⟨f4,f5⟩⟩⟩,⟨⟨f6,⟨f7,f8⟩⟩,⟨⟨f9,f10⟩,⟨f11,f12⟩⟩⟩⟩,⟨⟨⟨f13,⟨f14,f15⟩⟩,⟨⟨f16,f17⟩,⟨f18,f19⟩⟩⟩,⟨⟨f20,⟨f21,f22⟩⟩,⟨⟨f23,f24⟩,⟨f25,f26⟩⟩⟩⟩⟩,⟨⟨⟨⟨f27,⟨f28,f29⟩⟩,⟨⟨f30,f31⟩,⟨f32,f33⟩⟩⟩,⟨⟨f34,⟨f35,f36⟩⟩,⟨⟨f37,f38⟩,⟨f39,f40⟩⟩⟩⟩,⟨⟨⟨f41,⟨f42,f43⟩⟩,⟨⟨f44,f45⟩,⟨f46,f47⟩⟩⟩,⟨⟨f48,⟨f49,f50⟩⟩,⟨⟨f51,f52⟩,⟨f53,f54⟩⟩⟩⟩⟩⟩
  ·simp only [if_pos (show 0<g by omega)] at bad
-  have f0 : 0 ≤ i := by (om955 ii)
-  have f1 : 0 ≤ b := by (om955 bn)
-  have f2 : 0 ≤ v := by (om955 vn)
-  have f3 : 0 ≤ e := by (om955 en)
-  have f4 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by (om955 so)
-  have f5 : 0 ≤ a := by (om955 an)
-  have f6 : 0 ≤ z := by (om955 zn)
-  have f7 : 0 ≤ (8)*(g/8)+(-g) := by (om955 gd)
-  have f8 : 0 ≤ (-k)+r+(4)*u+(-w)+(-z) := by (om955 ord)
-  have f9 : 0 ≤ k+(-r)+(-4)*u+w+z := by (om955 ord)
-  have f10 : 0 ≤ 1+(2)*(a/2)+(-a) := by (om955)
-  have f11 : 0 ≤ 1+(2)*(n/2)+(-n) := by (om955)
-  have f12 : 0 ≤ 1+(-(g/8))+(2)*(g/16) := by (om955 gd)
-  have f13 : 0 ≤ (-8)+g := by (om955 ge gd)
-  have f14 : 0 ≤ (-1)+(g/8) := by (om955 ge gd)
+  have f0 : 0 ≤ i := by clear * - ii;omega
+  have f1 : 0 ≤ b := by clear * - bn;omega
+  have f2 : 0 ≤ v := by clear * - vn;omega
+  have f3 : 0 ≤ e := by clear * - en;omega
+  have f4 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+  have f5 : 0 ≤ a := by clear * - an;omega
+  have f6 : 0 ≤ z := by clear * - zn;omega
+  have f7 : 0 ≤ (8)*(g/8)+(-g) := by clear * - gd;omega
+  have f8 : 0 ≤ (-k)+r+(4)*u+(-w)+(-z) := by clear * - ord;omega
+  have f9 : 0 ≤ k+(-r)+(-4)*u+w+z := by clear * - ord;omega
+  have f10 : 0 ≤ 1+(2)*(a/2)+(-a) := by clear * - ;omega
+  have f11 : 0 ≤ 1+(2)*(n/2)+(-n) := by clear * - ;omega
+  have f12 : 0 ≤ 1+(-(g/8))+(2)*(g/16) := by clear * - gd;omega
+  have f13 : 0 ≤ (-8)+g := by clear * - ge gd;omega
+  have f14 : 0 ≤ (-1)+(g/8) := by clear * - ge gd;omega
   have f15 : 0 ≤ e+(-v) := by clear * - ve iv ii en vn;first | omega | (by_contra! tmp;have a0:=ve (by omega);omega)
-  have f16 : 0 ≤ u := by (om955 near)
-  have f17 : 0 ≤ (-u) := by (om955 near)
-  have f18 : 0 ≤ (-1)+n := by (om955 near)
-  have f19 : (0 ≤ (-a)+(-2)*g+(4)*n+r+w ∨ 0 ≤ (-2)*g+i+(8)*n+r) := by (om955 near)
-  have f20 : 0 ≤ D+(-2)*(n/2) := by (om955 near)
-  have f21 : 0 ≤ (-M)+(-a)+(2)*fer+sy := by (om955 fct)
-  have f22 : 0 ≤ (-fer)+r := by (om955 ferHi)
-  have f23 : 0 ≤ 1+(-sy) := by (om955 syHi)
-  have f24 : 0 ≤ 1+(2)*((r-fer)/2)+fer+(-r) := by (om955)
-  have f25 : 0 ≤ 1+(-((r-fer)/2))+(2)*(((r-fer)/2)/2) := by (om955)
-  have f26 : 0 ≤ M+(-2)*((M-w)/2)+(-w) := by (om955)
-  have f27 : 0 ≤ (-2)*(((r-fer)/2)/2)+(-M)+(-e)+(-fer)+g+(2)*r+(-w) := by (om955 contact1)
-  have f28 : 0 ≤ (-M)+(2)*((M-w)/2)+w := by (om955 contact2)
-  have f29 : 0 ≤ (-1)+(-2)*(a/2)+(-4)*D+(3)*M+(-32)*(g/16)+g+(-12)*i+(-4)*k+(-8)*r+(11)*v+(5)*w := by (om955 bad ge)
-  have f30 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := by (om955)
-  have f31 : (0 ≤ 2+(-D) ∨ 0 ≤ (-3)+D) := by (om955)
-  have f32 : (0 ≤ (-1)+(-((r-fer)/2)) ∨ 0 ≤ ((r-fer)/2)) := by (om955)
-  have f33 : (0 ≤ (-1)+(-(((r-fer)/2)/2)) ∨ 0 ≤ (((r-fer)/2)/2)) := by (om955)
-  have f34 : (0 ≤ 1+(-((M-w)/2)) ∨ 0 ≤ (-2)+((M-w)/2)) := by (om955)
-  have f35 : (0 ≤ 2+(-fer) ∨ 0 ≤ (-3)+fer) := by (om955)
-  have f36 : (0 ≤ 2+(-n) ∨ 0 ≤ (-3)+n) := by (om955)
-  have f37 : (0 ≤ 1+(-k) ∨ 0 ≤ (-2)+k) := by (om955)
-  have f38 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := by (om955)
-  have f39 : (0 ≤ (-(n/2)) ∨ 0 ≤ (-1)+(n/2)) := by (om955)
-  have f40 : (0 ≤ 7+(-r) ∨ 0 ≤ (-8)+r) := by (om955)
-  have f41 : (0 ≤ 6+(-M) ∨ 0 ≤ (-7)+M) := by (om955)
-  have f42 : (0 ≤ 1+(-w) ∨ 0 ≤ (-2)+w) := by (om955)
-  have f43 : (0 ≤ 4+(-((M-w)/2))+(-w) ∨ 0 ≤ (-5)+((M-w)/2)+w) := by (om955)
-  have f44 : (0 ≤ (-z) ∨ 0 ≤ (-1)+z) := by (om955)
-  have f45 : (0 ≤ 6+(((r-fer)/2)/2)+D+(-4)*(g/8)+(8)*(g/16)+(-g)+(3)*i+k+r+(-3)*v+(-w) ∨ 0 ≤ (-7)+(-(((r-fer)/2)/2))+(-D)+(4)*(g/8)+(-8)*(g/16)+g+(-3)*i+(-k)+(-r)+(3)*v+w) := by (om955)
-  have f46 : (0 ≤ 3+(-((M-w)/2)) ∨ 0 ≤ (-4)+((M-w)/2)) := by (om955)
-  have f47 : (0 ≤ (-v) ∨ 0 ≤ (-1)+v) := by (om955)
-  have f48 : (0 ≤ 4+(-r) ∨ 0 ≤ (-5)+r) := by (om955)
-  have f49 : (0 ≤ 1+(-v) ∨ 0 ≤ (-2)+v) := by (om955)
-  have f50 : (0 ≤ 1+(-(g/8)) ∨ 0 ≤ (-2)+(g/8)) := by (om955)
-  have f51 : (0 ≤ (-(g/8))+(-((M-w)/2))+(n/2)+(4)*(g/16)+(2)*i+k+r+(-u)+(-v)+(-w) ∨ 0 ≤ (-1)+(g/8)+((M-w)/2)+(-(n/2))+(-4)*(g/16)+(-2)*i+(-k)+(-r)+u+v+w) := by (om955)
-  have f52 : (0 ≤ (-1)+((M-w)/2)+(-fer)+(-i)+(-k)+(2)*v+w ∨ 0 ≤ (-((M-w)/2))+fer+i+k+(-2)*v+(-w)) := by (om955)
+  have f16 : 0 ≤ u := by clear * - near;omega
+  have f17 : 0 ≤ (-u) := by clear * - near;omega
+  have f18 : 0 ≤ (-1)+n := by clear * - near;omega
+  have f19 : (0 ≤ (-a)+(-2)*g+(4)*n+r+w ∨ 0 ≤ (-2)*g+i+(8)*n+r) := by clear * - near;omega
+  have f20 : 0 ≤ D+(-2)*(n/2) := by clear * - near;omega
+  have f21 : 0 ≤ (-M)+(-a)+(2)*fer+sy := by clear * - fct;omega
+  have f22 : 0 ≤ (-fer)+r := by clear * - ferHi;omega
+  have f23 : 0 ≤ 1+(-sy) := by clear * - syHi;omega
+  have f24 : 0 ≤ 1+(2)*((r-fer)/2)+fer+(-r) := by clear * - ;omega
+  have f25 : 0 ≤ 1+(-((r-fer)/2))+(2)*(((r-fer)/2)/2) := by clear * - ;omega
+  have f26 : 0 ≤ M+(-2)*((M-w)/2)+(-w) := by clear * - ;omega
+  have f27 : 0 ≤ (-2)*(((r-fer)/2)/2)+(-M)+(-e)+(-fer)+g+(2)*r+(-w) := by clear * - contact1;omega
+  have f28 : 0 ≤ (-M)+(2)*((M-w)/2)+w := by clear * - contact2;omega
+  have f29 : 0 ≤ (-1)+(-2)*(a/2)+(-4)*D+(3)*M+(-32)*(g/16)+g+(-12)*i+(-4)*k+(-8)*r+(11)*v+(5)*w := by clear * - bad ge;omega
+  have f30 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := by clear * - ;omega
+  have f31 : (0 ≤ 2+(-D) ∨ 0 ≤ (-3)+D) := by clear * - ;omega
+  have f32 : (0 ≤ (-1)+(-((r-fer)/2)) ∨ 0 ≤ ((r-fer)/2)) := by clear * - ;omega
+  have f33 : (0 ≤ (-1)+(-(((r-fer)/2)/2)) ∨ 0 ≤ (((r-fer)/2)/2)) := by clear * - ;omega
+  have f34 : (0 ≤ 1+(-((M-w)/2)) ∨ 0 ≤ (-2)+((M-w)/2)) := by clear * - ;omega
+  have f35 : (0 ≤ 2+(-fer) ∨ 0 ≤ (-3)+fer) := by clear * - ;omega
+  have f36 : (0 ≤ 2+(-n) ∨ 0 ≤ (-3)+n) := by clear * - ;omega
+  have f37 : (0 ≤ 1+(-k) ∨ 0 ≤ (-2)+k) := by clear * - ;omega
+  have f38 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := by clear * - ;omega
+  have f39 : (0 ≤ (-(n/2)) ∨ 0 ≤ (-1)+(n/2)) := by clear * - ;omega
+  have f40 : (0 ≤ 7+(-r) ∨ 0 ≤ (-8)+r) := by clear * - ;omega
+  have f41 : (0 ≤ 6+(-M) ∨ 0 ≤ (-7)+M) := by clear * - ;omega
+  have f42 : (0 ≤ 1+(-w) ∨ 0 ≤ (-2)+w) := by clear * - ;omega
+  have f43 : (0 ≤ 4+(-((M-w)/2))+(-w) ∨ 0 ≤ (-5)+((M-w)/2)+w) := by clear * - ;omega
+  have f44 : (0 ≤ (-z) ∨ 0 ≤ (-1)+z) := by clear * - ;omega
+  have f45 : (0 ≤ 6+(((r-fer)/2)/2)+D+(-4)*(g/8)+(8)*(g/16)+(-g)+(3)*i+k+r+(-3)*v+(-w) ∨ 0 ≤ (-7)+(-(((r-fer)/2)/2))+(-D)+(4)*(g/8)+(-8)*(g/16)+g+(-3)*i+(-k)+(-r)+(3)*v+w) := by clear * - ;omega
+  have f46 : (0 ≤ 3+(-((M-w)/2)) ∨ 0 ≤ (-4)+((M-w)/2)) := by clear * - ;omega
+  have f47 : (0 ≤ (-v) ∨ 0 ≤ (-1)+v) := by clear * - ;omega
+  have f48 : (0 ≤ 4+(-r) ∨ 0 ≤ (-5)+r) := by clear * - ;omega
+  have f49 : (0 ≤ 1+(-v) ∨ 0 ≤ (-2)+v) := by clear * - ;omega
+  have f50 : (0 ≤ 1+(-(g/8)) ∨ 0 ≤ (-2)+(g/8)) := by clear * - ;omega
+  have f51 : (0 ≤ (-(g/8))+(-((M-w)/2))+(n/2)+(4)*(g/16)+(2)*i+k+r+(-u)+(-v)+(-w) ∨ 0 ≤ (-1)+(g/8)+((M-w)/2)+(-(n/2))+(-4)*(g/16)+(-2)*i+(-k)+(-r)+u+v+w) := by clear * - ;omega
+  have f52 : (0 ≤ (-1)+((M-w)/2)+(-fer)+(-i)+(-k)+(2)*v+w ∨ 0 ≤ (-((M-w)/2))+fer+i+k+(-2)*v+(-w)) := by clear * - ;omega
   exact certe8dfT (pZB 11 (pZB 5 (pZB 2 (pZB 1 (pZL (a/2)) (pZL ((r-fer)/2))) (pZB 3 (pZL (((r-fer)/2)/2)) (pZB 4 (pZL D) (pZL (g/8))))) (pZB 8 (pZB 6 (pZL M) (pZB 7 (pZL ((M-w)/2)) (pZL (n/2)))) (pZB 9 (pZL (g/16)) (pZB 10 (pZL a) (pZL b))))) (pZB 17 (pZB 14 (pZB 12 (pZL e) (pZB 13 (pZL fer) (pZL g))) (pZB 15 (pZL i) (pZB 16 (pZL k) (pZL n)))) (pZB 20 (pZB 18 (pZL r) (pZB 19 (pZL sy) (pZL u))) (pZB 21 (pZL v) (pZB 22 (pZL w) (pZL z)))))) ⟨⟨⟨⟨⟨f0,⟨f1,f2⟩⟩,⟨f3,⟨f4,f5⟩⟩⟩,⟨⟨f6,⟨f7,f8⟩⟩,⟨⟨f9,f10⟩,⟨f11,f12⟩⟩⟩⟩,⟨⟨⟨f13,⟨f14,f15⟩⟩,⟨f16,⟨f17,f18⟩⟩⟩,⟨⟨f19,⟨f20,f21⟩⟩,⟨⟨f22,f23⟩,⟨f24,f25⟩⟩⟩⟩⟩,⟨⟨⟨⟨f26,⟨f27,f28⟩⟩,⟨f29,⟨f30,f31⟩⟩⟩,⟨⟨f32,⟨f33,f34⟩⟩,⟨⟨f35,f36⟩,⟨f37,f38⟩⟩⟩⟩,⟨⟨⟨f39,⟨f40,f41⟩⟩,⟨⟨f42,f43⟩,⟨f44,f45⟩⟩⟩,⟨⟨f46,⟨f47,f48⟩⟩,⟨⟨f49,f50⟩,⟨f51,f52⟩⟩⟩⟩⟩⟩
  ·simp only [if_pos (show 0<g by omega)] at bad
-  have f0 : 0 ≤ i := by (om955 ii)
-  have f1 : 0 ≤ b := by (om955 bn)
-  have f2 : 0 ≤ v := by (om955 vn)
-  have f3 : 0 ≤ 1+(-i)+(-v) := by (om955 iv)
-  have f4 : 0 ≤ e := by (om955 en)
-  have f5 : 0 ≤ 1+(-e) := by (om955 eu)
-  have f6 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by (om955 er)
-  have f7 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by (om955 er)
-  have f8 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by (om955 so)
-  have f9 : 0 ≤ a := by (om955 an)
-  have f10 : 0 ≤ z := by (om955 zn)
-  have f11 : 0 ≤ (-8)*(g/8)+g := by (om955 gd)
-  have f12 : 0 ≤ (8)*(g/8)+(-g) := by (om955 gd)
-  have f13 : 0 ≤ (-k)+r+(4)*u+(-w)+(-z) := by (om955 ord)
-  have f14 : 0 ≤ k+(-r)+(-4)*u+w+z := by (om955 ord)
-  have f15 : 0 ≤ 1+D := by (om955 lo)
-  have f16 : 0 ≤ D+(-2)*(u/2)+u := by (om955 lo)
-  have f17 : 0 ≤ 1+(2)*(u/2)+(-u) := by (om955)
-  have f18 : 0 ≤ 1+(2)*(a/2)+(-a) := by (om955)
-  have f19 : 0 ≤ 1+(-(g/8))+(2)*(g/16) := by (om955 gd)
-  have f20 : 0 ≤ (-1)+(g/8) := by (om955 ge gd)
-  have f21 : 0 ≤ (-z) := by (om955 zz)
+  have f0 : 0 ≤ i := by clear * - ii;omega
+  have f1 : 0 ≤ b := by clear * - bn;omega
+  have f2 : 0 ≤ v := by clear * - vn;omega
+  have f3 : 0 ≤ 1+(-i)+(-v) := by clear * - iv;omega
+  have f4 : 0 ≤ e := by clear * - en;omega
+  have f5 : 0 ≤ 1+(-e) := by clear * - eu;omega
+  have f6 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by clear * - er;omega
+  have f7 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by clear * - er;omega
+  have f8 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+  have f9 : 0 ≤ a := by clear * - an;omega
+  have f10 : 0 ≤ z := by clear * - zn;omega
+  have f11 : 0 ≤ (-8)*(g/8)+g := by clear * - gd;omega
+  have f12 : 0 ≤ (8)*(g/8)+(-g) := by clear * - gd;omega
+  have f13 : 0 ≤ (-k)+r+(4)*u+(-w)+(-z) := by clear * - ord;omega
+  have f14 : 0 ≤ k+(-r)+(-4)*u+w+z := by clear * - ord;omega
+  have f15 : 0 ≤ 1+D := by clear * - lo;omega
+  have f16 : 0 ≤ D+(-2)*(u/2)+u := by clear * - lo;omega
+  have f17 : 0 ≤ 1+(2)*(u/2)+(-u) := by clear * - ;omega
+  have f18 : 0 ≤ 1+(2)*(a/2)+(-a) := by clear * - ;omega
+  have f19 : 0 ≤ 1+(-(g/8))+(2)*(g/16) := by clear * - gd;omega
+  have f20 : 0 ≤ (-1)+(g/8) := by clear * - ge gd;omega
+  have f21 : 0 ≤ (-z) := by clear * - zz;omega
   have f22 : 0 ≤ e+(-v) := by clear * - ve iv ii en vn;first | omega | (by_contra! tmp;have a0:=ve (by omega);omega)
-  have f23 : 0 ≤ (-a)+(-2)*g+r+w := by (om955 high)
-  have f24 : 0 ≤ a+(2)*g+(-r)+(-w) := by (om955 high)
-  have f25 : 0 ≤ i+(2)*r+(-4)*v+(-w) := by (om955 high)
-  have f26 : 0 ≤ 2+(-2)*e+(4)*g+(5)*i+(4)*r+(-5)*w := by (om955 high)
-  have f27 : 0 ≤ M+a+(-2)*fer+(-sy) := by (om955 fct)
-  have f28 : 0 ≤ (-M)+(-a)+(2)*fer+sy := by (om955 fct)
-  have f29 : 0 ≤ (-2)*(fer/2)+(-e)+fer := by (om955 ferPar)
-  have f30 : 0 ≤ (2)*(fer/2)+e+(-fer) := by (om955 ferPar)
-  have f31 : 0 ≤ sy := by (om955 syLo)
-  have f32 : 0 ≤ 1+(-sy) := by (om955 syHi)
-  have f33 : 0 ≤ (-2)*((r-fer)/2)+(-fer)+r := by (om955)
-  have f34 : 0 ≤ 1+(2)*((r-fer)/2)+fer+(-r) := by (om955)
-  have f35 : 0 ≤ ((r-fer)/2)+(-2)*(((r-fer)/2)/2) := by (om955)
-  have f36 : 0 ≤ 1+(-((r-fer)/2))+(2)*(((r-fer)/2)/2) := by (om955)
-  have f37 : 0 ≤ M+(-2)*((M-w)/2)+(-w) := by (om955)
-  have f38 : 0 ≤ (-2)*(((r-fer)/2)/2)+(-M)+(-e)+(-fer)+g+(2)*r+(-w) := by (om955 contact1)
-  have f39 : 0 ≤ (-M)+(2)*((M-w)/2)+w := by (om955 contact2)
-  have f40 : 0 ≤ (-1)+(-2)*(a/2)+(-4)*D+(3)*M+(-32)*(g/16)+g+(-12)*i+(-4)*k+(-8)*r+(11)*v+(5)*w := by (om955 bad ge)
-  have f41 : (0 ≤ 1+(-u) ∨ 0 ≤ (-2)+u) := by (om955)
-  have f42 : (0 ≤ 1+(-((r-fer)/2)) ∨ 0 ≤ (-2)+((r-fer)/2)) := by (om955)
-  have f43 : (0 ≤ (-(((r-fer)/2)/2)) ∨ 0 ≤ (-1)+(((r-fer)/2)/2)) := by (om955)
-  have f44 : (0 ≤ 4+(-((r-e)/2)) ∨ 0 ≤ (-5)+((r-e)/2)) := by (om955)
-  have f45 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := by (om955)
-  have f46 : (0 ≤ 2+(-(fer/2)) ∨ 0 ≤ (-3)+(fer/2)) := by (om955)
-  have f47 : (0 ≤ (-(g/16)) ∨ 0 ≤ (-1)+(g/16)) := by (om955)
-  have f48 : (0 ≤ (-1)+(-((r-fer)/2))+(-(fer/2))+(-((r-e)/2))+(-e)+r ∨ 0 ≤ ((r-fer)/2)+(fer/2)+((r-e)/2)+e+(-r)) := by (om955)
-  have f49 : (0 ≤ (-(u/2)) ∨ 0 ≤ (-1)+(u/2)) := by (om955)
-  have f50 : (0 ≤ 3+(-k) ∨ 0 ≤ (-4)+k) := by (om955)
-  have f51 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := by (om955)
-  have f52 : (0 ≤ 2+(-((r-fer)/2)) ∨ 0 ≤ (-3)+((r-fer)/2)) := by (om955)
-  have f53 : (0 ≤ (-(fer/2)) ∨ 0 ≤ (-1)+(fer/2)) := by (om955)
-  have f54 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := by (om955)
-  have f55 : (0 ≤ 3+(-((r-e)/2)) ∨ 0 ≤ (-4)+((r-e)/2)) := by (om955)
-  have f56 : (0 ≤ 1+(-a) ∨ 0 ≤ (-2)+a) := by (om955)
-  have f57 : (0 ≤ (-1)+(6)*(g/8)+(-((r-e)/2))+(-u) ∨ 0 ≤ (-6)*(g/8)+((r-e)/2)+u) := by (om955)
-  have f58 : (0 ≤ (-4)+(-((M-w)/2)) ∨ 0 ≤ 3+((M-w)/2)) := by (om955)
-  have f59 : (0 ≤ (-1)+(-D) ∨ 0 ≤ D) := by (om955)
-  have f60 : (0 ≤ 2+(-u) ∨ 0 ≤ (-3)+u) := by (om955)
-  have f61 : (0 ≤ (-v) ∨ 0 ≤ (-1)+v) := by (om955)
-  have f62 : (0 ≤ 1+(-(((r-fer)/2)/2)) ∨ 0 ≤ (-2)+(((r-fer)/2)/2)) := by (om955)
-  have f63 : (0 ≤ 4+(-((r-fer)/2)) ∨ 0 ≤ (-5)+((r-fer)/2)) := by (om955)
-  have f64 : (0 ≤ 1+(-(g/16)) ∨ 0 ≤ (-2)+(g/16)) := by (om955)
-  have f65 : (0 ≤ 15+(-k) ∨ 0 ≤ (-16)+k) := by (om955)
-  have f66 : (0 ≤ (-10)+(-((M-w)/2)) ∨ 0 ≤ 9+((M-w)/2)) := by (om955)
-  have f67 : (0 ≤ 12+(-M) ∨ 0 ≤ (-13)+M) := by (om955)
+  have f23 : 0 ≤ (-a)+(-2)*g+r+w := by clear * - high;omega
+  have f24 : 0 ≤ a+(2)*g+(-r)+(-w) := by clear * - high;omega
+  have f25 : 0 ≤ i+(2)*r+(-4)*v+(-w) := by clear * - high;omega
+  have f26 : 0 ≤ 2+(-2)*e+(4)*g+(5)*i+(4)*r+(-5)*w := by clear * - high;omega
+  have f27 : 0 ≤ M+a+(-2)*fer+(-sy) := by clear * - fct;omega
+  have f28 : 0 ≤ (-M)+(-a)+(2)*fer+sy := by clear * - fct;omega
+  have f29 : 0 ≤ (-2)*(fer/2)+(-e)+fer := by clear * - ferPar;omega
+  have f30 : 0 ≤ (2)*(fer/2)+e+(-fer) := by clear * - ferPar;omega
+  have f31 : 0 ≤ sy := by clear * - syLo;omega
+  have f32 : 0 ≤ 1+(-sy) := by clear * - syHi;omega
+  have f33 : 0 ≤ (-2)*((r-fer)/2)+(-fer)+r := by clear * - ;omega
+  have f34 : 0 ≤ 1+(2)*((r-fer)/2)+fer+(-r) := by clear * - ;omega
+  have f35 : 0 ≤ ((r-fer)/2)+(-2)*(((r-fer)/2)/2) := by clear * - ;omega
+  have f36 : 0 ≤ 1+(-((r-fer)/2))+(2)*(((r-fer)/2)/2) := by clear * - ;omega
+  have f37 : 0 ≤ M+(-2)*((M-w)/2)+(-w) := by clear * - ;omega
+  have f38 : 0 ≤ (-2)*(((r-fer)/2)/2)+(-M)+(-e)+(-fer)+g+(2)*r+(-w) := by clear * - contact1;omega
+  have f39 : 0 ≤ (-M)+(2)*((M-w)/2)+w := by clear * - contact2;omega
+  have f40 : 0 ≤ (-1)+(-2)*(a/2)+(-4)*D+(3)*M+(-32)*(g/16)+g+(-12)*i+(-4)*k+(-8)*r+(11)*v+(5)*w := by clear * - bad ge;omega
+  have f41 : (0 ≤ 1+(-u) ∨ 0 ≤ (-2)+u) := by clear * - ;omega
+  have f42 : (0 ≤ 1+(-((r-fer)/2)) ∨ 0 ≤ (-2)+((r-fer)/2)) := by clear * - ;omega
+  have f43 : (0 ≤ (-(((r-fer)/2)/2)) ∨ 0 ≤ (-1)+(((r-fer)/2)/2)) := by clear * - ;omega
+  have f44 : (0 ≤ 4+(-((r-e)/2)) ∨ 0 ≤ (-5)+((r-e)/2)) := by clear * - ;omega
+  have f45 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := by clear * - ;omega
+  have f46 : (0 ≤ 2+(-(fer/2)) ∨ 0 ≤ (-3)+(fer/2)) := by clear * - ;omega
+  have f47 : (0 ≤ (-(g/16)) ∨ 0 ≤ (-1)+(g/16)) := by clear * - ;omega
+  have f48 : (0 ≤ (-1)+(-((r-fer)/2))+(-(fer/2))+(-((r-e)/2))+(-e)+r ∨ 0 ≤ ((r-fer)/2)+(fer/2)+((r-e)/2)+e+(-r)) := by clear * - ;omega
+  have f49 : (0 ≤ (-(u/2)) ∨ 0 ≤ (-1)+(u/2)) := by clear * - ;omega
+  have f50 : (0 ≤ 3+(-k) ∨ 0 ≤ (-4)+k) := by clear * - ;omega
+  have f51 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := by clear * - ;omega
+  have f52 : (0 ≤ 2+(-((r-fer)/2)) ∨ 0 ≤ (-3)+((r-fer)/2)) := by clear * - ;omega
+  have f53 : (0 ≤ (-(fer/2)) ∨ 0 ≤ (-1)+(fer/2)) := by clear * - ;omega
+  have f54 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := by clear * - ;omega
+  have f55 : (0 ≤ 3+(-((r-e)/2)) ∨ 0 ≤ (-4)+((r-e)/2)) := by clear * - ;omega
+  have f56 : (0 ≤ 1+(-a) ∨ 0 ≤ (-2)+a) := by clear * - ;omega
+  have f57 : (0 ≤ (-1)+(6)*(g/8)+(-((r-e)/2))+(-u) ∨ 0 ≤ (-6)*(g/8)+((r-e)/2)+u) := by clear * - ;omega
+  have f58 : (0 ≤ (-4)+(-((M-w)/2)) ∨ 0 ≤ 3+((M-w)/2)) := by clear * - ;omega
+  have f59 : (0 ≤ (-1)+(-D) ∨ 0 ≤ D) := by clear * - ;omega
+  have f60 : (0 ≤ 2+(-u) ∨ 0 ≤ (-3)+u) := by clear * - ;omega
+  have f61 : (0 ≤ (-v) ∨ 0 ≤ (-1)+v) := by clear * - ;omega
+  have f62 : (0 ≤ 1+(-(((r-fer)/2)/2)) ∨ 0 ≤ (-2)+(((r-fer)/2)/2)) := by clear * - ;omega
+  have f63 : (0 ≤ 4+(-((r-fer)/2)) ∨ 0 ≤ (-5)+((r-fer)/2)) := by clear * - ;omega
+  have f64 : (0 ≤ 1+(-(g/16)) ∨ 0 ≤ (-2)+(g/16)) := by clear * - ;omega
+  have f65 : (0 ≤ 15+(-k) ∨ 0 ≤ (-16)+k) := by clear * - ;omega
+  have f66 : (0 ≤ (-10)+(-((M-w)/2)) ∨ 0 ≤ 9+((M-w)/2)) := by clear * - ;omega
+  have f67 : (0 ≤ 12+(-M) ∨ 0 ≤ (-13)+M) := by clear * - ;omega
   exact certe8dfL (pZB 12 (pZB 6 (pZB 3 (pZB 1 (pZL (a/2)) (pZB 2 (pZL ((r-fer)/2)) (pZL (((r-fer)/2)/2)))) (pZB 4 (pZL D) (pZB 5 (pZL (fer/2)) (pZL (g/8))))) (pZB 9 (pZB 7 (pZL M) (pZB 8 (pZL ((M-w)/2)) (pZL (g/16)))) (pZB 10 (pZL ((r-e)/2)) (pZB 11 (pZL (u/2)) (pZL a))))) (pZB 18 (pZB 15 (pZB 13 (pZL b) (pZB 14 (pZL e) (pZL fer))) (pZB 16 (pZL g) (pZB 17 (pZL i) (pZL k)))) (pZB 21 (pZB 19 (pZL r) (pZB 20 (pZL sy) (pZL u))) (pZB 22 (pZL v) (pZB 23 (pZL w) (pZL z)))))) ⟨⟨⟨⟨⟨⟨f0,f1⟩,⟨f2,f3⟩⟩,⟨⟨f4,f5⟩,⟨f6,f7⟩⟩⟩,⟨⟨⟨f8,f9⟩,⟨f10,f11⟩⟩,⟨⟨f12,f13⟩,⟨f14,⟨f15,f16⟩⟩⟩⟩⟩,⟨⟨⟨⟨f17,f18⟩,⟨f19,f20⟩⟩,⟨⟨f21,f22⟩,⟨f23,f24⟩⟩⟩,⟨⟨⟨f25,f26⟩,⟨f27,f28⟩⟩,⟨⟨f29,f30⟩,⟨f31,⟨f32,f33⟩⟩⟩⟩⟩⟩,⟨⟨⟨⟨⟨f34,f35⟩,⟨f36,f37⟩⟩,⟨⟨f38,f39⟩,⟨f40,f41⟩⟩⟩,⟨⟨⟨f42,f43⟩,⟨f44,f45⟩⟩,⟨⟨f46,f47⟩,⟨f48,⟨f49,f50⟩⟩⟩⟩⟩,⟨⟨⟨⟨f51,f52⟩,⟨f53,f54⟩⟩,⟨⟨f55,f56⟩,⟨f57,f58⟩⟩⟩,⟨⟨⟨f59,f60⟩,⟨f61,f62⟩⟩,⟨⟨f63,f64⟩,⟨f65,⟨f66,f67⟩⟩⟩⟩⟩⟩⟩
 private def tble8dnA:=(pZB 50 (pZB 25 (pZB 12 (pZB 6 (pZB 3 (pZB 1 nPBL (pZB 2 nPAP (pZL (pZQ (pZA nPF nPi))))) (pZB 4 (pZL (pZQ nPAS)) (pZB 5 (pZL (pZQ (pZA (pZA nPL nPc) nP4))) nPAk))) (pZB 9 (pZB 7 (pZL (pZQ (pZA nPL nPG))) (pZB 8 (pZL (pZQ (pZA (pZA nPAp nPG) nPAx))) (pZL (pZQ (pZA (pZA nPAh nPH) nPA9))))) (pZB 10 nPDT (pZB 11 (pZL (pZQ (pZA nPi nPg))) (pZL (pZQ (pZA (pZA (pZA (pZA nPF (pZC (3) 20)) (pZC (2) 21)) (pZC (-4) 28)) nPBK))))))) (pZB 18 (pZB 15 (pZB 13 nPAB (pZB 14 (pZL (pZQ (pZV 30))) (pZL (pZQ (pZA (pZC (-8) 12) (pZV 30)))))) (pZB 16 (pZL (pZQ (pZA (pZC (8) 12) (pZD 30)))) (pZB 17 (pZL (pZQ (pZA (pZA (pZA (pZA nPh nPAx) (pZC (4) 27)) nPBK) (pZD 30)))) (pZL (pZQ (pZA (pZA (pZA (pZA nPg nPA9) (pZC (-4) 27)) (pZV 29)) (pZV 30))))))) (pZB 21 (pZB 19 nPCg (pZB 20 (pZL (pZQ (pZA nPEk nPAy))) (pZL (pZQ (pZA nPAY nPAy))))) (pZB 23 (pZB 22 (pZL (pZQ (pZA nPEl nPAl))) nPGP) (pZB 24 nPGQ (pZL (pZQ (pZA nPBU nPAy)))))))) (pZB 37 (pZB 31 (pZB 28 (pZB 26 (pZL (pZQ (pZA nPDP nPAl))) (pZB 27 (pZL (pZQ (pZA (pZA (pZK 15) (pZC (16) 7)) nPm))) nPAg)) (pZB 29 (pZL nPBb) (pZB 30 (pZL (pZQ (pZA (pZA nPi nPAx) nPBK))) (pZL (pZQ (pZA (pZA (pZC (-4) 9) nPH) nPAl)))))) (pZB 34 (pZB 32 (pZL (pZQ (pZA (pZA (pZA nPj (pZC (4) 9)) nPG) nPAy))) (pZB 33 (pZL (pZQ (pZA nPp nPi))) nPAO)) (pZB 35 nPBs (pZB 36 (pZL (pZQ nPy)) nPCh)))) (pZB 43 (pZB 40 (pZB 38 (pZL (pZQ (pZA (pZA (pZA nPp nPA) nPB2) nPBA))) (pZB 39 (pZL (pZQ (pZA (pZA (pZA nPn nPE) nPBc) nPAz))) (pZL (pZQ (pZA (pZA nP0 nPG) nPO))))) (pZB 41 (pZL (pZQ (pZA (pZA nP6 nPH) nPN))) (pZB 42 (pZL (pZQ (pZA nPN nPAx))) (pZL (pZQ nPAz))))) (pZB 46 (pZB 44 (pZL (pZQ (pZA nPL nPBA))) (pZB 45 (pZL (pZQ (pZA (pZA nPBj nPN) nPAx))) (pZL (pZQ (pZA (pZA nPCC nPO) nPA9))))) (pZB 48 (pZB 47 nPDQ nP8) (pZB 49 (pZL (pZQ (pZA (pZA nPCv nPBf) (pZV 29)))) (pZL (pZQ (pZA nPET nPBK))))))))) (pZB 75 (pZB 62 (pZB 56 (pZB 53 (pZB 51 (pZL (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPGY (pZC (-113888) 7)) (pZC (4356) 14)) (pZC (-1636) 15)) (pZC (-8791) 16)) (pZC (15905) 17)) (pZC (6077) 19)) (pZC (-67175) 20)) (pZC (-31262) 21)) (pZC (-3687) 22)) (pZC (-1201) 23)) (pZC (-6722) 24)) (pZC (-16234) 25)) (pZC (62481) 28)) (pZC (23567) 29)) (pZC (-2) 30)))) (pZB 52 (pZL (pZO (pZQ (pZD 30)) (pZQ (pZA nPB (pZV 30))))) nPGR)) (pZB 54 nPBI (pZB 55 nPq (pZL (pZO (pZQ (pZA nPt nPAl)) (pZQ (pZA nPe nPAy))))))) (pZB 59 (pZB 57 (pZL nPFn) (pZB 58 (pZL nPDz) nPAU)) (pZB 60 (pZL (pZO (pZQ (pZA (pZA nPDB nPN) nPc)) (pZQ (pZA (pZA (pZD 0) nPO) nPi)))) (pZB 61 nPGT nPGL)))) (pZB 68 (pZB 65 (pZB 63 (pZL nPD0) (pZB 64 (pZL (pZO (pZQ (pZA nPu nPBK)) (pZQ (pZA nPj (pZV 29))))) nPBi)) (pZB 66 (pZL (pZO (pZQ (pZA (pZA (pZA nPDg nPCy) nPh) nPAS)) (pZQ (pZA (pZA (pZA nPp nPBd) nPg) nP4)))) (pZB 67 nPCB (pZL (pZO (pZQ (pZA (pZA (pZA nPC2 (pZC (-3) 20)) (pZC (-2) 21)) (pZC (2) 28))) (pZQ (pZA (pZA (pZA nPZ (pZC (3) 20)) (pZC (2) 21)) (pZC (-2) 28)))))))) (pZB 71 (pZB 69 (pZL (pZO (pZQ (pZA (pZA (pZA nPB nPCy) nPh) nPAS)) (pZQ (pZA (pZA nPBd nPg) nP4)))) (pZB 70 (pZL (pZO (pZQ nPEq) (pZQ nPAy))) (pZL (pZO (pZQ (pZA nPT nPU)) (pZQ (pZA nPL nPZ)))))) (pZB 73 (pZB 72 nPF7 (pZL (pZO (pZQ nP4) (pZQ (pZA nPB nPAS))))) (pZB 74 (pZL nPD3) nPAT))))) (pZB 87 (pZB 81 (pZB 78 (pZB 76 (pZL (pZO (pZQ (pZA nPB nPh)) (pZQ nPg))) (pZB 77 nPAf (pZL nPGW))) (pZB 79 (pZL (pZO (pZQ (pZA nPB nPI)) (pZQ nPD))) (pZB 80 (pZL (pZO (pZQ (pZA (pZA nPc nPh) (pZC (3) 27))) (pZQ (pZA (pZA nPD2 nPg) (pZC (-3) 27))))) (pZL nPGZ)))) (pZB 84 (pZB 82 nPAo (pZB 83 (pZL (pZO (pZQ (pZA nPj nPA9)) (pZQ (pZA nPu nPAx)))) (pZL (pZO (pZQ (pZA nPt nPU)) (pZQ (pZA nPe nPZ)))))) (pZB 85 (pZL (pZO (pZQ (pZA (pZA nPe nPa) nPG)) (pZQ (pZA (pZA nPt nPY) nPH)))) (pZB 86 (pZL (pZO nPCI (pZQ (pZA nPT nPK)))) nPBS)))) (pZB 93 (pZB 90 (pZB 88 nPA6 (pZB 89 (pZL (pZO (pZQ (pZA nPT nPBK)) (pZQ (pZA nPL (pZV 29))))) nPAv)) (pZB 91 (pZL (pZO (pZQ (pZA nPe nPAl)) (pZQ (pZA nPt nPAy)))) (pZB 92 (pZL (pZO (pZQ (pZA (pZA nPc nPh) nPAS)) (pZQ (pZA (pZA nPD2 nPg) nP4)))) (pZL nPGS)))) (pZB 96 (pZB 94 (pZL (pZO (pZQ (pZA nPw nPAl)) (pZQ (pZA nP1 nPAy)))) (pZB 95 (pZL (pZO (pZQ (pZA nPe nPd)) (pZQ (pZA nPt nPQ)))) nPCW)) (pZB 98 (pZB 97 (pZL (pZO (pZQ (pZA nPT nPX)) (pZQ (pZA nPL nPR)))) nPB3) (pZB 99 (pZL nPDS) (pZL (pZO (pZQ (pZA nPe nPh)) (pZQ (pZA nPt nPg)))))))))))
 private def bKR:=tree85 WD (fun _=>((fun t=>jI (t%268435456) (t >>> 28)) 0)) (fun i=>[((fun t=>jI (t%268435456) (t >>> 28))),(WS 13 3),(WS 15 3)].getD i ((fun t=>jI (t%268435456) (t >>> 28)))) ((fun t=>jI (t%268435456) (t >>> 28))) 7 1 2
@@ -2358,325 +2115,325 @@ theorem xe8dn74
  ·have sm:=msm g0
   have thr:=mth g0
   simp only [g0,lt_self_iff_false,if_false] at bad
-  have f0 : 0 ≤ i := by (om955 ii)
-  have f1 : 0 ≤ b := by (om955 bn)
-  have f2 : 0 ≤ (-b)+i := by (om955 bi)
-  have f3 : 0 ≤ v := by (om955 vn)
-  have f4 : 0 ≤ 1+(-i)+(-v) := by (om955 iv)
-  have f5 : 0 ≤ e := by (om955 en)
-  have f6 : 0 ≤ 1+(-e) := by (om955 eu)
-  have f7 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by (om955 er)
-  have f8 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by (om955 er)
-  have f9 : 0 ≤ r := by (om955 rn)
-  have f10 : 0 ≤ i+k := by (om955 ki)
-  have f11 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by (om955 so)
-  have f12 : 0 ≤ a := by (om955 an)
-  have f13 : 0 ≤ z := by (om955 zn)
-  have f14 : 0 ≤ (-8)*(z/8)+z := by (om955 zd)
-  have f15 : 0 ≤ (8)*(z/8)+(-z) := by (om955 zd)
-  have f16 : 0 ≤ (-k)+r+(4)*u+(-w)+(-z) := by (om955 ord)
-  have f17 : 0 ≤ k+(-r)+(-4)*u+w+z := by (om955 ord)
-  have f18 : 0 ≤ 1+D := by (om955 lo)
-  have f19 : 0 ≤ D+(-2)*(u/2)+u := by (om955 lo)
-  have f20 : 0 ≤ (-2)*(u/2)+u := by (om955)
-  have f21 : 0 ≤ 1+(2)*(u/2)+(-u) := by (om955)
-  have f22 : 0 ≤ (-2)*(a/2)+a := by (om955)
-  have f23 : 0 ≤ 1+(2)*(a/2)+(-a) := by (om955)
-  have f24 : 0 ≤ (-4)*(u/4)+u := by (om955)
-  have f25 : 0 ≤ 3+(4)*(u/4)+(-u) := by (om955)
-  have f26 : 0 ≤ 15+(16)*(g/16)+(-g) := by (om955)
-  have f27 : 0 ≤ g := by (om955 g0)
-  have f28 : 0 ≤ (-g) := by (om955 g0)
-  have f29 : 0 ≤ i+r+(-w) := by (om955 wi)
-  have f30 : 0 ≤ (-4)*((e-u)/4)+e+(-u) := by (om955)
-  have f31 : 0 ≤ 3+(4)*((e-u)/4)+(-e)+u := by (om955)
-  have f32 : 0 ≤ M+i := by (om955 mr)
-  have f33 : 0 ≤ cr := by (om955 crn)
-  have f34 : 0 ≤ mark := by (om955 markn)
-  have f35 : 0 ≤ pure := by (om955 puren)
-  have f36 : 0 ≤ out := by (om955 outn)
-  have f37 : 0 ≤ M+a+(-2)*fer+(-sy) := by (om955 fct)
-  have f38 : 0 ≤ (-M)+(-a)+(2)*fer+sy := by (om955 fct)
-  have f39 : 0 ≤ (-2)*(fer/2)+(-e)+fer := by (om955 ferPar)
-  have f40 : 0 ≤ (2)*(fer/2)+e+(-fer) := by (om955 ferPar)
-  have f41 : 0 ≤ (-fer)+r := by (om955 ferHi)
-  have f42 : 0 ≤ sy := by (om955 syLo)
-  have f43 : 0 ≤ 1+(-sy) := by (om955 syHi)
-  have f44 : 0 ≤ (-2)*((r-fer)/2)+(-fer)+r := by (om955)
-  have f45 : 0 ≤ 1+(2)*((r-fer)/2)+fer+(-r) := by (om955)
-  have f46 : 0 ≤ ((r-fer)/2)+(-2)*(((r-fer)/2)/2) := by (om955)
-  have f47 : 0 ≤ 1+(-((r-fer)/2))+(2)*(((r-fer)/2)/2) := by (om955)
-  have f48 : 0 ≤ 1+(-M)+(2)*((M-w)/2)+w := by (om955)
-  have f49 : 0 ≤ (-2)*((M-w)/2)+ch+(-w) := by (om955 contact2)
-  have f50 : 0 ≤ (-1)+(-5470)*(a/2)+(-24308)*D+(-113888)*(g/16)+(4356)*b+(-1636)*ch+(-8791)*cr+(15905)*e+(6077)*g+(-67175)*i+(-31262)*k+(-3687)*mark+(-1201)*out+(-6722)*pure+(-16234)*r+(62481)*v+(23567)*w+(-2)*z := by (om955 bad g0)
-  have f51 : (0 ≤ (-z) ∨ 0 ≤ (-1)+z) := by (om955)
-  have f52 : (0 ≤ (-1)+(-((r-e)/2)) ∨ 0 ≤ ((r-e)/2)) := by (om955)
-  have f53 : (0 ≤ (-((e-u)/4)) ∨ 0 ≤ (-1)+((e-u)/4)) := by (om955)
-  have f54 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := by (om955)
-  have f55 : (0 ≤ (-3)+(-u) ∨ 0 ≤ 2+u) := by (om955)
-  have f56 : (0 ≤ (-2)+(-(u/2)) ∨ 0 ≤ 1+(u/2)) := by (om955)
-  have f57 : (0 ≤ (-1)+(-(g/16)) ∨ 0 ≤ (g/16)) := by (om955)
-  have f58 : (0 ≤ (-(u/4)) ∨ 0 ≤ (-1)+(u/4)) := by (om955)
-  have f59 : (0 ≤ (-1)+(a/2)+(-fer)+(-i) ∨ 0 ≤ (-(a/2))+fer+i) := by (om955)
-  have f60 : (0 ≤ (-1)+(-((e-u)/4)) ∨ 0 ≤ ((e-u)/4)) := by (om955)
-  have f61 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := by (om955)
-  have f62 : (0 ≤ 1+(-k) ∨ 0 ≤ (-2)+k) := by (om955)
-  have f63 : (0 ≤ (-4)+(-w) ∨ 0 ≤ 3+w) := by (om955)
-  have f64 : (0 ≤ (-(((r-fer)/2)/2)) ∨ 0 ≤ (-1)+(((r-fer)/2)/2)) := by (om955)
-  have f65 : (0 ≤ (-1)+(-M)+(-2)*i+(-k)+v ∨ 0 ≤ M+(2)*i+k+(-v)) := by (om955)
-  have f66 : (0 ≤ (-(fer/2)) ∨ 0 ≤ (-1)+(fer/2)) := by (om955)
-  have f67 : (0 ≤ (-1)+(-((M-w)/2))+(-3)*i+(-2)*k+(2)*v ∨ 0 ≤ ((M-w)/2)+(3)*i+(2)*k+(-2)*v) := by (om955)
-  have f68 : (0 ≤ (-1)+(-2)*i+(-k)+v ∨ 0 ≤ (2)*i+k+(-v)) := by (om955)
-  have f69 : (0 ≤ (-1)+(-u) ∨ 0 ≤ u) := by (om955)
-  have f70 : (0 ≤ (-2)+(-((M-w)/2)) ∨ 0 ≤ 1+((M-w)/2)) := by (om955)
-  have f71 : (0 ≤ (-1)+(-(u/2)) ∨ 0 ≤ (u/2)) := by (om955)
-  have f72 : (0 ≤ (-v) ∨ 0 ≤ (-1)+v) := by (om955)
-  have f73 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := by (om955)
-  have f74 : (0 ≤ (-1)+(-(fer/2)) ∨ 0 ≤ (fer/2)) := by (om955)
-  have f75 : (0 ≤ (-1)+(-k) ∨ 0 ≤ k) := by (om955)
-  have f76 : (0 ≤ (-D) ∨ 0 ≤ (-1)+D) := by (om955)
-  have f77 : (0 ≤ (-k) ∨ 0 ≤ (-1)+k) := by (om955)
-  have f78 : (0 ≤ (-1)+(-ch) ∨ 0 ≤ ch) := by (om955)
-  have f79 : (0 ≤ (-i)+(-k)+(3)*u ∨ 0 ≤ (-1)+i+k+(-3)*u) := by (om955)
-  have f80 : (0 ≤ (-u) ∨ 0 ≤ (-1)+u) := by (om955)
-  have f81 : (0 ≤ (-1)+(-D) ∨ 0 ≤ D) := by (om955)
-  have f82 : (0 ≤ 3+(-r) ∨ 0 ≤ (-4)+r) := by (om955)
-  have f83 : (0 ≤ (-3)+(-((M-w)/2)) ∨ 0 ≤ 2+((M-w)/2)) := by (om955)
-  have f84 : (0 ≤ 2+(-((r-e)/2))+(-e) ∨ 0 ≤ (-3)+((r-e)/2)+e) := by (om955)
-  have f85 : (0 ≤ 1+(-(z/8)) ∨ 0 ≤ (-2)+(z/8)) := by (om955)
-  have f86 : (0 ≤ (-((r-e)/2)) ∨ 0 ≤ (-1)+((r-e)/2)) := by (om955)
-  have f87 : (0 ≤ (-(u/2)) ∨ 0 ≤ (-1)+(u/2)) := by (om955)
-  have f88 : (0 ≤ (-2)+(-w) ∨ 0 ≤ 1+w) := by (om955)
-  have f89 : (0 ≤ (-(z/8)) ∨ 0 ≤ (-1)+(z/8)) := by (om955)
-  have f90 : (0 ≤ 2+(-u) ∨ 0 ≤ (-3)+u) := by (om955)
-  have f91 : (0 ≤ (-i)+(-k)+v ∨ 0 ≤ (-1)+i+k+(-v)) := by (om955)
-  have f92 : (0 ≤ (u/2)+(-(z/8)) ∨ 0 ≤ (-1)+(-(u/2))+(z/8)) := by (om955)
-  have f93 : (0 ≤ 4+(-u) ∨ 0 ≤ (-5)+u) := by (om955)
-  have f94 : (0 ≤ 2+(-(u/2)) ∨ 0 ≤ (-3)+(u/2)) := by (om955)
-  have f95 : (0 ≤ (-(a/2)) ∨ 0 ≤ (-1)+(a/2)) := by (om955)
-  have f96 : (0 ≤ (-2)+(-((e-u)/4)) ∨ 0 ≤ 1+((e-u)/4)) := by (om955)
-  have f97 : (0 ≤ (-1)+(-((M-w)/2)) ∨ 0 ≤ ((M-w)/2)) := by (om955)
-  have f98 : (0 ≤ 2+(-(z/8)) ∨ 0 ≤ (-3)+(z/8)) := by (om955)
-  have f99 : (0 ≤ 2+(-k) ∨ 0 ≤ (-3)+k) := by (om955)
+  have f0 : 0 ≤ i := by clear * - ii;omega
+  have f1 : 0 ≤ b := by clear * - bn;omega
+  have f2 : 0 ≤ (-b)+i := by clear * - bi;omega
+  have f3 : 0 ≤ v := by clear * - vn;omega
+  have f4 : 0 ≤ 1+(-i)+(-v) := by clear * - iv;omega
+  have f5 : 0 ≤ e := by clear * - en;omega
+  have f6 : 0 ≤ 1+(-e) := by clear * - eu;omega
+  have f7 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by clear * - er;omega
+  have f8 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by clear * - er;omega
+  have f9 : 0 ≤ r := by clear * - rn;omega
+  have f10 : 0 ≤ i+k := by clear * - ki;omega
+  have f11 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+  have f12 : 0 ≤ a := by clear * - an;omega
+  have f13 : 0 ≤ z := by clear * - zn;omega
+  have f14 : 0 ≤ (-8)*(z/8)+z := by clear * - zd;omega
+  have f15 : 0 ≤ (8)*(z/8)+(-z) := by clear * - zd;omega
+  have f16 : 0 ≤ (-k)+r+(4)*u+(-w)+(-z) := by clear * - ord;omega
+  have f17 : 0 ≤ k+(-r)+(-4)*u+w+z := by clear * - ord;omega
+  have f18 : 0 ≤ 1+D := by clear * - lo;omega
+  have f19 : 0 ≤ D+(-2)*(u/2)+u := by clear * - lo;omega
+  have f20 : 0 ≤ (-2)*(u/2)+u := by clear * - ;omega
+  have f21 : 0 ≤ 1+(2)*(u/2)+(-u) := by clear * - ;omega
+  have f22 : 0 ≤ (-2)*(a/2)+a := by clear * - ;omega
+  have f23 : 0 ≤ 1+(2)*(a/2)+(-a) := by clear * - ;omega
+  have f24 : 0 ≤ (-4)*(u/4)+u := by clear * - ;omega
+  have f25 : 0 ≤ 3+(4)*(u/4)+(-u) := by clear * - ;omega
+  have f26 : 0 ≤ 15+(16)*(g/16)+(-g) := by clear * - ;omega
+  have f27 : 0 ≤ g := by clear * - g0;omega
+  have f28 : 0 ≤ (-g) := by clear * - g0;omega
+  have f29 : 0 ≤ i+r+(-w) := by clear * - wi;omega
+  have f30 : 0 ≤ (-4)*((e-u)/4)+e+(-u) := by clear * - ;omega
+  have f31 : 0 ≤ 3+(4)*((e-u)/4)+(-e)+u := by clear * - ;omega
+  have f32 : 0 ≤ M+i := by clear * - mr;omega
+  have f33 : 0 ≤ cr := by clear * - crn;omega
+  have f34 : 0 ≤ mark := by clear * - markn;omega
+  have f35 : 0 ≤ pure := by clear * - puren;omega
+  have f36 : 0 ≤ out := by clear * - outn;omega
+  have f37 : 0 ≤ M+a+(-2)*fer+(-sy) := by clear * - fct;omega
+  have f38 : 0 ≤ (-M)+(-a)+(2)*fer+sy := by clear * - fct;omega
+  have f39 : 0 ≤ (-2)*(fer/2)+(-e)+fer := by clear * - ferPar;omega
+  have f40 : 0 ≤ (2)*(fer/2)+e+(-fer) := by clear * - ferPar;omega
+  have f41 : 0 ≤ (-fer)+r := by clear * - ferHi;omega
+  have f42 : 0 ≤ sy := by clear * - syLo;omega
+  have f43 : 0 ≤ 1+(-sy) := by clear * - syHi;omega
+  have f44 : 0 ≤ (-2)*((r-fer)/2)+(-fer)+r := by clear * - ;omega
+  have f45 : 0 ≤ 1+(2)*((r-fer)/2)+fer+(-r) := by clear * - ;omega
+  have f46 : 0 ≤ ((r-fer)/2)+(-2)*(((r-fer)/2)/2) := by clear * - ;omega
+  have f47 : 0 ≤ 1+(-((r-fer)/2))+(2)*(((r-fer)/2)/2) := by clear * - ;omega
+  have f48 : 0 ≤ 1+(-M)+(2)*((M-w)/2)+w := by clear * - ;omega
+  have f49 : 0 ≤ (-2)*((M-w)/2)+ch+(-w) := by clear * - contact2;omega
+  have f50 : 0 ≤ (-1)+(-5470)*(a/2)+(-24308)*D+(-113888)*(g/16)+(4356)*b+(-1636)*ch+(-8791)*cr+(15905)*e+(6077)*g+(-67175)*i+(-31262)*k+(-3687)*mark+(-1201)*out+(-6722)*pure+(-16234)*r+(62481)*v+(23567)*w+(-2)*z := by clear * - bad g0;omega
+  have f51 : (0 ≤ (-z) ∨ 0 ≤ (-1)+z) := by clear * - ;omega
+  have f52 : (0 ≤ (-1)+(-((r-e)/2)) ∨ 0 ≤ ((r-e)/2)) := by clear * - ;omega
+  have f53 : (0 ≤ (-((e-u)/4)) ∨ 0 ≤ (-1)+((e-u)/4)) := by clear * - ;omega
+  have f54 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := by clear * - ;omega
+  have f55 : (0 ≤ (-3)+(-u) ∨ 0 ≤ 2+u) := by clear * - ;omega
+  have f56 : (0 ≤ (-2)+(-(u/2)) ∨ 0 ≤ 1+(u/2)) := by clear * - ;omega
+  have f57 : (0 ≤ (-1)+(-(g/16)) ∨ 0 ≤ (g/16)) := by clear * - ;omega
+  have f58 : (0 ≤ (-(u/4)) ∨ 0 ≤ (-1)+(u/4)) := by clear * - ;omega
+  have f59 : (0 ≤ (-1)+(a/2)+(-fer)+(-i) ∨ 0 ≤ (-(a/2))+fer+i) := by clear * - ;omega
+  have f60 : (0 ≤ (-1)+(-((e-u)/4)) ∨ 0 ≤ ((e-u)/4)) := by clear * - ;omega
+  have f61 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := by clear * - ;omega
+  have f62 : (0 ≤ 1+(-k) ∨ 0 ≤ (-2)+k) := by clear * - ;omega
+  have f63 : (0 ≤ (-4)+(-w) ∨ 0 ≤ 3+w) := by clear * - ;omega
+  have f64 : (0 ≤ (-(((r-fer)/2)/2)) ∨ 0 ≤ (-1)+(((r-fer)/2)/2)) := by clear * - ;omega
+  have f65 : (0 ≤ (-1)+(-M)+(-2)*i+(-k)+v ∨ 0 ≤ M+(2)*i+k+(-v)) := by clear * - ;omega
+  have f66 : (0 ≤ (-(fer/2)) ∨ 0 ≤ (-1)+(fer/2)) := by clear * - ;omega
+  have f67 : (0 ≤ (-1)+(-((M-w)/2))+(-3)*i+(-2)*k+(2)*v ∨ 0 ≤ ((M-w)/2)+(3)*i+(2)*k+(-2)*v) := by clear * - ;omega
+  have f68 : (0 ≤ (-1)+(-2)*i+(-k)+v ∨ 0 ≤ (2)*i+k+(-v)) := by clear * - ;omega
+  have f69 : (0 ≤ (-1)+(-u) ∨ 0 ≤ u) := by clear * - ;omega
+  have f70 : (0 ≤ (-2)+(-((M-w)/2)) ∨ 0 ≤ 1+((M-w)/2)) := by clear * - ;omega
+  have f71 : (0 ≤ (-1)+(-(u/2)) ∨ 0 ≤ (u/2)) := by clear * - ;omega
+  have f72 : (0 ≤ (-v) ∨ 0 ≤ (-1)+v) := by clear * - ;omega
+  have f73 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := by clear * - ;omega
+  have f74 : (0 ≤ (-1)+(-(fer/2)) ∨ 0 ≤ (fer/2)) := by clear * - ;omega
+  have f75 : (0 ≤ (-1)+(-k) ∨ 0 ≤ k) := by clear * - ;omega
+  have f76 : (0 ≤ (-D) ∨ 0 ≤ (-1)+D) := by clear * - ;omega
+  have f77 : (0 ≤ (-k) ∨ 0 ≤ (-1)+k) := by clear * - ;omega
+  have f78 : (0 ≤ (-1)+(-ch) ∨ 0 ≤ ch) := by clear * - ;omega
+  have f79 : (0 ≤ (-i)+(-k)+(3)*u ∨ 0 ≤ (-1)+i+k+(-3)*u) := by clear * - ;omega
+  have f80 : (0 ≤ (-u) ∨ 0 ≤ (-1)+u) := by clear * - ;omega
+  have f81 : (0 ≤ (-1)+(-D) ∨ 0 ≤ D) := by clear * - ;omega
+  have f82 : (0 ≤ 3+(-r) ∨ 0 ≤ (-4)+r) := by clear * - ;omega
+  have f83 : (0 ≤ (-3)+(-((M-w)/2)) ∨ 0 ≤ 2+((M-w)/2)) := by clear * - ;omega
+  have f84 : (0 ≤ 2+(-((r-e)/2))+(-e) ∨ 0 ≤ (-3)+((r-e)/2)+e) := by clear * - ;omega
+  have f85 : (0 ≤ 1+(-(z/8)) ∨ 0 ≤ (-2)+(z/8)) := by clear * - ;omega
+  have f86 : (0 ≤ (-((r-e)/2)) ∨ 0 ≤ (-1)+((r-e)/2)) := by clear * - ;omega
+  have f87 : (0 ≤ (-(u/2)) ∨ 0 ≤ (-1)+(u/2)) := by clear * - ;omega
+  have f88 : (0 ≤ (-2)+(-w) ∨ 0 ≤ 1+w) := by clear * - ;omega
+  have f89 : (0 ≤ (-(z/8)) ∨ 0 ≤ (-1)+(z/8)) := by clear * - ;omega
+  have f90 : (0 ≤ 2+(-u) ∨ 0 ≤ (-3)+u) := by clear * - ;omega
+  have f91 : (0 ≤ (-i)+(-k)+v ∨ 0 ≤ (-1)+i+k+(-v)) := by clear * - ;omega
+  have f92 : (0 ≤ (u/2)+(-(z/8)) ∨ 0 ≤ (-1)+(-(u/2))+(z/8)) := by clear * - ;omega
+  have f93 : (0 ≤ 4+(-u) ∨ 0 ≤ (-5)+u) := by clear * - ;omega
+  have f94 : (0 ≤ 2+(-(u/2)) ∨ 0 ≤ (-3)+(u/2)) := by clear * - ;omega
+  have f95 : (0 ≤ (-(a/2)) ∨ 0 ≤ (-1)+(a/2)) := by clear * - ;omega
+  have f96 : (0 ≤ (-2)+(-((e-u)/4)) ∨ 0 ≤ 1+((e-u)/4)) := by clear * - ;omega
+  have f97 : (0 ≤ (-1)+(-((M-w)/2)) ∨ 0 ≤ ((M-w)/2)) := by clear * - ;omega
+  have f98 : (0 ≤ 2+(-(z/8)) ∨ 0 ≤ (-3)+(z/8)) := by clear * - ;omega
+  have f99 : (0 ≤ 2+(-k) ∨ 0 ≤ (-3)+k) := by clear * - ;omega
   exact certe8dnA (pZB 15 (pZB 7 (pZB 3 (pZB 1 (pZL (a/2)) (pZB 2 (pZL ((r-fer)/2)) (pZL (((r-fer)/2)/2)))) (pZB 5 (pZB 4 (pZL D) (pZL (fer/2))) (pZB 6 (pZL M) (pZL ((M-w)/2))))) (pZB 11 (pZB 9 (pZB 8 (pZL (g/16)) (pZL ((r-e)/2))) (pZB 10 (pZL ((e-u)/4)) (pZL (u/4)))) (pZB 13 (pZB 12 (pZL (u/2)) (pZL (z/8))) (pZB 14 (pZL a) (pZL b))))) (pZB 23 (pZB 19 (pZB 17 (pZB 16 (pZL ch) (pZL cr)) (pZB 18 (pZL e) (pZL fer))) (pZB 21 (pZB 20 (pZL g) (pZL i)) (pZB 22 (pZL k) (pZL mark)))) (pZB 27 (pZB 25 (pZB 24 (pZL out) (pZL pure)) (pZB 26 (pZL r) (pZL sy))) (pZB 29 (pZB 28 (pZL u) (pZL v)) (pZB 30 (pZL w) (pZL z)))))) ⟨⟨⟨⟨⟨⟨f0,⟨f1,f2⟩⟩,⟨f3,⟨f4,f5⟩⟩⟩,⟨⟨f6,⟨f7,f8⟩⟩,⟨f9,⟨f10,f11⟩⟩⟩⟩,⟨⟨⟨f12,⟨f13,f14⟩⟩,⟨f15,⟨f16,f17⟩⟩⟩,⟨⟨f18,⟨f19,f20⟩⟩,⟨⟨f21,f22⟩,⟨f23,f24⟩⟩⟩⟩⟩,⟨⟨⟨⟨f25,⟨f26,f27⟩⟩,⟨f28,⟨f29,f30⟩⟩⟩,⟨⟨f31,⟨f32,f33⟩⟩,⟨f34,⟨f35,f36⟩⟩⟩⟩,⟨⟨⟨f37,⟨f38,f39⟩⟩,⟨f40,⟨f41,f42⟩⟩⟩,⟨⟨f43,⟨f44,f45⟩⟩,⟨⟨f46,f47⟩,⟨f48,f49⟩⟩⟩⟩⟩⟩,⟨⟨⟨⟨⟨f50,⟨f51,f52⟩⟩,⟨f53,⟨f54,f55⟩⟩⟩,⟨⟨f56,⟨f57,f58⟩⟩,⟨f59,⟨f60,f61⟩⟩⟩⟩,⟨⟨⟨f62,⟨f63,f64⟩⟩,⟨f65,⟨f66,f67⟩⟩⟩,⟨⟨f68,⟨f69,f70⟩⟩,⟨⟨f71,f72⟩,⟨f73,f74⟩⟩⟩⟩⟩,⟨⟨⟨⟨f75,⟨f76,f77⟩⟩,⟨f78,⟨f79,f80⟩⟩⟩,⟨⟨f81,⟨f82,f83⟩⟩,⟨f84,⟨f85,f86⟩⟩⟩⟩,⟨⟨⟨f87,⟨f88,f89⟩⟩,⟨f90,⟨f91,f92⟩⟩⟩,⟨⟨f93,⟨f94,f95⟩⟩,⟨⟨f96,f97⟩,⟨f98,f99⟩⟩⟩⟩⟩⟩⟩
  ·simp only [if_pos (show 0<g by omega)] at bad
-  have f0 : 0 ≤ i := by (om955 ii)
-  have f1 : 0 ≤ b := by (om955 bn)
-  have f2 : 0 ≤ (-b)+i := by (om955 bi)
-  have f3 : 0 ≤ v := by (om955 vn)
-  have f4 : 0 ≤ 1+(-i)+(-v) := by (om955 iv)
-  have f5 : 0 ≤ 1+(-e) := by (om955 eu)
-  have f6 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by (om955 er)
-  have f7 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by (om955 er)
-  have f8 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by (om955 so)
-  have f9 : 0 ≤ a := by (om955 an)
-  have f10 : 0 ≤ z := by (om955 zn)
-  have f11 : 0 ≤ (8)*(g/8)+(-g) := by (om955 gd)
-  have f12 : 0 ≤ (-k)+r+(4)*u+(-w)+(-z) := by (om955 ord)
-  have f13 : 0 ≤ k+(-r)+(-4)*u+w+z := by (om955 ord)
-  have f14 : 0 ≤ 1+D := by (om955 lo)
-  have f15 : 0 ≤ D+(-2)*(u/2)+u := by (om955 lo)
-  have f16 : 0 ≤ 1+(2)*(u/2)+(-u) := by (om955)
-  have f17 : 0 ≤ 1+(2)*(a/2)+(-a) := by (om955)
-  have f18 : 0 ≤ (-4)*(u/4)+u := by (om955)
-  have f19 : 0 ≤ 3+(4)*(u/4)+(-u) := by (om955)
-  have f20 : 0 ≤ 1+(-(g/8))+(2)*(g/16) := by (om955 gd)
-  have f21 : 0 ≤ (-8)+g := by (om955 ge gd)
-  have f22 : 0 ≤ (-z) := by (om955 zz)
+  have f0 : 0 ≤ i := by clear * - ii;omega
+  have f1 : 0 ≤ b := by clear * - bn;omega
+  have f2 : 0 ≤ (-b)+i := by clear * - bi;omega
+  have f3 : 0 ≤ v := by clear * - vn;omega
+  have f4 : 0 ≤ 1+(-i)+(-v) := by clear * - iv;omega
+  have f5 : 0 ≤ 1+(-e) := by clear * - eu;omega
+  have f6 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by clear * - er;omega
+  have f7 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by clear * - er;omega
+  have f8 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+  have f9 : 0 ≤ a := by clear * - an;omega
+  have f10 : 0 ≤ z := by clear * - zn;omega
+  have f11 : 0 ≤ (8)*(g/8)+(-g) := by clear * - gd;omega
+  have f12 : 0 ≤ (-k)+r+(4)*u+(-w)+(-z) := by clear * - ord;omega
+  have f13 : 0 ≤ k+(-r)+(-4)*u+w+z := by clear * - ord;omega
+  have f14 : 0 ≤ 1+D := by clear * - lo;omega
+  have f15 : 0 ≤ D+(-2)*(u/2)+u := by clear * - lo;omega
+  have f16 : 0 ≤ 1+(2)*(u/2)+(-u) := by clear * - ;omega
+  have f17 : 0 ≤ 1+(2)*(a/2)+(-a) := by clear * - ;omega
+  have f18 : 0 ≤ (-4)*(u/4)+u := by clear * - ;omega
+  have f19 : 0 ≤ 3+(4)*(u/4)+(-u) := by clear * - ;omega
+  have f20 : 0 ≤ 1+(-(g/8))+(2)*(g/16) := by clear * - gd;omega
+  have f21 : 0 ≤ (-8)+g := by clear * - ge gd;omega
+  have f22 : 0 ≤ (-z) := by clear * - zz;omega
   have f23 : 0 ≤ e+(-v) := by clear * - ve iv ii en vn;first | omega | (by_contra! tmp;have a0:=ve (by omega);omega)
-  have f24 : 0 ≤ (-g)+r := by (om955 far)
-  have f25 : 0 ≤ i+(2)*r+(-w) := by (om955 far)
+  have f24 : 0 ≤ (-g)+r := by clear * - far;omega
+  have f25 : 0 ≤ i+(2)*r+(-w) := by clear * - far;omega
   have f26 : (0 ≤ 7+(-g) ∨ (0 ≤ (-9)+g ∨ (0 ≤ 7+(-r) ∨ 0 ≤ 4+i+r+(-w)))) := by clear * - limit;first | omega | (by_contra! tmp;have a0:=limit (by omega) (by omega);omega)
-  have f27 : 0 ≤ M+i := by (om955 mr)
-  have f28 : 0 ≤ cr := by (om955 crn)
-  have f29 : 0 ≤ mark := by (om955 markn)
-  have f30 : 0 ≤ pure := by (om955 puren)
-  have f31 : 0 ≤ out := by (om955 outn)
-  have f32 : 0 ≤ M+a+(-2)*fer+(-sy) := by (om955 fct)
-  have f33 : 0 ≤ (-M)+(-a)+(2)*fer+sy := by (om955 fct)
-  have f34 : 0 ≤ fer+i := by (om955 ferLo)
-  have f35 : 0 ≤ (-2)*(fer/2)+(-e)+fer := by (om955 ferPar)
-  have f36 : 0 ≤ (2)*(fer/2)+e+(-fer) := by (om955 ferPar)
-  have f37 : 0 ≤ sy := by (om955 syLo)
-  have f38 : 0 ≤ 1+(-sy) := by (om955 syHi)
+  have f27 : 0 ≤ M+i := by clear * - mr;omega
+  have f28 : 0 ≤ cr := by clear * - crn;omega
+  have f29 : 0 ≤ mark := by clear * - markn;omega
+  have f30 : 0 ≤ pure := by clear * - puren;omega
+  have f31 : 0 ≤ out := by clear * - outn;omega
+  have f32 : 0 ≤ M+a+(-2)*fer+(-sy) := by clear * - fct;omega
+  have f33 : 0 ≤ (-M)+(-a)+(2)*fer+sy := by clear * - fct;omega
+  have f34 : 0 ≤ fer+i := by clear * - ferLo;omega
+  have f35 : 0 ≤ (-2)*(fer/2)+(-e)+fer := by clear * - ferPar;omega
+  have f36 : 0 ≤ (2)*(fer/2)+e+(-fer) := by clear * - ferPar;omega
+  have f37 : 0 ≤ sy := by clear * - syLo;omega
+  have f38 : 0 ≤ 1+(-sy) := by clear * - syHi;omega
   have f39 : (0 ≤ fer+(-r) ∨ (0 ≤ (-g) ∨ (0 ≤ (-1)+e ∨ (0 ≤ (-1)+(-e) ∨ (0 ≤ (-2)*g+r ∨ 0 ≤ (-sy)))))) := by clear * - sy0;first | omega | (by_contra! tmp;have a0:=sy0 (by omega) (by omega) (by omega) (by omega);omega)
-  have f40 : 0 ≤ (-2)*((r-fer)/2)+(-fer)+r := by (om955)
-  have f41 : 0 ≤ 1+(2)*((r-fer)/2)+fer+(-r) := by (om955)
-  have f42 : 0 ≤ 1+(-((r-fer)/2))+(2)*(((r-fer)/2)/2) := by (om955)
-  have f43 : 0 ≤ 1+(-M)+(2)*((M-w)/2)+w := by (om955)
-  have f44 : (0 ≤ (-2)*(((r-fer)/2)/2)+(-M)+a+ch+(-fer)+g+(-w) ∨ 0 ≤ a+ch+e+(-2)*r) := by (om955 contact1)
-  have f45 : 0 ≤ (-2)*((M-w)/2)+ch+(-w) := by (om955 contact2)
-  have f46 : 0 ≤ (-1)+(-5470)*(a/2)+(-24308)*D+(-113888)*(g/16)+(4356)*b+(-1636)*ch+(-8791)*cr+(4265)*e+(6077)*g+(-67175)*i+(-31262)*k+(-3687)*mark+(-1201)*out+(-6722)*pure+(-16234)*r+(62481)*v+(23567)*w+(-2)*z := by (om955 bad ge)
-  have f47 : (0 ≤ 1+(-(g/8)) ∨ 0 ≤ (-2)+(g/8)) := by (om955)
-  have f48 : (0 ≤ 3+(-(fer/2)) ∨ 0 ≤ (-4)+(fer/2)) := by (om955)
-  have f49 : (0 ≤ 3+(-((r-e)/2)) ∨ 0 ≤ (-4)+((r-e)/2)) := by (om955)
-  have f50 : (0 ≤ 2+(-u) ∨ 0 ≤ (-3)+u) := by (om955)
-  have f51 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := by (om955)
-  have f52 : (0 ≤ 9+(-w) ∨ 0 ≤ (-10)+w) := by (om955)
-  have f53 : (0 ≤ 1+(-u) ∨ 0 ≤ (-2)+u) := by (om955)
-  have f54 : (0 ≤ (-(u/2)) ∨ 0 ≤ (-1)+(u/2)) := by (om955)
-  have f55 : (0 ≤ (-1)+(-(fer/2)) ∨ 0 ≤ (fer/2)) := by (om955)
-  have f56 : (0 ≤ 4+(-((r-fer)/2)) ∨ 0 ≤ (-5)+((r-fer)/2)) := by (om955)
-  have f57 : (0 ≤ 4+(-((r-e)/2)) ∨ 0 ≤ (-5)+((r-e)/2)) := by (om955)
-  have f58 : (0 ≤ (-v) ∨ 0 ≤ (-1)+v) := by (om955)
-  have f59 : (0 ≤ 9+(-k) ∨ 0 ≤ (-10)+k) := by (om955)
-  have f60 : (0 ≤ 2+(u/4)+(-u) ∨ 0 ≤ (-3)+(-(u/4))+u) := by (om955)
-  have f61 : (0 ≤ (-1)+(-D) ∨ 0 ≤ D) := by (om955)
-  have f62 : (0 ≤ 1+(-(((r-fer)/2)/2))+(fer/2)+e+(-fer) ∨ 0 ≤ (-2)+(((r-fer)/2)/2)+(-(fer/2))+(-e)+fer) := by (om955)
-  have f63 : (0 ≤ 12+(-w) ∨ 0 ≤ (-13)+w) := by (om955)
-  have f64 : (0 ≤ (-(u/4)) ∨ 0 ≤ (-1)+(u/4)) := by (om955)
-  have f65 : (0 ≤ (-(g/16)) ∨ 0 ≤ (-1)+(g/16)) := by (om955)
-  have f66 : (0 ≤ 7+(-w) ∨ 0 ≤ (-8)+w) := by (om955)
-  have f67 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := by (om955)
-  have f68 : (0 ≤ 3+(-((r-fer)/2)) ∨ 0 ≤ (-4)+((r-fer)/2)) := by (om955)
-  have f69 : (0 ≤ 2+(-a) ∨ 0 ≤ (-3)+a) := by (om955)
-  have f70 : (0 ≤ (-(fer/2)) ∨ 0 ≤ (-1)+(fer/2)) := by (om955)
+  have f40 : 0 ≤ (-2)*((r-fer)/2)+(-fer)+r := by clear * - ;omega
+  have f41 : 0 ≤ 1+(2)*((r-fer)/2)+fer+(-r) := by clear * - ;omega
+  have f42 : 0 ≤ 1+(-((r-fer)/2))+(2)*(((r-fer)/2)/2) := by clear * - ;omega
+  have f43 : 0 ≤ 1+(-M)+(2)*((M-w)/2)+w := by clear * - ;omega
+  have f44 : (0 ≤ (-2)*(((r-fer)/2)/2)+(-M)+a+ch+(-fer)+g+(-w) ∨ 0 ≤ a+ch+e+(-2)*r) := by clear * - contact1;omega
+  have f45 : 0 ≤ (-2)*((M-w)/2)+ch+(-w) := by clear * - contact2;omega
+  have f46 : 0 ≤ (-1)+(-5470)*(a/2)+(-24308)*D+(-113888)*(g/16)+(4356)*b+(-1636)*ch+(-8791)*cr+(4265)*e+(6077)*g+(-67175)*i+(-31262)*k+(-3687)*mark+(-1201)*out+(-6722)*pure+(-16234)*r+(62481)*v+(23567)*w+(-2)*z := by clear * - bad ge;omega
+  have f47 : (0 ≤ 1+(-(g/8)) ∨ 0 ≤ (-2)+(g/8)) := by clear * - ;omega
+  have f48 : (0 ≤ 3+(-(fer/2)) ∨ 0 ≤ (-4)+(fer/2)) := by clear * - ;omega
+  have f49 : (0 ≤ 3+(-((r-e)/2)) ∨ 0 ≤ (-4)+((r-e)/2)) := by clear * - ;omega
+  have f50 : (0 ≤ 2+(-u) ∨ 0 ≤ (-3)+u) := by clear * - ;omega
+  have f51 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := by clear * - ;omega
+  have f52 : (0 ≤ 9+(-w) ∨ 0 ≤ (-10)+w) := by clear * - ;omega
+  have f53 : (0 ≤ 1+(-u) ∨ 0 ≤ (-2)+u) := by clear * - ;omega
+  have f54 : (0 ≤ (-(u/2)) ∨ 0 ≤ (-1)+(u/2)) := by clear * - ;omega
+  have f55 : (0 ≤ (-1)+(-(fer/2)) ∨ 0 ≤ (fer/2)) := by clear * - ;omega
+  have f56 : (0 ≤ 4+(-((r-fer)/2)) ∨ 0 ≤ (-5)+((r-fer)/2)) := by clear * - ;omega
+  have f57 : (0 ≤ 4+(-((r-e)/2)) ∨ 0 ≤ (-5)+((r-e)/2)) := by clear * - ;omega
+  have f58 : (0 ≤ (-v) ∨ 0 ≤ (-1)+v) := by clear * - ;omega
+  have f59 : (0 ≤ 9+(-k) ∨ 0 ≤ (-10)+k) := by clear * - ;omega
+  have f60 : (0 ≤ 2+(u/4)+(-u) ∨ 0 ≤ (-3)+(-(u/4))+u) := by clear * - ;omega
+  have f61 : (0 ≤ (-1)+(-D) ∨ 0 ≤ D) := by clear * - ;omega
+  have f62 : (0 ≤ 1+(-(((r-fer)/2)/2))+(fer/2)+e+(-fer) ∨ 0 ≤ (-2)+(((r-fer)/2)/2)+(-(fer/2))+(-e)+fer) := by clear * - ;omega
+  have f63 : (0 ≤ 12+(-w) ∨ 0 ≤ (-13)+w) := by clear * - ;omega
+  have f64 : (0 ≤ (-(u/4)) ∨ 0 ≤ (-1)+(u/4)) := by clear * - ;omega
+  have f65 : (0 ≤ (-(g/16)) ∨ 0 ≤ (-1)+(g/16)) := by clear * - ;omega
+  have f66 : (0 ≤ 7+(-w) ∨ 0 ≤ (-8)+w) := by clear * - ;omega
+  have f67 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := by clear * - ;omega
+  have f68 : (0 ≤ 3+(-((r-fer)/2)) ∨ 0 ≤ (-4)+((r-fer)/2)) := by clear * - ;omega
+  have f69 : (0 ≤ 2+(-a) ∨ 0 ≤ (-3)+a) := by clear * - ;omega
+  have f70 : (0 ≤ (-(fer/2)) ∨ 0 ≤ (-1)+(fer/2)) := by clear * - ;omega
   exact certe8dnB (pZB 15 (pZB 7 (pZB 3 (pZB 1 (pZL (a/2)) (pZB 2 (pZL ((r-fer)/2)) (pZL (((r-fer)/2)/2)))) (pZB 5 (pZB 4 (pZL D) (pZL (fer/2))) (pZB 6 (pZL (g/8)) (pZL M)))) (pZB 11 (pZB 9 (pZB 8 (pZL ((M-w)/2)) (pZL (g/16))) (pZB 10 (pZL ((r-e)/2)) (pZL (u/4)))) (pZB 13 (pZB 12 (pZL (u/2)) (pZL a)) (pZB 14 (pZL b) (pZL ch))))) (pZB 22 (pZB 18 (pZB 16 (pZL cr) (pZB 17 (pZL e) (pZL fer))) (pZB 20 (pZB 19 (pZL g) (pZL i)) (pZB 21 (pZL k) (pZL mark)))) (pZB 26 (pZB 24 (pZB 23 (pZL out) (pZL pure)) (pZB 25 (pZL r) (pZL sy))) (pZB 28 (pZB 27 (pZL u) (pZL v)) (pZB 29 (pZL w) (pZL z)))))) ⟨⟨⟨⟨⟨⟨f0,f1⟩,⟨f2,f3⟩⟩,⟨⟨f4,f5⟩,⟨f6,f7⟩⟩⟩,⟨⟨⟨f8,f9⟩,⟨f10,f11⟩⟩,⟨⟨f12,f13⟩,⟨f14,⟨f15,f16⟩⟩⟩⟩⟩,⟨⟨⟨⟨f17,f18⟩,⟨f19,f20⟩⟩,⟨⟨f21,f22⟩,⟨f23,⟨f24,f25⟩⟩⟩⟩,⟨⟨⟨f26,f27⟩,⟨f28,f29⟩⟩,⟨⟨f30,f31⟩,⟨f32,⟨f33,f34⟩⟩⟩⟩⟩⟩,⟨⟨⟨⟨⟨f35,f36⟩,⟨f37,f38⟩⟩,⟨⟨f39,f40⟩,⟨f41,⟨f42,f43⟩⟩⟩⟩,⟨⟨⟨f44,f45⟩,⟨f46,f47⟩⟩,⟨⟨f48,f49⟩,⟨f50,⟨f51,f52⟩⟩⟩⟩⟩,⟨⟨⟨⟨f53,f54⟩,⟨f55,f56⟩⟩,⟨⟨f57,f58⟩,⟨f59,⟨f60,f61⟩⟩⟩⟩,⟨⟨⟨f62,f63⟩,⟨f64,f65⟩⟩,⟨⟨f66,f67⟩,⟨f68,⟨f69,f70⟩⟩⟩⟩⟩⟩⟩
  ·simp only [if_pos (show 0<g by omega)] at bad
-  have f0 : 0 ≤ i := by (om955 ii)
-  have f1 : 0 ≤ b := by (om955 bn)
-  have f2 : 0 ≤ v := by (om955 vn)
-  have f3 : 0 ≤ 1+(-i)+(-v) := by (om955 iv)
-  have f4 : 0 ≤ 1+(-e) := by (om955 eu)
-  have f5 : 0 ≤ r := by (om955 rn)
-  have f6 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by (om955 so)
-  have f7 : 0 ≤ a := by (om955 an)
-  have f8 : 0 ≤ z := by (om955 zn)
-  have f9 : 0 ≤ (-8)*(g/8)+g := by (om955 gd)
-  have f10 : 0 ≤ (8)*(g/8)+(-g) := by (om955 gd)
-  have f11 : 0 ≤ (-k)+r+(4)*u+(-w)+(-z) := by (om955 ord)
-  have f12 : 0 ≤ 1+(2)*(a/2)+(-a) := by (om955)
-  have f13 : 0 ≤ 1+(2)*(n/2)+(-n) := by (om955)
-  have f14 : 0 ≤ 1+(-(g/8))+(2)*(g/16) := by (om955 gd)
-  have f15 : 0 ≤ (-1)+(g/8) := by (om955 ge gd)
-  have f16 : 0 ≤ (-u) := by (om955 near)
-  have f17 : (0 ≤ (-a)+(-2)*g+(4)*n+r+w ∨ 0 ≤ (-2)*g+i+(8)*n+r) := by (om955 near)
-  have f18 : 0 ≤ D+(-2)*(n/2) := by (om955 near)
-  have f19 : 0 ≤ M+i := by (om955 mr)
-  have f20 : 0 ≤ cr := by (om955 crn)
-  have f21 : 0 ≤ mark := by (om955 markn)
-  have f22 : 0 ≤ pure := by (om955 puren)
-  have f23 : 0 ≤ out := by (om955 outn)
-  have f24 : 0 ≤ fer+i := by (om955 ferLo)
-  have f25 : 0 ≤ (-2)*(fer/2)+(-e)+fer := by (om955 ferPar)
-  have f26 : 0 ≤ (2)*(fer/2)+e+(-fer) := by (om955 ferPar)
-  have f27 : 0 ≤ (-fer)+r := by (om955 ferHi)
-  have f28 : 0 ≤ 1+(-M)+(2)*((M-w)/2)+w := by (om955)
-  have f29 : 0 ≤ (-2)*((M-w)/2)+ch+(-w) := by (om955 contact2)
-  have f30 : 0 ≤ (-1)+(-5470)*(a/2)+(-24308)*D+(-113888)*(g/16)+(4356)*b+(-1636)*ch+(-8791)*cr+(4265)*e+(6077)*g+(-67175)*i+(-31262)*k+(-3687)*mark+(-1201)*out+(-6722)*pure+(-16234)*r+(62481)*v+(23567)*w+(-2)*z := by (om955 bad ge)
-  have f31 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := by (om955)
-  have f32 : (0 ≤ (-1)+(-(fer/2)) ∨ 0 ≤ (fer/2)) := by (om955)
-  have f33 : (0 ≤ (-(n/2)) ∨ 0 ≤ (-1)+(n/2)) := by (om955)
-  have f34 : (0 ≤ 1+(-n) ∨ 0 ≤ (-2)+n) := by (om955)
-  have f35 : (0 ≤ (-1)+(-((M-w)/2)) ∨ 0 ≤ ((M-w)/2)) := by (om955)
+  have f0 : 0 ≤ i := by clear * - ii;omega
+  have f1 : 0 ≤ b := by clear * - bn;omega
+  have f2 : 0 ≤ v := by clear * - vn;omega
+  have f3 : 0 ≤ 1+(-i)+(-v) := by clear * - iv;omega
+  have f4 : 0 ≤ 1+(-e) := by clear * - eu;omega
+  have f5 : 0 ≤ r := by clear * - rn;omega
+  have f6 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+  have f7 : 0 ≤ a := by clear * - an;omega
+  have f8 : 0 ≤ z := by clear * - zn;omega
+  have f9 : 0 ≤ (-8)*(g/8)+g := by clear * - gd;omega
+  have f10 : 0 ≤ (8)*(g/8)+(-g) := by clear * - gd;omega
+  have f11 : 0 ≤ (-k)+r+(4)*u+(-w)+(-z) := by clear * - ord;omega
+  have f12 : 0 ≤ 1+(2)*(a/2)+(-a) := by clear * - ;omega
+  have f13 : 0 ≤ 1+(2)*(n/2)+(-n) := by clear * - ;omega
+  have f14 : 0 ≤ 1+(-(g/8))+(2)*(g/16) := by clear * - gd;omega
+  have f15 : 0 ≤ (-1)+(g/8) := by clear * - ge gd;omega
+  have f16 : 0 ≤ (-u) := by clear * - near;omega
+  have f17 : (0 ≤ (-a)+(-2)*g+(4)*n+r+w ∨ 0 ≤ (-2)*g+i+(8)*n+r) := by clear * - near;omega
+  have f18 : 0 ≤ D+(-2)*(n/2) := by clear * - near;omega
+  have f19 : 0 ≤ M+i := by clear * - mr;omega
+  have f20 : 0 ≤ cr := by clear * - crn;omega
+  have f21 : 0 ≤ mark := by clear * - markn;omega
+  have f22 : 0 ≤ pure := by clear * - puren;omega
+  have f23 : 0 ≤ out := by clear * - outn;omega
+  have f24 : 0 ≤ fer+i := by clear * - ferLo;omega
+  have f25 : 0 ≤ (-2)*(fer/2)+(-e)+fer := by clear * - ferPar;omega
+  have f26 : 0 ≤ (2)*(fer/2)+e+(-fer) := by clear * - ferPar;omega
+  have f27 : 0 ≤ (-fer)+r := by clear * - ferHi;omega
+  have f28 : 0 ≤ 1+(-M)+(2)*((M-w)/2)+w := by clear * - ;omega
+  have f29 : 0 ≤ (-2)*((M-w)/2)+ch+(-w) := by clear * - contact2;omega
+  have f30 : 0 ≤ (-1)+(-5470)*(a/2)+(-24308)*D+(-113888)*(g/16)+(4356)*b+(-1636)*ch+(-8791)*cr+(4265)*e+(6077)*g+(-67175)*i+(-31262)*k+(-3687)*mark+(-1201)*out+(-6722)*pure+(-16234)*r+(62481)*v+(23567)*w+(-2)*z := by clear * - bad ge;omega
+  have f31 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := by clear * - ;omega
+  have f32 : (0 ≤ (-1)+(-(fer/2)) ∨ 0 ≤ (fer/2)) := by clear * - ;omega
+  have f33 : (0 ≤ (-(n/2)) ∨ 0 ≤ (-1)+(n/2)) := by clear * - ;omega
+  have f34 : (0 ≤ 1+(-n) ∨ 0 ≤ (-2)+n) := by clear * - ;omega
+  have f35 : (0 ≤ (-1)+(-((M-w)/2)) ∨ 0 ≤ ((M-w)/2)) := by clear * - ;omega
   exact certe8dnT (pZB 13 (pZB 6 (pZB 3 (pZB 1 (pZL (a/2)) (pZB 2 (pZL D) (pZL (fer/2)))) (pZB 4 (pZL (g/8)) (pZB 5 (pZL M) (pZL ((M-w)/2))))) (pZB 9 (pZB 7 (pZL (n/2)) (pZB 8 (pZL (g/16)) (pZL a))) (pZB 11 (pZB 10 (pZL b) (pZL ch)) (pZB 12 (pZL cr) (pZL e))))) (pZB 19 (pZB 16 (pZB 14 (pZL fer) (pZB 15 (pZL g) (pZL i))) (pZB 17 (pZL k) (pZB 18 (pZL mark) (pZL n)))) (pZB 22 (pZB 20 (pZL out) (pZB 21 (pZL pure) (pZL r))) (pZB 24 (pZB 23 (pZL u) (pZL v)) (pZB 25 (pZL w) (pZL z)))))) ⟨⟨⟨⟨⟨f0,f1⟩,⟨f2,f3⟩⟩,⟨⟨f4,f5⟩,⟨f6,⟨f7,f8⟩⟩⟩⟩,⟨⟨⟨f9,f10⟩,⟨f11,f12⟩⟩,⟨⟨f13,f14⟩,⟨f15,⟨f16,f17⟩⟩⟩⟩⟩,⟨⟨⟨⟨f18,f19⟩,⟨f20,f21⟩⟩,⟨⟨f22,f23⟩,⟨f24,⟨f25,f26⟩⟩⟩⟩,⟨⟨⟨f27,f28⟩,⟨f29,f30⟩⟩,⟨⟨f31,f32⟩,⟨f33,⟨f34,f35⟩⟩⟩⟩⟩⟩
  ·simp only [if_pos (show 0<g by omega)] at bad
-  have f0 : 0 ≤ i := by (om955 ii)
-  have f1 : 0 ≤ b := by (om955 bn)
-  have f2 : 0 ≤ (-b)+i := by (om955 bi)
-  have f3 : 0 ≤ v := by (om955 vn)
-  have f4 : 0 ≤ 1+(-i)+(-v) := by (om955 iv)
-  have f5 : 0 ≤ e := by (om955 en)
-  have f6 : 0 ≤ 1+(-e) := by (om955 eu)
-  have f7 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by (om955 er)
-  have f8 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by (om955 er)
-  have f9 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by (om955 so)
-  have f10 : 0 ≤ a := by (om955 an)
-  have f11 : 0 ≤ z := by (om955 zn)
-  have f12 : 0 ≤ (-8)*(g/8)+g := by (om955 gd)
-  have f13 : 0 ≤ (8)*(g/8)+(-g) := by (om955 gd)
-  have f14 : 0 ≤ (-k)+r+(4)*u+(-w)+(-z) := by (om955 ord)
-  have f15 : 0 ≤ k+(-r)+(-4)*u+w+z := by (om955 ord)
-  have f16 : 0 ≤ 1+D := by (om955 lo)
-  have f17 : 0 ≤ D+(-2)*(u/2)+u := by (om955 lo)
-  have f18 : 0 ≤ (-2)*(u/2)+u := by (om955)
-  have f19 : 0 ≤ 1+(2)*(u/2)+(-u) := by (om955)
-  have f20 : 0 ≤ (-2)*(a/2)+a := by (om955)
-  have f21 : 0 ≤ 1+(2)*(a/2)+(-a) := by (om955)
-  have f22 : 0 ≤ (-16)*(g/16)+g := by (om955)
-  have f23 : 0 ≤ 1+(-(g/8))+(2)*(g/16) := by (om955 gd)
-  have f24 : 0 ≤ (-8)+g := by (om955 ge gd)
-  have f25 : 0 ≤ (-z) := by (om955 zz)
+  have f0 : 0 ≤ i := by clear * - ii;omega
+  have f1 : 0 ≤ b := by clear * - bn;omega
+  have f2 : 0 ≤ (-b)+i := by clear * - bi;omega
+  have f3 : 0 ≤ v := by clear * - vn;omega
+  have f4 : 0 ≤ 1+(-i)+(-v) := by clear * - iv;omega
+  have f5 : 0 ≤ e := by clear * - en;omega
+  have f6 : 0 ≤ 1+(-e) := by clear * - eu;omega
+  have f7 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by clear * - er;omega
+  have f8 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by clear * - er;omega
+  have f9 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+  have f10 : 0 ≤ a := by clear * - an;omega
+  have f11 : 0 ≤ z := by clear * - zn;omega
+  have f12 : 0 ≤ (-8)*(g/8)+g := by clear * - gd;omega
+  have f13 : 0 ≤ (8)*(g/8)+(-g) := by clear * - gd;omega
+  have f14 : 0 ≤ (-k)+r+(4)*u+(-w)+(-z) := by clear * - ord;omega
+  have f15 : 0 ≤ k+(-r)+(-4)*u+w+z := by clear * - ord;omega
+  have f16 : 0 ≤ 1+D := by clear * - lo;omega
+  have f17 : 0 ≤ D+(-2)*(u/2)+u := by clear * - lo;omega
+  have f18 : 0 ≤ (-2)*(u/2)+u := by clear * - ;omega
+  have f19 : 0 ≤ 1+(2)*(u/2)+(-u) := by clear * - ;omega
+  have f20 : 0 ≤ (-2)*(a/2)+a := by clear * - ;omega
+  have f21 : 0 ≤ 1+(2)*(a/2)+(-a) := by clear * - ;omega
+  have f22 : 0 ≤ (-16)*(g/16)+g := by clear * - ;omega
+  have f23 : 0 ≤ 1+(-(g/8))+(2)*(g/16) := by clear * - gd;omega
+  have f24 : 0 ≤ (-8)+g := by clear * - ge gd;omega
+  have f25 : 0 ≤ (-z) := by clear * - zz;omega
   have f26 : 0 ≤ e+(-v) := by clear * - ve iv ii en vn;first | omega | (by_contra! tmp;have a0:=ve (by omega);omega)
-  have f27 : 0 ≤ (-a)+(-2)*g+r+w := by (om955 high)
-  have f28 : 0 ≤ a+(2)*g+(-r)+(-w) := by (om955 high)
-  have f29 : 0 ≤ i+(2)*r+(-4)*v+(-w) := by (om955 high)
-  have f30 : 0 ≤ 2+(-2)*e+(4)*g+(5)*i+(4)*r+(-5)*w := by (om955 high)
-  have f31 : (0 ≤ (-v) ∨ 0 ≤ (-1)+a) := by (om955 high ii iv vn)
-  have f32 : (0 ≤ (-v) ∨ 0 ≤ 1+(-a)) := by (om955 high ii iv vn)
-  have f33 : 0 ≤ (-4)*((e-u)/4)+e+(-u) := by (om955)
-  have f34 : 0 ≤ 3+(4)*((e-u)/4)+(-e)+u := by (om955)
+  have f27 : 0 ≤ (-a)+(-2)*g+r+w := by clear * - high;omega
+  have f28 : 0 ≤ a+(2)*g+(-r)+(-w) := by clear * - high;omega
+  have f29 : 0 ≤ i+(2)*r+(-4)*v+(-w) := by clear * - high;omega
+  have f30 : 0 ≤ 2+(-2)*e+(4)*g+(5)*i+(4)*r+(-5)*w := by clear * - high;omega
+  have f31 : (0 ≤ (-v) ∨ 0 ≤ (-1)+a) := by clear * - high ii iv vn;omega
+  have f32 : (0 ≤ (-v) ∨ 0 ≤ 1+(-a)) := by clear * - high ii iv vn;omega
+  have f33 : 0 ≤ (-4)*((e-u)/4)+e+(-u) := by clear * - ;omega
+  have f34 : 0 ≤ 3+(4)*((e-u)/4)+(-e)+u := by clear * - ;omega
   have f35 : (0 ≤ 7+(-g) ∨ (0 ≤ (-9)+g ∨ (0 ≤ 7+(-r) ∨ 0 ≤ 4+i+r+(-w)))) := by clear * - limit;first | omega | (by_contra! tmp;have a0:=limit (by omega) (by omega);omega)
-  have f36 : 0 ≤ M+i := by (om955 mr)
-  have f37 : 0 ≤ cr := by (om955 crn)
+  have f36 : 0 ≤ M+i := by clear * - mr;omega
+  have f37 : 0 ≤ cr := by clear * - crn;omega
   have f38 : (0 ≤ (-g) ∨ (0 ≤ (-e) ∨ (0 ≤ (-2)+e ∨ (0 ≤ (-a) ∨ (0 ≤ (-1)+(-i) ∨ (0 ≤ (-1)+i ∨ (0 ≤ (-1)+(-v) ∨ (0 ≤ (-1)+v ∨ 0 ≤ (-1)+cr)))))))) := by clear * - cre;first | omega | (by_contra! tmp;have a0:=cre (by omega) (by omega) (by omega) (by omega) (by omega);omega)
-  have f39 : 0 ≤ mark := by (om955 markn)
-  have f40 : 0 ≤ pure := by (om955 puren)
-  have f41 : 0 ≤ out := by (om955 outn)
+  have f39 : 0 ≤ mark := by clear * - markn;omega
+  have f40 : 0 ≤ pure := by clear * - puren;omega
+  have f41 : 0 ≤ out := by clear * - outn;omega
   have f42 : (0 ≤ (-b) ∨ (0 ≤ (-2)+b ∨ (0 ≤ 5+(-k) ∨ (0 ≤ (-7)+k ∨ (0 ≤ 6+(-r) ∨ (0 ≤ (-8)+r ∨ (0 ≤ 12+(-w) ∨ (0 ≤ (-14)+w ∨ (0 ≤ 7+(-g) ∨ (0 ≤ (-9)+g ∨ (0 ≤ 3+(-a) ∨ (0 ≤ (-5)+a ∨ 0 ≤ (-1)+mark)))))))))))) := by clear * - ma1;first | omega | (by_contra! tmp;have a0:=ma1 (by omega) (by omega) (by omega) (by omega) (by omega) (by omega);omega)
   have f43 : (0 ≤ (-1)+(-i) ∨ (0 ≤ (-1)+i ∨ (0 ≤ (-1)+(-v) ∨ (0 ≤ (-1)+v ∨ (0 ≤ 6+(-k) ∨ (0 ≤ (-8)+k ∨ (0 ≤ 6+(-r) ∨ (0 ≤ (-8)+r ∨ (0 ≤ (-e) ∨ (0 ≤ (-2)+e ∨ (0 ≤ 11+(-w) ∨ (0 ≤ (-13)+w ∨ (0 ≤ 7+(-g) ∨ (0 ≤ (-9)+g ∨ (0 ≤ 2+(-a) ∨ (0 ≤ (-4)+a ∨ 0 ≤ (-1)+pure)))))))))))))))) := by clear * - pu1;first | omega | (by_contra! tmp;have a0:=pu1 (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega) (by omega);omega)
   have f44 : (0 ≤ 6+(-k) ∨ (0 ≤ (-8)+k ∨ (0 ≤ 5+(-r) ∨ (0 ≤ (-7)+r ∨ (0 ≤ (-1)+(-e) ∨ (0 ≤ (-1)+e ∨ (0 ≤ 7+(-g) ∨ (0 ≤ (-9)+g ∨ (0 ≤ (-a) ∨ (0 ≤ (-2)+a ∨ 0 ≤ (-1)+out)))))))))) := by clear * - ou1;first | omega | (by_contra! tmp;have a0:=ou1 (by omega) (by omega) (by omega) (by omega) (by omega);omega)
-  have f45 : 0 ≤ M+a+(-2)*fer+(-sy) := by (om955 fct)
-  have f46 : 0 ≤ (-M)+(-a)+(2)*fer+sy := by (om955 fct)
-  have f47 : 0 ≤ (-2)*(fer/2)+(-e)+fer := by (om955 ferPar)
-  have f48 : 0 ≤ (2)*(fer/2)+e+(-fer) := by (om955 ferPar)
-  have f49 : 0 ≤ (-fer)+r := by (om955 ferHi)
-  have f50 : 0 ≤ sy := by (om955 syLo)
-  have f51 : 0 ≤ 1+(-sy) := by (om955 syHi)
+  have f45 : 0 ≤ M+a+(-2)*fer+(-sy) := by clear * - fct;omega
+  have f46 : 0 ≤ (-M)+(-a)+(2)*fer+sy := by clear * - fct;omega
+  have f47 : 0 ≤ (-2)*(fer/2)+(-e)+fer := by clear * - ferPar;omega
+  have f48 : 0 ≤ (2)*(fer/2)+e+(-fer) := by clear * - ferPar;omega
+  have f49 : 0 ≤ (-fer)+r := by clear * - ferHi;omega
+  have f50 : 0 ≤ sy := by clear * - syLo;omega
+  have f51 : 0 ≤ 1+(-sy) := by clear * - syHi;omega
   have f52 : (0 ≤ fer+(-r) ∨ (0 ≤ (-g) ∨ (0 ≤ (-1)+e ∨ (0 ≤ (-1)+(-e) ∨ (0 ≤ (-2)*g+r ∨ 0 ≤ (-sy)))))) := by clear * - sy0;first | omega | (by_contra! tmp;have a0:=sy0 (by omega) (by omega) (by omega) (by omega);omega)
   have f53 : (0 ≤ fer+(-r) ∨ (0 ≤ (-g) ∨ (0 ≤ (-2)+e ∨ (0 ≤ (-e) ∨ (0 ≤ 1+(-2)*g+(-i)+r ∨ 0 ≤ (-1)+sy))))) := by clear * - sy1;first | omega | (by_contra! tmp;have a0:=sy1 (by omega) (by omega) (by omega) (by omega);omega)
-  have f54 : 0 ≤ (-2)*((r-fer)/2)+(-fer)+r := by (om955)
-  have f55 : 0 ≤ 1+(2)*((r-fer)/2)+fer+(-r) := by (om955)
-  have f56 : 0 ≤ ((r-fer)/2)+(-2)*(((r-fer)/2)/2) := by (om955)
-  have f57 : 0 ≤ 1+(-((r-fer)/2))+(2)*(((r-fer)/2)/2) := by (om955)
-  have f58 : 0 ≤ 1+(-M)+(2)*((M-w)/2)+w := by (om955)
-  have f59 : (0 ≤ (-2)*(((r-fer)/2)/2)+(-M)+a+ch+(-fer)+g+(-w) ∨ 0 ≤ a+ch+e+(-2)*r) := by (om955 contact1)
-  have f60 : 0 ≤ (-2)*((M-w)/2)+ch+(-w) := by (om955 contact2)
-  have f61 : 0 ≤ (-1)+(-5470)*(a/2)+(-24308)*D+(-113888)*(g/16)+(4356)*b+(-1636)*ch+(-8791)*cr+(4265)*e+(6077)*g+(-67175)*i+(-31262)*k+(-3687)*mark+(-1201)*out+(-6722)*pure+(-16234)*r+(62481)*v+(23567)*w+(-2)*z := by (om955 bad ge)
-  have f62 : (0 ≤ (-1)+(-((r-fer)/2)) ∨ 0 ≤ ((r-fer)/2)) := by (om955)
-  have f63 : (0 ≤ (-1)+(-(((r-fer)/2)/2)) ∨ 0 ≤ (((r-fer)/2)/2)) := by (om955)
-  have f64 : (0 ≤ (-1)+(-((e-u)/4)) ∨ 0 ≤ ((e-u)/4)) := by (om955)
-  have f65 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := by (om955)
-  have f66 : (0 ≤ (-(u/2)) ∨ 0 ≤ (-1)+(u/2)) := by (om955)
-  have f67 : (0 ≤ 2+(-u) ∨ 0 ≤ (-3)+u) := by (om955)
-  have f68 : (0 ≤ 11+(-w) ∨ 0 ≤ (-12)+w) := by (om955)
-  have f69 : (0 ≤ 17+(-ch) ∨ 0 ≤ (-18)+ch) := by (om955)
-  have f70 : (0 ≤ 5+(-fer) ∨ 0 ≤ (-6)+fer) := by (om955)
-  have f71 : (0 ≤ 1+(-((e-u)/4))+(-u) ∨ 0 ≤ (-2)+((e-u)/4)+u) := by (om955)
-  have f72 : (0 ≤ 3+(-(fer/2)) ∨ 0 ≤ (-4)+(fer/2)) := by (om955)
-  have f73 : (0 ≤ 1+(-(g/8)) ∨ 0 ≤ (-2)+(g/8)) := by (om955)
-  have f74 : (0 ≤ 2+(-a) ∨ 0 ≤ (-3)+a) := by (om955)
-  have f75 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := by (om955)
-  have f76 : (0 ≤ (-(g/16)) ∨ 0 ≤ (-1)+(g/16)) := by (om955)
-  have f77 : (0 ≤ 7+(-w) ∨ 0 ≤ (-8)+w) := by (om955)
-  have f78 : (0 ≤ (-D) ∨ 0 ≤ (-1)+D) := by (om955)
-  have f79 : (0 ≤ 5+(-k) ∨ 0 ≤ (-6)+k) := by (om955)
-  have f80 : (0 ≤ 3+(-((r-fer)/2)) ∨ 0 ≤ (-4)+((r-fer)/2)) := by (om955)
-  have f81 : (0 ≤ 1+(-(((r-fer)/2)/2)) ∨ 0 ≤ (-2)+(((r-fer)/2)/2)) := by (om955)
-  have f82 : (0 ≤ 2+(-ch) ∨ 0 ≤ (-3)+ch) := by (om955)
-  have f83 : (0 ≤ 6+(-r) ∨ 0 ≤ (-7)+r) := by (om955)
-  have f84 : (0 ≤ 3+(-((r-e)/2)) ∨ 0 ≤ (-4)+((r-e)/2)) := by (om955)
-  have f85 : (0 ≤ (-2)+(-((e-u)/4)) ∨ 0 ≤ 1+((e-u)/4)) := by (om955)
-  have f86 : (0 ≤ (-(((r-fer)/2)/2)) ∨ 0 ≤ (-1)+(((r-fer)/2)/2)) := by (om955)
-  have f87 : (0 ≤ 1+(-fer) ∨ 0 ≤ (-2)+fer) := by (om955)
-  have f88 : (0 ≤ (-(fer/2)) ∨ 0 ≤ (-1)+(fer/2)) := by (om955)
-  have f89 : (0 ≤ (-a) ∨ 0 ≤ (-1)+a) := by (om955)
-  have f90 : (0 ≤ 5+(-r) ∨ 0 ≤ (-6)+r) := by (om955)
-  have f91 : (0 ≤ (-b) ∨ 0 ≤ (-1)+b) := by (om955)
-  have f92 : (0 ≤ 2+(-((r-e)/2)) ∨ 0 ≤ (-3)+((r-e)/2)) := by (om955)
-  have f93 : (0 ≤ (-1)+(-(fer/2)) ∨ 0 ≤ (fer/2)) := by (om955)
-  have f94 : (0 ≤ 1+(-(a/2)) ∨ 0 ≤ (-2)+(a/2)) := by (om955)
-  have f95 : (0 ≤ 2+(-(g/8)) ∨ 0 ≤ (-3)+(g/8)) := by (om955)
-  have f96 : (0 ≤ 3+(-(u/2)) ∨ 0 ≤ (-4)+(u/2)) := by (om955)
-  have f97 : (0 ≤ 16+(-r) ∨ 0 ≤ (-17)+r) := by (om955)
-  have f98 : (0 ≤ 8+(-((r-fer)/2)) ∨ 0 ≤ (-9)+((r-fer)/2)) := by (om955)
-  have f99 : (0 ≤ 8+(-u) ∨ 0 ≤ (-9)+u) := by (om955)
-  have f100 : (0 ≤ 15+(-ch) ∨ 0 ≤ (-16)+ch) := by (om955)
-  have f101 : (0 ≤ 8+(-((r-e)/2)) ∨ 0 ≤ (-9)+((r-e)/2)) := by (om955)
-  have f102 : (0 ≤ 1+(-(g/16)) ∨ 0 ≤ (-2)+(g/16)) := by (om955)
-  have f103 : (0 ≤ 7+(-((r-e)/2)) ∨ 0 ≤ (-8)+((r-e)/2)) := by (om955)
-  have f104 : (0 ≤ 7+(-((r-fer)/2)) ∨ 0 ≤ (-8)+((r-fer)/2)) := by (om955)
-  have f105 : (0 ≤ 3+(-(((r-fer)/2)/2)) ∨ 0 ≤ (-4)+(((r-fer)/2)/2)) := by (om955)
+  have f54 : 0 ≤ (-2)*((r-fer)/2)+(-fer)+r := by clear * - ;omega
+  have f55 : 0 ≤ 1+(2)*((r-fer)/2)+fer+(-r) := by clear * - ;omega
+  have f56 : 0 ≤ ((r-fer)/2)+(-2)*(((r-fer)/2)/2) := by clear * - ;omega
+  have f57 : 0 ≤ 1+(-((r-fer)/2))+(2)*(((r-fer)/2)/2) := by clear * - ;omega
+  have f58 : 0 ≤ 1+(-M)+(2)*((M-w)/2)+w := by clear * - ;omega
+  have f59 : (0 ≤ (-2)*(((r-fer)/2)/2)+(-M)+a+ch+(-fer)+g+(-w) ∨ 0 ≤ a+ch+e+(-2)*r) := by clear * - contact1;omega
+  have f60 : 0 ≤ (-2)*((M-w)/2)+ch+(-w) := by clear * - contact2;omega
+  have f61 : 0 ≤ (-1)+(-5470)*(a/2)+(-24308)*D+(-113888)*(g/16)+(4356)*b+(-1636)*ch+(-8791)*cr+(4265)*e+(6077)*g+(-67175)*i+(-31262)*k+(-3687)*mark+(-1201)*out+(-6722)*pure+(-16234)*r+(62481)*v+(23567)*w+(-2)*z := by clear * - bad ge;omega
+  have f62 : (0 ≤ (-1)+(-((r-fer)/2)) ∨ 0 ≤ ((r-fer)/2)) := by clear * - ;omega
+  have f63 : (0 ≤ (-1)+(-(((r-fer)/2)/2)) ∨ 0 ≤ (((r-fer)/2)/2)) := by clear * - ;omega
+  have f64 : (0 ≤ (-1)+(-((e-u)/4)) ∨ 0 ≤ ((e-u)/4)) := by clear * - ;omega
+  have f65 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := by clear * - ;omega
+  have f66 : (0 ≤ (-(u/2)) ∨ 0 ≤ (-1)+(u/2)) := by clear * - ;omega
+  have f67 : (0 ≤ 2+(-u) ∨ 0 ≤ (-3)+u) := by clear * - ;omega
+  have f68 : (0 ≤ 11+(-w) ∨ 0 ≤ (-12)+w) := by clear * - ;omega
+  have f69 : (0 ≤ 17+(-ch) ∨ 0 ≤ (-18)+ch) := by clear * - ;omega
+  have f70 : (0 ≤ 5+(-fer) ∨ 0 ≤ (-6)+fer) := by clear * - ;omega
+  have f71 : (0 ≤ 1+(-((e-u)/4))+(-u) ∨ 0 ≤ (-2)+((e-u)/4)+u) := by clear * - ;omega
+  have f72 : (0 ≤ 3+(-(fer/2)) ∨ 0 ≤ (-4)+(fer/2)) := by clear * - ;omega
+  have f73 : (0 ≤ 1+(-(g/8)) ∨ 0 ≤ (-2)+(g/8)) := by clear * - ;omega
+  have f74 : (0 ≤ 2+(-a) ∨ 0 ≤ (-3)+a) := by clear * - ;omega
+  have f75 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := by clear * - ;omega
+  have f76 : (0 ≤ (-(g/16)) ∨ 0 ≤ (-1)+(g/16)) := by clear * - ;omega
+  have f77 : (0 ≤ 7+(-w) ∨ 0 ≤ (-8)+w) := by clear * - ;omega
+  have f78 : (0 ≤ (-D) ∨ 0 ≤ (-1)+D) := by clear * - ;omega
+  have f79 : (0 ≤ 5+(-k) ∨ 0 ≤ (-6)+k) := by clear * - ;omega
+  have f80 : (0 ≤ 3+(-((r-fer)/2)) ∨ 0 ≤ (-4)+((r-fer)/2)) := by clear * - ;omega
+  have f81 : (0 ≤ 1+(-(((r-fer)/2)/2)) ∨ 0 ≤ (-2)+(((r-fer)/2)/2)) := by clear * - ;omega
+  have f82 : (0 ≤ 2+(-ch) ∨ 0 ≤ (-3)+ch) := by clear * - ;omega
+  have f83 : (0 ≤ 6+(-r) ∨ 0 ≤ (-7)+r) := by clear * - ;omega
+  have f84 : (0 ≤ 3+(-((r-e)/2)) ∨ 0 ≤ (-4)+((r-e)/2)) := by clear * - ;omega
+  have f85 : (0 ≤ (-2)+(-((e-u)/4)) ∨ 0 ≤ 1+((e-u)/4)) := by clear * - ;omega
+  have f86 : (0 ≤ (-(((r-fer)/2)/2)) ∨ 0 ≤ (-1)+(((r-fer)/2)/2)) := by clear * - ;omega
+  have f87 : (0 ≤ 1+(-fer) ∨ 0 ≤ (-2)+fer) := by clear * - ;omega
+  have f88 : (0 ≤ (-(fer/2)) ∨ 0 ≤ (-1)+(fer/2)) := by clear * - ;omega
+  have f89 : (0 ≤ (-a) ∨ 0 ≤ (-1)+a) := by clear * - ;omega
+  have f90 : (0 ≤ 5+(-r) ∨ 0 ≤ (-6)+r) := by clear * - ;omega
+  have f91 : (0 ≤ (-b) ∨ 0 ≤ (-1)+b) := by clear * - ;omega
+  have f92 : (0 ≤ 2+(-((r-e)/2)) ∨ 0 ≤ (-3)+((r-e)/2)) := by clear * - ;omega
+  have f93 : (0 ≤ (-1)+(-(fer/2)) ∨ 0 ≤ (fer/2)) := by clear * - ;omega
+  have f94 : (0 ≤ 1+(-(a/2)) ∨ 0 ≤ (-2)+(a/2)) := by clear * - ;omega
+  have f95 : (0 ≤ 2+(-(g/8)) ∨ 0 ≤ (-3)+(g/8)) := by clear * - ;omega
+  have f96 : (0 ≤ 3+(-(u/2)) ∨ 0 ≤ (-4)+(u/2)) := by clear * - ;omega
+  have f97 : (0 ≤ 16+(-r) ∨ 0 ≤ (-17)+r) := by clear * - ;omega
+  have f98 : (0 ≤ 8+(-((r-fer)/2)) ∨ 0 ≤ (-9)+((r-fer)/2)) := by clear * - ;omega
+  have f99 : (0 ≤ 8+(-u) ∨ 0 ≤ (-9)+u) := by clear * - ;omega
+  have f100 : (0 ≤ 15+(-ch) ∨ 0 ≤ (-16)+ch) := by clear * - ;omega
+  have f101 : (0 ≤ 8+(-((r-e)/2)) ∨ 0 ≤ (-9)+((r-e)/2)) := by clear * - ;omega
+  have f102 : (0 ≤ 1+(-(g/16)) ∨ 0 ≤ (-2)+(g/16)) := by clear * - ;omega
+  have f103 : (0 ≤ 7+(-((r-e)/2)) ∨ 0 ≤ (-8)+((r-e)/2)) := by clear * - ;omega
+  have f104 : (0 ≤ 7+(-((r-fer)/2)) ∨ 0 ≤ (-8)+((r-fer)/2)) := by clear * - ;omega
+  have f105 : (0 ≤ 3+(-(((r-fer)/2)/2)) ∨ 0 ≤ (-4)+(((r-fer)/2)/2)) := by clear * - ;omega
   exact certe8dnL (pZB 15 (pZB 7 (pZB 3 (pZB 1 (pZL (a/2)) (pZB 2 (pZL ((r-fer)/2)) (pZL (((r-fer)/2)/2)))) (pZB 5 (pZB 4 (pZL D) (pZL (fer/2))) (pZB 6 (pZL (g/8)) (pZL M)))) (pZB 11 (pZB 9 (pZB 8 (pZL ((M-w)/2)) (pZL (g/16))) (pZB 10 (pZL ((r-e)/2)) (pZL ((e-u)/4)))) (pZB 13 (pZB 12 (pZL (u/2)) (pZL a)) (pZB 14 (pZL b) (pZL ch))))) (pZB 22 (pZB 18 (pZB 16 (pZL cr) (pZB 17 (pZL e) (pZL fer))) (pZB 20 (pZB 19 (pZL g) (pZL i)) (pZB 21 (pZL k) (pZL mark)))) (pZB 26 (pZB 24 (pZB 23 (pZL out) (pZL pure)) (pZB 25 (pZL r) (pZL sy))) (pZB 28 (pZB 27 (pZL u) (pZL v)) (pZB 29 (pZL w) (pZL z)))))) ⟨⟨⟨⟨⟨⟨f0,⟨f1,f2⟩⟩,⟨f3,⟨f4,f5⟩⟩⟩,⟨⟨f6,⟨f7,f8⟩⟩,⟨⟨f9,f10⟩,⟨f11,f12⟩⟩⟩⟩,⟨⟨⟨f13,⟨f14,f15⟩⟩,⟨f16,⟨f17,f18⟩⟩⟩,⟨⟨f19,⟨f20,f21⟩⟩,⟨⟨f22,f23⟩,⟨f24,f25⟩⟩⟩⟩⟩,⟨⟨⟨⟨f26,⟨f27,f28⟩⟩,⟨f29,⟨f30,f31⟩⟩⟩,⟨⟨f32,⟨f33,f34⟩⟩,⟨⟨f35,f36⟩,⟨f37,f38⟩⟩⟩⟩,⟨⟨⟨f39,⟨f40,f41⟩⟩,⟨⟨f42,f43⟩,⟨f44,f45⟩⟩⟩,⟨⟨f46,⟨f47,f48⟩⟩,⟨⟨f49,f50⟩,⟨f51,f52⟩⟩⟩⟩⟩⟩,⟨⟨⟨⟨⟨f53,⟨f54,f55⟩⟩,⟨f56,⟨f57,f58⟩⟩⟩,⟨⟨f59,⟨f60,f61⟩⟩,⟨⟨f62,f63⟩,⟨f64,f65⟩⟩⟩⟩,⟨⟨⟨f66,⟨f67,f68⟩⟩,⟨f69,⟨f70,f71⟩⟩⟩,⟨⟨f72,⟨f73,f74⟩⟩,⟨⟨f75,f76⟩,⟨f77,f78⟩⟩⟩⟩⟩,⟨⟨⟨⟨f79,⟨f80,f81⟩⟩,⟨f82,⟨f83,f84⟩⟩⟩,⟨⟨f85,⟨f86,f87⟩⟩,⟨⟨f88,f89⟩,⟨f90,f91⟩⟩⟩⟩,⟨⟨⟨f92,⟨f93,f94⟩⟩,⟨⟨f95,f96⟩,⟨f97,f98⟩⟩⟩,⟨⟨f99,⟨f100,f101⟩⟩,⟨⟨f102,f103⟩,⟨f104,f105⟩⟩⟩⟩⟩⟩⟩
 private def tble8doA:=(pZB 18 (pZB 9 (pZB 4 (pZB 2 (pZB 1 nPAC nPAq) (pZB 3 nPFp nPAO)) (pZB 6 (pZB 5 (pZL nPB5) (pZL (pZQ (pZA (pZA nPAm nPa) nPC)))) (pZB 7 (pZL (pZQ (pZA (pZA nPBB nPY) nPF))) (pZB 8 nPAP nPFq)))) (pZB 13 (pZB 11 (pZB 10 (pZL (pZQ (pZA (pZA nPFr nPBh) nPG))) nPA3) (pZB 12 (pZL (pZQ (pZA nPCY nPX))) (pZL (pZQ (pZA (pZC (-8) 4) nPO))))) (pZB 15 (pZB 14 (pZL (pZQ (pZA (pZC (8) 4) nPN))) (pZL (pZQ (pZA (pZA (pZA (pZA nPd nPC) nPB7) nPG) nPN)))) (pZB 16 (pZL (pZQ (pZA (pZA (pZA (pZA nPQ nPF) nPBF) nPH) nPO))) (pZB 17 nPGB nP8))))) (pZB 27 (pZB 22 (pZB 20 (pZB 19 nP9 (pZL (pZQ (pZA (pZA nPM nPC) nPG)))) (pZB 21 (pZL (pZO nPA1 (pZO (pZQ (pZA nPB nPM)) (pZQ (pZA nPT nPp))))) (pZL (pZO (pZQ nPa) (pZQ (pZA nPV nPJ)))))) (pZB 24 (pZB 23 nPAI nPAN) (pZB 25 nPAB (pZB 26 (pZL (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPDW (pZC (8) 6)) (pZC (-11) 7)) (pZC (11) 8)) (pZC (-30) 10)) nPDE) nPCd) (pZC (-9) 13)) (pZC (-6) 14)) (pZC (17) 16)) (pZC (13) 17)))) nPBJ)))) (pZB 31 (pZB 29 (pZB 28 nPq nPBS) (pZB 30 nPAo nPA6)) (pZB 33 (pZB 32 nPFo (pZL nPGM)) (pZB 34 (pZL (pZO (pZQ (pZA nP0 nPD)) (pZQ (pZA (pZA nPB nP6) nPI)))) (pZB 35 nPCW (pZL (pZO (pZQ (pZA (pZA (pZA (pZA (pZA (pZA nPCM nPl) nPU) (pZC (3) 10)) nPQ) nPJ) nPG)) (pZQ (pZA (pZA (pZA (pZA (pZA (pZA (pZA nPB (pZC (-8) 2)) nPs) nPZ) (pZC (-3) 10)) nPd) nPP) nPH))))))))))
 private theorem certe8doA (c:Int.Internal.Linear.Context) (h:present c tble8doA) : False :=
@@ -2720,158 +2477,3220 @@ theorem xe8do74
  ·have sm:=msm g0
   have thr:=mth g0
   simp only [g0,lt_self_iff_false,if_false] at bad
-  have f0 : 0 ≤ i := by (om955 ii)
-  have f1 : 0 ≤ b := by (om955 bn)
-  have f2 : 0 ≤ (-b)+i := by (om955 bi)
-  have f3 : 0 ≤ v := by (om955 vn)
-  have f4 : 0 ≤ 1+(-e) := by (om955 eu)
-  have f5 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by (om955 er)
-  have f6 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by (om955 er)
-  have f7 : 0 ≤ r := by (om955 rn)
-  have f8 : 0 ≤ i+k := by (om955 ki)
-  have f9 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by (om955 so)
-  have f10 : 0 ≤ a := by (om955 an)
-  have f11 : 0 ≤ (8)*(g/8)+(-g) := by (om955 gd)
-  have f12 : 0 ≤ (-8)*(z/8)+z := by (om955 zd)
-  have f13 : 0 ≤ (8)*(z/8)+(-z) := by (om955 zd)
-  have f14 : 0 ≤ (-k)+r+(4)*u+(-w)+(-z) := by (om955 ord)
-  have f15 : 0 ≤ k+(-r)+(-4)*u+w+z := by (om955 ord)
-  have f16 : 0 ≤ 1+(2)*(a/2)+(-a) := by (om955)
-  have f17 : 0 ≤ 1+(-(g/8))+(2)*(g/16) := by (om955 gd)
-  have f18 : 0 ≤ g := by (om955 g0)
-  have f19 : 0 ≤ i+r+(-w) := by (om955 wi)
+  have f0 : 0 ≤ i := by clear * - ii;omega
+  have f1 : 0 ≤ b := by clear * - bn;omega
+  have f2 : 0 ≤ (-b)+i := by clear * - bi;omega
+  have f3 : 0 ≤ v := by clear * - vn;omega
+  have f4 : 0 ≤ 1+(-e) := by clear * - eu;omega
+  have f5 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by clear * - er;omega
+  have f6 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by clear * - er;omega
+  have f7 : 0 ≤ r := by clear * - rn;omega
+  have f8 : 0 ≤ i+k := by clear * - ki;omega
+  have f9 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+  have f10 : 0 ≤ a := by clear * - an;omega
+  have f11 : 0 ≤ (8)*(g/8)+(-g) := by clear * - gd;omega
+  have f12 : 0 ≤ (-8)*(z/8)+z := by clear * - zd;omega
+  have f13 : 0 ≤ (8)*(z/8)+(-z) := by clear * - zd;omega
+  have f14 : 0 ≤ (-k)+r+(4)*u+(-w)+(-z) := by clear * - ord;omega
+  have f15 : 0 ≤ k+(-r)+(-4)*u+w+z := by clear * - ord;omega
+  have f16 : 0 ≤ 1+(2)*(a/2)+(-a) := by clear * - ;omega
+  have f17 : 0 ≤ 1+(-(g/8))+(2)*(g/16) := by clear * - gd;omega
+  have f18 : 0 ≤ g := by clear * - g0;omega
+  have f19 : 0 ≤ i+r+(-w) := by clear * - wi;omega
   have f20 : (0 ≤ (-w) ∨ (0 ≤ (-1)+i ∨ 0 ≤ (-2)+a)) := by clear * - pol g0;first | omega | (by_contra! tmp;have a0:=pol (by omega);omega)
   have f21 : (0 ≤ (-e) ∨ 0 ≤ (-i)+(-v)) := by clear * - src g0 en eu;first | omega | (by_contra! tmp;have a0:=src (by omega) (by omega);omega)
-  have f22 : 0 ≤ cr := by (om955 crn)
-  have f23 : 0 ≤ mark := by (om955 markn)
-  have f24 : 0 ≤ out := by (om955 outn)
-  have f25 : 0 ≤ (-1)+(-8)*(a/2)+(-96)*(g/16)+(8)*b+(-11)*cr+(11)*e+(-30)*i+(-14)*k+(-4)*mark+(-9)*out+(-6)*r+(17)*v+(13)*w := by (om955 bad g0)
-  have f26 : (0 ≤ (-1)+(-(g/16)) ∨ 0 ≤ (g/16)) := by (om955)
-  have f27 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := by (om955)
-  have f28 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := by (om955)
-  have f29 : (0 ≤ (-1)+(-((r-e)/2)) ∨ 0 ≤ ((r-e)/2)) := by (om955)
-  have f30 : (0 ≤ (-k) ∨ 0 ≤ (-1)+k) := by (om955)
-  have f31 : (0 ≤ (-1)+(-w) ∨ 0 ≤ w) := by (om955)
-  have f32 : (0 ≤ 1+(-r) ∨ 0 ≤ (-2)+r) := by (om955)
-  have f33 : (0 ≤ (-2)*(z/8)+u ∨ 0 ≤ (-1)+(2)*(z/8)+(-u)) := by (om955)
-  have f34 : (0 ≤ (-(a/2)) ∨ 0 ≤ (-1)+(a/2)) := by (om955)
-  have f35 : (0 ≤ (8)*(g/16)+((r-e)/2)+(-b)+(3)*i+k+(-v)+(-w) ∨ 0 ≤ (-1)+(-8)*(g/16)+(-((r-e)/2))+b+(-3)*i+(-k)+v+w) := by (om955)
+  have f22 : 0 ≤ cr := by clear * - crn;omega
+  have f23 : 0 ≤ mark := by clear * - markn;omega
+  have f24 : 0 ≤ out := by clear * - outn;omega
+  have f25 : 0 ≤ (-1)+(-8)*(a/2)+(-96)*(g/16)+(8)*b+(-11)*cr+(11)*e+(-30)*i+(-14)*k+(-4)*mark+(-9)*out+(-6)*r+(17)*v+(13)*w := by clear * - bad g0;omega
+  have f26 : (0 ≤ (-1)+(-(g/16)) ∨ 0 ≤ (g/16)) := by clear * - ;omega
+  have f27 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := by clear * - ;omega
+  have f28 : (0 ≤ (-e) ∨ 0 ≤ (-1)+e) := by clear * - ;omega
+  have f29 : (0 ≤ (-1)+(-((r-e)/2)) ∨ 0 ≤ ((r-e)/2)) := by clear * - ;omega
+  have f30 : (0 ≤ (-k) ∨ 0 ≤ (-1)+k) := by clear * - ;omega
+  have f31 : (0 ≤ (-1)+(-w) ∨ 0 ≤ w) := by clear * - ;omega
+  have f32 : (0 ≤ 1+(-r) ∨ 0 ≤ (-2)+r) := by clear * - ;omega
+  have f33 : (0 ≤ (-2)*(z/8)+u ∨ 0 ≤ (-1)+(2)*(z/8)+(-u)) := by clear * - ;omega
+  have f34 : (0 ≤ (-(a/2)) ∨ 0 ≤ (-1)+(a/2)) := by clear * - ;omega
+  have f35 : (0 ≤ (8)*(g/16)+((r-e)/2)+(-b)+(3)*i+k+(-v)+(-w) ∨ 0 ≤ (-1)+(-8)*(g/16)+(-((r-e)/2))+b+(-3)*i+(-k)+v+w) := by clear * - ;omega
   exact certe8doA (pZB 9 (pZB 4 (pZB 2 (pZB 1 (pZL (a/2)) (pZL (g/8))) (pZB 3 (pZL (g/16)) (pZL ((r-e)/2)))) (pZB 6 (pZB 5 (pZL (z/8)) (pZL a)) (pZB 7 (pZL b) (pZB 8 (pZL cr) (pZL e))))) (pZB 14 (pZB 11 (pZB 10 (pZL g) (pZL i)) (pZB 12 (pZL k) (pZB 13 (pZL mark) (pZL out)))) (pZB 16 (pZB 15 (pZL r) (pZL u)) (pZB 17 (pZL v) (pZB 18 (pZL w) (pZL z)))))) ⟨⟨⟨⟨⟨f0,f1⟩,⟨f2,f3⟩⟩,⟨⟨f4,f5⟩,⟨f6,⟨f7,f8⟩⟩⟩⟩,⟨⟨⟨f9,f10⟩,⟨f11,f12⟩⟩,⟨⟨f13,f14⟩,⟨f15,⟨f16,f17⟩⟩⟩⟩⟩,⟨⟨⟨⟨f18,f19⟩,⟨f20,f21⟩⟩,⟨⟨f22,f23⟩,⟨f24,⟨f25,f26⟩⟩⟩⟩,⟨⟨⟨f27,f28⟩,⟨f29,f30⟩⟩,⟨⟨f31,f32⟩,⟨f33,⟨f34,f35⟩⟩⟩⟩⟩⟩
  ·simp only [if_pos (show 0<g by omega)] at bad
-  have f0 : 0 ≤ i := by (om955 ii)
-  have f1 : 0 ≤ b := by (om955 bn)
-  have f2 : 0 ≤ (-b)+i := by (om955 bi)
-  have f3 : 0 ≤ v := by (om955 vn)
-  have f4 : 0 ≤ 1+(-i)+(-v) := by (om955 iv)
-  have f5 : 0 ≤ e := by (om955 en)
-  have f6 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by (om955 so)
-  have f7 : 0 ≤ a := by (om955 an)
-  have f8 : 0 ≤ z := by (om955 zn)
-  have f9 : 0 ≤ (8)*(g/8)+(-g) := by (om955 gd)
-  have f10 : 0 ≤ (-k)+r+(4)*u+(-w)+(-z) := by (om955 ord)
-  have f11 : 0 ≤ k+(-r)+(-4)*u+w+z := by (om955 ord)
-  have f12 : 0 ≤ (-2)*(u/2)+u := by (om955)
-  have f13 : 0 ≤ 1+(2)*(u/2)+(-u) := by (om955)
-  have f14 : 0 ≤ 1+(2)*(a/2)+(-a) := by (om955)
-  have f15 : 0 ≤ 1+(-(g/8))+(2)*(g/16) := by (om955 gd)
-  have f16 : 0 ≤ (-8)+g := by (om955 ge gd)
-  have f17 : 0 ≤ (-1)+(g/8) := by (om955 ge gd)
-  have f18 : 0 ≤ (-z) := by (om955 zz)
+  have f0 : 0 ≤ i := by clear * - ii;omega
+  have f1 : 0 ≤ b := by clear * - bn;omega
+  have f2 : 0 ≤ (-b)+i := by clear * - bi;omega
+  have f3 : 0 ≤ v := by clear * - vn;omega
+  have f4 : 0 ≤ 1+(-i)+(-v) := by clear * - iv;omega
+  have f5 : 0 ≤ e := by clear * - en;omega
+  have f6 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+  have f7 : 0 ≤ a := by clear * - an;omega
+  have f8 : 0 ≤ z := by clear * - zn;omega
+  have f9 : 0 ≤ (8)*(g/8)+(-g) := by clear * - gd;omega
+  have f10 : 0 ≤ (-k)+r+(4)*u+(-w)+(-z) := by clear * - ord;omega
+  have f11 : 0 ≤ k+(-r)+(-4)*u+w+z := by clear * - ord;omega
+  have f12 : 0 ≤ (-2)*(u/2)+u := by clear * - ;omega
+  have f13 : 0 ≤ 1+(2)*(u/2)+(-u) := by clear * - ;omega
+  have f14 : 0 ≤ 1+(2)*(a/2)+(-a) := by clear * - ;omega
+  have f15 : 0 ≤ 1+(-(g/8))+(2)*(g/16) := by clear * - gd;omega
+  have f16 : 0 ≤ (-8)+g := by clear * - ge gd;omega
+  have f17 : 0 ≤ (-1)+(g/8) := by clear * - ge gd;omega
+  have f18 : 0 ≤ (-z) := by clear * - zz;omega
   have f19 : 0 ≤ e+(-v) := by clear * - ve iv ii en vn;first | omega | (by_contra! tmp;have a0:=ve (by omega);omega)
-  have f20 : 0 ≤ (-g)+r := by (om955 far)
-  have f21 : (0 ≤ i+r+(-w) ∨ 0 ≤ a+(2)*g+(-r)+(-w)) := by (om955 far)
-  have f22 : 0 ≤ i+(2)*r+(-w) := by (om955 far)
+  have f20 : 0 ≤ (-g)+r := by clear * - far;omega
+  have f21 : (0 ≤ i+r+(-w) ∨ 0 ≤ a+(2)*g+(-r)+(-w)) := by clear * - far;omega
+  have f22 : 0 ≤ i+(2)*r+(-w) := by clear * - far;omega
   have f23 : (0 ≤ 7+(-g) ∨ (0 ≤ (-9)+g ∨ (0 ≤ 7+(-r) ∨ 0 ≤ 4+i+r+(-w)))) := by clear * - limit;first | omega | (by_contra! tmp;have a0:=limit (by omega) (by omega);omega)
-  have f24 : 0 ≤ cr := by (om955 crn)
-  have f25 : 0 ≤ mark := by (om955 markn)
-  have f26 : 0 ≤ out := by (om955 outn)
-  have f27 : 0 ≤ (-1)+(-8)*(a/2)+(-96)*(g/16)+(8)*b+(-11)*cr+(-7)*e+(-30)*i+(-14)*k+(-4)*mark+(-9)*out+(-6)*r+(17)*v+(13)*w := by (om955 bad ge)
-  have f28 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := by (om955)
-  have f29 : (0 ≤ (-(u/2)) ∨ 0 ≤ (-1)+(u/2)) := by (om955)
-  have f30 : (0 ≤ 1+(-(g/8)) ∨ 0 ≤ (-2)+(g/8)) := by (om955)
-  have f31 : (0 ≤ 2+(-u) ∨ 0 ≤ (-3)+u) := by (om955)
-  have f32 : (0 ≤ 10+(-w) ∨ 0 ≤ (-11)+w) := by (om955)
-  have f33 : (0 ≤ 1+(-(a/2)) ∨ 0 ≤ (-2)+(a/2)) := by (om955)
-  have f34 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := by (om955)
+  have f24 : 0 ≤ cr := by clear * - crn;omega
+  have f25 : 0 ≤ mark := by clear * - markn;omega
+  have f26 : 0 ≤ out := by clear * - outn;omega
+  have f27 : 0 ≤ (-1)+(-8)*(a/2)+(-96)*(g/16)+(8)*b+(-11)*cr+(-7)*e+(-30)*i+(-14)*k+(-4)*mark+(-9)*out+(-6)*r+(17)*v+(13)*w := by clear * - bad ge;omega
+  have f28 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := by clear * - ;omega
+  have f29 : (0 ≤ (-(u/2)) ∨ 0 ≤ (-1)+(u/2)) := by clear * - ;omega
+  have f30 : (0 ≤ 1+(-(g/8)) ∨ 0 ≤ (-2)+(g/8)) := by clear * - ;omega
+  have f31 : (0 ≤ 2+(-u) ∨ 0 ≤ (-3)+u) := by clear * - ;omega
+  have f32 : (0 ≤ 10+(-w) ∨ 0 ≤ (-11)+w) := by clear * - ;omega
+  have f33 : (0 ≤ 1+(-(a/2)) ∨ 0 ≤ (-2)+(a/2)) := by clear * - ;omega
+  have f34 : (0 ≤ (-i) ∨ 0 ≤ (-1)+i) := by clear * - ;omega
   exact certe8doB (pZB 9 (pZB 4 (pZB 2 (pZB 1 (pZL (a/2)) (pZL (g/8))) (pZB 3 (pZL (g/16)) (pZL (u/2)))) (pZB 6 (pZB 5 (pZL a) (pZL b)) (pZB 7 (pZL cr) (pZB 8 (pZL e) (pZL g))))) (pZB 13 (pZB 11 (pZB 10 (pZL i) (pZL k)) (pZB 12 (pZL mark) (pZL out))) (pZB 15 (pZB 14 (pZL r) (pZL u)) (pZB 16 (pZL v) (pZB 17 (pZL w) (pZL z)))))) ⟨⟨⟨⟨⟨f0,f1⟩,⟨f2,f3⟩⟩,⟨⟨f4,f5⟩,⟨f6,f7⟩⟩⟩,⟨⟨⟨f8,f9⟩,⟨f10,f11⟩⟩,⟨⟨f12,f13⟩,⟨f14,⟨f15,f16⟩⟩⟩⟩⟩,⟨⟨⟨⟨f17,f18⟩,⟨f19,f20⟩⟩,⟨⟨f21,f22⟩,⟨f23,⟨f24,f25⟩⟩⟩⟩,⟨⟨⟨f26,f27⟩,⟨f28,f29⟩⟩,⟨⟨f30,f31⟩,⟨f32,⟨f33,f34⟩⟩⟩⟩⟩⟩
  ·simp only [if_pos (show 0<g by omega)] at bad
-  have f0 : 0 ≤ i := by (om955 ii)
-  have f1 : 0 ≤ b := by (om955 bn)
-  have f2 : 0 ≤ v := by (om955 vn)
-  have f3 : 0 ≤ e := by (om955 en)
-  have f4 : 0 ≤ r := by (om955 rn)
-  have f5 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by (om955 so)
-  have f6 : 0 ≤ a := by (om955 an)
-  have f7 : 0 ≤ z := by (om955 zn)
-  have f8 : 0 ≤ (8)*(g/8)+(-g) := by (om955 gd)
-  have f9 : 0 ≤ (-k)+r+(4)*u+(-w)+(-z) := by (om955 ord)
-  have f10 : 0 ≤ 1+(2)*(a/2)+(-a) := by (om955)
-  have f11 : 0 ≤ 1+(-(g/8))+(2)*(g/16) := by (om955 gd)
-  have f12 : 0 ≤ (-8)+g := by (om955 ge gd)
-  have f13 : 0 ≤ (-u) := by (om955 near)
-  have f14 : 0 ≤ cr := by (om955 crn)
-  have f15 : 0 ≤ mark := by (om955 markn)
-  have f16 : 0 ≤ out := by (om955 outn)
-  have f17 : 0 ≤ (-1)+(-8)*(a/2)+(-96)*(g/16)+(8)*b+(-11)*cr+(-7)*e+(-30)*i+(-14)*k+(-4)*mark+(-9)*out+(-6)*r+(17)*v+(13)*w := by (om955 bad ge)
-  have f18 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := by (om955)
+  have f0 : 0 ≤ i := by clear * - ii;omega
+  have f1 : 0 ≤ b := by clear * - bn;omega
+  have f2 : 0 ≤ v := by clear * - vn;omega
+  have f3 : 0 ≤ e := by clear * - en;omega
+  have f4 : 0 ≤ r := by clear * - rn;omega
+  have f5 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+  have f6 : 0 ≤ a := by clear * - an;omega
+  have f7 : 0 ≤ z := by clear * - zn;omega
+  have f8 : 0 ≤ (8)*(g/8)+(-g) := by clear * - gd;omega
+  have f9 : 0 ≤ (-k)+r+(4)*u+(-w)+(-z) := by clear * - ord;omega
+  have f10 : 0 ≤ 1+(2)*(a/2)+(-a) := by clear * - ;omega
+  have f11 : 0 ≤ 1+(-(g/8))+(2)*(g/16) := by clear * - gd;omega
+  have f12 : 0 ≤ (-8)+g := by clear * - ge gd;omega
+  have f13 : 0 ≤ (-u) := by clear * - near;omega
+  have f14 : 0 ≤ cr := by clear * - crn;omega
+  have f15 : 0 ≤ mark := by clear * - markn;omega
+  have f16 : 0 ≤ out := by clear * - outn;omega
+  have f17 : 0 ≤ (-1)+(-8)*(a/2)+(-96)*(g/16)+(8)*b+(-11)*cr+(-7)*e+(-30)*i+(-14)*k+(-4)*mark+(-9)*out+(-6)*r+(17)*v+(13)*w := by clear * - bad ge;omega
+  have f18 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := by clear * - ;omega
   exact certe8doT (pZB 8 (pZB 4 (pZB 2 (pZB 1 (pZL (a/2)) (pZL (g/8))) (pZB 3 (pZL (g/16)) (pZL a))) (pZB 6 (pZB 5 (pZL b) (pZL cr)) (pZB 7 (pZL e) (pZL g)))) (pZB 12 (pZB 10 (pZB 9 (pZL i) (pZL k)) (pZB 11 (pZL mark) (pZL out))) (pZB 14 (pZB 13 (pZL r) (pZL u)) (pZB 15 (pZL v) (pZB 16 (pZL w) (pZL z)))))) ⟨⟨⟨⟨f0,f1⟩,⟨f2,f3⟩⟩,⟨⟨f4,f5⟩,⟨f6,⟨f7,f8⟩⟩⟩⟩,⟨⟨⟨f9,f10⟩,⟨f11,⟨f12,f13⟩⟩⟩,⟨⟨f14,f15⟩,⟨f16,⟨f17,f18⟩⟩⟩⟩⟩
  ·simp only [if_pos (show 0<g by omega)] at bad
-  have f0 : 0 ≤ i := by (om955 ii)
-  have f1 : 0 ≤ b := by (om955 bn)
-  have f2 : 0 ≤ (-b)+i := by (om955 bi)
-  have f3 : 0 ≤ v := by (om955 vn)
-  have f4 : 0 ≤ 1+(-i)+(-v) := by (om955 iv)
-  have f5 : 0 ≤ 1+(-e) := by (om955 eu)
-  have f6 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by (om955 er)
-  have f7 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by (om955 er)
-  have f8 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by (om955 so)
-  have f9 : 0 ≤ a := by (om955 an)
-  have f10 : 0 ≤ z := by (om955 zn)
-  have f11 : 0 ≤ (8)*(g/8)+(-g) := by (om955 gd)
-  have f12 : 0 ≤ (-k)+r+(4)*u+(-w)+(-z) := by (om955 ord)
-  have f13 : 0 ≤ k+(-r)+(-4)*u+w+z := by (om955 ord)
-  have f14 : 0 ≤ (-2)*(u/2)+u := by (om955)
-  have f15 : 0 ≤ 1+(2)*(u/2)+(-u) := by (om955)
-  have f16 : 0 ≤ (-2)*(a/2)+a := by (om955)
-  have f17 : 0 ≤ 1+(2)*(a/2)+(-a) := by (om955)
-  have f18 : 0 ≤ 1+(-(g/8))+(2)*(g/16) := by (om955 gd)
-  have f19 : 0 ≤ (-8)+g := by (om955 ge gd)
-  have f20 : 0 ≤ (-z) := by (om955 zz)
+  have f0 : 0 ≤ i := by clear * - ii;omega
+  have f1 : 0 ≤ b := by clear * - bn;omega
+  have f2 : 0 ≤ (-b)+i := by clear * - bi;omega
+  have f3 : 0 ≤ v := by clear * - vn;omega
+  have f4 : 0 ≤ 1+(-i)+(-v) := by clear * - iv;omega
+  have f5 : 0 ≤ 1+(-e) := by clear * - eu;omega
+  have f6 : 0 ≤ (-2)*((r-e)/2)+(-e)+r := by clear * - er;omega
+  have f7 : 0 ≤ (2)*((r-e)/2)+e+(-r) := by clear * - er;omega
+  have f8 : 0 ≤ (-b)+(3)*i+(2)*k+(-4)*v+(-w) := by clear * - so;omega
+  have f9 : 0 ≤ a := by clear * - an;omega
+  have f10 : 0 ≤ z := by clear * - zn;omega
+  have f11 : 0 ≤ (8)*(g/8)+(-g) := by clear * - gd;omega
+  have f12 : 0 ≤ (-k)+r+(4)*u+(-w)+(-z) := by clear * - ord;omega
+  have f13 : 0 ≤ k+(-r)+(-4)*u+w+z := by clear * - ord;omega
+  have f14 : 0 ≤ (-2)*(u/2)+u := by clear * - ;omega
+  have f15 : 0 ≤ 1+(2)*(u/2)+(-u) := by clear * - ;omega
+  have f16 : 0 ≤ (-2)*(a/2)+a := by clear * - ;omega
+  have f17 : 0 ≤ 1+(2)*(a/2)+(-a) := by clear * - ;omega
+  have f18 : 0 ≤ 1+(-(g/8))+(2)*(g/16) := by clear * - gd;omega
+  have f19 : 0 ≤ (-8)+g := by clear * - ge gd;omega
+  have f20 : 0 ≤ (-z) := by clear * - zz;omega
   have f21 : 0 ≤ e+(-v) := by clear * - ve iv ii en vn;first | omega | (by_contra! tmp;have a0:=ve (by omega);omega)
-  have f22 : 0 ≤ (-a)+(-2)*g+r+w := by (om955 high)
-  have f23 : 0 ≤ a+(2)*g+(-r)+(-w) := by (om955 high)
-  have f24 : 0 ≤ i+(2)*r+(-4)*v+(-w) := by (om955 high)
-  have f25 : 0 ≤ 2+(-2)*e+(4)*g+(5)*i+(4)*r+(-5)*w := by (om955 high)
-  have f26 : 0 ≤ (-4)*((e-u)/4)+e+(-u) := by (om955)
-  have f27 : 0 ≤ 3+(4)*((e-u)/4)+(-e)+u := by (om955)
+  have f22 : 0 ≤ (-a)+(-2)*g+r+w := by clear * - high;omega
+  have f23 : 0 ≤ a+(2)*g+(-r)+(-w) := by clear * - high;omega
+  have f24 : 0 ≤ i+(2)*r+(-4)*v+(-w) := by clear * - high;omega
+  have f25 : 0 ≤ 2+(-2)*e+(4)*g+(5)*i+(4)*r+(-5)*w := by clear * - high;omega
+  have f26 : 0 ≤ (-4)*((e-u)/4)+e+(-u) := by clear * - ;omega
+  have f27 : 0 ≤ 3+(4)*((e-u)/4)+(-e)+u := by clear * - ;omega
   have f28 : (0 ≤ (-g) ∨ 0 ≤ e+(-i)) := by clear * - ni;first | omega | (by_contra! tmp;have a0:=ni (by omega);omega)
   have f29 : (0 ≤ 7+(-g) ∨ (0 ≤ (-9)+g ∨ (0 ≤ 7+(-r) ∨ 0 ≤ 4+i+r+(-w)))) := by clear * - limit;first | omega | (by_contra! tmp;have a0:=limit (by omega) (by omega);omega)
-  have f30 : 0 ≤ cr := by (om955 crn)
+  have f30 : 0 ≤ cr := by clear * - crn;omega
   have f31 : (0 ≤ (-g) ∨ (0 ≤ (-e) ∨ (0 ≤ (-2)+e ∨ (0 ≤ (-a) ∨ (0 ≤ (-1)+(-i) ∨ (0 ≤ (-1)+i ∨ (0 ≤ (-1)+(-v) ∨ (0 ≤ (-1)+v ∨ 0 ≤ (-1)+cr)))))))) := by clear * - cre;first | omega | (by_contra! tmp;have a0:=cre (by omega) (by omega) (by omega) (by omega) (by omega);omega)
-  have f32 : 0 ≤ mark := by (om955 markn)
-  have f33 : 0 ≤ out := by (om955 outn)
+  have f32 : 0 ≤ mark := by clear * - markn;omega
+  have f33 : 0 ≤ out := by clear * - outn;omega
   have f34 : (0 ≤ 6+(-k) ∨ (0 ≤ (-8)+k ∨ (0 ≤ 5+(-r) ∨ (0 ≤ (-7)+r ∨ (0 ≤ (-1)+(-e) ∨ (0 ≤ (-1)+e ∨ (0 ≤ 7+(-g) ∨ (0 ≤ (-9)+g ∨ (0 ≤ (-a) ∨ (0 ≤ (-2)+a ∨ 0 ≤ (-1)+out)))))))))) := by clear * - ou1;first | omega | (by_contra! tmp;have a0:=ou1 (by omega) (by omega) (by omega) (by omega) (by omega);omega)
-  have f35 : 0 ≤ (-1)+(-8)*(a/2)+(-96)*(g/16)+(8)*b+(-11)*cr+(-7)*e+(-30)*i+(-14)*k+(-4)*mark+(-9)*out+(-6)*r+(17)*v+(13)*w := by (om955 bad ge)
-  have f36 : (0 ≤ (-1)+(-((e-u)/4)) ∨ 0 ≤ ((e-u)/4)) := by (om955)
-  have f37 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := by (om955)
-  have f38 : (0 ≤ (-(u/2)) ∨ 0 ≤ (-1)+(u/2)) := by (om955)
-  have f39 : (0 ≤ 5+(-r) ∨ 0 ≤ (-6)+r) := by (om955)
-  have f40 : (0 ≤ 2+(-u) ∨ 0 ≤ (-3)+u) := by (om955)
-  have f41 : (0 ≤ 2+(-((r-e)/2)) ∨ 0 ≤ (-3)+((r-e)/2)) := by (om955)
-  have f42 : (0 ≤ (-(g/16)) ∨ 0 ≤ (-1)+(g/16)) := by (om955)
-  have f43 : (0 ≤ 9+(-w) ∨ 0 ≤ (-10)+w) := by (om955)
-  have f44 : (0 ≤ 5+(-k) ∨ 0 ≤ (-6)+k) := by (om955)
-  have f45 : (0 ≤ 7+(-((r-e)/2))+(-e)+(-2)*u+v ∨ 0 ≤ (-8)+((r-e)/2)+e+(2)*u+(-v)) := by (om955)
-  have f46 : (0 ≤ (-cr) ∨ 0 ≤ (-1)+cr) := by (om955)
-  have f47 : (0 ≤ 1+(-a) ∨ 0 ≤ (-2)+a) := by (om955)
-  have f48 : (0 ≤ 4+(-k) ∨ 0 ≤ (-5)+k) := by (om955)
-  have f49 : (0 ≤ (-(a/2)) ∨ 0 ≤ (-1)+(a/2)) := by (om955)
-  have f50 : (0 ≤ 11+(-w) ∨ 0 ≤ (-12)+w) := by (om955)
-  have f51 : (0 ≤ 3+(-u) ∨ 0 ≤ (-4)+u) := by (om955)
-  have f52 : (0 ≤ 6+(-k) ∨ 0 ≤ (-7)+k) := by (om955)
-  have f53 : (0 ≤ 9+(-((r-e)/2))+(-e)+(-2)*u ∨ 0 ≤ (-10)+((r-e)/2)+e+(2)*u) := by (om955)
-  have f54 : (0 ≤ (-4)+(-(a/2))+(-g)+r+(2)*u ∨ 0 ≤ 3+(a/2)+g+(-r)+(-2)*u) := by (om955)
-  have f55 : (0 ≤ 32+(-w) ∨ 0 ≤ (-33)+w) := by (om955)
-  have f56 : (0 ≤ 16+(-k) ∨ 0 ≤ (-17)+k) := by (om955)
+  have f35 : 0 ≤ (-1)+(-8)*(a/2)+(-96)*(g/16)+(8)*b+(-11)*cr+(-7)*e+(-30)*i+(-14)*k+(-4)*mark+(-9)*out+(-6)*r+(17)*v+(13)*w := by clear * - bad ge;omega
+  have f36 : (0 ≤ (-1)+(-((e-u)/4)) ∨ 0 ≤ ((e-u)/4)) := by clear * - ;omega
+  have f37 : (0 ≤ (-1)+(-(a/2)) ∨ 0 ≤ (a/2)) := by clear * - ;omega
+  have f38 : (0 ≤ (-(u/2)) ∨ 0 ≤ (-1)+(u/2)) := by clear * - ;omega
+  have f39 : (0 ≤ 5+(-r) ∨ 0 ≤ (-6)+r) := by clear * - ;omega
+  have f40 : (0 ≤ 2+(-u) ∨ 0 ≤ (-3)+u) := by clear * - ;omega
+  have f41 : (0 ≤ 2+(-((r-e)/2)) ∨ 0 ≤ (-3)+((r-e)/2)) := by clear * - ;omega
+  have f42 : (0 ≤ (-(g/16)) ∨ 0 ≤ (-1)+(g/16)) := by clear * - ;omega
+  have f43 : (0 ≤ 9+(-w) ∨ 0 ≤ (-10)+w) := by clear * - ;omega
+  have f44 : (0 ≤ 5+(-k) ∨ 0 ≤ (-6)+k) := by clear * - ;omega
+  have f45 : (0 ≤ 7+(-((r-e)/2))+(-e)+(-2)*u+v ∨ 0 ≤ (-8)+((r-e)/2)+e+(2)*u+(-v)) := by clear * - ;omega
+  have f46 : (0 ≤ (-cr) ∨ 0 ≤ (-1)+cr) := by clear * - ;omega
+  have f47 : (0 ≤ 1+(-a) ∨ 0 ≤ (-2)+a) := by clear * - ;omega
+  have f48 : (0 ≤ 4+(-k) ∨ 0 ≤ (-5)+k) := by clear * - ;omega
+  have f49 : (0 ≤ (-(a/2)) ∨ 0 ≤ (-1)+(a/2)) := by clear * - ;omega
+  have f50 : (0 ≤ 11+(-w) ∨ 0 ≤ (-12)+w) := by clear * - ;omega
+  have f51 : (0 ≤ 3+(-u) ∨ 0 ≤ (-4)+u) := by clear * - ;omega
+  have f52 : (0 ≤ 6+(-k) ∨ 0 ≤ (-7)+k) := by clear * - ;omega
+  have f53 : (0 ≤ 9+(-((r-e)/2))+(-e)+(-2)*u ∨ 0 ≤ (-10)+((r-e)/2)+e+(2)*u) := by clear * - ;omega
+  have f54 : (0 ≤ (-4)+(-(a/2))+(-g)+r+(2)*u ∨ 0 ≤ 3+(a/2)+g+(-r)+(-2)*u) := by clear * - ;omega
+  have f55 : (0 ≤ 32+(-w) ∨ 0 ≤ (-33)+w) := by clear * - ;omega
+  have f56 : (0 ≤ 16+(-k) ∨ 0 ≤ (-17)+k) := by clear * - ;omega
   exact certe8doL (pZB 10 (pZB 5 (pZB 2 (pZB 1 (pZL (a/2)) (pZL (g/8))) (pZB 3 (pZL (g/16)) (pZB 4 (pZL ((r-e)/2)) (pZL ((e-u)/4))))) (pZB 7 (pZB 6 (pZL (u/2)) (pZL a)) (pZB 8 (pZL b) (pZB 9 (pZL cr) (pZL e))))) (pZB 15 (pZB 12 (pZB 11 (pZL g) (pZL i)) (pZB 13 (pZL k) (pZB 14 (pZL mark) (pZL out)))) (pZB 17 (pZB 16 (pZL r) (pZL u)) (pZB 18 (pZL v) (pZB 19 (pZL w) (pZL z)))))) ⟨⟨⟨⟨⟨f0,⟨f1,f2⟩⟩,⟨⟨f3,f4⟩,⟨f5,f6⟩⟩⟩,⟨⟨f7,⟨f8,f9⟩⟩,⟨⟨f10,f11⟩,⟨f12,f13⟩⟩⟩⟩,⟨⟨⟨f14,⟨f15,f16⟩⟩,⟨⟨f17,f18⟩,⟨f19,f20⟩⟩⟩,⟨⟨f21,⟨f22,f23⟩⟩,⟨⟨f24,f25⟩,⟨f26,f27⟩⟩⟩⟩⟩,⟨⟨⟨⟨f28,⟨f29,f30⟩⟩,⟨⟨f31,f32⟩,⟨f33,f34⟩⟩⟩,⟨⟨f35,⟨f36,f37⟩⟩,⟨⟨f38,f39⟩,⟨f40,f41⟩⟩⟩⟩,⟨⟨⟨f42,⟨f43,f44⟩⟩,⟨⟨f45,f46⟩,⟨f47,f48⟩⟩⟩,⟨⟨⟨f49,f50⟩,⟨f51,f52⟩⟩,⟨⟨f53,f54⟩,⟨f55,f56⟩⟩⟩⟩⟩⟩
+end ProximityPrize.SubmissionBinaryLower.T60
+
+set_option Elab.async false
+set_option linter.all false
+set_option maxHeartbeats 110000000
+set_option maxRecDepth 8000
+namespace ProximityPrize.SubmissionBinaryLower.T60
+open ugh
+variable {i b v k r e w g a z u n D M cr mark pure out fer sy ch:ℤ}
+theorem R75x189
+ (ft:EFrame false 3 2 i b v k r e w g a z u n D)
+ (mid:Middle69 i v k r e w g a)
+ (limit:g=8 → 8 ≤ r → w ≤ r+4+i)
+ (mm:Mid72 i k r e w g a M)
+ (crn:0 ≤ cr)
+ (cre:0<g → e=1 → 0<a → i=0 → v=0 → 1 ≤ cr)
+ (markn:0 ≤ mark)
+ (puren:0 ≤ pure)
+ (outn:0 ≤ out)
+ (ma1:b=1 → k=6 → r=7 → w=13 → g=8 → a=4 → 1 ≤ mark)
+ (pu1:i=0 → v=0 → k=7 → r=7 → e=1 → w=12 → g=8 → a=3 → 1 ≤ pure)
+ (ou1:k=7 → r=6 → e=0 → g=8 → a=1 → 1 ≤ out)
+ (fct:a+M=2*fer+sy)
+ (ferLo:-i ≤ fer)
+ (ferPar:fer%2=e)
+ (ferHi:fer ≤ r)
+ (syLo:0 ≤ sy)
+ (syHi:sy ≤ 1)
+ (sy0:fer<r → 0<g → e=0 → r<2*g → sy=0)
+ (sy1:fer<r → 0<g → e=1 → r<2*g+i-1 → sy=1)
+ (contact1:min (M+w+fer-a-g+((r-fer)/2-((r-fer)/2)%2)) (2*r-e-a) ≤ ch)
+ (contact2:M-(M-w)%2 ≤ ch)  (sp:2*w ≤ r+2*i ∨ w+e ≤ r+g+i) (pol:g=0 → w ≤ 0 ∨ 1 ≤ i ∨ 2 ≤ a) (src:g=0 → e=1 → i+v=0) (ni:0<g → i ≤ e) (vm:v=1 → a=1 ∧ 2 ≤ M) :
+ 0 ≤ (1000009)*i+(-387640)*b+(-360789)*v+(370936)*k+(121473)*r+(-43360)*e+(-312004)*w+(-101)*g+(44984)*(a-a%2)+(103)*(4*D)+(121310)*(g-g%16)+(396578)*cr+(316209)*mark+(13869)*out+(10455)*ch := by
+ obtain ⟨⟨ii,bi,bn,vn,iv,en,eu,er,rn,ki,so⟩,an,zn,gd,zd,ord,lo,cs⟩ := ft
+ obtain ⟨sh,mth,msm,ml⟩ := mid
+ norm_num at cs ord gd zd
+ have mn := mm.raw
+ have mo := mm.odd
+ have mt3 := mm.third
+ have mev := mm.even
+ have mze := mm.zero
+
+ by_contra! bad
+ rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,far|near|high⟩
+ ·have mt := mth g0
+  have mz:¬(r=1 ∧ w=1) := fun p=>msm g0 p.1 p.2
+  have rr0:0 ≤ i := by clear * - ii;omega
+  have rr2:b ≤ i := by clear * - bi;omega
+  have rr3:0 ≤ v := by clear * - vn;omega
+  have rr6:e ≤ 1 := by clear * - eu;omega
+  have rr7:0 ≤ r := by clear * - rn;omega
+  have rr8:0 ≤ k+i := by clear * - ki;omega
+  have rr9:4*v-3*i+b ≤ 2*k-w := by clear * - so;omega
+  have rr10:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e := by clear * - er;omega
+  have rr11:0 ≤ a := by clear * - an;omega
+  have rr14:4*(u-z/4) ≤ k-r+w ∧ k-r+w ≤ 4*(u-z/4) := by clear * - ord zd;omega
+  have rr16:2*((u-z/4)/2)-(u-z/4) ≤ D := by clear * - lo zd;omega
+  have rr17:2*((u-z/4)/2) ≤ (u-z/4) ∧ (u-z/4) ≤ 2*((u-z/4)/2)+1 := by clear * - ii zd;omega
+  have rr18:a+2*g-2*w ≤ k ∨ r-2*w ≤ 2*k := by clear * - sh;omega
+  have rr20:0 ≤ g ∧ g ≤ 0 := by clear * - g0;omega
+  have rr21:w ≤ r+i := by clear * - wi;omega
+  have rr23:v ≤ 0 ∨ 2 ≤ r ∧ w ≤ 0 := by clear * - z3 vn ii iv;omega
+  have rr25:r-k-w ≤ 4*D ∨ k-r+w ≤ 4*D := by clear * - zl;omega
+  have rr28:2*w ≤ r+2*i ∨ w+e ≤ r+g+i := by clear * - sp;omega
+  have rr30:16*(g/16) ≤ g ∧ g ≤ 16*(g/16)+8 := by clear * - gd;omega
+  have rr31:2*(a/2) ≤ a ∧ a ≤ 2*(a/2)+1 := by clear * - an;omega
+  have rr32:0 ≤ cr := by clear * - crn;omega
+  have rr33:0 ≤ mark := by clear * - markn;omega
+  have rr35:0 ≤ out := by clear * - outn zd;omega
+  have rr36:w ≤ 0 ∨ 1 ≤ i ∨ 2 ≤ a := by clear * - pol g0;omega
+  have rr37:e ≤ 0 ∨ i+v ≤ 0 := by clear * - src g0 eu;omega
+  have rr38:0 ≤ M+i := by clear * - mn;omega
+  have rr39:0 ≤ fer+i := by clear * - ferLo;omega
+  have rr40:fer ≤ r := by clear * - ferHi;omega
+  have rr41:fer+2*((r-fer)/2) ≤ r ∧ r ≤ fer+2*((r-fer)/2) := by clear * - ferPar er;omega
+  have rr43:sy ≤ 1 := by clear * - syHi;omega
+  have rr44:a+M ≤ 2*fer+sy ∧ 2*fer+sy ≤ a+M := by clear * - fct;omega
+  have rr45:2*((M-w)/2) ≤ M-w ∧ M-w ≤ 2*((M-w)/2)+1 ∧ w+2*((M-w)/2) ≤ ch := by clear * - contact2;omega
+  have rr46:2*(((r-fer)/2)/2) ≤ ((r-fer)/2) ∧ ((r-fer)/2) ≤ 2*(((r-fer)/2)/2)+1 := by clear * - contact1;omega
+  have rr47:M+w+fer-a-g+2*(((r-fer)/2)/2) ≤ ch ∨ 2*r-e-a ≤ ch := by clear * - contact1;omega
+  have rr49:1+(1000009)*i+(-387640)*b+(-360789)*v+(370936)*k+(121473)*r+(-43360)*e+(-312004)*w+(-101)*g+(44984)*(2*(a/2))+(103)*(4*D)+(121310)*(16*(g/16))+(396578)*cr+(316209)*mark+(13869)*out+(10455)*ch ≤ 0 := by clear * - bad g0 zd;omega
+  obtain rr18|rr18 := rr18
+  ·obtain rr25|rr25 := rr25
+   ·obtain rr37|rr37 := rr37
+    ·obtain rr47|rr47 := rr47
+     ·obtain hh6|hh6 := lt_or_ge (g/16) (0:ℤ)
+      ·linarith only[hh6,rr20,rr30]
+      ·obtain rr36|rr36|rr36 := rr36
+       ·obtain rr23|rr23 := rr23
+        ·obtain hh9|hh9 := lt_or_ge i (1:ℤ)
+         ·obtain hh10|hh10 := lt_or_ge (a/2) (0:ℤ)
+          ·linarith only[hh10,rr11,rr31]
+          ·obtain hh12|hh12 := lt_or_ge ((M-w)/2) (0:ℤ)
+           ·linarith only[hh12,hh9,rr36,rr38,rr45]
+           ·linarith only[hh10,hh12,hh6,rr0,rr2,rr20,rr21,rr25,rr32,rr33,rr35,rr36,rr37,rr45,rr49,rr8,rr9]
+         ·linarith only[hh6,hh9,rr11,rr18,rr2,rr20,rr23,rr25,rr31,rr32,rr33,rr35,rr36,rr37,rr38,rr45,rr49,rr7]
+        ·linarith only[hh6,rr0,rr11,rr2,rr20,rr23,rr25,rr31,rr32,rr33,rr35,rr36,rr37,rr38,rr39,rr41,rr46,rr47,rr49,rr8,rr9]
+       ·linarith only[hh6,rr11,rr2,rr20,rr21,rr25,rr3,rr31,rr32,rr33,rr35,rr36,rr37,rr38,rr39,rr41,rr46,rr47,rr49,rr7,rr9]
+       ·linarith only[hh6,rr0,rr2,rr20,rr21,rr25,rr3,rr31,rr32,rr33,rr35,rr36,rr37,rr38,rr41,rr43,rr44,rr45,rr46,rr47,rr49,rr9]
+     ·obtain hh6|hh6 := lt_or_ge (g/16) (0:ℤ)
+      ·linarith only[hh6,rr20,rr30]
+      ·obtain rr36|rr36|rr36 := rr36
+       ·obtain hh8|hh8 := lt_or_ge (a/2) (0:ℤ)
+        ·linarith only[hh8,rr11,rr31]
+        ·linarith only[hh6,hh8,rr0,rr18,rr2,rr20,rr21,rr25,rr32,rr33,rr35,rr36,rr37,rr47,rr49,rr8,rr9]
+       ·linarith only[hh6,rr11,rr2,rr20,rr21,rr25,rr3,rr31,rr32,rr33,rr35,rr36,rr37,rr47,rr49,rr7,rr9]
+       ·linarith only[hh6,rr0,rr18,rr2,rr20,rr21,rr25,rr3,rr31,rr32,rr33,rr35,rr36,rr37,rr47,rr49,rr9]
+    ·obtain hh5|hh5 := lt_or_ge (g/16) (0:ℤ)
+     ·linarith only[hh5,rr20,rr30]
+     ·obtain hh6|hh6 := lt_or_ge ((r-e)/2) (0:ℤ)
+      ·linarith only[hh6,rr10,rr6,rr7]
+      ·obtain rr47|rr47 := rr47
+       ·obtain hh8|hh8 := lt_or_ge (a/2) (0:ℤ)
+        ·linarith only[hh8,rr11,rr31]
+        ·obtain hh9|hh9 := lt_or_ge ((u-z/4)/2) (0:ℤ)
+         ·linarith only[hh5,hh8,hh9,rr0,rr14,rr17,rr18,rr2,rr20,rr25,rr3,rr32,rr33,rr35,rr38,rr39,rr41,rr46,rr47,rr49,rr6,rr8,rr9]
+         ·obtain hh10|hh10 := lt_or_ge ((M-w)/2) (0:ℤ)
+          ·obtain rr36|rr36|rr36 := rr36
+           ·linarith only[hh10,rr3,rr36,rr37,rr38,rr45]
+           ·linarith only[rr3,rr36,rr37]
+           ·obtain rr28|rr28 := rr28
+            ·linarith only[hh10,hh5,hh9,rr14,rr17,rr2,rr20,rr25,rr28,rr3,rr31,rr32,rr33,rr35,rr36,rr37,rr38,rr45,rr49,rr6]
+            ·linarith only[hh5,rr0,rr2,rr20,rr21,rr25,rr28,rr3,rr31,rr32,rr33,rr35,rr36,rr38,rr41,rr43,rr44,rr45,rr46,rr47,rr49,rr9]
+          ·obtain rr28|rr28 := rr28
+           ·linarith only[hh10,hh5,hh6,hh8,rr0,rr10,rr2,rr20,rr25,rr28,rr3,rr32,rr33,rr35,rr45,rr49,rr8,rr9]
+           ·linarith only[hh10,hh5,hh8,rr0,rr2,rr20,rr21,rr25,rr28,rr3,rr32,rr33,rr35,rr45,rr49,rr8,rr9]
+       ·obtain hh8|hh8 := lt_or_ge (a/2) (0:ℤ)
+        ·linarith only[hh8,rr11,rr31]
+        ·obtain rr28|rr28 := rr28
+         ·linarith only[hh5,hh6,hh8,rr0,rr10,rr18,rr2,rr20,rr25,rr28,rr3,rr32,rr33,rr35,rr47,rr49,rr8,rr9]
+         ·obtain rr36|rr36|rr36 := rr36
+          ·linarith only[hh5,hh8,rr0,rr18,rr2,rr20,rr21,rr25,rr28,rr32,rr33,rr35,rr36,rr47,rr49,rr8,rr9]
+          ·linarith only[rr3,rr36,rr37]
+          ·linarith only[hh5,rr0,rr18,rr2,rr20,rr21,rr25,rr28,rr3,rr31,rr32,rr33,rr35,rr36,rr47,rr49,rr9]
+   ·obtain rr37|rr37 := rr37
+    ·obtain rr47|rr47 := rr47
+     ·obtain hh6|hh6 := lt_or_ge (g/16) (0:ℤ)
+      ·linarith only[hh6,rr20,rr30]
+      ·obtain rr36|rr36|rr36 := rr36
+       ·obtain rr23|rr23 := rr23
+        ·obtain hh9|hh9 := lt_or_ge i (1:ℤ)
+         ·obtain hh10|hh10 := lt_or_ge (a/2) (0:ℤ)
+          ·linarith only[hh10,rr11,rr31]
+          ·obtain hh12|hh12 := lt_or_ge ((M-w)/2) (0:ℤ)
+           ·linarith only[hh12,hh9,rr36,rr38,rr45]
+           ·linarith only[hh10,hh12,hh6,rr0,rr2,rr20,rr21,rr25,rr32,rr33,rr35,rr36,rr37,rr45,rr49,rr8,rr9]
+         ·linarith only[hh6,hh9,rr11,rr18,rr2,rr20,rr23,rr25,rr31,rr32,rr33,rr35,rr36,rr37,rr38,rr45,rr49,rr7]
+        ·linarith only[hh6,rr0,rr11,rr2,rr20,rr23,rr25,rr31,rr32,rr33,rr35,rr36,rr37,rr38,rr39,rr41,rr46,rr47,rr49,rr8,rr9]
+       ·linarith only[hh6,rr11,rr2,rr20,rr21,rr25,rr3,rr31,rr32,rr33,rr35,rr36,rr37,rr38,rr39,rr41,rr46,rr47,rr49,rr7,rr9]
+       ·linarith only[hh6,rr0,rr2,rr20,rr21,rr25,rr3,rr31,rr32,rr33,rr35,rr36,rr37,rr38,rr41,rr43,rr44,rr45,rr46,rr47,rr49,rr9]
+     ·obtain hh6|hh6 := lt_or_ge (g/16) (0:ℤ)
+      ·linarith only[hh6,rr20,rr30]
+      ·obtain rr36|rr36|rr36 := rr36
+       ·obtain hh8|hh8 := lt_or_ge (a/2) (0:ℤ)
+        ·linarith only[hh8,rr11,rr31]
+        ·linarith only[hh6,hh8,rr0,rr18,rr2,rr20,rr21,rr25,rr32,rr33,rr35,rr36,rr37,rr47,rr49,rr8,rr9]
+       ·linarith only[hh6,rr11,rr2,rr20,rr21,rr25,rr3,rr31,rr32,rr33,rr35,rr36,rr37,rr47,rr49,rr7,rr9]
+       ·linarith only[hh6,rr0,rr18,rr2,rr20,rr21,rr25,rr3,rr31,rr32,rr33,rr35,rr36,rr37,rr47,rr49,rr9]
+    ·obtain hh5|hh5 := lt_or_ge (g/16) (0:ℤ)
+     ·linarith only[hh5,rr20,rr30]
+     ·obtain hh6|hh6 := lt_or_ge ((r-e)/2) (0:ℤ)
+      ·linarith only[hh6,rr10,rr6,rr7]
+      ·obtain rr47|rr47 := rr47
+       ·obtain hh8|hh8 := lt_or_ge (a/2) (0:ℤ)
+        ·linarith only[hh8,rr11,rr31]
+        ·obtain hh9|hh9 := lt_or_ge ((u-z/4)/2) (0:ℤ)
+         ·linarith only[hh5,hh8,hh9,rr0,rr14,rr17,rr18,rr2,rr20,rr25,rr3,rr32,rr33,rr35,rr38,rr39,rr41,rr46,rr47,rr49,rr6,rr8,rr9]
+         ·obtain hh10|hh10 := lt_or_ge ((M-w)/2) (0:ℤ)
+          ·obtain rr36|rr36|rr36 := rr36
+           ·linarith only[hh10,rr3,rr36,rr37,rr38,rr45]
+           ·linarith only[rr3,rr36,rr37]
+           ·obtain rr28|rr28 := rr28
+            ·linarith only[hh10,hh5,hh9,rr14,rr16,rr17,rr2,rr20,rr28,rr3,rr31,rr32,rr33,rr35,rr36,rr37,rr38,rr45,rr49,rr6]
+            ·linarith only[hh5,rr0,rr2,rr20,rr21,rr25,rr28,rr3,rr31,rr32,rr33,rr35,rr36,rr38,rr41,rr43,rr44,rr45,rr46,rr47,rr49,rr9]
+          ·obtain rr28|rr28 := rr28
+           ·linarith only[hh10,hh5,hh6,hh8,rr0,rr10,rr2,rr20,rr25,rr28,rr3,rr32,rr33,rr35,rr45,rr49,rr8,rr9]
+           ·linarith only[hh10,hh5,hh8,rr0,rr2,rr20,rr21,rr25,rr28,rr3,rr32,rr33,rr35,rr45,rr49,rr8,rr9]
+       ·obtain hh8|hh8 := lt_or_ge (a/2) (0:ℤ)
+        ·linarith only[hh8,rr11,rr31]
+        ·obtain rr28|rr28 := rr28
+         ·linarith only[hh5,hh6,hh8,rr0,rr10,rr18,rr2,rr20,rr25,rr28,rr3,rr32,rr33,rr35,rr47,rr49,rr8,rr9]
+         ·obtain rr36|rr36|rr36 := rr36
+          ·linarith only[hh5,hh8,rr0,rr18,rr2,rr20,rr21,rr25,rr28,rr32,rr33,rr35,rr36,rr47,rr49,rr8,rr9]
+          ·linarith only[rr3,rr36,rr37]
+          ·linarith only[hh5,rr0,rr18,rr2,rr20,rr21,rr25,rr28,rr3,rr31,rr32,rr33,rr35,rr36,rr47,rr49,rr9]
+  ·obtain rr25|rr25 := rr25
+   ·obtain rr37|rr37 := rr37
+    ·obtain rr47|rr47 := rr47
+     ·obtain hh6|hh6 := lt_or_ge (g/16) (0:ℤ)
+      ·linarith only[hh6,rr20,rr30]
+      ·obtain rr36|rr36|rr36 := rr36
+       ·obtain rr23|rr23 := rr23
+        ·obtain hh9|hh9 := lt_or_ge i (1:ℤ)
+         ·obtain hh10|hh10 := lt_or_ge (a/2) (0:ℤ)
+          ·linarith only[hh10,rr11,rr31]
+          ·obtain hh12|hh12 := lt_or_ge ((M-w)/2) (0:ℤ)
+           ·linarith only[hh12,hh9,rr36,rr38,rr45]
+           ·linarith only[hh10,hh12,hh6,rr0,rr2,rr20,rr21,rr25,rr32,rr33,rr35,rr36,rr37,rr45,rr49,rr8,rr9]
+         ·linarith only[hh6,hh9,rr11,rr18,rr2,rr20,rr23,rr25,rr31,rr32,rr33,rr35,rr36,rr37,rr38,rr45,rr49,rr7]
+        ·linarith only[hh6,rr0,rr11,rr18,rr2,rr20,rr23,rr25,rr31,rr32,rr33,rr35,rr36,rr37,rr38,rr39,rr41,rr46,rr47,rr49,rr9]
+       ·linarith only[hh6,rr11,rr2,rr20,rr21,rr25,rr3,rr31,rr32,rr33,rr35,rr36,rr37,rr38,rr39,rr41,rr46,rr47,rr49,rr7,rr9]
+       ·linarith only[hh6,rr0,rr2,rr20,rr21,rr25,rr3,rr31,rr32,rr33,rr35,rr36,rr37,rr38,rr41,rr43,rr44,rr45,rr46,rr47,rr49,rr9]
+     ·obtain hh6|hh6 := lt_or_ge (g/16) (0:ℤ)
+      ·linarith only[hh6,rr20,rr30]
+      ·obtain rr36|rr36|rr36 := rr36
+       ·obtain hh8|hh8 := lt_or_ge (a/2) (0:ℤ)
+        ·linarith only[hh8,rr11,rr31]
+        ·obtain hh11|hh11 := lt_or_ge ((M-w)/2) (0:ℤ)
+         ·linarith only[hh11,hh6,hh8,rr18,rr2,rr20,rr25,rr31,rr32,rr33,rr35,rr36,rr37,rr38,rr45,rr47,rr49,rr7,rr9]
+         ·linarith only[hh11,hh6,hh8,rr0,rr2,rr20,rr21,rr25,rr32,rr33,rr35,rr36,rr37,rr45,rr49,rr8,rr9]
+       ·linarith only[hh6,rr11,rr2,rr20,rr21,rr25,rr3,rr31,rr32,rr33,rr35,rr36,rr37,rr47,rr49,rr7,rr9]
+       ·linarith only[hh6,rr0,rr2,rr20,rr21,rr25,rr3,rr31,rr32,rr33,rr35,rr36,rr37,rr38,rr45,rr47,rr49,rr9]
+    ·obtain hh5|hh5 := lt_or_ge (g/16) (0:ℤ)
+     ·linarith only[hh5,rr20,rr30]
+     ·obtain hh6|hh6 := lt_or_ge ((r-e)/2) (0:ℤ)
+      ·linarith only[hh6,rr10,rr6,rr7]
+      ·obtain rr47|rr47 := rr47
+       ·obtain hh8|hh8 := lt_or_ge (a/2) (0:ℤ)
+        ·linarith only[hh8,rr11,rr31]
+        ·obtain hh9|hh9 := lt_or_ge ((u-z/4)/2) (0:ℤ)
+         ·linarith only[hh5,hh8,hh9,rr0,rr14,rr17,rr18,rr2,rr20,rr25,rr3,rr31,rr32,rr33,rr35,rr38,rr39,rr41,rr46,rr47,rr49,rr6,rr9]
+         ·obtain hh10|hh10 := lt_or_ge ((M-w)/2) (0:ℤ)
+          ·obtain rr36|rr36|rr36 := rr36
+           ·linarith only[hh10,rr3,rr36,rr37,rr38,rr45]
+           ·linarith only[rr3,rr36,rr37]
+           ·obtain rr28|rr28 := rr28
+            ·linarith only[hh10,hh5,hh9,rr14,rr17,rr2,rr20,rr25,rr28,rr3,rr31,rr32,rr33,rr35,rr36,rr37,rr38,rr45,rr49,rr6]
+            ·linarith only[hh5,rr0,rr2,rr20,rr21,rr25,rr28,rr3,rr31,rr32,rr33,rr35,rr36,rr38,rr41,rr43,rr44,rr45,rr46,rr47,rr49,rr9]
+          ·obtain rr28|rr28 := rr28
+           ·linarith only[hh10,hh5,hh6,hh8,rr0,rr10,rr2,rr20,rr25,rr28,rr3,rr32,rr33,rr35,rr45,rr49,rr8,rr9]
+           ·linarith only[hh10,hh5,hh8,rr0,rr2,rr20,rr21,rr25,rr28,rr3,rr32,rr33,rr35,rr45,rr49,rr8,rr9]
+       ·obtain hh8|hh8 := lt_or_ge (a/2) (0:ℤ)
+        ·linarith only[hh8,rr11,rr31]
+        ·obtain hh10|hh10 := lt_or_ge ((u-z/4)/2) (0:ℤ)
+         ·linarith only[hh10,hh5,hh8,rr0,rr14,rr17,rr18,rr2,rr20,rr25,rr3,rr31,rr32,rr33,rr35,rr47,rr49,rr6,rr9]
+         ·obtain hh11|hh11 := lt_or_ge ((M-w)/2) (0:ℤ)
+          ·obtain rr28|rr28 := rr28
+           ·linarith only[hh10,hh11,hh5,hh8,rr14,rr17,rr2,rr20,rr25,rr28,rr3,rr31,rr32,rr33,rr35,rr37,rr38,rr45,rr47,rr49,rr6]
+           ·linarith only[hh11,hh5,hh8,rr0,rr2,rr20,rr21,rr25,rr28,rr3,rr31,rr32,rr33,rr35,rr38,rr45,rr47,rr49,rr9]
+          ·obtain rr28|rr28 := rr28
+           ·linarith only[hh11,hh5,hh6,hh8,rr0,rr10,rr2,rr20,rr25,rr28,rr3,rr32,rr33,rr35,rr45,rr49,rr8,rr9]
+           ·linarith only[hh11,hh5,hh8,rr0,rr2,rr20,rr21,rr25,rr28,rr3,rr32,rr33,rr35,rr45,rr49,rr8,rr9]
+   ·obtain rr37|rr37 := rr37
+    ·obtain rr47|rr47 := rr47
+     ·obtain hh6|hh6 := lt_or_ge (g/16) (0:ℤ)
+      ·linarith only[hh6,rr20,rr30]
+      ·obtain rr36|rr36|rr36 := rr36
+       ·obtain rr23|rr23 := rr23
+        ·obtain hh9|hh9 := lt_or_ge i (1:ℤ)
+         ·obtain hh10|hh10 := lt_or_ge (a/2) (0:ℤ)
+          ·linarith only[hh10,rr11,rr31]
+          ·obtain hh12|hh12 := lt_or_ge ((M-w)/2) (0:ℤ)
+           ·linarith only[hh12,hh9,rr36,rr38,rr45]
+           ·linarith only[hh10,hh12,hh6,rr0,rr2,rr20,rr21,rr25,rr32,rr33,rr35,rr36,rr37,rr45,rr49,rr8,rr9]
+         ·linarith only[hh6,hh9,rr11,rr18,rr2,rr20,rr23,rr25,rr31,rr32,rr33,rr35,rr36,rr37,rr38,rr45,rr49,rr7]
+        ·linarith only[hh6,rr0,rr11,rr18,rr2,rr20,rr23,rr25,rr31,rr32,rr33,rr35,rr36,rr37,rr38,rr39,rr41,rr46,rr47,rr49,rr9]
+       ·linarith only[hh6,rr11,rr2,rr20,rr21,rr25,rr3,rr31,rr32,rr33,rr35,rr36,rr37,rr38,rr39,rr41,rr46,rr47,rr49,rr7,rr9]
+       ·linarith only[hh6,rr0,rr2,rr20,rr21,rr25,rr3,rr31,rr32,rr33,rr35,rr36,rr37,rr38,rr41,rr43,rr44,rr45,rr46,rr47,rr49,rr9]
+     ·obtain hh6|hh6 := lt_or_ge (g/16) (0:ℤ)
+      ·linarith only[hh6,rr20,rr30]
+      ·obtain rr36|rr36|rr36 := rr36
+       ·obtain hh8|hh8 := lt_or_ge (a/2) (0:ℤ)
+        ·linarith only[hh8,rr11,rr31]
+        ·obtain hh11|hh11 := lt_or_ge ((M-w)/2) (0:ℤ)
+         ·linarith only[hh11,hh6,hh8,rr18,rr2,rr20,rr25,rr31,rr32,rr33,rr35,rr36,rr37,rr38,rr45,rr47,rr49,rr7,rr9]
+         ·linarith only[hh11,hh6,hh8,rr0,rr2,rr20,rr21,rr25,rr32,rr33,rr35,rr36,rr37,rr45,rr49,rr8,rr9]
+       ·linarith only[hh6,rr11,rr2,rr20,rr21,rr25,rr3,rr31,rr32,rr33,rr35,rr36,rr37,rr47,rr49,rr7,rr9]
+       ·linarith only[hh6,rr0,rr2,rr20,rr21,rr25,rr3,rr31,rr32,rr33,rr35,rr36,rr37,rr38,rr45,rr47,rr49,rr9]
+    ·obtain hh5|hh5 := lt_or_ge (g/16) (0:ℤ)
+     ·linarith only[hh5,rr20,rr30]
+     ·obtain hh6|hh6 := lt_or_ge ((r-e)/2) (0:ℤ)
+      ·linarith only[hh6,rr10,rr6,rr7]
+      ·obtain rr47|rr47 := rr47
+       ·obtain hh8|hh8 := lt_or_ge (a/2) (0:ℤ)
+        ·linarith only[hh8,rr11,rr31]
+        ·obtain hh9|hh9 := lt_or_ge ((u-z/4)/2) (0:ℤ)
+         ·linarith only[hh5,hh8,hh9,rr0,rr14,rr17,rr18,rr2,rr20,rr25,rr3,rr31,rr32,rr33,rr35,rr38,rr39,rr41,rr46,rr47,rr49,rr6,rr9]
+         ·obtain hh10|hh10 := lt_or_ge ((M-w)/2) (0:ℤ)
+          ·obtain rr36|rr36|rr36 := rr36
+           ·linarith only[hh10,rr3,rr36,rr37,rr38,rr45]
+           ·linarith only[rr3,rr36,rr37]
+           ·obtain rr28|rr28 := rr28
+            ·linarith only[hh10,hh5,hh9,rr14,rr16,rr17,rr2,rr20,rr28,rr3,rr31,rr32,rr33,rr35,rr36,rr37,rr38,rr45,rr49,rr6]
+            ·linarith only[hh5,rr0,rr2,rr20,rr21,rr25,rr28,rr3,rr31,rr32,rr33,rr35,rr36,rr38,rr41,rr43,rr44,rr45,rr46,rr47,rr49,rr9]
+          ·obtain rr28|rr28 := rr28
+           ·linarith only[hh10,hh5,hh6,hh8,rr0,rr10,rr2,rr20,rr25,rr28,rr3,rr32,rr33,rr35,rr45,rr49,rr8,rr9]
+           ·linarith only[hh10,hh5,hh8,rr0,rr2,rr20,rr21,rr25,rr28,rr3,rr32,rr33,rr35,rr45,rr49,rr8,rr9]
+       ·obtain hh8|hh8 := lt_or_ge (a/2) (0:ℤ)
+        ·linarith only[hh8,rr11,rr31]
+        ·obtain hh10|hh10 := lt_or_ge ((u-z/4)/2) (0:ℤ)
+         ·linarith only[hh10,hh5,hh8,rr0,rr14,rr17,rr18,rr2,rr20,rr25,rr3,rr31,rr32,rr33,rr35,rr47,rr49,rr6,rr9]
+         ·obtain hh11|hh11 := lt_or_ge ((M-w)/2) (0:ℤ)
+          ·obtain rr28|rr28 := rr28
+           ·linarith only[hh10,hh11,hh5,hh8,rr14,rr16,rr17,rr2,rr20,rr28,rr3,rr31,rr32,rr33,rr35,rr37,rr38,rr45,rr47,rr49,rr6]
+           ·linarith only[hh11,hh5,hh8,rr0,rr2,rr20,rr21,rr25,rr28,rr3,rr31,rr32,rr33,rr35,rr38,rr45,rr47,rr49,rr9]
+          ·obtain rr28|rr28 := rr28
+           ·linarith only[hh11,hh5,hh6,hh8,rr0,rr10,rr2,rr20,rr25,rr28,rr3,rr32,rr33,rr35,rr45,rr49,rr8,rr9]
+           ·linarith only[hh11,hh5,hh8,rr0,rr2,rr20,rr21,rr25,rr28,rr3,rr32,rr33,rr35,rr45,rr49,rr8,rr9]
+ ·have gpos:0<g := by omega
+  have rr0:0 ≤ i := by clear * - ii;omega
+  have rr1:0 ≤ b := by clear * - bn;omega
+  have rr2:b ≤ i := by clear * - bi;omega
+  have rr3:0 ≤ v := by clear * - vn;omega
+  have rr4:i+v ≤ 1 := by clear * - iv;omega
+  have rr5:0 ≤ e := by clear * - en;omega
+  have rr6:e ≤ 1 := by clear * - eu;omega
+  have rr9:4*v-3*i+b ≤ 2*k-w := by clear * - so;omega
+  have rr10:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e := by clear * - er;omega
+  have rr11:0 ≤ a := by clear * - an;omega
+  have rr12:0 ≤ z := by clear * - zn;omega
+  have rr14:4*u ≤ z+k-r+w ∧ z+k-r+w ≤ 4*u := by clear * - ord;omega
+  have rr15:-1 ≤ D := by clear * - lo;omega
+  have rr16:2*(u/2)-u ≤ D := by clear * - lo;omega
+  have rr17:2*(u/2) ≤ u ∧ u ≤ 2*(u/2)+1 := by clear * - ii;omega
+  have rr19:w ≤ r+i ∨ 2*w+e ≤ r+2*g+2*i ∨ 10*w+4*e ≤ 8*r+8*g+10*i+4 := by clear * - ml;omega
+  have rr20:8 ≤ g := by clear * - ge gd;omega
+  have rr21:8*(g/8) ≤ g ∧ g ≤ 8*(g/8) := by clear * - gd;omega
+  have rr22:0 ≤ z ∧ z ≤ 0 := by clear * - zz;omega
+  have rr23:v ≤ e := by clear * - ve ii iv en;omega
+  have rr24:g ≤ r := by clear * - far;omega
+  have rr25:2*g ≤ w+r ∨ 2*g-i ≤ r := by clear * - far;omega
+  have rr27:w ≤ r+i ∨ w ≤ 2*g+a-r ∧ 2*g+a-r ≤ w := by clear * - far;omega
+  have rr30:v ≤ 0 ∨ a ≤ 1 ∧ 1 ≤ a ∧ 2 ≤ M := by clear * - vm ii iv;omega
+  have rr31:16*(g/16) ≤ g ∧ g ≤ 16*(g/16)+8 := by clear * - gd;omega
+  have rr32:2*(a/2) ≤ a ∧ a ≤ 2*(a/2)+1 := by clear * - an;omega
+  have rr33:0 ≤ cr := by clear * - crn;omega
+  have rr34:0 ≤ mark := by clear * - markn;omega
+  have rr36:0 ≤ out := by clear * - outn;omega
+  have rr37:i ≤ e := by clear * - ni gpos;omega
+  have rr38:g ≤ 7 ∨ 9 ≤ g ∨ r ≤ 7 ∨ w ≤ r+4+i := by clear * - limit;omega
+  have rr39:e ≤ 0 ∨ a ≤ 0 ∨ 1 ≤ i ∨ 1 ≤ v ∨ 1 ≤ cr := by clear * - cre gpos eu ii vn;omega
+  have rr43:0 ≤ M+i := by clear * - mn;omega
+  have rr44:0 ≤ fer+i := by clear * - ferLo;omega
+  have rr45:fer ≤ r := by clear * - ferHi;omega
+  have rr46:fer+2*((r-fer)/2) ≤ r ∧ r ≤ fer+2*((r-fer)/2) := by clear * - ferPar er;omega
+  have rr47:0 ≤ sy := by clear * - syLo;omega
+  have rr48:sy ≤ 1 := by clear * - syHi;omega
+  have rr49:a+M ≤ 2*fer+sy ∧ 2*fer+sy ≤ a+M := by clear * - fct;omega
+  have rr50:2*((M-w)/2) ≤ M-w ∧ M-w ≤ 2*((M-w)/2)+1 ∧ w+2*((M-w)/2) ≤ ch := by clear * - contact2;omega
+  have rr51:2*(((r-fer)/2)/2) ≤ ((r-fer)/2) ∧ ((r-fer)/2) ≤ 2*(((r-fer)/2)/2)+1 := by clear * - contact1;omega
+  have rr52:M+w+fer-a-g+2*(((r-fer)/2)/2) ≤ ch ∨ 2*r-e-a ≤ ch := by clear * - contact1;omega
+  have rr53:1 ≤ e ∨ 1 ≤ i ∨ a ≤ 1 ∨ 3 ≤ a ∨ 2 ≤ M := by clear * - mev en ii;omega
+  have rr54:r ≤ 2 ∨ e ≤ 0 ∨ 2 ≤ a ∨ 1 ≤ i ∧ a ≤ 0 ∨ 2 ≤ M := by clear * - mo gpos eu en ii an;omega
+  have rr55:r ≤ 2 ∨ e ≤ 0 ∨ 1 ≤ a ∨ 1 ≤ i ∨ 3 ≤ M := by clear * - mt3 gpos eu en ii an;omega
+  have rr56:r ≤ fer ∨ 1 ≤ e ∨ 2*g ≤ r ∨ sy ≤ 0 := by clear * - sy0 gpos en;omega
+  have rr57:r ≤ fer ∨ e ≤ 0 ∨ 2*g+i-1 ≤ r ∨ 1 ≤ sy := by clear * - sy1 gpos eu;omega
+  have rr58:1+(1000009)*i+(-387640)*b+(-360789)*v+(370936)*k+(121473)*r+(-43360)*e+(-312004)*w+(-101)*g+(44984)*(2*(a/2))+(103)*(4*D)+(121310)*(16*(g/16))+(396578)*cr+(316209)*mark+(13869)*out+(10455)*ch ≤ 0 := by clear * - bad gpos;omega
+  obtain hh2|hh2 := lt_or_ge (g/8) (2:ℤ)
+  ·obtain hh3|hh3 := lt_or_ge ((r-e)/2) (4:ℤ)
+   ·linarith only[hh3,rr10,rr20,rr24,rr6]
+   ·obtain hh4|hh4 := lt_or_ge e (1:ℤ)
+    ·obtain hh5|hh5 := lt_or_ge u (3:ℤ)
+     ·obtain rr52|rr52 := rr52
+      ·obtain rr25|rr25 := rr25
+       ·obtain hh8|hh8 := lt_or_ge (a/2) (0:ℤ)
+        ·linarith only[hh8,rr11,rr32]
+        ·obtain hh9|hh9 := lt_or_ge ((M-w)/2) (-4:ℤ)
+         ·obtain rr27|rr27 := rr27
+          ·obtain rr56|rr56|rr56|rr56 := rr56
+           ·linarith only[hh4,hh9,rr15,rr2,rr20,rr27,rr3,rr31,rr32,rr33,rr34,rr36,rr37,rr43,rr47,rr49,rr50,rr56,rr58,rr9]
+           ·linarith only[hh4,rr56]
+           ·linarith only[hh4,hh8,rr0,rr15,rr2,rr20,rr27,rr3,rr31,rr32,rr33,rr34,rr36,rr43,rr44,rr46,rr51,rr52,rr56,rr58,rr9]
+           ·obtain hh12|hh12 := lt_or_ge ((r-e)/2) (5:ℤ)
+            ·linarith only[hh12,hh4,hh9,rr10,rr27,rr37,rr43,rr50]
+            ·linarith only[hh12,hh4,hh8,rr0,rr10,rr15,rr2,rr20,rr27,rr3,rr31,rr32,rr33,rr34,rr36,rr43,rr46,rr49,rr51,rr52,rr56,rr58,rr9]
+          ·obtain rr56|rr56|rr56|rr56 := rr56
+           ·linarith only[hh4,hh5,hh9,rr1,rr12,rr14,rr15,rr20,rr27,rr3,rr31,rr32,rr33,rr34,rr36,rr37,rr46,rr47,rr49,rr50,rr51,rr52,rr56,rr58,rr9]
+           ·linarith only[hh4,rr56]
+           ·linarith only[hh4,hh5,rr0,rr12,rr14,rr15,rr2,rr20,rr27,rr3,rr31,rr32,rr33,rr34,rr36,rr43,rr46,rr48,rr49,rr51,rr52,rr56,rr58,rr9]
+           ·obtain hh12|hh12 := lt_or_ge ((r-fer)/2) (4:ℤ)
+            ·obtain rr53|rr53|rr53|rr53|rr53 := rr53
+             ·linarith only[hh4,rr53]
+             ·linarith only[hh4,rr37,rr53]
+             ·linarith only[hh12,hh9,rr20,rr24,rr27,rr46,rr47,rr49,rr50,rr53]
+             ·obtain hh14|hh14 := lt_or_ge ((r-e)/2) (5:ℤ)
+              ·linarith only[hh14,hh4,hh5,rr1,rr10,rr12,rr14,rr20,rr27,rr3,rr37,rr53,rr9]
+              ·obtain hh15|hh15 := lt_or_ge (a/2) (3:ℤ)
+               ·linarith only[hh12,hh14,hh15,hh2,hh9,rr10,rr21,rr27,rr32,rr46,rr47,rr49,rr5,rr50]
+               ·linarith only[hh12,hh14,hh15,hh4,hh5,rr0,rr10,rr12,rr14,rr15,rr2,rr20,rr27,rr3,rr31,rr33,rr34,rr36,rr46,rr47,rr49,rr51,rr52,rr58,rr9]
+             ·obtain hh14|hh14 := lt_or_ge ((r-e)/2) (5:ℤ)
+              ·linarith only[hh14,hh4,hh5,hh9,rr1,rr10,rr12,rr14,rr3,rr37,rr50,rr53,rr9]
+              ·obtain hh15|hh15 := lt_or_ge (a/2) (3:ℤ)
+               ·linarith only[hh12,hh14,hh15,hh2,hh9,rr10,rr21,rr27,rr32,rr46,rr47,rr49,rr5,rr50]
+               ·linarith only[hh14,hh15,hh4,hh5,rr0,rr10,rr12,rr14,rr15,rr2,rr20,rr27,rr3,rr31,rr33,rr34,rr36,rr46,rr49,rr51,rr52,rr53,rr56,rr58,rr9]
+            ·linarith only[hh12,hh2,hh4,hh9,rr15,rr2,rr21,rr27,rr3,rr31,rr32,rr33,rr34,rr36,rr37,rr43,rr46,rr49,rr50,rr51,rr52,rr56,rr58,rr9]
+         ·obtain hh10|hh10 := lt_or_ge (((r-fer)/2)/2) (2:ℤ)
+          ·obtain rr27|rr27 := rr27
+           ·linarith only[hh10,hh4,hh8,rr0,rr15,rr2,rr20,rr25,rr27,rr3,rr31,rr32,rr33,rr34,rr36,rr46,rr47,rr49,rr51,rr52,rr58,rr9]
+           ·obtain hh12|hh12 := lt_or_ge u (2:ℤ)
+            ·linarith only[hh10,hh12,hh4,hh8,rr0,rr12,rr14,rr15,rr2,rr20,rr24,rr27,rr3,rr31,rr33,rr34,rr36,rr46,rr47,rr49,rr51,rr52,rr58,rr9]
+            ·obtain rr56|rr56|rr56|rr56 := rr56
+             ·obtain hh15|hh15 := lt_or_ge (u/2) (1:ℤ)
+              ·linarith only[hh12,hh15,rr17]
+              ·obtain hh16|hh16 := lt_or_ge ((M-w)/2) (1:ℤ)
+               ·linarith only[hh15,hh16,hh4,hh5,rr1,rr12,rr14,rr16,rr20,rr27,rr3,rr31,rr32,rr33,rr34,rr36,rr37,rr46,rr47,rr49,rr50,rr51,rr52,rr56,rr58,rr9]
+               ·obtain hh17|hh17 := lt_or_ge (((r-fer)/2)/2) (0:ℤ)
+                ·linarith only[hh17,rr45,rr46,rr51]
+                ·obtain hh18|hh18 := lt_or_ge k (6:ℤ)
+                 ·linarith only[hh12,hh18,hh4,rr1,rr14,rr20,rr22,rr24,rr3,rr37,rr9]
+                 ·linarith only[hh15,hh16,hh17,hh18,hh4,hh5,rr0,rr12,rr14,rr16,rr2,rr20,rr23,rr27,rr31,rr32,rr33,rr34,rr36,rr50,rr52,rr56,rr58,rr9]
+             ·linarith only[hh4,rr56]
+             ·linarith only[hh4,hh5,hh9,rr0,rr12,rr14,rr15,rr2,rr20,rr27,rr3,rr31,rr32,rr33,rr34,rr36,rr46,rr48,rr49,rr50,rr51,rr52,rr56,rr58,rr9]
+             ·obtain hh14|hh14 := lt_or_ge (a/2) (1:ℤ)
+              ·linarith only[hh10,hh12,hh14,hh2,hh4,rr0,rr14,rr15,rr2,rr21,rr22,rr23,rr24,rr27,rr31,rr32,rr33,rr34,rr36,rr46,rr47,rr49,rr51,rr52,rr58]
+              ·obtain hh15|hh15 := lt_or_ge ((r-fer)/2) (3:ℤ)
+               ·obtain hh16|hh16 := lt_or_ge (u/2) (1:ℤ)
+                ·linarith only[hh12,hh16,rr17]
+                ·obtain hh17|hh17 := lt_or_ge ((M-w)/2) (-3:ℤ)
+                 ·linarith only[hh15,hh16,hh17,hh4,hh5,rr1,rr12,rr14,rr16,rr20,rr27,rr3,rr31,rr32,rr33,rr34,rr36,rr37,rr46,rr47,rr49,rr50,rr51,rr52,rr58,rr9]
+                 ·obtain hh18|hh18 := lt_or_ge (((r-fer)/2)/2) (1:ℤ)
+                  ·obtain hh19|hh19 := lt_or_ge ((M-w)/2) (-1:ℤ)
+                   ·linarith only[hh16,hh18,hh19,hh4,hh5,rr1,rr12,rr14,rr16,rr20,rr27,rr3,rr31,rr32,rr33,rr34,rr36,rr37,rr46,rr47,rr49,rr50,rr51,rr52,rr58,rr9]
+                   ·obtain hh20|hh20 := lt_or_ge k (6:ℤ)
+                    ·linarith only[hh12,hh20,hh4,rr1,rr14,rr20,rr22,rr24,rr3,rr37,rr9]
+                    ·linarith only[hh16,hh19,hh20,hh4,hh5,rr0,rr12,rr14,rr16,rr2,rr20,rr23,rr27,rr31,rr32,rr33,rr34,rr36,rr46,rr49,rr50,rr51,rr52,rr56,rr58,rr9]
+                  ·obtain hh19|hh19 := lt_or_ge k (6:ℤ)
+                   ·linarith only[hh12,hh19,hh4,rr1,rr14,rr20,rr22,rr24,rr3,rr37,rr9]
+                   ·linarith only[hh16,hh17,hh18,hh19,hh4,hh5,rr0,rr12,rr14,rr16,rr2,rr20,rr23,rr27,rr31,rr32,rr33,rr34,rr36,rr49,rr50,rr52,rr56,rr58,rr9]
+               ·linarith only[hh12,hh14,hh15,hh2,hh4,hh9,rr0,rr14,rr15,rr2,rr21,rr22,rr23,rr24,rr27,rr31,rr33,rr34,rr36,rr46,rr49,rr50,rr51,rr52,rr56,rr58]
+          ·obtain rr56|rr56|rr56|rr56 := rr56
+           ·linarith only[hh10,rr46,rr51,rr56]
+           ·linarith only[hh4,rr56]
+           ·linarith only[hh4,hh5,hh8,hh9,rr0,rr12,rr14,rr15,rr2,rr20,rr3,rr31,rr32,rr33,rr34,rr36,rr46,rr48,rr49,rr50,rr51,rr52,rr56,rr58,rr9]
+           ·obtain rr27|rr27 := rr27
+            ·linarith only[hh10,hh4,hh8,hh9,rr0,rr15,rr2,rr20,rr27,rr3,rr31,rr33,rr34,rr36,rr43,rr46,rr49,rr50,rr51,rr52,rr56,rr58,rr9]
+            ·linarith only[hh10,hh4,hh8,hh9,rr0,rr15,rr2,rr20,rr24,rr27,rr3,rr31,rr33,rr34,rr36,rr46,rr49,rr50,rr51,rr52,rr56,rr58,rr9]
+       ·linarith only[hh4,hh5,rr0,rr11,rr12,rr14,rr15,rr2,rr20,rr25,rr3,rr31,rr32,rr33,rr34,rr36,rr43,rr44,rr46,rr51,rr52,rr58,rr9]
+      ·obtain rr27|rr27 := rr27
+       ·linarith only[hh4,rr0,rr11,rr15,rr2,rr20,rr24,rr27,rr3,rr31,rr32,rr33,rr34,rr36,rr52,rr58,rr9]
+       ·obtain hh9|hh9 := lt_or_ge (a/2) (0:ℤ)
+        ·linarith only[hh9,rr11,rr32]
+        ·obtain hh11|hh11 := lt_or_ge u (2:ℤ)
+         ·linarith only[hh11,hh4,hh9,rr0,rr12,rr14,rr15,rr2,rr20,rr24,rr27,rr3,rr31,rr33,rr34,rr36,rr52,rr58,rr9]
+         ·obtain hh15|hh15 := lt_or_ge (u/2) (1:ℤ)
+          ·linarith only[hh11,hh15,rr17]
+          ·obtain hh20|hh20 := lt_or_ge k (6:ℤ)
+           ·linarith only[hh11,hh20,hh4,rr1,rr14,rr20,rr22,rr24,rr3,rr37,rr9]
+           ·linarith only[hh15,hh20,hh4,hh5,rr0,rr12,rr14,rr16,rr2,rr20,rr27,rr3,rr31,rr32,rr33,rr34,rr36,rr52,rr58,rr9]
+     ·obtain rr52|rr52 := rr52
+      ·obtain rr27|rr27 := rr27
+       ·linarith only[hh4,hh5,rr0,rr11,rr14,rr15,rr2,rr20,rr22,rr27,rr3,rr31,rr32,rr33,rr34,rr36,rr43,rr44,rr46,rr51,rr52,rr58,rr9]
+       ·obtain rr56|rr56|rr56|rr56 := rr56
+        ·obtain rr38|rr38|rr38|rr38 := rr38
+         ·linarith only[rr20,rr38]
+         ·linarith only[hh2,rr21,rr38]
+         ·linarith only[rr20,rr24,rr38]
+         ·linarith only[hh4,hh5,rr0,rr14,rr15,rr2,rr20,rr22,rr27,rr3,rr31,rr32,rr33,rr34,rr36,rr38,rr46,rr47,rr49,rr51,rr52,rr56,rr58,rr9]
+        ·linarith only[hh4,rr56]
+        ·obtain rr19|rr19|rr19 := rr19
+         ·linarith only[hh4,hh5,rr0,rr14,rr15,rr19,rr2,rr20,rr22,rr27,rr3,rr31,rr32,rr33,rr34,rr36,rr43,rr46,rr48,rr49,rr51,rr52,rr58,rr9]
+         ·linarith only[hh5,rr0,rr14,rr15,rr19,rr2,rr22,rr23,rr27,rr31,rr32,rr33,rr34,rr36,rr43,rr46,rr48,rr49,rr5,rr51,rr52,rr56,rr58,rr9]
+         ·linarith only[hh4,rr0,rr15,rr19,rr2,rr20,rr27,rr3,rr31,rr32,rr33,rr34,rr36,rr43,rr46,rr48,rr49,rr51,rr52,rr56,rr58,rr9]
+        ·obtain rr38|rr38|rr38|rr38 := rr38
+         ·linarith only[rr20,rr38]
+         ·linarith only[hh2,rr21,rr38]
+         ·linarith only[rr20,rr24,rr38]
+         ·obtain hh10|hh10 := lt_or_ge ((r-e)/2) (6:ℤ)
+          ·linarith only[hh10,hh4,hh5,rr10,rr14,rr15,rr2,rr20,rr22,rr23,rr27,rr31,rr32,rr33,rr34,rr36,rr37,rr38,rr43,rr46,rr49,rr51,rr52,rr56,rr58]
+          ·obtain hh11|hh11 := lt_or_ge (a/2) (6:ℤ)
+           ·linarith only[hh10,hh11,hh2,hh5,rr0,rr10,rr14,rr15,rr2,rr21,rr22,rr23,rr27,rr31,rr32,rr33,rr34,rr36,rr43,rr46,rr49,rr5,rr51,rr52,rr56,rr58]
+           ·linarith only[hh11,hh4,rr0,rr15,rr2,rr20,rr27,rr3,rr31,rr32,rr33,rr34,rr36,rr38,rr43,rr46,rr49,rr51,rr52,rr56,rr58,rr9]
+      ·obtain rr27|rr27 := rr27
+       ·linarith only[hh4,hh5,rr0,rr11,rr14,rr15,rr2,rr20,rr22,rr27,rr3,rr31,rr32,rr33,rr34,rr36,rr52,rr58,rr9]
+       ·obtain rr38|rr38|rr38|rr38 := rr38
+        ·linarith only[rr20,rr38]
+        ·linarith only[hh2,rr21,rr38]
+        ·linarith only[rr20,rr24,rr38]
+        ·linarith only[hh4,hh5,rr0,rr14,rr15,rr2,rr20,rr22,rr27,rr3,rr31,rr32,rr33,rr34,rr36,rr38,rr52,rr58,rr9]
+    ·obtain hh5|hh5 := lt_or_ge u (3:ℤ)
+     ·obtain rr52|rr52 := rr52
+      ·obtain rr57|rr57|rr57|rr57 := rr57
+       ·obtain rr27|rr27 := rr27
+        ·linarith only[hh3,rr0,rr10,rr11,rr15,rr2,rr20,rr27,rr3,rr31,rr32,rr33,rr34,rr36,rr46,rr47,rr49,rr51,rr52,rr57,rr58,rr6,rr9]
+        ·obtain rr39|rr39|rr39|rr39|rr39 := rr39
+         ·linarith only[hh4,rr39]
+         ·linarith only[hh2,hh3,hh4,rr0,rr10,rr15,rr2,rr21,rr27,rr3,rr31,rr32,rr33,rr34,rr36,rr39,rr46,rr47,rr49,rr51,rr52,rr57,rr58,rr9]
+         ·linarith only[hh3,hh4,hh5,rr10,rr12,rr14,rr15,rr2,rr20,rr27,rr3,rr31,rr32,rr33,rr34,rr36,rr39,rr46,rr47,rr49,rr51,rr52,rr57,rr58,rr9]
+         ·linarith only[hh3,hh4,hh5,rr0,rr10,rr12,rr14,rr15,rr2,rr20,rr27,rr31,rr32,rr33,rr34,rr36,rr39,rr46,rr47,rr49,rr51,rr52,rr57,rr58,rr9]
+         ·linarith only[hh3,hh4,hh5,rr0,rr10,rr12,rr14,rr15,rr2,rr20,rr27,rr3,rr31,rr32,rr34,rr36,rr39,rr46,rr47,rr49,rr51,rr52,rr57,rr58,rr9]
+       ·linarith only[hh4,rr57]
+       ·obtain rr54|rr54|rr54|rr54|rr54 := rr54
+        ·linarith only[rr0,rr20,rr54,rr57]
+        ·linarith only[hh4,rr54]
+        ·linarith only[hh5,rr0,rr12,rr14,rr15,rr2,rr20,rr3,rr31,rr32,rr33,rr34,rr36,rr43,rr46,rr48,rr49,rr51,rr52,rr54,rr57,rr58,rr6,rr9]
+        ·linarith only[hh5,rr11,rr12,rr14,rr15,rr2,rr20,rr3,rr31,rr32,rr33,rr34,rr36,rr43,rr44,rr46,rr51,rr52,rr54,rr57,rr58,rr6,rr9]
+        ·obtain rr55|rr55|rr55|rr55|rr55 := rr55
+         ·linarith only[rr0,rr20,rr55,rr57]
+         ·linarith only[hh4,rr55]
+         ·obtain rr39|rr39|rr39|rr39|rr39 := rr39
+          ·linarith only[hh4,rr39]
+          ·linarith only[rr39,rr55]
+          ·linarith only[hh5,rr12,rr14,rr15,rr2,rr20,rr3,rr31,rr32,rr33,rr34,rr36,rr39,rr46,rr48,rr49,rr51,rr52,rr54,rr55,rr57,rr58,rr6,rr9]
+          ·linarith only[hh5,rr0,rr12,rr14,rr15,rr2,rr20,rr31,rr32,rr33,rr34,rr36,rr39,rr46,rr48,rr49,rr51,rr52,rr54,rr55,rr57,rr58,rr6,rr9]
+          ·linarith only[hh5,rr0,rr12,rr14,rr15,rr2,rr20,rr3,rr31,rr32,rr34,rr36,rr39,rr46,rr48,rr49,rr51,rr52,rr54,rr55,rr57,rr58,rr6,rr9]
+         ·linarith only[hh5,rr11,rr12,rr14,rr15,rr2,rr20,rr3,rr31,rr32,rr33,rr34,rr36,rr46,rr48,rr49,rr51,rr52,rr54,rr55,rr57,rr58,rr6,rr9]
+         ·obtain rr27|rr27 := rr27
+          ·linarith only[rr0,rr11,rr15,rr2,rr20,rr27,rr3,rr31,rr32,rr33,rr34,rr36,rr46,rr48,rr49,rr51,rr52,rr55,rr57,rr58,rr6,rr9]
+          ·linarith only[hh5,rr0,rr12,rr14,rr15,rr2,rr20,rr27,rr3,rr31,rr32,rr33,rr34,rr36,rr46,rr48,rr49,rr51,rr52,rr55,rr57,rr58,rr6,rr9]
+       ·obtain rr27|rr27 := rr27
+        ·obtain rr39|rr39|rr39|rr39|rr39 := rr39
+         ·linarith only[hh4,rr39]
+         ·obtain rr54|rr54|rr54|rr54|rr54 := rr54
+          ·linarith only[rr20,rr24,rr54]
+          ·linarith only[hh4,rr54]
+          ·linarith only[rr39,rr54]
+          ·linarith only[hh3,rr10,rr11,rr15,rr2,rr20,rr27,rr3,rr31,rr32,rr33,rr34,rr36,rr43,rr44,rr46,rr51,rr52,rr54,rr58,rr6,rr9]
+          ·obtain rr55|rr55|rr55|rr55|rr55 := rr55
+           ·linarith only[rr20,rr24,rr55]
+           ·linarith only[hh4,rr55]
+           ·linarith only[rr39,rr55]
+           ·linarith only[hh3,rr10,rr11,rr15,rr2,rr20,rr27,rr3,rr31,rr32,rr33,rr34,rr36,rr46,rr48,rr49,rr51,rr52,rr54,rr55,rr58,rr6,rr9]
+           ·obtain hh12|hh12 := lt_or_ge (a/2) (0:ℤ)
+            ·linarith only[hh12,rr11,rr32]
+            ·obtain hh13|hh13 := lt_or_ge u (2:ℤ)
+             ·linarith only[hh12,hh13,hh3,hh4,rr0,rr10,rr12,rr14,rr15,rr2,rr20,rr3,rr31,rr33,rr34,rr36,rr39,rr46,rr48,rr49,rr51,rr52,rr55,rr58,rr9]
+             ·linarith only[hh12,hh13,rr0,rr14,rr15,rr2,rr20,rr22,rr27,rr3,rr31,rr33,rr34,rr36,rr39,rr46,rr48,rr49,rr51,rr52,rr55,rr58,rr6,rr9]
+         ·linarith only[hh3,rr10,rr11,rr15,rr2,rr20,rr27,rr3,rr31,rr32,rr33,rr34,rr36,rr39,rr43,rr44,rr46,rr51,rr52,rr58,rr6,rr9]
+         ·linarith only[hh3,rr0,rr10,rr11,rr15,rr2,rr20,rr27,rr31,rr32,rr33,rr34,rr36,rr39,rr44,rr46,rr49,rr51,rr52,rr57,rr58,rr6,rr9]
+         ·linarith only[hh3,rr0,rr10,rr11,rr15,rr2,rr20,rr27,rr3,rr31,rr32,rr34,rr36,rr39,rr44,rr46,rr49,rr51,rr52,rr57,rr58,rr6,rr9]
+        ·obtain rr39|rr39|rr39|rr39|rr39 := rr39
+         ·linarith only[hh4,rr39]
+         ·linarith only[hh2,hh3,hh4,rr0,rr10,rr15,rr2,rr21,rr27,rr3,rr31,rr32,rr33,rr34,rr36,rr39,rr44,rr46,rr49,rr51,rr52,rr57,rr58,rr9]
+         ·obtain hh10|hh10 := lt_or_ge (a/2) (2:ℤ)
+          ·linarith only[hh10,hh2,hh3,hh4,rr10,rr15,rr2,rr21,rr27,rr3,rr31,rr32,rr33,rr34,rr36,rr39,rr43,rr46,rr48,rr49,rr51,rr52,rr58,rr9]
+          ·obtain hh11|hh11 := lt_or_ge ((r-fer)/2) (4:ℤ)
+           ·linarith only[hh10,hh11,hh3,hh4,hh5,rr10,rr12,rr14,rr15,rr2,rr20,rr3,rr31,rr32,rr33,rr34,rr36,rr39,rr46,rr49,rr51,rr52,rr57,rr58,rr9]
+           ·linarith only[hh10,hh11,hh2,rr15,rr2,rr21,rr27,rr3,rr31,rr32,rr33,rr34,rr36,rr39,rr43,rr46,rr48,rr49,rr51,rr52,rr58,rr6,rr9]
+         ·linarith only[hh3,hh4,hh5,rr0,rr10,rr12,rr14,rr15,rr2,rr20,rr27,rr31,rr32,rr33,rr34,rr36,rr39,rr43,rr46,rr48,rr49,rr51,rr52,rr58,rr9]
+         ·linarith only[hh3,hh4,hh5,rr0,rr10,rr12,rr14,rr15,rr2,rr20,rr27,rr3,rr31,rr32,rr34,rr36,rr39,rr43,rr46,rr48,rr49,rr51,rr52,rr58,rr9]
+      ·obtain rr27|rr27 := rr27
+       ·linarith only[hh3,rr0,rr10,rr11,rr15,rr2,rr20,rr27,rr3,rr31,rr32,rr33,rr34,rr36,rr52,rr58,rr6,rr9]
+       ·obtain rr39|rr39|rr39|rr39|rr39 := rr39
+        ·linarith only[hh4,rr39]
+        ·linarith only[hh2,hh3,hh4,rr0,rr10,rr15,rr2,rr21,rr27,rr3,rr31,rr32,rr33,rr34,rr36,rr39,rr52,rr58,rr9]
+        ·linarith only[hh3,hh4,hh5,rr10,rr12,rr14,rr15,rr2,rr20,rr27,rr3,rr31,rr32,rr33,rr34,rr36,rr39,rr52,rr58,rr9]
+        ·linarith only[hh3,hh4,hh5,rr0,rr10,rr12,rr14,rr15,rr2,rr20,rr27,rr31,rr32,rr33,rr34,rr36,rr39,rr52,rr58,rr9]
+        ·linarith only[hh3,hh4,hh5,rr0,rr10,rr12,rr14,rr15,rr2,rr20,rr27,rr3,rr31,rr32,rr34,rr36,rr39,rr52,rr58,rr9]
+     ·obtain rr52|rr52 := rr52
+      ·obtain rr27|rr27 := rr27
+       ·linarith only[hh5,rr0,rr11,rr14,rr15,rr2,rr20,rr22,rr27,rr3,rr31,rr32,rr33,rr34,rr36,rr43,rr44,rr46,rr51,rr52,rr58,rr6,rr9]
+       ·obtain rr38|rr38|rr38|rr38 := rr38
+        ·linarith only[rr20,rr38]
+        ·linarith only[hh2,rr21,rr38]
+        ·linarith only[hh3,hh4,rr10,rr38]
+        ·obtain rr30|rr30 := rr30
+         ·obtain hh10|hh10 := lt_or_ge ((r-e)/2) (5:ℤ)
+          ·linarith only[hh10,hh5,rr10,rr14,rr15,rr2,rr20,rr22,rr27,rr30,rr31,rr32,rr33,rr34,rr36,rr38,rr4,rr43,rr46,rr48,rr49,rr51,rr52,rr58,rr6]
+          ·obtain hh11|hh11 := lt_or_ge (a/2) (5:ℤ)
+           ·linarith only[hh10,hh11,hh2,hh4,hh5,rr0,rr10,rr14,rr15,rr2,rr21,rr22,rr27,rr30,rr31,rr32,rr33,rr34,rr36,rr43,rr46,rr48,rr49,rr51,rr52,rr58]
+           ·obtain hh12|hh12 := lt_or_ge ((r-fer)/2) (4:ℤ)
+            ·obtain rr57|rr57|rr57|rr57 := rr57
+             ·linarith only[hh5,rr0,rr14,rr15,rr2,rr20,rr22,rr27,rr3,rr31,rr32,rr33,rr34,rr36,rr38,rr46,rr47,rr49,rr51,rr52,rr57,rr58,rr6,rr9]
+             ·linarith only[hh4,rr57]
+             ·linarith only[hh12,rr0,rr15,rr2,rr20,rr27,rr3,rr31,rr32,rr33,rr34,rr36,rr38,rr43,rr46,rr51,rr52,rr57,rr58,rr6,rr9]
+             ·obtain rr39|rr39|rr39|rr39|rr39 := rr39
+              ·linarith only[hh4,rr39]
+              ·linarith only[hh11,rr32,rr39]
+              ·linarith only[hh11,hh12,rr15,rr2,rr20,rr27,rr3,rr31,rr32,rr33,rr34,rr36,rr38,rr39,rr46,rr49,rr51,rr52,rr57,rr58,rr6,rr9]
+              ·linarith only[rr30,rr39]
+              ·linarith only[hh11,hh12,hh5,rr0,rr14,rr15,rr2,rr20,rr22,rr3,rr31,rr32,rr34,rr36,rr38,rr39,rr46,rr49,rr51,rr52,rr57,rr58,rr6,rr9]
+            ·linarith only[hh12,hh2,hh5,rr0,rr14,rr15,rr2,rr21,rr22,rr27,rr3,rr31,rr32,rr33,rr34,rr36,rr43,rr46,rr48,rr49,rr51,rr52,rr58,rr6,rr9]
+         ·linarith only[hh2,hh5,rr0,rr14,rr15,rr2,rr21,rr22,rr24,rr27,rr30,rr31,rr32,rr33,rr34,rr36,rr4,rr46,rr48,rr49,rr51,rr52,rr58,rr6]
+      ·obtain rr27|rr27 := rr27
+       ·linarith only[hh5,rr0,rr11,rr14,rr15,rr2,rr20,rr22,rr27,rr3,rr31,rr32,rr33,rr34,rr36,rr52,rr58,rr6,rr9]
+       ·obtain rr38|rr38|rr38|rr38 := rr38
+        ·linarith only[rr20,rr38]
+        ·linarith only[hh2,rr21,rr38]
+        ·linarith only[hh3,hh4,rr10,rr38]
+        ·obtain rr39|rr39|rr39|rr39|rr39 := rr39
+         ·linarith only[hh4,rr39]
+         ·linarith only[hh2,hh5,rr0,rr14,rr15,rr2,rr21,rr22,rr23,rr24,rr27,rr31,rr32,rr33,rr34,rr36,rr39,rr52,rr58,rr6]
+         ·linarith only[hh5,rr14,rr15,rr2,rr20,rr22,rr27,rr3,rr31,rr32,rr33,rr34,rr36,rr38,rr39,rr52,rr58,rr6,rr9]
+         ·linarith only[hh3,hh4,rr0,rr10,rr15,rr2,rr20,rr27,rr31,rr32,rr33,rr34,rr36,rr38,rr39,rr52,rr58,rr9]
+         ·linarith only[hh5,rr0,rr14,rr15,rr2,rr20,rr22,rr27,rr3,rr31,rr32,rr34,rr36,rr38,rr39,rr52,rr58,rr6,rr9]
+  ·obtain hh5|hh5 := lt_or_ge u (3:ℤ)
+   ·linarith only[hh2,hh5,rr0,rr11,rr12,rr14,rr15,rr2,rr21,rr24,rr3,rr31,rr32,rr33,rr34,rr36,rr43,rr50,rr58,rr6,rr9]
+   ·obtain rr52|rr52 := rr52
+    ·obtain rr27|rr27 := rr27
+     ·linarith only[hh2,hh5,rr0,rr11,rr14,rr15,rr2,rr21,rr22,rr27,rr3,rr31,rr32,rr33,rr34,rr36,rr43,rr44,rr46,rr51,rr52,rr58,rr6,rr9]
+     ·obtain rr19|rr19|rr19 := rr19
+      ·linarith only[hh2,hh5,rr0,rr14,rr15,rr19,rr2,rr21,rr22,rr27,rr3,rr31,rr32,rr33,rr34,rr36,rr43,rr46,rr48,rr49,rr51,rr52,rr58,rr6,rr9]
+      ·linarith only[hh2,rr0,rr15,rr19,rr2,rr21,rr24,rr27,rr3,rr31,rr32,rr33,rr34,rr36,rr43,rr46,rr48,rr49,rr51,rr52,rr58,rr6,rr9]
+      ·linarith only[hh2,rr0,rr15,rr19,rr2,rr21,rr24,rr27,rr3,rr31,rr32,rr33,rr34,rr36,rr43,rr46,rr48,rr49,rr51,rr52,rr58,rr6,rr9]
+    ·obtain rr27|rr27 := rr27
+     ·linarith only[hh2,hh5,rr0,rr11,rr14,rr15,rr2,rr21,rr22,rr27,rr3,rr31,rr32,rr33,rr34,rr36,rr52,rr58,rr6,rr9]
+     ·obtain rr19|rr19|rr19 := rr19
+      ·linarith only[hh2,hh5,rr0,rr14,rr15,rr19,rr2,rr21,rr22,rr27,rr3,rr31,rr32,rr33,rr34,rr36,rr52,rr58,rr6,rr9]
+      ·linarith only[hh2,rr0,rr15,rr19,rr2,rr21,rr24,rr27,rr3,rr31,rr32,rr33,rr34,rr36,rr52,rr58,rr6,rr9]
+      ·linarith only[hh2,rr0,rr15,rr19,rr2,rr21,rr24,rr27,rr3,rr31,rr32,rr33,rr34,rr36,rr52,rr58,rr6,rr9]
+ ·have gpos:0<g := by omega
+  have rr0:0 ≤ i := by clear * - ii;omega
+  have rr2:b ≤ i := by clear * - bi;omega
+  have rr3:0 ≤ v := by clear * - vn;omega
+  have rr6:e ≤ 1 := by clear * - eu;omega
+  have rr7:0 ≤ r := by clear * - rn;omega
+  have rr8:0 ≤ k+i := by clear * - ki;omega
+  have rr9:4*v-3*i+b ≤ 2*k-w := by clear * - so;omega
+  have rr10:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e := by clear * - er;omega
+  have rr11:0 ≤ a := by clear * - an;omega
+  have rr17:2*(u/2) ≤ u ∧ u ≤ 2*(u/2)+1 := by clear * - ii;omega
+  have rr20:8 ≤ g := by clear * - ge gd;omega
+  have rr21:8*(g/8) ≤ g ∧ g ≤ 8*(g/8) := by clear * - gd;omega
+  have rr24:k ≤ r-w ∧ r-w ≤ k := by clear * - near;omega
+  have rr26:u ≤ 0 ∧ 0 ≤ u ∧ 1 ≤ n := by clear * - near;omega
+  have rr27:a+2*g-w-r ≤ 4*n ∨ 2*g-r-i ≤ 8*n := by clear * - near;omega
+  have rr30:16*(g/16) ≤ g ∧ g ≤ 16*(g/16)+8 := by clear * - gd;omega
+  have rr31:2*(a/2) ≤ a ∧ a ≤ 2*(a/2)+1 := by clear * - an;omega
+  have rr32:0 ≤ cr := by clear * - crn;omega
+  have rr33:0 ≤ mark := by clear * - markn;omega
+  have rr35:0 ≤ out := by clear * - outn;omega
+  have rr36:2*(n/2) ≤ n ∧ n ≤ 2*(n/2)+1 ∧ 2*(n/2) ≤ D := by clear * - near;omega
+  have rr37:i ≤ e := by clear * - ni gpos;omega
+  have rr39:e ≤ 0 ∨ a ≤ 0 ∨ 1 ≤ i ∨ 1 ≤ v ∨ 1 ≤ cr := by clear * - cre gpos eu ii vn;omega
+  have rr43:0 ≤ M+i := by clear * - mn;omega
+  have rr44:0 ≤ fer+i := by clear * - ferLo;omega
+  have rr46:fer+2*((r-fer)/2) ≤ r ∧ r ≤ fer+2*((r-fer)/2) := by clear * - ferPar er;omega
+  have rr47:0 ≤ sy := by clear * - syLo;omega
+  have rr49:a+M ≤ 2*fer+sy ∧ 2*fer+sy ≤ a+M := by clear * - fct;omega
+  have rr50:2*((M-w)/2) ≤ M-w ∧ M-w ≤ 2*((M-w)/2)+1 ∧ w+2*((M-w)/2) ≤ ch := by clear * - contact2;omega
+  have rr57:r ≤ fer ∨ e ≤ 0 ∨ 2*g+i-1 ≤ r ∨ 1 ≤ sy := by clear * - sy1 gpos eu;omega
+  have rr58:1+(1000009)*i+(-387640)*b+(-360789)*v+(370936)*k+(121473)*r+(-43360)*e+(-312004)*w+(-101)*g+(44984)*(2*(a/2))+(103)*(4*D)+(121310)*(16*(g/16))+(396578)*cr+(316209)*mark+(13869)*out+(10455)*ch ≤ 0 := by clear * - bad gpos;omega
+  obtain hh3|hh3 := lt_or_ge ((r-e)/2) (4:ℤ)
+  ·obtain hh4|hh4 := lt_or_ge e (1:ℤ)
+   ·obtain rr27|rr27 := rr27
+    ·obtain hh7|hh7 := lt_or_ge (a/2) (0:ℤ)
+     ·linarith only[hh7,rr11,rr31]
+     ·obtain hh8|hh8 := lt_or_ge (n/2) (2:ℤ)
+      ·linarith only[hh4,hh7,hh8,rr0,rr11,rr2,rr20,rr24,rr27,rr3,rr30,rr32,rr33,rr35,rr36,rr43,rr50,rr58,rr9]
+      ·obtain hh10|hh10 := lt_or_ge ((M-w)/2) (0:ℤ)
+       ·linarith only[hh10,hh4,hh7,hh8,rr0,rr2,rr20,rr24,rr3,rr30,rr32,rr33,rr35,rr36,rr43,rr50,rr58,rr9]
+       ·linarith only[hh10,hh4,hh7,hh8,rr0,rr2,rr20,rr24,rr3,rr30,rr32,rr33,rr35,rr36,rr50,rr58,rr8,rr9]
+    ·obtain hh7|hh7 := lt_or_ge (a/2) (0:ℤ)
+     ·linarith only[hh7,rr11,rr31]
+     ·obtain hh8|hh8 := lt_or_ge (n/2) (1:ℤ)
+      ·linarith only[hh3,hh4,hh8,rr10,rr20,rr27,rr36,rr37]
+      ·obtain hh10|hh10 := lt_or_ge ((M-w)/2) (0:ℤ)
+       ·linarith only[hh10,hh4,hh7,hh8,rr0,rr2,rr20,rr24,rr3,rr30,rr32,rr33,rr35,rr36,rr43,rr50,rr58,rr9]
+       ·linarith only[hh10,hh4,hh7,hh8,rr0,rr2,rr20,rr24,rr3,rr30,rr32,rr33,rr35,rr36,rr50,rr58,rr8,rr9]
+   ·obtain rr27|rr27 := rr27
+    ·obtain rr57|rr57|rr57|rr57 := rr57
+     ·obtain hh8|hh8 := lt_or_ge i (1:ℤ)
+      ·obtain hh9|hh9 := lt_or_ge ((r-e)/2) (0:ℤ)
+       ·linarith only[hh9,rr10,rr6,rr7]
+       ·obtain hh10|hh10 := lt_or_ge (a/2) (0:ℤ)
+        ·linarith only[hh10,rr11,rr31]
+        ·obtain rr39|rr39|rr39|rr39|rr39 := rr39
+         ·linarith only[hh4,rr39]
+         ·linarith only[hh10,hh4,hh9,rr0,rr10,rr2,rr20,rr24,rr27,rr3,rr30,rr32,rr33,rr35,rr36,rr39,rr47,rr49,rr50,rr57,rr58,rr9]
+         ·linarith only[hh8,rr39]
+         ·linarith only[hh10,hh9,rr0,rr10,rr2,rr20,rr24,rr27,rr30,rr31,rr32,rr33,rr35,rr36,rr39,rr43,rr47,rr49,rr50,rr57,rr58,rr9]
+         ·linarith only[hh10,hh4,hh9,rr0,rr10,rr2,rr20,rr24,rr27,rr3,rr30,rr31,rr33,rr35,rr36,rr39,rr47,rr49,rr50,rr57,rr58,rr9]
+      ·linarith only[hh8,rr11,rr2,rr20,rr24,rr27,rr3,rr30,rr31,rr32,rr33,rr35,rr36,rr47,rr49,rr50,rr57,rr58,rr6,rr7,rr9]
+     ·linarith only[hh4,rr57]
+     ·linarith only[hh3,rr0,rr10,rr20,rr57,rr6]
+     ·obtain hh9|hh9 := lt_or_ge ((r-e)/2) (0:ℤ)
+      ·linarith only[hh9,rr10,rr6,rr7]
+      ·obtain hh10|hh10 := lt_or_ge (a/2) (0:ℤ)
+       ·linarith only[hh10,rr11,rr31]
+       ·obtain hh11|hh11 := lt_or_ge ((r-fer)/2) (1:ℤ)
+        ·linarith only[hh10,hh11,hh4,hh9,rr0,rr10,rr2,rr20,rr24,rr27,rr3,rr30,rr31,rr32,rr33,rr35,rr36,rr46,rr49,rr50,rr57,rr58,rr9]
+        ·linarith only[hh10,hh11,rr0,rr2,rr20,rr24,rr27,rr3,rr30,rr32,rr33,rr35,rr36,rr43,rr44,rr46,rr49,rr50,rr57,rr58,rr6,rr9]
+    ·obtain rr57|rr57|rr57|rr57 := rr57
+     ·obtain hh8|hh8 := lt_or_ge i (1:ℤ)
+      ·obtain hh9|hh9 := lt_or_ge ((r-e)/2) (0:ℤ)
+       ·linarith only[hh9,rr10,rr6,rr7]
+       ·obtain hh10|hh10 := lt_or_ge (a/2) (0:ℤ)
+        ·linarith only[hh10,rr11,rr31]
+        ·obtain rr39|rr39|rr39|rr39|rr39 := rr39
+         ·linarith only[hh4,rr39]
+         ·linarith only[hh10,hh4,hh9,rr0,rr10,rr2,rr20,rr24,rr27,rr3,rr30,rr32,rr33,rr35,rr36,rr39,rr47,rr49,rr50,rr57,rr58,rr9]
+         ·linarith only[hh8,rr39]
+         ·linarith only[hh10,hh9,rr0,rr10,rr2,rr20,rr24,rr27,rr30,rr31,rr32,rr33,rr35,rr36,rr39,rr43,rr47,rr49,rr50,rr57,rr58,rr9]
+         ·linarith only[hh10,hh4,hh9,rr0,rr10,rr2,rr20,rr24,rr27,rr3,rr30,rr31,rr33,rr35,rr36,rr39,rr47,rr49,rr50,rr57,rr58,rr9]
+      ·linarith only[hh8,rr11,rr2,rr20,rr24,rr27,rr3,rr30,rr31,rr32,rr33,rr35,rr36,rr47,rr49,rr50,rr57,rr58,rr6,rr7,rr9]
+     ·linarith only[hh4,rr57]
+     ·linarith only[hh3,rr0,rr10,rr20,rr57,rr6]
+     ·obtain hh8|hh8 := lt_or_ge i (1:ℤ)
+      ·obtain hh9|hh9 := lt_or_ge ((r-e)/2) (0:ℤ)
+       ·linarith only[hh9,rr10,rr6,rr7]
+       ·obtain hh10|hh10 := lt_or_ge (a/2) (0:ℤ)
+        ·linarith only[hh10,rr11,rr31]
+        ·obtain rr39|rr39|rr39|rr39|rr39 := rr39
+         ·linarith only[hh4,rr39]
+         ·obtain hh12|hh12 := lt_or_ge ((r-fer)/2) (1:ℤ)
+          ·linarith only[hh10,hh12,hh4,hh9,rr0,rr10,rr2,rr20,rr24,rr27,rr3,rr30,rr32,rr33,rr35,rr36,rr39,rr46,rr49,rr50,rr57,rr58,rr9]
+          ·linarith only[hh10,hh12,rr0,rr2,rr20,rr24,rr27,rr3,rr30,rr32,rr33,rr35,rr36,rr39,rr44,rr46,rr49,rr50,rr57,rr58,rr6,rr9]
+         ·linarith only[hh8,rr39]
+         ·linarith only[hh10,hh9,rr0,rr10,rr2,rr20,rr24,rr27,rr30,rr32,rr33,rr35,rr36,rr39,rr43,rr50,rr58,rr6,rr9]
+         ·linarith only[hh10,hh9,rr0,rr10,rr2,rr20,rr24,rr27,rr3,rr30,rr33,rr35,rr36,rr39,rr43,rr50,rr58,rr6,rr9]
+      ·linarith only[hh8,rr11,rr2,rr20,rr24,rr27,rr3,rr30,rr31,rr32,rr33,rr35,rr36,rr43,rr50,rr58,rr6,rr7,rr9]
+  ·linarith only[hh3,rr0,rr10,rr11,rr2,rr20,rr24,rr26,rr3,rr30,rr31,rr32,rr33,rr35,rr36,rr43,rr50,rr58,rr6,rr9]
+ ·have gpos:0<g := by omega
+  have rr0:0 ≤ i := by clear * - ii;omega
+  have rr1:0 ≤ b := by clear * - bn;omega
+  have rr2:b ≤ i := by clear * - bi;omega
+  have rr3:0 ≤ v := by clear * - vn;omega
+  have rr4:i+v ≤ 1 := by clear * - iv;omega
+  have rr5:0 ≤ e := by clear * - en;omega
+  have rr6:e ≤ 1 := by clear * - eu;omega
+  have rr9:4*v-3*i+b ≤ 2*k-w := by clear * - so;omega
+  have rr10:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e := by clear * - er;omega
+  have rr11:0 ≤ a := by clear * - an;omega
+  have rr12:0 ≤ z := by clear * - zn;omega
+  have rr14:4*u ≤ z+k-r+w ∧ z+k-r+w ≤ 4*u := by clear * - ord;omega
+  have rr15:-1 ≤ D := by clear * - lo;omega
+  have rr16:2*(u/2)-u ≤ D := by clear * - lo;omega
+  have rr17:2*(u/2) ≤ u ∧ u ≤ 2*(u/2)+1 := by clear * - ii;omega
+  have rr20:8 ≤ g := by clear * - ge gd;omega
+  have rr21:8*(g/8) ≤ g ∧ g ≤ 8*(g/8) := by clear * - gd;omega
+  have rr22:0 ≤ z ∧ z ≤ 0 := by clear * - zz;omega
+  have rr23:v ≤ e := by clear * - ve ii iv en;omega
+  have rr24:w ≤ 2*g+a-r ∧ 2*g+a-r ≤ w := by clear * - high;omega
+  have rr25:w ≤ 2*r+i-4*v := by clear * - high;omega
+  have rr26:5*w ≤ 4*g+4*r-2*e+5*i+2 := by clear * - high;omega
+  have rr27:v ≤ 0 ∨ a ≤ 1 ∧ 1 ≤ a := by clear * - high ii iv;omega
+  have rr30:16*(g/16) ≤ g ∧ g ≤ 16*(g/16)+8 := by clear * - gd;omega
+  have rr31:2*(a/2) ≤ a ∧ a ≤ 2*(a/2)+1 := by clear * - an;omega
+  have rr32:0 ≤ cr := by clear * - crn;omega
+  have rr33:0 ≤ mark := by clear * - markn;omega
+  have rr35:0 ≤ out := by clear * - outn;omega
+  have rr36:i ≤ e := by clear * - ni gpos;omega
+  have rr37:g ≤ 7 ∨ 9 ≤ g ∨ r ≤ 7 ∨ w ≤ r+4+i := by clear * - limit;omega
+  have rr38:e ≤ 0 ∨ a ≤ 0 ∨ 1 ≤ i ∨ 1 ≤ v ∨ 1 ≤ cr := by clear * - cre gpos eu ii vn;omega
+  have rr39:b ≤ 0 ∨ 2 ≤ b ∨ k ≤ 5 ∨ 7 ≤ k ∨ r ≤ 6 ∨ 8 ≤ r ∨ w ≤ 12 ∨ 14 ≤ w ∨ g ≤ 7 ∨ 9 ≤ g ∨ a ≤ 3 ∨ 5 ≤ a ∨ 1 ≤ mark := by clear * - ma1 bi ii iv vn rn an en eu ge;omega
+  have rr41:k ≤ 6 ∨ 8 ≤ k ∨ r ≤ 5 ∨ 7 ≤ r ∨ e ≤ -1 ∨ 1 ≤ e ∨ g ≤ 7 ∨ 9 ≤ g ∨ a ≤ 0 ∨ 2 ≤ a ∨ 1 ≤ out := by clear * - ou1 bi ii iv vn rn an en eu ge;omega
+  have rr42:0 ≤ M+i := by clear * - mn;omega
+  have rr43:0 ≤ fer+i := by clear * - ferLo;omega
+  have rr44:fer ≤ r := by clear * - ferHi;omega
+  have rr45:fer+2*((r-fer)/2) ≤ r ∧ r ≤ fer+2*((r-fer)/2) := by clear * - ferPar er;omega
+  have rr46:0 ≤ sy := by clear * - syLo;omega
+  have rr47:sy ≤ 1 := by clear * - syHi;omega
+  have rr48:a+M ≤ 2*fer+sy ∧ 2*fer+sy ≤ a+M := by clear * - fct;omega
+  have rr49:2*((M-w)/2) ≤ M-w ∧ M-w ≤ 2*((M-w)/2)+1 ∧ w+2*((M-w)/2) ≤ ch := by clear * - contact2;omega
+  have rr50:2*(((r-fer)/2)/2) ≤ ((r-fer)/2) ∧ ((r-fer)/2) ≤ 2*(((r-fer)/2)/2)+1 := by clear * - contact1;omega
+  have rr51:M+w+fer-a-g+2*(((r-fer)/2)/2) ≤ ch ∨ 2*r-e-a ≤ ch := by clear * - contact1;omega
+  have rr52:1 ≤ e ∨ 1 ≤ i ∨ a ≤ 1 ∨ 3 ≤ a ∨ 2 ≤ M := by clear * - mev en ii;omega
+  have rr53:r ≤ 2 ∨ e ≤ 0 ∨ 2 ≤ a ∨ 1 ≤ i ∧ a ≤ 0 ∨ 2 ≤ M := by clear * - mo gpos eu en ii an;omega
+  have rr54:r ≤ 2 ∨ e ≤ 0 ∨ 1 ≤ a ∨ 1 ≤ i ∨ 3 ≤ M := by clear * - mt3 gpos eu en ii an;omega
+  have rr55:r ≤ fer ∨ 1 ≤ e ∨ 2*g ≤ r ∨ sy ≤ 0 := by clear * - sy0 gpos en;omega
+  have rr56:r ≤ fer ∨ e ≤ 0 ∨ 2*g+i-1 ≤ r ∨ 1 ≤ sy := by clear * - sy1 gpos eu;omega
+  have rr57:1+(1000009)*i+(-387640)*b+(-360789)*v+(370936)*k+(121473)*r+(-43360)*e+(-312004)*w+(-101)*g+(44984)*(2*(a/2))+(103)*(4*D)+(121310)*(16*(g/16))+(396578)*cr+(316209)*mark+(13869)*out+(10455)*ch ≤ 0 := by clear * - bad gpos;omega
+  obtain hh2|hh2 := lt_or_ge (g/8) (2:ℤ)
+  ·obtain hh3|hh3 := lt_or_ge ((r-e)/2) (4:ℤ)
+   ·obtain hh4|hh4 := lt_or_ge e (1:ℤ)
+    ·obtain hh5|hh5 := lt_or_ge u (3:ℤ)
+     ·linarith only[hh3,hh4,hh5,rr1,rr10,rr11,rr12,rr14,rr20,rr24,rr3,rr36,rr9]
+     ·obtain rr51|rr51 := rr51
+      ·obtain hh7|hh7 := lt_or_ge ((r-e)/2) (3:ℤ)
+       ·linarith only[hh4,hh7,rr10,rr11,rr20,rr24,rr25,rr3,rr36]
+       ·obtain rr55|rr55|rr55|rr55 := rr55
+        ·obtain rr41|rr41|rr41|rr41|rr41|rr41|rr41|rr41|rr41|rr41|rr41 := rr41
+         ·linarith only[hh2,hh4,hh5,hh7,rr10,rr14,rr21,rr22,rr26,rr36,rr41]
+         ·linarith only[hh2,hh3,hh4,rr0,rr10,rr15,rr2,rr21,rr23,rr24,rr26,rr30,rr31,rr32,rr33,rr35,rr41,rr45,rr46,rr48,rr50,rr51,rr55,rr57]
+         ·linarith only[hh7,rr10,rr41,rr5]
+         ·linarith only[hh3,hh4,rr10,rr41]
+         ·linarith only[rr41,rr5]
+         ·linarith only[hh4,rr41]
+         ·linarith only[rr20,rr41]
+         ·linarith only[hh2,rr21,rr41]
+         ·linarith only[hh2,hh5,hh7,rr0,rr10,rr14,rr15,rr2,rr21,rr22,rr23,rr24,rr30,rr31,rr32,rr33,rr35,rr41,rr45,rr46,rr48,rr5,rr50,rr51,rr55,rr57]
+         ·linarith only[hh3,hh4,rr10,rr20,rr24,rr26,rr36,rr41]
+         ·obtain hh10|hh10 := lt_or_ge (a/2) (1:ℤ)
+          ·linarith only[hh10,hh2,hh5,hh7,rr0,rr10,rr14,rr15,rr2,rr21,rr22,rr23,rr24,rr30,rr31,rr32,rr33,rr41,rr45,rr46,rr48,rr5,rr50,rr51,rr55,rr57]
+          ·linarith only[hh10,hh3,hh4,rr10,rr20,rr24,rr26,rr31,rr36]
+        ·linarith only[hh4,rr55]
+        ·linarith only[hh3,hh4,rr10,rr20,rr55]
+        ·obtain rr41|rr41|rr41|rr41|rr41|rr41|rr41|rr41|rr41|rr41|rr41 := rr41
+         ·linarith only[hh2,hh4,hh5,hh7,rr10,rr14,rr21,rr22,rr26,rr36,rr41]
+         ·linarith only[hh2,hh3,hh4,rr0,rr10,rr15,rr2,rr21,rr23,rr24,rr26,rr30,rr31,rr32,rr33,rr35,rr41,rr42,rr45,rr48,rr50,rr51,rr55,rr57]
+         ·linarith only[hh7,rr10,rr41,rr5]
+         ·linarith only[hh3,hh4,rr10,rr41]
+         ·linarith only[rr41,rr5]
+         ·linarith only[hh4,rr41]
+         ·linarith only[rr20,rr41]
+         ·linarith only[hh2,rr21,rr41]
+         ·linarith only[hh2,hh5,hh7,rr0,rr10,rr14,rr15,rr2,rr21,rr22,rr23,rr24,rr30,rr31,rr32,rr33,rr35,rr41,rr42,rr43,rr45,rr5,rr50,rr51,rr57]
+         ·linarith only[hh3,hh4,rr10,rr20,rr24,rr26,rr36,rr41]
+         ·obtain hh10|hh10 := lt_or_ge (a/2) (0:ℤ)
+          ·linarith only[hh10,rr11,rr31]
+          ·obtain hh11|hh11 := lt_or_ge ((r-fer)/2) (3:ℤ)
+           ·obtain hh12|hh12 := lt_or_ge (a/2) (1:ℤ)
+            ·obtain hh13|hh13 := lt_or_ge ((M-w)/2) (-4:ℤ)
+             ·linarith only[hh11,hh12,hh13,hh2,hh7,rr10,rr21,rr24,rr31,rr45,rr46,rr48,rr49,rr5]
+             ·obtain hh14|hh14 := lt_or_ge (((r-fer)/2)/2) (1:ℤ)
+              ·linarith only[hh12,hh14,hh2,hh5,hh7,rr0,rr10,rr14,rr15,rr2,rr21,rr22,rr23,rr24,rr30,rr31,rr32,rr33,rr41,rr45,rr46,rr48,rr5,rr50,rr51,rr57]
+              ·linarith only[hh10,hh13,hh14,hh2,hh4,hh5,hh7,rr0,rr10,rr14,rr15,rr2,rr21,rr22,rr23,rr24,rr30,rr32,rr33,rr41,rr45,rr48,rr49,rr50,rr51,rr55,rr57]
+            ·linarith only[hh12,hh3,hh4,rr10,rr20,rr24,rr26,rr31,rr36]
+           ·linarith only[hh10,hh11,hh2,hh3,hh4,hh5,rr10,rr14,rr15,rr2,rr21,rr22,rr23,rr24,rr30,rr32,rr33,rr36,rr41,rr42,rr45,rr48,rr50,rr51,rr55,rr57]
+      ·obtain hh7|hh7 := lt_or_ge ((r-e)/2) (3:ℤ)
+       ·linarith only[hh4,hh7,rr10,rr11,rr20,rr24,rr25,rr3,rr36]
+       ·obtain rr41|rr41|rr41|rr41|rr41|rr41|rr41|rr41|rr41|rr41|rr41 := rr41
+        ·linarith only[hh2,hh4,hh5,hh7,rr10,rr14,rr21,rr22,rr26,rr36,rr41]
+        ·linarith only[hh2,hh3,hh4,rr0,rr10,rr15,rr2,rr21,rr23,rr24,rr26,rr30,rr31,rr32,rr33,rr35,rr41,rr51,rr57]
+        ·linarith only[hh7,rr10,rr41,rr5]
+        ·linarith only[hh3,hh4,rr10,rr41]
+        ·linarith only[rr41,rr5]
+        ·linarith only[hh4,rr41]
+        ·linarith only[rr20,rr41]
+        ·linarith only[hh2,rr21,rr41]
+        ·linarith only[hh2,hh5,hh7,rr0,rr10,rr14,rr15,rr2,rr21,rr22,rr23,rr24,rr30,rr31,rr32,rr33,rr35,rr41,rr5,rr51,rr57]
+        ·linarith only[hh3,hh4,rr10,rr20,rr24,rr26,rr36,rr41]
+        ·obtain hh10|hh10 := lt_or_ge (a/2) (1:ℤ)
+         ·linarith only[hh10,hh2,hh5,hh7,rr0,rr10,rr14,rr15,rr2,rr21,rr22,rr23,rr24,rr30,rr31,rr32,rr33,rr41,rr5,rr51,rr57]
+         ·linarith only[hh10,hh3,hh4,rr10,rr20,rr24,rr26,rr31,rr36]
+    ·obtain hh5|hh5 := lt_or_ge u (3:ℤ)
+     ·obtain rr51|rr51 := rr51
+      ·obtain hh7|hh7 := lt_or_ge ((r-e)/2) (3:ℤ)
+       ·linarith only[hh5,hh7,rr1,rr10,rr11,rr12,rr14,rr20,rr24,rr3,rr4,rr6,rr9]
+       ·obtain hh8|hh8 := lt_or_ge b (1:ℤ)
+        ·obtain rr56|rr56|rr56|rr56 := rr56
+         ·obtain hh10|hh10 := lt_or_ge i (1:ℤ)
+          ·obtain hh11|hh11 := lt_or_ge (a/2) (0:ℤ)
+           ·linarith only[hh11,rr11,rr31]
+           ·obtain hh12|hh12 := lt_or_ge u (2:ℤ)
+            ·linarith only[hh10,hh12,hh3,rr1,rr10,rr11,rr12,rr14,rr20,rr24,rr3,rr6,rr9]
+            ·obtain rr38|rr38|rr38|rr38|rr38 := rr38
+             ·linarith only[hh4,rr38]
+             ·linarith only[hh11,hh12,hh2,hh4,hh7,rr0,rr10,rr14,rr15,rr2,rr21,rr22,rr24,rr30,rr32,rr33,rr35,rr38,rr45,rr46,rr48,rr50,rr51,rr56,rr57,rr9]
+             ·linarith only[hh10,rr38]
+             ·linarith only[hh11,hh5,rr0,rr11,rr12,rr14,rr15,rr2,rr20,rr24,rr30,rr32,rr33,rr35,rr38,rr45,rr46,rr48,rr50,rr51,rr56,rr57,rr6,rr9]
+             ·linarith only[hh11,hh4,hh5,hh7,rr0,rr10,rr12,rr14,rr15,rr2,rr20,rr3,rr30,rr31,rr33,rr35,rr38,rr45,rr46,rr48,rr50,rr51,rr56,rr57,rr9]
+          ·linarith only[hh10,hh4,hh5,hh7,hh8,rr10,rr12,rr14,rr15,rr20,rr24,rr3,rr30,rr31,rr32,rr33,rr35,rr45,rr46,rr48,rr50,rr51,rr56,rr57,rr9]
+         ·linarith only[hh4,rr56]
+         ·linarith only[hh3,rr0,rr10,rr20,rr56,rr6]
+         ·obtain rr53|rr53|rr53|rr53|rr53 := rr53
+          ·linarith only[hh4,hh7,rr10,rr53]
+          ·linarith only[hh4,rr53]
+          ·obtain hh11|hh11 := lt_or_ge (a/2) (1:ℤ)
+           ·linarith only[hh11,rr31,rr53]
+           ·obtain hh12|hh12 := lt_or_ge ((r-fer)/2) (4:ℤ)
+            ·obtain hh13|hh13 := lt_or_ge (u/2) (1:ℤ)
+             ·linarith only[hh13,hh3,rr1,rr10,rr12,rr14,rr17,rr20,rr24,rr3,rr4,rr53,rr6,rr9]
+             ·linarith only[hh11,hh12,hh13,hh3,hh5,hh8,rr10,rr12,rr14,rr16,rr20,rr24,rr3,rr30,rr32,rr33,rr35,rr45,rr48,rr50,rr51,rr53,rr56,rr57,rr6,rr9]
+            ·linarith only[hh12,hh3,rr10,rr36,rr42,rr45,rr47,rr48,rr53,rr6]
+          ·linarith only[hh2,hh4,hh7,hh8,rr10,rr15,rr21,rr24,rr3,rr30,rr31,rr32,rr33,rr35,rr42,rr43,rr45,rr50,rr51,rr53,rr57,rr9]
+          ·obtain rr54|rr54|rr54|rr54|rr54 := rr54
+           ·linarith only[hh4,hh7,rr10,rr54]
+           ·linarith only[hh4,rr54]
+           ·obtain rr38|rr38|rr38|rr38|rr38 := rr38
+            ·linarith only[hh4,rr38]
+            ·linarith only[rr38,rr54]
+            ·obtain hh13|hh13 := lt_or_ge (a/2) (1:ℤ)
+             ·linarith only[hh13,hh2,hh4,hh7,hh8,rr10,rr15,rr21,rr24,rr3,rr30,rr31,rr32,rr33,rr35,rr38,rr45,rr47,rr48,rr50,rr51,rr53,rr57,rr9]
+             ·linarith only[hh13,hh5,hh7,hh8,rr10,rr12,rr14,rr15,rr20,rr24,rr3,rr30,rr32,rr33,rr35,rr38,rr45,rr47,rr48,rr50,rr51,rr53,rr57,rr6,rr9]
+            ·linarith only[hh3,hh5,rr1,rr10,rr12,rr14,rr20,rr24,rr38,rr4,rr54,rr6,rr9]
+            ·obtain hh13|hh13 := lt_or_ge i (1:ℤ)
+             ·obtain hh14|hh14 := lt_or_ge (u/2) (1:ℤ)
+              ·linarith only[hh13,hh14,hh3,rr1,rr10,rr12,rr14,rr17,rr20,rr24,rr3,rr54,rr6,rr9]
+              ·linarith only[hh14,hh4,hh5,hh7,rr0,rr10,rr12,rr14,rr16,rr2,rr20,rr24,rr3,rr30,rr31,rr33,rr35,rr38,rr45,rr47,rr48,rr50,rr51,rr53,rr57,rr9]
+             ·linarith only[hh13,hh4,hh5,hh7,hh8,rr10,rr12,rr14,rr15,rr20,rr24,rr3,rr30,rr31,rr33,rr35,rr38,rr45,rr47,rr48,rr50,rr51,rr53,rr57,rr9]
+           ·obtain hh12|hh12 := lt_or_ge (a/2) (1:ℤ)
+            ·linarith only[hh12,hh2,hh4,hh7,hh8,rr10,rr15,rr21,rr24,rr3,rr30,rr31,rr32,rr33,rr35,rr45,rr47,rr48,rr50,rr51,rr53,rr54,rr57,rr9]
+            ·linarith only[hh12,hh5,hh7,hh8,rr10,rr12,rr14,rr15,rr20,rr24,rr3,rr30,rr32,rr33,rr35,rr45,rr47,rr48,rr50,rr51,rr53,rr54,rr57,rr6,rr9]
+           ·obtain hh12|hh12 := lt_or_ge i (1:ℤ)
+            ·obtain hh13|hh13 := lt_or_ge (a/2) (0:ℤ)
+             ·linarith only[hh13,rr11,rr31]
+             ·obtain hh14|hh14 := lt_or_ge u (2:ℤ)
+              ·linarith only[hh12,hh14,hh3,rr1,rr10,rr11,rr12,rr14,rr20,rr24,rr3,rr6,rr9]
+              ·obtain rr27|rr27 := rr27
+               ·obtain rr38|rr38|rr38|rr38|rr38 := rr38
+                ·linarith only[hh4,rr38]
+                ·linarith only[hh13,hh14,hh2,hh4,hh7,rr0,rr10,rr14,rr15,rr2,rr21,rr22,rr24,rr27,rr30,rr32,rr33,rr35,rr38,rr45,rr47,rr48,rr50,rr51,rr54,rr57]
+                ·linarith only[hh12,rr38]
+                ·linarith only[rr27,rr38]
+                ·linarith only[hh13,hh4,hh5,hh7,rr0,rr10,rr12,rr14,rr15,rr2,rr20,rr3,rr30,rr31,rr33,rr35,rr38,rr45,rr47,rr48,rr50,rr51,rr54,rr57,rr9]
+               ·obtain rr38|rr38|rr38|rr38|rr38 := rr38
+                ·linarith only[hh4,rr38]
+                ·linarith only[rr27,rr38]
+                ·linarith only[hh12,rr38]
+                ·linarith only[hh12,hh3,hh5,rr1,rr10,rr12,rr14,rr20,rr24,rr27,rr38,rr6,rr9]
+                ·linarith only[hh13,hh4,hh5,hh7,rr0,rr10,rr12,rr14,rr15,rr2,rr20,rr3,rr30,rr31,rr33,rr35,rr38,rr45,rr47,rr48,rr50,rr51,rr54,rr57,rr9]
+            ·obtain hh13|hh13 := lt_or_ge (a/2) (1:ℤ)
+             ·linarith only[hh12,hh13,hh2,hh4,hh7,hh8,rr10,rr15,rr21,rr24,rr3,rr30,rr31,rr32,rr33,rr35,rr45,rr47,rr48,rr50,rr51,rr54,rr57,rr9]
+             ·linarith only[hh12,hh13,hh5,hh7,hh8,rr10,rr12,rr14,rr15,rr20,rr24,rr3,rr30,rr32,rr33,rr35,rr45,rr47,rr48,rr50,rr51,rr54,rr57,rr6,rr9]
+        ·obtain hh9|hh9 := lt_or_ge (a/2) (0:ℤ)
+         ·linarith only[hh9,rr11,rr31]
+         ·obtain hh10|hh10 := lt_or_ge u (2:ℤ)
+          ·linarith only[hh10,hh3,hh8,rr10,rr11,rr12,rr14,rr20,rr24,rr3,rr4,rr6,rr9]
+          ·obtain rr53|rr53|rr53|rr53|rr53 := rr53
+           ·linarith only[hh4,hh7,rr10,rr53]
+           ·linarith only[hh4,rr53]
+           ·linarith only[hh3,hh5,hh8,rr10,rr12,rr14,rr20,rr24,rr3,rr4,rr53,rr6,rr9]
+           ·linarith only[hh10,hh2,hh4,hh7,hh9,rr10,rr14,rr15,rr2,rr21,rr22,rr24,rr30,rr32,rr33,rr35,rr4,rr42,rr43,rr45,rr50,rr51,rr53,rr57]
+           ·obtain hh12|hh12 := lt_or_ge (a/2) (1:ℤ)
+            ·linarith only[hh10,hh12,hh2,hh4,hh7,hh8,rr10,rr14,rr15,rr2,rr21,rr22,rr24,rr30,rr31,rr32,rr33,rr35,rr4,rr45,rr47,rr48,rr50,rr51,rr53,rr57]
+            ·linarith only[hh12,hh3,hh5,hh8,rr10,rr12,rr14,rr20,rr24,rr3,rr31,rr4,rr6,rr9]
+      ·obtain hh8|hh8 := lt_or_ge ((r-e)/2) (3:ℤ)
+       ·linarith only[hh5,hh8,rr1,rr10,rr11,rr12,rr14,rr20,rr24,rr3,rr4,rr6,rr9]
+       ·obtain hh9|hh9 := lt_or_ge b (1:ℤ)
+        ·obtain hh10|hh10 := lt_or_ge i (1:ℤ)
+         ·obtain hh11|hh11 := lt_or_ge (a/2) (0:ℤ)
+          ·linarith only[hh11,rr11,rr31]
+          ·obtain hh12|hh12 := lt_or_ge u (2:ℤ)
+           ·linarith only[hh10,hh12,hh3,rr1,rr10,rr11,rr12,rr14,rr20,rr24,rr3,rr6,rr9]
+           ·obtain rr38|rr38|rr38|rr38|rr38 := rr38
+            ·linarith only[hh4,rr38]
+            ·linarith only[hh11,hh12,hh2,hh4,hh8,rr0,rr10,rr14,rr15,rr2,rr21,rr22,rr24,rr30,rr32,rr33,rr35,rr38,rr51,rr57,rr9]
+            ·linarith only[hh10,rr38]
+            ·linarith only[hh11,hh5,rr0,rr11,rr12,rr14,rr15,rr2,rr20,rr24,rr30,rr32,rr33,rr35,rr38,rr51,rr57,rr6,rr9]
+            ·linarith only[hh11,hh4,hh5,hh8,rr0,rr10,rr12,rr14,rr15,rr2,rr20,rr3,rr30,rr31,rr33,rr35,rr38,rr51,rr57,rr9]
+         ·linarith only[hh10,hh4,hh5,hh8,hh9,rr10,rr12,rr14,rr15,rr20,rr24,rr3,rr30,rr31,rr32,rr33,rr35,rr51,rr57,rr9]
+        ·obtain hh11|hh11 := lt_or_ge u (2:ℤ)
+         ·linarith only[hh11,hh3,hh9,rr10,rr11,rr12,rr14,rr20,rr24,rr3,rr4,rr6,rr9]
+         ·obtain hh12|hh12 := lt_or_ge (a/2) (1:ℤ)
+          ·linarith only[hh11,hh12,hh2,hh4,hh8,hh9,rr10,rr14,rr15,rr2,rr21,rr22,rr24,rr30,rr31,rr32,rr33,rr35,rr4,rr51,rr57]
+          ·linarith only[hh12,hh3,hh5,hh9,rr10,rr12,rr14,rr20,rr24,rr3,rr31,rr4,rr6,rr9]
+     ·obtain rr51|rr51 := rr51
+      ·obtain hh7|hh7 := lt_or_ge b (1:ℤ)
+       ·obtain rr38|rr38|rr38|rr38|rr38 := rr38
+        ·linarith only[hh4,rr38]
+        ·obtain rr53|rr53|rr53|rr53|rr53 := rr53
+         ·linarith only[rr11,rr20,rr24,rr26,rr3,rr36,rr4,rr53]
+         ·linarith only[hh4,rr53]
+         ·linarith only[rr38,rr53]
+         ·linarith only[hh2,hh5,hh7,rr14,rr15,rr21,rr22,rr24,rr25,rr3,rr30,rr31,rr32,rr33,rr35,rr38,rr42,rr43,rr45,rr50,rr51,rr53,rr57,rr6]
+         ·obtain rr54|rr54|rr54|rr54|rr54 := rr54
+          ·linarith only[rr11,rr20,rr24,rr26,rr3,rr36,rr4,rr54]
+          ·linarith only[hh4,rr54]
+          ·linarith only[rr38,rr54]
+          ·linarith only[hh2,hh5,hh7,rr14,rr15,rr21,rr22,rr24,rr25,rr3,rr30,rr31,rr32,rr33,rr35,rr38,rr45,rr47,rr48,rr50,rr51,rr53,rr54,rr57,rr6]
+          ·obtain hh12|hh12 := lt_or_ge i (1:ℤ)
+           ·obtain hh13|hh13 := lt_or_ge ((r-e)/2) (3:ℤ)
+            ·linarith only[hh12,hh13,rr10,rr11,rr20,rr24,rr26,rr6]
+            ·linarith only[hh13,hh2,hh4,hh5,rr0,rr10,rr14,rr15,rr2,rr21,rr22,rr24,rr25,rr30,rr31,rr32,rr33,rr35,rr38,rr45,rr47,rr48,rr50,rr51,rr54,rr57]
+           ·linarith only[hh12,hh2,hh5,hh7,rr14,rr15,rr21,rr22,rr24,rr25,rr3,rr30,rr31,rr32,rr33,rr35,rr38,rr45,rr47,rr48,rr50,rr51,rr54,rr57,rr6]
+        ·linarith only[hh2,hh4,hh5,hh7,rr14,rr15,rr21,rr22,rr24,rr25,rr26,rr30,rr31,rr32,rr33,rr35,rr38,rr4,rr42,rr45,rr47,rr48,rr50,rr51,rr57]
+        ·linarith only[hh3,hh5,hh7,rr10,rr14,rr15,rr2,rr20,rr22,rr24,rr25,rr30,rr31,rr32,rr33,rr35,rr38,rr42,rr45,rr47,rr48,rr50,rr51,rr57,rr6]
+        ·linarith only[hh2,hh4,hh5,rr0,rr14,rr15,rr2,rr21,rr22,rr24,rr25,rr26,rr30,rr31,rr33,rr35,rr38,rr42,rr45,rr47,rr48,rr50,rr51,rr57,rr9]
+       ·obtain hh8|hh8 := lt_or_ge (a/2) (0:ℤ)
+        ·linarith only[hh8,rr11,rr31]
+        ·obtain rr53|rr53|rr53|rr53|rr53 := rr53
+         ·linarith only[rr11,rr20,rr24,rr26,rr36,rr53,rr6]
+         ·linarith only[hh4,rr53]
+         ·obtain hh10|hh10 := lt_or_ge ((r-e)/2) (3:ℤ)
+          ·linarith only[hh10,rr10,rr20,rr24,rr26,rr3,rr4,rr53,rr6]
+          ·obtain rr39|rr39|rr39|rr39|rr39|rr39|rr39|rr39|rr39|rr39|rr39|rr39|rr39 := rr39
+           ·linarith only[hh7,rr39]
+           ·linarith only[rr2,rr3,rr39,rr4]
+           ·linarith only[hh10,hh5,hh7,rr10,rr14,rr22,rr3,rr36,rr39,rr4,rr9]
+           ·linarith only[hh2,hh3,hh4,hh7,rr10,rr15,rr2,rr21,rr24,rr26,rr30,rr31,rr32,rr33,rr35,rr39,rr4,rr42,rr45,rr47,rr48,rr50,rr51,rr57]
+           ·linarith only[hh10,hh4,rr10,rr39]
+           ·linarith only[hh3,rr10,rr39,rr6]
+           ·linarith only[hh10,hh4,hh5,hh7,rr10,rr14,rr15,rr2,rr20,rr22,rr24,rr30,rr31,rr32,rr33,rr35,rr39,rr4,rr42,rr45,rr47,rr48,rr50,rr51,rr57]
+           ·linarith only[hh2,hh3,rr10,rr21,rr26,rr3,rr39,rr4,rr6]
+           ·linarith only[rr20,rr39]
+           ·linarith only[hh2,rr21,rr39]
+           ·linarith only[hh10,hh2,hh4,hh5,hh7,rr10,rr14,rr15,rr2,rr21,rr22,rr24,rr30,rr31,rr32,rr33,rr35,rr39,rr4,rr42,rr45,rr47,rr48,rr50,rr51,rr57]
+           ·linarith only[hh3,rr10,rr20,rr24,rr26,rr3,rr39,rr4,rr6]
+           ·linarith only[hh10,hh2,hh4,hh5,hh7,rr10,rr14,rr15,rr2,rr21,rr22,rr24,rr26,rr30,rr31,rr32,rr35,rr39,rr4,rr42,rr45,rr47,rr48,rr50,rr51,rr57]
+         ·linarith only[hh2,hh5,hh8,rr14,rr15,rr2,rr21,rr22,rr24,rr25,rr3,rr30,rr32,rr33,rr35,rr42,rr43,rr45,rr50,rr51,rr53,rr57,rr6]
+         ·obtain hh10|hh10 := lt_or_ge ((r-e)/2) (3:ℤ)
+          ·linarith only[hh10,hh5,hh8,rr10,rr14,rr15,rr2,rr20,rr22,rr24,rr25,rr3,rr30,rr32,rr33,rr35,rr4,rr45,rr47,rr48,rr50,rr51,rr53,rr57,rr6]
+          ·obtain rr39|rr39|rr39|rr39|rr39|rr39|rr39|rr39|rr39|rr39|rr39|rr39|rr39 := rr39
+           ·linarith only[hh7,rr39]
+           ·linarith only[rr2,rr3,rr39,rr4]
+           ·linarith only[hh10,hh5,hh7,rr10,rr14,rr22,rr3,rr36,rr39,rr4,rr9]
+           ·linarith only[hh2,hh3,hh4,hh7,rr10,rr15,rr2,rr21,rr24,rr26,rr30,rr31,rr32,rr33,rr35,rr39,rr4,rr45,rr47,rr48,rr50,rr51,rr53,rr57]
+           ·linarith only[hh10,hh4,rr10,rr39]
+           ·linarith only[hh3,rr10,rr39,rr6]
+           ·linarith only[hh10,hh4,hh5,hh7,rr10,rr14,rr15,rr2,rr20,rr22,rr24,rr30,rr31,rr32,rr33,rr35,rr39,rr4,rr45,rr47,rr48,rr50,rr51,rr53,rr57]
+           ·linarith only[hh2,hh3,rr10,rr21,rr26,rr3,rr39,rr4,rr6]
+           ·linarith only[rr20,rr39]
+           ·linarith only[hh2,rr21,rr39]
+           ·linarith only[hh10,hh2,hh4,hh5,hh7,rr10,rr14,rr15,rr2,rr21,rr22,rr24,rr30,rr31,rr32,rr33,rr35,rr39,rr4,rr45,rr47,rr48,rr50,rr51,rr53,rr57]
+           ·linarith only[hh3,rr10,rr20,rr24,rr26,rr3,rr39,rr4,rr6]
+           ·linarith only[hh10,hh2,hh4,hh5,hh7,rr10,rr14,rr15,rr2,rr21,rr22,rr24,rr26,rr30,rr31,rr32,rr35,rr39,rr4,rr45,rr47,rr48,rr50,rr51,rr53,rr57]
+      ·obtain hh8|hh8 := lt_or_ge ((r-e)/2) (3:ℤ)
+       ·linarith only[hh5,hh8,rr10,rr14,rr15,rr2,rr20,rr22,rr24,rr25,rr3,rr30,rr31,rr32,rr33,rr35,rr4,rr51,rr57,rr6]
+       ·obtain rr39|rr39|rr39|rr39|rr39|rr39|rr39|rr39|rr39|rr39|rr39|rr39|rr39 := rr39
+        ·obtain rr27|rr27 := rr27
+         ·obtain rr38|rr38|rr38|rr38|rr38 := rr38
+          ·linarith only[hh4,rr38]
+          ·linarith only[hh2,hh4,hh5,hh8,rr0,rr10,rr14,rr15,rr2,rr21,rr22,rr24,rr27,rr30,rr31,rr32,rr33,rr35,rr38,rr51,rr57]
+          ·linarith only[hh2,hh4,hh5,hh8,rr10,rr14,rr15,rr21,rr22,rr24,rr26,rr27,rr30,rr31,rr32,rr33,rr35,rr38,rr39,rr51,rr57]
+          ·linarith only[rr27,rr38]
+          ·linarith only[hh2,hh4,hh5,hh8,rr10,rr14,rr15,rr2,rr21,rr22,rr24,rr26,rr27,rr30,rr31,rr33,rr35,rr38,rr39,rr51,rr57]
+         ·linarith only[hh2,hh4,hh5,hh8,rr0,rr10,rr14,rr15,rr2,rr21,rr22,rr24,rr25,rr27,rr30,rr31,rr32,rr33,rr35,rr51,rr57]
+        ·linarith only[rr2,rr36,rr39,rr6]
+        ·linarith only[hh2,hh5,hh8,rr10,rr14,rr21,rr22,rr26,rr36,rr39,rr6]
+        ·obtain rr38|rr38|rr38|rr38|rr38 := rr38
+         ·linarith only[hh4,rr38]
+         ·linarith only[hh2,hh4,hh5,hh8,rr0,rr10,rr14,rr15,rr2,rr21,rr22,rr24,rr25,rr30,rr31,rr32,rr33,rr35,rr38,rr51,rr57]
+         ·linarith only[hh2,hh3,hh4,rr10,rr15,rr2,rr21,rr24,rr26,rr30,rr31,rr32,rr33,rr35,rr38,rr39,rr4,rr51,rr57]
+         ·linarith only[hh3,hh5,rr10,rr14,rr15,rr2,rr20,rr22,rr24,rr25,rr30,rr31,rr32,rr33,rr35,rr38,rr4,rr51,rr57,rr6]
+         ·linarith only[hh2,hh4,rr0,rr15,rr2,rr21,rr24,rr25,rr26,rr30,rr31,rr33,rr35,rr38,rr39,rr51,rr57,rr9]
+        ·linarith only[hh4,hh8,rr10,rr39]
+        ·linarith only[hh3,rr10,rr39,rr6]
+        ·obtain rr38|rr38|rr38|rr38|rr38 := rr38
+         ·linarith only[hh4,rr38]
+         ·linarith only[hh2,hh4,hh5,hh8,rr0,rr10,rr14,rr15,rr2,rr21,rr22,rr24,rr25,rr30,rr31,rr32,rr33,rr35,rr38,rr51,rr57]
+         ·linarith only[hh4,hh5,hh8,rr10,rr14,rr15,rr2,rr20,rr22,rr24,rr30,rr31,rr32,rr33,rr35,rr38,rr39,rr4,rr51,rr57]
+         ·linarith only[hh3,hh5,rr10,rr14,rr15,rr2,rr20,rr22,rr24,rr25,rr30,rr31,rr32,rr33,rr35,rr38,rr4,rr51,rr57,rr6]
+         ·linarith only[hh4,hh5,hh8,rr0,rr10,rr14,rr15,rr2,rr22,rr24,rr26,rr30,rr31,rr33,rr35,rr38,rr39,rr51,rr57,rr9]
+        ·linarith only[hh2,hh3,rr10,rr21,rr26,rr3,rr39,rr4,rr6]
+        ·linarith only[rr20,rr39]
+        ·linarith only[hh2,rr21,rr39]
+        ·obtain rr38|rr38|rr38|rr38|rr38 := rr38
+         ·linarith only[hh4,rr38]
+         ·linarith only[hh2,hh4,hh5,hh8,rr0,rr10,rr14,rr15,rr2,rr21,rr22,rr24,rr25,rr30,rr31,rr32,rr33,rr35,rr38,rr51,rr57]
+         ·linarith only[hh2,hh4,hh5,hh8,rr10,rr14,rr15,rr2,rr21,rr22,rr24,rr30,rr31,rr32,rr33,rr35,rr38,rr39,rr4,rr51,rr57]
+         ·linarith only[hh3,hh5,rr10,rr14,rr15,rr2,rr20,rr22,rr24,rr25,rr30,rr31,rr32,rr33,rr35,rr38,rr4,rr51,rr57,rr6]
+         ·linarith only[hh2,hh4,hh5,hh8,rr0,rr10,rr14,rr15,rr2,rr21,rr22,rr24,rr26,rr30,rr31,rr33,rr35,rr38,rr51,rr57,rr9]
+        ·linarith only[hh3,rr10,rr20,rr24,rr26,rr36,rr39,rr6]
+        ·obtain rr27|rr27 := rr27
+         ·linarith only[hh2,hh4,hh5,hh8,rr10,rr14,rr15,rr2,rr21,rr22,rr24,rr26,rr27,rr30,rr31,rr32,rr35,rr39,rr4,rr51,rr57]
+         ·linarith only[hh2,hh4,hh5,hh8,rr0,rr10,rr14,rr15,rr2,rr21,rr22,rr24,rr25,rr27,rr30,rr31,rr32,rr35,rr39,rr51,rr57]
+   ·obtain hh4|hh4 := lt_or_ge e (1:ℤ)
+    ·obtain hh5|hh5 := lt_or_ge u (3:ℤ)
+     ·obtain rr51|rr51 := rr51
+      ·obtain hh7|hh7 := lt_or_ge (a/2) (0:ℤ)
+       ·linarith only[hh7,rr11,rr31]
+       ·obtain hh8|hh8 := lt_or_ge ((M-w)/2) (-4:ℤ)
+        ·obtain rr55|rr55|rr55|rr55 := rr55
+         ·linarith only[hh4,hh5,hh8,rr1,rr12,rr14,rr15,rr20,rr24,rr3,rr30,rr31,rr32,rr33,rr35,rr36,rr45,rr46,rr48,rr49,rr50,rr51,rr55,rr57,rr9]
+         ·linarith only[hh4,rr55]
+         ·linarith only[hh4,hh5,rr0,rr12,rr14,rr15,rr2,rr20,rr24,rr3,rr30,rr31,rr32,rr33,rr35,rr42,rr45,rr47,rr48,rr50,rr51,rr55,rr57,rr9]
+         ·obtain hh10|hh10 := lt_or_ge ((r-fer)/2) (4:ℤ)
+          ·obtain rr52|rr52|rr52|rr52|rr52 := rr52
+           ·linarith only[hh4,rr52]
+           ·linarith only[hh4,rr36,rr52]
+           ·linarith only[hh10,hh2,hh3,hh8,rr10,rr21,rr24,rr45,rr46,rr48,rr49,rr5,rr52]
+           ·obtain hh12|hh12 := lt_or_ge ((r-e)/2) (5:ℤ)
+            ·linarith only[hh12,hh4,hh5,rr1,rr10,rr12,rr14,rr20,rr24,rr3,rr36,rr52,rr9]
+            ·obtain hh13|hh13 := lt_or_ge (a/2) (3:ℤ)
+             ·linarith only[hh10,hh12,hh13,hh2,hh8,rr10,rr21,rr24,rr31,rr45,rr46,rr48,rr49,rr5]
+             ·linarith only[hh10,hh12,hh13,hh4,hh5,rr0,rr10,rr12,rr14,rr15,rr2,rr20,rr24,rr3,rr30,rr32,rr33,rr35,rr45,rr46,rr48,rr50,rr51,rr57,rr9]
+           ·obtain hh12|hh12 := lt_or_ge ((r-e)/2) (5:ℤ)
+            ·linarith only[hh12,hh4,hh5,hh8,rr1,rr10,rr12,rr14,rr3,rr36,rr49,rr52,rr9]
+            ·obtain hh13|hh13 := lt_or_ge (a/2) (3:ℤ)
+             ·linarith only[hh10,hh12,hh13,hh2,hh8,rr10,rr21,rr24,rr31,rr45,rr46,rr48,rr49,rr5]
+             ·linarith only[hh12,hh13,hh4,hh5,rr0,rr10,rr12,rr14,rr15,rr2,rr20,rr24,rr3,rr30,rr32,rr33,rr35,rr45,rr48,rr50,rr51,rr52,rr55,rr57,rr9]
+          ·linarith only[hh10,hh2,hh4,hh8,rr15,rr2,rr21,rr24,rr3,rr30,rr31,rr32,rr33,rr35,rr36,rr42,rr45,rr48,rr49,rr50,rr51,rr55,rr57,rr9]
+        ·obtain hh9|hh9 := lt_or_ge (((r-fer)/2)/2) (2:ℤ)
+         ·obtain hh10|hh10 := lt_or_ge u (2:ℤ)
+          ·linarith only[hh10,hh3,hh4,hh7,hh9,rr0,rr10,rr12,rr14,rr15,rr2,rr20,rr24,rr3,rr30,rr32,rr33,rr35,rr45,rr46,rr48,rr50,rr51,rr57,rr9]
+          ·obtain rr55|rr55|rr55|rr55 := rr55
+           ·obtain hh13|hh13 := lt_or_ge (u/2) (1:ℤ)
+            ·linarith only[hh10,hh13,rr17]
+            ·obtain hh14|hh14 := lt_or_ge ((M-w)/2) (1:ℤ)
+             ·linarith only[hh13,hh14,hh4,hh5,rr1,rr12,rr14,rr16,rr20,rr24,rr3,rr30,rr31,rr32,rr33,rr35,rr36,rr45,rr46,rr48,rr49,rr50,rr51,rr55,rr57,rr9]
+             ·obtain hh15|hh15 := lt_or_ge (((r-fer)/2)/2) (0:ℤ)
+              ·linarith only[hh15,rr44,rr45,rr50]
+              ·obtain hh16|hh16 := lt_or_ge k (6:ℤ)
+               ·linarith only[hh10,hh16,hh3,hh4,rr1,rr10,rr14,rr22,rr3,rr36,rr9]
+               ·linarith only[hh13,hh14,hh15,hh16,hh4,hh5,rr0,rr12,rr14,rr16,rr2,rr20,rr23,rr24,rr30,rr31,rr32,rr33,rr35,rr49,rr51,rr55,rr57,rr9]
+           ·linarith only[hh4,rr55]
+           ·linarith only[hh4,hh5,hh8,rr0,rr12,rr14,rr15,rr2,rr20,rr24,rr3,rr30,rr31,rr32,rr33,rr35,rr45,rr47,rr48,rr49,rr50,rr51,rr55,rr57,rr9]
+           ·obtain hh12|hh12 := lt_or_ge (a/2) (1:ℤ)
+            ·linarith only[hh10,hh12,hh2,hh3,hh9,rr0,rr10,rr14,rr15,rr2,rr21,rr22,rr23,rr24,rr30,rr31,rr32,rr33,rr35,rr45,rr46,rr48,rr5,rr50,rr51,rr57]
+            ·obtain hh13|hh13 := lt_or_ge ((r-fer)/2) (3:ℤ)
+             ·obtain hh14|hh14 := lt_or_ge (u/2) (1:ℤ)
+              ·linarith only[hh10,hh14,rr17]
+              ·obtain hh15|hh15 := lt_or_ge ((M-w)/2) (-3:ℤ)
+               ·linarith only[hh13,hh14,hh15,hh4,hh5,rr1,rr12,rr14,rr16,rr20,rr24,rr3,rr30,rr31,rr32,rr33,rr35,rr36,rr45,rr46,rr48,rr49,rr50,rr51,rr57,rr9]
+               ·obtain hh16|hh16 := lt_or_ge (((r-fer)/2)/2) (1:ℤ)
+                ·obtain hh17|hh17 := lt_or_ge ((M-w)/2) (-1:ℤ)
+                 ·linarith only[hh14,hh16,hh17,hh4,hh5,rr1,rr12,rr14,rr16,rr20,rr24,rr3,rr30,rr31,rr32,rr33,rr35,rr36,rr45,rr46,rr48,rr49,rr50,rr51,rr57,rr9]
+                 ·obtain hh18|hh18 := lt_or_ge k (6:ℤ)
+                  ·linarith only[hh10,hh18,hh3,hh4,rr1,rr10,rr14,rr22,rr3,rr36,rr9]
+                  ·linarith only[hh14,hh17,hh18,hh4,hh5,rr0,rr12,rr14,rr16,rr2,rr20,rr23,rr24,rr30,rr31,rr32,rr33,rr35,rr45,rr48,rr49,rr50,rr51,rr55,rr57,rr9]
+                ·obtain hh17|hh17 := lt_or_ge k (6:ℤ)
+                 ·linarith only[hh10,hh17,hh3,hh4,rr1,rr10,rr14,rr22,rr3,rr36,rr9]
+                 ·linarith only[hh14,hh15,hh16,hh17,hh4,hh5,rr0,rr12,rr14,rr16,rr2,rr20,rr23,rr24,rr30,rr31,rr32,rr33,rr35,rr48,rr49,rr51,rr55,rr57,rr9]
+             ·linarith only[hh10,hh12,hh13,hh2,hh4,hh8,rr0,rr14,rr15,rr2,rr21,rr22,rr23,rr24,rr30,rr31,rr32,rr33,rr35,rr45,rr48,rr49,rr50,rr51,rr55,rr57]
+         ·obtain rr55|rr55|rr55|rr55 := rr55
+          ·linarith only[hh9,rr45,rr50,rr55]
+          ·linarith only[hh4,rr55]
+          ·linarith only[hh4,hh8,hh9,rr0,rr15,rr2,rr20,rr24,rr3,rr30,rr31,rr32,rr33,rr35,rr45,rr47,rr48,rr49,rr50,rr51,rr55,rr57,rr9]
+          ·linarith only[hh3,hh7,hh8,hh9,rr0,rr10,rr15,rr2,rr20,rr24,rr3,rr30,rr32,rr33,rr35,rr45,rr48,rr49,rr5,rr50,rr51,rr55,rr57,rr9]
+      ·obtain hh8|hh8 := lt_or_ge (a/2) (0:ℤ)
+       ·linarith only[hh8,rr11,rr31]
+       ·obtain hh10|hh10 := lt_or_ge u (2:ℤ)
+        ·linarith only[hh10,hh3,hh4,hh8,rr0,rr10,rr12,rr14,rr15,rr2,rr20,rr24,rr3,rr30,rr32,rr33,rr35,rr51,rr57,rr9]
+        ·obtain hh12|hh12 := lt_or_ge (u/2) (1:ℤ)
+         ·linarith only[hh10,hh12,rr17]
+         ·obtain hh20|hh20 := lt_or_ge k (6:ℤ)
+          ·linarith only[hh10,hh20,hh3,hh4,rr1,rr10,rr14,rr22,rr3,rr36,rr9]
+          ·linarith only[hh12,hh20,hh4,hh5,rr0,rr12,rr14,rr16,rr2,rr20,rr24,rr3,rr30,rr31,rr32,rr33,rr35,rr51,rr57,rr9]
+     ·obtain rr51|rr51 := rr51
+      ·obtain rr55|rr55|rr55|rr55 := rr55
+       ·obtain rr37|rr37|rr37|rr37 := rr37
+        ·linarith only[rr20,rr37]
+        ·linarith only[hh2,rr21,rr37]
+        ·linarith only[hh3,rr10,rr37,rr5]
+        ·linarith only[hh4,hh5,rr0,rr14,rr15,rr2,rr20,rr22,rr24,rr3,rr30,rr31,rr32,rr33,rr35,rr37,rr45,rr46,rr48,rr50,rr51,rr55,rr57,rr9]
+       ·linarith only[hh4,rr55]
+       ·linarith only[hh4,rr0,rr15,rr2,rr20,rr24,rr26,rr3,rr30,rr31,rr32,rr33,rr35,rr42,rr45,rr47,rr48,rr50,rr51,rr55,rr57,rr9]
+       ·obtain rr37|rr37|rr37|rr37 := rr37
+        ·linarith only[rr20,rr37]
+        ·linarith only[hh2,rr21,rr37]
+        ·linarith only[hh3,rr10,rr37,rr5]
+        ·obtain hh9|hh9 := lt_or_ge ((r-e)/2) (6:ℤ)
+         ·linarith only[hh4,hh5,hh9,rr10,rr14,rr15,rr2,rr20,rr22,rr23,rr24,rr30,rr31,rr32,rr33,rr35,rr36,rr37,rr42,rr45,rr48,rr50,rr51,rr55,rr57]
+         ·obtain hh10|hh10 := lt_or_ge (a/2) (6:ℤ)
+          ·linarith only[hh10,hh2,hh5,hh9,rr0,rr10,rr14,rr15,rr2,rr21,rr22,rr23,rr24,rr30,rr31,rr32,rr33,rr35,rr42,rr45,rr48,rr5,rr50,rr51,rr55,rr57]
+          ·linarith only[hh10,hh4,rr0,rr15,rr2,rr20,rr24,rr3,rr30,rr31,rr32,rr33,rr35,rr37,rr42,rr45,rr48,rr50,rr51,rr55,rr57,rr9]
+      ·obtain rr37|rr37|rr37|rr37 := rr37
+       ·linarith only[rr20,rr37]
+       ·linarith only[hh2,rr21,rr37]
+       ·linarith only[hh3,rr10,rr37,rr5]
+       ·linarith only[hh4,hh5,rr0,rr14,rr15,rr2,rr20,rr22,rr24,rr3,rr30,rr31,rr32,rr33,rr35,rr37,rr51,rr57,rr9]
+    ·obtain hh5|hh5 := lt_or_ge u (3:ℤ)
+     ·obtain rr51|rr51 := rr51
+      ·obtain rr38|rr38|rr38|rr38|rr38 := rr38
+       ·linarith only[hh4,rr38]
+       ·linarith only[hh2,hh3,hh4,rr0,rr10,rr15,rr2,rr21,rr24,rr3,rr30,rr31,rr32,rr33,rr35,rr38,rr42,rr43,rr45,rr50,rr51,rr57,rr9]
+       ·obtain hh8|hh8 := lt_or_ge (a/2) (2:ℤ)
+        ·linarith only[hh2,hh3,hh4,hh8,rr10,rr15,rr2,rr21,rr24,rr3,rr30,rr31,rr32,rr33,rr35,rr38,rr42,rr45,rr47,rr48,rr50,rr51,rr57,rr9]
+        ·obtain hh9|hh9 := lt_or_ge ((r-fer)/2) (4:ℤ)
+         ·linarith only[hh3,hh4,hh5,hh8,hh9,rr10,rr12,rr14,rr15,rr2,rr20,rr3,rr30,rr31,rr32,rr33,rr35,rr38,rr45,rr46,rr48,rr50,rr51,rr57,rr9]
+         ·linarith only[hh2,hh8,hh9,rr15,rr2,rr21,rr24,rr3,rr30,rr31,rr32,rr33,rr35,rr38,rr42,rr45,rr47,rr48,rr50,rr51,rr57,rr6,rr9]
+       ·linarith only[hh3,hh4,hh5,rr0,rr10,rr12,rr14,rr15,rr2,rr20,rr24,rr30,rr31,rr32,rr33,rr35,rr38,rr42,rr45,rr47,rr48,rr50,rr51,rr57,rr9]
+       ·linarith only[hh3,hh4,hh5,rr0,rr10,rr12,rr14,rr15,rr2,rr20,rr24,rr3,rr30,rr31,rr33,rr35,rr38,rr42,rr45,rr47,rr48,rr50,rr51,rr57,rr9]
+      ·obtain rr38|rr38|rr38|rr38|rr38 := rr38
+       ·linarith only[hh4,rr38]
+       ·linarith only[hh2,hh3,hh4,rr0,rr10,rr15,rr2,rr21,rr24,rr3,rr30,rr31,rr32,rr33,rr35,rr38,rr51,rr57,rr9]
+       ·linarith only[hh3,hh4,hh5,rr10,rr12,rr14,rr15,rr2,rr20,rr24,rr3,rr30,rr31,rr32,rr33,rr35,rr38,rr51,rr57,rr9]
+       ·linarith only[hh3,hh4,hh5,rr0,rr10,rr12,rr14,rr15,rr2,rr20,rr24,rr30,rr31,rr32,rr33,rr35,rr38,rr51,rr57,rr9]
+       ·linarith only[hh3,hh4,hh5,rr0,rr10,rr12,rr14,rr15,rr2,rr20,rr24,rr3,rr30,rr31,rr33,rr35,rr38,rr51,rr57,rr9]
+     ·obtain rr51|rr51 := rr51
+      ·obtain rr37|rr37|rr37|rr37 := rr37
+       ·linarith only[rr20,rr37]
+       ·linarith only[hh2,rr21,rr37]
+       ·linarith only[hh3,hh4,rr10,rr37]
+       ·obtain rr27|rr27 := rr27
+        ·obtain hh9|hh9 := lt_or_ge ((r-e)/2) (5:ℤ)
+         ·linarith only[hh5,hh9,rr10,rr14,rr15,rr2,rr20,rr22,rr24,rr27,rr30,rr31,rr32,rr33,rr35,rr37,rr4,rr42,rr45,rr47,rr48,rr50,rr51,rr57,rr6]
+         ·obtain hh10|hh10 := lt_or_ge (a/2) (5:ℤ)
+          ·linarith only[hh10,hh2,hh4,hh5,hh9,rr0,rr10,rr14,rr15,rr2,rr21,rr22,rr24,rr27,rr30,rr31,rr32,rr33,rr35,rr42,rr45,rr47,rr48,rr50,rr51,rr57]
+          ·obtain hh11|hh11 := lt_or_ge ((r-fer)/2) (4:ℤ)
+           ·obtain rr56|rr56|rr56|rr56 := rr56
+            ·linarith only[hh5,rr0,rr14,rr15,rr2,rr20,rr22,rr24,rr3,rr30,rr31,rr32,rr33,rr35,rr37,rr45,rr46,rr48,rr50,rr51,rr56,rr57,rr6,rr9]
+            ·linarith only[hh4,rr56]
+            ·linarith only[hh11,rr0,rr15,rr2,rr20,rr24,rr26,rr3,rr30,rr31,rr32,rr33,rr35,rr45,rr46,rr48,rr50,rr51,rr56,rr57,rr6,rr9]
+            ·obtain rr38|rr38|rr38|rr38|rr38 := rr38
+             ·linarith only[hh4,rr38]
+             ·linarith only[hh10,rr31,rr38]
+             ·linarith only[hh10,hh11,rr15,rr2,rr20,rr24,rr3,rr30,rr31,rr32,rr33,rr35,rr37,rr38,rr45,rr48,rr50,rr51,rr56,rr57,rr6,rr9]
+             ·linarith only[rr27,rr38]
+             ·linarith only[hh10,hh11,hh5,rr0,rr14,rr15,rr2,rr20,rr22,rr3,rr30,rr31,rr33,rr35,rr37,rr38,rr45,rr48,rr50,rr51,rr56,rr57,rr6,rr9]
+           ·linarith only[hh11,hh2,hh5,rr0,rr14,rr15,rr2,rr21,rr22,rr24,rr3,rr30,rr31,rr32,rr33,rr35,rr42,rr45,rr47,rr48,rr50,rr51,rr57,rr6,rr9]
+        ·linarith only[hh2,hh3,hh4,hh5,rr0,rr10,rr14,rr15,rr2,rr21,rr22,rr23,rr24,rr27,rr30,rr31,rr32,rr33,rr35,rr42,rr43,rr45,rr50,rr51,rr57]
+      ·obtain rr37|rr37|rr37|rr37 := rr37
+       ·linarith only[rr20,rr37]
+       ·linarith only[hh2,rr21,rr37]
+       ·linarith only[hh3,hh4,rr10,rr37]
+       ·obtain rr38|rr38|rr38|rr38|rr38 := rr38
+        ·linarith only[hh4,rr38]
+        ·linarith only[hh2,hh3,hh4,hh5,rr0,rr10,rr14,rr15,rr2,rr21,rr22,rr23,rr24,rr30,rr31,rr32,rr33,rr35,rr38,rr51,rr57]
+        ·linarith only[hh5,rr14,rr15,rr2,rr20,rr22,rr24,rr3,rr30,rr31,rr32,rr33,rr35,rr37,rr38,rr51,rr57,rr6,rr9]
+        ·linarith only[hh3,hh4,rr0,rr10,rr15,rr2,rr20,rr24,rr30,rr31,rr32,rr33,rr35,rr37,rr38,rr51,rr57,rr9]
+        ·linarith only[hh5,rr0,rr14,rr15,rr2,rr20,rr22,rr24,rr3,rr30,rr31,rr33,rr35,rr37,rr38,rr51,rr57,rr6,rr9]
+  ·obtain hh3|hh3 := lt_or_ge ((r-e)/2) (4:ℤ)
+   ·linarith only[hh2,hh3,rr10,rr11,rr21,rr24,rr25,rr3,rr36,rr6]
+   ·obtain hh4|hh4 := lt_or_ge e (1:ℤ)
+    ·obtain rr51|rr51 := rr51
+     ·obtain hh7|hh7 := lt_or_ge (g/16) (1:ℤ)
+      ·linarith only[hh2,hh7,rr21,rr30]
+      ·obtain hh8|hh8 := lt_or_ge (g/8) (3:ℤ)
+       ·linarith only[hh4,hh7,hh8,rr0,rr15,rr2,rr21,rr24,rr25,rr26,rr3,rr31,rr32,rr33,rr35,rr42,rr43,rr45,rr50,rr51,rr57,rr9]
+       ·obtain hh9|hh9 := lt_or_ge ((r-e)/2) (9:ℤ)
+        ·obtain hh10|hh10 := lt_or_ge (a/2) (0:ℤ)
+         ·linarith only[hh10,rr11,rr31]
+         ·obtain hh11|hh11 := lt_or_ge (u/2) (4:ℤ)
+          ·linarith only[hh10,hh11,hh4,hh7,hh8,hh9,rr10,rr11,rr12,rr14,rr15,rr17,rr21,rr24,rr3,rr32,rr33,rr35,rr36,rr42,rr43,rr45,rr50,rr51,rr57,rr9]
+          ·obtain hh12|hh12 := lt_or_ge ((M-w)/2) (-16:ℤ)
+           ·linarith only[hh12,hh4,hh9,rr10,rr25,rr3,rr36,rr42,rr49]
+           ·obtain hh13|hh13 := lt_or_ge (((r-fer)/2)/2) (4:ℤ)
+            ·linarith only[hh10,hh11,hh13,hh4,hh7,hh8,hh9,rr0,rr10,rr14,rr16,rr2,rr21,rr22,rr24,rr25,rr3,rr32,rr33,rr35,rr45,rr46,rr48,rr50,rr51,rr57,rr9]
+            ·linarith only[hh10,hh11,hh12,hh13,hh4,hh7,hh8,hh9,rr0,rr10,rr14,rr16,rr2,rr21,rr22,rr24,rr25,rr3,rr32,rr33,rr35,rr43,rr49,rr51,rr57,rr9]
+        ·linarith only[hh9,rr0,rr10,rr15,rr2,rr24,rr25,rr26,rr3,rr30,rr31,rr32,rr33,rr35,rr42,rr43,rr45,rr5,rr50,rr51,rr57,rr9]
+     ·obtain hh7|hh7 := lt_or_ge (g/16) (1:ℤ)
+      ·linarith only[hh2,hh7,rr21,rr30]
+      ·linarith only[hh4,hh7,rr0,rr15,rr2,rr24,rr25,rr26,rr3,rr30,rr31,rr32,rr33,rr35,rr51,rr57,rr9]
+    ·obtain rr51|rr51 := rr51
+     ·obtain hh7|hh7 := lt_or_ge (g/16) (1:ℤ)
+      ·linarith only[hh2,hh7,rr21,rr30]
+      ·obtain rr53|rr53|rr53|rr53|rr53 := rr53
+       ·linarith only[hh3,hh4,rr10,rr53]
+       ·linarith only[hh4,rr53]
+       ·linarith only[hh4,hh7,rr0,rr15,rr2,rr24,rr26,rr3,rr30,rr31,rr32,rr33,rr35,rr42,rr45,rr47,rr48,rr50,rr51,rr53,rr57,rr9]
+       ·linarith only[hh7,rr15,rr2,rr24,rr25,rr3,rr30,rr31,rr32,rr33,rr35,rr42,rr43,rr45,rr50,rr51,rr53,rr57,rr6,rr9]
+       ·obtain rr54|rr54|rr54|rr54|rr54 := rr54
+        ·linarith only[hh3,hh4,rr10,rr54]
+        ·linarith only[hh4,rr54]
+        ·obtain rr38|rr38|rr38|rr38|rr38 := rr38
+         ·linarith only[hh4,rr38]
+         ·linarith only[rr38,rr54]
+         ·linarith only[hh4,hh7,rr15,rr2,rr24,rr26,rr3,rr30,rr31,rr32,rr33,rr35,rr38,rr45,rr47,rr48,rr50,rr51,rr53,rr54,rr57,rr9]
+         ·linarith only[hh7,rr0,rr15,rr2,rr24,rr25,rr30,rr31,rr32,rr33,rr35,rr38,rr45,rr47,rr48,rr50,rr51,rr53,rr54,rr57,rr6,rr9]
+         ·linarith only[hh4,hh7,rr0,rr15,rr2,rr24,rr26,rr3,rr30,rr31,rr33,rr35,rr38,rr45,rr47,rr48,rr50,rr51,rr53,rr54,rr57,rr9]
+        ·linarith only[hh7,rr11,rr15,rr2,rr24,rr25,rr3,rr30,rr31,rr32,rr33,rr35,rr45,rr47,rr48,rr50,rr51,rr53,rr54,rr57,rr6,rr9]
+        ·obtain hh11|hh11 := lt_or_ge (g/8) (3:ℤ)
+         ·linarith only[hh11,hh4,hh7,rr0,rr11,rr15,rr2,rr21,rr24,rr26,rr3,rr31,rr32,rr33,rr35,rr45,rr47,rr48,rr50,rr51,rr54,rr57,rr9]
+         ·obtain hh12|hh12 := lt_or_ge i (1:ℤ)
+          ·obtain hh13|hh13 := lt_or_ge ((r-e)/2) (8:ℤ)
+           ·linarith only[hh11,hh12,hh13,rr10,rr11,rr21,rr24,rr26,rr6]
+           ·obtain rr38|rr38|rr38|rr38|rr38 := rr38
+            ·linarith only[hh4,rr38]
+            ·obtain hh15|hh15 := lt_or_ge (g/8) (4:ℤ)
+             ·linarith only[hh13,hh15,hh4,rr0,rr10,rr15,rr2,rr21,rr24,rr3,rr30,rr31,rr32,rr33,rr35,rr38,rr45,rr47,rr48,rr50,rr51,rr54,rr57,rr9]
+             ·linarith only[hh15,hh4,rr0,rr11,rr15,rr2,rr21,rr24,rr26,rr3,rr30,rr31,rr32,rr33,rr35,rr45,rr47,rr48,rr50,rr51,rr54,rr57,rr9]
+            ·linarith only[hh12,rr38]
+            ·linarith only[hh7,rr0,rr11,rr15,rr2,rr24,rr25,rr30,rr31,rr32,rr33,rr35,rr38,rr45,rr47,rr48,rr50,rr51,rr54,rr57,rr6,rr9]
+            ·linarith only[hh13,hh4,rr0,rr10,rr11,rr15,rr2,rr24,rr26,rr3,rr30,rr31,rr33,rr35,rr38,rr45,rr47,rr48,rr50,rr51,rr54,rr57,rr9]
+          ·linarith only[hh12,hh7,rr11,rr15,rr2,rr24,rr25,rr3,rr30,rr31,rr32,rr33,rr35,rr45,rr47,rr48,rr50,rr51,rr54,rr57,rr6,rr9]
+     ·obtain hh10|hh10 := lt_or_ge (g/16) (1:ℤ)
+      ·linarith only[hh10,hh2,rr21,rr30]
+      ·linarith only[hh10,hh4,rr0,rr11,rr15,rr2,rr24,rr26,rr3,rr30,rr31,rr32,rr33,rr35,rr51,rr57,rr9]
+
+theorem R75x191
+ (ft:EFrame false 3 2 i b v k r e w g a z u n D)
+ (mid:Middle69 i v k r e w g a)
+ (limit:g=8 → 8 ≤ r → w ≤ r+4+i)
+ (mm:Mid72 i k r e w g a M)
+ (crn:0 ≤ cr)
+ (cre:0<g → e=1 → 0<a → i=0 → v=0 → 1 ≤ cr)
+ (markn:0 ≤ mark)
+ (puren:0 ≤ pure)
+ (outn:0 ≤ out)
+ (ma1:b=1 → k=6 → r=7 → w=13 → g=8 → a=4 → 1 ≤ mark)
+ (pu1:i=0 → v=0 → k=7 → r=7 → e=1 → w=12 → g=8 → a=3 → 1 ≤ pure)
+ (ou1:k=7 → r=6 → e=0 → g=8 → a=1 → 1 ≤ out)
+ (fct:a+M=2*fer+sy)
+ (ferLo:-i ≤ fer)
+ (ferPar:fer%2=e)
+ (ferHi:fer ≤ r)
+ (syLo:0 ≤ sy)
+ (syHi:sy ≤ 1)
+ (sy0:fer<r → 0<g → e=0 → r<2*g → sy=0)
+ (sy1:fer<r → 0<g → e=1 → r<2*g+i-1 → sy=1)
+ (contact1:min (M+w+fer-a-g+((r-fer)/2-((r-fer)/2)%2)) (2*r-e-a) ≤ ch)
+ (contact2:M-(M-w)%2 ≤ ch)  (sp:2*w ≤ r+2*i ∨ w+e ≤ r+g+i) (pol:g=0 → w ≤ 0 ∨ 1 ≤ i ∨ 2 ≤ a) (src:g=0 → e=1 → i+v=0) (ni:0<g → i ≤ e) (vm:v=1 → a=1 ∧ 2 ≤ M) :
+ 0 ≤ (10009)*i+(-6585)*b+(-9998)*v+(5827)*k+(2478)*r+(4881)*e+(-4177)*w+(-801)*g+(67)*(a-a%2)+(803)*(4*D)+(1265)*(g-g%16)+(3146)*mark := by
+ obtain ⟨⟨ii,bi,bn,vn,iv,en,eu,er,rn,ki,so⟩,an,zn,gd,zd,ord,lo,cs⟩ := ft
+ obtain ⟨sh,mth,msm,ml⟩ := mid
+ norm_num at cs ord gd zd
+ have mn := mm.raw
+ have mo := mm.odd
+ have mt3 := mm.third
+ have mev := mm.even
+ have mze := mm.zero
+
+ by_contra! bad
+ rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,far|near|high⟩
+ ·have mt := mth g0
+  have mz:¬(r=1 ∧ w=1) := fun p=>msm g0 p.1 p.2
+  have rr2:b ≤ i := by clear * - bi;omega
+  have rr3:0 ≤ v := by clear * - vn;omega
+  have rr4:i+v ≤ 1 := by clear * - iv;omega
+  have rr5:0 ≤ e := by clear * - en;omega
+  have rr7:0 ≤ r := by clear * - rn;omega
+  have rr8:0 ≤ k+i := by clear * - ki;omega
+  have rr9:4*v-3*i+b ≤ 2*k-w := by clear * - so;omega
+  have rr10:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e := by clear * - er;omega
+  have rr11:0 ≤ a := by clear * - an;omega
+  have rr14:4*(u-z/4) ≤ k-r+w ∧ k-r+w ≤ 4*(u-z/4) := by clear * - ord zd;omega
+  have rr17:2*((u-z/4)/2) ≤ (u-z/4) ∧ (u-z/4) ≤ 2*((u-z/4)/2)+1 := by clear * - ii zd;omega
+  have rr18:a+2*g-2*w ≤ k ∨ r-2*w ≤ 2*k := by clear * - sh;omega
+  have rr20:0 ≤ g ∧ g ≤ 0 := by clear * - g0;omega
+  have rr21:w ≤ r+i := by clear * - wi;omega
+  have rr25:r-k-w ≤ 4*D ∨ k-r+w ≤ 4*D := by clear * - zl;omega
+  have rr27:r ≤ 0 ∨ 2 ≤ r ∨ w ≤ 0 ∨ 2 ≤ w := by clear * - mz;omega
+  have rr30:16*(g/16) ≤ g ∧ g ≤ 16*(g/16)+8 := by clear * - gd;omega
+  have rr31:2*(a/2) ≤ a ∧ a ≤ 2*(a/2)+1 := by clear * - an;omega
+  have rr33:0 ≤ mark := by clear * - markn;omega
+  have rr38:1+(10009)*i+(-6585)*b+(-9998)*v+(5827)*k+(2478)*r+(4881)*e+(-4177)*w+(-801)*g+(67)*(2*(a/2))+(803)*(4*D)+(1265)*(16*(g/16))+(3146)*mark ≤ 0 := by clear * - bad g0;omega
+  obtain rr18|rr18 := rr18
+  ·obtain rr25|rr25 := rr25
+   ·obtain hh4|hh4 := lt_or_ge (g/16) (0:ℤ)
+    ·linarith only[hh4,rr20,rr30]
+    ·obtain hh5|hh5 := lt_or_ge (a/2) (0:ℤ)
+     ·linarith only[hh5,rr11,rr31]
+     ·obtain hh6|hh6 := lt_or_ge b (1:ℤ)
+      ·linarith only[hh4,hh5,hh6,rr2,rr20,rr21,rr25,rr33,rr38,rr5,rr7,rr8,rr9]
+      ·obtain hh7|hh7 := lt_or_ge (u-z/4) (0:ℤ)
+       ·linarith only[hh4,hh5,hh7,rr11,rr14,rr18,rr2,rr20,rr25,rr3,rr33,rr38,rr4,rr5,rr9]
+       ·obtain hh9|hh9 := lt_or_ge k (0:ℤ)
+        ·linarith only[hh6,hh7,hh9,rr14,rr3,rr4,rr7,rr9]
+        ·obtain hh10|hh10 := lt_or_ge (u-z/4) (1:ℤ)
+         ·linarith only[hh10,hh4,hh5,hh6,hh9,rr14,rr2,rr20,rr25,rr33,rr38,rr4,rr5,rr9]
+         ·linarith only[hh10,hh4,hh5,rr14,rr2,rr20,rr21,rr25,rr3,rr33,rr38,rr4,rr5,rr9]
+   ·obtain hh4|hh4 := lt_or_ge (g/16) (0:ℤ)
+    ·linarith only[hh4,rr20,rr30]
+    ·obtain hh5|hh5 := lt_or_ge b (1:ℤ)
+     ·obtain hh6|hh6 := lt_or_ge (a/2) (0:ℤ)
+      ·linarith only[hh6,rr11,rr31]
+      ·linarith only[hh4,hh5,hh6,rr2,rr20,rr21,rr25,rr33,rr38,rr5,rr7,rr8,rr9]
+     ·obtain hh6|hh6 := lt_or_ge (a/2) (0:ℤ)
+      ·linarith only[hh6,rr11,rr31]
+      ·obtain hh7|hh7 := lt_or_ge (u-z/4) (0:ℤ)
+       ·linarith only[hh4,hh6,hh7,rr11,rr14,rr18,rr2,rr20,rr25,rr3,rr33,rr38,rr4,rr5,rr9]
+       ·obtain hh9|hh9 := lt_or_ge k (0:ℤ)
+        ·linarith only[hh5,hh7,hh9,rr14,rr3,rr4,rr7,rr9]
+        ·obtain rr27|rr27|rr27|rr27 := rr27
+         ·linarith only[hh4,hh5,hh6,hh9,rr2,rr20,rr21,rr25,rr27,rr33,rr38,rr4,rr5]
+         ·obtain hh11|hh11 := lt_or_ge (u-z/4) (1:ℤ)
+          ·linarith only[hh11,hh4,hh6,hh9,rr14,rr2,rr20,rr25,rr27,rr33,rr38,rr4,rr5,rr9]
+          ·linarith only[hh11,hh4,hh6,rr14,rr2,rr20,rr21,rr25,rr3,rr33,rr38,rr4,rr5,rr9]
+         ·linarith only[hh4,hh5,hh6,hh9,rr2,rr20,rr25,rr27,rr33,rr38,rr4,rr5,rr7]
+         ·obtain hh11|hh11 := lt_or_ge ((r-e)/2) (1:ℤ)
+          ·linarith only[hh11,hh4,hh6,hh9,rr10,rr2,rr20,rr21,rr25,rr27,rr33,rr38,rr4,rr9]
+          ·obtain hh12|hh12 := lt_or_ge (u-z/4) (1:ℤ)
+           ·linarith only[hh11,hh12,hh4,hh6,hh9,rr10,rr14,rr2,rr20,rr25,rr33,rr38,rr4,rr5,rr9]
+           ·linarith only[hh12,hh4,hh6,rr14,rr2,rr20,rr21,rr25,rr3,rr33,rr38,rr4,rr5,rr9]
+  ·obtain rr25|rr25 := rr25
+   ·obtain hh4|hh4 := lt_or_ge (g/16) (0:ℤ)
+    ·linarith only[hh4,rr20,rr30]
+    ·obtain hh5|hh5 := lt_or_ge (a/2) (0:ℤ)
+     ·linarith only[hh5,rr11,rr31]
+     ·obtain hh6|hh6 := lt_or_ge b (1:ℤ)
+      ·linarith only[hh4,hh5,hh6,rr2,rr20,rr21,rr25,rr33,rr38,rr5,rr7,rr8,rr9]
+      ·obtain hh8|hh8 := lt_or_ge k (0:ℤ)
+       ·linarith only[hh6,hh8,rr18,rr3,rr4,rr7,rr9]
+       ·obtain hh9|hh9 := lt_or_ge (u-z/4) (1:ℤ)
+        ·linarith only[hh4,hh5,hh6,hh8,hh9,rr14,rr2,rr20,rr25,rr33,rr38,rr4,rr5,rr9]
+        ·linarith only[hh4,hh5,hh9,rr14,rr2,rr20,rr21,rr25,rr3,rr33,rr38,rr4,rr5,rr9]
+   ·obtain hh4|hh4 := lt_or_ge (g/16) (0:ℤ)
+    ·linarith only[hh4,rr20,rr30]
+    ·obtain hh5|hh5 := lt_or_ge (a/2) (0:ℤ)
+     ·linarith only[hh5,rr11,rr31]
+     ·obtain hh6|hh6 := lt_or_ge b (1:ℤ)
+      ·linarith only[hh4,hh5,hh6,rr2,rr20,rr21,rr25,rr33,rr38,rr5,rr7,rr8,rr9]
+      ·obtain hh8|hh8 := lt_or_ge k (0:ℤ)
+       ·linarith only[hh6,hh8,rr18,rr3,rr4,rr7,rr9]
+       ·obtain rr27|rr27|rr27|rr27 := rr27
+        ·linarith only[hh4,hh5,hh6,hh8,rr2,rr20,rr21,rr25,rr27,rr33,rr38,rr4,rr5]
+        ·obtain hh10|hh10 := lt_or_ge (u-z/4) (1:ℤ)
+         ·linarith only[hh10,hh4,hh5,hh8,rr14,rr2,rr20,rr25,rr27,rr33,rr38,rr4,rr5,rr9]
+         ·linarith only[hh10,hh4,hh5,rr14,rr2,rr20,rr21,rr25,rr3,rr33,rr38,rr4,rr5,rr9]
+        ·linarith only[hh4,hh5,hh6,hh8,rr2,rr20,rr25,rr27,rr33,rr38,rr4,rr5,rr7]
+        ·obtain hh10|hh10 := lt_or_ge ((r-e)/2) (1:ℤ)
+         ·linarith only[hh10,hh4,hh5,hh8,rr10,rr2,rr20,rr21,rr25,rr27,rr33,rr38,rr4,rr9]
+         ·obtain hh11|hh11 := lt_or_ge (u-z/4) (1:ℤ)
+          ·linarith only[hh10,hh11,hh4,hh5,hh8,rr10,rr14,rr2,rr20,rr25,rr33,rr38,rr4,rr5,rr9]
+          ·linarith only[hh11,hh4,hh5,rr14,rr2,rr20,rr21,rr25,rr3,rr33,rr38,rr4,rr5,rr9]
+ ·have gpos:0<g := by omega
+  have rr0:0 ≤ i := by clear * - ii;omega
+  have rr2:b ≤ i := by clear * - bi;omega
+  have rr3:0 ≤ v := by clear * - vn;omega
+  have rr4:i+v ≤ 1 := by clear * - iv;omega
+  have rr5:0 ≤ e := by clear * - en;omega
+  have rr9:4*v-3*i+b ≤ 2*k-w := by clear * - so;omega
+  have rr11:0 ≤ a := by clear * - an;omega
+  have rr12:0 ≤ z := by clear * - zn;omega
+  have rr14:4*u ≤ z+k-r+w ∧ z+k-r+w ≤ 4*u := by clear * - ord;omega
+  have rr15:-1 ≤ D := by clear * - lo;omega
+  have rr16:2*(u/2)-u ≤ D := by clear * - lo;omega
+  have rr17:2*(u/2) ≤ u ∧ u ≤ 2*(u/2)+1 := by clear * - ii;omega
+  have rr19:w ≤ r+i ∨ 2*w+e ≤ r+2*g+2*i ∨ 10*w+4*e ≤ 8*r+8*g+10*i+4 := by clear * - ml;omega
+  have rr20:8 ≤ g := by clear * - ge gd;omega
+  have rr21:8*(g/8) ≤ g ∧ g ≤ 8*(g/8) := by clear * - gd;omega
+  have rr22:0 ≤ z ∧ z ≤ 0 := by clear * - zz;omega
+  have rr23:v ≤ e := by clear * - ve ii iv en;omega
+  have rr24:g ≤ r := by clear * - far;omega
+  have rr27:w ≤ r+i ∨ w ≤ 2*g+a-r ∧ 2*g+a-r ≤ w := by clear * - far;omega
+  have rr30:v ≤ 0 ∨ a ≤ 1 ∧ 1 ≤ a ∧ 2 ≤ M := by clear * - vm ii iv;omega
+  have rr31:16*(g/16) ≤ g ∧ g ≤ 16*(g/16)+8 := by clear * - gd;omega
+  have rr32:2*(a/2) ≤ a ∧ a ≤ 2*(a/2)+1 := by clear * - an;omega
+  have rr34:0 ≤ mark := by clear * - markn;omega
+  have rr37:i ≤ e := by clear * - ni gpos;omega
+  have rr38:g ≤ 7 ∨ 9 ≤ g ∨ r ≤ 7 ∨ w ≤ r+4+i := by clear * - limit;omega
+  have rr43:1+(10009)*i+(-6585)*b+(-9998)*v+(5827)*k+(2478)*r+(4881)*e+(-4177)*w+(-801)*g+(67)*(2*(a/2))+(803)*(4*D)+(1265)*(16*(g/16))+(3146)*mark ≤ 0 := by clear * - bad gpos;omega
+  obtain hh2|hh2 := lt_or_ge (g/8) (2:ℤ)
+  ·obtain rr27|rr27 := rr27
+   ·linarith only[rr11,rr15,rr2,rr20,rr24,rr27,rr3,rr31,rr32,rr34,rr37,rr43,rr5,rr9]
+   ·obtain hh4|hh4 := lt_or_ge (a/2) (0:ℤ)
+    ·linarith only[hh4,rr11,rr32]
+    ·obtain hh5|hh5 := lt_or_ge u (2:ℤ)
+     ·linarith only[hh4,hh5,rr12,rr14,rr15,rr2,rr20,rr24,rr3,rr31,rr34,rr37,rr43,rr5,rr9]
+     ·obtain hh6|hh6 := lt_or_ge (a/2) (1:ℤ)
+      ·linarith only[hh5,hh6,rr0,rr14,rr15,rr2,rr20,rr22,rr23,rr24,rr27,rr31,rr32,rr34,rr43,rr9]
+      ·obtain hh7|hh7 := lt_or_ge (u/2) (1:ℤ)
+       ·linarith only[hh5,hh7,rr17]
+       ·obtain hh8|hh8 := lt_or_ge u (3:ℤ)
+        ·linarith only[hh6,hh7,hh8,rr12,rr14,rr16,rr2,rr20,rr24,rr3,rr31,rr34,rr37,rr43,rr5,rr9]
+        ·obtain rr38|rr38|rr38|rr38 := rr38
+         ·linarith only[rr20,rr38]
+         ·linarith only[hh2,rr21,rr38]
+         ·linarith only[rr20,rr24,rr38]
+         ·obtain rr30|rr30 := rr30
+          ·linarith only[hh8,rr14,rr15,rr2,rr20,rr22,rr27,rr30,rr31,rr32,rr34,rr37,rr38,rr4,rr43,rr9]
+          ·linarith only[hh6,rr30,rr32]
+  ·obtain rr27|rr27 := rr27
+   ·linarith only[hh2,rr11,rr15,rr2,rr21,rr24,rr27,rr3,rr31,rr32,rr34,rr37,rr43,rr5,rr9]
+   ·obtain rr19|rr19|rr19 := rr19
+    ·linarith only[hh2,rr11,rr15,rr19,rr2,rr21,rr24,rr3,rr31,rr32,rr34,rr37,rr43,rr5,rr9]
+    ·linarith only[hh2,rr15,rr19,rr2,rr21,rr24,rr27,rr3,rr31,rr32,rr34,rr37,rr43,rr5,rr9]
+    ·linarith only[hh2,rr15,rr19,rr2,rr21,rr24,rr27,rr3,rr31,rr32,rr34,rr37,rr43,rr5,rr9]
+ ·have gpos:0<g := by omega
+  have rr2:b ≤ i := by clear * - bi;omega
+  have rr3:0 ≤ v := by clear * - vn;omega
+  have rr5:0 ≤ e := by clear * - en;omega
+  have rr6:e ≤ 1 := by clear * - eu;omega
+  have rr7:0 ≤ r := by clear * - rn;omega
+  have rr8:0 ≤ k+i := by clear * - ki;omega
+  have rr9:4*v-3*i+b ≤ 2*k-w := by clear * - so;omega
+  have rr10:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e := by clear * - er;omega
+  have rr11:0 ≤ a := by clear * - an;omega
+  have rr20:8 ≤ g := by clear * - ge gd;omega
+  have rr21:8*(g/8) ≤ g ∧ g ≤ 8*(g/8) := by clear * - gd;omega
+  have rr24:k ≤ r-w ∧ r-w ≤ k := by clear * - near;omega
+  have rr27:a+2*g-w-r ≤ 4*n ∨ 2*g-r-i ≤ 8*n := by clear * - near;omega
+  have rr30:16*(g/16) ≤ g ∧ g ≤ 16*(g/16)+8 := by clear * - gd;omega
+  have rr31:2*(a/2) ≤ a ∧ a ≤ 2*(a/2)+1 := by clear * - an;omega
+  have rr33:0 ≤ mark := by clear * - markn;omega
+  have rr36:2*(n/2) ≤ n ∧ n ≤ 2*(n/2)+1 ∧ 2*(n/2) ≤ D := by clear * - near;omega
+  have rr37:i ≤ e := by clear * - ni gpos;omega
+  have rr43:1+(10009)*i+(-6585)*b+(-9998)*v+(5827)*k+(2478)*r+(4881)*e+(-4177)*w+(-801)*g+(67)*(2*(a/2))+(803)*(4*D)+(1265)*(16*(g/16))+(3146)*mark ≤ 0 := by clear * - bad gpos;omega
+  obtain rr27|rr27 := rr27
+  ·linarith only[rr11,rr2,rr20,rr24,rr27,rr3,rr30,rr31,rr33,rr36,rr37,rr43,rr5,rr8,rr9]
+  ·obtain hh4|hh4 := lt_or_ge b (1:ℤ)
+   ·obtain hh6|hh6 := lt_or_ge (a/2) (0:ℤ)
+    ·linarith only[hh6,rr11,rr31]
+    ·obtain hh7|hh7 := lt_or_ge (n/2) (1:ℤ)
+     ·linarith only[hh4,hh6,hh7,rr20,rr24,rr27,rr3,rr30,rr33,rr36,rr37,rr43,rr5,rr9]
+     ·linarith only[hh6,hh7,rr2,rr20,rr24,rr30,rr33,rr36,rr37,rr43,rr5,rr7,rr8,rr9]
+   ·obtain hh5|hh5 := lt_or_ge ((r-e)/2) (0:ℤ)
+    ·linarith only[hh5,rr10,rr6,rr7]
+    ·obtain hh6|hh6 := lt_or_ge (a/2) (0:ℤ)
+     ·linarith only[hh6,rr11,rr31]
+     ·obtain hh7|hh7 := lt_or_ge (n/2) (1:ℤ)
+      ·linarith only[hh6,hh7,rr2,rr20,rr24,rr27,rr3,rr30,rr33,rr36,rr37,rr43,rr9]
+      ·linarith only[hh4,hh5,hh6,hh7,rr10,rr2,rr20,rr24,rr3,rr30,rr33,rr36,rr37,rr43,rr9]
+ ·have gpos:0<g := by omega
+  have rr0:0 ≤ i := by clear * - ii;omega
+  have rr1:0 ≤ b := by clear * - bn;omega
+  have rr2:b ≤ i := by clear * - bi;omega
+  have rr3:0 ≤ v := by clear * - vn;omega
+  have rr4:i+v ≤ 1 := by clear * - iv;omega
+  have rr5:0 ≤ e := by clear * - en;omega
+  have rr6:e ≤ 1 := by clear * - eu;omega
+  have rr9:4*v-3*i+b ≤ 2*k-w := by clear * - so;omega
+  have rr10:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e := by clear * - er;omega
+  have rr11:0 ≤ a := by clear * - an;omega
+  have rr12:0 ≤ z := by clear * - zn;omega
+  have rr14:4*u ≤ z+k-r+w ∧ z+k-r+w ≤ 4*u := by clear * - ord;omega
+  have rr15:-1 ≤ D := by clear * - lo;omega
+  have rr16:2*(u/2)-u ≤ D := by clear * - lo;omega
+  have rr17:2*(u/2) ≤ u ∧ u ≤ 2*(u/2)+1 := by clear * - ii;omega
+  have rr20:8 ≤ g := by clear * - ge gd;omega
+  have rr21:8*(g/8) ≤ g ∧ g ≤ 8*(g/8) := by clear * - gd;omega
+  have rr22:0 ≤ z ∧ z ≤ 0 := by clear * - zz;omega
+  have rr23:v ≤ e := by clear * - ve ii iv en;omega
+  have rr24:w ≤ 2*g+a-r ∧ 2*g+a-r ≤ w := by clear * - high;omega
+  have rr25:w ≤ 2*r+i-4*v := by clear * - high;omega
+  have rr26:5*w ≤ 4*g+4*r-2*e+5*i+2 := by clear * - high;omega
+  have rr27:v ≤ 0 ∨ a ≤ 1 ∧ 1 ≤ a := by clear * - high ii iv;omega
+  have rr30:16*(g/16) ≤ g ∧ g ≤ 16*(g/16)+8 := by clear * - gd;omega
+  have rr31:2*(a/2) ≤ a ∧ a ≤ 2*(a/2)+1 := by clear * - an;omega
+  have rr33:0 ≤ mark := by clear * - markn;omega
+  have rr36:i ≤ e := by clear * - ni gpos;omega
+  have rr37:g ≤ 7 ∨ 9 ≤ g ∨ r ≤ 7 ∨ w ≤ r+4+i := by clear * - limit;omega
+  have rr38:e ≤ 0 ∨ a ≤ 0 ∨ 1 ≤ i ∨ 1 ≤ v ∨ 1 ≤ cr := by clear * - cre gpos eu ii vn;omega
+  have rr39:b ≤ 0 ∨ 2 ≤ b ∨ k ≤ 5 ∨ 7 ≤ k ∨ r ≤ 6 ∨ 8 ≤ r ∨ w ≤ 12 ∨ 14 ≤ w ∨ g ≤ 7 ∨ 9 ≤ g ∨ a ≤ 3 ∨ 5 ≤ a ∨ 1 ≤ mark := by clear * - ma1 bi ii iv vn rn an en eu ge;omega
+  have rr41:k ≤ 6 ∨ 8 ≤ k ∨ r ≤ 5 ∨ 7 ≤ r ∨ e ≤ -1 ∨ 1 ≤ e ∨ g ≤ 7 ∨ 9 ≤ g ∨ a ≤ 0 ∨ 2 ≤ a ∨ 1 ≤ out := by clear * - ou1 bi ii iv vn rn an en eu ge;omega
+  have rr42:1+(10009)*i+(-6585)*b+(-9998)*v+(5827)*k+(2478)*r+(4881)*e+(-4177)*w+(-801)*g+(67)*(2*(a/2))+(803)*(4*D)+(1265)*(16*(g/16))+(3146)*mark ≤ 0 := by clear * - bad gpos;omega
+  obtain hh2|hh2 := lt_or_ge (g/8) (2:ℤ)
+  ·obtain hh3|hh3 := lt_or_ge (a/2) (0:ℤ)
+   ·linarith only[hh3,rr11,rr31]
+   ·obtain hh4|hh4 := lt_or_ge u (3:ℤ)
+    ·obtain hh5|hh5 := lt_or_ge ((r-e)/2) (3:ℤ)
+     ·linarith only[hh4,hh5,rr1,rr10,rr11,rr12,rr14,rr20,rr24,rr3,rr4,rr6,rr9]
+     ·obtain hh6|hh6 := lt_or_ge i (1:ℤ)
+      ·obtain hh7|hh7 := lt_or_ge ((r-e)/2) (4:ℤ)
+       ·obtain hh8|hh8 := lt_or_ge e (1:ℤ)
+        ·linarith only[hh4,hh6,hh7,hh8,rr1,rr10,rr11,rr12,rr14,rr20,rr24,rr3,rr9]
+        ·obtain hh10|hh10 := lt_or_ge u (2:ℤ)
+         ·linarith only[hh10,hh6,hh7,rr1,rr10,rr11,rr12,rr14,rr20,rr24,rr3,rr6,rr9]
+         ·obtain hh11|hh11 := lt_or_ge (u/2) (1:ℤ)
+          ·linarith only[hh10,hh11,rr17]
+          ·linarith only[hh11,hh4,hh5,hh6,hh8,rr10,rr12,rr14,rr16,rr2,rr20,rr24,rr3,rr30,rr31,rr33,rr42,rr9]
+       ·obtain hh8|hh8 := lt_or_ge u (2:ℤ)
+        ·linarith only[hh3,hh7,hh8,rr10,rr12,rr14,rr15,rr2,rr20,rr3,rr30,rr33,rr36,rr42,rr5,rr9]
+        ·obtain hh9|hh9 := lt_or_ge (a/2) (1:ℤ)
+         ·linarith only[hh2,hh7,hh8,hh9,rr0,rr10,rr14,rr15,rr2,rr21,rr22,rr23,rr24,rr30,rr31,rr33,rr42,rr5]
+         ·obtain hh10|hh10 := lt_or_ge (u/2) (1:ℤ)
+          ·linarith only[hh10,hh8,rr17]
+          ·linarith only[hh10,hh4,hh7,hh9,rr10,rr12,rr14,rr16,rr2,rr20,rr3,rr30,rr33,rr36,rr42,rr5,rr9]
+      ·obtain hh7|hh7 := lt_or_ge b (1:ℤ)
+       ·linarith only[hh4,hh5,hh6,hh7,rr10,rr12,rr14,rr15,rr20,rr24,rr3,rr30,rr31,rr33,rr36,rr42,rr9]
+       ·obtain hh8|hh8 := lt_or_ge u (2:ℤ)
+        ·linarith only[hh3,hh6,hh8,rr11,rr12,rr14,rr15,rr2,rr20,rr24,rr3,rr30,rr33,rr36,rr42,rr9]
+        ·obtain hh9|hh9 := lt_or_ge (a/2) (1:ℤ)
+         ·linarith only[hh2,hh5,hh6,hh8,hh9,rr10,rr14,rr15,rr2,rr21,rr22,rr24,rr30,rr31,rr33,rr36,rr4,rr42]
+         ·obtain hh10|hh10 := lt_or_ge ((r-e)/2) (4:ℤ)
+          ·linarith only[hh10,hh4,hh7,hh9,rr10,rr12,rr14,rr20,rr24,rr3,rr31,rr36,rr6,rr9]
+          ·linarith only[hh10,hh4,hh6,rr10,rr12,rr14,rr15,rr2,rr20,rr24,rr3,rr30,rr31,rr33,rr36,rr42,rr9]
+    ·obtain hh5|hh5 := lt_or_ge ((r-e)/2) (3:ℤ)
+     ·linarith only[hh3,hh4,hh5,rr10,rr14,rr15,rr2,rr20,rr22,rr25,rr3,rr30,rr33,rr4,rr42,rr6]
+     ·obtain hh7|hh7 := lt_or_ge (a/2) (1:ℤ)
+      ·linarith only[hh2,hh4,hh5,hh7,rr0,rr10,rr14,rr15,rr2,rr21,rr22,rr23,rr24,rr30,rr31,rr33,rr42,rr5]
+      ·obtain hh9|hh9 := lt_or_ge i (1:ℤ)
+       ·obtain hh10|hh10 := lt_or_ge ((r-e)/2) (4:ℤ)
+        ·obtain hh11|hh11 := lt_or_ge e (1:ℤ)
+         ·linarith only[hh10,hh11,hh7,hh9,rr10,rr20,rr24,rr26,rr31]
+         ·obtain rr27|rr27 := rr27
+          ·linarith only[hh11,hh2,hh4,hh5,hh7,hh9,rr10,rr14,rr15,rr2,rr21,rr22,rr26,rr27,rr30,rr33,rr42]
+          ·linarith only[hh7,rr27,rr31]
+        ·obtain rr37|rr37|rr37|rr37 := rr37
+         ·linarith only[rr20,rr37]
+         ·linarith only[hh2,rr21,rr37]
+         ·linarith only[hh10,rr10,rr37,rr5]
+         ·linarith only[hh4,hh9,rr14,rr15,rr2,rr20,rr22,rr23,rr24,rr30,rr31,rr33,rr36,rr37,rr42,rr9]
+       ·obtain rr39|rr39|rr39|rr39|rr39|rr39|rr39|rr39|rr39|rr39|rr39|rr39|rr39 := rr39
+        ·linarith only[hh2,hh4,hh5,hh9,rr10,rr14,rr15,rr21,rr22,rr24,rr26,rr30,rr31,rr33,rr36,rr39,rr4,rr42]
+        ·linarith only[rr2,rr3,rr39,rr4]
+        ·linarith only[hh2,hh4,hh5,rr10,rr14,rr21,rr22,rr26,rr3,rr36,rr39,rr4]
+        ·obtain rr37|rr37|rr37|rr37 := rr37
+         ·linarith only[rr20,rr37]
+         ·linarith only[hh2,rr21,rr37]
+         ·linarith only[hh2,hh9,rr15,rr2,rr21,rr24,rr26,rr30,rr31,rr33,rr36,rr37,rr39,rr4,rr42]
+         ·linarith only[hh9,rr15,rr2,rr20,rr24,rr30,rr31,rr33,rr36,rr37,rr39,rr4,rr42,rr9]
+        ·linarith only[hh5,hh9,rr10,rr36,rr39]
+        ·obtain rr37|rr37|rr37|rr37 := rr37
+         ·linarith only[rr20,rr37]
+         ·linarith only[hh2,rr21,rr37]
+         ·linarith only[rr37,rr39]
+         ·linarith only[hh4,hh9,rr14,rr15,rr2,rr20,rr22,rr24,rr30,rr31,rr33,rr36,rr37,rr4,rr42,rr9]
+        ·linarith only[hh4,hh5,hh7,hh9,rr10,rr14,rr15,rr2,rr20,rr22,rr30,rr33,rr36,rr39,rr4,rr42]
+        ·obtain rr37|rr37|rr37|rr37 := rr37
+         ·linarith only[rr20,rr37]
+         ·linarith only[hh2,rr21,rr37]
+         ·linarith only[hh2,rr21,rr26,rr36,rr37,rr39,rr6]
+         ·linarith only[hh4,hh9,rr14,rr15,rr2,rr20,rr22,rr24,rr30,rr31,rr33,rr36,rr37,rr4,rr42,rr9]
+        ·linarith only[rr20,rr39]
+        ·linarith only[hh2,rr21,rr39]
+        ·linarith only[hh2,hh4,hh5,hh9,rr10,rr14,rr15,rr2,rr21,rr22,rr24,rr30,rr31,rr33,rr36,rr39,rr4,rr42]
+        ·obtain rr37|rr37|rr37|rr37 := rr37
+         ·linarith only[rr20,rr37]
+         ·linarith only[hh2,rr21,rr37]
+         ·linarith only[rr20,rr24,rr26,rr36,rr37,rr39,rr6]
+         ·linarith only[hh4,hh9,rr14,rr15,rr2,rr20,rr22,rr24,rr30,rr31,rr33,rr36,rr37,rr4,rr42,rr9]
+        ·linarith only[hh2,hh4,hh5,hh9,rr10,rr14,rr15,rr2,rr21,rr22,rr24,rr26,rr30,rr31,rr36,rr39,rr4,rr42]
+  ·obtain hh3|hh3 := lt_or_ge (g/16) (1:ℤ)
+   ·linarith only[hh2,hh3,rr21,rr30]
+   ·obtain hh4|hh4 := lt_or_ge (g/8) (3:ℤ)
+    ·linarith only[hh3,hh4,rr11,rr15,rr2,rr21,rr24,rr25,rr3,rr31,rr33,rr36,rr42,rr5,rr9]
+    ·obtain hh5|hh5 := lt_or_ge b (1:ℤ)
+     ·obtain hh7|hh7 := lt_or_ge (a/2) (0:ℤ)
+      ·linarith only[hh7,rr11,rr31]
+      ·obtain hh8|hh8 := lt_or_ge (u/2) (4:ℤ)
+       ·linarith only[hh3,hh4,hh5,hh7,hh8,rr11,rr12,rr14,rr15,rr17,rr21,rr24,rr3,rr33,rr36,rr42,rr5,rr9]
+       ·obtain hh9|hh9 := lt_or_ge ((r-e)/2) (9:ℤ)
+        ·linarith only[hh3,hh5,hh7,hh8,hh9,rr10,rr14,rr16,rr2,rr22,rr25,rr3,rr30,rr33,rr36,rr42,rr9]
+        ·obtain hh10|hh10 := lt_or_ge (g/8) (4:ℤ)
+         ·linarith only[hh10,hh5,hh8,hh9,rr10,rr14,rr16,rr2,rr21,rr22,rr24,rr26,rr3,rr30,rr31,rr33,rr42,rr5,rr9]
+         ·linarith only[hh10,hh7,rr15,rr2,rr21,rr25,rr26,rr3,rr30,rr33,rr36,rr42,rr5,rr9]
+     ·obtain hh6|hh6 := lt_or_ge ((r-e)/2) (8:ℤ)
+      ·linarith only[hh4,hh6,rr10,rr11,rr21,rr24,rr25,rr3,rr4,rr6]
+      ·obtain hh7|hh7 := lt_or_ge (g/8) (4:ℤ)
+       ·obtain hh8|hh8 := lt_or_ge (a/2) (1:ℤ)
+        ·linarith only[hh5,hh6,hh7,hh8,rr10,rr15,rr2,rr21,rr24,rr3,rr30,rr31,rr33,rr36,rr42,rr9]
+        ·obtain hh9|hh9 := lt_or_ge u (9:ℤ)
+         ·linarith only[hh3,hh5,hh6,hh8,hh9,rr10,rr12,rr14,rr15,rr2,rr3,rr30,rr33,rr36,rr42,rr9]
+         ·linarith only[hh5,hh7,hh8,hh9,rr14,rr15,rr2,rr21,rr22,rr25,rr26,rr30,rr33,rr36,rr4,rr42]
+       ·linarith only[hh5,hh7,rr11,rr15,rr2,rr21,rr24,rr25,rr3,rr30,rr31,rr33,rr36,rr42,rr9]
+
+theorem R75x192
+ (ft:EFrame false 3 2 i b v k r e w g a z u n D)
+ (mid:Middle69 i v k r e w g a)
+ (limit:g=8 → 8 ≤ r → w ≤ r+4+i)
+ (mm:Mid72 i k r e w g a M)
+ (crn:0 ≤ cr)
+ (cre:0<g → e=1 → 0<a → i=0 → v=0 → 1 ≤ cr)
+ (markn:0 ≤ mark)
+ (puren:0 ≤ pure)
+ (outn:0 ≤ out)
+ (ma1:b=1 → k=6 → r=7 → w=13 → g=8 → a=4 → 1 ≤ mark)
+ (pu1:i=0 → v=0 → k=7 → r=7 → e=1 → w=12 → g=8 → a=3 → 1 ≤ pure)
+ (ou1:k=7 → r=6 → e=0 → g=8 → a=1 → 1 ≤ out)
+ (fct:a+M=2*fer+sy)
+ (ferLo:-i ≤ fer)
+ (ferPar:fer%2=e)
+ (ferHi:fer ≤ r)
+ (syLo:0 ≤ sy)
+ (syHi:sy ≤ 1)
+ (sy0:fer<r → 0<g → e=0 → r<2*g → sy=0)
+ (sy1:fer<r → 0<g → e=1 → r<2*g+i-1 → sy=1)
+ (contact1:min (M+w+fer-a-g+((r-fer)/2-((r-fer)/2)%2)) (2*r-e-a) ≤ ch)
+ (contact2:M-(M-w)%2 ≤ ch)  (sp:2*w ≤ r+2*i ∨ w+e ≤ r+g+i) (pol:g=0 → w ≤ 0 ∨ 1 ≤ i ∨ 2 ≤ a) (src:g=0 → e=1 → i+v=0) (ni:0<g → i ≤ e) (vm:v=1 → a=1 ∧ 2 ≤ M) :
+ 0 ≤ (10009)*i+(2)*b+(9640)*v+(1879)*k+(1883)*r+(-2499)*e+(-1875)*w+(-623)*g+(625)*(4*D)+(938)*(g-g%16)+(3750)*cr+(10000)*pure+(3750)*out := by
+ obtain ⟨⟨ii,bi,bn,vn,iv,en,eu,er,rn,ki,so⟩,an,zn,gd,zd,ord,lo,cs⟩ := ft
+ obtain ⟨sh,mth,msm,ml⟩ := mid
+ norm_num at cs ord gd zd
+ have mn := mm.raw
+ have mo := mm.odd
+ have mt3 := mm.third
+ have mev := mm.even
+ have mze := mm.zero
+
+ by_contra! bad
+ rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,far|near|high⟩
+ ·have mt := mth g0
+  have mz:¬(r=1 ∧ w=1) := fun p=>msm g0 p.1 p.2
+  have rr0:0 ≤ i := by clear * - ii;omega
+  have rr1:0 ≤ b := by clear * - bn;omega
+  have rr3:0 ≤ v := by clear * - vn;omega
+  have rr6:e ≤ 1 := by clear * - eu;omega
+  have rr7:0 ≤ r := by clear * - rn;omega
+  have rr8:0 ≤ k+i := by clear * - ki;omega
+  have rr9:4*v-3*i+b ≤ 2*k-w := by clear * - so;omega
+  have rr10:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e := by clear * - er;omega
+  have rr11:0 ≤ a := by clear * - an;omega
+  have rr14:4*(u-z/4) ≤ k-r+w ∧ k-r+w ≤ 4*(u-z/4) := by clear * - ord zd;omega
+  have rr18:a+2*g-2*w ≤ k ∨ r-2*w ≤ 2*k := by clear * - sh;omega
+  have rr20:0 ≤ g ∧ g ≤ 0 := by clear * - g0;omega
+  have rr21:w ≤ r+i := by clear * - wi;omega
+  have rr25:r-k-w ≤ 4*D ∨ k-r+w ≤ 4*D := by clear * - zl;omega
+  have rr27:r ≤ 0 ∨ 2 ≤ r ∨ w ≤ 0 ∨ 2 ≤ w := by clear * - mz;omega
+  have rr28:2*w ≤ r+2*i ∨ w+e ≤ r+g+i := by clear * - sp;omega
+  have rr30:16*(g/16) ≤ g ∧ g ≤ 16*(g/16)+8 := by clear * - gd;omega
+  have rr31:2*(a/2) ≤ a ∧ a ≤ 2*(a/2)+1 := by clear * - an;omega
+  have rr32:0 ≤ cr := by clear * - crn;omega
+  have rr34:0 ≤ pure := by clear * - puren zd;omega
+  have rr35:0 ≤ out := by clear * - outn zd;omega
+  have rr36:w ≤ 0 ∨ 1 ≤ i ∨ 2 ≤ a := by clear * - pol g0;omega
+  have rr37:e ≤ 0 ∨ i+v ≤ 0 := by clear * - src g0 eu;omega
+  have rr38:1+(10009)*i+(2)*b+(9640)*v+(1879)*k+(1883)*r+(-2499)*e+(-1875)*w+(-623)*g+(625)*(4*D)+(938)*(16*(g/16))+(3750)*cr+(10000)*pure+(3750)*out ≤ 0 := by clear * - bad g0 zd;omega
+  obtain rr18|rr18 := rr18
+  ·obtain rr25|rr25 := rr25
+   ·obtain rr37|rr37 := rr37
+    ·obtain hh5|hh5 := lt_or_ge (g/16) (0:ℤ)
+     ·linarith only[hh5,rr20,rr30]
+     ·linarith only[hh5,rr0,rr1,rr11,rr18,rr20,rr21,rr25,rr3,rr32,rr34,rr35,rr37,rr38,rr8]
+    ·obtain hh5|hh5 := lt_or_ge (g/16) (0:ℤ)
+     ·linarith only[hh5,rr20,rr30]
+     ·obtain hh6|hh6 := lt_or_ge ((r-e)/2) (0:ℤ)
+      ·linarith only[hh6,rr10,rr6,rr7]
+      ·obtain rr28|rr28 := rr28
+       ·obtain rr36|rr36|rr36 := rr36
+        ·linarith only[hh5,hh6,rr0,rr1,rr10,rr20,rr25,rr28,rr3,rr32,rr34,rr35,rr36,rr38,rr8]
+        ·linarith only[rr3,rr36,rr37]
+        ·linarith only[hh5,hh6,rr0,rr1,rr10,rr18,rr20,rr25,rr28,rr3,rr32,rr34,rr35,rr36,rr38,rr6]
+       ·linarith only[hh5,rr0,rr1,rr11,rr18,rr20,rr21,rr25,rr28,rr3,rr32,rr34,rr35,rr38,rr8]
+   ·obtain rr37|rr37 := rr37
+    ·obtain hh5|hh5 := lt_or_ge (g/16) (0:ℤ)
+     ·linarith only[hh5,rr20,rr30]
+     ·linarith only[hh5,rr0,rr1,rr11,rr18,rr20,rr21,rr25,rr3,rr32,rr34,rr35,rr37,rr38,rr8]
+    ·obtain hh5|hh5 := lt_or_ge (g/16) (0:ℤ)
+     ·linarith only[hh5,rr20,rr30]
+     ·obtain hh6|hh6 := lt_or_ge ((r-e)/2) (0:ℤ)
+      ·linarith only[hh6,rr10,rr6,rr7]
+      ·obtain hh7|hh7 := lt_or_ge e (1:ℤ)
+       ·linarith only[hh5,hh7,rr0,rr1,rr11,rr18,rr20,rr21,rr25,rr3,rr32,rr34,rr35,rr38,rr8]
+       ·obtain hh9|hh9 := lt_or_ge (u-z/4) (0:ℤ)
+        ·linarith only[hh5,hh9,rr0,rr1,rr11,rr14,rr18,rr20,rr25,rr3,rr32,rr34,rr35,rr38,rr6,rr8]
+        ·obtain rr36|rr36|rr36 := rr36
+         ·linarith only[hh5,hh6,hh7,hh9,rr0,rr1,rr10,rr14,rr20,rr25,rr3,rr32,rr34,rr35,rr36,rr38]
+         ·linarith only[rr3,rr36,rr37]
+         ·obtain rr28|rr28 := rr28
+          ·linarith only[hh5,hh9,rr0,rr1,rr14,rr18,rr20,rr25,rr28,rr3,rr32,rr34,rr35,rr36,rr38,rr6]
+          ·linarith only[hh5,hh7,hh9,rr0,rr1,rr14,rr18,rr20,rr25,rr28,rr3,rr32,rr34,rr35,rr36,rr38]
+  ·obtain rr25|rr25 := rr25
+   ·obtain hh5|hh5 := lt_or_ge (g/16) (0:ℤ)
+    ·linarith only[hh5,rr20,rr30]
+    ·obtain hh6|hh6 := lt_or_ge ((r-e)/2) (0:ℤ)
+     ·linarith only[hh6,rr10,rr6,rr7]
+     ·obtain rr28|rr28 := rr28
+      ·obtain rr27|rr27|rr27|rr27 := rr27
+       ·linarith only[hh5,hh6,rr0,rr1,rr10,rr20,rr25,rr27,rr28,rr3,rr32,rr34,rr35,rr38,rr8]
+       ·linarith only[hh5,rr0,rr1,rr20,rr25,rr27,rr28,rr3,rr32,rr34,rr35,rr38,rr6,rr9]
+       ·linarith only[hh5,hh6,rr0,rr1,rr10,rr20,rr25,rr27,rr28,rr3,rr32,rr34,rr35,rr38,rr8]
+       ·linarith only[hh5,rr0,rr1,rr20,rr25,rr27,rr28,rr3,rr32,rr34,rr35,rr38,rr6,rr9]
+      ·linarith only[hh5,rr0,rr1,rr20,rr21,rr25,rr28,rr3,rr32,rr34,rr35,rr38,rr7,rr8]
+   ·obtain hh5|hh5 := lt_or_ge (g/16) (0:ℤ)
+    ·linarith only[hh5,rr20,rr30]
+    ·obtain hh6|hh6 := lt_or_ge ((r-e)/2) (0:ℤ)
+     ·linarith only[hh6,rr10,rr6,rr7]
+     ·obtain rr27|rr27|rr27|rr27 := rr27
+      ·linarith only[hh5,hh6,rr0,rr1,rr10,rr20,rr21,rr25,rr27,rr3,rr32,rr34,rr35,rr38,rr8]
+      ·linarith only[hh5,rr0,rr1,rr18,rr20,rr25,rr27,rr3,rr32,rr34,rr35,rr38,rr6,rr9]
+      ·linarith only[hh5,hh6,rr0,rr1,rr10,rr18,rr20,rr25,rr27,rr3,rr32,rr34,rr35,rr38,rr8]
+      ·linarith only[hh5,rr0,rr1,rr20,rr21,rr25,rr27,rr3,rr32,rr34,rr35,rr38,rr6,rr9]
+ ·have gpos:0<g := by omega
+  have rr0:0 ≤ i := by clear * - ii;omega
+  have rr1:0 ≤ b := by clear * - bn;omega
+  have rr3:0 ≤ v := by clear * - vn;omega
+  have rr6:e ≤ 1 := by clear * - eu;omega
+  have rr9:4*v-3*i+b ≤ 2*k-w := by clear * - so;omega
+  have rr10:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e := by clear * - er;omega
+  have rr12:0 ≤ z := by clear * - zn;omega
+  have rr14:4*u ≤ z+k-r+w ∧ z+k-r+w ≤ 4*u := by clear * - ord;omega
+  have rr15:-1 ≤ D := by clear * - lo;omega
+  have rr16:2*(u/2)-u ≤ D := by clear * - lo;omega
+  have rr17:2*(u/2) ≤ u ∧ u ≤ 2*(u/2)+1 := by clear * - ii;omega
+  have rr19:w ≤ r+i ∨ 2*w+e ≤ r+2*g+2*i ∨ 10*w+4*e ≤ 8*r+8*g+10*i+4 := by clear * - ml;omega
+  have rr20:8 ≤ g := by clear * - ge gd;omega
+  have rr21:8*(g/8) ≤ g ∧ g ≤ 8*(g/8) := by clear * - gd;omega
+  have rr22:0 ≤ z ∧ z ≤ 0 := by clear * - zz;omega
+  have rr24:g ≤ r := by clear * - far;omega
+  have rr25:2*g ≤ w+r ∨ 2*g-i ≤ r := by clear * - far;omega
+  have rr27:w ≤ r+i ∨ w ≤ 2*g+a-r ∧ 2*g+a-r ≤ w := by clear * - far;omega
+  have rr28:w ≤ 2*r+i := by clear * - far;omega
+  have rr31:16*(g/16) ≤ g ∧ g ≤ 16*(g/16)+8 := by clear * - gd;omega
+  have rr32:2*(a/2) ≤ a ∧ a ≤ 2*(a/2)+1 := by clear * - an;omega
+  have rr33:0 ≤ cr := by clear * - crn;omega
+  have rr35:0 ≤ pure := by clear * - puren;omega
+  have rr36:0 ≤ out := by clear * - outn;omega
+  have rr38:g ≤ 7 ∨ 9 ≤ g ∨ r ≤ 7 ∨ w ≤ r+4+i := by clear * - limit;omega
+  have rr39:e ≤ 0 ∨ a ≤ 0 ∨ 1 ≤ i ∨ 1 ≤ v ∨ 1 ≤ cr := by clear * - cre gpos eu ii vn;omega
+  have rr43:1+(10009)*i+(2)*b+(9640)*v+(1879)*k+(1883)*r+(-2499)*e+(-1875)*w+(-623)*g+(625)*(4*D)+(938)*(16*(g/16))+(3750)*cr+(10000)*pure+(3750)*out ≤ 0 := by clear * - bad gpos;omega
+  obtain hh2|hh2 := lt_or_ge (g/8) (2:ℤ)
+  ·obtain rr25|rr25 := rr25
+   ·obtain hh4|hh4 := lt_or_ge i (1:ℤ)
+    ·obtain hh5|hh5 := lt_or_ge ((r-e)/2) (4:ℤ)
+     ·linarith only[hh5,rr10,rr20,rr24,rr6]
+     ·obtain rr27|rr27 := rr27
+      ·obtain hh7|hh7 := lt_or_ge e (1:ℤ)
+       ·linarith only[hh7,rr0,rr1,rr15,rr20,rr24,rr27,rr3,rr31,rr33,rr35,rr36,rr43,rr9]
+       ·obtain hh8|hh8 := lt_or_ge u (1:ℤ)
+        ·linarith only[hh8,rr0,rr1,rr12,rr14,rr15,rr20,rr25,rr3,rr31,rr33,rr35,rr36,rr43,rr6,rr9]
+        ·obtain hh9|hh9 := lt_or_ge k (5:ℤ)
+         ·linarith only[hh4,hh5,hh7,hh8,hh9,rr1,rr10,rr14,rr22,rr3,rr9]
+         ·obtain hh10|hh10 := lt_or_ge u (2:ℤ)
+          ·linarith only[hh10,hh5,hh9,rr0,rr1,rr10,rr12,rr14,rr15,rr20,rr3,rr31,rr33,rr35,rr36,rr43,rr6]
+          ·linarith only[hh10,hh5,rr0,rr1,rr10,rr14,rr15,rr20,rr22,rr27,rr3,rr31,rr33,rr35,rr36,rr43,rr6]
+      ·obtain hh7|hh7 := lt_or_ge (a/2) (1:ℤ)
+       ·obtain hh8|hh8 := lt_or_ge u (2:ℤ)
+        ·obtain rr39|rr39|rr39|rr39|rr39 := rr39
+         ·linarith only[hh8,rr0,rr1,rr12,rr14,rr15,rr20,rr24,rr3,rr31,rr33,rr35,rr36,rr39,rr43,rr9]
+         ·linarith only[hh2,hh5,hh8,rr0,rr1,rr10,rr12,rr14,rr15,rr21,rr27,rr3,rr31,rr33,rr35,rr36,rr39,rr43,rr9]
+         ·linarith only[hh4,rr39]
+         ·linarith only[hh5,hh8,rr0,rr1,rr10,rr12,rr14,rr15,rr20,rr31,rr33,rr35,rr36,rr39,rr43,rr6,rr9]
+         ·linarith only[hh5,hh7,hh8,rr0,rr1,rr10,rr12,rr14,rr15,rr27,rr3,rr31,rr32,rr35,rr36,rr39,rr43,rr6,rr9]
+        ·linarith only[hh2,hh5,hh7,hh8,rr0,rr1,rr10,rr14,rr15,rr21,rr22,rr24,rr27,rr3,rr31,rr32,rr33,rr35,rr36,rr43]
+       ·obtain hh8|hh8 := lt_or_ge u (2:ℤ)
+        ·obtain rr39|rr39|rr39|rr39|rr39 := rr39
+         ·linarith only[hh7,hh8,rr0,rr1,rr12,rr14,rr15,rr20,rr27,rr3,rr31,rr32,rr33,rr35,rr36,rr39,rr43,rr9]
+         ·linarith only[hh7,rr32,rr39]
+         ·linarith only[hh4,rr39]
+         ·linarith only[hh7,hh8,rr0,rr1,rr12,rr14,rr15,rr20,rr27,rr31,rr32,rr33,rr35,rr36,rr39,rr43,rr6,rr9]
+         ·linarith only[hh7,hh8,rr0,rr1,rr12,rr14,rr15,rr20,rr27,rr3,rr31,rr32,rr35,rr36,rr39,rr43,rr6,rr9]
+        ·obtain hh9|hh9 := lt_or_ge (a/2) (2:ℤ)
+         ·obtain hh10|hh10 := lt_or_ge (u/2) (1:ℤ)
+          ·linarith only[hh10,hh8,rr17]
+          ·obtain hh11|hh11 := lt_or_ge u (3:ℤ)
+           ·obtain rr39|rr39|rr39|rr39|rr39 := rr39
+            ·linarith only[hh10,hh11,rr0,rr1,rr12,rr14,rr16,rr20,rr24,rr3,rr31,rr33,rr35,rr36,rr39,rr43,rr9]
+            ·linarith only[hh7,rr32,rr39]
+            ·linarith only[hh4,rr39]
+            ·linarith only[hh10,hh11,hh5,rr0,rr1,rr10,rr12,rr14,rr16,rr20,rr31,rr33,rr35,rr36,rr39,rr43,rr6,rr9]
+            ·linarith only[hh10,hh11,hh2,hh5,hh9,rr0,rr1,rr10,rr12,rr14,rr16,rr21,rr27,rr3,rr31,rr32,rr35,rr36,rr39,rr43,rr9]
+           ·linarith only[hh11,hh2,hh5,hh9,rr0,rr1,rr10,rr14,rr15,rr21,rr22,rr24,rr27,rr3,rr31,rr32,rr33,rr35,rr36,rr43]
+         ·obtain hh10|hh10 := lt_or_ge u (3:ℤ)
+          ·obtain hh11|hh11 := lt_or_ge ((r-e)/2) (5:ℤ)
+           ·obtain rr39|rr39|rr39|rr39|rr39 := rr39
+            ·linarith only[hh10,hh11,hh4,hh9,rr1,rr10,rr12,rr14,rr20,rr27,rr3,rr32,rr39,rr9]
+            ·linarith only[hh9,rr32,rr39]
+            ·linarith only[hh4,rr39]
+            ·linarith only[hh10,hh5,rr0,rr1,rr10,rr12,rr14,rr15,rr20,rr31,rr33,rr35,rr36,rr39,rr43,rr6,rr9]
+            ·linarith only[hh10,hh5,rr0,rr1,rr10,rr12,rr14,rr15,rr20,rr3,rr31,rr35,rr36,rr39,rr43,rr6,rr9]
+           ·obtain rr39|rr39|rr39|rr39|rr39 := rr39
+            ·linarith only[hh10,hh11,rr0,rr1,rr10,rr12,rr14,rr15,rr20,rr3,rr31,rr33,rr35,rr36,rr39,rr43,rr9]
+            ·linarith only[hh9,rr32,rr39]
+            ·linarith only[hh4,rr39]
+            ·linarith only[hh10,hh11,rr0,rr1,rr10,rr12,rr14,rr15,rr20,rr31,rr33,rr35,rr36,rr39,rr43,rr6,rr9]
+            ·linarith only[hh10,hh11,rr0,rr1,rr10,rr12,rr14,rr15,rr20,rr3,rr31,rr35,rr36,rr39,rr43,rr6,rr9]
+          ·obtain rr38|rr38|rr38|rr38 := rr38
+           ·linarith only[rr20,rr38]
+           ·linarith only[hh2,rr21,rr38]
+           ·linarith only[rr20,rr24,rr38]
+           ·obtain rr39|rr39|rr39|rr39|rr39 := rr39
+            ·linarith only[hh10,rr0,rr1,rr14,rr15,rr20,rr22,rr24,rr3,rr31,rr33,rr35,rr36,rr38,rr39,rr43]
+            ·linarith only[hh9,rr32,rr39]
+            ·linarith only[hh4,rr39]
+            ·linarith only[hh5,rr0,rr1,rr10,rr15,rr20,rr31,rr33,rr35,rr36,rr38,rr39,rr43,rr6,rr9]
+            ·linarith only[hh10,hh5,rr0,rr1,rr10,rr14,rr15,rr20,rr22,rr3,rr31,rr35,rr36,rr38,rr39,rr43,rr6]
+    ·obtain rr38|rr38|rr38|rr38 := rr38
+     ·linarith only[rr20,rr38]
+     ·linarith only[hh2,rr21,rr38]
+     ·linarith only[rr20,rr24,rr38]
+     ·linarith only[hh4,rr1,rr15,rr20,rr24,rr3,rr31,rr33,rr35,rr36,rr38,rr43,rr6,rr9]
+   ·obtain rr19|rr19|rr19 := rr19
+    ·linarith only[rr0,rr1,rr15,rr19,rr20,rr25,rr3,rr31,rr33,rr35,rr36,rr43,rr6,rr9]
+    ·linarith only[rr0,rr1,rr15,rr19,rr20,rr25,rr3,rr31,rr33,rr35,rr36,rr43,rr6,rr9]
+    ·linarith only[rr0,rr1,rr15,rr19,rr20,rr25,rr3,rr31,rr33,rr35,rr36,rr43,rr6,rr9]
+  ·obtain rr27|rr27 := rr27
+   ·linarith only[hh2,rr0,rr1,rr15,rr21,rr24,rr27,rr3,rr31,rr33,rr35,rr36,rr43,rr6,rr9]
+   ·obtain rr39|rr39|rr39|rr39|rr39 := rr39
+    ·obtain rr19|rr19|rr19 := rr19
+     ·linarith only[hh2,rr0,rr1,rr15,rr19,rr21,rr24,rr3,rr31,rr33,rr35,rr36,rr39,rr43,rr9]
+     ·linarith only[hh2,rr0,rr1,rr15,rr19,rr21,rr24,rr3,rr31,rr33,rr35,rr36,rr39,rr43,rr9]
+     ·linarith only[hh2,rr0,rr1,rr15,rr19,rr21,rr24,rr3,rr31,rr33,rr35,rr36,rr39,rr43,rr9]
+    ·linarith only[hh2,rr0,rr1,rr15,rr21,rr24,rr27,rr3,rr31,rr33,rr35,rr36,rr39,rr43,rr6,rr9]
+    ·obtain rr19|rr19|rr19 := rr19
+     ·linarith only[hh2,rr1,rr15,rr19,rr21,rr24,rr3,rr31,rr33,rr35,rr36,rr39,rr43,rr6,rr9]
+     ·linarith only[hh2,rr1,rr15,rr19,rr21,rr24,rr3,rr31,rr33,rr35,rr36,rr39,rr43,rr6,rr9]
+     ·linarith only[hh2,rr1,rr15,rr19,rr21,rr24,rr3,rr31,rr33,rr35,rr36,rr39,rr43,rr6,rr9]
+    ·linarith only[hh2,rr0,rr1,rr15,rr21,rr24,rr28,rr31,rr33,rr35,rr36,rr39,rr43,rr6,rr9]
+    ·obtain rr19|rr19|rr19 := rr19
+     ·linarith only[hh2,rr0,rr1,rr15,rr19,rr21,rr24,rr3,rr31,rr35,rr36,rr39,rr43,rr6,rr9]
+     ·linarith only[hh2,rr0,rr1,rr15,rr19,rr21,rr24,rr3,rr31,rr35,rr36,rr39,rr43,rr6,rr9]
+     ·linarith only[hh2,rr0,rr1,rr15,rr19,rr21,rr24,rr3,rr31,rr35,rr36,rr39,rr43,rr6,rr9]
+ ·have gpos:0<g := by omega
+  have rr0:0 ≤ i := by clear * - ii;omega
+  have rr1:0 ≤ b := by clear * - bn;omega
+  have rr3:0 ≤ v := by clear * - vn;omega
+  have rr6:e ≤ 1 := by clear * - eu;omega
+  have rr7:0 ≤ r := by clear * - rn;omega
+  have rr8:0 ≤ k+i := by clear * - ki;omega
+  have rr9:4*v-3*i+b ≤ 2*k-w := by clear * - so;omega
+  have rr10:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e := by clear * - er;omega
+  have rr11:0 ≤ a := by clear * - an;omega
+  have rr17:2*(u/2) ≤ u ∧ u ≤ 2*(u/2)+1 := by clear * - ii;omega
+  have rr20:8 ≤ g := by clear * - ge gd;omega
+  have rr21:8*(g/8) ≤ g ∧ g ≤ 8*(g/8) := by clear * - gd;omega
+  have rr24:k ≤ r-w ∧ r-w ≤ k := by clear * - near;omega
+  have rr26:u ≤ 0 ∧ 0 ≤ u ∧ 1 ≤ n := by clear * - near;omega
+  have rr27:a+2*g-w-r ≤ 4*n ∨ 2*g-r-i ≤ 8*n := by clear * - near;omega
+  have rr30:16*(g/16) ≤ g ∧ g ≤ 16*(g/16)+8 := by clear * - gd;omega
+  have rr31:2*(a/2) ≤ a ∧ a ≤ 2*(a/2)+1 := by clear * - an;omega
+  have rr32:0 ≤ cr := by clear * - crn;omega
+  have rr34:0 ≤ pure := by clear * - puren;omega
+  have rr35:0 ≤ out := by clear * - outn;omega
+  have rr36:2*(n/2) ≤ n ∧ n ≤ 2*(n/2)+1 ∧ 2*(n/2) ≤ D := by clear * - near;omega
+  have rr43:1+(10009)*i+(2)*b+(9640)*v+(1879)*k+(1883)*r+(-2499)*e+(-1875)*w+(-623)*g+(625)*(4*D)+(938)*(16*(g/16))+(3750)*cr+(10000)*pure+(3750)*out ≤ 0 := by clear * - bad gpos;omega
+  obtain rr27|rr27 := rr27
+  ·linarith only[rr0,rr1,rr11,rr20,rr24,rr27,rr3,rr30,rr32,rr34,rr35,rr36,rr43,rr6,rr8,rr9]
+  ·obtain hh4|hh4 := lt_or_ge i (1:ℤ)
+   ·obtain hh5|hh5 := lt_or_ge ((r-e)/2) (0:ℤ)
+    ·linarith only[hh5,rr10,rr6,rr7]
+    ·obtain hh7|hh7 := lt_or_ge (n/2) (1:ℤ)
+     ·linarith only[hh7,rr0,rr1,rr20,rr24,rr27,rr3,rr30,rr32,rr34,rr35,rr36,rr43,rr6,rr9]
+     ·obtain hh8|hh8 := lt_or_ge e (1:ℤ)
+      ·linarith only[hh7,hh8,rr0,rr1,rr20,rr24,rr3,rr30,rr32,rr34,rr35,rr36,rr43,rr7,rr8]
+      ·obtain hh10|hh10 := lt_or_ge k (1:ℤ)
+       ·linarith only[hh10,hh4,hh5,hh8,rr1,rr10,rr24,rr3,rr9]
+       ·linarith only[hh10,hh5,hh7,rr0,rr1,rr10,rr20,rr24,rr3,rr30,rr32,rr34,rr35,rr36,rr43,rr6]
+   ·linarith only[hh4,rr1,rr20,rr24,rr27,rr3,rr30,rr32,rr34,rr35,rr36,rr43,rr6,rr8,rr9]
+ ·have gpos:0<g := by omega
+  have rr0:0 ≤ i := by clear * - ii;omega
+  have rr1:0 ≤ b := by clear * - bn;omega
+  have rr3:0 ≤ v := by clear * - vn;omega
+  have rr4:i+v ≤ 1 := by clear * - iv;omega
+  have rr5:0 ≤ e := by clear * - en;omega
+  have rr6:e ≤ 1 := by clear * - eu;omega
+  have rr9:4*v-3*i+b ≤ 2*k-w := by clear * - so;omega
+  have rr10:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e := by clear * - er;omega
+  have rr11:0 ≤ a := by clear * - an;omega
+  have rr12:0 ≤ z := by clear * - zn;omega
+  have rr14:4*u ≤ z+k-r+w ∧ z+k-r+w ≤ 4*u := by clear * - ord;omega
+  have rr15:-1 ≤ D := by clear * - lo;omega
+  have rr16:2*(u/2)-u ≤ D := by clear * - lo;omega
+  have rr17:2*(u/2) ≤ u ∧ u ≤ 2*(u/2)+1 := by clear * - ii;omega
+  have rr20:8 ≤ g := by clear * - ge gd;omega
+  have rr21:8*(g/8) ≤ g ∧ g ≤ 8*(g/8) := by clear * - gd;omega
+  have rr22:0 ≤ z ∧ z ≤ 0 := by clear * - zz;omega
+  have rr24:w ≤ 2*g+a-r ∧ 2*g+a-r ≤ w := by clear * - high;omega
+  have rr25:w ≤ 2*r+i-4*v := by clear * - high;omega
+  have rr26:5*w ≤ 4*g+4*r-2*e+5*i+2 := by clear * - high;omega
+  have rr30:16*(g/16) ≤ g ∧ g ≤ 16*(g/16)+8 := by clear * - gd;omega
+  have rr31:2*(a/2) ≤ a ∧ a ≤ 2*(a/2)+1 := by clear * - an;omega
+  have rr32:0 ≤ cr := by clear * - crn;omega
+  have rr34:0 ≤ pure := by clear * - puren;omega
+  have rr35:0 ≤ out := by clear * - outn;omega
+  have rr36:i ≤ e := by clear * - ni gpos;omega
+  have rr37:g ≤ 7 ∨ 9 ≤ g ∨ r ≤ 7 ∨ w ≤ r+4+i := by clear * - limit;omega
+  have rr38:e ≤ 0 ∨ a ≤ 0 ∨ 1 ≤ i ∨ 1 ≤ v ∨ 1 ≤ cr := by clear * - cre gpos eu ii vn;omega
+  have rr40:i ≤ -1 ∨ 1 ≤ i ∨ v ≤ -1 ∨ 1 ≤ v ∨ k ≤ 6 ∨ 8 ≤ k ∨ r ≤ 6 ∨ 8 ≤ r ∨ e ≤ 0 ∨ 2 ≤ e ∨ w ≤ 11 ∨ 13 ≤ w ∨ g ≤ 7 ∨ 9 ≤ g ∨ a ≤ 2 ∨ 4 ≤ a ∨ 1 ≤ pure := by clear * - pu1 bi ii iv vn rn an en eu ge;omega
+  have rr41:k ≤ 6 ∨ 8 ≤ k ∨ r ≤ 5 ∨ 7 ≤ r ∨ e ≤ -1 ∨ 1 ≤ e ∨ g ≤ 7 ∨ 9 ≤ g ∨ a ≤ 0 ∨ 2 ≤ a ∨ 1 ≤ out := by clear * - ou1 bi ii iv vn rn an en eu ge;omega
+  have rr42:1+(10009)*i+(2)*b+(9640)*v+(1879)*k+(1883)*r+(-2499)*e+(-1875)*w+(-623)*g+(625)*(4*D)+(938)*(16*(g/16))+(3750)*cr+(10000)*pure+(3750)*out ≤ 0 := by clear * - bad gpos;omega
+  obtain hh2|hh2 := lt_or_ge (g/8) (2:ℤ)
+  ·obtain hh3|hh3 := lt_or_ge u (3:ℤ)
+   ·obtain hh4|hh4 := lt_or_ge ((r-e)/2) (3:ℤ)
+    ·linarith only[hh3,hh4,rr1,rr10,rr11,rr12,rr14,rr20,rr24,rr3,rr4,rr6,rr9]
+    ·obtain hh5|hh5 := lt_or_ge i (1:ℤ)
+     ·obtain hh6|hh6 := lt_or_ge ((r-e)/2) (4:ℤ)
+      ·obtain hh7|hh7 := lt_or_ge e (1:ℤ)
+       ·linarith only[hh3,hh5,hh6,hh7,rr1,rr10,rr11,rr12,rr14,rr20,rr24,rr3,rr9]
+       ·obtain hh8|hh8 := lt_or_ge u (2:ℤ)
+        ·linarith only[hh5,hh6,hh8,rr1,rr10,rr11,rr12,rr14,rr20,rr24,rr3,rr6,rr9]
+        ·obtain hh9|hh9 := lt_or_ge (u/2) (1:ℤ)
+         ·linarith only[hh8,hh9,rr17]
+         ·obtain rr38|rr38|rr38|rr38|rr38 := rr38
+          ·linarith only[hh7,rr38]
+          ·linarith only[hh2,hh4,hh7,hh8,hh9,rr0,rr1,rr10,rr14,rr16,rr21,rr22,rr24,rr3,rr30,rr32,rr34,rr35,rr38,rr42]
+          ·linarith only[hh5,rr38]
+          ·linarith only[hh3,hh4,hh9,rr0,rr1,rr10,rr12,rr14,rr16,rr20,rr30,rr32,rr34,rr35,rr38,rr42,rr6,rr9]
+          ·linarith only[hh3,hh4,hh9,rr0,rr1,rr10,rr12,rr14,rr16,rr20,rr3,rr30,rr34,rr35,rr38,rr42,rr6,rr9]
+      ·obtain hh7|hh7 := lt_or_ge (a/2) (1:ℤ)
+       ·obtain hh8|hh8 := lt_or_ge u (2:ℤ)
+        ·obtain rr38|rr38|rr38|rr38|rr38 := rr38
+         ·linarith only[hh6,hh8,rr0,rr1,rr10,rr12,rr14,rr15,rr20,rr3,rr30,rr32,rr34,rr35,rr38,rr42,rr9]
+         ·linarith only[hh2,hh6,hh8,rr0,rr1,rr10,rr12,rr14,rr15,rr21,rr24,rr3,rr30,rr32,rr34,rr35,rr38,rr42,rr9]
+         ·linarith only[hh5,rr38]
+         ·linarith only[hh6,hh8,rr0,rr1,rr10,rr12,rr14,rr15,rr20,rr30,rr32,rr34,rr35,rr38,rr42,rr6,rr9]
+         ·linarith only[hh6,hh7,hh8,rr0,rr1,rr10,rr12,rr14,rr15,rr24,rr3,rr30,rr31,rr34,rr35,rr38,rr42,rr6,rr9]
+        ·linarith only[hh2,hh6,hh7,hh8,rr0,rr1,rr10,rr14,rr15,rr21,rr22,rr24,rr3,rr30,rr31,rr32,rr34,rr35,rr42,rr5]
+       ·obtain hh8|hh8 := lt_or_ge u (2:ℤ)
+        ·obtain rr38|rr38|rr38|rr38|rr38 := rr38
+         ·linarith only[hh7,hh8,rr0,rr1,rr12,rr14,rr15,rr20,rr24,rr3,rr30,rr31,rr32,rr34,rr35,rr38,rr42,rr9]
+         ·linarith only[hh7,rr31,rr38]
+         ·linarith only[hh5,rr38]
+         ·linarith only[hh7,hh8,rr0,rr1,rr12,rr14,rr15,rr20,rr24,rr30,rr31,rr32,rr34,rr35,rr38,rr42,rr6,rr9]
+         ·linarith only[hh7,hh8,rr0,rr1,rr12,rr14,rr15,rr20,rr24,rr3,rr30,rr31,rr34,rr35,rr38,rr42,rr6,rr9]
+        ·obtain hh9|hh9 := lt_or_ge (a/2) (2:ℤ)
+         ·obtain hh10|hh10 := lt_or_ge (u/2) (1:ℤ)
+          ·linarith only[hh10,hh8,rr17]
+          ·obtain rr38|rr38|rr38|rr38|rr38 := rr38
+           ·linarith only[hh10,hh3,hh6,rr0,rr1,rr10,rr12,rr14,rr16,rr20,rr3,rr30,rr32,rr34,rr35,rr38,rr42,rr9]
+           ·linarith only[hh7,rr31,rr38]
+           ·linarith only[hh5,rr38]
+           ·linarith only[hh10,hh3,hh6,rr0,rr1,rr10,rr12,rr14,rr16,rr20,rr30,rr32,rr34,rr35,rr38,rr42,rr6,rr9]
+           ·linarith only[hh10,hh2,hh3,hh6,hh9,rr0,rr1,rr10,rr12,rr14,rr16,rr21,rr24,rr3,rr30,rr31,rr34,rr35,rr38,rr42,rr9]
+         ·obtain hh10|hh10 := lt_or_ge ((r-e)/2) (5:ℤ)
+          ·obtain rr38|rr38|rr38|rr38|rr38 := rr38
+           ·linarith only[hh10,hh3,hh5,hh9,rr1,rr10,rr12,rr14,rr20,rr24,rr3,rr31,rr38,rr9]
+           ·linarith only[hh9,rr31,rr38]
+           ·linarith only[hh5,rr38]
+           ·linarith only[hh3,hh6,rr0,rr1,rr10,rr12,rr14,rr15,rr20,rr30,rr32,rr34,rr35,rr38,rr42,rr6,rr9]
+           ·linarith only[hh3,hh6,rr0,rr1,rr10,rr12,rr14,rr15,rr20,rr3,rr30,rr34,rr35,rr38,rr42,rr6,rr9]
+          ·obtain rr38|rr38|rr38|rr38|rr38 := rr38
+           ·linarith only[hh10,hh3,rr0,rr1,rr10,rr12,rr14,rr15,rr20,rr3,rr30,rr32,rr34,rr35,rr38,rr42,rr9]
+           ·linarith only[hh9,rr31,rr38]
+           ·linarith only[hh5,rr38]
+           ·linarith only[hh10,hh3,rr0,rr1,rr10,rr12,rr14,rr15,rr20,rr30,rr32,rr34,rr35,rr38,rr42,rr6,rr9]
+           ·linarith only[hh10,hh3,rr0,rr1,rr10,rr12,rr14,rr15,rr20,rr3,rr30,rr34,rr35,rr38,rr42,rr6,rr9]
+     ·linarith only[hh3,hh4,hh5,rr1,rr10,rr12,rr14,rr15,rr20,rr3,rr30,rr32,rr34,rr35,rr42,rr6,rr9]
+   ·obtain hh4|hh4 := lt_or_ge i (1:ℤ)
+    ·obtain hh5|hh5 := lt_or_ge ((r-e)/2) (3:ℤ)
+     ·linarith only[hh4,hh5,rr10,rr11,rr20,rr24,rr26,rr6]
+     ·obtain rr41|rr41|rr41|rr41|rr41|rr41|rr41|rr41|rr41|rr41|rr41 := rr41
+      ·linarith only[hh2,hh3,hh4,hh5,rr10,rr14,rr21,rr22,rr26,rr36,rr41]
+      ·obtain hh7|hh7 := lt_or_ge (a/2) (1:ℤ)
+       ·obtain hh8|hh8 := lt_or_ge u (4:ℤ)
+        ·obtain rr38|rr38|rr38|rr38|rr38 := rr38
+         ·linarith only[hh5,hh8,rr0,rr1,rr10,rr12,rr14,rr15,rr20,rr3,rr30,rr32,rr34,rr35,rr38,rr41,rr42]
+         ·linarith only[hh2,hh5,hh8,rr0,rr1,rr10,rr12,rr14,rr15,rr21,rr24,rr3,rr30,rr32,rr34,rr35,rr38,rr41,rr42]
+         ·linarith only[hh4,rr38]
+         ·linarith only[hh7,rr0,rr1,rr15,rr24,rr25,rr30,rr31,rr32,rr34,rr35,rr38,rr41,rr42,rr6,rr9]
+         ·linarith only[hh2,hh5,hh7,hh8,rr0,rr1,rr10,rr12,rr14,rr15,rr21,rr24,rr3,rr30,rr31,rr34,rr35,rr38,rr41,rr42]
+        ·linarith only[hh2,hh5,hh7,hh8,rr0,rr1,rr10,rr14,rr15,rr21,rr22,rr24,rr3,rr30,rr31,rr32,rr34,rr35,rr42,rr5]
+       ·obtain hh8|hh8 := lt_or_ge ((r-e)/2) (4:ℤ)
+        ·obtain rr38|rr38|rr38|rr38|rr38 := rr38
+         ·linarith only[hh4,hh7,hh8,rr10,rr20,rr24,rr26,rr31,rr38]
+         ·linarith only[hh7,rr31,rr38]
+         ·linarith only[hh4,rr38]
+         ·linarith only[hh8,rr0,rr1,rr10,rr15,rr20,rr25,rr30,rr32,rr34,rr35,rr38,rr41,rr42,rr6]
+         ·obtain hh11|hh11 := lt_or_ge u (4:ℤ)
+          ·linarith only[hh11,hh5,rr0,rr1,rr10,rr12,rr14,rr15,rr20,rr3,rr30,rr34,rr35,rr38,rr41,rr42,rr6]
+          ·linarith only[hh11,hh2,hh5,rr0,rr1,rr10,rr14,rr15,rr21,rr22,rr26,rr3,rr30,rr34,rr35,rr38,rr42,rr6]
+        ·obtain rr37|rr37|rr37|rr37 := rr37
+         ·linarith only[rr20,rr37]
+         ·linarith only[hh2,rr21,rr37]
+         ·linarith only[hh8,rr10,rr37,rr5]
+         ·obtain rr38|rr38|rr38|rr38|rr38 := rr38
+          ·linarith only[hh8,rr0,rr1,rr10,rr15,rr20,rr3,rr30,rr32,rr34,rr35,rr37,rr38,rr41,rr42]
+          ·linarith only[hh7,rr31,rr38]
+          ·linarith only[hh4,rr38]
+          ·linarith only[hh8,rr0,rr1,rr10,rr15,rr20,rr30,rr32,rr34,rr35,rr37,rr38,rr42,rr6,rr9]
+          ·linarith only[hh8,rr0,rr1,rr10,rr15,rr20,rr3,rr30,rr34,rr35,rr37,rr38,rr41,rr42,rr6]
+      ·linarith only[hh5,rr10,rr41,rr5]
+      ·obtain hh7|hh7 := lt_or_ge ((r-e)/2) (4:ℤ)
+       ·obtain rr38|rr38|rr38|rr38|rr38 := rr38
+        ·linarith only[hh7,rr10,rr38,rr41]
+        ·linarith only[hh2,hh3,rr0,rr1,rr14,rr15,rr21,rr22,rr24,rr3,rr30,rr32,rr34,rr35,rr38,rr41,rr42,rr6]
+        ·linarith only[hh4,rr38]
+        ·linarith only[hh3,rr0,rr1,rr14,rr15,rr20,rr22,rr25,rr30,rr32,rr34,rr35,rr38,rr42,rr6,rr9]
+        ·obtain rr40|rr40|rr40|rr40|rr40|rr40|rr40|rr40|rr40|rr40|rr40|rr40|rr40|rr40|rr40|rr40|rr40 := rr40
+         ·linarith only[rr0,rr40]
+         ·linarith only[hh4,rr40]
+         ·linarith only[rr3,rr40]
+         ·linarith only[hh3,rr0,rr1,rr14,rr15,rr20,rr22,rr25,rr30,rr34,rr35,rr38,rr40,rr42,rr6,rr9]
+         ·linarith only[hh3,hh4,rr1,rr14,rr22,rr3,rr40,rr41,rr9]
+         ·obtain hh12|hh12 := lt_or_ge u (4:ℤ)
+          ·linarith only[hh12,rr0,rr1,rr12,rr14,rr15,rr20,rr3,rr30,rr34,rr35,rr38,rr40,rr41,rr42,rr6]
+          ·linarith only[hh12,hh2,rr0,rr1,rr14,rr15,rr21,rr22,rr26,rr3,rr30,rr34,rr35,rr38,rr41,rr42,rr6]
+         ·linarith only[rr40,rr41]
+         ·linarith only[hh7,rr10,rr40,rr6]
+         ·linarith only[hh7,rr10,rr40,rr41]
+         ·linarith only[rr40,rr6]
+         ·linarith only[hh3,rr0,rr1,rr14,rr15,rr20,rr22,rr3,rr30,rr34,rr35,rr38,rr40,rr41,rr42,rr6]
+         ·linarith only[hh2,hh4,hh7,rr10,rr21,rr26,rr40,rr6]
+         ·linarith only[rr20,rr40]
+         ·linarith only[hh2,rr21,rr40]
+         ·linarith only[hh2,hh3,rr0,rr1,rr14,rr15,rr21,rr22,rr24,rr3,rr30,rr34,rr35,rr38,rr40,rr41,rr42,rr6]
+         ·linarith only[hh4,hh7,rr10,rr20,rr24,rr26,rr40,rr6]
+         ·linarith only[hh2,rr0,rr1,rr15,rr21,rr26,rr3,rr30,rr35,rr38,rr40,rr41,rr42,rr6,rr9]
+       ·obtain rr37|rr37|rr37|rr37 := rr37
+        ·linarith only[rr20,rr37]
+        ·linarith only[hh2,rr21,rr37]
+        ·linarith only[hh7,rr10,rr37,rr5]
+        ·obtain rr38|rr38|rr38|rr38|rr38 := rr38
+         ·linarith only[hh3,hh7,rr0,rr1,rr10,rr14,rr15,rr20,rr22,rr3,rr30,rr32,rr34,rr35,rr37,rr38,rr42]
+         ·linarith only[hh2,hh3,hh7,rr0,rr1,rr10,rr14,rr15,rr21,rr22,rr24,rr3,rr30,rr32,rr34,rr35,rr38,rr42,rr5]
+         ·linarith only[hh4,rr38]
+         ·linarith only[hh7,rr0,rr1,rr10,rr15,rr20,rr30,rr32,rr34,rr35,rr37,rr38,rr42,rr6,rr9]
+         ·linarith only[hh3,hh7,rr0,rr1,rr10,rr14,rr15,rr20,rr22,rr3,rr30,rr34,rr35,rr37,rr38,rr42,rr6]
+      ·linarith only[rr41,rr5]
+      ·obtain rr38|rr38|rr38|rr38|rr38 := rr38
+       ·linarith only[rr38,rr41]
+       ·linarith only[hh2,hh3,hh5,rr0,rr1,rr10,rr14,rr15,rr21,rr22,rr24,rr3,rr30,rr32,rr34,rr35,rr38,rr41,rr42]
+       ·linarith only[hh4,rr38]
+       ·linarith only[hh3,rr0,rr1,rr14,rr15,rr20,rr22,rr25,rr30,rr32,rr34,rr35,rr38,rr42,rr6,rr9]
+       ·obtain rr40|rr40|rr40|rr40|rr40|rr40|rr40|rr40|rr40|rr40|rr40|rr40|rr40|rr40|rr40|rr40|rr40 := rr40
+        ·linarith only[rr0,rr40]
+        ·linarith only[hh4,rr40]
+        ·linarith only[rr3,rr40]
+        ·linarith only[hh3,rr0,rr1,rr14,rr15,rr20,rr22,rr25,rr30,rr34,rr35,rr38,rr40,rr42,rr6,rr9]
+        ·linarith only[hh2,hh3,hh4,hh5,rr10,rr14,rr21,rr22,rr26,rr40,rr41]
+        ·obtain hh10|hh10 := lt_or_ge u (4:ℤ)
+         ·linarith only[hh10,hh5,rr0,rr1,rr10,rr12,rr14,rr15,rr20,rr3,rr30,rr34,rr35,rr38,rr40,rr42,rr6]
+         ·linarith only[hh10,hh2,hh5,rr0,rr1,rr10,rr14,rr15,rr21,rr22,rr26,rr3,rr30,rr34,rr35,rr38,rr42,rr6]
+        ·linarith only[hh5,rr10,rr40,rr41]
+        ·obtain rr37|rr37|rr37|rr37 := rr37
+         ·linarith only[rr20,rr37]
+         ·linarith only[hh2,rr21,rr37]
+         ·linarith only[rr37,rr40]
+         ·linarith only[hh3,rr0,rr1,rr14,rr15,rr20,rr22,rr3,rr30,rr34,rr35,rr37,rr38,rr40,rr42,rr6]
+        ·linarith only[rr40,rr41]
+        ·linarith only[rr40,rr6]
+        ·linarith only[hh3,hh5,rr0,rr1,rr10,rr14,rr15,rr20,rr22,rr3,rr30,rr34,rr35,rr38,rr40,rr41,rr42]
+        ·obtain rr37|rr37|rr37|rr37 := rr37
+         ·linarith only[rr20,rr37]
+         ·linarith only[hh2,rr21,rr37]
+         ·linarith only[hh2,hh4,rr21,rr26,rr37,rr40,rr41]
+         ·linarith only[hh3,rr0,rr1,rr14,rr15,rr20,rr22,rr3,rr30,rr34,rr35,rr37,rr38,rr40,rr42,rr6]
+        ·linarith only[rr20,rr40]
+        ·linarith only[hh2,rr21,rr40]
+        ·linarith only[hh2,hh3,hh5,rr0,rr1,rr10,rr14,rr15,rr21,rr22,rr24,rr3,rr30,rr34,rr35,rr38,rr40,rr41,rr42]
+        ·obtain rr37|rr37|rr37|rr37 := rr37
+         ·linarith only[rr20,rr37]
+         ·linarith only[hh2,rr21,rr37]
+         ·linarith only[hh4,rr20,rr24,rr26,rr37,rr40,rr41]
+         ·linarith only[hh3,rr0,rr1,rr14,rr15,rr20,rr22,rr24,rr3,rr30,rr34,rr35,rr37,rr38,rr40,rr42,rr6]
+        ·linarith only[hh2,hh5,rr0,rr1,rr10,rr15,rr21,rr26,rr3,rr30,rr35,rr38,rr40,rr42,rr6,rr9]
+      ·linarith only[rr20,rr41]
+      ·linarith only[hh2,rr21,rr41]
+      ·linarith only[hh2,hh3,hh5,rr0,rr1,rr10,rr14,rr15,rr21,rr22,rr24,rr3,rr30,rr32,rr34,rr35,rr41,rr42,rr5]
+      ·obtain hh7|hh7 := lt_or_ge ((r-e)/2) (4:ℤ)
+       ·obtain rr38|rr38|rr38|rr38|rr38 := rr38
+        ·linarith only[hh4,hh7,rr10,rr20,rr24,rr26,rr38,rr41]
+        ·linarith only[rr38,rr41]
+        ·linarith only[hh4,rr38]
+        ·linarith only[hh3,rr0,rr1,rr14,rr15,rr20,rr22,rr25,rr30,rr32,rr34,rr35,rr38,rr42,rr6,rr9]
+        ·obtain hh9|hh9 := lt_or_ge e (1:ℤ)
+         ·linarith only[hh4,hh7,hh9,rr10,rr20,rr24,rr26,rr41]
+         ·obtain rr40|rr40|rr40|rr40|rr40|rr40|rr40|rr40|rr40|rr40|rr40|rr40|rr40|rr40|rr40|rr40|rr40 := rr40
+          ·linarith only[rr0,rr40]
+          ·linarith only[hh4,rr40]
+          ·linarith only[rr3,rr40]
+          ·linarith only[hh3,rr0,rr1,rr14,rr15,rr20,rr22,rr25,rr30,rr34,rr35,rr38,rr40,rr42,rr6,rr9]
+          ·linarith only[hh2,hh3,hh4,hh5,hh9,rr10,rr14,rr21,rr22,rr26,rr40]
+          ·obtain hh12|hh12 := lt_or_ge u (4:ℤ)
+           ·linarith only[hh12,hh5,rr0,rr1,rr10,rr12,rr14,rr15,rr20,rr3,rr30,rr34,rr35,rr38,rr40,rr42,rr6]
+           ·linarith only[hh12,hh2,hh5,rr0,rr1,rr10,rr14,rr15,rr21,rr22,rr26,rr3,rr30,rr34,rr35,rr38,rr42,rr6]
+          ·linarith only[hh5,hh9,rr10,rr40]
+          ·linarith only[hh7,rr10,rr40,rr6]
+          ·linarith only[hh9,rr40]
+          ·linarith only[rr40,rr6]
+          ·linarith only[hh3,hh5,hh9,rr0,rr1,rr10,rr14,rr15,rr20,rr22,rr3,rr30,rr34,rr35,rr38,rr40,rr42]
+          ·linarith only[hh2,hh4,hh7,rr10,rr21,rr26,rr40,rr6]
+          ·linarith only[rr20,rr40]
+          ·linarith only[hh2,rr21,rr40]
+          ·linarith only[hh2,hh3,hh5,hh9,rr0,rr1,rr10,rr14,rr15,rr21,rr22,rr24,rr3,rr30,rr34,rr35,rr38,rr40,rr42]
+          ·linarith only[hh4,hh7,rr10,rr20,rr24,rr26,rr40,rr6]
+          ·linarith only[hh5,rr0,rr1,rr10,rr15,rr24,rr26,rr3,rr30,rr35,rr38,rr40,rr41,rr42,rr6,rr9]
+       ·obtain rr37|rr37|rr37|rr37 := rr37
+        ·linarith only[rr20,rr37]
+        ·linarith only[hh2,rr21,rr37]
+        ·linarith only[hh7,rr10,rr37,rr5]
+        ·obtain rr38|rr38|rr38|rr38|rr38 := rr38
+         ·linarith only[hh3,hh7,rr0,rr1,rr10,rr14,rr15,rr20,rr22,rr3,rr30,rr32,rr34,rr35,rr37,rr38,rr42]
+         ·linarith only[rr38,rr41]
+         ·linarith only[hh4,rr38]
+         ·linarith only[hh7,rr0,rr1,rr10,rr15,rr20,rr30,rr32,rr34,rr35,rr37,rr38,rr42,rr6,rr9]
+         ·linarith only[hh3,hh7,rr0,rr1,rr10,rr14,rr15,rr20,rr22,rr3,rr30,rr34,rr35,rr37,rr38,rr42,rr6]
+      ·obtain hh7|hh7 := lt_or_ge (a/2) (1:ℤ)
+       ·linarith only[hh2,hh3,hh5,hh7,rr0,rr1,rr10,rr14,rr15,rr21,rr22,rr24,rr3,rr30,rr31,rr32,rr34,rr41,rr42,rr5]
+       ·obtain hh8|hh8 := lt_or_ge ((r-e)/2) (4:ℤ)
+        ·obtain rr38|rr38|rr38|rr38|rr38 := rr38
+         ·linarith only[hh4,hh7,hh8,rr10,rr20,rr24,rr26,rr31,rr38]
+         ·linarith only[hh7,rr31,rr38]
+         ·linarith only[hh4,rr38]
+         ·linarith only[hh3,rr0,rr1,rr14,rr15,rr20,rr22,rr25,rr30,rr32,rr34,rr38,rr41,rr42,rr6,rr9]
+         ·linarith only[hh2,hh3,hh5,rr0,rr1,rr10,rr14,rr15,rr21,rr22,rr26,rr3,rr30,rr34,rr38,rr41,rr42,rr6]
+        ·obtain rr37|rr37|rr37|rr37 := rr37
+         ·linarith only[rr20,rr37]
+         ·linarith only[hh2,rr21,rr37]
+         ·linarith only[hh8,rr10,rr37,rr5]
+         ·linarith only[hh3,hh8,rr0,rr1,rr10,rr14,rr15,rr20,rr22,rr3,rr30,rr32,rr34,rr37,rr41,rr42,rr6]
+    ·obtain hh5|hh5 := lt_or_ge ((r-e)/2) (3:ℤ)
+     ·linarith only[hh3,hh4,hh5,rr1,rr10,rr14,rr15,rr20,rr22,rr25,rr3,rr30,rr32,rr34,rr35,rr42,rr6]
+     ·linarith only[hh2,hh3,hh4,hh5,rr1,rr10,rr14,rr15,rr21,rr22,rr26,rr3,rr30,rr32,rr34,rr35,rr42,rr6]
+  ·obtain hh3|hh3 := lt_or_ge (g/16) (1:ℤ)
+   ·linarith only[hh2,hh3,rr21,rr30]
+   ·obtain hh4|hh4 := lt_or_ge (g/8) (3:ℤ)
+    ·linarith only[hh3,hh4,rr0,rr1,rr11,rr15,rr21,rr24,rr26,rr3,rr32,rr34,rr35,rr42,rr6,rr9]
+    ·obtain hh5|hh5 := lt_or_ge i (1:ℤ)
+     ·obtain hh6|hh6 := lt_or_ge (u/2) (4:ℤ)
+      ·obtain hh8|hh8 := lt_or_ge ((r-e)/2) (9:ℤ)
+       ·linarith only[hh4,hh5,hh6,hh8,rr1,rr10,rr11,rr12,rr14,rr17,rr21,rr24,rr3,rr6,rr9]
+       ·linarith only[hh3,hh6,hh8,rr0,rr1,rr10,rr12,rr14,rr15,rr17,rr3,rr30,rr32,rr34,rr35,rr42,rr6,rr9]
+      ·obtain hh7|hh7 := lt_or_ge e (1:ℤ)
+       ·obtain hh8|hh8 := lt_or_ge ((r-e)/2) (9:ℤ)
+        ·linarith only[hh3,hh6,hh7,hh8,rr0,rr1,rr10,rr14,rr16,rr22,rr25,rr3,rr30,rr32,rr34,rr35,rr42,rr9]
+        ·obtain hh9|hh9 := lt_or_ge (g/8) (4:ℤ)
+         ·linarith only[hh6,hh7,hh8,hh9,rr0,rr1,rr10,rr14,rr16,rr21,rr22,rr26,rr3,rr30,rr32,rr34,rr35,rr42,rr9]
+         ·linarith only[hh7,hh9,rr0,rr1,rr11,rr15,rr21,rr24,rr25,rr3,rr30,rr32,rr34,rr35,rr42,rr9]
+       ·obtain hh8|hh8 := lt_or_ge ((r-e)/2) (8:ℤ)
+        ·linarith only[hh4,hh5,hh8,rr10,rr11,rr21,rr24,rr26,rr6]
+        ·obtain hh9|hh9 := lt_or_ge (g/8) (4:ℤ)
+         ·obtain rr38|rr38|rr38|rr38|rr38 := rr38
+          ·linarith only[hh7,rr38]
+          ·linarith only[hh6,hh7,hh8,hh9,rr0,rr1,rr10,rr14,rr16,rr17,rr21,rr22,rr24,rr3,rr30,rr32,rr34,rr35,rr38,rr42]
+          ·linarith only[hh5,rr38]
+          ·linarith only[hh3,hh6,rr0,rr1,rr14,rr15,rr16,rr22,rr25,rr30,rr32,rr34,rr35,rr38,rr42,rr6,rr9]
+          ·linarith only[hh6,hh8,hh9,rr0,rr1,rr10,rr14,rr16,rr21,rr22,rr26,rr3,rr30,rr34,rr35,rr38,rr42,rr6,rr9]
+         ·obtain hh10|hh10 := lt_or_ge (g/16) (2:ℤ)
+          ·linarith only[hh10,hh9,rr21,rr30]
+          ·linarith only[hh10,rr0,rr1,rr11,rr15,rr24,rr26,rr3,rr30,rr32,rr34,rr35,rr42,rr6,rr9]
+     ·linarith only[hh3,hh5,rr1,rr11,rr15,rr24,rr25,rr3,rr30,rr32,rr34,rr35,rr42,rr6,rr9]
+
+theorem R75x193
+ (ft:EFrame false 3 2 i b v k r e w g a z u n D)
+ (mid:Middle69 i v k r e w g a)
+ (limit:g=8 → 8 ≤ r → w ≤ r+4+i)
+ (mm:Mid72 i k r e w g a M)
+ (crn:0 ≤ cr)
+ (cre:0<g → e=1 → 0<a → i=0 → v=0 → 1 ≤ cr)
+ (markn:0 ≤ mark)
+ (puren:0 ≤ pure)
+ (outn:0 ≤ out)
+ (ma1:b=1 → k=6 → r=7 → w=13 → g=8 → a=4 → 1 ≤ mark)
+ (pu1:i=0 → v=0 → k=7 → r=7 → e=1 → w=12 → g=8 → a=3 → 1 ≤ pure)
+ (ou1:k=7 → r=6 → e=0 → g=8 → a=1 → 1 ≤ out)
+ (fct:a+M=2*fer+sy)
+ (ferLo:-i ≤ fer)
+ (ferPar:fer%2=e)
+ (ferHi:fer ≤ r)
+ (syLo:0 ≤ sy)
+ (syHi:sy ≤ 1)
+ (sy0:fer<r → 0<g → e=0 → r<2*g → sy=0)
+ (sy1:fer<r → 0<g → e=1 → r<2*g+i-1 → sy=1)
+ (contact1:min (M+w+fer-a-g+((r-fer)/2-((r-fer)/2)%2)) (2*r-e-a) ≤ ch)
+ (contact2:M-(M-w)%2 ≤ ch)  (sp:2*w ≤ r+2*i ∨ w+e ≤ r+g+i) (pol:g=0 → w ≤ 0 ∨ 1 ≤ i ∨ 2 ≤ a) (src:g=0 → e=1 → i+v=0) (ni:0<g → i ≤ e) (vm:v=1 → a=1 ∧ 2 ≤ M) :
+ 0 ≤ (100009)*i+(-367)*b+(-93929)*v+(49647)*k+(24851)*r+(-7194)*e+(-38486)*w+(-8028)*g+(6822)*(a-a%2)+(8030)*(4*D)+(12798)*(g-g%16)+(23780)*cr+(175)*pure+(7546)*out+(1734)*ch := by
+ obtain ⟨⟨ii,bi,bn,vn,iv,en,eu,er,rn,ki,so⟩,an,zn,gd,zd,ord,lo,cs⟩ := ft
+ obtain ⟨sh,mth,msm,ml⟩ := mid
+ norm_num at cs ord gd zd
+ have mn := mm.raw
+ have mo := mm.odd
+ have mt3 := mm.third
+ have mev := mm.even
+ have mze := mm.zero
+
+ by_contra! bad
+ rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,far|near|high⟩
+ ·have mt := mth g0
+  have mz:¬(r=1 ∧ w=1) := fun p=>msm g0 p.1 p.2
+  have rr0:0 ≤ i := by clear * - ii;omega
+  have rr1:0 ≤ b := by clear * - bn;omega
+  have rr2:b ≤ i := by clear * - bi;omega
+  have rr3:0 ≤ v := by clear * - vn;omega
+  have rr4:i+v ≤ 1 := by clear * - iv;omega
+  have rr6:e ≤ 1 := by clear * - eu;omega
+  have rr7:0 ≤ r := by clear * - rn;omega
+  have rr8:0 ≤ k+i := by clear * - ki;omega
+  have rr9:4*v-3*i+b ≤ 2*k-w := by clear * - so;omega
+  have rr10:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e := by clear * - er;omega
+  have rr11:0 ≤ a := by clear * - an;omega
+  have rr14:4*(u-z/4) ≤ k-r+w ∧ k-r+w ≤ 4*(u-z/4) := by clear * - ord zd;omega
+  have rr17:2*((u-z/4)/2) ≤ (u-z/4) ∧ (u-z/4) ≤ 2*((u-z/4)/2)+1 := by clear * - ii zd;omega
+  have rr18:a+2*g-2*w ≤ k ∨ r-2*w ≤ 2*k := by clear * - sh;omega
+  have rr20:0 ≤ g ∧ g ≤ 0 := by clear * - g0;omega
+  have rr21:w ≤ r+i := by clear * - wi;omega
+  have rr23:v ≤ 0 ∨ 2 ≤ r ∧ w ≤ 0 := by clear * - z3 vn ii iv;omega
+  have rr25:r-k-w ≤ 4*D ∨ k-r+w ≤ 4*D := by clear * - zl;omega
+  have rr28:2*w ≤ r+2*i ∨ w+e ≤ r+g+i := by clear * - sp;omega
+  have rr30:16*(g/16) ≤ g ∧ g ≤ 16*(g/16)+8 := by clear * - gd;omega
+  have rr31:2*(a/2) ≤ a ∧ a ≤ 2*(a/2)+1 := by clear * - an;omega
+  have rr32:0 ≤ cr := by clear * - crn;omega
+  have rr34:0 ≤ pure := by clear * - puren zd;omega
+  have rr35:0 ≤ out := by clear * - outn zd;omega
+  have rr36:w ≤ 0 ∨ 1 ≤ i ∨ 2 ≤ a := by clear * - pol g0;omega
+  have rr37:e ≤ 0 ∨ i+v ≤ 0 := by clear * - src g0 eu;omega
+  have rr38:0 ≤ M+i := by clear * - mn;omega
+  have rr39:0 ≤ fer+i := by clear * - ferLo;omega
+  have rr40:fer ≤ r := by clear * - ferHi;omega
+  have rr41:fer+2*((r-fer)/2) ≤ r ∧ r ≤ fer+2*((r-fer)/2) := by clear * - ferPar er;omega
+  have rr43:sy ≤ 1 := by clear * - syHi;omega
+  have rr44:a+M ≤ 2*fer+sy ∧ 2*fer+sy ≤ a+M := by clear * - fct;omega
+  have rr45:2*((M-w)/2) ≤ M-w ∧ M-w ≤ 2*((M-w)/2)+1 ∧ w+2*((M-w)/2) ≤ ch := by clear * - contact2;omega
+  have rr46:2*(((r-fer)/2)/2) ≤ ((r-fer)/2) ∧ ((r-fer)/2) ≤ 2*(((r-fer)/2)/2)+1 := by clear * - contact1;omega
+  have rr47:M+w+fer-a-g+2*(((r-fer)/2)/2) ≤ ch ∨ 2*r-e-a ≤ ch := by clear * - contact1;omega
+  have rr49:1+(100009)*i+(-367)*b+(-93929)*v+(49647)*k+(24851)*r+(-7194)*e+(-38486)*w+(-8028)*g+(6822)*(2*(a/2))+(8030)*(4*D)+(12798)*(16*(g/16))+(23780)*cr+(175)*pure+(7546)*out+(1734)*ch ≤ 0 := by clear * - bad g0 zd;omega
+  obtain rr18|rr18 := rr18
+  ·obtain rr25|rr25 := rr25
+   ·obtain rr37|rr37 := rr37
+    ·obtain rr47|rr47 := rr47
+     ·obtain hh6|hh6 := lt_or_ge (g/16) (0:ℤ)
+      ·linarith only[hh6,rr20,rr30]
+      ·obtain rr36|rr36|rr36 := rr36
+       ·obtain rr23|rr23 := rr23
+        ·obtain hh9|hh9 := lt_or_ge i (1:ℤ)
+         ·obtain hh10|hh10 := lt_or_ge (a/2) (0:ℤ)
+          ·linarith only[hh10,rr11,rr31]
+          ·obtain hh12|hh12 := lt_or_ge ((M-w)/2) (0:ℤ)
+           ·linarith only[hh12,hh9,rr36,rr38,rr45]
+           ·linarith only[hh10,hh12,hh6,rr0,rr1,rr11,rr18,rr20,rr21,rr23,rr25,rr32,rr34,rr35,rr37,rr45,rr49,rr9]
+         ·linarith only[hh6,hh9,rr11,rr18,rr2,rr20,rr23,rr25,rr31,rr32,rr34,rr35,rr36,rr37,rr38,rr45,rr49,rr7]
+        ·linarith only[hh6,rr0,rr1,rr11,rr20,rr23,rr25,rr31,rr32,rr34,rr35,rr36,rr37,rr38,rr39,rr4,rr41,rr46,rr47,rr49,rr9]
+       ·linarith only[hh6,rr1,rr11,rr20,rr21,rr25,rr31,rr32,rr34,rr35,rr36,rr37,rr38,rr39,rr4,rr41,rr46,rr47,rr49,rr7,rr9]
+       ·obtain rr23|rr23 := rr23
+        ·linarith only[hh6,rr0,rr1,rr18,rr20,rr21,rr23,rr25,rr31,rr32,rr34,rr35,rr36,rr37,rr38,rr45,rr49,rr9]
+        ·linarith only[hh6,rr0,rr1,rr20,rr23,rr25,rr31,rr32,rr34,rr35,rr36,rr37,rr38,rr4,rr45,rr49,rr9]
+     ·obtain hh6|hh6 := lt_or_ge (g/16) (0:ℤ)
+      ·linarith only[hh6,rr20,rr30]
+      ·obtain rr36|rr36|rr36 := rr36
+       ·obtain hh8|hh8 := lt_or_ge (a/2) (0:ℤ)
+        ·linarith only[hh8,rr11,rr31]
+        ·obtain rr23|rr23 := rr23
+         ·linarith only[hh6,hh8,rr0,rr1,rr11,rr18,rr21,rr23,rr25,rr32,rr34,rr35,rr37,rr39,rr40,rr47,rr49,rr9]
+         ·linarith only[hh6,hh8,rr0,rr1,rr20,rr23,rr25,rr31,rr32,rr34,rr35,rr36,rr37,rr4,rr47,rr49,rr9]
+       ·linarith only[hh6,rr1,rr11,rr20,rr21,rr25,rr31,rr32,rr34,rr35,rr36,rr37,rr4,rr47,rr49,rr7,rr9]
+       ·obtain rr23|rr23 := rr23
+        ·linarith only[hh6,rr0,rr1,rr18,rr20,rr21,rr23,rr25,rr31,rr32,rr34,rr35,rr36,rr37,rr47,rr49,rr9]
+        ·linarith only[hh6,rr0,rr1,rr20,rr23,rr25,rr31,rr32,rr34,rr35,rr36,rr37,rr4,rr47,rr49,rr9]
+    ·obtain hh5|hh5 := lt_or_ge (g/16) (0:ℤ)
+     ·linarith only[hh5,rr20,rr30]
+     ·obtain hh6|hh6 := lt_or_ge ((r-e)/2) (0:ℤ)
+      ·linarith only[hh6,rr10,rr6,rr7]
+      ·obtain rr47|rr47 := rr47
+       ·obtain hh8|hh8 := lt_or_ge (a/2) (0:ℤ)
+        ·linarith only[hh8,rr11,rr31]
+        ·obtain hh10|hh10 := lt_or_ge ((M-w)/2) (0:ℤ)
+         ·obtain rr28|rr28 := rr28
+          ·linarith only[hh10,hh5,hh8,rr1,rr20,rr25,rr28,rr3,rr31,rr32,rr34,rr35,rr37,rr38,rr39,rr41,rr45,rr46,rr47,rr49,rr6,rr9]
+          ·linarith only[hh10,hh5,hh8,rr0,rr1,rr20,rr21,rr25,rr28,rr31,rr32,rr34,rr35,rr37,rr38,rr39,rr41,rr45,rr46,rr47,rr49,rr9]
+         ·linarith only[hh10,hh5,hh6,hh8,rr0,rr1,rr10,rr20,rr21,rr25,rr32,rr34,rr35,rr37,rr45,rr49,rr7,rr9]
+       ·obtain hh8|hh8 := lt_or_ge (a/2) (0:ℤ)
+        ·linarith only[hh8,rr11,rr31]
+        ·obtain rr28|rr28 := rr28
+         ·linarith only[hh5,hh6,hh8,rr0,rr1,rr10,rr18,rr20,rr21,rr25,rr28,rr32,rr34,rr35,rr37,rr47,rr49,rr9]
+         ·linarith only[hh5,hh8,rr0,rr1,rr18,rr20,rr21,rr25,rr28,rr32,rr34,rr35,rr37,rr39,rr40,rr47,rr49,rr9]
+   ·obtain rr37|rr37 := rr37
+    ·obtain rr47|rr47 := rr47
+     ·obtain hh6|hh6 := lt_or_ge (g/16) (0:ℤ)
+      ·linarith only[hh6,rr20,rr30]
+      ·obtain rr36|rr36|rr36 := rr36
+       ·obtain rr23|rr23 := rr23
+        ·obtain hh9|hh9 := lt_or_ge i (1:ℤ)
+         ·obtain hh10|hh10 := lt_or_ge (a/2) (0:ℤ)
+          ·linarith only[hh10,rr11,rr31]
+          ·obtain hh12|hh12 := lt_or_ge ((M-w)/2) (0:ℤ)
+           ·linarith only[hh12,hh9,rr36,rr38,rr45]
+           ·linarith only[hh10,hh12,hh6,rr0,rr1,rr11,rr18,rr21,rr25,rr32,rr34,rr35,rr37,rr39,rr40,rr45,rr49,rr8,rr9]
+         ·linarith only[hh6,hh9,rr11,rr18,rr2,rr20,rr23,rr25,rr31,rr32,rr34,rr35,rr36,rr37,rr38,rr45,rr49,rr7]
+        ·linarith only[hh6,rr0,rr1,rr11,rr20,rr23,rr25,rr31,rr32,rr34,rr35,rr36,rr37,rr38,rr39,rr41,rr46,rr47,rr49,rr8,rr9]
+       ·linarith only[hh6,rr1,rr11,rr20,rr21,rr25,rr31,rr32,rr34,rr35,rr36,rr37,rr38,rr39,rr41,rr46,rr47,rr49,rr7,rr8,rr9]
+       ·linarith only[hh6,rr0,rr1,rr18,rr20,rr21,rr25,rr3,rr31,rr32,rr34,rr35,rr36,rr37,rr38,rr45,rr49,rr9]
+     ·obtain hh6|hh6 := lt_or_ge (g/16) (0:ℤ)
+      ·linarith only[hh6,rr20,rr30]
+      ·obtain hh8|hh8 := lt_or_ge (a/2) (0:ℤ)
+       ·linarith only[hh8,rr11,rr31]
+       ·linarith only[hh6,hh8,rr0,rr1,rr11,rr18,rr21,rr25,rr32,rr34,rr35,rr37,rr39,rr40,rr47,rr49,rr8,rr9]
+    ·obtain hh5|hh5 := lt_or_ge (g/16) (0:ℤ)
+     ·linarith only[hh5,rr20,rr30]
+     ·obtain hh6|hh6 := lt_or_ge ((r-e)/2) (0:ℤ)
+      ·linarith only[hh6,rr10,rr6,rr7]
+      ·obtain rr47|rr47 := rr47
+       ·obtain hh8|hh8 := lt_or_ge (a/2) (0:ℤ)
+        ·linarith only[hh8,rr11,rr31]
+        ·obtain hh10|hh10 := lt_or_ge ((M-w)/2) (0:ℤ)
+         ·linarith only[hh10,hh5,hh6,hh8,rr1,rr10,rr20,rr21,rr25,rr3,rr31,rr32,rr34,rr35,rr37,rr38,rr39,rr41,rr45,rr46,rr47,rr49,rr9]
+         ·linarith only[hh10,hh5,hh6,hh8,rr0,rr1,rr10,rr11,rr18,rr20,rr21,rr25,rr32,rr34,rr35,rr45,rr49,rr8,rr9]
+       ·obtain hh8|hh8 := lt_or_ge (a/2) (0:ℤ)
+        ·linarith only[hh8,rr11,rr31]
+        ·linarith only[hh5,hh6,hh8,rr0,rr1,rr10,rr11,rr18,rr20,rr21,rr25,rr32,rr34,rr35,rr47,rr49,rr8,rr9]
+  ·obtain rr25|rr25 := rr25
+   ·obtain rr37|rr37 := rr37
+    ·obtain rr47|rr47 := rr47
+     ·obtain hh6|hh6 := lt_or_ge (g/16) (0:ℤ)
+      ·linarith only[hh6,rr20,rr30]
+      ·obtain rr36|rr36|rr36 := rr36
+       ·obtain rr23|rr23 := rr23
+        ·obtain hh9|hh9 := lt_or_ge i (1:ℤ)
+         ·obtain hh10|hh10 := lt_or_ge (a/2) (0:ℤ)
+          ·linarith only[hh10,rr11,rr31]
+          ·obtain hh12|hh12 := lt_or_ge ((M-w)/2) (0:ℤ)
+           ·linarith only[hh12,hh9,rr36,rr38,rr45]
+           ·linarith only[hh10,hh12,hh6,rr0,rr1,rr20,rr21,rr23,rr25,rr32,rr34,rr35,rr37,rr39,rr40,rr45,rr49,rr9]
+         ·linarith only[hh6,hh9,rr11,rr18,rr2,rr20,rr23,rr25,rr31,rr32,rr34,rr35,rr36,rr37,rr38,rr45,rr49,rr7]
+        ·linarith only[hh6,rr0,rr1,rr11,rr20,rr23,rr25,rr31,rr32,rr34,rr35,rr36,rr37,rr38,rr39,rr4,rr41,rr46,rr47,rr49,rr9]
+       ·linarith only[hh6,rr1,rr11,rr20,rr21,rr25,rr31,rr32,rr34,rr35,rr36,rr37,rr38,rr39,rr4,rr41,rr46,rr47,rr49,rr7,rr9]
+       ·obtain rr23|rr23 := rr23
+        ·linarith only[hh6,rr0,rr1,rr20,rr21,rr23,rr25,rr31,rr32,rr34,rr35,rr36,rr37,rr38,rr40,rr43,rr44,rr45,rr49,rr9]
+        ·linarith only[hh6,rr0,rr1,rr20,rr23,rr25,rr31,rr32,rr34,rr35,rr36,rr37,rr38,rr4,rr45,rr49,rr9]
+     ·obtain hh6|hh6 := lt_or_ge (g/16) (0:ℤ)
+      ·linarith only[hh6,rr20,rr30]
+      ·obtain rr36|rr36|rr36 := rr36
+       ·obtain hh8|hh8 := lt_or_ge (a/2) (0:ℤ)
+        ·linarith only[hh8,rr11,rr31]
+        ·obtain hh11|hh11 := lt_or_ge ((M-w)/2) (0:ℤ)
+         ·linarith only[hh11,hh6,hh8,rr18,rr20,rr25,rr31,rr32,rr34,rr35,rr36,rr37,rr38,rr4,rr45,rr47,rr49,rr7,rr9]
+         ·obtain rr23|rr23 := rr23
+          ·linarith only[hh11,hh6,hh8,rr0,rr1,rr20,rr21,rr23,rr25,rr32,rr34,rr35,rr37,rr39,rr40,rr45,rr49,rr9]
+          ·linarith only[hh6,hh8,rr0,rr1,rr20,rr23,rr25,rr31,rr32,rr34,rr35,rr36,rr37,rr4,rr47,rr49,rr9]
+       ·linarith only[hh6,rr1,rr11,rr20,rr21,rr25,rr31,rr32,rr34,rr35,rr36,rr37,rr4,rr47,rr49,rr7,rr9]
+       ·obtain rr23|rr23 := rr23
+        ·linarith only[hh6,rr0,rr1,rr20,rr21,rr23,rr25,rr31,rr32,rr34,rr35,rr36,rr37,rr38,rr40,rr43,rr44,rr45,rr49,rr9]
+        ·linarith only[hh6,rr0,rr1,rr20,rr23,rr25,rr31,rr32,rr34,rr35,rr36,rr37,rr4,rr47,rr49,rr9]
+    ·obtain hh5|hh5 := lt_or_ge (g/16) (0:ℤ)
+     ·linarith only[hh5,rr20,rr30]
+     ·obtain hh6|hh6 := lt_or_ge ((r-e)/2) (0:ℤ)
+      ·linarith only[hh6,rr10,rr6,rr7]
+      ·obtain rr47|rr47 := rr47
+       ·obtain hh8|hh8 := lt_or_ge (a/2) (0:ℤ)
+        ·linarith only[hh8,rr11,rr31]
+        ·obtain hh10|hh10 := lt_or_ge ((M-w)/2) (0:ℤ)
+         ·obtain rr28|rr28 := rr28
+          ·linarith only[hh10,hh5,hh8,rr1,rr20,rr25,rr28,rr3,rr31,rr32,rr34,rr35,rr37,rr38,rr39,rr41,rr45,rr46,rr47,rr49,rr6,rr9]
+          ·linarith only[hh10,hh5,hh8,rr0,rr1,rr20,rr21,rr25,rr28,rr31,rr32,rr34,rr35,rr37,rr38,rr39,rr41,rr45,rr46,rr47,rr49,rr9]
+         ·linarith only[hh10,hh5,hh6,hh8,rr0,rr1,rr10,rr20,rr21,rr25,rr32,rr34,rr35,rr37,rr45,rr49,rr7,rr9]
+       ·obtain hh8|hh8 := lt_or_ge (a/2) (0:ℤ)
+        ·linarith only[hh8,rr11,rr31]
+        ·obtain hh11|hh11 := lt_or_ge ((M-w)/2) (0:ℤ)
+         ·obtain rr28|rr28 := rr28
+          ·linarith only[hh11,hh5,hh8,rr1,rr20,rr25,rr28,rr3,rr31,rr32,rr34,rr35,rr37,rr38,rr45,rr47,rr49,rr6,rr9]
+          ·linarith only[hh11,hh5,hh8,rr0,rr1,rr20,rr21,rr25,rr28,rr31,rr32,rr34,rr35,rr37,rr38,rr45,rr47,rr49,rr9]
+         ·linarith only[hh11,hh5,hh6,hh8,rr0,rr1,rr10,rr20,rr21,rr25,rr32,rr34,rr35,rr37,rr45,rr49,rr7,rr9]
+   ·obtain rr37|rr37 := rr37
+    ·obtain rr47|rr47 := rr47
+     ·obtain hh6|hh6 := lt_or_ge (g/16) (0:ℤ)
+      ·linarith only[hh6,rr20,rr30]
+      ·obtain rr36|rr36|rr36 := rr36
+       ·obtain rr23|rr23 := rr23
+        ·obtain hh9|hh9 := lt_or_ge i (1:ℤ)
+         ·obtain hh10|hh10 := lt_or_ge (a/2) (0:ℤ)
+          ·linarith only[hh10,rr11,rr31]
+          ·obtain hh12|hh12 := lt_or_ge ((M-w)/2) (0:ℤ)
+           ·linarith only[hh12,hh9,rr36,rr38,rr45]
+           ·linarith only[hh10,hh12,hh6,rr0,rr1,rr20,rr21,rr25,rr32,rr34,rr35,rr37,rr39,rr40,rr45,rr49,rr8,rr9]
+         ·linarith only[hh6,hh9,rr11,rr18,rr2,rr20,rr23,rr25,rr31,rr32,rr34,rr35,rr36,rr37,rr38,rr45,rr49,rr7]
+        ·linarith only[hh6,rr0,rr1,rr11,rr18,rr20,rr23,rr25,rr31,rr32,rr34,rr35,rr36,rr37,rr38,rr39,rr41,rr46,rr47,rr49,rr9]
+       ·linarith only[hh6,rr1,rr11,rr20,rr21,rr25,rr31,rr32,rr34,rr35,rr36,rr37,rr38,rr39,rr41,rr46,rr47,rr49,rr7,rr8,rr9]
+       ·linarith only[hh6,rr0,rr1,rr20,rr21,rr25,rr3,rr31,rr32,rr34,rr35,rr36,rr37,rr38,rr40,rr43,rr44,rr45,rr49,rr9]
+     ·obtain hh6|hh6 := lt_or_ge (g/16) (0:ℤ)
+      ·linarith only[hh6,rr20,rr30]
+      ·obtain rr36|rr36|rr36 := rr36
+       ·obtain hh8|hh8 := lt_or_ge (a/2) (0:ℤ)
+        ·linarith only[hh8,rr11,rr31]
+        ·obtain hh11|hh11 := lt_or_ge ((M-w)/2) (0:ℤ)
+         ·linarith only[hh11,hh6,hh8,rr18,rr20,rr25,rr31,rr32,rr34,rr35,rr36,rr37,rr38,rr4,rr45,rr47,rr49,rr7,rr9]
+         ·linarith only[hh11,hh6,hh8,rr0,rr1,rr20,rr21,rr25,rr32,rr34,rr35,rr37,rr45,rr49,rr7,rr8,rr9]
+       ·linarith only[hh6,rr1,rr11,rr20,rr21,rr25,rr31,rr32,rr34,rr35,rr36,rr37,rr47,rr49,rr7,rr8,rr9]
+       ·linarith only[hh6,rr0,rr1,rr20,rr21,rr25,rr3,rr31,rr32,rr34,rr35,rr36,rr37,rr38,rr40,rr43,rr44,rr45,rr49,rr9]
+    ·obtain hh5|hh5 := lt_or_ge (g/16) (0:ℤ)
+     ·linarith only[hh5,rr20,rr30]
+     ·obtain hh6|hh6 := lt_or_ge ((r-e)/2) (0:ℤ)
+      ·linarith only[hh6,rr10,rr6,rr7]
+      ·obtain rr47|rr47 := rr47
+       ·obtain hh8|hh8 := lt_or_ge (a/2) (0:ℤ)
+        ·linarith only[hh8,rr11,rr31]
+        ·obtain hh10|hh10 := lt_or_ge ((M-w)/2) (0:ℤ)
+         ·linarith only[hh10,hh5,hh6,hh8,rr1,rr10,rr20,rr21,rr25,rr3,rr31,rr32,rr34,rr35,rr37,rr38,rr39,rr41,rr45,rr46,rr47,rr49,rr9]
+         ·linarith only[hh10,hh5,hh6,hh8,rr0,rr1,rr10,rr20,rr21,rr25,rr32,rr34,rr35,rr45,rr49,rr7,rr8,rr9]
+       ·obtain hh8|hh8 := lt_or_ge (a/2) (0:ℤ)
+        ·linarith only[hh8,rr11,rr31]
+        ·obtain hh11|hh11 := lt_or_ge ((M-w)/2) (0:ℤ)
+         ·linarith only[hh11,hh5,hh6,hh8,rr1,rr10,rr20,rr21,rr25,rr3,rr31,rr32,rr34,rr35,rr37,rr38,rr45,rr47,rr49,rr9]
+         ·linarith only[hh11,hh5,hh6,hh8,rr0,rr1,rr10,rr20,rr21,rr25,rr32,rr34,rr35,rr45,rr49,rr7,rr8,rr9]
+ ·have gpos:0<g := by omega
+  have rr0:0 ≤ i := by clear * - ii;omega
+  have rr1:0 ≤ b := by clear * - bn;omega
+  have rr2:b ≤ i := by clear * - bi;omega
+  have rr3:0 ≤ v := by clear * - vn;omega
+  have rr4:i+v ≤ 1 := by clear * - iv;omega
+  have rr5:0 ≤ e := by clear * - en;omega
+  have rr6:e ≤ 1 := by clear * - eu;omega
+  have rr9:4*v-3*i+b ≤ 2*k-w := by clear * - so;omega
+  have rr10:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e := by clear * - er;omega
+  have rr11:0 ≤ a := by clear * - an;omega
+  have rr12:0 ≤ z := by clear * - zn;omega
+  have rr14:4*u ≤ z+k-r+w ∧ z+k-r+w ≤ 4*u := by clear * - ord;omega
+  have rr15:-1 ≤ D := by clear * - lo;omega
+  have rr16:2*(u/2)-u ≤ D := by clear * - lo;omega
+  have rr17:2*(u/2) ≤ u ∧ u ≤ 2*(u/2)+1 := by clear * - ii;omega
+  have rr19:w ≤ r+i ∨ 2*w+e ≤ r+2*g+2*i ∨ 10*w+4*e ≤ 8*r+8*g+10*i+4 := by clear * - ml;omega
+  have rr20:8 ≤ g := by clear * - ge gd;omega
+  have rr21:8*(g/8) ≤ g ∧ g ≤ 8*(g/8) := by clear * - gd;omega
+  have rr22:0 ≤ z ∧ z ≤ 0 := by clear * - zz;omega
+  have rr23:v ≤ e := by clear * - ve ii iv en;omega
+  have rr24:g ≤ r := by clear * - far;omega
+  have rr25:2*g ≤ w+r ∨ 2*g-i ≤ r := by clear * - far;omega
+  have rr27:w ≤ r+i ∨ w ≤ 2*g+a-r ∧ 2*g+a-r ≤ w := by clear * - far;omega
+  have rr28:w ≤ 2*r+i := by clear * - far;omega
+  have rr30:v ≤ 0 ∨ a ≤ 1 ∧ 1 ≤ a ∧ 2 ≤ M := by clear * - vm ii iv;omega
+  have rr31:16*(g/16) ≤ g ∧ g ≤ 16*(g/16)+8 := by clear * - gd;omega
+  have rr32:2*(a/2) ≤ a ∧ a ≤ 2*(a/2)+1 := by clear * - an;omega
+  have rr33:0 ≤ cr := by clear * - crn;omega
+  have rr35:0 ≤ pure := by clear * - puren;omega
+  have rr36:0 ≤ out := by clear * - outn;omega
+  have rr37:i ≤ e := by clear * - ni gpos;omega
+  have rr38:g ≤ 7 ∨ 9 ≤ g ∨ r ≤ 7 ∨ w ≤ r+4+i := by clear * - limit;omega
+  have rr39:e ≤ 0 ∨ a ≤ 0 ∨ 1 ≤ i ∨ 1 ≤ v ∨ 1 ≤ cr := by clear * - cre gpos eu ii vn;omega
+  have rr43:0 ≤ M+i := by clear * - mn;omega
+  have rr44:0 ≤ fer+i := by clear * - ferLo;omega
+  have rr46:fer+2*((r-fer)/2) ≤ r ∧ r ≤ fer+2*((r-fer)/2) := by clear * - ferPar er;omega
+  have rr47:0 ≤ sy := by clear * - syLo;omega
+  have rr48:sy ≤ 1 := by clear * - syHi;omega
+  have rr49:a+M ≤ 2*fer+sy ∧ 2*fer+sy ≤ a+M := by clear * - fct;omega
+  have rr50:2*((M-w)/2) ≤ M-w ∧ M-w ≤ 2*((M-w)/2)+1 ∧ w+2*((M-w)/2) ≤ ch := by clear * - contact2;omega
+  have rr51:2*(((r-fer)/2)/2) ≤ ((r-fer)/2) ∧ ((r-fer)/2) ≤ 2*(((r-fer)/2)/2)+1 := by clear * - contact1;omega
+  have rr52:M+w+fer-a-g+2*(((r-fer)/2)/2) ≤ ch ∨ 2*r-e-a ≤ ch := by clear * - contact1;omega
+  have rr53:1 ≤ e ∨ 1 ≤ i ∨ a ≤ 1 ∨ 3 ≤ a ∨ 2 ≤ M := by clear * - mev en ii;omega
+  have rr54:r ≤ 2 ∨ e ≤ 0 ∨ 2 ≤ a ∨ 1 ≤ i ∧ a ≤ 0 ∨ 2 ≤ M := by clear * - mo gpos eu en ii an;omega
+  have rr56:r ≤ fer ∨ 1 ≤ e ∨ 2*g ≤ r ∨ sy ≤ 0 := by clear * - sy0 gpos en;omega
+  have rr57:r ≤ fer ∨ e ≤ 0 ∨ 2*g+i-1 ≤ r ∨ 1 ≤ sy := by clear * - sy1 gpos eu;omega
+  have rr58:1+(100009)*i+(-367)*b+(-93929)*v+(49647)*k+(24851)*r+(-7194)*e+(-38486)*w+(-8028)*g+(6822)*(2*(a/2))+(8030)*(4*D)+(12798)*(16*(g/16))+(23780)*cr+(175)*pure+(7546)*out+(1734)*ch ≤ 0 := by clear * - bad gpos;omega
+  obtain hh2|hh2 := lt_or_ge (g/8) (2:ℤ)
+  ·obtain hh3|hh3 := lt_or_ge ((r-e)/2) (4:ℤ)
+   ·linarith only[hh3,rr10,rr20,rr24,rr6]
+   ·obtain hh4|hh4 := lt_or_ge e (1:ℤ)
+    ·obtain hh5|hh5 := lt_or_ge u (3:ℤ)
+     ·obtain rr52|rr52 := rr52
+      ·obtain rr25|rr25 := rr25
+       ·obtain hh8|hh8 := lt_or_ge (a/2) (0:ℤ)
+        ·linarith only[hh8,rr11,rr32]
+        ·obtain hh9|hh9 := lt_or_ge ((M-w)/2) (-4:ℤ)
+         ·obtain rr27|rr27 := rr27
+          ·linarith only[hh4,hh8,hh9,rr1,rr15,rr20,rr27,rr3,rr31,rr32,rr33,rr35,rr36,rr37,rr43,rr44,rr46,rr50,rr51,rr52,rr58,rr9]
+          ·obtain rr56|rr56|rr56|rr56 := rr56
+           ·linarith only[hh4,hh5,hh9,rr1,rr12,rr14,rr15,rr20,rr27,rr3,rr31,rr32,rr33,rr35,rr36,rr37,rr46,rr47,rr49,rr50,rr51,rr52,rr56,rr58,rr9]
+           ·linarith only[hh4,rr56]
+           ·linarith only[hh4,hh5,rr0,rr1,rr12,rr14,rr15,rr20,rr27,rr3,rr31,rr32,rr33,rr35,rr36,rr43,rr46,rr48,rr49,rr51,rr52,rr56,rr58,rr9]
+           ·obtain hh12|hh12 := lt_or_ge ((r-fer)/2) (4:ℤ)
+            ·obtain rr53|rr53|rr53|rr53|rr53 := rr53
+             ·linarith only[hh4,rr53]
+             ·linarith only[hh4,rr37,rr53]
+             ·linarith only[hh12,hh9,rr20,rr24,rr27,rr46,rr47,rr49,rr50,rr53]
+             ·obtain hh14|hh14 := lt_or_ge ((r-e)/2) (5:ℤ)
+              ·linarith only[hh14,hh4,hh5,rr1,rr10,rr12,rr14,rr20,rr27,rr3,rr37,rr53,rr9]
+              ·linarith only[hh12,hh14,hh2,hh5,rr0,rr1,rr10,rr12,rr14,rr15,rr21,rr27,rr3,rr31,rr32,rr33,rr35,rr36,rr46,rr47,rr49,rr5,rr51,rr52,rr58,rr9]
+             ·obtain hh14|hh14 := lt_or_ge ((r-e)/2) (5:ℤ)
+              ·linarith only[hh14,hh4,hh5,hh9,rr1,rr10,rr12,rr14,rr3,rr37,rr50,rr53,rr9]
+              ·linarith only[hh12,hh14,hh2,hh5,rr0,rr1,rr10,rr12,rr14,rr15,rr21,rr27,rr3,rr31,rr32,rr33,rr35,rr36,rr46,rr47,rr49,rr5,rr51,rr52,rr58,rr9]
+            ·linarith only[hh12,hh2,hh4,hh9,rr1,rr15,rr21,rr27,rr3,rr31,rr32,rr33,rr35,rr36,rr37,rr43,rr46,rr49,rr50,rr51,rr52,rr56,rr58,rr9]
+         ·obtain hh10|hh10 := lt_or_ge (((r-fer)/2)/2) (2:ℤ)
+          ·obtain rr27|rr27 := rr27
+           ·linarith only[hh10,hh4,hh8,rr0,rr1,rr15,rr20,rr25,rr27,rr3,rr31,rr32,rr33,rr35,rr36,rr46,rr47,rr49,rr51,rr52,rr58,rr9]
+           ·obtain hh12|hh12 := lt_or_ge u (2:ℤ)
+            ·linarith only[hh10,hh12,hh4,hh8,rr0,rr1,rr12,rr14,rr15,rr20,rr24,rr27,rr3,rr31,rr33,rr35,rr36,rr46,rr47,rr49,rr51,rr52,rr58,rr9]
+            ·obtain rr56|rr56|rr56|rr56 := rr56
+             ·linarith only[hh4,hh5,rr0,rr1,rr12,rr14,rr15,rr20,rr24,rr27,rr3,rr31,rr32,rr33,rr35,rr36,rr46,rr47,rr49,rr51,rr52,rr56,rr58,rr9]
+             ·linarith only[hh4,rr56]
+             ·linarith only[hh4,hh5,hh9,rr0,rr1,rr12,rr14,rr15,rr20,rr27,rr3,rr31,rr32,rr33,rr35,rr36,rr46,rr48,rr49,rr50,rr51,rr52,rr56,rr58,rr9]
+             ·obtain hh14|hh14 := lt_or_ge (a/2) (1:ℤ)
+              ·linarith only[hh10,hh12,hh14,hh2,hh4,rr0,rr14,rr15,rr2,rr21,rr22,rr23,rr24,rr27,rr31,rr32,rr33,rr35,rr36,rr46,rr47,rr49,rr51,rr52,rr58]
+              ·obtain hh15|hh15 := lt_or_ge ((r-fer)/2) (3:ℤ)
+               ·obtain hh16|hh16 := lt_or_ge (u/2) (1:ℤ)
+                ·linarith only[hh12,hh16,rr17]
+                ·linarith only[hh14,hh15,hh16,hh4,hh5,rr0,rr1,rr12,rr14,rr16,rr20,rr24,rr27,rr3,rr31,rr33,rr35,rr36,rr46,rr47,rr49,rr51,rr52,rr58,rr9]
+               ·linarith only[hh12,hh14,hh15,hh2,hh4,hh9,rr0,rr14,rr15,rr2,rr21,rr22,rr23,rr24,rr27,rr31,rr33,rr35,rr36,rr46,rr49,rr50,rr51,rr52,rr56,rr58]
+          ·obtain rr56|rr56|rr56|rr56 := rr56
+           ·linarith only[hh10,rr46,rr51,rr56]
+           ·linarith only[hh4,rr56]
+           ·linarith only[hh4,hh5,hh8,hh9,rr0,rr1,rr12,rr14,rr15,rr20,rr3,rr31,rr32,rr33,rr35,rr36,rr46,rr48,rr49,rr50,rr51,rr52,rr56,rr58,rr9]
+           ·linarith only[hh10,hh4,hh8,hh9,rr0,rr1,rr11,rr15,rr20,rr24,rr3,rr31,rr33,rr35,rr36,rr46,rr49,rr50,rr51,rr52,rr56,rr58,rr9]
+       ·linarith only[hh4,hh5,rr1,rr11,rr12,rr14,rr15,rr20,rr25,rr3,rr31,rr32,rr33,rr35,rr36,rr37,rr43,rr44,rr46,rr51,rr52,rr58,rr9]
+      ·obtain rr27|rr27 := rr27
+       ·linarith only[hh4,rr0,rr1,rr11,rr15,rr20,rr24,rr27,rr3,rr31,rr32,rr33,rr35,rr36,rr52,rr58,rr9]
+       ·obtain hh9|hh9 := lt_or_ge (a/2) (1:ℤ)
+        ·linarith only[hh4,hh9,rr0,rr1,rr15,rr20,rr24,rr27,rr3,rr31,rr32,rr33,rr35,rr36,rr52,rr58,rr9]
+        ·obtain hh10|hh10 := lt_or_ge u (2:ℤ)
+         ·linarith only[hh10,hh4,hh9,rr0,rr1,rr12,rr14,rr15,rr20,rr27,rr3,rr31,rr32,rr33,rr35,rr36,rr52,rr58,rr9]
+         ·obtain hh11|hh11 := lt_or_ge (u/2) (1:ℤ)
+          ·linarith only[hh10,hh11,rr17]
+          ·linarith only[hh11,hh4,hh5,hh9,rr0,rr1,rr12,rr14,rr16,rr20,rr24,rr27,rr3,rr31,rr33,rr35,rr36,rr52,rr58,rr9]
+     ·obtain rr52|rr52 := rr52
+      ·obtain rr27|rr27 := rr27
+       ·linarith only[hh4,hh5,rr0,rr1,rr11,rr14,rr15,rr20,rr22,rr23,rr27,rr31,rr32,rr33,rr35,rr36,rr43,rr44,rr46,rr51,rr52,rr58,rr9]
+       ·obtain rr56|rr56|rr56|rr56 := rr56
+        ·obtain rr38|rr38|rr38|rr38 := rr38
+         ·linarith only[rr20,rr38]
+         ·linarith only[hh2,rr21,rr38]
+         ·linarith only[rr20,rr24,rr38]
+         ·linarith only[hh2,hh4,hh5,rr0,rr14,rr15,rr2,rr21,rr22,rr23,rr24,rr27,rr31,rr32,rr33,rr35,rr36,rr38,rr46,rr47,rr49,rr51,rr52,rr56,rr58]
+        ·linarith only[hh4,rr56]
+        ·linarith only[hh4,rr0,rr1,rr15,rr20,rr27,rr28,rr3,rr31,rr32,rr33,rr35,rr36,rr43,rr46,rr48,rr49,rr51,rr52,rr56,rr58,rr9]
+        ·obtain rr38|rr38|rr38|rr38 := rr38
+         ·linarith only[rr20,rr38]
+         ·linarith only[hh2,rr21,rr38]
+         ·linarith only[rr20,rr24,rr38]
+         ·linarith only[hh2,hh4,hh5,rr0,rr14,rr15,rr2,rr21,rr22,rr23,rr24,rr27,rr31,rr32,rr33,rr35,rr36,rr38,rr43,rr46,rr49,rr51,rr52,rr56,rr58]
+      ·obtain rr27|rr27 := rr27
+       ·linarith only[hh4,hh5,rr0,rr1,rr11,rr14,rr15,rr20,rr22,rr23,rr27,rr31,rr32,rr33,rr35,rr36,rr52,rr58,rr9]
+       ·obtain rr38|rr38|rr38|rr38 := rr38
+        ·linarith only[rr20,rr38]
+        ·linarith only[hh2,rr21,rr38]
+        ·linarith only[rr20,rr24,rr38]
+        ·linarith only[hh2,hh4,hh5,rr0,rr14,rr15,rr2,rr21,rr22,rr23,rr24,rr27,rr31,rr32,rr33,rr35,rr36,rr38,rr52,rr58]
+    ·obtain hh5|hh5 := lt_or_ge u (3:ℤ)
+     ·obtain rr52|rr52 := rr52
+      ·obtain rr27|rr27 := rr27
+       ·obtain rr54|rr54|rr54|rr54|rr54 := rr54
+        ·linarith only[rr20,rr24,rr54]
+        ·linarith only[hh4,rr54]
+        ·linarith only[hh3,hh4,rr0,rr1,rr10,rr15,rr20,rr27,rr3,rr31,rr32,rr33,rr35,rr36,rr43,rr46,rr48,rr49,rr51,rr52,rr54,rr58,rr9]
+        ·linarith only[hh3,hh4,rr1,rr10,rr11,rr15,rr20,rr27,rr3,rr31,rr32,rr33,rr35,rr36,rr43,rr44,rr46,rr51,rr52,rr54,rr58,rr9]
+        ·linarith only[hh3,hh4,rr0,rr1,rr10,rr11,rr15,rr20,rr27,rr3,rr31,rr32,rr33,rr35,rr36,rr46,rr48,rr49,rr51,rr52,rr54,rr58,rr9]
+       ·obtain rr39|rr39|rr39|rr39|rr39 := rr39
+        ·linarith only[hh4,rr39]
+        ·linarith only[hh2,hh3,hh4,rr0,rr1,rr10,rr15,rr21,rr27,rr3,rr31,rr32,rr33,rr35,rr36,rr39,rr43,rr44,rr46,rr51,rr52,rr58,rr9]
+        ·linarith only[hh2,hh3,hh4,hh5,rr1,rr10,rr12,rr14,rr15,rr21,rr27,rr3,rr31,rr32,rr33,rr35,rr36,rr39,rr43,rr46,rr48,rr49,rr51,rr52,rr58,rr9]
+        ·linarith only[hh2,hh3,hh4,hh5,rr0,rr1,rr10,rr12,rr14,rr15,rr21,rr27,rr31,rr32,rr33,rr35,rr36,rr39,rr43,rr46,rr48,rr49,rr51,rr52,rr58,rr9]
+        ·linarith only[hh2,hh3,hh4,hh5,rr0,rr1,rr10,rr12,rr14,rr15,rr21,rr27,rr3,rr31,rr32,rr35,rr36,rr39,rr43,rr46,rr48,rr49,rr51,rr52,rr58,rr9]
+      ·obtain rr27|rr27 := rr27
+       ·linarith only[hh3,hh4,rr0,rr1,rr10,rr11,rr15,rr20,rr27,rr3,rr31,rr32,rr33,rr35,rr36,rr52,rr58,rr9]
+       ·linarith only[hh2,hh3,hh4,hh5,rr0,rr1,rr10,rr12,rr14,rr15,rr21,rr27,rr3,rr31,rr32,rr33,rr35,rr36,rr52,rr58,rr9]
+     ·obtain rr52|rr52 := rr52
+      ·obtain rr27|rr27 := rr27
+       ·linarith only[hh5,rr0,rr1,rr11,rr14,rr15,rr20,rr22,rr27,rr31,rr32,rr33,rr35,rr36,rr4,rr43,rr44,rr46,rr51,rr52,rr58,rr6,rr9]
+       ·obtain rr38|rr38|rr38|rr38 := rr38
+        ·linarith only[rr20,rr38]
+        ·linarith only[hh2,rr21,rr38]
+        ·linarith only[hh3,hh4,rr10,rr38]
+        ·obtain rr30|rr30 := rr30
+         ·linarith only[hh2,hh3,hh5,rr0,rr10,rr14,rr15,rr2,rr21,rr22,rr27,rr30,rr31,rr32,rr33,rr35,rr36,rr38,rr43,rr46,rr48,rr49,rr51,rr52,rr58,rr6]
+         ·linarith only[hh2,hh5,rr0,rr14,rr15,rr2,rr21,rr22,rr24,rr27,rr30,rr31,rr32,rr33,rr35,rr36,rr4,rr46,rr48,rr49,rr51,rr52,rr58,rr6]
+      ·obtain rr27|rr27 := rr27
+       ·linarith only[hh5,rr0,rr1,rr11,rr14,rr15,rr20,rr22,rr27,rr31,rr32,rr33,rr35,rr36,rr4,rr52,rr58,rr6,rr9]
+       ·obtain rr19|rr19|rr19 := rr19
+        ·linarith only[hh2,hh5,rr0,rr11,rr14,rr15,rr19,rr2,rr21,rr22,rr27,rr31,rr32,rr33,rr35,rr36,rr4,rr52,rr58,rr6]
+        ·linarith only[hh2,hh3,hh5,rr0,rr10,rr14,rr15,rr19,rr2,rr21,rr22,rr23,rr27,rr31,rr32,rr33,rr35,rr36,rr4,rr52,rr58]
+        ·obtain rr30|rr30 := rr30
+         ·linarith only[hh2,hh3,hh4,hh5,rr0,rr10,rr14,rr15,rr19,rr2,rr21,rr22,rr27,rr30,rr31,rr32,rr33,rr35,rr36,rr52,rr58]
+         ·linarith only[hh2,hh5,rr0,rr14,rr15,rr2,rr21,rr22,rr24,rr27,rr30,rr31,rr32,rr33,rr35,rr36,rr4,rr52,rr58,rr6]
+  ·obtain hh5|hh5 := lt_or_ge u (3:ℤ)
+   ·linarith only[hh2,hh5,rr0,rr1,rr11,rr12,rr14,rr15,rr21,rr24,rr3,rr31,rr32,rr33,rr35,rr36,rr43,rr50,rr58,rr6,rr9]
+   ·obtain rr52|rr52 := rr52
+    ·obtain rr27|rr27 := rr27
+     ·linarith only[hh2,hh5,rr0,rr1,rr11,rr14,rr15,rr21,rr22,rr27,rr31,rr32,rr33,rr35,rr36,rr4,rr43,rr44,rr46,rr51,rr52,rr58,rr6,rr9]
+     ·linarith only[hh2,rr0,rr1,rr15,rr21,rr24,rr27,rr28,rr3,rr31,rr32,rr33,rr35,rr36,rr43,rr46,rr48,rr49,rr51,rr52,rr58,rr6,rr9]
+    ·obtain rr27|rr27 := rr27
+     ·linarith only[hh2,hh5,rr0,rr1,rr11,rr14,rr15,rr21,rr22,rr27,rr31,rr32,rr33,rr35,rr36,rr4,rr52,rr58,rr6,rr9]
+     ·linarith only[hh2,rr0,rr1,rr15,rr21,rr24,rr27,rr28,rr3,rr31,rr32,rr33,rr35,rr36,rr52,rr58,rr6,rr9]
+ ·have gpos:0<g := by omega
+  have rr0:0 ≤ i := by clear * - ii;omega
+  have rr1:0 ≤ b := by clear * - bn;omega
+  have rr3:0 ≤ v := by clear * - vn;omega
+  have rr4:i+v ≤ 1 := by clear * - iv;omega
+  have rr5:0 ≤ e := by clear * - en;omega
+  have rr6:e ≤ 1 := by clear * - eu;omega
+  have rr7:0 ≤ r := by clear * - rn;omega
+  have rr8:0 ≤ k+i := by clear * - ki;omega
+  have rr9:4*v-3*i+b ≤ 2*k-w := by clear * - so;omega
+  have rr10:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e := by clear * - er;omega
+  have rr11:0 ≤ a := by clear * - an;omega
+  have rr17:2*(u/2) ≤ u ∧ u ≤ 2*(u/2)+1 := by clear * - ii;omega
+  have rr20:8 ≤ g := by clear * - ge gd;omega
+  have rr21:8*(g/8) ≤ g ∧ g ≤ 8*(g/8) := by clear * - gd;omega
+  have rr24:k ≤ r-w ∧ r-w ≤ k := by clear * - near;omega
+  have rr26:u ≤ 0 ∧ 0 ≤ u ∧ 1 ≤ n := by clear * - near;omega
+  have rr27:a+2*g-w-r ≤ 4*n ∨ 2*g-r-i ≤ 8*n := by clear * - near;omega
+  have rr30:16*(g/16) ≤ g ∧ g ≤ 16*(g/16)+8 := by clear * - gd;omega
+  have rr31:2*(a/2) ≤ a ∧ a ≤ 2*(a/2)+1 := by clear * - an;omega
+  have rr32:0 ≤ cr := by clear * - crn;omega
+  have rr34:0 ≤ pure := by clear * - puren;omega
+  have rr35:0 ≤ out := by clear * - outn;omega
+  have rr36:2*(n/2) ≤ n ∧ n ≤ 2*(n/2)+1 ∧ 2*(n/2) ≤ D := by clear * - near;omega
+  have rr37:i ≤ e := by clear * - ni gpos;omega
+  have rr43:0 ≤ M+i := by clear * - mn;omega
+  have rr44:0 ≤ fer+i := by clear * - ferLo;omega
+  have rr45:fer ≤ r := by clear * - ferHi;omega
+  have rr47:0 ≤ sy := by clear * - syLo;omega
+  have rr49:a+M ≤ 2*fer+sy ∧ 2*fer+sy ≤ a+M := by clear * - fct;omega
+  have rr50:2*((M-w)/2) ≤ M-w ∧ M-w ≤ 2*((M-w)/2)+1 ∧ w+2*((M-w)/2) ≤ ch := by clear * - contact2;omega
+  have rr57:r ≤ fer ∨ e ≤ 0 ∨ 2*g+i-1 ≤ r ∨ 1 ≤ sy := by clear * - sy1 gpos eu;omega
+  have rr58:1+(100009)*i+(-367)*b+(-93929)*v+(49647)*k+(24851)*r+(-7194)*e+(-38486)*w+(-8028)*g+(6822)*(2*(a/2))+(8030)*(4*D)+(12798)*(16*(g/16))+(23780)*cr+(175)*pure+(7546)*out+(1734)*ch ≤ 0 := by clear * - bad gpos;omega
+  obtain hh4|hh4 := lt_or_ge e (1:ℤ)
+  ·obtain rr27|rr27 := rr27
+   ·linarith only[hh4,rr0,rr1,rr11,rr20,rr24,rr27,rr3,rr30,rr31,rr32,rr34,rr35,rr36,rr43,rr50,rr58,rr8,rr9]
+   ·obtain hh7|hh7 := lt_or_ge (a/2) (0:ℤ)
+    ·linarith only[hh7,rr11,rr31]
+    ·obtain hh8|hh8 := lt_or_ge (n/2) (1:ℤ)
+     ·linarith only[hh4,hh7,hh8,rr1,rr20,rr24,rr27,rr3,rr30,rr32,rr34,rr35,rr36,rr37,rr43,rr50,rr58,rr9]
+     ·obtain hh10|hh10 := lt_or_ge ((M-w)/2) (0:ℤ)
+      ·linarith only[hh10,hh4,hh7,hh8,rr1,rr20,rr24,rr3,rr30,rr32,rr34,rr35,rr36,rr37,rr43,rr50,rr58,rr9]
+      ·linarith only[hh10,hh4,hh7,hh8,rr0,rr1,rr20,rr24,rr30,rr32,rr34,rr35,rr36,rr50,rr58,rr7,rr8,rr9]
+  ·obtain rr27|rr27 := rr27
+   ·linarith only[rr0,rr1,rr11,rr20,rr24,rr27,rr3,rr30,rr31,rr32,rr34,rr35,rr36,rr43,rr50,rr58,rr6,rr8,rr9]
+   ·obtain hh8|hh8 := lt_or_ge ((r-e)/2) (0:ℤ)
+    ·linarith only[hh8,rr10,rr6,rr7]
+    ·obtain hh9|hh9 := lt_or_ge (a/2) (0:ℤ)
+     ·linarith only[hh9,rr11,rr31]
+     ·obtain hh10|hh10 := lt_or_ge (n/2) (1:ℤ)
+      ·linarith only[hh10,hh9,rr1,rr20,rr24,rr27,rr3,rr30,rr32,rr34,rr35,rr36,rr4,rr43,rr50,rr58,rr6,rr9]
+      ·linarith only[hh10,hh4,hh8,hh9,rr0,rr1,rr10,rr20,rr24,rr3,rr30,rr32,rr34,rr35,rr36,rr43,rr50,rr58,rr9]
+ ·have gpos:0<g := by omega
+  have rr0:0 ≤ i := by clear * - ii;omega
+  have rr1:0 ≤ b := by clear * - bn;omega
+  have rr2:b ≤ i := by clear * - bi;omega
+  have rr3:0 ≤ v := by clear * - vn;omega
+  have rr4:i+v ≤ 1 := by clear * - iv;omega
+  have rr5:0 ≤ e := by clear * - en;omega
+  have rr6:e ≤ 1 := by clear * - eu;omega
+  have rr9:4*v-3*i+b ≤ 2*k-w := by clear * - so;omega
+  have rr10:r-e ≤ 2*((r-e)/2) ∧ 2*((r-e)/2) ≤ r-e := by clear * - er;omega
+  have rr11:0 ≤ a := by clear * - an;omega
+  have rr12:0 ≤ z := by clear * - zn;omega
+  have rr14:4*u ≤ z+k-r+w ∧ z+k-r+w ≤ 4*u := by clear * - ord;omega
+  have rr15:-1 ≤ D := by clear * - lo;omega
+  have rr16:2*(u/2)-u ≤ D := by clear * - lo;omega
+  have rr17:2*(u/2) ≤ u ∧ u ≤ 2*(u/2)+1 := by clear * - ii;omega
+  have rr20:8 ≤ g := by clear * - ge gd;omega
+  have rr21:8*(g/8) ≤ g ∧ g ≤ 8*(g/8) := by clear * - gd;omega
+  have rr22:0 ≤ z ∧ z ≤ 0 := by clear * - zz;omega
+  have rr23:v ≤ e := by clear * - ve ii iv en;omega
+  have rr24:w ≤ 2*g+a-r ∧ 2*g+a-r ≤ w := by clear * - high;omega
+  have rr25:w ≤ 2*r+i-4*v := by clear * - high;omega
+  have rr26:5*w ≤ 4*g+4*r-2*e+5*i+2 := by clear * - high;omega
+  have rr27:v ≤ 0 ∨ a ≤ 1 ∧ 1 ≤ a := by clear * - high ii iv;omega
+  have rr30:16*(g/16) ≤ g ∧ g ≤ 16*(g/16)+8 := by clear * - gd;omega
+  have rr31:2*(a/2) ≤ a ∧ a ≤ 2*(a/2)+1 := by clear * - an;omega
+  have rr32:0 ≤ cr := by clear * - crn;omega
+  have rr34:0 ≤ pure := by clear * - puren;omega
+  have rr35:0 ≤ out := by clear * - outn;omega
+  have rr36:i ≤ e := by clear * - ni gpos;omega
+  have rr37:g ≤ 7 ∨ 9 ≤ g ∨ r ≤ 7 ∨ w ≤ r+4+i := by clear * - limit;omega
+  have rr38:e ≤ 0 ∨ a ≤ 0 ∨ 1 ≤ i ∨ 1 ≤ v ∨ 1 ≤ cr := by clear * - cre gpos eu ii vn;omega
+  have rr39:b ≤ 0 ∨ 2 ≤ b ∨ k ≤ 5 ∨ 7 ≤ k ∨ r ≤ 6 ∨ 8 ≤ r ∨ w ≤ 12 ∨ 14 ≤ w ∨ g ≤ 7 ∨ 9 ≤ g ∨ a ≤ 3 ∨ 5 ≤ a ∨ 1 ≤ mark := by clear * - ma1 bi ii iv vn rn an en eu ge;omega
+  have rr41:k ≤ 6 ∨ 8 ≤ k ∨ r ≤ 5 ∨ 7 ≤ r ∨ e ≤ -1 ∨ 1 ≤ e ∨ g ≤ 7 ∨ 9 ≤ g ∨ a ≤ 0 ∨ 2 ≤ a ∨ 1 ≤ out := by clear * - ou1 bi ii iv vn rn an en eu ge;omega
+  have rr42:0 ≤ M+i := by clear * - mn;omega
+  have rr43:0 ≤ fer+i := by clear * - ferLo;omega
+  have rr45:fer+2*((r-fer)/2) ≤ r ∧ r ≤ fer+2*((r-fer)/2) := by clear * - ferPar er;omega
+  have rr46:0 ≤ sy := by clear * - syLo;omega
+  have rr47:sy ≤ 1 := by clear * - syHi;omega
+  have rr48:a+M ≤ 2*fer+sy ∧ 2*fer+sy ≤ a+M := by clear * - fct;omega
+  have rr49:2*((M-w)/2) ≤ M-w ∧ M-w ≤ 2*((M-w)/2)+1 ∧ w+2*((M-w)/2) ≤ ch := by clear * - contact2;omega
+  have rr50:2*(((r-fer)/2)/2) ≤ ((r-fer)/2) ∧ ((r-fer)/2) ≤ 2*(((r-fer)/2)/2)+1 := by clear * - contact1;omega
+  have rr51:M+w+fer-a-g+2*(((r-fer)/2)/2) ≤ ch ∨ 2*r-e-a ≤ ch := by clear * - contact1;omega
+  have rr52:1 ≤ e ∨ 1 ≤ i ∨ a ≤ 1 ∨ 3 ≤ a ∨ 2 ≤ M := by clear * - mev en ii;omega
+  have rr53:r ≤ 2 ∨ e ≤ 0 ∨ 2 ≤ a ∨ 1 ≤ i ∧ a ≤ 0 ∨ 2 ≤ M := by clear * - mo gpos eu en ii an;omega
+  have rr54:r ≤ 2 ∨ e ≤ 0 ∨ 1 ≤ a ∨ 1 ≤ i ∨ 3 ≤ M := by clear * - mt3 gpos eu en ii an;omega
+  have rr55:r ≤ fer ∨ 1 ≤ e ∨ 2*g ≤ r ∨ sy ≤ 0 := by clear * - sy0 gpos en;omega
+  have rr56:r ≤ fer ∨ e ≤ 0 ∨ 2*g+i-1 ≤ r ∨ 1 ≤ sy := by clear * - sy1 gpos eu;omega
+  have rr57:1+(100009)*i+(-367)*b+(-93929)*v+(49647)*k+(24851)*r+(-7194)*e+(-38486)*w+(-8028)*g+(6822)*(2*(a/2))+(8030)*(4*D)+(12798)*(16*(g/16))+(23780)*cr+(175)*pure+(7546)*out+(1734)*ch ≤ 0 := by clear * - bad gpos;omega
+  obtain hh2|hh2 := lt_or_ge (g/8) (2:ℤ)
+  ·obtain hh3|hh3 := lt_or_ge ((r-e)/2) (4:ℤ)
+   ·obtain hh4|hh4 := lt_or_ge e (1:ℤ)
+    ·obtain hh5|hh5 := lt_or_ge u (3:ℤ)
+     ·linarith only[hh3,hh4,hh5,rr1,rr10,rr11,rr12,rr14,rr20,rr24,rr3,rr36,rr9]
+     ·obtain rr51|rr51 := rr51
+      ·obtain hh7|hh7 := lt_or_ge ((r-e)/2) (3:ℤ)
+       ·linarith only[hh4,hh7,rr10,rr11,rr20,rr24,rr25,rr3,rr36]
+       ·obtain rr55|rr55|rr55|rr55 := rr55
+        ·obtain rr41|rr41|rr41|rr41|rr41|rr41|rr41|rr41|rr41|rr41|rr41 := rr41
+         ·linarith only[hh2,hh4,hh5,hh7,rr10,rr14,rr21,rr22,rr26,rr36,rr41]
+         ·linarith only[hh2,hh4,rr0,rr15,rr2,rr21,rr23,rr24,rr25,rr26,rr30,rr31,rr32,rr34,rr35,rr41,rr45,rr46,rr48,rr50,rr51,rr55,rr57]
+         ·linarith only[hh7,rr10,rr41,rr5]
+         ·linarith only[hh3,hh4,rr10,rr41]
+         ·linarith only[rr41,rr5]
+         ·linarith only[hh4,rr41]
+         ·linarith only[rr20,rr41]
+         ·linarith only[hh2,rr21,rr41]
+         ·linarith only[hh2,hh5,hh7,rr0,rr10,rr14,rr15,rr2,rr21,rr22,rr23,rr24,rr30,rr31,rr32,rr34,rr35,rr41,rr45,rr46,rr48,rr5,rr50,rr51,rr55,rr57]
+         ·linarith only[hh3,hh4,rr10,rr20,rr24,rr26,rr36,rr41]
+         ·obtain hh10|hh10 := lt_or_ge (a/2) (1:ℤ)
+          ·linarith only[hh10,hh2,hh5,hh7,rr0,rr10,rr14,rr15,rr2,rr21,rr22,rr23,rr24,rr30,rr31,rr32,rr34,rr41,rr45,rr46,rr48,rr5,rr50,rr51,rr55,rr57]
+          ·linarith only[hh10,hh3,hh4,rr10,rr20,rr24,rr26,rr31,rr36]
+        ·linarith only[hh4,rr55]
+        ·linarith only[hh3,hh4,rr10,rr20,rr55]
+        ·obtain rr41|rr41|rr41|rr41|rr41|rr41|rr41|rr41|rr41|rr41|rr41 := rr41
+         ·linarith only[hh2,hh4,hh5,hh7,rr10,rr14,rr21,rr22,rr26,rr36,rr41]
+         ·linarith only[hh2,hh4,hh7,rr0,rr10,rr15,rr2,rr21,rr23,rr24,rr26,rr30,rr31,rr32,rr34,rr35,rr41,rr42,rr45,rr48,rr50,rr51,rr55,rr57]
+         ·linarith only[hh7,rr10,rr41,rr5]
+         ·linarith only[hh3,hh4,rr10,rr41]
+         ·linarith only[rr41,rr5]
+         ·linarith only[hh4,rr41]
+         ·linarith only[rr20,rr41]
+         ·linarith only[hh2,rr21,rr41]
+         ·linarith only[hh2,hh5,hh7,rr0,rr10,rr14,rr15,rr2,rr21,rr22,rr23,rr24,rr30,rr31,rr32,rr34,rr35,rr41,rr42,rr43,rr45,rr5,rr50,rr51,rr57]
+         ·linarith only[hh3,hh4,rr10,rr20,rr24,rr26,rr36,rr41]
+         ·obtain hh10|hh10 := lt_or_ge (a/2) (0:ℤ)
+          ·linarith only[hh10,rr11,rr31]
+          ·obtain hh11|hh11 := lt_or_ge ((r-fer)/2) (3:ℤ)
+           ·obtain hh12|hh12 := lt_or_ge (a/2) (1:ℤ)
+            ·obtain hh13|hh13 := lt_or_ge ((M-w)/2) (-4:ℤ)
+             ·linarith only[hh11,hh12,hh13,hh2,hh7,rr10,rr21,rr24,rr31,rr45,rr46,rr48,rr49,rr5]
+             ·obtain hh14|hh14 := lt_or_ge (((r-fer)/2)/2) (1:ℤ)
+              ·linarith only[hh12,hh14,hh2,hh5,hh7,rr0,rr10,rr14,rr15,rr2,rr21,rr22,rr23,rr24,rr30,rr31,rr32,rr34,rr41,rr45,rr46,rr48,rr5,rr50,rr51,rr57]
+              ·linarith only[hh10,hh13,hh14,hh2,hh4,hh5,hh7,rr0,rr10,rr14,rr15,rr2,rr21,rr22,rr23,rr24,rr30,rr32,rr34,rr41,rr45,rr48,rr49,rr50,rr51,rr55,rr57]
+            ·linarith only[hh12,hh3,hh4,rr10,rr20,rr24,rr26,rr31,rr36]
+           ·linarith only[hh10,hh11,hh2,hh3,hh4,hh5,rr0,rr10,rr14,rr15,rr2,rr21,rr22,rr23,rr24,rr30,rr32,rr34,rr41,rr42,rr45,rr48,rr50,rr51,rr55,rr57]
+      ·obtain hh7|hh7 := lt_or_ge ((r-e)/2) (3:ℤ)
+       ·linarith only[hh4,hh7,rr10,rr11,rr20,rr24,rr25,rr3,rr36]
+       ·obtain rr41|rr41|rr41|rr41|rr41|rr41|rr41|rr41|rr41|rr41|rr41 := rr41
+        ·linarith only[hh2,hh4,hh5,hh7,rr10,rr14,rr21,rr22,rr26,rr36,rr41]
+        ·linarith only[hh2,hh4,hh7,rr0,rr10,rr15,rr2,rr21,rr23,rr24,rr26,rr30,rr31,rr32,rr34,rr35,rr41,rr51,rr57]
+        ·linarith only[hh7,rr10,rr41,rr5]
+        ·linarith only[hh3,hh4,rr10,rr41]
+        ·linarith only[rr41,rr5]
+        ·linarith only[hh4,rr41]
+        ·linarith only[rr20,rr41]
+        ·linarith only[hh2,rr21,rr41]
+        ·linarith only[hh2,hh5,hh7,rr0,rr10,rr14,rr15,rr2,rr21,rr22,rr23,rr24,rr30,rr31,rr32,rr34,rr35,rr41,rr5,rr51,rr57]
+        ·linarith only[hh3,hh4,rr10,rr20,rr24,rr26,rr36,rr41]
+        ·obtain hh10|hh10 := lt_or_ge (a/2) (1:ℤ)
+         ·linarith only[hh10,hh2,hh5,hh7,rr0,rr10,rr14,rr15,rr2,rr21,rr22,rr23,rr24,rr30,rr31,rr32,rr34,rr41,rr5,rr51,rr57]
+         ·linarith only[hh10,hh3,hh4,rr10,rr20,rr24,rr26,rr31,rr36]
+    ·obtain hh5|hh5 := lt_or_ge u (3:ℤ)
+     ·obtain rr51|rr51 := rr51
+      ·obtain hh7|hh7 := lt_or_ge ((r-e)/2) (3:ℤ)
+       ·linarith only[hh5,hh7,rr1,rr10,rr11,rr12,rr14,rr20,rr24,rr3,rr4,rr6,rr9]
+       ·obtain hh8|hh8 := lt_or_ge (a/2) (0:ℤ)
+        ·linarith only[hh8,rr11,rr31]
+        ·obtain hh9|hh9 := lt_or_ge u (2:ℤ)
+         ·linarith only[hh3,hh9,rr1,rr10,rr11,rr12,rr14,rr20,rr24,rr3,rr4,rr6,rr9]
+         ·obtain rr53|rr53|rr53|rr53|rr53 := rr53
+          ·linarith only[hh4,hh7,rr10,rr53]
+          ·linarith only[hh4,rr53]
+          ·obtain hh11|hh11 := lt_or_ge (a/2) (1:ℤ)
+           ·linarith only[hh11,rr31,rr53]
+           ·obtain hh12|hh12 := lt_or_ge ((r-fer)/2) (4:ℤ)
+            ·obtain rr56|rr56|rr56|rr56 := rr56
+             ·obtain hh14|hh14 := lt_or_ge (u/2) (1:ℤ)
+              ·linarith only[hh14,hh9,rr17]
+              ·linarith only[hh11,hh14,hh3,hh5,rr1,rr10,rr12,rr14,rr16,rr20,rr24,rr3,rr30,rr32,rr34,rr35,rr45,rr46,rr48,rr50,rr51,rr53,rr56,rr57,rr6,rr9]
+             ·linarith only[hh4,rr56]
+             ·linarith only[hh3,rr0,rr10,rr20,rr56,rr6]
+             ·obtain hh14|hh14 := lt_or_ge (u/2) (1:ℤ)
+              ·linarith only[hh14,hh9,rr17]
+              ·linarith only[hh11,hh12,hh14,hh3,hh5,rr1,rr10,rr12,rr14,rr16,rr20,rr24,rr3,rr30,rr32,rr34,rr35,rr45,rr48,rr50,rr51,rr53,rr56,rr57,rr6,rr9]
+            ·linarith only[hh12,hh3,rr10,rr3,rr4,rr42,rr45,rr47,rr48,rr53,rr6]
+          ·linarith only[hh2,hh4,hh7,hh8,hh9,rr10,rr14,rr15,rr2,rr21,rr22,rr24,rr30,rr32,rr34,rr35,rr4,rr42,rr43,rr45,rr50,rr51,rr53,rr57]
+          ·obtain rr54|rr54|rr54|rr54|rr54 := rr54
+           ·linarith only[hh4,hh7,rr10,rr54]
+           ·linarith only[hh4,rr54]
+           ·obtain rr38|rr38|rr38|rr38|rr38 := rr38
+            ·linarith only[hh4,rr38]
+            ·linarith only[rr38,rr54]
+            ·obtain hh13|hh13 := lt_or_ge (a/2) (1:ℤ)
+             ·linarith only[hh13,hh2,hh4,hh7,hh9,rr10,rr14,rr15,rr2,rr21,rr22,rr24,rr30,rr31,rr32,rr34,rr35,rr38,rr4,rr45,rr47,rr48,rr50,rr51,rr53,rr57]
+             ·obtain hh14|hh14 := lt_or_ge ((r-fer)/2) (3:ℤ)
+              ·obtain rr56|rr56|rr56|rr56 := rr56
+               ·obtain hh16|hh16 := lt_or_ge (u/2) (1:ℤ)
+                ·linarith only[hh16,hh9,rr17]
+                ·linarith only[hh13,hh16,hh4,hh5,hh7,rr1,rr10,rr12,rr14,rr16,rr20,rr24,rr3,rr30,rr32,rr34,rr35,rr38,rr45,rr46,rr48,rr50,rr51,rr56,rr57,rr9]
+               ·linarith only[hh4,rr56]
+               ·linarith only[hh3,rr10,rr20,rr38,rr56,rr6]
+               ·obtain hh16|hh16 := lt_or_ge (u/2) (1:ℤ)
+                ·linarith only[hh16,hh9,rr17]
+                ·linarith only[hh13,hh14,hh16,hh4,hh5,hh7,rr1,rr10,rr12,rr14,rr16,rr20,rr24,rr3,rr30,rr32,rr34,rr35,rr38,rr45,rr48,rr50,rr51,rr56,rr57,rr9]
+              ·linarith only[hh13,hh14,hh3,rr10,rr31,rr45,rr47,rr48,rr53,rr6]
+            ·linarith only[hh3,hh5,rr1,rr10,rr12,rr14,rr20,rr24,rr38,rr4,rr54,rr6,rr9]
+            ·obtain hh13|hh13 := lt_or_ge (u/2) (1:ℤ)
+             ·linarith only[hh13,hh9,rr17]
+             ·linarith only[hh13,hh4,hh5,hh7,hh8,rr0,rr1,rr10,rr12,rr14,rr16,rr20,rr3,rr30,rr31,rr34,rr35,rr38,rr45,rr47,rr48,rr50,rr51,rr53,rr57,rr9]
+           ·obtain hh12|hh12 := lt_or_ge (a/2) (1:ℤ)
+            ·linarith only[hh12,hh2,hh4,hh7,hh9,rr10,rr14,rr15,rr2,rr21,rr22,rr24,rr30,rr31,rr32,rr34,rr35,rr4,rr45,rr47,rr48,rr50,rr51,rr53,rr54,rr57]
+            ·obtain hh13|hh13 := lt_or_ge ((r-fer)/2) (3:ℤ)
+             ·obtain rr56|rr56|rr56|rr56 := rr56
+              ·obtain hh15|hh15 := lt_or_ge (u/2) (1:ℤ)
+               ·linarith only[hh15,hh9,rr17]
+               ·linarith only[hh12,hh15,hh4,hh5,hh7,rr1,rr10,rr12,rr14,rr16,rr20,rr24,rr3,rr30,rr32,rr34,rr35,rr45,rr46,rr48,rr50,rr51,rr54,rr56,rr57,rr9]
+              ·linarith only[hh4,rr56]
+              ·linarith only[hh3,rr10,rr20,rr54,rr56,rr6]
+              ·obtain hh15|hh15 := lt_or_ge (u/2) (1:ℤ)
+               ·linarith only[hh15,hh9,rr17]
+               ·linarith only[hh12,hh13,hh15,hh4,hh5,hh7,rr1,rr10,rr12,rr14,rr16,rr20,rr24,rr3,rr30,rr32,rr34,rr35,rr45,rr48,rr50,rr51,rr54,rr56,rr57,rr9]
+             ·linarith only[hh12,hh13,hh3,rr10,rr31,rr45,rr47,rr48,rr53,rr6]
+           ·obtain rr27|rr27 := rr27
+            ·obtain rr38|rr38|rr38|rr38|rr38 := rr38
+             ·linarith only[hh4,rr38]
+             ·linarith only[hh2,hh4,hh7,hh8,hh9,rr0,rr10,rr14,rr15,rr2,rr21,rr22,rr24,rr27,rr30,rr32,rr34,rr35,rr38,rr45,rr47,rr48,rr50,rr51,rr54,rr57]
+             ·obtain hh14|hh14 := lt_or_ge (a/2) (1:ℤ)
+              ·linarith only[hh14,hh2,hh4,hh7,hh9,rr10,rr14,rr15,rr2,rr21,rr22,rr24,rr27,rr30,rr31,rr32,rr34,rr35,rr38,rr45,rr47,rr48,rr50,rr51,rr54,rr57]
+              ·obtain hh15|hh15 := lt_or_ge ((r-fer)/2) (3:ℤ)
+               ·obtain rr56|rr56|rr56|rr56 := rr56
+                ·obtain hh17|hh17 := lt_or_ge (u/2) (1:ℤ)
+                 ·linarith only[hh17,hh9,rr17]
+                 ·linarith only[hh14,hh17,hh4,hh5,hh7,rr1,rr10,rr12,rr14,rr16,rr20,rr24,rr3,rr30,rr32,rr34,rr35,rr38,rr45,rr46,rr48,rr50,rr51,rr56,rr57,rr9]
+                ·linarith only[hh4,rr56]
+                ·linarith only[hh3,rr10,rr20,rr38,rr56,rr6]
+                ·obtain hh17|hh17 := lt_or_ge (u/2) (1:ℤ)
+                 ·linarith only[hh17,hh9,rr17]
+                 ·linarith only[hh14,hh15,hh17,hh4,hh5,hh7,rr1,rr10,rr12,rr14,rr16,rr20,rr24,rr3,rr30,rr32,rr34,rr35,rr38,rr45,rr48,rr50,rr51,rr56,rr57,rr9]
+               ·linarith only[hh14,hh15,hh3,rr10,rr31,rr45,rr47,rr48,rr54,rr6]
+             ·linarith only[rr27,rr38]
+             ·obtain hh14|hh14 := lt_or_ge ((r-fer)/2) (3:ℤ)
+              ·obtain rr56|rr56|rr56|rr56 := rr56
+               ·obtain hh17|hh17 := lt_or_ge (u/2) (1:ℤ)
+                ·linarith only[hh17,hh9,rr17]
+                ·linarith only[hh17,hh4,hh5,hh7,hh8,rr0,rr1,rr10,rr12,rr14,rr16,rr20,rr3,rr30,rr31,rr34,rr35,rr38,rr45,rr46,rr48,rr50,rr51,rr56,rr57,rr9]
+               ·linarith only[hh4,rr56]
+               ·linarith only[hh3,rr0,rr10,rr20,rr56,rr6]
+               ·obtain hh17|hh17 := lt_or_ge (u/2) (1:ℤ)
+                ·linarith only[hh17,hh9,rr17]
+                ·linarith only[hh14,hh17,hh4,hh5,hh7,hh8,rr0,rr1,rr10,rr12,rr14,rr16,rr20,rr3,rr30,rr31,rr34,rr35,rr38,rr45,rr48,rr50,rr51,rr56,rr57,rr9]
+              ·linarith only[hh14,hh2,hh3,hh8,hh9,rr0,rr10,rr14,rr15,rr2,rr21,rr22,rr24,rr27,rr30,rr34,rr35,rr38,rr45,rr47,rr48,rr50,rr51,rr54,rr57,rr6]
+            ·obtain rr38|rr38|rr38|rr38|rr38 := rr38
+             ·linarith only[hh4,rr38]
+             ·linarith only[rr27,rr38]
+             ·linarith only[hh2,hh4,hh7,hh9,rr10,rr14,rr15,rr2,rr21,rr22,rr24,rr27,rr30,rr31,rr32,rr34,rr35,rr38,rr4,rr45,rr47,rr48,rr50,rr51,rr54,rr57]
+             ·linarith only[hh3,hh5,rr1,rr10,rr12,rr14,rr20,rr24,rr27,rr38,rr4,rr6,rr9]
+             ·obtain hh14|hh14 := lt_or_ge ((r-fer)/2) (3:ℤ)
+              ·obtain rr56|rr56|rr56|rr56 := rr56
+               ·obtain hh16|hh16 := lt_or_ge (u/2) (1:ℤ)
+                ·linarith only[hh16,hh9,rr17]
+                ·linarith only[hh16,hh4,hh5,hh7,hh8,rr0,rr1,rr10,rr12,rr14,rr16,rr20,rr3,rr30,rr31,rr34,rr35,rr38,rr45,rr46,rr48,rr50,rr51,rr56,rr57,rr9]
+               ·linarith only[hh4,rr56]
+               ·linarith only[hh3,rr0,rr10,rr20,rr56,rr6]
+               ·obtain hh16|hh16 := lt_or_ge (u/2) (1:ℤ)
+                ·linarith only[hh16,hh9,rr17]
+                ·linarith only[hh14,hh16,hh4,hh5,hh7,hh8,rr0,rr1,rr10,rr12,rr14,rr16,rr20,rr3,rr30,rr31,rr34,rr35,rr38,rr45,rr48,rr50,rr51,rr56,rr57,rr9]
+              ·linarith only[hh14,hh3,rr10,rr27,rr45,rr47,rr48,rr54,rr6]
+      ·obtain hh8|hh8 := lt_or_ge ((r-e)/2) (3:ℤ)
+       ·linarith only[hh5,hh8,rr1,rr10,rr11,rr12,rr14,rr20,rr24,rr3,rr4,rr6,rr9]
+       ·obtain hh9|hh9 := lt_or_ge (a/2) (0:ℤ)
+        ·linarith only[hh9,rr11,rr31]
+        ·obtain hh10|hh10 := lt_or_ge u (2:ℤ)
+         ·linarith only[hh10,hh3,rr1,rr10,rr11,rr12,rr14,rr20,rr24,rr3,rr36,rr6,rr9]
+         ·obtain hh11|hh11 := lt_or_ge (a/2) (1:ℤ)
+          ·obtain rr38|rr38|rr38|rr38|rr38 := rr38
+           ·linarith only[hh4,rr38]
+           ·obtain rr27|rr27 := rr27
+            ·linarith only[hh10,hh2,hh4,hh8,hh9,rr0,rr10,rr14,rr15,rr2,rr21,rr22,rr24,rr27,rr30,rr32,rr34,rr35,rr38,rr51,rr57]
+            ·linarith only[rr27,rr38]
+           ·linarith only[hh10,hh11,hh2,hh4,hh8,rr10,rr14,rr15,rr2,rr21,rr22,rr24,rr30,rr31,rr32,rr34,rr35,rr38,rr4,rr51,rr57]
+           ·linarith only[hh3,hh5,rr1,rr10,rr11,rr12,rr14,rr20,rr24,rr38,rr4,rr6,rr9]
+           ·obtain hh13|hh13 := lt_or_ge (u/2) (1:ℤ)
+            ·linarith only[hh10,hh13,rr17]
+            ·linarith only[hh13,hh4,hh5,hh8,hh9,rr0,rr1,rr10,rr12,rr14,rr16,rr20,rr3,rr30,rr31,rr34,rr35,rr38,rr51,rr57,rr9]
+          ·obtain hh12|hh12 := lt_or_ge (u/2) (1:ℤ)
+           ·linarith only[hh10,hh12,rr17]
+           ·linarith only[hh11,hh12,hh3,hh5,rr1,rr10,rr12,rr14,rr16,rr20,rr24,rr3,rr30,rr31,rr32,rr34,rr35,rr51,rr57,rr6,rr9]
+     ·obtain rr51|rr51 := rr51
+      ·obtain hh7|hh7 := lt_or_ge (a/2) (0:ℤ)
+       ·linarith only[hh7,rr11,rr31]
+       ·obtain rr53|rr53|rr53|rr53|rr53 := rr53
+        ·linarith only[rr11,rr20,rr24,rr26,rr3,rr36,rr4,rr53]
+        ·linarith only[hh4,rr53]
+        ·obtain hh9|hh9 := lt_or_ge ((r-e)/2) (3:ℤ)
+         ·linarith only[hh9,rr10,rr20,rr24,rr26,rr36,rr53,rr6]
+         ·obtain hh11|hh11 := lt_or_ge (a/2) (2:ℤ)
+          ·obtain rr27|rr27 := rr27
+           ·obtain rr38|rr38|rr38|rr38|rr38 := rr38
+            ·linarith only[hh4,rr38]
+            ·linarith only[rr38,rr53]
+            ·linarith only[hh11,hh2,hh4,hh5,hh9,rr10,rr14,rr15,rr2,rr21,rr22,rr24,rr27,rr30,rr31,rr32,rr34,rr35,rr38,rr42,rr45,rr47,rr48,rr50,rr51,rr57]
+            ·linarith only[rr27,rr38]
+            ·linarith only[hh2,hh4,hh5,hh9,rr0,rr10,rr14,rr15,rr2,rr21,rr22,rr24,rr26,rr27,rr30,rr31,rr34,rr35,rr38,rr42,rr45,rr47,rr48,rr50,rr51,rr57]
+           ·linarith only[rr27,rr53]
+          ·linarith only[hh11,hh3,hh5,rr10,rr14,rr15,rr2,rr20,rr22,rr24,rr26,rr30,rr31,rr32,rr34,rr35,rr4,rr42,rr45,rr47,rr48,rr50,rr51,rr57,rr6]
+        ·linarith only[hh2,hh5,hh7,rr14,rr15,rr2,rr21,rr22,rr24,rr25,rr3,rr30,rr32,rr34,rr35,rr42,rr43,rr45,rr50,rr51,rr53,rr57,rr6]
+        ·obtain rr54|rr54|rr54|rr54|rr54 := rr54
+         ·linarith only[rr11,rr20,rr24,rr26,rr36,rr54,rr6]
+         ·linarith only[hh4,rr54]
+         ·obtain hh10|hh10 := lt_or_ge ((r-e)/2) (3:ℤ)
+          ·linarith only[hh10,rr10,rr20,rr24,rr26,rr3,rr4,rr54,rr6]
+          ·obtain rr27|rr27 := rr27
+           ·obtain rr38|rr38|rr38|rr38|rr38 := rr38
+            ·linarith only[hh4,rr38]
+            ·linarith only[rr38,rr54]
+            ·obtain hh14|hh14 := lt_or_ge (a/2) (2:ℤ)
+             ·linarith only[hh10,hh14,hh2,hh4,hh5,rr10,rr14,rr15,rr2,rr21,rr22,rr24,rr27,rr30,rr31,rr32,rr34,rr35,rr38,rr45,rr47,rr48,rr50,rr51,rr53,rr57]
+             ·linarith only[hh14,hh3,hh5,rr10,rr14,rr15,rr2,rr22,rr24,rr26,rr27,rr30,rr31,rr32,rr34,rr35,rr4,rr45,rr47,rr48,rr50,rr51,rr53,rr57,rr6]
+            ·linarith only[rr27,rr38]
+            ·linarith only[hh10,hh2,hh4,hh5,rr0,rr10,rr14,rr15,rr2,rr21,rr22,rr24,rr26,rr27,rr30,rr31,rr34,rr35,rr38,rr45,rr47,rr48,rr50,rr51,rr53,rr57]
+           ·linarith only[hh10,hh2,hh4,hh5,rr0,rr10,rr14,rr15,rr2,rr21,rr22,rr24,rr25,rr27,rr30,rr31,rr32,rr34,rr35,rr45,rr47,rr48,rr50,rr51,rr53,rr57]
+         ·obtain hh10|hh10 := lt_or_ge ((r-e)/2) (3:ℤ)
+          ·linarith only[hh10,hh5,hh7,rr10,rr14,rr15,rr2,rr20,rr22,rr24,rr25,rr3,rr30,rr32,rr34,rr35,rr45,rr47,rr48,rr50,rr51,rr53,rr54,rr57,rr6]
+          ·obtain hh12|hh12 := lt_or_ge (a/2) (2:ℤ)
+           ·linarith only[hh10,hh12,hh2,hh4,hh5,rr10,rr14,rr15,rr2,rr21,rr22,rr24,rr30,rr31,rr32,rr34,rr35,rr4,rr45,rr47,rr48,rr50,rr51,rr53,rr54,rr57]
+           ·linarith only[hh12,hh3,hh5,rr10,rr14,rr15,rr2,rr22,rr24,rr26,rr30,rr31,rr32,rr34,rr35,rr4,rr45,rr47,rr48,rr50,rr51,rr53,rr54,rr57,rr6]
+         ·obtain hh10|hh10 := lt_or_ge i (1:ℤ)
+          ·obtain hh11|hh11 := lt_or_ge ((r-e)/2) (3:ℤ)
+           ·linarith only[hh10,hh11,rr10,rr11,rr20,rr24,rr26,rr6]
+           ·obtain rr27|rr27 := rr27
+            ·obtain rr38|rr38|rr38|rr38|rr38 := rr38
+             ·linarith only[hh4,rr38]
+             ·linarith only[hh11,hh2,hh4,hh5,hh7,rr0,rr10,rr14,rr15,rr2,rr21,rr22,rr24,rr27,rr30,rr32,rr34,rr35,rr38,rr45,rr47,rr48,rr50,rr51,rr54,rr57]
+             ·linarith only[hh10,rr38]
+             ·linarith only[rr27,rr38]
+             ·linarith only[hh11,hh2,hh4,hh5,rr0,rr10,rr14,rr15,rr2,rr21,rr22,rr24,rr26,rr27,rr30,rr31,rr34,rr35,rr38,rr45,rr47,rr48,rr50,rr51,rr54,rr57]
+            ·linarith only[hh11,hh2,hh4,hh5,rr0,rr10,rr14,rr15,rr2,rr21,rr22,rr24,rr25,rr27,rr30,rr31,rr32,rr34,rr35,rr45,rr47,rr48,rr50,rr51,rr54,rr57]
+          ·obtain hh11|hh11 := lt_or_ge ((r-e)/2) (3:ℤ)
+           ·linarith only[hh10,hh11,hh5,hh7,rr10,rr14,rr15,rr2,rr20,rr22,rr24,rr25,rr3,rr30,rr32,rr34,rr35,rr45,rr47,rr48,rr50,rr51,rr54,rr57,rr6]
+           ·linarith only[hh10,hh11,hh2,hh4,hh5,rr10,rr14,rr15,rr2,rr21,rr22,rr24,rr26,rr30,rr31,rr32,rr34,rr35,rr4,rr45,rr47,rr48,rr50,rr51,rr54,rr57]
+      ·obtain hh8|hh8 := lt_or_ge ((r-e)/2) (3:ℤ)
+       ·linarith only[hh5,hh8,rr10,rr11,rr14,rr15,rr2,rr20,rr22,rr24,rr25,rr3,rr30,rr31,rr32,rr34,rr35,rr51,rr57,rr6]
+       ·obtain rr27|rr27 := rr27
+        ·obtain rr38|rr38|rr38|rr38|rr38 := rr38
+         ·linarith only[hh4,rr38]
+         ·linarith only[hh2,hh4,hh5,hh8,rr0,rr10,rr14,rr15,rr2,rr21,rr22,rr24,rr27,rr30,rr31,rr32,rr34,rr35,rr38,rr51,rr57]
+         ·linarith only[hh2,hh4,hh5,hh8,rr10,rr14,rr15,rr2,rr21,rr22,rr24,rr26,rr27,rr30,rr31,rr32,rr34,rr35,rr38,rr51,rr57]
+         ·linarith only[rr27,rr38]
+         ·linarith only[hh2,hh4,hh5,hh8,rr0,rr10,rr14,rr15,rr2,rr21,rr22,rr24,rr26,rr27,rr30,rr31,rr34,rr35,rr38,rr51,rr57]
+        ·linarith only[hh2,hh4,hh5,hh8,rr0,rr10,rr14,rr15,rr2,rr21,rr22,rr24,rr25,rr27,rr30,rr31,rr32,rr34,rr35,rr51,rr57]
+   ·obtain hh4|hh4 := lt_or_ge e (1:ℤ)
+    ·obtain hh5|hh5 := lt_or_ge u (3:ℤ)
+     ·obtain rr51|rr51 := rr51
+      ·obtain hh7|hh7 := lt_or_ge (a/2) (0:ℤ)
+       ·linarith only[hh7,rr11,rr31]
+       ·obtain hh8|hh8 := lt_or_ge ((M-w)/2) (-4:ℤ)
+        ·obtain rr55|rr55|rr55|rr55 := rr55
+         ·linarith only[hh4,hh5,hh8,rr1,rr12,rr14,rr15,rr20,rr24,rr3,rr30,rr31,rr32,rr34,rr35,rr36,rr45,rr46,rr48,rr49,rr50,rr51,rr55,rr57,rr9]
+         ·linarith only[hh4,rr55]
+         ·linarith only[hh4,hh5,rr0,rr1,rr12,rr14,rr15,rr20,rr24,rr3,rr30,rr31,rr32,rr34,rr35,rr42,rr45,rr47,rr48,rr50,rr51,rr55,rr57,rr9]
+         ·obtain hh10|hh10 := lt_or_ge ((r-fer)/2) (4:ℤ)
+          ·obtain rr52|rr52|rr52|rr52|rr52 := rr52
+           ·linarith only[hh4,rr52]
+           ·linarith only[hh4,rr36,rr52]
+           ·linarith only[hh10,hh2,hh3,hh8,rr10,rr21,rr24,rr45,rr46,rr48,rr49,rr5,rr52]
+           ·obtain hh12|hh12 := lt_or_ge ((r-e)/2) (5:ℤ)
+            ·linarith only[hh12,hh4,hh5,rr1,rr10,rr12,rr14,rr20,rr24,rr3,rr36,rr52,rr9]
+            ·linarith only[hh10,hh12,hh2,hh5,rr0,rr1,rr10,rr12,rr14,rr15,rr21,rr24,rr3,rr30,rr31,rr32,rr34,rr35,rr45,rr46,rr48,rr5,rr50,rr51,rr57,rr9]
+           ·obtain hh12|hh12 := lt_or_ge ((r-e)/2) (5:ℤ)
+            ·linarith only[hh12,hh4,hh5,hh8,rr1,rr10,rr12,rr14,rr3,rr36,rr49,rr52,rr9]
+            ·linarith only[hh10,hh12,hh2,hh5,rr0,rr1,rr10,rr12,rr14,rr15,rr21,rr24,rr3,rr30,rr31,rr32,rr34,rr35,rr45,rr46,rr48,rr5,rr50,rr51,rr57,rr9]
+          ·linarith only[hh10,hh2,hh4,hh8,rr1,rr15,rr21,rr24,rr3,rr30,rr31,rr32,rr34,rr35,rr36,rr42,rr45,rr48,rr49,rr50,rr51,rr55,rr57,rr9]
+        ·obtain hh9|hh9 := lt_or_ge (((r-fer)/2)/2) (2:ℤ)
+         ·obtain hh10|hh10 := lt_or_ge u (2:ℤ)
+          ·linarith only[hh10,hh3,hh7,hh9,rr0,rr1,rr10,rr12,rr14,rr15,rr20,rr24,rr3,rr30,rr32,rr34,rr35,rr45,rr46,rr48,rr5,rr50,rr51,rr57,rr9]
+          ·obtain rr55|rr55|rr55|rr55 := rr55
+           ·linarith only[hh2,hh3,hh5,rr0,rr1,rr10,rr12,rr14,rr15,rr21,rr24,rr3,rr30,rr31,rr32,rr34,rr35,rr45,rr46,rr48,rr5,rr50,rr51,rr55,rr57,rr9]
+           ·linarith only[hh4,rr55]
+           ·linarith only[hh4,hh5,hh8,rr0,rr1,rr12,rr14,rr15,rr20,rr24,rr3,rr30,rr31,rr32,rr34,rr35,rr45,rr47,rr48,rr49,rr50,rr51,rr55,rr57,rr9]
+           ·obtain hh12|hh12 := lt_or_ge (a/2) (1:ℤ)
+            ·linarith only[hh10,hh12,hh2,hh3,hh9,rr0,rr10,rr14,rr15,rr2,rr21,rr22,rr23,rr24,rr30,rr31,rr32,rr34,rr35,rr45,rr46,rr48,rr5,rr50,rr51,rr57]
+            ·obtain hh13|hh13 := lt_or_ge ((r-fer)/2) (3:ℤ)
+             ·obtain hh14|hh14 := lt_or_ge (u/2) (1:ℤ)
+              ·linarith only[hh10,hh14,rr17]
+              ·linarith only[hh12,hh13,hh14,hh3,hh5,rr0,rr1,rr10,rr12,rr14,rr16,rr20,rr24,rr3,rr30,rr32,rr34,rr35,rr45,rr46,rr48,rr5,rr50,rr51,rr57,rr9]
+             ·linarith only[hh10,hh12,hh13,hh2,hh4,hh8,rr0,rr14,rr15,rr2,rr21,rr22,rr23,rr24,rr30,rr31,rr32,rr34,rr35,rr45,rr48,rr49,rr50,rr51,rr55,rr57]
+         ·obtain rr55|rr55|rr55|rr55 := rr55
+          ·linarith only[hh9,rr45,rr50,rr55]
+          ·linarith only[hh4,rr55]
+          ·linarith only[hh4,hh8,hh9,rr0,rr1,rr15,rr20,rr24,rr3,rr30,rr31,rr32,rr34,rr35,rr45,rr47,rr48,rr49,rr50,rr51,rr55,rr57,rr9]
+          ·linarith only[hh3,hh7,hh8,hh9,rr0,rr1,rr10,rr11,rr15,rr24,rr3,rr30,rr32,rr34,rr35,rr45,rr48,rr49,rr5,rr50,rr51,rr55,rr57,rr9]
+      ·obtain hh8|hh8 := lt_or_ge (a/2) (1:ℤ)
+       ·linarith only[hh2,hh3,hh8,rr0,rr1,rr10,rr15,rr21,rr24,rr3,rr30,rr31,rr32,rr34,rr35,rr5,rr51,rr57,rr9]
+       ·obtain hh9|hh9 := lt_or_ge u (2:ℤ)
+        ·linarith only[hh4,hh8,hh9,rr0,rr1,rr12,rr14,rr15,rr20,rr24,rr3,rr30,rr31,rr32,rr34,rr35,rr51,rr57,rr9]
+        ·obtain hh10|hh10 := lt_or_ge (u/2) (1:ℤ)
+         ·linarith only[hh10,hh9,rr17]
+         ·linarith only[hh10,hh3,hh5,hh8,rr0,rr1,rr10,rr12,rr14,rr16,rr20,rr24,rr3,rr30,rr32,rr34,rr35,rr5,rr51,rr57,rr9]
+     ·obtain rr51|rr51 := rr51
+      ·obtain rr55|rr55|rr55|rr55 := rr55
+       ·obtain rr37|rr37|rr37|rr37 := rr37
+        ·linarith only[rr20,rr37]
+        ·linarith only[hh2,rr21,rr37]
+        ·linarith only[hh3,rr10,rr37,rr5]
+        ·linarith only[hh2,hh3,hh4,hh5,rr0,rr10,rr14,rr15,rr2,rr21,rr22,rr23,rr24,rr30,rr31,rr32,rr34,rr35,rr37,rr45,rr46,rr48,rr50,rr51,rr55,rr57]
+       ·linarith only[hh4,rr55]
+       ·linarith only[hh4,rr0,rr1,rr15,rr20,rr24,rr26,rr3,rr30,rr31,rr32,rr34,rr35,rr42,rr45,rr47,rr48,rr50,rr51,rr55,rr57,rr9]
+       ·obtain rr37|rr37|rr37|rr37 := rr37
+        ·linarith only[rr20,rr37]
+        ·linarith only[hh2,rr21,rr37]
+        ·linarith only[hh3,rr10,rr37,rr5]
+        ·linarith only[hh2,hh3,hh4,hh5,rr0,rr10,rr14,rr15,rr2,rr21,rr22,rr23,rr24,rr30,rr31,rr32,rr34,rr35,rr37,rr42,rr45,rr48,rr50,rr51,rr55,rr57]
+      ·obtain rr37|rr37|rr37|rr37 := rr37
+       ·linarith only[rr20,rr37]
+       ·linarith only[hh2,rr21,rr37]
+       ·linarith only[hh3,rr10,rr37,rr5]
+       ·linarith only[hh2,hh3,hh4,hh5,rr0,rr10,rr14,rr15,rr2,rr21,rr22,rr23,rr24,rr30,rr31,rr32,rr34,rr35,rr37,rr51,rr57]
+    ·obtain hh5|hh5 := lt_or_ge u (3:ℤ)
+     ·obtain rr51|rr51 := rr51
+      ·obtain rr38|rr38|rr38|rr38|rr38 := rr38
+       ·linarith only[hh4,rr38]
+       ·linarith only[hh2,hh3,hh4,rr0,rr1,rr10,rr15,rr21,rr24,rr3,rr30,rr31,rr32,rr34,rr35,rr38,rr42,rr43,rr45,rr50,rr51,rr57,rr9]
+       ·linarith only[hh2,hh3,hh4,hh5,rr1,rr10,rr12,rr14,rr15,rr21,rr24,rr3,rr30,rr31,rr32,rr34,rr35,rr38,rr42,rr45,rr47,rr48,rr50,rr51,rr57,rr9]
+       ·linarith only[hh2,hh3,hh4,hh5,rr0,rr1,rr10,rr12,rr14,rr15,rr21,rr24,rr30,rr31,rr32,rr34,rr35,rr38,rr42,rr45,rr47,rr48,rr50,rr51,rr57,rr9]
+       ·linarith only[hh2,hh3,hh4,hh5,rr0,rr1,rr10,rr12,rr14,rr15,rr21,rr24,rr3,rr30,rr31,rr34,rr35,rr38,rr42,rr45,rr47,rr48,rr50,rr51,rr57,rr9]
+      ·linarith only[hh2,hh3,hh4,hh5,rr0,rr1,rr10,rr12,rr14,rr15,rr21,rr24,rr3,rr30,rr31,rr32,rr34,rr35,rr51,rr57,rr9]
+     ·obtain rr51|rr51 := rr51
+      ·obtain rr37|rr37|rr37|rr37 := rr37
+       ·linarith only[rr20,rr37]
+       ·linarith only[hh2,rr21,rr37]
+       ·linarith only[hh3,hh4,rr10,rr37]
+       ·obtain rr27|rr27 := rr27
+        ·linarith only[hh2,hh3,hh5,rr0,rr10,rr14,rr15,rr2,rr21,rr22,rr24,rr27,rr30,rr31,rr32,rr34,rr35,rr37,rr42,rr45,rr47,rr48,rr50,rr51,rr57,rr6]
+        ·linarith only[hh2,hh3,hh4,hh5,rr0,rr10,rr14,rr15,rr2,rr21,rr22,rr23,rr24,rr27,rr30,rr31,rr32,rr34,rr35,rr42,rr43,rr45,rr50,rr51,rr57]
+      ·obtain rr27|rr27 := rr27
+       ·linarith only[hh2,hh3,hh4,hh5,rr0,rr10,rr14,rr15,rr2,rr21,rr22,rr24,rr26,rr27,rr30,rr31,rr32,rr34,rr35,rr51,rr57]
+       ·linarith only[hh2,hh3,hh4,hh5,rr0,rr10,rr14,rr15,rr2,rr21,rr22,rr23,rr24,rr27,rr30,rr31,rr32,rr34,rr35,rr51,rr57]
+  ·obtain hh4|hh4 := lt_or_ge e (1:ℤ)
+   ·obtain rr51|rr51 := rr51
+    ·obtain hh7|hh7 := lt_or_ge (g/16) (1:ℤ)
+     ·linarith only[hh2,hh7,rr21,rr30]
+     ·obtain hh8|hh8 := lt_or_ge (g/8) (3:ℤ)
+      ·linarith only[hh4,hh7,hh8,rr0,rr1,rr11,rr15,rr21,rr24,rr25,rr3,rr31,rr32,rr34,rr35,rr42,rr43,rr45,rr50,rr51,rr57,rr9]
+      ·obtain hh9|hh9 := lt_or_ge ((r-e)/2) (9:ℤ)
+       ·obtain hh10|hh10 := lt_or_ge (a/2) (0:ℤ)
+        ·linarith only[hh10,rr11,rr31]
+        ·obtain hh11|hh11 := lt_or_ge (u/2) (4:ℤ)
+         ·linarith only[hh11,hh4,hh8,hh9,rr1,rr10,rr11,rr12,rr14,rr17,rr21,rr24,rr3,rr36,rr9]
+         ·obtain hh12|hh12 := lt_or_ge ((M-w)/2) (-16:ℤ)
+          ·linarith only[hh12,hh4,hh9,rr10,rr25,rr3,rr36,rr42,rr49]
+          ·obtain hh13|hh13 := lt_or_ge (((r-fer)/2)/2) (4:ℤ)
+           ·linarith only[hh10,hh11,hh13,hh4,hh7,hh9,rr0,rr1,rr10,rr14,rr16,rr22,rr24,rr25,rr3,rr30,rr32,rr34,rr35,rr45,rr46,rr48,rr50,rr51,rr57,rr9]
+           ·linarith only[hh10,hh11,hh12,hh13,hh4,hh7,hh9,rr0,rr1,rr10,rr14,rr16,rr22,rr24,rr25,rr3,rr30,rr32,rr34,rr35,rr43,rr49,rr51,rr57,rr9]
+       ·obtain hh10|hh10 := lt_or_ge (g/8) (4:ℤ)
+        ·linarith only[hh10,hh9,rr0,rr1,rr10,rr15,rr21,rr24,rr26,rr3,rr30,rr31,rr32,rr34,rr35,rr42,rr45,rr47,rr48,rr5,rr50,rr51,rr57,rr9]
+        ·obtain hh11|hh11 := lt_or_ge (g/16) (2:ℤ)
+         ·linarith only[hh10,hh11,rr21,rr30]
+         ·linarith only[hh11,hh4,rr0,rr1,rr11,rr15,rr24,rr25,rr3,rr30,rr31,rr32,rr34,rr35,rr42,rr43,rr45,rr50,rr51,rr57,rr9]
+    ·obtain hh7|hh7 := lt_or_ge (g/16) (1:ℤ)
+     ·linarith only[hh2,hh7,rr21,rr30]
+     ·obtain hh8|hh8 := lt_or_ge (g/8) (3:ℤ)
+      ·linarith only[hh4,hh7,hh8,rr0,rr1,rr11,rr15,rr21,rr24,rr25,rr3,rr31,rr32,rr34,rr35,rr51,rr57,rr9]
+      ·obtain hh9|hh9 := lt_or_ge (a/2) (0:ℤ)
+       ·linarith only[hh9,rr11,rr31]
+       ·obtain hh10|hh10 := lt_or_ge (u/2) (4:ℤ)
+        ·linarith only[hh10,hh4,hh7,hh8,hh9,rr0,rr1,rr11,rr12,rr14,rr15,rr17,rr21,rr24,rr3,rr32,rr34,rr35,rr51,rr57,rr9]
+        ·linarith only[hh10,hh4,hh9,rr0,rr1,rr14,rr15,rr16,rr22,rr24,rr25,rr26,rr3,rr30,rr32,rr34,rr35,rr51,rr57,rr9]
+   ·obtain rr51|rr51 := rr51
+    ·obtain hh7|hh7 := lt_or_ge (g/16) (1:ℤ)
+     ·linarith only[hh2,hh7,rr21,rr30]
+     ·obtain rr56|rr56|rr56|rr56 := rr56
+      ·linarith only[hh4,hh7,rr0,rr1,rr11,rr15,rr24,rr26,rr3,rr30,rr31,rr32,rr34,rr35,rr45,rr46,rr48,rr50,rr51,rr56,rr57,rr9]
+      ·linarith only[hh4,rr56]
+      ·linarith only[hh2,hh7,rr0,rr1,rr15,rr21,rr24,rr26,rr3,rr31,rr32,rr34,rr35,rr42,rr45,rr47,rr48,rr50,rr51,rr56,rr57,rr6,rr9]
+      ·obtain hh9|hh9 := lt_or_ge (g/8) (3:ℤ)
+       ·linarith only[hh4,hh7,hh9,rr0,rr1,rr11,rr15,rr21,rr24,rr26,rr3,rr31,rr32,rr34,rr35,rr43,rr45,rr48,rr50,rr51,rr56,rr57,rr9]
+       ·obtain hh10|hh10 := lt_or_ge ((r-e)/2) (8:ℤ)
+        ·linarith only[hh10,hh9,rr10,rr11,rr21,rr24,rr25,rr3,rr4,rr6]
+        ·obtain hh11|hh11 := lt_or_ge (g/8) (4:ℤ)
+         ·obtain rr38|rr38|rr38|rr38|rr38 := rr38
+          ·linarith only[hh4,rr38]
+          ·obtain rr53|rr53|rr53|rr53|rr53 := rr53
+           ·linarith only[hh10,hh4,rr10,rr53]
+           ·linarith only[hh4,rr53]
+           ·linarith only[rr38,rr53]
+           ·linarith only[hh10,hh11,hh4,rr1,rr10,rr15,rr21,rr24,rr3,rr30,rr31,rr32,rr34,rr35,rr38,rr42,rr43,rr45,rr50,rr51,rr53,rr57,rr9]
+           ·obtain rr54|rr54|rr54|rr54|rr54 := rr54
+            ·linarith only[hh10,hh4,rr10,rr54]
+            ·linarith only[hh4,rr54]
+            ·linarith only[rr38,rr54]
+            ·linarith only[hh10,hh11,hh4,rr1,rr10,rr15,rr21,rr24,rr3,rr30,rr31,rr32,rr34,rr35,rr38,rr45,rr47,rr48,rr50,rr51,rr53,rr54,rr57,rr9]
+            ·obtain hh17|hh17 := lt_or_ge (a/2) (0:ℤ)
+             ·linarith only[hh17,rr11,rr31]
+             ·linarith only[hh10,hh11,hh17,hh4,rr0,rr1,rr10,rr15,rr21,rr24,rr3,rr30,rr32,rr34,rr35,rr38,rr45,rr47,rr48,rr50,rr51,rr54,rr57,rr9]
+          ·obtain hh13|hh13 := lt_or_ge (a/2) (1:ℤ)
+           ·linarith only[hh10,hh11,hh13,hh4,rr1,rr10,rr15,rr21,rr24,rr3,rr30,rr31,rr32,rr34,rr35,rr38,rr42,rr45,rr47,rr48,rr50,rr51,rr57,rr9]
+           ·obtain hh14|hh14 := lt_or_ge ((r-fer)/2) (9:ℤ)
+            ·obtain hh15|hh15 := lt_or_ge u (9:ℤ)
+             ·linarith only[hh10,hh13,hh14,hh15,hh4,hh7,rr1,rr10,rr12,rr14,rr15,rr24,rr3,rr30,rr32,rr34,rr35,rr38,rr45,rr48,rr50,rr51,rr56,rr57,rr9]
+             ·linarith only[hh11,hh13,hh14,hh15,hh4,rr14,rr15,rr2,rr21,rr22,rr24,rr25,rr26,rr30,rr32,rr34,rr35,rr38,rr4,rr45,rr48,rr50,rr51,rr56,rr57]
+            ·linarith only[hh11,hh13,hh14,rr1,rr15,rr21,rr24,rr3,rr30,rr31,rr32,rr34,rr35,rr38,rr42,rr45,rr47,rr48,rr50,rr51,rr57,rr6,rr9]
+          ·linarith only[hh7,rr0,rr1,rr11,rr15,rr24,rr25,rr30,rr31,rr32,rr34,rr35,rr38,rr43,rr45,rr48,rr50,rr51,rr56,rr57,rr6,rr9]
+          ·linarith only[hh10,hh11,hh4,rr0,rr1,rr10,rr15,rr21,rr24,rr26,rr3,rr30,rr31,rr34,rr35,rr38,rr42,rr45,rr47,rr48,rr50,rr51,rr57,rr9]
+         ·obtain hh12|hh12 := lt_or_ge (g/16) (2:ℤ)
+          ·linarith only[hh11,hh12,rr21,rr30]
+          ·linarith only[hh12,hh4,rr0,rr1,rr11,rr15,rr24,rr26,rr3,rr30,rr31,rr32,rr34,rr35,rr43,rr45,rr48,rr50,rr51,rr56,rr57,rr9]
+    ·obtain hh8|hh8 := lt_or_ge (g/16) (1:ℤ)
+     ·linarith only[hh2,hh8,rr21,rr30]
+     ·obtain hh9|hh9 := lt_or_ge (g/8) (3:ℤ)
+      ·linarith only[hh4,hh8,hh9,rr0,rr1,rr11,rr15,rr21,rr24,rr26,rr3,rr31,rr32,rr34,rr35,rr51,rr57,rr9]
+      ·obtain hh10|hh10 := lt_or_ge ((r-e)/2) (8:ℤ)
+       ·linarith only[hh10,hh9,rr10,rr11,rr21,rr24,rr25,rr3,rr4,rr6]
+       ·obtain rr38|rr38|rr38|rr38|rr38 := rr38
+        ·linarith only[hh4,rr38]
+        ·obtain hh12|hh12 := lt_or_ge (g/8) (4:ℤ)
+         ·linarith only[hh10,hh12,hh4,rr0,rr1,rr10,rr15,rr21,rr24,rr3,rr30,rr31,rr32,rr34,rr35,rr38,rr51,rr57,rr9]
+         ·linarith only[hh12,hh4,rr0,rr1,rr11,rr15,rr21,rr24,rr26,rr3,rr30,rr31,rr32,rr34,rr35,rr51,rr57,rr9]
+        ·linarith only[hh10,rr1,rr10,rr11,rr15,rr24,rr25,rr3,rr30,rr31,rr32,rr34,rr35,rr38,rr51,rr57,rr6,rr9]
+        ·linarith only[hh8,rr0,rr1,rr11,rr15,rr24,rr25,rr30,rr31,rr32,rr34,rr35,rr38,rr51,rr57,rr6,rr9]
+        ·linarith only[hh10,hh4,rr0,rr1,rr10,rr11,rr15,rr24,rr26,rr3,rr30,rr31,rr34,rr35,rr38,rr51,rr57,rr9]
+
 end ProximityPrize.SubmissionBinaryLower.T60

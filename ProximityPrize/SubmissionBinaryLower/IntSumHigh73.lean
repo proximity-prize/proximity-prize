@@ -4,7 +4,6 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 set_option Elab.async false
 set_option linter.all false
-/-! Bounded positional representation of integer linear forms. -/
 namespace ProximityPrize.SubmissionBinaryLower.ubP
 open Int.Internal.Linear
 open Lean (RArray)
@@ -12,22 +11,18 @@ abbrev base67 : ℤ := 1208925819614629174706176
 abbrev Vec := ℕ → ℤ
 abbrev LinearForm := Vec → ℤ
 def tail67 (x : Vec) : Vec := fun i => x (i+1)
-
 inductive Fits : ℤ → ℤ → LinearForm → Prop
  | done {r : ℤ} (h : 0 ≤ r) : Fits 0 r (fun _ => 0)
  | put {p r : ℤ} {f : LinearForm} (a : ℤ) (ha : |a| ≤ r) (h : Fits p r f) :
    Fits (a + base67*p) r (fun x => a*x 0 + f (tail67 x))
-
 theorem Fits.nonnegative {p r f} (u : Fits p r f) : 0 ≤ r := by
  cases u with
  | done h => exact h
  | put a ha => exact (abs_nonneg _).trans ha
-
 theorem Fits.weaken {p r s f} (u : Fits p r f) (h : r ≤ s) : Fits p s f := by
  induction u with
  | done hn => exact .done (hn.trans h)
  | put a ha _ ih => exact .put a (ha.trans h) (ih h)
-
 theorem Fits.total {p q r t f g} (u : Fits p r f) (v : Fits q t g) :
  Fits (p+q) (r+t) (fun x => f x + g x) := by
  induction u generalizing q g t with
@@ -45,7 +40,6 @@ theorem Fits.total {p q r t f g} (u : Fits p r f) (v : Fits q t g) :
      convert h using 1
      funext x
      ring
-
 theorem Fits.scale {p r f} (k : ℤ) (u : Fits p r f) :
  Fits (k*p) (|k| *r) (fun x => k*f x) := by
  induction u with
@@ -58,7 +52,6 @@ theorem Fits.scale {p r f} (k : ℤ) (u : Fits p r f) :
    convert h using 1
    funext x
    ring
-
 theorem Fits.zero {p r f} (u : Fits p r f) (bound : r < base67) (balance : p = 0)
  (x : Vec) : f x = 0 := by
  induction u generalizing x with
@@ -68,47 +61,36 @@ theorem Fits.zero {p r f} (u : Fits p r f) (bound : r < base67) (balance : p = 0
    have z : a = 0 ∧ p = 0 := by unfold base67 at *;omega
    simp only [z.1, zero_mul, zero_add]
    exact ih bound z.2 _
-
 structure Code where
  val : ℤ
  rad : ℤ
-
-def coeff (i : ℕ) : Code := ⟨Int.ofNat (Nat.shiftLeft 1 (Nat.mul 80 i)),1⟩
+def coeff (i : ℕ) : Code := ⟨base67 ^ i,1⟩
 def inc (u v : Code) : Code := ⟨u.val + v.val,u.rad + v.rad⟩
 def mul (a : ℤ) (u : Code) : Code := ⟨a * u.val, |a| * u.rad⟩
 def atom (n : ℤ) : Code := ⟨n,|n|⟩
 def diff (u v : Code) : Code := ⟨u.val - v.val,u.rad + v.rad⟩
-
 abbrev HasCode (q : Code) (f : LinearForm) := Fits q.val q.rad f
-
-theorem coeff_val (i : ℕ) : coeff i = ⟨base67 ^ i,1⟩ := by
- unfold coeff
- change Code.mk ((1 <<< (80 * i) : ℕ) : ℤ) 1 = _
- rw [Nat.shiftLeft_eq,one_mul,pow_mul,Nat.cast_pow]
- rfl
-
 theorem coeff_ok (i : ℕ) : HasCode (coeff i) (fun x => x i) := by
  induction i with
  | zero =>
    have a := Fits.put 1 (show |(1:ℤ)| ≤ 1 by decide) (.done (by decide))
-   simpa [HasCode,coeff_val] using a
+   simpa [HasCode,coeff] using a
  | succ i ih =>
-   have a := Fits.put 0 (show |(0:ℤ)| ≤ (coeff i).rad by simp [coeff_val]) ih
-   simpa [HasCode,coeff_val,tail67,pow_succ',base67] using a
-
+   have a := Fits.put 0 (show |(0:ℤ)| ≤ (coeff i).rad by simp [coeff]) ih
+   simpa [HasCode,coeff,tail67,pow_succ',base67] using a
 theorem atom_ok (n : ℤ) : HasCode (atom n) (fun x => n*x 0) := by
  have h := Fits.put n le_rfl (.done (abs_nonneg _))
  simpa [HasCode,atom] using h
-
 theorem diff_ok {u v f g} (a : HasCode u f) (b : HasCode v g) :
  HasCode (diff u v) (fun x => f x - g x) := by
  simpa [diff,HasCode,sub_eq_add_neg] using a.total (b.scale (-1))
-
-noncomputable def encode : Expr → Code :=
- Expr.rec (motive := fun _ => Code) atom (fun i => coeff (Nat.succ i))
-  (fun _ _ x y => inc x y) (fun _ _ x y => diff x y) (fun _ x => mul (-1) x)
-  (fun k _ x => mul k x) (fun _ k x => mul k x)
-
+def encode : Expr → Code
+ | .num k => atom k
+ | .var i => coeff (i+1)
+ | .add a b => inc (encode a) (encode b)
+ | .sub a b => diff (encode a) (encode b)
+ | .neg a => mul (-1) (encode a)
+ | .mulL k a | .mulR a k => mul k (encode a)
 def eval : Expr → LinearForm
  | .num k => fun x => k * x 0
  | .var i => fun x => x (i+1)
@@ -116,7 +98,6 @@ def eval : Expr → LinearForm
  | .sub a b => fun x => eval a x - eval b x
  | .neg a => fun x => -eval a x
  | .mulL k a | .mulR a k => fun x => k * eval a x
-
 theorem enc_ok (e : Expr) : HasCode (encode e) (eval e) := by
  induction e with
  | num k => exact atom_ok k
@@ -125,11 +106,9 @@ theorem enc_ok (e : Expr) : HasCode (encode e) (eval e) := by
  | sub _ _ a b => exact diff_ok a b
  | neg _ a => simpa [HasCode,eval,encode,mul] using a.scale (-1)
  | mulL k _ a | mulR _ k a => exact a.scale k
-
 def inputs (c : Context) : Vec
  | 0 => 1
  | i+1 => c.get i
-
 theorem eval_ok (c : Context) (e : Expr) : eval e (inputs c) = e.denote c := by
  induction e <;> simp [eval,inputs,Expr.denote,Var.denote, *,mul_comm]
 inductive Formula where
@@ -137,34 +116,28 @@ inductive Formula where
  | lt (a b : Expr)
  | alt (l r : Formula)
  | both (l r : Formula)
-
 def seen (c : Context) : Formula → Prop
  | .le a b => a.denote c ≤ b.denote c
  | .lt a b => a.denote c < b.denote c
  | .alt p q => seen c p ∨ seen c q
  | .both p q => seen c p ∧ seen c q
-
 def pick (s : Bool) : Formula → Formula
  | .alt p q => bif s then q else p
  | p => p
 def project (s : Bool) : Formula → Formula
  | .both p q => bif s then q else p
  | p => p
-
-noncomputable def row : Formula → Code
+def row : Formula → Code
  | .le a b => diff (encode a) (encode b)
  | .lt a b => diff (inc (encode a) (atom 1)) (encode b)
  | _ => atom 0
-
 def Can (c : Context) (q : Code) := ∃ f, HasCode q f ∧ f (inputs c) ≤ 0
 theorem zero_ok (c : Context) : Can c (atom 0) :=
  ⟨_, atom_ok 0, by simp⟩
-
 abbrev Store := Nat → Formula
 def known (c : Context) (g : Store) : Prop := ∀ i, seen c (g i)
 def follow (g : Store) (i : Nat) (s : Bool) : Store :=
  fun j => bif Nat.beq j i then pick s (g i) else g j
-
 theorem choose {c : Context} {g : Store} (h : known c g) (i : Nat) :
   known c (follow g i false) ∨ known c (follow g i true) := by
  have step (s : Bool) (hs : seen c (pick s (g i))) : known c (follow g i s) := by
@@ -177,7 +150,6 @@ theorem choose {c : Context} {g : Store} (h : known c g) (i : Nat) :
   cases eq : g i <;> rw [eq] at u <;> simp_all only [pick, seen, Bool.cond_false, Bool.cond_true, or_self]
   tauto
  exact split.imp (step false) (step true)
-
 theorem extract {c : Context} {u : Formula} (h : seen c u) (s : Bool) :
  Can c (row (project s u)) := by
  have a : seen c (project s u) := by
@@ -195,17 +167,14 @@ theorem extract {c : Context} {u : Formula} (h : seen c u) (s : Bool) :
    simp only [eval_ok,inputs,one_mul]
    exact sub_nonpos.mpr (Int.add_one_le_of_lt a)
  | alt | both => exact zero_ok _
-
 theorem combine {c : Context} {x y : Code} (m : ℕ) (p : Can c x) (q : Can c y) :
  Can c (inc (mul m x) y) := by
  obtain ⟨f,a,u⟩ := p
  obtain ⟨g,b,v⟩ := q
  exact ⟨_,(a.scale (m:ℤ)).total b,
    add_nonpos (mul_nonpos_of_nonneg_of_nonpos (Int.natCast_nonneg _) u) v⟩
-
 def uzV (x : Code) : Bool :=
  decide (0 < x.val) && decide (x.rad + x.val < base67)
-
 theorem excess {c : Context} {x : Code} (p : Can c x) (b : uzV x) : False := by
  obtain ⟨f,a,u⟩ := p
  simp only [uzV,Bool.and_eq_true, decide_eq_true_eq] at b
@@ -215,135 +184,26 @@ theorem excess {c : Context} {x : Code} (p : Can c x) (b : uzV x) : False := by
  have eq := d.zero small (sub_self _) (inputs c)
  simp only [inputs,mul_one,sub_eq_zero] at eq
  exact b.1.not_ge (eq ▸ u)
-
-
-structure Channels where
- pos : Nat
- neg : Nat
- rad : Nat
-def Channels.read (u : Channels) : Code :=
- ⟨(u.pos:ℤ) - u.neg, Int.ofNat u.rad⟩
-
-def enough (u : Channels) : Bool :=
- Nat.ble (Nat.succ u.neg) u.pos &&
- Nat.ble (Nat.succ (Nat.add u.rad u.pos)) (Nat.add u.neg 1208925819614629174706176)
-theorem excessive {c : Context} {u : Channels} (p : Can c u.read) (b : enough u) : False := by
- apply excess p
- simp only [enough, Bool.and_eq_true, Nat.ble_eq] at b
- change u.neg.succ ≤ u.pos ∧ (u.rad+u.pos).succ ≤ u.neg+1208925819614629174706176 at b
- simp only [uzV, Channels.read, Bool.and_eq_true, decide_eq_true_eq, base67]
- constructor
- ·apply decide_eq_true;omega
- ·apply decide_eq_true
-  change (u.rad:ℤ) + (↑u.pos - ↑u.neg) < 1208925819614629174706176
-  omega
-
-def Channels.zero : Channels := ⟨0,0,0⟩
-
-def Channels.plus (u v : Channels) : Channels :=
- ⟨Nat.add u.pos v.pos, Nat.add u.neg v.neg, Nat.add u.rad v.rad⟩
-def Channels.minus (u v : Channels) : Channels :=
- ⟨Nat.add u.pos v.neg, Nat.add u.neg v.pos, Nat.add u.rad v.rad⟩
-def Channels.times (c : Nat) (u : Channels) : Channels :=
- ⟨Nat.mul c u.pos, Nat.mul c u.neg, Nat.mul c u.rad⟩
-def Channels.scale : Int → Channels → Channels
- | .ofNat n, u => u.times n
- | .negSucc n, u => (Channels.mk u.neg u.pos u.rad).times (Nat.succ n)
-def Channels.constant (x : Int) : Channels :=
- ⟨x.toNat, (Int.neg x).toNat, x.natAbs⟩
-def Channels.variableAt (i : Nat) : Channels :=
- ⟨Nat.shiftLeft 1 (Nat.mul 80 (Nat.succ i)), 0, 1⟩
-theorem Channels.plus_ok (u v : Channels) :
- (u.plus v).read = inc u.read v.read := by
- change Code.mk ((↑(u.pos+v.pos):ℤ)-↑(u.neg+v.neg)) ↑(u.rad+v.rad) = _
- simp [inc,read]
- ring
-theorem Channels.minus_ok (u v : Channels) :
- (u.minus v).read = diff u.read v.read := by
- change Code.mk ((↑(u.pos+v.neg):ℤ)-↑(u.neg+v.pos)) ↑(u.rad+v.rad) = _
- simp [diff,read]
- ring
-theorem Channels.times_ok (u : Channels) (n : Nat) :
- (u.times n).read = mul (n:ℤ) u.read := by
- change Code.mk ((↑(n*u.pos):ℤ)-↑(n*u.neg)) ↑(n*u.rad) = _
- simp [mul,read,mul_sub]
-theorem Channels.scale_ok (u : Channels) (n : Int) :
- (scale n u).read = mul n u.read := by
- cases n with
- | ofNat m => exact times_ok u m
- | negSucc m =>
-   rw [scale,times_ok,Int.negSucc_eq]
-   simp only [mul,read,abs_neg,Code.mk.injEq]
-   exact ⟨by simp only [Nat.succ_eq_add_one,Nat.cast_add,Nat.cast_one]; ring,rfl⟩
-theorem Channels.constant_ok (x : Int) : (constant x).read = atom x := by
- have b : (x.toNat:ℤ) - (-x).toNat = x := by omega
- change Code.mk ((x.toNat:ℤ) - (-x).toNat) (x.natAbs:ℤ) = _
- rw [b,Int.natCast_natAbs]
- rfl
-theorem Channels.var_ok (i : Nat) : (variableAt i).read = coeff (i+1) := by
- unfold coeff
- unfold variableAt read
- rw [Nat.cast_zero,sub_zero]
- rfl
-noncomputable def encN : Expr → Channels :=
- Expr.rec (motive := fun _ => Channels) Channels.constant Channels.variableAt
-  (fun _ _ x y => x.plus y) (fun _ _ x y => x.minus y) (fun _ x => Channels.scale (-1) x)
-  (fun k _ x => Channels.scale k x) (fun _ k x => Channels.scale k x)
-theorem encN_ok (a : Expr) : (encN a).read = encode a := by
- induction a with
- | num k => exact Channels.constant_ok k
- | var i => exact Channels.var_ok i
- | add a b h k => exact (Channels.plus_ok (encN a) (encN b)).trans (congrArg₂ inc h k)
- | sub a b h k => exact (Channels.minus_ok (encN a) (encN b)).trans (congrArg₂ diff h k)
- | neg a h => exact (Channels.scale_ok (encN a) (-1)).trans (congrArg (mul (-1)) h)
- | mulL n a h | mulR a n h => exact (Channels.scale_ok (encN a) n).trans (congrArg (mul n) h)
-noncomputable def rowN : Formula → Channels
- | .le a b => (encN a).minus (encN b)
- | .lt a b => ((encN a).plus (Channels.constant 1)).minus (encN b)
- | _ => Channels.zero
-theorem rowN_ok (a : Formula) : (rowN a).read = row a := by
- cases a <;> simp only [rowN,row,Channels.plus_ok,Channels.minus_ok,Channels.constant_ok,encN_ok] <;> rfl
-theorem extractN {c : Context} {x : Formula} (h : seen c x) (b : Bool) :
- Can c (rowN (project b x)).read := by rw [rowN_ok]; exact extract h b
-def accu (m : Nat) (x y : Channels) : Channels := (x.times m).plus y
-theorem accu_ok {c : Context} {x y : Channels} (m : Nat) (p : Can c x.read)
-    (q : Can c y.read) : Can c (accu m x y).read := by
- rw [accu,Channels.plus_ok,Channels.times_ok]
- exact combine m p q
-
-/-- The low eleven bits in a slot select a hypothesis and projection.
-The remaining bits give the multiplier. The soundness proof works for
-every packet and does not assume any property of the encoding. -/
-noncomputable def rowAt (g : Store) (i : Nat) : Channels :=
- Nat.casesOn (motive := fun _ => Channels) i (rowN (project false (g 0)))
-  (fun j => rowN (project (Nat.beq (Nat.mod (Nat.succ j) 2) 1) (g (Nat.shiftRight (Nat.succ j) 1))))
-theorem rowAt_ok {c : Context} {g : Store} (h : known c g) (i : Nat) :
-    Can c (rowAt g i).read := by
- cases i <;> exact extractN (h _) _
-
-noncomputable def payment (g : Store) (bits n packet : Nat) : Channels :=
- Nat.rec (motive := fun _ => Channels) Channels.zero
-  (fun i acc =>
-   let z := Nat.shiftRight packet (Nat.mul i bits)
-   accu (Nat.shiftRight (Nat.mod z (Nat.shiftLeft 1 bits)) 11) (rowAt g (Nat.mod z 2048)) acc) n
-
+def uq0 (g : Store) (bits packet i : Nat) : Code :=
+ let z := packet >>> (i * bits)
+ let a := (z % (1 <<< bits)) / 2048
+ mul (Int.ofNat a) (row (project (Nat.beq (z % 2) 1) (g (z / 2 % 1024))))
+noncomputable def payment (g : Store) (bits n packet : Nat) : Code :=
+ Nat.rec (motive := fun _ => Code) (atom 0)
+  (fun i acc => inc (uq0 g bits packet i) acc) n
 theorem nonpos {c : Context} {g : Store} (h : known c g) (b n k : Nat) :
- Can c (payment g b n k).read := by
+ Can c (payment g b n k) := by
  induction n with
  | zero => exact zero_ok _
  | succ n ih =>
-   let z := Nat.shiftRight k (Nat.mul n b)
-   exact accu_ok (Nat.shiftRight (Nat.mod z (Nat.shiftLeft 1 b)) 11) (rowAt_ok h (Nat.mod z 2048)) ih
+   change Can c (inc (uq0 g b k n) (payment g b n k))
+   unfold uq0
+   exact combine _ (extract (h _) _) ih
 inductive Proof where
  | step (i : Nat) (l r : Proof)
  | sum (bits n k : Nat)
-/-- A proof can also cite an original assumption directly. The first 512
-positions of the initial context have a second address, starting at 512.
-Both contexts contain true formulas, so soundness is independent of the
-choice of address. -/
 def uqs (initial g : Store) : Store :=
  fun i => bif Nat.ble 512 i then initial (i-512) else g i
-
 theorem u1y {c : Context} {initial g : Store}
  (h₀ : known c initial) (h : known c g) :
  known c (uqs initial g) := by
@@ -352,24 +212,20 @@ theorem u1y {c : Context} {initial g : Store}
  cases Nat.ble 512 i
  ·exact h i
  ·exact h₀ (i-512)
-
 noncomputable def valid (initial g : Store) : Proof → Bool
- | .sum b n k => enough (payment (uqs initial g) b n k)
+ | .sum b n k => uzV (payment (uqs initial g) b n k)
  | .step i p q => valid initial (follow g i false) p && valid initial (follow g i true) q
-
 theorem impossible {c : Context} {initial g : Store} (h₀ : known c initial)
  (t : Proof) (h : known c g) (check : valid initial g t) : False := by
  induction t generalizing g with
  | sum b n k =>
-   exact excessive (nonpos (u1y h₀ h) b n k) check
+   exact excess (nonpos (u1y h₀ h) b n k) check
  | step i p q ih jh =>
    rw [valid, Bool.and_eq_true] at check
    exact (choose h i).elim (fun l => ih l check.1) (fun r => jh r check.2)
-
 def present (c : Context) : RArray Formula → Prop
  | .leaf f => seen c f
  | .branch _ a b => present c a ∧ present c b
-
 theorem load {c : Context} {t : RArray Formula} (h : present c t) :
  known c t.get := by
  intro i
@@ -382,17 +238,175 @@ theorem load {c : Context} {t : RArray Formula} (h : present c t) :
    split
    ·rw [← RArray.get_eq_getImpl]; exact l h.1
    ·rw [← RArray.get_eq_getImpl]; exact r h.2
-
-theorem sumFalse (c : Context) (t : RArray Formula) (p : Proof)
+theorem sumFalse0 (c : Context) (t : RArray Formula) (p : Proof)
  (h : present c t) (cert : valid t.get t.get p) : False :=
  impossible (load h) p (load h) cert
 end ProximityPrize.SubmissionBinaryLower.ubP
-
+namespace ProximityPrize.SubmissionBinaryLower.FastSumHigh73
+open Int.Internal.Linear
+open Lean (RArray)
+open ubP (Code Formula Store Proof pick project follow uqs present)
+def iabs : Int → Int
+ | .ofNat n => .ofNat n
+ | .negSucc n => .ofNat (n+1)
+theorem iabs_eq (a : Int) : iabs a = |a| := by
+ cases a with
+ | ofNat n => simp [iabs]
+ | negSucc n =>
+   show Int.ofNat (n+1) = |Int.negSucc n|
+   rw [abs_of_neg (Int.negSucc_lt_zero n), Int.negSucc_eq, Int.ofNat_eq_coe]
+   push_cast; ring
+theorem hadd (a b : Int) : Int.add a b = a + b := rfl
+theorem hsub (a b : Int) : Int.sub a b = a - b := rfl
+theorem hmul (a b : Int) : Int.mul a b = a * b := rfl
+theorem hneg (a : Int) : Int.neg a = -a := rfl
+theorem hbase : ubP.base67 = 1208925819614629174706176 := rfl
+def encode : Expr → Code
+ | .num k => ⟨k, iabs k⟩
+ | .var i => ⟨Int.ofNat (1 <<< (80*(i+1))), 1⟩
+ | .add a b => ⟨Int.add (encode a).val (encode b).val, Int.add (encode a).rad (encode b).rad⟩
+ | .sub a b => ⟨Int.sub (encode a).val (encode b).val, Int.add (encode a).rad (encode b).rad⟩
+ | .neg a => ⟨Int.neg (encode a).val, (encode a).rad⟩
+ | .mulL k a | .mulR a k => ⟨Int.mul k (encode a).val, Int.mul (iabs k) (encode a).rad⟩
+theorem encode_eq (e : Expr) : encode e = ubP.encode e := by
+ induction e with
+ | num k => simp only [encode, ubP.encode, ubP.atom, iabs_eq]
+ | var i =>
+   have h : (Int.ofNat (1 <<< (80*(i+1))) : Int) = (1208925819614629174706176:Int)^(i+1) := by
+     rw [Nat.shiftLeft_eq, one_mul, Int.ofNat_eq_coe, Nat.cast_pow, pow_mul]; norm_num
+   simp only [encode, ubP.encode, ubP.coeff, hbase, h]
+ | add a b iha ihb => simp only [encode, ubP.encode, ubP.inc, iha, ihb, hadd]
+ | sub a b iha ihb => simp only [encode, ubP.encode, ubP.diff, iha, ihb, hsub, hadd]
+ | neg a ih =>
+   simp only [encode, ubP.encode, ubP.mul, ih, hneg]
+   congr 1 <;> simp
+ | mulL k a ih => simp only [encode, ubP.encode, ubP.mul, ih, iabs_eq, hmul]
+ | mulR a k ih => simp only [encode, ubP.encode, ubP.mul, ih, iabs_eq, hmul]
+theorem rad_nonneg (e : Expr) : 0 ≤ (ubP.encode e).rad := by
+ induction e with
+ | num k => simp [ubP.encode, ubP.atom]
+ | var i => simp [ubP.encode, ubP.coeff]
+ | add a b iha ihb => simp only [ubP.encode, ubP.inc]; omega
+ | sub a b iha ihb => simp only [ubP.encode, ubP.diff]; omega
+ | neg a ih => simp only [ubP.encode, ubP.mul]; simpa using ih
+ | mulL k a ih => simp only [ubP.encode, ubP.mul]; exact mul_nonneg (abs_nonneg _) ih
+ | mulR a k ih => simp only [ubP.encode, ubP.mul]; exact mul_nonneg (abs_nonneg _) ih
+structure Acc where
+ p : Nat
+ n : Nat
+ r : Nat
+def toCode (x : Acc) : Code := ⟨(x.p : Int) - x.n, x.r⟩
+def ofCode (c : Code) : Acc := ⟨c.val.toNat, (Int.neg c.val).toNat, c.rad.toNat⟩
+def rowF : Formula → Code
+ | .le a b => ⟨Int.sub (encode a).val (encode b).val, Int.add (encode a).rad (encode b).rad⟩
+ | .lt a b => ⟨Int.sub (Int.add (encode a).val 1) (encode b).val,
+              Int.add (Int.add (encode a).rad 1) (encode b).rad⟩
+ | _ => ⟨0, 0⟩
+def rowN (f : Formula) : Acc := ofCode (rowF f)
+theorem rowF_eq (f : Formula) : rowF f = ubP.row f := by
+ cases f with
+ | le a b => simp only [rowF, ubP.row, ubP.diff, encode_eq, hsub, hadd]
+ | lt a b =>
+   simp only [rowF, ubP.row, ubP.diff, ubP.inc, ubP.atom, encode_eq, hsub, hadd]
+   simp
+ | alt l r => simp [rowF, ubP.row, ubP.atom]
+ | both l r => simp [rowF, ubP.row, ubP.atom]
+theorem row_rad (f : Formula) : 0 ≤ (ubP.row f).rad := by
+ cases f with
+ | le a b => simp only [ubP.row, ubP.diff]; have := rad_nonneg a; have := rad_nonneg b; omega
+ | lt a b =>
+   simp only [ubP.row, ubP.diff, ubP.inc, ubP.atom]
+   have := rad_nonneg a; have := rad_nonneg b; simp; omega
+ | alt l r => simp [ubP.row, ubP.atom]
+ | both l r => simp [ubP.row, ubP.atom]
+theorem rowN_eq (f : Formula) : toCode (rowN f) = ubP.row f := by
+ have h := row_rad f
+ rw [← rowF_eq] at h ⊢
+ simp only [rowN, ofCode, toCode]
+ congr 1
+ · exact Int.toNat_sub_toNat_neg _
+ · exact Int.toNat_of_nonneg h
+def rowS (s : Bool) : Formula → Acc
+ | .le a b => rowN (.le a b)
+ | .lt a b => rowN (.lt a b)
+ | .alt _ _ => ⟨0,0,0⟩
+ | .both p q => bif s then rowN q else rowN p
+theorem rowS_eq (s : Bool) (f : Formula) : rowS s f = rowN (project s f) := by
+ cases f <;> cases s <;> rfl
+def atN {α : Type} (g : Nat → α) (a : Nat) : α :=
+ Nat.rec (motive := fun _ => α) (g 0) (fun m _ => g (Nat.succ m)) a
+theorem atN_eq {α : Type} (g : Nat → α) (a : Nat) : atN g a = g a := by
+ cases a <;> rfl
+def addN (x : Acc) (a : Nat) (c : Acc) : Acc :=
+ ⟨Nat.add x.p (Nat.mul a c.p), Nat.add x.n (Nat.mul a c.n), Nat.add x.r (Nat.mul a c.r)⟩
+theorem addN_eq (x : Acc) (a : Nat) (c : Acc) :
+  toCode (addN x a c) = ubP.inc (ubP.mul (Int.ofNat a) (toCode c)) (toCode x) := by
+ simp only [addN, toCode, ubP.inc, ubP.mul, Int.ofNat_eq_coe, Nat.add_eq, Nat.mul_eq,
+   Nat.abs_cast]
+ congr 1 <;> push_cast <;> ring
+def overN (x : Acc) : Bool := Nat.blt x.n x.p && Nat.blt (Nat.add x.r x.p) (Nat.add 1208925819614629174706176 x.n)
+theorem overN_sound (x : Acc) (h : overN x = true) : ubP.uzV (toCode x) = true := by
+ simp only [overN, Bool.and_eq_true, Nat.blt_eq, Nat.add_eq] at h
+ show (decide (0 < ((x.p:Int) - x.n)) && decide ((x.r:Int) + ((x.p:Int) - x.n) < ubP.base67)) = true
+ rw [hbase]
+ simp only [Bool.and_eq_true, decide_eq_true_eq]
+ omega
+def rowAt (initial g : Store) (a : Nat) (s : Bool) : Acc :=
+ bif Nat.ble 512 a then atN (fun j => rowS s (initial j)) (a - 512) else atN (fun j => rowS s (g j)) a
+def pickRow (initial g : Store) (a : Nat) (s : Bool) : Acc :=
+ bif s then rowAt initial g a true else rowAt initial g a false
+theorem pickRow_eq (initial g : Store) (a : Nat) (s : Bool) :
+  pickRow initial g a s = rowN (project s (uqs initial g a)) := by
+ have h : rowAt initial g a s = rowN (project s (uqs initial g a)) := by
+  unfold rowAt uqs
+  cases Nat.ble 512 a <;> simp only [cond, atN_eq, rowS_eq]
+ cases s <;> exact h
+def payN (initial g : Store) (bits n k : Nat) : Acc :=
+ Nat.rec (motive := fun _ => Acc) ⟨0,0,0⟩ (fun i acc =>
+   let z := k >>> (i*bits)
+   addN acc ((z % (1 <<< bits)) / 2048) (pickRow initial g (z/2 % 1024) (Nat.beq (z%2) 1))) n
+theorem payN_eq (initial g : Store) (bits n k : Nat) :
+  toCode (payN initial g bits n k) = ubP.payment (uqs initial g) bits n k := by
+ induction n with
+ | zero => simp [payN, ubP.payment, toCode, ubP.atom]
+ | succ n ih =>
+   change toCode (addN (payN initial g bits n k) _ _) = ubP.inc (ubP.uq0 (uqs initial g) bits k n) (ubP.payment (uqs initial g) bits n k)
+   rw [addN_eq, ih, pickRow_eq, rowN_eq]
+   rfl
+def followN (g : Store) (i : Nat) (s : Bool) : Store :=
+ fun j => @Bool.rec (fun _ => Formula) (g j) (pick s (g i)) (Nat.beq j i)
+theorem followN_eq (g : Store) (i : Nat) (s : Bool) : followN g i s = follow g i s := by
+ funext j; unfold followN follow; cases Nat.beq j i <;> rfl
+def validN (initial g : Store) : Proof → Bool
+ | .sum b n k => overN (payN initial g b n k)
+ | .step i p q => validN initial (followN g i false) p && validN initial (followN g i true) q
+theorem validN_sound (initial : Store) (p : Proof) :
+  ∀ g, validN initial g p = true → ubP.valid initial g p = true := by
+ induction p with
+ | sum b n k =>
+   intro g h
+   simp only [validN] at h
+   simp only [ubP.valid, ← payN_eq]
+   exact overN_sound _ h
+ | step i p q ihp ihq =>
+   intro g h
+   simp only [validN, Bool.and_eq_true] at h
+   simp only [ubP.valid, Bool.and_eq_true]
+   rw [← followN_eq g i false, ← followN_eq g i true]
+   exact ⟨ihp _ h.1, ihq _ h.2⟩
+theorem sumFalse (c : Context) (t : RArray Formula) (p : Proof)
+ (h : present c t) (cert : validN t.get t.get p = true) : False :=
+ ubP.sumFalse0 c t p h (validN_sound _ p _ cert)
+end ProximityPrize.SubmissionBinaryLower.FastSumHigh73
+namespace ProximityPrize.SubmissionBinaryLower.ubP
+theorem sumFalse (c : Int.Internal.Linear.Context) (t : Lean.RArray Formula) (p : Proof)
+ (h : present c t) (cert : FastSumHigh73.validN t.get t.get p = true) : False :=
+ FastSumHigh73.sumFalse c t p h cert
+end ProximityPrize.SubmissionBinaryLower.ubP
 namespace ProximityPrize.SubmissionBinaryLower.ubP
 abbrev jI (h k:Nat) : Proof :=
  Proof.sum (11 + (h >>> 17) + 1) (h%128) (uAWu 11 h k)
 end ProximityPrize.SubmissionBinaryLower.ubP
-
 namespace ProximityPrize.SubmissionBinaryLower.ubP
 noncomputable section
 open Lean (RArray)
@@ -661,7 +675,6 @@ abbrev jHE:=(B 98 (B 49 jSCR (B 73 (B 61 jSCT (B 67 (B 64 jSCU jSCV) (B 70 jSCW 
 abbrev jHF:=(B 92 (B 46 (B 23 (B 11 (B 5 (B 2 (B 1 jSm jSv) (B 3 jSA2 (B 4 jSZ jSn))) (B 8 (B 6 jSAK (B 7 jSA3 jSA4)) (B 9 jSf (B 10 jSo jSa)))) (B 17 (B 14 (B 12 jSp (B 13 jSb jSc)) (B 15 jSAM (B 16 jSh jSz))) (B 20 (B 18 jSq (B 19 jSw jSAN)) (B 21 jSi (B 22 jS0 jSj))))) (B 34 (B 28 (B 25 (B 24 (L (Q (A (D 4) (V 25)))) (L (Q (A (V 4) (V 25))))) (B 26 (L jSB5) (B 27 jSt (L jSCN)))) (B 31 (B 29 jSk (B 30 (L jSAO) jSAP)) (B 32 jSd (B 33 jSCP jSCQ)))) (B 40 (B 37 (B 35 (L jSBc) (B 36 (L jSAQ) (L jSAR))) (B 38 jSAS (B 39 jSAT jSAU))) (B 43 (B 41 jSBS (B 42 jSAV jSA5)) (B 44 jSAW (B 45 jSAX (L jSAY))))))) (B 69 (B 57 (B 51 (B 48 (B 47 (L jSAZ) (L (Q jSBV))) (B 49 (L (Q (A jSBV jSQ))) (B 50 jSBd jSAa))) (B 54 (B 52 jSAb (B 53 (L (Q (A jSBr (V 26)))) jSAc)) (B 55 jSAd (B 56 (L jSCS) (L jSAe))))) (B 63 (B 60 (B 58 (L jSAf) (B 59 (L jSAg) (L jSA6))) (B 61 (L jSAh) (B 62 (L jSBe) (L jSAi)))) (B 66 (B 64 (L jSAj) (B 65 (L jSBf) (L jSAk))) (B 67 (L jSAl) (B 68 (L jSAm) jSA7))))) (B 80 (B 74 (B 71 (B 70 (L (Q (S jSB (V 8)))) jSBt) (B 72 (L jSA8) (B 73 (L jS1) (L jS2)))) (B 77 jSCX jSCY)) (B 86 (B 83 jSCZ jSCa) (B 89 jSCc jSCd))))) (B 138 (B 115 (B 103 (B 97 (B 94 jSCw (B 95 (L (Q jSBu)) jSCi)) (B 100 (B 98 (L (Q jSBv)) (B 99 jSm jS3)) (B 101 jSZ (B 102 jSf jSo)))) (B 109 (B 106 (B 104 jSa (B 105 jSp jSb)) (B 107 jSc (B 108 jS4 jS5))) (B 112 (B 110 jSBI (B 111 jSh jS6)) (B 113 jS7 (B 114 jS8 jSi))))) (B 126 (B 120 (B 117 (B 116 (L (Q (V 2))) jSt) (B 118 jSk (B 119 jSBJ (L jSBw)))) (B 123 (B 121 jSz (B 122 jSq (L jSBT))) (B 124 jSd (B 125 (L jSBK) (L jSBL))))) (B 132 (B 129 (B 127 jS0 (B 128 jSw (L jSBM))) (B 130 jSn (B 131 jSAu jS9))) (B 135 (B 133 (L jSAv) (B 134 (L jSAA) (L jSAB))) (B 136 (L jSAC) (B 137 (L jSBN) (L jSAD))))))) (B 161 (B 149 (B 143 (B 140 (B 139 (L jSBU) (L jSAw)) (B 141 (L jSAE) (B 142 jSj (L jSAF)))) (B 146 (B 144 jSAG (B 145 jSv jSAx)) (B 147 jSBx (B 148 jSBO (L (Q jSAy)))))) (B 155 (B 152 (B 150 (L (T (A (S (A (A (S (A (S (S (A (A (S (S (C 14293454964 0) (C 2250752174 1)) (C 17382068852 2)) (C 4456381378 3)) (C 8691034426 4)) (C 1992819472 5)) (C 4456381378 6)) (C 50321516179 7)) (C 7066027454 8)) (C 640372456 9)) (C 4065023026 25)) (C 148966949 10)) (C 320186228 13)) jSA)) (B 151 (L (O (Q (S jSA jSy)) (Q (S jSy (K 64))))) (L (O (Q (S jSA jSU)) (Q (S jSU jSB)))))) (B 153 (L jSCy) (B 154 (L jSCz) (L (O (Q (S jSA jSC0)) (Q (S jSC0 (K 4)))))))) (B 158 (B 156 (L (O (Q (S jSA jSH)) (Q (S jSH jSB)))) (B 157 (L jSCx) (L (O (Q (S jSe jSAI)) (Q (S jSAI jSJ)))))) (B 159 (L (O (Q (S (N (K 6)) jSU)) (Q (S jSU (N (K 5)))))) (B 160 jSBz (L (O (Q (S (K 12) jSC)) (Q (S jSC (K 14)))))))))) (B 173 (B 167 (B 164 (B 162 jSB0 (B 163 (L (O (Q (S jSN jSAH)) (Q (S jSAH jSA)))) (L (O (Q (S (N (K 5)) jSU)) (Q (S jSU jSe)))))) (B 165 (L (O (Q (S (K 14) jSC)) (Q (S jSC jSR)))) (B 166 (L (O (Q (S jSJ jSAH)) (Q (S jSAH jSN)))) (L (O (Q (S jSe jSU)) (Q (S jSU (N (K 3))))))))) (B 170 (B 168 (L (O (Q (S jSR jSP)) (Q (S jSP (K 20))))) (B 169 (L (O (Q (S (K 64) jSy)) (Q (S jSy (K 128))))) (L (O (Q (S (K 20) jSP)) (Q (S jSP (K 24))))))) (B 171 (L (O (Q (S (N (K 3)) jSU)) (Q (S jSU jSJ)))) (B 172 (L (O jSBp (Q (S jSC (K 18))))) (L (O (Q (S jSJ jSU)) (Q (S jSU jSN)))))))) (B 179 (B 176 (B 174 (L (O (Q (S (K 8) jSP)) (Q (S jSP (K 12))))) (B 175 (L (O (Q (S (K 12) jSP)) (Q (S jSP jSR)))) (L (O (Q (S (K 4) (S jSBb jSV))) (Q (S (S jSBb jSV) (K 8))))))) (B 177 (L (O (Q (S jSN (A jSAL jSG))) (Q (S (A jSAL jSG) jSA)))) (B 178 jSB1 (L (O (Q (S (K 18) jSC)) (Q (S jSC (K 20)))))))) (B 182 (B 180 jSBy (B 181 (L (O (Q (S jSA jSC1)) (Q (S jSC1 jSE)))) (L (O (Q (S jSN jSQ)) (Q (S jSQ jSA)))))) (B 183 (L (O (Q (S (K 6) jSl)) (Q (S jSl (K 8))))) (B 184 (L (O (Q (S (K 4) jSl)) (Q (S jSl (K 6))))) (L (O (Q (S jSA jSQ)) (Q (S jSQ jSB))))))))))))
 end
 end ProximityPrize.SubmissionBinaryLower.ubP
-
 namespace ProximityPrize.SubmissionBinaryLower.ubP
 abbrev mA:=Proof.sum 12 2
 abbrev mF:=Proof.sum 12 3

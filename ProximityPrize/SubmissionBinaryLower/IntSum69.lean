@@ -212,59 +212,26 @@ theorem excess {c : Context} {x : Code} (p : Can c x) (b : over x) : False := by
  simp only [inputs,mul_one,sub_eq_zero] at eq
  exact b.1.not_ge (eq ▸ u)
 
-
-structure Channels where
- pos : Nat
- neg : Nat
- rad : Nat
-def Channels.read (u : Channels) : Code :=
- ⟨(u.pos:ℤ) - u.neg, Int.ofNat u.rad⟩
-def Channels.zero : Channels := ⟨0,0,0⟩
-def accu (m : Nat) (x : Code) (y : Channels) : Channels :=
- ⟨Nat.add (Nat.mul m x.val.toNat) y.pos, Nat.add (Nat.mul m (Int.neg x.val).toNat) y.neg,
-  Nat.add (Nat.mul m x.rad.toNat) y.rad⟩
-theorem accu_ok {c : Context} {x : Code} {y : Channels} (m : Nat) (p : Can c x)
-    (q : Can c y.read) : Can c (accu m x y).read := by
- have rad : 0 ≤ x.rad := by
-  obtain ⟨f,h,_⟩ := p
-  exact Fits.nonnegative h
- have bal : (x.val.toNat:ℤ) - (-x.val).toNat = x.val := by omega
- have eq : (accu m x y).read = inc (mul m x) y.read := by
-  unfold inc mul Channels.read
-  rw [abs_of_nonneg (Int.natCast_nonneg m)]
-  congr 1
-  ·change (↑(m*x.val.toNat+y.pos):ℤ) - ↑(m*(-x.val).toNat+y.neg) =
-    ↑m*x.val + (↑y.pos-↑y.neg)
-   push_cast
-   rw [show (m:ℤ)*x.val = (m:ℤ)*(↑x.val.toNat-↑(-x.val).toNat) from congrArg ((m:ℤ)*·) bal.symm]
-   ring
-  ·change (↑(m*x.rad.toNat+y.rad):ℤ) = ↑m*x.rad + ↑y.rad
-   rw [Nat.cast_add,Nat.cast_mul,Int.toNat_of_nonneg rad]
- rw [eq]
- exact combine m p q
 /-- The low eleven bits in a slot select a hypothesis and projection.
 The remaining bits give the multiplier. The soundness proof works for
 every packet and does not assume any property of the encoding. -/
-noncomputable def rowAt (g : Store) (i : Nat) : Code :=
- Nat.casesOn (motive := fun _ => Code) i (row (project false (g 0)))
-  (fun j => row (project (Nat.beq (Nat.mod (Nat.succ j) 2) 1) (g (Nat.shiftRight (Nat.succ j) 1))))
-theorem rowAt_ok {c : Context} {g : Store} (h : known c g) (i : Nat) :
-    Can c (rowAt g i) := by
- cases i <;> exact extract (h _) _
+def uq0 (g : Store) (bits packet i : Nat) : Code :=
+ let z := packet >>> (i * bits)
+ let a := (z % (1 <<< bits)) / 2048
+ mul (Int.ofNat a) (row (project (Nat.beq (z % 2) 1) (g (z / 2 % 1024))))
 
-noncomputable def payment (g : Store) (bits n packet : Nat) : Channels :=
- Nat.rec (motive := fun _ => Channels) Channels.zero
-  (fun i acc =>
-   let z := Nat.shiftRight packet (Nat.mul i bits)
-   accu (Nat.shiftRight (Nat.mod z (Nat.shiftLeft 1 bits)) 11) (rowAt g (Nat.mod z 2048)) acc) n
+noncomputable def payment (g : Store) (bits n packet : Nat) : Code :=
+ Nat.rec (motive := fun _ => Code) (atom 0)
+  (fun i acc => inc (uq0 g bits packet i) acc) n
 
 theorem nonpos {c : Context} {g : Store} (h : known c g) (b n k : Nat) :
- Can c (payment g b n k).read := by
+ Can c (payment g b n k) := by
  induction n with
  | zero => exact zero_ok _
  | succ n ih =>
-   let z := Nat.shiftRight k (Nat.mul n b)
-   exact accu_ok (Nat.shiftRight (Nat.mod z (Nat.shiftLeft 1 b)) 11) (rowAt_ok h (Nat.mod z 2048)) ih
+   change Can c (inc (uq0 g b k n) (payment g b n k))
+   unfold uq0
+   exact combine _ (extract (h _) _) ih
 inductive Proof where
  | step (i : Nat) (l r : Proof)
  | sum (bits n k : Nat)
@@ -285,7 +252,7 @@ theorem u1y {c : Context} {initial g : Store}
  ·exact h₀ (i-512)
 
 noncomputable def valid (initial g : Store) : Proof → Bool
- | .sum b n k => over (payment (uqs initial g) b n k).read
+ | .sum b n k => over (payment (uqs initial g) b n k)
  | .step i p q => valid initial (follow g i false) p && valid initial (follow g i true) q
 
 theorem impossible {c : Context} {initial g : Store} (h₀ : known c initial)

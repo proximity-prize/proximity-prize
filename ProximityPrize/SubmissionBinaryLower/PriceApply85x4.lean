@@ -1,11 +1,18 @@
+import ProximityPrize.SubmissionBinaryLower.PriceBlock85x11
+import ProximityPrize.SubmissionBinaryLower.PriceBlock85x13
+import ProximityPrize.SubmissionBinaryLower.PriceBlock85x14
+import ProximityPrize.SubmissionBinaryLower.PriceBlock85x15
+import ProximityPrize.SubmissionBinaryLower.PriceBlock85x16
+import ProximityPrize.SubmissionBinaryLower.PriceBlock85x17
+import ProximityPrize.SubmissionBinaryLower.PriceBlock85x18
+import ProximityPrize.SubmissionBinaryLower.PriceBlock85x19
+import ProximityPrize.SubmissionBinaryLower.PriceBlock85x20
+import ProximityPrize.SubmissionBinaryLower.PriceBlock85x4
+import ProximityPrize.SubmissionBinaryLower.PriceBlock85x5
 import ProximityPrize.SubmissionBinaryLower.EvenStation74
 import ProximityPrize.SubmissionBinaryLower.Geo74
 import ProximityPrize.SubmissionBinaryLower.Price72
 import ProximityPrize.SubmissionBinaryLower.PriceAtom85
-import ProximityPrize.SubmissionBinaryLower.PriceBlock85x17
-import ProximityPrize.SubmissionBinaryLower.PriceBlock85x14
-import ProximityPrize.SubmissionBinaryLower.PriceBlock85x4
-import ProximityPrize.SubmissionBinaryLower.PriceBlock85x5
 import ProximityPrize.SubmissionBinaryLower.PriceLift85x0
 import ProximityPrize.SubmissionBinaryLower.PriceLift85x1
 import ProximityPrize.SubmissionBinaryLower.PriceLift85x10
@@ -25,6 +32,7 @@ namespace ProximityPrize.SubmissionBinaryLower.ucl
 open ube ube.ubf BetaKernel.Table uga.Frame
 set_option maxRecDepth 16000
 set_option maxHeartbeats 90000000
+private theorem shift76 (d:Line53) (g:ℤ): d.total g 0 0 = d.total g 0 (2*0+0):=by norm_num
 theorem stf512 {x:ℕ→ℚ} {z back:ℚ} (geo:Geo74 x) (gate:StableGuard63 x z)
  (b:Plain53 x z)
  (ri:ufj x) (le:lossE x)
@@ -71,12 +79,12 @@ theorem stf512 {x:ℕ→ℚ} {z back:ℚ} (geo:Geo74 x) (gate:StableGuard63 x z)
  have a348:=udh q b.n0
  have a349:=ueh q b.n1
  have a350:=udt q b.n3
- have a500:=uAwc q (by simpa only [q,mul_zero,add_zero] using prices)
- have a516:=uAwf q (by simpa only [q,mul_zero,add_zero] using prices)
- have a783:=uCLd q (by simpa only [q,mul_zero,add_zero] using prices)
- have a837:=uAyY q (by simpa only [q,mul_zero,add_zero] using prices)
- have a861:=uAgS q (by simpa only [q,mul_zero,add_zero] using prices)
- have a905:=uAyw q (by simpa only [q,mul_zero,add_zero] using prices)
+ have a500:=uAwc q (by simpa only [q,shift76] using prices)
+ have a516:=uAwf q (by simpa only [q,shift76] using prices)
+ have a783:=uCLd q (by simpa only [q,shift76] using prices)
+ have a837:=uAyY q (by simpa only [q,shift76] using prices)
+ have a861:=uAgS q (by simpa only [q,shift76] using prices)
+ have a905:=uAyw q (by simpa only [q,shift76] using prices)
  have a994:=uww q geo.tr.2
  have a1010:=uws q geo.tr.1
  have a1011:=usA q geo.tr.2
@@ -89,54 +97,56 @@ theorem stf512 {x:ℕ→ℚ} {z back:ℚ} (geo:Geo74 x) (gate:StableGuard63 x z)
  constructor
  ·by_contra! bad
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
-  ·exact uB30 (z:=q) a19 a115 a118 a127 a174 a175 a215 (ugS q bad) a294 a300 a302 a320 (ubz q pos) a331 a341 a350 a500 a861 a905
-  ·exact uB31 (z:=q) a19 a115 a118 a127 a130 a174 a175 a215 (ugS q bad) a294 a300 a302 a320 a331 a341 a350 a500 a861 a905
+  ·exact uB30 (z:=q) a30 a337 (atom8 q gate.cross15) (LF6031 q (by simpa only [q,shift76] using prices)) a19 a115 a118 a127 a174 a175 a215 (ugS q bad) a294 a300 a302 a320 (ubz q pos) a331 a341 a350 a500 a861 a905
+  ·exact uB31 (z:=q) a30 a337 (atom8 q gate.cross15) (LF6031 q (by simpa only [q,shift76] using prices)) a19 a115 a118 a127 a130 a174 a175 a215 (ugS q bad) a294 a300 a302 a320 a331 a341 a350 a500 a861 a905
  ·by_contra! bad
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
   ·exact uB32 (z:=q) a20 a30 a118 a130 a174 a175 a215 (uf9 q bad) a294 a300 a302 a320 (ubz q pos) a330 a337 a348 a349 a516 a905 a1112 a1099 a1011
-  ·exact uB33 (z:=q) a20 a30 a115 a118 a122 a127 a130 a134 a174 a175 a215 (uf9 q bad) a293 a294 a300 a302 a320 a327 a330 a331 a332 a337 a341 a348 a349 a516 a905 a1085 a1112 a1013 a994
+  ·exact uB33 (z:=q) a18 (by change (-1)*q.dt≤0;norm_num[q]) (LF6024 q (by simpa only [q,shift76] using prices)) a20 a30 a115 a118 a122 a127 a130 a134 a174 a175 a215 (uf9 q bad) a293 a294 a300 a302 a320 a327 a330 a331 a332 a337 a341 a348 a349 a516 a905 a1085 a1112 a1013 a994
  ·by_contra! bad
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
   ·exact uB34 (z:=q) a13 (atom34 q bad) a115 a118 a127 a174 a175 a215 a294 a300 a302 a307 a320 (ubz q pos) a331 a341 a348 a350 a500 a783
   ·exact uB35 (z:=q) a13 (atom34 q bad) a115 a118 a127 a130 a134 a174 a175 a215 a294 a300 a302 a307 a320 a327 a341 a348 a350 a500 a783
  ·by_contra! bad
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
-  ·exact uB36 (z:=q) a20 a30 a115 a118 a127 a174 a175 a215 (ugA q bad) a294 a300 a302 a307 a320 (ubz q pos) a331 a500 a861 a905
-  ·exact uB37 (z:=q) a20 a30 a115 a118 a127 a130 a174 a215 (ugA q bad) a294 a300 a302 a307 a320 a331 a341 a500 a861 a905
+  ·exact uB36 (z:=q) a122 a330 a332 a130 a1013 a20 a30 a115 a118 a127 a174 a175 a215 (ugA q bad) a294 a300 a302 a307 a320 (ubz q pos) a331 a500 a861 a905
+  ·exact uB37 (z:=q) a175 (LF6024 q (by simpa only [q,shift76] using prices)) a293 a1112 a20 a30 a115 a118 a127 a130 a174 a215 (ugA q bad) a294 a300 a302 a307 a320 a331 a341 a500 a861 a905
  ·by_contra! bad
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
-  ·exact uB38 (z:=q) a11 a13 a30 a115 a118 a127 a174 a175 a215 (ugL q bad) a294 a300 a302 a307 a320 (ubz q pos) a331 a337 a348 a516 a905
-  ·exact uB39 (z:=q) a11 a13 a30 a115 a118 a127 a130 a174 a215 (ugL q bad) a294 a300 a302 a307 a320 a331 a337 a341 a348 a516 a905
+  ·exact uB38 (z:=q) a293 a1112 (atom12 q gate.cross3) a349 (atom11 q gate.crossFour73) a13 a30 a115 a118 a127 a174 a175 a215 (ugL q bad) a294 a300 a302 a307 a320 (ubz q pos) a331 a337 a348 a516 a905
+  ·exact uB39 (z:=q) (LF6024 q (by simpa only [q,shift76] using prices)) a293 a1112 (atom12 q gate.cross3) a349 (atom11 q gate.crossFour73) a13 a30 a115 a118 a127 a130 a174 a215 (ugL q bad) a294 a300 a302 a307 a320 a331 a337 a341 a348 a516 a905
  ·by_contra! bad
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
-  ·exact uB4A (z:=q) a13 a115 a118 a127 a174 a175 a215 (ugK q bad) a294 a300 a302 a307 a320 (ubz q pos) a331 a341 a348 a350 a500 a783
-  ·exact uB4B (z:=q) a13 a115 a118 a127 a130 a134 a174 a175 a215 (ugK q bad) a294 a300 a302 a307 a320 a327 a341 a348 a350 a500 a783
+  ·exact uB4A (z:=q) (atom12 q gate.cross3) a330 a130 a1010 a1011 a13 a115 a118 a127 a174 a175 a215 (ugK q bad) a294 a300 a302 a307 a320 (ubz q pos) a331 a341 a348 a350 a500 a783
+  ·exact uB4B (z:=q) (atom12 q gate.cross3) a905 a293 a30 a1112 a13 a115 a118 a127 a130 a134 a174 a175 a215 (ugK q bad) a294 a300 a302 a307 a320 a327 a341 a348 a350 a500 a783
  ·by_contra! bad
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
-  ·exact uB4C (z:=q) a13 a115 a118 a127 a174 a175 a215 (ugJ q bad) a294 a300 a302 a307 a320 (ubz q pos) a331 a341 a348 a350 a500 a783
-  ·exact uB4D (z:=q) a13 a115 a118 a127 a130 a134 a174 a175 a215 (ugJ q bad) a294 a300 a302 a307 a320 a327 a341 a348 a350 a500 a783
+  ·exact uB4C (z:=q) (atom12 q gate.cross3) a13 a115 a118 a127 a174 a175 a215 (ugJ q bad) a294 a300 a302 a307 a320 (ubz q pos) a331 a341 a348 a350 a500 a783
+  ·exact uB4D (z:=q) (atom12 q gate.cross3) a13 a115 a118 a127 a130 a134 a174 a175 a215 (ugJ q bad) a294 a300 a302 a307 a320 a327 a341 a348 a350 a500 a783
  ·by_contra! bad
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
-  ·exact uB4E (z:=q) a20 a115 a118 a127 a174 a175 a215 (ugC q bad) a294 a300 a302 a307 a320 (ubz q pos) a331 a341 a348 a500 a905
-  ·exact uB4F (z:=q) a20 a115 a118 a127 a130 a174 a175 a215 (ugC q bad) a294 a300 a302 a307 a320 a331 a341 a348 a500 a905
+  ·exact uB4E (z:=q) a337 (atom9 q gate.crossPlus73) (by change (-1)*q.dt≤0;norm_num[q]) (LF6031 q (by simpa only [q,shift76] using prices)) a30 a1112 a20 a115 a118 a127 a174 a175 a215 (ugC q bad) a294 a300 a302 a307 a320 (ubz q pos) a331 a341 a348 a500 a905
+  ·exact uB4F (z:=q) a337 (atom9 q gate.crossPlus73) (by change (-1)*q.dt≤0;norm_num[q]) (LF6031 q (by simpa only [q,shift76] using prices)) a293 a30 a1112 a20 a115 a118 a127 a130 a174 a175 a215 (ugC q bad) a294 a300 a302 a307 a320 a331 a341 a348 a500 a905
  ·by_contra! bad
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
-  ·exact uB4G (z:=q) a13 a30 a127 a130 a134 a174 a175 (ugE q bad) a294 a300 a302 (ukz q fee pos) a320 (ubz q pos) a327 a337 a348 a516 a783 a861 a905
-  ·exact uB4H (z:=q) a13 a30 a127 a134 a140 a174 a175 a215 (ugE q bad) a294 a300 a302 a320 a327 a333 a337 a348 a350 a516 a783 a837 a861
+  ·exact uB4G (z:=q) a349 a13 a30 a127 a130 a134 a174 a175 (ugE q bad) a294 a300 a302 (ukz q fee pos) a320 (ubz q pos) a327 a337 a348 a516 a783 a861 a905
+  ·exact uB4H (z:=q) a349 a905 a13 a30 a127 a134 a140 a174 a175 a215 (ugE q bad) a294 a300 a302 a320 a327 a333 a337 a348 a350 a516 a783 a837 a861
  ·by_contra! bad
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
-  ·exact uBta (z:=q) a19 a30 a127 a130 a134 a174 a175 (ugB q bad) a294 a300 a302 (ukz q fee pos) a320 (ubz q pos) a327 a337 a348 a350 a516 a905
-  ·exact uBtb (z:=q) a19 a30 a127 a130 a134 a140 a174 a175 a215 (ugB q bad) a294 a300 a302 a320 a327 a333 a337 a348 a350 a516 a905
+  ·exact uBta (z:=q) a349 a19 a30 a127 a130 a134 a174 a175 (ugB q bad) a294 a300 a302 (ukz q fee pos) a320 (ubz q pos) a327 a337 a348 a350 a516 a905
+  ·exact uBtb (z:=q) a349 a19 a30 a127 a130 a134 a140 a174 a175 a215 (ugB q bad) a294 a300 a302 a320 a327 a333 a337 a348 a350 a516 a905
  ·by_contra! bad
-  have badx6:=le_trans (add_le_add (le_refl _) (le_trans (le_max_left (x 6) (x 23)) (le_max_right (0:ℚ) _))) bad
+  have badx23:=le_trans (add_le_add (le_refl _) (le_trans (le_max_right (x 6) (x 23)) (le_max_right (0:ℚ) _))) (le_trans (add_le_add (le_refl _) (le_max_left _ _)) bad)
+  have bad75:=le_trans (add_le_add (le_refl _) (le_max_right _ _)) bad
+  have badx6:=le_trans (add_le_add (le_refl _) (le_trans (le_max_left (x 6) (x 23)) (le_max_right (0:ℚ) _))) (le_trans (add_le_add (le_refl _) (le_max_left _ _)) bad)
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
-  ·exact uB4I (z:=q) a18 a20 a30 a118 a130 a174 a175 a215 (uhR q badx6) a294 a300 a302 a307 a320 (ubz q pos) a330 a337 a341 a348 a349 a516 a905 a1112 a1010 a1111
-  ·exact uB4J (z:=q) a20 a30 a115 a118 a127 a130 a174 a215 (uhR q badx6) a293 a294 a300 a302 a320 a331 a337 a341 a348 a349 a516 a905 a1113
+  ·exact uB4I (z:=q) (LF5206 q (by simpa only [q,shift76] using spprices)) (by change (5242880+((-4)*q.x10+((-2)*q.x14+((-10)*q.x15+((-8)*q.x17+(q.x18+(11*q.x19+(2*q.x23+((-20)*q.x4+((-20)*q.x5+10*q.x6))))))))))≤0;dsimp only [q];linarith only [bad75,b.n3]) a18 a20 a30 a118 a130 a174 a175 a215 (uhRWide q b.n3 badx6) a294 a300 a302 a307 a320 (ubz q pos) a330 a337 a341 a348 a349 a516 a905 a1112 a1010 a1111
+  ·exact uB4J (z:=q) a18 (by change (5242880+((-4)*q.x10+((-2)*q.x14+((-10)*q.x15+((-8)*q.x17+(q.x18+(11*q.x19+(2*q.x23+((-20)*q.x4+((-20)*q.x5+10*q.x6))))))))))≤0;dsimp only [q];linarith only [bad75,b.n3]) (LF5206 q (by simpa only [q,shift76] using spprices)) (ulDWide q b.n3 badx23) a20 a30 a115 a118 a127 a130 a174 a215 (uhRWide q b.n3 badx6) a293 a294 a300 a302 a320 a331 a337 a341 a348 a349 a516 a905 a1113
  ·by_contra! bad
   obtain ⟨badL,badR⟩:=bad
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
-  ·exact uB4K (z:=q) a13 a30 a127 a130 a134 a174 a175 a215 (ugj q badL) a294 a300 a302 a307 a320 (ubz q pos) a327 a337 a348 a516 a783 a905
-  ·exact uB4L (z:=q) a13 a30 a127 a134 a140 a174 a175 a215 (ugj q badL) a294 a300 a302 a307 a320 a327 a333 a337 a348 a516 a783 a837 a905
+  ·exact uB4K (z:=q) a115 a118 a349 a13 a30 a127 a130 a134 a174 a175 a215 (ugj q badL) a294 a300 a302 a307 a320 (ubz q pos) a327 a337 a348 a516 a783 a905
+  ·exact uB4L (z:=q) a349 a13 a30 a127 a134 a140 a174 a175 a215 (ugj q badL) a294 a300 a302 a307 a320 a327 a333 a337 a348 a516 a783 a837 a905
 theorem uCYJ {x:ℕ→ℚ} {z ee db dt du ix sl back boost:ℚ} (geo:Geo74 x) (gate:StableGuard63 x z)
  (fit:Fits60 x z) (mv:Move48 x z ee db dt du ix sl back) (bound:du≤db) (boost0:0≤boost) (boostT:boost≤50*dt)
  (ri:ufj x) (le:lossE x)
@@ -199,8 +209,8 @@ theorem uCYJ {x:ℕ→ℚ} {z ee db dt du ix sl back boost:ℚ} (geo:Geo74 x) (g
  constructor
  ·by_contra! bad
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
-  ·exact uBuX (z:=q) a10 a19 a30 a115 a116 a126 a174 a175 a215 (ugD q bad) a301 a302 a305 a313 a320 (ubz q pos) a348 a349 a350 a837 a861
-  ·exact uBuY (z:=q) a10 a19 a30 a115 a116 a126 a127 a133 a174 a215 (ugD q bad) a293 a301 a302 a305 a313 a320 a327 a348 a349 a350 a837 a861
+  ·exact uBuX (z:=q) (atom11 q gate.crossFour73) (ue8 q r.r3) a130 a330 a332 (by change (1+(2*q.x13+((-1)*q.x8+(-1)*q.x9)))≤0;dsimp only [q];linarith only [mv.roof.ldeg]) a966 a10 a19 a30 a115 a116 a126 a174 a175 a215 (ugD q bad) a301 a302 a305 a313 a320 (ubz q pos) a348 a349 a350 a837 a861
+  ·exact uBuY (z:=q) (ue8 q r.r3) (ud8 q r.r0) a341 (LF6141 q prices) a175 (by change (q.x13+((-1)*q.x15+(-2)*q.x16))≤0;dsimp only [q];linarith only [b.p13]) a130 a966 a998 (BF9001 q (by rcases geo.degrees.shifted with e|e;left;unfold terminalSmall.ut8 at e;linarith only[e];right;unfold terminalSmall.umR at e;linarith only[e])) a10 a19 a30 a115 a116 a126 a127 a133 a174 a215 (ugD q bad) a293 a301 a302 a305 a313 a320 a327 a348 a349 a350 a837 a861
  ·by_contra! bad
   exact uBuZ (z:=q) a19 a30 a115 a118 a127 a130 a174 a215 (ugb q bad) a294 a298 a302 a307 a320 a331 a341 a349 a350 a861
  ·intro hd ht hu hi
@@ -245,10 +255,10 @@ theorem uCYJ {x:ℕ→ℚ} {z ee db dt du ix sl back boost:ℚ} (geo:Geo74 x) (g
    have a762:=uAf8 q prices
    have a910:=uCL5 q prices
    by_contra! bad
-   obtain ⟨bad0,bad1,bad2,bad3,bad4,bad5,bad6,bad7⟩:=bad
+   obtain ⟨bad0,bad1,bad2,bad3,bad4,bad5,bad6,bad7,bad8,bad9,bad10,bad11⟩:=bad
    rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
-   ·exact uBuc (z:=q) (atom6 q bad6) a17 a30 a115 a117 a118 a125 a174 a215 a285 a295 a296 a306 a307 a311 a320 (ubz q pos) a331 a337 a341 a348 a349 a443 a680 a762 a910
-   ·exact uBud (z:=q) (atom6 q bad6) a17 a30 a115 a117 a118 a125 a133 a174 a215 a285 a295 a296 a306 a307 a311 a320 a327 a331 a337 a341 a348 a349 a443 a680 a762 a910
+   ·exact uBuc (z:=q) (ug9 q b.p12) (ueR q b.p17) (uiN q b.p16) (ujf q b.p13) (LF6024 q prices) (by change (3+(5*q.ix+((-2)*q.x1+(q.x12+2*q.x13))))≤0;dsimp only [q];linarith only [mv.roof.lphi]) (by change (1+(2*q.x13+((-1)*q.x8+(-1)*q.x9)))≤0;dsimp only [q];linarith only [mv.roof.ldeg]) (udt q b.n3) (atom3 q bad4) (LF6126 q prices) (uml q geo.tr.1) (uen q r.r4) (un3 q (by have v75:=band.mn;norm_num at v75;exact v75)) (udW q r.dn) (ufd q r.ha) (ufe q r.sn) (uAyw q prices) (by change (q.l+(-1)*q.x4)≤0;dsimp only [q];linarith only [lm]) (by change (-1)*q.g≤0;dsimp only [q];linarith only [gn]) (atom2 q bad3) (uej q band.cc) (atom7 q bad7) (uAvn q band) (atom6 q bad6) a17 a30 a115 a117 a118 a125 a174 a215 a285 a295 a296 a306 a307 a311 a320 (ubz q pos) a331 a337 a341 a348 a349 a443 a680 a762 a910
+   ·exact uBud (z:=q) (un3 q mn) (udt q b.n3) (LF6125 q prices) (LF6024 q prices) (atom3 q bad4) (LF6126 q prices) (uCEj q band) (uen q r.r4) (udW q r.dn) (ufd q r.ha) (ufe q r.sn) (uAyw q prices) (by change (q.l+(-1)*q.x4)≤0;dsimp only [q];linarith only [lm]) (by change (-1)*q.g≤0;dsimp only [q];linarith only [gn]) (atom2 q bad3) (uej q band.cc) (atom7 q bad7) (uAvn q band) (atom6 q bad6) a17 a30 a115 a117 a118 a125 a133 a174 a215 a285 a295 a296 a306 a307 a311 a320 a327 a331 a337 a341 a348 a349 a443 a680 a762 a910
   ·let q:Site74:=⟨0,back,boost,0,cr,db,dt,du,g,ix,j,joint,l,0,sl,sr,0,(x 1),(x 10),(x 11),(x 12),(x 13),(x 14),(x 15),(x 16),(x 17),(x 18),(x 19),(x 8-z),(x 23),z,(x 4),(x 5),(x 6),(x 8),(x 9),xr⟩
    have mn:=band.mn
    norm_num at mn
@@ -281,7 +291,7 @@ theorem uCYJ {x:ℕ→ℚ} {z ee db dt du ix sl back boost:ℚ} (geo:Geo74 x) (g
    have a762:=uAf8 q prices
    have a861:=uAgS q prices
    by_contra! bad
-   exact uBue (z:=q) a10 a115 a118 a125 a130 a133 a174 a175 a215 (ugM q bad) a294 a301 a302 a306 a320 a327 a331 a337 a341 a348 a350 a443 a500 a762 a861
+   exact uBue (z:=q) (uen q r.r4) (uft q boost0) (uCL5 q prices) (by change ((-348200)+(q.x1+(3*q.x4+3*q.x5)))≤0;dsimp only [q];linarith only [fit.range]) (by have h:=prices ⟨0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0⟩ ⟨by decide,by decide,by decide,by constructor <;> intros <;> (have u:= ‹uba _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _›;norm_num [Line53.price,Line53.val];first | exact u.q.hc | done)⟩;norm_num [Line53.total] at h;change (-1)*q.cr≤0;dsimp only [q];linarith only [h]) (by change (q.l+(-1)*q.x4)≤0;dsimp only [q];linarith only [lm]) (by change (-1)*q.g≤0;dsimp only [q];linarith only [gn]) (atom17 q failB) a10 a115 a118 a125 a130 a133 a174 a175 a215 (ugM q bad) a294 a301 a302 a306 a320 a327 a331 a337 a341 a348 a350 a443 a500 a762 a861
 theorem stf64 {x:ℕ→ℚ} {z back:ℚ} (geo:Geo74 x) (gate:StableGuard63 x z)
  (b:Plain53 x z)
  (ri:ufj x) (le:lossE x)
@@ -328,59 +338,61 @@ theorem stf64 {x:ℕ→ℚ} {z back:ℚ} (geo:Geo74 x) (gate:StableGuard63 x z)
  have a348:=udh q b.n0
  have a349:=ueh q b.n1
  have a350:=udt q b.n3
- have a454:=uAwS q (by simpa only [q,mul_zero,add_zero] using prices)
- have a575:=uCJ2 q (by simpa only [q,mul_zero,add_zero] using prices) rfl
- have a718:=uAxg q (by simpa only [q,mul_zero,add_zero] using prices)
- have a787:=uCLh q (by simpa only [q,mul_zero,add_zero] using prices)
- have a844:=uCLv q (by simpa only [q,mul_zero,add_zero] using prices)
- have a865:=uAyg q (by simpa only [q,mul_zero,add_zero] using prices)
+ have a454:=uAwS q (by simpa only [q,shift76] using prices)
+ have a575:=uCJ2 q (by simpa only [q,shift76] using prices) rfl
+ have a718:=uAxg q (by simpa only [q,shift76] using prices)
+ have a787:=uCLh q (by simpa only [q,shift76] using prices)
+ have a844:=uCLv q (by simpa only [q,shift76] using prices)
+ have a865:=uAyg q (by simpa only [q,shift76] using prices)
  constructor
  ·by_contra! bad
   exact uB4M (z:=q) a19 a65 a115 a118 a127 a130 a143 a170 (ugS q bad) a293 a294 a300 a302 a307 a320 a331 a350 a454 a865
  ·by_contra! bad
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
-  ·exact uB4N (z:=q) a9 a65 a115 a118 a127 a130 a143 a159 a170 (uf9 q bad) a294 a300 a302 a307 a320 (ubz q pos) a331 a346 a348 a575 a718 a865
-  ·exact uB4O (z:=q) a9 a65 a115 a118 a127 a130 a143 a170 (uf9 q bad) a293 a294 a300 a302 a307 a320 a331 a337 a346 a348 a575 a718 a865
+  ·exact uB4N (z:=q) a20 a293 a337 a144 (ueC q b.p14) a844 (BF9015 q band) (BF9016 q band) a9 a65 a115 a118 a127 a130 a143 a159 a170 (uf9 q bad) a294 a300 a302 a307 a320 (ubz q pos) a331 a346 a348 a575 a718 a865
+  ·exact uB4O (z:=q) a144 a159 (ueC q b.p14) a844 a20 (BF9015 q band) (BF9016 q band) (BF9008 q band) a9 a65 a115 a118 a127 a130 a143 a170 (uf9 q bad) a293 a294 a300 a302 a307 a320 a331 a337 a346 a348 a575 a718 a865
  ·by_contra! bad
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
-  ·exact uB4P (z:=q) a13 (atom34 q bad) a65 a115 a118 a127 a130 a143 a170 a294 a300 a302 a307 a320 (ubz q pos) a331 a348 a350 a787 a844
-  ·exact uB4Q (z:=q) a13 (atom34 q bad) a65 a115 a118 a127 a130 a134 a143 a170 a293 a294 a300 a302 a307 a320 a327 a348 a350 a787 a844
+  ·exact uB4P (z:=q) a12 a144 a13 (atom34 q bad) a65 a115 a118 a127 a130 a143 a170 a294 a300 a302 a307 a320 (ubz q pos) a331 a348 a350 a787 a844
+  ·exact uB4Q (z:=q) a12 a13 (atom34 q bad) a65 a115 a118 a127 a130 a134 a143 a170 a293 a294 a300 a302 a307 a320 a327 a348 a350 a787 a844
  ·by_contra! bad
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
   ·exact uB4R (z:=q) a9 a20 a65 a115 a118 a127 a130 a143 a159 a170 (ugA q bad) a294 a300 a302 a307 a320 (ubz q pos) a331 a346 a575 a844 a865
   ·exact uB4S (z:=q) a9 a20 a65 a115 a118 a127 a130 a143 a170 (ugA q bad) a293 a294 a300 a302 a307 a320 a331 a337 a346 a575 a844 a865
  ·by_contra! bad
-  exact uB4T (z:=q) a11 a13 a65 a115 a118 a127 a130 a143 a170 (ugL q bad) a293 a294 a302 a307 a320 a331 a348 a718 a844 a865
+  exact uB4T (z:=q) a12 a787 (by change q.dt≤0;norm_num[q]) (ueC q b.p14) a349 (BF9015 q band) (BF9016 q band) (atom11 q gate.crossFour73) a13 a65 a115 a118 a127 a130 a143 a170 (ugL q bad) a293 a294 a302 a307 a320 a331 a348 a718 a844 a865
  ·by_contra! bad
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
-  ·exact uB4U (z:=q) a13 a65 a115 a118 a127 a130 a143 a170 (ugK q bad) a294 a300 a302 a307 a320 (ubz q pos) a331 a348 a350 a787 a844
-  ·exact uB4V (z:=q) a13 a65 a115 a118 a127 a130 a134 a143 a170 (ugK q bad) a293 a294 a300 a302 a307 a320 a327 a348 a350 a787 a844
+  ·exact uB4U (z:=q) a12 a293 a718 a865 a144 (LF6025 q (by simpa only [q,shift76] using prices)) (ueC q b.p14) (BF9015 q band) (BF9016 q band) (BF9017 q gate.crossEven75) a13 a65 a115 a118 a127 a130 a143 a170 (ugK q bad) a294 a300 a302 a307 a320 (ubz q pos) a331 a348 a350 a787 a844
+  ·exact uB4V (z:=q) a12 a331 a718 a865 (LF6025 q (by simpa only [q,shift76] using prices)) (ueC q b.p14) a144 (BF9001 q (by rcases geo.degrees.shifted with e|e;left;unfold terminalSmall.ut8 at e;linarith only[e];right;unfold terminalSmall.umR at e;linarith only[e])) (BF9015 q band) (BF9016 q band) (BF9017 q gate.crossEven75) a13 a65 a115 a118 a127 a130 a134 a143 a170 (ugK q bad) a293 a294 a300 a302 a307 a320 a327 a348 a350 a787 a844
  ·by_contra! bad
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
-  ·exact uB4W (z:=q) a13 a65 a115 a118 a127 a130 a143 a170 (ugJ q bad) a294 a300 a302 a307 a320 (ubz q pos) a331 a348 a350 a787 a844
-  ·exact uB4X (z:=q) a13 a65 a115 a118 a127 a130 a134 a143 a170 (ugJ q bad) a293 a294 a300 a302 a307 a320 a327 a348 a350 a787 a844
+  ·exact uB4W (z:=q) a12 (LF6025 q (by simpa only [q,shift76] using prices)) a293 a718 a865 (BF9015 q band) (BF9016 q band) (BF9017 q gate.crossEven75) a13 a65 a115 a118 a127 a130 a143 a170 (ugJ q bad) a294 a300 a302 a307 a320 (ubz q pos) a331 a348 a350 a787 a844
+  ·exact uB4X (z:=q) a12 (LF6025 q (by simpa only [q,shift76] using prices)) a331 a718 a865 (BF9015 q band) (BF9016 q band) (BF9017 q gate.crossEven75) a13 a65 a115 a118 a127 a130 a134 a143 a170 (ugJ q bad) a293 a294 a300 a302 a307 a320 a327 a348 a350 a787 a844
  ·by_contra! bad
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
-  ·exact uB4Y (z:=q) a19 a20 a65 a115 a118 a127 a143 a144 a170 (ugC q bad) a294 a300 a302 a307 a320 (ubz q pos) a331 a844 a865
-  ·exact uB4Z (z:=q) a19 a20 a65 a115 a118 a127 a130 a143 a170 (ugC q bad) a293 a294 a300 a302 a307 a320 a331 a844 a865
+  ·exact uB4Y (z:=q) a130 a293 a348 (ueC q b.p14) (BF9015 q band) (BF9016 q band) a19 a20 a65 a115 a118 a127 a143 a144 a170 (ugC q bad) a294 a300 a302 a307 a320 (ubz q pos) a331 a844 a865
+  ·exact uB4Z (z:=q) a348 (ueC q b.p14) (BF9015 q band) (BF9016 q band) a19 a20 a65 a115 a118 a127 a130 a143 a170 (ugC q bad) a293 a294 a300 a302 a307 a320 a331 a844 a865
  ·by_contra! bad
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
   ·exact uB4a (z:=q) a12 a13 a65 a127 a130 a134 a143 a144 (ugE q bad) a294 a302 (ukz q fee pos) a320 (ubz q pos) a327 a348 a350 a718 a844 a865
   ·exact uB4b (z:=q) a12 a13 a65 a127 a130 a134 a140 a143 a144 a170 (ugE q bad) a294 a302 a320 a327 a333 a348 a350 a718 a844 a865
  ·by_contra! bad
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
-  ·exact uBtd (z:=q) a19 a65 a115 a118 a127 a143 a144 a170 (ugB q bad) a294 a300 a302 a320 (ubz q pos) a331 a350 a718 a844 a865
-  ·exact uBte (z:=q) a19 a65 a115 a118 a127 a130 a134 a143 a144 a170 (ugB q bad) a294 a300 a302 a320 a327 a350 a718 a844 a865
+  ·exact uBtd (z:=q) a12 a130 a134 a327 (uqA q b.hz) a348 a454 a293 (BF9019 q band) a19 a65 a115 a118 a127 a143 a144 a170 (ugB q bad) a294 a300 a302 a320 (ubz q pos) a331 a350 a718 a844 a865
+  ·exact uBte (z:=q) (atom10 q gate.crossFour68) a140 a333 (uqA q b.hz) a348 a454 a293 (BF9019 q band) a19 a65 a115 a118 a127 a130 a134 a143 a144 a170 (ugB q bad) a294 a300 a302 a320 a327 a350 a718 a844 a865
  ·by_contra! bad
-  have badx6:=le_trans (add_le_add (le_refl _) (le_trans (le_max_left (x 6) (x 23)) (le_max_right (0:ℚ) _))) bad
+  have badx23:=le_trans (add_le_add (le_refl _) (le_trans (le_max_right (x 6) (x 23)) (le_max_right (0:ℚ) _))) (le_trans (add_le_add (le_refl _) (le_max_left _ _)) bad)
+  have bad75:=le_trans (add_le_add (le_refl _) (le_max_right _ _)) bad
+  have badx6:=le_trans (add_le_add (le_refl _) (le_trans (le_max_left (x 6) (x 23)) (le_max_right (0:ℚ) _))) (le_trans (add_le_add (le_refl _) (le_max_left _ _)) bad)
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
-  ·exact uB4c (z:=q) a9 a20 a65 a115 a118 a127 a143 a144 a159 a170 (uhR q badx6) a294 a300 a302 a320 (ubz q pos) a331 a346 a348 a349 a575 a718
-  ·exact uB4d (z:=q) a9 a20 a65 a115 a118 a127 a130 a143 a170 (uhR q badx6) a293 a294 a300 a302 a320 a331 a337 a346 a348 a349 a575 a718
+  ·exact uB4c (z:=q) (ulDWide q b.n3 badx23) a130 a293 (by change (5242880+((-4)*q.x10+((-2)*q.x14+((-10)*q.x15+((-8)*q.x17+(q.x18+(11*q.x19+(2*q.x23+((-20)*q.x4+((-20)*q.x5+10*q.x6))))))))))≤0;dsimp only [q];linarith only [bad75,b.n3]) (by change (-1)*q.dt≤0;norm_num[q]) (LF5207 q (by simpa only [q,shift76] using spprices)) a9 a20 a65 a115 a118 a127 a143 a144 a159 a170 (uhRWide q b.n3 badx6) a294 a300 a302 a320 (ubz q pos) a331 a346 a348 a349 a575 a718
+  ·exact uB4d (z:=q) (ulDWide q b.n3 badx23) (ueC q b.p14) (by change (5242880+((-4)*q.x10+((-2)*q.x14+((-10)*q.x15+((-8)*q.x17+(q.x18+(11*q.x19+(2*q.x23+((-20)*q.x4+((-20)*q.x5+10*q.x6))))))))))≤0;dsimp only [q];linarith only [bad75,b.n3]) (by change (-1)*q.dt≤0;norm_num[q]) (LF5207 q (by simpa only [q,shift76] using spprices)) a9 a20 a65 a115 a118 a127 a130 a143 a170 (uhRWide q b.n3 badx6) a293 a294 a300 a302 a320 a331 a337 a346 a348 a349 a575 a718
  ·by_contra! bad
   obtain ⟨badL,badR⟩:=bad
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
-  ·exact uB4e (z:=q) a13 a65 a127 a130 a134 a143 a144 a170 (ugj q badL) a294 a300 a302 a320 (ubz q pos) a327 a348 a350 a718 a787 a844
-  ·exact uB4f (z:=q) a13 a65 a127 a130 a134 a140 a143 a144 a170 (ugj q badL) a294 a300 a302 a320 a327 a333 a348 a350 a718 a787 a844
+  ·exact uB4e (z:=q) a12 a331 a13 a65 a127 a130 a134 a143 a144 a170 (ugj q badL) a294 a300 a302 a320 (ubz q pos) a327 a348 a350 a718 a787 a844
+  ·exact uB4f (z:=q) a12 a13 a65 a127 a130 a134 a140 a143 a144 a170 (ugj q badL) a294 a300 a302 a320 a327 a333 a348 a350 a718 a787 a844
 theorem movf64 {x:ℕ→ℚ} {z ee db dt du ix sl back boost:ℚ} (geo:Geo74 x) (gate:StableGuard63 x z)
  (fit:Fits60 x z) (mv:Move48 x z ee db dt du ix sl back) (bound:du≤db) (boost0:0≤boost) (boostT:boost≤50*dt)
  (ri:ufj x) (le:lossE x)
@@ -441,17 +453,17 @@ theorem movf64 {x:ℕ→ℚ} {z ee db dt du ix sl back boost:ℚ} (geo:Geo74 x) 
  constructor
  ·by_contra! bad
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
-  ·exact uBuf (z:=q) a10 a65 a115 a117 a126 a143 a144 a159 a170 (ugD q bad) a301 a302 a305 a313 a320 (ubz q pos) a348 a349 a350 a576 a733 a865
-  ·exact uBug (z:=q) a10 a65 a115 a117 a125 a126 a133 a143 a170 (ugD q bad) a293 a301 a302 a305 a313 a320 a327 a337 a348 a349 a350 a576 a733 a865
+  ·exact uBuf (z:=q) (LF6009 q prices) a19 (LF5238 q prices) a10 a65 a115 a117 a126 a143 a144 a159 a170 (ugD q bad) a301 a302 a305 a313 a320 (ubz q pos) a348 a349 a350 a576 a733 a865
+  ·exact uBug (z:=q) (LF6009 q prices) a19 a341 (LF5238 q prices) a10 a65 a115 a117 a125 a126 a133 a143 a170 (ugD q bad) a293 a301 a302 a305 a313 a320 a327 a337 a348 a349 a350 a576 a733 a865
  ·by_contra! bad
-  exact uBuh (z:=q) a8 a19 a65 a115 a118 a127 a130 a143 a170 (ugb q bad) a293 a294 a298 a302 a320 a331 a337 a349 a350 a733 a865
+  exact uBuh (z:=q) a307 a341 a8 a19 a65 a115 a118 a127 a130 a143 a170 (ugb q bad) a293 a294 a298 a302 a320 a331 a337 a349 a350 a733 a865
  ·intro hd ht hu hi
   by_contra bad0
   obtain ⟨h1,h2⟩:=not_or.mp bad0
   have bad:=And.intro (lt_of_not_ge h1) ((not_and_or.mp h2).imp (fun h=>lt_of_not_ge h) (fun h=>(not_and_or.mp h).imp (fun y=>lt_of_not_ge y) (fun y=>lt_of_not_ge y)))
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
-  ·exact uBui (z:=q) a65 a115 a118 a127 a130 a143 a170 a293 a294 a297 a298 a302 a307 (ukz q fee pos) a320 (ubz q pos) a331 a337 a346 a349 a350 a461 a718 a865 a896 (uhm q ⟨ht,bad⟩)
-  ·exact uBuj (z:=q) a65 a115 a118 a127 a130 a170 a293 a294 a297 a298 a302 a307 a320 a331 a337 a341 a346 a349 a350 a461 a718 a865 a896 (uhm q ⟨ht,bad⟩)
+  ·exact uBui (z:=q) (LF6009 q prices) (LF6010 q prices) (BF9008 q band) (BF9009 q band) (uCL7 q prices) (LF5239 q prices) a65 a115 a118 a127 a130 a143 a170 a293 a294 a297 a298 a302 a307 (ukz q fee pos) a320 (ubz q pos) a331 a337 a346 a349 a350 a461 a718 a865 a896 (uhm q ⟨ht,bad⟩)
+  ·exact uBuj (z:=q) (LF6009 q prices) (LF6010 q prices) (BF9008 q band) (BF9009 q band) a143 (uCL7 q prices) (LF5239 q prices) a65 a115 a118 a127 a130 a170 a293 a294 a297 a298 a302 a307 a320 a331 a337 a341 a346 a349 a350 a461 a718 a865 a896 (uhm q ⟨ht,bad⟩)
  ·intro j l g jn jt jo ln lm gn gm failB
   constructor
   ·let q:Site74:=⟨0,back,boost,0,cr,db,dt,du,g,ix,j,joint,l,0,sl,sr,0,(x 1),(x 10),(x 11),(x 12),(x 13),(x 14),(x 15),(x 16),(x 17),(x 18),(x 19),(x 8-z),(x 23),z,(x 4),(x 5),(x 6),(x 8),(x 9),xr⟩
@@ -489,10 +501,10 @@ theorem movf64 {x:ℕ→ℚ} {z ee db dt du ix sl back boost:ℚ} (geo:Geo74 x) 
    have a896:=uAys q prices
    have a930:=uCL7 q prices
    by_contra! bad
-   obtain ⟨bad0,bad1,bad2,bad3,bad4,bad5,bad6,bad7⟩:=bad
+   obtain ⟨bad0,bad1,bad2,bad3,bad4,bad5,bad6,bad7,bad8,bad9,bad10,bad11⟩:=bad
    rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
-   ·exact uBuk (z:=q) (atom2 q bad3) (atom7 q bad7) a17 a65 a115 a117 a118 a126 a143 a170 a285 a293 a294 a295 a296 a306 a312 a320 (ubz q pos) a337 a348 a350 a461 a896 a930
-   ·exact uBul (z:=q) (atom2 q bad3) (atom7 q bad7) a17 a65 a115 a117 a125 a126 a133 a170 a285 a293 a294 a295 a296 a305 a306 a312 a313 a320 a327 a337 a341 a348 a350 a461 a896 a930
+   ·exact uBuk (z:=q) (uph q mn) a305 a313 (by change (q.x11+((-2)*q.x14+((-2)*q.x15+((-2)*q.x16+((-1)*q.x17+q.x18)))))≤0;dsimp only [q];linarith only [b.p16]) (LF6251 q prices) a341 (atom0 q bad5) (atom1 q bad1) (uAxg q prices) (by change (-1)*q.g≤0;dsimp only [q];linarith only [gn]) (ueh q b.n1) a125 a133 (uf5 q r.tn) a327 (atom3 q bad4) (ueR q b.p17) (BF9002 q geo.tr.1) (BF9003 q geo.tr.2) (BF9008 q band) (BF9019 q band) (atom6 q bad6) (uAyg q prices) (LF5240 q prices) (atom2 q bad3) (atom7 q bad7) a17 a65 a115 a117 a118 a126 a143 a170 a285 a293 a294 a295 a296 a306 a312 a320 (ubz q pos) a337 a348 a350 a461 a896 a930
+   ·exact uBul (z:=q) (atom4817 q failB) (atom4818 q bad8) (uf5 q r.tn) (ueh q b.n1) (uAxg q prices) a143 (atom6 q bad6) (uAyg q prices) (LF5240 q prices) (atom2 q bad3) (atom7 q bad7) a17 a65 a115 a117 a125 a126 a133 a170 a285 a293 a294 a295 a296 a305 a306 a312 a313 a320 a327 a337 a341 a348 a350 a461 a896 a930
   ·let q:Site74:=⟨0,back,boost,0,cr,db,dt,du,g,ix,j,joint,l,0,sl,sr,0,(x 1),(x 10),(x 11),(x 12),(x 13),(x 14),(x 15),(x 16),(x 17),(x 18),(x 19),(x 8-z),(x 23),z,(x 4),(x 5),(x 6),(x 8),(x 9),xr⟩
    have mn:=band.mn
    norm_num at mn
@@ -534,8 +546,8 @@ theorem movf64 {x:ℕ→ℚ} {z ee db dt du ix sl back boost:ℚ} (geo:Geo74 x) 
    have a579:=uCJ6 q prices
    by_contra! bad
    rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
-   ·exact uBum (z:=q) a8 a17 a43 a65 a115 a117 a126 a143 a144 a159 a170 (ugM q bad) a285 a294 a299 a301 a302 a303 a305 a307 a312 a313 a320 (ubz q pos) a348 a454 a579
-   ·exact uBun (z:=q) a8 a17 a43 a65 a115 a117 a125 a126 a133 a143 a170 (ugM q bad) a285 a293 a294 a299 a301 a302 a303 a305 a307 a312 a313 a320 a327 a337 a348 a454 a579
+   ·exact uBum (z:=q) a293 (uAyg q prices) (uCL7 q prices) (by change ((-348200)+(q.x1+(3*q.x4+3*q.x5)))≤0;dsimp only [q];linarith only [fit.range]) (LF5240 q prices) (by change (-1)*q.j≤0;dsimp only [q];linarith only [jn]) a8 a17 a43 a65 a115 a117 a126 a143 a144 a159 a170 (ugM q bad) a285 a294 a299 a301 a302 a303 a305 a307 a312 a313 a320 (ubz q pos) a348 a454 a579
+   ·exact uBun (z:=q) (udr q b.p10) (ud3 q b.p8) (uAyg q prices) (uCL7 q prices) (by change ((-348200)+(q.x1+(3*q.x4+3*q.x5)))≤0;dsimp only [q];linarith only [fit.range]) (uCLv q prices) (LF5240 q prices) (by change (-1)*q.j≤0;dsimp only [q];linarith only [jn]) a8 a17 a43 a65 a115 a117 a125 a126 a133 a143 a170 (ugM q bad) a285 a293 a294 a299 a301 a302 a303 a305 a307 a312 a313 a320 a327 a337 a348 a454 a579
 theorem uDfX {x:ℕ→ℚ} {z back:ℚ} (geo:Geo74 x) (gate:StableGuard63 x z)
  (b:Plain53 x z)
  (ri:ufj x) (le:lossE x)
@@ -585,11 +597,11 @@ theorem uDfX {x:ℕ→ℚ} {z back:ℚ} (geo:Geo74 x) (gate:StableGuard63 x z)
  have a348:=udh q b.n0
  have a349:=ueh q b.n1
  have a350:=udt q b.n3
- have a389:=give43 q (by simpa only [q,mul_zero,add_zero] using prices)
- have a399:=give53 q (by simpa only [q,mul_zero,add_zero] using prices)
- have a435:=give89 q (by simpa only [q,mul_zero,add_zero] using duo)
- have a740:=uAf6 q (by simpa only [q,mul_zero,add_zero] using prices)
- have a951:=uwz q (by simpa only [q,mul_zero,add_zero] using prices)
+ have a389:=give43 q (by simpa only [q,shift76] using prices)
+ have a399:=give53 q (by simpa only [q,shift76] using prices)
+ have a435:=give89 q (by simpa only [q,shift76] using duo)
+ have a740:=uAf6 q (by simpa only [q,shift76] using prices)
+ have a951:=uwz q (by simpa only [q,shift76] using prices)
  constructor
  ·by_contra! bad
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
@@ -597,20 +609,20 @@ theorem uDfX {x:ℕ→ℚ} {z back:ℚ} (geo:Geo74 x) (gate:StableGuard63 x z)
   ·exact uAdY (z:=q) a19 a115 a118 a127 a130 a134 a189 a190 (ugS q bad) (ujQ q gFee neg) a294 a302 a307 a320 a327 a341 a348 a350 a389 a951
  ·by_contra! bad
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
-  ·exact uB4g (z:=q) a20 a30 a115 a118 a127 a189 a190 a227 (uf9 q bad) (ujP q gFee pos) a294 a300 a302 a320 (ubz q pos) a331 a341 a348 a435 a951
-  ·exact uB4h (z:=q) a20 a30 a115 a118 a127 a130 a189 a190 a227 (uf9 q bad) (ujQ q gFee neg) a294 a300 a302 a320 a331 a341 a348 a435 a951
+  ·exact uB4g (z:=q) a298 (LF5208 q (by simpa only [q,shift76] using duo)) (LF5209 q (by simpa only [q,shift76] using duo)) a20 a30 a115 a118 a127 a189 a190 a227 (uf9 q bad) (ujP q gFee pos) a294 a300 a302 a320 (ubz q pos) a331 a341 a348 a435 a951
+  ·exact uB4h (z:=q) a298 (LF5208 q (by simpa only [q,shift76] using duo)) (LF5209 q (by simpa only [q,shift76] using duo)) a20 a30 a115 a118 a127 a130 a189 a190 a227 (uf9 q bad) (ujQ q gFee neg) a294 a300 a302 a320 a331 a341 a348 a435 a951
  ·by_contra! bad
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
   ·exact uAdZ (z:=q) a13 a30 (atom34 q bad) a115 a118 a127 a189 a190 (ujP q gFee pos) a294 a300 a302 a320 (ubz q pos) a331 a337 a341 a348 a350 a740 a951
   ·exact uAda (z:=q) a13 a30 (atom34 q bad) a115 a118 a127 a130 a134 a189 a190 (ujQ q gFee neg) a294 a300 a302 a320 a327 a337 a341 a348 a350 a740 a951
  ·by_contra! bad
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
-  ·exact uB4i (z:=q) a18 a30 a115 a118 a127 a189 a190 a227 (ugA q bad) (ujP q gFee pos) a294 a298 a302 a320 (ubz q pos) a331 a341 a348 a435 a951
-  ·exact uB4j (z:=q) a18 a30 a115 a118 a127 a130 a189 a190 a227 (ugA q bad) (ujQ q gFee neg) a294 a298 a302 a320 a331 a341 a348 a435 a951
+  ·exact uB4i (z:=q) (LF5208 q (by simpa only [q,shift76] using duo)) (LF5209 q (by simpa only [q,shift76] using duo)) a18 a30 a115 a118 a127 a189 a190 a227 (ugA q bad) (ujP q gFee pos) a294 a298 a302 a320 (ubz q pos) a331 a341 a348 a435 a951
+  ·exact uB4j (z:=q) (LF5208 q (by simpa only [q,shift76] using duo)) (LF5209 q (by simpa only [q,shift76] using duo)) a18 a30 a115 a118 a127 a130 a189 a190 a227 (ugA q bad) (ujQ q gFee neg) a294 a298 a302 a320 a331 a341 a348 a435 a951
  ·by_contra! bad
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
-  ·exact uB4k (z:=q) a11 a13 a30 a115 a118 a127 a189 a190 a227 (ujP q gFee pos) (ugL q bad) a294 a300 a302 a320 (ubz q pos) a331 a341 a348 a435 a951
-  ·exact uB4l (z:=q) a11 a13 a30 a115 a118 a127 a130 a189 a190 a227 (ujQ q gFee neg) (ugL q bad) a294 a300 a302 a320 a331 a341 a348 a435 a951
+  ·exact uB4k (z:=q) (atom12 q gate.cross3) a298 (LF5208 q (by simpa only [q,shift76] using duo)) (LF5209 q (by simpa only [q,shift76] using duo)) (atom11 q gate.crossFour73) a13 a30 a115 a118 a127 a189 a190 a227 (ujP q gFee pos) (ugL q bad) a294 a300 a302 a320 (ubz q pos) a331 a341 a348 a435 a951
+  ·exact uB4l (z:=q) (atom12 q gate.cross3) a298 (LF5208 q (by simpa only [q,shift76] using duo)) (LF5209 q (by simpa only [q,shift76] using duo)) (atom11 q gate.crossFour73) a13 a30 a115 a118 a127 a130 a189 a190 a227 (ujQ q gFee neg) (ugL q bad) a294 a300 a302 a320 a331 a341 a348 a435 a951
  ·by_contra! bad
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
   ·exact uAdb (z:=q) a13 a30 a115 a118 a127 a189 a190 (ujP q gFee pos) (ugK q bad) a294 a300 a302 a320 (ubz q pos) a331 a337 a341 a348 a350 a740 a951
@@ -621,26 +633,28 @@ theorem uDfX {x:ℕ→ℚ} {z back:ℚ} (geo:Geo74 x) (gate:StableGuard63 x z)
   ·exact uAde (z:=q) a13 a30 a115 a118 a127 a130 a134 a189 a190 (ugJ q bad) (ujQ q gFee neg) a294 a300 a302 a320 a327 a337 a341 a348 a350 a740 a951
  ·by_contra! bad
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
-  ·exact uB4m (z:=q) a20 a30 a115 a118 a127 a189 a190 a227 (ujP q gFee pos) (ugC q bad) a294 a298 a302 a320 (ubz q pos) a331 a341 a348 a435 a951
-  ·exact uB4n (z:=q) a20 a30 a115 a118 a127 a130 a134 a189 a190 a227 (ujQ q gFee neg) (ugC q bad) a294 a298 a302 a320 a327 a341 a348 a435 a951
+  ·exact uB4m (z:=q) a18 (LF5208 q (by simpa only [q,shift76] using duo)) (LF5209 q (by simpa only [q,shift76] using duo)) a20 a30 a115 a118 a127 a189 a190 a227 (ujP q gFee pos) (ugC q bad) a294 a298 a302 a320 (ubz q pos) a331 a341 a348 a435 a951
+  ·exact uB4n (z:=q) a18 (LF5208 q (by simpa only [q,shift76] using duo)) (LF5209 q (by simpa only [q,shift76] using duo)) a20 a30 a115 a118 a127 a130 a134 a189 a190 a227 (ujQ q gFee neg) (ugC q bad) a294 a298 a302 a320 a327 a341 a348 a435 a951
  ·by_contra! bad
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
-  ·exact uB4o (z:=q) a13 a30 a127 a130 a134 a189 a190 a227 (ujP q gFee pos) (ugE q bad) a294 a300 a302 a307 a320 (ubz q pos) a327 a348 a350 a435 a951
-  ·exact uB4p (z:=q) a13 a30 a127 a130 a134 a140 a189 a190 a227 (ujQ q gFee neg) (ugE q bad) a294 a300 a302 a307 a320 a327 a333 a348 a350 a435 a951
+  ·exact uB4o (z:=q) a337 a349 a740 (uAzG q (by simpa only [q,shift76] using prices)) (LF5209 q (by simpa only [q,shift76] using duo)) a13 a30 a127 a130 a134 a189 a190 a227 (ujP q gFee pos) (ugE q bad) a294 a300 a302 a307 a320 (ubz q pos) a327 a348 a350 a435 a951
+  ·exact uB4p (z:=q) a337 a740 (uAzG q (by simpa only [q,shift76] using prices)) (LF5208 q (by simpa only [q,shift76] using duo)) (LF5209 q (by simpa only [q,shift76] using duo)) a13 a30 a127 a130 a134 a140 a189 a190 a227 (ujQ q gFee neg) (ugE q bad) a294 a300 a302 a307 a320 a327 a333 a348 a350 a435 a951
  ·by_contra! bad
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
   ·exact uAte (z:=q) a19 a30 a115 a118 a127 a130 a134 a189 a190 (ujP q gFee pos) (ugB q bad) a294 a302 a320 a327 a348 a349 a350 a399 a951
   ·exact uAtf (z:=q) a19 a30 a127 a130 a134 a140 a189 a190 (ujQ q gFee neg) (ugB q bad) a294 a302 a320 a327 a333 a348 a349 a350 a399 a951
  ·by_contra! bad
-  have badx6:=le_trans (add_le_add (le_refl _) (le_trans (le_max_left (x 6) (x 23)) (le_max_right (0:ℚ) _))) bad
+  have badx23:=le_trans (add_le_add (le_refl _) (le_trans (le_max_right (x 6) (x 23)) (le_max_right (0:ℚ) _))) (le_trans (add_le_add (le_refl _) (le_max_left _ _)) bad)
+  have bad75:=le_trans (add_le_add (le_refl _) (le_max_right _ _)) bad
+  have badx6:=le_trans (add_le_add (le_refl _) (le_trans (le_max_left (x 6) (x 23)) (le_max_right (0:ℚ) _))) (le_trans (add_le_add (le_refl _) (le_max_left _ _)) bad)
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
-  ·exact uB4q (z:=q) a20 a30 a115 a118 a127 a189 a190 a227 (ujP q gFee pos) (uhR q badx6) a294 a300 a302 a320 (ubz q pos) a331 a348 a349 a435 a951
-  ·exact uB4r (z:=q) a20 a30 a115 a118 a127 a130 a189 a190 a227 (ujQ q gFee neg) (uhR q badx6) a294 a300 a302 a320 a331 a348 a349 a435 a951
+  ·exact uB4q (z:=q) a18 a298 a341 (uAzG q (by simpa only [q,shift76] using prices)) (LF5209 q (by simpa only [q,shift76] using duo)) (LF5210 q (by simpa only [q,shift76] using spduo)) (by change (5242880+((-4)*q.x10+((-2)*q.x14+((-10)*q.x15+((-8)*q.x17+(q.x18+(11*q.x19+(2*q.x23+((-20)*q.x4+((-20)*q.x5+10*q.x6))))))))))≤0;dsimp only [q];linarith only [bad75,b.n3]) a20 a30 a115 a118 a127 a189 a190 a227 (ujP q gFee pos) (uhRWide q b.n3 badx6) a294 a300 a302 a320 (ubz q pos) a331 a348 a349 a435 a951
+  ·exact uB4r (z:=q) a18 a298 a341 (uAzG q (by simpa only [q,shift76] using prices)) (LF5209 q (by simpa only [q,shift76] using duo)) (LF5210 q (by simpa only [q,shift76] using spduo)) (by change (5242880+((-4)*q.x10+((-2)*q.x14+((-10)*q.x15+((-8)*q.x17+(q.x18+(11*q.x19+(2*q.x23+((-20)*q.x4+((-20)*q.x5+10*q.x6))))))))))≤0;dsimp only [q];linarith only [bad75,b.n3]) a20 a30 a115 a118 a127 a130 a189 a190 a227 (ujQ q gFee neg) (uhRWide q b.n3 badx6) a294 a300 a302 a320 a331 a348 a349 a435 a951
  ·by_contra! bad
   obtain ⟨badL,badR⟩:=bad
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
-  ·exact uB4s (z:=q) a13 a30 a115 a118 a130 a189 a190 a227 (ujP q gFee pos) (ugj q badL) a294 a300 a302 a320 (ubz q pos) a341 a348 a350 a435 a951
-  ·exact uB4t (z:=q) a13 a30 a127 a130 a134 a140 a189 a190 a227 (ujQ q gFee neg) (ugj q badL) a294 a300 a302 a320 a327 a333 a341 a348 a350 a435 a951
+  ·exact uB4s (z:=q) a127 a298 a331 a349 (uAzG q (by simpa only [q,shift76] using prices)) (LF5209 q (by simpa only [q,shift76] using duo)) a13 a30 a115 a118 a130 a189 a190 a227 (ujP q gFee pos) (ugj q badL) a294 a300 a302 a320 (ubz q pos) a341 a348 a350 a435 a951
+  ·exact uB4t (z:=q) a298 a349 (uAzG q (by simpa only [q,shift76] using prices)) (LF5209 q (by simpa only [q,shift76] using duo)) a13 a30 a127 a130 a134 a140 a189 a190 a227 (ujQ q gFee neg) (ugj q badL) a294 a300 a302 a320 a327 a333 a341 a348 a350 a435 a951
 theorem uCYK {x:ℕ→ℚ} {z ee db dt du ix sl back boost:ℚ} (geo:Geo74 x) (gate:StableGuard63 x z)
  (fit:Fits60 x z) (mv:Move48 x z ee db dt du ix sl back) (bound:du≤db) (boost0:0≤boost) (boostT:boost≤50*dt)
  (ri:ufj x) (le:lossE x)
@@ -706,8 +720,8 @@ theorem uCYK {x:ℕ→ℚ} {z ee db dt du ix sl back boost:ℚ} (geo:Geo74 x) (g
  constructor
  ·by_contra! bad
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
-  ·exact uBuo (z:=q) a11 a30 a115 a117 a118 a126 a189 a190 (ujP q gFee pos) (ugD q bad) a294 a301 a302 a320 (ubz q pos) a341 a348 a349 a350 a951
-  ·exact uAti (z:=q) a11 a30 a115 a117 a125 a126 a133 a189 a190 (ujQ q gFee neg) (ugD q bad) a294 a301 a302 a305 a313 a320 a327 a341 a348 a349 a350 a951
+  ·exact uBuo (z:=q) (atom10 q gate.crossFour68) a19 a305 a313 (uAzG q prices) (atom11 q gate.crossFour73) a30 a115 a117 a118 a126 a189 a190 (ujP q gFee pos) (ugD q bad) a294 a301 a302 a320 (ubz q pos) a341 a348 a349 a350 a951
+  ·exact uAti (z:=q) (atom10 q gate.crossFour68) a19 (uAzG q prices) (atom11 q gate.crossFour73) a30 a115 a117 a125 a126 a133 a189 a190 (ujQ q gFee neg) (ugD q bad) a294 a301 a302 a305 a313 a320 a327 a341 a348 a349 a350 a951
  ·by_contra! bad
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
   ·exact uAtj (z:=q) a19 a115 a118 a127 a130 a189 a190 (ugb q bad) (ujP q gFee pos) a294 a298 a302 a307 a320 a331 a341 a349 a350 a951
@@ -717,8 +731,8 @@ theorem uCYK {x:ℕ→ℚ} {z ee db dt du ix sl back boost:ℚ} (geo:Geo74 x) (g
   obtain ⟨h1,h2⟩:=not_or.mp bad0
   have bad:=And.intro (lt_of_not_ge h1) ((not_and_or.mp h2).imp (fun h=>lt_of_not_ge h) (fun h=>(not_and_or.mp h).imp (fun y=>lt_of_not_ge y) (fun y=>lt_of_not_ge y)))
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
-  ·exact uBup (z:=q) a30 a114 a115 a118 a122 a127 a130 a189 a190 a227 (ujP q gFee pos) a294 a297 a298 a302 a307 a320 (ubz q pos) a330 a331 a332 a337 a341 a346 a349 a350 a435 a902 a951 a966 (uhm q ⟨ht,bad⟩)
-  ·exact uBuq (z:=q) a30 a115 a118 a127 a130 a189 a190 a227 (ujQ q gFee neg) a294 a298 a302 a307 a320 a331 a337 a341 a349 a350 a435 a902 a951 (uhm q ⟨ht,bad⟩)
+  ·exact uBup (z:=q) (uoP q b.r1) a348 (uAzG q prices) (uAAx q prices) (LF5241 q prices) (LF5208 q duo) (LF5209 q duo) a30 a114 a115 a118 a122 a127 a130 a189 a190 a227 (ujP q gFee pos) a294 a297 a298 a302 a307 a320 (ubz q pos) a330 a331 a332 a337 a341 a346 a349 a350 a435 a902 a951 a966 (uhm q ⟨ht,bad⟩)
+  ·exact uBuq (z:=q) (by change (4*q.cr+((-1)*q.x15+((-2)*q.x18+4*q.x19)))≤0;dsimp only [q];linarith only [band.cc]) (BF9010 q band) (uiy q b.r0) a327 a348 (uAzG q prices) (uAAx q prices) a297 a346 (LF5208 q duo) (LF5209 q duo) a30 a115 a118 a127 a130 a189 a190 a227 (ujQ q gFee neg) a294 a298 a302 a307 a320 a331 a337 a341 a349 a350 a435 a902 a951 (uhm q ⟨ht,bad⟩)
  ·intro j l g jn jt jo ln lm gn gm failB
   constructor
   ·let q:Site74:=⟨0,back,boost,0,cr,db,dt,du,g,ix,j,joint,l,mix,sl,sr,0,(x 1),(x 10),(x 11),(x 12),(x 13),(x 14),(x 15),(x 16),(x 17),(x 18),(x 19),(x 8-z),(x 23),z,(x 4),(x 5),(x 6),(x 8),(x 9),xr⟩
@@ -768,10 +782,10 @@ theorem uCYK {x:ℕ→ℚ} {z ee db dt du ix sl back boost:ℚ} (geo:Geo74 x) (g
    have a951:=uwz q prices
    have a966:=uml q geo.tr.1
    by_contra! bad
-   obtain ⟨bad0,bad1,bad2,bad3,bad4,bad5,bad6,bad7⟩:=bad
+   obtain ⟨bad0,bad1,bad2,bad3,bad4,bad5,bad6,bad7,bad8,bad9,bad10,bad11⟩:=bad
    rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
-   ·exact uBur (z:=q) (atom3 q bad4) a17 a30 a114 a117 a121 a122 a130 a189 a190 a227 (ujP q gFee pos) a285 a295 a296 a305 a306 a311 a313 a320 (ubz q pos) a330 a331 a332 a337 a341 a348 a349 a350 a435 a902 a951 a966
-   ·exact uBus (z:=q) (atom3 q bad4) a17 a30 a115 a118 a125 a126 a133 a189 a190 a227 (ujQ q gFee neg) a285 a295 a296 a306 a311 a320 a327 a331 a337 a341 a348 a349 a350 a435 a902 a951
+   ·exact uBur (z:=q) (udW q r.dn) (LF5241 q prices) (LF5208 q duo) (LF5209 q duo) (by change (q.l+(-1)*q.x4)≤0;dsimp only [q];linarith only [lm]) (atom3 q bad4) a17 a30 a114 a117 a121 a122 a130 a189 a190 a227 (ujP q gFee pos) a285 a295 a296 a305 a306 a311 a313 a320 (ubz q pos) a330 a331 a332 a337 a341 a348 a349 a350 a435 a902 a951 a966
+   ·exact uBus (z:=q) a117 (udW q r.dn) (uAzG q prices) (LF5241 q prices) (LF5208 q duo) (LF5209 q duo) (by change (q.l+(-1)*q.x4)≤0;dsimp only [q];linarith only [lm]) (atom3 q bad4) a17 a30 a115 a118 a125 a126 a133 a189 a190 a227 (ujQ q gFee neg) a285 a295 a296 a306 a311 a320 a327 a331 a337 a341 a348 a349 a350 a435 a902 a951
   ·let q:Site74:=⟨0,back,boost,0,cr,db,dt,du,g,ix,j,joint,l,mix,sl,sr,0,(x 1),(x 10),(x 11),(x 12),(x 13),(x 14),(x 15),(x 16),(x 17),(x 18),(x 19),(x 8-z),(x 23),z,(x 4),(x 5),(x 6),(x 8),(x 9),xr⟩
    have mn:=band.mn
    norm_num at mn
@@ -864,14 +878,14 @@ theorem uDfY {x:ℕ→ℚ} {z back:ℚ} (geo:Geo74 x) (gate:StableGuard63 x z)
  have a348:=udh q b.n0
  have a349:=ueh q b.n1
  have a350:=udt q b.n3
- have a389:=give43 q (by simpa only [q,mul_zero,add_zero] using prices)
- have a399:=give53 q (by simpa only [q,mul_zero,add_zero] using prices)
- have a496:=uAwb q (by simpa only [q,mul_zero,add_zero] using duo)
- have a518:=uAwg q (by simpa only [q,mul_zero,add_zero] using duo)
- have a529:=uCJT q (by simpa only [q,mul_zero,add_zero] using duo) rfl
- have a740:=uAf6 q (by simpa only [q,mul_zero,add_zero] using prices)
- have a949:=uAzG q (by simpa only [q,mul_zero,add_zero] using prices)
- have a951:=uwz q (by simpa only [q,mul_zero,add_zero] using prices)
+ have a389:=give43 q (by simpa only [q,shift76] using prices)
+ have a399:=give53 q (by simpa only [q,shift76] using prices)
+ have a496:=uAwb q (by simpa only [q,shift76] using duo)
+ have a518:=uAwg q (by simpa only [q,shift76] using duo)
+ have a529:=uCJT q (by simpa only [q,shift76] using duo) rfl
+ have a740:=uAf6 q (by simpa only [q,shift76] using prices)
+ have a949:=uAzG q (by simpa only [q,shift76] using prices)
+ have a951:=uwz q (by simpa only [q,shift76] using prices)
  have a1114:=uCFt q band
  have a1115:=uAvf q band
  constructor
@@ -881,20 +895,20 @@ theorem uDfY {x:ℕ→ℚ} {z back:ℚ} (geo:Geo74 x) (gate:StableGuard63 x z)
   ·exact uAdY (z:=q) a19 a115 a118 a127 a130 a134 a189 a190 (ugS q bad) (ujQ q gFee neg) a294 a302 a307 a320 a327 a341 a348 a350 a389 a951
  ·by_contra! bad
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
-  ·exact uB4u (z:=q) a20 a30 a115 a118 a127 a189 a190 (uf9 q bad) (ujP q gFee pos) a294 a300 a302 a320 (ubz q pos) a331 a337 a341 a348 a518 a949
-  ·exact uB4v (z:=q) a9 a20 a115 a118 a127 a130 a134 a189 a190 (uAR0 q mFee neg) (uf9 q bad) (ujQ q gFee neg) a294 a298 a302 a320 a327 a337 a346 a348 a349 a399 a496 a529 a949 a1114
+  ·exact uB4u (z:=q) a18 a298 a349 (ug9 q b.p12) (by change ((-1)*q.x13+(q.x15+2*q.x16))≤0;dsimp only [q];linarith only [b.p13]) (by change (q.x11+((-2)*q.x14+((-2)*q.x15+((-2)*q.x16+((-1)*q.x17+q.x18)))))≤0;dsimp only [q];linarith only [b.p16]) a130 a1114 (BF9002 q geo.tr.1) a20 a30 a115 a118 a127 a189 a190 (uf9 q bad) (ujP q gFee pos) a294 a300 a302 a320 (ubz q pos) a331 a337 a341 a348 a518 a949
+  ·exact uB4v (z:=q) a951 (LF6218 q (by simpa only [q,shift76] using duo)) a18 a30 a9 a20 a115 a118 a127 a130 a134 a189 a190 (uAR0 q mFee neg) (uf9 q bad) (ujQ q gFee neg) a294 a298 a302 a320 a327 a337 a346 a348 a349 a399 a496 a529 a949 a1114
  ·by_contra! bad
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
   ·exact uAdZ (z:=q) a13 a30 (atom34 q bad) a115 a118 a127 a189 a190 (ujP q gFee pos) a294 a300 a302 a320 (ubz q pos) a331 a337 a341 a348 a350 a740 a951
   ·exact uAda (z:=q) a13 a30 (atom34 q bad) a115 a118 a127 a130 a134 a189 a190 (ujQ q gFee neg) a294 a300 a302 a320 a327 a337 a341 a348 a350 a740 a951
  ·by_contra! bad
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
-  ·exact uB4w (z:=q) a18 a30 a115 a118 a127 a189 a190 (ugA q bad) (ujP q gFee pos) a294 a298 a302 a320 (ubz q pos) a331 a337 a341 a348 a518 a951
-  ·exact uB4x (z:=q) a18 a30 a115 a118 a127 a130 a134 a189 a190 (ugA q bad) (ujQ q gFee neg) a294 a298 a302 a320 a327 a337 a341 a348 a518 a951
+  ·exact uB4w (z:=q) a949 a18 a30 a115 a118 a127 a189 a190 (ugA q bad) (ujP q gFee pos) a294 a298 a302 a320 (ubz q pos) a331 a337 a341 a348 a518 a951
+  ·exact uB4x (z:=q) a949 a18 a30 a115 a118 a127 a130 a134 a189 a190 (ugA q bad) (ujQ q gFee neg) a294 a298 a302 a320 a327 a337 a341 a348 a518 a951
  ·by_contra! bad
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
-  ·exact uB4y (z:=q) a11 a13 a30 a115 a118 a127 a189 a190 (ujP q gFee pos) (ugL q bad) a294 a302 a320 (ubz q pos) a331 a337 a341 a348 a518 a949 a951
-  ·exact uB4z (z:=q) a11 a13 a30 a115 a118 a127 a130 a134 a189 a190 (ujQ q gFee neg) (ugL q bad) a294 a302 a320 a327 a337 a341 a348 a518 a949 a951
+  ·exact uB4y (z:=q) (atom12 q gate.cross3) a298 a349 (atom11 q gate.crossFour73) a13 a30 a115 a118 a127 a189 a190 (ujP q gFee pos) (ugL q bad) a294 a302 a320 (ubz q pos) a331 a337 a341 a348 a518 a949 a951
+  ·exact uB4z (z:=q) (atom12 q gate.cross3) a298 a349 (atom11 q gate.crossFour73) a13 a30 a115 a118 a127 a130 a134 a189 a190 (ujQ q gFee neg) (ugL q bad) a294 a302 a320 a327 a337 a341 a348 a518 a949 a951
  ·by_contra! bad
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
   ·exact uAdb (z:=q) a13 a30 a115 a118 a127 a189 a190 (ujP q gFee pos) (ugK q bad) a294 a300 a302 a320 (ubz q pos) a331 a337 a341 a348 a350 a740 a951
@@ -905,32 +919,35 @@ theorem uDfY {x:ℕ→ℚ} {z back:ℚ} (geo:Geo74 x) (gate:StableGuard63 x z)
   ·exact uAde (z:=q) a13 a30 a115 a118 a127 a130 a134 a189 a190 (ugJ q bad) (ujQ q gFee neg) a294 a300 a302 a320 a327 a337 a341 a348 a350 a740 a951
  ·by_contra! bad
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
-  ·exact uB40 (z:=q) a18 a30 a115 a118 a127 a189 a190 (ujP q gFee pos) (ugC q bad) a294 a298 a302 a320 (ubz q pos) a331 a337 a341 a348 a518 a951
-  ·exact uB41 (z:=q) a18 a30 a115 a118 a127 a130 a134 a189 a190 (ujQ q gFee neg) (ugC q bad) a294 a298 a302 a320 a327 a337 a341 a348 a518 a951
+  ·exact uB40 (z:=q) a949 a18 a30 a115 a118 a127 a189 a190 (ujP q gFee pos) (ugC q bad) a294 a298 a302 a320 (ubz q pos) a331 a337 a341 a348 a518 a951
+  ·exact uB41 (z:=q) a949 a18 a30 a115 a118 a127 a130 a134 a189 a190 (ujQ q gFee neg) (ugC q bad) a294 a298 a302 a320 a327 a337 a341 a348 a518 a951
  ·by_contra! bad
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
-  ·exact uB42 (z:=q) a13 a127 a130 a134 a189 a190 (ujP q gFee pos) (ugE q bad) a294 a302 a320 (ubz q pos) a327 a337 a348 a350 a496 a518 a740 a949 a951
-  ·exact uB43 (z:=q) a13 a127 a130 a134 a140 a189 a190 (ujQ q gFee neg) (ugE q bad) a294 a302 a320 a327 a333 a337 a348 a350 a496 a518 a740 a949 a951
+  ·exact uB42 (z:=q) a307 a349 a30 a13 a127 a130 a134 a189 a190 (ujP q gFee pos) (ugE q bad) a294 a302 a320 (ubz q pos) a327 a337 a348 a350 a496 a518 a740 a949 a951
+  ·exact uB43 (z:=q) a307 a349 a30 a13 a127 a130 a134 a140 a189 a190 (ujQ q gFee neg) (ugE q bad) a294 a302 a320 a327 a333 a337 a348 a350 a496 a518 a740 a949 a951
  ·by_contra! bad
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
-  ·exact uBtf (z:=q) a19 a115 a118 a127 a130 a134 a189 a190 (ujP q gFee pos) (ugB q bad) a294 a302 a320 a327 a337 a348 a350 a399 a496 a949 a951
-  ·exact uBtg (z:=q) a19 a127 a130 a134 a140 a189 a190 (ujQ q gFee neg) (ugB q bad) a294 a302 a320 a327 a333 a337 a348 a350 a399 a496 a949 a951
+  ·exact uBtf (z:=q) a298 a30 a349 a19 a115 a118 a127 a130 a134 a189 a190 (ujP q gFee pos) (ugB q bad) a294 a302 a320 a327 a337 a348 a350 a399 a496 a949 a951
+  ·exact uBtg (z:=q) a298 a30 a349 a19 a127 a130 a134 a140 a189 a190 (ujQ q gFee neg) (ugB q bad) a294 a302 a320 a327 a333 a337 a348 a350 a399 a496 a949 a951
  ·by_contra! bad
-  have badx6:=le_trans (add_le_add (le_refl _) (le_trans (le_max_left (x 6) (x 23)) (le_max_right (0:ℚ) _))) bad
+  have badx23:=le_trans (add_le_add (le_refl _) (le_trans (le_max_right (x 6) (x 23)) (le_max_right (0:ℚ) _))) (le_trans (add_le_add (le_refl _) (le_max_left _ _)) bad)
+  have bad75:=le_trans (add_le_add (le_refl _) (le_max_right _ _)) bad
+  have badx6:=le_trans (add_le_add (le_refl _) (le_trans (le_max_left (x 6) (x 23)) (le_max_right (0:ℚ) _))) (le_trans (add_le_add (le_refl _) (le_max_left _ _)) bad)
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
-  ·exact uB44 (z:=q) a9 a20 a115 a118 a127 a189 a190 (uAZk q mFee pos) (ujP q gFee pos) (uhR q badx6) a294 a298 a300 a302 a320 (ubz q pos) a331 a337 a346 a348 a349 a496 a529 a949 a1115
-  ·exact uB45 (z:=q) a9 a20 a115 a118 a127 a130 a189 a190 (uAR0 q mFee neg) (ujQ q gFee neg) (uhR q badx6) a294 a298 a300 a302 a320 a331 a337 a346 a348 a349 a399 a496 a529 a949 a1115
+  ·exact uB44 (z:=q) a341 a18 a30 (LF5210 q (by simpa only [q,shift76] using spduo)) (by change (5242880+((-4)*q.x10+((-2)*q.x14+((-10)*q.x15+((-8)*q.x17+(q.x18+(11*q.x19+(2*q.x23+((-20)*q.x4+((-20)*q.x5+10*q.x6))))))))))≤0;dsimp only [q];linarith only [bad75,b.n3]) a518 a9 a20 a115 a118 a127 a189 a190 (uAZk q mFee pos) (ujP q gFee pos) (uhRWide q b.n3 badx6) a294 a298 a300 a302 a320 (ubz q pos) a331 a337 a346 a348 a349 a496 a529 a949 a1115
+  ·exact uB45 (z:=q) a341 a18 a30 (LF5210 q (by simpa only [q,shift76] using spduo)) (by change (5242880+((-4)*q.x10+((-2)*q.x14+((-10)*q.x15+((-8)*q.x17+(q.x18+(11*q.x19+(2*q.x23+((-20)*q.x4+((-20)*q.x5+10*q.x6))))))))))≤0;dsimp only [q];linarith only [bad75,b.n3]) a518 a9 a20 a115 a118 a127 a130 a189 a190 (uAR0 q mFee neg) (ujQ q gFee neg) (uhRWide q b.n3 badx6) a294 a298 a300 a302 a320 a331 a337 a346 a348 a349 a399 a496 a529 a949 a1115
  ·by_contra! bad
   obtain ⟨badL,badR⟩:=bad
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
-  ·exact uB46 (z:=q) a13 a127 a130 a189 a190 (ujP q gFee pos) (ugj q badL) a294 a302 a320 (ubz q pos) a331 a337 a348 a350 a496 a518 a740 a949 a951
-  ·exact uB47 (z:=q) a13 a127 a130 a134 a140 a189 a190 (ujQ q gFee neg) (ugj q badL) a294 a302 a320 a327 a333 a337 a348 a350 a496 a518 a740 a949 a951
+  ·exact uB46 (z:=q) a341 (by change q.dt≤0;norm_num[q]) a298 a30 a13 a127 a130 a189 a190 (ujP q gFee pos) (ugj q badL) a294 a302 a320 (ubz q pos) a331 a337 a348 a350 a496 a518 a740 a949 a951
+  ·exact uB47 (z:=q) a341 a349 (by change q.dt≤0;norm_num[q]) a298 a30 a13 a127 a130 a134 a140 a189 a190 (ujQ q gFee neg) (ugj q badL) a294 a302 a320 a327 a333 a337 a348 a350 a496 a518 a740 a949 a951
 theorem uCYL {x:ℕ→ℚ} {z ee db dt du ix sl back boost:ℚ} (geo:Geo74 x) (gate:StableGuard63 x z)
  (fit:Fits60 x z) (mv:Move48 x z ee db dt du ix sl back) (bound:du≤db) (boost0:0≤boost) (boostT:boost≤50*dt)
  (ri:ufj x) (le:lossE x)
  (joint cr xr sr mix:ℚ) (band:Band53 1024 ((x 18-x 19)/2) (x 15-2*x 19) joint cr xr)
  (prices:(∀ d:Line53,ub6 .g 1024 d → 0≤d.total 1024 db (2*dt+du) back dt (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z) joint cr xr sr))
  (rebate:ujI 1024 .psi ((x 18-x 19)/2) (x 15-2*x 19) joint (8*((x 18-x 19)/2)+2*(x 10)-4*(x 17+x 15-x 19)-4*(x 14)) sr mix)
+ (jw:u1Y 1024 .psi db (2*dt+du) (back+boost) dt (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z) joint cr xr sr mix back)
  (spduo:(∀ (d:Line53) (C S74:ℤ),uiA .psi 1024 d C S74 → 0≤d.total 1024 db (2*dt+du) back dt (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z) joint cr xr sr+C*mix+S74*(x 23)))
  (duo:∀ (d:Line53) (C:ℤ),udV .psi 1024 d C → 0≤d.total 1024 db (2*dt+du) back dt (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z) joint cr xr sr + C*mix)
  :Price72 (x 1) (x 4) (x 5) (x 6) db dt du ix back boost:=by
@@ -1007,8 +1024,8 @@ theorem uCYL {x:ℕ→ℚ} {z ee db dt du ix sl back boost:ℚ} (geo:Geo74 x) (g
   obtain ⟨h1,h2⟩:=not_or.mp bad0
   have bad:=And.intro (lt_of_not_ge h1) ((not_and_or.mp h2).imp (fun h=>lt_of_not_ge h) (fun h=>(not_and_or.mp h).imp (fun y=>lt_of_not_ge y) (fun y=>lt_of_not_ge y)))
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
-  ·exact uBuz (z:=q) a30 a115 a118 a127 a130 a189 a190 (uAZk q mFee pos) (ujP q gFee pos) a275 a294 a298 a302 a307 a320 (ubz q pos) a330 a331 a337 a341 a349 a350 a496 a518 a661 a949 a951 a954 a1010 a1011 (uhm q ⟨ht,bad⟩)
-  ·exact uBu0 (z:=q) a30 a115 a118 a122 a127 a130 a133 a138 a189 a190 (uAR0 q mFee neg) (ujQ q gFee neg) a294 a298 a302 a304 a307 a320 a327 a330 a337 a341 a348 a349 a350 a399 a496 a518 a661 a779 a894 a949 a954 a1012 a1013 a994 (uhm q ⟨ht,bad⟩)
+  ·exact uBuz (z:=q) (LF6217 q duo) (BF9010 q band) a348 (LF5242 q duo) a399 a894 a1012 a30 a115 a118 a127 a130 a189 a190 (uAZk q mFee pos) (ujP q gFee pos) a275 a294 a298 a302 a307 a320 (ubz q pos) a330 a331 a337 a341 a349 a350 a496 a518 a661 a949 a951 a954 a1010 a1011 (uhm q ⟨ht,bad⟩)
+  ·exact uBu0 (z:=q) (LF6217 q duo) (LF6218 q duo) a1012 (BF9010 q band) (by obtain ⟨m75,J75,⟨jf75,⟨c75,min75,_,_,je75,jd75,_⟩,tr75⟩,jp75⟩:=jw;norm_num at min75;cases m75 with | e => exact (Or.inl ⟨⟨(LF6219 q J75 (by dsimp only [q];linarith only[je75 rfl,min75]) jp75),(LF6220 q J75 (by dsimp only [q];linarith only[je75 rfl,min75]) jp75)⟩,⟨(LF6221 q J75 (by dsimp only [q];linarith only[je75 rfl,min75]) jp75),⟨(LF6222 q J75 (by dsimp only [q];linarith only[je75 rfl,min75]) jp75),(LF6223 q J75 (by dsimp only [q];linarith only[je75 rfl,min75]) jp75)⟩⟩⟩) | d => exact (Or.inr (Or.inl ⟨(LF6224 q J75 (by dsimp only [q];linarith only[jd75 rfl,min75]) jp75),(LF6225 q J75 (by dsimp only [q];linarith only[jd75 rfl,min75]) jp75)⟩)) | z => exact (Or.inr (Or.inr (LF6226 q J75 jf75 jp75)))) (by have h:=prices ⟨0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0⟩ ⟨by decide,by decide,by decide,by constructor <;> intros <;> (have u:= ‹uba _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _›;norm_num [Line53.price,Line53.val];first | exact u.q.hc | done)⟩;norm_num [Line53.total] at h;change (-1)*q.cr≤0;dsimp only [q];linarith only [h]) (LF5242 q duo) (uiy q b.r0) a951 (by change (q.boost+(-50)*q.dt)≤0;dsimp only [q];linarith only [boostT]) (LF5243 q duo) (LF5241 q prices) a331 (by change (q.x13+((-1)*q.x15+(-2)*q.x16))≤0;dsimp only [q];linarith only [b.p13]) a1012 (BF8020 q mv.roof.sh) (BF8033 q band) (by obtain ⟨m75,J75,⟨jf75,⟨c75,min75,_,_,je75,jd75,_⟩,tr75⟩,jp75⟩:=jw;norm_num at min75;cases m75 with | e => exact (Or.inl (LF5244j q J75 (by dsimp only [q];linarith only[je75 rfl,min75]) jp75)) | d => exact (Or.inr (Or.inl (LF5245j q J75 (by dsimp only [q];linarith only[jd75 rfl,min75]) jp75))) | z => exact (Or.inr (Or.inr (LF5246j q J75 jf75 jp75)))) a30 a115 a118 a122 a127 a130 a133 a138 a189 a190 (uAR0 q mFee neg) (ujQ q gFee neg) a294 a298 a302 a304 a307 a320 a327 a330 a337 a341 a348 a349 a350 a399 a496 a518 a661 a779 a894 a949 a954 a1012 a1013 a994 (uhm q ⟨ht,bad⟩)
  ·intro j l g jn jt jo ln lm gn gm failB
   constructor
   ·let q:Site74:=⟨0,back,boost,0,cr,db,dt,du,g,ix,j,joint,l,mix,sl,sr,0,(x 1),(x 10),(x 11),(x 12),(x 13),(x 14),(x 15),(x 16),(x 17),(x 18),(x 19),(x 8-z),(x 23),z,(x 4),(x 5),(x 6),(x 8),(x 9),xr⟩
@@ -1056,10 +1073,10 @@ theorem uCYL {x:ℕ→ℚ} {z ee db dt du ix sl back boost:ℚ} (geo:Geo74 x) (g
    have a954:=uAAx q prices
    have a966:=uml q geo.tr.1
    by_contra! bad
-   obtain ⟨bad0,bad1,bad2,bad3,bad4,bad5,bad6,bad7⟩:=bad
+   obtain ⟨bad0,bad1,bad2,bad3,bad4,bad5,bad6,bad7,bad8,bad9,bad10,bad11⟩:=bad
    rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
-   ·exact uBu1 (z:=q) (atom3 q bad4) a17 a30 a114 a117 a121 a122 a130 a189 a190 (uAZk q mFee pos) (ujP q gFee pos) a285 a294 a295 a303 a305 a306 a312 a313 a320 (ubz q pos) a330 a331 a332 a337 a348 a350 a661 a779 a951 a954 a966
-   ·exact uBu2 (z:=q) (atom3 q bad4) a17 a30 a115 a117 a125 a126 a133 a189 a190 (uAR0 q mFee neg) (ujQ q gFee neg) a285 a294 a295 a303 a305 a306 a312 a313 a320 a327 a337 a348 a350 a661 a779 a951 a954
+   ·exact uBu1 (z:=q) (uCL4 q duo) (usA q geo.tr.2) (BF9010 q band) (by have h:=prices ⟨0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0⟩ ⟨by decide,by decide,by decide,by constructor <;> intros <;> (have u:= ‹uba _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _›;norm_num [Line53.price,Line53.val];first | exact u.q.hc | done)⟩;norm_num [Line53.total] at h;change (-1)*q.cr≤0;dsimp only [q];linarith only [h]) (LF5241 q prices) (LF5242 q duo) (by change ((-1)*q.db+q.g)≤0;dsimp only [q];linarith only [gm]) (ueh q b.n1) (atom3 q bad4) a17 a30 a114 a117 a121 a122 a130 a189 a190 (uAZk q mFee pos) (ujP q gFee pos) a285 a294 a295 a303 a305 a306 a312 a313 a320 (ubz q pos) a330 a331 a332 a337 a348 a350 a661 a779 a951 a954 a966
+   ·exact uBu2 (z:=q) (atom4817 q failB) (udr q b.p10) (LF5243 q duo) (LF5241 q prices) (by change ((-1)*q.db+q.g)≤0;dsimp only [q];linarith only [gm]) (atom6 q bad6) (LF5242 q duo) (BF8033 q band) (atom3 q bad4) a17 a30 a115 a117 a125 a126 a133 a189 a190 (uAR0 q mFee neg) (ujQ q gFee neg) a285 a294 a295 a303 a305 a306 a312 a313 a320 a327 a337 a348 a350 a661 a779 a951 a954
   ·let q:Site74:=⟨0,back,boost,0,cr,db,dt,du,g,ix,j,joint,l,mix,sl,sr,0,(x 1),(x 10),(x 11),(x 12),(x 13),(x 14),(x 15),(x 16),(x 17),(x 18),(x 19),(x 8-z),(x 23),z,(x 4),(x 5),(x 6),(x 8),(x 9),xr⟩
    have mn:=band.mn
    norm_num at mn
@@ -1145,11 +1162,11 @@ theorem uDfZ {x:ℕ→ℚ} {z back:ℚ} (geo:Geo74 x) (gate:StableGuard63 x z)
  have a348:=udh q b.n0
  have a349:=ueh q b.n1
  have a350:=udt q b.n3
- have a389:=give43 q (by simpa only [q,mul_zero,add_zero] using prices)
- have a399:=give53 q (by simpa only [q,mul_zero,add_zero] using prices)
- have a526:=uAwi q (by simpa only [q,mul_zero,add_zero] using duo)
- have a740:=uAf6 q (by simpa only [q,mul_zero,add_zero] using prices)
- have a951:=uwz q (by simpa only [q,mul_zero,add_zero] using prices)
+ have a389:=give43 q (by simpa only [q,shift76] using prices)
+ have a399:=give53 q (by simpa only [q,shift76] using prices)
+ have a526:=uAwi q (by simpa only [q,shift76] using duo)
+ have a740:=uAf6 q (by simpa only [q,shift76] using prices)
+ have a951:=uwz q (by simpa only [q,shift76] using prices)
  constructor
  ·by_contra! bad
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
@@ -1158,7 +1175,7 @@ theorem uDfZ {x:ℕ→ℚ} {z back:ℚ} (geo:Geo74 x) (gate:StableGuard63 x z)
  ·by_contra! bad
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
   ·exact uB48 (z:=q) a20 a30 a115 a118 a127 a189 a190 (uf9 q bad) (ujP q gFee pos) a294 a300 a302 a320 (ubz q pos) a331 a337 a341 a348 a526 a951
-  ·exact uB49 (z:=q) a20 a30 a115 a118 a127 a130 a134 a189 a190 (uf9 q bad) (ujQ q gFee neg) a294 a300 a302 a320 a327 a337 a341 a348 a526 a951
+  ·exact uB49 (z:=q) a18 a298 (LF6252 q (by simpa only [q,shift76] using prices)) a349 (uAzG q (by simpa only [q,shift76] using prices)) (BF9010 q band) a20 a30 a115 a118 a127 a130 a134 a189 a190 (uf9 q bad) (ujQ q gFee neg) a294 a300 a302 a320 a327 a337 a341 a348 a526 a951
  ·by_contra! bad
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
   ·exact uAdZ (z:=q) a13 a30 (atom34 q bad) a115 a118 a127 a189 a190 (ujP q gFee pos) a294 a300 a302 a320 (ubz q pos) a331 a337 a341 a348 a350 a740 a951
@@ -1169,8 +1186,8 @@ theorem uDfZ {x:ℕ→ℚ} {z back:ℚ} (geo:Geo74 x) (gate:StableGuard63 x z)
   ·exact uB5B (z:=q) a18 a30 a115 a118 a127 a130 a134 a189 a190 (ugA q bad) (ujQ q gFee neg) a294 a298 a302 a320 a327 a337 a341 a348 a526 a951
  ·by_contra! bad
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
-  ·exact uB5C (z:=q) a11 a13 a30 a115 a118 a127 a189 a190 (ujP q gFee pos) (ugL q bad) a294 a300 a302 a320 (ubz q pos) a331 a337 a341 a348 a526 a951
-  ·exact uB5D (z:=q) a11 a13 a30 a115 a118 a127 a130 a134 a189 a190 (ujQ q gFee neg) (ugL q bad) a294 a300 a302 a320 a327 a337 a341 a348 a526 a951
+  ·exact uB5C (z:=q) (atom11 q gate.crossFour73) a13 a30 a115 a118 a127 a189 a190 (ujP q gFee pos) (ugL q bad) a294 a300 a302 a320 (ubz q pos) a331 a337 a341 a348 a526 a951
+  ·exact uB5D (z:=q) (atom11 q gate.crossFour73) a13 a30 a115 a118 a127 a130 a134 a189 a190 (ujQ q gFee neg) (ugL q bad) a294 a300 a302 a320 a327 a337 a341 a348 a526 a951
  ·by_contra! bad
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
   ·exact uAdb (z:=q) a13 a30 a115 a118 a127 a189 a190 (ujP q gFee pos) (ugK q bad) a294 a300 a302 a320 (ubz q pos) a331 a337 a341 a348 a350 a740 a951
@@ -1192,10 +1209,12 @@ theorem uDfZ {x:ℕ→ℚ} {z back:ℚ} (geo:Geo74 x) (gate:StableGuard63 x z)
   ·exact uAte (z:=q) a19 a30 a115 a118 a127 a130 a134 a189 a190 (ujP q gFee pos) (ugB q bad) a294 a302 a320 a327 a348 a349 a350 a399 a951
   ·exact uAtf (z:=q) a19 a30 a127 a130 a134 a140 a189 a190 (ujQ q gFee neg) (ugB q bad) a294 a302 a320 a327 a333 a348 a349 a350 a399 a951
  ·by_contra! bad
-  have badx6:=le_trans (add_le_add (le_refl _) (le_trans (le_max_left (x 6) (x 23)) (le_max_right (0:ℚ) _))) bad
+  have badx23:=le_trans (add_le_add (le_refl _) (le_trans (le_max_right (x 6) (x 23)) (le_max_right (0:ℚ) _))) (le_trans (add_le_add (le_refl _) (le_max_left _ _)) bad)
+  have bad75:=le_trans (add_le_add (le_refl _) (le_max_right _ _)) bad
+  have badx6:=le_trans (add_le_add (le_refl _) (le_trans (le_max_left (x 6) (x 23)) (le_max_right (0:ℚ) _))) (le_trans (add_le_add (le_refl _) (le_max_left _ _)) bad)
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
-  ·exact uB5I (z:=q) a20 a30 a115 a118 a127 a189 a190 (ujP q gFee pos) (uhR q badx6) a294 a300 a302 a320 (ubz q pos) a331 a337 a348 a349 a526 a951
-  ·exact uB5J (z:=q) a20 a30 a115 a118 a127 a130 a189 a190 (ujQ q gFee neg) (uhR q badx6) a294 a300 a302 a320 a331 a337 a348 a349 a526 a951
+  ·exact uB5I (z:=q) (ug9 q b.p12) (by change ((-1)*q.x13+(q.x15+2*q.x16))≤0;dsimp only [q];linarith only [b.p13]) (by change (q.x11+((-2)*q.x14+((-2)*q.x15+((-2)*q.x16+((-1)*q.x17+q.x18)))))≤0;dsimp only [q];linarith only [b.p16]) a130 (BF9002 q geo.tr.1) (ulDWide q b.n3 badx23) a18 a341 (uAzG q (by simpa only [q,shift76] using prices)) (LF5210 q (by simpa only [q,shift76] using spduo)) a20 a30 a115 a118 a127 a189 a190 (ujP q gFee pos) (uhRWide q b.n3 badx6) a294 a300 a302 a320 (ubz q pos) a331 a337 a348 a349 a526 a951
+  ·exact uB5J (z:=q) (atom4822 q badx23) (atom4824 q bad75) a399 (ulDWide q b.n3 badx23) a18 a341 (uAzG q (by simpa only [q,shift76] using prices)) (LF5210 q (by simpa only [q,shift76] using spduo)) a20 a30 a115 a118 a127 a130 a189 a190 (ujQ q gFee neg) (uhRWide q b.n3 badx6) a294 a300 a302 a320 a331 a337 a348 a349 a526 a951
  ·by_contra! bad
   obtain ⟨badL,badR⟩:=bad
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
@@ -1207,6 +1226,7 @@ theorem uCYM {x:ℕ→ℚ} {z ee db dt du ix sl back boost:ℚ} (geo:Geo74 x) (g
  (joint cr xr sr mix:ℚ) (band:Band53 1024 ((x 18-x 19)/2) (x 15-2*x 19) joint cr xr)
  (prices:(∀ d:Line53,ub6 .g 1024 d → 0≤d.total 1024 db (2*dt+du) back dt (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z) joint cr xr sr))
  (rebate:ujI 1024 .skip ((x 18-x 19)/2) (x 15-2*x 19) joint (8*((x 18-x 19)/2)+2*(x 10)-4*(x 17+x 15-x 19)-4*(x 14)) sr mix)
+ (jw:u1Y 1024 .skip db (2*dt+du) (back+boost) dt (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z) joint cr xr sr mix back)
  (spduo:(∀ (d:Line53) (C S74:ℤ),uiA .skip 1024 d C S74 → 0≤d.total 1024 db (2*dt+du) back dt (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z) joint cr xr sr+C*mix+S74*(x 23)))
  (duo:∀ (d:Line53) (C:ℤ),udV .skip 1024 d C → 0≤d.total 1024 db (2*dt+du) back dt (x 14) ((x 18-x 19)/2) (x 10) (x 17+x 15-x 19) (x 15-2*x 19) (x 4+x 5) (x 5) (x 6) (x 8-z) joint cr xr sr + C*mix)
  :Price72 (x 1) (x 4) (x 5) (x 6) db dt du ix back boost:=by
@@ -1261,8 +1281,8 @@ theorem uCYM {x:ℕ→ℚ} {z ee db dt du ix sl back boost:ℚ} (geo:Geo74 x) (g
  constructor
  ·by_contra! bad
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
-  ·exact uBu4 (z:=q) a11 a30 a115 a117 a125 a126 a189 a190 (ujP q gFee pos) (ugD q bad) a294 a301 a302 a320 (ubz q pos) a331 a341 a348 a349 a350 a951
-  ·exact uAti (z:=q) a11 a30 a115 a117 a125 a126 a133 a189 a190 (ujQ q gFee neg) (ugD q bad) a294 a301 a302 a305 a313 a320 a327 a341 a348 a349 a350 a951
+  ·exact uBu4 (z:=q) (atom10 q gate.crossFour68) a19 a305 a313 (uAzG q prices) (atom11 q gate.crossFour73) a30 a115 a117 a125 a126 a189 a190 (ujP q gFee pos) (ugD q bad) a294 a301 a302 a320 (ubz q pos) a331 a341 a348 a349 a350 a951
+  ·exact uAti (z:=q) (atom10 q gate.crossFour68) a19 (uAzG q prices) (atom11 q gate.crossFour73) a30 a115 a117 a125 a126 a133 a189 a190 (ujQ q gFee neg) (ugD q bad) a294 a301 a302 a305 a313 a320 a327 a341 a348 a349 a350 a951
  ·by_contra! bad
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
   ·exact uAtj (z:=q) a19 a115 a118 a127 a130 a189 a190 (ugb q bad) (ujP q gFee pos) a294 a298 a302 a307 a320 a331 a341 a349 a350 a951
@@ -1272,8 +1292,8 @@ theorem uCYM {x:ℕ→ℚ} {z ee db dt du ix sl back boost:ℚ} (geo:Geo74 x) (g
   obtain ⟨h1,h2⟩:=not_or.mp bad0
   have bad:=And.intro (lt_of_not_ge h1) ((not_and_or.mp h2).imp (fun h=>lt_of_not_ge h) (fun h=>(not_and_or.mp h).imp (fun y=>lt_of_not_ge y) (fun y=>lt_of_not_ge y)))
   rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
-  ·exact uBu5 (z:=q) a30 a115 a118 a127 a189 a190 (ujP q gFee pos) a294 a298 a302 a320 (ubz q pos) a331 a337 a341 a349 a526 a810 a951 a954 (uhm q ⟨ht,bad⟩)
-  ·exact uBu6 (z:=q) a30 a115 a118 a122 a127 a130 a133 a138 a189 a190 (ujQ q gFee neg) a294 a298 a302 a304 a307 a320 a327 a330 a337 a341 a349 a526 a810 a951 a954 a1014 a994 (uhm q ⟨ht,bad⟩)
+  ·exact uBu5 (z:=q) a348 a350 (by change (q.boost+(-50)*q.dt)≤0;dsimp only [q];linarith only [boostT]) (by obtain ⟨m75,J75,⟨jf75,⟨c75,min75,_,_,je75,jd75,_⟩,tr75⟩,jp75⟩:=jw;norm_num at min75;cases m75 with | e => obtain ⟨T75,tc75,tp75⟩:=tr75 (by intro h;cases h) rfl;exact (Or.inl (LF6007 q T75 (by dsimp only [q];linarith only[tc75]) tp75)) | d => obtain ⟨T75,tc75,tp75⟩:=tr75 (by intro h;cases h) rfl;exact (Or.inl (LF6007 q T75 (by dsimp only [q];linarith only[tc75]) tp75)) | z => exact (Or.inr (LF6008 q J75 jf75 jp75))) a30 a115 a118 a127 a189 a190 (ujP q gFee pos) a294 a298 a302 a320 (ubz q pos) a331 a337 a341 a349 a526 a810 a951 a954 (uhm q ⟨ht,bad⟩)
+  ·exact uBu6 (z:=q) (uiy q b.r0) a348 a350 a331 (by change (q.boost+(-50)*q.dt)≤0;dsimp only [q];linarith only [boostT]) (by obtain ⟨m75,J75,⟨jf75,⟨c75,min75,_,_,je75,jd75,_⟩,tr75⟩,jp75⟩:=jw;norm_num at min75;cases m75 with | e => obtain ⟨T75,tc75,tp75⟩:=tr75 (by intro h;cases h) rfl;exact (Or.inl (LF6007 q T75 (by dsimp only [q];linarith only[tc75]) tp75)) | d => obtain ⟨T75,tc75,tp75⟩:=tr75 (by intro h;cases h) rfl;exact (Or.inl (LF6007 q T75 (by dsimp only [q];linarith only[tc75]) tp75)) | z => exact (Or.inr (LF6008 q J75 jf75 jp75))) a30 a115 a118 a122 a127 a130 a133 a138 a189 a190 (ujQ q gFee neg) a294 a298 a302 a304 a307 a320 a327 a330 a337 a341 a349 a526 a810 a951 a954 a1014 a994 (uhm q ⟨ht,bad⟩)
  ·intro j l g jn jt jo ln lm gn gm failB
   constructor
   ·let q:Site74:=⟨0,back,boost,0,cr,db,dt,du,g,ix,j,joint,l,mix,sl,sr,0,(x 1),(x 10),(x 11),(x 12),(x 13),(x 14),(x 15),(x 16),(x 17),(x 18),(x 19),(x 8-z),(x 23),z,(x 4),(x 5),(x 6),(x 8),(x 9),xr⟩
@@ -1311,10 +1331,10 @@ theorem uCYM {x:ℕ→ℚ} {z ee db dt du ix sl back boost:ℚ} (geo:Geo74 x) (g
    have a951:=uwz q prices
    have a954:=uAAx q prices
    by_contra! bad
-   obtain ⟨bad0,bad1,bad2,bad3,bad4,bad5,bad6,bad7⟩:=bad
+   obtain ⟨bad0,bad1,bad2,bad3,bad4,bad5,bad6,bad7,bad8,bad9,bad10,bad11⟩:=bad
    rcases le_or_gt 0 (8*((x 18-x 19)/2)+2*x 10-4*(x 17+x 15-x 19)-4*x 14) with pos|neg
-   ·exact uBu7 (z:=q) (atom6 q bad6) a17 a30 a115 a117 a118 a125 a189 a190 (ujP q gFee pos) a285 a294 a295 a296 a306 a312 a320 (ubz q pos) a331 a337 a341 a348 a350 a810 a951 a954
-   ·exact uBu8 (z:=q) (atom6 q bad6) a17 a30 a115 a117 a118 a125 a126 a133 a189 a190 (ujQ q gFee neg) a285 a294 a295 a296 a306 a312 a320 a327 a337 a341 a348 a350 a810 a951 a954
+   ·exact uBu7 (z:=q) (ueh q b.n1) (uAzG q prices) (atom2 q bad3) (by obtain ⟨m75,J75,⟨jf75,⟨c75,min75,_,_,je75,jd75,_⟩,tr75⟩,jp75⟩:=jw;norm_num at min75;cases m75 with | e => obtain ⟨T75,tc75,tp75⟩:=tr75 (by intro h;cases h) rfl;exact (Or.inl (LF6007 q T75 (by dsimp only [q];linarith only[tc75]) tp75)) | d => obtain ⟨T75,tc75,tp75⟩:=tr75 (by intro h;cases h) rfl;exact (Or.inl (LF6007 q T75 (by dsimp only [q];linarith only[tc75]) tp75)) | z => exact (Or.inr (LF6008 q J75 jf75 jp75))) a126 (atom3 q bad4) (LF5241 q prices) (BF8033 q band) (atom6 q bad6) a17 a30 a115 a117 a118 a125 a189 a190 (ujP q gFee pos) a285 a294 a295 a296 a306 a312 a320 (ubz q pos) a331 a337 a341 a348 a350 a810 a951 a954
+   ·exact uBu8 (z:=q) (ueh q b.n1) (uAzG q prices) (ufd q r.ha) (ufe q r.sn) (atom7 q bad7) (by change (4*q.cr+((-1)*q.x15+((-2)*q.x18+4*q.x19)))≤0;dsimp only [q];linarith only [band.cc]) (by obtain ⟨m75,J75,⟨jf75,⟨c75,min75,_,_,je75,jd75,_⟩,tr75⟩,jp75⟩:=jw;norm_num at min75;cases m75 with | e => obtain ⟨T75,tc75,tp75⟩:=tr75 (by intro h;cases h) rfl;exact (Or.inl (LF6007 q T75 (by dsimp only [q];linarith only[tc75]) tp75)) | d => obtain ⟨T75,tc75,tp75⟩:=tr75 (by intro h;cases h) rfl;exact (Or.inl (LF6007 q T75 (by dsimp only [q];linarith only[tc75]) tp75)) | z => exact (Or.inr (LF6008 q J75 jf75 jp75))) (atom3 q bad4) (LF5241 q prices) (BF8033 q band) (atom6 q bad6) a17 a30 a115 a117 a118 a125 a126 a133 a189 a190 (ujQ q gFee neg) a285 a294 a295 a296 a306 a312 a320 a327 a337 a341 a348 a350 a810 a951 a954
   ·let q:Site74:=⟨0,back,boost,0,cr,db,dt,du,g,ix,j,joint,l,mix,sl,sr,0,(x 1),(x 10),(x 11),(x 12),(x 13),(x 14),(x 15),(x 16),(x 17),(x 18),(x 19),(x 8-z),(x 23),z,(x 4),(x 5),(x 6),(x 8),(x 9),xr⟩
    have mn:=band.mn
    norm_num at mn

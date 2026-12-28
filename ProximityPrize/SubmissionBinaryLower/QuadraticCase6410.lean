@@ -1001,8 +1001,15 @@ theorem uAsw
       (fun z hz=> (Finset.mem_filter.mp hz).2.1)
       (fun z hz=> hbad z (Finset.mem_filter.mp hz).1)
      exact counted.trans (by decide +kernel)
-    rcases recovery with ⟨_,_,_,_,_,_,_,cov,rr,g,lo,hi,gl,gu,prof⟩ | ⟨lo,hi,prof⟩
+    rcases recovery with ⟨_,_,_,_,_,_,_,cov,rr,g,lo,hi,gl,gu,prof⟩ | ⟨lo,hi⟩ | ⟨lo,hi,prof⟩
     ·exact count cov rr g lo hi gl gu prof
+    ·exact (uje.win76.cover76 model seed lo hi
+      S_clean P Az (fun z hz=> hP z (Finset.mem_filter.mp hz).1)
+      (fun z hz=> hcard z (Finset.mem_filter.mp hz).1)
+      (fun z hz i hi=> (hmatch z (Finset.mem_filter.mp hz).1 i).mp hi)
+      (fun z hz=> hFvan z (Finset.mem_filter.mp hz).1)
+      (fun z hz=> (Finset.mem_filter.mp hz).2.1)
+      (fun z hz=> hbad z (Finset.mem_filter.mp hz).1)).trans (by decide +kernel)
     ·exact (uje.u4h model seed (Az z0) lo hi prof
       S_clean P Az (fun z hz=> hP z (Finset.mem_filter.mp hz).1)
       (fun z hz=> hcard z (Finset.mem_filter.mp hz).1)

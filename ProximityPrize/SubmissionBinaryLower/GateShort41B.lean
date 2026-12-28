@@ -32,38 +32,38 @@ local notation "I" => BinaryIRSProfile.Index
 attribute [local irreducible] rankKerD localMoment
 namespace uAZF
 private theorem uow:
-  affineMoments 1048575 4263 23746 4264 =
+  affineMoments 1048575 4263 23744 4264 =
    ![9092980,25842249160,0,27097523491822420,86644331365102187950,0,0,0]:=
  uel _ _ _ _ (by decide) (by decide) (by decide) _ (by decide +kernel)
 private theorem uox:
-  affineMoments 1048575 4263 23746 23746 =
-   ![92154487,1189077128812,0,1246836360398079091,19923245621651995264078,0,0,0]:=by
- apply udB 1048575 4263 23746 4264 9741 0 4263 0 4264 0 0 (by decide) _ _ uow
+  affineMoments 1048575 4263 23744 23744 =
+   ![92145960,1188874659460,0,1246624056115478860,19918204562599109836930,0,0,0]:=by
+ apply udB 1048575 4263 23744 4264 9740 0 4263 0 4264 0 0 (by decide) _ _ uow
  ·intro j hj
   constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
  ·intro j hj
   constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
  ·decide +kernel
 private theorem uoy:
-  moments 1048575 4263 23746 =
-   (92154487,1189077128812,1246836360398079091,19923245621651995264078):=by
+  moments 1048575 4263 23744 =
+   (92145960,1188874659460,1246624056115478860,19918204562599109836930):=by
  rw[uj1,uox];rfl
 private theorem uot:
-  affineMoments 1048575 4262 23741 4263 =
+  affineMoments 1048575 4262 23739 4263 =
    ![9088716,25824071728,0,27078463100151736,86563076915410062058,0,0,0]:=
  uel _ _ _ _ (by decide) (by decide) (by decide) _ (by decide +kernel)
 private theorem uou:
-  affineMoments 1048575 4262 23741 23741 =
-   ![92113691,1188298264060,0,1246019662419210720,19905994837240680916825,0,0,0]:=by
- apply udB 1048575 4262 23741 4263 9739 0 4262 0 4263 0 0 (by decide) _ _ uot
+  affineMoments 1048575 4262 23739 23739 =
+   ![92105166,1188095884822,0,1245807452627889514,19900957082884930050544,0,0,0]:=by
+ apply udB 1048575 4262 23739 4263 9738 0 4262 0 4263 0 0 (by decide) _ _ uot
  ·intro j hj
   constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
  ·intro j hj
   constructor<;>simp only[diagonalWidth,diagonalTop,cut]<;>(try split_ifs)<;>omega
  ·decide +kernel
 private theorem uov:
-  moments 1048575 4262 23741 =
-   (92113691,1188298264060,1246019662419210720,19905994837240680916825):=by
+  moments 1048575 4262 23739 =
+   (92105166,1188095884822,1245807452627889514,19900957082884930050544):=by
  rw[uj1,uou];rfl
 private theorem uym:
   rankKerD 7971 4263=211389186590∧localMoment 7971 4263=1453332824704122:=
@@ -78,10 +78,10 @@ private theorem uyp:
   rankKerD 7969 4262=211232809579∧localMoment 7969 4262=1451899203490672:=
  ubt.ubs _ _ _ _ (by decide +kernel) (by decide +kernel)
 private theorem uyq:
-  rankKerD 8400 4263=237435194864∧localMoment 8400 4263=1698493203542926:=
+  rankKerD 8402 4263=237560296613∧localMoment 8402 4263=1699696838484612:=
  ubt.ubs _ _ _ _ (by decide +kernel) (by decide +kernel)
 private theorem uyr:
-  rankKerD 8398 4262=237266308642∧localMoment 8398 4262=1696882349041959:=
+  rankKerD 8400 4262=237391351211∧localMoment 8400 4262=1698085128787915:=
  ubt.ubs _ _ _ _ (by decide +kernel) (by decide +kernel)
 private theorem uyk:
   rankKerD 9763 4263=330601012638∧localMoment 9763 4263=2658838378260090:=
@@ -90,21 +90,21 @@ private theorem uyl:
   rankKerD 9760 4262=330315812131∧localMoment 9760 4262=2655768063245995:=
  ubt.ubs _ _ _ _ (by decide +kernel) (by decide +kernel)
 def priceWitness (q:ℕ):CapWitness:=
- ⟨true,1311,10761580023,259,116,428289,13461982829,(if q=1 then 24221465700 else 41713071628),0,0⟩
+ ⟨true,1324,10810184538,258,115,428130,13600619398,(if q=1 then 24408706784 else 42018235564),0,0⟩
 theorem priced (q:ℕ) (hq:q=1∨q=2):
-  uhe.allowance 7971 40797 43550791685 343171500 q (440839323*q)
+  uhe.allowance 7971 40797 43578575589 346581900 q (436344758*q)
    (5936200000000000000*q) (priceWitness q)=true:=by
  rcases hq with rfl | rfl<;>decide +kernel
 noncomputable def ufJ {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q):ℕ:=
- 15942*A6430+858*(regular f).card+0*236640+3584*(three f).card -
+ 15942*A6430+862*(regular f).card+0*236160+3584*(three f).card -
   0*(f.WF-5242874)-1
 noncomputable def ucC {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (i:I):ℕ:=
  if f.k i=0 then 7971
  else if f.k i=1 then 7971
- else if f.k i=2 then (if i∈regular f then 8400 else 7971)
+ else if f.k i=2 then (if i∈regular f then 8402 else 7971)
  else 9763
 noncomputable def ufg {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q) (i:I):ℕ:=
- if i∈regular f then 429 else 0
+ if i∈regular f then 431 else 0
 def uc6 (q T H m k:ℕ):ℤ:=
  (rankKerD m 4263:ℤ)*(T+1)-q*localMoment m 4263 -
   ((rankKerD (m-k) 4262:ℤ)*((T:ℤ)-H+1)-q*localMoment (m-k) 4262)
@@ -112,30 +112,30 @@ def uhE (q T H:ℕ) (n₀ n₁ n₃ nᵣ nₑ:ℕ):ℤ:=
  (n₀:ℤ)*uc6 q T H 7971 0 +
  (n₁:ℤ)*uc6 q T H 7971 1 +
  (nₑ:ℤ)*uc6 q T H 7971 2 +
- (nᵣ:ℤ)*uc6 q T H 8400 2 +
+ (nᵣ:ℤ)*uc6 q T H 8402 2 +
  (n₃:ℤ)*uc6 q T H 9763 3
 def ueB (q:ℕ) (W WF:ℤ) (H n₀ n₁ n₃ nᵣ nₑ:ℕ):ℤ:=
- let T:=440660277*q
- ((W+1)*(((T:ℤ)+1)*92154487-q*1189077128812) -
-  (((T:ℤ)+1)*1246836360398079091-q*19923245621651995264078)) -
- ((W-WF+2)*(((T:ℤ)-H+1)*92113691-q*1188298264060) -
-  (((T:ℤ)-H+1)*1246019662419210720-q*19905994837240680916825)) -
+ let T:=436165712*q
+ ((W+1)*(((T:ℤ)+1)*92145960-q*1188874659460) -
+  (((T:ℤ)+1)*1246624056115478860-q*19918204562599109836930)) -
+ ((W-WF+2)*(((T:ℤ)-H+1)*92105166-q*1188095884822) -
+  (((T:ℤ)-H+1)*1245807452627889514-q*19900957082884930050544)) -
  2*(uhE q T H n₀ n₁ n₃ nᵣ nₑ +
-  (nᵣ:ℤ)*(feeRows 8400 4263 429 23745:ℤ)*((T:ℤ)+4263*H+1))
+  (nᵣ:ℤ)*(feeRows 8402 4263 431 23743:ℤ)*((T:ℤ)+4263*H+1))
 def ug6 (q:ℕ) (upper:Bool) (t n₀ n₁ n₃ nₑ:ℤ):ℤ:=
  if q=1 then
   if upper=false then
-   -12810672687145472661447+40589656385402038*t+103754358994268534*n₀+51873579903843908*n₁ -49103798087455280*n₃+313799382182*nₑ
+   -12724235241880246352120+40171927303488536*t+102696086955311344*n₀+51344482864226578*n₁-48606074941413888*n₃+315126771462*nₑ
   else
-   -12810516335136361377909+40589652516627016*t+103755004203082070*n₀+51874230057596492*n₁ -49099280272015268*n₃+968897357714*nₑ
+   -12724094677778727940136+40171923435071564*t+102696735218122288*n₀+51345136071976570*n₁-48601555355227668*n₃+973278744402*nₑ
  else
   if upper=false then
-   -25621345345223861650782+81179312678690385*t+207508717753080830*n₀+103747159689968222*n₁ -98207596063476432*n₃+627598764364*nₑ
+   -25448470454592058716828+80343854514871906*t+205392173675166450*n₀+102688965610733562*n₁-97212149771386480*n₃+630253542924*nₑ
   else
-   -25621032641205639083706+81179304941140341*t+207510008170707902*n₀+103748459997473390*n₁ -98198560432596408*n₃+1937794715428*nₑ
+   -25448189326389021892860+80343846778037962*t+205393470200788338*n₀+102690272026233546*n₁-97203110599014040*n₃+1946557488804*nₑ
 theorem unk (q:ℕ) (hq:q=1∨q=2) (upper:Bool)
   (t:ℤ) (n₀ n₁ n₃ nᵣ nₑ:ℕ) (partition:n₀+n₁+n₃+nᵣ+nₑ=2097152):
-  ueB q (15942*A6430-1+858*(nᵣ:ℤ)+0*(236640-t)+3584*(n₃:ℤ))
+  ueB q (15942*A6430-1+862*(nᵣ:ℤ)+0*(236160-t)+3584*(n₃:ℤ))
    (t+5242874) ((if upper then 42 else 0)*q) n₀ n₁ n₃ nᵣ nₑ =
   ug6 q upper t n₀ n₁ n₃ nₑ:=by
  have part:(nᵣ:ℤ)=2097152-(n₀:ℤ)-n₁-n₃-nₑ:=by omega
@@ -168,8 +168,8 @@ def ulO (q:ℕ) (t n₀ n₁ n₃ nₑ:ℤ):Prop:=
  0<ug6 q false t n₀ n₁ n₃ nₑ ∧
  0<ug6 q true t n₀ n₁ n₃ nₑ
 theorem usD (q:ℕ) (hq:q=1∨q=2)
-  (t n₀ n₁ n₃ nₑ:ℕ) (h3:n₃≤t) (hv:n₃≤91857) (hfail: ¬ulO q t n₀ n₁ n₃ nₑ):
-  1000*t+1278*(2*n₀+n₁)≤315615000+1210*n₃:=by
+  (t n₀ n₁ n₃ nₑ:ℕ) (h3:n₃≤t) (hv:n₃≤94168) (hfail: ¬ulO q t n₀ n₁ n₃ nₑ):
+  1000*t+1278*(2*n₀+n₁)≤316745000+1210*n₃:=by
  unfold ulO at hfail
  push Not at hfail
  by_cases h0:0<ug6 q false t n₀ n₁ n₃ nₑ
@@ -180,24 +180,24 @@ theorem usD (q:ℕ) (hq:q=1∨q=2)
 def uj2 (u₀ u₁:I→K) (q:ℕ) (S:Finset K) (P:K→K[X]) (Az:K→Finset I):Prop:=
  ∃ (Q:BiPoly (Polynomial K)) (E:Finset K),Q≠0∧Q.natDegree≤40797 ∧
   E.card≤2097152*(42*q) ∧
-  (∀ j a,((Q.coeff j).coeff a).natDegree≤440839323*q) ∧
-  ubm Q wY≤43550791685 ∧
+  (∀ j a,((Q.coeff j).coeff a).natDegree≤436344758*q) ∧
+  ubm Q wY≤43578575589 ∧
   (∀ z∈S,z ∉ E→BCHKSSubstitutionVanish.triEval Q z (P z)=0) ∧
   (∀ z∈S,(ubm Q wY:ℤ) -
    (∑ i∈Az z,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ)) +
-   2*(7971:ℤ)*((Az z).card-(A6430:ℤ))≤343171500)
-private theorem un8 (W q T:ℕ) (h:1048575*23745≤W) (r:q*23745≤T+1):
-  (linearDimension 1048575 W 4263 q T 23745 1:ℤ) =
-   ((W:ℤ)+1)*(((T:ℤ)+1)*92154487-q*1189077128812) -
-    (((T:ℤ)+1)*1246836360398079091-q*19923245621651995264078):=by
- have ss:=ulF 1048575 W 4263 q T 23745 1 (by decide) (by decide) h r
+   2*(7971:ℤ)*((Az z).card-(A6430:ℤ))≤346581900)
+private theorem un8 (W q T:ℕ) (h:1048575*23743≤W) (r:q*23743≤T+1):
+  (linearDimension 1048575 W 4263 q T 23743 1:ℤ) =
+   ((W:ℤ)+1)*(((T:ℤ)+1)*92145960-q*1188874659460) -
+    (((T:ℤ)+1)*1246624056115478860-q*19918204562599109836930):=by
+ have ss:=ulF 1048575 W 4263 q T 23743 1 (by decide) (by decide) h r
  dsimp only at ss;rw[uoy] at ss;dsimp only at ss;zify at ss;linear_combination ss
 private theorem un5 (W WF q T H:ℕ) (hW:WF≤W) (hT:H≤T)
-  (h:1048575*23740≤W-WF) (r:q*23740≤T-H+1):
-  (linearDimension 1048575 (W-WF) 4262 q (T-H) 23740 2:ℤ) =
-   ((W:ℤ)-WF+2)*(((T:ℤ)-H+1)*92113691-q*1188298264060) -
-    (((T:ℤ)-H+1)*1246019662419210720-q*19905994837240680916825):=by
- have cs:=ulF 1048575 (W-WF) 4262 q (T-H) 23740 2 (by decide) (by decide) h r
+  (h:1048575*23738≤W-WF) (r:q*23738≤T-H+1):
+  (linearDimension 1048575 (W-WF) 4262 q (T-H) 23738 2:ℤ) =
+   ((W:ℤ)-WF+2)*(((T:ℤ)-H+1)*92105166-q*1188095884822) -
+    (((T:ℤ)-H+1)*1245807452627889514-q*19900957082884930050544):=by
+ have cs:=ulF 1048575 (W-WF) 4262 q (T-H) 23738 2 (by decide) (by decide) h r
  dsimp only at cs;rw[uov] at cs;dsimp only at cs;zify [hW,hT] at cs;linear_combination cs
 private theorem usG
   {K':Type} [Field K'] [CharP K' 2]
@@ -268,7 +268,7 @@ private theorem un7 {u₀ u₁:I→K} {q:ℕ}
     (if i∈s0 then uc6 q T H 7971 0 else 0) +
     (if i∈s1 then uc6 q T H 7971 1 else 0) +
     (if i∈s2e then uc6 q T H 7971 2 else 0) +
-    (if i∈s2r then uc6 q T H 8400 2 else 0) +
+    (if i∈s2r then uc6 q T H 8402 2 else 0) +
     (if i∈s3 then uc6 q T H 9763 3 else 0):=by
   intro i;have hk:=kcap i
   have notreg (h:f.k i≠2):i ∉ regular f:=fun hr=> h (Finset.mem_filter.mp hr).2.1
@@ -296,13 +296,13 @@ private theorem urQ {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q)
   push_cast;ring
  unfold G_val;rw[hsum,show ((wY-1:ℕ):ℤ)=1048574 by decide];ring
 private theorem un6 {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q)
-  (kcap: ∀ i,f.k i≤3) (wfLo:5242874≤f.WF) (wfHi:f.WF≤5664000)
+  (kcap: ∀ i,f.k i≤3) (wfLo:5242874≤f.WF) (wfHi:f.WF≤5667430)
   (Az:Finset I) (many:A6430≤Az.card) (forced:three f ⊆ Az)
   (gapLo:0≤G_val f.WF f.k Az):
   ufJ f < ∑ i:I,if i∈Az then 2*ucC f i else 2*ufg f i:=by
  have hsite (i:I):
    (if i∈Az then 2*ucC f i else 2*ufg f i) =
-    (if i∈Az then 15942 else 0)+(if i∈regular f then 858 else 0) +
+    (if i∈Az then 15942 else 0)+(if i∈regular f then 862 else 0) +
     (if i∈three f then 3584 else 0):=by
   have hk:=kcap i
   have notreg (h:f.k i≠2):i ∉ regular f:=fun hr=> h (Finset.mem_filter.mp hr).2.1
@@ -315,36 +315,36 @@ private theorem un6 {u₀ u₁:I→K} {q:ℕ} (f:Model u₀ u₁ q)
   ·have nt:i ∉ three f:=fun ht=> hA (forced ht)
    by_cases hr:i∈regular f<;>simp[hA,hr,nt,ufg]
  have hsum:((∑ i:I,if i∈Az then 2*ucC f i else 2*ufg f i:ℕ):ℤ) =
-   15942*(Az.card:ℤ)+858*((regular f).card:ℤ)+3584*((three f).card:ℤ):=by
+   15942*(Az.card:ℤ)+862*((regular f).card:ℤ)+3584*((three f).card:ℤ):=by
   simp only[hsite,Finset.sum_add_distrib,Finset.sum_ite_mem,Finset.univ_inter,
    Finset.sum_const,smul_eq_mul];push_cast;ring
  have hW:(ufJ f:ℤ) =
-   15942*A6430-1+858*((regular f).card:ℤ)+3584*((three f).card:ℤ):=by
+   15942*A6430-1+862*((regular f).card:ℤ)+3584*((three f).card:ℤ):=by
   unfold ufJ A6430;omega
  apply Int.ofNat_lt.mp;rw[hsum,hW]
- have hA:(1476980:ℤ)≤(Az.card:ℤ):=by exact_mod_cast many
- have hA6430:(A6430:ℤ)=1476980:=rfl
+ have hA:(1476820:ℤ)≤(Az.card:ℤ):=by exact_mod_cast many
+ have hA6430:(A6430:ℤ)=1476820:=rfl
  rw[hA6430];omega
-private theorem usE (wf nr n₃:ℕ) (hwfLo:5242874≤wf) (hwfHi:wf≤5664000)
-  (hnr:2097152-243900-275570≤nr):
-  let W:=15942*1476980+858*nr+0*236640+3584*n₃-0*(wf-5242874)-1
-  1048575*23745≤W∧1048575*23740≤W-wf∧wf≤W:=by
+private theorem usE (wf nr n₃:ℕ) (hwfLo:5242874≤wf) (hwfHi:wf≤5667430)
+  (hnr:2097152-244300-282503≤nr):
+  let W:=15942*1476820+862*nr+0*236160+3584*n₃-0*(wf-5242874)-1
+  1048575*23743≤W∧1048575*23738≤W-wf∧wf≤W:=by
  dsimp only;omega
-private theorem usF (wf nr n₃ Wq:ℕ) (hwfLo:5242874≤wf) (hwfHi:wf≤5664000)
-  (hn₃:n₃≤91857)
-  (hwt:Wq+858*nr ≤
-   (15942*1476980+858*nr+0*236640+3584*n₃-0*(wf-5242874)-1) +
+private theorem usF (wf nr n₃ Wq:ℕ) (hwfLo:5242874≤wf) (hwfHi:wf≤5667430)
+  (hn₃:n₃≤94168)
+  (hwt:Wq+862*nr ≤
+   (15942*1476820+862*nr+0*236160+3584*n₃-0*(wf-5242874)-1) +
     4263*(wf-1048574)):
-  Wq≤43550791685:=by
+  Wq≤43578575589:=by
  omega
 theorem usB {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
-  (f:Model u₀ u₁ q) (wfLo:5242874≤f.WF) (wfHi:f.WF≤5664000)
+  (f:Model u₀ u₁ q) (wfLo:5242874≤f.WF) (wfHi:f.WF≤5667430)
   (height:mixed q f.F≤42*q) (kcap: ∀ i,f.k i≤3)
   (h3:count f.k 3≤f.WF-5242874)
-  (pCap:count f.k 0+count f.k 1≤243900+2*count f.k 3)
+  (pCap:count f.k 0+count f.k 1≤244300+2*count f.k 3)
   (evCap:(Finset.univ.filter fun i:I=> f.k i=2∧i ∉ regular f).card +
-   3*(three f).card≤275570)
-  (vCap:(three f).card≤91857)
+   3*(three f).card≤282503)
+  (vCap:(three f).card≤94168)
   (S:Finset K) (P:K→K[X]) (Az:K→Finset I)
   (deg: ∀ z∈S,(P z).natDegree≤wY)
   (van: ∀ z∈S,evalContact (ubu f.F z) (P z)=0)
@@ -352,9 +352,9 @@ theorem usB {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
   (agree: ∀ z∈S,∀ i,i∈Az z↔(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
   (forced: ∀ z∈S,three f ⊆ Az z)
   (gapLo: ∀ z∈S,0≤G_val f.WF f.k (Az z))
-  (gapHi: ∀ z∈S,G_val f.WF f.k (Az z)≤80500):
+  (gapHi: ∀ z∈S,G_val f.WF f.k (Az z)≤81300):
   uj2 u₀ u₁ q S P Az ∨
-   (1000*(f.WF-5242874)+1278*(2*count f.k 0+count f.k 1)≤315615000+1210*count f.k 3):=by
+   (1000*(f.WF-5242874)+1278*(2*count f.k 0+count f.k 1)≤316745000+1210*count f.k 3):=by
  let exc2:=Finset.univ.filter fun i:I=> f.k i=2∧i ∉ regular f
  have h3eq:(three f).card=count f.k 3:=rfl
  have hpart:count f.k 0+count f.k 1+count f.k 3+(regular f).card+exc2.card=2097152:=by
@@ -377,11 +377,11 @@ theorem usB {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
  by_cases hpass:ulO q (f.WF-5242874:ℕ) (count f.k 0) (count f.k 1) (count f.k 3) exc2.card
  ·left
   let H:=mixed q f.F
-  let T:=440660277*q
+  let T:=436165712*q
   let W:=ufJ f
   have hWint:(W:ℤ) =
-    15942*A6430-1+858*((regular f).card:ℤ) +
-    0*(236640-((f.WF-5242874:ℕ):ℤ))+3584*(count f.k 3:ℤ):=by
+    15942*A6430-1+862*((regular f).card:ℤ) +
+    0*(236160-((f.WF-5242874:ℕ):ℤ))+3584*(count f.k 3:ℤ):=by
    dsimp only[W,ufJ,A6430];rw[h3eq];omega
   have hWFint:((f.WF-5242874:ℕ):ℤ)+5242874=(f.WF:ℤ):=by omega
   have hp0:0<ueB q W f.WF 0 (count f.k 0) (count f.k 1) (count f.k 3) (regular f).card exc2.card:=by
@@ -396,11 +396,11 @@ theorem usB {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
    usC q W f.WF H (count f.k 0) (count f.k 1) (count f.k 3) (regular f).card exc2.card
     (by rcases hq with rfl | rfl<;>decide) height hp0 hp1
   have hT:H≤T:=height.trans (Nat.mul_le_mul_right q (by decide))
-  have hEvCap':exc2.card+3*count f.k 3≤275570:=by rw[← h3eq];exact evCap
-  have hRegLo:2097152-243900-275570≤(regular f).card:=by omega
+  have hEvCap':exc2.card+3*count f.k 3≤282503:=by rw[← h3eq];exact evCap
+  have hRegLo:2097152-244300-282503≤(regular f).card:=by omega
   obtain ⟨hsr,hcr,hWle⟩:=usE f.WF (regular f).card (three f).card wfLo wfHi hRegLo
-  have hrt:q*23745≤T+1:=by rcases hq with rfl | rfl<;>decide
-  have hrc:q*23740≤T-H+1:=by rcases hq with rfl | rfl<;>omega
+  have hrt:q*23743≤T+1:=by rcases hq with rfl | rfl<;>decide
+  have hrc:q*23738≤T-H+1:=by rcases hq with rfl | rfl<;>omega
   have hloc (i:I):
     uc6 q T H (ucC f i) (f.k i) =
      (Fintype.card (Seeds (ucC f i) 4263 q T):ℤ) -
@@ -413,53 +413,53 @@ theorem usB {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
    have a:=udb (ucC f i) 4263 q T hr1
    have b:=udb (ucC f i-f.k i) 4262 q (T-H) hr2
    unfold uc6;zify [hT] at a b;linarith only[a,b]
-  have hlow:=(uki wY W 4263 q T 23745 (by decide) hsr).1
-  have hhigh:=(uki wY (W-f.WF) 4262 q (T-H) 23740 (by decide) hcr).2
+  have hlow:=(uki wY W 4263 q T 23743 (by decide) hsr).1
+  have hhigh:=(uki wY (W-f.WF) 4262 q (T-H) 23738 (by decide) hcr).2
   have hse:=un8 W q T hsr hrt
   have hce:=un5 W f.WF q T H hWle hT hcr hrc
   let R:= ↥(regular f)
   have hRcard:Fintype.card R=(regular f).card:=Fintype.card_coe _
-  have hRdepth (r:R):ucC f r.val=8400:=by
+  have hRdepth (r:R):ucC f r.val=8402:=by
    have hr:=(Finset.mem_filter.mp r.property).2.1
    simp[ucC,hr,r.property]
   have hTestsSum:
-    (∑ r:R,Fintype.card (ubo.Tests (ucC f r.val) 4263 429 23745 (T+4263*H))) =
-     (regular f).card*(feeRows 8400 4263 429 23745*(T+4263*H+1)):=by
-   exact uAE9 8400 4263 429 23745 (T+4263*H) (by decide)
+    (∑ r:R,Fintype.card (ubo.Tests (ucC f r.val) 4263 431 23743 (T+4263*H))) =
+     (regular f).card*(feeRows 8402 4263 431 23743*(T+4263*H+1)):=by
+   exact uAE9 8402 4263 431 23743 (T+4263*H) (by decide)
     (by decide) _ (fun r:R=> ucC f r.val) hRcard hRdepth
   have hsurp:
     (∑ i:I,Fintype.card (Seeds (ucC f i) 4263 q T)) +
-     (∑ r:R,Fintype.card (ubo.Tests (ucC f r.val) 4263 429 23745 (T+4263*H))) +
-     Fintype.card (TotalSlots wY (W-wdeg wY f.F) 4262 q (T-mixed q f.F) (23745-5)) <
-    Fintype.card (TotalSlots wY W 4263 q T 23745) +
+     (∑ r:R,Fintype.card (ubo.Tests (ucC f r.val) 4263 431 23743 (T+4263*H))) +
+     Fintype.card (TotalSlots wY (W-wdeg wY f.F) 4262 q (T-mixed q f.F) (23743-5)) <
+    Fintype.card (TotalSlots wY W 4263 q T 23743) +
      (∑ i:I,Fintype.card (Seeds (ucC f i-f.k i) 4262 q (T-H))):=by
    rw[hTestsSum,f.fw]
    have hlin:
-     (linearDimension wY (W-f.WF) 4262 q (T-H) 23740 2:ℤ) +
+     (linearDimension wY (W-f.WF) 4262 q (T-H) 23738 2:ℤ) +
       2*((∑ i:I,uc6 q T H (ucC f i) (f.k i)) +
-      ((regular f).card:ℤ)*(feeRows 8400 4263 429 23745:ℤ)*((T:ℤ)+4263*H+1)) <
-     (linearDimension wY W 4263 q T 23745 1:ℤ):=by
+      ((regular f).card:ℤ)*(feeRows 8402 4263 431 23743:ℤ)*((T:ℤ)+4263*H+1)) <
+     (linearDimension wY W 4263 q T 23743 1:ℤ):=by
     rw[un7 f T H kcap]
-    change (linearDimension 1048575 (W-f.WF) 4262 q (T-H) 23740 2:ℤ)+_ <
-     (linearDimension 1048575 W 4263 q T 23745 1:ℤ)
+    change (linearDimension 1048575 (W-f.WF) 4262 q (T-H) 23738 2:ℤ)+_ <
+     (linearDimension 1048575 W 4263 q T 23743 1:ℤ)
     rw[hse,hce]
     unfold ueB at hpos
     dsimp only[T,H,W,exc2] at hpos ⊢
     linarith only[hpos]
    simp only[hloc,Finset.sum_sub_distrib,← Nat.cast_sum] at hlin
-   have hcast:(((regular f).card*(feeRows 8400 4263 429 23745*(T+4263*H+1)):ℕ):ℤ) =
-     ((regular f).card:ℤ)*(feeRows 8400 4263 429 23745:ℤ)*((T:ℤ)+4263*H+1):=by
+   have hcast:(((regular f).card*(feeRows 8402 4263 431 23743*(T+4263*H+1)):ℕ):ℤ) =
+     ((regular f).card:ℤ)*(feeRows 8402 4263 431 23743:ℤ)*((T:ℤ)+4263*H+1):=by
     push_cast;ring
-   have h1:2*(Fintype.card (TotalSlots wY (W-f.WF) 4262 q (T-H) 23740):ℤ)≤
-     (linearDimension wY (W-f.WF) 4262 q (T-H) 23740 2:ℤ):=by exact_mod_cast hhigh
-   have h2:(linearDimension wY W 4263 q T 23745 1:ℤ)≤
-     2*(Fintype.card (TotalSlots wY W 4263 q T 23745):ℤ):=by exact_mod_cast hlow
+   have h1:2*(Fintype.card (TotalSlots wY (W-f.WF) 4262 q (T-H) 23738):ℤ)≤
+     (linearDimension wY (W-f.WF) 4262 q (T-H) 23738 2:ℤ):=by exact_mod_cast hhigh
+   have h2:(linearDimension wY W 4263 q T 23743 1:ℤ)≤
+     2*(Fintype.card (TotalSlots wY W 4263 q T 23743):ℤ):=by exact_mod_cast hlow
    zify at *; linarith only[hlin,hcast,h1,h2]
   obtain ⟨Q,E,qn,qd,exc,zcap,wt,ord,roots⟩:=usG
-   (w:=wY) (W:=W) (WF:=f.WF) (s:=4263) (q:=q) (T:=T) (H:=H) (J:=23745)
+   (w:=wY) (W:=W) (WF:=f.WF) (s:=4263) (q:=q) (T:=T) (H:=H) (J:=23743)
    (by decide) (by decide) hT BinaryIRSProfile.domain (linePow u₀ u₁ q)
    (ubx.ugF u₀ u₁ q) f.k (ucC f) (ufg f)
-   (Subtype.val:R→I) (fun _=> 429) (regular f) 429
+   (Subtype.val:R→I) (fun _=> 431) (regular f) 431
    (fun i hi=> ⟨⟨i,hi⟩,rfl,rfl⟩)
    (fun i hi=> by
     by_cases hr:i∈regular f
@@ -473,12 +473,12 @@ theorem usB {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
    have hRle:Fintype.card R≤2097152:=by
     rw[hRcard];exact (Finset.card_le_univ _).trans (le_of_eq BinaryLargeGap.index_card)
    exact exc.trans (Nat.mul_le_mul hRle height)
-  have hSeed: ∀ j a,((Q.coeff j).coeff a).natDegree≤440839323*q:=by
+  have hSeed: ∀ j a,((Q.coeff j).coeff a).natDegree≤436344758*q:=by
    intro j a
-   have:T+4263*H≤440839323*q:=by dsimp only[T,H];omega
+   have:T+4263*H≤436344758*q:=by dsimp only[T,H];omega
    exact (zcap j a).trans this
-  have hWmax:ubm Q wY≤43550791685:=by
-   have h1:ubm Q wY+858*(regular f).card ≤
+  have hWmax:ubm Q wY≤43578575589:=by
+   have h1:ubm Q wY+862*(regular f).card ≤
      W+4263*(f.WF-1048574):=by simpa only [show wY-1=1048574 by decide] using wt
    exact usF f.WF (regular f).card (three f).card (ubm Q wY) wfLo wfHi vCap h1
   have hRoot: ∀ z∈S,z ∉ E→BCHKSSubstitutionVanish.triEval Q z (P z)=0:=by
@@ -488,7 +488,7 @@ theorem usB {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
     (un6 f kcap wfLo wfHi (Az z) (many z hz) (forced z hz) (gapLo z hz))
   have hDef: ∀ z∈S,(ubm Q wY:ℤ) -
     (∑ i∈Az z,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ)) +
-    2*(7971:ℤ)*((Az z).card-(A6430:ℤ))≤343171500:=by
+    2*(7971:ℤ)*((Az z).card-(A6430:ℤ))≤346581900:=by
    intro z hz
    have hsite (i:I):
      (15942:ℤ)+4263*ucU.charge (f.k i) +
@@ -512,9 +512,9 @@ theorem usB {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
    have hgg:=gapHi z hz
    rw[← hcg] at hgg
    have hfl:wY-1≤f.WF:=f.lower
-   have hintW:(ubm Q wY:ℤ)+858*((regular f).card:ℤ) ≤
-     (15942*A6430-1+858*((regular f).card:ℤ) +
-      0*(236640-((f.WF-5242874:ℕ):ℤ))+3584*((three f).card:ℤ)) +
+   have hintW:(ubm Q wY:ℤ)+862*((regular f).card:ℤ) ≤
+     (15942*A6430-1+862*((regular f).card:ℤ) +
+      0*(236160-((f.WF-5242874:ℕ):ℤ))+3584*((three f).card:ℤ)) +
      4263*((f.WF:ℤ)-1048574):=by
     have:=Int.ofNat_le.mpr wt
     push_cast [Nat.cast_sub hfl] at this
@@ -524,7 +524,7 @@ theorem usB {u₀ u₁:I→K} {q:ℕ} (hq:q=1∨q=2)
     Finset.sum_congr rfl fun i _=>by unfold ucU.charge;rw[min_eq_left (kcap i)]
    rw[hce] at hsumL
    push_cast at hsumL hgg ⊢
-   change _≤(343171500:ℤ)
+   change _≤(346581900:ℤ)
    dsimp only[A6430] at hintW ⊢
    linarith only[hintW,hsumL,hgg]
   exact ⟨Q,E,qn,qd.trans (by decide),hEcard,hSeed,hWmax,hRoot,hDef⟩

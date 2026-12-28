@@ -6,12 +6,13 @@ set_option maxRecDepth 5800
 namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
 open ucG.umB
 def Cuts72 (z y m d:ℚ):Prop:=
- y≤7000 ∨ 13568≤y ∨ 11*m≤20480+3*y ∨
+ ( y≤7000 ∨ 13568≤y ∨ 11*m≤20480+3*y ∨
  (4*z+8192≤y ∧ 4096≤d) ∨ (4*z+4096≤y ∧ y≤8448) ∨
  (4*z+4096≤y ∧ y≤8960 ∧ 15*m≤61439+y ∧ 1024≤d) ∨
  (4*z+4096≤y ∧ 9216≤y ∧ 15*m≤61439+y ∧ 1024≤d) ∨
  (4*z+4096≤y ∧ 9472≤y ∧ 15*m≤61439+y) ∨
- (4*z+4096≤y ∧ 10240≤y ∧ 13*m≤53247+y)
+ (4*z+4096≤y ∧ 10240≤y ∧ 13*m≤53247+y)) ∧
+ (y≤5376∨16384≤y∨(y≤9344∧10*m≤4*y+1500)∨(9472≤y∧11*m≤17770+3*y)∨(y=4*z+8192∧4096≤d)∨(y=4*z+4096∧2048≤d)∨(y=4*z+4096∧1024≤d∧4*m≤7600+y)∨(y=4*z+12288∧16*m≤69631+y)∨(y≤6912∧4*z+2048≤y))
 def uAnw (P:ℤ) (sel:FifthJet.Trial) (z y Δ S W:ℚ):Prop:=
   4*S+42*P≤21*(8*z+(y-4*z))+12*max 0 Δ ∧
   match sel with
@@ -32,7 +33,7 @@ theorem uAZ9 {P z y Δ d S W:ℤ} {sel:FifthJet.Trial}
 theorem plus72 (f:ℕ→ℤ) (y z t:ℤ) (nn:0≤t) (bound:4*z+t≤y)
  (cap:∀i,f i≤8*z+(y-4*z-t)):
  ∃d:ℤ,0≤d ∧ 0≤y-4*z-d ∧ (∀i,f i≤8*z+(y-4*z-d)) ∧
- (∀k:ℤ,k=1024∨k=4096→4*z+k≤y→(∀i,f i≤8*z+(y-4*z-k))→k≤d) ∧ t≤d:=by
+ (∀k:ℤ,k=1024∨k=2048∨k=4096→4*z+k≤y→(∀i,f i≤8*z+(y-4*z-k))→k≤d) ∧ t≤d:=by
  obtain ⟨d,dn,rest,ok,top⟩:=gain72 f y z (by omega) (fun i=>(cap i).trans (by omega))
  refine ⟨max d t,by omega,by omega,?_,fun k h a b=>(top k h a b).trans (le_max_left _ _),le_max_right _ _⟩
  intro i
