@@ -1,12 +1,12 @@
 import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralCompanionPlaces6407
 import ProximityPrize.SubmissionBinaryLower.NativePlaceGeneralDegree6407
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 section
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
+namespace ProximityPrize.SubmissionBinaryLower.ubQ
 section
-open Polynomial B6401Params B6407Table4Common B6407Table4Common.KerD45Data
-open B6407Table4NonK B6407ExteriorNative B6407TerminalResultant
+open Polynomial ubl ubY ubY.ubN
+open uu7 ucP ucB
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 set_option maxHeartbeats 2000000
@@ -18,66 +18,66 @@ local notation "I" => BinaryIRSProfile.Index
 local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
 local notation (priority := high) "X" => Polynomial.X
-private noncomputable def polarSupport41 (u:FractionRing L[X]):Finset L:=
+private noncomputable def uAHL (u:FractionRing L[X]):Finset L:=
  (ratModel u).num.roots.toFinset∪(ratModel u).denom.roots.toFinset
-private theorem polarSupport41_sum (u:FractionRing L[X]) (A:Finset L) (h:polarSupport41 u⊆A):
+private theorem uAkH (u:FractionRing L[X]) (A:Finset L) (h:uAHL u⊆A):
   (∑ x∈A,ord x u)=spatialDegree u:=
- sum_ord_eq_intDegree _ _ (Finset.subset_union_left.trans h) (Finset.subset_union_right.trans h)
+ ujp _ _ (Finset.subset_union_left.trans h) (Finset.subset_union_right.trans h)
 private theorem nz (p:K[X]) (pn:p≠0):planeMap p≠0:=
  fun e=> pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using e))
-theorem native_differentiated_pole_degree {D:KerD45Data} (S:KerD45Syzygy D)
+theorem uCZ4 {D:ubN} (S:ubh D)
   (p0:S.P0≠0) (bn:D.gj 1≠0) (p q r:K[X]) (qn:q≠0)
   (p2:p^2=(D.gj 2*D.gj 0).derivative)
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (R T:E) (norm:(D.f1.map planeMap).eval (planeValue S)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (Ds:nativeDifferentiatedProduct D q≠0) (cap: ∀ i,D.k i≤3)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<520856):
-  1048576+4*(D.n3:ℤ)+spatialDegree (rationalOdd (nativeBetaCoefficient D))≤
-   spatialDegree (planeMap q*nativeShiftedQuotient S q r)+
-    spatialDegree (nativeDifferentiatedProduct D q)+4*((D.n0+D.n1:ℕ):ℤ):=by
- let f:=nativeDifferentiatedProduct D q
- let u:=nativeShiftedQuotient S q r
+  (Ds:umN D q≠0) (cap: ∀ i,D.k i≤3)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<525072):
+  1048576+4*(D.n3:ℤ)+spatialDegree (rationalOdd (udN D))≤
+   spatialDegree (planeMap q*ud5 S q r)+
+    spatialDegree (umN D q)+4*((D.n0+D.n1:ℕ):ℤ):=by
+ let f:=umN D q
+ let u:=ud5 S q r
  let w:=f*u
  let g:=ext w
- have un:u≠0:=native_shifted_quotient_nonzero S p0 q r q2 r2
+ have un:u≠0:=ukT S p0 q r q2 r2
  have wn:w≠0:=mul_ne_zero Ds un
- have On:rationalOdd (nativeBetaCoefficient D)≠0:=
-  fun z=> Ds (by unfold nativeDifferentiatedProduct;rw[z,mul_zero,general_derivative_zero])
- let A:=polarSupport41 g ∪ threePolarNodes D
+ have On:rationalOdd (udN D)≠0:=
+  fun z=> Ds (by unfold umN;rw[z,mul_zero,umm])
+ let A:=uAHL g ∪ uqV D
  have row (x:L) (_:x∈A):
-   4*threeSiteIndicator D x≤ord x g+4*squarePolarAllowance D x:=by
-  have nn:0≤ squarePolarAllowance D x:=by
-   unfold squarePolarAllowance
+   4*uk3 D x≤ord x g+4*ucY D x:=by
+  have nn:0≤ ucY D x:=by
+   unfold ucY
    split<;>omega
-  unfold threeSiteIndicator
-  by_cases hx:x∈threePolarNodes D
+  unfold uk3
+  by_cases hx:x∈uqV D
   ·rw[if_pos hx]
    obtain ⟨i,hi,ix'⟩:=Finset.mem_map.mp hx
    have hk:D.k i=3:=(Finset.mem_filter.mp hi).2
    have ix:x=jK (BinaryIRSProfile.domain i):=ix'.symm
-   have h:=native_general_differentiated_place_three41 S p0 bn p q r qn p2 q2 r2 R T norm Ds i hk x ix
+   have h:=uCaB S p0 bn p q r qn p2 q2 r2 R T norm Ds i hk x ix
    change 4≤ ord x g at h
    omega
   ·rw[if_neg hx]
-   have h:=native_general_differentiated_place S p0 bn p q r qn p2 q2 r2 R T norm Ds cap x
-   change -4*squarePolarAllowance D x≤ ord x g at h
+   have h:=uCaA S p0 bn p q r qn p2 q2 r2 R T norm Ds cap x
+   change -4*ucY D x≤ ord x g at h
    omega
  have res:=Finset.sum_le_sum row
- rw[← Finset.mul_sum,sum_threeSiteIndicator_eq D cap A Finset.subset_union_right,
-  Finset.sum_add_distrib,←Finset.mul_sum,polarSupport41_sum g A Finset.subset_union_left] at res
- have lo:=sum_allowance_le D A
- rw[spatialDegree_extend jK _ wn] at res
+ rw[← Finset.mul_sum,u8w D cap A Finset.subset_union_right,
+  Finset.sum_add_distrib,←Finset.mul_sum,uAkH g A Finset.subset_union_left] at res
+ have lo:=umP D A
+ rw[uec jK _ wn] at res
  have deg:4*(D.n3:ℤ)≤ spatialDegree w+4*((D.n0+D.n1:ℕ):ℤ):=by omega
- have qDegree:=native_nonsquare_q_degree bn q qn q2 width On
- rw[show spatialDegree w=spatialDegree f+spatialDegree u from spatialDegree_mul Ds un] at deg
- change 1048576+4*(D.n3:ℤ)+spatialDegree (rationalOdd (nativeBetaCoefficient D))≤
+ have qDegree:=utm bn q qn q2 width On
+ rw[show spatialDegree w=spatialDegree f+spatialDegree u from uc8 Ds un] at deg
+ change 1048576+4*(D.n3:ℤ)+spatialDegree (rationalOdd (udN D))≤
   spatialDegree (planeMap q*u)+spatialDegree f+4*((D.n0+D.n1:ℕ):ℤ)
- rw[spatialDegree_mul (nz _ qn) un,spatialDegree_algebraMap]
+ rw[uc8 (nz _ qn) un,spatialDegree_algebraMap]
  omega
 end
 section
-open B6407Table4Common B6407Table4Common.KerD45Syzygy B6407Table4Common.KerD45Data B6407P0Profile
+open ubY ubY.ubh ubY.ubN uea
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators
 set_option maxRecDepth 3400

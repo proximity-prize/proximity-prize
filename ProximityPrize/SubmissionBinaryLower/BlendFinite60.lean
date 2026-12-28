@@ -1,12 +1,12 @@
 import ProximityPrize.SubmissionBinaryLower.BlendStamp60
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 section UnitBlendPatch60
 set_option maxHeartbeats 1120000
 set_option maxRecDepth 6800
 noncomputable section
-namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push
-open Polynomial B6401ContactKerD B6407Prefix B6407Prefix.Jet49 FifthJet Sections51 Sections51.Grove
+namespace ProximityPrize.SubmissionBinaryLower.ucH.Push
+open Polynomial ubi ucD ucD.Jet49 FifthJet uco uco.Grove
 open scoped Classical BigOperators
 local notation (priority:=high) "X" => Polynomial.X
 variable {L:Type} [Field L] [CharP L 2] {I:Type}
@@ -21,7 +21,7 @@ theorem jetVar {A h f J:BiPoly L} {y:Fr} (s:ℕ) (c:L) (ah:h=C X*A+J)
   (ord:high (s+1) (V(y) h)) (res:high (s+2) (V(y) J))
   (slope:V(y) h*d.d1 y=V(y) f):
   high (3*s+4) (V(y) h^3*d.d2 y+V(y) (modQ A f h c)):=by
-  have two:=(regular12 N yy).2
+  have two:=(usU N yy).2
   have t:=markTaylor N c hit
   have he:V(y) h=φ X*V(y) A+V(y) J:=by
    simpa only [map_add,map_mul,coe_eval₂RingHom,eval₂_C] using congrArg (V(y)) ah
@@ -61,7 +61,7 @@ theorem peak3 [Fintype I] (src:h=C a*X^4+C b*X^2+C c) (hd:h.natDegree≤4)
   have w:=p.add (hpoly z)
   rwa [add_assoc,CharTwo.add_self_eq_zero,add_zero] at w
  obtain ⟨T,te,peak⟩:=valPeak src b0 m3 tag y r hy ord
- obtain ⟨A,ad,eq⟩:=liftRestCore src hd b0 h0 te
+ obtain ⟨A,ad,eq⟩:=uA22 src hd b0 h0 te
  refine ⟨A,_,ad,eq,?_⟩
  intro j hj
  have q:=(high.basic a).mul (peak j hj)
@@ -88,7 +88,7 @@ theorem peak1 (src:h=C a*X^4+C b*X^2+C c) (hd:h.natDegree≤4)
   have sq (p q:L[X]):(p+q)^2=p^2+q^2:=by
    linear_combination (p*q)*CharTwo.two_eq_zero (R:=L[X])
   rw[show (X+C α)^4=((X+C α)^2)^2 by ring,sq,sq,map_add,map_mul,map_mul,map_pow,map_pow];ring
- obtain ⟨A,ad,eq⟩:=splitH_fact hd
+ obtain ⟨A,ad,eq⟩:=uBOF hd
  refine ⟨A,_,ad,eq,?_⟩
  intro j hj
  have lo:r j≤1:=by
@@ -107,7 +107,7 @@ theorem peak1 (src:h=C a*X^4+C b*X^2+C c) (hd:h.natDegree≤4)
  exact (((high.basic (C (a.eval 0))).mul ((hy j hj).2.pow 4)).down (by omega)).add
        (((high.basic (C (b.eval 0))).mul ((hy j hj).2.pow 2)).down (by omega))
 end Blend
-end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
+end ProximityPrize.SubmissionBinaryLower.ucH.Push
 end
 end UnitBlendPatch60
 
@@ -116,8 +116,8 @@ section
 set_option maxHeartbeats 1120000
 set_option maxRecDepth 6800
 noncomputable section
-namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push
-open Polynomial B6401ContactKerD B6407Prefix B6407Prefix.Jet49 FifthJet Sections51 Sections51.Grove
+namespace ProximityPrize.SubmissionBinaryLower.ucH.Push
+open Polynomial ubi ucD ucD.Jet49 FifthJet uco uco.Grove
 open scoped Classical BigOperators
 local notation (priority:=high) "X" => Polynomial.X
 variable {L:Type} [Field L] [CharP L 2] {I:Type}
@@ -144,7 +144,7 @@ theorem markPaid [Fintype I] (α:L) (P Q:I→ L[X]) (y:I→ Fr) (r:I→ℕ) (w:�
   refine ⟨0,by simp,fun i hi=>?_⟩
   have h:w≤r i:=le_of_not_gt (fun t=>ex ⟨i,hi,t⟩)
   rw[map_zero,add_zero]
-  exact (((val i).pow 3).mul (regular12 N (hy i hi).1).2).down (by omega)
+  exact (((val i).pow 3).mul (usU N (hy i hi).1).2).down (by omega)
  obtain ⟨i,hi,lt⟩:=ex
  have u:=win i hi
  have patch:∃A J:BiPoly L,A.natDegree≤4∧h=C X*A+J∧∀j,tag j→ high (r j+1) (V(y j) J):=by
@@ -155,7 +155,7 @@ theorem markPaid [Fintype I] (α:L) (P Q:I→ L[X]) (y:I→ Fr) (r:I→ℕ) (w:�
   ·exact peak3 src hd b0 tag y r hy (fun j _=>val j) (fun j ht=>by have:=win j ht;omega) i hi
     (by simpa only [show r i+1=4 by omega] using top i)
  obtain ⟨A,J,ad,eq,res⟩:=patch
- refine ⟨_,modQ_degree α ad fd hd,?_⟩
+ refine ⟨_,uAiW α ad fd hd,?_⟩
  intro j hj
  have z:=win j hj
  have lo:2≤w:=by rcases wd with h|h|h<;>omega
@@ -198,16 +198,16 @@ theorem corr [Fintype I] (α:L) (P Q:I→ L[X]) (y:I→ Fr) (r k:I→ℕ) (w:ℕ
  rw[ke,ite_eq_right h,add_zero]
  apply chargeBound gd bd room zd (hn j) (rep j) (recov j) (dv j)
  rw[map_zero,add_zero]
- exact (((val j).pow 3).mul (regular12 N h0).2).down (by omega)
+ exact (((val j).pow 3).mul (usU N h0).2).down (by omega)
 end Blend
-end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
+end ProximityPrize.SubmissionBinaryLower.ucH.Push
 end
 end
 section
-namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
-open Polynomial B6401KerDOrders B6401ContactKerD B6407Table4Common B6401Params
+namespace ProximityPrize.SubmissionBinaryLower.ucD.uc3
+open Polynomial ucn ubi ubY ubl
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open N47 B6407NativePlace.Fourth47 B6407NativePlace.Fourth47.Family47
+open N47 ubQ.ub2 ubQ.ub2.ubr
 open scoped Classical BigOperators
 set_option maxHeartbeats 1850000
 set_option maxRecDepth 6300
@@ -216,41 +216,41 @@ local notation "I" => BinaryIRSProfile.Index
 local notation "L" => AlgebraicClosure K
 local notation (priority := high) "X" => Polynomial.X
 noncomputable section
-variable {D:KerD45Data}
+variable {D:ubN}
 open Jet49
-open Darboux51.Sections51.Grove Darboux51.Sections51.Move51
+open ucH.uco.Grove ucH.uco.ufD
 local notation "φ" => algebraMap K[X] (FractionRing K[X])
 local notation "ψ" => algebraMap L[X] (FractionRing L[X])
-open B6407NativePlace Darboux51 FifthJet Darboux51.Sections51
+open ubQ ucH FifthJet ucH.uco
 open Twin.Cool.Link.Root
-namespace Crop51
+namespace ugI
 local notation "EL" => FractionRing L[X]
 local notation "V("y")" => eval₂RingHom ψ y
 variable {dL:Hasse (FractionRing L[X])} (NL:Native (F:=L) dL)
 variable {d:Hasse (FractionRing K[X])} (N:Native (F:=K) d)
 local notation "EK" => FractionRing K[X]
 local notation "E("y")" => eval₂RingHom φ y
-open Darboux51.Sections51.Mirror51
-open Darboux51.Push
-open Darboux51.Push.Blend
+open ucH.uco.ug1
+open ucH.Push
+open ucH.Push.Blend
 local notation "μ" => mapRingHom ι
 variable {U:Finset K} {w H G J m e:ℕ} {g A:BiPoly L} {P Q:K→ K[X]}
 local notation "p₀" => (fun i:↥U=>μ (P i))
 local notation "q₀" => (fun i:↥U=>μ (Q i))
-def bill60 (D:KerD45Data) (P Q:K[X]) (v:L):ℕ:=
-  2*r51 D P Q v+(if (μ P).eval v=centre60 D v*(μ Q).eval v then feeAt60 D v else 0)
-theorem image60 (D:KerD45Data) (P Q:K[X]) (qn:Q≠0):
+def bill60 (D:ubN) (P Q:K[X]) (v:L):ℕ:=
+  2*r51 D P Q v+(if (μ P).eval v=u3w D v*(μ Q).eval v then uvq D v else 0)
+theorem uAFt (D:ubN) (P Q:K[X]) (qn:Q≠0):
  Push.form (h D) 4 (μ P) (μ Q)=μ (liftH D P Q):=by
  have q:φ Q≠0:=(_root_.map_ne_zero_iff φ (IsFractionRing.injective _ _)).mpr qn
  have b:φ Q*(φ P/φ Q)=φ P:=mul_div_cancel₀ _ q
  have k:Push.form D.f1 4 P Q=liftH D P Q:=by
   apply IsFractionRing.injective K[X] EK
-  rw[frmRat _ _ D.f1_natDegree_eq.le qn b,(hom51 D _ _ _ b.symm).1]
+  rw[frmRat _ _ D.uhq.le qn b,(hom51 D _ _ _ b.symm).1]
  rw[←k,Push.form_map]
-theorem quotient60 (P Q:K[X]):
+theorem uDBL (P Q:K[X]):
  liftRat K L (φ P/φ Q)=ψ (μ P)/ψ (μ Q):=by
- rw[map_div₀,liftRat_map,liftRat_map]
-theorem order60 (D:KerD45Data) (P Q:K[X]) (v:L) (qn:(μ Q).eval v≠0)
+ rw[map_div₀,unS,unS]
+theorem uAjJ (D:ubN) (P Q:K[X]) (v:L) (qn:(μ Q).eval v≠0)
  (nn:liftH D P Q≠0) (hd:(h D).natDegree≤4):
  let y:=move v (ψ (μ P)/ψ (μ Q))
  let z:=V(y) ((h D).map (shifted v))
@@ -258,32 +258,32 @@ theorem order60 (D:KerD45Data) (P Q:K[X]) (v:L) (qn:(μ Q).eval v≠0)
  intro y z
  have n:μ Q≠0:=fun e=>qn (by rw[e,eval_zero])
  have b:Q≠0:=fun e=>n (by rw[e,map_zero])
- have nv:μ (liftH D P Q)≠0:=Graph47.mapped nn
+ have nv:μ (liftH D P Q)≠0:=udI.mapped nn
  have a:=congrArg (move v) (formFrac (h D) (μ P) (μ Q) n hd)
- rw[image60 _ _ _ b,map_mul,map_pow,move_eval,move_map v (μ Q),←map_pow ψ] at a
+ rw[uAFt _ _ _ b,map_mul,map_pow,move_eval,move_map v (μ Q),←map_pow ψ] at a
  change move v (ψ (μ (liftH D P Q)))=ψ ((taylor v (μ Q))^4)*z at a
  constructor
  ·apply divreg (Q:=(taylor v (μ Q))^4) (by rw[eval_pow,taylor_eval,zero_add];exact pow_ne_zero _ qn)
   rw[←a,move_map]
-  exact hpoly ((taylor_power_dvd _ _ _).mpr (pow_rootMultiplicity_dvd _ _))
+  exact hpoly ((uqU _ _ _).mpr (pow_rootMultiplicity_dvd _ _))
  intro r
  have h₁:=high.mul (high.basic ((taylor v (μ Q))^4)) r
  rw[zero_add,←a] at h₁
  have ord:rootMultiplicity v (μ (liftH D P Q))+1≤rootMultiplicity v (μ (liftH D P Q)):=
   (le_rootMultiplicity_iff nv).mpr (high_power v h₁)
  omega
-end Crop51
+end ugI
 end
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
+end ProximityPrize.SubmissionBinaryLower.ucD.uc3
 end
 end UnitBlendPlace60
 
 section UnitBlendFinite60
 section
-namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
-open Polynomial B6401KerDOrders B6401ContactKerD B6407Table4Common B6401Params
+namespace ProximityPrize.SubmissionBinaryLower.ucD.uc3
+open Polynomial ucn ubi ubY ubl
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open N47 B6407NativePlace.Fourth47 B6407NativePlace.Fourth47.Family47
+open N47 ubQ.ub2 ubQ.ub2.ubr
 open scoped Classical BigOperators
 set_option maxHeartbeats 1850000
 set_option maxRecDepth 6300
@@ -292,29 +292,29 @@ local notation "I" => BinaryIRSProfile.Index
 local notation "L" => AlgebraicClosure K
 local notation (priority := high) "X" => Polynomial.X
 noncomputable section
-variable {D:KerD45Data}
+variable {D:ubN}
 open Jet49
-open Darboux51.Sections51.Grove Darboux51.Sections51.Move51
+open ucH.uco.Grove ucH.uco.ufD
 local notation "φ" => algebraMap K[X] (FractionRing K[X])
 local notation "ψ" => algebraMap L[X] (FractionRing L[X])
-open B6407NativePlace Darboux51 FifthJet Darboux51.Sections51
+open ubQ ucH FifthJet ucH.uco
 open Twin.Cool.Link.Root
-namespace Crop51
+namespace ugI
 local notation "EL" => FractionRing L[X]
 local notation "V("y")" => eval₂RingHom ψ y
 variable {dL:Hasse (FractionRing L[X])} (NL:Native (F:=L) dL)
 variable {d:Hasse (FractionRing K[X])} (N:Native (F:=K) d)
 local notation "EK" => FractionRing K[X]
 local notation "E("y")" => eval₂RingHom φ y
-open Darboux51.Sections51.Mirror51
-open Darboux51.Push
-open Darboux51.Push.Blend
+open ucH.uco.ug1
+open ucH.Push
+open ucH.Push.Blend
 local notation "μ" => mapRingHom ι
 variable {U:Finset K} {w H G J m e:ℕ} {g A:BiPoly L} {P Q:K→ K[X]}
 local notation "p₀" => (fun i:↥U=>μ (P i))
 local notation "q₀" => (fun i:↥U=>μ (Q i))
 include NL in
-theorem atFinite60 (ct:ChartNative47 D) (S:KerD45Syzygy D) (kcap:∀i,D.k i≤3)
+theorem uBT7 (ct:ChartNative47 D) (S:ubh D) (kcap:∀i,D.k i≤3)
  (sh:Sheet w G J m e g A p₀ q₀) (room:2*m+14≤e)
  (eq:∀i:↥U,let y:=ψ (μ (P i))/ψ (μ (Q i))
     V(y) (f D)=V(y) (h D)*dL.d1 y∧V(y) A=(V(y) g)^2*(V(y) (h D))^3*dL.d2 y)
@@ -322,12 +322,12 @@ theorem atFinite60 (ct:ChartNative47 D) (S:KerD45Syzygy D) (kcap:∀i,D.k i≤3)
  (sol:∀j∈U,liftC D (P j) (Q j)=0∧liftH D (P j) (Q j)≠0)
  (k:Option L→↥U→ℕ) (ke:∀i:↥U,k (some v) i=bill60 D (P i) (Q i) v):
  fixes w G J m e g A p₀ q₀ k (some v) ∧
- covers w G m g p₀ q₀ k (some v) (4*(rootMultiplicity v (resultant47 D):ℝ)+capAt60 D v):=by
- let z:=centre60 D v
+ covers w G m g p₀ q₀ k (some v) (4*(rootMultiplicity v (uho D):ℝ)+ur3 D v):=by
+ let z:=u3w D v
  let r (i:K):=r51 D (P i) (Q i) v
  let B:=U.sup r
- obtain ⟨c,an,hp,rn,rs,cf,ch,sect⟩:=chart51 ct v z U P Q B qn sol (fun i hi=>Finset.le_sup (f:=r) hi)
- obtain ⟨grid,n,o,inp,fee,cap,wd,mx⟩:=stamp60 ct S kcap v c an hp rn (near51 cf) (near51 ch)
+ obtain ⟨c,an,hp,rn,rs,cf,ch,sect⟩:=uArd ct v z U P Q B qn sol (fun i hi=>Finset.le_sup (f:=r) hi)
+ obtain ⟨grid,n,o,inp,fee,cap,wd,mx⟩:=uDd7 ct S kcap v c an hp rn (near51 cf) (near51 ch)
  choose s sr sy st sm using fun j:↥U=>sect j j.property
  let y (i:↥U):=move v (ψ (μ (P i))/ψ (μ (Q i)))
  let p:=up w p₀ q₀ (some v)
@@ -345,23 +345,23 @@ theorem atFinite60 (ct:ChartNative47 D) (S:KerD45Syzygy D) (kcap:∀i,D.k i≤3)
   rw[taylor_eval,taylor_eval,zero_add]
  have ex (i:↥U):high (r i) (V(y i) ((h D).map (shifted v)))∧
     ¬high (r i+1) (V(y i) ((h D).map (shifted v))):=
-  order60 D _ _ v (qn i i.property) (sol i i.property).2 ct.hc.le
+  uAjJ D _ _ v (qn i i.property) (sol i i.property).2 ct.hc.le
  constructor
- ·refine Blend.corr (f:=(f D).map (shifted v)) (g:=g.map (shifted v)) (B:=A.map (shifted v)) NL z p q y (fun i=>r i) (k (some v)) (feeAt60 D v) (tr_src60 D v)
+ ·refine Blend.corr (f:=(f D).map (shifted v)) (g:=g.map (shifted v)) (B:=A.map (shifted v)) NL z p q y (fun i=>r i) (k (some v)) (uvq D v) (uBPT D v)
     (natDegree_map_le.trans ct.hc.le) (natDegree_map_le.trans ct.fc)
     (natDegree_map_le.trans sh.gd) (natDegree_map_le.trans sh.bd) room qq rep ?_ ?_
     (fun i=>(ex i).1) (fun i=>(ex i).2) wd ?_ ?_
   ·intro i
    have h₁:=congrArg (move v) (eq i).1
-   rw[map_mul,move_eval,move_eval,(move_d12 NL v _).1] at h₁
+   rw[map_mul,move_eval,move_eval,(u4s NL v _).1] at h₁
    exact h₁.symm
   ·intro i
    have h₁:=congrArg (move v) (eq i).2
-   rw[map_mul,map_mul,map_pow,map_pow,move_eval,move_eval,move_eval,(move_d12 NL v _).2,
+   rw[map_mul,map_mul,map_pow,map_pow,move_eval,move_eval,move_eval,(u4s NL v _).2,
     mul_assoc] at h₁
    exact h₁
   ·intro i hi
-   by_cases pos:0<feeAt60 D v
+   by_cases pos:0<uvq D v
    ·have eq:=(inp.2.2.2 (mx pos).1).1.first (s i) ((st i).mpr ((hit i).mp hi))
     have t:=(s i).step 0
     rw[(s i).zero,eq,zero_add] at t
@@ -375,7 +375,7 @@ theorem atFinite60 (ct:ChartNative47 D) (S:KerD45Syzygy D) (kcap:∀i,D.k i≤3)
  refine Blend.span inp s p q y (C z) qq rep ?_ _ _ ?_ ?_ _ ?_
  ·intro i
   have a:=sy i
-  rw[quotient60] at a
+  rw[uDBL] at a
   exact a
  ·intro i
   rw[ke,bill60,fee,sr,if_congr (st i) rfl rfl]
@@ -383,8 +383,8 @@ theorem atFinite60 (ct:ChartNative47 D) (S:KerD45Syzygy D) (kcap:∀i,D.k i≤3)
  ·intro i;exact Nat.le_add_left _ _
  rw[rs]
  exact add_le_add le_rfl (by exact_mod_cast cap)
-end Crop51
+end ugI
 end
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
+end ProximityPrize.SubmissionBinaryLower.ucD.uc3
 end
 end UnitBlendFinite60

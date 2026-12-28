@@ -1,10 +1,10 @@
 import ProximityPrize.SubmissionBinaryLower.OuterPair72
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option maxHeartbeats 900000
 set_option maxRecDepth 5000
-namespace ProximityPrize.SubmissionBinaryLower.Outer72
-open Polynomial B6401ContactKerD B6402SeedCoordinates B6402MixedDegree
+namespace ProximityPrize.SubmissionBinaryLower.uiU
+open Polynomial ubi uck ucK
 open scoped BigOperators Classical
 noncomputable section
 variable {K:Type} [Field K] [CharP K 2]
@@ -12,15 +12,15 @@ local notation "A" => Polynomial K
 local notation "B" => Polynomial (Polynomial K)
 local notation "P" => ContactPoly (Polynomial K)
 local notation (priority:=high) "X" => Polynomial.X
-open B6407GradedShear
+open udR
 theorem shape {f:P} (sl:f.natDegree=1) (iv:contactDeriv f=0):
  derivative (cf f 1 4)=head f ∧ cf f 1 1=0 ∧ cf f 1 3=0:=by
- have e:=coeff_contactDeriv f 1
+ have e:=uhv f 1
  rw[iv,coeff_zero,if_neg (by decide)] at e
  have a:=congrArg (fun p:Polynomial B=>p.coeff 4) e
  change (0:Polynomial B).coeff 4=(_+_:Polynomial B).coeff 4 at a
  rw[coeff_zero,coeff_add,coeff_dXBi,coeff_derivative] at a
- have e2:=coeff_contactDeriv f 2
+ have e2:=uhv f 2
  rw[iv,coeff_zero,if_neg (by decide),coeff_eq_zero_of_natDegree_lt (by omega: f.natDegree<2)] at e2
  have t (i:ℕ):(f.coeff 1).coeff (i+1)*(i+1:B)=0:=by
   have u:=congrArg (fun p:Polynomial B=>p.coeff i) e2.symm
@@ -36,12 +36,12 @@ theorem shape {f:P} (sl:f.natDegree=1) (iv:contactDeriv f=0):
  ·simpa [cf] using t 0
  ·simpa [cf,two] using t 2
 
-theorem degree {f:P} (fw:wdeg 1048575 f≤5664000)
+theorem degree {f:P} (fw:wdeg 1048575 f≤5665389)
  (i:ℕ) (hi:i≤4) (quartic:(f.coeff 1).natDegree=4):
- (cf f 1 i).natDegree+i*1048575+1048574≤5664000:=by
+ (cf f 1 i).natDegree+i*1048575+1048574≤5665389:=by
  by_cases ne:cf f 1 i=0
  ·rw[ne,natDegree_zero];omega
- exact (wdeg_le_iff _ _ _).mp fw 1 i (cf f 1 i).natDegree (by change (cf f 1 i).coeff _≠0;rw[coeff_natDegree];exact leadingCoeff_ne_zero.mpr ne)
+ exact (ug4 _ _ _).mp fw 1 i (cf f 1 i).natDegree (by change (cf f 1 i).coeff _≠0;rw[coeff_natDegree];exact leadingCoeff_ne_zero.mpr ne)
 
 variable {I:Type} [Fintype I]
 def nodes (x:I→K):A:=∏i:I,(X-C (x i))
@@ -51,15 +51,15 @@ def Caught (x:I→K) (f:P) (h:B) (z:K):Prop:=
 theorem grid_peak (x:I→K):peak ((nodes x).map C) 0:=by
  intro i;rw[coeff_map,natDegree_C]
 theorem peak.prod {a b:B} {H:ℕ} (pa:peak a H) (pb:peak b 0) (an:a≠0) (bn:b≠0):peak (a*b) H:=by
- have u:seedDegree a≤H:=(seedDegree_le ..).mpr pa
- have v:seedDegree b≤0:=(seedDegree_le ..).mpr pb
- apply (seedDegree_le ..).mp
- rw[seedDegree_mul an bn];omega
+ have u:seedDegree a≤H:=(uur ..).mpr pa
+ have v:seedDegree b≤0:=(uur ..).mpr pb
+ apply (uur ..).mp
+ rw[uAWx an bn];omega
 
 theorem stable {f:P} {q:ℕ} (x:I→K) (sz:Fintype.card I=2097152)
  (fn:f≠0) (sl:f.natDegree=1) (iv:contactDeriv f=0) (qu:(f.coeff 1).natDegree=4)
- (fw:wdeg 1048575 f≤5664000) (ht:mixed q f≤42*q):
- ∃ (h:B) (E:Finset K),Gate f h (mixed q f) ∧ h.natDegree≤421126 ∧
+ (fw:wdeg 1048575 f≤5665389) (ht:mixed q f≤42*q):
+ ∃ (h:B) (E:Finset K),Gate f h (mixed q f) ∧ h.natDegree≤422515 ∧
    E.card≤470000000*q ∧ ∀z∉E,Clear x f h z ∧ Caught x f h z:=by
  by_cases tn:head f=0
  ·refine ⟨1,∅,⟨one_ne_zero,?_,fun _=>one_dvd _,Or.inl rfl⟩,by simp,by simp,?_⟩
@@ -75,24 +75,24 @@ theorem stable {f:P} {q:ℕ} (x:I→K) (sz:Fintype.card I=2097152)
   intro i
   by_cases hn:(cf f r y).coeff i=0
   ·simp[hn]
-  exact (Nat.le_add_right _ _).trans ((mixed_le_iff q _ f).mp le_rfl r y i hn)
+  exact (Nat.le_add_right _ _).trans ((ujW q _ f).mp le_rfl r y i hn)
  have an:a≠0:=by
   unfold a cf
   rw[←qu,coeff_natDegree]
   apply leadingCoeff_ne_zero.mpr
   rw[←sl,coeff_natDegree];exact leadingCoeff_ne_zero.mpr fn
- have ad:a.natDegree≤421126:=by have u:=degree fw 4 (by decide) qu;unfold a;omega
- have bd:b.natDegree≤2518276:=by have u:=degree fw 2 (by decide) qu;unfold b;omega
- have cd:c.natDegree≤4615426:=by have u:=degree fw 0 (by decide) qu;unfold c;omega
+ have ad:a.natDegree≤422515:=by have u:=degree fw 4 (by decide) qu;unfold a;omega
+ have bd:b.natDegree≤2519665:=by have u:=degree fw 2 (by decide) qu;unfold b;omega
+ have cd:c.natDegree≤4616815:=by have u:=degree fw 0 (by decide) qu;unfold c;omega
  have sh:=shape sl iv
- have hd:(head f).natDegree≤421126:=by
+ have hd:(head f).natDegree≤422515:=by
   rw[←sh.1];exact (natDegree_derivative_le a).trans ((Nat.sub_le ..).trans ad)
  have xn:nodes x≠0:=Finset.prod_ne_zero_iff.mpr fun i _=>X_sub_C_ne_zero _
  have xd:(nodes x).natDegree=2097152:=by
   unfold nodes;rw[natDegree_prod _ _ (fun i _=>X_sub_C_ne_zero (x i))];simp[sz]
  have mn:(nodes x).map C≠(0:B):=(Polynomial.map_ne_zero_iff C_injective).mpr xn
  have dn:d≠0:=mul_ne_zero tn mn
- have dd:d.natDegree≤2518278:=by
+ have dd:d.natDegree≤2519667:=by
   refine natDegree_mul_le.trans ?_
   have l:((nodes x).map C:B).natDegree≤(nodes x).natDegree:=natDegree_map_le
   omega
@@ -140,4 +140,4 @@ theorem stable {f:P} {q:ℕ} (x:I→K) (sz:Fintype.card I=2097152)
  ·rw[eq,map_mul];exact mul_ne_zero hl lo
  exact ge z hz.2.1 l (je z hz.1 l ra rb) rc
 end
-end ProximityPrize.SubmissionBinaryLower.Outer72
+end ProximityPrize.SubmissionBinaryLower.uiU

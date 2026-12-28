@@ -1,10 +1,10 @@
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalData6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaSecondInfinity6407
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 section
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.NativeAlphaData
-open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407ExteriorNative
+namespace ProximityPrize.SubmissionBinaryLower.ubQ.NativeAlphaData
+open Polynomial ubl ubY ucB ucP
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 5900
@@ -12,30 +12,30 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "E" => FractionRing K[X]
 private theorem nz (p:K[X]) (pn:p≠0):planeMap p≠0 :=
  fun z => pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
-variable {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]} {R T:E}
+variable {D:ubN} {s:ubh D} {p q r:K[X]} {R T:E}
 variable {A:NativeAlphaData s p q R T} {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
 theorem TerminalData.det_ne (d:TerminalData A B r) :
-  nativeDeterminantValue p q r≠0 :=
+  udG p q r≠0 :=
  d.det.symm ▸ pow_ne_zero _ d.root_ne
 theorem TerminalData.S_ne (d:TerminalData A B r):d.S≠0:=mul_ne_zero d.det_ne d.direction_ne
 theorem TerminalData.direction_degrees (d:TerminalData A B r) (bn:D.gj 1≠0)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<520856) :
-  let k:=spatialDegree (nativeDeterminantValue p q r)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<525072) :
+  let k:=spatialDegree (udG p q r)
   let fo:=spatialDegree (rationalOdd A.layer.next)
   let d₂:=spatialDegree B.next
   spatialDegree d.S=k+spatialDegree d.direction ∧
    2*spatialDegree d.S=2*k+2*spatialDegree R-1048576-fo+d₂:=by
- let k:=nativeDeterminantValue p q r
+ let k:=udG p q r
  let z:=planeMap (A.secondG B)
  have zN:=nz _ d.secondG_ne
- have gDegree:=(A.second_G_degree B bn width).2
+ have gDegree:=(A.uln B bn width).2
  have rDegree:=congrArg spatialDegree d.R_eq
- rw[spatialDegree_mul zN d.direction_ne,spatialDegree_algebraMap,gDegree] at rDegree
+ rw[uc8 zN d.direction_ne,spatialDegree_algebraMap,gDegree] at rDegree
  have foEq:=congrArg spatialDegree B.odd_eq
  have dN:=nz _ B.den_ne
- rw[spatialDegree_mul B.next_ne (pow_ne_zero _ dN),spatialDegree_pow dN,spatialDegree_algebraMap] at foEq
+ rw[uc8 B.next_ne (pow_ne_zero _ dN),udA dN,spatialDegree_algebraMap] at foEq
  have Sdeg:spatialDegree d.S=spatialDegree k+spatialDegree d.direction :=
-  spatialDegree_mul d.det_ne d.direction_ne
+  uc8 d.det_ne d.direction_ne
  refine ⟨Sdeg,?_⟩
  rw[Sdeg]
  push_cast at rDegree foEq
@@ -43,10 +43,10 @@ theorem TerminalData.direction_degrees (d:TerminalData A B r) (bn:D.gj 1≠0)
   2*spatialDegree k+2*spatialDegree R-1048576-spatialDegree (rationalOdd A.layer.next)+spatialDegree B.next
  linarith only[rDegree,foEq]
 theorem TerminalData.signed_degree_rows (d:TerminalData A B r) (bn:D.gj 1≠0) (qn:q≠0)
-  (q2:q^2=(D.gj 2*D.gj 1).derivative) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<520856) :
-  let k:=spatialDegree (nativeDeterminantValue p q r)
-  let e:=spatialDegree (planeMap q*nativeShiftedQuotient s q r)
-  let φ:=spatialDegree (rationalOdd (nativeBetaCoefficient D))
+  (q2:q^2=(D.gj 2*D.gj 1).derivative) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<525072) :
+  let k:=spatialDegree (udG p q r)
+  let e:=spatialDegree (planeMap q*ud5 s q r)
+  let φ:=spatialDegree (rationalOdd (udN D))
   let d₁:=spatialDegree A.layer.next
   let d₂:=spatialDegree B.next
   let dp:=spatialDegree A.P
@@ -56,8 +56,8 @@ theorem TerminalData.signed_degree_rows (d:TerminalData A B r) (bn:D.gj 1≠0) (
  let W:=planeMap (A.cross B)
  let g:=planeMap (C A.gamma)
  let pG:=planeMap A.G
- let E₀:=planeMap q*nativeShiftedQuotient s q r
- let k:=nativeDeterminantValue p q r
+ let E₀:=planeMap q*ud5 s q r
+ let k:=udG p q r
  have Wn:=nz _ d.cross_ne
  have gn:=nz _ (C_ne_zero.mpr A.gamma_ne)
  have qN:=nz _ qn
@@ -66,7 +66,7 @@ theorem TerminalData.signed_degree_rows (d:TerminalData A B r) (bn:D.gj 1≠0) (
  have phiN:A.phi≠0:=d.phi_eq.symm ▸ mul_ne_zero (mul_ne_zero gn Wn) d.direction_ne
  have pdeg:=congrArg spatialDegree (A.cross_eq B)
  change spatialDegree A.P=spatialDegree (B.next*W^2) at pdeg
- rw[spatialDegree_mul B.next_ne (pow_ne_zero _ Wn),spatialDegree_pow Wn] at pdeg
+ rw[uc8 B.next_ne (pow_ne_zero _ Wn),udA Wn] at pdeg
  have gdeg:spatialDegree g=0:=by dsimp only[g]; rw[spatialDegree_algebraMap,natDegree_C,Nat.cast_zero]
  have pGdeg:spatialDegree pG=524288+(A.layer.den.natDegree:ℤ):=by
   dsimp only[pG]
@@ -75,23 +75,23 @@ theorem TerminalData.signed_degree_rows (d:TerminalData A B r) (bn:D.gj 1≠0) (
   ring
  have phideg:=congrArg spatialDegree d.phi_eq
  change spatialDegree A.phi=spatialDegree (g*W*d.direction) at phideg
- rw[spatialDegree_mul (mul_ne_zero gn Wn) d.direction_ne,spatialDegree_mul gn Wn,gdeg,zero_add] at phideg
+ rw[uc8 (mul_ne_zero gn Wn) d.direction_ne,uc8 gn Wn,gdeg,zero_add] at phideg
  have edeg:=congrArg spatialDegree d.E_eq
  change spatialDegree E₀=spatialDegree ((A.layer.next*pG*A.phi)^2) at edeg
- rw[spatialDegree_pow (mul_ne_zero (mul_ne_zero A.layer.next_ne Gn) phiN),
-  spatialDegree_mul (mul_ne_zero A.layer.next_ne Gn) phiN,spatialDegree_mul A.layer.next_ne Gn,pGdeg] at edeg
+ rw[udA (mul_ne_zero (mul_ne_zero A.layer.next_ne Gn) phiN),
+  uc8 (mul_ne_zero A.layer.next_ne Gn) phiN,uc8 A.layer.next_ne Gn,pGdeg] at edeg
  have odddeg:=congrArg spatialDegree A.layer.odd_eq
  have yn:=nz _ A.layer.den_ne
- rw[spatialDegree_mul A.layer.next_ne (pow_ne_zero _ yn),spatialDegree_pow yn,spatialDegree_algebraMap] at odddeg
+ rw[uc8 A.layer.next_ne (pow_ne_zero _ yn),udA yn,spatialDegree_algebraMap] at odddeg
  have kdeg:=congrArg spatialDegree d.det
- rw[spatialDegree_pow d.root_ne] at kdeg
+ rw[udA d.root_ne] at kdeg
  have Ddeg:spatialDegree (A.terminalD B)=spatialDegree B.next+spatialDegree W:=by
   unfold terminalD terminalCross
-  rw[spatialDegree_mul B.next_ne (mul_ne_zero gn Wn),spatialDegree_mul gn Wn,gdeg,zero_add]
+  rw[uc8 B.next_ne (mul_ne_zero gn Wn),uc8 gn Wn,gdeg,zero_add]
  have Sdeg:spatialDegree d.S=spatialDegree k+spatialDegree d.direction :=
-  spatialDegree_mul d.det_ne d.direction_ne
+  uc8 d.det_ne d.direction_ne
  refine ⟨?_,?_,?_⟩
- ·change spatialDegree E₀=1048576+spatialDegree (rationalOdd (nativeBetaCoefficient D))+
+ ·change spatialDegree E₀=1048576+spatialDegree (rationalOdd (udN D))+
    spatialDegree A.layer.next+spatialDegree A.P-spatialDegree B.next+2*spatialDegree d.S-2*spatialDegree k
   push_cast at edeg pdeg odddeg
   linarith only[edeg,phideg,pdeg,odddeg,Sdeg]
@@ -106,10 +106,10 @@ theorem TerminalData.resultant_degree_cap (d:TerminalData A B r)
   ((D.gj 2).natDegree:ℤ)+spatialDegree A.layer.next-2*spatialDegree B.next+
    4*spatialDegree d.S+2097176≤9*((D.W_F:ℤ)-5242874):=by
  let Y₁:=alphaY (C A.eta) B.num B.den
- have un:planeMap Y₁≠0:=nz _ (alphaY_separable B.coprime).ne_zero
- have an:=nz _ D.g2_ne_zero
+ have un:planeMap Y₁≠0:=nz _ (uic B.coprime).ne_zero
+ have an:=nz _ D.ucc
  have mn:planeMap Ndom≠0:=nz _ (fun z => by
-  have l:=locator_degree
+  have l:=udu
   rw[z,natDegree_zero] at l
   omega)
  have gn:=nz _ (C_ne_zero.mpr A.gamma_ne)
@@ -119,41 +119,41 @@ theorem TerminalData.resultant_degree_cap (d:TerminalData A B r)
   omega
  have yd:=congrArg spatialDegree B.factor
  change spatialDegree A.layer.next=spatialDegree (B.next^2*planeMap Y₁) at yd
- rw[spatialDegree_mul (pow_ne_zero 2 B.next_ne) un,spatialDegree_pow B.next_ne,
+ rw[uc8 (pow_ne_zero 2 B.next_ne) un,udA B.next_ne,
   spatialDegree_algebraMap] at yd
  have eq:=congrArg spatialDegree (d.resultant p2 q2 r2)
  change spatialDegree (planeMap D.ResY)=spatialDegree
   ((planeMap (C A.gamma))^4*(planeMap Ndom)^11*planeMap (D.gj 2)*planeMap Y₁*d.S^4) at eq
- rw[spatialDegree_mul (mul_ne_zero (mul_ne_zero (mul_ne_zero
+ rw[uc8 (mul_ne_zero (mul_ne_zero (mul_ne_zero
   (pow_ne_zero 4 gn) (pow_ne_zero 11 mn)) an) un) (pow_ne_zero 4 d.S_ne),
-  spatialDegree_mul (mul_ne_zero (mul_ne_zero (pow_ne_zero 4 gn) (pow_ne_zero 11 mn)) an) un,
-  spatialDegree_mul (mul_ne_zero (pow_ne_zero 4 gn) (pow_ne_zero 11 mn)) an,
-  spatialDegree_mul (pow_ne_zero 4 gn) (pow_ne_zero 11 mn),
-  spatialDegree_pow gn,spatialDegree_pow mn,spatialDegree_pow d.S_ne,
+  uc8 (mul_ne_zero (mul_ne_zero (pow_ne_zero 4 gn) (pow_ne_zero 11 mn)) an) un,
+  uc8 (mul_ne_zero (pow_ne_zero 4 gn) (pow_ne_zero 11 mn)) an,
+  uc8 (pow_ne_zero 4 gn) (pow_ne_zero 11 mn),
+  udA gn,udA mn,udA d.S_ne,
   spatialDegree_algebraMap,spatialDegree_algebraMap,spatialDegree_algebraMap,
-  spatialDegree_algebraMap,spatialDegree_algebraMap,natDegree_C,locator_degree] at eq
- have rp:=D.natDegree_ResY_le
+  spatialDegree_algebraMap,spatialDegree_algebraMap,natDegree_C,udu] at eq
+ have rp:=D.uABI
  change D.ResY.natDegree≤9*D.W_F-26214375+5 at rp
  push_cast at yd eq
  omega
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.NativeAlphaData
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
+end ProximityPrize.SubmissionBinaryLower.ubQ.NativeAlphaData
+namespace ProximityPrize.SubmissionBinaryLower.ubQ
 open Polynomial
 section
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 5700
 variable {F:Type*} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "E" => FractionRing F[X]
-private theorem three_orders (x:F) {u v w:E} (n:ℤ) (hn:u+v+w≠0)
+private theorem uDil (x:F) {u v w:E} (n:ℤ) (hn:u+v+w≠0)
   (a:u=0∨n≤ord x u) (b:v=0∨n≤ord x v) (c:w=0∨n≤ord x w) :
   n≤ord x (u+v+w):=by
  by_cases z:u+v=0
  ·rw[z,zero_add] at hn ⊢
   exact c.resolve_left hn
- have h:=general_ord_add_lower x z a b
+ have h:=uhn x z a b
  rw[min_self] at h
- simpa only [min_self] using general_ord_add_lower x hn (Or.inr h) c
-theorem alpha_second_quartic_orders (x:F) {a b c V H M R T:E}
+ simpa only [min_self] using uhn x hn (Or.inr h) c
+theorem uARi (x:F) {a b c V H M R T:E}
   (an:a≠0) (bn:b≠0) (Mn:M≠0) (Tn:T≠0)
   (Md:rationalDerivative M≠0) (Md0:ord x (rationalDerivative M)=0)
   (norm:H/a=M^3*R^4+M^4*T^4) (line:H=a*V^4+b*V^2+c)
@@ -169,7 +169,7 @@ theorem alpha_second_quartic_orders (x:F) {a b c V H M R T:E}
  let piBound:=max (α+3*i) (max (4*m+4*i-e) (2*m+α+2*i-h))
  let W:=R^4+M*T^4
  let n:=α+3*e-piBound
- obtain ⟨Hn,TH⟩:=general_quartic_T_upper_order x an Mn Tn Md Md0 norm
+ obtain ⟨Hn,TH⟩:=u4a x an Mn Tn Md Md0 norm
  rw[me] at TH
  have b₁:α+3*i≤piBound:=le_max_left _ _
  have b₂:4*m+4*i-e≤piBound:=(le_max_left _ _).trans (le_max_right _ _)
@@ -197,7 +197,7 @@ theorem alpha_second_quartic_orders (x:F) {a b c V H M R T:E}
   intro h
   unfold n
   linarith only[b₁,h])
- have low:=three_orders x n (line ▸ Hn) aV bV c'
+ have low:=uDil x n (line ▸ Hn) aV bV c'
  rw[←line] at low
  have form:H/a=M^3*W:=by unfold W; rw[norm]; ring
  have Wn:W≠0:=fun z => div_ne_zero Hn an (by rw[form,z,mul_zero])
@@ -212,7 +212,7 @@ theorem alpha_second_quartic_orders (x:F) {a b c V H M R T:E}
   change ord x H-α≤3*e+4*ord x T+1 at TH
   unfold n at low
   linarith only[TH,low]
-theorem alpha_second_companion_pole_local (x:F) {R T W d num source lam Φ:E}
+theorem uAo7 (x:F) {R T W d num source lam Φ:E}
   (Rn:R≠0) (Tn:T≠0) (Wn:W≠0) (dn:d≠0) (Gn:num≠0)
   (Yn:source≠0) (ln:lam≠0) (Φn:Φ≠0)
   (linear:Φ=d*R+num*T) (fourth:Φ^4+lam*source*T^4=d^4*W)
@@ -227,11 +227,11 @@ theorem alpha_second_companion_pole_local (x:F) {R T W d num source lam Φ:E}
    4*pole ≤ max (piBound-4*ord x d) (-ord x source-4*ord x T)
  intro hz
  have z:pole= -ord x Φ:=by unfold pole; rw[max_eq_right (by unfold pole at hz; omega)]
- have lower:=min_le_ord_add x (mul_ne_zero dn Rn) (mul_ne_zero Gn Tn)
+ have lower:=ulG x (mul_ne_zero dn Rn) (mul_ne_zero Gn Tn)
   (linear ▸ Φn)
  rw[←linear,ord_mul x dn Rn,ord_mul x Gn Tn] at lower
  have four:Φ^4=d^4*W+lam*source*T^4:=by rw[←fourth,add_assoc,CharTwo.add_self_eq_zero,add_zero]
- have upper:=min_le_ord_add x (mul_ne_zero (pow_ne_zero _ dn) Wn)
+ have upper:=ulG x (mul_ne_zero (pow_ne_zero _ dn) Wn)
   (mul_ne_zero (mul_ne_zero ln Yn) (pow_ne_zero _ Tn)) (four ▸ pow_ne_zero _ Φn)
  rw[←four,ord_mul x (pow_ne_zero _ dn) Wn,ord_mul x (mul_ne_zero ln Yn) (pow_ne_zero _ Tn),
   ord_mul x ln Yn,ord_pow x dn,ord_pow x Tn,ord_pow x Φn,lam0,zero_add] at upper
@@ -239,18 +239,18 @@ theorem alpha_second_companion_pole_local (x:F) {R T W d num source lam Φ:E}
   (min_le_min (by omega) (by omega)).trans upper
  refine ⟨?_,?_⟩
  ·rw[z]
-  rcases le_total (ord x d+ord x R) (ord x num+ord x T) with h|h
+  obtain h|h:=le_total (ord x d+ord x R) (ord x num+ord x T)
   ·rw[min_eq_left h] at lower
    exact (by omega : -ord x Φ ≤ -(ord x d+ord x R)).trans (le_max_left _ _)
   ·rw[min_eq_right h] at lower
    exact (by omega : -ord x Φ ≤ -(ord x num+ord x T)).trans (le_max_right _ _)
  ·rw[z]
-  rcases le_total (4*ord x d-piBound) (ord x source+4*ord x T) with h|h
+  obtain h|h:=le_total (4*ord x d-piBound) (ord x source+4*ord x T)
   ·rw[min_eq_left h] at termOrd
    exact (by omega:4*(-ord x Φ)≤piBound-4*ord x d).trans (le_max_left _ _)
   ·rw[min_eq_right h] at termOrd
    exact (by omega:4*(-ord x Φ) ≤ -ord x source-4*ord x T).trans (le_max_right _ _)
-theorem alpha_polar_order_rows (x:F) {a p q v M gamma R:E}
+theorem uAZc (x:F) {a p q v M gamma R:E}
   (an:a≠0) (qn:q≠0) (Mn:M≠0) (γn:gamma≠0) (Rn:R≠0)
   (γ0:ord x gamma=0) (line:q*v+p=M*a*(gamma*R)^2)
   (e i m:ℤ) (me:ord x M=e) (m0:0 ≤ m) (q0:0≤ord x q)
@@ -264,12 +264,12 @@ theorem alpha_polar_order_rows (x:F) {a p q v M gamma R:E}
   have h:=vO.resolve_left z
   rw[ord_mul x qn z]
   exact Or.inr (by omega)
- have total:=general_ord_add_lower x (line.symm ▸
+ have total:=uhn x (line.symm ▸
   mul_ne_zero (mul_ne_zero Mn an) (pow_ne_zero _ (mul_ne_zero γn Rn))) qv pO
  rw[line,ord_mul x (mul_ne_zero Mn an) (pow_ne_zero _ (mul_ne_zero γn Rn)),
   ord_mul x Mn an,ord_pow x (mul_ne_zero γn Rn),ord_mul x γn Rn,γ0,zero_add,me] at total
  constructor
- ·rcases le_total (ord x q-m) ((m+1)/2) with h|h
+ ·obtain h|h:=le_total (ord x q-m) ((m+1)/2)
   ·rw[min_eq_right h]
    rw[min_eq_left (by omega)] at total
    omega
@@ -280,7 +280,7 @@ theorem alpha_polar_order_rows (x:F) {a p q v M gamma R:E}
   have mP:0 < m:=by omega
   obtain ⟨vn,vo⟩:=positive mP
   have t:p=0∨ord x q+ord x v<ord x p:=pO.imp_right (by rw[vo]; omega)
-  have eq:=(general_ord_polar x qn vn Mn an γn γ0 line t).2
+  have eq:=(uAAp x qn vn Mn an γn γ0 line t).2
   rw[vo,me] at eq
   omega
 end
@@ -289,16 +289,16 @@ set_option maxHeartbeats 1900000
 set_option maxRecDepth 4700
 variable {F:Type*} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "E" => FractionRing F[X]
-theorem terminal_wronskian_order_bound (x:F) {u p:E} (sq:rationalDerivative u=p^2)
+theorem u85 (x:F) {u p:E} (sq:rationalDerivative u=p^2)
   (n:ℤ) (lower:u=0∨n≤ ord x u):p=0∨n/2≤ ord x p:=by
  by_cases pn:p=0
  ·exact Or.inl pn
  have dn:rationalDerivative u≠0:=sq.symm ▸ pow_ne_zero 2 pn
- have un:u≠0:=fun z => dn (by rw[z,general_derivative_zero])
- have bound:=rational_derivative_lower_of_bound x un dn n (lower.resolve_left un)
+ have un:u≠0:=fun z => dn (by rw[z,umm])
+ have bound:=usS x un dn n (lower.resolve_left un)
  rw[sq,ord_pow x pn] at bound
  exact Or.inr (by omega)
-theorem terminal_determinant_order_lower (x:F) {p q r M k:E}
+theorem uAPx (x:F) {p q r M k:E}
   (qn:q≠0) (mn:M≠0) (kn:k≠0) (eq:M^2*k=p^2+q*r)
   (a:ℤ) (pc:p=0∨a≤2*ord x p) (qc:r=0∨a≤ ord x q+ord x r) :
   a-2*ord x M≤ ord x k:=by
@@ -312,10 +312,10 @@ theorem terminal_determinant_order_lower (x:F) {p q r M k:E}
   ·exact Or.inl (by rw[z,mul_zero])
   rw[ord_mul x qn z]
   exact Or.inr (qc.resolve_left z)
- have s:=general_ord_add_lower x (eq ▸ mul_ne_zero (pow_ne_zero _ mn) kn) one two
+ have s:=uhn x (eq ▸ mul_ne_zero (pow_ne_zero _ mn) kn) one two
  rw[min_self,←eq,ord_mul x (pow_ne_zero _ mn) kn,ord_pow x mn] at s
  omega
-theorem terminal_S_ordinary_budget (a h m k u z e i:ℤ)
+theorem uDiA (a h m k u z e i:ℤ)
   (low:i=0∨i=1) (e0:0≤ e) (m0:0 ≤ m) (hl : -i≤ h)
   (mk:m≤ k+2*i) (ak:a/2≤ k+2*i) (z1:z≤1)
   (quartic : -(max (a+3*i) (max (4*m+4*i-e) (2*m+a+2*i-h)))≤ z+4*u) :
@@ -328,7 +328,7 @@ theorem terminal_S_ordinary_budget (a h m k u z e i:ℤ)
   ·rcases low with z|z<;>omega
   ·omega
  rcases low with z|z<;>omega
-theorem terminal_S_order_one_budget (a h m k u z:ℤ)
+theorem uBO8 (a h m k u z:ℤ)
   (m0:0 ≤ m) (h0 : -1≤ h) (z1:z≤1)
   (mk:m≤ k+2) (ak:a/2≤ k+2)
   (nonfit_fit :
@@ -344,7 +344,7 @@ theorem terminal_S_order_one_budget (a h m k u z:ℤ)
   ·have h:=except low
    omega
   ·omega
-private theorem terminal_slope_order_lower (x:F) {a b c v H:E}
+private theorem uBPC (x:F) {a b c v H:E}
   (an:a≠0) (bn:b≠0) (hn:H≠0) (form:H=a*v^4+b*v^2+c)
   (n minV:ℤ) (vO:v=0∨minV≤ ord x v)
   (aB:n≤ ord x a+4*minV) (bB:n≤ ord x b+2*minV) (cB:c=0∨n≤ ord x c) :
@@ -364,11 +364,11 @@ private theorem terminal_slope_order_lower (x:F) {a b c v H:E}
  by_cases z:a*v^4+b*v^2=0
  ·rw[form,z,zero_add] at hn ⊢
   exact cB.resolve_left hn
- have left:=general_ord_add_lower x z aV bV
+ have left:=uhn x z aV bV
  rw[min_self] at left
- have low:=general_ord_add_lower x (form ▸ hn) (Or.inr left) cB
+ have low:=uhn x (form ▸ hn) (Or.inr left) cB
  rwa [min_self,←form] at low
-theorem terminal_S_at_order_one (x:F) {a b c v p q r M k U H:E}
+theorem uDh9 (x:F) {a b c v p q r M k U H:E}
   (an:a≠0) (bn:b≠0) (qn:q≠0) (mn:M≠0) (kn:k≠0)
   (hn:H≠0) (form:H=a*v^4+b*v^2+c)
   (det:M^2*k=p^2+q*r) (me:ord x M=1)
@@ -388,26 +388,26 @@ theorem terminal_S_at_order_one (x:F) {a b c v p q r M k U H:E}
  have a0':0≤α:=a0
  have b0':0≤β:=b0
  have pC:p=0∨(α+1)/2≤ ord x p:=by
-  apply terminal_wronskian_order_bound x pd
+  apply u85 x pd
   by_cases z:c=0
   ·exact Or.inl (by rw[z,mul_zero])
   rw[ord_mul x an z]
   have cO:=c1.resolve_left z
   exact Or.inr (by unfold α; omega)
- have qC:(α+β)/2≤θ:=(terminal_wronskian_order_bound x qd (α+β)
+ have qC:(α+β)/2≤θ:=(u85 x qd (α+β)
   (Or.inr (by rw[ord_mul x an bn]))).resolve_left qn
  have rC:r=0∨(β+1)/2≤ ord x r:=by
-  apply terminal_wronskian_order_bound x rd
+  apply u85 x rd
   by_cases z:c=0
   ·exact Or.inl (by rw[z,mul_zero])
   rw[ord_mul x bn z]
   have cO:=c1.resolve_left z
   exact Or.inr (by unfold β; omega)
- have kC:=terminal_determinant_order_lower x qn mn kn det (α/2)
+ have kC:=uAPx x qn mn kn det (α/2)
   (pC.imp_right (by omega)) (rC.imp_right (by intro rO; change _≤θ+_; omega))
  rw[me] at kC
  have fitBudget (fit:v=0∨1≤ ord x v) : -2≤ ord x k+ord x U:=by
-  have lo:=terminal_slope_order_lower x an bn hn form 1 1 fit
+  have lo:=uBPC x an bn hn form 1 1 fit
    (by omega) (by omega) c1
   rw[hB] at lo
   have ex (k2:ord x k= -2):α+z≤1:=by
@@ -418,12 +418,12 @@ theorem terminal_S_at_order_one (x:F) {a b c v p q r M k U H:E}
    have op:1≤ o:=by omega
    have bp:2≤β:=by omega
    have qp:1≤θ:=by change θ=o+2*g at qB; omega
-   have kd:=terminal_determinant_order_lower x qn mn kn det 2
+   have kd:=uAPx x qn mn kn det 2
     (pC.imp_right (by omega)) (rC.imp_right (by intro rO; change _≤θ+_; omega))
    rw[me,k2] at kd
    omega
   have h' : -(α+2)≤ z+4*ord x U:=by change 1≤α+3+z+4*ord x U at lo; omega
-  exact terminal_S_order_one_budget α h 0 (ord x k) (ord x U) z (by omega)
+  exact uBO8 α h 0 (ord x k) (ord x U) z (by omega)
    (by unfold h; omega) z1 (by omega) (by omega) (Or.inr ⟨h',ex⟩)
  by_cases fit:v=0∨1≤ ord x v
  ·exact fitBudget fit
@@ -435,7 +435,7 @@ theorem terminal_S_at_order_one (x:F) {a b c v p q r M k U H:E}
  obtain ⟨pV,rV⟩:=mix vn
  rw[ord_mul x (pow_ne_zero _ qn) vn,ord_pow x qn,vo] at qV
  rw[vo] at pV rV
- have nonfit:=terminal_determinant_order_lower x qn mn kn det (m+1)
+ have nonfit:=uAPx x qn mn kn det (m+1)
   (pV.imp_right (by omega)) (rV.imp_right (by omega))
  rw[me] at nonfit
  let P:=max (α+2) (max (4*m+3) (2*m+α+2-h))
@@ -443,7 +443,7 @@ theorem terminal_S_at_order_one (x:F) {a b c v p q r M k U H:E}
  have mP:4*m+3≤ P:=(le_max_left _ _).trans (le_max_right _ _)
  have bP:2*m+α+2-h≤ P:=(le_max_right _ _).trans (le_max_right _ _)
  have wO:α+3-P≤ ord x H:=by
-  apply terminal_slope_order_lower x an bn hn form _ (-m) (Or.inr (by rw[vo]))
+  apply uBPC x an bn hn form _ (-m) (Or.inr (by rw[vo]))
   ·change α+3-P≤α+4*(-m)
    omega
   ·change α+3-P≤β+2*(-m)
@@ -452,14 +452,14 @@ theorem terminal_S_at_order_one (x:F) {a b c v p q r M k U H:E}
   ·exact c1.imp_right (by omega)
  rw[hB] at wO
  have uC : -P≤ z+4*ord x U:=by change α+3-P≤α+3+z+4*ord x U at wO; omega
- exact terminal_S_order_one_budget α h m (ord x k) (ord x U) z m0
+ exact uBO8 α h m (ord x k) (ord x U) z m0
   (by unfold h; omega) z1 (by omega) (by omega) (Or.inl ⟨by omega,uC⟩)
 end
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
+end ProximityPrize.SubmissionBinaryLower.ubQ
 end
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-open B6401Params B6407ExteriorNative
-open Polynomial B6407Table4Common B6407HighThreeProfile B6407ExteriorHasse B6407TerminalResultant
+namespace ProximityPrize.SubmissionBinaryLower.ubQ
+open ubl ucP
+open Polynomial ubY ujA udk ucB
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 5800
@@ -472,20 +472,20 @@ local notation "ext" => (extend jK)
 local notation (priority := high) "X" => Polynomial.X
 private theorem nz (p:K[X]) (pn:p≠0):planeMap p≠0:=
  fun z=> pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
-theorem shifted_wronskian_product_regular {D:KerD45Data} (s:KerD45Syzygy D)
+theorem uDLs {D:ubN} (s:ubh D)
   (i j:Fin 3) (p:K[X]) (pd:p^2=(D.gj i*D.gj j).derivative)
   (y:K[X]) (x:L):
   0≤ ord x ((ext (planeMap p))^2*ext (planeValue s+planeMap y)):=by
- have h:=native_plane_wronskian_product s i j
+ have h:=uy7 s i j
  rw[←pd,map_pow] at h
  have eq:(planeMap p)^2*(planeValue s+planeMap y)=
   planeMap (D.gj i*(D.Pj j).comp (X^2)+D.gj j*(D.Pj i).comp (X^2)+p^2*y):=by
   simp only[mul_add,h,map_add,map_mul,map_pow]
  have m:=congrArg (ord x ∘ ext) eq
- simp only[Function.comp_apply,map_pow,map_mul,extended_polynomial_order] at m
+ simp only[Function.comp_apply,map_pow,map_mul,ucj] at m
  rw[m]
  positivity
-theorem shifted_square_derivatives {D:KerD45Data} (p q r liftY:K[X])
+theorem uBGE {D:ubN} (p q r liftY:K[X])
   (p2:p^2=(D.gj 2*D.gj 0).derivative)
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative):
   let a:=ext (planeMap (D.gj 2))
@@ -495,34 +495,34 @@ theorem shifted_square_derivatives {D:KerD45Data} (p q r liftY:K[X])
   rationalDerivative (a*b)=(ext (planeMap q))^2 ∧
   rationalDerivative (b*c)=(ext (planeMap (r+q*liftY^2)))^2:=by
  have pA:(p+q*liftY)^2=(D.gj 2*D.f1.eval liftY).derivative:=
-  (native_shifted_wronskians p q r liftY p2 q2 r2).1
+  (urZ p q r liftY p2 q2 r2).1
  have rA:(r+q*liftY^2)^2=(D.gj 1*D.f1.eval liftY).derivative:=
-  (native_shifted_wronskians p q r liftY p2 q2 r2).2
+  (urZ p q r liftY p2 q2 r2).2
  dsimp only
  constructor
- ·rw[←map_mul,←map_mul,rationalDerivative_extend,rationalDerivative_algebraMap,←pA,map_pow,map_pow]
+ ·rw[←map_mul,←map_mul,uh8,ufU,←pA,map_pow,map_pow]
  constructor
- ·rw[←map_mul,←map_mul,rationalDerivative_extend,rationalDerivative_algebraMap,←q2,map_pow,map_pow]
- ·rw[←map_mul,←map_mul,rationalDerivative_extend,rationalDerivative_algebraMap,←rA,map_pow,map_pow]
-theorem terminal_shifted_determinant {F:Type*} [Field F] [CharP F 2]
+ ·rw[←map_mul,←map_mul,uh8,ufU,←q2,map_pow,map_pow]
+ ·rw[←map_mul,←map_mul,uh8,ufU,←rA,map_pow,map_pow]
+theorem uDiK {F:Type*} [Field F] [CharP F 2]
   (M k p q r y:F) (eq:M^2*k=p^2+q*r):
   M^2*k=(p+q*y)^2+q*(r+q*y^2):=by
  rw[add_pow_char _ _ 2]
  linear_combination eq-(q^2*y^2)*CharTwo.two_eq_zero (R:=F)
-theorem native_terminal_shifted_determinant (p q r y:K[X]):
-  (ext (planeMap Ndom))^2*ext (nativeDeterminantValue p q r)=
+theorem uAGq (p q r y:K[X]):
+  (ext (planeMap Ndom))^2*ext (udG p q r)=
    (ext (planeMap (p+q*y)))^2+ext (planeMap q)*ext (planeMap (r+q*y^2)):=by
  have Mn:Ndom≠0:=fun z=> by
-  have h:=locator_degree
+  have h:=udu
   rw[z,natDegree_zero] at h
   omega
- have h:(planeMap Ndom)^2*nativeDeterminantValue p q r=(planeMap p)^2+planeMap q*planeMap r:=by
-  unfold nativeDeterminantValue
+ have h:(planeMap Ndom)^2*udG p q r=(planeMap p)^2+planeMap q*planeMap r:=by
+  unfold udG
   rw[mul_comm ((planeMap Ndom)^2),div_mul_cancel₀ _ (pow_ne_zero _ (nz _ Mn))]
  have extH:=congrArg ext h
  simp only[map_add,map_mul,map_pow] at extH ⊢
- exact terminal_shifted_determinant _ _ _ _ _ _ extH
-private theorem order_one_mixed_base {D:KerD45Data} (s:KerD45Syzygy D) (i:I) (one:D.k i=1)
+ exact uDiK _ _ _ _ _ _ extH
+private theorem uCdD {D:ubN} (s:ubh D) (i:I) (one:D.k i=1)
   (p q r:K[X]) (p2:p^2=(D.gj 2*D.gj 0).derivative)
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (Vn:planeValue s+planeMap (C (D.y i))≠0):
@@ -538,7 +538,7 @@ private theorem order_one_mixed_base {D:KerD45Data} (s:KerD45Syzygy D) (i:I) (on
  let δ:=s.p.comp (X^2)
  let u:=s.R+δ*y
  let V:=planeValue s+planeMap y
- have dn:δ≠0:=fun z=> s.hp ((comp_X_sq_eq_zero_iff _).mp z)
+ have dn:δ≠0:=fun z=> s.hp ((uhb _).mp z)
  have eq:V=planeMap u/planeMap δ:=by
   unfold V u
   change planeMap s.R/planeMap δ+planeMap y=_
@@ -546,7 +546,7 @@ private theorem order_one_mixed_base {D:KerD45Data} (s:KerD45Syzygy D) (i:I) (on
   field_simp[nz _ dn]<;>ring
  have un:u≠0:=fun z=> Vn (by change V=0;rw[eq,z,map_zero,zero_div])
  have jet:(X-C x)^8∣y-C (D.y i):=by unfold y;rw[sub_self];exact dvd_zero _
- obtain ⟨dc,db,da⟩:=native_derivative_contacts_of_flat_lift s i (by omega) y derivative_C jet
+ obtain ⟨dc,db,da⟩:=u0q s i (by omega) y derivative_C jet
  have both (b w:K[X]) (sq:w^2=(b*c).derivative) (j:ℕ)
    (dw:(X-C x)^j*δ∣(b*u).derivative):
    planeMap w=0∨1≤2*ord x (planeMap w)+ord x V:=by
@@ -554,17 +554,17 @@ private theorem order_one_mixed_base {D:KerD45Data} (s:KerD45Syzygy D) (i:I) (on
   ·exact Or.inl (by rw[wn,map_zero])
   have cn:c≠0:=fun z=> pow_ne_zero 2 wn (by rw[sq,z,mul_zero,derivative_zero])
   have cc:1≤ c.rootMultiplicity x:=by
-   have c:=(le_rootMultiplicity_iff cn).mpr (native_shifted_slope_contact i)
+   have c:=(le_rootMultiplicity_iff cn).mpr (uqS i)
    rw[one] at c
    exact c
-  have h:=mixed_wronskian_contact x b c u δ w j (2*D.k i) un dn wn sq dw dc
+  have h:=uw6 x b c u δ w j (2*D.k i) un dn wn sq dw dc
   rw[←eq,one] at h
   right
   rw[ord_algebraMap]
   exact (le_min (by omega) (by omega)).trans h
- exact ⟨both _ _ (native_shifted_wronskians p q r y p2 q2 r2).1 _ da,
-  both _ _ (native_shifted_wronskians p q r y p2 q2 r2).2 _ db⟩
-theorem native_order_one_mixed_extension {D:KerD45Data} (s:KerD45Syzygy D)
+ exact ⟨both _ _ (urZ p q r y p2 q2 r2).1 _ da,
+  both _ _ (urZ p q r y p2 q2 r2).2 _ db⟩
+theorem uAVf {D:ubN} (s:ubh D)
   (i:I) (one:D.k i=1) (p q r:K[X])
   (p2:p^2=(D.gj 2*D.gj 0).derivative)
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
@@ -577,7 +577,7 @@ theorem native_order_one_mixed_extension {D:KerD45Data} (s:KerD45Syzygy D)
  dsimp only
  intro vn
  have vN:planeValue s+planeMap (C (D.y i))≠0:=fun e=> vn (by rw[e,map_zero])
- obtain ⟨pa,ra⟩:=order_one_mixed_base s i one p q r p2 q2 r2 vN
+ obtain ⟨pa,ra⟩:=uCdD s i one p q r p2 q2 r2 vN
  rw[ix,ord_extend jK _ _ vN]
  constructor
  ·by_cases z:planeMap (p+q*C (D.y i))=0

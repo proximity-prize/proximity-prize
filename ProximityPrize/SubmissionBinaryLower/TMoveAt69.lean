@@ -2,13 +2,13 @@ import ProximityPrize.SubmissionBinaryLower.TEdgePoint70
 import ProximityPrize.SubmissionBinaryLower.TShiftPoint70
 import ProximityPrize.SubmissionBinaryLower.TMovePoint69
 import ProximityPrize.SubmissionBinaryLower.TLongCaps68
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.T60
-open AlphaTerminalLog6430
-open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
+open ucl
+open Polynomial ubl ubY ucB ubQ
 section
-open B6430Wall1R
+open ube
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 attribute [local irreducible] Ndom
@@ -19,20 +19,20 @@ local notation "L" => AlgebraicClosure K
 local notation "E" => FractionRing K[X]
 local notation "EL" => FractionRing L[X]
 local notation "ext" => extend (algebraMap K L)
-variable {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]} {R T:E}
+variable {D:ubN} {s:ubh D} {p q r:K[X]} {R T:E}
 variable {A:NativeAlphaData s p q R T}
 variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
-private theorem log_near_moving69 {F:Type*} [Field F] [CharP F 2] [PerfectRing F 2]
+private theorem uA8R {F:Type*} [Field F] [CharP F 2] [PerfectRing F 2]
   (x:F) {B:FractionRing F[X]} (Bn:B≠0) (dB:rationalDerivative B≠0)
   (ne:B+1≠0) (unit:ord x B=0) :
   ord x (B+1)-ord x (B+1) % 2≤ord x (rationalDerivative B/B):=by
  have d:rationalDerivative (B+1)=rationalDerivative B:=by
-  rw[rationalDerivative_add,← map_one (algebraMap F[X] (FractionRing F[X])),
-   rationalDerivative_algebraMap,derivative_one,map_zero,add_zero]
+  rw[ufR,← map_one (algebraMap F[X] (FractionRing F[X])),
+   ufU,derivative_one,map_zero,add_zero]
  rw[ord_div x dB Bn,unit,sub_zero,← d]
- have lo:=rational_derivative_lower_order x ne (d.symm ▸ dB)
+ have lo:=ugV x ne (d.symm ▸ dB)
  omega
-private theorem rho_near_moving69 (data:A.TerminalData B r) (x:L) {f:EL}
+private theorem uAlL (data:A.TerminalData B r) (x:L) {f:EL}
   (df:rationalDerivative f≠0) {l:ℕ} (hf:rho data=f^(2^l))
   {kind:TerminalSiteKind} {m:ℤ} (pr:TerminalPointRows kind (data.pointNumbers x m))
   (hz:(data.pointNumbers x m).secondDenominator=0)
@@ -50,21 +50,21 @@ private theorem rho_near_moving69 (data:A.TerminalData B r) (x:L) {f:EL}
   intro h
   have e:f=1:=(eq_neg_of_add_eq_zero_left h).trans (CharTwo.neg_eq _)
   apply df
-  rw[e,← map_one (algebraMap L[X] EL),rationalDerivative_algebraMap,derivative_one,map_zero]
+  rw[e,← map_one (algebraMap L[X] EL),ufU,derivative_one,map_zero]
  have hp:rho data+1=(f+1)^(2^l):=by rw[hf,add_pow_char_pow _ _ 2 l,one_pow]
  have ea:ext (rhoErrorA data)≠0:=extend_ne
   (div_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero (plane_ne B.den_ne)
-   (mul_ne_zero (pow_ne_zero _ (plane_ne (C_ne_zero.mpr A.gamma_ne))) (plane_ne D.g2_ne_zero)))
+   (mul_ne_zero (pow_ne_zero _ (plane_ne (C_ne_zero.mpr A.gamma_ne))) (plane_ne D.ucc)))
    (pow_ne_zero _ data.terminalZ_ne)) data.S_ne)
-   (mul_ne_zero (pow_ne_zero _ data.terminalV_ne) (A.terminalY_ne B)))
+   (mul_ne_zero (pow_ne_zero _ data.terminalV_ne) (A.ulL B)))
  have eb:ext (rhoErrorB A B)≠0:=extend_ne
   (div_ne_zero (mul_ne_zero (plane_ne data.secondG_ne) (plane_ne A.layer.den_ne)) data.terminalCross_ne)
  have es:ext (rhoErrorA data)+ext (rhoErrorB A B)≠0:=by
-  rw[← rho_add_one data,hp]
+  rw[← uwA data,hp]
   exact pow_ne_zero _ h1
- have hm:=min_le_ord_add x ea eb es
- rw[← rho_add_one data,hp,ord_pow x h1] at hm
- have ⟨oa,ob⟩:=rho_error_orders data x
+ have hm:=ulG x ea eb es
+ rw[← uwA data,hp,ord_pow x h1] at hm
+ have ⟨oa,ob⟩:=u2r data x
  change ord x (ext (rhoErrorA data))=n.secondDenominator+n.leading+
   2*(n.secondNumerator-3*n.terminalDenominator)+n.resultantDirection-2*n.terminalVOrder-n.finalSource at oa
  change ord x (ext (rhoErrorB A B))=n.logSecond at ob
@@ -79,12 +79,12 @@ private theorem rho_near_moving69 (data:A.TerminalData B r) (x:L) {f:EL}
   exact (not_le_of_gt hmin) (hm.trans (mul_nonpos_of_nonneg_of_nonpos hpos.le he))
  have eq:(1:EL)+(f+1)=f:=by
   rw[add_comm 1,add_assoc,CharTwo.add_self_eq_zero,add_zero]
- have hunit:=ord_add_of_lt x (one_ne_zero:(1:EL)≠0) h1 (by simpa only [ord_one] using hn)
+ have hunit:=uiJ x (one_ne_zero:(1:EL)≠0) h1 (by simpa only [ord_one] using hn)
  rw[eq,ord_one] at hunit
  exact ⟨hunit.2,h1,hm⟩
 /-- The leading and middle orders at a moving pole give a lower bound
 on the first coefficient. This sharpens the second error order. -/
-theorem ratio_near70 (data:A.TerminalData B r) (x:L)
+theorem uAk2 (data:A.TerminalData B r) (x:L)
     {f:EL} (df:rationalDerivative f≠0) (hf:rho data=f^((2:ℕ)^0))
     {kind:TerminalSiteKind} {m:ℤ} (pr:TerminalPointRows kind (data.pointNumbers x m)) :
     let s:=data.pointNumbers x m
@@ -121,7 +121,7 @@ theorem ratio_near70 (data:A.TerminalData B r) (x:L)
  have hz:=pr.coprime_second.resolve_left (ne_of_gt gp)
  have lf:0<s.leading+2*g-w-r:=by omega
  have lg:0<s.logSecond:=by omega
- obtain ⟨un,_,pm⟩:=rho_near_moving69 data x df (l:=0) hf pr hz lf lg
+ obtain ⟨un,_,pm⟩:=uAlL data x df (l:=0) hf pr hz lf lg
  change min (s.leading+2*g-w-r) s.logSecond ≤ ((2^0:ℕ):ℤ)*n at pm
  norm_num at pm
  refine ⟨un,?_⟩
@@ -129,7 +129,7 @@ theorem ratio_near70 (data:A.TerminalData B r) (x:L)
  omega
 
 set_option maxHeartbeats 180000 in
-private theorem near_site69 (data:A.TerminalData B r) (x:L)
+private theorem uA9z (data:A.TerminalData B r) (x:L)
     {f:EL} (df:rationalDerivative f≠0) (hf:rho data=f^((2:ℕ)^6))
     {kind:TerminalSiteKind} {m:ℤ} (pr:TerminalPointRows kind (data.pointNumbers x m)) :
     let s:=data.pointNumbers x m
@@ -145,11 +145,11 @@ private theorem near_site69 (data:A.TerminalData B r) (x:L)
   unfold TerminalPointNumbers.logSecond
   exact sub_pos.mpr (lt_of_lt_of_le cg (le_add_of_nonneg_right pr.first_denominator_nonneg))
  have fn:f≠0:=by intro hn; exact rho_ne data (by rw[hf,hn,zero_pow (by decide)])
- obtain ⟨un,plus,pm⟩:=rho_near_moving69 data x df (l:=6) hf pr hz lf hS
- exact ⟨un,log_near_moving69 x fn df plus un,pm⟩
+ obtain ⟨un,plus,pm⟩:=uAlL data x df (l:=6) hf pr hz lf hS
+ exact ⟨un,uA8R x fn df plus un,pm⟩
 set_option maxHeartbeats 600000 in
-theorem moving_at71 (data:A.TerminalData B r) (input:NativeInputs A r)
-    (cut pole T₀:K[X]) (hs:TSupport51 data cut pole T₀)
+theorem uCYl (data:A.TerminalData B r) (input:NativeInputs A r)
+    (cut pole T₀:K[X]) (hs:um0 data cut pole T₀)
     (j:ℕ) (hj:9≤j) (J e:K[X]) (Jn:J≠0) (en:e≠0)
     (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j))
     (f:EL) (df:rationalDerivative f≠0) (hf:rho data=f^((2:ℕ)^6)) (x:L) :
@@ -157,29 +157,29 @@ theorem moving_at71 (data:A.TerminalData B r) (input:NativeInputs A r)
     let y:=ord x (ext (A.terminalY B))
     166*ord x (ext (planeMap cut))+104*ord x (ext (planeMap pole))≤
       52*ord x (ext A.terminalK)+52*(2*ord x (ext (A.terminalD B))+y)-104*y-
-      10*(g-ord x (ext R))-52*g+92*squarePolarAllowance D x-
-      208*alphaThreeCredit D x+52*(64*ord x (rationalDerivative f/f))+320*(if 0<g then y else 0)+(refund49 D cut pole x:ℤ):=by
- obtain ⟨kind,site⟩:=exists_terminalSiteAt D input.cap x
+      10*(g-ord x (ext R))-52*g+92*ucY D x-
+      208*udQ D x+52*(64*ord x (rationalDerivative f/f))+320*(if 0<g then y else 0)+(uhB D cut pole x:ℤ):=by
+ obtain ⟨kind,site⟩:=ujT D input.cap x
  obtain ⟨m,pr⟩:=data.point_rows input.p0 input.bn input.qn input.p2 input.q2 input.r2
   input.Tn input.norm input.width input.cap input.primitive x site
  obtain ⟨_,ai,av⟩:=site.site_values
  have ft:=at_frame data input j 6 (by clear * - hj;omega) (.inl hj) J e Jn en gPow dPow f df hf x
- have node:=source_at_zero67 data input x
+ have node:=u26 data input x
  rw[ai,av] at ft node
  dsimp only
  rw[ai,av]
- have sh:=sharp_at68 data input x
- have direct:=data.direct53 input.p0 input.bn input.qn input.p2 input.q2 input.r2 input.Tn
+ have sh:=uAB1 data input x
+ have direct:=data.uso input.p0 input.bn input.qn input.p2 input.q2 input.r2 input.Tn
   input.norm input.width input.cap input.primitive x site cut pole pr
- have ticket:=data.ticket53 input.p2 input.q2 input.r2 cut pole x site pr input.bn input.qn direct
- have val:=moving_point71 (j:=j) (b:=orderOneCredit D x) (u:=ord x f)
+ have ticket:=data.utH input.p2 input.q2 input.r2 cut pole x site pr input.bn input.qn direct
+ have val:=uCYp (j:=j) (b:=uem D x) (u:=ord x f)
   (n:=ord x (f+1)) (D:=ord x (rationalDerivative f/f)) pr (hs x m kind site pr) (Int.natCast_nonneg _) ticket hj
-  ft node sh (near_site69 data x df hf pr)
+  ft node sh (uA9z data x df hf pr)
  dsimp only[NativeAlphaData.TerminalData.pointNumbers] at val
  exact val
 set_option maxHeartbeats 180000 in
-theorem moving_at69 (data:A.TerminalData B r) (input:NativeInputs A r)
-    (cut pole T₀:K[X]) (hs:TSupport51 data cut pole T₀)
+theorem uCYk (data:A.TerminalData B r) (input:NativeInputs A r)
+    (cut pole T₀:K[X]) (hs:um0 data cut pole T₀)
     (j:ℕ) (hj:9≤j) (J e:K[X]) (Jn:J≠0) (en:e≠0)
     (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j))
     (f:EL) (df:rationalDerivative f≠0) (hf:rho data=f^((2:ℕ)^6)) (x:L) :
@@ -187,25 +187,25 @@ theorem moving_at69 (data:A.TerminalData B r) (input:NativeInputs A r)
     let y:=ord x (ext (A.terminalY B))
     169*ord x (ext (planeMap cut))+106*ord x (ext (planeMap pole))≤
       53*ord x (ext A.terminalK)+53*(2*ord x (ext (A.terminalD B))+y)-106*y-
-      10*(g-ord x (ext R))-53*g+63*squarePolarAllowance D x-
-      212*alphaThreeCredit D x+53*(64*ord x (rationalDerivative f/f))+142*(if 0<g then y else 0):=by
- obtain ⟨kind,site⟩:=exists_terminalSiteAt D input.cap x
+      10*(g-ord x (ext R))-53*g+63*ucY D x-
+      212*udQ D x+53*(64*ord x (rationalDerivative f/f))+142*(if 0<g then y else 0):=by
+ obtain ⟨kind,site⟩:=ujT D input.cap x
  obtain ⟨m,pr⟩:=data.point_rows input.p0 input.bn input.qn input.p2 input.q2 input.r2
   input.Tn input.norm input.width input.cap input.primitive x site
  obtain ⟨_,ai,av⟩:=site.site_values
  have ft:=at_frame data input j 6 (by clear * - hj;omega) (.inl hj) J e Jn en gPow dPow f df hf x
- have node:=source_at_zero67 data input x
+ have node:=u26 data input x
  rw[ai,av] at ft node
  dsimp only
  rw[ai,av]
- have sh:=sharp_at68 data input x
- have val:=moving_point69 (j:=j) (b:=orderOneCredit D x) (u:=ord x f)
+ have sh:=uAB1 data input x
+ have val:=uCYo (j:=j) (b:=uem D x) (u:=ord x f)
   (n:=ord x (f+1)) (D:=ord x (rationalDerivative f/f)) pr (hs x m kind site pr) hj
-  ft node sh (near_site69 data x df hf pr)
+  ft node sh (uA9z data x df hf pr)
  dsimp only[NativeAlphaData.TerminalData.pointNumbers] at val
  exact val
 set_option maxHeartbeats 180000 in
-private theorem near_site70 (data:A.TerminalData B r) (x:L)
+private theorem uAVk (data:A.TerminalData B r) (x:L)
     {l:ℕ} {f:EL} (df:rationalDerivative f≠0) (hf:rho data=f^((2:ℕ)^l))
     {kind:TerminalSiteKind} {m:ℤ} (pr:TerminalPointRows kind (data.pointNumbers x m)) :
     let s:=data.pointNumbers x m
@@ -221,67 +221,269 @@ private theorem near_site70 (data:A.TerminalData B r) (x:L)
   unfold TerminalPointNumbers.logSecond
   exact sub_pos.mpr (lt_of_lt_of_le cg (le_add_of_nonneg_right pr.first_denominator_nonneg))
  have fn:f≠0:=by intro hn; exact rho_ne data (by rw[hf,hn,zero_pow (by positivity)])
- obtain ⟨un,plus,pm⟩:=rho_near_moving69 data x df (l:=l) hf pr hz lf hS
- refine ⟨un,log_near_moving69 x fn df plus un,?_⟩
+ obtain ⟨un,plus,pm⟩:=uAlL data x df (l:=l) hf pr hz lf hS
+ refine ⟨un,uA8R x fn df plus un,?_⟩
  simpa only [Nat.cast_pow,Nat.cast_ofNat] using pm
 set_option maxHeartbeats 180000 in
-theorem shifted_at70 (data:A.TerminalData B r) (input:NativeInputs A r)
-    (cut pole T₀:K[X]) (hs:TSupport51 data cut pole T₀)
-    (j l:ℕ) (rate:LongRate70) (paid:rate.Good j l) (hl:1≤l) (hj:l+3≤j) (J e:K[X]) (Jn:J≠0) (en:e≠0)
+theorem utD (data:A.TerminalData B r) (input:NativeInputs A r)
+    (cut pole T₀:K[X]) (hs:um0 data cut pole T₀)
+    (j l:ℕ) (rate:ueU) (paid:rate.Good j l) (hl:1≤l) (hj:l+3≤j) (J e:K[X]) (Jn:J≠0) (en:e≠0)
     (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j))
     (f:EL) (df:rationalDerivative f≠0) (hf:rho data=f^((2:ℕ)^l)) (x:L) :
     let g:=ord x (ext (planeMap (A.secondG B)))
     let y:=ord x (ext (A.terminalY B))
     rate.due (ord x (ext (planeMap cut))) (ord x (ext (planeMap pole))) ≤
     rate.value (ord x (ext A.terminalK)) (2*ord x (ext (A.terminalD B))+y) y
-      (g-ord x (ext R)) g (squarePolarAllowance D x) (alphaThreeCredit D x)
+      (g-ord x (ext R)) g (ucY D x) (udQ D x)
       ((2:ℤ)^l*ord x (rationalDerivative f/f)):=by
- obtain ⟨kind,site⟩:=exists_terminalSiteAt D input.cap x
+ obtain ⟨kind,site⟩:=ujT D input.cap x
  obtain ⟨m,pr⟩:=data.point_rows input.p0 input.bn input.qn input.p2 input.q2 input.r2
   input.Tn input.norm input.width input.cap input.primitive x site
  obtain ⟨_,ai,av⟩:=site.site_values
  have ft:=at_frame data input j l (by clear * - hj;omega) (.inl hj) J e Jn en gPow dPow f df hf x
- have node:=source_at_zero67 data input x
+ have node:=u26 data input x
  rw[ai,av] at ft node
  dsimp only
  rw[ai,av]
- have sh:=sharp_at68 data input x
- have val:=shifted_point70 (j:=j) (l:=l) (b:=orderOneCredit D x) (u:=ord x f)
+ have sh:=uAB1 data input x
+ have val:=uDLo (j:=j) (l:=l) (b:=uem D x) (u:=ord x f)
   (n:=ord x (f+1)) (D:=ord x (rationalDerivative f/f)) rate paid hl pr (hs x m kind site pr) hj
-  ft node sh (near_site70 data x df hf pr)
+  ft node sh (uAVk data x df hf pr)
  dsimp only[NativeAlphaData.TerminalData.pointNumbers] at val
  exact val
+open ugh
+private def Rare75 (kind:TerminalSiteKind) (s:TerminalPointNumbers) (cash:ℤ):Prop:=
+ kind.isNode=1 → kind.lowAllowance=0 → kind.threeCredit=0 →
+ s.middle=0 → s.leading=1 → s.determinantRoot=2 →
+ s.secondNumerator-s.firstDirection=0 → s.finalSource=0 →
+ uct.Limits s kind.isNode 3 → 4≤cash
+set_option maxHeartbeats 1500000 in
+private theorem rare75 (data:A.TerminalData B r) (input:NativeInputs A r)
+ (cut pole:K[X]) {x:L} {kind:TerminalSiteKind} (atSite:TerminalSiteAt D x kind)
+ {m:ℤ} (pr:TerminalPointRows kind (data.pointNumbers x m))
+ (c:rootMultiplicity x (cut.map (algebraMap K L))=0)
+ (t:rootMultiplicity x (pole.map (algebraMap K L))=0):
+ Rare75 kind (data.pointNumbers x m) (uhB D cut pole x):=by
+ let n:=data.pointNumbers x m
+ intro hn hi hv hm ha hk hw he lm
+ have v:=uct.valid data input.bn input.qn input.p2 input.q2 atSite pr (O:=3)
+   (by rw[hn,hi,hv];decide) (by simpa using lm)
+ obtain ⟨me,al,_⟩:=atSite.site_values
+ have av:ord x (ext (planeMap (D.gj 2)))=1:=ha
+ have bv:ord x (ext (planeMap (D.gj 1)))=1:=by
+  have eq:ord x (ext (planeMap (D.gj 1)))=n.middle+kind.isNode:=by
+   rw[←me];exact (sub_add_cancel _ _).symm
+  rw[eq,show n.middle=0 from hm,hn,zero_add]
+ have ro:ord x (ext (planeMap D.ResY))=11*ord x (ext (planeMap Ndom))+n.leading+n.finalSource+
+   4*n.resultantDirection:=data.resultant_order input.p2 input.q2 input.r2 x
+ have sv:n.resultantDirection=n.determinant+n.firstDirection-n.secondNumerator:=pr.S_eq
+ have dm:n.determinant=2*n.determinantRoot:=pr.det_eq
+ rw[me,hn,sv,dm,ucj] at ro
+ rw[ucj] at me av bv
+ change n.determinantRoot=2 at hk
+ change n.leading=1 at ha
+ change n.secondNumerator-n.firstDirection=0 at hw
+ change n.finalSource=0 at he
+ have rr:(D.ResY.map (algebraMap K L)).rootMultiplicity x=28:=by clear * - ro ha he hw hk;omega
+ have br:((D.gj 1).map (algebraMap K L)).rootMultiplicity x=1:=by exact_mod_cast bv
+ have ar:((D.gj 2).map (algebraMap K L)).rootMultiplicity x=1:=by exact_mod_cast av
+ have nr:((Ndom.map (algebraMap K L)).rootMultiplicity x)=1:=by omega
+ have bound : 4≤uct.cash D x 28 45:=by
+  have ex:∃u,uct.Valid D x u:=⟨3,v⟩
+  have lo:=Nat.find_min' ex v
+  rw[uct.cash,uct.credit75,br,if_pos (by decide),uct.amount,uct.light,dif_pos ex,ar,br]
+  split_ifs <;> omega
+ apply Int.ofNat_le.mpr
+ unfold uhB
+ rw[c,t,al,hi,nr,rr,ite_eq_left (show (0:ℕ)=0∧(0:ℕ)=0 from ⟨rfl,rfl⟩)]
+ exact le_trans bound (le_trans (le_max_right _ _) (le_max_right _ _))
+set_option maxHeartbeats 1200000 in
+private theorem meter75 {kind : TerminalSiteKind} {s : TerminalPointNumbers} {cash : ℤ}
+    (pr : TerminalPointRows kind s) (hit : uct.Meter kind s cash)
+    (rare : Rare75 kind s cash)
+    (ki : 2 ≤ s.determinantRoot) (zr : 2*s.terminalDenominator+s.finalSource = 0)
+    (zw : s.secondNumerator-s.firstDirection = 0) (zg : s.secondNumerator = 0)
+    (zi : kind.lowAllowance = 0) (zv : kind.threeCredit = 0) : 4 ≤ cash := by
+ have st : 0 ≤ kind.isNode ∧ kind.isNode ≤ 1 := by cases kind <;> decide
+ have zz : 0 ≤ s.leading ∧ 0 ≤ s.middle ∧ s.leading + s.middle ≤ 1 ∧ s.firstCoefficient = 0 ∧
+     s.crossPolynomial = 0 ∧ s.finalSource = 0 ∧ s.terminalDenominator = 0 := by
+  have hleading_nonneg := pr.leading_nonneg
+  have hmiddle_lower := pr.middle_lower
+  have huiX := pr.uiX
+  have hcross_polynomial_nonneg := pr.cross_polynomial_nonneg
+  have hfirst_source_simple := pr.first_source_simple
+  have hsecond_source_simple := pr.second_source_simple
+  have hfirst_factor := pr.first_factor
+  have hsecond_factor := pr.second_factor
+  have hD_eq := pr.D_eq
+  clear * - zr zi hleading_nonneg hmiddle_lower huiX hcross_polynomial_nonneg hfirst_source_simple hsecond_source_simple hfirst_factor hsecond_factor hD_eq
+  rcases hfirst_source_simple with hu|hu <;> rcases hsecond_source_simple with hy|hy <;>
+   refine ⟨?_,?_,?_,?_,?_,?_,?_⟩ <;> omega
+ have wq : s.wronskianOrder = 2*s.leading := by
+  have h1 := pr.wronskian
+  have h2 := pr.polar_eq
+  have h3 := pr.polar_triangle
+  have h4 := pr.w_eq
+  have h5 := pr.phi_eq
+  have h6 := pr.first_numerator_nonneg
+  have h7 := pr.shift_triangle
+  clear * - h1 h2 h3 h4 h5 h6 h7 zg zw zz ki
+  omega
+ have lm : uct.Limits s kind.isNode (1+2*kind.isNode) := by
+  unfold uct.Limits
+  dsimp only
+  clear * - wq st zz zg zw
+  omega
+ have b := (hit _ lm (by clear * - st zi zv; omega)).1
+ by_cases ok : kind.isNode=1 ∧ s.leading=1 ∧ s.determinantRoot=2
+ ·obtain ⟨hn,ha,hk⟩:=ok
+  apply rare hn zi zv (by omega) ha hk zw (by omega)
+  rwa [show 1+2*kind.isNode=3 by omega] at lm
+ clear * - b st zz zi ki zw ok
+ split_ifs at b <;> omega
+namespace ueU
+def Good75 (a:ueU) (p:ℤ) (j l:ℕ) : Prop :=
+ 0≤a.d ∧ 0≤p ∧ 4*p≤a.r+a.w ∧
+ ∀ {i b v k r e w g u z y n D:ℤ},
+  Frame j l i b v k r e w g u z y n D →
+  (g=0 → (i=1 ∨ v=1) → e=0) →
+  (g=0 → r=1 → w=1 → k≤1) →
+  ∀ cash:ℤ, 0≤cash → 8*k-4*w-34-31*i≤cash →
+  (2≤k → r=0 → w=0 → g=0 → i=0 → v=0 → 4≤cash) →
+  0≤a.value k r e w g i v ((2:ℤ)^l*D)+p*cash
+end ueU
+
+theorem uDLp75 {kind:TerminalSiteKind} {s:TerminalPointNumbers} {j l:ℕ} (q:ueU) (p:ℤ) (rate:q.Good75 p j l) (hl:1≤l) {db dp dt b u n D:ℤ}
+  (pr:TerminalPointRows kind s) (mv:ukf db dp dt kind s)
+  {cash:ℤ} (pos:0≤cash)
+  (floor:8*(s.determinantRoot-2*db-dp)-4*(s.secondNumerator-s.firstDirection+db)-34-31*kind.lowAllowance≤cash)
+  (credit:db=0 → dp=0 → uct.Meter kind s cash ∧ Rare75 kind s cash)
+  (fj:l+3≤j) (ft:Frame j l kind.lowAllowance b kind.threeCredit s.determinantRoot
+    (2*s.terminalDenominator+s.finalSource) s.finalSource (s.secondNumerator-s.firstDirection)
+    s.secondNumerator s.leading s.secondDenominator u n D)
+  (node:s.secondNumerator=0 → (kind.lowAllowance=1 ∨ kind.threeCredit=1) → s.finalSource=0)
+  (sharp:s.secondNumerator=0 → 2*s.terminalDenominator+s.finalSource=1 →
+    s.secondNumerator-s.firstDirection=1 → s.determinantRoot≤1)
+  (near:0<s.secondNumerator → s.crossPolynomial<s.secondNumerator →
+    0<s.leading+2*s.secondNumerator-(s.secondNumerator-s.firstDirection)-
+      (2*s.terminalDenominator+s.finalSource) →
+    u=0 ∧ n-n%2≤D ∧ min (s.leading+2*s.secondNumerator-(s.secondNumerator-s.firstDirection)-
+      (2*s.terminalDenominator+s.finalSource)) s.logSecond≤(2:ℤ)^l*n) :
+  q.due db dp≤q.value s.determinantRoot (2*s.terminalDenominator+s.finalSource)
+  s.finalSource (s.secondNumerator-s.firstDirection) s.secondNumerator kind.lowAllowance
+  kind.threeCredit ((2:ℤ)^l*D)+p*(cash+2*dp):=by
+ have ord:=ft.ord
+ obtain ⟨hd,hp0,hp,cost⟩:=rate
+ rcases mv with ⟨rfl,rfl,_⟩|⟨rfl,_,raw⟩|⟨rfl,rfl,B,m,raw⟩
+ ·simpa only[ueU.due,mul_zero,add_zero] using cost ft node sharp cash pos (by simpa using floor) (meter75 pr (credit rfl rfl).1 (credit rfl rfl).2)
+ ·obtain ⟨k,r,w,e⟩:=raw.paid pr
+  have h2:(2:ℤ)*2^l∣2^j:=by
+   rw[mul_comm,←pow_succ];exact pow_dvd_pow _ (by omega)
+  obtain ⟨z,hz⟩:=h2.trans ft.zd
+  have hu:u=2*z:=by
+   apply mul_left_cancel₀ (show (2:ℤ)^l≠0 by positivity)
+   rw[ord,hz]
+   linear_combination k-r+w
+  have hd0:=ft.lo
+  have hD:0≤D:=by omega
+  have plus:=mul_nonneg hd (mul_nonneg (show (0:ℤ)≤2^l by positivity) hD)
+  unfold ueU.due ueU.value
+  rw[raw.low,raw.three]
+  have no:=raw.noG
+  rw[if_neg (by omega : ¬ 0<s.secondNumerator)]
+  have pos2 : 0 ≤ cash+2*s.leading := by have := pr.leading_nonneg; omega
+  linear_combination mul_nonneg hp0 pos2+plus-q.k*k-q.r*r-q.w*w-q.e*e-q.g*no
+ have ss:=raw.normalize pr
+ have cop:0<s.secondNumerator → s.secondDenominator=0:=by
+  intro h
+  exact pr.coprime_second.resolve_left (by omega)
+ have so:=raw.so pr 0 (by cases kind <;>decide) (by simp)
+ have cc:0≤kind.lowAllowance:=by cases kind <;>decide
+ have fs:=uAW6 (j:=j) (l:=l) (by omega) (by omega) (b:=0) (u:=u) (n:=n) ss ⟨le_rfl,cc⟩
+   (by clear * - so raw; have :=raw.three; omega) ft.gd ft.zd
+   pr.second_numerator_nonneg pr.second_denominator_nonneg cop pr.first_denominator_nonneg
+   (by clear * - ord;omega) ft.lo
+ obtain ⟨fr,ns,sh⟩:=fs (by
+   intro gp cg lf
+   have hn:=near gp cg (by clear * - lf;omega)
+   unfold TerminalPointNumbers.logSecond at hn
+   clear * - hn
+   omega)
+ have adj:0≤dt-dt%2:=by have :=raw.pos;omega
+ have dtp:=raw.pos
+ have h:=cost fr ns sh (cash+2*(2*dt)+4*(dt-dt%2)) (by omega) (by clear * - floor dtp; omega) (by intros; clear * - pos adj dtp; omega)
+ have extra:=mul_nonneg (sub_nonneg.mpr hp) adj
+ rw[raw.three]
+ unfold ueU.value at h ⊢
+ unfold ueU.due
+ linear_combination h+extra
 set_option maxHeartbeats 600000 in
-theorem shifted_at72 (data:A.TerminalData B r) (input:NativeInputs A r)
-    (cut pole T₀:K[X]) (hs:TSupport51 data cut pole T₀)
-    (j l:ℕ) (rate:LongRate70) (price:ℤ) (paid:rate.Good72 price j l) (hl:1≤l) (hj:l+3≤j) (J e:K[X]) (Jn:J≠0) (en:e≠0)
+theorem urc75 (data:A.TerminalData B r) (input:NativeInputs A r)
+    (cut pole T₀:K[X]) (hs:um0 data cut pole T₀)
+    (j l:ℕ) (rate:ueU) (price:ℤ) (paid:rate.Good75 price j l) (hl:1≤l) (hj:l+3≤j) (J e:K[X]) (Jn:J≠0) (en:e≠0)
     (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j))
     (f:EL) (df:rationalDerivative f≠0) (hf:rho data=f^((2:ℕ)^l)) (x:L) :
     let g:=ord x (ext (planeMap (A.secondG B)))
     let y:=ord x (ext (A.terminalY B))
     rate.due (ord x (ext (planeMap cut))) (ord x (ext (planeMap pole))) ≤
     rate.value (ord x (ext A.terminalK)) (2*ord x (ext (A.terminalD B))+y) y
-      (g-ord x (ext R)) g (squarePolarAllowance D x) (alphaThreeCredit D x)
-      ((2:ℤ)^l*ord x (rationalDerivative f/f))+price*(refund49 D cut pole x:ℤ):=by
- obtain ⟨kind,site⟩:=exists_terminalSiteAt D input.cap x
+      (g-ord x (ext R)) g (ucY D x) (udQ D x)
+      ((2:ℤ)^l*ord x (rationalDerivative f/f))+price*((uhB D cut pole x:ℤ)+2*ord x (ext (planeMap pole))):=by
+ obtain ⟨kind,site⟩:=ujT D input.cap x
  obtain ⟨m,pr⟩:=data.point_rows input.p0 input.bn input.qn input.p2 input.q2 input.r2
   input.Tn input.norm input.width input.cap input.primitive x site
  obtain ⟨_,ai,av⟩:=site.site_values
  have ft:=at_frame data input j l (by clear * - hj;omega) (.inl hj) J e Jn en gPow dPow f df hf x
- have node:=source_at_zero67 data input x
+ have node:=u26 data input x
  rw[ai,av] at ft node
  dsimp only
  rw[ai,av]
- have sh:=sharp_at68 data input x
- have floor:=data.paypoint49 input.p2 input.q2 input.r2 cut pole x site pr
- have val:=shifted_point72 (j:=j) (l:=l) (b:=orderOneCredit D x) (u:=ord x f)
+ have sh:=uAB1 data input x
+ have floor:=data.u7y input.p2 input.q2 input.r2 cut pole x site pr
+ have val:=uDLp75 (j:=j) (l:=l) (b:=uem D x) (u:=ord x f)
+  (n:=ord x (f+1)) (D:=ord x (rationalDerivative f/f)) rate price paid hl pr (hs x m kind site pr) (Int.natCast_nonneg _) floor
+  (by
+   intro hc ht
+   rw[ucj] at hc ht
+   constructor
+   ·exact uct.income data input.bn input.qn input.p2 input.q2 input.r2 cut pole site pr
+     (by exact_mod_cast hc) (by exact_mod_cast ht)
+   ·exact rare75 data input cut pole site pr (by exact_mod_cast hc) (by exact_mod_cast ht)) hj
+  ft node sh (uAVk data x df hf pr)
+ dsimp only[NativeAlphaData.TerminalData.pointNumbers] at val
+ exact val
+
+set_option maxHeartbeats 600000 in
+theorem urc (data:A.TerminalData B r) (input:NativeInputs A r)
+    (cut pole T₀:K[X]) (hs:um0 data cut pole T₀)
+    (j l:ℕ) (rate:ueU) (price:ℤ) (paid:rate.Good72 price j l) (hl:1≤l) (hj:l+3≤j) (J e:K[X]) (Jn:J≠0) (en:e≠0)
+    (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j))
+    (f:EL) (df:rationalDerivative f≠0) (hf:rho data=f^((2:ℕ)^l)) (x:L) :
+    let g:=ord x (ext (planeMap (A.secondG B)))
+    let y:=ord x (ext (A.terminalY B))
+    rate.due (ord x (ext (planeMap cut))) (ord x (ext (planeMap pole))) ≤
+    rate.value (ord x (ext A.terminalK)) (2*ord x (ext (A.terminalD B))+y) y
+      (g-ord x (ext R)) g (ucY D x) (udQ D x)
+      ((2:ℤ)^l*ord x (rationalDerivative f/f))+price*(uhB D cut pole x:ℤ):=by
+ obtain ⟨kind,site⟩:=ujT D input.cap x
+ obtain ⟨m,pr⟩:=data.point_rows input.p0 input.bn input.qn input.p2 input.q2 input.r2
+  input.Tn input.norm input.width input.cap input.primitive x site
+ obtain ⟨_,ai,av⟩:=site.site_values
+ have ft:=at_frame data input j l (by clear * - hj;omega) (.inl hj) J e Jn en gPow dPow f df hf x
+ have node:=u26 data input x
+ rw[ai,av] at ft node
+ dsimp only
+ rw[ai,av]
+ have sh:=uAB1 data input x
+ have floor:=data.u7y input.p2 input.q2 input.r2 cut pole x site pr
+ have val:=uDLp (j:=j) (l:=l) (b:=uem D x) (u:=ord x f)
   (n:=ord x (f+1)) (D:=ord x (rationalDerivative f/f)) rate price paid hl pr (hs x m kind site pr) (Int.natCast_nonneg _) floor hj
-  ft node sh (near_site70 data x df hf pr)
+  ft node sh (uAVk data x df hf pr)
  dsimp only[NativeAlphaData.TerminalData.pointNumbers] at val
  exact val
 set_option maxHeartbeats 300000 in
-theorem edge_at72 (data:A.TerminalData B r) (input:NativeInputs A r)
-    (cut pole T₀:K[X]) (hs:TSupport51 data cut pole T₀)
+theorem uCAJ (data:A.TerminalData B r) (input:NativeInputs A r)
+    (cut pole T₀:K[X]) (hs:um0 data cut pole T₀)
     (j l:ℕ) (rate:EdgeRate70) (price:ℤ) (paid:rate.Good72 price ((2:ℤ)^l)) (hl:2≤l) (hj:l+2=j) (J e:K[X]) (Jn:J≠0) (en:e≠0)
     (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j))
     (f:EL) (df:rationalDerivative f≠0) (hf:rho data=f^((2:ℕ)^l)) (x:L) {c ex:ℤ}
@@ -290,29 +492,29 @@ theorem edge_at72 (data:A.TerminalData B r) (input:NativeInputs A r)
     let g:=ord x (ext (planeMap (A.secondG B)))
     let y:=ord x (ext (A.terminalY B))
     rate.due (ord x (ext (planeMap cut))) (ord x (ext (planeMap pole))) ≤
-    rate.value (squarePolarAllowance D x) (alphaThreeCredit D x)
+    rate.value (ucY D x) (udQ D x)
       (ord x (ext A.terminalK)) (2*ord x (ext (A.terminalD B))+y) y
       g c ex
-      ((2:ℤ)^l*ord x (rationalDerivative f/f))+price*(refund49 D cut pole x:ℤ):=by
- obtain ⟨kind,site⟩:=exists_terminalSiteAt D input.cap x
+      ((2:ℤ)^l*ord x (rationalDerivative f/f))+price*(uhB D cut pole x:ℤ):=by
+ obtain ⟨kind,site⟩:=ujT D input.cap x
  obtain ⟨m,pr⟩:=data.point_rows input.p0 input.bn input.qn input.p2 input.q2 input.r2
   input.Tn input.norm input.width input.cap input.primitive x site
  obtain ⟨_,ai,av⟩:=site.site_values
  have ft:=flex_frame true data input j l (by omega) (by omega) (fun _ => by omega) J e Jn en gPow dPow f df hf x
- have node:=source_at_zero67 data input x
+ have node:=u26 data input x
  rw[ai,av] at ft node
  dsimp only
  rw[ai,av]
- have sh:=sharp_at68 data input x
- have floor:=data.paypoint49 input.p2 input.q2 input.r2 cut pole x site pr
- have val:=edge_shift72 (j:=j) (l:=l) (b:=orderOneCredit D x) (u:=ord x f)
+ have sh:=uAB1 data input x
+ have floor:=data.u7y input.p2 input.q2 input.r2 cut pole x site pr
+ have val:=uCAO (j:=j) (l:=l) (b:=uem D x) (u:=ord x f)
   (n:=ord x (f+1)) (D:=ord x (rationalDerivative f/f)) rate price paid hl pr (hs x m kind site pr) (Int.natCast_nonneg _) floor hj
-  ft bonus node sh (near_site70 data x df hf pr)
+  ft bonus node sh (uAVk data x df hf pr)
  dsimp only[NativeAlphaData.TerminalData.pointNumbers] at val
  exact val
 set_option maxHeartbeats 600000 in
-theorem edge_at70 (data:A.TerminalData B r) (input:NativeInputs A r)
-    (cut pole T₀:K[X]) (hs:TSupport51 data cut pole T₀)
+theorem uCAI (data:A.TerminalData B r) (input:NativeInputs A r)
+    (cut pole T₀:K[X]) (hs:um0 data cut pole T₀)
     (j l:ℕ) (rate:EdgeRate70) (paid:rate.Good ((2:ℤ)^l)) (hl:2≤l) (hj:l+2=j) (J e:K[X]) (Jn:J≠0) (en:e≠0)
     (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j))
     (f:EL) (df:rationalDerivative f≠0) (hf:rho data=f^((2:ℕ)^l)) (x:L) {c ex:ℤ}
@@ -321,23 +523,23 @@ theorem edge_at70 (data:A.TerminalData B r) (input:NativeInputs A r)
     let g:=ord x (ext (planeMap (A.secondG B)))
     let y:=ord x (ext (A.terminalY B))
     rate.due (ord x (ext (planeMap cut))) (ord x (ext (planeMap pole))) ≤
-    rate.value (squarePolarAllowance D x) (alphaThreeCredit D x)
+    rate.value (ucY D x) (udQ D x)
       (ord x (ext A.terminalK)) (2*ord x (ext (A.terminalD B))+y) y
       g c ex
       ((2:ℤ)^l*ord x (rationalDerivative f/f)):=by
- obtain ⟨kind,site⟩:=exists_terminalSiteAt D input.cap x
+ obtain ⟨kind,site⟩:=ujT D input.cap x
  obtain ⟨m,pr⟩:=data.point_rows input.p0 input.bn input.qn input.p2 input.q2 input.r2
   input.Tn input.norm input.width input.cap input.primitive x site
  obtain ⟨_,ai,av⟩:=site.site_values
  have ft:=flex_frame true data input j l (by omega) (by omega) (fun _ => by omega) J e Jn en gPow dPow f df hf x
- have node:=source_at_zero67 data input x
+ have node:=u26 data input x
  rw[ai,av] at ft node
  dsimp only
  rw[ai,av]
- have sh:=sharp_at68 data input x
- have val:=edge_shift70 (j:=j) (l:=l) (b:=orderOneCredit D x) (u:=ord x f)
+ have sh:=uAB1 data input x
+ have val:=uCAN (j:=j) (l:=l) (b:=uem D x) (u:=ord x f)
   (n:=ord x (f+1)) (D:=ord x (rationalDerivative f/f)) rate paid hl pr (hs x m kind site pr) hj
-  ft bonus node sh (near_site70 data x df hf pr)
+  ft bonus node sh (uAVk data x df hf pr)
  dsimp only[NativeAlphaData.TerminalData.pointNumbers] at val
  exact val
 end

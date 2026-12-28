@@ -1,12 +1,12 @@
 import ProximityPrize.SubmissionBinaryLower.BlockDarbouxTiltPeak51
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 section UnitQuarticDrop60
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 noncomputable section
-namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Sections51
-open Polynomial B6401ContactKerD FifthJet Jet51 Module Block
+namespace ProximityPrize.SubmissionBinaryLower.ucH.uco
+open Polynomial ubi FifthJet Jet51 Module Block
 open scoped Classical
 variable {K:Type} [Field K] [CharP K 2]
 local notation "E" => FractionRing K[X]
@@ -16,7 +16,7 @@ variable {d:Hasse (FractionRing K[X])} (N:Native (F:=K) d)
 variable {h f A B g Γ R:BiPoly K}
 variable {s:Finset (FractionRing K[X])} {n m k j i l:ℕ}
 variable {M:Type} [AddCommGroup M] [Module K M] [FiniteDimensional K M]
-theorem fourRatio60 {n:ℕ} (u:E→ E) (an:A≠0)
+theorem uAvq {n:ℕ} (u:E→ E) (an:A≠0)
   (ac:A.natDegree≤ n) (bc:B.natDegree≤ n)
   (root:∀ a:K[X],a.derivative=0 → ∃ z,a=z^2)
   (ay:skewY A B=0) (ax:skewX A B=0) (s:Finset E)
@@ -27,8 +27,8 @@ theorem fourRatio60 {n:ℕ} (u:E→ E) (an:A≠0)
  have ca:=mul_ne_zero_iff.mp an
  obtain ⟨u₀,v₀⟩:=remove c A' B' ca.1 ay ax
  obtain ⟨ya,xa,yb,xb⟩:=flatPair ca.2 rel.symm u₀ v₀
- obtain ⟨a,rfl⟩:=square_of_flat root A' ya xa
- obtain ⟨b,rfl⟩:=square_of_flat root B' yb xb
+ obtain ⟨a,rfl⟩:=uux root A' ya xa
+ obtain ⟨b,rfl⟩:=uux root B' yb xb
  have aa:a≠0:=fun e=>ca.2 (by rw[e,zero_pow (by decide:(2:ℕ)≠0)])
  refine ⟨c*a,c*b,mul_ne_zero ca.1 aa,?_,?_,?_⟩
  ·rw[natDegree_mul ca.1 ca.2,natDegree_pow] at ac
@@ -46,7 +46,7 @@ theorem fourRatio60 {n:ℕ} (u:E→ E) (an:A≠0)
   linear_combination V(y) c*e +
    (V(y) c^2*V(y) a^2*(u y)^2)*CharTwo.two_eq_zero (R:=E)
 include N in
-theorem fourthCompat60 (p:Plane51 h f) (y:E) (dy:V(y) f=V(y) h*d.d1 y)
+theorem uCGV (p:Plane51 h f) (y:E) (dy:V(y) f=V(y) h*d.d1 y)
   (byZ:V(y) B=V(y) A*Z h d y^4):
   V(y) (h*skewX A B+f*skewY A B)=0 ∧
   V(y) (h*(B*J51 h f A-A*J51 h f B))=V(y) (skewY A B)*Z h d y:=by
@@ -63,7 +63,7 @@ theorem fourthCompat60 (p:Plane51 h f) (y:E) (dy:V(y) f=V(y) h*d.d1 y)
  simp only[map_mul,map_sub,byZ,Z]
  linear_combination -V(y) A*V(y) h*b+V(y) A*V(y) h*(V(y) h^3*d.d2 y)^4*a
 include N in
-theorem fourthDrop60 (p:Plane51 h f) (hn:h≠0)
+theorem uAvr (p:Plane51 h f) (hn:h≠0)
   (root:∀ a:K[X],a.derivative=0 → ∃ z,a=z^2)
   (hm:h.natDegree≤5) (fm:f.natDegree≤5)
   (an:A≠0) (ac:A.natDegree≤248) (bc:B.natDegree≤248)
@@ -71,7 +71,7 @@ theorem fourthDrop60 (p:Plane51 h f) (hn:h≠0)
   (dy:∀y∈s,V(y) f=V(y) h*d.d1 y)
   (byZ:∀y∈s,V(y) B=V(y) A*Z h d y^4) :
   ∃ F g:BiPoly K,Recovered d h f F g 1300 s:=by
- have cmp (y:E) (ys:y∈s):=fourthCompat60 N p y (dy y ys) (byZ y ys)
+ have cmp (y:E) (ys:y∈s):=uCGV N p y (dy y ys) (byZ y ys)
  by_cases sy:skewY A B=0
  ·have sx:skewX A B=0:=by
    apply (mul_eq_zero.mp _).resolve_left hn
@@ -83,7 +83,7 @@ theorem fourthDrop60 (p:Plane51 h f) (hn:h≠0)
    have eq:=(cmp y ys).1
    rw[sy,mul_zero,add_zero] at eq
    exact eq
-  obtain ⟨C,F,cn,cc,fc,y⟩:=fourRatio60 (fun y=>Z h d y^2) an ac bc root sy sx s
+  obtain ⟨C,F,cn,cc,fc,y⟩:=uAvq (fun y=>Z h d y^2) an ac bc root sy sx s
     (fun y hy=>by rw[←pow_mul];exact byZ y hy)
   obtain ⟨T,U,tn,td,ud,q⟩:=squareDrop N p hn root hm fm cn cc fc s (by omega) dy y
   exact recover N p hn root hm fm T U tn (td.trans (by decide:_≤1285)) (ud.trans (by decide)) s (by omega) dy q
@@ -97,7 +97,7 @@ theorem fourthDrop60 (p:Plane51 h f) (hn:h≠0)
  exact recover N p hn root hm fm _ _ sy bd ((dm hm sj).trans (by omega))
    s (by omega) dy (fun y hy=>(cmp y hy).2)
 include N in
-theorem eightCompat61 (p:Plane51 h f) (y:E) (dy:V(y) f=V(y) h*d.d1 y)
+theorem uCAQ (p:Plane51 h f) (y:E) (dy:V(y) f=V(y) h*d.d1 y)
   (byZ:V(y) B=V(y) A*Z h d y^8):
   V(y) (h*skewX A B+f*skewY A B)=0 ∧
   V(y) (h*(B*J51 h f A-A*J51 h f B))=V(y) (skewY A B)*Z h d y:=by
@@ -115,7 +115,7 @@ theorem eightCompat61 (p:Plane51 h f) (y:E) (dy:V(y) f=V(y) h*d.d1 y)
  simp only[map_mul,map_sub,byZ,Z]
  linear_combination -V(y) A*V(y) h*b+V(y) A*V(y) h*(V(y) h^3*d.d2 y)^8*a
 include N in
-theorem eightDrop61 (p:Plane51 h f) (hn:h≠0)
+theorem uCAR (p:Plane51 h f) (hn:h≠0)
   (root:∀ a:K[X],a.derivative=0 → ∃ z,a=z^2)
   (hm:h.natDegree≤5) (fm:f.natDegree≤5)
   (an:A≠0) (ac:A.natDegree≤124) (bc:B.natDegree≤124)
@@ -123,7 +123,7 @@ theorem eightDrop61 (p:Plane51 h f) (hn:h≠0)
   (dy:∀y∈s,V(y) f=V(y) h*d.d1 y)
   (byZ:∀y∈s,V(y) B=V(y) A*Z h d y^8) :
   ∃ F g:BiPoly K,Recovered d h f F g 1300 s:=by
- have cmp (y:E) (ys:y∈s):=eightCompat61 N p y (dy y ys) (byZ y ys)
+ have cmp (y:E) (ys:y∈s):=uCAQ N p y (dy y ys) (byZ y ys)
  by_cases sy:skewY A B=0
  ·have sx:skewX A B=0:=by
    apply (mul_eq_zero.mp _).resolve_left hn
@@ -135,9 +135,9 @@ theorem eightDrop61 (p:Plane51 h f) (hn:h≠0)
    have eq:=(cmp y ys).1
    rw[sy,mul_zero,add_zero] at eq
    exact eq
-  obtain ⟨C,F,cn,cc,fc,y⟩:=fourRatio60 (fun y=>Z h d y^4) an ac bc root sy sx s
+  obtain ⟨C,F,cn,cc,fc,y⟩:=uAvq (fun y=>Z h d y^4) an ac bc root sy sx s
     (fun y hy=>by rw[←pow_mul];exact byZ y hy)
-  exact fourthDrop60 N p hn root hm fm cn (cc.trans (by decide)) (fc.trans (by decide)) many dy y
+  exact uAvr N p hn root hm fm cn (cc.trans (by decide)) (fc.trans (by decide)) many dy y
  have da:=(natDegree_derivative_le A).trans ((Nat.sub_le _ _).trans ac)
  have db:=(natDegree_derivative_le B).trans ((Nat.sub_le _ _).trans bc)
  have bd:(skewY A B).natDegree≤1285:=ds ((dm ac db).trans (by decide)) ((dm bc da).trans (by decide))
@@ -147,7 +147,7 @@ theorem eightDrop61 (p:Plane51 h f) (hn:h≠0)
    (max_le_max (dm bc ja) (dm ac jb))
  exact recover N p hn root hm fm _ _ sy bd ((dm hm sj).trans (by omega))
    s (by omega) dy (fun y hy=>(cmp y hy).2)
-end ProximityPrize.SubmissionBinaryLower.Darboux51.Sections51
+end ProximityPrize.SubmissionBinaryLower.ucH.uco
 end
 end UnitQuarticDrop60
 
@@ -155,8 +155,8 @@ section UnitQuarticRank60
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 noncomputable section
-namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Sections51
-open Polynomial B6401ContactKerD FifthJet Jet51 Module Block
+namespace ProximityPrize.SubmissionBinaryLower.ucH.uco
+open Polynomial ubi FifthJet Jet51 Module Block
 open scoped Classical
 variable {K:Type} [Field K] [CharP K 2]
 local notation "E" => FractionRing K[X]
@@ -167,7 +167,7 @@ variable {h f A B g Γ R:BiPoly K}
 variable {s:Finset (FractionRing K[X])} {n m k j i l:ℕ}
 variable {M:Type} [AddCommGroup M] [Module K M] [FiniteDimensional K M]
 include N in
-theorem fourthBound61 (p:Plane51 h f) (hn:h≠0)
+theorem uCGU (p:Plane51 h f) (hn:h≠0)
   (root:∀ a:K[X],a.derivative=0→∃ z,a=z^2)
   (hm:h.natDegree≤5) (fm:f.natDegree≤5)
   (many:12000<s.card) (dy:∀y∈s,V(y) f=V(y) h*d.d1 y)
@@ -178,23 +178,23 @@ theorem fourthBound61 (p:Plane51 h f) (hn:h≠0)
  ·refine ⟨an,sep (bc.trans_lt (by omega:248<s.card)) ?_⟩
   intro y hy
   rw[eq _ hy,an,map_zero,zero_mul]
- exact (no (fourthDrop60 N p hn root hm fm an ac bc many dy eq)).elim
+ exact (no (uAvr N p hn root hm fm an ac bc many dy eq)).elim
 include N in
-theorem quarticRank60 (p:Plane51 h f) (hn:h≠0)
+theorem uDA6 (p:Plane51 h f) (hn:h≠0)
   (root:∀a:K[X],a.derivative=0→∃z,a=z^2)
   (hm:h.natDegree≤5) (fm:f.natDegree≤5)
   (many:12000<s.card) (dy:∀y∈s,V(y) f=V(y) h*d.d1 y)
   (P:M→Block K) (q:∀u,(P u).holds h d s)
   (inj:∀u,(P u).mid=0→(P u).e=0→(P u).top=0→u=0)
   (tc:∀u,(P u).cap 124) (pc:∀u,(P u).top.natDegree≤14)
-  (topRows:∀w:Finset E,∃t⊆w,t.card≤13∧∀u,(∀y∈t,V(y) (P u).top=0)→
+  (topRows:∀w:Finset E,∃t⊆w,t.card≤11∧∀u,(∀y∈t,V(y) (P u).top=0)→
    ∀y∈w,V(y) (P u).top=0)
   (Z:Finset E) (cheap71:Z⊆s) (nd71:140≤Z.card)
-  (find:∀r:Finset E,r⊆Z→ r.card≤13→
+  (find:∀r:Finset E,r⊆Z→ r.card≤11→
     ∃u:M,u≠0∧∀y∈r,V(y) (P u).mid=0):
   ∃ F g:BiPoly K,Recovered d h f F g 1300 s:=by
  by_contra no
- have fr:=fun {A B:BiPoly K}=>fourthBound61 (A:=A) (B:=B) N p hn root hm fm many dy no
+ have fr:=fun {A B:BiPoly K}=>uCGU (A:=A) (B:=B) N p hn root hm fm many dy no
  have base (u:M) (un:u≠0):(P u).top≠0:=by
   intro z
   have jj:(P u).mid=0∧(P u).e=0:=by
@@ -206,7 +206,7 @@ theorem quarticRank60 (p:Plane51 h f) (hn:h≠0)
  have mn:(P u).mid≠0:=by
   intro z
   apply no
-  refine eightDrop61 N p hn root hm fm (base u hu) (tc u).2.2 (tc u).2.1 many dy ?_
+  refine uCAR N p hn root hm fm (base u hu) (tc u).2.2 (tc u).2.1 many dy ?_
   intro y hy
   rw[q u y hy,z,map_zero,zero_mul,zero_add]
  let W:=Z.filter (fun y=>V(y) (P u).mid≠0)
@@ -237,7 +237,7 @@ theorem quarticRank60 (p:Plane51 h f) (hn:h≠0)
  have a:=congrArg (V(y)) (sub_eq_zero.mp cross)
  rw[map_mul,map_mul,dv y hy,mul_zero] at a
  exact (mul_eq_zero.mp a.symm).resolve_right (Finset.mem_filter.mp (rw hy)).2
-end ProximityPrize.SubmissionBinaryLower.Darboux51.Sections51
+end ProximityPrize.SubmissionBinaryLower.ucH.uco
 end
 end UnitQuarticRank60
 
@@ -245,8 +245,8 @@ section UnitQuarticExtract60
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 noncomputable section
-namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Sections51
-open Polynomial B6401ContactKerD FifthJet Jet51 Module Block
+namespace ProximityPrize.SubmissionBinaryLower.ucH.uco
+open Polynomial ubi FifthJet Jet51 Module Block
 open scoped Classical
 variable {K:Type} [Field K] [CharP K 2]
 local notation "E" => FractionRing K[X]
@@ -257,47 +257,47 @@ variable {h f A B g Γ R:BiPoly K}
 variable {s:Finset (FractionRing K[X])} {n m k j i l:ℕ}
 variable {M:Type} [AddCommGroup M] [Module K M] [FiniteDimensional K M]
 include N in
-theorem extractFive60 (p:Plane51 h f) (hn:h≠0)
+theorem uAuo (p:Plane51 h f) (hn:h≠0)
   (root:∀a:K[X],a.derivative=0→∃z,a=z^2)
   (hm:h.natDegree≤5) (fm:f.natDegree≤5) (many:12000<s.card)
   (dy:∀y∈s,V(y) f=V(y) h*d.d1 y) (ny:∀y∈s,V(y) h≠0)
-  (F:Five60 K M) (inj:F.faithful) (flat:F.flat h f)
-  (q:∀u,∀y∈s,F.out y (value51 h f d y) u=0)
+  (F:uoK K M) (inj:F.faithful) (flat:F.flat h f)
+  (q:∀u,∀y∈s,F.out y (uiC h f d y) u=0)
   (tc:∀u,(F.shift (S51 h f) u).cap 124)
   (pc:∀u,(F.top u).natDegree≤14)
   (kp:0< k)
   (Z:Finset E) (ss:Z⊆s) (sz:140≤Z.card)
   (d4:∀y∈Z,paid k (F.four y))
-  (topRows:∀w:Finset E,∃t⊆w,t.card≤13∧∀u,(∀y∈t,V(y) (F.top u)=0)→
+  (topRows:∀w:Finset E,∃t⊆w,t.card≤11∧∀u,(∀y∈t,V(y) (F.top u)=0)→
    ∀y∈w,V(y) (F.top u)=0)
-  (room:13*k<finrank K M):
+  (room:11*k<finrank K M):
   ∃ A g:BiPoly K,Recovered d h f A g 1300 s:=by
- refine quarticRank60 N p hn root hm fm many dy (F.shift (S51 h f))
+ refine uDA6 N p hn root hm fm many dy (F.shift (S51 h f))
    (fun u=>F.ok u (q u)) (F.shiftInj _ inj) tc pc topRows Z ss sz ?_
  intro r rs sz
  have h1 (y:E) (hy:y∈r):∃v:Packet K M k,∀u,v.pull u=0→F.four y u=0:=
    packetSingle N kp y (dy y (ss (rs hy))) (ny y (ss (rs hy))) F.mid flat (d4 y (rs hy))
  choose a ha using h1
- obtain ⟨u,nn,f₁⟩:=oneRankWitness r a
+ obtain ⟨u,nn,f₁⟩:=uCcX r a
    (lt_of_le_of_lt (Nat.mul_le_mul_right k sz) room)
  exact ⟨u,nn,fun y hy=>ha y hy u (f₁ y hy)⟩
-end ProximityPrize.SubmissionBinaryLower.Darboux51.Sections51
+end ProximityPrize.SubmissionBinaryLower.ucH.uco
 end
 end UnitQuarticExtract60
 
 section UnitBlockDarbouxSharpCC51
 local notation (priority := high) "X" => Polynomial.X
 section
-namespace ProximityPrize.SubmissionBinaryLower.Darboux51
+namespace ProximityPrize.SubmissionBinaryLower.ucH
 open Polynomial
 open scoped Classical
 set_option maxHeartbeats 750000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
-open B6401ContactKerD
+open ubi
 open FifthJet
-namespace Sections51
+namespace uco
 local notation "E" => FractionRing K[X]
 local notation "φ" => algebraMap K[X] E
 variable {d:Hasse (FractionRing K[X])}
@@ -347,7 +347,7 @@ end Stamp
 section
 def Stamp.hit (s:Stamp K) (h f H:BiPoly K) (d:Hasse E) (y:E):=
  high s.depth (y-φ s.P)∧high (2*s.r) (V(y) (R51 h f)+V(y) s.W) ∧
- high (2*s.t) (value51 h f d y+V(y) (H*R51 h f)+V(y) s.G)
+ high (2*s.t) (uiC h f d y+V(y) (H*R51 h f)+V(y) s.G)
 def altered (mode:Bool) (h:BiPoly K) (c:K[X]):=tiltAt mode h+(C c)^2
 namespace Patch
 variable (p:Patch h f) (y:FractionRing K[X])
@@ -396,12 +396,12 @@ theorem peakHit (p₀:Plane51 h f) (mass:ℕ)
 end Patch
 end
 end Grove
-end Sections51
+end uco
 end
-end ProximityPrize.SubmissionBinaryLower.Darboux51
+end ProximityPrize.SubmissionBinaryLower.ucH
 end
 section
-namespace ProximityPrize.SubmissionBinaryLower.Darboux51
+namespace ProximityPrize.SubmissionBinaryLower.ucH
 open Polynomial
 open scoped Classical
 section
@@ -409,15 +409,15 @@ set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
-open B6401ContactKerD
+open ubi
 open FifthJet
-namespace Sections51
+namespace uco
 local notation "E" => FractionRing K[X]
 local notation "φ" => algebraMap K[X] E
 variable {d:Hasse (FractionRing K[X])}
 variable (N:Native (F:=K) d)
 open Jet51
-namespace Move51
+namespace ufD
 open Module
 variable {L:Type} [Field L] [Algebra K L]
 local notation "ι" => algebraMap K L
@@ -458,17 +458,17 @@ theorem Across.projectTall {p:L→ₗ[K]K} {x:FractionRing L[X]} (a:Across p x v
   (rn:r≠0) (t:Tall (μ r) (μ b) (μ T) mr mb D s x):Tall r b T mr mb D s v:=by
   obtain ⟨g,gs,gd,ge⟩:=t
   have n:φ r≠0:=(_root_.map_ne_zero_iff _ (IsFractionRing.injective K[X] E)).mpr rn
-  have nz:ψ (μ r) ≠0:=by rw[←liftRat_map];exact (_root_.map_ne_zero _).mpr n
+  have nz:ψ (μ r) ≠0:=by rw[←unS];exact (_root_.map_ne_zero _).mpr n
   have s:=a.scale (φ b^(2*mb)/φ r^(2*mr))
-  rw[map_div₀,map_pow,map_pow,liftRat_map,liftRat_map,div_mul_eq_mul_div,←ge,
+  rw[map_div₀,map_pow,map_pow,unS,unS,div_mul_eq_mul_div,←ge,
    mul_div_cancel_right₀ _ (pow_ne_zero _ nz)] at s
   refine ⟨shadow p g,?_,shadow_dvd p (by rw[map_pow];exact gd),?_⟩
   ·intro ng
    have t:(shadow p g).natDegree≤ g.natDegree:=by
     rw[natDegree_le_iff_coeff_eq_zero]
     intro i hi
-    rw[shadow_coeff,coeff_eq_zero_of_natDegree_lt hi,map_zero]
-   have:=gs (by rintro rfl;rw[shadow_zero] at ng;contradiction)
+    rw[u8n,coeff_eq_zero_of_natDegree_lt hi,map_zero]
+   have:=gs (by rintro rfl;rw[uBFu] at ng;contradiction)
    omega
   rw[s.recover,div_mul_eq_mul_div,div_mul_cancel₀ _ (pow_ne_zero _ n)]
 omit [CharP K 2] in
@@ -505,8 +505,8 @@ theorem Tall.pay {A:Type} {f:A→ E} (rn:r≠0) (bn:b≠0)
    rw[map_mul,map_pow,map_pow,map_pow,←pow_mul,←pow_mul,
      mul_comm mr,mul_comm mb]
    exact ge
-end Move51
-end Sections51
+end ufD
+end uco
 end
 end
 section
@@ -514,15 +514,15 @@ set_option maxHeartbeats 420000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
-open B6401ContactKerD
+open ubi
 open FifthJet
-namespace Sections51
+namespace uco
 local notation "E" => FractionRing K[X]
 local notation "φ" => algebraMap K[X] E
 variable {d:Hasse (FractionRing K[X])}
 variable (N:Native (F:=K) d)
 open Jet51
-namespace Move51
+namespace ufD
 open Module
 variable {L:Type} [Field L] [Algebra K L]
 local notation "ι" => algebraMap K L
@@ -545,14 +545,14 @@ theorem tallDescent (rn:r≠0)
   (ht:q.tallConstraints D s (h.map μ) (f.map μ) (μ r) (μ m) (μ b) (μ T₀) (μ T₁)
     (σ y) (σ z) a):
   q.tallConstraints D s h f r m b T₀ T₁ y z (q.projSpace p a):=by
-  have e:=q.across_combined p r m a y h f 0
-  have c:=q.across_combined p r m a y h f 1
-  have t:=q.across_combined p r m a y h f 2
+  have e:=q.uAZV p r m a y h f 0
+  have c:=q.uAZV p r m a y h f 1
+  have t:=q.uAZV p r m a y h f 2
   have c4:=c.times (z^4)
   have t8:=t.times (z^8)
   rw[map_pow] at c4 t8
   exact ⟨((c4.add e).add t8).projectTall rn ht.1,c.projectTall rn ht.2⟩
-theorem projSub_tall (rn:r≠0) (U:Submodule L (q.space L))
+theorem uDAN (rn:r≠0) (U:Submodule L (q.space L))
   (ok:∀a∈U,q.tallConstraints D s (h.map μ) (f.map μ) (μ r) (μ m) (μ b) (μ T₀) (μ T₁)
     (σ y) (σ z) a):
   ∀u∈q.projSub U,q.tallConstraints D s h f r m b T₀ T₁ y z u:=by
@@ -562,21 +562,21 @@ theorem projSub_tall (rn:r≠0) (U:Submodule L (q.space L))
    obtain ⟨a,ha,p,rfl⟩:=hx
    exact q.tallDescent p r m a y z h f b T₀ T₁ D s rn (ok a ha)
   | zero=>
-   simp only[tallConstraints,Five60.out,Five60.four,map_zero,zero_mul,add_zero]
+   simp only[tallConstraints,uoK.out,uoK.four,map_zero,zero_mul,add_zero]
    exact ⟨Tall.zero,Tall.zero⟩
   | add x w _ _ hx hw=>
    unfold tallConstraints at *
-   simp only[Five60.out,Five60.four,map_add,add_mul] at *
+   simp only[uoK.out,uoK.four,map_add,add_mul] at *
    refine ⟨?_,?_⟩
    ·convert hx.1.add hw.1 using 1;ring
    ·exact hx.2.add hw.2
   | smul a x _ hx=>
    unfold tallConstraints at *
-   simp only[Five60.out,Five60.four,map_smul,Move51.mulScalar,map_mul,evC,mul_assoc,←mul_add] at *
+   simp only[uoK.out,uoK.four,map_smul,ufD.mulScalar,map_mul,evC,mul_assoc,←mul_add] at *
    exact ⟨hx.1.mul _,hx.2.mul _⟩
 end Layout
-end Move51
-end Sections51
+end ufD
+end uco
 end
 end
 section
@@ -584,15 +584,15 @@ set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
-open B6401ContactKerD
+open ubi
 open FifthJet
-namespace Sections51
+namespace uco
 local notation "E" => FractionRing K[X]
 local notation "φ" => algebraMap K[X] E
 variable {d:Hasse (FractionRing K[X])}
 variable (N:Native (F:=K) d)
 open Jet51
-namespace Move51
+namespace ufD
 variable {h f:BiPoly K}
 section
 omit [CharP K 2] in
@@ -603,7 +603,7 @@ theorem dx_le (A:BiPoly K):(dXBi A).natDegree≤ A.natDegree:=by
 theorem dxx_le (A:BiPoly K):(Hxx51 A).natDegree≤ A.natDegree:=by
  rw[natDegree_le_iff_coeff_eq_zero]
  intro j hj
- rw[coeff_Hxx51,coeff_eq_zero_of_natDegree_lt hj,map_zero]
+ rw[upm,coeff_eq_zero_of_natDegree_lt hj,map_zero]
 theorem R_le (hd:h.natDegree≤4) (fd:f.natDegree≤5):
   (R51 h f).natDegree≤5:=by
  have xs:(X:BiPoly K).natDegree≤1:=natDegree_X.le
@@ -683,33 +683,33 @@ theorem tc:((b.family h f r μ).shift (S51 h f) u).cap b.ceiling:=by
    ((natDegree_mul_le.trans (Nat.add_le_add d2 s8)).trans (by omega)))
 end Layout
 end
-end Move51
-end Sections51
+end ufD
+end uco
 end
 end
-end ProximityPrize.SubmissionBinaryLower.Darboux51
+end ProximityPrize.SubmissionBinaryLower.ucH
 end
 end UnitBlockDarbouxSharpCC51
 
 section UnitBlockDarbouxMotionPrice44
 local notation (priority := high) "X" => Polynomial.X
 section
-namespace ProximityPrize.SubmissionBinaryLower.Darboux51
+namespace ProximityPrize.SubmissionBinaryLower.ucH
 open Polynomial
 open scoped Classical
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
-open B6401ContactKerD
+open ubi
 open FifthJet
-namespace Sections51
+namespace uco
 local notation "E" => FractionRing K[X]
 local notation "φ" => algebraMap K[X] E
 variable {d:Hasse (FractionRing K[X])}
 variable (N:Native (F:=K) d)
 open Jet51
-namespace Move51
+namespace ufD
 local notation "V("y")" => eval₂RingHom φ y
 theorem remShift (r s U:K[X]) (rn:r≠0) (rs:IsCoprime r s):
   ∃μ:K[X],μ.natDegree≤ r.natDegree∧r∣U+μ*s:=by
@@ -752,32 +752,32 @@ theorem travel (a b r μ H:K[X]) (y:E) (dy:V(y) f=V(y) h*d.d1 y)
   rw[eq,natDegree_mul rn cn] at k
   omega
  ·rw[←map_mul,←eq,map_add,map_mul,yn];ring
-end Move51
-end Sections51
+end ufD
+end uco
 end
-end ProximityPrize.SubmissionBinaryLower.Darboux51
-namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Sections51.Move51
+end ProximityPrize.SubmissionBinaryLower.ucH
+namespace ProximityPrize.SubmissionBinaryLower.ucH.uco.ufD
 open scoped Classical
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 8192
 noncomputable section
-structure Funds44 (t b z ix:ℕ):Prop where
- tlo:191000≤t
- thi:t≤361400
- blo:b≤9030
- zlo:z≤4280
- ilo:ix≤4180
- mix:b+z≤9030
- room65:4*b+17*z+13*ix+191500≤t
-def Offer44 (t b z ix δ S T c cut:ℕ):Prop:=
+structure uol (t b z ix:ℕ):Prop where
+ tlo:185000≤t
+ thi:t≤366300
+ blo:b≤9680
+ zlo:z≤4620
+ ilo:ix≤4510
+ mix:b+z≤9680
+ room65:4*b+17*z+13*ix+183000≤t
+def uADR (t b z ix δ S T c cut:ℕ):Prop:=
  ∃ (q:Layout) (k:ℕ),
   q.ws=1048575+b+2*z+ix∧q.D=b+z ∧
   q.R=q.ws+(4*1048575+t+δ+4*z)∧q.W=q.ws+3*(4*1048575+t+δ+4*z)-2 ∧
-  q.M=70∧q.ceiling≤124∧q.col 1≤69∧q.col 2≤14 ∧
+  q.M=70∧q.ceiling≤124∧q.col 1≤69∧q.col 2≤12 ∧
   0< k∧2*q.L+12*q.D<2*S+100*z+64*cut ∧
   2*q.L+12*q.D<2*(k+(S-4*T))+4*(q.W+3*q.D)+100*z ∧
-  13*k+c+4367*z<q.count
-namespace Funds44
+  11*k+c+4367*z<q.count
+namespace uol
 variable {t b z ix δ S T c₀ c₁ E:ℕ}
 private def nn (j:Fin 3) (k:Fin 2):ℕ:=
  match j.val,k.val with
@@ -811,20 +811,20 @@ private theorem trimCost (n a p:ℕ):
     omega
    rw[v,add_mul (n+1) 1 (p+1),one_mul,add_mul _ (n+1) a]
    omega
-private theorem fit (f:Funds44 t b z ix) (de:δ≤4*ix+2) (s:63095600+8*t≤ S+213000)
+private theorem fit (f:uol t b z ix) (de:δ≤4*ix+2) (s:63092400+8*t≤ S+225000)
   (j:Fin 3) (k:Fin 2):trim (nn j k) (ws b z ix-2*(b+z)) (pp t b z ix δ S j k)*(ws b z ix-2*(b+z))≤ pp t b z ix δ S j k:=by
  unfold trim
  split
  ·assumption
  rcases f with ⟨ta,tb,bb,zz,ii,bz,cost65⟩
  fin_cases j<;>fin_cases k<;>norm_num[nn,pp,W,R,ws]<;>ring_nf<;>omega
-private theorem pay (f:Funds44 t b z ix) (de:δ≤4*ix+2) (s:63095600+8*t≤ S+213000)
+private theorem pay (f:uol t b z ix) (de:δ≤4*ix+2) (s:63092400+8*t≤ S+225000)
   (j:Fin 3) (k:Fin 2):
   2*pp t b z ix δ S j k+2*70*(b+z)+4*j.val*W t b z ix δ+k.val*R t b z ix δ ≤
   2*(S+50*z-1-6*(b+z))+12*(b+z)+(52*j.val+5*k.val)*(b+z):=by
  rcases f with ⟨ta,tb,bb,zz,ii,bz,cost65⟩
  fin_cases j<;>fin_cases k<;>norm_num[pp,W,R,ws]<;>ring_nf<;>omega
-private def lay (f:Funds44 t b z ix) (de:δ≤4*ix+2) (s:63095600+8*t≤ S+213000):Layout where
+private def lay (f:uol t b z ix) (de:δ≤4*ix+2) (s:63092400+8*t≤ S+225000):Layout where
  D:=b+z
  ws:=ws b z ix
  R:=R t b z ix δ
@@ -841,8 +841,8 @@ private def lay (f:Funds44 t b z ix) (de:δ≤4*ix+2) (s:63095600+8*t≤ S+21300
     (by fin_cases j<;>fin_cases k<;>decide)
  fit:=fit f de s
  pay:=pay f de s
-private theorem dim (f:Funds44 t b z ix) (de:δ≤4*ix+2) (s:63095600+8*t≤ S+213000):
-  (lay f de s).ceiling≤124∧(lay f de s).col 1≤69∧(lay f de s).col 2≤14:=by
+private theorem dim (f:uol t b z ix) (de:δ≤4*ix+2) (s:63092400+8*t≤ S+225000):
+  (lay f de s).ceiling≤124∧(lay f de s).col 1≤69∧(lay f de s).col 2≤12:=by
  have col (j:Fin 3):(lay f de s).col j≤max (2*nn j 0) (5+2*nn j 1):=
   max_le_max (Nat.mul_le_mul_left _ (trimLe _ _ _)) (Nat.add_le_add_left (Nat.mul_le_mul_left _ (trimLe _ _ _)) _)
  have c0:(lay f de s).col 0≤124:=col 0
@@ -863,7 +863,7 @@ private theorem cents (N U S V C:ℕ):
  have y:=Nat.mul_le_mul_left (N+1) p
  have z:=(show ∀ x y:ℕ,x≤ x-y+y from by omega) ((N+1)*((2*S-2+V-C)/2+1)) (((N+1)*N/2)*U)
  linarith only[y,z]
-private theorem cells (f:Funds44 t b z ix) (de:δ≤4*ix+2) (s:63095600+8*t≤ S+213000):
+private theorem cells (f:uol t b z ix) (de:δ≤4*ix+2) (s:63092400+8*t≤ S+225000):
   404*S+8734*z≤2*(lay f de s).count+fee t b z ix δ:=by
  have each (j:Fin 3) (k:Fin 2):2*(nn j k+1)*(S+50*z)+(nn j k+1)*((52*j.val+5*k.val)*(b+z))
    ≤2*cell (lay f de s) j k+(nn j k+1)*(1+(2*70*(b+z)+4*j.val*W t b z ix δ+k.val*R t b z ix δ))
@@ -884,19 +884,19 @@ private theorem cells (f:Funds44 t b z ix) (de:δ≤4*ix+2) (s:63095600+8*t≤ S
  unfold fee
  linarith only[bu,a00,a01,a10,a11,a20,a21]
 private def amt (t b z ix δ T:ℕ):=2*T-(W t b z ix δ+3*(b+z))
-private theorem positive (f:Funds44 t b z ix) (de:δ≤4*ix+2) (tr:6911540+2*t≤ T+213000) (tight:13631475+4*b+17*z+ix+3*t+3*δ≤2*T):
+private theorem positive (f:uol t b z ix) (de:δ≤4*ix+2) (tr:6911700+2*t≤ T+225000) (tight:13631475+4*b+17*z+ix+3*t+3*δ≤2*T):
   2≤ amt t b z ix δ T:=by
  rcases f with ⟨ta,tb,bb,zz,ii,bz,cost65⟩
  unfold amt W
  omega
 -- Spend the extra 32 orders once on the length. Raising k by the same
 -- amount keeps the second inequality valid even without any new credit there.
-private theorem offer {c cut:ℕ} (f:Funds44 t b z ix) (de:δ≤4*ix+2)
-  (s:63095600+8*t≤ S+213000)
-  (tr:6911540+2*t≤ T+213000)
+private theorem offer {c cut:ℕ} (f:uol t b z ix) (de:δ≤4*ix+2)
+  (s:63092400+8*t≤ S+225000)
+  (tr:6911700+2*t≤ T+225000)
   (tight:13631475+4*b+17*z+ix+3*t+3*δ≤2*T)
-  (room:2*c+52*amt t b z ix δ T+fee t b z ix δ<404*S+12096*cut):Offer44 t b z ix δ S T c cut:=by
- have s₁:63095600+8*t≤ (S+32*cut)+213000:=by omega
+  (room:2*c+44*amt t b z ix δ T+fee t b z ix δ<404*S+12224*cut):uADR t b z ix δ S T c cut:=by
+ have s₁:63092400+8*t≤ (S+32*cut)+225000:=by omega
  obtain ⟨ht,hc,hd⟩:=dim f de s₁
  have hk:=positive f de tr tight
  refine ⟨lay f de s₁,2*amt t b z ix δ T+32*cut,rfl,rfl,rfl,?_,rfl,ht,hc,hd,
@@ -916,41 +916,41 @@ private theorem offer {c cut:ℕ} (f:Funds44 t b z ix) (de:δ≤4*ix+2)
   omega
  ·have:=cells f de s₁
   omega
-def scheme52 (t b z ix δ S T E cut c₀ c₁:ℕ) (bonus:ℕ:=0):Prop:=
- 2*(13*c₀+12*c₁)+25*fee t b z ix δ+4848*(7293540+2*E) <
-   25*(404*S+52*(W t b z ix δ+3*(b+z)))+2248*T+341184*cut+302400*bonus
-theorem scheme52_intro {t b z ix δ S T E cut c₀ c₁ bonus:ℕ}
-  (cost:2*(13*c₀+12*c₁)+25*(15635301307+13826*b+17271*z+1177*t+1177*δ+10203*ix)+4848*(7293540+2*E) <
-   25*(404*S+52*(13631473+b+14*z+ix+3*t+3*δ+3*(b+z)))+2248*T+341184*cut+302400*bonus):
-  scheme52 t b z ix δ S T E cut c₀ c₁ bonus:=cost
+def uABt (t b z ix δ S T E cut c₀ c₁:ℕ) (bonus:ℕ:=0):Prop:=
+ 2*(13*c₀+12*c₁)+25*fee t b z ix δ+4848*(7281700+2*E) <
+   25*(404*S+44*(W t b z ix δ+3*(b+z)))+2648*T+344384*cut+305600*bonus
+theorem uDKV {t b z ix δ S T E cut c₀ c₁ bonus:ℕ}
+  (cost:2*(13*c₀+12*c₁)+25*(15635301307+13826*b+17271*z+1177*t+1177*δ+10203*ix)+4848*(7281700+2*E) <
+   25*(404*S+44*(13631473+b+14*z+ix+3*t+3*δ+3*(b+z)))+2648*T+344384*cut+305600*bonus):
+  uABt t b z ix δ S T E cut c₀ c₁ bonus:=cost
 /-- With six copies of the residual degree in the second plan, each
     cancelled degree supplies eight additional units to the second offer. -/
-theorem offers {cut bonus:ℕ} (f:Funds44 t b z ix) (de:δ≤4*ix+2) (e:E+3*1477060=4*1048575+t+45880)
-  {Debt:ℕ} (s:64623600+8*E≤ S+Debt) (sd:Debt≤113100) (tr:7293540+2*E+Debt≤ T+213000)
+theorem offers {cut bonus:ℕ} (f:uol t b z ix) (de:δ≤4*ix+2) (e:E+3*1476900=4*1048575+t+51400)
+  {Debt:ℕ} (s:64572400+8*E≤ S+Debt) (sd:Debt≤121800) (tr:7281700+2*E+Debt≤ T+225000)
   (tight:13631475+4*b+17*z+ix+3*t+3*δ≤2*T)
-  (cost:scheme52 t b z ix δ S T E cut c₀ c₁ bonus):
-  Offer44 t b z ix δ S T c₀ (cut+bonus)∨Offer44 t b z ix δ (S+T+8*cut-(7293540+2*E)) T c₁ (cut+bonus):=by
- have ht:6911540+2*t≤ T+213000:=by omega
- by_cases a:2*c₀+52*amt t b z ix δ T+fee t b z ix δ<404*S+12096*(cut+bonus)
+  (cost:uABt t b z ix δ S T E cut c₀ c₁ bonus):
+  uADR t b z ix δ S T c₀ (cut+bonus)∨uADR t b z ix δ (S+T+8*cut-(7281700+2*E)) T c₁ (cut+bonus):=by
+ have ht:6911700+2*t≤ T+225000:=by omega
+ by_cases a:2*c₀+44*amt t b z ix δ T+fee t b z ix δ<404*S+12224*(cut+bonus)
  ·exact Or.inl (offer f de (by omega) ht tight a)
  refine Or.inr (offer f de (by omega) ht tight ?_)
  have:=positive f de ht tight
- unfold scheme52 at cost
+ unfold uABt at cost
  unfold amt at this a ⊢
  omega
-end Funds44
+end uol
 end
-end ProximityPrize.SubmissionBinaryLower.Darboux51.Sections51.Move51
-namespace ProximityPrize.SubmissionBinaryLower.Darboux51
+end ProximityPrize.SubmissionBinaryLower.ucH.uco.ufD
+namespace ProximityPrize.SubmissionBinaryLower.ucH
 open Polynomial
 open scoped Classical
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
-open B6401ContactKerD
+open ubi
 open FifthJet
-namespace Sections51
+namespace uco
 local notation "E" => FractionRing K[X]
 local notation "φ" => algebraMap K[X] E
 variable {d:Hasse (FractionRing K[X])}
@@ -1002,8 +1002,8 @@ theorem labels {α β:Type} [DecidableEq α] [DecidableEq β] {U:Finset α} {T:F
    exact (Finset.mem_filter.mp ha).2
   exact ⟨Y,y,(congrArg Finset.card e).trans (Finset.card_image_of_injOn (i.mono (show (↑Y:Set α)⊆↑U from y))),
    fun a ha=>(Finset.mem_filter.mp ha).2⟩
-end Sections51
+end uco
 end
-end ProximityPrize.SubmissionBinaryLower.Darboux51
+end ProximityPrize.SubmissionBinaryLower.ucH
 end
 end UnitBlockDarbouxMotionPrice44

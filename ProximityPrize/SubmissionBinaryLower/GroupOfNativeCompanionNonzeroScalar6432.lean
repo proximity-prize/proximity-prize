@@ -4,10 +4,10 @@ import ProximityPrize.SubmissionBinaryLower.AlphaRow680
 import ProximityPrize.SubmissionBinaryLower.AlphaRow681
 import ProximityPrize.SubmissionBinaryLower.AlphaRow682
 import ProximityPrize.SubmissionBinaryLower.AlphaRow683
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 section
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
+namespace ProximityPrize.SubmissionBinaryLower.ubQ.ucs
 section
 set_option maxHeartbeats 2500000
 set_option maxRecDepth 6500
@@ -39,7 +39,7 @@ theorem rowNonzero (p:Rows) (bs:0≤ b∧b≤ i) (g0:0≤ g) (G0:0≤ G)
  have hp:=p.quartic
  have ft:=p.fourth
  have zz:=p.second_companion
- have cut:=p.nonzero_cross_add6430 par
+ have cut:=p.uA99 par
  by_cases good:0≤k-l+d-j+6*i-2*b+P
  ·clear * - good cut ho; omega
  have ii:0≤i∧i≤1:=by clear * - si; omega

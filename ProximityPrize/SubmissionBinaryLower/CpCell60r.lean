@@ -1,11 +1,11 @@
 import ProximityPrize.SubmissionBinaryLower.CpTree60r
 import ProximityPrize.SubmissionBinaryLower.CpPrior60
-set_option linter.all false
 set_option Elab.async false
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60
+set_option linter.all false
+namespace ProximityPrize.SubmissionBinaryLower.ubQ.Cp60
 set_option maxRecDepth 9200
 set_option maxHeartbeats 8190000
-open Companion32
+open ucs
 variable {o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w:ℤ}
 theorem row_r (r:Cell .nr o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w) (pr:Prior .nr k l s a d o i b yy P R H T v):
  0≤grade .nr k l s a d o (a%2) i b yy P R H T v w:=by

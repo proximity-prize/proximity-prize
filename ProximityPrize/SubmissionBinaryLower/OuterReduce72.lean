@@ -1,11 +1,11 @@
 import ProximityPrize.SubmissionBinaryLower.BandInterp70
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option maxHeartbeats 900000
 set_option maxRecDepth 5000
 
-namespace ProximityPrize.SubmissionBinaryLower.Outer72
-open Polynomial B6401ContactKerD
+namespace ProximityPrize.SubmissionBinaryLower.uiU
+open Polynomial ubi
 open scoped BigOperators Classical
 noncomputable section
 variable {K:Type} [Field K] [CharP K 2]
@@ -112,19 +112,19 @@ theorem reduce_dvd (f g:P) (n:ℕ):
 
 theorem inv_head {f:P} (hf:Five f) : derivative (head f)=0:=by
  have h:=congrArg (fun p:P=>(p.coeff 0).coeff 5) hf.inv
- simpa [coeff_contactDeriv,coeff_dXBi,head,cf] using h
+ simpa [uhv,coeff_dXBi,head,cf] using h
 
 theorem inv_const {p:B} (hp:derivative p=0):
  contactDeriv (C (C p):P)=0:=by
  apply Polynomial.ext;intro r
  apply Polynomial.ext;intro y
- rw[coeff_contactDeriv,coeff_add,coeff_dXBi]
+ rw[uhv,coeff_add,coeff_dXBi]
  by_cases e:r=0 <;> by_cases d:y=0 <;> by_cases t:r-1=0 <;> simp [coeff_C,hp,e,d,t]
 
 theorem inv_cap {g:P} (hg:Cap g 4):Cap (contactDeriv g) 4:=by
  intro r y hy
  unfold cf
- rw[coeff_contactDeriv,coeff_add,coeff_dXBi]
+ rw[uhv,coeff_add,coeff_dXBi]
  have u:=hg r y hy
  have t:=hg (r-1) (y+1) (by omega)
  unfold cf at u t
@@ -156,10 +156,10 @@ theorem reduce_inv {f g:P} {n:ℕ} (hf:Five f) (hg:Cap g (n+4)) (ih:contactDeriv
   clear hg
   induction n with
   | zero=>simpa using ih
-  | succ n hh=>rw[pow_succ',mul_assoc,contactDeriv_mul,hh,inv_const (inv_head hf),zero_mul,mul_zero,add_zero]
+  | succ n hh=>rw[pow_succ',mul_assoc,urS,hh,inv_const (inv_head hf),zero_mul,mul_zero,add_zero]
  obtain ⟨a,ha⟩:=reduce_dvd f g n
  apply_fun contactDeriv at ha
- rw[contactDeriv_add,ip,add_zero,contactDeriv_mul,hf.inv,zero_mul,zero_add] at ha
+ rw[u37,ip,add_zero,urS,hf.inv,zero_mul,zero_add] at ha
  exact ⟨_,ha⟩
 
 theorem cf_ext {g h:P} (e:∀r y,cf g r y=cf h r y):g=h:=by
@@ -217,8 +217,8 @@ theorem high {f g:P} {h:B} {s:ℕ} (hf:Five f) (div:∀y,h∣cf f 1 y)
    exact mul_dvd_mul (div _) (hg _ _)
  apply ih
  intro r y
- rcases le_or_gt r s with e|e
+ obtain e|e:=le_or_gt r s
  ·rw[Nat.sub_eq_zero_of_le e,pow_zero];exact one_dvd _
  simp [cf,coeff_eq_zero_of_natDegree_lt (hs.trans_lt e)]
 end
-end ProximityPrize.SubmissionBinaryLower.Outer72
+end ProximityPrize.SubmissionBinaryLower.uiU

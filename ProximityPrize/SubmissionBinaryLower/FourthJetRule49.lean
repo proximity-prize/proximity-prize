@@ -1,17 +1,17 @@
 import ProximityPrize.SubmissionBinaryLower.PackOfFourthTVal47
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 section
 set_option maxHeartbeats 600000
 set_option maxRecDepth 5200
 noncomputable section
-namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
-open Polynomial B6401ContactKerD B6401KerDOrders
+namespace ProximityPrize.SubmissionBinaryLower.ucD.Jet49
+open Polynomial ubi ucn
 open scoped Classical BigOperators
 local notation (priority := high) "X" => Polynomial.X
 variable {L:Type} [Field L] [CharP L 2]
 set_option linter.unusedSectionVars false
-open Exception47
+open u3Y
 variable [Infinite L]
 structure Shift (p q:BiPoly L) (x y:L):Prop where
  pc:p.natDegree≤5
@@ -22,42 +22,42 @@ structure Shift (p q:BiPoly L) (x y:L):Prop where
  fe:∀j,(shiftBi x y p).coeff (2*j+1)=((shiftBi x y q).coeff (2*j)).derivative
 namespace Shift
 variable {p q:BiPoly L} {x y:L} (s:Shift p q x y)
-def Check54 (p q:BiPoly L) (x y:L) (n B bon:ℕ):Prop:=
+def uAC5 (p q:BiPoly L) (x y:L) (n B bon:ℕ):Prop:=
  ∀g:Curve L,g.f=shiftBi x y p→g.h=shiftBi x y q→Curve.Fit54 g n B bon
 include s in
 theorem choose:
   ∃g:Curve L,g.f=shiftBi x y p∧g.h=shiftBi x y q∧g.a≠0∧g.Prim ∧
    resultant g.f g.h 5 4≠0 ∧
    (resultant g.f g.h 5 4).rootMultiplicity 0=(resultant p q 5 4).rootMultiplicity x:=by
- obtain ⟨g,gf,gh,an⟩:=Curve.from_pair _ _ ((shift_degree p x y).le.trans s.pc)
-  ((shift_degree q x y).trans s.qc) s.he s.fe
+ obtain ⟨g,gf,gh,an⟩:=Curve.from_pair _ _ ((uo8 p x y).le.trans s.pc)
+  ((uo8 q x y).trans s.qc) s.he s.fe
  have v:resultant g.f g.h 5 4=taylor x (resultant p q 5 4):=by
   rw[gf,gh,shift_res p q x y s.pc s.qc]
  have z (u:BiPoly L) (n:residue (shiftBi x 0 u)≠0):residue (shiftBi x y u)≠0:=by
-  rw[shifted_fibre] at n ⊢
+  rw[urd] at n ⊢
   intro w
   have d:u.map (evalRingHom x)=0:=(taylorEquiv y).injective (by simpa using w)
   exact n (by rw[d];simp)
  exact ⟨g,gf,gh,an,by rw[Curve.Prim,gf,gh];exact s.prim.imp (z p) (z q),
   by rw[v];exact fun a=>s.rn ((taylorEquiv x).injective (by simpa using a)),
-  by rw[v];exact order_shift s.rn x⟩
+  by rw[v];exact u2b s.rn x⟩
 theorem shift_sol (g:Curve L) (gf:g.f=shiftBi x y p) (gh:g.h=shiftBi x y q)
   {B:ℕ} (P:L[X]) (h:q.eval P≠0) (e:p.eval P=q.eval P*P.derivative)
   (b:(q.eval P).rootMultiplicity x≤ B):
   ∃t:g.Sect B,t.P=taylor x P-C y∧t.r=(q.eval P).rootMultiplicity x:=by
  let R:=taylor x P-C y
- have eq:g.h.eval R=taylor x (q.eval P):=by rw[gh];exact shifted_eval _ _ _ _
+ have eq:g.h.eval R=taylor x (q.eval P):=by rw[gh];exact unu _ _ _ _
  have un:g.h.eval R≠0:=by
   rw[eq]
   exact fun z=>h ((taylorEquiv x).injective (by simpa using z))
  have sol:g.f.eval R=g.h.eval R*R.derivative:=by
   rw[eq,gf];unfold R
-  rw[shifted_eval,e,taylor_mul,taylor_derivative,derivative_sub,derivative_C,sub_zero]
+  rw[unu,e,taylor_mul,taylor_derivative,derivative_sub,derivative_C,sub_zero]
  have r:(g.h.eval R).rootMultiplicity 0=(q.eval P).rootMultiplicity x:=by
-  rw[eq];exact order_shift h x
+  rw[eq];exact u2b h x
  exact ⟨⟨R,un,sol,r.le.trans b⟩,rfl,r⟩
-theorem profit_shift51 (g:Curve L) (gh:g.h=shiftBi x y q) (r:ℕ):
-  profit51 x r (q.coeff 4) (q.coeff 2)=profit51 0 r g.a g.b:=by
+theorem uDAM (g:Curve L) (gh:g.h=shiftBi x y q) (r:ℕ):
+  upW x r (q.coeff 4) (q.coeff 2)=upW 0 r g.a g.b:=by
  have h (j:ℕ):(g.h.comp (X+C (C y))).coeff j=taylor x (q.coeff j):=by
   rw[gh,shiftBi,comp_assoc,add_comp,C_comp,X_comp,←add_assoc,add_right_comm,
    CharTwo.add_self_eq_zero,zero_add,comp_X,coeff_map]
@@ -72,12 +72,12 @@ theorem profit_shift51 (g:Curve L) (gh:g.h=shiftBi x y q) (r:ℕ):
  have rot (P:L[X]):(taylor x P).rootMultiplicity 0=P.rootMultiplicity x:=by
   by_cases z:P=0
   ·simp[z]
-  exact order_shift z x
+  exact u2b z x
  have iff0 (P:L[X]):taylor x P=0↔P=0:=
   ⟨fun e=>(taylorEquiv x).injective (by simpa using e),fun e=>by simp[e]⟩
- simp only[profit51,h4,h2,iff0,rot]
+ simp only[upW,h4,h2,iff0,rot]
 include s in
-theorem base (B:ℕ) {bon:ℕ} (check:Check54 p q x y 0 B bon):
+theorem base (B:ℕ) {bon:ℕ} (check:uAC5 p q x y 0 B bon):
   ∃d:Deck L,5*d.cost+10000^2*bon≤10000^2*(4*(resultant p q 5 4).rootMultiplicity x+25) ∧
    ∀P:L[X],q.eval P≠0→ p.eval P=q.eval P*P.derivative→
     (q.eval P).rootMultiplicity x≤ B→
@@ -94,7 +94,7 @@ theorem base (B:ℕ) {bon:ℕ} (check:Check54 p q x y 0 B bon):
 include s in
 theorem make (n B:ℕ) (nn:n≤5)
   (pf:OrdinaryOrder (shiftBi x y p) n) (ph:OrdinaryOrder (shiftBi x y q) n)
-  (ex:¬OrdinaryOrder (shiftBi x y p) (n+1)∨¬OrdinaryOrder (shiftBi x y q) (n+1)) {bon:ℕ} (check:Check54 p q x y n B bon):
+  (ex:¬OrdinaryOrder (shiftBi x y p) (n+1)∨¬OrdinaryOrder (shiftBi x y q) (n+1)) {bon:ℕ} (check:uAC5 p q x y n B bon):
   ∃d:Deck L,Rate d n ((resultant p q 5 4).rootMultiplicity x) (bon) ∧
    (3≤ n→ n≤4→ [y]∈d.keys∧d.wt [y]=70500) ∧
    (n=5→ [y]∈d.keys∧d.wt [y]=100000) ∧
@@ -120,25 +120,25 @@ theorem make (n B:ℕ) (nn:n≤5)
  rw[(m _).1,(m _).2,←r,←u]
  exact z
 end Shift
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
+end ProximityPrize.SubmissionBinaryLower.ucD.Jet49
 end
 end
 section
 set_option maxHeartbeats 1300000
 set_option maxRecDepth 5200
 noncomputable section
-namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
-open Polynomial B6401ContactKerD B6401KerDOrders
+namespace ProximityPrize.SubmissionBinaryLower.ucD.Jet49
+open Polynomial ubi ucn
 open scoped Classical BigOperators
 local notation (priority := high) "X" => Polynomial.X
 variable {L:Type} [Field L] [CharP L 2]
 set_option linter.unusedSectionVars false
-open Exception47
+open u3Y
 variable [Infinite L]
 namespace Shift
 variable {p q:BiPoly L} {x:L} (s:Shift p q x 0)
-theorem dshift53 (g:Curve L) (gf:g.f=shiftBi x 0 p) (gh:g.h=shiftBi x 0 q) (r:ℕ):
-  creditD53 x r (q.coeff 4) (q.coeff 2) (p.coeff 2)=creditD53 0 r g.a g.b g.v:=by
+theorem uB7c (g:Curve L) (gf:g.f=shiftBi x 0 p) (gh:g.h=shiftBi x 0 q) (r:ℕ):
+  uoT x r (q.coeff 4) (q.coeff 2) (p.coeff 2)=uoT 0 r g.a g.b g.v:=by
  have shift (h:BiPoly L) (i:ℕ):(shiftBi x 0 h).coeff i=taylor x (h.coeff i):=by
   simp[shiftBi,taylor_apply,add_comm]
  have h4:=shift q 4
@@ -151,13 +151,13 @@ theorem dshift53 (g:Curve L) (gf:g.f=shiftBi x 0 p) (gh:g.h=shiftBi x 0 q) (r:�
  have rot (P:L[X]):(taylor x P).rootMultiplicity 0=P.rootMultiplicity x:=by
   by_cases z:P=0
   ·simp[z]
-  exact order_shift z x
+  exact u2b z x
  have iff0 (P:L[X]):taylor x P=0↔P=0:=
   ⟨fun e=>(taylorEquiv x).injective (by simpa using e),fun e=>by simp[e]⟩
- simp only[creditD53,h4,h2,v2,ne_eq,iff0,rot]
+ simp only[uoT,h4,h2,v2,ne_eq,iff0,rot]
 include s in
-theorem baseD53 (B:ℕ) (big:25≤(resultant p q 5 4).rootMultiplicity x):
-  ∃d:Deck L,d.cost+20000000*creditD53 x ((resultant p q 5 4).rootMultiplicity x)
+theorem uBUu (B:ℕ) (big:25≤(resultant p q 5 4).rootMultiplicity x):
+  ∃d:Deck L,d.cost+20000000*uoT x ((resultant p q 5 4).rootMultiplicity x)
    (q.coeff 4) (q.coeff 2) (p.coeff 2)≤10000^2*(resultant p q 5 4).rootMultiplicity x ∧
    ∀P:L[X],q.eval P≠0→ p.eval P=q.eval P*P.derivative→
     (q.eval P).rootMultiplicity x≤ B→
@@ -165,21 +165,21 @@ theorem baseD53 (B:ℕ) (big:25≤(resultant p q 5 4).rootMultiplicity x):
     d.count (taylor x P)≤(q.eval P).rootMultiplicity x:=by
  obtain ⟨g,gf,gh,an,hp,rn,h⟩:=s.choose
  obtain ⟨d,v,f⟩:=rawD53 g hp B an rn (by rwa [h])
- refine ⟨d,by rwa [dshift53 g gf gh,←h],?_⟩
+ refine ⟨d,by rwa [uB7c g gf gh,←h],?_⟩
  intro P qn e b
  obtain ⟨t,r,u⟩:=shift_sol g gf gh P qn e b
  rw[map_zero,sub_zero] at r
  rw[←r,←u]
  exact f t
 end Shift
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
+end ProximityPrize.SubmissionBinaryLower.ucD.Jet49
 end
 end
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 5200
 noncomputable section
-namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
-open Polynomial B6401ContactKerD B6401KerDOrders
+namespace ProximityPrize.SubmissionBinaryLower.ucD.Jet49
+open Polynomial ubi ucn
 open scoped Classical BigOperators
 local notation (priority := high) "X" => Polynomial.X
 variable {L:Type} [Field L] [CharP L 2]
@@ -205,9 +205,9 @@ theorem at_three {p q:BiPoly L} (a:OrdinaryOrder q 5) (b:¬OrdinaryOrder q 6)
  | zero=> simpa using t
  | succ j=>rw[coeff_X_mul,a (i+1) j (by omega),add_zero] at t;exact t
 def bump (r k:ℕ):=20000000*(r-(45+21*(if k≤1 then 1 else 0)))
-theorem rate_cap (d:Deck L) (r k n:ℕ) {e:ℕ} (rate:Rate d n r e) (cap:45+21*(if k≤1 then 1 else 0)≤ r+e)
+theorem rate_cap (d:Deck L) (r k n:ℕ) {e:ℕ} (rate:Rate d n r e) (cap:45+21*(if k≤1 then 1 else 0)≤ r+e+(if n=3 then 8 else 0))
   (low:k≤3) (shape:n=2*k-1∨n=2*k) (t:n≤5):
-  d.cost+bump (r+e) k+3050000000*(if k=0 then 1 else 0)+1420000000*(if k=1 then 1 else 0)≤
+  d.cost+bump (r+e+(if n=3 then 8 else 0)) k+3050000000*(if k=0 then 1 else 0)+1420000000*(if k=1 then 1 else 0)≤
    10000^2*r+3870250000+3229750000*(if 3≤ k then 1 else 0):=by
  have a:(n=0)↔k=0:=by omega
  have b:(n=1∨n=2)↔k=1:=by omega
@@ -234,9 +234,9 @@ theorem earn_cap (r d c k n:ℕ) (low:k≤3) (shape:n=2*k-1∨n=2*k) (t:n≤5)
  split_ifs at *<;> omega
 theorem Shift.strong [Infinite L] {p q:BiPoly L} {x y:L} (s:Shift p q x y) (B k n:ℕ)
   (a:At (shiftBi x y p) (shiftBi x y q) k n) (low:k≤3)
-  {bon:ℕ} (cap:45+21*(if k≤1 then 1 else 0)≤(resultant p q 5 4).rootMultiplicity x+bon)
-  (force:k=3→∀P:L[X],p.eval P=q.eval P*P.derivative→ P.eval x=y) (check:Shift.Check54 p q x y n B bon):
-  ∃d:Deck L,d.cost+bump ((resultant p q 5 4).rootMultiplicity x+bon) k+
+  {bon:ℕ} (cap:45+21*(if k≤1 then 1 else 0)≤(resultant p q 5 4).rootMultiplicity x+bon+(if n=3 then 8 else 0))
+  (force:k=3→∀P:L[X],p.eval P=q.eval P*P.derivative→ P.eval x=y) (check:Shift.uAC5 p q x y n B bon):
+  ∃d:Deck L,d.cost+bump ((resultant p q 5 4).rootMultiplicity x+bon+(if n=3 then 8 else 0)) k+
    3050000000*(if k=0 then 1 else 0)+1420000000*(if k=1 then 1 else 0)≤
    10000^2*(resultant p q 5 4).rootMultiplicity x+3870250000+3229750000*(if 3≤ k then 1 else 0) ∧
    (k=2→ [y]∈d.keys∧d.wt [y]=70500) ∧

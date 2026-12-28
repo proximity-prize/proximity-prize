@@ -1,14 +1,14 @@
 import ProximityPrize.SubmissionBinaryLower.EdgeBill70
 import ProximityPrize.SubmissionBinaryLower.AuxCaps70
 import ProximityPrize.SubmissionBinaryLower.TEdge70
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option maxHeartbeats 3700000
 set_option maxRecDepth 7600
 namespace ProximityPrize.SubmissionBinaryLower.T60
-open AlphaTerminalLog6430
+open ucl
 
-def EdgeRange70 (H y m:ℤ):Prop :=
+def uAn2 (H y m:ℤ):Prop :=
  (H=16) ∨
    (H=32 ∧ y≤18560 ∧ 3*m≤17408+1*y) ∨
    (H=32 ∧ 18624≤y) ∨
@@ -43,5 +43,6 @@ structure EdgeLedger70 (x:ℕ→ℚ) (h H y m:ℤ) (db dp:ℕ) (fund:ℚ) : Prop
  hh:H=4*h
  ht:2*H≤y
  mass:m≤y
+ extra75:H=64→(y≤2560→20*m≤40+11*y) ∧ 3*m≤4550+y
 
 end ProximityPrize.SubmissionBinaryLower.T60

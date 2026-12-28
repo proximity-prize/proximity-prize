@@ -1,12 +1,12 @@
 import ProximityPrize.SubmissionBinaryLower.B6401KerD2
 import ProximityPrize.SubmissionBinaryLower.Binary6407Table4KPart5
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 section UnitGroupOfBinary6407IntSmallCertsPart2
 section
 section
-namespace ProximityPrize.SubmissionBinaryLower.B6407GridProfile
-open B6407T4Rows B6407IntFarkas
+namespace ProximityPrize.SubmissionBinaryLower.uAYO
+open u3W udo
 abbrev Branch:=Sum T4ABranch T4BBranch
 structure Key where
  branch:Branch
@@ -16,23 +16,23 @@ structure Key where
  cHiDen:ℕ
  gap:ℕ×ℕ×ℕ×ℕ
  deriving DecidableEq
-end ProximityPrize.SubmissionBinaryLower.B6407GridProfile
+end ProximityPrize.SubmissionBinaryLower.uAYO
 end
 section
-open ProximityPrize.SubmissionBinaryLower B6407GridProfile B6407T4Rows
+open ProximityPrize.SubmissionBinaryLower uAYO u3W
 set_option maxHeartbeats 12000000
 set_option maxRecDepth 10000
-namespace Native6407Grid
-end Native6407Grid
+namespace uAoF
+end uAoF
 end
-namespace ProximityPrize.SubmissionBinaryLower.B6407ParityT3
-open Polynomial B6401ContactKerD B6401KerDOrders B6401KerD2 B6401SmallAlg
+namespace ProximityPrize.SubmissionBinaryLower.ul8
+open Polynomial ubi ucn ukp utP
 open scoped BigOperators
 set_option maxHeartbeats 600000
 local notation (priority := high) "X" => Polynomial.X
 def charge (d₂ dg d₁ r:ℕ):ℕ:=
  if d₂=8∧dg=8∧d₁=9 then max (r-dg) (r%2) else r-dg
-theorem charge_eq_sub_of_ge (d₂ dg d₁ r:ℕ) (h:dg≤ r):
+theorem uArb (d₂ dg d₁ r:ℕ) (h:dg≤ r):
   charge d₂ dg d₁ r=r-dg:=by
  unfold charge
  split_ifs with shape
@@ -42,20 +42,20 @@ theorem charge_eq_sub_of_ge (d₂ dg d₁ r:ℕ) (h:dg≤ r):
   ·omega
   ·omega
  ·rfl
-theorem charge_grows (d₂ dg d₁ r₀ r₁ step:ℕ) (hr:r₀≤ r₁) (hc:step=r₁-r₀)
+theorem uArc (d₂ dg d₁ r₀ r₁ step:ℕ) (hr:r₀≤ r₁) (hc:step=r₁-r₀)
   (hinge:0< step→dg≤ r₀):
   charge d₂ dg d₁ r₀+step≤ charge d₂ dg d₁ r₁:=by
  by_cases zero:step=0
  ·have eq:r₀=r₁:=by omega
   rw[zero,add_zero,eq]
  ·have lo:=hinge (Nat.pos_of_ne_zero zero)
-  rw[charge_eq_sub_of_ge _ _ _ _ lo,charge_eq_sub_of_ge _ _ _ _ (lo.trans hr)]
+  rw[uArb _ _ _ _ lo,uArb _ _ _ _ (lo.trans hr)]
   omega
-private theorem content_zero_order {F:Type*} [Field F] (x y:F) (p:F[X])
+private theorem uBhn {F:Type*} [Field F] (x y:F) (p:F[X])
   (nonroot:p.eval x≠0):
   biMult x y (C p:BiPoly F)=0:=by
  by_contra! nz
- have low:=biMultGE_biMult x y (C p:BiPoly F)
+ have low:=um7 x y (C p:BiPoly F)
  have h:=low 0 0 (by simpa using Nat.pos_of_ne_zero nz)
  have eq:((shiftBi x y (C p:BiPoly F)).coeff 0).coeff 0=p.eval x:=by
   unfold shiftBi
@@ -64,7 +64,7 @@ private theorem content_zero_order {F:Type*} [Field F] (x y:F) (p:F[X])
   rw[Polynomial.coeff_zero_eq_eval_zero,Polynomial.eval_comp]
   simp
  exact nonroot (eq ▸ h)
-theorem leading_budget {F J:Type*} [Field F] [CharP F 2] [Fintype J] [DecidableEq J]
+theorem uCSG {F J:Type*} [Field F] [CharP F 2] [Fintype J] [DecidableEq J]
   (w:ℕ) (x:J ↪ F) (y:J→F) (k:J→ℕ) (p:F[X]) (g₀:BiPoly F)
   (hp:p≠0) (hg₀:g₀≠0)
   (even: ∀ j i,(g₀.coeff j).coeff i≠0→i%2=0∧j%2=0):
@@ -74,7 +74,7 @@ theorem leading_budget {F J:Type*} [Field F] [CharP F 2] [Fintype J] [DecidableE
  intro g r
  have hg:g≠0:=mul_ne_zero (C_ne_zero.mpr hp) hg₀
  have lc:g.leadingCoeff≠0:=leadingCoeff_ne_zero.mpr hg
- have squareOrder i:=biMult_even_of_in_X2_Y2 (x i) (y i) g₀ even
+ have squareOrder i:=uAZ6 (x i) (y i) g₀ even
  have point i (_:i∈(Finset.univ:Finset J)):
    (X-C (x i))^max (r i-g.natDegree) (r i%2)∣g.leadingCoeff:=by
   rcases le_total (r i-g.natDegree) (r i%2) with h | h
@@ -84,7 +84,7 @@ theorem leading_budget {F J:Type*} [Field F] [CharP F 2] [Fintype J] [DecidableE
     exact one_dvd _
    ·have root:p.eval (x i)=0:=by
      by_contra nonroot
-     have hc:=content_zero_order (x i) (y i) p nonroot
+     have hc:=uBhn (x i) (y i) p nonroot
      have hmul:=biMult_mul (x i) (y i) (C_ne_zero.mpr hp) hg₀
      change biMult (x i) (y i) g=_ at hmul
      rw[hc,zero_add] at hmul
@@ -98,19 +98,19 @@ theorem leading_budget {F J:Type*} [Field F] [CharP F 2] [Fintype J] [DecidableE
     rw[leadingCoeff_mul,leadingCoeff_C]
     exact dvd_mul_of_dvd_left (dvd_iff_isRoot.mpr root) _
   ·rw[max_eq_left h]
-   apply pow_dvd_leadingCoeff_of_biMultGE (x i) (y i) g _ _ rfl
+   apply u8C (x i) (y i) g _ _ rfl
    intro a b hab
-   exact biMultGE_biMult _ _ _ a b (hab.trans_le (Nat.min_le_right _ _))
+   exact um7 _ _ _ a b (hab.trans_le (Nat.min_le_right _ _))
  have wd:g.leadingCoeff.natDegree≤ wdegBi w g-g.natDegree*w:=by
   have hnz:=leadingCoeff_ne_zero.mpr lc
-  have h:=(wdegBi_le_iff w _ g).mp le_rfl g.natDegree _ hnz
+  have h:=(uoe w _ g).mp le_rfl g.natDegree _ hnz
   omega
- exact (sum_ord_univariate_le x Finset.univ g.leadingCoeff lc _ point).trans wd
-end ProximityPrize.SubmissionBinaryLower.B6407ParityT3
-namespace ProximityPrize.SubmissionBinaryLower.B6407SharpQuotient
-open B6401ContactKerD
-open B6401Params
-open B6407HybridP64 (A)
+ exact (uxL x Finset.univ g.leadingCoeff lc _ point).trans wd
+end ProximityPrize.SubmissionBinaryLower.ul8
+namespace ProximityPrize.SubmissionBinaryLower.u1Q
+open ubi
+open ubl
+open ubx (A)
 open scoped BigOperators
 set_option maxHeartbeats 1000000
 def upper (w cap s:ℕ) (z:ℚ):ℚ:=
@@ -118,9 +118,9 @@ def upper (w cap s:ℕ) (z:ℚ):ℚ:=
   if k+r≤ s then ∑ b∈Finset.range (cap/(2*w)+1),
    max 0 ((z-((k*(w-1)+r*w+2*b*w:ℕ):ℚ))/2+1)
   else 0
-theorem upper_sound (w cap W s:ℕ) (z:ℚ) (hw:0< w)
-  (hc:W≤ cap) (hz:(W:ℚ)≤ z):(varsKerDExact w W s:ℚ)≤ upper w cap s z:=by
- unfold varsKerDExact upper
+theorem uACc (w cap W s:ℕ) (z:ℚ) (hw:0< w)
+  (hc:W≤ cap) (hz:(W:ℚ)≤ z):(udw w W s:ℚ)≤ upper w cap s z:=by
+ unfold udw upper
  rw[Nat.cast_sum]
  apply Finset.sum_le_sum
  intro k _
@@ -131,7 +131,7 @@ theorem upper_sound (w cap W s:ℕ) (z:ℚ) (hw:0< w)
  ·set c:=k*(w-1)+r*w
   by_cases h:c≤ W
   ·simp only[h, ↓reduceIte]
-   rw[←sum_parity_block_eq w (W-c) hw,Nat.cast_sum]
+   rw[←uAXZ w (W-c) hw,Nat.cast_sum]
    have extend:Finset.range ((W-c)/(2*w)+1) ⊆ Finset.range (cap/(2*w)+1):=
     Finset.range_mono (Nat.succ_le_succ (Nat.div_le_div_right ((Nat.sub_le _ _).trans hc)))
    refine (Finset.sum_le_sum ?_).trans (Finset.sum_le_sum_of_subset_of_nonneg extend (by
@@ -152,7 +152,7 @@ theorem upper_sound (w cap W s:ℕ) (z:ℚ) (hw:0< w)
   ·simp only[h, ↓reduceIte,Nat.cast_zero]
    exact Finset.sum_nonneg (fun _ _=> le_max_left _ _)
  ·simp
-private theorem hinge_convex (c x y t:ℚ) (h0:0≤ t) (h1:t≤1):
+private theorem uCNx (c x y t:ℚ) (h0:0≤ t) (h1:t≤1):
   max 0 ((((1-t)*x+t*y)-c)/2+1) ≤
    (1-t)*max 0 ((x-c)/2+1)+t*max 0 ((y-c)/2+1):=by
  have nh:0≤1-t:=by linarith
@@ -161,7 +161,7 @@ private theorem hinge_convex (c x y t:ℚ) (h0:0≤ t) (h1:t≤1):
  ·have hx:=mul_le_mul_of_nonneg_left (le_max_right (0:ℚ) ((x-c)/2+1)) nh
   have hy:=mul_le_mul_of_nonneg_left (le_max_right (0:ℚ) ((y-c)/2+1)) h0
   nlinarith only[hx,hy]
-theorem upper_convex (w cap s:ℕ) (x y t:ℚ) (h0:0≤ t) (h1:t≤1):
+theorem uD0Y (w cap s:ℕ) (x y t:ℚ) (h0:0≤ t) (h1:t≤1):
   upper w cap s ((1-t)*x+t*y)≤(1-t)*upper w cap s x+t*upper w cap s y:=by
  unfold upper
  simp only[Finset.mul_sum,←Finset.sum_add_distrib]
@@ -171,14 +171,14 @@ theorem upper_convex (w cap s:ℕ) (x y t:ℚ) (h0:0≤ t) (h1:t≤1):
  intro r _
  split_ifs
  ·simp only[Finset.mul_sum,←Finset.sum_add_distrib]
-  exact Finset.sum_le_sum (fun _ _=> hinge_convex _ x y t h0 h1)
+  exact Finset.sum_le_sum (fun _ _=> uCNx _ x y t h0 h1)
  ·simp
 def upperNum (w cap s:ℕ) (z den:ℤ):ℤ:=
  4*w*den*(∑ k∈Finset.range (s+1), ∑ r∈Finset.range 2,
   if k+r≤ s then ∑ b∈Finset.range (cap/(2*w)+1),
    max 0 (z-((k*(w-1)+r*w+2*b*w:ℕ):ℤ)*den+2*den)
   else 0)
-theorem upperNum_eq (w cap s:ℕ) (z den:ℤ) (hw:0< w) (hd:0< den):
+theorem uD0V (w cap s:ℕ) (z den:ℤ) (hw:0< w) (hd:0< den):
   (upperNum w cap s z den:ℚ)/((8*(w:ℤ)*den*den:ℤ):ℚ)=upper w cap s ((z:ℚ)/den):=by
  have hq:(0:ℚ)< den:=by exact_mod_cast hd
  have qw:(0:ℚ)< w:=by exact_mod_cast hw
@@ -203,9 +203,9 @@ theorem upperNum_eq (w cap s:ℕ) (z den:ℤ) (hw:0< w) (hd:0< den):
   <;> ring
  ·simp
 def upperSafe (w cap s:ℕ) (z:ℚ):=max 1 (upper w cap s z)
-def upperSafeNum (w cap s:ℕ) (z den:ℤ):=
+def u5v (w cap s:ℕ) (z den:ℤ):=
  max (8*(w:ℤ)*den*den) (upperNum w cap s z den)
-theorem upperSafe_convex (w cap s:ℕ) (x y t:ℚ) (h0:0≤ t) (h1:t≤1):
+theorem uACb (w cap s:ℕ) (x y t:ℚ) (h0:0≤ t) (h1:t≤1):
   upperSafe w cap s ((1-t)*x+t*y)≤(1-t)*upperSafe w cap s x+t*upperSafe w cap s y:=by
  unfold upperSafe
  have hn:=sub_nonneg.mpr h1
@@ -215,25 +215,25 @@ theorem upperSafe_convex (w cap s:ℕ) (x y t:ℚ) (h0:0≤ t) (h1:t≤1):
   nlinarith only[a,b]
  ·have a:=mul_le_mul_of_nonneg_left (le_max_right (1:ℚ) (upper w cap s x)) hn
   have b:=mul_le_mul_of_nonneg_left (le_max_right (1:ℚ) (upper w cap s y)) h0
-  linarith only[upper_convex w cap s x y t h0 h1,a,b]
-theorem upperSafeNum_eq (w cap s:ℕ) (z den:ℤ) (hw:0< w) (hd:0< den):
-  (upperSafeNum w cap s z den:ℚ)/((8*(w:ℤ)*den*den:ℤ):ℚ)=upperSafe w cap s ((z:ℚ)/den):=by
+  linarith only[uD0Y w cap s x y t h0 h1,a,b]
+theorem uACa (w cap s:ℕ) (z den:ℤ) (hw:0< w) (hd:0< den):
+  (u5v w cap s z den:ℚ)/((8*(w:ℤ)*den*den:ℤ):ℚ)=upperSafe w cap s ((z:ℚ)/den):=by
  have pos:0<((8*(w:ℤ)*den*den:ℤ):ℚ):=by positivity
- unfold upperSafeNum upperSafe
- rw[Int.cast_max,←max_div_div_right pos.le,div_self pos.ne',upperNum_eq w cap s z den hw hd]
+ unfold u5v upperSafe
+ rw[Int.cast_max,←max_div_div_right pos.le,div_self pos.ne',uD0V w cap s z den hw hd]
 def enabled (d m s:ℕ):Bool:=decide (d=2∧m=8∧s=6)
-end ProximityPrize.SubmissionBinaryLower.B6407SharpQuotient
+end ProximityPrize.SubmissionBinaryLower.u1Q
 section
 set_option maxHeartbeats 2400000
 namespace ProximityPrize.SubmissionBinaryLower
-namespace B6407IntSmallCerts
-open B6401Params B6401ContactKerD B6407FarkasVerifier B6401ResultantOrd B6407IntFarkas
+namespace uke
+open ubl ubi usf umb udo
 open scoped BigOperators
-lemma linear_interp_eq {a b x:ℚ} (h:a<b):
+lemma uA3J {a b x:ℚ} (h:a<b):
   x=(1-(x-a)/(b-a))*a+((x-a)/(b-a))*b:=by
  have hne:b-a≠0:=(sub_pos.mpr h).ne'
  field_simp[hne];ring
-lemma convex_comb_lt {t a b B:ℚ} (ht0:0≤t) (ht1:t≤1) (ha:a<B) (hb:b<B):
+lemma u0C {t a b B:ℚ} (ht0:0≤t) (ht1:t≤1) (ha:a<B) (hb:b<B):
   (1-t)*a+t*b<B:=by
  by_cases ht:t=0
  ·subst ht;linarith
@@ -241,7 +241,7 @@ lemma convex_comb_lt {t a b B:ℚ} (ht0:0≤t) (ht1:t≤1) (ha:a<B) (hb:b<B):
   have h1:(1-t)*a≤(1-t)*B:=mul_le_mul_of_nonneg_left ha.le (by linarith)
   have h2:t*b<t*B:=mul_lt_mul_of_pos_left hb htpos
   linarith
-lemma rankKerD_mono_s {m s₁ s₂:ℕ} (h:s₁≤s₂):rankKerD m s₁≤rankKerD m s₂:=by
+lemma uAHa {m s₁ s₂:ℕ} (h:s₁≤s₂):rankKerD m s₁≤rankKerD m s₂:=by
  unfold rankKerD
  have hsub:Finset.range (min (s₁+1) m) ⊆ Finset.range (min (s₂+1) m):=
   Finset.range_mono (by omega)
@@ -264,13 +264,13 @@ lemma rankKerD_mono_s {m s₁ s₂:ℕ} (h:s₁≤s₂):rankKerD m s₁≤rankKe
      ·rw[if_neg h2];exact Nat.zero_le _
   _ ≤ ∑ q∈Finset.range (min (s₂+1) m),_:=
     Finset.sum_le_sum_of_subset_of_nonneg hsub (fun _ _ _=> Nat.zero_le _)
-def rankKerDStep (m s:ℕ):ℕ:=
+def uAHY (m s:ℕ):ℕ:=
  ∑ q∈Finset.range (min (s+1) (m+1)),
   ((m+1-q)+(if q+1≤s then (m+1-q) else 0) +
    (if q+2≤s then (s-1-q) else 0))
-lemma rankKerD_succ_eq (m s:ℕ):
-  rankKerD (m+1) s=rankKerD m s+rankKerDStep m s:=by
- unfold rankKerD rankKerDStep
+lemma uAkx (m s:ℕ):
+  rankKerD (m+1) s=rankKerD m s+uAHY m s:=by
+ unfold rankKerD uAHY
  by_cases hsm:s+1≤m
  ·have h1:min (s+1) (m+1)=s+1:=min_eq_left (by omega)
   have h2:min (s+1) m=s+1:=min_eq_left hsm
@@ -319,8 +319,8 @@ lemma rankKerD_succ_eq (m s:ℕ):
   have hm1:m+1-m=1:=by omega
   simp only[hm1,Nat.mul_one,show 1*(1+1)/2=1 by rfl]
   split_ifs<;>omega
-lemma rankKerDStep_mono (m s:ℕ):rankKerDStep m s≤rankKerDStep (m+1) s:=by
- unfold rankKerDStep
+lemma uDCX (m s:ℕ):uAHY m s≤uAHY (m+1) s:=by
+ unfold uAHY
  have hsub:Finset.range (min (s+1) (m+1)) ⊆ Finset.range (min (s+1) (m+2)):=
   Finset.range_mono (by omega)
  calc
@@ -332,20 +332,20 @@ lemma rankKerDStep_mono (m s:ℕ):rankKerDStep m s≤rankKerDStep (m+1) s:=by
     split_ifs<;>omega
   _ ≤ ∑ q∈Finset.range (min (s+1) (m+2)),_:=
     Finset.sum_le_sum_of_subset_of_nonneg hsub (fun _ _ _=> Nat.zero_le _)
-lemma rankKerD_mono_m {m₁ m₂ s:ℕ} (h:m₁≤m₂):rankKerD m₁ s≤rankKerD m₂ s:=by
+lemma uABm {m₁ m₂ s:ℕ} (h:m₁≤m₂):rankKerD m₁ s≤rankKerD m₂ s:=by
  induction h with
  | refl=> exact le_rfl
  | @step n _ ih=>
-  rw[rankKerD_succ_eq]
+  rw[uAkx]
   omega
-lemma rankKerD_second_diff (m s:ℕ):
+lemma uDCZ (m s:ℕ):
   2*rankKerD (m+1) s≤rankKerD m s+rankKerD (m+2) s:=by
- have h1:=rankKerD_succ_eq m s
- have h2:=rankKerD_succ_eq (m+1) s
- have h3:=rankKerDStep_mono m s
+ have h1:=uAkx m s
+ have h2:=uAkx (m+1) s
+ have h3:=uDCX m s
  rw[show m+2=(m+1)+1 from rfl,h2,h1]
  omega
-theorem rankDiffQ_le_linear_tail (d m s K0 k:ℕ) (hK0:1≤K0) (hk:K0≤k):
+theorem uAkw (d m s K0 k:ℕ) (hK0:1≤K0) (hk:K0≤k):
   rankDiffQ d m s k ≤
    rankDiffQ d m s K0+(rankDiffQ d m s K0-rankDiffQ d m s (K0-1))*((k-K0:ℕ):ℚ):=by
  have hstep_dec: ∀ j:ℕ,
@@ -356,14 +356,14 @@ theorem rankDiffQ_le_linear_tail (d m s K0 k:ℕ) (hK0:1≤K0) (hk:K0≤k):
   ·have h1:m-(j+1)=(m-(j+2))+1:=by omega
    have h2:m-j=(m-(j+2))+2:=by omega
    rw[h1,h2]
-   have hcvx:=rankKerD_second_diff (m-(j+2)) (s-d)
+   have hcvx:=uDCZ (m-(j+2)) (s-d)
    omega
   ·by_cases hj1:j+1≤m
    ·have h0:m-(j+2)=0:=by omega
     have h1:m-(j+1)=0:=by omega
     have h2:m-j=1:=by omega
     rw[h0,h1,h2]
-    have hmono:rankKerD 0 (s-d)≤rankKerD 1 (s-d):=rankKerD_mono_m (by omega)
+    have hmono:rankKerD 0 (s-d)≤rankKerD 1 (s-d):=uABm (by omega)
     omega
    ·have h0:m-(j+2)=0:=by omega
     have h1:m-(j+1)=0:=by omega
@@ -403,11 +403,11 @@ theorem rankDiffQ_le_linear_tail (d m s K0 k:ℕ) (hK0:1≤K0) (hk:K0≤k):
  by_cases hm0:m=0
  ·subst hm0;simp
  ·have hle_k:rankKerD (m-k) (s-d)≤rankKerD m s:=
-   (rankKerD_mono_m (Nat.sub_le m k)).trans (rankKerD_mono_s (Nat.sub_le s d))
+   (uABm (Nat.sub_le m k)).trans (uAHa (Nat.sub_le s d))
   have hle_K0:rankKerD (m-K0) (s-d)≤rankKerD m s:=
-   (rankKerD_mono_m (Nat.sub_le m K0)).trans (rankKerD_mono_s (Nat.sub_le s d))
+   (uABm (Nat.sub_le m K0)).trans (uAHa (Nat.sub_le s d))
   have hle_K0m:rankKerD (m-(K0-1)) (s-d)≤rankKerD m s:=
-   (rankKerD_mono_m (Nat.sub_le m (K0-1))).trans (rankKerD_mono_s (Nat.sub_le s d))
+   (uABm (Nat.sub_le m (K0-1))).trans (uAHa (Nat.sub_le s d))
   rw[Nat.cast_sub hle_k,Nat.cast_sub hle_K0,Nat.cast_sub hle_K0m]
   have hm2:(0:ℚ)<(m:ℚ)*(m:ℚ):=by
    have:(0:ℚ)<(m:ℚ):=by exact_mod_cast Nat.pos_of_ne_zero hm0
@@ -420,16 +420,16 @@ theorem rankDiffQ_le_linear_tail (d m s K0 k:ℕ) (hK0:1≤K0) (hk:K0≤k):
      ((rankKerD (m-(K0-1)) (s-d):ℚ)-(rankKerD (m-K0) (s-d):ℚ))*((k-K0:ℕ):ℚ)) /
     ((m:ℚ)*(m:ℚ)) by ring]
   exact div_le_div_of_nonneg_right (by linarith) hm2.le
-theorem resOrdWeighted_eq_of_two_mul_le (df mf dg mg:ℕ) (hdf_pos:0<df) (hdg_pos:0<dg)
+theorem uAlE (df mf dg mg:ℕ) (hdf_pos:0<df) (hdg_pos:0<dg)
   (hmf:2*df≤mf):
-  resOrdWeighted df mf dg mg 2=dg*mf+df*mg-2*df*dg:=by
+  uk7 df mf dg mg 2=dg*mf+df*mg-2*df*dg:=by
  have hdf:df≠0:=Nat.ne_of_gt hdf_pos
  have hdg:dg≠0:=Nat.ne_of_gt hdg_pos
- unfold resOrdWeighted
+ unfold uk7
  simp only[hdf,hdg, ↓reduceIte]
- suffices htop:((allGainsSorted df mf dg mg 2).take (df*dg)).sum=2*df*dg by
+ suffices htop:((u3n df mf dg mg 2).take (df*dg)).sum=2*df*dg by
   rw[htop]
- set L:=allGainsSorted df mf dg mg 2
+ set L:=u3n df mf dg mg 2
  have hperm:L.Perm ((List.range df).flatMap (fun i=> List.replicate dg (stepGain mf 2 i)) ++
    (List.range dg).flatMap (fun j=> List.replicate df (stepGain mg 2 j))):=
   List.mergeSort_perm _ _
@@ -477,47 +477,47 @@ theorem resOrdWeighted_eq_of_two_mul_le (df mf dg mg:ℕ) (hdf_pos:0<df) (hdg_po
     (List.range dg).flatMap (fun j=> List.replicate df (stepGain mg 2 j))):=by
   rw[hgf_eq]
   exact List.sublist_append_left _ _
- have hlo:=sum_sublist_le_sum_take_sorted hsub
+ have hlo:=uBOm hsub
  rw[List.length_replicate,List.sum_replicate,smul_eq_mul] at hlo
  change df*dg*2≤(L.take (df*dg)).sum at hlo
  linarith
 def sumTri (n:ℕ):ℕ:=n*(n+1)*(n+2)/6
 def sumProd (a b n:ℕ):ℕ:=
  a*b*n+n*(n-1)*(2*n-1)/6-(a+b)*(n*(n-1)/2)
-def rankKerDFast (m s:ℕ):ℕ:=
+def uun (m s:ℕ):ℕ:=
  let n0:=min (s+1) m
  let n1:=min s m
  let n2:=min (s-1) m
  (sumTri m-sumTri (m-n0))+(sumTri m-sumTri (m-n1))+sumProd (s-1) m n2
-lemma two_dvd_mul_succ (n:ℕ):2∣n*(n+1):=by
+lemma uAm9 (n:ℕ):2∣n*(n+1):=by
  obtain ⟨k,hk⟩:=Nat.even_mul_succ_self n
  exact ⟨k,by omega⟩
-lemma six_dvd_tri (n:ℕ):6∣n*(n+1)*(n+2):=by
+lemma uDPl (n:ℕ):6∣n*(n+1)*(n+2):=by
  induction n with
  | zero=> exact ⟨0,rfl⟩
  | succ n ih=>
   obtain ⟨a,ha⟩:=ih
-  obtain ⟨b,hb⟩:=two_dvd_mul_succ (n+1)
+  obtain ⟨b,hb⟩:=uAm9 (n+1)
   refine ⟨a+b, ?_⟩
   have h1:(n+1)*(n+2)*(n+3)=n*(n+1)*(n+2)+3*((n+1)*(n+2)):=by ring
   linarith
-lemma six_mul_sumTri (n:ℕ):6*sumTri n=n*(n+1)*(n+2):=
- Nat.mul_div_cancel' (six_dvd_tri n)
-lemma sumTri_mono {a b:ℕ} (h:a≤b):sumTri a≤sumTri b:=by
- have ha:=six_mul_sumTri a
- have hb:=six_mul_sumTri b
+lemma uAXI (n:ℕ):6*sumTri n=n*(n+1)*(n+2):=
+ Nat.mul_div_cancel' (uDPl n)
+lemma uBOi {a b:ℕ} (h:a≤b):sumTri a≤sumTri b:=by
+ have ha:=uAXI a
+ have hb:=uAXI b
  have hle:a*(a+1)*(a+2)≤b*(b+1)*(b+2):=
   Nat.mul_le_mul (Nat.mul_le_mul h (by omega)) (by omega)
  omega
-lemma sumTri_succ (n:ℕ):sumTri (n+1)=sumTri n+(n+1)*(n+2)/2:=by
- have h1:=six_mul_sumTri n
+lemma uDgz (n:ℕ):sumTri (n+1)=sumTri n+(n+1)*(n+2)/2:=by
+ have h1:=uAXI n
  have h2:6*sumTri (n+1)=(n+1)*(n+2)*(n+3):=by
-  simpa [add_assoc] using six_mul_sumTri (n+1)
+  simpa [add_assoc] using uAXI (n+1)
  have h3:2*((n+1)*(n+2)/2)=(n+1)*(n+2):=by
-  simpa [add_assoc] using Nat.mul_div_cancel' (two_dvd_mul_succ (n+1))
+  simpa [add_assoc] using Nat.mul_div_cancel' (uAm9 (n+1))
  have hid:(n+1)*(n+2)*(n+3)=n*(n+1)*(n+2)+3*((n+1)*(n+2)):=by ring
  linarith
-lemma sum_tri_range (m n:ℕ) (hn:n≤m):
+lemma uBOp (m n:ℕ) (hn:n≤m):
   (∑ q∈Finset.range n,(m-q)*(m-q+1)/2)=sumTri m-sumTri (m-n):=by
  induction n with
  | zero=> simp
@@ -526,12 +526,12 @@ lemma sum_tri_range (m n:ℕ) (hn:n≤m):
   have hstep:m-n=(m-(n+1))+1:=by omega
   have hstep2:m-(n+1)+2=m-n+1:=by omega
   have hst:sumTri (m-n)=sumTri (m-(n+1))+(m-n)*(m-n+1)/2:=by
-   have h0:=sumTri_succ (m-(n+1))
+   have h0:=uDgz (m-(n+1))
    rwa [← hstep,hstep2] at h0
-  have hmono1:sumTri (m-n)≤sumTri m:=sumTri_mono (by omega)
-  have hmono2:sumTri (m-(n+1))≤sumTri m:=sumTri_mono (by omega)
+  have hmono1:sumTri (m-n)≤sumTri m:=uBOi (by omega)
+  have hmono2:sumTri (m-(n+1))≤sumTri m:=uBOi (by omega)
   omega
-lemma six_dvd_sqsum (n:ℕ):6∣n*(n-1)*(2*n-1):=by
+lemma uBGO (n:ℕ):6∣n*(n-1)*(2*n-1):=by
  induction n with
  | zero=> exact ⟨0,rfl⟩
  | succ n ih=>
@@ -547,14 +547,14 @@ lemma six_dvd_sqsum (n:ℕ):6∣n*(n-1)*(2*n-1):=by
    rw[h2b] at ha
    have hid:(k+2)*(k+1)*(2*k+3)=(k+1)*k*(2*k+1)+6*((k+1)*(k+1)):=by ring
    linarith
-lemma two_dvd_linsum (n:ℕ):2∣n*(n-1):=by
+lemma uBPn (n:ℕ):2∣n*(n-1):=by
  cases n with
  | zero=> exact ⟨0,rfl⟩
  | succ k=>
   simp only[Nat.add_sub_cancel]
   rw[mul_comm]
-  exact two_dvd_mul_succ k
-lemma sum_prod_range (a b n:ℕ) (ha:n≤a) (hb:n≤b):
+  exact uAm9 k
+lemma uDg6 (a b n:ℕ) (ha:n≤a) (hb:n≤b):
   (∑ q∈Finset.range n,(a-q)*(b-q))=sumProd a b n:=by
  have hZ:((∑ q∈Finset.range n,(a-q)*(b-q):ℕ):ℤ) =
    ((a*b*n+n*(n-1)*(2*n-1)/6:ℕ):ℤ) -
@@ -564,12 +564,12 @@ lemma sum_prod_range (a b n:ℕ) (ha:n≤a) (hb:n≤b):
   | succ n ih=>
    rw[Finset.sum_range_succ,Nat.cast_add,ih (by omega) (by omega)]
    have hsq0:6*(n*(n-1)*(2*n-1)/6)=n*(n-1)*(2*n-1):=
-    Nat.mul_div_cancel' (six_dvd_sqsum n)
+    Nat.mul_div_cancel' (uBGO n)
    have hsq1:6*((n+1)*n*(2*(n+1)-1)/6)=(n+1)*n*(2*(n+1)-1):=by
-    simpa only [Nat.add_sub_cancel] using Nat.mul_div_cancel' (six_dvd_sqsum (n+1))
-   have hlin0:2*(n*(n-1)/2)=n*(n-1):=Nat.mul_div_cancel' (two_dvd_linsum n)
+    simpa only [Nat.add_sub_cancel] using Nat.mul_div_cancel' (uBGO (n+1))
+   have hlin0:2*(n*(n-1)/2)=n*(n-1):=Nat.mul_div_cancel' (uBPn n)
    have hlin1:2*((n+1)*n/2)=(n+1)*n:=by
-    simpa only [Nat.add_sub_cancel] using Nat.mul_div_cancel' (two_dvd_linsum (n+1))
+    simpa only [Nat.add_sub_cancel] using Nat.mul_div_cancel' (uBPn (n+1))
    have hsq_step:(n+1)*n*(2*(n+1)-1)/6=n*(n-1)*(2*n-1)/6+n*n:=by
     cases n with
     | zero=> simp
@@ -602,18 +602,18 @@ lemma sum_prod_range (a b n:ℕ) (ha:n≤a) (hb:n≤b):
    ((a*b*n+n*(n-1)*(2*n-1)/6-(a+b)*(n*(n-1)/2):ℕ):ℤ):=by
   rw[Nat.cast_sub hle];exact hZ
  exact_mod_cast hZ'
-theorem rankKerDFast_eq (m s:ℕ):rankKerDFast m s=rankKerD m s:=by
- unfold rankKerDFast rankKerD
+theorem u8M (m s:ℕ):uun m s=rankKerD m s:=by
+ unfold uun rankKerD
  simp only[Finset.sum_add_distrib]
  have h1:(∑ q∈Finset.range (min (s+1) m),(m-q)*(m-q+1)/2) =
-   sumTri m-sumTri (m-min (s+1) m):=sum_tri_range m (min (s+1) m) (min_le_right _ _)
+   sumTri m-sumTri (m-min (s+1) m):=uBOp m (min (s+1) m) (min_le_right _ _)
  have h2:(∑ q∈Finset.range (min (s+1) m),
    if q+1≤s then (m-q)*(m-q+1)/2 else 0) =
    sumTri m-sumTri (m-min s m):=by
   have hsub:Finset.range (min s m) ⊆ Finset.range (min (s+1) m):=
    Finset.range_mono (min_le_min_right m (Nat.le_succ s))
   rw[← Finset.sum_subset hsub]
-  ·rw[← sum_tri_range m (min s m) (min_le_right _ _)]
+  ·rw[← uBOp m (min s m) (min_le_right _ _)]
    apply Finset.sum_congr rfl;intro q hq
    have hql:q < min s m:=Finset.mem_range.mp hq
    rw[if_pos (by omega)]
@@ -627,7 +627,7 @@ theorem rankKerDFast_eq (m s:ℕ):rankKerDFast m s=rankKerD m s:=by
   have hsub:Finset.range (min (s-1) m) ⊆ Finset.range (min (s+1) m):=
    Finset.range_mono (min_le_min_right m (by omega))
   rw[← Finset.sum_subset hsub]
-  ·rw[← sum_prod_range (s-1) m (min (s-1) m) (min_le_left _ _) (min_le_right _ _)]
+  ·rw[← uDg6 (s-1) m (min (s-1) m) (min_le_left _ _) (min_le_right _ _)]
    apply Finset.sum_congr rfl;intro q hq
    have hql:q < min (s-1) m:=Finset.mem_range.mp hq
    rw[if_pos (by omega)]
@@ -636,25 +636,25 @@ theorem rankKerDFast_eq (m s:ℕ):rankKerDFast m s=rankKerD m s:=by
    have hge:min (s-1) m≤q:=by by_contra hlt;exact hnot (Finset.mem_range.mpr (by omega))
    rw[if_neg (by omega)]
  rw[h1,h2,h3]
-end B6407IntSmallCerts
+end uke
 end ProximityPrize.SubmissionBinaryLower
 end
 section
 set_option maxHeartbeats 2400000
 namespace ProximityPrize.SubmissionBinaryLower
-namespace B6407IntSmallCerts
-open B6401Params B6401ContactKerD B6407FarkasVerifier B6401ResultantOrd B6407IntFarkas
+namespace uke
+open ubl ubi usf umb udo
 open scoped BigOperators
-def rankDiffNum (d m s k:ℕ):ℤ:=
- if m == 0 then 0 else (rankKerDFast m s:ℤ)-(rankKerDFast (m-k) (s-d):ℤ)
-lemma rankDiffNum_div_eq (d m s k:ℕ) (hm:0 < m):
-  (rankDiffNum d m s k:ℚ)/((m:ℚ)*(m:ℚ))=rankDiffQ d m s k:=by
+def ujd (d m s k:ℕ):ℤ:=
+ if m == 0 then 0 else (uun m s:ℤ)-(uun (m-k) (s-d):ℤ)
+lemma uAkv (d m s k:ℕ) (hm:0 < m):
+  (ujd d m s k:ℚ)/((m:ℚ)*(m:ℚ))=rankDiffQ d m s k:=by
  have hmne:(m == 0)=false:=by simp[Nat.ne_of_gt hm]
  have hle:rankKerD (m-k) (s-d)≤rankKerD m s:=
-  (rankKerD_mono_m (Nat.sub_le m k)).trans (rankKerD_mono_s (Nat.sub_le s d))
- unfold rankDiffNum rankDiffQ
- simp only[hmne,Bool.false_eq_true, ↓reduceIte,rankKerDFast_eq,Int.cast_sub,Int.cast_natCast,Nat.cast_sub hle]
-def resOrdWeighted2Fast (df mf dg mg:ℕ):ℕ:=
+  (uABm (Nat.sub_le m k)).trans (uAHa (Nat.sub_le s d))
+ unfold ujd rankDiffQ
+ simp only[hmne,Bool.false_eq_true, ↓reduceIte,u8M,Int.cast_sub,Int.cast_natCast,Nat.cast_sub hle]
+def utt (df mf dg mg:ℕ):ℕ:=
  if df == 0 then dg*mf
  else if dg == 0 then df*mg
  else
@@ -665,10 +665,10 @@ def resOrdWeighted2Fast (df mf dg mg:ℕ):ℕ:=
   let t2:=min k c2
   let t1:=min (k-t2) c1
   dg*mf+df*mg-(2*t2+t1)
-lemma stepGain_two_eq (m i:ℕ):
+lemma uDeM (m i:ℕ):
   stepGain m 2 i=if i < m/2 then 2 else if i=m/2∧m % 2=1 then 1 else 0:=by
  unfold stepGain;split_ifs<;>omega
-lemma flatMap_stepGain2_counts (d m r:ℕ):
+lemma uAu8 (d m r:ℕ):
   let L:=(List.range d).flatMap fun i=> List.replicate r (stepGain m 2 i)
   L.length=d*r ∧
   L.count 2=r*min d (m/2) ∧
@@ -682,7 +682,7 @@ lemma flatMap_stepGain2_counts (d m r:ℕ):
    List.append_nil,List.length_append,List.length_replicate,List.count_append,
    List.count_replicate]
   rw[hlen,hc2,hc1]
-  have hsg:=stepGain_two_eq m d
+  have hsg:=uDeM m d
   refine ⟨by ring, ?_, ?_, ?_⟩
   ·rw[hsg]
    by_cases hlt:d < m/2
@@ -717,9 +717,9 @@ lemma flatMap_stepGain2_counts (d m r:ℕ):
    ·by_cases heq:d=m/2∧m % 2=1
     ·simp[hlt,heq,h1]
     ·simp[hlt,heq,h0]
-theorem resOrdWeighted2Fast_eq (df mf dg mg:ℕ):
-  resOrdWeighted2Fast df mf dg mg=resOrdWeighted df mf dg mg 2:=by
- unfold resOrdWeighted2Fast resOrdWeighted
+theorem uABq (df mf dg mg:ℕ):
+  utt df mf dg mg=uk7 df mf dg mg 2:=by
+ unfold utt uk7
  by_cases hdf:df=0
  ·subst hdf;simp
  by_cases hdg:dg=0
@@ -728,7 +728,7 @@ theorem resOrdWeighted2Fast_eq (df mf dg mg:ℕ):
  have hdgB:(dg == 0)=false:=beq_false_of_ne hdg
  simp only[hdfB,hdgB,Bool.false_eq_true, ↓reduceIte,hdf,hdg]
  congr 1
- unfold allGainsSorted
+ unfold u3n
  set gf:=(List.range df).flatMap fun i=> List.replicate dg (stepGain mf 2 i)
  set gg:=(List.range dg).flatMap fun j=> List.replicate df (stepGain mg 2 j)
  set c2:=dg*min df (mf/2)+df*min dg (mg/2)
@@ -736,8 +736,8 @@ theorem resOrdWeighted2Fast_eq (df mf dg mg:ℕ):
       (if mg % 2 == 1 && mg/2<dg then df else 0)
  set c0:=(gf ++ gg).count 0
  set S:=List.replicate c2 2 ++ List.replicate c1 1 ++ List.replicate c0 0
- have hgf:=flatMap_stepGain2_counts df mf dg
- have hgg:=flatMap_stepGain2_counts dg mg df
+ have hgf:=uAu8 df mf dg
+ have hgg:=uAu8 dg mg df
  have hgf2:gf.count 2=dg*min df (mf/2):=hgf.2.1
  have hgf1:gf.count 1=(if mf % 2=1∧mf/2<df then dg else 0):=hgf.2.2.1
  have hgfo: ∀ a,a≠0→a≠1→a≠2→gf.count a=0:=hgf.2.2.2
@@ -782,22 +782,22 @@ theorem resOrdWeighted2Fast_eq (df mf dg mg:ℕ):
  simp only[smul_eq_mul,mul_zero,add_zero,mul_one]
  have hsub:df*dg-c2=df*dg-min (df*dg) c2:=by omega
  rw[hsub];ring
-def resYKerD1Ord (d0 d1 k:ℕ):ℕ:=
+def utu (d0 d1 k:ℕ):ℕ:=
  if k == 0 then 0
  else
   let dp:=max d0 (d1+1)
   let dg:=d1/2
   if dg == 0 then 0
   else
-   let vKer:=resOrdWeighted2Fast dp (4*k+2) dg (2*k-1)-2*dg
-   let vPln:=resOrdExact d0 (2*k-1) d1 (2*k-1)+(dp-d0)*(2*k-1-d1)
+   let vKer:=utt dp (4*k+2) dg (2*k-1)-2*dg
+   let vPln:=ug0 d0 (2*k-1) d1 (2*k-1)+(dp-d0)*(2*k-1-d1)
    max vKer vPln
-def resYKerD1MinLe (d1 k:ℕ):ℕ:=
- ((List.range (d1+2)).map (fun d0=> resYKerD1Ord d0 d1 k)).foldl Nat.min (resYKerD1Ord 0 d1 k)
-def resYKerD1Fn (d1 d0Eff k:ℕ):ℕ:=
- if d0Eff == d1+1 then resYKerD1MinLe d1 k else resYKerD1Ord d0Eff d1 k
-lemma resYKerD1Ord_large (d0 d1 k:ℕ) (hd1:2≤d1) (hk:max d0 (d1+1)+3≤k):
-  resYKerD1Ord d0 d1 k =
+def uAlF (d1 k:ℕ):ℕ:=
+ ((List.range (d1+2)).map (fun d0=> utu d0 d1 k)).foldl Nat.min (utu 0 d1 k)
+def upu (d1 d0Eff k:ℕ):ℕ:=
+ if d0Eff == d1+1 then uAlF d1 k else utu d0Eff d1 k
+lemma uBEk (d0 d1 k:ℕ) (hd1:2≤d1) (hk:max d0 (d1+1)+3≤k):
+  utu d0 d1 k =
    max (d1/2*(4*k+2)+max d0 (d1+1)*(2*k-1)-2*max d0 (d1+1)*(d1/2)-2*(d1/2))
     ((d1+max d0 (d1+1))*(2*k-1)-max d0 (d1+1)*d1):=by
  set dp:=max d0 (d1+1)
@@ -807,18 +807,18 @@ lemma resYKerD1Ord_large (d0 d1 k:ℕ) (hd1:2≤d1) (hk:max d0 (d1+1)+3≤k):
  have h2k_ge:2*dp+5≤2*k-1:=by omega
  have hk0:(k == 0)=false:=by simp;omega
  have hdg0:(d1/2 == 0)=false:=by simp;omega
- unfold resYKerD1Ord
- simp only[hk0,Bool.false_eq_true, ↓reduceIte,hdg0,resOrdWeighted2Fast_eq]
- change max (resOrdWeighted dp (4*k+2) dg (2*k-1) 2-2*dg)
-   (resOrdExact d0 (2*k-1) d1 (2*k-1)+(dp-d0)*(2*k-1-d1)) =
+ unfold utu
+ simp only[hk0,Bool.false_eq_true, ↓reduceIte,hdg0,uABq]
+ change max (uk7 dp (4*k+2) dg (2*k-1) 2-2*dg)
+   (ug0 d0 (2*k-1) d1 (2*k-1)+(dp-d0)*(2*k-1-d1)) =
   max (dg*(4*k+2)+dp*(2*k-1)-2*dp*dg-2*dg)
    ((d1+dp)*(2*k-1)-dp*d1)
- have hker:resOrdWeighted dp (4*k+2) dg (2*k-1) 2 =
+ have hker:uk7 dp (4*k+2) dg (2*k-1) 2 =
    dg*(4*k+2)+dp*(2*k-1)-2*dp*dg:=
-  resOrdWeighted_eq_of_two_mul_le dp (4*k+2) dg (2*k-1) (by omega) (by dsimp[dg];omega) (by omega)
- have hpln:resOrdExact d0 (2*k-1) d1 (2*k-1)+(dp-d0)*(2*k-1-d1) =
+  uAlE dp (4*k+2) dg (2*k-1) (by omega) (by dsimp[dg];omega) (by omega)
+ have hpln:ug0 d0 (2*k-1) d1 (2*k-1)+(dp-d0)*(2*k-1-d1) =
    (d1+dp)*(2*k-1)-dp*d1:=by
-  unfold resOrdExact
+  unfold ug0
   by_cases hd0:d0=0
   ·subst hd0
    have hdp:dp=d1+1:=by dsimp[dp];omega
@@ -838,18 +838,18 @@ lemma resYKerD1Ord_large (d0 d1 k:ℕ) (hd1:2≤d1) (hk:max d0 (d1+1)+3≤k):
    zify [hsub1,hd0_le_dp,hsub3,hsub4]
    ring
  rw[hker,hpln]
-lemma resYKerD1Ord_ge_tail (d0 d1 k:ℕ) (hd1:2≤d1) (hk:max d0 (d1+1)+3≤k):
-  resYKerD1Ord d0 d1 (max d0 (d1+1)+3)+2*(d1+max d0 (d1+1))*(k-(max d0 (d1+1)+3)) ≤
-   resYKerD1Ord d0 d1 k:=by
+lemma uAlG (d0 d1 k:ℕ) (hd1:2≤d1) (hk:max d0 (d1+1)+3≤k):
+  utu d0 d1 (max d0 (d1+1)+3)+2*(d1+max d0 (d1+1))*(k-(max d0 (d1+1)+3)) ≤
+   utu d0 d1 k:=by
  set dp:=max d0 (d1+1)
  set K0:=dp+3
  set dg:=d1/2
  have hdp_ge:d1+1≤dp:=le_max_right _ _
  have hK0_eq:K0=dp+3:=rfl
- change resYKerD1Ord d0 d1 K0+2*(d1+dp)*(k-K0)≤resYKerD1Ord d0 d1 k
+ change utu d0 d1 K0+2*(d1+dp)*(k-K0)≤utu d0 d1 k
  have h2K0_ge:2*dp+5≤2*K0-1:=by omega
  have h2k_ge:2*dp+5≤2*k-1:=by omega
- rw[resYKerD1Ord_large d0 d1 K0 hd1 le_rfl,resYKerD1Ord_large d0 d1 k hd1 hk]
+ rw[uBEk d0 d1 K0 hd1 le_rfl,uBEk d0 d1 k hd1 hk]
  have h2dg:2*dg≤d1:=Nat.mul_div_le d1 2
  have hdg_pos:1≤dg:=by dsimp[dg];omega
  by_cases heven:2*dg=d1
@@ -892,15 +892,15 @@ lemma resYKerD1Ord_ge_tail (d0 d1 k:ℕ) (hd1:2≤d1) (hk:max d0 (d1+1)+3≤k):
   have hle2:dp*d1≤(d1+dp)*(2*k-1):=by nlinarith
   have hK0_le:K0≤k:=hk
   zify [hle1,hle2,hK0_le,show 1≤2*K0 by omega,show 1≤2*k by omega];ring_nf;linarith
-lemma resYKerD1Fn_ge_tail (d1 d0Eff k:ℕ) (hd1:2≤d1) (hk:max d0Eff (d1+1)+3≤k):
-  resYKerD1Fn d1 d0Eff (max d0Eff (d1+1)+3) +
+lemma uDHV (d1 d0Eff k:ℕ) (hd1:2≤d1) (hk:max d0Eff (d1+1)+3≤k):
+  upu d1 d0Eff (max d0Eff (d1+1)+3) +
    2*(d1+max d0Eff (d1+1))*(k-(max d0Eff (d1+1)+3)) ≤
-   resYKerD1Fn d1 d0Eff k:=by
- unfold resYKerD1Fn
+   upu d1 d0Eff k:=by
+ unfold upu
  by_cases heq:d0Eff=d1+1
  ·subst heq
   simp only[beq_self_eq_true, ↓reduceIte]
-  unfold resYKerD1MinLe
+  unfold uAlF
   have hfold_le: ∀ (f g:ℕ→ℕ) (c:ℕ) (l:List ℕ) (a b:ℕ),
     a+c≤b→(∀ x∈l,f x+c≤g x) →
     (l.map f).foldl Nat.min a+c≤(l.map g).foldl Nat.min b:=by
@@ -917,17 +917,17 @@ lemma resYKerD1Fn_ge_tail (d1 d0Eff k:ℕ) (hd1:2≤d1) (hk:max d0Eff (d1+1)+3�
     ·intro y hy;exact hfg y (by simp[hy])
   have hdp_eq:max (d1+1) (d1+1)=d1+1:=max_self _
   apply hfold_le
-  ·have h0:=resYKerD1Ord_ge_tail 0 d1 k hd1 (by omega)
+  ·have h0:=uAlG 0 d1 k hd1 (by omega)
    have hm0:max 0 (d1+1)=d1+1:=by omega
    rw[hm0] at h0;rw[hdp_eq];exact h0
   ·intro d0 hd0
    have hd0_le:d0<d1+2:=List.mem_range.mp hd0
    have hmd:max d0 (d1+1)=d1+1:=by omega
-   have h0:=resYKerD1Ord_ge_tail d0 d1 k hd1 (by omega)
+   have h0:=uAlG d0 d1 k hd1 (by omega)
    rw[hmd] at h0;rw[hdp_eq];exact h0
  ·have hne:(d0Eff == d1+1)=false:=beq_false_of_ne heq
   simp only[hne,Bool.false_eq_true, ↓reduceIte]
-  exact resYKerD1Ord_ge_tail d0Eff d1 k hd1 hk
+  exact uAlG d0Eff d1 k hd1 hk
 structure T1Cert where
  d1:ℕ
  d0Eff:ℕ
@@ -949,14 +949,14 @@ structure T1Cert where
  hasCap2:Bool
  cap2:CapWitness
  deriving Repr
-end B6407IntSmallCerts
+end uke
 end ProximityPrize.SubmissionBinaryLower
 end
 section
 set_option maxHeartbeats 2400000
 namespace ProximityPrize.SubmissionBinaryLower
-namespace B6407IntSmallCerts
-open B6401Params B6401ContactKerD B6407FarkasVerifier B6401ResultantOrd B6407IntFarkas
+namespace uke
+open ubl ubi usf umb udo
 open scoped BigOperators
 structure T2Cert where
  d1:ℕ
@@ -979,29 +979,29 @@ structure T2Cert where
  δDen:ℕ
  cap:CapWitness
  deriving Repr
-def t3Vrf0Ord (mode dg dStarEff k rr:ℕ):ℕ:=
+def uja (mode dg dStarEff k rr:ℕ):ℕ:=
  if k == 0 then 0
  else if mode == 3 then
   let halfDs:=dStarEff/2
   let halfDg:=dg/2
   let evalRq (rq:ℕ):ℕ:=
    let rre:=rr-rq
-   let vk:=(2*resOrdWeighted2Fast halfDs (2*k+2) halfDg rre-2*dg)+dStarEff*rq
-   let vp0:=resOrdExact 0 (2*k-2) dg rre+dStarEff*(rre-dg)
+   let vk:=(2*utt halfDs (2*k+2) halfDg rre-2*dg)+dStarEff*rq
+   let vp0:=ug0 0 (2*k-2) dg rre+dStarEff*(rre-dg)
    let vp:=((List.range (dStarEff+1)).map (fun d0=>
-    resOrdExact d0 (2*k-2) dg rre+(dStarEff-d0)*(rre-dg))).foldl Nat.min vp0+dStarEff*rq
+    ug0 d0 (2*k-2) dg rre+(dStarEff-d0)*(rre-dg))).foldl Nat.min vp0+dStarEff*rq
    max vk vp
   ((List.range (rr+1)).filter (fun rq=> (rr-rq) % 2 == 0)).foldl
    (fun acc rq=> Nat.min acc (evalRq rq)) (evalRq rr)
  else if mode == 1 || mode == 2 then
-  let vk:=resOrdWeighted2Fast dStarEff (4*k+4) (dg/2) rr-2*dg
-  let vp0:=resOrdExact 0 (2*k-2) dg rr+dStarEff*(rr-dg)
+  let vk:=utt dStarEff (4*k+4) (dg/2) rr-2*dg
+  let vp0:=ug0 0 (2*k-2) dg rr+dStarEff*(rr-dg)
   let vp:=((List.range (dStarEff+1)).map (fun d0=>
-   resOrdExact d0 (2*k-2) dg rr+(dStarEff-d0)*(rr-dg))).foldl Nat.min vp0
+   ug0 d0 (2*k-2) dg rr+(dStarEff-d0)*(rr-dg))).foldl Nat.min vp0
   max vk vp
  else
-  resOrdWeighted2Fast dStarEff (4*k+4) (dg/2) rr-2*dg
-end B6407IntSmallCerts
+  utt dStarEff (4*k+4) (dg/2) rr-2*dg
+end uke
 end ProximityPrize.SubmissionBinaryLower
 end
 end
@@ -1011,21 +1011,21 @@ section UnitGroupOfGridRouting6407
 section
 set_option maxHeartbeats 2400000
 namespace ProximityPrize.SubmissionBinaryLower
-namespace B6407IntSmallCerts
-open B6401Params B6401ContactKerD B6407FarkasVerifier B6401ResultantOrd B6407IntFarkas
+namespace uke
+open ubl ubi usf umb udo
 open scoped BigOperators
-lemma t3Vrf0Ord_eq_large (mode dg dStarEff k rr:ℕ)
+lemma uAXg (mode dg dStarEff k rr:ℕ)
   (hdg_pos:0<dg) (hds_pos:0<dStarEff)
   (hdg_even:2*(dg/2)=dg) (hds_even:mode=3→2*(dStarEff/2)=dStarEff)
   (hk:dStarEff+3≤k):
-  t3Vrf0Ord mode dg dStarEff k rr=2*dg*k+dStarEff*rr-dStarEff*dg:=by
+  uja mode dg dStarEff k rr=2*dg*k+dStarEff*rr-dStarEff*dg:=by
  have hk0:(k == 0)=false:=by simp;omega
  have hdg_half_pos:0<dg/2:=by omega
  have h2km2:dStarEff+4≤2*k-2:=by omega
  have hvp_le: ∀ (rre:ℕ),
    ((List.range (dStarEff+1)).map (fun d0=>
-    resOrdExact d0 (2*k-2) dg rre+(dStarEff-d0)*(rre-dg))).foldl Nat.min
-     (resOrdExact 0 (2*k-2) dg rre+dStarEff*(rre-dg)) ≤
+    ug0 d0 (2*k-2) dg rre+(dStarEff-d0)*(rre-dg))).foldl Nat.min
+     (ug0 0 (2*k-2) dg rre+dStarEff*(rre-dg)) ≤
    2*dg*k+dStarEff*rre-dStarEff*dg:=by
   intro rre
   have hfold_le_mem: ∀ (l:List ℕ) (init x:ℕ),x∈l→l.foldl Nat.min init≤x:=by
@@ -1042,13 +1042,13 @@ lemma t3Vrf0Ord_eq_large (mode dg dStarEff k rr:ℕ)
       | cons b bs ih'=> intro z;simp only[List.foldl_cons];exact (ih' _).trans (Nat.min_le_left _ _)
      exact (hle t _).trans (Nat.min_le_right _ _)
     ·exact ih _ x ht
-  have hmem:resOrdExact dStarEff (2*k-2) dg rre+(dStarEff-dStarEff)*(rre-dg) ∈
+  have hmem:ug0 dStarEff (2*k-2) dg rre+(dStarEff-dStarEff)*(rre-dg) ∈
     (List.range (dStarEff+1)).map (fun d0=>
-     resOrdExact d0 (2*k-2) dg rre+(dStarEff-d0)*(rre-dg)):=
+     ug0 d0 (2*k-2) dg rre+(dStarEff-d0)*(rre-dg)):=
    List.mem_map.mpr ⟨dStarEff,List.mem_range.mpr (Nat.lt_succ_self _),rfl⟩
   refine (hfold_le_mem _ _ _ hmem).trans ?_
   simp only[Nat.sub_self,Nat.zero_mul,Nat.add_zero]
-  unfold resOrdExact
+  unfold ug0
   have hds0:dStarEff≠0:=Nat.ne_of_gt hds_pos
   have hdg0:dg≠0:=Nat.ne_of_gt hdg_pos
   simp only[hds0,hdg0, ↓reduceIte]
@@ -1057,26 +1057,26 @@ lemma t3Vrf0Ord_eq_large (mode dg dStarEff k rr:ℕ)
   have h1:dStarEff*dg≤dg*(2*k-2)+dStarEff*rre:=by nlinarith
   have h2:dStarEff*dg≤2*dg*k+dStarEff*rre:=by nlinarith
   zify [h1,h2,show 2≤2*k by omega];nlinarith
- have hvk_std:resOrdWeighted dStarEff (4*k+4) (dg/2) rr 2-2*dg =
+ have hvk_std:uk7 dStarEff (4*k+4) (dg/2) rr 2-2*dg =
    2*dg*k+dStarEff*rr-dStarEff*dg:=by
-  rw[resOrdWeighted_eq_of_two_mul_le dStarEff (4*k+4) (dg/2) rr hds_pos hdg_half_pos (by omega)]
+  rw[uAlE dStarEff (4*k+4) (dg/2) rr hds_pos hdg_half_pos (by omega)]
   have h1:2*dStarEff*(dg/2)≤(dg/2)*(4*k+4)+dStarEff*rr:=by nlinarith
   have h2:2*dg≤(dg/2)*(4*k+4)+dStarEff*rr-2*dStarEff*(dg/2):=by
    zify [h1];nlinarith
   have h3:dStarEff*dg≤2*dg*k+dStarEff*rr:=by nlinarith
   zify [h1,h2,h3];nlinarith
- unfold t3Vrf0Ord
- simp only[hk0,Bool.false_eq_true, ↓reduceIte,resOrdWeighted2Fast_eq]
+ unfold uja
+ simp only[hk0,Bool.false_eq_true, ↓reduceIte,uABq]
  by_cases hm3:mode=3
  ·subst hm3
   simp only[beq_self_eq_true, ↓reduceIte]
   have hds2:2*(dStarEff/2)=dStarEff:=hds_even rfl
   have hds_half_pos:0<dStarEff/2:=by omega
   have hvk_eq: ∀ rq≤rr,
-    (2*resOrdWeighted (dStarEff/2) (2*k+2) (dg/2) (rr-rq) 2-2*dg)+dStarEff*rq =
+    (2*uk7 (dStarEff/2) (2*k+2) (dg/2) (rr-rq) 2-2*dg)+dStarEff*rq =
     2*dg*k+dStarEff*rr-dStarEff*dg:=by
    intro rq hrq
-   rw[resOrdWeighted_eq_of_two_mul_le (dStarEff/2) (2*k+2) (dg/2) (rr-rq)
+   rw[uAlE (dStarEff/2) (2*k+2) (dg/2) (rr-rq)
     hds_half_pos hdg_half_pos (by omega)]
    have h1:2*(dStarEff/2)*(dg/2)≤(dg/2)*(2*k+2)+(dStarEff/2)*(rr-rq):=by nlinarith
    have h2:2*dg≤2*((dg/2)*(2*k+2)+(dStarEff/2)*(rr-rq)-2*(dStarEff/2)*(dg/2)):=by
@@ -1084,10 +1084,10 @@ lemma t3Vrf0Ord_eq_large (mode dg dStarEff k rr:ℕ)
    have h3:dStarEff*dg≤2*dg*k+dStarEff*rr:=by nlinarith
    zify [h1,h2,h3,hrq];nlinarith
   have heval_eq: ∀ rq≤rr,
-    max ((2*resOrdWeighted (dStarEff/2) (2*k+2) (dg/2) (rr-rq) 2-2*dg)+dStarEff*rq)
+    max ((2*uk7 (dStarEff/2) (2*k+2) (dg/2) (rr-rq) 2-2*dg)+dStarEff*rq)
      (((List.range (dStarEff+1)).map (fun d0=>
-      resOrdExact d0 (2*k-2) dg (rr-rq)+(dStarEff-d0)*(rr-rq-dg))).foldl Nat.min
-       (resOrdExact 0 (2*k-2) dg (rr-rq)+dStarEff*(rr-rq-dg))+dStarEff*rq) =
+      ug0 d0 (2*k-2) dg (rr-rq)+(dStarEff-d0)*(rr-rq-dg))).foldl Nat.min
+       (ug0 0 (2*k-2) dg (rr-rq)+dStarEff*(rr-rq-dg))+dStarEff*rq) =
     2*dg*k+dStarEff*rr-dStarEff*dg:=by
    intro rq hrq
    rw[hvk_eq rq hrq]
@@ -1105,14 +1105,14 @@ lemma t3Vrf0Ord_eq_large (mode dg dStarEff k rr:ℕ)
     simp only[List.foldl_cons,hC a (by simp),Nat.min_self]
     exact ih (fun x hx=> hC x (by simp[hx]))
   show ((List.range (rr+1)).filter (fun rq=> (rr-rq) % 2 == 0)).foldl
-   (fun acc rq=> Nat.min acc (max ((2*resOrdWeighted (dStarEff/2) (2*k+2) (dg/2) (rr-rq) 2-2*dg)+dStarEff*rq)
+   (fun acc rq=> Nat.min acc (max ((2*uk7 (dStarEff/2) (2*k+2) (dg/2) (rr-rq) 2-2*dg)+dStarEff*rq)
      (((List.range (dStarEff+1)).map (fun d0=>
-      resOrdExact d0 (2*k-2) dg (rr-rq)+(dStarEff-d0)*(rr-rq-dg))).foldl Nat.min
-       (resOrdExact 0 (2*k-2) dg (rr-rq)+dStarEff*(rr-rq-dg))+dStarEff*rq)))
-   (max ((2*resOrdWeighted (dStarEff/2) (2*k+2) (dg/2) (rr-rr) 2-2*dg)+dStarEff*rr)
+      ug0 d0 (2*k-2) dg (rr-rq)+(dStarEff-d0)*(rr-rq-dg))).foldl Nat.min
+       (ug0 0 (2*k-2) dg (rr-rq)+dStarEff*(rr-rq-dg))+dStarEff*rq)))
+   (max ((2*uk7 (dStarEff/2) (2*k+2) (dg/2) (rr-rr) 2-2*dg)+dStarEff*rr)
      (((List.range (dStarEff+1)).map (fun d0=>
-      resOrdExact d0 (2*k-2) dg (rr-rr)+(dStarEff-d0)*(rr-rr-dg))).foldl Nat.min
-       (resOrdExact 0 (2*k-2) dg (rr-rr)+dStarEff*(rr-rr-dg))+dStarEff*rr))=_
+      ug0 d0 (2*k-2) dg (rr-rr)+(dStarEff-d0)*(rr-rr-dg))).foldl Nat.min
+       (ug0 0 (2*k-2) dg (rr-rr)+dStarEff*(rr-rr-dg))+dStarEff*rr))=_
   rw[heval_eq rr le_rfl]
   apply hfold_const
   intro rq hrq
@@ -1153,7 +1153,7 @@ structure T3Cert where
  deriving Repr
 noncomputable def allNat (n:ℕ) (p:ℕ→Bool):Bool:=
  Nat.rec true (fun k value=>p k && value) n
-lemma allNat_eq_true_iff (n:ℕ) (p:ℕ→Bool):
+lemma uARf (n:ℕ) (p:ℕ→Bool):
   allNat n p=true↔∀ i<n,p i=true:=by
  induction n with
  | zero=> simp[allNat]
@@ -1162,28 +1162,30 @@ lemma allNat_eq_true_iff (n:ℕ) (p:ℕ→Bool):
   simp only[Bool.and_eq_true,ih]
   constructor
   ·rintro ⟨hn,hlt⟩ i hi
-   rcases Nat.lt_succ_iff_lt_or_eq.mp hi with h | rfl;exact hlt i h;exact hn
+   rcases Nat.lt_succ_iff_lt_or_eq.mp hi with h | rfl
+   ·exact hlt i h
+   ·exact hn
   ·intro h
    exact ⟨h n (Nat.lt_succ_self n),fun i hi=> h i (Nat.lt_succ_of_lt hi)⟩
 def rkDiffNat (d m s k:ℕ):ℕ:=
- if m == 0 then 0 else rankKerDFast m s-rankKerDFast (m-k) (s-d)
-lemma rkDiffNat_cast (d m s k:ℕ):
-  (rkDiffNat d m s k:ℤ)=rankDiffNum d m s k:=by
- unfold rkDiffNat rankDiffNum
+ if m == 0 then 0 else uun m s-uun (m-k) (s-d)
+lemma uDHy (d m s k:ℕ):
+  (rkDiffNat d m s k:ℤ)=ujd d m s k:=by
+ unfold rkDiffNat ujd
  by_cases hm:m=0
  ·simp[hm]
  ·have hmb:(m == 0)=false:=beq_false_of_ne hm
   simp only[hmb,Bool.false_eq_true, ↓reduceIte]
-  have hle:rankKerDFast (m-k) (s-d)≤rankKerDFast m s:=by
-   rw[rankKerDFast_eq,rankKerDFast_eq]
-   exact (rankKerD_mono_m (Nat.sub_le m k)).trans (rankKerD_mono_s (Nat.sub_le s d))
+  have hle:uun (m-k) (s-d)≤uun m s:=by
+   rw[u8M,u8M]
+   exact (uABm (Nat.sub_le m k)).trans (uAHa (Nat.sub_le s d))
   exact Nat.cast_sub hle
-lemma nat_sub_cast_eq_max_zero (a b:ℕ):
+lemma uCZR (a b:ℕ):
   ((a-b:ℕ):ℤ)=max (0:ℤ) ((a:ℤ)-(b:ℤ)):=by
  by_cases h:b≤a
  ·rw[Nat.cast_sub h,max_eq_right (by omega)]
  ·rw[Nat.sub_eq_zero_of_le (by omega),Nat.cast_zero,max_eq_left (by omega)]
-lemma h1U_ge_h1 (ua vg vh1 vh2 k rr:ℕ) (hrr:rr≤2*k):
+lemma uCNK (ua vg vh1 vh2 k rr:ℕ) (hrr:rr≤2*k):
   ua-(vg*rr+vh1*(2*k-1-rr)+vh2*(2*k-2-rr)) ≤
    ua-max (min vg vh1*(2*k-1)) (min vg (vh1+vh2)*(2*k-2)):=by
  have h1:min vg vh1*(2*k-1)≤vg*rr+vh1*(2*k-1-rr):=by
@@ -1222,15 +1224,15 @@ lemma h1U_ge_h1 (ua vg vh1 vh2 k rr:ℕ) (hrr:rr≤2*k):
    vg*rr+vh1*(2*k-1-rr)+vh2*(2*k-2-rr):=
   max_le (h1.trans (Nat.le_add_right _ _)) h2
  exact Nat.sub_le_sub_left hmax ua
-end B6407IntSmallCerts
+end uke
 end ProximityPrize.SubmissionBinaryLower
 end
 section
 section
 set_option maxHeartbeats 2400000
 namespace ProximityPrize.SubmissionBinaryLower
-namespace B6407IntSmallCerts
-open B6401Params B6401ContactKerD B6407FarkasVerifier B6401ResultantOrd B6407IntFarkas
+namespace uke
+open ubl ubi usf umb udo
 open scoped BigOperators
 structure T3_2BCert where
  cLoNum:ℕ
@@ -1256,21 +1258,21 @@ structure T3_2BCert where
  δDen:ℕ
  cap:CapWitness
  deriving Repr
-end B6407IntSmallCerts
+end uke
 end ProximityPrize.SubmissionBinaryLower
 end
-namespace ProximityPrize.SubmissionBinaryLower.B6407GridRouting
-open B6401Params
-open B6407T4Rows B6407IntFarkas B6407GridProfile B6407Table4Common B6407Table4K
-open Native6407Grid
+namespace ProximityPrize.SubmissionBinaryLower.uBQt
+open ubl
+open u3W udo uAYO ubY u1R
+open uAoF
 set_option maxHeartbeats 2400000
-end ProximityPrize.SubmissionBinaryLower.B6407GridRouting
+end ProximityPrize.SubmissionBinaryLower.uBQt
 end
 end UnitGroupOfGridRouting6407
 
 section UnitQuotRows67
-namespace ProximityPrize.SubmissionBinaryLower.QuotRows67
-open B6401ContactKerD B6407SharpQuotient
+namespace ProximityPrize.SubmissionBinaryLower.uz0
+open ubi u1Q
 
 /-- A truncated arithmetic progression.  The last retained term can be zero. -/
 def row (n a d : ℕ) : ℕ :=
@@ -1353,10 +1355,10 @@ theorem sharp_eq (w cap s : ℕ) (z den : ℤ) (hw : 0 < w) (hd : 0 < den) :
   · rw [if_pos (show k+1 ≤ s by omega), step]
   · rw [if_neg (show ¬ k+1 ≤ s by omega), Nat.cast_zero]
 
-end ProximityPrize.SubmissionBinaryLower.QuotRows67
+end ProximityPrize.SubmissionBinaryLower.uz0
 
-namespace ProximityPrize.SubmissionBinaryLower.QuotRows67
-open B6401ContactKerD
+namespace ProximityPrize.SubmissionBinaryLower.uz0
+open ubi
 def exactAt (w W u : ℕ) : ℕ :=
   if u ≤ W then
     let t := W-u
@@ -1368,8 +1370,8 @@ def exactCount (w W s : ℕ) : ℕ :=
   fold (fun k => exactAt w W (k*(w-1)) +
     if k < s then exactAt w W (k*(w-1)+w) else 0) (s+1)
 
-theorem exactCount_eq (w W s : ℕ) : exactCount w W s = varsKerDExact w W s := by
-  unfold exactCount varsKerDExact
+theorem uAEt (w W s : ℕ) : exactCount w W s = udw w W s := by
+  unfold exactCount udw
   rw [fold_eq]
   apply Finset.sum_congr rfl
   intro k hk
@@ -1378,5 +1380,5 @@ theorem exactCount_eq (w W s : ℕ) : exactCount w W s = varsKerDExact w W s := 
       zero_mul, add_zero, one_mul]
   rfl
 
-end ProximityPrize.SubmissionBinaryLower.QuotRows67
+end ProximityPrize.SubmissionBinaryLower.uz0
 end UnitQuotRows67

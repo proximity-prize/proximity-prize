@@ -1,12 +1,12 @@
 import ProximityPrize.SubmissionBinaryLower.FlexFan60
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 section
 set_option maxHeartbeats 1200000
 set_option maxRecDepth 5400
 noncomputable section
-namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push
-open Polynomial B6401ContactKerD FifthJet Sections51 Sections51.Grove B6401KerDOrders B6407Prefix
+namespace ProximityPrize.SubmissionBinaryLower.ucH.Push
+open Polynomial ubi FifthJet uco uco.Grove ucn ucD
 open scoped Classical BigOperators
 local notation (priority:=high) "X" => Polynomial.X
 variable {L:Type} [Field L] [CharP L 2]
@@ -15,7 +15,7 @@ local notation "φ" => algebraMap L[X] E
 local notation "V("y")" => eval₂RingHom φ y
 variable {d:Hasse (FractionRing L[X])} (N:Native (F:=L) d)
 variable {h f:BiPoly L} {x:L} {a b c:L[X]}
-theorem fanTermLow66
+theorem uAeN
   (src:h=C a*X^4+C b*X^2+C c)
   (cc:X^2∣h.eval (C x)) (small:¬(X∣b∧X^3∣h.eval (C x)))
   (fe:(f.comp (C (C x)+X)).coeff 1=((h.comp (C (C x)+X)).coeff 0).derivative)
@@ -73,7 +73,7 @@ theorem fanTermLow66
  change eval₂ φ v (F.comp (C X*X)+X*H.comp (C X*X))=_
  unfold F H R
  simp only[eval₂_comp,eval₂_mul,eval₂_add,eval₂_C,eval₂_X,←e,coe_eval₂RingHom]
-theorem fanRootLow66 {G T:BiPoly L} {j:ℕ} {Q R:L[X]} {v:E}
+theorem uAE8 {G T:BiPoly L} {j:ℕ} {Q R:L[X]} {v:E}
   (pr:T.map (evalRingHom 0)≠0) (td:T.natDegree≤5)
   (je:G=C (X^j)*T) (jl:j<3) (qn:Q.eval 0≠0)
   (ve:φ Q*v=φ R) (hv:high 3 (V(v) G)):
@@ -94,7 +94,7 @@ theorem fanRootLow66 {G T:BiPoly L} {j:ℕ} {Q R:L[X]} {v:E}
     form_eval _ _ _ _ qn (natDegree_map_le.trans td)] at zm
  exact Multiset.mem_toFinset.mpr ((mem_roots pr).mpr ((mul_eq_zero.mp zm).resolve_left (pow_ne_zero _ qn)))
 include N in
-theorem fanHighLow66 {v y:E}
+theorem uAeM {v y:E}
   (src:h=C a*X^4+C b*X^2+C c) (cc:X^2∣h.eval (C x))
   (yv:y=φ (C x)+φ X*v) (hv:high 0 v) (slo:V(y) f=V(y) h*d.d1 y):
   high 3 (V(y) f+v*V(y) h):=by
@@ -113,7 +113,7 @@ theorem fanHighLow66 {v y:E}
    simpa [src,coeff_zero_eq_eval_zero] using e
    have cp (n:ℕ):((C (C x):BiPoly L)^n).coeff 1=0:=by rw[←map_pow,coeff_C];rfl
    rw[cp,cp];simp
-  have r:=blow_divisible _ _ hb
+  have r:=upL _ _ hb
   change C (X:L[X])^2∣(h.comp (C (C x)+X)).comp (C X*X) at r
   rw[comp_assoc,add_comp,C_comp,X_comp,←map_pow] at r
   rw[order,chartApply,pow_one]
@@ -121,11 +121,11 @@ theorem fanHighLow66 {v y:E}
  have dy:d.d1 y=φ X*d.d1 v+v:=by
   rw[yv,map_add,d.m1,N.map1,N.map1,hasseDeriv_one,derivative_C,derivative_X,map_zero,map_one,one_mul,zero_add]
  rw[slo,dy,mul_add,add_assoc,mul_comm v,CharTwo.add_self_eq_zero,add_zero]
- have der:high 0 (d.d1 v):=(regular12 N hv).1
+ have der:high 0 (d.d1 v):=(usU N hv).1
  have ra:=high.mul he (high.mul hX der)
  norm_num only [Nat.add_zero,show (2:ℕ)+1=3 from rfl] at ra
  exact ra
-theorem degreeDrop66 {L:Type} [Field L] {p:L[X]} (nz:p≠0)
+theorem uAs0 {L:Type} [Field L] {p:L[X]} (nz:p≠0)
   (deg:p.natDegree≤3) (v:L) (hv:v∈p.roots.toFinset) (dz:p.derivative.eval v=0):
   p.roots.toFinset.card≤2:=by
  have vr:IsRoot p v:=(mem_roots nz).mp (Multiset.mem_toFinset.mp hv)
@@ -145,7 +145,7 @@ theorem degreeDrop66 {L:Type} [Field L] {p:L[X]} (nz:p≠0)
   omega
  exact (Finset.card_le_card sub).trans ((Multiset.toFinset_card_le _).trans ((card_roots' _).trans qd))
 
-theorem derivativeHigh66 {v y:E}
+theorem uAtC {v y:E}
  (src:h=C a*X^4+C b*X^2+C c) (cc:X^2∣h.eval (C x))
  (fe:(f.comp (C (C x)+X)).coeff 1=((h.comp (C (C x)+X)).coeff 0).derivative)
  (yv:y=φ (C x)+φ X*v) (hv:high 0 v)
@@ -178,7 +178,7 @@ theorem derivativeHigh66 {v y:E}
     ·norm_num;right;rw[← one_add_one_eq_two];exact CharTwo.add_self_eq_zero _
    ·rw[coeff_derivative]
     norm_num;right;rw[← one_add_one_eq_two];exact CharTwo.add_self_eq_zero _
-  have r:=blow_divisible _ _ hb
+  have r:=upL _ _ hb
   change C (X:L[X])^2∣(f.derivative.comp (C (C x)+X)).comp (C X*X) at r
   rw[comp_assoc,add_comp,C_comp,X_comp,←map_pow] at r
   rw[order,chartApply,pow_one]
@@ -189,7 +189,7 @@ theorem derivativeHigh66 {v y:E}
    eval₂_add,eval₂_mul,eval₂_C,eval₂_X,eval₂_one,mul_one,eval₂_comp,yv] using hs
 
 include N in
-theorem slopeFanLow66 {I:Type} {P Q:I→ L[X]} {p:I→ℕ} {y:I→ E}
+theorem uDa1 {I:Type} {P Q:I→ L[X]} {p:I→ℕ} {y:I→ E}
   (src:h=C a*X^4+C b*X^2+C c) (cc:X^2∣h.eval (C x))
   (small:¬(X∣b∧X^3∣h.eval (C x)))
   (fe:(f.comp (C (C x)+X)).coeff 1=((h.comp (C (C x)+X)).coeff 0).derivative)
@@ -200,7 +200,7 @@ theorem slopeFanLow66 {I:Type} {P Q:I→ L[X]} {p:I→ℕ} {y:I→ E}
   (hit:∀i,p i=if (P i).eval 0=x*(Q i).eval 0 then 1 else 0)
   (tall:∃i,p i=1∧high 3 (V(y i) h)):
   fan54 P Q p 2:=by
- obtain ⟨G,gd,⟨k,gg⟩,ge⟩:=fanTermLow66 src cc small fe fd hd
+ obtain ⟨G,gd,⟨k,gg⟩,ge⟩:=uAeN src cc small fe fd hd
  have gn:G≠0:=fun z=>gg (by rw[z,coeff_zero];exact dvd_zero _)
  obtain ⟨j,T,fac,tn⟩:=primitiveFactor gn
  have td:T.natDegree≤5:=by rw[fac,natDegree_C_mul (pow_ne_zero _ X_ne_zero)] at gd;exact gd
@@ -241,9 +241,9 @@ theorem slopeFanLow66 {I:Type} {P Q:I→ L[X]} {p:I→ℕ} {y:I→ E}
    apply mul_left_cancel₀ n
    rw[ye,e,map_add,map_mul,map_mul,mul_add,←ve]
    ring
-  apply fanRootLow66 tn td fac jl qn ve
+  apply uAE8 tn td fac jl qn ve
   rw[ge.2.2 v _ yv]
-  exact fanHighLow66 N src cc yv hv (slo i)
+  exact uAeM N src cc yv hv (slo i)
  obtain ⟨i,ip,he⟩:=tall
  have der:(derivative (T.map (evalRingHom 0))).eval ((R i).eval 0/(Q i).eval 0)=0:=by
   rw[derivative_map]
@@ -264,9 +264,9 @@ theorem slopeFanLow66 {I:Type} {P Q:I→ L[X]} {p:I→ℕ} {y:I→ E}
    rw[fac,derivative_mul,derivative_C,zero_mul,zero_add]
   have hg:high 3 (V(v) G.derivative):=by
    rw[ge.2.1]
-   exact derivativeHigh66 src cc fe yv hv he
-  exact (mem_roots nz).mp (Multiset.mem_toFinset.mp (fanRootLow66 nz jt je jl qn ve hg))
- refine ⟨(T.map (evalRingHom 0)).roots.toFinset,degreeDrop66 tn deg _ (root i ip) der,
+   exact uAtC src cc fe yv hv he
+  exact (mem_roots nz).mp (Multiset.mem_toFinset.mp (uAE8 nz jt je jl qn ve hg))
+ refine ⟨(T.map (evalRingHom 0)).roots.toFinset,uAs0 tn deg _ (root i ip) der,
    fun i=>(R i).eval 0/(Q i).eval 0,root,?_⟩
  intro i l ip lp same
  obtain ⟨n,e⟩:=de i ip
@@ -277,7 +277,7 @@ theorem slopeFanLow66 {I:Type} {P Q:I→ L[X]} {p:I→ℕ} {y:I→ E}
  rw[e,a,show (C x*Q i+X*R i)*Q l-Q i*(C x*Q l+X*R l)=X*(R i*Q l-Q i*R l) by ring,sq]
  exact mul_dvd_mul dvd_rfl d
 include N in
-theorem slopeFanLow60 {I:Type} {P Q:I→ L[X]} {p:I→ℕ} {y:I→ E}
+theorem uDa0 {I:Type} {P Q:I→ L[X]} {p:I→ℕ} {y:I→ E}
   (src:h=C a*X^4+C b*X^2+C c) (cc:X^2∣h.eval (C x))
   (small:¬(X∣b∧X^3∣h.eval (C x)))
   (fe:(f.comp (C (C x)+X)).coeff 1=((h.comp (C (C x)+X)).coeff 0).derivative)
@@ -287,7 +287,7 @@ theorem slopeFanLow60 {I:Type} {P Q:I→ L[X]} {p:I→ℕ} {y:I→ E}
   (slo:∀i,V(y i) f=V(y i) h*d.d1 (y i))
   (hit:∀i,p i=if (P i).eval 0=x*(Q i).eval 0 then 1 else 0):
   fan54 P Q p 3:=by
- obtain ⟨G,gd,⟨k,gg⟩,ge⟩:=fanTermLow66 src cc small fe fd hd
+ obtain ⟨G,gd,⟨k,gg⟩,ge⟩:=uAeN src cc small fe fd hd
  have gn:G≠0:=fun z=>gg (by rw[z,coeff_zero];exact dvd_zero _)
  obtain ⟨j,T,fac,tn⟩:=primitiveFactor gn
  have td:T.natDegree≤5:=by rw[fac,natDegree_C_mul (pow_ne_zero _ X_ne_zero)] at gd;exact gd
@@ -329,9 +329,9 @@ theorem slopeFanLow60 {I:Type} {P Q:I→ L[X]} {p:I→ℕ} {y:I→ E}
    apply mul_left_cancel₀ n
    rw[ye,e,map_add,map_mul,map_mul,mul_add,←ve]
    ring
-  apply fanRootLow66 tn td fac jl qn ve
+  apply uAE8 tn td fac jl qn ve
   rw[ge.2.2 v _ yv]
-  exact fanHighLow66 N src cc yv hv (slo i)
+  exact uAeM N src cc yv hv (slo i)
  intro i l ip lp same
  obtain ⟨n,e⟩:=de i ip
  obtain ⟨m,a⟩:=de l lp
@@ -340,30 +340,30 @@ theorem slopeFanLow60 {I:Type} {P Q:I→ L[X]} {p:I→ℕ} {y:I→ E}
   exact (div_eq_div_iff n m).mp same
  rw[e,a,show (C x*Q i+X*R i)*Q l-Q i*(C x*Q l+X*R l)=X*(R i*Q l-Q i*R l) by ring,sq]
  exact mul_dvd_mul dvd_rfl d
-end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
+end ProximityPrize.SubmissionBinaryLower.ucH.Push
 end
 end
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 4600
 noncomputable section
-namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push
-open Polynomial B6407Prefix.Jet49
+namespace ProximityPrize.SubmissionBinaryLower.ucH.Push
+open Polynomial ucD.Jet49
 open scoped Classical BigOperators
 local notation (priority:=high) "X" => Polynomial.X
 variable {L:Type} [Field L] [CharP L 2]
 local notation "ι" => emb L
 variable {I:Type} [Fintype I]
 section
-def lowBase60 (e:ℕ):ℝ:=if e=13 then 59/2 else if e=14 then 641/10 else 70
-def lowCorePrice62 (e:ℕ):ℝ:=if e=13 then 57/2 else if e=14 then 641/10 else 69
-theorem lowPositive60 {e g:ℕ} {S D R T H U:ℝ}
+def uiI (e:ℕ):ℝ:=if e=13 then 2721/100 else if e=14 then 135/2 else 70
+def unT (e:ℕ):ℝ:=if e=13 then 2621/100 else if e=14 then 135/2 else 69
+theorem uCV9 {e g:ℕ} {S D R T H U:ℝ}
  (hg:0<g) (he:13≤e) (hi:e≤15) (rn:0≤R) (hn:0≤H) (hr:H≤R) (tn:0≤T)
  (ut:U≤T) (dn:0≤D) (vol:3*R+2*(g:ℝ)*T≤e)
  {W ρ F:ℝ} (hw:H≤W) (hu:U≤ρ) (fn:0≤F)
- (kind:(W=1∧ρ=1)∨(W=2∧ρ=5/6))
- (bd:∀l:ℝ,S≤3*(etaFlex60 e)^2*ρ+6*etaFlex60 e*H+recovery60 e*g-
-     (2*(g:ℝ)+D)*R+6*l*(R-zFlex60 e+etaFlex60 e*U)+3*l^2*T):
- S≤lowCorePrice62 e+F:=by
+ (kind:(W=1∧ρ=1)∨(W=2∧ρ=3/4))
+ (bd:∀l:ℝ,S≤3*(ue3 e)^2*ρ+6*ue3 e*H+uhc e*g-
+     (2*(g:ℝ)+D)*R+6*l*(R-ueJ e+ue3 e*U)+3*l^2*T):
+ S≤unT e+F:=by
  have gn:0≤(g:ℝ):=by positivity
  have dr:=mul_nonneg dn rn
  have ut':=mul_le_mul_of_nonneg_left ut gn
@@ -377,32 +377,32 @@ theorem lowPositive60 {e g:ℕ} {S D R T H U:ℝ}
   have r:=bd (2/3*g)
   have rr:=mul_nonneg gn rn
   interval_cases e
-  all_goals norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r vol gv ⊢;linarith only[gg,r,ru,rr,rn,ut',vol,hr,dr,gv,fn]
+  all_goals norm_num[unT,uhc,ueJ,ue3] at r vol gv ⊢;linarith only[gg,r,ru,rr,rn,ut',vol,hr,dr,gv,fn]
  have gh:(g:ℝ)≤5:=by exact_mod_cast (by omega:g≤5)
  have box:=mul_nonneg (sub_nonneg.mpr gh) (sub_nonneg.mpr hw)
  have floor:=mul_nonneg (sub_nonneg.mpr gl) hn
  rcases kind with ⟨rfl,rfl⟩|⟨rfl,rfl⟩
  ·interval_cases e
   ·have r:=bd (887/1000*g)
-   norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r gv ⊢
+   norm_num[unT,uhc,ueJ,ue3] at r gv ⊢
    linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn]
   ·have r:=bd (847/1000*g)
-   norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r gv ⊢
+   norm_num[unT,uhc,ueJ,ue3] at r gv ⊢
    linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn]
   ·have r:=bd (97/125*g)
-   norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r gv ⊢
+   norm_num[unT,uhc,ueJ,ue3] at r gv ⊢
    linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn]
  ·interval_cases e
-  ·have r:=bd (223/200*g)
-   norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r gv ⊢
+  ·have r:=bd (24/25*g)
+   norm_num[unT,uhc,ueJ,ue3] at r gv ⊢
    linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn]
   ·have r:=bd (259/250*g)
-   norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r gv ⊢
+   norm_num[unT,uhc,ueJ,ue3] at r gv ⊢
    linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn]
   ·have r:=bd (233/250*g)
-   norm_num[lowCorePrice62,recovery60,zFlex60,etaFlex60] at r gv ⊢
+   norm_num[unT,uhc,ueJ,ue3] at r gv ⊢
    linarith only[gl,gh,dr,gr,gv,r,hr,hn,hw,gu,box,floor,fn]
 
 end
-end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
+end ProximityPrize.SubmissionBinaryLower.ucH.Push
 end

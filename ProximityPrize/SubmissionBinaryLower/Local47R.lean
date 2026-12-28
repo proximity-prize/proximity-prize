@@ -1,15 +1,15 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionCuts6430
 import Mathlib.Tactic.IntervalCases
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option maxHeartbeats 6000000
 set_option maxRecDepth 6800
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
+namespace ProximityPrize.SubmissionBinaryLower.ubQ.ucs
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b v H Ex U ξ ψ:ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
 section
 variable {r s D u:ℤ}
-theorem heavy47R (ha:0≤a) (fee:a≤4*d+3*y+i) (hi:0 ≤ i∧i≤e∧e≤1)
+theorem uCNb (ha:0≤a) (fee:a≤4*d+3*y+i) (hi:0 ≤ i∧i≤e∧e≤1)
   (hy:0≤y∧y≤1) (bs:0≤b∧b ≤ i) (boost:b=1 → a=0 → 0< D)
   (cut:r≤a-y-i∨3*r≤4*d+2-2*e)
   (se:0 ≤ s∧s≤3) (du:0≤D∧0≤u) (even:(r+D-2*i+2*a)%4=0)
@@ -164,7 +164,7 @@ theorem row47R (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
     clear * - g0 go pay hz
     intro hs
     by_cases zz:zd≤1<;>omega
-   apply heavy47R ha fee hi hy bs bt cu se du ev fl pm nd
+   apply uCNb ha fee hi hy bs bt cu se du ev fl pm nd
    ·intro hs
     have hs1:=hfirst hs
     unfold r D u; clear * - bad hn rel hs1 right; omega

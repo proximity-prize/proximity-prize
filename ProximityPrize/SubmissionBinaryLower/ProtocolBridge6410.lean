@@ -3,28 +3,28 @@ import ProximityPrize.SubmissionBinaryLower.B6401ContactKerD
 import ArkLib.Data.CodingTheory.ReedSolomon.MutualCorrelatedAgreement.Ordinary.Equation
 import ArkLib.Data.CodingTheory.ReedSolomon.MutualCorrelatedAgreement.PowerToLine
 import ArkLib.Data.CodingTheory.ReedSolomon.MutualCorrelatedAgreement.LineToAffine
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower
-namespace B6401ListAndMCA
+namespace ukA
 open Polynomial MvPolynomial PolynomialDifferential ReedSolomon
 open CoreDefinitions ProximityGap ToyProblem
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open B6401Params B6401ContactKerD
+open ubl ubi
 open scoped BigOperators NNReal Polynomial
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
-noncomputable def evalZBiPoly {F:Type*} [CommRing F] (Φ:BiPoly (Polynomial F)) (z:F):
+noncomputable def uep {F:Type*} [CommRing F] (Φ:BiPoly (Polynomial F)) (z:F):
   BiPoly F:=
  Φ.map (Polynomial.mapRingHom (evalRingHom z))
-noncomputable def biPolyToDiffPoly {F:Type*} [CommRing F]:
+noncomputable def ulR {F:Type*} [CommRing F]:
   BiPoly (Polynomial F) →+* DifferentialPolynomial (Polynomial F) 0:=
  eval₂RingHom
   (eval₂RingHom MvPolynomial.C (MvPolynomial.X none))
   (MvPolynomial.X (some 0))
-lemma coeff_biPolyToDiffPoly {F:Type*} [CommRing F] (Φ:BiPoly (Polynomial F))
+lemma uAap {F:Type*} [CommRing F] (Φ:BiPoly (Polynomial F))
   (m:Option (Fin 1) →₀ ℕ):
-  (biPolyToDiffPoly Φ).coeff m=(Φ.coeff (m (some 0))).coeff (m none):=by
+  (ulR Φ).coeff m=(Φ.coeff (m (some 0))).coeff (m none):=by
  classical
  let a:=m none
  let b:=m (some 0)
@@ -33,11 +33,11 @@ lemma coeff_biPolyToDiffPoly {F:Type*} [CommRing F] (Φ:BiPoly (Polynomial F))
   rcases x with _ | x
   ·simp[a]
   ·fin_cases x;simp[b]
- have hsum:biPolyToDiffPoly Φ =
+ have hsum:ulR Φ =
    ∑ j∈Φ.support, ∑ i∈(Φ.coeff j).support,
     MvPolynomial.monomial (Finsupp.single none i+Finsupp.single (some 0) j)
      ((Φ.coeff j).coeff i):=by
-  unfold biPolyToDiffPoly
+  unfold ulR
   change Polynomial.eval₂ _ _ Φ=_
   rw[Polynomial.eval₂_eq_sum,Polynomial.sum_def]
   apply Finset.sum_congr rfl;intro j _
@@ -82,43 +82,43 @@ lemma coeff_biPolyToDiffPoly {F:Type*} [CommRing F] (Φ:BiPoly (Polynomial F))
   apply Finset.sum_eq_zero;intro i _
   have hne:j≠b:=fun h=> hb (h ▸ hj)
   simp[hne]
-lemma biPolyToDiffPoly_ne_zero {F:Type*} [CommRing F] {Φ:BiPoly (Polynomial F)} (hΦ:Φ≠0):
-  biPolyToDiffPoly Φ≠0:=by
+lemma uAZ8 {F:Type*} [CommRing F] {Φ:BiPoly (Polynomial F)} (hΦ:Φ≠0):
+  ulR Φ≠0:=by
  intro h0
  apply hΦ
  apply Polynomial.ext;intro j
  apply Polynomial.ext;intro i
  have hm:=congrArg (fun p:DifferentialPolynomial (Polynomial F) 0=>
   p.coeff (Finsupp.single none i+Finsupp.single (some 0) j)) h0
- rw[coeff_biPolyToDiffPoly] at hm
+ rw[uAap] at hm
  simpa using hm
-lemma degreeOf_biPolyToDiffPoly_le {F:Type*} [CommRing F] (Φ:BiPoly (Polynomial F)):
-  (biPolyToDiffPoly Φ).degreeOf (some 0)≤Φ.natDegree:=by
+lemma uAcu {F:Type*} [CommRing F] (Φ:BiPoly (Polynomial F)):
+  (ulR Φ).degreeOf (some 0)≤Φ.natDegree:=by
  rw[MvPolynomial.degreeOf_eq_sup]
  apply Finset.sup_le
  intro m hm
- have hne:(biPolyToDiffPoly Φ).coeff m≠0:=MvPolynomial.mem_support_iff.mp hm
- rw[coeff_biPolyToDiffPoly] at hne
+ have hne:(ulR Φ).coeff m≠0:=MvPolynomial.mem_support_iff.mp hm
+ rw[uAap] at hne
  have hne_j:Φ.coeff (m (some 0))≠0:=fun h=> hne (by simp[h])
  exact le_natDegree_of_ne_zero hne_j
-lemma coeffNatDegreeLE_biPolyToDiffPoly {F:Type*} [CommRing F] (Φ:BiPoly (Polynomial F))
+lemma uAan {F:Type*} [CommRing F] (Φ:BiPoly (Polynomial F))
   {H:ℕ} (hH: ∀ j i,((Φ.coeff j).coeff i).natDegree≤H):
-  MvPolynomial.CoeffNatDegreeLE (biPolyToDiffPoly Φ) H:=by
+  MvPolynomial.CoeffNatDegreeLE (ulR Φ) H:=by
  intro m
- rw[coeff_biPolyToDiffPoly]
+ rw[uAap]
  exact hH (m (some 0)) (m none)
-theorem differentialSpecialization_biPolyToDiffPoly {F:Type*} [CommRing F]
+theorem uAc9 {F:Type*} [CommRing F]
   (Φ:BiPoly (Polynomial F)) (z:F) (P:Polynomial F):
-  differentialSpecialization (challengeSpecialization (biPolyToDiffPoly Φ) z) P =
-   (evalZBiPoly Φ z).eval P:=by
+  differentialSpecialization (challengeSpecialization (ulR Φ) z) P =
+   (uep Φ z).eval P:=by
  induction Φ using Polynomial.induction_on' with
  | add p q hp hq=>
-   have h1:biPolyToDiffPoly (p+q)=biPolyToDiffPoly p+biPolyToDiffPoly q:=map_add _ _ _
-   have h2:evalZBiPoly (p+q) z=evalZBiPoly p z+evalZBiPoly q z:=by
-    unfold evalZBiPoly;simp[Polynomial.map_add]
+   have h1:ulR (p+q)=ulR p+ulR q:=map_add _ _ _
+   have h2:uep (p+q) z=uep p z+uep q z:=by
+    unfold uep;simp[Polynomial.map_add]
    rw[h1,h2,Polynomial.eval_add]
    change differentialSpecializationHom P
-    (MvPolynomial.map (Polynomial.aeval z).toRingHom (biPolyToDiffPoly p+biPolyToDiffPoly q))=_
+    (MvPolynomial.map (Polynomial.aeval z).toRingHom (ulR p+ulR q))=_
    rw[map_add,map_add]
    exact congrArg₂ (· + ·) hp hq
  | monomial j a=>
@@ -127,28 +127,28 @@ theorem differentialSpecialization_biPolyToDiffPoly {F:Type*} [CommRing F]
      have h1:Polynomial.monomial j (r+s)=Polynomial.monomial j r+Polynomial.monomial j s:=
       map_add (Polynomial.monomial j) r s
      rw[h1]
-     have hm1:biPolyToDiffPoly (Polynomial.monomial j r+Polynomial.monomial j s) =
-       biPolyToDiffPoly (Polynomial.monomial j r)+biPolyToDiffPoly (Polynomial.monomial j s):=map_add _ _ _
-     have hm2:evalZBiPoly (Polynomial.monomial j r+Polynomial.monomial j s) z =
-       evalZBiPoly (Polynomial.monomial j r) z+evalZBiPoly (Polynomial.monomial j s) z:=by
-      unfold evalZBiPoly;simp[Polynomial.map_add]
+     have hm1:ulR (Polynomial.monomial j r+Polynomial.monomial j s) =
+       ulR (Polynomial.monomial j r)+ulR (Polynomial.monomial j s):=map_add _ _ _
+     have hm2:uep (Polynomial.monomial j r+Polynomial.monomial j s) z =
+       uep (Polynomial.monomial j r) z+uep (Polynomial.monomial j s) z:=by
+      unfold uep;simp[Polynomial.map_add]
      rw[hm1,hm2,Polynomial.eval_add]
      change differentialSpecializationHom P
       (MvPolynomial.map (Polynomial.aeval z).toRingHom
-       (biPolyToDiffPoly (Polynomial.monomial j r)+biPolyToDiffPoly (Polynomial.monomial j s)))=_
+       (ulR (Polynomial.monomial j r)+ulR (Polynomial.monomial j s)))=_
      rw[map_add,map_add]
      exact congrArg₂ (· + ·) hr hs
    | monomial i c=>
-     have hLHS:biPolyToDiffPoly (Polynomial.monomial j (Polynomial.monomial i c)) =
+     have hLHS:ulR (Polynomial.monomial j (Polynomial.monomial i c)) =
        MvPolynomial.C c*MvPolynomial.X none^i*MvPolynomial.X (some 0)^j:=by
-      unfold biPolyToDiffPoly
+      unfold ulR
       change Polynomial.eval₂ _ _ (Polynomial.monomial j (Polynomial.monomial i c))=_
       rw[Polynomial.eval₂_monomial]
       change Polynomial.eval₂ _ _ (Polynomial.monomial i c)*_=_
       rw[Polynomial.eval₂_monomial]
-     have hRHS:(evalZBiPoly (Polynomial.monomial j (Polynomial.monomial i c)) z).eval P =
+     have hRHS:(uep (Polynomial.monomial j (Polynomial.monomial i c)) z).eval P =
        (Polynomial.C (c.eval z)*Polynomial.X^i)*P^j:=by
-      unfold evalZBiPoly
+      unfold uep
       rw[Polynomial.map_monomial]
       change (Polynomial.monomial j (Polynomial.map (Polynomial.evalRingHom z) (Polynomial.monomial i c))).eval P=_
       rw[Polynomial.map_monomial,Polynomial.eval_monomial,
@@ -159,7 +159,7 @@ noncomputable abbrev SquaredCode:
   Set (Idx→Fin 2→Fin BinaryIRSProfile.interleaving→Fld):=
  Code.interleavedCodeSet (κ:=Fin 2)
   (BinaryIRSProfile.code:Set (Idx→Fin BinaryIRSProfile.interleaving→Fld))
-lemma nat_div_le_inv_pow {m q t:ℕ} (hm:0 < m) (hq:m*2^t≤q):
+lemma uCZQ {m q t:ℕ} (hm:0 < m) (hq:m*2^t≤q):
   (m:ENNReal)/(q:ENNReal)≤1/2^t:=by
  have hm0:(m:ENNReal)≠0:=by exact_mod_cast hm.ne'
  have hmtop:(m:ENNReal) ≠ ⊤ :=ENNReal.natCast_ne_top m
@@ -171,27 +171,27 @@ lemma nat_div_le_inv_pow {m q t:ℕ} (hm:0 < m) (hq:m*2^t≤q):
   _=(m:ENNReal)/((m:ENNReal)*2^t):=by rw[hcast]
   _=(m:ENNReal)*1/((m:ENNReal)*2^t):=by rw[mul_one]
   _=1/2^t:=ENNReal.mul_div_mul_left 1 (2^t) hm0 hmtop
-end B6401ListAndMCA
+end ukA
 end ProximityPrize.SubmissionBinaryLower
-namespace ProximityPrize.SubmissionBinaryLower.B6410Radius
+namespace ProximityPrize.SubmissionBinaryLower.uzr
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped NNReal
 set_option maxRecDepth 65536
 set_option exponentiation.threshold 14000
-abbrev numerator:ℕ:=79371903
+abbrev numerator:ℕ:=79392383
 abbrev denominator:ℕ:=268435456
-abbrev agreement:ℕ:=1477060
+abbrev agreement:ℕ:=1476900
 noncomputable abbrev radius:=claimedRadius numerator denominator
 theorem admissible:radius∈Set.Ioo (0:ℝ≥0) BinaryIRSProfile.minRelativeDistance:=by
  norm_num[radius,claimedRadius,BinaryIRSProfile.minRelativeDistance]
-theorem agreement_ge {n:ℕ} (h:(Fintype.card BinaryIRSProfile.Index:ℝ)*(1-(radius:ℝ))≤n):
+theorem uBTO {n:ℕ} (h:(Fintype.card BinaryIRSProfile.Index:ℝ)*(1-(radius:ℝ))≤n):
   agreement≤n:=by
  rw[BinaryIRSProfile.card_index] at h
- have h':(1477059:ℝ)<(2097152:ℝ)*(1-(radius:ℝ)):=by
+ have h':(1476899:ℝ)<(2097152:ℝ)*(1-(radius:ℝ)):=by
   norm_num[radius,claimedRadius]
  exact_mod_cast h'.trans_le h
 /-- Eliminate a common positive denominator before taking the last power. -/
-private theorem raise_score_ratio (x y a b t n : ℕ) (hb : 0 < b)
+private theorem uBCu (x y a b t n : ℕ) (hb : 0 < b)
     (h : x * b ≤ y * a) (k : a ^ n * t ≤ b ^ n) :
     x ^ n * t ≤ y ^ n := by
   have h₁ := Nat.pow_le_pow_left h n
@@ -203,22 +203,22 @@ private theorem raise_score_ratio (x y a b t n : ℕ) (hb : 0 < b)
     _ = y ^ n * (a ^ n * t) := Nat.mul_assoc _ _ _
     _ ≤ y ^ n * b ^ n := Nat.mul_le_mul_left _ k
 
-private theorem score_blocks (p q a b c d : ℕ) (hb : 0 < b) (hd : 0 < d)
+private theorem uDKW (p q a b c d : ℕ) (hb : 0 < b) (hd : 0 < d)
     (h : p ^ 16 * 2 ^ 8 * b ≤ q ^ 16 * a)
     (k : a ^ 25 * 2 ^ 2 * d ≤ b ^ 25 * c)
-    (l : c ^ 32 * 2 ^ 9 ≤ d ^ 32) :
-    p ^ 12800 * 2 ^ 6473 ≤ q ^ 12800 := by
-  have hk := raise_score_ratio (a ^ 25 * 2 ^ 2) (b ^ 25) c d (2 ^ 9) 32 hd k l
+    (l : c ^ 32 * 2 ^ 11 ≤ d ^ 32) :
+    p ^ 12800 * 2 ^ 6475 ≤ q ^ 12800 := by
+  have hk := uBCu (a ^ 25 * 2 ^ 2) (b ^ 25) c d (2 ^ 11) 32 hd k l
   rw [Nat.mul_pow, ← Nat.pow_mul, ← Nat.pow_mul, Nat.mul_assoc, ← Nat.pow_add, ← Nat.pow_mul] at hk
-  have hp := raise_score_ratio (p ^ 16 * 2 ^ 8) (q ^ 16) a b (2 ^ 73) 800 hb h hk
+  have hp := uBCu (p ^ 16 * 2 ^ 8) (q ^ 16) a b (2 ^ 75) 800 hb h hk
   rw [Nat.mul_pow, ← Nat.pow_mul, ← Nat.pow_mul, Nat.mul_assoc, ← Nat.pow_add, ← Nat.pow_mul] at hp
   exact hp
 
-private theorem integer_score:
-  (189063553:ℕ)^12800*2^6473≤(268435456:ℕ)^12800:=
-  score_blocks 189063553 268435456 536 571 65 79
+private theorem uCPG:
+  (189043073:ℕ)^12800*2^6475≤(268435456:ℕ)^12800:=
+  uDKW 189043073 268435456 937074678 1000000000 787798321 1000000000
     (by decide) (by decide) (by decide) (by decide) (by decide)
-private theorem score_from_nat {p q k:ℕ} (hq:0<q)
+private theorem uDKX {p q k:ℕ} (hq:0<q)
   (hbound:p^12800*2^k≤q^12800):
   ((p:ℝ≥0)/q)^128≤(2:ℝ≥0)^(-((k:ℝ)/100)):=by
  have hv:(0:ℝ≥0)<q:=by exact_mod_cast hq
@@ -228,41 +228,41 @@ private theorem score_from_nat {p q k:ℕ} (hq:0<q)
    NNReal.rpow_neg (2:ℝ≥0) (k:ℝ),NNReal.rpow_natCast,inv_eq_one_div,div_pow,
    div_le_div_iff₀ (pow_pos hv _) (pow_pos (by norm_num) _),one_mul]
  exact_mod_cast hbound
-theorem score:(1-radius)^BinaryIRSProfile.repetitions≤claimedError 6473:=by
+theorem score:(1-radius)^BinaryIRSProfile.repetitions≤claimedError 6475:=by
  have hsmall:radius≤1:=by
-  change (79371903:ℝ≥0)/268435456≤1
+  change (79392383:ℝ≥0)/268435456≤1
   rw[div_le_iff₀ (by positivity)]
   norm_num
- have hr:1-radius=(189063553:ℝ≥0)/268435456:=by
+ have hr:1-radius=(189043073:ℝ≥0)/268435456:=by
   apply NNReal.eq
   rw[NNReal.coe_sub hsmall]
   norm_num[radius,claimedRadius]
  rw[hr]
- exact score_from_nat (p:=189063553) (q:=268435456) (k:=6473) (by decide) integer_score
-end ProximityPrize.SubmissionBinaryLower.B6410Radius
-/-! The final protocol bridge at the 64.73-bit radius `79,371,903 / 2^28`,
+ exact uDKX (p:=189043073) (q:=268435456) (k:=6475) (by decide) uCPG
+end ProximityPrize.SubmissionBinaryLower.uzr
+/-! The final protocol bridge at the 64.74-bit radius `79,382,143 / 2^28`,
 following PR 694's scalar projection argument. The two hypotheses are the
-line exact-agreement bound and the scalar-list bound at `A = 1,477,060`. -/
-namespace ProximityPrize.SubmissionBinaryLower.B6410Protocol
+line exact-agreement bound and the scalar-list bound at `A = 1,476,980`. -/
+namespace ProximityPrize.SubmissionBinaryLower.uAnq
 open Polynomial MvPolynomial PolynomialDifferential ReedSolomon CoreDefinitions ProximityGap ToyProblem
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open B6401Params
-open B6401ListAndMCA
+open ubl
+open ukA
 open scoped BigOperators NNReal Polynomial
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 8192
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
-private abbrev A:ℕ:=B6410Radius.agreement
-private abbrev radNum:ℕ:=B6410Radius.numerator
-private abbrev radDen:ℕ:=B6410Radius.denominator
-private noncomputable abbrev radius:ℝ≥0:=B6410Radius.radius
+private abbrev A:ℕ:=uzr.agreement
+private abbrev radNum:ℕ:=uzr.numerator
+private abbrev radDen:ℕ:=uzr.denominator
+private noncomputable abbrev radius:ℝ≥0:=uzr.radius
 def ScalarListBound (L:ℕ):Prop:=
  ∀ (u:Idx→Fld) (T:Finset (Polynomial Fld)),
   (∀ p∈T,p.natDegree≤wY ∧
    A≤(Finset.univ.filter fun i:Idx=> p.eval (BinaryIRSProfile.domain i)=u i).card) →
   T.card≤L
-private lemma separate_polynomials {F ι α:Type*} [Field F] [Fintype F]
+private lemma uDKx {F ι α:Type*} [Field F] [Fintype F]
   [Fintype ι] [Nonempty ι] (T':Finset α) (P:α→ι→Polynomial F)
   (hsep: ∀ c1∈T',∀ c2∈T',c1≠c2 → ∃ ab:ι,P c1 ab≠P c2 ab)
   (hsmall:T'.card*(T'.card-1)<Fintype.card F):
@@ -356,7 +356,7 @@ private lemma separate_polynomials {F ι α:Type*} [Field F] [Fintype F]
  apply hw
  exact Finset.mem_biUnion.mpr ⟨(c1,c2),Finset.mem_filter.mpr ⟨Finset.mem_product.mpr ⟨hc1,hc2⟩,hne⟩,
   Finset.mem_filter.mpr ⟨Finset.mem_univ _,heq⟩⟩
-theorem lambda_squaredCode_le_of_scalarList {L:ℕ} (hScalar:ScalarListBound L)
+theorem uCR1 {L:ℕ} (hScalar:ScalarListBound L)
   (hLsmall:(L+1)*L<Fintype.card Fld):
   Code.Lambda SquaredCode (radius:ℝ)≤(L:ℕ∞):=by
  classical
@@ -401,7 +401,7 @@ theorem lambda_squaredCode_le_of_scalarList {L:ℕ} (hScalar:ScalarListBound L)
  have hsmall:T'.card*(T'.card-1)<Fintype.card Fld:=by
   rw[hT'card,Nat.succ_eq_add_one,Nat.add_sub_cancel];exact hLsmall
  have:Nonempty (Fin 2 × Fin BinaryIRSProfile.interleaving):=⟨(0,⟨0,by norm_num[BinaryIRSProfile.interleaving]⟩)⟩
- obtain ⟨w,hinj_comb⟩:=separate_polynomials T' P hsep hsmall
+ obtain ⟨w,hinj_comb⟩:=uDKx T' P hsep hsmall
  let u_w:Idx→Fld:=fun i=> ∑ ab:Fin 2 × Fin BinaryIRSProfile.interleaving,w ab*received i ab.1 ab.2
  let comb (c:Idx→Fin 2→Fin BinaryIRSProfile.interleaving→Fld):Polynomial Fld:=
   ∑ ab:Fin 2 × Fin BinaryIRSProfile.interleaving,Polynomial.C (w ab)*P c ab
@@ -421,16 +421,16 @@ theorem lambda_squaredCode_le_of_scalarList {L:ℕ} (hScalar:ScalarListBound L)
     have hsum:=Code.agree_add_hammingDist (u:=received) (v:=c)
     rw[BinaryIRSProfile.card_index] at hsum
     have hrad:((radius:ℝ≥0):ℝ)=(radNum:ℝ)/(radDen:ℝ):=by
-     simp[radius,B6410Radius.radius,claimedRadius,radNum,radDen]
+     simp[radius,uzr.radius,claimedRadius,radNum,radDen]
     rw[hrad] at hdist
     have hd_le:(hammingDist received c:ℝ)≤(N:ℝ)*((radNum:ℝ)/(radDen:ℝ)):=by
      rw[div_le_iff₀ (by norm_num)] at hdist
      rw[show ((2097152:ℕ):ℝ)=(N:ℝ) by norm_num[N],mul_comm] at hdist
      exact hdist
-    have hd_nat:hammingDist received c≤620092:=by
-     have:(N:ℝ)*((radNum:ℝ)/(radDen:ℝ))<620093:=by
+    have hd_nat:hammingDist received c≤620252:=by
+     have:(N:ℝ)*((radNum:ℝ)/(radDen:ℝ))<620253:=by
       norm_num[N,radNum,radDen]
-     have:hammingDist received c<620093:=by exact_mod_cast (lt_of_le_of_lt hd_le this)
+     have:hammingDist received c<620253:=by exact_mod_cast (lt_of_le_of_lt hd_le this)
      omega
     have hcard_ag:(Finset.univ.filter fun i:Idx=> c i=received i).card =
       2097152-hammingDist received c:=by
@@ -452,19 +452,19 @@ theorem lambda_squaredCode_le_of_scalarList {L:ℕ} (hScalar:ScalarListBound L)
    rw[Polynomial.eval_mul,Polynomial.eval_C,(hPspec c hcT' ab).2 i,hi]
  have hle:=hScalar u_w Qset hQok
  omega
-theorem protocolClaim6410_of_lineAndList {mcaCap listCap:ℕ}
+theorem uDAZ {mcaCap listCap:ℕ}
   (hpos:0 < mcaCap+listCap)
   (hbudget:mcaCap+listCap≤2^64)
   (hLine:LineExactAgreementBound BinaryIRSProfile.domain (wY+1) A (mcaCap:ℝ))
   (hList:ScalarListBound listCap):
-  ProtocolClaim 6473 radNum radDen where
- admissible:=B6410Radius.admissible
+  ProtocolClaim 6475 radNum radDen where
+ admissible:=uzr.admissible
  reduction:=by
   have hLsmall:(listCap+1)*listCap<Fintype.card Fld:=by
    rw[show Fintype.card Fld=2^(192:ℕ) from BF64.card_ext3]
    have hle:listCap≤2^64:=by omega
    nlinarith
-  have hthresh:A ≤ ⌈(Fintype.card Idx:ℝ)*(1-(radius:ℝ))⌉₊ :=B6410Radius.agreement_ge (Nat.le_ceil _)
+  have hthresh:A ≤ ⌈(Fintype.card Idx:ℝ)*(1-(radius:ℝ))⌉₊ :=uzr.uBTO (Nat.le_ceil _)
   have hmca:mcaError (AffineLineGenerator Fld) BinaryIRSProfile.code (radius:ℝ) ≤
     (mcaCap:ENNReal)/(Fintype.card Fld:ENNReal):=by
    calc
@@ -481,7 +481,7 @@ theorem protocolClaim6410_of_lineAndList {mcaCap listCap:ℕ}
       rw[ENNReal.ofReal_div_of_pos (by exact_mod_cast Fintype.card_pos),
        ENNReal.ofReal_natCast,ENNReal.ofReal_natCast]
   have hLambdaNat:(Code.Lambda SquaredCode (radius:ℝ)).toNat≤listCap:=
-   ENat.toNat_le_of_le_natCast (lambda_squaredCode_le_of_scalarList hList hLsmall)
+   ENat.toNat_le_of_le_natCast (uCR1 hList hLsmall)
   have hListE:
     ((Code.Lambda SquaredCode (radius:ℝ)).toNat:ENNReal)/(Fintype.card Fld:ENNReal) ≤
      (listCap:ENNReal)/(Fintype.card Fld:ENNReal):=
@@ -503,7 +503,7 @@ theorem protocolClaim6410_of_lineAndList {mcaCap listCap:ℕ}
     _=((mcaCap+listCap:ℕ):ENNReal)/(Fintype.card Fld:ENNReal):=by
        rw[← ENNReal.add_div];push_cast;rfl
     _≤(1:ENNReal)/2^(128:ℕ):=by
-       apply nat_div_le_inv_pow hpos
+       apply uCZQ hpos
        rw[show Fintype.card Fld=2^(192:ℕ) from BF64.card_ext3]
        calc
         (mcaCap+listCap)*2^128≤2^64*2^128:=Nat.mul_le_mul_right _ hbudget
@@ -515,4 +515,4 @@ theorem protocolClaim6410_of_lineAndList {mcaCap listCap:ℕ}
     BinaryIRSProfile.totalDimension BinaryIRSProfile.interleaving=BinaryIRSProfile.code:=rfl
   rw[ToyProblem.Impl.IRS.certifiedGammaError,hr,hc]
   exact hred
- score:=B6410Radius.score
+ score:=uzr.score

@@ -1,9 +1,9 @@
 import ProximityPrize.SubmissionBinaryLower.Price71
-set_option linter.all false
 set_option Elab.async false
-namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
+set_option linter.all false
+namespace ProximityPrize.SubmissionBinaryLower.ucl
 section
-open B6430Wall1R B6430Wall1R.Point39 BetaKernel.Table
+open ube ube.ubf BetaKernel.Table
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 6200
 set_option linter.unusedVariables false
@@ -11,18 +11,18 @@ set_option linter.unusedSimpArgs false
 structure Price72 (t n m v db dt du ix back:ℚ) (boost:ℚ:=0):Prop where
  span:150*db+230*dt+90*n+183*ix≤1640000
  few:n≤15000
- unit:db=0→dt=0→du=0→ix=0→342316128000-1100000*t-20000*back-1433000*n-1403000*m+1346750*v≤0 ∨ (n+m+v≤16500 ∧ 342316128000-1100000*t-20000*back-1433000*n-1403000*m+1346750*v+8000*(n+m+v)≤237000000+90*back ∧ 342316128000-1100000*t-20000*back-1433000*n-1403000*m+1346750*v+8000*(n+m+v)≤283000000)
+ unit:db=0→dt=0→du=0→ix=0→343612128000-1100000*t-20000*back-1433000*n-1403000*m+1346750*v≤0 ∨ (n+m+v≤16500 ∧ 343612128000-1100000*t-20000*back-1433000*n-1403000*m+1346750*v+8000*(n+m+v)≤237000000+90*back ∧ 343612128000-1100000*t-20000*back-1433000*n-1403000*m+1346750*v+8000*(n+m+v)≤283000000)
  work:∀j l g:ℚ,0≤ j → j≤dt → j≤m → 0≤ l → l≤n → 0≤ g → g≤db→
-   -341516128000+1100000*t+20000*(back+boost)+3863250*n+1413000*m-1336750*v-8000000*db-9680000*dt-1120000*du-8400000*ix-5519750*j-8100000*l+12000000*g≤0 →
-   (1387204070649856-4398279200*t-80038240*back-3046649318*n-5673928600*m+5315231162*v-7225152160*db-1284435840*dt+4478317440*du-6403059200*ix-17925441118*j-12200000000*l+20840000000*g<0 ∨
-    1286300809476992-4080424400*t-87101680*back-2577184851*n-2789394400*m+4978354149*v-7862777960*db-2103794880*dt+4167526080*du-6968134400*ix-19906763251*j-12200000000*l+20840000000*g<0 ∨
-    1387205366649856-4398279200*t-80038240*back-5478925358*n-5673928600*m+5315231162*v-7225152160*db-1284435840*dt+4478317440*du-6403059200*ix-17925546518*j-7600000000*l+20840000000*g<0 ∨
-    1202808589236608-3807119600*t-93175120*back-2173094689*n-3814346440*m+4687838271*v-8411034840*db-2808313920*dt+3900294720*du-7454009600*ix-17745870769*j-12200000000*l+20840000000*g<0 ∨
-    1112924046107264-3503538800*t-99921360*back-1729438377*n-2868127840*m+4375527543*v-9020027000*db-3590877760*dt+3603460160*du-7993708800*ix-17109353017*j-12200000000*l+20840000000*g<0 ∨
-    1316998209190016-4178553200*t-84921040*back-2717975113*n-4976208520*m+5074039447*v-7665929200*db-1850840640*dt+4263474240*du-6793683200*ix-18059411353*j-12200000000*l+20840000000*g<0 ∨
-    1129732028699520-3561182000*t-98640400*(back+boost)-1813420525*n-3047282880*m+4434357795*v-8904392360*db-3442286400*dt+3659822400*du-7891232000*ix-17253281205*j-12200000000*l+20840000000*g<0 ∨
-    1149687952809984-3629052800*t-97132160*(back+boost)+1369518808*n-3259896440*m+4505231208*v-9538319880*db-3267330560*dt+3726184960*du-7770572800*ix-17407055312*j-17968000000*l+27200000000*g<0) ∧
-   -1712859929350144+3601720800*t-80038240*back+8753350682*n+34526071400*m+12915231162*v-7225152160*db-6883288640*dt-3521682560*du+8003824000*ix-10525441118*j≤0
+   -342812128000+1100000*t+20000*(back+boost)+3863250*n+1413000*m-1336750*v-8000000*db-9680000*dt-1120000*du-8400000*ix-5519750*j-8100000*l+12000000*g≤0 →
+   (1392388070649856-4398279200*t-80038240*back-3046649318*n-5673928600*m+5315231162*v-7225152160*db-1284435840*dt+4478317440*du-6403059200*ix-17925441118*j-12200000000*l+20840000000*g<0 ∨
+    1290748809476992-4080424400*t-87101680*back-2577184851*n-2789394400*m+4978354149*v-7862777960*db-2103794880*dt+4167526080*du-6968134400*ix-19906763251*j-12200000000*l+20840000000*g<0 ∨
+    1392389366649856-4398279200*t-80038240*back-5478925358*n-5673928600*m+5315231162*v-7225152160*db-1284435840*dt+4478317440*du-6403059200*ix-17925546518*j-7600000000*l+20840000000*g<0 ∨
+    1206712589236608-3807119600*t-93175120*back-2173094689*n-3814346440*m+4687838271*v-8411034840*db-2808313920*dt+3900294720*du-7454009600*ix-17745870769*j-12200000000*l+20840000000*g<0 ∨
+    1116305806107264-3503538800*t-99921360*back-1729438377*n-2868127840*m+4375527543*v-9020027000*db-3590877760*dt+3603460160*du-7993708800*ix-17109353017*j-12200000000*l+20840000000*g<0 ∨
+    1321656129190016-4178553200*t-84921040*back-2717975113*n-4976208520*m+5074039447*v-7665929200*db-1850840640*dt+4263474240*du-6793683200*ix-18059411353*j-12200000000*l+20840000000*g<0 ∨
+    1133207228699520-3561182000*t-98640400*(back+boost)-1813420525*n-3047282880*m+4434357795*v-8904392360*db-3442286400*dt+3659822400*du-7891232000*ix-17253281205*j-12200000000*l+20840000000*g<0 ∨
+    1153277072809984-3629052800*t-97132160*(back+boost)+1369518808*n-3259896440*m+4505231208*v-9538319880*db-3267330560*dt+3726184960*du-7770572800*ix-17407055312*j-17968000000*l+27200000000*g<0) ∧
+   -1698485929350144+3601720800*t-80038240*back+8753350682*n+34526071400*m+12915231162*v-7225152160*db-6883288640*dt-3521682560*du+8003824000*ix-10525441118*j≤0
 
 
 theorem Price71.to72 {t n m v db dt du ix back : ℚ}
@@ -31,49 +31,29 @@ theorem Price71.to72 {t n m v db dt du ix back : ℚ}
  intro j l g jn jt jo ln lm gn gm f
  obtain ⟨a,b⟩ := h.work j l g jn jt jo ln lm gn gm (by simpa using f)
  refine ⟨?_,b⟩
- rcases a with u|u|u|u|u|u;exact .inl u;exact .inr (.inl u);exact .inr (.inr (.inl u));exact .inr (.inr (.inr (.inl u)));exact .inr (.inr (.inr (.inr (.inl u))));exact .inr (.inr (.inr (.inr (.inr (.inl u)))))
+ rcases a with u|u|u|u|u|u
+ ·exact .inl u
+ ·exact .inr (.inl u)
+ ·exact .inr (.inr (.inl u))
+ ·exact .inr (.inr (.inr (.inl u)))
+ ·exact .inr (.inr (.inr (.inr (.inl u))))
+ ·exact .inr (.inr (.inr (.inr (.inr (.inl u)))))
 
 theorem Price72.monoBack {t n m v db dt du ix back back' boost : ℚ}
     (hl : back ≤ back') (p : Price72 t n m v db dt du ix back boost) : Price72 t n m v db dt du ix back' boost := by
  refine ⟨p.span,p.few,?_,?_⟩
- ·intro a b c d
-  rcases p.unit a b c d with v|⟨sz,lo,hi⟩
-  ·left;linarith only[hl,v]
-  exact .inr ⟨sz,by linarith only[hl,lo],by linarith only[hl,hi]⟩
+ intro a b c d;rcases p.unit a b c d with v|⟨sz,lo,hi⟩;left;linarith only[hl,v];exact .inr ⟨sz,by linarith only[hl,lo],by linarith only[hl,hi]⟩
  intro j l g jn jt jo ln lm gn gm f
- obtain ⟨a,b⟩ := p.work j l g jn jt jo ln lm gn gm (by linarith only[f,hl])
- refine ⟨?_,by linarith only[b,hl]⟩
- rcases a with u|u|u|u|u|u|u|u
- ·left;linarith only[u,hl]
- ·right;left;linarith only[u,hl]
- ·right;right;left;linarith only[u,hl]
- ·right;right;right;left;linarith only[u,hl]
- ·right;right;right;right;left;linarith only[u,hl]
- ·right;right;right;right;right;left;linarith only[u,hl]
- ·right;right;right;right;right;right;left;linarith only[u,hl]
- ·right;right;right;right;right;right;right;linarith only[u,hl]
+ obtain ⟨a,b⟩ := p.work j l g jn jt jo ln lm gn gm (by linarith only[f,hl]);refine ⟨?_,by linarith only[b,hl]⟩;rcases a with u|u|u|u|u|u|u|u;left;linarith only[u,hl];right;left;linarith only[u,hl];right;right;left;linarith only[u,hl];right;right;right;left;linarith only[u,hl];right;right;right;right;left;linarith only[u,hl];right;right;right;right;right;left;linarith only[u,hl];right;right;right;right;right;right;left;linarith only[u,hl];right;right;right;right;right;right;right;linarith only[u,hl]
 
-theorem Price72.boost72 {t n m v db dt du ix back boost : ℚ}
+theorem Price72.uAZ9 {t n m v db dt du ix back boost : ℚ}
     (hl : 0 ≤ boost) (p : Price72 t n m v db dt du ix back) : Price72 t n m v db dt du ix back boost := by
  refine ⟨p.span,p.few,?_,?_⟩
- ·intro a b c d
-  rcases p.unit a b c d with v|⟨sz,lo,hi⟩
-  ·left;linarith only[hl,v]
-  exact .inr ⟨sz,by linarith only[hl,lo],by linarith only[hl,hi]⟩
+ intro a b c d;rcases p.unit a b c d with v|⟨sz,lo,hi⟩;left;linarith only[hl,v];exact .inr ⟨sz,by linarith only[hl,lo],by linarith only[hl,hi]⟩
  intro j l g jn jt jo ln lm gn gm f
- obtain ⟨a,b⟩ := p.work j l g jn jt jo ln lm gn gm (by linarith only[f,hl])
- refine ⟨?_,by linarith only[b,hl]⟩
- rcases a with u|u|u|u|u|u|u|u
- ·left;linarith only[u,hl]
- ·right;left;linarith only[u,hl]
- ·right;right;left;linarith only[u,hl]
- ·right;right;right;left;linarith only[u,hl]
- ·right;right;right;right;left;linarith only[u,hl]
- ·right;right;right;right;right;left;linarith only[u,hl]
- ·right;right;right;right;right;right;left;linarith only[u,hl]
- ·right;right;right;right;right;right;right;linarith only[u,hl]
+ obtain ⟨a,b⟩ := p.work j l g jn jt jo ln lm gn gm (by linarith only[f,hl]);refine ⟨?_,by linarith only[b,hl]⟩;rcases a with u|u|u|u|u|u|u|u;left;linarith only[u,hl];right;left;linarith only[u,hl];right;right;left;linarith only[u,hl];right;right;right;left;linarith only[u,hl];right;right;right;right;left;linarith only[u,hl];right;right;right;right;right;left;linarith only[u,hl];right;right;right;right;right;right;left;linarith only[u,hl];right;right;right;right;right;right;right;linarith only[u,hl]
 
-private theorem corner72 {n db c : ℚ}
+private theorem uBhw {n db c : ℚ}
  (feas : ∃ l g : ℚ, 0 ≤ l ∧ l ≤ n ∧ 0 ≤ g ∧ g ≤ db ∧ c-8100000*l+12000000*g ≤ 0) :
  ∃ L G : ℚ, 0 ≤ L ∧ L ≤ n ∧ 0 ≤ G ∧ G ≤ db ∧ c-8100000*L+12000000*G ≤ 0 ∧
  ∀ l g : ℚ, 0 ≤ l → l ≤ n → g ≤ db → c-8100000*l+12000000*g ≤ 0 →
@@ -93,7 +73,7 @@ private theorem corner72 {n db c : ℚ}
     g ≤ G ∧ 8100000*L+12000000*g ≤ 8100000*l+12000000*G := by
    have gg : g ≤ G := le_min hg (by linarith only[f,hm])
    refine ⟨gg,?_⟩
-   rcases le_total 0 ((c+12000000*G)/8100000) with h|h
+   obtain h|h:=le_total 0 ((c+12000000*G)/8100000)
    ·rw [show L = _ from max_eq_right h]
     linarith only[f]
    rw [show L = _ from max_eq_left h]
@@ -102,71 +82,51 @@ private theorem corner72 {n db c : ℚ}
  obtain ⟨l,g,hl,hm,h0,hg,f⟩ := feas
  exact False.elim (h ⟨hl.trans hm,h0.trans hg,by linarith only[f,hm,h0]⟩)
 
-theorem Price72.fixed72 {t n m v db dt du ix back boost : ℚ}
+theorem Price72.uCDv {t n m v db dt du ix back boost : ℚ}
  (p : Price72 t n m v db dt du ix back boost) (j : ℚ)
  (jn : 0 ≤ j) (jt : j ≤ dt) (jo : j ≤ m) :
  (∀ l g : ℚ, 0 ≤ l → l ≤ n → 0 ≤ g → g ≤ db →
-   -341516128000+1100000*t+20000*(back+boost)+3863250*n+1413000*m-1336750*v-8000000*db-9680000*dt-1120000*du-8400000*ix-5519750*j-8100000*l+12000000*g≤0 →
-   1387204070649856-4398279200*t-80038240*back-3046649318*n-5673928600*m+5315231162*v-7225152160*db-1284435840*dt+4478317440*du-6403059200*ix-17925441118*j-12200000000*l+20840000000*g<0) ∨
+   -342812128000+1100000*t+20000*(back+boost)+3863250*n+1413000*m-1336750*v-8000000*db-9680000*dt-1120000*du-8400000*ix-5519750*j-8100000*l+12000000*g≤0 →
+   1392388070649856-4398279200*t-80038240*back-3046649318*n-5673928600*m+5315231162*v-7225152160*db-1284435840*dt+4478317440*du-6403059200*ix-17925441118*j-12200000000*l+20840000000*g<0) ∨
  (∀ l g : ℚ, 0 ≤ l → l ≤ n → 0 ≤ g → g ≤ db →
-   -341516128000+1100000*t+20000*(back+boost)+3863250*n+1413000*m-1336750*v-8000000*db-9680000*dt-1120000*du-8400000*ix-5519750*j-8100000*l+12000000*g≤0 →
-   1286300809476992-4080424400*t-87101680*back-2577184851*n-2789394400*m+4978354149*v-7862777960*db-2103794880*dt+4167526080*du-6968134400*ix-19906763251*j-12200000000*l+20840000000*g<0) ∨
+   -342812128000+1100000*t+20000*(back+boost)+3863250*n+1413000*m-1336750*v-8000000*db-9680000*dt-1120000*du-8400000*ix-5519750*j-8100000*l+12000000*g≤0 →
+   1290748809476992-4080424400*t-87101680*back-2577184851*n-2789394400*m+4978354149*v-7862777960*db-2103794880*dt+4167526080*du-6968134400*ix-19906763251*j-12200000000*l+20840000000*g<0) ∨
  (∀ l g : ℚ, 0 ≤ l → l ≤ n → 0 ≤ g → g ≤ db →
-   -341516128000+1100000*t+20000*(back+boost)+3863250*n+1413000*m-1336750*v-8000000*db-9680000*dt-1120000*du-8400000*ix-5519750*j-8100000*l+12000000*g≤0 →
-   1387205366649856-4398279200*t-80038240*back-5478925358*n-5673928600*m+5315231162*v-7225152160*db-1284435840*dt+4478317440*du-6403059200*ix-17925546518*j-7600000000*l+20840000000*g<0) ∨
+   -342812128000+1100000*t+20000*(back+boost)+3863250*n+1413000*m-1336750*v-8000000*db-9680000*dt-1120000*du-8400000*ix-5519750*j-8100000*l+12000000*g≤0 →
+   1392389366649856-4398279200*t-80038240*back-5478925358*n-5673928600*m+5315231162*v-7225152160*db-1284435840*dt+4478317440*du-6403059200*ix-17925546518*j-7600000000*l+20840000000*g<0) ∨
  (∀ l g : ℚ, 0 ≤ l → l ≤ n → 0 ≤ g → g ≤ db →
-   -341516128000+1100000*t+20000*(back+boost)+3863250*n+1413000*m-1336750*v-8000000*db-9680000*dt-1120000*du-8400000*ix-5519750*j-8100000*l+12000000*g≤0 →
-   1202808589236608-3807119600*t-93175120*back-2173094689*n-3814346440*m+4687838271*v-8411034840*db-2808313920*dt+3900294720*du-7454009600*ix-17745870769*j-12200000000*l+20840000000*g<0) ∨
+   -342812128000+1100000*t+20000*(back+boost)+3863250*n+1413000*m-1336750*v-8000000*db-9680000*dt-1120000*du-8400000*ix-5519750*j-8100000*l+12000000*g≤0 →
+   1206712589236608-3807119600*t-93175120*back-2173094689*n-3814346440*m+4687838271*v-8411034840*db-2808313920*dt+3900294720*du-7454009600*ix-17745870769*j-12200000000*l+20840000000*g<0) ∨
  (∀ l g : ℚ, 0 ≤ l → l ≤ n → 0 ≤ g → g ≤ db →
-   -341516128000+1100000*t+20000*(back+boost)+3863250*n+1413000*m-1336750*v-8000000*db-9680000*dt-1120000*du-8400000*ix-5519750*j-8100000*l+12000000*g≤0 →
-   1112924046107264-3503538800*t-99921360*back-1729438377*n-2868127840*m+4375527543*v-9020027000*db-3590877760*dt+3603460160*du-7993708800*ix-17109353017*j-12200000000*l+20840000000*g<0) ∨
+   -342812128000+1100000*t+20000*(back+boost)+3863250*n+1413000*m-1336750*v-8000000*db-9680000*dt-1120000*du-8400000*ix-5519750*j-8100000*l+12000000*g≤0 →
+   1116305806107264-3503538800*t-99921360*back-1729438377*n-2868127840*m+4375527543*v-9020027000*db-3590877760*dt+3603460160*du-7993708800*ix-17109353017*j-12200000000*l+20840000000*g<0) ∨
  (∀ l g : ℚ, 0 ≤ l → l ≤ n → 0 ≤ g → g ≤ db →
-   -341516128000+1100000*t+20000*(back+boost)+3863250*n+1413000*m-1336750*v-8000000*db-9680000*dt-1120000*du-8400000*ix-5519750*j-8100000*l+12000000*g≤0 →
-   1316998209190016-4178553200*t-84921040*back-2717975113*n-4976208520*m+5074039447*v-7665929200*db-1850840640*dt+4263474240*du-6793683200*ix-18059411353*j-12200000000*l+20840000000*g<0) ∨
+   -342812128000+1100000*t+20000*(back+boost)+3863250*n+1413000*m-1336750*v-8000000*db-9680000*dt-1120000*du-8400000*ix-5519750*j-8100000*l+12000000*g≤0 →
+   1321656129190016-4178553200*t-84921040*back-2717975113*n-4976208520*m+5074039447*v-7665929200*db-1850840640*dt+4263474240*du-6793683200*ix-18059411353*j-12200000000*l+20840000000*g<0) ∨
  (∀ l g : ℚ, 0 ≤ l → l ≤ n → 0 ≤ g → g ≤ db →
-   -341516128000+1100000*t+20000*(back+boost)+3863250*n+1413000*m-1336750*v-8000000*db-9680000*dt-1120000*du-8400000*ix-5519750*j-8100000*l+12000000*g≤0 →
-   1129732028699520-3561182000*t-98640400*(back+boost)-1813420525*n-3047282880*m+4434357795*v-8904392360*db-3442286400*dt+3659822400*du-7891232000*ix-17253281205*j-12200000000*l+20840000000*g<0) ∨
+   -342812128000+1100000*t+20000*(back+boost)+3863250*n+1413000*m-1336750*v-8000000*db-9680000*dt-1120000*du-8400000*ix-5519750*j-8100000*l+12000000*g≤0 →
+   1133207228699520-3561182000*t-98640400*(back+boost)-1813420525*n-3047282880*m+4434357795*v-8904392360*db-3442286400*dt+3659822400*du-7891232000*ix-17253281205*j-12200000000*l+20840000000*g<0) ∨
  (∀ l g : ℚ, 0 ≤ l → l ≤ n → 0 ≤ g → g ≤ db →
-   -341516128000+1100000*t+20000*(back+boost)+3863250*n+1413000*m-1336750*v-8000000*db-9680000*dt-1120000*du-8400000*ix-5519750*j-8100000*l+12000000*g≤0 →
-   1149687952809984-3629052800*t-97132160*(back+boost)+1369518808*n-3259896440*m+4505231208*v-9538319880*db-3267330560*dt+3726184960*du-7770572800*ix-17407055312*j-17968000000*l+27200000000*g<0) := by
- let c : ℚ := -341516128000+1100000*t+20000*(back+boost)+3863250*n+1413000*m-1336750*v-8000000*db-9680000*dt-1120000*du-8400000*ix-5519750*j
- by_cases h : ∃ l g : ℚ, 0 ≤ l ∧ l ≤ n ∧ 0 ≤ g ∧ g ≤ db ∧ c-8100000*l+12000000*g ≤ 0
- ·obtain ⟨L,G,ln,lm,gn,gm,e,best⟩:=corner72 h
-  rcases (p.work j L G jn jt jo ln lm gn gm e).1 with q|q|q|q|q|q|q|q
-  ·left
-   intro l g hl hm _ hg f
-   obtain ⟨x,y⟩:=best l g hl hm hg f
-   linarith only[q,x,y]
-  ·right;left
-   intro l g hl hm _ hg f
-   obtain ⟨x,y⟩:=best l g hl hm hg f
-   linarith only[q,x,y]
-  ·right;right;left
-   intro l g hl hm _ hg f
-   obtain ⟨x,y⟩:=best l g hl hm hg f
-   linarith only[q,x,y]
-  ·right;right;right;left
-   intro l g hl hm _ hg f
-   obtain ⟨x,y⟩:=best l g hl hm hg f
-   linarith only[q,x,y]
-  ·right;right;right;right;left
-   intro l g hl hm _ hg f
-   obtain ⟨x,y⟩:=best l g hl hm hg f
-   linarith only[q,x,y]
-  ·right;right;right;right;right;left
-   intro l g hl hm _ hg f
-   obtain ⟨x,y⟩:=best l g hl hm hg f
-   linarith only[q,x,y]
-  ·right;right;right;right;right;right;left
-   intro l g hl hm _ hg f
-   obtain ⟨x,y⟩:=best l g hl hm hg f
-   linarith only[q,x,y]
-  ·right;right;right;right;right;right;right
-   intro l g hl hm _ hg f
-   obtain ⟨x,y⟩:=best l g hl hm hg f
-   linarith only[q,x,y]
- left
- intro l g hl hm hn hg f
- exact False.elim (h ⟨l,g,hl,hm,hn,hg,f⟩)
+   -342812128000+1100000*t+20000*(back+boost)+3863250*n+1413000*m-1336750*v-8000000*db-9680000*dt-1120000*du-8400000*ix-5519750*j-8100000*l+12000000*g≤0 →
+   1153277072809984-3629052800*t-97132160*(back+boost)+1369518808*n-3259896440*m+4505231208*v-9538319880*db-3267330560*dt+3726184960*du-7770572800*ix-17407055312*j-17968000000*l+27200000000*g<0) := by
+ let c : ℚ := -342812128000+1100000*t+20000*(back+boost)+3863250*n+1413000*m-1336750*v-8000000*db-9680000*dt-1120000*du-8400000*ix-5519750*j;by_cases h : ∃ l g : ℚ, 0 ≤ l ∧ l ≤ n ∧ 0 ≤ g ∧ g ≤ db ∧ c-8100000*l+12000000*g ≤ 0
+ obtain ⟨L,G,ln,lm,gn,gm,e,best⟩:=uBhw h;rcases (p.work j L G jn jt jo ln lm gn gm e).1 with q|q|q|q|q|q|q|q;left
+ intro l g hl hm _ hg f
+ obtain ⟨x,y⟩:=best l g hl hm hg f;linarith only[q,x,y];right;left
+ intro l g hl hm _ hg f
+ obtain ⟨x,y⟩:=best l g hl hm hg f;linarith only[q,x,y];right;right;left
+ intro l g hl hm _ hg f
+ obtain ⟨x,y⟩:=best l g hl hm hg f;linarith only[q,x,y];right;right;right;left
+ intro l g hl hm _ hg f
+ obtain ⟨x,y⟩:=best l g hl hm hg f;linarith only[q,x,y];right;right;right;right;left
+ intro l g hl hm _ hg f
+ obtain ⟨x,y⟩:=best l g hl hm hg f;linarith only[q,x,y];right;right;right;right;right;left
+ intro l g hl hm _ hg f
+ obtain ⟨x,y⟩:=best l g hl hm hg f;linarith only[q,x,y];right;right;right;right;right;right;left
+ intro l g hl hm _ hg f
+ obtain ⟨x,y⟩:=best l g hl hm hg f;linarith only[q,x,y];right;right;right;right;right;right;right
+ intro l g hl hm _ hg f
+ obtain ⟨x,y⟩:=best l g hl hm hg f;linarith only[q,x,y];left
+ intro l g hl hm hn hg f;exact False.elim (h ⟨l,g,hl,hm,hn,hg,f⟩)
 end
-end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
+end ProximityPrize.SubmissionBinaryLower.ucl

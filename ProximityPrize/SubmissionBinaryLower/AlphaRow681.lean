@@ -1,16 +1,16 @@
-import ProximityPrize.SubmissionBinaryLower.AlphaFrame68
+import ProximityPrize.SubmissionBinaryLower.AlphaScalar684
 import Mathlib.Tactic.IntervalCases
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 section
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
+namespace ProximityPrize.SubmissionBinaryLower.ubQ.ucs
 section
 set_option maxHeartbeats 5600000
 set_option maxRecDepth 6500
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b:ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
 set_option maxHeartbeats 6500000 in
-theorem cutProduct37 (p:Rows) (bs:0  ≤  b∧b  ≤  i)
+theorem uBkH (p:Rows) (bs:0  ≤  b∧b  ≤  i)
   (g0:0  ≤  g) (gg:g=G) (yy:y=j)
   (at_node:e=1 → y=(if 0<g then 1 else 0)∧j=(if 0<G then 1 else 0))
   (rel:l  ≤  2*Z-o) (par:l%2=y) (z0:0  ≤  Z)

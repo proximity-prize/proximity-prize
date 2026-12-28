@@ -1,9 +1,9 @@
 import ProximityPrize.SubmissionBinaryLower.ProbeGrid72
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 5800
-namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.Probe72
+namespace ProximityPrize.SubmissionBinaryLower.ucG.umB
 open Polynomial
 open scoped Classical BigOperators
 noncomputable section
@@ -83,4 +83,4 @@ theorem smallLayer (f:Frame S P D h l p) (hd:h.natDegree=D)
   rw[top]
   exact rank _ _ (leadingCoeff_ne_zero.mpr f.en)
 end
-end ProximityPrize.SubmissionBinaryLower.B6444Jet.Probe72
+end ProximityPrize.SubmissionBinaryLower.ucG.umB

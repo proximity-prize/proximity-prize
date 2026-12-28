@@ -1,7 +1,7 @@
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 /-! Reflexive Farkas certificates for linear integer arithmetic (speed only).
 
 A `linarith only [h₁, …, hₙ]` leaf over `ℤ` is replaced by a plain term `FQ.fN k i h₁ … hₙ`.
@@ -98,8 +98,8 @@ section Sound
 
 /-! Unfolding equations of the recursor-defined functions (all by `rfl`). -/
 theorem get_nil (i : Nat) : get [] i = 0 := rfl
-theorem get_cons_zero (x : Int) (l : List Int) : get (x :: l) 0 = x := rfl
-theorem get_cons_succ (x : Int) (l : List Int) (i : Nat) : get (x :: l) (i + 1) = get l i := rfl
+theorem uCId (x : Int) (l : List Int) : get (x :: l) 0 = x := rfl
+theorem uCIc (x : Int) (l : List Int) (i : Nat) : get (x :: l) (i + 1) = get l i := rfl
 
 variable (env : List Int)
 theorem den_v (i : Nat) : den env (.v i) = get env i := rfl
@@ -111,9 +111,6 @@ theorem den_mulr (a : E) (c : Int) : den env (.mulr a c) = den env a * c := rfl
 theorem den_neg (a : E) : den env (.neg a) = -den env a := rfl
 
 theorem isub (a b : Int) : Int.sub a b = a - b := rfl
-theorem iadd (a b : Int) : Int.add a b = a + b := rfl
-theorem imul (a b : Int) : Int.mul a b = a * b := rfl
-theorem ineg (a : Int) : Int.neg a = -a := rfl
 
 theorem ev_eq_den : ∀ e : E, ev env e = den env e
   | .v i => rfl
@@ -172,11 +169,11 @@ theorem dot_scaleL (c : Int) : ∀ (xs env : List Int), dot (scaleL c xs) env = 
   | x :: xs, [] => by simp [scaleL, dot]
   | x :: xs, e :: es => by simp only [scaleL, dot, dot_scaleL c xs es]; ring
 
-theorem get_eq_dot_unitL : ∀ (i : Nat) (env : List Int), dot (unitL i) env = get env i
+theorem uAwO : ∀ (i : Nat) (env : List Int), dot (unitL i) env = get env i
   | 0, [] => rfl
-  | 0, e :: es => by simp [unitL, dot, get_cons_zero]
+  | 0, e :: es => by simp [unitL, dot, uCId]
   | n + 1, [] => by simp [unitL, dot, get_nil]
-  | n + 1, e :: es => by simp [unitL, dot, get_cons_succ, get_eq_dot_unitL n es]
+  | n + 1, e :: es => by simp [unitL, dot, uCIc, uAwO n es]
 
 def lin : E → List Int
   | .v i => unitL (i + 1)
@@ -189,7 +186,7 @@ def lin : E → List Int
 
 theorem den_eq_lin : ∀ a : E, den env a = dot (lin a) (1 :: env)
   | .v i => by
-    rw [den_v, lin, get_eq_dot_unitL]; rfl
+    rw [den_v, lin, uAwO]; rfl
   | .k c => by simp [den_k, lin, dot]
   | .add a b => by rw [den_add, lin, dot_addL, den_eq_lin a, den_eq_lin b]
   | .sub a b => by
@@ -327,8 +324,8 @@ def combL : List R → List Int → List Int
   | _, _ => []
 
 theorem run_nil (ws : List Int) : run env [] ws = (0, 0, true) := rfl
-theorem run_cons_nil (r : R) (rs : List R) : run env (r :: rs) [] = (0, 0, true) := rfl
-theorem run_cons_cons (r : R) (rs : List R) (w : Int) (ws : List Int) :
+theorem uDJ0 (r : R) (rs : List R) : run env (r :: rs) [] = (0, 0, true) := rfl
+theorem uAHt (r : R) (rs : List R) (w : Int) (ws : List Int) :
     run env (r :: rs) (w :: ws) =
       (Int.add (run env rs ws).1 (Int.mul w (val env r)),
         Nat.add (run env rs ws).2.1 (Nat.mul w.natAbs (rn r)),
@@ -336,24 +333,24 @@ theorem run_cons_cons (r : R) (rs : List R) (w : Int) (ws : List Int) :
 
 theorem run_fst : ∀ (rs : List R) (ws : List Int), (run env rs ws).1 = dot (combL rs ws) (1 :: env)
   | [], ws => by rw [run_nil]; cases ws <;> simp [combL, dot]
-  | r :: rs, [] => by rw [run_cons_nil]; simp [combL, dot]
+  | r :: rs, [] => by rw [uDJ0]; simp [combL, dot]
   | r :: rs, w :: ws => by
-    rw [run_cons_cons, combL, dot_addL, dot_scaleL, ← run_fst rs ws, ← val_eq]; rfl
+    rw [uAHt, combL, dot_addL, dot_scaleL, ← run_fst rs ws, ← val_eq]; rfl
 
 theorem run_bnd : ∀ (rs : List R) (ws : List Int), bnd (run env rs ws).2.1 (combL rs ws)
   | [], ws => by cases ws <;> simp [combL, bnd]
   | r :: rs, [] => by simp [combL, bnd]
   | r :: rs, w :: ws => by
-    rw [run_cons_cons, combL]
+    rw [uAHt, combL]
     exact bnd_addL (run_bnd rs ws) (bnd_scaleL w (bnd_nfL r))
 
-theorem run_bnd_indep (env' : List Int) : ∀ (rs : List R) (ws : List Int),
+theorem uDJz (env' : List Int) : ∀ (rs : List R) (ws : List Int),
     (run env rs ws).2 = (run env' rs ws).2
   | [], ws => rfl
   | r :: rs, [] => rfl
   | r :: rs, w :: ws => by
-    rw [run_cons_cons, run_cons_cons]
-    have := run_bnd_indep env' rs ws
+    rw [uAHt, uAHt]
+    have := uDJz env' rs ws
     simp only [Prod.ext_iff] at this
     simp [this.1, this.2]
 
@@ -365,7 +362,7 @@ theorem run_nonneg (envB : List Int) : ∀ (rs : List R) (ws : List Int), All en
   | r :: rs, [], _, _ => by simp [combL, dot]
   | r :: rs, w :: ws, h, hok => by
     rw [All_cons] at h
-    rw [run_cons_cons] at hok
+    rw [uAHt] at hok
     simp only [Bool.and_eq_true, Bool.or_eq_true, decide_eq_true_eq] at hok
     have ih := run_nonneg envB rs ws h.2 hok.2
     have hv := val_nonneg env r h.1
@@ -379,7 +376,6 @@ def geoL (B : Int) : Nat → Int → List Int
   | 0, _ => []
   | n + 1, p => p :: geoL B n (p * B)
 
-theorem isGeo_nil (B p : Int) : isGeo B p [] = true := rfl
 theorem isGeo_cons (B p x : Int) (l : List Int) :
     isGeo B p (x :: l) = (decide (x = p) && isGeo B (Int.mul p B) l) := rfl
 
@@ -392,14 +388,14 @@ theorem isGeo_eq (B : Int) : ∀ (l : List Int) (p : Int), isGeo B p l = true �
     rw [List.length_cons, geoL, h.1]
     exact congrArg (List.cons p) ih
 
-theorem dot_geoL_mul (B : Int) : ∀ (n : Nat) (g : List Int) (p q : Int),
+theorem uAdr (B : Int) : ∀ (n : Nat) (g : List Int) (p q : Int),
     dot g (geoL B n (p * q)) = p * dot g (geoL B n q)
   | 0, g, p, q => by cases g <;> simp [geoL, dot]
   | n + 1, [], p, q => by simp [geoL, dot]
   | n + 1, x :: g, p, q => by
-    rw [geoL, geoL, dot, dot, mul_assoc, dot_geoL_mul B n g p (q * B)]; ring
+    rw [geoL, geoL, dot, dot, mul_assoc, uAdr B n g p (q * B)]; ring
 
-theorem zero_of_small (B h a : Int) (M : Nat) (hB : 2 * (M : Int) < B) (ha : a.natAbs ≤ M)
+theorem uBQb (B h a : Int) (M : Nat) (hB : 2 * (M : Int) < B) (ha : a.natAbs ≤ M)
     (hs : (a + B * h).natAbs ≤ M) : h = 0 := by
   rcases lt_trichotomy h 0 with hl | he | hg
   · have : B * h ≤ -B := by nlinarith
@@ -408,7 +404,7 @@ theorem zero_of_small (B h a : Int) (M : Nat) (hB : 2 * (M : Int) < B) (ha : a.n
   · have : B ≤ B * h := by nlinarith
     omega
 
-theorem dot_zero_of_horner (B : Int) (M : Nat) (hB : 2 * (M : Int) < B) :
+theorem uAtz (B : Int) (M : Nat) (hB : 2 * (M : Int) < B) :
     ∀ (n : Nat) (g : List Int), bnd M g → dot g (geoL B n 1) = 0 →
       ∀ e : List Int, e.length = n → dot g e = 0
   | 0, g, _, _, e, he => by
@@ -416,15 +412,15 @@ theorem dot_zero_of_horner (B : Int) (M : Nat) (hB : 2 * (M : Int) < B) :
   | n + 1, [], _, _, e, _ => by cases e <;> rfl
   | n + 1, a :: g, hb, h0, e, he => by
     rw [bnd_cons] at hb
-    rw [geoL, dot, mul_one, show (1 : Int) * B = B * 1 by ring, dot_geoL_mul] at h0
-    have hz := zero_of_small B (dot g (geoL B n 1)) a M hB hb.1 (by rw [h0]; simp)
+    rw [geoL, dot, mul_one, show (1 : Int) * B = B * 1 by ring, uAdr] at h0
+    have hz := uBQb B (dot g (geoL B n 1)) a M hB hb.1 (by rw [h0]; simp)
     rw [hz] at h0
     have ha : a = 0 := by simpa using h0
     cases e with
     | nil => simp at he
     | cons x e =>
       simp only [List.length_cons, Nat.add_right_cancel_iff] at he
-      rw [dot, ha, dot_zero_of_horner B M hB n g hb.2 hz e he]; simp
+      rw [dot, ha, uAtz B M hB n g hb.2 hz e he]; simp
 
 theorem fin_eq (B V : Int) (m : Nat) (ok : Bool) :
     fin B (V, m, ok) = (ok && decide (V < 0) && decide (Int.neg V ≤ (m : Int)) && decide (2 * (m : Int) < B)) :=
@@ -458,48 +454,23 @@ theorem refuteB (env envB : List Int) (B : Int) (rs : List R) (ws : List Int) (h
   | cons c g =>
     rw [bnd_cons] at hM
     have hV' : V = c + dot g envB := by rw [hV, dot, mul_one]
-    have hmul := dot_geoL_mul B envB.length g B 1
+    have hmul := uAdr B envB.length g B 1
     rw [mul_one] at hmul
     have hgB : dot g envB = B * dot g (geoL B envB.length 1) := by
       rw [← hmul]; exact congrArg (dot g) hgeo'
     rw [hgB] at hV'
-    have hz := zero_of_small B (dot g (geoL B envB.length 1)) c m hB hM.1 (by rw [← hV']; omega)
-    have hzero := dot_zero_of_horner B m hB envB.length g hM.2 hz env hlen
+    have hz := uBQb B (dot g (geoL B envB.length 1)) c m hB hM.1 (by rw [← hV']; omega)
+    have hzero := uAtz B m hB envB.length g hM.2 hz env hlen
     rw [dot, mul_one, hzero, add_zero] at h0
     rw [hz, mul_zero, add_zero] at hV'
     omega
 
-theorem prove_le (env envB : List Int) (B : Int) (a b : E) (rs : List R) (ws : List Int)
-    (h : All env rs) (hlen : env.length = envB.length)
-    (hc : checkB envB B (.lt b a :: rs) ws = true) : den env a ≤ den env b := by
-  by_contra hn
-  exact refuteB env envB B (.lt b a :: rs) ws ⟨by simp only [rden]; omega, h⟩ hlen hc
 
-theorem prove_lt (env envB : List Int) (B : Int) (a b : E) (rs : List R) (ws : List Int)
-    (h : All env rs) (hlen : env.length = envB.length)
-    (hc : checkB envB B (.le b a :: rs) ws = true) : den env a < den env b := by
-  by_contra hn
-  exact refuteB env envB B (.le b a :: rs) ws ⟨by simp only [rden]; omega, h⟩ hlen hc
 
-theorem prove_ge (env envB : List Int) (B : Int) (a b : E) (rs : List R) (ws : List Int)
-    (h : All env rs) (hlen : env.length = envB.length)
-    (hc : checkB envB B (.lt a b :: rs) ws = true) : den env a ≥ den env b := by
-  by_contra hn
-  exact refuteB env envB B (.lt a b :: rs) ws ⟨by simp only [rden]; omega, h⟩ hlen hc
 
-theorem prove_gt (env envB : List Int) (B : Int) (a b : E) (rs : List R) (ws : List Int)
-    (h : All env rs) (hlen : env.length = envB.length)
-    (hc : checkB envB B (.le a b :: rs) ws = true) : den env a > den env b := by
-  by_contra hn
-  exact refuteB env envB B (.le a b :: rs) ws ⟨by simp only [rden]; omega, h⟩ hlen hc
 
-theorem prove_eq (env envB : List Int) (B : Int) (a b : E) (rs : List R) (ws ws' : List Int)
-    (h : All env rs) (hlen : env.length = envB.length)
-    (hc : checkB envB B (.lt b a :: rs) ws = true) (hc' : checkB envB B (.lt a b :: rs) ws' = true) :
-    den env a = den env b :=
-  le_antisymm (prove_le env envB B a b rs ws h hlen hc) (prove_le env envB B b a rs ws' h hlen hc')
 
-theorem prove_false (env envB : List Int) (B : Int) (rs : List R) (ws : List Int) (h : All env rs)
+theorem uDAb (env envB : List Int) (B : Int) (rs : List R) (ws : List Int) (h : All env rs)
     (hlen : env.length = envB.length) (hc : checkB envB B rs ws = true) : False :=
   refuteB env envB B rs ws h hlen hc
 
@@ -512,42 +483,21 @@ The evaluation point is `geoList B N B = [B, B², …, Bᴺ]`, and the kernel ch
 noncomputable def geoList (B : Int) (n : Nat) (p : Int) : List Int :=
   @Nat.rec (fun _ => Int → List Int) (fun _ => []) (fun _ ih p => p :: ih (Int.mul p B)) n p
 
-theorem geoList_length (B : Int) : ∀ (n : Nat) (p : Int), (geoList B n p).length = n
+theorem uAwM (B : Int) : ∀ (n : Nat) (p : Int), (geoList B n p).length = n
   | 0, _ => rfl
   | n + 1, p => by
     show (p :: geoList B n (Int.mul p B)).length = n + 1
-    rw [List.length_cons, geoList_length B n]
+    rw [List.length_cons, uAwM B n]
 
-theorem proveG_le (env : List Int) (N : Nat) (B : Int) (a b : E) (rs : List R) (ws : List Int)
-    (h : All env rs) (hlen : env.length = N)
-    (hc : checkB (geoList B N B) B (.lt b a :: rs) ws = true) : den env a ≤ den env b :=
-  prove_le env (geoList B N B) B a b rs ws h (by rw [geoList_length]; exact hlen) hc
 
-theorem proveG_lt (env : List Int) (N : Nat) (B : Int) (a b : E) (rs : List R) (ws : List Int)
-    (h : All env rs) (hlen : env.length = N)
-    (hc : checkB (geoList B N B) B (.le b a :: rs) ws = true) : den env a < den env b :=
-  prove_lt env (geoList B N B) B a b rs ws h (by rw [geoList_length]; exact hlen) hc
 
-theorem proveG_ge (env : List Int) (N : Nat) (B : Int) (a b : E) (rs : List R) (ws : List Int)
-    (h : All env rs) (hlen : env.length = N)
-    (hc : checkB (geoList B N B) B (.lt a b :: rs) ws = true) : den env a ≥ den env b :=
-  prove_ge env (geoList B N B) B a b rs ws h (by rw [geoList_length]; exact hlen) hc
 
-theorem proveG_gt (env : List Int) (N : Nat) (B : Int) (a b : E) (rs : List R) (ws : List Int)
-    (h : All env rs) (hlen : env.length = N)
-    (hc : checkB (geoList B N B) B (.le a b :: rs) ws = true) : den env a > den env b :=
-  prove_gt env (geoList B N B) B a b rs ws h (by rw [geoList_length]; exact hlen) hc
 
-theorem proveG_eq (env : List Int) (N : Nat) (B : Int) (a b : E) (rs : List R) (ws ws' : List Int)
-    (h : All env rs) (hlen : env.length = N)
-    (hc : checkB (geoList B N B) B (.lt b a :: rs) ws = true)
-    (hc' : checkB (geoList B N B) B (.lt a b :: rs) ws' = true) : den env a = den env b :=
-  prove_eq env (geoList B N B) B a b rs ws ws' h (by rw [geoList_length]; exact hlen) hc hc'
 
-theorem proveG_false (env : List Int) (N : Nat) (B : Int) (rs : List R) (ws : List Int)
+theorem uAkm (env : List Int) (N : Nat) (B : Int) (rs : List R) (ws : List Int)
     (h : All env rs) (hlen : env.length = N)
     (hc : checkB (geoList B N B) B rs ws = true) : False :=
-  prove_false env (geoList B N B) B rs ws h (by rw [geoList_length]; exact hlen) hc
+  uDAb env (geoList B N B) B rs ws h (by rw [uAwM]; exact hlen) hc
 
 
 /-! ## Certificate chunks
@@ -581,7 +531,7 @@ def dflt : C := ⟨[.le (.k 1) (.k 0)], [1]⟩
   @List.rec C (fun _ => Nat → C) (fun _ => dflt)
     (fun c _ ih i => @Nat.casesOn (fun _ => C) i c (fun j => ih j)) cs i
 
-theorem geoList_valid (B : Int) (m : Nat) : ∀ p : Int, isGeo B p (geoList B m p) = true := by
+theorem uAwN (B : Int) (m : Nat) : ∀ p : Int, isGeo B p (geoList B m p) = true := by
   induction m with
   | zero => intro p; rfl
   | succ m ih =>
@@ -611,8 +561,8 @@ theorem refuteC (env : List Int) (n : Nat) (cs : List C) (h : allOk n cs = true)
   cases getC cs i with
   | mk rs ws =>
     intro hs hc
-    apply proveG_false env n (bb n) rs ws hs hlen
-    rw [checkB_eq, geoList_valid]
+    apply uAkm env n (bb n) rs ws hs hlen
+    rw [checkB_eq, uAwN]
     exact hc
 
 
