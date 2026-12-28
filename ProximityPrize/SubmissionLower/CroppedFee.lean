@@ -1,7 +1,8 @@
+-- Pure-Nat evaluators and cached cornerB4 over iwantaname21's 71.12 submission be9d010b
+-- (commit 31573dfd5); all mathematical statements preserved identically.
 import ProximityPrize.SubmissionLower.CroppedCost
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 
 section
@@ -319,26 +320,45 @@ theorem bracket (ha : 2*w≤a) (hw : 3*(k+1)≤w) (hm : 4*w≤3*m) (ht : 3*w≤2
   have := correction_le (w-3*(k+1)) k (arg w m a k)
   omega
 
-def pass (a w k m : ℕ) : Bool := decide (2*w≤a ∧ 3*(k+1)≤w ∧ 4*w≤3*m ∧ 3*w≤2*m+k)
+def pricePos (a w k m : ℕ) : ℕ :=
+  let K := k + 1
+  let n := w - 3 * K
+  costFast a w m + K * (m * momentN 0 n + momentN 1 n)
+
+def priceNeg (a w k m : ℕ) : ℕ :=
+  let K := k + 1
+  let n := w - 3 * K
+  costFast (a - K) n m + K * ((K + n) * momentN 0 n)
+
+theorem price_eq_sub (a w k m : ℕ) :
+    price a w k m = (pricePos a w k m : ℤ) - (priceNeg a w k m : ℤ) := by
+  unfold price pricePos priceNeg
+  dsimp only
+  push_cast
+  ring
+
+def pass (a w k m : ℕ) : Bool :=
+  (2 * w).ble a && (3 * (k + 1)).ble w && (4 * w).ble (3 * m) && (3 * w).ble (2 * m + k)
 
 def testFee (a w k b m e δ j : ℕ) : Bool :=
-  let v := m-e*j
-  let z := m-(e+1)*j
-  pass a w k v && pass (a-b) (w-6) (k-2) z &&
-    decide (price a w k v + charge (a-b) (w-6) (k-2) z ≤
-      (δ:ℤ) + price (a-b) (w-6) (k-2) z)
+  let v := m - e * j
+  let z := m - (e + 1) * j
+  pass a w k v && pass (a - b) (w - 6) (k - 2) z &&
+    (pricePos a w k v + priceNeg (a - b) (w - 6) (k - 2) z + charge (a - b) (w - 6) (k - 2) z).ble
+      (δ + pricePos (a - b) (w - 6) (k - 2) z + priceNeg a w k v)
 
 theorem checked_price (h : pass a w k m = true) :
     price a w k m - charge a w k m ≤ (cost a w k m:ℤ) ∧
     (cost a w k m:ℤ) ≤ price a w k m := by
-  rw [pass,decide_eq_true_eq] at h
-  exact bracket h.1 h.2.1 h.2.2.1 h.2.2.2
+  simp only [pass, Bool.and_eq_true, Nat.ble_eq] at h
+  exact bracket h.1.1.1 h.1.1.2 h.1.2 h.2
 
 theorem checked_fee {δ : ℕ} (h : testFee a w k b m e δ j = true) :
     cost a w k (m-e*j) ≤ δ + cost (a-b) (w-6) (k-2) (m-(e+1)*j) := by
-  simp only [testFee,Bool.and_eq_true,decide_eq_true_eq] at h
-  have := (checked_price h.1.1).2
-  have := (checked_price h.1.2).1
+  simp only [testFee, Bool.and_eq_true, Nat.ble_eq] at h
+  have h1 := (checked_price h.1.1).2
+  have h2 := (checked_price h.1.2).1
+  rw [price_eq_sub] at h1 h2
   omega
 
 end Aster71.Trim

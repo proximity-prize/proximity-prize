@@ -1,9 +1,8 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.Sky008
 set_option linter.all false
-
-set_option autoImplicit false
 set_option Elab.async false
+set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
 /- AtlasScalar71 -/
@@ -558,4 +557,3 @@ theorem mixed_slotsT (hp : P.IsPrime) (hi : Nonconstant P 4) (hl : ProperList l)
 end Iris71.Geo
 end
 end
-

@@ -1,10 +1,11 @@
+-- Pure-Nat direct-primitive kernel evaluators over iwantaname21's 71.12 submission
+-- be9d010b (commit 31573dfd5); all mathematical definitions and exported theorems preserved.
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.LegacyPart216
 import ArkLib.Data.Finset.WeightedSimplex
 import Mathlib.RingTheory.Nilpotent.Basic
 import ArkLib.ToMathlib.MvPolynomial.SupportWeight
 set_option linter.all false
-
 set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
@@ -56,19 +57,62 @@ private theorem grade_sum (stop B J w : ℕ) (hw : 0 < w) :
         ext i; simp only [mem_filter, mem_range]; omega
       rw [range_eq, sum_Ico_eq_sum_range]
     _ = _ := K1_14_4.shapeSum_swap s (fun q j => stop+j-w*q)
+private def mnN (a b : ℕ) : ℕ := cond (Nat.ble a b) a b
+private theorem nat_div_eq_217 (a b : ℕ) : Nat.div a b = a / b := rfl
+private theorem mnN_eq (a b : ℕ) : mnN a b = min a b := by
+  unfold mnN
+  by_cases h : a ≤ b
+  · rw [Nat.ble_eq.mpr h, cond_true, min_eq_left h]
+  · have hf : Nat.ble a b = false := by simpa [Bool.eq_false_iff, Nat.ble_eq] using h
+    rw [hf, cond_false, min_eq_right (le_of_not_ge h)]
+private theorem cond_beq_217 {α : Type} (a b : ℕ) (x y : α) :
+    cond (Nat.beq a b) x y = if a = b then x else y := by
+  by_cases h : a = b
+  · rw [Nat.beq_eq.mpr h, cond_true, if_pos h]
+  · have hf : Nat.beq a b = false := by simpa [Bool.eq_false_iff, Nat.beq_eq] using h
+    rw [hf, cond_false, if_neg h]
+private theorem cond_blt_217 {α : Type} (a b : ℕ) (x y : α) :
+    cond (Nat.blt a b) x y = if a < b then x else y := by
+  by_cases h : a < b
+  · rw [Nat.blt_eq.mpr h, cond_true, if_pos h]
+  · have hf : Nat.blt a b = false := by simpa [Bool.eq_false_iff, Nat.blt_eq] using h
+    rw [hf, cond_false, if_neg h]
 private def trianglePart (stop n w : ℕ) : ℕ :=
-  let moment := n*(n+1)*(n+2)
-  (3*stop*(n+1)*(n+2)+moment-2*w*moment)/6
+  let n1 := Nat.add n 1
+  let n2 := Nat.add n 2
+  let moment := Nat.mul (Nat.mul n n1) n2
+  Nat.div (Nat.sub (Nat.add (Nat.mul (Nat.mul (Nat.mul 3 stop) n1) n2) moment)
+    (Nat.mul (Nat.mul 2 w) moment)) 6
 private def tailPart (stop n r J w : ℕ) : ℕ :=
-  let length := r-n
-  (length*(2*stop*(J+1)+J*(J+1))-w*(J+1)*(r+n+1)*length)/2
+  let length := Nat.sub r n
+  let j1 := Nat.add J 1
+  Nat.div (Nat.sub (Nat.mul length (Nat.add (Nat.mul (Nat.mul 2 stop) j1) (Nat.mul J j1)))
+    (Nat.mul (Nat.mul (Nat.mul w j1) (Nat.add (Nat.add r n) 1)) length)) 2
 def volume (stop B J w : ℕ) : ℕ :=
-  if stop = 0 then 0 else
-    let last := min B ((stop-1)/w)
-    let n := min last J
-    let length := min (last+1) J - (w*(last+1)-stop)
-    trianglePart stop n w + tailPart stop n last J w +
-      if last < B then length*(length+1)/2 else 0
+  cond (Nat.beq stop 0) 0
+    (let last := mnN B (Nat.div (Nat.sub stop 1) w)
+     let n := mnN last J
+     let base := Nat.add (trianglePart stop n w) (tailPart stop n last J w)
+     cond (Nat.blt last B)
+       (let l1 := Nat.add last 1
+        let length := Nat.sub (mnN l1 J) (Nat.sub (Nat.mul w l1) stop)
+        Nat.add base (Nat.div (Nat.mul length (Nat.add length 1)) 2))
+       base)
+private theorem volume_spec (stop B J w : ℕ) :
+    volume stop B J w =
+      if stop = 0 then 0 else
+        let last := min B ((stop-1)/w)
+        let n := min last J
+        let length := min (last+1) J - (w*(last+1)-stop)
+        trianglePart stop n w + tailPart stop n last J w +
+          if last < B then length*(length+1)/2 else 0 := by
+  unfold volume
+  rw [cond_beq_217]
+  split_ifs with hz
+  · rfl
+  · dsimp only
+    simp only [mnN_eq, cond_blt_217, Nat.add_eq, Nat.sub_eq, Nat.mul_eq, nat_div_eq_217]
+    split_ifs <;> simp
 private theorem row_scaled (stop q J w : ℕ) (live : w*q ≤ stop) :
     2*(∑ j ∈ range (J+1), (stop+j-w*q))+2*w*q*(J+1) =
       2*stop*(J+1)+J*(J+1) := by
@@ -94,6 +138,7 @@ private theorem triangle_eq (stop n w : ℕ) (live : w*n ≤ stop) :
   have eq := triangle_scaled stop n w live
   unfold trianglePart
   dsimp only
+  simp only [Nat.add_eq, Nat.sub_eq, Nat.mul_eq, nat_div_eq_217]
   rw [show 2*w*(n*(n+1)*(n+2)) = 2*w*n*(n+1)*(n+2) by ring, ← eq,
     Nat.add_sub_cancel, Nat.mul_div_cancel_left _ (by decide : 0 < 6)]
 private theorem tail_scaled (stop n count J w : ℕ) (live : w*(n+count) ≤ stop) :
@@ -117,6 +162,7 @@ private theorem tail_eq (stop n r J w : ℕ) (nr : n ≤ r) (live : w*r ≤ stop
   rw [h] at eq
   unfold tailPart
   dsimp only
+  simp only [Nat.add_eq, Nat.sub_eq, Nat.mul_eq, nat_div_eq_217]
   rw [← eq, Nat.add_sub_cancel, Nat.mul_div_cancel_left _ (by decide : 0 < 2)]
 private theorem partial_scaled (J gap : ℕ) :
     2*(∑ j ∈ range (J+1), (j-gap)) = (J-gap)*(J-gap+1) := by
@@ -141,7 +187,7 @@ theorem volume_eq_sum (stop B J w : ℕ) (narrow : J < w) :
   rw [grade_sum stop B J w hw]
   by_cases z : stop = 0
   · subst stop
-    rw [volume, ite_eq_left rfl]
+    rw [volume_spec, ite_eq_left rfl]
     symm
     apply sum_eq_zero
     intro q _
@@ -150,7 +196,7 @@ theorem volume_eq_sum (stop B J w : ℕ) (narrow : J < w) :
     have jle : j ≤ q := (Nat.lt_succ_iff.mp (mem_range.mp hj)).trans (min_le_left _ _)
     have qle := Nat.mul_le_mul_right q (show 1 ≤ w from hw)
     omega
-  rw [volume, ite_eq_right z]
+  rw [volume_spec, ite_eq_right z]
   dsimp only
   let last := min B ((stop-1)/w)
   let n := min last J
@@ -223,14 +269,15 @@ open K1_14 (Shape)
 open HelperWindowPrefix (volume)
 open PadeFiltered (physicalWindow)
 set_option maxHeartbeats 850000
-def sumCount (f : ℕ → ℕ) : ℕ → ℕ
-  | 0 => 0
-  | n+1 => sumCount f n + f n
+def sumCount (f : ℕ → ℕ) (n : ℕ) : ℕ :=
+  Nat.rec (motive := fun _ => ℕ) 0 (fun k acc => Nat.add acc (f k)) n
 theorem sumCount_eq (f : ℕ → ℕ) (n : ℕ) :
     sumCount f n = ∑ k ∈ range n, f k := by
   induction n with
   | zero => simp [sumCount]
-  | succ n ih => rw [sumCount, ih, sum_range_succ]
+  | succ n ih =>
+    change Nat.add (sumCount f n) (f n) = _
+    rw [Nat.add_eq, ih, sum_range_succ]
 end Research6966.HelperWindowGrouping
 end Merged_R6966ProofHelperWindowGrouping
 end Merged_R6966ProofHelperWindowCertificate
@@ -299,17 +346,63 @@ open Lower6960.HelperSource (phaseLayer compressedPhase column_eq gain_eq_compre
 open HelperWindowPrefix (volume volume_eq_shapeSum)
 open HelperWindowGrouping (sumCount sumCount_eq)
 set_option maxHeartbeats 1000000
+private theorem nat_div_eq_fl (a b : ℕ) : Nat.div a b = a / b := rfl
+private def slotsF (U spent : ℕ) : ℕ :=
+  cond (Nat.ble spent U)
+    (let u := Nat.sub U spent
+     Nat.div (Nat.mul (Nat.add u 1) (Nat.add u 2)) 2)
+    0
+private theorem slotsF_eq (U spent : ℕ) : slotsF U spent = slots U spent := by
+  unfold slotsF slots K1_14.triangle
+  by_cases h : spent ≤ U
+  · rw [Nat.ble_eq.mpr h, cond_true, if_pos h]
+    simp only [Nat.add_eq, Nat.sub_eq, Nat.mul_eq, nat_div_eq_fl]
+  · have hf : Nat.ble spent U = false := by simpa [Bool.eq_false_iff, Nat.ble_eq] using h
+    rw [hf, cond_false, if_neg h]
 def fastLayer (s : Shape) (A h r d c v δ i : ℕ) : ℕ :=
-  let j := (i+δ)*d
-  let used := (i+δ)*c
-  let step := 131071-h
-  if j≤s.J ∧ used+j≤s.B then
-    slots s.U ((i+δ)*v)*
-      volume (s.m*A-2*h*(r+i)-(step-1)*j) (s.B-used-j) (s.J-j) step
-  else 0
+  let id := Nat.add i δ
+  let j := Nat.mul id d
+  let used := Nat.mul id c
+  let sp := Nat.mul id v
+  cond (Nat.ble j s.J && Nat.ble (Nat.add used j) s.B && Nat.ble sp s.U)
+    (let u := Nat.sub s.U sp
+     let sl := Nat.div (Nat.mul (Nat.add u 1) (Nat.add u 2)) 2
+     let step := Nat.sub 131071 h
+     Nat.mul sl
+       (volume (Nat.sub (Nat.sub (Nat.mul s.m A) (Nat.mul (Nat.mul 2 h) (Nat.add r i)))
+         (Nat.mul (Nat.sub step 1) j)) (Nat.sub (Nat.sub s.B used) j) (Nat.sub s.J j) step))
+    0
+private theorem fastLayer_spec (s : Shape) (A h r d c v δ i : ℕ) :
+    fastLayer s A h r d c v δ i =
+      let j := (i+δ)*d
+      let used := (i+δ)*c
+      let step := 131071-h
+      if j≤s.J ∧ used+j≤s.B then
+        slots s.U ((i+δ)*v)*
+          volume (s.m*A-2*h*(r+i)-(step-1)*j) (s.B-used-j) (s.J-j) step
+      else 0 := by
+  unfold fastLayer
+  dsimp only
+  simp only [Nat.add_eq, Nat.sub_eq, Nat.mul_eq, nat_div_eq_fl]
+  by_cases h1 : (i+δ)*d ≤ s.J ∧ (i+δ)*c + (i+δ)*d ≤ s.B
+  · rw [if_pos h1, Nat.ble_eq.mpr h1.1, Nat.ble_eq.mpr h1.2, Bool.true_and, Bool.true_and]
+    by_cases h2 : (i+δ)*v ≤ s.U
+    · rw [Nat.ble_eq.mpr h2, cond_true]
+      unfold slots K1_14.triangle; rw [if_pos h2]
+    · have hf : Nat.ble ((i+δ)*v) s.U = false := by simpa [Bool.eq_false_iff, Nat.ble_eq] using h2
+      rw [hf, cond_false]; unfold slots; rw [if_neg h2, zero_mul]
+  · rw [if_neg h1]
+    have hf : (Nat.ble ((i+δ)*d) s.J && Nat.ble ((i+δ)*c + (i+δ)*d) s.B && Nat.ble ((i+δ)*v) s.U) = false := by
+      cases hb : (Nat.ble ((i+δ)*d) s.J && Nat.ble ((i+δ)*c + (i+δ)*d) s.B && Nat.ble ((i+δ)*v) s.U)
+      · rfl
+      · exfalso
+        simp only [Bool.and_eq_true, Nat.ble_eq] at hb
+        exact h1 ⟨hb.1.1, hb.1.2⟩
+    rw [hf, cond_false]
 theorem fastLayer_eq (s : Shape) (A h r d c v δ i : ℕ) (narrow : s.J<131071-h) :
     fastLayer s A h r d c v δ i = phaseLayer s A h r d c v δ i := by
-  unfold fastLayer phaseLayer
+  rw [fastLayer_spec]
+  unfold phaseLayer
   dsimp only
   rw [P1_7_1_3.evaluate_eq]
   simp_rw [column_eq]

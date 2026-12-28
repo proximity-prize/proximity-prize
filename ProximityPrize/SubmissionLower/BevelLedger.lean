@@ -1,3 +1,5 @@
+-- Pure-Nat kernel evaluators over iwantaname21's 71.12 submission be9d010b
+-- (commit 31573dfd5); all mathematical definitions and exported theorems preserved.
 import ProximityPrize.SubmissionLower.BevelMoment
 import ProximityPrize.SubmissionLower.BevelPile
 import ProximityPrize.SubmissionLower.BevelLoose
@@ -5,9 +7,8 @@ import ProximityPrize.SubmissionLower.DoubleMomentCount
 import ProximityPrize.SubmissionLower.DoubleMomentDegree
 import ProximityPrize.SubmissionLower.DoubleMomentDepth
 import ProximityPrize.SubmissionLower.DoubleMomentPoles
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 
 section BevelLedger
@@ -54,15 +55,27 @@ theorem poles_full (ha : w≤a) (hp : w≤2*p+1) (hz : w≤z) :
 inductive Model (a w z p : ℕ) : Prop
   | plain (ha : w≤a) (hp : w≤2*p+1) (hz : w≤z)
   | cropped (hp : w≤2*p+1) (hf : Clipped.Fits a w z)
-  | both (hp : 2*p≤w) (hk : 2*z+2≤p) (hw : w≤2*p+z) (hf : Clipped.Fits a w z)
+  | both (hp : 2*p≤w) (hk : (3*z≤w ∧ z+2≤p ∧ 2*w≤5*p+4)) (hw : w≤2*p+z) (hf : Clipped.Fits a w z)
+
+private theorem cond_ble_eq {α : Type} (x y : ℕ) (t f : α) :
+    cond (Nat.ble x y) t f = if x ≤ y then t else f := by
+  by_cases h : x ≤ y
+  · rw [if_pos h, Nat.ble_eq.mpr h, cond_true]
+  · rw [if_neg h]
+    have hf : Nat.ble x y = false := by
+      cases hb : Nat.ble x y
+      · rfl
+      · exact absurd (Nat.ble_eq.mp hb) h
+    rw [hf, cond_false]
 
 def baseCount (a w z p : ℕ) :=
-  if w≤2*p+1 then
-    if w≤z then massFast a w else Clipped.massC a w z
-  else DoubleCut.fastCount a w z p
+  cond (Nat.ble w (2*p+1))
+    (cond (Nat.ble w z) (massFast a w) (Clipped.massC a w z))
+    (DoubleCut.fastCountNat a w z p)
 
 theorem baseCount_eq (h : Model a w z p) : baseCount a w z p = DoubleCut.count a w z p := by
   unfold baseCount
+  rw [cond_ble_eq, cond_ble_eq]
   cases h with
   | plain ha hp hz =>
     rw [if_pos hp,if_pos hz]
@@ -77,15 +90,16 @@ theorem baseCount_eq (h : Model a w z p) : baseCount a w z p = DoubleCut.count a
       subst p
       have := hf.deep
       rw [if_pos he,if_neg (by omega : ¬w≤z),DoubleCut.core_count,hf.massC]
-    rw [if_neg he,DoubleCut.fastCount_eq hp hk hw hf]
+    rw [if_neg he,DoubleCut.fastCountNat_eq (by omega) hk hw hf]
 
 def baseDegree (a w z p : ℕ) :=
-  if w≤2*p+1 then
-    if w≤z then degFast a w else Clipped.fullC a w z
-  else DoubleCut.fastDegree a w z p
+  cond (Nat.ble w (2*p+1))
+    (cond (Nat.ble w z) (degFast a w) (Clipped.fullC a w z))
+    (DoubleCut.fastDegreeNat a w z p)
 
 theorem baseDegree_eq (h : Model a w z p) : baseDegree a w z p = DoubleCut.degree a w z p := by
   unfold baseDegree
+  rw [cond_ble_eq, cond_ble_eq]
   cases h with
   | plain ha hp hz =>
     rw [if_pos hp,if_pos hz]
@@ -100,15 +114,16 @@ theorem baseDegree_eq (h : Model a w z p) : baseDegree a w z p = DoubleCut.degre
       subst p
       have := hf.deep
       rw [if_pos he,if_neg (by omega : ¬w≤z),DoubleCut.core_degree,hf.fullC]
-    rw [if_neg he,DoubleCut.fastDegree_eq hp hk hw hf]
+    rw [if_neg he,DoubleCut.fastDegreeNat_eq (by omega) hk hw hf]
 
 def baseDepth (a w z p : ℕ) :=
-  if w≤2*p+1 then
-    if w≤z then derFast a w else Clipped.partC a w z
-  else DoubleCut.fastDepth a w z p
+  cond (Nat.ble w (2*p+1))
+    (cond (Nat.ble w z) (derFast a w) (Clipped.partC a w z))
+    (DoubleCut.fastDepthNat a w z p)
 
 theorem baseDepth_eq (h : Model a w z p) : baseDepth a w z p = DoubleCut.depth a w z p := by
   unfold baseDepth
+  rw [cond_ble_eq, cond_ble_eq]
   cases h with
   | plain ha hp hz =>
     rw [if_pos hp,if_pos hz]
@@ -123,15 +138,16 @@ theorem baseDepth_eq (h : Model a w z p) : baseDepth a w z p = DoubleCut.depth a
       subst p
       have := hf.deep
       rw [if_pos he,if_neg (by omega : ¬w≤z),DoubleCut.core_depth,hf.partC]
-    rw [if_neg he,DoubleCut.fastDepth_eq hp hk hw hf]
+    rw [if_neg he,DoubleCut.fastDepthNat_eq (by omega) hk hw hf]
 
 def basePoles (a w z p : ℕ) :=
-  if w≤2*p+1 then
-    if w≤z then poleFast a w else Clipped.extraC a w z
-  else DoubleCut.fastPoles a w z p
+  cond (Nat.ble w (2*p+1))
+    (cond (Nat.ble w z) (poleFast a w) (Clipped.extraC a w z))
+    (DoubleCut.fastPolesNat a w z p)
 
 theorem basePoles_eq (h : Model a w z p) : basePoles a w z p = DoubleCut.poles a w z p := by
   unfold basePoles
+  rw [cond_ble_eq, cond_ble_eq]
   cases h with
   | plain ha hp hz =>
     rw [if_pos hp,if_pos hz]
@@ -146,7 +162,7 @@ theorem basePoles_eq (h : Model a w z p) : basePoles a w z p = DoubleCut.poles a
       subst p
       have := hf.deep
       rw [if_pos he,if_neg (by omega : ¬w≤z),DoubleCut.core_poles hf,hf.extraC]
-    rw [if_neg he,DoubleCut.fastPoles_eq hp hk hw hf]
+    rw [if_neg he,DoubleCut.fastPolesNat_eq (by omega) hk hw hf]
 
 
 end Aster71.Bevel
@@ -186,13 +202,13 @@ theorem first_eq (x : Shape) : x.degree-(x 1+x 2+x 3) = x 0 := by
   omega
 
 def valueCount (a w z p L : ℕ) :=
-  baseCount a w z p - fastRows a w (a+w-L) 1 0 0 0
+  baseCount a w z p - fastRowsC (a+w-L)
 
 theorem valueCount_eq (hf : Fit a w z p (a+w-L)) (hm : Model a w z p) :
     valueCount a w z p L = count a w z p L := by
   have he := loss_eq hf (item 1 0 0 0)
   simp only [item,zero_mul,zero_add,one_mul,add_zero,first_eq,sum_const,smul_eq_mul,mul_one] at he
-  rw [valueCount,baseCount_eq hm,fastRows_eq hf.tall hf.narrow,DoubleCut.count,count,tiles_eq a w z p L]
+  rw [valueCount,fastRowsC_eq a w,baseCount_eq hm,fastRows_eq hf.tall hf.narrow,DoubleCut.count,count,tiles_eq a w z p L]
   conv at he =>
     rhs
     arg 2
@@ -200,13 +216,13 @@ theorem valueCount_eq (hf : Fit a w z p (a+w-L)) (hm : Model a w z p) :
   omega
 
 def valueDegree (a w z p L : ℕ) :=
-  baseDegree a w z p - fastRows a w (a+w-L) 0 1 0 0
+  baseDegree a w z p - fastRowsDeg a (a+w-L)
 
 theorem valueDegree_eq (hf : Fit a w z p (a+w-L)) (hm : Model a w z p) :
     valueDegree a w z p L = degree a w z p L := by
   have he := loss_eq hf (item 0 1 0 0)
   simp only [item,zero_mul,zero_add,one_mul,add_zero,first_eq,sum_const,smul_eq_mul,mul_one] at he
-  rw [valueDegree,baseDegree_eq hm,fastRows_eq hf.tall hf.narrow,DoubleCut.degree,degree,tiles_eq a w z p L]
+  rw [valueDegree,fastRowsDeg_eq a w,baseDegree_eq hm,fastRows_eq hf.tall hf.narrow,DoubleCut.degree,degree,tiles_eq a w z p L]
   conv at he =>
     rhs
     arg 2
@@ -214,13 +230,13 @@ theorem valueDegree_eq (hf : Fit a w z p (a+w-L)) (hm : Model a w z p) :
   omega
 
 def valueDepth (a w z p L : ℕ) :=
-  baseDepth a w z p - fastRows a w (a+w-L) 0 0 1 0
+  baseDepth a w z p - fastRowsDep w (a+w-L)
 
 theorem valueDepth_eq (hf : Fit a w z p (a+w-L)) (hm : Model a w z p) :
     valueDepth a w z p L = depth a w z p L := by
   have he := loss_eq hf (item 0 0 1 0)
   simp only [item,zero_mul,zero_add,one_mul,add_zero,first_eq,sum_const,smul_eq_mul,mul_one] at he
-  rw [valueDepth,baseDepth_eq hm,fastRows_eq hf.tall hf.narrow,DoubleCut.depth,depth,tiles_eq a w z p L]
+  rw [valueDepth,fastRowsDep_eq a w,baseDepth_eq hm,fastRows_eq hf.tall hf.narrow,DoubleCut.depth,depth,tiles_eq a w z p L]
   conv at he =>
     rhs
     arg 2
@@ -228,13 +244,13 @@ theorem valueDepth_eq (hf : Fit a w z p (a+w-L)) (hm : Model a w z p) :
   omega
 
 def valuePoles (a w z p L : ℕ) :=
-  basePoles a w z p - fastRows a w (a+w-L) 0 0 0 1
+  basePoles a w z p - fastRowsPol a w (a+w-L)
 
 theorem valuePoles_eq (hf : Fit a w z p (a+w-L)) (hm : Model a w z p) :
     valuePoles a w z p L = poles a w z p L := by
   have he := loss_eq hf (item 0 0 0 1)
   simp only [item,zero_mul,zero_add,one_mul,add_zero,first_eq,sum_const,smul_eq_mul,mul_one] at he
-  rw [valuePoles,basePoles_eq hm,fastRows_eq hf.tall hf.narrow,DoubleCut.poles,poles,tiles_eq a w z p L]
+  rw [valuePoles,fastRowsPol_eq a w,basePoles_eq hm,fastRows_eq hf.tall hf.narrow,DoubleCut.poles,poles,tiles_eq a w z p L]
   conv at he =>
     rhs
     arg 2

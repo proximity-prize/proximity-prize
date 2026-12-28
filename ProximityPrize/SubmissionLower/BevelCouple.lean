@@ -1,9 +1,10 @@
+-- Pure-Nat kernel evaluators over iwantaname21's 71.12 submission be9d010b
+-- (commit 31573dfd5); all mathematical definitions and exported theorems preserved.
 import ProximityPrize.SubmissionLower.BevelDelta
 import ProximityPrize.SubmissionLower.BevelKind
 import ProximityPrize.SubmissionLower.BevelSpan
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 
 section BevelCouple
@@ -132,14 +133,13 @@ theorem bill_full (h : a+w ≤ L₀) (z p m : ℕ) :
   omega
 
 
-def checksFit (a w z p Y₀ m : ℕ) := decide (
-    2*w≤a ∧ 2*Y₀≤w ∧ Y₀≤2*z ∧ Y₀≤p ∧
-    m+Y₀≤a ∧ m+w+3*Y₀≤a+4*p ∧ m+w+Y₀≤a+2*(z+p))
+def checksFit (a w z p Y₀ m : ℕ) : Bool :=
+  Nat.ble (2*w) a && Nat.ble (2*Y₀) w && Nat.ble Y₀ (2*z) && Nat.ble Y₀ p &&
+  Nat.ble (m+Y₀) a && Nat.ble (m+w+3*Y₀) (a+4*p) && Nat.ble (m+w+Y₀) (a+2*(z+p))
 
 theorem fit_sound (h : checksFit a w z p Y₀ m=true) : Fits a w z p Y₀ m := by
-  simp only [checksFit,decide_eq_true_eq] at h
-  obtain ⟨h₁,h₂,h₃,h₄,h₅,h₆,h₇⟩ := h
-  exact ⟨⟨h₁,h₂,h₃,h₄⟩,h₅,h₆,h₇⟩
+  simp only [checksFit, Bool.and_eq_true, Nat.ble_eq] at h
+  exact ⟨⟨h.1.1.1.1.1.1, h.1.1.1.1.1.2, h.1.1.1.1.2, h.1.1.1.2⟩, h.1.1.2, h.1.2, h.2⟩
 
 theorem Fits.lower (h : Fits a w z p Y₀ m) (hn : n ≤ m) :
     Fits a w z p Y₀ n := by
@@ -155,6 +155,19 @@ def rebateTest (b u a w z p t₀ r₀ Y₀ Y₁ m j δ : ℕ) :=
   let out := fastLine (a-b) (w-u) Y₁ (m-j) + shock a w z Y₀ m (a-b) (w-u) (z-t₀) Y₁ (m-j)
   let income := fastLine a w Y₀ m + δ
   decide (out ≤ income) && bulkTest b u a w z p t₀ r₀ m j (income-out)
+
+def rebateTestFast (b u a w z p t₀ r₀ Y₀ Y₁ m j δ : ℕ) : Bool :=
+  let out := fastLine (a-b) (w-u) Y₁ (m-j) + shock a w z Y₀ m (a-b) (w-u) (z-t₀) Y₁ (m-j)
+  let income := fastLine a w Y₀ m + δ
+  Nat.ble out income && bulkTestFast b u a w z p t₀ r₀ m j (income-out)
+
+theorem rebateTestFast_eq (b u a w z p t₀ r₀ Y₀ Y₁ m j δ : ℕ) :
+    rebateTestFast b u a w z p t₀ r₀ Y₀ Y₁ m j δ = rebateTest b u a w z p t₀ r₀ Y₀ Y₁ m j δ := by
+  unfold rebateTestFast rebateTest
+  dsimp only
+  rw [bulkTestFast_eq]
+  apply Bool.eq_iff_iff.mpr
+  simp only [Bool.and_eq_true, Nat.ble_eq, decide_eq_true_eq]
 
 theorem rebate_sound (hc : Y₁≤Y₀) (h : Fits a w z p Y₀ m)
     (h' : Fits (a-b) (w-u) (z-t₀) (p-r₀) Y₁ (m-j))

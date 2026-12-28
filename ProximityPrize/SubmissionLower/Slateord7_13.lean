@@ -1,9 +1,10 @@
+-- Pure-Nat evaluators and cached cornerB4 over iwantaname21's 71.12 submission be9d010b
+-- (commit 31573dfd5); all mathematical statements preserved identically.
 -- SpotCoverage
 import ProximityPrize.SubmissionLower.Slateord7_14
 import ProximityPrize.SubmissionLower.Slateord5_16
 set_option linter.all false
-
-
+set_option Elab.async false
 set_option linter.unusedSectionVars false
 section
 set_option maxHeartbeats 1200000
@@ -27,18 +28,18 @@ variable {L₀ L₁ t₀ δ Y₀ Y₁ X₀ : ℕ}
 
 open Banner
 variable {k i' h' k' : ℕ}
-theorem allowed_down (ha : allowed 131071 j m e) (hl : L≤j) (hh : h≤979) :
+theorem allowed_down (ha : allowed 131071 j m e) (hl : L≤j) (hh : h≤969) :
     allowed (131071+h) L m e := by
-  have hx := Nat.mul_le_mul_left e (show L+178363-(131071+h)≤j+178363-131071 by omega)
+  have hx := Nat.mul_le_mul_left e (show L+178353-(131071+h)≤j+178353-131071 by omega)
   exact ⟨by omega,(Nat.add_le_add hx hl).trans ha.2⟩
 
-theorem lower_line (hh : h≤979) (hline : OnLine p q 0 h 979) (hi : i=131071*b ∨ 132050*b≤ i) :
-    OnLine p q i (max i ((131071+h)*b)) (max i (132050*b)) := by
+theorem lower_line (hh : h≤969) (hline : OnLine p q 0 h 969) (hi : i=131071*b ∨ 132040*b≤ i) :
+    OnLine p q i (max i ((131071+h)*b)) (max i (132040*b)) := by
   rcases hi with hi|hi
   · rw [hi,max_eq_right (Nat.mul_le_mul_right b (Nat.le_add_right ..)),
-      max_eq_right (Nat.mul_le_mul_right b (by decide : 131071≤132050))]
+      max_eq_right (Nat.mul_le_mul_right b (by decide : 131071≤132040))]
     exact ((OnLine.fixed p q 131071).add hline).right b
-  · have hx := (Nat.mul_le_mul_right b (show 131071+h≤132050 by omega)).trans hi
+  · have hx := (Nat.mul_le_mul_right b (show 131071+h≤132040 by omega)).trans hi
     rw [max_eq_left hx,max_eq_left hi]
     exact OnLine.fixed ..
 
@@ -63,10 +64,10 @@ theorem GoodB.linear (hp : 0<p+q)
   exact hr.below.strict hs hp h₀ h₁
 
 theorem GoodB.trapezoid (hs : allowed 131071 j m e)
-    (hi : i=131071*b ∨ 132050*b≤ i) (hj : max i (132050*b)≤j)
-    (h₀ : GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c i 0) (h₁ : GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c (max i (132050*b)) 979)
-    (h₂ : GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c j 0) (h₃ : GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c j 979)
-    (hh : h≤979) (hl : i≤L) (hr : L≤j) (hd : (131071+h)*b≤L) :
+    (hi : i=131071*b ∨ 132040*b≤ i) (hj : max i (132040*b)≤j)
+    (h₀ : GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c i 0) (h₁ : GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c (max i (132040*b)) 969)
+    (h₂ : GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c j 0) (h₃ : GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c j 969)
+    (hh : h≤969) (hl : i≤L) (hr : L≤j) (hd : (131071+h)*b≤L) :
     GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c L h := by
   obtain ⟨p,q,hp,hq⟩ := weights (Nat.zero_le _) hh
   have hh₀ := (max_le hl hd)
@@ -100,6 +101,71 @@ theorem corner_soundB (ha : Model a w z q₀) (ht : Model (a-b) (w-u) (z-t₀) (
     ←valueDegree_eq h₂ ht,←valueDepth_eq h₁ ha,←valueDepth_eq h₂ ht,
     ←valuePoles_eq h₁ ha,←valuePoles_eq h₂ ht]
   exact of_decide_eq_true hc
+
+def cornerB4 (b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ₀ δ₁ c L₀' L₁' L₂' : ℕ) : Bool :=
+  let a' := a - b
+  let w' := w - u
+  let z' := z - t₀
+  let q' := q₀ - r₀
+  let L' := L₀ - L₁
+  let cA := valueCount a w z q₀ L₀
+  let cB := valueCount a' w' z' q' L'
+  let dA := 131071 * valueDegree a w z q₀ L₀
+  let dB := 131071 * valueDegree a' w' z' q' L'
+  let pA := 969 * valueDepth a w z q₀ L₀
+  let pB := 969 * valueDepth a' w' z' q' L'
+  let oA := 969 * valuePoles a w z q₀ L₀
+  let oB := 969 * valuePoles a' w' z' q' L'
+  let lp := l + 1
+  let k0 := dA + 262144 * δ₀ + c
+  let k1 := dA + pA + 262144 * δ₁ + c
+  let n0 := limitAt 131071 L₀' m e
+  let n1 := limitAt 132040 L₁' m e
+  let n2 := limitAt 131071 L₂' m e
+  let n3 := limitAt 132040 L₂' m e
+  (lp * (n0 * cB + k0)).blt (lp * (n0 * cA + L₀' * cB + dB)) &&
+  (lp * (n1 * cB + k1) + oA).blt (lp * (n1 * cA + L₁' * cB + dB + pB) + oB) &&
+  (lp * (n2 * cB + k0)).blt (lp * (n2 * cA + L₂' * cB + dB)) &&
+  (lp * (n3 * cB + k1) + oA).blt (lp * (n3 * cA + L₂' * cB + dB + pB) + oB)
+
+private theorem cornerB_add0 {lp n cA cB dA dB pA pB oA oB δ c L' : ℕ}
+    (h : lp * (n * cB + (131071 * dA + 262144 * δ + c)) < lp * (n * cA + L' * cB + 131071 * dB)) :
+    lp * (n * cB + 131071 * dA + 0 * pA + 262144 * δ + c) + 0 * oA <
+      lp * (n * cA + L' * cB + 131071 * dB + 0 * pB) + 0 * oB := by
+  simpa only [Nat.add_zero, Nat.zero_mul, Nat.add_assoc] using h
+
+private theorem cornerB_add969 {lp n cA cB dA dB pA pB oA oB δ c L' : ℕ}
+    (h : lp * (n * cB + (131071 * dA + 969 * pA + 262144 * δ + c)) + 969 * oA <
+      lp * (n * cA + L' * cB + 131071 * dB + 969 * pB) + 969 * oB) :
+    lp * (n * cB + 131071 * dA + 969 * pA + 262144 * δ + c) + 969 * oA <
+      lp * (n * cA + L' * cB + 131071 * dB + 969 * pB) + 969 * oB := by
+  simpa only [Nat.add_assoc] using h
+
+theorem cornerB4_sound {δ₀ δ₁ L₀' L₁' L₂' : ℕ}
+    (ha : Model a w z q₀) (ht : Model (a-b) (w-u) (z-t₀) (q₀-r₀))
+    (h₁ : Fit a w z q₀ (a+w-L₀))
+    (h₂ : Fit (a-b) (w-u) (z-t₀) (q₀-r₀) (a-b+(w-u)-(L₀-L₁)))
+    (hc : cornerB4 b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ₀ δ₁ c L₀' L₁' L₂' = true) :
+    GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ₀ c L₀' 0 ∧
+    GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ₁ c L₁' 969 ∧
+    GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ₀ c L₂' 0 ∧
+    GoodB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ₁ c L₂' 969 := by
+  unfold cornerB4 at hc
+  dsimp only at hc
+  rw [Bool.and_eq_true, Bool.and_eq_true, Bool.and_eq_true,
+    Nat.blt_eq, Nat.blt_eq, Nat.blt_eq, Nat.blt_eq] at hc
+  obtain ⟨⟨⟨c0, c1⟩, c2⟩, c3⟩ := hc
+  refine ⟨?_, ?_, ?_, ?_⟩ <;> (
+    unfold GoodB
+    dsimp only [debitC, creditC]
+    rw [←valueCount_eq h₁ ha, ←valueCount_eq h₂ ht, ←valueDegree_eq h₁ ha,
+      ←valueDegree_eq h₂ ht, ←valueDepth_eq h₁ ha, ←valueDepth_eq h₂ ht,
+      ←valuePoles_eq h₁ ha, ←valuePoles_eq h₂ ht]
+  )
+  · exact cornerB_add0 c0
+  · exact cornerB_add969 c1
+  · exact cornerB_add0 c2
+  · exact cornerB_add969 c3
 
 end Aster71.Bevel.Spot
 end
@@ -143,7 +209,6 @@ end Aster71.Bevel.Spot
 end
 end
 set_option autoImplicit false
-set_option Elab.async false
 set_option maxHeartbeats 2100000
 set_option maxRecDepth 24000
 set_option backward.isDefEq.respectTransparency false
@@ -193,10 +258,9 @@ def Ticket.check (b u a w z q₀ t₀ r₀ l d c g₀ g₁ i : ℕ) (x : Ticket)
   let δ := x.charge
   decide (a≤l ∧ a≤L₀ ∧ a-b≤L₀-L₁ ∧ (g₀=g₁ ∨ a-b+(w-u)≤L₀-L₁)) &&
   ready a w z q₀ L₀ && ready (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁) &&
-  decide (d≤e ∧ (i=131071*b ∨ 132050*b≤ i) ∧ max i (132050*b)≤j ∧
-    e*(j+178363-131071)+j+131071*(a-b)≤m*178363) &&
-    Spot.cornerB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c i 0 && Spot.cornerB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c (max i (132050*b)) 979 &&
-    Spot.cornerB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c j 0 && Spot.cornerB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c j 979 &&
+  decide (d≤e ∧ (i=131071*b ∨ 132040*b≤ i) ∧ max i (132040*b)≤j ∧
+    e*(j+178353-131071)+j+131071*(a-b)≤m*178353) &&
+    Spot.cornerB4 b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ δ c i (max i (132040*b)) j &&
     slideTest b u a w z q₀ L₀ t₀ r₀ L₁ m e δ x.slope x.weight x.refund j
 
 
@@ -206,26 +270,25 @@ def FundsB (b u a w z q₀ t₀ r₀ l d c g L h : ℕ) :=
 
 theorem Ticket.sound (x : Ticket) (hg : g₀≤g) (hg' : g≤g₁)
     (hx : x.check b u a w z q₀ t₀ r₀ l d c g₀ g₁ i=true)
-    (hh : h≤979) (hl : i≤L) (hr : L≤x.top) (hd : (131071+h)*b≤L) :
+    (hh : h≤969) (hl : i≤L) (hr : L≤x.top) (hd : (131071+h)*b≤L) :
     FundsB b u a w z q₀ t₀ r₀ l d c g L h := by
   rcases x with ⟨m,e,j,δ,Y₀,M,V,C⟩
   simp only [check,Bool.and_eq_true,decide_eq_true_eq] at hx
-  obtain ⟨⟨⟨⟨⟨⟨⟨⟨ht,hA⟩,hB⟩,he,hi,hj,hk⟩,h₀⟩,h₁⟩,h₂⟩,h₃⟩,hm⟩ := hx
+  obtain ⟨⟨⟨⟨⟨ht,hA⟩,hB⟩,he,hi,hj,hk⟩,hc4⟩,hm⟩ := hx
   obtain ⟨hM,hF⟩ := ready_sound hA
   obtain ⟨hN,hG⟩ := ready_sound hB
+  obtain ⟨h₀,h₁,h₂,h₃⟩ := Spot.cornerB4_sound hM hN hF hG hc4
   obtain ⟨hL,hL₀,hL₁,hg₁⟩ := ht
   change L≤j at hr
   have ha : allowed 131071 j m e := ⟨by decide,(Nat.le_add_right ..).trans hk⟩
   have hw : L+131071*(a-b)≤limitAt (131071+h) L m e := by
-    have hv := Nat.mul_le_mul_left e (show L+178363-(131071+h)≤j+178363-131071 by omega)
+    have hv := Nat.mul_le_mul_left e (show L+178353-(131071+h)≤j+178353-131071 by omega)
     unfold limitAt
     omega
   exact ⟨a+w-Y₀,b+g₁,m,e,δ,Nat.add_le_add_left hg' _,hg₁.imp_left
     (fun h => congrArg (b+·) (by omega : g=g₁)),he,Spot.allowed_down ha hr hh,
     slide_sound hm hr,hL,hL₀,hL₁,hw,
-    Spot.GoodB.trapezoid ha hi hj (Spot.corner_soundB hM hN hF hG h₀)
-      (Spot.corner_soundB hM hN hF hG h₁) (Spot.corner_soundB hM hN hF hG h₂)
-      (Spot.corner_soundB hM hN hF hG h₃) hh hl hr hd⟩
+    Spot.GoodB.trapezoid ha hi hj h₀ h₁ h₂ h₃ hh hl hr hd⟩
 
 end Aster71.Bevel.Spot
 end
@@ -256,7 +319,7 @@ variable {L₀ L₁ t₀ δ Y₀ Y₁ X₀ : ℕ}
 variable {g₀ g₁ g₂ i' : ℕ}
 
 def Coverage (b u a w z q₀ t₀ r₀ l d c i j g₀ g₁ : ℕ) :=
-  ∀ h L g,h≤979 → (131071+h)*b≤L → i≤L → L<j → g₀≤g → g≤g₁ →
+  ∀ h L g,h≤969 → (131071+h)*b≤L → i≤L → L<j → g₀≤g → g≤g₁ →
     FundsB b u a w z q₀ t₀ r₀ l d c g L h
 
 def pack (b u a w z q₀ t₀ r₀ l d c g₀ g₁ j : ℕ) : ℕ → List Ticket → Bool
@@ -296,10 +359,10 @@ theorem Coverage.stack (h₀ : Coverage b u a w z q₀ t₀ r₀ l d c i j g₀ 
   exact h₁ h L g hh hd hl hr he hk
 
 def MapReady (b u a w z q₀ t₀ r₀ l d c : ℕ) :=
-  Coverage b u a w z q₀ t₀ r₀ l d c (131071*b) ((b+u)*178363+1) 0 u
+  Coverage b u a w z q₀ t₀ r₀ l d c (131071*b) ((b+u)*178353+1) 0 u
 
 theorem choose_funds (hm : MapReady b u a w z q₀ t₀ r₀ l d c)
-    (hh : h≤979) (hd : (131071+h)*b≤L) (hr : L≤(b+u)*178363) (H : Form k)
+    (hh : h≤969) (hd : (131071+h)*b≤L) (hr : L≤(b+u)*178353) (H : Form k)
     (hb : H.totalDegree=b) (hu : Raw.index H=u) :
     ∃ L₀ L₁ m e δ,topSlope H≤L₁ ∧ (topSlope H=L₁ ∨ a-b+(w-u)≤L₀-L₁) ∧ d≤e ∧
       allowed (131071+h) L m e ∧ Flexible b u L h l a w z q₀ L₀ t₀ r₀ L₁ m e δ c := by

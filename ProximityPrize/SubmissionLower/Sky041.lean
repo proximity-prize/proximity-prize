@@ -1,9 +1,10 @@
+-- Optimized pure-Nat kernel evaluators over iwantaname21's 71.12 submission be9d010b
+-- (commit 31573dfd5); all mathematical definitions and exported theorems preserved.
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.Sky036
 set_option linter.all false
-
-set_option autoImplicit false
 set_option Elab.async false
+set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
 /- IrisCoarseFit -/
@@ -206,10 +207,12 @@ set_option maxHeartbeats 1250000
 namespace Iris71.Certificate
 variable {S n T₀ s v T k q l r u w : ℕ} {R P «X» U V : ℕ → ℕ}
 def quadNum (S T₀ s v k q m u w : ℕ) : ℕ :=
-  2*q*S*((2*T₀+v)*m*S + k*u) + m*(v^2+q^2)*S^2 +
-  2*v*k*S*u + k^2*w + 4*k*s*(S*u-w)
+  let s2 := S * S
+  let su := S * u
+  2 * q * S * ((2 * T₀ + v) * m * S + k * u) + m * (v * v + q * q) * s2 +
+  2 * v * k * su + k * k * w + 4 * k * s * (su - w)
 def postCost (S T₀ s v k q m u w : ℕ) : ℕ :=
-  ceiling (quadNum S T₀ s v k q m u w) (4*q*S^2)
+  ceiling (quadNum S T₀ s v k q m u w) (4 * q * (S * S))
 theorem postCost.sound (hS : 0 < S) (hq : 0 < q) (hlr : l ≤ r) :
     quadSum (rat S T₀) (rat S s) (rat S v) (rat S k) (rat S q)
       ((r : ℚ)-l) (rat S u) (rat (S^2) w) ≤
@@ -220,19 +223,24 @@ theorem postCost.sound (hS : 0 < S) (hq : 0 < q) (hlr : l ≤ r) :
   simp only [Nat.cast_add, Nat.cast_mul] at hh
   have hkw := mul_le_mul_of_nonneg_left hh (show 0 ≤ (k : ℚ)*s by positivity)
   unfold postCost
+  have hden : 4 * q * (S * S) = 4 * q * S ^ 2 := by ring
+  rw [hden]
   apply le_trans _ (rat_ceil (by positivity : 0 < 4*q*S^2))
-  unfold quadSum rat quadNum
+  unfold quadSum rat quadNum; dsimp only
   simp only [Nat.cast_add,Nat.cast_mul,Nat.cast_pow,Nat.cast_sub hlr,Nat.cast_ofNat]
   field_simp
   linarith only [hkw]
 def preOK (S s v k w : ℕ) : Bool :=
-  decide (k*S^2+v*S^2 ≤ s*S^2+k*w^2)
+  let s2 := S * S
+  Nat.ble ((k + v) * s2) (s * s2 + k * (w * w))
 def postOK (S s v k w q : ℕ) : Bool :=
-  decide (0 < q ∧ s*S^2+k*w^2 ≤ k*S^2+v*S^2)
+  let s2 := S * S
+  Nat.blt 0 q && Nat.ble (s * s2 + k * (w * w)) ((k + v) * s2)
 theorem preOK.sound (hS : 0 < S) (h : preOK S s v k w = true) :
     rat S k * (1-rat S w^2) ≤ rat S s - rat S v := by
   have hS' : 0 < (S : ℚ) := by exact_mod_cast hS
-  have hh := Nat.cast_le (α := ℚ) |>.mpr (of_decide_eq_true h)
+  unfold preOK at h; dsimp only at h; rw [Nat.ble_eq] at h
+  have hh := Nat.cast_le (α := ℚ) |>.mpr h
   push_cast at hh
   unfold rat
   field_simp
@@ -240,8 +248,9 @@ theorem preOK.sound (hS : 0 < S) (h : preOK S s v k w = true) :
 theorem postOK.sound (hS : 0 < S) (h : postOK S s v k w q = true) :
     0 < q ∧ rat S s - rat S v ≤ rat S k * (1-rat S w^2) := by
   have hS' : 0 < (S : ℚ) := by exact_mod_cast hS
-  unfold postOK at h
-  obtain ⟨hq,hr⟩ := of_decide_eq_true h
+  unfold postOK at h; dsimp only at h
+  rw [Bool.and_eq_true, Nat.blt_eq, Nat.ble_eq] at h
+  obtain ⟨hq,hr⟩ := h
   have hh := Nat.cast_le (α := ℚ) |>.mpr hr
   push_cast at hh
   refine ⟨hq,?_⟩
@@ -249,13 +258,13 @@ theorem postOK.sound (hS : 0 < S) (h : postOK S s v k w q = true) :
   field_simp
   linarith only [hh]
 def coarseTest (S s v k : ℕ) (R : ℕ → ℕ) (l r t q : ℕ) : Bool :=
-  if t = 0 then true else if t ≤ 2 then preOK S s v k (cell R l)
-  else postOK S s v k (cell R (r-1)) q
+  cond (Nat.beq t 0) true
+    (cond (Nat.ble t 2) (preOK S s v k (cell R l)) (postOK S s v k (cell R (r - 1)) q))
 def coarseCost (S T₀ s v T k : ℕ) (P «X» U V : ℕ → ℕ) (l r t q : ℕ) : ℕ :=
-  if t = 0 then diff «X» l r
-  else if t ≤ 2 then
-    if t = 1 then endCost S (T₀+v) T (diff P l r) l r else (r-l)*(T₀+s)
-  else postCost S T₀ s v k q (r-l) (diff U l r) (diff V l r)
+  cond (Nat.beq t 0) (diff «X» l r)
+    (cond (Nat.ble t 2)
+      (cond (Nat.beq t 1) (endCost S (T₀ + v) T (diff P l r) l r) ((r - l) * (T₀ + s)))
+      (postCost S T₀ s v k q (r - l) (diff U l r) (diff V l r)))
 def coarseCheck (n S M T₀ s v T k p : ℕ) (R P «X» U V : ℕ → ℕ) : Bool :=
   runCheck n M p (coarseTest S s v k R) (coarseCost S T₀ s v T k P «X» U V)
 theorem coarseCheck.sound {M p : ℕ} {L : Layers (rat S M)} {z : ℚ}
@@ -271,26 +280,27 @@ theorem coarseCheck.sound {M p : ℕ} {L : Layers (rat S M)} {z : ℚ}
   intro l r t q hlr hr ht
   unfold coarseTest at ht
   unfold coarseCost
-  by_cases ht₀ : t = 0
-  · rw [ite_eq_left ht₀]
+  rcases t with _ | _ | _ | t
+  · simp only [show Nat.beq 0 0 = true from rfl, cond_true]
     exact hX.segment hlr.le hr
-  rw [ite_eq_right ht₀] at ht ⊢
-  by_cases ht₂ : t ≤ 2
-  · rw [ite_eq_left ht₂] at ht ⊢
-    obtain ⟨h₁,h₂⟩ := H.pre_segment hM F (rat_nonneg _ _) hz hlr hr (preOK.sound hS ht)
-    by_cases ht₁ : t = 1
-    · rw [ite_eq_left ht₁]
-      rw [← rat_add] at h₁
-      exact h₁.trans (endCost.sound hS hlr.le)
-    rw [ite_eq_right ht₁]
+  · simp only [show Nat.beq 1 0 = false from rfl, show Nat.ble 1 2 = true from rfl,
+      show Nat.beq 1 1 = true from rfl, cond_false, cond_true] at ht ⊢
+    obtain ⟨h₁, _⟩ := H.pre_segment hM F (rat_nonneg _ _) hz hlr hr (preOK.sound hS ht)
+    rw [← rat_add] at h₁
+    exact h₁.trans (endCost.sound hS hlr.le)
+  · simp only [show Nat.beq 2 0 = false from rfl, show Nat.ble 2 2 = true from rfl,
+      show Nat.beq 2 1 = false from rfl, cond_false, cond_true] at ht ⊢
+    obtain ⟨_, h₂⟩ := H.pre_segment hM F (rat_nonneg _ _) hz hlr hr (preOK.sound hS ht)
     apply h₂.trans_eq
     rw [← rat_add]
     unfold rat
-    rw [Nat.cast_mul,Nat.cast_sub hlr.le,mul_div_assoc]
-  rw [ite_eq_right ht₂] at ht ⊢
-  obtain ⟨hq,hs⟩ := postOK.sound hS ht
-  exact (H.post_segment hM F (rat_nonneg _ _) hz (rat_pos hS hq) hlr hr hs).trans
-    (postCost.sound hS hq hlr.le)
+    rw [Nat.cast_mul, Nat.cast_sub hlr.le, mul_div_assoc]
+  · have hb0 : Nat.beq (t + 3) 0 = false := Bool.eq_false_iff.mpr fun h => by rw [Nat.beq_eq] at h; omega
+    have hb2 : Nat.ble (t + 3) 2 = false := Bool.eq_false_iff.mpr fun h => by rw [Nat.ble_eq] at h; omega
+    simp only [hb0, hb2, cond_false] at ht ⊢
+    obtain ⟨hq, hs⟩ := postOK.sound hS ht
+    exact (H.post_segment hM F (rat_nonneg _ _) hz (rat_pos hS hq) hlr hr hs).trans
+      (postCost.sound hS hq hlr.le)
 end Iris71.Certificate
 end
 

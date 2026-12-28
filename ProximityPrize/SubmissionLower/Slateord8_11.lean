@@ -4,12 +4,11 @@ import ProximityPrize.SubmissionLower.OrdinaryBank
 import ProximityPrize.SubmissionLower.Slateord8_17
 import ProximityPrize.SubmissionLower.Slateord9_13
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 
 section TiltContact
 set_option autoImplicit false
-set_option Elab.async false
 set_option maxHeartbeats 2100000
 set_option maxRecDepth 24000
 set_option backward.isDefEq.respectTransparency false
@@ -43,7 +42,7 @@ variable {ξ : ℕ}
 theorem paid_points (hs : (∑ i∈J,μ i)+δ = n+γ)
     (hr : ξ≠0 → 36449 ≤ (∑ i∈J,(μ i-9))+δ)
     (hb : b+e*(n+γ)=m*J.card+h*a)
-    (hc : J.card=178363) (hξe : 5*ξ≤e) :
+    (hc : J.card=178353) (hξe : 5*ξ≤e) :
     b+(e-5*ξ)*δ ≤ h*a+∑ i∈J, payAt m e ξ (μ i) := by
   have hh : 5*ξ*36449 ≤ 5*ξ*((∑ i∈J,(μ i-9))+δ) := by
     by_cases he : ξ=0
@@ -70,7 +69,7 @@ theorem Trace.further_paid (τ : Trace ρ fam D S)
       (limitAt (131071+D.natDegree) (altitude (131071+D.natDegree) H) m e+D.natDegree*a) r)
     (hz : z ∈ clearSet (toE H) jets (hits fam jets H))
     (hn : ξ≠0 → eval (jets z) (toE (fourth H))≠0) (hξe : 5*ξ≤e)
-    (h₁ : 47292*j+D.natDegree*i≤r) (h₂ : hazard (Raw.index H)*j≤e-5*ξ) :
+    (h₁ : 47282*j+D.natDegree*i≤r) (h₂ : hazard (Raw.index H)*j≤e-5*ξ) :
     y ∈ Sprig.touch φ (jets z) (algebraMap E Φ (lifted E (ρ z))) i (j+1) := by
   obtain ⟨hz',hr⟩ := mem_filter.mp hz
   obtain ⟨hl,hv⟩ := mem_filter.mp hz'
@@ -100,7 +99,6 @@ end TiltContact
 
 section TiltSample
 set_option autoImplicit false
-set_option Elab.async false
 set_option maxHeartbeats 2100000
 set_option maxRecDepth 24000
 set_option backward.isDefEq.respectTransparency false
@@ -180,4 +178,3 @@ theorem Trace.select_sample (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
 end Aster71.Swell
 end
 end TiltSample
-

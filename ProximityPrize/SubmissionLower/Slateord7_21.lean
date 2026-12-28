@@ -1,9 +1,8 @@
 -- SweepCurve
 import ProximityPrize.SubmissionLower.Slateord7_22
 import ProximityPrize.SubmissionLower.SurfaceRank
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false

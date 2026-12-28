@@ -1,7 +1,8 @@
+-- Pure-Nat evaluators and cached cornerB4 over iwantaname21's 71.12 submission be9d010b
+-- (commit 31573dfd5); all mathematical statements preserved identically.
 import ProximityPrize.SubmissionLower.CroppedFee
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 /-! Compare two correction terms before taking an upper bound. -/
 set_option autoImplicit false
 set_option maxHeartbeats 1500000
@@ -80,19 +81,22 @@ theorem change_bound (hr : r ≤ R) (hk : k ≤ K) :
   omega
 
 def testStep (a w k b u m e δ j : ℕ) : Bool :=
-  let v := m-e*j
-  let z := m-(e+1)*j
-  pass a w k v && pass (a-b) (w-u) (k-2) z && decide (
-    w-u-3*(k-2+1) ≤ w-3*(k+1) ∧
-    price a w k v + (changeFee (w-3*(k+1)) (w-u-3*(k-2+1))
-      (arg w v a k) (arg (w-u) z (a-b) (k-2)) : ℤ) ≤ (δ:ℤ) + price (a-b) (w-u) (k-2) z)
+  let v := m - e * j
+  let z := m - (e + 1) * j
+  let R := w - 3 * (k + 1)
+  let r := w - u - 3 * (k - 2 + 1)
+  pass a w k v && pass (a - b) (w - u) (k - 2) z && r.ble R &&
+    (pricePos a w k v + priceNeg (a - b) (w - u) (k - 2) z +
+      changeFee R r (arg w v a k) (arg (w - u) z (a - b) (k - 2))).ble
+      (δ + pricePos (a - b) (w - u) (k - 2) z + priceNeg a w k v)
 
 theorem checked_step {m e δ u : ℕ} (h : testStep a w k b u m e δ j = true) :
     cost a w k (m-e*j) ≤ δ + cost (a-b) (w-u) (k-2) (m-(e+1)*j) := by
-  simp only [testStep,pass,Bool.and_eq_true,decide_eq_true_eq] at h
-  obtain ⟨⟨⟨ha,hb,hc,hd⟩,⟨hi,hj,hl,hn⟩⟩,hr,hp⟩ := h
+  simp only [testStep, pass, Bool.and_eq_true, Nat.ble_eq] at h
+  obtain ⟨⟨⟨⟨⟨⟨ha, hb⟩, hc⟩, hd⟩, ⟨⟨⟨hi, hj⟩, hl⟩, hn⟩⟩, hr⟩, hp⟩ := h
   have h₁ := price_eq ha hb hc hd
   have h₂ := price_eq hi hj hl hn
+  rw [price_eq_sub] at h₁ h₂
   have h₃ := change_bound (x:=arg w (m-e*j) a k)
     (y:=arg (w-u) (m-(e+1)*j) (a-b) (k-2)) hr (Nat.sub_le k 2)
   unfold errorFix at h₁ h₂

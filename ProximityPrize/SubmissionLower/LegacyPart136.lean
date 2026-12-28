@@ -3,5 +3,5 @@ import ProximityPrize.SubmissionLower.SliceBox
 import ProximityPrize.SubmissionLower.ChartFields
 import ProximityPrize.SubmissionLower.SeedValuation
 import ProximityPrize.SubmissionLower.ChartSection
-set_option Elab.async false
 set_option linter.all false
+set_option Elab.async false

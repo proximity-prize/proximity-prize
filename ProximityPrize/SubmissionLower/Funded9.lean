@@ -7,9 +7,8 @@ import ProximityPrize.SubmissionLower.Firm9List3
 import ProximityPrize.SubmissionLower.Firm9List4
 import ProximityPrize.SubmissionLower.Firm9List5
 set_option linter.all false
-
-set_option autoImplicit false
 set_option Elab.async false
+set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 5000000
 noncomputable section

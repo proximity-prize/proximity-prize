@@ -1,8 +1,7 @@
 -- SweepShort
 import ProximityPrize.SubmissionLower.Arc014
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false

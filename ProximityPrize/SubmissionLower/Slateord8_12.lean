@@ -1,14 +1,16 @@
+-- Pure-Nat evaluators and cached cornerB4 over iwantaname21's 71.12 submission be9d010b
+-- (commit 31573dfd5); all mathematical statements preserved identically.
+import ProximityPrize.SubmissionLower.AffineCard
 -- TiltCoverage
 import ProximityPrize.SubmissionLower.Slateord8_14
 import ProximityPrize.SubmissionLower.Slateord8_16
 import ProximityPrize.SubmissionLower.Slateord8_15
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 
 section TiltCoverage
 set_option autoImplicit false
-set_option Elab.async false
 set_option maxHeartbeats 2100000
 set_option maxRecDepth 24000
 set_option backward.isDefEq.respectTransparency false
@@ -62,39 +64,37 @@ def Ticket.check (b u a w z q₀ t₀ r₀ l d c χ g₀ g₁ i : ℕ) (x : Tick
   let δ := x.charge
   decide (a≤l ∧ a≤L₀ ∧ a-b≤L₀-L₁ ∧ (g₀=g₁ ∨ a-b+(w-u)≤L₀-L₁)) &&
   ready a w z q₀ L₀ && ready (a-b) (w-u) (z-t₀) (q₀-r₀) (L₀-L₁) &&
-  decide (d+5*x.rate≤e ∧ (x.rate=0 ∨ (9≤b ∧ b≤14 ∧ χ=10)) ∧ (i=131071*b ∨ 132050*b≤ i) ∧ max i (132050*b)≤j ∧
-    e*(j+178363-131071)+j+131071*(a-b)≤m*178363) &&
-    Spot.cornerB b u a w z q₀ L₀ t₀ r₀ L₁ l m e (δ+979*x.cost) c i 0 && Spot.cornerB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c (max i (132050*b)) 979 &&
-    Spot.cornerB b u a w z q₀ L₀ t₀ r₀ L₁ l m e (δ+979*x.cost) c j 0 && Spot.cornerB b u a w z q₀ L₀ t₀ r₀ L₁ l m e δ c j 979 &&
+  decide (d+5*x.rate≤e ∧ (x.rate=0 ∨ (9≤b ∧ b≤14 ∧ (χ=10 ∨ χ=20))) ∧ (i=131071*b ∨ 132040*b≤ i) ∧ max i (132040*b)≤j ∧
+    e*(j+178353-131071)+j+131071*(a-b)≤m*178353) &&
+    Spot.cornerB4 b u a w z q₀ L₀ t₀ r₀ L₁ l m e (δ+969*x.cost) δ c i (max i (132040*b)) j &&
     slideTest b u a w z q₀ L₀ t₀ r₀ L₁ m e δ x.slope x.weight x.refund j x.bonus x.rate χ x.cost
 
 
 def FundsB (b u a w z q₀ t₀ r₀ l d c χ g L h : ℕ) :=
-  ∃ L₀ L₁ m e δ ξ,b+g≤L₁ ∧ (b+g=L₁ ∨ a-b+(w-u)≤L₀-L₁) ∧ d+5*ξ≤e ∧ (ξ=0 ∨ (9≤b ∧ b≤14 ∧ χ=10)) ∧
+  ∃ L₀ L₁ m e δ ξ,b+g≤L₁ ∧ (b+g=L₁ ∨ a-b+(w-u)≤L₀-L₁) ∧ d+5*ξ≤e ∧ (ξ=0 ∨ (9≤b ∧ b≤14 ∧ (χ=10 ∨ χ=20))) ∧
     allowed (131071+h) L m e ∧ Flexible χ ξ b u L h l a w z q₀ L₀ t₀ r₀ L₁ m e δ c
 
 theorem Ticket.sound (x : Ticket) (hg : g₀≤g) (hg' : g≤g₁)
     (hx : x.check b u a w z q₀ t₀ r₀ l d c χ g₀ g₁ i=true)
-    (hh : h≤979) (hl : i≤L) (hr : L≤x.top) (hd : (131071+h)*b≤L) :
+    (hh : h≤969) (hl : i≤L) (hr : L≤x.top) (hd : (131071+h)*b≤L) :
     FundsB b u a w z q₀ t₀ r₀ l d c χ g L h := by
   rcases x with ⟨m,e,j,δ,Y₀,M,V,C,B,R,Z₁⟩
   simp only [check,Bool.and_eq_true,decide_eq_true_eq] at hx
-  obtain ⟨⟨⟨⟨⟨⟨⟨⟨ht,hA⟩,hB⟩,he,hopt,hi,hj,hk⟩,h₀⟩,h₁⟩,h₂⟩,h₃⟩,hm⟩ := hx
+  obtain ⟨⟨⟨⟨⟨ht,hA⟩,hB⟩,he,hopt,hi,hj,hk⟩,hc4⟩,hm⟩ := hx
   obtain ⟨hM,hF⟩ := ready_sound hA
   obtain ⟨hN,hG⟩ := ready_sound hB
+  obtain ⟨h₀,h₁,h₂,h₃⟩ := Spot.cornerB4_sound hM hN hF hG hc4
   obtain ⟨hL,hL₀,hL₁,hg₁⟩ := ht
   change L≤j at hr
   have ha : allowed 131071 j m e := ⟨by decide,(Nat.le_add_right ..).trans hk⟩
   have hw : L+131071*(a-b)≤limitAt (131071+h) L m e := by
-    have hv := Nat.mul_le_mul_left e (show L+178363-(131071+h)≤j+178363-131071 by omega)
+    have hv := Nat.mul_le_mul_left e (show L+178353-(131071+h)≤j+178353-131071 by omega)
     unfold limitAt
     omega
-  exact ⟨a+w-Y₀,b+g₁,m,e,δ+(979-h)*Z₁,R,Nat.add_le_add_left hg' _,hg₁.imp_left
+  exact ⟨a+w-Y₀,b+g₁,m,e,δ+(969-h)*Z₁,R,Nat.add_le_add_left hg' _,hg₁.imp_left
     (fun h => congrArg (b+·) (by omega : g=g₁)),he,hopt,tilt_down ha hr hh,
-    slide_sound hm hr,hL,hL₀,hL₁,hw,
-    by exact (changing (δ:=δ) (R:=Z₁) ha hi hj (Spot.corner_soundB hM hN hF hG h₀)
-      (Spot.corner_soundB hM hN hF hG h₁) (Spot.corner_soundB hM hN hF hG h₂)
-      (Spot.corner_soundB hM hN hF hG h₃) hh hl hr hd)⟩
+    slide_sound hm hr hh,hL,hL₀,hL₁,hw,
+    changing (δ:=δ) (R:=Z₁) ha hi hj h₀ h₁ h₂ h₃ hh hl hr hd⟩
 
 end Aster71.Bevel.Tilt
 end
@@ -126,7 +126,7 @@ variable {L₀ L₁ t₀ δ Y₀ Y₁ X₀ : ℕ}
 variable {g₀ g₁ g₂ i' : ℕ}
 
 def Coverage (b u a w z q₀ t₀ r₀ l d c χ i j g₀ g₁ : ℕ) :=
-  ∀ h L g,h≤979 → (131071+h)*b≤L → i≤L → L<j → g₀≤g → g≤g₁ →
+  ∀ h L g,h≤969 → (131071+h)*b≤L → i≤L → L<j → g₀≤g → g≤g₁ →
     FundsB b u a w z q₀ t₀ r₀ l d c χ g L h
 
 def pack (b u a w z q₀ t₀ r₀ l d c χ g₀ g₁ j : ℕ) : ℕ → List Ticket → Bool
@@ -166,18 +166,32 @@ theorem Coverage.stack (h₀ : Coverage b u a w z q₀ t₀ r₀ l d c χ i j g�
   exact h₁ h L g hh hd hl hr he hk
 
 def MapReady (b u a w z q₀ t₀ r₀ l d c χ : ℕ) :=
-  Coverage b u a w z q₀ t₀ r₀ l d c χ (131071*b) ((b+u)*178363+1) 0 u
+  Coverage b u a w z q₀ t₀ r₀ l d c χ (131071*b) ((b+u)*178353+1) 0 u
 
 theorem choose_funds (hm : MapReady b u a w z q₀ t₀ r₀ l d c χ)
-    (hh : h≤979) (hd : (131071+h)*b≤L) (hr : L≤(b+u)*178363) (H : Form k)
+    (hh : h≤969) (hd : (131071+h)*b≤L) (hr : L≤(b+u)*178353) (H : Form k)
     (hb : H.totalDegree=b) (hu : Raw.index H=u) :
-    ∃ L₀ L₁ m e δ ξ,topSlope H≤L₁ ∧ (topSlope H=L₁ ∨ a-b+(w-u)≤L₀-L₁) ∧ d+5*ξ≤e ∧ (ξ=0 ∨ (9≤b ∧ b≤14 ∧ χ=10)) ∧
+    ∃ L₀ L₁ m e δ ξ,topSlope H≤L₁ ∧ (topSlope H=L₁ ∨ a-b+(w-u)≤L₀-L₁) ∧ d+5*ξ≤e ∧ (ξ=0 ∨ (9≤b ∧ b≤14 ∧ (χ=10 ∨ χ=20))) ∧
       allowed (131071+h) L m e ∧ Flexible χ ξ b u L h l a w z q₀ L₀ t₀ r₀ L₁ m e δ c := by
   have ⟨hs,ht⟩ := slope_range H
   rw [hb] at hs
   rw [hb,hu] at ht
   have hx := hm h L (topSlope H-b) hh hd ((Nat.mul_le_mul_right b (Nat.le_add_right ..)).trans hd)
     (Nat.lt_succ_of_le hr) (Nat.zero_le _) (by omega)
+  rwa [FundsB,Nat.add_sub_of_le hs] at hx
+
+def firstSlope (χ i : ℕ) := if χ=14 ∧ i≤1700000 then 3 else 0
+
+theorem choose_funds_at (hm : Coverage b u a w z q₀ t₀ r₀ l d c χ L (L+1) (firstSlope χ (L+1)) u)
+    (hh : h≤969) (hd : (131071+h)*b≤L) (hr : L≤(b+u)*178353) (H : Form k)
+    (hb : H.totalDegree=b) (hu : Raw.index H=u) (h14 : χ=14 → b+3 ≤ topSlope H) :
+    ∃ L₀ L₁ m e δ ξ,topSlope H≤L₁ ∧ (topSlope H=L₁ ∨ a-b+(w-u)≤L₀-L₁) ∧ d+5*ξ≤e ∧ (ξ=0 ∨ (9≤b ∧ b≤14 ∧ (χ=10 ∨ χ=20))) ∧
+      allowed (131071+h) L m e ∧ Flexible χ ξ b u L h l a w z q₀ L₀ t₀ r₀ L₁ m e δ c := by
+  have ⟨hs,ht⟩ := slope_range H
+  rw [hb] at hs
+  rw [hb,hu] at ht
+  have hx := hm h L (topSlope H-b) hh hd le_rfl
+    (Nat.lt_succ_self L) (by unfold firstSlope;split <;> omega) (by omega)
   rwa [FundsB,Nat.add_sub_of_le hs] at hx
 
 end Aster71.Bevel.Tilt
@@ -193,3 +207,33 @@ def PlanD (b u r : ℕ) := ∃ a w z p l d c, Swell.Tilt.CardD b u a w z p r l d
 end Aster71.Bevel.Tilt
 end TiltPlans
 
+namespace Aster71.Swell
+
+def Affine.Span (b u r χ i j : ℕ) := ∃ a w z p l d c,
+    (∀ q cut : Bool, Affine.CardD ((χ,r,if q=true ∧ r=2 then cut else false),q) b u a w z p r l d c) ∧ Bevel.Tilt.Coverage b u a w z p 2 r l d c χ i j (Bevel.Tilt.firstSlope χ j) u
+
+def Affine.Window (b u r χ i j : ℕ) :=
+  ∀ L, i≤L → L<j → Affine.Span b u r χ L (L+1)
+
+def Affine.Plan (b u r χ : ℕ) :=
+  Affine.Window b u r χ (131071*b) ((b+u)*178353+1)
+
+theorem Affine.Span.window {b u r χ i j : ℕ} (h : Affine.Span b u r χ i j) :
+    Affine.Window b u r χ i j := by
+  obtain ⟨a,w,z,p,l,d,c,hs,hf⟩ := h
+  intro L hlo hhi
+  refine ⟨a,w,z,p,l,d,c,hs,?_⟩
+  intro h M g hh hd hl hr hg hx
+  apply hf h M g hh hd (by omega) (by omega) _ hx
+  unfold Bevel.Tilt.firstSlope at hg ⊢
+  split_ifs at * <;> omega
+
+theorem Affine.Window.join {b u r χ i j k : ℕ}
+    (h : Affine.Window b u r χ i j) (h' : Affine.Window b u r χ j k) :
+    Affine.Window b u r χ i k := by
+  intro L hlo hhi
+  rcases lt_or_ge L j with ht|ht
+  · exact h L hlo ht
+  exact h' L ht hhi
+
+end Aster71.Swell

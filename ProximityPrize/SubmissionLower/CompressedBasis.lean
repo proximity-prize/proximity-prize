@@ -1,8 +1,7 @@
 import ProximityPrize.SubmissionLower.LegacyPart031
 import Mathlib.RingTheory.Localization.FractionRing
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 /-!
 A lower degree bound for the evaluation of a spanning family.
 
@@ -423,4 +422,3 @@ theorem compressed {s d t u w : ℕ} (hnode : Function.Injective node)
 
 end Koala7014.ShiftedBasis.Compression
 end
-

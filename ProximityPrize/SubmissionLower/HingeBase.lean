@@ -1,12 +1,11 @@
 -- PairPrefix
 import ProximityPrize.SubmissionLower.HingeFast
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 
 section PairPrefix
 set_option autoImplicit false
-set_option Elab.async false
 set_option maxHeartbeats 2100000
 set_option maxRecDepth 24000
 set_option backward.isDefEq.respectTransparency false
@@ -106,7 +105,6 @@ end PairPrefix
 
 section PairTiers
 set_option autoImplicit false
-set_option Elab.async false
 set_option maxHeartbeats 2100000
 set_option maxRecDepth 24000
 set_option backward.isDefEq.respectTransparency false
@@ -200,7 +198,6 @@ end PairTiers
 
 section PairBill
 set_option autoImplicit false
-set_option Elab.async false
 set_option maxHeartbeats 2100000
 set_option maxRecDepth 24000
 set_option backward.isDefEq.respectTransparency false
@@ -275,40 +272,40 @@ def plainDrift (b u l : ℕ) := l*plainBillRate b u
 
 structure plainOffer (b u a w l e p : ℕ) (k y : ℚ) : Prop where
   step : 0≤k
-  above : 979*k<y
-  cap : y≤979*l
-  gain : Cut p (plainBoth b u a w l) (plainDrift b u l)
-    (979*plainBoth b u a w l*47292) (k+1) (y-979*k) y (y/979)
-  bend : Cut p (plainBoth b u a w l) (plainDrift b u l)
-    (979*plainBoth b u a w l*hazard u) (k+1) (y-979*k) e (y/979)
+  above : 969*k<y
+  cap : y≤969*l
+  gain : Cut p (969*(plainBoth b u a w l+plainDrift b u l)) (plainDrift b u l)
+    (969*plainBoth b u a w l*47282) y (y-969*k) y (y/969)
+  bend : Cut p (969*(plainBoth b u a w l+plainDrift b u l)) (plainDrift b u l)
+    (969*plainBoth b u a w l*hazard u) y (y-969*k) e (y/969)
 def plainNodeTest (b u a w l e p k y : ℕ) :=
   let m := plainBoth b u a w l
   let n := plainDrift b u l
-  decide (979*k<y ∧ y≤979*l) &&
-    cutTest p m n (979*m*47292) (k+1) (y-979*k) y y &&
-    cutTest p m n (979*m*hazard u) (k+1) (y-979*k) e y
+  decide (969*k<y ∧ y≤969*l) &&
+    cutTest p (969*(m+n)) n (969*m*47282) y (y-969*k) y y &&
+    cutTest p (969*(m+n)) n (969*m*hazard u) y (y-969*k) e y
 
 theorem plainNode_sound (he : 0<e) (h : plainNodeTest b u a w l e p k j=true) :
     plainOffer b u a w l e p k j := by
   simp only [plainNodeTest,Bool.and_eq_true,decide_eq_true_eq] at h
   obtain ⟨⟨⟨ha,hb⟩,h₀⟩,h₁⟩ := h
   have hp := Nat.sub_pos_of_lt ha
-  have hx := cut_sound (Nat.succ_pos k) hp ((Nat.zero_le _).trans_lt ha) ((Nat.zero_le _).trans_lt ha) h₀
-  have hy := cut_sound (Nat.succ_pos k) hp he ((Nat.zero_le _).trans_lt ha) h₁
-  rw [Nat.cast_succ,Nat.cast_sub ha.le,Nat.cast_mul,Nat.cast_ofNat] at hx hy
+  have hx := cut_sound ((Nat.zero_le _).trans_lt ha) hp ((Nat.zero_le _).trans_lt ha) ((Nat.zero_le _).trans_lt ha) h₀
+  have hy := cut_sound ((Nat.zero_le _).trans_lt ha) hp he ((Nat.zero_le _).trans_lt ha) h₁
+  rw [Nat.cast_sub ha.le,Nat.cast_mul,Nat.cast_ofNat] at hx hy
   exact ⟨Nat.cast_nonneg _,by exact_mod_cast ha,by exact_mod_cast hb,hx,hy⟩
 
 theorem plainOffer.slope {y : ℚ} (he : 0<e) (h : plainOffer b u a w l e p k y) :
-    ∃ κ μ τ : ℚ,47292≤κ ∧ 0<μ ∧ k<τ ∧ τ≤l ∧ 979=κ*μ ∧
+    ∃ κ μ τ : ℚ,47282≤κ ∧ 0<μ ∧ k<τ ∧ τ≤l ∧ 969=κ*μ ∧
       κ*(μ*τ)=y ∧ hazard u*(μ*τ)≤e ∧
       Slash p (plainBoth b u a w l) (plainDrift b u l) k μ τ := by
   have h₀ := h.above
   have h₁ := h.cap
   have hy : 0<y := lt_of_le_of_lt (by positivity) h₀
-  let κ : ℚ := max 47292 ((hazard u:ℚ)*y/e)
-  have hk : 47292≤κ := le_max_left ..
+  let κ : ℚ := max 47282 ((hazard u:ℚ)*y/e)
+  have hk : 47282≤κ := le_max_left ..
   have hk' : 0<κ := lt_of_lt_of_le (by norm_num) hk
-  refine ⟨κ,979/κ,y/979,hk,by positivity,by linarith only [h₀],by linarith only [h₁],
+  refine ⟨κ,969/κ,y/969,hk,by positivity,by linarith only [h₀],by linarith only [h₁],
     ?_,?_,?_,slash hy he h.gain h.bend⟩
   · field_simp
   · field_simp
@@ -320,10 +317,10 @@ theorem Slash.plainToll (hp : admitted b u) (hl : l<4000000) (hμ : 0<μ) (hk : 
     (hh : Slash p (plainBoth b u a w l) (plainDrift b u l) k μ τ) :
     Deck.shared l k μ τ (plainPrice b u a w) (plainPrice b u (b-1) (u-2)) ≤
       1000000*((p:ℚ)+4) := by
-  let x := (k:ℚ)+1
+  let x : ℚ := ⌈τ⌉₊
   let D := μ*τ*(τ-k)
-  have hx : 0<x := by unfold x;positivity
   have hτ := (Nat.cast_nonneg _).trans_lt hk
+  have hx : 0≤x := by unfold x;positivity
   have hD : 0<D := mul_pos (mul_pos hμ ((Nat.cast_nonneg _).trans_lt hk)) (sub_pos.mpr hk)
   have h₀ : 2*(l:ℚ)*plainPrice b u a w ≤ 1000000*(plainBoth b u a w l:ℚ) := by
     unfold plainBoth
@@ -336,14 +333,18 @@ theorem Slash.plainToll (hp : admitted b u) (hl : l<4000000) (hμ : 0<μ) (hk : 
     linarith only [mul_le_mul_of_nonneg_left (plainPrice_le hp (b-1) (u-2))
       (show (0:ℚ)≤x*l by positivity)]
   have h₂ : (l:ℚ)≤4000000 := by exact_mod_cast hl.le
+  have hx' : x ≤ τ+1 := (Nat.ceil_lt_add_one hτ.le).le
+  have hm := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left hx'
+    (by norm_num : (0:ℚ)≤1000000)) (Nat.cast_nonneg (plainDrift b u l))
   have h₃ := add_le_add (add_le_add h₂ (div_le_div_of_nonneg_right h₀ hD.le))
-    (div_le_div_of_nonneg_right (add_le_add h₀ h₁) (mul_nonneg hx.le hτ.le))
+    (div_le_div_of_nonneg_right (add_le_add h₀ (h₁.trans hm)) (mul_nonneg hτ.le hτ.le))
   refine h₃.trans ?_
-  have he : (1000000*(plainBoth b u a w l:ℚ)+1000000*x*(plainDrift b u l:ℚ))/(x*τ) =
-      1000000*((plainBoth b u a w l:ℚ)/(x*τ)+(plainDrift b u l:ℚ)/τ) := by
+  have he : (1000000*(plainBoth b u a w l:ℚ)+1000000*(τ+1)*(plainDrift b u l:ℚ))/(τ*τ) =
+      1000000*(((plainBoth b u a w l:ℚ)+plainDrift b u l)/(τ*τ)+(plainDrift b u l:ℚ)/τ) := by
     field_simp
+    <;> ring
   rw [he,mul_div_assoc]
-  change (plainBoth b u a w l:ℚ)/(x*τ)+(plainDrift b u l:ℚ)/τ+(plainBoth b u a w l:ℚ)/D<_ at hh
+  change ((plainBoth b u a w l:ℚ)+plainDrift b u l)/(τ*τ)+(plainDrift b u l:ℚ)/τ+(plainBoth b u a w l:ℚ)/D<_ at hh
   linarith only [hh]
 
 

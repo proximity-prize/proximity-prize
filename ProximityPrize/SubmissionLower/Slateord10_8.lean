@@ -2,12 +2,11 @@
 import ProximityPrize.SubmissionLower.UpperCut
 import ProximityPrize.SubmissionLower.Slateord10_9
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 
 section ShortCost
 set_option autoImplicit false
-set_option Elab.async false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 16000
@@ -182,7 +181,6 @@ end ShortCost
 
 section ShortBridge
 set_option autoImplicit false
-set_option Elab.async false
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 16000
 noncomputable section

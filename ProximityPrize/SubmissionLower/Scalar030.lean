@@ -2,9 +2,8 @@
 import ProximityPrize.SubmissionLower.JointReduce
 import ProximityPrize.SubmissionLower.Scalar029
 set_option linter.all false
-
-set_option autoImplicit false
 set_option Elab.async false
+set_option autoImplicit false
 set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 3900000
@@ -12,7 +11,6 @@ set_option maxRecDepth 16000
 open Aster71
 
 section
-set_option Elab.async false
 noncomputable section
 open Aster71
 namespace Scalar7109.Contact.JointSeed
@@ -241,7 +239,6 @@ end
 end
 
 section
-set_option Elab.async false
 noncomputable section
 open Aster71
 namespace Scalar7109.Contact.JointSeed
@@ -344,7 +341,6 @@ end
 end
 
 section
-set_option Elab.async false
 noncomputable section
 open Aster71
 namespace Scalar7109.Contact.JointSeed

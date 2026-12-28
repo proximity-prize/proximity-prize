@@ -1,6 +1,5 @@
 import ProximityPrize.SubmissionLower.Arc018
 set_option linter.all false
-
 set_option Elab.async false
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
@@ -49,12 +48,12 @@ variable {b₀ w₀ : ℕ}
 /-- A surface rate is valid if the tangent test fits in the reserve assigned to it. -/
 structure ReserveFresh (r : Rate) (d b s price extra steps : ℕ) : Prop where
   upper : (r.c+1)*(r.surface+extra) ≤ price^2
-  room : r.wt d + steps ≤ (r.x-18735)*(r.surface+extra)
+  room : r.wt d + steps ≤ (r.x-18740)*(r.surface+extra)
   size : steps < 2130706433
   positive : 0 < steps
   tangent : b*((37236*37236+2*37236)*s) ≤ steps*83000
 
-def freshRate (b s : ℕ) := if b ≤ 10 ∧ s ≤ 18 then 87607 else if b ≤ 11 ∧ s ≤ 20 then 87633 else if b ≤ 12 ∧ s ≤ 22 then 87660 else if b ≤ 13 ∧ s ≤ 24 then 87691 else if b ≤ 14 ∧ s ≤ 26 then 87724 else if b ≤ 25 ∧ s ≤ 48 then 88287 else 88526
+def freshRate (b s : ℕ) := if b ≤ 10 ∧ s ≤ 18 then 87636 else if b ≤ 11 ∧ s ≤ 20 then 87661 else if b ≤ 12 ∧ s ≤ 22 then 87689 else if b ≤ 13 ∧ s ≤ 24 then 87719 else if b ≤ 14 ∧ s ≤ 26 then 87752 else if b ≤ 25 ∧ s ≤ 48 then 88315 else 88554
 
 theorem reserve_fresh (hr : r.Valid b.d) (hb : b₀ ≤ 28) (hs : s ≤ 54) :
     ∃ extra steps, ReserveFresh r b.d b₀ s (freshRate b₀ s) extra steps := by
@@ -168,9 +167,9 @@ theorem Heavy.poleFresh [CharP E 2130706433]
   have h' : b.d ≤ r.x := by omega
   have hfee : Tariff B₀ s v₀ Q (r.wt b.d) :=
     ⟨h₁.check _ _ _ _ h' hn,h₂.check _ _ _ _ h' hn⟩
-  have hw : 18735 < r.x := by omega
+  have hw : 18740 < r.x := by omega
   have he := spec.room
-  generalize hδ : (18735:ℕ) = δ₁ at hw he
+  generalize hδ : (18740:ℕ) = δ₁ at hw he
   have hc := Motion.controlled h₁ h₂ hm
   have hQ : Still (M₀.differential d) D steps Q := h.still hfee
     (t:=r.x-δ₁) (by omega) he (hJ.check hm rfl b hδ hw.le hn)

@@ -1,9 +1,8 @@
 import ProximityPrize.SubmissionLower.Arc181
 import ProximityPrize.SubmissionLower.TaxBoard
 set_option linter.all false
-
-set_option autoImplicit false
 set_option Elab.async false
+set_option autoImplicit false
 set_option maxHeartbeats 2100000
 set_option maxRecDepth 24000
 set_option backward.isDefEq.respectTransparency false
@@ -44,7 +43,7 @@ def Compact (b u floor A U : ℕ) :=
 
 structure CompactBill (b u n floor : ℕ) : Prop where
   ready : ∃ (W : Trial) (A U : ℕ) (xs : List (Voucher b u floor)) (next : ℕ → ℕ → Third),
-    Compact b u floor A U ∧ Trimmed W A U ∧ 
+    Compact b u floor A U ∧ Trimmed W A U ∧
       paidOK W A U next b u n floor xs=true
 
 end Aster71.Tests
@@ -83,7 +82,7 @@ variable {p q : ℕ}
 
 variable {W : Trial} {A U floor : ℕ}
 
-theorem compactSecond (src : Source ρ fam R E) (fit : Fits fam 132050)
+theorem compactSecond (src : Source ρ fam R E) (fit : Fits fam 132040)
     (h : Rich fam jets R H floor) (hn : (hits fam jets H).card ≤ n)
     (hs : Compact H.totalDegree (Raw.index H) floor A U) (hw : Trimmed W A U)
     (h₁ : W.r≤H.totalDegree) (h₂ : W.t≤Raw.index H)
@@ -118,7 +117,7 @@ theorem compactSecond (src : Source ρ fam R E) (fit : Fits fam 132050)
 
 variable {D : Polynomial k} {S : Banner.Axis k}
 
-theorem advanceCompact {floor : ℕ} (src : Source ρ fam R E) (fit : Fits fam 132050)
+theorem advanceCompact {floor : ℕ} (src : Source ρ fam R E) (fit : Fits fam 132040)
     (τ : Swell.Trace ρ fam D S)
     (h : Rich fam jets R H floor) (pick : ShortPick fam jets R H)
     (early : ∀ {G : Form k} {n : ℕ}, Rich fam jets R G n → Raw.index G ≤ 4 →
@@ -183,4 +182,3 @@ theorem advanceCompact {floor : ℕ} (src : Source ρ fam R E) (fit : Fits fam 1
 
 end Aster71.Contact
 end
-

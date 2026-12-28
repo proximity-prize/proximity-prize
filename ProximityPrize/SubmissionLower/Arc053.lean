@@ -7,12 +7,11 @@ import ProximityPrize.SubmissionLower.Arc051
 import ProximityPrize.SubmissionLower.Arc052
 import ProximityPrize.SubmissionLower.LiftCases
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 
 section Arc053
 set_option autoImplicit false
-set_option Elab.async false
 set_option maxHeartbeats 6000000
 set_option maxRecDepth 18000
 noncomputable section
@@ -29,7 +28,7 @@ def pairDue (t : ℕ) : ℕ :=
   if t=8 then 101620000000000000 else 97810000000000000
 
 theorem early {b u : ℕ} (hu : 3≤u) (hv : u≤4) (hb : b≤32) :
-    graphI b u (due u) true ∨ Contact.GridCertificate 132050 b u (primary.price u) := by
+    graphI b u (due u) true ∨ Contact.GridCertificate 132040 b u (primary.price u) := by
   interval_cases u
   · by_cases he : b ≤ 14
     · left; interval_cases b <;> decide +kernel
@@ -142,7 +141,6 @@ end Arc053
 
 section Arc064
 set_option autoImplicit false
-set_option Elab.async false
 set_option maxHeartbeats 7000000
 set_option maxRecDepth 18000
 noncomputable section
@@ -181,7 +179,7 @@ def wideGarden (b u : ℕ) :=
   (u=11 ∧ (7≤b ∧ b≤14 ∨ 18≤b ∧ b≤21)) ∨ (u=12 ∧ 14≤b ∧ b≤15)
 
 theorem reduce_pairs {b u : ℕ} (hg : garden b u) (hu : 5 ≤ u) :
-    wideGarden b u ∨ Contact.GridCertificate 132050 b u (boostPrice b u) := by
+    wideGarden b u ∨ Contact.GridCertificate 132040 b u (boostPrice b u) := by
   by_cases hn : wideGarden b u
   · exact Or.inl hn
   unfold wideGarden narrow at hn

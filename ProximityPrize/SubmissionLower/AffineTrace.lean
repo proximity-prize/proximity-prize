@@ -3,9 +3,8 @@ import ProximityPrize.SubmissionLower.TidePack
 import ProximityPrize.SubmissionLower.TideQuota
 import ProximityPrize.SubmissionLower.Slateord8_11
 import ProximityPrize.SubmissionLower.Slateord9_13
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 section
 set_option linter.unusedSectionVars false
@@ -43,15 +42,12 @@ local notation "pd" => MvPolynomial.pderiv
 
 variable {χ ξ : ℕ} {fast cut : Bool} {rm : ℕ}
 
-def Affine.Plan (b u r χ : ℕ) := ∃ a w z p l d c,
-    (∀ q cut : Bool, Affine.CardD ((χ,r,if q=true ∧ r=2 then cut else false),q) b u a w z p r l d c) ∧ Bevel.Tilt.MapReady b u a w z p 2 r l d c χ
-
 theorem Trace.affine_sample (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
     (hh : PrimeCase fam jets R H) (hu : Raw.index H=6) (htop : Clipped.endWeight H = 2)
     (hl : 8 ≤ H.totalDegree) (hr : H.totalDegree ≤ 15)
     (hξ : ξ≠0 → 9≤H.totalDegree ∧ H.totalDegree≤14)
-    (ht : ξ≠0 → χ<20 ∧ fourth H≠0)
-    (hplus : χ<20 ∨ 250490000000000000 < (hits fam jets H).card) :
+    (ht : ξ≠0 → fourth H≠0)
+    (hχ : χ<30) (hplus : χ<20 ∨ 250580000000000000 < (hits fam jets H).card) :
     ∃ B : Finset K, B ⊆ hits fam jets H ∧
       Affine.budget ((χ,rm,cut),fast) H.totalDegree (Raw.index H)<B.card ∧
       (∀ z ∈ B, ξ≠0 → eval (jets z) (toE (fourth H))≠0) ∧
@@ -59,21 +55,45 @@ theorem Trace.affine_sample (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
   obtain ⟨A,hA,hlo,hvalid⟩ : ∃ A : Finset K, A ⊆ hits fam jets H ∧
       Affine.amount ((χ,rm,cut),fast) H.totalDegree (Raw.index H)<A.card+160000000000000 ∧
       (∀ z ∈ A, ξ≠0 → eval (jets z) (toE (fourth H))≠0) := by
-    by_cases hχ : χ<20
-    · by_cases hhξ : ξ=0
-      · refine ⟨_,Finset.Subset.refl _,?_,fun z _ hz => (hz hhξ).elim⟩
-        simp only [Affine.amount,hχ,↓reduceIte]
-        exact hh.large.trans_le (Nat.le_add_right ..)
-      obtain ⟨hl',hr'⟩ := hξ hhξ
-      obtain ⟨A,hA,hlo,hvalid⟩ := τ.select_sample (ξ:=ξ) g hh hu
-        (fun h => ⟨hl',hr',(ht h).2⟩)
-      refine ⟨A,hA,?_,hvalid⟩
-      rw [Tilt.budget,hu,if_pos ⟨hl',hr',rfl⟩] at hlo
-      simp only [Affine.amount,hχ,↓reduceIte,hu]
-      omega
-    refine ⟨_,Finset.Subset.refl _,?_,fun _ _ h => (hχ (ht h).1).elim⟩
-    simp only [Affine.amount,hχ,↓reduceIte]
-    exact (hplus.resolve_left hχ).trans_le (Nat.le_add_right ..)
+    have hbase : Affine.amount ((χ,rm,cut),fast) H.totalDegree (Raw.index H) < (hits fam jets H).card := by
+      unfold Affine.amount
+      split
+      · exact hh.large
+      next h => exact hplus.resolve_left h
+    by_cases hz : ξ=0
+    · exact ⟨_,Finset.Subset.refl _,hbase.trans_le (Nat.le_add_right ..),fun _ _ h => (h hz).elim⟩
+    obtain ⟨hl',hr'⟩ := hξ hz
+    have hn := ht hz
+    obtain ⟨table⟩ := g.table
+    let bad := fun z : K => eval (jets z) (toE (fourth H))=0
+    let A := hits fam jets H
+    let B := A.filter bad
+    have hbad : B.card ≤ 160000000000000 := by
+      by_cases hnB : B.Nonempty
+      case neg =>
+        rw [not_nonempty_iff_eq_empty.mp hnB,card_empty]
+        exact Nat.zero_le _
+      have hv : toE (fourth H) ∈ flat.frame E 229 0 := by
+        rw [flat_mem,base_degree,base_index]
+        exact flat_fourth hu.le (hh.toAtom.degree g.seed)
+      have hd : ¬toE H ∣ toE (fourth H) := by
+        intro hd
+        have h := (local_dvd hh.prime hh.degree_pos).mp hd
+        have hx := Raw.index_factor hn h
+        have := (flat_fourth hu.le (hh.toAtom.degree g.seed)).2
+        omega
+      have hh' := hh.full.restrict (show B ⊆ A from filter_subset ..) hnB
+      have hroot := hh'.intersection table.toSetup hv hd (fun z hz => (mem_filter.mp hz).2)
+      rw [hu] at hroot
+      have Hpay : Below H.totalDegree 6 229 0 160000000000000 := by
+        generalize H.totalDegree = b at hl' hr' ⊢
+        interval_cases b <;> decide
+      exact Nat.cast_le.mp (hroot.trans (Below.sound Hpay).le)
+    refine ⟨A.filter (fun z => ¬bad z),filter_subset ..,?_,fun z hz _ => (mem_filter.mp hz).2⟩
+    have hsum : B.card+(A.filter (fun z => ¬bad z)).card=A.card :=
+      card_filter_add_card_filter_not bad
+    unfold A at hsum ⊢
+    omega
   obtain ⟨table⟩ := g.table
   let F := pd 3 (pd 3 H)
   have hn : F≠0 := second_ne htop
@@ -111,7 +131,7 @@ theorem Trace.affine_sample (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
       · generalize H.totalDegree = b at hl hr ⊢
         interval_cases b <;> decide
       decide
-    unfold Affine.budget
+    rw [Affine.budget,if_neg (show ¬30≤χ by omega)]
     omega
   rw [pderiv_map,pderiv_map]
   exact (mem_filter.mp hz).2
@@ -121,8 +141,9 @@ theorem Trace.affine {r₂ χ : ℕ} (τ : Trace ρ fam D S) (g : Inlet ρ fam R
     (hu₆ : Raw.index H = 6) (htop : Clipped.endWeight H = 2)
     (hpair : DoubleCut.topPair H=r₂)
     (hbl : 8 ≤ H.totalDegree) (hbr : H.totalDegree ≤ 15)
-    (hact : χ=10 → fourth H≠0)
-    (hplus : χ<20 ∨ 250490000000000000 < (hits fam jets H).card)
+    (hact : (χ=10 ∨ χ=20) → fourth H≠0)
+    (hχ : χ<30) (h14 : χ=14 → H.totalDegree+3 ≤ topSlope H)
+    (hlow : r₂=2 → χ=15 → H.totalDegree=12 → topSlope H≤14) (hplus : χ<20 ∨ 250580000000000000 < (hits fam jets H).card)
     (hreserve : ∀ μ : I → ℕ, (∀ i,Precision (grid ρ i) (word ρ fam i) H (μ i)) →
       ∀ L₀ L₁ y, (topSlope H=L₁ ∨ y≤L₀-L₁) →
       Savings χ H.totalDegree (Raw.index H) (altitude (131071+D.natDegree) H)
@@ -130,13 +151,15 @@ theorem Trace.affine {r₂ χ : ℕ} (τ : Trace ρ fam D S) (g : Inlet ρ fam R
     (hp : Affine.Plan H.totalDegree (Raw.index H) r₂ χ) : False := by
   have hsz := τ.short
   let d := 131071+D.natDegree
-  have hd : d≤132050 := (Nat.add_le_add_left τ.short 131071).trans (by decide)
-  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178363 := by
+  have hd : d≤132040 := (Nat.add_le_add_left τ.short 131071).trans (by decide)
+  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178353 := by
     by_contra! he
     exact hh.high.not_ge (Inlet.tall_cost hh.toRich g he.le hd τ.fits).le
-  obtain ⟨a,w,z₀,p₀,l,d₀,c,p,hfund⟩ := hp
-  obtain ⟨L₀,L₁,m,e,δ,ξ,hS,hS',he,hopt,hallow,hF⟩ := Bevel.Tilt.choose_funds hfund
-    hsz (altitude_degree d hh.prime.ne_zero) hL H rfl rfl
+  have hdeg := altitude_degree d hh.prime.ne_zero
+  obtain ⟨a,w,z₀,p₀,l,d₀,c,p,hfund⟩ := hp (altitude d H)
+    ((Nat.mul_le_mul_right _ (Nat.le_add_right ..)).trans hdeg) (Nat.lt_succ_of_le hL)
+  obtain ⟨L₀,L₁,m,e,δ,ξ,hS,hS',he,hopt,hallow,hF⟩ := Bevel.Tilt.choose_funds_at hfund
+    hsz (altitude_degree d hh.prime.ne_zero) hL H rfl rfl h14
   have hq := DoubleCut.span_width (E:=E) htop hu₆ hpair
   obtain ⟨L,hL',hAL,φ,hφ,hf⟩ := field hh.full.prime
   obtain ⟨table⟩ := g.table
@@ -147,7 +170,12 @@ theorem Trace.affine {r₂ χ : ℕ} (τ : Trace ρ fam D S) (g : Inlet ρ fam R
     exact base_ne (second_ne htop)
   have hfull := hh.full
   rw [hu₆] at hfull
-  obtain ⟨fast,cut,δ',hpath⟩ := Affine.choice χ ((DoubleCut.base_pair H).trans hpair) hfull table hφ hf hc hn hbl hbr
+  have hLowE : r₂=2 → χ=15 → H.totalDegree=12 → WeightCap Bevel.slope 14 (toE H) := by
+    intro h₁ h₂ h₃
+    apply Finset.sup_le_iff.mp
+    rw [base_support]
+    exact hlow h₁ h₂ h₃
+  obtain ⟨fast,cut,δ',hpath⟩ := Affine.choice χ hχ ((DoubleCut.base_pair H).trans hpair) hfull table hφ hf hc hn hbl hbr hLowE
   specialize p fast cut
   have ho : OrderedD H.totalDegree a w z₀ p₀ r₂ := by
     intro t
@@ -164,7 +192,7 @@ theorem Trace.affine {r₂ χ : ℕ} (τ : Trace ρ fam D S) (g : Inlet ρ fam R
   obtain ⟨n,hn,y,hy,hroof,h₀⟩ := Bevel.interpolateSliding hh.toAtom τ.positive htop hpair hS hS'
     (bdr:=r) (π:=S.swap l) (fun P hv => Bevel.stable_axis S P hv) hμ IRSProfile.card_index funded hφ hF hr'
   obtain ⟨A,hA,hcard,hvalid,hsecond⟩ := τ.affine_sample (ξ:=ξ) (fast:=fast) (rm:=r₂) (cut:=if fast=true ∧ r₂=2 then cut else false) g hh hu₆ htop
-    hbl hbr (fun hn => ⟨(hopt.resolve_left hn).1,(hopt.resolve_left hn).2.1⟩) (fun hn => ⟨by have := (hopt.resolve_left hn).2.2;omega,hact (hopt.resolve_left hn).2.2⟩) hplus
+    hbl hbr (fun hn => ⟨(hopt.resolve_left hn).1,(hopt.resolve_left hn).2.1⟩) (fun hn => hact (hopt.resolve_left hn).2.2) hχ hplus
   have hh' := hh.full.restrict hA (card_pos.mp (lt_of_le_of_lt (Nat.zero_le _) hcard))
   apply Affine.rejectD (m:=e-5*ξ) hh' table hcard hh.band (hh.toAtom.short g.seed) hpath hsecond hφ hf
     ρ h₀ hroof hq hu₆ p (hs n hn) hsz (by omega)
@@ -177,4 +205,3 @@ end Aster71.Swell
 
 end
 end
-

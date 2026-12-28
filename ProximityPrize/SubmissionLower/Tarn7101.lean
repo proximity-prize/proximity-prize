@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionLower.LegacyPart214
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 set_option linter.unusedSectionVars false
 section
 set_option autoImplicit false

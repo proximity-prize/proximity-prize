@@ -4,9 +4,8 @@ import ProximityPrize.SubmissionLower.Bentmix6_10
 import ProximityPrize.SubmissionLower.Bentmix6_9
 import ProximityPrize.SubmissionLower.Bentmix6_11
 import ProximityPrize.SubmissionLower.Bentmix6_4
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 section
 set_option linter.unusedSectionVars false
@@ -42,7 +41,7 @@ local notation "jets" => fieldJet E ρ fam
 open Clipped Bevel
 
 
-theorem linear_cases (hc : 2≤b) (hr : b≤16) (hu : u=6) : PlanM b u := by
+theorem linear_cases (hc : 2≤b) (hr : b≤16) (hu : u=6) (hn : ¬(9≤b ∧ b≤11)) : PlanM b u := by
   subst u
   interval_cases b
   · exact plan_mix6_2
@@ -52,9 +51,9 @@ theorem linear_cases (hc : 2≤b) (hr : b≤16) (hu : u=6) : PlanM b u := by
   · exact plan_mix6_6
   · exact plan_mix6_7
   · exact plan_mix6_8
-  · exact plan_mix6_9
-  · exact plan_mix6_10
-  · exact plan_mix6_11
+  · omega
+  · omega
+  · omega
   · exact plan_mix6_12
   · exact plan_mix6_13
   · exact plan_mix6_14
@@ -68,13 +67,28 @@ theorem Trace.quadratic_six (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
   obtain ⟨hi,hb,hr⟩ := τ.index_six g hh
   refine ⟨hi,hb,hr,?_⟩
   by_contra htop
-  have hm := linear_cases hb hr hi
   have ht : endWeight (toE H) ≤ 1 := by
     rw [base_top];have := cap₆ hi;omega
   by_cases hd : pderiv 2 (pderiv 3 (toE H))=0
   · obtain ⟨table⟩ := g.table
     exact (hh.close_sixteen table g.seed hi (by omega) (by omega) ht hd).elim
-  exact (τ.haltM g hh hu hi ht hd hm).elim
+  by_cases hn : 9≤H.totalDegree ∧ H.totalDegree≤11
+  · obtain ⟨χ,hm,hinc,hg⟩ := τ.split_labels g hh (Or.inl hi)
+    refine τ.gapLine g hh hu hi ht hd (Or.inl hi) (by omega) ?_ hm hinc hg ?_
+    · rw [hi]
+      obtain ⟨hl,hr'⟩ := hn
+      interval_cases H.totalDegree <;> decide
+    rw [hi]
+    have hχ : χ=30 ∨ χ=31 := by omega
+    obtain ⟨hl,hr'⟩ := hn
+    rcases hχ with rfl | rfl <;> interval_cases H.totalDegree
+    · exact plan_mix6_9_30
+    · exact plan_mix6_10_30
+    · exact plan_mix6_11_30
+    · exact plan_mix6_9_31
+    · exact plan_mix6_10_31
+    · exact plan_mix6_11_31
+  exact τ.haltM g hh hu hi ht hd (linear_cases hb hr hi hn)
 
 end Aster71.Swell
 end

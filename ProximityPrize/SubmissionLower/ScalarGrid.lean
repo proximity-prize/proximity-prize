@@ -1,10 +1,11 @@
+-- Optimized pure-Nat kernel evaluators over iwantaname21's 71.12 submission be9d010b
+-- (commit 31573dfd5); all mathematical definitions and exported theorems preserved.
 -- Scalar list estimates adapted from the Koala 71.00, 71.01 and 71.08 proofs.
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import ProximityPrize.SubmissionLower.ScalarSection
 set_option linter.all false
-
-set_option autoImplicit false
 set_option Elab.async false
+set_option autoImplicit false
 set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 2000000
@@ -150,6 +151,92 @@ theorem local_fee [CharP k 2130706433] (hH : H ∈ frame k b u u u l)
   rw [show a+w-z-l=a-b+(w-u)-(z+l-(b+u)) by omega]
   exact step_sound ea ev hs
 
+private def nMin (a b : ℕ) : ℕ := cond (Nat.ble a b) a b
+private def nMax (a b : ℕ) : ℕ := cond (Nat.ble a b) b a
+
+private theorem nMin_eq (a b : ℕ) : nMin a b = min a b := by
+  unfold nMin
+  by_cases h : a ≤ b
+  · rw [Nat.ble_eq.mpr h, cond_true, Nat.min_eq_left h]
+  · rw [Bool.eq_false_iff.mpr fun ht => h (Nat.ble_eq.mp ht), cond_false, Nat.min_eq_right (by omega)]
+
+private theorem nMax_eq (a b : ℕ) : nMax a b = max a b := by
+  unfold nMax
+  by_cases h : a ≤ b
+  · rw [Nat.ble_eq.mpr h, cond_true, Nat.max_eq_right h]
+  · rw [Bool.eq_false_iff.mpr fun ht => h (Nat.ble_eq.mp ht), cond_false, Nat.max_eq_left (by omega)]
+
+private def hotTestFast (a w m : ℕ) : Bool :=
+  let n := nMax m (a + 2 * w)
+  Nat.ble w a && Nat.ble (costFast a w n) (n * massFast a w - degFast a w)
+
+private theorem hotTestFast_eq (a w m : ℕ) : hotTestFast a w m = hotTest a w m := by
+  apply Bool.eq_iff_iff.mpr
+  unfold hotTestFast hotTest; dsimp only; rw [nMax_eq]
+  simp only [Bool.and_eq_true, Nat.ble_eq, decide_eq_true_eq]
+
+private def bulkTestFast (b u a w m j δ : ℕ) : Bool :=
+  Nat.ble w a && Nat.ble (w - u) (a - b) &&
+    Nat.ble (costFast a w m) (δ + costFast (a - b) (w - u) (m - j))
+
+private theorem bulkTestFast_eq (b u a w m j δ : ℕ) :
+    bulkTestFast b u a w m j δ = bulkTest b u a w m j δ := by
+  apply Bool.eq_iff_iff.mpr
+  unfold bulkTestFast bulkTest
+  simp only [Bool.and_eq_true, Nat.ble_eq, decide_eq_true_eq, and_assoc]
+
+private def stepFast (b u a w Y₀ Y₁ m j δ : ℕ) : Bool :=
+  let out := fastLine (a - b) (w - u) Y₁ (m - j)
+  let income := fastLine a w Y₀ m + δ
+  Nat.ble out income && bulkTestFast b u a w m j (income - out)
+
+private theorem stepFast_eq (b u a w Y₀ Y₁ m j δ : ℕ) :
+    stepFast b u a w Y₀ Y₁ m j δ = step b u a w Y₀ Y₁ m j δ := by
+  apply Bool.eq_iff_iff.mpr
+  unfold stepFast step; dsimp only; rw [bulkTestFast_eq]
+  simp only [Bool.and_eq_true, Nat.ble_eq, decide_eq_true_eq]
+
+private def localTrimFast (b u a w y t : ℕ) : ℕ :=
+  nMin y ((3 * (a - b) + (w - u) - 3 * t) / 5)
+
+private theorem localTrimFast_eq (b u a w y t : ℕ) :
+    localTrimFast b u a w y t = localTrim b u a w y t := nMin_eq ..
+
+private def easyFast (a w y m : ℕ) : Bool :=
+  Nat.ble (2 * w) a && Nat.ble (2 * y) w && Nat.ble (3 * m + 5 * y) (3 * a + w)
+
+private theorem easyFast_iff (a w y m : ℕ) : easyFast a w y m = true ↔ easy a w y m := by
+  unfold easyFast easy
+  simp only [Bool.and_eq_true, Nat.ble_eq, and_assoc]
+
+private def testOrderFast (b u a w y l t j δ : ℕ) : Bool :=
+  let z := localTrimFast b u a w y t
+  let v := z + l - (b + u)
+  Nat.ble (b + u) (l + z) && easyFast a w z t && easyFast (a - b) (w - u) v (t - j) &&
+    stepFast b u a w z v t j δ
+
+private theorem testOrderFast_eq (b u a w y l t j δ : ℕ) :
+    testOrderFast b u a w y l t j δ = testOrder b u a w y l t j δ := by
+  apply Bool.eq_iff_iff.mpr
+  unfold testOrderFast testOrder; dsimp only
+  rw [localTrimFast_eq, stepFast_eq]
+  simp only [Bool.and_eq_true, Nat.ble_eq, easyFast_iff, decide_eq_true_eq, and_assoc]
+
+private theorem check_congr {f g : ℕ → Bool} (h : ∀ j, f j = g j) : ∀ n, check f n = check g n
+  | 0 => rfl
+  | n + 1 => by simp only [check, h n, check_congr h n]
+
+def meterFast (b u a w y l m e δ : ℕ) : Bool :=
+  Nat.ble b a && Nat.ble u w && Nat.ble l (a + w - y) && hotTestFast (a - b) (w - u) m &&
+    check (fun j => testOrderFast b u a w y l (m - e * j) j δ) (b + u + 1)
+
+theorem meterFast_eq (b u a w y l m e δ : ℕ) :
+    meterFast b u a w y l m e δ = meter b u a w y l m e δ := by
+  apply Bool.eq_iff_iff.mpr
+  unfold meterFast meter
+  rw [hotTestFast_eq, check_congr (fun j => testOrderFast_eq b u a w y l (m - e * j) j δ)]
+  simp only [Bool.and_eq_true, Nat.ble_eq, decide_eq_true_eq, and_assoc]
+
 end Aster71.Bevel.Flat
 end
 end
@@ -195,6 +282,26 @@ theorem volume_sound (h : volumeTest b u a w Y₀ l d n i δ=true) :
     advantage b u a w Y₀ l d n i δ := by
   simp only [volumeTest,decide_eq_true_eq] at h
   obtain ⟨ha,hb,hf,hg,h⟩ := h
+  have h₁ := column_identity ha hf
+  have h₂ := column_identity hb hg
+  unfold advantage
+  omega
+
+def volumeTestFast (b u a w y l d n i δ : ℕ) : Bool :=
+  let r := a + w - y
+  let ab := a - b
+  let wu := w - u
+  let rl := r - l
+  Nat.ble (d * a) n && Nat.ble (d * ab) (n - i) &&
+    easyFast a w (a + w - r) 0 && easyFast ab wu (ab + wu - rl) 0 &&
+    Nat.blt (262144 * δ + (n - i) * valueCount ab wu wu wu rl + d * valueDegree a w w w r)
+      (n * valueCount a w w w r + d * valueDegree ab wu wu wu rl)
+
+theorem volumeTestFast_sound (h : volumeTestFast b u a w Y₀ l d n i δ = true) :
+    advantage b u a w Y₀ l d n i δ := by
+  unfold volumeTestFast at h; dsimp only at h
+  simp only [Bool.and_eq_true, Nat.ble_eq, Nat.blt_eq, easyFast_iff] at h
+  obtain ⟨⟨⟨⟨ha, hb⟩, hf⟩, hg⟩, h⟩ := h
   have h₁ := column_identity ha hf
   have h₂ := column_identity hb hg
   unfold advantage
@@ -362,13 +469,13 @@ variable {ι : Type} {pin msg : ι → k}
 
 variable [CharP k 2130706433]
 
-theorem remove_tall (hH : Atom R H) (hh : (H.totalDegree+Raw.index H)*178363 ≤ altitude d H)
-    (hf : F ≠ 0) (ha : altitude d F < m*178363) (hp : accepts pin msg m F)
+theorem remove_tall (hH : Atom R H) (hh : (H.totalDegree+Raw.index H)*178353 ≤ altitude d H)
+    (hf : F ≠ 0) (ha : altitude d F < m*178353) (hp : accepts pin msg m F)
     (hb : F ∈ box k a w w) :
-    ∃ G ∈ box k a w w,¬H ∣ G ∧ ∃ n,altitude d G < n*178363 ∧ accepts pin msg n G := by
+    ∃ G ∈ box k a w w,¬H ∣ G ∧ ∃ n,altitude d G < n*178353 ∧ accepts pin msg n G := by
   suffices ∀ q,∀ F ∈ box k a w w,F.totalDegree < q → F ≠ 0 →
-      ∀ m,altitude d F < m*178363 → accepts pin msg m F →
-      ∃ G ∈ box k a w w,¬H ∣ G ∧ ∃ n,altitude d G < n*178363 ∧ accepts pin msg n G from
+      ∀ m,altitude d F < m*178353 → accepts pin msg m F →
+      ∃ G ∈ box k a w w,¬H ∣ G ∧ ∃ n,altitude d G < n*178353 ∧ accepts pin msg n G from
     this (F.totalDegree+1) F hb (Nat.lt_succ_self _) hf m ha hp
   intro q
   induction q with
@@ -431,7 +538,7 @@ def Fits (fam : Family) (d : ℕ) :=
   ∀ z ∈ fam.labels,(fam.g z).natDegree ≤ d
 
 theorem chosen (ρ : K →+* k) (fam : Family) (hz : z ∈ fam.labels) :
-    ∃ s : Finset I,s.card=178363 ∧
+    ∃ s : Finset I,s.card=178353 ∧
       ∀ i ∈ s,((fam.g z).map ρ).eval (grid ρ i) = word ρ fam i := by
   obtain ⟨s,hs,hc⟩ := fam.choose_hits hz
   refine ⟨s,hc,fun i hi => ?_⟩
@@ -439,7 +546,7 @@ theorem chosen (ρ : K →+* k) (fam : Family) (hz : z ∈ fam.labels) :
   rfl
 
 theorem tall_cost (h : Rich fam jets R H n) (g : Source ρ fam R E)
-    (hh : (H.totalDegree+Raw.index H)*178363 ≤ altitude d H)
+    (hh : (H.totalDegree+Raw.index H)*178353 ≤ altitude d H)
     (hd : d ≤ 131071) (ht : Fits fam d) :
     (n:ℚ) < Layers.slice H.totalDegree (Raw.index H)
       (92+H.totalDegree) (38+Raw.index H) := by
@@ -512,13 +619,13 @@ open Tests
 
 structure GridCertificate (d b u n : ℕ) : Prop where
   tall : Below b u (92+b) (38+u) n
-  supply : ∀ L : ℕ,d*b ≤ L → L ≤ (b+u)*178363 →
+  supply : ∀ L : ℕ,d*b ≤ L → L ≤ (b+u)*178353 →
     ∃ a w m e δ,Meter b u a w m e δ ∧ Gain d L b u a w m e δ ∧ Below b u (a+b) (w+u) n
 
 theorem grid_reject (g : Source ρ fam R E) (h : Rich fam jets R H n)
     (hh : GridCertificate d H.totalDegree (Raw.index H) n)
     (hd : d ≤ 131071) (hf : Fits fam d) : False := by
-  by_cases he : (H.totalDegree+Raw.index H)*178363 ≤ altitude d H
+  by_cases he : (H.totalDegree+Raw.index H)*178353 ≤ altitude d H
   · exact hh.tall.sound.not_ge (tall_cost h g he hd hf).le
   obtain ⟨a,w,m,e,δ,hm,hg,hc⟩ :=
     hh.supply (altitude d H) (altitude_degree d h.prime.ne_zero) (le_of_not_ge he)

@@ -1,8 +1,9 @@
+-- Pure-Nat kernel evaluators over iwantaname21's 71.12 submission be9d010b
+-- (commit 31573dfd5); all mathematical definitions and exported theorems preserved.
 import ProximityPrize.SubmissionLower.BevelPower
 import ProximityPrize.SubmissionLower.BevelLine
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 
 section BevelMoment
@@ -260,6 +261,135 @@ theorem packed_eq {a w : ℕ} (ha : w≤a) (y c d h e : ℕ) :
 theorem fastRows_eq (ha : 2*w ≤ a) (hw : 2*Y₀ ≤ w) (c d h e : ℕ) :
     fastRows a w Y₀ c d h e = sumRows a w Y₀ (item c d h e) := by
   rw [packed_eq (by omega : w≤a),sumByParity_eq ha hw]
+
+
+-- Specialized zero-pow direct-Nat row moments avoiding unused terms and HAdd/HMul dispatch.
+private theorem nat_div_eq_bm (a b : ℕ) : Nat.div a b = a / b := rfl
+private theorem nat_mod_eq_bm (a b : ℕ) : Nat.mod a b = a % b := rfl
+
+def fastRowsC (y : ℕ) : ℕ :=
+  cond (Nat.beq y 0) 0
+    (let n := Nat.div y 2
+     let n1 := Nat.add n 1
+     let n2 := Nat.add n 2
+     cond (Nat.beq (Nat.mod y 2) 0)
+       (Nat.div (Nat.mul (Nat.mul (Nat.mul n n1) n1) n2) 3)
+       (Nat.div (Nat.mul (Nat.mul n1 n2) (Nat.add (Nat.add (Nat.mul (Nat.mul 2 n) n) (Nat.mul 6 n)) 3)) 6))
+
+def fastRowsDeg (a y : ℕ) : ℕ :=
+  cond (Nat.beq y 0) 0
+    (let n := Nat.div y 2
+     let n1 := Nat.add n 1
+     let n2 := Nat.add n 2
+     let nn := Nat.mul n n
+     cond (Nat.beq (Nat.mod y 2) 0)
+       (let u := Nat.mul (Nat.mul (Nat.mul 60 n) (Nat.mul n1 n1)) n2
+        let v := Nat.mul (Nat.mul (Nat.mul (Nat.mul 12 n) n1) n2) (Nat.sub (Nat.add (Nat.mul 4 nn) (Nat.mul 3 n)) 2)
+        Nat.div (Nat.sub (Nat.mul (Nat.mul 2 a) u) v) 360)
+       (let u := Nat.mul (Nat.mul (Nat.mul 30 n1) n2) (Nat.add (Nat.add (Nat.mul 2 nn) (Nat.mul 6 n)) 3)
+        let v := Nat.mul (Nat.mul (Nat.mul (Nat.mul 12 n) n1) n2) (Nat.add (Nat.add (Nat.mul 4 nn) (Nat.mul 13 n)) 8)
+        Nat.div (Nat.sub (Nat.mul (Nat.mul 2 a) u) v) 360))
+
+def fastRowsDep (w y : ℕ) : ℕ :=
+  cond (Nat.beq y 0) 0
+    (let n := Nat.div y 2
+     let n1 := Nat.add n 1
+     let n2 := Nat.add n 2
+     let nn := Nat.mul n n
+     cond (Nat.beq (Nat.mod y 2) 0)
+       (let u := Nat.mul (Nat.mul (Nat.mul 60 n) (Nat.mul n1 n1)) n2
+        let v := Nat.mul (Nat.mul (Nat.mul (Nat.mul 12 n) n1) n2) (Nat.sub (Nat.add (Nat.mul 4 nn) (Nat.mul 3 n)) 2)
+        Nat.div (Nat.sub (Nat.add (Nat.mul (Nat.mul 2 (Nat.add w 1)) u) (Nat.mul 2 v)) (Nat.mul (Nat.mul 2 y) u)) 360)
+       (let u := Nat.mul (Nat.mul (Nat.mul 30 n1) n2) (Nat.add (Nat.add (Nat.mul 2 nn) (Nat.mul 6 n)) 3)
+        let v := Nat.mul (Nat.mul (Nat.mul (Nat.mul 12 n) n1) n2) (Nat.add (Nat.add (Nat.mul 4 nn) (Nat.mul 13 n)) 8)
+        Nat.div (Nat.sub (Nat.add (Nat.mul (Nat.mul 2 (Nat.add w 1)) u) (Nat.mul 2 v)) (Nat.mul (Nat.mul 2 y) u)) 360))
+
+def fastRowsPol (a w y : ℕ) : ℕ :=
+  cond (Nat.beq y 0) 0
+    (let x := Nat.sub (Nat.add a y) w
+     let n := Nat.div y 2
+     let n1 := Nat.add n 1
+     let n2 := Nat.add n 2
+     let nn := Nat.mul n n
+     let n1sq := Nat.mul n1 n1
+     cond (Nat.beq (Nat.mod y 2) 0)
+       (let u := Nat.mul (Nat.mul (Nat.mul 60 n) n1sq) n2
+        let v := Nat.mul (Nat.mul (Nat.mul (Nat.mul 12 n) n1) n2) (Nat.sub (Nat.add (Nat.mul 4 nn) (Nat.mul 3 n)) 2)
+        let t := Nat.mul (Nat.mul (Nat.mul (Nat.mul (Nat.mul 2 n) (Nat.sub n 1)) n1) n2)
+          (Nat.sub (Nat.add (Nat.mul 8 nn) (Nat.mul 8 n)) 3)
+        Nat.div (Nat.sub (Nat.add (Nat.add (Nat.mul (Nat.mul x x) u) (Nat.mul 4 v)) (Nat.mul 7 t))
+          (Nat.add (Nat.mul x u) (Nat.mul (Nat.mul 3 x) v))) 360)
+       (let u := Nat.mul (Nat.mul (Nat.mul 30 n1) n2) (Nat.add (Nat.add (Nat.mul 2 nn) (Nat.mul 6 n)) 3)
+        let v := Nat.mul (Nat.mul (Nat.mul (Nat.mul 12 n) n1) n2) (Nat.add (Nat.add (Nat.mul 4 nn) (Nat.mul 13 n)) 8)
+        let t := Nat.mul (Nat.mul (Nat.mul (Nat.mul 2 n) n1sq) n2)
+          (Nat.sub (Nat.add (Nat.mul 8 nn) (Nat.mul 16 n)) 9)
+        Nat.div (Nat.sub (Nat.add (Nat.add (Nat.mul (Nat.mul x x) u) (Nat.mul 4 v)) (Nat.mul 7 t))
+          (Nat.add (Nat.mul x u) (Nat.mul (Nat.mul 3 x) v))) 360))
+
+private theorem cond_beq_eq {α : Type} (x y : ℕ) (t f : α) :
+    cond (Nat.beq x y) t f = if x = y then t else f := by
+  by_cases h : x = y
+  · rw [if_pos h, Nat.beq_eq.mpr h, cond_true]
+  · rw [if_neg h]
+    have hf : Nat.beq x y = false := by
+      cases hb : Nat.beq x y
+      · rfl
+      · exact absurd (Nat.beq_eq.mp hb) h
+    rw [hf, cond_false]
+
+theorem fastRowsC_eq (a w y : ℕ) : fastRowsC y = fastRows a w y 1 0 0 0 := by
+  unfold fastRowsC fastRows binomialTotals
+  simp only [Nat.add_eq, Nat.sub_eq, Nat.mul_eq, nat_div_eq_bm, nat_mod_eq_bm]
+  rw [cond_beq_eq]
+  split_ifs with hy he
+  · rfl
+  · rw [cond_beq_eq, if_pos he]
+    dsimp only
+    simp only [zero_mul, add_zero, mul_zero, Nat.sub_zero, sq]
+    rw [show 2 * 1 * (60 * (y / 2) * ((y / 2 + 1) * (y / 2 + 1)) * (y / 2 + 2)) =
+        120 * ((y / 2) * (y / 2 + 1) * (y / 2 + 1) * (y / 2 + 2)) by ring,
+        show (360 : ℕ) = 120 * 3 by rfl]
+    exact (Nat.mul_div_mul_left _ _ (by decide : 0 < 120)).symm
+  · rw [cond_beq_eq, if_neg he]
+    dsimp only
+    simp only [zero_mul, add_zero, mul_zero, Nat.sub_zero, sq]
+    rw [show 2 * 1 * (30 * (y / 2 + 1) * (y / 2 + 2) * (2 * ((y / 2) * (y / 2)) + 6 * (y / 2) + 3)) =
+        60 * ((y / 2 + 1) * (y / 2 + 2) * (2 * (y / 2) * (y / 2) + 6 * (y / 2) + 3)) by ring,
+        show (360 : ℕ) = 60 * 6 by rfl]
+    exact (Nat.mul_div_mul_left _ _ (by decide : 0 < 60)).symm
+
+theorem fastRowsDeg_eq (a w y : ℕ) : fastRowsDeg a y = fastRows a w y 0 1 0 0 := by
+  unfold fastRowsDeg fastRows binomialTotals
+  simp only [Nat.add_eq, Nat.sub_eq, Nat.mul_eq, nat_div_eq_bm, nat_mod_eq_bm]
+  rw [cond_beq_eq]
+  split_ifs with hy he
+  · rfl
+  · rw [cond_beq_eq, if_pos he]; dsimp only
+    simp only [zero_mul, one_mul, zero_add, add_zero, mul_zero, sq, mul_assoc]
+  · rw [cond_beq_eq, if_neg he]; dsimp only
+    simp only [zero_mul, one_mul, zero_add, add_zero, mul_zero, sq, mul_assoc]
+
+theorem fastRowsDep_eq (a w y : ℕ) : fastRowsDep w y = fastRows a w y 0 0 1 0 := by
+  unfold fastRowsDep fastRows binomialTotals
+  simp only [Nat.add_eq, Nat.sub_eq, Nat.mul_eq, nat_div_eq_bm, nat_mod_eq_bm]
+  rw [cond_beq_eq]
+  split_ifs with hy he
+  · rfl
+  · rw [cond_beq_eq, if_pos he]; dsimp only
+    simp only [zero_mul, one_mul, zero_add, add_zero, mul_zero, sq, mul_assoc]
+  · rw [cond_beq_eq, if_neg he]; dsimp only
+    simp only [zero_mul, one_mul, zero_add, add_zero, mul_zero, sq, mul_assoc]
+
+theorem fastRowsPol_eq (a w y : ℕ) : fastRowsPol a w y = fastRows a w y 0 0 0 1 := by
+  unfold fastRowsPol fastRows binomialTotals
+  simp only [Nat.add_eq, Nat.sub_eq, Nat.mul_eq, nat_div_eq_bm, nat_mod_eq_bm]
+  rw [cond_beq_eq]
+  split_ifs with hy he
+  · rfl
+  · rw [cond_beq_eq, if_pos he]; dsimp only
+    simp only [zero_mul, one_mul, zero_add, add_zero, mul_zero, sq, mul_assoc]
+  · rw [cond_beq_eq, if_neg he]; dsimp only
+    simp only [zero_mul, one_mul, zero_add, add_zero, mul_zero, sq, mul_assoc]
 
 end Aster71.Bevel
 end

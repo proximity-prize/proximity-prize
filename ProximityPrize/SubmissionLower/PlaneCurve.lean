@@ -1,9 +1,8 @@
 import ProximityPrize.SubmissionLower.SurfacePersist
 import ProximityPrize.SubmissionLower.SurfaceCurve
 import ProximityPrize.SubmissionLower.PlaneIdeal
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 
 section PlaneCurve
@@ -284,7 +283,7 @@ variable {b₀ u₀ : ℕ} {w₀ : K → ℕ} {a₀ : ℚ}
 
 
 def planeFee (s v : ℕ) : ℕ :=
-  if 96 ≤ s ∧ 96 ≤ v ∧ s ≤ 438 then 5921200000 else 7655000000
+  if 96 ≤ s ∧ 96 ≤ v ∧ s ≤ 438 then 5922600000 else 7660000000
 
 theorem planeFee_pos (s v : ℕ) : 0 < planeFee s v := by
   unfold planeFee
@@ -307,7 +306,7 @@ theorem thin_surface (hm : Model B₀ R b₀ u₀)
   intro P hP hprime hdim
   let U := incident P T j₀
   let C₀ := (r.c+1:ℚ)/6
-  let A := if 96 ≤ s ∧ 96 ≤ v₀ ∧ s ≤ 438 then (5921050000:ℚ)/6^2 else C₀*((r.surface:ℚ)/6)
+  let A := if 96 ≤ s ∧ 96 ≤ v₀ ∧ s ≤ 438 then (5922472000:ℚ)/6^2 else C₀*((r.surface:ℚ)/6)
   have hc' : (r.c:ℚ)+1 ≤ 117300 := by exact_mod_cast (show r.c+1 ≤ 117300 by have := hr.tight;omega)
   have ha' : C₀*(49584/6) ≤ A := by
     unfold A
@@ -399,8 +398,8 @@ theorem thin_surface (hm : Model B₀ R b₀ u₀)
         (by decide) hwidth hsp.1 hsp.2.1 hsp.2.2 hprime hdim h₃ htan h₁ h₂ hreg hbase hm.prime
         (hm.law.ordinary.trans hdeg) hR ha (fun z hz => (mem_filter.mp hz).2) hneq
       have hm' : (79000/(6:ℚ))*(r.surface/6) ≤ A := by
-        rw [show A = (5921050000:ℚ)/6^2 from if_pos hsp]
-        linarith only [show (r.surface:ℚ) ≤ 74950 by exact_mod_cast hr.ceiling]
+        rw [show A = (5922472000:ℚ)/6^2 from if_pos hsp]
+        linarith only [show (r.surface:ℚ) ≤ 74968 by exact_mod_cast hr.ceiling]
       have heavy : Heavy B₀ P S j₀ s v₀ 6 (79000/(6:ℚ)) r.surface :=
         ⟨hprime,hdim,fun z hu => hv z (hS hu),hs.pos,hs.horizontal,hs.vertical,
           by norm_num,hc₂,fun h₀ => h' (cap_mono h₀ (fun _ => le_rfl)

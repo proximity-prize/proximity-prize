@@ -1,8 +1,7 @@
 import ProximityPrize.SubmissionLower.MixedChain
 set_option linter.all false
-
-set_option autoImplicit false
 set_option Elab.async false
+set_option autoImplicit false
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 18000
 set_option backward.isDefEq.respectTransparency false
@@ -288,4 +287,3 @@ theorem FastLicensed.deny (h : FastLicensed a w b u r t z n f σ)
 
 end Aster71.Layers
 end
-

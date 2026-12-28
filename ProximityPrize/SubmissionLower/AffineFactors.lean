@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionLower.AffineHalf
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 section
 set_option maxHeartbeats 1500000
@@ -108,4 +107,3 @@ theorem affine_small (hn : P*Q ≠ 0) (hd : P.degreeOf 2 < Q.degreeOf 2)
 end Aster71.Plane
 end
 end
-

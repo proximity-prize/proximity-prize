@@ -1,9 +1,7 @@
 import ProximityPrize.SubmissionLower.Sky044
 import ProximityPrize.SubmissionLower.Tarn7101
 set_option linter.all false
-
 set_option Elab.async false
-
 section
 set_option autoImplicit false
 set_option maxHeartbeats 900000

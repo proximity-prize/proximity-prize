@@ -1,7 +1,8 @@
+-- Pure-Nat kernel evaluators over iwantaname21's 71.12 submission be9d010b
+-- (commit 31573dfd5); all mathematical definitions and exported theorems preserved.
 import ProximityPrize.SubmissionLower.DoubleBand
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 set_option linter.unusedSectionVars false
 section
 set_option maxHeartbeats 1200000
@@ -59,7 +60,7 @@ theorem arcDegree_eq (ha : 2*p+r≤a) (hr : r≤p) :
 def fastDegree (a w z p : ℕ) :=
   Clipped.fullC a w z - removed w p (arcDegree a w) 1920
 
-theorem fastDegree_eq (hp : 2*p≤w) (hk : 2*z+2≤p) (hw : w≤2*p+z) (hf : Clipped.Fits a w z) :
+theorem fastDegree_eq (hp : 2*p≤w) (hk : (3*z≤w ∧ z+2≤p ∧ 2*w≤5*p+4)) (hw : w≤2*p+z) (hf : Clipped.Fits a w z) :
     degree a w z p=fastDegree a w z p := by
   have he (p : ℕ) : degree a w z p = agg a w z p faceDegree := by
     rfl
@@ -70,6 +71,117 @@ theorem fastDegree_eq (hp : 2*p≤w) (hk : 2*z+2≤p) (hw : w≤2*p+z) (hf : Cli
     rw [hu]
     have := hf.tall
     exact arcDegree_eq (by omega) (by omega)
+
+
+private theorem nat_div_eq_dg (a b : ℕ) : Nat.div a b = a / b := rfl
+private theorem nat_mod_eq_dg (a b : ℕ) : Nat.mod a b = a % b := rfl
+
+def remDegreeNat (a w p : ℕ) : ℕ :=
+  let q := Nat.add (Nat.sub (Nat.mul 2 a) w) 2
+  let r := Nat.sub (Nat.sub w (Nat.mul 2 p)) 2
+  let q2 := Nat.mul q q
+  let r2 := Nat.mul r r
+  let pos := Nat.add (Nat.add (Nat.add (Nat.add (Nat.add
+    (Nat.mul (Nat.mul 20 q2) r)
+    (Nat.mul 30 q2))
+    (Nat.mul (Nat.mul (Nat.mul 40 q) r) w))
+    (Nat.mul (Nat.mul 60 q) w))
+    (Nat.mul (Nat.mul 10 r2) w))
+    (Nat.mul (Nat.mul 20 r) w)
+  let neg := Nat.add (Nat.add (Nat.add (Nat.add
+    (Nat.mul (Nat.mul 40 q) r)
+    (Nat.mul 60 q))
+    (Nat.mul (Nat.mul 4 r2) r))
+    (Nat.mul 31 r2))
+    (Nat.mul 42 r)
+  let hi := Nat.mul (Nat.mul (Nat.add r 2) (Nat.add r 4)) (Nat.sub pos neg)
+  let lo := cond (Nat.beq (Nat.mod w 2) 0) 0
+    (Nat.mul 15 (Nat.sub (Nat.add (Nat.add (Nat.mul 2 q2) (Nat.mul (Nat.mul 4 q) w)) 3)
+      (Nat.add (Nat.mul 4 q) (Nat.mul 2 w))))
+  Nat.div (Nat.sub hi lo) 1920
+
+def fastDegreeNat (a w z p : ℕ) : ℕ :=
+  Nat.sub (Clipped.fullC a w z) (remDegreeNat a w p)
+
+theorem remDegreeNat_eq (ha : w ≤ a) (hp : 2 * p + 2 ≤ w) :
+    remDegreeNat a w p = removed w p (arcDegree a w) 1920 := by
+  have hmod : w % 2 = 0 ∨ w % 2 = 1 := by omega
+  unfold remDegreeNat removed Hinge.atEnd arcDegree
+  dsimp only
+  simp only [Nat.add_eq, Nat.sub_eq, Nat.mul_eq, nat_div_eq_dg, nat_mod_eq_dg]
+  set q : ℕ := 2 * a - w + 2
+  set r : ℕ := w - 2 * p - 2
+  have hq : w + 2 ≤ q := by omega
+  have hrw : r + 2 ≤ w := by omega
+  have hpos : 40 * q * r + 60 * q + 4 * (r * r) * r + 31 * (r * r) + 42 * r ≤
+      20 * (q * q) * r + 30 * (q * q) + 40 * q * r * w + 60 * q * w + 10 * (r * r) * w + 20 * r * w := by
+    have h1a : 40 * q * r ≤ 40 * q * r * w := calc
+      40 * q * r = (40 * q * r) * 1 := by ring
+      _ ≤ (40 * q * r) * w := Nat.mul_le_mul_left _ (by omega)
+    have h1b : 60 * q ≤ 60 * q * w := by nlinarith
+    have h2 : 4 * (r * r) * r ≤ 10 * (r * r) * w := calc
+      4 * (r * r) * r ≤ 10 * (r * r) * (r + 2) := by
+        rw [show 10 * (r * r) * (r + 2) = 4 * (r * r) * r + 6 * (r * r) * r + 20 * (r * r) by ring]; omega
+      _ ≤ 10 * (r * r) * w := Nat.mul_le_mul_left _ hrw
+    have h3 : 31 * (r * r) + 42 * r ≤ 20 * (q * q) * r + 30 * (q * q) + 20 * r * w := by nlinarith
+    omega
+  have hcast : (q : ℤ) = 2 * (a : ℤ) - (w : ℤ) + 2 := by omega
+  have hrcast : (r : ℤ) = (w : ℤ) - 2 * (p : ℤ) - 2 := by omega
+  have hdiv : ∀ (x : ℕ), x / 1920 = ((x : ℤ) / 1920).toNat := by
+    intro x; have h : (x : ℤ) / 1920 = ((x / 1920 : ℕ) : ℤ) := by omega
+    rw [h]; rfl
+  rcases hmod with he | ho
+  · have hb : Nat.beq (w % 2) 0 = true := Nat.beq_eq.mpr he
+    have hw2 : (w : ℤ) - 2 * ((w / 2 : ℕ) : ℤ) - 2 = -2 := by omega
+    rw [hb, cond_true, Nat.sub_zero, hw2, hdiv]
+    congr 1; congr 1
+    simp only [Nat.cast_mul, Nat.cast_sub hpos, ← hrcast, ← hcast]; push_cast; ring
+  · have hb : Nat.beq (w % 2) 0 = false := by
+      cases h : Nat.beq (w % 2) 0
+      · rfl
+      · exfalso; have := Nat.beq_eq.mp h; omega
+    have hw2 : (w : ℤ) - 2 * ((w / 2 : ℕ) : ℤ) - 2 = -1 := by omega
+    have hlo_sub : 4 * q + 2 * w ≤ 2 * (q * q) + 4 * q * w + 3 := by nlinarith
+    have hle : 15 * (2 * (q * q) + 4 * q * w + 3 - (4 * q + 2 * w)) ≤
+        (r + 2) * (r + 4) *
+          (20 * (q * q) * r + 30 * (q * q) + 40 * q * r * w + 60 * q * w + 10 * (r * r) * w + 20 * r * w -
+            (40 * q * r + 60 * q + 4 * (r * r) * r + 31 * (r * r) + 42 * r)) := by
+      have hdiff : 15 * (q * q) + 30 * q * w ≤
+          20 * (q * q) * r + 30 * (q * q) + 40 * q * r * w + 60 * q * w + 10 * (r * r) * w + 20 * r * w -
+            (40 * q * r + 60 * q + 4 * (r * r) * r + 31 * (r * r) + 42 * r) := by
+        apply Nat.le_sub_of_add_le
+        have ha1a : 40 * q * r ≤ 40 * q * r * w := calc
+          40 * q * r = (40 * q * r) * 1 := by ring
+          _ ≤ (40 * q * r) * w := Nat.mul_le_mul_left _ (by omega)
+        have ha1b : 60 * q ≤ 30 * q * w := by nlinarith
+        have ha2 : 4 * (r * r) * r ≤ 10 * (r * r) * w := calc
+          4 * (r * r) * r ≤ 10 * (r * r) * (r + 2) := by
+            rw [show 10 * (r * r) * (r + 2) = 4 * (r * r) * r + 6 * (r * r) * r + 20 * (r * r) by ring]; omega
+          _ ≤ 10 * (r * r) * w := Nat.mul_le_mul_left _ hrw
+        have ha3 : 31 * (r * r) + 42 * r ≤ 20 * (q * q) * r + 15 * (q * q) + 20 * r * w := by nlinarith
+        have h30 : 15 * (q * q) + 15 * (q * q) = 30 * (q * q) := by ring
+        have h60 : 30 * q * w + 30 * q * w = 60 * q * w := by ring
+        omega
+      have h8 : 8 * (15 * (q * q) + 30 * q * w) ≤ (r + 2) * (r + 4) *
+          (20 * (q * q) * r + 30 * (q * q) + 40 * q * r * w + 60 * q * w + 10 * (r * r) * w + 20 * r * w -
+            (40 * q * r + 60 * q + 4 * (r * r) * r + 31 * (r * r) + 42 * r)) := by
+        have hm : 8 ≤ (r + 2) * (r + 4) := by nlinarith
+        exact Nat.mul_le_mul hm hdiff
+      have hlo_le : 15 * (2 * (q * q) + 4 * q * w + 3 - (4 * q + 2 * w)) ≤
+          8 * (15 * (q * q) + 30 * q * w) := by
+        have := Nat.sub_le (2 * (q * q) + 4 * q * w + 3) (4 * q + 2 * w)
+        nlinarith
+      exact le_trans hlo_le h8
+    rw [hb, cond_false, hw2, hdiv]
+    congr 1; congr 1
+    simp only [Nat.cast_sub hle, Nat.cast_sub hpos, Nat.cast_sub hlo_sub, Nat.cast_mul,
+      ← hrcast, ← hcast]
+    push_cast; ring
+
+theorem fastDegreeNat_eq (hp : 2 * p + 2 ≤ w) (hk : 3 * z ≤ w ∧ z + 2 ≤ p ∧ 2 * w ≤ 5 * p + 4)
+    (hw : w ≤ 2 * p + z) (hf : Clipped.Fits a w z) :
+    degree a w z p = fastDegreeNat a w z p := by
+  rw [fastDegree_eq (by omega) hk hw hf, fastDegree, fastDegreeNat, Nat.sub_eq, remDegreeNat_eq hf.tall hp]
 
 end Aster71.DoubleCut
 end

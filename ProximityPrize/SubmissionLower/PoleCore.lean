@@ -1,9 +1,8 @@
 import ProximityPrize.SubmissionLower.LegacyPart214
 set_option linter.all false
-
+set_option Elab.async false
 /- Moved unchanged from the Estuary series at 39db4b51 to shorten the import path. -/
 set_option linter.unusedSectionVars false
-set_option Elab.async false
 /- Scale71 -/
 section
 /- Two-pole bound at 178469 hits adapted from ScaleNum73 and ScaleTight73. -/

@@ -1,9 +1,7 @@
 import ProximityPrize.SubmissionLower.AffineClear
 import Mathlib.RingTheory.UniqueFactorizationDomain.Multiplicity
-set_option Elab.async false
 set_option linter.all false
-
-
+set_option Elab.async false
 set_option autoImplicit false
 section
 set_option maxHeartbeats 1500000
@@ -283,4 +281,3 @@ end Conic
 end Aster71.Plane
 end
 end
-

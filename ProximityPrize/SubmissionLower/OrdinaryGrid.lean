@@ -1,8 +1,7 @@
 import ProximityPrize.SubmissionLower.BevelRate
 import ProximityPrize.SubmissionLower.MixedTotal
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 
 section OrdinaryGrid
@@ -17,11 +16,26 @@ open scoped Classical
 variable {a b c d e h i j k l m n p q r s t u v w x y z : ℕ}
 
 /-- Clear the denominator in the ordinary volume before summing its row progression. -/
+def plainEvalNat (a w q t : ℕ) : ℕ :=
+  cond (Nat.ble q t)
+    (let z := t - q
+     let m := (z + 6 - 3 * (z % 2)) / 6
+     3 * ((w + 1 - z) * m * (2 * a + 1 + z % 2 + m - w)))
+    0
+
 def plainEval (a w q t : ℕ) : ℤ :=
   if q ≤ t then
     let z := t-q
     ↑(3*((w+1-z)*num z*(2*a+1+z%2+num z-w)))
   else 0
+
+theorem plainEvalNat_eq (a w q t : ℕ) : (plainEvalNat a w q t : ℤ) = plainEval a w q t := by
+  unfold plainEvalNat plainEval num
+  cases h : Nat.ble q t
+  · have hn : ¬ q ≤ t := by simpa [Bool.eq_false_iff, Nat.ble_eq] using h
+    simp [hn]
+  · have hp : q ≤ t := Nat.ble_eq.mp h
+    simp [hp]
 
 theorem plainEval_eq (ha : w≤a) (q t : ℕ) :
     plainEval a w q t = 6*((Banner.row a w q t).card:ℤ) := by
@@ -39,7 +53,8 @@ theorem plainEval_eq (ha : w≤a) (q t : ℕ) :
     ring
   simp
 
-def ordinarySlice (w q i j : ℕ) := decide (j ≤ q ∨ q + w < i ∨ (q ≤ i ∧ j ≤ q+w+1))
+def ordinarySlice (w q i j : ℕ) : Bool :=
+  Nat.ble j q || Nat.blt (q + w) i || (Nat.ble q i && Nat.ble j (q + w + 1))
 
 theorem ordinary_eval_series (ha : w≤a) (hc : ordinarySlice w q i j=true) :
     Series (plainEval a w q) 6 i j := by
@@ -47,8 +62,8 @@ theorem ordinary_eval_series (ha : w≤a) (hc : ordinarySlice w q i j=true) :
   have reach (k : ℕ) (hk : k < many (j-i) 6 r) : i+r+6*k<j := by
     have := (within (by decide : 0<6) hr).mp hk
     omega
-  rw [ordinarySlice,decide_eq_true_eq] at hc
-  rcases hc with h|h|⟨hi,hj⟩
+  simp only [ordinarySlice,Bool.or_eq_true,Bool.and_eq_true,Nat.ble_eq,Nat.blt_eq] at hc
+  rcases hc with (h|h)|⟨hi,hj⟩
   · refine Cubic.zero fun k hk => ?_
     have := reach k hk
     simp [plainEval,show ¬ q ≤ i+r+6*k by omega]
@@ -90,6 +105,7 @@ theorem shift_order (hb : b ≤ a) (hu : u ≤ w) (hq : q ≤ u)
 
 def ordinaryPlan (a w b u q : ℕ) : RowPlan where
   eval := fun t => plainEval a w 0 t - plainEval (a-b) (w-u) q t
+  evalNat := fun t => plainEvalNat a w 0 t - plainEvalNat (a-b) (w-u) q t
   stride := 6
   valid := fun i j => ordinarySlice w 0 i j && ordinarySlice (w-u) q i j
   breaks := [q,w-u+q+1]
@@ -97,13 +113,23 @@ def ordinaryPlan (a w b u q : ℕ) : RowPlan where
 theorem ordinaryPlan_sound (ha : w ≤ a) (ht : w-u ≤ a-b) (hb : b ≤ a) (hu : u ≤ w)
     (hq : q ≤ u) (h : ∃ c d : ℕ,2*c+3*d=q ∧ c+d ≤ b) :
     (ordinaryPlan a w b u q).Sound (Banner.increment a w b u q) := by
-  refine ⟨by exact Nat.succ_pos 5,?_,?_⟩
+  refine ⟨by exact Nat.succ_pos 5,?_,?_,?_⟩
   · intro t
     simp only [ordinaryPlan,plainEval_eq ha,plainEval_eq ht,Banner.increment,
       Nat.cast_sub (shift_order hb hu hq h t),mul_sub]
-  intro i j hh
-  simp only [ordinaryPlan,Bool.and_eq_true] at hh ⊢
-  exact (ordinary_eval_series ha hh.1).sub (ordinary_eval_series ht hh.2)
+  · intro i j hh
+    simp only [ordinaryPlan,Bool.and_eq_true] at hh ⊢
+    exact (ordinary_eval_series ha hh.1).sub (ordinary_eval_series ht hh.2)
+  · intro t
+    simp only [ordinaryPlan]
+    have hle : plainEvalNat (a-b) (w-u) q t ≤ plainEvalNat a w 0 t := by
+      have h1 := plainEvalNat_eq a w 0 t
+      have h2 := plainEvalNat_eq (a-b) (w-u) q t
+      have h3 := plainEval_eq ha 0 t
+      have h4 := plainEval_eq ht q t
+      have h5 := shift_order hb hu hq h t
+      omega
+    rw [Nat.cast_sub hle, plainEvalNat_eq, plainEvalNat_eq]
 
 end Aster71.Swell
 end
@@ -126,7 +152,7 @@ def ramp (P : RowPlan) (s t q d i x j y : ℕ) :=
   let a := min t (max s ((i*d+q-1)/q))
   let den := (j-i)*d
   let b := y-x
-  add (P.constantSum s a x) (P.splitSum t ((x:ℤ)*den-(i:ℤ)*d*b) (q*b) den a P.breaks)
+  add (P.constantSum s a x) (P.splitSumNat t (x*den) (q*b) (i*d*b) den a P.breaks)
 
 theorem threshold (hq : 0<q) (hd : 0<d) :
     (i*d+q-1)/q ≤ k ↔ i ≤ q*k/d := by
@@ -142,8 +168,8 @@ theorem ramp_sound (h : P.Sound g) (hs : s≤t) (hi : i<j) (hq : 0<q) (hd : 0<d)
   have ha : s≤a := le_min hs (le_max_left ..)
   have ht : a≤t := min_le_left ..
   rw [←sum_Ico_consecutive _ ha ht]
-  refine add_le_add ?_ (split_sound h (Nat.mul_pos (Nat.sub_pos_of_lt hi) hd) hn ?_)
-  · refine le_trans (le_of_eq ?_) (constant_sound h hm)
+  refine add_le_add ?_ (splitNat_sound h (Nat.mul_pos (Nat.sub_pos_of_lt hi) hd) ht ?_ hn ?_)
+  · refine le_trans (le_of_eq ?_) (constant_sound h ha hm)
     refine sum_congr rfl fun k hk => ?_
     rw [mem_Ico] at hk
     have hh : ¬i≤q*k/d := by
@@ -151,23 +177,40 @@ theorem ramp_sound (h : P.Sound g) (hs : s≤t) (hi : i<j) (hq : 0<q) (hd : 0<d)
       try dsimp only [a] at hk
       omega
     simp [show q*k/d-i=0 by omega]
-  intro k hk
-  rw [mem_Ico] at hk
-  have hi' : i≤q*k/d := by rw [←threshold hq hd];dsimp only [a] at hk;omega
-  have hb : (↑((q*k/d-i)*(y-x)/(j-i)):ℤ)*↑(j-i) ≤ (↑(q*k/d-i):ℤ)*↑(y-x) := by
-    exact_mod_cast Nat.div_mul_le_self ((q*k/d-i)*(y-x)) (j-i)
-  have hc : (↑(q*k/d):ℤ)*d ≤ ↑q*k := by exact_mod_cast Nat.div_mul_le_self (q*k) d
-  rw [Nat.cast_sub hi'] at hb
-  rw [Nat.cast_add,Nat.cast_mul]
-  have h₁ := mul_le_mul_of_nonneg_right hb (Nat.cast_nonneg (α:=ℤ) d)
-  have h₂ := mul_le_mul_of_nonneg_right hc (Nat.cast_nonneg (α:=ℤ) (y-x))
-  linear_combination h₁ + h₂
+  · intro halt
+    have hge : (i*d+q-1)/q ≤ a := by dsimp only [a] at halt ⊢; omega
+    have hi' : i ≤ q*a/d := (threshold hq hd).mp hge
+    have hmul : i * d ≤ q * a := (Nat.le_div_iff_mul_le hd).mp hi'
+    calc
+      i * d * (y - x) ≤ q * a * (y - x) := Nat.mul_le_mul_right (y - x) hmul
+      _ = q * (y - x) * a := by ring
+  · intro k hk
+    rw [mem_Ico] at hk
+    have hi' : i≤q*k/d := by rw [←threshold hq hd];dsimp only [a] at hk;omega
+    have hmul : i * d ≤ q * k := (Nat.le_div_iff_mul_le hd).mp hi'
+    have h1 : (q*k/d - i)*(y-x)/(j-i)*(j-i) ≤ (q*k/d - i)*(y-x) := Nat.div_mul_le_self _ _
+    have h2 : (q*k/d - i)*d ≤ q*k - i*d := by
+      rw [Nat.sub_mul]
+      exact Nat.sub_le_sub_right (Nat.div_mul_le_self (q*k) d) _
+    have h3 : (q*k/d - i)*(y-x)/(j-i)*((j-i)*d) ≤ q*(y-x)*k - i*d*(y-x) := by
+      calc
+        (q*k/d - i)*(y-x)/(j-i)*((j-i)*d)
+            = ((q*k/d - i)*(y-x)/(j-i)*(j-i))*d := by ring
+        _ ≤ ((q*k/d - i)*(y-x))*d := Nat.mul_le_mul_right d h1
+        _ = ((q*k/d - i)*d)*(y-x) := by ring
+        _ ≤ (q*k - i*d)*(y-x) := Nat.mul_le_mul_right (y-x) h2
+        _ = q*(y-x)*k - i*d*(y-x) := by
+          rw [Nat.sub_mul]
+          congr 1
+          ring
+    rw [Nat.add_mul]
+    exact Nat.add_le_add_left h3 _
 
 def scaled (P : RowPlan) (w u q s i x : ℕ) : List Node → Option ℕ
   | [] => P.constantSum s (w+1) x
   | ⟨j,y⟩::xs =>
     let r := max s (stop w u q j)
-    if i<j then add (P.ramp s r q (6*radius u) i x j y) (P.scaled w u q r j y xs) else none
+    cond (Nat.blt i j) (add (P.ramp s r q (6*radius u) i x j y) (P.scaled w u q r j y xs)) none
 
 theorem scaled_sound (h : P.Sound g) (hs : s≤w+1) (hq : 0<q)
     (hh : P.scaled w u q s i x xs=some c) :
@@ -175,12 +218,14 @@ theorem scaled_sound (h : P.Sound g) (hs : s≤w+1) (hq : 0<q)
   induction xs generalizing c s i x with
   | nil =>
     simp only [bdr,march]
-    exact constant_sound h hh
+    exact constant_sound h hs hh
   | cons p xs ih =>
     rcases p with ⟨j,y⟩
     rw [scaled] at hh
-    split at hh
-    · rename_i hi
+    cases hlt : Nat.blt i j
+    · rw [hlt, Bool.cond_false] at hh; contradiction
+    · rw [hlt, Bool.cond_true] at hh
+      have hi : i < j := Nat.blt_eq.mp hlt
       let r := max s (stop w u q j)
       obtain ⟨m,n,hm,hn,rfl⟩ := add_some hh
       have ha : s≤r := le_max_left ..
@@ -196,7 +241,6 @@ theorem scaled_sound (h : P.Sound g) (hs : s≤w+1) (hq : 0<q)
       rw [mem_Ico] at hk
       have ht' := mt (stop_iff (j:=j) (u:=u) hq hk.2).mpr (by dsimp only [r] at hk; omega)
       rw [bdr,march,ite_eq_right ht',bdr]
-    contradiction
 
 end RowPlan
 end Aster71.Swell
@@ -217,7 +261,7 @@ variable {a b c d e h i j k l m n p q r s t u v w x y z : ℕ} {xs : List Node}
 def plainCheck (a w b u q i x c : ℕ) (xs : List Node) :=
   match (ordinaryPlan a w b u q).scaled w u q 0 i x xs with
   | none => false
-  | some v => decide (v ≤ c)
+  | some v => Nat.ble v c
 
 theorem plain_bound (ha : w ≤ a) (ht : w-u ≤ a-b) (hb : b ≤ a) (hu : u ≤ w)
     (hq : 0<q) (hq' : q ≤ u) (he : ∃ c d : ℕ, 2*c+3*d=q ∧ c+d ≤ b)
@@ -227,7 +271,7 @@ theorem plain_bound (ha : w ≤ a) (ht : w-u ≤ a-b) (hb : b ≤ a) (hu : u ≤
   split at hok
   · contradiction
   rename_i z hz
-  rw [decide_eq_true_eq] at hok
+  rw [Nat.ble_eq] at hok
   rw [rowSeries_eq _ hq (Nat.zero_le _)]
   have hs := RowPlan.scaled_sound (ordinaryPlan_sound ha ht hb hu hq' he) (Nat.zero_le _) hq hz
   simp_rw [count_eq ha ht] at hs

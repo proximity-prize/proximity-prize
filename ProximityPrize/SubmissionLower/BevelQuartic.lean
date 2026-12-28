@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionLower.DoubleGuard
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 
 section BevelQuartic
@@ -168,6 +167,130 @@ theorem LinearOn.triple {f g t : ℕ → ℕ} (hf : LinearOn n f) (hg : LinearOn
   refine ⟨3*a*c*e,3*(b*c*e+a*d*e+a*c*x),3*(b*d*e+a*d*x+b*c*x),3*b*d*x,fun k hk => ?_⟩
   dsimp only
   rw [hf k hk,hg k hk,ht k hk]
+  ring
+
+
+-- Pure-ℕ GMP-accelerated quartic quadrature (eliminates unaccelerated ℤ kernel ops).
+def newtonSumNat (n a b c d e : ℕ) : ℕ :=
+  let n1 := n - 1
+  let n2 := n - 2
+  let n3 := n - 3
+  let n4 := n - 4
+  let c0 := 120 * n
+  let c1 := 60 * n * n1
+  let c2 := 20 * n * n1 * n2
+  let c3 := 5 * n * n1 * n2 * n3
+  let c4 := n * n1 * n2 * n3 * n4
+  let pos := (c0 + c2 + c4) * a + (c1 + 3 * c3) * b + (c2 + 6 * c4) * c + c3 * d + c4 * e
+  let neg := (c1 + c3) * a + (2 * c2 + 4 * c4) * b + 3 * c3 * c + 4 * c4 * d
+  pos - neg
+
+def quadratureNat (f : ℕ → ℕ) (n : ℕ) : ℕ :=
+  match n with
+  | 0 => 0
+  | 1 => 120 * f 0
+  | 2 => 120 * (f 0 + f 1)
+  | 3 => 120 * (f 0 + f 1 + f 2)
+  | 4 => 120 * (f 0 + f 1 + f 2 + f 3)
+  | _ => newtonSumNat n (f 0) (f 1) (f 2) (f 3) (f 4)
+
+theorem quadratureNat_eq {f g : ℕ → ℕ}
+    (hf : Cubic n (fun k => (f k : ℤ)))
+    (hg : ∃ x y : ℤ, ∀ k < n, (g k : ℤ) = x + y * (k : ℤ)) :
+    120 * (∑ k ∈ range n, f k * g k) = quadratureNat (fun k => f k * g k) n := by
+  by_cases h4 : n ≤ 4
+  · interval_cases n <;> simp only [quadratureNat, sum_range_succ, sum_range_zero] <;> ring
+  obtain ⟨x, y, hg⟩ := hg
+  have hq := quadrature_eq hf x y
+  have hsum : (∑ k ∈ range n, (f k : ℤ) * (x + y * (k : ℤ))) =
+      ↑(∑ k ∈ range n, f k * g k) := by
+    rw [Nat.cast_sum]
+    refine sum_congr rfl fun k hk => ?_
+    rw [← hg k (mem_range.mp hk), Nat.cast_mul]
+  rw [hsum] at hq
+  have hval : ∀ k < 5, (f k : ℤ) * (x + y * (k : ℤ)) = ↑(f k * g k) := by
+    intro k hk
+    rw [← hg k (by omega), Nat.cast_mul]
+  unfold quadrature at hq
+  dsimp only at hq
+  rw [hval 0 (by omega), hval 1 (by omega), hval 2 (by omega),
+    hval 3 (by omega), hval 4 (by omega)] at hq
+  have hmatch : quadratureNat (fun k => f k * g k) n =
+      newtonSumNat n (f 0 * g 0) (f 1 * g 1) (f 2 * g 2) (f 3 * g 3) (f 4 * g 4) := by
+    cases n with
+    | zero => omega
+    | succ n1 => cases n1 with
+      | zero => omega
+      | succ n2 => cases n2 with
+        | zero => omega
+        | succ n3 => cases n3 with
+          | zero => omega
+          | succ n4 => cases n4 with
+            | zero => omega
+            | succ n5 => rfl
+  rw [hmatch]
+  set a0 := f 0 * g 0
+  set a1 := f 1 * g 1
+  set a2 := f 2 * g 2
+  set a3 := f 3 * g 3
+  set a4 := f 4 * g 4
+  unfold newtonSumNat
+  dsimp only
+  set c0 := 120 * n
+  set c1 := 60 * n * (n - 1)
+  set c2 := 20 * n * (n - 1) * (n - 2)
+  set c3 := 5 * n * (n - 1) * (n - 2) * (n - 3)
+  set c4 := n * (n - 1) * (n - 2) * (n - 3) * (n - 4)
+  set pos := (c0 + c2 + c4) * a0 + (c1 + 3 * c3) * a1 + (c2 + 6 * c4) * a2 + c3 * a3 + c4 * a4
+  set neg := (c1 + c3) * a0 + (2 * c2 + 4 * c4) * a1 + 3 * c3 * a2 + 4 * c4 * a3
+  have hdiff : newtonSum (n : ℤ) (a0 : ℤ) (a1 : ℤ) (a2 : ℤ) (a3 : ℤ) (a4 : ℤ) =
+      (pos : ℤ) - (neg : ℤ) := by
+    unfold newtonSum
+    have h1 : ((n - 1 : ℕ) : ℤ) = (n : ℤ) - 1 := by omega
+    have h2 : ((n - 2 : ℕ) : ℤ) = (n : ℤ) - 2 := by omega
+    have h3 : ((n - 3 : ℕ) : ℤ) = (n : ℤ) - 3 := by omega
+    have h4' : ((n - 4 : ℕ) : ℤ) = (n : ℤ) - 4 := by omega
+    dsimp only [pos, neg, c0, c1, c2, c3, c4]
+    push_cast
+    rw [h1, h2, h3, h4']
+    ring
+  rw [hdiff] at hq
+  omega
+
+def nSum (f : ℕ → ℕ) : ℕ → ℕ
+  | 0 => 0
+  | k + 1 => nSum f k + f k
+
+theorem nSum_eq (f : ℕ → ℕ) (n : ℕ) : nSum f n = ∑ k ∈ range n, f k := by
+  induction n with
+  | zero => simp [nSum]
+  | succ n ih => rw [nSum, ih, sum_range_succ]
+
+def gridSumNat (f : ℕ → ℕ) (h i j base step shift : ℕ) : ℕ :=
+  nSum (fun r =>
+    quadratureNat (fun k => let t := i + r + h * k; f t * (base + (step * t - shift)))
+      (many (j - i) h r)) h
+
+theorem gridNat_eq {f : ℕ → ℕ} {step shift : ℕ} (hh : 0 < h)
+    (hf : Series (fun t => (f t : ℤ)) h i j)
+    (hsh : shift ≤ step * i) (base : ℕ) :
+    120 * (∑ t ∈ Ico i j, f t * (base + (step * t - shift))) =
+      gridSumNat f h i j base step shift := by
+  have hres : (∑ k ∈ range (j - i), f (i + k) * (base + (step * (i + k) - shift))) =
+      ∑ r ∈ range h, ∑ k ∈ range (many (j - i) h r),
+        f (i + (r + h * k)) * (base + (step * (i + (r + h * k)) - shift)) := by
+    apply Int.ofNat.inj
+    have h1 := residue_sum (fun k => ((f (i + k) * (base + (step * (i + k) - shift)) : ℕ) : ℤ)) hh (j - i)
+    simpa [Nat.cast_sum] using h1
+  rw [sum_Ico_eq_sum_range, hres, mul_sum, gridSumNat, nSum_eq]
+  refine sum_congr rfl fun r hr => ?_
+  simp_rw [← add_assoc i r]
+  refine quadratureNat_eq (hf r (mem_range.mp hr)) ?_
+  refine ⟨(base : ℤ) + (step : ℤ) * (i + r : ℤ) - (shift : ℤ), (step : ℤ) * (h : ℤ), fun k _ => ?_⟩
+  have hge : shift ≤ step * (i + r + h * k) :=
+    hsh.trans (Nat.mul_le_mul_left step (by omega))
+  rw [Nat.cast_add, Nat.cast_sub hge]
+  push_cast
   ring
 
 theorem Cubic.congr {f g : ℕ → ℤ} (hf : Cubic n f) (h : ∀ k<n, g k=f k) : Cubic n g := by

@@ -5,9 +5,8 @@ import Mathlib.RingTheory.MvPolynomial.Localization
 import Mathlib.RingTheory.Localization.Ideal
 import ProximityPrize.SubmissionLower.Scalar020
 set_option linter.all false
-
-set_option autoImplicit false
 set_option Elab.async false
+set_option autoImplicit false
 set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 900000
@@ -50,7 +49,7 @@ variable {b₀ u₀ : ℕ} {w₀ : K → ℕ} {a₀ : ℚ}
   [CharP E 2130706433]
 
 def stripFee (s v : ℕ) : ℕ :=
-  if v ≤ s ∧ 25 ≤ v ∧ s ≤ 438 ∧ 77750 ≤ Trace.slim s v then Trace.slim s v * 74950 + 117300 else 7655000000
+  if v ≤ s ∧ 25 ≤ v ∧ s ≤ 438 ∧ 77750 ≤ Trace.slim s v then Trace.slim s v * 74968 + 117300 else 7660000000
 
 theorem stripFee_pos (s v : ℕ) : 0 < stripFee s v := by
   unfold stripFee
@@ -75,7 +74,7 @@ theorem plane_strip (hm : Model B₀ R b₀ u₀)
   let C₀ := (r.c+1:ℚ)/6
   have hpos : 0 < (Trace.slim s v₀:ℚ) := by
     exact_mod_cast (show 0 < Trace.slim s v₀ by have := (Trace.slim_base s v₀).1; omega)
-  let A : ℚ := if v₀ ≤ s ∧ 25 ≤ v₀ ∧ s ≤ 438 ∧ 77750 ≤ Trace.slim s v₀ then ((Trace.slim s v₀:ℚ)*74950)/6^2 else C₀*((r.surface:ℚ)/6)
+  let A : ℚ := if v₀ ≤ s ∧ 25 ≤ v₀ ∧ s ≤ 438 ∧ 77750 ≤ Trace.slim s v₀ then ((Trace.slim s v₀:ℚ)*74968)/6^2 else C₀*((r.surface:ℚ)/6)
   have hc' : (r.c:ℚ)+1 ≤ 117300 := by exact_mod_cast (show r.c+1 ≤ 117300 by have := hr.tight;omega)
   have ha' : C₀*(49584/6) ≤ A := by
     unfold A
@@ -170,9 +169,9 @@ theorem plane_strip (hm : Model B₀ R b₀ u₀)
         (by decide) hwidth hsp.1 hsp.2.1 hsp.2.2.1 hsp.2.2.2 hprime hdim h₃ htan h₁ h₂ hreg hbase hm.prime
         (hm.law.ordinary.trans hdeg) hR ha (fun z hz => (mem_filter.mp hz).2) hneq
       have hm' : ((Trace.slim s v₀:ℚ)/(6:ℚ))*(r.surface/6) ≤ A := by
-        rw [show A = ((Trace.slim s v₀:ℚ)*74950)/6^2 from if_pos hsp]
+        rw [show A = ((Trace.slim s v₀:ℚ)*74968)/6^2 from if_pos hsp]
         linarith only [mul_le_mul_of_nonneg_left
-          (show (r.surface:ℚ) ≤ 74950 by exact_mod_cast hr.ceiling) hpos.le]
+          (show (r.surface:ℚ) ≤ 74968 by exact_mod_cast hr.ceiling) hpos.le]
       have heavy : Heavy B₀ P S j₀ s v₀ 6 ((Trace.slim s v₀:ℚ)/(6:ℚ)) r.surface :=
         ⟨hprime,hdim,fun z hu => hv z (hS hu),hs.pos,hs.horizontal,hs.vertical,
           by positivity,hc₂,fun h₀ => h' (cap_mono h₀ (fun _ => le_rfl)

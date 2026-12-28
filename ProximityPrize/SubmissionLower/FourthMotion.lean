@@ -1,8 +1,7 @@
 import ProximityPrize.SubmissionLower.FourthEquation
 set_option linter.all false
-
-set_option autoImplicit false
 set_option Elab.async false
+set_option autoImplicit false
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 18000
 set_option backward.isDefEq.respectTransparency false
@@ -152,4 +151,3 @@ theorem Result.law (h : Result ρ f A Q) (hd : NaturalDeriv k d) :
 end
 end Aster71.Contact.JointSeed.Fourth
 end
-

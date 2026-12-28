@@ -9,9 +9,8 @@ import ProximityPrize.SubmissionLower.Funded12
 import ProximityPrize.SubmissionLower.Arc180
 import ProximityPrize.SubmissionLower.BevelRetries
 set_option linter.all false
-
-set_option autoImplicit false
 set_option Elab.async false
+set_option autoImplicit false
 set_option maxHeartbeats 2100000
 set_option maxRecDepth 24000
 set_option backward.isDefEq.respectTransparency false
@@ -62,7 +61,7 @@ theorem wide_funded {b u : ℕ} (hg : wideGarden b u) : Funded b u := by
   · exact fund11 _ (by omega) (by omega) (by omega)
   · exact fund12 _ (by omega) (by omega)
 
-theorem settle (src : Source ρ fam R E) (fit : Fits fam 132050)
+theorem settle (src : Source ρ fam R E) (fit : Fits fam 132040)
     (τ : Swell.Trace ρ fam D S)
     (h : First fam jets R H) (pick : ShortPick fam jets R H)
     (hg : wideGarden H.totalDegree (Raw.index H)) :
@@ -97,4 +96,3 @@ theorem settle (src : Source ρ fam R E) (fit : Fits fam 132050)
 
 end Aster71.Contact
 end
-

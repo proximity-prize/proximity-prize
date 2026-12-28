@@ -1,9 +1,8 @@
 import ProximityPrize.SubmissionLower.SurfacePrices
 import ProximityPrize.SubmissionLower.SurfaceGuard
 import ProximityPrize.SubmissionLower.SurfaceCap
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
@@ -47,7 +46,7 @@ theorem Trace.trim [CharP E 2130706433]
     (he : Speeds B₀ l s v₀) (hι : ι = (lifted E).comp κ₀) (hd' : NaturalDeriv k d)
     (hchar : ∀ i : ℕ,i+1 < 2130706433 → (i+1:E) ≠ 0)
     (hr : r.Valid b.d) (hn : 2*r.x+1000000 ≤ n) (hn' : n ≤ 2130706433)
-    (hmax : r.surface ≤ 74950) (hl : l ≤ 49584) (h3 : 3 ∣ l) (ha : l*v₀ ≤ B₀.a)
+    (hmax : r.surface ≤ 74968) (hl : l ≤ 49584) (h3 : 3 ∣ l) (ha : l*v₀ ≤ B₀.a)
     (hs : 96 ≤ s) (hv : 96 ≤ v₀) (hs' : s ≤ 420)
     (hh : Heavy B₀ G T j₀ s v₀ l ((r.c+1:ℚ)/l) 50000)
     (hU : Prime U) (hU' : U ∈ G) (hi : 3 ∈ U.vars)
@@ -57,7 +56,7 @@ theorem Trace.trim [CharP E 2130706433]
     (hR : R ∈ G) (hR' : pderiv 3 R ∉ G) (hreg : ∀ z ∈ T, eval (j₀ z) (pderiv 3 R) ≠ 0)
     (hLaw : Law R 3 b₀ w₁) (hw' : 2*(w₁-3)+1 ≤ v₀)
     (hRk : ShortEq k R) (hUk : ShortEq k U) (hVk : ShortEq k V) :
-    Cap (load G T j₀ (fun _ => 1)) 2 ((6060000000/(l:ℚ)^2)*coeff (B₀.chart E) G 2) := by
+    Cap (load G T j₀ (fun _ => 1)) 2 ((6060800000/(l:ℚ)^2)*coeff (B₀.chart E) G 2) := by
   have hc : r.c+1 ≤ 117300 := by have := hr.tight;omega
   have h₁ : (scalarMotion d R).Small B₀.S s := by
     rw [he.first];exact hLaw.first he.ordinary hb

@@ -1,8 +1,7 @@
 import ProximityPrize.SubmissionLower.JointToll
 set_option linter.all false
-
-set_option autoImplicit false
 set_option Elab.async false
+set_option autoImplicit false
 set_option maxHeartbeats 4000000
 set_option maxRecDepth 20000
 noncomputable section
@@ -57,7 +56,7 @@ theorem Setting.sumPlus (hb : Setting B₀ H φ b₀ u₀ l₀ I₀ j₀ v₀ A�
   simpa only [max_def] using ht
 
 def shared (l k : ℕ) (μ τ M N : ℚ) :=
-  (l:ℚ)+2*l*M/(μ*τ*(τ-k))+(2*l*M+(k+1:ℚ)*l*N)/((k+1:ℚ)*τ)
+  (l:ℚ)+2*l*M/(μ*τ*(τ-k))+(2*l*M+(⌈τ⌉₊:ℚ)*l*N)/(τ*τ)
 
 variable {d₀ : Derivation ℤ E E}
 
@@ -84,26 +83,26 @@ theorem Setting.combined [CharP Φ 2130706433]
     card_filter_add_card_filter_not (s:=I₀) _
   have hg := hd.growth hb.scene.standard hb.model.law hs ht hcap
   have he := collision_ne hh (hlen.trans_lt hl) l
-  have he' := moving_ne hh (hlen.trans_lt hl) hlen δ (k+1)
+  have he' := moving_ne hh (hlen.trans_lt hl) hlen δ ⌈τ⌉₊
   have hx := hb.sumPlus ((asymptotic_spread hf hh hcap).pow (2*l))
     (collision_space E hh hlen) he hsI
-  have hy := hb.sumPlus (moving_cost hf hh hlen (k+1) hcap hg)
-    (moving_space E hh δ l (k+1)) he' hsI
+  have hy := hb.sumPlus (moving_cost hf hh hlen ⌈τ⌉₊ hcap hg)
+    (moving_space E hh δ l ⌈τ⌉₊) he' hsI
   rw [charge_mul,Nat.cast_mul,Nat.cast_ofNat] at hx
   rw [charge_add,charge_mul,charge_mul] at hy
   push_cast at hy
   let L := collision h l
-  let R := moving δ h l (k+1)
+  let R := moving δ h l ⌈τ⌉₊
   let x := fun z => max 0 ((v₀ z).val L)
   let y := fun z => max 0 ((v₀ z).val R)
   have h₁ : (∑ z∈I,x z) ≤ 2*l*ticket B₀ l₀ b₀ u₀ A₀ a b := by
     unfold ticket x L
     linarith only [hx]
   have h₂ : (∑ z∈I,y z) ≤ 2*l*ticket B₀ l₀ b₀ u₀ A₀ a b +
-      (k+1:ℚ)*l*ticket B₀ l₀ b₀ u₀ A₀ s t := by
+      (⌈τ⌉₊:ℚ)*l*ticket B₀ l₀ b₀ u₀ A₀ s t := by
     unfold ticket y R
     linarith only [hy]
-  have h₃ : ∀ z ∈ I, 1 ≤ x z/(μ*τ*(τ-k)) + y z/((k+1:ℚ)*τ) := by
+  have h₃ : ∀ z ∈ I, 1 ≤ x z/(μ*τ*(τ-k)) + y z/(τ*τ) := by
     intro z hI
     obtain ⟨hZ,hne⟩ := mem_filter.mp hI
     have hv := hb.points z hZ

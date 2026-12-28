@@ -2,12 +2,11 @@
 import ProximityPrize.SubmissionLower.BevelTotals
 import ProximityPrize.SubmissionLower.HingeBalance
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 
 section PairTrace
 set_option autoImplicit false
-set_option Elab.async false
 set_option maxHeartbeats 2100000
 set_option maxRecDepth 24000
 set_option backward.isDefEq.respectTransparency false
@@ -53,7 +52,7 @@ theorem Trace.stair (τ : Trace ρ fam D S) (hu : Raw.index H ≤ 8)
       (S.swap l) l a w (131071+D.natDegree) b)
     (hy : y ∈ fleet E (project k φ) (layer V H l a w (131071+D.natDegree) b r))
     (hz : z ∈ visible (toE H) (toE G) jets (hits fam jets H))
-    (h₁ : 47292*j+D.natDegree*i≤r) (h₂ : hazard (Raw.index H)*j≤e) :
+    (h₁ : 47282*j+D.natDegree*i≤r) (h₂ : hazard (Raw.index H)*j≤e) :
     y ∈ Sprig.touch φ (jets z) (algebraMap E Φ (lifted E (ρ z))) i (j+1) := by
   obtain ⟨hz₀,hg⟩ := mem_filter.mp hz
   obtain ⟨hz',hr⟩ := mem_filter.mp hz₀
@@ -70,7 +69,7 @@ theorem Trace.stair (τ : Trace ρ fam D S) (hu : Raw.index H ≤ 8)
       (μ:=η) (J:=J) ?_).trans (read_degree ctx.degree G)
     exact fun i hi => read_order (ctx.hits i hi) (hη i).divides
   have he : b+e*(altitude (131071+D.natDegree) H+altitude (131071+D.natDegree) G+
-      (178363-(131071+D.natDegree))) = m*J.card+D.natDegree*a := by
+      (178353-(131071+D.natDegree))) = m*J.card+D.natDegree*a := by
     rw [hb,hc,←Nat.add_sub_assoc ha.1]
     unfold limitAt
     have := ha.fee
@@ -88,7 +87,6 @@ end PairTrace
 
 section PairSample
 set_option autoImplicit false
-set_option Elab.async false
 set_option maxHeartbeats 2100000
 set_option maxRecDepth 24000
 set_option backward.isDefEq.respectTransparency false

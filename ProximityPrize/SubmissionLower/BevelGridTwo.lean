@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionLower.BevelQuartic
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 
 section BevelGridTwo
@@ -17,9 +16,9 @@ variable {a b c d e h i j k l m n p q r s t u v w x y z : ℕ}
 
 def clearRow (a w z p v q t : ℕ) : ℤ := 6*(DoubleCut.volume a w z p v q t : ℤ)
 
-def twoInterval (w z p q i j : ℕ) :=
-  decide (j≤q ∨ q+2*p < i ∨ (q ≤ i ∧ j≤q+2*p+1 ∧
-    (j≤q+2*z+1 ∨ (q+2*z ≤ i ∧ j+z≤q+w+1) ∨ q+w ≤ i+z)))
+def twoInterval (w z p q i j : ℕ) : Bool :=
+  Nat.ble j q || Nat.blt (q+2*p) i || (Nat.ble q i && Nat.ble j (q+2*p+1) &&
+    (Nat.ble j (q+2*z+1) || (Nat.ble (q+2*z) i && Nat.ble (j+z) (q+w+1)) || Nat.ble (q+w) (i+z)))
 
 theorem two_formula (ha : w≤a) (hq : q≤t) (hw : t≤q+w) (hp : t≤q+2*p)
     (he : (t-q)%2=0) :
@@ -38,8 +37,8 @@ theorem two_series (ha : WindowFit a w z p) (hc : twoInterval w z p q i j=true) 
   have reach (k : ℕ) (hk : k<n) : i+r+2*k<j := by
     have := (within (by decide : 0<2) hr).mp hk
     omega
-  rw [twoInterval,decide_eq_true_eq] at hc
-  rcases hc with h|h|⟨h₁,h₂,hs⟩
+  simp only [twoInterval,Bool.or_eq_true,Bool.and_eq_true,Nat.ble_eq,Nat.blt_eq] at hc
+  rcases hc with (h|h)|⟨⟨h₁,h₂⟩,hs⟩
   · refine Cubic.zero fun k hk => ?_
     have := reach k hk
     simp only [clearRow,DoubleCut.volume,ite_eq_right (by omega : ¬q ≤ i+r+2*k),Nat.cast_zero,mul_zero]
@@ -59,7 +58,7 @@ theorem two_series (ha : WindowFit a w z p) (hc : twoInterval w z p q i j=true) 
       dsimp only [f]
       omega
     have C : LinearOn n (fun k => choices w z (f k)) := by
-      rcases hs with h|⟨h,g⟩|h
+      rcases hs with (h|⟨h,g⟩)|h
       · refine ⟨↑((i+r-q)/2+1),1,fun k hk => ?_⟩
         have := reach k hk
         dsimp only [f,choices]
@@ -112,9 +111,9 @@ theorem triple_vol (ha : w≤a) (z p t : ℕ) :
       mul_assoc,show 2*a+1+DoubleCut.start p t-w+length z p t=2*a+1+DoubleCut.start p t+length z p t-w by omega]
   exact he
 
-def threeInterval (w z p q i j : ℕ) :=
-  decide (j≤q ∨ q+w < i ∨ (q ≤ i ∧ j≤q+w+1 ∧
-    (j≤q+3*z+1 ∨ (q+3*z ≤ i ∧ j≤q+2*p+1) ∨ q+2*p ≤ i)))
+def threeInterval (w z p q i j : ℕ) : Bool :=
+  Nat.ble j q || Nat.blt (q+w) i || (Nat.ble q i && Nat.ble j (q+w+1) &&
+    (Nat.ble j (q+3*z+1) || (Nat.ble (q+3*z) i && Nat.ble j (q+2*p+1)) || Nat.ble (q+2*p) i))
 
 theorem three_series (ha : WindowFit a w z p) (hc : threeInterval w z p q i j=true) :
     Series (clearRow a w z p 3 q) 6 i j := by
@@ -126,8 +125,8 @@ theorem three_series (ha : WindowFit a w z p) (hc : threeInterval w z p q i j=tr
   have reach (k : ℕ) (hk : k<n) : i+r+6*k<j := by
     have := (within (by decide : 0<6) hr).mp hk
     omega
-  rw [threeInterval,decide_eq_true_eq] at hc
-  rcases hc with h|h|⟨h₁,h₂,hs⟩
+  simp only [threeInterval,Bool.or_eq_true,Bool.and_eq_true,Nat.ble_eq,Nat.blt_eq] at hc
+  rcases hc with (h|h)|⟨⟨h₁,h₂⟩,hs⟩
   · refine Cubic.zero fun k hk => ?_
     have := reach k hk
     simp only [clearRow,DoubleCut.volume,ite_eq_right (by omega : ¬q ≤ i+r+6*k),Nat.cast_zero,mul_zero]
@@ -141,7 +140,7 @@ theorem three_series (ha : WindowFit a w z p) (hc : threeInterval w z p q i j=tr
     dsimp only [f]
     omega
   have L : LinearOn n (fun k => DoubleCut.length z p (f k)) := by
-    rcases hs with h|⟨h,g⟩|h
+    rcases hs with (h|⟨h,g⟩)|h
     · refine ⟨↑(DoubleCut.length z p (i+r-q)),1,fun k hk => ?_⟩
       have := reach k hk
       dsimp only [f,DoubleCut.length,DoubleCut.start]

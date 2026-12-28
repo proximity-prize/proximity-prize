@@ -3,12 +3,11 @@ import ProximityPrize.SubmissionLower.DoubleGuard
 import ProximityPrize.SubmissionLower.BevelGridTwo
 import ProximityPrize.SubmissionLower.BevelRate
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 
 section MixedTotal
 set_option autoImplicit false
-set_option Elab.async false
 set_option maxHeartbeats 850000
 noncomputable section
 namespace Aster71.LinearRows
@@ -85,6 +84,7 @@ variable {a b c d e h i j k l m n p q r s t u v w x y z : ℕ} {cuts : List ℕ}
 
 def planD (b a w z p r : ℕ) (cuts : List ℕ) : RowPlan where
   eval := fun t => clearRow a w z p r 0 t-clearRow (a-b) (w-6) (z-2) (p-r) r (2*r) t
+  evalNat := fun t => 6 * (DoubleCut.volume a w z p r 0 t - DoubleCut.volume (a-b) (w-6) (z-2) (p-r) r (2*r) t)
   stride := if r=2 then 2 else 6
   valid := fun i j => if r=2 then
     twoInterval w z p 0 i j && twoInterval (w-6) (z-2) (p-r) (2*r) i j
@@ -110,6 +110,13 @@ theorem planD_sound (ha : WindowFit a w z p) (hr : r=2 ∨ r=3)
       exact (two_series ha hh.1).sub (two_series ht hh.2)
     simp only [planD,show ¬(3:ℕ)=2 by decide,ite_false,Bool.and_eq_true] at hh ⊢
     exact (three_series ha hh.1).sub (three_series ht hh.2)
+  · intro t
+    simp only [planD,clearRow]
+    have hle : DoubleCut.volume (a-b) (w-6) (z-2) (p-r) r (2*r) t ≤ DoubleCut.volume a w z p r 0 t := by
+      rw [←DoubleCut.volume_eq ha.cap.tall hr, ←DoubleCut.volume_eq ht.cap.tall hr]
+      exact ho t
+    rw [Nat.cast_mul, Nat.cast_sub hle, mul_sub]
+    rfl
 
 theorem bankD (ha : WindowFit a w z p) (hr : r=2 ∨ r=3)
     (ht : WindowFit (a-b) (w-6) (z-2) (p-r))
@@ -140,7 +147,7 @@ structure Basics (b u a w l e : ℕ) : Prop where
   floor : floorCash u≤cash b u
   small : b*a<2130706433
   labels : a≤l
-  bound : l<4000000
+  bound : l<18000000
   positive : 0<e
   large : w≤a
   residual : w-u≤a-b
@@ -188,12 +195,24 @@ structure CardD (b u a w z p r l e c : ℕ) : Prop extends Basics b u a w l e wh
     (∑ t ∈ range (w+1),DoubleCut.incrementC a w z p r b u (2*r) t*f t)≤c ∧
       ∀ t≤w,Mixed b u a w l e u t (f t)
 
+def withinCardCost (c : ℕ) (o : Option ℕ) : Bool :=
+  match o with
+  | none => false
+  | some z => Nat.ble z c
+
+theorem withinCardCost_sound {o : Option ℕ} (h : withinCardCost c o=true) :
+    ∃ z, o=some z ∧ z≤c := by
+  cases o with
+  | none => contradiction
+  | some z => exact ⟨z,rfl,Nat.ble_eq.mp h⟩
+
 theorem cardD (h : pageMix b 6 a w l e i x xs=true)
     (hf₁ : fitD a w z p=true) (hf₂ : fitD (a-b) (w-6) (z-2) (p-r)=true)
-    (hr : r=2 ∨ r=3) (hs : (planD b a w z p r cuts).full w 0 i x xs=some c) :
+    (hr : r=2 ∨ r=3) (hs : withinCardCost c ((planD b a w z p r cuts).full w 0 i x xs)=true) :
     CardD b 6 a w z p r l e c := by
   obtain ⟨ha,hc⟩ := page_basic h
-  exact ⟨ha,hr,fun ho => ⟨bdr 6 6 i x xs,bankD (fitD_sound hf₁) hr (fitD_sound hf₂) hs ho,
+  obtain ⟨c₀,hc₀,hcost⟩ := withinCardCost_sound hs
+  exact ⟨ha,hr,fun ho => ⟨bdr 6 6 i x xs,(bankD (fitD_sound hf₁) hr (fitD_sound hf₂) hc₀ ho).trans hcost,
     fun t ht => bdr_mix ha.positive le_rfl ht hc⟩⟩
 
 def MixedLin (b u a w l e t r : ℕ) :=

@@ -1,9 +1,8 @@
 import ProximityPrize.SubmissionLower.Slateord5_15
 import ProximityPrize.SubmissionLower.MixedTotal
 import ProximityPrize.SubmissionLower.LinearGraph
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
@@ -57,11 +56,11 @@ theorem selectM (hh : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
     (htop : Clipped.endWeight H ≤ 1) (hm : pderiv 2 (pderiv 3 H)≠0)
     (hφ : Banner.principal φ H) (hf : Fractions φ.toRingHom)
     (ρ : K→+*k₀) (h₀ : h≠0) (hroof : h∈Banner.roofLin φ l a w (n+1))
-    (hsmall : b*a<2130706433) (hl : l<4000000)
+    (hsmall : b*a<2130706433) (hl : l<18000000)
     (hμ : 0<μ) (hk : (k:ℚ)<τ) (hτ : τ≤l)
     (hu : Banner.widthLin H*n<2*2*(k+1))
     (hslant : ∀z∈clearSet H J I₀,slanted φ (J z) μ τ (algebraMap E Φ (lifted E (ρ z))) h) :
-    1000000*((cash b u₁:ℚ)+4) < shared l k μ τ (price b u₁ z₀ 0)
+    1000000*((cash b u₁:ℚ)+18) < shared l k μ τ (price b u₁ z₀ 0)
       (price b u₁ (b-1) (u₁-2)) := by
   let _ : CharP Φ 2130706433 := charP_of_injective_ringHom (algebraMap E Φ).injective _
   have hsep : φ (pderiv 3 H)≠0 := fun he =>
@@ -95,11 +94,11 @@ theorem selectMF (hh : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
     (htop : Clipped.endWeight H ≤ 1) (hm : pderiv 2 (pderiv 3 H)≠0)
     (hφ : Banner.principal φ H) (hf : Fractions φ.toRingHom)
     (ρ : K→+*k₀) (h₀ : h≠0) (hroof : h∈Banner.roofLin φ l a w (n+1))
-    (hsmall : b*a<2130706433) (hl : l<4000000)
+    (hsmall : b*a<2130706433) (hl : l<18000000)
     (hμ : 0<μ) (hk₀ : 0<k) (hk : (k:ℚ)<τ) (hτ : τ≤l)
     (hu : Banner.widthLin H*n<2*2*(k+1))
     (hslant : ∀z∈clearSet H J I₀,slanted φ (J z) μ τ (algebraMap E Φ (lifted E (ρ z))) h) :
-    1000000*((cash b u₁:ℚ)+4) < sharpened l k μ τ (price b u₁ z₀ 0)
+    1000000*((cash b u₁:ℚ)+18) < sharpened l k μ τ (price b u₁ z₀ 0)
       (price b u₁ (b-1) (u₁-2)) := by
   let _ : CharP Φ 2130706433 := charP_of_injective_ringHom (algebraMap E Φ).injective _
   have hsep : φ (pderiv 3 H)≠0 := fun he =>
@@ -122,6 +121,7 @@ theorem selectMF (hh : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
   refine lt_of_lt_of_le (clear_price hh g hn hx).1 (hsum.trans ?_)
   have hτ₀ := lt_of_le_of_lt (Nat.cast_nonneg k) hk
   have hτ₁ := sub_pos.mpr hk
+  have hW := shiftWidth_pos μ hτ₀ (by exact_mod_cast hk₀ : (0:ℚ)<k)
   unfold sharpened
   gcongr
 
@@ -134,8 +134,8 @@ theorem rejectM (hh : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
     (ρ : K→+*k₀) (h₀ : h≠0) (hroof : h∈Banner.roofLin φ l a w (n+1))
     (page : Basics b u₁ a w l e)
     (hs : MixedLin b u₁ z₀ 0 l e n r)
-    (hd : d≤979) (he : e≤m)
-    (ht : ∀z∈clearSet H J I₀,∀ i j : ℕ,47292*j+d*i≤r → hazard u₁*j≤m →
+    (hd : d≤969) (he : e≤m)
+    (ht : ∀z∈clearSet H J I₀,∀ i j : ℕ,47282*j+d*i≤r → hazard u₁*j≤m →
       h∈Sprig.touch φ (J z) (algebraMap E Φ (lifted E (ρ z))) i (j+1)) :
     False := by
   obtain ⟨k,y,hu,hy,ho|ho⟩ := hs
@@ -149,7 +149,7 @@ theorem rejectM (hh : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
     have h₂ : (d:ℚ)≤κ*μ := by rw [←ha];exact_mod_cast hd
     have h₃ : κ*(μ*τ)<r+1 := hb.trans_lt hy
     have h₄ : hazard u₁*(μ*τ)≤m := hc.trans (Nat.cast_le.mpr he)
-    obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47292:ℕ)≤κ)
+    obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47282:ℕ)≤κ)
       h₂ hμ.le h₃ h₄ hij
     exact ht z hz i j h₅ h₆
   · rw [←hW] at hu
@@ -163,7 +163,7 @@ theorem rejectM (hh : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
     have h₂ : (d:ℚ)≤κ*μ := by rw [←ha];exact_mod_cast hd
     have h₃ : κ*(μ*τ)<r+1 := hb.trans_lt hy
     have h₄ : hazard u₁*(μ*τ)≤m := hc.trans (Nat.cast_le.mpr he)
-    obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47292:ℕ)≤κ)
+    obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47282:ℕ)≤κ)
       h₂ hμ.le h₃ h₄ hij
     exact ht z hz i j h₅ h₆
 
@@ -171,4 +171,3 @@ theorem rejectM (hh : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
 end Aster71.Swell
 end
 end
-

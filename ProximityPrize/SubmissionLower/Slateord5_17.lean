@@ -1,8 +1,7 @@
 -- SixSurface
 import ProximityPrize.SubmissionLower.LinearGraph
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 section
@@ -142,5 +141,3 @@ theorem linearSixScene (h : Full family J H b 6 I₀) (g : Concrete k₀ family 
 end Aster71.Swell
 end
 end
-
-

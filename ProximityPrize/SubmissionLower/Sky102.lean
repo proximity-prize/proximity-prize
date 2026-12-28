@@ -2,7 +2,7 @@
 import ProximityPrize.SubmissionLower.Sky101
 import ProximityPrize.SubmissionLower.Sky096
 set_option linter.all false
-
+set_option Elab.async false
 /- IrisVerticalSweep -/
 set_option maxHeartbeats 1250000
 section
@@ -48,7 +48,6 @@ end
 end
 
 set_option autoImplicit false
-set_option Elab.async false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
 /- IrisBook1080 -/

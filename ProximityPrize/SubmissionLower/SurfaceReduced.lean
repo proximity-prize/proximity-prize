@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionLower.SurfaceBand
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 set_option maxHeartbeats 900000
 set_option maxRecDepth 14000
 set_option backward.isDefEq.respectTransparency false
@@ -45,14 +44,14 @@ theorem JetData.reduced [CharP E 2130706433]
     (he : Speeds B₀ l s v₀) (hι : ι = (lifted E).comp κ₀) (hd' : NaturalDeriv k d)
     (hchar : ∀ i : ℕ,i+1 < 2130706433 → (i+1:E) ≠ 0)
     (hr : r.Valid b.d) (hn : 2*r.x+1000000 ≤ n) (hn' : n ≤ 2130706433)
-    (hmax : r.surface ≤ 74950) (hl : l ≤ 49584) (h3 : 3 ∣ l) (ha : l*v₀ ≤ B₀.a)
+    (hmax : r.surface ≤ 74968) (hl : l ≤ 49584) (h3 : 3 ∣ l) (ha : l*v₀ ≤ B₀.a)
     (hs : 96 ≤ s) (hv : 96 ≤ v₀) (hs' : s ≤ 420)
     (hu : Law U 3 b₀ w₀) (hb : 2*(b₀-1) ≤ s) (hw : 2*(w₀-3)+1 ≤ v₀) (hws : 33*v₀ ≤ 20*s+19)
     (hi : 3 ∈ U.vars) (hb' : b₀ ≤ 209) (hw' : w₀ ≤ 90) (hq : Prime U)
     (hU : PolyBox k w₁ U) (hu' : w₁ ≤ 1100000000)
     (haux : ∃ V, V ∉ Ideal.span {U} ∧ V.totalDegree ≤ 7652 ∧ WeightCap Fin.val 3284 V ∧
       ShortEq k V ∧ ∀ z ∈ T, eval (j₀ z) V = 0) :
-    RateCap (B₀.chart E) (Ideal.span {U}) T j₀ (fun _ => 1) 2 (6060500000/(l:ℚ)^2) := by
+    RateCap (B₀.chart E) (Ideal.span {U}) T j₀ (fun _ => 1) 2 (6061300000/(l:ℚ)^2) := by
   obtain ⟨V,hV,hVd,hVw,hVk,hVz⟩ := haux
   have hc' := hr.bounds.2.2.2.1
   have hc : r.c+1 ≤ 117300 := by have := hr.tight;omega
@@ -72,7 +71,7 @@ theorem JetData.reduced [CharP E 2130706433]
     (by omega) (by omega)).restrict hP)
   have hbase := hP (Ideal.mem_span_singleton_self U)
   rw [←load_incident]
-  have hdir : 6060000000/(l:ℚ)^2 ≤ 6060500000/(l:ℚ)^2 :=
+  have hdir : 6060800000/(l:ℚ)^2 ≤ 6061300000/(l:ℚ)^2 :=
     div_le_div_of_nonneg_right (by norm_num) (by positivity)
   by_cases hh : Cap (load P W₀ j₀ (fun _ => 1)) 2 (A₀*M₀)
   · exact cap_mono hh (fun _ => le_rfl) (mul_le_mul_of_nonneg_right (hcost.trans hdir) hm)

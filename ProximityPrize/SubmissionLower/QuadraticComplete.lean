@@ -6,9 +6,8 @@ import ProximityPrize.SubmissionLower.QuadraticFive
 import ProximityPrize.SubmissionLower.QuadraticSix
 import ProximityPrize.SubmissionLower.QuadraticSeven
 import ProximityPrize.SubmissionLower.QuadraticHigh
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 section
 set_option linter.unusedSectionVars false
@@ -66,8 +65,16 @@ theorem Trace.quadratic_center (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
     · exact τ.spotD g hh hu hi ht hv (by rw [hi];exact h₂)
     exact τ.spotD g hh hu hi ht hv (by rw [hi];exact h₃)
   by_contra! hlarge
-  refine τ.haltC g hh hu hi ht ?_
-  rw [hi,show H.totalDegree=16 by omega];exact plan_crop6_16
+  obtain ⟨χ,hm,hinc,hg⟩ := τ.split_labels g hh (Or.inl hi)
+  have hq : Banner.width (toE H)=Raw.index H := (top_width ht hi).trans hi.symm
+  have he : H.totalDegree=16 := by omega
+  refine τ.gapCrop g hh hu hq ht (Or.inl hi) (by omega) ?_ hm hinc hg ?_
+  · rw [hi,he];decide
+  rw [hi,he]
+  have hχ : χ=30 ∨ χ=31 := by omega
+  rcases hχ with rfl|rfl
+  · exact plan_crop6_16_30
+  · exact plan_crop6_16_31
 
 end Aster71.Swell
 end

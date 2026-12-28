@@ -1,8 +1,7 @@
 import ProximityPrize.SubmissionLower.BendGuard
 import ProximityPrize.SubmissionLower.CroppedPages
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 
 section
@@ -291,4 +290,3 @@ theorem linear_multiplicity (hp : Banner.principal φ H) (hφ : Fractions φ.toR
 end Aster71.Plane
 end
 end
-

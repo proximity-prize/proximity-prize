@@ -1,9 +1,8 @@
 import ProximityPrize.SubmissionLower.PlaneOrbit
 
 import ProximityPrize.SubmissionLower.Arc013
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 set_option linter.unusedSectionVars false
 
 /- AsterScalarRank71 -/
@@ -93,4 +92,3 @@ theorem Reconstruction.plane_rank
 end Aster71
 end
 end
-

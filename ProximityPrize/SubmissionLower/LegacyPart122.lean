@@ -3,13 +3,10 @@ import ProximityPrize.SubmissionLower.LegacyPart071
 import ArkLib.Data.CodingTheory.ReedSolomon.MutualCorrelatedAgreement.Johnson.Agreement
 import ArkLib.Data.Polynomial.ClassicalWronskian
 set_option linter.all false
-
 set_option Elab.async false
-
 section GroupLegacyPart116
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -623,7 +620,6 @@ end GroupLegacyPart116
 section GroupLegacyPart117
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 /- Adapted from the local Rank83 argument with revised numerical bounds. -/
@@ -1190,7 +1186,6 @@ end GroupLegacyPart117
 section GroupLegacyPart118
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -1413,7 +1408,6 @@ end GroupLegacyPart118
 section GroupLegacyPart119
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -2083,7 +2077,6 @@ end GroupLegacyPart119
 section GroupLegacyPart120
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -2180,7 +2173,6 @@ end GroupLegacyPart120
 section GroupLegacyPart121
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -2258,7 +2250,6 @@ end GroupLegacyPart121
 section GroupLegacyPart122
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 

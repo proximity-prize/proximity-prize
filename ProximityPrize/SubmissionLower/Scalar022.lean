@@ -6,9 +6,8 @@ import ProximityPrize.SubmissionLower.Scalar021
 
 import ProximityPrize.SubmissionLower.ScalarJointRows
 set_option linter.all false
-
-set_option autoImplicit false
 set_option Elab.async false
+set_option autoImplicit false
 set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 900000
@@ -307,8 +306,8 @@ variable {E : Type} [Field E] [Infinite E] [CharP E 2130706433]
 
 local notation "ν" => algebraMap (Polynomial k) E
 
-def longSum : ℚ := 115269509792678222106535590/47292
-def shortSum : ℚ := 42771464924645059929/47292
+def longSum : ℚ := 114354394662104863223534797/47282
+def shortSum : ℚ := 42430793418922533329/47282
 
 structure Setup (f : Family) (y : K → Coord → E) where
   basis : f.Basis
@@ -433,7 +432,7 @@ theorem graph_count (g : Concrete k f y) (hF : ShortEq k H) (hu : u = v+2)
     (hs : m ≤ 17) (hv : 0 < v) (hv' : v ≤ 3) (hy : b ≤ m+1) (hw : v ≤ m)
     (h₁ : firstCost m v ≤ A)
     (h₂ : pderiv 2 (pderiv 3 H) ≠ 0 → 3 ≤ v → secondCost m v ≤ A) :
-    (T.card:ℚ) ≤ 517500000000000*A + discard b u := by
+    (T.card:ℚ) ≤ 517800000000000*A + discard b u := by
   subst u
   obtain ⟨B,l,hg⟩ := origin_gauge h.low h.small
 
@@ -452,7 +451,7 @@ theorem graph_count (g : Concrete k f y) (hF : ShortEq k H) (hu : u = v+2)
     obtain ⟨P,N,c,⟨hh,hm⟩,hl,he⟩ := hF
     refine ⟨P,N,c,⟨?_,hm⟩,hl,he⟩
     intro u hu
-    exact (Nat.add_le_add_left (Nat.mul_le_mul_right _ (by decide : 131076 ≤ 132052)) _).trans (hh u hu)
+    exact (Nat.add_le_add_left (Nat.mul_le_mul_right _ (by decide : 131076 ≤ 132042)) _).trans (hh u hu)
   obtain ⟨G,heq,hb⟩ := Aster71.graph_decomp hq hv hv' hw hy
   let p := fun z => eval (y z) (pderiv 3 G.law) = 0
   have hh : ∀ z ∈ T.filter (fun z => ¬p z),eval (y z) G.law = 0 :=
@@ -502,7 +501,7 @@ def Plain (b u r t z n : ℕ) :=
 def Afford (b u r t z n : ℕ) :=
   Plain b u r t z n ∨
     ((occupancy 7619 3284 b u r t z 7619:ℚ) < shortSum ∧
-      Licensed 148213 63000 b u r t z n 7655000000 longSum)
+      Licensed 148213 63000 b u r t z n 7660000000 longSum)
 
 theorem Incidence.coprime (h : Incidence f y H b u T)
     (hd : ∀ z ∈ T,eval (y z) D ≠ 0) : IsRelPrime D H := by

@@ -6,11 +6,9 @@ import ProximityPrize.SubmissionLower.Arc019
 import Mathlib.RingTheory.MvPolynomial.Localization
 import Mathlib.RingTheory.Localization.Ideal
 set_option linter.all false
-
 set_option Elab.async false
 section
 set_option autoImplicit false
-set_option Elab.async false
 set_option linter.unusedSectionVars false
 
 /- AsterOccupancy71 -/
@@ -643,8 +641,8 @@ variable {E : Type} [Field E] [Infinite E] [CharP E 2130706433]
 
 local notation "ν" => algebraMap (Polynomial k) E
 
-def longSum : ℚ := 44543474391466987997451182/46313
-def shortSum : ℚ := 16808749950497161816/46313
+def longSum : ℚ := 44370206545783627154404722/46313
+def shortSum : ℚ := 16738904776322511996/46313
 
 structure Setup (f : Family) (y : K → Coord → E) where
   basis : f.Basis
@@ -819,7 +817,7 @@ def Plain (b u r t z n : ℕ) :=
   Licensed 144500 63000 b u r t z n (117300^2) longSum
 
 def tierFee (u : ℕ) : ℕ :=
-  if 15 ≤ u ∧ u ≤ 98 then max (Trace.price (vRate u)) 6102549800 else 7655000000
+  if 15 ≤ u ∧ u ≤ 98 then max (Trace.price (vRate u)) 6102549800 else 7660000000
 
 theorem tier_pos (u : ℕ) : 0 < (tierFee u:ℚ) := by
   unfold tierFee

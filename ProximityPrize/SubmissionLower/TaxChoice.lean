@@ -3,9 +3,8 @@ import ProximityPrize.SubmissionLower.TaxPack1
 import ProximityPrize.SubmissionLower.TaxPack2
 import ProximityPrize.SubmissionLower.TaxPack3
 set_option linter.all false
-
-set_option autoImplicit false
 set_option Elab.async false
+set_option autoImplicit false
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 24000
 noncomputable section

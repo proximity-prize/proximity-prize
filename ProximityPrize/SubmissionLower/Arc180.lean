@@ -2,9 +2,8 @@ import ProximityPrize.SubmissionLower.FourthLaunch
 import ProximityPrize.SubmissionLower.EdgeProof
 import ProximityPrize.SubmissionLower.Arc181
 set_option linter.all false
-
-set_option autoImplicit false
 set_option Elab.async false
+set_option autoImplicit false
 set_option maxHeartbeats 2100000
 set_option maxRecDepth 24000
 set_option backward.isDefEq.respectTransparency false
@@ -43,9 +42,9 @@ variable {D : Polynomial k} {S : Banner.Axis k}
 theorem entryGuard : limits broad (fun b u =>
     decide (Below b u (229+b) (98+u) (primary.price u))) = true := by decide +kernel
 
-theorem entryPoint (ρ : K →+* k) (fam : Family) (fit : Fits fam 132050)
+theorem entryPoint (ρ : K →+* k) (fam : Family) (fit : Fits fam 132040)
     (hc : fam.labels.card = 250590000000000000) (τ : Swell.Trace ρ fam D S) :
-    ∃ f : Family, ∃ R : Form k, Source ρ f R E ∧ Fits f 132050 ∧ Swell.Trace ρ f D S ∧
+    ∃ f : Family, ∃ R : Form k, Source ρ f R E ∧ Fits f 132040 ∧ Swell.Trace ρ f D S ∧
       ∃ H, Excess f (fieldJet E ρ f) R 1 H primary ∧
         (Raw.index H ≤ 12 ∧ H.totalDegree ≤ broad.limit (Raw.index H)) := by
   obtain ⟨g⟩ := realized (E:=E) Biv.sources ρ fam (fun {_} hz => (fit _ hz).trans (by decide))
@@ -53,15 +52,15 @@ theorem entryPoint (ρ : K →+* k) (fam : Family) (fit : Fits fam 132050)
   obtain ⟨H,hH,cap,large⟩ := h.fast_first hc fit g mode
   obtain ⟨sub,hs,hc'⟩ := exists_subset_card_eq (Nat.succ_le_of_lt large)
   have hi : sub ⊆ fam.labels := hs.trans (filter_subset _ _)
-  have lim : sub.card ≤ 250500000000000000 := by
+  have lim : sub.card ≤ 250590000000000000 := by
     rw [hc']
     have : Raw.index H ≤ 13 := cap.elim (fun h => h.1.trans (by decide)) (fun h => h.2.1)
-    change 2557*Raw.index H*1000000000000+1 ≤ 250500000000000000
+    change 2557*Raw.index H*1000000000000+1 ≤ 250590000000000000
     omega
   obtain ⟨T,hsub,ht,ct⟩ := exists_subsuperset_card_eq hi lim (by omega)
   let f : Family := ⟨fam.r,fam.g,T,by omega,fun z hz => fam.mass z (ht hz),
     fun {_} hz => fam.degree (ht hz),fun _ hx _ hy he => fam.inj (ht hx) (ht hy) he⟩
-  have fit' : Fits f 132050 := fun _ hz => (fit _ (ht hz)).trans (by decide)
+  have fit' : Fits f 132040 := fun _ hz => (fit _ (ht hz)).trans (by decide)
   have trace : Swell.Trace ρ f D S := ⟨τ.positive,τ.short,fun _ hz => τ.fits _ (ht hz),
     τ.sites,τ.clean,fun _ hz => τ.residue _ (ht hz)⟩
   have hf : Seed f (fieldJet E ρ f) F :=
@@ -97,4 +96,3 @@ theorem entryPoint (ρ : K →+* k) (fam : Family) (fit : Fits fam 132050)
 
 end Aster71.Contact
 end
-

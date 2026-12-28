@@ -16,9 +16,8 @@ import ProximityPrize.SubmissionLower.Slateord10_22
 import ProximityPrize.SubmissionLower.Slateord10_23
 import ProximityPrize.SubmissionLower.Slateord10_6
 import ProximityPrize.SubmissionLower.Slateord10_7
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 section
 set_option linter.unusedSectionVars false

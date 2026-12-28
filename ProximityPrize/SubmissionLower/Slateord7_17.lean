@@ -2,9 +2,8 @@
 import ProximityPrize.SubmissionLower.BevelShadow
 import ProximityPrize.SubmissionLower.Arc024
 set_option linter.all false
-
-set_option autoImplicit false
 set_option Elab.async false
+set_option autoImplicit false
 set_option maxHeartbeats 2100000
 set_option maxRecDepth 24000
 set_option backward.isDefEq.respectTransparency false
@@ -30,7 +29,7 @@ variable {μ : ι → ℕ}
 
 /-- For the sloped rows the lower bound also uses the top coefficient. -/
 def quota (b _s M : ℕ) : ℕ :=
-  if M≤7 then (M-1)*178363+2*131071
+  if M≤7 then (M-1)*178353+2*131071
   else if M=8 ∧ b≤10 then 1441783
   else 0
 

@@ -1,12 +1,11 @@
 import ProximityPrize.SubmissionLower.JointBridge
 import ProximityPrize.SubmissionLower.Arc030
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 
 section JointRamp
 set_option autoImplicit false
-set_option Elab.async false
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 16000
 noncomputable section
@@ -191,7 +190,6 @@ end JointRamp
 
 section JointRows
 set_option autoImplicit false
-set_option Elab.async false
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 16000
 set_option backward.isDefEq.respectTransparency false
@@ -313,7 +311,7 @@ theorem fee_rows (m : ℕ) : rows 98 27 (clipped (rowBill m)) = bill m := by
 def subtotal (g : ℕ → ℕ → ℕ → ℕ) (d : ℕ) :=
   if d ≤ 27 then
     loop (fun c => loop (fun b => g b c d) (98-3*d-2*c+1)) ((98-3*d)/2+1) else 0
-def capacity := clipped (rowArea 132050 (170*178363))
+def capacity := clipped (rowArea 132040 (170*178353))
 def demand := clipped (rowBill 170)
 
 end Aster71.Contact.JointSeed

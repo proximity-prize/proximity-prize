@@ -2,12 +2,11 @@ import ProximityPrize.SubmissionLower.Slateord7_16
 import ProximityPrize.SubmissionLower.Slateord9_15
 import ProximityPrize.SubmissionLower.QuadraticContact
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 
 section SpotBalance
 set_option autoImplicit false
-set_option Elab.async false
 set_option maxHeartbeats 2100000
 set_option maxRecDepth 24000
 set_option backward.isDefEq.respectTransparency false
@@ -107,8 +106,8 @@ theorem Trace.spotD {r₂ : ℕ} (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
     (hpair : DoubleCut.topPair H=r₂)
     (hp : Bevel.Spot.PlanD H.totalDegree (Raw.index H) r₂) : False := by
   let d := 131071+D.natDegree
-  have hd : d≤132050 := (Nat.add_le_add_left τ.short 131071).trans (by decide)
-  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178363 := by
+  have hd : d≤132040 := (Nat.add_le_add_left τ.short 131071).trans (by decide)
+  have hL : altitude d H ≤ (H.totalDegree+Raw.index H)*178353 := by
     by_contra! he
     exact hh.high.not_ge (Inlet.tall_cost hh.toRich g he.le hd τ.fits).le
   obtain ⟨a,w,z₀,p₀,l,d₀,c,p,hfund⟩ := hp

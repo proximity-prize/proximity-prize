@@ -2,7 +2,6 @@
 import ProximityPrize.SubmissionLower.LegacyPart067
 import Mathlib.RingTheory.DedekindDomain.Factorization
 set_option linter.all false
-
 set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000

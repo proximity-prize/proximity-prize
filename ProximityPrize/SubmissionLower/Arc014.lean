@@ -1,11 +1,9 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.Arc013
 set_option linter.all false
-
 set_option Elab.async false
 section
 set_option autoImplicit false
-set_option Elab.async false
 set_option linter.unusedSectionVars false
 
 /- AsterSolid71 -/
@@ -317,7 +315,7 @@ theorem JetData.solid [CharP E 2130706433]
     (hR : PolyBox k h₀ R) (h₀' : h₀ ≤ 1100000000)
     (haux : ∃ F, F ∉ Ideal.span {R} ∧ F.totalDegree ≤ 7652 ∧ ShortEq k F ∧
       ∀ z ∈ T, eval (j₀ z) F = 0) :
-    RateCap (B₀.chart E) (Ideal.span {R}) T j₀ (fun _ => 1) 2 (7655000000/(l:ℚ)^2) := by
+    RateCap (B₀.chart E) (Ideal.span {R}) T j₀ (fun _ => 1) 2 (7660000000/(l:ℚ)^2) := by
   obtain ⟨F,hF,hF',hS,hFs⟩ := haux
   have hβ := hr.bounds.2.2.2.2.2.2.2.2.2.1
   have hc := hr.bounds.2.2.2.1

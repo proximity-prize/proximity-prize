@@ -2,9 +2,8 @@
 import ProximityPrize.SubmissionLower.HingeShift
 import ProximityPrize.SubmissionLower.BevelExact
 set_option linter.all false
-
-set_option autoImplicit false
 set_option Elab.async false
+set_option autoImplicit false
 set_option maxHeartbeats 2100000
 set_option maxRecDepth 24000
 set_option backward.isDefEq.respectTransparency false
@@ -132,10 +131,10 @@ structure Launch (ρ : K →+* k) (fam : Family) (F : Form k) (E : Type) [Field 
   ne : F ≠ 0
   low : F.totalDegree ≤ 229
   thin : Raw.index F ≤ 98
-  head : altitude 132050 F < 170*178363
+  head : altitude 132040 F < 170*178353
   vanishes : ∀ z ∈ fam.labels,eval (fieldJet E ρ fam z) (MvPolynomial.map (algebraMap (Polynomial k) E) F) = 0
 
-theorem launch (ρ : K →+* k) (fam : Family) (fit : Fits fam 132050) :
+theorem launch (ρ : K →+* k) (fam : Family) (fit : Fits fam 132040) :
     ∃ F : Form k,Launch ρ fam F E := by
   obtain ⟨F,hF,hn⟩ := JointSeed.Entry.small_pick (grid ρ) (word ρ fam) IRSProfile.card_index
   obtain ⟨hp,ha⟩ := mem_vault.mp hF
@@ -146,11 +145,11 @@ theorem launch (ρ : K →+* k) (fam : Family) (fit : Fits fam 132050) :
   exact sample_order (j:=0) (g:=46313) hz (fit z hz) (by decide)
     (by rw [mul_zero,add_zero];exact hh) ha
 
-theorem Launch.higher (h : Launch ρ fam F E) : altitude 132050 F < 170*178363 := by
-  suffices altitude 132050 F ≤ 170*178363-1 by omega
+theorem Launch.higher (h : Launch ρ fam F E) : altitude 132040 F < 170*178353 := by
+  suffices altitude 132040 F ≤ 170*178353-1 by omega
   apply altitude_iff.mpr
   intro i hi
-  have he := ceiling 132050 F i hi
+  have he := ceiling 132040 F i hi
   have hh := h.head
   omega
 
@@ -173,7 +172,7 @@ def Outside (ρ : K →+* k) (fam : Family) (E : Type) [Field E]
     primary.price (Raw.index H) < (hits fam (fieldJet E ρ fam) H).card
 
 theorem Launch.first (outside : ¬ Outside ρ fam E) (h : Launch ρ fam F E) (hc : fam.labels.card = 250590000000000000)
-    (fit : Fits fam 132050) (g : Concrete k fam jets) :
+    (fit : Fits fam 132040) (g : Concrete k fam jets) :
     ∃ H, Atom F H ∧ ((Raw.index H ≤ 12 ∧ H.totalDegree ≤ broad.limit (Raw.index H)) ∨
       Edge H.totalDegree (Raw.index H)) ∧
       primary.price (Raw.index H) < (hits fam jets H).card := by
@@ -193,7 +192,7 @@ theorem Launch.first (outside : ¬ Outside ρ fam E) (h : Launch ρ fam F E) (hc
     have hq := fun x hx => (site_mem.mp (show x ∈ sites fam jets 1 H from hx)).1.2
     have hx := (degree_factor h.ne hH.divides).trans h.low
     have hi := (index_factor h.ne hH.divides).trans h.thin
-    have hu : PolyBox k (170*178363) (toE H) :=
+    have hu : PolyBox k (170*178353) (toE H) :=
       polyBox_map (altitude_iff.mp ((altitude_factors _ h.ne hH.divides).trans h.head.le))
     obtain ⟨hf,ha,_⟩ := PassfocusOnly.valid.focus g hg.incidence hd.prior hq hg.positive
       (by change H.totalDegree+0≤229;omega) (by change Raw.index H+0≤98;omega)

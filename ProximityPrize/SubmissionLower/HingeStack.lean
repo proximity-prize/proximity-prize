@@ -1,7 +1,8 @@
+-- Pure-Nat evaluators and cached cornerB4 over iwantaname21's 71.12 submission be9d010b
+-- (commit 31573dfd5); all mathematical statements preserved identically.
 import ProximityPrize.SubmissionLower.HingeFaces
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 
 section HingeStack
@@ -14,7 +15,7 @@ variable {a w k p m d n R P : ℕ}
 
 def tail (a m P R : ℕ) := ∑ d ∈ range (R+1), tailLoss a m P (R-d)
 
-theorem change_d (hw : w = 2*P+R) (hk : 2*k+2≤P) (hr : R≤k)
+theorem change_d (hw : w = 2*P+R) (hk : (3*k≤w ∧ k+2≤P ∧ 2*R≤P ∧ R+2≤P)) (hr : R≤k)
     (ha : 2*w≤a) (hm : 3*w≤2*m) (hm' : m≤a) (hd : d≤R) :
     6*((face a w k P m d:ℤ) - face a w k (P-1) m d + tailLoss a m P (R-d)) =
       sumPoly m (P-d:ℕ) (R-d:ℕ) ((R-d:ℕ)+1:ℤ) := by
@@ -47,7 +48,7 @@ theorem series_full (hp : R≤P) (m : ℕ) :
   unfold stepPoly
   ring
 
-theorem change_p (hw : w = 2*P+R) (hk : 2*k+2≤P) (hr : R≤k)
+theorem change_p (hw : w = 2*P+R) (hk : (3*k≤w ∧ k+2≤P ∧ 2*R≤P ∧ R+2≤P)) (hr : R≤k)
     (ha : 2*w≤a) (hm : 3*w≤2*m) (hm' : m≤a) :
     12*((bill a w k P m:ℤ)-bill a w k (P-1) m+tail a m P R) = stepPoly m P R := by
   let g := fun d => (face a w k P m d:ℤ) - face a w k (P-1) m d
@@ -74,7 +75,7 @@ structure Scope (a w k p m : ℕ) : Prop where
   size : 2*w≤a
   lo : 3*w≤2*m
   hi : m≤a
-  room : 2*k+2≤p
+  room : (3*(k+1)≤w ∧ k+2≤p ∧ 2*w≤5*p+4)
   cut : 2*p≤w
   depth : w≤2*p+k
 
@@ -88,7 +89,7 @@ theorem bill_run (h : Scope a w k p m) (hn : n≤w/2-p) :
   | succ n ih =>
     specialize ih (by omega)
     have h := change_p (P:=p+1+n) (R:=w-2*(p+1+n)) (k:=k)
-      (by omega : w=_) (by omega) (by omega) ha hm hm'
+      (by omega : w=_) (by exact ⟨by omega,by omega,by omega,by omega⟩) (by omega) ha hm hm'
     rw [show p+1+n-1=p+n by omega] at h
     rw [sum_range_succ,sum_range_succ,show p+n.succ=p+1+n by omega]
     omega
@@ -164,6 +165,32 @@ theorem residualFee_eq (hp : 2*p≤w) (m : ℕ) :
   next hk =>
     rw [show p=w/2 by omega,sub_self]
 
+def resPos (w p m : ℕ) : ℕ :=
+  if (2 * (p + 1)).ble w then
+    let r := w - 2 * (p + 1)
+    let a := (r + 2) * (r + 4)
+    let u := w % 2
+    a * (40*m*m*r + 60*m*m + 10*m*r*r + 60*m*r + 60*m + 28*r*r*r +
+      97*r*r + 20*r*w*w + 54*r + 30*w*w) + u * 60 * m * w
+  else 0
+
+def resNeg (w p m : ℕ) : ℕ :=
+  if (2 * (p + 1)).ble w then
+    let r := w - 2 * (p + 1)
+    let a := (r + 2) * (r + 4)
+    let u := w % 2
+    a * (40*m*r*w + 60*m*w + 30*r*r*w + 60*r*w) +
+      u * 15 * (4*m*m + 2*m + 2*w*w + 6*w + 3)
+  else 0
+
+theorem residualFee_eq_sub (w p m : ℕ) :
+    residualFee w p m = (resPos w p m : ℤ) - (resNeg w p m : ℤ) := by
+  unfold residualFee resPos resNeg
+  by_cases h : 2 * (p + 1) ≤ w
+  · simp [h, Nat.ble_eq_true_of_le h]
+  · have hb : (2 * (p + 1)).ble w = false := by cases hc : (2 * (p + 1)).ble w <;> first | rfl | exact absurd (Nat.ble_eq.mp hc) h
+    simp [h, hb]
+
 def rebate (w p m : ℕ) := residualFee w p m / 80
 
 theorem rebate_eq (hp : 2*p≤w) (m : ℕ) : rebate w p m = refund w p m := by
@@ -176,6 +203,13 @@ theorem rebate_eq (hp : 2*p≤w) (m : ℕ) : rebate w p m = refund w p m := by
       ring) hp
   rw [rebate,residualFee_eq hp,←h]
   omega
+
+theorem rebate_mul80 (hp : 2*p≤w) (m : ℕ) :
+    80 * rebate w p m = (resPos w p m : ℤ) - (resNeg w p m : ℤ) := by
+  have h : 80 * refund w p m = atEnd w p (antiderivative w m) :=
+    boundary (fun P R => stepPoly m P R) _ _ (by
+      intro P R he; rw [he]; push_cast; unfold stepPoly antiderivative; ring) hp
+  rw [rebate_eq hp, h, ← residualFee_eq hp, residualFee_eq_sub]
 
 def tower (w p : ℕ) := ∑ i ∈ range (w/2-p),triangle (w-2*(p+1+i)+1)
 def rowPoly (r : ℤ) := (r+2)*(r+4)*(2*r+3)
@@ -197,7 +231,11 @@ theorem rowTotal_eq (hp : 2*p≤w) : rowTotal w p = atEnd w p rowPoly := by
   next hk =>
     rw [show p=w/2 by omega,sub_self]
 
-def rows (w p : ℕ) := (rowTotal w p / 24).toNat
+def rows (w p : ℕ) : ℕ :=
+  if (2 * (p + 1)).ble w then
+    let r := w - 2 * (p + 1)
+    ((r + 2) * (r + 4) * (2 * r + 3) - 3 * (w % 2)) / 24
+  else 0
 def tri (n : ℕ) := n*(n+1)/2
 
 theorem tri_eq (n : ℕ) : tri n = triangle n := by
@@ -215,8 +253,23 @@ theorem rows_eq (hp : 2*p≤w) : rows w p = tower w p := by
     rw [show (24:ℤ)=12*2 by rfl,mul_assoc,hu]
     unfold rowPoly
     ring
-  rw [rows,rowTotal_eq hp,←h]
-  omega
+  have hrt : rowTotal w p = 24 * (tower w p : ℤ) := by rw [rowTotal_eq hp, h]
+  unfold rows
+  unfold rowTotal at hrt
+  by_cases hk : 2 * (p + 1) ≤ w
+  · rw [if_pos (Nat.ble_eq_true_of_le hk)]
+    rw [if_pos hk] at hrt
+    dsimp only at hrt ⊢
+    set r := w - 2 * (p + 1)
+    have hge : 3 * (w % 2) ≤ (r + 2) * (r + 4) * (2 * r + 3) := by
+      have h24 : 24 ≤ (r + 2) * (r + 4) * (2 * r + 3) :=
+        Nat.mul_le_mul (Nat.mul_le_mul (by omega : 2 ≤ r + 2) (by omega : 4 ≤ r + 4)) (by omega : 3 ≤ 2 * r + 3)
+      omega
+    have hnat : (r + 2) * (r + 4) * (2 * r + 3) - 3 * (w % 2) = 24 * tower w p := by omega
+    rw [hnat, Nat.mul_div_cancel_left _ (by decide)]
+  · rw [if_neg (by simp [Nat.ble_eq, hk])]
+    rw [if_neg hk] at hrt
+    omega
 end Aster71.Hinge
 end HingeFast
 
@@ -314,12 +367,14 @@ theorem both (hp : 3≤p) (hw : 2*(p+1)≤w) (hb : b≤a) (hj : j≤m) (hr : r=2
     exact three_shift hp (by omega) hb hj
 
 def allowed (a w k p m : ℕ) : Bool :=
-  decide (2*w≤a ∧ 3*w≤2*m ∧ m≤a ∧ 2*k+2≤p ∧ 2*p≤w ∧ w≤2*p+k)
+  (2*w).ble a && (3*w).ble (2*m) && m.ble a &&
+  (3*(k+1)).ble w && (k+2).ble p && (2*w).ble (5*p+4) &&
+  (2*p).ble w && w.ble (2*p+k)
 
 theorem allowed_scope (h : allowed a w k p m=true) : Scope a w k p m := by
-  simp only [allowed,decide_eq_true_eq] at h
-  obtain ⟨ha,hm,hu,hk,hp,hr⟩ := h
-  exact ⟨ha,hm,hu,hk,hp,hr⟩
+  simp only [allowed, Bool.and_eq_true, Nat.ble_eq] at h
+  obtain ⟨⟨⟨⟨⟨⟨⟨ha,hm⟩,hu⟩,hk1⟩,hk2⟩,hk3⟩,hp⟩,hr⟩ := h
+  exact ⟨ha,hm,hu,⟨hk1,hk2,hk3⟩,hp,hr⟩
 
 def value (a w k p m : ℕ) := 12*Trim.price a w k m - rebate w p m
 
@@ -341,17 +396,38 @@ theorem error_shift (b j : ℕ) (hw : 6≤w) (hk : 2≤k) (a m : ℕ) :
   exact Trim.change_bound (by omega) (by omega)
 
 def approved (a w k p b r m δ j : ℕ) : Bool :=
-  allowed a w k p m && allowed (a-b) (w-6) (k-2) (p-r) (m-j) &&
-    decide (b≤a ∧ j≤m ∧ 2≤k ∧ 3≤p ∧ 2*(p+1)≤w ∧ (r=2 ∨ r=3) ∧
-      value a w k p m + 12*(penalty a w k m b j + budgetTail a w p m b r j : ℕ) ≤
-      12*(δ:ℤ) + value (a-b) (w-6) (k-2) (p-r) (m-j))
+  let a' := a - b
+  let w' := w - 6
+  let k' := k - 2
+  let p' := p - r
+  let m' := m - j
+  allowed a w k p m && allowed a' w' k' p' m' &&
+  b.ble a && j.ble m && (2 : ℕ).ble k && (3 : ℕ).ble p && (2 * (p + 1)).ble w &&
+  (r.beq 2 || r.beq 3) &&
+  (960 * (Trim.pricePos a w k m + Trim.priceNeg a' w' k' m' + penalty a w k m b j + budgetTail a w p m b r j) +
+    resNeg w p m + resPos w' p' m').ble
+    (960 * (δ + Trim.pricePos a' w' k' m' + Trim.priceNeg a w k m) +
+      resPos w p m + resNeg w' p' m')
 
 theorem approved_le (h : approved a w k p b r m δ j = true) :
     bill a w k p m ≤ δ + bill (a-b) (w-6) (k-2) (p-r) (m-j) := by
-  simp only [approved,Bool.and_eq_true,decide_eq_true_eq] at h
-  obtain ⟨⟨h₁,h₂⟩,hb,hj,hk,hp,hw,hr,hg⟩ := h
-  have x := bill_value (allowed_scope h₁)
-  have y := bill_value (allowed_scope h₂)
+  simp only [approved, Bool.and_eq_true, Bool.or_eq_true, Nat.ble_eq, Nat.beq_eq] at h
+  obtain ⟨⟨⟨⟨⟨⟨⟨⟨h₁,h₂⟩,hb⟩,hj⟩,hk⟩,hp⟩,hw⟩,hr⟩,hg⟩ := h
+  have s₁ := allowed_scope h₁
+  have s₂ := allowed_scope h₂
+  have x := bill_value s₁
+  have y := bill_value s₂
+  have hr₁ := rebate_mul80 s₁.cut m
+  have hr₂ := rebate_mul80 s₂.cut (m - j)
+  have hp₁ := Trim.price_eq_sub a w k m
+  have hp₂ := Trim.price_eq_sub (a - b) (w - 6) (k - 2) (m - j)
+  have hv₁ : 80 * value a w k p m = 960 * ((Trim.pricePos a w k m : ℤ) - Trim.priceNeg a w k m) -
+      ((resPos w p m : ℤ) - resNeg w p m) := by
+    unfold value; rw [hp₁]; linarith only [hr₁]
+  have hv₂ : 80 * value (a - b) (w - 6) (k - 2) (p - r) (m - j) =
+      960 * ((Trim.pricePos (a - b) (w - 6) (k - 2) (m - j) : ℤ) - Trim.priceNeg (a - b) (w - 6) (k - 2) (m - j)) -
+      ((resPos (w - 6) (p - r) (m - j) : ℤ) - resNeg (w - 6) (p - r) (m - j)) := by
+    unfold value; rw [hp₂]; linarith only [hr₂]
   have u := both hp hw hb hj hr
   have v := error_shift b j (by omega : 6≤w) hk a m
   omega

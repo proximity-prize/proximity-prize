@@ -2,9 +2,8 @@ import ProximityPrize.SubmissionLower.Slateord8_17
 import ProximityPrize.SubmissionLower.PlaneTrace
 import ProximityPrize.SubmissionLower.Slateord9_15
 import ProximityPrize.SubmissionLower.OrdinaryBank
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 section
 set_option linter.unusedSectionVars false
@@ -46,10 +45,10 @@ theorem Trace.strong_low (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
     (ht : Clipped.endWeight H=2) (hz : crest H = 0)
     (hp : ∀ i,Precision (grid ρ i) (word ρ fam i) H (μ i))
     (hdeg : (pd 3 (pd 3 H)).totalDegree≤6) :
-    1463391 ≤ (∑ i,(8-μ i)) + altitude (131071+D.natDegree) H := by
+    1463331 ≤ (∑ i,(8-μ i)) + altitude (131071+D.natDegree) H := by
   let F := pd 3 (pd 3 H)
   suffices ∀ M : ℕ, 7≤M → M≤8 → F.totalDegree≤M-2 →
-      2*262144+(M-4)*178363+2*131071 ≤
+      2*262144+(M-4)*178353+2*131071 ≤
         (∑ i,(M-μ i)) + altitude (131071+D.natDegree) H from
     le_trans (by decide) (this 8 (by decide) (by decide) hdeg)
   intro M hm hu' hl
@@ -90,9 +89,9 @@ theorem Trace.strong_low (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
     rw [hG,map_mul,map_pow,lineX,eval_C]
     exact dvd_mul_right _ _
   have hr := (roots_bound (J:=univ) (μ:=v) (grid_inj ρ) hne (fun i _ => hroot i)).trans hdeg
-  have hsum : 2*262144+(M-4)*178363 ≤ (∑ i,(M-μ i)) + ∑ i,v i := by
+  have hsum : 2*262144+(M-4)*178353 ≤ (∑ i,(M-μ i)) + ∑ i,v i := by
     have hu' : (∑ _ : I,(2:ℕ)) = 2*262144 := by simp [IRSProfile.card_index]
-    have hj : (∑ i : I, if i∈J then M-4 else (0:ℕ)) = (M-4)*178363 := by
+    have hj : (∑ i : I, if i∈J then M-4 else (0:ℕ)) = (M-4)*178353 := by
       rw [←sum_filter,filter_mem_eq_inter,univ_inter,sum_const,hc,smul_eq_mul,mul_comm]
     rw [←hu',←hj,←sum_add_distrib,←sum_add_distrib]
     exact sum_le_sum (fun i _ => by unfold v;split <;> omega)
@@ -163,4 +162,3 @@ theorem Trace.nine_quota (τ : Trace ρ fam D S) (g : Inlet ρ fam R E)
 end Aster71.Swell
 end
 end
-

@@ -2,9 +2,8 @@
 import ProximityPrize.SubmissionLower.Sky050
 import ProximityPrize.SubmissionLower.North051
 set_option linter.all false
-
-set_option autoImplicit false
 set_option Elab.async false
+set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
 /- IrisSlopeTranslate -/
@@ -242,4 +241,3 @@ theorem first_order (r : Radial.ValuePrice) (p : Packet g s t h) (hh : Tuning c 
 end Iris71.Geo.Slope
 end
 end
-

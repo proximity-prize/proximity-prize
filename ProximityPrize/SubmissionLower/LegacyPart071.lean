@@ -2,13 +2,10 @@ import ProximityPrize.SubmissionLower.LegacyPart031
 import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
 import Mathlib.LinearAlgebra.Vandermonde
 set_option linter.all false
-
 set_option Elab.async false
-
 section GroupLegacyPart069
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -72,7 +69,6 @@ end GroupLegacyPart069
 section GroupLegacyPart070
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 section
@@ -120,7 +116,6 @@ end GroupLegacyPart070
 section GroupLegacyPart071
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 

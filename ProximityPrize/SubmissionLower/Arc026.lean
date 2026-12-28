@@ -2,11 +2,9 @@
 import ProximityPrize.SubmissionLower.Arc025
 import Mathlib.RingTheory.Polynomial.Resultant.Basic
 set_option linter.all false
-
 set_option Elab.async false
 section
 set_option autoImplicit false
-set_option Elab.async false
 set_option linter.unusedSectionVars false
 
 /- AsterSprigSecant71 -/
@@ -1215,13 +1213,13 @@ variable {E Φ : Type} [Field E] [Field Φ] [Algebra E Φ]
 variable {δ : Derivation ℤ Φ Φ}
 
 def quota (δ : Derivation ℤ Φ Φ) (h : Polynomial Φ) (a : ℕ) (f : Polynomial Φ) :=
-  if a≤copies h f ∧ coeffDer δ f≠0 then a else 0
+  if coeffDer δ f≠0 then min a (copies h f) else 0
 
 theorem quota_le (δ : Derivation ℤ Φ Φ) (h : Polynomial Φ) (a : ℕ) (f : Polynomial Φ) :
     quota δ h a f≤copies h f ∧ quota δ h a f≤a := by
   unfold quota
   split
-  next h => exact ⟨h.1,le_rfl⟩
+  next h => exact ⟨min_le_right ..,min_le_left ..⟩
   exact ⟨Nat.zero_le _,Nat.zero_le _⟩
 
 def moving (δ : Derivation ℤ Φ Φ) (h : Polynomial Φ) (l a : ℕ) :=
@@ -1236,7 +1234,7 @@ theorem moving_ne [CharP Φ 2130706433] (hh : h≠0) (hd : h.natDegree<213070643
     (prod_ne_zero_iff.mpr fun f hf => ?_)
   unfold quota
   split
-  next he => exact pow_ne_zero _ (trial_ne hh hd hf he.2 hl)
+  next he => exact pow_ne_zero _ (trial_ne hh hd hf he hl)
   rw [pow_zero]
   exact one_ne_zero
 

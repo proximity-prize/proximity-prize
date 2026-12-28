@@ -1,8 +1,9 @@
+-- Optimized pure-Nat kernel evaluators over iwantaname21's 71.12 submission be9d010b
+-- (commit 31573dfd5); all mathematical definitions and exported theorems preserved.
 import ProximityPrize.SubmissionLower.Arc037
 set_option linter.all false
-
-set_option autoImplicit false
 set_option Elab.async false
+set_option autoImplicit false
 set_option maxHeartbeats 3200000
 set_option maxRecDepth 26000
 set_option backward.isDefEq.respectTransparency false
@@ -27,18 +28,21 @@ theorem OnLine.volume_eq (h : OnLine p q i j l) (r : ℕ)
   exact h.sub (OnLine.fixed p q _) (hd.trans hi) (hd.trans hj) (hd.trans hl)
 
 def entryFee (d L b u a w y r m e δ : ℕ) :=
-  volumeTest b u a w y r d (Contact.limitAt d L m e) L δ
+  volumeTestFast b u a w y r d (Contact.limitAt d L m e) L δ
 
 def interval (b u d r n i l a w y m e δ : ℕ) :=
-  decide ((d≤178363 ∧ e*(l+178363-d)+l≤m*178363) ∧ d*a≤Contact.limitAt d l m e ∧ Tests.Below b u (a+b) (w+u) n) &&
-  meter b u a w y r m e δ &&
+  Nat.ble d 178353 && Nat.ble (e * (l + 178353 - d) + l) (m * 178353) &&
+  Nat.ble (d * a) (Contact.limitAt d l m e) && Tests.belowFast b u (a + b) (w + u) n &&
+  meterFast b u a w y r m e δ &&
   entryFee d i b u a w y r m e δ && entryFee d l b u a w y r m e δ
 
 theorem interval_sound (h : interval b u d r n i l a w y m e δ=true)
     (hi : i≤j) (hl : j≤l) : Contact.SlopeSupply d b u n r j := by
-  simp only [interval,Bool.and_eq_true,decide_eq_true_eq] at h
-  obtain ⟨⟨⟨⟨h₃,hd,hb⟩,hm⟩,h₁⟩,h₂⟩ := h
-  change allowed d l m e at h₃
+  simp only [interval,Bool.and_eq_true,Nat.ble_eq] at h
+  obtain ⟨⟨⟨⟨⟨⟨h3a,h3b⟩,hd⟩,hb0⟩,hm⟩,h₁⟩,h₂⟩ := h
+  have h₃ : allowed d l m e := ⟨h3a, h3b⟩
+  have hb := Tests.belowFast_sound hb0
+  rw [meterFast_eq] at hm
   refine ⟨_,_,_,_,_,_,hm,?_,hb⟩
   obtain ⟨p,q,hp,hg⟩ := weights hi hl
   have ha := h₃.mono (hi.trans hl)
@@ -51,7 +55,7 @@ theorem interval_sound (h : interval b u d r n i l a w y m e δ=true)
   have hr := (OnLine.fixed p q (262144*δ)).below.add
     (he.volume_hi (a-b) (w-u) (a+w-y-r) d)
   exact hr.strict (hx.volume_eq (w:=w) (a+w-y) (ht (hi.trans hl)) (ht hl) hd) hp
-    (volume_sound h₁) (volume_sound h₂)
+    (volumeTestFast_sound h₁) (volumeTestFast_sound h₂)
 
 
 structure SlopeStep where
@@ -64,7 +68,7 @@ structure SlopeStep where
   fee : ℕ
 
 def slopeList (d b u n r : ℕ) : ℕ → ℕ → List SlopeStep → Bool
-  | i,hi,[] => decide (hi < i)
+  | i,hi,[] => Nat.blt hi i
   | i,hi,t::ts => interval b u d r n i t.edge t.a t.w t.y t.m t.e t.fee &&
       slopeList d b u n r (t.edge+1) hi ts
 
@@ -72,7 +76,7 @@ theorem slopeList_sound {ts : List SlopeStep} (h : slopeList d b u n r i l ts = 
     (hi : i ≤ j) (hl : j ≤ l) : Contact.SlopeSupply d b u n r j := by
   induction ts generalizing i with
   | nil =>
-    rw [slopeList,decide_eq_true_eq] at h
+    rw [slopeList,Nat.blt_eq] at h
     omega
   | cons t ts ih =>
     rw [slopeList,Bool.and_eq_true] at h

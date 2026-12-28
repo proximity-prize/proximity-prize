@@ -3,7 +3,6 @@ import ProximityPrize.SubmissionLower.Arc119
 import ProximityPrize.SubmissionLower.TrialChoice
 import ProximityPrize.SubmissionLower.Arc053
 set_option linter.all false
-
 set_option Elab.async false
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
@@ -39,7 +38,7 @@ variable [CharP k 2130706433] [CharP E 2130706433] [Infinite E]
 structure Inlet (ρ : K →+* k) (fam : Family) (R : Form k) (E : Type)
     [Field E] [Algebra (Polynomial k) E] : Prop where
   seed : Seed fam (fieldJet E ρ fam) R
-  small : Fits fam 132050
+  small : Fits fam 132040
   table : Nonempty (Concrete k fam (fieldJet E ρ fam))
 
 namespace Inlet
@@ -47,8 +46,8 @@ variable {δ : ℕ}
 local notation "jets" => fieldJet E ρ fam
 open Tests
 theorem tall_cost (h : Rich fam jets R H n) (g : Inlet ρ fam R E)
-    (hh : (H.totalDegree+Raw.index H)*178363 ≤ altitude d H)
-    (hd : d ≤ 132050) (ht : Fits fam d) :
+    (hh : (H.totalDegree+Raw.index H)*178353 ≤ altitude d H)
+    (hd : d ≤ 132040) (ht : Fits fam d) :
     (n:ℚ) < Layers.slice H.totalDegree (Raw.index H)
       (229+H.totalDegree) (98+Raw.index H) := by
   obtain ⟨P₀,hs,h₀⟩ := new_seed (E:=E) ρ fam (fun {_} hz => g.small _ hz) g.seed.count
@@ -85,8 +84,8 @@ theorem grid_cost (h : Rich fam jets R H n) (g : Inlet ρ fam R E)
 
 theorem grid_reject (g : Inlet ρ fam R E) (h : Rich fam jets R H n)
     (hh : GridCertificate d H.totalDegree (Raw.index H) n)
-    (hd : d ≤ 132050) (hf : Fits fam d) : False := by
-  by_cases he : (H.totalDegree+Raw.index H)*178363 ≤ altitude d H
+    (hd : d ≤ 132040) (hf : Fits fam d) : False := by
+  by_cases he : (H.totalDegree+Raw.index H)*178353 ≤ altitude d H
   · exact hh.tall.sound.not_ge (tall_cost h g he hd hf).le
   have hs := Aster71.Bevel.slope_range H
   rcases hh.supply (altitude d H) (altitude_degree d h.prime.ne_zero) (le_of_not_ge he)

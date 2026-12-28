@@ -1,10 +1,10 @@
+-- Optimized pure-Nat kernel evaluators over iwantaname21's 71.12 submission be9d010b
+-- (commit 31573dfd5); all mathematical definitions and exported theorems preserved.
 import ProximityPrize.SubmissionLower.Arc034
 set_option linter.all false
-
 set_option Elab.async false
 section
 set_option autoImplicit false
-set_option Elab.async false
 set_option linter.unusedSectionVars false
 
 /- AsterNewton71 -/
@@ -94,28 +94,82 @@ theorem amt_total (f : ℕ → PairN) (n : ℕ) :
   | zero => simp [totalN,amt]
   | succ n ih => rw [totalN,amt_plus,ih,sum_range_succ]
 
+theorem ble_false {a b : ℕ} (h : ¬ a ≤ b) : Nat.ble a b = false :=
+  Bool.eq_false_iff.mpr fun ht => h (Nat.ble_eq.mp ht)
+
+theorem blt_false {a b : ℕ} (h : ¬ a < b) : Nat.blt a b = false :=
+  Bool.eq_false_iff.mpr fun ht => h (Nat.blt_eq.mp ht)
+
+theorem beq_false {a b : ℕ} (h : a ≠ b) : Nat.beq a b = false :=
+  Bool.eq_false_iff.mpr fun ht => h (Nat.beq_eq.mp ht)
+
+def natMin (a b : ℕ) : ℕ := cond (Nat.ble a b) a b
+def natMax (a b : ℕ) : ℕ := cond (Nat.ble a b) b a
+
+theorem natMin_eq (a b : ℕ) : natMin a b = min a b := by
+  unfold natMin
+  by_cases h : a ≤ b
+  · rw [Nat.ble_eq.mpr h, cond_true, Nat.min_eq_left h]
+  · rw [ble_false h, cond_false, Nat.min_eq_right (by omega)]
+
+theorem natMax_eq (a b : ℕ) : natMax a b = max a b := by
+  unfold natMax
+  by_cases h : a ≤ b
+  · rw [Nat.ble_eq.mpr h, cond_true, Nat.max_eq_right h]
+  · rw [ble_false h, cond_false, Nat.max_eq_left (by omega)]
+
 def bin (n k : ℕ) := n.descFactorial k / k.factorial
 
+private theorem c2_eq (k : ℕ) : (k + 5) * (k + 4) / 2 = (k + 5).choose 2 := by
+  rw [Nat.choose_eq_descFactorial_div_factorial]
+  congr 1; simp [Nat.descFactorial_succ, Nat.descFactorial_zero]; ring
+
+private theorem c3_eq (k : ℕ) : (k + 5) * (k + 4) * (k + 3) / 6 = (k + 5).choose 3 := by
+  rw [Nat.choose_eq_descFactorial_div_factorial]
+  congr 1; simp [Nat.descFactorial_succ, Nat.descFactorial_zero]; ring
+
+private theorem c4_eq (k : ℕ) : (k + 5) * (k + 4) * (k + 3) * (k + 2) / 24 = (k + 5).choose 4 := by
+  rw [Nat.choose_eq_descFactorial_div_factorial]
+  congr 1; simp [Nat.descFactorial_succ, Nat.descFactorial_zero]; ring
+
+private theorem c5_eq (k : ℕ) :
+    (k + 5) * (k + 4) * (k + 3) * (k + 2) * (k + 1) / 120 = (k + 5).choose 5 := by
+  rw [Nat.choose_eq_descFactorial_div_factorial]
+  congr 1; simp [Nat.descFactorial_succ, Nat.descFactorial_zero]; ring
+
 def series (n : ℕ) (f : ℕ → PairN) : PairN :=
-  if n=0 then (0,0) else
-  let b := bin n 2
-  let c := bin n 3
-  let d := bin n 4
-  let e := bin n 5
-  plusN (timesN (n+c+e,b+d) (f 0))
-    (plusN (timesN (b+3*d,2*c+4*e) (f 1))
-      (plusN (timesN (c+6*e,3*d) (f 2))
-        (plusN (timesN (d,4*e) (f 3)) (timesN (e,0) (f 4)))))
+  match n with
+  | 0 => (0, 0)
+  | 1 => f 0
+  | 2 => plusN (f 0) (f 1)
+  | 3 => plusN (plusN (f 0) (f 1)) (f 2)
+  | 4 => plusN (plusN (f 0) (f 1)) (plusN (f 2) (f 3))
+  | k + 5 =>
+    let p2 := (k + 5) * (k + 4)
+    let p3 := p2 * (k + 3)
+    let p4 := p3 * (k + 2)
+    let b := p2 / 2
+    let c := p3 / 6
+    let d := p4 / 24
+    let e := p4 * (k + 1) / 120
+    plusN (timesN (k + 5 + c + e, b + d) (f 0))
+      (plusN (timesN (b + 3 * d, 2 * c + 4 * e) (f 1))
+        (plusN (timesN (c + 6 * e, 3 * d) (f 2))
+          (plusN (timesN (d, 4 * e) (f 3)) (timesN (e, 0) (f 4)))))
 
 theorem amt_series {f : ℕ → PairN} (h : Fourth n (fun i => amt (f i))) :
-    amt (series n f) = ∑ i ∈ range n,amt (f i) := by
-  by_cases hn : n=0
-  · subst n;simp [series,amt]
-  rw [series,ite_eq_right hn,←mid_eq h]
-  simp only [amt_plus,amt_times,bin,←Nat.choose_eq_descFactorial_div_factorial,mid,interp]
-  unfold amt
-  push_cast
-  ring
+    amt (series n f) = ∑ i ∈ range n, amt (f i) := by
+  rcases n with _ | _ | _ | _ | _ | k
+  · simp [series, amt]
+  · simp [series]
+  · simp [series, amt_plus, sum_range_succ]
+  · simp [series, amt_plus, sum_range_succ]
+  · simp [series, amt_plus, sum_range_succ]; ring
+  · rw [← mid_eq h]
+    simp only [series, amt_plus, amt_times, c2_eq, c3_eq, c4_eq, c5_eq, mid, interp]
+    unfold amt
+    push_cast
+    ring
 
 end Aster71.Census
 end
@@ -160,16 +214,18 @@ theorem by_lane {M : Type} [AddCommMonoid M] (hm : 0 < m) (f : ℕ → M) (n : �
   exact fun _ _ => rfl
 
 def grouped (n m : ℕ) (f : ℕ → PairN) :=
-  if n=0 then (0,0) else
-    totalN (fun r => series (lane n m r) (fun i => f (r+m*i))) m
+  cond (Nat.beq n 0) (0, 0)
+    (totalN (fun r => series (lane n m r) (fun i => f (r + m * i))) m)
 
 theorem amt_grouped {f : ℕ → PairN} (hm : 0 < m)
-    (h : ∀ r : ℕ, r < m → Fourth (lane n m r) (fun i => amt (f (r+m*i)))) :
-    amt (grouped n m f) = ∑ i ∈ range n,amt (f i) := by
-  by_cases hn : n=0
-  · subst n;simp [grouped,amt]
-  rw [grouped,ite_eq_right hn,amt_total,←by_lane hm (fun i => amt (f i)) n]
-  exact sum_congr rfl fun r hr => amt_series (h r (mem_range.mp hr))
+    (h : ∀ r : ℕ, r < m → Fourth (lane n m r) (fun i => amt (f (r + m * i)))) :
+    amt (grouped n m f) = ∑ i ∈ range n, amt (f i) := by
+  cases n with
+  | zero => simp [grouped, amt]
+  | succ n =>
+    simp only [grouped, beq_false (Nat.succ_ne_zero n), cond_false,
+      amt_total, ← by_lane hm (fun i => amt (f i)) (n + 1)]
+    exact sum_congr rfl fun r hr => amt_series (h r (mem_range.mp hr))
 
 end Aster71.Census
 end
@@ -199,13 +255,17 @@ theorem plus_eq (r : ℕ) : (coefPlus r:ℤ)-54 = coefD r := by
   rfl
 
 def adjOne (x : ℕ) : PairN :=
-  (18*x*(x+2)^2*(x+4)+54*(x%2),0)
+  let x2 := x + 2
+  (18 * x * (x2 * x2) * (x + 4) + 54 * (x % 2), 0)
 
 def adjTwo (x : ℕ) : PairN :=
-  (9*x^2*(x+2)^2+27*(x%2)*(1+2*x),18*x*(x+2)^2)
+  let x2 := x + 2
+  let x2s := x2 * x2
+  (9 * (x * x) * x2s + 27 * (x % 2) * (1 + 2 * x), 18 * x * x2s)
 
 def adjThree (x : ℕ) : PairN :=
-  (2*x^4+72*x+coefPlus (x%6),8*x^3+12*x^2+32*(x%3)*x+54)
+  let xx := x * x
+  (2 * (xx * xx) + 72 * x + coefPlus (x % 6), 8 * (xx * x) + 12 * xx + 32 * (x % 3) * x + 54)
 
 theorem amt_one (x : ℕ) :
     amt (adjOne x) = 18*(x:ℤ)*(x+2)^2*(x+4)+54*(x%2:ℕ) := by
@@ -220,16 +280,15 @@ theorem amt_three (x : ℕ) :
   simp only [adjThree,amt,←plus_eq];push_cast;ring
 
 def adjust (f : ℕ → PairN) (x y : ℕ) : PairN :=
-  if y ≤ x then f (x-y) else (0,0)
+  cond (Nat.ble y x) (f (x - y)) (0, 0)
 
 theorem adjust_eq {F : ℤ → ℤ} {f : ℕ → PairN} (ht : ∀ x : ℕ,amt (f x) = F x)
     (hn : ∀ x : ℤ, x < 0 → F x = 0) (x y : ℕ) :
     amt (adjust f x y) = F ((x:ℤ)-y) := by
   unfold adjust
-  split
-  · rw [ht,Nat.cast_sub (by assumption)]
-  rw [hn _ (by omega)]
-  rfl
+  by_cases hyx : y ≤ x
+  · rw [Nat.ble_eq.mpr hyx, cond_true, ht, Nat.cast_sub hyx]
+  · rw [ble_false hyx, cond_false, hn _ (by omega)]; rfl
 
 theorem adj_one : ∀ x : ℕ,amt (adjOne x) = firstCut x := by
   intro x
@@ -277,8 +336,11 @@ def gradeC : ℕ → ℕ
   | 0 => 864 | 1 => 655 | 2 => 608 | 3 => 783 | 4 => 736 | _ => 527
 
 def sourceN (a b : ℕ) : PairN :=
-  let r := b%6
-  (a*(24*b^3+252*b^2+792*b+gradeA r)+b*gradeB r+gradeC r,11*b^4+94*b^3+132*b^2)
+  let r := b % 6
+  let bb := b * b
+  let b3 := bb * b
+  (a * (24 * b3 + 252 * bb + 792 * b + gradeA r) + b * gradeB r + gradeC r,
+   11 * (bb * bb) + 94 * b3 + 132 * bb)
 
 def rubric (a b : ℕ) : PairN :=
   plusN (plusN (sourceN a b) (adjust adjOne b (a+1)))
@@ -476,15 +538,36 @@ local notation "Coord" => Fin 4
 variable {B : Box Coord} {a b c d e i j k m n p q r s t u v w : ℕ}
 
 def enter (a b p q : ℕ) :=
-  if q < p then (b-a+(p-q)-1)/(p-q) else 0
+  cond (Nat.blt q p) ((b - a + (p - q) - 1) / (p - q)) 0
 
 def leave (a b p q n : ℕ) :=
-  if p < q then min n ((a+(q-p)-b)/(q-p))
-    else if p=q ∧ a<b then 0 else n
+  cond (Nat.blt p q) (natMin n ((a + (q - p) - b) / (q - p)))
+    (cond (Nat.beq p q && Nat.blt a b) 0 n)
+
+private theorem enter_eq (a b p q : ℕ) :
+    enter a b p q = if q < p then (b - a + (p - q) - 1) / (p - q) else 0 := by
+  unfold enter
+  by_cases h : q < p
+  · rw [Nat.blt_eq.mpr h, cond_true, if_pos h]
+  · rw [blt_false h, cond_false, if_neg h]
+
+private theorem leave_eq (a b p q n : ℕ) :
+    leave a b p q n = if p < q then min n ((a + (q - p) - b) / (q - p))
+      else if p = q ∧ a < b then 0 else n := by
+  unfold leave
+  by_cases h1 : p < q
+  · rw [Nat.blt_eq.mpr h1, cond_true, if_pos h1, natMin_eq]
+  · rw [blt_false h1, cond_false, if_neg h1]
+    by_cases h2 : p = q ∧ a < b
+    · rw [Nat.beq_eq.mpr h2.1, Nat.blt_eq.mpr h2.2, Bool.true_and, cond_true, if_pos h2]
+    · have hf : (Nat.beq p q && Nat.blt a b) = false :=
+        Bool.eq_false_iff.mpr fun ht => by
+          rw [Bool.and_eq_true, Nat.beq_eq, Nat.blt_eq] at ht; exact h2 ht
+      rw [hf, cond_false, if_neg h2]
 
 theorem clip (a b p q i n : ℕ) :
     enter a b p q ≤ i ∧ i < leave a b p q n ↔ i < n ∧ b+i*q ≤ a+i*p := by
-  unfold enter leave
+  rw [enter_eq, leave_eq]
   rcases lt_trichotomy p q with h|rfl|h
   · rw [ite_eq_right h.not_gt,ite_eq_left h,lt_min_iff,Nat.lt_iff_add_one_le,
       Nat.lt_iff_add_one_le,Nat.le_div_iff_mul_le (show 0<q-p by omega),
@@ -553,8 +636,7 @@ theorem amt_clipped {f : ℕ → PairN} (hf : Regular m f) (hm : 0 < m)
     intro i hn hi
     rw [clip] at hi
     have := hxy i hn
-    rw [adjust,ite_eq_right (by omega)]
-    rfl
+    rw [adjust, ble_false (by omega)]; rfl
   rw [←sum_interval (hi:=hi) (lo:=lo) (fun i h₁ h₂ => (hc i h₁ h₂).1) hz]
   unfold clipped
   dsimp only
@@ -563,7 +645,7 @@ theorem amt_clipped {f : ℕ → PairN} (hf : Regular m f) (hm : 0 < m)
     rw [mem_range] at hi'
     obtain ⟨hn,he⟩ := hc (lo+i) (by omega) (by omega)
     have hh := hxy (lo+i) hn
-    rw [adjust,ite_eq_left (by omega),show x (lo+i)-y (lo+i)=a+(lo+i)*p-(b+(lo+i)*q) by omega]
+    rw [adjust, show Nat.ble (y (lo+i)) (x (lo+i)) = true from by rw [Nat.ble_eq]; omega, cond_true, show x (lo+i)-y (lo+i)=a+(lo+i)*p-(b+(lo+i)*q) by omega]
   intro i hi'
   obtain ⟨_,he⟩ := hc (lo+i) (by omega) (by omega)
   rw [Nat.cast_sub he]
@@ -634,16 +716,26 @@ open Layers Raw Census Finset
 variable {a b u v i j m n l r t z s y w d c : ℕ} {W V : Trial}
 
 def debitI (a w c d : ℕ) : PairN :=
-  if c ≤ a ∧ d ≤ w then rubric (a-c) (w-d) else (0,0)
+  cond (Nat.ble c a && Nat.ble d w) (rubric (a - c) (w - d)) (0, 0)
+
+private theorem debitI_ite (a w c d : ℕ) :
+    debitI a w c d = if c ≤ a ∧ d ≤ w then rubric (a - c) (w - d) else (0, 0) := by
+  unfold debitI
+  by_cases h : c ≤ a ∧ d ≤ w
+  · rw [Nat.ble_eq.mpr h.1, Nat.ble_eq.mpr h.2, Bool.true_and, cond_true, if_pos h]
+  · have hf : (Nat.ble c a && Nat.ble d w) = false :=
+      Bool.eq_false_iff.mpr fun ht => by
+        rw [Bool.and_eq_true, Nat.ble_eq, Nat.ble_eq] at ht; exact h ht
+    rw [hf, cond_false, if_neg h]
 
 theorem debitI_eq (a w c d : ℕ) : amt (debitI a w c d) = 864*debit a w c d := by
-  unfold debitI debit
+  rw [debitI_ite]; unfold debit
   split
   · rw [amt_rubric,count_raw (standardS flat_standard) (standardT flat_standard) (by decide)]
   simp [amt]
 
 def tailI (a w b u n : ℕ) :=
-  running (a-b) (w-u) b u (min n (min (a/b) (w/u)))
+  running (a - b) (w - u) b u (natMin n (natMin (a / b) (w / u)))
 
 theorem tailI_eq (hb : 0 < b) (hu : 0 < u) (a w n : ℕ) :
     amt (tailI a w b u n) =
@@ -661,12 +753,14 @@ theorem tailI_eq (hb : 0 < b) (hu : 0 < u) (a w n : ℕ) :
     have := ((hc i).mp hi).2.2
     rw [Nat.add_mul,one_mul] at this
     omega
-  change amt (running (a-b) (w-u) b u m) = _
+  have htail : tailI a w b u n = running (a - b) (w - u) b u m := by
+    simp only [tailI, natMin_eq, m]
+  rw [htail]
   rw [amt_running ha hw,mul_sum]
   refine Eq.trans ?_ (sum_subset (range_mono (show m ≤ n from min_le_left ..)) ?_)
   · refine sum_congr rfl fun i hi => ?_
     obtain ⟨_,hg⟩ := (hc i).mp (mem_range.mp hi)
-    rw [←debitI_eq,debitI,ite_eq_left hg,Nat.add_mul,Nat.add_mul,one_mul,one_mul]
+    rw [←debitI_eq,debitI_ite,ite_eq_left hg,Nat.add_mul,Nat.add_mul,one_mul,one_mul]
     rw [show a-(i*b+b)=a-b-i*b by omega,show w-(i*u+u)=w-u-i*u by omega]
   intro i hi hn
   rw [mem_range] at hi hn
