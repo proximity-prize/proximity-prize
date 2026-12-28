@@ -1,7 +1,9 @@
 import ProximityPrize.SubmissionLower.RevisedSky081
-import ProximityPrize.SubmissionLower.RevisedQuartzFinish
-set_option Elab.async false
+import ProximityPrize.SubmissionLower.RevisedSky083
+
 set_option linter.all false
+set_option Elab.async false
+
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
@@ -341,7 +343,7 @@ open Sheet
 theorem Input.quadratic (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
     {H : Law} (hn : H ≠ 0) (hv : degreeOf 1 H ≤ 1)
     (hm : degreeOf 2 H < p) (hx : jetDegree H ≤ 2)
-    (hc : Counts g Γ H) : Γ.card ≤ 4286 * seedDegree H + 23 := by
+    (hc : Counts g Γ H) : Γ.card ≤ 4328 * seedDegree H + 23 := by
   let f (z : Γ) := liftPoly (g z)
   let l (z : Γ) := algebraMap K L z
   have ht (i : I) : Allowed f l (anchor i) (symbol r i) (seedDegree H) := by
@@ -371,7 +373,6 @@ section
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 
 set_option autoImplicit false
-set_option Elab.async false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
 /- QuartzTinyLineLaw -/
@@ -1685,7 +1686,6 @@ section
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 
 set_option autoImplicit false
-set_option Elab.async false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
 /- QuartzTinyContact -/
@@ -1931,7 +1931,7 @@ theorem residual_price (T : ∀ i, Chip f Γ (A i) E (D i)) (hg : GridData A f �
   residual_test T hg hB hd le_rfl ((site_total hD hs E ((E+1)/2) (by omega)).trans_lt
     (residual_room (by omega : 1000000 ≤ (E+1)/2) ht he hh hz hc))
 theorem pure_31 (T : ∀ i, Chip f Γ (A i) E (D i)) (hg : GridData A f Γ)
-    (hD : ∀ i, D i ≤ 2) (hf : 2000000 ≤ E) (hc : 174581 ≤ ∑ i, D i) :
+    (hD : ∀ i, D i ≤ 2) (hf : 2000000 ≤ E) (hc : 174637 ≤ ∑ i, D i) :
     Γ.card ≤ 14356*E := by
   have hs : ∀ r ≤ 2, pureSite r 107 31 17 7 ≤ 16371+19005*r := by
     intro r hr
@@ -1940,7 +1940,7 @@ theorem pure_31 (T : ∀ i, Chip f Γ (A i) E (D i)) (hg : GridData A f Γ)
     (by decide +kernel) (by decide) (by decide +kernel) (by decide) hc
   omega
 theorem pure_109 (T : ∀ i, Chip f Γ (A i) E (D i)) (hg : GridData A f Γ)
-    (hD : ∀ i, D i ≤ 2) (hf : 2000000 ≤ E) (hc : 150200 ≤ ∑ i, D i) :
+    (hD : ∀ i, D i ≤ 2) (hf : 2000000 ≤ E) (hc : 150306 ≤ ∑ i, D i) :
     Γ.card ≤ 398470*E := by
   have hs : ∀ r ≤ 2, pureSite r 828 109 61 24 ≤ 1565748+1718792*r := by
     intro r hr
@@ -2100,7 +2100,7 @@ def columns := layers R.B R.w R.h
 def left (x : ℕ) := layers (R.B-R.d) (R.w-R.y) (R.h-(R.d*d₀+x))
 def full := sites*area R.B R.w R.m
 def sub := sites*area (R.B-R.d) (R.w-R.y) R.m
-def margin := R.B*(R.full+R.sub)/2000000+1
+def margin := R.B*(R.full+R.sub)/(if R.s=271 then 250000 else 2000000)+1
 def slot (T : Fare) (u j : ℕ) : Prop :=
   1000*(R.s*area R.B R.w R.m) ≤
     T.base+T.cost*cost R.a R.y j+T.rho*rho R.d R.y j+
@@ -2114,10 +2114,11 @@ def good (T : Fare) (u : ℕ) : Prop :=
 def regular (z : ℕ) : Prop :=
   R.d ≤ R.B ∧ R.y ≤ R.w ∧ 1 ≤ R.s ∧ 2 ≤ R.n ∧ R.n ≤ 448 ∧
   10000*R.n + 10000*R.n + 89000*(R.n-1)*R.n ≤ 10000*2000000 ∧
+  if R.s=271 then R.y=3 ∧ R.w=24 ∧ R.n=369 ∧ z=411600 else
   10000*(R.y*R.s+R.w) + 89000*(R.n-1)*(R.y*R.s+R.w) + 10000 ≤ 10000*z
 structure Checked (z : ℕ) : Prop where
   valid : R.regular z
-  low : R.good R.lower (R.s-1)
+  low : R.good R.lower (R.s-(if R.s=271 then 8 else 1))
   high : R.good R.upper R.s
 variable {R} {T : Fare}
 theorem good.interior (hc : R.good T u)
@@ -2174,9 +2175,32 @@ theorem savings_sub (q : I → ℕ) (R : Rule) :
   rw [savings,sub,← sum_const_push hi]
   exact sum_le_sum fun i _ => Plan.area_mono (Nat.sub_le _ _)
 theorem below_margin (R : Rule) (q : I → ℕ) :
-    R.B*(R.full+savings q R.d R.y R.B R.w R.m) < R.margin*2000000 := by
+    R.B*(R.full+savings q R.d R.y R.B R.w R.m) < R.margin*(if R.s=271 then 250000 else 2000000) := by
   refine lt_of_le_of_lt (Nat.mul_le_mul_left R.B (Nat.add_le_add_left (savings_sub q R) _)) ?_
   unfold margin
+  split <;> omega
+def units (R : Rule) (E : ℕ) := if R.s=271 then (E+7)/8 else E
+theorem mix8 (he : e ≤ E) (hE : 2000000 ≤ E)
+    (hl : 263*a+271*b+c ≤ 271*d+263*y)
+    (hh : 271*a+271*b+c ≤ 271*d+271*y)
+    (hc : B*(b+y) < c*250000) :
+    let W := 271*((E+7)/8)
+    (W-e)*a+(W+B)*b < W*d+(W-e-B)*y := by
+  let V := (E+7)/8
+  have ha : e ≤ 8*V := by unfold V; omega
+  have hm := Nat.add_le_add (Nat.mul_le_mul_left e hl) (Nat.mul_le_mul_left (8*V-e) hh)
+  have h1 : 8*((271*V-e)*a+271*V*b+c*V) ≤ 8*(271*V*d+(271*V-e)*y) := by
+    have h2 : e*263+(8*V-e)*271=8*(271*V-e) := by omega
+    have h3 : e*271+(8*V-e)*271=8*(271*V) := by omega
+    have h4 : e*c+(8*V-e)*c=8*(c*V) := by rw [← add_mul,Nat.add_sub_of_le ha]; ring
+    calc
+      _ = (e*263+(8*V-e)*271)*a + (e*271+(8*V-e)*271)*b + (e*c+(8*V-e)*c) := by rw [h2,h3,h4]; ring
+      _ ≤ (e*271+(8*V-e)*271)*d + (e*263+(8*V-e)*271)*y := by convert hm using 1 <;> ring
+      _ = _ := by rw [h2,h3]; ring
+  have h0 := hc.trans_le (Nat.mul_le_mul_left c (show 250000 ≤ V by unfold V; omega))
+  rw [mul_add] at h0
+  change (271*V-e)*a+(271*V+B)*b < 271*V*d+(271*V-e-B)*y
+  rw [add_mul,Nat.sub_mul (271*V-e) B]
   omega
 theorem Checked.pays (hc : R.Checked z)
     (hq : ∀ i, q i ≤ R.d+R.y)
@@ -2184,16 +2208,38 @@ theorem Checked.pays (hc : R.Checked z)
     (hk : ∑ i, cost R.a R.y (q i) ≤ x+extra R.d R.y R.a)
     (hlo : R.lo ≤ x) (hhi : x ≤ R.hi) (hx : R.d*d₀+x ≤ ht P)
     (he : degreeOf 3 P ≤ E) (hE : 2000000 ≤ E) :
-    budget P q R.d R.y R.B R.w R.m (R.s*E) := by
-  have hh := mix_width he hc.valid.2.2.1 hE (hc.low.upper_bound hq hr hk hlo hhi)
-    (hc.high.upper_bound hq hr hk hlo hhi) (R.below_margin q)
-  exact lt_of_le_of_lt (Nat.add_le_add_right
-    (Nat.mul_le_mul_left _ (layers_mono (Nat.sub_le_sub_left hx R.h))) _) hh
+    budget P q R.d R.y R.B R.w R.m (R.s*(R.units E)) := by
+  have low := hc.low.upper_bound hq hr hk hlo hhi
+  have high := hc.high.upper_bound hq hr hk hlo hhi
+  have marg := R.below_margin q
+  unfold units
+  split
+  next h =>
+    rw [if_pos h,h] at low
+    rw [h] at high ⊢
+    rw [if_pos h] at marg
+    have hh := mix8 he hE low high marg
+    exact lt_of_le_of_lt (Nat.add_le_add_right
+      (Nat.mul_le_mul_left _ (layers_mono (Nat.sub_le_sub_left hx R.h))) _) hh
+  next h =>
+    rw [if_neg h] at low marg
+    have hh := mix_width he hc.valid.2.2.1 hE low high marg
+    exact lt_of_le_of_lt (Nat.add_le_add_right
+      (Nat.mul_le_mul_left _ (layers_mono (Nat.sub_le_sub_left hx R.h))) _) hh
 theorem regular.price (hr : R.regular z) (hE : 2000000 ≤ E)
-    (hc : let t := R.y*(R.s*E)+R.w*E+R.n
+    (hc : let t := R.y*(R.s*(R.units E))+R.w*E+R.n
           10000*k ≤ 10000*R.n+10000*t+89000*(R.n-1)*t) :
     k ≤ z*E := by
   obtain ⟨_,_,_,_,_,ha,hb⟩ := hr
+  unfold units at hc
+  by_cases h : R.s=271
+  · rw [if_pos h] at hb hc
+    obtain ⟨hy,hw,hn,hz⟩ := hb
+    rw [hy,hw,hn,h] at hc
+    rw [hz]
+    dsimp only at hc
+    omega
+  rw [if_neg h] at hb hc
   have hh := Nat.mul_le_mul_right E hb
   have he := ha.trans (Nat.mul_le_mul_left 10000 hE)
   rw [add_mul,add_mul,mul_assoc 10000,mul_assoc _ (R.y*R.s+R.w),
@@ -2247,7 +2293,7 @@ def slotTest (R : Rule) (T : Fare) (u j : ℕ) : Bool :=
 def edgeTest (R : Rule) (T : Fare) (u x : ℕ) : Bool :=
   let b := rows R.w R.m (R.B+1)
   let w := rows (R.w-R.y) R.m (R.B-R.d+1)
-  let k := R.B*(sites*b+sites*w)/2000000+1
+  let k := R.B*(sites*b+sites*w)/(if R.s=271 then 250000 else 2000000)+1
   decide (T.cost*x + (1000*u)*R.left x +
     (sites*T.base + T.cost*extra R.d R.y R.a + T.rho*R.cap + 1000*k) ≤
       1000*(R.s*R.columns))
@@ -2264,7 +2310,7 @@ theorem by_test {T : Fare} (hc : R.test T u) : R.good T u := by
   rw [slotTest] at hh
   simpa only [slot,quick] using of_decide_eq_true hh
 theorem by_tests (hv : R.regular z)
-    (h₁ : R.test R.lower (R.s-1)) (h₂ : R.test R.upper R.s) : R.Checked z :=
+    (h₁ : R.test R.lower (R.s-(if R.s=271 then 8 else 1))) (h₂ : R.test R.upper R.s) : R.Checked z :=
   ⟨hv,by_test h₁,by_test h₂⟩
 end Rule
 end Tiny
@@ -2292,25 +2338,25 @@ variable {P Q : Panel} {A : I → Frame} {q : I → ℕ} {d y B w m u S E : ℕ}
 variable {a b l r x z k c e lo hi : ℕ}
 namespace Rule
 variable {R : Rule}
-def c220 : Rule := ⟨2,2,0,174581,29,7,22,10,0,524288,⟨5052184,1292816,271592⟩,⟨3893538,1436462,301769⟩⟩
+def c220 : Rule := ⟨2,2,0,174637,29,7,22,10,0,524288,⟨5052184,1292816,271592⟩,⟨3893538,1436462,301769⟩⟩
 theorem c220_ok : c220.Checked 14356 := by
   apply by_tests
   · unfold regular; decide +kernel
   · decide +kernel
   · decide +kernel
-def c320 : Rule := ⟨3,2,0,174581,33,7,25,7,0,655361,⟨5129312,954688,485312⟩,⟨3604197,1113803,566197⟩⟩
+def c320 : Rule := ⟨3,2,0,174637,33,7,25,7,0,655361,⟨5129312,954688,485312⟩,⟨3604197,1113803,566197⟩⟩
 theorem c320_ok : c320.Checked 14356 := by
   apply by_tests
   · unfold regular; decide +kernel
   · decide +kernel
   · decide +kernel
-def c321a : Rule := ⟨3,2,1,174581,32,7,24,8,0,350000,⟨5550000,1512000,0⟩,⟨4208000,1728000,0⟩⟩
+def c321a : Rule := ⟨3,2,1,174637,32,7,24,8,0,350000,⟨5550000,1512000,0⟩,⟨4208000,1728000,0⟩⟩
 theorem c321a_ok : c321a.Checked 14356 := by
   apply by_tests
   · unfold regular; decide +kernel
   · decide +kernel
   · decide +kernel
-def c321b : Rule := ⟨3,2,1,174581,32,7,24,8,350001,524288,⟨7020000,42000,735000⟩,⟨5936000,0,888000⟩⟩
+def c321b : Rule := ⟨3,2,1,174637,32,7,24,8,350001,524288,⟨7020000,42000,735000⟩,⟨5936000,0,888000⟩⟩
 theorem c321b_ok : c321b.Checked 14356 := by
   apply by_tests
   · unfold regular; decide +kernel
@@ -2342,25 +2388,25 @@ variable {P Q : Panel} {A : I → Frame} {q : I → ℕ} {d y B w m u S E : ℕ}
 variable {a b l r x z k c e lo hi : ℕ}
 namespace Rule
 variable {R : Rule}
-def c330 : Rule := ⟨3,3,0,150200,47,14,36,38,0,786432,⟨65834126,16795937,3146032⟩,⟨60196238,17249881,3231060⟩⟩
+def c330 : Rule := ⟨3,3,0,150306,47,14,36,38,0,786432,⟨65834126,16795937,3146032⟩,⟨60196238,17249881,3231060⟩⟩
 theorem c330_ok : c330.Checked 398470 := by
   apply by_tests
   · unfold regular; decide +kernel
   · decide +kernel
   · decide +kernel
-def c430 : Rule := ⟨4,3,0,150200,47,12,36,35,0,917505,⟨61850398,12699801,5660199⟩,⟨56978352,13073324,5826676⟩⟩
+def c430 : Rule := ⟨4,3,0,150306,47,12,36,35,0,917505,⟨61850398,12699801,5660199⟩,⟨56978352,13073324,5826676⟩⟩
 theorem c430_ok : c430.Checked 398470 := by
   apply by_tests
   · unfold regular; decide +kernel
   · decide +kernel
   · decide +kernel
-def c431 : Rule := ⟨4,3,1,150200,47,12,35,35,0,786432,⟨67049238,12455381,2272310⟩,⟨62731568,12821716,2339142⟩⟩
+def c431 : Rule := ⟨4,3,1,150306,47,12,35,35,0,786432,⟨67049238,12455381,2272310⟩,⟨62731568,12821716,2339142⟩⟩
 theorem c431_ok : c431.Checked 398470 := by
   apply by_tests
   · unfold regular; decide +kernel
   · decide +kernel
   · decide +kernel
-def c440 : Rule := ⟨4,4,0,150200,47,12,36,21,0,1048576,⟨50140137,6726621,1226690⟩,⟨45822144,7062952,1288024⟩⟩
+def c440 : Rule := ⟨4,4,0,150306,47,12,36,21,0,1048576,⟨50140137,6726621,1226690⟩,⟨45822144,7062952,1288024⟩⟩
 theorem c440_ok : c440.Checked 398470 := by
   apply by_tests
   · unfold regular; decide +kernel
@@ -2392,13 +2438,13 @@ variable {P Q : Panel} {A : I → Frame} {q : I → ℕ} {d y B w m u S E : ℕ}
 variable {a b l r x z k c e lo hi : ℕ}
 namespace Rule
 variable {R : Rule}
-def c530 : Rule := ⟨5,3,0,150200,112,25,83,29,0,1048578,⟨331106456,60187848,0⟩,⟨271274758,62337414,0⟩⟩
+def c530 : Rule := ⟨5,3,0,150306,112,25,83,29,0,1048578,⟨331106456,60187848,0⟩,⟨271274758,62337414,0⟩⟩
 theorem c530_ok : c530.Checked 411600 := by
   apply by_tests
   · unfold regular; decide +kernel
   · decide +kernel
   · decide +kernel
-def c531 : Rule := ⟨5,3,1,150200,112,25,83,29,0,917505,⟨347502294,60509853,25142147⟩,⟨288256160,62670920,26040080⟩⟩
+def c531 : Rule := ⟨5,3,1,150306,112,25,83,29,0,917505,⟨347502294,60509853,25142147⟩,⟨288256160,62670920,26040080⟩⟩
 theorem c531_ok : c531.Checked 411600 := by
   apply by_tests
   · unfold regular; decide +kernel
@@ -2430,13 +2476,13 @@ variable {P Q : Panel} {A : I → Frame} {q : I → ℕ} {d y B w m u S E : ℕ}
 variable {a b l r x z k c e lo hi : ℕ}
 namespace Rule
 variable {R : Rule}
-def c532a : Rule := ⟨5,3,2,150200,111,25,82,32,0,599388,⟨363527000,91977000,0⟩,⟨305728000,94944000,0⟩⟩
+def c532a : Rule := ⟨5,3,2,150306,107,24,79,271,0,599440,⟨2815462000,717464000,0⟩,⟨2404854000,739288000,0⟩⟩
 theorem c532a_ok : c532a.Checked 411600 := by
   apply by_tests
   · unfold regular; decide +kernel
   · decide +kernel
   · decide +kernel
-def c532b : Rule := ⟨5,3,2,150200,111,25,82,32,599389,786432,⟨546055000,713000,45632000⟩,⟨494144000,736000,47104000⟩⟩
+def c532b : Rule := ⟨5,3,2,150306,107,24,79,271,599441,786432,⟨4238818000,5786000,355839000⟩,⟨3871506000,5962000,366663000⟩⟩
 theorem c532b_ok : c532b.Checked 411600 := by
   apply by_tests
   · unfold regular; decide +kernel
@@ -2468,13 +2514,13 @@ variable {P Q : Panel} {A : I → Frame} {q : I → ℕ} {d y B w m u S E : ℕ}
 variable {a b l r x z k c e lo hi : ℕ}
 namespace Rule
 variable {R : Rule}
-def c540 : Rule := ⟨5,4,0,150200,47,11,35,19,0,1179649,⟨43642346,5059218,2140782⟩,⟨39991142,5340286,2259714⟩⟩
+def c540 : Rule := ⟨5,4,0,150306,47,11,35,19,0,1179649,⟨43642346,5059218,2140782⟩,⟨39991142,5340286,2259714⟩⟩
 theorem c540_ok : c540.Checked 398470 := by
   apply by_tests
   · unfold regular; decide +kernel
   · decide +kernel
   · decide +kernel
-def c541 : Rule := ⟨5,4,1,150200,75,19,56,29,0,1048576,⟨188978849,26963717,4886142⟩,⟨171129882,27926706,5060647⟩⟩
+def c541 : Rule := ⟨5,4,1,150306,75,19,56,29,0,1048576,⟨188978849,26963717,4886142⟩,⟨171129882,27926706,5060647⟩⟩
 theorem c541_ok : c541.Checked 398470 := by
   apply by_tests
   · unfold regular; decide +kernel
@@ -2506,7 +2552,7 @@ variable {P Q : Panel} {A : I → Frame} {q : I → ℕ} {d y B w m u S E : ℕ}
 variable {a b l r x z h k c e n lo hi : ℕ}
 def Small (d y : ℕ) : Prop :=
   (y=2 ∧ 2 ≤ d ∧ d ≤ 3) ∨ (3 ≤ y ∧ y ≤ 4 ∧ y ≤ d ∧ d ≤ 5)
-def cap (y : ℕ) := if y = 2 then 174581 else 150200
+def cap (y : ℕ) := if y = 2 then 174637 else 150306
 def charge (d y : ℕ) := if y = 2 then 14356 else if d = 5 ∧ y = 3 then 411600 else 398470
 theorem choose_rule (hs : Small d y) (ha : a+y ≤ d) (hx : x ≤ limit d y a) :
     ∃ R : Rule, R.Checked (charge d y) ∧ R.d = d ∧ R.y = y ∧ R.a = a ∧
@@ -2528,7 +2574,7 @@ theorem choose_rule (hs : Small d y) (ha : a+y ≤ d) (hx : x ≤ limit d y a) :
     · exact ⟨Rule.c431,Rule.c431_ok,rfl,rfl,rfl,rfl,Nat.zero_le _,hx⟩
     · exact ⟨Rule.c530,Rule.c530_ok,rfl,rfl,rfl,rfl,Nat.zero_le _,hx⟩
     · exact ⟨Rule.c531,Rule.c531_ok,rfl,rfl,rfl,rfl,Nat.zero_le _,hx⟩
-    · by_cases hh : x ≤ 599388
+    · by_cases hh : x ≤ 599440
       · exact ⟨Rule.c532a,Rule.c532a_ok,rfl,rfl,rfl,rfl,Nat.zero_le _,hh⟩
       exact ⟨Rule.c532b,Rule.c532b_ok,rfl,rfl,rfl,rfl,Nat.lt_of_not_ge hh,hx⟩
   · have h₀ : (d = 4 ∧ a = 0) ∨ (d = 5 ∧ a = 0) ∨ (d = 5 ∧ a = 1) := by omega
@@ -3042,7 +3088,6 @@ section
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 
 set_option autoImplicit false
-set_option Elab.async false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
 /- QuartzTinyPack -/
@@ -3425,7 +3470,7 @@ theorem entries_five_low (hn : H ≠ 0) (hm : degreeOf 3 H = 0) (he : seedDegree
 theorem low_quadratic (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
     (hn : H ≠ 0) (hv : degreeOf 1 H ≤ 1)
     (hm : degreeOf 3 H = 0) (hx : jetDegree H ≤ 2)
-    (hc : Counts g Γ H) : Γ.card ≤ 4286 * seedDegree H + 23 := by
+    (hc : Counts g Γ H) : Γ.card ≤ 4328 * seedDegree H + 23 := by
   let f (z : Γ) := liftPoly (g z)
   let l (z : Γ) := algebraMap K L z
   have ht (i : I) : Allowed f l (anchor i) (symbol r i) (seedDegree H) := by
@@ -3436,7 +3481,7 @@ theorem low_quadratic (h : Input r g t B V F a w) (hΓ : Γ ⊆ t)
   exact h.station_count hΓ A hx hy fun z hz i => hw i ⟨z,hz⟩
 def Light (f : K → Polynomial L) (Γ : Finset K) : Prop :=
   ∀ {Δ : Finset K}, Δ ⊆ Γ → ∀ {P : Panel}, P ≠ 0 → degreeOf 1 P ≤ 1 → jdeg P ≤ 2 →
-    Solves f Δ P → Δ.card ≤ 4286*(degreeOf 3 P+2)+23
+    Solves f Δ P → Δ.card ≤ 4328*(degreeOf 3 P+2)+23
 theorem light (ht : Transfer J f g t) (h : Input r g t B V F a w) :
     Light (raw f) t := by
   intro Δ hs P hn hv hu hf

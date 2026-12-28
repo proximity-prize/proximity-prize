@@ -1,9 +1,11 @@
--- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.LegacyPart038
 import Mathlib.Algebra.Algebra.Subalgebra.Tower
 import Mathlib.RingTheory.Conductor
+
 set_option linter.all false
 set_option Elab.async false
+
+-- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 

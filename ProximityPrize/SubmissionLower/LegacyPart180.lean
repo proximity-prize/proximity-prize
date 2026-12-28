@@ -1,10 +1,12 @@
--- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.LegacyPart179
 import Mathlib.RingTheory.Ideal.AssociatedPrime.Finiteness
 import Mathlib.FieldTheory.Minpoly.Field
 import ArkLib.ToMathlib.RingTheory.MvPolynomial.CoefficientEvaluation
+
 set_option linter.all false
 set_option Elab.async false
+
+-- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 

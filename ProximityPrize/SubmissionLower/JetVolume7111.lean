@@ -20,8 +20,10 @@ import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Algebra.Polynomial.Taylor
 import Mathlib.RingTheory.Polynomial.GaussLemma
 import Mathlib.RingTheory.Localization.FractionRing
+
 set_option linter.all false
 set_option Elab.async false
+
 set_option autoImplicit false
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 10000
@@ -349,11 +351,194 @@ theorem score (hk : 89/10 ≤ K) (hs : 0 ≤ s) (hs' : s ≤ 1)
 end Second
 end
 
+namespace Third
+variable {s x y : ℚ}
+
+/-- The coefficient obtained with a one-third truncation penalty. -/
+def factor (s : ℚ) : ℚ := (1-s)*(89/10-26/5*s-21/10*s^2+43/10*s^3-6/5*s^4)
+/-- The variable pivot lowers the common price across all intermediate angles. -/
+theorem factor_nonneg (hs : 0 ≤ s) (ht : s ≤ 1) : 0 ≤ factor s := by
+  have he : factor s = 89/10*s^0*(1-s)^5 + 152/5*s^1*(1-s)^4 +
+      357/10*s^2*(1-s)^3 + 201/10*s^3*(1-s)^2 +
+      47/10*s^4*(1-s)^1 := by
+    unfold factor
+    ring
+  rw [he]
+  have hw := sub_nonneg.mpr ht
+  positivity
+private def pivot (s : ℚ) := s+(120+200*s+30*s^2-49*s^3)/1000*s*(1-s)
+private def far (x s : ℚ) := 89/10*(1-x)^2 + 5*x*(1-x) + 2*(x^2-s^2)
+private def near (x s : ℚ) := 2640*s*(89/10)*(1-x)^2 + (20000-7920*s)*(x^2-s^2)
+private def scale (s : ℚ) := 2640*s-1089*s^2
+
+private theorem pivot_bounds (hs : 0 ≤ s) (ht : s ≤ 1) :
+    s ≤ pivot s ∧ pivot s ≤ 1 := by
+  have hw := sub_nonneg.mpr ht
+  have hp : 0 ≤ (120+200*s+30*s^2-49*s^3)/1000 := by
+    rw [show (120+200*s+30*s^2-49*s^3)/1000 = 3/25*s^0*(1-s)^3 + 14/25*s^1*(1-s)^2 +
+      79/100*s^2*(1-s)^1 + 301/1000*s^3*(1-s)^0 by ring]
+    positivity
+  have hp' : 0 ≤ 1-(120+200*s+30*s^2-49*s^3)/1000 := by
+    rw [show 1-(120+200*s+30*s^2-49*s^3)/1000 = 22/25*s^0*(1-s)^3 + 61/25*s^1*(1-s)^2 +
+      221/100*s^2*(1-s)^1 + 699/1000*s^3*(1-s)^0 by ring]
+    positivity
+  unfold pivot
+  constructor
+  · exact le_add_of_nonneg_right (by positivity)
+  · have hu := mul_le_mul (sub_nonneg.mp hp') ht hs (show (0:ℚ) ≤ 1 by norm_num)
+    linarith only [mul_le_mul_of_nonneg_right hu hw]
+
+private theorem far_pivot (hs : 0 ≤ s) (ht : s ≤ 1) :
+    far (pivot s) s ≤ factor s := by
+  have h : factor s - far (pivot s) s =
+      59/250*s^1*(1-s)^9 + 2647/3125*s^2*(1-s)^8 +
+      4522/3125*s^3*(1-s)^7 + 12087/6250*s^4*(1-s)^6 +
+      30401/15625*s^5*(1-s)^5 + 532801/500000*s^6*(1-s)^4 +
+      121639/500000*s^7*(1-s)^3 + 122541/10000000*s^8*(1-s)^2 +
+      1/1000*s^9*(1-s)^1 := by
+    unfold factor far pivot
+    ring
+  apply sub_nonneg.mp
+  rw [h]
+  have := sub_nonneg.mpr ht
+  positivity
+
+private theorem near_pivot (hs : 0 ≤ s) (ht : s ≤ 1) :
+    near (pivot s) s ≤ scale s * factor s := by
+  have h : scale s * factor s - near (pivot s) s =
+      31347/50*s^2*(1-s)^12 + 4723757/1250*s^3*(1-s)^11 +
+      6512039/625*s^4*(1-s)^10 + 23733753/1250*s^5*(1-s)^9 +
+      85426693/3125*s^6*(1-s)^8 + 193579251/6250*s^7*(1-s)^7 +
+      153278809/6250*s^8*(1-s)^6 + 1476569173/125000*s^9*(1-s)^5 +
+      350727939/125000*s^10*(1-s)^4 + 18655799/125000*s^11*(1-s)^3 +
+      606353/125000*s^12*(1-s)^2 + 877/50*s^13*(1-s)^1 := by
+    unfold scale factor near pivot
+    ring
+  apply sub_nonneg.mp
+  rw [h]
+  have := sub_nonneg.mpr ht
+  positivity
+
+private theorem near_left (hs : 0 ≤ s) (ht : s ≤ 1) :
+    near s s ≤ scale s * factor s := by
+  have h : scale s * factor s - near s s =
+      759/10*s^2*(1-s)^5 + 2112/5*s^3*(1-s)^4 +
+      144507/10*s^4*(1-s)^3 + 200871/10*s^5*(1-s)^2 +
+      72897/10*s^6*(1-s)^1 := by
+    unfold scale factor near
+    ring
+  apply sub_nonneg.mp
+  rw [h]
+  have := sub_nonneg.mpr ht
+  positivity
+
+private theorem curve_bound (hs : 0 ≤ s) (ht : s ≤ 1) (hx : s ≤ x) (hy : x ≤ 1) :
+    far x s ≤ factor s ∨ near x s ≤ scale s * factor s := by
+  rcases le_or_gt (pivot s) x with h|h
+  · left
+    refine le_trans ?_ (far_pivot hs ht)
+    have hv := (pivot_bounds hs ht).2
+    unfold far
+    linarith only [h, mul_nonneg (sub_nonneg.mpr h)
+      (show 0 ≤ 2-x-pivot s by linarith)]
+  right
+  have hl := near_left hs ht
+  have hr := near_pivot hs ht
+  apply le_of_mul_le_mul_left _ (sub_pos.mpr (hx.trans_lt h))
+  have h₁ := mul_le_mul_of_nonneg_left hl (sub_nonneg.mpr h.le)
+  have h₂ := mul_le_mul_of_nonneg_left hr (sub_nonneg.mpr hx)
+  have hp := mul_nonneg (mul_nonneg (sub_nonneg.mpr h.le) (sub_nonneg.mpr hx))
+    (mul_nonneg (sub_nonneg.mpr (hx.trans h.le))
+      (show 0 ≤ 2640*s*(89/10)+(20000-7920*s) by linarith))
+  unfold near at *
+  linarith only [h₁,h₂,hp]
+
+variable {d e d₁ e₁ b : ℚ} {ι : Type*} {T : Finset ι} {g : ι → ℚ}
+
+private theorem fractions (hd : 0 ≤ d) (he : 0 ≤ e) (hd₁ : 0 ≤ d₁) (he₁ : 0 ≤ e₁)
+    (hle : d₁ ≤ d) (hle' : e₁ ≤ e) (hs : 0 ≤ s) (hprod : s^2*d*e < d₁*e₁) :
+    ∃ x : ℚ, s ≤ x ∧ x ≤ 1 ∧ 2*x*(d*e) = d₁*e+e₁*d ∧ d₁*e₁ ≤ x^2*(d*e) := by
+  have hp : 0 < d₁*e₁ := lt_of_le_of_lt (by positivity) hprod
+  have hde := mul_le_mul hle hle' he₁ hd
+  have hd' := hp.trans_le hde
+  let x := (d₁*e+e₁*d)/(2*(d*e))
+  have hx : 2*x*(d*e) = d₁*e+e₁*d := by
+    rw [mul_right_comm, show 2*(d*e)*x = d₁*e+e₁*d from
+      mul_div_cancel₀ _ (by positivity)]
+  have hu : d₁*e₁ ≤ x^2*(d*e) := by
+    apply le_of_mul_le_mul_right _ hd'
+    linarith only [sq_nonneg (d₁*e-e₁*d), congrArg (fun r : ℚ => r^2) hx]
+  refine ⟨x,?_,?_,hx,hu⟩
+  · have hsq : s^2 ≤ x^2 := le_of_mul_le_mul_right
+      (by linarith only [hprod,hu] : s^2*(d*e) ≤ x^2*(d*e)) hd'
+    have hx0 : 0 ≤ x := by unfold x; positivity
+    exact le_of_sq_le_sq hsq hx0
+  · apply le_of_mul_le_mul_right _ hd'
+    linarith only [hx,mul_le_mul_of_nonneg_right hle he,
+      mul_le_mul_of_nonneg_right hle' hd]
+
+/-- The same fixed factor is tested against the cross term and the squared
+residual order. The second test only charges the squared residual. -/
+theorem score (hs : 0 < s) (ht : s ≤ 1) (hd : 0 ≤ d) (he : 0 ≤ e)
+    (hd₁ : 0 ≤ d₁) (he₁ : 0 ≤ e₁) (hle : d₁ ≤ d) (hle' : e₁ ≤ e)
+    (hb : 0 ≤ b) (hprod : s^2*d*e < d₁*e₁)
+    (hscore : ∑ z ∈ T, g z*(g z-1/3*b) ≤
+        89/15*(d-d₁)*(e-e₁) + 2/3*b*((d-d₁)+(e-e₁)))
+    (hcross : ∑ z ∈ T, g z*(b-g z) ≤ (d-d₁)*e₁+(e-e₁)*d₁)
+    (hmove : ∑ z ∈ T, (b-g z)^2 ≤ 2*(d₁*e₁-s^2*d*e)) :
+    (T.card:ℚ)*b^2 ≤ d*e*factor s+3*b*(d+e) := by
+  obtain ⟨x,hx,hy,hx₁,hx₂⟩ := fractions hd he hd₁ he₁ hle hle' hs.le hprod
+  have ha : 0 ≤ d*e := mul_nonneg hd he
+  have hz : 0 ≤ b*(d+e) := by positivity
+  have hz' : 0 ≤ b*(d₁+e₁) := by positivity
+  rcases curve_bound hs.le ht hx hy with h|h
+  · have hmix : (T.card:ℚ)*b^2 =
+        3/2*(∑ z ∈ T, g z*(g z-1/3*b)) +
+        5/2*(∑ z ∈ T, g z*(b-g z)) + ∑ z ∈ T, (b-g z)^2 := by
+      rw [← nsmul_eq_mul,← sum_const,Finset.mul_sum,Finset.mul_sum,
+        ← sum_add_distrib,← sum_add_distrib]
+      exact sum_congr rfl (fun i _ => by ring)
+    have ht' := mul_le_mul_of_nonneg_left h ha
+    unfold far at ht'
+    linarith only [hmix,hscore,hcross,hmove,hx₁,hx₂,ht',hz,hz']
+  · have hmix : scale s * ((T.card:ℚ)*b^2) ≤
+        3960*s*(∑ z ∈ T, g z*(g z-1/3*b)) +
+        (10000-3960*s)*(∑ z ∈ T, (b-g z)^2) := by
+      rw [← nsmul_eq_mul,← sum_const,Finset.mul_sum,Finset.mul_sum,Finset.mul_sum,
+        ← sum_add_distrib]
+      apply sum_le_sum
+      intro i hi
+      unfold scale
+      linarith only [sq_nonneg (100*(b-g i)-33*s*b)]
+    have hp : 0 < scale s := by
+      unfold scale
+      nlinarith only [hs, mul_nonneg hs.le (sub_nonneg.mpr ht)]
+    apply le_of_mul_le_mul_left _ hp
+    have hg := mul_le_mul_of_nonneg_left hscore (show 0 ≤ 3960*s by positivity)
+    have hm := mul_le_mul_of_nonneg_left hmove (show 0 ≤ 10000-3960*s by linarith)
+    have hi := mul_le_mul_of_nonneg_left h ha
+    have hf := mul_le_mul_of_nonneg_left hx₂
+      (show 0 ≤ 2640*s*(89/10)+(20000-7920*s) by linarith)
+    have hl : 2640*s ≤ 3*scale s := by
+      unfold scale
+      nlinarith only [hs,mul_nonneg hs.le (sub_nonneg.mpr ht)]
+    have hu := mul_le_mul_of_nonneg_right hl hz
+    unfold near at hi
+    linarith only [hmix,hg,hm,congrArg (s * ·) hx₁,hf,hi,hu,mul_nonneg hs.le hz']
+
+end Third
+
+
 /-- Competing scalar estimates for a fixed and a moving factor. -/
 def Test (d e b s K N : ℚ) : Prop :=
   d*e*(1-s)*(K+2*s)+b*(d+e) < N*b^2 ∨
   (89/10 ≤ K ∧ 0 ≤ s ∧ s ≤ 1 ∧
     d*e*(1-s)*(K+(1127/1000)*s)+3*b*(d+e) < N*b^2)
+
+/-- For small relative depth a different multiplicity price is available. -/
+def Enhanced (d e b s K N u : ℚ) : Prop :=
+  Test d e b s K N ∨
+  (u ≤ 17/250 ∧ 0 < s ∧ s ≤ 1 ∧ d*e*Third.factor s + 3*b*(d+e) < N*b^2)
 
 section Joint
 variable {ι : Type} {T : Finset ι} {d e d₁ e₁ c K s b : ℚ}
@@ -396,7 +581,7 @@ private theorem score_moving
 
 /-- The degree discount on the fixed factor is itself forced by the rank.
 This avoids using the worst value of the scalar price at every rank. -/
-theorem joint_bound {rank : ℚ}
+theorem joint_bound {rank u : ℚ}
     (hd : 0 ≤ d) (he : 0 ≤ e) (hd₁ : 0 ≤ d₁) (he₁ : 0 ≤ e₁)
     (hle : d₁ ≤ d) (hle' : e₁ ≤ e) (hb : 0 ≤ b)
     (hbase : 0 ≤ c) (hpeak : c < 1) (hratio : (1-c)*K=2)
@@ -405,7 +590,10 @@ theorem joint_bound {rank : ℚ}
       ∑ z ∈ T, g z*(g z-c*b) ≤ 2*(d-d₁)*(e-e₁)+(1-c)*b*((d-d₁)+(e-e₁)))
     (hcross : ∑ z ∈ T, g z*r z ≤ (d-d₁)*e₁+(e-e₁)*d₁)
     (hvolume : 2*rank + ∑ z ∈ T, (r z)^2 ≤ 2*d₁*e₁+2*(d₁+e₁+1))
-    (hcut : Test d e b s K T.card) :
+    (hthird : u ≤ 17/250 → d-d₁ ≤ (1-s^2)*d →
+      ∑ z ∈ T, g z*(g z-1/3*b) ≤
+        89/15*(d-d₁)*(e-e₁)+2/3*b*((d-d₁)+(e-e₁)))
+    (hcut : Enhanced d e b s K T.card u) :
     rank ≤ d+e+1+s^2*d*e := by
   by_contra! h
   have hn : 0 ≤ ∑ z ∈ T, (r z)^2 := sum_nonneg fun _ _ => sq_nonneg _
@@ -432,11 +620,13 @@ theorem joint_bound {rank : ℚ}
       obtain ⟨_,hg,hr⟩ := hord z hz
       exact pow_le_pow_left₀ (sub_nonneg.mpr hg) (by linarith only [hr]) _
     linarith only [hm,hvolume,hle,hle',h]
-  rcases hcut with hcut|⟨hk,hs,hs',hcut⟩
+  rcases hcut with (hcut|⟨hk,hs,hs',hcut⟩)|⟨hu,hs,ht,hcut⟩
   · exact hcut.not_ge (score_moving hbase hpeak hratio hd he hd₁ he₁ hb hlarge.le
       (hscore hsmall) hcross' hmove)
-  exact hcut.not_ge (Second.score hk hs hs' hpeak hratio hd he hd₁ he₁ hb hlarge.le
-    (hscore hsmall) hcross' hmove)
+  · exact hcut.not_ge (Second.score hk hs hs' hpeak hratio hd he hd₁ he₁ hb hlarge.le
+      (hscore hsmall) hcross' hmove)
+  exact hcut.not_ge (Third.score hs ht hd he hd₁ he₁ hle hle' hb hlarge
+    (hthird hu hsmall) hcross' hmove)
 end Joint
 
 section Restrictions
@@ -1074,12 +1264,15 @@ theorem interpolate {ν : Point → R → ℕ} {T : Finset Point}
     (hc : ∀ (p q : R), p ≠ 0 → q ≠ 0 → IsRelPrime p q → ∀ S : Finset Point,
       ∑ x ∈ S, (ν x p:ℚ)*ν x q ≤
         (degreeOf 0 p:ℚ)*degreeOf 1 q+(degreeOf 1 p:ℚ)*degreeOf 0 q)
-    {d e b : ℕ} {s c K : ℚ} (hbase : 0 ≤ c) (hpeak : c < 1)
+    {d e b : ℕ} {s c K u : ℚ} (hbase : 0 ≤ c) (hpeak : c < 1)
     (hratio : (1-c)*K=2)
     (hprice : ∀ G : R, G ≠ 0 → (degreeOf 1 G:ℚ) ≤ (1-s^2)*d →
       ∑ x ∈ T, min (b:ℚ) (ν x G) * (min (b:ℚ) (ν x G) - c*b) ≤
         2*(degreeOf 0 G:ℚ)*degreeOf 1 G + (1-c)*b*((degreeOf 0 G:ℚ)+degreeOf 1 G))
-    (hcut : Test d e b s K T.card)
+    (hthird : u ≤ 17/250 → ∀ G : R, G ≠ 0 → (degreeOf 1 G:ℚ) ≤ (1-s^2)*d →
+      ∑ x ∈ T, min (b:ℚ) (ν x G) * (min (b:ℚ) (ν x G) - 1/3*b) ≤
+        89/15*(degreeOf 0 G:ℚ)*degreeOf 1 G + 2/3*b*((degreeOf 0 G:ℚ)+degreeOf 1 G))
+    (hcut : Enhanced d e b s K T.card u)
     (V : Submodule k R) [Module.Finite k V]
     (hdeg : ∀ f ∈ V, degreeOf 0 f ≤ e ∧ degreeOf 1 f ≤ d)
     (hord : ∀ f ∈ V, f ≠ 0 → ∀ i ∈ T, b ≤ ν i f) :
@@ -1139,7 +1332,7 @@ theorem interpolate {ν : Point → R → ℕ} {T : Finset Point}
   let r : Point → ℚ := fun i => ν i H
   refine joint_bound (T:=T) (d₁:=dy H) (e₁:=dx H) (g:=g) (r:=r)
     (Nat.cast_nonneg _) (Nat.cast_nonneg _) hy₁ hx₁ (sub_nonneg.mp hy') (sub_nonneg.mp hx')
-    (Nat.cast_nonneg _) hbase hpeak hratio ?_ ?_ ?_ ?_ hcut
+    (Nat.cast_nonneg _) hbase hpeak hratio ?_ ?_ ?_ ?_ ?_ hcut
   · intro i hi
     have h := hord (G*H) hH (mul_ne_zero hg hn) i hi
     rw [a.prod i hi _ _ hg hn] at h
@@ -1162,6 +1355,13 @@ theorem interpolate {ν : Point → R → ℕ} {T : Finset Point}
   · change 2*(finrank k W:ℚ) + (∑ i ∈ T, (r i)^2) ≤
       2*dx H*dy H+2*(dx H+dy H+1) at hvol
     linarith only [hrank,hvol]
+  · intro hu h
+    refine (hthird hu G hg (hy.trans h)).trans ?_
+    change 89/15*dx G*dy G+2/3*b*(dx G+dy G) ≤ _
+    have hm := mul_le_mul hx hy hy₀ hx'
+    have hs := mul_le_mul_of_nonneg_left (add_le_add hx hy)
+      (show 0 ≤ 2/3*(b:ℚ) by positivity)
+    linarith only [hm,hs]
 end Interpolation
 
 namespace Graph

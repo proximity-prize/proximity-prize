@@ -2,8 +2,10 @@ import ProximityPrize.SubmissionLower.LegacyPart122
 import Mathlib.RingTheory.MvPolynomial.Basic
 import Mathlib.LinearAlgebra.Matrix.Nonsingular
 import ArkLib.Data.CodingTheory.HiddenDerivative.Parameters.FirstOrder.AgreementCounting
+
 set_option linter.all false
 set_option Elab.async false
+
 section GroupLegacyPart123
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 

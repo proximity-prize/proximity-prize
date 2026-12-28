@@ -2,8 +2,10 @@ import ProximityPrize.SubmissionLower.LegacyPart096
 import Mathlib.Algebra.Module.Submodule.Basic
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.LinearAlgebra.Dimension.Constructions
+
 set_option linter.all false
 set_option Elab.async false
+
 section GroupLegacyPart100
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 

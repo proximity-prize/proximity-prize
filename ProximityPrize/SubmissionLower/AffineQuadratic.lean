@@ -1,7 +1,9 @@
 import ProximityPrize.SubmissionLower.AffineConic
 import Mathlib.RingTheory.UniqueFactorizationDomain.Multiplicity
+
 set_option linter.all false
 set_option Elab.async false
+
 set_option autoImplicit false
 section
 set_option maxHeartbeats 1500000

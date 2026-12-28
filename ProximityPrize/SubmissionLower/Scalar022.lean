@@ -1,12 +1,14 @@
--- Scalar list estimates adapted from the Koala 71.00, 71.01 and 71.08 proofs.
-import ProximityPrize.SubmissionLower.PlaneCurve
+import ProximityPrize.SubmissionLower.Arc018
 import Mathlib.RingTheory.MvPolynomial.Localization
 import Mathlib.RingTheory.Localization.Ideal
 import ProximityPrize.SubmissionLower.Scalar021
+import ProximityPrize.SubmissionLower.Arc017
 
-import ProximityPrize.SubmissionLower.ScalarJointRows
 set_option linter.all false
 set_option Elab.async false
+
+-- Scalar list estimates adapted from the Koala 71.00, 71.01 and 71.08 proofs.
+
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
@@ -61,7 +63,7 @@ theorem Licensed.deny (h : Licensed a w b u r t z n f σ)
     (hX : ∀ x ∈ S,eval (y x) H = 0)
     (hc : ∀ {B : Box Coord} {l : ℕ}, Band B H b u (sRate b u) (vRate u) l →
       ∀ e : J → ℕ, (∀ x ∈ S,H ∈ thick (y x) (e x)) → 0 < ∑ x ∈ S,e x →
-        B.Scene H S y e (f/(l:ℚ)^2) (117300/(l:ℚ))) : False := by
+        B.Scene H S y e (f/(l:ℚ)^2) (117445/(l:ℚ))) : False := by
   obtain ⟨B,l,m,s,κ,ε,τ,hm,hε,hτ,hg,ha'⟩ := h
   choose e he using fun x => Exact.of_ne (y x) hH.prime.ne_zero
   have hv (x) (hx : x ∈ S) : 0 < e x := (he x).vanishes.mp (hX x hx)
@@ -306,8 +308,8 @@ variable {E : Type} [Field E] [Infinite E] [CharP E 2130706433]
 
 local notation "ν" => algebraMap (Polynomial k) E
 
-def longSum : ℚ := 114354394662104863223534797/47282
-def shortSum : ℚ := 42430793418922533329/47282
+def longSum : ℚ := 114763409872937696099840102/47273
+def shortSum : ℚ := 42124189063772259389/47273
 
 structure Setup (f : Family) (y : K → Coord → E) where
   basis : f.Basis
@@ -349,7 +351,7 @@ theorem Incidence.projected (h : Incidence f y H b u T) (g : Concrete k f y)
     (hw : 2*u-1 < 2*(m-1)) :
     (T.card:ℚ) ≤ projectedCost m u (↑(2*(m-1):ℕ)) (↑(2*u-1:ℕ)) :=
   Scalar7109.Census.TypeCap.lower_count h.toTypeCap (g.jets_at h.inside) g.rates g.properties
-    (hpoly.short hq (h.degree.le.trans (hb.trans hm)))
+    (hpoly.short hq (h.degree.le.trans (hb.trans (hm.trans (by decide)))))
     h.nonempty h.vanishes hu h₀ hb hm le_rfl le_rfl hw
 
 namespace Full
@@ -362,7 +364,7 @@ theorem derivative : pderiv 3 H ≠ 0 :=
   active_partial (h.degree.le.trans_lt (h.small.trans_lt (by decide : 229 < 2130706433))) h.active
 
 theorem unit (g : Setup f y) (hg : Gauge B b u l s) :
-    B.Scene H T y (fun _ => 1) (117300^2/(l:ℚ)^2) (117300/(l:ℚ)) :=
+    B.Scene H T y (fun _ => 1) (117445^2/(l:ℚ)^2) (117445/(l:ℚ)) :=
   (hg.band h.toTypeCap h.active).unit g.rates (by decide)
     (g.jets.sub h.inside le_rfl) h.vanishes h.nonempty
 
@@ -391,12 +393,12 @@ variable {E : Type} [Field E] [Infinite E] [CharP E 2130706433]
 local notation "ν" => algebraMap (Polynomial k) E
 
 def slice (b u a w : ℕ) : ℚ :=
-  (117300^2/720)*costM b u (originRate b u) a w
+  (117445^2/720)*costM b u (originRate b u) a w
 
 def discard (b u : ℕ) : ℚ := slice b u b u
 
 theorem Gauge.convert (h : Gauge B b u l (originRate b u)) (a w : ℕ) :
-    (117300^2/(l:ℚ)^2)*mixed B.a B.b b u a w = slice b u a w := by
+    (117445^2/(l:ℚ)^2)*mixed B.a B.b b u a w = slice b u a w := by
   rw [slice,←h.mixed_eq,←renormalize h.speed.pos]
   ring
 
@@ -432,7 +434,7 @@ theorem graph_count (g : Concrete k f y) (hF : ShortEq k H) (hu : u = v+2)
     (hs : m ≤ 17) (hv : 0 < v) (hv' : v ≤ 3) (hy : b ≤ m+1) (hw : v ≤ m)
     (h₁ : firstCost m v ≤ A)
     (h₂ : pderiv 2 (pderiv 3 H) ≠ 0 → 3 ≤ v → secondCost m v ≤ A) :
-    (T.card:ℚ) ≤ 517800000000000*A + discard b u := by
+    (T.card:ℚ) ≤ 518600000000000*A + discard b u := by
   subst u
   obtain ⟨B,l,hg⟩ := origin_gauge h.low h.small
 
@@ -451,7 +453,7 @@ theorem graph_count (g : Concrete k f y) (hF : ShortEq k H) (hu : u = v+2)
     obtain ⟨P,N,c,⟨hh,hm⟩,hl,he⟩ := hF
     refine ⟨P,N,c,⟨?_,hm⟩,hl,he⟩
     intro u hu
-    exact (Nat.add_le_add_left (Nat.mul_le_mul_right _ (by decide : 131076 ≤ 132042)) _).trans (hh u hu)
+    exact (Nat.add_le_add_left (Nat.mul_le_mul_right _ (by decide : 131076 ≤ 132080)) _).trans (hh u hu)
   obtain ⟨G,heq,hb⟩ := Aster71.graph_decomp hq hv hv' hw hy
   let p := fun z => eval (y z) (pderiv 3 G.law) = 0
   have hh : ∀ z ∈ T.filter (fun z => ¬p z),eval (y z) G.law = 0 :=
@@ -496,12 +498,12 @@ variable {E : Type} [Field E] [Infinite E] [CharP E 2130706433]
 local notation "ν" => algebraMap (Polynomial k) E
 
 def Plain (b u r t z n : ℕ) :=
-  Licensed 148213 63000 b u r t z n (117300^2) longSum
+  Licensed 148213 63000 b u r t z n (117445^2) longSum
 
 def Afford (b u r t z n : ℕ) :=
   Plain b u r t z n ∨
     ((occupancy 7619 3284 b u r t z 7619:ℚ) < shortSum ∧
-      Licensed 148213 63000 b u r t z n 7660000000 longSum)
+      Licensed 148213 63000 b u r t z n 7685000000 longSum)
 
 theorem Incidence.coprime (h : Incidence f y H b u T)
     (hd : ∀ z ∈ T,eval (y z) D ≠ 0) : IsRelPrime D H := by

@@ -1,8 +1,9 @@
-import ProximityPrize.SubmissionLower.BevelRank
-import ProximityPrize.SubmissionLower.HingeFaces
-import ProximityPrize.SubmissionLower.CroppedRank
+import ProximityPrize.SubmissionLower.Arc022
+import ProximityPrize.SubmissionLower.Arc021
+
 set_option linter.all false
 set_option Elab.async false
+
 set_option linter.unusedSectionVars false
 section
 set_option maxHeartbeats 1200000

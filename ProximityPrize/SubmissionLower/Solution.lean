@@ -7,8 +7,10 @@ import ProximityPrize.SubmissionLower.RibbonCues1
 import ProximityPrize.SubmissionLower.RibbonCues2
 import ProximityPrize.SubmissionLower.RibbonCues3
 import ProximityPrize.SubmissionLower.RibbonCues4
-set_option Elab.async false
+
 set_option linter.all false
+set_option Elab.async false
+
 set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 100000
 section
@@ -32,11 +34,11 @@ abbrev currents : ℕ → Sea.Mode
   | _ => rowMode4
 
 def finish : ℕ → ℕ
-  | 0 => 999
-  | 1 => 978
-  | 2 => 949
+  | 0 => 1038
+  | 1 => 1017
+  | 2 => 988
   | 3 => 1467
-  | _ => 5460
+  | _ => 5473
 
 def Received (k : ℕ) (j : ℕ) :=
   ∃ u tilt, @Sea.verify (currents k) (decide (k = 0)) ((desk k).book.row j) u tilt (finish k) = true
@@ -92,7 +94,7 @@ theorem fee {k j : ℕ} (hk : k ≤ 4) (hj : j < (desk k).book.size)
 
 open Atlas71.Physical.Mixed.Numeric
 
-theorem sailing (pk : Packet72 g w t h) (hl : 970 ≤ h) (hu : h ≤ 5460)
+theorem sailing (pk : Packet72 g w t h) (hl : 1008 ≤ h) (hu : h ≤ 5473)
     (hm : m ≤ h) (lf : CommonLift g w t h m) :
     let k := Atlas71.Physical.Mixed.Numeric.band h m
     let z := currents k
@@ -114,25 +116,25 @@ theorem sailing (pk : Packet72 g w t h) (hl : 970 ≤ h) (hu : h ≤ 5460)
     unfold Atlas71.Physical.Mixed.Numeric.band at hw
     unfold Quintic.Catalog.mainBand
     interval_cases n
-    · change 970 ≤ h-0 ∧ h-0 ≤ 999 ∧ 2*h+m ≤ 3*(h-0) ∧
+    · change 998 ≤ h-0 ∧ h-0 ≤ 1038 ∧ 2*h+m ≤ 3*(h-0) ∧
         3*(h-0) ≤ 45468+(h-0) ∧ 47284+h ≤ 45468+(h-0)+2*m ∧
-        decide (h ≤ 999 ∧ 908 ≤ m) = decide (0 = 0) ∧ (970 = 1468 → 0 = 4)
+        decide (h ≤ 1038 ∧ 908 ≤ m) = decide (0 = 0) ∧ (998 = 1468 → 0 = 4)
       split_ifs at hw <;> norm_num at hw <;> norm_num <;> omega
-    · change 949 ≤ h-21 ∧ h-21 ≤ 978 ∧ 2*h+m ≤ 3*(h-21) ∧
+    · change 977 ≤ h-21 ∧ h-21 ≤ 1017 ∧ 2*h+m ≤ 3*(h-21) ∧
         3*(h-21) ≤ 45665+(h-21) ∧ 47284+h ≤ 45665+(h-21)+2*m ∧
-        decide (h ≤ 999 ∧ 908 ≤ m) = decide (1 = 0) ∧ (949 = 1468 → 1 = 4)
+        decide (h ≤ 1038 ∧ 908 ≤ m) = decide (1 = 0) ∧ (977 = 1468 → 1 = 4)
       split_ifs at hw <;> norm_num at hw <;> norm_num <;> omega
-    · change 920 ≤ h-50 ∧ h-50 ≤ 949 ∧ 2*h+m ≤ 3*(h-50) ∧
+    · change 948 ≤ h-50 ∧ h-50 ≤ 988 ∧ 2*h+m ≤ 3*(h-50) ∧
         3*(h-50) ≤ 47334+(h-50) ∧ 47284+h ≤ 47334+(h-50)+2*m ∧
-        decide (h ≤ 999 ∧ 908 ≤ m) = decide (2 = 0) ∧ (920 = 1468 → 2 = 4)
+        decide (h ≤ 1038 ∧ 908 ≤ m) = decide (2 = 0) ∧ (948 = 1468 → 2 = 4)
       split_ifs at hw <;> norm_num at hw <;> norm_num <;> omega
-    · change 1000 ≤ h-0 ∧ h-0 ≤ 1467 ∧ 2*h+m ≤ 3*(h-0) ∧
+    · change 1039 ≤ h-0 ∧ h-0 ≤ 1467 ∧ 2*h+m ≤ 3*(h-0) ∧
         3*(h-0) ≤ 47284+(h-0) ∧ 47284+h ≤ 47284+(h-0)+2*m ∧
-        decide (h ≤ 999 ∧ 908 ≤ m) = decide (3 = 0) ∧ (1000 = 1468 → 3 = 4)
+        decide (h ≤ 1038 ∧ 908 ≤ m) = decide (3 = 0) ∧ (1039 = 1468 → 3 = 4)
       split_ifs at hw <;> norm_num at hw <;> norm_num <;> omega
-    · change 1468 ≤ h-0 ∧ h-0 ≤ 5460 ∧ 2*h+m ≤ 3*(h-0) ∧
+    · change 1468 ≤ h-0 ∧ h-0 ≤ 5473 ∧ 2*h+m ≤ 3*(h-0) ∧
         3*(h-0) ≤ 47284+(h-0) ∧ 47284+h ≤ 47284+(h-0)+2*m ∧
-        decide (h ≤ 999 ∧ 908 ≤ m) = decide (4 = 0) ∧ (1468 = 1468 → 4 = 4)
+        decide (h ≤ 1038 ∧ 908 ≤ m) = decide (4 = 0) ∧ (1468 = 1468 → 4 = 4)
       split_ifs at hw <;> norm_num at hw <;> norm_num <;> omega
   obtain ⟨ha,hb,hc,hd,he,hf,hg⟩ := a
   refine ⟨⟨hh.symm ▸ pk,by omega,by omega,ha,by have := z.small;omega,?_⟩,hb,hf,?_⟩
@@ -222,7 +224,7 @@ theorem more72 (hv : dim (planeIdeal P) = 3) (p : PlaneLaw P F d) (v : InGraph P
   have h₂ : (planeB F:ℚ) < 18 := by exact_mod_cast Nat.lt_of_not_ge h
   linarith only [hh,he,hb',hf',h₁,h₂,a.size,hm]
 
-theorem budget72 (tot : 250590000000000000 = t.card) : 0 ≤ r.N ∧ r.N ≤ 251 := by
+theorem budget72 (tot : 250220000000000000 = t.card) : 0 ≤ r.N ∧ r.N ≤ 251 := by
   have h₁ := (mul_nonneg (val_nn _) q.degrees.2.2.1).trans q.high.le
   have h₂ := q.count.trans (Nat.cast_le (α:=ℚ) |>.mpr (Finset.card_le_card q.subset))
   rw [← tot] at h₂
@@ -301,7 +303,7 @@ variable {g : Decoders} {w : K} {t Γ : Finset K} {h m : ℕ} {H : Raw}
 theorem Live72.lastGraph (q : Live72 g w t Γ h P r)
     (f : Fence72 r P ((Port.factor72 (Atlas71.Physical.Mixed.Numeric.band h m):ℚ)/1000))
     (hk : Atlas71.Physical.Mixed.Numeric.band h m ≤ 4) (hi : i ∈ Settlement.lane (Atlas71.Physical.Mixed.Numeric.band h m))
-    (hm : m ≤ h) (tot : 250590000000000000 = t.card)
+    (hm : m ≤ h) (tot : 250220000000000000 = t.card)
     (pr : Quintic.Catalog.Price5 g w t h m) (lf : CommonLift g w t h m)
     (pay : Physical72 (venue (Atlas71.Physical.Mixed.Numeric.band h m) i) P r)
     (hv : dim (planeIdeal P) = 3) (p : PlaneLaw P F 1)
@@ -332,7 +334,7 @@ theorem Live72.axisRoute (q : Live72 g w t Γ h P r)
     (axis : isAxis P = true)
     (f : Fence72 r P ((Port.factor72 (Atlas71.Physical.Mixed.Numeric.band h m):ℚ)/1000))
     (hk : Atlas71.Physical.Mixed.Numeric.band h m ≤ 4) (hi : i ∈ Settlement.lane (Atlas71.Physical.Mixed.Numeric.band h m))
-    (hm : m ≤ h) (tot : 250590000000000000 = t.card)
+    (hm : m ≤ h) (tot : 250220000000000000 = t.card)
     (pr : Quintic.Catalog.Price5 g w t h m) (lf : CommonLift g w t h m)
     (pay : Physical72 (venue (Atlas71.Physical.Mixed.Numeric.band h m) i) P r)
     (tune : Tuning72 (venue (Atlas71.Physical.Mixed.Numeric.band h m) i).sheet.law.phase h) :
@@ -414,13 +416,13 @@ theorem axisGrades : AxisGrades72 := by
   have pay : Physical72 (venue (band h m) i) P r := by
     intro F d p hy b hx hz
     have hi := (live.budget72 s.count).1
-    apply (q.batch (D:=plan.terms) s.sel hp).payPlane s.sel u.1 hc s.low s.high s.data
+    apply (q.batch (D:=plan.terms) s.sel hp).payPlane s.sel u.1 hc (by have := s.low; omega) s.high s.data
       ⟨hq.ceiling,hq.sheet,hq.stop,a.1,a.2.1,a.2.2,u.2,hq.verified⟩ hm cfg.1 hi _ p hy hx hz
     intro J hj
     exact ((Finset.mem_filter.mp hj).2 : seating N C i J = P) ▸ (seated N C i J).cover
   obtain ⟨_,_,h₁,h₂,h₃⟩ := u.1
   exact live.axisRoute axis (eq.symm ▸ f) hk loc s.simple s.count s.five.1 s.five.2 pay
-    ⟨s.low,s.high,by omega,by omega,by omega⟩
+    ⟨by have := s.low; omega,s.high,by omega,by omega,by omega⟩
 
 theorem finalShape : Shape72 := shapeByGrades motion72 axisGrades
 end Atlas71.Physical.Mixed.Numeric
@@ -430,9 +432,9 @@ end
 namespace ProximityPrize.Benchmark
 open Atlas71.Physical.Mixed.Numeric
 
-theorem candidate : ProtocolClaim 7112 249 779 := by
+theorem candidate : ProtocolClaim 7113 827 2587 := by
   have col : Reported72 := reported (group_allocated (classified_groups (shaped finalShape)))
-  apply Koala7101.join_intervals Aster71.through969
+  apply Koala7101.join_intervals Aster71.through1007
   intro r g t B V F a w c n u lo hi
   exact exclude_reported col c n u lo hi
 
