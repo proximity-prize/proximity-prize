@@ -39,11 +39,11 @@ variable {L₀ L₁ t₀ δ trim₀ trim₁ X₀ : ℕ}
 variable {M B C J V Z₁ h₀ χ ξ : ℕ}
 
 def atHeight (χ b x y L₁ M B V C J Z₁ h₀ : ℕ) :=
-  decide (262144*(C-(969-h₀)*Z₁) ≤
-    B*(credit χ b M L₁ x y h₀-J)+V*(credit χ b 8 L₁ x y h₀-J))
+  decide (262144*(C-(1007-h₀)*Z₁) ≤
+    B*(credit χ b (mainOrder M) L₁ x y h₀-J)+V*(credit χ b (bonusOrder M) L₁ x y h₀-J) + extraWeight M*(credit χ b (extraOrder M) L₁ x y h₀-J))
 
 /-- Discrete convexity between a height and the last two heights. -/
-def Chord (h a b c : ℕ) := (969-h)*b ≤ a+(968-h)*c
+def Chord (h a b c : ℕ) := (1007-h)*b ≤ a+(1006-h)*c
 
 theorem Chord.high {h a b c a' b' c' : ℕ} (hx : Chord h a b c)
     (hy : Chord h a' b' c') : Chord h (max a a') (max b b') (max c c') := by
@@ -54,20 +54,20 @@ theorem Chord.high {h a b c a' b' c' : ℕ} (hx : Chord h a b c)
   rw [max_eq_left he]
   exact hx.trans (Nat.add_le_add (le_max_left ..) (Nat.mul_le_mul_left _ (le_max_left ..)))
 
-theorem Chord.line {h : ℕ} (x y : ℕ) (hh : h≤968) :
-    Chord h (x+y*(131071+h)) (x+y*(131071+968)) (x+y*(131071+969)) := by
+theorem Chord.line {h : ℕ} (x y : ℕ) (hh : h≤1006) :
+    Chord h (x+y*(131071+h)) (x+y*(131071+1006)) (x+y*(131071+1007)) := by
   unfold Chord
-  have h₀ : 969-h = 968-h+1 := by omega
+  have h₀ : 1007-h = 1006-h+1 := by omega
   rw [h₀]
-  have h₁ : h+(968-h) = 968 := by omega
+  have h₁ : h+(1006-h) = 1006 := by omega
   nlinarith only [congrArg (fun v : ℕ => v*y) h₁]
 
-theorem Chord.flat {h : ℕ} (x : ℕ) (hh : h≤968) : Chord h x x x := by
+theorem Chord.flat {h : ℕ} (x : ℕ) (hh : h≤1006) : Chord h x x x := by
   simpa using Chord.line x 0 hh
 
-theorem credit_chord (χ b M L₁ x y h : ℕ) (hl : 1≤h) (hh : h≤968) :
-    Chord h (credit χ b M L₁ x y h) (credit χ b M L₁ x y 968) (credit χ b M L₁ x y 969) := by
-  unfold credit
+theorem baseCredit_chord (χ b M L₁ x y h : ℕ) (hl : 1≤h) (hh : h≤1006) :
+    Chord h (baseCredit χ b M L₁ x y h) (baseCredit χ b M L₁ x y 1006) (baseCredit χ b M L₁ x y 1007) := by
+  unfold baseCredit
   split
   · exact Chord.flat _ hh
   split
@@ -78,82 +78,114 @@ theorem credit_chord (χ b M L₁ x y h : ℕ) (hl : 1≤h) (hh : h≤968) :
   repeat' apply Chord.high
   all_goals split
   all_goals try first | exact Chord.flat _ hh | exact Chord.line _ _ hh
-  rw [min_eq_left (by omega),min_eq_left (by decide),min_eq_left (by decide)]
-  exact Chord.line _ _ hh
+  all_goals rw [min_eq_left (by omega),min_eq_left (by decide),min_eq_left (by decide)]
+  all_goals exact Chord.line _ _ hh
 
-theorem Chord.net {h a b c : ℕ} (hx : Chord h a b c) (hh : h≤968) (J : ℕ) :
+theorem credit_chord (χ b M L₁ x y h : ℕ) (hl : 1≤h) (hh : h≤1006) :
+    Chord h (credit χ b M L₁ x y h) (credit χ b M L₁ x y 1006) (credit χ b M L₁ x y 1007) := by
+  unfold credit
+  split
+  · exact baseCredit_chord _ _ _ _ _ _ _ hl hh
+  apply Chord.high (baseCredit_chord _ _ _ _ _ _ _ hl hh)
+  have line (p q : ℕ) : Chord h (p+q*h) (p+q*1006) (p+q*1007) := by
+    unfold Chord
+    have h₀ : 1007-h=1006-h+1 := by omega
+    rw [h₀]
+    have h₁ : h+(1006-h)=1006 := by omega
+    nlinarith only [congrArg (fun v : ℕ => v*q) h₁]
+  exact line _ _
+
+theorem Chord.net {h a b c : ℕ} (hx : Chord h a b c) (hh : h≤1006) (J : ℕ) :
     Chord h (a-J) (b-J) (c-J) := by
   unfold Chord at *
   rw [Nat.mul_sub]
   apply Nat.sub_le_iff_le_add.mpr
   apply hx.trans
-  rw [show 969-h=968-h+1 by omega,add_mul,one_mul]
-  have hy : (968-h)*c ≤ (968-h)*((c-J)+J) := Nat.mul_le_mul_left _ (by omega)
+  rw [show 1007-h=1006-h+1 by omega,add_mul,one_mul]
+  have hy : (1006-h)*c ≤ (1006-h)*((c-J)+J) := Nat.mul_le_mul_left _ (by omega)
   rw [mul_add] at hy
   omega
 
 def grant (χ b x y L₁ M B V J h : ℕ) :=
-  B*(credit χ b M L₁ x y h-J)+V*(credit χ b 8 L₁ x y h-J)
+  B*(credit χ b (mainOrder M) L₁ x y h-J)+V*(credit χ b (bonusOrder M) L₁ x y h-J) + extraWeight M*(credit χ b (extraOrder M) L₁ x y h-J)
 
 def endCheck (χ b x y L₁ M B V C J Z₁ : ℕ) :=
   let f := grant χ b x y L₁ M B V J
-  decide (262144*C ≤ f 969 ∧ f 969 ≤ f 968+262144*Z₁) &&
+  decide (262144*C ≤ f 1007 ∧ f 1007 ≤ f 1006+262144*Z₁) &&
     atHeight χ b x y L₁ M B V C J Z₁ 0
 
 theorem endCheck_sound {x y : ℕ} (ht : endCheck χ b x y L₁ M B V C J Z₁=true)
-    (hs : h₀≤969) : atHeight χ b x y L₁ M B V C J Z₁ h₀=true := by
+    (hs : h₀≤1007) : atHeight χ b x y L₁ M B V C J Z₁ h₀=true := by
   simp only [endCheck,Bool.and_eq_true,decide_eq_true_eq] at ht
   obtain ⟨⟨ha,hb⟩,hc⟩ := ht
   by_cases hlo : h₀=0
   · rwa [hlo]
   rw [atHeight,decide_eq_true_eq]
-  by_cases hhi : h₀=969
+  by_cases hhi : h₀=1007
   · rw [hhi,Nat.sub_self,zero_mul,Nat.sub_zero]
     exact ha
-  have hh : h₀≤968 := by omega
+  have hh : h₀≤1006 := by omega
   have he (i : ℕ) := (credit_chord χ b i L₁ x y h₀ (by omega) hh).net hh J
   let f := grant χ b x y L₁ M B V J
-  have hq : (969-h₀)*f 968 ≤ f h₀ + (968-h₀)*f 969 := by
-    have hm := he M
-    have hn := he 8
-    unfold Chord at hm hn
+  have hq : (1007-h₀)*f 1006 ≤ f h₀ + (1006-h₀)*f 1007 := by
+    have hm := he (mainOrder M)
+    have hn := he (bonusOrder M)
+    have ho := he (extraOrder M)
+    unfold Chord at hm hn ho
     unfold f grant
-    nlinarith only [Nat.mul_le_mul_left B hm,Nat.mul_le_mul_left V hn]
-  change f 969 ≤ f 968+262144*Z₁ at hb
-  change 262144*C ≤ f 969 at ha
+    nlinarith only [Nat.mul_le_mul_left B hm,Nat.mul_le_mul_left V hn,Nat.mul_le_mul_left (extraWeight M) ho]
+  change f 1007 ≤ f 1006+262144*Z₁ at hb
+  change 262144*C ≤ f 1007 at ha
   rw [Nat.mul_sub]
   apply Nat.sub_le_iff_le_add.mpr
   apply ha.trans
-  change f 969 ≤ f h₀+_
-  have hz := Nat.mul_le_mul_left (969-h₀) hb
-  rw [show 969-h₀=968-h₀+1 by omega] at hz hq ⊢
+  change f 1007 ≤ f h₀+_
+  have hz := Nat.mul_le_mul_left (1007-h₀) hb
+  rw [show 1007-h₀=1006-h₀+1 by omega] at hz hq ⊢
   nlinarith only [hz,hq]
 
-def refundTest (χ b x y L₁ M B V C J Z₁ : ℕ) :=
+def singleRefund (χ b x y L₁ M B V C J Z₁ : ℕ) :=
   if Z₁=0 then atHeight χ b x y L₁ M B V C J Z₁ 0
   else if endCheck χ b x y L₁ M B V C J Z₁=true then true
-  else Tests.check (atHeight χ b x y L₁ M B V C J Z₁) 970
+  else Tests.check (atHeight χ b x y L₁ M B V C J Z₁) 1008
 
-theorem refund_sound {x y : ℕ} (ht : refundTest χ b x y L₁ M B V C J Z₁=true)
-    (hl : L ≤ J) (hs : h₀≤969) : Pays χ b u L h₀ L₁ x y M B V (C-(969-h₀)*Z₁) := by
+theorem singleRefund_sound {x y : ℕ} (ht : singleRefund χ b x y L₁ M B V C J Z₁=true)
+    (hl : L ≤ J) (hs : h₀≤1007) : Pays χ b u L h₀ L₁ x y M B V (C-(1007-h₀)*Z₁) := by
   intro ι _ μ bal
-  have hh := bal M
-  have hh' := bal 8
+  have hh := bal.1 (mainOrder M)
+  have hh' := bal.1 (bonusOrder M)
+  have hh₃ := bal.1 (extraOrder M)
   have hpay : atHeight χ b x y L₁ M B V C J Z₁ h₀=true := by
-    rw [refundTest] at ht
+    rw [singleRefund] at ht
     split at ht
     next h =>
       simp only [atHeight,h,mul_zero,tsub_zero,decide_eq_true_eq] at ht ⊢
-      exact ht.trans (Nat.add_le_add (Nat.mul_le_mul_left _ (Nat.sub_le_sub_right
-        (credit_up χ b M L₁ x y h₀) _)) (Nat.mul_le_mul_left _ (Nat.sub_le_sub_right
-        (credit_up χ b 8 L₁ x y h₀) _)))
+      exact ht.trans (Nat.add_le_add (Nat.add_le_add (Nat.mul_le_mul_left _ (Nat.sub_le_sub_right
+        (credit_up χ b (mainOrder M) L₁ x y h₀) _)) (Nat.mul_le_mul_left _ (Nat.sub_le_sub_right
+        (credit_up χ b (bonusOrder M) L₁ x y h₀) _))) (Nat.mul_le_mul_left _ (Nat.sub_le_sub_right
+        (credit_up χ b (extraOrder M) L₁ x y h₀) _)))
     split at ht
     next he => exact endCheck_sound he hs
     exact Tests.checked ht (Nat.lt_succ_of_le hs)
   rw [atHeight,decide_eq_true_eq] at hpay
-  exact hpay.trans (Nat.add_le_add
-    (Nat.mul_le_mul_left B (show credit χ b M L₁ x y h₀-J ≤ ∑ i,(M-μ i) by omega))
-    (Nat.mul_le_mul_left V (show credit χ b 8 L₁ x y h₀-J ≤ ∑ i,(8-μ i) by omega)))
+  exact hpay.trans (Nat.add_le_add (Nat.add_le_add
+    (Nat.mul_le_mul_left B (show credit χ b (mainOrder M) L₁ x y h₀-J ≤ ∑ i,(mainOrder M-μ i) by omega))
+    (Nat.mul_le_mul_left V (show credit χ b (bonusOrder M) L₁ x y h₀-J ≤ ∑ i,(bonusOrder M-μ i) by omega)))
+    (Nat.mul_le_mul_left (extraWeight M) (show credit χ b (extraOrder M) L₁ x y h₀-J ≤ ∑ i,(extraOrder M-μ i) by omega)))
+
+def refundTest (χ b x y L₁ M B V C J Z₁ : ℕ) :=
+  singleRefund χ b x y L₁ M B V C J Z₁ || decide (χ=31 ∧ b=11 ∧ M=9 ∧ V=B ∧ Z₁=0 ∧ 262144*C ≤ B*(3145704-J-J))
+
+theorem refund_sound {x y : ℕ} (ht : refundTest χ b x y L₁ M B V C J Z₁=true)
+    (hl : L ≤ J) (hs : h₀≤1007) : Pays χ b u L h₀ L₁ x y M B V (C-(1007-h₀)*Z₁) := by
+  rw [refundTest,Bool.or_eq_true,decide_eq_true_eq] at ht
+  rcases ht with ht|⟨rfl,rfl,rfl,rfl,rfl,hC⟩
+  · exact singleRefund_sound ht hl hs
+  intro ι _ μ bal
+  have hv := bal.2 rfl rfl
+  simp only [mul_zero,Nat.sub_zero,show mainOrder 9=9 by decide,show bonusOrder 9=8 by decide,show extraWeight 9=0 by decide,zero_mul,add_zero]
+  rw [←Nat.mul_add]
+  exact hC.trans (Nat.mul_le_mul_left _ (by omega))
 
 end Aster71.Bevel
 end
@@ -239,38 +271,54 @@ theorem meterAt_sound (hb : b≤a) (hu : u≤w)
     exact hq
   exact adjusted_sound ht
 
+def feeAt (b u a w z p t₀ r₀ L₀ L₁ t j c : ℕ) :=
+  if a+w≤L₀ then
+    decide (a-b+(w-u)≤L₀-L₁) && bulkTest b u a w z p t₀ r₀ t j c
+  else meterAt b u a w z p t₀ r₀ L₀ L₁ t j c
+
+theorem feeAt_sound (ha : b≤a) (hw : u≤w)
+    (hf : feeAt b u a w z p t₀ r₀ L₀ L₁ m j c=true) :
+    ∃ U,L₀≤U ∧ bill a w z p U m ≤
+      c+bill (a-b) (w-u) (z-t₀) (p-r₀) (U-L₁) (m-j) := by
+  unfold feeAt at hf
+  split at hf
+  next hz =>
+    rw [Bool.and_eq_true,decide_eq_true_eq] at hf
+    refine ⟨L₀,le_rfl,?_⟩
+    rw [bill_full hz,bill_full hf.1]
+    exact bulkTest_sound hf.2
+  exact meterAt_sound ha hw hf (by omega)
+
+/-- For each contact order we can enlarge the frame locally. The stock used
+for the global dimension and the interpolation step keeps its original caps. -/
 def slideTest (b u a w z p L₀ t₀ r₀ L₁ m e δ M B C J V ξ χ Z₁ : ℕ) :=
   refundTest χ b (L₀-L₁) (a-b+(w-u)) L₁ M B V C J Z₁ &&
   decide (5*ξ≤e ∧ b≤a ∧ u≤w ∧ t₀≤z ∧ r₀≤p ∧ L₁≤L₀) &&
   hotTest (a-b) (w-u) (z-t₀) (p-r₀) m &&
-  (if a+w≤L₀ then
-     decide (a-b+(w-u)≤L₀-L₁) &&
-     Tests.check (fun j => decide ((B*(M-j)+V*(8-j))≤δ+C) &&
-       bulkTest b u a w z p t₀ r₀ (payAt m e ξ j) j (δ+C-(B*(M-j)+V*(8-j)))) (b+u+1)
-   else
-     Tests.check (fun j => decide ((B*(M-j)+V*(8-j))≤δ+C) &&
-       meterAt b u a w z p t₀ r₀ L₀ L₁ (payAt m e ξ j) j (δ+C-(B*(M-j)+V*(8-j)))) (b+u+1))
+  Tests.check (fun j =>
+    let test := fun z' p' t' r' => feeAt b u a w z' p' t' r' L₀ L₁
+      (payAt m e ξ j) j (δ+C-(B*(mainOrder M-j)+V*(bonusOrder M-j)+extraWeight M*(extraOrder M-j)))
+    decide ((B*(mainOrder M-j)+V*(bonusOrder M-j)+extraWeight M*(extraOrder M-j))≤δ+C) &&
+    (test z p t₀ r₀ ||
+      (decide (p≤w ∧ r₀≤u) && hotTest (a-b) (w-u) (z-t₀) (w-u) m && test z w t₀ u) ||
+      (decide (p≤w ∧ r₀≤u ∧ z≤w ∧ t₀≤u) && hotTest (a-b) (w-u) (w-u) (w-u) m && test w w u u)))
+    (b+u+1)
 
 theorem slide_sound {L : ℕ} (h : slideTest b u a w z p L₀ t₀ r₀ L₁ m e δ M B C J V ξ χ Z₁=true)
-    (hl : L ≤ J) (hheight : h₀≤969) : Sliding χ ξ b u a w z p L₀ t₀ r₀ L₁ m e (δ+(969-h₀)*Z₁) L h₀ := by
+    (hl : L ≤ J) (hheight : h₀≤1007) : Sliding χ ξ b u a w z p L₀ t₀ r₀ L₁ m e (δ+(1007-h₀)*Z₁) L h₀ := by
   unfold slideTest at h
   rw [Bool.and_eq_true,Bool.and_eq_true,Bool.and_eq_true,decide_eq_true_eq] at h
   obtain ⟨⟨⟨he,hξ,ha,hw,hz,hp,hL⟩,ht⟩,h⟩ := h
-  refine ⟨hξ,ha,hw,hz,hp,hL,hotTest_sound ht,M,B,V,C-(969-h₀)*Z₁,refund_sound he hl hheight,fun j hj => ?_⟩
-  split at h
-  next h₀ =>
-    rw [Bool.and_eq_true,decide_eq_true_eq] at h
-    refine ⟨L₀,le_rfl,?_⟩
-    rw [bill_full h₀,bill_full h.1]
-    have hv := Tests.checked h.2 (Nat.lt_succ_of_le hj)
-    rw [Bool.and_eq_true,decide_eq_true_eq] at hv
-    have hh := bulkTest_sound hv.2
-    omega
-  next =>
-    have he := Tests.checked h (Nat.lt_succ_of_le hj)
-    rw [Bool.and_eq_true,decide_eq_true_eq] at he
-    obtain ⟨U,hu,hc⟩ := meterAt_sound ha hw he.2 (by omega)
-    exact ⟨U,hu,by omega⟩
+  refine ⟨hξ,ha,hw,hz,hp,hL,M,B,V,C-(1007-h₀)*Z₁,refund_sound he hl hheight,fun j hj => ?_⟩
+  have hx := Tests.checked h (Nat.lt_succ_of_le hj)
+  simp only [Bool.and_eq_true,Bool.or_eq_true,decide_eq_true_eq] at hx
+  rcases hx with ⟨hpay,(h₁|⟨⟨⟨h₁,h₂⟩,hh⟩,h₃⟩)|⟨⟨⟨h₁,h₂,h₃,h₄⟩,hh⟩,h₅⟩⟩
+  · obtain ⟨U,hu,hc⟩ := feeAt_sound ha hw h₁
+    exact ⟨U,z,p,t₀,r₀,hu,le_rfl,le_rfl,le_rfl,le_rfl,hz,hp,hotTest_sound ht,by omega⟩
+  · obtain ⟨U,hu,hc⟩ := feeAt_sound ha hw h₃
+    exact ⟨U,z,w,t₀,u,hu,le_rfl,h₁,le_rfl,h₂,hz,hw,hotTest_sound hh,by omega⟩
+  · obtain ⟨U,hu,hc⟩ := feeAt_sound ha hw h₅
+    exact ⟨U,w,w,u,u,hu,h₃,h₁,h₄,h₂,hw,hw,hotTest_sound hh,by omega⟩
 
 end Aster71.Bevel
 end

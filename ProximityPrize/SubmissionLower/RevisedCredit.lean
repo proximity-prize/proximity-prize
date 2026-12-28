@@ -41,7 +41,7 @@ theorem weighted {k M e : ℕ} {i j : Bin} {card : ℕ} {x : ℚ}
     (loss : (card:ℚ)/scale ≤ (∑ a ∈ I, (r a).N) + x + (mkFrame M e i j).bill ∨
       ((card:ℚ)/scale ≤ (∑ a ∈ I, (r a).N) + x + wide (mkFrame M e i j)) ∧
       (∀ b ∈ (fees k i).lots, b.Trim (group k i) I r)) :
-    card < 250590000000000000 := by
+    card < 250220000000000000 := by
   have hv := verified k hk i hi
   simp only [Scheme.valid,Bool.and_eq_true,decide_eq_true_eq,List.all_eq_true] at hv
   have hu (y : ℕ) := combined (y:=y) hc (spare_value hk hi) hx hq

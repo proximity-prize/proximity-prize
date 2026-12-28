@@ -167,15 +167,10 @@ theorem limits3 : Limits 12087628 3 Interval.bill3 := by
   have h : (Settlement.lane 3).all (fun i => limitTest 12087628 i Interval.bill3 (atEnd3 i)) = true := by decide +kernel
   exact fun i hi => ⟨atEnd3 i, List.all_eq_true.mp h i hi⟩
 def atEnd4 (i : Bin) : CoarseRows :=
-  if i.lo = 0 then lastBand i 3200717 4483882 9779039640326002 else
-  if i.lo = 2000 then lastBand i 3200717 4050497 9776246837840146 else
-  if i.lo = 3500 then lastBand i 3200717 3561192 9718407587005026 else
-  if i.lo = 4400 then lastBand i 3200717 3091532 49153 else
-  if i.lo = 4850 then lastBand i 3200717 2671135 49153 else
-  lastBand i 0 0 0
+  lastBand i 3200717 4476744 0x1fc78840040643f00082756100108372800216ef100043ab0280088eb2d001150f2800230b8f40046ea730008f7eac001225c580024ba2f4004a278930031eb8dec6462cb13d88ac3c619b0ab844c1ae09b03380cf
 
-theorem limits4 : Limits 13895017 4 Interval.bill4 := by
-  have h : (Settlement.lane 4).all (fun i => limitTest 13895017 i Interval.bill4 (atEnd4 i)) = true := by decide +kernel
+theorem limits4 : Limits 13747660 4 Interval.bill4 := by
+  have h : (Settlement.lane 4).all (fun i => limitTest 13747660 i Interval.bill4 (atEnd4 i)) = true := by decide +kernel
   exact fun i hi => ⟨atEnd4 i, List.all_eq_true.mp h i hi⟩
 end Iris71.Certificate.Corridor.Auction
 end

@@ -16,7 +16,7 @@ open Koala7000.IsolatedJet22J (p7000 BaseField Poly4 RatZ Poly3Z toPoly3Z)
 open Koala7014.Bezout4Cap (Cap4 Chamber4 Support4Cap Support4Cap3 deg4Cap)
 abbrev n7014 : ℕ := 262144
 def lamMode1 (_T k : ℕ) (L0 : Cap4) : ℕ :=
-  (k-121344)*(L0.1-L0.2.1)+235362 + k*L0.2.1
+  (k-121332)*(L0.1-L0.2.1)+235362 + k*L0.2.1
 def Kcost1 (T k : ℕ) (L0 : Cap4) : ℕ :=
   let lam : ℕ := lamMode1 T k L0
   let D : ℕ := 129 * p7000

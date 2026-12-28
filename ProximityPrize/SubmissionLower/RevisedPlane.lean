@@ -42,8 +42,8 @@ open MvPolynomial (aeval eval support_rename_of_injective degreeOf_le_iff)
 open Atlas71.Static72
 variable {Q : Poly4} {H₀ : Flow.Raw}
 structure Span72 (h : ℕ) : Prop where
-  low : 970 ≤ h
-  high : h ≤ 5460
+  low : 1008 ≤ h
+  high : h ≤ 5473
 theorem packet72 (pk : Ruling.Tuned.Agreement g w₀ Γ h) :
     ∃ M : Data71, ∃ D : Decode M Γ, M.overhead = h ∧ D.scalar = g := by
   obtain ⟨r,B,V,F,a,hC,hR,he⟩ := pk
@@ -68,7 +68,7 @@ theorem eval_static72 (M : Data71) (D : Decode M Γ) (hd : D.scalar = g)
 theorem static_plane_count72 (pk : Ruling.Tuned.Agreement g w₀ Γ h) (ht : Span72 h) (hs : Γ' ⊆ Γ)
     (hn : F ≠ 0) (hw : degreeOf 2 F = 0) (hf : Fixed F) (hd : planeX F < p7000)
     (hz : ∀ z ∈ Γ', aeval (point g w₀ z) F = 0) :
-    (Γ'.card:ℚ) ≤ 547086*(planeX F:ℚ)^2 := by
+    (Γ'.card:ℚ) ≤ 547485*(planeX F:ℚ)^2 := by
   obtain ⟨H,q⟩ := Flow.choose_lift hn
   obtain ⟨Q,hQ⟩ := q.four hf.2
   have he : Q ≠ 0 := by intro hh;rw [hh,map_zero] at hQ;exact q.live hQ.symm

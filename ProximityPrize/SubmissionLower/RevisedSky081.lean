@@ -532,8 +532,8 @@ namespace Adjust
 namespace Round
 variable (v : Profile)
 structure Base : Prop where
-  h0 : Row.Holds ⟨1,-1,0,0,0,0,0,0,970⟩ v
-  h1 : Row.Holds ⟨-1,1,0,0,0,0,0,0,-5460⟩ v
+  h0 : Row.Holds ⟨1,-1,0,0,0,0,0,0,1008⟩ v
+  h1 : Row.Holds ⟨-1,1,0,0,0,0,0,0,-5473⟩ v
   h2 : Row.Holds ⟨0,1,0,0,0,0,0,0,-21100⟩ v
   h3 : Row.Holds ⟨0,0,1,0,0,0,0,0,-262144⟩ v
   h4 : Row.Holds ⟨0,0,-1,1,0,0,0,0,0⟩ v
@@ -544,7 +544,7 @@ structure Base : Prop where
   h9 : Row.Holds ⟨0,8,3,1,4,-5,0,0,-524284⟩ v
   h10 : Row.Holds ⟨3,1,-2,-1,-2,2,0,0,393213⟩ v
   h11 : Row.Holds ⟨6,2,-3,-3,-4,5,0,0,524280⟩ v
-  h12 : Row.Holds ⟨0,0,-1476,-1452,-1428,2052,0,0,303067080⟩ v
+  h12 : Row.Holds ⟨0,0,-1476,-1452,-1428,2052,0,0,302946048⟩ v
   h13 : Row.Holds ⟨0,0,0,-1,0,0,0,0,5400⟩ v
   h14 : Row.Holds ⟨0,0,0,0,0,-1,0,0,31000⟩ v
   h15 : Row.Holds ⟨0,0,0,0,0,0,1,0,-262144⟩ v

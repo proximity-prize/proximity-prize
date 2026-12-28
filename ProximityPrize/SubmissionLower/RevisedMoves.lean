@@ -28,7 +28,7 @@ theorem slope_degree (H : Law) : degreeOf 1 H ≤ jetDegree H :=
   degreeOf_le_iff.mpr fun e he => (Nat.le_add_left _ _).trans (Quartz72.jet_index he)
 
 theorem quartic_rest (q : Input r g Γ B₁ V₁ J a s)
-    (pk : Agreement g s Γ h) (hh : h ≤ 5460) (hs : Δ ⊆ Γ) (hn : G ≠ 0)
+    (pk : Agreement g s Γ h) (hh : h ≤ 5473) (hs : Δ ⊆ Γ) (hn : G ≠ 0)
     (hx₅ : jetDegree G ≤ 5) (hz₀ : 4 < jetDegree G → degreeOf 3 G = 0)
     (hv : degreeOf 1 G ≤ 1) (ha : degreeOf 2 G ≤ 325) (hb : degreeOf 3 G ≤ 7)
     (hc : Counts g Δ G) (b : ℕ) (hb₀ : 4 ≤ b) (hd : degreeOf 3 G ≤ b) :
