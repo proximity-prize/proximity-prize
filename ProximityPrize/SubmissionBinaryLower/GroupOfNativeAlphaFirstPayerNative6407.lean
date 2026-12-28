@@ -1,9 +1,9 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaFirstPayers6407
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 section
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407ExteriorNative
+namespace ProximityPrize.SubmissionBinaryLower.ubQ
+open Polynomial ubl ubY ucB ucP
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 section
 open scoped Classical
@@ -19,138 +19,138 @@ attribute [local irreducible] Ndom
 private theorem nz (p:K[X]) (pn:p≠0):planeMap p≠0:=
  fun e=> pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using e))
 private theorem mn:Ndom≠0:=fun z=> by
- have h:=locator_degree
+ have h:=udu
  rw[z,natDegree_zero] at h
  omega
-theorem native_alpha_source_order_lower (D:KerD45Data) (bn:D.gj 1≠0) (x:L):
-  -squarePolarAllowance D x≤ ord x (ext (nativeBetaCoefficient D)):=by
- have an:ext (planeMap (D.gj 2))≠0:=(_root_.map_ne_zero ext).mpr (nz _ D.g2_ne_zero)
+theorem zv3 (D:ubN) (bn:D.gj 1≠0) (x:L):
+  -ucY D x<=ord x (ext (udN D)):=by
+ have an:ext (planeMap (D.gj 2))≠0:=(_root_.map_ne_zero ext).mpr (nz _ D.ucc)
  have bn':ext (planeMap (D.gj 1))≠0:=(_root_.map_ne_zero ext).mpr (nz _ bn)
  have M:ext (planeMap Ndom)≠0:=(_root_.map_ne_zero ext).mpr (nz _ mn)
- have apos:0≤ ord x (ext (planeMap (D.gj 2))):=by rw[extended_polynomial_order];positivity
- have bpos:0≤ ord x (ext (planeMap (D.gj 1))):=by rw[extended_polynomial_order];positivity
- have nonneg:0≤ squarePolarAllowance D x:=by unfold squarePolarAllowance;split<;>omega
- unfold nativeBetaCoefficient
+ have apos:0<=ord x (ext (planeMap (D.gj 2))):=by rw[ucj];positivity
+ have bpos:0<=ord x (ext (planeMap (D.gj 1))):=by rw[ucj];positivity
+ have nonneg:0<=ucY D x:=by unfold ucY;split<;>omega
+ unfold udN
  rw[map_div₀,map_mul,map_mul,ord_div x (mul_ne_zero an bn') M,ord_mul x an bn']
  by_cases loc: ∃ i:I,x=jK (BinaryIRSProfile.domain i)
  ·obtain ⟨i,ix⟩:=loc
-  have mo:=square_polar_order_locator x ⟨i,ix⟩
-  by_cases high:2≤ D.k i
-  ·have hpos:1≤ ord x (ext (planeMap (D.gj 1))):=by
-    rw[ix,extended_polynomial_order,←eq_rootMultiplicity_map (jK).injective]
-    exact_mod_cast (rootMultiplicity_pos bn).mpr (native_middle_root_of_high_site i high)
+  have mo:=ulo x ⟨i,ix⟩
+  by_cases high:2<=D.k i
+  ·have hpos:1<=ord x (ext (planeMap (D.gj 1))):=by
+    rw[ix,ucj,←eq_rootMultiplicity_map (jK).injective]
+    exact_mod_cast (rootMultiplicity_pos bn).mpr (upT i high)
    omega
-  ·have al:squarePolarAllowance D x=1:=by
-    unfold squarePolarAllowance
+  ·have al:ucY D x=1:=by
+    unfold ucY
     apply if_pos
     exact Finset.mem_map.mpr ⟨i,Finset.mem_filter.mpr ⟨Finset.mem_univ _,by omega⟩,ix.symm⟩
    omega
- ·rw[square_polar_order_locator_exterior x loc]
+ ·rw[usX x loc]
   omega
 namespace NativeAlphaData
-variable {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
-theorem factor_orders (A:NativeAlphaData s p q R T) (bn:D.gj 1≠0) (x:L):
-  -squarePolarAllowance D x≤ ord x (ext A.layer.next) ∧
-  0≤ ord x (ext (A.layer.next*planeMap A.Y)):=by
- have sep:A.Y.Separable:=alphaY_separable A.layer.coprime
- have yb:ord x (ext (planeMap A.Y))≤1:=by
-  rw[extended_polynomial_order]
+variable {D:ubN} {s:ubh D} {p q:K[X]} {R T:E}
+theorem u15 (A:NativeAlphaData s p q R T) (bn:D.gj 1≠0) (x:L):
+  -ucY D x<=ord x (ext A.layer.next)/\
+  0<=ord x (ext (A.layer.next*planeMap A.Y)):=by
+ have sep:A.Y.Separable:=uic A.layer.coprime
+ have yb:ord x (ext (planeMap A.Y))<=1:=by
+  rw[ucj]
   exact_mod_cast rootMultiplicity_le_one_of_separable (sep.map (f:=jK)) x
- have yz:0≤ ord x (ext (planeMap A.Y)):=by rw[extended_polynomial_order];positivity
+ have yz:0<=ord x (ext (planeMap A.Y)):=by rw[ucj];positivity
  have yne:ext (planeMap A.Y)≠0:=(_root_.map_ne_zero ext).mpr (nz _ sep.ne_zero)
  have fne:ext A.layer.next≠0:=(_root_.map_ne_zero ext).mpr A.layer.next_ne
- have fac:ext (nativeBetaCoefficient D)=(ext A.layer.next)^2*ext (planeMap A.Y):=by
-  have fEq:nativeBetaCoefficient D=A.layer.next^2*planeMap A.Y:=A.layer.factor
+ have fac:ext (udN D)=(ext A.layer.next)^2*ext (planeMap A.Y):=by
+  have fEq:udN D=A.layer.next^2*planeMap A.Y:=A.layer.factor
   calc
    _=ext (A.layer.next^2*planeMap A.Y):=congrArg ext fEq
    _=_:=by rw[map_mul,map_pow]
- have h:=native_alpha_source_order_lower D bn x
+ have h:=zv3 D bn x
  rw[fac,ord_mul x (pow_ne_zero 2 fne) yne,ord_pow x fne] at h
- have allow:squarePolarAllowance D x=0∨squarePolarAllowance D x=1:=by
-  unfold squarePolarAllowance
+ have allow:ucY D x=0\/ucY D x=1:=by
+  unfold ucY
   split<;>simp
  refine ⟨by omega,?_⟩
  rw[map_mul,ord_mul x fne yne]
  omega
-theorem cross_order_nonnegative (A:NativeAlphaData s p q R T) (bn:D.gj 1≠0)
-  (x:L) (pn:A.P≠0):0≤ ord x (ext A.P):=by
+theorem uAEa (A:NativeAlphaData s p q R T) (bn:D.gj 1≠0)
+  (x:L) (pn:A.P≠0):0<=ord x (ext A.P):=by
  let f:=ext (A.layer.next*planeMap A.Y)
  have n:ext A.P≠0:=(_root_.map_ne_zero ext).mpr pn
- have fD:rationalDerivative f=(ext A.P)^2:=by
+ have fD:xmE f=(ext A.P)^2:=by
   unfold f
-  rw[rationalDerivative_extend]
+  rw[uh8]
   change ext (A.P^2)=(ext A.P)^2
   exact map_pow ext _ _
- have fDn:rationalDerivative f≠0:=fD ▸ pow_ne_zero 2 n
+ have fDn:xmE f≠0:=fD ▸ pow_ne_zero 2 n
  have fn:f≠0:=fun z=> fDn (by
   rw[z]
-  have h:=rationalDerivative_square (0:FractionRing L[X])
+  have h:=uhJ (0:FractionRing L[X])
   simpa using h)
- have low:=rational_derivative_lower_order x fn fDn
+ have low:=ugV x fn fDn
  rw[fD,ord_pow x n] at low
- have flo:=(A.factor_orders bn x).2
- change 0≤ ord x f at flo
+ have flo:=(A.u15 bn x).2
+ change 0<=ord x f at flo
  omega
-theorem odd_source_order_lower (A:NativeAlphaData s p q R T) (bn:D.gj 1≠0) (x:L):
-  -squarePolarAllowance D x≤ ord x (ext (rationalOdd A.layer.next)):=by
- let u:=ext (rationalOdd A.layer.next)
+theorem uCcG (A:NativeAlphaData s p q R T) (bn:D.gj 1≠0) (x:L):
+  -ucY D x<=ord x (ext (xvp A.layer.next)):=by
+ let u:=ext (xvp A.layer.next)
  let f:=ext A.layer.next
  have un:u≠0:=(_root_.map_ne_zero ext).mpr A.nextOdd_ne
  have fn:f≠0:=(_root_.map_ne_zero ext).mpr A.layer.next_ne
- have fd:rationalDerivative f=u^2:=by
-  change rationalDerivative (ext A.layer.next)=_
-  rw[rationalDerivative_extend]
+ have fd:xmE f=u^2:=by
+  change xmE (ext A.layer.next)=_
+  rw[uh8]
   exact map_pow ext _ _
- have dn:rationalDerivative f≠0:=fd ▸ pow_ne_zero 2 un
- have low:=rational_derivative_lower_order x fn dn
+ have dn:xmE f≠0:=fd ▸ pow_ne_zero 2 un
+ have low:=ugV x fn dn
  rw[fd,ord_pow x un] at low
- have fpos:=(A.factor_orders bn x).1
- change -squarePolarAllowance D x≤ ord x f at fpos
- change -squarePolarAllowance D x≤ ord x u
- have n:0≤ squarePolarAllowance D x:=by unfold squarePolarAllowance;split<;>omega
+ have fpos:=(A.u15 bn x).1
+ change -ucY D x<=ord x f at fpos
+ change -ucY D x<=ord x u
+ have n:0<=ucY D x:=by unfold ucY;split<;>omega
  omega
 theorem G_degree (A:NativeAlphaData s p q R T) (bn:D.gj 1≠0)
   (qn:q≠0) (q2:q^2=(D.gj 2*D.gj 1).derivative)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<520856):
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<525067):
   A.G.natDegree=524288+A.layer.den.natDegree:=by
- have on:rationalOdd (nativeBetaCoefficient D)≠0:=by
+ have on:xvp (udN D)≠0:=by
   rw[A.layer.odd_eq]
   exact mul_ne_zero A.layer.next_ne (pow_ne_zero 2 (nz _ A.layer.den_ne))
  have gne:A.G≠0:=fun gz=> nz q qn (by
   have eq:planeMap q=A.layer.next*(planeMap A.G)^2:=A.layer.wronskian
   rw[eq,gz,map_zero,zero_pow (by decide),mul_zero])
- have d:=native_nonsquare_q_degree bn q qn q2 width on
- have eg:=congrArg spatialDegree A.layer.wronskian
- have eo:=congrArg spatialDegree A.layer.odd_eq
- change spatialDegree (planeMap q)=spatialDegree (A.layer.next*(planeMap A.G)^2) at eg
- change spatialDegree (rationalOdd (nativeBetaCoefficient D))=
-  spatialDegree (A.layer.next*(planeMap A.layer.den)^2) at eo
- rw[spatialDegree_mul A.layer.next_ne (pow_ne_zero 2 (nz _ gne)),
-  spatialDegree_pow (nz _ gne),spatialDegree_algebraMap,spatialDegree_algebraMap] at eg
- rw[spatialDegree_mul A.layer.next_ne (pow_ne_zero 2 (nz _ A.layer.den_ne)),
-  spatialDegree_pow (nz _ A.layer.den_ne),spatialDegree_algebraMap] at eo
+ have d:=utm bn q qn q2 width on
+ have eg:=congrArg xdc A.layer.wronskian
+ have eo:=congrArg xdc A.layer.odd_eq
+ change xdc (planeMap q)=xdc (A.layer.next*(planeMap A.G)^2) at eg
+ change xdc (xvp (udN D))=
+  xdc (A.layer.next*(planeMap A.layer.den)^2) at eo
+ rw[uc8 A.layer.next_ne (pow_ne_zero 2 (nz _ gne)),
+  udA (nz _ gne),spatialDegree_algebraMap,spatialDegree_algebraMap] at eg
+ rw[uc8 A.layer.next_ne (pow_ne_zero 2 (nz _ A.layer.den_ne)),
+  udA (nz _ A.layer.den_ne),spatialDegree_algebraMap] at eo
  omega
-private theorem degree_ge_minus_low (D:KerD45Data) (v:E) (vn:v≠0)
-  (h: ∀ x:L,-squarePolarAllowance D x≤ ord x (ext v)):
-  -((D.n0+D.n1:ℕ):ℤ)≤ spatialDegree v:=by
+private theorem a7 (D:ubN) (v:E) (vn:v≠0)
+  (h: ∀ x:L,-ucY D x<=ord x (ext v)):
+  -((D.n0+D.n1:ℕ):ℤ)<=xdc v:=by
  let V:=ext v
  let sites:=(ratModel V).denom.roots.toFinset
- have hsum:=sum_neg_ord_eq_denom_degree V sites Finset.Subset.rfl
- have point: ∀ x∈sites,((-ord x V).toNat:ℤ)≤ squarePolarAllowance D x:=by
+ have a9:=uxK V sites Finset.Subset.rfl
+ have point: ∀ x∈sites,((-ord x V).toNat:ℤ)<=ucY D x:=by
   intro x _
   have hx:=h x
-  change -squarePolarAllowance D x≤ ord x V at hx
-  have low:0≤ squarePolarAllowance D x:=by unfold squarePolarAllowance;split<;>omega
+  change -ucY D x<=ord x V at hx
+  have low:0<=ucY D x:=by unfold ucY;split<;>omega
   omega
  have m:=Finset.sum_le_sum point
- rw[←Nat.cast_sum,hsum] at m
- have d:=m.trans (sum_allowance_le D sites)
- rw[←spatialDegree_extend jK v vn]
- change -((D.n0+D.n1:ℕ):ℤ)≤((ratModel V).num.natDegree:ℤ)-(ratModel V).denom.natDegree
+ rw[←Nat.cast_sum,a9] at m
+ have d:=m.trans (umP D sites)
+ rw[←uec jK v vn]
+ change -((D.n0+D.n1:ℕ):ℤ)<=((ratModel V).num.natDegree:ℤ)-(ratModel V).denom.natDegree
  omega
-theorem odd_source_degree_lower (A:NativeAlphaData s p q R T) (bn:D.gj 1≠0):
-  -((D.n0+D.n1:ℕ):ℤ)≤ spatialDegree (rationalOdd A.layer.next):=
- degree_ge_minus_low D _ A.nextOdd_ne (A.odd_source_order_lower bn)
+theorem uCcF (A:NativeAlphaData s p q R T) (bn:D.gj 1≠0):
+  -((D.n0+D.n1:ℕ):ℤ)<=xdc (xvp A.layer.next):=
+ a7 D _ A.nextOdd_ne (A.uCcG bn)
 end NativeAlphaData
 end
 section
@@ -159,22 +159,22 @@ set_option maxRecDepth 4800
 section Extension
 variable {F L:Type*} [Field F] [Field L] [CharP F 2] [CharP L 2]
 variable [PerfectRing F 2] [PerfectRing L 2]
-theorem rationalOdd_extend (j:F→+*L) (v:FractionRing F[X]):
-  rationalOdd (extend j v)=extend j (rationalOdd v):=by
- have h:(rationalOdd (extend j v))^2=(extend j (rationalOdd v))^2:=by
-  change rationalDerivative (extend j v)=(extend j (rationalOdd v))^2
-  rw[rationalDerivative_extend,←map_pow]
+theorem uts (j:F→+*L) (v:FractionRing F[X]):
+  xvp (extend j v)=extend j (xvp v):=by
+ have h:(xvp (extend j v))^2=(extend j (xvp v))^2:=by
+  change xmE (extend j v)=(extend j (xvp v))^2
+  rw[uh8,←map_pow]
   rfl
  exact (sq_eq_sq_iff_eq_or_eq_neg.mp h).elim id (fun e=> e.trans (CharTwo.neg_eq _))
-theorem rationalEven_extend (j:F→+*L) (v:FractionRing F[X]):
-  rationalEven (extend j v)=extend j (rationalEven v):=by
- have h:=congrArg (extend j) (rational_even_add_odd v)
+theorem zv4 (j:F→+*L) (v:FractionRing F[X]):
+  xvu (extend j v)=extend j (xvu v):=by
+ have h:=congrArg (extend j) (utC v)
  simp only[map_add,map_mul,map_pow] at h
- change extend j v=(extend j (rationalEven v))^2+
+ change extend j v=(extend j (xvu v))^2+
   extend j ((algebraMap F[X] (FractionRing F[X])) Polynomial.X)*
-   (extend j (rationalOdd v))^2 at h
+   (extend j (xvp v))^2 at h
  rw[extend_algebraMap,Polynomial.map_X] at h
- exact (rational_parts_of_form h).1
+ exact (u2o h).1
 end Extension
 local notation "K" => BinaryIRSProfile.Field
 local notation "L" => AlgebraicClosure K
@@ -183,15 +183,15 @@ local notation "G" => FractionRing L[X]
 local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
 local notation "ι" => (algebraMap L[X] G)
-local notation (priority := high) "X" => Polynomial.X
-private theorem extend_polynomials_coprime_order (x:L) {a b:K[X]} (cop:IsCoprime a b):
-  (ext (planeMap b)≠0∧ord x (ext (planeMap b))=0) ∨
-  (ext (planeMap a)≠0∧ord x (ext (planeMap a))=0):=by
+local notation (priority:=high) "X" => Polynomial.X
+private theorem a8 (x:L) {a b:K[X]} (cop:IsCoprime a b):
+  (ext (planeMap b)≠0/\ord x (ext (planeMap b))=0)\/
+  (ext (planeMap a)≠0/\ord x (ext (planeMap a))=0):=by
  have unit_at (p:K[X]) (h:(p.map jK).eval x≠0):
-   ext (planeMap p)≠0∧ord x (ext (planeMap p))=0:=by
+   ext (planeMap p)≠0/\ord x (ext (planeMap p))=0:=by
   have n:p≠0:=fun e=> h (by rw[e,Polynomial.map_zero,eval_zero])
   have q:planeMap p≠0:=fun e=> n ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using e))
-  exact ⟨(_root_.map_ne_zero ext).mpr q,by rw[extended_polynomial_order,rootMultiplicity_eq_zero h,Nat.cast_zero]⟩
+  exact ⟨(_root_.map_ne_zero ext).mpr q,by rw[ucj,rootMultiplicity_eq_zero h,Nat.cast_zero]⟩
  by_cases h:(b.map jK).eval x≠0
  ·exact Or.inl (unit_at b h)
  right
@@ -203,14 +203,14 @@ private theorem extend_polynomials_coprime_order (x:L) {a b:K[X]} (cop:IsCoprime
   eval_one,z,not_not.mp h,mul_zero,add_zero] at hh
  exact zero_ne_one hh
 namespace NativeAlphaData
-variable {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
-theorem discriminant_payer_orders (A:NativeAlphaData s p q R T) (Cn:A.discriminant≠0) (x:L):
-  ext A.P≠0∧ext A.Q≠0 ∧
+variable {D:ubN} {s:ubh D} {p q:K[X]} {R T:E}
+theorem uAtW (A:NativeAlphaData s p q R T) (Cn:A.discriminant≠0) (x:L):
+  ext A.P≠0/\ext A.Q≠0/\
   let d:=ord x (ext A.layer.next)/2
-  d≤ ord x (ext A.P)∧d≤ ord x (ext A.Q) ∧
-  d+(ord x (ext A.P)-d)/2≤ ord x (ext A.discriminant) ∧
-  d+(ord x (ext A.Q)-d)/2≤ ord x (ext A.discriminant):=by
- let V:=rationalEven A.layer.next+planeMap (C A.eta)*planeMap (X:K[X])*rationalOdd A.layer.next
+  d<=ord x (ext A.P)/\d<=ord x (ext A.Q)/\
+  d+(ord x (ext A.P)-d)/2<=ord x (ext A.discriminant)/\
+  d+(ord x (ext A.Q)-d)/2<=ord x (ext A.discriminant):=by
+ let V:=xvu A.layer.next+planeMap (C A.eta)*planeMap (X:K[X])*xvp A.layer.next
  let f:=ext A.layer.next
  let v:=ext V
  let g:=ext (planeMap (C A.gamma))
@@ -220,30 +220,30 @@ theorem discriminant_payer_orders (A:NativeAlphaData s p q R T) (Cn:A.discrimina
  let eta:=ext (planeMap (C A.eta))
  have gn:g≠0:=(_root_.map_ne_zero ext).mpr
   (fun z=> (C_ne_zero.mpr A.gamma_ne) ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z)))
- have go:ord x g=0:=extended_constant_order x _
- have pol (p:K[X]):0≤ ord x (ext (planeMap p)):=by rw[extended_polynomial_order];positivity
+ have go:ord x g=0:=uiZ x _
+ have pol (p:K[X]):0<=ord x (ext (planeMap p)):=by rw[ucj];positivity
  have xx:ext (planeMap (X:K[X]))=ι (X:L[X]):=by
   change ext (algebraMap K[X] E (X:K[X]))=_
   rw[extend_algebraMap,Polynomial.map_X]
- have vrepr:v=rationalEven f+eta*ι (X:L[X])*rationalOdd f:=by
+ have vrepr:v=xvu f+eta*ι (X:L[X])*xvp f:=by
   unfold v V eta f
-  rw[map_add,map_mul,map_mul,xx,rationalEven_extend,rationalOdd_extend]
- have Peq:ext A.P=rationalOdd f*y^2+v*d^2:=by
-  have h:A.P=rationalOdd A.layer.next*(planeMap A.layer.num)^2+V*(planeMap A.layer.den)^2:=
-   odd_mul_alphaY _ _ _ _
+  rw[map_add,map_mul,map_mul,xx,zv4,uts]
+ have Peq:ext A.P=xvp f*y^2+v*d^2:=by
+  have h:A.P=xvp A.layer.next*(planeMap A.layer.num)^2+V*(planeMap A.layer.den)^2:=
+   k3w _ _ _ _
   rw[h,map_add,map_mul,map_mul,map_pow,map_pow]
-  change ext (rationalOdd A.layer.next)*y^2+v*d^2=_
-  rw[←rationalOdd_extend]
- have Qeq:ext A.Q=g^2*v+nu^2*rationalOdd f:=by
-  have h:A.Q=(planeMap (C A.gamma))^2*V+(planeMap A.nu)^2*rationalOdd A.layer.next:=
-   alpha_locator_odd A.loc A.layer.next
+  change ext (xvp A.layer.next)*y^2+v*d^2=_
+  rw[←uts]
+ have Qeq:ext A.Q=g^2*v+nu^2*xvp f:=by
+  have h:A.Q=(planeMap (C A.gamma))^2*V+(planeMap A.nu)^2*xvp A.layer.next:=
+   k3v A.loc A.layer.next
   rw[h,map_add,map_mul,map_mul,map_pow,map_pow]
-  change g^2*v+nu^2*ext (rationalOdd A.layer.next)=_
-  rw[←rationalOdd_extend]
- have Ceq:ext A.discriminant=rationalOdd (v*rationalOdd f):=by
-  change ext (rationalOdd (V*rationalOdd A.layer.next))=_
-  rw[←rationalOdd_extend,map_mul,←rationalOdd_extend]
- exact alpha_payer_local_orders (f:=f) (V:=v) (yn:=y) (yd:=d) (nu:=nu) (gamma:=g) (eta:=eta)
+  change g^2*v+nu^2*ext (xvp A.layer.next)=_
+  rw[←uts]
+ have Ceq:ext A.discriminant=xvp (v*xvp f):=by
+  change ext (xvp (V*xvp A.layer.next))=_
+  rw[←uts,map_mul,←uts]
+ exact k3B (f:=f) (V:=v) (yn:=y) (yd:=d) (nu:=nu) (gamma:=g) (eta:=eta)
   x ((_root_.map_ne_zero ext).mpr A.layer.next_ne) ((_root_.map_ne_zero ext).mpr Cn) gn go
-  (pol _) (pol _) (pol _) (pol _) (extend_polynomials_coprime_order x A.layer.coprime)
+  (pol _) (pol _) (pol _) (pol _) (a8 x A.layer.coprime)
   vrepr Peq Qeq Ceq

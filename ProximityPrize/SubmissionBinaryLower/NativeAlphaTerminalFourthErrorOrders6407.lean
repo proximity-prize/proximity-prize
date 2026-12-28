@@ -1,8 +1,8 @@
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaTerminalFourthErrors6407
-set_option linter.all false
 set_option Elab.async false
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-open Polynomial B6401Params B6407Table4Common B6407TerminalResultant
+set_option linter.all false
+namespace ProximityPrize.SubmissionBinaryLower.ubQ
+open Polynomial ubl ubY ucB
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 set_option maxHeartbeats 45000
@@ -13,11 +13,11 @@ local notation "E" => FractionRing K[X]
 local notation "EL" => FractionRing L[X]
 local notation "ext" => extend (algebraMap K L)
 local notation "ι" => algebraMap L[X] EL
-local notation (priority := high) "X" => Polynomial.X
+local notation (priority:=high) "X" => Polynomial.X
 private theorem nz (f:K[X]) (h:f≠0):planeMap f≠0:=
  (_root_.map_ne_zero_iff _ (IsFractionRing.injective K[X] E)).mpr h
 namespace NativeAlphaData
-variable {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]} {R T:E}
+variable {D:ubN} {s:ubh D} {p q r:K[X]} {R T:E}
 variable {A:NativeAlphaData s p q R T}
 variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
 theorem TerminalData.fourth_error_orders (data:TerminalData A B r) (z:L):
@@ -30,7 +30,7 @@ theorem TerminalData.fourth_error_orders (data:TerminalData A B r) (z:L):
   let yd:=ord z (ext (planeMap A.layer.den))
   let y:=ord z (ext (A.terminalY B))
   let f:=ord z (ext B.next)
-  ord z (ext data.fourthErrA)=zd+a+2*(g-3*d)+2*sc-v ∧
+  ord z (ext data.fourthErrA)=zd+a+2*(g-3*d)+2*sc-v/\
    ord z (ext data.fourthErrB)=g-d+sc+y+yd+f+v:=by
  let D₀:=ext (A.terminalD B)
  let vVal:=ext (A.terminalV B)
@@ -47,15 +47,15 @@ theorem TerminalData.fourth_error_orders (data:TerminalData A B r) (z:L):
  have dn:D₀≠0:=lift _ data.den_ne
  have vn:vVal≠0:=lift _ data.terminalV_ne
  have sn:sVal≠0:=lift _ data.S_ne
- have yn:yVal≠0:=lift _ (A.terminalY_ne B)
+ have yn:yVal≠0:=lift _ (A.ulL B)
  have gn:gVal≠0:=lift _ (nz _ data.secondG_ne)
  have zn:Z₀≠0:=lift _ data.terminalZ_ne
  have zdn:zdVal≠0:=lift _ (nz _ B.den_ne)
  have ydn:ydVal≠0:=lift _ (nz _ A.layer.den_ne)
  have fn:F₂≠0:=lift _ B.next_ne
  have γn:γ≠0:=lift _ (nz _ (C_ne_zero.mpr A.gamma_ne))
- have an:a≠0:=lift _ (nz _ D.g2_ne_zero)
- have γ0:ord z γ=0:=extended_constant_order z _
+ have an:a≠0:=lift _ (nz _ D.ucc)
+ have γ0:ord z γ=0:=uiZ z _
  have ratio:Z₀=gVal/D₀^3:=by simp only[Z₀,gVal,D₀,terminalZ,map_div₀,map_pow]
  have Zord:ord z Z₀=ord z gVal-3*ord z D₀:=by
   rw[ratio,ord_div z gn (pow_ne_zero 3 dn),ord_pow z dn]<;>rfl
@@ -64,7 +64,7 @@ theorem TerminalData.fourth_error_orders (data:TerminalData A B r) (z:L):
  have right:ext data.fourthErrB=(gVal/D₀)*sVal*yVal*ydVal*F₂*vVal:=by
   simp only[TerminalData.fourthErrB,gVal,D₀,sVal,yVal,ydVal,F₂,vVal,map_mul,map_div₀]
  change ord z (ext data.fourthErrA)=ord z zdVal+ord z a+
-   2*(ord z gVal-3*ord z D₀)+2*ord z sVal-ord z vVal ∧
+   2*(ord z gVal-3*ord z D₀)+2*ord z sVal-ord z vVal/\
   ord z (ext data.fourthErrB)=ord z gVal-ord z D₀+ord z sVal+ord z yVal+
    ord z ydVal+ord z F₂+ord z vVal
  constructor

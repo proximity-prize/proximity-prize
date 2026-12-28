@@ -1,17 +1,17 @@
 import Mathlib.RingTheory.Polynomial.Resultant.Basic
 import Mathlib.Data.Nat.Choose.Basic
-set_option linter.all false
 set_option Elab.async false
-namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix
+set_option linter.all false
+namespace ProximityPrize.SubmissionBinaryLower.ucD
 open Polynomial
 open scoped Classical BigOperators
 set_option maxHeartbeats 1800000
 def triangle (n:ℕ):ℕ:=n*(n+1)/2
-theorem two_triangle (n:ℕ):2*triangle n=n*(n+1):=by
+theorem K8b (n:ℕ):2*triangle n=n*(n+1):=by
  unfold triangle
  have even:2∣n*(n+1):=even_iff_two_dvd.mp (Nat.even_mul_succ_self n)
  rw[mul_comm 2,Nat.div_mul_cancel even]
-theorem lattice_budget_indices {R V:Type*} [CommRing R] [IsDomain R]
+theorem K8c {R V:Type*} [CommRing R] [IsDomain R]
   [Fintype V] [DecidableEq V] (π:R) (pn:π≠0) (a b:ℕ)
   (S B C D:Matrix V V R) (u v:R) (hu:IsUnit u)
   (source:B.det=π^(a)*u)

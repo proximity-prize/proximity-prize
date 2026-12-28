@@ -1,26 +1,23 @@
 import ProximityPrize.SubmissionBinaryLower.LevelBalance71
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 5800
-namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.Probe72
+namespace ProximityPrize.SubmissionBinaryLower.ucG.umB
 open Polynomial
 open scoped Classical BigOperators
 noncomputable section
 variable {F:Type} [Field F] [CharP F 2]
 variable {S:Source F} {B:ℕ}
--- A low degree identity on all the joint jets extends coefficient by
--- coefficient to the entire line. Otherwise a single coefficient
--- already gives a witness with multiplicity one.
-theorem probe (no:¬Cut S B) (W:F[X][X]) (wd:W.natDegree≤B)
+theorem probe (no:¬Cut S B) (W:F[X][X]) (wd:W.natDegree<=B)
  (zero:∀ (R:Type) [CommRing R] [CharP R 2] (σ:F →+* R) (x y:R),
-    y^S.ℓ=0 → S.J.eval₂ σ x=0 → S.U.eval₂ σ x=0 → IsUnit (S.e.eval₂ σ x) →
+    y^S.ℓ=0->S.J.eval₂ σ x=0->S.U.eval₂ σ x=0->IsUnit (S.e.eval₂ σ x) →
     see σ x y W=0) (i:ℕ):
  (Polynomial.X:F[X])^S.ℓ∣W.coeff i:=by
  apply X_pow_dvd_iff.mpr
  intro k hk
  let T:F[X]:=∑ j∈Finset.range (B+1),C ((W.coeff j).coeff k)*Polynomial.X^j
- have deg:T.natDegree≤B:=by
+ have deg:T.natDegree<=B:=by
   unfold T
   apply natDegree_sum_le_of_forall_le
   intro j hj
@@ -37,7 +34,7 @@ theorem probe (no:¬Cut S B) (W:F[X][X]) (wd:W.natDegree≤B)
   let q:R[X] →+* A:=Ideal.Quotient.mk I
   let z:R →+* A:=q.comp C
   let τ:F →+* A:=z.comp σ
-  let V:R[X]:=∑ j∈Finset.range (B+1), (W.coeff j).map σ*C (x^j)
+  let V:R[X]:=∑ j∈Finset.range (B+1),(W.coeff j).map σ*C (x^j)
   have div:(Polynomial.X:R[X])^S.ℓ∣V:=by
    rw[← Ideal.mem_span_singleton,← Ideal.Quotient.eq_zero_iff_mem]
    change q V=0
@@ -61,16 +58,16 @@ theorem probe (no:¬Cut S B) (W:F[X][X]) (wd:W.natDegree≤B)
    rw[map_sum] at main ⊢
    apply Eq.trans _ main
    refine Finset.sum_congr rfl fun j _=>?_
-   rw[map_mul,map_mul,map_pow (see _ _ _),see_eval,see_X]
+   rw[map_mul,map_mul,map_pow (see _ _ _),see_eval,YMD]
    change _=eval₂RingHom τ (q Polynomial.X) _*_
    rw[inn]
    simp [z]
   have co:=X_pow_dvd_iff.mp div k hk
   simp only [V,finsetSum_coeff,coeff_mul_C,coeff_map] at co
   simpa [T] using co
- by_cases e:i≤B
+ by_cases e:i<=B
  ·have t:=congrArg (fun p:F[X]=>p.coeff i) tn
   simpa [T,finsetSum_coeff,coeff_C_mul_X_pow,Finset.mem_range,e] using t
  rw[coeff_eq_zero_of_natDegree_lt (show W.natDegree < i by omega),coeff_zero]
 end
-end ProximityPrize.SubmissionBinaryLower.B6444Jet.Probe72
+end ProximityPrize.SubmissionBinaryLower.ucG.umB

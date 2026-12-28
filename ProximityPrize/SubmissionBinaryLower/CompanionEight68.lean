@@ -1,805 +1,791 @@
+import ProximityPrize.SubmissionBinaryLower.TableDigits75
+import ProximityPrize.SubmissionBinaryLower.TreePack85
+import ProximityPrize.SubmissionBinaryLower.Arrays85
+import ProximityPrize.SubmissionBinaryLower.Props85
 import ProximityPrize.SubmissionBinaryLower.CompanionEight67
-import ProximityPrize.SubmissionBinaryLower.TopFour72
-set_option linter.all false
 set_option Elab.async false
-section
-open ProximityPrize.SubmissionBinaryLower.IntSum67
-private def Za:Proof:=0x191f2251d88f1c14519005168a21580b0e8c00da01080650700f0580f051690482903a45018a0f
-private def Zb:Proof:=0x1047c35d1e8af86e0a01b0224583a61583905098e1380ac480730f81d43c09d08004c160130519cc1032b018b10
-private def Zc:Proof:=0xc47c46a3b03f1c1448c80245a1a42b0d81302587460036152142790800e83c3941c47a09561018a8f
-private def Zd:Proof:=0x323e10c1b8890d8664645282b5aa138628783c0361a0170d10a878850064261e2100130783f83868418b86080d1028a92
-private def Ze:Proof:=0x91f0921b8641b04919009160ee159b81382f0f0080d8300b8310a8090a00908019070c10622104061008a11
-private def Zf:Proof:=0xc47c1983c2a91d80c8e82a07206e38271190548c01105c1a42b04f0e8b406c1102e08a160590a0fc8443341c4f209559018a93
-private def Zg:Proof:=0x91f0cc76891904050081302440280e10036020b80c2c410a060241107024162904b040603008911
-private def Zh:Proof:=0x26184e40a2603030118801d02462d40849e1201a1f084322087029138f42a1e4600e83449008990
-private def Zi:Proof:=0x3c280b0c044061811864120918850483d03a244e50141245c0906a64024b04090e
-private def Zj:Proof:=0x68dcac1b132334505a268b0a3158062658040268713d0d0c0191c02c388542d078da0c09c0e118144f008992
-private def Zk:Proof:=0x4460138b9191422227128440c8800d0e0261a2203012054250980a11224204083c49068920b39410e480825008993
-private def Zl:Proof:=0x850d89e0a89f098090c8400c0630384108011102f90782106809180090e0221089f0090d1413c1488a160c517151018a13
-private def Zm:Proof:=0x4460128b901143b2270a0441908421100221c0343408864800c050150a4264084061078820d14416d880829008993
-private def Zn:Proof:=0xa410050540b098121910030088684108022200241e1083409180121c050420a804d91392a280245c8080829058993
-private def Zo:Proof:=0x5f040210b0a00f8f00c0a109013070f10807f0681918199138771401a1601908a4101021058a0f
-private def Zp:Proof:=0x2fa080c30b04886c2802a232190a10a140060284400660a0dd068288c014438120210a1008168a0c40520282c541010a92
-private def Zq:Proof:=0x300a16b188603
-private def Zr:Proof:=0x610402f0b84f0e041030490d2200c030128211d8190f0cd0489100a21189101a09d1b809089c9018b3058a11
-private def Zs:Proof:=0x2f0b84f0e0a1030490d0600c030128211d8190f0cd0489100a2118221189101a09d1b809089c9018b3058a11
-private def Zt:Proof:=0xa10402f0b84f0e0490d0400c030128211d8190f0cd0489100a2118221189101a09d1b809089c9018b3058a11
-private def Zu:Proof:=0x610402f0b84f0e041030490d0b20c030128211d8190f01b0489100a2118385189101a09d1b809089c9018a11
-private def Zv:Proof:=0x310e0a40c130d0e40aa00c0304ae50782476070f08c122500a2460d91891068611b80c2211058911
-private def Zw:Proof:=(.d 24 Zs (.d 24 Zt (.d 24 Zu Zv)))
-private def Zx:Proof:=0x5104040120880c849090250d818128c1078111d80d0f02e13848169c918119188151b80508a11018a10
-private def Zy:Proof:=0x82c30a2036908140251720628198708
-private def Zz:Proof:=0x28412048160250a00d070500360c61d0b108048834084760b82703110824804e445e4f23000d1b8180e00842484203091060a93
-private def ZA:Proof:=0x300a163180603
-end
+set_option linter.all false
+open ProximityPrize.SubmissionBinaryLower (n75)
+open ProximityPrize.SubmissionBinaryLower.Ar85
+open ProximityPrize.SubmissionBinaryLower.ue5
+open ProximityPrize.SubmissionBinaryLower.IntSum67.Hdr74
+open ProximityPrize.SubmissionBinaryLower.IntSum67.ubO
 open ProximityPrize.SubmissionBinaryLower.IntSum67
 set_option autoImplicit false
 set_option linter.unusedVariables false
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60
-open Companion32
+namespace ProximityPrize.SubmissionBinaryLower.ubQ.Cp60
+open ucs
 set_option maxRecDepth 19000
+private def bKA:=tree85 jP (fun i=>[v1E,v1F,wwI,wwJ,wwK,wwL].getD i v1E) (fun i=>[(wJH),(waD),(wC),((fun t=>jD (t%268435456) (t >>> 28))),(wMe),(wFG),(waM),(wJN),(wXq),(wI6),(wHb),(wHA),(wJD),(wDP),(wAW),(wRf),(wU5),(wHZ),(wEx),(wXA),(wX2),(wFA),(wCS),(wI9),(wAt),(wBl),(wJw),(wDw),(wPg),(wRo),(wK5),(wBb),(wQv)].getD i (wJH)) (wJH) 6 3 6
 set_option maxHeartbeats 14000000 in
-private theorem tree68eight_part0 {k l s a d o z i b yy R H T g e m π₀ xr yr uu zz:ℤ}
- (d4:0≤ b)
- (n:0≤ -i+e)
- (a0:0≤ 1-e)
- (w:0≤ H)
- (r:0≤ 1-i-H)
- (c1:0≤ -H+e)
- (a1:0≤ a)
- (G:0≤ a-z)
- (V:0≤ z)
- (B:0≤ 1-z)
- (d2:0≤ m)
- (b6:0≤ 2*o+4*g-m)
- (y:0≤ k+2*i-m)
- (A:0≤ -2*d+o)
- (b8:0≤ 1+2*d-o)
- (a7:0≤ -a-2*d+3*o+i)
- (b4:0≤ g)
- (a9:0≤ yy)
- (a2:0≤ -g∨0≤ -yy)
- (v:0≤ -l+2*s-o)
- (W:0≤ k+3*i+T)
- (L:0≤ 1+4*R-e+π₀)
- (N:0≤ 1+4*T+π₀)
- (J:0≤ a+3*i+2*m-π₀∨0≤ 4*i-e+4*m-π₀)
- (U:0≤ -l+2*i∨0≤ -l-o+2*i-2*g+2*m)
- (b1:0≤ -2*l+4*i+3*m)
- (D:0≤ 2*a+2*i+4*R+m)
- (S:0≤ -s∨0≤ -s-yy-R∨0≤ -s-T-g)
- (M:0≤ a+d-o+R+g∨0≤ 2+2*a+4*d-2*o+2*i+4*R+8*g-2*e-m)
- (a4:0≤ -k+2*a+4*R-4*H+2*xr)
- (E:0≤ k-2*a-4*R+4*H-2*xr)
- (d0:0≤ l+2*a-o+4*R-2*g+2*yr)
- (c3:0≤ -l-2*a+o-4*R+2*g-2*yr)
- (d6:0≤ a-o+2*R-T-2*g+uu)
- (d1:0≤ -a+o+yy-R+g-zz)
- (b9:0≤ -uu+zz∨0≤ -yr+zz)
- (b2:0≤ 9*k-l-10*s+2*a+4*d-o-3*z+31*i+3*H)
- (c9:0≤ 17*k-l-20*s+5*a+10*d-3*o-3*z+56*i-8*b+yy+2*R+4*H)
- (I:0≤ -R+T∨0≤ -8+R-T)
- (c0:0≤ -i∨0≤ -1+i)
- (b3:0≤ -yr∨0≤ -4+yr)
- (a5:0≤ -d∨0≤ -1+d)
- (c8:0≤ -2*k-4*b+2*xr∨0≤ -4+2*k+4*b-2*xr)
- (c5:0≤ -4+k+2*z-xr∨0≤ -k-2*z+xr)
- (old62:0≤ 7*k-l-7*s+2*a+3*d-o-z+23*i-8*b+H+R)
- (score62:0≤ 10*k-6*l+3*a+4*d-6*o-11*z+49*i-21*b+2*R+9*H)
- (plusadv12:0≤ a+e-i-m∨0≤ -m∨0≤ (k+2*i-m+z+e-i)-2∨0≤ 0-(k+2*i-m+z+e-i))
- (plusaug2:0≤ -e∨0≤ -o+2*d∨0≤ g-1)
- (plusaug21:0≤ a+R+zz-o-g-yy)
- (plusaug26:0≤ 1-i)
- (plusaug30:0≤ -b)
- (plusaug53:0≤ -(R)+(0)∨0≤ (R)-(1))
- (plusaug65:0≤ -(m)+(0)∨0≤ (m)-(1))
- (plusaug77:0≤ -(s)+(0)∨0≤ (s)-(1))
- (plusaug86:0≤ -(a-z)+(0)∨0≤ (a-z)-(2))
- (plusaug89:0≤ -(xr)+(0)∨0≤ (xr)-(4))
- (pluscut10:0≤ (0)-(4*g-1*xr))
- (pluscut23:0≤ (0)-(2*yy-2*g+zz)∨0≤ (2*yy-2*g+zz)-(4))
- (pluse63:0≤ 4*k-2*l-s+a+d-o-4*z+17*i-8*b+R+4*H)
- (plusnnI:0≤ i)
- (pluspolar62:0≤ 2*o+4*g-3*m∨0≤ o+2*g-m-i-a-2*R∧0≤ -o-2*g+m+i+a+2*R)
- (plussu:0≤ s)
- (bad62:8*k-1*l-8*s+3*a+9*d-4*o-5*z+31*i-17*b+2*R+24*H<0) : False:=by
- exact FastSum72.sumFalse
-  (ProximityPrize.SubmissionBinaryLower.ContextRows67.YcB k l s a d o z i b yy R H T g e m π₀ xr yr uu zz)
-  (open ProximityPrize.SubmissionBinaryLower.ContextRows67 in (Ym (YD (YR (Y0 (Yad row68_27 (Y9 row68_133 row68_140)) (Y4 (Y7 row68_7 row68_9) (Y1 row68_230 row68_8))) (YY (YT (YW row68_4 row68_18) (YX row68_5 row68_65)) (YQ (YM row68_157 row68_141) (YG row68_2 row68_3)))) (YF (YO (YI (YC row68_33 row68_166) (YJ row68_0 row68_348)) (Yy (YH row68_35 row68_1) (Yw row68_211 row68_288))) (Yj (YB (Yi row68_188 row68_289) (Yl row68_158 row68_195)) (Ys (Yh row68_239 row68_403) (Yf row68_143 row68_132))))) (YL (Yn (Yv (Yt (Yo row68_212 row68_240) (Yz row68_349 row68_350)) (Yg (Yk row68_404 row68_86) (Yx row68_312 row68_263))) (Yu (Yp (Yr row68_63 row68_261) (Yq row68_55 row68_290)) (YE (YA row68_241 row68_268) (YK row68_429 row68_323)))) (Y3 (YU (YN (YP row68_330 row68_498) (YS row68_12 row68_266)) (YZ (YV row68_493 row68_499) (Y2 row68_78 row68_252))) (Yaa (Y6 (Y5 row68_366 row68_500) (Y8 row68_579 row68_365)) (Yac (Yab row68_6 row68_329) (Yae row68_59 row68_432)))))))
-  (.d 27 (.d 40 (.d 47 (.d 55 (.d 43 Za (.d 39 (.d 54 Zb (.d 42 0x211f0451c1281b09e151a0140d10f8c10f2e00d8f109ab1080e9079790717d0617d0508904059000a10 0xc47c8923b11d1c2888c80245a1442a0150e8c006d004201920e01d0580e828124120a207489018a8f)) 0x217a13b008603)) 0x3e11f2ec91d85131c24ee1bace1190101169728140b950f95010f31e80d8add0d09750982a1079211070add058861038c10) (.d 47 0x14a47c190a3b02e11d01d68e102a46423bc2f076414018d8900ecc3e03ae1e075c0d8b0a840093c1e09f6075f9b018c8f 0xf88f85d94762a023816711924ee0bc02045a17282805cb0f854087863d0360ade1a04bb0980a883c24241c0ade0b0431038c90)) (.d 43 Za 0x211f0f11d80d1c2211905015830140191002f0f1100d8570d0090989107123060cd0504103249018a10)) (.d 27 (.d 40 (.d 47 (.d 55 (.d 43 (.d 35 0x623e2351d81f8e0a24640122d0d21585408c2a4441522104b0e8c006c2a4281b2111a10800e83c3941c47a09561018a92 0xb11f008c702d51909105e06d1682f856019120f80463e11107c43e04f0e9240360b10882242021107369406245008b11) 0x91f06547a1881baf305e3481586d05002912836c3e0e10f00a0360bb0986d4200a5079b841036102a1b4020b9000b11) 0x24c7c0931d829c741041b8f4c642ec14005c4a1770f820c3c37e0d829c26369088bb420147078c5c1c8b9018b10) (.d 47 0x2218f8110c7609163a03a91c0eb98c843c85e16982800d51282d387c07543c19ec1b0c23088cf684010cc1e014e074969018c90 0x38f81c760e3a0d1c1b8c9505e482803120987c1c3c541b0b0995844441e4a0e5b018890)) (.d 43 (.d 23 0x511f1154760b31c13f464005168578560701400e4400570e8a00360a80b82a42a28108896420161070544184210482a40a95d018b13 0x211f1c11d8111d02b1c1a1190861582f0e8f00d81a0b81b0a8f1088a90800d07895070690616d04b7901835008a12) (.d 54 0x111f0223b01c70120d911190742b0605006880210f1101b15c340284c89088920e26c182282901018991 (.d 23 0x211f0a91d80d1c0401b2211903015830140191001f0f1100d8030d0880b8890a8090991108891071130628901889008a13 0x311f0b91d8131c01c1b3311906a15848140251003f0f1980d89d0d0440b8450a80d09999088d9071ad0638901889008a13)))) (.d 40 (.d 55 (.d 38 (.d 43 Zc (.d 47 (.d 39 (.d 54 Zb (.d 23 Zd Ze)) 0x217a13b008603) (.d 39 (.d 54 Zb (.d 23 Zd Ze)) (.d 47 0xe247c019a3a001b1c0b248c826705e07da2c04e21581fc0a00e204e03fa1f027f0f008c86804641601920743ad018c8f 0x31c086e8178703)))) 0x291f0731d8141baa9190081401813023120050f80b0e8190a00b09809080710704b0481903b83018a10) (.d 38 0x211f0211d8291d0681b8e119134141801309b0f8350f1ac0d82d0a06b09ae1080950791107191018a10 (.d 23 0x191f0f63b0b470cc8c8881302e1e3c0362f05c5f0b032135642036838ab060260b18c120b81de9018991 (.d 60 0x7111f0f0a078147b1d9a6a06e705b190017c5a6e741400f304c373b0f8d3543cb0ac0d8b4782e2d1f0b0f05c262e810807c341c0ffd0483d2c0e2d1f028d13 (.d 46 0x291f0081e0711d8091d269190201701814028130211200d0f80a0b80b0b00509809080710704904b4101817010a12 (.d 46 0x538f803e1e10283726dc64b260b802b16238c26102c3c20506c03f0c8ae81715d42c1c78402ad07062a071b740c061810575008b92 (.d 46 (.d 28 (.d 43 (.d 57 Zf (.d 18 0xb8f8181e08a3b01c74a38c80817018280584c08890070f8501c028360405c090b084120b41c17825c9018992 0x31f061e071d831d021c9319021704140311030f880e0e0d820b830b070a060905070504a9018813)) 0x91f00c7089191905c4a1589c3c200e10036230d01432100b8442c150702c1609040a40655010911) (.d 43 (.d 57 Zf (.d 18 0xf47c0461e0114762f81b8cac6400b1680604c17d0f06c8381e00d81f82e07f0b30f02426b06813c12071038f8c0a339018b12 0x547c090f0d51d818390b470aa8c88a1701a2205c3c16070c80d864170cc2c0a84c24090060e304121781d89018993)) 0x191f08638664647a0b8aa158ee1e0d8386006c4d0d01a190c02e188580705832070640c3480c59010991)) (.d 18 0x291f0781e0671d8041baa91907817098140181302f1204d0f8030f0190a04709858090590703b0432f01879008a12 (.d 54 0x511f13a0f06247612a380801b1888c8a485c62028049128c487c12c3c322130480900f82c56c10a7203293008a91 (.d 39 (.d 42 0x91f0ca1e0021b1481706c151941430c13817128cb0f86d0f0bd098160904b0787f0616504149029d9000a11 0x211f0061e0bf1d8081b1e11906e1700c1500f1280d0e80c0d80d0a0130980e0904b07069062f90186f008a11) 0x247c021b164641c1701458241380c4a030d00c2602090541c1f062d4061d00890e)))))))))) (.d 43 (.d 23 0x1447c4651d82ac704fd1900145a1661581c05003910017c3a2800d82602e0990b0084284b90805841c1310610c4128d5018b12 (.d 28 (.d 38 Zc (.d 18 Zg 0x291f1491d80b1c2491903e158381400d1281d1001b0e8400e0500d8510a00c090590712104bf9018a10)) 0x823e1df1da208c80c0560c0280311000c8740e0384401b00e0b8078587a428022130b1070908242040ecc20307f008a92)) (.d 23 0x823e4411904e0ac180500622004f0f11006c27c34070170390b0a08500442638210121070878300240e082064c9018a92 (.d 38 0x191f00a3b664641e0ac24140702604c400f878cc0d8961a254280384ca9080da0e12c180a819c9018991 (.d 18 (.d 28 Zg 0xa11f0b4232257c620508b0730158bc0260e643c1240700a00d812417024c2c21c8511a00905620d2f84101a0818523008b91) (.d 60 0x811f0030780511d9b04640ec1580804c0391281dc3c0300d824c340510a0124260380904a41c06f0600c40c949018b11 0x2047c0181e4184766c11903b0560301400e44a0191001dc3c0a70d00c4260380904a41c0bf0600840c949018b10))))))))
-  ⟨⟨⟨⟨⟨d4,⟨n,a0⟩⟩,⟨⟨w,r⟩,⟨c1,a1⟩⟩⟩,⟨⟨⟨G,V⟩,⟨B,d2⟩⟩,⟨⟨b6,y⟩,⟨A,b8⟩⟩⟩⟩,⟨⟨⟨⟨a7,b4⟩,⟨a9,a2⟩⟩,⟨⟨v,W⟩,⟨L,N⟩⟩⟩,⟨⟨⟨J,U⟩,⟨b1,D⟩⟩,⟨⟨S,M⟩,⟨a4,E⟩⟩⟩⟩⟩,⟨⟨⟨⟨⟨d0,c3⟩,⟨d6,d1⟩⟩,⟨⟨b9,b2⟩,⟨c9,I⟩⟩⟩,⟨⟨⟨c0,b3⟩,⟨a5,c8⟩⟩,⟨⟨c5,old62⟩,⟨score62,plusadv12⟩⟩⟩⟩,⟨⟨⟨⟨plusaug2,plusaug21⟩,⟨plusaug26,plusaug30⟩⟩,⟨⟨plusaug53,plusaug65⟩,⟨plusaug77,plusaug86⟩⟩⟩,⟨⟨⟨plusaug89,pluscut10⟩,⟨pluscut23,pluse63⟩⟩,⟨⟨plusnnI,pluspolar62⟩,⟨plussu,bad62⟩⟩⟩⟩⟩⟩
+private theorem ai {k l s a d o z i b yy R H T g e m π₀ xr yr uu zz:ℤ}
+ (d4:0<=b)
+ (n:0<= -i+e)
+ (a0:0<=1-e)
+ (w:0<=H)
+ (r:0<=1-i-H)
+ (c1:0<= -H+e)
+ (a1:0<=a)
+ (G:0<=a-z)
+ (V:0<=z)
+ (B:0<=1-z)
+ (d2:0<=m)
+ (b6:x6B o g m)
+ (y:0<=k+2*i-m)
+ (A:0<= -2*d+o)
+ (b8:0<=1+2*d-o)
+ (a7:x9r a d o i)
+ (b4:0<=g)
+ (a9:0<=yy)
+ (a2:x7Q g yy)
+ (v:0<= -l+2*s-o)
+ (W:0<=k+3*i+T)
+ (L:x7U R e π₀)
+ (N:x6X T π₀)
+ (J:bZN a i m π₀ e)
+ (U:xKC l i o g m)
+ (b1:bZm l i m)
+ (D:x7r a i R m)
+ (S:bZG s yy R T g)
+ (M:bZ7 a d o R g i e m)
+ (a4:bZq k a R H xr)
+ (E:bZj k a R H xr)
+ (d0:bZl l a o R g yr)
+ (c3:bZh l a o R g yr)
+ (d6:x74 a o R T g uu)
+ (d1:x7y a o yy R g zz)
+ (b9:xvt uu zz yr)
+ (b2:x_m k l s a d o z i H)
+ (c9:J6P k l s a d o z i b yy R H)
+ (I:J8Z R T)
+ (c0:bZH i)
+ (b3:J5h yr)
+ (a5:bZH d)
+ (c8:J8R k b xr)
+ (c5:J86 k z xr)
+ (aG:J6s k l s a d o z i b H R)
+ (aF:J72 k l a d o z i b R H)
+ (ubc:bZC a e i m k z)
+ (ucp:J4t e o d g)
+ (ujY:0<=a+R+zz-o-g-yy)
+ (aI:0<=1-i)
+ (ubd:0<= -b)
+ (uxA:bZn R)
+ (ueN:bZn m)
+ (ujx:bZn s)
+ (ujn:J5Q a z)
+ (ucA:J9j xr)
+ (udU:0<=(0)-(4*g-1*xr))
+ (aJ:J9w yy g zz)
+ (aD:J6X k l s a d o z i b R H)
+ (plusnnI:0<=i)
+ (aC:bZM o g m i a R)
+ (plussu:0<=s)
+ (aH:8*k-1*l-8*s+3*a+9*d-4*o-5*z+31*i-17*b+2*R+24*H<0):False:=by
+ exact ProximityPrize.SubmissionBinaryLower.IntSum67.sumFalse
+  (ebV k l s a d o z i b yy R H T g e m π₀ xr yr uu zz)
+   jFq
+  (jP 27 (bKA (n75 ["0,/3ZonZDj_jd6Y<VnFQ","NL??a`6tIf*<E:Z01e6z",")e`ds<a{\\|0tdrs%xmF~","Cz}tzI6C~wNXUf*rZe>5","FvCrySP,YP+8r\\z}6dn\\","l*z*{T]1R:$7U5o,EXfF","{OQ.=P{_I2WWq[JZE}';","/o6wK2I.`$fDD$_R_1nq","IlmwAv7J=/C6=XTAT(Vh","F>8N`lDl(?'TWcV7^DJw",")g?qMXt^Ey|q.4[L2gqp","CP(*`e~OVYK~}^0D~k0(","d6N0rL.vlE@G+~a(9wYx","3j;XJtg2?gK]9AY2*N<Q","^9j=`3E`"])) (bKA (n75 ["@$0U';C:9{lDHFSPw),f","7h<BZaz=;\\)711q%S9Pf","'ul+>@D<,sY{YG\\v.aDl","U$zH.Zpor(e$1AND(tc/","lGNVN&j<nG,1^*}zt/g7","@K{M1ba>`+1eZo^.Y3N5","4;+m8o6CbfrecE#X;kUB","yu$4l$(7=7xM9{i{`LO$",",QT0yD:A~w:tsrc~_9L&","rA,mekG:_.&=ut<}8fM9","btqtGI.o9](^g(lbN7E:","mNvipelvM;..RGrim3z|","hq{%[b~FFX%=QM:+SNvW","u\\lKqYfpg#3mX)EDn/9I","W@g)lMpDQa(\\x/TeXfiH","(3O1:dGf,oV[klFH'R1U",";Tv~rmj)TWVq|>&^k`LI","m^/q3LS8M)[S+'l*|w{h","LXj,#VY&L/x5xTZLsfL[","S[r>s.Yb:iWLwy8JqEh7","ps8j/N~Aw>qo0gHH1u$:","F`N6xjTuqh:P&uY)(_l0","Cv_hCUqG+'>e7K$U#[=g","WnZ,@TirQ.jfZ8=51VI{","o^=^LC*VrrTuvGf3eiGS",",7AGC@L*GNydTE~q]CJ7","fc+N5jXC$RwG}9nIM7;<","]4a_g\\\\:0vxB~z\\}j6PE","MAMrdhAG[rj<fNY%2TIY","GDN)tQ'iY8E_a`>{<iw'","z/CI{ozoPQ$Q\\P=_?vkz","9iTtO`p]\\}9@bjYgxb4y","ul\\@|PSM|tAn:K2NOL9p",",]F|xZlR@Q\\j?dARqw}(","QP%eLWM([\\FEuI'fdcW6","*Ve|}#FNl3JrN<DP<nro",",v/I#C|G8J5[EY'.:g/4","/0X&e`+vhQ3iB]Q7f8XM","H#VorE<Y)[t3>#nnG~O9","*Q\\WByP\\#&kptrKO|{Vg","^`TGZkv3&fc`*`(wZ5$n","fCx1f8Cvw%MEe4$3o\\Vf","`zQdh%.FeVN2e5:8BZ0c","g$3dkP&d9`iu=a?%UFCu","|cShRpZp?&rBWp2d8map","c}P?_;X=yj[@NyUpr9y:","h8G{R~~`Ke?c9|z9%'W*","|n0AE9rFU&oErkZwr&`@","(bloVf%j1$i\\>Z$1S.bw","%2vo<*e$2b]c'pojgG.Z","H{Hx%%XDNZ)Sy.z/v9*r","iU%uv``DrA@v\\8:LCz2n","QmNioS>z,iZ.SNe^L&hK","sv'W8wkpg{%OihT)PxOe","h;p=LU&exZTdu8+UM>bV","4~Y_%XFgl,QWRl:eH6B;","w(|=5KkQu5.'pd@qr('T","O#hNI?5s.Lj`TK`3E(bs","~wF{5V]K4e'e\\59;2'hL","DCXO'Ake[Nb<OsUVF?n4","DH>#$oID9uDrnB_.Yzcu",";]}^/D2E{b~s^2JNIb>U","aViF&stdZo==cm}]Z83P","QYJQh$N;g6%rDCv}8wOq","1X7$OIkh5rJOQ@|yQ;~8","F&idc:gs1=%ZCn%|0nxv","/g~uNR/+HUhdf'O/yCHx","\\\\|nS:`8kknHwr[gkWAG","J<`jdt&P=+>CiQoDN@g|","<Y`9G&}aiy]6<).VVrI]","]P`AsFKyq{:/A`{9=O?H","Q&Fv{Xxn&p}}s=ruTf7(","A~tS7l8uj&Zz44DES0P4","\\Lkd]tabU.PQ5P=NvfvI","4?kAl2gu4DpLB=}[`0[a","[`Me:7#:lrW8~.EF_F~9","e>g{|cC8#wd[3qo{Xg<\\","mw%\\X7T>G`Pnv6jS@;sy","KUD|2^SZerXiKPd]'51C","W,p|;{K%N\\fb6bigG?gJ"])))
+  ⟨⟨⟨⟨⟨d4,⟨n,a0⟩⟩,⟨⟨w,r⟩,⟨c1,a1⟩⟩⟩,⟨⟨⟨G,V⟩,⟨B,d2⟩⟩,⟨⟨b6,y⟩,⟨A,b8⟩⟩⟩⟩,⟨⟨⟨⟨a7,b4⟩,⟨a9,a2⟩⟩,⟨⟨v,W⟩,⟨L,N⟩⟩⟩,⟨⟨⟨J,U⟩,⟨b1,D⟩⟩,⟨⟨S,M⟩,⟨a4,E⟩⟩⟩⟩⟩,⟨⟨⟨⟨⟨d0,c3⟩,⟨d6,d1⟩⟩,⟨⟨b9,b2⟩,⟨c9,I⟩⟩⟩,⟨⟨⟨c0,b3⟩,⟨a5,c8⟩⟩,⟨⟨c5,aG⟩,⟨aF,ubc⟩⟩⟩⟩,⟨⟨⟨⟨ucp,ujY⟩,⟨aI,ubd⟩⟩,⟨⟨uxA,ueN⟩,⟨ujx,ujn⟩⟩⟩,⟨⟨⟨ucA,udU⟩,⟨aJ,aD⟩⟩,⟨⟨plusnnI,aC⟩,⟨plussu,aH⟩⟩⟩⟩⟩⟩
   (by decide +kernel)
+private def bKB:=tree85 jP (fun i=>[v1G,wwM].getD i v1G) (fun i=>[((fun t=>jD (t%268435456) (t >>> 28))),(wEJ),(wKt),(wS5),(wA),(waa),(wQ1),(wF0),(wR1),(wOV),(wGT),(wD8),(wND),(wCb),(wEg),(wB5),(wCO),(wFy),(wLp),(wVA)].getD i ((fun t=>jD (t%268435456) (t >>> 28)))) ((fun t=>jD (t%268435456) (t >>> 28))) 6 1 5
 set_option maxHeartbeats 14000000 in
-private theorem tree68eight_part1 {k l s a d o z i b yy R H T g e m π₀ xr yr uu zz:ℤ}
- (d4:0≤ b)
- (n:0≤ -i+e)
- (a0:0≤ 1-e)
- (w:0≤ H)
- (r:0≤ 1-i-H)
- (c1:0≤ -H+e)
- (a1:0≤ a)
- (G:0≤ a-z)
- (V:0≤ z)
- (B:0≤ 1-z)
- (d2:0≤ m)
- (b6:0≤ 2*o+4*g-m)
- (y:0≤ k+2*i-m)
- (A:0≤ -2*d+o)
- (b8:0≤ 1+2*d-o)
- (a7:0≤ -a-2*d+3*o+i)
- (b4:0≤ g)
- (a9:0≤ yy)
- (a2:0≤ -g∨0≤ -yy)
- (v:0≤ -l+2*s-o)
- (W:0≤ k+3*i+T)
- (L:0≤ 1+4*R-e+π₀)
- (N:0≤ 1+4*T+π₀)
- (J:0≤ a+3*i+2*m-π₀∨0≤ 4*i-e+4*m-π₀)
- (U:0≤ -l+2*i∨0≤ -l-o+2*i-2*g+2*m)
- (b1:0≤ -2*l+4*i+3*m)
- (D:0≤ 2*a+2*i+4*R+m)
- (S:0≤ -s∨0≤ -s-yy-R∨0≤ -s-T-g)
- (M:0≤ a+d-o+R+g∨0≤ 2+2*a+4*d-2*o+2*i+4*R+8*g-2*e-m)
- (P:0≤ k-2*a-4*R+4*H∨0≤ k+l-o+4*H-2*g)
- (a4:0≤ -k+2*a+4*R-4*H+2*xr)
- (E:0≤ k-2*a-4*R+4*H-2*xr)
- (d0:0≤ l+2*a-o+4*R-2*g+2*yr)
- (c3:0≤ -l-2*a+o-4*R+2*g-2*yr)
- (d6:0≤ a-o+2*R-T-2*g+uu)
- (d1:0≤ -a+o+yy-R+g-zz)
- (b9:0≤ -uu+zz∨0≤ -yr+zz)
- (b2:0≤ 9*k-l-10*s+2*a+4*d-o-3*z+31*i+3*H)
- (c9:0≤ 17*k-l-20*s+5*a+10*d-3*o-3*z+56*i-8*b+yy+2*R+4*H)
- (I:0≤ -R+T∨0≤ -8+R-T)
- (c0:0≤ -i∨0≤ -1+i)
- (b3:0≤ -yr∨0≤ -4+yr)
- (a5:0≤ -d∨0≤ -1+d)
- (c8:0≤ -2*k-4*b+2*xr∨0≤ -4+2*k+4*b-2*xr)
- (c5:0≤ -4+k+2*z-xr∨0≤ -k-2*z+xr)
- (old62:0≤ 7*k-l-7*s+2*a+3*d-o-z+23*i-8*b+H+R)
- (score62:0≤ 10*k-6*l+3*a+4*d-6*o-11*z+49*i-21*b+2*R+9*H)
- (plusadv12:0≤ a+e-i-m∨0≤ -m∨0≤ (k+2*i-m+z+e-i)-2∨0≤ 0-(k+2*i-m+z+e-i))
- (plusaug2:0≤ -e∨0≤ -o+2*d∨0≤ g-1)
- (plusaug21:0≤ a+R+zz-o-g-yy)
- (plusaug26:0≤ 1-i)
- (plusaug30:0≤ -b)
- (plusaug53:0≤ -(R)+(0)∨0≤ (R)-(1))
- (plusaug65:0≤ -(m)+(0)∨0≤ (m)-(1))
- (plusaug77:0≤ -(s)+(0)∨0≤ (s)-(1))
- (plusaug86:0≤ -(a-z)+(0)∨0≤ (a-z)-(2))
- (plusaug89:0≤ -(xr)+(0)∨0≤ (xr)-(4))
- (pluscut10:0≤ (0)-(4*g-1*xr)∨0≤ (4*g-1*xr)-(4))
- (pluscut23:0≤ (0)-(2*yy-2*g+zz)∨0≤ (2*yy-2*g+zz)-(4))
- (pluse63:0≤ 4*k-2*l-s+a+d-o-4*z+17*i-8*b+R+4*H)
- (plusnnI:0≤ i)
- (pluspolar62:0≤ 2*o+4*g-3*m∨0≤ o+2*g-m-i-a-2*R∧0≤ -o-2*g+m+i+a+2*R)
- (plussu:0≤ s)
- (bad62:8*k-1*l-8*s+3*a+9*d-4*o-5*z+31*i-17*b+2*R+24*H<0) : False:=by
- rcases pluscut10 with pluscut10|pluscut10
- ·exact tree68eight_part0 d4 n a0 w r c1 a1 G V B d2 b6 y A b8 a7 b4 a9 a2 v W L N J U b1 D S M a4 E d0 c3 d6 d1 b9 b2 c9 I c0 b3 a5 c8 c5 old62 score62 plusadv12 plusaug2 plusaug21 plusaug26 plusaug30 plusaug53 plusaug65 plusaug77 plusaug86 plusaug89 pluscut10 pluscut23 pluse63 plusnnI pluspolar62 plussu bad62
- ·exact FastSum72.sumFalse
-    (ProximityPrize.SubmissionBinaryLower.ContextRows67.YcB k l s a d o z i b yy R H T g e m π₀ xr yr uu zz)
-    (open ProximityPrize.SubmissionBinaryLower.ContextRows67 in (YB (YM (Y1 (Y0 (Yad Xhv (Y9 XaM Xic)) XwE) (YT (YR X3 (YW XbV XfL)) (YX XP XvT))) (YJ (YD (YQ Xfk (YG XaK Xx)) (YC XgT (YI Xer Xmx))) (Yy (YO (Yd (Ye Xw0 (Yc Xa (Ya (Yb XsE XM) XaP)))) (YH Xdy Xgx)) (YF (Yw XqP (Yd (Ye Xw5 (Yc Xa (Yb Xn0 XM))))) (Yi Xb0 Xcc))))) (Yg (Ym (Yh (Yl XmX (Yj Xfr Xie)) (Ys Xll (Yf XqJ Xd0))) (Yz (Yo Xua (Yt (Yd (Ye Xtt (Yc Xa XfP))) Xan)) (Yv Xmv (Yk XaG (Yd (Ye (Yc Xa (Yb XdV XG)) (Yc Xa (Ya Xd7 XG)))))))) (Yu (Yr (Yx Xub (Yn (Yd (Yc Xa (Yb (Yb (Yb (Ya XiB Xk) Xq) XE) XK))) XeE)) (Yp Xc6 (Yq Xjm (Yd (Ye (Yc Xa (Ya XhJ Xa)) (Yc Xa (Yb XG XD))))))) (YK (YA (Yd (Yc Xa (Yb (Yb Xb9 XcZ) XD))) (YE (Yd (Ye (Yc Xa (Yb Xa (Ya (Yb XaJ XM) Xk))) (Yc Xa (Yb (Ya (Yb XaJ XM) Xk) XD)))) Xq9)) (YP (YL Xbj (Yd (Ye Xtx (Yau (Yc Xa (Yb (Yb (Yb (Yb (Ya Xq XM) Xw) Xo) Xp) Xs)) (Yc Xa (Ya (Ya (Ya (Ya (Yb XeJ XM) Xw) Xo) Xp) Xs)))))) (YN XaN (Yd (Yah (Ya (Ya (Yb (Ya (Yb (Yb (Ya (Ya (Yb (Yb Xky XjH) XeW) Xdd) XFn) Xfv) Xfe) (.mulL 31 Xo)) XyU) Xs) (.mulL 24 XR)) Xa)))))))))
-    (.d 21 (.d 36 (.d 22 0x2b5030368102382c300150a30b80e82839412062311441214489d0b45c01225489008a8d 0xb808c42eb517015c62b454944e02b689406b2120187a1e0232c2e0ae20583da80a82aba0a166341210068119e99008d8e) (.d 12 0x44623d8ad11138d4240242e500541106bd00c034142a824f3041e6072140a1680da100898f (.d 40 (.d 42 (.d 34 0x1490c00650281550180b00600a505016b0983981104f10481b91883761200b10f81cd0c97b91380e715a16100843f040c10 (.d 29 0x288c4bc45c05a2b4fd138028941c0442401d1210e09086c0e43402e172800a890838480182c20914f040a781c0f40c252047b5008a94 (.d 35 (.d 33 Zh 0x2118940142211382412160108130c0230a02106819050a904913040f103859022b9008a0e) 0x3c280b0c1402a11018604619048246214120f40e89139245c0906a64024b04090e))) 0xb428290c1402a170181c142b048246214122244e3c1510c5c0906884022d04090e) 0x20aa140602))) (.d 21 (.d 36 (.d 29 (.d 22 (.d 34 0x2541612a02a05685c1650509520b00d43c1d40884d50482023101b8480ea8646811381d62b05445a0808b902d008b90 0x26440c04b0585000a85420e07ac2e13082c0e0110582090a803a0508c40710d06c8240a843815086c9f91380e22b27e45c004895409008b93) (.d 34 0x2541612a02a05685c1650509520b00d43c0aa0884d50482023101b8480558646811381d62b05445a0808b902d008b90 0x3e10300982c0a00a826c2e0a10581c43c04c110784120a118809c341341227e44e4491700244af39008b0f)) 0x2223124d44e03689412c1200c21e0ec03a1d88701d90c812e1713002a08882c3310480a608014c0e0f28196ed008b90) (.d 34 (.d 41 0x31188188c029c56108293311385d090a604429a1900b0c2540545f41a9520b171051248248c41046207459008a91 0x739188109c56054414992e44e0ee612042604402c10f821343205610c00b002a06630980cd41415f1048521c1001610381ce40a8cc1008d11) (.d 12 0x591884fc564b9138348480181100943e00d0d00dc2e0400a80a41a510060074160d9048594101650381640a889008b11 (.d 42 (.d 29 0x1411880d91803291702471580aa1513f11380111281c0110ad80e8ad90e0ad90d80e10d01790b8ad80a8ad9070581048331030261022351008c13 (.d 35 (.d 33 Zh 0x68600ac081040c00c118368241903a072310381082509007c3e066190650e16489c0c85409a0d499008a90) (.d 40 Zi (.d 17 0x1b0c02a0220a90786c02a048118614160f90481c4620d61200b43e0a90018444e1181402885404506a5a402151040b11 (.d 41 0xb0a050c140a861195058704831888120b03a313861483170306a1009504080f 0x30c07c110fc1e64054910287823324161e82415188b4241f400aa89c40148ac2a0541aec804f9040991))))) (.d 35 0x370a07c30500a9204619051441661048246214122244e28150245c0906924023704090f (.d 40 Zi (.d 18 (.d 29 0x21188c11701d1587815221138700e8710e0710d82f0c1000a8630a0200907107091058090509904863040a103249008a13 (.d 17 0x10c281b86018088320f2002a0c0487105892090403a088c4281201219044380c80111138882a0a45c5480473040993 0x250a06430060881c1e400a83024390589412080e82462141201432090e034008913870541517184023d040913)) (.d 29 0x22311845c068ac2015222270604420074410e0821b0343405860800a85e1401024208384105892090dc102881959008994 0x88c4611701a2b080548889c18110801d104380a8640b0c100150bc28120484105892091dc102881959008992)))))))) (.d 47 (.d 32 0x2118881180111685d159a1138881002f0b9700a8e90700d0509504807040070386103379008a0f 0x4b40c0a10200c0401e80a88641c0350b804c2603d0f07241208118a2044e0691586b45c0121780841ac1d008b10) 0x3b0302f020c40a8c5070150b8070986b0481918979138291580516853170121780506a81008a0f)))
-    ⟨⟨⟨⟨⟨n,⟨w,c1⟩⟩,⟨a1,⟨G,V⟩⟩⟩,⟨⟨B,⟨d2,y⟩⟩,⟨b8,⟨a7,a9⟩⟩⟩⟩,⟨⟨⟨a2,⟨v,W⟩⟩,⟨L,⟨N,J⟩⟩⟩,⟨⟨U,⟨b1,D⟩⟩,⟨⟨S,P⟩,⟨a4,E⟩⟩⟩⟩⟩,⟨⟨⟨⟨d0,⟨c3,d6⟩⟩,⟨d1,⟨b9,b2⟩⟩⟩,⟨⟨c9,⟨I,c0⟩⟩,⟨b3,⟨a5,c5⟩⟩⟩⟩,⟨⟨⟨score62,⟨plusaug21,plusaug30⟩⟩,⟨plusaug77,⟨plusaug86,plusaug89⟩⟩⟩,⟨⟨pluscut10,⟨pluscut23,pluse63⟩⟩,⟨⟨plusnnI,pluspolar62⟩,⟨plussu,bad62⟩⟩⟩⟩⟩⟩
+private theorem aj {k l s a d o z i b yy R H T g e m π₀ xr yr uu zz:ℤ}
+ (d4:0<=b)
+ (n:0<= -i+e)
+ (a0:0<=1-e)
+ (w:0<=H)
+ (r:0<=1-i-H)
+ (c1:0<= -H+e)
+ (a1:0<=a)
+ (G:0<=a-z)
+ (V:0<=z)
+ (B:0<=1-z)
+ (d2:0<=m)
+ (b6:x6B o g m)
+ (y:0<=k+2*i-m)
+ (A:0<= -2*d+o)
+ (b8:0<=1+2*d-o)
+ (a7:x9r a d o i)
+ (b4:0<=g)
+ (a9:0<=yy)
+ (a2:x7Q g yy)
+ (v:0<= -l+2*s-o)
+ (W:0<=k+3*i+T)
+ (L:x7U R e π₀)
+ (N:x6X T π₀)
+ (J:bZN a i m π₀ e)
+ (U:xKC l i o g m)
+ (b1:bZm l i m)
+ (D:x7r a i R m)
+ (S:bZG s yy R T g)
+ (M:bZ7 a d o R g i e m)
+ (P:J4S k a R H l o g)
+ (a4:bZq k a R H xr)
+ (E:bZj k a R H xr)
+ (d0:bZl l a o R g yr)
+ (c3:bZh l a o R g yr)
+ (d6:x74 a o R T g uu)
+ (d1:x7y a o yy R g zz)
+ (b9:xvt uu zz yr)
+ (b2:x_m k l s a d o z i H)
+ (c9:J6P k l s a d o z i b yy R H)
+ (I:J8Z R T)
+ (c0:bZH i)
+ (b3:J5h yr)
+ (a5:bZH d)
+ (c8:J8R k b xr)
+ (c5:J86 k z xr)
+ (aH:J6s k l s a d o z i b H R)
+ (aF:J72 k l a d o z i b R H)
+ (ubc:bZC a e i m k z)
+ (ucp:J4t e o d g)
+ (ujY:0<=a+R+zz-o-g-yy)
+ (aJ:0<=1-i)
+ (ubd:0<= -b)
+ (uxA:bZn R)
+ (ueN:bZn m)
+ (ujx:bZn s)
+ (ujn:J5Q a z)
+ (ucA:J9j xr)
+ (udU:J97 g xr)
+ (aI:J9w yy g zz)
+ (aD:J6X k l s a d o z i b R H)
+ (plusnnI:0<=i)
+ (aC:bZM o g m i a R)
+ (plussu:0<=s)
+ (aG:8*k-1*l-8*s+3*a+9*d-4*o-5*z+31*i-17*b+2*R+24*H<0):False:=by
+ obtain udU|udU:=udU
+ ·exact ai d4 n a0 w r c1 a1 G V B d2 b6 y A b8 a7 b4 a9 a2 v W L N J U b1 D S M a4 E d0 c3 d6 d1 b9 b2 c9 I c0 b3 a5 c8 c5 aH aF ubc ucp ujY aJ ubd uxA ueN ujx ujn ucA udU aI aD plusnnI aC plussu aG
+ ·exact ProximityPrize.SubmissionBinaryLower.IntSum67.sumFalse
+    (ebV k l s a d o z i b yy R H T g e m π₀ xr yr uu zz)
+   jFr
+    (bKB (n75 [")MuIgjK{HQsBpwH|=Ol3","jPt?92x8Zjz3r+J;Skra","two||,n*a]KDRNSY2k45","J..e3[_`f=;c`)@CydA(","=y[3dm~6g17o6=t`2vIT","[2d$HP=,%ltbWw5\\+Zp3","*hCY^|%}VWxe+<'ZmXWG","4wf(ikanXnksgj]KQCH=","DJ,jNo(E]aX=u/>@4H)O","ObfU.'}0dat8OYNGZprp","X^7p*tRgUYm>b|},w]LB","Uad[Lp7^87;=W\\,h7E;v","o7lz{R}.HMY3\\ORn?^UN","VeY6u^9gwKjG|fH$)1d@","{^%C3sRW0P+JjMp+}ffs","8oXvk*ENgQAn|I]/@}gY","q1Oi`rM|%W+NU2St$/*X","CaU@<=<9D|N`%?K6~Dd#","E.3Kc[~1X9evJ{lJ3jp2","Q)C|}e+WH6Z<F'RC/,8D","JA?@G<qZ2~jTgZ)i0@Kr","X}1b)YJa&&*XV%=DoU5r","xH>N(nE#8w8o]j8iG0fT","L)D%(T6/Rl;KzNaaHI~@","h,zy)(n_N7>nA{0Nx2X;","NPb^h>HcO/i*)XhyhX>5","uD5o2y?9_rfLSbBnMIL^","86FoLF1.1yE,(d=u|V|=","WF?JlR}iKwmJPc.=lY9R","'mkpdn#HzO^NXvcoVGW=","KVzVwtq4RDqw`T3u^mA3","Zzk'gu$ldT'3w,E)PB{~","S?t1>u7mQMw;%pfC,C4=","0ja_31:Dza'x/PI|ac&I","KPcRq$/$Q(C6AzMe*vfv","5Sql|85^(NBy@zR#TJts","HaIzC({,%M2{/F3a51T2","F71H6YJp.0g5/A8/{EQ9","*I8'YI7Ts?qJTyJG~gs7","g4p9X6+6Rgj,NWGU/@pr",">%3r%ANh3BJ`H>Ht[a(|","O5F?ME@&g3Z]T*dk1mCs","VwL>zmC(Fpp4(>eV$<9#","&J]AkP;M~vrsMz''t]I}","h#Zsop:%+prAFq|~[UF4","ou6KmjIaofUFZ3wt[]v<","E`8z^~(:$xJ(Y>qOfEN}","OfVa_)\\<y)O)(h`}yvFM","~Xva^ZSWK/AzBNKkdP|9","Sgda35?D/m)Eefhkl22z","r;jR,T*Q9E:I@nG28+[{","6pMeV>`qvV;iRmN)Hez#","sA{hSFk`I}kG4=[.^<K\\","r=#BxC?]7}O~h.*GUw0}","8((LC'z*)&W1Vxktw>|:",",#?(U?6_dyT{_IBK0ZZ<","\\25q@U|HsS+Nw[D/C(o|",",,h[gKHtD8b$wq(O5Obk","Jo{1B[sAZNdFrixt=`3J",";tK=m/FryiJZ]nWeS#u~","IF$1p,r$%z$+20fq[sUa","N`&}8tHBeu&bRcXR#.|Z","iKKiE}`"]))
+    ⟨⟨⟨⟨⟨n,⟨w,c1⟩⟩,⟨a1,⟨G,V⟩⟩⟩,⟨⟨B,⟨d2,y⟩⟩,⟨b8,⟨a7,a9⟩⟩⟩⟩,⟨⟨⟨a2,⟨v,W⟩⟩,⟨L,⟨N,J⟩⟩⟩,⟨⟨U,⟨b1,D⟩⟩,⟨⟨S,P⟩,⟨a4,E⟩⟩⟩⟩⟩,⟨⟨⟨⟨d0,⟨c3,d6⟩⟩,⟨d1,⟨b9,b2⟩⟩⟩,⟨⟨c9,⟨I,c0⟩⟩,⟨b3,⟨a5,c5⟩⟩⟩⟩,⟨⟨⟨aF,⟨ujY,ubd⟩⟩,⟨ujx,⟨ujn,ucA⟩⟩⟩,⟨⟨udU,⟨aI,aD⟩⟩,⟨⟨plusnnI,aC⟩,⟨plussu,aG⟩⟩⟩⟩⟩⟩
     (by decide +kernel)
-
+private def bKC:=tree85 jP (fun i=>[v1H,wwN].getD i v1H) (fun i=>[(wIm),(wC),(wI6),(waw),(wD8),(wFG),(wEf),(wBl),(wXb),(wF0),(wVA),(wI3),(wFi),(wBx),(wK8),((fun t=>jD (t%268435456) (t >>> 28))),(wNY),(wQi),(wJs),(wH1),(wLS),(wD7),(wDO),(wEO),(wDN),(wB4),(wBb),(wJD)].getD i (wIm)) (wIm) 6 1 5
 set_option maxHeartbeats 14000000 in
-private theorem tree68eight_part2 {k l s a d o z i b yy R H T g e m π₀ xr yr zz:ℤ}
- (d4:0≤ b)
- (n:0≤ -i+e)
- (a0:0≤ 1-e)
- (w:0≤ H)
- (r:0≤ 1-i-H)
- (c1:0≤ -H+e)
- (a1:0≤ a)
- (G:0≤ a-z)
- (V:0≤ z)
- (B:0≤ 1-z)
- (d2:0≤ m)
- (b6:0≤ 2*o+4*g-m)
- (A:0≤ -2*d+o)
- (b8:0≤ 1+2*d-o)
- (a7:0≤ -a-2*d+3*o+i)
- (b4:0≤ g)
- (a9:0≤ yy)
- (a2:0≤ -g∨0≤ -yy)
- (v:0≤ -l+2*s-o)
- (W:0≤ k+3*i+T)
- (L:0≤ 1+4*R-e+π₀)
- (N:0≤ 1+4*T+π₀)
- (J:0≤ a+3*i+2*m-π₀∨0≤ 4*i-e+4*m-π₀)
- (b1:0≤ -2*l+4*i+3*m)
- (D:0≤ 2*a+2*i+4*R+m)
- (S:0≤ -s∨0≤ -s-yy-R∨0≤ -s-T-g)
- (M:0≤ a+d-o+R+g)
- (a4:0≤ -k+2*a+4*R-4*H+2*xr)
- (E:0≤ k-2*a-4*R+4*H-2*xr)
- (d0:0≤ l+2*a-o+4*R-2*g+2*yr)
- (d1:0≤ -a+o+yy-R+g-zz)
- (b2:0≤ 9*k-l-10*s+2*a+4*d-o-3*z+31*i+3*H)
- (I:0≤ -R+T∨0≤ -8+R-T)
- (b3:0≤ -yr)
- (a5:0≤ -d∨0≤ -1+d)
- (c8:0≤ -2*k-4*b+2*xr∨0≤ -4+2*k+4*b-2*xr)
- (c5:0≤ -4+k+2*z-xr∨0≤ -k-2*z+xr)
- (old62:0≤ 7*k-l-7*s+2*a+3*d-o-z+23*i-8*b+H+R)
- (score62:0≤ 10*k-6*l+3*a+4*d-6*o-11*z+49*i-21*b+2*R+9*H)
- (plusadv12:0≤ a+e-i-m∨0≤ -m∨0≤ (k+2*i-m+z+e-i)-2∨0≤ 0-(k+2*i-m+z+e-i))
- (plusaug2:0≤ -e∨0≤ -o+2*d∨0≤ g-1)
- (plusaug21:0≤ a+R+zz-o-g-yy)
- (plusaug26:0≤ 1-i)
- (plusaug29:0≤ 1-b)
- (plusaug30:0≤ i-1)
- (plusaug35:0≤ -m∨0≤ k+2*i-m-b)
- (plusaug65:0≤ -(m)+(0)∨0≤ (m)-(1))
- (plusaug77:0≤ -(s)+(0)∨0≤ (s)-(1))
- (plusaug86:0≤ -(a-z)+(0)∨0≤ (a-z)-(2))
- (plusaug89:0≤ -(xr)+(0)∨0≤ (xr)-(4))
- (pluscut1:0≤ (-3)-(R)∨0≤ (R)-(-2))
- (pluscut10:0≤ (0)-(4*g-1*xr))
- (pluscut23:0≤ (0)-(2*yy-2*g+zz)∨0≤ (2*yy-2*g+zz)-(4))
- (pluse63:0≤ 4*k-2*l-s+a+d-o-4*z+17*i-8*b+R+4*H)
- (pluspolar62:0≤ 2*o+4*g-3*m∨0≤ o+2*g-m-i-a-2*R∧0≤ -o-2*g+m+i+a+2*R)
- (bad62:8*k-1*l-8*s+3*a+9*d-4*o-5*z+31*i-17*b+2*R+24*H<0) : False:=by
- exact FastSum72.sumFalse
-  (ProximityPrize.SubmissionBinaryLower.ContextRows67.YcC k l s a d o z i b yy R H T g e m π₀ xr yr zz)
-  (open ProximityPrize.SubmissionBinaryLower.ContextRows67 in (Yh (YG (YR (Y0 (Yad row68_27 (Y9 row68_133 row68_140)) (Y4 (Y7 row68_7 row68_9) (Y1 row68_230 row68_8))) (YX (YW row68_4 (YT row68_18 row68_5)) (YM (YY row68_65 row68_157) (YQ row68_2 row68_3)))) (Yy (YI (YD row68_33 (YC row68_166 row68_0)) (YO (YJ row68_348 row68_35) (YH row68_1 row68_211))) (Yi (Yw row68_288 (YF row68_188 row68_158)) (Yl (YB row68_195 row68_239) (Yj row68_719 row68_143))))) (Yq (Yv (Ym (Ys row68_132 (Yf row68_212 row68_580)) (Yt (Yo row68_86 row68_263) (Yz row68_472 row68_55))) (Yx (Yk row68_290 (Yg row68_241 row68_268)) (Yr (Yn row68_429 row68_323) (Yp row68_330 (Yd (Yc Xa (Yb (Yb (Yb (Ya XiB Xg) Xq) XE) XK))))))) (YN (YE (Yu row68_12 (YA row68_16 row68_235)) (YL (YK row68_501 row68_499) (YP row68_78 row68_252))) (YV (YS row68_366 (YU row68_720 row68_500)) (Y2 (YZ (Yd (Ye (Yc Xa (Yb Xa (Ya (Yb XaJ XM) Xg))) (Yc Xa (Yb (Ya (Yb XaJ XM) Xg) XD)))) row68_365) (Y3 row68_329 row68_432)))))))
-  (.d 25 0x52091043810868c80c8f2214c41e2582c1506812370f43a258288915a722c204662081045090990 (.d 40 0x300a143160603 (.d 47 0x520910438108687910a620f12c160a834091b87a1d12c14448ad39161902f204662081045090990 (.d 25 (.d 40 (.d 48 0x2c12600c81c1c61080c4420d058246e190e83414221407c5409158c05e22180446a81018910 (.d 34 0xc108110c1c6140c542180706 (.d 35 0x2d91b83211a813d1986c11508281401b9128266118580110a411085210e83050e07980c8799080f310782410729f9018c10 (.d 50 (.d 45 (.d 36 0x91b892330d85a508b08915870240e4420e874090e0801904c2e2084159078220e0d41a4c824a1018991 0x91b892330d85a508b1211586828050481308c391083a1d0243820064130b882105641e08838a1018991) (.d 22 0x1e2090050e0770583bc284b01901f0712c8400841e0a2370ef008b90a08d4562ae2c1dc1686c0c802466052356d1018a92 (.d 36 0x88dc1b198902d4c458648ac561203e1b2803209058130a02212284203483c0d070aa0d3f412fc80c25008992 0x211b8351989016a6116389158a8140501207e1183d0d9400c8240b0250a02109141080d107819073f101849008a12))) 0x304123c01905d0d80c838784209220f0411b87708c4a050df22b589160680c849466042356f1018a8f)))) (.d 45 0x5048408700d40e160190650705884015c2e2d2210c90680c8dc2d43aad0281191580e8b04085a202330111a8a91 0x4f0e10e0642841c43a100330b8e48847841a0aa370e50e8028950e05033e2b0551604b0b4274660d235505018a91)) (.d 32 (.d 36 0x211b8111a82b1998d161a115886120881002f0d8f00c869099990780d070950696d04b79018a0f (.d 40 (.d 48 0x1304a6100f0d260c8d1085078905831b870e8905071503159a179818051aa1018810 (.d 35 (.d 49 (.d 34 0xc108110c1c6140c542180706 (.d 22 (.d 45 0xdd0e0e00b0e10a01b040030701110b81078391b86e118090e8e1008411289e140bb151c0168f2180dd19991018a12 0xd2370811a8128cc4805a2b22a0881403908c86044262210990e842870b0032120160910a84084d2041e012095b1018a92) (.d 45 0x810082c30a20329079402515205a8178709 0x2046e1d6188710605c8168254542a0140178480ae11803c365000c85c82c1410a80cc280810914041e0610730e4061a5008b12))) 0x108dc0a46a1b0310911501c08cbd4426802017b0e852870db03205a1314b0933083c5d41c3e20d031020a90) 0x846e06a332191620c8ac2a0500a02407e118580800f43628019091098108488441e0320e3f1018a8f)) 0x91b84d198091608915b7814014120fd109281007f0e8310e14c0c8250988709085070a9068a0f)) (.d 22 (.d 45 0x37048210e033038b81002e0b0190d02f0a8050b8210f8e907869068291baa91585f160681684119ae1018a11 0x191b85a332a85a3d8b0ef159102005c38780645e0b0be1506424ac83c6d068260b18c120b81de9018991) (.d 54 0xe37101b0e8ccc458ce2b161007870bc3478190c0b068548c260e123f07828347c12b2030d008892 (.d 39 (.d 45 Zj 0x241208100402c150d0442a380c8444217068246e090e82c0206138a4561b160805a091a8686ca1018912) (.d 39 0x368304d0e04e0758040380593d0d0e215180321683c0d1b8460513c028a09ca31589a2c26466560d803130992 (.d 45 Zj (.d 39 (.d 17 0x3048210040b090d050a8e0c860885108506831b830e85008b1589160816831a881b29018812 (.d 36 (.d 52 0x214120a058150a8a01904c36308402506812370b8480a80421148ca2b28458120b40b19840340b06c0484909018993 0x94121416150d05854a0321811050d84834146e1024050f05804a456662c1c16820d0306c0a1271018893) (.d 35 0xe70c1e61c0c02c30868310a980195f4040685c1f0587a0d0646e890906611b582702458038cd89020991 0x140b0421a0542a2806421010161b0541a048dc2e12044230d04e888ac9116006330706c04848e9018991))) 0x1c3000f0e0104341cf040084420150584641a0711b80443a37f0082044a37e13888458370168074669c9018b10)))))))))))
-  ⟨⟨⟨⟨⟨d4,⟨n,a0⟩⟩,⟨⟨w,r⟩,⟨c1,a1⟩⟩⟩,⟨⟨G,⟨V,B⟩⟩,⟨⟨d2,b6⟩,⟨A,b8⟩⟩⟩⟩,⟨⟨⟨a7,⟨b4,a9⟩⟩,⟨⟨a2,v⟩,⟨W,L⟩⟩⟩,⟨⟨N,⟨J,b1⟩⟩,⟨⟨D,S⟩,⟨M,a4⟩⟩⟩⟩⟩,⟨⟨⟨⟨E,⟨d0,d1⟩⟩,⟨⟨b2,I⟩,⟨b3,a5⟩⟩⟩,⟨⟨c8,⟨c5,old62⟩⟩,⟨⟨score62,plusadv12⟩,⟨plusaug2,plusaug21⟩⟩⟩⟩,⟨⟨⟨plusaug26,⟨plusaug29,plusaug30⟩⟩,⟨⟨plusaug35,plusaug65⟩,⟨plusaug77,plusaug86⟩⟩⟩,⟨⟨plusaug89,⟨pluscut1,pluscut10⟩⟩,⟨⟨pluscut23,pluse63⟩,⟨pluspolar62,bad62⟩⟩⟩⟩⟩⟩
+private theorem ak {k l s a d o z i b yy R H T g e m π₀ xr yr zz:ℤ}
+ (d4:0<=b)
+ (n:0<= -i+e)
+ (a0:0<=1-e)
+ (w:0<=H)
+ (r:0<=1-i-H)
+ (c1:0<= -H+e)
+ (a1:0<=a)
+ (G:0<=a-z)
+ (V:0<=z)
+ (B:0<=1-z)
+ (d2:0<=m)
+ (b6:x6B o g m)
+ (A:0<= -2*d+o)
+ (b8:0<=1+2*d-o)
+ (a7:x9r a d o i)
+ (b4:0<=g)
+ (a9:0<=yy)
+ (a2:x7Q g yy)
+ (v:0<= -l+2*s-o)
+ (W:0<=k+3*i+T)
+ (L:x7U R e π₀)
+ (N:x6X T π₀)
+ (J:bZN a i m π₀ e)
+ (b1:bZm l i m)
+ (D:x7r a i R m)
+ (S:bZG s yy R T g)
+ (M:0<=a+d-o+R+g)
+ (a4:bZq k a R H xr)
+ (E:bZj k a R H xr)
+ (d0:bZl l a o R g yr)
+ (d1:x7y a o yy R g zz)
+ (b2:x_m k l s a d o z i H)
+ (I:J8Z R T)
+ (b3:0<= -yr)
+ (a5:bZH d)
+ (c8:J8R k b xr)
+ (c5:J86 k z xr)
+ (aG:J6s k l s a d o z i b H R)
+ (aF:J72 k l a d o z i b R H)
+ (ubc:bZC a e i m k z)
+ (ucp:J4t e o d g)
+ (ujY:0<=a+R+zz-o-g-yy)
+ (aI:0<=1-i)
+ (ubn:0<=1-b)
+ (ubd:0<=i-1)
+ (ukV:J7g m k i b)
+ (ueN:bZn m)
+ (ujx:bZn s)
+ (ujn:J5Q a z)
+ (ucA:J9j xr)
+ (uch:Jad R)
+ (udU:0<=(0)-(4*g-1*xr))
+ (aJ:J9w yy g zz)
+ (aD:J6X k l s a d o z i b R H)
+ (aC:bZM o g m i a R)
+ (aH:8*k-1*l-8*s+3*a+9*d-4*o-5*z+31*i-17*b+2*R+24*H<0):False:=by
+ exact ProximityPrize.SubmissionBinaryLower.IntSum67.sumFalse
+  (ebU k l s a d o z i b yy R H T g e m π₀ xr yr zz)
+   jFs
+  (bKC (n75 ["&BZG@hD{;/s_LpnYlyQB","'wE:V$21=4pj.z^n4P$6","VR6d}Lt4KT2zA>i{BnVQ",".=9GF$K%t?e{7S57Pf:,","KwosLG}aBNSrKddU$x8e","w7*+#=F7<I8:^BYS(i98","#0LA2fqvo2xwKGCn5(L7","PD#9tdn=^`W#AtF.<f1f","TOWEN)y&*u3zk\\]Zbo+[","0(w/uvF\\xZIY/rq<u)e:","4ADY&DUF1FdojhjLx.SG","G_D*tv%zrbN@BnIQ4t~#","6<j0o`Qds{)ns.F:rzza",">fzAsD16:+YCd.X3cu'C","xO.5/_2VoSs*,[P443d^","i)*K4|R&l<sv$\\\\>n?`Z","^t,QIE}|v%DPW'Q9Gsl|","qKPD|nBn$hnU?+xnG(O8","RAN7hy=*;(H=%Q$zT/V]","=D3;:^f~q8y7r)t1$csI","m`W)u{X`d'M<(s?Z]J+I",";#TT$Ou=Rn&'A/)pHDo&",":qUH+0&fM^4oji'P5Ji;","%]/e<KoU^*C(_@w9X00H","}=\\'*PUfh=pEIMR)GH8b","$WwUQ_rU|2l7v<{`c{s8","4@)&(kM]OmA2<P/X7)O=","^&8\\c/#*jwgAM|#)({R7","<_6:=k8o[N|R@A3(g\\1y","<#s6FijKNo]xNOT12(qy","Jl2*2P3u0E)vP04Pd(@:","%M2;%+0EHSwe~jL&.:X$","EyR'l*QiG]#vlJu_M?]h","8?r|napSp;TYCQC@$t2@","}@o3{do0xd=o{Dr,8:.s","u&<hsxnNMF[98@_%z+JW","Mm^$`I2wAMRdoYyRJfsw","3/k=_nvl)lMeANd',aYY","2_WnL:9vW2<ADCU`tD*r","#hksu`Z(yjqK$A4ldkx/","?}5o@_^*3FD2ek_e5iC@","3G%c_Be#>u'rPI6:xVRD","SHg9D%%{lmX22]{%Z{#.","rdUtBmTzBf(G3vHk#(zV","H6l)pGmYsbw~0ZU}$4Y9","j|BaT7Y}^q0R5:9A)Imn","=\\4$|FE&~90|E:]5`q:e","Sb=Qv:*{iX[7(*9N]yVV","7bzPy$nkUpI'b)/vWrP0","RF.7#C(3dj@7l},EKJ6v","43LCpqZ*:4#H'6fr]&W_","Is]3]iREQ:|tu1BAEY>r","zv^kR,<hqf`oB$$T^bD|","^6}a_J&.97ZPcG^b@>=V","iUBpCj2[UQ=Prm}`6'(P","z&@\\#mwrAm_+eEh`n.uw",")O.n9X5g3`|*+F?zV<My","DWmmz=KuDmwIp<kd;ul|","Nnef|.Mt6+C@vKz^*m$\\","jTi);YTG0qQNM^iX,zVP",")HtF&h`yG#"]))
+  ⟨⟨⟨⟨⟨d4,⟨n,a0⟩⟩,⟨⟨w,r⟩,⟨c1,a1⟩⟩⟩,⟨⟨G,⟨V,B⟩⟩,⟨⟨d2,b6⟩,⟨A,b8⟩⟩⟩⟩,⟨⟨⟨a7,⟨b4,a9⟩⟩,⟨⟨a2,v⟩,⟨W,L⟩⟩⟩,⟨⟨N,⟨J,b1⟩⟩,⟨⟨D,S⟩,⟨M,a4⟩⟩⟩⟩⟩,⟨⟨⟨⟨E,⟨d0,d1⟩⟩,⟨⟨b2,I⟩,⟨b3,a5⟩⟩⟩,⟨⟨c8,⟨c5,aG⟩⟩,⟨⟨aF,ubc⟩,⟨ucp,ujY⟩⟩⟩⟩,⟨⟨⟨aI,⟨ubn,ubd⟩⟩,⟨⟨ukV,ueN⟩,⟨ujx,ujn⟩⟩⟩,⟨⟨ucA,⟨uch,udU⟩⟩,⟨⟨aJ,aD⟩,⟨aC,aH⟩⟩⟩⟩⟩⟩
+  (by decide +kernel)
+private def al:=tree85 jP (fun i=>[v1I,wwO,wwP,wwQ,wwR,wwS,wwT,wwU].getD i v1I) (fun i=>[(wC),(wFx),((fun t=>jD (t%268435456) (t >>> 28))),(wNM),(wQd),(wWx),(wTJ),(wCb),(wJu),(wHa),(wCU),(wB5),(wPB),(wD9),(wJB),(wRr),(wEg),(wQr),(wU8),(wHS),(wBu),(wFy),(wLk),(wXA),(wFA)].getD i (wC)) (wC) 6 3 5
+set_option maxHeartbeats 14000000 in
+private theorem am {k l s a d o z i b yy R H T g e m π₀ xr yr:ℤ}
+ (d4:0<=b)
+ (n:0<= -i+e)
+ (w:0<=H)
+ (r:0<=1-i-H)
+ (c1:0<= -H+e)
+ (a1:0<=a)
+ (G:0<=a-z)
+ (V:0<=z)
+ (B:0<=1-z)
+ (d2:0<=m)
+ (b6:x6B o g m)
+ (y:0<=k+2*i-m)
+ (A:0<= -2*d+o)
+ (b8:0<=1+2*d-o)
+ (a7:x9r a d o i)
+ (b4:0<=g)
+ (a9:0<=yy)
+ (v:0<= -l+2*s-o)
+ (W:0<=k+3*i+T)
+ (L:x7U R e π₀)
+ (N:x6X T π₀)
+ (J:bZN a i m π₀ e)
+ (D:x7r a i R m)
+ (a3:bZu b a k R)
+ (S:bZG s yy R T g)
+ (M:0<=a+d-o+R+g)
+ (a4:bZq k a R H xr)
+ (E:bZj k a R H xr)
+ (c3:bZh l a o R g yr)
+ (b2:x_m k l s a d o z i H)
+ (c9:J6P k l s a d o z i b yy R H)
+ (I:J8Z R T)
+ (b3:0<= -4+yr)
+ (c8:J8R k b xr)
+ (c5:J86 k z xr)
+ (aD:J6s k l s a d o z i b H R)
+ (ucr:bZR e g o d)
+ (ucp:J4t e o d g)
+ (aG:0<=1-i)
+ (ubn:0<=1-b)
+ (ubd:0<=i-1)
+ (ukV:J7g m k i b)
+ (ueN:bZn m)
+ (ujx:bZn s)
+ (ujn:J5Q a z)
+ (ucA:J9j xr)
+ (udU:0<=(0)-(4*g-1*xr))
+ (aC:bZM o g m i a R)
+ (aF:8*k-1*l-8*s+3*a+9*d-4*o-5*z+31*i-17*b+2*R+24*H<0):False:=by
+ exact ProximityPrize.SubmissionBinaryLower.IntSum67.sumFalse
+  (ebT k l s a d o z i b yy R H T g e m π₀ xr yr)
+   jFt
+  (jP 37 (wC 0xc0284ac50) (jP 36 (wC 0xc02848c50) (jP 24 (al (n75 ["%Hj@Aqs[waEe]eX|_07","]^.*u5^j:Hp=a{M}5HK","3qsHUJ:UZkNR*G,+NmK","E^yPA$uICX)8auNdPgA","Cn'pP|%+T%c9JEU%(8X","aZcs%6}KxRg#2f_ca\\*","Xq)_m<F@NoW&{`FxF%)","_A}:DrFTHgeLDayR[L{","xl<}tmID)VPO[uLMkpQ",".13lE=o)Fr;9UW2pgE*","E:q3;O1/Hc.En@]h,a7","TBya\\g,rT,IdEN]}Xdu"])) (al (n75 ["OU+MX6ebsE2#%wbhW,z|","<8Kl2,@/J+B[Z5`b+:>8","/GJbXcSBHF|n*=fboq{}","2,Chs)dm<>u_Ce>ml@k2","[$5@Y;E8azCk?(9hUW|O","d]w_lx;6)sP[PrRGHt\\U","h+E5S_<V(mb\\>qMV7|WH","qZu_\\BlHeO=0o\\Jqm@rX","r)8?SnK`?%dLpub;|kPO","sNj/sSZE_.T\\pEvy(:.)",")V$;PV$('D@?~)%h{D0%","0snMzyo1egW\\rqx}MG3(","C[/LbV?{7GF]^Ksq)B`e","0Mf\\E^E|y+B<%Hm5%+;~","C]m<vZqh)16Ys5njOlgx","qvNuH9=e?+1$>xcPN+c5","0B:'WVLx(kn24TM}v<>l","G\\L&^>hnw`V@qD;7)%aQ","vZ'1EI4qlr+0rYkoe0#y","/v:s*7B2@Hl<pg<Qv)t]","G$hW3mVJ?dXkE&TWq[D1",",c3YJt|%>]0jjhb*0u;q",";c+}*lRIIA[J4@;Q_;,z","vlr(.<?p&pDm=ylu5x+9","y4my{[wB#47'*1FX*79=","bGG.164p?.pj_{f.2ME{","~rf6M4+A~Kv~.><^sy:0","MP|t:FE.Sj>t|[ZQO1|}","B|8|$tZXA}S)7TeA,d49","lf>[2s(rcoNnGP9K[P5o","=fKa99EVQ~KAbO,i%J1(","F@.mD&qanm8V|tW+yO'f","w0%8R=s}amZC|rJ<u:C@","Uzvyg;\\FF?K8)=a(9<[I","1jx#*D0MtGouco}z,<Xz","MWB*2<mT#%UkQ.tqDbJq","g|lO*mpmTtnhD2qL7$~R","UmSa+'+6$Gq_6*,wFN%>","^j8rh/CZHIhN/ySbG5A,","=j7SnK5b}90d0jTRM+%v",">*NkwLuu2h+=7gBV0F@e","4v|%`z,]~<BJ|x~>X[;f","D{QcZs}#m*z*yKyN8zR,","WL2x>+o18wTA0Gm5}H%:","&%W.I92^)uM^)8s0FC}K","axX_s^^Z'xX;2z41Tl=G","vC<^I+3sa(tr=n$.EK7{","2[V.UAWU>8F;8>+#`D1H","RE{*K[@oL,y;@U=acCYP","41,pHGwia$G(FS;q?Qk1","{snhE};AINF#a&5#B.G$","GZV3.#LVCE.@Xi.LLjPZ","1aZGXv\\s*Xt}8}3h.IeZ","&7<`(O,6|8la@Cq3=O^w","g+?q>dD^3S&.*kJhCBip","6K`5CPH7OX0t8<1qEAG`","jxC`g+Q4QiR'<?S]hnHT","4L]#1TU;<yQA'ya|fh6s","2:ZQfoH>Y^kp<j^T9mZ/","C<_n@uC~+*Vh8M%6=;Xm","_`Pp&aBX0</?8y%$W,,&","W:g0q3w21v%AvmMhtV.(","wwO<G1VZC]15SW8|D3`r","LPEWl7ua*bRrpn=z8yCP","(F/tO7A[.W2nW1Y{`i@W","|sgyQB#UOVYs}mYi14PL","tQk7*3G0=<3|QWtDkKA{","Wt8erx2^|t]+]TMn&FX2","liaC~]\\5"])))))
+  ⟨⟨⟨⟨⟨d4,⟨n,w⟩⟩,⟨r,⟨c1,a1⟩⟩⟩,⟨⟨G,⟨V,B⟩⟩,⟨d2,⟨b6,y⟩⟩⟩⟩,⟨⟨⟨A,⟨b8,a7⟩⟩,⟨b4,⟨a9,v⟩⟩⟩,⟨⟨W,⟨L,N⟩⟩,⟨J,⟨D,a3⟩⟩⟩⟩⟩,⟨⟨⟨⟨S,⟨M,a4⟩⟩,⟨E,⟨c3,b2⟩⟩⟩,⟨⟨c9,⟨I,b3⟩⟩,⟨c8,⟨c5,aD⟩⟩⟩⟩,⟨⟨⟨ucr,⟨ucp,aG⟩⟩,⟨ubn,⟨ubd,ukV⟩⟩⟩,⟨⟨ueN,⟨ujx,ujn⟩⟩,⟨⟨ucA,udU⟩,⟨aC,aF⟩⟩⟩⟩⟩⟩
   (by decide +kernel)
 set_option maxHeartbeats 14000000 in
-private theorem tree68eight_part3 {k l s a d o z i b yy R H T g e m π₀ xr yr:ℤ}
- (d4:0≤ b)
- (n:0≤ -i+e)
- (w:0≤ H)
- (r:0≤ 1-i-H)
- (c1:0≤ -H+e)
- (a1:0≤ a)
- (G:0≤ a-z)
- (V:0≤ z)
- (B:0≤ 1-z)
- (d2:0≤ m)
- (b6:0≤ 2*o+4*g-m)
- (y:0≤ k+2*i-m)
- (A:0≤ -2*d+o)
- (b8:0≤ 1+2*d-o)
- (a7:0≤ -a-2*d+3*o+i)
- (b4:0≤ g)
- (a9:0≤ yy)
- (v:0≤ -l+2*s-o)
- (W:0≤ k+3*i+T)
- (L:0≤ 1+4*R-e+π₀)
- (N:0≤ 1+4*T+π₀)
- (J:0≤ a+3*i+2*m-π₀∨0≤ 4*i-e+4*m-π₀)
- (D:0≤ 2*a+2*i+4*R+m)
- (a3:0≤ -b∨0≤ -a∨0≤ -2+a∨0≤ 1+k∨0≤ R)
- (S:0≤ -s∨0≤ -s-yy-R∨0≤ -s-T-g)
- (M:0≤ a+d-o+R+g)
- (a4:0≤ -k+2*a+4*R-4*H+2*xr)
- (E:0≤ k-2*a-4*R+4*H-2*xr)
- (c3:0≤ -l-2*a+o-4*R+2*g-2*yr)
- (b2:0≤ 9*k-l-10*s+2*a+4*d-o-3*z+31*i+3*H)
- (c9:0≤ 17*k-l-20*s+5*a+10*d-3*o-3*z+56*i-8*b+yy+2*R+4*H)
- (I:0≤ -R+T∨0≤ -8+R-T)
- (b3:0≤ -4+yr)
- (c8:0≤ -2*k-4*b+2*xr∨0≤ -4+2*k+4*b-2*xr)
- (c5:0≤ -4+k+2*z-xr∨0≤ -k-2*z+xr)
- (old62:0≤ 7*k-l-7*s+2*a+3*d-o-z+23*i-8*b+H+R)
- (plusaug0:0≤ -e∨0≤ -g∨0≤ o-2*d-1)
- (plusaug2:0≤ -e∨0≤ -o+2*d∨0≤ g-1)
- (plusaug26:0≤ 1-i)
- (plusaug29:0≤ 1-b)
- (plusaug30:0≤ i-1)
- (plusaug35:0≤ -m∨0≤ k+2*i-m-b)
- (plusaug65:0≤ -(m)+(0)∨0≤ (m)-(1))
- (plusaug77:0≤ -(s)+(0)∨0≤ (s)-(1))
- (plusaug86:0≤ -(a-z)+(0)∨0≤ (a-z)-(2))
- (plusaug89:0≤ -(xr)+(0)∨0≤ (xr)-(4))
- (pluscut10:0≤ (0)-(4*g-1*xr))
- (pluspolar62:0≤ 2*o+4*g-3*m∨0≤ o+2*g-m-i-a-2*R∧0≤ -o-2*g+m+i+a+2*R)
- (bad62:8*k-1*l-8*s+3*a+9*d-4*o-5*z+31*i-17*b+2*R+24*H<0) : False:=by
- exact FastSum72.sumFalse
-  (ProximityPrize.SubmissionBinaryLower.ContextRows67.YcD k l s a d o z i b yy R H T g e m π₀ xr yr)
-  (open ProximityPrize.SubmissionBinaryLower.ContextRows67 in (Yi (YM (Y1 (Y0 (Yad row68_27 (Y9 row68_133 row68_7)) (Y7 row68_9 (Y4 row68_230 row68_8))) (YT (YR row68_4 (YW row68_18 row68_5)) (YX row68_65 (YY row68_157 row68_141)))) (YJ (YD (YQ row68_2 (YG row68_3 row68_33)) (YC row68_166 (YI row68_0 row68_35))) (Yy (YO row68_1 (YH row68_211 row68_288)) (Yw row68_188 (YF row68_195 row68_85))))) (Yk (Yf (Yj (YB row68_239 (Yl row68_719 row68_143)) (Yh row68_132 (Ys row68_240 row68_86))) (Yt (Ym row68_312 (Yo row68_263 (Yd (Yc Xa XlX)))) (Yz row68_290 (Yv row68_241 row68_268)))) (Yq (Yn (Yg row68_502 (Yx row68_330 row68_12)) (Yr row68_16 (Yp row68_235 row68_501))) (YE (Yu row68_499 (YA row68_78 row68_252)) (YL (YK row68_366 row68_500) (YP row68_329 row68_432)))))))
-  (.d 37 0x300a12b140603 (.d 36 0x300a123140603 (.d 24 (.d 23 0x22300945c708a021100221c04c3620864800c2201706c2c148346f0581a0a184122882139010990 (.d 23 0x22303045cbe8a1111384220044383086d790c900183b02e0d85875060420b16c143082451030990 (.d 23 (.d 44 0x30420ba160603 (.d 21 0xc8c059170dc2c4b450cc89c31100321c0b4360c864c00c0941512c268c83c610692a0b02c10c88084b008992 0x2918031170c8161f5142a913851100290e0190d8290c9400c0080b84a0a84b09849078a10692905b6101095008a12)) (.d 23 0x22300945cd08a1111384220044380986c410c900181802e0d858290681e0b034142882139010990 0x2460611736450891384440090e0c436610c90030900bae41e0d0604416170509c1229030910)))) (.d 24 (.d 23 0xf918004a2e12645002c8800690f005a1c004c3601c8640680c1a7017024c2c03284423906818e0b00d4121d0821559010b91 (.d 23 0xb506076162043628819f90c900185b02e4084021100f60a04460088704104a22277f450808b881018991 (.d 23 (.d 44 0x30420ba160603 (.d 31 (.d 21 (.d 34 Zk (.d 33 (.d 41 Zl (.d 47 0xa90409d0d9100a911098d10c9800c181080611007106831180310e0621091100861141a814848160751702817a11010a13 0x6f040210b0490d8a00a8a1099400c00b0714108051100bf06829180290e048108a100817141881485a1602817ea1010a13)) Zm)) (.d 33 (.d 42 0x950d89a0a89b098090c8e9038090ea6907841068191804610935008111187d13268151381609d17039018a11 (.d 41 0x214a150602 (.d 47 0x6441028a160cd0d83c0541e426142192800c140840284402320d05118028870268421e201069141740a41945c0282f451010a93 0x7ac10342160d90d850054284267801801f071e08403c4404760d0791803c87036042282010431424c0a41b8580f02ffe1010a93))) Zn)) Zo)) (.d 23 (.d 33 (.d 34 0x241041108429000704 (.d 45 (.d 21 0x91801c5c6a16a0450141108842111002438070d02432400c1d82e140a8542641080841a2905b640415008913 0x2460038b87e1692a28050441108411100121c0443404864400c100170282a0584c41080420d0a4168080815008993) (.d 44 0xb9041d42c610da4432800c204202110084141118044381a10aa44e61141a05840169345c55058911 (.d 31 (.d 21 (.d 41 Zl 0x511803d1707816ac814821140a2108a1100510e0fd0d8510ca800c1390b0c80a8c909a81081410699104391010c9008a13) (.d 41 0xc51801cc5c96616a4a85246d142e944e02d1184c4400990e13b4360990c93b0306330b02f82a0bf0993b4202e5068ea41017d020b13 0x291801f1700a16978148251404c10851100290e0610d8290c9400c0b10b0320a83309941080a1068c90424101065008a13)) Zo)))) (.d 21 (.d 34 Zk Zm) Zn)) 0x9181845cd9142244e111002438310d98432400c3402e41082e41e0d0604416170509c1229030911)))) (.d 31 (.d 23 0x51180088b878450142200080f82887002436272192800c2a805c0d42c4f2120cd0681d82801c1232208761010a91 (.d 23 0x11181011721d1411113821100800f8110e0810da390c8800c18c0b82b0b0d50608b050610485103081018a11 (.d 34 0x18c00c5c422823138508814400c1f030e028680c3220180b090983c241a3e0841010890 (.d 33 (.d 23 (.d 44 0x30420ba160603 (.d 21 (.d 41 0x11436270544f0981219100301981c4109022204e41e1083409180121c088422780415131382916858228b851018993 0xe4600362e064160f00a44a4503b22705a110388807003e0721c03b0d81c864700301e0150f1098c083c3841a8b2020f1008a93) (.d 41 0x91808117168148851408913811100400f8090e0410d8090c8400c0a00b85a0a85b09a29078210682904041018b5008a13 Zp))) (.d 23 (.d 45 0x12301905a408a02210822200603e04870110d01219100303605c29090520f0841a1482101010990 (.d 41 0x9180e05a2e148c450891383440200f81c381d0d910302f0b0942403088e41e25068a41051010911 (.d 21 0x88c024168dc29274505189c21101001f044380986c390c900180f02a1e84c2d068160a144109c8083d008992 0x9180205a3c14914504d1384440400f82438050d82432400c0542c0a0a82c2629078841a29042c40415008913))) 0x75060ee86c6040c712192100c1088495e02e102200d3050288c0104382682115f0480888c3e4502a22e08d058a91)) 0x12300245c408a10113828220784208880180f8121c0443404864400c052121241e1083501010990)))) (.d 21 0x88c025170c2284444e10880700f8221c04c361c864800c078150f4284883c2d068de0b02c142882139010992 (.d 44 (.d 47 0x16e4183c382055f0d8f841f0d202a9218643490a0c201802cc240c2880bbb078186300d2408061870ce3139092280ef05855e8b8460178b93 (.d 36 0x149060f1040410d85a0a84b09ad90c8110a0400c01110009180090e0a500b7812089139dd140c8160811716817841018a13 0x14d0400b0b0810d8200aa390c8210a0800c0211008b05011180110e021008d412111139fd140fc1610117081018a12)) (.d 41 0xa7180815170a2e1616c81489b713802b1180f91012be0f807d0e040b0d807d0c840a0c05b20a85b30a22e707826f06871b0380c30185b3008c13 (.d 33 Zp 0x88c004160ec29294506189c0a10842200443805868390c900180802a108502d068160a13410d480821008992)))))))))
-  ⟨⟨⟨⟨⟨d4,⟨n,w⟩⟩,⟨r,⟨c1,a1⟩⟩⟩,⟨⟨G,⟨V,B⟩⟩,⟨d2,⟨b6,y⟩⟩⟩⟩,⟨⟨⟨A,⟨b8,a7⟩⟩,⟨b4,⟨a9,v⟩⟩⟩,⟨⟨W,⟨L,N⟩⟩,⟨J,⟨D,a3⟩⟩⟩⟩⟩,⟨⟨⟨⟨S,⟨M,a4⟩⟩,⟨E,⟨c3,b2⟩⟩⟩,⟨⟨c9,⟨I,b3⟩⟩,⟨c8,⟨c5,old62⟩⟩⟩⟩,⟨⟨⟨plusaug0,⟨plusaug2,plusaug26⟩⟩,⟨plusaug29,⟨plusaug30,plusaug35⟩⟩⟩,⟨⟨plusaug65,⟨plusaug77,plusaug86⟩⟩,⟨⟨plusaug89,pluscut10⟩,⟨pluspolar62,bad62⟩⟩⟩⟩⟩⟩
+private theorem ao {k l s a d o z i b yy R H T g e m π₀ xr yr zz:ℤ}
+ (d4:0<=b)
+ (n:0<= -i+e)
+ (a0:0<=1-e)
+ (w:0<=H)
+ (r:0<=1-i-H)
+ (c1:0<= -H+e)
+ (a1:0<=a)
+ (G:0<=a-z)
+ (V:0<=z)
+ (B:0<=1-z)
+ (d2:0<=m)
+ (b6:x6B o g m)
+ (y:0<=k+2*i-m)
+ (A:0<= -2*d+o)
+ (b8:0<=1+2*d-o)
+ (a7:x9r a d o i)
+ (b4:0<=g)
+ (a9:0<=yy)
+ (a2:x7Q g yy)
+ (v:0<= -l+2*s-o)
+ (W:0<=k+3*i+T)
+ (L:x7U R e π₀)
+ (N:x6X T π₀)
+ (J:bZN a i m π₀ e)
+ (b1:bZm l i m)
+ (D:x7r a i R m)
+ (a3:bZu b a k R)
+ (S:bZG s yy R T g)
+ (M:0<=a+d-o+R+g)
+ (a4:bZq k a R H xr)
+ (E:bZj k a R H xr)
+ (d0:bZl l a o R g yr)
+ (c3:bZh l a o R g yr)
+ (d1:x7y a o yy R g zz)
+ (b2:x_m k l s a d o z i H)
+ (c9:J6P k l s a d o z i b yy R H)
+ (I:J8Z R T)
+ (b3:J5h yr)
+ (a5:bZH d)
+ (c8:J8R k b xr)
+ (c5:J86 k z xr)
+ (aD:J6s k l s a d o z i b H R)
+ (aH:J72 k l a d o z i b R H)
+ (ubc:bZC a e i m k z)
+ (ucr:bZR e g o d)
+ (ucp:J4t e o d g)
+ (ujY:0<=a+R+zz-o-g-yy)
+ (aI:0<=1-i)
+ (ubn:0<=1-b)
+ (ubd:0<=i-1)
+ (ukV:J7g m k i b)
+ (ueN:bZn m)
+ (ujx:bZn s)
+ (ujn:J5Q a z)
+ (ucA:J9j xr)
+ (uch:Jad R)
+ (udU:0<=(0)-(4*g-1*xr))
+ (aJ:J9w yy g zz)
+ (aF:J6X k l s a d o z i b R H)
+ (aC:bZM o g m i a R)
+ (aG:8*k-1*l-8*s+3*a+9*d-4*o-5*z+31*i-17*b+2*R+24*H<0):False:=by
+ obtain b3|b3:=b3
+ ·exact ak d4 n a0 w r c1 a1 G V B d2 b6 A b8 a7 b4 a9 a2 v W L N J b1 D S M a4 E d0 d1 b2 I b3 a5 c8 c5 aD aH ubc ucp ujY aI ubn ubd ukV ueN ujx ujn ucA uch udU aJ aF aC aG
+ ·exact am d4 n w r c1 a1 G V B d2 b6 y A b8 a7 b4 a9 v W L N J D a3 S M a4 E c3 b2 c9 I b3 c8 c5 aD ucr ucp aI ubn ubd ukV ueN ujx ujn ucA udU aC aG
+private def ab:=tree85 jP (fun i=>[v1J,wwV,wwW,wwX,wwY].getD i v1J) (fun i=>[(wBb),(wRr),(wTS),(wDw),(wCT),(wCU),((fun t=>jD (t%268435456) (t >>> 28))),(wVU),(wFG),(wPa),(wAt),(wB1),(wBk),(wA8),(wB8),(wBq),(wBl),(wXE),(wK5),(wPg),(wBA),(wBx),(wA5),(wA0),(wAW),(wJt),(wBI),(wMo),(waI),(wFg),(wVA),(wNY),(wJD),(wGQ),(wA7),(wIB),(wI7),(wEB),(wEU),(wTd),(wQd),(wNM),(wYH),(wEl),(wHd),(wC),(wGt),(wJH),(wBB),(wEW),(wBf),(wHz)].getD i (wBb)) (wBb) 6 3 6
+set_option maxHeartbeats 14000000 in
+private theorem ap {k l s a d o z i b yy R H T g e m π₀ xr yr uu zz:ℤ}
+ (d4:0<=b)
+ (n:0<= -i+e)
+ (a0:0<=1-e)
+ (w:0<=H)
+ (r:0<=1-i-H)
+ (a1:0<=a)
+ (G:0<=a-z)
+ (V:0<=z)
+ (B:0<=1-z)
+ (d2:0<=m)
+ (b6:x6B o g m)
+ (y:0<=k+2*i-m)
+ (A:0<= -2*d+o)
+ (b8:0<=1+2*d-o)
+ (a7:x9r a d o i)
+ (b4:0<=g)
+ (a9:0<=yy)
+ (v:0<= -l+2*s-o)
+ (W:0<=k+3*i+T)
+ (L:x7U R e π₀)
+ (N:x6X T π₀)
+ (J:bZN a i m π₀ e)
+ (b1:bZm l i m)
+ (D:x7r a i R m)
+ (a3:bZu b a k R)
+ (S:bZG s yy R T g)
+ (M:J8G a d o i R g e m)
+ (a4:bZq k a R H xr)
+ (E:bZj k a R H xr)
+ (d0:bZl l a o R g yr)
+ (c3:bZh l a o R g yr)
+ (d6:x74 a o R T g uu)
+ (d1:x7y a o yy R g zz)
+ (b9:xvt uu zz yr)
+ (b2:x_m k l s a d o z i H)
+ (c9:J6P k l s a d o z i b yy R H)
+ (I:J8Z R T)
+ (b3:J5h yr)
+ (a5:bZH d)
+ (c8:J8R k b xr)
+ (c5:J86 k z xr)
+ (aF:J6s k l s a d o z i b H R)
+ (ubc:bZC a e i m k z)
+ (ucr:bZR e g o d)
+ (aJ:JcS R T)
+ (ucp:J4t e o d g)
+ (ujY:0<=a+R+zz-o-g-yy)
+ (aH:0<=1-i)
+ (ubn:0<=1-b)
+ (ubd:0<=i-1)
+ (ukV:J7g m k i b)
+ (uxA:bZn R)
+ (ujx:bZn s)
+ (ujn:J5Q a z)
+ (ucA:J9j xr)
+ (udU:0<=(0)-(4*g-1*xr))
+ (aI:J9w yy g zz)
+ (aD:J6X k l s a d o z i b R H)
+ (aC:bZM o g m i a R)
+ (aG:8*k-1*l-8*s+3*a+9*d-4*o-5*z+31*i-17*b+2*R+24*H<0):False:=by
+ exact ProximityPrize.SubmissionBinaryLower.IntSum67.sumFalse
+  (ebV k l s a d o z i b yy R H T g e m π₀ xr yr uu zz)
+   jFu
+  (jP 36 (jP 25 (ab (n75 ["(:xSY>*~AQ6WkKd*~zMG","g2fV1r:$V$%]yKS6d{1D","^Z0+px)Fi+UDO^U8y>K#","=1xd)+v`Z+D,QSq@t5K]","JEr2BbK8d1>VSjT'0}ja","l;>zzf0Nw43YGJ%gE>c.","%n]Cq5K;/Ak0tXy~*n)$","uu`1^i>1z78/9VY;`YXA","JmJJYbeX@ck:Y?7gG=g3",":Pb^~c>u=:3mZrJ1pn*T","D8]C&kUI=eMlS&{*dbe[","#@6=~n~xG]pmk)F"])) (jP 25 (ab (n75 ["tnA9.C0ZLh*J7@|#KpR#","`F/iz{P[#Z~t&Uq@W+T=","^2D1qJK*'7VFBr7uGD?4","7S?WIf@tE/}\\ew5&l$pm","s%nbtF087WY3^P/lC|;v","w}hPxZ>~\\8jZBdmOqp}z","4nvgY5y4v'uBKucT^O<A",">)Kn5<&\\1I=,x4uHs+$C","OO?qN#uwiUT8euGX`xF^",".'fRJHtG%p*(lr$8*(g1","yut_^~>@>2pGJ,@pPok+","n)8ln&m4s3Y^`tFjz:8p","<OA~WBJg#4cWF6'nLvqh","h}PgJ5Jxe)VGV].s~b9x","X\\K~2i5)_`*S:Z&N*b5)","gH37FMN;jh1h6oTkBL>=","D^k[})1^ovly<%FY[V;5","HOMlNu]i|,0g6L,6bb|_","x9F\\m*bREH&,Y~TW)y7;","juS$cT4JfB<1h5[`n+;|","H'W<F<AUF#N?Jt'QWW)|","Ybn\\UZ9wMv^(ge,u_jXr","\\k/@|MHkB&UQR?S>R7&`","(,=vwuNeyykRobw1%mYr","QVa:B+e1M0jI)^611}]{","TH'v439iz;(_XLlpS)^s","40Wgh4rp|$eguFpY`_^t","U'Xf'Al?/@Dl>c:&<FLK","mMc2k3Uusk.CBU{qCh|)","cxp=^(Oi5hDGGYxIw3fn","+tRo8Kc5D~FU4YIDVM\\;","&u}E1#4pw7V5|*w}T}&+","?C9_l[.7,LighwV[K@Ej","IZHHjG:|zt{>p7<3+}E0","]#F;+|$\\/R%).0IB`U7x","ga1g85mbCDAC$X091m:w","w08.fhj*w$;}'D`KW<PK","HuLt/2edr|)Qp{O/$:5:","tz?,}v<Yo9VsMEx}Dvm\\","AZj_OstZeS4Y.#.lm;'&","_vAy`,s.$JQ[W*ggXmg\\","MG_$OH`Qhw){J1E[8/Cn","~i;S7>Y)Xfn5YNEGZLZC","_:@5`F9b..%;Snlfr>M=","IYcpa<@am|5k3,l=.$KG","3jY;d#2~1cpQLQdLCDE$","=J(TwZ{&:_g:uJ?cUyJT","\\,,5GiOW~$0^euOacWb'","ms\\p%ax?Sn/D4MEvh\\b`","EV.Wo@QRE>.bf]T6$I$6","#n^EEo%TpP~K3&,kYCZI","T:tL'libA~1.*pm{B%>Y","$^onG2dthez0_3lv(*{k","u&.Sc4wU\\Zp'&q7F,^BW","hvCqbhc:yJo@$lowkX/%","bXq[`|VJ,?kjP7),paS?","mxDchYjT_2L0{+wj+z51","&bo|J%gATP[h[6>PyQB+","QbvP:]3|aM:0nS&*~&Sz","x(?d_4}:<U+S(solg(>z","hS<yk$FIahC2fYrI="])) (ab (n75 ["(eD)CO/mH1b{{q7.~wM&","EV=PZG@s8PnSAy.x},{o","pSYr24GMBGw/[Oq(knD2","WVsH9`A#3]O`#a_lgJ<u","]7v{6&GXz2kEa:Y+pt:i","a/p]]FO7:_C<#5zFom9W",";@s6Wc'B8S?72n^DnI[S","O9'+41n^VgC`tl'N`Q'p","8N|N?\\JU^P$]Rf958,=p","\\kwkH=nXQ3IP'g%z>2/,","^?xFG/_eq'^wLa<Zrda~","9eV'ikEL(6d+DjG,2A4%","I4Kf<FWSBPSxCPdagad8","s9{X5PbtYa}$H}y&K}X7",":sp~|q/8*EYp?K:7V|ME","VEiSr7\\BN`A$}`]0C^\\>","1n?h&Oyq|vNKf0QFU##N","qtryNSa:.PXiV/hM)u}f","#9,YR$}}|NI@=a:dj#5,","@iup=~7^Kt>+_+2,8`ez","qNRIhNG&GnrLy&Scg"])))) (ab (n75 [".62bvhttdR2s~O|w@\\mU","x9P??~lE%/5JI7*:T>h:","iXMkPH6w0.d3H1aqy}b:","+jCO.]T1atfZc#2WnQPI","R`X+7Y18BThsO?}uZbG}","dKA?@8u:2a'vD%MSo0gA","du%$m,'5%l3}|+?5/xl'","gH0YYHS%rR2op/h=Oq<=","j7#i$5AA@7lCD8<GeVao","Zm>,Pz`E.#z:NH<>m$M6","8c{NmslOrW>Z?V^>i?C)",":XgqW`;04j>NY8}4K':Y","[1$Yk8Ouf<GzZ&Yw(dZS","<~,5aR5IER,dn~SL5dMa","|uL~'C|)6+?h9SzzJ4zU","]MFm^&v5bGqvV_w\\tdX]","n5bS2[X}v`h_<eLe6Cn=","<W*uAn3,De~Ei`qp.X&k","E.+S_Uk|<dVXq3d5Q1g'","<Waw9RIGOV2'2xoYQf]p",";\\sVZEaSd6+*@SUx0>Oe","{KNp*8qSiLk?cDk+H^};","^?y#'4'vF<48%Xl@sbd@","'C4v=y\\B0:2*:;@,[[AP","XWwZxJ0r^l@%ysT{S#bZ","fX]+};<wk{eT[>6<~fu(","{5d{r4Cx55f6hi+&+'>d","bj>996wF=_;,Sjo@kYax","#Q46Gl;}7s$~|7z5&7)t",".0WNK^](7~0OZ9HS|Sdq","l`lt{AB.Bgz\\`A/XW\\;Y","/DAx?Qf)x`A_}(73QMS@","KBCPRWvfi6Oqd$j$p81V","9,2,hiYElR?of6+n9<Q8","5p7=C4ITN*vDI^vU*/|n","Rqn%s#:otKB'X(E/Va]i","~P{/WkUyYJ]D$f%O0?ik","}OTnkQjzyY'tl4LG~,xp","cz~\\}LlDn0m{wWrTfQ+s","()']|J|cxiXFP(.F&@r~",".C0w*pA3~?v<iXH:8Rw7","E;^MW?hN\\'Z@(1e`qVZF","=0;v)T{T'?i1f8Lfh)W^","qJr2p6zMQ)#=Np"])))
+  ⟨⟨⟨⟨⟨d4,⟨n,a0⟩⟩,⟨⟨w,r⟩,⟨a1,G⟩⟩⟩,⟨⟨⟨V,B⟩,⟨d2,b6⟩⟩,⟨⟨y,A⟩,⟨b8,a7⟩⟩⟩⟩,⟨⟨⟨b4,⟨a9,v⟩⟩,⟨⟨W,L⟩,⟨N,J⟩⟩⟩,⟨⟨⟨b1,D⟩,⟨a3,S⟩⟩,⟨⟨M,a4⟩,⟨E,d0⟩⟩⟩⟩⟩,⟨⟨⟨⟨c3,⟨d6,d1⟩⟩,⟨⟨b9,b2⟩,⟨c9,I⟩⟩⟩,⟨⟨⟨b3,a5⟩,⟨c8,c5⟩⟩,⟨⟨aF,ubc⟩,⟨ucr,aJ⟩⟩⟩⟩,⟨⟨⟨ucp,⟨ujY,aH⟩⟩,⟨⟨ubn,ubd⟩,⟨ukV,uxA⟩⟩⟩,⟨⟨⟨ujx,ujn⟩,⟨ucA,udU⟩⟩,⟨⟨aI,aD⟩,⟨aC,aG⟩⟩⟩⟩⟩⟩
   (by decide +kernel)
 set_option maxHeartbeats 14000000 in
-private theorem tree68eight_part4 {k l s a d o z i b yy R H T g e m π₀ xr yr zz:ℤ}
- (d4:0≤ b)
- (n:0≤ -i+e)
- (a0:0≤ 1-e)
- (w:0≤ H)
- (r:0≤ 1-i-H)
- (c1:0≤ -H+e)
- (a1:0≤ a)
- (G:0≤ a-z)
- (V:0≤ z)
- (B:0≤ 1-z)
- (d2:0≤ m)
- (b6:0≤ 2*o+4*g-m)
- (y:0≤ k+2*i-m)
- (A:0≤ -2*d+o)
- (b8:0≤ 1+2*d-o)
- (a7:0≤ -a-2*d+3*o+i)
- (b4:0≤ g)
- (a9:0≤ yy)
- (a2:0≤ -g∨0≤ -yy)
- (v:0≤ -l+2*s-o)
- (W:0≤ k+3*i+T)
- (L:0≤ 1+4*R-e+π₀)
- (N:0≤ 1+4*T+π₀)
- (J:0≤ a+3*i+2*m-π₀∨0≤ 4*i-e+4*m-π₀)
- (b1:0≤ -2*l+4*i+3*m)
- (D:0≤ 2*a+2*i+4*R+m)
- (a3:0≤ -b∨0≤ -a∨0≤ -2+a∨0≤ 1+k∨0≤ R)
- (S:0≤ -s∨0≤ -s-yy-R∨0≤ -s-T-g)
- (M:0≤ a+d-o+R+g)
- (a4:0≤ -k+2*a+4*R-4*H+2*xr)
- (E:0≤ k-2*a-4*R+4*H-2*xr)
- (d0:0≤ l+2*a-o+4*R-2*g+2*yr)
- (c3:0≤ -l-2*a+o-4*R+2*g-2*yr)
- (d1:0≤ -a+o+yy-R+g-zz)
- (b2:0≤ 9*k-l-10*s+2*a+4*d-o-3*z+31*i+3*H)
- (c9:0≤ 17*k-l-20*s+5*a+10*d-3*o-3*z+56*i-8*b+yy+2*R+4*H)
- (I:0≤ -R+T∨0≤ -8+R-T)
- (b3:0≤ -yr∨0≤ -4+yr)
- (a5:0≤ -d∨0≤ -1+d)
- (c8:0≤ -2*k-4*b+2*xr∨0≤ -4+2*k+4*b-2*xr)
- (c5:0≤ -4+k+2*z-xr∨0≤ -k-2*z+xr)
- (old62:0≤ 7*k-l-7*s+2*a+3*d-o-z+23*i-8*b+H+R)
- (score62:0≤ 10*k-6*l+3*a+4*d-6*o-11*z+49*i-21*b+2*R+9*H)
- (plusadv12:0≤ a+e-i-m∨0≤ -m∨0≤ (k+2*i-m+z+e-i)-2∨0≤ 0-(k+2*i-m+z+e-i))
- (plusaug0:0≤ -e∨0≤ -g∨0≤ o-2*d-1)
- (plusaug2:0≤ -e∨0≤ -o+2*d∨0≤ g-1)
- (plusaug21:0≤ a+R+zz-o-g-yy)
- (plusaug26:0≤ 1-i)
- (plusaug29:0≤ 1-b)
- (plusaug30:0≤ i-1)
- (plusaug35:0≤ -m∨0≤ k+2*i-m-b)
- (plusaug65:0≤ -(m)+(0)∨0≤ (m)-(1))
- (plusaug77:0≤ -(s)+(0)∨0≤ (s)-(1))
- (plusaug86:0≤ -(a-z)+(0)∨0≤ (a-z)-(2))
- (plusaug89:0≤ -(xr)+(0)∨0≤ (xr)-(4))
- (pluscut1:0≤ (-3)-(R)∨0≤ (R)-(-2))
- (pluscut10:0≤ (0)-(4*g-1*xr))
- (pluscut23:0≤ (0)-(2*yy-2*g+zz)∨0≤ (2*yy-2*g+zz)-(4))
- (pluse63:0≤ 4*k-2*l-s+a+d-o-4*z+17*i-8*b+R+4*H)
- (pluspolar62:0≤ 2*o+4*g-3*m∨0≤ o+2*g-m-i-a-2*R∧0≤ -o-2*g+m+i+a+2*R)
- (bad62:8*k-1*l-8*s+3*a+9*d-4*o-5*z+31*i-17*b+2*R+24*H<0) : False:=by
- rcases b3 with b3|b3;exact tree68eight_part2 d4 n a0 w r c1 a1 G V B d2 b6 A b8 a7 b4 a9 a2 v W L N J b1 D S M a4 E d0 d1 b2 I b3 a5 c8 c5 old62 score62 plusadv12 plusaug2 plusaug21 plusaug26 plusaug29 plusaug30 plusaug35 plusaug65 plusaug77 plusaug86 plusaug89 pluscut1 pluscut10 pluscut23 pluse63 pluspolar62 bad62;exact tree68eight_part3 d4 n w r c1 a1 G V B d2 b6 y A b8 a7 b4 a9 v W L N J D a3 S M a4 E c3 b2 c9 I b3 c8 c5 old62 plusaug0 plusaug2 plusaug26 plusaug29 plusaug30 plusaug35 plusaug65 plusaug77 plusaug86 plusaug89 pluscut10 pluspolar62 bad62
-
+private theorem aq {k l s a d o z i b yy R H T g e m π₀ xr yr uu zz:ℤ}
+ (d4:0<=b)
+ (n:0<= -i+e)
+ (a0:0<=1-e)
+ (w:0<=H)
+ (r:0<=1-i-H)
+ (c1:0<= -H+e)
+ (a1:0<=a)
+ (G:0<=a-z)
+ (V:0<=z)
+ (B:0<=1-z)
+ (d2:0<=m)
+ (b6:x6B o g m)
+ (y:0<=k+2*i-m)
+ (A:0<= -2*d+o)
+ (b8:0<=1+2*d-o)
+ (a7:x9r a d o i)
+ (b4:0<=g)
+ (a9:0<=yy)
+ (a2:x7Q g yy)
+ (v:0<= -l+2*s-o)
+ (W:0<=k+3*i+T)
+ (L:x7U R e π₀)
+ (N:x6X T π₀)
+ (J:bZN a i m π₀ e)
+ (b1:bZm l i m)
+ (D:x7r a i R m)
+ (a3:bZu b a k R)
+ (S:bZG s yy R T g)
+ (M:bZ7 a d o R g i e m)
+ (a4:bZq k a R H xr)
+ (E:bZj k a R H xr)
+ (d0:bZl l a o R g yr)
+ (c3:bZh l a o R g yr)
+ (d6:x74 a o R T g uu)
+ (d1:x7y a o yy R g zz)
+ (b9:xvt uu zz yr)
+ (b2:x_m k l s a d o z i H)
+ (c9:J6P k l s a d o z i b yy R H)
+ (I:J8Z R T)
+ (b3:J5h yr)
+ (a5:bZH d)
+ (c8:J8R k b xr)
+ (c5:J86 k z xr)
+ (aF:J6s k l s a d o z i b H R)
+ (aH:J72 k l a d o z i b R H)
+ (ubc:bZC a e i m k z)
+ (ucr:bZR e g o d)
+ (aK:JcS R T)
+ (ucp:J4t e o d g)
+ (ujY:0<=a+R+zz-o-g-yy)
+ (aI:0<=1-i)
+ (ubn:0<=1-b)
+ (ubd:0<=i-1)
+ (ukV:J7g m k i b)
+ (uxA:bZn R)
+ (ueN:bZn m)
+ (ujx:bZn s)
+ (ujn:J5Q a z)
+ (ucA:J9j xr)
+ (uch:Jad R)
+ (udU:0<=(0)-(4*g-1*xr))
+ (aJ:J9w yy g zz)
+ (aD:J6X k l s a d o z i b R H)
+ (aC:bZM o g m i a R)
+ (aG:8*k-1*l-8*s+3*a+9*d-4*o-5*z+31*i-17*b+2*R+24*H<0):False:=by
+ rcases M with M|M
+ ·exact ao d4 n a0 w r c1 a1 G V B d2 b6 y A b8 a7 b4 a9 a2 v W L N J b1 D a3 S M a4 E d0 c3 d1 b2 c9 I b3 a5 c8 c5 aF aH ubc ucr ucp ujY aI ubn ubd ukV ueN ujx ujn ucA uch udU aJ aD aC aG
+ ·exact ap d4 n a0 w r a1 G V B d2 b6 y A b8 a7 b4 a9 v W L N J b1 D a3 S M a4 E d0 c3 d6 d1 b9 b2 c9 I b3 a5 c8 c5 aF ubc ucr aK ucp ujY aI ubn ubd ukV uxA ujx ujn ucA udU aJ aD aC aG
+private def a8:=tree85 jP (fun i=>[JT1,JT2,wwZ,wx0,wx1].getD i JT1) (fun i=>[(wF7),(wFC),(wDO),(wId),(wC),(wRg),(wIW),(wH1),(wRb),(wFG),(wMW),((fun t=>jD (t%268435456) (t >>> 28))),(wIl),(wJN),(wFx),(wDN),(wBl),(wBB),(wCM),(wBb),(wDh),(wA5),(wHZ),(wJD),(wEx),(wRl),(wDw),(wE2),(wDP),(wHb),(wCb),(wPc),(wAt),(wBW),(wAW),(wB5),(wLY),(wJP),(wCU),(wHx),(wX9),(wby),(wQZ),(wUj),(wBI),(wI9),(wEv)].getD i (wF7)) (wF7) 6 3 6
 set_option maxHeartbeats 14000000 in
-private theorem tree68eight_part5 {k l s a d o z i b yy R H T g e m π₀ xr yr uu zz:ℤ}
- (d4:0≤ b)
- (n:0≤ -i+e)
- (a0:0≤ 1-e)
- (w:0≤ H)
- (r:0≤ 1-i-H)
- (a1:0≤ a)
- (G:0≤ a-z)
- (V:0≤ z)
- (B:0≤ 1-z)
- (d2:0≤ m)
- (b6:0≤ 2*o+4*g-m)
- (y:0≤ k+2*i-m)
- (A:0≤ -2*d+o)
- (b8:0≤ 1+2*d-o)
- (a7:0≤ -a-2*d+3*o+i)
- (b4:0≤ g)
- (a9:0≤ yy)
- (v:0≤ -l+2*s-o)
- (W:0≤ k+3*i+T)
- (L:0≤ 1+4*R-e+π₀)
- (N:0≤ 1+4*T+π₀)
- (J:0≤ a+3*i+2*m-π₀∨0≤ 4*i-e+4*m-π₀)
- (b1:0≤ -2*l+4*i+3*m)
- (D:0≤ 2*a+2*i+4*R+m)
- (a3:0≤ -b∨0≤ -a∨0≤ -2+a∨0≤ 1+k∨0≤ R)
- (S:0≤ -s∨0≤ -s-yy-R∨0≤ -s-T-g)
- (M:0≤ 2+2*a+4*d-2*o+2*i+4*R+8*g-2*e-m)
- (a4:0≤ -k+2*a+4*R-4*H+2*xr)
- (E:0≤ k-2*a-4*R+4*H-2*xr)
- (d0:0≤ l+2*a-o+4*R-2*g+2*yr)
- (c3:0≤ -l-2*a+o-4*R+2*g-2*yr)
- (d6:0≤ a-o+2*R-T-2*g+uu)
- (d1:0≤ -a+o+yy-R+g-zz)
- (b9:0≤ -uu+zz∨0≤ -yr+zz)
- (b2:0≤ 9*k-l-10*s+2*a+4*d-o-3*z+31*i+3*H)
- (c9:0≤ 17*k-l-20*s+5*a+10*d-3*o-3*z+56*i-8*b+yy+2*R+4*H)
- (I:0≤ -R+T∨0≤ -8+R-T)
- (b3:0≤ -yr∨0≤ -4+yr)
- (a5:0≤ -d∨0≤ -1+d)
- (c8:0≤ -2*k-4*b+2*xr∨0≤ -4+2*k+4*b-2*xr)
- (c5:0≤ -4+k+2*z-xr∨0≤ -k-2*z+xr)
- (old62:0≤ 7*k-l-7*s+2*a+3*d-o-z+23*i-8*b+H+R)
- (plusadv12:0≤ a+e-i-m∨0≤ -m∨0≤ (k+2*i-m+z+e-i)-2∨0≤ 0-(k+2*i-m+z+e-i))
- (plusaug0:0≤ -e∨0≤ -g∨0≤ o-2*d-1)
- (plusaug108:0≤ -(R-T)+(8)∨0≤ (R-T)-(16))
- (plusaug2:0≤ -e∨0≤ -o+2*d∨0≤ g-1)
- (plusaug21:0≤ a+R+zz-o-g-yy)
- (plusaug26:0≤ 1-i)
- (plusaug29:0≤ 1-b)
- (plusaug30:0≤ i-1)
- (plusaug35:0≤ -m∨0≤ k+2*i-m-b)
- (plusaug53:0≤ -(R)+(0)∨0≤ (R)-(1))
- (plusaug77:0≤ -(s)+(0)∨0≤ (s)-(1))
- (plusaug86:0≤ -(a-z)+(0)∨0≤ (a-z)-(2))
- (plusaug89:0≤ -(xr)+(0)∨0≤ (xr)-(4))
- (pluscut10:0≤ (0)-(4*g-1*xr))
- (pluscut23:0≤ (0)-(2*yy-2*g+zz)∨0≤ (2*yy-2*g+zz)-(4))
- (pluse63:0≤ 4*k-2*l-s+a+d-o-4*z+17*i-8*b+R+4*H)
- (pluspolar62:0≤ 2*o+4*g-3*m∨0≤ o+2*g-m-i-a-2*R∧0≤ -o-2*g+m+i+a+2*R)
- (bad62:8*k-1*l-8*s+3*a+9*d-4*o-5*z+31*i-17*b+2*R+24*H<0) : False:=by
- exact FastSum72.sumFalse
-  (ProximityPrize.SubmissionBinaryLower.ContextRows67.YcB k l s a d o z i b yy R H T g e m π₀ xr yr uu zz)
-  (open ProximityPrize.SubmissionBinaryLower.ContextRows67 in (Yf (YD (YR (Y0 (Yad row68_27 (Y9 row68_133 row68_140)) (Y4 (Y7 row68_7 row68_9) (Y1 row68_8 row68_4))) (YY (YT (YW row68_18 row68_5) (YX row68_65 row68_157)) (YQ (YM row68_141 row68_2) (YG row68_3 row68_33)))) (Yw (YJ (YC row68_166 (YI row68_0 row68_35)) (YH (YO row68_1 row68_211) (Yy row68_288 row68_188))) (Yl (Yi (YF row68_158 row68_195) (YB row68_85 row68_239)) (Yh (Yj (Yd (Yc Xa (Yb (Yb (Ya XnM Xps) XN) Xw))) row68_143) (Ys row68_132 row68_212))))) (YE (Yg (Yt (Ym row68_240 (Yo row68_349 row68_350)) (Yv (Yz row68_404 row68_86) (Yk row68_312 row68_263))) (Yp (Yn (Yx row68_261 row68_55) (Yr row68_290 row68_241)) (Yu (Yq row68_268 row68_323) (YA row68_502 row68_721)))) (YV (YP (YK row68_330 (YL row68_498 row68_12)) (YS (YN row68_16 row68_235) (YU row68_501 row68_493))) (Y5 (Y2 (YZ row68_78 row68_252) (Y3 row68_366 row68_500)) (Y8 (Y6 row68_579 row68_365) (Yaa row68_329 row68_432)))))))
-  (.d 36 (.d 25 (.d 37 0x19040821c0440c09868b40c8c8253d41e1c828091d8661d12c12128048918272312046e208103b088991 (.d 24 0x610402f0b84f0e041030490d1100ca200c030128211d8190f0cd0489100a211889d1b809089c9018b3058a11 (.d 24 0x2f0b84f0e0a1030490d1100c8600c030128211d8190f0cd0489100a21182211889d1b809089c9018b3058a11 (.d 24 0xa10402f0b84f0e0490d1100c8400c030128211d8190f0cd0489100a21182211889d1b809089c9018b3058a11 (.d 24 0x610402f0b84f0e041030490d1100c8b20c030128211d8190f01b0489100a21183851889d1b809089c9018a11 0x310e0a40c130d110323902a80300c12b941e091d81c3c230489402891836462611b80c2211058911))))) (.d 25 (.d 56 (.d 39 (.d 54 (.d 40 0x2410414084e9000704 (.d 37 (.d 45 Zq (.d 45 (.d 52 0xcd543809f9031a9204ab0e1078cb7c140a491d844484e35250e8cb7c1203f11488eb05a44c9189fb206844851b825847228bd088d10 (.d 38 0x1258320c10da1a84c25707125c200c81283241e0311d81943a039149be05a49d179330681801b00bc72691018b10 0x83d0e00a286850604c00da160f1012827883c1424760c602805c21383c48740a24020c52290f7917809e0d806a4720482114b09018c91)) 0x816886c31b8703)) (.d 33 (.d 53 (.d 24 0x132170c70e0328691403017210060128288ec0c43c13428021118648041245c232310041a8798dc120707d203035058a92 (.d 24 0x21438052060130d02006455030dd2100101288d828024760121e02213896824094024722e249188860d87446e47038151020a93 (.d 24 0x30420c21a8603 (.d 24 0x943440065540c0261b2642010094111d8221e0e8502209c2504892010245cf88c4241aa703614c6e040e1c9018993 0x48ec811ba72312246006094070f0821c04c3422065240c0061111420b283c1304852061640a2081025008992)))) 0x790e0690d1400ca250901d0705012a24108291d8290f008140aa139d91006904a250f8d1009b1178b81a8da1b06f1b84c1c1e1018a15) 0x2420412904221b0c6e41c0706))) (.d 58 (.d 21 0x31040370b8c90e0840a885098780cad108045068111d83413885008c9171b51888c1b09d1b8c81c0091c86a1d1c1020a13 0xc10405742e3210e04182a107098224341e00caca4200411d83404e31d008c645c7dd1884986c37b1b8c60700211c869074701020b13) 0x61041842eb10e19434f00c9041cf108084762a13b2402f91828462781b2546e111c9a07565058911)) (.d 21 (.d 45 Zq (.d 45 (.d 50 0x61040340a835098f00c8150d80d070f1082b1078211d86a138350089416b491825d18868190ad1b8111cb11018a12 (.d 40 0x4e8201a0a836131e0320586c07070f2102241e088ec3614036011285a4e8c0c7188683208c6e048e589018992 0x120542509940190343606838a1081620f04476140a0361384a011505ad08c10d18890320b46e08845b1018992)) 0x61040370e0340a8350984b0d0f00c80d070f1080211d836138c90091016a7918221188d91b8111c9e90181f058a12)) (.d 40 0x16d0401d0e01a0a81b0984b0d0f00c80d070f1080a9078211d886140c9009a118255188bf1b8111ca510181f058a12 0x321c0240a81284c1543428019019070a08403441e0423b0501403f09c3c402832303091886e8dc084225420303d058a92))) (.d 37 0x610e0430d1380c83d070170b11812a7107835068211d88d0e86910085008e1180a5188c11b8681c0291c831088e1018a13 (.d 52 (.d 24 Zr Zw) (.d 21 (.d 54 (.d 53 (.d 24 0x2c4761711b92b462030128124460190f02e4380b30d0200329700c01cc2e0510880e42004d0681041229904320406165008b12 (.d 24 0x1418185c30d2019203088405008a2f406820d851b878b (.d 24 0x30420c21a8603 (.d 24 0x504203220c0c36908206841a906c9018709 0x20ca0c30821a0604)))) (.d 50 0x810e0920a893098250d0880c81f038890801812ac9078111d80d0f0db009111814d189001906e1a9011b88102005088a13 (.d 39 0x1041042870a80a9521312434a0064b1080423b1184e1888139009023142064300d4081b10a370c07010844f1018993 0xa1040250e0480a849098490d1100c9110803012901078211d8190f04a138d900b01182c118848190dd1b80908a71018a13))) 0xa10404b0b86f0e0480a849098490d1400c8b1080211d831100d900a2118199188581b0851b8301c0210894901893058a13) (.d 50 0x82a309a0329081402517a06481a0708 (.d 39 0x1d641038085c8050e0412060c802a19084c4390d2580192944200f08ec4261385a2203ac4023a88c4f48190f7a370b40700f0844cf1018b93 0x28820120a8261309434440648908030250e41e088ec0d0f05c271b402d28c18518848321746e0284581018992)))))) (.d 54 (.d 37 (.d 45 Zq (.d 45 (.d 52 0x808701640c440255c90788b8280e4762221d117048720b48e460732313601a1008dc0c4721d211081018a90 (.d 38 0x1258484960c83043686a13095c1c0c812957c1e0311d81943a039149be05a49d179330681801b00bc72691018b10 (.d 39 0x150e0b048800c954247c131104ac507844761c1388c3a61178406c151c82c22e101890f (.d 40 0x16d04088120f00c8690902f0d80d07199078211d88614094169a11818d1882b1b8111cb79018a0f 0x2c048280190910901e86c0641c4220f0211d8280a01f84e1502d4191810c8c40d46e042113f1018a8f)))) 0x816886c31b8703)) (.d 52 (.d 24 Zr Zw) (.d 45 Zq (.d 45 (.d 53 (.d 24 0x3504012170740c040900f0d11019204248806018128223b0343c038241d008582d184620284581018991 (.d 24 0x50606174048186900c9018140228bd01a0789 (.d 24 0x30420c21a8603 (.d 24 0x1410812203220c0c36907a06841a906c901870a 0x21220ca0c307a1a0605)))) (.d 21 (.d 39 0x630e1282a4b098dc34cc0c80c0ecd090904a191d84c3c6613adc02cd179e86a4a1b10c6e0708ae4065f058913 Zx) (.d 39 0x394385502413e0a89f84c2d434550190390383c0941447607a1e154139f28045545e390351bc1b06e8dc054227e203445058a93 Zx))) 0x816886c31b8703)))) 0xc1040870b8b10e110120870d1e00c8d1090190701d068411d90d00b411820d188cc1b0951b8211cac1018a11))) (.d 25 0x30438321031100485c80c91042404102807c2c49907816c142d106828476aa11818a4621811b819422c01018b10 (.d 25 0xe1040530b8410e011031401202f0d1e00c941091e1080250507d068311d85d00b311816d188811b83108b81018a12 (.d 21 0x318204d0e02e06220482f054370d0be143c032ac83c13050323b1b402cc8c0e71893237064228880c75058992 (.d 50 0x10321c06390311540902ac02a15621408180c869c81401f42c8fc20f003f0502b283405447615620100591489c88c0afd8642062370139020c92 (.d 42 0x91040650e0401206a0a8670d06b0a1680c91107813050311d8c300874151b518183188bc190c91b8191ca91018a12 (.d 42 0x10321c06390311540902ac02a15621408180c869c81401f42c8fc20f003f0502b283405447615620100591495fb0a84e44602062370139020c92 (.d 42 (.d 58 (.d 45 Zq (.d 45 (.d 51 (.d 54 0xa1040381205e0a85f0a1400c8310d8e1078211d85f00890168f11806718930190b8198601b0181d02108bc1018a12 0x1b20802b0e05c8180c0481a8150470d06a850c80320a23b1610086e0b4bec60512312561902a0d80f0740a2116d9018a92) (.d 44 0x504383a10302982a0a70a0f003211b0132841e0611d8700541281606c05a661181d24626e8198a046e0481d018422401018b12 0x6d0405d0306a0a80f0d06b0a1900c8a9078291d8870081816098169691811b189401901e1d02908bc1018a11)) 0x6d0404d0e05d030181206a0a85b0d06b0a1900c8291d91f008a8169b5181b3188f4190991b81e1d02908a91018a12)) (.d 39 (.d 43 0x300a15b188603 (.d 43 0x544181830407fc381e5030de0480de0a854c340df0a0194440791d87f84e1490088e854a681592dc5e0141d40542221d018b12 0x310403f0b9090e021030200a8d30d0210a0800c8090b005050111d844139c50095c15b95189891baa1020a11)) (.d 51 (.d 40 (.d 43 0x300a15b188603 (.d 43 0xa1040381205e0a8490d05f0a1400c8211d8ef0096015921180f718900190b8198301d02108b01018a10 0x25040ec3811030502a450d05428500c824760614274026415a2460f1189ec6e0c1d0a40809088911)) 0x70e0440c140a84434150a1403205068247626140584e341538460611884c6e0c1d02422a9018911) (.d 45 Zq (.d 45 (.d 44 0x118707b0302815054283c0642b012ca0f034761f0a8281606c2d334607c8c4ec1988a37048740684499018992 0x91040588182982a0721a0a70a1400641047622e01018160580b49046045e31200190240cc1807408211601018a91) 0x34100f0e0740c140a84c34150a14032091d8e402181695c6065188c86418198746e0c1d0242289018912))))) 0x61705c3802054190d00a14040322b81c09028223b32c02088a496150fa3124064168dd19018990))))))))
-  ⟨⟨⟨⟨⟨d4,⟨n,a0⟩⟩,⟨⟨w,r⟩,⟨a1,G⟩⟩⟩,⟨⟨⟨V,B⟩,⟨d2,b6⟩⟩,⟨⟨y,A⟩,⟨b8,a7⟩⟩⟩⟩,⟨⟨⟨b4,⟨a9,v⟩⟩,⟨⟨W,L⟩,⟨N,J⟩⟩⟩,⟨⟨⟨b1,D⟩,⟨a3,S⟩⟩,⟨⟨M,a4⟩,⟨E,d0⟩⟩⟩⟩⟩,⟨⟨⟨⟨c3,⟨d6,d1⟩⟩,⟨⟨b9,b2⟩,⟨c9,I⟩⟩⟩,⟨⟨⟨b3,a5⟩,⟨c8,c5⟩⟩,⟨⟨old62,plusadv12⟩,⟨plusaug0,plusaug108⟩⟩⟩⟩,⟨⟨⟨plusaug2,⟨plusaug21,plusaug26⟩⟩,⟨⟨plusaug29,plusaug30⟩,⟨plusaug35,plusaug53⟩⟩⟩,⟨⟨⟨plusaug77,plusaug86⟩,⟨plusaug89,pluscut10⟩⟩,⟨⟨pluscut23,pluse63⟩,⟨pluspolar62,bad62⟩⟩⟩⟩⟩⟩
+private theorem av {k l s a d o z i b yy R H T g e m π₀ xr yr uu zz:ℤ}
+ (d4:0<=b)
+ (n:0<= -i+e)
+ (a0:0<=1-e)
+ (w:0<=H)
+ (r:0<=1-i-H)
+ (c1:0<= -H+e)
+ (a1:0<=a)
+ (G:0<=a-z)
+ (V:0<=z)
+ (B:0<=1-z)
+ (d2:0<=m)
+ (b6:x6B o g m)
+ (y:0<=k+2*i-m)
+ (b8:0<=1+2*d-o)
+ (a7:x9r a d o i)
+ (b4:0<=g)
+ (a9:0<=yy)
+ (a2:0<= -yy)
+ (v:0<= -l+2*s-o)
+ (W:0<=k+3*i+T)
+ (L:x7U R e π₀)
+ (N:x6X T π₀)
+ (J:bZN a i m π₀ e)
+ (U:xKC l i o g m)
+ (b1:bZm l i m)
+ (D:x7r a i R m)
+ (a3:bZu b a k R)
+ (S:bZG s yy R T g)
+ (P:J4S k a R H l o g)
+ (a4:bZq k a R H xr)
+ (E:bZj k a R H xr)
+ (d0:bZl l a o R g yr)
+ (d6:x74 a o R T g uu)
+ (d1:x7y a o yy R g zz)
+ (b9:xvt uu zz yr)
+ (c9:J6P k l s a d o z i b yy R H)
+ (I:J8Z R T)
+ (b3:J5h yr)
+ (a5:bZH d)
+ (c8:J8R k b xr)
+ (c5:J86 k z xr)
+ (aF:J6s k l s a d o z i b H R)
+ (ubc:bZC a e i m k z)
+ (ucr:bZR e g o d)
+ (ucp:J4t e o d g)
+ (ujY:0<=a+R+zz-o-g-yy)
+ (aH:0<=1-i)
+ (ubn:0<=1-b)
+ (ubd:0<=i-1)
+ (ukV:J7g m k i b)
+ (ueN:bZn m)
+ (ujx:bZn s)
+ (ujn:J5Q a z)
+ (ucA:J9j xr)
+ (uch:Jad R)
+ (udU:0<=(4*g-1*xr)-(4))
+ (aI:J9w yy g zz)
+ (aD:J6X k l s a d o z i b R H)
+ (aC:bZM o g m i a R)
+ (aG:8*k-1*l-8*s+3*a+9*d-4*o-5*z+31*i-17*b+2*R+24*H<0):False:=by
+ exact ProximityPrize.SubmissionBinaryLower.IntSum67.sumFalse
+  (ebV k l s a d o z i b yy R H T g e m π₀ xr yr uu zz)
+   jFv
+  (jP 36 (jP 34 (a8 (n75 [".1~$k]nj(|r*2M;l?n","h/T5E`K^F19Sdo[Qxz","+KaGs{s=t_?<GDAr]#","Sm(D]O&J\\gS3yB$(Os","iACixvwZU.NwI`9hAR","Qno7JcPN1n#:2vRX;)","t<a77#3cd78+t%~L]C"])) (jP 28 (jP 51 (wFC 0xca98810ed87850ec47821e2101416601d43f1d0fd7e10f2fdc) (jP 43 (wC 0xc02856c60) (jP 43 (wRg 0x107030ea02b146e) (jP 27 JT1 (jP 27 (jP 37 (a8 (n75 ["&%Z~j?DYi,vr)]1Y[q","JP;z_PJsd4<=>(v{5s","|%VcJ]m>zq`fZ<Ng#G","30EkvDG9d*2m*B`z]4","(cBck[9~wPc@QOkocR",")j%o7)dp\\<K\\Q.<?:z","#98Qu&C+GP:rjN>wf~","R/<VZOAnwUAg[Im4c"])) (a8 (n75 ["*@#^(hs[=t\\K>y6_yVvR","aJpG}yj9U+rniJ5'\\9Kk","kP+Q{EG(+:pApahJ;aXD","eIa\\o]jSiI<{A_MI%5uz",":WK|_v:D'cF\\)q1Anj)Y","Be:qJ[tCxR|D/p%CJ<pa","H^ktJc5e5`c|U5C9iCUC","qh`M@s0|Ji>e00gjFZS?","~nY%vA3[\\ed`TsH'$?`A","xf_WPVE@AtaH$8>t>cI.","2={P2v#_|QT2(MG_:$F.","/k%|m$4IEO8RpwYaBoJR",",uA9]7~:@_KX(;A8NKX9","2A9&)~+Q#43@TnRxk%jE",">du=wJxSE$7,S{]EN~?M","|EZQBbxR0H,74P9&UJmc","7Ck>)<etD.B?c5Rd{K$i","X'*@%70@v(y4|z_<_./Y","@f'KYFD;}OgRhzVWXA>Q","k_8W(DG@Hp8]Tv:^Qh5p","~RMTzR~2Fh(`6{.WReq_","nU$YS$%:_nsS[^1MAabI",";l(m?~h41JfNfjL:7[kG","bn]}))NAm20cvjYp)`J[","SOwuL`NIiM}Cyh:aAI<,","Z=RPXC;Xykd8Yb'tgot8","OJ'0%Nc3'$P6k[Tr~,HC","A_]&EpNTPkk:X<hetom@","onZeuMs9_o>yTRf%fB^K","5MmW_T=mnR1DSiQ'56{*","R/7x&u:s2q@Im5aw:jaq","QbfbK'Ki&_Uu[?]kMW4`","IfV3@%[WI'5&&cQ(oSg:","GPi(ko|Dt3iEfkW]Vdd/","F@,Rq<n#yK[/:_SHHn<:","]bf|tiunj]<y&@U+(A<A",":/9qFM0Pf39Z:%\\d6|Uq","3JJ]eihN]+Zdbzb~70?'","UmPkk`>A9<c&w<R$41El",";py0?g4njM]09gu[L>_`",">q}6jn30fD\\]>^*^v,Ud","Nw0r;)\\QZ0@u)3Y1hI8r","qK8+4>Hu[[KI&L,/2]m}",">b8z|&.d('g4u$ZOC6t%","`FogKCnI[*SYM|ZZ~Q)s","Ahl[[Iu@`#<[$L:e(tNC","?k`midLBw%sqRsqe&uDt","945jz@#{`O\\a6&EOraxy","QK:m~P#^qvUt2P\\@T+Yl","C`3Ya#*C{_Xp8=bdBjEQ","|*cUMxX[c|t,pO/^s:n@","piZRt/<w|KN?;@pTbn/M","nDg`ka(GpRKKg<Uh|?<l","PYq5i9Zb:Uic=\\wXdiTt","8~P_>y(TM8)NTT\\fQB,7","DeAF_k.=Djax8sVB{M^B","LP7cBNvA:}kDb,.vw60o","P%U&'~[)S[y<ymKdenhO","`n6Dx$1Y_p/rs2Mf4?ve","/a]z#3A{=Sn{U&o`38Ac","qibQ:SI<CB}}phr6=6a9","O{@Y#p%NvY7N?'p_AUE@","z&J2OIA>Dl)to@1d&vV(","?&kO=&1J}R~79\\l7h^hh","Rh/<Yjko2>H_lZS^]ruz","Jl7fFW@WoakTg`/M~,>E","}k\\9Fcgw.3Q;byI+0snl","{z4&LV=jNFu*a:.w~n=>","w/+OI8*qTJ6Z:`8@i*1j","kD(zEauy57zW}_uv|;I|","iXBx%18SwNBIFsuLji~$","pV;hh{%;Mv~&2CI/;v&N","wO?';uplC#J$wFFl`Pdk","jcv9NAd2m'j&UOgQ/Ej;","/^(A.[%5<0gC1V,u<1ot","<*DvpCSgY8[wO\\n&jSF.","dUL"]))) (wE2 0x1af0b0853073d9fe1e500fb)))))) (a8 (n75 ["tGrHtY&;V4|o5_EB@U.y","'zlB{3=0cG^d;HffFx^c","u++iQDz~,mLnVZ&'_WZc","6w;yD5Z;qIB>sDm:#aWB","q8BEHA'wang6=r:o&T*z","4SgZhtU+;KjEd2,dQ:.4","m{w_r.))m]3oVW<I,#ek","E.K%PlIYTq$7p/gokWD:","~e(d9Pj]XV+b}={(;{*Q","e/*v,C./86D0%KJF\\<i(","{c*J8%?,YD`_0*8PqhcZ","2AWftL=FI1`40d*1I[+n","F&LR9uGqA3EkTe&Qm,%]","igKq6jH4nPN~M%CCzo89","/d[8NRE*eGKB>;6xV+$C","'WI<j_O138PWoCy$)%R5","/w+)vNfM?Rex2|8H}7PP","?i1fCpHk>j(u''vBIQXB","k\\Qc#^Q>9wXg=47<wJaH","PO1=\\,GWpLt`B/8=oO'0","vf,QbG^eFr'|uTa79KM_","l<Cn9C%zGfykB@xso6}q","{{|c#ni)H[+IFlqJni|9","?ryM(>F*ce/z=R$cV1EA","l^SAWl2jfKqxJ6LswZUm","Xotu\\G$>G@Z$?i[1#5v*","L6j:gcPITUep8`Q7HHp@","=xl8}z4vP``9pYVGFF5"])))) (a8 (n75 [";9T_,^2cgQOD?j4O`.yx","@*|Ii&L5'R|p00<EX[(V","Y*i6GP/\\Q<IpArj<#h@C","f|A~b;K:.;]ZEY4#uxRU","w0%As3lOC~8:K?LyV}jh",";$(B4N0cf<9yx='/fxh9","[S`%aR+3Zx<kYlGstQn8",";tV1%+surr@.0}EK~9#T","sF_5pkut_QNcwI)2Tp4m","o\\*SAzBX7LKjA<~Ys.R;","Gebs&b7aV6E.dyFuHS[*","{DjB|r+a*5ZndUI2,zSi","^63YcNx40JS5)4*={mEw","u]#~pZ*=4*,9E&aY`0F?","GIdOG0$=fy:?u3ml952h","^'%*O+=Wt5$+.[PG<ve9","dKFg5T@W\\rUBt/_o3<Z]","cQMjZA#:.aa~9?3/c`N$","*dD{<b:Y\\M[T)Lm16V/A","B#df&;l+sUaGx/kV+mAY","YW<USHhCK_aUJuf0}+4>","wDJzEu[E89shF.m_9#EC","uw6qH1fZ]z(p|K5cf|+W","DoXXi(m?"])))
+  ⟨⟨⟨⟨⟨d4,⟨n,a0⟩⟩,⟨⟨w,r⟩,⟨c1,a1⟩⟩⟩,⟨⟨⟨G,V⟩,⟨B,d2⟩⟩,⟨⟨b6,y⟩,⟨b8,a7⟩⟩⟩⟩,⟨⟨⟨b4,⟨a9,a2⟩⟩,⟨⟨v,W⟩,⟨L,N⟩⟩⟩,⟨⟨⟨J,U⟩,⟨b1,D⟩⟩,⟨⟨a3,S⟩,⟨P,a4⟩⟩⟩⟩⟩,⟨⟨⟨⟨E,⟨d0,d6⟩⟩,⟨⟨d1,b9⟩,⟨c9,I⟩⟩⟩,⟨⟨⟨b3,a5⟩,⟨c8,c5⟩⟩,⟨⟨aF,ubc⟩,⟨ucr,ucp⟩⟩⟩⟩,⟨⟨⟨ujY,⟨aH,ubn⟩⟩,⟨⟨ubd,ukV⟩,⟨ueN,ujx⟩⟩⟩,⟨⟨⟨ujn,ucA⟩,⟨uch,udU⟩⟩,⟨⟨aI,aD⟩,⟨aC,aG⟩⟩⟩⟩⟩⟩
   (by decide +kernel)
 set_option maxHeartbeats 14000000 in
-private theorem tree68eight_part6 {k l s a d o z i b yy R H T g e m π₀ xr yr uu zz:ℤ}
- (d4:0≤ b)
- (n:0≤ -i+e)
- (a0:0≤ 1-e)
- (w:0≤ H)
- (r:0≤ 1-i-H)
- (c1:0≤ -H+e)
- (a1:0≤ a)
- (G:0≤ a-z)
- (V:0≤ z)
- (B:0≤ 1-z)
- (d2:0≤ m)
- (b6:0≤ 2*o+4*g-m)
- (y:0≤ k+2*i-m)
- (A:0≤ -2*d+o)
- (b8:0≤ 1+2*d-o)
- (a7:0≤ -a-2*d+3*o+i)
- (b4:0≤ g)
- (a9:0≤ yy)
- (a2:0≤ -g∨0≤ -yy)
- (v:0≤ -l+2*s-o)
- (W:0≤ k+3*i+T)
- (L:0≤ 1+4*R-e+π₀)
- (N:0≤ 1+4*T+π₀)
- (J:0≤ a+3*i+2*m-π₀∨0≤ 4*i-e+4*m-π₀)
- (b1:0≤ -2*l+4*i+3*m)
- (D:0≤ 2*a+2*i+4*R+m)
- (a3:0≤ -b∨0≤ -a∨0≤ -2+a∨0≤ 1+k∨0≤ R)
- (S:0≤ -s∨0≤ -s-yy-R∨0≤ -s-T-g)
- (M:0≤ a+d-o+R+g∨0≤ 2+2*a+4*d-2*o+2*i+4*R+8*g-2*e-m)
- (a4:0≤ -k+2*a+4*R-4*H+2*xr)
- (E:0≤ k-2*a-4*R+4*H-2*xr)
- (d0:0≤ l+2*a-o+4*R-2*g+2*yr)
- (c3:0≤ -l-2*a+o-4*R+2*g-2*yr)
- (d6:0≤ a-o+2*R-T-2*g+uu)
- (d1:0≤ -a+o+yy-R+g-zz)
- (b9:0≤ -uu+zz∨0≤ -yr+zz)
- (b2:0≤ 9*k-l-10*s+2*a+4*d-o-3*z+31*i+3*H)
- (c9:0≤ 17*k-l-20*s+5*a+10*d-3*o-3*z+56*i-8*b+yy+2*R+4*H)
- (I:0≤ -R+T∨0≤ -8+R-T)
- (b3:0≤ -yr∨0≤ -4+yr)
- (a5:0≤ -d∨0≤ -1+d)
- (c8:0≤ -2*k-4*b+2*xr∨0≤ -4+2*k+4*b-2*xr)
- (c5:0≤ -4+k+2*z-xr∨0≤ -k-2*z+xr)
- (old62:0≤ 7*k-l-7*s+2*a+3*d-o-z+23*i-8*b+H+R)
- (score62:0≤ 10*k-6*l+3*a+4*d-6*o-11*z+49*i-21*b+2*R+9*H)
- (plusadv12:0≤ a+e-i-m∨0≤ -m∨0≤ (k+2*i-m+z+e-i)-2∨0≤ 0-(k+2*i-m+z+e-i))
- (plusaug0:0≤ -e∨0≤ -g∨0≤ o-2*d-1)
- (plusaug108:0≤ -(R-T)+(8)∨0≤ (R-T)-(16))
- (plusaug2:0≤ -e∨0≤ -o+2*d∨0≤ g-1)
- (plusaug21:0≤ a+R+zz-o-g-yy)
- (plusaug26:0≤ 1-i)
- (plusaug29:0≤ 1-b)
- (plusaug30:0≤ i-1)
- (plusaug35:0≤ -m∨0≤ k+2*i-m-b)
- (plusaug53:0≤ -(R)+(0)∨0≤ (R)-(1))
- (plusaug65:0≤ -(m)+(0)∨0≤ (m)-(1))
- (plusaug77:0≤ -(s)+(0)∨0≤ (s)-(1))
- (plusaug86:0≤ -(a-z)+(0)∨0≤ (a-z)-(2))
- (plusaug89:0≤ -(xr)+(0)∨0≤ (xr)-(4))
- (pluscut1:0≤ (-3)-(R)∨0≤ (R)-(-2))
- (pluscut10:0≤ (0)-(4*g-1*xr))
- (pluscut23:0≤ (0)-(2*yy-2*g+zz)∨0≤ (2*yy-2*g+zz)-(4))
- (pluse63:0≤ 4*k-2*l-s+a+d-o-4*z+17*i-8*b+R+4*H)
- (pluspolar62:0≤ 2*o+4*g-3*m∨0≤ o+2*g-m-i-a-2*R∧0≤ -o-2*g+m+i+a+2*R)
- (bad62:8*k-1*l-8*s+3*a+9*d-4*o-5*z+31*i-17*b+2*R+24*H<0) : False:=by
- rcases M with M|M;exact tree68eight_part4 d4 n a0 w r c1 a1 G V B d2 b6 y A b8 a7 b4 a9 a2 v W L N J b1 D a3 S M a4 E d0 c3 d1 b2 c9 I b3 a5 c8 c5 old62 score62 plusadv12 plusaug0 plusaug2 plusaug21 plusaug26 plusaug29 plusaug30 plusaug35 plusaug65 plusaug77 plusaug86 plusaug89 pluscut1 pluscut10 pluscut23 pluse63 pluspolar62 bad62;exact tree68eight_part5 d4 n a0 w r a1 G V B d2 b6 y A b8 a7 b4 a9 v W L N J b1 D a3 S M a4 E d0 c3 d6 d1 b9 b2 c9 I b3 a5 c8 c5 old62 plusadv12 plusaug0 plusaug108 plusaug2 plusaug21 plusaug26 plusaug29 plusaug30 plusaug35 plusaug53 plusaug77 plusaug86 plusaug89 pluscut10 pluscut23 pluse63 pluspolar62 bad62
-
-set_option maxHeartbeats 14000000 in
-private theorem tree68eight_part7 {k l s a d o z i b yy R H T g e m π₀ xr yr uu zz:ℤ}
- (d4:0≤ b)
- (n:0≤ -i+e)
- (a0:0≤ 1-e)
- (w:0≤ H)
- (r:0≤ 1-i-H)
- (c1:0≤ -H+e)
- (a1:0≤ a)
- (G:0≤ a-z)
- (V:0≤ z)
- (B:0≤ 1-z)
- (d2:0≤ m)
- (b6:0≤ 2*o+4*g-m)
- (y:0≤ k+2*i-m)
- (b8:0≤ 1+2*d-o)
- (a7:0≤ -a-2*d+3*o+i)
- (b4:0≤ g)
- (a9:0≤ yy)
- (a2:0≤ -yy)
- (v:0≤ -l+2*s-o)
- (W:0≤ k+3*i+T)
- (L:0≤ 1+4*R-e+π₀)
- (N:0≤ 1+4*T+π₀)
- (J:0≤ a+3*i+2*m-π₀∨0≤ 4*i-e+4*m-π₀)
- (U:0≤ -l+2*i∨0≤ -l-o+2*i-2*g+2*m)
- (b1:0≤ -2*l+4*i+3*m)
- (D:0≤ 2*a+2*i+4*R+m)
- (a3:0≤ -b∨0≤ -a∨0≤ -2+a∨0≤ 1+k∨0≤ R)
- (S:0≤ -s∨0≤ -s-yy-R∨0≤ -s-T-g)
- (P:0≤ k-2*a-4*R+4*H∨0≤ k+l-o+4*H-2*g)
- (a4:0≤ -k+2*a+4*R-4*H+2*xr)
- (E:0≤ k-2*a-4*R+4*H-2*xr)
- (d0:0≤ l+2*a-o+4*R-2*g+2*yr)
- (d6:0≤ a-o+2*R-T-2*g+uu)
- (d1:0≤ -a+o+yy-R+g-zz)
- (b9:0≤ -uu+zz∨0≤ -yr+zz)
- (c9:0≤ 17*k-l-20*s+5*a+10*d-3*o-3*z+56*i-8*b+yy+2*R+4*H)
- (I:0≤ -R+T∨0≤ -8+R-T)
- (b3:0≤ -yr∨0≤ -4+yr)
- (a5:0≤ -d∨0≤ -1+d)
- (c8:0≤ -2*k-4*b+2*xr∨0≤ -4+2*k+4*b-2*xr)
- (c5:0≤ -4+k+2*z-xr∨0≤ -k-2*z+xr)
- (old62:0≤ 7*k-l-7*s+2*a+3*d-o-z+23*i-8*b+H+R)
- (plusadv12:0≤ a+e-i-m∨0≤ -m∨0≤ (k+2*i-m+z+e-i)-2∨0≤ 0-(k+2*i-m+z+e-i))
- (plusaug0:0≤ -e∨0≤ -g∨0≤ o-2*d-1)
- (plusaug2:0≤ -e∨0≤ -o+2*d∨0≤ g-1)
- (plusaug21:0≤ a+R+zz-o-g-yy)
- (plusaug26:0≤ 1-i)
- (plusaug29:0≤ 1-b)
- (plusaug30:0≤ i-1)
- (plusaug35:0≤ -m∨0≤ k+2*i-m-b)
- (plusaug65:0≤ -(m)+(0)∨0≤ (m)-(1))
- (plusaug77:0≤ -(s)+(0)∨0≤ (s)-(1))
- (plusaug86:0≤ -(a-z)+(0)∨0≤ (a-z)-(2))
- (plusaug89:0≤ -(xr)+(0)∨0≤ (xr)-(4))
- (pluscut1:0≤ (-3)-(R)∨0≤ (R)-(-2))
- (pluscut10:0≤ (4*g-1*xr)-(4))
- (pluscut23:0≤ (0)-(2*yy-2*g+zz)∨0≤ (2*yy-2*g+zz)-(4))
- (pluse63:0≤ 4*k-2*l-s+a+d-o-4*z+17*i-8*b+R+4*H)
- (pluspolar62:0≤ 2*o+4*g-3*m∨0≤ o+2*g-m-i-a-2*R∧0≤ -o-2*g+m+i+a+2*R)
- (bad62:8*k-1*l-8*s+3*a+9*d-4*o-5*z+31*i-17*b+2*R+24*H<0) : False:=by
- exact FastSum72.sumFalse
-  (ProximityPrize.SubmissionBinaryLower.ContextRows67.YcB k l s a d o z i b yy R H T g e m π₀ xr yr uu zz)
-  (open ProximityPrize.SubmissionBinaryLower.ContextRows67 in (Yf (YD (YR (Y0 (Yad row68_27 (Y9 row68_133 row68_140)) (Y4 (Y7 row68_7 row68_9) (Y1 row68_230 row68_8))) (YY (YT (YW row68_4 row68_18) (YX row68_5 row68_65)) (YQ (YM row68_157 row68_141) (YG row68_3 row68_33)))) (Yw (YJ (YC row68_166 (YI row68_0 row68_214)) (YH (YO row68_35 row68_1) (Yy row68_211 row68_288))) (Yl (Yi (YF row68_188 row68_289) (YB row68_158 row68_195)) (Yh (Yj row68_85 row68_239) (Ys row68_311 row68_143))))) (YE (Yg (Yt (Ym row68_132 (Yo row68_212 row68_349)) (Yv (Yz row68_350 row68_404) (Yk row68_312 row68_263))) (Yp (Yn (Yx row68_261 row68_55) (Yr row68_290 row68_241)) (Yu (Yq row68_268 row68_323) (YA row68_502 row68_330)))) (YV (YP (YK row68_498 (YL row68_12 row68_16)) (YS (YN row68_235 row68_501) (YU row68_499 row68_78))) (Y5 (Y2 (YZ row68_252 row68_366) (Y3 row68_720 (Yd (Yc Xa (Yb (Yb Xb9 XcZ) XD))))) (Y8 (Y6 row68_579 row68_365) (Yaa row68_329 row68_432)))))))
-  (.d 36 (.d 34 (.d 28 0x20240838884430ea0224442888051b8788 (.d 27 0x2476048dd09181122f0143a22070d80d89a120c41c2a8341b058360a0a40e0c8184102098f (.d 27 0x1482500120ac1c3f0361284c29088761d1741c4083524110123b49442928808917862301d46e2f84851018992 0x1482500120ac1c3f0361284c29088761d1741c4083428110123b0a442148808917862301d46e2f84851018992))) (.d 28 (.d 51 0xa40e2007077032221101c1c1583510110123b2243e888848917a663058066208109109098f (.d 43 0x300a15b180603 (.d 43 0x41c0c3a80ac51b8784 (.d 27 0x20da198602 (.d 27 (.d 37 (.d 52 0x904820e200d830e8907210810128906890f89171019881a051b8909080e (.d 23 0x9e0e1001b3a02e208441f0e8220e3c04a2c834c0110223b3643e60885111792230140681e8dc81020991 (.d 49 0x91d9646eb81889c608917aa04a550f8b43a6c0e100365c0b904205b071fc1a290388c0c41020911 0xe60900c0e0a006c2c02e05a1d01f0701884034c1a220220291d84487c444422922f09b180b00c4158680b237441018a92))) (.d 53 (.d 56 (.d 38 (.d 40 0x1b4120a0e0a036170e8904c0d070a4203106814762c141145e7118014249101890e (.d 52 0x1b406c3243a1382632308012088044761f4280231180987c094420282b581172c80cc8286851435419018a90 (.d 39 (.d 22 (.d 50 0x8c3c4b058970a0c41c1003631820390800e180941a04088091d844270143e048849700a0a304f864450d151020993 (.d 49 0x218a190602 0x180360f87454130320e1842003860790681a3b078500409c15171583126864350d59901898f)) (.d 49 Zy 0x1720b05cc285000d803c3a061071404202a10682047605e1402b84e2e50082b4605c8188710681d61a820424c39018b11)) (.d 23 0x341c100360c05c270e83026084201883420110123b050501809c110f842215245e648c0f1018990 0x3006c3e0b83a082042212874d4130f8252841a700880d1d808270cc3e70884dd178b0341006ad880c7d060992)))) (.d 22 (.d 40 (.d 23 0x424120c058190a0441c200360c05c2f0e8e2101241a08088111d8b8280243e088841900a222f4c460d880c31060993 0x1090480a0e0800d8240b82f0e871080301284906858110111d85c140150f8411091117919180181c21101849060a12) (.d 39 (.d 50 (.d 26 0x310c82c3c180b06428260e14036880d0604c51080641a091d850501900884603c190242425060911 (.d 26 0x30ca03640d242051708648198707 (.d 26 0x2d0f160162c42836070500d9301a0604c2884019068123b050501109cb100a723058064d081009090991 (.d 26 0x602c190a14036980d0604c51080641a091d85050221386402c9180c064581a82424c1018910 0x20da0d3082198604)))) (.d 49 0x218a190602 0x480b0490a0f00d848130f108049068191d83c1401a138490080917130188a0190701a81909241018a10)) (.d 49 0x180b03214080382806c210e83026144200c834091d828280a84e0c8053117992300c06204848c1018991 (.d 54 0x310f0780b0790a0500da01040181305108019068091d9141401a13879009d9170f0188801a8c01b009090a11 0xd070500d84e1d0604c2884019068123b050501809d49179f2300c06c04848f101898e)))) (.d 49 Zy (.d 40 0x61048302c0d0a00838500d83c3a1813144201906824761c14064025917a0460301882424f1018911 (.d 39 0x520b0530a1a80d8250e848131a908049068191d83c14014138a50084d17148188b8198ac1a819092d1018a11 0xc0b03428020e140360f0e8604c51080641a091d85050181386402b917a0460301882424f1018911))))) (.d 26 0x29904824c3202c0e02c03602908a5c0340070e86c41a0b11d812446031108d246000d1b80c070069093b2406093060b11 (.d 26 0x186500d901a0c3a88409172033106a480c306078a (.d 26 (.d 52 0x304a0d21a0603 (.d 22 (.d 49 0x16c0b16d0a1060e1400d8840d0070e8b108091068211d8311096d00a2117a09182d8188a01a00d1b8301c10102021090a13 (.d 39 0x12504832c3c27c0b09f4280020e1400362c10809041a0811d83884e0c11089f4020991813e06215c1a00c46e0c01c0204248d1018b13 0xa1048480b0490a02c0e1400d8510e8b108091068211d84a138311084900ab917a31180901880d1b8301c02109391018a13)) (.d 39 0xc43c27c1613f0a19006c0e03437210169068288ec5504e0f22127d0095e8b8640684543501f1b83c0e014424d82034f9060a93 Zz))) (.d 26 (.d 40 (.d 22 0x3941212058250a02c1c280361487459080920d04476250a0191084a014445e8c8c0071b8303804424e480c49060993 0x84412048160250a00d070500360c61d0b1080488340847617028031108248048845e4f23000d1b8180e00842484203091060a93) (.d 39 (.d 22 0x902c12850a00d9f41a04c3a2c84049068223b0a0502209c191084a0146460670d4071b8303804424e480c49060993 0x120b0130a0a00d90c0d0250e85908049068111d8281404413819108250093d180f21a8071b8181c0110921101849060a13) (.d 22 0x480b0490a02c0e1400d8510e8b108091068211d85014072138311084900be917a311800d1b8301c0210939101891060a13 Zz))) 0x20da0d3082198604))))) (.d 23 (.d 49 (.d 22 0x7f049250c9090f0380b0390a1560d81e0b90f080c3068481102f1d839028250f84910a3f178ad1819418a101a81b1c8a13 Zy) (.d 22 0x51048bc32230f0602c190a20036180b9c420490684044111d8243e111086402b3179e4605e189106af9018913 0x290486c320f0f0182c070a100360c0b8e420250682044091d8143e09108340257178f46032188706a89018913)) (.d 42 0x79048c00d8920b85d01059088090e8241286d06918110191d87b0f9191085c1519917891180301a8411ba61018c9060a13 (.d 42 0xaa4125cf0c94043c151039400362a60b83904a36d069400440d91d883c3e50110810452b1a1531645e381182c686a11b1b8b12 (.d 42 0x31c12178640b0f1001b0902e3b8084108030251241a20088111d82a1f104423b0a911179ae300806a068dd59018993 0xbc3205878800d84817104200c094490688022044760a87c41108a20114054888bc6118040350346eac80cc7060993)))))) 0x809020e201b44221875011121f444228dc909078a))))) (.d 51 0xa40e22070190300a1d0c41c0d82c55068123b06c14448bd09181b0330246e208104d09098f (.d 27 0x20da198602 (.d 27 (.d 39 (.d 40 0x2412414084e9000704 (.d 53 0x200388406c450e9020e424204c834091d820280484e048a409170f8351046e1c8108109098f (.d 58 (.d 49 0x2664328fd0f0030381600d8504200130c0e141a0201104a476254140aa84e0110f80844212114a73862a561a801c6e981020b12 (.d 23 0x9c864fd0f0981c500366205ca10816a0d28044148ec64140c4271443e5088520189dc3507c6e040e961020992 0x1dd0c9650f2800d8f00b9410816906940110511d8c814092138a10f941109f917308189181a83d1b83c1d1f1018a12)) 0xcb0f0f503a300d99d0723108299068391d812140ee13b81171181a9731bae41d4390921901ae5060a10))) (.d 44 ZA (.d 44 0xf80e08700d81350e80390703e10804901101f11d80f61382490f84911080b11486c8160d491785c918007d1b82411ca5c1018c11 (.d 23 (.d 40 0xd5048e838800d8d82e270e8a41c810817c1a0d1d9305074163345ee11804424d101890f 0x220386806c980b87a1d1241c6884091068223b0a0501709dc9178f23014066228dc5101898f) (.d 52 0x45824f00d8821d01c1c788402b068123b1004ec48bcf318140331886804849c101898e (.d 49 0x153c1c2030365cb05c3610405261d2d641c40684109906828a3b013452bec0b132517ae583125a0682928dc21d020b90 0xe6091400d85805c0843a03e0e03108069834440440523b0890f888884180582922f09b180b00c41586808237441018a92)))))) 0x1482500120ac1c490361284c29088761d1741c4083428110123b0543e148848917862301d46e3984851018992))))) (.d 51 0x2c121f0384048110981c1c2b068247631052245e6318140660909304063106090e (.d 27 0x20da198602 (.d 27 0x5f048210c81b038a0120f00d8a109813070f10807f068191d99917877180190924101821060a0f (.d 22 (.d 44 ZA (.d 44 0x1e09030382090082c0615040d8283c14760a290c16128bc4c60ba030506088e 0xa41210120782c1f0a9b036050981c1c2b06824766c162245e1518070660909304063d060910)) (.d 58 (.d 49 (.d 44 ZA (.d 44 0x6412090382048020b00c2a080d8242609078247603008245218161245e231802062b9018910 0x82c30aa036300a05871720628198708)) (.d 44 ZA (.d 44 0x6d0485d038181206a0b06b0a9900d80f0e8a9078291d86b008b41615b178ff1814e1881d1b81e1d029093f9018a12 0x6d0485d038181206a0b06b0a9900d80f0e8b5068291d86b008a81615b178ff1814e1881d1b81e1d029093f9018a12))) (.d 49 0x5048940e28120382c0f0a9403641098e41e2506824760f00a245e1b180b0620c1d02424c1018911 (.d 39 0x3c121b038502c150a940360b070bc1a091d8304e150081c5c58188646e081d42424c1018910 (.d 40 (.d 56 0x22c120581c1e0b03e151e0360b874550806e0d03476160a01f0083a2d20c5e5a8c04a18838380b8740684979018993 0x370482f038320b0330a8c80d825088170e85b068151d80d108330089f1787d180b61882d1b80c1c0121d01509239018a13) 0x2103850160a42a5006c150e8920d044760c0a01213852013445e408c0881883a370607408849d1018991)))))))))
-  ⟨⟨⟨⟨⟨d4,⟨n,a0⟩⟩,⟨⟨w,r⟩,⟨c1,a1⟩⟩⟩,⟨⟨⟨G,V⟩,⟨B,d2⟩⟩,⟨⟨b6,y⟩,⟨b8,a7⟩⟩⟩⟩,⟨⟨⟨b4,⟨a9,a2⟩⟩,⟨⟨v,W⟩,⟨L,N⟩⟩⟩,⟨⟨⟨J,U⟩,⟨b1,D⟩⟩,⟨⟨a3,S⟩,⟨P,a4⟩⟩⟩⟩⟩,⟨⟨⟨⟨E,⟨d0,d6⟩⟩,⟨⟨d1,b9⟩,⟨c9,I⟩⟩⟩,⟨⟨⟨b3,a5⟩,⟨c8,c5⟩⟩,⟨⟨old62,plusadv12⟩,⟨plusaug0,plusaug2⟩⟩⟩⟩,⟨⟨⟨plusaug21,⟨plusaug26,plusaug29⟩⟩,⟨⟨plusaug30,plusaug35⟩,⟨plusaug65,plusaug77⟩⟩⟩,⟨⟨⟨plusaug86,plusaug89⟩,⟨pluscut1,pluscut10⟩⟩,⟨⟨pluscut23,pluse63⟩,⟨pluspolar62,bad62⟩⟩⟩⟩⟩⟩
-  (by decide +kernel)
-set_option maxHeartbeats 14000000 in
-private theorem tree68eight_part8 {k l s a d o z i b yy R H T g e m π₀ xr yr uu zz:ℤ}
- (d4:0≤ b)
- (n:0≤ -i+e)
- (a0:0≤ 1-e)
- (w:0≤ H)
- (r:0≤ 1-i-H)
- (c1:0≤ -H+e)
- (a1:0≤ a)
- (G:0≤ a-z)
- (V:0≤ z)
- (B:0≤ 1-z)
- (d2:0≤ m)
- (b6:0≤ 2*o+4*g-m)
- (y:0≤ k+2*i-m)
- (b8:0≤ 1+2*d-o)
- (a7:0≤ -a-2*d+3*o+i)
- (b4:0≤ g)
- (a9:0≤ yy)
- (a2:0≤ -g∨0≤ -yy)
- (v:0≤ -l+2*s-o)
- (W:0≤ k+3*i+T)
- (L:0≤ 1+4*R-e+π₀)
- (N:0≤ 1+4*T+π₀)
- (J:0≤ a+3*i+2*m-π₀∨0≤ 4*i-e+4*m-π₀)
- (U:0≤ -l+2*i∨0≤ -l-o+2*i-2*g+2*m)
- (b1:0≤ -2*l+4*i+3*m)
- (D:0≤ 2*a+2*i+4*R+m)
- (a3:0≤ -b∨0≤ -a∨0≤ -2+a∨0≤ 1+k∨0≤ R)
- (S:0≤ -s∨0≤ -s-yy-R∨0≤ -s-T-g)
- (P:0≤ k-2*a-4*R+4*H∨0≤ k+l-o+4*H-2*g)
- (a4:0≤ -k+2*a+4*R-4*H+2*xr)
- (E:0≤ k-2*a-4*R+4*H-2*xr)
- (d0:0≤ l+2*a-o+4*R-2*g+2*yr)
- (d6:0≤ a-o+2*R-T-2*g+uu)
- (d1:0≤ -a+o+yy-R+g-zz)
- (b9:0≤ -uu+zz∨0≤ -yr+zz)
- (c9:0≤ 17*k-l-20*s+5*a+10*d-3*o-3*z+56*i-8*b+yy+2*R+4*H)
- (I:0≤ -R+T∨0≤ -8+R-T)
- (b3:0≤ -yr∨0≤ -4+yr)
- (a5:0≤ -d∨0≤ -1+d)
- (c8:0≤ -2*k-4*b+2*xr∨0≤ -4+2*k+4*b-2*xr)
- (c5:0≤ -4+k+2*z-xr∨0≤ -k-2*z+xr)
- (old62:0≤ 7*k-l-7*s+2*a+3*d-o-z+23*i-8*b+H+R)
- (plusadv12:0≤ a+e-i-m∨0≤ -m∨0≤ (k+2*i-m+z+e-i)-2∨0≤ 0-(k+2*i-m+z+e-i))
- (plusaug0:0≤ -e∨0≤ -g∨0≤ o-2*d-1)
- (plusaug2:0≤ -e∨0≤ -o+2*d∨0≤ g-1)
- (plusaug21:0≤ a+R+zz-o-g-yy)
- (plusaug26:0≤ 1-i)
- (plusaug29:0≤ 1-b)
- (plusaug30:0≤ i-1)
- (plusaug35:0≤ -m∨0≤ k+2*i-m-b)
- (plusaug65:0≤ -(m)+(0)∨0≤ (m)-(1))
- (plusaug77:0≤ -(s)+(0)∨0≤ (s)-(1))
- (plusaug86:0≤ -(a-z)+(0)∨0≤ (a-z)-(2))
- (plusaug89:0≤ -(xr)+(0)∨0≤ (xr)-(4))
- (pluscut1:0≤ (-3)-(R)∨0≤ (R)-(-2))
- (pluscut10:0≤ (4*g-1*xr)-(4))
- (pluscut23:0≤ (0)-(2*yy-2*g+zz)∨0≤ (2*yy-2*g+zz)-(4))
- (pluse63:0≤ 4*k-2*l-s+a+d-o-4*z+17*i-8*b+R+4*H)
- (pluspolar62:0≤ 2*o+4*g-3*m∨0≤ o+2*g-m-i-a-2*R∧0≤ -o-2*g+m+i+a+2*R)
- (bad62:8*k-1*l-8*s+3*a+9*d-4*o-5*z+31*i-17*b+2*R+24*H<0) : False:=by
- rcases a2 with a2|a2
- ·exact FastSum72.sumFalse
-    (ProximityPrize.SubmissionBinaryLower.ContextRows67.YcB k l s a d o z i b yy R H T g e m π₀ xr yr uu zz)
-    (open ProximityPrize.SubmissionBinaryLower.ContextRows67 in (YC (YW (Y7 (Y9 XAs (Y0 Xap Xa0)) (Y1 XCr (YR Xgz XfL))) (YM (YX (YT XaV XeF) (YY XC (Yd Xev))) (YG (YQ XaK Xx) (YD Xer Xmx)))) (Yi (YH (YJ (YI Xdy XqP) (YO (Yd (Ye Xw5 (Yc Xa (Yb Xn0 XM)))) Xb0)) (Yw (Yy Xcc (Yd (Ye Xtt (Yc Xa XfP)))) (YF (Yd (Ye (Yc Xa (Yb XdV XG)) (Yc Xa (Ya Xd7 XG)))) Xuc))) (Yh (Yl (YB XtQ Xz) (Yj XH Xdk)) (Yf (Ys (Yd (Ye XcA (Yc Xa (Yb Xzg Xal)))) (Yd (Yc Xa (Yb (Yb Xb9 XcZ) XD)))) (Ym Xq9 (Yo (Yd (Ye Xtx (Yau (Yc Xa (Yb (Yb (Yb (Yb (Ya Xq XM) Xw) Xo) Xp) Xs)) (Yc Xa (Ya (Ya (Ya (Ya (Yb XeJ XM) Xw) Xo) Xp) Xs))))) (Yd (Yah (Ya (Ya (Yb (Ya (Yb (Yb (Ya (Ya (Yb (Yb Xky XjH) XeW) Xdd) XFn) Xfv) Xfe) (.mulL 31 Xo)) XyU) Xs) (.mulL 24 XR)) Xa)))))))))
-    (.d 24 0x30020c30d8603 (.d 24 (.d 18 0x4124416184c50e8784 (.d 17 0x644008878110eb921b464343a0600909910126c022408312905822081fc0c3f8143901098f (.d 17 0x9a09172089ed0586509883041730503f100170b9540c12f0d03f0d8c90e8490f033063c3008a0f (.d 21 0x6002a4d049ac0885a0d144163384c9504042204403070868210d99a1d0a43c358319100898f (.d 15 0x1e04030102054081e060e04088282414400a170c0c128684c36ba010503888e (.d 31 (.d 28 0x1d01020150681e0d8381c090b0110e4120c8801b0001a17140304c868330d84c1c0543c0b07d75008991 0x6d0205d010180a86a0786b071900880f098a9048291006b000b40c15b0d0ff0d94e0e01d0e81e0f829063f9008a12) 0x207830704090808a10585098300030d890e880f8506080b)))))) 0x305a0c0602))
-    ⟨⟨⟨⟨⟨n,w⟩,⟨G,V⟩⟩,⟨⟨B,d2⟩,⟨b6,y⟩⟩⟩,⟨⟨⟨a7,b4⟩,⟨a9,a2⟩⟩,⟨⟨v,W⟩,⟨N,J⟩⟩⟩⟩,⟨⟨⟨⟨b1,S⟩,⟨P,a4⟩⟩,⟨⟨E,I⟩,⟨c5,old62⟩⟩⟩,⟨⟨⟨plusaug2,plusaug26⟩,⟨plusaug29,plusaug30⟩⟩,⟨⟨plusaug35,pluscut10⟩,⟨pluse63,⟨pluspolar62,bad62⟩⟩⟩⟩⟩⟩
+private theorem aw {k l s a d o z i b yy R H T g e m π₀ xr yr uu zz:ℤ}
+ (d4:0<=b)
+ (n:0<= -i+e)
+ (a0:0<=1-e)
+ (w:0<=H)
+ (r:0<=1-i-H)
+ (c1:0<= -H+e)
+ (a1:0<=a)
+ (G:0<=a-z)
+ (V:0<=z)
+ (B:0<=1-z)
+ (d2:0<=m)
+ (b6:x6B o g m)
+ (y:0<=k+2*i-m)
+ (b8:0<=1+2*d-o)
+ (a7:x9r a d o i)
+ (b4:0<=g)
+ (a9:0<=yy)
+ (a2:x7Q g yy)
+ (v:0<= -l+2*s-o)
+ (W:0<=k+3*i+T)
+ (L:x7U R e π₀)
+ (N:x6X T π₀)
+ (J:bZN a i m π₀ e)
+ (U:xKC l i o g m)
+ (b1:bZm l i m)
+ (D:x7r a i R m)
+ (a3:bZu b a k R)
+ (S:bZG s yy R T g)
+ (P:J4S k a R H l o g)
+ (a4:bZq k a R H xr)
+ (E:bZj k a R H xr)
+ (d0:bZl l a o R g yr)
+ (d6:x74 a o R T g uu)
+ (d1:x7y a o yy R g zz)
+ (b9:xvt uu zz yr)
+ (c9:J6P k l s a d o z i b yy R H)
+ (I:J8Z R T)
+ (b3:J5h yr)
+ (a5:bZH d)
+ (c8:J8R k b xr)
+ (c5:J86 k z xr)
+ (aF:J6s k l s a d o z i b H R)
+ (ubc:bZC a e i m k z)
+ (ucr:bZR e g o d)
+ (ucp:J4t e o d g)
+ (ujY:0<=a+R+zz-o-g-yy)
+ (aH:0<=1-i)
+ (ubn:0<=1-b)
+ (ubd:0<=i-1)
+ (ukV:J7g m k i b)
+ (ueN:bZn m)
+ (ujx:bZn s)
+ (ujn:J5Q a z)
+ (ucA:J9j xr)
+ (uch:Jad R)
+ (udU:0<=(4*g-1*xr)-(4))
+ (aI:J9w yy g zz)
+ (aD:J6X k l s a d o z i b R H)
+ (aC:bZM o g m i a R)
+ (aG:8*k-1*l-8*s+3*a+9*d-4*o-5*z+31*i-17*b+2*R+24*H<0):False:=by
+ obtain a2|a2:=a2
+ ·exact ProximityPrize.SubmissionBinaryLower.IntSum67.sumFalse
+    (ebV k l s a d o z i b yy R H T g e m π₀ xr yr uu zz)
+   jFw
+    (jP 24 (wC 0xc00830c36) (jP 24 (jP 18 (wRg 0x10491058613143a) (jP 17 (jD 1061775 0x2e7871e388be6c7f1275c4fa0fa86e7a79cea1c6bc08f) (jP 17 (jD 1205135 0x3c31818e5e04b51478b300f585c4903bc13d1d53a4c85c408f) (jP 21 (jD 1049487 0x79130ca43c37e32a2a0d013a49d8e7a3c3abf49835408f) (jP 15 (jD 791438 0xa1108d402392321a416cf4716a71007f) (jP 31 (jP 28 (jD 1065873 0x16324310974a011f106fb42e630783d109593d396815ce007f) (wQd 0x264689fa159c326829914f351b43f71a0f073894d659a2cd8f3a007f)) (wIV 0x388f20307e83c1e7c80e200ff))))))) (wA 0xc16830)))
+    ⟨⟨⟨⟨⟨n,w⟩,⟨G,V⟩⟩,⟨⟨B,d2⟩,⟨b6,y⟩⟩⟩,⟨⟨⟨a7,b4⟩,⟨a9,a2⟩⟩,⟨⟨v,W⟩,⟨N,J⟩⟩⟩⟩,⟨⟨⟨⟨b1,S⟩,⟨P,a4⟩⟩,⟨⟨E,I⟩,⟨c5,aF⟩⟩⟩,⟨⟨⟨ucp,aH⟩,⟨ubn,ubd⟩⟩,⟨⟨ukV,udU⟩,⟨aD,⟨aC,aG⟩⟩⟩⟩⟩⟩
     (by decide +kernel)
- ·exact tree68eight_part7 d4 n a0 w r c1 a1 G V B d2 b6 y b8 a7 b4 a9 a2 v W L N J U b1 D a3 S P a4 E d0 d6 d1 b9 c9 I b3 a5 c8 c5 old62 plusadv12 plusaug0 plusaug2 plusaug21 plusaug26 plusaug29 plusaug30 plusaug35 plusaug65 plusaug77 plusaug86 plusaug89 pluscut1 pluscut10 pluscut23 pluse63 pluspolar62 bad62
-
+ ·exact av d4 n a0 w r c1 a1 G V B d2 b6 y b8 a7 b4 a9 a2 v W L N J U b1 D a3 S P a4 E d0 d6 d1 b9 c9 I b3 a5 c8 c5 aF ubc ucr ucp ujY aH ubn ubd ukV ueN ujx ujn ucA uch udU aI aD aC aG
 set_option maxHeartbeats 14000000 in
-private theorem tree68eight_part9 {k l s a d o z i b yy R H T g e m π₀ xr yr uu zz:ℤ}
- (d4:0≤ b)
- (n:0≤ -i+e)
- (a0:0≤ 1-e)
- (w:0≤ H)
- (r:0≤ 1-i-H)
- (c1:0≤ -H+e)
- (a1:0≤ a)
- (G:0≤ a-z)
- (V:0≤ z)
- (B:0≤ 1-z)
- (d2:0≤ m)
- (b6:0≤ 2*o+4*g-m)
- (y:0≤ k+2*i-m)
- (A:0≤ -2*d+o)
- (b8:0≤ 1+2*d-o)
- (a7:0≤ -a-2*d+3*o+i)
- (b4:0≤ g)
- (a9:0≤ yy)
- (a2:0≤ -g∨0≤ -yy)
- (v:0≤ -l+2*s-o)
- (W:0≤ k+3*i+T)
- (L:0≤ 1+4*R-e+π₀)
- (N:0≤ 1+4*T+π₀)
- (J:0≤ a+3*i+2*m-π₀∨0≤ 4*i-e+4*m-π₀)
- (U:0≤ -l+2*i∨0≤ -l-o+2*i-2*g+2*m)
- (b1:0≤ -2*l+4*i+3*m)
- (D:0≤ 2*a+2*i+4*R+m)
- (a3:0≤ -b∨0≤ -a∨0≤ -2+a∨0≤ 1+k∨0≤ R)
- (S:0≤ -s∨0≤ -s-yy-R∨0≤ -s-T-g)
- (M:0≤ a+d-o+R+g∨0≤ 2+2*a+4*d-2*o+2*i+4*R+8*g-2*e-m)
- (P:0≤ k-2*a-4*R+4*H∨0≤ k+l-o+4*H-2*g)
- (a4:0≤ -k+2*a+4*R-4*H+2*xr)
- (E:0≤ k-2*a-4*R+4*H-2*xr)
- (d0:0≤ l+2*a-o+4*R-2*g+2*yr)
- (c3:0≤ -l-2*a+o-4*R+2*g-2*yr)
- (d6:0≤ a-o+2*R-T-2*g+uu)
- (d1:0≤ -a+o+yy-R+g-zz)
- (b9:0≤ -uu+zz∨0≤ -yr+zz)
- (b2:0≤ 9*k-l-10*s+2*a+4*d-o-3*z+31*i+3*H)
- (c9:0≤ 17*k-l-20*s+5*a+10*d-3*o-3*z+56*i-8*b+yy+2*R+4*H)
- (I:0≤ -R+T∨0≤ -8+R-T)
- (b3:0≤ -yr∨0≤ -4+yr)
- (a5:0≤ -d∨0≤ -1+d)
- (c8:0≤ -2*k-4*b+2*xr∨0≤ -4+2*k+4*b-2*xr)
- (c5:0≤ -4+k+2*z-xr∨0≤ -k-2*z+xr)
- (old62:0≤ 7*k-l-7*s+2*a+3*d-o-z+23*i-8*b+H+R)
- (score62:0≤ 10*k-6*l+3*a+4*d-6*o-11*z+49*i-21*b+2*R+9*H)
- (plusadv12:0≤ a+e-i-m∨0≤ -m∨0≤ (k+2*i-m+z+e-i)-2∨0≤ 0-(k+2*i-m+z+e-i))
- (plusaug0:0≤ -e∨0≤ -g∨0≤ o-2*d-1)
- (plusaug108:0≤ -(R-T)+(8)∨0≤ (R-T)-(16))
- (plusaug2:0≤ -e∨0≤ -o+2*d∨0≤ g-1)
- (plusaug21:0≤ a+R+zz-o-g-yy)
- (plusaug26:0≤ 1-i)
- (plusaug29:0≤ 1-b)
- (plusaug30:0≤ i-1)
- (plusaug35:0≤ -m∨0≤ k+2*i-m-b)
- (plusaug53:0≤ -(R)+(0)∨0≤ (R)-(1))
- (plusaug65:0≤ -(m)+(0)∨0≤ (m)-(1))
- (plusaug77:0≤ -(s)+(0)∨0≤ (s)-(1))
- (plusaug86:0≤ -(a-z)+(0)∨0≤ (a-z)-(2))
- (plusaug89:0≤ -(xr)+(0)∨0≤ (xr)-(4))
- (pluscut1:0≤ (-3)-(R)∨0≤ (R)-(-2))
- (pluscut10:0≤ (0)-(4*g-1*xr)∨0≤ (4*g-1*xr)-(4))
- (pluscut23:0≤ (0)-(2*yy-2*g+zz)∨0≤ (2*yy-2*g+zz)-(4))
- (pluse63:0≤ 4*k-2*l-s+a+d-o-4*z+17*i-8*b+R+4*H)
- (pluspolar62:0≤ 2*o+4*g-3*m∨0≤ o+2*g-m-i-a-2*R∧0≤ -o-2*g+m+i+a+2*R)
- (bad62:8*k-1*l-8*s+3*a+9*d-4*o-5*z+31*i-17*b+2*R+24*H<0) : False:=by
- rcases pluscut10 with pluscut10|pluscut10;exact tree68eight_part6 d4 n a0 w r c1 a1 G V B d2 b6 y A b8 a7 b4 a9 a2 v W L N J b1 D a3 S M a4 E d0 c3 d6 d1 b9 b2 c9 I b3 a5 c8 c5 old62 score62 plusadv12 plusaug0 plusaug108 plusaug2 plusaug21 plusaug26 plusaug29 plusaug30 plusaug35 plusaug53 plusaug65 plusaug77 plusaug86 plusaug89 pluscut1 pluscut10 pluscut23 pluse63 pluspolar62 bad62;exact tree68eight_part8 d4 n a0 w r c1 a1 G V B d2 b6 y b8 a7 b4 a9 a2 v W L N J U b1 D a3 S P a4 E d0 d6 d1 b9 c9 I b3 a5 c8 c5 old62 plusadv12 plusaug0 plusaug2 plusaug21 plusaug26 plusaug29 plusaug30 plusaug35 plusaug65 plusaug77 plusaug86 plusaug89 pluscut1 pluscut10 pluscut23 pluse63 pluspolar62 bad62
-
+private theorem aA {k l s a d o z i b yy R H T g e m π₀ xr yr uu zz:ℤ}
+ (d4:0<=b)
+ (n:0<= -i+e)
+ (a0:0<=1-e)
+ (w:0<=H)
+ (r:0<=1-i-H)
+ (c1:0<= -H+e)
+ (a1:0<=a)
+ (G:0<=a-z)
+ (V:0<=z)
+ (B:0<=1-z)
+ (d2:0<=m)
+ (b6:x6B o g m)
+ (y:0<=k+2*i-m)
+ (A:0<= -2*d+o)
+ (b8:0<=1+2*d-o)
+ (a7:x9r a d o i)
+ (b4:0<=g)
+ (a9:0<=yy)
+ (a2:x7Q g yy)
+ (v:0<= -l+2*s-o)
+ (W:0<=k+3*i+T)
+ (L:x7U R e π₀)
+ (N:x6X T π₀)
+ (J:bZN a i m π₀ e)
+ (U:xKC l i o g m)
+ (b1:bZm l i m)
+ (D:x7r a i R m)
+ (a3:bZu b a k R)
+ (S:bZG s yy R T g)
+ (M:bZ7 a d o R g i e m)
+ (P:J4S k a R H l o g)
+ (a4:bZq k a R H xr)
+ (E:bZj k a R H xr)
+ (d0:bZl l a o R g yr)
+ (c3:bZh l a o R g yr)
+ (d6:x74 a o R T g uu)
+ (d1:x7y a o yy R g zz)
+ (b9:xvt uu zz yr)
+ (b2:x_m k l s a d o z i H)
+ (c9:J6P k l s a d o z i b yy R H)
+ (I:J8Z R T)
+ (b3:J5h yr)
+ (a5:bZH d)
+ (c8:J8R k b xr)
+ (c5:J86 k z xr)
+ (aF:J6s k l s a d o z i b H R)
+ (aH:J72 k l a d o z i b R H)
+ (ubc:bZC a e i m k z)
+ (ucr:bZR e g o d)
+ (aK:JcS R T)
+ (ucp:J4t e o d g)
+ (ujY:0<=a+R+zz-o-g-yy)
+ (aI:0<=1-i)
+ (ubn:0<=1-b)
+ (ubd:0<=i-1)
+ (ukV:J7g m k i b)
+ (uxA:bZn R)
+ (ueN:bZn m)
+ (ujx:bZn s)
+ (ujn:J5Q a z)
+ (ucA:J9j xr)
+ (uch:Jad R)
+ (udU:J97 g xr)
+ (aJ:J9w yy g zz)
+ (aD:J6X k l s a d o z i b R H)
+ (aC:bZM o g m i a R)
+ (aG:8*k-1*l-8*s+3*a+9*d-4*o-5*z+31*i-17*b+2*R+24*H<0):False:=by
+ obtain udU|udU:=udU
+ ·exact aq d4 n a0 w r c1 a1 G V B d2 b6 y A b8 a7 b4 a9 a2 v W L N J b1 D a3 S M a4 E d0 c3 d6 d1 b9 b2 c9 I b3 a5 c8 c5 aF aH ubc ucr aK ucp ujY aI ubn ubd ukV uxA ueN ujx ujn ucA uch udU aJ aD aC aG
+ ·exact aw d4 n a0 w r c1 a1 G V B d2 b6 y b8 a7 b4 a9 a2 v W L N J U b1 D a3 S P a4 E d0 d6 d1 b9 c9 I b3 a5 c8 c5 aF ubc ucr ucp ujY aI ubn ubd ukV ueN ujx ujn ucA uch udU aJ aD aC aG
 set_option maxHeartbeats 140000000 in
-private theorem tree68eight {k l s a d o z i b yy R H T g e m π₀ xr yr uu zz:ℤ}
- (d4:0≤ b)
- (n:0≤ -i+e)
- (a0:0≤ 1-e)
- (w:0≤ H)
- (r:0≤ 1-i-H)
- (c1:0≤ -H+e)
- (a1:0≤ a)
- (G:0≤ a-z)
- (V:0≤ z)
- (B:0≤ 1-z)
- (d2:0≤ m)
- (b6:0≤ 2*o+4*g-m)
- (y:0≤ k+2*i-m)
- (A:0≤ -2*d+o)
- (b8:0≤ 1+2*d-o)
- (a7:0≤ -a-2*d+3*o+i)
- (b4:0≤ g)
- (a9:0≤ yy)
- (a2:0≤ -g∨0≤ -yy)
- (v:0≤ -l+2*s-o)
- (W:0≤ k+3*i+T)
- (L:0≤ 1+4*R-e+π₀)
- (N:0≤ 1+4*T+π₀)
- (J:0≤ a+3*i+2*m-π₀∨0≤ 4*i-e+4*m-π₀)
- (U:0≤ -l+2*i∨0≤ -l-o+2*i-2*g+2*m)
- (b1:0≤ -2*l+4*i+3*m)
- (D:0≤ 2*a+2*i+4*R+m)
- (a3:0≤ -b∨0≤ -a∨0≤ -2+a∨0≤ 1+k∨0≤ R)
- (S:0≤ -s∨0≤ -s-yy-R∨0≤ -s-T-g)
- (M:0≤ a+d-o+R+g∨0≤ 2+2*a+4*d-2*o+2*i+4*R+8*g-2*e-m)
- (P:0≤ k-2*a-4*R+4*H∨0≤ k+l-o+4*H-2*g)
- (a4:0≤ -k+2*a+4*R-4*H+2*xr)
- (E:0≤ k-2*a-4*R+4*H-2*xr)
- (d0:0≤ l+2*a-o+4*R-2*g+2*yr)
- (c3:0≤ -l-2*a+o-4*R+2*g-2*yr)
- (d6:0≤ a-o+2*R-T-2*g+uu)
- (d1:0≤ -a+o+yy-R+g-zz)
- (b9:0≤ -uu+zz∨0≤ -yr+zz)
- (b2:0≤ 9*k-l-10*s+2*a+4*d-o-3*z+31*i+3*H)
- (c9:0≤ 17*k-l-20*s+5*a+10*d-3*o-3*z+56*i-8*b+yy+2*R+4*H)
- (I:0≤ -R+T∨0≤ -8+R-T)
- (c0:0≤ -i∨0≤ -1+i)
- (b3:0≤ -yr∨0≤ -4+yr)
- (a5:0≤ -d∨0≤ -1+d)
- (c8:0≤ -2*k-4*b+2*xr∨0≤ -4+2*k+4*b-2*xr)
- (c5:0≤ -4+k+2*z-xr∨0≤ -k-2*z+xr)
- (old62:0≤ 7*k-l-7*s+2*a+3*d-o-z+23*i-8*b+H+R)
- (score62:0≤ 10*k-6*l+3*a+4*d-6*o-11*z+49*i-21*b+2*R+9*H)
- (plusadv12:0≤ a+e-i-m∨0≤ -m∨0≤ (k+2*i-m+z+e-i)-2∨0≤ 0-(k+2*i-m+z+e-i))
- (plusaug0:0≤ -e∨0≤ -g∨0≤ o-2*d-1)
- (plusaug108:0≤ -(R-T)+(8)∨0≤ (R-T)-(16))
- (plusaug2:0≤ -e∨0≤ -o+2*d∨0≤ g-1)
- (plusaug21:0≤ a+R+zz-o-g-yy)
- (plusaug26:0≤ 1-i)
- (plusaug29:0≤ 1-b)
- (plusaug30:0≤ -b∨0≤ i-1)
- (plusaug35:0≤ -m∨0≤ k+2*i-m-b)
- (plusaug53:0≤ -(R)+(0)∨0≤ (R)-(1))
- (plusaug65:0≤ -(m)+(0)∨0≤ (m)-(1))
- (plusaug77:0≤ -(s)+(0)∨0≤ (s)-(1))
- (plusaug86:0≤ -(a-z)+(0)∨0≤ (a-z)-(2))
- (plusaug89:0≤ -(xr)+(0)∨0≤ (xr)-(4))
- (pluscut1:0≤ (-3)-(R)∨0≤ (R)-(-2))
- (pluscut10:0≤ (0)-(4*g-1*xr)∨0≤ (4*g-1*xr)-(4))
- (pluscut23:0≤ (0)-(2*yy-2*g+zz)∨0≤ (2*yy-2*g+zz)-(4))
- (pluse63:0≤ 4*k-2*l-s+a+d-o-4*z+17*i-8*b+R+4*H)
- (plusnnI:0≤ i)
- (pluspolar62:0≤ 2*o+4*g-3*m∨0≤ o+2*g-m-i-a-2*R∧0≤ -o-2*g+m+i+a+2*R)
- (plussu:0≤ s):
- 0≤8*k-1*l-8*s+3*a+9*d-4*o-5*z+31*i-17*b+2*R+24*H:=by
+private theorem aB {k l s a d o z i b yy R H T g e m π₀ xr yr uu zz:ℤ}
+ (d4:0<=b)
+ (n:0<= -i+e)
+ (a0:0<=1-e)
+ (w:0<=H)
+ (r:0<=1-i-H)
+ (c1:0<= -H+e)
+ (a1:0<=a)
+ (G:0<=a-z)
+ (V:0<=z)
+ (B:0<=1-z)
+ (d2:0<=m)
+ (b6:x6B o g m)
+ (y:0<=k+2*i-m)
+ (A:0<= -2*d+o)
+ (b8:0<=1+2*d-o)
+ (a7:x9r a d o i)
+ (b4:0<=g)
+ (a9:0<=yy)
+ (a2:x7Q g yy)
+ (v:0<= -l+2*s-o)
+ (W:0<=k+3*i+T)
+ (L:x7U R e π₀)
+ (N:x6X T π₀)
+ (J:bZN a i m π₀ e)
+ (U:xKC l i o g m)
+ (b1:bZm l i m)
+ (D:x7r a i R m)
+ (a3:bZu b a k R)
+ (S:bZG s yy R T g)
+ (M:bZ7 a d o R g i e m)
+ (P:J4S k a R H l o g)
+ (a4:bZq k a R H xr)
+ (E:bZj k a R H xr)
+ (d0:bZl l a o R g yr)
+ (c3:bZh l a o R g yr)
+ (d6:x74 a o R T g uu)
+ (d1:x7y a o yy R g zz)
+ (b9:xvt uu zz yr)
+ (b2:x_m k l s a d o z i H)
+ (c9:J6P k l s a d o z i b yy R H)
+ (I:J8Z R T)
+ (c0:bZH i)
+ (b3:J5h yr)
+ (a5:bZH d)
+ (c8:J8R k b xr)
+ (c5:J86 k z xr)
+ (aG:J6s k l s a d o z i b H R)
+ (aF:J72 k l a d o z i b R H)
+ (ubc:bZC a e i m k z)
+ (ucr:bZR e g o d)
+ (aJ:JcS R T)
+ (ucp:J4t e o d g)
+ (ujY:0<=a+R+zz-o-g-yy)
+ (aH:0<=1-i)
+ (ubn:0<=1-b)
+ (ubd:bZs b i)
+ (ukV:J7g m k i b)
+ (uxA:bZn R)
+ (ueN:bZn m)
+ (ujx:bZn s)
+ (ujn:J5Q a z)
+ (ucA:J9j xr)
+ (uch:Jad R)
+ (udU:J97 g xr)
+ (aI:J9w yy g zz)
+ (aD:J6X k l s a d o z i b R H)
+ (plusnnI:0<=i)
+ (aC:bZM o g m i a R)
+ (plussu:0<=s):
+ 0<=8*k-1*l-8*s+3*a+9*d-4*o-5*z+31*i-17*b+2*R+24*H:=by
  by_contra! bad62
- rcases plusaug30 with plusaug30|plusaug30;exact tree68eight_part1 d4 n a0 w r c1 a1 G V B d2 b6 y A b8 a7 b4 a9 a2 v W L N J U b1 D S M P a4 E d0 c3 d6 d1 b9 b2 c9 I c0 b3 a5 c8 c5 old62 score62 plusadv12 plusaug2 plusaug21 plusaug26 plusaug30 plusaug53 plusaug65 plusaug77 plusaug86 plusaug89 pluscut10 pluscut23 pluse63 plusnnI pluspolar62 plussu bad62;exact tree68eight_part9 d4 n a0 w r c1 a1 G V B d2 b6 y A b8 a7 b4 a9 a2 v W L N J U b1 D a3 S M P a4 E d0 c3 d6 d1 b9 b2 c9 I b3 a5 c8 c5 old62 score62 plusadv12 plusaug0 plusaug108 plusaug2 plusaug21 plusaug26 plusaug29 plusaug30 plusaug35 plusaug53 plusaug65 plusaug77 plusaug86 plusaug89 pluscut1 pluscut10 pluscut23 pluse63 pluspolar62 bad62
-
+ obtain ubd|ubd:=ubd
+ ·exact aj d4 n a0 w r c1 a1 G V B d2 b6 y A b8 a7 b4 a9 a2 v W L N J U b1 D S M P a4 E d0 c3 d6 d1 b9 b2 c9 I c0 b3 a5 c8 c5 aG aF ubc ucp ujY aH ubd uxA ueN ujx ujn ucA udU aI aD plusnnI aC plussu bad62
+ ·exact aA d4 n a0 w r c1 a1 G V B d2 b6 y A b8 a7 b4 a9 a2 v W L N J U b1 D a3 S M P a4 E d0 c3 d6 d1 b9 b2 c9 I b3 a5 c8 c5 aG aF ubc ucr aJ ucp ujY aH ubn ubd ukV uxA ueN ujx ujn ucA uch udU aI aD aC bad62
 variable {o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w fee:ℤ}
 set_option maxHeartbeats 7000000 in
-theorem r68eight (r:Cell .eight o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w) (pr:Prior .eight k l s a d o i b yy P R H T v)
- {flag active:Bool} (det0:BonusSite64 .eight flag active (k+4*H) o l a g yy R T v w fee):
- 0≤8*k-1*l-8*s+3*a+9*d-4*o-5*(a%2)+31*i-17*b+2*R+24*H:=by
- have old62:=row_l r pr
- simp only[grade] at old62
- have score62:=row62l r pr
+theorem KaB (r:Cell .eight o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w) (pr:klv .eight k l s a d o i b yy P R H T v)
+ {flag active:Bool} (aI:ulN .eight flag active (k+4*H) o l a g yy R T v w fee):
+ 0<=8*k-1*l-8*s+3*a+9*d-4*o-5*(a%2)+31*i-17*b+2*R+24*H:=by
+ have aF:=row_l r pr
+ simp only[grade] at aF
+ have aG:=kEs r pr
  have r0:=r.data.site
  have r3:=r.bs
  have r5:=r.data.leading
@@ -811,10 +797,10 @@ theorem r68eight (r:Cell .eight o g a h y m k Q l R T θ g₁ f d s π₀ zd i e
  have r11:=r.data.determinant
  have r12:=r.data.companion
  have r13:=r.data.source
- have r15:=r.data.second_source
- have r17:=r.data.denominator
+ have aH:=r.data.second_source
+ have aK:=r.data.denominator
  have r18:=r.data.second_factor
- have r19:=r.data.second_wronskian
+ have aM:=r.data.second_wronskian
  have r20:=r.data.polar
  have r21:=r.data.polar_lower
  have r22:=r.data.leading_odd
@@ -825,14 +811,14 @@ theorem r68eight (r:Cell .eight o g a h y m k Q l R T θ g₁ f d s π₀ zd i e
  have r27:=r.g0
  have r28:=r.g1
  have r29:=r.node
- have r30:=r.par
+ have aD:=r.par
  have r31:=r.s0
- have r32:=r.ke
+ have aC:=r.ke
  have r33:=r.boost
- have r34:=r.h0
+ have aO:=r.h0
  have r35:=r.hc
- have r38:=r.tp
- have r39:=r.ro
+ have aP:=r.tp
+ have aL:=r.ro
  have r40:=r.one
  have r41:=r.sharp
  have r42:=r.sharper
@@ -841,93 +827,93 @@ theorem r68eight (r:Cell .eight o g a h y m k Q l R T θ g₁ f d s π₀ zd i e
  have yr0:=r.yr
  have hh:=r.hh
  have la:=r.large
- obtain ⟨r43,r44,r45,r46,r47,dy⟩:=r.ze rfl
+ obtain ⟨r43,r44,aN,r46,r47,dy⟩:=r.ze rfl
  obtain ⟨J,W,je,we,op⟩:=loc_old r.raw rfl
  simp only[Tag.route,Route.point] at op
  obtain ⟨previous,Ext,old₁,old₂⟩:=pr.2 rfl
  obtain ⟨pa,pc⟩:=old₁ true
  obtain ⟨pb,pd⟩:=old₁ false
- simp only[Tag.route,score,bonus43,ite_true,ite_false,Bool.false_eq_true] at pa pb pc pd
+ simp only[Tag.route,score,ufZ,ite_true,ite_false,Bool.false_eq_true] at pa pb pc pd
  have pe:=old₂ (by simp[Tag.route])
- simp only[Tag.route,extra53] at pe
+ simp only[Tag.route,uey] at pe
  obtain ⟨xr,yr,uu,zz,ex,ey,eu,ez,⟨tx,ty,tz⟩,⟨tu,tv,tw⟩,spec⟩:=r.raw.atPlace
  have he:=spec.new
  simp only[Tag.extra] at he
  have na:=he
  subst zd
- obtain ⟨x₀,y₀,u₀,z₀,_,_,hu,hz,det⟩:=det0
+ obtain ⟨x₀,y₀,u₀,z₀,_,_,hu,hz,det⟩:=aI
  rw[show u₀=uu by omega,show z₀=zz by omega] at det
- simp only[detail64] at det
+ simp only[unC] at det
  obtain ⟨eo,et,_⟩:=det
- have ex63:=r63eight r pr
- refine tree68eight (k:=k) (l:=l) (s:=s) (a:=a) (d:=d) (o:=o) (z:=(a%2)) (i:=i) (b:=b) (yy:=yy) (R:=R) (H:=H) (T:=T) (g:=g) (e:=e) (m:=m) (π₀:=π₀) (xr:=xr) (yr:=yr) (uu:=uu) (zz:=zz) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
- ·clear * - r3;omega
- ·clear * - r0;omega
- ·clear * - r0;omega
- ·clear * - r34;omega
- ·clear * - r35;omega
- ·clear * - hh;omega
- ·clear * - r5;omega
- ·clear * - r5;omega
- ·clear * - ;omega
- ·clear * - ;omega
- ·clear * - r9;omega
- ·clear * - r10 r8;omega
- ·clear * - r11;omega
- ·clear * - r15 r18;omega
- ·clear * - r15 r18;omega
- ·clear * - r18 r44 r6 r7;omega
- ·clear * - r27;omega
- ·clear * - r17;omega
- ·clear * - red;omega
- ·clear * - r45;omega
- ·clear * - r38;omega
- ·clear * - r39;omega
- ·clear * - r24;omega
- ·clear * - r18 r23 r44 r6 r7 r9;omega
- ·clear * - r12 r8;omega
- ·clear * - r10 r12 r8 r9;omega
- ·clear * - r10 r21 r8 r9;omega
- ·clear * - r0 r11 r3 r40 r9;omega
- ·clear * - r18 r25 r43;omega
- ·clear * - r18 r19 r41 r43 r8;omega
- ·clear * - r8 tr;omega
- ·clear * - ex;omega
- ·clear * - ex;omega
- ·clear * - ey;omega
- ·clear * - ey;omega
- ·clear * - eu;omega
- ·clear * - ez;omega
- ·clear * - tv;omega
- ·clear * - pa;omega
- ·clear * - pb;omega
- ·clear * - ex ey je op we;omega
- ·clear * - ;omega
- ·clear * - ex ey je op we;omega
- ·clear * - ;omega
- ·clear * - ex ey je op r32 we;omega
- ·clear * - ex ey je op we;omega
- ·clear * - old62;omega
- ·clear * - score62;omega
- ·clear * - r26 r32 r0 r11;omega
- ·clear * - r29 r44 r18 r0;omega
- ·clear * - r0 r32 r30 r18 na op we je ex ey eu ez eo et;omega
- ·clear * - r29 r44 r18 r0;omega
- ·clear * - ez;omega
- ·clear * - r0;omega
- ·clear * - r3 r0;omega
- ·clear * - r3 r0;omega
- ·clear * - r33 r3 r0 r11;omega
- ·clear * - r0 r32 r30 r18 na op we je ex ey eu ez eo et;omega
- ·clear * - r0 r32 r30 r18 na op we je ex ey eu ez eo et;omega
- ·clear * - r0 r32 r30 r18 na op we je ex ey eu ez eo et;omega
- ·clear * - ;omega
- ·clear * - r0 r32 r30 r18 na op we je ex ey eu ez eo et;omega
- ·clear * - r0 r32 r30 r18 na op we je ex ey eu ez eo et;omega
- ·clear * - r0 r32 r30 r18 na op we je ex ey eu ez eo et;omega
- ·clear * - r0 r32 r30 r18 na op we je ex ey eu ez eo et;omega
- ·clear * - ex63;omega
- ·clear * - r0;omega
- ·clear * - r20 r8;omega
- ·clear * - r31;omega
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60
+ have aJ:=K0e r pr
+ refine aB (k:=k) (l:=l) (s:=s) (a:=a) (d:=d) (o:=o) (z:=(a%2)) (i:=i) (b:=b) (yy:=yy) (R:=R) (H:=H) (T:=T) (g:=g) (e:=e) (m:=m) (π₀:=π₀) (xr:=xr) (yr:=yr) (uu:=uu) (zz:=zz) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+ ·clear*-r3;omega
+ ·clear*-r0;omega
+ ·clear*-r0;omega
+ ·clear*-aO;omega
+ ·clear*-r35;omega
+ ·clear*-hh;omega
+ ·clear*-r5;omega
+ ·clear*-r5;omega
+ ·clear*-;omega
+ ·clear*-;omega
+ ·clear*-r9;omega
+ ·clear*-r10 r8;omega
+ ·clear*-r11;omega
+ ·clear*-aH r18;omega
+ ·clear*-aH r18;omega
+ ·clear*-r18 r44 r6 r7;omega
+ ·clear*-r27;omega
+ ·clear*-aK;omega
+ ·clear*-red;omega
+ ·clear*-aN;omega
+ ·clear*-aP;omega
+ ·clear*-aL;omega
+ ·clear*-r24;omega
+ ·clear*-r18 r23 r44 r6 r7 r9;omega
+ ·clear*-r12 r8;omega
+ ·clear*-r10 r12 r8 r9;omega
+ ·clear*-r10 r21 r8 r9;omega
+ ·clear*-r0 r11 r3 r40 r9;omega
+ ·clear*-r18 r25 r43;omega
+ ·clear*-r18 aM r41 r43 r8;omega
+ ·clear*-r8 tr;omega
+ ·clear*-ex;omega
+ ·clear*-ex;omega
+ ·clear*-ey;omega
+ ·clear*-ey;omega
+ ·clear*-eu;omega
+ ·clear*-ez;omega
+ ·clear*-tv;omega
+ ·clear*-pa;omega
+ ·clear*-pb;omega
+ ·clear*-ex ey je op we;omega
+ ·clear*-;omega
+ ·clear*-ex ey je op we;omega
+ ·clear*-;omega
+ ·clear*-ex ey je op aC we;omega
+ ·clear*-ex ey je op we;omega
+ ·clear*-aF;omega
+ ·clear*-aG;omega
+ ·clear*-r26 aC r0 r11;omega
+ ·clear*-r29 r44 r18 r0;omega
+ ·clear*-r0 aC aD r18 na op we je ex ey eu ez eo et;omega
+ ·clear*-r29 r44 r18 r0;omega
+ ·clear*-ez;omega
+ ·clear*-r0;omega
+ ·clear*-r3 r0;omega
+ ·clear*-r3 r0;omega
+ ·clear*-r33 r3 r0 r11;omega
+ ·clear*-r0 aC aD r18 na op we je ex ey eu ez eo et;omega
+ ·clear*-r0 aC aD r18 na op we je ex ey eu ez eo et;omega
+ ·clear*-r0 aC aD r18 na op we je ex ey eu ez eo et;omega
+ ·clear*-;omega
+ ·clear*-r0 aC aD r18 na op we je ex ey eu ez eo et;omega
+ ·clear*-r0 aC aD r18 na op we je ex ey eu ez eo et;omega
+ ·clear*-r0 aC aD r18 na op we je ex ey eu ez eo et;omega
+ ·clear*-r0 aC aD r18 na op we je ex ey eu ez eo et;omega
+ ·clear*-aJ;omega
+ ·clear*-r0;omega
+ ·clear*-r20 r8;omega
+ ·clear*-r31;omega
+end ProximityPrize.SubmissionBinaryLower.ubQ.Cp60

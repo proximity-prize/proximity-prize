@@ -1,18 +1,18 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfTerminalJetRank9144
-set_option linter.all false
 set_option Elab.async false
-namespace ProximityPrize.SubmissionBinaryLower.B6444Field
-def low6:List BF64:=[elt 15106501456131604877,elt 16495366075478174036,elt 6968005807143142718,elt 6599959795977431681,elt 6318006798845402184,elt 9920348466408400594,elt 12386826283731707369,elt 2627256842609167987]
-theorem degreeCheck67low6 : low6.length ≤ 7+1 ∧ atIndex low6 7 ≠ 0 := by decide +kernel
-def high6:List BF64:=[elt 90132330843689587,elt 10350846048616532803,elt 6408802207450598605,elt 1394355242559128147,elt 3108625154537852106,elt 4073375863315135197,elt 6610380169721169096,elt 7445710693482303179,elt 7143937695300394226,elt 4990726079222186732,elt 11060270376076309754,elt 1950452029663107071,elt 840203972272512263,1]
-theorem degreeCheck67high6 : high6.length ≤ 13+1 ∧ atIndex high6 13 ≠ 0 := by decide +kernel
-end ProximityPrize.SubmissionBinaryLower.B6444Field
-namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.Pole53
+set_option linter.all false
+namespace ProximityPrize.SubmissionBinaryLower.ucw
+def low6:List BF64:=[elt 0xd1a5130963a5418d,elt 0xe4eb500ca8e7e954,elt 0x60b3545d0fa0453e,elt 0x5b97c47763182a81,elt 0x57ae11b595aedc48,elt 0x89ac285eb45d26d2,elt 0xabe6d8e0784ce5e9,elt 0x2475e42db56f0e73]
+theorem ujt:low6.length<=7+1/\YKN low6 7 ≠ 0:=by decide +kernel
+def high6:List BF64:=[elt 90132330843689587,elt 0x8fa597a3dc8b4b43,elt 0x58f0a3a702d50ccd,elt 0x1359beb49b70c253,elt 0x2b240e1b9c128cca,elt 0x388789c4198c7add,elt 0x5bbcc9bdb68444c8,elt 0x67547a6d39570ecb,elt 0x63245d7bd1e71cf2,elt 0x45429eed535102ec,elt 0x997df94ea5cdf4fa,elt 0x1b1165c97b8257ff,elt 0xba9010faa2cdd07,1]
+theorem unA:high6.length<=13+1/\YKN high6 13 ≠ 0:=by decide +kernel
+end ProximityPrize.SubmissionBinaryLower.ucw
+namespace ProximityPrize.SubmissionBinaryLower.ucG.uk4
 open Polynomial
 open scoped Classical BigOperators
-variable {F : Type} [Field F]
+variable {F:Type} [Field F]
 theorem layers {u v:F[X]} (vn:v≠0) (cop:IsCoprime v u)
-  (n:ℕ) (w:Fin (n+1)→F[X]) (pass:∀i,v∣w i→w i=0)
+  (n:ℕ) (w:Fin (n+1)->F[X]) (pass:∀i,v∣w i->w i=0)
   (z:(∑ i:Fin (n+1),w i*u^i.val*v^(n-i.val))=0): ∀i,w i=0:=by
  induction n with
  | zero=>
@@ -39,4 +39,4 @@ theorem layers {u v:F[X]} (vn:v≠0) (cop:IsCoprime v u)
   have ht:=ih w' (fun i=>pass i.castSucc) ((mul_eq_zero.mp step).resolve_right vn)
   intro i
   exact Fin.lastCases (motive:=fun i=>w i=0) wl (fun j=>ht j) i
-end ProximityPrize.SubmissionBinaryLower.B6444Jet.Pole53
+end ProximityPrize.SubmissionBinaryLower.ucG.uk4

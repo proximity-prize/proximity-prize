@@ -1,402 +1,262 @@
-import ProximityPrize.SubmissionBinaryLower.TEdgeCost5x70
-import ProximityPrize.SubmissionBinaryLower.ExcRows73
-set_option linter.all false
+import ProximityPrize.SubmissionBinaryLower.TableDigits75
+import ProximityPrize.SubmissionBinaryLower.TreePack85
+import ProximityPrize.SubmissionBinaryLower.Arrays85
+import ProximityPrize.SubmissionBinaryLower.Props85
+import ProximityPrize.SubmissionBinaryLower.IntSum67
+import ProximityPrize.SubmissionBinaryLower.CpBoost62
 set_option Elab.async false
-namespace ProximityPrize.SubmissionBinaryLower.B6430StrongFourthGates
-open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open B6401Params (wY N)
-open B6401ContactKerD B6401QuotInterp B6401ResLineOrd B6402HardFactor
-open B6401FactorBound (G_val)
-open B6402MixedDegree B6402SeedCoordinates B6402PrimarySystem B6402ExceptionalSystem B6402LocalMoments
-open B6407TotalDegree B6407MixedGradedShear B6407GradedShear
-open B6407HomogeneousShear (cut)
-open B6407MixedTotal (regular three interpolate)
-open B6407GateOrdinary (count)
-open B6407HybridP64 (linePow eval_linePow)
-open B6407IntFarkas (CapWitness)
-open P64LineOrder (evalXAt lineOrd)
-open P64Caps.Weighted (weightedSupportDegree)
-open scoped Classical BigOperators
-set_option maxHeartbeats 2000000
-set_option maxRecDepth 13000
-private theorem fixed_tests_sumExc196 {R:Type} [Fintype R] (m s b J T:ℕ)
-  (lo:2*m≤ J+s) (hi:b≤ m) (n:ℕ) (g:R→ℕ)
-  (cnt:Fintype.card R=n) (eq: ∀j,g j=m):
-  (∑j,Fintype.card (B6402RegularSystem.Tests (g j) s b J T)) =
-  n*(feeRows m s b J*(T+1)):=by
- simp only[eq,Finset.sum_const,Finset.card_univ,nsmul_eq_mul,Nat.cast_id,cnt,
-  B6402RegularSystem.card_tests m s b J T lo hi]
- rfl
-local notation "K" => BinaryIRSProfile.Field
-local notation "I" => BinaryIRSProfile.Index
-attribute [local irreducible] rankKerD localMoment
-open Tangent47
-namespace Motion48.Exc73
-open Pole48.Infinity51
-variable {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q)
-open B6402ExceptionalSupport
-private theorem tail_col_sum:(∑ i∈Finset.range 196,((2200:ℤ)+2*i+1))=469616:=by
- decide +kernel
-private theorem tail_spec_sum:
-  (∑ i∈Finset.range 196,((2200:ℤ)+2*i+1)*(2*(i:ℤ)+25000+5*i+1))=12070166766:=by
- decide +kernel
-private theorem tail_debt (n T H:ℕ) (ht:H≤T):
-  (Fintype.card (ExceptionalRows49 (Fin n) 2200 25000 T H (fun _=> 196)):ℤ) -
-   Fintype.card (ExceptionalColumns49 (Fin n) 2200 25000 T H (fun _=> 196) (fun _=> 2)) ≤
-   n*(939232*((T:ℤ)+1)+12070166766*H):=by
- have single:
-   (∑ i:Fin 196,(((testBox49 2200 25000 T H i.val).card:ℤ)-(auxBox49 2200 25000 T H 2 i.val).card)) ≤
-    939232*((T:ℤ)+1)+12070166766*H:=by
-  have hsum:(∑ i∈Finset.range 196,((2200:ℤ)+2*i+1)*(2*((T:ℤ)+i*H+1)+(25000+5*(i:ℤ)+1)*H)) =
-    939232*((T:ℤ)+1)+12070166766*H:=by
-   have hsplit:(∑ i∈Finset.range 196,((2200:ℤ)+2*i+1)*(2*((T:ℤ)+i*H+1)+(25000+5*(i:ℤ)+1)*H)) =
-     (2*((T:ℤ)+1))*(∑ i∈Finset.range 196,((2200:ℤ)+2*i+1)) +
-     (H:ℤ)*(∑ i∈Finset.range 196,((2200:ℤ)+2*i+1)*(2*(i:ℤ)+25000+5*i+1)):=by
-    rw[Finset.mul_sum,Finset.mul_sum,← Finset.sum_add_distrib]
-    apply Finset.sum_congr rfl;intro i _;ring
-   rw[hsplit,tail_col_sum,tail_spec_sum];ring
-  rw[← hsum,← Fin.sum_univ_eq_sum_range]
-  apply Finset.sum_le_sum;intro i _
-  unfold testBox49 auxBox49;rw[card_box,card_box]
-  have h1:H≤T+i.val*H:=ht.trans (Nat.le_add_right ..)
-  have h2:2≤25000+5*i.val:=by omega
-  push_cast [Nat.cast_sub h1,Nat.cast_sub h2]
-  have nn:0≤((2200:ℤ)+2*(i:ℕ)+1)*(2*(H:ℤ)):=by positivity
-  nlinarith only[nn]
- have hr:(Fintype.card (ExceptionalRows49 (Fin n) 2200 25000 T H (fun _=> 196)):ℤ) =
-   (n:ℤ)*(∑ i:Fin 196,((testBox49 2200 25000 T H i.val).card:ℤ)):=by
-  simp only[ExceptionalRows49,Fintype.card_sigma,Fintype.card_coe,Finset.sum_const,
-   Finset.card_univ,Fintype.card_fin,nsmul_eq_mul,Nat.cast_mul,Nat.cast_sum,Nat.cast_id]
- have hc:(Fintype.card (ExceptionalColumns49 (Fin n) 2200 25000 T H (fun _=> 196) (fun _=> 2)):ℤ) =
-   (n:ℤ)*(∑ i:Fin 196,((auxBox49 2200 25000 T H 2 i.val).card:ℤ)):=by
-  simp only[ExceptionalColumns49,Fintype.card_sigma,Fintype.card_coe,Finset.sum_const,
-   Finset.card_univ,Fintype.card_fin,nsmul_eq_mul,Nat.cast_mul,Nat.cast_sum,Nat.cast_id]
- rw[hr,hc,← mul_sub,← Finset.sum_sub_distrib]
- exact mul_le_mul_of_nonneg_left single (Nat.cast_nonneg n)
-private theorem finalize51 {x y u v W R C cheap paid tests er ec:ℕ} {ct dt cost discount miss:ℤ}
-  (h1:u≤2*x) (h2:2*y≤ v) (h3:2*(cheap:ℤ)≤ ct) (h4:(paid:ℤ)+discount≤ dt)
-  (h5:2*(tests:ℤ)≤ cost)
-  (h6:(er:ℤ)-ec≤miss)
-  (p:(v:ℤ)+2*(((W:ℤ)-R)+C+miss+dt)+ct+cost-2*discount<(u:ℤ)):
-  W+C+er+(tests+(cheap+paid))+y< x+R+ec:=by omega
-theorem tester_cap (q H e β:ℕ):
-  2*(Fintype.card (Rows e (β*2200) (260000000*q+2200*H)):ℤ)≤ tester51 q H e β:=by
- have t:=card_bound e (β*2200) (260000000*q+2200*H)
- zify at t
- unfold tester51
- linarith only[t]
-theorem surplus51 (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5607050)
-  (height:mixed q f.F≤42*q) (lower:5*q≤ mixed q f.F) (kcap:∀i,f.k i≤3)
-  (U:Finset I) (S:Finset K) (P:K→ K[X]) (t:K[X]) (p:Data f U S P t)
-  (u1:∀i∈U,f.k i=1) (ed:p.E.natDegree=U.card) (dd:p.D.natDegree+p.E.natDegree≤ t.natDegree)
-  (L B o d e β:ℕ) (bl:β≤1) (rule:Allowance f U S P t p β)
-  (small:392*(count f.k 0+count f.k 1+count f.k 3)≤392*317600+B+8800*t.natDegree∧B≤120000000) (E:Type) [Fintype E] (cheap:(2:ℤ)*Fintype.card E≤ graphBill q o d)
-  (pass:Pressure51 (f.WF-5242874) (count f.k 0) (count f.k 1) (count f.k 3) L U.card t.natDegree B o d e β (missed73 f).card):
-  let H:=mixed q f.F
-  let T:=260000000*q
-  let W:=workload f U L t.natDegree B+11000*e
-  let R:=↥(regular f);
-    (∑ i,Fintype.card (Seeds (gate2Depth f U i) 2200 q T)) +
-     (∑ r:R,Fintype.card (B6402RegularSystem.Tests (gate2Depth f U r.val) 2200 196 13537 (T+2200*H))) +
-     Fintype.card (ExceptionalRows49 (Fin (missed73 f).card) 2200 25000 T H (fun _=>196))+
-     Fintype.card (Rows e (β*2200) (T+2200*H)⊕E⊕p.Charge 2200 13537 (T+2200*H) 7700 9761) +
-     Fintype.card (TotalSlots wY (W-wdeg wY f.F) 2199 q (T-H) 13532) <
-    Fintype.card (TotalSlots wY W 2200 q T 13537) +
-     (∑ i,Fintype.card (Seeds (gate2Depth f U i-f.k i) 2199 q (T-H))) +
-     Fintype.card (ExceptionalColumns49 (Fin (missed73 f).card) 2200 25000 T H (fun _=>196) (fun _=>2)):=by
-  let H:=mixed q f.F
-  let T:=260000000*q
-  let W:=workload f U L t.natDegree B+11000*e
-  have hpos:=positive51 f hq wfLo U L t.natDegree B o d e β bl height lower _ rfl (part f kcap) pass
-  have hT:H≤ T:=height.trans (Nat.mul_le_mul_right q (by decide))
-  have hRegLo:392*1779552≤392*(regular f).card+392*(missed73 f).card+B+8800*t.natDegree:=by have part73:=part f kcap;change count f.k 0+count f.k 1+count f.k 3+(regular f).card+(missed73 f).card=2097152 at part73;omega
-  have hd:1048575*13537≤ W∧1048575*13532≤ W-f.WF∧f.WF≤ W:=by
-   unfold W workload gate2Weight A48
-   omega
-  obtain ⟨hsr,hcr,hWle⟩:=hd
-  have hrt:q*13537≤ T+1:=by rcases hq with rfl | rfl<;>decide
-  have hrc:q*13532≤ T-H+1:=by rcases hq with rfl | rfl<;>omega
-  have hloc (i:I):
-    gate2LocalCost q T H (gate2Depth f U i) (f.k i) =
-     (Fintype.card (Seeds (gate2Depth f U i) 2200 q T):ℤ) -
-      Fintype.card (Seeds (gate2Depth f U i-f.k i) 2199 q (T-H)):=by
-   have hd:gate2Depth f U i≤9138:=by unfold gate2Depth;split_ifs<;>omega
-   have hr1:q*(2200+2*gate2Depth f U i)≤ T+1:=by rcases hq with rfl | rfl<;>omega
-   have hr2:q*(2199+2*(gate2Depth f U i-f.k i))≤ T-H+1:=by
-    have:=Nat.sub_le (gate2Depth f U i) (f.k i)
-    rcases hq with rfl | rfl<;>omega
-   have a:=seeds_exact (gate2Depth f U i) 2200 q T hr1
-   have b:=seeds_exact (gate2Depth f U i-f.k i) 2199 q (T-H) hr2
-   unfold gate2LocalCost
-   zify [hT] at a b
-   linarith only[a,b]
-  have hlow:=(linearDimension_bounds wY W 2200 q T 13537 (by decide) hsr).1
-  have hhigh:=(linearDimension_bounds wY (W-f.WF) 2199 q (T-H) 13532 (by decide) hcr).2
-  have hse:=gate2_src_linear_eq W q T hsr hrt
-  have hce:=gate2_cof_linear_eq W f.WF q T H hWle hT hcr hrc
-  let R:= ↥(regular f)
-  have hRcard:Fintype.card R=(regular f).card:=Fintype.card_coe _
-  have hRdepth (r:R):gate2Depth f U r.val=4765:=by
-   have hr:=(Finset.mem_filter.mp r.property).2.1
-   simp[gate2Depth,hr,r.property]
-  have hTestsSum:
-    (∑ r:R,Fintype.card (B6402RegularSystem.Tests (gate2Depth f U r.val) 2200 196 13537 (T+2200*H))) =
-     (regular f).card*(feeRows 4765 2200 196 13537*(T+2200*H+1)):=by
-   exact fixed_tests_sumExc196 4765 2200 196 13537 (T+2200*H) (by decide)
-    (by decide) _ (fun r:R=> gate2Depth f U r.val) hRcard hRdepth
-  dsimp only
-  rw[f.fw,hTestsSum,Fintype.card_sum,Fintype.card_sum]
-  have hlin:(linearDimension wY (W-f.WF) 2199 q (T-H) 13532 2:ℤ) +
-     2*((∑ i,gate2LocalCost q T H (gate2Depth f U i) (f.k i)) +
-      ((regular f).card:ℤ)*(feeRows 4765 2200 196 13537:ℤ)*((T:ℤ)+2200*H+1) +
-      ((missed73 f).card:ℤ)*(939232*((T:ℤ)+1)+12070166766*H)+slot q H (count f.k 0) U.card t.natDegree)+graphBill q o d+
-       tester51 q H e β-2*taper51 q H U.card t.natDegree β <
-     (linearDimension wY W 2200 q T 13537 1:ℤ):=by
-    rw[gate2_local_cost_grouped f U u1 T H kcap]
-    change (linearDimension 1048575 (W-f.WF) 2199 q (T-H) 13532 2:ℤ)+_+_+_-_ <
-     (linearDimension 1048575 W 2200 q T 13537 1:ℤ)
-    rw[hse,hce]
-    unfold margin51 gate2ExactMargin at hpos
-    dsimp only[T,H,W,exceptional,missed73,workload] at hpos ⊢
-    push_cast at hpos ⊢
-    linarith only[hpos]
-  simp only[hloc,Finset.sum_sub_distrib,← Nat.cast_sum] at hlin
-  have hcast:(((regular f).card*(feeRows 4765 2200 196 13537*(T+2200*H+1)):ℕ):ℤ) =
-     ((regular f).card:ℤ)*(feeRows 4765 2200 196 13537:ℤ)*((T:ℤ)+2200*H+1):=by
-    push_cast;ring
-  rw[←hcast] at hlin
-  exact finalize51 hlow hhigh cheap rule (tester_cap q H e β) (tail_debt (missed73 f).card T H hT) hlin
-end Motion48.Exc73
-end ProximityPrize.SubmissionBinaryLower.B6430StrongFourthGates
-namespace ProximityPrize.SubmissionBinaryLower.B6430StrongFourthGates
-open Polynomial ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open B6401Params (wY N)
-open B6401ContactKerD B6401QuotInterp B6401ResLineOrd B6402HardFactor
-open B6401FactorBound (G_val)
-open B6402MixedDegree B6402SeedCoordinates B6402PrimarySystem B6402ExceptionalSystem B6402LocalMoments
-open B6407TotalDegree B6407MixedGradedShear B6407GradedShear
-open B6407HomogeneousShear (cut)
-open B6407MixedTotal (regular three interpolate)
-open B6407GateOrdinary (count)
-open B6407HybridP64 (linePow eval_linePow)
-open B6407IntFarkas (CapWitness)
-open P64LineOrder (evalXAt lineOrd)
-open P64Caps.Weighted (weightedSupportDegree)
-open scoped Classical BigOperators
-set_option maxHeartbeats 2000000
-set_option maxRecDepth 13000
-local notation "K" => BinaryIRSProfile.Field
-local notation "I" => BinaryIRSProfile.Index
-attribute [local irreducible] rankKerD localMoment
-open Tangent47
-namespace Motion48.Exc73
-open B6402ExceptionalSupport
-private theorem enum_finset (S:Finset I):
-  ∃ r:Fin S.card→I,(∀ j,r j∈S)∧(∀ i∈S,∃ j,r j=i):=by
- classical
- let e:Fin S.card ≃ ↥S:=(Fintype.equivFinOfCardEq (Fintype.card_coe S)).symm
- refine ⟨fun r=> (e r).val,fun r=> (e r).property, ?_⟩
- intro i hi;exact ⟨e.symm ⟨i,hi⟩,congrArg Subtype.val (e.apply_symm_apply ⟨i,hi⟩)⟩
-variable {u₀ u₁:I→ K} {q:ℕ} (f:Model u₀ u₁ q)
-section
-theorem cert51 (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5607050)
-  (height:mixed q f.F≤42*q) (lower:5*q≤ mixed q f.F) (kcap:∀i,f.k i≤3)
-  (U:Finset I) (S:Finset K) (P:K→ K[X]) (t:K[X]) (p:Data f U S P t)
-  (u1:∀i∈U,f.k i=1) (ed:p.E.natDegree=U.card) (dd:p.D.natDegree+p.E.natDegree≤ t.natDegree)
-  (L B o d e β:ℕ) (bl:β≤1) (rule:Allowance f U S P t p β)
-  (bnd73:e≤10000 ∧ (missed73 f).card≤395000)
-  (small:392*(count f.k 0+count f.k 1+count f.k 3)≤392*317600+B+8800*t.natDegree∧B≤120000000) (E:Type) [Fintype E] (cheap:(2:ℤ)*Fintype.card E≤ graphBill q o d)
-  (ready:Pole48.Infinity51.Ready f.F S (f.WF-1048574) e β)
-  (pass:Pressure51 (f.WF-5242874) (count f.k 0) (count f.k 1) (count f.k 3) L U.card t.natDegree B o d e β (missed73 f).card)
-  (Az:K→ Finset I) (deg:∀z∈S,(P z).natDegree≤ wY) (van:∀z∈S,evalContact (evalZContact f.F z) (P z)=0)
-  (many:∀z∈S,A48≤(Az z).card)
-  (agree:∀z∈S,∀i,i∈Az z↔(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
-  (forced:∀z∈S,three f⊆Az z)
-  (gain:K→ℕ) (low:∀ z∈S,6262*L+B≤6262*((Az z).filter fun i=>f.k i=0).card+gain z)
-  (unitfit:∀ z∈S,∀ i,f.k i=0→i∈Az z→(fibre f.F (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) 1).eval z≠0)
-  (sz:7000000000≤ S.card) (tl:∀z∈S,2200*G_val f.WF f.k (Az z)+0*(count f.k 0:ℤ)+8800*t.natDegree+(6262*L+B:ℕ)≤231900000)
-  (tr:t.natDegree≤5320) (eff:effective f U L t.natDegree B≤24405000000)
-  (mov:Pole48.Travel E f.F BinaryIRSProfile.domain (linePow u₀ u₁ q)
-   (high f) S P t 2200 22337 wY (effective f U L t.natDegree B)
-   (260000000*q+2200*mixed q f.F) 15738 gain):Gate2Certificate u₀ u₁ q S P Az:=by
-  let H:=mixed q f.F
-  let T:=260000000*q
-  let W:=workload f U L t.natDegree B
-  let R:=↥(regular f)
-  have hRcard:Fintype.card R=(regular f).card:=Fintype.card_coe _
-  have hT:H≤ T:=height.trans (Nat.mul_le_mul_right q (by decide))
-  have hsurp:=surplus51 f hq wfLo wfHi height lower kcap U S P t p u1 ed dd L B o d e β bl rule small E cheap pass
-  have room:T+2200*H+H< Fintype.card K:=by
-   rw[BF64.card_ext3]
-   unfold T H
-   omega
-  have hsize:T+2200*H+(13537+4*2200)*H< S.card:=by unfold T H;omega
-  have joint (z:K) (hz:z∈S):U⊆Az z:=by
-   intro i hi
-   apply (agree z hz i).mpr
-   rw[←eval_linePow]
-   exact p.force i hi z hz
-  have edge:wY*(13537+4*2200)≤ W+2200*(f.WF-(wY-1)):=by
-   have hRegLo:392*1779552≤392*(regular f).card+392*(missed73 f).card+B+8800*t.natDegree:=by have part73:=part f kcap;change count f.k 0+count f.k 1+count f.k 3+(regular f).card+(missed73 f).card=2097152 at part73;omega
-   unfold W workload gate2Weight A48 wY
-   omega
-  obtain ⟨ex,he,cover⟩:=enum_finset (missed73 f)
-  have kh (j:Fin (missed73 f).card):f.k (ex j)=2:=(Finset.mem_filter.mp (he j)).2.1
-  have bad (j:Fin (missed73 f).card):B6407LabelFibre.exceptional f (ex j):=by
-   by_contra ok
-   exact (Finset.mem_filter.mp (he j)).2.2 (Finset.mem_filter.mpr ⟨Finset.mem_univ _,kh j,ok⟩)
-  have xt (j:Fin (missed73 f).card):
-    ∃L:Fibre K,L≠0∧Bounds L 0 2 H∧
-     (localized (BinaryIRSProfile.domain (ex j)) (linePow u₀ u₁ q (ex j)) f.fc).coeff 0=(Polynomial.X:Fibre K)^3*L:=by
-   obtain ⟨L,ne,bd,eq⟩:=exceptional_fibre f (show mixed q f.F≤H from le_rfl) (ex j) (bad j)
-   rw[kh j] at bd eq
-   exact ⟨L,ne,bd,eq⟩
-  choose lg hn hb hx using xt
-  have htr73:t.natDegree< Fintype.card K:=by rw[BF64.card_ext3]; omega
-  have max73:(W+11000*e)/(wY-1)≤25000:=by
-   change W+2200*(f.WF-1048574)≤_ at eff
-   rw[show wY=1048575 by rfl]
-   omega
-  obtain ⟨Q,E,qn,qd,exc,zcap,wt,ord,roots⟩:=Pole48.capture51Exc73
-   (w:=wY) (W:=W) (WF:=f.WF) (s:=2200) (q:=q) (T:=T) (H:=H) (J:=13537) (d:=7700)
-   (by decide) (by decide) hT BinaryIRSProfile.domain (linePow u₀ u₁ q)
-   (B6407HybridP64.linePow_natDegree_le u₀ u₁ q) f.k (gate2Depth f U) (gate2Miss f)
-   (Subtype.val:R→I) (fun _=> 196) (regular f) 196
-   (fun i hi=> ⟨⟨i,hi⟩,rfl,rfl⟩)
-   ex kh
-   (fun i hi=> by
-    by_cases hr:i∈regular f
-    ·exact .inl ⟨⟨i,hr⟩,rfl,by simp[gate2Miss,hr]⟩
-    have hm:i∈missed73 f:=by by_contra hh;exact hi (by simp[gate2Miss,hr,hh])
-    obtain ⟨j,hj⟩:=cover i hm
-    exact .inr ⟨j,hj,by simp[gate2Miss,hr,hm]⟩)
-   f.fc f.F f.eq le_rfl f.irreducible f.slope f.invariant f.fw.le f.lower f.lifted
-   (slope_one_quartic f.F f.slope (f.degree 0) f.quartic) f.quartic f.degree f.ord f.exactOrd
-   (fun r=> (Finset.mem_filter.mp r.property).2.1)
-   (fun r=> (Finset.mem_filter.mp r.property).2.2) lg hx hn hb bad max73 (by decide) U S P t p room
-   htr73 hsize (by unfold H;omega) (by decide) (by decide)
-   (high f) (by intro i hi;have h:f.k i=2:=(Finset.mem_filter.mp hi).2;simp[gate2Depth,resultantOrder,h]<;>decide) mov rfl rfl rfl edge ready hsurp
-  clear hsurp edge rule ready pass
-  have hEcard:E.card≤2097152*(42*q):=by
-   have hRle:Fintype.card R≤2097152:=by
-    rw[hRcard];exact (Finset.card_le_univ _).trans (le_of_eq BinaryLargeGap.index_card)
-   exact exc.trans (Nat.mul_le_mul hRle height)
-  have hSeed: ∀ j a,((Q.coeff j).coeff a).natDegree≤260092400*q:=by
-   intro j a
-   have:T+2200*H≤260092400*q:=by dsimp only[T,H];omega
-   exact (zcap j a).trans this
-  have hWmax:weightedSupportDegree Q wY≤24500000000:=by
-   change W+2200*(f.WF-1048574)≤_ at eff
-   rw[show wY-1=1048574 by decide] at wt
-   omega
-  have hRoot: ∀z∈S,z∉E→BCHKSSubstitutionVanish.triEval Q z (P z)=0:=by
-   intro z hz he
-   refine roots z he hz (Az z) (deg z hz) (van z hz)
-    (fun i=>by rw[eval_linePow];exact agree z hz i) (unitfit z hz) ?_
-   have hload:=gate2_load f U u1 kcap wfLo wfHi _ (Az z) (le_refl _) (many z hz) (forced z hz) (joint z hz)
-   unfold W workload
-   have hl:=low z hz
-   unfold gate2Weight A48 at hload ⊢
-   omega
-  have hWint:(W:ℤ)=9138*A48-1+392*((regular f).card:ℤ)+392*((missed73 f).card:ℤ)+6262*L+
-    2200*((three f).card:ℤ)+10384*U.card+8800*t.natDegree+B:=by
-   unfold W workload gate2Weight A48
-   omega
-  have hDef: ∀ z∈S,(weightedSupportDegree Q wY:ℤ) -
-    (∑ i∈Az z,(lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):ℤ)) +
-    2*(4569:ℤ)*((Az z).card-(A48:ℤ))≤390000000:=by
-   intro z hz
-   have hsite (i:I) (hi:i∈Az z):
-     (9138:ℤ)+2200*B6402ResidualGap.charge (f.k i) +
-      (if i∈three f then (2200:ℤ) else 0)+(if i∈U then (10384:ℤ) else 0)-(if f.k i=0 then (0:ℤ) else 0) ≤
-      lineOrd Q (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i):=by
-    have o:=ord i (fun hk h=> unitfit z hz i hk hi (by rw[h,eval_zero]))
-    have hk:=kcap i
-    have notreg (h:f.k i≠2):i ∉ regular f:=fun hr=> h (Finset.mem_filter.mp hr).2.1
-    unfold Pole48.bill resultantOrder gate2Depth at o
-    unfold B6402ResidualGap.charge
-    rw[min_eq_left hk]
-    by_cases hj:i∈U
-    ·have h:=u1 i hj
-     have nr:=notreg (by omega)
-     simp[h,hj,three,nr] at o ⊢
-     omega
-    interval_cases h:f.k i
-    ·have nr:=notreg (by decide);simp[h,nr,three,hj] at o ⊢;omega
-    ·have nr:=notreg (by decide);simp[h,nr,three,hj] at o ⊢;omega
-    ·by_cases hr:i∈regular f<;>simp[h,hr,three,hj] at o ⊢<;>omega
-    ·have nr:=notreg (by decide);simp[h,nr,three,hj] at o ⊢;omega
-   have hsumL:=Finset.sum_le_sum (fun i hi=> hsite i hi)
-   rw[Finset.sum_sub_distrib,Finset.sum_add_distrib,Finset.sum_add_distrib,Finset.sum_add_distrib,← Finset.sum_filter,
-    Finset.filter_mem_eq_inter,Finset.inter_eq_right.mpr (forced z hz),
-    ← Finset.sum_filter,Finset.filter_mem_eq_inter,Finset.inter_eq_right.mpr (joint z hz),
-    ← Finset.sum_filter,Finset.sum_const,Finset.sum_const,Finset.sum_const,Finset.sum_const,← Finset.mul_sum] at hsumL
-   simp only[nsmul_eq_mul] at hsumL
-   have hcg:=charge_gap_identity f kcap (Az z)
-   have hgg:=tl z hz
-   rw[←hcg] at hgg
-   have hfl:wY-1≤ f.WF:=f.lower
-   have hintW:=Int.ofNat_le.mpr wt
-   push_cast [Nat.cast_sub hfl] at hintW
-   rw[hWint,show ((wY-1:ℕ):ℤ)=1048574 by decide] at hintW
-   push_cast at hsumL ⊢
-   have aa:((Az z).filter fun i=>f.k i=0).card≤ count f.k 0:=by
-    apply Finset.card_le_card
-    intro i hi
-    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _,(Finset.mem_filter.mp hi).2⟩
-   have bb:=low z hz
-   omega
-  exact ⟨Q,E,qn,qd,hEcard,hSeed,hWmax,hRoot,hDef⟩
-end
-section
-open B6407NativeLabelAssembly
-theorem pay51 (hq:q=1∨q=2) (wfLo:5242874≤ f.WF) (wfHi:f.WF≤5607050)
-  (height:mixed q f.F≤42*q) (lower:5*q≤ mixed q f.F) (kcap:∀i,f.k i≤3)
-  (U:Finset I) (S:Finset K) (P:K→ K[X]) (t:K[X]) (p:Data f U S P t)
-  (u1:∀i∈U,f.k i=1) (ed:p.E.natDegree=U.card) (dd:p.D.natDegree+p.E.natDegree≤ t.natDegree)
-  (L B o d e β:ℕ) (lite:Bool) (bl:β≤1) (rule:Allowance f U S P t p β)
-  (bnd73:e≤10000 ∧ (missed73 f).card≤395000)
-  (small:392*(count f.k 0+count f.k 1+count f.k 3)≤392*317600+B+8800*t.natDegree∧B≤120000000)
-  (ready:Pole48.Infinity51.Ready f.F S (f.WF-1048574) e β)
-  (pass:Pressure51 (f.WF-5242874) (count f.k 0) (count f.k 1) (count f.k 3) L U.card t.natDegree B o (Pole48.Count.charged53 lite d) e β (missed73 f).card)
-  (Az:K→ Finset I) (deg:∀z∈S,(P z).natDegree≤ wY) (van:∀z∈S,evalContact (evalZContact f.F z) (P z)=0)
-  (many:∀z∈S,A48≤(Az z).card)
-  (agree:∀z∈S,∀i,i∈Az z↔(P z).eval (BinaryIRSProfile.domain i)=u₀ i+z^q*u₁ i)
-  (forced:∀z∈S,three f⊆Az z)
-  (gain:K→ℕ) (low:∀ z∈S,6262*L+B≤6262*((Az z).filter fun i=>f.k i=0).card+gain z)
-  (unitfit:∀ z∈S,∀ i,f.k i=0→i∈Az z→(fibre f.F (BinaryIRSProfile.domain i) (linePow u₀ u₁ q i) 1).eval z≠0)
-  (sz:100000000000≤ S.card) (tl:∀z∈S,2200*G_val f.WF f.k (Az z)+0*(count f.k 0:ℤ)+8800*t.natDegree+(6262*L+B:ℕ)≤231900000)
-  (tr:t.natDegree≤5320) (eff:effective f U L t.natDegree B≤24405000000)
-  (mid:effective f U L t.natDegree B+5000*(count f.k 0+count f.k 1+count f.k 3)≤24580000000+5000*13000)
-  (cap:effective f U L t.natDegree B+15776*(count f.k 0+count f.k 1+count f.k 3)≤25201000000+15776*13000)
-  (mode:(o=0∧d=0∧gain=0)∨(o=1∧36≤ d∧d≤9030 ∧
-    ∃g:Pole48.Graph K q d,g.S=S∧∃A:K[X],A≠0∧A.natDegree≤364176 ∧
-     g.Passage A f.F BinaryIRSProfile.domain P t (Pole48.Count.factor53 lite) gain)):
-  FamilyPayment u₀ u₁ q S P Az (4282000000000000000*q):=by
- apply pay47 hq
- have enough (E:Type) [Fintype E] (cheap:(2:ℤ)*Fintype.card E≤ graphBill q o (Pole48.Count.charged53 lite d)) (mov:Pole48.Travel E f.F BinaryIRSProfile.domain (linePow u₀ u₁ q)
-   (high f) S P t 2200 22337 wY (effective f U L t.natDegree B)
-   (260000000*q+2200*mixed q f.F) 15738 gain):
-   Gate2Certificate u₀ u₁ q S P Az:=
-  cert51 f hq wfLo wfHi height lower kcap U S P t p u1 ed dd L B o (Pole48.Count.charged53 lite d) e β bl rule bnd73 small E cheap ready pass
-    Az deg van many agree forced gain low unitfit (by omega) tl tr eff mov
- rcases mode with ⟨rfl,rfl,rfl⟩|⟨rfl,hlo,hhi,g,ge,A,nz,ad,pa⟩
- ·exact enough Empty (by simp[graphBill,Pole48.Count.charged53]) (Pole48.travel_zero _ _ _ _ _ _ _ _ _ _ _ _ _)
- have hc:(2:ℤ)*Fintype.card (Pole48.rows 2200 (Pole48.Count.factor53 lite) 22337 q (Pole48.CountExc73.height (d+1)))≤ graphBill q 1 (Pole48.Count.charged53 lite d):=by
-  simp only[graphBill,Nat.cast_one,mul_one]
-  exact Pole48.CountExc73.costRows60 lite q d hlo
- apply enough _ hc
- obtain ⟨l,u⟩:=floor f kcap
- have H:23400000000≤ effective f U L t.natDegree B:=by
-  have part73:=part f kcap
-  change count f.k 0+count f.k 1+count f.k 3+(regular f).card+(missed73 f).card=2097152 at part73
-  unfold effective workload gate2Weight A48
-  omega
- rw[←ge]
- exact Pole48.CountExc73.forcePad60 (Pole48.Count.factor53 lite) (by cases lite<;>decide) g wY _ 22337 15738 gain A BinaryIRSProfile.domain (linePow u₀ u₁ q)
-  (high f) (B6407HybridP64.linePow_natDegree_le _ _ _) hlo hhi nz ad (ge.symm ▸ sz)
-  (by rw[BF64.card_ext3];decide) (by omega) (by omega) (by omega) u eff rfl rfl rfl f.F P t f.slope.le f.invariant pa _ (by omega)
-
-end
-end Motion48.Exc73
-end ProximityPrize.SubmissionBinaryLower.B6430StrongFourthGates
+set_option linter.all false
+open ProximityPrize.SubmissionBinaryLower (n75)
+open ProximityPrize.SubmissionBinaryLower.Ar85
+open ProximityPrize.SubmissionBinaryLower.ue5
+open ProximityPrize.SubmissionBinaryLower.IntSum67.Hdr74
+open ProximityPrize.SubmissionBinaryLower.IntSum67.ubO
+set_option autoImplicit false
+set_option linter.unusedVariables false
+namespace ProximityPrize.SubmissionBinaryLower.ubQ.Cp60
+open ucs
+open ProximityPrize.SubmissionBinaryLower.IntSum67
+set_option maxRecDepth 19000
+private def ab:=tree85 jP (fun i=>[JTN,vaq,vas,ydx,ydy,ydz,ydA,vat,vau,ydB,vav,vaw,ydC,JtB,ydD,vax,ydE,jGj,JtC,vaF,vaO,jGe,vb1,ydF,vb8,JTO,vb9,vba,ydG,vbb,ydH,ydI,vbc,vbg,ydJ,JtD,vbh,vbj,ydK,JtE,ydL,vbk,ydM,ydN,ydO,vbl,vbm,vbn,vbt,vbx,vby,vbz,ydP,vbA,ydQ,ydR,ydS,vbB,vbC,vbD,vay,vaz,vaC,vbE,vbF,ydT,vbG,JTP,JTQ,ydU,ydV,ydW,vbH,vbJ,vbK,ydX,ydY,vbL,vbO,ydZ,vbP,ye0,vbQ,ye1,vbR,vbS,ye2,JtF,vbV,vbW,JtG,ye3,vbX,vbY,vc6,vc7,JtH,ye4,ye5,JtI,ye6,JtJ,vc8,vc9,vca,vcc,vcF,JtK,vcG,vcN,vcQ,vbd,vda,vdb,ye7,ye8,JtL,ye9,vdf,vdg,vdh,vdi,vdm,vdp,vdq,yea,vds,vdt,vdu,vdv,vdx,vdz,vdA,vdB,yeb,vdC,JtM,vdD,yec,vdd,vde,vdE,vdF,vdG,vdH,JtN,vdI,yed,JtO,vdJ,yee,yef,JtP,vdM,vdN,yeg,vdO,yeh,vdS,vdT,vdP,vdV,vdQ,vdW,vdX,vdY,vbM,yei,vdZ,ve1,ve6,JtR,vea,JtS,JtQ,ved,veg,vei,JtT,vel,vep,ver,ves,JpF,veu,yej,vew,veB,yek,veE,veI,veL,veM,veN,yel,veQ,veS,veU,veY,vf0,vf3,yem,vf4,vf5,vf6,vf7,vf8,vf9,vfw,vfx,vfy,vfz,vfE,vfL,vg0,yen,vg2].getD i JTN) (fun i=>[(wNE),(wGY),(wTe),(wAA),(wAJ),(wDS),(wAC),(wDN),(wCA),(wW7),(wC4),(wSQ),(wAI),(wEZ),(wIk),(wCe),(wHU),(wB8),(wPB),(wId),(wI2),(wRa),(wQV),(wFJ),(wT),(wAG),(wIZ),(wW),(wBO),(wAz),(wAL),(wA),(wC1),(wV),(wGH),(wB3),(wLh),(wCC),(wBv),(wNy),(wJQ),(wOe),(wKx),(wAK),(wU),(wD6),((fun t=>jD (t%268435456) (t >>> 28))),(wQS),(wCU),(wFp),(wCW),(wIG),(wAP),(wA9),(wBV),(wFc),(wBP),(wAF),(wMH),(wBk),(wU3),(wb0),(wKM),(wMx),(wFD),(wAW),(wBH),(wEh),(wQN),(wDJ),(wRt),(wPW),(wII),(wDC),(wCa),(wA1),(wBU),(wXs),(wNG),(wDI),(wHk),(wCQ),(wLv),(wR4),(wNK),(wM),(wAe),(wGj),(wKH),(wEw),(wJK),(wFm),(wGb),(wLx),(wE3),(wAa),(wRW),(wLj),(wBL),(wBN),(wDF),(wCJ),(wF1),(wCD),(wAV),(wAp),(wCj),(wAi),(wE9),(wDh),(wGa),(wEY),(wGv),(wXD),(wAn),(wLa),(wUZ),(wF3),(wSE),(wCX),(wHG),(wFI),(wPC),(wDQ),(wN7),(wC9),(wJG),(wTP),(wBJ),(wVn),(wFa),(wAR),(wBp),(wO2),(wO7),(wGg),(wTM),(wH2),(wAM),(wFo),(wAj),(wAB),(wG1),(wFe),(wS),(wPU),(wVE),(wJi),(wHR),(wGr),(wEH),(wCt),(wKT),(wVO),(wU0),(wMr),(wBI),(wVp),(wL4),(wTU),(wJm),(wRp),(wAQ),(wCi),(wW0),(wDG),(wCV),(wBY),(wHE),(wGm),(wCp),(wH5),(wDp),(wCv),(wZw),(wQc),(wY9),(wOB),(wAv),(wK),(wCg),(wTt),(wPP),(wDb),(wCx),(wXj),(wIu),(wN),(wAD),(wBl),(wZq),(wDt),(wXL),(wBm),(wAE),(wEJ),(wHp),(wLP),(wIn),(wQQ),(wbK),(wPq),(wH3),(wOI),(wIx),(wBD),(wFn),(wMq),(wAS),(wFB),(wZ),(wFZ),(wHV),(wTK),(wVB),(wNN),(wIt),(wEx),(wDu),(wbz),(wQx),(wWX),(wXC),(wJf),(wHj),(wJC),(wZz),(wMn),(wEb),(wb6),(wPS),(wVF),(wEe),(wS7),(wWh),(wIi),(wSK),(wDM),(wL8),(wEy),(wMP),(wAs),(wKr),(wEK),(wBq),(wBr),(wab),(wWk),(wSG),(wCE),(wAO),(wET),(wP2),(wL1),(wAX),(wa6),(wKt),(wMp),(wEB),(wL9),(wBZ),(wAb),(wBR),(wFE),(wK0),(wDy),(wDa),(wDz),(wGG),(wKv),(wHi),(wVl),(wGQ),(wF4),(wCL),(wRv),(wTl),(wPk),(wYK),(wF5),(wAZ),(wCK),(wNQ),(wQ4),(wJk),(wGe),(wRS),(wHr),(wWV),(wIA),(wVg),(wMh),(wUx),(wWz),(wW3),(wPN),(wS1),(wIP),(wS3),(wLo),(wCw),(wLl),(wIe),(wD5),(wYN),(wEm),(wDv),(wJT),(wCB),(wGx),(wN4),(wQs),(wb2),(wKQ),(wXJ),(wXy),(wDi)].getD i (wNE)) (wNE) 7 8 9
+set_option maxHeartbeats 140000000 in
+private theorem ai {k l s a d o z i b yy R H T w g e m π₀ xr yr uu zz y g₁ zd P rA rB rC rD rE Pay rem67 exc:ℤ}
+ (L:0<=i)
+ (V:0<=b)
+ (F:0<= -i+e)
+ (c2:0<=1-e)
+ (j:0<=H)
+ (c3:0<=1-i-H)
+ (d4:0<= -H+e)
+ (b2:0<=a)
+ (d9:0<=a-z)
+ (a0:0<=z)
+ (h3:0<=1-z)
+ (e2:0<=m)
+ (a9:x6B o g m)
+ (h:0<=k+2*i-m)
+ (p:0<= -2*d+o)
+ (e7:0<=1+2*d-o)
+ (I:0<=1-y)
+ (a5:0<=g₁)
+ (A:x7w a o i y)
+ (c8:0<=g)
+ (k1:0<=s)
+ (a1:0<=zd)
+ (G:0<=yy)
+ (q:0<= -d+P)
+ (x:0<=d+P)
+ (r:0<=k+3*i+T)
+ (d3:x7U R e π₀)
+ (b8:x6X T π₀)
+ (a8:bZN a i m π₀ e)
+ (t:bZm l i m)
+ (c1:x7r a i R m)
+ (c:bZG s R zd T g₁)
+ (c0:bZP a d o R g g₁ i e m)
+ (D:x8G g a d i e m g₁)
+ (a7:bZj k a R H xr)
+ (c4:bZl l a o R g yr)
+ (n:bZh l a o R g yr)
+ (b3:x74 a o R T g uu)
+ (b4:x7X a o R T g uu)
+ (E:0<=a-o-yy+R-g+zz)
+ (d8:bZ9 xr yr)
+ (b7:x91 uu zz yr)
+ (C:bZ2 yr uu zz)
+ (M:0<=1+w)
+ (Xh:bZL k l s a d o z i b P)
+ (d2:0<=1-rA)
+ (c6:0<=w+rA)
+ (W:0<=1-rB)
+ (U:0<=1-rC)
+ (v:xvy w yr rB zz rC)
+ (g4:xbx a z)
+ (c7:x8v d)
+ (f5:bZH d)
+ (e8:bZH H)
+ (S6:J5J k o R rA)
+ (d7:xKJ k i)
+ (m4:J4s a o z)
+ (P9:x_n g)
+ (Q4:0<= -k+2*o+2*R+2*rA\/0<= -4+k-2*o-2*R-2*rA)
+ (H2:J5R R T g)
+ (U1:0<= -2*k-2*T\/0<= -2+2*k+2*T)
+ (U4:J58 k a g₁ rB)
+ (av:bZ6 k l s d o i P R H w)
+ (aq:bZ0 k l s a d z i b P R T w)
+ (ubc:bZC a e i m k z)
+ (ubT:0<=1-i)
+ (ubg:bZb e g₁ o d)
+ (uhU:bZS yr)
+ (ucI:0<=1+o)
+ (ugo:bZZ d)
+ (ubZ:bZi P d g g₁)
+ (udT:JdP R T rem67)
+ (ubp:0<=(0)-(R-T-rem67)\/0<=(R-T-rem67)-(16))
+ (ao:0<=8-(l-o)\/0<=(l-o)-(10))
+ (ak:JcY g₁)
+ (al:J7E g₁)
+ (aj:Jc6 g₁)
+ (ap:0<= -e\/0<=i-1\/0<=o-2*d-1\/0<=a-m\/0<=2*o+y-a-2*m)
+ (plusintA:xcX a)
+ (am:bZM o g m i a R)
+ (plusrcap:0<=Pay-R+T+rem67)
+ (plusrhi:0<=8-rem67)
+ (plusrlo:0<=rem67)
+ (plusrpair:0<= -rem67\/0<=rem67-8):
+ 0<=36*k-10*l-32*s+12*a+6*d+14*o-12*z+141*i+34*P-23*R+20*H+19*T+24*w+3*Pay:=by
+ by_contra! bad62
+ exact IntSum67.sumFalse
+  (ebi k l s a d o z i b yy R H T w g e m π₀ xr yr uu zz y g₁ zd P rA rB rC rD rE Pay rem67 exc)
+   yst
+  (jP 71 (jP 31 (wNE 0x102710208c92673042bf80e10c0981d00960a3848e1a7878a6e3f5f9d1df) (jP 31 (wGY 0x89c44008f9012ece033d2b182b28ea86892c9a8a13169ee4cdc75f04fd1c0ff) (wTe (n75 ["$\\Z]15'@v`Hu[Pu0^%","vUmVmKT|4~V?7,>(vn",".gR9QZ\\cUXWjIK.j"])))) (jP 72 (jP 40 (jP 54 (jP 56 (jP 51 JTN (jP 59 (ab (n75 ["%Hv%~C1f.D:RM{Fi.e(v","NJB`;S*ayh_MlCzc6$JR","f;4US``mA.W8=m(,.BOR","ARj;djJH4Wa/8NlQ]LZE","e)I`A&PdskLR;xe%v3)_",")5QDlPzTZWOWVNva\\\\Y$","jWhvz@Dekiba2'z`guI#","SqR+0[tEz8|3s}zu]`v9","q&5t5Su~e~KElg:D,U0k","7wcc;h7Gc2{5i=o|/$}j","`mB<ZLA{_<%y}N~jMK#|","bIn#.LC%1XH0~LL?dSbJ","A5Jn>h[N?|`q~g7bCLH=","{[o^Gu:Q4'Fd6??X:7I1","S6btKY2,&mQ+%G0oXYRX",",Tpkz~ic_&a`LvP6m&,9","s~g3Ok7m(jXuyH%TO9k5",",'[_>N.(.F;Bah?=EOdv","Hy{j>VEP.q[I^#@:k8)q","\\(7Bx?|z4GUV~.;s|cO9","2@9l*[o|5YrZtQf+hVyU","X;Zt,r59@X&G65}Y4BVn","&z5+g6v)8}z/9C(j._?2","G8Iy`ESn.+:sMT*@utx<","4*CI6byIk]SO&z?:xFY9","ilfvI>y(m#,[x@mxF93q","F7K`+3XQ]$}J0[1Fq1RK","IZ}D[X~>+,NmHXBH,aKd","QF$_uL%3F%rM2bo0yU2)","2''\\^1omXAkHs{&UCvCE","Xxv<P[X&`ViZ8)V7U]EB","Y5YGm.PcB>N'jKRiURpl","q8ySG8:1>kysl'u89P>(","oJy?R@tf`ujCR|#pcu?X","0iti3h&}>%JYk8npji\\N","g+Y~%SbIo?eoQBri\\%^`","l&}?hDyee#C60ojE+{I{","bCi{|{?%Ooorh11%lG?*","Euq}ip5]>[c&HDep%]e;","^d|x1xD`TCF'gTuTx9::","s=u><W5$8[]W'Cc|ib(P","b'_cEk_eXV5c5*`Dv:?S","L`w1ZNHXdTQ/PLe='7nY","BMBuHU5s9uIn%1*O\\;qp","Odg+wdJ_//<NtU%{<.}C","v9?$bdY78iH1/Ml)xzLt","=f?4?^40x@BO:|0rW(6w","2~>lC[cP@T?A4(|wc[>J","D1vPkdId*ta*OMkRb^J|","[v:?tpEG_pdQy2/f%\\[&","l;^ufPU4Jf\\;QK,W)?Bl","gNaUPc}3o+C*o~2.qz$)","|6DZq>GSSaagz#ghuw=b","%,6m<}fVZ`C=$%77*=:.","$=cmWfh8w+1(joeV~MG?","6018CQ~?g\\`q%+H;8OJq","\\fk<(VO1F3Nr's;j}y')","y7Y'0=2GY[Bs%4AtEwdu","I3/UW4Nsh+,RZ*/=<o.r","X0/jllQ#[#kH}rtQOTv%","Yw#pu7Vz=URwtcG7QeT,","$(yA;CP]l~>K<oq9'2%P","Z'%M.hScYRC|dT%z/%.&","i5@<7fGqFS'8q0nXA{yj","omok`^m"])) (ab (n75 [".X@Tq$ZBEMzLaLh&/UY0","KM<W<4aca2lq~}xl]B$0","}sj2THZk8ABSD)[CNB~B","T^5n_58i2VgsqT@~J_t9","@)$#k/1jMS/aj?BVb_Zv","C7KJI6v#C$R~YUMMS#Ff","$ZZB7)t):,8^951jY`on","62+?pK(#o5,Brcu9q'+c","NORm9.RghXT]hUDpQ#k$","^\\;P4t{qw[QFC;Y6@i?%","t:E/Gt*^I>_AOp\\mq'et","}uN0T|jFF%X|979X(q08","L*?VRI/~@6MMvpiKT<+L","ZoKxpV)`/#v\\)3)oj~I[","ppPmW,5QDjk49SR:uc+:","zZ%K6x2\\\\l],*t=Cne0.","{nDjbjof;~=Z7yzehr,Z","[TudD7^blz[psP|>6\\e7","aFf9h>n8E/Z`o6IySn2F","kiUch<+c$0s&[COEUs7c","0#r'ML<Sni;~nvHTG5'J","@CZ(F6HODlRfC+tRn5EK","US[6a:iP6DNNVGc'r6Rd","NQG<@SyX3gGS%@C1:#jO","6NfiWOeI}F+s2(0zf(zm","+J@uEzm\\.Z1"])))) (ab (n75 ["$wwV=?rd$VpJF3|@&bQ`","A<$@={5pP8z<_QMqPuz5","IrcHwUw[|ALv(k7Zr{rh","{X}Ri)SC]+kDPTHnpe6L","U9xl{q1=$Ey}jaQ~z])W","R0RICPBfW=q:G`=vRuDh","m3yY@3wIbkN<#Ux/tfy=","JDkX{AM_<m`E#w,UB|a#","2zmUsw*z1F1|K.RY<)hM","{)).'E`?]=d^T>>4DKi4","Q>hRmk8e1~SuwMX+6C9w","V~/hm#Fqe.^)[S3>.zZK","[(l}*P}sl@B&W~E8[uWU","qa*Emdf['G~=nV?#6G+J","prvl8$]*kQ^_zy9nu%J}","KB|_^^O[&Z0X}=Pj,,wq","jFV,{lXsy9V#7<#g1CB]","p>&crx6VcN]8%RAV3wr~","z{yPFgVf?78SBf|7xAw:","Ds2l;5dw[c@SP//wJ:9M","/aiZ#Hor9&NBY.P(n@`e","j#%y]N^.tdonX)OR}XxH","*<ce0E<AOKxXnjkdmP>>","sbf#(P'1M2d88?qIq[}P","5Z/myQA%Ky(O7rSzhIq}","P[;IaV.gAV5p?E=6Gj10","\\_ykHD,lqLhUPXM{2AtR","'ee_4GAc+g@zY>2t/`ny","S#&%=kA}~Pgz}6\\hiX@n","A<\\K0Y4_0s,>MUV6Rso2","A#D/|9p\\^d@j;eZ(Kq1r","dlAtP%':K43<#LknJD0]","d],JLG?*L)4|KiEs{9p&","k'V1DgQkyyT6{3BauXQ`","x{~ug1cZc=>~UldQFVzv","70Eq9O#2M$mhizI1&1i\\","rUrez,9?O[@FEdqX|P~H","v4*Q@~V<gF19&>LNd{mz","V\\]~|+t0NO31`?0=h4)g","4~TWg^6V;.}103RJ`jO8",";[TSV*zY1[`F[8>/RT^`","R5J_1Ps`>TIY{5;<#e%p","YK`)_QOTFm<HaIuiA<}`","IAzYr]^V+Lo8QoB3Y.0W","R3a$PN4RkBEHyRj=]_U5","S^1gv=liP_igoXwm?Y},","hLtyCxM,Tts6>P37+KxB","7T1IAEeR#6ZN[[T)S`xU","gPS@QNb8knusWdVdK+C]","VGv/2[CtzC)<m[\\5P*i|","]??F3g6K(Ljea`.+,:kh","Y{Xxqu&|3+t9mx.vD;?m","L2hISl=L=;Cw5`.AuVm9","eWWB`JF0=',w}.)/;f2Z","pXOkj}SNHTf7r3r25Fip","o_*0P{.q&'.5@{j2hMUJ","p5J#Ja^ph*yHhx|/*59Z","*&\\<gv`6'P_j#3'^KP6o",":~CQk03N1KaGVJ;C;|x>","|WR,mYOk{2b^Y{.lVYKE","ck\\*~RW^?Yf9&%h`0rKz","z%JCb@d#TH2YGnTL5}a`",")C,YHBD]~)7%]zp2F#:p","CkPUpr_Vdk=Zl'i]iG$a","i2_`Db\\P%T3y@8[g*eY=","/o+\\K[p(wENb=+m,>hWq","E7H1JMoBV<;c"]))) (jP 61 (jP 42 (jP 74 (jP 50 (ab (n75 [";=at(<nj;*lKxUoL,UL'","oNHM<{v^4R1/SphW(rgb","JmUT72,J15zOOm&)N[t,","A))p94W/vLPfo@`P|#P[","2*}Q;a~G$dyzub]Tjg&i","*l9Qv.Xa,::3>f0rVGA]","nYe_\\Eipa75}jV6Jijr|","tdS9IBC=V_77D0greJ1_","|h1TnL:Pc~CYxNI4oDp'","aO\\#Z;`gv)^b\\doTQD>G","+GOi'B_/j<.?eRbCuz%K","[VK|L6sTs^fQ%QN]Ko<O","/W`6&7;ax;KvAex:v1u'","fT{5xg4@n(NuE\\3fGNfh","Adt3,\\l/{^v:WQ%wu|kb","\\;uM?syjL@<,jj8C*Lx2","vD4;r4iHy$$@QRP~<l^G","T(Etyo]EV1KjUawORG&Q","L|DqCM1SZ'd<[GC`bbxV","60JZI2~@e2m>S4)G;K%F","7+=:fcU;Vsiad7+j;o@s","_lh1\\/\\h%%ex96k\\lw.h","y4NvJkd*;TV:OT*_7JO6",";z}x9c^aM<<H/$ka&y}o",".63X&(JYf1cke2mof_PW","PC5mrr.aORVqdRqGo]MB","mDMy8@%ewMrhqh6+b(^D","7>@_r|@pRgEh9L#Fi_4"])) (jP 28 (ab (n75 ["&y8QD;mdm4e%,n`D=v>]","&+GxlB02LtSyF[m3qQ%`","GKHHFTPnee,0TCj:~vwD","xKCTu\\OK'9{=N'@)NJ6H","(%T$Bi09RQF7QHQ>{z=a","|1*/3AI1AD^%~)m[m{En","|{vHVt7c>}Vu0AuQ?OF&","RZWgP4;:E$<NKMyrE3[{","?H1\\YF$'&k7B_;5F9Ll0","_/_R{e$w'S'0^%Pc^<9r","GbDbgAVnQu(.}V8TV2@X","EbE7)u{{B~0n;=U5NJ`a","mCZD8EX26w}C{xkpCJ4[","/^F?M4]8=<ArK[E@mSSW","~XGW#mg.'SJypbBq[pWM","J+au\\5s9_P;C]<sGfN{V","dR1qr7@6F#OR&Hgfh0`a","8dZ&5_jkQ37.VO,:=kw>","R0}}CCV}&|(?,f2Tfa8H","/Q+&:}+Nj6?S59rH,#Pe","KwG}H5]f8=PK+9VxG\\{f","4oV~R)sKfQ~U=};U(R(I","h*^wd6S_3(ua#N}(I=)U","\\SvKhC0ye'#;5Hu1NZKH","1jqrp,eZ@(HeTa':MBNc","*Ol]pi8k~[_?3%.E[j=>","eaL_Q[9F^[^\\&m=i_Xq%","OIlD<e7YEWwgLY_xH85?","vTT=3KlSD}=K^9<+pN{4","|rcrTWVdC&;%m+Z()L=;","t|A9IM|wQq\\=Mm;;j9`.","Te:)+`M?\\XXawE[C)yv;","8kQ3nX3>XwL'pCL,1rta","#MZ$x6W+mj:ikW@:88Qm","#iJ4al9vm4+)U(.l'd#I","<\\6oS;f>Ez,b+_)kOF$]",";5P@Sq&7^}.&][~41mRF","^j*PDzL<~CjX$~P'oLeF","^K1QJ'h]LMQEVV=DtYd<","d5Q.W\\qGtWJuNJ2L]~,d","ri@>2>qcGa$7_,c&^O1N","T5/,+bq(&Sy)Rj=I.783","~<e=:\\q1#w[1}INh^Mv7","sir>x2~6e}A72L_"])) (jP 58 (jP 79 (jP 83 (jP 31 (wCa (n75 ["J6HyV,@:KXf8lE6","_|,%Vn*[khxvdd)","&Xl^3M?Jgf6G6H2"])) (jP 31 jGe JTO)) (jP 49 (ab (n75 ["0@`qldx#>CTik.8V+Rk%","Ri(xq4v6vw,vbuFJv}_/","~V1$&w6zN9}LNM=:s{ZM","MKSyY*#31}m+5P~n>2dw",":l+sWHiym[j<9>[$o2u^","^#9J[a;Pfi|J]w+9,bmY","UwF4Zz|`wf`F&M+'`3yx","3d;a^A6zDlKL>K3imSwa","CLem=UP}3esG>9fi=:tC","$Q9r{:x`44<^o/&BIzM~","B;^m_|%L%m*}1[,;?RMf","5.q[q7U:pMM'5Ifs<iDm","v9Y{4LNv8Jz4<O.g^;7V","eiiP5QY6,+p]5G+oz:G1","/uqH{4Q{es+Zgrh9u[]N","R~&%c,;cl?yREdv9*vR<","lYz}i6`/VCsvT$DAr`3:","dPsAEyNB_5jE$[ilxPaA","fTz1KMQWpKX2GT{g[:m^","/Fn&:\\,&$L[ur:[SaTB~","V>7..'|dOZh|y$m^s^pz","S2v@TlDC.{Pz.k@&nd'?","\\Z~YSF3G+'Du3knrf|PW","+nU6]/_/},uE0@SHE{g5","J$(u^vNj|mr'Co*1F)lD","6rj$cC)R[M0q8]s9AkiC","L|EvII9M*Q`3d0G3]nSm","^opsP3NvKd*n&~#GViT:","A`5cm]tnW(3Tl+r_6J{@","ZyuRN*4mI0`#?^e;\\=Iq","Q=V\\VD4T^yRWb*V<0eR6","9o+4Z[=B5*sffboLG4LH","$>x929&]V{EzN(lDZNC<","P32rN_[5B_.>G;`SF/tW","MM=oY01{2=tgbBpd('GA","l,2Fp&g*Z@1S61;VAt0U","0aS0&$LOt79_(x)Z0r]G","Dix#1<k]NKX;7,{fr*J(","Y/*vzyP6emCmRI'xE)hZ","a?pH:7fQn]?(BA<gtwRa","MYEY2CH6JYK=$4U47Tc4","Y~:_%:Z_\\T{Iq:BVhDp[","a+TE?=sY+;$'q~5ZbBxR","JZRxF8>GLf$^?X~:MwYo","`wR|*o5vKkLTcrz^<0X*","T#cmCr&$5g/vGT^c8pq\\","*8GyDNysO613A'^}'6cJ","/r=[]unw|pdM|72(fYnz","''&;R&CQj(7/]P:3rN4y","kcf.d\\fcsv(^W@eZ\\E{M","*Wwe_G[XeHeE|vw%aLi2",")G$:xG<qbf*?Fk.xB\\U@","u78IIN=Gyk:Ym{QZ|ZzQ","|K\\tr:>1bjX9a@.^_Pd4","T^H"])) (ab (n75 ["/C%Ou$32[o~ov.$~@Nm(","&RgcUiK^3xC>uhZW*ur'","WOh])ULU+t'nb'L*M<A7","JX1zSHQ~B~hZ?.(Vu'8#","dwGc,Y6Kg.luS;HtRikq","oQQTp?22k#=qmu?BND\\J",".Uk&nbwpXXtOwe|ka=ih","Zc*hV\\rVkzV9*1sF7]#1","ZksJ]rD*:_FM5&Iv6X@*","Rp}\\Rv0trN,d/1l@bmSV","48m'exn4>&=fLY]RUNqR","Gay|A66N5N$Vd_\\,8OWj","/AaXs9oEgWVU*z`wx9k_","*8B'YGJ3Z%+ZgNVq]bFt",")v,#WV|S*=Zn<RWGQ"])))) (ab (n75 ["Y;[T/%D#)C7t<R=>5GXn","3mKb\\ynH[vG6jX\\T|aNj","zi$\\6`b.zBj^A|QP;j\\b","~yPH#mb0D(|Bb`Vh^C6d","S#;2]]ofVuIefSP`dkKR","iURegJ|LR%),HDSwaKMs","EvYViqZt:3.Hf6ll5w`F","zK'+/N+aq*w+[#`4Od|^","MS'Yp*F1($chx8P5O23X","W995nHE=)]=L]WImM>y9","v#$<A]+Lj_tEs)#n{CGs","CB`t][q&;pV5jl_+=n:v","=Y*>AMp_]L;;ANCws`?X","VJC1IE{YV5`ktSv~02J>","Du`XY7iHd@:tN5tTbUs>","8XT=?;fX+^:PZ8fa[ik+","(:WB_zvyMFYc}.=eBT*I","r/3g:i]E_>|;EB^n+I2S",".,rgE+OK2,%68_Q>&?}y","\\c'Ya`g^v\\6y^z#fsqV.",")a+6{fW()|5UUWq(jJl0","{3z.Nk2`yIS1=Uo_,^&Z","}]cc8?S6j|<s'\\=s3hs:","9m(A|6A8LXvS9^^,[%Ul","D#aPn`BE$6aov[1`?Ya>","J=DO6g[@Obua@jkTe0m2","t<*v^Qd7(flXw~U)zaPN","$?SP`nVgW(AD?D?(W1a;","QtV++DK)=WLF2gG*gDnR","{5iS.Va="]))) (jP 31 (wCJ (n75 ["]hg'@II#hCb0xAL$RF","A.V%B4kLlm\\=SU}`nO","*j&}XqmoKz]<9VSqS"])) (jP 31 jGe (jP 83 JTO (jP 33 JtD (jP 79 (ab (n75 ["z5jpdh=)Co/c$8F7fz?K","9;%.xy/L_liymjiNgd_:","A7'5kFM5mjL|8JK{4Uh~","{{<+6|D;RlCZCLqaa1yy","Yl9NG,\\9AQ,r(J{$eeqA","r>JPUJO#%,Pm?$\\?Ic6+","mp70^r^a1937mz\\a)W{C","I9QD~,\\M}V,RS&%+,6<q","Je_+S\\UA4/ks*na6wcN[","\\j@3J}qJwrfeEHgEKz|m","e+ut+2E,i@ZD\\SrlRdMf","xX^nX'v6FP`FL.G]Dd$a","@w)yMrvHexu[pkhxYeG%","HYK#cL8/D1&l1PD;ZL`o","qOfcBrz_QP}qgbYjdD;[","4ZN\\$dXd=.>_K$a+Cpw;","i=z8sV'HJ6ZXSOp1'&*i","QcA#X7aNe$Joi}.bj8,'","Lp\\z=ZW.A4jqbIftKNB1","shq0G,$$h]'rEEp{IBE1","YI5o2JcVvH.Oc41T\\MUc","cv]mvjlNrKlw?8sbQhC;","T7<nS2{j\\y/uGv#VQP}_","7u^FV{EeqI'Ak%AljKbk","q?j4yh|T}>aLyQu[e\\(n","\\#ziXBjTZEjVNbaIW.Am","V)RXT*Oy7CH+`DGIEN9U","0^L<cu#msZ^N8hN[M$og","2bZ,xB'N.`[e@G`J~z`K","zxf>cw*Ds4._a='<L=c}","sBnWBx:vSH:3}gtdCBUz","/x[9tSr,xy\\B=C(,Yl9V","P&*knyCYiX/[@W&%_#\\+","U*srC|O~E`G&ETVR|A.{","btS:(zI|{@`I95qT46Gs","z(Tki3'\\qj}tfpzXE;jP","3r0MSKh&tx%nw49[iKD~","=UIn&?Kj'9ZJ=_UJ9l1s",")}FFsmMT3WYj9BDOuCS`","}jMo<4)GlD3(Ooh+0+4p","[=emL9/7IO{<\\h[nj6_L","6U];zXOb>p;RfNW*ZMh*",";H<<g5Uqcmg@^mFo+zEf","JELkk:KH'E&h*t#^Zzkt","8wv|#T6i\\_&#nw/o.uFq","5n+KT]B)_Y.k_~6amA<Q","(P%0?,>8Q.eQ/A^KDu23","O;ZZ0)%9J&>pAmbHtf50","4v9rLN3&q#Cu(U%>ev,o","1$HR/GYXRNCz'XFZ[<JY","T{f{jwb2_Sngg|[5t65)","v.NLnUuF*]tEk8vs/d.h","RZl\\3^_L8Lo|<|IcA]4_","hsG?xeIoD`rm>}euORTf","eVK`RolTVO51#<.2`uD'","[0k%CVA&F5}U04uF:bHJ","7c9/uH/ut}P0{PC56M29","6~}}h89f{+O)aJ3\\?9yD","3~6*&vk&SqwDk8m5M)Om","YOt;f]Urz[_Ob8UA4@=Q","4&uk|"])) (ab (n75 [")C~U9DSCZK^YW?&ox]~d","%N]hl:E~~#wcCQ\\\\(IKk","eXZLG~D{M\\9U]F8GAa2Y","nVZXBVkmW]^OB>FdhC1*","N;/qo0raMb_GG[;eu<b/","/kz+6%Y.aV|QSt^#6L?:","=NKkSZoeDc8AUTTh<[S?","9Esq]rym0\\3R<{ia?Sv>",".P_*I`|lJ/aB_t&>{KJ:","ZY%J7)t2Ss$w~e>B\\g/,","*F7]:Xol+KE5fsa{6>3~","8NR03Qqjf/E#_e9l*+~x","EN3O2CvH(J:yOf:K:5Js","pYgJ(oLZvURR=2WeEw1]","VPMUr#RDh.D6^|cD]G)#","CnHB'Ul*GlSbK@9@y0/[","Q2)Slk*DZl{~/[jt?@/d","DzvF1wR^wK;>\\7jE1a}l","\\2_0|9pUdj.Z_J)UUkd(","EorJ5q]JRfts|]W]dyIS","8,E\\HbPd_)Gya2;H$&H9","|sA`^@t5Nun_BRES9`mS","mw3&(o:<^R\\,lhU;:P1q","V}X=`]*<iOH%aTr7(Qgc","pO9sSy4SlG'.Fi"])))))))))) (jP 59 (ab (n75 ["$S>_%ErQ)Yrf}1Hoh}_+","mLfA#SR*;zQ3E@+2((1K","Afe<w,<i+o;B^223mk2+","0Ia#(Z)9YgL&r7}1U}`E","zOFry_`o24$ftbKj$_'l","&6<Lb+y;*U`Xc'I&#kae","TcV:a^<Q7j=yBej'nBpV","yAo^V#=k\\j,s}l3m.y[^","}/;3U_~Dq@s5{|>ic&(9","}Il&+otBxqpXIHbPZ8I2","|l)fJb'P:YiYo2/oANh9","W`J4PHz%h*BSuj0vH^tU","XQ_}^1Zi1WX*3I&51e\\|","rQ5V)qSz^3]S1`t+p3bc","(QNhS6bgxE&u.:Mx(oN.","<oU#X_@:w%fO5b=lg|OT","ot$u^f}voGz2I#^sF[WH","*}@yr+.+UuSB3kgZb82n","YoXKZHY;*<Kl0{hy:s)1","*&O<5/x4a}Q)Z@JeO?>,","YvOBwbe5mEfjo:NB3)ou","l.TbBU&yw?J$nG+5_0xO","V^z}r'g&3TK{lZf^v.r]","JxS5|72x2mVLIKo+qzzG","bW=0ZvU%1/3|4*S?7d|]","6Ap*x>rQpR~irw2bEa[I","Rr+=+qFG&cKgg^0m*;7x","Uh/8dqb34&ux78*lUS\\t","hL)#e0NWKofEW6O9J|Vr","q72r^`~L}TiZEgI8J[`U","o9S*WB$>wRb\\bDr/TgdY","H[ifq#.JkT'qQq0dxmdg","RKn5?[acWvbS|5N?ULBE","j${sxp*W`1bVG'dxz|1&","`##wAns^nQw.Y%N&QR0c",")[w&?tNnL4n\\qCwtRTI\\","ZFnSda1,N^P_l(x_Z/`,","C%fGRXq}<j</j;R5rAXI","UN}q;c*Uwgz}AV87yd^%","zJ^<g.sqp^Knq%@`eIJ0","duUV%UBRB;$'nx+XBBnP","5{^G'ad&*fK}'A~mJM*q","W=0]a96JK}>t;7Z;GCm%","SGBgR&]M<1?scd$B.|S.","Z0,e(~ezma,l1k*@<Wc&","<U<Bfj6*>cMsA43}yg2<","me#P9DoD8}7Mg{nSnKHU","[<iVoC_1S~{HAC7<W~Jf","8gPdAQ+8E4*E[1,fw'R>","}e}te?&Vo>;SI[:TF)+M","O|gtL=7AK#Fgb(o=}\\0i",">l)7PMjoX^b$gVGC+idd","]V#)>C1bW:p4rmWng6;v","A$[<>7@nHB<Sea3I?6{m","#wgzeGvjV;.9>P6a+2(Y","E3;JH?dk>(~#p>1~;n.j","\\=&7yun1t}O^IXsGk\\i;","4%.{z)?>HxT+s6VKLvki","W3c2U.k#1FP,'3du&hd'","A8yJ}|@YvEb?=XpN))J4","_/X1F~Es58?:okg:R$<^","E}K~;HO(v2;sZX'amAXH","dG:${ut(n2@rz#Ox+$0?","5=mLFI_mGD:OH5x8+'e1",";:o|:3[#(<)7uy$>h&F1","B/ttzF/+e/Tg(g>Um%w`","b<d.'o@3^>UuPaqLrw90","ww0g7YtPdgyw,Vo6UB[?","j6XN:ir'rLhtW5R^"])) (ab (n75 ["4CA/~rw:2]bO/su3r%_l","/0WM5Yk;vEEi1k$:?KYT","#qu(q`PmcEk]VzkD1<[,","rV4H)=@J&94C*[$QK#Ly","}rg9S&r4GE.DlCBYiYZo","K69$_L7J7NM7ou:F#LKf","0>]tEVvF|}Y|[3NqsV[6",":Sr0Ddr`&sr14m=Fu#kN","CwiNYSQOT{7$cQWbD?dh","6pexSiZ}Z;<FiWFs%w6v","*6K[49(@>cgBahz5Yai#","{cieJ*1X1x5(?1lucWV4","eFu/VW'KXJJAmm\\X2&Dp","}L^jX3'jtDf&xw=MXQgC","r4P2qT8F/cbCN=r4{75C","Z+.uPPJ)*Evq>Dh7P*8:","qV\\owhN~D~h[kfS]@b;*",")@eW^~@2o1j..j(6?(n\\","P&wKqYd@X,nrwea.:)UA","BAA|qH<r&'*z~Hp'beT_","uuoQZ>+97RAER8wUIO?<","$c'TPZjUzGVvo0H#4Rh,","nH[cDDB%M^P'C=[j/W;g","%mD>#3UXkZs%1oA'@GY%","H.REtrEX;^gRmL5F&CK@","8U1=B]Vm0]OwAt(7Bjt?","R@`e;g<BJpjtm1zp]]bk","Uni'@2RS\\'od>_xR?`.,","0K35b6pJ{LSi34Hzr[4k","ZYAv/*|ddEDD;0?;Hh@l","paF%X/uIh]l:B+$p(s`O","R\\>QZ30w>2(N+Fl#(?6'","S,y\\ut<6lTrS:(Yz}1Bk","MFS\\\\VW3Oz(rNd~BL95_",";lg~7D<"])))) (ab (n75 ["^1NKz5mNm[uT1Tq0\\,;P","uI~2d6,1;e,yCBU$*yfn","#Xy{Re(p?y:(_'+@>c5C","0@~;]cR'E\\ocU#I2d;E8","*49]8_}bmMt^[J40<YxW","sIcE9;5a#|U+8#k3$l$?","=4Jy;[)L4^TL0PvRlmz3",";=MxS&PtqZ\\P}{oS5d}z","4]`FFH8$JMA2~v_9=;((","M`&cLpiFCgBma_Lk\\|Fe","?[N&ER=3/L{Lm'oyg~~l","V@BKzeMoMp}_0+n%FCss","(cG6FZn(C_gI#}}'^BT=","i)H,sSNa&t:`vGecYj;8","3R0m>}jTmHlRjEHr@0r/","G/K9cab*qP(G],7:|?,f","J%aQ7xEDl;o*S6g:^J<|","^jNnrR``}barx2R<,QPo","4er\\f~4@CQ~PLsF}JI.T","y]=kc[,~gs+w}oEyse`]","o)[P0ctwHPuBoTdZAYpB","N%>q?pz6(o>}du^:At6c","w)0F+d7hi^}hNM<1Ocu/","U>J5%HX72>]z{=)q*vos","4;O~lE\\`VZ.?n$_bjsYj","2$6K_l32M3_O;k^dl3u.","hL:&|*uMZ=c(>Ja<F;LR","Nxp/'rj;K8#{p{O+;Tel","z,5MxX)dL1@=Mu?_p[4S","O7>>Gr9Xd&K?A_uOe)F{","sUqE\\`cNwN8`FdgU_:>]","%=fLa@JU/pVj=E%WSxZh",":b'[b*,^A:V&p[7dnX1B","&wVM\\c\\.X{}Om_3.~XCk","bow{yfveF6MGP2o\\8=p=","5/\\u>BaEQ%tRP|]x3d``","2c#gUW1q*R9#&S@hmO+9","'{xJj&O?.Q|J%zav{:Z\\","r{2}yRg2C;B<c\\PpdwaH","|>JS5}VK&Y'pxAR8XH/:","ng{Tj,S2B[='n*?'#L86","~P;E~2=#BAIJxcUN]q$w","(8UY\\WO?RZW|iY$b}&sx","]z]}tJF@,u.0FU]J{9&:","b^<Rb3>p+W?e#]ckVSZr","(yl/QE91eMEh[G0<JW?$","]GXXyIk`1](fmopfaGFO","Gv&0~Jfpm<y)4^NtM#5|","Go*X4j_yTiTbn'~6.WUv","Z8kwF'<npc=)#c'mXc,V","m?rTj=`4^;`N}2x@@@O1","oaJ]rCArTT|&V:.kG3cy","WM<R:/OCR/C7/~:&Cu+O","YTa\\"]))) (jP 42 (jP 59 (jP 28 (ab (n75 ["v]5tfC48NzdG(:yTKih,","VJ;~_G}||~KmGB95hv}g","/\\,$2^B$OVi{MUHM)MiN","JC?b*7WtRJNrrIl4/f&`","v$:,#)#'E|sZaA$G+R}<","C;m&>e>ulW+|Po2K$fl?","}D[nc)'p|E{tsZguOVzs",":JdeH9?v@9bcZ')9u_xH","fgozFbT^WhNaBb~}F:?4","[O2}F?Gw,N'*J@sg5uVV","CM/$KaC0jfamO,#qo;D\\","D_Z7k,%9vk&g%:^iVc@T","Ol8@pTDN7{83.KVc#aQw","+P6Xa8_dy{M+1/d_cG&K","YR+l/+4'x.XVBj,9S7{o",",[O3gARkcoXissv#0*Ff","=84[XSi8#B<}~~/6+;A}","Y{T9tnKA.Sx*qnH.,R7I","?G%(^yO.S(_J]4h4ViMT","9p%xv`w"])) (jP 83 JtF (jP 33 vaq (jP 49 (jP 70 vbW (jP 41 JtG (jP 56 (jP 58 (ab (n75 [".~{VDBaAW77't~]QyI2I","gB0kGbg;G+?hMyr{i2u2","3#T`Mud20Pa$;wmjDC#A","_|d[^]fB}CLnBZzV@,52","o<ESn?BhQDl=U|^Nw31Q","w9bttAn1)L~4o|c~~rv_","4_9it4B\\r&uD+I2h{|WF","c+j{DdR7vl2rH6<y|mTu","7nBm3Js@/E2+krLa/<jq","<^D44:7xs;Iv%.&Mh)$@","#sD*/~Bxh$KdX0dWvAkH","bYU%$9.XdxIW<{sz.&Ke","R}$CZ7.yiZ7VkSj1Ub,p","4nr|kICDy%gV\\s@t+hc=","n%P5g+<RfXz;};`GP%pj","z>g'iYp<s^4?TKTkzVLY","xv%CIww'taV4ofG=ZnWD","_(vGF`~1T<ZwkdXM3Kuw","Z_}2Tp1jwye'/.j6UB1j","(Vkt85]{m[zG,6;rxg.P","M$5+2tzdNoyH@b9ANetX","?6|xCbHN<(^PW8;,oGy;","[c#dt>(GW)vu#PVzVwn\\","Y8L)Ut/;H'G3/Ra`Y~qJ","cf(Co7gtJ<5:W).dB17H","Ene1d:2*yuiT8ZrCaNv(","SaIRye~$2$+qBy#u1<%b","BrxBztUtH*kTTN.l^\\=\\","{x<RuENyZ|<<%Ge*zlHN",":f;KCG=q?e+Os`C+dprm","q}XZFwC?_EN8aNsj0e$p",",dUV/4VBuJa]19)3hP?e","8KAgdapzdUSS`{O)A_\\L","hTF0*U;C4gc*Uw@E}0_k","aM(*l)yv'+@gvFQ}SH'}","F<&pej^&<W1uNzem%:ig","w|5#f;fTH0wgL`P}pB%"])) (ab (n75 ["6[_v&=:s}[=dhH/wB/'*","1ZeP,Y~}^ROGXPT.P]Dt","K[za%6w'@c2j@laXoGC6","3@&{0,v|6B$<Q79UVDDD","z:NFf)G%Z9aPehv@oqUK",":ifK%Kl6m%<4Ryb~8ghr","IB%;(VA^v;:ZU_fs=e^;","3za=%30#1q)$vt9/Avv,","8WeU3/QbvW/ndp@&NNRY","Q`<Elt`u`FVkYz|*O:K8","Wg_{L,O$)Lwh21_O1j3G","3&fFeA|`'2z;7w6*q,Rh","Ay,9ZIuRjd[?#v|b%wK6",",p;Vh5#DhBe/$Q=ume~q","nCk0Gg$8q4r2aj[/ta[p","x['^srG[n}*SduO*%(/o",")X)J@LUS|x1_j(HhcZgD","eRH]=iMnKhLPCP#UTSz5","S>qtk6M6#Q_m&^,J&66<","#6FLV'8Nn=~CKF%X.]oA","@%DGBMj;GEmtrU&(`['6","j}]rj6]_gS*\\=jP$6+o^","x=JTOB;S?K*j4@O2kChZ","M3P3(IEmp;bb1&8{;^88","_|SQ2lKXvep[nG'(0~y:",",b0xk#ICovFhQGN/&tGT","f7v'AmWGy^q?_CWvaaJA","TBRu?%.P6b'Z;E},U.5)","#>&<lIBn7B8hDd$'o8]@","QrQ[G)0IjH_7E7&U]Vu&","x>rL.e|Y.L*2bP1z~QHT","^rl?&&l_drmt}2'[a:10","9H2gb}Z4zZ|S9#j*'uKp","r_(0gJmv,_]i;[5l{cHG","Ft(Fh3;aGXSlk^@B0z?0","qAl;fZ"]))) (jP 31 (wKT (n75 ["K(`nP7%FK%l&jYU~","7$<pZ4l9NmC((&Op","lB$('Qw#8_ri:4+h","T+L>tmRcd`k+;C"])) (jP 31 (wU3 (n75 ["%)0f/A\\[}xrDjkH}Yh~","zwzb`g#fDWc^MLk0U]#","pa~\\7}UE)}]6yZvBVn+"])) JtH))))) (ab (n75 ["I2{eZa${<(&..~:<zX\\Z","~TJ.AXdvXx&dsl(|kxlp","dkj+l04={ZCnQ;P<\\4)2","F(HXj?K?1sI#PbySC)6}","G|`NX<W(cF(:=h^g}_/9",">o4dkkkiR{j[H)k|BU^n","xc/Sj)yK7Icd7+zQa,vA","oyN;C*#2R/w?*m4d?M1,","r\\A\\Or~m5p4^?8USb`dz","IThM'CSpG7z4VO8/rp$v","KH{l2pR+Z~>g(o{EV<p$","lG`YP(`^I\\1Gds8Uks_A","XGhP^IK&YUtc1Y'M?Z%5","4_}HQf=+GUN*mUyCy"])))))) (jP 83 vat (jP 41 vau (jP 28 (ab (n75 ["%TPD>dI<1oW3%fUG_qei","{@}#gtoO#rPC,bKl^)kC","F#:ICyA;,e[jft,+?C[@","V:)R.:1tkxSMvlO&q4YE","uP5[a)#uRU{sRr.+D'_>","{=v+Ro2+}Cdc^54Ntf}A","8G'XjjhfL3Zup}.Q/+ve","~1*&@p[$vNoAz&/7lDzM","qRP,:X#eCRQD0;`whk(q","5LmGu4A_HalsKrZ/_kZu","S:<|Y5WS6|D64Eqc@nnw","pf$V#/X:iSV(d&*Jn#ew","zD+oEgN@^i2+nM9V>8LZ","z[UEG0H^elYOZZI9?&)u","DxUT#hmso'M:#eXFr$2h","9JM4G/xtD|0dChZe0}pD","DfmEPW3yT&#3R_sUcOd{","4&b4I&BW*~c`Sc=8V8ph","([.jW6ec3DhDwg(=.Ke9","%?3y2JyGr|/x;Wh7oAB.","czv#g'([5T7GaO=AnC#|","$7kJ~Qixb&YzxWW}v4rS","j,+BJh8n+o^7aAA6TyUJ",";NT^<'M(*Tm%A6~v5HT=","akvXm<"])) (jP 49 (ab (n75 ["3n?K4Od6]AhI9s+`K2ln","V(YmN0nnhS<4=TM_M|fj","K8@T{Qc1z0_}>uK&B=@+","*k*cRe}8X^1q#ry.]lC5","6%IkKh?piX*,h+zV_|EM","56ZW\\p:]'WNl\\5=g'n:2","EaV[B.]V*(BFU)4^X:$T","~2w#ys,<?9iI~t>hZ)2C","lEFh#lajI+`uQ9p$(9{k","EXo1||=(07.doM'l/ab8","}.Mw%O==s\\WexB)&{\\`@","{Sq0y]WA]gW[RC/}jKbl","W;;SPlPVmS}Q8;U8sW02","#z,0Q#/1`tQc2k>@)nc5","vOmJyTqh$pSG\\HmKv%n\\","<H8Gli_{y2+4%FuLjOwK","XAL0CmL}})kH3LqGqV|+",";B(`ou2r.jsQ{A4#,cI_","$iy8WbVqz[IUp(^[*lI'","njw1wS%&>c1MA\\)S$qhn",";7a~`E5Uv[U&DnwJ[~h1","LIc5ycPSQFU3?j9s'QNi","Rn^O95Q.7c;rbw?GSz;t","K;/^{NtcLt}Bf41|YSqC","kSfj|%Nu1N_=G:jB)8yD","OgXSF#/H]vtGPAL]j4CK","'d3o`:B=l/e~+y27r/9Y","5(4;[?b']^|lv$1,g=Pu","@`en},F66,T1a+C3~}l+","*vRhZ.~f_.>F8J+1sSd~","vh0`}5e+hO}co3G,X:5d","?$#g@XHV2}$NHq^R~aU:","z#P<x^'G>,*BZAk_~vM+","Tpq8xnx,7=B'\\/vdpy<(",";e7Oa;d0'%qy6pwdK_+O","?Kemqw=WDcgXs5:Yv%^^","%fe&#{YIjUId9Rn4`bIF","+fkXtdI_{~z8v&8`A*wV","ql2[z1P4ya}n@)d0~NKS","wZw01)/n<zB&y\\\\n]N/x","w'NI_08N0_pnvZzQF[Ks",",AY[dXs*7X\\r,]:(K&L_","DPA,i3^G7v8=Ur/L)/Mn","|KSQ**Cp%|<Xi?5ZjT=q","a<:W[V=m}UnY\\B^;fBD#","LxPsrI8XtEZjYV*rkD9b","xovab%yuUEgS+%G*^%_a","m/eSy5XL,f7%wx8b1r9T","1U*t)(@Fs(uzlw_$QY*5","\\[I}APL]u7^{2j'PsD/9","C._K9z$FLNDY.&KXD3C7",":;~.O]OCd_gn@0WWG@SS","7p+E%4mXW\\Km{XMC9%bJ","/<+6k#'&y5JTYM~`b.Gh","O[U(pt?.GCw?]vZTWwW}","W)aBo~SgdGBi~6jamc6P","xD0OYHc.fQ`.J5%D,Kfx","7h(U{[cKTNXpye]DY+Q3","xrcD["])) (jP 56 (jP 55 vaF (jP 33 JtK (jP 53 (ab (n75 [",UBwGCkfY;0|H`dosnj9","N:&n{:`Zd1s3.b|'(KW#","2F8[$<iMakA%u~}dP\\(,","z,L9L'C\\QN=yItd;aAG}","YPe\\[|2%aTli$xQRV~=]","M,L|Z,?m;`IzNwL6h7aa","[dkDM~#)zPlr87S_wRQH","M%F7sc&rgOXmjg}{5B33","@&WN+3a:pGqND82)/O7w","LTNX$nlGF'S8?zew5}/5","Ik+.%}9%g1}v>PKeic.O","';~4\\C\\':G%\\'%~a<tOC","@89gEn,CcJh&\\Vm;.}/7","r=ddYd`13VP^h'e6'dds","WS~?}c*t^r9vLjjNC*0Z","`)0{S(2VYs*YXEvJM|W.","hJ8axX1}v~ee@9?@HPZT","NOM>3r[yeHv1nyf[*qOo","m9?IJvpycW)G/8CmCJ#>","/A(hGLwdnV5)NUee7/S_","*6n>Ki26H^z*F|$pO_hA","j/X='$Lq^{i/|8]dIzDA","9y}ajFv(%X`iCqOU9Op6",";8;|ChK'9ahffq\\BS7nF","nUR)H^I$iDk;.Omq6bpR","N/1IHFnE~+z/0zZB/oR7","Be==\\SC0VUy]Wx:,;/5W","J|_+>uk)dhWBGJ.$Xz<C","0l>`k^/;:R.9F4A6'bDx",")+A2v*r$\\}x'[7KGWOni","S17|G/yG4``h@kCc#=(r","$E@>xAh]`VROdJc.]eGW","i3I,o[=K1[MPh5k?rnq7","bQS$Pvg8BFG|CVO\\;ySm","k<gwC4='g8Z>upi,qY0L","r35N8`7v=:,u=.?+4BG@","$5A/t>&2n8=JeI?{5X/v","Kq)YT9_7ihi;Nm>JDMc,","_*(%/Z9wLr>G}L1zu3B^","SxC(y#8+a;MaI7kIR6'>","[M/+Bf4K5~,]g`G%g[Z.","]z05c:e6n0E|,Yd#6OVH","+`sH0bB,'~JbcYtCMWp]","EYUesdbF/>Sz^Y>3$mp*","+;7_cbTN:0=t,{xmYd3b","c/*8TJfh^rWY}NVSGO\\3","X0#B&\\1O3<eMz]g9XI4R","ck^5C<tR1hhRQC|NH\\aF","Vv,N8&55'^do*27Ez*e5","ob]oHPD\\b0o=)+d95%Y(","0bkC=)eM4X$2H1qqlH`=","N<zqL@?5[ob$:b+fZ`[+","k=Nf6#{}6>4Ak0|9yv8w","+Vj+#iFB$Hz(xAz`RX$R","tNL>c+2Jwnznf*VQzd_M","YHKERN@)CxJk}TVrlPTm",".k6ohu+3<5j4BtUeN/W/","e*8B3\\naA`P(##Mr@^Rn","2h`$0sL>,i42:NoK\\rsX","@zz?hHL+'[(,d2#o$T9m","<~EUMK6AJhTE*%*)>(]n","SIH=`v~hj^&:gk1PPDkU",".8sv0r\\%i/j.@nak=u02","Zc'Xt/bk^sep/p*GS_1C","l>yiv4\\UJ@N$P0S~jiF~","0.GYBdoLP/S4$[u&;4Ik","oFz|y[kAdz{6m0UUyqlz","hY>+uAl|<1fp7Tf'2Ky;","Szy.w6&*4z^>oH))\\<b|","LIfgJ}m,=Eth<'|x8"])) (ab (n75 ["$CUM==F0h3C'N3WFt#:","?2Y1?.q.X61Kj)1Ys0G","%rg9+XxHxqqtt~\\b|x[",",i41oCP(0O={I%ifNz@","R=`ruseCvXJy8|t/RfY","OGr;6grrZ*qlo=Up;pq","dZywdYppI^Vt3zzW1s=","TjUJGvN$u9ZyOr/TDaI","LxuSgq#/7BBrMApTSm4","%&=JGH'^}ge@:.rG67g","bB\\*FHL.+QYGbg225wH","DM&s,.'n?320k%SR?ub","mTTmrj`@LR9Pl6Mr,1T","qY0.|t&%xUybBEEQ.E<","|UJX%Gf4M\\Lq,|In('"]))))) (ab (n75 ["9v/xA:/xz:G$FdM[|J*Z","JwJ:)kW=MzgE}5KIs}|x","d(z}eHfl?.BO_\\{h*eO`","{|.O5}Xy4Sr>GSm$l@GE","@7G`rbv1.DyKOn$>))?J","TM`T#vAjVr'.72;|sv{c","Rz_M~iiG[o*,5T=\\(cLG","/crri>*<}'#jzG$n~$+J","a;=7j@*`3|vV)2Atpax4","N1g8`{6&g||\\~(K]m6,H","7ayJlXIl$:8Rr|bT+:.A",">Sgj\\#Mw1'p8}K@9"])))))))) (ab (n75 ["1*|Rog+F249nMurbd&A0","g%HueN>rVn;r[l\\/bdLK","JfvQI2:@J$hyA|2,nTh_","iL$gN@Uli\\G{*,>q3Hb+","?Dq.+BkwFPz+[.l>R?^?","S`z?VugcD8+09CeZ<cL]","X{VJfc2jL,U]wZ;1.fhi","mt+UgVrizc\\7^N]#n^tJ","|;GTS]va~;@pPxcSs'4%","J&lR8NeY.zxp/I'kpmo$","%yY${gQQDf/<*8@k6'a+","u@OvP8[*_&V3x9:ZE\\I>","u8~oFA$O^'0O5S.iuOTr","GM3lXki]nK4teu#IubPL","9_'/g2WX5~b*78Jr7$L1",":d+(}<YKnI,B1xjg%m4I","ipY|];If\\zsfKZbOxj.w","z(Pr\\/3/s3VPt(OMuc%=","wHznUbo;`O&Co`C3I:(T","UP.:`xDTcU2b`}~`;<fq","&4j_5O)G}31?vW8i=2o(","U,opS#w%s8ukkn(qaZ{)","GZ)B=S\\h[SNAeP$lD3{e","~p'Ol8doa]aJQZ9~P+:5","XyzLh*>S@c'vrzCbC@cj","aP?'+iZ9#`IX]hO0Bw\\d","CtDE]YRHwh3[mdc2c3%/","0USbuztLW|GNQKG^;}bj","]VvwmemTU6%,'w8V16C(","GU*4^t8mRa}3I(=|}gy$","%8y7'hhyEpTekj|`zY8D","&B,dtCcoWgr^9FUs3Bhh","o=sYD|J6dvT@R$O(sC,0","ftZ'9`u9eX.D<Qz5m/2+","7z3}V}teM:4~wz%2]bT<","p2kdSmfrlX4W*@5inSP@","Eo,yS]tU6]W@Y+py|B`;",".0lgF+8&xTNsL^?JscpQ","$YmM/agtfcffK#,7qW0A","W+b.I=tF/NP~{WBWOT?J","]5j148+U4*p?c?B~l'6c","VF)D{glqsTI8G&aM&hLo","Gd0ZZL}'Mu>K/6tfJ63G","}x/T\\s}`mMKXF>,RlVGf","H{hmKv>d@&."]))))) (jP 61 (jP 74 (jP 54 (ab (n75 ["$3_tk<pVlnEZMI0J:'bt","gcqyVs\\vHQxz'fEx+/Pc","Dcs><q`AfWeSCHTs[tM0","M?*W000,HcH[J8/Ta:kA","):0Ei(=j7I>)p6ppPmT1","Mhw{:^UE?6OZXW)<^rU]","4#~'bLm\\;wUjw;yC7?*b","u]]t)?w=B:a_+LtA],SK","9w5[N=F9xx~i*sp0NS'L","xv%z~0R%VLDCt]elM5})","+<jo(xU$Eo#e?X_?u|r=","WZvLcd*9K/%%mpJ#Sulg","5;yveg`b|`iD;=lbYJBa","$ZG}_x[c#&/cAe:&?yxS","`t&Y8=<uSMM6VLpOYYdx","+y)P?+a0c1j^/1s`J|hE","a&b`B:1~=1\\^4lwPoz?O","<b~K7X`e~yU;|P_BKvHE",">3(6V$TV{;2vn6_wKe/?","C~TP4d?Evvy\\luk1=ZCE","7wG_rgk0iE8Fao4=|%9x","&W{k#o8}>wf\\y4:w+B>x","c+vim_}F7u'whHal>xES","s5F;YzP>@caCd:g8^DnY","S947C9#_,uf:)aP1F%Or","`1r6AY13Ht;^K;thei/[","be$19vV|_I;5|;e0scHx","rsTzGv%apkQXQVU^mqqc","209=[su:Ii+]:ww)vo$R","[*,,*_VQ(R.uZ|{dU]tP","/{W^Co<o0s2Bt*2lmE5)","?UOX|tkO<iw+V,6LbK(O","M^oDMfT.{wW9vz|<~#gW","yF/NM?/d%F')4E99XHAe",",]carkpL{$CBDqaZRAGJ","/HKk4V|VOP7)J08|G_&$","b<wI:2/M0HP]c_c/zcEH","1(vaZN$rGjuTm>BD_+A)","LW'`bkZ4B}DZ}O^H<A<T","l\\d^(G\\Q"])) (jP 79 (jP 58 (ab (n75 ["I1}DZaa_n=3on03k~'nA","N?gxQv,IKiC*gS^$/d^[","zZ{(zWOR}fJ|tbilfgqQ","V|%+,$uj`cS3Ma,kN>6]","wBySI=6IZd2*3?x1j3r.","GxGGkNH|xV8E2Iv+8Gt)",",|yW>yX97(V5/r9$(^C?","(JmDe9(U]U)ORkdM|zfZ","EJ{Fl05yCp{lO&cP(NQ6","5i\\V\\A^v`WN1y1A_kMoq","j*l]C_}L|nWe<$rWZ5BK","tyRh(A/i^OFU]AiCFcnD","|?H&\\0EeDvN`BaG~(+[f","23V5,TGdq/{Q1=.c},19","&*%..s_G5Z/S_QN5/0gV","K(~d=EO},yKPR"])) (ab (n75 ["T,v1>eImB0Cb5rK9O+7t","W3(S'6n\\j^z2_W=Ns6#,","^83;s~}8Cjt>F7'o2O:U","~`Xf`<~=xI`)3yb$%:=}","V}.xZda~nnjm41smexGu","~9W7[Y||su*e2JO@G&63","e5q13UN[[J`k|Giz,62d","QB{VavzG;_NXmrkdH_AE","?W#+uC{K;plB]=\\rd~ow","7$Tez1~VttKgs?|LEAPz","%2F?:<l$yvf_zP)l;ElQ","^jSVme]B6lp(9'/R)rM(","%$ZbtC~cCK@QUnjae43c",")sT6QTG4eotp+G#tT#70","l2Texg+lhtdQEk]r_W{2","=v0I;7=^B?EDjZ*JX(6E","rie2`yWZ}IRfr3t~t$K*","0D?`dY3M%0P,]i8I{\\0Y",".e7,%$kZ.Dyf[q0@6yGC","WY>fI3U|LFofC0r6$5G_","XJ7h\\.SY4tt&elj~.M`u","O_;Rz6tPwFDg8Y2PsLXB","dWZLOXCC[JJLjsqlu\\2<","3?C;?ZCcV%6)3u?*pOL*","Rn6/ApuSxbf_n4*?Zg?X","bCH99`GqaZw(`xF._ex'","nak,Gj`W94sU4t1bK+}[","#EieG3RT0s((gtvbup&>","aRxBURO'jVI}Zk~8nE50","%JPpuXot{t#YmNe&4G%Y","K|V$:f{*TH6IIBaYw;,@","OnhJPd"]))) (ab (n75 ["%y[$A<SJ]_/ID,yF*hN.","1d9##WQTi<|hC/|l1;M.","GtHZpTk3z@8.noMGcUg^","cw9#&l9?&u7UnVF7cN>m","=U[pzVV($A0(aSh=71S*","2/Z%l8<0sz86OP(_h|e~","2;bK.Z,SJFS1sbP:q]^Z","JnV|>ZV=tQ4D&;@W#gZ@","FeV/Xuq<kkE6G*>S.G?d",">r$*,7(ZMDWxqHgc.zfC","93zkb:_&S%Vb+(#9\\7|.","Fbp|r'Kt*C2$=&Mm3mV,","3^c#Fj.Ve*1Gx[nG[')b","q[ZU4LweW=ugN{[CCX~M","{d&D:|6xt:~#5F[Vq37O","00dTh[y4SKt4)}Iy^w%R",",6jLq/K*_5,]rkepZTg+","ye*3Mmx2PGx;[O&lWru)",">k'W>/J6|y3.uS3#(bc+","js:*mgb+(\\$K)9T9Lo\\a","Mjx):mpZ/(#i,LVluWb?","0z=D;}YFFEuAVDu_9,lP","a:>uKRegl&):u&o6:QEa","_C1xO~nOlqj\\9B(z(9e0","*zYrwoHVNS6}t~)<.jA6","JWTqwbfne|~D2VtK6&Y>","FVke]{>$TV<5j(eLRSMR","M1vI\\vHXJ4_W1|e4gmiw","*x@&~78>gXF=sj:2_MB]","REbxs1kctQa#%N@ZpENC","$2Kw2(^Jc7lzI,_$dPE}","iN2tAks4,yBhjk8>0ipK","A0GsLhRs{E5kO%SmL{DW","MOD<B:k<8hRcba4p@#AF","LlsVMk:^:3+2NuVER.T'","Sy)8MS/rAMAXod5QK%N@","E$r({oW1=afa\\7W/J;~d","A)9Sa{L,'=rLCRl0yM>^","Xr>G3AX^AB=d%H@Vt|Mb","TCud3#c18>M`r7x0af{*","%MZWse}K{_V^Qo[3(+>g","[6=EJO:k{7LZ/g0+(wG3","amg2Tt7TWeRgjBS<F9d(",".DYI/%0|U*gjv;AUWQwO","^Ea;6b/Suii:#SHZ==)<","dvL@pH>DL*0Q*rGK0+DV","v(wAF(TG`s/YQ5Win&GW","5J]g:^&,0\\v]oW`p4:DM","RiP,&_J1w'}^p*KMGw@9",")>|`?l]cO8]A38$w)`H.","}^SeHaXvv8$dnIQX`Rq^","k>k_URmdYIj$UDEsX^F_","$q>|K`sxBwi4$+l$MDRC","R4G*(?[4hNOq@\\[di]\\b","st>cTa,YS5%R8Y4#N;oz","~D_vr'p>YQ]~591S6[SM","D_50aTS$~eDCG#oZnq\\C","b~v$=UG_O4**Zmv;g=tO","t|zm=.JgKpng(aeo6fD*","*;SN$i^/Oy6rG$=.68wp","%Y?y,8z]i4fMogF61+S"])))) (jP 31 JtM (jP 31 (ab 0xccd8dd20c7ac91cd346b38e80ab7462d4eac5b14c4a13) (jP 55 JtN (jP 83 vbx (jP 79 (ab (n75 [".R3@iBu5|55x4`z#+,g`","`?&:ml=Gy|9BgLRop{sx","o7L`c6PU[66>k'dBQ'62","}}G`P(}y,Jx2X3$u>@Ak","tUI4v?].~D'2/LMx0X\\@","nQ]<{qdy]Q]Di0:aXS3Q","~9=`Dc{<RO>r[BJ1r\\V[","QNbB_fL2:D75;oFC4;OE"])) (ab (n75 ["`*b@^CfM@N8mfaQO\\Nz1","a;bH^S(HJa|O:T/1/`Y0","67oS=hzaD+?5>4ZHzItA","fNsYMN]@/uLlw~9_%Boo","jda>l}~/>pYA2QD:.J)[","qJ[/kJ>U\\pVs#.NS(ut$","}6aAd&8iTKU{Sw7cPs3d","2Bn73c7<Hi8:zgwE<=rq","{Noh5t.r5&|O%IJo0Q;v","4pmT%%Yg5/t.ONSq*@vT","W)Hz)wR,=;2bA\\WKw#b/",",\\YRZTnrgVOtBNGt$eG7","(G%:T\\Js{YU0yUPU$+m@","F6R{yL+NN\\uls,X0Z*1X","eW&4j]6*CDa#0t?AgWg,","Ax;HJMIQo^.$lrSeaqL_","}F{Kp:T6h,i7S3rY|t5j","Tk|WBNtb%v1Wnaji'GBW","/]ll?Yem2+\\Lx.&J&*95","tPDM(>{o.S\\&fO[TFzqD","/[WkM#1ey0HGI|kNB\\0%","E4$*zk%Vs5lK4.[Wmae?","Ad1*V<kSV0t=:$Pq=*``",",<A}8Zr0em=4Zj+J{ycl","^BxK+_ouYXP/z2Fy*`:2","d+@@XRxlH7BLgDpf:LBI","iX11hD0_>,1Z2yZcPB*f","%'g2q~h|)fmj43.agd(s","YwZ&C#L)@585zl5W3O~%","c{\\@bP6\\%t.aR^z*wK*U","SsMBO$c;}][c}_(kU30v","/d\\TeeXg_lV|_h9eVN4c","umqxbR&/0.U&sP^[23*~","WM*HHNBx(qLJO5?opdNv","1BhxxbyjrWFLN3ftEyd(","R&obPkZ%;tNHj}7.5Ik1","\\kuFMBghV&:0mb2T@/W4","(cB:3G5cM6m*d[t$6$#3","nF7UP$S10d,jj4&J4u`^","+1W,NTc++)@KhDE}LjXH","l#s&ZUvY<4]K,sE_Dy^+","jsS;t)/cfD?jpCjs'5bR","w<aQT>`({j%CHpeFOxr/",">CU%.4,D'kYUI;{=7qq;","ly(<i8dG77(hjf;{#aax","Zu(hrhP3v(o+Nn*8Xd9I","6ep1#;8`Sx*Q#,yBl][s","h@5VE3Bp)d@b\\EEE4FE\\","YX3IhHRcfEQ^?WhJ:oRJ","aS(^?Usas3Lg;NNLIk&B","Y,0(QXA?&tieN1e%8}sE","vb6fj<IWk3Xu|jo1DQ.$","W>>G9~;O*sDWYUm0Xo\\(","acV@yyO1M%wwVPC<kn3c","n&}:<|Zyn=WzL;CS$VS$","0j$kl./96>^YAf(ZOY*&","=8`&c+,)cHMFZ1sX`f,]","wUUeS]IUX@DwNK0r#zQ#","(mB4&ZOXNh5'TO>5srp5","(F9Nx&ra\\>P=3@ADkz.N","52ZH<A;#cbU(&$QQL}Zv","qYE<E\\$gMdm$bVOy\\U:B","LVF{1va&DuDiZl{s[icz","~=tfn3$+KHE:.[)1MQ%=","_N4Q;=mvY|j{=({[~EJg","t@'@mRV<8Z/gOhY+u9/T","eh=JjC9ffy=cm)nt{_'R","w11aPe3`w'R)6XxgNQ4@","yr&0a'gU,^{9PS=O$VVf","T}:QhAxW9V}l{Km(k^F7","&"])))))))) (jP 33 (jP 51 JtO (jP 32 (jP 54 (ab (n75 ["'|`m&UXsYcjPcUrnDRa~","*Lib@O{`S(NMW/hvD?ru","+aQOXiB9@y.6Vrr:GNe~","f(&.,B22J)P/l_TmGs?3","|RM@AR^ThN<9u@.$]>VP","cyDWh63DB[$q',,7~&m1","EyQZz4N'|LcdLmCxFsRx","HT_2&eP.BZ|bt}8?gRN,",")Y0x3aK2i9P}9:pg0&&>","w~m+*I5/b1TeF&aS~5]]","9#13BhQ..*1'?e}Y^QkP","@}vM=t.x\\Ni5*4M)eMpN","ad*`kpl<_.7Ugq4:},+w","7kUn~$5]ci*cEpU)VXRQ","&ZM_V*Sk8QO@,ho`NEk2","ubN$$K%+yj9*:zt*[^Kx","qCD&B9?&ry$dW9>MlT}&","k,0}::9IpXszaF*Ajn{/",":EFi`PG<dBm*Q=TW?BF>","x?@nSWm[ze*p}z<nj9#_","xWP[6|R.yWgqa}huZhTT","\\Xj`VU++8Fia3v@,K8zq","Ehb+P/5UG}XnTThS=gvD","Q`80zm:<FW^71c=>|H0}","bX>4l)Qf[^vyz0e*OUnE",">"])) (ab (n75 ["E^xk/v>ZOM*(;0cfQsVp","t${Jxz]wqa_`j$6i?liO","pi]WN=J@l&'jNuA^V^#=","&a=9:tb[`Q_E~^C'Qg^&","n=&Vv+,p,[bs>bKaxEsJ","YVZMJ'@bUo:cX*n.ig\\7","@HpSsa//zs7CLmR7MfO%","8fb*qa*9~E{4M}akGD@h","C3_ZAx8j@Vgy*.7,z}Zf","]Dyy(4G]VFjuG7%P3h~4","+h&,@hGU^G@j(qg,bx(a","QG/e+TRC0tQ9ky>YyB)w","_fMzaPgs{EClYJw1{0J`","9@<.2oHvWDZo>ny=pP@V","b|]bM07#>s&.mJk>]~+B","JR@]MtDfs`u4m&&yk^:z","CpYYHNu%oBc'sX?`wUiX","s:Umv.[cX2?;`LRw)vw%","Kq&3/i>2v=*eI%Q;R(/E","[WWe;i$7jso8'kPUM*O5","\\P$m)YCJ6h9'&8q(pu\\~","k/q5J=9RpPYwoeN$HeL)","$4\\oV`V>:|i1G}1&?G4T","WnAai\\tKFS7b,7LS=^/v","Wc*lLy/klC^mXiJ\\&WmG","E0Hqq(o$@xX=gH?(:jiG","M7w~A1|YpW>vv8SB4xE@","S)~mw/o7^/BZ*#`.SG$d","eyvz4K9oL~jy%jU[rx{x","7.B{@bM>nMyv\\8dlD39O","wuEH,u}C)rEXg17^K0&{","vSY%xYhHG6(&@>;DcohG","Gfd)t>dU_okh5}?|D_cR","/;Cm2',fI}wD)rG[[1e}","k\\gixj,rMQwg`(Mt;|F+","~nh.cNhP&H|<@tJ_4KZ,","u:1^f'{=}c>^|bc/I1;N","iU9L7v)oC</*Ob4Mq_b0","(s3|QbGChT;x7YpgIHn1","tGqx?efa+Y0V$W<yW;}E","Yy'j;tu}%{o0(O\\|J5{t","]%hVRd*=0<7TE.w7.(#\\","TakZ9w;x5zoM~GI$HWl6","DllY~U1i>{.FDb=eE]3%","y_Vxifn}B&6KQD6x:[gr","^;t]z}+d)3(/\\gI$&}/K","95x*f3y<e;'MQ2/rnTUV","y?v@5BV$NvQjI7Knbja9","Dvg7Ky\\YCeF*,kc5AB64","NVioe|xVaIn%1YlxxK3d","c=<h<s+"]))) (jP 54 (ab (n75 ["ByS,MJwACiRnR%BuSKk\\","a68&j3rXn+uKL'UJzbm[","nGltRXKQm~gtdE<ooJ'6","ZBqiCbK1n>euZ8}']F?s","I>`(hWBpmc0N%G]ny\\=s","Uw)xoVx0)/;<yKCoG8T<","5fL.M'z)04J<gLI,wl_#","^oxp^?^}@noXIoyEg;|o","Gcju{QTMAFnWuT'zR'k,","&w,g{:nOa;2.OV9yO5m`","HKM<b3Kkq1>~p*Rb^3Pz","s$aU_{Hc.O)t|f923uyV","&j#q;Q>CsK?JI5no3&1'","|tdu{k9CO|)5C]2.VB@f","N{awh`,yNd~"])) (ab (n75 ["+ht&sZR\\4_Q6@8>/l@8e","b77>wAIVu~u@K9uR+bXo","Ty'XcZ[U/H<r1i]\\Mip%","\\nKstS;QGe5,5|hP[_c:","0Ly6Kk?oL~z_hu2*{2Z;","Hr%D8AqpxE6_TT*:s`7q","VQ/IqKe.]%y0bIh'\\KFy","'iOlkYof~3J+[AJRg]>.","[_p]=X1&V7`7A&(M3cmY","9]nLR/Od~NU6U$FD0B|1","7V&G(h@4h@R~fP],xRj/","^8.7EU@gFXeT0xNZ,L3l","QlrQf*^I3?fP%O9_1k=0","n[FNVHgx.[+.W\\69:3vp","\\KIm$F&Zoc,LmA{0X08_","iZP]whSupve*{ltOqpOO","NRV31Jy$TIU9]Ml)q}AH","Xgq5sq5=FBm\\Aj3NfoX5","_/zSFv>zrKb{%|W=\\[TD","{)*bjZ=CkhPKsA.Q8Hnq","w)anM{V)7)sv_}#]V>3V","\\HO&(v=Lyj\\2uy~Rl<l@","69g>iZ}vIk;'oe@e=l_y","aSXix#pR$e[\\0.f\\DoJ5","D){&(NX/FJ':V/5aKpSo","/Xzik1x+jxF6lT<Ly`EC","8gjNuNq5IzlNa5%iGFxG","fRfmq/=XD60pQq8rv^{a","N]1l.p?}4`|Jfl,?xcZ#",";>&0.?Gs$5{_?tw}#of8","nAb`A8b={WyPT,0dy1h#","]JaZt)FM^f)xHo&q_/q#","II@l{(MeF';76|S^%i[W","A?=)0ha%?PqgaJuq[6eT",":M/)9'hgv~RO`%&SBY(@","G_X;'|8rMRJG#QZc:yHK","u?mYn)bCYSC>}@u=tmAy","X@L$VxVvqp^5&Y2OkNh=","q1J8cP~0dddE^sM@D;hg","OxhJME:%i2(x7{~70ujO","n;}^YJMom'fk'uhok&cB","y4Gj8nzk\\dI%T,rqgLrJ","=Oed[_L9ke/p|$*yeL[p","?c{?;%[Gg{%|a/?='<>p","c(WR{&rp9Sd3OMvc*G<B","\\m0lpTGEZwR8>83?'sCC",":fXwn4K{wXd/Pm#,Xl9C","FQJa,fS6X`xt`$w/eDfX","mGv/7G\\u^Kn6hyaQ%=k2","dg0^Z8(&OUy?01fUfw8O","$ccP.02BpA3Ym6ZOJ'sk","P_c=lv_8YE$Xf*AA9M7M","[9>$)y1SO,@'V3_mc^?8","&O/.2z#HFW'p{?|[UgsY","\\nB5jIElpZYJz=hjau}%","TXl$p'D.g5yK>ihO`?jm","2P'j.HZ_9,nS`RPB&uBZ","n,>v~`jOY0#urj*Gdv/g","h:|{H:t:8uN#m[`ai8m}","BbK5^gAZ4VQg"]))))) (jP 74 (jP 51 JtB (jP 32 (jP 42 (ab (n75 ["&#o^}K[Tgm,\\`p%\\KFCv","h$m*Al~OkuFP6o.e/>N(","x|//Rcu=&@I<GLM[nO5}","|TM&H9VAaJohI}Js_S;m","0lUR#Jj`n%`Xkv3*2nsY","6hqn'H'={g&'aX[^U=*m","|P^(7Iw[jNMn[:KF]5X7","OTp{%v4Lr1fKpGl~0VK4","VJRK?z|yalm^auHY]+K3","lt`['lv~Q4sTt%Um}jX7","71W%yKO@W3c~WqUc@i@#","*3:5@DW/]?+<v(`03S&=","y.:@eb}FKJPxR4e2Z?0X","mbfxs}($\\ao{[3Qupl2h","a#'ca<=V^Ad5\\i#|s:Zu","l7{MOuBp*_K8T@9iNnB7","nI5}7nr6`f}CgV`?THuG",".(jnpS8A<Y}Jar#y\\i)'","=[W5qa/{o[XGk[\\[huAM","sl4lod4`1}D#~=G6m0H/","WtdyMO#caRD,^;KQiXLc","oGeS._3uY%^9fhfdNt,)","r|/C%5(MefO#F2|X3a{M","#EzXvTEX'dZ[F}&CZqnD","x$]]YG?L5E'(y,;yiRWu",">SkvQw6{&Ve$O9]QO?~m","#Xfn=E3U}_'/kD*(&TfP","A3ntWR)qqtP,bcV4&>j;","6m*)r@c:%N>APK=qUEdR","jTQch<LvDuB1_Kx4'>dL","W;`6Q|k2o]cRzSUJ_fz:","QmhZ]Pac=~G4HtcNnB1D","izQvm#w&_)?9SUC1Kk$t","Z(%zC_UV^+*O}F=E+A.t","[jaqMZ|Dy$gHE$VR&?O3",":*<DwDh^M9uMH$qadh]C","a}YJHK5uwU@,X|MbJ)Go","@S]wq$SQ8]l|\\J9UY[dZ","e2S_LH`_=hsERFIFsI>s",";loC@sH}V%&yq4'&e}G>","idT}'t?Cqd]OTY|#/c/@","$a]c0m(4k5QODbp2fU'|","OG5`;i[lSM'0'{|4SBoI",",sJ64rG>9cgbZL8k1Fed",")m\\>N't36Y=ZF;+<qd#q","qzo0Q<5s{G,A&k,t>#Ec","MX{%B,MWU)5|{bkfEP2I","z3Hu~HA9;e[Ap/hPx{j?","ZD[Dl21n,]dNC`I0~CE:","sphE^C:kzEOt[?i2n6&u","^+uJWq].r]6z}i6~127(","&+A\\6tMKkA?2dFP,{#af",",ssy8UI~m"])) (ab (n75 ["&Fv@xBFDh]QEl'QsC~,W","P{bS|oI|^4ZNO'f?K4(y",":vp4Xzz1<ir=+L>ErCAz","_Tx}'$y8C8/jlpR'nB#[","[2py/aKQ:6lc?r)9nGu}","WbztN8^Gei/KtWu,(AR^","_=lv'5<z0D|iM6BZr=JP","ChgoM})moKe/22+t`nDp",")>Gfy7ic$H&Y3#ox|EXL","\\GI]z%VegSM72IWuen+*","}*>2go=zVu;f?Zq260TX","l3(KL^Er&w=a4*#o<rO5","0,6C0viOhQH[tBoF8c@G","Z%oV}DTLv`$5b*$IL{:@","'o4x#)#gD'CyB]0SmCL7","4*k[4}]Y:teIbOn`A<;O","C<H(nho9hRse}pZKs_+3","x%_1rEK3F|^frC.,8>~_",":2<xVGX~_e>hreM0%>kD","3psv`&3(oS#B}H<dZGP,","o&()n#JtP:],Vn%j.PrB","\\BK8BnN[y.\\9\\Fl7trbb","F&565SDA`lp{aVfrjoE'","mv9#5kMtmO55;,gP%C{p","/LJIce<[IAYj\\>YY9MEB","n(DSQ]4U{R'OC36oI;Qq","E_BYH+;t[;&oLhKsAS&N","9[En#@%$O]]iRmoc`{4|","D5k7WXFli.H)pAWC|Wjz","p1aMw(0Tvtm{,lsT#Vxn","*SJ>mv;bl;v^Qu@)x@`P","UJd:x%mgN`1IO<Qx:aex","3(A0MRVrusWMyr:j{76Q","#*IaU5tg+AZ~/P[~^dMS","cjt]#%lt+.8Nfnv|Eetj","|d@V$K}.ZvcmKMCw6^K~","8hrVP,i{B6G29H9O^mc`","JwA_i<XsE*LR8wBJi7*:","?z,H@_F{12D5`P%kExv}","&W2HXgp6Vdpj0)cKgy8,","*U4B:iY[yyX]Q'[]u4Cg","H/aY#M3&qv9JKwWT)+F_","|LP]46<}535,F?(|0C@G","9&Wpjbo(]I>>gZzq)*N`","&qBp|9{VH6M64iWtW[Q"]))) (jP 54 (ab (n75 ["$5CG3hju`66H}@U^jOm9","3MS1l=PJu&II3x6|S0j/","n6HGZz1j9tv)y@Lce=U'","%m@*{~??YjeQ[a;pM#|t","M\\CU|w>?^nbNHy)Zs~To","0VV{=G1b5Xun~Q`xOs{l","iGrl/El2:Q%]aor/PV}x","BiNHr}]e3SIdKC;^"])) (jP 31 (jP 83 (jP 42 (wV (n75 ["1r3i:F5^d%WxegJ","refW(A'd0Ph@5K>","}yhXm:blX?[?3g\\"])) JtT) veg) (jP 31 (jP 83 (wJk 0x23a045ebe100bf0d036100be2d784a1c45e47618e6b3cbe88c08f97ef43581ff) vbX) (jP 83 (wEh (n75 ["Ox3Fz]WT}^B@Uo2/g","+6mA)3s&phn\\D`C,[","Xj_0sdEC:$fSZdV"])) (jP 28 vdq (ab (n75 ["%c>6B\\b>e*1N.#6_k9^?","fm}Ed'a(+X&*MFv*E]7F","xzHWFF&Ff%;PYL9e|O@4","rc~,|>fTNq#~zN<^y.cv","qwWi^IS0JW/YSogekN}y","`y`F34]^}26{XTLXVuC2","Uzw2O>d%~#b[2fU4J{*G","+c\\<{E5~r5L<dV~3'$tM","(|mmrNf>iK3i+JH{#}2g","*8Zr{lt`Fk$vx|*%flI[","v]~Vol\\&j<MsE1[njJV$","o=kfd`8v*&jsyT?.D4>E","i$)j%\\r_a`bXY'<iSE+G","aeQVLJ.{:x*?Ra@?1)}+",">cz)c4j_\\2~TM+=y6%v)","cUV]t)]#A9o_T]xxLWoo","=sjDi`w>qO{_){Ki(ej4","13FofyYu'O`{oYw@5^c>",".wl0VqA|(ELoR%hJ{sxG",",KBt<v|mp.gjJ7O{dN~X","{;IuS+;o=pHa~)#(Pqmu","&w2LpLb\\JX`Et]f6Snd:","U`<od&y8U5~&Q(ih?Qp$",":n)O7Z6\\VfaO6s(hpqv&","ACovn.j4o|c4yWUu8HEK","pHsRlIZQCrOkYx9NKM|O","k;'D|_5P3Jzt(c/RU38h",";:fcMg1Qys46%%uOsu\\t","hptDTl'e7})k=<\\Qy4pO","i034@tv;_<2j)P8L\\gom",".fJwUCBi4;i.?H3sL}Q^","4G9<&9fv*^fFzLRx~bLR","9@OPL6bX\\god41(:K.M)","Ps[IqD7kz0]RfRS$[gW(","m`/SVd44g9jJiTPsXOJT","+^U,:oIA`vBEc3Kgz9d{","E\\dQlBfk^g7#5MNI\\z%_","PU>v(A/Pw@|mLe&h)hg3","\\wG`7ImVuiS{J9_W.}Yq","4ZHc8C+c+B(jK[j,N3C1","eV#(yFYoR#`}6\\H=s757","uqr`jHu\\J+@M^Dj}G;h&","MtQgP3|P'\\tA3Z/y#u)>","a(0hlLdSKrF|c5GQoNpm","rjc+wT;|qeAf3Kc*N^w?","lLU9kzajXWuV[+Y1#|/,","Qx2h&&'B'4ITurodbE7#","{m0[a78/V[qUftZmU6qw","/kfNB_X`/&9rtw4?KFV{",";po'&f?I)VY?rV%e'|j?","DbG51aGU[RXkLAf0'iFC","e[V^9qRyn_]{x@v;W8{G",";VWa{$o1$/aOd*$+%jm/","PCvpk;@}VE`O=lB|^Z9i","Rj\\3D^g?]k|L?$1(^LD<","YaTMP3~@1.^f9F|/tRt4","}ttIJa,^@uVlf8/F&^jQ","7|0AR[sx+CG#,sk$31k[","DZ)Lj=2x@'2}nS8~@^bU","6.Stx7L~bnRmv:8q8s'~","Ez*4%CX)t^&<|$RRVV0#","TE#`3,t5v6bE#cYH)<(*","B@(p=^e|nWXPD0:h~d[E","f(8NH#%SFAY/(>x^\\/og","&G$w';4A9gK(uPMcuaIl","._()ePlO2UDEv)*)QsY#","y|JrF.75/#NAO\\*Dt+@j","j=#<tOht1t(|jKCS3)ma","l?H<Hi8j3|6Y;EgNeA>X","9UpsL<nDA%f3eBU;_^l[","NOy+hKeftA7'JLHo'0Tz","@XOiEl;}F3+\\==qt+k~&","hmT|.f\\rAbe,mXVGvgHQ","Q)N@_e$1t8RA<5<c4$*U","qw^^uWRs,Rfd;]O53J,I","rbk~lBex|/LtY*a%_n`L","@X@(PMT\\PzPcb)w(:sLP","DWLa>D70zwttTbmbmyv<","6SdV#gp,&Me%'OUwoEU+","P\\^Csmm~7x1~5g1JOMgl","%_i;cnt5rOBH?w$Fz=1*","(O~SwH|T*ydH/%8;7f8]","x1sBgag@.%)nb"]))))))))) (ab (n75 ["$2em['1K`R;phI7{Bp5%","$7hq2]yZ<+ogRR29(NF0","}.<=MdOFbq^?hu6=JkAT","Zu@3Ru31PtcLoJ(zJ&E5","YKx7k%Vo))C~q]cooz%l","^Fu:P0JzPs]M?Q(&}X\\B","sdG4H,+7s{jFa2z?.aZ:",";k8k7vqEEt25gmnugl<'","5aC2o4xHa<Z0;sh$5oXJ","\\mZ+2KMCh:jPVf[M*psL","}>0/pe|Fb9x6PchBBKUb","HL?.5s@Ma9>V<cV\\JZQU","[Z{H~wa=o[(I1iA_w,?`","D=m~mZCq(u02y]{&3@M}","'VYBWu+',Y=]Pf/2L8&(","B%7%XN@,\\}^+=M1*C]~(","h7FkaSDy//jwUY=x_@~_","nI2%)EbN1lT=E*ddg4~w","OJE(/UCP:zvy[o3]RSkJ","+:)rX^=?rJ)6Xz2P5ZR:","bY:JING,;x.VpYj9Ije%","]_PO`?xln=A(zbGwvK3F","Y#KmogbC9,{PF3_czJ@,","vSL$8Av;egZvz1P'L4Z)","6nU=mR.%qYSoAkdgl(Uh","q^\\ad#e(0AXFsE&b:syp","jo#tFC/RR5\\F*F52W`EY","hT?jER$zHXI5lm]Zt8GI","#i8fWHY67='gl7V8U6eZ","tKWuh&kC;hJ9)y@qo`e$","X'Y/7}*P~IY7\\L'AiM?E",";H6r}L*%\\`GTPJagIflT","E@8Jkxt[EFB~AD?(#]\\e","08A+YInJFyS1/HRiIVV*","zqgb/>?(.%SG_ac(/P<U","y>GL/[L~6b;lNmtZ^^2'","%C7LEVT{#uG$Ff5Hl6QZ","JWz0ldk|iXXgZ<5mNq7'","fRq{q9Bi2bTI^z#dfcwU","\\uZ[Df9iqO/BO)>r0XAB","V?"])))))) (jP 40 (jP 28 (ab (n75 ["A[:zen%b?n6$^4%C(N1","XYHyK__HhB7pN=S}$wl","F|PeXDm9~r%/`)MYLen","'O`@lg87zl4e[V)8Mc.","9)aw|p'$$3v{1z=v{|v","C,<Z+gI*I>}:TtdK@m+","uX6^>E%I]|Lc=xyv[jB","ssbx;0^b0nQ]tx]#Yny","L_MYf(8sHRk:x{dS>g,","c~FTV0&NyL+~g41xVco","G=RKT3UIsIA:DQTo{CH","%lgC/%MAKuKfud"])) (jP 49 (jP 41 (ab (n75 ["J#,CFj6{Xm*'(,?&,qv\\","\\S6d2m5a,mG7vRr\\:8\\x","9A3;krUg|]oslou*FtX+","wn|`Q*YhGnSLaF)jBHb,","6%SQ]VU;p%:{e+OZhfY8","#}Q/Mv9N5uVFIg28w.M7","j]]cSoSxMWz$49<yWjeT","oBc)h~e+`}a9b41Y`fT2","A87DbO1ljzRC7EQeQ5N2","]PDe5WHbj+4$[bYKE.oG",">rp'n:}7o3XE9})\\~/mj","j|EC}%hwU_rC;"])) (ab (n75 ["\\\\_wHti*'sgm.%yq[nRZ","``5y7m2f<TKu7sGaua2~","8]o5h~:b%cIW^@P'=%6x","EfS$zp[]F,^gG]r:6C6C","h)6=T&0.7fr#Wn2O/Kuw","@y*za:0:dV>ljL%o|m@I","fe,[nfiud1[O4EY^}Mz<",";8lNon<ZRmBoU5$%aBOe","^x|t4t6;heR&+ms$3dzh","=r|mTQn5I4W2PxIh{GjA","it<Pf}|~LGn/\\PHTQ?Sz","<@gpNoYnPX|yoh:fj30p","R=S|c9Tn2pT%G*fEeD(:","8B^zt:Zvr$47w$#w]ing","Q&dIjwym'9/T}Y7L>L2)","QsIxnV3?~2YB6+xT^KoO","\\Qg;)C>2=l_EZZx1aJjk","b_vT5hpzj{.d\\OYGd@b8","%&D,@X6v(m]fz+>Qw/uq","oRJi)?VEnzygJ5WvC&xi","Q,CKZ~(Lc/ALA|xV6D=A",")}9?+wuUX:bJu@9d]1~V","p$*SV3p|zF3wjWYH8vq'","Zf8oERA`=Jo>V%:ahja9","X8wEJm{t2:QJ@s{LdkHZ","^XxK>k7+9<x@$g{FI{tP",".#?Y~@YgmgNmt2pTi[\\v","dAJ:_Kv'#Znn.8vozJ$]","iH1mNwk=~_W^0N<)0/h8","7LX)<:UNDq;Eo&hWK(9b","6|7DDwm6UOi'ilfkw7)V","p:J?`ZO};}HrfY/mnwtj","T#%*@9Mfi_Kf|x'K=C2<","znQg.gCo<|_Xy5twrX5W","#C]%@yn:Y[0o#P^VL7l#","XGsf%W^a8WCFUe]YgmT8",">>h6?aYv}H3FYu#I_a[>","TwrEasO6p&KDSZV3f2ju","6;3sUf&Gr7P5O<Cj^Q:H","PQsv;_\\nmf{[AXzl>d&j","yntYMJmTB#m&Kqr(D'~M",":S^XY)8XcRqm_O&SlMtP",",(l}V*%1h+L#x|\\9@Ue\\","4L,|yWhC7?alz}\\|r4Lk","lZC5sj(]s2+QP?YhSnuo","eN+x,(uM4MAr$U(}QjD`","~P(N0kO]QN>\\4.o[}@^j","IqLZF?iK0'*Z+z$q2Md,","dhN0o|$SY/$8,N+@@f}d","8N;;s?upOKcmG*8K.Zgq","4,DzArgzs~&}}=;}K<g+","3G,Je.3/NUoiX3\\&I)8]","}x4sHyTh,UgXuVOFAqku","c__/:NCoAXV'tKk.{SiS","5EqG72vLylTC\\=tVE+X\\","92^[*O)8hY%x(dlM(%p1","_Q&o8Z)lJv&nG:nB+z('","j:_;j1J9)GFVKmrMLT3F","SehUai>JrTbJyvg#Wp}*",")^=M[n>`2X:LyJ?]%6vs","$t)(X#J80:U1`LX(O8{W","wk$'+r5[L\\\\?d/+LWSfu","*By&3xbuhspxweLy`M1o",">ZZTM[MW$<dqT`O,$XI)","v<K<n0nAZJ+_oABN(FLI","BH)*`0`6wLr\\)(@.vY1m","0WqL.RW@#W[P>^5.M4]v","d6;M5KiV(+P6%n;,1[jN","_dFuX(HWt?`'@sbap).z",":7W+M*~uNyKHAom=ECUH","QjopF{wU0X>~Y{NGL}DR","<L]at3dsfAnL):$l\\[6Q","oE%visT>[@Zfi/|^|A`|","@_2onp;u|\\[cuH?eH=2\\","&rzb{ic0Cg;<H8[;=8Tc","=1}0}BPZ%OKP/8Mq^X{7","qyhGnO{f$lD/zl)3F8zA","/#J0R@m2zSB2)2C(exQ<","zv\\+dX@QUr]]&*nBXv2#","3od##G7eg@h@8Gi,N2c5","=]fvCGBjX\\D'~M>4*@Dt","}@D)vXF)56X9K,&UpD'I","OU7'\\Vi5~^;Ip2k1.meA","iCdzdr%e\\J^~O*+m>4G7","*pp1Px//kzU~NPCmT_En","RVLi:jd6dz?c`R')b,$%","<[$Z?HaY^LLdOj,RH;iA","r^$\\%(qtzv'5XH,JhiHn","OWJ6sb^.X:BlJyh'v5Dw","5#<P4g:)(V&r1vKmX5_e","{nXPh\\V7~@qzg{Z0[y9[","_EnHhFQ"]))) (ab (n75 ["3CXxW\\0gw/Vt7r3.:sU1","Nv#P1t/BXQa3vT@)ap*W","3(oqD}B5G0L:6/33([<0","yD{gvJt`OHm|lX0)yg/6","x)opQZ)v}a}AY1rHftoi","yIq,}.`qlx#2[bxDJr&~",")1>f*a0)uCG,}+F/4<`)","@#P+(mS`VO0$ZN;7jJ*#","~wKk{P=xqV,rm1K5j{9C","+~8(ouPbq9D>v<FV"])))) (jP 49 (jP 42 (jP 28 (jP 31 vf4 (jP 31 JpF (wGr (n75 ["$Fth5R/?bg7:(>58=","H9Y2Ot;i'pcp'0Fua","Z_WlhAvcTflgR@Y8"])))) (jP 79 (ab (n75 ["0ehY$:x2T\\<6B{Z:~YZS","%$*)X<V0JNK#[idBONVe","iZ?FgR:(kd_*uL$D3$#H","&kjDfC3*4czKR/OUwi'Z","Mu7oM{lT+x2c&bnlsKDA","mJ\\G_Yo2\\%cI%Dcz.O0y","lKZ^p@'k59y.8lGvg=b]","S>xnEcqFP(Upbre*(D5R","8MS7Yy\\sKz}MH.M?;Z*(","}FuM]^z=R@|ZNeXAYeNP","\\)qrRl8:\\W+wJi8H)57[","7Js;\\9v5DePRL9G.Jz}w","p8rvE1.ogw@|90P8GxN]","aGE3EXQnP0VW%%'k2R5M","2C@51020DAmRMY94[k7b","_wtey2Hx*+}S:cmD0TY.","i@M8XPZ58KL;BuR<=O?C","L1K36$kKs_~\\7/L:.+GI","V{6Sja)v^meCj~h2ykR7","}UL0f>/#\\>V<S)dic=Xg","Kmp`Gh?>xwyoL:j3zQ7_","|caw>sI\\e[mcqns3TJgI","v;vipS3fzE[)3)fM1:LQ","g3k=:v2Qc).1[d7O85ET",":7/H*W4OVoz0JrNaQl1D","hPAM=OZ@yy3LiHR]0^Fv","8^lH$q`d]s2kZD.JK38,",",xtc,Un]8H$9K@s82,VB","?8c@:A66T#(zWR%z@U{;","ys@x%>yOac.5XS><~.g?",";w66]jP\\BZABqI}l[cBe","2bl*jR%}xadW$/\\O2&t~","*+jUP23Dun=T=p'/Yzrc","p[_2{`|Gk^@+B~_]E]}\\","^:ei=B9$(|HlJOki^A<U","&qT5].9IZ#mUkXKsF)V[","HM%/=8OpM_Do}SCT;>~$","1ytyvjjupW/pkPO2bLnE","'#jS'k*tH|g}]$x7x*pb","{xc6iHJA>v`cs~l+I&u0","EajyK`sLeoClRnd@Q\\zF","z58&4ecBqNXlB#~5f@}P","?iup,<e#2z93*x'p&BVh","m<Lk++&Z4zs.U#KhW0/)","hkMqW,cVo;,Xj1/[[hVm","BUMw%su`F%<@v_Hh\\Eg5","S\\BW2l5%bzBTW2tR~%S`","h/4]Go56r:Kj=E=g5X5(","`%:JoKR}.944&f)WR#k,","H7h%+K]a<QEeX.Yx/Q`L","n|,$*)7~:qP\\"])) (ab (n75 ["$*b\\X6n7jG|G1_2q3aba","zfxBBQ/^\\^e?9Z+_kFUK","lM)j2/Q4xv2j)2}=qcil","c6~Av@Ka_$uw&P85'iR#","HxnLj|_vF(43m6Wq+,6L","wUz#N`x*};50WdJ4i/Nx","?(r[']Av$,{e;I_<{b/+","6o3HhZnJmIruy~DxPn2r",",oJ@\\$mNa;2?1]SM%_][","$~DcXecZeQ3{PR*/~cI,","d*S%e`g61na9[RPeiNq7","qnpytfE=KD4GQaj#R1Fa","N<+LJEqGi4D=QP.`'Tbg","0+%Rj?5Qqp_5^JQ5^#\\>","rv?nTtp8Zr3k5b&:vOqN","El_GNRIg/{sw&a<|=PR`","8/3_%.za/0@{[i#eT<AJ","#XDxqhTh(++<R6XqH)nC",")WMprL2Z`xf_@*CZ4oO&","`Y8KumU`EeQjAy_)8)tS","iW;{<5xeMfG8i1m48?K+","f{Cf?e)7s)jW>TPlw@U1","i==^UtWdLp1d\\gr8\\Oni","M'mAu,Y5g@\\YFrp,4Sr0","uUCt]<q'r=ZnVQY(R3y>","j}fD95P+6L#o]\\]$T70P","|AUH$FW>78C6q)QzPmJ_","U)&:m6W>yFIU.w{ly/tC","MA8%w1y/aJ|:Dr&9aP_?","2TORbYaz3$z)*NUQL}K*","LZ+9BosxWsZ$TER8A_cl","E/Q1(:/sDT7$HpHa,T9(","drBRhA$OtmX%fUCYDuC6","0xJ@u~D(^kb[m+}pBB$l","xmQ|{?nn,R]0lD~a+6Yy","=.K#}Gz/C6FT/NX}S;m{","<a'4sf^{H2aguG5T'T]m","GM)^F7.cxm7fvR{Fapxr","`XxROC|^9QZk5aucrjTv","AW#G>2R2V6'LKJ@3$?uk","<Lr3V~Fd.LQ.fh|tE71T","X13{|*SH9w@I'wyZ,&[m","|`FJJA5wGP<Pb/{/CzYm","NBy))xHaBMC=.ml8U*}=",":z9\\3&qb*{xo+JqYJXqg","~EC#\\%If''AP\\|iv%4hg","eUPer@FZ6t^<P{Ri(l&@","&?8tY_4qFj~5P|ntT5'Y",">x8[OT~eh.Al^t])RBob","j(=h_(:lFoysA_@t2kOW","f3behJfY[>A>eb4OH@[u","p/%C3x_D66T7V)E(1I`0","e>^J|}|]Ad]&{BS]ps?}","Ixsqk3F18FmPf_a~sH\\E","Td6C/wvlPO}[ACCld0z)","oL_~:4s}+:Q{E,^FpJ;c","Zm}x8kp}ij}p$s]GwVH.","R;P\\%\\rrrR]?7WnbC12,","W@qD[CR.sXa>1za`~*L9",":T851>Iu\\kZ'0<.e&H2q","rV7eeky%ggHW"])))) (ab (n75 ["=dsr'DD:^:<LYlw9'B4","4?d<DCY+DWtdYheR+T_","[{B\\Zog8pvk0=u4F2l}","XR%B_o.r+A_Mwg#<}&I","7R(V.EzwVWLnx5*1>tx","_<CM*3._&N``i9Nkx@_","FlY02.z|`*bE:M<h1R4",":#7Fd<g7ACa0Xas/{$z"]))) (ab (n75 ["$pTT/jSSg6gvJxB+vaI_","&|6@_]$u#T0E4>~ag&`q","by?eAB/z|/I{IoKcZh;P","$%'`@zKv#z>MA1UB?S(u","W>4|npU]W5(F)a,88tPM","H^tI0j94Iee;HT\\{jE|v","vQfnY^lI~Q&+tF?GQWNB","j_hj18+~A>4jPcr0+kt#","\\GG>ETD2XSUUsc6@eOgz","3\\GIen.9{>l$w%WT)BbZ","q@xKhsjlph*7@hO${xPk","14<d{D(g\\]t;;7ANE3d<","u<sZenXQ"]))))))
+  ⟨⟨⟨⟨⟨⟨L,V⟩,⟨F,⟨c2,j⟩⟩⟩,⟨⟨c3,d4⟩,⟨b2,⟨d9,a0⟩⟩⟩⟩,⟨⟨⟨h3,e2⟩,⟨a9,⟨h,p⟩⟩⟩,⟨⟨e7,⟨I,a5⟩⟩,⟨A,⟨c8,k1⟩⟩⟩⟩⟩,⟨⟨⟨⟨a1,G⟩,⟨q,⟨x,r⟩⟩⟩,⟨⟨d3,b8⟩,⟨a8,⟨t,c1⟩⟩⟩⟩,⟨⟨⟨c,c0⟩,⟨D,⟨a7,c4⟩⟩⟩,⟨⟨n,⟨b3,b4⟩⟩,⟨E,⟨d8,b7⟩⟩⟩⟩⟩⟩,⟨⟨⟨⟨⟨C,M⟩,⟨Xh,⟨d2,c6⟩⟩⟩,⟨⟨W,U⟩,⟨v,⟨g4,c7⟩⟩⟩⟩,⟨⟨⟨f5,e8⟩,⟨S6,⟨d7,m4⟩⟩⟩,⟨⟨P9,⟨Q4,H2⟩⟩,⟨U1,⟨U4,av⟩⟩⟩⟩⟩,⟨⟨⟨⟨aq,ubc⟩,⟨ubT,⟨ubg,uhU⟩⟩⟩,⟨⟨ucI,⟨ugo,ubZ⟩⟩,⟨udT,⟨ubp,ao⟩⟩⟩⟩,⟨⟨⟨ak,al⟩,⟨aj,⟨ap,plusintA⟩⟩⟩,⟨⟨am,⟨plusrcap,plusrhi⟩⟩,⟨plusrlo,⟨plusrpair,bad62⟩⟩⟩⟩⟩⟩⟩
+  (by decide +kernel)
+variable {o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w fee:ℤ}
+set_option maxHeartbeats 7000000 in
+theorem z1c (r:Cell .nq o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w) (pr:klv .nq k l s a d o i b yy P R H T v)
+ (exc:ℤ) (exc0:0<=exc) (exc1:e=1->i=0->H=0->0<a->1<=exc)
+ (red72:g₁=0\/zd=0) (aj:(g₁-zd)%2=0/\g₁%2=0)
+ (am:e=1->i=0->∀ j:ℤ,o=2*j->m<=a\/2*m<=h) (Pay:ℤ) (ak:(R-T)%8=0) (rootLoc:R-T-(R-T)%16<=Pay)
+ (ao:J5s d g g₁ P)
+ (strong67:e=1->i=0->a=1->∀ j:ℤ,h=4*j->2*j<m->m<=1)
+ (pole66:e=1->i=0->a=1->h=0->m<=1):
+ 0<=36*k-10*l-32*s+12*a+6*d+14*o-12*(a%2)+141*i+34*P-23*R+20*H+19*T+24*w+3*Pay:=by
+ have ap:=row_q r pr
+ simp only[grade] at ap
+ have aq:=kEp r pr
+ have r0:=r.data.site
+ have r3:=r.bs
+ have r5:=r.data.leading
+ have r6:=r.data.middle
+ have r7:=r.data.factor
+ have r8:=r.data.wronskian
+ have r9:=r.data.plane
+ have r10:=r.data.plane_upper
+ have r11:=r.data.determinant
+ have r12:=r.data.companion
+ have r13:=r.data.source
+ have aA:=r.data.second_source
+ have aG:=r.data.denominator
+ have r18:=r.data.second_factor
+ have aC:=r.data.second_wronskian
+ have r20:=r.data.polar
+ have r21:=r.data.polar_lower
+ have r22:=r.data.leading_odd
+ have r23:=r.data.quartic
+ have r24:=r.data.fourth
+ have r25:=r.data.second_companion
+ have r26:=r.data.parity37
+ have r27:=r.g0
+ have r28:=r.g1
+ have r29:=r.node
+ have av:=r.par
+ have r31:=r.s0
+ have al:=r.ke
+ have r33:=r.boost
+ have aK:=r.h0
+ have r35:=r.hc
+ have aI:=r.tp
+ have aF:=r.ro
+ have r40:=r.one
+ have r41:=r.sharp
+ have aJ:=r.sharper
+ have tr:=r.tr
+ have red:=r.red
+ have aL:=r.yr
+ have hh:=r.hh
+ have la:=r.large
+ obtain ⟨r43,r44,aw,r46⟩:=r.nz rfl
+ have nonzero:=pr.1 rfl
+ obtain ⟨xr,yr,uu,zz,ex,ey,eu,ez,⟨tx,ty,tz⟩,⟨tu,tv,tw⟩,spec⟩:=r.raw.atPlace
+ have he:=spec.new
+ simp only[Tag.extra] at he
+ obtain ⟨na,nb,⟨nc,nd,ne,nf,ng⟩⟩:=he
+ have rGG:=r.g1
+ have rZD:=r.data.denominator
+ refine ai (Pay:=Pay) (rem67:=((R-T)%16)) (k:=k) (l:=l) (s:=s) (a:=a) (d:=d) (o:=o) (z:=(a%2)) (i:=i) (b:=b) (yy:=yy) (R:=R) (H:=H) (T:=T) (w:=w) (g:=g) (e:=e) (m:=m) (π₀:=π₀) (xr:=xr) (yr:=yr) (uu:=uu) (zz:=zz) (y:=y) (g₁:=g₁) (zd:=zd) (P:=P) (rA:=((xr+uu)%2)) (rB:=((xr)%2)) (rC:=((-yy+g)%2)) (rD:=((yr)%2)) (rE:=((-yy+g+xr+yr)%2)) (exc:=exc) ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+ ·clear*-r0;omega
+ ·clear*-r3;omega
+ ·clear*-r0;omega
+ ·clear*-r0;omega
+ ·clear*-aK;omega
+ ·clear*-r35;omega
+ ·clear*-hh;omega
+ ·clear*-r5;omega
+ ·clear*-r5;omega
+ ·clear*-;omega
+ ·clear*-;omega
+ ·clear*-r9;omega
+ ·clear*-r10 r8;omega
+ ·clear*-r11;omega
+ ·clear*-aA r18;omega
+ ·clear*-aA r18;omega
+ ·clear*-r13;omega
+ ·clear*-r28;omega
+ ·clear*-r6 r7;omega
+ ·clear*-r27;omega
+ ·clear*-r31;omega
+ ·clear*-aG;omega
+ ·clear*-aL;omega
+ ·clear*-r43;omega
+ ·clear*-r44;omega
+ ·clear*-aI;omega
+ ·clear*-aF;omega
+ ·clear*-r24;omega
+ ·clear*-r23 r6 r7 r9;omega
+ ·clear*-r10 r12 r8 r9;omega
+ ·clear*-r10 r21 r8 r9;omega
+ ·clear*-r18 r25;omega
+ ·clear*-r18 aC r41 r8;omega
+ ·clear*-r18 aC aJ;omega
+ ·clear*-ex;omega
+ ·clear*-ey;omega
+ ·clear*-ey;omega
+ ·clear*-eu;omega
+ ·clear*-eu;omega
+ ·clear*-ez;omega
+ ·clear*-tx;omega
+ ·clear*-tu;omega
+ ·clear*-tw;omega
+ ·clear*-nb;omega
+ ·clear*-nonzero;omega
+ ·clear*-;omega
+ ·clear*-nb;omega
+ ·clear*-;omega
+ ·clear*-;omega
+ ·clear*-nd;omega
+ ·clear*-;omega
+ ·clear*-;omega
+ ·clear*-;omega
+ ·clear*-;omega
+ ·clear*-eu ex na;omega
+ ·clear*-al;omega
+ ·clear*-;omega
+ ·clear*-;omega
+ ·clear*-eu ex na;omega
+ ·clear*-na;omega
+ ·clear*-al;omega
+ ·clear*-ex;omega
+ ·clear*-ap;omega
+ ·clear*-aq;omega
+ ·clear*-r26 al r0 r11;omega
+ ·clear*-r0;omega
+ ·clear*-r29 r18 r0;omega
+ ·clear*-ak rootLoc aj al av r18 aw na nb nc nd ne nf ng;omega
+ ·clear*-r0 r7 r6 r5 r13;omega
+ ·clear*-ak rootLoc aj al av r18 aw na nb nc nd ne nf ng;omega
+ ·clear*-ao;omega
+ ·clear*-ak rootLoc aj al av r18 aw na nb nc nd ne nf ng;omega
+ ·clear*-ak rootLoc aj al av r18 aw na nb nc nd ne nf ng;omega
+ ·clear*-r18 av;omega
+ ·clear*-aj;omega
+ ·clear*-aj;omega
+ ·clear*-aj;omega
+ ·clear*-am r0 r7 r18 r13 aA;by_contra! bad;have p72:=am (by omega) (by omega) d (by omega);omega
+ ·clear*-;omega
+ ·clear*-r20 r8;omega
+ ·clear*-rootLoc;omega
+ ·clear*-rootLoc ak na;omega
+ ·clear*-rootLoc;omega
+ ·clear*-rootLoc ak na;omega
+end ProximityPrize.SubmissionBinaryLower.ubQ.Cp60

@@ -3,24 +3,24 @@ import Mathlib.FieldTheory.IsAlgClosed.Basic
 import Mathlib.FieldTheory.Perfect
 import Mathlib.FieldTheory.Separable
 import Mathlib.Algebra.Order.Ring.Int
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 section
 section
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
+namespace ProximityPrize.SubmissionBinaryLower.ubQ
 open Polynomial
 open scoped BigOperators
 variable {F:Type*} [Field F]
 noncomputable section
 abbrev ratModel:FractionRing F[X] ≃ₐ[F[X]] RatFunc F:=
  FractionRing.algEquiv F[X] (RatFunc F)
-private theorem ratModel_ne_zero {v:FractionRing F[X]} (hv:v≠0):ratModel v≠0:=
+private theorem a7 {v:FractionRing F[X]} (hv:v≠0):ratModel v≠0:=
  (_root_.map_ne_zero ratModel).mpr hv
 private theorem one_mult (x:F):(1:F[X]).rootMultiplicity x=0:=by
  rw[← C_1,rootMultiplicity_C]
 def ord (x:F) (v:FractionRing F[X]):ℤ:=
  ((ratModel v).num.rootMultiplicity x:ℤ)-(ratModel v).denom.rootMultiplicity x
-theorem ord_eq_of_fraction {x:F} {v:FractionRing F[X]} {p q:F[X]}
+theorem Jjb {x:F} {v:FractionRing F[X]} {p q:F[X]}
   (hp:p≠0) (hq:q≠0)
   (hv:v=algebraMap F[X] _ p/algebraMap F[X] _ q):
   ord x v=(p.rootMultiplicity x:ℤ)-q.rootMultiplicity x:=by
@@ -37,10 +37,10 @@ theorem ord_eq_of_fraction {x:F} {v:FractionRing F[X]} {p q:F[X]}
   rootMultiplicity_mul (mul_ne_zero hp R.denom_ne_zero)] at h
  change (R.num.rootMultiplicity x:ℤ)-R.denom.rootMultiplicity x=_
  omega
-theorem ord_fraction (x:F) {p q:F[X]} (hp:p≠0) (hq:q≠0):
+theorem uo4 (x:F) {p q:F[X]} (hp:p≠0) (hq:q≠0):
   ord x (algebraMap F[X] _ p/algebraMap F[X] _ q) =
    (p.rootMultiplicity x:ℤ)-q.rootMultiplicity x:=
- ord_eq_of_fraction hp hq rfl
+ Jjb hp hq rfl
 @[simp] theorem ord_algebraMap (x:F) (p:F[X]):
   ord x (algebraMap F[X] _ p)=p.rootMultiplicity x:=by
  unfold ord
@@ -53,9 +53,9 @@ theorem ord_mul (x:F) {v w:FractionRing F[X]} (hv:v≠0) (hw:w≠0):
   ord x (v*w)=ord x v+ord x w:=by
  let V:=ratModel v
  let W:=ratModel w
- have vn:=RatFunc.num_ne_zero (ratModel_ne_zero hv)
- have wn:=RatFunc.num_ne_zero (ratModel_ne_zero hw)
- have vwn:=RatFunc.num_ne_zero (ratModel_ne_zero (mul_ne_zero hv hw))
+ have vn:=RatFunc.num_ne_zero (a7 hv)
+ have wn:=RatFunc.num_ne_zero (a7 hw)
+ have vwn:=RatFunc.num_ne_zero (a7 (mul_ne_zero hv hw))
  have e:=congrArg (Polynomial.rootMultiplicity x) (RatFunc.num_denom_mul V W)
  have evw:ratModel (v*w)=V*W:=map_mul ratModel v w
  rw[evw] at vwn
@@ -81,15 +81,15 @@ theorem ord_div (x:F) {v w:FractionRing F[X]} (hv:v≠0) (hw:w≠0):
  have e:=ord_mul x (div_ne_zero hv hw) hw
  rw[div_mul_cancel₀ v hw] at e
  omega
-theorem min_le_ord_add (x:F) {v w:FractionRing F[X]}
+theorem ulG (x:F) {v w:FractionRing F[X]}
   (hv:v≠0) (hw:w≠0) (hs:v+w≠0):
-  min (ord x v) (ord x w)≤ord x (v+w):=by
+  min (ord x v) (ord x w)<=ord x (v+w):=by
  let V:=ratModel v
  let W:=ratModel w
- have vn:=RatFunc.num_ne_zero (ratModel_ne_zero hv)
- have wn:=RatFunc.num_ne_zero (ratModel_ne_zero hw)
+ have vn:=RatFunc.num_ne_zero (a7 hv)
+ have wn:=RatFunc.num_ne_zero (a7 hw)
  have evw:ratModel (v+w)=V+W:=map_add ratModel v w
- have vsn:V+W≠0:=evw ▸ ratModel_ne_zero hs
+ have vsn:V+W≠0:=evw ▸ a7 hs
  let p:=V.num*W.denom
  let q:=V.denom*W.num
  have hp:p≠0:=mul_ne_zero vn W.denom_ne_zero
@@ -105,45 +105,45 @@ theorem min_le_ord_add (x:F) {v w:FractionRing F[X]}
  unfold ord
  rw[evw]
  change min ((V.num.rootMultiplicity x:ℤ)-V.denom.rootMultiplicity x)
-  ((W.num.rootMultiplicity x:ℤ)-W.denom.rootMultiplicity x) ≤
+  ((W.num.rootMultiplicity x:ℤ)-W.denom.rootMultiplicity x)<=
   ((V+W).num.rootMultiplicity x:ℤ)-(V+W).denom.rootMultiplicity x
  omega
 theorem ord_neg (x:F) {v:FractionRing F[X]} (hv:v≠0):
   ord x (-v)=ord x v:=by
- obtain ⟨p,q,hq,hvq⟩:=IsFractionRing.div_surjective F[X] v
- have hp:p≠0:=fun z=> hv (by rw[← hvq,z,map_zero,zero_div])
+ obtain ⟨p,q,hq,ab⟩:=IsFractionRing.div_surjective F[X] v
+ have hp:p≠0:=fun z=> hv (by rw[← ab,z,map_zero,zero_div])
  have hn:=nonZeroDivisors.ne_zero hq
  have e: -v=algebraMap F[X] (FractionRing F[X]) (-p)/algebraMap F[X] _ q:=by
-  rw[← hvq,map_neg,neg_div]
+  rw[← ab,map_neg,neg_div]
  have un:C (-1:F)≠0:=C_ne_zero.mpr (neg_ne_zero.mpr one_ne_zero)
- rw[ord_eq_of_fraction (neg_ne_zero.mpr hp) hn e,ord_eq_of_fraction hp hn hvq.symm,
+ rw[Jjb (neg_ne_zero.mpr hp) hn e,Jjb hp hn ab.symm,
   show -p=C (-1:F)*p by simp,rootMultiplicity_mul (mul_ne_zero un hp),
   rootMultiplicity_C,zero_add]
-theorem ord_add_of_lt (x:F) {v w:FractionRing F[X]}
+theorem uiJ (x:F) {v w:FractionRing F[X]}
   (hv:v≠0) (hw:w≠0) (h:ord x v<ord x w):
-  v+w≠0∧ord x (v+w)=ord x v:=by
+  v+w≠0/\ord x (v+w)=ord x v:=by
  have hn:v+w≠0:=by
   intro hz
   have e:=eq_neg_of_add_eq_zero_left hz
   rw[e,ord_neg x hw] at h
   exact (lt_irrefl _ h)
- refine ⟨hn,le_antisymm ?_ (by simpa [min_eq_left h.le] using min_le_ord_add x hv hw hn)⟩
- have e:=min_le_ord_add x hn (neg_ne_zero.mpr hw)
+ refine ⟨hn,le_antisymm ?_ (by simpa [min_eq_left h.le] using ulG x hv hw hn)⟩
+ have e:=ulG x hn (neg_ne_zero.mpr hw)
   (show v+w + -w≠0 by simpa using hv)
  rw[ord_neg x hw,add_neg_cancel_right] at e
  omega
-theorem ord_triangle_of_add (x:F) {u v w:FractionRing F[X]}
+theorem u44 (x:F) {u v w:FractionRing F[X]}
   (hu:u≠0) (hv:v≠0) (hw:w≠0) (e:u+v=w):
-  min (ord x u) (ord x v)≤ord x w∧min (ord x u) (ord x w)≤ord x v ∧
-   min (ord x v) (ord x w)≤ord x u:=by
+  min (ord x u) (ord x v)<=ord x w/\min (ord x u) (ord x w)<=ord x v/\
+   min (ord x v) (ord x w)<=ord x u:=by
  have e₁:w + -u=v:=by rw[← e];ring
  have e₂:w + -v=u:=by rw[← e];ring
- refine ⟨?_, ?_, ?_⟩
- ·simpa only [e] using min_le_ord_add x hu hv (e.symm ▸ hw)
+ refine ⟨?_,?_,?_⟩
+ ·simpa only [e] using ulG x hu hv (e.symm ▸ hw)
  ·simpa only [e₁,ord_neg x hu,min_comm] using
-   min_le_ord_add x hw (neg_ne_zero.mpr hu) (e₁.symm ▸ hv)
+   ulG x hw (neg_ne_zero.mpr hu) (e₁.symm ▸ hv)
  ·simpa only [e₂,ord_neg x hv,min_comm] using
-   min_le_ord_add x hw (neg_ne_zero.mpr hv) (e₂.symm ▸ hu)
+   ulG x hw (neg_ne_zero.mpr hv) (e₂.symm ▸ hu)
 section Extension
 variable {L:Type*} [Field L] (f:F →+* L)
 def extend:FractionRing F[X] →+* FractionRing L[X]:=
@@ -157,116 +157,116 @@ def extend:FractionRing F[X] →+* FractionRing L[X]:=
  rfl
 theorem ord_extend (x:F) (v:FractionRing F[X]) (hv:v≠0):
   ord (f x) (extend f v)=ord x v:=by
- obtain ⟨p,q,hq,hvq⟩:=IsFractionRing.div_surjective F[X] v
- have hp:p≠0:=fun z=> hv (by rw[← hvq,z,map_zero,zero_div])
+ obtain ⟨p,q,hq,ab⟩:=IsFractionRing.div_surjective F[X] v
+ have hp:p≠0:=fun z=> hv (by rw[← ab,z,map_zero,zero_div])
  have hn:=nonZeroDivisors.ne_zero hq
  have pL:p.map f≠0:=(Polynomial.map_ne_zero_iff f.injective).mpr hp
  have qL:q.map f≠0:=(Polynomial.map_ne_zero_iff f.injective).mpr hn
- rw[← hvq,map_div₀,extend_algebraMap,extend_algebraMap,ord_fraction _ pL qL,
-  ord_fraction _ hp hn,← eq_rootMultiplicity_map f.injective,← eq_rootMultiplicity_map f.injective]
+ rw[← ab,map_div₀,extend_algebraMap,extend_algebraMap,uo4 _ pL qL,
+  uo4 _ hp hn,← eq_rootMultiplicity_map f.injective,← eq_rootMultiplicity_map f.injective]
 end Extension
 open scoped Classical in
-theorem sum_multiplicities_le_degree (p:F[X]) (s:Finset F):
-  (∑ x∈s,p.rootMultiplicity x)≤p.natDegree:=by
+theorem uj9 (p:F[X]) (s:Finset F):
+  (∑ x∈s,p.rootMultiplicity x)<=p.natDegree:=by
  calc
-  (∑ x∈s,p.rootMultiplicity x) ≤ ∑ x∈s ∪ p.roots.toFinset,p.rootMultiplicity x:=
+  (∑ x∈s,p.rootMultiplicity x)<= ∑ x∈s ∪ p.roots.toFinset,p.rootMultiplicity x:=
    Finset.sum_le_sum_of_subset Finset.subset_union_left
   _=p.roots.card:=by
    simp only[← count_roots]
    exact Multiset.sum_count_eq_card (fun x hx=>
     Finset.mem_union_right _ (Multiset.mem_toFinset.mpr hx))
-  _≤p.natDegree:=card_roots' p
+  _<=p.natDegree:=card_roots' p
 open scoped Classical in
-theorem sum_multiplicities_eq_degree [IsAlgClosed F] (p:F[X]) (s:Finset F)
+theorem ujo [IsAlgClosed F] (p:F[X]) (s:Finset F)
   (hs:p.roots.toFinset ⊆ s):(∑ x∈s,p.rootMultiplicity x)=p.natDegree:=by
  simp only[← count_roots]
  rw[Multiset.sum_count_eq_card (fun x hx=> hs (Multiset.mem_toFinset.mpr hx)),
   IsAlgClosed.card_roots_eq_natDegree]
 open scoped Classical in
-theorem sum_ord_eq_intDegree [IsAlgClosed F] (v:FractionRing F[X]) (s:Finset F)
+theorem ujp [IsAlgClosed F] (v:FractionRing F[X]) (s:Finset F)
   (hn:(ratModel v).num.roots.toFinset ⊆ s)
   (hd:(ratModel v).denom.roots.toFinset ⊆ s):
   (∑ x∈s,ord x v)=(ratModel v).intDegree:=by
  simp only[ord,Finset.sum_sub_distrib,← Nat.cast_sum,
-  sum_multiplicities_eq_degree _ _ hn,sum_multiplicities_eq_degree _ _ hd,RatFunc.intDegree]
-theorem sum_pos_ord_le_num_degree (v:FractionRing F[X]) (s:Finset F):
-  (∑ x∈s,(ord x v).toNat)≤(ratModel v).num.natDegree:=by
- refine (Finset.sum_le_sum ?_).trans (sum_multiplicities_le_degree _ _)
+  ujo _ _ hn,ujo _ _ hd,RatFunc.intDegree]
+theorem JnI (v:FractionRing F[X]) (s:Finset F):
+  (∑ x∈s,(ord x v).toNat)<=(ratModel v).num.natDegree:=by
+ refine (Finset.sum_le_sum ?_).trans (uj9 _ _)
  intro x _
  unfold ord
  omega
-private theorem reduced_orders (x:F) (v:FractionRing F[X]):
-  (ratModel v).num.rootMultiplicity x=0∨(ratModel v).denom.rootMultiplicity x=0:=by
+private theorem a9 (x:F) (v:FractionRing F[X]):
+  (ratModel v).num.rootMultiplicity x=0\/(ratModel v).denom.rootMultiplicity x=0:=by
  by_cases h:v=0
  ·left
   simp[h]
  let R:=ratModel v
  by_contra! pos
  have hn:X-C x∣R.num:=by
-  rw[← pow_one (X-C x),← le_rootMultiplicity_iff (RatFunc.num_ne_zero (ratModel_ne_zero h))]
+  rw[← pow_one (X-C x),← le_rootMultiplicity_iff (RatFunc.num_ne_zero (a7 h))]
   exact Nat.pos_of_ne_zero pos.1
  have hd:X-C x∣R.denom:=by
   rw[← pow_one (X-C x),← le_rootMultiplicity_iff R.denom_ne_zero]
   exact Nat.pos_of_ne_zero pos.2
  exact (irreducible_X_sub_C x).not_isUnit (R.isCoprime_num_denom.isUnit_of_dvd' hn hd)
-theorem neg_ord_eq_denom_mult (x:F) (v:FractionRing F[X]):
+theorem zvB (x:F) (v:FractionRing F[X]):
   (-ord x v).toNat=(ratModel v).denom.rootMultiplicity x:=by
- have h:=reduced_orders x v
+ have h:=a9 x v
  unfold ord
  omega
 open scoped Classical in
-theorem sum_neg_ord_eq_denom_degree [IsAlgClosed F] (v:FractionRing F[X]) (s:Finset F)
+theorem uxK [IsAlgClosed F] (v:FractionRing F[X]) (s:Finset F)
   (hd:(ratModel v).denom.roots.toFinset ⊆ s):
   (∑ x∈s,(-ord x v).toNat)=(ratModel v).denom.natDegree:=by
- simpa only [neg_ord_eq_denom_mult] using sum_multiplicities_eq_degree (ratModel v).denom s hd
+ simpa only [zvB] using ujo (ratModel v).denom s hd
 end
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
+end ProximityPrize.SubmissionBinaryLower.ubQ
 end
 section
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
+namespace ProximityPrize.SubmissionBinaryLower.ubQ
 open Polynomial
 open scoped BigOperators
 variable {F:Type*} [Field F]
 local notation "E" => FractionRing F[X]
 local notation "ι" => algebraMap F[X] E
-noncomputable abbrev spatialDegree (v:E):ℤ:=(ratModel v).intDegree
-@[simp] theorem spatialDegree_algebraMap (p:F[X]):spatialDegree (ι p)=p.natDegree:=by
- rw[spatialDegree,AlgEquiv.commutes,RatFunc.intDegree_polynomial]
-theorem spatialDegree_mul {u v:E} (un:u≠0) (vn:v≠0):
-  spatialDegree (u*v)=spatialDegree u+spatialDegree v:=by
- rw[spatialDegree,map_mul,RatFunc.intDegree_mul ((_root_.map_ne_zero ratModel).mpr un)
+noncomputable abbrev xdc (v:E):ℤ:=(ratModel v).intDegree
+@[simp] theorem spatialDegree_algebraMap (p:F[X]):xdc (ι p)=p.natDegree:=by
+ rw[xdc,AlgEquiv.commutes,RatFunc.intDegree_polynomial]
+theorem uc8 {u v:E} (un:u≠0) (vn:v≠0):
+  xdc (u*v)=xdc u+xdc v:=by
+ rw[xdc,map_mul,RatFunc.intDegree_mul ((_root_.map_ne_zero ratModel).mpr un)
   ((_root_.map_ne_zero ratModel).mpr vn)]
-theorem spatialDegree_div {u v:E} (un:u≠0) (vn:v≠0):
-  spatialDegree (u/v)=spatialDegree u-spatialDegree v:=by
- rw[spatialDegree,map_div₀,RatFunc.intDegree_div ((_root_.map_ne_zero ratModel).mpr un)
+theorem ufz {u v:E} (un:u≠0) (vn:v≠0):
+  xdc (u/v)=xdc u-xdc v:=by
+ rw[xdc,map_div₀,RatFunc.intDegree_div ((_root_.map_ne_zero ratModel).mpr un)
   ((_root_.map_ne_zero ratModel).mpr vn)]
-theorem spatialDegree_pow {u:E} (un:u≠0) (n:ℕ):
-  spatialDegree (u^n)=n*spatialDegree u:=by
+theorem udA {u:E} (un:u≠0) (n:ℕ):
+  xdc (u^n)=n*xdc u:=by
  induction n with
- | zero=> simp[spatialDegree]
+ | zero=> simp[xdc]
  | succ n ih=>
-   rw[pow_succ,spatialDegree_mul (pow_ne_zero n un) un,ih,Nat.cast_succ,add_mul,one_mul]
-theorem spatialDegree_add_le {u v:E} (hn:u+v≠0):
-  spatialDegree (u+v)≤ max (spatialDegree u) (spatialDegree v):=by
+   rw[pow_succ,uc8 (pow_ne_zero n un) un,ih,Nat.cast_succ,add_mul,one_mul]
+theorem ukm {u v:E} (hn:u+v≠0):
+  xdc (u+v)<=max (xdc u) (xdc v):=by
  have h:=(_root_.map_ne_zero ratModel).mpr hn
  rw[map_add] at h
- simpa only [spatialDegree,map_add] using RatFunc.intDegree_add_le h
-theorem spatialDegree_add_of_lt {u v:E} (_un:u≠0) (vn:v≠0)
-  (h:spatialDegree u<spatialDegree v):
-  u+v≠0∧spatialDegree (u+v)=spatialDegree v:=by
- have neg (z:E):spatialDegree (-z)=spatialDegree z:=by simp[spatialDegree]
+ simpa only [xdc,map_add] using RatFunc.intDegree_add_le h
+theorem usV {u v:E} (_un:u≠0) (vn:v≠0)
+  (h:xdc u<xdc v):
+  u+v≠0/\xdc (u+v)=xdc v:=by
+ have neg (z:E):xdc (-z)=xdc z:=by simp[xdc]
  have hn:u+v≠0:=by
   intro e
   rw[eq_neg_of_add_eq_zero_left e,neg] at h
   exact (lt_irrefl _ h)
  refine ⟨hn,le_antisymm ?_ ?_⟩
- ·simpa only [max_eq_right h.le] using spatialDegree_add_le hn
+ ·simpa only [max_eq_right h.le] using ukm hn
  ·have e:u+v+-u=v:=by ring
-  have m:=spatialDegree_add_le (e.symm ▸ vn)
+  have m:=ukm (e.symm ▸ vn)
   rw[e,neg] at m
   omega
-theorem spatialDegree_extend {L:Type*} [Field L] (f:F →+* L) (u:E) (un:u≠0):
-  spatialDegree (extend f u)=spatialDegree u:=by
+theorem uec {L:Type*} [Field L] (f:F →+* L) (u:E) (un:u≠0):
+  xdc (extend f u)=xdc u:=by
  obtain ⟨p,q,qn,repr⟩:=IsFractionRing.div_surjective F[X] u
  have qne:=nonZeroDivisors.ne_zero qn
  have pne:p≠0:=fun z=> un (by rw[←repr,z,map_zero,zero_div])
@@ -277,20 +277,20 @@ theorem spatialDegree_extend {L:Type*} [Field L] (f:F →+* L) (u:E) (un:u≠0):
  have nz₂ (p:L[X]) (pn:p≠0):(algebraMap L[X] (FractionRing L[X])) p≠0:=
   fun z=> pn ((IsFractionRing.injective L[X] (FractionRing L[X])) (by simpa using z))
  rw[←repr,map_div₀,extend_algebraMap,extend_algebraMap,
-  spatialDegree_div (nz₂ _ pn') (nz₂ _ qn'),spatialDegree_div (nz₁ _ pne) (nz₁ _ qne),
+  ufz (nz₂ _ pn') (nz₂ _ qn'),ufz (nz₁ _ pne) (nz₁ _ qne),
   spatialDegree_algebraMap,spatialDegree_algebraMap,spatialDegree_algebraMap,spatialDegree_algebraMap,
   natDegree_map_eq_of_injective f.injective,natDegree_map_eq_of_injective f.injective]
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
+end ProximityPrize.SubmissionBinaryLower.ubQ
 end
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
+namespace ProximityPrize.SubmissionBinaryLower.ubQ
 open Polynomial
 section
 set_option maxHeartbeats 1200000
 variable {F:Type*} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "E" => FractionRing F[X]
 local notation "ι" => algebraMap F[X] E
-local notation "Xf" => (ι (X : F[X]))
-theorem polynomial_square_parity (P:F[X]): ∃ A B:F[X],P=A^2+X*B^2:=by
+local notation "Xf" => (ι (X:F[X]))
+theorem zvA (P:F[X]): ∃ A B:F[X],P=A^2+X*B^2:=by
  induction P using Polynomial.induction_on' with
  | add P Q hp hq=>
   obtain ⟨a,b,h⟩:=hp
@@ -308,9 +308,9 @@ theorem polynomial_square_parity (P:F[X]): ∃ A B:F[X],P=A^2+X*B^2:=by
   ·refine ⟨0,monomial (n/2) α,?_⟩
    rw[zero_pow (by decide:2≠0),zero_add,monomial_pow,e,← monomial_one_one_eq_X,monomial_mul_monomial,one_mul]
    exact congrArg (fun k=> monomial k c) (by omega:n=1+n/2*2)
-theorem rational_square_parity (u:E): ∃ A B:E,u=A^2+Xf*B^2:=by
+theorem ukv (u:E): ∃ A B:E,u=A^2+Xf*B^2:=by
  obtain ⟨p,q,hq,repr⟩:=IsFractionRing.div_surjective F[X] u
- obtain ⟨a,b,form⟩:=polynomial_square_parity (p*q)
+ obtain ⟨a,b,form⟩:=zvA (p*q)
  have qn:ι q≠0:=fun z=> nonZeroDivisors.ne_zero hq
   ((IsFractionRing.injective F[X] E) (by simpa using z))
  refine ⟨ι a/ι q,ι b/ι q,?_⟩
@@ -319,12 +319,12 @@ theorem rational_square_parity (u:E): ∃ A B:E,u=A^2+Xf*B^2:=by
  rw[←repr]
  field_simp
  linear_combination fieldForm
-private theorem ord_Xf:ord (0:F) Xf=1:=by
+private theorem a8:ord (0:F) Xf=1:=by
  rw[ord_algebraMap]
  have e:=rootMultiplicity_X_sub_C_self (x:=(0:F))
  simpa only [map_zero,sub_zero,Nat.cast_one] using congrArg (fun n:ℕ=> (n:ℤ)) e
-theorem rational_square_parity_unique {a b c d:E} (h:a^2+Xf*b^2=c^2+Xf*d^2):
-  a=c∧b=d:=by
+theorem zvC {a b c d:E} (h:a^2+Xf*b^2=c^2+Xf*d^2):
+  a=c/\b=d:=by
  have two:(2:E)=0:=CharTwo.two_eq_zero
  have e:(a+c)^2=Xf*(b+d)^2:=by
   rw[add_pow_char _ _ 2,add_pow_char _ _ 2]
@@ -336,74 +336,74 @@ theorem rational_square_parity_unique {a b c d:E} (h:a^2+Xf*b^2=c^2+Xf*d^2):
    (eq_neg_of_add_eq_zero_left hd).trans (CharTwo.neg_eq _)⟩
  have hn:a+c≠0:=fun z=> mul_ne_zero hx (pow_ne_zero 2 hd) (by rw[←e,z,zero_pow (by decide)])
  have eo:=congrArg (ord (0:F)) e
- rw[ord_pow _ hn,ord_mul _ hx (pow_ne_zero 2 hd),ord_pow _ hd,ord_Xf] at eo
+ rw[ord_pow _ hn,ord_mul _ hx (pow_ne_zero 2 hd),ord_pow _ hd,a8] at eo
  omega
-noncomputable def rationalEven (u:E):E:=(rational_square_parity u).choose
-noncomputable def rationalOdd (u:E):E:=(rational_square_parity u).choose_spec.choose
-theorem rational_even_add_odd (u:E):u=(rationalEven u)^2+Xf*(rationalOdd u)^2:=
- (rational_square_parity u).choose_spec.choose_spec
-theorem rational_parts_of_form {u a b:E} (form:u=a^2+Xf*b^2):
-  rationalEven u=a∧rationalOdd u=b:=
- rational_square_parity_unique ((rational_even_add_odd u).symm.trans form)
-noncomputable def rationalDerivative (u:E):E:=(rationalOdd u)^2
-theorem rational_derivative_eq_zero_iff_square (u:E):
-  rationalDerivative u=0↔∃ v:E,u=v^2:=by
+noncomputable def xvu (u:E):E:=(ukv u).choose
+noncomputable def xvp (u:E):E:=(ukv u).choose_spec.choose
+theorem utC (u:E):u=(xvu u)^2+Xf*(xvp u)^2:=
+ (ukv u).choose_spec.choose_spec
+theorem u2o {u a b:E} (form:u=a^2+Xf*b^2):
+  xvu u=a/\xvp u=b:=
+ zvC ((utC u).symm.trans form)
+noncomputable def xmE (u:E):E:=(xvp u)^2
+theorem uh9 (u:E):
+  xmE u=0↔∃ v:E,u=v^2:=by
  constructor
  ·intro flat
-  have h:=rational_even_add_odd u
-  change (rationalOdd u)^2=0 at flat
-  exact ⟨rationalEven u,by simpa only [flat,mul_zero,add_zero] using h⟩
+  have h:=utC u
+  change (xvp u)^2=0 at flat
+  exact ⟨xvu u,by simpa only [flat,mul_zero,add_zero] using h⟩
  ·rintro ⟨v,e⟩
-  have parts:=rational_parts_of_form (a:=v) (b:=0) (by simpa using e)
-  simp[rationalDerivative,parts.2]
-theorem rationalDerivative_algebraMap (P:F[X]):rationalDerivative (ι P)=ι P.derivative:=by
- obtain ⟨a,b,e⟩:=polynomial_square_parity P
+  have parts:=u2o (a:=v) (b:=0) (by simpa using e)
+  simp[xmE,parts.2]
+theorem ufU (P:F[X]):xmE (ι P)=ι P.derivative:=by
+ obtain ⟨a,b,e⟩:=zvA P
  have form:=congrArg ι e
  simp only[map_add,map_mul,map_pow] at form
- have parts:=rational_parts_of_form form
+ have parts:=u2o form
  have h:=congrArg derivative e
  rw[derivative_add,derivative_mul,derivative_X] at h
  have sq (Q:F[X]):(Q^2).derivative=0:=by
   rw[pow_two,derivative_mul,mul_comm (derivative Q) Q]
   exact CharTwo.add_self_eq_zero _
  rw[sq,sq,mul_zero,one_mul,add_zero,zero_add] at h
- rw[rationalDerivative,parts.2,h,map_pow]
-theorem rationalDerivative_add (u v:E):
-  rationalDerivative (u+v)=rationalDerivative u+rationalDerivative v:=by
- have form:u+v=(rationalEven u+rationalEven v)^2+Xf*(rationalOdd u+rationalOdd v)^2:=by
-  conv_lhs=> rw[rational_even_add_odd u,rational_even_add_odd v]
+ rw[xmE,parts.2,h,map_pow]
+theorem ufR (u v:E):
+  xmE (u+v)=xmE u+xmE v:=by
+ have form:u+v=(xvu u+xvu v)^2+Xf*(xvp u+xvp v)^2:=by
+  conv_lhs=> rw[utC u,utC v]
   rw[add_pow_char _ _ 2,add_pow_char _ _ 2]
   ring
- unfold rationalDerivative
- rw[(rational_parts_of_form form).2,add_pow_char _ _ 2]
-theorem rationalDerivative_mul (u v:E):
-  rationalDerivative (u*v)=rationalDerivative u*v+u*rationalDerivative v:=by
- let a:=rationalEven u
- let b:=rationalOdd u
- let c:=rationalEven v
- let d:=rationalOdd v
+ unfold xmE
+ rw[(u2o form).2,add_pow_char _ _ 2]
+theorem ugO (u v:E):
+  xmE (u*v)=xmE u*v+u*xmE v:=by
+ let a:=xvu u
+ let b:=xvp u
+ let c:=xvu v
+ let d:=xvp v
  have form:u*v=(a*c+Xf*b*d)^2+Xf*(a*d+b*c)^2:=by
-  have eu:u=a^2+Xf*b^2:=rational_even_add_odd u
-  have ev:v=c^2+Xf*d^2:=rational_even_add_odd v
+  have eu:u=a^2+Xf*b^2:=utC u
+  have ev:v=c^2+Xf*d^2:=utC v
   conv_lhs=> rw[eu,ev]
   rw[add_pow_char _ _ 2,add_pow_char _ _ 2]
   ring
- change (rationalOdd (u*v))^2=b^2*v+u*d^2
- rw[(rational_parts_of_form form).2,add_pow_char _ _ 2]
- have eu:u=a^2+Xf*b^2:=rational_even_add_odd u
- have ev:v=c^2+Xf*d^2:=rational_even_add_odd v
+ change (xvp (u*v))^2=b^2*v+u*d^2
+ rw[(u2o form).2,add_pow_char _ _ 2]
+ have eu:u=a^2+Xf*b^2:=utC u
+ have ev:v=c^2+Xf*d^2:=utC v
  rw[eu,ev]
  linear_combination -CharTwo.two_eq_zero (R:=E)*Xf*b^2*d^2
-theorem rationalDerivative_div (u v:E) (vn:v≠0):
-  rationalDerivative (u/v)=(rationalDerivative u*v+u*rationalDerivative v)/v^2:=by
- have h:=rationalDerivative_mul (u/v) v
+theorem uv7 (u v:E) (vn:v≠0):
+  xmE (u/v)=(xmE u*v+u*xmE v)/v^2:=by
+ have h:=ugO (u/v) v
  rw[div_mul_cancel₀ u vn] at h
- have eq:rationalDerivative u*v=rationalDerivative (u/v)*v^2+u*rationalDerivative v:=by
+ have eq:xmE u*v=xmE (u/v)*v^2+u*xmE v:=by
   calc
-   _=(rationalDerivative (u/v)*v+(u/v)*rationalDerivative v)*v:=congrArg (· * v) h
+   _=(xmE (u/v)*v+(u/v)*xmE v)*v:=congrArg (· * v) h
    _=_:=by field_simp
  apply (eq_div_iff (pow_ne_zero 2 vn)).mpr
- linear_combination -eq-CharTwo.two_eq_zero (R:=E)*u*rationalDerivative v
+ linear_combination -eq-CharTwo.two_eq_zero (R:=E)*u*xmE v
 end
 section
 open scoped BigOperators
@@ -411,30 +411,30 @@ set_option maxHeartbeats 1800000
 variable {F:Type*} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "E" => FractionRing F[X]
 local notation "ι" => algebraMap F[X] E
-theorem ratio_square_of_flat_product (q O:E) (On:O≠0)
-  (flat:rationalDerivative (q*O)=0): ∃ L:E,L^2=q/O:=by
- obtain ⟨Z,h⟩:=(rational_derivative_eq_zero_iff_square (q*O)).mp flat
+theorem Jnj (q O:E) (On:O≠0)
+  (flat:xmE (q*O)=0): ∃ L:E,L^2=q/O:=by
+ obtain ⟨Z,h⟩:=(uh9 (q*O)).mp flat
  refine ⟨Z/O,?_⟩
  rw[div_pow,← h]
  field_simp
-theorem common_fraction_representation (v:E):
-  ∃ d e:F[X],e≠0∧IsCoprime d e∧v=ι d/ι e:=by
+theorem Jkd (v:E):
+  ∃ d e:F[X],e≠0/\IsCoprime d e/\v=ι d/ι e:=by
  refine ⟨(ratModel v).num,(ratModel v).denom,(ratModel v).denom_ne_zero,
   (ratModel v).isCoprime_num_denom,?_⟩
  apply ratModel.injective
  rw[map_div₀,AlgEquiv.commutes,AlgEquiv.commutes,RatFunc.num_div_denom]
-theorem beta_denominator_normal_form (M:F[X]) (lam:F) (lam_ne:lam≠0)
+theorem JnJ (M:F[X]) (lam:F) (lam_ne:lam≠0)
   (q O f L:E) (On:O≠0) (qne:q≠0)
   (md:M.derivative=C lam)
-  (od:rationalDerivative f=O^2)
-  (qd:rationalDerivative (ι M*f)=q^2)
-  (ratio:L^2=q/O) (flat:rationalDerivative L=0):
-  ∃ d e Mn:F[X],d≠0∧e≠0∧IsCoprime d e∧L=(ι d/ι e)^2 ∧
-   Mn=M*e^8+d^8∧Mn.derivative=C lam*e^8∧Squarefree Mn ∧
+  (od:xmE f=O^2)
+  (qd:xmE (ι M*f)=q^2)
+  (ratio:L^2=q/O) (flat:xmE L=0):
+  ∃ d e Mn:F[X],d≠0/\e≠0/\IsCoprime d e/\L=(ι d/ι e)^2/\
+   Mn=M*e^8+d^8/\Mn.derivative=C lam*e^8/\Squarefree Mn/\
    let f₁:=O/(ι e)^4
-   q=f₁*(ι d)^4∧ι (C lam)*f=f₁^2*ι Mn:=by
- obtain ⟨root,eq⟩:=(rational_derivative_eq_zero_iff_square L).mp flat
- obtain ⟨d,e,en,cop,rootEq⟩:=common_fraction_representation root
+   q=f₁*(ι d)^4/\ι (C lam)*f=f₁^2*ι Mn:=by
+ obtain ⟨root,eq⟩:=(uh9 L).mp flat
+ obtain ⟨d,e,en,cop,rootEq⟩:=Jkd root
  let Mn:=M*e^8+d^8
  let f₁:=O/(ι e)^4
  have en':ι e≠0:=fun h=> en ((IsFractionRing.injective F[X] E) (by simpa using h))
@@ -469,7 +469,7 @@ theorem beta_denominator_normal_form (M:F[X]) (lam:F) (lam_ne:lam≠0)
   rw[separable_def,derivative_Mn]
   exact copC.mul_right cop'.pow_right
  have qF:ι (C lam)*f+ι M*O^2=q^2:=by
-  rw[← qd,rationalDerivative_mul,rationalDerivative_algebraMap,md,od]
+  rw[← qd,ugO,ufU,md,od]
  have src:ι (C lam)*f=f₁^2*ι Mn:=by
   rw[d1,mul_pow] at qF
   have mulO:f₁*(ι e)^4=O:=div_mul_cancel₀ _ (pow_ne_zero 4 en')
@@ -480,36 +480,36 @@ theorem beta_denominator_normal_form (M:F[X]) (lam:F) (lam_ne:lam≠0)
   rw[add_comm (ι M*(ι e)^8)]
   linear_combination qF+ι M*O2-CharTwo.two_eq_zero (R:=E)*ι M*f₁^2*(ι e)^8
  exact ⟨d,e,Mn,dn,en,cop,le,rfl,derivative_Mn,squarefree,d1,src⟩
-theorem beta_denominator_degree_links (M d e Mn:F[X]) (lam:F) (lam_ne:lam≠0)
+theorem JnK (M d e Mn:F[X]) (lam:F) (lam_ne:lam≠0)
   (q O f:E) (qn:q≠0) (on:O≠0) (fn:f≠0) (dn:d≠0) (en:e≠0) (mn:M≠0)
   (qId:q^2=ι (C lam)*f+ι M*O^2) (ratio:q/O=(ι d/ι e)^4)
   (Mdeg:M.natDegree=2097152) (Md:Mn.derivative=C lam*e^8)
-  (dom:spatialDegree f<(M.natDegree:ℤ)+2*spatialDegree O):
-  d.natDegree=262144+e.natDegree∧8*e.natDegree+1≤ Mn.natDegree ∧
-   spatialDegree q=1048576+spatialDegree O:=by
+  (dom:xdc f<(M.natDegree:ℤ)+2*xdc O):
+  d.natDegree=262144+e.natDegree/\8*e.natDegree+1<=Mn.natDegree/\
+   xdc q=1048576+xdc O:=by
  have nz (p:F[X]) (pn:p≠0):ι p≠0:=fun z=> pn
   ((IsFractionRing.injective F[X] E) (by simpa using z))
  have lc:=nz _ (C_ne_zero.mpr lam_ne)
- have dom':spatialDegree (ι (C lam)*f)<spatialDegree (ι M*O^2):=by
-  rw[spatialDegree_mul lc fn,spatialDegree_mul (nz _ mn) (pow_ne_zero 2 on),
-   spatialDegree_algebraMap,spatialDegree_algebraMap,natDegree_C,Nat.cast_zero,zero_add,spatialDegree_pow on]
+ have dom':xdc (ι (C lam)*f)<xdc (ι M*O^2):=by
+  rw[uc8 lc fn,uc8 (nz _ mn) (pow_ne_zero 2 on),
+   spatialDegree_algebraMap,spatialDegree_algebraMap,natDegree_C,Nat.cast_zero,zero_add,udA on]
   exact dom
- have qDeg:=(spatialDegree_add_of_lt (mul_ne_zero lc fn) (mul_ne_zero (nz _ mn) (pow_ne_zero 2 on)) dom').2
- rw[← qId,spatialDegree_pow qn 2,spatialDegree_mul (nz _ mn) (pow_ne_zero 2 on),
-  spatialDegree_algebraMap,spatialDegree_pow on 2,Mdeg] at qDeg
- have de:=congrArg spatialDegree ratio
- rw[spatialDegree_div qn on,spatialDegree_pow (div_ne_zero (nz _ dn) (nz _ en)) 4,
-  spatialDegree_div (nz _ dn) (nz _ en),spatialDegree_algebraMap,spatialDegree_algebraMap] at de
+ have qDeg:=(usV (mul_ne_zero lc fn) (mul_ne_zero (nz _ mn) (pow_ne_zero 2 on)) dom').2
+ rw[← qId,udA qn 2,uc8 (nz _ mn) (pow_ne_zero 2 on),
+  spatialDegree_algebraMap,udA on 2,Mdeg] at qDeg
+ have de:=congrArg xdc ratio
+ rw[ufz qn on,udA (div_ne_zero (nz _ dn) (nz _ en)) 4,
+  ufz (nz _ dn) (nz _ en),spatialDegree_algebraMap,spatialDegree_algebraMap] at de
  have dMn:Mn.derivative≠0:=by rw[Md];exact mul_ne_zero (C_ne_zero.mpr lam_ne) (pow_ne_zero 8 en)
  have mpos:0< Mn.natDegree:=Nat.pos_of_ne_zero (fun h=> dMn (derivative_of_natDegree_zero h))
  have dv:=natDegree_derivative_lt (ne_of_gt mpos)
  rw[Md,natDegree_mul (C_ne_zero.mpr lam_ne) (pow_ne_zero 8 en),natDegree_C,natDegree_pow,zero_add] at dv
  norm_num at qDeg de ⊢
  omega
-theorem quotient_derivative_square_root_polynomial (p M:F[X]) (Mn:M≠0)
-  (g:E) (gn:g≠0) (der:rationalDerivative (ι p/ι M)=g^2):
-  ∃ b:F[X],b≠0∧(p*M).derivative=b^2∧g=ι b/ι M:=by
- obtain ⟨a,b,form⟩:=polynomial_square_parity (p*M)
+theorem JnH (p M:F[X]) (Mn:M≠0)
+  (g:E) (gn:g≠0) (der:xmE (ι p/ι M)=g^2):
+  ∃ b:F[X],b≠0/\(p*M).derivative=b^2/\g=ι b/ι M:=by
+ obtain ⟨a,b,form⟩:=zvA (p*M)
  have square_derivative (P:F[X]):(P^2).derivative=0:=by
   rw[pow_two,derivative_mul,mul_comm (derivative P) P]
   exact CharTwo.add_self_eq_zero _
@@ -519,36 +519,36 @@ theorem quotient_derivative_square_root_polynomial (p M:F[X]) (Mn:M≠0)
  have mn:ι M≠0:=fun e=> Mn ((IsFractionRing.injective F[X] E) (by simpa using e))
  have sdMap:ι (p*M).derivative=(ι b)^2:=by rw[sd,map_pow]
  have e:g^2=(ι b/ι M)^2:=by
-  rw[← der,rationalDerivative_div _ _ mn,rationalDerivative_algebraMap,rationalDerivative_algebraMap,
+  rw[← der,uv7 _ _ mn,ufU,ufU,
    div_pow,← sdMap,derivative_mul,map_add,map_mul,map_mul]
  have id:g=ι b/ι M:=(sq_eq_sq_iff_eq_or_eq_neg.mp e).elim id (fun h=> h.trans (CharTwo.neg_eq _))
  have bn:b≠0:=fun e=> gn (by rw[id,e,map_zero,zero_div])
  exact ⟨b,bn,sd,id⟩
-theorem degree_of_quotient_derivative_square_root (p M:F[X]) (Mn:M≠0)
-  (g:E) (gn:g≠0) (der:rationalDerivative (ι p/ι M)=g^2)
+theorem JnF (p M:F[X]) (Mn:M≠0)
+  (g:E) (gn:g≠0) (der:xmE (ι p/ι M)=g^2)
   (s:Finset F) (hp: ∀ x∈s,p.eval x=0) (hm: ∀ x∈s,M.eval x=0):
-  (s.card:ℤ)≤(M.natDegree:ℤ)+spatialDegree g:=by
- obtain ⟨b,bn,sd,id⟩:=quotient_derivative_square_root_polynomial p M Mn g gn der
+  (s.card:ℤ)<=(M.natDegree:ℤ)+xdc g:=by
+ obtain ⟨b,bn,sd,id⟩:=JnH p M Mn g gn der
  have mn:ι M≠0:=fun e=> Mn ((IsFractionRing.injective F[X] E) (by simpa using e))
  have bn':ι b≠0:=fun e=> bn ((IsFractionRing.injective F[X] E) (by simpa using e))
- have root (x:F) (hx:x∈s):1≤ b.rootMultiplicity x:=by
+ have root (x:F) (hx:x∈s):1<=b.rootMultiplicity x:=by
   have ev:=congrArg (eval x) sd
   rw[derivative_mul,eval_add,eval_mul,eval_mul,eval_pow,hp x hx,hm x hx,mul_zero,zero_mul,add_zero] at ev
   exact (rootMultiplicity_pos bn).mpr (sq_eq_zero_iff.mp ev.symm)
- have lo:s.card≤b.natDegree:=by
+ have lo:s.card<=b.natDegree:=by
   have e:=Finset.sum_le_sum root
   simp only[Finset.sum_const,Nat.nsmul_eq_mul,mul_one] at e
-  exact e.trans (sum_multiplicities_le_degree b s)
- rw[id,spatialDegree_div bn' mn,spatialDegree_algebraMap,spatialDegree_algebraMap]
+  exact e.trans (uj9 b s)
+ rw[id,ufz bn' mn,spatialDegree_algebraMap,spatialDegree_algebraMap]
  omega
 omit [CharP F 2] [PerfectRing F 2] in
-theorem beta_source_root_classification (M d e Mn:F[X]) (lam:F) (ln:lam≠0)
+theorem Jg4 (M d e Mn:F[X]) (lam:F) (ln:lam≠0)
   (cop:IsCoprime d e) (form:Mn=M*e^8+d^8) (der:Mn.derivative=C lam*e^8) (x:F):
-  (d.eval x=0→e.eval x≠0∧Mn.eval x=M.eval x*(e.eval x)^8 ∧
-   (M.eval x=0→Mn.rootMultiplicity x=1)) ∧
-  (e.eval x=0→Mn.eval x≠0):=by
+  (d.eval x=0->e.eval x≠0/\Mn.eval x=M.eval x*(e.eval x)^8/\
+   (M.eval x=0->Mn.rootMultiplicity x=1))/\
+  (e.eval x=0->Mn.eval x≠0):=by
  obtain ⟨u,v,h⟩:=cop
- have sep: ¬(d.eval x=0∧e.eval x=0):=by
+ have sep: ¬(d.eval x=0/\e.eval x=0):=by
   rintro ⟨hd,he⟩
   have w:=congrArg (eval x) h
   rw[eval_add,eval_mul,eval_mul,eval_one,hd,he,mul_zero,mul_zero,add_zero] at w
@@ -578,20 +578,20 @@ section
 variable {F:Type*} [Field F] [CharP F 2]
 local notation "E" => FractionRing F[X]
 local notation "ι" => algebraMap F[X] E
-theorem derivative_local_orders (x:F) (P:F[X]) (Pn:P≠0):
+theorem u4G (x:F) (P:F[X]) (Pn:P≠0):
   let m:=P.rootMultiplicity x
-  (m % 2=1→P.derivative≠0∧P.derivative.rootMultiplicity x=m-1) ∧
-  (m % 2=0→(X-C x)^m∣P.derivative):=by
+  (m % 2=1->P.derivative≠0/\P.derivative.rootMultiplicity x=m-1)/\
+  (m % 2=0->(X-C x)^m∣P.derivative):=by
  let z:=X-C x
  let m:=P.rootMultiplicity x
- obtain ⟨U,hU,hnot⟩:=exists_eq_pow_rootMultiplicity_mul_and_not_dvd P Pn x
+ obtain ⟨U,hU,ab⟩:=exists_eq_pow_rootMultiplicity_mul_and_not_dvd P Pn x
  change P=z^m*U at hU
- have Un: ¬ z∣U:=hnot
+ have Un: ¬ z∣U:=ab
  have eu:U.eval x≠0:=fun h=> Un (dvd_iff_isRoot.mpr h)
  have zd:z.derivative=1:=by simp[z,derivative_sub]
  have form:P.derivative=(m:F[X])*z^(m-1)*U+z^m*U.derivative:=by
   rw[hU,derivative_mul,derivative_pow,zd,mul_one,map_natCast]
- refine ⟨?_, ?_⟩
+ refine ⟨?_,?_⟩
  ·intro odd
   have odd':m%2=1:=odd
   have mpos:0 < m:=by omega
@@ -604,28 +604,28 @@ theorem derivative_local_orders (x:F) (P:F[X]) (Pn:P≠0):
    dsimp only[T]
    ring
   have pn:=mul_ne_zero (pow_ne_zero (m-1) (X_sub_C_ne_zero x)) Te
-  refine ⟨pde ▸ pn, ?_⟩
+  refine ⟨pde ▸ pn,?_⟩
   have e:=(le_rootMultiplicity_iff (pde ▸ pn)).mpr (show z^(m-1)∣P.derivative from
    ⟨T,pde⟩)
-  have hnot': ¬ z^m∣P.derivative:=by
+  have ab': ¬ z^m∣P.derivative:=by
    intro dv
    rw[pde,show z^m=z^(m-1)*z by rw[← pow_succ];congr 1;omega] at dv
    exact (fun h=> tn (dvd_iff_isRoot.mp h))
     ((mul_dvd_mul_iff_left (pow_ne_zero (m-1) (X_sub_C_ne_zero x))).mp dv)
-  have top: ¬ m≤P.derivative.rootMultiplicity x:=
-   fun h=> hnot' ((le_rootMultiplicity_iff (pde ▸ pn)).mp h)
-  change m-1≤P.derivative.rootMultiplicity x at e
+  have top: ¬ m<=P.derivative.rootMultiplicity x:=
+   fun h=> ab' ((le_rootMultiplicity_iff (pde ▸ pn)).mp h)
+  change m-1<=P.derivative.rootMultiplicity x at e
   change P.derivative.rootMultiplicity x=m-1
   omega
  ·intro even
   have cast:(m:F[X])=0:=by rw[CharP.cast_eq_mod (F[X]) 2,even,Nat.cast_zero]
   rw[form,cast,zero_mul,zero_mul,zero_add]
   exact dvd_mul_right _ _
-theorem derivative_order_at_place (x:F) (P:F[X]) (Pn:P≠0) (dn:P.derivative≠0):
+theorem JnG (x:F) (P:F[X]) (Pn:P≠0) (dn:P.derivative≠0):
   let m:=(P.rootMultiplicity x:ℤ)
   let d:=(P.derivative.rootMultiplicity x:ℤ)
-  m-m%2≤d∧(m%2=1→d=m-1):=by
- obtain ⟨odd,even⟩:=derivative_local_orders x P Pn
+  m-m%2<=d/\(m%2=1->d=m-1):=by
+ obtain ⟨odd,even⟩:=u4G x P Pn
  dsimp only at odd even ⊢
  by_cases h:P.rootMultiplicity x % 2=1
  ·have e:=(odd h).2
@@ -633,8 +633,8 @@ theorem derivative_order_at_place (x:F) (P:F[X]) (Pn:P≠0) (dn:P.derivative≠0
  ·have e:P.rootMultiplicity x % 2=0:=by omega
   have b:=(le_rootMultiplicity_iff dn).mpr (even e)
   omega
-theorem exists_flat_lift_avoiding_polynomial (x y:F) (B:E[X]) (Bn:B≠0):
-  ∃ Y:F[X],Y.derivative=0∧(X-C x)^8∣Y-C y∧B.eval (ι Y)≠0:=by
+theorem zvD (x y:F) (B:E[X]) (Bn:B≠0):
+  ∃ Y:F[X],Y.derivative=0/\(X-C x)^8∣Y-C y/\B.eval (ι Y)≠0:=by
  let z:=X-C x
  let Y (j:ℕ):=C y+z^(8*(j+1))
  have inj:Function.Injective (fun j=> ι (Y j)):=by
@@ -646,13 +646,13 @@ theorem exists_flat_lift_avoiding_polynomial (x y:F) (B:E[X]) (Bn:B≠0):
   omega
  have exist: ∃ j,B.eval (ι (Y j))≠0:=by
   by_contra! h
-  have fin:Set.Finite {x:E | B.IsRoot x}:=finite_setOfPred_isRoot Bn
-  have included:Set.range (fun j=> ι (Y j)) ⊆ {x:E | B.IsRoot x}:=by
+  have fin:Set.Finite {x:E|B.IsRoot x}:=finite_setOfPred_isRoot Bn
+  have included:Set.range (fun j=> ι (Y j)) ⊆ {x:E|B.IsRoot x}:=by
    rintro _ ⟨j,rfl⟩
    exact h j
   exact (Set.infinite_range_of_injective inj) (fin.subset included)
  obtain ⟨j,hj⟩:=exist
- refine ⟨Y j, ?_, ?_,hj⟩
+ refine ⟨Y j,?_,?_,hj⟩
  ·have e:z^(8*(j+1))=(z^(4*(j+1)))^2:=by rw[← pow_mul];congr 1;omega
   change (C y+z^(8*(j+1))).derivative=0
   rw[e,derivative_add,derivative_C,derivative_pow]
@@ -661,12 +661,12 @@ theorem exists_flat_lift_avoiding_polynomial (x y:F) (B:E[X]) (Bn:B≠0):
  ·change z^8∣C y+z^(8*(j+1))-C y
   rw[add_sub_cancel_left]
   exact pow_dvd_pow _ (by omega)
-theorem mixed_wronskian_contact (x:F) (A C U δ P:F[X]) (da dc:ℕ)
+theorem uw6 (x:F) (A C U δ P:F[X]) (da dc:ℕ)
   (Un:U≠0) (δn:δ≠0) (Pn:P≠0)
   (sq:P^2=(A*C).derivative)
   (hA:(X-Polynomial.C x)^da*δ∣(A*U).derivative)
   (hC:(X-Polynomial.C x)^dc*δ∣(C*U).derivative):
-  min ((A.rootMultiplicity x:ℤ)+dc) ((C.rootMultiplicity x:ℤ)+da) ≤
+  min ((A.rootMultiplicity x:ℤ)+dc) ((C.rootMultiplicity x:ℤ)+da)<=
    2*(P.rootMultiplicity x:ℤ)+ord x (ι U/ι δ):=by
  let z:=X-Polynomial.C x
  let m:=min (A.rootMultiplicity x+dc) (C.rootMultiplicity x+da)
@@ -691,15 +691,15 @@ theorem mixed_wronskian_contact (x:F) (A C U δ P:F[X]) (da dc:ℕ)
  rw[rootMultiplicity_mul (mul_ne_zero (pow_ne_zero 2 Pn) Un),p2,
   rootMultiplicity_mul (mul_ne_zero (mul_ne_zero (pow_ne_zero _ zn) δn) Jn),
   rootMultiplicity_mul (mul_ne_zero (pow_ne_zero _ zn) δn),zm'] at h
- rw[ord_fraction x Un δn]
+ rw[uo4 x Un δn]
  dsimp only[m] at h
  omega
 end
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
+end ProximityPrize.SubmissionBinaryLower.ubQ
+namespace ProximityPrize.SubmissionBinaryLower.ubQ
 section
 inductive OddChargeSite
- | exterior | zero | tangent | finite | regularTwo | exceptionalTwo | three
+ | exterior|zero|tangent|finite|regularTwo|exceptionalTwo|three
 namespace OddChargeSite
 end OddChargeSite
 end
@@ -710,10 +710,10 @@ set_option maxHeartbeats 1400000
 variable {F:Type*} [Field F] [CharP F 2]
 local notation "E" => FractionRing F[X]
 local notation "ι" => algebraMap F[X] E
-theorem shifted_wronskian_squares (a b c p q r y:F[X])
+theorem Jon (a b c p q r y:F[X])
   (p2:p^2=(a*c).derivative) (q2:q^2=(a*b).derivative) (r2:r^2=(b*c).derivative):
   let h:=a*y^4+b*y^2+c
-  (p+q*y)^2=(a*h).derivative∧(r+q*y^2)^2=(b*h).derivative:=by
+  (p+q*y)^2=(a*h).derivative/\(r+q*y^2)^2=(b*h).derivative:=by
  dsimp only
  have deriv_square (P:F[X]):(P^2).derivative=0:=by
   rw[pow_two,derivative_mul,mul_comm (derivative P) P]
@@ -731,9 +731,9 @@ theorem shifted_wronskian_squares (a b c p q r y:F[X])
   rw[e,derivative_add,derivative_add,deriv_square,derivative_mul (f:=a*b),
    deriv_fourth,mul_zero,add_zero,add_zero,← pow_mul y]
   ring
-theorem exists_flat_quartic_lift (x y:F) (a b c p q r v:E) (an:a≠0) (qn:q≠0):
-  ∃ Y:F[X],Y.derivative=0∧(X-C x)^8∣Y-C y ∧
-   v+ι Y≠0∧a*(ι Y)^4+b*(ι Y)^2+c≠0∧p+q*ι Y≠0∧r+q*(ι Y)^2≠0:=by
+theorem Jlg (x y:F) (a b c p q r v:E) (an:a≠0) (qn:q≠0):
+  ∃ Y:F[X],Y.derivative=0/\(X-C x)^8∣Y-C y/\
+   v+ι Y≠0/\a*(ι Y)^4+b*(ι Y)^2+c≠0/\p+q*ι Y≠0/\r+q*(ι Y)^2≠0:=by
  let U:E[X]:=X+C v
  let H:E[X]:=C a*X^4+C b*X^2+C c
  let P:E[X]:=C q*X^1+C p
@@ -756,15 +756,15 @@ theorem exists_flat_quartic_lift (x y:F) (a b c p q r v:E) (an:a≠0) (qn:q≠0)
   intro h
   have e:=congrArg (fun f:E[X]=> f.coeff 2) h
   exact qn (by simpa [R,coeff_C_mul_X_pow] using e)
- obtain ⟨Y,dy,jets,ne⟩:=exists_flat_lift_avoiding_polynomial x y (U*H*P*R)
+ obtain ⟨Y,dy,jets,ne⟩:=zvD x y (U*H*P*R)
   (mul_ne_zero (mul_ne_zero (mul_ne_zero un hn) pn) rn)
- refine ⟨Y,dy,jets, ?_⟩
+ refine ⟨Y,dy,jets,?_⟩
  simp only[U,H,P,R,eval_mul,eval_add,eval_pow,eval_X,eval_C] at ne
  exact ⟨by simpa only [add_comm] using left_ne_zero_of_mul (left_ne_zero_of_mul (left_ne_zero_of_mul ne)),
   right_ne_zero_of_mul (left_ne_zero_of_mul (left_ne_zero_of_mul ne)),
   by simpa only [add_comm,pow_one] using right_ne_zero_of_mul (left_ne_zero_of_mul ne),
   by simpa only [add_comm] using right_ne_zero_of_mul ne⟩
-theorem polynomial_wronskian_relation (a b c p q r:F[X])
+theorem Jlh (a b c p q r:F[X])
   (p2:p^2=(a*c).derivative) (q2:q^2=(a*b).derivative) (r2:r^2=(b*c).derivative):
   a*r^2+b*p^2+c*q^2=0:=by
  rw[p2,q2,r2,derivative_mul,derivative_mul,derivative_mul]

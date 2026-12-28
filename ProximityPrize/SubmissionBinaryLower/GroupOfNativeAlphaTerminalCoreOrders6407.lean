@@ -1,10 +1,10 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionNormalized6432
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 section
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
+namespace ProximityPrize.SubmissionBinaryLower.ubQ
 section
-open Polynomial B6407Table4Common B6401Params B6407ExteriorNative
+open Polynomial ubY ubl ucP
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical
 set_option maxHeartbeats 750000
@@ -15,15 +15,15 @@ local notation "I" => BinaryIRSProfile.Index
 local notation "jK" => (algebraMap K L)
 private noncomputable def geometricNode:I ↪ L:=
  ⟨fun i=> jK (BinaryIRSProfile.domain i),(jK).injective.comp BinaryIRSProfile.domain.injective⟩
-noncomputable def terminalMarkedSites (mark:I→ Prop):Finset L:=
+noncomputable def uwH (mark:I->Prop):Finset L:=
  (Finset.univ.filter mark).map geometricNode
-noncomputable def terminalSiteCredit (mark:I→ Prop) (x:L):ℤ:=
- if x∈terminalMarkedSites mark then 1 else 0
-theorem terminalSiteCredit_at (mark:I→ Prop) (i:I) (x:L)
+noncomputable def u5m (mark:I->Prop) (x:L):ℤ:=
+ if x∈uwH mark then 1 else 0
+theorem kGP (mark:I->Prop) (i:I) (x:L)
   (ix:x=jK (BinaryIRSProfile.domain i)):
-  terminalSiteCredit mark x=(if mark i then 1 else 0):=by
- have e:x∈terminalMarkedSites mark↔mark i:=by
-  unfold terminalMarkedSites
+  u5m mark x=(if mark i then 1 else 0):=by
+ have e:x∈uwH mark↔mark i:=by
+  unfold uwH
   rw[Finset.mem_map]
   constructor
   ·rintro ⟨j,hj,hx⟩
@@ -33,29 +33,29 @@ theorem terminalSiteCredit_at (mark:I→ Prop) (i:I) (x:L)
    exact (Finset.mem_filter.mp hj).2
   ·intro h
    exact ⟨i,Finset.mem_filter.mpr ⟨Finset.mem_univ _,h⟩,ix.symm⟩
- simp only[terminalSiteCredit,e]
-theorem terminalSiteCredit_exterior (mark:I→ Prop) (x:L)
+ simp only[u5m,e]
+theorem kGS (mark:I->Prop) (x:L)
   (outside: ¬∃ i:I,x=jK (BinaryIRSProfile.domain i)):
-  terminalSiteCredit mark x=0:=by
- unfold terminalSiteCredit
+  u5m mark x=0:=by
+ unfold u5m
  apply if_neg
  intro h
  obtain ⟨i,_,e⟩:=Finset.mem_map.mp h
  exact outside ⟨i,e.symm⟩
-theorem sum_terminalSiteCredit (mark:I→ Prop) (s:Finset L) (h:terminalMarkedSites mark⊆s):
-  (∑ x∈s,terminalSiteCredit mark x)=((Finset.univ.filter mark).card:ℤ):=by
- unfold terminalSiteCredit
+theorem kGT (mark:I->Prop) (s:Finset L) (h:uwH mark⊆s):
+  (∑ x∈s,u5m mark x)=((Finset.univ.filter mark).card:ℤ):=by
+ unfold u5m
  rw[←Finset.sum_filter]
- have eq:s.filter (·∈terminalMarkedSites mark)=terminalMarkedSites mark:=by
+ have eq:s.filter (·∈uwH mark)=uwH mark:=by
   ext x
   simp only[Finset.mem_filter]
   exact ⟨fun a=> a.2,fun a=> ⟨h a,a⟩⟩
- rw[eq,Finset.sum_const,nsmul_eq_mul,mul_one,terminalMarkedSites,Finset.card_map]
-def terminalExceptional (D:KerD45Data) (i:I):Prop:=
- D.k i=2∧(D.gj 2).eval (BinaryIRSProfile.domain i)=0
+ rw[eq,Finset.sum_const,nsmul_eq_mul,mul_one,uwH,Finset.card_map]
+def kGO (D:ubN) (i:I):Prop:=
+ D.k i=2/\(D.gj 2).eval (BinaryIRSProfile.domain i)=0
 end
 section
-open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407ExteriorNative
+open Polynomial ubl ubY ucB ucP
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 set_option maxHeartbeats 625000
 local notation "K" => BinaryIRSProfile.Field
@@ -66,22 +66,22 @@ local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
 private theorem nz (x:K[X]) (h:x≠0):planeMap x≠0:=
  (_root_.map_ne_zero_iff _ (IsFractionRing.injective K[X] E)).mpr h
-theorem terminal_order_triangle {F:Type*} [Field F]
+theorem zvf {F:Type*} [Field F]
   (x:F) {a b c:FractionRing F[X]} (an:a≠0) (bn:b≠0) (cn:c≠0) (e:a+b=c):
-  min (ord x a) (ord x b)≤ ord x c ∧
-  min (ord x a) (ord x c)≤ ord x b ∧
-  min (ord x b) (ord x c)≤ ord x a:=by
+  min (ord x a) (ord x b)<=ord x c/\
+  min (ord x a) (ord x c)<=ord x b/\
+  min (ord x b) (ord x c)<=ord x a:=by
  have e₁:c+-a=b:=by rw[←e,add_comm a b,add_assoc,add_neg_cancel,add_zero]
  have e₂:c+-b=a:=by rw[←e,add_assoc,add_neg_cancel,add_zero]
- have a:=min_le_ord_add x an bn (e.symm ▸ cn)
- have b:=min_le_ord_add x cn (neg_ne_zero.mpr an) (e₁.symm ▸ bn)
- have c:=min_le_ord_add x cn (neg_ne_zero.mpr bn) (e₂.symm ▸ an)
+ have a:=ulG x an bn (e.symm ▸ cn)
+ have b:=ulG x cn (neg_ne_zero.mpr an) (e₁.symm ▸ bn)
+ have c:=ulG x cn (neg_ne_zero.mpr bn) (e₂.symm ▸ an)
  rw[e] at a
  rw[e₁,ord_neg x an,min_comm] at b
  rw[e₂,ord_neg x bn,min_comm] at c
  exact ⟨a,b,c⟩
 namespace NativeAlphaData
-variable {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
+variable {D:ubN} {s:ubh D} {p q:K[X]} {R T:E}
 variable {A:NativeAlphaData s p q R T}
 variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q} {r:K[X]}
 noncomputable def terminalPolar (A:NativeAlphaData s p q R T):E:=
@@ -97,7 +97,7 @@ theorem TerminalData.R_ne (data:TerminalData A B r):R≠0:=
 theorem TerminalData.terminalPhi_ne (data:TerminalData A B r):A.phi≠0:=
  data.phi_eq.symm ▸ mul_ne_zero data.terminalCross_ne data.direction_ne
 theorem TerminalData.polar_ne (data:TerminalData A B r):A.terminalPolar≠0:=
- mul_ne_zero (mul_ne_zero (pow_ne_zero 2 (nz _ (C_ne_zero.mpr A.gamma_ne))) (nz _ D.g2_ne_zero))
+ mul_ne_zero (mul_ne_zero (pow_ne_zero 2 (nz _ (C_ne_zero.mpr A.gamma_ne))) (nz _ D.ucc))
   (pow_ne_zero 2 data.R_ne)
 theorem TerminalData.terminalPolar_sum (data:TerminalData A B r):
   A.terminalK+A.terminalPolar=A.layer.next*planeMap A.G*A.phi:=by
@@ -116,19 +116,19 @@ theorem TerminalData.order_rows (data:TerminalData A B r) (qn:q≠0)
   let j:=ord x (ext A.terminalPolar)
   let w:=ord x (ext (A.terminalK+A.terminalPolar))
   let f:=ord x (ext A.phi)
-  let k:=ord x (ext (nativeDeterminantValue p q r))
+  let k:=ord x (ext (udG p q r))
   let v:=ord x (ext (A.terminalV B))
   let sc:=ord x (ext data.S)
-  let l:= -ord x (ext (nativeShiftedQuotient s q r))
+  let l:= -ord x (ext (ud5 s q r))
   let a:=ord x (ext (planeMap (D.gj 2)))
   let θ:=ord x (ext (planeMap q))
   let zd:=ord x (ext (planeMap B.den))
   let yd:=ord x (ext (planeMap A.layer.den))
-  xx=e₂+wp∧v=κ-2*xx∧k=2*κ∧sc=k+ord x (ext R)-g₁∧j=a+2*ord x (ext R) ∧
-  f=w-o-g∧f=wp+ord x (ext R)-g₁∧θ=o+2*g∧l=-(o+2*f) ∧
-  (min κ j≤ w∧min κ w≤ j∧min j w≤κ) ∧
-  (min (g+zd) (g₁+yd)≤ wp∧min (g+zd) wp≤ g₁+yd∧min (g₁+yd) wp≤ g+zd) ∧
-  min (yd+ord x (ext R)) (g+ord x (ext T))≤ f ∧
+  xx=e₂+wp/\v=κ-2*xx/\k=2*κ/\sc=k+ord x (ext R)-g₁/\j=a+2*ord x (ext R)/\
+  f=w-o-g/\f=wp+ord x (ext R)-g₁/\θ=o+2*g/\l=-(o+2*f)/\
+  (min κ j<=w/\min κ w<=j/\min j w<=κ)/\
+  (min (g+zd) (g₁+yd)<=wp/\min (g+zd) wp<=g₁+yd/\min (g₁+yd) wp<=g+zd)/\
+  min (yd+ord x (ext R)) (g+ord x (ext T))<=f/\
   zd+ord x (ext R)=g₁+ord x (ext T):=by
  have en (u:E) (hn:u≠0):ext u≠0:=(_root_.map_ne_zero ext).mpr hn
  have f₁:=en _ A.layer.next_ne
@@ -141,18 +141,18 @@ theorem TerminalData.order_rows (data:TerminalData A B r) (qn:q≠0)
  have g₁:=en _ (nz _ data.secondG_ne)
  have zd:=en _ (nz _ B.den_ne)
  have yd:=en _ (nz _ A.layer.den_ne)
- have a:=en _ (nz _ D.g2_ne_zero)
+ have a:=en _ (nz _ D.ucc)
  have ρ:=en _ data.R_ne
  have j:=en _ data.polar_ne
  have k:=en _ data.det_ne
  have u:=en _ data.direction_ne
  have qv:=en _ (nz _ qn)
- have l:=en _ (native_shifted_quotient_nonzero s p0 q r q2 r2)
+ have l:=en _ (ukT s p0 q r q2 r2)
  have ge:planeMap q=A.layer.next*(planeMap A.G)^2:=A.layer.wronskian
  have gn:planeMap A.G≠0:=fun z=> nz _ qn (by rw[ge,z,zero_pow (by decide:(2:ℕ)≠0),mul_zero])
  have g:=en _ gn
  have gamma:=en _ (nz _ (C_ne_zero.mpr A.gamma_ne))
- have gamma0:=extended_constant_order x A.gamma
+ have a7:=uiZ x A.gamma
  have rw₁:=congrArg (ord x ∘ ext) data.R_eq
  simp only[Function.comp_apply,map_mul,ord_mul x g₁ u] at rw₁
  have rw₂:=congrArg (ord x ∘ ext) data.T_eq
@@ -166,7 +166,7 @@ theorem TerminalData.order_rows (data:TerminalData A B r) (qn:q≠0)
  have we:ext A.terminalK+ext A.terminalPolar=ext (A.terminalK+A.terminalPolar):=(map_add _ _ _).symm
  have wn':ext (A.terminalK+A.terminalPolar)≠0:=(congrArg ext wEq).symm ▸
   (by simpa only [map_mul] using wn:ext (A.layer.next*planeMap A.G*A.phi)≠0)
- have tri:=terminal_order_triangle x kap j wn' we
+ have tri:=zvf x kap j wn' we
  have wOrd:=congrArg (ord x ∘ ext) wEq
  simp only[Function.comp_apply,map_mul,ord_mul x (mul_ne_zero f₁ g) φ,ord_mul x f₁ g] at wOrd
  have qOrd:=congrArg (ord x ∘ ext) ge
@@ -176,13 +176,13 @@ theorem TerminalData.order_rows (data:TerminalData A B r) (qn:q≠0)
   ord_mul x (mul_ne_zero f₁ g) φ,ord_pow x (mul_ne_zero (mul_ne_zero f₁ g) φ)] at Eq
  have cEq:=congrArg ext data.cross_eq
  simp only[map_mul,map_add] at cEq
- have cOrd:=terminal_order_triangle x (mul_ne_zero g zd) (mul_ne_zero g₁ yd) wc cEq.symm
+ have cOrd:=zvf x (mul_ne_zero g zd) (mul_ne_zero g₁ yd) wc cEq.symm
  rw[ord_mul x g zd,ord_mul x g₁ yd] at cOrd
  have phiLine:A.phi=planeMap A.layer.den*R+planeMap A.G*T:=rfl
  have pp:=congrArg ext phiLine
  simp only[map_add,map_mul] at pp
  have tn:=en _ (data.T_eq.symm ▸ mul_ne_zero (nz _ B.den_ne) data.direction_ne)
- have phiOrd:=(terminal_order_triangle x (mul_ne_zero yd ρ) (mul_ne_zero g tn) φ pp.symm).1
+ have phiOrd:=(zvf x (mul_ne_zero yd ρ) (mul_ne_zero g tn) φ pp.symm).1
  rw[ord_mul x yd ρ,ord_mul x g tn] at phiOrd
  dsimp only
  refine ⟨?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,cOrd,phiOrd,?_⟩
@@ -198,12 +198,12 @@ theorem TerminalData.order_rows (data:TerminalData A B r) (qn:q≠0)
   linarith only[rw₁]
  ·unfold terminalPolar
   rw[map_mul,map_mul,map_pow,map_pow,ord_mul x (mul_ne_zero (pow_ne_zero 2 gamma) a) (pow_ne_zero 2 ρ),
-   ord_mul x (pow_ne_zero 2 gamma) a,ord_pow x gamma,ord_pow x ρ,gamma0,mul_zero,zero_add]
+   ord_mul x (pow_ne_zero 2 gamma) a,ord_pow x gamma,ord_pow x ρ,a7,mul_zero,zero_add]
   rfl
  ·linarith only[wOrd]
  ·linarith only[rw₁,rw₃]
  ·exact qOrd
- ·have e:ord x (ext (planeMap q))+ord x (ext (nativeShiftedQuotient s q r))=
+ ·have e:ord x (ext (planeMap q))+ord x (ext (ud5 s q r))=
     2*(ord x (ext A.layer.next)+ord x (ext (planeMap A.G))+ord x (ext A.phi)):=Eq
   have qr:ord x (ext (planeMap q))=ord x (ext A.layer.next)+2*ord x (ext (planeMap A.G)):=by
    simpa only [Nat.cast_ofNat] using qOrd

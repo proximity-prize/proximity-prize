@@ -1,38 +1,38 @@
 import ProximityPrize.SubmissionBinaryLower.LiftProbe72
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 5800
-namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.Probe72
+namespace ProximityPrize.SubmissionBinaryLower.ucG.umB
 open Polynomial
 open scoped Classical BigOperators
 noncomputable section
 variable {F:Type} [Field F] [CharP F 2]
 variable {S:Source F} {B k c r D P:ℕ} {h l p:F[X]}
 variable {ι:Type} [Fintype ι]
-def Test (P:ℕ) (Q₀:ι→F[X]):Prop :=
- ∀ w:ι→F,(Polynomial.X:F[X])^P ∣ ∑i,C (w i)*Q₀ i → ∀ i,w i=0
+def Test (P:ℕ) (Q₀:ι->F[X]):Prop:=
+ ∀ w:ι->F,(Polynomial.X:F[X])^P ∣ ∑i,C (w i)*Q₀ i-> ∀ i,w i=0
 theorem via (no:¬Cut S B)
- (W:ι→F[X][X]) (T:ι→F[X]) (d a b:ℕ)
- (wd:∀i,(W i).natDegree≤c) (td:∀i,(T i).natDegree≤d)
+ (W:ι->F[X][X]) (T:ι->F[X]) (d a b:ℕ)
+ (wd:∀i,(W i).natDegree<=c) (td:∀i,(T i).natDegree<=d)
  (atShift:∀ (R:Type) [CommRing R] [CharP R 2] (σ:F →+* R) (x y:R),
-    y^S.ℓ=0 → S.J.eval₂ σ x=0 → S.U.eval₂ σ x=0 → IsUnit (S.e.eval₂ σ x) →
+    y^S.ℓ=0->S.J.eval₂ σ x=0->S.U.eval₂ σ x=0->IsUnit (S.e.eval₂ σ x) →
     ∀i,(S.e.eval₂ σ x)^a*(eval₂RingHom σ (x+y)) (T i) =
        (S.e.eval₂ σ x)^b*see σ x y (W i))
  (test:Test S.ℓ (fun i=>(W i).coeff c))
- (cheap:c+k≤B) (pos:0<r) (low:r≤S.ℓ)
+ (cheap:c+k<=B) (pos:0<r) (low:r<=S.ℓ)
  (high:d+k<(B+1)*r) (count:(c+k+1)*r<Fintype.card ι*(k+1)):False:=by
  let V (j:ι × Fin (k+1)):=W j.1*(Polynomial.X+C Polynomial.X)^j.2.val
  let Q (j:ι × Fin (k+1)):=T j.1*Polynomial.X^j.2.val
- have sd:((Polynomial.X:F[X][X])+C Polynomial.X).natDegree≤1:=
+ have sd:((Polynomial.X:F[X][X])+C Polynomial.X).natDegree<=1:=
    natDegree_add_le _ _ |>.trans (max_le natDegree_X.le (by simp))
- have box (j:ι × Fin (k+1)):(V j).natDegree≤c+j.2.val:=
+ have box (j:ι × Fin (k+1)):(V j).natDegree<=c+j.2.val:=
   natDegree_mul_le.trans (Nat.add_le_add (wd _) (by rw[natDegree_pow];simpa using Nat.mul_le_mul_left j.2.val sd))
- have cut (j:ι × Fin (k+1)):(V j).natDegree≤c+k:=(box j).trans (by omega)
+ have cut (j:ι × Fin (k+1)):(V j).natDegree<=c+k:=(box j).trans (by omega)
  obtain ⟨w,wn,z⟩:=vanish V (c+k) r cut (by simpa only [Fintype.card_prod,Fintype.card_fin] using count)
  let Q₀:=∑j,C (C (w j))*V j
  let R₀:=∑j,C (w j)*Q j
- have sy:Q₀.natDegree≤B:=(natDegree_sum_le_of_forall_le _ _ fun j _=>
+ have sy:Q₀.natDegree<=B:=(natDegree_sum_le_of_forall_le _ _ fun j _=>
     (natDegree_C_mul_le _ _).trans (cut j)).trans cheap
  have ev (R:Type) [CommRing R] [CharP R 2] (σ:F →+* R) (x y:R)
   (nil:y^S.ℓ=0) (hj:S.J.eval₂ σ x=0) (hu:S.U.eval₂ σ x=0) (he:IsUnit (S.e.eval₂ σ x)):
@@ -40,7 +40,7 @@ theorem via (no:¬Cut S B)
   unfold Q₀ R₀
   rw[map_sum,map_sum,Finset.mul_sum,Finset.mul_sum]
   refine Finset.sum_congr rfl fun j _=>?_
-  simp only[Q,V,map_mul,map_add,map_pow,see_scalar,see_X,see_eval,eval₂_X]
+  simp only[Q,V,map_mul,map_add,map_pow,see_scalar,YMD,see_eval,eval₂_X]
   simp only [coe_eval₂RingHom,eval₂_C,eval₂_X]
   have h:=atShift R σ x y nil hj hu he j.1
   simp only [coe_eval₂RingHom] at h
@@ -62,7 +62,7 @@ theorem via (no:¬Cut S B)
   intro R _ _ σ x y nil hj hu he
   apply (he.pow b).mul_right_inj.mp
   rw[mul_zero,←ev R σ x y nil hj hu he,rz,map_zero,mul_zero]
- have all (t:Fin (k+1)) (up:∀i:ι,∀u:Fin (k+1),t.val<u.val→w (i,u)=0):
+ have all (t:Fin (k+1)) (up:∀i:ι,∀u:Fin (k+1),t.val<u.val->w (i,u)=0):
     ∀i,w (i,t)=0:=by
   have eq:Q₀.coeff (c+t.val)=∑i:ι,C (w (i,t))*(W i).coeff c:=by
    unfold Q₀
@@ -93,4 +93,4 @@ theorem via (no:¬Cut S B)
   | succ n ih=>exact all u fun i v h=>ih v (by omega) i
  exact fun u=>step (k+1) u (by omega)
 end
-end ProximityPrize.SubmissionBinaryLower.B6444Jet.Probe72
+end ProximityPrize.SubmissionBinaryLower.ucG.umB

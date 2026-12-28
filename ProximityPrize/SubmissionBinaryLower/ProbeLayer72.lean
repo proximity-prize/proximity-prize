@@ -1,9 +1,9 @@
 import ProximityPrize.SubmissionBinaryLower.ProbeGrid72
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 5800
-namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.Probe72
+namespace ProximityPrize.SubmissionBinaryLower.ucG.umB
 open Polynomial
 open scoped Classical BigOperators
 noncomputable section
@@ -11,11 +11,11 @@ variable {F:Type} [Field F] [CharP F 2]
 variable {S:Source F} {D P B:ℕ} {h l p:F[X]}
 abbrev Ix:=Fin 3 × Fin 4
 def shape (h l:F[X]) (a b:F) (i:Ix):F[X]:=
-  C a^(2-i.1.val)*(C a*h-C b)^i.1.val*l^i.2.val
-theorem smallLayer (f:Frame S P D h l p) (hd:h.natDegree=D)
- (bound:p.natDegree≤S.e.natDegree)
- (rank:∀a b:F,a≠0→Test P (shape h l a b)) (k r:ℕ)
- (cheap:2*S.e.natDegree+k≤B) (pos:0<r) (low:r≤P)
+ C a^(2-i.1.val)*(C a*h-C b)^i.1.val*l^i.2.val
+theorem kZh (f:Frame S P D h l p) (hd:h.natDegree=D)
+ (bound:p.natDegree<=S.e.natDegree)
+ (rank:∀a b:F,a≠0->Test P (shape h l a b)) (k r:ℕ)
+ (cheap:2*S.e.natDegree+k<=B) (pos:0<r) (low:r<=P)
  (high:2*D+3*S.U.natDegree+k<(B+1)*r)
  (count:(2*S.e.natDegree+k+1)*r<12*(k+1)):Cut S B:=by
  by_contra no
@@ -24,10 +24,10 @@ theorem smallLayer (f:Frame S P D h l p) (hd:h.natDegree=D)
  let t:=here S.e*C h-here p
  let W (i:Ix):F[X][X]:=here S.e^(2-i.1.val)*t^i.1.val*C (l^i.2.val)
  let T (i:Ix):F[X]:=h^i.1.val*(S.U^i.2.val*v^(3-i.2.val))
- have td:t.natDegree≤c:=by
+ have td:t.natDegree<=c:=by
   apply (natDegree_sub_le _ _).trans
   exact max_le ((natDegree_mul_C_le _ _).trans (here_deg _)) ((here_deg p).trans bound)
- have ed:(here S.e).natDegree≤c:=here_deg _
+ have ed:(here S.e).natDegree<=c:=here_deg _
  have sum2 (i:Ix):(2-i.1.val)*c+i.1.val*c=2*c:=by
   rw[←add_mul,Nat.sub_add_cancel (by omega)]
  apply via (c:=2*c) no W T (2*D+3*S.U.natDegree) 2 (3*S.ℓ) _ _ _ _ cheap pos
@@ -37,7 +37,7 @@ theorem smallLayer (f:Frame S P D h l p) (hd:h.natDegree=D)
   rw[natDegree_pow,natDegree_pow,←sum2 i]
   exact Nat.add_le_add (Nat.mul_le_mul_left _ ed) (Nat.mul_le_mul_left _ td)
  ·intro i
-  have vd:v.natDegree≤S.U.natDegree:=by
+  have vd:v.natDegree<=S.U.natDegree:=by
    unfold v
    rw[natDegree_pow,f.len,f.top];omega
   refine natDegree_mul_le.trans (Nat.add_le_add ?_ (natDegree_mul_le.trans ?_))
@@ -83,4 +83,4 @@ theorem smallLayer (f:Frame S P D h l p) (hd:h.natDegree=D)
   rw[top]
   exact rank _ _ (leadingCoeff_ne_zero.mpr f.en)
 end
-end ProximityPrize.SubmissionBinaryLower.B6444Jet.Probe72
+end ProximityPrize.SubmissionBinaryLower.ucG.umB
