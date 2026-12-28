@@ -15,11 +15,11 @@ local notation "I" => BinaryIRSProfile.Index
 local notation "jK" => (algebraMap K L)
 private noncomputable def geometricNode:I ↪ L:=
  ⟨fun i=> jK (BinaryIRSProfile.domain i),(jK).injective.comp BinaryIRSProfile.domain.injective⟩
-noncomputable def uwH (mark:I→ Prop):Finset L:=
+noncomputable def uwH (mark:I->Prop):Finset L:=
  (Finset.univ.filter mark).map geometricNode
-noncomputable def u5m (mark:I→ Prop) (x:L):ℤ:=
+noncomputable def u5m (mark:I->Prop) (x:L):ℤ:=
  if x∈uwH mark then 1 else 0
-theorem uAPw (mark:I→ Prop) (i:I) (x:L)
+theorem kGP (mark:I->Prop) (i:I) (x:L)
   (ix:x=jK (BinaryIRSProfile.domain i)):
   u5m mark x=(if mark i then 1 else 0):=by
  have e:x∈uwH mark↔mark i:=by
@@ -34,7 +34,7 @@ theorem uAPw (mark:I→ Prop) (i:I) (x:L)
   ·intro h
    exact ⟨i,Finset.mem_filter.mpr ⟨Finset.mem_univ _,h⟩,ix.symm⟩
  simp only[u5m,e]
-theorem uDh8 (mark:I→ Prop) (x:L)
+theorem kGS (mark:I->Prop) (x:L)
   (outside: ¬∃ i:I,x=jK (BinaryIRSProfile.domain i)):
   u5m mark x=0:=by
  unfold u5m
@@ -42,7 +42,7 @@ theorem uDh8 (mark:I→ Prop) (x:L)
  intro h
  obtain ⟨i,_,e⟩:=Finset.mem_map.mp h
  exact outside ⟨i,e.symm⟩
-theorem uBOn (mark:I→ Prop) (s:Finset L) (h:uwH mark⊆s):
+theorem kGT (mark:I->Prop) (s:Finset L) (h:uwH mark⊆s):
   (∑ x∈s,u5m mark x)=((Finset.univ.filter mark).card:ℤ):=by
  unfold u5m
  rw[←Finset.sum_filter]
@@ -51,8 +51,8 @@ theorem uBOn (mark:I→ Prop) (s:Finset L) (h:uwH mark⊆s):
   simp only[Finset.mem_filter]
   exact ⟨fun a=> a.2,fun a=> ⟨h a,a⟩⟩
  rw[eq,Finset.sum_const,nsmul_eq_mul,mul_one,uwH,Finset.card_map]
-def terminalExceptional (D:ubN) (i:I):Prop:=
- D.k i=2∧(D.gj 2).eval (BinaryIRSProfile.domain i)=0
+def kGO (D:ubN) (i:I):Prop:=
+ D.k i=2/\(D.gj 2).eval (BinaryIRSProfile.domain i)=0
 end
 section
 open Polynomial ubl ubY ucB ucP
@@ -66,11 +66,11 @@ local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
 private theorem nz (x:K[X]) (h:x≠0):planeMap x≠0:=
  (_root_.map_ne_zero_iff _ (IsFractionRing.injective K[X] E)).mpr h
-theorem uAml {F:Type*} [Field F]
+theorem zvf {F:Type*} [Field F]
   (x:F) {a b c:FractionRing F[X]} (an:a≠0) (bn:b≠0) (cn:c≠0) (e:a+b=c):
-  min (ord x a) (ord x b)≤ ord x c ∧
-  min (ord x a) (ord x c)≤ ord x b ∧
-  min (ord x b) (ord x c)≤ ord x a:=by
+  min (ord x a) (ord x b)<=ord x c/\
+  min (ord x a) (ord x c)<=ord x b/\
+  min (ord x b) (ord x c)<=ord x a:=by
  have e₁:c+-a=b:=by rw[←e,add_comm a b,add_assoc,add_neg_cancel,add_zero]
  have e₂:c+-b=a:=by rw[←e,add_assoc,add_neg_cancel,add_zero]
  have a:=ulG x an bn (e.symm ▸ cn)
@@ -124,11 +124,11 @@ theorem TerminalData.order_rows (data:TerminalData A B r) (qn:q≠0)
   let θ:=ord x (ext (planeMap q))
   let zd:=ord x (ext (planeMap B.den))
   let yd:=ord x (ext (planeMap A.layer.den))
-  xx=e₂+wp∧v=κ-2*xx∧k=2*κ∧sc=k+ord x (ext R)-g₁∧j=a+2*ord x (ext R) ∧
-  f=w-o-g∧f=wp+ord x (ext R)-g₁∧θ=o+2*g∧l=-(o+2*f) ∧
-  (min κ j≤ w∧min κ w≤ j∧min j w≤κ) ∧
-  (min (g+zd) (g₁+yd)≤ wp∧min (g+zd) wp≤ g₁+yd∧min (g₁+yd) wp≤ g+zd) ∧
-  min (yd+ord x (ext R)) (g+ord x (ext T))≤ f ∧
+  xx=e₂+wp/\v=κ-2*xx/\k=2*κ/\sc=k+ord x (ext R)-g₁/\j=a+2*ord x (ext R)/\
+  f=w-o-g/\f=wp+ord x (ext R)-g₁/\θ=o+2*g/\l=-(o+2*f)/\
+  (min κ j<=w/\min κ w<=j/\min j w<=κ)/\
+  (min (g+zd) (g₁+yd)<=wp/\min (g+zd) wp<=g₁+yd/\min (g₁+yd) wp<=g+zd)/\
+  min (yd+ord x (ext R)) (g+ord x (ext T))<=f/\
   zd+ord x (ext R)=g₁+ord x (ext T):=by
  have en (u:E) (hn:u≠0):ext u≠0:=(_root_.map_ne_zero ext).mpr hn
  have f₁:=en _ A.layer.next_ne
@@ -152,7 +152,7 @@ theorem TerminalData.order_rows (data:TerminalData A B r) (qn:q≠0)
  have gn:planeMap A.G≠0:=fun z=> nz _ qn (by rw[ge,z,zero_pow (by decide:(2:ℕ)≠0),mul_zero])
  have g:=en _ gn
  have gamma:=en _ (nz _ (C_ne_zero.mpr A.gamma_ne))
- have gamma0:=uiZ x A.gamma
+ have a7:=uiZ x A.gamma
  have rw₁:=congrArg (ord x ∘ ext) data.R_eq
  simp only[Function.comp_apply,map_mul,ord_mul x g₁ u] at rw₁
  have rw₂:=congrArg (ord x ∘ ext) data.T_eq
@@ -166,7 +166,7 @@ theorem TerminalData.order_rows (data:TerminalData A B r) (qn:q≠0)
  have we:ext A.terminalK+ext A.terminalPolar=ext (A.terminalK+A.terminalPolar):=(map_add _ _ _).symm
  have wn':ext (A.terminalK+A.terminalPolar)≠0:=(congrArg ext wEq).symm ▸
   (by simpa only [map_mul] using wn:ext (A.layer.next*planeMap A.G*A.phi)≠0)
- have tri:=uAml x kap j wn' we
+ have tri:=zvf x kap j wn' we
  have wOrd:=congrArg (ord x ∘ ext) wEq
  simp only[Function.comp_apply,map_mul,ord_mul x (mul_ne_zero f₁ g) φ,ord_mul x f₁ g] at wOrd
  have qOrd:=congrArg (ord x ∘ ext) ge
@@ -176,13 +176,13 @@ theorem TerminalData.order_rows (data:TerminalData A B r) (qn:q≠0)
   ord_mul x (mul_ne_zero f₁ g) φ,ord_pow x (mul_ne_zero (mul_ne_zero f₁ g) φ)] at Eq
  have cEq:=congrArg ext data.cross_eq
  simp only[map_mul,map_add] at cEq
- have cOrd:=uAml x (mul_ne_zero g zd) (mul_ne_zero g₁ yd) wc cEq.symm
+ have cOrd:=zvf x (mul_ne_zero g zd) (mul_ne_zero g₁ yd) wc cEq.symm
  rw[ord_mul x g zd,ord_mul x g₁ yd] at cOrd
  have phiLine:A.phi=planeMap A.layer.den*R+planeMap A.G*T:=rfl
  have pp:=congrArg ext phiLine
  simp only[map_add,map_mul] at pp
  have tn:=en _ (data.T_eq.symm ▸ mul_ne_zero (nz _ B.den_ne) data.direction_ne)
- have phiOrd:=(uAml x (mul_ne_zero yd ρ) (mul_ne_zero g tn) φ pp.symm).1
+ have phiOrd:=(zvf x (mul_ne_zero yd ρ) (mul_ne_zero g tn) φ pp.symm).1
  rw[ord_mul x yd ρ,ord_mul x g tn] at phiOrd
  dsimp only
  refine ⟨?_,?_,?_,?_,?_,?_,?_,?_,?_,?_,cOrd,phiOrd,?_⟩
@@ -198,7 +198,7 @@ theorem TerminalData.order_rows (data:TerminalData A B r) (qn:q≠0)
   linarith only[rw₁]
  ·unfold terminalPolar
   rw[map_mul,map_mul,map_pow,map_pow,ord_mul x (mul_ne_zero (pow_ne_zero 2 gamma) a) (pow_ne_zero 2 ρ),
-   ord_mul x (pow_ne_zero 2 gamma) a,ord_pow x gamma,ord_pow x ρ,gamma0,mul_zero,zero_add]
+   ord_mul x (pow_ne_zero 2 gamma) a,ord_pow x gamma,ord_pow x ρ,a7,mul_zero,zero_add]
   rfl
  ·linarith only[wOrd]
  ·linarith only[rw₁,rw₃]

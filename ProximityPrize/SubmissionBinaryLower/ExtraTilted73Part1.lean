@@ -24,104 +24,140 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 24000
-def uAOF:Plan:=⟨(21/2),(1367/128),2,10,8,4,8,10,0,100812599,11198454,934817319,274176,966352896,(33003953335/4411021522894848),⟨82484,11662,11832,0,700,0,870,17⟩⟩
-private theorem uBMY : Valid uAOF ∧ Priced uAOF :=
-  ub9 uAOF (by decide +kernel) (ub8 uAOF ⟨0,0,0,870,700⟩ ⟨11832,0,0,700,700⟩ (by decide +kernel))
-theorem uDY7:Covers 8 4 8 10 0 (21/2) (1367/128):=
-  cover_leaf uAOF uBMY.1 uBMY.2
-def uAOM:Plan:=⟨(1367/128),(2757/256),2,10,8,4,8,10,0,100624183,11292662,931242489,274176,966352896,(1052835688427/140612907476975616),⟨82484,11662,11832,0,700,0,870,17⟩⟩
-private theorem uBMf : Valid uAOM ∧ Priced uAOM :=
-  ub9 uAOM (by decide +kernel) (ub8 uAOM ⟨0,0,0,870,700⟩ ⟨11832,0,0,700,700⟩ (by decide +kernel))
-theorem uDZH:Covers 8 4 8 10 0 (1367/128) (2757/256):=
-  cover_leaf uAOM uBMf.1 uBMf.2
-def uAON:Plan:=⟨(2757/256),(695/64),2,10,8,4,8,10,0,100435767,11386870,931242489,274176,966352896,(350652870649/46870969158991872),⟨82484,11662,11832,0,700,0,870,17⟩⟩
-private theorem uBMg : Valid uAON ∧ Priced uAON :=
-  ub9 uAON (by decide +kernel) (ub8 uAON ⟨0,0,0,870,700⟩ ⟨11832,0,0,700,700⟩ (by decide +kernel))
-theorem uDZI:Covers 8 4 8 10 0 (2757/256) (695/64):=
-  cover_leaf uAON uBMg.1 uBMg.2
-theorem uDZG:Covers 8 4 8 10 0 (1367/128) (695/64):= (join uDZH uDZI)
-def uAOO:Plan:=⟨(695/64),(353/32),2,10,8,4,8,10,0,100075321,11567093,927694895,274176,966352896,(1050280735817/140077238719610880),⟨82484,11662,11832,0,700,0,870,17⟩⟩
-private theorem uBMh : Valid uAOO ∧ Priced uAOO :=
-  ub9 uAOO (by decide +kernel) (ub8 uAOO ⟨0,0,0,870,700⟩ ⟨11832,0,0,700,700⟩ (by decide +kernel))
-theorem uDZJ:Covers 8 4 8 10 0 (695/64) (353/32):=
-  cover_leaf uAOO uBMh.1 uBMh.2
-def uAOP:Plan:=⟨(353/32),(89/8),2,10,8,4,8,10,0,99878713,11665397,927694895,274176,966352896,(28361230421/3785871316746240),⟨850,0,170,0,700,0,870,17⟩⟩
-private theorem uBMi : Valid uAOP ∧ Priced uAOP :=
-  ub9 uAOP (by decide +kernel) (ub8 uAOP ⟨0,0,0,870,700⟩ ⟨170,0,0,700,700⟩ (by decide +kernel))
-theorem uDZL:Covers 8 4 8 10 0 (353/32) (89/8):=
-  cover_leaf uAOP uBMi.1 uBMi.2
-def uAOQ:Plan:=⟨(89/8),(359/32),2,10,8,4,8,10,0,99682105,11763701,927694895,274176,966352896,(1048450315337/140077238719610880),⟨850,0,170,0,700,0,870,17⟩⟩
-private theorem uBMj : Valid uAOQ ∧ Priced uAOQ :=
-  ub9 uAOQ (by decide +kernel) (ub8 uAOQ ⟨0,0,0,870,700⟩ ⟨170,0,0,700,700⟩ (by decide +kernel))
-theorem uDZM:Covers 8 4 8 10 0 (89/8) (359/32):=
-  cover_leaf uAOQ uBMj.1 uBMj.2
-theorem uDZK:Covers 8 4 8 10 0 (353/32) (359/32):= (join uDZL uDZM)
-def uAOR:Plan:=⟨(359/32),(1461/128),2,10,8,4,8,10,0,99272505,11968501,924174229,274176,966254976,(348076499125/46515211984699392),⟨0,0,0,0,700,170,700,17⟩⟩
-private theorem uBMk : Valid uAOR ∧ Priced uAOR :=
-  ub9 uAOR (by decide +kernel) (ub8 uAOR ⟨0,0,170,700,700⟩ ⟨0,0,170,700,700⟩ (by decide +kernel))
-theorem uDZN:Covers 8 4 8 10 0 (359/32) (1461/128):=
-  cover_leaf uAOR uBMk.1 uBMk.2
-def uAOS:Plan:=⟨(1461/128),(1487/128),2,10,8,4,8,10,0,98846521,12181493,920680183,274176,966254976,(1042287436319/139018052673994752),⟨0,0,0,0,700,170,700,17⟩⟩
-private theorem uBMl : Valid uAOS ∧ Priced uAOS :=
-  ub9 uAOS (by decide +kernel) (ub8 uAOS ⟨0,0,170,700,700⟩ ⟨0,0,170,700,700⟩ (by decide +kernel))
-theorem uDZO:Covers 8 4 8 10 0 (1461/128) (1487/128):=
-  cover_leaf uAOS uBMl.1 uBMl.2
-def uAOT:Plan:=⟨(1487/128),(757/64),2,10,8,4,8,10,0,98404153,12402677,917212458,274176,966254976,(2075981768413/276988887463624704),⟨0,0,0,0,700,170,700,17⟩⟩
-private theorem uBMm : Valid uAOT ∧ Priced uAOT :=
-  ub9 uAOT (by decide +kernel) (ub8 uAOT ⟨0,0,170,700,700⟩ ⟨0,0,170,700,700⟩ (by decide +kernel))
-theorem uDZP:Covers 8 4 8 10 0 (1487/128) (757/64):=
-  cover_leaf uAOT uBMm.1 uBMm.2
-def uAOU:Plan:=⟨(757/64),(191/16),2,10,8,4,8,10,0,98174777,12517365,917212458,274176,966254976,(2073936565981/276988887463624704),⟨0,0,0,0,700,170,700,17⟩⟩
-private theorem uBMn : Valid uAOU ∧ Priced uAOU :=
-  ub9 uAOU (by decide +kernel) (ub8 uAOU ⟨0,0,170,700,700⟩ ⟨0,0,170,700,700⟩ (by decide +kernel))
-theorem uDZR:Covers 8 4 8 10 0 (757/64) (191/16):=
-  cover_leaf uAOU uBMn.1 uBMn.2
-def uAOV:Plan:=⟨(191/16),(771/64),2,10,8,4,8,10,0,97945403,12632052,913770758,274176,966254976,(8287565525527/1103798115464380416),⟨0,0,0,0,700,170,700,17⟩⟩
-private theorem uBMo : Valid uAOV ∧ Priced uAOV :=
-  ub9 uAOV (by decide +kernel) (ub8 uAOV ⟨0,0,170,700,700⟩ ⟨0,0,170,700,700⟩ (by decide +kernel))
-theorem uDZS:Covers 8 4 8 10 0 (191/16) (771/64):=
-  cover_leaf uAOV uBMo.1 uBMo.2
-theorem uDZQ:Covers 8 4 8 10 0 (757/64) (771/64):= (join uDZR uDZS)
-def uAOW:Plan:=⟨(771/64),(785/64),2,10,8,4,8,10,0,97486651,12861428,910354789,274176,966254976,(229257229393/30546437863374848),⟨0,0,0,0,700,170,700,17⟩⟩
-private theorem uBMp : Valid uAOW ∧ Priced uAOW :=
-  ub9 uAOW (by decide +kernel) (ub8 uAOW ⟨0,0,170,700,700⟩ ⟨0,0,170,700,700⟩ (by decide +kernel))
-theorem uDZT:Covers 8 4 8 10 0 (771/64) (785/64):=
-  cover_leaf uAOW uBMp.1 uBMp.2
-def uAOX:Plan:=⟨(785/64),(799/64),2,10,8,4,8,10,0,97027899,13090804,910354789,274176,966254976,(686436949235/91639313590124544),⟨0,0,0,0,700,170,700,17⟩⟩
-private theorem uBMq : Valid uAOX ∧ Priced uAOX :=
-  ub9 uAOX (by decide +kernel) (ub8 uAOX ⟨0,0,170,700,700⟩ ⟨0,0,170,700,700⟩ (by decide +kernel))
-theorem uDZU:Covers 8 4 8 10 0 (785/64) (799/64):=
-  cover_leaf uAOX uBMq.1 uBMq.2
-def uAOG:Plan:=⟨(799/64),(813/64),2,10,8,4,8,10,0,96569147,13320180,906964266,274176,966254976,(685102210291/91298012369780736),⟨0,0,0,0,700,170,700,17⟩⟩
-private theorem uBMZ : Valid uAOG ∧ Priced uAOG :=
-  ub9 uAOG (by decide +kernel) (ub8 uAOG ⟨0,0,170,700,700⟩ ⟨0,0,170,700,700⟩ (by decide +kernel))
-theorem uDY8:Covers 8 4 8 10 0 (799/64) (813/64):=
-  cover_leaf uAOG uBMZ.1 uBMZ.2
-def uAOH:Plan:=⟨(813/64),(205/16),2,10,8,4,8,10,0,96339771,13434868,903598904,274176,966254976,(910639010477/121278991918170112),⟨0,0,0,0,700,170,700,17⟩⟩
-private theorem uBMa : Valid uAOH ∧ Priced uAOH :=
-  ub9 uAOH (by decide +kernel) (ub8 uAOH ⟨0,0,170,700,700⟩ ⟨0,0,170,700,700⟩ (by decide +kernel))
-theorem uDZA:Covers 8 4 8 10 0 (813/64) (205/16):=
-  cover_leaf uAOH uBMa.1 uBMa.2
-def uAOI:Plan:=⟨(205/16),(827/64),2,10,8,4,8,10,0,96110395,13549556,903598904,274176,966254976,(2729307879431/363836975754510336),⟨0,0,0,0,700,170,700,17⟩⟩
-private theorem uBMb : Valid uAOI ∧ Priced uAOI :=
-  ub9 uAOI (by decide +kernel) (ub8 uAOI ⟨0,0,170,700,700⟩ ⟨0,0,170,700,700⟩ (by decide +kernel))
-theorem uDZB:Covers 8 4 8 10 0 (205/16) (827/64):=
-  cover_leaf uAOI uBMb.1 uBMb.2
-theorem uDY9:Covers 8 4 8 10 0 (813/64) (827/64):= (join uDZA uDZB)
-def uAOJ:Plan:=⟨(827/64),(417/32),1,8,8,4,8,10,0,77480110,13664243,1034054910,64512,149625216,(2039259167129/624548252913500160),⟨4410,490,490,0,0,4450,0,445⟩⟩
-private theorem uBMc : Valid uAOJ ∧ Priced uAOJ :=
-  ub9 uAOJ (by decide +kernel) (ub8 uAOJ ⟨0,0,4450,0,0⟩ ⟨490,0,4450,0,0⟩ (by decide +kernel))
-theorem uDZD:Covers 8 4 8 10 0 (827/64) (417/32):=
-  cover_leaf uAOJ uBMc.1 uBMc.2
-def uAOK:Plan:=⟨(417/32),(841/64),1,8,8,4,8,10,0,77365422,13778931,1034054910,64512,149625216,(2038009612697/624548252913500160),⟨4410,490,490,0,0,4450,0,445⟩⟩
-private theorem uBMd : Valid uAOK ∧ Priced uAOK :=
-  ub9 uAOK (by decide +kernel) (ub8 uAOK ⟨0,0,4450,0,0⟩ ⟨490,0,4450,0,0⟩ (by decide +kernel))
-theorem uDZE:Covers 8 4 8 10 0 (417/32) (841/64):=
-  cover_leaf uAOK uBMd.1 uBMd.2
-theorem uDZC:Covers 8 4 8 10 0 (827/64) (841/64):= (join uDZD uDZE)
-def uAOL:Plan:=⟨(841/64),(1979/100),0,6,8,4,8,10,0,70895039,20751300,880722962,8064,14599296,(271108444379/118208634957070336),⟨819,91,91,0,0,1130,0,113⟩⟩
-private theorem uBMe : Valid uAOL ∧ Priced uAOL :=
-  ub9 uAOL (by decide +kernel) (ub8 uAOL ⟨0,0,1130,0,0⟩ ⟨91,0,1130,0,0⟩ (by decide +kernel))
-theorem uDZF:Covers 8 4 8 10 0 (841/64) (1979/100):=
-  cover_leaf uAOL uBMe.1 uBMe.2
-theorem uBiy:Covers 8 4 8 10 0 (21/2) (1979/100):= (join (join (join uDY7 (join uDZG uDZJ)) (join (join uDZK uDZN) (join uDZO uDZP))) (join (join uDZQ (join uDZT uDZU)) (join (join uDY8 uDY9) (join uDZC uDZF))))
+def zi4:Plan:=⟨(21/2),(2711/256),2,10,8,4,8,10,0,100994455,11104246,934642752,274176,966352896,(33030993049/0xfab0d32000000),⟨82484,11662,11832,0,700,0,870,17⟩⟩
+private theorem a9:Valid zi4/\yes zi4:=
+ ub9 zi4 (by decide +kernel) (ub8 zi4 ⟨0,0,0,870,700⟩ ⟨11832,0,0,700,700⟩ (by decide +kernel))
+theorem zig:Covers 8 4 8 10 0 (21/2) (2711/256):=
+ cover_leaf zi4 a9.1 a9.2
+def zi5:Plan:=⟨(2711/256),(1367/128),2,10,8,4,8,10,0,100806039,11198454,934642752,274176,966352896,(33002977945/0xfab0d32000000),⟨82484,11662,11832,0,700,0,870,17⟩⟩
+private theorem ab:Valid zi5/\yes zi5:=
+ ub9 zi5 (by decide +kernel) (ub8 zi5 ⟨0,0,0,870,700⟩ ⟨11832,0,0,700,700⟩ (by decide +kernel))
+theorem zih:Covers 8 4 8 10 0 (2711/256) (1367/128):=
+ cover_leaf zi5 ab.1 ab.2
+theorem ziD:Covers 8 4 8 10 0 (21/2) (1367/128):=(join zig zih)
+def ziq:Plan:=⟨(1367/128),(2757/256),2,10,8,4,8,10,0,100617623,11292662,931068589,274176,966352896,(0xf52013bb8b/0x1f376d015000000),⟨82484,11662,11832,0,700,0,870,17⟩⟩
+private theorem av:Valid ziq/\yes ziq:=
+ ub9 ziq (by decide +kernel) (ub8 ziq ⟨0,0,0,870,700⟩ ⟨11832,0,0,700,700⟩ (by decide +kernel))
+theorem ziE:Covers 8 4 8 10 0 (1367/128) (2757/256):=
+ cover_leaf ziq av.1 av.2
+def zir:Plan:=⟨(2757/256),(695/64),2,10,8,4,8,10,0,100429207,11386870,931068589,274176,966352896,(0xf4ebcc9b8b/0x1f376d015000000),⟨82484,11662,11832,0,700,0,870,17⟩⟩
+private theorem aw:Valid zir/\yes zir:=
+ ub9 zir (by decide +kernel) (ub8 zir ⟨0,0,0,870,700⟩ ⟨11832,0,0,700,700⟩ (by decide +kernel))
+theorem ziF:Covers 8 4 8 10 0 (2757/256) (695/64):=
+ cover_leaf zir aw.1 aw.2
+theorem ziG:Covers 8 4 8 10 0 (1367/128) (695/64):=(join ziE ziF)
+def zis:Plan:=⟨(695/64),(353/32),2,10,8,4,8,10,0,100068761,11567093,927521658,274176,966352896,(0xf487ca3fe9/0x1f18fb74a000000),⟨82484,11662,11832,0,700,0,870,17⟩⟩
+private theorem aA:Valid zis/\yes zis:=
+ ub9 zis (by decide +kernel) (ub8 zis ⟨0,0,0,870,700⟩ ⟨11832,0,0,700,700⟩ (by decide +kernel))
+theorem ziH:Covers 8 4 8 10 0 (695/64) (353/32):=
+ cover_leaf zis aA.1 aA.2
+def zit:Plan:=⟨(353/32),(89/8),2,10,8,4,8,10,0,99872153,11665397,927521658,274176,966352896,(0xf4513d3fe9/0x1f18fb74a000000),⟨850,0,170,0,700,0,870,17⟩⟩
+private theorem aB:Valid zit/\yes zit:=
+ ub9 zit (by decide +kernel) (ub8 zit ⟨0,0,0,870,700⟩ ⟨170,0,0,700,700⟩ (by decide +kernel))
+theorem ziI:Covers 8 4 8 10 0 (353/32) (89/8):=
+ cover_leaf zit aB.1 aB.2
+def ziu:Plan:=⟨(89/8),(359/32),2,10,8,4,8,10,0,99675545,11763701,927521658,274176,966352896,(0xf41ab03fe9/0x1f18fb74a000000),⟨850,0,170,0,700,0,870,17⟩⟩
+private theorem aC:Valid ziu/\yes ziu:=
+ ub9 ziu (by decide +kernel) (ub8 ziu ⟨0,0,0,870,700⟩ ⟨170,0,0,700,700⟩ (by decide +kernel))
+theorem ziJ:Covers 8 4 8 10 0 (89/8) (359/32):=
+ cover_leaf ziu aC.1 aC.2
+theorem ziK:Covers 8 4 8 10 0 (353/32) (359/32):=(join ziI ziJ)
+def zi6:Plan:=⟨(359/32),(2897/256),2,10,8,4,8,10,0,99470745,11866101,924001649,274176,966254976,(348377757845/0xa5397053000000),⟨0,0,0,0,700,170,700,17⟩⟩
+private theorem ai:Valid zi6/\yes zi6:=
+ ub9 zi6 (by decide +kernel) (ub8 zi6 ⟨0,0,170,700,700⟩ ⟨0,0,170,700,700⟩ (by decide +kernel))
+theorem zii:Covers 8 4 8 10 0 (359/32) (2897/256):=
+ cover_leaf zi6 ai.1 ai.2
+def zi7:Plan:=⟨(2897/256),(1461/128),2,10,8,4,8,10,0,99265945,11968501,924001649,274176,966254976,(0xf31f2549bf/0x1efac50f9000000),⟨0,0,0,0,700,170,700,17⟩⟩
+private theorem aj:Valid zi7/\yes zi7:=
+ ub9 zi7 (by decide +kernel) (ub8 zi7 ⟨0,0,170,700,700⟩ ⟨0,0,170,700,700⟩ (by decide +kernel))
+theorem zij:Covers 8 4 8 10 0 (2897/256) (1461/128):=
+ cover_leaf zi7 aj.1 aj.2
+theorem ziL:Covers 8 4 8 10 0 (359/32) (1461/128):=(join zii zij)
+def zi8:Plan:=⟨(1461/128),(737/64),2,10,8,4,8,10,0,99052953,12074997,920508256,274176,966254976,(115914284423/0x36ddd760000000),⟨0,0,0,0,700,170,700,17⟩⟩
+private theorem ak:Valid zi8/\yes zi8:=
+ ub9 zi8 (by decide +kernel) (ub8 zi8 ⟨0,0,170,700,700⟩ ⟨0,0,170,700,700⟩ (by decide +kernel))
+theorem zik:Covers 8 4 8 10 0 (1461/128) (737/64):=
+ cover_leaf zi8 ak.1 ak.2
+def zi9:Plan:=⟨(737/64),(1487/128),2,10,8,4,8,10,0,98839961,12181493,920508256,274176,966254976,(0xf2ab63c9bf/0x1edcc9260000000),⟨0,0,0,0,700,170,700,17⟩⟩
+private theorem al:Valid zi9/\yes zi9:=
+ ub9 zi9 (by decide +kernel) (ub8 zi9 ⟨0,0,170,700,700⟩ ⟨0,0,170,700,700⟩ (by decide +kernel))
+theorem zil:Covers 8 4 8 10 0 (737/64) (1487/128):=
+ cover_leaf zi9 al.1 al.2
+theorem ziM:Covers 8 4 8 10 0 (1461/128) (1487/128):=(join zik zil)
+def zia:Plan:=⟨(1487/128),(3001/256),2,10,8,4,8,10,0,98618777,12292085,920508256,274176,966254976,(0xf26f4929bf/0x1edcc9260000000),⟨0,0,0,0,700,170,700,17⟩⟩
+private theorem am:Valid zia/\yes zia:=
+ ub9 zia (by decide +kernel) (ub8 zia ⟨0,0,170,700,700⟩ ⟨0,0,170,700,700⟩ (by decide +kernel))
+theorem zim:Covers 8 4 8 10 0 (1487/128) (3001/256):=
+ cover_leaf zia am.1 am.2
+def zib:Plan:=⟨(3001/256),(757/64),2,10,8,4,8,10,0,98397593,12402677,917041179,274176,966254976,(2075923276993/0x3d7e0e1e6000000),⟨0,0,0,0,700,170,700,17⟩⟩
+private theorem ao:Valid zib/\yes zib:=
+ ub9 zib (by decide +kernel) (ub8 zib ⟨0,0,170,700,700⟩ ⟨0,0,170,700,700⟩ (by decide +kernel))
+theorem zin:Covers 8 4 8 10 0 (3001/256) (757/64):=
+ cover_leaf zib ao.1 ao.2
+theorem ziN:Covers 8 4 8 10 0 (1487/128) (757/64):=(join zim zin)
+def ziv:Plan:=⟨(757/64),(191/16),2,10,8,4,8,10,0,98168217,12517365,917041179,274176,966254976,(2073878074561/0x3d7e0e1e6000000),⟨0,0,0,0,700,170,700,17⟩⟩
+private theorem aD:Valid ziv/\yes ziv:=
+ ub9 ziv (by decide +kernel) (ub8 ziv ⟨0,0,170,700,700⟩ ⟨0,0,170,700,700⟩ (by decide +kernel))
+theorem ziO:Covers 8 4 8 10 0 (757/64) (191/16):=
+ cover_leaf ziv aD.1 aD.2
+def ziw:Plan:=⟨(191/16),(771/64),2,10,8,4,8,10,0,97938843,12632052,913600121,274176,966254976,(8287331559847/0xf50bf1208000000),⟨0,0,0,0,700,170,700,17⟩⟩
+private theorem aF:Valid ziw/\yes ziw:=
+ ub9 ziw (by decide +kernel) (ub8 ziw ⟨0,0,170,700,700⟩ ⟨0,0,170,700,700⟩ (by decide +kernel))
+theorem ziP:Covers 8 4 8 10 0 (191/16) (771/64):=
+ cover_leaf ziw aF.1 aF.2
+theorem ziQ:Covers 8 4 8 10 0 (757/64) (771/64):=(join ziO ziP)
+def zic:Plan:=⟨(771/64),(389/32),2,10,8,4,8,10,0,97709467,12746740,913600121,274176,966254976,(8279150750119/0xf50bf1208000000),⟨0,0,0,0,700,170,700,17⟩⟩
+private theorem ap:Valid zic/\yes zic:=
+ ub9 zic (by decide +kernel) (ub8 zic ⟨0,0,170,700,700⟩ ⟨0,0,170,700,700⟩ (by decide +kernel))
+theorem zio:Covers 8 4 8 10 0 (771/64) (389/32):=
+ cover_leaf zic ap.1 ap.2
+def zid:Plan:=⟨(389/32),(785/64),2,10,8,4,8,10,0,97480091,12861428,910184790,274176,966254976,(687752601859/91622200930467840),⟨0,0,0,0,700,170,700,17⟩⟩
+private theorem aq:Valid zid/\yes zid:=
+ ub9 zid (by decide +kernel) (ub8 zid ⟨0,0,170,700,700⟩ ⟨0,0,170,700,700⟩ (by decide +kernel))
+theorem zip:Covers 8 4 8 10 0 (389/32) (785/64):=
+ cover_leaf zid aq.1 aq.2
+theorem ziR:Covers 8 4 8 10 0 (771/64) (785/64):=(join zio zip)
+def zix:Plan:=⟨(785/64),(799/64),2,10,8,4,8,10,0,97021339,13090804,910184790,274176,966254976,(15253730287/0x73bc694000000),⟨0,0,0,0,700,170,700,17⟩⟩
+private theorem aG:Valid zix/\yes zix:=
+ ub9 zix (by decide +kernel) (ub8 zix ⟨0,0,170,700,700⟩ ⟨0,0,170,700,700⟩ (by decide +kernel))
+theorem ziS:Covers 8 4 8 10 0 (785/64) (799/64):=
+ cover_leaf zix aG.1 aG.2
+def zi2:Plan:=⟨(799/64),(403/32),2,10,8,4,8,10,0,96791963,13205492,906794900,274176,966254976,(685750493443/91280963429990400),⟨0,0,0,0,700,170,700,17⟩⟩
+private theorem a7:Valid zi2/\yes zi2:=
+ ub9 zi2 (by decide +kernel) (ub8 zi2 ⟨0,0,170,700,700⟩ ⟨0,0,170,700,700⟩ (by decide +kernel))
+theorem zie:Covers 8 4 8 10 0 (799/64) (403/32):=
+ cover_leaf zi2 a7.1 a7.2
+def zi3:Plan:=⟨(403/32),(813/64),2,10,8,4,8,10,0,96562587,13320180,906794900,274176,966254976,(685083123971/91280963429990400),⟨0,0,0,0,700,170,700,17⟩⟩
+private theorem a8:Valid zi3/\yes zi3:=
+ ub9 zi3 (by decide +kernel) (ub8 zi3 ⟨0,0,170,700,700⟩ ⟨0,0,170,700,700⟩ (by decide +kernel))
+theorem zif:Covers 8 4 8 10 0 (403/32) (813/64):=
+ cover_leaf zi3 a8.1 a8.2
+theorem ziT:Covers 8 4 8 10 0 (799/64) (813/64):=(join zie zif)
+def ziy:Plan:=⟨(813/64),(205/16),2,10,8,4,8,10,0,96333211,13434868,903430166,274176,966254976,(2731842411431/0x50c5e0210000000),⟨0,0,0,0,700,170,700,17⟩⟩
+private theorem aH:Valid ziy/\yes ziy:=
+ ub9 ziy (by decide +kernel) (ub8 ziy ⟨0,0,170,700,700⟩ ⟨0,0,170,700,700⟩ (by decide +kernel))
+theorem ziU:Covers 8 4 8 10 0 (813/64) (205/16):=
+ cover_leaf ziy aH.1 aH.2
+def ziz:Plan:=⟨(205/16),(827/64),2,10,8,4,8,10,0,96103835,13549556,903430166,274176,966254976,(2729233259431/0x50c5e0210000000),⟨0,0,0,0,700,170,700,17⟩⟩
+private theorem aI:Valid ziz/\yes ziz:=
+ ub9 ziz (by decide +kernel) (ub8 ziz ⟨0,0,170,700,700⟩ ⟨0,0,170,700,700⟩ (by decide +kernel))
+theorem ziV:Covers 8 4 8 10 0 (205/16) (827/64):=
+ cover_leaf ziz aI.1 aI.2
+theorem ziW:Covers 8 4 8 10 0 (813/64) (827/64):=(join ziU ziV)
+def ziA:Plan:=⟨(827/64),(417/32),1,8,8,4,8,10,0,77475230,13664243,1033861811,64512,149625216,(2039205998309/0x8aa6d412c000000),⟨4410,490,490,0,0,4450,0,445⟩⟩
+private theorem aJ:Valid ziA/\yes ziA:=
+ ub9 ziA (by decide +kernel) (ub8 ziA ⟨0,0,4450,0,0⟩ ⟨490,0,4450,0,0⟩ (by decide +kernel))
+theorem ziX:Covers 8 4 8 10 0 (827/64) (417/32):=
+ cover_leaf ziA aJ.1 aJ.2
+def ziB:Plan:=⟨(417/32),(841/64),1,8,8,4,8,10,0,77360542,13778931,1033861811,64512,149625216,(2037956443877/0x8aa6d412c000000),⟨4410,490,490,0,0,4450,0,445⟩⟩
+private theorem aK:Valid ziB/\yes ziB:=
+ ub9 ziB (by decide +kernel) (ub8 ziB ⟨0,0,4450,0,0⟩ ⟨490,0,4450,0,0⟩ (by decide +kernel))
+theorem ziY:Covers 8 4 8 10 0 (417/32) (841/64):=
+ cover_leaf ziB aK.1 aK.2
+theorem ziZ:Covers 8 4 8 10 0 (827/64) (841/64):=(join ziX ziY)
+def ziC:Plan:=⟨(841/64),(1979/100),0,6,8,4,8,10,0,70891199,20751300,880558496,8064,14599296,(271100640219/0x1a3e20d00000000),⟨819,91,91,0,0,1130,0,113⟩⟩
+private theorem aL:Valid ziC/\yes ziC:=
+ ub9 ziC (by decide +kernel) (ub8 ziC ⟨0,0,1130,0,0⟩ ⟨91,0,1130,0,0⟩ (by decide +kernel))
+theorem zj0:Covers 8 4 8 10 0 (841/64) (1979/100):=
+ cover_leaf ziC aL.1 aL.2
+theorem KdH:Covers 8 4 8 10 0 (21/2) (1979/100):=(join (join (join ziD (join ziG ziH)) (join (join ziK ziL) (join ziM ziN))) (join (join ziQ (join ziR ziS)) (join (join ziT ziW) (join ziZ zj0))))

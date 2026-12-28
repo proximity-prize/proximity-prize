@@ -11,7 +11,7 @@ namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
 set_option autoImplicit false
 set_option maxHeartbeats 70000000
 set_option maxRecDepth 7200
-theorem uCDt:Rules53 .f 128 ⟨60000003000,39260529316,-59999997000,13823468743,16176531657,-30000000000,-5116928808,0,5294391556,52317880915,0,60000000200,-12058671158,10,808671358,0,294132864⟩:=by
+theorem KeG:Rules53 .f 128 ⟨60000003000,39260529316,-59999997000,13823468743,16176531657,-30000000000,-5116928808,0,5294391556,52317880915,0,60000000200,-12058671158,10,808671358,0,294132864⟩:=by
  constructor
  ·intro k r e w a H c b v i p T u z L xT yT h lev hb0 hz cost
   norm_num[ubJ] at lev
@@ -20,11 +20,11 @@ theorem uCDt:Rules53 .f 128 ⟨60000003000,39260529316,-59999997000,13823468743,
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
   obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
   change udL _ _ _ _ _ at cost
-  have cc:4*(k-r+w)≤ -128 ∨ 0≤4*(k-r+w):=by omega
+  have cc:4*(k-r+w)<= -128\/0<=4*(k-r+w):=by omega
   rcases cost with ⟨t0,l0,x0,y0⟩|⟨t0,y0⟩|⟨t0,y0⟩
   ·linarith only[h.q.hc,h.q.hi,h.q.hs,h.bi,h.cz,re,un,ut,ezr,erz,t0,l0,y0]
   ·linarith only[h.q.hc,h.q.hL,h.q.hi,h.q.hv.1,h.bi,h.cz,h.oddLimit,un,ut,yn,ezr,erz,t0,y0]
-  ·have tf:4*(k-r+w)≤ -128:=by omega
+  ·have tf:4*(k-r+w)<= -128:=by omega
    obtain I|I:=h.byR74 15
    ·linarith only[h.q.hv.1,ez,kwz,tf,I]
    ·obtain F|F:=ubV hb0 (by decide) (-2)
@@ -43,15 +43,15 @@ theorem uCDt:Rules53 .f 128 ⟨60000003000,39260529316,-59999997000,13823468743,
   subst H
   obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  obtain ⟨ef,gr,her,lf⟩:=h.outside hg hw hf
+  obtain ⟨ef,gr,a9,lf⟩:=h.outside hg hw hf
   obtain ⟨cost,more⟩:=cost
-  rcases cost with ⟨a7,a1⟩|⟨a7,a1⟩;rcases hf with I|I;rcases more (by omega) with F|F;linarith only[h.q.hL,h.q.he.1,h.q.hi,h.bi,h.so,h.cz,un,ut,av,cm,hg,ie,a1,I,F];linarith only[h.q.hL,h.q.hi,h.bi,h.so,h.cz,un,ut,uv,cm,hg,ie,a7,a1,F];rcases more (by omega) with F|F;linarith only[h.q.hL,h.q.he.1,h.q.hi,h.q.ha,h.bi,h.so,h.cz,un,ut,cm,hg,ie,a7,a1,F];linarith only[h.q.hL,h.q.hi,h.bi,h.so,h.cz,un,ut,uv,cm,hg,ie,a7,a1,F];linarith only[h.q.hL,h.q.hi,h.bi,h.so,h.cz,un,ut,uv,cm,ie,gr,her,a7,a1]
+  rcases cost with ⟨a7,a1⟩|⟨a7,a1⟩;rcases hf with I|I;rcases more (by omega) with F|F;linarith only[h.q.hL,h.q.he.1,h.q.hi,h.bi,h.so,h.cz,un,ut,av,cm,hg,ie,a1,I,F];linarith only[h.q.hL,h.q.hi,h.bi,h.so,h.cz,un,ut,uv,cm,hg,ie,a7,a1,F];rcases more (by omega) with F|F;linarith only[h.q.hL,h.q.he.1,h.q.hi,h.q.ha,h.bi,h.so,h.cz,un,ut,cm,hg,ie,a7,a1,F];linarith only[h.q.hL,h.q.hi,h.bi,h.so,h.cz,un,ut,uv,cm,hg,ie,a7,a1,F];linarith only[h.q.hL,h.q.hi,h.bi,h.so,h.cz,un,ut,uv,cm,ie,gr,a9,a7,a1]
  ·intro k r e w a H G c b v i p T u z L xT yT h lev hg ie hk hs hv hL hX cost
   norm_num[ubJ] at lev
   subst H
   obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have rv:2*v≤r:=h.twoV73 hv
+  have rv:2*v<=r:=h.twoV73 hv
   obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
   obtain J|J:=h.step hg
   ·specialize eqn J
@@ -67,7 +67,7 @@ theorem uCDt:Rules53 .f 128 ⟨60000003000,39260529316,-59999997000,13823468743,
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
   have hg:=high.hi
   have ie:=high.src
-  have hw:r+1≤w:=high.hw
+  have hw:r+1<=w:=high.hw
   obtain ⟨lm,la,lb⟩:=h.peak high
   obtain ⟨rest,hb2,hb3,one,se⟩:=cost
   rcases h.bucket hg with J|⟨J,a5⟩|⟨J,a5⟩|⟨J,a5⟩

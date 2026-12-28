@@ -13,7 +13,7 @@ local notation "E" => FractionRing K[X]
 local notation "EL" => FractionRing L[X]
 local notation "ext" => extend (algebraMap K L)
 local notation "ι" => algebraMap L[X] EL
-local notation (priority := high) "X" => Polynomial.X
+local notation (priority:=high) "X" => Polynomial.X
 private theorem nz (f:K[X]) (h:f≠0):planeMap f≠0:=
  (_root_.map_ne_zero_iff _ (IsFractionRing.injective K[X] E)).mpr h
 namespace NativeAlphaData
@@ -22,10 +22,10 @@ variable {A:NativeAlphaData s p q R T}
 variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
 noncomputable def terminalY (A:NativeAlphaData s p q R T)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q):E:=
- planeMap (alphaY (C A.eta) B.num B.den)
+ planeMap (k3t (C A.eta) B.num B.den)
 theorem ulL (A:NativeAlphaData s p q R T)
-  (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q):
-  A.terminalY B≠0:=nz _ (uic (c:=C A.eta) B.coprime).ne_zero
+ (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q):
+ A.terminalY B≠0:=nz _ (uic (c:=C A.eta) B.coprime).ne_zero
 noncomputable def TerminalData.fourthErrA (data:TerminalData A B r):E:=
  (planeMap B.den*((planeMap (C A.gamma))^2*planeMap (D.gj 2)))*
   (A.terminalZ B)^2*data.S^2/(A.terminalV B)

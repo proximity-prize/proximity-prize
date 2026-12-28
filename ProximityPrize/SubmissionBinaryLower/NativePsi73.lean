@@ -16,40 +16,40 @@ include N
 theorem uBaB
   (src:∀ v:E,∃ a b:E,v=a^2+φ X*b^2)
   (ip:Place E) (infty:∀ a:F[X],ip.ord (φ a) = -(a.natDegree:ℤ))
-  (fp:F → Place E)
+  (fp:F->Place E)
   (place:∀ (x:F) (a:F[X]),(fp x).ord (φ a)=(a.rootMultiplicity x:ℤ))
   (J e:F[X]) (hJ:φ J≠0) (he:φ e≠0) (ha:(J*e).derivative≠0)
-  (cop:∀ x:F,(fp x).ord (φ J)=1 → (fp x).ord (φ e)=0)
+  (cop:∀ x:F,(fp x).ord (φ J)=1->(fp x).ord (φ e)=0)
   (f:E) (fn:f≠0) (fd:d.d1 f≠0)
-  (H Z Y:ℤ) (hh:0<H) (hz:Z=H*(e.natDegree:ℤ)) (hy:0≤Y)
-  (cap:∀ i:ℕ,4*H*((e*hasseDeriv i J+J*hasseDeriv i e).natDegree:ℤ)≤8*Z+Y) :
-  ∃ (k:Branch) (w:E),w≠0 ∧ (k=.d → ∃ y:Coeff E, f=(φ J/φ e)*g y (φ J/φ e) ∧ detector y (φ J/φ e)=0 ∧ determinant y (φ J/φ e)≠0) ∧
-   -(H*ip.ord w)≤Price k Z Y ∧
-   (∀ x:F,k=.d → ((fp x).ord w+2*((fp x).ord f-(fp x).ord (φ J)+(fp x).ord (φ e)))%8=0) ∧
+  (H Z Y:ℤ) (hh:0<H) (hz:Z=H*(e.natDegree:ℤ)) (hy:0<=Y)
+  (cap:∀ i:ℕ,4*H*((e*hasseDeriv i J+J*hasseDeriv i e).natDegree:ℤ)<=8*Z+Y) :
+  ∃ (k:Branch) (w:E),w≠0/\(k=.d-> ∃ y:Coeff E,f=(φ J/φ e)*g y (φ J/φ e)/\detector y (φ J/φ e)=0/\determinant y (φ J/φ e)≠0)/\
+   -(H*ip.ord w)<=kp6 k Z Y/\
+   (∀ x:F,k=.d->((fp x).ord w+2*((fp x).ord f-(fp x).ord (φ J)+(fp x).ord (φ e)))%8=0)/\
    ∀ x:F,Local k ((fp x).ord (φ J)) ((fp x).ord f) ((fp x).ord (f+1))
-    ((fp x).ord (d.d1 f/f)) ((fp x).ord w)∧(1≤(fp x).ord (φ e) → 0≤(fp x).ord w):=by
+    ((fp x).ord (d.d1 f/f)) ((fp x).ord w)/\(1<=(fp x).ord (φ e)->0<=(fp x).ord w):=by
  let u:=φ J/φ e
  let A:=φ ((J*e).derivative)
- have hn:A≠0 :=
+ have hn:A≠0:=
   (_root_.map_ne_zero_iff (algebraMap F[X] E) (IsFractionRing.injective F[X] E)).mpr ha
  have un:u≠0:=div_ne_zero hJ he
  obtain ⟨du,ns⟩:=N.u8P J e he ha
- obtain ⟨s,hs⟩:=uBCc src ns f
+ obtain ⟨s,hs⟩:=kpj src ns f
  change f=u*g s u at hs
  subst f
- have hg:g s u≠0:=by intro h; apply fn; rw[h,mul_zero]
+ have hg:g s u≠0:=by intro h;apply fn;rw[h,mul_zero]
  let P:=(8*Z+Y)/(4*H)
- have hp:2*(e.natDegree:ℤ)≤P:=by
+ have hp:2*(e.natDegree:ℤ)<=P:=by
   apply (Int.le_ediv_iff_mul_le (by omega:0<4*H)).mpr
   rw[hz]
   linarith
- have cap' (i:ℕ):((e*hasseDeriv i J+J*hasseDeriv i e).natDegree:ℤ)≤P:=by
+ have cap' (i:ℕ):((e*hasseDeriv i J+J*hasseDeriv i e).natDegree:ℤ)<=P:=by
   apply (Int.le_ediv_iff_mul_le (by omega:0<4*H)).mpr
   rw[mul_comm]
   exact cap i
- have cost:P*(4*H)≤8*Z+Y :=
+ have cost:P*(4*H)<=8*Z+Y:=
   (Int.le_ediv_iff_mul_le (by omega:0<4*H)).mp (le_refl P)
- obtain ⟨highE,highD⟩:=N.uAzY ip src infty s J e he hg P hp cap'
+ obtain ⟨a7,highD⟩:=N.uAzY ip src infty s J e he hg P hp cap'
  have localcap (x:F):=N.uye (fp x) src x (place x) s J e hJ he hn hg
  by_cases ee:detector s u=0
  ·by_cases dd:determinant s u=0
@@ -57,7 +57,7 @@ theorem uBaB
     have h:=p.mul (one_ne_zero:(1:E)≠0) one_ne_zero
     rw[mul_one] at h
     omega
-   refine ⟨.z,1,one_ne_zero,(fun h=>by cases h),by rw[hperm,mul_zero,neg_zero]; exact le_refl _,(fun _ h=>by cases h),?_⟩
+   refine ⟨.z,1,one_ne_zero,(fun h=>by cases h),by rw[hperm,mul_zero,neg_zero];exact le_refl _,(fun _ h=>by cases h),?_⟩
    intro x
    refine ⟨?_,fun _ => le_of_eq (hperm _).symm⟩
    refine ⟨hperm _,?_⟩
@@ -75,22 +75,22 @@ theorem uBaB
   ·let w:=A^4*determinant s u/(g s u)^2
    have wn:w≠0:=div_ne_zero (mul_ne_zero (pow_ne_zero 4 hn) dd) (pow_ne_zero 2 hg)
    refine ⟨.d,w,wn,(fun _=>⟨s,rfl,ee,dd⟩),?_,?_,?_⟩
-   ·have hd : -(4*P) ≤ ip.ord w:=highD.resolve_left wn
-    change -(H*ip.ord w)≤8*Z+Y
+   ·have hd : -(4*P)<=ip.ord w:=highD.resolve_left wn
+    change -(H*ip.ord w)<=8*Z+Y
     linarith only[mul_le_mul_of_nonneg_left hd hh.le,cost]
    ·intro x _
     classical
     have sq:(fp x).ord A%2=0:=by
      by_contra nz
-     have xt:φ (X-C x)≠0 :=
+     have xt:φ (X-C x)≠0:=
       (_root_.map_ne_zero_iff (algebraMap F[X] E) (IsFractionRing.injective F[X] E)).mpr (X_sub_C_ne_zero _)
      have xv:(fp x).ord (φ (X-C x))=1:=by rw[place,rootMultiplicity_X_sub_C];simp
-     have nz':= ((fp x).uAjA d (N.ulb src x) xt xv hn (by omega)).1
+     have nz':=((fp x).uAjA d (N.ulb src x) xt xv hn (by omega)).1
      have hh:A=d.d1 (φ (J*e)):=by rw[N.map1,hasseDeriv_one]
      rw[hh,d.uAWw (N.u9J src)] at nz'
      contradiction
-    obtain ⟨z,hz'⟩:=uAEi s u ns ee
-    have zn:z≠0:=by intro h; rw[hz',h,zero_pow (by decide:8≠0)] at dd; contradiction
+    obtain ⟨z,hz'⟩:=kpa s u ns ee
+    have zn:z≠0:=by intro h;rw[hz',h,zero_pow (by decide:8≠0)] at dd;contradiction
     have ur:(fp x).ord u=(fp x).ord (φ J)-(fp x).ord (φ e):=(fp x).div hJ he
     unfold w
     rw[(fp x).mul un hg,(fp x).div (mul_ne_zero (pow_ne_zero 4 hn) dd) (pow_ne_zero 2 hg),
@@ -99,9 +99,9 @@ theorem uBaB
    intro x
    obtain ⟨_,low,_,pole,reg,_,unit⟩:=localcap x
    refine ⟨?_,fun h => (pole h).2.resolve_left wn⟩
-   have ld : -3≤(fp x).ord w:=low.resolve_left wn
-   obtain ⟨z,hz'⟩:=uAEi s u ns ee
-   have zn:z≠0:=by intro h; rw[hz',h,zero_pow (by decide:8≠0)] at dd; contradiction
+   have ld : -3<=(fp x).ord w:=low.resolve_left wn
+   obtain ⟨z,hz'⟩:=kpa s u ns ee
+   have zn:z≠0:=by intro h;rw[hz',h,zero_pow (by decide:8≠0)] at dd;contradiction
    have even:(fp x).ord w % 2=0:=by
     unfold w
     rw[(fp x).div (mul_ne_zero (pow_ne_zero 4 hn) dd) (pow_ne_zero 2 hg),
@@ -110,13 +110,13 @@ theorem uBaB
    refine ⟨by omega,fun hm hb => (reg hm hb).2.resolve_left wn,?_⟩
    intro hm
    obtain ⟨au,us,_⟩:=unit hm (cop x hm)
-   obtain ⟨u0,u1,_,u3⟩:=uAtQ (fp x) s u ns un hn us au hg ee dd ld
+   obtain ⟨u0,u1,_,u3⟩:=kpk (fp x) s u ns un hn us au hg ee dd ld
    exact ⟨u0,u1,u3⟩
  ·let w:=A^8*detector s u/(g s u)^2
   have wn:w≠0:=div_ne_zero (mul_ne_zero (pow_ne_zero 8 hn) ee) (pow_ne_zero 2 hg)
   refine ⟨.e,w,wn,(fun h=>by cases h),?_,(fun _ h=>by cases h),?_⟩
-  ·have he' : -(8*P) ≤ ip.ord w:=highE.resolve_left wn
-   change -(H*ip.ord w)≤16*Z+2*Y
+  ·have he' : -(8*P)<=ip.ord w:=a7.resolve_left wn
+   change -(H*ip.ord w)<=16*Z+2*Y
    linarith only[mul_le_mul_of_nonneg_left he' hh.le,cost]
   intro x
   obtain ⟨low,_,mult,pole,reg,reg2,unit⟩:=localcap x
@@ -125,9 +125,9 @@ theorem uBaB
    fun hm hb => (reg hm hb).1.resolve_left wn,fun hm hb hv => (reg2 hm hb hv).resolve_left wn,?_⟩
   intro hm
   obtain ⟨au,us,_⟩:=unit hm (cop x hm)
-  obtain ⟨_,u1,u2,u3⟩:=uAtN (fp x) s u un hn us au hg ee
-  exact ⟨u1,u2,u3,fun hb => (uAVi (fp x) s u un hn us au hg ee hb).1,
-   fun hb => (uAVi (fp x) s u un hn us au hg ee hb).2⟩
+  obtain ⟨_,u1,u2,u3⟩:=kpl (fp x) s u un hn us au hg ee
+  exact ⟨u1,u2,u3,fun hb => (kpe (fp x) s u un hn us au hg ee hb).1,
+   fun hb => (kpe (fp x) s u un hn us au hg ee hb).2⟩
 end Native
 end
 end ProximityPrize.SubmissionBinaryLower.FifthJet
@@ -139,46 +139,45 @@ variable {F:Type*} [Field F]
 local notation "E" => FractionRing F[X]
 local notation "φ" => algebraMap F[X] E
 variable [CharP F 2] [PerfectRing F 2]
-theorem uCZx (J e:F[X]) (hJ:J≠0) (he:e≠0)
+theorem Kee (J e:F[X]) (hJ:J≠0) (he:e≠0)
   (ha:(J*e).derivative≠0)
-  (cop:∀ x:F,(J.rootMultiplicity x:ℤ)=1 → (e.rootMultiplicity x:ℤ)=0)
-  (f:E) (fn:f≠0) (fd:rationalDerivative f≠0)
-  (H Z Y:ℤ) (hh:0<H) (hz:Z=H*(e.natDegree:ℤ)) (hy:0≤Y)
-  (cap:∀ i:ℕ,4*H*((e*hasseDeriv i J+J*hasseDeriv i e).natDegree:ℤ)≤8*Z+Y) :
-  ∃ (k:Branch) (w:E),w≠0∧(k=.d → ∃ y:Coeff E, f=(φ J/φ e)*g y (φ J/φ e) ∧ detector y (φ J/φ e)=0 ∧ determinant y (φ J/φ e)≠0) ∧
-   H*spatialDegree w≤Price k Z Y ∧
-   (∀ x:F,k=.d → (ord x w+2*(ord x f-(J.rootMultiplicity x:ℤ)+(e.rootMultiplicity x:ℤ)))%8=0) ∧
+  (cop:∀ x:F,(J.rootMultiplicity x:ℤ)=1->(e.rootMultiplicity x:ℤ)=0)
+  (f:E) (fn:f≠0) (fd:xmE f≠0)
+  (H Z Y:ℤ) (hh:0<H) (hz:Z=H*(e.natDegree:ℤ)) (hy:0<=Y)
+  (cap:∀ i:ℕ,4*H*((e*hasseDeriv i J+J*hasseDeriv i e).natDegree:ℤ)<=8*Z+Y) :
+  ∃ (k:Branch) (w:E),w≠0/\(k=.d-> ∃ y:Coeff E,f=(φ J/φ e)*g y (φ J/φ e)/\detector y (φ J/φ e)=0/\determinant y (φ J/φ e)≠0)/\
+   H*xdc w<=kp6 k Z Y/\
+   (∀ x:F,k=.d->(ord x w+2*(ord x f-(J.rootMultiplicity x:ℤ)+(e.rootMultiplicity x:ℤ)))%8=0)/\
    ∀ x:F,Local k (J.rootMultiplicity x:ℤ) (ord x f) (ord x (f+1))
-    (ord x (rationalDerivative f/f)) (ord x w)∧(1≤(e.rootMultiplicity x:ℤ) → 0≤ord x w):=by
+    (ord x (xmE f/f)) (ord x w)/\(1<=(e.rootMultiplicity x:ℤ)->0<=ord x w):=by
  obtain ⟨d,N⟩:=us7 F
- have hd:(nativeDerivative F).dx (φ X)=1:=by
-  change rationalDerivative (φ X)=1
+ have hd:(kgR F).dx (φ X)=1:=by
+  change xmE (φ X)=1
   rw[ufU,derivative_X,map_one]
- have heq:d.d1 f=rationalDerivative f :=
-  N.d1_eq ukv (nativeDerivative F) hd f
- have hx:∀ P:F[X],P≠0 → φ P≠0:=fun P hp =>
+ have a8:d.d1 f=xmE f:=
+  N.d1_eq ukv (kgR F) hd f
+ have hx:∀ P:F[X],P≠0-> φ P≠0:=fun P hp =>
   (_root_.map_ne_zero_iff (algebraMap F[X] E) (IsFractionRing.injective F[X] E)).mpr hp
- have ip (a:F[X]):(infinity F).ord (φ a) = -(a.natDegree:ℤ) :=
+ have ip (a:F[X]):(infinity F).ord (φ a) = -(a.natDegree:ℤ):=
   congrArg Neg.neg (spatialDegree_algebraMap a)
- have ep (x:F) (a:F[X]):(finite x).ord (φ a)=(a.rootMultiplicity x:ℤ) :=
+ have ep (x:F) (a:F[X]):(finite x).ord (φ a)=(a.rootMultiplicity x:ℤ):=
   ord_algebraMap x a
- obtain ⟨k,w,wn,rich,deg,div72,localBounds⟩:=N.uBaB ukv
+ obtain ⟨k,w,wn,rich,deg,a7,localBounds⟩:=N.uBaB ukv
   (infinity F) ip finite ep J e (hx J hJ) (hx e he) ha
-  (fun x => by rw[ep,ep]; exact cop x) f fn (by rwa [heq]) H Z Y hh hz hy cap
+  (fun x => by rw[ep,ep];exact cop x) f fn (by rwa [a8]) H Z Y hh hz hy cap
  refine ⟨k,w,wn,rich,?_,?_,?_⟩
- ·change -(H * -spatialDegree w)≤_ at deg
+ ·change -(H * -xdc w)<=_ at deg
   simpa only [mul_neg,neg_neg] using deg
  ·intro x h
-  have dx:=div72 x h
+  have dx:=a7 x h
   rw[ep,ep] at dx
   exact dx
  ·intro x
   have L:=localBounds x
-  rw[ep,heq,ep] at L
+  rw[ep,a8,ep] at L
   exact L
 end
 end ProximityPrize.SubmissionBinaryLower.FifthJet
-
 namespace ProximityPrize.SubmissionBinaryLower.FifthJet
 open Polynomial Trial
 noncomputable section
@@ -196,25 +195,25 @@ theorem uCTY (p:Place E)
   (s:Coeff E) (J e:F[X]) (hJ:φ J≠0) (he:φ e≠0)
   (ha:φ ((J*e).derivative)≠0)
   (du:d.d1 (φ J/φ e)≠0) (ns:∀ z:E,z^2≠φ J/φ e)
-  (hg:g s (φ J/φ e)≠0) (cop:p.ord (φ J)=1 → p.ord (φ e)=0)
+  (hg:g s (φ J/φ e)≠0) (cop:p.ord (φ J)=1->p.ord (φ e)=0)
   (f:E) (fn:f≠0) (fp:f+1≠0) (hf:g s (φ J/φ e)=φ J/φ e/f) :
   let A:=φ ((J*e).derivative)
   let u:=φ J/φ e
   let m:=p.ord (φ J)
-  (m=0 → p.ord (φ e)=0 → p.ord f= -2 → p.lb (psiV s u A) (-4)) ∧
-  ((∃ y:Coeff E, f=u*g y u ∧ detector y u=0 ∧ determinant y u≠0) →
-   m=1 → p.ord f=3 → p.lb (psiV s u A) (-3)):=by
+  (m=0->p.ord (φ e)=0->p.ord f= -2->p.lb (kgS s u A) (-4))/\
+  ((∃ y:Coeff E,f=u*g y u/\detector y u=0/\determinant y u≠0) →
+   m=1->p.ord f=3->p.lb (kgS s u A) (-3)):=by
  dsimp only
  have un:=div_ne_zero hJ he
  have uf:φ J/φ e/g s (φ J/φ e)=f:=by rw[hf];exact div_div_cancel₀ un
  refine And.intro ?_ ?_
  ·intro h0 ez hf0
   classical
-  have xn:φ (X-C x)≠0 :=
+  have xn:φ (X-C x)≠0:=
    (_root_.map_ne_zero_iff (algebraMap F[X] E) (IsFractionRing.injective F[X] E)).mpr (X_sub_C_ne_zero _)
   have xt:p.ord (φ (X-C x))=1:=by
-   rw[place,rootMultiplicity_X_sub_C]; simp
-  have regular (a:F[X]):0≤p.ord (φ a):=by rw[place]; exact Int.natCast_nonneg _
+   rw[place,rootMultiplicity_X_sub_C];simp
+  have regular (a:F[X]):0<=p.ord (φ a):=by rw[place];exact Int.natCast_nonneg _
   have den:p.lb (φ e) 0:=Or.inr (regular _)
   have jd:=p.umY d (N.ulb src x) xn xt (φ J) (Or.inr (regular _))
   have ed:=p.umY d (N.ulb src x) xn xt (φ e) den
@@ -239,7 +238,7 @@ theorem uCTY (p:Place E)
   have hy:g y (φ J/φ e)≠0:=by intro h;apply fn;rw[eq,h,mul_zero]
   have inv:g s (φ J/φ e)*g y (φ J/φ e)=1:=by rw[hf,eq];field_simp
   have go:p.ord (g y (φ J/φ e))=2:=by rw[eq,p.mul un hy,us] at hf3;omega
-  exact uDMI p s y _ d du un us hg hy inv go ns det nn _ (Or.inr av.ge)
+  exact Ke3 p s y _ d du un us hg hy inv go ns det nn _ (Or.inr av.ge)
 end Native
 end
 end ProximityPrize.SubmissionBinaryLower.FifthJet

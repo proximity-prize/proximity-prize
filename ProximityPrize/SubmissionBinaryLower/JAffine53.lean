@@ -11,10 +11,10 @@ noncomputable section
 namespace utN
 variable {F:Type} [Field F] [CharP F 2] {S:Source F} {D:ℕ} {p:F[X]}
 variable {P:ℕ} {h l:F[X]}
-private theorem uCGQ (f:Frame S P D h l p) (e0:S.e.natDegree=0) (miss:p.coeff 3=0) :
-  ∃ q:F[X],q.natDegree≤ p.natDegree ∧
-   (h+q).natDegree=S.J.natDegree∧(l+q^P).natDegree=S.U.natDegree ∧
-   Universal S 1 (h+q)∧Universal S 1 (l+q^P)∧q.coeff 3=0:=by
+private theorem aK (f:Frame S P D h l p) (e0:S.e.natDegree=0) (miss:p.coeff 3=0) :
+  ∃ q:F[X],q.natDegree<=p.natDegree/\
+   (h+q).natDegree=S.J.natDegree/\(l+q^P).natDegree=S.U.natDegree/\
+   Universal S 1 (h+q)/\Universal S 1 (l+q^P)/\q.coeff 3=0:=by
  obtain ⟨z,hz⟩:=natDegree_eq_zero.mp e0
  have zn:z≠0:=by intro hc;apply f.en;rw[←hz,hc,map_zero]
  let q:=C z⁻¹*p
@@ -44,20 +44,20 @@ private theorem uCGQ (f:Frame S P D h l p) (e0:S.e.natDegree=0) (miss:p.coeff 3=
   exact hU
 private theorem four_rank (η:BF64 →+* F) (lo hi:List BF64)
   (a b k m s j:ℕ) (f:Frame S (2^j) D (linear η hi) (linear η lo) p)
-  (e0:S.e.natDegree=0) (dp:p.natDegree≤4) (miss:p.coeff 3=0)
+  (e0:S.e.natDegree=0) (dp:p.natDegree<=4) (miss:p.coeff 3=0)
   (small:2^b*p.natDegree<2^s)
-  (top1:2^a*S.U.natDegree≤2^(k+m)) (top2:2^b*S.J.natDegree≤2^(k+m))
+  (c9:2^a*S.U.natDegree<=2^(k+m)) (cg:2^b*S.J.natDegree<=2^(k+m))
   (dim:m<(a+1)+(b+1))
-  (w:Fin (a+1) ⊕ Fin (b+1) → List BF64)
-  (len:∀ i,s+(w i).length≤j)
+  (w:Fin (a+1) ⊕ Fin (b+1)->List BF64)
+  (len:∀ i,s+(w i).length<=j)
   (inv:∀ i t,dot s (w i) (labels a b lo hi t)=if i=t then 1 else 0) :
   Cut S (2^k):=by
  obtain ⟨z,hz⟩:=natDegree_eq_zero.mp e0
  have zn:z≠0:=by intro hc;apply f.en;rw[←hz,hc,map_zero]
- obtain ⟨q,dq,dv,du,zv,zu,qeq⟩:=uCGQ f e0 miss
+ obtain ⟨q,dq,dv,du,zv,zu,qeq⟩:=aK f e0 miss
  have sq:Sparse q:=by
   intro n pos nc
-  have tn: n≤4:=(le_natDegree_of_ne_zero nc).trans (dq.trans dp)
+  have tn: n<=4:=(le_natDegree_of_ne_zero nc).trans (dq.trans dp)
   interval_cases n
   ·exact ⟨0,rfl⟩
   ·exact ⟨1,rfl⟩
@@ -70,14 +70,14 @@ private theorem four_rank (η:BF64 →+* F) (lo hi:List BF64)
   ·exact ((ueW η lo).add (sq.twist j)).twist _
   ·exact ((ueW η hi).add sq).twist _
  ·rintro (i|i)
-  ·change (u^(2^i.val)).natDegree≤_
+  ·change (u^(2^i.val)).natDegree<=_
    rw[natDegree_pow,show u.natDegree=S.U.natDegree from du]
    exact (Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide:0<(2:ℕ))
-    (show i.val≤ a by omega))).trans top1
-  ·change (v^(2^i.val)).natDegree≤_
+    (show i.val<=a by omega))).trans c9
+  ·change (v^(2^i.val)).natDegree<=_
    rw[natDegree_pow,show v.natDegree=S.J.natDegree from dv]
    exact (Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by decide:0<(2:ℕ))
-    (show i.val≤ b by omega))).trans top2
+    (show i.val<=b by omega))).trans cg
  ·rintro (i|i) R _ _ σ x y nil hJ hU he
   ·rw[orbit,map_pow,show eval₂RingHom σ (x+y) u=0 from zu R σ x y nil hJ hU he,
     zero_pow (by positivity)]
@@ -102,202 +102,202 @@ private theorem four_rank (η:BF64 →+* F) (lo hi:List BF64)
    apply coeff_eq_zero_of_natDegree_lt
    rw[natDegree_pow]
    exact lt_of_le_of_lt (Nat.mul_le_mul (Nat.pow_le_pow_right (by decide:0<(2:ℕ))
-    (show t.val≤ b by omega)) dq) (small.trans_le (Nat.pow_le_pow_right (by decide) low))
+    (show t.val<=b by omega)) dq) (small.trans_le (Nat.pow_le_pow_right (by decide) low))
  ·simpa only [Fintype.card_sum,Fintype.card_fin] using dim
 section
 local notation "Ix" => Fin 4 ⊕ Fin 2
-private def u6l:Ix→List BF64:=
- Sum.elim ![[elt 4484140512773743042,elt 11019003446314711748,elt 11474893901739417222,elt 4592802528464326532,elt 575297296041717465,elt 11606435768587179088],[elt 5069854550960801788,elt 11056395828453456971,elt 6978550393047929951,elt 15083485153424511890,elt 5596783225622312916,elt 17130020895964281855],[elt 17013172287378878214,elt 8726590913316251093,elt 8899563601372593233,elt 4422803707134437194,elt 4919705436184828084,elt 12660926662767464806],[elt 7960768121735471064,elt 9174373127164473427,elt 11698955081846743912,elt 16830891607133168172,elt 8098643594530148623,elt 5822805944840499147]]
-  ![[elt 11370794385020507288,elt 5848357017437396254,elt 7120604203648230154,elt 10699246508499918709,elt 15703462115485534240,elt 16083429801790702976],[elt 5823865400678720030,elt 17309659548417394329,elt 14508690096152417533,elt 15773013628286015220,elt 15890901953865735832,elt 11808140000249725071]]
-private def uBfq:List BF64:=[elt 15106501456131604877,elt 16495366075478174036,elt 6968005807143142718,elt 6599959795977431681,elt 6318006798845402184,elt 9920348466408400594,elt 12386826283731707369,elt 2627256842609167987,elt 16505615542411941983]
-private theorem uAAE:labels 3 1 low7 high7 (Sum.inl 0)=uBfq:=by decide +kernel
-private def uBfr:List BF64:=[0,elt 9158326827523393227,elt 6482736654892209697,elt 15876300802673912100,elt 13381561737605908189,elt 16992344487832168176,elt 9497451841950448962,elt 13830569347276752923,elt 2927571725181025902,elt 6465835359994121592]
-private theorem uAAF:labels 3 1 low7 high7 (Sum.inl 1)=uBfr:=by decide +kernel
-private def uBfs:List BF64:=[0,0,elt 13853645106257191410,elt 17908870440224204909,elt 2969542794763813517,elt 11875116620339056907,elt 789391445589156737,elt 15286385353061923909,elt 13060815038639359912,elt 7752938063327597967,elt 16851890254278694235]
-private theorem uAAG:labels 3 1 low7 high7 (Sum.inl 2)=uBfs:=by decide +kernel
-private def uBft:List BF64:=[0,0,0,elt 8090118790907838002,elt 4959244458758202839,elt 8853641157121574737,elt 12242529151800618435,elt 1728827783438920413,elt 4512669367666593824,elt 13240499667915595434,elt 14980625566574664329,elt 6907510793186970840]
-private theorem uAAH:labels 3 1 low7 high7 (Sum.inl 3)=uBft:=by decide +kernel
-private def uBfu:List BF64:=[elt 7749400760350612682,elt 1996493105157908309,elt 17414174628332667191,elt 3175425424908977877,elt 15607252919758498888,elt 1556635814323292854,elt 14975067897373785197,elt 14708047315811519506,elt 42203700401925416,elt 11358436996113392820,elt 17277542053276244951,elt 1584895018686421264,elt 1]
-private theorem uAAI:labels 3 1 low7 high7 (Sum.inr 0)=uBfu:=by decide +kernel
-private def uBfv:List BF64:=[0,elt 10350846048616532803,elt 6408802207450598605,elt 1394355242559128147,elt 3108625154537852106,elt 4073375863315135197,elt 6610380169721169096,elt 7445710693482303179,elt 7143937695300394226,elt 4990726079222186732,elt 11060270376076309754,elt 1950452029663107071,elt 840203972272512263,elt 1]
-private theorem uAAJ:labels 3 1 low7 high7 (Sum.inr 1)=uBfv:=by decide +kernel
-private theorem uDIZ:∀ t:Ix,dot 3 (u6l (Sum.inl 0)) (labels 3 1 low7 high7 t)=
+private def aH:Ix->List BF64:=
+ Sum.elim ![[elt 0x3e3ade09d2d121c2,elt 0x98eb5d40d464bac4,elt 0x9f3f033500795e86,elt 0x3fbce990e0a1cf84,elt 0x7fbddd7bacf2ed9,elt 0xa11257d68706d450],[elt 0x465bbdda54ea87fc,elt 0x9970356d3b143c4b,elt 0x60d8ca9bc8c8d45f,elt 0xd1534dd4d0bf1392,elt 0x4dabc4b0d01537d4,elt 0xedba0f3f02f83bff],[elt 0xec1aee0e43bcef06,elt 0x791b1433405de5d5,elt 0x7b8199f18bcf3c51,elt 0x3d60f489e307674a,elt 0x44464e074b5ad8b4,elt 0xafb4a5b82586d166],[elt 0x6e7a546dc34bdfd8,elt 0x7f51ebc051873053,elt 0xa25b09a9c8b9e368,elt 0xe99356be2846a22c,elt 0x70642970d676510f,elt 0x50cec32802402fcb]]
+  ![[elt 0x9dcd2d3f85275498,elt 0x512989b8b004dd1e,elt 0x62d177cbf09b230a,elt 0x947b5c032f79df75,elt 0xd9ede797f151c820,elt 0xdf33d230e9aa8580],[elt 0x50d286b9cb24a21e,elt 0xf03843a6165e0699,elt 0xc95938c5a96494fd,elt 0xdae500536f6216f4,elt 0xdc87d32228ba5e98,elt 0xa3def0c49cf7408f]]
+private def aL:List BF64:=[elt 0xd1a5130963a5418d,elt 0xe4eb500ca8e7e954,elt 0x60b3545d0fa0453e,elt 0x5b97c47763182a81,elt 0x57ae11b595aedc48,elt 0x89ac285eb45d26d2,elt 0xabe6d8e0784ce5e9,elt 0x2475e42db56f0e73,elt 0xe50fb9e2a4a1585f]
+private theorem a7:labels 3 1 low7 high7 (Sum.inl 0)=aL:=by decide +kernel
+private def aM:List BF64:=[0,elt 0x7f18e9ba0b7646cb,elt 0x59f74ea3ff411621,elt 0xdc53f376baa0a924,elt 0xb9b4db8075f586dd,elt 0xebd0ef484a4da6f0,elt 0x83cdba216ed5fd42,elt 0xbff00d8b39d6481b,elt 0x28a0d2f91de47e6e,elt 0x59bb4300a09c0d78]
+private theorem a8:labels 3 1 low7 high7 (Sum.inl 1)=aM:=by decide +kernel
+private def aN:List BF64:=[0,0,elt 0xc04208d30ac9e1f2,elt 0xf88916c7b60ea86d,elt 0x2935ef704337c28d,elt 0xa4cce3a62da5910b,elt 0xaf47b565f12e381,elt 0xd424267ce4fd7c45,elt 0xb5415614172dc7a8,elt 0x6b97f8177e3f158f,elt 0xe9ddf0e6b026155b]
+private theorem a9:labels 3 1 low7 high7 (Sum.inl 2)=aN:=by decide +kernel
+private def aO:List BF64:=[0,0,0,elt 0x7045e02d52c63e32,elt 0x44d2c68f5e9b65d7,elt 0x7ade73b94b028751,elt 0xa9e633665d70adc3,elt 0x17fe07b595b3eadd,elt 0x3ea038e1788dd020,elt 0xb7bfb44bfac95eaa,elt 0xcfe5df9500d15a89,elt 0x5fdc687806160cd8]
+private theorem ab:labels 3 1 low7 high7 (Sum.inl 3)=aO:=by decide +kernel
+private def aP:List BF64:=[elt 0x6b8b66eef6d71cca,elt 0x1bb4f7e6b9742755,elt 0xf1ab938f6a638137,elt 0x2c1160998e7186d5,elt 0xd89819d6f9e22c48,elt 0x159a480695640ab6,elt 0xcfd220e94e51fc6d,elt 0xcc1d7b1b6e954c12,elt 0x95f00abaa9ed28,elt 0x9da14644b4fe64b4,elt 0xefc628f505675bd7,elt 0x15fead9f53171910,elt 1]
+private theorem ai:labels 3 1 low7 high7 (Sum.inr 0)=aP:=by decide +kernel
+private def aQ:List BF64:=[0,elt 0x8fa597a3dc8b4b43,elt 0x58f0a3a702d50ccd,elt 0x1359beb49b70c253,elt 0x2b240e1b9c128cca,elt 0x388789c4198c7add,elt 0x5bbcc9bdb68444c8,elt 0x67547a6d39570ecb,elt 0x63245d7bd1e71cf2,elt 0x45429eed535102ec,elt 0x997df94ea5cdf4fa,elt 0x1b1165c97b8257ff,elt 0xba9010faa2cdd07,elt 1]
+private theorem aj:labels 3 1 low7 high7 (Sum.inr 1)=aQ:=by decide +kernel
+private theorem aR:∀ t:Ix,dot 3 (aH (Sum.inl 0)) (labels 3 1 low7 high7 t)=
   if (Sum.inl 0)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw[uAAE];decide +kernel
- ·erw[uAAF];decide +kernel
- ·erw[uAAG];decide +kernel
- ·erw[uAAH];decide +kernel
- ·erw[uAAI];decide +kernel
- ·erw[uAAJ];decide +kernel
-private theorem uDIa:∀ t:Ix,dot 3 (u6l (Sum.inl 1)) (labels 3 1 low7 high7 t)=
+ ·erw[a7];decide +kernel
+ ·erw[a8];decide +kernel
+ ·erw[a9];decide +kernel
+ ·erw[ab];decide +kernel
+ ·erw[ai];decide +kernel
+ ·erw[aj];decide +kernel
+private theorem aS:∀ t:Ix,dot 3 (aH (Sum.inl 1)) (labels 3 1 low7 high7 t)=
   if (Sum.inl 1)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw[uAAE];decide +kernel
- ·erw[uAAF];decide +kernel
- ·erw[uAAG];decide +kernel
- ·erw[uAAH];decide +kernel
- ·erw[uAAI];decide +kernel
- ·erw[uAAJ];decide +kernel
-private theorem uDIb:∀ t:Ix,dot 3 (u6l (Sum.inl 2)) (labels 3 1 low7 high7 t)=
+ ·erw[a7];decide +kernel
+ ·erw[a8];decide +kernel
+ ·erw[a9];decide +kernel
+ ·erw[ab];decide +kernel
+ ·erw[ai];decide +kernel
+ ·erw[aj];decide +kernel
+private theorem aT:∀ t:Ix,dot 3 (aH (Sum.inl 2)) (labels 3 1 low7 high7 t)=
   if (Sum.inl 2)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw[uAAE];decide +kernel
- ·erw[uAAF];decide +kernel
- ·erw[uAAG];decide +kernel
- ·erw[uAAH];decide +kernel
- ·erw[uAAI];decide +kernel
- ·erw[uAAJ];decide +kernel
-private theorem uDIc:∀ t:Ix,dot 3 (u6l (Sum.inl 3)) (labels 3 1 low7 high7 t)=
+ ·erw[a7];decide +kernel
+ ·erw[a8];decide +kernel
+ ·erw[a9];decide +kernel
+ ·erw[ab];decide +kernel
+ ·erw[ai];decide +kernel
+ ·erw[aj];decide +kernel
+private theorem aU:∀ t:Ix,dot 3 (aH (Sum.inl 3)) (labels 3 1 low7 high7 t)=
   if (Sum.inl 3)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw[uAAE];decide +kernel
- ·erw[uAAF];decide +kernel
- ·erw[uAAG];decide +kernel
- ·erw[uAAH];decide +kernel
- ·erw[uAAI];decide +kernel
- ·erw[uAAJ];decide +kernel
-private theorem uDId:∀ t:Ix,dot 3 (u6l (Sum.inr 0)) (labels 3 1 low7 high7 t)=
+ ·erw[a7];decide +kernel
+ ·erw[a8];decide +kernel
+ ·erw[a9];decide +kernel
+ ·erw[ab];decide +kernel
+ ·erw[ai];decide +kernel
+ ·erw[aj];decide +kernel
+private theorem aV:∀ t:Ix,dot 3 (aH (Sum.inr 0)) (labels 3 1 low7 high7 t)=
   if (Sum.inr 0)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw[uAAE];decide +kernel
- ·erw[uAAF];decide +kernel
- ·erw[uAAG];decide +kernel
- ·erw[uAAH];decide +kernel
- ·erw[uAAI];decide +kernel
- ·erw[uAAJ];decide +kernel
-private theorem uDIe:∀ t:Ix,dot 3 (u6l (Sum.inr 1)) (labels 3 1 low7 high7 t)=
+ ·erw[a7];decide +kernel
+ ·erw[a8];decide +kernel
+ ·erw[a9];decide +kernel
+ ·erw[ab];decide +kernel
+ ·erw[ai];decide +kernel
+ ·erw[aj];decide +kernel
+private theorem aW:∀ t:Ix,dot 3 (aH (Sum.inr 1)) (labels 3 1 low7 high7 t)=
   if (Sum.inr 1)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw[uAAE];decide +kernel
- ·erw[uAAF];decide +kernel
- ·erw[uAAG];decide +kernel
- ·erw[uAAH];decide +kernel
- ·erw[uAAI];decide +kernel
- ·erw[uAAJ];decide +kernel
+ ·erw[a7];decide +kernel
+ ·erw[a8];decide +kernel
+ ·erw[a9];decide +kernel
+ ·erw[ab];decide +kernel
+ ·erw[ai];decide +kernel
+ ·erw[aj];decide +kernel
 theorem rank72 (η:BF64 →+* F)
   (f:Frame S 512 4096 (linear η high7) (linear η low7) p)
-  (e0:S.e.natDegree=0) (dp:p.natDegree≤2):Cut S 256:=by
+  (e0:S.e.natDegree=0) (dp:p.natDegree<=2):Cut S 256:=by
  have t:S.U.natDegree=max (512*S.e.natDegree+256) (512*p.natDegree):=f.top
  have d:=f.jd
  apply u1d η low7 high7 3 1 8 5 3 9 f e0 (by omega)
-  (by omega) (by omega) (by omega) (by decide) u6l
+  (by omega) (by omega) (by omega) (by decide) aH
  ·rintro (i|i)<;>fin_cases i<;>decide
  rintro (i|i)<;>fin_cases i
- ·exact uDIZ
- ·exact uDIa
- ·exact uDIb
- ·exact uDIc
- ·exact uDId
- ·exact uDIe
+ ·exact aR
+ ·exact aS
+ ·exact aT
+ ·exact aU
+ ·exact aV
+ ·exact aW
 end
 section
 local notation "Ix" => Fin 3 ⊕ Fin 3
-private def uvg:Ix→List BF64:=
- Sum.elim ![[elt 5849802263833343786,elt 10241051082440116603,elt 9899571926773678717,elt 13290598168398527740,elt 12580852015109899118,elt 12070598949330898570],[elt 10090373176841441181,elt 12629510820501886547,elt 1617146457627576470,elt 2486309902922901480,elt 11273724950238368241,elt 11383021428616747799],[elt 10717902161105147872,elt 16450148077573577333,elt 2035396617818921125,elt 302741795305337271,elt 666531194222047216,elt 4975700188900284683]]
-  ![[elt 13749650252719763435,elt 3082056269119695510,elt 15340129586819007308,elt 8091957543789279813,elt 8514302848195630614,elt 12081599063993206861],[elt 10307542972758182643,elt 15496651978797845121,elt 9141247024110447899,elt 10805731811449683198,elt 15228234944993218053,elt 1830767709786688498],[elt 17060135437099250691,elt 8546171806301071673,elt 12994416035417290752,elt 5349720407943126107,elt 12864929311080528048,elt 4504380010288028271]]
-private def uAa1:List BF64:=[elt 15106501456131604877,elt 16495366075478174036,elt 6968005807143142718,elt 6599959795977431681,elt 6318006798845402184,elt 9920348466408400594,elt 12386826283731707369,elt 2627256842609167987,elt 16505615542411941983,elt 2605943247650469149]
+private def uvg:Ix->List BF64:=
+ Sum.elim ![[elt 0x512eac2a560ff72a,elt 0x8e1f85b33779097b,elt 0x896258379bc6427d,elt 0xb871b09e17d9fcfc,elt 0xae982a406462036e,elt 0xa78361caa9124e8a],[elt 0x8c0834f178c38f9d,elt 0xaf45092d5ef79653,elt 0x167142229cac4896,elt 0x228125af054167e8,elt 0x9c74511c8a6a91f1,elt 0x9df89dadf35c5b17],[elt 0x94bda33aca1057e0,elt 0xe44aaa851a591a75,elt 0x1c3f2e709e20d8a5,elt 0x4338e0f0fd6b1b7,elt 0x93ffe96f7526ff0,elt 0x450d3cf59c3ed90b]]
+  ![[elt 0xbed0920e5b38afeb,elt 0x2ac5a9d8eaa52a96,elt 0xd4e316956ece834c,elt 0x704c6883571a3a45,elt 0x7628e15468cc1616,elt 0xa7aa76567001c84d],[elt 0x8f0bbfb8d6534af3,elt 0xd70f2adeb4198a81,elt 0x7edc3bbc6c332d1b,elt 0x95f5abd4cf98bcfe,elt 0xd3558efff482ce05,elt 0x1968318840174bf2],[elt 0xecc1c6caa45ab403,elt 0x769a19fa7008a939,elt 0xb45570896eaff800,elt 0x4a3e065df31b9c5b,elt 0xb289690c0f7738b0,elt 0x3e82c5c10e969a6f]]
+private def uAa1:List BF64:=[elt 0xd1a5130963a5418d,elt 0xe4eb500ca8e7e954,elt 0x60b3545d0fa0453e,elt 0x5b97c47763182a81,elt 0x57ae11b595aedc48,elt 0x89ac285eb45d26d2,elt 0xabe6d8e0784ce5e9,elt 0x2475e42db56f0e73,elt 0xe50fb9e2a4a1585f,elt 0x242a2b93ad08b51d]
 private theorem uxy:labels 2 2 low8 high8 (Sum.inl 0)=uAa1:=by decide +kernel
-private def uAa2:List BF64:=[0,elt 9158326827523393227,elt 6482736654892209697,elt 15876300802673912100,elt 13381561737605908189,elt 16992344487832168176,elt 9497451841950448962,elt 13830569347276752923,elt 2927571725181025902,elt 6465835359994121592,elt 3017810787958839846]
+private def uAa2:List BF64:=[0,elt 0x7f18e9ba0b7646cb,elt 0x59f74ea3ff411621,elt 0xdc53f376baa0a924,elt 0xb9b4db8075f586dd,elt 0xebd0ef484a4da6f0,elt 0x83cdba216ed5fd42,elt 0xbff00d8b39d6481b,elt 0x28a0d2f91de47e6e,elt 0x59bb4300a09c0d78,elt 0x29e16aec2fa0da26]
 private theorem uxz:labels 2 2 low8 high8 (Sum.inl 1)=uAa2:=by decide +kernel
-private def uAa3:List BF64:=[0,0,elt 13853645106257191410,elt 17908870440224204909,elt 2969542794763813517,elt 11875116620339056907,elt 789391445589156737,elt 15286385353061923909,elt 13060815038639359912,elt 7752938063327597967,elt 16851890254278694235,elt 7964994287021530980]
+private def uAa3:List BF64:=[0,0,elt 0xc04208d30ac9e1f2,elt 0xf88916c7b60ea86d,elt 0x2935ef704337c28d,elt 0xa4cce3a62da5910b,elt 0xaf47b565f12e381,elt 0xd424267ce4fd7c45,elt 0xb5415614172dc7a8,elt 0x6b97f8177e3f158f,elt 0xe9ddf0e6b026155b,elt 0x6e89581a8bef1f64]
 private theorem ux1:labels 2 2 low8 high8 (Sum.inl 2)=uAa3:=by decide +kernel
-private def uAa4:List BF64:=[elt 1462363865569063631,elt 13441323501902239633,elt 2322049297448366215,elt 7356811269969866638,elt 495541006127658561,elt 7549703835726118081,elt 7048459002220392391,elt 17888673349677367955,elt 7210186885956321138,elt 6279147176467313812,elt 18061388202325500989,elt 1]
+private def uAa4:List BF64:=[elt 0x144b5c30139c72cf,elt 0xba892c8281fe1791,elt 0x20399388855af087,elt 0x6618a4df3a24ef8e,elt 0x6e083eb69e0f641,elt 0x68c5efa377dbfcc1,elt 0x61d1281e41402fc7,elt 0xf84155a21e844293,elt 0x640fbac5859b3f72,elt 0x57240316b1bb3494,elt 0xfaa6f0e06e0ae43d,elt 1]
 private theorem ux2:labels 2 2 low8 high8 (Sum.inr 0)=uAa4:=by decide +kernel
-private def uBf8:List BF64:=[0,elt 1996493105157908309,elt 17414174628332667191,elt 3175425424908977877,elt 15607252919758498888,elt 1556635814323292854,elt 14975067897373785197,elt 14708047315811519506,elt 42203700401925416,elt 11358436996113392820,elt 17277542053276244951,elt 1584895018686421264,elt 1]
-private theorem uAAK:labels 2 2 low8 high8 (Sum.inr 1)=uBf8:=by decide +kernel
-private def uBf9:List BF64:=[0,0,elt 6408802207450598605,elt 1394355242559128147,elt 3108625154537852106,elt 4073375863315135197,elt 6610380169721169096,elt 7445710693482303179,elt 7143937695300394226,elt 4990726079222186732,elt 11060270376076309754,elt 1950452029663107071,elt 840203972272512263,elt 1]
-private theorem uAAL:labels 2 2 low8 high8 (Sum.inr 2)=uBf9:=by decide +kernel
-private theorem uDIk:∀ t:Ix,dot 4 (uvg (Sum.inl 0)) (labels 2 2 low8 high8 t)=
+private def aX:List BF64:=[0,elt 0x1bb4f7e6b9742755,elt 0xf1ab938f6a638137,elt 0x2c1160998e7186d5,elt 0xd89819d6f9e22c48,elt 0x159a480695640ab6,elt 0xcfd220e94e51fc6d,elt 0xcc1d7b1b6e954c12,elt 0x95f00abaa9ed28,elt 0x9da14644b4fe64b4,elt 0xefc628f505675bd7,elt 0x15fead9f53171910,elt 1]
+private theorem ak:labels 2 2 low8 high8 (Sum.inr 1)=aX:=by decide +kernel
+private def aY:List BF64:=[0,0,elt 0x58f0a3a702d50ccd,elt 0x1359beb49b70c253,elt 0x2b240e1b9c128cca,elt 0x388789c4198c7add,elt 0x5bbcc9bdb68444c8,elt 0x67547a6d39570ecb,elt 0x63245d7bd1e71cf2,elt 0x45429eed535102ec,elt 0x997df94ea5cdf4fa,elt 0x1b1165c97b8257ff,elt 0xba9010faa2cdd07,elt 1]
+private theorem al:labels 2 2 low8 high8 (Sum.inr 2)=aY:=by decide +kernel
+private theorem aZ:∀ t:Ix,dot 4 (uvg (Sum.inl 0)) (labels 2 2 low8 high8 t)=
   if (Sum.inl 0)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
  ·erw[uxy];decide +kernel
  ·erw[uxz];decide +kernel
  ·erw[ux1];decide +kernel
  ·erw[ux2];decide +kernel
- ·erw[uAAK];decide +kernel
- ·erw[uAAL];decide +kernel
-private theorem uDIl:∀ t:Ix,dot 4 (uvg (Sum.inl 1)) (labels 2 2 low8 high8 t)=
+ ·erw[ak];decide +kernel
+ ·erw[al];decide +kernel
+private theorem a_:∀ t:Ix,dot 4 (uvg (Sum.inl 1)) (labels 2 2 low8 high8 t)=
   if (Sum.inl 1)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
  ·erw[uxy];decide +kernel
  ·erw[uxz];decide +kernel
  ·erw[ux1];decide +kernel
  ·erw[ux2];decide +kernel
- ·erw[uAAK];decide +kernel
- ·erw[uAAL];decide +kernel
-private theorem uDIm:∀ t:Ix,dot 4 (uvg (Sum.inl 2)) (labels 2 2 low8 high8 t)=
+ ·erw[ak];decide +kernel
+ ·erw[al];decide +kernel
+private theorem b7:∀ t:Ix,dot 4 (uvg (Sum.inl 2)) (labels 2 2 low8 high8 t)=
   if (Sum.inl 2)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
  ·erw[uxy];decide +kernel
  ·erw[uxz];decide +kernel
  ·erw[ux1];decide +kernel
  ·erw[ux2];decide +kernel
- ·erw[uAAK];decide +kernel
- ·erw[uAAL];decide +kernel
-private theorem uDIn:∀ t:Ix,dot 4 (uvg (Sum.inr 0)) (labels 2 2 low8 high8 t)=
+ ·erw[ak];decide +kernel
+ ·erw[al];decide +kernel
+private theorem b9:∀ t:Ix,dot 4 (uvg (Sum.inr 0)) (labels 2 2 low8 high8 t)=
   if (Sum.inr 0)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
  ·erw[uxy];decide +kernel
  ·erw[uxz];decide +kernel
  ·erw[ux1];decide +kernel
  ·erw[ux2];decide +kernel
- ·erw[uAAK];decide +kernel
- ·erw[uAAL];decide +kernel
-private theorem uDIo:∀ t:Ix,dot 4 (uvg (Sum.inr 1)) (labels 2 2 low8 high8 t)=
+ ·erw[ak];decide +kernel
+ ·erw[al];decide +kernel
+private theorem ba:∀ t:Ix,dot 4 (uvg (Sum.inr 1)) (labels 2 2 low8 high8 t)=
   if (Sum.inr 1)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
  ·erw[uxy];decide +kernel
  ·erw[uxz];decide +kernel
  ·erw[ux1];decide +kernel
  ·erw[ux2];decide +kernel
- ·erw[uAAK];decide +kernel
- ·erw[uAAL];decide +kernel
-private theorem uDIp:∀ t:Ix,dot 4 (uvg (Sum.inr 2)) (labels 2 2 low8 high8 t)=
+ ·erw[ak];decide +kernel
+ ·erw[al];decide +kernel
+private theorem be:∀ t:Ix,dot 4 (uvg (Sum.inr 2)) (labels 2 2 low8 high8 t)=
   if (Sum.inr 2)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
  ·erw[uxy];decide +kernel
  ·erw[uxz];decide +kernel
  ·erw[ux1];decide +kernel
  ·erw[ux2];decide +kernel
- ·erw[uAAK];decide +kernel
- ·erw[uAAL];decide +kernel
+ ·erw[ak];decide +kernel
+ ·erw[al];decide +kernel
 theorem rank82 (η:BF64 →+* F)
   (f:Frame S 1024 2048 (linear η high8) (linear η low8) p)
-  (e0:S.e.natDegree=0) (dp:p.natDegree≤2):Cut S 256:=by
+  (e0:S.e.natDegree=0) (dp:p.natDegree<=2):Cut S 256:=by
  have t:S.U.natDegree=max (1024*S.e.natDegree+512) (1024*p.natDegree):=f.top
  have d:=f.jd
  apply u1d η low8 high8 2 2 8 5 4 10 f e0 (by omega)
   (by omega) (by omega) (by omega) (by decide) uvg
  ·rintro (i|i)<;>fin_cases i<;>decide
  rintro (i|i)<;>fin_cases i
- ·exact uDIk
- ·exact uDIl
- ·exact uDIm
- ·exact uDIn
- ·exact uDIo
- ·exact uDIp
+ ·exact aZ
+ ·exact a_
+ ·exact b7
+ ·exact b9
+ ·exact ba
+ ·exact be
 end
 section
 local notation "Ix" => Fin 3 ⊕ Fin 4
-private def utZ:Ix→List BF64:=
- Sum.elim ![[elt 3690567799491595744,elt 12579913165045486911,elt 7659881544491538515,elt 7969475100760793374,elt 11800212921961491651,elt 11408122756081771715,elt 2989469061241671850],[elt 11525591848393748723,elt 9519549576886704336,elt 4934133433850885392,elt 7716485378500346681,elt 6236162608959359747,elt 948174294202473944,elt 2013551018854598472],[elt 7760765532189594205,elt 11698525576379271572,elt 18058070288710113541,elt 6407640418712142404,elt 7664732091493413869,elt 8834234133943600231,elt 8595688034444051063]]
-  ![[elt 3515089648967395780,elt 12918426265863888898,elt 316766108523097807,elt 5209281810017530047,elt 13416783356263886300,elt 5331309237202094332,elt 15281596770130371558],[elt 109303430355282122,elt 4472436182542379515,elt 13999361575485114702,elt 5922661422048535965,elt 11526672193649805324,elt 18056866548035667843,elt 13446185235958954578],[elt 1775659534597002222,elt 10277851827941605538,elt 2895955832529601838,elt 7157005712837390206,elt 6604101962169377402,elt 15126266576201752778,elt 11014273092827074077],[elt 13215949412165549161,elt 6066771125271579863,elt 11467034041485594157,elt 10304040030074613595,elt 9432373572555118097,elt 13599203587847518430,elt 11122387377283727815]]
-private def uAa5:List BF64:=[elt 15106501456131604877,elt 16495366075478174036,elt 6968005807143142718,elt 6599959795977431681,elt 6318006798845402184,elt 9920348466408400594,elt 12386826283731707369,elt 2627256842609167987,elt 16505615542411941983,elt 2605943247650469149,elt 6281003321732852859]
+private def utZ:Ix->List BF64:=
+ Sum.elim ![[elt 0x333787dc34310de0,elt 0xae94d45f53cbd53f,elt 0x6a4d5dae50fd1853,elt 0x6e9943614b2ae11e,elt 0xa3c2c721df7d2cc3,elt 0x9e51cb342e4de4c3,elt 0x297cba45b65490aa],[elt 0x9ff320b88da5b0f3,elt 0x841c3be7480d58d0,elt 0x44799037470f7510,elt 0x6b1676916c024339,elt 0x568b4cda2c988b03,elt 0xd28977f37185dd8,elt 0x1bf191fbbff44748],[elt 0x6bb3c7221b41925d,elt 0xa2598307bfe88994,elt 0xfa9b2740779a1905,elt 0x58ec8302fdc5c244,elt 0x6a5e993a4c0073ed,elt 0x7a9981239856c467,elt 0x774a04b9b51d0277]]
+  ![[elt 0x30c81b69785aa9c4,elt 0xb347783e79e4a002,elt 0x4656118ef66eecf,elt 0x484b1634ccffb0bf,elt 0xba31fd609a7b6ddc,elt 0x49fc9d81373088fc,elt 0xd413234c0c60a3e6],[elt 0x18452e40b0ee8ca,elt 0x3e114903150ae9fb,elt 0xc247b92e5d0b094e,elt 0x5231852f0a1ce59d,elt 0x9ff6f74a08de880c,elt 0xfa96e074c04cc783,elt 0xba9a723b2d6f7a52],[elt 0x18a468f059b093ee,elt 0x8ea243c87a8f00a2,elt 0x2830807c7b25c52e,elt 0x6352cac6c11d2f7e,elt 0x5ba67bbe9b90e27a,elt 0xd1eb4b4f045ea0ca,elt 0x98da8f059519ce1d],[elt 0xb7687bf821a8fc69,elt 0x54318031ff68ccd7,elt 0x9f2316b4ae0f8e2d,elt 0x8eff4dd07000af5b,elt 0x82e685ca14ee1611,elt 0xbcba139c89de78de,elt 0x9a5aa864054901c7]]
+private def uAa5:List BF64:=[elt 0xd1a5130963a5418d,elt 0xe4eb500ca8e7e954,elt 0x60b3545d0fa0453e,elt 0x5b97c47763182a81,elt 0x57ae11b595aedc48,elt 0x89ac285eb45d26d2,elt 0xabe6d8e0784ce5e9,elt 0x2475e42db56f0e73,elt 0xe50fb9e2a4a1585f,elt 0x242a2b93ad08b51d,elt 0x572a9b3e30ef6c7b]
 private theorem uvY:labels 2 3 low9 high9 (Sum.inl 0)=uAa5:=by decide +kernel
-private def uAa6:List BF64:=[0,elt 9158326827523393227,elt 6482736654892209697,elt 15876300802673912100,elt 13381561737605908189,elt 16992344487832168176,elt 9497451841950448962,elt 13830569347276752923,elt 2927571725181025902,elt 6465835359994121592,elt 3017810787958839846,elt 12666161745327777090]
+private def uAa6:List BF64:=[0,elt 0x7f18e9ba0b7646cb,elt 0x59f74ea3ff411621,elt 0xdc53f376baa0a924,elt 0xb9b4db8075f586dd,elt 0xebd0ef484a4da6f0,elt 0x83cdba216ed5fd42,elt 0xbff00d8b39d6481b,elt 0x28a0d2f91de47e6e,elt 0x59bb4300a09c0d78,elt 0x29e16aec2fa0da26,elt 0xafc73effc9e76542]
 private theorem uvZ:labels 2 3 low9 high9 (Sum.inl 1)=uAa6:=by decide +kernel
-private def uAa7:List BF64:=[0,0,elt 13853645106257191410,elt 17908870440224204909,elt 2969542794763813517,elt 11875116620339056907,elt 789391445589156737,elt 15286385353061923909,elt 13060815038639359912,elt 7752938063327597967,elt 16851890254278694235,elt 7964994287021530980,elt 18104793562557845593]
+private def uAa7:List BF64:=[0,0,elt 0xc04208d30ac9e1f2,elt 0xf88916c7b60ea86d,elt 0x2935ef704337c28d,elt 0xa4cce3a62da5910b,elt 0xaf47b565f12e381,elt 0xd424267ce4fd7c45,elt 0xb5415614172dc7a8,elt 0x6b97f8177e3f158f,elt 0xe9ddf0e6b026155b,elt 0x6e89581a8bef1f64,elt 0xfb4125d2640a1059]
 private theorem uva:labels 2 3 low9 high9 (Sum.inl 2)=uAa7:=by decide +kernel
-private def uAa8:List BF64:=[elt 12238678262416052052,elt 4434217453538490520,elt 14863800344385871798,elt 831718630394178969,elt 15588305590881227224,elt 14402229958428825785,elt 6916148002011163310,elt 13931752214822562026,elt 868989363384747198,elt 6105703808822424813,elt 1]
+private def uAa8:List BF64:=[elt 0xa9d885094f9a8f54,elt 0x3d898147ceffb898,elt 0xce46d3a95372dfb6,elt 0xb8adbb00db82d99,elt 0xd854c95832b611d8,elt 0xc7deffd745a398b9,elt 0x5ffb17f6e9e72aae,elt 0xc15786d36742a8ea,elt 0xc0f4538ce2404be,elt 0x54bbd143c49c34ed,elt 1]
 private theorem uvb:labels 2 3 low9 high9 (Sum.inr 0)=uAa8:=by decide +kernel
-private def uAa9:List BF64:=[0,elt 13441323501902239633,elt 2322049297448366215,elt 7356811269969866638,elt 495541006127658561,elt 7549703835726118081,elt 7048459002220392391,elt 17888673349677367955,elt 7210186885956321138,elt 6279147176467313812,elt 18061388202325500989,elt 1]
+private def uAa9:List BF64:=[0,elt 0xba892c8281fe1791,elt 0x20399388855af087,elt 0x6618a4df3a24ef8e,elt 0x6e083eb69e0f641,elt 0x68c5efa377dbfcc1,elt 0x61d1281e41402fc7,elt 0xf84155a21e844293,elt 0x640fbac5859b3f72,elt 0x57240316b1bb3494,elt 0xfaa6f0e06e0ae43d,elt 1]
 private theorem uvc:labels 2 3 low9 high9 (Sum.inr 1)=uAa9:=by decide +kernel
-private def uBgF:List BF64:=[0,0,elt 17414174628332667191,elt 3175425424908977877,elt 15607252919758498888,elt 1556635814323292854,elt 14975067897373785197,elt 14708047315811519506,elt 42203700401925416,elt 11358436996113392820,elt 17277542053276244951,elt 1584895018686421264,elt 1]
-private theorem u6d:labels 2 3 low9 high9 (Sum.inr 2)=uBgF:=by decide +kernel
-private def uBgG:List BF64:=[0,0,0,elt 1394355242559128147,elt 3108625154537852106,elt 4073375863315135197,elt 6610380169721169096,elt 7445710693482303179,elt 7143937695300394226,elt 4990726079222186732,elt 11060270376076309754,elt 1950452029663107071,elt 840203972272512263,elt 1]
-private theorem u6e:labels 2 3 low9 high9 (Sum.inr 3)=uBgG:=by decide +kernel
-private theorem uDIv:∀ t:Ix,dot 4 (utZ (Sum.inl 0)) (labels 2 3 low9 high9 t)=
+private def bf:List BF64:=[0,0,elt 0xf1ab938f6a638137,elt 0x2c1160998e7186d5,elt 0xd89819d6f9e22c48,elt 0x159a480695640ab6,elt 0xcfd220e94e51fc6d,elt 0xcc1d7b1b6e954c12,elt 0x95f00abaa9ed28,elt 0x9da14644b4fe64b4,elt 0xefc628f505675bd7,elt 0x15fead9f53171910,elt 1]
+private theorem aI:labels 2 3 low9 high9 (Sum.inr 2)=bf:=by decide +kernel
+private def bj:List BF64:=[0,0,0,elt 0x1359beb49b70c253,elt 0x2b240e1b9c128cca,elt 0x388789c4198c7add,elt 0x5bbcc9bdb68444c8,elt 0x67547a6d39570ecb,elt 0x63245d7bd1e71cf2,elt 0x45429eed535102ec,elt 0x997df94ea5cdf4fa,elt 0x1b1165c97b8257ff,elt 0xba9010faa2cdd07,elt 1]
+private theorem aJ:labels 2 3 low9 high9 (Sum.inr 3)=bj:=by decide +kernel
+private theorem bl:∀ t:Ix,dot 4 (utZ (Sum.inl 0)) (labels 2 3 low9 high9 t)=
   if (Sum.inl 0)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
  ·erw[uvY];decide +kernel
@@ -305,9 +305,9 @@ private theorem uDIv:∀ t:Ix,dot 4 (utZ (Sum.inl 0)) (labels 2 3 low9 high9 t)=
  ·erw[uva];decide +kernel
  ·erw[uvb];decide +kernel
  ·erw[uvc];decide +kernel
- ·erw[u6d];decide +kernel
- ·erw[u6e];decide +kernel
-private theorem uDIw:∀ t:Ix,dot 4 (utZ (Sum.inl 1)) (labels 2 3 low9 high9 t)=
+ ·erw[aI];decide +kernel
+ ·erw[aJ];decide +kernel
+private theorem bm:∀ t:Ix,dot 4 (utZ (Sum.inl 1)) (labels 2 3 low9 high9 t)=
   if (Sum.inl 1)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
  ·erw[uvY];decide +kernel
@@ -315,9 +315,9 @@ private theorem uDIw:∀ t:Ix,dot 4 (utZ (Sum.inl 1)) (labels 2 3 low9 high9 t)=
  ·erw[uva];decide +kernel
  ·erw[uvb];decide +kernel
  ·erw[uvc];decide +kernel
- ·erw[u6d];decide +kernel
- ·erw[u6e];decide +kernel
-private theorem uDIx:∀ t:Ix,dot 4 (utZ (Sum.inl 2)) (labels 2 3 low9 high9 t)=
+ ·erw[aI];decide +kernel
+ ·erw[aJ];decide +kernel
+private theorem bo:∀ t:Ix,dot 4 (utZ (Sum.inl 2)) (labels 2 3 low9 high9 t)=
   if (Sum.inl 2)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
  ·erw[uvY];decide +kernel
@@ -325,9 +325,9 @@ private theorem uDIx:∀ t:Ix,dot 4 (utZ (Sum.inl 2)) (labels 2 3 low9 high9 t)=
  ·erw[uva];decide +kernel
  ·erw[uvb];decide +kernel
  ·erw[uvc];decide +kernel
- ·erw[u6d];decide +kernel
- ·erw[u6e];decide +kernel
-private theorem uDIy:∀ t:Ix,dot 4 (utZ (Sum.inr 0)) (labels 2 3 low9 high9 t)=
+ ·erw[aI];decide +kernel
+ ·erw[aJ];decide +kernel
+private theorem bq:∀ t:Ix,dot 4 (utZ (Sum.inr 0)) (labels 2 3 low9 high9 t)=
   if (Sum.inr 0)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
  ·erw[uvY];decide +kernel
@@ -335,9 +335,9 @@ private theorem uDIy:∀ t:Ix,dot 4 (utZ (Sum.inr 0)) (labels 2 3 low9 high9 t)=
  ·erw[uva];decide +kernel
  ·erw[uvb];decide +kernel
  ·erw[uvc];decide +kernel
- ·erw[u6d];decide +kernel
- ·erw[u6e];decide +kernel
-private theorem uDIz:∀ t:Ix,dot 4 (utZ (Sum.inr 1)) (labels 2 3 low9 high9 t)=
+ ·erw[aI];decide +kernel
+ ·erw[aJ];decide +kernel
+private theorem bt:∀ t:Ix,dot 4 (utZ (Sum.inr 1)) (labels 2 3 low9 high9 t)=
   if (Sum.inr 1)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
  ·erw[uvY];decide +kernel
@@ -345,9 +345,9 @@ private theorem uDIz:∀ t:Ix,dot 4 (utZ (Sum.inr 1)) (labels 2 3 low9 high9 t)=
  ·erw[uva];decide +kernel
  ·erw[uvb];decide +kernel
  ·erw[uvc];decide +kernel
- ·erw[u6d];decide +kernel
- ·erw[u6e];decide +kernel
-private theorem uDI0:∀ t:Ix,dot 4 (utZ (Sum.inr 2)) (labels 2 3 low9 high9 t)=
+ ·erw[aI];decide +kernel
+ ·erw[aJ];decide +kernel
+private theorem bu:∀ t:Ix,dot 4 (utZ (Sum.inr 2)) (labels 2 3 low9 high9 t)=
   if (Sum.inr 2)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
  ·erw[uvY];decide +kernel
@@ -355,9 +355,9 @@ private theorem uDI0:∀ t:Ix,dot 4 (utZ (Sum.inr 2)) (labels 2 3 low9 high9 t)=
  ·erw[uva];decide +kernel
  ·erw[uvb];decide +kernel
  ·erw[uvc];decide +kernel
- ·erw[u6d];decide +kernel
- ·erw[u6e];decide +kernel
-private theorem uDI1:∀ t:Ix,dot 4 (utZ (Sum.inr 3)) (labels 2 3 low9 high9 t)=
+ ·erw[aI];decide +kernel
+ ·erw[aJ];decide +kernel
+private theorem bx:∀ t:Ix,dot 4 (utZ (Sum.inr 3)) (labels 2 3 low9 high9 t)=
   if (Sum.inr 3)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
  ·erw[uvY];decide +kernel
@@ -365,161 +365,161 @@ private theorem uDI1:∀ t:Ix,dot 4 (utZ (Sum.inr 3)) (labels 2 3 low9 high9 t)=
  ·erw[uva];decide +kernel
  ·erw[uvb];decide +kernel
  ·erw[uvc];decide +kernel
- ·erw[u6d];decide +kernel
- ·erw[u6e];decide +kernel
+ ·erw[aI];decide +kernel
+ ·erw[aJ];decide +kernel
 theorem rank91 (η:BF64 →+* F)
   (f:Frame S 2048 1024 (linear η high9) (linear η low9) p)
-  (e0:S.e.natDegree=0) (dp:p.natDegree≤1):Cut S 128:=by
+  (e0:S.e.natDegree=0) (dp:p.natDegree<=1):Cut S 128:=by
  have t:S.U.natDegree=max (2048*S.e.natDegree+1024) (2048*p.natDegree):=f.top
  have d:=f.jd
  apply u1d η low9 high9 2 3 7 6 4 11 f e0 (by omega)
   (by omega) (by omega) (by omega) (by decide) utZ
  ·rintro (i|i)<;>fin_cases i<;>decide
  rintro (i|i)<;>fin_cases i
- ·exact uDIv
- ·exact uDIw
- ·exact uDIx
- ·exact uDIy
- ·exact uDIz
- ·exact uDI0
- ·exact uDI1
+ ·exact bl
+ ·exact bm
+ ·exact bo
+ ·exact bq
+ ·exact bt
+ ·exact bu
+ ·exact bx
 end
 section
 local notation "Ix" => Fin 3 ⊕ Fin 2
-private def uAAZ:Ix→List BF64:=
- Sum.elim ![[elt 15590375440546575243,elt 11061079570339879819,elt 17575463203400170066,elt 17989347811752876483,elt 1240116146800813610],[elt 18302411843839123562,elt 13457851698627948697,elt 2528664626344610688,elt 14627511806769980494,elt 11443505476673280392],[elt 603471950393575008,elt 2626520322407540352,elt 8819308331572773124,elt 5407446235289193967,elt 18127624859897612330]]
-  ![[elt 15724689927439780153,elt 14240732063397884009,elt 10710617965278899231,elt 2596131722014713853,elt 14406353799947806833],[elt 12336734879877133490,elt 9414584303319772373,elt 13235702954534963763,elt 10622096393688228795,elt 8286282506027453661]]
-private def uBfw:List BF64:=[elt 15106501456131604877,elt 16495366075478174036,elt 6968005807143142718,elt 6599959795977431681,elt 6318006798845402184,elt 9920348466408400594,elt 12386826283731707369,elt 2627256842609167987,elt 16505615542411941983]
-private theorem uAEI:labels 2 1 low7 high7 (Sum.inl 0)=uBfw:=by decide +kernel
-private def uBfx:List BF64:=[0,elt 9158326827523393227,elt 6482736654892209697,elt 15876300802673912100,elt 13381561737605908189,elt 16992344487832168176,elt 9497451841950448962,elt 13830569347276752923,elt 2927571725181025902,elt 6465835359994121592]
-private theorem uAEJ:labels 2 1 low7 high7 (Sum.inl 1)=uBfx:=by decide +kernel
-private def uBfy:List BF64:=[0,0,elt 13853645106257191410,elt 17908870440224204909,elt 2969542794763813517,elt 11875116620339056907,elt 789391445589156737,elt 15286385353061923909,elt 13060815038639359912,elt 7752938063327597967,elt 16851890254278694235]
-private theorem uAEK:labels 2 1 low7 high7 (Sum.inl 2)=uBfy:=by decide +kernel
-private def uBfz:List BF64:=[elt 7749400760350612682,elt 1996493105157908309,elt 17414174628332667191,elt 3175425424908977877,elt 15607252919758498888,elt 1556635814323292854,elt 14975067897373785197,elt 14708047315811519506,elt 42203700401925416,elt 11358436996113392820,elt 17277542053276244951,elt 1584895018686421264,elt 1]
-private theorem uAEL:labels 2 1 low7 high7 (Sum.inr 0)=uBfz:=by decide +kernel
-private def uBf0:List BF64:=[0,elt 10350846048616532803,elt 6408802207450598605,elt 1394355242559128147,elt 3108625154537852106,elt 4073375863315135197,elt 6610380169721169096,elt 7445710693482303179,elt 7143937695300394226,elt 4990726079222186732,elt 11060270376076309754,elt 1950452029663107071,elt 840203972272512263,elt 1]
-private theorem uAEM:labels 2 1 low7 high7 (Sum.inr 1)=uBf0:=by decide +kernel
-private theorem uDIf:∀ t:Ix,dot 4 (uAAZ (Sum.inl 0)) (labels 2 1 low7 high7 t)=
+private def am:Ix->List BF64:=
+ Sum.elim ![[elt 0xd85c23dca0c0b38b,elt 0x9980d943de705b8b,elt 0xf3e896aa299dba52,elt 0xf9a70085ec7b19c3,elt 0x1135c710aa49e62a],[elt 0xfdff3a9a04eee06a,elt 0xbac3e4d1309b3099,elt 0x23179f14895dcb80,elt 0xcaff5c7d065b644e,elt 0x9ecf7f99ca591988],[elt 0x85ff68aa31f0660,elt 0x247346513c722680,elt 0x7a647a336c09c104,elt 0x4b0b1bb37c6f8def,elt 0xfb9242c40bbcc82a]]
+  ![[elt 0xda39522d10360939,elt 0xc5a13e5c6c58b069,elt 0x94a3c24ac95dac1f,elt 0x2407500bd8cf67fd,elt 0xc7eda673f27ce871],[elt 0xab34e302ab3f74b2,elt 0x82a7528b1357ecd5,elt 0xb7aea9b61da50a33,elt 0x936944644bbea3bb,elt 0x72feca09604cccdd]]
+private def bA:List BF64:=[elt 0xd1a5130963a5418d,elt 0xe4eb500ca8e7e954,elt 0x60b3545d0fa0453e,elt 0x5b97c47763182a81,elt 0x57ae11b595aedc48,elt 0x89ac285eb45d26d2,elt 0xabe6d8e0784ce5e9,elt 0x2475e42db56f0e73,elt 0xe50fb9e2a4a1585f]
+private theorem ap:labels 2 1 low7 high7 (Sum.inl 0)=bA:=by decide +kernel
+private def bB:List BF64:=[0,elt 0x7f18e9ba0b7646cb,elt 0x59f74ea3ff411621,elt 0xdc53f376baa0a924,elt 0xb9b4db8075f586dd,elt 0xebd0ef484a4da6f0,elt 0x83cdba216ed5fd42,elt 0xbff00d8b39d6481b,elt 0x28a0d2f91de47e6e,elt 0x59bb4300a09c0d78]
+private theorem aq:labels 2 1 low7 high7 (Sum.inl 1)=bB:=by decide +kernel
+private def bC:List BF64:=[0,0,elt 0xc04208d30ac9e1f2,elt 0xf88916c7b60ea86d,elt 0x2935ef704337c28d,elt 0xa4cce3a62da5910b,elt 0xaf47b565f12e381,elt 0xd424267ce4fd7c45,elt 0xb5415614172dc7a8,elt 0x6b97f8177e3f158f,elt 0xe9ddf0e6b026155b]
+private theorem av:labels 2 1 low7 high7 (Sum.inl 2)=bC:=by decide +kernel
+private def bD:List BF64:=[elt 0x6b8b66eef6d71cca,elt 0x1bb4f7e6b9742755,elt 0xf1ab938f6a638137,elt 0x2c1160998e7186d5,elt 0xd89819d6f9e22c48,elt 0x159a480695640ab6,elt 0xcfd220e94e51fc6d,elt 0xcc1d7b1b6e954c12,elt 0x95f00abaa9ed28,elt 0x9da14644b4fe64b4,elt 0xefc628f505675bd7,elt 0x15fead9f53171910,elt 1]
+private theorem aw:labels 2 1 low7 high7 (Sum.inr 0)=bD:=by decide +kernel
+private def bE:List BF64:=[0,elt 0x8fa597a3dc8b4b43,elt 0x58f0a3a702d50ccd,elt 0x1359beb49b70c253,elt 0x2b240e1b9c128cca,elt 0x388789c4198c7add,elt 0x5bbcc9bdb68444c8,elt 0x67547a6d39570ecb,elt 0x63245d7bd1e71cf2,elt 0x45429eed535102ec,elt 0x997df94ea5cdf4fa,elt 0x1b1165c97b8257ff,elt 0xba9010faa2cdd07,elt 1]
+private theorem aA:labels 2 1 low7 high7 (Sum.inr 1)=bE:=by decide +kernel
+private theorem bF:∀ t:Ix,dot 4 (am (Sum.inl 0)) (labels 2 1 low7 high7 t)=
   if (Sum.inl 0)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw[uAEI];decide +kernel
- ·erw[uAEJ];decide +kernel
- ·erw[uAEK];decide +kernel
- ·erw[uAEL];decide +kernel
- ·erw[uAEM];decide +kernel
-private theorem uDIg:∀ t:Ix,dot 4 (uAAZ (Sum.inl 1)) (labels 2 1 low7 high7 t)=
+ ·erw[ap];decide +kernel
+ ·erw[aq];decide +kernel
+ ·erw[av];decide +kernel
+ ·erw[aw];decide +kernel
+ ·erw[aA];decide +kernel
+private theorem bG:∀ t:Ix,dot 4 (am (Sum.inl 1)) (labels 2 1 low7 high7 t)=
   if (Sum.inl 1)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw[uAEI];decide +kernel
- ·erw[uAEJ];decide +kernel
- ·erw[uAEK];decide +kernel
- ·erw[uAEL];decide +kernel
- ·erw[uAEM];decide +kernel
-private theorem uDIh:∀ t:Ix,dot 4 (uAAZ (Sum.inl 2)) (labels 2 1 low7 high7 t)=
+ ·erw[ap];decide +kernel
+ ·erw[aq];decide +kernel
+ ·erw[av];decide +kernel
+ ·erw[aw];decide +kernel
+ ·erw[aA];decide +kernel
+private theorem bH:∀ t:Ix,dot 4 (am (Sum.inl 2)) (labels 2 1 low7 high7 t)=
   if (Sum.inl 2)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw[uAEI];decide +kernel
- ·erw[uAEJ];decide +kernel
- ·erw[uAEK];decide +kernel
- ·erw[uAEL];decide +kernel
- ·erw[uAEM];decide +kernel
-private theorem uDIi:∀ t:Ix,dot 4 (uAAZ (Sum.inr 0)) (labels 2 1 low7 high7 t)=
+ ·erw[ap];decide +kernel
+ ·erw[aq];decide +kernel
+ ·erw[av];decide +kernel
+ ·erw[aw];decide +kernel
+ ·erw[aA];decide +kernel
+private theorem bI:∀ t:Ix,dot 4 (am (Sum.inr 0)) (labels 2 1 low7 high7 t)=
   if (Sum.inr 0)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw[uAEI];decide +kernel
- ·erw[uAEJ];decide +kernel
- ·erw[uAEK];decide +kernel
- ·erw[uAEL];decide +kernel
- ·erw[uAEM];decide +kernel
-private theorem uDIj:∀ t:Ix,dot 4 (uAAZ (Sum.inr 1)) (labels 2 1 low7 high7 t)=
+ ·erw[ap];decide +kernel
+ ·erw[aq];decide +kernel
+ ·erw[av];decide +kernel
+ ·erw[aw];decide +kernel
+ ·erw[aA];decide +kernel
+private theorem bJ:∀ t:Ix,dot 4 (am (Sum.inr 1)) (labels 2 1 low7 high7 t)=
   if (Sum.inr 1)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw[uAEI];decide +kernel
- ·erw[uAEJ];decide +kernel
- ·erw[uAEK];decide +kernel
- ·erw[uAEL];decide +kernel
- ·erw[uAEM];decide +kernel
-theorem rank74 (η:BF64 →+* F)
+ ·erw[ap];decide +kernel
+ ·erw[aq];decide +kernel
+ ·erw[av];decide +kernel
+ ·erw[aw];decide +kernel
+ ·erw[aA];decide +kernel
+theorem K3q (η:BF64 →+* F)
   (f:Frame S 512 4096 (linear η high7) (linear η low7) p)
-  (e0:S.e.natDegree=0) (dp:p.natDegree≤4) (miss:p.coeff 3=0):Cut S 512:=by
+  (e0:S.e.natDegree=0) (dp:p.natDegree<=4) (miss:p.coeff 3=0):Cut S 512:=by
  have t:S.U.natDegree=max (512*S.e.natDegree+256) (512*p.natDegree):=f.top
  have d:=f.jd
  apply four_rank η low7 high7 2 1 9 4 4 9 f e0 (by omega) miss
-  (by omega) (by omega) (by omega) (by decide) uAAZ
+  (by omega) (by omega) (by omega) (by decide) am
  ·rintro (i|i)<;>fin_cases i<;>decide
  rintro (i|i)<;>fin_cases i
- ·exact uDIf
- ·exact uDIg
- ·exact uDIh
- ·exact uDIi
- ·exact uDIj
+ ·exact bF
+ ·exact bG
+ ·exact bH
+ ·exact bI
+ ·exact bJ
 end
 section
 local notation "Ix" => Fin 2 ⊕ Fin 3
-private def uAAa:Ix→List BF64:=
- Sum.elim ![[elt 6741475072710400891, elt 6379702957646824369, elt 3863032472426293048, elt 10562131234785902000, elt 2181887752068265593], [elt 15497744725710168672, elt 3055202196532373323, elt 12404434938294271633, elt 5532522105772100486, elt 6467759711728816480]]
-  ![[elt 8759400471763468242, elt 8585996117361368089, elt 13502110880563641726, elt 15229772067307480630, elt 8131901448386285535], [elt 2350579836698423605, elt 18314770616819693041, elt 10135464428979990224, elt 5934986745384209439, elt 15741094969616798179], [elt 12654912737578656086, elt 2912180985770040540, elt 12180004776551316793, elt 10953331125746963262, elt 16976893271125668237]]
-private def uBgA:List BF64:=[elt 15106501456131604877, elt 16495366075478174036, elt 6968005807143142718, elt 6599959795977431681, elt 6318006798845402184, elt 9920348466408400594, elt 12386826283731707369, elt 2627256842609167987, elt 16505615542411941983, elt 2605943247650469149]
-private theorem uAEN:labels 1 2 low8 high8 (Sum.inl 0)=uBgA:=by decide +kernel
-private def uBgB:List BF64:=[0, elt 9158326827523393227, elt 6482736654892209697, elt 15876300802673912100, elt 13381561737605908189, elt 16992344487832168176, elt 9497451841950448962, elt 13830569347276752923, elt 2927571725181025902, elt 6465835359994121592, elt 3017810787958839846]
-private theorem uAEO:labels 1 2 low8 high8 (Sum.inl 1)=uBgB:=by decide +kernel
-private def uBgC:List BF64:=[elt 1462363865569063631, elt 13441323501902239633, elt 2322049297448366215, elt 7356811269969866638, elt 495541006127658561, elt 7549703835726118081, elt 7048459002220392391, elt 17888673349677367955, elt 7210186885956321138, elt 6279147176467313812, elt 18061388202325500989, 1]
-private theorem uAEP:labels 1 2 low8 high8 (Sum.inr 0)=uBgC:=by decide +kernel
-private def uBgD:List BF64:=[0, elt 1996493105157908309, elt 17414174628332667191, elt 3175425424908977877, elt 15607252919758498888, elt 1556635814323292854, elt 14975067897373785197, elt 14708047315811519506, elt 42203700401925416, elt 11358436996113392820, elt 17277542053276244951, elt 1584895018686421264, 1]
-private theorem uAEQ:labels 1 2 low8 high8 (Sum.inr 1)=uBgD:=by decide +kernel
-private def uBgE:List BF64:=[0, 0, elt 6408802207450598605, elt 1394355242559128147, elt 3108625154537852106, elt 4073375863315135197, elt 6610380169721169096, elt 7445710693482303179, elt 7143937695300394226, elt 4990726079222186732, elt 11060270376076309754, elt 1950452029663107071, elt 840203972272512263, 1]
-private theorem uAER:labels 1 2 low8 high8 (Sum.inr 2)=uBgE:=by decide +kernel
-private theorem uDIq:∀ t:Ix,dot 5 (uAAa (Sum.inl 0)) (labels 1 2 low8 high8 t)=
+private def ao:Ix->List BF64:=
+ Sum.elim ![[elt 0x5d8e87dc5b0ddb7b,elt 0x58894209f30c43b1,elt 0x359c3f9102c4a738,elt 0x92943a65c078bdb0,elt 0x1e479f59b1cdf679],[elt 0xd7130cb7aba36260,elt 0x2a664235e94e274b,elt 0xac2567dad8797e91,elt 0x4cc7778aea8acb86,elt 0x59c21930ae2dd160]]
+  ![[elt 0x798fa451dcd9bfd2,elt 0x772795fa6a351c19,elt 0xbb61224f01eebd7e,elt 0xd35b050122076636,elt 0x70da51485b8c8fdf],[elt 0x209eefe8569af135,elt 0xfe2b22d7164cb5f1,elt 0x8ca86732baf5aed0,elt 0x525d4f0001470c1f,elt 0xda739a7997b291e3],[elt 0xaf9f481612f12156,elt 0x286a252d5a785cdc,elt 0xa90811cfd4e6fd39,elt 0x98020ca02960933e,elt 0xeb9a0a7b8f2a318d]]
+private def bK:List BF64:=[elt 0xd1a5130963a5418d,elt 0xe4eb500ca8e7e954,elt 0x60b3545d0fa0453e,elt 0x5b97c47763182a81,elt 0x57ae11b595aedc48,elt 0x89ac285eb45d26d2,elt 0xabe6d8e0784ce5e9,elt 0x2475e42db56f0e73,elt 0xe50fb9e2a4a1585f,elt 0x242a2b93ad08b51d]
+private theorem aB:labels 1 2 low8 high8 (Sum.inl 0)=bK:=by decide +kernel
+private def bL:List BF64:=[0,elt 0x7f18e9ba0b7646cb,elt 0x59f74ea3ff411621,elt 0xdc53f376baa0a924,elt 0xb9b4db8075f586dd,elt 0xebd0ef484a4da6f0,elt 0x83cdba216ed5fd42,elt 0xbff00d8b39d6481b,elt 0x28a0d2f91de47e6e,elt 0x59bb4300a09c0d78,elt 0x29e16aec2fa0da26]
+private theorem aC:labels 1 2 low8 high8 (Sum.inl 1)=bL:=by decide +kernel
+private def bM:List BF64:=[elt 0x144b5c30139c72cf,elt 0xba892c8281fe1791,elt 0x20399388855af087,elt 0x6618a4df3a24ef8e,elt 0x6e083eb69e0f641,elt 0x68c5efa377dbfcc1,elt 0x61d1281e41402fc7,elt 0xf84155a21e844293,elt 0x640fbac5859b3f72,elt 0x57240316b1bb3494,elt 0xfaa6f0e06e0ae43d,1]
+private theorem aD:labels 1 2 low8 high8 (Sum.inr 0)=bM:=by decide +kernel
+private def bN:List BF64:=[0,elt 0x1bb4f7e6b9742755,elt 0xf1ab938f6a638137,elt 0x2c1160998e7186d5,elt 0xd89819d6f9e22c48,elt 0x159a480695640ab6,elt 0xcfd220e94e51fc6d,elt 0xcc1d7b1b6e954c12,elt 0x95f00abaa9ed28,elt 0x9da14644b4fe64b4,elt 0xefc628f505675bd7,elt 0x15fead9f53171910,1]
+private theorem aF:labels 1 2 low8 high8 (Sum.inr 1)=bN:=by decide +kernel
+private def bO:List BF64:=[0,0,elt 0x58f0a3a702d50ccd,elt 0x1359beb49b70c253,elt 0x2b240e1b9c128cca,elt 0x388789c4198c7add,elt 0x5bbcc9bdb68444c8,elt 0x67547a6d39570ecb,elt 0x63245d7bd1e71cf2,elt 0x45429eed535102ec,elt 0x997df94ea5cdf4fa,elt 0x1b1165c97b8257ff,elt 0xba9010faa2cdd07,1]
+private theorem aG:labels 1 2 low8 high8 (Sum.inr 2)=bO:=by decide +kernel
+private theorem bP:∀ t:Ix,dot 5 (ao (Sum.inl 0)) (labels 1 2 low8 high8 t)=
   if (Sum.inl 0)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw[uAEN];decide +kernel
- ·erw[uAEO];decide +kernel
- ·erw[uAEP];decide +kernel
- ·erw[uAEQ];decide +kernel
- ·erw[uAER];decide +kernel
-private theorem uDIr:∀ t:Ix,dot 5 (uAAa (Sum.inl 1)) (labels 1 2 low8 high8 t)=
+ ·erw[aB];decide +kernel
+ ·erw[aC];decide +kernel
+ ·erw[aD];decide +kernel
+ ·erw[aF];decide +kernel
+ ·erw[aG];decide +kernel
+private theorem bQ:∀ t:Ix,dot 5 (ao (Sum.inl 1)) (labels 1 2 low8 high8 t)=
   if (Sum.inl 1)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw[uAEN];decide +kernel
- ·erw[uAEO];decide +kernel
- ·erw[uAEP];decide +kernel
- ·erw[uAEQ];decide +kernel
- ·erw[uAER];decide +kernel
-private theorem uDIs:∀ t:Ix,dot 5 (uAAa (Sum.inr 0)) (labels 1 2 low8 high8 t)=
+ ·erw[aB];decide +kernel
+ ·erw[aC];decide +kernel
+ ·erw[aD];decide +kernel
+ ·erw[aF];decide +kernel
+ ·erw[aG];decide +kernel
+private theorem bV:∀ t:Ix,dot 5 (ao (Sum.inr 0)) (labels 1 2 low8 high8 t)=
   if (Sum.inr 0)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw[uAEN];decide +kernel
- ·erw[uAEO];decide +kernel
- ·erw[uAEP];decide +kernel
- ·erw[uAEQ];decide +kernel
- ·erw[uAER];decide +kernel
-private theorem uDIt:∀ t:Ix,dot 5 (uAAa (Sum.inr 1)) (labels 1 2 low8 high8 t)=
+ ·erw[aB];decide +kernel
+ ·erw[aC];decide +kernel
+ ·erw[aD];decide +kernel
+ ·erw[aF];decide +kernel
+ ·erw[aG];decide +kernel
+private theorem bW:∀ t:Ix,dot 5 (ao (Sum.inr 1)) (labels 1 2 low8 high8 t)=
   if (Sum.inr 1)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw[uAEN];decide +kernel
- ·erw[uAEO];decide +kernel
- ·erw[uAEP];decide +kernel
- ·erw[uAEQ];decide +kernel
- ·erw[uAER];decide +kernel
-private theorem uDIu:∀ t:Ix,dot 5 (uAAa (Sum.inr 2)) (labels 1 2 low8 high8 t)=
+ ·erw[aB];decide +kernel
+ ·erw[aC];decide +kernel
+ ·erw[aD];decide +kernel
+ ·erw[aF];decide +kernel
+ ·erw[aG];decide +kernel
+private theorem bZ:∀ t:Ix,dot 5 (ao (Sum.inr 2)) (labels 1 2 low8 high8 t)=
   if (Sum.inr 2)=t then 1 else 0:=by
  rintro (t|t)<;>fin_cases t
- ·erw[uAEN];decide +kernel
- ·erw[uAEO];decide +kernel
- ·erw[uAEP];decide +kernel
- ·erw[uAEQ];decide +kernel
- ·erw[uAER];decide +kernel
-theorem rank84 (η:BF64 →+* F)
+ ·erw[aB];decide +kernel
+ ·erw[aC];decide +kernel
+ ·erw[aD];decide +kernel
+ ·erw[aF];decide +kernel
+ ·erw[aG];decide +kernel
+theorem K3r (η:BF64 →+* F)
   (f:Frame S 1024 2048 (linear η high8) (linear η low8) p)
-  (e0:S.e.natDegree=0) (dp:p.natDegree≤4) (miss:p.coeff 3=0):Cut S 512:=by
+  (e0:S.e.natDegree=0) (dp:p.natDegree<=4) (miss:p.coeff 3=0):Cut S 512:=by
  have t:S.U.natDegree=max (1024*S.e.natDegree+512) (1024*p.natDegree):=f.top
  have d:=f.jd
  apply four_rank η low8 high8 1 2 9 4 5 10 f e0 (by omega) miss
-  (by omega) (by omega) (by omega) (by decide) uAAa
+  (by omega) (by omega) (by omega) (by decide) ao
  ·rintro (i|i)<;>fin_cases i<;>decide
  rintro (i|i)<;>fin_cases i
- ·exact uDIq
- ·exact uDIr
- ·exact uDIs
- ·exact uDIt
- ·exact uDIu
+ ·exact bP
+ ·exact bQ
+ ·exact bV
+ ·exact bW
+ ·exact bZ

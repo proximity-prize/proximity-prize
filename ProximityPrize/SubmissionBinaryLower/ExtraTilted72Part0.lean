@@ -24,20 +24,20 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 24000
-def uANS:Plan:=⟨(577/50),(298187/25600),2,10,8,6,10,11,0,98782051,12213728,920680183,1000000000,3524558815680,(1041993517589/139018052673994752),⟨2246733,0,561684,0,3192155,3192155,0,51063⟩⟩
-private theorem uBLl : Valid uANS ∧ Priced uANS :=
-  ub9 uANS (by decide +kernel) (ub8 uANS ⟨0,0,3192155,0,2630462⟩ ⟨561684,0,3192155,0,3192146⟩ (by decide +kernel))
-theorem uDXz:Covers 8 6 10 11 0 (577/50) (298187/25600):=
-  cover_leaf uANS uBLl.1 uBLl.2
-def uANT:Plan:=⟨(298187/25600),(6019/512),2,10,8,6,10,11,0,98555705,12326901,917212458,1000000000,3524558815680,(2077333062877/276988887463624704),⟨2246733,0,561684,0,3192155,3192155,0,51063⟩⟩
-private theorem uBLm : Valid uANT ∧ Priced uANT :=
-  ub9 uANT (by decide +kernel) (ub8 uANT ⟨0,0,3192155,0,2630462⟩ ⟨561684,0,3192155,0,3192146⟩ (by decide +kernel))
-theorem uDX0:Covers 8 6 10 11 0 (298187/25600) (6019/512):=
-  cover_leaf uANT uBLm.1 uBLm.2
-theorem uDXy:Covers 8 6 10 11 0 (577/50) (6019/512):= (join uDXz uDX0)
-def uANU:Plan:=⟨(6019/512),(26633801/2236960),2,10,8,6,10,11,0,98240317,12484595,917212458,1000000000,3524558815680,(4149041890397/553977774927249408),⟨2246733,0,561684,0,3192155,3192155,0,51063⟩⟩
-private theorem uBLn : Valid uANU ∧ Priced uANU :=
-  ub9 uANU (by decide +kernel) (ub8 uANU ⟨0,0,3192155,0,2630462⟩ ⟨561684,0,3192155,0,3192146⟩ (by decide +kernel))
-theorem uDX1:Covers 8 6 10 11 0 (6019/512) (26633801/2236960):=
-  cover_leaf uANU uBLn.1 uBLn.2
-theorem uBiu:Covers 8 6 10 11 0 (577/50) (26633801/2236960):= (join uDXy uDX1)
+def zeM:Plan:=⟨(577/50),(298187/25600),2,10,8,6,10,11,0,98775491,12213728,920508256,1000000000,3524558815680,(0xf299def1b5/0x1edcc9260000000),⟨2246733,0,561684,0,3192155,3192155,0,51063⟩⟩
+private theorem a7:Valid zeM/\yes zeM:=
+ ub9 zeM (by decide +kernel) (ub8 zeM ⟨0,0,3192155,0,2630462⟩ ⟨561684,0,3192155,0,3192146⟩ (by decide +kernel))
+theorem zeP:Covers 8 6 10 11 0 (577/50) (298187/25600):=
+ cover_leaf zeM a7.1 a7.2
+def zeN:Plan:=⟨(298187/25600),(6019/512),2,10,8,6,10,11,0,98549145,12326901,917041179,1000000000,3524558815680,(2077274571457/0x3d7e0e1e6000000),⟨2246733,0,561684,0,3192155,3192155,0,51063⟩⟩
+private theorem a8:Valid zeN/\yes zeN:=
+ ub9 zeN (by decide +kernel) (ub8 zeN ⟨0,0,3192155,0,2630462⟩ ⟨561684,0,3192155,0,3192146⟩ (by decide +kernel))
+theorem zeQ:Covers 8 6 10 11 0 (298187/25600) (6019/512):=
+ cover_leaf zeN a8.1 a8.2
+theorem zeR:Covers 8 6 10 11 0 (577/50) (6019/512):=(join zeP zeQ)
+def zeO:Plan:=⟨(6019/512),(26633801/2236960),2,10,8,6,10,11,0,98233757,12484595,917041179,1000000000,3524558815680,(4148924907557/0x7afc1c3cc000000),⟨2246733,0,561684,0,3192155,3192155,0,51063⟩⟩
+private theorem a9:Valid zeO/\yes zeO:=
+ ub9 zeO (by decide +kernel) (ub8 zeO ⟨0,0,3192155,0,2630462⟩ ⟨561684,0,3192155,0,3192146⟩ (by decide +kernel))
+theorem zeS:Covers 8 6 10 11 0 (6019/512) (26633801/2236960):=
+ cover_leaf zeO a9.1 a9.2
+theorem KdD:Covers 8 6 10 11 0 (577/50) (26633801/2236960):=(join zeR zeS)

@@ -23,7 +23,7 @@ private theorem Mn:Ndom≠0:=fun z=> by
  have h:=udu
  rw[z,natDegree_zero] at h
  omega
-private theorem u41 (x:L) (γ:K) (γn:γ≠0) (d source G₀:K[X])
+private theorem a7 (x:L) (γ:K) (γn:γ≠0) (d source G₀:K[X])
   (sep:source.Separable) (Gn:G₀≠0)
   (loc:Ndom*d^4=(C γ)^4*source+G₀^4) (node:ord x (ext (planeMap Ndom))=1):
   ord x (ext (planeMap source))=(if 0<ord x (ext (planeMap G₀)) then 1 else 0):=by
@@ -53,14 +53,14 @@ private theorem u41 (x:L) (γ:K) (γn:γ≠0) (d source G₀:K[X])
   omega
  ·have yp:yy≠0:=fun e=> pow_ne_zero 4 z (by rw[e,mul_zero,zero_add] at h;exact h.symm)
   rw[rootMultiplicity_eq_zero yp,rootMultiplicity_eq_zero z,Nat.cast_zero,if_neg (by decide)]
-theorem uA9d {D:ubN} (s:ubh D) (y:K):
+theorem kNa {D:ubN} (s:ubh D) (y:K):
   let v:=planeValue s+planeMap (C y)
   (D.f1.map planeMap).eval (planeValue s)=planeMap (D.gj 2)*v^4+
    planeMap (D.gj 1)*v^2+planeMap (D.f1.eval (C y)):=by
  rw[(unF s).1,uuk]
  simp only[quartic,eval_add,eval_mul,eval_pow,eval_X,eval_C,map_add,map_mul,map_pow]
  exact (u5G _ _ _ _ _).symm
-theorem uAil {D:ubN} {s:ubh D}
+theorem kMI {D:ubN} {s:ubh D}
   {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
   (p0:s.P0≠0) (bn:D.gj 1≠0) (qn:q≠0) (r:K[X])
@@ -69,9 +69,9 @@ theorem uAil {D:ubN} {s:ubh D}
   (Rn:R≠0) (Tn:T≠0) (data:A.TerminalData B r)
   (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<522963)
-  (cap: ∀ i,D.k i≤3)
-  (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<525067)
+  (cap: ∀ i,D.k i<=3)
+  (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0\/
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x:L):
   ∃ (y:K) (e m:ℤ),
    let a:=ord x (ext (planeMap (D.gj 2)))
@@ -79,7 +79,7 @@ theorem uAil {D:ubN} {s:ubh D}
    let o:=ord x (ext A.layer.next)
    let g:=ord x (ext (planeMap A.G))
    let g₁:=ord x (ext (planeMap (A.secondG B)))
-   let z:=ord x (ext (planeMap (alphaY (C A.eta) B.num B.den)))
+   let z:=ord x (ext (planeMap (k3t (C A.eta) B.num B.den)))
    let y₁:=ord x (ext (planeMap A.Y))
    let i:=ucY D x
    let θ:=ord x (ext (planeMap q))
@@ -89,20 +89,20 @@ theorem uAil {D:ubN} {s:ubh D}
    let piLimit:=max (a+3*i) (max (4*m+4*i-e) (2*m+a+2*i-h))
    let V:=ext (planeValue s+planeMap (C y))
    let cY:=ext (planeMap (D.f1.eval (C y)))
-   ((e=0∧i=0)∨(e=1∧i=0)∨(e=1∧i=1)) ∧
-   ord x (ext (planeMap Ndom))=e ∧
-   0≤ a ∧ -i≤ h ∧ -i≤ o∧a+h=2*o+y₁∧θ=o+2*g ∧
-   0≤ m∧m+4*udQ D x≤2*θ∧2*((m+1)/2)-2*i+4*udQ D x≤ k ∧
-   loss≤ max 0 (2*m-θ)+2*i ∧
-   (V=0∨e-i-m≤ ord x V)∧(0< m→ V≠0∧ord x V=e-i-m) ∧
-   (cY=0∨3*(e-i)≤ ord x cY) ∧
-   (z=0∨z=1)∧(y₁=0∨y₁=1)∧o=2*ord x (ext B.next)+z ∧
-   ((m+1)/2>θ-m→θ-m-i-a=2*ρ) ∧
-   min ((m+1)/2) (θ-m)-i≤ a+2*ρ ∧
-   g-i-ρ-(max 0 (θ-(m+1)/2-h-i)+1)/2≤ ord x (ext A.P) ∧
-   (-piLimit≤ ord x (ext R^4+ext (planeMap Ndom)*ext T^4)) ∧
-   (-(piLimit+1)≤4*ord x (ext T)) ∧
-   (e=1→y₁=(if 0< g then 1 else 0)∧z=(if 0< g₁ then 1 else 0)):=by
+   ((e=0/\i=0)\/(e=1/\i=0)\/(e=1/\i=1))/\
+   ord x (ext (planeMap Ndom))=e/\
+   0<=a/\ -i<=h/\ -i<=o/\a+h=2*o+y₁/\θ=o+2*g/\
+   0<=m/\m+4*udQ D x<=2*θ/\2*((m+1)/2)-2*i+4*udQ D x<=k/\
+   loss<=max 0 (2*m-θ)+2*i/\
+   (V=0\/e-i-m<=ord x V)/\(0< m->V≠0/\ord x V=e-i-m)/\
+   (cY=0\/3*(e-i)<=ord x cY)/\
+   (z=0\/z=1)/\(y₁=0\/y₁=1)/\o=2*ord x (ext B.next)+z/\
+   ((m+1)/2>θ-m->θ-m-i-a=2*ρ)/\
+   min ((m+1)/2) (θ-m)-i<=a+2*ρ /\
+   g-i-ρ-(max 0 (θ-(m+1)/2-h-i)+1)/2<=ord x (ext A.P)/\
+   (-piLimit<=ord x (ext R^4+ext (planeMap Ndom)*ext T^4))/\
+   (-(piLimit+1)<=4*ord x (ext T))/\
+   (e=1->y₁=(if 0< g then 1 else 0)/\z=(if 0< g₁ then 1 else 0)):=by
  let a:=ext (planeMap (D.gj 2))
  let b:=ext (planeMap (D.gj 1))
  let Q₀:=ext (planeMap q)
@@ -111,7 +111,7 @@ theorem uAil {D:ubN} {s:ubh D}
  let g:=ext (planeMap A.G)
  let G₁:=ext (planeMap (A.secondG B))
  let yf:=ext (planeMap A.Y)
- let Y₁:=ext (planeMap (alphaY (C A.eta) B.num B.den))
+ let Y₁:=ext (planeMap (k3t (C A.eta) B.num B.den))
  let f₁:=ext A.layer.next
  let f₂:=ext B.next
  let α:=ord x a
@@ -137,9 +137,9 @@ theorem uAil {D:ubN} {s:ubh D}
  have G₁n:G₁≠0:=(_root_.map_ne_zero ext).mpr (nz _ g₁n)
  have Qn:ext A.Q≠0:=(_root_.map_ne_zero ext).mpr (A.uABu bn width).1
  have yp:A.Y.Separable:=uic A.layer.coprime
- have y1p:(alphaY (C A.eta) B.num B.den).Separable:=uic B.coprime
+ have a9:(k3t (C A.eta) B.num B.den).Separable:=uic B.coprime
  have yn:yf≠0:=(_root_.map_ne_zero ext).mpr (nz _ yp.ne_zero)
- have y1n:Y₁≠0:=(_root_.map_ne_zero ext).mpr (nz _ y1p.ne_zero)
+ have aj:Y₁≠0:=(_root_.map_ne_zero ext).mpr (nz _ a9.ne_zero)
  have qR:Q₀=f₁*g^2:=by
   have h:planeMap q=A.layer.next*(planeMap A.G)^2:=A.layer.wronskian
   simpa only [Q₀,f₁,g,map_mul,map_pow] using congrArg ext h
@@ -157,7 +157,7 @@ theorem uAil {D:ubN} {s:ubh D}
   have h:=B.factor
   simpa only [f₁,f₂,Y₁,map_mul,map_pow] using congrArg ext h
  have f₂Ord:=congrArg (ord x) f₂R
- rw[ord_mul x (pow_ne_zero _ f₂n) y1n,ord_pow x f₂n] at f₂Ord
+ rw[ord_mul x (pow_ne_zero _ f₂n) aj,ord_pow x f₂n] at f₂Ord
  change ord x f₁=2*ord x f₂+ord x Y₁ at f₂Ord
  have ab:a*b=M*(f₁^2*yf):=by
   have aa:planeMap (D.gj 2)*planeMap (D.gj 1)=planeMap Ndom*udN D:=by
@@ -170,57 +170,57 @@ theorem uAil {D:ubN} {s:ubh D}
  rw[ord_mul x aN bN,ord_mul x MN (mul_ne_zero (pow_ne_zero _ fN) yn),
   ord_mul x (pow_ne_zero _ fN) yn,ord_pow x fN] at abO
  change ord x a+ord x b=ord x M+(2*ord x f₁+ord x yf) at abO
- have md:rationalDerivative M=ext (planeMap (C (Ndom.coeff 1))):=by
+ have md:xmE M=ext (planeMap (C (Ndom.coeff 1))):=by
   dsimp only[M]
   rw[uh8,ufU,ue4.1]
- have Md:rationalDerivative M≠0:=md.symm ▸
+ have Md:xmE M≠0:=md.symm ▸
   (_root_.map_ne_zero ext).mpr (nz _ (C_ne_zero.mpr ue4.2.1))
- have Md0:ord x (rationalDerivative M)=0:=by rw[md,uiZ]
+ have ai:ord x (xmE M)=0:=by rw[md,uiZ]
  have Hnorm:H/a=M^3*R₀^4+M^4*T₀^4:=by
   simpa only [H,a,M,R₀,T₀,map_div₀,map_add,map_mul,map_pow] using congrArg ext norm
- have z0 (p:K[X]):0≤ord x (ext (planeMap p)):=by rw[ucj];positivity
- have aReg:0≤ord x a:=z0 _
+ have z0 (p:K[X]):0<=ord x (ext (planeMap p)):=by rw[ucj];positivity
+ have aReg:0<=ord x a:=z0 _
  have bo (P:K[X]) (sep:P.Separable):
-   ord x (ext (planeMap P))=0∨ord x (ext (planeMap P))=1:=by
+   ord x (ext (planeMap P))=0\/ord x (ext (planeMap P))=1:=by
   rw[ucj]
   have h:=rootMultiplicity_le_one_of_separable (sep.map (f:=jK)) x
   omega
  obtain ⟨y,e,m,site,me,bh,m0,mθ,kC,uC,vO,pO,positive,aD,bD,cO⟩:=
-  uA9c s p0 bn p q r qn p2 q2 r2 cap primitive x
+  K2k s p0 bn p q r qn p2 q2 r2 cap primitive x
  let V:=ext (planeValue s+planeMap (C y))
  let P:=ext (planeMap (p+q*C y))
  let cY:=ext (planeMap (D.f1.eval (C y)))
  let h:=ord x b-e
  let piBound:=max (α+3*i) (max (4*m+4*i-e) (2*m+α+2*i-h))
  have Hform:H=a*V^4+b*V^2+cY:=by
-  simpa only [H,a,V,b,cY,map_add,map_mul,map_pow] using congrArg ext (uA9d s y)
- obtain ⟨Wn,Wl,To⟩:=uARi (a:=a) (b:=b) (c:=cY) (V:=V) (H:=H)
-  (M:=M) (R:=R₀) (T:=T₀) x aN bN MN Tne Md Md0 Hnorm Hform e i m me vO cO
+  simpa only [H,a,V,b,cY,map_add,map_mul,map_pow] using congrArg ext (kNa s y)
+ obtain ⟨Wn,Wl,To⟩:=kTK (a:=a) (b:=b) (c:=cY) (V:=V) (H:=H)
+  (M:=M) (R:=R₀) (T:=T₀) x aN bN MN Tne Md ai Hnorm Hform e i m me vO cO
  obtain ⟨l₀,b₀,_⟩:=A.shifted_odd_plane_equations qn y
  have line:Q₀*V+P=M*a*(γ*R₀)^2:=by
   simpa only [Q₀,V,P,M,a,γ,R₀,map_add,map_mul,map_pow] using congrArg ext l₀
- have pO':P=0∨(m+1)/2+(e-i)≤ ord x P:=by simpa only [add_sub_assoc] using pO
- have polar:=uAZc (a:=a) (p:=P) (q:=Q₀) (v:=V) (M:=M) (gamma:=γ) (R:=R₀)
+ have pO':P=0\/(m+1)/2+(e-i)<=ord x P:=by simpa only [add_sub_assoc] using pO
+ have polar:=kTM (a:=a) (p:=P) (q:=Q₀) (v:=V) (M:=M) (gamma:=γ) (R:=R₀)
   x aN Q₀n MN γN Rne γ0 line e i m me m0 (z0 q) vO pO' positive
- have sh:i≤e:=by
-  change (e=0∧i=0)∨(e=1∧i=0)∨(e=1∧i=1) at site
+ have sh:i<=e:=by
+  change (e=0/\i=0)\/(e=1/\i=0)\/(e=1/\i=1) at site
   rcases site with h|h|h
   ·rw[h.1,h.2]<;>decide
   ·rw[h.1,h.2]<;>decide
   ·rw[h.1,h.2]<;>decide
- have bd:rationalOdd (b*V)=rationalOdd (b*P/Q₀)+γ*M*R₀/g*ext A.P:=by
+ have bd:xvp (b*V)=xvp (b*P/Q₀)+γ*M*R₀/g*ext A.P:=by
   have e:=congrArg ext b₀
   simp only[map_mul,map_add,map_div₀,←uts] at e
   rw[mul_div_assoc b P Q₀]
   simpa only [b,V,P,Q₀,γ,M,R₀,g,map_add,map_mul,map_div₀] using e
  have payB (Pn:A.P≠0):=
-  uARh x bN Q₀n MN gn γN Rne ((_root_.map_ne_zero ext).mpr Pn) γ0 bd e i m me
+  kMW x bN Q₀n MN gn γN Rne ((_root_.map_ne_zero ext).mpr Pn) γ0 bd e i m me
    pO' bD
  have factor:α+h=2*ord x f₁+ord x yf:=by
   rw[me] at abO
   unfold α h
   linarith only[abO]
- change 2*((m+1)/2)-2*i+4*udQ D x≤ord x (ext (udG p q r)) at kC
+ change 2*((m+1)/2)-2*i+4*udQ D x<=ord x (ext (udG p q r)) at kC
  have Pn:A.P≠0:=by
   intro z
   have exp:=A.cross_eq B
@@ -228,14 +228,14 @@ theorem uAil {D:ubN} {s:ubh D}
   exact mul_ne_zero B.next_ne (pow_ne_zero 2 (nz _ data.cross_ne)) exp.symm
  have low:=(A.u15 bn x).1
  refine ⟨y,e,m,site,me,aReg,bh,low,factor,qOrd,m0,mθ,kC,uC,vO,positive,cO,
-  bo _ y1p,bo _ yp,f₂Ord,polar.2,polar.1,payB Pn,Wl,To,?_⟩
+  bo _ a9,bo _ yp,f₂Ord,polar.2,polar.1,payB Pn,Wl,To,?_⟩
  intro en
  have order:ord x M=1:=me.trans en
  have loc₀:Ndom*A.layer.den^4=(C A.gamma)^4*A.Y+A.G^4:=A.layer.locator
- have loc₁:Ndom*B.den^4=(C A.gamma)^4*alphaY (C A.eta) B.num B.den+(A.secondG B)^4:=B.locator
- exact ⟨u41 x A.gamma A.gamma_ne A.layer.den A.Y A.G yp
+ have loc₁:Ndom*B.den^4=(C A.gamma)^4*k3t (C A.eta) B.num B.den+(A.secondG B)^4:=B.locator
+ exact ⟨a7 x A.gamma A.gamma_ne A.layer.den A.Y A.G yp
   (fun z=> gn (by dsimp only[g];rw[z,map_zero,map_zero])) loc₀ order,
-  u41 x A.gamma A.gamma_ne B.den _ _ y1p g₁n loc₁ order⟩
+  a7 x A.gamma A.gamma_ne B.den _ _ a9 g₁n loc₁ order⟩
 end
 section
 open Polynomial ubl ubY ucP
@@ -243,18 +243,18 @@ open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators
 set_option maxHeartbeats 500000
 set_option maxRecDepth 5200
-theorem uAd5 {F:Type*} [Field F] [CharP F 2]
+theorem kML {F:Type*} [Field F] [CharP F 2]
   (a b:F[X]) (an:a≠0) (bn:b≠0) (dn:(a*b).derivative≠0) (S:Finset F):
-  (∑ x∈S,((a.rootMultiplicity x:ℤ)-(a.rootMultiplicity x:ℤ)%2))≤(a*b).derivative.natDegree:=by
+  (∑ x∈S,((a.rootMultiplicity x:ℤ)-(a.rootMultiplicity x:ℤ)%2))<=(a*b).derivative.natDegree:=by
  have point (x:F) (_:x∈S):
-   ((a.rootMultiplicity x:ℤ)-(a.rootMultiplicity x:ℤ)%2)≤
+   ((a.rootMultiplicity x:ℤ)-(a.rootMultiplicity x:ℤ)%2)<=
     ((a*b).derivative.rootMultiplicity x:ℤ):=by
-  have d:=(uAc0 x (a*b) (mul_ne_zero an bn) dn).1
+  have d:=(JnG x (a*b) (mul_ne_zero an bn) dn).1
   rw[rootMultiplicity_mul (mul_ne_zero an bn)] at d
   push_cast at d
   omega
  have d:=uj9 (a*b).derivative S
- have e:(∑ x∈S,((a*b).derivative.rootMultiplicity x:ℤ))≤(a*b).derivative.natDegree:=by exact_mod_cast d
+ have e:(∑ x∈S,((a*b).derivative.rootMultiplicity x:ℤ))<=(a*b).derivative.natDegree:=by exact_mod_cast d
  exact (Finset.sum_le_sum point).trans e
 local notation "K" => BinaryIRSProfile.Field
 local notation "E" => FractionRing K[X]
@@ -284,30 +284,30 @@ theorem u8l (A:NativeAlphaData s p q R T)
   unfold inv
   rw[←C_mul,inv_mul_cancel₀ A.gamma_ne,map_one]
  refine ⟨u*inv,v-u*inv*A.nu,?_⟩
- unfold secondG alphaG
+ unfold secondG k3u
  calc
   _=u*(inv*C A.gamma)*B.num+v*B.den:=by ring
   _=_:=by rw[unit,mul_one,h]
 theorem uBFf (A:NativeAlphaData s p q R T)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
-  (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<522963):
-  ∃ j:ℕ,∃ a e:K[X],j≤19∧a≠0∧e≠0∧IsCoprime a e ∧
-   A.secondG B=a^(2^j)∧B.den=e^(2^j)∧(a*e).derivative≠0:=by
+  (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<525067):
+  ∃ j:ℕ,∃ a e:K[X],j<=19/\a≠0/\e≠0/\IsCoprime a e/\
+   A.secondG B=a^(2^j)/\B.den=e^(2^j)/\(a*e).derivative≠0:=by
  obtain ⟨gn,gd⟩:=A.uln B bn width
- let Level (j:ℕ):Prop:= ∃ a e:K[X],A.secondG B=a^(2^j)∧B.den=e^(2^j)
+ let Level (j:ℕ):Prop:= ∃ a e:K[X],A.secondG B=a^(2^j)/\B.den=e^(2^j)
  have base:Level 0:=⟨A.secondG B,B.den,by simp⟩
- have bound (j:ℕ) (h:Level j):j≤19:=by
+ have bound (j:ℕ) (h:Level j):j<=19:=by
   obtain ⟨a,e,h₁,h₂⟩:=h
   have deg:=gd
   rw[h₁,h₂,natDegree_pow a (2^j),natDegree_pow e (2^j)] at deg
   have dvd:=Nat.dvd_sub (dvd_mul_right (2^j) a.natDegree) (dvd_mul_right (2^j) e.natDegree)
   rw[show (2:ℕ)^j*a.natDegree-(2:ℕ)^j*e.natDegree=524288 by omega] at dvd
-  have le:(2:ℕ)^j≤2^19:=Nat.le_of_dvd (by decide:0<524288) dvd
+  have le:(2:ℕ)^j<=2^19:=Nat.le_of_dvd (by decide:0<524288) dvd
   by_contra! late
   exact (not_le_of_gt (pow_lt_pow_right₀ (by decide:(1:ℕ)<2) late)) le
  let j:=Nat.findGreatest Level 19
- have jh:j≤19:=Nat.findGreatest_le _
- obtain ⟨a,e,h₁,h₂⟩:Level j:=Nat.findGreatest_spec (by decide:0≤19) base
+ have jh:j<=19:=Nat.findGreatest_le _
+ obtain ⟨a,e,h₁,h₂⟩:Level j:=Nat.findGreatest_spec (by decide:0<=19) base
  have hp:0<(2:ℕ)^j:=by positivity
  have an:a≠0:=fun z=> gn (by rw[h₁,z,zero_pow (Nat.ne_of_gt hp)])
  have en:e≠0:=fun z=> B.den_ne (by rw[h₂,z,zero_pow (Nat.ne_of_gt hp)])
@@ -316,7 +316,7 @@ theorem uBFf (A:NativeAlphaData s p q R T)
  have cop:=((A.u8l B).of_isCoprime_of_dvd_left ad).of_isCoprime_of_dvd_right ed
  refine ⟨j,a,e,jh,an,en,cop,h₁,h₂,?_⟩
  intro z
- obtain ⟨az,ez⟩:=(uAtG cop).mp z
+ obtain ⟨az,ez⟩:=(YJY cop).mp z
  obtain ⟨a',aR⟩:=(uiP _).mp az
  obtain ⟨e',eR⟩:=(uiP _).mp ez
  have next:Level (j+1):=by
@@ -324,7 +324,7 @@ theorem uBFf (A:NativeAlphaData s p q R T)
   ·rw[h₁,aR,←pow_mul,pow_succ,Nat.mul_comm 2]
   ·rw[h₂,eR,←pow_mul,pow_succ,Nat.mul_comm 2]
  have h:=Nat.le_findGreatest (bound _ next) next
- change j+1≤ j at h
+ change j+1<=j at h
  omega
 end ProximityPrize.SubmissionBinaryLower.ubQ.NativeAlphaData
 namespace ProximityPrize.SubmissionBinaryLower.ubQ
@@ -339,7 +339,7 @@ local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
 noncomputable def uf0 (j:ℕ) (a:K[X]) (x:L):ℤ:=
  ((2^j:ℕ):ℤ)*(((a.map jK).rootMultiplicity x:ℤ)-((a.map jK).rootMultiplicity x:ℤ)%2)
-private theorem uC8j (a:K[X]) (an:a≠0) (j:ℕ) (x:L):
+private theorem a8 (a:K[X]) (an:a≠0) (j:ℕ) (x:L):
   ord x (ext (planeMap (a^(2^j))))=((2^j:ℕ):ℤ)*(ord x (ext (planeMap a))):=by
  have non:ext (planeMap a)≠0:=(_root_.map_ne_zero ext).mpr
   ((_root_.map_ne_zero_iff planeMap (IsFractionRing.injective K[X] E)).mpr an)
@@ -348,58 +348,58 @@ theorem uk9 (j:ℕ) (a:K[X]) (an:a≠0) (x:L):
   let H:=((2^j:ℕ):ℤ)
   let g:=ord x (ext (planeMap (a^(2^j))))
   let charge:=uf0 j a x
-  0≤ g∧g%H=0∧charge=H*(g/H-(g/H)%2) ∧
-   0≤ charge∧g-H≤ charge∧(g≤0∨H≤ g)∧(g≤ H∨2*H≤ g):=by
+  0<=g/\g%H=0/\charge=H*(g/H-(g/H)%2)/\
+   0<=charge/\g-H<=charge/\(g<=0\/H<=g)/\(g<=H\/2*H<=g):=by
  let H:ℤ:=((2^j:ℕ):ℤ)
  let n:ℤ:=(a.map jK).rootMultiplicity x
- have hn:0≤ n:=by positivity
+ have hn:0<=n:=by positivity
  have hp:0< H:=by positivity
  have g:ord x (ext (planeMap (a^(2^j))))=H*n:=by
-  rw[uC8j a an,ucj]
- change 0≤ ord x (ext (planeMap (a^(2^j)))) ∧
-  ord x (ext (planeMap (a^(2^j))))%H=0 ∧
+  rw[a8 a an,ucj]
+ change 0<=ord x (ext (planeMap (a^(2^j))))/\
+  ord x (ext (planeMap (a^(2^j))))%H=0/\
   uf0 j a x=H*(ord x (ext (planeMap (a^(2^j))))/H-
-   (ord x (ext (planeMap (a^(2^j))))/H)%2)∧_
+   (ord x (ext (planeMap (a^(2^j))))/H)%2)/\_
  rw[g]
  have div:H*n/H=n:=Int.mul_ediv_cancel_left _ (ne_of_gt hp)
  have mod:(H*n)%H=0:=by rw[Int.mul_emod_right]
- have e0:0≤ n-n%2:=by omega
- have e1:n-1≤ n-n%2:=by omega
+ have e0:0<=n-n%2:=by omega
+ have e1:n-1<=n-n%2:=by omega
  refine ⟨mul_nonneg hp.le hn,mod,?_,mul_nonneg hp.le e0,?_,?_,?_⟩
  ·rw[div]
   rfl
  ·have b:=mul_le_mul_of_nonneg_left e1 hp.le
-  change H*n-H≤ H*(n-n%2)
+  change H*n-H<=H*(n-n%2)
   linarith only[b]
  ·rcases eq_or_lt_of_le hn with e|e
   ·left
    rw[←e,mul_zero]
   ·right
-   have h:1≤ n:=by omega
+   have h:1<=n:=by omega
    simpa only [mul_one] using mul_le_mul_of_nonneg_left h hp.le
- ·by_cases h:n≤1
+ ·by_cases h:n<=1
   ·left
    simpa only [mul_one] using mul_le_mul_of_nonneg_left h hp.le
   ·right
-   have e:2≤ n:=by omega
+   have e:2<=n:=by omega
    simpa only [mul_comm H (2:ℤ)] using mul_le_mul_of_nonneg_left e hp.le
-theorem uDiI (j:ℕ) (level:4≤ j) (az z:ℤ)
+theorem kNb (j:ℕ) (level:4<=j) (az z:ℤ)
   (p:az=((2^(j-4):ℕ):ℤ)*z):
-  16*az≤5*((2^j:ℕ):ℤ)∨6*((2^j:ℕ):ℤ)≤16*az:=by
+  16*az<=5*((2^j:ℕ):ℤ)\/6*((2^j:ℕ):ℤ)<=16*az:=by
  have e:(2:ℕ)^j=16*2^(j-4):=by
   rw[←show (2:ℕ)^4=16 by decide,←pow_add,Nat.add_sub_of_le level]
  have w:((2^j:ℕ):ℤ)=16*((2^(j-4):ℕ):ℤ):=by exact_mod_cast e
- have pos:0≤16*((2^(j-4):ℕ):ℤ):=by positivity
- by_cases h:z≤5
+ have pos:0<=16*((2^(j-4):ℕ):ℤ):=by positivity
+ by_cases h:z<=5
  ·left
   rw[p,w]
   calc
    _=(16*((2^(j-4):ℕ):ℤ))*z:=by ring
-   _≤(16*((2^(j-4):ℕ):ℤ))*5:=mul_le_mul_of_nonneg_left h pos
+   _<=(16*((2^(j-4):ℕ):ℤ))*5:=mul_le_mul_of_nonneg_left h pos
    _=_:=by ring
  ·right
   rw[p,w]
   calc
    _=(16*((2^(j-4):ℕ):ℤ))*6:=by ring
-   _≤(16*((2^(j-4):ℕ):ℤ))*z:=mul_le_mul_of_nonneg_left (by omega) pos
+   _<=(16*((2^(j-4):ℕ):ℤ))*z:=mul_le_mul_of_nonneg_left (by omega) pos
    _=_:=by ring

@@ -19,12 +19,10 @@ local notation "ext" => extend (algebraMap K L)
 variable {D:ubN} {s:ubh D} {p q r:K[X]} {R T:E}
 variable {A:NativeAlphaData s p q R T}
 variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
-
-local notation "∂" => rationalDerivative
-
-private theorem uBhP (x:L) {a b f d:EL} (an:a≠0) (bn:b≠0) (fn:f≠0)
+local notation "∂" => xmE
+private theorem a7 (x:L) {a b f d:EL} (an:a≠0) (bn:b≠0) (fn:f≠0)
  (eq:f+1=a+b) (dn:d≠0) (sn:∂ a/a+d≠0) (fp:0<ord x f) (bp:0<ord x b) :
- min (min (ord x f-1) (ord x b-1)) (ord x d)≤ord x (∂ a/a+d):=by
+ min (min (ord x f-1) (ord x b-1)) (ord x d)<=ord x (∂ a/a+d):=by
  by_cases z:∂ a=0
  ·rw[z,zero_div,zero_add];exact min_le_right _ _
  have e:f+b=a+1:=by
@@ -41,22 +39,19 @@ private theorem uBhP (x:L) {a b f d:EL} (an:a≠0) (bn:b≠0) (fn:f≠0)
  rw[dh] at hd
  have hl:=ulG x (div_ne_zero z an) dn sn
  rw[ord_div x z an,hu] at hl
- clear * - hl hd lo;omega
-
-theorem uBhV (data:A.TerminalData B r) (x:L) (m:ℤ) :
+ clear*- hl hd lo;omega
+theorem qs (data:A.TerminalData B r) (x:L) (m:ℤ) :
  ord x (ext data.direction)=(data.pointNumbers x m).firstDirection-(data.pointNumbers x m).secondNumerator:=by
  change _=ord x (ext R)-ord x (ext (planeMap (A.secondG B)))
  have z:=congrArg (ord x) (congrArg ext data.R_eq)
- rw[map_mul,ord_mul x (extN5 data.secondG_ne) (extend_ne data.direction_ne)] at z
+ rw[map_mul,ord_mul x (kuR data.secondG_ne) (extend_ne data.direction_ne)] at z
  exact (eq_sub_iff_add_eq.mpr ((add_comm _ _).trans z.symm))
-
-theorem uBhg (data:A.TerminalData B r) (input:NativeInputs A r) (x:L) (m:ℤ) :
+theorem qu (data:A.TerminalData B r) (input:NativeInputs A r) (x:L) (m:ℤ) :
  ord x (ext (planeMap (D.gj 1)/planeMap Ndom))=(data.pointNumbers x m).middle:=by
  have mn:Ndom≠0:=by intro hz;have a:=ucP.udu;rw[hz,natDegree_zero] at a;omega
- rw[map_div₀,ord_div x (extN5 input.bn) (extN5 mn)]
+ rw[map_div₀,ord_div x (kuR input.bn) (kuR mn)]
  rfl
-
-theorem uBhW (data:A.TerminalData B r) (input:NativeInputs A r) (x:L) (e:K[X])
+theorem Kdv (data:A.TerminalData B r) (input:NativeInputs A r) (x:L) (e:K[X])
  (dPow:B.den=e^(2^5)) {f:EL} (hf:rho data=f^((2:ℕ)^0))
  {kind:TerminalSiteKind} {m:ℤ} (pr:TerminalPointRows kind (data.pointNumbers x m))
  (dn:∂ (ext (planeMap (D.gj 1)/planeMap Ndom)*ext data.direction)≠0) :
@@ -67,30 +62,30 @@ theorem uBhW (data:A.TerminalData B r) (input:NativeInputs A r) (x:L) (e:K[X])
  let w:=g-n.firstDirection
  let l:=ext (planeMap (D.gj 1)/planeMap Ndom)
  let h:=ord x (∂ (l*ext data.direction)/(l*ext data.direction))+ord x l
- ∀ b:ℤ,b≤n.middle →
-   b-(b-w)%2≤h ∧
-   (0<ord x f → r+i<2*g →
-    min (min (b+ord x f-1) (b+g-(r+i)/2-1)) (2*r-n.finalSource-n.leading)≤h):=by
+ ∀ b:ℤ,b<=n.middle →
+   b-(b-w)%2<=h/\
+   (0<ord x f->r+i<2*g →
+    min (min (b+ord x f-1) (b+g-(r+i)/2-1)) (2*r-n.finalSource-n.leading)<=h):=by
  intro n i g t w l h b low
- have lm:ord x l=n.middle:=uBhg data input x m
- have ud:ord x (ext data.direction)= -w:=by rw[uBhV data x m];dsimp only[w,g,n];omega
+ have lm:ord x l=n.middle:=qu data input x m
+ have ud:ord x (ext data.direction)= -w:=by rw[qs data x m];dsimp only[w,g,n];omega
  have nz:=Z5.nz dn
  constructor
  ·have lo:=ugV x nz dn
   have h1:ord x (l*ext data.direction)=n.middle-w:=by
     rw[ord_mul x (left_ne_zero_of_mul nz) (extend_ne data.direction_ne),lm,ud];omega
-  change ord x (l*ext data.direction)-ord x (l*ext data.direction)%2≤_ at lo
+  change ord x (l*ext data.direction)-ord x (l*ext data.direction)%2<=_ at lo
   dsimp only[h]
   rw[ord_div x dn nz,lm,h1]
   rw[h1] at lo
-  clear * - lo low;omega
+  clear*- lo low;omega
  intro fp gap
- let a:=ext (rhoErrorA data)
- let c:=ext (rhoErrorB A B)
+ let a:=ext (YKM data)
+ let c:=ext (YKQ A B)
  let d:=(ext (A.terminalCross B))^4/((ext (planeMap (C A.gamma)))^4*ext (A.terminalY B)*ext (planeMap A.Y))
  have bn:c≠0:=extend_ne (div_ne_zero (mul_ne_zero (plane_ne data.secondG_ne) (plane_ne A.layer.den_ne)) data.terminalCross_ne)
- have ng:=extN5 (C_ne_zero.mpr A.gamma_ne)
- have ny:ext (planeMap A.Y)≠0:=extN5 (uic A.layer.coprime).ne_zero
+ have ng:=kuR (C_ne_zero.mpr A.gamma_ne)
+ have ny:ext (planeMap A.Y)≠0:=kuR (uic A.layer.coprime).ne_zero
  have nt:=extend_ne (A.ulL B)
  have nc:=extend_ne data.terminalCross_ne
  have nd:d≠0:=div_ne_zero (pow_ne_zero _ nc) (mul_ne_zero (mul_ne_zero (pow_ne_zero _ ng) nt) ny)
@@ -101,13 +96,13 @@ theorem uBhW (data:A.TerminalData B r) (input:NativeInputs A r) (x:L) (e:K[X])
  have ii:=pr.first_source_simple
  have fr:=pr.first_denominator_nonneg
  have co:ord x c=g+n.firstDenominator-n.crossPolynomial:=(u2r data x).2
- have bl:g-(t+i)/2≤ord x c:=by
+ have bl:g-(t+i)/2<=ord x c:=by
    rw[co]
    dsimp only[t,n,i]
    have nn:=pr.leading_nonneg
-   have ni:0≤kind.lowAllowance:=by cases kind <;> decide
-   clear * - hm ff ss er ii fr nn ni;omega
- have bp:0<ord x c:=by clear * - bl gap;omega
+   have ni:0<=kind.lowAllowance:=by cases kind <;> decide
+   clear*- hm ff ss er ii fr nn ni;omega
+ have bp:0<ord x c:=by clear*- bl gap;omega
  have dc:ord x d=4*n.crossPolynomial-n.finalSource-n.initialSource:=by
   have zg:ord x (ext (planeMap (C A.gamma)))=0:=by
    rw[ucj]
@@ -120,17 +115,17 @@ theorem uBhW (data:A.TerminalData B r) (input:NativeInputs A r) (x:L) (e:K[X])
  have line:ord x d+n.middle=2*t-n.finalSource-n.leading:=by
   rw[dc]
   dsimp only[t,n]
-  clear * - ff ss er;omega
- have he:∂ a/a+d=∂ (l*ext data.direction)/(l*ext data.direction):=uAsH data e dPow
+  clear*- ff ss er;omega
+ have he:∂ a/a+d=∂ (l*ext data.direction)/(l*ext data.direction):=K5c data e dPow
  have e1:f+1=a+c:=by
   have hh:rho data=f:=by simpa using hf
   rw[←hh];exact uwA data
  have fn:f≠0:=by
   have hh:rho data=f:=by simpa using hf
   rw[←hh];exact rho_ne data
- have cost:=uBhP x (u39 data) bn fn e1 nd (by rw[he];exact div_ne_zero dn nz) fp bp
+ have cost:=a7 x (u39 data) bn fn e1 nd (by rw[he];exact div_ne_zero dn nz) fp bp
  rw[he] at cost
  dsimp only[h];rw[lm]
- clear * - cost line low bl;omega
+ clear*- cost line low bl;omega
 end
 end ProximityPrize.SubmissionBinaryLower.T60

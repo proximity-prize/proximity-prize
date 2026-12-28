@@ -7,4 +7,4 @@ open uke ukI
 set_option maxHeartbeats 1950000
 set_option maxRecDepth 65536
 noncomputable def ujj (c:T3Cert):Bool:=
- uje.recoveryRow c || ukI.uAD6 c
+ uje.ky1 c || ukI.klq c

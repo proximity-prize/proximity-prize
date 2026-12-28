@@ -64,68 +64,65 @@ private theorem rootAux (i:ℕ) (p:F[X]):
   ·subst j;simp[coeff_residue,eq]
   simp[coeff_residue,coeff_monomial,k]
 private theorem root (i:ℕ) (p:F[X]):
-  ∃ q:F[X],residue 64 i p=Polynomial.X^i*q^64∧64*q.natDegree≤p.natDegree:=by
+  ∃ q:F[X],residue 64 i p=Polynomial.X^i*q^64/\64*q.natDegree<=p.natDegree:=by
  obtain ⟨q,e⟩:=rootAux i p
  refine ⟨q,e,?_⟩
  by_cases zero:q=0
  ·simp[zero]
- have bound:(residue 64 i p).natDegree≤p.natDegree:=by
+ have bound:(residue 64 i p).natDegree<=p.natDegree:=by
   apply natDegree_le_iff_coeff_eq_zero.mpr
   intro j hj
   simp[coeff_residue,coeff_eq_zero_of_natDegree_lt hj]
  rw[e,natDegree_mul (pow_ne_zero _ X_ne_zero) (pow_ne_zero _ zero),
   natDegree_X_pow,natDegree_pow] at bound
  omega
-
-
 private theorem recover (p:F[X]):(∑i ∈ Finset.range 64,residue 64 i p)=p:=by
  ext k
  rw[finsetSum_coeff]
  simp only[coeff_residue]
  rw[Finset.sum_ite_eq]
  exact if_pos (Finset.mem_range.mpr (Nat.mod_lt _ (by decide)))
-
-def assemble (n:ℕ) (a:ℕ→F[X]):F[X][X]:=∑j∈Finset.range (n+1),monomial j (a j)
-theorem asmCoeff (n:ℕ) (a:ℕ→F[X]) (j:ℕ):
- (assemble n a).coeff j=if j≤n then a j else 0:=by
+def assemble (n:ℕ) (a:ℕ->F[X]):F[X][X]:=∑j∈Finset.range (n+1),monomial j (a j)
+theorem qHy (n:ℕ) (a:ℕ->F[X]) (j:ℕ):
+ (assemble n a).coeff j=if j<=n then a j else 0:=by
  unfold assemble
  rw[finsetSum_coeff]
  simp only[coeff_monomial,Finsupp.single_apply,Finset.sum_ite_eq',Finset.sum_ite_eq,Finset.mem_range,Nat.lt_succ_iff]
-theorem asmBound {n m:ℕ} {a:ℕ→F[X]} (h:∀j,j≤n→(a j).natDegree≤m):
- (assemble n a).natDegree≤n ∧ wdegBiDom 0 (assemble n a)≤m:=by
+theorem qHE {n m:ℕ} {a:ℕ->F[X]} (h:∀j,j<=n->(a j).natDegree<=m):
+ (assemble n a).natDegree<=n/\wdegBiDom 0 (assemble n a)<=m:=by
  constructor
  ·rw[natDegree_le_iff_coeff_eq_zero]
-  intro j hj;rw[asmCoeff,if_neg (by omega)]
+  intro j hj;rw[qHy,if_neg (by omega)]
  rw[urH]
  intro j i nz
- rw[asmCoeff] at nz;split at nz
+ rw[qHy] at nz;split at nz
  ·rename_i jt;simpa using (le_natDegree_of_ne_zero nz).trans (h j jt)
  simp at nz
 def Slice (i:ℕ) (A P:F[X][X]):Prop:=
  ∀j:ℕ,residue 64 i (A.coeff j)=Polynomial.X^i*(P.coeff j)^64
 theorem slices {n m:ℕ} {A:F[X][X]} (i:ℕ)
- (da:A.natDegree≤n) (wa:wdegBiDom 0 A≤m):
- ∃P:F[X][X],P.natDegree≤n ∧ wdegBiDom 0 P≤m/64 ∧ Slice i A P:=by
+ (da:A.natDegree<=n) (wa:wdegBiDom 0 A<=m):
+ ∃P:F[X][X],P.natDegree<=n/\wdegBiDom 0 P<=m/64/\Slice i A P:=by
  choose a ha hd using (fun j=>root i (A.coeff j))
- have sm (j:ℕ) (_:j≤n):(a j).natDegree≤m/64:=by
+ have sm (j:ℕ) (_:j<=n):(a j).natDegree<=m/64:=by
   have h:=(hd j).trans (wcoeff wa j);omega
- obtain ⟨d,w⟩:=asmBound sm
+ obtain ⟨d,w⟩:=qHE sm
  refine ⟨_,d,w,?_⟩
- intro j;rw[asmCoeff];split
+ intro j;rw[qHy];split
  ·exact ha j
  rename_i u
  rw[coeff_eq_zero_of_natDegree_lt (by omega),zero_pow (by decide),mul_zero]
  ext;simp[coeff_residue]
-theorem resSum {ι':Type*} (i:ℕ) (s:Finset ι') (f:ι'→F[X]):
+theorem qIV {ι':Type*} (i:ℕ) (s:Finset ι') (f:ι'->F[X]):
  residue 64 i (∑j∈s,f j)=∑j∈s,residue 64 i (f j):=by
  ext k
  rw[coeff_residue,finsetSum_coeff,finsetSum_coeff]
  split <;> rename_i h <;>simp [coeff_residue,h]
-theorem findSlice {n m:ℕ} {A:F[X][X]} {l:F[X]} (da:A.natDegree≤n) (wa:wdegBiDom 0 A≤m)
+theorem qIT {n m:ℕ} {A:F[X][X]} {l:F[X]} (da:A.natDegree<=n) (wa:wdegBiDom 0 A<=m)
  (ne:A.eval l≠0):
- ∃i:ℕ,∃P:F[X][X],P.natDegree≤n ∧ wdegBiDom 0 P≤m/64 ∧ Slice i A P ∧ eval₂ φ l P≠0:=by
+ ∃i:ℕ,∃P:F[X][X],P.natDegree<=n/\wdegBiDom 0 P<=m/64/\Slice i A P/\eval₂ φ l P≠0:=by
  by_contra! bad
- have all (i:ℕ):∃P:F[X][X], P.natDegree≤n ∧ Slice i A P ∧ eval₂ φ l P=0:=by
+ have all (i:ℕ):∃P:F[X][X],P.natDegree<=n/\Slice i A P/\eval₂ φ l P=0:=by
   obtain ⟨P,hp,wp,sp⟩:=slices i da wa
   exact ⟨P,hp,sp,bad i P hp wp sp⟩
  choose P hp hsp hz using all
@@ -141,25 +138,25 @@ theorem findSlice {n m:ℕ} {A:F[X][X]} {l:F[X]} (da:A.natDegree≤n) (wa:wdegBi
  rw[eval_mul,eval_map,hz,mul_zero]
 def binom (A:F[X][X]) (n:ℕ) (p e:F[X]):F[X]:=
  ∑j∈Finset.range (n+1),A.coeff j*p^j*e^(n-j)
-theorem binom_eq {A:F[X][X]} {n:ℕ} {p e:F[X]} (da:A.natDegree≤n) (en:e≠0):
+theorem binom_eq {A:F[X][X]} {n:ℕ} {p e:F[X]} (da:A.natDegree<=n) (en:e≠0):
  ι (binom A n p e)=eval₂ ι (ι p/ι e) A*ι e^n:=by
  have en':ι e≠0:=fun z=>en ((IsFractionRing.injective F[X] (RatFunc F)) (z.trans (map_zero ι).symm))
  unfold binom
  rw[map_sum,eval₂_eq_sum_range' ι (show A.natDegree<n+1 by omega),Finset.sum_mul]
  apply Finset.sum_congr rfl
  intro j hj
- have jn:j≤n:=by simpa using Finset.mem_range.mp hj
+ have jn:j<=n:=by simpa using Finset.mem_range.mp hj
  rw[map_mul,map_mul,map_pow,map_pow,div_pow,div_eq_mul_inv,pow_sub₀ _ en' jn];ring
-theorem uApv {A P:F[X][X]} {i:ℕ} (s:Slice i A P) (n:ℕ) (p e:F[X]):
+theorem qIX {A P:F[X][X]} {i:ℕ} (s:Slice i A P) (n:ℕ) (p e:F[X]):
  residue 64 i (binom A n (p^64) (e^64))=Polynomial.X^i*(binom P n p e)^64:=by
  unfold binom
- rw[resSum,show (64:ℕ)=2^6 by decide,sum_pow_char_pow,Finset.mul_sum]
+ rw[qIV,show (64:ℕ)=2^6 by decide,sum_pow_char_pow,Finset.mul_sum]
  apply Finset.sum_congr rfl
  intro j _
  rw[show (2:ℕ)^6=64 by decide,pow_right_comm p 64,pow_right_comm e 64,filterMul,filterMul,s,mul_pow,mul_pow]
  ring
-theorem projectedEq {A B P Q:F[X][X]} {n i:ℕ} {p e h:F[X]} (en:e≠0)
- (da:A.natDegree≤n) (db:B.natDegree≤n) (dp:P.natDegree≤n) (dq:Q.natDegree≤n)
+theorem qIQ {A B P Q:F[X][X]} {n i:ℕ} {p e h:F[X]} (en:e≠0)
+ (da:A.natDegree<=n) (db:B.natDegree<=n) (dp:P.natDegree<=n) (dq:Q.natDegree<=n)
  (sp:Slice i A P) (sq:Slice i B Q)
  (eq:eval₂ ι (ι (p^64)/ι (e^64)) A*ι (h^64)=eval₂ ι (ι (p^64)/ι (e^64)) B):
  eval₂ ι (ι p/ι e) P*ι h=eval₂ ι (ι p/ι e) Q:=by
@@ -167,7 +164,7 @@ theorem projectedEq {A B P Q:F[X][X]} {n i:ℕ} {p e h:F[X]} (en:e≠0)
   apply IsFractionRing.injective F[X] (RatFunc F)
   rw[map_mul,binom_eq da (pow_ne_zero _ en),binom_eq db (pow_ne_zero _ en),mul_right_comm,eq]
  have hp:=congrArg (residue 64 i) ee
- rw[filterMul,uApv sp,uApv sq,mul_assoc,←mul_pow] at hp
+ rw[filterMul,qIX sp,qIX sq,mul_assoc,←mul_pow] at hp
  have step:binom P n p e*h=binom Q n p e:=by
   apply sub_eq_zero.mp;apply eq_zero_of_pow_eq_zero (n:=2^6)
   rw[sub_pow_char_pow,show (2:ℕ)^6=64 by decide,sub_eq_zero]
@@ -175,30 +172,30 @@ theorem projectedEq {A B P Q:F[X][X]} {n i:ℕ} {p e h:F[X]} (en:e≠0)
  have en':ι e≠0:=fun z=>en ((IsFractionRing.injective F[X] (RatFunc F)) (z.trans (map_zero ι).symm))
  apply mul_right_cancel₀ (pow_ne_zero n en')
  rw[mul_right_comm,←binom_eq dp en,←binom_eq dq en,←map_mul,step]
-theorem wprod {A B:F[X][X]} {m n:ℕ} (wa:wdegBiDom 0 A≤m) (wb:wdegBiDom 0 B≤n):
- wdegBiDom 0 (A*B)≤m+n:=by
+theorem wprod {A B:F[X][X]} {m n:ℕ} (wa:wdegBiDom 0 A<=m) (wb:wdegBiDom 0 B<=n):
+ wdegBiDom 0 (A*B)<=m+n:=by
  by_cases a:A=0
  ·simp [a,wdegBiDom]
  by_cases b:B=0
  ·simp [b,wdegBiDom]
- rw[uACf 0 a b];exact Nat.add_le_add wa wb
-theorem wmap {A:F[X][X]} {m:ℕ} (wa:wdegBiDom 0 A≤m/64):
- wdegBiDom 0 (A.map φ)≤m:=by
+ rw[kPN 0 a b];exact Nat.add_le_add wa wb
+theorem wmap {A:F[X][X]} {m:ℕ} (wa:wdegBiDom 0 A<=m/64):
+ wdegBiDom 0 (A.map φ)<=m:=by
  rw[urH];intro j i nz
  rw[coeff_map,iterateFrobenius_def,show (2:ℕ)^6=64 by decide] at nz
  have u:=le_natDegree_of_ne_zero nz;rw[natDegree_pow] at u
  have:=wcoeff wa j;omega
-theorem powEval (A:F[X][X]) (p e:F[X]):
+theorem qIS (A:F[X][X]) (p e:F[X]):
  eval₂ ι (ι (p^64)/ι (e^64)) (A.map φ)=(eval₂ ι (ι p/ι e) A)^64:=by
  rw[eval₂_eq_sum_range' ι (show (A.map φ).natDegree<A.natDegree+1 by have:=(natDegree_map_le (p:=A) (f:=φ));omega),
-    eval₂_eq_sum_range,show (64:ℕ)=2^6 by decide,sum_pow_char_pow]
+  eval₂_eq_sum_range,show (64:ℕ)=2^6 by decide,sum_pow_char_pow]
  apply Finset.sum_congr rfl
  intro j _
  rw[coeff_map,iterateFrobenius_def,map_pow,map_pow,map_pow,←div_pow,mul_pow,pow_right_comm]
-theorem uCes {A B P Q:F[X][X]} {p e h:F[X]} {m:ℕ}
+theorem qIY {A B P Q:F[X][X]} {p e h:F[X]} {m:ℕ}
  (en:e≠0) (cp:IsCoprime e p) (large:2*m<64*max p.natDegree e.natDegree)
- (wa:wdegBiDom 0 A≤m) (wb:wdegBiDom 0 B≤m)
- (wp:wdegBiDom 0 P≤m/64) (wq:wdegBiDom 0 Q≤m/64)
+ (wa:wdegBiDom 0 A<=m) (wb:wdegBiDom 0 B<=m)
+ (wp:wdegBiDom 0 P<=m/64) (wq:wdegBiDom 0 Q<=m/64)
  (eq:eval₂ ι (ι (p^64)/ι (e^64)) A*ι (h^64)=eval₂ ι (ι (p^64)/ι (e^64)) B)
  (rel:eval₂ ι (ι p/ι e) P*ι h=eval₂ ι (ι p/ι e) Q):
  A.eval l*eval₂ φ l Q=B.eval l*eval₂ φ l P:=by
@@ -207,26 +204,26 @@ theorem uCes {A B P Q:F[X][X]} {p e h:F[X]} {m:ℕ}
   have d:=wsub (wprod wa (wmap wq)) (wprod wb (wmap wp))
   have ee:IsCoprime (e^64) (p^64):=cp.pow
   apply live (pow_ne_zero _ en) ee (d.trans_lt (by rw[natDegree_pow,natDegree_pow];omega)) ne
-  rw[eval₂_sub,eval₂_mul,eval₂_mul,powEval,powEval,←rel,mul_pow,←eq,map_pow ι h]
+  rw[eval₂_sub,eval₂_mul,eval₂_mul,qIS,qIS,←rel,mul_pow,←eq,map_pow ι h]
   ring
  have u:=congrArg (eval l) (sub_eq_zero.mp f)
  rwa[eval_mul,eval_mul,eval_map,eval_map] at u
 set_option maxHeartbeats 500000
-theorem wsumm {d:ℕ} {ι':Type*} (s:Finset ι') (b:ι'→F[X][X])
-  (hb:∀j∈s,wdegBiDom 0 (b j)≤d):wdegBiDom 0 (∑j∈s,b j)≤d:=by
-  rw[urH]
-  intro j i nz
-  rw[finsetSum_coeff,finsetSum_coeff] at nz
-  obtain ⟨v,hv,w⟩:=Finset.exists_ne_zero_of_sum_ne_zero nz
-  exact (urH 0 d (b v)).mp (hb v hv) j i w
+theorem wsumm {d:ℕ} {ι':Type*} (s:Finset ι') (b:ι'->F[X][X])
+ (hb:∀j∈s,wdegBiDom 0 (b j)<=d):wdegBiDom 0 (∑j∈s,b j)<=d:=by
+ rw[urH]
+ intro j i nz
+ rw[finsetSum_coeff,finsetSum_coeff] at nz
+ obtain ⟨v,hv,w⟩:=Finset.exists_ne_zero_of_sum_ne_zero nz
+ exact (urH 0 d (b v)).mp (hb v hv) j i w
 theorem wtaylor {A:F[X][X]} {n k:ℕ} (dl:l.natDegree=32)
- (da:A.natDegree≤n) (ha:wdegBiDom 0 A≤k):
- wdegBiDom 0 (taylor l A)≤k+32*n:=by
- have lx:wdegBiDom 0 (Polynomial.X+C l)≤32:=
-  wadd (by unfold wdegBiDom;simp) (by rw[uAX4,dl])
- have pw (j:ℕ):wdegBiDom 0 ((Polynomial.X+C l)^j)≤32*j:=by
+ (da:A.natDegree<=n) (ha:wdegBiDom 0 A<=k):
+ wdegBiDom 0 (taylor l A)<=k+32*n:=by
+ have lx:wdegBiDom 0 (Polynomial.X+C l)<=32:=
+  wadd (by unfold wdegBiDom;simp) (by rw[kPV,dl])
+ have pw (j:ℕ):wdegBiDom 0 ((Polynomial.X+C l)^j)<=32*j:=by
   induction j with
-  | zero=>rw[pow_zero,←map_one (C:F[X] →+* F[X][X]),uAX4,natDegree_one]
+  | zero=>rw[pow_zero,←map_one (C:F[X] →+* F[X][X]),kPV,natDegree_one]
   | succ j ih=>rw[pow_succ];exact (wprod ih lx).trans (by omega)
  have de:A=∑j∈Finset.range (n+1),C (A.coeff j)*Polynomial.X^j:=by
   exact A.as_sum_range_C_mul_X_pow' (by omega)
@@ -235,32 +232,32 @@ theorem wtaylor {A:F[X][X]} {n k:ℕ} (dl:l.natDegree=32)
  refine wsumm _ _ ?_
  intro j hj
  have le:=Finset.mem_range.mp hj
- exact (wprod (show wdegBiDom 0 (C (A.coeff j))≤k by rw[uAX4];exact wcoeff ha j)
+ exact (wprod (show wdegBiDom 0 (C (A.coeff j))<=k by rw[kPV];exact wcoeff ha j)
   (pw j)).trans (by omega)
-def Step (η:BF64 →+* F) (p e:F[X]) (n:ℕ):Prop:=
- ∀ {A B:F[X][X]}, A.natDegree≤n→B.natDegree≤n→eval₂ ι (ι p/ι e) A≠0→
+def qIR (η:BF64 →+* F) (p e:F[X]) (n:ℕ):Prop:=
+ ∀ {A B:F[X][X]},A.natDegree<=n->B.natDegree<=n->eval₂ ι (ι p/ι e) A≠0→
  eval₂ φ (linear η ueg) A≠0→
  eval₂ ι (ι p/ι e) A*ι (linear η rowH)=eval₂ ι (ι p/ι e) B→
- p*eval₂ φ (linear η ueg) A=e*(linear η rowY*eval₂ φ (linear η ueg) A+eval₂ φ (linear η ueg) B)→False
-theorem splitStep (η:BF64 →+* F) {A B:F[X][X]} {n m:ℕ} {e p:F[X]}
- (step:Step η p e n) (en:e≠0) (cp:IsCoprime e p)
+ p*eval₂ φ (linear η ueg) A=e*(linear η rowY*eval₂ φ (linear η ueg) A+eval₂ φ (linear η ueg) B)->False
+theorem qIU (η:BF64 →+* F) {A B:F[X][X]} {n m:ℕ} {e p:F[X]}
+ (step:qIR η p e n) (en:e≠0) (cp:IsCoprime e p)
  (large:2*m<64*max p.natDegree e.natDegree)
- (da:A.natDegree≤n) (db:B.natDegree≤n) (wa:wdegBiDom 0 A≤m) (wb:wdegBiDom 0 B≤m)
+ (da:A.natDegree<=n) (db:B.natDegree<=n) (wa:wdegBiDom 0 A<=m) (wb:wdegBiDom 0 B<=m)
  (av:A.eval (linear η ueg)≠0)
  (eq:eval₂ ι (ι (p^64)/ι (e^64)) A*ι ((linear η rowH)^64)=eval₂ ι (ι (p^64)/ι (e^64)) B)
  (mix:p*A.eval (linear η ueg)=e*(linear η rowY*A.eval (linear η ueg)+B.eval (linear η ueg))):False:=by
- obtain ⟨i,P,dp,wp,sp,pl⟩:=findSlice da wa av
+ obtain ⟨i,P,dp,wp,sp,pl⟩:=qIT da wa av
  obtain ⟨Q,dq,wq,sq⟩:=slices i db wb
- have rel:=projectedEq en da db dp dq sp sq eq
+ have rel:=qIQ en da db dp dq sp sq eq
  have ps:P≠0:=by intro z;rw[z,eval₂_zero] at pl;exact pl rfl
- have pq:=uCes (l:=linear η ueg) en cp large wa wb wp wq eq rel
+ have pq:=qIY (l:=linear η ueg) en cp large wa wb wp wq eq rel
  apply step dp dq (live en cp (wp.trans_lt (by omega)) ps) pl rel
  apply mul_left_cancel₀ av
  linear_combination (eval₂ φ (linear η ueg) P)*mix-e*pq
-theorem uDjc (η:BF64 →+* F) {A B:F[X][X]} {n k:ℕ} {e p:F[X]}
- (step:Step η p e n) (en:e≠0) (cp:IsCoprime e p)
+theorem qIZ (η:BF64 →+* F) {A B:F[X][X]} {n k:ℕ} {e p:F[X]}
+ (step:qIR η p e n) (en:e≠0) (cp:IsCoprime e p)
  (large:2*(k+32*(n+1))<64*max p.natDegree e.natDegree)
- (da:A.natDegree≤n) (db:B.natDegree≤n) (wa:wdegBiDom 0 A≤k) (wb:wdegBiDom 0 B≤k)
+ (da:A.natDegree<=n) (db:B.natDegree<=n) (wa:wdegBiDom 0 A<=k) (wb:wdegBiDom 0 B<=k)
  (av:A.coeff 0≠0)
  (eq:ι (linear η ujv)*eval₂ ι (ι (linear η ueg*e^64+p^64)/ι (e^64)) A+
     eval₂ ι (ι (linear η ueg*e^64+p^64)/ι (e^64)) B=0)
@@ -272,16 +269,16 @@ theorem uDjc (η:BF64 →+* F) {A B:F[X][X]} {n k:ℕ} {e p:F[X]}
  have ap:P.eval l=A.coeff 0:=by
   unfold P;rw[taylor_eval,CharTwo.add_self_eq_zero,←coeff_zero_eq_eval_zero]
  have bp:(taylor l B).eval l=B.coeff 0:=by rw[taylor_eval,CharTwo.add_self_eq_zero,←coeff_zero_eq_eval_zero]
- have dp:P.natDegree≤n:=by unfold P;rw[natDegree_taylor];exact da
- have dq:Q.natDegree≤n:=by
+ have dp:P.natDegree<=n:=by unfold P;rw[natDegree_taylor];exact da
+ have dq:Q.natDegree<=n:=by
   apply (natDegree_add_le _ _).trans
   exact max_le (by rw[natDegree_taylor];exact db) (natDegree_mul_le.trans (by rw[natDegree_C];omega))
  have dl:l.natDegree=32:=(unt η).dl
  have dy:y.natDegree=32:=(unt η).dy
  have wp:=wtaylor dl da wa
- have wq:wdegBiDom 0 Q≤k+32*(n+1):=wadd ((wtaylor dl db wb).trans (by omega))
-    ((wprod (show wdegBiDom 0 (C y)≤32 by rw[uAX4,dy]) wp).trans (by omega))
- apply splitStep η step en cp large dp dq (wp.trans (by omega)) wq (by change P.eval l≠0;rwa[ap])
+ have wq:wdegBiDom 0 Q<=k+32*(n+1):=wadd ((wtaylor dl db wb).trans (by omega))
+    ((wprod (show wdegBiDom 0 (C y)<=32 by rw[kPV,dy]) wp).trans (by omega))
+ apply qIU η step en cp large dp dq (wp.trans (by omega)) wq (by change P.eval l≠0;rwa[ap])
  ·have ev:ι (l*e^64+p^64)/ι (e^64)=ι (p^64)/ι (e^64)+ι l:=by
    have vn:ι (e^64)≠0:=fun z=>pow_ne_zero 64 en ((IsFractionRing.injective F[X] (RatFunc F)) (z.trans (map_zero ι).symm))
    rw[map_add,map_mul,add_div,mul_div_cancel_right₀ _ vn,add_comm]
@@ -297,33 +294,33 @@ theorem uDjc (η:BF64 →+* F) {A B:F[X][X]} {n k:ℕ} {e p:F[X]}
  rw[eval_add,eval_mul,eval_C,ap,bp,add_comm _ (y*A.coeff 0),←add_assoc,CharTwo.add_self_eq_zero,zero_add]
  exact mix
 set_option maxHeartbeats 900000
-def rect (n:ℕ) (w:ℕ→Bool→F[X]) (h u v:F[X]):F[X]:=
+def rect (n:ℕ) (w:ℕ->Bool->F[X]) (h u v:F[X]):F[X]:=
  ∑j∈Finset.range (n+1),(w j true+h*w j false)*u^j*v^(n-j)
-theorem rectEq (n:ℕ) (w:ℕ→Bool→F[X]) (h u v:F[X]):
+theorem qIW (n:ℕ) (w:ℕ->Bool->F[X]) (h u v:F[X]):
  rect n w h u v=h*binom (assemble n (fun j=>w j false)) n u v+binom (assemble n (fun j=>w j true)) n u v:=by
  unfold rect binom
  rw[Finset.mul_sum,←Finset.sum_add_distrib]
  apply Finset.sum_congr rfl
  intro j hj
  have le:=Finset.mem_range.mp hj
- rw[asmCoeff,asmCoeff,if_pos (by omega),if_pos (by omega)]
+ rw[qHy,qHy,if_pos (by omega),if_pos (by omega)]
  ring
-theorem uDGm (η:BF64 →+* F) {w:ℕ→Bool→F[X]} {n m k:ℕ} {e p:F[X]}
- (step:Step η p e n) (en:e≠0) (cp:IsCoprime e p)
+theorem qJa (η:BF64 →+* F) {w:ℕ->Bool->F[X]} {n m k:ℕ} {e p:F[X]}
+ (step:qIR η p e n) (en:e≠0) (cp:IsCoprime e p)
  (large:2*(k+32*(n+1))<64*max p.natDegree e.natDegree)
- (mn:m≤n) (dw:∀j,j≤m→∀i,(w j i).natDegree≤k)
+ (mn:m<=n) (dw:∀j,j<=m->∀i,(w j i).natDegree<=k)
  (av:w 0 false≠0)
  (eq:rect m w (linear η ujv) (linear η ueg*e^64+p^64) (e^64)=0)
  (mix:p*w 0 false=e*w 0 true):False:=by
- obtain ⟨da,wa⟩:=asmBound (fun j hj=>dw j hj false)
- obtain ⟨db,wb⟩:=asmBound (fun j hj=>dw j hj true)
- apply uDjc η step en cp large (da.trans mn) (db.trans mn) wa wb
- ·rw[asmCoeff,if_pos (Nat.zero_le _)];exact av
- ·rw[rectEq] at eq
+ obtain ⟨da,wa⟩:=qHE (fun j hj=>dw j hj false)
+ obtain ⟨db,wb⟩:=qHE (fun j hj=>dw j hj true)
+ apply qIZ η step en cp large (da.trans mn) (db.trans mn) wa wb
+ ·rw[qHy,if_pos (Nat.zero_le _)];exact av
+ ·rw[qIW] at eq
   have en':ι (e^64)≠0:=fun z=>pow_ne_zero 64 en ((IsFractionRing.injective F[X] (RatFunc F)) (z.trans (map_zero ι).symm))
   apply mul_right_cancel₀ (pow_ne_zero m en')
   rw[zero_mul,add_mul,mul_assoc,←binom_eq da (pow_ne_zero _ en),←binom_eq db (pow_ne_zero _ en),←map_mul,←map_add,eq,map_zero]
- rw[asmCoeff,asmCoeff,if_pos (Nat.zero_le _),if_pos (Nat.zero_le _)]
+ rw[qHy,qHy,if_pos (Nat.zero_le _),if_pos (Nat.zero_le _)]
  exact mix
 set_option maxHeartbeats 1800000
 end
@@ -343,10 +340,10 @@ local notation "hiK" => linear ηK ujv
 local notation "loK" => linear ηK ueg
 local notation "ψ" => (Polynomial.mapRingHom jK)
 local notation "μ" => (RingHom.comp jK ηK)
-private theorem uDc5 (f:Frame S 64 32768 hiK loK p)
- {n k m:ℕ} (step:Step μ (ψ p) (ψ S.e) n)
+private theorem a7 (f:Frame S 64 32768 hiK loK p)
+ {n k m:ℕ} (step:qIR μ (ψ p) (ψ S.e) n)
  (large:2*(k+32*(n+1))<64*max p.natDegree S.e.natDegree)
- (mn:m≤n) (w:ℕ→Bool→K[X]) (dw:∀j,j≤m→∀i,(w j i).natDegree≤k)
+ (mn:m<=n) (w:ℕ->Bool->K[X]) (dw:∀j,j<=m->∀i,(w j i).natDegree<=k)
  (av:w 0 false≠0)
  (eq:rect m w hiK S.U (S.e^S.ℓ)=0)
  (mix:p*w 0 false=S.e*w 0 true):False:=by
@@ -361,22 +358,22 @@ private theorem uDc5 (f:Frame S 64 32768 hiK loK p)
   have a:=f.redU.symm
   rw[f.eu,f.len,IsCoprime.mul_add_right_right_iff] at a
   exact (IsCoprime.pow_iff (by decide:0<(64:ℕ)) (by decide:0<(64:ℕ))).mp a
- apply uDGm μ (w:=fun j i=>ψ (w j i)) step (nn f.en) (cp.map ψ)
+ apply qJa μ (w:=fun j i=>ψ (w j i)) step (nn f.en) (cp.map ψ)
   (by rwa[hd,hd]) mn (fun j hj i=>by rw[hd];exact dw j hj i) (nn av)
  ·rw[f.eu,f.len] at eq
   simpa only[rect,map_sum,map_add,map_mul,map_pow,map_zero,hl] using congrArg ψ eq
  simpa only [map_mul] using congrArg ψ mix
-private theorem uD0x (f:Frame S 64 32768 hiK loK p)
- {n k c B:ℕ} (step:Step μ (ψ p) (ψ S.e) n)
+private theorem a8 (f:Frame S 64 32768 hiK loK p)
+ {n k c B:ℕ} (step:qIR μ (ψ p) (ψ S.e) n)
  (large:2*(k+32*(n+1))<64*max p.natDegree S.e.natDegree)
- (cc:max S.e.natDegree p.natDegree≤c)
- (cheap:c+k≤B) (no:¬Witness S B)
- (m:ℕ) (mn:m≤n) (w:ℕ→Bool→K[X]) (dw:∀j,j≤m→∀i,(w j i).natDegree≤k)
- (eq:rect m w hiK S.U (S.e^S.ℓ)=0):∀j,j≤m→∀i,w j i=0:=by
+ (cc:max S.e.natDegree p.natDegree<=c)
+ (cheap:c+k<=B) (no:¬Witness S B)
+ (m:ℕ) (mn:m<=n) (w:ℕ->Bool->K[X]) (dw:∀j,j<=m->∀i,(w j i).natDegree<=k)
+ (eq:rect m w hiK S.U (S.e^S.ℓ)=0):∀j,j<=m->∀i,w j i=0:=by
  induction m using Nat.strong_induction_on generalizing w with
  | ind m ih =>
   let v:=S.e^S.ℓ
-  let w':ℕ→Bool→K[X]:=fun j i=>w (j+1) i
+  let w':ℕ->Bool->K[X]:=fun j i=>w (j+1) i
   let tail:=∑j∈Finset.range m,(w' j true+hiK*w' j false)*S.U^j*v^(m-1-j)
   have split:(w 0 true+hiK*w 0 false)*v^m+S.U*tail=0:=by
    unfold rect at eq
@@ -401,8 +398,8 @@ private theorem uD0x (f:Frame S 64 32768 hiK loK p)
    let b:=w 0 false
    have da:=dw 0 (Nat.zero_le _) true
    have db:=dw 0 (Nat.zero_le _) false
-   change a.natDegree≤k at da
-   change b.natDegree≤k at db
+   change a.natDegree<=k at da
+   change b.natDegree<=k at db
    change S.U∣a+hiK*b at div
    have eq:S.e*a-p*b=S.e*(a+hiK*b)-S.J*b:=by rw[f.ej];ring
    have short:S.e*a-p*b=0:=by
@@ -424,7 +421,7 @@ private theorem uD0x (f:Frame S 64 32768 hiK loK p)
    exact (sub_eq_zero.mp short).symm
   have z:w 0 false=0:=by
    by_contra av
-   exact uDc5 f step large mn w dw av eq mix
+   exact a7 f step large mn w dw av eq mix
   have z':w 0 true=0:=by
    rw[z,mul_zero] at mix;exact (mul_eq_zero.mp mix.symm).resolve_left f.en
   have rest:tail=0:=by
@@ -438,10 +435,10 @@ private theorem uD0x (f:Frame S 64 32768 hiK loK p)
     unfold rect;rw[show m-1+1=m by omega];exact rest
    exact ih (m-1) (by omega) (by omega) w' (fun j hj i=>dw (j+1) (by omega) i) r j (by omega) i
 theorem Frame.uAUa (f:Frame S 64 32768 hiK loK p)
- (k n c r B:ℕ) (step:Step μ (ψ p) (ψ S.e) n)
+ (k n c r B:ℕ) (step:qIR μ (ψ p) (ψ S.e) n)
  (large:2*(k+32*(n+1))<64*max p.natDegree S.e.natDegree)
- (cc:max S.e.natDegree p.natDegree≤c)
- (cheap:c+k≤B) (pos:0<r) (low:r≤64)
+ (cc:max S.e.natDegree p.natDegree<=c)
+ (cheap:c+k<=B) (pos:0<r) (low:r<=64)
  (high:32768+k+n*S.U.natDegree<(B+1)*r)
  (count:(c+k+1)*r<(n+1)*(2*(k+1))):Witness S B:=by
  have hd:(hiK).natDegree=32768:=udv ηK ujv 15 (by decide) (by decide +kernel)
@@ -463,29 +460,29 @@ theorem Frame.uAUa (f:Frame S 64 32768 hiK loK p)
   rw[f.high R σ x y]
   linear_combination hJ
  obtain ⟨_,_,pu,pv⟩:=f.pack (le_refl _)
- have dv:(S.e^S.ℓ).natDegree≤S.U.natDegree:=by rw[natDegree_pow,f.len,f.top];omega
+ have dv:(S.e^S.ℓ).natDegree<=S.U.natDegree:=by rw[natDegree_pow,f.len,f.top];omega
  let v:=S.e^S.ℓ
  let I:=Bool × Fin (k+1)
- let H (i:I):K[X]:=pick 1 hiK i.1 * Polynomial.X^i.2.val
+ let H (i:I):K[X]:=pick 1 hiK i.1*Polynomial.X^i.2.val
  let R (z:Fin (n+1) × I):=H z.2*S.U^z.1.val*v^(n-z.1.val)
  have pk (z:Fin (n+1) × I):Packed S 1 (n*S.ℓ) (c+k) (R z):=by
   have p0:Packed S 1 0 c (pick 1 hiK z.2.1):=by unfold pick;split;exact e0;exact e1
   have p1:Packed S 1 0 (c+k) (H z.2):=(p0.shift z.2.2.val).raise
     (Nat.add_le_add_left (Nat.le_of_lt_succ z.2.2.isLt) c)
-  have u:= (p1.mul (pu.pow z.1.val)).mul (pv.pow (n-z.1.val))
+  have u:=(p1.mul (pu.pow z.1.val)).mul (pv.pow (n-z.1.val))
   simp only[mul_zero,add_zero,zero_add] at u
-  rw[←add_mul,Nat.add_sub_of_le (show z.1.val≤n by omega)] at u
+  rw[←add_mul,Nat.add_sub_of_le (show z.1.val<=n by omega)] at u
   exact u
- have top (z:Fin (n+1) × I):(R z).natDegree≤32768+k+n*S.U.natDegree:=by
-  have d0:(pick (1:K[X]) hiK z.2.1).natDegree≤32768:=by unfold pick;split;simp;exact hd.le
-  have d1:(H z.2).natDegree≤32768+k:=natDegree_mul_le.trans
+ have top (z:Fin (n+1) × I):(R z).natDegree<=32768+k+n*S.U.natDegree:=by
+  have d0:(pick (1:K[X]) hiK z.2.1).natDegree<=32768:=by unfold pick;split;simp;exact hd.le
+  have d1:(H z.2).natDegree<=32768+k:=natDegree_mul_le.trans
     (Nat.add_le_add d0 (by rw[natDegree_X_pow];omega))
   apply natDegree_mul_le.trans
   apply (Nat.add_le_add natDegree_mul_le le_rfl).trans
   rw[add_assoc,natDegree_pow,show (v^(n-z.1.val)).natDegree=(n-z.1.val)*v.natDegree by rw[natDegree_pow]]
   refine Nat.add_le_add d1 ((Nat.add_le_add le_rfl (Nat.mul_le_mul_left _ dv)).trans ?_)
-  rw[←add_mul,Nat.add_sub_of_le (show z.1.val≤n by omega)]
- have inj (u:Fin (n+1) × I→K) (ne:u≠0) :(∑ z,C (u z)*R z)≠0:=by
+  rw[←add_mul,Nat.add_sub_of_le (show z.1.val<=n by omega)]
+ have inj (u:Fin (n+1) × I->K) (ne:u≠0) :(∑ z,C (u z)*R z)≠0:=by
   let W (j:Fin (n+1)):=∑i:I,C (u (j,i))*H i
   let w (j:Fin (n+1)) (i:Bool):=row (fun z:Fin (k+1)=>u (j,i,z))
   have eq (j):W j=w j true+hiK*w j false:=by
@@ -513,7 +510,7 @@ theorem Frame.uAUa (f:Frame S 64 32768 hiK loK p)
    unfold rect
    rw[←Fin.sum_univ_eq_sum_range]
    simpa only[ta] using u0
-  have z:=uD0x f step large cc cheap no n le_rfl a
+  have z:=a8 f step large cc cheap no n le_rfl a
    (by intro j hj i;unfold a;rw[dif_pos (by omega)];exact row_deg _) ea
   apply ne
   funext ⟨j,i,t⟩
@@ -522,7 +519,7 @@ theorem Frame.uAUa (f:Frame S 64 32768 hiK loK p)
   exact row_zero _ q t
  have nc:(c+k+1)*r<Fintype.card (Fin (n+1) × I):=by
   simpa only[I,Fintype.card_prod,Fintype.card_fin,Fintype.card_bool] using count
- obtain ⟨g,gn,dg,hg⟩:=interpolateWith S R 1 (n*S.ℓ) (c+k) r _ pk top inj (by rwa[f.len]) nc
+ obtain ⟨g,gn,dg,hg⟩:=YKU S R 1 (n*S.ℓ) (c+k) r _ pk top inj (by rwa[f.len]) nc
  exact no (f.witness ⟨r,pos,g,gn,dg.trans_lt high,hg⟩)
 end
 end ProximityPrize.SubmissionBinaryLower.ucG
@@ -539,78 +536,75 @@ local notation "E" => FractionRing K[X]
 local notation "emb" => (algebraMap BF64 K)
 attribute [local irreducible] Ndom
 variable {D:ubN} {s:ubh D} {p q:K[X]} {R T:E}
-
 open H74
 local notation "ψ" => (Polynomial.mapRingHom (algebraMap K L))
 local notation "μ" => (RingHom.comp (algebraMap K L) emb)
-def uADL (y j:ℚ):Prop:=
- (y≤4700 ∧ j≤y) ∨
- (4700≤y ∧ 960*j≤2097152+463*y) ∨
- (5200≤y ∧ 832*j≤2097152+397*y) ∨
- (6500≤y ∧ 704*j≤2097152+331*y) ∨
- (8300≤y ∧ 576*j≤2097152+265*y) ∨
- (10900≤y ∧ 448*j≤2097152+199*y)
-
+def kNA (y j:ℚ):Prop:=
+ (y<=4700/\j<=y)\/
+ (4700<=y/\960*j<=2097152+463*y)\/
+ (5200<=y/\832*j<=2097152+397*y)\/
+ (6500<=y/\704*j<=2097152+331*y)\/
+ (8300<=y/\576*j<=2097152+265*y)\/
+ (10900<=y/\448*j<=2097152+199*y)
 def up8 (n y:ℕ):ℕ:=(32768+(2*n+1)*(y/64)+n*y)/(2*n+1)
-def cap74 (y:ℕ):ℕ:=
+def kNw (y:ℕ):ℕ:=
  if y<4700 then y else if y<5200 then up8 7 y else if y<6500 then up8 6 y else
  if y<8300 then up8 5 y else if y<10900 then up8 4 y else up8 3 y
-theorem uBW8 (y:ℕ):uADL y (cap74 y):=by
- unfold cap74 uADL
+theorem kNB (y:ℕ):kNA y (kNw y):=by
+ unfold kNw kNA
  split
- ·left;exact ⟨by exact_mod_cast (show y≤4700 by omega),le_rfl⟩
+ ·left;exact ⟨by exact_mod_cast (show y<=4700 by omega),le_rfl⟩
  split
  ·right;left;constructor
-  ·exact_mod_cast (show 4700≤y by omega)
-  exact_mod_cast (show 960*up8 7 y≤2097152+463*y by unfold up8;omega)
+  ·exact_mod_cast (show 4700<=y by omega)
+  exact_mod_cast (show 960*up8 7 y<=2097152+463*y by unfold up8;omega)
  split
  ·right;right;left;constructor
-  ·exact_mod_cast (show 5200≤y by omega)
-  exact_mod_cast (show 832*up8 6 y≤2097152+397*y by unfold up8;omega)
+  ·exact_mod_cast (show 5200<=y by omega)
+  exact_mod_cast (show 832*up8 6 y<=2097152+397*y by unfold up8;omega)
  split
  ·right;right;right;left;constructor
-  ·exact_mod_cast (show 6500≤y by omega)
-  exact_mod_cast (show 704*up8 5 y≤2097152+331*y by unfold up8;omega)
+  ·exact_mod_cast (show 6500<=y by omega)
+  exact_mod_cast (show 704*up8 5 y<=2097152+331*y by unfold up8;omega)
  split
  ·right;right;right;right;left;constructor
-  ·exact_mod_cast (show 8300≤y by omega)
-  exact_mod_cast (show 576*up8 4 y≤2097152+265*y by unfold up8;omega)
+  ·exact_mod_cast (show 8300<=y by omega)
+  exact_mod_cast (show 576*up8 4 y<=2097152+265*y by unfold up8;omega)
  right;right;right;right;right;constructor
- ·exact_mod_cast (show 10900≤y by omega)
- exact_mod_cast (show 448*up8 3 y≤2097152+199*y by unfold up8;omega)
-theorem uCRM (A:NativeAlphaData s p q R T)
+ ·exact_mod_cast (show 10900<=y by omega)
+ exact_mod_cast (show 448*up8 3 y<=2097152+199*y by unfold up8;omega)
+theorem kNC (A:NativeAlphaData s p q R T)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
   (J e:K[X]) (jn:J≠0) (en:e≠0)
   (gd:A.secondG B=J^(2^4)) (ed:B.den=e^(2^4))
   (num:2^4*J.natDegree=524288+B.den.natDegree)
   (sites:Finset L):
-  let U:=alphaY (C A.eta) B.num B.den
-  15232≤(U.natDegree:ℤ) ∨ Mass (A.secondG B) U sites≤(cap74 U.natDegree:ℤ):=by
+  let U:=k3t (C A.eta) B.num B.den
+  15232<=(U.natDegree:ℤ)\/kz0 (A.secondG B) U sites<=(kNw U.natDegree:ℤ):=by
  intro U
  obtain ⟨S,a,f,dy,sep,dz,bound⟩:=urb A B 4 J e jn en gd ed num sites ueg ujv 32768
-  (by decide) (udv emb ueg 5 (by decide) (by decide +kernel)) uAPo
+  (by decide) (udv emb ueg 5 (by decide) (by decide +kernel)) kGC
  change S.U.natDegree=U.natDegree at dy
- change ∀ M:ℕ,Witness S M→Mass (A.secondG B) U sites≤(M:ℤ) at bound
+ change ∀ M:ℕ,Witness S M->kz0 (A.secondG B) U sites<=(M:ℤ) at bound
  have t:S.U.natDegree=max (64*S.e.natDegree+32) (64*a.natDegree):=f.top
-
- by_cases hi:15232≤S.U.natDegree
+ by_cases hi:15232<=S.U.natDegree
  ·left;omega
  right
  let c:=S.U.natDegree/64
  have eq:c=max a.natDegree S.e.natDegree:=by unfold c;omega
- have cc:max S.e.natDegree a.natDegree≤c:=by omega
+ have cc:max S.e.natDegree a.natDegree<=c:=by omega
  have cp:IsCoprime S.e a:=by
   have d:=f.redU.symm
   rw[f.eu,f.len,IsCoprime.mul_add_right_right_iff] at d
   exact (IsCoprime.pow_iff (by decide:0<(64:ℕ)) (by decide:0<(64:ℕ))).mp d
- have st (n:ℕ) (rg:Range c n):Step μ (ψ a) (ψ S.e) n:=by
+ have st (n:ℕ) (rg:Range c n):qIR μ (ψ a) (ψ S.e) n:=by
   have hd (a:K[X]):(ψ a).natDegree=a.natDegree:=natDegree_map _
   have rn:Range (max (ψ a).natDegree (ψ S.e).natDegree) n:=by rwa[hd,hd,←eq]
   intro P Q dp dq av al low high
-  exact cancelled μ (A74.uCbT μ) rn dp dq ((Polynomial.map_ne_zero_iff (algebraMap K L).injective).mpr f.en) (cp.map ψ) av al low high
+  exact cancelled μ (A74.Kef μ) rn dp dq ((Polynomial.map_ne_zero_iff (algebraMap K L).injective).mpr f.en) (cp.map ψ) av al low high
  rw[←dy]
  apply bound
- unfold cap74
+ unfold kNw
  split
  ·exact f.witness (f.direct _ le_rfl)
  split

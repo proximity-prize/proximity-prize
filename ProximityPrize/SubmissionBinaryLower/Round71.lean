@@ -9,25 +9,21 @@ open Polynomial ubQ
 open scoped BigOperators Classical
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 7000
-variable {F : Type*} [Field F] [CharP F 2] [PerfectRing F 2]
+variable {F:Type*} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "E" => FractionRing F[X]
-local notation "∂" => rationalDerivative
-
-
-variable {Y₀ M f W : FractionRing (Polynomial F)} {l : ℕ}
-def usl (big:Bool) (m q:ℤ) : Prop :=
- if big then m%2=0 ∨ (m-1)%8=0 else
- max (m-m%8) (m+2-(m+2)%8-4) ≤ q
-
-private lemma uDIS {m a b:ℤ} (sm:l<3)
- (low:m-m%2≤(2:ℤ)^l*a) (hi:a-a%2≤b) :
- max (m-m%8) (m+2-(m+2)%8-4) ≤ (2:ℤ)^l*b := by
+local notation "∂" => xmE
+variable {Y₀ M f W:FractionRing (Polynomial F)} {l:ℕ}
+def usl (big:Bool) (m q:ℤ):Prop:=
+ if big then m%2=0\/(m-1)%8=0 else
+ max (m-m%8) (m+2-(m+2)%8-4)<=q
+private lemma a8 {m a b:ℤ} (sm:l<3)
+ (low:m-m%2<=(2:ℤ)^l*a) (hi:a-a%2<=b) :
+ max (m-m%8) (m+2-(m+2)%8-4)<=(2:ℤ)^l*b:=by
  rw[max_le_iff]
  interval_cases l <;> norm_num at * <;> omega
-
-private lemma uBFC (mn:M≠0) (sm:l<4)
+private lemma a7 (mn:M≠0) (sm:l<4)
  (de:∂ M=W^(2^l)) (dw:∂ W≠0) (x:F) :
- usl (decide (l=3)) (ord x M) ((2:ℤ)^l * ord x (∂ W)) := by
+ usl (decide (l=3)) (ord x M) ((2:ℤ)^l*ord x (∂ W)):=by
  have wn:=nz dw
  have dm:∂ M≠0:=by rw[de];exact pow_ne_zero _ wn
  unfold usl
@@ -44,17 +40,15 @@ private lemma uBFC (mn:M≠0) (sm:l<4)
   have hl:l≠3:=by intro eq;exact h (decide_eq_true eq)
   have a:=ugV x mn dm
   rw[de,ord_pow x wn,Nat.cast_pow,Nat.cast_ofNat] at a
-  exact uDIS (by omega : l<3) a (ugV x wn dw)
-
-def uAn4 (Y₀ f:E) : Prop :=
- ∃ (big:Bool) (zh:E), spatialDegree zh≤0 ∧
-  (∀ x:F, usl big (ord x (Y₀*f)) (ord x zh+ord x (Y₀*f))) ∧
-  (∀ x:F, Near Y₀ f x → usl big (ord x Y₀+ord x (f+1)) (ord x zh+ord x Y₀)) ∧
-  (big=true → uAQw Y₀ f ∨ Hard72 Y₀ f)
-
+  exact a8 (by omega:l<3) a (ugV x wn dw)
+def jCf (Y₀ f:E):Prop:=
+ ∃ (big:Bool) (zh:E),xdc zh<=0/\
+  (∀ x:F,usl big (ord x (Y₀*f)) (ord x zh+ord x (Y₀*f)))/\
+  (∀ x:F,Near Y₀ f x->usl big (ord x Y₀+ord x (f+1)) (ord x zh+ord x Y₀))/\
+  (big=true->kXl Y₀ f\/kXk Y₀ f)
 private lemma uju (s:Split Y₀) (df:∂ f≠0) (sm:l<4)
  (de:∂ (Y₀*f)=W^(2^l)) (dw:∂ W≠0)
- (pick:l=3 → uAQw Y₀ f ∨ Hard72 Y₀ f) : uAn4 Y₀ f := by
+ (pick:l=3->kXl Y₀ f\/kXk Y₀ f):jCf Y₀ f:=by
  have wn:=nz dw
  have mn:=mul_ne_zero s.nz (nz df)
  have dm:∂ (Y₀*f)≠0:=by rw[de];exact pow_ne_zero _ wn
@@ -64,10 +58,10 @@ private lemma uju (s:Split Y₀) (df:∂ f≠0) (sm:l<4)
   have b:=ujh W dw
   rw[de,udA wn] at a
   rw[ufz dwn mn,udA dw]
-  exact sub_nonpos.mpr (le_trans (mul_le_mul_of_nonneg_left (by omega : spatialDegree (∂ W)≤spatialDegree W) (by positivity)) (by omega))
+  exact sub_nonpos.mpr (le_trans (mul_le_mul_of_nonneg_left (by omega:xdc (∂ W)<=xdc W) (by positivity)) (by omega))
  ·intro x
   rw[ord_div x dwn mn,sub_add_cancel,ord_pow x dw,Nat.cast_pow,Nat.cast_ofNat]
-  exact uBFC mn sm de dw x
+  exact a7 mn sm de dw x
  rintro x ⟨_,_,_,hu,_⟩
  obtain ⟨V,dv,hv⟩:=s.simple l sm
  have de':∂ (Y₀*(f+1))=(W+V)^(2^l):=by
@@ -75,15 +69,14 @@ private lemma uju (s:Split Y₀) (df:∂ f≠0) (sm:l<4)
  have dz:∂ (W+V)=∂ W:=ds_shift dv
  have dn:∂ (W+V)≠0:=by rw[dz];exact dw
  have fn:∂ (f+1)≠0:=by rw[ufR,derivative_one,_root_.add_zero];exact df
- have low:=uBFC (mul_ne_zero s.nz (nz fn)) sm de' dn x
+ have low:=a7 (mul_ne_zero s.nz (nz fn)) sm de' dn x
  rw[ord_mul x s.nz (nz fn),dz] at low
  rw[ord_div x dwn mn,ord_mul x s.nz (nz df),hu,_root_.add_zero,sub_add_cancel,
     ord_pow x dw,Nat.cast_pow,Nat.cast_ofNat]
  exact low
-
-theorem uDij (s:Split Y₀) (df:∂ f≠0) (tw:∀x:F,ord x (Y₀*f)%4≤1) :
- (∃R:E,∂ (Y₀*f)=R^(2^4)) ∨
- ∃ T:E, spatialDegree T≤0 ∧ ((First Y₀ f T ∧ uAn4 Y₀ f) ∨ Second Y₀ f T) := by
+theorem Kfp (s:Split Y₀) (df:∂ f≠0) (tw:∀x:F,ord x (Y₀*f)%4<=1) :
+ (∃R:E,∂ (Y₀*f)=R^(2^4))\/
+ ∃ T:E,xdc T<=0/\((kuY Y₀ f T/\jCf Y₀ f)\/kuX Y₀ f T):=by
  have mn:=mul_ne_zero s.nz (nz df)
  rcases u84 (∂ (Y₀*f)) 4 with ⟨R,dr⟩|⟨l,sm,W,dw,de⟩
  ·exact Or.inl ⟨R,dr⟩
@@ -92,15 +85,15 @@ theorem uDij (s:Split Y₀) (df:∂ f≠0) (tw:∀x:F,ord x (Y₀*f)%4≤1) :
  rcases u84 (Y₀*f/∂ (Y₀*f)+Y₀/∂ Y₀) 4 with ⟨R,dr⟩|⟨h,hs,U,du,eq⟩
  ·have bound:=utG (nz dw) dw
   have wn:=div_ne_zero dw (nz dw)
-  have pay:=fun x=>uA8P s mn dm R dr sm de dw x (tw x)
+  have pay:=fun x=>kv4 s mn dm R dr sm de dw x (tw x)
   refine ⟨_,?_,Or.inr ⟨pay,?_⟩⟩
   ·rw[udA wn]
    exact mul_nonpos_of_nonneg_of_nonpos (by positivity) (by omega)
   rintro x ⟨ey,eu,uy,fu,nh⟩
-  refine ⟨uA8Q s df dm R dr x ey uy fu nh,?_⟩
+  refine ⟨kv3 s df dm R dr x ey uy fu nh,?_⟩
   rw[add_comm (ord x (f+1))]
   exact log_near s df dm sm de dw x ey eu uy fu nh (pay x)
- refine ⟨_,uBDf s mn dm hs eq du,Or.inl ⟨⟨uAkz s mn dm hs eq du,?_⟩,uju s df sm de dw (by intro il;subst l;exact fork72 s df de dw hs eq du)⟩⟩
+ refine ⟨_,kv2 s mn dm hs eq du,Or.inl ⟨⟨kv1 s mn dm hs eq du,?_⟩,uju s df sm de dw (by intro il;subst l;exact kXm s df de dw hs eq du)⟩⟩
  rintro x ⟨ey,_,uy,fu,nh⟩
  exact ratio_near s df dm hs eq du x ey uy fu nh
 end ProximityPrize.SubmissionBinaryLower.T60.Z5

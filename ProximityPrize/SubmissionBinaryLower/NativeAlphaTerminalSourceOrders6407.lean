@@ -49,11 +49,11 @@ theorem NativeAlphaData.TerminalData.source_orders {D:ubN} {s:ubh D}
   let M:=ord x (ext (planeMap Ndom))
   let g:=ord x (ext (planeMap (A.secondG B)))
   let zd:=ord x (ext (planeMap B.den))
-  let zz:=ord x (ext (planeMap (alphaY (C A.eta) B.num B.den)))
-  (g=0∨zd=0)∧(0< zd→ zz=0)∧(M=0→0< g→ zz=0):=by
+  let zz:=ord x (ext (planeMap (k3t (C A.eta) B.num B.den)))
+  (g=0\/zd=0)/\(0< zd->zz=0)/\(M=0->0< g->zz=0):=by
  let a:=(A.secondG B).map jK
  let b:=B.den.map jK
- let source:=(alphaY (C A.eta) B.num B.den).map jK
+ let source:=(k3t (C A.eta) B.num B.den).map jK
  let γ:=(jK) A.gamma
  let M:=Ndom.map jK
  have an:a≠0:=(Polynomial.map_ne_zero_iff (jK).injective).mpr data.secondG_ne
@@ -75,9 +75,9 @@ theorem NativeAlphaData.TerminalData.source_orders {D:ubN} {s:ubh D}
    eval_mul,eval_pow,eval_add,eval_C] using e
  dsimp only
  simp only[ucj]
- change ((a.rootMultiplicity x:ℤ)=0∨(b.rootMultiplicity x:ℤ)=0) ∧
-  (0<(b.rootMultiplicity x:ℤ)→(source.rootMultiplicity x:ℤ)=0) ∧
-  ((M.rootMultiplicity x:ℤ)=0→0<(a.rootMultiplicity x:ℤ)→(source.rootMultiplicity x:ℤ)=0)
+ change ((a.rootMultiplicity x:ℤ)=0\/(b.rootMultiplicity x:ℤ)=0)/\
+  (0<(b.rootMultiplicity x:ℤ)->(source.rootMultiplicity x:ℤ)=0)/\
+  ((M.rootMultiplicity x:ℤ)=0->0<(a.rootMultiplicity x:ℤ)->(source.rootMultiplicity x:ℤ)=0)
  have z (h:source.eval x≠0):(source.rootMultiplicity x:ℤ)=0:=by rw[rootMultiplicity_eq_zero h,Nat.cast_zero]
  constructor
  ·by_cases ar:a.eval x=0

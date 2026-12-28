@@ -11,7 +11,7 @@ set_option maxHeartbeats 850000
 set_option maxRecDepth 5500
 local notation "K" => BinaryIRSProfile.Field
 local notation "E" => FractionRing K[X]
-local notation (priority := high) "X" => Polynomial.X
+local notation (priority:=high) "X" => Polynomial.X
 attribute [local irreducible] Ndom
 variable {D:ubN} {s:ubh D} {p q:K[X]} {R T:E}
 private theorem nz (p:K[X]) (pn:p≠0):planeMap p≠0:=
@@ -21,38 +21,38 @@ private theorem Mn:planeMap Ndom≠0:=nz _ (fun z=> by
  rw[z,natDegree_zero] at h
  omega)
 theorem uABu (A:NativeAlphaData s p q R T) (bn:D.gj 1≠0)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<522963):
-  A.Q≠0∧spatialDegree A.Q=1048576+spatialDegree (rationalOdd A.layer.next):=by
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<525067):
+  A.Q≠0/\xdc A.Q=1048576+xdc (xvp A.layer.next):=by
  let M:=planeMap Ndom
  let lam:=planeMap (C (Ndom.coeff 1))
  let f:=A.layer.next
- let u:=rationalOdd f
+ let u:=xvp f
  have un:u≠0:=A.nextOdd_ne
  have fn:f≠0:=A.layer.next_ne
  have ln:lam≠0:=nz _ (C_ne_zero.mpr ue4.2.1)
  have eq:A.Q^2=lam*f+M*u^2:=by
-  change rationalDerivative (M*f)=_
+  change xmE (M*f)=_
   rw[ugO]
-  change rationalDerivative (planeMap Ndom)*f+M*u^2=_
+  change xmE (planeMap Ndom)*f+M*u^2=_
   rw[ufU,ue4.1]
- have ed:spatialDegree (lam*f)=spatialDegree f:=by
+ have ed:xdc (lam*f)=xdc f:=by
   rw[uc8 ln fn]
   dsimp only[lam]
   rw[spatialDegree_algebraMap,natDegree_C,Nat.cast_zero,zero_add]
- have ud:spatialDegree (M*u^2)=2097152+2*spatialDegree u:=by
+ have ud:xdc (M*u^2)=2097152+2*xdc u:=by
   rw[uc8 Mn (pow_ne_zero _ un),udA un]
   rw[spatialDegree_algebraMap,udu]
   rfl
- have fcap:=uAGe bn
+ have fcap:=K3w bn
  have fa:udN D=f^2*planeMap A.Y:=A.layer.factor
  have yn:planeMap A.Y≠0:=nz _ (uic (c:=C A.eta) A.layer.coprime).ne_zero
  rw[fa,uc8 (pow_ne_zero _ fn) yn,udA fn,spatialDegree_algebraMap] at fcap
  have fmin:=A.uCcF bn
- change -((D.n0+D.n1:ℕ):ℤ)≤ spatialDegree u at fmin
+ change -((D.n0+D.n1:ℕ):ℤ)<=xdc u at fmin
  have lo:=D.hWF_lo
- change 5242875≤ D.W_F+1 at lo
- change D.W_F+1-5242875+2*(D.n0+D.n1)<522963 at width
- have step:spatialDegree (lam*f)< spatialDegree (M*u^2):=by
+ change 5242875<=D.W_F+1 at lo
+ change D.W_F+1-5242875+2*(D.n0+D.n1)<525067 at width
+ have step:xdc (lam*f)< xdc (M*u^2):=by
   rw[ed,ud]
   omega
  have h:=usV (mul_ne_zero ln fn) (mul_ne_zero Mn (pow_ne_zero _ un)) step
@@ -60,42 +60,42 @@ theorem uABu (A:NativeAlphaData s p q R T) (bn:D.gj 1≠0)
  have dd:=h.2
  rw[←eq,udA qn,ud] at dd
  refine ⟨qn,?_⟩
- change spatialDegree A.Q=1048576+spatialDegree u
+ change xdc A.Q=1048576+xdc u
  omega
 theorem uln (A:NativeAlphaData s p q R T)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
-  (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<522963):
-  A.secondG B≠0∧(A.secondG B).natDegree=524288+B.den.natDegree:=by
+  (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<525067):
+  A.secondG B≠0/\(A.secondG B).natDegree=524288+B.den.natDegree:=by
  obtain ⟨qn,eq⟩:=A.uABu bn width
  have e:A.Q=B.next*(planeMap (A.secondG B))^2:=B.wronskian
  have gn:A.secondG B≠0:=fun z=> qn (by rw[e,z,map_zero,zero_pow (by decide),mul_zero])
- have qd:=congrArg spatialDegree e
+ have qd:=congrArg xdc e
  rw[uc8 B.next_ne (pow_ne_zero _ (nz _ gn)),
   udA (nz _ gn),spatialDegree_algebraMap] at qd
- have od:=congrArg spatialDegree B.odd_eq
+ have od:=congrArg xdc B.odd_eq
  rw[uc8 B.next_ne (pow_ne_zero _ (nz _ B.den_ne)),
   udA (nz _ B.den_ne),spatialDegree_algebraMap] at od
  exact ⟨gn,by omega⟩
 theorem uBFg (A:NativeAlphaData s p q R T)
   (bn:D.gj 1≠0) (qn:q≠0) (Rn:R≠0)
   (p2:p^2=(D.gj 2*D.gj 0).derivative) (q2:q^2=(D.gj 2*D.gj 1).derivative)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<522963):
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<525067):
   let a:ℤ:=(D.gj 2).natDegree
   let t:ℤ:=(D.W_F:ℤ)-5242874
-  let d1:=spatialDegree A.layer.next
+  let d1:=xdc A.layer.next
   let dy:ℤ:=A.layer.den.natDegree
-  let fo:=spatialDegree (rationalOdd A.layer.next)
-  let phi:=spatialDegree (rationalOdd (udN D))
-  let e:=max 0 (spatialDegree (planeValue s)-wY)
-  let x:=a+spatialDegree R+fo-d1-dy
-  2*x≤ t-2∨4*x≤2*(a+t-phi)-e-7:=by
+  let fo:=xdc (xvp A.layer.next)
+  let phi:=xdc (xvp (udN D))
+  let e:=max 0 (xdc (planeValue s)-wY)
+  let x:=a+xdc R+fo-d1-dy
+  2*x<=t-2\/4*x<=2*(a+t-phi)-e-7:=by
  let a:=planeMap (D.gj 2)
  let v:=planeValue s
  let v₀:=planeMap p/planeMap q
  let γ:=planeMap (C A.gamma)
  let G:=planeMap A.G
- let left:=rationalOdd (a*v)
- let right:=rationalOdd (a*v₀)
+ let left:=xvp (a*v)
+ let right:=xvp (a*v₀)
  let term:=γ*a*R/(A.layer.next*G)*A.Q
  have eq:left=right+term:=(A.uAHD qn).2
  have sum:term=left+right:=by rw[eq,add_comm right term,add_assoc,CharTwo.add_self_eq_zero,add_zero]
@@ -109,8 +109,8 @@ theorem uBFg (A:NativeAlphaData s p q R T)
  have tn:term≠0:=mul_ne_zero (div_ne_zero (mul_ne_zero (mul_ne_zero γn an) Rn)
   (mul_ne_zero A.layer.next_ne gn)) Qn
  have dg:=A.G_degree bn qn q2 width
- have td:spatialDegree term=524288+((D.gj 2).natDegree:ℤ)+spatialDegree R+
-   spatialDegree (rationalOdd A.layer.next)-spatialDegree A.layer.next-A.layer.den.natDegree:=by
+ have td:xdc term=524288+((D.gj 2).natDegree:ℤ)+xdc R+
+   xdc (xvp A.layer.next)-xdc A.layer.next-A.layer.den.natDegree:=by
   unfold term
   rw[uc8 (div_ne_zero (mul_ne_zero (mul_ne_zero γn an) Rn)
    (mul_ne_zero A.layer.next_ne gn)) Qn,
@@ -122,34 +122,34 @@ theorem uBFg (A:NativeAlphaData s p q R T)
   push_cast
   ring
  have w:(wY:ℤ)=1048575:=by decide
- have On:rationalOdd (udN D)≠0:=by
+ have On:xvp (udN D)≠0:=by
   rw[A.layer.odd_eq]
   exact mul_ne_zero A.layer.next_ne (pow_ne_zero 2 (nz _ A.layer.den_ne))
- have leftB (ln:left≠0):2*spatialDegree left≤(D.W_F:ℤ)-4*wY:=by
+ have leftB (ln:left≠0):2*xdc left<=(D.W_F:ℤ)-4*wY:=by
   have ld:left^2=planeMap ((D.Pj 2).comp (X^2)):=us8 s 2
-  have h:=congrArg spatialDegree ld
+  have h:=congrArg xdc ld
   rw[udA ln,spatialDegree_algebraMap,ujX] at h
   have f:=D.ulA 2
-  change 2*(D.Pj 2).natDegree≤ D.W_F-4*wY at f
+  change 2*(D.Pj 2).natDegree<=D.W_F-4*wY at f
   have wf:=D.hWF_lo
-  change 5242875≤ D.W_F+1 at wf
+  change 5242875<=D.W_F+1 at wf
   omega
  have p_nonzero (rn:right≠0):p≠0:=fun z=> rn (by
   unfold right v₀
   rw[z,map_zero,zero_div,mul_zero]
   exact uwc umm)
  have rightB (rn:right≠0):
-   2*spatialDegree right≤((D.gj 2).natDegree:ℤ)+p.natDegree-q.natDegree-1:=by
+   2*xdc right<=((D.gj 2).natDegree:ℤ)+p.natDegree-q.natDegree-1:=by
   have pN:=p_nonzero rn
   have d:=u5M (a*v₀) rn
   unfold v₀ at d
   rw[uc8 an (div_ne_zero (nz _ pN) (nz _ qn)),
    ufz (nz _ pN) (nz _ qn),spatialDegree_algebraMap,
    spatialDegree_algebraMap,spatialDegree_algebraMap] at d
-  change 2*spatialDegree right+1≤((D.gj 2).natDegree:ℤ)+(p.natDegree-q.natDegree:ℤ) at d
+  change 2*xdc right+1<=((D.gj 2).natDegree:ℤ)+(p.natDegree-q.natDegree:ℤ) at d
   omega
- have maxB:(left≠0∧spatialDegree term≤ spatialDegree left) ∨
-   (right≠0∧spatialDegree term≤ spatialDegree right):=by
+ have maxB:(left≠0/\xdc term<=xdc left)\/
+   (right≠0/\xdc term<=xdc right):=by
   by_cases lz:left=0
   ·have rn:right≠0:=fun z=> tn (by rw[sum,lz,z,zero_add])
    exact Or.inr ⟨rn,by rw[sum,lz,zero_add]⟩
@@ -164,7 +164,7 @@ theorem uBFg (A:NativeAlphaData s p q R T)
   omega
  ·right
   have pc:=u2V s 2 0 p (p_nonzero rn) p2
-  change 2*(p.natDegree:ℤ)+max 0 (spatialDegree (planeValue s)-wY)≤2*(D.W_F:ℤ)+1-2*(2:ℤ)*wY-2*(0:ℤ)*wY-2*wY at pc
+  change 2*(p.natDegree:ℤ)+max 0 (xdc (planeValue s)-wY)<=2*(D.W_F:ℤ)+1-2*(2:ℤ)*wY-2*(0:ℤ)*wY-2*wY at pc
   have qd:=utm bn q qn q2 width On
   have rb:=rightB rn
   omega
@@ -217,10 +217,10 @@ structure TerminalData (A:NativeAlphaData s p q R T)
   A.layer.next*planeMap A.G*A.terminalCross B*direction
  slope_eq:(D.f1.map planeMap).eval (planeValue s)=
   (planeMap (C A.gamma))^4*planeMap (D.gj 2)*(planeMap Ndom)^3*
-   planeMap (alphaY (C A.eta) B.num B.den)*direction^4
+   planeMap (k3t (C A.eta) B.num B.den)*direction^4
 noncomputable def TerminalData.S {A:NativeAlphaData s p q R T}
-  {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q} {r:K[X]}
-  (data:TerminalData A B r):E:=udG p q r*data.direction
+ {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q} {r:K[X]}
+ (data:TerminalData A B r):E:=udG p q r*data.direction
 theorem u4y (A:NativeAlphaData s p q R T)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
   (p0:s.P0≠0) (bn:D.gj 1≠0) (r:K[X])
@@ -229,7 +229,7 @@ theorem u4y (A:NativeAlphaData s p q R T)
   (Tn:T≠0) (zero:A.secondPhi B=0)
   (normal:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<522963):
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<525067):
   Nonempty (TerminalData A B r):=by
  obtain ⟨U,rr,tt,ph⟩:=A.uAsA B zero
  have Un:U≠0:=fun e=> Tn (by rw[tt,e,mul_zero])
@@ -268,10 +268,10 @@ theorem u4y (A:NativeAlphaData s p q R T)
      planeMap (C A.gamma)^2*planeMap (D.gj 2)*y^2) ph rr
    _=_:=by ring
  let M:=planeMap Ndom
- let Y₁:=planeMap (alphaY (C A.eta) B.num B.den)
+ let Y₁:=planeMap (k3t (C A.eta) B.num B.den)
  let g:=planeMap (C A.gamma)
  have loc:M*(planeMap B.den)^4=g^4*Y₁+(planeMap (A.secondG B))^4:=by
-  have h:Ndom*B.den^4=(C A.gamma)^4*alphaY (C A.eta) B.num B.den+(A.secondG B)^4:=B.locator
+  have h:Ndom*B.den^4=(C A.gamma)^4*k3t (C A.eta) B.num B.den+(A.secondG B)^4:=B.locator
   simpa only [M,Y₁,g,map_mul,map_add,map_pow] using congrArg planeMap h
  have w:R^4+M*T^4=g^4*Y₁*U^4:=by
   calc
@@ -297,13 +297,13 @@ theorem TerminalData.resultant {A:NativeAlphaData s p q R T}
   (p2:p^2=(D.gj 2*D.gj 0).derivative)
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative):
   planeMap D.ResY=(planeMap (C A.gamma))^4*(planeMap Ndom)^11*planeMap (D.gj 2)*
-   planeMap (alphaY (C A.eta) B.num B.den)*data.S^4:=by
+   planeMap (k3t (C A.eta) B.num B.den)*data.S^4:=by
  have d:(planeMap p)^2+planeMap q*planeMap r=
    (planeMap Ndom)^2*udG p q r:=by
   unfold udG
   rw[mul_comm ((planeMap Ndom)^2),div_mul_cancel₀ _ (pow_ne_zero _ Mn)]
- exact uCWm s (planeMap p) (planeMap q) (planeMap r) (planeMap Ndom)
-  (udG p q r) ((planeMap (C A.gamma))^4) (planeMap (alphaY (C A.eta) B.num B.den))
+ exact kC7 s (planeMap p) (planeMap q) (planeMap r) (planeMap Ndom)
+  (udG p q r) ((planeMap (C A.gamma))^4) (planeMap (k3t (C A.eta) B.num B.den))
   data.direction (by rw[←map_pow,p2]) (by rw[←map_pow,q2]) (by rw[←map_pow,r2]) d data.slope_eq
 theorem TerminalData.companion {A:NativeAlphaData s p q R T}
   {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q} {r:K[X]}
@@ -313,13 +313,13 @@ theorem TerminalData.companion {A:NativeAlphaData s p q R T}
   let row:=A.terminalD B
   let ratio:=A.terminalZ B
   let a:=(planeMap (C A.gamma))^2*planeMap (D.gj 2)
-  let Y₁:=planeMap (alphaY (C A.eta) B.num B.den)
+  let Y₁:=planeMap (k3t (C A.eta) B.num B.den)
   V*S*Y₁+planeMap B.den*(row*V)^4=
    planeMap B.den*a*ratio^2*S^2/V+
     (planeMap (A.secondG B)/row)*S*Y₁*planeMap A.layer.den*B.next*V:=by
  exact uACv.identity A.terminalK (udG p q r) data.S
   (A.terminalD B) (A.terminalV B) (A.terminalZ B) (planeMap A.G) (planeMap (A.secondG B))
-  (planeMap (alphaY (C A.eta) B.num B.den)) data.direction A.layer.next B.next
+  (planeMap (k3t (C A.eta) B.num B.den)) data.direction A.layer.next B.next
   (A.terminalCross B) ((planeMap (C A.gamma))^2*planeMap (D.gj 2))
   (planeMap A.layer.den) (planeMap B.den) data.root_ne data.den_ne data.det rfl rfl rfl rfl
   B.factor data.cross_eq data.K_eq

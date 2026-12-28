@@ -10,7 +10,7 @@ namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
 set_option autoImplicit false
 set_option maxHeartbeats 70000000
 set_option maxRecDepth 7200
-theorem uBVJ:EvenRules53 64 ⟨3513088182,2733838471,-3104216793,1027564562,1502657452,-2465063723,-1535236198,0,540250782,3544084980,57498643,92801385,200,0,0,0,0⟩:=by
+theorem KeV:EvenRules53 64 ⟨3513088182,2733838471,-3104216793,1027564562,1502657452,-2465063723,-1535236198,0,540250782,3544084980,57498643,92801385,200,0,0,0,0⟩:=by
  constructor
  ·intro k r e w a H c b v i p T u h lev hb0 hz cost
   norm_num[ubJ] at lev
@@ -32,7 +32,7 @@ theorem uBVJ:EvenRules53 64 ⟨3513088182,2733838471,-3104216793,1027564562,1502
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
   have hg:=high.hi
   have ie:=high.src
-  have hw:r+1≤w:=high.hw
+  have hw:r+1<=w:=high.hw
   obtain ⟨lm,la,lb⟩:=h.peak high.toHigh53
   obtain K|K:=ubV hb0 (by decide) 2
   ·obtain D|D:=h.byR74 25;obtain F|F:=step53 k 37;linarith only[h.q.hv.1,h.q.hv.2,h.b0,h.so,h.pay.pos,h.pay.pole.1,un,cm,hg,ie,la,high.eq,F];linarith only[h.q.hv.1,h.b0,h.pay.pos,h.pay.pole.1,un,yn,ya,cm,hg,la,high.eq,K,D,F];rcases h.ueM high.toHigh53 with ⟨F,a2⟩|F|⟨F,a2,b2,b3⟩|⟨F,a2,b2,b3⟩;obtain S|S:=h.byT74 0;linarith only[h.q.he.1,h.q.hi,h.q.hv.1,h.b0,h.so,h.pay.pos,av,cm,hg,high.eq,K,F,S];obtain J|J:=step53 k 38;linarith only[h.q.he.1,h.q.hv.1,h.b0,h.so,h.pay.pos,un,cm,hg,ie,D,S,J];rcases h.vCases with I|⟨I,a0,a9,t,b7,c0⟩;linarith only[h.q.he.1,h.q.hi,h.bi,h.so,h.pay.pos,un,cm,hg,K,S,J,I];linarith only[F,b7];rcases h.bucket hg with S|⟨S,M⟩|⟨S,M⟩|⟨S,M⟩;obtain J|J:=step53 k 38;linarith only[h.q.hc,h.q.he.1,h.q.hv.1,h.b0,h.so,h.pay.pos,un,ut,hg,ie,D,J];linarith only[h.q.hc,h.q.hi,h.bi,h.pay.pos,h.pay.pole.1,un,ie,high.eq,K,D,F,S,J];linarith only[h.q.hv.1,h.b0,h.so,h.pay.pos,h.pay.pole.1,un,ie,la,hw,high.eq,K,S,M];linarith only[h.q.hv.1,h.q.hv.2,h.q.ha,h.b0,h.so,hw,high.eq,K,S];linarith only[h.q.hv.1,h.q.hv.2,h.q.ha,h.b0,h.so,hw,high.eq,K,S];obtain S|S:=ubS (ubj a) (by decide) 0;linarith only[ay,a2,S];obtain J|J:=step53 r 52;linarith only[h.q.hv.1,h.b0,h.so,hg,ie,high.eq,K,D,a2,J];obtain I|I:=h.byR74 26;linarith only[h.q.hv.1,h.b0,h.bi,h.so,h.pay.pos,h.pay.pole.1,un,cm,hg,K,J,I];linarith only[h.q.he.1,h.q.hi,h.q.hv.1,h.b0,h.so,h.pay.pos,h.pay.pole.1,un,cm,hg,K,I];linarith only[h.q.he.2,h.q.hv.1,h.q.hv.2,h.b0,h.so,h.pay.pole.1,h.pay.floor,un,cm,hg,high.eq,K,b2]

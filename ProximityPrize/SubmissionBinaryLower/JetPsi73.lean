@@ -6,12 +6,12 @@ set_option maxHeartbeats 3000000
 set_option maxRecDepth 7200
 noncomputable section
 variable {F:Type*} [Field F] [CharP F 2]
-theorem uBjR (s:Coeff F) (u:F) (ns:∀ z:F,z^2≠u)
+theorem qlo (s:Coeff F) (u:F) (ns:∀ z:F,z^2≠u)
  (he:detector s u=0) (hd:determinant s u≠0) :
  s.c*s.e=s.a*s.i:=by
- have hm:middle s=0:=uA82 ns ((uAS6 s u).symm.trans he)
- rw[uAS6,hm,zero_pow (by decide:8≠0),mul_zero,add_zero] at he
- have pr {x y:F} (h:x^8+u^4*y^8=0) : x=0 ∧ y=0:=by
+ have hm:middle s=0:=kpi ns ((kpc s u).symm.trans he)
+ rw[kpc,hm,zero_pow (by decide:8≠0),mul_zero,add_zero] at he
+ have pr {x y:F} (h:x^8+u^4*y^8=0):x=0/\y=0:=by
   have id:(x^2+u*y^2)^4=0:=by
    rw[show (x^2+u*y^2)^4=(x^2)^4+(u*y^2)^4 from add_pow_char_pow _ _ 2 2]
    convert h using 1;ring
@@ -22,9 +22,9 @@ theorem uBjR (s:Coeff F) (u:F) (ns:∀ z:F,z^2≠u)
    rw[div_pow,div_eq_iff (pow_ne_zero 2 hy)]
    linear_combination k-CharTwo.two_eq_zero (R:=F)*(u*y^2)
   rw[yy,zero_pow (by decide:2≠0),mul_zero,add_zero] at k
-  exact ⟨by by_contra hn; exact pow_ne_zero 2 hn k,yy⟩
+  exact ⟨by by_contra hn;exact pow_ne_zero 2 hn k,yy⟩
  obtain ⟨h1,h2⟩:=pr he
- rw[uAtP,hm,zero_pow (by decide:8≠0),mul_zero,add_zero] at hd
+ rw[kph,hm,zero_pow (by decide:8≠0),mul_zero,add_zero] at hd
  have nz:s.a*s.d+s.b*s.c+u*(s.e*s.j+s.h*s.i)≠0:=by
   intro eq
   rw[eq,zero_pow (by decide:8≠0)] at hd
@@ -39,13 +39,12 @@ theorem uBjR (s:Coeff F) (u:F) (ns:∀ z:F,z^2≠u)
  apply mul_left_cancel₀ nz
  linear_combination p+u*q-CharTwo.two_eq_zero (R:=F)*
    ((s.a*s.d+s.b*s.c+u*(s.e*s.j+s.h*s.i))*s.a*s.i)
-
 variable (p:Place F) (s y:Coeff F) (u:F)
-theorem uBiA (hu:u≠0) (us:p.ord u=1) (hy:g y u≠0) (go:p.ord (g y u)=2)
+theorem qGO (hu:u≠0) (us:p.ord u=1) (hy:g y u≠0) (go:p.ord (g y u)=2)
  (cross:y.c*y.e=y.a*y.i):
- p.lb (g1 y u/g y u) 0 ∧ p.lb (g2 y u/g y u) (-2) ∧
- p.lb (g3 y u/g y u+g1 y u/g y u/u^2) 0 ∧
- p.lb (g2 y u/g y u+1/u^2) 1 ∧ p.lb (g4 y u/g y u) (-1):=by
+ p.lb (g1 y u/g y u) 0/\p.lb (g2 y u/g y u) (-2)/\
+ p.lb (g3 y u/g y u+g1 y u/g y u/u^2) 0/\
+ p.lb (g2 y u/g y u+1/u^2) 1/\p.lb (g4 y u/g y u) (-1):=by
  obtain ⟨a,b,c,d,e,h,i,j⟩:=p.uqY y u hu (.inl us) 2 (.inr go.ge)
  have aa:=improve p (b:=8) a (by omega)
  have bb:=improve p (b:=8) b (by omega)
@@ -74,17 +73,17 @@ theorem uBiA (hu:u≠0) (us:p.ord u=1) (hy:g y u≠0) (go:p.ord (g y u)=2)
   have cn:y.c^8≠0:=fun h=>ca (.inl h)
   have co:p.ord (y.c^8)=0:=by
    have lo:=cc.resolve_left cn
-   have hi:¬ 1≤p.ord (y.c^8):=fun h=>ca (.inr h)
+   have hi:¬ 1<=p.ord (y.c^8):=fun h=>ca (.inr h)
    omega
   have eq:y.e^8=y.a^8*y.i^8/y.c^8:=by
    rw[eq_div_iff cn,mul_comm,←mul_pow,cross,mul_pow]
   rw[eq]
   exact ((aa.mul ii).div cn).weaken (by omega)
- have g1lb:p.lb (g1 y u) 2:=(b1.weaken (by decide)).add ((h2.mul b3).weaken (by decide))
- have g2lb:p.lb (g2 y u) 0:=b2.add ((h1.mul b3).weaken (by decide))
- have g4lb:p.lb (g4 y u) 1:=(((ec.weaken (by decide)).add ((h1.mul hh).weaken (by decide))).add
+ have a7:p.lb (g1 y u) 2:=(b1.weaken (by decide)).add ((h2.mul b3).weaken (by decide))
+ have a8:p.lb (g2 y u) 0:=b2.add ((h1.mul b3).weaken (by decide))
+ have a9:p.lb (g4 y u) 1:=(((ec.weaken (by decide)).add ((h1.mul hh).weaken (by decide))).add
     ((h2.mul ii).weaken (by decide))).add ((h3.mul jj).weaken (by decide))
- refine ⟨(g1lb.div hy).weaken (by omega),(g2lb.div hy).weaken (by omega),?_,?_,(g4lb.div hy).weaken (by omega)⟩
+ refine ⟨(a7.div hy).weaken (by omega),(a8.div hy).weaken (by omega),?_,?_,(a9.div hy).weaken (by omega)⟩
  ·have id:g3 y u/g y u+g1 y u/g y u/u^2=c1 y u/g y u/u^2:=by
    unfold g3 g1
    field_simp
@@ -101,21 +100,20 @@ theorem uBiA (hu:u≠0) (us:p.ord u=1) (hy:g y u≠0) (go:p.ord (g y u)=2)
   have b0':p.lb (c0 y u) 8:=aa.add ((h4.mul ec).weaken (by decide))
   have h:=p.pow hu 2
   norm_num at h
-  exact ((((b0'.weaken (show 5≤(8:ℤ) by decide)).add (h1.mul b1)).div hy).div (pow_ne_zero 2 hu)).weaken (by omega)
-
-theorem uDMI (d:Hasse F) (du:d.d1 u≠0)
+  exact ((((b0'.weaken (show 5<=(8:ℤ) by decide)).add (h1.mul b1)).div hy).div (pow_ne_zero 2 hu)).weaken (by omega)
+theorem Ke3 (d:Hasse F) (du:d.d1 u≠0)
  (hu:u≠0) (us:p.ord u=1) (hs:g s u≠0) (hy:g y u≠0) (inv:g s u*g y u=1)
  (go:p.ord (g y u)=2) (ns:∀ z:F,z^2≠u) (he:detector y u=0) (hd:determinant y u≠0)
  (A:F) (ha:p.lb A 0):
- p.lb (psiV s u A) (-3):=by
- obtain ⟨bp,bq,br,bt,bm⟩:=uBiA p y u hu us hy go (uBjR y u ns he hd)
+ p.lb (kgS s u A) (-3):=by
+ obtain ⟨bp,bq,br,bt,bm⟩:=qGO p y u hu us hy go (qlo y u ns he hd)
  let B:=g1 y u/g y u
  let C:=g2 y u/g y u
  let D:=g3 y u/g y u
  let M:=g4 y u/g y u
  have eq:u/g s u=u*g y u:=by rw[div_eq_iff hs,mul_assoc,mul_comm (g y u),inv,mul_one]
- have id:psiV s u A=A^10*((D+B/u^2)^2+C*(C+1/u^2)^2+(B^2+C)*(M+u*g y u/u^4)):=by
-  rw[(uA0I s y u d du inv hs hy hu A).1,eq]
+ have id:kgS s u A=A^10*((D+B/u^2)^2+C*(C+1/u^2)^2+(B^2+C)*(M+u*g y u/u^4)):=by
+  rw[(kh8 s y u d du inv hs hy hu A).1,eq]
   dsimp only[B,C,D,M]
   rw[add_pow_char _ _ 2,add_pow_char _ _ 2]
   field_simp
@@ -129,7 +127,7 @@ theorem uDMI (d:Hasse F) (du:d.d1 u≠0)
  have hx:p.lb (B^2+C) (-2):=((bp.power 2 (by decide)).weaken (by decide)).add bq
  have v:p.lb ((D+B/u^2)^2+C*(C+1/u^2)^2+(B^2+C)*(M+u*g y u/u^4)) (-3):=
   (((br.power 2 (by decide)).weaken (by decide)).add
-    ((bq.mul (bt.power 2 (by decide))).weaken (by decide))).add (hx.mul (bm.add hv))
+   ((bq.mul (bt.power 2 (by decide))).weaken (by decide))).add (hx.mul (bm.add hv))
  exact ((ha.power 10 (by decide)).mul v).weaken (by decide)
 end
 end ProximityPrize.SubmissionBinaryLower.FifthJet.Trial

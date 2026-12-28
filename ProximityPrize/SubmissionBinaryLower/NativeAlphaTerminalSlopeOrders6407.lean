@@ -20,15 +20,15 @@ theorem NativeAlphaData.TerminalData.uAB7 {D:ubN} {s:ubh D}
   let H:=ext ((D.f1.map planeMap).eval (planeValue s))
   let a:=ext (planeMap (D.gj 2))
   let M:=ext (planeMap Ndom)
-  let z:=ord x (ext (planeMap (alphaY (C A.eta) B.num B.den)))
-  H≠0∧ord x H=ord x a+3*ord x M+z+
+  let z:=ord x (ext (planeMap (k3t (C A.eta) B.num B.den)))
+  H≠0/\ord x H=ord x a+3*ord x M+z+
    4*(ord x (ext R)-ord x (ext (planeMap (A.secondG B)))):=by
  have en (u:E) (hn:u≠0):ext u≠0:=(_root_.map_ne_zero ext).mpr hn
  have Mn:Ndom≠0:=fun z=> by
   have h:=udu
   rw[z,natDegree_zero] at h
   omega
- let source:=alphaY (C A.eta) B.num B.den
+ let source:=k3t (C A.eta) B.num B.den
  let a:=ext (planeMap (D.gj 2))
  let M:=ext (planeMap Ndom)
  let g:=ext (planeMap (C A.gamma))
@@ -57,17 +57,17 @@ theorem NativeAlphaData.TerminalData.uAB7 {D:ubN} {s:ubh D}
  change ord x (ext ((D.f1.map planeMap).eval (planeValue s)))=ord x a+3*ord x M+ord x Y₀+
   4*(ord x (ext R)-ord x (ext (planeMap (A.secondG B))))
  linarith only[h,rh]
-theorem uDiJ
+theorem Kbf
   {F:Type*} [Field F] [CharP F 2] [PerfectRing F 2] (x:F)
   {a b c V H:FractionRing F[X]} (an:a≠0) (bn:b≠0) (vn:V≠0) (hn:H≠0)
-  (eq:H=a*V^4+b*V^2+c) (d:ℤ) (lower:c=0∨d≤ ord x c):
-  min d (min (ord x b+2*ord x V) (ord x H))≤ ord x a+4*ord x V:=by
+  (eq:H=a*V^4+b*V^2+c) (d:ℤ) (lower:c=0\/d<=ord x c):
+  min d (min (ord x b+2*ord x V) (ord x H))<=ord x a+4*ord x V:=by
  have aN:a*V^4≠0:=mul_ne_zero an (pow_ne_zero 4 vn)
  have bN:b*V^2≠0:=mul_ne_zero bn (pow_ne_zero 2 vn)
  have rel:a*V^4=(b*V^2+H)+c:=by
   rw[eq]
   linear_combination -((b*V^2)+c)*CharTwo.two_eq_zero (R:=FractionRing F[X])
- have low:min d (min (ord x (b*V^2)) (ord x H))≤ ord x (a*V^4):=by
+ have low:min d (min (ord x (b*V^2)) (ord x H))<=ord x (a*V^4):=by
   by_cases z:b*V^2+H=0
   ·rw[rel,z,zero_add] at aN ⊢
    exact (min_le_left _ _).trans (lower.resolve_left aN)
@@ -77,11 +77,11 @@ theorem uDiJ
   exact bound
  simpa only [ord_mul x an (pow_ne_zero 4 vn),ord_mul x bn (pow_ne_zero 2 vn),ord_pow x vn,
   Nat.cast_ofNat] using low
-theorem uDiE
+theorem Kbg
   {F:Type*} [Field F] (x:F) {R T M:FractionRing F[X]}
   (Rn:R≠0) (Tn:T≠0) (Mn:M≠0) (me:ord x M=1)
-  (n:ℤ) (lower:n≤ ord x (R^4+M*T^4)):
-  n≤4*ord x R:=by
+  (n:ℤ) (lower:n<=ord x (R^4+M*T^4)):
+  n<=4*ord x R:=by
  have lhs:=ord_pow x Rn (n:=4)
  have rhs:=ord_mul x Mn (pow_ne_zero 4 Tn)
  rw[ord_pow x Tn,me] at rhs

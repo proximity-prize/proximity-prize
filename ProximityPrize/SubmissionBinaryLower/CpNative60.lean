@@ -15,27 +15,27 @@ local notation "E" => FractionRing K[X]
 local notation "G" => FractionRing L[X]
 local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
-local notation "∂" => rationalDerivative
+local notation "∂" => xmE
 attribute [local irreducible] Ndom
 namespace Jet60
 set_option linter.unusedSectionVars false
 variable {F:Type} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "Q" => FractionRing F[X]
 variable {x:F} {f g h:FractionRing F[X]} {i j k:ℤ}
-def At (x:F) (f:Q) (i:ℤ):Prop:=f≠0∧ord x f= i
-def Ge (x:F) (f:Q) (i:ℤ):Prop:=f=0∨i≤ ord x f
+def At (x:F) (f:Q) (i:ℤ):Prop:=f≠0/\ord x f= i
+def Ge (x:F) (f:Q) (i:ℤ):Prop:=f=0\/i<=ord x f
 theorem At.ge (v:At x f i):Ge x f i:=Or.inr v.2.ge
-theorem Ge.low (v:Ge x f i) (a:f≠0):i≤ ord x f:=v.resolve_left a
-theorem Ge.weak (v:Ge x f i) (ij:j≤ i):Ge x f j:=v.imp_right (le_trans ij)
-theorem At.lo (v:At x f i) (ij:j≤ i):Ge x f j:=v.ge.weak ij
-theorem At.up (v:At x f i) (a:Ge x f j):j≤ i:=by rw[←v.2];exact a.low v.1
+theorem Ge.low (v:Ge x f i) (a:f≠0):i<=ord x f:=v.resolve_left a
+theorem Ge.weak (v:Ge x f i) (ij:j<=i):Ge x f j:=v.imp_right (le_trans ij)
+theorem At.lo (v:At x f i) (ij:j<=i):Ge x f j:=v.ge.weak ij
+theorem At.up (v:At x f i) (a:Ge x f j):j<=i:=by rw[←v.2];exact a.low v.1
 theorem At.prod (v:At x f i) (w:At x g j):At x (f*g) (i+j):=
  ⟨mul_ne_zero v.1 w.1,by rw[ord_mul _ v.1 w.1,v.2,w.2]⟩
 theorem At.quot (v:At x f i) (w:At x g j):At x (f/g) (i-j):=
  ⟨div_ne_zero v.1 w.1,by rw[ord_div _ v.1 w.1,v.2,w.2]⟩
 theorem At.power (v:At x f i) (n:ℕ):At x (f^n) (n*i):=
  ⟨pow_ne_zero _ v.1,by rw[ord_pow _ v.1,v.2]⟩
-theorem At.root (n:ℕ) (v:At x (f^n) i) (hn:0<n):n*ord x f= i∧f≠0:=by
+theorem At.root (n:ℕ) (v:At x (f^n) i) (hn:0<n):n*ord x f= i/\f≠0:=by
  have ne:f≠0:=by intro h;exact v.1 (by rw[h,zero_pow (by omega)])
  exact ⟨(ord_pow x ne n).symm.trans v.2,ne⟩
 theorem Ge.prod (v:Ge x f i) (w:Ge x g j):Ge x (f*g) (i+j):=by
@@ -56,11 +56,11 @@ theorem At.plus (v:At x f i) (w:Ge x g j) (lt:i< j):At x (f+g) i:=by
  have a:=uiJ x v.1 z ((v.2.trans_lt lt).trans_le (w.low z))
  exact ⟨a.1,a.2.trans v.2⟩
 theorem Ge.raise (n:ℕ) (v:Ge x (f^n) i)
- (cond:∀ b:ℤ,i≤n*b→j≤b):Ge x f j:=by
+ (cond:∀ b:ℤ,i<=n*b->j<=b):Ge x f j:=by
  by_cases a:f=0
  ·exact Or.inl a
  exact Or.inr (cond _ (by rw[←ord_pow _ a];exact v.low (pow_ne_zero _ a)))
-theorem Ge.diff (v:Ge x f i) (m:j≤ i-1∨j≤0∧0 ≤ i):Ge x (∂ f) j:=by
+theorem Ge.diff (v:Ge x f i) (m:j<=i-1\/j<=0/\0<=i):Ge x (∂ f) j:=by
  by_cases a:∂ f=0
  ·exact Or.inl a
  have n:f≠0:=by intro z;rw[z] at a;exact a (by simpa using (uhJ (0:Q)))
@@ -89,13 +89,13 @@ set_option maxRecDepth 6400
 set_option maxHeartbeats 1000000
 namespace Cp60
 open Jet60
-local notation "∂" => rationalDerivative
-local notation "deg" => spatialDegree
+local notation "∂" => xmE
+local notation "deg" => xdc
 variable {F:Type} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "Q" => FractionRing F[X]
 set_option linter.unusedSectionVars false
 noncomputable def dl (v:Q):Q:=∂ v/v
-theorem dd (v:Q):∂ (∂ v)=0:=uhJ (rationalOdd v)
+theorem dd (v:Q):∂ (∂ v)=0:=uhJ (xvp v)
 theorem dlprod {v w:Q} (a:v≠0) (b:w≠0):dl (v*w)=dl v+dl w:=by
  unfold dl
  rw[ugO]
@@ -107,7 +107,7 @@ theorem dlzero {v:Q} (a:v≠0):dl v=0↔∂ v=0:=by
  unfold dl;rw[div_eq_zero_iff];exact or_iff_left a
 theorem d1:∂ (1:Q)=0:=(uh9 _).mpr ⟨1,by simp⟩
 theorem dlextra {v w:Q} (h:v+w=1):∂ v=∂ w:=by
- have t:=congrArg rationalDerivative h
+ have t:=congrArg xmE h
  rw[ufR,d1] at t
  exact (eq_neg_of_add_eq_zero_left t).trans (CharTwo.neg_eq _)
 structure Quad (g h x y u z:Q):Prop where
@@ -177,17 +177,17 @@ theorem mix₄:mix g h x u=dl (x*y*g)+∂ g/(g+h):=by
  field_simp
  linear_combination -CharTwo.two_eq_zero (R:=Q)*∂ g*g
 theorem vanish (f:mix g h x u=0):
- (∂ h=0∧∂ (x*u)=0)∨(∂ g=0∧∂ x=0∧∂ y=0):=by
+ (∂ h=0/\∂ (x*u)=0)\/(∂ g=0/\∂ x=0/\∂ y=0):=by
  have s:dl (x*u)=∂ h/(g+h):=(eq_neg_of_add_eq_zero_left f).trans (CharTwo.neg_eq _)
  by_cases b:∂ h=0
  ·left
   rw[b,zero_div] at s
   exact ⟨b,(dlzero (mul_ne_zero r.xn r.un)).mp s⟩
  have dg:∂ g=0:=by
-  have a:=congrArg rationalDerivative s
+  have a:=congrArg xmE s
   rw[dld (mul_ne_zero r.xn r.un),s,div_pow,uv7 _ _ r.fn,dd,zero_mul,
    zero_add,ufR] at a
-  have c:= (div_left_inj' (pow_ne_zero 2 r.fn)).mp a
+  have c:=(div_left_inj' (pow_ne_zero 2 r.fn)).mp a
   rw[pow_two] at c
   exact add_right_cancel (show ∂ g+∂ h=0+∂ h by rw[zero_add];exact (mul_left_cancel₀ b c).symm)
  right
@@ -199,7 +199,6 @@ end Cp60
 end
 end ProximityPrize.SubmissionBinaryLower.ubQ
 end UnitCpIdentity60
-
 section UnitCpOrder60
 namespace ProximityPrize.SubmissionBinaryLower.ubQ
 open Polynomial ubl ubY ucB ucP
@@ -209,13 +208,13 @@ set_option maxRecDepth 6400
 set_option maxHeartbeats 1000000
 namespace Cp60
 open Jet60
-local notation "∂" => rationalDerivative
-local notation "deg" => spatialDegree
+local notation "∂" => xmE
+local notation "deg" => xdc
 variable {F:Type} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "Q" => FractionRing F[X]
 set_option linter.unusedSectionVars false
 variable {q:F} {a b c:FractionRing F[X]} {i j:ℤ}
-theorem lowD (h:At q a i):Ge q (∂ a) (i-i%2):=by
+theorem z3I (h:At q a i):Ge q (∂ a) (i-i%2):=by
  by_cases v:∂ a=0
  ·exact Or.inl v
  right
@@ -226,18 +225,18 @@ theorem gdiv (v:Ge q a i) (w:At q b j):Ge q (a/b) (i-j):=by
  ·left;rw[u,zero_div]
  right;rw[ord_div _ u w.1,w.2];exact sub_le_sub (v.low u) le_rfl
 theorem lowL (v:At q a i):Ge q (dl a) (-(i%2)):=
- (gdiv (lowD v) v).weak (by omega)
-theorem lowSum (v:Ge q a i) (w:Ge q b j) (h:c=a+b) (cn:c≠0):
- i≤ord q c∨j≤ord q c:=by
+ (gdiv (z3I v) v).weak (by omega)
+theorem z3H (v:Ge q a i) (w:Ge q b j) (h:c=a+b) (cn:c≠0):
+ i<=ord q c\/j<=ord q c:=by
  have l:=uhn q (show a+b≠0 by rwa [←h]) v w
  rw[←h] at l
  exact min_le_iff.mp l
 structure MixOrd (g h x y u z t:ℤ):Prop where
- u₀: -((x+u)%2)≤t∨z-y-h%2≤t
- x₀: -(x%2)-y≤t∨z-y-g%2≤t
- y₀: -(y%2)-x≤t∨z-y-g%2≤t
- u₁: -((x+u+h)%2)≤t∨u-y-h%2≤t
- g₀: -((x+y+g)%2)≤t∨u-y-g%2≤t
+ u₀: -((x+u)%2)<=t\/z-y-h%2<=t
+ x₀: -(x%2)-y<=t\/z-y-g%2<=t
+ y₀: -(y%2)-x<=t\/z-y-g%2<=t
+ u₁: -((x+u+h)%2)<=t\/u-y-h%2<=t
+ g₀: -((x+y+g)%2)<=t\/u-y-g%2<=t
 structure Orders (q:F) (g h x y u z:Q) (m n i j k l:ℤ):Prop where
  ag:At q g m
  ah:At q h n
@@ -249,13 +248,13 @@ namespace Quad
 variable {g h x y u z:FractionRing F[X]} {m n k l:ℤ}
 variable (r:Quad g h x y u z) (v:Orders q g h x y u z m n i j k l)
 include r v
-theorem sOrders:At q (g+h) (m+j-k)∧At q (g+h) (n+j-l):=by
- have lh:= (v.ay.prod v.ag).2
- have hz:= (v.ah.prod v.ay).2
+theorem sOrders:At q (g+h) (m+j-k)/\At q (g+h) (n+j-l):=by
+ have lh:=(v.ay.prod v.ag).2
+ have hz:=(v.ah.prod v.ay).2
  rw[r.line,ord_mul q r.un r.fn,v.au.2] at lh
  rw[←r.hm,ord_mul q r.zn r.fn,v.az.2] at hz
  exact ⟨⟨r.fn,by omega⟩,⟨r.fn,by omega⟩⟩
-theorem xyLow:Ge q (dl (x*y)) (-(i%2)-j)∧Ge q (dl (x*y)) (-(j%2)-i):=by
+theorem xyLow:Ge q (dl (x*y)) (-(i%2)-j)/\Ge q (dl (x*y)) (-(j%2)-i):=by
  constructor
  ·rw[r.xy];exact gdiv (lowL v.ax) v.ay
  ·rw[r.yx];exact gdiv (lowL v.ay) v.ax
@@ -264,15 +263,15 @@ theorem mixLow (cn:mix g h x u≠0):MixOrd m n i j k l (ord q (mix g h x u)):=by
  obtain ⟨a,b⟩:=r.xyLow v
  have hq:Ge q (dl g*(h/(g+h))) (l-j-m%2):=
   ((lowL v.ag).prod (v.ah.quot hf).ge).weak (by omega)
- refine ⟨?_,lowSum a hq r.mix₂ cn,lowSum b hq r.mix₂ cn,?_,?_⟩
- ·exact lowSum (lowL (v.ax.prod v.au)) ((gdiv (lowD v.ah) hf).weak (by omega)) rfl cn
- ·exact lowSum (lowL ((v.ax.prod v.au).prod v.ah))
+ refine ⟨?_,z3H a hq r.mix₂ cn,z3H b hq r.mix₂ cn,?_,?_⟩
+ ·exact z3H (lowL (v.ax.prod v.au)) ((gdiv (z3I v.ah) hf).weak (by omega)) rfl cn
+ ·exact z3H (lowL ((v.ax.prod v.au).prod v.ah))
     (((lowL v.ah).prod (v.ag.quot gf).ge).weak (by omega)) r.mix₃ cn
- ·exact lowSum (lowL ((v.ax.prod v.ay).prod v.ag))
-    ((gdiv (lowD v.ag) gf).weak (by omega)) r.mix₄ cn
+ ·exact z3H (lowL ((v.ax.prod v.ay).prod v.ag))
+    ((gdiv (z3I v.ag) gf).weak (by omega)) r.mix₄ cn
 theorem mixG (f:mix g h x u=0) (t:∂ g≠0):
- m-l-i%2≤ord q (∂ g)∧m-l+j-i-j%2≤ord q (∂ g):=by
- have ss:= (r.sOrders v).2
+ m-l-i%2<=ord q (∂ g)/\m-l+j-i-j%2<=ord q (∂ g):=by
+ have ss:=(r.sOrders v).2
  have b:At q (dl g*(h/(g+h))) (ord q (∂ g)-m+(n-(n+j-l))):=
   ((show At q (∂ g) (ord q (∂ g)) from ⟨t,rfl⟩).quot v.ag).prod (v.ah.quot ss)
  rw[r.mix₂] at f
@@ -284,29 +283,28 @@ theorem mixG (f:mix g h x u=0) (t:∂ g≠0):
  omega
 theorem uLow (un:∂ u≠0):
  let t:=ord q (dl u);
- -(k%2)≤t∧(i-i%2≤t+k∨l-l%2≤t+k)∧(j-j%2≤t+k∨l-l%2≤t+k):=by
+ -(k%2)<=t/\(i-i%2<=t+k\/l-l%2<=t+k)/\(j-j%2<=t+k\/l-l%2<=t+k):=by
  have ueq:∂ u=∂ y+∂ z:=by rw[←r.link,ufR,add_assoc,CharTwo.add_self_eq_zero,add_zero]
- have q1:=lowSum (lowD v.ay) (lowD v.az) ueq un
+ have q1:=z3H (z3I v.ay) (z3I v.az) ueq un
  rw[←dlextra r.base] at ueq
- have q0:=lowSum (lowD v.ax) (lowD v.az) ueq un
+ have q0:=z3H (z3I v.ax) (z3I v.az) ueq un
  refine ⟨(lowL v.au).low (div_ne_zero un r.un),?_⟩
  unfold dl
  rw[ord_div q un r.un,v.au.2,sub_add_cancel]
  exact ⟨q0,q1⟩
 theorem yLow (yn:∂ y≠0):
  let t:=ord q (dl y);
- -(j%2)≤t∧i-i%2-j≤t:=by
+ -(j%2)<=t/\i-i%2-j<=t:=by
  refine ⟨(lowL v.ay).low (div_ne_zero yn r.yn),?_⟩
  unfold dl
  rw[ord_div q yn r.yn,v.ay.2]
- have lo:=lowD v.ax
+ have lo:=z3I v.ax
  rw[dlextra r.base] at lo
  exact sub_le_sub (lo.low yn) le_rfl
 end Quad
 end Cp60
 end ProximityPrize.SubmissionBinaryLower.ubQ
 end UnitCpOrder60
-
 section UnitCpLift60
 namespace ProximityPrize.SubmissionBinaryLower.ubQ
 open Polynomial ubl ubY ucB ucP
@@ -316,8 +314,8 @@ set_option maxRecDepth 6400
 set_option maxHeartbeats 1000000
 namespace Cp60
 open Jet60
-local notation "∂" => rationalDerivative
-local notation "deg" => spatialDegree
+local notation "∂" => xmE
+local notation "deg" => xdc
 variable {F:Type} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "Q" => FractionRing F[X]
 set_option linter.unusedSectionVars false
@@ -327,7 +325,7 @@ private theorem snz {a b:Q} (e:a=b^2) (hn:a≠0):b≠0:=by
  intro h;rw[h,zero_pow (by decide)] at e;exact hn e
 theorem ds (v w:Q):∂ (v*w^2)=∂ v*w^2:=by
  rw[ugO,uhJ,mul_zero,add_zero]
-theorem dlmax (v:Q) (nz:v≠0) (nd:∂ v≠0):deg (dl v)≤0:=by
+theorem dlmax (v:Q) (nz:v≠0) (nd:∂ v≠0):deg (dl v)<=0:=by
  unfold dl
  rw[ufz nd nz]
  have l:=ujh _ nd
@@ -342,8 +340,8 @@ theorem both (dg:∂ g=0) (dh:∂ h=0):dl u=dl y:=by
  have a:∂ (g+h)=0:=by rw[ufR,dg,dh,zero_add]
  rwa [(dlzero r.fn).mpr a,(dlzero r.gn).mpr dg,add_zero,add_zero] at e
 theorem lift (dg:∂ g=0) (dh:∂ h=0) (dx:∂ x=0):
- ∃ g₁ h₁ x₁ y₁ u₁ z₁:Q,Quad g₁ h₁ x₁ y₁ u₁ z₁ ∧
-  g=g₁^2∧h=h₁^2∧x=x₁^2∧y=y₁^2∧u=u₁^2∧z=z₁^2:=by
+ ∃ g₁ h₁ x₁ y₁ u₁ z₁:Q,Quad g₁ h₁ x₁ y₁ u₁ z₁ /\
+  g=g₁^2/\h=h₁^2/\x=x₁^2/\y=y₁^2/\u=u₁^2/\z=z₁^2:=by
  have dy:∂ y=0:=(dlextra r.base).symm.trans dx
  have du:∂ u=0:=(dlzero r.un).mp ((r.both dg dh).trans ((dlzero r.yn).mpr dy))
  have dz:∂ z=0:=by rw[←r.link,ufR,du,zero_add] at dy;exact dy
@@ -361,31 +359,30 @@ theorem lift (dg:∂ g=0) (dh:∂ h=0) (dx:∂ x=0):
 theorem qdeg (rG:deg g=524288) (dY dU:ℤ)
   (yr:deg y=dY) (ur:deg u=dU):
  deg (g+h)=dY+524288-dU:=by
- have p:=congrArg spatialDegree r.line
+ have p:=congrArg xdc r.line
  rw[uc8 r.yn r.gn,uc8 r.un r.fn,rG,yr,ur] at p
  omega
 theorem mix_cap (m d:ℤ)
- (df:2*deg (g+h)≤m) (ch:∂ h≠0→2*deg (∂ h)≤m)
- (s:2*deg (g+h)=d) (mn:mix g h x u≠0):2*deg (mix g h x u)≤m-d:=by
+ (df:2*deg (g+h)<=m) (ch:∂ h≠0->2*deg (∂ h)<=m)
+ (s:2*deg (g+h)=d) (mn:mix g h x u≠0):2*deg (mix g h x u)<=m-d:=by
  have ab:=mul_ne_zero r.xn r.un
- have low₁:dl (x*u)≠0→deg (dl (x*u))≤(m-d)/2:=by
+ have low₁:dl (x*u)≠0->deg (dl (x*u))<=(m-d)/2:=by
   intro n
   have k:=dlmax _ ab (mt (dlzero ab).mpr n)
   omega
- have low₂:∂ h/(g+h)≠0→deg (∂ h/(g+h))≤(m-d)/2:=by
+ have low₂:∂ h/(g+h)≠0->deg (∂ h/(g+h))<=(m-d)/2:=by
   intro n
   have a:∂ h≠0:=fun he=>n (by rw[he,zero_div])
   rw[ufz a r.fn]
   have h:=ch a
   omega
  have cap:=ucs.cap_add low₁ low₂ mn
- change deg (mix g h x u)≤(m-d)/2 at cap
+ change deg (mix g h x u)<=(m-d)/2 at cap
  omega
 end Quad
 end Cp60
 end ProximityPrize.SubmissionBinaryLower.ubQ
 end UnitCpLift60
-
 section UnitCpSignal60
 namespace ProximityPrize.SubmissionBinaryLower.ubQ
 open Polynomial ubl ubY ucB ucP
@@ -395,16 +392,16 @@ set_option maxRecDepth 6400
 set_option maxHeartbeats 1000000
 namespace Cp60
 open Jet60
-local notation "∂" => rationalDerivative
-local notation "deg" => spatialDegree
+local notation "∂" => xmE
+local notation "deg" => xdc
 variable {F:Type} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "Q" => FractionRing F[X]
 set_option linter.unusedSectionVars false
 open ucs
 inductive Tag where
- | pa | pb | qa | qb | lg | ea | eb | tilt | ha | hb | four | eight
- | np | nq | nr | ns
-def Tag.route:Tag→Route
+ | pa|pb|qa|qb|lg|ea|eb|tilt|ha|hb|four|eight
+ | np|nq|nr|ns
+def Tag.route:Tag->Route
  | .pa|.pb|.np => .product
  | .qa|.qb|.nr => .quotient
  | .ea|.eb => .even
@@ -413,7 +410,7 @@ def Tag.route:Tag→Route
  | .four => .fourth
  | .eight => .eighth52
  | _ => .logarithm
-def Tag.zero:Tag→Bool
+def Tag.zero:Tag->Bool
  | .np|.nq|.nr|.ns=>false
  | _=>true
 def Tag.limit (c:Tag) (b d m:ℤ):ℤ:=match c with
@@ -421,12 +418,12 @@ def Tag.limit (c:Tag) (b d m:ℤ):ℤ:=match c with
  | .eight => m+7
  | _ => 0
 structure ULow (x y u z l:ℤ):Prop where
- a: -(u%2)≤l
- b:x-x%2≤l+u∨z-z%2≤l+u
- c:y-y%2≤l+u∨z-z%2≤l+u
+ a: -(u%2)<=l
+ b:x-x%2<=l+u\/z-z%2<=l+u
+ c:y-y%2<=l+u\/z-z%2<=l+u
 structure GPay (g x y z v:ℤ):Prop where
- a:g-z-x%2≤v
- b:g-z+y-x-y%2≤v
+ a:g-z-x%2<=v
+ b:g-z+y-x-y%2<=v
 structure Half (g h x y u z:ℤ):Prop where
  a:g%2=0
  b:h%2=0
@@ -436,68 +433,66 @@ structure Half (g h x y u z:ℤ):Prop where
  f:z%2=0
 def Tag.extra (c:Tag) (g h x y u z v l:ℤ):Prop:=match c with
  | .pa=>ULow x y u z l
- | .pb=>u%2=0∧(z=1→x≤1)
- | .qa|.nq=>h%2=0∧-((x+u)%2)≤l∧MixOrd g h x y u z l
- | .qb|.nr=>h%2=0∧(x+u)%2=0∧GPay g x y z v
- | .ea=>Half g h x y u z∧MixOrd (g/2) (h/2) (x/2) (y/2) (u/2) (z/2) l
- | .eb=>Half g h x y u z∧g%4=0∧x%4=0∧y%4=0
- | .ha=>Half g h x y u z∧MixOrd (g/2) (h/2) (x/2) (y/2) (u/2) (z/2) l∧
-   -((x/2+u/2)%2)≤l
- | .hb=>Half g h x y u z∧(x+u)%4=0∧GPay (g/2) (x/2) (y/2) (z/2) (v/2)
- | .tilt=>Half g h x y u z∧g%4=0∧h%4=0∧-((y/2)%2)≤l∧x/2-x/2%2-y/2≤l∧-((u/2)%2)≤l
+ | .pb=>u%2=0/\(z=1->x<=1)
+ | .qa|.nq=>h%2=0/\ -((x+u)%2)<=l/\MixOrd g h x y u z l
+ | .qb|.nr=>h%2=0/\(x+u)%2=0/\GPay g x y z v
+ | .ea=>Half g h x y u z/\MixOrd (g/2) (h/2) (x/2) (y/2) (u/2) (z/2) l
+ | .eb=>Half g h x y u z/\g%4=0/\x%4=0/\y%4=0
+ | .ha=>Half g h x y u z/\MixOrd (g/2) (h/2) (x/2) (y/2) (u/2) (z/2) l/\
+   -((x/2+u/2)%2)<=l
+ | .hb=>Half g h x y u z/\(x+u)%4=0/\GPay (g/2) (x/2) (y/2) (z/2) (v/2)
+ | .tilt=>Half g h x y u z/\g%4=0/\h%4=0/\ -((y/2)%2)<=l/\x/2-x/2%2-y/2<=l/\ -((u/2)%2)<=l
  | .four|.eight=>u%2=0
  | .ns=>Half g h x y u z
  | _=>True
 structure Pick (c:Tag) (g h x y u z R T v l:ℤ):Prop where
- old:c.zero=true→c.route.point g (y-g+2*R) (x+2*R) R T v
+ old:c.zero=true->c.route.point g (y-g+2*R) (x+2*R) R T v
  new:c.extra g h x y u z v l
- prod:c=.np→R+T-(R+T)%2≤v
- quo:c=.nr→g-g%2≤v
-/-- The logarithmic differential used on the quotient branch has
-positive decay at infinity when both denominators have large degree. -/
+ prod:c=.np->R+T-(R+T)%2<=v
+ quo:c=.nr->g-g%2<=v
 @[simp] def slit72 (c:Tag) (base left right:ℤ):ℤ:=
  match c with
  | .qa => min base (max left right)
  | _ => base
-theorem uDaz (c:Tag) (base left right:ℤ):slit72 c base left right ≤ base:=by
- cases c <;> simp only[slit72] <;> first | exact min_le_left _ _ | exact le_rfl
+theorem z3P (c:Tag) (base left right:ℤ):slit72 c base left right<=base:=by
+ cases c <;> simp only[slit72] <;> first|exact min_le_left _ _|exact le_rfl
 structure Choice (enabled:Bool) (g h x y u z R T:Q) (n d m:ℤ) (c:Tag) (v l:Q):Prop where
  same:c.zero=enabled
  vn:v≠0
  ln:l≠0
- vc:deg v≤c.route.cap (n/2+2*deg T) m (deg R)
- lc:deg l≤slit72 c (c.limit (n+2097152) d m) (-deg x) (m-deg g+deg h-deg (g+h))
+ vc:deg v<=c.route.cap (n/2+2*deg T) m (deg R)
+ lc:deg l<=slit72 c (c.limit (n+2097152) d m) (-deg x) (m-deg g+deg h-deg (g+h))
  point:∀ t:F,Pick c (ord t g) (ord t h) (ord t x) (ord t y) (ord t u) (ord t z)
   (ord t R) (ord t T) (ord t v) (ord t l)
- pb:c=.pb→deg v≤2*deg T+max (deg x+deg g-deg u) (m+deg h-deg g)
-def cap63 (c:Tag) (flag:Bool) (b d:ℤ):ℤ:=match c with
+ pb:c=.pb->deg v<=2*deg T+max (deg x+deg g-deg u) (m+deg h-deg g)
+def YQY (c:Tag) (flag:Bool) (b d:ℤ):ℤ:=match c with
  | .pa => if flag then max 0 ((b-4*d)/4) else 0
  | .four => if flag then max 0 ((b-4*d+28)/16) else 0
  | _ => 0
 def ujk (c:Tag) (flag:Bool) (g h x y u z v w:ℤ):Prop:=match c with
- | .pa => if flag then MixOrd g h x y u z w else g%2=0 ∧ x%2=0 ∧ y%2=0
- | .eight => u%4=0 ∧ z%4=0
- | .four => u%4=0 ∧ z%4=0 ∧
+ | .pa => if flag then MixOrd g h x y u z w else g%2=0/\x%2=0/\y%2=0
+ | .eight => u%4=0/\z%4=0
+ | .four => u%4=0/\z%4=0/\
     (if flag then MixOrd (g/4) (h/4) (x/4) (y/4) (u/4) (z/4) w
-     else g%8=0 ∧ x%8=0 ∧ y%8=0 ∧ ULow (x/4) (y/4) (u/4) (z/4) w)
+     else g%8=0/\x%8=0/\y%8=0/\ULow (x/4) (y/4) (u/4) (z/4) w)
  | .ha => if flag then ULow (x/2) (y/2) (u/2) (z/2) w
-    else u%4=0 ∧ g-z+x-2*((x/2)%2)≤v ∧ g-z+y-2*((y/2)%2)≤v ∧ g-2*((z/2)%2)≤v
+    else u%4=0/\g-z+x-2*((x/2)%2)<=v/\g-z+y-2*((y/2)%2)<=v/\g-2*((z/2)%2)<=v
  | _ => True
 def unC (c:Tag) (flag active:Bool) (g h x y u z v l w:ℤ):Prop:=match c with
- | .eight => u%4=0 ∧ z%4=0 ∧
-    (if active then g-g%8≤l ∧
+ | .eight => u%4=0/\z%4=0/\
+    (if active then g-g%8<=l/\
       (if flag then MixOrd (g/4) (h/4) (x/4) (y/4) (u/4) (z/4) w
-       else (x+u)%8=0 ∧ g-z-4*((x/4)%2)≤l ∧ g-z+y-x-4*((y/4)%2)≤l)
+       else (x+u)%8=0/\g-z-4*((x/4)%2)<=l/\g-z+y-x-4*((y/4)%2)<=l)
      else g%8=0)
  | _ => ujk c flag g h x y u z v w
-def uAYH (c:Tag) (g h x y u z v l:Q) (n d:ℤ):Prop:=
- ∃ (flag active:Bool) (w:Q),w≠0 ∧ deg w≤cap63 c flag (n+2097152) d ∧
+def z3M (c:Tag) (g h x y u z v l:Q) (n d:ℤ):Prop:=
+ ∃ (flag active:Bool) (w:Q),w≠0/\deg w<=YQY c flag (n+2097152) d/\
   ∀ t:F,unC c flag active (ord t g) (ord t h) (ord t x) (ord t y) (ord t u) (ord t z) (ord t v) (ord t l) (ord t w)
 theorem uv2 {c:Tag} {g h x y u z v l:Q} {n d:ℤ}
- (ne:c≠.four ∧ c≠.eight ∧ c≠.ha ∧ c≠.pa):uAYH c g h x y u z v l n d:=by
- refine ⟨false,false,1,one_ne_zero,?_,?_⟩<;>cases c<;>simp_all [cap63,unC,ujk,spatialDegree]
+ (ne:c≠.four/\c≠.eight/\c≠.ha/\c≠.pa):z3M c g h x y u z v l n d:=by
+ refine ⟨false,false,1,one_ne_zero,?_,?_⟩<;>cases c<;>simp_all [YQY,unC,ujk,xdc]
 def Chosen (enabled:Bool) (g h x y u z R T:Q) (n d m:ℤ):Prop:=
- ∃ c v l,uAYH c g h x y u z v l n d ∧ Choice enabled g h x y u z R T n d m c v l
+ ∃ c v l,z3M c g h x y u z v l n d/\Choice enabled g h x y u z R T n d m c v l
 variable {g h x y u z:FractionRing F[X]}
 theorem Quad.here (r:Quad g h x y u z) (t:F):
  Orders t g h x y u z (ord t g) (ord t h) (ord t x) (ord t y) (ord t u) (ord t z):=
@@ -512,7 +507,7 @@ theorem Quad.liftO {g₁ h₁ x₁ y₁ u₁ z₁:Q}
  let j:=ord t y
  let k:=ord t u
  let l:=ord t z
- Half m n i j k l∧Orders t g₁ h₁ x₁ y₁ u₁ z₁ (m/2) (n/2) (i/2) (j/2) (k/2) (l/2):=by
+ Half m n i j k l/\Orders t g₁ h₁ x₁ y₁ u₁ z₁ (m/2) (n/2) (i/2) (j/2) (k/2) (l/2):=by
  simp only[ag,ah,ax,ay,au,az,ord_pow t s.gn,ord_pow t s.hn,ord_pow t s.xn,
   ord_pow t s.yn,ord_pow t s.un,ord_pow t s.zn]
  constructor
@@ -521,7 +516,6 @@ theorem Quad.liftO {g₁ h₁ x₁ y₁ u₁ z₁:Q}
 end Cp60
 end ProximityPrize.SubmissionBinaryLower.ubQ
 end UnitCpSignal60
-
 section UnitCpFirst60
 namespace ProximityPrize.SubmissionBinaryLower.ubQ
 open Polynomial ubl ubY ucB ucP
@@ -531,92 +525,92 @@ set_option maxRecDepth 6400
 set_option maxHeartbeats 1000000
 namespace Cp60
 open Jet60
-local notation "∂" => rationalDerivative
-local notation "deg" => spatialDegree
+local notation "∂" => xmE
+local notation "deg" => xdc
 variable {F:Type} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "Q" => FractionRing F[X]
 set_option linter.unusedSectionVars false
 open ucs Quad
 variable {g h x y u z R T ν:FractionRing F[X]} {n d m:ℤ}
-theorem uBV4 (r:Quad g h x y u z) (rel:R*T=h*T^2) (tn:T≠0)
- (nh:∂ h≠0) (du:∂ u=0) (gc:∂ g≠0→deg (∂ g)≤m):
- deg (∂ (R*T))≤2*deg T+max (deg x+deg g-deg u) (m+deg h-deg g):=by
- have dz:=congrArg rationalDerivative r.link
+theorem z3Q (r:Quad g h x y u z) (rel:R*T=h*T^2) (tn:T≠0)
+ (nh:∂ h≠0) (du:∂ u=0) (gc:∂ g≠0->deg (∂ g)<=m):
+ deg (∂ (R*T))<=2*deg T+max (deg x+deg g-deg u) (m+deg h-deg g):=by
+ have dz:=congrArg xmE r.link
  rw[ufR,du,zero_add,←dlextra r.base] at dz
- have dh:=congrArg rationalDerivative r.ratio
+ have dh:=congrArg xmE r.ratio
  rw[ugO,ugO,du,zero_mul,zero_add,dz] at dh
- have degz:=congrArg spatialDegree r.ratio
+ have degz:=congrArg xdc r.ratio
  rw[uc8 r.zn r.gn,uc8 r.un r.hn] at degz
- have step:deg (u*∂ h)≤max (deg x+deg g) (deg z+m):=by
+ have step:deg (u*∂ h)<=max (deg x+deg g) (deg z+m):=by
   have ne:=mul_ne_zero r.un nh
   rw[←dh] at ne ⊢
   refine cap_add ?_ ?_ ne
   ·intro t
    have dx:=left_ne_zero_of_mul t
    rw[uc8 dx r.gn]
-   have dx' :=ujh _ dx
+   have dx':=ujh _ dx
    omega
   intro t
   have dg:=right_ne_zero_of_mul t
   rw[uc8 r.zn dg]
-  have dg' :=gc dg
+  have dg':=gc dg
   omega
  rw[uc8 r.un nh] at step
  rw[rel,ds,uc8 nh (pow_ne_zero _ tn),udA tn]
  omega
 theorem product (r:Quad g h x y u z) (en:Bool)
  (rt:h=R/T) (rn:R≠0) (tn:T≠0) (nh:∂ h≠0)
- (nb:∂ ν≠0→deg (∂ ν)≤0) (gc:∂ g≠0→deg (∂ g)≤m)
+ (nb:∂ ν≠0->deg (∂ ν)<=0) (gc:∂ g≠0->deg (∂ g)<=m)
  (tr:deg R=deg T+524288) (dd:d=deg (g+h)+deg R)
- (td:4*deg T≤n) (rd:R+ν*T=0∨4*deg (R+ν*T)≤n):
+ (td:4*deg T<=n) (rd:R+ν*T=0\/4*deg (R+ν*T)<=n):
  Chosen en g h x y u z R T n d m:=by
  have rel:R*T=h*T^2:=by rw[rt];field_simp
  have dn:∂ (R*T)≠0:=by rw[rel,ds];exact mul_ne_zero nh (pow_ne_zero _ tn)
- have cap:deg (∂ (R*T))≤(n/2+2*deg T)/2:=by
-  have c:=uAki R T ν n tn nb td rd dn
+ have cap:deg (∂ (R*T))<=(n/2+2*deg T)/2:=by
+  have c:=YJP R T ν n tn nb td rd dn
   omega
- have lo (t:F):ord t R+ord t T-(ord t R+ord t T)%2≤ord t (∂ (R*T)):=by
+ have lo (t:F):ord t R+ord t T-(ord t R+ord t T)%2<=ord t (∂ (R*T)):=by
   rw[←ord_mul t rn tn]
   exact ugV t (mul_ne_zero rn tn) dn
  cases en
- ·refine ⟨.np,_,1,uv2 (by simp),⟨rfl,dn,one_ne_zero,cap,by simp[Tag.limit,spatialDegree],?_,by simp⟩⟩
+ ·refine ⟨.np,_,1,uv2 (by simp),⟨rfl,dn,one_ne_zero,cap,by simp[Tag.limit,xdc],?_,by simp⟩⟩
   intro t;exact ⟨by simp[Tag.zero],trivial,fun _=>lo t,by simp⟩
  by_cases du:∂ u=0
- ·refine ⟨.pb,_,1,uv2 (by simp),⟨rfl,dn,one_ne_zero,cap,by simp[Tag.limit,spatialDegree],?_,fun _=>uBV4 r rel tn nh du gc⟩⟩
+ ·refine ⟨.pb,_,1,uv2 (by simp),⟨rfl,dn,one_ne_zero,cap,by simp[Tag.limit,xdc],?_,fun _=>z3Q r rel tn nh du gc⟩⟩
   intro t
   refine ⟨fun _=>lo t,⟨flat_order r.un du t,?_⟩,by simp,by simp⟩
   intro oz
   by_contra! big
   obtain ⟨ne,ordz⟩:=uiJ t r.zn r.xn (oz.trans_lt big)
   have dxz:∂ (z+x)=0:=by
-   have eq:=congrArg rationalDerivative r.link
+   have eq:=congrArg xmE r.link
    rw[ufR,du,zero_add,←dlextra r.base] at eq
    rw[ufR,eq,←two_mul,CharTwo.two_eq_zero,zero_mul]
   have even:=flat_order ne dxz t
   rw[ordz,oz] at even
   contradiction
- have aux : uAYH .pa g h x y u z (∂ (R*T)) (dl u) n d:=by
+ have aux:z3M .pa g h x y u z (∂ (R*T)) (dl u) n d:=by
   by_cases mn:mix g h x u=0
   ·obtain ⟨dg,dx,dy⟩:=(r.vanish mn).resolve_left (fun t=>nh t.1)
-   refine ⟨false,false,1,one_ne_zero,by simp[cap63,spatialDegree],?_⟩
+   refine ⟨false,false,1,one_ne_zero,by simp[YQY,xdc],?_⟩
    intro t
    exact ⟨flat_order r.gn dg t,flat_order r.xn dx t,flat_order r.yn dy t⟩
   refine ⟨true,false,_,mn,?_,fun t=>r.mixLow (r.here t) mn⟩
-  have dh:4*deg (∂ h)≤n-4*deg T:=by
+  have dh:4*deg (∂ h)<=n-4*deg T:=by
    rw[rel,ds,uc8 nh (pow_ne_zero _ tn),udA tn] at cap
    omega
   have hm:=r.mix_cap (max (2*deg (g+h)) (2*deg (∂ h))) (2*deg (g+h))
     (le_max_left _ _) (fun _=>le_max_right _ _) rfl mn
-  simp only [cap63,if_true]
+  simp only [YQY,if_true]
   omega
  refine ⟨.pa,_,_,aux,⟨rfl,dn,div_ne_zero du r.un,cap,dlmax _ r.un du,?_,by simp⟩⟩
  intro t
  obtain ⟨a,b,c⟩:=r.uLow (r.here t) du
  exact ⟨fun _=>lo t,⟨a,b,c⟩,by simp,by simp⟩
-theorem uDBM (r:Quad g h x y u z)
- (dh:∂ h=0) (ng:∂ g≠0) (gc:deg (∂ g)≤m) (mu:dl (x*u)≠0):
- deg (dl (x*u))≤max (-deg x) (m-deg g+deg h-deg (g+h)):=by
- have eq:dl (x*u)=dl y/x + dl g*(h/(g+h)):=by rw[←r.hf dh,r.mix₂,r.yx]
+theorem z3R (r:Quad g h x y u z)
+ (dh:∂ h=0) (ng:∂ g≠0) (gc:deg (∂ g)<=m) (mu:dl (x*u)≠0):
+ deg (dl (x*u))<=max (-deg x) (m-deg g+deg h-deg (g+h)):=by
+ have eq:dl (x*u)=dl y/x+dl g*(h/(g+h)):=by rw[←r.hf dh,r.mix₂,r.yx]
  rw[eq] at mu ⊢
  refine cap_add ?_ ?_ mu
  ·intro a
@@ -630,12 +624,11 @@ theorem uDBM (r:Quad g h x y u z)
  unfold dl
  rw[ufz ng r.gn]
  exact le_trans (by omega) (le_max_right _ _)
-
-theorem bothActive (r:Quad g h x y u z) (en:Bool)
+theorem z3J (r:Quad g h x y u z) (en:Bool)
  (rt:h=R/T) (rn:R≠0) (tn:T≠0) (dh:∂ h=0) (ng:∂ g≠0)
- (gc:deg (∂ g)≤m):
+ (gc:deg (∂ g)<=m):
  Chosen en g h x y u z R T n d m:=by
- have hg (t:F):ord t g-(ord t g)%2≤ord t (∂ g):=ugV t r.gn ng
+ have hg (t:F):ord t g-(ord t g)%2<=ord t (∂ g):=ugV t r.gn ng
  have ph (t:F):ord t h%2=0:=flat_order r.hn dh t
  have pn (t:F):(ord t R+ord t T)%2=0:=by
   have w:=ph t
@@ -643,28 +636,28 @@ theorem bothActive (r:Quad g h x y u z) (en:Bool)
   omega
  by_cases mf:mix g h x u=0
  ·have nf:∂ (x*u)=0:=(dlzero (mul_ne_zero r.xn r.un)).mp ((r.hf dh).symm.trans mf)
-  have low (t:F):(ord t x+ord t u)%2=0∧
+  have low (t:F):(ord t x+ord t u)%2=0/\
     GPay (ord t g) (ord t x) (ord t y) (ord t z) (ord t (∂ g)):=by
    have a:=flat_order (mul_ne_zero r.xn r.un) nf t
    rw[ord_mul t r.xn r.un] at a
    obtain ⟨b,c⟩:=r.mixG (r.here t) mf ng
    exact ⟨a,b,c⟩
   cases en
-  ·refine ⟨.nr,_,1,uv2 (by simp),⟨rfl,ng,one_ne_zero,gc,by simp[Tag.limit,spatialDegree],?_,by simp⟩⟩
+  ·refine ⟨.nr,_,1,uv2 (by simp),⟨rfl,ng,one_ne_zero,gc,by simp[Tag.limit,xdc],?_,by simp⟩⟩
    intro t;exact ⟨by simp[Tag.zero],⟨ph t,low t⟩,by simp,fun _=>hg t⟩
-  refine ⟨.qb,_,1,uv2 (by simp),⟨rfl,ng,one_ne_zero,gc,by simp[Tag.limit,spatialDegree],?_,by simp⟩⟩
+  refine ⟨.qb,_,1,uv2 (by simp),⟨rfl,ng,one_ne_zero,gc,by simp[Tag.limit,xdc],?_,by simp⟩⟩
   intro t;exact ⟨fun _=>⟨pn t,hg t⟩,⟨ph t,low t⟩,by simp,by simp⟩
  have mu:dl (x*u)≠0:=(r.hf dh) ▸ mf
  have uc:=dlmax _ (mul_ne_zero r.xn r.un) (mt (dlzero (mul_ne_zero r.xn r.un)).mpr mu)
- have low (t:F): -((ord t x+ord t u)%2)≤ord t (dl (x*u)) ∧
+ have low (t:F): -((ord t x+ord t u)%2)<=ord t (dl (x*u))/\
    MixOrd (ord t g) (ord t h) (ord t x) (ord t y) (ord t u) (ord t z) (ord t (dl (x*u))):=by
   refine ⟨(lowL ((r.here t).ax.prod (r.here t).au)).low mu,?_⟩
   rw[←r.hf dh]
   exact r.mixLow (r.here t) mf
  cases en
- ·refine ⟨.nq,1,dl (x*u),uv2 (by simp),⟨rfl,one_ne_zero,mu,by simp[Tag.route,Route.cap,spatialDegree],uc,?_,by simp⟩⟩
+ ·refine ⟨.nq,1,dl (x*u),uv2 (by simp),⟨rfl,one_ne_zero,mu,by simp[Tag.route,Route.cap,xdc],uc,?_,by simp⟩⟩
   intro t;exact ⟨by simp[Tag.zero],⟨ph t,low t⟩,by simp,by simp⟩
- refine ⟨.qa,_,dl (x*u),uv2 (by simp),⟨rfl,ng,mu,gc,le_min uc (uDBM r dh ng gc mu),?_,by simp⟩⟩
+ refine ⟨.qa,_,dl (x*u),uv2 (by simp),⟨rfl,ng,mu,gc,le_min uc (z3R r dh ng gc mu),?_,by simp⟩⟩
  intro t;exact ⟨fun _=>⟨pn t,hg t⟩,⟨ph t,low t⟩,by simp,by simp⟩
 theorem pure (r:Quad g h x y u z)
  (dg:∂ g=0) (dh:∂ h=0) (dx:∂ x≠0) (en:Bool):
@@ -677,12 +670,12 @@ theorem pure (r:Quad g h x y u z)
   have mn:mix g h x u≠0:=by rw[r.hf dh,eq,r.xy];exact div_ne_zero (div_ne_zero dx r.xn) r.yn
   have mu:dl (x*u)≠0:=(r.hf dh) ▸ mn
   have t0:=dlmax _ (mul_ne_zero r.xn r.un) (mt (dlzero (mul_ne_zero r.xn r.un)).mpr mu)
-  refine ⟨.nq,1,dl (x*u),uv2 (by simp),⟨rfl,one_ne_zero,mu,by simp[Tag.route,Route.cap,spatialDegree],t0,?_,by simp⟩⟩
+  refine ⟨.nq,1,dl (x*u),uv2 (by simp),⟨rfl,one_ne_zero,mu,by simp[Tag.route,Route.cap,xdc],t0,?_,by simp⟩⟩
   intro t
   refine ⟨by simp[Tag.zero],⟨flat_order r.hn dh t,(lowL ((r.here t).ax.prod (r.here t).au)).low mu,?_⟩,by simp,by simp⟩
   rw[←r.hf dh]
   exact r.mixLow (r.here t) mn
- refine ⟨.lg,dl y,1,uv2 (by simp),⟨rfl,nz,one_ne_zero,yl,by simp[Tag.limit,spatialDegree],?_,by simp⟩⟩
+ refine ⟨.lg,dl y,1,uv2 (by simp),⟨rfl,nz,one_ne_zero,yl,by simp[Tag.limit,xdc],?_,by simp⟩⟩
  intro t
  obtain ⟨a,b⟩:=r.yLow (r.here t) yn
  have eq:=flat_order r.gn dg t
@@ -690,7 +683,6 @@ theorem pure (r:Quad g h x y u z)
 end Cp60
 end ProximityPrize.SubmissionBinaryLower.ubQ
 end UnitCpFirst60
-
 section UnitCpSecond60
 namespace ProximityPrize.SubmissionBinaryLower.ubQ
 open Polynomial ubl ubY ucB ucP
@@ -700,22 +692,22 @@ set_option maxRecDepth 6400
 set_option maxHeartbeats 1000000
 namespace Cp60
 open Jet60
-local notation "∂" => rationalDerivative
-local notation "deg" => spatialDegree
+local notation "∂" => xmE
+local notation "deg" => xdc
 variable {F:Type} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "Q" => FractionRing F[X]
 set_option linter.unusedSectionVars false
 open ucs
 variable {g h x y u z R T ν:FractionRing F[X]} {n d m:ℤ}
 open Quad
-theorem uDeD {g h x y u z:Q} (r:Quad g h x y u z)
-    (dh:∂ h=0) (du:∂ u=0) (ng:∂ g≠0) (q:F):
+theorem z3S {g h x y u z:Q} (r:Quad g h x y u z)
+  (dh:∂ h=0) (du:∂ u=0) (ng:∂ g≠0) (q:F):
  let gord:=ord q g
  let xord:=ord q x
  let yord:=ord q y
  let zord:=ord q z
- gord-zord+xord-xord%2≤ord q (∂ g) ∧ gord-zord+yord-yord%2≤ord q (∂ g) ∧ gord-zord%2≤ord q (∂ g):=by
- have ab:=congrArg rationalDerivative r.ratio
+ gord-zord+xord-xord%2<=ord q (∂ g)/\gord-zord+yord-yord%2<=ord q (∂ g)/\gord-zord%2<=ord q (∂ g):=by
+ have ab:=congrArg xmE r.ratio
  rw[ugO,ugO,dh,du,zero_mul,mul_zero,add_zero] at ab
  have eq:∂ z*g=z*∂ g:=(eq_neg_of_add_eq_zero_left ab).trans (CharTwo.neg_eq _)
  have zn:∂ z≠0:=left_ne_zero_of_mul (eq.symm ▸ mul_ne_zero r.zn ng)
@@ -731,10 +723,10 @@ theorem uDeD {g h x y u z:Q} (r:Quad g h x y u z)
  dsimp only
  omega
 variable {g₁ h₁ x₁ y₁ u₁ z₁:FractionRing F[X]}
-private theorem uBlK {g ν V:Q} {u:ℤ}
-  (gu:g+ν≠0→deg (g+ν)≤ u) (u0:0≤ u)
+private theorem a7 {g ν V:Q} {u:ℤ}
+  (gu:g+ν≠0->deg (g+ν)<=u) (u0:0<=u)
   (low: ∃ h:Q,deg (ν+h^4)<4) (ve:g=V^2) (dv: ∂ V≠0):
-  deg ((∂ V)^2)≤ u+3:=by
+  deg ((∂ V)^2)<=u+3:=by
  obtain ⟨h,hh⟩:=low
  let L:=V+h^2
  have dl: ∂ L=∂ V:=by unfold L;rw[ufR,uhJ,add_zero]
@@ -744,7 +736,7 @@ private theorem uBlK {g ν V:Q} {u:ℤ}
  have form:L^2=(g+ν)+(ν+h^4):=by
   unfold L
   rw[add_pow_char _ _ 2,←pow_mul,←ve,add_assoc,←add_assoc ν,CharTwo.add_self_eq_zero,zero_add]
- have cap:deg (L^2)≤ u+3:=by
+ have cap:deg (L^2)<=u+3:=by
   have n:=pow_ne_zero 2 ln
   rw[form] at n ⊢
   exact cap_add (fun z=> by have:=gu z;omega) (fun _=> by omega) n
@@ -753,10 +745,10 @@ private theorem uBlK {g ν V:Q} {u:ℤ}
  rw[udA ln] at cap
  rw[udA dv]
  omega
-theorem uBlJ {R T ν U:Q} {n:ℤ} (tn:T≠0)
-  (td:4*deg T≤n) (rd:R+ν*T=0∨4*deg (R+ν*T)≤n)
+theorem z3T {R T ν U:Q} {n:ℤ} (tn:T≠0)
+  (td:4*deg T<=n) (rd:R+ν*T=0\/4*deg (R+ν*T)<=n)
   (low: ∃ h:Q,deg (ν+h^8)<8) (ue:R/T=U^4) (du: ∂ U≠0):
-  deg ((∂ U)^4*T^2)≤(n/2+2*deg T)/2+7:=by
+  deg ((∂ U)^4*T^2)<=(n/2+2*deg T)/2+7:=by
  obtain ⟨h,hh⟩:=low
  let L:=U+h^2
  have dl: ∂ L=∂ U:=by unfold L;rw[ufR,uhJ,add_zero]
@@ -768,7 +760,7 @@ theorem uBlJ {R T ν U:Q} {n:ℤ} (tn:T≠0)
   unfold L
   rw[show (U+h^2)^4=U^4+(h^2)^4 from add_pow_char_pow _ _ 2 2,←pow_mul,←ue,f,
    add_assoc,←add_assoc ν,CharTwo.add_self_eq_zero,zero_add]
- have cap:deg (L^4)≤ n/4-deg T+7:=by
+ have cap:deg (L^4)<=n/4-deg T+7:=by
   have nn:=pow_ne_zero 4 ln
   rw[form] at nn ⊢
   apply cap_add _ (fun _=> by omega) nn
@@ -786,10 +778,10 @@ variable (s:Quad g₁ h₁ x₁ y₁ u₁ z₁)
  (ag:g=g₁^2) (ah:h=h₁^2) (ax:x=x₁^2) (ay:y=y₁^2) (au:u=u₁^2) (az:z=z₁^2)
  (rt:h=R/T) (rn:R≠0) (tn:T≠0)
 include s ag ah ax ay au az rt rn tn
-theorem flatH (dh:∂ h₁=0) (ng:∂ g₁≠0)
- (gu:g+ν≠0→deg (g+ν)≤m) (m0:0≤m) (low: ∃ b:Q,deg (ν+b^4)<4):
+theorem z3N (dh:∂ h₁=0) (ng:∂ g₁≠0)
+ (gu:g+ν≠0->deg (g+ν)<=m) (m0:0<=m) (low: ∃ b:Q,deg (ν+b^4)<4):
  Chosen true g h x y u z R T n d m:=by
- have vc:=uBlK gu m0 low ag ng
+ have vc:=a7 gu m0 low ag ng
  have nz:=pow_ne_zero 2 ng
  have old (t:F):Route.root41.point (ord t g) (ord t y-ord t g+2*ord t R) (ord t x+2*ord t R)
     (ord t R) (ord t T) (ord t ((∂ g₁)^2)):=by
@@ -800,14 +792,14 @@ theorem flatH (dh:∂ h₁=0) (ng:∂ g₁≠0)
   have a4:=flat_order s.hn dh t
   have b1:=b.ah.2
   rw[rt,ord_div t rn tn] at b1 a2
-  have b2:=(lowD b.ag).low ng
+  have b2:=(z3I b.ag).low ng
   rw[ord_pow t ng]
   unfold Route.point
   refine ⟨by omega,by omega,by omega,?_⟩
   omega
  by_cases mf:mix g₁ h₁ x₁ u₁=0
  ·have nf:∂ (x₁*u₁)=0:=(dlzero (mul_ne_zero s.xn s.un)).mp ((s.hf dh).symm.trans mf)
-  refine ⟨.hb,_,1,uv2 (by simp),⟨rfl,nz,one_ne_zero,vc,by simp[Tag.limit,spatialDegree],?_,by simp⟩⟩
+  refine ⟨.hb,_,1,uv2 (by simp),⟨rfl,nz,one_ne_zero,vc,by simp[Tag.limit,xdc],?_,by simp⟩⟩
   intro t
   obtain ⟨a,b⟩:=s.liftO ag ah ax ay au az t
   have c:=flat_order (mul_ne_zero s.xn s.un) nf t
@@ -821,10 +813,10 @@ theorem flatH (dh:∂ h₁=0) (ng:∂ g₁≠0)
  have uc:=dlmax _ (mul_ne_zero s.xn s.un) (mt (dlzero (mul_ne_zero s.xn s.un)).mpr mu)
  refine ⟨.ha,_,dl (x₁*u₁),?_,⟨rfl,nz,mu,vc,uc,?_,by simp⟩⟩
  ·by_cases du:∂ u₁=0
-  ·refine ⟨false,false,1,one_ne_zero,by simp[cap63,spatialDegree],?_⟩
+  ·refine ⟨false,false,1,one_ne_zero,by simp[YQY,xdc],?_⟩
    intro t
    have f:=flat_order s.un du t
-   obtain ⟨a,b,c⟩:=uDeD s dh du ng t
+   obtain ⟨a,b,c⟩:=z3S s dh du ng t
    simp only[unC,ujk,Bool.false_eq_true,if_false,ag,ax,ay,az,au,ord_pow t s.gn,
       ord_pow t s.xn,ord_pow t s.yn,ord_pow t s.zn,ord_pow t s.un,ord_pow t ng]
    omega
@@ -841,7 +833,6 @@ theorem flatH (dh:∂ h₁=0) (ng:∂ g₁≠0)
 end Cp60
 end ProximityPrize.SubmissionBinaryLower.ubQ
 end UnitCpSecond60
-
 section UnitCpTilt60
 namespace ProximityPrize.SubmissionBinaryLower.ubQ
 open Polynomial ubl ubY ucB ucP
@@ -851,8 +842,8 @@ set_option maxRecDepth 6400
 set_option maxHeartbeats 1000000
 namespace Cp60
 open Jet60
-local notation "∂" => rationalDerivative
-local notation "deg" => spatialDegree
+local notation "∂" => xmE
+local notation "deg" => xdc
 variable {F:Type} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "Q" => FractionRing F[X]
 set_option linter.unusedSectionVars false
@@ -863,10 +854,10 @@ variable {g₁ h₁ x₁ y₁ u₁ z₁:FractionRing F[X]}
 variable (s:Quad g₁ h₁ x₁ y₁ u₁ z₁)
  (ag:g=g₁^2) (ah:h=h₁^2) (ax:x=x₁^2) (ay:y=y₁^2) (au:u=u₁^2) (az:z=z₁^2)
  (rt:h=R/T) (rn:R≠0) (tn:T≠0)
-private theorem uBlA {g ν V:Q} {u:ℤ}
-  (gu:g+ν≠0→deg (g+ν)≤u) (u0:0≤u)
+private theorem a8 {g ν V:Q} {u:ℤ}
+  (gu:g+ν≠0->deg (g+ν)<=u) (u0:0<=u)
   (low: ∃ h:Q,deg (ν+h^8)<8) (ve:g=V^4) (dv:∂ V≠0):
-  deg ((∂ V)^4)≤u+7:=by
+  deg ((∂ V)^4)<=u+7:=by
  obtain ⟨h,hh⟩:=low
  let L:=V+h^2
  have dl:∂ L=∂ V:=by unfold L;rw[ufR,uhJ,add_zero]
@@ -877,7 +868,7 @@ private theorem uBlA {g ν V:Q} {u:ℤ}
   unfold L
   rw[show (V+h^2)^4=V^4+(h^2)^4 from add_pow_char_pow _ _ 2 2,
    ←pow_mul,←ve,add_assoc,←add_assoc ν,CharTwo.add_self_eq_zero,zero_add]
- have cap:deg (L^4)≤u+7:=by
+ have cap:deg (L^4)<=u+7:=by
   have n:=pow_ne_zero 4 ln
   rw[form] at n ⊢
   exact cap_add (fun z=>by have:=gu z;omega) (fun _=>by omega) n
@@ -888,13 +879,13 @@ private theorem uBlA {g ν V:Q} {u:ℤ}
  omega
 include s ag ah ax ay au az rt rn tn
 theorem tilt (dh:∂ h₁=0) (dg:∂ g₁=0) (dx:∂ x₁≠0)
- (td:4*deg T≤n):
+ (td:4*deg T<=n):
  Chosen true g h x y u z R T n d m:=by
  have dy:∂ y₁≠0:=(dlextra s.base) ▸ dx
  have ly:dl y₁≠0:=div_ne_zero dy s.yn
  have lu:dl u₁≠0:=by rw[s.both dg dh];exact ly
  have lc:=dlmax y₁ s.yn dy
- have vc:deg (T*dl y₁)≤(n/2+2*deg T)/4:=by
+ have vc:deg (T*dl y₁)<=(n/2+2*deg T)/4:=by
   rw[uc8 tn ly]
   omega
  refine ⟨.tilt,_,dl y₁,uv2 (by simp),⟨rfl,mul_ne_zero tn ly,ly,vc,lc,?_,by simp⟩⟩
@@ -909,7 +900,7 @@ theorem tilt (dh:∂ h₁=0) (dg:∂ g₁=0) (dx:∂ x₁≠0)
  have hh:=hu
  rw[rt,ord_div t rn tn] at hh
  obtain ⟨o,p⟩:=s.yLow b dy
- have un: -((ord t u/2)%2)≤ord t (dl y₁):=by
+ have un: -((ord t u/2)%2)<=ord t (dl y₁):=by
   rw[←s.both dg dh]
   exact (lowL b.au).low lu
  refine ⟨?_,⟨a,gu,hu,o,p,un⟩,by simp,by simp⟩
@@ -918,22 +909,22 @@ theorem tilt (dh:∂ h₁=0) (dg:∂ g₁=0) (dx:∂ x₁≠0)
  have f:=a.d
  rw[ord_mul t tn ly]
  exact ⟨by omega,hh,gu,ord t x/2,ord t y/2,by omega,by omega,by omega,by omega⟩
-theorem lowBoth (dh:∂ h₁=0) (dg:∂ g₁=0) (dx:∂ x₁=0)
- (td:4*deg T≤n) (rd:R+ν*T=0∨4*deg (R+ν*T)≤n)
+theorem z3L (dh:∂ h₁=0) (dg:∂ g₁=0) (dx:∂ x₁=0)
+ (td:4*deg T<=n) (rd:R+ν*T=0\/4*deg (R+ν*T)<=n)
  (low: ∃ b:Q,deg (ν+b^8)<8) (tr:deg R=deg T+524288) (dd:d=deg (g+h)+deg R)
- (gu:g+ν≠0→deg (g+ν)≤m) (m0:0≤m):
+ (gu:g+ν≠0->deg (g+ν)<=m) (m0:0<=m):
  Chosen true g h x y u z R T n d m:=by
  obtain ⟨g₂,h₂,x₂,y₂,u₂,z₂,b,fg,fh,fx,fy,fu,fz⟩:=s.lift dg dh dx
  have eq:R/T=h₂^4:=by rw[←rt,ah,fh,←pow_mul]
  have oo (t:F):ord t R-ord t T=4*ord t h₂:=by
   rw[←ord_div t rn tn,eq,ord_pow t b.hn];rfl
- have old (t:F):ord t g%4=0∧ord t x%4=0∧ord t y%4=0∧ord t u%2=0:=by
+ have old (t:F):ord t g%4=0/\ord t x%4=0/\ord t y%4=0/\ord t u%2=0:=by
   rw[ag,ax,ay,au,fg,fx,fy,ord_pow t (pow_ne_zero _ b.gn),ord_pow t (pow_ne_zero _ b.xn),
    ord_pow t (pow_ne_zero _ b.yn),ord_pow t b.gn,ord_pow t b.xn,ord_pow t b.yn,ord_pow t s.un]
   refine ⟨by omega,by omega,by omega,by omega⟩
  have half63 (t:F):
-    ord t g=4*ord t g₂ ∧ ord t h=4*ord t h₂ ∧ ord t x=4*ord t x₂ ∧
-    ord t y=4*ord t y₂ ∧ ord t u=4*ord t u₂ ∧ ord t z=4*ord t z₂:=by
+    ord t g=4*ord t g₂ /\ord t h=4*ord t h₂ /\ord t x=4*ord t x₂ /\
+    ord t y=4*ord t y₂ /\ord t u=4*ord t u₂ /\ord t z=4*ord t z₂:=by
   simp only[ag,ah,ax,ay,au,az,ord_pow t s.gn,ord_pow t s.hn,ord_pow t s.xn,ord_pow t s.yn,
     ord_pow t s.un,ord_pow t s.zn,fg,fh,fx,fy,fu,fz,ord_pow t b.gn,ord_pow t b.hn,
     ord_pow t b.xn,ord_pow t b.yn,ord_pow t b.un,ord_pow t b.zn,ord_pow t (pow_ne_zero _ b.gn),
@@ -949,20 +940,20 @@ theorem lowBoth (dh:∂ h₁=0) (dg:∂ g₁=0) (dx:∂ x₁=0)
    exact ⟨fun _=>⟨by omega,by omega,by omega,by omega,a1,by omega,by omega⟩,a4,by simp,by simp⟩
   by_cases g0:∂ g₂=0
   ·refine ⟨.eight,R,1,?_,⟨rfl,rn,one_ne_zero,le_rfl,?_,pick 1,by simp⟩⟩
-   ·refine ⟨false,false,1,one_ne_zero,by simp[cap63,spatialDegree],?_⟩
+   ·refine ⟨false,false,1,one_ne_zero,by simp[YQY,xdc],?_⟩
     intro t
     have e:=half63 t
     have f:=flat_order b.gn g0 t
     simp only[unC,Bool.false_eq_true,if_false]
     omega
-   simp only[slit72,Tag.limit,spatialDegree,map_one,RatFunc.intDegree_one]
+   simp only[slit72,Tag.limit,xdc,map_one,RatFunc.intDegree_one]
    omega
   have eg:g=g₂^4:=by rw[ag,fg,←pow_mul]
-  have bd:=uBlA gu m0 low eg g0
+  have bd:=a8 gu m0 low eg g0
   refine ⟨.eight,R,(∂ g₂)^4,?_,⟨rfl,rn,pow_ne_zero _ g0,le_rfl,bd,pick _,by simp⟩⟩
   by_cases mf:mix g₂ h₂ x₂ u₂=0
   ·have nf:∂ (x₂*u₂)=0:=(dlzero (mul_ne_zero b.xn b.un)).mp ((b.hf dz).symm.trans mf)
-   refine ⟨false,true,1,one_ne_zero,by simp[cap63,spatialDegree],?_⟩
+   refine ⟨false,true,1,one_ne_zero,by simp[YQY,xdc],?_⟩
    intro t
    have f:=flat_order (mul_ne_zero b.xn b.un) nf t
    rw[ord_mul t b.xn b.un] at f
@@ -980,16 +971,16 @@ theorem lowBoth (dh:∂ h₁=0) (dg:∂ g₁=0) (dx:∂ x₁=0)
   simp only[unC,if_true,ord_pow t g0,q1,q2,q3,q4,q5,q6]
   refine ⟨by omega,by omega,by omega,?_⟩
   rw[←b.hf dz]
-  convert b.mixLow (b.here t) mf using 1<;>first | rfl | omega
- have vc:=uBlJ tn td rd low eq dz
+  convert b.mixLow (b.here t) mf using 1<;>first|rfl|omega
+ have vc:=z3T tn td rd low eq dz
  have vn:=mul_ne_zero (pow_ne_zero 4 dz) (pow_ne_zero 2 tn)
- refine ⟨.four,_,1,?_,⟨rfl,vn,one_ne_zero,vc,by simp[Tag.limit,spatialDegree],?_,by simp⟩⟩
+ refine ⟨.four,_,1,?_,⟨rfl,vn,one_ne_zero,vc,by simp[Tag.limit,xdc],?_,by simp⟩⟩
  ·by_cases mf:mix g₂ h₂ x₂ u₂=0
   ·obtain ⟨gflat,xflat,yflat⟩:=(b.vanish mf).resolve_left (fun a=> dz a.1)
    have du:∂ u₂≠0:=by
     intro d0
     have iz:∂ z₂=0:=by rw[←b.link,ufR,d0,zero_add] at yflat;exact yflat
-    have t:=congrArg rationalDerivative b.ratio
+    have t:=congrArg xmE b.ratio
     rw[ugO,ugO,iz,d0,gflat,zero_mul,mul_zero,add_zero,zero_mul,zero_add] at t
     exact mul_ne_zero b.un dz t.symm
    refine ⟨false,false,_,div_ne_zero du b.un,dlmax _ b.un du,?_⟩
@@ -1002,8 +993,8 @@ theorem lowBoth (dh:∂ h₁=0) (dg:∂ g₁=0) (dx:∂ x₁=0)
    simp only[unC,ujk,Bool.false_eq_true,if_false,q1,q3,q4,q5,q6]
    refine ⟨by omega,by omega,by omega,by omega,by omega,?_⟩
    have l:ULow (ord t x₂) (ord t y₂) (ord t u₂) (ord t z₂) (ord t (dl u₂)):=⟨a₁,a₂,a₃⟩
-   convert l using 1<;> first | rfl | omega
-  have hlim:deg (mix g₂ h₂ x₂ u₂)≤max 0 ((n+2097152-4*d+28)/16):=by
+   convert l using 1<;> first|rfl|omega
+  have a9:deg (mix g₂ h₂ x₂ u₂)<=max 0 ((n+2097152-4*d+28)/16):=by
    have eqg:g+h=(g₂+h₂)^4:=by
     rw[ag,ah,fg,fh,←pow_mul,←pow_mul]
     exact (add_pow_char_pow _ _ 2 2).symm
@@ -1016,7 +1007,7 @@ theorem lowBoth (dh:∂ h₁=0) (dg:∂ g₁=0) (dx:∂ x₁=0)
    intro _
    rw[ufz dz b.fn]
    omega
-  refine ⟨true,false,_,mf,hlim,?_⟩
+  refine ⟨true,false,_,mf,a9,?_⟩
   intro t
   obtain ⟨q1,q2,q3,q4,q5,q6⟩:=half63 t
   have e:=b.mixLow (b.here t) mf
@@ -1033,7 +1024,6 @@ theorem lowBoth (dh:∂ h₁=0) (dg:∂ g₁=0) (dx:∂ x₁=0)
 end Cp60
 end ProximityPrize.SubmissionBinaryLower.ubQ
 end UnitCpTilt60
-
 section UnitCpEven60
 namespace ProximityPrize.SubmissionBinaryLower.ubQ
 open Polynomial ubl ubY ucB ucP
@@ -1043,8 +1033,8 @@ set_option maxRecDepth 6400
 set_option maxHeartbeats 1000000
 namespace Cp60
 open Jet60
-local notation "∂" => rationalDerivative
-local notation "deg" => spatialDegree
+local notation "∂" => xmE
+local notation "deg" => xdc
 variable {F:Type} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "Q" => FractionRing F[X]
 set_option linter.unusedSectionVars false
@@ -1056,27 +1046,27 @@ variable (s:Quad g₁ h₁ x₁ y₁ u₁ z₁)
  (ag:g=g₁^2) (ah:h=h₁^2) (ax:x=x₁^2) (ay:y=y₁^2) (au:u=u₁^2) (az:z=z₁^2)
  (rt:h=R/T) (rn:R≠0) (tn:T≠0)
 include s ag ah ax ay au az rt rn tn
-theorem highH (dh:∂ h₁≠0)
- (gu:g+ν≠0→deg (g+ν)≤m) (m0:0≤m)
- (td:4*deg T≤n) (rd:R+ν*T=0∨4*deg (R+ν*T)≤n)
+theorem z3O (dh:∂ h₁≠0)
+ (gu:g+ν≠0->deg (g+ν)<=m) (m0:0<=m)
+ (td:4*deg T<=n) (rd:R+ν*T=0\/4*deg (R+ν*T)<=n)
  (low: ∃ b:Q,deg (ν+b^4)<4)
  (tr:deg R=deg T+524288) (dd:d=deg (g+h)+deg R):
  Chosen true g h x y u z R T n d m:=by
- have vc:deg (T*∂ h₁)≤(n/2+2*deg T)/4:=by
-  have l:=uBOO R T ν h₁ n tn td rd low (rt.symm.trans ah) dh
+ have vc:deg (T*∂ h₁)<=(n/2+2*deg T)/4:=by
+  have l:=YJX R T ν h₁ n tn td rd low (rt.symm.trans ah) dh
   omega
  have nz:=mul_ne_zero tn dh
  have old (t:F):Route.even.point (ord t g) (ord t y-ord t g+2*ord t R) (ord t x+2*ord t R)
     (ord t R) (ord t T) (ord t (T*∂ h₁)):=by
   obtain ⟨a,b⟩:=s.liftO ag ah ax ay au az t
   obtain ⟨a1,a2,a3,a4,_,_⟩:=a
-  have b2:=(lowD b.ah).low dh
+  have b2:=(z3I b.ah).low dh
   rw[ord_mul t tn dh]
   rw[rt,ord_div t rn tn] at a2 b2
   exact ⟨by omega,by omega,by omega,by omega,(ord t R-ord t T)/2,by omega,by omega⟩
  by_cases mf:mix g₁ h₁ x₁ u₁=0
  ·obtain ⟨dg,dx,dy⟩:=(s.vanish mf).resolve_left (fun p=>dh p.1)
-  refine ⟨.eb,_,1,uv2 (by simp),⟨rfl,nz,one_ne_zero,vc,by simp[Tag.limit,spatialDegree],?_,by simp⟩⟩
+  refine ⟨.eb,_,1,uv2 (by simp),⟨rfl,nz,one_ne_zero,vc,by simp[Tag.limit,xdc],?_,by simp⟩⟩
   intro t
   obtain ⟨a,b⟩:=s.liftO ag ah ax ay au az t
   have q1:=flat_order s.gn dg t
@@ -1090,7 +1080,7 @@ theorem highH (dh:∂ h₁≠0)
   exact ⟨by omega,by omega,by omega⟩
  have fs:2*deg (g₁+h₁)=deg (g+h):=by
   rw[ag,ah,←add_pow_char _ _ 2,udA s.fn];rfl
- have df:2*deg (g₁+h₁)≤m+n/4-deg T:=by
+ have df:2*deg (g₁+h₁)<=m+n/4-deg T:=by
   rw[fs]
   have eq:g+h=(g+ν)+(R+ν*T)/T:=by
    rw[rt,add_div,mul_div_cancel_right₀ _ tn,add_assoc,add_comm (R/T),←add_assoc ν,
@@ -1103,10 +1093,10 @@ theorem highH (dh:∂ h₁≠0)
   rw[ufz c tn]
   have:=rd.resolve_left c
   omega
- have ch:∂ h₁≠0→2*deg (∂ h₁)≤m+n/4-deg T:=by
+ have ch:∂ h₁≠0->2*deg (∂ h₁)<=m+n/4-deg T:=by
   rw[uc8 tn dh] at vc
   omega
- have lc:deg (mix g₁ h₁ x₁ u₁)≤(m+(n+2097152)/4-d)/2:=by
+ have lc:deg (mix g₁ h₁ x₁ u₁)<=(m+(n+2097152)/4-d)/2:=by
   have cc:=s.mix_cap _ _ df ch fs mf
   omega
  refine ⟨.ea,_,_,uv2 (by simp),⟨rfl,nz,mf,vc,lc,?_,by simp⟩⟩
@@ -1116,7 +1106,6 @@ theorem highH (dh:∂ h₁≠0)
 end Cp60
 end ProximityPrize.SubmissionBinaryLower.ubQ
 end UnitCpEven60
-
 section UnitCpCuts60
 namespace ProximityPrize.SubmissionBinaryLower.ubQ
 open Polynomial ubl ubY ucB ucP
@@ -1126,8 +1115,8 @@ set_option maxRecDepth 6400
 set_option maxHeartbeats 1000000
 namespace Cp60
 open Jet60
-local notation "∂" => rationalDerivative
-local notation "deg" => spatialDegree
+local notation "∂" => xmE
+local notation "deg" => xdc
 variable {F:Type} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "Q" => FractionRing F[X]
 set_option linter.unusedSectionVars false
@@ -1135,53 +1124,53 @@ open ucs
 variable {g h x y u z R T ν:FractionRing F[X]} {n d m:ℤ}
 theorem choose (r:Quad g h x y u z) (en:Bool)
  (rt:h=R/T) (rn:R≠0) (tn:T≠0)
- (nb:∂ ν≠0→deg (∂ ν)≤0)
- (gu:g+ν≠0→deg (g+ν)≤m) (m0:0≤m)
- (td:4*deg T≤n) (rd:R+ν*T=0∨4*deg (R+ν*T)≤n)
+ (nb:∂ ν≠0->deg (∂ ν)<=0)
+ (gu:g+ν≠0->deg (g+ν)<=m) (m0:0<=m)
+ (td:4*deg T<=n) (rd:R+ν*T=0\/4*deg (R+ν*T)<=n)
  (low: ∃ b:Q,deg (ν+b^4)<4) (low8: ∃ b:Q,deg (ν+b^8)<8)
  (tr:deg R=deg T+524288) (dd:d=deg (g+h)+deg R):
  Chosen en g h x y u z R T n d m:=by
- have gc:∂ g≠0→deg (∂ g)≤m:=by
+ have gc:∂ g≠0->deg (∂ g)<=m:=by
   intro dg
   have eq:∂ g=∂ (g+ν)+∂ ν:=by
    rw[ufR,add_assoc,CharTwo.add_self_eq_zero,add_zero]
   rw[eq] at dg ⊢
   refine cap_add ?_ (fun n=>(nb n).trans m0) dg
   intro n
-  refine le_trans (ujh _ n) ((sub_le_self _ (by decide:(0:ℤ)≤1)).trans (gu ?_))
+  refine le_trans (ujh _ n) ((sub_le_self _ (by decide:(0:ℤ)<=1)).trans (gu ?_))
   intro z;apply n;rw[z]
   exact (uh9 _).mpr ⟨0,by simp⟩
  by_cases dh:∂ h=0
  case neg=>exact product r en rt rn tn dh nb gc tr dd td rd
  by_cases dg:∂ g=0
- case neg=>exact bothActive r en rt rn tn dh dg (gc dg)
+ case neg=>exact z3J r en rt rn tn dh dg (gc dg)
  by_cases dx:∂ x=0
  case neg=>exact pure r dg dh dx en
  obtain ⟨g₁,h₁,x₁,y₁,u₁,z₁,s,ag,ah,ax,ay,au,az⟩:=r.lift dg dh dx
  cases en
- ·refine ⟨.ns,1,1,uv2 (by simp),⟨rfl,one_ne_zero,one_ne_zero,by simp[Tag.route,Route.cap,spatialDegree],
-    by simp[Tag.limit,spatialDegree],?_,by simp⟩⟩
+ ·refine ⟨.ns,1,1,uv2 (by simp),⟨rfl,one_ne_zero,one_ne_zero,by simp[Tag.route,Route.cap,xdc],
+    by simp[Tag.limit,xdc],?_,by simp⟩⟩
   intro t
   exact ⟨by simp[Tag.zero],(s.liftO ag ah ax ay au az t).1,by simp,by simp⟩
  by_cases f:∂ h₁=0
- case neg=>exact highH s ag ah ax ay au az rt rn tn f gu m0 td rd low tr dd
+ case neg=>exact z3O s ag ah ax ay au az rt rn tn f gu m0 td rd low tr dd
  by_cases b:∂ g₁=0
- case neg=>exact flatH s ag ah ax ay au az rt rn tn f b gu m0 low
+ case neg=>exact z3N s ag ah ax ay au az rt rn tn f b gu m0 low
  by_cases c:∂ x₁=0
- ·exact lowBoth s ag ah ax ay au az rt rn tn f b c td rd low8 tr dd gu m0
+ ·exact z3L s ag ah ax ay au az rt rn tn f b c td rd low8 tr dd gu m0
  exact tilt s ag ah ax ay au az rt rn tn f b c td
-def Tri (a b c:ℤ):Prop:=(a≥b∨a≥c)∧(b≥a∨b≥c)∧(c≥a∨c≥b)
+def Tri (a b c:ℤ):Prop:=(a>=b\/a>=c)/\(b>=a\/b>=c)/\(c>=a\/c>=b)
 theorem triangle {a b c:Q} (an:a≠0) (bn:b≠0) (cn:c≠0) (eq:a+b=c) (t:F):
  Tri (ord t a) (ord t b) (ord t c):=by
  obtain ⟨p,q,r⟩:=u44 t an bn cn eq
  exact ⟨min_le_iff.mp r,min_le_iff.mp q,min_le_iff.mp p⟩
 structure Loc (c:Tag) (K O L A G Y₀ R T V W:ℤ):Prop where
  atPlace:∃ x y u z:ℤ,
-   2*x=K-2*A-4*R∧2*y=O+2*G-L-2*A-4*R∧u=O+2*G+T-A-2*R∧z=O+G+Y₀-A-R∧
-   Tri x y 0∧Tri u z y∧Pick c (G-Y₀) (R-T) x y u z R T V W
+   2*x=K-2*A-4*R/\2*y=O+2*G-L-2*A-4*R/\u=O+2*G+T-A-2*R/\z=O+G+Y₀-A-R/\
+   Tri x y 0/\Tri u z y/\Pick c (G-Y₀) (R-T) x y u z R T V W
 theorem loc_old {k o l a b e p q v w:ℤ} {c:Tag}
  (h:Loc c k o l a b e p q v w) (hh:c.zero=true):
- ∃ J W:ℤ,2*J=o-l+2*e-2*a∧2*W=k-2*a∧c.route.point (b-e) J W p q v:=by
+ ∃ J W:ℤ,2*J=o-l+2*e-2*a/\2*W=k-2*a/\c.route.point (b-e) J W p q v:=by
  obtain ⟨x,y,u,z,r,s,_,_,_,_,t⟩:=h.atPlace
  exact ⟨y-(b-e)+2*p,x+2*p,by omega,by omega,t.old hh⟩
 end Cp60
@@ -1210,36 +1199,36 @@ def grade (c:Tag) (k l s a d o z i b yy P R H T v w:ℤ):ℤ:=match c with
  | .ns =>k-2*l+2*o-2*z+8*i+4*P
 structure Cell (c:Tag) (o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w:ℤ):Prop where
  data:AlphaCompanionOrderRows o g a h y m k Q l R T θ g₁ f d s π₀ zd i e
- bs:0≤b∧b ≤ i
- g0:0≤g
- g1:0≤g₁
- node:e=1 → y=(if 0<g then 1 else 0)∧f=(if 0<g₁ then 1 else 0)
+ bs:0<=b/\b<=i
+ g0:0<=g
+ g1:0<=g₁
+ node:e=1->y=(if 0<g then 1 else 0)/\f=(if 0<g₁ then 1 else 0)
  par:l%2=f
- s0:0 ≤ s
- boost:b=1 → a=0∨0 < m → m+1≤k+2*i
- h0:0≤H
- hc:H+i≤1
- hh:H≤e
- tp:0≤T+k+3*i
- ro: -π₀-1+e≤4*R
- one:b=1 → a=1 → k =  -2 → 0≤R
- sharp:o+g-a-R-(max 0 (θ-(m+1)/2-a-e+i)+1)/2≤Q
- sharper:0<g → m+i-e≤a+2*Q
- yr:0≤yy
- red:g=0∨yy=0
- ze:c.zero=true → g=g₁∧y=f∧l≤2*s-o∧(i=0 → m=0 → a=3 → h=1 → s=1 → 2≤k)∧(0<s → l=2*s-o)∧yy=zd
- nz:c.zero=false → d≤P∧0≤P+d∧(P+d)%2=0∧g-i-R-(max 0 (θ-(m+1)/2-h-i)+1)/2≤P
+ s0:0<=s
+ boost:b=1->a=0\/0 < m->m+1<=k+2*i
+ h0:0<=H
+ hc:H+i<=1
+ hh:H<=e
+ tp:0<=T+k+3*i
+ ro: -π₀-1+e<=4*R
+ one:b=1->a=1->k = -2->0<=R
+ sharp:o+g-a-R-(max 0 (θ-(m+1)/2-a-e+i)+1)/2<=Q
+ sharper:0<g->m+i-e<=a+2*Q
+ yr:0<=yy
+ red:g=0\/yy=0
+ ze:c.zero=true->g=g₁/\y=f/\l<=2*s-o/\(i=0->m=0->a=3->h=1->s=1->2<=k)/\(0<s->l=2*s-o)/\yy=zd
+ nz:c.zero=false->d<=P/\0<=P+d/\(P+d)%2=0/\g-i-R-(max 0 (θ-(m+1)/2-h-i)+1)/2<=P
  raw:Loc c (k+4*H) o l a g yy R T v w
 variable {o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w:ℤ}
 theorem Cell.ke {c:Tag} (h₀:Cell c o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w):k%2=0:=by
  obtain ⟨_,_,_,_,p,_⟩:=h₀.raw.atPlace
  omega
-theorem Cell.tr {c:Tag} (h₀:Cell c o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w):k+4*H≥θ-l∨k+4*H≥2*a+4*R:=by
+theorem Cell.tr {c:Tag} (h₀:Cell c o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w):k+4*H>=θ-l\/k+4*H>=2*a+4*R:=by
  obtain ⟨_,_,_,_,p,q,_,_,⟨t,_⟩,_⟩:=h₀.raw.atPlace
  have f:=h₀.data.wronskian
  omega
 theorem Cell.large {c:Tag} (h₀:Cell c o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w):
- l ≤  -o-2*min (yy+R) (g+T)∧(yy+R=g+T∨l =  -o-2*min (yy+R) (g+T)):=by
+ l<= -o-2*min (yy+R) (g+T)/\(yy+R=g+T\/l = -o-2*min (yy+R) (g+T)):=by
  obtain ⟨_,_,_,_,_,q,t,u,_,⟨r,s,w⟩,_⟩:=h₀.raw.atPlace
  omega
 end
@@ -1249,36 +1238,36 @@ section
 open scoped BigOperators
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 6400
-theorem uCMo {F:Type} (c:Tag) (set:Finset F) (k l s a d o z i b yy P R H T v w:F→ℤ):
+theorem YRs {F:Type} (c:Tag) (set:Finset F) (k l s a d o z i b yy P R H T v w:F->ℤ):
  (∑ x∈set,grade c (k x) (l x) (s x) (a x) (d x) (o x) (z x) (i x) (b x) (yy x) (P x) (R x) (H x) (T x) (v x) (w x))=
  grade c (∑ x∈set,k x) (∑ x∈set,l x) (∑ x∈set,s x) (∑ x∈set,a x) (∑ x∈set,d x) (∑ x∈set,o x) (∑ x∈set,z x) (∑ x∈set,i x) (∑ x∈set,b x) (∑ x∈set,yy x) (∑ x∈set,P x) (∑ x∈set,R x) (∑ x∈set,H x) (∑ x∈set,T x) (∑ x∈set,v x) (∑ x∈set,w x):=by
  cases c<;>simp only[grade,Finset.sum_add_distrib,Finset.sum_sub_distrib,←Finset.mul_sum]
-theorem uCMn (c:Tag) (k l s a d o z i b yy P R H T v w j V₀ W₀:ℤ)
- (r:0≤grade c k l s a d o z i b yy P R H T v w) (ij:i≤j) (vv:v≤V₀) (ww:w≤W₀):
- 0≤grade c k l s a d o z j b yy P R H T V₀ W₀:=by
+theorem YRt (c:Tag) (k l s a d o z i b yy P R H T v w j V₀ W₀:ℤ)
+ (r:0<=grade c k l s a d o z i b yy P R H T v w) (ij:i<=j) (vv:v<=V₀) (ww:w<=W₀):
+ 0<=grade c k l s a d o z j b yy P R H T V₀ W₀:=by
  cases c<;>simp only[grade] at *<;>omega
 end
 section
 set_option maxHeartbeats 2800000
 def supplement (t:Route) (k l s a d j z p b y R v B u e o:ℤ):Prop:=match t with
- | .fourth=>0≤28*k-2*l-24*s+10*a+16*d-8*j-8*z+94*p-16*b+8*y+4*R+8*v+(B+4*R-4194304+28)
- | .eighth52=>0≤7*k-l-7*s+2*a+3*d-j-z+23*p-8*b+v+R
- | .root41=>0≤21*k-13*l-6*s+11*a+24*d-13*j-7*z+70*p+36*y-2*R+4*v+2*(R-524288)+18*(u-y+3)∨0≤2*k-l-s+a+2*d-j-z+7*p-3*b+2*y+(u-y+3)
- | .tilt41=>0≤2*k-2*l+a-z+10*p-b
- | .even=>0≤16*k-8*l+8*a-8*z+48*p-8*R+16*v+(B+4*R-4194304)+2*(4*u-4*y+B-2*e+4*o)∨0≤8*k-4*s+4*a+4*d-4*z+28*p+4*y+(B+4*R-4194304)
- | .product=>0≤24*k+8*a-8*d+12*j-4*z+96*p-16*b+12*(R-524288)+3*(B+4*R-4194304)∨0≤3*k+a-2*d+3*j+10*p-3*(R-524288)+(B+4*R-4194304)
- | .quotient=>0≤4*k-3*l-a+13*p-2*R+4*v∨0≤2*k-2*l-a+2*j+10*p-3*b+4*y-2*R+2*(u-y)
- | .logarithm=>0≤k-l+5*p+y
+ | .fourth=>0<=28*k-2*l-24*s+10*a+16*d-8*j-8*z+94*p-16*b+8*y+4*R+8*v+(B+4*R-4194304+28)
+ | .eighth52=>0<=7*k-l-7*s+2*a+3*d-j-z+23*p-8*b+v+R
+ | .root41=>0<=21*k-13*l-6*s+11*a+24*d-13*j-7*z+70*p+36*y-2*R+4*v+2*(R-524288)+18*(u-y+3)\/0<=2*k-l-s+a+2*d-j-z+7*p-3*b+2*y+(u-y+3)
+ | .tilt41=>0<=2*k-2*l+a-z+10*p-b
+ | .even=>0<=16*k-8*l+8*a-8*z+48*p-8*R+16*v+(B+4*R-4194304)+2*(4*u-4*y+B-2*e+4*o)\/0<=8*k-4*s+4*a+4*d-4*z+28*p+4*y+(B+4*R-4194304)
+ | .product=>0<=24*k+8*a-8*d+12*j-4*z+96*p-16*b+12*(R-524288)+3*(B+4*R-4194304)\/0<=3*k+a-2*d+3*j+10*p-3*(R-524288)+(B+4*R-4194304)
+ | .quotient=>0<=4*k-3*l-a+13*p-2*R+4*v\/0<=2*k-2*l-a+2*j+10*p-3*b+4*y-2*R+2*(u-y)
+ | .logarithm=>0<=k-l+5*p+y
 def persist (k l s a d j z p b y R v B h P:ℤ):Prop:=
- 0≤4*k+4*d+16*p+4*P+(B+4*R-4194304) ∨
- 0≤7*k-3*l-6*s-d+2*j+24*p+3*P-2*R+2*v ∨
- 0≤8*k-2*l-10*s+2*a+2*d+4*j-2*z+32*p-6*b+2*P-2*R+(a+h-2*j+4*y) ∨
- 0≤k-2*l+2*j-2*z+8*p+4*P
+ 0<=4*k+4*d+16*p+4*P+(B+4*R-4194304)\/
+ 0<=7*k-3*l-6*s-d+2*j+24*p+3*P-2*R+2*v\/
+ 0<=8*k-2*l-10*s+2*a+2*d+4*j-2*z+32*p-6*b+2*P-2*R+(a+h-2*j+4*y)\/
+ 0<=k-2*l+2*j-2*z+8*p+4*P
 theorem pay (c:Tag) (k l s a d j z p b y R v B u e o h P T m D:ℤ)
- (payoff:0≤grade c k l s a d j z p b y P R v T
+ (payoff:0<=grade c k l s a d j z p b y P R v T
   (c.route.cap ((B-2097152)/2+2*T) m R) (c.limit B D m))
- (zero:c.zero=true→m=u-y) (cap:4*(m+y)≤a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o):
- (c.zero=true→supplement c.route k l s a d j z p b y R v B u e o)∧(c.zero=false→persist k l s a d j z p b y R v B h P):=by
+ (zero:c.zero=true->m=u-y) (cap:4*(m+y)<=a+h-2*j) (tr:R=T+524288) (de:2*D=e-2*o):
+ (c.zero=true->supplement c.route k l s a d j z p b y R v B u e o)/\(c.zero=false->persist k l s a d j z p b y R v B h P):=by
  cases c<;>simp only[Tag.zero,Tag.route,Tag.limit,grade,Route.cap,
    Bool.true_eq_false,Bool.false_eq_true,supplement,persist,
    false_implies,true_implies,and_true,true_and] at *<;>omega
@@ -1286,7 +1275,6 @@ end
 end
 end ProximityPrize.SubmissionBinaryLower.ubQ.Cp60
 end UnitCpCuts60
-
 section UnitCpNative60
 namespace ProximityPrize.SubmissionBinaryLower.ubQ.Cp60
 open Polynomial ubl ubY ucB ucP
@@ -1302,43 +1290,43 @@ local notation "E" => FractionRing K[X]
 local notation "G" => FractionRing L[X]
 local notation "jK" => (algebraMap K L)
 local notation "ext" => (extend jK)
-local notation "∂" => rationalDerivative
-local notation "deg" => spatialDegree
+local notation "∂" => xmE
+local notation "deg" => xdc
 attribute [local irreducible] Ndom
 private theorem nz (p:K[X]) (pn:p≠0):planeMap p≠0:=
  fun z=> pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
 def height {D:ubN} {s:ubh D}
-  {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T):ℤ:=
-   (max A.layer.num.natDegree A.layer.den.natDegree:ℤ)-A.layer.den.natDegree
+ {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T):ℤ:=
+  (max A.layer.num.natDegree A.layer.den.natDegree:ℤ)-A.layer.den.natDegree
 noncomputable def distance {D:ubN} {s:ubh D}
-  {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T):ℤ:=
-   deg A.phi-(A.layer.den.natDegree:ℤ)+524288
+ {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T):ℤ:=
+  deg A.phi-(A.layer.den.natDegree:ℤ)+524288
 def umA (c:Tag) (flag:Bool) (K₇ O L₇ A G₇ Y₀ R T V W:ℤ):Prop:=
- ∃ x y u z:ℤ,2*x=K₇-2*A-4*R∧2*y=O+2*G₇-L₇-2*A-4*R∧u=O+2*G₇+T-A-2*R∧z=O+G₇+Y₀-A-R∧
-    ujk c flag (G₇-Y₀) (R-T) x y u z V W
+ ∃ x y u z:ℤ,2*x=K₇-2*A-4*R/\2*y=O+2*G₇-L₇-2*A-4*R/\u=O+2*G₇+T-A-2*R/\z=O+G₇+Y₀-A-R/\
+  ujk c flag (G₇-Y₀) (R-T) x y u z V W
 def ulN (c:Tag) (flag active:Bool) (K₇ O L₇ A G₇ Y₀ R T V U W:ℤ):Prop:=
- ∃ x y u z:ℤ,2*x=K₇-2*A-4*R∧2*y=O+2*G₇-L₇-2*A-4*R∧u=O+2*G₇+T-A-2*R∧z=O+G₇+Y₀-A-R∧
-    unC c flag active (G₇-Y₀) (R-T) x y u z V U W
+ ∃ x y u z:ℤ,2*x=K₇-2*A-4*R/\2*y=O+2*G₇-L₇-2*A-4*R/\u=O+2*G₇+T-A-2*R/\z=O+G₇+Y₀-A-R/\
+  unC c flag active (G₇-Y₀) (R-T) x y u z V U W
 structure Pass {D:ubN} {s:ubh D}
   {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T) (r:K[X])
   (c:Tag) (v l:G):Prop where
  same:c.zero=true↔A.P=0
  vn:v≠0
  ln:l≠0
- vc:deg v≤c.route.cap ((NativeAlphaData.bound4 D s-2097152)/2+2*deg T) (height A) (deg R)
- lc:deg l≤c.limit (NativeAlphaData.bound4 D s) (distance A) (height A)
- lc72:deg l≤slit72 c (c.limit (NativeAlphaData.bound4 D s) (distance A) (height A))
+ vc:deg v<=c.route.cap ((NativeAlphaData.kqq D s-2097152)/2+2*deg T) (height A) (deg R)
+ lc:deg l<=c.limit (NativeAlphaData.kqq D s) (distance A) (height A)
+ lc72:deg l<=slit72 c (c.limit (NativeAlphaData.kqq D s) (distance A) (height A))
   ((D.gj 2).natDegree+2*deg R-deg (udG p q r)/2) (height A+deg R-distance A)
  atSite:∀ x:L,Loc c (ord x (ext (udG p q r))) (ord x (ext A.layer.next))
   (-ord x (ext (ud5 s q r))) (ord x (ext (planeMap (D.gj 2))))
   (ord x (ext (planeMap A.G))) (ord x (ext (planeMap A.layer.den)))
   (ord x (ext R)) (ord x (ext T)) (ord x v) (ord x l)
- bonus:∃ (flag active:Bool) (extra:G),extra≠0 ∧ deg extra≤cap63 c flag (NativeAlphaData.bound4 D s) (distance A) ∧
+ bonus:∃ (flag active:Bool) (extra:G),extra≠0/\deg extra<=YQY c flag (NativeAlphaData.kqq D s) (distance A)/\
   ∀ x:L,ulN c flag active (ord x (ext (udG p q r))) (ord x (ext A.layer.next))
   (-ord x (ext (ud5 s q r))) (ord x (ext (planeMap (D.gj 2))))
   (ord x (ext (planeMap A.G))) (ord x (ext (planeMap A.layer.den)))
   (ord x (ext R)) (ord x (ext T)) (ord x v) (ord x l) (ord x extra)
- pb:c=.pb→2*deg v≤4*deg T+max
+ pb:c=.pb->2*deg v<=4*deg T+max
   (deg (udG p q r)-2*(deg A.layer.next+2*(A.layer.den.natDegree:ℤ))-2*deg R)
   (2*height A)
 theorem native
@@ -1351,7 +1339,7 @@ theorem native
   (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
   (tr:deg R=deg T+524288)
-  (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<522963):∃ c v l,Pass A r c v l:=by
+  (bn:D.gj 1≠0) (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<525067):∃ c v l,Pass A r c v l:=by
  let a:=planeMap (D.gj 2)
  let f:=A.layer.next
  let d:=planeMap A.layer.den
@@ -1384,10 +1372,10 @@ theorem native
   (by rw[we,z,zero_pow (by decide),zero_mul])
  have ne (v:E) (n:v≠0):ext v≠0:=(_root_.map_ne_zero ext).mpr n
  obtain ⟨td,rd⟩:=A.u2l Tn norm
- have tl:4*deg (ext T)≤NativeAlphaData.bound4 D s-2097152:=by
+ have tl:4*deg (ext T)<=NativeAlphaData.kqq D s-2097152:=by
   rwa [uec jK _ Tn]
- have rl:ext R+ext (planeMap A.nu)*ext T=0 ∨
-   4*deg (ext R+ext (planeMap A.nu)*ext T)≤NativeAlphaData.bound4 D s-2097152:=by
+ have rl:ext R+ext (planeMap A.nu)*ext T=0\/
+   4*deg (ext R+ext (planeMap A.nu)*ext T)<=NativeAlphaData.kqq D s-2097152:=by
   rw[←map_mul,←map_add]
   by_cases zero:R+planeMap A.nu*T=0
   ·left;rw[zero,map_zero]
@@ -1397,13 +1385,13 @@ theorem native
  have eq:ext w=(ext (c*R))^2+ext g*ext J:=by unfold w;simp only[map_add,map_pow,map_mul]
  have cn:c≠0:=nz _ (C_ne_zero.mpr A.gamma_ne)
  have gu:ext g+ext (planeMap A.nu)≠0 →
-   deg (ext g+ext (planeMap A.nu))≤
+   deg (ext g+ext (planeMap A.nu))<=
     height A:=by
   unfold height
   rw[←map_add]
   have form:g+planeMap A.nu=planeMap (C A.gamma*A.layer.num)/planeMap A.layer.den:=by
    unfold g e d
-   simp only[NativeAlphaData.G,alphaG,map_add,map_mul]
+   simp only[NativeAlphaData.G,k3u,map_add,map_mul]
    field_simp[show planeMap A.layer.den≠0 from dn]
    linear_combination (planeMap A.nu*planeMap A.layer.den)*CharTwo.two_eq_zero (R:=E)
   rw[form]
@@ -1413,7 +1401,7 @@ theorem native
    fun z=> vn (by rw[z,zero_div])
   rw[uec jK _ vn,ufz nl dn,
     spatialDegree_algebraMap,spatialDegree_algebraMap]
-  have m:natDegree (C A.gamma*A.layer.num)≤(C A.gamma).natDegree+A.layer.num.natDegree:=natDegree_mul_le
+  have m:natDegree (C A.gamma*A.layer.num)<=(C A.gamma).natDegree+A.layer.num.natDegree:=natDegree_mul_le
   rw[natDegree_C,zero_add] at m
   omega
  have rord (x:L):ord x (ext (c*R))=ord x (ext R):=by
@@ -1460,8 +1448,8 @@ theorem native
   rw[div_mul_eq_mul_div,div_mul_eq_mul_div,mul_comm (ext Z₀),←map_mul,rel₂,map_mul]
  have t' :deg (ext R)=deg (ext T)+524288:=by
   rw[uec jK _ Rn,uec jK _ Tn,tr]
- obtain ⟨k,v,l,⟨flag,active,extra,en63,lim63,info⟩,j⟩:=choose qu (decide (A.P=0)) (map_div₀ ext R T) (ne _ Rn) (ne _ Tn)
-  (ext_deriv (nu_low A)) gu (by unfold height;omega) tl rl (uABQ A) (uAVp A) t' dg
+ obtain ⟨k,v,l,⟨flag,active,extra,ak,aj,info⟩,j⟩:=choose qu (decide (A.P=0)) (map_div₀ ext R T) (ne _ Rn) (ne _ Tn)
+  (ext_deriv (nu_low A)) gu (by unfold height;omega) tl rl (YJK A) (YJR A) t' dg
  have vc:=j.vc
  have ed:deg e=524288+(A.layer.den.natDegree:ℤ):=by
   unfold e planeMap
@@ -1486,18 +1474,18 @@ theorem native
  have qd:height A-deg (ext g)+deg (ext (R/T))-deg (ext g+ext (R/T))=height A+deg R-distance A:=by
   rw[uec jK _ gn,gd,uec jK _ (div_ne_zero Rn Tn),ufz Rn Tn]
   rw[uec jK _ Rn] at dg
-  clear * - dg tr;omega
+  clear*- dg tr;omega
  rw[xd,qd,show -(deg (udG p q r)/2-((D.gj 2).natDegree:ℤ)-2*deg R)=
    ((D.gj 2).natDegree:ℤ)+2*deg R-deg (udG p q r)/2 by omega] at lc72
- have lc:deg l≤k.limit (NativeAlphaData.bound4 D s) (distance A) (height A):=by
+ have lc:deg l<=k.limit (NativeAlphaData.kqq D s) (distance A) (height A):=by
   rw[sub_add_cancel] at lc72
-  exact lc72.trans (uDaz _ _ _ _)
+  exact lc72.trans (z3P _ _ _ _)
  rw[uec jK _ Rn,uec jK _ Tn] at vc
- rw[sub_add_cancel] at lc72 lim63
+ rw[sub_add_cancel] at lc72 aj
  have both63 (x:L):Loc k (ord x (ext (udG p q r))) (ord x (ext A.layer.next))
   (-ord x (ext (ud5 s q r))) (ord x (ext (planeMap (D.gj 2))))
   (ord x (ext (planeMap A.G))) (ord x (ext (planeMap A.layer.den)))
-  (ord x (ext R)) (ord x (ext T)) (ord x v) (ord x l) ∧
+  (ord x (ext R)) (ord x (ext T)) (ord x v) (ord x l)/\
   ulN k flag active (ord x (ext (udG p q r))) (ord x (ext A.layer.next))
   (-ord x (ext (ud5 s q r))) (ord x (ext (planeMap (D.gj 2))))
   (ord x (ext (planeMap A.G))) (ord x (ext (planeMap A.layer.den)))
@@ -1534,21 +1522,21 @@ theorem native
      ord_mul x (mul_ne_zero (ne _ fn) (ne _ en)) (ne _ dn),ord_mul x (ne _ fn) (ne _ en)]
   have tri:=triangle qu.xn qu.yn one_ne_zero qu.base x
   rw[ord_one] at tri
-  have tri' :=triangle qu.un qu.zn qu.yn qu.link x
+  have tri':=triangle qu.un qu.zn qu.yn qu.link x
   have newSite:=info x
   have site:=j.point x
   rw[ge,map_div₀,ord_div x (ne _ Rn) (ne _ Tn)] at site newSite
   let xx:=ord x (ext w/ext b)
   let yy:=ord x (ext (g*J)/ext b)
-  let uu63:=ord x (ext U/ext b)
-  let zz63:=ord x (ext Z₀/ext b)
-  suffices rel63:2*xx=ord x (ext (udG p q r))-2*ord x (ext a)-4*ord x (ext R) ∧
-    2*yy=ord x (ext f)+2*ord x (ext e)-(-ord x (ext (ud5 s q r)))-2*ord x (ext a)-4*ord x (ext R) ∧
-    uu63=ord x (ext f)+2*ord x (ext e)+ord x (ext T)-ord x (ext a)-2*ord x (ext R) ∧
-    zz63=ord x (ext f)+ord x (ext e)+ord x (ext d)-ord x (ext a)-ord x (ext R) by
+  let a9:=ord x (ext U/ext b)
+  let ai:=ord x (ext Z₀/ext b)
+  suffices rel63:2*xx=ord x (ext (udG p q r))-2*ord x (ext a)-4*ord x (ext R)/\
+    2*yy=ord x (ext f)+2*ord x (ext e)-(-ord x (ext (ud5 s q r)))-2*ord x (ext a)-4*ord x (ext R)/\
+    a9=ord x (ext f)+2*ord x (ext e)+ord x (ext T)-ord x (ext a)-2*ord x (ext R)/\
+    ai=ord x (ext f)+ord x (ext e)+ord x (ext d)-ord x (ext a)-ord x (ext R) by
    obtain ⟨a₁,a₂,a₃,a₄⟩:=rel63
-   exact ⟨⟨⟨xx,yy,uu63,zz63,a₁,a₂,a₃,a₄,tri,tri',site⟩⟩,xx,yy,uu63,zz63,a₁,a₂,a₃,a₄,newSite⟩
-  dsimp only[xx,yy,uu63,zz63]
+   exact ⟨⟨⟨xx,yy,a9,ai,a₁,a₂,a₃,a₄,tri,tri',site⟩⟩,xx,yy,a9,ai,a₁,a₂,a₃,a₄,newSite⟩
+  dsimp only[xx,yy,a9,ai]
   refine ⟨?_,?_,?_,?_⟩
   ·rw[ord_div x (ne _ wn) eb,bo]
    omega
@@ -1558,7 +1546,7 @@ theorem native
   rw[ord_div x (ne _ zz) eb,bo,Zo]
   ring
  refine ⟨k,v,l,⟨by rw[j.same];simp,j.vn,j.ln,vc,lc,lc72,fun x=>(both63 x).1,
-   ⟨flag,active,extra,en63,lim63,fun x=>(both63 x).2⟩,?_⟩⟩
+   ⟨flag,active,extra,ak,aj,fun x=>(both63 x).2⟩,?_⟩⟩
  intro hk
  have bound:=j.pb hk
  rw[uec jK _ Tn,ufz (ne _ wn) eb,
@@ -1567,11 +1555,11 @@ theorem native
     ufz Rn Tn] at bound
  have ud:deg U=deg A.layer.next+2*deg e+deg T-deg a:=by
   unfold U
-  rw[ufz (mul_ne_zero (nz _ qn) Tn) an,uc8 (nz _ qn) Tn,congrArg spatialDegree qe,
+  rw[ufz (mul_ne_zero (nz _ qn) Tn) an,uc8 (nz _ qn) Tn,congrArg xdc qe,
    uc8 fn (pow_ne_zero _ en),udA en]
   rfl
  rw[we,uc8 (pow_ne_zero _ wn) (pow_ne_zero _ an),udA wn,udA an]
- clear * - bound ed gd ud tr
+ clear*- bound ed gd ud tr
  omega
 end ProximityPrize.SubmissionBinaryLower.ubQ.Cp60
 end UnitCpNative60

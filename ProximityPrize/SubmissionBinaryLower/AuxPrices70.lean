@@ -5,7 +5,7 @@ set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
 set_option maxHeartbeats 6200000
 set_option maxRecDepth 6500
-theorem uDbN:SoloRules70 16 ⟨7115904,3557952,-3368640,1495120,1288880,-2784000,-463920,0,145859,0,0,412480,-1092444,571187,111186,103096,28201⟩:=by
+theorem K4E:SoloRules70 16 ⟨7115904,3557952,-3368640,1495120,1288880,-2784000,-463920,0,145859,0,0,412480,-1092444,571187,111186,103096,28201⟩:=by
  constructor
  ·intro k r e w a H c b v i p T u z L xT yT h lev hb0 hz cost
   norm_num[ubJ] at lev
@@ -42,7 +42,7 @@ theorem uDbN:SoloRules70 16 ⟨7115904,3557952,-3368640,1495120,1288880,-2784000
   subst H
   obtain ⟨⟨re,o,U,V,uv,s,uk,ur,ue,yn,ya,ay,j,rb⟩,R,C,O,K,n,N,D,E,F,_,P,S,_,_,_,_,g,_,_,C0⟩:=h.udq
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  obtain ⟨ef,gr,her,lf⟩:=h.outside hg hw hf
+  obtain ⟨ef,gr,a7,lf⟩:=h.outside hg hw hf
   simp only[solo70] at cost
   rcases ucN cost hp with ⟨B,I⟩|⟨B,I,J⟩|⟨B,I,J⟩|⟨B,I⟩
   ·rcases hf with A|A
@@ -60,15 +60,15 @@ theorem uDbN:SoloRules70 16 ⟨7115904,3557952,-3368640,1495120,1288880,-2784000
      ·linarith only[O,F,E,N,P,K,D,C,S,U,j,gr,B,J,Q]
      ·linarith only[O,F,E,N,P,K,D,C,S,U,gr,B,J,Q,W]
   ·rcases hf with A|A
-   ·linarith only[R,F,E,N,P,K,D,C,V,her,B,I,J,A]
-   ·linarith only[R,F,E,N,P,g,K,D,C,V,her,B,I,J,A]
+   ·linarith only[R,F,E,N,P,K,D,C,V,a7,B,I,J,A]
+   ·linarith only[R,F,E,N,P,g,K,D,C,V,a7,B,I,J,A]
   ·linarith only[O,F,E,N,P,K,D,C,V,j,gr,hw,B,I]
  ·intro k r e w a H G c b v i p T u z L xT yT h lev hg ie hk hs hv hL hX cost
   norm_num[ubJ] at lev
   subst H
   obtain ⟨⟨s,un,n,S,uv,av,uk,ur,ue,yn,ya,ay,l,rb⟩,W,B,_,C,A0,F,E,I,_,_,d,f,L0,_,V0,W0,D0,_,E0,o⟩:=h.udq
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have rv:2*v≤r:=by have :=h.q.hv;have :=V0;by_cases t:v=1<;>[have :=hv t;skip]<;>omega
+  have rv:2*v<=r:=by have:=h.q.hv;have:=V0;by_cases t:v=1<;>[have:=hv t;skip]<;>omega
   obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
   obtain O|O:=h.step hg
   ·specialize eqn O
@@ -117,7 +117,7 @@ theorem uDbN:SoloRules70 16 ⟨7115904,3557952,-3368640,1495120,1288880,-2784000
    rcases nu with A|A
    ·linarith only[I,F,A0,C,E,B,f,un,av,l,hk,hL,lmu,xmu,O,y,A]
    ·rcases h.bucket hg with R|⟨R,g⟩|⟨R,g⟩|⟨R,g⟩
-    ·clear * - O R;omega
+    ·clear*- O R;omega
     ·rcases uca nuq with D|⟨D,x⟩
      ·linarith only[I,F,d,o,C,E,B,S,lmu,xmu,O,y,A,g,D]
      ·obtain J|J:=step53 r 0
@@ -158,7 +158,7 @@ theorem uDbN:SoloRules70 16 ⟨7115904,3557952,-3368640,1495120,1288880,-2784000
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
   have hg:=high.hi
   have ie:=high.src
-  have hw:r+1≤w:=high.hw
+  have hw:r+1<=w:=high.hw
   obtain ⟨lm,la,lb⟩:=h.peak high
   obtain ⟨rest,hb2,hb3,one,se⟩:=cost
   rcases h.bucket hg with C|⟨C,l⟩|⟨C,l⟩|⟨C,l⟩
@@ -200,7 +200,7 @@ theorem uDbN:SoloRules70 16 ⟨7115904,3557952,-3368640,1495120,1288880,-2784000
   ·have y:=rest (by omega)
    simp only[solo70,ubL,ubM] at y
    linarith only[V,N,F,P,S,O,I,W,E,f,j,lm,high.eq,C,l,y]
-theorem uDbO:SoloRules70 16 ⟨1308672,654336,-619520,228152,283848,-512000,-21704,0,116395,369664,0,131072,-287328,67387,20448,1556,16739⟩:=by
+theorem K4F:SoloRules70 16 ⟨1308672,654336,-619520,228152,283848,-512000,-21704,0,116395,369664,0,131072,-287328,67387,20448,1556,16739⟩:=by
  constructor
  ·intro k r e w a H c b v i p T u z L xT yT h lev hb0 hz cost
   norm_num[ubJ] at lev
@@ -225,7 +225,7 @@ theorem uDbO:SoloRules70 16 ⟨1308672,654336,-619520,228152,283848,-512000,-217
   subst H
   obtain ⟨⟨m,W,S,U,n,d,o,s,x,yn,ya,ay,V,rb⟩,Q,D,K,E,f,F,N,O,I,g,P,R,_,_,_,_,j,_,_,l⟩:=h.udq
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  obtain ⟨ef,gr,her,lf⟩:=h.outside hg hw hf
+  obtain ⟨ef,gr,a7,lf⟩:=h.outside hg hw hf
   simp only[solo70] at cost
   rcases ucN cost hp with ⟨B,A⟩|⟨B,A,J⟩|⟨B,A,J⟩|⟨B,A⟩
   ·rcases hf with C|C
@@ -234,14 +234,14 @@ theorem uDbO:SoloRules70 16 ⟨1308672,654336,-619520,228152,283848,-512000,-217
   ·rcases hf with C|C
    ·linarith only[Q,K,I,O,F,P,E,N,D,R,S,hg,B,J,C]
    ·linarith only[Q,K,I,O,F,f,E,N,D,R,W,d,hg,A,J,C]
-  ·linarith only[I,g,F,P,E,N,D,U,V,gr,her,B,A,J]
-  ·linarith only[K,I,O,F,P,E,D,U,V,gr,her,hw,B,A]
+  ·linarith only[I,g,F,P,E,N,D,U,V,gr,a7,B,A,J]
+  ·linarith only[K,I,O,F,P,E,D,U,V,gr,a7,hw,B,A]
  ·intro k r e w a H G c b v i p T u z L xT yT h lev hg ie hk hs hv hL hX cost
   norm_num[ubJ] at lev
   subst H
   obtain ⟨⟨j,un,W,d,uv,av,uk,ur,ue,yn,ya,ay,l,rb⟩,N,C,_,D,x,J,E,U,_,_,Q,V,J0,_,A0,_,B0,_,_,n⟩:=h.udq
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have rv:2*v≤r:=by have :=h.q.hv;have :=A0;by_cases t:v=1<;>[have :=hv t;skip]<;>omega
+  have rv:2*v<=r:=by have:=h.q.hv;have:=A0;by_cases t:v=1<;>[have:=hv t;skip]<;>omega
   obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
   obtain R|R:=h.step hg
   ·specialize eqn R
@@ -279,7 +279,7 @@ theorem uDbO:SoloRules70 16 ⟨1308672,654336,-619520,228152,283848,-512000,-217
    rcases nu with A|A
    ·linarith only[U,J,x,D,E,C,V,un,av,l,hk,hL,lmu,xmu,R,y,A]
    ·rcases h.bucket hg with P|⟨P,g⟩|⟨P,g⟩|⟨P,g⟩
-    ·clear * - R P;omega
+    ·clear*- R P;omega
     ·linarith only[J,Q,A0,n,D,E,C,j,d,lmu,xmu,R,y,A,g]
     ·rcases uca nuq with I|⟨I,C0⟩
      ·linarith only[U,J,Q,n,D,E,C,V,W,l,lmu,xmu,y,A,P,I]
@@ -292,7 +292,7 @@ theorem uDbO:SoloRules70 16 ⟨1308672,654336,-619520,228152,283848,-512000,-217
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
   have hg:=high.hi
   have ie:=high.src
-  have hw:r+1≤w:=high.hw
+  have hw:r+1<=w:=high.hw
   obtain ⟨lm,la,lb⟩:=h.peak high
   obtain ⟨rest,hb2,hb3,one,se⟩:=cost
   rcases h.bucket hg with C|⟨C,m⟩|⟨C,m⟩|⟨C,m⟩
@@ -344,5 +344,148 @@ theorem uDbO:SoloRules70 16 ⟨1308672,654336,-619520,228152,283848,-512000,-217
   ·have y:=rest (by omega)
    simp only[solo70,ubL,ubM] at y
    linarith only[V,J,I,N,U,Q,K,g,E,P,W,lm,high.eq,C,m,y]
-
+theorem K4B:SoloRules70 16 ⟨0x21998d025d22f3d80,0x10cc775f498322300,-0xfff3244c95b38e00,0x5b70492bece24860,0x77b3e6a161d7d7a0,-0xb1eaea72e7306a40,-0x732744ba7542ee0,0,0x32f38e9b26ff005d,0x7c17217a99f36100,0,0x3840b92add41d460,-0x786103530e18a78c,0x1d1d760f83ff6dec,0x842284920869772,0,0x7475d83e0ffdb7b⟩:=by
+ constructor
+ ·intro k r e w a H c b v i p T u z L xT yT h lev hb0 hz cost
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨⟨J,g,j,K,l,m,n,o,s,x,ya,ay,cm,rb⟩,D,N,I,E,S,F,U,W,O,_,d,P,_,_,_,_,_,_,_,f⟩:=h.udq
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
+  simp only[Zero,solo70] at cost
+  rcases cost with ⟨A,B,C,Q⟩|⟨A,B,C,Q,V⟩|⟨A,B⟩|⟨A,B,C⟩|⟨A,B⟩|⟨A,B,C⟩|⟨A,B,C⟩|⟨A,B⟩
+  ·linarith only[s,D,N,E,F,U,P,ezr,erz,kwz,A,B,Q]
+  ·linarith only[s,D,E,F,U,P,ezr,erz,kwz,A,B,Q,V]
+  ·linarith only[J,g,o,D,N,I,E,F,P,ezr,erz,A,B]
+  ·linarith only[s,D,I,E,F,U,P,ezr,erz,kwz,A,B,C]
+  ·linarith only[m,s,x,ya,D,N,I,E,F,P,ezr,erz,ar,A,B]
+  ·obtain R|R:=h.byR74 1
+   ·linarith only[K,D,N,I,E,U,W,ez,kwz,A,C,R]
+   ·linarith only[K,D,N,I,E,F,U,ez,kz,A,C,R]
+  ·linarith only[D,I,E,F,U,W,P,ez,ezr,kwz,A,B,C]
+  ·linarith only[K,D,N,I,E,F,W,ez,kz,kwz,A,B]
+ ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 hg ie hw hf hp cost
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨⟨m,W,S,U,n,d,o,s,x,yn,ya,ay,V,rb⟩,Q,D,K,E,f,F,N,O,I,g,P,R,_,_,_,_,j,_,_,l⟩:=h.udq
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨ef,gr,a7,lf⟩:=h.outside hg hw hf
+  simp only[solo70] at cost
+  rcases ucN cost hp with ⟨B,A⟩|⟨B,A,J⟩|⟨B,A,J⟩|⟨B,A⟩
+  ·rcases hf with C|C
+   ·linarith only[ie,n,Q,D,K,E,F,N,P,R,l,a7,A,C]
+   ·linarith only[n,d,Q,D,K,E,F,N,O,R,j,a7,B,A,C]
+  ·rcases hf with C|C
+   ·linarith only[ie,n,x,Q,D,K,E,F,N,R,a7,B,J,C]
+   ·linarith only[n,d,Q,D,K,E,F,N,O,R,j,a7,A,J,C]
+  ·linarith only[n,V,Q,D,E,F,N,P,R,gr,a7,B,A,J]
+  ·linarith only[ie,n,V,D,K,E,F,N,R,ef,gr,a7,B,A]
+ ·intro k r e w a H G c b v i p T u z L xT yT h lev hg ie hk hs hv hL hX cost
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨⟨j,un,W,d,uv,av,uk,ur,ue,yn,ya,ay,l,rb⟩,N,C,_,D,x,J,E,U,_,_,Q,V,J0,_,A0,_,B0,_,_,n⟩:=h.udq
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have rv:2*v<=r:=by have:=h.q.hv;have:=A0;by_cases t:v=1<;>[have:=hv t;skip]<;>omega
+  obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
+  obtain R|R:=h.step hg
+  ·specialize eqn R
+   simp only[solo70,ubL,ubM] at eqn
+   rcases eqn with ⟨K,B⟩|⟨K,B,F,O⟩|⟨K,B,F,O⟩|⟨K,B,F⟩
+   ·rcases nu with A|A
+    ·linarith only[hk,hs,av,ue,N,C,D,J,U,V,B0,lmu,R,K,B,A]
+    ·linarith only[hk,d,N,C,D,J,E,U,rv,lmu,R,K,B,A]
+   ·rcases nu with A|A
+    ·linarith only[hk,av,ue,N,C,D,J,E,U,V,B0,R,K,B,O,A]
+    ·linarith only[hk,uv,N,C,D,J,E,U,V,rv,R,K,B,O,A]
+   ·rcases nu with A|A
+    ·linarith only[hk,av,ue,N,C,D,J,E,U,V,B0,lmu,R,K,O,A]
+    ·obtain P|P:=step53 k 2
+     ·obtain I|I:=step53 r 7
+      ·obtain S|S:=step53 k 1
+       ·linarith only[hk,d,N,C,D,E,U,Q,lmu,R,K,O,A,S]
+       ·linarith only[hk,d,N,C,D,U,Q,lmu,R,K,O,A,I,S]
+      ·linarith only[hk,d,N,C,D,x,E,U,lmu,R,O,A,P,I]
+     ·obtain I|I:=step53 e 0
+      ·linarith only[ie,hk,d,N,C,D,J,lmu,R,K,O,A,P,I]
+      ·obtain S|S:=h.byR74 3
+       ·linarith only[hk,d,N,C,D,U,Q,lmu,R,K,O,A,P,S]
+       ·rcases h.vCases with f|⟨f,F0,G0,H0,I0,o⟩
+        ·linarith only[hk,hs,d,N,C,D,J,lmu,R,O,A,I,S,f]
+        ·have vr:=hv f
+         obtain s|s:=step53 z 2
+         ·obtain m|m:=step53 k 4
+          ·linarith only[hk,d,N,C,D,E,R,B,O,I,S,f,m]
+          ·linarith only[hk,d,N,C,D,J,R,B,O,I,S,f,m]
+         ·linarith only[hk,hs,d,N,D,J,lmu,R,O,A,I,S,f,s]
+   ·linarith only[hk,ur,ue,N,C,D,J,E,V,rv,R,K,F]
+  ·have y:=rest (by omega)
+   simp only[solo70,ubL,ubM] at y
+   rcases nu with A|A
+   ·linarith only[hk,hs,hL,av,ue,N,C,D,J,U,V,B0,lmu,R,y,A]
+   ·rcases h.bucket hg with P|⟨P,g⟩|⟨P,g⟩|⟨P,g⟩
+    ·clear*- R P;omega
+    ·linarith only[hk,hs,d,ue,C,D,J,U,V,rv,lmu,y,A,P,g]
+    ·rcases uca nuq with I|⟨I,C0⟩
+     ·linarith only[hk,hs,d,C,D,J,U,rv,lmu,y,A,P,g,I]
+     ·linarith only[hk,d,ur,ue,C,D,J,E,V,rv,y,A,P,g,I]
+    ·linarith only[hk,d,ue,l,C,D,J,E,U,V,rv,lmu,y,A,g]
+ ·intro k r e w a H G c b v i p T u z L xT yT h lev hb0 high cost
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨⟨re,un,W,d,uv,n,uk,ur,ue,yn,ya,ay,cm,rb⟩,F,E,V,K,l,N,g,I,J,P0,U,P,A0,_,_,_,Q,_,_,_⟩:=h.udq
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have hg:=high.hi
+  have ie:=high.src
+  have hw:r+1<=w:=high.hw
+  obtain ⟨lm,la,lb⟩:=h.peak high
+  obtain ⟨rest,hb2,hb3,one,se⟩:=cost
+  rcases h.bucket hg with C|⟨C,m⟩|⟨C,m⟩|⟨C,m⟩
+  ·specialize one C
+   simp only[Main,solo70,ubL,ubM] at one
+   rcases one with ⟨A,B,D,x⟩|⟨A,B,D⟩|⟨A,B,D⟩|⟨A,B⟩|⟨A,B,D,x⟩|⟨A,B,D⟩|⟨A,B,D,_⟩|⟨A,B⟩
+   ·linarith only[d,F,E,K,N,P0,Q,hw,la,C,A,B,x,high.eq]
+   ·linarith only[d,n,F,E,V,K,N,P0,P,Q,la,C,A,D,high.eq]
+   ·linarith only[d,n,F,E,K,N,P0,P,Q,la,C,A,B,D,high.eq]
+   ·linarith only[d,F,E,V,K,N,P0,Q,hw,la,C,A,B,high.eq]
+   ·linarith only[d,n,F,E,K,N,P0,P,Q,la,C,A,B,x,high.eq]
+   ·obtain R|R:=h.byR74 5
+    ·linarith only[d,F,E,V,K,l,I,Q,la,C,A,D,R,high.eq]
+    ·obtain O|O:=step53 k 10
+     ·linarith only[d,F,E,V,K,N,g,P0,C,A,D,R,O]
+     ·rcases h.vCases with f|⟨f,C0,J0,K0,L0,D0⟩
+      ·linarith only[d,F,E,V,K,N,ie,C,A,D,R,O,f]
+      ·linarith only[d,F,E,V,K,N,ie,C,A,D,R,C0,high.eq]
+   ·rcases h.ubv high with ⟨R,j⟩|⟨R,j,o,s⟩|⟨R,j,o,s⟩|⟨R,j,o,s,E0⟩|⟨R,j,o,s,E0⟩
+    ·linarith only[d,n,F,E,K,N,I,lm,C,A,B,D,R,high.eq,high.w2]
+    ·obtain O|O:=h.byR74 5
+     ·obtain f|f:=step53 p 34
+      ·obtain S|S:=step53 k 13
+       ·linarith only[n,F,E,K,P,lm,C,A,B,D,s,O,f,S,high.eq,high.w2]
+       ·linarith only[un,n,F,E,K,P,C,A,B,D,o,s,O,f,S,high.eq]
+      ·obtain S|S:=step53 k 13
+       ·linarith only[n,F,E,K,N,P,lm,C,A,B,D,O,S,high.eq,high.w2]
+       ·linarith only[un,n,F,E,K,P,Q,C,A,B,D,o,O,S,high.eq]
+     ·linarith only[d,n,F,E,K,N,P,lm,C,A,B,D,O,high.eq,high.w2]
+    ·obtain O|O:=step53 b 0
+     ·obtain f|f:=step53 k 13
+      ·linarith only[d,n,F,E,K,P,lm,C,A,B,D,j,f,high.eq,high.w2]
+      ·rcases h.vCases with S|⟨S,F0,M0,N0,O0,G0⟩
+       ·linarith only[n,F,E,K,N,I,P,Q,C,A,B,D,f,S,high.eq]
+       ·linarith only[d,F,E,K,N,I,C,A,B,D,S,F0,high.eq,high.w2]
+     ·linarith only[d,n,F,E,K,I,P,lm,C,A,B,D,O,high.eq,high.w2]
+    ·linarith only[d,F,E,K,N,ie,lm,C,A,B,D,j,high.eq,high.w2]
+    ·linarith only[d,F,E,K,N,ie,lm,C,A,B,D,j,high.eq,high.w2]
+   ·rcases se C A with ⟨eq7,y7⟩|ge8
+    ·skip
+     linarith only[d,n,F,E,V,K,N,I,P,lm,C,B,eq7,high.eq,high.w2]
+    ·linarith only[d,n,F,E,V,K,N,I,P,lm,C,B,ge8,high.eq,high.w2]
+  ·have y:=rest (by omega)
+   simp only[solo70,ubL,ubM] at y
+   linarith only[d,n,ur,ue,E,V,K,N,P,la,C,m,y,high.eq,high.w2]
+  ·have y:=rest (by omega)
+   simp only[solo70,ubL,ubM] at y
+   linarith only[d,n,ur,ue,E,V,K,N,P,la,C,m,y,high.eq,high.w2]
+  ·have y:=rest (by omega)
+   simp only[solo70,ubL,ubM] at y
+   linarith only[d,n,ur,ue,cm,E,V,K,N,P,la,m,y,high.eq,high.w2]
 end ProximityPrize.SubmissionBinaryLower.ube.ubf

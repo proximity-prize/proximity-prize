@@ -21,14 +21,13 @@ local notation "ext" => extend (algebraMap K L)
 variable {D:ubN} {s:ubh D} {p q r:K[X]} {R T:E}
 variable {A:NativeAlphaData s p q R T}
 variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
-
 open BetaKernel.Table
-theorem uC7Q {k r₀ w a e G C₀ v i b p₀ c f:ℤ}
+theorem z6f {k r₀ w a e G C₀ v i b p₀ c f:ℤ}
  (pl:ubf.Place53 k r₀ w a e G C₀ v i b p₀ 0 0)
- (b0:0≤b) (bi:b≤ i)
- (nn:0≤G) (hd:G%32=0) (hc:c=G-32*((G/32)%2))
+ (b0:0<=b) (bi:b<=i)
+ (nn:0<=G) (hd:G%32=0) (hc:c=G-32*((G/32)%2))
  (km:(k-r₀+w)%16=0)
- (fl: -i≤f) (fr:f≤r₀) (fa:a-i-1≤2*f) (fs:f%2=e) :
+ (fl: -i<=f) (fr:f<=r₀) (fa:a-i-1<=2*f) (fs:f%2=e) :
  PointEven74 i b v k r₀ e w a c (if 0<G then e else 0) G f:=by
  have basics:=pl.basic
  have low:=pl.low
@@ -60,10 +59,9 @@ theorem uC7Q {k r₀ w a e G C₀ v i b p₀ c f:ℤ}
  obtain t|t:=le_or_gt w (r₀+i)
  ·exact .inl t
  exact .inr ⟨t,pl.peak (by omega) (by omega) (.inr t)⟩
-
-theorem uC7P (data:A.TerminalData B r) (input:NativeInputs A r) (J e:K[X])
+theorem KdB (data:A.TerminalData B r) (input:NativeInputs A r) (J e:K[X])
  (Jn:J≠0) (en:e≠0) (gPow:A.secondG B=J^(2^5)) (dPow:B.den=e^(2^5))
- (hpower:uADC data 5)
+ (a8:kUf data 5)
  (x:L) {kind:TerminalSiteKind} (atSite:TerminalSiteAt D x kind)
  {m:ℤ} (pr:TerminalPointRows kind (data.pointNumbers x m)):
  let n:=data.pointNumbers x m
@@ -79,22 +77,22 @@ theorem uC7P (data:A.TerminalData B r) (input:NativeInputs A r) (J e:K[X])
  dsimp only at hg hz
  rw[← gPow] at hg
  rw[← dPow] at hz
- have hGdiv:32∣n.secondNumerator:=Int.dvd_iff_emod_eq_zero.mpr hg.2.1
+ have a7:32∣n.secondNumerator:=Int.dvd_iff_emod_eq_zero.mpr hg.2.1
  have hzdiv:32∣n.secondDenominator:=Int.dvd_iff_emod_eq_zero.mpr hz.2.1
  have hc:uf0 5 J x=n.secondNumerator-32*((n.secondNumerator/32)%2):=by
   change uf0 5 J x =
     ord x (ext (planeMap (A.secondG B)))-((2^5:ℕ):ℤ)*(ord x (ext (planeMap (A.secondG B)))/((2^5:ℕ):ℤ) % 2)
-  have hd':((2^5:ℕ):ℤ)∣ord x (ext (planeMap (A.secondG B))):=hGdiv
+  have hd':((2^5:ℕ):ℤ)∣ord x (ext (planeMap (A.secondG B))):=a7
   rw[hg.2.2.1,mul_sub,Int.mul_ediv_cancel' hd']
  have km:(n.determinantRoot-(2*n.terminalDenominator+n.finalSource)+
     (n.secondNumerator-n.firstDirection))%16=0:=by
   have h:32∣2*(n.secondDenominator+n.determinantRoot-
-   (2*n.terminalDenominator+n.finalSource)+(n.secondNumerator-n.firstDirection)):=hpower x m pr
+   (2*n.terminalDenominator+n.finalSource)+(n.secondNumerator-n.firstDirection)):=a8 x m pr
   omega
  rw[ai,av]
- have one:=uAjE (D:=D) x
+ have one:=VSQ (D:=D) x
  rw[ai] at one
- have one0:0≤uem D x:=by unfold uem;split<;>decide
+ have a9:0<=uem D x:=by unfold uem;split<;>decide
  have hs:=data.S_order_lower A B input.p0 input.bn input.qn input.p2 input.q2 input.r2
    input.Tn input.norm input.cap input.primitive x
  rw[ai,av] at hs
@@ -102,9 +100,9 @@ theorem uC7P (data:A.TerminalData B r) (input:NativeInputs A r) (J e:K[X])
    input.norm input.width input.cap input.primitive x atSite 1 1 pr
  have ticket:=data.utH input.p2 input.q2 input.r2 1 1 x atSite pr input.bn input.qn direct
  rw[map_one,map_one,ord_one] at ticket
- have pl:=free53 pr hs ticket
- refine uC7Q pl one0 one pr.second_numerator_nonneg
-   (Int.dvd_iff_emod_eq_zero.mp hGdiv) hc km pr.uiX ?_ ?_ ?_
+ have pl:=klD pr hs ticket
+ refine z6f pl a9 one pr.second_numerator_nonneg
+   (Int.dvd_iff_emod_eq_zero.mp a7) hc km pr.uiX ?_ ?_ ?_
  ·have h₁:=pr.cross_polynomial_nonneg
   have h₂:=pr.D_eq
   have h₃:=pr.second_factor
@@ -116,6 +114,5 @@ theorem uC7P (data:A.TerminalData B r) (input:NativeInputs A r) (J e:K[X])
  have h₁:=pr.second_source_simple
  have h₂:=pr.second_factor
  omega
-
 end
 end ProximityPrize.SubmissionBinaryLower.T60

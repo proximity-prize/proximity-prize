@@ -13,7 +13,7 @@ local notation "E" => FractionRing K[X]
 local notation "EL" => FractionRing L[X]
 local notation "ext" => extend (algebraMap K L)
 local notation "ι" => algebraMap L[X] EL
-local notation (priority := high) "X" => Polynomial.X
+local notation (priority:=high) "X" => Polynomial.X
 private theorem nz (f:K[X]) (h:f≠0):planeMap f≠0:=
  (_root_.map_ne_zero_iff _ (IsFractionRing.injective K[X] E)).mpr h
 namespace NativeAlphaData
@@ -30,7 +30,7 @@ theorem TerminalData.fourth_error_orders (data:TerminalData A B r) (z:L):
   let yd:=ord z (ext (planeMap A.layer.den))
   let y:=ord z (ext (A.terminalY B))
   let f:=ord z (ext B.next)
-  ord z (ext data.fourthErrA)=zd+a+2*(g-3*d)+2*sc-v ∧
+  ord z (ext data.fourthErrA)=zd+a+2*(g-3*d)+2*sc-v/\
    ord z (ext data.fourthErrB)=g-d+sc+y+yd+f+v:=by
  let D₀:=ext (A.terminalD B)
  let vVal:=ext (A.terminalV B)
@@ -64,7 +64,7 @@ theorem TerminalData.fourth_error_orders (data:TerminalData A B r) (z:L):
  have right:ext data.fourthErrB=(gVal/D₀)*sVal*yVal*ydVal*F₂*vVal:=by
   simp only[TerminalData.fourthErrB,gVal,D₀,sVal,yVal,ydVal,F₂,vVal,map_mul,map_div₀]
  change ord z (ext data.fourthErrA)=ord z zdVal+ord z a+
-   2*(ord z gVal-3*ord z D₀)+2*ord z sVal-ord z vVal ∧
+   2*(ord z gVal-3*ord z D₀)+2*ord z sVal-ord z vVal/\
   ord z (ext data.fourthErrB)=ord z gVal-ord z D₀+ord z sVal+ord z yVal+
    ord z ydVal+ord z F₂+ord z vVal
  constructor

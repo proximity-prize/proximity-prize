@@ -20,7 +20,7 @@ private theorem Mn:Ndom≠0:=fun z=> by
  have h:=udu
  rw[z,natDegree_zero] at h
  omega
-private theorem u8r {D:ubN} (s:ubh D) (y:K):
+private theorem a7 {D:ubN} (s:ubh D) (y:K):
   let v:=planeValue s+planeMap (C y)
   (D.f1.map planeMap).eval (planeValue s)=planeMap (D.gj 2)*v^4+
    planeMap (D.gj 1)*v^2+planeMap (D.f1.eval (C y)):=by
@@ -35,7 +35,7 @@ theorem NativeAlphaData.TerminalData.order_one_S_order {D:ubN} {s:ubh D}
   (p2:p^2=(D.gj 2*D.gj 0).derivative)
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (j:I) (one:D.k j=1) (x:L) (ix:x=jK (BinaryIRSProfile.domain j)):
-  -2≤ ord x (ext data.S):=by
+  -2<=ord x (ext data.S):=by
  let a:=ext (planeMap (D.gj 2))
  let b:=ext (planeMap (D.gj 1))
  let Q₀:=ext (planeMap q)
@@ -44,7 +44,7 @@ theorem NativeAlphaData.TerminalData.order_one_S_order {D:ubN} {s:ubh D}
  let g:=ext (planeMap A.G)
  let G₁:=ext (planeMap (A.secondG B))
  let yf:=ext (planeMap A.Y)
- let Y₁:=ext (planeMap (alphaY (C A.eta) B.num B.den))
+ let Y₁:=ext (planeMap (k3t (C A.eta) B.num B.den))
  let f₁:=ext A.layer.next
  let f₂:=ext B.next
  let α:=ord x a
@@ -62,12 +62,12 @@ theorem NativeAlphaData.TerminalData.order_one_S_order {D:ubN} {s:ubh D}
  have γ0:ord x γ=0:=uiZ x _
  have Un:U≠0:=(_root_.map_ne_zero ext).mpr data.direction_ne
  have dn:det≠0:=(_root_.map_ne_zero ext).mpr data.det_ne
- have y1p:(alphaY (C A.eta) B.num B.den).Separable:=uic B.coprime
- have y1n:Y₁≠0:=(_root_.map_ne_zero ext).mpr (nz _ y1p.ne_zero)
- have z1:ord x Y₁≤1:=by
-  change ord x (ext (planeMap (alphaY _ _ _)))≤1
+ have ai:(k3t (C A.eta) B.num B.den).Separable:=uic B.coprime
+ have a9:Y₁≠0:=(_root_.map_ne_zero ext).mpr (nz _ ai.ne_zero)
+ have z1:ord x Y₁<=1:=by
+  change ord x (ext (planeMap (k3t _ _ _)))<=1
   rw[ucj]
-  exact_mod_cast rootMultiplicity_le_one_of_separable (y1p.map (f:=jK)) x
+  exact_mod_cast rootMultiplicity_le_one_of_separable (ai.map (f:=jK)) x
  let g:=ext (planeMap A.G)
  let yf:=ext (planeMap A.Y)
  let f₁:=ext A.layer.next
@@ -87,7 +87,7 @@ theorem NativeAlphaData.TerminalData.order_one_S_order {D:ubN} {s:ubh D}
   have h:=B.factor
   simpa only [f₁,f₂,Y₁,map_mul,map_pow] using congrArg ext h
  have f₂Ord:=congrArg (ord x) f₂R
- rw[ord_mul x (pow_ne_zero _ f₂n) y1n,ord_pow x f₂n] at f₂Ord
+ rw[ord_mul x (pow_ne_zero _ f₂n) a9,ord_pow x f₂n] at f₂Ord
  change ord x f₁=2*ord x f₂+ord x Y₁ at f₂Ord
  have ab:a*b=M*(f₁^2*yf):=by
   have aa:planeMap (D.gj 2)*planeMap (D.gj 1)=planeMap Ndom*udN D:=by
@@ -108,53 +108,53 @@ theorem NativeAlphaData.TerminalData.order_one_S_order {D:ubN} {s:ubh D}
  let J:=ext (planeMap (r+q*(C y)^2))
  let cY:=ext (planeMap (D.f1.eval (C y)))
  have Hform:H=a*V^4+b*V^2+cY:=by
-  simpa only [H,a,V,b,cY,map_add,map_mul,map_pow] using congrArg ext (u8r s y)
+  simpa only [H,a,V,b,cY,map_add,map_mul,map_pow] using congrArg ext (a7 s y)
  have hn:H≠0:=slope.symm ▸ mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero
-  (pow_ne_zero 4 γN) aN) (pow_ne_zero 3 MN)) y1n) (pow_ne_zero 4 Un)
+  (pow_ne_zero 4 γN) aN) (pow_ne_zero 3 MN)) a9) (pow_ne_zero 4 Un)
  have me:ord x M=1:=ulo x ⟨j,ix⟩
- have hOrd:=congrArg (ord x) slope
+ have a8:=congrArg (ord x) slope
  rw[ord_mul x (mul_ne_zero (mul_ne_zero (mul_ne_zero (pow_ne_zero 4 γN) aN)
-  (pow_ne_zero 3 MN)) y1n) (pow_ne_zero 4 Un),
-  ord_mul x (mul_ne_zero (mul_ne_zero (pow_ne_zero 4 γN) aN) (pow_ne_zero 3 MN)) y1n,
+  (pow_ne_zero 3 MN)) a9) (pow_ne_zero 4 Un),
+  ord_mul x (mul_ne_zero (mul_ne_zero (pow_ne_zero 4 γN) aN) (pow_ne_zero 3 MN)) a9,
   ord_mul x (mul_ne_zero (pow_ne_zero 4 γN) aN) (pow_ne_zero 3 MN),
-  ord_mul x (pow_ne_zero 4 γN) aN,ord_pow x γN,ord_pow x MN,ord_pow x Un,γ0,me] at hOrd
- norm_num at hOrd
- have hOrd':ord x H=ord x a+3+ord x Y₁+4*ord x U:=by linarith only[hOrd]
+  ord_mul x (pow_ne_zero 4 γN) aN,ord_pow x γN,ord_pow x MN,ord_pow x Un,γ0,me] at a8
+ norm_num at a8
+ have a8':ord x H=ord x a+3+ord x Y₁+4*ord x U:=by linarith only[a8]
  rw[me] at abO
- have o0: -1≤ ord x f₁:=by
+ have o0: -1<=ord x f₁:=by
   have h:=(A.u15 bn x).1
-  have lo:ucY D x≤1:=by unfold ucY;split<;>decide
-  change -ucY D x≤ ord x f₁ at h
+  have lo:ucY D x<=1:=by unfold ucY;split<;>decide
+  change -ucY D x<=ord x f₁ at h
   linarith only[h,lo]
- have poly0 (u:K[X]):0≤ ord x (ext (planeMap u)):=by rw[ucj];positivity
- have y1:ord x yf≤1:=by
-  change ord x (ext (planeMap A.Y))≤1
+ have poly0 (u:K[X]):0<=ord x (ext (planeMap u)):=by rw[ucj];positivity
+ have y1:ord x yf<=1:=by
+  change ord x (ext (planeMap A.Y))<=1
   rw[ucj]
   exact_mod_cast rootMultiplicity_le_one_of_separable (yp.map (f:=jK)) x
- have c1:cY=0∨1≤ ord x cY:=by
+ have c1:cY=0\/1<=ord x cY:=by
   by_cases z:D.f1.eval (C y)=0
   ·left
    simp only[cY,z,map_zero]
   ·right
    have h:=(le_rootMultiplicity_iff z).mpr (uqS j)
-   change 2*D.k j-1≤(D.f1.eval (C y)).rootMultiplicity (BinaryIRSProfile.domain j) at h
+   change 2*D.k j-1<=(D.f1.eval (C y)).rootMultiplicity (BinaryIRSProfile.domain j) at h
    rw[one] at h
    unfold cY
    rw[ix,ucj,←eq_rootMultiplicity_map (jK).injective]
    norm_num at h
    exact_mod_cast h
- obtain ⟨pd,qd,rd⟩:=uBGE p q r (C y) p2 q2 r2
- change rationalDerivative (a*cY)=P^2 at pd
- change rationalDerivative (a*b)=Q₀^2 at qd
- change rationalDerivative (b*cY)=J^2 at rd
- have dEq:M^2*det=P^2+Q₀*J:=uAGq p q r (C y)
- have lower:=uDh9 x aN bN Q₀n MN dn hn Hform dEq me
+ obtain ⟨pd,qd,rd⟩:=kTP p q r (C y) p2 q2 r2
+ change xmE (a*cY)=P^2 at pd
+ change xmE (a*b)=Q₀^2 at qd
+ change xmE (b*cY)=J^2 at rd
+ have dEq:M^2*det=P^2+Q₀*J:=kTJ p q r (C y)
+ have lower:=kTR x aN bN Q₀n MN dn hn Hform dEq me
   (poly0 _) (poly0 _) c1 pd qd rd
-  (uDLs s 2 1 q q2 (C y) x)
-  (uAVf s j one p q r p2 q2 r2 x ix)
+  (kTS s 2 1 q q2 (C y) x)
+  (kTL s j one p q r p2 q2 r2 x ix)
   (ord x f₁) (ord x g) (ord x yf) (ord x Y₁) (ord x f₂)
-  o0 (poly0 _) (poly0 _) y1 z1 f₂Ord (by linarith only[abO]) qOrd hOrd'
- change -2≤ ord x (ext ((udG p q r)*data.direction))
+  o0 (poly0 _) (poly0 _) y1 z1 f₂Ord (by linarith only[abO]) qOrd a8'
+ change -2<=ord x (ext ((udG p q r)*data.direction))
  rwa [map_mul,ord_mul x dn Un]
 theorem NativeAlphaData.TerminalData.order_three_S_order {D:ubN} {s:ubh D}
   {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
@@ -163,11 +163,11 @@ theorem NativeAlphaData.TerminalData.order_three_S_order {D:ubN} {s:ubh D}
   (p2:p^2=(D.gj 2*D.gj 0).derivative)
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (j:I) (three:D.k j=3)
-  (primitive:D.f0.map (evalRingHom (BinaryIRSProfile.domain j))≠0 ∨
+  (primitive:D.f0.map (evalRingHom (BinaryIRSProfile.domain j))≠0\/
    D.f1.map (evalRingHom (BinaryIRSProfile.domain j))≠0)
   (x:L) (ix:x=jK (BinaryIRSProfile.domain j)):
-  4≤ ord x (ext data.S):=by
- let Y₁:=alphaY (C A.eta) B.num B.den
+  4<=ord x (ext data.S):=by
+ let Y₁:=k3t (C A.eta) B.num B.den
  let gamma:=ext (planeMap (C A.gamma))
  let a:=ext (planeMap (D.gj 2))
  let M:=ext (planeMap Ndom)
@@ -184,7 +184,7 @@ theorem NativeAlphaData.TerminalData.order_three_S_order {D:ubN} {s:ubh D}
   rw[ix,ucj,←eq_rootMultiplicity_map (jK).injective]
   exact_mod_cast (u2c j three primitive).2.2.2
  have ga:ord x gamma=0:=uiZ x _
- have y1:ord x source≤1:=by
+ have y1:ord x source<=1:=by
   unfold source
   rw[ucj]
   exact_mod_cast rootMultiplicity_le_one_of_separable ((uic B.coprime).map (f:=jK)) x
@@ -199,12 +199,12 @@ theorem NativeAlphaData.TerminalData.order_three_S_order {D:ubN} {s:ubh D}
   ord_pow x sn,me,a1,ga] at v
  change ord x (ext (planeMap D.ResY))=0+11+1+ord x source+4*ord x S at v
  simp only[zero_add,show (11:ℤ)+1=12 by decide] at v
- have lb:29≤ ord x (ext (planeMap D.ResY)):=by
+ have lb:29<=ord x (ext (planeMap D.ResY)):=by
   have h:=(le_rootMultiplicity_iff D.ResY_ne_zero).mpr (D.uAkS j)
   rw[three] at h
   rw[ix,ucj,←eq_rootMultiplicity_map (jK).injective]
   exact_mod_cast h
- change 4≤ ord x S
- have scalar (sv z rv:ℤ) (e:rv=12+z+4*sv) (lower:29≤ rv) (hi:z≤1):4≤ sv:=by
+ change 4<=ord x S
+ have scalar (sv z rv:ℤ) (e:rv=12+z+4*sv) (lower:29<=rv) (hi:z<=1):4<=sv:=by
   omega
  exact scalar _ _ _ v lb y1

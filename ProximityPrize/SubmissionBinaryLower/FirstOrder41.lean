@@ -9,7 +9,7 @@ set_option maxHeartbeats 2000000
 set_option maxRecDepth 6600
 local notation "K" => BinaryIRSProfile.Field
 local notation "E" => FractionRing K[X]
-local notation (priority := high) "X" => Polynomial.X
+local notation (priority:=high) "X" => Polynomial.X
 attribute [local irreducible] Ndom
 private theorem nz (p:K[X]) (pn:p≠0):planeMap p≠0:=
  fun z=> pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
@@ -17,32 +17,32 @@ private theorem Mn:planeMap Ndom≠0:=nz _ (fun z=> by
  have h:=udu
  rw[z,natDegree_zero] at h
  omega)
-theorem u5M (v:E) (on:rationalOdd v≠0):
-  2*spatialDegree (rationalOdd v)+1≤ spatialDegree v:=by
+theorem u5M (v:E) (on:xvp v≠0):
+  2*xdc (xvp v)+1<=xdc v:=by
  have c:=ujh v (pow_ne_zero 2 on)
- change spatialDegree ((rationalOdd v)^2)≤_ at c
+ change xdc ((xvp v)^2)<=_ at c
  rw[udA on] at c
  omega
-private theorem uCBK (v:E) (on:rationalOdd v≠0) (en:rationalEven v≠0)
-  (vn:v≠0):2*spatialDegree (rationalEven v)≤ spatialDegree v:=by
+private theorem a7 (v:E) (on:xvp v≠0) (en:xvu v≠0)
+  (vn:v≠0):2*xdc (xvu v)<=xdc v:=by
  let X₀:=planeMap (X:K[X])
  have Xn:X₀≠0:=nz _ X_ne_zero
- have xc:spatialDegree X₀=1:=by dsimp only[X₀];rw[spatialDegree_algebraMap,natDegree_X];rfl
- have e:(rationalEven v)^2=v+X₀*(rationalOdd v)^2:=by
-  have h:v=(rationalEven v)^2+X₀*(rationalOdd v)^2:=utC v
-  linear_combination -h-(X₀*(rationalOdd v)^2)*CharTwo.two_eq_zero (R:=E)
+ have xc:xdc X₀=1:=by dsimp only[X₀];rw[spatialDegree_algebraMap,natDegree_X];rfl
+ have e:(xvu v)^2=v+X₀*(xvp v)^2:=by
+  have h:v=(xvu v)^2+X₀*(xvp v)^2:=utC v
+  linear_combination -h-(X₀*(xvp v)^2)*CharTwo.two_eq_zero (R:=E)
  have cap:=u5M v on
  have f:=ukm (e ▸ pow_ne_zero 2 en)
  rw[←e,udA en,uc8 Xn (pow_ne_zero _ on),xc,udA on] at f
- change 2*spatialDegree (rationalEven v)≤ max (spatialDegree v) (1+2*spatialDegree (rationalOdd v)) at f
- have q:1+2*spatialDegree (rationalOdd v)≤ spatialDegree v:=by omega
+ change 2*xdc (xvu v)<=max (xdc v) (1+2*xdc (xvp v)) at f
+ have q:1+2*xdc (xvp v)<=xdc v:=by omega
  rw[max_eq_left q] at f
  exact f
 namespace NativeAlphaData
 variable {D:ubN} {s:ubh D} {p q:K[X]} {R T:E}
 theorem uAeb (A:NativeAlphaData s p q R T) (bn:D.gj 1≠0) (Pn:A.P≠0):
-  2*spatialDegree A.P≤((D.gj 2).natDegree:ℤ)+((D.gj 1).natDegree:ℤ)-2097152-
-   spatialDegree A.layer.next-1:=by
+  2*xdc A.P<=((D.gj 2).natDegree:ℤ)+((D.gj 1).natDegree:ℤ)-2097152-
+   xdc A.layer.next-1:=by
  have fN:udN D≠0:=div_ne_zero (nz _ (mul_ne_zero D.ucc bn)) Mn
  have mult:A.layer.next*planeMap A.Y=udN D/A.layer.next:=by
   have qq:udN D=A.layer.next^2*planeMap A.Y:=A.layer.factor
@@ -50,13 +50,13 @@ theorem uAeb (A:NativeAlphaData s p q R T) (bn:D.gj 1≠0) (Pn:A.P≠0):
   calc
    _=A.layer.next^2*planeMap A.Y:=by ring
    _=_:=qq.symm
- change rationalOdd (A.layer.next*planeMap A.Y)≠0 at Pn
+ change xvp (A.layer.next*planeMap A.Y)≠0 at Pn
  have d:=u5M _ Pn
- have dEq:spatialDegree (A.layer.next*planeMap A.Y)=
-   spatialDegree (udN D)-spatialDegree A.layer.next:=by
+ have dEq:xdc (A.layer.next*planeMap A.Y)=
+   xdc (udN D)-xdc A.layer.next:=by
   rw[mult,ufz fN A.layer.next_ne]
  rw[dEq] at d
- have fdeg:spatialDegree (udN D)=
+ have fdeg:xdc (udN D)=
    ((D.gj 2).natDegree:ℤ)+(D.gj 1).natDegree-2097152:=by
   unfold udN
   rw[ufz (nz _ (mul_ne_zero D.ucc bn)) Mn,spatialDegree_algebraMap,
@@ -64,46 +64,46 @@ theorem uAeb (A:NativeAlphaData s p q R T) (bn:D.gj 1≠0) (Pn:A.P≠0):
   push_cast
   ring
  rw[fdeg] at d
- change 2*spatialDegree (rationalOdd (A.layer.next*planeMap A.Y))≤_
+ change 2*xdc (xvp (A.layer.next*planeMap A.Y))<=_
  omega
 theorem uBlw (A:NativeAlphaData s p q R T) (Cn:A.discriminant≠0):
-  4*spatialDegree A.discriminant≤ spatialDegree A.layer.next+
-   2*spatialDegree (rationalOdd A.layer.next):=by
+  4*xdc A.discriminant<=xdc A.layer.next+
+   2*xdc (xvp A.layer.next):=by
  let f:=A.layer.next
- let U:=rationalOdd f
- let H:=rationalEven f
+ let U:=xvp f
+ let H:=xvu f
  let η:=planeMap (C A.eta)
  let v:=H+η*planeMap (X:K[X])*U
- have di:A.discriminant=rationalOdd (v*U):=rfl
+ have di:A.discriminant=xvp (v*U):=rfl
  have Un:U≠0:=A.nextOdd_ne
- let d:=rationalDerivative (H*U)
+ let d:=xmE (H*U)
  let h:=η*U^2
  have same:A.discriminant^2=d+h:=by
   rw[di]
-  change rationalDerivative (v*U)=_
+  change xmE (v*U)=_
   have e:v*U=H*U+(η*planeMap (X:K[X]))*U^2:=by unfold v;ring
-  have ηd:rationalDerivative η=0:=by dsimp only[η];rw[ufU,derivative_C,map_zero]
-  have ηX:rationalDerivative (η*planeMap (X:K[X]))=η:=by
+  have ηd:xmE η=0:=by dsimp only[η];rw[ufU,derivative_C,map_zero]
+  have ηX:xmE (η*planeMap (X:K[X]))=η:=by
    rw[ugO,ηd,ufU,derivative_X,map_one,zero_mul,mul_one,zero_add]
   rw[e,ufR,ugO _ (U^2),uhJ,ηX,mul_zero,add_zero]
  have both:d+h≠0:=same ▸ pow_ne_zero 2 Cn
- have capU:2*spatialDegree U+1≤ spatialDegree f:=u5M _ Un
- have capD (dn:d≠0):2*spatialDegree d≤ spatialDegree f+2*spatialDegree U:=by
+ have capU:2*xdc U+1<=xdc f:=u5M _ Un
+ have capD (dn:d≠0):2*xdc d<=xdc f+2*xdc U:=by
   have Hn:H≠0:=fun z=> dn (by unfold d;rw[z,zero_mul,umm])
   have c:=ujh (H*U) dn
   rw[uc8 Hn Un] at c
-  have e:=uCBK f Un Hn A.layer.next_ne
-  change spatialDegree d≤ spatialDegree H+spatialDegree U-1 at c
-  change 2*spatialDegree H≤ spatialDegree f at e
+  have e:=a7 f Un Hn A.layer.next_ne
+  change xdc d<=xdc H+xdc U-1 at c
+  change 2*xdc H<=xdc f at e
   linarith only[c,e]
- have capH (hn:h≠0):2*spatialDegree h≤ spatialDegree f+2*spatialDegree U:=by
+ have capH (hn:h≠0):2*xdc h<=xdc f+2*xdc U:=by
   have en:=left_ne_zero_of_mul hn
   unfold h
   rw[uc8 en (pow_ne_zero _ Un),udA Un]
   dsimp only[η]
   rw[spatialDegree_algebraMap,natDegree_C,Nat.cast_zero,zero_add]
   omega
- have compare:2*spatialDegree (d+h)≤ spatialDegree f+2*spatialDegree U:=by
+ have compare:2*xdc (d+h)<=xdc f+2*xdc U:=by
   by_cases d0:d=0
   ·rw[d0,zero_add]
    exact capH (fun z=> both (by rw[d0,z,zero_add]))
@@ -117,29 +117,29 @@ theorem uBlw (A:NativeAlphaData s p q R T) (Cn:A.discriminant≠0):
   ·have e:=capH h0
    omega
  rw[←same,udA Cn] at compare
- change 4*spatialDegree A.discriminant≤ spatialDegree f+2*spatialDegree U
+ change 4*xdc A.discriminant<=xdc f+2*xdc U
  omega
 theorem uAec (A:NativeAlphaData s p q R T)
   (bn:D.gj 1≠0) (qn:q≠0) (Pn:A.P≠0) (Rn:R≠0)
   (p2:p^2=(D.gj 2*D.gj 0).derivative) (q2:q^2=(D.gj 2*D.gj 1).derivative)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<522963)
-  (On:rationalOdd (udN D)≠0):
-  let dp:=spatialDegree A.P
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<525067)
+  (On:xvp (udN D)≠0):
+  let dp:=xdc A.P
   let dy:ℤ:=A.layer.den.natDegree
   let t:ℤ:=(D.W_F:ℤ)-5242874
   let h:ℤ:=((D.gj 1).natDegree:ℤ)-2097152
-  let φ:=spatialDegree (rationalOdd (udN D))
-  let ε:=max 0 (spatialDegree (planeValue s)-wY)
-  2*(dp+spatialDegree R)≤2*dy+t-4 ∨
-   4*(dp+spatialDegree R)≤4*dy+2*(h+t-φ)-ε-7:=by
+  let φ:=xdc (xvp (udN D))
+  let ε:=max 0 (xdc (planeValue s)-wY)
+  2*(dp+xdc R)<=2*dy+t-4\/
+   4*(dp+xdc R)<=4*dy+2*(h+t-φ)-ε-7:=by
  let b:=planeMap (D.gj 1)
  let v:=planeValue s
  let v0:=planeMap p/planeMap q
  let P:=A.P
  let G:=planeMap A.G
  let γ:=planeMap (C A.gamma)
- let left:=rationalOdd (b*v)
- let right:=rationalOdd (b*v0)
+ let left:=xvp (b*v)
+ let right:=xvp (b*v0)
  let term:=γ*planeMap Ndom*R/G*P
  have eq:left=right+term:=(A.uAHD qn).1
  have sum:term=left+right:=by
@@ -152,7 +152,7 @@ theorem uAec (A:NativeAlphaData s p q R T)
   exact nz _ qn (by rw[e,z,zero_pow (by decide:(2:ℕ)≠0),mul_zero])
  have termN:term≠0:=mul_ne_zero (div_ne_zero (mul_ne_zero (mul_ne_zero γn Mn) Rn) Gn) Pn
  have gd:=A.G_degree bn qn q2 width
- have td:spatialDegree term=(1572864:ℤ)-(A.layer.den.natDegree:ℤ)+spatialDegree R+spatialDegree P:=by
+ have td:xdc term=(1572864:ℤ)-(A.layer.den.natDegree:ℤ)+xdc R+xdc P:=by
   unfold term
   rw[uc8 (div_ne_zero (mul_ne_zero (mul_ne_zero γn Mn) Rn) Gn) Pn,
    ufz (mul_ne_zero (mul_ne_zero γn Mn) Rn) Gn,
@@ -162,16 +162,16 @@ theorem uAec (A:NativeAlphaData s p q R T)
   push_cast
   ring
  have leftB (ln:left≠0):
-   2*spatialDegree left≤(D.W_F:ℤ)-2*wY:=by
+   2*xdc left<=(D.W_F:ℤ)-2*wY:=by
   have ld:left^2=planeMap ((D.Pj 1).comp (X^2)):=us8 s 1
-  have h:=congrArg spatialDegree ld
+  have h:=congrArg xdc ld
   rw[udA ln,spatialDegree_algebraMap,ujX] at h
   have f:=D.ulA 1
-  change 2*(D.Pj 1).natDegree≤ D.W_F-2*wY at f
-  have wf:5*wY≤ D.W_F+1:=D.hWF_lo
+  change 2*(D.Pj 1).natDegree<=D.W_F-2*wY at f
+  have wf:5*wY<=D.W_F+1:=D.hWF_lo
   omega
  have rightB (rn:right≠0):
-   2*spatialDegree right≤((D.gj 1).natDegree:ℤ)+p.natDegree-q.natDegree-1:=by
+   2*xdc right<=((D.gj 1).natDegree:ℤ)+p.natDegree-q.natDegree-1:=by
   have pN:p≠0:=fun z=> rn (by
    unfold right v0
    rw[z,map_zero,zero_div,mul_zero]
@@ -180,10 +180,10 @@ theorem uAec (A:NativeAlphaData s p q R T)
   unfold v0 at d
   rw[uc8 (nz _ bn) (div_ne_zero (nz _ pN) (nz _ qn)),
    ufz (nz _ pN) (nz _ qn),spatialDegree_algebraMap,spatialDegree_algebraMap,spatialDegree_algebraMap] at d
-  change 2*spatialDegree right+1≤((D.gj 1).natDegree:ℤ)+(p.natDegree-q.natDegree:ℤ) at d
+  change 2*xdc right+1<=((D.gj 1).natDegree:ℤ)+(p.natDegree-q.natDegree:ℤ) at d
   omega
- have plane:(left≠0∧spatialDegree term≤ spatialDegree left) ∨
-   (right≠0∧spatialDegree term≤ spatialDegree right):=by
+ have plane:(left≠0/\xdc term<=xdc left)\/
+   (right≠0/\xdc term<=xdc right):=by
   by_cases lz:left=0
   ·have rn:right≠0:=fun z=> termN (by rw[sum,lz,z,zero_add])
    right
@@ -199,7 +199,7 @@ theorem uAec (A:NativeAlphaData s p q R T)
  rcases plane with ⟨ln,h⟩|⟨rn,h⟩
  ·left
   have k:=leftB ln
-  change 2*(spatialDegree P+spatialDegree R)≤2*(A.layer.den.natDegree:ℤ)+((D.W_F:ℤ)-5242874)-4
+  change 2*(xdc P+xdc R)<=2*(A.layer.den.natDegree:ℤ)+((D.W_F:ℤ)-5242874)-4
   omega
  ·right
   have pN:p≠0:=fun z=> rn (by
@@ -207,12 +207,12 @@ theorem uAec (A:NativeAlphaData s p q R T)
    rw[z,map_zero,zero_div,mul_zero]
    exact uwc umm)
   have pc:=u2V s 2 0 p pN p2
-  change 2*(p.natDegree:ℤ)+max 0 (spatialDegree v-wY)≤2*(D.W_F:ℤ)+1-2*(2:ℤ)*wY-2*(0:ℤ)*wY-2*wY at pc
+  change 2*(p.natDegree:ℤ)+max 0 (xdc v-wY)<=2*(D.W_F:ℤ)+1-2*(2:ℤ)*wY-2*(0:ℤ)*wY-2*wY at pc
   have qd:=utm bn q qn q2 width On
   have rb:=rightB rn
-  change 4*(spatialDegree P+spatialDegree R)≤4*(A.layer.den.natDegree:ℤ)+
+  change 4*(xdc P+xdc R)<=4*(A.layer.den.natDegree:ℤ)+
    2*((((D.gj 1).natDegree:ℤ)-2097152)+((D.W_F:ℤ)-5242874)-
-     spatialDegree (rationalOdd (udN D)))-max 0 (spatialDegree v-wY)-7
+     xdc (xvp (udN D)))-max 0 (xdc v-wY)-7
   omega
 end NativeAlphaData
 end ProximityPrize.SubmissionBinaryLower.ubQ
@@ -237,23 +237,23 @@ theorem uAu6 (A:NativeAlphaData s p q R T):
   rw[pow_two,derivative_mul,mul_comm (derivative p) p]
   exact CharTwo.add_self_eq_zero _
  have der:A.Y.derivative=A.layer.den^4:=by
-  change (alphaY (C A.eta) A.layer.num A.layer.den).derivative=_
-  simp only[alphaY,derivative_add,derivative_mul,der₄,derivative_X,der₂,mul_zero,zero_mul,add_zero,zero_add,mul_one]
+  change (k3t (C A.eta) A.layer.num A.layer.den).derivative=_
+  simp only[k3t,derivative_add,derivative_mul,der₄,derivative_X,der₂,mul_zero,zero_mul,add_zero,zero_add,mul_one]
  have loc:planeMap Ndom*(planeMap A.layer.den)^4=
    (planeMap (C A.gamma))^4*planeMap A.Y+(planeMap A.G)^4:=by
   have h:Ndom*A.layer.den^4=(C A.gamma)^4*A.Y+A.G^4:=A.layer.locator
   simpa only [map_mul,map_add,map_pow] using congrArg planeMap h
- change planeMap Ndom*rationalDerivative (A.layer.next*planeMap A.Y)+
-  planeMap A.Y*rationalDerivative (planeMap Ndom*A.layer.next)=_
+ change planeMap Ndom*xmE (A.layer.next*planeMap A.Y)+
+  planeMap A.Y*xmE (planeMap Ndom*A.layer.next)=_
  rw[ugO,ugO,ufU,
    ufU,der,ue4.1,←A.gamma_eq,C_pow,map_pow,map_pow]
- linear_combination A.layer.next*loc+(planeMap Ndom*planeMap A.Y*rationalDerivative A.layer.next+
+ linear_combination A.layer.next*loc+(planeMap Ndom*planeMap A.Y*xmE A.layer.next+
   A.layer.next*planeMap A.Y*(planeMap (C A.gamma))^4)*CharTwo.two_eq_zero (R:=E)
 theorem uCDl (A:NativeAlphaData s p q R T) (x:L)
   (fn:ext A.layer.next≠0) (gn:ext (planeMap A.G)≠0)
   (mn:ext (planeMap Ndom)≠0) (yn:ext (planeMap A.Y)≠0)
   (pn:ext A.P≠0) (qn:ext A.Q≠0):
-  min (ord x (ext A.P)) (ord x (ext A.Q)) ≤
+  min (ord x (ext A.P)) (ord x (ext A.Q))<=
    ord x (ext A.layer.next)/2+2*ord x (ext (planeMap A.G)):=by
  have hi:=congrArg ext A.uAu6
  simp only[map_add,map_mul,map_pow] at hi
@@ -261,6 +261,6 @@ theorem uCDl (A:NativeAlphaData s p q R T) (x:L)
   (hi.symm ▸ mul_ne_zero fn (pow_ne_zero _ gn))
  rw[hi,ord_mul _ fn (pow_ne_zero _ gn),ord_mul _ mn (pow_ne_zero _ pn),ord_mul _ yn (pow_ne_zero _ qn),
    ord_pow _ gn,ord_pow _ pn,ord_pow _ qn] at low
- have m:0≤ord x (ext (planeMap Ndom)):=by rw[ucj];positivity
- have y:0≤ord x (ext (planeMap A.Y)):=by rw[ucj];positivity
+ have m:0<=ord x (ext (planeMap Ndom)):=by rw[ucj];positivity
+ have y:0<=ord x (ext (planeMap A.Y)):=by rw[ucj];positivity
  omega

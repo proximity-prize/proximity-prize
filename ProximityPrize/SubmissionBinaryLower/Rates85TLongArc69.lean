@@ -12,152 +12,427 @@ namespace ProximityPrize.SubmissionBinaryLower.uAoc
 noncomputable section
 set_option maxHeartbeats 70000000
 set_option maxRecDepth 8000
-def AfY:FQ.R:=.lt (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul (1261226765088) (.sub xv0 xv1)) (.mul (1261226765088) xv1)) (.mul (-1186755644160) xv2)) (.mul (415232635932) xv3)) (.mul (567549738372) (.sub xv4 xv5))) (.mul (-982782374304) xv6)) (.mul (-260005554148) (.sub xv7 xv5))) (.mul (69611097696) (.sub (.add (.sub xv8 xv9) (.mul (2) xv10)) (.mul (2) xv5)))) (.mul (10368723011) xv11)) (.mul (-286442990784) xv12)) (.mul (39413336409) xv13)) (.mul (21464940858) xv14)) xk0
-def AfZ:FQ.R:=.le (.mul (-3) (.k 16)) xv14
-def Af0:FQ.R:=.le (.mul (-6) (.k 16)) xv14
-def Agd:FQ.R:=.le (.mul (4) (.k 16)) xv13
-def Agj:FQ.R:=.lt (.add (.add (.add (.add (.add (.add (.add (.add (.add (.add (.mul (1261226765088) (.sub xv0 xv1)) (.mul (1261226765088) xv1)) (.mul (-1186755644160) xv2)) (.mul (415232635932) xv3)) (.mul (567549738372) (.sub xv4 xv5))) (.mul (-982782374304) xv6)) (.mul (-260005554148) (.sub xv7 xv5))) (.mul (69611097696) (.sub (.add (.sub xv8 xv9) (.mul (2) xv10)) (.mul (2) xv5)))) (.mul (10368723011) xv11)) (.mul (39413336409) xv12)) (.mul (21464940858) xv13)) xk0
-def Agk:FQ.R:=.le (.neg (.k 16)) xv12
-def Agl:FQ.R:=.le (.add (.mul (-6) (.k 16)) (.mul (1) (.mul (4) (.add (.sub xv3 xv4) xv7)))) xv14
-def Agm:FQ.R:=.le (.mul (4) (.sub (.sub (.add xv8 (.mul (2) xv12)) xv7) xv4)) xv15
-def Agn:FQ.R:=.le (.mul (2) (.k 16)) xv13
-def Ago:FQ.R:=.le (.mul (0) (.k 16)) xv14
-def Agr:FQ.R:=.le (.sub xv15 (.k 16)) xv13
-def Ags:FQ.R:=.le (.mul (6) (.k 16)) xv14
-def Agt:FQ.R:=.le xv15 (.sub (.mul (4) xv12) (.k 16))
-def Agu:FQ.R:=.le (.add (.mul (-2) (.k 16)) (.mul (2) xv15)) xv14
-def Agv:FQ.R:=.le (.mul (-2) (.k 16)) xv14
-def Aii:Int:=675238190080
-def Aij:Int:=118240009227
-def Aik:Int:=64394822574
-def Ail:Int:=417666586176
-def Aim:Int:=208833293088
-def Aio:Int:=10368723011
-def Aip:Int:=69611097696
-def Aiq:Int:=139222195392
-def Air:Int:=31106169033
-def Ais:Int:=39413336409
-def Ait:Int:=21464940858
-def Aiv:Int:=1658020564384
-def AiD:Int:=1340299138848
-def AiI:Int:=2948347122912
-def AiU:Int:=4974061693152
-def AiW:Int:=104778472364
-def Ai1:Int:=168321988832
-def Ai6:Int:=982782374304
-def Ajf:Int:=504965966496
-def Ajg:Int:=1597870742752
-def Ajh:Int:=798935371376
-def Aji:Int:=348055488480
-def Ajj:Int:=-1597870742752
-def Ajk:Int:=367694005856
-def AjN:Int:=2088332930880
-def AjO:Int:=1044166465440
-def AjP:Int:=321974112870
-def AjQ:Int:=446766379616
-def AjR:Int:=197066682045
-def AjS:Int:=2233831898080
-def AjT:Int:=107324704290
-def AjU:Int:=696110976960
-def AjV:Int:=311424476949
-def Akk:Int:=307544184224
-def Akl:Int:=591200046135
-def Akm:Int:=2936522054368
-def Akn:Int:=3952002284096
-def Ako:Int:=841609944160
-def Akp:Int:=354348205664
-def Akq:Int:=-31106169033
-def Akr:Int:=859314172160
-def Aks:Int:=1186755644160
-def Akt:Int:=309969487277
-def AkI:Int:=14741735614560
-def AkJ:Int:=3996216396864
-def AkK:Int:=155530845165
-def AkL:Int:=1198403057064
-def AkM:Int:=1594716984064
-def AkN:Int:=-51843615055
-def Ale:Int:=278444390784
-def Alf:Int:=4913911871520
-def Alg:Int:=1332072132288
-def Alh:Int:=-1815370146639
-def AlH:Int:=-103808158983
-def AlI:Int:=2112313930688
-def AlJ:Int:=26194618091
-def AlK:Int:=5290579594752
-def AlL:Int:=859328972352
-def AlM:Int:=286442990784
-def AlN:Int:=160094982272
-def AlO:Int:=1757965725024
-def AlP:Int:=829010282192
-def AlQ:Int:=2125659730880
-def AlR:Int:=-3071815325056
-def AmI:Int:=163720736000
-def AmJ:Int:=103808158983
-def AmK:Int:=929908461831
-def AmL:Int:=3719633847324
-def AmM:Int:=1261226765088
-def AmN:Int:=159895814181
-def AmO:Int:=51843615055
-def AmP:Int:=698304036736
-def AmQ:Int:=1945926231232
-def AmR:Int:=-4793612228256
-def AmS:Int:=2025714570240
-def AmT:Int:=-311424476949
-def AmU:Int:=223383189808
-def AmV:Int:=84160994416
-def AnL:Int:=769647939433
-def AnM:Int:=514443187936
-def AnN:Int:=2336412513152
-def AnO:Int:=1969746113181
-def AnP:Int:=2279660420416
-def AnQ:Int:=1018433655328
-def AnR:Int:=276074267773
-def AnS:Int:=1936464955168
-def AnT:Int:=1350476380160
-def AnU:Int:=843560178912
-def AnV:Int:=128789645148
-def AnW:Int:=1022059409056
-def AnX:Int:=2119336840720
-def AnY:Int:=1296649448688
-def AnZ:Int:=1573979538042
-@[reducible] def ApN:List FQ.C:=[⟨[An,AV,Av,Bc,V6,SE,.le (.sub (.mul (4) xv5) (.mul (2) (.add xv6 xv1))) xv7,.le xv7 (.mul (3) (.k 16)),De],[16,8,2,2,4,-2,1,1,6]⟩]
-theorem ApO:FQ.allOk 8 ApN=true:=by decide +kernel
-@[reducible] def ApR:List FQ.C:=[⟨[Agj,Aq,An,Av,Ay,A2,Al,Iv,Ak,Aa,Ar,As],[1,Aio,Ale,AmI,Aiq,Aiq,Akk,Aip,Aii,-415232635932,Ais,Ait]⟩,⟨[Agj,Aq,Agk,An,Av,Ay,A2,Al,Iv,Ak,QX,WN],[1,Aio,Ais,Ale,AmI,Aiq,Aiq,Akk,Aip,Aii,AlH,Ait]⟩,⟨[Agj,Aq,Agk,An,Av,Ay,A2,Al,Iv,Ak,Q7,W5],[1,Aio,Ais,Ale,AmI,Aiq,Aiq,Akk,Aip,Aii,AlH,Ait]⟩,⟨[Agj,Aq,Agk,An,Av,Ay,A2,Al,Iv,Ak,YK,W5],[1,Aio,Ais,Ale,AmI,Aiq,Aiq,Akk,Aip,Aii,AmJ,Ait]⟩,⟨[Agj,Aq,Agk,An,Ao,Af,A2,FS,AM,KI,Ae,GJ,Zt,WE,XJ],[3,Air,Aij,3033700408684,544597533116,544597533116,Ail,106142116356,186539617428,Aim,1275734683660,102691176732,7509193966,Aik,1672612439252]⟩,⟨[Agj,Aq,Agk,AP,An,A2,AM,Iv,Ae,A0,Am,Zt,Xq],[1,Aio,Ais,809859132640,451367632448,Aiq,Ai1,Aip,172923241664,506916201248,Akk,141887434593,Ait]⟩,⟨[Agj,Aq,Agk,AP,An,A2,AM,Iv,Ae,A0,Am,Zg,UW],[1,Aio,Ais,809859132640,451367632448,Aiq,Ai1,Aip,172923241664,506916201248,Akk,120422493735,Ait]⟩]
-theorem ApS:FQ.allOk 14 ApR=true:=by decide +kernel
-@[reducible] def ApT:List FQ.C:=[⟨[AfY,Aq,AP,An,AA,A2,Iv,V3,S1,Rd,As,AfZ,AK,A5,TE],[1,Aio,Ai6,AmM,153772092112,AmU,Aip,21101193440,-153772092112,103444411565,Ais,Ait,Aks,AmV,AlP]⟩,⟨[AfY,Aq,AP,Ag,A2,KI,Th,S1,Sw,Rd,As,AfZ,AK,A5,JC],[3,Air,108888132448,713799259584,670149569424,Aim,1499159851616,3366013709088,AkM,AmT,Aij,Aik,2846467672896,252482983248,AiD]⟩,⟨[AfY,Aq,Aaf,AP,An,AA,A2,Iv,V3,S1,Rf,Af0,AK,A5,TM],[1,Aio,Ais,Ai6,AmM,153772092112,AmU,Aip,21101193440,-153772092112,103444411565,Ait,Aks,AmV,AlP]⟩,⟨[AfY,Aq,Aaf,AP,Ag,A2,KI,Th,S1,Sw,Z6,Af0,AK,A5,JC],[3,Air,Aij,108888132448,713799259584,670149569424,Aim,1499159851616,3366013709088,AkM,AjV,Aik,2846467672896,252482983248,AiD]⟩,⟨[AfY,Aaf,AP,An,Ag,A3,Ao,Af,A2,Ai,Iv,Abd,V3,Agl,GI],[1,Ais,Ai6,426149092532,321850492464,152800817932,174145790716,174145790716,Aiq,Ai1,Aip,Aio,687305682107,Ait,481689974940]⟩,⟨[AfY,Aaf,AP,An,Av,AA,Ao,Af,A2,FS,Iv,Abd,V3,AG,Agl,U5],[15,Akl,AkI,AkJ,Akm,Akn,AiU,AiU,AjN,Ako,AjO,AkK,5446110439917,607934348961,AjP,4793612228256]⟩,⟨[AfY,Aaf,AP,An,Ao,Af,A2,Ai,Iv,Abd,Ah,GW,TK,QX,Af0],[3,Aij,2533047389143,AlI,Aii,Aii,Ail,Ajf,Aim,Air,Akp,828222803319,AnL,AlJ,Aik]⟩,⟨[AfY,Aaf,AP,An,Ag,Ao,Af,A2,Ai,Iv,GW,QX,Yk,Sv,Af0],[3,Aij,AiI,AlI,Akp,Aii,Aii,Ail,Ajf,Aim,Ajg,AlJ,AnL,Akq,Aik]⟩,⟨[AfY,Aaf,AP,An,Ag,Ao,Af,A2,Ai,Iv,GW,QX,Sy,Yx,Af0],[3,Aij,AiI,AlI,Akp,Aii,Aii,Ail,Ajf,Aim,Ajg,AlJ,-759279216422,Aio,Aik]⟩,⟨[AfY,Aaf,AP,An,Ag,Ao,Af,A2,Ai,Iv,QX,ZD,ZC,GI,Af0],[3,Aij,AiI,AnM,Akp,Aii,Aii,Ail,Ajf,Aim,AlJ,AnN,Air,Ajg,Aik]⟩,⟨[AfY,Aaf,AP,An,Av,AA,Ao,Af,A2,FS,Iv,QX,ZD,ZC,U5,Af0],[15,Akl,AkI,AkJ,Akm,Akn,AiU,AiU,AjN,Ako,AjO,AmK,AlK,AkK,4793612228256,AjP]⟩,⟨[AfY,AP,An,Ao,Af,A2,Ai,Iv,Abd,Ah,GW,TK,Q7,As,Af0],[3,2533047389143,AlI,Aii,Aii,Ail,Ajf,Aim,Air,Akp,828222803319,AnL,AlJ,Aij,Aik]⟩,⟨[AfY,Aaf,AP,An,A2,Ai,Iv,Abd,Ah,GW,TK,AT,YK,Af0],[1,Ais,AnO,AnP,Aiq,Ai1,Aip,Aio,AnQ,AnR,31469916451,Aii,AmJ,Ait]⟩,⟨[AfY,Aaf,AP,An,A2,Ai,Iv,Abd,Ah,GW,TK,AT,ZT,Af0],[1,Ais,AnO,AnP,Aiq,Ai1,Aip,Aio,AnQ,AnR,31469916451,Aii,AmJ,Ait]⟩,⟨[AfY,Aaf,AP,An,A2,Ai,Iv,Abd,Ah,GW,TK,AT,Z6,Af0],[1,Ais,AnO,AnP,Aiq,Ai1,Aip,Aio,AnQ,AnR,31469916451,Aii,AmJ,Ait]⟩,⟨[AfY,Aq,AP,An,Ao,Af,A2,Ai,Iv,Ah,Ac,Sw,Agn,Ago,N3],[3,Air,1704824585824,AlI,Aii,Aii,Ail,Ajf,Aim,Akp,AiW,AlL,Aij,Aik,Ajg]⟩,⟨[AfY,Aq,An,Ay,A2,Al,Iv,Ac,Sw,Agd,Ags,AK,CM],[1,Aio,Ale,814460385472,Aiq,Ai6,Aip,-415232635932,AlM,Ais,Ait,Aks,Aii]⟩,⟨[AfY,Aq,AP,An,Ap,Iv,Ac,Sw,Agd,Ags,AK,Dw,AN,BT],[1,Aio,Ai6,AmM,Aiq,Aip,567549738372,AlM,Ais,Ait,Aks,Akk,AjQ,Ai6]⟩,⟨[AfY,Aq,AP,Ao,Af,Ap,AQ,Iv,Ac,Sw,Agd,Ags,AK,AN,AU],[3,Air,AnT,Aii,Aii,Ail,Ajg,Aim,AiW,AlL,Aij,Aik,Akr,AiD,AlO]⟩,⟨[AfY,Aq,AP,An,AM,A1,KI,Ac,Sw,Agd,Ags,AK,AW,AZ,F8],[1,Aio,Ai6,Ale,Aii,Akk,Aip,260005554148,AlM,Ais,Ait,Aks,AnU,Aiq,Aip]⟩,⟨[AfY,Aq,AP,An,Ao,Af,Ap,Iv,Ac,Sw,Agd,Ags,Ab,AN,BE],[3,Air,AnT,AlO,Aii,Aii,Ail,Aim,AiW,AlL,Aij,Aik,Akr,AiD,Ajg]⟩,⟨[AfY,Aq,AP,Av,Ao,Af,A2,FS,Iv,V3,Ii,Aj,S1,Q7,As,Af0],[3,Air,2156683405728,597410493792,1789002576544,205675142176,Ail,Ai1,Aim,1060642439680,791663717184,6316301824,-959985706016,187244952731,Aij,Aik]⟩,⟨[AfY,Aq,Aaf,AP,Av,Ao,Af,Ap,Iv,V3,Ii,S1,Q9,WV,AN,X7],[3,Air,Aij,AnS,312662977856,1847215340096,89249615072,Ail,Aim,898636752672,878982862512,-878982862512,172691761843,Aik,AiD,132899305232]⟩,⟨[AfY,Aq,Aaf,AP,An,Av,Ao,Af,AO,KI,V3,S1,Q9,WV,AZ,F8],[5,AmO,AjR,Alf,Alg,AmP,Aiv,Aiv,AjS,Aji,1763526531584,Ajj,Akt,AjT,AjU,AmQ]⟩,⟨[AfY,Aq,AP,An,Av,Ao,Af,A2,FS,Iv,V3,Ii,S1,Ra,As,Agv],[15,AkK,10789733330464,44214112768,Akm,8926063977248,AnW,AjN,Ako,AjO,AlK,Akn,AmR,AmK,Akl,AjP]⟩,⟨[AfY,Aq,Aaf,An,Ap,Iv,Sw,Rc,Ago,AN,Aei,X3,AK],[1,Aio,Ais,AmM,Aiq,Aip,AlM,AlH,Ait,AjQ,Aii,Ai6,Aks]⟩,⟨[AfY,Aq,Aaf,An,Ap,Iv,Ah,S1,Sw,Rc,Ago,AN,X3,Ab,FC],[1,Aio,Ais,AnS,Aiq,Aip,Aii,Aii,1636919370944,AlH,Ait,AjQ,Aiv,511517454080,Aii]⟩,⟨[AfY,Aq,Aaf,AP,Ag,Ap,Iv,Sw,Rc,Ago,AN,Tw,Aei,AU],[1,Aio,Ais,Ai6,Aks,Aiq,Aip,AlM,AlH,Ait,AjQ,Ai6,Aii,2447982409248]⟩,⟨[AfY,Aq,Aaf,AP,Av,Ag,Ao,Af,KI,S1,Sw,Rc,Ago,AN,TR,AZ],[1,Aio,Ais,Ai6,1235394742752,317363442912,526196736000,526196736000,Aip,Aip,425665186176,159290209017,Ait,AjQ,972963115616,Aiq]⟩,⟨[AfY,Aq,Aaf,AP,Av,Ao,Af,Ap,KI,S1,Sw,Rc,Ago,AN,TR,X3],[1,Aio,Ais,771206745696,494880042624,420408921696,420408921696,Aiq,Aip,Aip,425665186176,106396301865,Ait,AjQ,655599672704,211575628608]⟩,⟨[AfY,Aq,Aaf,AP,Av,Ao,Af,Ap,KI,V3,S1,Rc,Ago,AN,TR,Aar],[1,Aio,Ais,2252236145952,1552758185664,AnU,AnU,Aiq,Aip,843788585472,-565115788128,317971930473,Ait,AjQ,655599672704,634726885824]⟩,⟨[AfY,Aq,Aaf,AP,An,Av,Ao,Af,AO,KI,V3,S1,Rc,Ago,AZ,F8],[5,AmO,AjR,Alf,Alg,AmP,Aiv,Aiv,AjS,Aji,1763526531584,Ajj,Akt,AjT,AjU,AmQ]⟩]
-theorem ApU:FQ.allOk 15 ApT=true:=by decide +kernel
-@[reducible] def ApV:List FQ.C:=[⟨[AfY,Aq,AP,An,AA,FS,Iv,Th,S1,Sw,Rd,As,AfZ,AK,AZ],[3,Air,AnX,AnY,14549896720,AjQ,Aim,AlP,AmS,AkM,AmT,Aij,Aik,3113500552864,Ail]⟩,⟨[AfY,Aq,AA,A2,Iv,Th,S1,Sw,Rd,As,AfZ,AK,A5,GG,Adj],[1,Aio,364662136840,AmU,Aip,Aiq,474784538792,679123286800,-159139768525,Ais,Ait,764975554704,AmV,421780089456,221326438168]⟩,⟨[AfY,Aq,AP,An,Ap,Iv,S1,AS,Sw,Rd,As,AfZ,Ab,FC,AN],[3,Air,AiI,AlQ,Ail,Aim,Ajk,Aiv,AkM,AmT,Aij,Aik,AlR,Ajk,AiD]⟩,⟨[AfY,Aq,Aaf,AP,An,AA,FS,Iv,Th,S1,Sw,Z6,Af0,AK,AZ],[3,Air,Aij,AnX,AnY,14549896720,AjQ,Aim,AlP,AmS,AkM,AjV,Aik,3113500552864,Ail]⟩,⟨[AfY,Aq,Aaf,AA,A2,Iv,Th,S1,Sw,Z6,Af0,AK,A5,GG,Adn],[1,Aio,Ais,364662136840,AmU,Aip,Aiq,474784538792,679123286800,159139768525,Ait,764975554704,AmV,421780089456,221326438168]⟩,⟨[AfY,Aq,Aaf,AP,An,Ap,Iv,S1,AS,Sw,Z6,Af0,Ab,FC,AN],[3,Air,Aij,AiI,AlQ,Ail,Aim,Ajk,Aiv,AkM,AjV,Aik,AlR,Ajk,AiD]⟩,⟨[AfY,Aq,Aaf,AP,An,A2,FS,Iv,KI,Th,S1,AS,Sw,Z8,Af0],[3,Air,Aij,2543329958676,1720642566644,Ail,Ai1,77834462636,130998830452,405017164236,1177728334328,847986235912,AkM,AjV,Aik]⟩,⟨[AfY,Aaf,AP,Av,Ag,Ao,Af,Ap,Iv,Ii,S1,Sx,Sv,Agv,AN,Zq],[5,AjR,3316041128768,964102647200,265798610464,3255891307136,60149821632,AjU,Aji,Ajg,Ajj,Alh,AkN,AjT,AjS,Akt]⟩,⟨[AfY,AP,Av,Ag,Ao,Af,Ap,Iv,Ii,S1,Sx,Sv,Agv,AN,Q1,As],[5,3316041128768,964102647200,265798610464,3255891307136,60149821632,AjU,Aji,Ajg,Ajj,Alh,AkN,AjT,AjS,Akt,AjR]⟩,⟨[AfY,Aaf,AP,Av,AA,Ap,Iv,Th,AS,Sx,Sv,Agv,AN,Xy,Qy],[3,Aij,2362358547904,4542591348480,AlO,Ail,Aim,585988575008,AmS,-1515731496713,Akq,Aik,AiD,AjV,4619013467616]⟩,⟨[AfY,Aaf,AP,An,Ap,KI,S1,GB,Sx,Sv,Agv,AK,AN,Xy,ES],[5,AjR,863198696288,3277998363520,AjU,Aji,Aji,605627092384,4498990685361,AkN,AjT,5933778220800,AjS,519040794915,2839458990464]⟩,⟨[AfY,Aaf,AP,An,Av,Ao,Af,AO,KI,S1,Sx,Sv,Agv,AZ,F8,Zq],[5,AjR,Alf,Alg,AmP,Aiv,Aiv,AjS,Aji,Ajj,Alh,AkN,AjT,AjU,AmQ,Akt]⟩,⟨[AfY,AP,An,Av,Ao,Af,AO,KI,S1,Sx,Sv,Agv,AZ,F8,Q1,As],[5,Alf,Alg,AmP,Aiv,Aiv,AjS,Aji,Ajj,Alh,AkN,AjT,AjU,AmQ,Akt,AjR]⟩,⟨[AfY,Aaf,AP,An,AO,KI,Th,GB,Sx,Sv,Agv,AK,AZ,F8,Xy],[3,Aij,1916765383696,1094077991664,AiD,Aim,221295911120,405142914048,1563610815031,Akq,Aik,3560266932480,Ail,872721026448,AjV]⟩,⟨[AfY,Aaf,AP,An,Ao,Af,Ap,Iv,S1,Sx,Sv,Agv,Ab,FC,AN,Zq],[5,AjR,Alf,Alg,Aiv,Aiv,AjU,Aji,Ajj,Alh,AkN,AjT,-698304036736,Ajj,AjS,Akt]⟩,⟨[AfY,AP,An,Ao,Af,Ap,Iv,S1,Sx,Sv,Agv,Ab,FC,AN,Q1,As],[5,Alf,Alg,Aiv,Aiv,AjU,Aji,Ajj,Alh,AkN,AjT,-698304036736,Ajj,AjS,Akt,AjR]⟩,⟨[AfY,Aaf,AP,An,Ap,Iv,S1,AS,Sx,Sv,Agv,Ab,FC,AN,Xy],[3,Aij,AiI,AlQ,Ail,Aim,Ajk,Aiv,1563610815031,Akq,Aik,AlR,Ajk,AiD,AjV]⟩,⟨[AfY,Aaf,AP,An,Av,Ao,Af,A2,FS,Iv,Ii,S1,Sy,Yx,Agv,Zk],[15,Akl,10789733330464,44214112768,Akm,8926063977248,AnW,AjN,Ako,AjO,Akn,AmR,-5394266824862,AmO,AjP,AmK]⟩,⟨[AfY,AP,An,Ao,A2,FS,Iv,Th,Ii,S1,Sy,Yx,Agv,AK,Q3,As],[9,6065016234656,1252999758528,3515931450048,1252999758528,Ajf,626499879264,AnW,AlO,803246535648,34030014062,Air,193184467722,3143971930848,-55290568335,354720027681]⟩,⟨[AfY,Aaf,AP,An,AA,A2,FS,Iv,Th,S1,Sy,Yx,Agv,AK,XC],[3,Aij,AnX,AnY,292994287504,Ail,Ai1,Aim,AlP,AmS,AnZ,Aio,Aik,3391944943648,AjV]⟩,⟨[AfY,Aaf,AP,An,Ao,Af,Ap,Iv,S1,Sy,Yx,Agv,Ab,FC,AN,Zk],[15,Akl,AkI,AkJ,AiU,AiU,AjN,AjO,AmR,-5394266824862,AmO,AjP,-2094912110208,AmR,6701495694240,AmK]⟩,⟨[AfY,AP,An,Ap,Iv,S1,AS,Sy,Yx,Agv,Ab,FC,AN,Q3,As],[3,AiI,AlQ,Ail,Aim,Ajk,Aiv,AnZ,Aio,Aik,AlR,Ajk,AiD,AmT,Aij]⟩,⟨[AfY,Aaf,AP,An,Ap,Iv,S1,AS,Sy,Yx,Agv,Ab,FC,AN,XC],[3,Aij,AiI,AlQ,Ail,Aim,Ajk,Aiv,AnZ,Aio,Aik,AlR,Ajk,AiD,AjV]⟩,⟨[AfY,Aaf,AP,An,Ao,Af,A2,FS,Iv,Th,Ii,S1,AS,ZD,ZC,Agv],[3,Aij,2259096153196,605943489300,1114699077344,130998830452,Ail,Ai1,Aim,197400846270,491850123446,-67969573468,225137282014,66213559664,Air,Aik]⟩]
-theorem ApW:FQ.allOk 15 ApV=true:=by decide +kernel
-@[reducible] def ApZ:List FQ.C:=[⟨[AfY,Aq,AP,An,Av,AA,Ao,Af,A2,FS,Iv,V3,Ac,As,Agm,AcN,WV],[15,AkK,AkI,AkJ,Akm,Akn,AiU,AiU,AjN,Ako,AjO,AlK,AmL,Akl,AkL,AkL,AjP]⟩,⟨[AfY,Aq,AP,An,Ag,Ao,Af,A2,Ai,Iv,V3,Ac,As,AaM,AcN,WV],[3,Air,AiI,AnM,Akp,Aii,Aii,Ail,Ajf,Aim,AnN,AiW,Aij,Ajh,Ajh,Aik]⟩,⟨[AfY,Aq,AP,An,Av,AA,Ao,Af,A2,FS,Iv,V3,Ac,Agn,Agm,AcQ,Ago],[15,AkK,AkI,AkJ,Akm,Akn,AiU,AiU,AjN,Ako,AjO,AlK,AmL,Akl,AkL,AkL,AjP]⟩,⟨[AfY,Aq,AP,An,Ag,Ao,Af,A2,Ai,Iv,V3,Ac,Agn,AaM,AcQ,Ago],[3,Air,AiI,AnM,Akp,Aii,Aii,Ail,Ajf,Aim,AnN,AiW,Aij,Ajh,Ajh,Aik]⟩,⟨[AfY,Aq,AP,An,Av,AA,Ao,Af,A2,FS,Iv,V3,Ac,Agn,Agm,AcT,Ago],[15,AkK,AkI,AkJ,Akm,Akn,AiU,AiU,AjN,Ako,AjO,AlK,AmL,Akl,AkL,AkL,AjP]⟩,⟨[AfY,Aq,AP,Ag,Ao,Af,Ap,Iv,V3,Ac,Agn,AaM,AcT,Ago,PT,AN],[3,Air,3967756277344,Akr,Aii,Aii,Ail,Aim,4375230822016,AiW,Aij,1308639948592,1308639948592,Aik,1019409154432,AiD]⟩,⟨[AfY,Aq,AP,Ai,KI,V3,Ac,AcT,Agn,AaM,Ago,PT,AW,AZ,F8,Tt],[1,Aio,AnS,Aks,Aip,2236010539392,260005554148,630613382544,Ais,630613382544,Ait,953682580864,739989264544,Aiq,Aip,Aii]⟩,⟨[AfY,Aq,AP,An,Av,Ao,Af,Ay,A2,FS,Al,Iv,V3,Ac,Agr,Agm,Ags],[3,Air,2138743108340,475401673544,244259247292,832891535716,832891535716,1723518158800,Ail,472960036908,809604014572,Aim,86591101464,420085163636,Aij,Aij,Aik]⟩,⟨[AfY,Aq,AP,An,Ao,Af,Ap,Iv,Ac,Sw,Agd,AaM,Ags,AK,AN,Agt],[3,Air,AiI,AlN,Aii,Aii,Ail,Aim,AiW,AlL,Aij,Ajh,Aik,Akr,AiD,Ajh]⟩,⟨[AfY,Aq,AP,An,Ao,Af,Ap,Iv,Ac,Sw,Agd,AaM,Ags,Ab,AN,Agt],[3,Air,AiI,AlN,Aii,Aii,Ail,Aim,AiW,AlL,Aij,Ajh,Aik,Akr,AiD,Ajh]⟩,⟨[AfY,AP,An,Av,AA,Ao,Af,A2,FS,Iv,Abd,Ac,As,Agr,Yk,Agu,Agm],[15,AkI,AkJ,Akm,Akn,AiU,AiU,AjN,Ako,AjO,AkK,AmL,36745214811,554454831324,5446110439917,AjP,AkL]⟩,⟨[AfY,AP,An,Ao,Af,A2,FS,Iv,KI,Bk,Agr,Yk,Agu,AaM,Sv,AK,Agt],[3,AiI,AlN,622848953898,622848953898,Ail,Ai1,40511304256,Ai1,52389236182,Aij,AmN,Aik,Ajh,Akq,690992183328,551905717001]⟩,⟨[AfY,AP,An,Ao,Af,Ay,A2,Al,Iv,Ac,Yk,Agu,Sv,AK,OT,ZQ],[3,AnT,AlN,Aii,Aii,1092904776256,Ail,Ajg,Aim,AiW,AmN,Aik,Akq,Akr,Aij,AnV]⟩,⟨[AfY,AP,An,Ao,Af,Ap,Iv,Ac,Agr,Yk,Agu,AaM,Sv,Ab,AN,Agt],[3,AiI,AlN,Aii,Aii,Ail,Aim,AiW,Aij,AmN,Aik,Ajh,Akq,Akr,AiD,551905717001]⟩,⟨[AfY,AP,An,Ao,Af,Ap,Iv,Ac,Yk,Agu,Sv,Ab,AN,AE,OT,ZQ],[3,AiI,AlO,Aii,Aii,Ail,Aim,AiW,AmN,Aik,Akq,Akr,AiD,Ajg,Aij,AnV]⟩,⟨[AfY,AP,An,Ao,Af,Ay,A2,Al,Iv,Ac,AF,Agr,Agu,AaM,Sy,Yx],[3,2274192774990,589752068352,Aii,Aii,169188381426,Ail,674154347922,Aim,AiW,429657086080,Aij,Aik,247029654375,-149527091170,Aio]⟩,⟨[AfY,AP,An,Ao,Af,AQ,A2,Al,Iv,Ac,AF,Agr,Agu,AaM,ZD,ZC],[3,2274192774990,758940449778,Aii,Aii,169188381426,Ail,Ajf,Aim,AiW,429657086080,Aij,Aik,247029654375,AnV,Air]⟩]
-theorem Ap0:FQ.allOk 16 ApZ=true:=by decide +kernel
+private abbrev _lc (a:List FQ.R)(b:List Int):FQ.C:=⟨a,b⟩
+private abbrev _R:=FQ.R
+private abbrev _I:=Int
+private abbrev _a:=FQ.E.add
+private abbrev _s:=FQ.E.sub
+private abbrev _m:=FQ.E.mul
+private abbrev _l:=FQ.R.le
+def AfT:_R:=.lt (_a (_a (_a (_a (_a (_a (_a (_a (_a (_a (_a (_a (_a (_a (_a (_a (_a (_m (0xe8d4a51bb8) (_s xv0 xv1)) (_m (0xe8d4a51bb8) xv1)) (_m (-17563885107) xv2)) (_m (64421192595) xv3)) (_m (334925619210) (_s xv4 xv5))) (_m (-399346811782) xv6)) (_m (46857304476) (_s xv7 xv5))) (_m (95249265285) (_s (_a (_s xv8 xv9) (_m (2) YKw)) (_m (2) xv5)))) (_m (85118135602) YKz)) (_m (10) xv6)) (_m (40531699149) YKy)) (_m (9174875321) YKw)) (_m (-308156309737) YKx)) (_m (48806452047) YKt)) (_m (32558869327) YJO)) (_m (4145855893) YKu)) (_m (4829681627) YKA)) (_m (8134408674) YKC)) xk0
+def AfU:=_l (.neg (.k 16)) YJO
+def AfV:=_l (.k 16) YKx
+def AfW:=_l (_s (_m (3) (_m (4) (_a (_s xv3 xv4) xv7))) (_m (15) (.k 16))) YKA
+def AfX:=_l (_m (-6) (.k 16)) YKC
+def AfY:_R:=.lt (_a (_a (_a (_a (_a (_a (_a (_a (_a (_a (_a (_m (1261226765088) (_s xv0 xv1)) (_m (1261226765088) xv1)) (_m (-1186755644160) xv2)) (_m (415232635932) xv3)) (_m (567549738372) (_s xv4 xv5))) (_m (-982782374304) xv6)) (_m (-260005554148) (_s xv7 xv5))) (_m (69611097696) (_s (_a (_s xv8 xv9) (_m (2) YKw)) (_m (2) xv5)))) (_m (10368723011) YKz)) (_m (-286442990784) YKy)) (_m (39413336409) YKx)) (_m (21464940858) YKt)) xk0
+def AfZ:=_l (_m (-3) (.k 16)) YKt
+def Af0:=_l (_m (-6) (.k 16)) YKt
+def Af1:_R:=.lt (_a (_a (_a (_a (_a (_a (_a (_a (_a (_a (_a (_a (_a (_a (_a (_m (0xe8d4a51bb8) (_s xv0 xv1)) (_m (0xe8d4a51bb8) xv1)) (_m (-17563885107) xv2)) (_m (64421192595) xv3)) (_m (334925619210) (_s xv4 xv5))) (_m (-399346811782) xv6)) (_m (46857304476) (_s xv7 xv5))) (_m (95249265285) (_s (_a (_s xv8 xv9) (_m (2) YKw)) (_m (2) xv5)))) (_m (85118135602) YKz)) (_m (40531699149) YKy)) (_m (9174875321) YKw)) (_m (48806452047) YKx)) (_m (32558869327) YKt)) (_m (4145855893) YJO)) (_m (4829681627) YKu)) (_m (8134408674) YKA)) xk0
+def Af2:=_l (_m (-2) (.k 16)) YJO
+def Af3:=_l xk0 (_a (_a (_a (_a (_s (_s (_m (2) YKy) (_m (5) (_a (_a (_s (_m (8) xv3) (_m (4) xv7)) xv8) xv6))) (_m (15) (_s xk1 xv6))) (_m (42) xv0)) (.k 31)) (_m (15) xv8)) (_m (20) (_s (_a (_m (3) (_s xk1 xv6)) xv2) (_m (2) xv0))))
+def Af4:=_l (_m (-4) (.k 16)) YKA
+def Af5:=_l xk0 (_a (_m (6) (_a (_a (_a (_s (_s (_m (2) YKy) (_m (5) (_a (_a (_s (_m (8) xv3) (_m (4) xv7)) xv8) xv6))) (_m (15) (_s xk1 xv6))) (_m (42) xv0)) (.k 31)) (_m (15) xv8))) (_m (20) (_a (_a (_s (_a (_a (_s (.neg xv8) (_m (12) xv7)) (_m (8) xv4)) (_m (10) (_s xk1 xv6))) (_m (3) xv6)) xv0) xk8)))
+def Af6:=_l (_m (-8) (.k 16)) YKu
+def Af7:=_l (_m (-6) (.k 16)) YKA
+def Af8:=_l (_m (3) (_m (4) (_a (_s xv3 xv4) xv7))) YKu
+def Af9:=_l (_m (-12) (.k 16)) YKA
+def Aga:_R:=.eq YKx (_m (2) (.k 16))
+def Agb:=_l (_a (_s (_m (5) (_s (_s (_s (_m (8) xv3) (_m (4) xv7)) (.k 34)) (_m (31) xv0))) (_m (40) xv4)) (.k 66)) (_m (3) (_a (_a YKy (_m (8) YKw)) (_m (4) xv5)))
+def Agc:_R:=.eq YKx (_m (3) (.k 16))
+def Agd:=_l (_m (4) (.k 16)) YKx
+def Agj:_R:=.lt (_a (_a (_a (_a (_a (_a (_a (_a (_a (_a (_m (1261226765088) (_s xv0 xv1)) (_m (1261226765088) xv1)) (_m (-1186755644160) xv2)) (_m (415232635932) xv3)) (_m (567549738372) (_s xv4 xv5))) (_m (-982782374304) xv6)) (_m (-260005554148) (_s xv7 xv5))) (_m (69611097696) (_s (_a (_s xv8 xv9) (_m (2) YKw)) (_m (2) xv5)))) (_m (10368723011) YKz)) (_m (39413336409) YKy)) (_m (21464940858) YKx)) xk0
+def Agk:=_l (.neg (.k 16)) YKy
+def Agl:=_l (_a (_m (-6) (.k 16)) (_m (1) (_m (4) (_a (_s xv3 xv4) xv7)))) YKt
+def Agm:=_l (_m (4) (_s (_s (_a xv8 (_m (2) YKy)) xv7) xv4)) YJO
+def Agn:=_l (_m (2) (.k 16)) YKx
+def Ago:=_l (_m (0) (.k 16)) YKt
+def Agr:=_l (_s YJO (.k 16)) YKx
+def Ags:=_l (_m (6) (.k 16)) YKt
+def Agt:=_l YJO (_s (_m (4) YKy) (.k 16))
+def Agu:=_l (_a (_m (-2) (.k 16)) (_m (2) YJO)) YKt
+def Agv:=_l (_m (-2) (.k 16)) YKt
+def AgA:=_l xv3 xk6
+def AgB:=_l (_a xk6 xk1) xv3
+def AgD:=_l xv8 xk5
+def AgI:=_l xk0 (_a (_a (_a (_a (_s (_s (_m (2) YKy) (_m (5) (_a (_a (_s (_m (8) xv3) (_m (4) xv7)) xv8) xv6))) (_m (15) (_s xk1 xv6))) (_m (42) xv0)) (.k 31)) (_m (15) xv8)) (_m (20) (_s (_a (_a xv8 (_m (3) (_s xk1 xv6))) xv6) (_m (4) xv7))))
+def AgJ:=_l xk0 (_a (_a (_a (_a (_s (_s (_m (2) YKy) (_m (5) (_a (_a (_s (_m (8) xv3) (_m (4) xv7)) xv8) xv6))) (_m (15) (_s xk1 xv6))) (_m (42) xv0)) (.k 31)) (_m (15) xv8)) (_m (20) (_s (_a (_a (_m (2) (_s xk1 xv6)) xv4) xk1) (_m (2) xv7))))
+def AgP:=_l (_a (_m (-12) (.k 16)) (_m (3) (_m (4) (_a (_s xv3 xv4) xv7)))) YKA
+def AgQ:=_l (_a (_m (-6) (.k 16)) (_m (0) (_m (4) (_a (_s xv3 xv4) xv7)))) YKC
+def AgS:=_l (_m (16) (_a (.neg (.k 13)) xk1)) (_m (4) (_a (_s xv3 xv4) xv7))
+def AgU:=_l (_s YKx (.k 16)) YKz
+def AgV:=_l (_m (2) (_a xk9 xk1)) (_s xv4 xv6)
+def Ag4:_R:=.eq YKx (.k 16)
+def Ag5:=_l (.neg (.k 16)) YKu
+def Ag6:=_l (_s YKG (.k 16)) YJO
+def Ag7:=_l (_m (-5) (.k 16)) YKA
+def Ag8:=_l YKG (.k 16)
+def Ag9:=_l (_m (-2) (.k 16)) YKC
+def Aha:=_l (_s YKG (_m (2) (.k 16))) YKu
+def Ahb:=_l (_m (2) (.k 16)) YKA
+def Ahc:=_l YKG (_m (2) (.k 16))
+def Ahd:=_l (_m (0) (.k 16)) YKC
+def Ahe:=_l (_m (9) (.k 16)) YKA
+def Ahf:=_l YKG (_m (3) (.k 16))
+def Ahg:=_l (_m (3) (.k 16)) YKC
+def Ahh:=_l (_m (15) (.k 16)) YKC
+def Ahi:=_l YKG (_s (_m (4) YKx) (.k 16))
+def Ahj:=_l (_m (4) (.k 16)) YJO
+def Ahk:=_l (_a (_m (-4) (.k 16)) (_m (2) YKG)) YKC
+def Ahl:=_l (_a (_m (-3) (.k 16)) (_m (3) YKO)) YKA
+def Ahn:=_l (_s (_m (4) YKx) (_m (2) (_a xv4 xv0))) YKO
+def Ahq:=_l (_m (4) YKx) YJO
+def Ahs:=_l (_m (4) YKx) YKG
+def Aht:=_l (_m (4) YKx) YKO
+def Ahu:=_l (_a xv0 xv3) (_a (_a (_s (_s (_a (_s (_m (2) xv4) xv5) (_m (3) xv2)) (_m (4) xv1)) xv3) xv7) xv2)
+def Ahy:=_l (_m (-3) (.k 16)) YKA
+def Ahz:=_l (_m (0) (.k 16)) YKA
+def AhG:=_l (_s (_s (_s (_s (_a (_m (5) (_a (_a (_s (_m (8) xv3) (_m (4) xv7)) xv8) xv6)) (_m (15) xv6)) (_m (42) xv0)) (.k 21)) (_m (15) xv8)) (_m (20) (_s (_a (_m (3) xv6) xv2) (_m (2) xv0)))) (_m (2) YKy)
+def AhH:=_l (_m (-8) (.k 16)) YKA
+def AhI:=_l (_m (-4) (.k 16)) YKC
+def Aii:_I:=675238190080
+def Aij:_I:=118240009227
+def Aik:_I:=64394822574
+def Ail:_I:=417666586176
+def Aim:_I:=208833293088
+def Aio:_I:=10368723011
+def Aip:_I:=69611097696
+def Aiq:_I:=139222195392
+def Air:_I:=31106169033
+def Ais:_I:=39413336409
+def Ait:_I:=21464940858
+def Aiv:_I:=1658020564384
+def AiD:_I:=1340299138848
+def AiE:_I:=691738569896
+def AiI:_I:=2948347122912
+def AiJ:_I:=340472542408
+def AiK:_I:=130235477308
+def AiL:_I:=16583423572
+def AiM:_I:=195225808188
+def AiN:_I:=19318726508
+def AiO:_I:=32537634696
+def AiU:_I:=4974061693152
+def AiV:_I:=35127776238
+def AiW:_I:=104778472364
+def AiX:_I:=380997061140
+def AiY:_I:=2396080870692
+def Ai1:_I:=168321988832
+def Ai2:_I:=162126796596
+def Ai6:_I:=982782374304
+def Ai7:_I:=798693623564
+def Ajf:_I:=504965966496
+def Ajg:_I:=1597870742752
+def Ajh:_I:=798935371376
+def Aji:_I:=348055488480
+def Ajj:_I:=-1597870742752
+def Ajk:_I:=367694005856
+def Ajl:_I:=345869284948
+def Ajm:_I:=390706431924
+def Ajn:_I:=49750270716
+def Ajo:_I:=585677424564
+def Ajp:_I:=57956179524
+def Ajq:_I:=97612904088
+def AjN:_I:=2088332930880
+def AjO:_I:=0xf31d2bd7a0
+def AjP:_I:=321974112870
+def AjQ:_I:=446766379616
+def AjR:_I:=197066682045
+def AjS:_I:=2233831898080
+def AjT:_I:=107324704290
+def AjU:_I:=696110976960
+def AjV:_I:=311424476949
+def AjW:_I:=1702362712040
+def AjX:_I:=651177386540
+def AjY:_I:=82917117860
+def AjZ:_I:=976129040940
+def Aj0:_I:=3993468117820
+def Aj1:_I:=1904985305700
+def Aj2:_I:=96593632540
+def Aj3:_I:=162688173480
+def Aj4:_I:=0xedd13c1e58
+def Aj5:_I:=172934642474
+def Aj6:_I:=1667642799696
+def Akk:_I:=307544184224
+def Akl:_I:=591200046135
+def Akm:_I:=2936522054368
+def Akn:_I:=3952002284096
+def Ako:_I:=841609944160
+def Akp:_I:=354348205664
+def Akq:_I:=-31106169033
+def Akr:_I:=859314172160
+def Aks:_I:=1186755644160
+def Akt:_I:=309969487277
+def Aku:_I:=1142991183420
+def Akv:_I:=486380389788
+def Akw:_I:=70255552476
+def AkI:_I:=0xd6853ea2860
+def AkJ:_I:=3996216396864
+def AkK:_I:=155530845165
+def AkL:_I:=1198403057064
+def AkM:_I:=1594716984064
+def AkN:_I:=-51843615055
+def AkO:_I:=85118135602
+def AkP:_I:=81063398298
+def AkQ:_I:=170236271204
+def AkR:_I:=65117738654
+def AkS:_I:=8291711786
+def AkT:_I:=97612904094
+def AkU:_I:=9659363254
+def AkV:_I:=16268817348
+def AkW:_I:=763041939008
+def Ale:_I:=278444390784
+def Alf:_I:=4913911871520
+def Alg:_I:=1332072132288
+def Alh:_I:=-1815370146639
+def Ali:_I:=40531699149
+def Alj:_I:=95249265285
+def Alk:_I:=243190194894
+def All:_I:=-632543206188
+def AlH:_I:=-103808158983
+def AlI:_I:=2112313930688
+def AlJ:_I:=26194618091
+def AlK:_I:=5290579594752
+def AlL:_I:=859328972352
+def AlM:_I:=286442990784
+def AlN:_I:=160094982272
+def AlO:_I:=1757965725024
+def AlP:_I:=829010282192
+def AlQ:_I:=2125659730880
+def AlR:_I:=-3071815325056
+def AlS:_I:=32558869327
+def AlT:_I:=4145855893
+def AlU:_I:=48806452047
+def AlV:_I:=4829681627
+def AlW:_I:=8134408674
+def AlX:_I:=538842690083
+def AlY:_I:=190498530570
+def AlZ:_I:=599020217673
+def Al0:_I:=97676607981
+def Al1:_I:=146419356141
+def Al2:_I:=121595097447
+def Al3:_I:=14489044881
+def Al4:_I:=12437567679
+def Al5:_I:=24403226022
+def Al6:_I:=510708813612
+def Al7:_I:=8204835070404
+def Al8:_I:=0xf3404a9eac
+def Al9:_I:=96703172022545
+def Ama:_I:=0x92faf67af94
+def Amb:_I:=8602132388996
+def Amc:_I:=0xb2fa2fde1c4
+def Amd:_I:=0x9a2ac9e8cc9
+def Ame:_I:=6281763641549
+def Amf:_I:=3932224543999
+def Amg:_I:=50317698284532
+def Amh:_I:=0xd36377769c8
+def Ami:_I:=24002814851820
+def Amj:_I:=1217079770004
+def Amk:_I:=2049870985848
+def AmI:_I:=163720736000
+def AmJ:_I:=103808158983
+def AmK:_I:=929908461831
+def AmL:_I:=3719633847324
+def AmM:_I:=1261226765088
+def AmN:_I:=159895814181
+def AmO:_I:=51843615055
+def AmP:_I:=698304036736
+def AmQ:_I:=1945926231232
+def AmR:_I:=-4793612228256
+def AmS:_I:=2025714570240
+def AmT:_I:=-311424476949
+def AmU:_I:=223383189808
+def AmV:_I:=84160994416
+def AmW:_I:=0xffd94505aa4
+def AmX:_I:=2238762182220
+def AmY:_I:=26355484105380
+def AmZ:_I:=2608028078580
+def Am0:_I:=4392580683960
+def Am1:_I:=1383477139792
+def Am2:_I:=399346811782
+def Am3:_I:=5722814542560
+def Am4:_I:=195353215962
+def Am5:_I:=24875135358
+def Am6:_I:=1198040435346
+def Am7:_I:=28978089762
+def Am8:_I:=292838712282
+def Am9:_I:=48806452044
+def Ana:_I:=0xe8d4a51bb8
+def Anb:_I:=0x5fcecdc6c52d
+def Anc:_I:=4792161741264
+def Ane:_I:=4000000012000
+def Anf:_I:=0xda3c7210770
+def Ang:_I:=0x9379f767484
+def Anh:_I:=810633982980
+def Ani:_I:=3815209695040
+def Anj:_I:=480971948612
+def Ank:_I:=9940295520150
+def Anl:_I:=17563888119
+def AnL:_I:=769647939433
+def AnM:_I:=514443187936
+def AnN:_I:=2336412513152
+def AnO:_I:=1969746113181
+def AnP:_I:=2279660420416
+def AnQ:_I:=0xed1f605220
+def AnR:_I:=276074267773
+def AnS:_I:=1936464955168
+def AnT:_I:=1350476380160
+def AnU:_I:=843560178912
+def AnV:_I:=128789645148
+def AnW:_I:=0xedf77ceea0
+def AnX:_I:=2119336840720
+def AnY:_I:=1296649448688
+def AnZ:_I:=1573979538042
+def An0:_I:=31663946443944
+def An1:_I:=0xb040575eecc
+def An2:_I:=1542258392196
+def An3:_I:=1796641565244
+def An4:_I:=18156000161484
+def An5:_I:=3026000026728
+def An6:_I:=199673405891
+def An7:_I:=45963793225080
+def An8:_I:=51434603253900
+def An9:_I:=260470954616
+def Aoa:_I:=390451616376
+def Aob:_I:=1597387247128
+def Aoc:_I:=-875055175575
+def Aod:_I:=1525823156792
+def Aoe:_I:=5107088136120
+def Aof:_I:=1953532159620
+def Aog:_I:=248751353580
+def Aoh:_I:=2928387122820
+def Aoi:_I:=0xae567bee9b4
+def Aoj:_I:=289780897620
+def Aok:_I:=488064520440
+def Aol:_I:=238352528724
+def Aom:_I:=3458692849480
+def Aon:_I:=2042835254448
+def Aoo:_I:=781412863848
+def Aop:_I:=1171354849128
+def Aoq:_I:=4792161741384
+def Aor:_I:=115912359048
+def Aos:_I:=195225808176
+def Aot:_I:=24173550510968
+def Aou:_I:=9246718888868
+def Aov:_I:=1177423073612
+def Aow:_I:=0xc9b45e94ba4
+def Aox:_I:=27050791340940
+def Aoy:_I:=1371629582068
+def Aoz:_I:=2310172063416
+def AoA:_I:=2947308344643
+def AoB:_I:=18385517290032
+def AoC:_I:=7032715774632
+def AoD:_I:=895504872888
+def AoE:_I:=0x9968bb50aa8
+def AoF:_I:=20573841301560
+def AoG:_I:=0xf2e43c20c8
+def AoH:_I:=1757032273584
+def AoI:_I:=5160096355283
+def AoJ:_I:=2000000006000
+def AoK:_I:=572281454256
+def AoL:_I:=255354406806
+def AoM:_I:=112813153381
+def AoN:_I:=105383328714
+def AoO:_I:=3568791370932
+def AoP:_I:=380997079258
+def AoQ:_I:=225626306762
+def AoR:_I:=285747795855
+def AoS:_I:=317253622722288
+def AoT:_I:=40397219821392
+def AoU:_I:=0xd44988decf8cd
+def AoV:_I:=0x611bf47a4b8a8
+def AoW:_I:=663227117462494
+def AoX:_I:=475570068745968
+def AoY:_I:=0xca972ebb043b
+def AoZ:_I:=0x6786059a81120
+def Ao0:_I:=0x8e7645e3a6f3
+def Ao1:_I:=0x6ad667f5a2dd8
+def Ao2:_I:=928108840937040
+def Ao3:_I:=5183857931574
+def Ao4:_I:=47060417773488
+def Ao5:_I:=0x5bf216bafc1b8
+def Ao6:_I:=79261678119456
+def Ao7:_I:=29280638647088
+def Ao8:_I:=0xa2fc2fc3228
+def Ao9:_I:=1426174427192
+def Apa:_I:=5307283120421
+def Apb:_I:=0xf451762b228
+def Apc:_I:=32765747258040
+def Apd:_I:=1661410479688
+def Ape:_I:=2798236583856
+def Apf:_I:=21449770171704
+def Apg:_I:=0xab8e511550c
+def Aph:_I:=7986936235440
+def Api:_I:=3140175078676
+def Apj:_I:=511715436873
+def Apk:_I:=451252613524
+def Apl:_I:=1162912659177
+def Apm:_I:=7864449087998
+def Apn:_I:=-316271603094
+def Apo:_I:=-0xc14c8c67a9c
+def App:_I:=-64421192595
+def Apq:_I:=61861040938830
+@[reducible] def ApJ:List FQ.C:=[_lc [AJ,.le (.add (.k 19) xk1) xv1,.le (.sub xv1 xv0) (.mul (2) xk9)] [1,1,1],_lc [AJ,.le (.add (.k 17) xk1) xv1,.le (.sub xv1 xv0) (.mul (2) xk8)] [1,1,1],_lc [AJ,.le (.add (.k 11) xk1) xv1,.le (.sub xv1 xv0) (.mul (2) xk5)] [1,1,1]]
+theorem ApK:FQ.YKv 2 ApJ=true:=by decide +kernel
+@[reducible] def ApL:List FQ.C:=[_lc [An,V1,.le (.mul (4) (.add (.sub xv2 xv3) xv4)) xk0,.le (.add (.mul (2) xv1) xv0) (.add xv4 xv3),.le (.add xk6 xk1) xv2,Ado] [4,8,1,4,4,8]]
+theorem ApM:FQ.YKv 5 ApL=true:=by decide +kernel
+@[reducible] def ApN:List FQ.C:=[_lc [An,AV,Av,Bc,V6,SE,.le (.sub (.mul (4) xv5) (.mul (2) (.add xv6 xv1))) xv7,.le xv7 (.mul (3) (.k 16)),De] [16,8,2,2,4,-2,1,1,6],_lc [An,Ao,Bg,Act,Qw,.eq (.mul (4) (.add (.sub xv6 xv3) xv7)) (.k 16),.le xv6 (.sub xv4 (.mul (2) xv7)),.le (.add (.add (.sub (.mul (8) xv6) (.mul (4) xv7)) xv4) xv0) (.sub (.add (.k 34) (.mul (31) xv2)) xk1),.le (.sub xv4 xv5) (.mul (2) xk0)] [21,31,31,20,11,-5,12,1,11]]
+theorem ApO:FQ.YKv 8 ApN=true:=by decide +kernel
+@[reducible] def ApP:List FQ.C:=[_lc [An,Ao,Bg,Aw,By,V7,Ahu,Mo,Fy,.eq (.mul (4) (.add (.sub xv4 xv8) xv5)) (.mul (0) (.k 16))] [1,15,7,3,1,2,1,5,-1,1],_lc [An,Ao,Bg,Aw,By,V7,Ahu,Mo,Fy,.eq (.mul (4) (.add (.sub xv4 xv8) xv5)) (.mul (1) (.k 16))] [1,15,7,3,1,2,1,5,-1,1]]
+theorem ApQ:FQ.YKv 9 ApP=true:=by decide +kernel
+@[reducible] def ApR:List FQ.C:=[_lc [Agj,Aq,An,Av,Ay,A2,Al,Iv,Ak,Aa,Ar,As] [1,Aio,Ale,AmI,Aiq,Aiq,Akk,Aip,Aii,-415232635932,Ais,Ait],_lc [Agj,Aq,Agk,An,Av,Ay,A2,Al,Iv,Ak,QX,WN] [1,Aio,Ais,Ale,AmI,Aiq,Aiq,Akk,Aip,Aii,AlH,Ait],_lc [Agj,Aq,Agk,An,Av,Ay,A2,Al,Iv,Ak,Q7,W5] [1,Aio,Ais,Ale,AmI,Aiq,Aiq,Akk,Aip,Aii,AlH,Ait],_lc [Agj,Aq,Agk,An,Av,Ay,A2,Al,Iv,Ak,YK,W5] [1,Aio,Ais,Ale,AmI,Aiq,Aiq,Akk,Aip,Aii,AmJ,Ait],_lc [Agj,Aq,Agk,An,Ao,Af,A2,FS,AM,KI,Ae,GJ,Zt,WE,XJ] [3,Air,Aij,3033700408684,544597533116,544597533116,Ail,106142116356,186539617428,Aim,1275734683660,102691176732,7509193966,Aik,1672612439252],_lc [Agj,Aq,Agk,AP,An,A2,AM,Iv,Ae,A0,Am,Zt,Xq] [1,Aio,Ais,809859132640,451367632448,Aiq,Ai1,Aip,172923241664,506916201248,Akk,141887434593,Ait],_lc [Agj,Aq,Agk,AP,An,A2,AM,Iv,Ae,A0,Am,Zg,UW] [1,Aio,Ais,809859132640,451367632448,Aiq,Ai1,Aip,172923241664,506916201248,Akk,120422493735,Ait]]
+theorem ApS:FQ.YKv 14 ApR=true:=by decide +kernel
+@[reducible] def ApT:List FQ.C:=[_lc [AfY,Aq,AP,An,AA,A2,Iv,V3,S1,Rd,As,AfZ,AK,A5,TE] [1,Aio,Ai6,AmM,153772092112,AmU,Aip,21101193440,-153772092112,103444411565,Ais,Ait,Aks,AmV,AlP],_lc [AfY,Aq,AP,Ag,A2,KI,Th,S1,Sw,Rd,As,AfZ,AK,A5,JC] [3,Air,108888132448,713799259584,670149569424,Aim,1499159851616,3366013709088,AkM,AmT,Aij,Aik,2846467672896,252482983248,AiD],_lc [AfY,Aq,Aaf,AP,An,AA,A2,Iv,V3,S1,Rf,Af0,AK,A5,TM] [1,Aio,Ais,Ai6,AmM,153772092112,AmU,Aip,21101193440,-153772092112,103444411565,Ait,Aks,AmV,AlP],_lc [AfY,Aq,Aaf,AP,Ag,A2,KI,Th,S1,Sw,Z6,Af0,AK,A5,JC] [3,Air,Aij,108888132448,713799259584,670149569424,Aim,1499159851616,3366013709088,AkM,AjV,Aik,2846467672896,252482983248,AiD],_lc [AfY,Aaf,AP,An,Ag,A3,Ao,Af,A2,Ai,Iv,Abd,V3,Agl,GI] [1,Ais,Ai6,426149092532,321850492464,152800817932,174145790716,174145790716,Aiq,Ai1,Aip,Aio,687305682107,Ait,481689974940],_lc [AfY,Aaf,AP,An,Av,AA,Ao,Af,A2,FS,Iv,Abd,V3,AG,Agl,U5] [15,Akl,AkI,AkJ,Akm,Akn,AiU,AiU,AjN,Ako,AjO,AkK,5446110439917,607934348961,AjP,4793612228256],_lc [AfY,Aaf,AP,An,Ao,Af,A2,Ai,Iv,Abd,Ah,GW,TK,QX,Af0] [3,Aij,2533047389143,AlI,Aii,Aii,Ail,Ajf,Aim,Air,Akp,828222803319,AnL,AlJ,Aik],_lc [AfY,Aaf,AP,An,Ag,Ao,Af,A2,Ai,Iv,GW,QX,Yk,Sv,Af0] [3,Aij,AiI,AlI,Akp,Aii,Aii,Ail,Ajf,Aim,Ajg,AlJ,AnL,Akq,Aik],_lc [AfY,Aaf,AP,An,Ag,Ao,Af,A2,Ai,Iv,GW,QX,Sy,Yx,Af0] [3,Aij,AiI,AlI,Akp,Aii,Aii,Ail,Ajf,Aim,Ajg,AlJ,-759279216422,Aio,Aik],_lc [AfY,Aaf,AP,An,Ag,Ao,Af,A2,Ai,Iv,QX,ZD,ZC,GI,Af0] [3,Aij,AiI,AnM,Akp,Aii,Aii,Ail,Ajf,Aim,AlJ,AnN,Air,Ajg,Aik],_lc [AfY,Aaf,AP,An,Av,AA,Ao,Af,A2,FS,Iv,QX,ZD,ZC,U5,Af0] [15,Akl,AkI,AkJ,Akm,Akn,AiU,AiU,AjN,Ako,AjO,AmK,AlK,AkK,4793612228256,AjP],_lc [AfY,AP,An,Ao,Af,A2,Ai,Iv,Abd,Ah,GW,TK,Q7,As,Af0] [3,2533047389143,AlI,Aii,Aii,Ail,Ajf,Aim,Air,Akp,828222803319,AnL,AlJ,Aij,Aik],_lc [AfY,Aaf,AP,An,A2,Ai,Iv,Abd,Ah,GW,TK,AT,YK,Af0] [1,Ais,AnO,AnP,Aiq,Ai1,Aip,Aio,AnQ,AnR,31469916451,Aii,AmJ,Ait],_lc [AfY,Aaf,AP,An,A2,Ai,Iv,Abd,Ah,GW,TK,AT,ZT,Af0] [1,Ais,AnO,AnP,Aiq,Ai1,Aip,Aio,AnQ,AnR,31469916451,Aii,AmJ,Ait],_lc [AfY,Aaf,AP,An,A2,Ai,Iv,Abd,Ah,GW,TK,AT,Z6,Af0] [1,Ais,AnO,AnP,Aiq,Ai1,Aip,Aio,AnQ,AnR,31469916451,Aii,AmJ,Ait],_lc [AfY,Aq,AP,An,Ao,Af,A2,Ai,Iv,Ah,Ac,Sw,Agn,Ago,N3] [3,Air,1704824585824,AlI,Aii,Aii,Ail,Ajf,Aim,Akp,AiW,AlL,Aij,Aik,Ajg],_lc [AfY,Aq,An,Ay,A2,Al,Iv,Ac,Sw,Agd,Ags,AK,CM] [1,Aio,Ale,814460385472,Aiq,Ai6,Aip,-415232635932,AlM,Ais,Ait,Aks,Aii],_lc [AfY,Aq,AP,An,Ap,Iv,Ac,Sw,Agd,Ags,AK,Dw,AN,BT] [1,Aio,Ai6,AmM,Aiq,Aip,567549738372,AlM,Ais,Ait,Aks,Akk,AjQ,Ai6],_lc [AfY,Aq,AP,Ao,Af,Ap,AQ,Iv,Ac,Sw,Agd,Ags,AK,AN,AU] [3,Air,AnT,Aii,Aii,Ail,Ajg,Aim,AiW,AlL,Aij,Aik,Akr,AiD,AlO],_lc [AfY,Aq,AP,An,AM,A1,KI,Ac,Sw,Agd,Ags,AK,AW,AZ,F8] [1,Aio,Ai6,Ale,Aii,Akk,Aip,260005554148,AlM,Ais,Ait,Aks,AnU,Aiq,Aip],_lc [AfY,Aq,AP,An,Ao,Af,Ap,Iv,Ac,Sw,Agd,Ags,Ab,AN,BE] [3,Air,AnT,AlO,Aii,Aii,Ail,Aim,AiW,AlL,Aij,Aik,Akr,AiD,Ajg],_lc [AfY,Aq,AP,Av,Ao,Af,A2,FS,Iv,V3,Ii,Aj,S1,Q7,As,Af0] [3,Air,2156683405728,597410493792,1789002576544,205675142176,Ail,Ai1,Aim,0xf6f3374200,791663717184,6316301824,-959985706016,187244952731,Aij,Aik],_lc [AfY,Aq,Aaf,AP,Av,Ao,Af,Ap,Iv,V3,Ii,S1,Q9,WV,AN,X7] [3,Air,Aij,AnS,312662977856,1847215340096,89249615072,Ail,Aim,898636752672,878982862512,-878982862512,172691761843,Aik,AiD,132899305232],_lc [AfY,Aq,Aaf,AP,An,Av,Ao,Af,AO,KI,V3,S1,Q9,WV,AZ,F8] [5,AmO,AjR,Alf,Alg,AmP,Aiv,Aiv,AjS,Aji,1763526531584,Ajj,Akt,AjT,AjU,AmQ],_lc [AfY,Aq,AP,An,Av,Ao,Af,A2,FS,Iv,V3,Ii,S1,Ra,As,Agv] [15,AkK,0x9d02e38ee20,44214112768,Akm,8926063977248,AnW,AjN,Ako,AjO,AlK,Akn,AmR,AmK,Akl,AjP],_lc [AfY,Aq,Aaf,An,Ap,Iv,Sw,Rc,Ago,AN,Aei,X3,AK] [1,Aio,Ais,AmM,Aiq,Aip,AlM,AlH,Ait,AjQ,Aii,Ai6,Aks],_lc [AfY,Aq,Aaf,An,Ap,Iv,Ah,S1,Sw,Rc,Ago,AN,X3,Ab,FC] [1,Aio,Ais,AnS,Aiq,Aip,Aii,Aii,1636919370944,AlH,Ait,AjQ,Aiv,511517454080,Aii],_lc [AfY,Aq,Aaf,AP,Ag,Ap,Iv,Sw,Rc,Ago,AN,Tw,Aei,AU] [1,Aio,Ais,Ai6,Aks,Aiq,Aip,AlM,AlH,Ait,AjQ,Ai6,Aii,2447982409248],_lc [AfY,Aq,Aaf,AP,Av,Ag,Ao,Af,KI,S1,Sw,Rc,Ago,AN,TR,AZ] [1,Aio,Ais,Ai6,1235394742752,317363442912,526196736000,526196736000,Aip,Aip,425665186176,159290209017,Ait,AjQ,972963115616,Aiq],_lc [AfY,Aq,Aaf,AP,Av,Ao,Af,Ap,KI,S1,Sw,Rc,Ago,AN,TR,X3] [1,Aio,Ais,771206745696,494880042624,420408921696,420408921696,Aiq,Aip,Aip,425665186176,106396301865,Ait,AjQ,655599672704,211575628608],_lc [AfY,Aq,Aaf,AP,Av,Ao,Af,Ap,KI,V3,S1,Rc,Ago,AN,TR,Aar] [1,Aio,Ais,2252236145952,1552758185664,AnU,AnU,Aiq,Aip,843788585472,-565115788128,317971930473,Ait,AjQ,655599672704,634726885824],_lc [AfY,Aq,Aaf,AP,An,Av,Ao,Af,AO,KI,V3,S1,Rc,Ago,AZ,F8] [5,AmO,AjR,Alf,Alg,AmP,Aiv,Aiv,AjS,Aji,1763526531584,Ajj,Akt,AjT,AjU,AmQ]]
+theorem ApU:FQ.YKv 15 ApT=true:=by decide +kernel
+@[reducible] def ApV:List FQ.C:=[_lc [AfY,Aq,AP,An,AA,FS,Iv,Th,S1,Sw,Rd,As,AfZ,AK,AZ] [3,Air,AnX,AnY,14549896720,AjQ,Aim,AlP,AmS,AkM,AmT,Aij,Aik,3113500552864,Ail],_lc [AfY,Aq,AA,A2,Iv,Th,S1,Sw,Rd,As,AfZ,AK,A5,GG,Adj] [1,Aio,364662136840,AmU,Aip,Aiq,474784538792,679123286800,-159139768525,Ais,Ait,764975554704,AmV,421780089456,221326438168],_lc [AfY,Aq,AP,An,Ap,Iv,S1,AS,Sw,Rd,As,AfZ,Ab,FC,AN] [3,Air,AiI,AlQ,Ail,Aim,Ajk,Aiv,AkM,AmT,Aij,Aik,AlR,Ajk,AiD],_lc [AfY,Aq,Aaf,AP,An,AA,FS,Iv,Th,S1,Sw,Z6,Af0,AK,AZ] [3,Air,Aij,AnX,AnY,14549896720,AjQ,Aim,AlP,AmS,AkM,AjV,Aik,3113500552864,Ail],_lc [AfY,Aq,Aaf,AA,A2,Iv,Th,S1,Sw,Z6,Af0,AK,A5,GG,Adn] [1,Aio,Ais,364662136840,AmU,Aip,Aiq,474784538792,679123286800,159139768525,Ait,764975554704,AmV,421780089456,221326438168],_lc [AfY,Aq,Aaf,AP,An,Ap,Iv,S1,AS,Sw,Z6,Af0,Ab,FC,AN] [3,Air,Aij,AiI,AlQ,Ail,Aim,Ajk,Aiv,AkM,AjV,Aik,AlR,Ajk,AiD],_lc [AfY,Aq,Aaf,AP,An,A2,FS,Iv,KI,Th,S1,AS,Sw,Z8,Af0] [3,Air,Aij,2543329958676,1720642566644,Ail,Ai1,77834462636,130998830452,405017164236,1177728334328,847986235912,AkM,AjV,Aik],_lc [AfY,Aaf,AP,Av,Ag,Ao,Af,Ap,Iv,Ii,S1,Sx,Sv,Agv,AN,Zq] [5,AjR,3316041128768,964102647200,265798610464,3255891307136,60149821632,AjU,Aji,Ajg,Ajj,Alh,AkN,AjT,AjS,Akt],_lc [AfY,AP,Av,Ag,Ao,Af,Ap,Iv,Ii,S1,Sx,Sv,Agv,AN,Q1,As] [5,3316041128768,964102647200,265798610464,3255891307136,60149821632,AjU,Aji,Ajg,Ajj,Alh,AkN,AjT,AjS,Akt,AjR],_lc [AfY,Aaf,AP,Av,AA,Ap,Iv,Th,AS,Sx,Sv,Agv,AN,Xy,Qy] [3,Aij,2362358547904,4542591348480,AlO,Ail,Aim,585988575008,AmS,-1515731496713,Akq,Aik,AiD,AjV,4619013467616],_lc [AfY,Aaf,AP,An,Ap,KI,S1,GB,Sx,Sv,Agv,AK,AN,Xy,ES] [5,AjR,863198696288,3277998363520,AjU,Aji,Aji,605627092384,4498990685361,AkN,AjT,5933778220800,AjS,519040794915,2839458990464],_lc [AfY,Aaf,AP,An,Av,Ao,Af,AO,KI,S1,Sx,Sv,Agv,AZ,F8,Zq] [5,AjR,Alf,Alg,AmP,Aiv,Aiv,AjS,Aji,Ajj,Alh,AkN,AjT,AjU,AmQ,Akt],_lc [AfY,AP,An,Av,Ao,Af,AO,KI,S1,Sx,Sv,Agv,AZ,F8,Q1,As] [5,Alf,Alg,AmP,Aiv,Aiv,AjS,Aji,Ajj,Alh,AkN,AjT,AjU,AmQ,Akt,AjR],_lc [AfY,Aaf,AP,An,AO,KI,Th,GB,Sx,Sv,Agv,AK,AZ,F8,Xy] [3,Aij,1916765383696,0xfebc214af0,AiD,Aim,221295911120,405142914048,1563610815031,Akq,Aik,3560266932480,Ail,872721026448,AjV],_lc [AfY,Aaf,AP,An,Ao,Af,Ap,Iv,S1,Sx,Sv,Agv,Ab,FC,AN,Zq] [5,AjR,Alf,Alg,Aiv,Aiv,AjU,Aji,Ajj,Alh,AkN,AjT,-698304036736,Ajj,AjS,Akt],_lc [AfY,AP,An,Ao,Af,Ap,Iv,S1,Sx,Sv,Agv,Ab,FC,AN,Q1,As] [5,Alf,Alg,Aiv,Aiv,AjU,Aji,Ajj,Alh,AkN,AjT,-698304036736,Ajj,AjS,Akt,AjR],_lc [AfY,Aaf,AP,An,Ap,Iv,S1,AS,Sx,Sv,Agv,Ab,FC,AN,Xy] [3,Aij,AiI,AlQ,Ail,Aim,Ajk,Aiv,1563610815031,Akq,Aik,AlR,Ajk,AiD,AjV],_lc [AfY,Aaf,AP,An,Av,Ao,Af,A2,FS,Iv,Ii,S1,Sy,Yx,Agv,Zk] [15,Akl,0x9d02e38ee20,44214112768,Akm,8926063977248,AnW,AjN,Ako,AjO,Akn,AmR,-5394266824862,AmO,AjP,AmK],_lc [AfY,AP,An,Ao,A2,FS,Iv,Th,Ii,S1,Sy,Yx,Agv,AK,Q3,As] [9,6065016234656,1252999758528,3515931450048,1252999758528,Ajf,626499879264,AnW,AlO,803246535648,34030014062,Air,193184467722,3143971930848,-55290568335,354720027681],_lc [AfY,Aaf,AP,An,AA,A2,FS,Iv,Th,S1,Sy,Yx,Agv,AK,XC] [3,Aij,AnX,AnY,292994287504,Ail,Ai1,Aim,AlP,AmS,AnZ,Aio,Aik,3391944943648,AjV],_lc [AfY,Aaf,AP,An,Ao,Af,Ap,Iv,S1,Sy,Yx,Agv,Ab,FC,AN,Zk] [15,Akl,AkI,AkJ,AiU,AiU,AjN,AjO,AmR,-5394266824862,AmO,AjP,-2094912110208,AmR,6701495694240,AmK],_lc [AfY,AP,An,Ap,Iv,S1,AS,Sy,Yx,Agv,Ab,FC,AN,Q3,As] [3,AiI,AlQ,Ail,Aim,Ajk,Aiv,AnZ,Aio,Aik,AlR,Ajk,AiD,AmT,Aij],_lc [AfY,Aaf,AP,An,Ap,Iv,S1,AS,Sy,Yx,Agv,Ab,FC,AN,XC] [3,Aij,AiI,AlQ,Ail,Aim,Ajk,Aiv,AnZ,Aio,Aik,AlR,Ajk,AiD,AjV],_lc [AfY,Aaf,AP,An,Ao,Af,A2,FS,Iv,Th,Ii,S1,AS,ZD,ZC,Agv] [3,Aij,2259096153196,605943489300,1114699077344,130998830452,Ail,Ai1,Aim,197400846270,491850123446,-67969573468,225137282014,66213559664,Air,Aik]]
+theorem ApW:FQ.YKv 15 ApV=true:=by decide +kernel
+@[reducible] def ApZ:List FQ.C:=[_lc [AfY,Aq,AP,An,Av,AA,Ao,Af,A2,FS,Iv,V3,Ac,As,Agm,AcN,WV] [15,AkK,AkI,AkJ,Akm,Akn,AiU,AiU,AjN,Ako,AjO,AlK,AmL,Akl,AkL,AkL,AjP],_lc [AfY,Aq,AP,An,Ag,Ao,Af,A2,Ai,Iv,V3,Ac,As,AaM,AcN,WV] [3,Air,AiI,AnM,Akp,Aii,Aii,Ail,Ajf,Aim,AnN,AiW,Aij,Ajh,Ajh,Aik],_lc [AfY,Aq,AP,An,Av,AA,Ao,Af,A2,FS,Iv,V3,Ac,Agn,Agm,AcQ,Ago] [15,AkK,AkI,AkJ,Akm,Akn,AiU,AiU,AjN,Ako,AjO,AlK,AmL,Akl,AkL,AkL,AjP],_lc [AfY,Aq,AP,An,Ag,Ao,Af,A2,Ai,Iv,V3,Ac,Agn,AaM,AcQ,Ago] [3,Air,AiI,AnM,Akp,Aii,Aii,Ail,Ajf,Aim,AnN,AiW,Aij,Ajh,Ajh,Aik],_lc [AfY,Aq,AP,An,Av,AA,Ao,Af,A2,FS,Iv,V3,Ac,Agn,Agm,AcT,Ago] [15,AkK,AkI,AkJ,Akm,Akn,AiU,AiU,AjN,Ako,AjO,AlK,AmL,Akl,AkL,AkL,AjP],_lc [AfY,Aq,AP,Ag,Ao,Af,Ap,Iv,V3,Ac,Agn,AaM,AcT,Ago,PT,AN] [3,Air,3967756277344,Akr,Aii,Aii,Ail,Aim,4375230822016,AiW,Aij,1308639948592,1308639948592,Aik,0xed59854180,AiD],_lc [AfY,Aq,AP,Ai,KI,V3,Ac,AcT,Agn,AaM,Ago,PT,AW,AZ,F8,Tt] [1,Aio,AnS,Aks,Aip,2236010539392,260005554148,630613382544,Ais,630613382544,Ait,953682580864,739989264544,Aiq,Aip,Aii],_lc [AfY,Aq,AP,An,Av,Ao,Af,Ay,A2,FS,Al,Iv,V3,Ac,Agr,Agm,Ags] [3,Air,2138743108340,475401673544,244259247292,832891535716,832891535716,1723518158800,Ail,472960036908,809604014572,Aim,86591101464,420085163636,Aij,Aij,Aik],_lc [AfY,Aq,AP,An,Ao,Af,Ap,Iv,Ac,Sw,Agd,AaM,Ags,AK,AN,Agt] [3,Air,AiI,AlN,Aii,Aii,Ail,Aim,AiW,AlL,Aij,Ajh,Aik,Akr,AiD,Ajh],_lc [AfY,Aq,AP,An,Ao,Af,Ap,Iv,Ac,Sw,Agd,AaM,Ags,Ab,AN,Agt] [3,Air,AiI,AlN,Aii,Aii,Ail,Aim,AiW,AlL,Aij,Ajh,Aik,Akr,AiD,Ajh],_lc [AfY,AP,An,Av,AA,Ao,Af,A2,FS,Iv,Abd,Ac,As,Agr,Yk,Agu,Agm] [15,AkI,AkJ,Akm,Akn,AiU,AiU,AjN,Ako,AjO,AkK,AmL,36745214811,554454831324,5446110439917,AjP,AkL],_lc [AfY,AP,An,Ao,Af,A2,FS,Iv,KI,Bk,Agr,Yk,Agu,AaM,Sv,AK,Agt] [3,AiI,AlN,622848953898,622848953898,Ail,Ai1,40511304256,Ai1,52389236182,Aij,AmN,Aik,Ajh,Akq,690992183328,551905717001],_lc [AfY,AP,An,Ao,Af,Ay,A2,Al,Iv,Ac,Yk,Agu,Sv,AK,OT,ZQ] [3,AnT,AlN,Aii,Aii,0xfe76337240,Ail,Ajg,Aim,AiW,AmN,Aik,Akq,Akr,Aij,AnV],_lc [AfY,AP,An,Ao,Af,Ap,Iv,Ac,Agr,Yk,Agu,AaM,Sv,Ab,AN,Agt] [3,AiI,AlN,Aii,Aii,Ail,Aim,AiW,Aij,AmN,Aik,Ajh,Akq,Akr,AiD,551905717001],_lc [AfY,AP,An,Ao,Af,Ap,Iv,Ac,Yk,Agu,Sv,Ab,AN,AE,OT,ZQ] [3,AiI,AlO,Aii,Aii,Ail,Aim,AiW,AmN,Aik,Akq,Akr,AiD,Ajg,Aij,AnV],_lc [AfY,AP,An,Ao,Af,Ay,A2,Al,Iv,Ac,AF,Agr,Agu,AaM,Sy,Yx] [3,2274192774990,589752068352,Aii,Aii,169188381426,Ail,674154347922,Aim,AiW,429657086080,Aij,Aik,247029654375,-149527091170,Aio],_lc [AfY,AP,An,Ao,Af,AQ,A2,Al,Iv,Ac,AF,Agr,Agu,AaM,ZD,ZC] [3,2274192774990,758940449778,Aii,Aii,169188381426,Ail,Ajf,Aim,AiW,429657086080,Aij,Aik,247029654375,AnV,Air]]
+theorem Ap0:FQ.YKv 16 ApZ=true:=by decide +kernel
+@[reducible] def Ap7:List FQ.C:=[_lc [Af1,Aq,Aag,Af2,AH,As,Ar,Aco,A2,FS,Iv,KI,Ad,QX,WX,Af3,Af4,Ha] [100,8511813560200,3255886932700,414585589300,434338903664,4880645204700,2731915888530,48036356425823,19967340589100,1162267736500,0xa023f5766fd,46556514049366,6903330518950,-0xfe5c0b61ebb,482968162700,660627013185,813440867400,38787976181016],_lc [Af1,Aq,Aag,Af2,Az,Av,As,KH,Ar,Ap,KI,Ad,Ak,GJ,QX,WX,Af4,My] [20,AjW,AjX,AjY,0xc24dbfdc2e4,23251444687484,AjZ,392368164,Aol,Aj0,Aj1,Am3,6078546652252,951575250104,-3183513234255,Aj2,Aj3,23845060594],_lc [Af1,Aq,Aag,Af2,Az,Av,Ag,As,KH,Ar,KI,Ad,GJ,QX,WX,Af5,Af4,AZ] [20,AjW,AjX,AjY,7273902544520,0xbfcaaa02222,2085470902366,AjZ,3039665694290,Aol,Aj1,Am3,3037046152470,-3183513234255,Aj2,47690121188,Aj3,Aj0],_lc [Af1,Aq,Aag,Af2,Av,As,KH,Ar,Ap,FS,Al,Iv,KI,GJ,Q7,Af6,Af7,H5] [372,An0,An1,An2,0x951726154c0,An4,62973644737728,0xb2aeb40dd00,23899591204692,0xf42b52336dc,0x7a625c1bca44,8389590621038,27043136064982,87231742834734,-33979457459535,An3,An5,2798828654820],_lc [Af1,Aq,Aag,AP,AH,Ao,Af,As,Ar,HN,A2,KI,Zt,Af8,AfU,Af4,A5,H8,FW] [1008,85799080686816,32819340281616,376677137152272,32153963839934,4426099046964,4426099046964,49196903663376,0xda27b3f70a0,25864449123984,288429852945024,96011259407280,0xb7e2fc6caf6d,4868319080016,4179022740144,8199483943392,87159059806896,0x38ee69b7eb564,561710870528978],_lc [Af1,Aq,An,Av,AH,As,Ar,Ap,A2,Al,Iv,Ak,Aa,At,Au,Bh,EH] [10,851181356020,6006531911904,175638910758,46,488064520470,405316991490,0xf321a35883,952492652827,3817829236906,952492652850,175638880914,-644211925766,325588693270,41458558930,48296816270,81344086740],_lc [Af1,Aq,An,Av,AH,Ar,Ap,A2,Al,Iv,Ak,Aa,At,Au,Bh,AfV,Af7] [10,851181356020,6006531911904,175638910758,46,405316991490,0xf321a35883,952492652827,3817829236906,952492652850,175638880914,-644211925766,325588693270,41458558930,48296816270,488064520470,81344086740],_lc [Af1,Aq,Aag,Af2,Av,As,Ar,Aco,FS,Iv,KI,Ak,GJ,QX,WX,AZ,Af4,H5] [1260,0x618ad1a87218,41024175352020,5223778425180,0x3cac98b34da8c,61496129579220,39280707549444,0xf140220619e6,0xb6dd1b8c1630,0x5b6e8dc60b18,284741442188650,444230815953840,0x81b7e64e4312,-0x7dadb466cd91,6085398850020,39382290613332,0x9525d28e458,0xab8e51153f8],_lc [Af1,Aq,Aag,Af2,Av,KH,Ar,Ap,FS,Al,Iv,KI,GJ,QX,WX,AfV,Af7,H5] [372,An0,An1,An2,0x951726154c0,62973644737728,0xb2aeb40dd00,23899591204692,0xf42b52336dc,0x7a625c1bca44,8389590621038,27043136064982,87231742834734,-33979457459535,An3,An4,An5,2798828654820],_lc [Af1,Aq,Aag,Af2,Av,As,KH,Ar,Ap,AQ,Ae,Ad,QX,WX,Ha,Af4,NW,AgA] [1,AkO,AlS,AlT,572281457245,AlU,0xeceb88c598,Ali,An6,95642196558,17563888096,286140727128,-520496271667,AlV,0xeceb88c598,AlW,Alj,0xe8d4a51ba1],_lc [Af1,Aq,Aag,Af2,AP,Av,As,KH,Ar,Ap,HN,JI,Ad,WX,Ha,Af4,NW,AgB] [891,75840258821382,29009952570357,3693957600663,71942878081755,500335511988039,43486548773877,0x92a0c54c9ad,8710540065870,0x96be714e1941,25882664406819,506846489690,0xeaa48d56c164,4303246329657,35958864566480,7247758128534,84867095368935,320693322010777],_lc [Af1,Aq,Aag,Af2,Av,As,Ar,Aco,FS,Al,Iv,KI,QX,WX,Ha,Af4,AZ,H5] [50,4255906780100,1627943466350,207292794650,1518142033320,2440322602350,1735040305912,0xe51f68a768f,2396336288670,18509617331410,1198168144335,19309486529210,-8313429797375,241484081350,18370873498230,406720433700,4735866566866,291544651538],_lc [Af1,Aq,Aag,Af2,Av,AH,As,KH,Ar,AQ,A2,KI,Ad,QX,WX,Ha,Af4,JE] [69,5873151356538,2246561983563,286064056617,0x9c0147f4e93,1538576921369,3367645191243,9656168501067,1180159171032,18894471397190,0xc87d0e8598f,6572199304665,5966245165353,-0xa0a2fc80f39,333248032263,24311008156977,561274198506,AlX],_lc [Af1,Aq,Aag,Af2,Az,As,KH,Ar,HN,KI,Ak,AR,QX,WX,Af3,Af4,AN,AZ] [384,32685364071168,0xb5efd60f680,1592008662912,0xa28825c06488,18741677586048,17649620301558,4148159688954,475787625052,36575717869440,58073391736594,282587347578026,-61837135535274,1854597744768,5470112579605,3123612930816,0xc7ddf2fe0800,76674587862144],_lc [Af1,Aq,Aag,Af2,Ag,As,A2,KI,Ad,Ak,AR,QX,WX,Af3,Af4,Ec,FW,J2] [540,An7,AmW,AmX,0x62934410c310,AmY,0x6210a5b63754,An8,46692353467980,0xc170e38c012,613204363361970,-0x6b70daa430a1,AmZ,2243199303596,Am0,97601484503160,19800250027380,8700359466634],_lc [Af1,Aq,Aag,Af2,Az,Av,As,AQ,A2,A1,KI,Ak,QX,WX,Af3,Af4,Ec,J3] [8,680945084816,An9,33166847144,0x9b0d25cff79,6258802149348,Aoa,4888210967272,Aob,AiE,761994122280,4099896821112,-1750110351150,38637453016,90024020601,65075269392,2301329363580,72102775995],_lc [Af1,Aq,Aag,Af2,Az,Av,As,AQ,A2,KI,Ad,AR,QX,WX,Af4,Ec,FW,J0] [4,AiJ,AiK,AiL,358072825574,621483029468,AiM,1204273796264,Ai7,AiX,Ajl,595337283484,Aoc,AiN,AiO,Aod,2169361083436,AkP],_lc [Af1,Aq,Aag,Af2,Az,Av,As,AQ,A2,A1,KI,Ak,QX,WX,Af3,Af4,Ec,JZ] [16,1361890169632,520941909232,66333694288,27438832367881,0xf51befa8b9c,780903232752,9776421934544,3194774494256,Am1,1523988244560,0xa14ac338828,-3500220702300,77274906032,252150817197,130150538784,6765742007010,72102775995],_lc [Af1,Aq,Aag,Af2,Az,As,Aco,AQ,A2,A1,KI,Ak,QX,WX,Af3,Af4,Ec,J1] [60,Aoe,Aof,Aog,81588489508705,Aoh,9626072086560,69541385418200,Aoi,5188039274220,0xdf3dc864f4c,5872596802640,-0xbf0184b21d9,Aoj,534568024943,Aok,37701458712660,681382949527],_lc [Af1,Aq,Aag,Af2,Az,As,KH,Ar,A2,KI,Ak,AR,QX,WX,Af4,AN,Mr,.le xv3 xk3] [20,AjW,AjX,AjY,9357146243110,AjZ,956421965580,Aol,Aj0,Aj1,3037046122350,0xe099104fd36,-3421407046781,Aj2,Aj3,Aom,286140727128,951575250104],_lc [Af1,Aq,Aag,Af2,Az,An,As,A2,KI,Ak,AR,WX,Af4,AN,Mr,AgD,.le (.add xk3 xk1) xv3,.le xv4 xk2] [2,AkQ,AkR,AkS,1650772210483,1202017233674,AkT,Am2,AlY,422880876597,294038497431,AkU,AkV,Ajl,Ali,214818460920,1750110351150,47068135608],_lc [Af1,Aq,Aag,Af2,As,Ar,HN,A2,Ai,FS,KI,GJ,QX,WX,Af4,Mr,AgD,.le (.add xk2 xk1) xv4] [24,Aon,Aoo,99500541432,Aop,320562423288,280026476018,Aoq,4139662358214,3589687054,2285982366840,7473503717586,-2807439508956,Aor,Aos,186085940135,6771943963132,19267972896864],_lc [Af1,Aq,Aag,Af2,Az,Av,As,KH,Ar,AQ,A2,KI,Ad,AR,QX,WX,Af4,VP] [36,3064252881672,1172119295772,149250812148,0xa901cc1c746,5593347265212,1757032273692,1959453350570,381455789198,6712454987024,7188242612076,3428973550260,3112823564532,0xa60668ed178,-5968217634185,173868538572,292838712264,AlX],_lc [Af1,Aq,Aag,Af2,Av,As,Ar,Aco,Iv,KI,Ad,GJ,QX,WX,Af4,Mp,AZ,H5] [1500,0x741f2a5ad0f8,48838303990500,6218783839500,734423203527580,73209678070500,44239868624668,0xf62a7bcc6612,0x8e173b6d25b4,0xea04ac4e43aa,380384515594040,408017842865610,-0x8dacb5bae30d,7244522440500,0xb18e8cf2838,3396182539620,0x70892b409784,9765315019592],_lc [Af1,Aq,Aag,Af2,Av,AH,As,Ar,Ap,Aco,FS,Iv,KI,QX,WX,Af4,Mp,Ha] [250,21279533900500,8139717331750,0xf152112382,43299149911250,3591973412324,0xb18e8cf2b26,6139456669430,49918351472750,72292664900918,47690121188000,5673706711062,90431274511106,-46062485486565,1207420406750,2033602168500,1996734058910,0x5d5a79fd68e6],_lc [Af1,Aq,Aag,Af2,Az,Av,As,Ar,A2,Iv,KI,Ak,QX,WX,Af4,Mp,A5,FW] [292,24854495595784,9507189843484,1210589920756,0xbf4b6966b878,0xc0d0b4207f7c,0xcf62ea4261c,3100286162424,83553092321376,225211401448,27587574061772,0x62bd67e078d4,-48377597004855,1410267035084,2375247332808,4367484994542,25248457801204,79306061949016],_lc [Af1,Aq,Aag,Af2,Az,Av,Ag,As,KH,Ar,Ap,Iv,Ad,QX,WX,Af4,Mp,J3] [20,AjW,AjX,AjY,4040440523785,0xce221f89a54,3071020699792,AjZ,6265448437050,10368634278,Aj0,Aj1,Am3,-4323432706485,Aj2,Aj3,95642196558,304490477793],_lc [Af1,Aq,Aag,Af2,Az,As,Ar,A2,KI,Ad,GJ,AR,QX,WX,Af4,Mp,A5,FW] [284,Aot,Aou,Aov,0x5af870ce749a,Aow,3073262005172,78769894819158,Aox,2494071685194,2303988053960,0x5cf32b4ac278,-46762607439965,Aoy,Aoz,4218870276572,22062647546114,75656455792070],_lc [Af1,Aq,Aag,Af2,Az,Ag,As,Ar,Aco,A2,A1,Iv,AR,QX,WX,Af4,Mp,JZ] [1084,92268058992568,35293814350468,4494107788012,80228229358972,19039251455988,52906194018948,0xf38606fbaa4,24053299740918,0xc4db4145f5b4,93730576220908,0x73c82817ec22,389969500502196,-0x8b93907413a5,5235374883668,8817699002616,9891473220832,3709302457812],_lc [Af1,Aq,Aag,Af2,Az,Av,As,Ar,Ap,A2,Iv,Ad,AR,QX,WX,Af4,Mp,J1] [720,61285057633440,23442385915440,2985016242960,0x87eded608b65,0x8319d4c198c0,35140645473840,9534101089660,0xeade39c1108,0x7412f956e368,68579471005200,78396482077720,307376833909980,-0x63e5fbfa72c0,3477370771440,5856774245280,6877052804167,AoA],_lc [Af1,Aq,Aag,Af2,Az,Av,As,KH,Ar,Ap,A2,KI,Ad,Ak,QX,WX,Af4,MB] [216,AoB,AoC,AoD,0x8770426e7f30,0xe44d017f1ec8,AoE,979866301760,2288734735188,40274729922144,2854725750312,AoF,58951671309336,68454922643664,-35809305805110,AoG,AoH,AlX],_lc [Af1,Aq,Aag,Af2,Az,KH,Ar,HN,A2,FS,KI,Ak,AR,QX,WX,Af3,AfV,Af7] [576,49028046106752,18753908732352,2388012994368,0x86039c7d4648,39703930601598,7519249351986,2961831789740,0x689a4a5bf6c0,33203451355008,54863576804160,52782561073802,378831547002562,-79526203153650,2781896617152,6432588784049,28112516379072,4685419396224]]
+theorem Ap8:FQ.YKv 18 Ap7=true:=by decide +kernel
+@[reducible] def Ap9:List FQ.C:=[_lc [Af1,Aq,Aag,Af2,Az,As,KH,Ar,AQ,A1,KI,Ad,QX,WX,AgI,AgJ,Af4,AZ] [1240,0x5ffe74eeea30,40372997965480,5140861307320,0xba7d3efa9b98,60520000538280,0xc4d61feb02ac,17894965358720,0xb96e12496a1c,343924892872380,0x6b6b6a4ab438,0x9e76f432384,-0xa556d0219e5a,5988805217480,8635565928199,7546604864821,0x92c7c305eb0,0xe12fb5698888],_lc [Af1,Aq,Aag,Af2,As,KH,Ar,Aco,AQ,A2,A1,Iv,Ad,QX,WX,AgJ,Af4,Ha] [164,0xcb22b8af408,5339654569628,679920366452,8004258135708,62880477830136,2647198648528,2189560153851,4052638374854,32746438566124,0xb965b24471e,17810439660591,1440238578774,-33361388398584,792067786828,2000000005954,1334043022536,42880477770596],_lc [Af1,Aq,Aag,Af2,Az,As,KH,AQ,A2,A1,KI,Ad,QX,WX,AgI,AgJ,Af4,Ec] [40,3404725424080,1302354773080,165834235720,40189986219760,1952258081880,2845957687500,31493561499500,7986936235640,3107415147340,3809970611400,351277702140,-8750551755750,193187265080,422880879609,387753103371,325376346960,9908029123080],_lc [Af1,Aq,Aag,Af2,Az,Ag,As,KH,Ar,A2,KI,Ad,AR,QX,WX,AgI,Af4,Mr] [520,44261430513040,0xf65f71df878,2155845064360,0xda8f3c451e78,45518880754100,25379355064440,0x5bb9b0dc5300,2630191101500,0x5e6ed8769418,49529617948200,44963007043240,329916995601840,-0x5b8035d86b82,2511434446040,2907562498743,4229892510480,6315583729247],_lc [Af1,Aq,Aag,Af2,Az,Av,As,KH,Ar,AQ,A2,KI,Ad,QX,WX,Af4,Mq,VP] [620,52773244073240,20186498982740,2570430653660,329957748495870,96329869567540,30260000269140,0x94de9653322a,3400306987870,0xb41520aaa0e8,0x7097dab4c444,59054544476700,53609739166940,-0x6be52b3fa797,2994402608740,5043333377880,5704576886972,AoI],_lc [Af1,Aq,Aag,Af2,Az,Av,Ag,As,KH,Ar,Ap,Iv,Ad,QX,WX,AgI,Af4,Mp] [20,AjW,AjX,AjY,0xa991b30fa02,0xce221f89a54,3071020699792,AjZ,6265448437050,10368634278,Aj0,Aj1,Am3,-4323432706485,Aj2,304490477793,Aj3,95642196558],_lc [Af1,Aq,Aag,Af2,Az,Av,Ag,Ax,As,KH,A2,KI,Ad,QX,WX,AgI,Af4,MB] [80,6809450848160,2604709546160,331668471440,26192700424340,26030888540840,0xc5ec85c4d78,23355006506680,3904516163760,22922952932020,0xe8734fe8cf0,7619941222800,6917385698960,-0xfeacb0ed7cc,386374530160,845761759218,650752693920,129251034457],_lc [Af1,Aq,Aag,Af2,Av,As,KH,Ar,Ap,HN,FS,Iv,KI,QX,WX,Ms,Af4,Ha] [994,84607426788388,32363516111038,4120980757642,0x9c9385de0b1a,48513613334718,437110015769548,0xfbb7f4eac6e,0xb48325a79726,7408865160708,0xac7465aa4d20,9490722610916,85187047082374,-0xe55d39034aad,4800703537238,7790837315012,8085602221956,573815125619502],_lc [Af1,Aq,Aag,Af2,Az,Av,Ag,As,A2,KI,AR,QX,WX,Ms,Af4,A5,FW,Ec] [4,AiJ,AiK,AiL,2455782667772,963173180380,0xf09d26dca8,AiM,1144562908512,AiX,1628766004292,Aoc,AiN,AkP,AiO,Ajl,1652646723032,492394435984],_lc [Af1,Aq,Aag,Af2,Az,Av,As,Ar,A2,KI,Ad,Ak,QX,WX,Ms,Af4,A5,Mr] [144,0xb25ced16c20,4688477183088,597003248592,0xa5bbf2a46e2c,0xca1963a08a1c,7028129094768,Aod,41091659005708,0xc797b006ad0,112605700724,0x77eb0e929bc0,-23872870536740,695474154288,195945335057,1171354849056,0xb38d326015c,1959425425275],_lc [Af1,Aq,Aag,Af2,Az,As,Ar,A2,KI,Ad,GJ,AR,QX,WX,Af4,A5,FW,Mp] [284,Aot,Aou,Aov,0x5af870ce749a,Aow,3073262005172,78769894819158,Aox,2494071685194,2303988053960,0x5cf32b4ac278,-46762607439965,Aoy,Aoz,22062647546114,75656455792070,4218870276572],_lc [Af1,Aq,Aag,Af2,Az,Av,Ax,As,KH,Ar,Ap,KI,Ad,QX,WX,Ms,Af4,J3] [1140,97034674586280,37117111032780,4726275718020,0xc03a64f963b6,632378028829860,0xcad0e27c8764,55639355333580,0xd224e2e8fd12,2923082942030,0xcf06b32b585c,0x62c1b86df844,326200428925920,-0xd586e2f96395,5505837054780,AoI,9273225888360,0xefd61d25378],_lc [Af1,Aq,Aag,Af2,Az,Av,Ag,As,A2,KI,Ad,Ak,QX,WX,Af4,FW,J0,Ec] [12,Aj4,Ajm,Ajn,1655956530910,0xb8420e6852c,2408547592528,Ajo,AiY,Aku,0xf1963f62fc,4194559442980,-2625165526725,Ajp,Ajq,5303809454044,Alk,2168921877848],_lc [Af1,Aq,Aag,Af2,Az,Av,As,Ar,A2,KI,Ad,Ak,QX,WX,Af4,A5,J0,Mr] [144,0xb25ced16c20,4688477183088,597003248592,0x9db6f44c562f,0xca1963a08a1c,7028129094768,Aod,41091659005708,0xc797b006ad0,112605700724,0x77eb0e929bc0,-23872870536740,695474154288,1171354849056,0xb38d326015c,195945335057,1959425425275],_lc [Af1,Aq,Aag,Af2,Az,As,Ar,A2,FS,KI,GJ,AR,QX,WX,Af4,A5,FW,Mp] [284,Aot,Aou,Aov,92259853750412,Aow,3284028626456,73781751448770,4988143370388,Aox,4903443049796,0x5c3f3c2b91b4,-45708774333545,Aoy,Aoz,0xf8777c1906e,70281906949328,4113486965930],_lc [Af1,Aq,Aag,Af2,Az,Av,Ag,As,Ar,A2,Iv,Ak,QX,WX,Af4,A5,J0,MB] [220,18725989832440,7162951251940,912088296460,0x876b65dd26a8,319169940545912,86236130285492,0x9c4001277e4,517749491688,62950959968160,20954838362700,0x6baee6501ecc,-45539287198185,0xf763b88034,1789569908280,19022810672140,763565847372,572674385529],_lc [Af1,Aq,Aag,Af2,Az,Av,Ax,As,Ar,A2,KI,Ak,QX,WX,Af4,A5,FW,My] [432,36771034580064,0xccadd0d1550,1791009745776,0xb907a8427628,313258972622112,0x625278e512b4,21084387284304,4577469470376,0x706cd8aee480,41147682603120,0x91e774f21198,-71618611610220,2086422462864,3514064547168,37353882774384,9796987499900,AlX],_lc [Af1,Aq,Aag,Af2,Az,Av,Ar,Ap,FS,Iv,KI,Ad,GJ,QX,WX,Ms,AfV,Af7] [612,52092298988424,19926028028124,2537263806516,0xa0d56c0432b0,0xf9d06ab92e24,0xbd68ffb0908,0x6f23ef01b62c,32406806642264,20511193947742,37781356406678,0x730eeb5650dc,0xa5b8c82524f2,-68802609359895,2955765155724,5894616689286,29869548652764,4978258108488],_lc [Af1,Aq,Aag,Af2,Az,Av,Ag,As,Ap,A2,KI,Ad,Ak,QX,WX,Af5,Af4,Ec] [4,AiJ,AiK,AiL,3782958587332,6652607137904,1366397562612,AiM,640839754476,157853869088,AiX,986709039424,1691523518436,Aoc,AiN,13510566383,AiO,159425594180],_lc [Af1,Aq,Aag,Af2,Az,Av,As,KH,Ar,A2,KI,Ak,QX,WX,Af5,Af4,Mr,AN] [540,An7,AmW,AmX,642485711729510,774927650080560,AmY,27012862133290,5721836837970,0x6210a5b63754,An8,465895663155840,-89523264512775,AmZ,118946906263,Am0,7368958913667,93384706935960],_lc [Af1,Aq,Aag,Af2,Az,Av,Ag,Ax,As,KH,A2,Iv,Ad,QX,WX,Af4,Mq,VP] [40,3404725424080,1302354773080,165834235720,0xabc4baeaad0,0xf4d78e0921c,0x9a678200b84,4057562030540,1952258081880,0xf1098cc579c,7986936235640,3809970611400,Aom,-8750551755750,193187265080,325376346960,422880879609,387753103371],_lc [Af1,Aq,Aag,Af2,Az,Av,Ag,As,A2,Iv,KI,Ad,AR,QX,WX,Af5,Af4,Mp] [440,37451979664880,0xd0782546fc8,1824176592920,0x9fb1e9acdde4,0xe6eebd3ef614,0xa8c1b4f92d8c,21474838900680,87856298592040,17709371136380,24200305589020,38045621344280,0xcc32a9fc0348,-96256069313250,2125059915880,1325952363511,3579139816560,961259631714],_lc [Af1,Aq,Aag,Af2,Az,Av,Ax,As,KH,Ar,A2,KI,Ad,Ak,QX,WX,Af4,MB] [216,AoB,AoC,AoD,0x62cf117610d0,0x9b0a9f8e4208,40274729922144,AoE,979866301760,2288734735188,43129455672456,AoF,18676941387192,68454922643664,-35809305805110,AoG,AoH,AlX],_lc [Af1,Aq,Aag,Af2,Az,Av,Ax,As,Ar,A2,KI,Ad,Ak,GJ,QX,WX,Af4,My] [824,70137343736048,26828508325448,3416185255832,385638046316096,628978105215960,0x95a2bc65e9f8,40216516486728,9819653341632,0x95a3d50aaba8,78485394594840,71249072699288,0xe3ce8eeb9868,39187949999600,-0x774ac9f372c2,3979657660648,6702752747376,982436114881],_lc [Af1,Aq,Aag,Af2,Av,Ax,KH,Ar,A2,FS,Iv,KI,GJ,QX,WX,Af5,AfV,Af7] [300,25535440680600,9767660798100,1243756767900,0xaefa00db8a4,47895842682372,59914909136484,4971267132624,59902021767300,0xfba72cb1c68,8659619489434,19915160096066,38575796278230,-40772802505005,1448904488100,AlZ,0xd51175f0094,2440322602200],_lc [Af1,Aq,Aag,Af2,Az,Av,Ag,Ax,As,A2,Iv,KI,Ad,Ak,QX,WX,Mz,Af4] [8,680945084816,An9,33166847144,7365082976352,0xc3a2af807e8,3273217780544,200834198312,Aoa,Aob,221571466960,540422655320,AiE,4463892347512,-1750110351150,38637453016,13510566383,65075269392],_lc [Af1,Aq,Aag,Af2,AP,Av,As,KH,Ar,Ap,HN,FS,Iv,KI,Q7,Af6,Af7,Ha] [82,6979687119364,2669827284814,339960183226,31163349260048,0xceab0632fca,4002129067854,32924231757644,1740510024142,0xee42feb5076,1583089306076,0xe3a054bdc20,6238090568756,1572349184614,-9596140685017,396033893414,667021511268,20437310498670],_lc [Af1,Aq,Aag,Af2,Av,AH,As,Ar,A2,Al,KI,Ak,GJ,Q7,Af6,Af7,FW,J0] [116,9873703729832,3776828841932,480919283588,37342078047964,76439803150,5661548437452,2072050189468,23162115083356,20060418526984,0xa0c86a3e444,19689744360188,0x95a8cf7a690,-0xd9677fd4001,560243068732,943591406184,20104400851702,1314813455908],_lc [Af1,Aq,Aag,Af2,Av,Ag,As,KH,Ar,AQ,A2,KI,Ad,Q7,Af6,Af7,To,JZ] [80,6809450848160,2604709546160,331668471440,0x64fe0c5a2078,98612631114568,3904516163760,44816641309835,1847349533382,18171519838370,0xe8734fe8cf0,7619941222800,6917385698960,-0xda5e16b2cd8,386374530160,650752693920,3370873408885,697593199269],_lc [Af1,Aq,Aag,Af2,Az,Av,Ag,As,Ar,A2,Iv,Ad,Ak,GJ,Q7,Af6,Af7,JE] [60,Aoe,Aof,Aog,2953156025870,78288191766714,31420407456534,Aoh,660008334246,Aoi,5714955917100,5188039274220,18772769434080,8859468073470,-6872629937905,Aoj,Aok,590631204898],_lc [Af1,Aq,Aag,Af2,Az,Av,Ag,As,HN,A2,Iv,JI,Ad,Ak,GJ,YK,.le (.mul (-12) (.k 16)) YKu,Af7] [84,7149923390568,2734945023468,348251895012,24857155046499,0xaeb86276214e,82301553233170,4099741971948,2761906116063,0xa93f09b88d4,8000938283940,214252204151,0xc73a48762d6,41949560011686,2761906116063,9019179318131,405693256668,683290328616],_lc [Af1,Aq,Aag,AP,Av,As,Ar,Ap,A2,FS,KI,Am,GJ,Zt,Af8,AfU,Af4,.le (.sub xv4 xv6) (.mul (2) xk1)] [4,AiJ,AiK,3929744459432,275613744474,AiM,Ai2,172934642405,625758981159,345869284902,AiX,3929744459524,AiV,860058742762,AiN,AiL,AiO,2332357212304]]
+theorem Aqa:FQ.YKv 18 Ap9=true:=by decide +kernel
+@[reducible] def Aqb:List FQ.C:=[_lc [Af1,Aq,Aag,An,Av,Ao,Af,As,Ar,FS,AM,KI,Af8,Rh,AfU,Af4,XJ,AZ,H5] [16,1361890169632,520941909232,7999103408416,0x9c254df35a4,2210990816956,2210990816956,780903232752,519842612556,2167311113700,1367924188716,1523988244560,77274906032,-328678771099,66333694288,130150538784,5746226119372,878812165352,128664573828],_lc [Af1,Aq,Aag,An,Av,Ao,Af,As,Ar,A2,Iv,Am,Af8,AfU,Af4,AN,XJ,.le xv4 xk4] [1,AkO,AlS,871768001508,5854632385,5854629373,5854629373,AlU,Ali,An6,Alj,110668113373,AlV,AlT,AlW,Aj5,Am2,122377372096],_lc [Af1,Aq,Aag,An,As,Ar,A2,Iv,KI,Af8,Rh,AfU,Af4,XJ,AK,A5,Ha,.le (.add xk4 xk1) xv4] [2,AkQ,AkR,AoJ,AkT,AkP,AoK,155370754332,AiV,AkU,-69970630119,AkS,AkV,Ai7,35127770214,Aj5,AiV,35127776284],_lc [Af1,Aq,Aag,AP,Av,AH,As,Ar,A2,FS,KI,Zt,Af8,AfU,Af4,H8,FW,J3] [78,6639214576956,2539591807506,23498747573936,3126317665978,2289574795916,3806903259666,101351035598,0xe2a3a11c96a,4496300704324,7429442692230,0xd04541ae7db,376715166906,323376759654,634483876572,0x6c15409ca5de,37934926819236,1530060749012],_lc [Af1,Aq,Aag,An,Av,AH,As,Ar,A2,FS,Iv,KI,Af8,AfU,Af4,XJ,H8,JZ] [705,60008285599410,22954002875535,584437674880416,28257101980955,5774713903185,34408548693135,24483702956451,0x800783033a03,40639640981390,7865383903810,59285348122115,3404925547035,2922828404565,5734758115170,0xf6c1a9ec283d,0x83e076e48e1b,2045572471797],_lc [Af1,Aq,Aag,An,Av,AH,As,Ar,A2,FS,KI,JI,Af8,AfU,Af4,XJ,H8,J1] [450,38303161020900,0xd5350eda0de,326037534170379,20245540891170,7401903119820,21962903421150,0xd95545265c5,87202121269086,28149289189320,42862169378250,110454640911,2173356732150,1865635151850,3660483903300,0x9caea1d79208,89338085010230,1486442359988],_lc [Af1,Aq,Aag,An,As,Ar,A2,FS,Iv,KI,A0,Am,Af8,AfU,Af4,XJ,Ab,A9] [3,AoL,Al0,2632867892643,Al1,Al2,AlZ,Aj5,AoM,Aj5,52691664357,314440452000,Al3,Al4,Al5,830908319058,-225626315867,367132116288],_lc [Af1,Aq,Aag,AP,Ao,Af,As,Ar,HN,AM,KI,Am,Zt,Af8,AfU,Af4,AW,F8,H5] [1404,0x6cb0a079de38,45712652535108,477318727998661,6164923672557,6164923672557,68524258673988,35840412499921,5491567445777,0x3937041a0f881,0x79a06f44116c,0xbdd70ee5b9c9,97216273329786,6780873004308,5820781673772,0xa6317597378,358797371640165,0xc5722c8a478f,0xe2a3a11c96a],_lc [Af1,Aq,Aag,Af2,AP,An,Av,Ar,A2,FS,AM,Iv,KI,Am,Zt,Af8,AfV,Af7] [6,Al6,Am4,Am5,AiY,3603919147170,205358198068,Alk,Am6,310741508710,AoN,260754083000,310741508710,2290697542116,415454159529,Am7,Am8,Am9],_lc [Af1,Aq,Aag,Af2,AP,An,Av,Ao,Af,As,Ar,A2,FS,Iv,KI,Am,Af8,Zg,.le (.add (.mul (-6) (.k 16)) (.mul (0) (.mul (4) (.add (.sub xv3 xv4) xv7)))) YKA] [6,Al6,Am4,Am5,AiY,AoO,AoP,AiV,AiV,Am8,Alk,Am6,Ajl,AoQ,Ajl,2325825318354,Am7,415454159529,Am9]]
+theorem Aqc:FQ.YKv 18 Aqb=true:=by decide +kernel
+@[reducible] def Aqd:List FQ.C:=[_lc [AfT,Aq,AfU,WF,AP,Av,AH,At,KH,Ar,HN,A2,FS,Iv,AfV,Yh,AfW,AfX,JF] [252,Apf,Al7,Al8,Al9,Ama,Amb,Amc,Amd,Ame,Amf,Amg,Amh,Ami,58132530214752,6972091142499,Amj,Amk,67893960134238],_lc [AfT,Aq,AfU,WF,AP,Av,AH,At,KH,Ar,HN,A2,FS,Iv,AfV,QX,Af9,AfX,JF] [252,Apf,Al7,Al8,Al9,Ama,Amb,Amc,Amd,Ame,Amf,Amg,Amh,Ami,58132530214752,-3320851832487,Amj,Amk,67893960134238],_lc [AfT,Aq,AfU,WF,AP,Av,AA,AH,At,Ar,Ap,HN,FS,Iv,AT,AfW,AfX,H4,Agd] [344,Ao7,Ao8,Ao9,0x7700741be6f4,59579630277880,Apa,23587397119378,Apb,7411432948684,68687651626504,6531471558572,65621606754688,Apc,7292671816069,Apd,Ape,64397418316537,22789066083546],_lc [AfT,Aq,AfU,WF,AP,Av,Ag,AA,At,Ap,HN,A2,AM,Iv,AfV,AgP,JF,AgQ,.le (.mul (4) (.add (.sub xv3 xv4) xv7)) (.mul (16) (.neg (.k 13)))] [2,AkQ,AkR,AkS,717630225246,1925038381018,1960166151232,AkP,AkT,331009635433,AkP,68337176349,0xeaaad6df26,AlY,262311888886,AkU,439312254180,AkV,28656656298],_lc [AfT,Aq,AfU,WF,AP,At,Ar,Ap,HN,FS,AM,Iv,AfV,AgP,JF,AgQ,AgS,AK,G9] [12,Aj4,Ajm,Ajn,4769193928735,Ajo,463412577259,AiY,22967812529,22967812529,6798474013485,Aku,5281171951388,Ajp,4489523834116,Ajq,291472639471,187798808755,6312093605709],_lc [AfT,Aq,AfU,WF,AP,At,Ar,Ap,HN,A2,FS,AM,Iv,AfV,AgP,JF,AgQ,AgS,Ez] [1,AkO,AlS,AlT,381782926665,AlU,22967814042,11874597136,17563885107,187798808755,17563885107,143992181425,Alj,314898456779,AlV,311527383258,AlW,8639485893,84338327978],_lc [AfT,Aq,AfU,WF,AP,Ag,At,Ar,Ap,HN,A2,AM,Iv,AfV,AgP,JF,AgQ,Ab,FC] [2,AkQ,AkR,AkS,746286881544,842556555610,AkT,28656656298,159069697645,52406742000,240277114137,664008680238,AlY,491565139270,AkU,553938879372,AkV,-807428785396,-52406742000],_lc [AfT,Aq,AfU,WF,AP,Av,AA,Ao,Af,At,Ar,Ap,FS,Iv,AfV,AgP,H4,AgQ,AgA,.le (.sub xv4 xv6) (.mul (2) xk9)] [3,AoL,Al0,Al4,1681572571258,4519589810935,742159000744,Ana,Ana,Al1,Al2,AlZ,AoK,AoR,1704411980789,Al3,1314440455000,Al5,1632867889643,483532135942],_lc [AfT,Aq,AfU,WF,AP,An,Av,AA,Ao,Af,At,Ar,Ap,FS,Iv,AfV,AgP,H4,AgQ,Adu] [1,AkO,AlS,AlT,399346811772,483532135942,861820422389,86208954934,172155955686,172155955686,AlU,Ali,An6,190760484752,Alj,245782569635,AlV,276969439686,AlW,221934539253],_lc [AfT,AfU,WF,AP,An,Av,Ao,Af,At,Ar,Ap,A2,FS,Iv,AgU,AgP,H4,AgQ,AgV,L1] [4,AiK,AiL,935585836614,3919532775190,483110456922,26822412270,26822412270,AiM,Ai2,323245237457,475448386107,446076348270,AiX,AiJ,AiN,446076348270,AiO,661801410474,435864663936],_lc [AfT,AfU,WF,AP,An,Av,Ao,Af,At,Ar,Ap,FS,Iv,KI,AgU,AgP,H4,AgQ,AgB,AgV] [2,AkR,AkS,467792918307,1959766387595,400038023830,13411206135,13411206135,AkT,AkP,Am2,381520969504,32015735201,158482795369,AkQ,AkU,223038174135,AkV,217932331968,330900705237],_lc [AfT,Aq,AfU,WF,AP,Av,AA,AH,At,Ar,Ap,HN,FS,Iv,AT,AgP,H4,AgQ,Agd] [344,Ao7,Ao8,Ao9,0x7700741be6f4,59579630277880,Apa,23587397119378,Apb,7411432948684,68687651626504,6531471558572,65621606754688,Apc,7292671816069,Apd,64397418316537,Ape,22789066083546],_lc [AfT,Aq,AfU,AP,Av,AA,Ao,Af,At,Ar,Ap,FS,Iv,AfV,QX,Af9,AfX,Bh,H4,.le xv4 (.k 17)] [12,Aj4,Ajm,Anc,18078359243740,9500107561548,Ane,Ane,Ajo,Akv,AiY,2289125817024,Aku,19880591040300,1806736428215,Ajp,Ajq,Ajn,Apg,Anf],_lc [AfT,AfU,AP,An,Av,Ao,Af,At,Ar,A2,Iv,AgU,QX,Af9,AfX,Bh,AN,Ag4,N7] [4,AiK,46837034852,3929744459524,23418529540,23418517492,23418517492,AiM,Ai2,Ai7,AiX,AiJ,-52711933849,AiN,AiO,AiL,AiE,892152696540,1550550212236],_lc [AfT,Aq,AfU,AP,An,Av,AA,AH,At,Ar,Ap,FS,Iv,QX,Af9,AfX,Bh,H4,Aga] [44,3745197966488,1432590250388,0xffb20b19950,33994143333824,7620650384380,839584391852,Aj6,2147483890068,1783394762556,8785629859204,8393461329088,4190967672540,959009681151,212505991588,357913981656,182417659292,9233045720940,-4907213813452],_lc [AfT,Aq,AfU,WF,AP,An,Av,AH,At,Ar,Ap,FS,Iv,Agb,QX,Af9,AfX,H4,Agd] [344,Ao7,Ao8,Ao9,0x7cf12e26aea0,0xcde1ae0b478f,60419214669732,0xce63217a95c,Apb,0xc1bb985f177,63650145275392,66461191146540,Apc,209896097963,6543638880076,Apd,Ape,66461191146540,26916611743552],_lc [AfT,Aq,AfU,AP,An,Av,Ao,Af,At,Ar,FS,KI,AfV,QX,Af9,AfX,Bh,AZ,F8,H4] [20,AjW,AjX,Aph,Anf,Ang,Aj6,Aj6,AjZ,Anh,Ani,Aj1,Api,Apj,Aj2,Aj3,AjY,Aj0,2741426247368,4651650636708],_lc [AfT,AfU,WF,AP,Av,Ao,Af,At,Ar,HN,A2,FS,Iv,KI,AgU,P7,QX,Af9,AfX,Agn] [516,0xf47a47a4b3c,2139261640788,0xb0b0e028b0e4,0xc95b2fe6f9fc,50177922270756,50177922270756,25184129256252,9125123382312,Apg,0x5db4e29d0d0c,29744758505528,31193095760104,17955525126956,43920957970632,0xb5eb034de48c,-6799839466521,2492115719532,4197354875784,84933279524784],_lc [AfT,WF,AP,An,Av,Ao,At,Ar,A2,FS,Iv,KI,AgU,Bp,TK,Yh,AfW,Au,AfX,Ag4] [24,99500541432,210766656636,23578466757144,1383477212080,AoN,Aop,972760779576,Aoq,Am1,902505227048,Am1,Aon,AoN,9268173497178,681572568357,Aor,Aoo,Aos,5352916179240],_lc [AfT,Aq,WF,AP,An,Av,Ao,At,Ar,FS,KI,AfV,Bp,Yh,AfW,Au,AfX,AZ,F8,H4] [28,2383307796856,116083965004,9514067929920,21329428885216,0xa7a3a097f6c,Aj6,1366580657316,1134887576172,5341293573056,2666979427980,3729187990268,Aj6,22820204985,135231085556,911648341156,227763442872,5590855364948,3504468186376,6178782331452],_lc [AfT,AfU,WF,AP,An,Ag,At,Ar,A2,Iv,AgU,TK,AT,AfW,YK,AfX,AN,Ag4] [4,AiK,AiL,70255552344,4070255552428,70255540428,AiM,Ai2,Ai7,AiX,AiJ,1527131694744,Akw,AiN,122377372119,AiO,AiE,892152696540],_lc [AfT,Aq,AfU,WF,AP,An,Av,Ao,At,Ar,HN,FS,KI,Bp,P7,TK,AfW,YK,AfX,H5] [216,AoB,AoC,AoD,30528201305220,39928787494580,0xa83381d70a28,38878911466122,AoE,5695683329720,663082815772,33217328470792,AoF,38878911466122,66561762903192,4208311402178,AoG,0xb541d4c53b5,AoH,AiY],_lc [AfT,AfU,WF,AP,Av,Ao,At,Ar,HN,A2,FS,Iv,KI,AgU,Bp,P7,TK,ZT,Af4,AfX] [1032,33600753145464,4278523281576,0x9940a72c8c44,342431121205168,75266883406134,50368258512504,18250246764624,23578466757144,0xbb69c53a1a18,59489517011056,62386191520208,35911050253912,87841915941264,75266883406134,0xd157e2b279b8,0x83aca94b8c4e,26144159500731,4984231439064,8394709751568],_lc [AfT,AfU,WF,AP,An,Av,AH,At,Ar,A2,FS,Iv,KI,AgU,P7,TK,Z6,Af9,AfX] [12,Ajm,Ajn,2852096970414,Apg,Anj,AiV,Ajo,Akv,AiY,AiE,Apk,AiE,Aj4,2676458089620,1940064770850,158135801547,Ajp,Ajq],_lc [AfT,Az,AH,Ao,Af,At,Ar,Ap,A2,Al,Iv,AgU,Ac,Ag4,Ahj,YM,Ahe,Ahh,AL] [56,4067542212338,4805225553656,245894391498,245894391498,2733161314632,2269775152344,8373311846513,2808398883383,26430963671570,5333958855960,4766615593712,-0xb59cf197eda,0xb5c16395008,1823296682312,232167930008,270462171112,455526885744,28585458761766],_lc [AfT,AP,An,At,Ar,Ap,A2,Al,Iv,AgU,Ac,Ag4,Ahj,YM,Ahe,Ahh,BT,AK] [1,17563888086,618217079314,AlU,Ali,104424140606,Alj,381782923686,Alj,AkO,-46857304476,223038174135,AlS,AlT,AlV,AlW,Anl,17563885107],_lc [AfT,AP,An,At,Ar,A2,FS,Iv,KI,AgU,Ac,Ag4,Ahj,YM,Ahe,Ahh,Ab,EJ,AE] [3,1198040435316,3000000009000,Al1,Al2,AlZ,Aj5,AoM,Aj5,AoL,-158135801547,669114522405,Al0,Al4,Al3,Al5,-120242987153,Anl,Apl],_lc [AfT,Aq,WF,AP,An,Av,Ao,At,Ar,Ap,FS,KI,AfV,Ii,Aj,HD,Q7,Au,.le (.mul (-9) (.k 16)) YKA,AfX] [4,AiJ,AiL,834345308080,947832255968,3744954154612,1526083878016,AiM,Ai2,Ai7,AkW,AiX,0xf63acbe134,AkW,0xfa027b2078,-1145086816876,317099776909,AiK,AiN,AiO],_lc [AfT,Aq,AfU,WF,AP,Av,AA,Ao,At,Ar,Ap,FS,Iv,Ii,HD,Ag4,Q9,Af7,Ahd,AdM] [4,AiJ,AiK,AiL,597387244088,4692786410580,1166702514516,AoJ,AiM,Ai2,Ai7,AkW,AiX,Ana,-2929744456524,-4626863674100,435578808905,AiN,AiO,3332357215304],_lc [AfT,AfU,WF,AP,An,Av,Ao,At,Ar,A2,Iv,AgU,Ii,HD,Ag4,Q9,Af7,Ahd,TF,AN] [2,AkR,AkS,781129735425,1929744453524,35127782262,AiV,AkT,AkP,Am2,AlY,AkQ,Anl,-17563888119,410948572032,-23428652238,AkU,AkV,746001959253,Ajl],_lc [AfT,Aq,AfU,WF,AP,An,Av,Ao,Af,At,Ar,FS,KI,HD,Ag4,Q9,Af7,Ahd,AZ,F8] [20,AjW,AjX,AjY,Aph,Anf,Ang,Aj6,Aj6,AjZ,Anh,Ani,Aj1,-4651650636708,-3140175078676,Apj,Aj2,Aj3,Aj0,2741426247368]]
+theorem Aqe:FQ.YKv 19 Aqd=true:=by decide +kernel
+@[reducible] def Aqf:List FQ.C:=[_lc [AfT,Aq,AP,An,Av,Ao,At,Ar,Ap,FS,Iv,KI,AfV,HG,Ii,HD,Au,Ag5,Ahy,Ahg] [4,AiJ,1297973049607,2972915034367,1208155939340,257684770380,AiM,Ai2,Ai7,AkW,317099776909,63897284231,82205216404,170571812291,128842385190,Apn,AiK,AiL,AiN,AiO],_lc [AfT,Aq,AfU,Av,AA,Ao,At,Ar,Ap,FS,Iv,AfV,Ii,HD,Rc,Bh,Ahz,Ag9,.le xv4 (.k 11),AI] [4,AiJ,AiK,7082335386932,2361477002692,3194774494176,AiM,Ai2,Ai7,AkW,AiX,8211187138628,1597387247088,-4721906188788,734272430949,AiL,AiN,AiO,6319293435744,2389548976352],_lc [AfT,Aq,AfU,AP,Av,Ao,Af,At,Ar,Ap,FS,Iv,AfV,Ii,HD,Rc,Bh,Ahz,Ag9,AU] [20,AjW,AjX,7150495293772,Ang,2504083741364,831201858028,AjZ,Anh,Aj0,Ani,Aj1,Api,836440941668,-4651650636708,Apj,AjY,Aj2,Aj3,0xce1075d230c],_lc [AfT,AfU,Az,An,At,Ar,A2,Iv,KI,AgU,HD,Ag4,Rc,Bh,Ahz,Ag9,AN,AK,X3] [4,AiK,70255552608,Ane,AiM,Ai2,Ai7,310741508664,Akw,AiJ,Akw,0xf06f8f1e94,App,AiL,AiN,AiO,AiE,70255540428,Aj6],_lc [AfT,Aq,AfU,AP,AA,Ao,At,Ar,Ap,FS,Iv,AfV,Ii,HD,Rc,Bh,Ahz,Ag9,Ab,.le xv4 (.k 12)] [4,AiJ,AiK,597387244088,1166702514516,AoJ,AiM,Ai2,Ai7,AkW,AiX,4626863674100,Ana,-2929744456524,435578808905,AiL,AiN,AiO,-4692786410580,3332357215304],_lc [AfT,AfU,AP,An,At,Ar,Ap,FS,KI,AgU,HD,Ag4,Bh,Ahz,Rc,Ag9,Ab,FC,TB] [4,AiK,1597387247088,Ane,AiM,Ai2,Ai7,AkW,AiX,AiJ,Akw,0xf06f8f1e94,AiL,AiN,App,AiO,-692786398580,452300430344,Aj6],_lc [AfT,Aq,AfU,AP,An,Av,Ao,Af,At,Ar,A2,FS,KI,AfV,HD,Rc,Bh,Ahz,Ag9,F8] [60,Aoe,Aof,23960808706320,44991214982736,22416573339412,5002928399088,5002928399088,Aoh,2431901948940,Aoi,Aom,5714955917100,9420525236028,-0xcb123f392ec,1535146310619,Aog,Aoj,Aok,0xebe77b5cad0],_lc [AfT,WF,Av,AA,At,Ar,A2,FS,Iv,AgU,HD,Ag4,Rd,Au,Af4,AfX,GG,JS,.le (.sub xv4 xv6) (.mul (2) xk4)] [732,3034766513676,0xf8fcf8c97654,0xec9476242a54,35726322898404,18090737056716,0x84eebe7f8994,42196052763656,69722462188620,62306475260664,-24156,0x947cd95a228c,-69681411846645,23833092347364,3535326950964,5954387149368,0xde4de2e56c20,5789233360176,0xb2be48cbe1b0],_lc [AfT,WF,Av,At,A2,FS,Iv,AgU,Ah,HG,HD,Ag4,Rd,Au,Af4,AfX,JS,X0,QE] [24,99500541432,6183209924347,Aop,Aoq,Am1,2285982366840,Aon,5221266027123,2931096576009,19876748906376,33382027687956,-5250331053450,Aoo,Aor,Aos,Akv,0xaccbeeee60a,7603132420261],_lc [AfT,WF,Av,At,A2,FS,Iv,AgU,HD,Ag4,Rd,Au,Af4,AfX,FY,GG,JS,LP,AI] [12,Ajn,3715085439572,Ajo,AiY,AiE,Aku,Aj4,5028195721572,0xb9498f92f5c,-2625165526725,Ajm,Ajp,Ajq,1676065240656,3234113490960,Alk,1622146389088,4682215131468],_lc [AfT,Aq,WF,AP,Av,At,Ar,A2,Iv,AgU,HD,Rd,Au,Af4,AfX,A5,GG,LP,AU] [4,79098064972,AiL,485625380624,485625392804,AiM,Ai2,1144562908512,AiX,261374477436,-485625380756,App,AiK,AiN,AiO,Ajl,555880933232,0xf27e9d2704,2888238145536],_lc [AfT,WF,AP,An,At,Ar,FS,Iv,KI,AgU,HG,Jt,Ag4,Rd,Au,Af4,AfX,Aar,H5] [540,AmX,0x6812e0d91334,0x6d8e488e5c3e,AmY,0xe7549fe4792,83043321176980,48987794319616,2446808934284,An7,41401441526082,88491090681452,308799210654380,-68598882767625,AmW,AmZ,Am0,73558823219200,5990202176730],_lc [AfT,WF,Av,At,A2,KI,AgU,HG,AS,Jt,Ag4,Rd,Au,Af4,AfX,A5,JT,AI,Adj] [2,AkS,1944128888742,AkT,AoK,AlY,AkQ,71606153640,697472660484,1174177717932,4856362605438,-1462860469029,AkR,AkU,AkV,Aj5,Ali,4864243103362,4101331524966],_lc [AfT,WF,AP,An,At,A2,KI,AgU,HD,AS,Ag4,Rd,Au,Af4,AfX,A5,JT,Ec,TE] [32,132667388576,38719385432064,27319938710456,1561806465504,9156503268096,3047976489120,2723780339264,2068068591252,3383047012776,0xa40c88b4408,1504898595105,0xf2951d69e0,154549812064,260301077568,2766954279584,648507186384,5505163965972,34021359998820],_lc [AfT,WF,AP,At,Ar,A2,FS,Iv,AgU,HG,AS,Ag4,Rd,Au,Af4,AfX,AX,JT,AU] [900,3731270303700,0x7d1a0ea5d5bf6,43925806842300,31997802303582,0xa371142fb18c,51880392742200,85724338756500,76606322041800,24761342464930,0x88a1fc7dea70,0x5c7c4ff080d4,-36898402986465,29302982394300,4346713464300,7320967806600,592182855731280,2240363465259,0x697736047c9d4],_lc [AfT,WF,Av,At,Ar,A2,FS,Iv,AgU,HD,Jt,Ag4,Rd,Au,Af4,AfX,Wf,GG,.le (.sub (.sub (.sub (.sub (.add (.mul (5) (.add (.add (.sub (.mul (8) xv3) (.mul (4) xv7)) xv8) xv6)) (.mul (15) xv6)) (.mul (42) xv0)) (.k 21)) (.mul (15) xv8)) (.mul (20) (.sub (.add (.add (.sub (.mul (2) xv4) xv7) xk1) xv6) xv8))) (.mul (2) YKy)] [372,An2,72811109492272,An4,6777296682288,74278506991452,21443895666776,35432726686020,An0,32755055796308,0xee530bba824,0xc29f87350724,-47493647917035,An1,An3,An5,45204504627916,57900979085300,4150247700570],_lc [AfT,WF,An,At,Ar,A2,KI,AgU,HD,Jt,Ag4,Rd,Au,Af4,AfX,A5,AK,AhG,X3] [380,1575425239340,318567584810312,18546451777860,0xbb5d436e2e4,0x62e47c3b06a0,36194720808300,32344891528760,23562379189860,0xab7059f07b0,0xa2cd9f339f2c,-18752354914965,0xb40aabd4944,1835279018260,3091075296120,32857582070060,31938959577540,1263234161844,0xa28b352498d0],_lc [AfT,WF,AP,An,At,Ar,A2,FS,KI,AgU,HD,AS,Ag4,Rd,Au,Af4,AfX,JT,Ab] [660,2736264889380,378056621117040,467148823939744,32212258351020,21026535170964,0x77db75340abc,38045621344280,62864515088100,56177969497320,-3803037593060,0xaa30d9f39ad0,0x7ef6f3f17804,-39251428115055,21488853755820,3187589873820,5368709724840,2862193133688,-717716761591420],_lc [AfT,AfU,WF,AP,An,Av,AA,AH,At,Ar,Ap,FS,Iv,HG,HD,Aga,Hv,Ahy,AhI] [8,An9,33166847144,2875104600459,6267936031709,1385572797160,65469009323,128842385190,Aoa,324253593192,Aob,1526083878016,761994122280,319669893717,All,-759460594164,-680945084816,38637453016,65075269392],_lc [AfT,AfU,WF,AP,An,Av,AH,Ao,At,Ar,Ap,FS,Iv,HG,Ii,HD,Agc,Jb,Ahy,AhI] [18,586059647886,74625406074,6256211070733,0xc9a6a433570,3903166905486,191691852693,392814055938,878516136846,729570584682,3594121306038,3433688725536,1714486775130,735624513194,196407027969,-1423222213923,-1263546532580,Al6,86934269286,146419356132]]
+theorem Aqg:FQ.YKv 19 Aqf=true:=by decide +kernel
+@[reducible] def Aqh:List FQ.C:=[_lc [AfT,Aq,AP,An,Av,AA,Ao,Af,At,Ar,Ap,FS,Iv,AfV,Bk,Ag5,Ag6,Ag7,ZL,Ag8,Ag9] [20,AjW,Aph,Anf,Ang,836440941668,644211925950,644211925950,AjZ,Anh,Aj0,Ani,Aj1,Api,0xee493bd292,AjY,AjX,Aj2,Apl,511735272637,Aj3],_lc [AfT,Aq,WF,AP,An,Av,AH,At,KH,Ar,A2,FS,Iv,AfV,Ac,Ag6,Ag8,Ag7,AaO,Ag9] [12,Aj4,Ajn,Anc,Apm,Anj,AiV,Ajo,AiE,Akv,AiY,AiE,Aku,2768215724512,All,Ajm,1225816428415,Ajp,1616522860339,Ajq],_lc [AfT,Aq,AP,An,Av,AH,At,Ar,Ap,FS,Iv,JI,AfV,Bk,Aha,Ym,Ahb,ZL,Ahc,Ahd] [680,57880332209360,0xf6fa84e74160,397483585797343,0xccad48977a74,0xfcf61f9604c,33188387391960,25632023329671,0x6d7339da45f0,0x785120ddbd2c,64769500393800,643177363883,55033387552624,26174555520304,2819182007240,22140031142360,3284183506360,33072459771723,30253277764483,5531397898320],_lc [AfT,Aq,AP,An,Av,AH,At,KH,Ar,A2,FS,Iv,AfV,Ac,Aha,Ahc,Ym,Ahb,AaO,Ahd] [12,Aj4,Anc,Apm,Anj,AiV,Ajo,AiE,Akv,AiY,AiE,Aku,2768215724512,All,Ajn,1566772589623,Ajm,Ajp,1616522860339,Ajq],_lc [AfT,Aq,AP,An,Av,AH,At,Ar,Ap,FS,Iv,JI,AfV,Bk,Ag6,Aha,Ahe,ZL,Ahf,Ahg] [680,57880332209360,0xf6fa84e74160,397483585797343,0xccad48977a74,0xfcf61f9604c,33188387391960,25632023329671,0x6d7339da45f0,0x785120ddbd2c,64769500393800,643177363883,55033387552624,26174555520304,22140031142360,2819182007240,3284183506360,33072459771723,8113246622123,5531397898320],_lc [AfT,Aq,AP,Av,Ao,Af,At,Ar,A2,FS,Iv,KI,AfV,Ac,Ag6,Aha,Ahf,Ahe,AaO,Ahg,PT] [6,Al6,5964872241564,AoP,AiV,AiV,Am8,Alk,Am6,Ajl,AoQ,Ajl,Ank,Apn,Am4,Am5,2727079993323,Am7,AoA,Am9,AoO],_lc [AfT,Aq,AP,An,Av,Ao,Af,At,Ar,A2,FS,Iv,KI,Ac,Ag6,Aha,Ahf,Ahe,AaO,Ahg,N3] [12,Aj4,1989448962978,Ank,761994158516,Akw,Akw,Ajo,Akv,AiY,AiE,Apk,AiE,All,Ajm,Ajn,484012226571,Ajp,924468929211,Ajq,2802712778286],_lc [AfT,Aq,AP,Av,Ao,Af,At,Ar,A2,FS,KI,AfV,Ac,Ag6,Aha,Ahf,Ahe,AaO,Ahg,F8,PT] [6,Al6,5964872241564,AoP,AiV,AiV,Am8,Alk,Am6,Ajl,571495591710,Ank,Apn,Am4,Am5,2727079993323,Am7,AoA,Am9,AoQ,AoO],_lc [AfT,Aq,AP,An,Av,Ao,Af,At,Ar,A2,FS,KI,Ac,Ag6,Aha,Ahf,Ahe,AaO,Ahg,F8,N3] [12,Aj4,1989448962978,Ank,761994158516,Akw,Akw,Ajo,Akv,AiY,AiE,Aku,All,Ajm,Ajn,484012226571,Ajp,924468929211,Ajq,Apk,2802712778286],_lc [AfT,Aq,WF,AP,Av,AH,At,KH,Ar,Ap,HN,FS,Iv,AgU,JI,Bk,Ag6,Ahe,ZL,Ahh] [1392,52106430429552,5771031403056,533835033300893,339265307426728,74551579076662,67938581249424,65403700349173,31957932525035,0xeb47d03e8340,22055728685731,0xf46c963121d8,0x78964faeb330,66378014328432,802154668214,23741755512008,45321946103184,6722916824784,45321946103184,0xa4c5d2abce0],_lc [AfT,AP,Av,AH,At,KH,Ar,HN,A2,FS,Iv,AgU,Ac,Ag6,Aha,Ag4,Ahe,AaO,Ahh,Ahi] [252,Al9,Ama,Amb,Amc,Amd,Ame,Amf,Amg,Amh,Ami,Apf,Apo,Al7,Al8,19207256860260,Amj,33946980067119,Amk,24697389311679]]
+theorem Aqi:FQ.YKv 20 Aqh=true:=by decide +kernel
+@[reducible] def Aqj:List FQ.C:=[_lc [AfT,AP,Av,AH,At,KH,Ar,HN,A2,FS,Iv,Ac,Ag6,Aha,Agn,Ahk,Ahl,AaO,Ahn,Hv,Ahi] [252,Al9,Ama,Amb,Amc,Amd,Ame,Amf,Amg,Amh,Ami,Apo,Al7,Al8,0xabaa038b84c,Amk,Amj,30295740757107,3651239310012,-21449770171704,0xf69a4a17f13],_lc [AfT,AP,An,AH,Ao,Af,At,Ar,A2,Al,Iv,JI,Ac,Aha,Agn,Ahk,Ahl,AaO,Ahn,Hv,Ahq] [880,0x764643eaadbc,333770732179115,0xb1333ca62f4,3864054723540,3864054723540,42949677801360,32207967764091,0x86a2a8f27ca8,0xc95849f54c84,83819353450800,1153309162343,-46386501787120,3648353185840,41194714581680,7158279633120,4250119831760,17964912452080,0xb98aca60270,-74903959329760,28651805007760],_lc [AfT,AP,An,Av,AH,At,KH,Ar,A2,FS,Iv,Ac,Ag6,Aha,Ahk,Ahl,AaO,Ahn,Agc,Jb,Ahi] [12,Anc,Apm,Anj,AiV,Ajo,AiE,Akv,AiY,AiE,Aku,All,Ajm,Ajn,Ajq,Ajp,1442654321767,173868538572,-221273565524,AiJ,806971810951],_lc [AfT,AP,Av,AH,At,KH,Ar,HN,A2,FS,Iv,Ac,Aha,Ahk,Ahl,AaO,Ahn,Agc,Jb,Ahq,.le YKO (.sub (.mul (4) YKx) (.k 16))] [252,Al9,Ama,Amb,Amc,Amd,Ame,Amf,Amg,Amh,Ami,Apo,Al8,Amk,Amj,5144497656732,28802482410387,-4646744876004,7149923390568,Al7,25151243100375],_lc [AfT,Az,AH,Ao,Af,At,Ar,Ap,A2,Al,Iv,Ac,Aha,Ahk,Ahl,Agc,Jb,Ahq,Ahs,Aht,AL] [168,0xb192539dcd6,0xd1c69495ce8,737683174494,737683174494,8199483943896,6809325457032,25119935539539,8425196650149,79292891014710,0xe8dba2b2748,-37441063648398,696503790024,1366580657232,811386513336,-3097829917336,4766615593712,5469890046936,3429665104488,2434159540008,85756376285298],_lc [AfT,AP,An,At,Ar,Ap,A2,Al,Iv,Ac,Aha,Ahk,Ahl,Agc,Jb,Ahq,Ahs,Aht,BT,AK] [3,52691664258,1854651237942,Al1,Al2,313272421818,AoR,1145348771058,AoR,-140571913428,Al4,Al5,Al3,-55318391381,AkO,Al0,61244019723,43467134643,52691664357,52691655321],_lc [AfT,AP,An,At,Ar,A2,FS,Iv,KI,Ac,Aha,Ahk,Ahl,Agc,Jb,Ahq,Ahs,Aht,Ab,EJ,AE] [3,1198040435316,3000000009000,Al1,Al2,AlZ,Aj5,AoM,Aj5,-158135801547,Al4,Al5,Al3,-55318391381,AkO,Al0,61244019723,43467134643,-120242987153,Anl,Apl],_lc [AfT,AP,An,Av,AH,At,KH,Ar,A2,FS,Iv,AgU,JI,Ac,Ag6,Aha,Ahk,Ahl,AaO,Ahn,ZC] [540,0xc4214b6c5990,0xd773165c812f,37783173906560,9650468040220,AmY,47267671864340,19466202107607,88456315718316,47267671864340,An8,20685218368140,806971810951,-28464444278460,AmW,AmX,Am0,AmZ,28605712986720,7824084235740,25278574856940]]
+theorem Aqk:FQ.YKv 21 Aqj=true:=by decide +kernel
+@[reducible] def Aql:List FQ.C:=[_lc [Af1,Aq,Aag,Af2,AP,Av,KH,Ar,Ap,HN,Iv,JI,Ad,QX,WX,Ha,AfV,Af7] [2342,0xb54e03aa776c,76252871963834,9709594501406,0xbdaa1d9af0d8,0x4b3f717f7d706,651315452059074,44491228007760,418384715980546,44277711322176,0xcae2695facbe,2052100025674,682454183087820,-320693322010777,0xa4992f43d82,695593163381250,0x67f5a3ad54ba,19050785114508],_lc [Af1,Aq,Aag,Af2,Az,As,Ar,AQ,A2,FS,KI,GJ,QX,WX,Af3,Af4,Ec,H5] [5212,443635722757624,0x9a569f16bc64,21608200914316,5265312215589446,0xe75b4786fc64,94244277843042,5451356379346060,0x678d9f536ff8,746701333499404,496439170665420,0x924599cabfb7a,-926431013005885,25172300639924,32757918216086,42396538008888,0xa47bd40a67b00,51491101689374],_lc [Af1,Aq,Aag,Af2,Av,As,KH,Ar,HN,A2,KI,Ak,QX,WX,Af4,AN,Mr,.le (.add xk5 xk1) xv8] [7668,652685863796136,0xe310d3a83a4c,31790422987524,0xfc06f68dd7b04,374247874296396,0x3dd30c9b80ee8,0x8ce3eece06b0,0x7a4472a25a70,0x57085fde844dc,730371366205380,0x87f0402ab61a4,-499624613033211,37033998715836,62374645712232,0x4b60c10702608,0x9c159baefa2,0x68e2c90e344c8],_lc [Af1,Aq,Aag,Af2,Av,As,KH,Ar,A2,KI,Ad,GJ,QX,WX,Af3,Af4,F8,H5] [2932,0xe2fab30ba0a8,95462604866764,0xb0e352b4e84,781096458717284,0x82262f81c4cc,957033481827208,76304120491824,0xbefcf31f441c,0xfdfecf8f9b44,524679656956324,976644986281314,-364186176271755,0xce1071d383c,0x9db7ba9a48a,23850086232168,0xe8700a27da26,20858267006880],_lc [Af1,Aq,Aag,Af2,Az,Av,Ax,As,KH,Ar,Ap,KI,Ad,QX,WX,AgI,Af4,My] [8480,721801789904960,0xfb1c5b7298e0,35156857972640,0xd83ffe952d260,4704004986383520,0x438868093ad30,413878713358560,0x774fba511efc8,39849235762760,0x603fbf1665b60,807713769616800,0x89edd5b0a4300,-0x5e201766f5310,40955700196960,90008630246984,68979785555520,AoI],_lc [Af1,Aq,Aag,Af2,Az,Av,Ar,Aco,AQ,A2,FS,KI,QX,WX,AgI,AgJ,AfV,Af7] [4920,418781227161840,0x91b10e6a5648,20397610993560,0x5ab8c45d63ae4,0xb359da7aa0e8,72498573756880,0x40155b09d4ecc,0x5e30ce27703bc,982393156983720,283612813657360,0x5ab8c45d63ae4,-713824997172850,23762033604840,33889704752687,29568988275413,0xda6518e2d648,40021290676080],_lc [Af1,Aq,Aag,Af2,Az,Av,As,Ar,Iv,KI,Ad,GJ,QX,WX,Ms,Af4,AZ,H5] [11580,985668010271160,377031706806660,48009011240940,0xd7652c52d94fc,6261595417534100,565178714704260,0xe298c1a6897c,596206496762990,506779995237310,0xb7bef555f74c4,0xcf5c2bacb1176,-0x4dcb5c6e2b109,55927713240660,0x5cc5a705fe32,94196452444920,0x72daf89257f9c,0xebca6195f2c],_lc [Af1,Aq,Aag,Af2,Az,AH,Ao,Af,As,Ar,Ap,A1,Iv,KI,QX,WX,Ms,Af4,Ha] [5616,478023449540832,0xa64d39aa1510,23283126695088,579132018626588,0xed2ded904b44,24659694690228,24659694690228,0xf94a30631510,0x685da8d68014,0x3fbe05500a5d0,0x5b58700e19a80,381831023885616,0x8b3bc6854880,-843260504337131,27123492017232,56437274271886,45682839113184,0x68f1d95129924],_lc [Af1,Aq,Aag,Af2,As,Ar,A2,Iv,KI,Ad,Ak,AR,QX,WX,Ms,Af4,J2,Mq] [17740,0x55d5546d5e4d8,577594341860980,73547483541820,865826459313780,0x9d0555af4658,0xc959e277e94e4,408872264388940,0x48ced0f7c0730,0x57319f95ff13c,0xf60f8d195b02,0x2cba9de43d027a,-0xab886b7af0d3d,85678552062980,60292855541603,0x833e7d171918,0x95f271fc981e,48031669932609],_lc [Af1,Aq,Aag,Af2,Ag,As,Ar,A2,Iv,KI,AR,QX,WX,Ms,Af4,A5,J2,MB] [21780,0x69616713b21e8,709132173942060,90296741349540,0xb4edc95941c9c,0x3c6cc07245d2c,0xa2a1457d4388,6232145036847840,0x4a95c6f69faa4,762414619762880,0x36372c50b3e144,-0xdc04c1716ad0b,0x5fab9059941c,55932919458028,0xa12201308fa8,0x6b0d03b66c8a4,0x7f58dc69d748,26005147144215],_lc [Af1,Aq,Aag,Af2,Av,AH,As,KH,Ar,Ap,FS,KI,QX,WX,Ms,Af4,J0,Ha] [1620,0x7d6956b40068,52745368309740,6716286546660,0xff2f45502084,90084217638060,79066452316140,0xdb81d51f5882,25749732327750,323470917543420,309031985298240,0x8c56a7c4b1a4,-306888667264395,7824084235740,0xb0f072fc311,0xbfc2ea24a28,7796637161198,685296801733320],_lc [Af1,Aq,Aag,Af2,Az,Av,As,Ar,Ap,Iv,KI,Ad,Ak,QX,WX,Af4,J0,Mq] [3940,335365454271880,0x74abf7c58bdc,0xedb3655c934,0x6eee14bbbd3a8,4610220671021660,0xaee4bb794bdc,29805214288360,786713219210540,0xeb0e17805780,0x6a4315122f74,0x4015bfa99e660,0x44e987bb4d744,-712903276499575,19028945610380,32049570175560,30525147608568,34419692570782],_lc [Af1,Aq,Aag,Af2,Az,Av,Ax,As,Ar,A2,FS,KI,Ak,QX,WX,Ms,Af4,JZ] [7620,648600193287240,0xe1a4f3fc1b7c,31591421904660,0xe22a1e6942290,6088655336228020,0x45f48ecd09718,371905164598140,83690549971080,0x567ce77b5f04c,439253991883960,725799401471700,0xa45e987c1d304,-0x46f876dc31fff,36802173997740,79271768110766,61984194095880,33308730661384],_lc [Af1,Aq,Aag,Af2,Az,Av,Ax,As,Ar,A2,FS,KI,Ak,QX,WX,Ms,Af4,J1] [2700,0xd104e5d6ab58,87908947182900,0xa2e431f7f7c,0x4da16b31fbdb1,0x8275f8ba203f4,468847195532000,0x77d9d2570534,32932550251700,539118195905700,0x8d8e0923ffa8,0xe9e5c247d2bc,0x3e27975934318,-425999492254625,0xbdc24ef99c4,25760744727281,21962903419800,0xb5c3c25a9c3],_lc [Af1,Aq,Aag,Af2,Av,As,KH,Ar,Ap,HN,A2,FS,KI,QX,WX,Af5,Af4,Ha] [3914,333152382746228,0x73e6de9da5d6,0xec21d6a8812,578883562457126,0xadbd471a05d6,0x5d6f87908550c,60275064376694,633009817827268,4875958312348,0x87121e9df79a,647628608765924,372805624325490,-805777551391469,18903373888078,7790837315012,31838075550036,0x3c606b4ce3196],_lc [Af1,Aq,Aag,Af2,Av,Ax,KH,Ar,A2,FS,KI,Ae,GJ,QX,WX,Mz,AfV,Af7] [8544,727249350583488,0xfd0185ad6ca0,35422192749792,369018306323952,0x6a7b9905ce570,0x5238df61825e8,0x8237aea21c78,0x60f9b4efecc20,492517861765952,813809722595040,26566278912208,0x513dcd5b0e330,-0x418dd80a04590,41264799821088,8463632202383,417002326289568,69500387710656],_lc [Af1,Aq,Aag,Af2,Av,As,KH,Ar,HN,A2,FS,Iv,Ak,GJ,Q7,Af6,Af7,J2] [20772,0x6480dc9812d08,676312833660444,86117718609396,0x2ecaa47f2f2494,0x39a0d7b2cd61c,0xd79ff828c0568,383933914682784,0xb71f5939d7b4,0xebc3c1994726c,0x4410749bc33f8,0x707738efc2fb4,7452273527483364,0x5610126eb66a4,-0x72d981aead2d3,0x5b3e11eba5cc,0x99ace9dca5c8,0x74b5711ca040],_lc [Af1,Aq,Aag,Af2,Av,As,KH,Ar,Ap,Al,Iv,KI,JI,Ad,Q7,Af6,Af7,J3] [12260,0x3b51a08426e88,399171737949020,50828193248180,5700259511501576,598367102096220,0x7d271bc693789,0xc2be988b7afd,0x638cc04ea44d4,0x525ca7c312c38,433852402207385,733903590186715,29029049542249,0xa8219a209e2ba,-0x53592d0fb07e1,59211896747020,99727850343240,97853812043694],_lc [Af1,Aq,Aag,Af2,Av,As,KH,Ar,HN,AQ,A2,FS,KI,Ad,Q7,Af6,Af7,J1] [4868,414355084110536,0x9026dc1a8a3c,20182026487124,370236252368688,0xd81630244a3c,0x50b2817378337,69782536054017,77031703146969,0x5b7c069e951cb,972010139877388,0xaf94f4cf4cd6,463673423407380,0x777451e59213,-484934358963783,23510890160236,39598301425032,25247036128173]]
+theorem Aqm:ucx.ucv 18 Aql=true:=by decide +kernel
+@[reducible] def Aqn:List FQ.C:=[_lc [AfT,AfU,WF,AP,Av,AH,At,Ar,Ap,HN,FS,Iv,JI,AT,AfW,AfX,H4,Aga,Hv] [9976,324807280406152,41359058388568,0xd932fa4c94f5d,0x636bdbd28a4ac,684034516461962,486893165620872,0xcd220c77b066,0x69fd05bca8b70,0x9422959878c3,0x6d619b3257814,950206670483160,Apa,Anb,48180903910952,81148860931824,0x641f71d8cff51,-0x49c47565cbb5a,-849138520765552],_lc [AfT,AfU,WF,AP,Av,AH,At,KH,Ar,Ap,HN,FS,Iv,Agb,AfW,AfX,H4,Agc,Jb] [9744,AoS,AoT,AoU,AoV,AoW,AoX,Anb,AoY,AoZ,Ao0,Ao1,Ao2,Ao3,Ao4,Ao6,Ao5,-785302616912800,0xfb7138e56a60],_lc [AfT,AfU,WF,AP,Av,AH,At,KH,Ar,Ap,HN,FS,Iv,JI,AgP,H4,AgQ,Aga,Hv] [9744,AoS,AoT,AoU,AoV,AoW,AoX,Anb,AoY,AoZ,Ao0,Ao1,Ao2,Ao3,Ao4,Ao5,Ao6,-0x3c5abbc6b1e00,-829391113305888],_lc [AfT,AfU,WF,AP,Av,AH,At,KH,Ar,Ap,HN,FS,Iv,JI,AgP,H4,AgQ,Agc,Jb] [9744,AoS,AoT,AoU,AoV,AoW,AoX,Anb,AoY,AoZ,Ao0,Ao1,Ao2,Ao3,Ao4,Ao5,Ao6,-785302616912800,0xfb7138e56a60],_lc [AfT,AfU,WF,AP,Av,AH,At,Ar,Ap,HN,FS,Iv,Agb,QX,Af9,AfX,H4,Agc,Jb] [56916,0x69567437bb7ec,0xd69c01d56ae4,0x4d8894ef088e74,9986041033143892,0xe227af94ecf50,0x9de74ccd877ec,0x4a3041d8b58ac,0x25a37855717b1c,905476685241916,0x270771425e5910,5421207182961060,32095841937268,930000298704577,0xfa01ebe3bddc,462978004089384,0x23cfea8a313ad4,-5851158877595172,0x5bcb530476578],_lc [AfT,WF,Av,AA,Ao,At,Ar,HN,FS,Iv,AgU,HG,Ii,Jt,Ag4,Rd,Au,Af4,AfX,H5] [19872,82386448305696,0xa7f04ea83fd38,958779739248076,0x70864abdbe9c,969881815077984,507380170414428,77626314970836,0xadb6919e0b6e0,0x6b97c4e399420,0x602617ce44940,965603828003538,Apq,0xa2d08d55a29ee,0x2aba5e115939d0,-0x96908ba389419,647009851266144,95975433291744,0x93045e2d2740,0xc87d0e8598f0],_lc [AfT,WF,AP,At,Ar,A2,KI,AgU,HG,AS,Jt,Rd,Au,Af4,AfX,A5,Wf,AhG,Ab5] [1900,7877126196700,0x70e5048542db8,92732258889300,44720079016124,543667381543200,0xa4983361f31c,0x931668d96f18,288544662632548,89068218843265,0xa6133b5383d7,-0xaeab5081b181,61861851721300,9176395091300,0xe0e7c399958,0x956b42898ddc,885156845104264,0xeaf1170fe60,0x46373ba36d27a],_lc [AfT,WF,Av,At,Ar,Ap,FS,Iv,AgU,Ah,HG,Jt,Ag4,Rd,Au,Af4,AfX,JK,JS] [4240,0xffccc03f3d0,4511029730244560,0xbc35d2d84c70,62560387213280,846615240977840,808824455348480,403856884808400,360900894952480,0xd6addf037e380,87451456485360,0x3e1035cabe700,4963193976603440,-0x39ac762b2a846,0x7d8e2db94c70,20477850098480,34489892777760,79969905026786,0xd55c6a4e247],_lc [AfT,WF,Av,At,Ar,Ap,FS,Iv,AgU,Ah,HG,Jt,Ag4,Rd,Au,Af4,AfX,JK,JT] [8280,34327686794040,0x23b8361447b294,404117422949160,0x6a14a8a723f4,0x5dfa9ece9fb08,0x59c8b4281d980,788663916559800,704778162784560,8913339869317160,0xebd5caf8b628,0x8d035508298a4,0x26211b7e6630d8,-0x7bb6971451904,0xf530377ac328,39989763871560,67352903820720,0xac7a5401b5f6,0xd55c6a4e247],_lc [AfT,AfU,WF,Av,AA,AH,At,Ar,HN,FS,Iv,AgU,HG,Jt,Ag4,Z6,Af9,AfX,H5] [165456,5387060283368112,685956732632208,0x501293a29a4000,8391704273422118,Apq,8075320329888432,0xef4b2d35b1f23,661116306177333,0x5a659d2af061f0,0x37fd3d10df6790,0x3208b141f24ba0,7999357280373699,0x55af95e7291698,0x1682befcd051e84,0x4f26b208a83048,799099803276912,0x4c813abf262a0,0x68548e2a641b8],_lc [AfT,AfU,WF,AP,Av,AA,At,Ar,A2,FS,Iv,AgU,HG,Jt,Ag4,Z6,Af9,AfX,JS] [1980,64466561267460,8208794668140,396916261933726,79360371520980,0x71d15b3b18bc,96636775053060,32865468461454,395353343664180,0x67ce8f3c8848,0xab865b45bcac,0x9947dbbf8eb8,781459156058,0xb2b843e99a0c,0x459aee953b22c,0xf47eb0d1e533,9562769621460,0xea6001baff8,23693647926783],_lc [AfT,AfU,WF,AP,Ag,At,Ar,HN,A2,FS,Iv,AgU,HG,Jt,Ag4,Z6,AhH,AfX,JT] [26928,876745233237456,0x65891f25a8f0,0x2ad85eb78868a6,0xedc7854bcdb34,0x4ab5008d485d0,323741083685280,0xdb9b675fe116,5376805473832848,0x583c6026a70a0,0x91cbcd94e05f0,0x8249e12f9fb60,0x4ab11fbc74e64,0xd9cbdb7882cd4,0x391d153fcf3b10,0xc9ab0f4219b72,0x76487a9d4c10,0xc73801788c60,0xef4def3abc5d],_lc [AfT,AfU,WF,Av,At,Ar,Ap,FS,KI,AgU,HG,Jt,Ag4,Z6,AhH,AfX,JC,JK,JS] [7760,0xe5ca405ccab0,32171841729680,0x4c65db1275310,378738067884720,0xa5d244cddae0,0x5813b147366f0,0x5425384d2bd00,739134298611600,660516732271520,343100505021720,790885130417320,0xc8329ac94f970,814108047180990,37478329425520,63123011310240,949151798698440,5622717369898,63290375984771],_lc [AfT,AfU,WF,Az,Av,AA,At,Ar,A2,FS,Iv,AgU,HG,Jt,Ag4,Z6,Af9,AfX,JK] [4620,0x88ced87695b4,19153854225660,0x52a2f42ef35f2,0xa86a3a6ce844,671101016469244,0xcd140183d5b4,0x7f35d340839e,922491135216420,0xf2374e37e8a8,440051605616700,393245786481240,0xd45cb469293a,584876582864748,0x8a77f1ba9c35c,548279435982885,22313129116740,37580968073880,47387295853566],_lc [AfT,AfU,WF,Av,AA,AH,At,Ar,HN,FS,Iv,AgU,HG,Jt,Ag4,Af9,Z8,AfX,H5] [165456,5387060283368112,685956732632208,0x501293a29a4000,8391704273422118,Apq,8075320329888432,0xef4b2d35b1f23,661116306177333,0x5a659d2af061f0,0x37fd3d10df6790,0x3208b141f24ba0,7999357280373699,0x55af95e7291698,0x1682befcd051e84,799099803276912,0x4f26b208a83048,0x4c813abf262a0,0x68548e2a641b8],_lc [AfT,AfU,WF,AP,Av,AA,At,Ar,A2,FS,Iv,AgU,HG,Jt,Ag4,Af9,Z8,AfX,JS] [1980,64466561267460,8208794668140,396916261933726,79360371520980,0x71d15b3b18bc,96636775053060,32865468461454,395353343664180,0x67ce8f3c8848,0xab865b45bcac,0x9947dbbf8eb8,781459156058,0xb2b843e99a0c,0x459aee953b22c,9562769621460,0xf47eb0d1e533,0xea6001baff8,23693647926783],_lc [AfT,AfU,WF,AP,At,Ar,Ap,HN,A2,FS,Iv,AgU,HG,Jt,Ag4,Af9,Z8,AfX,JT] [21696,706397228918592,89948489454528,7694734713849998,0x3c3117b7a6740,402511750039068,0x76e3c2a5e6d9a,0xe3ccd9ab7f3e,0x7f5ccc67ee0a6,0x965a0dc06563c,0x7577f0ee987c0,0x68f95b8964d80,0x42d1e2baf7054,0x73b776af3de6c,8279841851870624,0x5f4d1b25c040,0x70aec03b8330a,0xa082e9e99180,0x66f3d9ab8c33],_lc [AfT,AfU,WF,Av,At,Ar,Ap,HN,FS,KI,AgU,HG,Jt,Ag4,Af9,Z8,AfX,JC,JS] [5036,0x95206af4f614,20878530277148,872218075812220,0xdf8b47783614,0x7233f2e3628a,0x3928c14cb2804,0xf576c36ea7e,960669801211072,479675299975260,428654930891672,308161700120792,458655868013674,0x6210eb560623c,24322276673572,423252790286193,40964882082264,768768955825958,30841020458970],_lc [AfT,AfU,WF,Av,AA,At,Ar,HN,A2,FS,Iv,AgU,HG,Jt,Ag4,Af9,Z8,AfX,JK] [399324,0x2e30d4722850e4,0x5e1b463394f0c,0x38dcbd1faa0134,0xc8af63f1c5e908,0x453dad3d2090e4,0x23f295cb56a6b2,0xf7e8dc8cda1d6,79734383134017684,0x51c7a4f3ae8a08,0x8720eb7b1a5d4c,0x78c17713b454f8,0x4ee403a530e802,0x72e2f653a8678c,0x1cc677a9f00e06c,0x6da0efdff2d34,0x726f27d33ce7e9,0xb8a478a2d0c38,0x60f49a29d9ea4],_lc [AfT,AfU,WF,AP,Av,AH,At,Ar,Ap,HN,FS,Iv,AgU,HG,Agb,HD,ZC,Ahy,AhI] [29232,951760868166864,0x6e3921cfe5f0,0x245d538dc23f22,5095879381521432,0x5933d7f9210c2,0x51195db0a4cd0,652082244554901,5638874716812960,507993099444573,5609306870969256,0x9e4548954b2f0,665398300591772,930000298704577,8249095174698,-0x8362076e75608,0x679cde2b976c4,0x80675273ff10,0xd843a4817e60]]
+theorem Aqo:ucx.ucv 19 Aqn=true:=by decide +kernel
+@[reducible] def Aqp:List FQ.C:=[_lc [AfT,Aq,AfU,WF,AP,Av,AA,AH,At,Ar,Ap,HN,FS,Iv,Bk,Ag6,Agn,Ahk,Ahl,ZL,.le (.mul (4) (.sub (.sub (.add xv8 (.mul (2) YKx)) xv7) xv4)) YKO] [3344,284635045453088,43598973546719,0xc9be76c6a50,0x4874a9a94bb1c,0x3fdab445eee60,95386987050280,0x9f818f02bd54,0x94700118b7f0,74776660999468,667707869299504,60761340954788,637903061010688,318513543113040,0x7bbab811c7e4,65277885482769,314582714451832,27201462605856,0xeb052279cb0,0x6cd95c353751,48451366082064],_lc [AfT,Aq,AfU,AP,Av,AH,At,Ar,Ap,HN,FS,Iv,JI,Bk,Ag6,Aha,Agn,Ahk,Ahl,ZL,Ahn] [110736,9425641864023072,0x38eeb800f164f,0x96a856b8eca764,0x775dce9138e200,5789207608292532,5404631273876592,0x91892f20f325c,0x4b5cd567e478f0,0x67365f6228e5c,0x4b94630594af20,0x2578ea7c40dad0,37430807526280,0xcac9621a8cfe4,0x940352c0a9621,459095498167248,0x27d35ead7c54b8,900771878924064,534819624647472,4864511162746929,0x5b33f313cf190],_lc [AfT,Aq,AfU,AP,Av,AH,At,Ar,Ap,HN,FS,Iv,JI,Bk,Ag6,Aha,Agn,.le (.add (.mul (-4) (.k 16)) (.mul (2) YKO)) YKC,.le (.add (.mul (-3) (.k 16)) (.mul (3) YKG)) YKA,Ahn,ZL] [110736,9425641864023072,818535246556839,0x968f1cf00a06c4,0x76ffbdcb07a900,5773488657863988,5404631273876592,0x912c5c9a4685c,0x4bf83a6ba32df0,0x68c9fbf052efc,0x4b7a7cda4a3ba0,0x2578ea7c40dad0,30311717658280,0xc9b8b7aef1e84,0x9e6ac957e3dc9,459095498167248,0x2a3a1c5f1ddf38,900771878924064,534819624647472,0x6667e97bbde40,4850458079347497]]
+theorem Aqq:ucx.ucv 21 Aqp=true:=by decide +kernel
 end
 end ProximityPrize.SubmissionBinaryLower.uAoc
 open ProximityPrize.SubmissionBinaryLower.uAoc
-open ProximityPrize.SubmissionBinaryLower.FQ renaming f1 → q1
-open ProximityPrize.SubmissionBinaryLower.FQ renaming f14 → q14
-open ProximityPrize.SubmissionBinaryLower.FQ renaming f15 → q15
-open ProximityPrize.SubmissionBinaryLower.FQ renaming f16 → q16
-open ProximityPrize.SubmissionBinaryLower.FQ renaming f17 → q17
-open ProximityPrize.SubmissionBinaryLower.FQ renaming f18 → q18
-open ProximityPrize.SubmissionBinaryLower.FQ renaming f19 → q19
-open ProximityPrize.SubmissionBinaryLower.FQ renaming f2 → q2
-open ProximityPrize.SubmissionBinaryLower.FQ renaming f20 → q20
-open ProximityPrize.SubmissionBinaryLower.FQ renaming f21 → q21
-open ProximityPrize.SubmissionBinaryLower.FQ renaming f5 → q5
-open ProximityPrize.SubmissionBinaryLower.FQ renaming f6 → q6
-open ProximityPrize.SubmissionBinaryLower.FQ renaming f7 → q7
-open ProximityPrize.SubmissionBinaryLower.FQ renaming f8 → q8
-open ProximityPrize.SubmissionBinaryLower.FQ renaming f9 → q9
-open ProximityPrize.SubmissionBinaryLower.ucx renaming f18 → w18
-open ProximityPrize.SubmissionBinaryLower.ucx renaming f19 → w19
-open ProximityPrize.SubmissionBinaryLower.ucx renaming f21 → w21
-
+open ProximityPrize.SubmissionBinaryLower.FQ renaming f1->q1
+open ProximityPrize.SubmissionBinaryLower.FQ renaming f14->q14
+open ProximityPrize.SubmissionBinaryLower.FQ renaming f15->q15
+open ProximityPrize.SubmissionBinaryLower.FQ renaming f16->q16
+open ProximityPrize.SubmissionBinaryLower.FQ renaming f17->q17
+open ProximityPrize.SubmissionBinaryLower.FQ renaming f18->q18
+open ProximityPrize.SubmissionBinaryLower.FQ renaming f19->q19
+open ProximityPrize.SubmissionBinaryLower.FQ renaming f2->q2
+open ProximityPrize.SubmissionBinaryLower.FQ renaming f20->q20
+open ProximityPrize.SubmissionBinaryLower.FQ renaming f21->q21
+open ProximityPrize.SubmissionBinaryLower.FQ renaming f5->q5
+open ProximityPrize.SubmissionBinaryLower.FQ renaming f6->q6
+open ProximityPrize.SubmissionBinaryLower.FQ renaming f7->q7
+open ProximityPrize.SubmissionBinaryLower.FQ renaming f8->q8
+open ProximityPrize.SubmissionBinaryLower.FQ renaming f9->q9
+open ProximityPrize.SubmissionBinaryLower.ucx renaming f18->w18
+open ProximityPrize.SubmissionBinaryLower.ucx renaming f19->w19
+open ProximityPrize.SubmissionBinaryLower.ucx renaming f21->w21
 section
 namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
 set_option autoImplicit false
 set_option maxHeartbeats 70000000
 set_option maxRecDepth 7200
-theorem uB7v:MixRules62 .psi 16 ⟨1261226765088,1261226765088,-1186755644160,415232635932,567549738372,-982782374304,-260005554148,69611097696,10368723011,0,0,0,-286442990784,0,39413336409,0,0⟩ 21464940858:=by
+theorem kNZ:MixRules62 .psi 16 ⟨1261226765088,1261226765088,-1186755644160,415232635932,567549738372,-982782374304,-260005554148,69611097696,10368723011,0,0,0,-286442990784,0,39413336409,0,0⟩ 21464940858:=by
  constructor
  ·intro k r e w a H c b v i p T u z L xT yT yW h lev hb0 hz cost mix
   norm_num[ubJ] at lev
@@ -172,7 +447,7 @@ theorem uB7v:MixRules62 .psi 16 ⟨1261226765088,1261226765088,-1186755644160,41
   change Zero45 _ _ _ _ _ at cost
   refine LB fun J=>?_
   rcases cost with ⟨l,n,p0,a1⟩|⟨l,n⟩|⟨l,n⟩|⟨l,n⟩|⟨l,n⟩
-  ·have mixZ:=uAHp (by decide) l mix (by decide)
+  ·have mixZ:=K0T (by decide) l mix (by decide)
    obtain ⟨j,m,x,u0⟩:=mixZ
    exact q14 ApS 0 J s t d un ut ue yn erz l n u0
   ·have mixZ:=uuq (by decide) l mix (by decide)
@@ -199,7 +474,7 @@ theorem uB7v:MixRules62 .psi 16 ⟨1261226765088,1261226765088,-1186755644160,41
   have y:=h.q.hL
   have u2:=h.q.hv.2
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  obtain ⟨ef,gr,her,lf⟩:=h.outside hg hw hf
+  obtain ⟨ef,gr,a8,lf⟩:=h.outside hg hw hf
   simp only[ubq,psiSpec] at mix
   obtain ⟨cost,more⟩:=cost
   refine LB fun J=>?_
@@ -208,7 +483,7 @@ theorem uB7v:MixRules62 .psi 16 ⟨1261226765088,1261226765088,-1186755644160,41
    rcases hf with o|o;exact q15 ApU 4 J y t x u2 h.q.hK h.b0 h.so ut uv yn cm hg n o;exact q15 ApU 5 J y t x h.q.hv.1 h.q.ha h.b0 h.so ut av yn cm hg m n o
   ·rcases h.far1 hg more m with j|j
    ·obtain ⟨o,d,l0⟩:=uip mix m (by decide)
-    exact q15 ApU 6 J y t x h.b0 h.so ut uv yn cm ie gr her m l0
+    exact q15 ApU 6 J y t x h.b0 h.so ut uv yn cm ie gr a8 m l0
    ·rcases h.bucket hg with o|⟨o,d⟩|⟨o,d⟩|⟨o,d⟩
     ·exact q1 Afw 2 j o
     ·obtain ⟨l,g0,i0⟩:=uip mix m (by decide)
@@ -220,11 +495,11 @@ theorem uB7v:MixRules62 .psi 16 ⟨1261226765088,1261226765088,-1186755644160,41
       exact q15 ApU 9 J y t x u2 h.b0 h.so ut uv yn m o d l r0
      ·obtain ⟨s,m0,r0⟩:=uip mix m (by decide)
       exact q15 ApU 10 J y t x h.q.hv.1 h.q.ha h.b0 h.so ut av yn m o d l r0
-  ·rcases usu mix m hp (by decide) with ⟨j,n,h0⟩|⟨j,n⟩;exact q15 ApU 11 J t x h.b0 h.so ut uv yn cm ie gr her j n h0;exact q15 ApU 12 J y t x ut uv yn cm ie gr her hw j n
+  ·rcases usu mix m hp (by decide) with ⟨j,n,h0⟩|⟨j,n⟩;exact q15 ApU 11 J t x h.b0 h.so ut uv yn cm ie gr a8 j n h0;exact q15 ApU 12 J y t x ut uv yn cm ie gr a8 hw j n
   ·obtain ⟨j,n⟩:=uoU mix m (by decide) (by decide)
-   exact q15 ApU 13 J y t x ut uv yn cm ie gr her hw m n
+   exact q15 ApU 13 J y t x ut uv yn cm ie gr a8 hw m n
   ·obtain ⟨j,n⟩:=uoU mix m (by decide) (by decide)
-   exact q15 ApU 14 J y t x ut uv yn cm ie gr her hw m n
+   exact q15 ApU 14 J y t x ut uv yn cm ie gr a8 hw m n
  ·intro k r e w a H G c b v i p T u z L xT yT yW h lev hg ie hk hs hv hL hX cost mix
   norm_num[ubJ] at lev
   subst H
@@ -236,7 +511,7 @@ theorem uB7v:MixRules62 .psi 16 ⟨1261226765088,1261226765088,-1186755644160,41
   have u4:=h.q.hv.1
   have u6:=h.q.hv.2
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have rv:2*v≤r:=h.twoV73 hv
+  have rv:2*v<=r:=h.twoV73 hv
   refine LB fun J=>?_
   obtain g0x0|g0x0:=h.step hg
   ·obtain ⟨M,nu,lmu,xmu,nuq,paired⟩:=unO (by decide) g0x0 cost mix mix (by decide) (by decide) (by decide)
@@ -273,22 +548,22 @@ theorem uB7v:MixRules62 .psi 16 ⟨1261226765088,1261226765088,-1186755644160,41
      ·obtain f0|f0:=step53 w 0;exact q15 ApU 16 J x n un ut ue yn hk g0x0 wax0 d s f0;rcases h.uCases with k0|⟨k0,c1,h1,i1,m1⟩;obtain q0|q0:=step53 i 0;rcases uca nuq with n1|⟨n1,t1⟩;exact q16 Ap0 8 J x m n h.b0 h.so u3 yn hk g0x0 wax0 j d s k0 n1;obtain j1|j1:=step53 k 0;exact q5 AfE 2 u4 h.b0 h.so f0 q0 j1;exact q15 ApU 17 J x m n u3 yn hk g0x0 wax0 d s f0 k0 j1;exact q15 ApU 18 J x m h.b0 h.so u3 re yn hk g0x0 wax0 d s k0 q0;exact q15 ApU 19 J x m n uk ur ay hk g0x0 wax0 d s k0 c1 h1
      ·have vr:=hv s
       rcases uca nuq with f0|⟨f0,n0⟩;exact q16 Ap0 9 J x m n h.b0 h.so u3 yn hk g0x0 wax0 j d s z0 f0;obtain k0|k0:=h.byR74 0;exact q2 Afy 1 m vr k0;exact q15 ApU 20 J x m n h.b0 h.so u3 yn hk g0x0 wax0 d s z0 k0
-  ·obtain ⟨R,nu2,lmu2,xmu2,nuq2,rest2,eqn2⟩:=mix
+  ·obtain ⟨R,ak,a7,xmu2,a9,ai,eqn2⟩:=mix
    obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
-   have y2:=rest2 (by clear J;omega)
+   have y2:=ai (by clear J;omega)
    simp only[ubq,psiSpec] at y2
    have y:=rest (by clear J;omega)
    simp only[Mode53.spec,ubL,ubM] at y
-   obtain j|j:=nu2
-   ·exact q16 Ap0 10 J m n u4 h.q.ha h.b0 h.so ut av yn cm hk hL lmu2 g0x0 y2 j
+   obtain j|j:=ak
+   ·exact q16 Ap0 10 J m n u4 h.q.ha h.b0 h.so ut av yn cm hk hL a7 g0x0 y2 j
    ·rcases h.bucket hg with o|⟨o,e0⟩|⟨o,e0⟩|⟨o,e0⟩
     ·exact q1 Afw 2 g0x0 o
     ·rcases h.vCases with l|⟨l,g0,d,j0,w0,y0⟩
-     ·rcases uca nuq2 with s|⟨s,m0⟩;exact q16 Ap0 11 J m n h.b0 h.so ut av yn ay hs lmu2 g0x0 y2 j e0 l s;exact q16 Ap0 12 J m n h.b0 h.so un ut ue yn hk g0x0 y2 e0 l s m0
+     ·rcases uca a9 with s|⟨s,m0⟩;exact q16 Ap0 11 J m n h.b0 h.so ut av yn ay hs a7 g0x0 y2 j e0 l s;exact q16 Ap0 12 J m n h.b0 h.so un ut ue yn hk g0x0 y2 e0 l s m0
      ·have vr:=hv l
-      rcases uca nuq2 with s|⟨s,m0⟩;exact q16 Ap0 13 J m n h.b0 h.so u3 yn hk lmu2 g0x0 y2 j e0 l y0 s;exact q16 Ap0 14 J m n h.b0 h.so u3 yn hk g0x0 y2 e0 l y0 vr s m0
-    ·exact q16 Ap0 15 J m n h.b0 h.so un ut ue yn hk rv lmu2 y2 j o e0
-    ·exact q16 Ap0 16 J m n h.b0 h.so re ut ue yn hk rv lmu2 y2 j o e0
+      rcases uca a9 with s|⟨s,m0⟩;exact q16 Ap0 13 J m n h.b0 h.so u3 yn hk a7 g0x0 y2 j e0 l y0 s;exact q16 Ap0 14 J m n h.b0 h.so u3 yn hk g0x0 y2 e0 l y0 vr s m0
+    ·exact q16 Ap0 15 J m n h.b0 h.so un ut ue yn hk rv a7 y2 j o e0
+    ·exact q16 Ap0 16 J m n h.b0 h.so re ut ue yn hk rv a7 y2 j o e0
  ·intro k r e w a H G c b v i p T u z L xT yT yW h lev hb0 high cost restY mainY pw85
   norm_num[ubJ] at lev
   subst H
@@ -306,9 +581,9 @@ theorem uB7v:MixRules62 .psi 16 ⟨1261226765088,1261226765088,-1186755644160,41
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
   have hg:=high.hi
   have ie:=high.src
-  have hw:r+1≤w:=high.hw
+  have hw:r+1<=w:=high.hw
   obtain ⟨lm,la,lb⟩:=h.peak high
-  obtain ⟨rest,hb2,hb3,one,se⟩:=cost
+  obtain ⟨rest,ab,aj,one,se⟩:=cost
   refine LB fun J=>?_
   rcases h.bucket hg with g0x0|⟨g0x0,g0x1⟩|⟨g0x0,g0x1⟩|⟨g0x0,g0x1⟩
   ·have paired:=unV (by decide) (one g0x0) (mainY g0x0) (mainY g0x0)
@@ -336,16 +611,266 @@ theorem uB7v:MixRules62 .psi 16 ⟨1261226765088,1261226765088,-1186755644160,41
    simp only[Mode53.spec,ubL,ubM] at y
    have y2:=restY (by clear J;omega)
    simp only[ubq,psiSpec] at y2
-   rcases h.vCases with j|⟨j,d,h0,u0,e1,f1⟩;rcases h.uCases with o|⟨o,e0,l0,o0,v0⟩;rcases hb2 g0x0 with l|⟨l,g0⟩|l;exact q15 ApW 7 J t n u3 u8 h.b0 h.so u6 yn la m g0x0 g0x1 y2 o l;exact q15 ApW 8 J n u3 u8 h.b0 h.so u6 yn la m g0x0 g0x1 y2 o l g0;obtain s|s:=step53 r 21;exact q15 ApW 9 J t n u3 u7 u6 yn lm v2 g0x0 g0x1 y2 o l s;obtain f0|f0:=h.byR74 10;exact q2 Afy 19 n s f0;exact q15 ApW 10 J t n x u6 ay m high.w5 g0x0 g0x1 y2 j o l f0;rcases hb2 g0x0 with l|⟨l,g0⟩|l;exact q15 ApW 11 J t n x u3 h.b0 h.so um ay m g0x0 g0x1 y2 e0 l0 l;exact q15 ApW 12 J n x u3 h.b0 h.so um ay m g0x0 g0x1 y2 e0 l0 l g0;exact q15 ApW 13 J t n x um ay lm high.w5 g0x0 g0x1 y2 j e0 l0 l;rcases hb2 g0x0 with o|⟨o,e0⟩|o;exact q15 ApW 14 J t n x h.b0 h.so u6 yn m g0x0 g0x1 y2 j d f1 o;exact q15 ApW 15 J n x h.b0 h.so u6 yn m g0x0 g0x1 y2 j d f1 o e0;exact q15 ApW 16 J t n x u6 yn m v2 g0x0 g0x1 y2 j d f1 o
+   rcases h.vCases with j|⟨j,d,h0,u0,e1,f1⟩;rcases h.uCases with o|⟨o,e0,l0,o0,v0⟩;rcases ab g0x0 with l|⟨l,g0⟩|l;exact q15 ApW 7 J t n u3 u8 h.b0 h.so u6 yn la m g0x0 g0x1 y2 o l;exact q15 ApW 8 J n u3 u8 h.b0 h.so u6 yn la m g0x0 g0x1 y2 o l g0;obtain s|s:=step53 r 21;exact q15 ApW 9 J t n u3 u7 u6 yn lm v2 g0x0 g0x1 y2 o l s;obtain f0|f0:=h.byR74 10;exact q2 Afy 19 n s f0;exact q15 ApW 10 J t n x u6 ay m high.w5 g0x0 g0x1 y2 j o l f0;rcases ab g0x0 with l|⟨l,g0⟩|l;exact q15 ApW 11 J t n x u3 h.b0 h.so um ay m g0x0 g0x1 y2 e0 l0 l;exact q15 ApW 12 J n x u3 h.b0 h.so um ay m g0x0 g0x1 y2 e0 l0 l g0;exact q15 ApW 13 J t n x um ay lm high.w5 g0x0 g0x1 y2 j e0 l0 l;rcases ab g0x0 with o|⟨o,e0⟩|o;exact q15 ApW 14 J t n x h.b0 h.so u6 yn m g0x0 g0x1 y2 j d f1 o;exact q15 ApW 15 J n x h.b0 h.so u6 yn m g0x0 g0x1 y2 j d f1 o e0;exact q15 ApW 16 J t n x u6 yn m v2 g0x0 g0x1 y2 j d f1 o
   ·have y:=rest (by clear J;omega)
    simp only[Mode53.spec,ubL,ubM] at y
    have y2:=restY (by clear J;omega)
    simp only[ubq,psiSpec] at y2
-   rcases h.vCases with j|⟨j,d,h0,u0,e1,f1⟩;rcases hb3 g0x0 with o|⟨o,e0,l0⟩|o;exact q15 ApW 17 J t n x u3 h.b0 h.so ut av yn la m g0x0 g0x1 y2 o;exact q15 ApW 18 J n x h.b0 ut av yn lm la m g0x0 g0x1 y2 j o e0;exact q15 ApW 19 J t n x u7 ut av yn lm m g0x0 g0x1 y2 j o;rcases hb3 g0x0 with o|⟨o,e0,l0⟩|o;exact q15 ApW 20 J t n x h.b0 h.so u6 yn m g0x0 g0x1 y2 j d f1 o;exact q15 ApW 21 J n x u6 yn m v2 g0x0 g0x1 y2 j d f1 o e0;exact q15 ApW 22 J t n x u6 yn m v2 g0x0 g0x1 y2 j d f1 o
+   rcases h.vCases with j|⟨j,d,h0,u0,e1,f1⟩;rcases aj g0x0 with o|⟨o,e0,l0⟩|o;exact q15 ApW 17 J t n x u3 h.b0 h.so ut av yn la m g0x0 g0x1 y2 o;exact q15 ApW 18 J n x h.b0 ut av yn lm la m g0x0 g0x1 y2 j o e0;exact q15 ApW 19 J t n x u7 ut av yn lm m g0x0 g0x1 y2 j o;rcases aj g0x0 with o|⟨o,e0,l0⟩|o;exact q15 ApW 20 J t n x h.b0 h.so u6 yn m g0x0 g0x1 y2 j d f1 o;exact q15 ApW 21 J n x u6 yn m v2 g0x0 g0x1 y2 j d f1 o e0;exact q15 ApW 22 J t n x u6 yn m v2 g0x0 g0x1 y2 j d f1 o
   ·have y:=rest (by clear J;omega)
    simp only[Mode53.spec,ubL,ubM] at y
    have y2:=restY (by clear J;omega)
    simp only[ubq,psiSpec] at y2
    exact q15 ApW 23 J t n x h.b0 h.so ut av yn lm la m v2 g0x0 g0x1 y2
+end ProximityPrize.SubmissionBinaryLower.ube.ubf
+end
+section
+namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
+set_option autoImplicit false
+set_option maxHeartbeats 70000000
+set_option maxRecDepth 7200
+theorem kNQ:MixRules62 .aux 16 ⟨0xe8d4a51bb8,0xe8d4a51bb8,-17563885107,64421192595,334925619210,-399346811782,46857304476,95249265285,85118135602,10,40531699149,9174875321,-308156309737,48806452047,32558869327,4145855893,4829681627⟩ 8134408674:=by
+ constructor
+ ·intro k r e w a H c b v i p T u z L xT yT yW h lev hb0 hz cost mix
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  have t:=h.q.hc
+  have x:=h.q.hL
+  have d:=h.q.hX
+  have u1:=h.pay.pos
+  have u2:=h.q.hv.1
+  have u3:=h.q.he.1
+  have u4:=h.limit
+  have u7:=h.pay.pole.1
+  have v1:=h.q.hv.2
+  have v3:=hz.hw
+  have v4:=h.pay.floor
+  have v5:=h.q.hr
+  have v6:=h.q.hi
+  have v7:=h.q.he.2
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
+  change Zero45 _ _ _ _ _ at cost
+  refine LB fun J=>?_
+  rcases cost with ⟨m,n,p0,a1⟩|⟨m,n⟩|⟨m,n⟩|⟨m,n⟩|⟨m,n⟩
+  ·have mixZ:=uo5 (by decide) m mix
+   try simp only[ubq,auxSpec] at mixZ
+   rcases mixZ with ⟨j,d0,h0,u0⟩|⟨j,d0,h0,u0,e1⟩;exact q18 Ap8 5 J t v6 u2 h.q.hs h.cz u1 u7 ut ue yn erz m n p0 a1 u0;exact q18 Ap8 6 J t v6 u2 h.q.hs u1 u7 ut ue yn erz m n p0 a1 u0 e1
+  ·rcases h.zero67 with j|j|j|⟨j,d0⟩|j|j|j
+   ·have mixZ:=ukU (by decide) m mix
+    try simp only[ubq,auxSpec] at mixZ
+    rcases mixZ with ⟨o,y⟩|⟨o,y,l0⟩;rcases h.fix with l|⟨l,g0,i0⟩;exact q1 Afw 0 j l;exact q18 Ap8 7 J t x d u2 h.cz u1 h.oddLimit av yn ay erz az m n j y i0;rcases h.fix with l|⟨l,g0,i0⟩;exact q1 Afw 0 j l;exact q18 Ap8 8 J t x d u2 u4 u1 u7 av ue yn ay az m n y l0 i0
+   ·have mixZ:=ukU (by decide) m mix
+    try simp only[ubq,auxSpec] at mixZ
+    rcases mixZ with ⟨o,y⟩|⟨o,y,l0⟩;rcases h.noGPay with l|⟨l,g0⟩|l;obtain s|s:=ubS (ubj a) (by decide) 0;exact q8 ApO 1 u3 u2 v1 re ay m j l s;obtain f0|f0:=step53 k 6;exact q18 Ap8 9 J t x d u2 h.cz u4 u1 u7 re ez ezr m n j y s f0;exact q18 Ap8 10 J t x d v7 u2 h.cz u4 u1 u7 v4 rb ezr n j y s f0;exact q18 Ap8 11 J t x d u2 h.cz u1 h.oddLimit av ue yn ay m n j y l g0;exact q18 Ap8 12 J t x d u2 h.q.hs h.cz u4 u1 re ut ay ezr m n j y l;exact w18 Aqm 0 J t x d v7 u2 u4 u1 u7 v4 yn rb ezr m n j y l0
+   ·have mixZ:=ukU (by decide) m mix
+    try simp only[ubq,auxSpec] at mixZ
+    rcases mixZ with ⟨o,y⟩|⟨o,y,l0⟩;rcases h.uCases with l|⟨l,g0,i0,j0,w0⟩;rcases h.ucM with s|s|s|s|⟨s,m0⟩|s|s|s;exact q18 Ap8 13 J t x d u3 h.cz u4 u1 v4 ay erz v3 m n j y l s;exact q18 Ap8 0 J t x d h.q.hs h.cz u1 h.oddLimit ut av yn ay ezr m n j y s;rcases h.ucJ with ⟨f0,n0⟩|⟨f0,n0⟩|⟨f0,n0,t0,s0⟩|⟨f0,n0,t0,s0⟩|⟨f0,n0,t0,s0⟩|⟨f0,n0,t0,s0⟩|⟨f0,n0,t0,s0⟩;exact w18 Aqm 1 J t x d u3 h.cz u1 re ut av ay az m n j y s n0;exact q18 Ap8 0 J t x d h.q.hs h.cz u1 h.oddLimit ut av yn ay ezr m n j y n0;exact q18 Ap8 14 J t x d v1 h.cz ut ay ezr erz v3 m n j y s t0 s0;exact q18 Ap8 15 J t x d u3 u2 h.cz re ut ur ay erz m n j y s s0;exact q18 Ap8 16 J t x d u3 u2 h.cz re ut ay ezr v3 m n y s t0 s0;exact q18 Ap8 17 J t x d u3 u2 h.cz re ut ur ay erz m n j y s s0;exact q18 Ap8 18 J t x d u3 h.cz h.oddLimit re ut ur ay erz m n j y s s0;obtain f0|f0:=step53 a 5;obtain k0|k0:=step53 k 3;exact q18 Ap8 19 J t x d u3 h.cz u4 u1 ut ay erz v3 m n y l s k0;obtain q0|q0:=step53 r 2;exact q18 Ap8 20 J t x d u3 v6 h.cz ut ay erz v3 n y l s f0 k0 q0;exact q18 Ap8 21 J t x d h.cz u1 v4 ut uv av ay az m n y s f0 q0;exact w18 Aqm 2 J t x d u2 h.cz u4 u1 v4 ut ay erz m n y l s f0;exact q18 Ap8 22 J t x d u3 u2 h.cz u4 u1 re ut ay ezr v3 m n y m0;rcases h.ucJ with ⟨f0,n0⟩|⟨f0,n0⟩|⟨f0,n0,t0,s0⟩|⟨f0,n0,t0,s0⟩|⟨f0,n0,t0,s0⟩|⟨f0,n0,t0,s0⟩|⟨f0,n0,t0,s0⟩;exact q18 Ap8 23 J t x d u2 h.cz u1 h.oddLimit yn ay ezr az m n y s f0 n0;exact q18 Ap8 24 J t x d u2 h.q.hs h.cz u1 u7 h.oddLimit av yn ay m n y s n0;exact q18 Ap8 25 J t x d u3 u2 h.cz u1 ut yn ay erz m n y s f0 t0;exact q18 Ap8 26 J t x d u3 u2 v1 h.cz u4 u1 u7 yn ezr m n y s s0;exact q18 Ap8 27 J t x d u3 h.cz u1 ut ay ezr az v3 m n y s f0 t0;exact q18 Ap8 28 J t x d u3 v1 h.cz u1 h.oddLimit ut ur yn v3 m n y s s0;exact q18 Ap8 29 J t x d u3 u2 h.cz u1 u7 ut yn ezr v3 m n y s s0;exact q18 Ap8 30 J t x d u3 u2 h.cz u4 u1 u7 ut ay ezr erz m n y s;exact q18 Ap8 1 J t x d u3 u2 h.cz u4 u1 u7 ay ezr erz az m n y s;rcases h.fix with s|⟨s,m0,r0⟩;exact q2 Afy 12 ut l s;exact w18 Aqm 3 J t x d u2 h.cz u4 u1 ut ay ezr az m n j y i0 r0;exact q18 Ap8 31 J t x d u3 u4 u1 v4 ut av ay erz v3 m n j y l0
+   ·have mixZ:=ukU (by decide) m mix
+    try simp only[ubq,auxSpec] at mixZ
+    rcases mixZ with ⟨o,y⟩|⟨o,y,l0⟩;rcases h.ucM with l|l|l|l|⟨l,g0⟩|l|l|l;exact q18 Aqa 0 J t x d u3 h.cz u4 u1 re ur ay ezr m n j d0 y l;exact q18 Aqa 1 J t x d h.cz u4 u1 h.oddLimit re ut ur yn ezr m n d0 y l;exact q18 Aqa 2 J t x d u3 h.cz u4 re ut ur ay ezr m n j d0 y l;exact q18 Aqa 3 J t x d u3 v1 h.cz u4 u1 ut ay ezr v3 m n j y l;exact q18 Aqa 4 J t x d u3 u2 h.cz u4 u1 re ut ay ezr m n y l g0;exact q18 Aqa 5 J t x d u3 u2 v1 h.cz u4 u1 u7 yn ezr m n j y l;exact q18 Aqa 6 J t x d u3 u2 v1 v5 h.cz u4 ut ay ezr m n j y l;exact w18 Aqm 4 J t x d u3 u2 v5 h.cz u4 u1 u7 ay ezr m n j y l;exact w18 Aqm 5 J t x d u3 u2 u1 h.oddLimit re ut av ay m n j d0 y l0
+   ·have mixZ:=ukU (by decide) m mix
+    try simp only[ubq,auxSpec] at mixZ
+    rcases mixZ with ⟨o,y⟩|⟨o,y,l0⟩;rcases h.ucJ with ⟨l,g0⟩|⟨l,g0⟩|⟨l,g0,i0,j0⟩|⟨l,g0,i0,j0⟩|⟨l,g0,i0,j0⟩|⟨l,g0,i0,j0⟩|⟨l,g0,i0,j0⟩;exact w18 Aqm 6 J t x d u3 u2 h.cz u1 yn ay ezr az m n j y l g0;exact q18 Aqa 7 J t x d u2 h.cz u4 u1 u7 v4 av yn ay m n j y g0;rcases h.ucM with s|s|s|s|⟨s,m0⟩|s|s|s;exact q1 Afw 1 l s;exact w18 Aqm 7 J t x d u3 h.q.hs h.b0 h.so h.cz u1 u7 ur yn ay m n j y s;exact q18 Aqa 8 J t x d u3 u2 v1 h.cz ut ay v3 m n j y l i0 s;exact q18 Aqa 9 J t x d u3 u2 h.cz u1 ut ay ezr erz m n j y l s;exact w18 Aqm 8 J t x d h.cz u1 ut yn ay ezr erz v3 m n j y j0 s;exact q18 Aqa 10 J t x d u3 h.cz u1 ut ay ezr az v3 m n y l i0 s;exact w18 Aqm 9 J t x d v1 h.cz u1 ut yn ay v3 m n j y l j0 s;exact q18 Ap8 1 J t x d u3 u2 h.cz u4 u1 u7 ay ezr erz az m n y s;exact q18 Aqa 11 J t x d u3 u2 v5 h.cz u4 u1 u7 ay ezr m n j y j0;rcases h.ucM with s|s|s|s|⟨s,m0⟩|s|s|s;exact q1 Afw 1 l s;exact w18 Aqm 10 J t x d u2 h.q.hs h.cz u4 u1 u7 av ay m n j y j0 s;exact q18 Aqa 12 J t x d u3 u2 v1 h.cz ut ay ezr erz m n y i0 j0 s;exact q18 Aqa 13 J t x d u3 u2 h.cz u1 ut ay ezr erz m n y l j0 s;exact w18 Aqm 11 J t x d u3 u2 h.cz u1 u7 yn ay ezr erz m n y j0 s;exact q18 Aqa 14 J t x d u3 h.cz u1 ut av ay az v3 m n y l i0 s;exact q18 Aqa 15 J t x d u3 u2 v1 h.cz u1 ut yn erz m n y l j0 s;exact q18 Aqa 16 J t x d u3 u2 v5 h.cz u1 ut ay erz m n y l i0 s;exact w18 Aqm 12 J t x d u3 u2 v5 h.cz u1 ut av ay erz m n j y j0;exact w18 Aqm 13 J t x d u3 u2 v5 h.cz u1 ut av ay erz m n j y j0;exact q18 Aqa 17 J t x d u3 u2 u1 u7 av yn ay ezr az m n j y l0
+   ·have mixZ:=ukU (by decide) m mix
+    try simp only[ubq,auxSpec] at mixZ
+    rcases mixZ with ⟨o,y⟩|⟨o,y,l0⟩;rcases h.ucM with l|l|l|l|⟨l,g0⟩|l|l|l;exact q18 Ap8 2 J t x d u3 u2 v1 h.cz u4 u1 ay ezr az m n j y l;exact w18 Aqm 14 J t x d u2 h.cz u4 u1 u7 v4 ut av ay m n j y l;exact q18 Aqa 18 J t x d u3 u2 v1 h.cz u7 ut ay ezr erz m n j y l;rcases h.uCases with s|⟨s,m0,r0,x0,b1⟩;exact q18 Aqa 19 J t x d u3 u2 h.cz u4 u1 ut ay erz m n j y l s;exact q18 Ap8 2 J t x d u3 u2 v1 h.cz u4 u1 ay ezr az m n j y m0;exact q18 Aqa 20 J t x d u3 u2 v1 v5 h.cz u4 ut yn ezr m n y l g0;exact q18 Aqa 21 J t x d u3 u2 v1 h.cz ut yn ay ezr v3 m n j y l;exact q18 Aqa 22 J t x d u3 u2 v5 h.cz u4 u1 ut ay ezr erz m n y l;exact q18 Aqa 23 J t x d u3 u2 v5 h.cz u1 ut ay ezr erz az m n y l;exact q18 Aqa 24 J t x d u2 v5 u4 u1 ut av yn ay az m n j y l0
+   ·have mixZ:=ukU (by decide) m mix
+    try simp only[ubq,auxSpec] at mixZ
+    rcases mixZ with ⟨o,y⟩|⟨o,y,l0⟩;exact q18 Aqa 25 J t x d u3 u2 v1 v5 h.cz ut yn ay ezr erz m n j y;exact w18 Aqm 15 J t x d u2 v5 u4 u1 ut av ay ez az m n j y l0
+  ·have mixZ:=uih (by decide) m mix
+   try simp only[ubq,auxSpec] at mixZ
+   rcases mixZ with ⟨j,d0⟩
+   ·rcases h.noGPay with o|⟨o,y⟩|o;rcases h.ucJ with ⟨l,g0⟩|⟨l,g0⟩|⟨l,g0,i0,j0⟩|⟨l,g0,i0,j0⟩|⟨l,g0,i0,j0⟩|⟨l,g0,i0,j0⟩|⟨l,g0,i0,j0⟩;exact q18 Ap8 3 J t x d u2 h.cz u4 u1 u7 av ue yn ay az m n d0 g0;exact q18 Aqa 26 J t x d v7 u2 h.cz u4 u1 u7 v4 av yn ay m n d0 g0;exact w18 Aqm 16 J t x d u2 h.cz u4 u1 v4 ut av yn erz az m n d0 j0;exact w18 Aqm 17 J t x d u2 h.cz u4 u1 u7 ue yn ay rb ezr m n d0 j0;exact q18 Aqa 27 J t x d u2 h.q.hs h.cz u1 ut ue ay erz az m n d0 i0 j0;exact q18 Aqa 28 J t x d u2 v1 h.cz u4 u1 re ut ay ezr m n d0 o j0;exact w18 Aqm 18 J t x d u2 h.cz u4 u1 v4 re ut av ay ezr m n d0 j0;exact q18 Ap8 3 J t x d u2 h.cz u4 u1 u7 av ue yn ay az m n d0 y;exact q18 Aqa 29 J t x d u3 u2 v1 h.cz u1 ut yn ezr erz az m n d0 o
+  ·have mixZ:=uiS (by decide) m mix
+   try simp only[ubq,auxSpec] at mixZ
+   rcases mixZ with ⟨j,d0⟩
+   ·exact q18 Aqa 30 J t x d u3 u2 v1 h.cz v4 ut yn rb ezr erz az m n d0
+  ·have mixZ:=ums (by decide) m mix
+   try simp only[ubq,auxSpec] at mixZ
+   rcases mixZ with ⟨j,d0,h0⟩|⟨j,d0,h0⟩|⟨j,d0⟩
+   ·rcases h.uCases with o|⟨o,y,l0,o0,v0⟩
+    ·obtain l|l:=h.byR74 1
+     ·exact q18 Aqa 31 J t x v7 u2 h.cz u1 u7 ut av ay kwz az m n d0 h0 l
+     ·rcases h.vCases with s|⟨s,m0,r0,x0,b1,z0⟩
+      ·rcases h.ucJ with ⟨f0,n0⟩|⟨f0,n0⟩|⟨f0,n0,t0,s0⟩|⟨f0,n0,t0,s0⟩|⟨f0,n0,t0,s0⟩|⟨f0,n0,t0,s0⟩|⟨f0,n0,t0,s0⟩;exact q18 Aqc 0 J t x v6 u2 h.b0 h.so h.cz u1 av uk ay n j d0 h0 l f0 n0;obtain k0|k0:=step53 r 4;exact q18 Aqc 1 J t x v6 u2 h.b0 h.so h.cz u1 ut yn kwz n d0 h0 o l k0;exact q18 Aqc 2 J t x v6 h.cz u1 ut yn ay n j d0 h0 l s f0 n0 k0;exact q18 Ap8 4 J t x v7 h.q.hs h.b0 h.so h.cz u1 v4 ut ay m n d0 h0 f0 n0 t0;exact q18 Aqc 3 J t x v7 u2 h.q.hs h.cz u1 ut av ay m n d0 h0 n0 t0 s0;exact q18 Ap8 4 J t x v7 h.q.hs h.b0 h.so h.cz u1 v4 ut ay m n d0 h0 f0 n0 t0;exact q18 Aqc 4 J t x v6 u2 h.q.hs h.cz u1 ut av yn ay n d0 h0 l n0 s0;exact q18 Aqc 5 J t x v6 u2 h.q.hs h.cz u1 ut av ay rb n d0 h0 l n0 s0
+      ·obtain ⟨ve,vr,vw,_⟩:=hz.hv s
+       exact q18 Aqc 6 J t x v6 h.cz u1 ut av yn ay kz kwz n d0 h0 l s ve
+    ·rcases h.fix with l|⟨l,g0,i0⟩;exact q1 Afw 0 y l;exact q18 Aqc 7 J t x v7 h.b0 h.so h.cz u1 v4 uk ay kwz m n d0 h0 o l0 i0
+   ·exact q18 Aqc 8 J t x d v7 v6 u2 u1 ut av uk yn ay kwz m n d0 h0
+   ·exact q18 Aqc 9 J t x d v7 v6 u2 h.b0 h.so h.cz u1 ut av yn ay kwz n j d0
+ ·intro k r e w a H G c b v i p T u z L xT yT yW h lev hb0 hg ie hw hf hp cost mix
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  have m:=h.q.he.2
+  have n:=h.pay.pos
+  have t:=h.q.hL
+  have x:=h.q.hX
+  have y:=h.q.hv.1
+  have u1:=h.pay.floor
+  have u2:=h.pay.pole.1
+  have u3:=h.q.hc
+  have u7:=h.q.hi
+  have u8:=h.q.ha
+  have u9:=h.limit
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  obtain ⟨ef,gr,a9,lf⟩:=h.outside hg hw hf
+  simp only[ubq,auxSpec] at mix
+  obtain ⟨cost,more⟩:=cost
+  refine LB fun J=>?_
+  rcases cost with ⟨d,c0⟩|⟨d,c0⟩|⟨d,c0,p0⟩|⟨d,c0,p0⟩|⟨d,c0⟩
+  ·rcases hf with j|j
+   ·obtain ⟨o,e0⟩:=ust mix d
+    obtain l|l:=ubV hb0 (by decide) (-13);exact q19 Aqe 3 J u3 t x m y h.q.hv.2 u8 h.cz u2 u1 ut uk yn hg c0 j e0 l;rcases h.vCases with s|⟨s,m0,r0,x0,b1,z0⟩;obtain f0|f0:=step53 k (-1);exact q19 Aqe 4 J u3 t x m h.cz n u2 u1 av uk yn hg c0 j e0 l s f0;exact q19 Aqe 5 J u3 t x m h.cz n u2 u1 ut av uk yn hg c0 j e0 l f0;exact q19 Aqe 6 J u3 t x m h.q.hv.2 h.cz n u2 u1 ut uk yn hg c0 j e0 s m0
+   ·obtain ⟨o,e0⟩:=ust mix d
+    obtain l|l:=step53 k 6;obtain s|s:=h.byR74 9;exact q19 Aqe 7 J u3 t x m y u8 h.b0 h.so h.cz n u2 av yn hg c0 j e0 l s;obtain f0|f0:=step53 k 5;exact q19 Aqe 8 J u3 t x m u7 y u8 h.b0 h.so h.cz n u2 av yn hg c0 j e0 f0;exact q19 Aqe 9 J t x m u7 y h.b0 h.so h.cz n u2 ut av yn cm c0 j e0 s f0;obtain s|s:=step53 r 19;exact q5 ApM 0 u8 hg d j l s;rcases h.bucket hg with f0|⟨f0,n0⟩|⟨f0,n0⟩|⟨f0,n0⟩;obtain k0|k0:=h.byR74 9;exact q2 ApK 0 m s k0;exact q19 Aqe 10 J t x m u7 y h.b0 h.so h.cz n u2 av yn ay cm c0 j e0 l k0;exact w19 Aqo 2 J t x m y h.q.hs h.cz u9 n u2 u1 av yn rb c0 j e0 f0 n0;exact w19 Aqo 3 J t x m y h.q.hs h.cz u9 n u2 u1 av yn rb c0 j e0 f0 n0;exact q19 Aqe 11 J u3 t x m y u8 h.q.hs h.cz n u2 u1 av yn hw c0 j e0 f0
+  ·obtain ⟨j,d0,h0⟩:=uip mix d (by decide)
+   rcases h.far1 hg more d with o|o;rcases h.uCases with l|⟨l,g0,i0,j0,w0⟩;rcases hf with s|s;exact q19 Aqe 1 J u3 t x m y h.q.hs h.cz u9 n u1 ut av yn hg d c0 h0 s;obtain f0|f0:=step53 r 17;exact q19 Aqe 12 J u3 t m y u8 h.b0 h.so h.cz n u2 av yn hg d c0 h0 o s f0;rcases h.bucket hg with k0|⟨k0,c1⟩|⟨k0,c1⟩|⟨k0,c1⟩;obtain q0|q0:=h.byR74 8;exact q2 ApK 1 m f0 q0;exact q19 Aqe 13 J t m u7 y h.b0 h.so h.cz n ut yn cm d c0 h0 o l k0 q0;exact q19 Aqe 14 J u3 t m u7 y u8 h.q.hs h.cz n u2 av yn d c0 h0 o s k0;exact w19 Aqo 4 J t x m y h.q.hs h.cz n u2 u1 av yn lf d c0 h0 s k0 c1;exact q19 Aqe 15 J u3 t x m u7 y h.q.hs h.cz n u2 av yn lf d c0 h0 s k0;rcases hf with s|s;exact q19 Aqe 1 J u3 t x m y h.q.hs h.cz u9 n u1 ut av yn hg d c0 h0 s;exact q19 Aqe 16 J u3 t m u7 y h.b0 h.so h.cz n av ay hg d c0 h0 o g0 i0 s;exact q19 Aqe 17 J t x m y h.b0 h.so h.cz n u1 ut av yn ay cm gr d c0 h0 o
+  ·rcases usu mix d hp (by decide) with ⟨j,d0,h0⟩|⟨j,d0⟩;rcases h.uCases with o|⟨o,e0,l0,o0,v0⟩;rcases hf with l|l;exact q19 Aqe 0 J u3 t x m y h.q.hs h.cz u9 n u1 ut av yn hg d p0 h0 l;rcases h.bucket hg with s|⟨s,m0⟩|⟨s,m0⟩|⟨s,m0⟩;exact q19 Aqe 18 J x m u7 y h.b0 h.cz n ut av yn ay cm ef a9 d p0 d0 h0 s;exact w19 Aqo 0 J t x m y h.q.hs h.cz n u2 u1 av yn rb hw p0 h0 l s m0;exact w19 Aqo 1 J t x m y h.q.hs h.cz u9 n u2 u1 av yn lf p0 h0 l s m0;exact q19 Aqe 2 J u3 t x m y u8 h.q.hs h.cz n u2 u1 av yn hw p0 h0 l s;rcases hf with l|l;exact q19 Aqe 0 J u3 t x m y h.q.hs h.cz u9 n u1 ut av yn hg d p0 h0 l;exact q19 Aqe 19 J u3 x m u7 y h.b0 h.cz n av ay hg ef d p0 d0 h0 e0 l0 l;rcases h.uCases with o|⟨o,e0,l0,o0,v0⟩;rcases hf with l|l;exact q19 Aqe 0 J u3 t x m y h.q.hs h.cz u9 n u1 ut av yn hg d p0 d0 l;rcases h.bucket hg with s|⟨s,m0⟩|⟨s,m0⟩|⟨s,m0⟩;exact q19 Aqe 20 J t x m u7 h.q.hv.2 h.cz n ut yn cm a9 hw p0 j d0 o s;exact w19 Aqo 0 J t x m y h.q.hs h.cz n u2 u1 av yn rb hw p0 d0 l s m0;exact w19 Aqo 1 J t x m y h.q.hs h.cz u9 n u2 u1 av yn lf p0 d0 l s m0;exact q19 Aqe 2 J u3 t x m y u8 h.q.hs h.cz n u2 u1 av yn hw p0 d0 l s;rcases h.fix with l|⟨l,g0,i0⟩;exact q2 Afy 12 ut o l;exact q19 Aqe 21 J u3 t x m u7 y h.b0 h.cz n u1 av ay ef gr a9 p0 j d0 i0
+  ·obtain ⟨j,d0⟩:=uoU mix d (by decide) (by decide)
+   exact q19 Aqe 22 J t x m y h.b0 h.cz n u1 ut av yn ay cm ef gr a9 d p0 d0
+  ·obtain ⟨j,d0⟩:=uoU mix d (by decide) (by decide)
+   exact q19 Aqe 23 J t x m u7 y h.q.hs h.cz n ut av yn ay cm gr a9 d c0 d0
+ ·intro k r e w a H G c b v i p T u z L xT yT yW h lev hg ie hk hs hv hL hX cost mix
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  have m:=h.pay.pos
+  have n:=h.q.he.2
+  have x:=h.q.hv.1
+  have u0:=h.q.hi
+  have u1:=h.q.hc
+  have u2:=h.pay.pole.1
+  have u4:=h.limit
+  have u6:=h.pay.floor
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have rv:2*v<=r:=h.twoV73 hv
+  refine LB fun J=>?_
+  obtain g0x0|g0x0:=h.step hg
+  ·obtain ⟨M,nu,lmu,xmu,nuq,paired⟩:=unO (by decide) g0x0 cost mix mix (by decide) (by decide) (by decide)
+   simp only[Mode53.spec,ubL,ubM,ubq,auxSpec] at paired
+   rcases paired with ⟨⟨wax0,wax1⟩,mixCell,_⟩|⟨⟨wax0,wax1,wax2,wax3⟩,mixCell,_⟩|⟨⟨wax0,wax1,wax2,wax3⟩,mixCell,_⟩|⟨⟨wax0,wax1,wax2⟩,mixCell,_⟩
+   ·rcases nu with j|j
+    ·obtain ⟨o,e0⟩:=mixCell
+     exact q20 Aqi 0 J u1 n u0 x h.q.ha h.b0 h.so h.cz m u2 av yn hg hs hX lmu wax1 j o e0
+    ·have o:=j
+     obtain ⟨l,d⟩:=mixCell
+     exact q20 Aqi 1 J u1 h.q.hX n u0 x h.q.hs h.cz u4 m ut av yn hg hk lmu wax0 wax1 j d
+   ·rcases nu with j|j
+    ·obtain ⟨o,e0,l0,o0⟩:=mixCell
+     exact q20 Aqi 2 J u1 n u0 x h.q.hs h.cz m u2 av yn rb hg hs xmu wax1 wax3 j o o0
+    ·have o:=j
+     obtain ⟨l,d,i0,j0⟩:=mixCell
+     exact q20 Aqi 3 J u1 n u0 x h.q.hs h.cz u4 m ut av yn hg hk xmu wax0 wax1 wax3 j j0
+   ·rcases nu with j|j
+    ·obtain ⟨o,e0,l0,o0⟩:=mixCell
+     exact q20 Aqi 4 J u1 n u0 x h.q.hs h.cz m u2 av yn rb hg hs lmu xmu wax3 j o o0
+    ·have o:=j
+     obtain ⟨l,d,i0,j0⟩:=mixCell
+     rcases h.uCases with s|⟨s,m0,r0,x0,b1⟩;obtain f0|f0:=h.byR74 3;exact q20 Aqi 5 J u1 n x h.b0 h.so h.cz m ut av yn ay hg hk lmu xmu wax0 wax3 j j0 f0;exact q20 Aqi 6 J u1 n u0 x h.b0 h.so h.cz m ut av yn ay hk lmu xmu wax0 wax3 j j0 f0;obtain f0|f0:=h.byR74 3;exact q20 Aqi 7 J u1 n x h.b0 h.so h.cz m ut av ay hg hk lmu xmu wax0 wax3 j j0 r0 f0;exact q20 Aqi 8 J u1 n u0 x h.b0 h.so h.cz m ut av ay hk lmu xmu wax0 wax3 j j0 r0 f0
+   ·rcases nu with j|j
+    ·have o:=j
+     obtain ⟨l,d,i0⟩:=mixCell
+     exact q20 Aqi 9 J u1 h.q.hX n x h.q.hs h.cz u4 m u2 u6 av yn cm rb hs lmu wax2 j i0
+    ·have o:=j
+     obtain ⟨l,d,i0⟩:=mixCell
+     rcases uca nuq with s|⟨s,m0⟩
+     ·exact q20 Aqi 10 J n x h.q.hs h.cz u4 m u6 ut av yn cm hk lmu xmu g0x0 wax2 j i0 s
+     ·have f0:=s
+      have n0:=m0
+      obtain k0|k0:=step53 k 0
+      ·exact q19 Aqe 24 J h.q.he.1 h.q.hs h.b0 h.so h.cz m u2 ut ue yn cm hk g0x0 wax0 wax1 wax2 i0 k0
+      ·rcases h.vCases with q0|⟨q0,k1,o1,g1,p1,r1⟩
+       ·exact q19 Aqe 25 J n u0 h.cz m u2 ut ue yn cm hk g0x0 wax0 wax1 wax2 i0 k0 q0
+       ·have vr:=hv q0
+        exact q19 Aqe 26 J n u0 h.cz m ut av yn ay cm hk g0x0 wax0 wax1 wax2 i0 q0 g1 vr
+  ·obtain ⟨R,aj,a8,a7,ab,ai,eqn2⟩:=mix
+   obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
+   have y2:=ai (by clear J;omega)
+   simp only[ubq,auxSpec] at y2
+   have y:=rest (by clear J;omega)
+   simp only[Mode53.spec,ubL,ubM] at y
+   obtain j|j:=aj
+   ·rcases nu with o|o;exact w21 Aqq 0 J u1 h.q.hL h.q.hX n x h.q.ha h.q.hs h.cz m u2 u6 av yn hs a8 g0x0 y2 y j o;exact w21 Aqq 1 J u1 h.q.hL n x h.q.hs h.cz m u2 u6 av yn rb hs a8 a7 g0x0 y2 y j o
+   ·rcases nu with o|o
+    ·exact w21 Aqq 2 J u1 h.q.hL n x h.q.hs h.cz m u2 u6 av yn rb hs lmu xmu g0x0 y2 y j o
+    ·rcases h.bucket hg with l|⟨l,d⟩|⟨l,d⟩|⟨l,d⟩
+     ·exact q1 Afw 2 g0x0 l
+     ·rcases uca ab with s|⟨s,m0⟩;exact q21 Aqk 0 J n x h.q.hs h.cz u4 m u6 ut av yn hk a8 a7 g0x0 y2 y j o d s;exact q21 Aqk 1 J n u0 h.q.hs h.b0 h.so h.cz m ut ue yn rb hk a7 g0x0 y2 y j o d s
+     ·rcases uca ab with s|⟨s,m0⟩
+      ·exact q21 Aqk 2 J n u0 x h.q.hs h.cz u4 m ut av yn hk a8 a7 y2 y j o l d s
+      ·rcases uca nuq with f0|⟨f0,n0⟩
+       ·exact q21 Aqk 3 J n x h.q.hs h.cz u4 m u6 ut av yn hk a7 y2 y j o l d s f0
+       ·obtain k0|k0:=step53 k 0
+        ·exact q21 Aqk 4 J h.q.he.1 h.q.hs h.b0 h.so h.cz m u2 ut ue yn hk a7 y2 y l d s m0 n0 k0
+        ·rcases h.vCases with q0|⟨q0,k1,o1,g1,p1,r1⟩
+         ·exact q21 Aqk 5 J n u0 h.cz m u2 ut ue yn hk a7 y2 y l d s m0 n0 k0 q0
+         ·have vr:=hv q0
+          exact q21 Aqk 6 J n u0 h.cz m ut av yn ay hk a7 y2 y l d s m0 n0 q0 g1 vr
+     ·exact q21 Aqk 7 J n u0 x h.q.hs h.cz u4 m ut av yn cm rb hk a8 a7 y2 y j o d
+ ·intro k r e w a H G c b v i p T u z L xT yT yW h lev hb0 high cost restY mainY pw85
+  norm_num[ubJ] at lev
+  subst H
+  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics
+  have m:=h.pay.pos
+  have n:=h.q.hX
+  have t:=h.q.hv.1
+  have d:=high.eq
+  have u1:=h.q.he.2
+  have u3:=h.q.hL
+  have u5:=high.w5
+  have u6:=h.pay.pole.1
+  have u7:=h.q.hi
+  have u8:=h.q.ha
+  have u9:=h.q.hc
+  have v1:=h.pay.floor
+  have v4:=high.w2
+  have v5:=h.q.he.1
+  simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
+  have hg:=high.hi
+  have ie:=high.src
+  have hw:r+1<=w:=high.hw
+  obtain ⟨lm,la,lb⟩:=h.peak high
+  obtain ⟨rest,hb2,hb3,one,se⟩:=cost
+  refine LB fun J=>?_
+  rcases h.bucket hg with g0x0|⟨g0x0,g0x1⟩|⟨g0x0,g0x1⟩|⟨g0x0,g0x1⟩
+  ·have paired:=unV (by decide) (one g0x0) (mainY g0x0) (mainY g0x0)
+   simp only[Mode53.spec,ubL,ubM,ubq,auxSpec] at paired
+   rcases paired with ⟨⟨wax0,wax1,wax2,wax3⟩,mixCell,_⟩|⟨⟨wax0,wax1,wax2⟩,mixCell,_⟩|⟨⟨wax0,wax1,wax2⟩,mixCell,_⟩|⟨⟨wax0,wax1⟩,mixCell,_⟩|⟨⟨wax0,wax1,wax2,wax3⟩,mixCell,_⟩|⟨⟨wax0,wax1,wax2⟩,mixCell,_⟩|⟨⟨wax0,wax1,wax2,_⟩,mixCell,_⟩|⟨⟨wax0,wax1⟩,mixCell,_⟩
+   ·exact q9 ApQ 0 v5 t h.q.hv.2 h.b0 h.so hg la hw d wax0
+   ·exact q9 ApQ 1 v5 t h.q.hv.2 h.b0 h.so hg la hw d wax0
+   ·obtain ⟨j,d0,x⟩:=mixCell
+    exact q19 Aqe 27 J u9 n u1 u7 t h.b0 h.cz m u6 av ay hg la hw d wax0 wax1 wax2 x
+   ·obtain ⟨j,d0⟩:=mixCell
+    obtain o|o:=step53 r 14;exact q19 Aqe 28 J u9 u3 n u1 t u8 h.b0 h.cz m u6 av yn la d g0x0 wax0 wax1 d0 o;rcases h.uCases with l|⟨l,g0,i0,j0,w0⟩;exact q19 Aqe 29 J u3 n u1 u7 t h.b0 h.cz m ut yn cm la d g0x0 wax0 wax1 d0 o l;exact q19 Aqe 30 J u9 u3 n u1 u7 t h.b0 h.so h.cz m av ay d g0x0 wax0 wax1 d0 g0 i0
+   ·obtain ⟨j,d0,x,u0⟩:=mixCell
+    exact q19 Aqg 0 J u9 u1 u7 t h.b0 h.cz m u6 av yn ay hg lm la d wax1 wax2 wax3 u0
+   ·obtain ⟨j,d0,x⟩:=mixCell
+    obtain o|o:=step53 r 11;obtain l|l:=step53 i 0;exact q19 Aqg 1 J u9 u3 t u8 h.b0 h.cz m u6 av yn hg la d wax0 wax1 wax2 x o l;exact q19 Aqg 2 J u9 u3 u1 t h.b0 h.so h.cz m u6 av yn hg la d wax0 wax1 wax2 x l;rcases h.uCases with l|⟨l,g0,i0,j0,w0⟩;rcases h.vCases with s|⟨s,m0,r0,x0,b1,z0⟩;obtain f0|f0:=h.byR74 5;exact q2 ApK 2 u1 o f0;exact q19 Aqg 3 J u3 v5 u7 h.cz m ut yn ay cm d g0x0 wax0 wax1 wax2 x l s f0;obtain f0|f0:=step53 r 12;exact q19 Aqg 4 J u9 u3 u1 u8 h.b0 h.cz m u6 av yn hg la d wax0 wax1 wax2 x s f0;exact q19 Aqg 5 J u3 u1 u7 h.cz m u6 av ay cm d g0x0 wax1 wax2 j x s m0 f0;exact q19 Aqg 6 J u9 u3 u1 u7 t h.b0 h.so h.cz m ut av ay hg d wax0 wax1 wax2 x i0
+   ·obtain ⟨j,d0,x,_⟩:=mixCell
+    rcases h.ubv high with ⟨o,e0⟩|⟨o,e0,l0,o0⟩|⟨o,e0,l0,o0⟩|⟨o,e0,l0,o0,v0⟩|⟨o,e0,l0,o0,v0⟩;exact w19 Aqo 5 J n t u8 h.b0 h.cz m v1 av yn cm lm la u5 g0x0 wax0 wax1 wax2 x e0;obtain l|l:=h.byR74 4;exact q19 Aqg 7 J n t u8 h.cz m ut av yn cm d g0x0 wax0 wax1 wax2 x l0 o0 l;obtain s|s:=step53 a 0;exact q19 Aqg 8 J n t h.cz ut av yn cm ie lm d g0x0 wax0 wax1 wax2 x o0 l s;obtain f0|f0:=step53 i 0;exact q19 Aqg 9 J n t h.cz ut av yn cm d g0x0 wax0 wax1 wax2 x e0 l0 o0 s f0;exact q19 Aqg 10 J u9 n u1 t h.cz m ut yn cm d wax0 wax1 wax2 x o l0 s f0;rcases h.vCases with l|⟨l,g0,i0,j0,w0,y0⟩;rcases h.ueM high with ⟨s,m0⟩|s|⟨s,m0,r0,x0⟩|⟨s,m0,r0,x0⟩;exact q19 Aqg 11 J n u1 u7 h.cz m av yn ay cm lm u5 g0x0 wax0 wax1 wax2 x l0 m0;obtain f0|f0:=step53 i 0;obtain k0|k0:=step53 k 13;exact q19 Aqg 12 J n t h.cz ut ay cm lm v4 u5 g0x0 wax0 wax1 wax2 x o o0 f0 k0;exact q19 Aqg 13 J n u1 u7 h.cz ut ay cm d v4 g0x0 wax0 wax1 wax2 x o o0 s k0;exact q19 Aqg 14 J n u1 h.cz m ut av yn cm lm v4 g0x0 wax0 wax1 wax2 x e0 o0 f0;exact q19 Aqg 15 J n t h.cz m ut av yn cm d u5 g0x0 wax0 wax1 wax2 x m0 r0 x0;obtain f0|f0:=h.byR74 5;exact w19 Aqo 6 J n u1 h.cz m ut ay cm lm v4 u5 wax0 wax1 wax2 x o m0 x0 f0;exact q19 Aqg 16 J n u7 h.cz m ut ay cm d u5 g0x0 wax0 wax1 wax2 x o l x0 f0;exact q19 Aqg 17 J n u1 u7 h.cz m ut av ay cm d v4 g0x0 wax0 wax1 wax2 x o0 l;exact w19 Aqo 7 J n t h.cz m u6 av yn cm ie lm u5 g0x0 wax0 wax1 wax2 x o0 v0;exact w19 Aqo 8 J n t h.cz m u6 av yn cm ie lm u5 g0x0 wax0 wax1 wax2 x o0 v0
+   ·rcases se g0x0 wax0 with ⟨eq7,y7⟩|ge8
+    ·simp only at y7
+     obtain ⟨j,d0⟩:=mixCell
+     rcases h.ubv high with ⟨o,e0⟩|⟨o,e0,l0,o0⟩|⟨o,e0,l0,o0⟩|⟨o,e0,l0,o0,v0⟩|⟨o,e0,l0,o0,v0⟩;exact w19 Aqo 9 J u3 n t u8 h.q.hs h.cz m v1 av yn cm lm u5 g0x0 wax0 wax1 d0 e0;exact w19 Aqo 10 J u3 n u1 t u8 h.cz m ut av yn cm lm u5 g0x0 wax0 wax1 d0 o0;exact w19 Aqo 11 J u3 n u1 h.q.hv.2 h.cz m v1 ut av yn cm lm u5 g0x0 wax0 y7 d0 o0;exact w19 Aqo 12 J u3 n t h.cz m u6 av ay cm lm u5 g0x0 wax0 y7 d0 e0 o0 v0;exact w19 Aqo 13 J u3 n v5 t u8 h.cz m ut av yn cm lm u5 g0x0 wax0 wax1 d0 o0
+    ·obtain ⟨j,d0⟩:=mixCell
+     rcases h.ubv high with ⟨o,e0⟩|⟨o,e0,l0,o0⟩|⟨o,e0,l0,o0⟩|⟨o,e0,l0,o0,v0⟩|⟨o,e0,l0,o0,v0⟩;exact w19 Aqo 14 J u3 n t u8 h.q.hs h.cz m v1 av yn cm lm u5 g0x0 wax1 ge8 d0 e0;exact w19 Aqo 15 J u3 n u1 t u8 h.cz m ut av yn cm lm u5 g0x0 wax1 ge8 d0 o0;exact w19 Aqo 16 J u3 n u1 h.cz m u6 v1 ut av yn cm lm u5 g0x0 wax1 ge8 d0 o0;exact w19 Aqo 17 J u3 n t h.cz m u6 v1 av ay cm lm u5 g0x0 wax1 ge8 d0 e0 v0;exact w19 Aqo 18 J u3 n t u8 h.cz m v1 ut av yn cm lm u5 g0x0 wax1 ge8 d0 o0
+  ·have y:=rest (by clear J;omega)
+   simp only[Mode53.spec,ubL,ubM] at y
+   have y2:=restY (by clear J;omega)
+   simp only[ubq,auxSpec] at y2
+   exact q19 Aqg 18 J u3 n u1 u7 t u8 h.q.hs h.cz m u6 av yn lm d g0x0 g0x1 y y2
+  ·have y:=rest (by clear J;omega)
+   simp only[Mode53.spec,ubL,ubM] at y
+   have y2:=restY (by clear J;omega)
+   simp only[ubq,auxSpec] at y2
+   exact q19 Aqg 19 J u3 n u1 u7 t h.q.hs h.b0 h.cz m u6 av yn lm la d g0x0 g0x1 y y2
+  ·have y:=rest (by clear J;omega)
+   simp only[Mode53.spec,ubL,ubM] at y
+   have y2:=restY (by clear J;omega)
+   simp only[ubq,auxSpec] at y2
+   exact w19 Aqo 19 J u3 n u1 t h.q.hs h.cz m u6 v1 av yn cm lm lb d g0x1 y y2
 end ProximityPrize.SubmissionBinaryLower.ube.ubf
 end

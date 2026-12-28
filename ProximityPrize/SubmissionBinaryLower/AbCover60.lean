@@ -15,7 +15,7 @@ set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
-local notation (priority := high) "X" => Polynomial.X
+local notation (priority:=high) "X" => Polynomial.X
 variable {D:ubN}
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
@@ -25,17 +25,17 @@ namespace Twin
 variable {S:ubh D} (f:Twin S)
 section
 variable {F:Type*} [Field F] [CharP F 2] (i:K→+*F) (x:F)
-noncomputable def ueZ (D:ubN):=Finset.univ.filter fun j=> 3≤ D.k j
+noncomputable def ueZ (D:ubN):=Finset.univ.filter fun j=> 3<=D.k j
 theorem urk:(loc (ueZ D)).natDegree=D.n3:=by
  unfold ueZ ubN.n3
- exact loc_deg (Finset.univ.filter fun j:I=> 3≤ D.k j)
+ exact loc_deg (Finset.univ.filter fun j:I=> 3<=D.k j)
 omit [CharP F 2] in
 theorem ukH (h:0< v4 i x (loc (ueZ D))):
-  v4 i x Ndom=1∧v4 i x (loc (ueZ D))=1:=by
+  v4 i x Ndom=1/\v4 i x (loc (ueZ D))=1:=by
  have dvd:loc (ueZ D)∣Ndom:=by
-  rw[uAXz]
+  rw[YPG]
   exact Finset.prod_dvd_prod_of_subset _ _ _ (Finset.subset_univ _)
- have:=vdvd i x ndomN dvd
+ have:=vdvd i x YP3 dvd
  have:=vnode i x
  omega
 theorem uCci (y:K):
@@ -43,7 +43,7 @@ theorem uCci (y:K):
    (D.gj 2*(C y)^4+D.gj 1*(C y)^2+D.gj 0)*(delta S)^2)) =
     loc (ueL S)^4*f.E:=by
  rw[←f.oe]
- unfold OpSite
+ unfold YPt
  change _=op _ _ (Ndom*(D.gj 1*S.R^2+D.gj 0*(delta S)^2))
  rw[show Ndom*(D.gj 1*(S.R+delta S*C y)^2+
      (D.gj 2*(C y)^4+D.gj 1*(C y)^2+D.gj 0)*(delta S)^2) =
@@ -51,12 +51,12 @@ theorem uCci (y:K):
       rw[add_pow_char _ _ 2,←f.dd]
       linear_combination Ndom*D.gj 1*(C y)^2*f.Δ^4*CharTwo.two_eq_zero (R:=K[X]),
    op_add,ukk _ _ _ _ (ufG _) (uku _),
-   op_aM _ _ _ f.mh,mul_zero,add_zero]
+   kgQ _ _ _ f.mh,mul_zero,add_zero]
 include f in
-theorem uD0e (j:I) (hj:x=i (BinaryIRSProfile.domain j)) (jk:3≤ D.k j):
-  At4 i x (S.R+delta S*C (D.y j)) (v4 i x (loc (ueL S))) ∧
-  At4 i x (D.gj 2*(C (D.y j))^4+D.gj 1*(C (D.y j))^2+D.gj 0) 5 ∧
-  3≤ v4 i x (D.gj 1)∧1≤ v4 i x (D.gj 2):=by
+theorem uD0e (j:I) (hj:x=i (BinaryIRSProfile.domain j)) (jk:3<=D.k j):
+  At4 i x (S.R+delta S*C (D.y j)) (v4 i x (loc (ueL S)))/\
+  At4 i x (D.gj 2*(C (D.y j))^4+D.gj 1*(C (D.y j))^2+D.gj 0) 5/\
+  3<=v4 i x (D.gj 1)/\1<=v4 i x (D.gj 2):=by
  let ℓ:=X-C (BinaryIRSProfile.domain j)
  have ln:ℓ≠0:=X_sub_C_ne_zero _
  have lt:0<v4 i x ℓ:=by
@@ -68,11 +68,11 @@ theorem uD0e (j:I) (hj:x=i (BinaryIRSProfile.domain j)) (jk:3≤ D.k j):
   rw[vpow i x ln] at this
   exact (le_mul_of_one_le_right (Int.natCast_nonneg n) lt).trans this
  have bn:D.gj 1≠0:=left_ne_zero_of_mul (show D.gj 1*loc (low D)^2≠0 by
-  rw[f.mm];exact mul_ne_zero ndomN f.m0)
- refine ⟨?_,div 5 _ ((pow_dvd_pow _ (by omega:5≤2*D.k j-1)).trans (recv47 D j)),
-   div 3 _ ((pow_dvd_pow _ (by omega:3≤2*D.k j-3)).trans
+  rw[f.mm];exact mul_ne_zero YP3 f.m0)
+ refine ⟨?_,div 5 _ ((pow_dvd_pow _ (by omega:5<=2*D.k j-1)).trans (YPz D j)),
+   div 3 _ ((pow_dvd_pow _ (by omega:3<=2*D.k j-3)).trans
     (ujA.ul2 (D:=D) j)) bn,
-   div 1 _ ((pow_dvd_pow _ (by omega:1≤2*D.k j-5)).trans (D.utB j)) D.ucc⟩
+   div 1 _ ((pow_dvd_pow _ (by omega:1<=2*D.k j-5)).trans (D.utB j)) D.ucc⟩
  intro nz
  by_cases hg:0< v4 i x (loc (ueL S))
  case neg=> have:=vnn i x (S.R+delta S*C (D.y j));omega
@@ -90,9 +90,9 @@ theorem uD0e (j:I) (hj:x=i (BinaryIRSProfile.domain j)) (jk:3≤ D.k j):
  have:=vnn i x (loc (off S))
  omega
 theorem u9E (h:0< v4 i x (loc (ueZ D))):
-  1≤ v4 i x (D.gj 2)∧3≤ v4 i x (D.gj 1) ∧
+  1<=v4 i x (D.gj 2)/\3<=v4 i x (D.gj 1)/\
   2*v4 i x (D.gj 2)-1+min (v4 i x (D.gj 1)+2*v4 i x (loc (ueL S)))
-   (5+2*v4 i x (delta S))≤4*v4 i x (loc (ueL S))+v4 i x f.E:=by
+   (5+2*v4 i x (delta S))<=4*v4 i x (loc (ueL S))+v4 i x f.E:=by
  obtain ⟨j,hj,hx⟩:=vloc i x h
  obtain ⟨r,c,b,a⟩:=f.uD0e i x j hx (Finset.mem_filter.mp hj).2
  refine ⟨a,b,?_⟩
@@ -112,8 +112,8 @@ theorem u9E (h:0< v4 i x (loc (ueZ D))):
  norm_num at jv ov
  omega
 theorem uAkg (p:Cool f) (h:0< v4 i x (loc (ueZ D))):
-  3+v4 i x (loc (off S))≤ v4 i x f.E ∧
-  (v4 i x f.E=3→v4 i x (delta S)≤4∧3≤ v4 i x p.n):=by
+  3+v4 i x (loc (off S))<=v4 i x f.E/\
+  (v4 i x f.E=3->v4 i x (delta S)<=4/\3<=v4 i x p.n):=by
  obtain ⟨av,bv,ov⟩:=f.u9E i x h
  have vn:=(ukH i x h).1
  have l:=vnn i x (loc (low D))
@@ -123,19 +123,19 @@ theorem uAkg (p:Cool f) (h:0< v4 i x (loc (ueZ D))):
  have d:=vnn i x (delta S)
  have ta:=vtri i x (pow_ne_zero 4 p.an)
   (mul_ne_zero (mul_ne_zero (C_ne_zero.mpr f.mn) D.ucc) f.en)
-  (mul_ne_zero ndomN (pow_ne_zero _ p.bn)) p.a4
+  (mul_ne_zero YP3 (pow_ne_zero _ p.bn)) p.a4
  rw[vpow i x p.an,vmul i x (mul_ne_zero (C_ne_zero.mpr f.mn) D.ucc) f.en,
-   vmul i x (C_ne_zero.mpr f.mn) D.ucc,vconst,vmul i x ndomN (pow_ne_zero _ p.bn),vpow i x p.bn] at ta
+   vmul i x (C_ne_zero.mpr f.mn) D.ucc,vconst,vmul i x YP3 (pow_ne_zero _ p.bn),vpow i x p.bn] at ta
  norm_num at ta
  constructor
  ·omega
  intro eq
  have bn:D.gj 1≠0:=left_ne_zero_of_mul (show D.gj 1*loc (low D)^2≠0 by
-  rw[f.mm];exact mul_ne_zero ndomN f.m0)
+  rw[f.mm];exact mul_ne_zero YP3 f.m0)
  have me:=congrArg (v4 i x) p.meb
- rw[vmul i x (mul_ne_zero (mul_ne_zero ndomN f.en) bn) (pow_ne_zero _ (udS _)),
-   vmul i x (mul_ne_zero ndomN f.en) bn,vmul i x ndomN f.en,vpow i x (udS _),
-   vpow i x (mul_ne_zero ndomN p.nn),vmul i x ndomN p.nn] at me
+ rw[vmul i x (mul_ne_zero (mul_ne_zero YP3 f.en) bn) (pow_ne_zero _ (udS _)),
+   vmul i x (mul_ne_zero YP3 f.en) bn,vmul i x YP3 f.en,vpow i x (udS _),
+   vpow i x (mul_ne_zero YP3 p.nn),vmul i x YP3 p.nn] at me
  have qe:=congrArg (v4 i x) p.qh
  rw[Q,vmul i x (mul_ne_zero f.qn (udS _)) f.en,vmul i x f.qn (udS _),
     vmul i x p.nn (pow_ne_zero _ p.an),vpow i x p.an] at qe
@@ -148,20 +148,20 @@ section
 open ubr
 variable {F:Type*} [Field F] [CharP F 2] (i:K →+* F) (x:F)
 omit [CharP F 2] in
-theorem uAiL (h:0< v4 i x (loc (ueZ D))):v4 i x (loc (low D))=0:=by
+theorem K5x (h:0< v4 i x (loc (ueZ D))):v4 i x (loc (low D))=0:=by
  obtain ⟨j,hj,hx⟩:=vloc i x h
  have:=vnn i x (loc (low D))
  by_contra! ne
- obtain ⟨w,hw,hwx⟩:=vloc i x (show 0< v4 i x (loc (low D)) by omega)
- have eq:w=j:=BinaryIRSProfile.domain.injective (i.injective (hwx.symm.trans hx))
+ obtain ⟨w,hw,a7⟩:=vloc i x (show 0< v4 i x (loc (low D)) by omega)
+ have eq:w=j:=BinaryIRSProfile.domain.injective (i.injective (a7.symm.trans hx))
  subst w
- exact (not_lt.mpr (le_trans (by decide:(2:ℕ)≤3) (Finset.mem_filter.mp hj).2))
+ exact (not_lt.mpr (le_trans (by decide:(2:ℕ)<=3) (Finset.mem_filter.mp hj).2))
   (Finset.mem_filter.mp hw).2
 include f in
-theorem uAm6 (h:0< v4 i x (loc (ueZ D))):
-  v4 i x f.Δ+1≤v4 i x f.q:=by
+theorem K5B (h:0< v4 i x (loc (ueZ D))):
+  v4 i x f.Δ+1<=v4 i x f.q:=by
  obtain ⟨j,hj,hx⟩:=vloc i x h
- have hk:3≤D.k j:=(Finset.mem_filter.mp hj).2
+ have hk:3<=D.k j:=(Finset.mem_filter.mp hj).2
  obtain ⟨av,bv,_⟩:=f.u9E i x h
  let π:=X-C (BinaryIRSProfile.domain j)
  have pn:π≠0:=X_sub_C_ne_zero _
@@ -169,7 +169,7 @@ theorem uAm6 (h:0< v4 i x (loc (ueZ D))):
   apply (vroot i x pn).mpr
   rw[hx,veval];simp[π]
  have dv:π^2∣Mi D 1+(D.gj 1*C (D.y j)).derivative:=
-  (uAhb D j (by omega) (C (D.y j)) (by simp)).2.1
+  (YTO D j (by omega) (C (D.y j)) (by simp)).2.1
  have u:At4 i x (Mi D 1+(D.gj 1*C (D.y j)).derivative) 2:=by
   intro n
   have:=vdvd i x n dv
@@ -188,10 +188,10 @@ theorem uAm6 (h:0< v4 i x (loc (ueZ D))):
   rw[f.q2,derivative_mul];unfold delta Mi
   linear_combination D.gj 2*h1+D.gj 1*h2-CharTwo.two_eq_zero (R:=K[X])*D.gj 2*D.gj 1*S.R.derivative
  by_cases d:0<v4 i x (delta S)
- ·obtain ⟨rn,rp⟩:=dR_mul i x S d
-  have ar:=((a4 i x (D.gj 2)).mul m1).weaken (show (3:ℤ)≤_ by omega)
-  have br:=((a4 i x (D.gj 1)).mul (a40 i x (Mi D 2))).weaken (show (3:ℤ)≤_ by omega)
-  have v:= (a4 i x (delta S)).mul (ar.add br)
+ ·obtain ⟨rn,rp⟩:=YPA i x S d
+  have ar:=((a4 i x (D.gj 2)).mul m1).weaken (show (3:ℤ)<=_ by omega)
+  have br:=((a4 i x (D.gj 1)).mul (a40 i x (Mi D 2))).weaken (show (3:ℤ)<=_ by omega)
+  have v:=(a4 i x (delta S)).mul (ar.add br)
   rw[←eq] at v
   have w:=v (mul_ne_zero (pow_ne_zero _ f.qn) rn)
   rw[vmul i x (pow_ne_zero _ f.qn) rn,vpow i x f.qn] at w
@@ -222,7 +222,7 @@ set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
-local notation (priority := high) "X" => Polynomial.X
+local notation (priority:=high) "X" => Polynomial.X
 variable {D:ubN}
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
@@ -232,7 +232,7 @@ variable {S:Finset K} {q:ℕ} (f:ubr S q)
 noncomputable section
 namespace udK
 variable {f} {s:f.udK}
-theorem uBi8 (M:Matrix (Fin 4) (Fin 4) K[X]) (k:Fin 4 → K[X])
+theorem aA (M:Matrix (Fin 4) (Fin 4) K[X]) (k:Fin 4->K[X])
  (d B T:K[X])
  (d0:∀i,d∣M i 0) (d1:∀i,d∣M i 1)
  (a0:∀i,T∣M i 0) (a1:∀i,T∣M i 1)
@@ -255,7 +255,7 @@ theorem uBi8 (M:Matrix (Fin 4) (Fin 4) K[X]) (k:Fin 4 → K[X])
   exact dvd_mul_of_dvd_left (mul_dvd_mul (mul_dvd_mul (a0 _) (a1 _)) (b2 _)) _
 theorem uBlV (s:f.udK) (pr:s.Prim) {d:K[X]} (de:d∣s.D) (du:∀ i,d∣s.u i)
  (M:Matrix (Fin 4) (Fin 4) K[X]) (B T:K[X])
- (rows:∀i,∃z∈S,M i=f.row z∧d∣f.a z∧B∣f.b z∧T∣f.a z∧T^2∣f.b z):
+ (rows:∀i,∃z∈S,M i=f.row z/\d∣f.a z/\B∣f.b z/\T∣f.a z/\T^2∣f.b z):
  s.D*d*(B*T^2)∣M.det:=by
  choose z hz e using rows
  have d0 (i:Fin 4):d∣M i 0:=by rw[(e i).1];exact (e i).2.1
@@ -271,7 +271,7 @@ theorem uBlV (s:f.udK) (pr:s.Prim) {d:K[X]} (de:d∣s.D) (du:∀ i,d∣s.u i)
  ·simp[me,n]
  choose k sol using fun i=>show s.D∣M i ⬝ᵥ s.localV by rw[(e i).1];exact s.local_dvd _ (hz i)
  have div (j:Fin 4):s.D*(if j.val<2 then d else 1)∣E*s.localV j:=by
-  obtain ⟨x,xe⟩:=uBi8 M k d B T d0 d1 a0 a1 b2 b3 t3 j
+  obtain ⟨x,xe⟩:=aA M k d B T d0 d1 a0 a1 b2 b3 t3 j
   have eq:=u1r M k s.localV s.D sol j
   rw[me,xe] at eq
   refine ⟨x,?_⟩
@@ -291,11 +291,11 @@ namespace Square
 open ucb
 variable {r:f.Rich} {g:s.Square} {p:Parts (s:=s) r}
 theorem AbRow.uDyw {z:K} (y:AbRow g p z):
- loc (Twin.ueZ y.D)∣f.a z∧loc (Twin.ueZ y.D)^2∣f.b z:=by
+ loc (Twin.ueZ y.D)∣f.a z/\loc (Twin.ueZ y.D)^2∣f.b z:=by
  let i:=algebraMap K (AlgebraicClosure K)
  have u (x:AlgebraicClosure K):
-  v4 i x (loc (Twin.ueZ y.D))≤v4 i x (f.a z) ∧
-  v4 i x (loc (Twin.ueZ y.D)^2)≤v4 i x (f.b z):=by
+  v4 i x (loc (Twin.ueZ y.D))<=v4 i x (f.a z)/\
+  v4 i x (loc (Twin.ueZ y.D)^2)<=v4 i x (f.b z):=by
   rw[vpow i x (udS _)]
   by_cases h:0<v4 i x (loc (Twin.ueZ y.D))
   ·obtain ⟨a,b,_⟩:=y.w.u9E i x h

@@ -10,25 +10,21 @@ open Polynomial ucD ucD.Jet49
 open scoped Classical BigOperators
 local notation (priority:=high) "X" => Polynomial.X
 variable {L:Type} [Field L] [CharP L 2] [Infinite L]
-variable {I:Type} {P Q:I→ L[X]} {p:I→ℕ} {x:L} {f h H:L[X][X]}
-
-/-- If the fifth order condition fails, avoid the finitely many tangent
-directions on the exceptional divisor. The resulting section detects the
-order of the original polynomial. -/
-theorem uAl6 (bad:¬OrdinaryOrder (f.comp (C (C x)+X)) 5):
- ∃T:L[X],T.eval 0=x∧¬X^5∣f.eval T:=by
+variable {I:Type} {P Q:I->L[X]} {p:I->ℕ} {x:L} {f h H:L[X][X]}
+theorem K8w (bad:¬JQU (f.comp (C (C x)+X)) 5):
+ ∃T:L[X],T.eval 0=x/\¬X^5∣f.eval T:=by
  let B:=f.comp (C (C x)+X)
  have nz:B≠0:=by
   intro h
   apply bad
-  change OrdinaryOrder B 5
+  change JQU B 5
   rw[h]
   intro i j _
   simp
- obtain ⟨m,ord,strict⟩:=uAjN B nz
+ obtain ⟨m,ord,strict⟩:=kJZ B nz
  have small:m<5:=by
   by_contra! large
-  exact bad (uAGx B large ord)
+  exact bad (kJW B large ord)
  obtain ⟨V,eq⟩:=upL B m ord
  have vn:=uxE B V m ord strict eq
  obtain ⟨u,hu⟩:=Infinite.exists_notMem_finset (residue V).roots.toFinset
@@ -40,25 +36,24 @@ theorem uAl6 (bad:¬OrdinaryOrder (f.comp (C (C x)+X)) 5):
  rw[←ev,eq,eval_mul,eval_pow,eval_C] at h
  have v:X^(m+1)∣X^m*V.eval (C u):=(pow_dvd_pow _ small).trans h
  rw[pow_succ,mul_dvd_mul_iff_left (pow_ne_zero _ X_ne_zero),X_dvd_iff,
-    coeff_zero_eq_eval_zero,ute,eval_C] at v
+   coeff_zero_eq_eval_zero,ute,eval_C] at v
  exact vu v
-
-theorem uCBS (fd:f.natDegree≤5) (hd:H.natDegree=4)
+theorem K8x (fd:f.natDegree<=5) (hd:H.natDegree=4)
  (hit:∀i,p i=if (P i).eval 0=x*(Q i).eval 0 then 1 else 0)
  (fac:h=C (X^1)*H)
- (q:¬OrdinaryOrder (f.comp (C (C x)+X)) 5∨¬OrdinaryOrder (h.comp (C (C x)+X)) 5):
- Trial f 5 P Q p 4∨Trial H 4 P Q p 3:=by
+ (q:¬JQU (f.comp (C (C x)+X)) 5\/¬JQU (h.comp (C (C x)+X)) 5):
+ Trial f 5 P Q p 4\/Trial H 4 P Q p 3:=by
  rcases q with q|q
- ·obtain ⟨T,te,no⟩:=uAl6 q
+ ·obtain ⟨T,te,no⟩:=K8w q
   have nn:f.eval T≠0:=by intro z;exact no (z ▸ dvd_zero _)
-  have td:(f.eval T).rootMultiplicity 0≤4:=by
+  have td:(f.eval T).rootMultiplicity 0<=4:=by
    by_contra! high
    apply no
-   simpa using (le_rootMultiplicity_iff (a:=(0:L)) nn).mp (show 5≤(f.eval T).rootMultiplicity 0 by omega)
+   simpa using (le_rootMultiplicity_iff (a:=(0:L)) nn).mp (show 5<=(f.eval T).rootMultiplicity 0 by omega)
   exact .inl (.inr ⟨T,by rwa [form_one _ _ _ fd],by rwa [form_one _ _ _ fd],fun i=>by rw[te,hit]⟩)
- obtain ⟨T,te,no⟩:=uAl6 q
+ obtain ⟨T,te,no⟩:=K8w q
  right
- apply makeTrial hd hit
+ apply YOu hd hit
  refine ⟨T,te,?_⟩
  intro dv
  apply no

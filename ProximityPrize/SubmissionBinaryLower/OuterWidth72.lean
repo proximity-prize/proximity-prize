@@ -10,11 +10,11 @@ noncomputable section
 variable {K:Type} [Field K] [CharP K 2]
 local notation "A" => Polynomial K
 local notation "B" => Polynomial (Polynomial K)
-local notation "P" => ContactPoly (Polynomial K)
+local notation "P" => Jf9 (Polynomial K)
 local notation (priority:=high) "X" => Polynomial.X
-def Box (a:B) (j w L N:ℕ):Prop:=∀ i,a.coeff i≠0→i+j*w≤L∧(a.coeff i).natDegree≤N
+def Box (a:B) (j w L N:ℕ):Prop:=∀ i,a.coeff i≠0->i+j*w<=L/\(a.coeff i).natDegree<=N
 def Fits (f:P) (w L N:ℕ):Prop:=∀r y,Box (cf f r y) y w L N
-theorem fits_of {f:P} {w L q N:ℕ} (hw:wdeg w f≤L) (hm:mixed q f≤N):Fits f w L N:=by
+theorem fits_of {f:P} {w L q N:ℕ} (hw:wdeg w f<=L) (hm:mixed q f<=N):Fits f w L N:=by
  intro r y i hi
  exact ⟨(Nat.le_add_right _ _).trans ((ug4 ..).mp hw r y i hi),
   (Nat.le_add_right _ _).trans ((ujW ..).mp hm r y i hi)⟩
@@ -32,7 +32,7 @@ theorem Box.mul {a b:B} {j k l w D L H N:ℕ}
  Box (a*b) l w (L+D) (N+H):=by
  intro i hi;rw[coeff_mul] at hi ⊢
  have pt (t:ℕ×ℕ) (ht:t∈Finset.antidiagonal i) (hn:a.coeff t.1*b.coeff t.2≠0):
-    i+l*w≤L+D∧(a.coeff t.1*b.coeff t.2).natDegree≤N+H:=by
+    i+l*w<=L+D/\(a.coeff t.1*b.coeff t.2).natDegree<=N+H:=by
    obtain ⟨pa,qa⟩:=p t.1 (left_ne_zero_of_mul hn)
    obtain ⟨pb,qb⟩:=q t.2 (right_ne_zero_of_mul hn)
    have e:=Finset.mem_antidiagonal.mp ht

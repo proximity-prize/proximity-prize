@@ -6,31 +6,30 @@ set_option linter.all false
 set_option maxHeartbeats 8000000
 set_option maxRecDepth 6000
 namespace ProximityPrize.SubmissionBinaryLower.ucl
-def uADD (active:Bool) (i b v k r e w a g c D:ℤ) : Prop :=
- ugh.EvenSite47 16 i b v k r e w a g c ∧
- 0≤g ∧ c=g-16*((g/16)%2) ∧
- (if active then ∃ z u n:ℤ, T60.EFrame false 4 3 i b v k r e w g a z u n D else 16 ∣ k-r+w)
-
-theorem uh2 {d t:ℤ} (div:d∣t) (hd:0<d) (n:ℤ):t≤d*n∨d*(n+1)≤t:=by
+def kqs (active:Bool) (i b v k r e w a g c D:ℤ):Prop:=
+ ugh.EvenSite47 16 i b v k r e w a g c/\
+ 0<=g/\c=g-16*((g/16)%2)/\
+ (if active then ∃ z u n:ℤ,T60.EFrame false 4 3 i b v k r e w g a z u n D else 16 ∣ k-r+w)
+theorem uh2 {d t:ℤ} (div:d∣t) (hd:0<d) (n:ℤ):t<=d*n\/d*(n+1)<=t:=by
  obtain ⟨w,rfl⟩:=div
  obtain h|h:=le_or_gt w n
  ·exact .inl (mul_le_mul_of_nonneg_left h hd.le)
  exact .inr (mul_le_mul_of_nonneg_left (by omega) hd.le)
-theorem ugX (x n:ℤ):x≤n∨n+1≤x:=by omega
+theorem ugX (x n:ℤ):x<=n\/n+1<=x:=by omega
 variable {i b v k r e w a g c D:ℤ}
-theorem uCBL (h:uADD false i b v k r e w a g c D):
-  84205*v-202568*i+(113359)*b≤16375*k+54000*r-44250*w-25000*e+18125*c:=by
+theorem kqt (h:kqs false i b v k r e w a g c D):
+  84205*v-202568*i+(113359)*b<=16375*k+54000*r-44250*w-25000*e+18125*c:=by
   obtain ⟨⟨⟨ii,bi,bn,vn,iv,en,eu,er,rn,kn,so⟩,an,av,cn,km,gd,cs⟩,gn,hc,fr⟩:=h
-  have re0:e≤r:=by clear * - rn er eu;omega
+  have re0:e<=r:=by clear*- rn er eu;omega
   have erd:2∣r-e:=Int.dvd_of_emod_eq_zero er
-  have ng:g≤c+16:=by clear * - hc;omega
-  have cd:32∣c:=by clear * - gd hc;omega
-  have ax:a-1≤a-a%2:=by omega
-  have ay:0≤a-a%2:=by clear * - an;omega
+  have ng:g<=c+16:=by clear*- hc;omega
+  have cd:32∣c:=by clear*- gd hc;omega
+  have ax:a-1<=a-a%2:=by omega
+  have ay:0<=a-a%2:=by clear*- an;omega
   have hd:2∣a-a%2:=by omega
-  have vc0:v=0∨v=1:=by clear * - ii iv vn;omega
+  have vc0:v=0\/v=1:=by clear*- ii iv vn;omega
   have h16:16∣k-r+w:=fr
-  have vc:v=0∨v=1∧a=1:=vc0.imp_right fun hv=>⟨hv,av hv⟩
+  have vc:v=0\/v=1/\a=1:=vc0.imp_right fun hv=>⟨hv,av hv⟩
   rcases cs with hw|⟨we,wu,wp,hg⟩
   ·rcases vc with nv0|⟨hv,va⟩
    ·rcases ugX (k) (0) with p1|p1

@@ -6,119 +6,119 @@ set_option maxHeartbeats 7000000
 namespace ProximityPrize.SubmissionBinaryLower.ucG.utT
 open ucw Polynomial
 variable {F:Type} [Field F] [CharP F 2] (η:BF64 →+* F) (x y:F)
-private def c0:List BF64:=[elt 15106501456131604877, elt 16495366075478174036, elt 6968005807143142718, elt 6599959795977431681, elt 6318006798845402184, elt 9920348466408400594, elt 12386826283731707369, elt 2627256842609167987, elt 16505615542411941983]
-private theorem eqc0:labels 4 2 low7 high7 (Sum.inl 0)=c0:=by decide +kernel
-private def c1:List BF64:=[0, elt 9158326827523393227, elt 6482736654892209697, elt 15876300802673912100, elt 13381561737605908189, elt 16992344487832168176, elt 9497451841950448962, elt 13830569347276752923, elt 2927571725181025902, elt 6465835359994121592]
-private theorem eqc1:labels 4 2 low7 high7 (Sum.inl 1)=c1:=by decide +kernel
-private def c2:List BF64:=[0, 0, elt 13853645106257191410, elt 17908870440224204909, elt 2969542794763813517, elt 11875116620339056907, elt 789391445589156737, elt 15286385353061923909, elt 13060815038639359912, elt 7752938063327597967, elt 16851890254278694235]
-private theorem eqc2:labels 4 2 low7 high7 (Sum.inl 2)=c2:=by decide +kernel
-private def c3:List BF64:=[0, 0, 0, elt 8090118790907838002, elt 4959244458758202839, elt 8853641157121574737, elt 12242529151800618435, elt 1728827783438920413, elt 4512669367666593824, elt 13240499667915595434, elt 14980625566574664329, elt 6907510793186970840]
-private theorem eqc3:labels 4 2 low7 high7 (Sum.inl 3)=c3:=by decide +kernel
-private def c4:List BF64:=[0, 0, 0, 0, elt 15421980679815327348, elt 11593156244546491913, elt 15127147055285575873, elt 13514467798652784003, elt 6616145302695307258, elt 7303409578921105435, elt 16394756586811552425, elt 8574937998528191147, elt 12399655958283915419]
-private theorem eqc4:labels 4 2 low7 high7 (Sum.inl 4)=c4:=by decide +kernel
-private def c5:List BF64:=[elt 7749400760350612682, elt 1996493105157908309, elt 17414174628332667191, elt 3175425424908977877, elt 15607252919758498888, elt 1556635814323292854, elt 14975067897373785197, elt 14708047315811519506, elt 42203700401925416, elt 11358436996113392820, elt 17277542053276244951, elt 1584895018686421264, 1]
-private theorem eqc5:labels 4 2 low7 high7 (Sum.inr 0)=c5:=by decide +kernel
-private def c6:List BF64:=[0, elt 10350846048616532803, elt 6408802207450598605, elt 1394355242559128147, elt 3108625154537852106, elt 4073375863315135197, elt 6610380169721169096, elt 7445710693482303179, elt 7143937695300394226, elt 4990726079222186732, elt 11060270376076309754, elt 1950452029663107071, elt 840203972272512263, 1]
-private theorem eqc6:labels 4 2 low7 high7 (Sum.inr 1)=c6:=by decide +kernel
-private def c7:List BF64:=[0, 0, elt 10831700162888645672, elt 12520946048692256141, elt 6499741950313146293, elt 3163616784797158899, elt 8108592117424070881, elt 16764069514853605424, elt 15602645750351760181, elt 10193398186043413672, elt 11578650651619446560, elt 11082109901165224450, elt 644677884509234062, elt 4824954489184847634, 1]
-private theorem eqc7:labels 4 2 low7 high7 (Sum.inr 2)=c7:=by decide +kernel
-def d0:List BF64:=[elt 7508109156321067418, elt 11505206715342241041, elt 8902598769501723326, elt 1991618987265968931, elt 12474675494218680404]
-theorem uAbG: dot 4 d0 (labels 4 2 low7 high7 (Sum.inl 0)) = 1:=by rw[eqc0];decide +kernel
-theorem uAbH: dot 4 d0 (labels 4 2 low7 high7 (Sum.inl 1)) = 0:=by rw[eqc1];decide +kernel
-theorem uAbI: dot 4 d0 (labels 4 2 low7 high7 (Sum.inl 2)) = 0:=by rw[eqc2];decide +kernel
-theorem uAbJ: dot 4 d0 (labels 4 2 low7 high7 (Sum.inl 3)) = 0:=by rw[eqc3];decide +kernel
-theorem uAbK: dot 4 d0 (labels 4 2 low7 high7 (Sum.inl 4)) = 0:=by rw[eqc4];decide +kernel
-theorem uAbL: dot 4 d0 (labels 4 2 low7 high7 (Sum.inr 0)) = elt 1074522060908590840:=by rw[eqc5];decide +kernel
-theorem uAbM: dot 4 d0 (labels 4 2 low7 high7 (Sum.inr 1)) = elt 387041488522666014:=by rw[eqc6];decide +kernel
-theorem uAbN: dot 4 d0 (labels 4 2 low7 high7 (Sum.inr 2)) = elt 5045339243370053203:=by rw[eqc7];decide +kernel
-def d1:List BF64:=[elt 6977944686524177409, elt 11703199559019040049, elt 6387695519829104994, elt 10360993591024852846, elt 15042874990945583187]
-theorem uAbW: dot 4 d1 (labels 4 2 low7 high7 (Sum.inl 0)) = 0:=by rw[eqc0];decide +kernel
-theorem uAbX: dot 4 d1 (labels 4 2 low7 high7 (Sum.inl 1)) = 1:=by rw[eqc1];decide +kernel
-theorem uAbY: dot 4 d1 (labels 4 2 low7 high7 (Sum.inl 2)) = 0:=by rw[eqc2];decide +kernel
-theorem uAbZ: dot 4 d1 (labels 4 2 low7 high7 (Sum.inl 3)) = 0:=by rw[eqc3];decide +kernel
-theorem uAba: dot 4 d1 (labels 4 2 low7 high7 (Sum.inl 4)) = 0:=by rw[eqc4];decide +kernel
-theorem uAbb: dot 4 d1 (labels 4 2 low7 high7 (Sum.inr 0)) = elt 9171667138452022502:=by rw[eqc5];decide +kernel
-theorem uAbc: dot 4 d1 (labels 4 2 low7 high7 (Sum.inr 1)) = elt 8337153309588274670:=by rw[eqc6];decide +kernel
-theorem uAbd: dot 4 d1 (labels 4 2 low7 high7 (Sum.inr 2)) = elt 8339226412449236583:=by rw[eqc7];decide +kernel
-def d2:List BF64:=[elt 605471377524013018, elt 11375532132604797410, elt 723527083175008823, elt 10460689228164451209, elt 14139411946956898405]
-theorem uAbe: dot 4 d2 (labels 4 2 low7 high7 (Sum.inl 0)) = 0:=by rw[eqc0];decide +kernel
-theorem uAbf: dot 4 d2 (labels 4 2 low7 high7 (Sum.inl 1)) = 0:=by rw[eqc1];decide +kernel
-theorem uAbg: dot 4 d2 (labels 4 2 low7 high7 (Sum.inl 2)) = 1:=by rw[eqc2];decide +kernel
-theorem uAbh: dot 4 d2 (labels 4 2 low7 high7 (Sum.inl 3)) = 0:=by rw[eqc3];decide +kernel
-theorem uAbi: dot 4 d2 (labels 4 2 low7 high7 (Sum.inl 4)) = 0:=by rw[eqc4];decide +kernel
-theorem uAbj: dot 4 d2 (labels 4 2 low7 high7 (Sum.inr 0)) = elt 7881991909562764362:=by rw[eqc5];decide +kernel
-theorem uAbk: dot 4 d2 (labels 4 2 low7 high7 (Sum.inr 1)) = elt 622622259724323154:=by rw[eqc6];decide +kernel
-theorem uAbl: dot 4 d2 (labels 4 2 low7 high7 (Sum.inr 2)) = elt 12458551827283060433:=by rw[eqc7];decide +kernel
-def d3:List BF64:=[elt 16584818996523594752, elt 4648404642227552345, elt 16710182663629237937, elt 18190095229412298150, elt 14261429130019414993]
-theorem uAbm: dot 4 d3 (labels 4 2 low7 high7 (Sum.inl 0)) = 0:=by rw[eqc0];decide +kernel
-theorem uAbn: dot 4 d3 (labels 4 2 low7 high7 (Sum.inl 1)) = 0:=by rw[eqc1];decide +kernel
-theorem uAbo: dot 4 d3 (labels 4 2 low7 high7 (Sum.inl 2)) = 0:=by rw[eqc2];decide +kernel
-theorem uAbp: dot 4 d3 (labels 4 2 low7 high7 (Sum.inl 3)) = 1:=by rw[eqc3];decide +kernel
-theorem uAbq: dot 4 d3 (labels 4 2 low7 high7 (Sum.inl 4)) = 0:=by rw[eqc4];decide +kernel
-theorem uAbr: dot 4 d3 (labels 4 2 low7 high7 (Sum.inr 0)) = elt 17853402738240792278:=by rw[eqc5];decide +kernel
-theorem uAbs: dot 4 d3 (labels 4 2 low7 high7 (Sum.inr 1)) = elt 7174997710184244808:=by rw[eqc6];decide +kernel
-theorem uAbt: dot 4 d3 (labels 4 2 low7 high7 (Sum.inr 2)) = elt 2434451355739278868:=by rw[eqc7];decide +kernel
-def d4:List BF64:=[elt 4400534302390314104, elt 10994365004793167553, elt 16092258961304662632, elt 16782488621550602170, elt 15071013929665536704]
-theorem uAbu: dot 4 d4 (labels 4 2 low7 high7 (Sum.inl 0)) = 0:=by rw[eqc0];decide +kernel
-theorem uAbv: dot 4 d4 (labels 4 2 low7 high7 (Sum.inl 1)) = 0:=by rw[eqc1];decide +kernel
-theorem uAbw: dot 4 d4 (labels 4 2 low7 high7 (Sum.inl 2)) = 0:=by rw[eqc2];decide +kernel
-theorem uAbx: dot 4 d4 (labels 4 2 low7 high7 (Sum.inl 3)) = 0:=by rw[eqc3];decide +kernel
-theorem uAby: dot 4 d4 (labels 4 2 low7 high7 (Sum.inl 4)) = 1:=by rw[eqc4];decide +kernel
-theorem uAbz: dot 4 d4 (labels 4 2 low7 high7 (Sum.inr 0)) = elt 12691879768217242245:=by rw[eqc5];decide +kernel
-theorem uAb0: dot 4 d4 (labels 4 2 low7 high7 (Sum.inr 1)) = elt 15050033436942468185:=by rw[eqc6];decide +kernel
-theorem uAb1: dot 4 d4 (labels 4 2 low7 high7 (Sum.inr 2)) = elt 2548378003630840658:=by rw[eqc7];decide +kernel
-def d5:List BF64:=[elt 13089480659253527323, elt 6407557320309844142, elt 6262018643908607594, elt 3467115133137777598, elt 1919878330248036810]
-theorem uAb2: fixTerm 0 d5 (Sum.inl 0) = 0:=by rw[fixTerm,eqc0];decide +kernel
-theorem uAb3: fixTerm 0 d5 (Sum.inl 1) = 0:=by rw[fixTerm,eqc1];decide +kernel
-theorem uAb4: fixTerm 0 d5 (Sum.inl 2) = 0:=by rw[fixTerm,eqc2];decide +kernel
-theorem uAb5: fixTerm 0 d5 (Sum.inl 3) = 0:=by rw[fixTerm,eqc3];decide +kernel
-theorem uAb6: fixTerm 0 d5 (Sum.inl 4) = 0:=by rw[fixTerm,eqc4];decide +kernel
-theorem uAb7: fixTerm 0 d5 (Sum.inr 0) = elt 4276081777483313158:=by rw[fixTerm,eqc5];decide +kernel
-theorem uAb8: fixTerm 0 d5 (Sum.inr 1) = elt 11631685921788281887:=by rw[fixTerm,eqc6];decide +kernel
-theorem uAb9: fixTerm 0 d5 (Sum.inr 2) = elt 6749146947720827536:=by rw[fixTerm,eqc7];decide +kernel
-def d6:List BF64:=[elt 9527236712639112750, elt 14382000947623307367, elt 12811585959477159604, elt 3307063009952941559, elt 17184614032135523694]
-theorem uAcA: fixTerm 1 d6 (Sum.inl 0) = 0:=by rw[fixTerm,eqc0];decide +kernel
-theorem uAcB: fixTerm 1 d6 (Sum.inl 1) = 0:=by rw[fixTerm,eqc1];decide +kernel
-theorem uAcC: fixTerm 1 d6 (Sum.inl 2) = 0:=by rw[fixTerm,eqc2];decide +kernel
-theorem uAcD: fixTerm 1 d6 (Sum.inl 3) = 0:=by rw[fixTerm,eqc3];decide +kernel
-theorem uAcE: fixTerm 1 d6 (Sum.inl 4) = 0:=by rw[fixTerm,eqc4];decide +kernel
-theorem uAcF: fixTerm 1 d6 (Sum.inr 0) = elt 13765756526496780116:=by rw[fixTerm,eqc5];decide +kernel
-theorem uAcG: fixTerm 1 d6 (Sum.inr 1) = elt 6141881015745780695:=by rw[fixTerm,eqc6];decide +kernel
-theorem uAcH: fixTerm 1 d6 (Sum.inr 2) = elt 8237651819292886876:=by rw[fixTerm,eqc7];decide +kernel
-def d7:List BF64:=[elt 2154201674943553927, elt 17684801807154415740, elt 10534009611197322754, elt 648053369219133917, elt 3596142494551758754]
-theorem uAcI: fixTerm 2 d7 (Sum.inl 0) = 0:=by rw[fixTerm,eqc0];decide +kernel
-theorem uAcJ: fixTerm 2 d7 (Sum.inl 1) = 0:=by rw[fixTerm,eqc1];decide +kernel
-theorem uAcK: fixTerm 2 d7 (Sum.inl 2) = 0:=by rw[fixTerm,eqc2];decide +kernel
-theorem uAcL: fixTerm 2 d7 (Sum.inl 3) = 0:=by rw[fixTerm,eqc3];decide +kernel
-theorem uAcM: fixTerm 2 d7 (Sum.inl 4) = 0:=by rw[fixTerm,eqc4];decide +kernel
-theorem uAcN: fixTerm 2 d7 (Sum.inr 0) = elt 278913601479106957:=by rw[fixTerm,eqc5];decide +kernel
-theorem uAcO: fixTerm 2 d7 (Sum.inr 1) = elt 10703953886579992834:=by rw[fixTerm,eqc6];decide +kernel
-theorem uAcP: fixTerm 2 d7 (Sum.inr 2) = elt 13711180820464102358:=by rw[fixTerm,eqc7];decide +kernel
-def d8:List BF64:=[elt 10163571610037929207, elt 11386574414442164955, elt 15001636223876290464, elt 12733602035519159617, elt 545695027621180344]
-theorem uAcQ: fixTerm 3 d8 (Sum.inl 0) = 0:=by rw[fixTerm,eqc0];decide +kernel
-theorem uAcR: fixTerm 3 d8 (Sum.inl 1) = 0:=by rw[fixTerm,eqc1];decide +kernel
-theorem uAcS: fixTerm 3 d8 (Sum.inl 2) = 0:=by rw[fixTerm,eqc2];decide +kernel
-theorem uAcT: fixTerm 3 d8 (Sum.inl 3) = 0:=by rw[fixTerm,eqc3];decide +kernel
-theorem uAcU: fixTerm 3 d8 (Sum.inl 4) = 0:=by rw[fixTerm,eqc4];decide +kernel
-theorem uAcV: fixTerm 3 d8 (Sum.inr 0) = elt 2767132655175459316:=by rw[fixTerm,eqc5];decide +kernel
-theorem uAcW: fixTerm 3 d8 (Sum.inr 1) = elt 335114514466586329:=by rw[fixTerm,eqc6];decide +kernel
-theorem uAcX: fixTerm 3 d8 (Sum.inr 2) = elt 2275674601716742599:=by rw[fixTerm,eqc7];decide +kernel
-def d9:List BF64:=[0, 0, 0, 0, 0]
-theorem uAcY: fixTerm 4 d9 (Sum.inl 0) = 0:=by rw[fixTerm,eqc0];decide +kernel
-theorem uAcZ: fixTerm 4 d9 (Sum.inl 1) = 0:=by rw[fixTerm,eqc1];decide +kernel
-theorem uAca: fixTerm 4 d9 (Sum.inl 2) = 0:=by rw[fixTerm,eqc2];decide +kernel
-theorem uAcb: fixTerm 4 d9 (Sum.inl 3) = 0:=by rw[fixTerm,eqc3];decide +kernel
-theorem uAcc: fixTerm 4 d9 (Sum.inl 4) = 0:=by rw[fixTerm,eqc4];decide +kernel
-theorem uAcd: fixTerm 4 d9 (Sum.inr 0) = 0:=by rw[fixTerm,eqc5];decide +kernel
-theorem uAce: fixTerm 4 d9 (Sum.inr 1) = 1:=by rw[fixTerm,eqc6];decide +kernel
-theorem uAcf: fixTerm 4 d9 (Sum.inr 2) = elt 4824954489184847634:=by rw[fixTerm,eqc7];decide +kernel
-def d10:List BF64:=[0, 0, 0, 0, 0]
-theorem uAbO: fixTerm 5 d10 (Sum.inl 0) = 0:=by rw[fixTerm,eqc0];decide +kernel
-theorem uAbP: fixTerm 5 d10 (Sum.inl 1) = 0:=by rw[fixTerm,eqc1];decide +kernel
-theorem uAbQ: fixTerm 5 d10 (Sum.inl 2) = 0:=by rw[fixTerm,eqc2];decide +kernel
-theorem uAbR: fixTerm 5 d10 (Sum.inl 3) = 0:=by rw[fixTerm,eqc3];decide +kernel
-theorem uAbS: fixTerm 5 d10 (Sum.inl 4) = 0:=by rw[fixTerm,eqc4];decide +kernel
-theorem uAbT: fixTerm 5 d10 (Sum.inr 0) = 0:=by rw[fixTerm,eqc5];decide +kernel
-theorem uAbU: fixTerm 5 d10 (Sum.inr 1) = 0:=by rw[fixTerm,eqc6];decide +kernel
-theorem uAbV: fixTerm 5 d10 (Sum.inr 2) = 1:=by rw[fixTerm,eqc7];decide +kernel
+private def c0:List BF64:=[elt 0xd1a5130963a5418d,elt 0xe4eb500ca8e7e954,elt 0x60b3545d0fa0453e,elt 0x5b97c47763182a81,elt 0x57ae11b595aedc48,elt 0x89ac285eb45d26d2,elt 0xabe6d8e0784ce5e9,elt 0x2475e42db56f0e73,elt 0xe50fb9e2a4a1585f]
+private theorem a7:labels 4 2 low7 high7 (Sum.inl 0)=c0:=by decide +kernel
+private def c1:List BF64:=[0,elt 0x7f18e9ba0b7646cb,elt 0x59f74ea3ff411621,elt 0xdc53f376baa0a924,elt 0xb9b4db8075f586dd,elt 0xebd0ef484a4da6f0,elt 0x83cdba216ed5fd42,elt 0xbff00d8b39d6481b,elt 0x28a0d2f91de47e6e,elt 0x59bb4300a09c0d78]
+private theorem a8:labels 4 2 low7 high7 (Sum.inl 1)=c1:=by decide +kernel
+private def c2:List BF64:=[0,0,elt 0xc04208d30ac9e1f2,elt 0xf88916c7b60ea86d,elt 0x2935ef704337c28d,elt 0xa4cce3a62da5910b,elt 0xaf47b565f12e381,elt 0xd424267ce4fd7c45,elt 0xb5415614172dc7a8,elt 0x6b97f8177e3f158f,elt 0xe9ddf0e6b026155b]
+private theorem a9:labels 4 2 low7 high7 (Sum.inl 2)=c2:=by decide +kernel
+private def c3:List BF64:=[0,0,0,elt 0x7045e02d52c63e32,elt 0x44d2c68f5e9b65d7,elt 0x7ade73b94b028751,elt 0xa9e633665d70adc3,elt 0x17fe07b595b3eadd,elt 0x3ea038e1788dd020,elt 0xb7bfb44bfac95eaa,elt 0xcfe5df9500d15a89,elt 0x5fdc687806160cd8]
+private theorem ab:labels 4 2 low7 high7 (Sum.inl 3)=c3:=by decide +kernel
+private def c4:List BF64:=[0,0,0,0,elt 0xd605e1b819546e74,elt 0xa0e32a2e65cb9609,elt 0xd1ee6c198764a0c1,elt 0xbb8d08dc33278d83,elt 0x5bd145195585e7fa,elt 0x655aec5120c7181b,elt 0xe385e040a7e5f2a9,elt 0x77004cad7d459aab,elt 0xac146d65da91909b]
+private theorem ai:labels 4 2 low7 high7 (Sum.inl 4)=c4:=by decide +kernel
+private def c5:List BF64:=[elt 0x6b8b66eef6d71cca,elt 0x1bb4f7e6b9742755,elt 0xf1ab938f6a638137,elt 0x2c1160998e7186d5,elt 0xd89819d6f9e22c48,elt 0x159a480695640ab6,elt 0xcfd220e94e51fc6d,elt 0xcc1d7b1b6e954c12,elt 0x95f00abaa9ed28,elt 0x9da14644b4fe64b4,elt 0xefc628f505675bd7,elt 0x15fead9f53171910,1]
+private theorem aj:labels 4 2 low7 high7 (Sum.inr 0)=c5:=by decide +kernel
+private def c6:List BF64:=[0,elt 0x8fa597a3dc8b4b43,elt 0x58f0a3a702d50ccd,elt 0x1359beb49b70c253,elt 0x2b240e1b9c128cca,elt 0x388789c4198c7add,elt 0x5bbcc9bdb68444c8,elt 0x67547a6d39570ecb,elt 0x63245d7bd1e71cf2,elt 0x45429eed535102ec,elt 0x997df94ea5cdf4fa,elt 0x1b1165c97b8257ff,elt 0xba9010faa2cdd07,1]
+private theorem ak:labels 4 2 low7 high7 (Sum.inr 1)=c6:=by decide +kernel
+private def c7:List BF64:=[0,0,elt 0x9651ede8ca84bc28,elt 0xadc35617ac21fd8d,elt 0x5a33b8dde01ea7b5,elt 0x2be76cb4474c4df3,elt 0x70878191d39820e1,elt 0xe8a5f06766cde030,elt 0xd887bba4c1f98b35,elt 0x8d7639a4ad3a94a8,elt 0xa0afa16bdc1f4f20,elt 0x99cb903d54cae202,elt 0x8f25b1eccb9238e,elt 0x42f5ae8b514a0712,1]
+private theorem al:labels 4 2 low7 high7 (Sum.inr 2)=c7:=by decide +kernel
+def d0:List BF64:=[elt 0x6832297f7d60019a,elt 0x9faab48ce769bd11,elt 0x7b8c6269b1fadabe,elt 0x1ba3a6eab7e94b23,elt 0xad1ef344b12cc854]
+theorem uAbG: dot 4 d0 (labels 4 2 low7 high7 (Sum.inl 0))=1:=by rw[a7];decide +kernel
+theorem uAbH: dot 4 d0 (labels 4 2 low7 high7 (Sum.inl 1))=0:=by rw[a8];decide +kernel
+theorem uAbI: dot 4 d0 (labels 4 2 low7 high7 (Sum.inl 2))=0:=by rw[a9];decide +kernel
+theorem uAbJ: dot 4 d0 (labels 4 2 low7 high7 (Sum.inl 3))=0:=by rw[ab];decide +kernel
+theorem uAbK: dot 4 d0 (labels 4 2 low7 high7 (Sum.inl 4))=0:=by rw[ai];decide +kernel
+theorem uAbL: dot 4 d0 (labels 4 2 low7 high7 (Sum.inr 0))=elt 0xee9781f0fc6f6f8:=by rw[aj];decide +kernel
+theorem uAbM: dot 4 d0 (labels 4 2 low7 high7 (Sum.inr 1))=elt 0x55f0c2ee4bb601e:=by rw[ak];decide +kernel
+theorem uAbN: dot 4 d0 (labels 4 2 low7 high7 (Sum.inr 2))=elt 0x4604a54f7c68fe53:=by rw[al];decide +kernel
+def d1:List BF64:=[elt 0x60d6a3b8be991c01,elt 0xa26a1dfe22d68d31,elt 0x58a5a73b58c49962,elt 0x8fc9a4c6b1229f6e,elt 0xd0c3071a8beb4053]
+theorem uAbW: dot 4 d1 (labels 4 2 low7 high7 (Sum.inl 0))=0:=by rw[a7];decide +kernel
+theorem uAbX: dot 4 d1 (labels 4 2 low7 high7 (Sum.inl 1))=1:=by rw[a8];decide +kernel
+theorem uAbY: dot 4 d1 (labels 4 2 low7 high7 (Sum.inl 2))=0:=by rw[a9];decide +kernel
+theorem uAbZ: dot 4 d1 (labels 4 2 low7 high7 (Sum.inl 3))=0:=by rw[ab];decide +kernel
+theorem uAba: dot 4 d1 (labels 4 2 low7 high7 (Sum.inl 4))=0:=by rw[ai];decide +kernel
+theorem uAbb: dot 4 d1 (labels 4 2 low7 high7 (Sum.inr 0))=elt 0x7f484eab398e64e6:=by rw[aj];decide +kernel
+theorem uAbc: dot 4 d1 (labels 4 2 low7 high7 (Sum.inr 1))=elt 0x73b384c34ffb3dee:=by rw[ak];decide +kernel
+theorem uAbd: dot 4 d1 (labels 4 2 low7 high7 (Sum.inr 2))=elt 0x73bae23d2f978667:=by rw[al];decide +kernel
+def d2:List BF64:=[elt 0x86711028afc37da,elt 0x9dde023456f361e2,elt 0xa0a7c0c7a055a37,elt 0x912bd56e0e7f4b89,elt 0xc43948407f47c065]
+theorem uAbe: dot 4 d2 (labels 4 2 low7 high7 (Sum.inl 0))=0:=by rw[a7];decide +kernel
+theorem uAbf: dot 4 d2 (labels 4 2 low7 high7 (Sum.inl 1))=0:=by rw[a8];decide +kernel
+theorem uAbg: dot 4 d2 (labels 4 2 low7 high7 (Sum.inl 2))=1:=by rw[a9];decide +kernel
+theorem uAbh: dot 4 d2 (labels 4 2 low7 high7 (Sum.inl 3))=0:=by rw[ab];decide +kernel
+theorem uAbi: dot 4 d2 (labels 4 2 low7 high7 (Sum.inl 4))=0:=by rw[ai];decide +kernel
+theorem uAbj: dot 4 d2 (labels 4 2 low7 high7 (Sum.inr 0))=elt 0x6d6275e193fdcc4a:=by rw[aj];decide +kernel
+theorem uAbk: dot 4 d2 (labels 4 2 low7 high7 (Sum.inr 1))=elt 0x8a3ffa57c1e8952:=by rw[ak];decide +kernel
+theorem uAbl: dot 4 d2 (labels 4 2 low7 high7 (Sum.inr 2))=elt 0xace5aae0f10026d1:=by rw[al];decide +kernel
+def d3:List BF64:=[elt 0xe6291d01d7f07400,elt 0x40827364d0400059,elt 0xe7e67e992582eeb1,elt 0xfc70333c63a5cda6,elt 0xc5eac63bc43723d1]
+theorem uAbm: dot 4 d3 (labels 4 2 low7 high7 (Sum.inl 0))=0:=by rw[a7];decide +kernel
+theorem uAbn: dot 4 d3 (labels 4 2 low7 high7 (Sum.inl 1))=0:=by rw[a8];decide +kernel
+theorem uAbo: dot 4 d3 (labels 4 2 low7 high7 (Sum.inl 2))=0:=by rw[a9];decide +kernel
+theorem uAbp: dot 4 d3 (labels 4 2 low7 high7 (Sum.inl 3))=1:=by rw[ab];decide +kernel
+theorem uAbq: dot 4 d3 (labels 4 2 low7 high7 (Sum.inl 4))=0:=by rw[ai];decide +kernel
+theorem uAbr: dot 4 d3 (labels 4 2 low7 high7 (Sum.inr 0))=elt 0xf7c40732f4d426d6:=by rw[aj];decide +kernel
+theorem uAbs: dot 4 d3 (labels 4 2 low7 high7 (Sum.inr 1))=elt 0x6392b66713c5e648:=by rw[ak];decide +kernel
+theorem uAbt: dot 4 d3 (labels 4 2 low7 high7 (Sum.inr 2))=elt 0x21c8e89c19cece14:=by rw[al];decide +kernel
+def d4:List BF64:=[elt 0x3d11d6a20be56478,elt 0x9893d4b8a1aebec1,elt 0xdf533043ce293268,elt 0xe8e7607bde8f07ba,elt 0xd126ff51c2ada2c0]
+theorem uAbu: dot 4 d4 (labels 4 2 low7 high7 (Sum.inl 0))=0:=by rw[a7];decide +kernel
+theorem uAbv: dot 4 d4 (labels 4 2 low7 high7 (Sum.inl 1))=0:=by rw[a8];decide +kernel
+theorem uAbw: dot 4 d4 (labels 4 2 low7 high7 (Sum.inl 2))=0:=by rw[a9];decide +kernel
+theorem uAbx: dot 4 d4 (labels 4 2 low7 high7 (Sum.inl 3))=0:=by rw[ab];decide +kernel
+theorem uAby: dot 4 d4 (labels 4 2 low7 high7 (Sum.inl 4))=1:=by rw[ai];decide +kernel
+theorem uAbz: dot 4 d4 (labels 4 2 low7 high7 (Sum.inr 0))=elt 0xb0229d679c8e4a85:=by rw[aj];decide +kernel
+theorem uAb0: dot 4 d4 (labels 4 2 low7 high7 (Sum.inr 1))=elt 0xd0dc75ac22b50459:=by rw[ak];decide +kernel
+theorem uAb1: dot 4 d4 (labels 4 2 low7 high7 (Sum.inr 2))=elt 0x235da84adbd5db52:=by rw[al];decide +kernel
+def d5:List BF64:=[elt 0xb5a72d4efd27031b,elt 0x58ec376f2305a8ae,elt 0x56e728c76f0bbe6a,elt 0x301daad8120ef3be,elt 0x1aa4c72b5e6781ca]
+theorem uAb2: fixTerm 0 d5 (Sum.inl 0)=0:=by rw[fixTerm,a7];decide +kernel
+theorem uAb3: fixTerm 0 d5 (Sum.inl 1)=0:=by rw[fixTerm,a8];decide +kernel
+theorem uAb4: fixTerm 0 d5 (Sum.inl 2)=0:=by rw[fixTerm,a9];decide +kernel
+theorem uAb5: fixTerm 0 d5 (Sum.inl 3)=0:=by rw[fixTerm,ab];decide +kernel
+theorem uAb6: fixTerm 0 d5 (Sum.inl 4)=0:=by rw[fixTerm,ai];decide +kernel
+theorem uAb7: fixTerm 0 d5 (Sum.inr 0)=elt 0x3b57b1b89169f006:=by rw[fixTerm,aj];decide +kernel
+theorem uAb8: fixTerm 0 d5 (Sum.inr 1)=elt 0xa16c0cb7f31a441f:=by rw[fixTerm,ak];decide +kernel
+theorem uAb9: fixTerm 0 d5 (Sum.inr 2)=elt 0x5da9c963f3cfd290:=by rw[fixTerm,al];decide +kernel
+def d6:List BF64:=[elt 0x84378b500bea262e,elt 0xc79721a9aa6b2867,elt 0xb1cbe58d2c04a6b4,elt 0x2de50c49361445f7,elt 0xee7c036a0ba18d6e]
+theorem uAcA: fixTerm 1 d6 (Sum.inl 0)=0:=by rw[fixTerm,a7];decide +kernel
+theorem uAcB: fixTerm 1 d6 (Sum.inl 1)=0:=by rw[fixTerm,a8];decide +kernel
+theorem uAcC: fixTerm 1 d6 (Sum.inl 2)=0:=by rw[fixTerm,a9];decide +kernel
+theorem uAcD: fixTerm 1 d6 (Sum.inl 3)=0:=by rw[fixTerm,ab];decide +kernel
+theorem uAcE: fixTerm 1 d6 (Sum.inl 4)=0:=by rw[fixTerm,ai];decide +kernel
+theorem uAcF: fixTerm 1 d6 (Sum.inr 0)=elt 0xbf09caa0725b0f54:=by rw[fixTerm,aj];decide +kernel
+theorem uAcG: fixTerm 1 d6 (Sum.inr 1)=elt 0x553c583e243e1bd7:=by rw[fixTerm,ak];decide +kernel
+theorem uAcH: fixTerm 1 d6 (Sum.inr 2)=elt 0x725204af484d875c:=by rw[fixTerm,al];decide +kernel
+def d7:List BF64:=[elt 0x1de54302898fe187,elt 0xf56d098ba6a0087c,elt 0x923051ee07f79602,elt 0x8fe591b13cd31dd,elt 0x31e8108bad71d7a2]
+theorem uAcI: fixTerm 2 d7 (Sum.inl 0)=0:=by rw[fixTerm,a7];decide +kernel
+theorem uAcJ: fixTerm 2 d7 (Sum.inl 1)=0:=by rw[fixTerm,a8];decide +kernel
+theorem uAcK: fixTerm 2 d7 (Sum.inl 2)=0:=by rw[fixTerm,a9];decide +kernel
+theorem uAcL: fixTerm 2 d7 (Sum.inl 3)=0:=by rw[fixTerm,ab];decide +kernel
+theorem uAcM: fixTerm 2 d7 (Sum.inl 4)=0:=by rw[fixTerm,ai];decide +kernel
+theorem uAcN: fixTerm 2 d7 (Sum.inr 0)=elt 0x3dee6715b2fe18d:=by rw[fixTerm,aj];decide +kernel
+theorem uAcO: fixTerm 2 d7 (Sum.inr 1)=elt 0x948c15590dc32902:=by rw[fixTerm,ak];decide +kernel
+theorem uAcP: fixTerm 2 d7 (Sum.inr 2)=elt 0xbe47e64faee96bd6:=by rw[fixTerm,al];decide +kernel
+def d8:List BF64:=[elt 0x8d0c4287c98e44f7,elt 0x9e053d19ed6072db,elt 0xd03084a9ddc757a0,elt 0xb0b6d795f64f7d41,elt 0x792b2bc850eb3b8]
+theorem uAcQ: fixTerm 3 d8 (Sum.inl 0)=0:=by rw[fixTerm,a7];decide +kernel
+theorem uAcR: fixTerm 3 d8 (Sum.inl 1)=0:=by rw[fixTerm,a8];decide +kernel
+theorem uAcS: fixTerm 3 d8 (Sum.inl 2)=0:=by rw[fixTerm,a9];decide +kernel
+theorem uAcT: fixTerm 3 d8 (Sum.inl 3)=0:=by rw[fixTerm,ab];decide +kernel
+theorem uAcU: fixTerm 3 d8 (Sum.inl 4)=0:=by rw[fixTerm,ai];decide +kernel
+theorem uAcV: fixTerm 3 d8 (Sum.inr 0)=elt 0x2666d47d2e1de1f4:=by rw[fixTerm,aj];decide +kernel
+theorem uAcW: fixTerm 3 d8 (Sum.inr 1)=elt 0x4a690e019dbbed9:=by rw[fixTerm,ak];decide +kernel
+theorem uAcX: fixTerm 3 d8 (Sum.inr 2)=elt 0x1f94d1fe43b479c7:=by rw[fixTerm,al];decide +kernel
+def d9:List BF64:=[0,0,0,0,0]
+theorem uAcY: fixTerm 4 d9 (Sum.inl 0)=0:=by rw[fixTerm,a7];decide +kernel
+theorem uAcZ: fixTerm 4 d9 (Sum.inl 1)=0:=by rw[fixTerm,a8];decide +kernel
+theorem uAca: fixTerm 4 d9 (Sum.inl 2)=0:=by rw[fixTerm,a9];decide +kernel
+theorem uAcb: fixTerm 4 d9 (Sum.inl 3)=0:=by rw[fixTerm,ab];decide +kernel
+theorem uAcc: fixTerm 4 d9 (Sum.inl 4)=0:=by rw[fixTerm,ai];decide +kernel
+theorem uAcd: fixTerm 4 d9 (Sum.inr 0)=0:=by rw[fixTerm,aj];decide +kernel
+theorem uAce: fixTerm 4 d9 (Sum.inr 1)=1:=by rw[fixTerm,ak];decide +kernel
+theorem uAcf: fixTerm 4 d9 (Sum.inr 2)=elt 0x42f5ae8b514a0712:=by rw[fixTerm,al];decide +kernel
+def d10:List BF64:=[0,0,0,0,0]
+theorem uAbO: fixTerm 5 d10 (Sum.inl 0)=0:=by rw[fixTerm,a7];decide +kernel
+theorem uAbP: fixTerm 5 d10 (Sum.inl 1)=0:=by rw[fixTerm,a8];decide +kernel
+theorem uAbQ: fixTerm 5 d10 (Sum.inl 2)=0:=by rw[fixTerm,a9];decide +kernel
+theorem uAbR: fixTerm 5 d10 (Sum.inl 3)=0:=by rw[fixTerm,ab];decide +kernel
+theorem uAbS: fixTerm 5 d10 (Sum.inl 4)=0:=by rw[fixTerm,ai];decide +kernel
+theorem uAbT: fixTerm 5 d10 (Sum.inr 0)=0:=by rw[fixTerm,aj];decide +kernel
+theorem uAbU: fixTerm 5 d10 (Sum.inr 1)=0:=by rw[fixTerm,ak];decide +kernel
+theorem uAbV: fixTerm 5 d10 (Sum.inr 2)=1:=by rw[fixTerm,al];decide +kernel
 end ProximityPrize.SubmissionBinaryLower.ucG.utT

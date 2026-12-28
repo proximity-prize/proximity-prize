@@ -26,7 +26,7 @@ open ucw
 local notation "emb" => (algebraMap BF64 K)
 theorem u26 (data:A.TerminalData B r) (input:NativeInputs A r) (x:L) :
  ord x (ext (planeMap (A.secondG B)))=0 →
- (ucY D x=1 ∨ udQ D x=1) →
+ (ucY D x=1\/udQ D x=1) →
  ord x (ext (A.terminalY B))=0:=by
  obtain ⟨kind,atSite⟩:=ujT D input.cap x
  obtain ⟨m,pr⟩:=data.point_rows input.p0 input.bn input.qn input.p2 input.q2 input.r2
@@ -34,66 +34,61 @@ theorem u26 (data:A.TerminalData B r) (input:NativeInputs A r) (x:L) :
  rw[atSite.site_values.2.1,atSite.site_values.2.2]
  intro g0 h
  have hk:kind.isNode=1:=by
-  clear * - h
+  clear*- h
   cases kind <;> norm_num [TerminalSiteKind.lowAllowance,TerminalSiteKind.threeCredit,TerminalSiteKind.isNode] at *
  have hh:=pr.originY1 hk
  change (data.pointNumbers x m).secondNumerator=0 at g0
  rw[g0,if_neg (by decide)] at hh
  exact hh
-/-- Even at a deeper level, truncate the two powers at level 9.
-The two summands in the locator have distinct top degrees modulo 2048. -/
-theorem uD2v (input:NativeInputs A r) (j:ℕ) (hj:9≤j)
+theorem jJY (input:NativeInputs A r) (j:ℕ) (hj:9<=j)
   (J e:K[X]) (Jn:J≠0) (en:e≠0)
   (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j)) :
-  1024≤yDegree (terminalCoordinates A B r):=by
+  1024<=xKB (yR2 A B r):=by
  let JJ:=J^(2^(j-9))
  let ee:=e^(2^(j-9))
  have jj:JJ≠0:=pow_ne_zero _ Jn
  have ne:ee≠0:=pow_ne_zero _ en
  have gd:A.secondG B=JJ^(2^9):=by
-  dsimp only[JJ]; rw[←pow_mul,←pow_add,Nat.sub_add_cancel hj];exact gPow
+  dsimp only[JJ];rw[←pow_mul,←pow_add,Nat.sub_add_cancel hj];exact gPow
  have ed:B.den=ee^(2^9):=by
-  dsimp only[ee]; rw[←pow_mul,←pow_add,Nat.sub_add_cancel hj];exact dPow
+  dsimp only[ee];rw[←pow_mul,←pow_add,Nat.sub_add_cancel hj];exact dPow
  have num:2^9*JJ.natDegree=524288+B.den.natDegree:=by
   have d:=(A.uln B input.bn input.width).2
   rw[gd,natDegree_pow] at d
   exact d
  obtain ⟨S,a,f,dy,_,_⟩:=ucG.prepare A B 9 JJ ee jj ne gd ed num ∅ low9 high9 1024
-  (by decide) (udv emb low9 10 u4E.1 u4E.2) split9
- change S.U.natDegree=(alphaY (C A.eta) B.num B.den).natDegree at dy
+  (by decide) (udv emb low9 10 u4E.1 u4E.2) YMz
+ change S.U.natDegree=(k3t (C A.eta) B.num B.den).natDegree at dy
  have top:S.U.natDegree=max (2048*S.e.natDegree+1024) (2048*a.natDegree):=f.top
- have low:1024≤(alphaY (C A.eta) B.num B.den).natDegree:=by omega
+ have low:1024<=(k3t (C A.eta) B.num B.den).natDegree:=by omega
  rw[←umx (A:=A) (B:=B) (r:=r)]
  exact_mod_cast low
-/-- Even at a deeper level, truncate the two powers at level 10.
-The two summands in the locator have distinct top degrees modulo 4096. -/
-theorem uD2u (input:NativeInputs A r) (j:ℕ) (hj:10≤j)
+theorem jJZ (input:NativeInputs A r) (j:ℕ) (hj:10<=j)
   (J e:K[X]) (Jn:J≠0) (en:e≠0)
   (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j)) :
-  2048≤yDegree (terminalCoordinates A B r):=by
+  2048<=xKB (yR2 A B r):=by
  let JJ:=J^(2^(j-10))
  let ee:=e^(2^(j-10))
  have jj:JJ≠0:=pow_ne_zero _ Jn
  have ne:ee≠0:=pow_ne_zero _ en
  have gd:A.secondG B=JJ^(2^10):=by
-  dsimp only[JJ]; rw[←pow_mul,←pow_add,Nat.sub_add_cancel hj];exact gPow
+  dsimp only[JJ];rw[←pow_mul,←pow_add,Nat.sub_add_cancel hj];exact gPow
  have ed:B.den=ee^(2^10):=by
-  dsimp only[ee]; rw[←pow_mul,←pow_add,Nat.sub_add_cancel hj];exact dPow
+  dsimp only[ee];rw[←pow_mul,←pow_add,Nat.sub_add_cancel hj];exact dPow
  have num:2^10*JJ.natDegree=524288+B.den.natDegree:=by
   have d:=(A.uln B input.bn input.width).2
   rw[gd,natDegree_pow] at d
   exact d
- obtain ⟨S,a,f,dy,_,_⟩:=ucG.prepare A B 10 JJ ee jj ne gd ed num ∅ low10 high10 512
-  (by decide) (udv emb low10 11 (by decide) (by decide +kernel)) uBOD
- change S.U.natDegree=(alphaY (C A.eta) B.num B.den).natDegree at dy
+ obtain ⟨S,a,f,dy,_,_⟩:=ucG.prepare A B 10 JJ ee jj ne gd ed num ∅ kl9 kl5 512
+  (by decide) (udv emb kl9 11 (by decide) (by decide +kernel)) klh
+ change S.U.natDegree=(k3t (C A.eta) B.num B.den).natDegree at dy
  have top:S.U.natDegree=max (4096*S.e.natDegree+2048) (4096*a.natDegree):=f.top
- have low:2048≤(alphaY (C A.eta) B.num B.den).natDegree:=by omega
+ have low:2048<=(k3t (C A.eta) B.num B.den).natDegree:=by omega
  rw[←umx (A:=A) (B:=B) (r:=r)]
  exact_mod_cast low
 end
 end ProximityPrize.SubmissionBinaryLower.T60
 end UnitTSourceMin67
-
 section UnitTLongCaps68
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open ucl
@@ -119,7 +114,6 @@ end
 end ProximityPrize.SubmissionBinaryLower.T60
 end UnitTLongCaps68
 end ProofsTLongCaps68
-
 section ProofsTSharp68
 section UnitTPolar67
 namespace ProximityPrize.SubmissionBinaryLower.T60
@@ -140,15 +134,13 @@ local notation "ext" => extend (algebraMap K L)
 variable {D:ubN} {s:ubh D} {p q r:K[X]} {R T:E}
 variable {A:NativeAlphaData s p q R T}
 variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
-/-- A positive difference away from the second numerator costs at least
-two orders of the leading coefficient at any site without a polar allowance. -/
-theorem uAkI {kind:TerminalSiteKind} {n:TerminalPointNumbers}
+theorem kZT {kind:TerminalSiteKind} {n:TerminalPointNumbers}
  (p:TerminalPointRows kind n) (g:n.secondNumerator=0) :
- n.secondNumerator-n.firstDirection≤0 ∨ 1≤kind.lowAllowance ∨ 2≤n.leading:=by
- by_cases hi:1≤kind.lowAllowance
+ n.secondNumerator-n.firstDirection<=0\/1<=kind.lowAllowance\/2<=n.leading:=by
+ by_cases hi:1<=kind.lowAllowance
  ·exact .inr (.inl hi)
- have h0:kind.lowAllowance=0:=by clear * - hi; cases kind <;>norm_num [TerminalSiteKind.lowAllowance] at *
- have wi: n.secondNumerator-n.firstDirection≤
+ have h0:kind.lowAllowance=0:=by clear*- hi;cases kind <;>norm_num [TerminalSiteKind.lowAllowance] at *
+ have wi: n.secondNumerator-n.firstDirection<=
     2*n.terminalDenominator+n.finalSource+kind.lowAllowance:=(ul6 p g).2.2.2.1
  have pos:=p.uiX
  have gf:=p.first_numerator_nonneg
@@ -165,19 +157,18 @@ theorem uAkI {kind:TerminalSiteKind} {n:TerminalPointNumbers}
  have k:=p.det_eq
  clear p
  omega
-theorem uBBw (data:A.TerminalData B r) (input:NativeInputs A r) (x:L) :
+theorem kZS (data:A.TerminalData B r) (input:NativeInputs A r) (x:L) :
  ord x (ext (planeMap (A.secondG B)))=0 →
- ord x (ext (planeMap (A.secondG B)))-ord x (ext R)≤0 ∨
-  1≤ucY D x ∨ 2≤ord x (ext (planeMap (D.gj 2))) :=by
+ ord x (ext (planeMap (A.secondG B)))-ord x (ext R)<=0\/
+  1<=ucY D x\/2<=ord x (ext (planeMap (D.gj 2))):=by
  obtain ⟨kind,atSite⟩:=ujT D input.cap x
  obtain ⟨m,pr⟩:=data.point_rows input.p0 input.bn input.qn input.p2 input.q2 input.r2
   input.Tn input.norm input.width input.cap input.primitive x atSite
  rw [atSite.site_values.2.1]
- exact uAkI pr
+ exact kZT pr
 end
 end ProximityPrize.SubmissionBinaryLower.T60
 end UnitTPolar67
-
 section UnitTSharp68
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open ucl
@@ -197,7 +188,7 @@ local notation "ext" => extend (algebraMap K L)
 variable {D:ubN} {s:ubh D} {p q r:K[X]} {R T:E}
 variable {A:NativeAlphaData s p q R T}
 variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
-private theorem red68 (A:NativeAlphaData s p q R T) :
+private theorem a7 (A:NativeAlphaData s p q R T) :
   IsCoprime A.G A.layer.den:=by
  obtain ⟨u,v,h⟩:=A.layer.coprime
  let inv:=C A.gamma⁻¹
@@ -205,12 +196,12 @@ private theorem red68 (A:NativeAlphaData s p q R T) :
   unfold inv
   rw[←C_mul,inv_mul_cancel₀ A.gamma_ne,map_one]
  refine ⟨u*inv,v-u*inv*A.nu,?_⟩
- unfold NativeAlphaData.G alphaG
+ unfold NativeAlphaData.G k3u
  calc
   _=u*(inv*C A.gamma)*A.layer.num+v*A.layer.den:=by ring
   _=_:=by rw[unit,mul_one,h]
 local notation "jK" => (algebraMap K L)
-private theorem uCCD (A:NativeAlphaData s p q R T) (x:L) :
+private theorem a8 (A:NativeAlphaData s p q R T) (x:L) :
   ord x (ext (planeMap Ndom))=0 →
   0<ord x (ext (planeMap A.G)) →
   ord x (ext (planeMap A.Y))=0:=by
@@ -224,12 +215,12 @@ private theorem uCCD (A:NativeAlphaData s p q R T) (x:L) :
  change 0<(a.rootMultiplicity x:ℤ) at pos
  change (M.rootMultiplicity x:ℤ)=0 at ho
  change (source.rootMultiplicity x:ℤ)=0
- have an:a≠0:=by intro h; simp [h] at pos
+ have an:a≠0:=by intro h;simp [h] at pos
  have Mn:M≠0:=(Polynomial.map_ne_zero_iff (jK).injective).mpr (fun z=> by
   have h:=udu
   rw[z,natDegree_zero] at h
   omega)
- have cp:IsCoprime a b:=(red68 A).map (Polynomial.mapRingHom jK)
+ have cp:IsCoprime a b:=(a7 A).map (Polynomial.mapRingHom jK)
  have no_common (e:a.eval x=0):b.eval x≠0:=by
   intro en
   obtain ⟨u,v,h⟩:=cp
@@ -249,29 +240,27 @@ private theorem uCCD (A:NativeAlphaData s p q R T) (x:L) :
  intro se
  rw[ge,se,zero_pow (by decide:(4:ℕ)≠0),mul_zero,add_zero] at eq
  exact mul_ne_zero me (pow_ne_zero 4 (no_common ge)) eq
-/-- A simple pole at a unit of the middle coefficient would give a pole
-of the derivative of their product, which is a polynomial. -/
-private theorem uCXN (s:ubh D) (x:L) (y:K)
+private theorem a9 (s:ubh D) (x:L) (y:K)
   (bn:D.gj 1≠0) (vn:ext (planeValue s+planeMap (C y))≠0)
   (vo:ord x (ext (planeValue s+planeMap (C y)))= -1) :
-  1≤ord x (ext (planeMap (D.gj 1))) :=by
+  1<=ord x (ext (planeMap (D.gj 1))):=by
  have b:ext (planeMap (D.gj 1))≠0:=extend_ne (plane_ne bn)
- have b0:0≤ord x (ext (planeMap (D.gj 1))):=by rw[ucj];positivity
- apply uAVu x b vn b0 (by decide : (0:ℤ)<1) (by decide) vo
+ have b0:0<=ord x (ext (planeMap (D.gj 1))):=by rw[ucj];positivity
+ apply kmS x b vn b0 (by decide:(0:ℤ)<1) (by decide) vo
  right
  rw[←map_mul,uh8,mul_add,←map_mul,ufR,
   us8,ufU,←map_add,ucj]
  positivity
-private theorem uDbF {kind:TerminalSiteKind} {n:TerminalPointNumbers}
+private theorem ab {kind:TerminalSiteKind} {n:TerminalPointNumbers}
  (p:TerminalPointRows kind n) (ho:kind.isNode=0)
- (outside:0<n.firstNumerator → n.initialSource=0)
+ (outside:0<n.firstNumerator->n.initialSource=0)
  (kg:1<n.determinantRoot) (r:2*n.terminalDenominator+n.finalSource=1)
  (g:n.secondNumerator=0) (w:n.secondNumerator-n.firstDirection=1) :
- n.leading=2 ∧ n.middle=0 ∧ n.wronskianOrder=1:=by
+ n.leading=2/\n.middle=0/\n.wronskianOrder=1:=by
  have hi:kind.lowAllowance=0:=by
-  clear * - ho
+  clear*- ho
   cases kind<;>norm_num[TerminalSiteKind.lowAllowance,TerminalSiteKind.isNode] at *
- have al:=uAkI p g
+ have al:=kZT p g
  have b:=p.middle_lower
  have c:=p.uiX
  have d:=p.D_eq
@@ -294,19 +283,17 @@ private theorem uDbF {kind:TerminalSiteKind} {n:TerminalPointNumbers}
  have low:=p.quartic_limit
  have lead:=p.quartic_first
  clear p
- obtain ⟨ha,hG⟩:n.leading=2∧n.firstNumerator=0:=by
+ obtain ⟨ha,hG⟩:n.leading=2/\n.firstNumerator=0:=by
   clear low lead pe m mn
   omega
  have hm:0<n.effectivePole:=by omega
  have he:=lead hm
  omega
-/-- A simple denominator contribution at a zero of the final source
-away from the numerator cannot give the unit charge at a large root. -/
-theorem uAB1 (data:A.TerminalData B r) (input:NativeInputs A r) (x:L) :
+theorem kZQ (data:A.TerminalData B r) (input:NativeInputs A r) (x:L) :
  let g:=ord x (ext (planeMap (A.secondG B)))
  let w:=g-ord x (ext R)
  let u:=2*ord x (ext (A.terminalD B))+ord x (ext (A.terminalY B))
- g=0 → u=1 → w=1 → ord x (ext A.terminalK)≤1:=by
+ g=0->u=1->w=1->ord x (ext A.terminalK)<=1:=by
  intro g w u hg hu hw
  by_contra! hk
  obtain ⟨kind,site⟩:=ujT D input.cap x
@@ -318,34 +305,33 @@ theorem uAB1 (data:A.TerminalData B r) (input:NativeInputs A r) (x:L) :
  change n.secondNumerator-n.firstDirection=1 at hw
  change 1<n.determinantRoot at hk
  have ho:kind.isNode=0:=by
-  have he:kind.isNode=0∨kind.isNode=1:=by cases kind<;>decide
+  have he:kind.isNode=0\/kind.isNode=1:=by cases kind<;>decide
   rcases he with h|h
   ·exact h
   have hz:=t.originY1 h
   change n.finalSource=(if 0<n.secondNumerator then 1 else 0) at hz
-  rw[if_neg (by clear * - hg;omega)] at hz
-  clear * - hu hz
+  rw[if_neg (by clear*- hg;omega)] at hz
+  clear*- hu hz
   omega
  have om:=site.site_values.1.trans ho
- obtain ⟨a,b,q1⟩:=uDbF t ho (uCCD A x om) hk hu hg hw
+ obtain ⟨a,b,q1⟩:=ab t ho (a8 A x om) hk hu hg hw
  change ord x (ext (planeMap (D.gj 2)))=2 at a
  change ord x (ext (planeMap (D.gj 1)))-ord x (ext (planeMap Ndom))=0 at b
  change ord x (ext (planeMap q))=1 at q1
  have rr:ord x (ext R)= -1:=by
   change n.secondNumerator-ord x (ext R)=1 at hw
-  clear * - hw hg
+  clear*- hw hg
   omega
- have ye:ord x (ext (planeMap (alphaY (C A.eta) B.num B.den)))=1:=by
+ have ye:ord x (ext (planeMap (k3t (C A.eta) B.num B.den)))=1:=by
   have e:=t.second_source_simple
-  change n.finalSource=0∨n.finalSource=1 at e
+  change n.finalSource=0\/n.finalSource=1 at e
   change n.finalSource=1
-  clear * - hu e
+  clear*- hu e
   omega
  obtain ⟨y,d,M,st,me,_,_,_,_,_,mp,mq,_,_,_,pos,_,_,_,_,polar,_,_,wl,_,_⟩:=
-  uAil A B input.p0 input.bn input.qn r input.p2 input.q2 input.r2
+  kMI A B input.p0 input.bn input.qn r input.p2 input.q2 input.r2
    data.R_ne input.Tn data input.norm input.width input.cap input.primitive x
- have iz:ucY D x=0:=by clear * - st me om;omega
-
+ have iz:ucY D x=0:=by clear*- st me om;omega
  let a₀:=ext (planeMap (D.gj 2))
  let H:=ext ((D.f1.map planeMap).eval (planeValue s))
  let N:=ext (planeMap Ndom)
@@ -355,11 +341,11 @@ theorem uAB1 (data:A.TerminalData B r) (input:NativeInputs A r) (x:L) :
  have an:a₀≠0:=extend_ne (plane_ne D.ucc)
  have mn:N≠0:=extend_ne (plane_ne (fun z=> by have h:=udu;rw[z,natDegree_zero] at h;omega))
  have me':ord x N=kind.isNode:=site.site_values.1
- obtain ⟨Hn,hSlope⟩:=data.uAB7 x
+ obtain ⟨Hn,ai⟩:=data.uAB7 x
  change H≠0 at Hn
- change ord x H=n.leading+3*ord x N+n.finalSource+4*(n.firstDirection-n.secondNumerator) at hSlope
- have hSlope':ord x H=n.leading+3*kind.isNode+n.finalSource+
-   4*(n.firstDirection-n.secondNumerator):=by rwa [me'] at hSlope
+ change ord x H=n.leading+3*ord x N+n.finalSource+4*(n.firstDirection-n.secondNumerator) at ai
+ have ai':ord x H=n.leading+3*kind.isNode+n.finalSource+
+   4*(n.firstDirection-n.secondNumerator):=by rwa [me'] at ai
  have Wform:H=(a₀*N^3)*W:=by
   have eq:H/a₀=N^3*R₀^4+N^4*T₀^4:=by
    simpa only [H,a₀,N,R₀,T₀,map_mul,map_pow,map_add,map_div₀] using congrArg ext input.norm
@@ -373,27 +359,26 @@ theorem uAB1 (data:A.TerminalData B r) (input:NativeInputs A r) (x:L) :
   rw[ord_mul x (mul_ne_zero an (pow_ne_zero 3 mn)) Wn,ord_mul x an (pow_ne_zero 3 mn),
    ord_pow x mn,me'] at wh
   change ord x H=n.leading+3*kind.isNode+ord x W at wh
-  linarith only[hSlope',wh]
+  linarith only[ai',wh]
  have v3:ord x W= -3:=by
   have ye':n.finalSource=1:=ye
   rw[W_eq,ye']
-  clear * - hw
+  clear*- hw
   omega
  change -(max (ord x a₀ + 3*ucY D x)
    (max (4*M+4*ucY D x-d)
-    (2*M+ord x a₀+2*ucY D x-(ord x (ext (planeMap (D.gj 1)))-d))))≤ord x W at wl
+    (2*M+ord x a₀+2*ucY D x-(ord x (ext (planeMap (D.gj 1)))-d))))<=ord x W at wl
  change ord x a₀=2 at a
  rw[v3,iz,a] at wl
  have hh:M=1:=by
   change (M+1)/2>ord x (ext (planeMap q))-M →
     ord x (ext (planeMap q))-M-ucY D x-ord x a₀=2*ord x (ext R) at polar
-  clear * - wl b me om iz q1 mq mp polar a rr
+  clear*- wl b me om iz q1 mq mp polar a rr
   omega
  obtain ⟨vn,vo⟩:=pos (by rw[hh];decide)
- have bp:=uCXN s x y input.bn vn (by rw[vo,iz,hh,←me,om];decide)
- clear * - bp om b
+ have bp:=a9 s x y input.bn vn (by rw[vo,iz,hh,←me,om];decide)
+ clear*- bp om b
  omega
-
 end
 end ProximityPrize.SubmissionBinaryLower.T60
 end UnitTSharp68

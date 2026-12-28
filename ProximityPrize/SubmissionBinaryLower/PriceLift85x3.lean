@@ -1,21 +1,38 @@
+import ProximityPrize.SubmissionBinaryLower.PriceAtom85
+import ProximityPrize.SubmissionBinaryLower.AffineZero68
 import ProximityPrize.SubmissionBinaryLower.PriceMix74
-import ProximityPrize.SubmissionBinaryLower.PriceRate74x17
-import ProximityPrize.SubmissionBinaryLower.PriceRate74x18
+import ProximityPrize.SubmissionBinaryLower.PriceRate74x28
+import ProximityPrize.SubmissionBinaryLower.PriceRate74x13
+import ProximityPrize.SubmissionBinaryLower.PriceRate74x24
 import ProximityPrize.SubmissionBinaryLower.PriceRate74x34
-import ProximityPrize.SubmissionBinaryLower.PriceRate74x10
-import ProximityPrize.SubmissionBinaryLower.PriceRate74x46
-import ProximityPrize.SubmissionBinaryLower.PriceRate74x22
-import ProximityPrize.SubmissionBinaryLower.PriceRate74x39
-import ProximityPrize.SubmissionBinaryLower.PriceRate74x47
-import ProximityPrize.SubmissionBinaryLower.PriceRate74x7
-import ProximityPrize.SubmissionBinaryLower.PriceRate74x32
-import ProximityPrize.SubmissionBinaryLower.PriceRate74x50
-import ProximityPrize.SubmissionBinaryLower.PriceRate74x54
-import ProximityPrize.SubmissionBinaryLower.PriceRate74x57
-import ProximityPrize.SubmissionBinaryLower.PriceRate74x56
-import ProximityPrize.SubmissionBinaryLower.PriceRate74x40
-import ProximityPrize.SubmissionBinaryLower.PriceRate74x20
+import ProximityPrize.SubmissionBinaryLower.PriceRate74x9
+import ProximityPrize.SubmissionBinaryLower.PriceRate74x44
+import ProximityPrize.SubmissionBinaryLower.PriceRate74x12
+import ProximityPrize.SubmissionBinaryLower.PriceRate74x19
+import ProximityPrize.SubmissionBinaryLower.PriceRate74x48
 import ProximityPrize.SubmissionBinaryLower.PriceRows85
+import ProximityPrize.SubmissionBinaryLower.Rates85BranchA32Cert0x66
+import ProximityPrize.SubmissionBinaryLower.Rates85CompanionHaX64
+import ProximityPrize.SubmissionBinaryLower.Rates85H16PassF167
+import ProximityPrize.SubmissionBinaryLower.Rates85Join70A64
+import ProximityPrize.SubmissionBinaryLower.Rates85Join70F32
+import ProximityPrize.SubmissionBinaryLower.Rates85LocalF128At512x65
+import ProximityPrize.SubmissionBinaryLower.Rates85LocalPay71PriceProofG12863x217
+import ProximityPrize.SubmissionBinaryLower.Rates85LocalPay72PriceProofF12863x330
+import ProximityPrize.SubmissionBinaryLower.Rates85LocalPay72PriceProofF12863x361
+import ProximityPrize.SubmissionBinaryLower.Rates85LocalPay72PriceProofG25663x259
+import ProximityPrize.SubmissionBinaryLower.Rates85MoreEdge72row15_75231
+import ProximityPrize.SubmissionBinaryLower.Rates85Pay69PriceProofF12863N1
+import ProximityPrize.SubmissionBinaryLower.Rates85PointA3263
+import ProximityPrize.SubmissionBinaryLower.Rates85PointE6463
+import ProximityPrize.SubmissionBinaryLower.Rates85PointF3263
+import ProximityPrize.SubmissionBinaryLower.Rates85PointP6463
+import ProximityPrize.SubmissionBinaryLower.Rates85ReceiptF69N1
+import ProximityPrize.SubmissionBinaryLower.Rates85ScoreCaseF128x60
+import ProximityPrize.SubmissionBinaryLower.Rates85ScoreCaseF32x60
+import ProximityPrize.SubmissionBinaryLower.Rates85StableA6463
+import ProximityPrize.SubmissionBinaryLower.Rates85TLongBroad69
+import ProximityPrize.SubmissionBinaryLower.Rates85UnitTickets72x9
 set_option Elab.async false
 set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.uga.Frame
@@ -24,300 +41,279 @@ open FQ RationalRows
 set_option maxRecDepth 25000
 set_option maxHeartbeats 240000000
 open ube.ubf
-theorem uATp (z:Site74) (pay:∀ (d:Line53),ub6 .a 1024 d → 0≤d.total 1024 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F511 z:=by
- have h:=pay ⟨100000000,44647,-100000000,25312481,25022375,-50290209,-5914414,0,14259779,-7377442,0,100000000,-22445314,7344250,1333037,0,1186003⟩ ⟨by decide,by decide,by decide,uDEi⟩
- change 29740060207104+((-28519558)*z.cr+(163123502*z.db+((-160444654)*z.dt+(100669712*z.du+(14754884*z.joint+((-2372006)*z.sr+((-25312481)*z.x10+((-11828828)*z.x14+(50535668*z.x15+((-50044750)*z.x17+(21015478*z.x18+((-172131564)*z.x19+((-200000000)*z.x4+((-89294)*z.x5+(200000000*z.x6)))))))))))))))≤0
+theorem kvn (z:Site74) (pay:_P1 .f 128 z):xEi z:=by
+ have h:=pay ⟨100000000,85231226,-100000000,14503278,79140419,-93609635,1790674,0,24585123,-28057121,2856521,22527988,-58045554,0,4185489,0,1401116⟩ ⟨by decide,by decide,by decide,uDDY⟩
+ change 29494294268032+((-2856521)*z.back+((-24585123)*z.cr+(106356301*z.db+(223162511*z.dt+(93643697*z.du+(28057121*z.joint+((-1401116)*z.sr+((-7251639)*z.x10+(1790674*z.x14+(14469216*z.x15+((-79140419)*z.x17+(28127440*z.x18+((-136206291)*z.x19+((-100000000)*z.x4+((-85231226)*z.x5+(100000000*z.x6))))))))))))))))<=0
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination h
+theorem kvY (z:Site74) (pay:_P1 .f 128 z):Q_T z:=by
+ have h:=pay ⟨100000000,21846,-100000000,23853532,26168314,-49956308,-9141669,8301160,8146985,-16667858,0,100000000,-18528310,0,1291168,0,467301⟩ ⟨by decide,by decide,by decide,uBC1⟩
+ change 29014406438912+((-16293970)*z.cr+(166034094*z.db+((-165859326)*z.dt+(100043692*z.du+(33335716*z.joint+((-934602)*z.sr+((-23853532)*z.x10+((-18283338)*z.x14+(47575988*z.x15+((-52336628)*z.x17+(27669979*z.x18+((-175158583)*z.x19+(16602320*z.x27+((-200000000)*z.x4+((-43692)*z.x5+(200000000*z.x6+((-16602320)*z.x8)))))))))))))))))<=0
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)*h
-theorem uCJK (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .psi 512 d C → 0≤d.total 512 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix) (ha:z.x20=z.x8-z.x27):F512 z:=by
- have h:=pay ⟨100000000,66496656,-100000000,22066091,27982002,-50044886,-13525754,1603,861031,-2026831,0,100000000,-14840617,2529,1431234,7933,1013416⟩ (0) ⟨by decide,by decide,by decide,uBDA⟩
- change 29745761421312+((-1722062)*z.cr+(171279876*z.db+((-170895132)*z.dt+(100096186*z.du+(4053662*z.joint+((-2026832)*z.sr+((-22066091)*z.x10+((-27051508)*z.x14+(44125768*z.x15+((-55964004)*z.x17+(28363842*z.x18+((-172579382)*z.x19+((-3206)*z.x20+((-200000000)*z.x4+((-132993312)*z.x5+(200000000*z.x6+((-15866)*z.xr)))))))))))))))))≤0
- rw[ha]
+theorem kvD (z:Site74) (pay:_P1 .f 128 z):Q_U z:=by
+ have h:=pay ⟨100000000,16440,-100000000,23621004,26395436,-49967121,-9756178,16440,8081859,99950681,0,100000000,-18663886,0,1298530,0,465432⟩ ⟨by decide,by decide,by decide,rate74_1166⟩
+ change 0xd8d48e83100+((-8081859)*z.cr+(83393622*z.db+((-83327862)*z.dt+(50016440*z.du+((-99950681)*z.joint+((-465432)*z.sr+((-11810502)*z.x10+((-9756178)*z.x14+(23571685*z.x15+((-26395436)*z.x17+(14210032*z.x18+((-87748838)*z.x19+(16440*z.x27+((-100000000)*z.x4+((-16440)*z.x5+(100000000*z.x6+((-16440)*z.x8)))))))))))))))))<=0
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination h
+theorem kvE (z:Site74) (pay:_P1 .f 128 z):Q_V z:=by
+ have h:=pay ⟨5377524355,4688302098,-4494790355,1685645624,2000109753,-1225241017,-628599599,0,642997997,120,0,200,-1471312558,10,99912358,0,35722111⟩ ⟨by decide,by decide,by decide,(kZj (P:=128) (by decide))⟩
+ change 0x7d2a7d25aa600+((-1285995994)*z.cr+(12000001200*z.db+(17486041016*z.dt+(7371510754*z.du+((-240)*z.joint+((-71444222)*z.sr+((-1685645624)*z.x10+((-1257199198)*z.x14+((-1549737472)*z.x15+((-4000219506)*z.x17+(2099912147*z.x18+((-3000656709)*z.x19+((-10755048710)*z.x4+((-9376604196)*z.x5+(8989580710*z.x6)))))))))))))))<=0
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)*h
-theorem uAwe (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .psi 512 d C → 0≤d.total 512 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix):F513 z:=by
- have h:=pay ⟨100000000,66496656,-100000000,22066091,27982002,-50044886,-13525754,1603,861031,-2026831,0,100000000,-14840617,2529,1431234,7933,1013416⟩ (0) ⟨by decide,by decide,by decide,uBDA⟩
- change 29745761421312+((-1722062)*z.cr+(171279876*z.db+((-170895132)*z.dt+(100096186*z.du+(4053662*z.joint+((-2026832)*z.sr+((-22066091)*z.x10+((-27051508)*z.x14+(44125768*z.x15+((-55964004)*z.x17+(28363842*z.x18+((-172579382)*z.x19+(3206*z.x27+((-200000000)*z.x4+((-132993312)*z.x5+(200000000*z.x6+((-3206)*z.x8+((-15866)*z.xr))))))))))))))))))≤0
+theorem kvF (z:Site74) (pay:_P1 .f 128 z):xEk z:=by
+ have h:=pay ⟨27816122853,25134607682,-39999997000,8813678525,18666627913,-27480306037,-2552620654,0,5692320613,40000000120,391307413,1533139424,-13688785103,10,952501088,102151287,319077570⟩ ⟨by decide,by decide,by decide,KbO⟩
+ change 0x3c813bb9d36000+((-782614826)*z.back+((-11384641226)*z.cr+(77693211234*z.db+(136016682574*z.dt+(54960612876*z.du+((-80000000240)*z.joint+((-638155140)*z.sr+((-8813678525)*z.x10+((-5105241308)*z.x14+(17627356248*z.x15+((-37333255826)*z.x17+(16241405747*z.x18+((-88829374069)*z.x19+((-55632245706)*z.x4+((-50269215364)*z.x5+(79999994000*z.x6+((-204302574)*z.xr)))))))))))))))))<=0
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)*h
-theorem uCJL (z:Site74) (pay:∀ (d:Line53),ub6 .f 128 d → 0≤d.total 128 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr) (ha:z.x20=z.x8-z.x27):F514 z:=by
- have h:=pay ⟨100000000,20834,-100000000,23758710,26262124,65084147,-9869198,4460024,7978322,-15084147,0,100000000,-18502137,0,1301233,0,464074⟩ ⟨by decide,by decide,by decide,uBC2⟩
- change 29749834084608+((-15956644)*z.cr+(167297484*z.db+((-167130812)*z.dt+(100041668*z.du+(30168294*z.joint+((-928148)*z.sr+((-23758710)*z.x10+((-19738396)*z.x14+((-182692542)*z.x15+((-52524248)*z.x17+(28371335*z.x18+(284489501*z.x19+((-8920048)*z.x20+((-200000000)*z.x4+((-41668)*z.x5+(200000000*z.x6))))))))))))))))≤0
- rw[ha]
+theorem kvo (z:Site74) (pay:_P1 .f 128 z):xp6 z:=by
+ have h:=pay ⟨40000003000,12558142535,-39999997000,9147287022,10852713378,-20000000000,-3410852713,0,3488372093,26976744306,0,40000000200,-7984495924,10,542635659,0,193798450⟩ ⟨by decide,by decide,by decide,(K9s (P:=128) (by decide))⟩
+ change 0x2a7393e1c68b00+((-6976744186)*z.cr+(65116280270*z.db+((-65116277870)*z.dt+(40000000800*z.du+((-53953488612)*z.joint+((-387596900)*z.sr+((-9147287022)*z.x10+((-6821705426)*z.x14+(18294573244*z.x15+((-21705426756)*z.x17+(11395348627*z.x18+((-69689921871)*z.x19+((-80000006000)*z.x4+((-25116285070)*z.x5+(79999994000*z.x6)))))))))))))))<=0
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)*h
-theorem uCJM (z:Site74) (pay:∀ (d:Line53),ub6 .f 128 d → 0≤d.total 128 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F515 z:=by
- have h:=pay ⟨100000000,20834,-100000000,23758710,26262124,65084147,-9869198,4460024,7978322,-15084147,0,100000000,-18502137,0,1301233,0,464074⟩ ⟨by decide,by decide,by decide,uBC2⟩
- change 29749834084608+((-15956644)*z.cr+(167297484*z.db+((-167130812)*z.dt+(100041668*z.du+(30168294*z.joint+((-928148)*z.sr+((-23758710)*z.x10+((-19738396)*z.x14+((-182692542)*z.x15+((-52524248)*z.x17+(28371335*z.x18+(284489501*z.x19+(8920048*z.x27+((-200000000)*z.x4+((-41668)*z.x5+(200000000*z.x6+((-8920048)*z.x8)))))))))))))))))≤0
+theorem kvG (z:Site74) (pay:_P1 .f 128 z):xEl z:=by
+ have h:=pay ⟨100000000,100000000,-100000000,6531337,93454869,-99931030,6503749,0,29060374,99944824,3943258,8202160,-68424607,0,4997663,0,1642053⟩ ⟨by decide,by decide,by decide,rate74_1164⟩
+ change 64930004999936+((-7886516)*z.back+((-58120748)*z.cr+(200027588*z.db+(567053420*z.dt+(199972412*z.du+((-199889648)*z.joint+((-3284106)*z.sr+((-6531337)*z.x10+(13007498*z.x14+(12952322*z.x15+((-186909738)*z.x17+(61920858*z.x18+((-274735240)*z.x19+((-200000000)*z.x4+((-200000000)*z.x5+(200000000*z.x6))))))))))))))))<=0
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)*h
-theorem uAwf (z:Site74) (pay:∀ (d:Line53),ub6 .f 512 d → 0≤d.total 512 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F516 z:=by
+theorem kvH (z:Site74) (pay:_P1 .f 128 z):xEm z:=by
+ have h:=pay ⟨1540456579,1240277274,-1705043105,355239404,1044157880,-1399381284,-64500909,0,332500826,1227906356,28378375,51426119,-770169813,334927078,53668724,348527,18481774⟩ ⟨by decide,by decide,by decide,kZi⟩
+ change 437614713092608+((-28378375)*z.back+((-332500826)*z.cr+(1819137597*z.db+(3675599301*z.dt+(1399397284*z.du+((-1227906356)*z.joint+((-18481774)*z.sr+((-177619702)*z.x10+((-64500909)*z.x14+(355223404*z.x15+((-1044157880)*z.x17+(249871822*z.x18+((-2004476510)*z.x19+((-1540456579)*z.x4+((-1240277274)*z.x5+(1705043105*z.x6+((-348527)*z.xr)))))))))))))))))<=0
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination h
+theorem kv7 (z:Site74) (pay:_P1 .f 16 z):xP2 z:=by
+ have h:=pay ⟨612512162,306256251,-289697742,100000200,137592151,-237591751,-43396982,0,30859061,50,0,100000000,-89713613,20,9570495,0,1714389⟩ ⟨by decide,by decide,by decide,K3S⟩
+ change 0x7ef1c67117e0+((-61718122)*z.cr+(761979066*z.db+(738759742*z.dt+(475184702*z.du+((-100)*z.joint+((-3428778)*z.sr+((-100000200)*z.x10+((-86793964)*z.x14+(199999200*z.x15+((-275184302)*z.x17+(133110575*z.x18+((-808293277)*z.x19+((-1225024324)*z.x4+((-612512502)*z.x5+(579395484*z.x6)))))))))))))))<=0
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (2:ℚ)*h
+theorem kvp (z:Site74) (pay:_P1 .f 16 z):Q_W z:=by
+ have h:=pay ⟨337723762,305746660,-288208737,100000200,133320828,-72425712,-49016583,0,30890910,50,0,36212881,-89702997,17624393,9554570,0,1716159⟩ ⟨by decide,by decide,by decide,K9M⟩
+ change 0x844b27f95140+((-61781820)*z.cr+(764675622*z.db+(957041078*z.dt+(466642056*z.du+((-100)*z.joint+((-3432318)*z.sr+((-100000200)*z.x10+((-98033166)*z.x14+((-121790232)*z.x15+((-266641656)*z.x17+(121095187*z.x18+((-144156379)*z.x19+((-675447524)*z.x4+((-611493320)*z.x5+(576417474*z.x6)))))))))))))))<=0
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (2:ℚ)*h
+theorem kvi (z:Site74) (pay:_P1 .f 16 z):xP3 z:=by
+ have h:=pay ⟨446484530,163111762,-409856911,100000200,119849754,-182572903,-45846919,0,39805591,239311066,0,100000000,-86731436,20,5097229,0,2211419⟩ ⟨by decide,by decide,by decide,Kbx⟩
+ change 0x7e6fcce8e1a0+((-79611182)*z.cr+(731394146*z.db+(627405486*z.dt+(439699908*z.du+((-478622132)*z.joint+((-4422838)*z.sr+((-100000200)*z.x10+((-91693838)*z.x14+(125446298*z.x15+((-239699508)*z.x17+(132578335*z.x18+((-623170439)*z.x19+((-892969060)*z.x4+((-326223524)*z.x5+(819713822*z.x6)))))))))))))))<=0
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (2:ℚ)*h
+theorem kvI (z:Site74) (pay:_P1 .f 16 z):xP4 z:=by
+ have h:=pay ⟨940608,940608,-1002496,316548,419452,-736000,-154556,0,99486,531392,0,102304,-283386,0,29394,0,5527⟩ ⟨by decide,by decide,by decide,K53⟩
+ change 229608205600+((-99486)*z.cr+(1207104*z.db+(1532288*z.dt+(736000*z.du+((-531392)*z.joint+((-5527)*z.sr+((-158274)*z.x10+((-154556)*z.x14+(316548*z.x15+((-419452)*z.x17+(218971*z.x18+((-1271519)*z.x19+((-940608)*z.x4+((-940608)*z.x5+(1002496*z.x6)))))))))))))))<=0
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination h
+theorem kvq (z:Site74) (pay:_P1 .f 16 z):xP5 z:=by
+ have h:=pay ⟨8665986809,7729226918,-7259613170,2234746599,3763566188,-5998296786,-1233505709,0,988963578,3848003699,109129969,865469566,-2368878315,100,180152921,0,54942421⟩ ⟨by decide,by decide,by decide,K9L⟩
+ change 0xd6b81a11d4b20+((-218259938)*z.back+((-1977927156)*z.cr+(18933130190*z.db+(25591493842*z.dt+(11996625574*z.du+((-7696007398)*z.joint+((-109884842)*z.sr+((-2234746599)*z.x10+((-2467011418)*z.x14+(4469461196*z.x15+((-7527132376)*z.x17+(3602383924*z.x18+((-20068438692)*z.x19+((-17331973618)*z.x4+((-15458453836)*z.x5+(14519226340*z.x6))))))))))))))))<=0
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (2:ℚ)*h
+theorem kvZ (z:Site74) (pay:_P1 .f 16 z):xP6 z:=by
+ have h:=pay ⟨100000000,100000000,-67588587,20009847,51541595,-17670018,-10595743,0,11142591,-10778540,2238529,14224279,-32749883,0,3544724,0,678091⟩ ⟨by decide,by decide,by decide,rate74_1393⟩
+ change 45451296559744+((-4477058)*z.back+((-22285182)*z.cr+(204314064*z.db+(311200356*z.dt+(143102884*z.du+(21557080*z.joint+((-1356182)*z.sr+((-20009847)*z.x10+((-21191486)*z.x14+((-67743154)*z.x15+((-103083190)*z.x17+(43345626*z.x18+((-10942508)*z.x19+((-200000000)*z.x4+((-200000000)*z.x5+(135177174*z.x6))))))))))))))))<=0
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (2:ℚ)*h
+theorem kv9 (z:Site74) (pay:_P1 .f 2048 z):Q_Y z:=by
+ have h:=pay ⟨6303629368,4733421882,-15039093880,3383300220,4147641493,-5840605311,-1327324355,0,1289531002,3312955932,0,2960,-2927359912,2120,191274374,0,72727795⟩ ⟨by decide,by decide,by decide,(Kav (P:=2048) (by decide))⟩
+ change 0xfda4bb0886000+((-2579062004)*z.cr+(24483132576*z.db+(35764389288*z.dt+(15061883426*z.du+((-6625911864)*z.joint+((-145455590)*z.sr+((-3383300220)*z.x10+((-2654648710)*z.x14+(3385927636*z.x15+((-8295282986)*z.x17+(4254682147*z.x18+((-19321820405)*z.x19+((-12607258736)*z.x4+((-9466843764)*z.x5+(30078187760*z.x6)))))))))))))))<=0
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (2:ℚ)*h
+theorem kvr (z:Site74) (pay:_P1 .f 2048 z):Q_Z z:=by
+ have h:=pay ⟨38232596897,40000003000,-39999997000,2093377763,29229907099,-31323284462,2093377563,0,12000000000,120,1131735298,1694568883,-21502191878,40000000010,1461993951,0,521807209⟩ ⟨by decide,by decide,by decide,(KbN (P:=2048) (by decide))⟩
+ change 0x48532252cdf000+((-2263470596)*z.back+((-24000000000)*z.cr+(62646570124*z.db+(181161433240*z.dt+(62646569724*z.du+((-240)*z.joint+((-1043614418)*z.sr+((-2093377763)*z.x10+(4186755126*z.x14+(4186754726*z.x15+((-58459814198)*z.x17+((-20591185695)*z.x18+((-46242137955)*z.x19+((-76465193794)*z.x4+((-80000006000)*z.x5+(79999994000*z.x6))))))))))))))))<=0
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (2:ℚ)*h
+theorem kva (z:Site74) (pay:_P1 .f 2048 z):J00 z:=by
+ have h:=pay ⟨40000003000,12558142535,-39999997000,9147287022,10852713378,-20000000000,-3410852713,0,3488372093,26976744306,0,40000000200,-7984495924,10,542635659,0,193798450⟩ ⟨by decide,by decide,by decide,(K9s (P:=2048) (by decide))⟩
+ change 0x2a75790938b000+((-6976744186)*z.cr+(65116280270*z.db+((-65116277870)*z.dt+(40000000800*z.du+((-53953488612)*z.joint+((-387596900)*z.sr+((-9147287022)*z.x10+((-6821705426)*z.x14+(18294573244*z.x15+((-21705426756)*z.x17+(11395348627*z.x18+((-69689921871)*z.x19+((-80000006000)*z.x4+((-25116285070)*z.x5+(79999994000*z.x6)))))))))))))))<=0
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (2:ℚ)*h
+theorem kw5 (z:Site74) (pay:_P1 .f 2048 z):J01 z:=by
+ have h:=pay ⟨100000000,43841,-100000000,23822381,28040843,-51819384,-10498098,21920,100000000,100000000,0,100000000,-18635235,0,1358249,95775,463783⟩ ⟨by decide,by decide,by decide,rate74_1386⟩
+ change 30554077171712+((-200000000)*z.cr+(172367406*z.db+((-157461614)*z.dt+(103726448*z.du+((-200000000)*z.joint+((-927566)*z.sr+((-23822381)*z.x10+((-20996196)*z.x14+(47557082*z.x15+((-56081686)*z.x17+(29133333*z.x18+((-180329183)*z.x19+(43840*z.x27+((-200000000)*z.x4+((-87682)*z.x5+(200000000*z.x6+((-43840)*z.x8+((-191550)*z.xr))))))))))))))))))<=0
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (2:ℚ)*h
+theorem kvj (z:Site74) (pay:_P1 .f 256 z):J02 z:=by
+ have h:=pay ⟨4233361094,8692877693,-13484026484,3083557330,3658457812,-6742014742,-1149800964,0,1175932804,9093880470,0,418109641,-2691579329,10,182922881,0,65329600⟩ ⟨by decide,by decide,by decide,(KbP (P:=256) (by decide))⟩
+ change 0xe4f82caad0200+((-2351865608)*z.cr+(21950746872*z.db+(30312935700*z.dt+(13484030284*z.du+((-18187760940)*z.joint+((-130659200)*z.sr+((-3083557330)*z.x10+((-2299601928)*z.x14+(6167113860*z.x15+((-7316915624)*z.x17+(3841380283*z.x18+((-23492523627)*z.x19+((-8466722188)*z.x4+((-17385755386)*z.x5+(26968052968*z.x6)))))))))))))))<=0
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (2:ℚ)*h
+theorem kvk (z:Site74) (pay:_P1 .f 256 z):J03 z:=by
+ have h:=pay ⟨5811179299,3000,-9467915623,3613606071,4211120463,-7824726135,-1401172256,0,1320990659,5282444377,0,50000000200,-3016563635,10,203728184,0,73388370⟩ ⟨by decide,by decide,by decide,(K6B (P:=256) (by decide))⟩
+ change 4632436138471424+((-2641981318)*z.cr+(25679009722*z.db+((-163081198250)*z.dt+(15649453068*z.du+((-10564888754)*z.joint+((-146776740)*z.sr+((-3613606071)*z.x10+((-2802344512)*z.x14+(7227211344*z.x15+((-8422240926)*z.x17+(4417735881*z.x18+((-27294399495)*z.x19+((-11622358598)*z.x4+((-6000)*z.x5+(18935831246*z.x6)))))))))))))))<=0
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (2:ℚ)*h
+theorem kvs (z:Site74) (pay:_P1 .f 256 z):J04 z:=by
+ have h:=pay ⟨100000000,58156551,-100000000,7809884,68345888,-49755537,2974408,0,21654295,-1,2609226,3928601,-49676022,0,3381673,0,1218676⟩ ⟨by decide,by decide,by decide,uDDl⟩
+ change 24485961509120+((-2609226)*z.back+((-21654295)*z.cr+(80991248*z.db+(215774638*z.dt+(76155772*z.du+(z.joint+((-1218676)*z.sr+((-3904942)*z.x10+(2974408*z.x14+((-18590351)*z.x15+((-68345888)*z.x17+(23350807*z.x18+((-54515993)*z.x19+((-100000000)*z.x4+((-58156551)*z.x5+(100000000*z.x6))))))))))))))))<=0
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination h
+theorem kvJ (z:Site74) (pay:_P1 .f 256 z):J05 z:=by
+ have h:=pay ⟨100000000,20548,-100000000,23308834,26711714,-50000000,-9690221,10274,8063004,100000000,0,100000000,-18622349,0,1290525,0,469223⟩ ⟨by decide,by decide,by decide,rate74_1232⟩
+ change 0xd8033811d00+((-8063004)*z.cr+(83019603*z.db+((-82937411)*z.dt+(50020548*z.du+((-100000000)*z.joint+((-469223)*z.sr+((-11654417)*z.x10+((-9690221)*z.x14+(23288286*z.x15+((-26711714)*z.x17+(14156285*z.x18+((-87444571)*z.x19+(10274*z.x27+((-100000000)*z.x4+((-20548)*z.x5+(100000000*z.x6+((-10274)*z.x8)))))))))))))))))<=0
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination h
+theorem kvK (z:Site74) (pay:_P1 .f 256 z):J06 z:=by
+ have h:=pay ⟨100000000,19024,-100000000,23298699,26720325,-50000000,-9295793,9512,8145754,-13802559,0,100000000,-18700616,0,1275557,0,472303⟩ ⟨by decide,by decide,by decide,rate74_1234⟩
+ change 29357015648768+((-16291508)*z.cr+(165227032*z.db+((-165074840)*z.dt+(100038048*z.du+(27605118*z.joint+((-944606)*z.sr+((-23298699)*z.x10+((-18591586)*z.x14+(46559350*z.x15+((-53440650)*z.x17+(27996409*z.x18+((-174555759)*z.x19+(19024*z.x27+((-200000000)*z.x4+((-38048)*z.x5+(200000000*z.x6+((-19024)*z.x8)))))))))))))))))<=0
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (2:ℚ)*h
+theorem kvl (z:Site74) (pay:_P1 .f 256 z):J07 z:=by
+ have h:=pay ⟨5377524355,4688302098,-4494790355,1685645624,2000109753,-1225241017,-628599599,0,642997997,120,0,200,-1471312558,10,99912358,0,35722111⟩ ⟨by decide,by decide,by decide,(kZj (P:=256) (by decide))⟩
+ change 0x7d2adc6e54c00+((-1285995994)*z.cr+(12000001200*z.db+(17486041016*z.dt+(7371510754*z.du+((-240)*z.joint+((-71444222)*z.sr+((-1685645624)*z.x10+((-1257199198)*z.x14+((-1549737472)*z.x15+((-4000219506)*z.x17+(2099912147*z.x18+((-3000656709)*z.x19+((-10755048710)*z.x4+((-9376604196)*z.x5+(8989580710*z.x6)))))))))))))))<=0
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (2:ℚ)*h
+theorem kvL (z:Site74) (pay:_P1 .f 256 z):J08 z:=by
+ have h:=pay ⟨1874115078,1745051683,-1638890146,379739633,974463391,-1354196004,-98362578,0,313928098,10,24637703,379802191,-703100030,10000,44973642,0,17440449⟩ ⟨by decide,by decide,by decide,K0H⟩
+ change 840417482150912+((-49275406)*z.back+((-627856196)*z.cr+(3664610470*z.db+(5649804958*z.dt+(2708406048*z.du+((-20)*z.joint+((-34880898)*z.sr+((-379739633)*z.x10+((-196725156)*z.x14+(759465226*z.x15+((-1948926782)*z.x17+(801452608*z.x18+((-4269309842)*z.x19+((-3748230156)*z.x4+((-3490103366)*z.x5+(3277780292*z.x6))))))))))))))))<=0
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (2:ℚ)*h
+theorem kvM (z:Site74) (pay:_P1 .f 256 z):J09 z:=by
+ have h:=pay ⟨1000003000,979067899,-939808584,216165589,551470788,-767620377,-65547698,0,142798091,692101826,13957234,45806162,-389906026,100,29000696,9368458,8193462⟩ ⟨by decide,by decide,by decide,kZP⟩
+ change 477592692453376+((-27914468)*z.back+((-285596182)*z.cr+(2098699328*z.db+(3859167040*z.dt+(1535272754*z.du+((-1384203652)*z.joint+((-16386924)*z.sr+((-216165589)*z.x10+((-131095396)*z.x14+(432299178*z.x15+((-1102941576)*z.x17+(455453624*z.x18+((-2422993556)*z.x19+((-2000006000)*z.x4+((-1958135798)*z.x5+(1879617168*z.x6+((-18736916)*z.xr)))))))))))))))))<=0
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (2:ℚ)*h
+theorem kvN (z:Site74) (pay:_P1 .f 256 z):J0a z:=by
+ have h:=pay ⟨18391577157,30000003000,-29999997000,1577786022,21806890262,-6615339716,1577778022,0,7130016196,30000005000,884600347,1828299164,-16157646671,100,1068573086,0,396112011⟩ ⟨by decide,by decide,by decide,kZN⟩
+ change 0x3650f1a0d33c00+((-1769200694)*z.back+((-14260032392)*z.cr+(46769368568*z.db+(132994845048*z.dt+(46769352568*z.du+((-60000010000)*z.joint+((-792224022)*z.sr+((-1577786022)*z.x10+(3155556044*z.x14+((-30383101092)*z.x15+((-43613780524)*z.x17+(14579868549*z.x18+(2572553111*z.x19+((-36783154314)*z.x4+((-60000006000)*z.x5+(59999994000*z.x6))))))))))))))))<=0
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (2:ℚ)*h
+theorem kvt (z:Site74) (pay:_P1 .f 256 z):J0b z:=by
+ have h:=pay ⟨40000003000,12558142535,-39999997000,9147287022,10852713378,-20000000000,-3410852713,0,3488372093,26976744306,0,40000000200,-7984495924,10,542635659,0,193798450⟩ ⟨by decide,by decide,by decide,(K9s (P:=256) (by decide))⟩
+ change 0x2a73b439bd1600+((-6976744186)*z.cr+(65116280270*z.db+((-65116277870)*z.dt+(40000000800*z.du+((-53953488612)*z.joint+((-387596900)*z.sr+((-9147287022)*z.x10+((-6821705426)*z.x14+(18294573244*z.x15+((-21705426756)*z.x17+(11395348627*z.x18+((-69689921871)*z.x19+((-80000006000)*z.x4+((-25116285070)*z.x5+(79999994000*z.x6)))))))))))))))<=0
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (2:ℚ)*h
+theorem kvu (z:Site74) (pay:_P1 .f 256 z):J0c z:=by
+ have h:=pay ⟨1157167750,948365992,-1139038592,268940348,679425483,-699341690,-284528530,-124512051,94860364,378838858,0,5000000000,-240733175,33044278,24924383,0,4701189⟩ ⟨by decide,by decide,by decide,(K6A (P:=256) (by decide))⟩
+ change 550789578866176+((-189720728)*z.cr+(3003669418*z.db+((-15914790974)*z.dt+(1647707560*z.du+((-757677716)*z.joint+((-9402378)*z.sr+((-268940348)*z.x10+((-569057060)*z.x14+(39832414*z.x15+((-1358850966)*z.x17+(492217427*z.x18+((-1930733221)*z.x19+((-249024102)*z.x27+((-2314335500)*z.x4+((-1896731984)*z.x5+(2278077184*z.x6+(249024102*z.x8)))))))))))))))))<=0
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (2:ℚ)*h
+theorem kvO (z:Site74) (pay:_P1 .f 256 z):J0d z:=by
+ have h:=pay ⟨100000000,86066132,-99668431,6087851,93983347,-100000000,6052252,0,29248648,100000000,3861298,5681413,-67985479,0,4789565,0,1663173⟩ ⟨by decide,by decide,by decide,rate74_1183⟩
+ change 64944147692032+((-7722596)*z.back+((-58497296)*z.cr+(200213594*z.db+(577630338*z.dt+(200142396*z.du+((-200000000)*z.joint+((-3326346)*z.sr+((-6087851)*z.x10+(12104504*z.x14+(12033306*z.x15+((-187966694)*z.x17+(61933227*z.x18+((-273966533)*z.x19+((-200000000)*z.x4+((-172132264)*z.x5+(199336862*z.x6))))))))))))))))<=0
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (2:ℚ)*h
+theorem kw9 (z:Site74) (pay:_P1 .f 256 z):J0e z:=by
+ have h:=pay ⟨100000000,63326051,-100000000,23034604,26969012,-50000000,-8698173,1808,100000000,87569545,0,100000000,-19866843,0,1332378,0,488193⟩ ⟨by decide,by decide,by decide,rate74_1227⟩
+ change 0xd9f05149a00+((-100000000)*z.cr+(81736393*z.db+((-81721929)*z.dt+(50003616*z.du+((-87569545)*z.joint+((-488193)*z.sr+((-11517302)*z.x10+((-8698173)*z.x14+(23030988*z.x15+((-26969012)*z.x17+(14282508*z.x18+((-87313496)*z.x19+(1808*z.x27+((-100000000)*z.x4+((-63326051)*z.x5+(100000000*z.x6+((-1808)*z.x8)))))))))))))))))<=0
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination h
+theorem kwa (z:Site74) (pay:_P1 .f 256 z):J0f z:=by
+ have h:=pay ⟨100000000,63329366,-100000000,23036652,26969568,-50000000,-8816008,3110,8611320,81118162,0,100000000,-19713692,0,1334524,0,485407⟩ ⟨by decide,by decide,by decide,rate74_1228⟩
+ change 0xd9ab57cfc00+((-8611320)*z.cr+(81858880*z.db+((-81834000)*z.dt+(50006220*z.du+((-81118162)*z.joint+((-485407)*z.sr+((-11518326)*z.x10+((-8816008)*z.x14+(23030432*z.x15+((-26969568)*z.x17+(14264850*z.x18+((-87295282)*z.x19+(3110*z.x27+((-100000000)*z.x4+((-63329366)*z.x5+(100000000*z.x6+((-3110)*z.x8)))))))))))))))))<=0
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination h
+theorem kwb (z:Site74) (pay:_P1 .f 256 z):J0g z:=by
+ have h:=pay ⟨100000000,17689,-100000000,23305573,26712115,-50000000,-9559994,8844,100000000,100000000,0,100000000,-18791433,0,1288387,0,472285⟩ ⟨by decide,by decide,by decide,rate74_1233⟩
+ change 29729285572096+((-200000000)*z.cr+(165766510*z.db+((-165625006)*z.dt+(100035376*z.du+((-200000000)*z.joint+((-944570)*z.sr+((-23305573)*z.x10+((-19119988)*z.x14+(46575770*z.x15+((-53424230)*z.x17+(28351427*z.x18+((-174927197)*z.x19+(17688*z.x27+((-200000000)*z.x4+((-35378)*z.x5+(200000000*z.x6+((-17688)*z.x8)))))))))))))))))<=0
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (2:ℚ)*h
+theorem kvm (z:Site74) (pay:_P1 .f 32 z):J0h z:=by
+ have h:=pay ⟨10000450,350,-9438278,3809261,3991601,-7800262,-1722341,0,1071348,10200682,0,5000000000,-2760486,20,243760,0,59517⟩ ⟨by decide,by decide,by decide,K4Z⟩
+ change 4700600404992+((-2142696)*z.cr+(26664928*z.db+((-19964258032)*z.dt+(15601724*z.du+((-20401364)*z.joint+((-119034)*z.sr+((-3809261)*z.x10+((-3444682)*z.x14+(7617322*z.x15+((-7983202)*z.x17+(4482807*z.x18+((-27700653)*z.x19+((-20000900)*z.x4+((-700)*z.x5+(18876556*z.x6)))))))))))))))<=0
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (2:ℚ)*h
+theorem kvc (z:Site74) (pay:_P1 .f 32 z):xEs z:=by
+ have h:=pay ⟨12044541781,7950727979,-23277198969,5035204393,6675265067,-7004502759,-2195712229,0,1790188599,3171521661,0,746595080,-4438470620,2120,363706269,0,99454923⟩ ⟨by decide,by decide,by decide,K1B⟩
+ change 6956468192274240+((-3580377198)*z.cr+(37882772164*z.db+(52814603196*z.dt+(23420938920*z.du+((-6343043322)*z.joint+((-198909846)*z.sr+((-5035204393)*z.x10+((-4391424458)*z.x14+(658475384*z.x15+((-13350530134)*z.x17+(6634180729*z.x18+((-21301661631)*z.x19+((-24089083562)*z.x4+((-15901455958)*z.x5+(46554397938*z.x6)))))))))))))))<=0
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (2:ℚ)*h
+theorem kvd (z:Site74) (pay:_P1 .f 32 z):xEt z:=by
+ have h:=pay ⟨7936,7936,-22912,5516,5940,-11456,-2420,0,818,0,0,1760,-3838,0,358,272,53⟩ ⟨by decide,by decide,by decide,Kf6⟩
+ change 3281005760+((-818)*z.cr+(19392*z.db+(22912*z.dt+(11456*z.du+((-53)*z.sr+((-2758)*z.x10+((-2420)*z.x14+(5516*z.x15+((-5940)*z.x17+(3129*z.x18+((-20101)*z.x19+((-7936)*z.x4+((-7936)*z.x5+(22912*z.x6+((-272)*z.xr)))))))))))))))<=0
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination h
+theorem kvv (z:Site74) (pay:_P1 .f 32 z):J0i z:=by
+ have h:=pay ⟨11601606892,799835369,-10142051567,2499618374,2571409309,6642918915,-1117701023,785945816,682660580,120,0,200,-1919878594,10,195527790,0,37925588⟩ ⟨by decide,by decide,by decide,Kfa⟩
+ change 0xb50df7ff11b80+((-1365321160)*z.cr+(17376694160*z.db+(23191526504*z.dt+(10142055366*z.du+((-240)*z.joint+((-75851176)*z.sr+((-2499618374)*z.x10+((-2235402046)*z.x14+((-18428656448)*z.x15+((-5142818618)*z.x17+(3037579607*z.x18+(28676914671*z.x19+(1571891632*z.x27+((-23203213784)*z.x4+((-1599670738)*z.x5+(20284103134*z.x6+((-1571891632)*z.x8)))))))))))))))))<=0
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (2:ℚ)*h
+theorem kvw (z:Site74) (pay:_P1 .f 32 z):xEu z:=by
+ have h:=pay ⟨100000000,89428730,-100000000,23467744,58101525,-81544792,-6343895,0,17365638,87748908,1824804,7540388,-42738572,0,3310365,144621,981014⟩ ⟨by decide,by decide,by decide,rate74_1410⟩
+ change 51466908780352+((-3649608)*z.back+((-34731276)*z.cr+(222761816*z.db+(399630784*z.dt+(163138538*z.du+((-175497816)*z.joint+((-1962028)*z.sr+((-23467744)*z.x10+((-12687790)*z.x14+(46886534*z.x15+((-116203050)*z.x17+(49082467*z.x18+((-259058585)*z.x19+((-200000000)*z.x4+((-178857460)*z.x5+(200000000*z.x6+((-289242)*z.xr)))))))))))))))))<=0
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (2:ℚ)*h
+theorem kvx (z:Site74) (pay:_P1 .f 32 z):xEv z:=by
+ have h:=pay ⟨92941101,74781434,-85491636,19677360,49928551,-69570981,-5783235,0,15082760,100000000,1590995,4092840,-36660579,0,2880661,0,855396⟩ ⟨by decide,by decide,by decide,rate74_1411⟩
+ change 22252874535584+((-1590995)*z.back+((-15082760)*z.cr+(95066506*z.db+(175171458*z.dt+(69605911*z.du+((-100000000)*z.joint+((-855396)*z.sr+((-9838680)*z.x10+((-5783235)*z.x14+(19642430*z.x15+((-49928551)*z.x17+(21221907*z.x18+((-110435318)*z.x19+((-92941101)*z.x4+((-74781434)*z.x5+(85491636*z.x6))))))))))))))))<=0
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination h
+theorem kvy (z:Site74) (pay:_P1 .f 32 z):xEw z:=by
+ have h:=pay ⟨100000000,61880,-97341119,26052797,24350405,-49103720,-14069116,1109490,4919391,100000000,0,100000000,-14909038,0,1618443,61638,336892⟩ ⟨by decide,by decide,by decide,rate74_1052⟩
+ change 30385900389056+((-9838782)*z.cr+(181050230*z.db+((-177824614)*z.dt+(100806404*z.du+((-200000000)*z.joint+((-673784)*z.sr+((-26052797)*z.x10+((-28138232)*z.x14+(49506630*z.x15+((-48700810)*z.x17+(28978154*z.x18+((-176692224)*z.x19+(2218980*z.x27+((-200000000)*z.x4+((-123760)*z.x5+(194682238*z.x6+((-2218980)*z.x8+((-123276)*z.xr))))))))))))))))))<=0
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (2:ℚ)*h
+theorem kvP (z:Site74) (pay:_P1 .f 32 z):J0j z:=by
+ have h:=pay ⟨5364728585,4681786279,-4504698101,1631768072,2054794349,-1247173705,-681693506,81080829,638515140,5000,0,6000,-1418915692,100,88682448,0,35473063⟩ ⟨by decide,by decide,by decide,Kfb⟩
+ change 0x3e9a6ae95fa00+((-638515140)*z.cr+(6000023999*z.db+(8746213685*z.dt+(3686562421*z.du+((-5000)*z.joint+((-35473063)*z.sr+((-815884036)*z.x10+((-681693506)*z.x14+((-807620644)*z.x15+((-2054794349)*z.x17+(1050304549*z.x18+((-1489857610)*z.x19+(81080829*z.x27+((-5364728585)*z.x4+((-4681786279)*z.x5+(4504698101*z.x6+((-81080829)*z.x8)))))))))))))))))<=0
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination h
+theorem kvQ (z:Site74) (pay:_P1 .f 32 z):J0k z:=by
+ have h:=pay ⟨32402856,16200099,-25212982,5805843,6801247,-12606491,-2361413,1178919,1786060,27570969,0,5000000000,-5210257,20,558406,0,99223⟩ ⟨by decide,by decide,by decide,kVf⟩
+ change 7939507179904+((-3572120)*z.cr+(41548692*z.db+((-19940691972)*z.dt+(25214180*z.du+((-55141938)*z.joint+((-198446)*z.sr+((-5805843)*z.x10+((-4722826)*z.x14+(11610488*z.x15+((-13602494)*z.x17+(7571650*z.x18+((-44395120)*z.x19+(2357838*z.x27+((-64805712)*z.x4+((-32400198)*z.x5+(50425964*z.x6+((-2357838)*z.x8)))))))))))))))))<=0
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (2:ℚ)*h
+theorem kvR (z:Site74) (pay:_P1 .f 32 z):xEx z:=by
+ have h:=pay ⟨18540540,17517523,-16452444,4584629,9010005,-13594034,-1700649,0,2473057,50,247329,2894909,-6022633,0,384569,94624,140018⟩ ⟨by decide,by decide,by decide,KbT⟩
+ change 8098472758848+((-494658)*z.back+((-4946114)*z.cr+(39759824*z.db+(57417612*z.dt+(27189268*z.du+((-100)*z.joint+((-280036)*z.sr+((-4584629)*z.x10+((-3401298)*z.x14+(9168058*z.x15+((-18020010)*z.x17+(7723282*z.x18+((-44079408)*z.x19+((-37081080)*z.x4+((-35035046)*z.x5+(32904888*z.x6+((-189248)*z.xr)))))))))))))))))<=0
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (2:ℚ)*h
+theorem kvz (z:Site74) (pay:_P1 .f 32 z):xEy z:=by
+ have h:=pay ⟨1058394806,690672626,-864746004,139702363,580286906,-243166492,-264625114,-143172484,32878831,0,0,5000000000,-128742713,52025431,18486171,0,1826602⟩ ⟨by decide,by decide,by decide,Kfl⟩
+ change 412477245679296+((-65757662)*z.cr+(2248633492*z.db+((-17061409276)*z.dt+(1153633570*z.du+((-3653204)*z.sr+((-139702363)*z.x10+((-529250228)*z.x14+((-674240828)*z.x15+((-1160573812)*z.x17+(341342396*z.x18+((-153434552)*z.x19+((-286344968)*z.x27+((-2116789612)*z.x4+((-1381345252)*z.x5+(1729492008*z.x6+(286344968*z.x8))))))))))))))))<=0
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (2:ℚ)*h
+theorem kvh (z:Site74) (pay:_P1 .f 512 z):J0l z:=by
+ have h:=pay ⟨6303629368,4733421882,-15039093880,3383300220,4147641493,-5840605311,-1327324355,0,1289531002,3312955932,0,2960,-2927359912,2120,191274374,0,72727795⟩ ⟨by decide,by decide,by decide,(Kav (P:=512) (by decide))⟩
+ change 0xfd9c2e1261800+((-2579062004)*z.cr+(24483132576*z.db+(35764389288*z.dt+(15061883426*z.du+((-6625911864)*z.joint+((-145455590)*z.sr+((-3383300220)*z.x10+((-2654648710)*z.x14+(3385927636*z.x15+((-8295282986)*z.x17+(4254682147*z.x18+((-19321820405)*z.x19+((-12607258736)*z.x4+((-9466843764)*z.x5+(30078187760*z.x6)))))))))))))))<=0
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (2:ℚ)*h
+theorem kvA (z:Site74) (pay:_P1 .f 512 z):J0m z:=by
+ have h:=pay ⟨319518695,263774152,-361793545,71718665,225238262,-296940927,-11998662,0,71959204,593886855,6019011,9007522,-166015759,70076254,11522438,0,3997734⟩ ⟨by decide,by decide,by decide,Kf8⟩
+ change 0xa9c74c961800+((-12038022)*z.back+((-143918408)*z.cr+(761348508*z.db+(1578276820*z.dt+(593913854*z.du+((-1187773710)*z.joint+((-7995468)*z.sr+((-71718665)*z.x10+((-23997324)*z.x14+(143405330*z.x15+((-450476524)*z.x17+(107938167*z.x18+((-845225351)*z.x19+((-639037390)*z.x4+((-527548304)*z.x5+(723587090*z.x6))))))))))))))))<=0
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (2:ℚ)*h
+theorem kvS (z:Site74) (pay:_P1 .f 512 z):J0n z:=by
+ have h:=pay ⟨100000000,17978,-100000000,23039903,26978075,-33158531,-9229751,0,8238161,-16859446,0,100000000,-18999439,0,1317293,0,475654⟩ ⟨by decide,by decide,by decide,uDEM⟩
+ change 29601800041472+((-16476322)*z.cr+(164575264*z.db+((-164431440)*z.dt+(100035956*z.du+(33718892*z.joint+((-951308)*z.sr+((-23039903)*z.x10+((-18459502)*z.x14+(12360912*z.x15+((-53956150)*z.x17+(28229190*z.x18+((-106907164)*z.x19+((-200000000)*z.x4+((-35956)*z.x5+(200000000*z.x6)))))))))))))))<=0
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (2:ℚ)*h
+theorem kvB (z:Site74) (pay:_P1 .f 512 z):J0o z:=by
+ have h:=pay ⟨5377524355,4688302098,-4494790355,1685645624,2000109753,-1225241017,-628599599,0,642997997,120,0,200,-1471312558,10,99912358,0,35722111⟩ ⟨by decide,by decide,by decide,(kZj (P:=512) (by decide))⟩
+ change 0x7d2b9affa9800+((-1285995994)*z.cr+(12000001200*z.db+(17486041016*z.dt+(7371510754*z.du+((-240)*z.joint+((-71444222)*z.sr+((-1685645624)*z.x10+((-1257199198)*z.x14+((-1549737472)*z.x15+((-4000219506)*z.x17+(2099912147*z.x18+((-3000656709)*z.x19+((-10755048710)*z.x4+((-9376604196)*z.x5+(8989580710*z.x6)))))))))))))))<=0
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (2:ℚ)*h
+theorem kvT (z:Site74) (pay:_P1 .f 512 z):J0p z:=by
+ have h:=pay ⟨96821898,100000000,-100000000,9894063,71550523,-81438261,2684769,0,22797583,-6324,2560360,100000000,-52494295,0,3624581,0,1269694⟩ ⟨by decide,by decide,by decide,uDEK⟩
+ change 52232785105920+((-5120720)*z.back+((-45595166)*z.cr+(177307760*z.db+(74248928*z.dt+(162889172*z.du+(12648*z.joint+((-2539388)*z.sr+((-9894063)*z.x10+(5369538*z.x14+(19775476*z.x15+((-143101046)*z.x17+(49809526*z.x18+((-232461524)*z.x19+((-193643796)*z.x4+((-200000000)*z.x5+(200000000*z.x6))))))))))))))))<=0
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (2:ℚ)*h
+theorem kvU (z:Site74) (pay:_P1 .f 512 z):xP7 z:=by
+ have h:=pay ⟨40000003000,12558142535,-39999997000,9147287022,10852713378,-20000000000,-3410852713,0,3488372093,26976744306,0,40000000200,-7984495924,10,542635659,0,193798450⟩ ⟨by decide,by decide,by decide,(K9s (P:=512) (by decide))⟩
+ change 0x2a73f4e9aa2c00+((-6976744186)*z.cr+(65116280270*z.db+((-65116277870)*z.dt+(40000000800*z.du+((-53953488612)*z.joint+((-387596900)*z.sr+((-9147287022)*z.x10+((-6821705426)*z.x14+(18294573244*z.x15+((-21705426756)*z.x17+(11395348627*z.x18+((-69689921871)*z.x19+((-80000006000)*z.x4+((-25116285070)*z.x5+(79999994000*z.x6)))))))))))))))<=0
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination (2:ℚ)*h
+theorem kvV (z:Site74) (pay:_P1 .f 512 z):xP8 z:=by
  have h:=pay ⟨100000000,65881604,-100000000,22938550,27066502,-49898953,-8646401,0,8540733,-106100,0,100000000,-19726262,0,1372475,472,479551⟩ ⟨by decide,by decide,by decide,uDEN⟩
- change 29752298892288+((-17081466)*z.cr+(163180006*z.db+((-163139590)*z.dt+(100010104*z.du+(212200*z.joint+((-959102)*z.sr+((-22938550)*z.x10+((-17292802)*z.x14+(45664902*z.x15+((-54133004)*z.x17+(28372663*z.x18+((-173835471)*z.x19+((-200000000)*z.x4+((-131763208)*z.x5+(200000000*z.x6+((-944)*z.xr))))))))))))))))≤0
+ change 29752298892288+((-17081466)*z.cr+(163180006*z.db+((-163139590)*z.dt+(100010104*z.du+(212200*z.joint+((-959102)*z.sr+((-22938550)*z.x10+((-17292802)*z.x14+(45664902*z.x15+((-54133004)*z.x17+(28372663*z.x18+((-173835471)*z.x19+((-200000000)*z.x4+((-131763208)*z.x5+(200000000*z.x6+((-944)*z.xr))))))))))))))))<=0
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)*h
-theorem uCJN (z:Site74) (pay:∀ (d:Line53),ub6 .a 1024 d → 0≤d.total 1024 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr) (ha:z.x20=z.x8-z.x27):F517 z:=by
- have h:=pay ⟨100000000,62845866,-100000000,25100427,25031281,-50114146,-5082327,13319159,14995857,-100000000,0,100000000,-23296430,7378581,1321769,0,1222960⟩ ⟨by decide,by decide,by decide,uDEs⟩
- change 29759990482944+((-29991714)*z.cr+(160628924*z.db+((-159575260)*z.dt+(100263416*z.du+(200000000*z.joint+((-2445920)*z.sr+((-25100427)*z.x10+((-10164654)*z.x14+(50165730*z.x15+((-50062562)*z.x17+(21000176*z.x18+((-171394198)*z.x19+((-26638318)*z.x20+((-200000000)*z.x4+((-125691732)*z.x5+(200000000*z.x6))))))))))))))))≤0
- rw[ha]
+theorem kvW (z:Site74) (pay:_P1 .f 512 z):xP9 z:=by
+ have h:=pay ⟨100000000,63326206,-100000000,22916930,27086826,-49924888,-8718654,0,100000000,99928643,0,100000000,-19808220,0,1404172,0,476807⟩ ⟨by decide,by decide,by decide,rate74_1297⟩
+ change 0xd9a73aa1800+((-100000000)*z.cr+(81639340*z.db+((-81624316)*z.dt+(50003756*z.du+((-99928643)*z.joint+((-476807)*z.sr+((-11458465)*z.x10+((-8718654)*z.x14+(22838062*z.x15+((-27086826)*z.x17+(14263437*z.x18+((-87026387)*z.x19+((-100000000)*z.x4+((-63326206)*z.x5+(100000000*z.x6)))))))))))))))<=0
+ norm_num [Line53.total,Line53.offset] at h
+ linear_combination h
+theorem kvC (z:Site74) (pay:_P1 .f 64 z):xPa z:=by
+ have h:=pay ⟨8186985563,5639395749,-15499543981,3424335887,4325441463,-5608355842,-1454629231,0,1277209468,3028553444,0,279847852,-2944849275,2120,197324002,0,73195494⟩ ⟨by decide,by decide,by decide,K1D⟩
+ change 4613212831379712+((-2554418936)*z.cr+(25257484936*z.db+(35621342456*z.dt+(15499554700*z.du+((-6057106888)*z.joint+((-146390988)*z.sr+((-3424335887)*z.x10+((-2909258462)*z.x14+(2565828758*z.x15+((-8650882926)*z.x17+(4399476386*z.x18+((-18182016828)*z.x19+((-16373971126)*z.x4+((-11278791498)*z.x5+(30999087962*z.x6)))))))))))))))<=0
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)*h
-theorem uAwg (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .psi 1024 d C → 0≤d.total 1024 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix):F518 z:=by
- have h:=pay ⟨100000000,63750519,-100000000,21943175,28057232,-50000000,-13564067,0,14795354,0,0,100000000,-14818082,100000000,1419101,117,1016110⟩ (0) ⟨by decide,by decide,by decide,uDEX⟩
- change 29763746588672+((-29590708)*z.cr+(171015298*z.db+((-171012042)*z.dt+(100000814*z.du+((-2032220)*z.sr+((-21943175)*z.x10+((-27128134)*z.x14+(43885536*z.x15+((-56114464)*z.x17+((-71617851)*z.x18+((-72267685)*z.x19+((-200000000)*z.x4+((-127501038)*z.x5+(200000000*z.x6+((-234)*z.xr)))))))))))))))≤0
+theorem kwc (z:Site74) (pay:_P1 .f 64 z):J0q z:=by
+ have h:=pay ⟨100000000,100000000,100000000,66201672,79286754,43780289,-32090191,50000000,21863487,100000000,0,-100000000,-51753217,0,3822412,6372,1315294⟩ ⟨by decide,by decide,by decide,rate74_1423⟩
+ change 43958337327872+((-21863487)*z.cr+(243780289*z.db+(538173415*z.dt+(145488426*z.du+((-100000000)*z.joint+((-1315294)*z.sr+((-33100836)*z.x10+((-32090191)*z.x14+((-123067043)*z.x15+((-79286754)*z.x17+(41921704*z.x18+(124925628*z.x19+(50000000*z.x27+((-100000000)*z.x4+((-100000000)*z.x5+((-100000000)*z.x6+((-50000000)*z.x8+((-6372)*z.xr))))))))))))))))))<=0
  norm_num [Line53.total,Line53.offset] at h
- linear_combination (2:ℚ)*h
-theorem uCJO (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .skip 512 d C → 0≤d.total 512 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix) (ha:z.x20=z.x8-z.x27):F519 z:=by
- have h:=pay ⟨100000000,65498458,-100000000,22425252,27582607,-50000000,-17979715,3930,3298159,19420886,0,100000000,-10413234,0,54464,1425748,665430⟩ (0) ⟨by decide,by decide,by decide,uBDB⟩
- change 29772220661760+((-6596318)*z.cr+(180825652*z.db+((-180762780)*z.dt+(100015718*z.du+((-38841772)*z.joint+((-1330860)*z.sr+((-22425252)*z.x10+((-35959430)*z.x14+(44834786*z.x15+((-55165214)*z.x17+(28392949*z.x18+((-173227735)*z.x19+((-7860)*z.x20+((-200000000)*z.x4+((-130996916)*z.x5+(200000000*z.x6+((-2851496)*z.xr)))))))))))))))))≤0
- rw[ha]
- norm_num [Line53.total,Line53.offset] at h
- linear_combination (2:ℚ)*h
-theorem uCJP (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .skip 512 d C → 0≤d.total 512 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix):F520 z:=by
- have h:=pay ⟨100000000,65498458,-100000000,22425252,27582607,-50000000,-17979715,3930,3298159,19420886,0,100000000,-10413234,0,54464,1425748,665430⟩ (0) ⟨by decide,by decide,by decide,uBDB⟩
- change 29772220661760+((-6596318)*z.cr+(180825652*z.db+((-180762780)*z.dt+(100015718*z.du+((-38841772)*z.joint+((-1330860)*z.sr+((-22425252)*z.x10+((-35959430)*z.x14+(44834786*z.x15+((-55165214)*z.x17+(28392949*z.x18+((-173227735)*z.x19+(7860*z.x27+((-200000000)*z.x4+((-130996916)*z.x5+(200000000*z.x6+((-7860)*z.x8+((-2851496)*z.xr))))))))))))))))))≤0
- norm_num [Line53.total,Line53.offset] at h
- linear_combination (2:ℚ)*h
-theorem uCJQ (z:Site74) (pay:∀ (d:Line53),ub6 .even 1024 d → 0≤d.total 1024 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr) (ha:z.x20=z.x8-z.x27):F521 z:=by
- have h:=pay ⟨67428004,33657206,-100000000,29218047,20916213,-49865740,-28527495,3872771,6979288,-7015,0,100000000,134260,0,0,0,0⟩ ⟨by decide,by decide,by decide,⟨by decide,by decide,uBDH⟩⟩
- change 29772464783360+((-13958576)*z.cr+(215759604*z.db+((-214685524)*z.dt+(100268520*z.du+(14030*z.joint+((-29218047)*z.x10+((-57054990)*z.x14+(57899054*z.x15+((-41832426)*z.x17+(28393235*z.x18+((-186023769)*z.x19+((-7745542)*z.x20+((-134856008)*z.x4+((-67314412)*z.x5+(200000000*z.x6)))))))))))))))≤0
- rw[ha]
- norm_num [Line53.total,Line53.offset] at h
- linear_combination (2:ℚ)*h
-theorem uAwh (z:Site74) (pay:∀ (d:Line53),ub6 .even 1024 d → 0≤d.total 1024 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F522 z:=by
- have h:=pay ⟨67428004,33657206,-100000000,29218047,20916213,-49865740,-28527495,3872771,6979288,-7015,0,100000000,134260,0,0,0,0⟩ ⟨by decide,by decide,by decide,⟨by decide,by decide,uBDH⟩⟩
- change 29772464783360+((-13958576)*z.cr+(215759604*z.db+((-214685524)*z.dt+(100268520*z.du+(14030*z.joint+((-29218047)*z.x10+((-57054990)*z.x14+(57899054*z.x15+((-41832426)*z.x17+(28393235*z.x18+((-186023769)*z.x19+(7745542*z.x27+((-134856008)*z.x4+((-67314412)*z.x5+(200000000*z.x6+((-7745542)*z.x8))))))))))))))))≤0
- norm_num [Line53.total,Line53.offset] at h
- linear_combination (2:ℚ)*h
-theorem uCJR (z:Site74) (pay:∀ (d:Line53),ub6 .p 1024 d → 0≤d.total 1024 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F523 z:=by
- have h:=pay ⟨100000000,63751234,-100000000,24613369,25387599,-50000000,-16088966,0,28804465,0,0,100000000,-12313745,100000000,508238,995872,1216497⟩ ⟨by decide,by decide,by decide,uDEk⟩
- change 29783441960960+((-57608930)*z.cr+(181406606*z.db+((-181398862)*z.dt+(100001936*z.du+((-2432994)*z.sr+((-24613369)*z.x10+((-32177932)*z.x14+(49224802*z.x15+((-50775198)*z.x17+((-71597289)*z.x18+((-77627513)*z.x19+((-200000000)*z.x4+((-127502468)*z.x5+(200000000*z.x6+((-1991744)*z.xr)))))))))))))))≤0
- norm_num [Line53.total,Line53.offset] at h
- linear_combination (2:ℚ)*h
-theorem uAfl (z:Site74) (pay:∀ (d:Line53),ub6 .p 1024 d → 0≤d.total 1024 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F524 z:=by
- have h:=pay ⟨100000000,65489244,-100000000,24606267,25393827,-50000000,-16086349,0,2365539,0,0,100000000,-12318642,91999083,507621,997306,1216133⟩ ⟨by decide,by decide,by decide,uDEc⟩
- change 29785831450624+((-4731078)*z.cr+(181385420*z.db+((-181384668)*z.dt+(100000188*z.du+((-2432266)*z.sr+((-24606267)*z.x10+((-32172698)*z.x14+(49212346*z.x15+((-50787654)*z.x17+((-63594092)*z.x18+((-85618254)*z.x19+((-200000000)*z.x4+((-130978488)*z.x5+(200000000*z.x6+((-1994612)*z.xr)))))))))))))))≤0
- norm_num [Line53.total,Line53.offset] at h
- linear_combination (2:ℚ)*h
-theorem uCJS (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .aux 32 d C → 0≤d.total 32 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix):F525 z:=by
- have h:=pay ⟨60650596,119083,-100000000,27135504,24189864,-15896280,-9784265,0,5656232,0,378293,469845,-18628993,4337095,1792663,189146,391130⟩ (609677) ⟨by decide,by decide,by decide,uDEm⟩
- change 29793575151040+((-756586)*z.back+((-11312464)*z.cr+(176490274*z.db+(232233290*z.dt+(102650736*z.du+((-1219354)*z.mix+((-782260)*z.sr+((-27135504)*z.x10+((-19568530)*z.x14+((-16587168)*z.x15+((-48379728)*z.x17+(24076163*z.x18+((-39281555)*z.x19+((-121301192)*z.x4+((-238166)*z.x5+(200000000*z.x6+((-378292)*z.xr)))))))))))))))))≤0
- norm_num [Line53.total,Line53.offset] at h
- linear_combination (2:ℚ)*h
-theorem uAwi (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .skip 1024 d C → 0≤d.total 1024 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix):F526 z:=by
- have h:=pay ⟨100000000,65489195,-100000000,22356241,27643812,-50000000,-18099079,0,40305178,0,0,100000000,-10322122,172,70,1501567,646402⟩ (0) ⟨by decide,by decide,by decide,uDEe⟩
- change 29801789403136+((-80610356)*z.cr+(180910746*z.db+((-180910322)*z.dt+(100000106*z.du+((-1292804)*z.sr+((-22356241)*z.x10+((-36198158)*z.x14+(44712376*z.x15+((-55287624)*z.x17+(28421029*z.x18+((-173133405)*z.x19+((-200000000)*z.x4+((-130978390)*z.x5+(200000000*z.x6+((-3003134)*z.xr)))))))))))))))≤0
- norm_num [Line53.total,Line53.offset] at h
- linear_combination (2:ℚ)*h
-theorem uAwj (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .skip 32 d C → 0≤d.total 32 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix):F527 z:=by
- have h:=pay ⟨55001172,139126,-100000000,20982335,30324678,-19138103,-19932943,4403593,3107739,0,396897,-8240975,-8493674,132200,129189,462449,871301⟩ (0) ⟨by decide,by decide,by decide,uDCp⟩
- change 29807476615488+((-793794)*z.back+((-6215478)*z.cr+(184444582*z.db+(258975422*z.dt+(102614026*z.du+((-1742602)*z.sr+((-20982335)*z.x10+((-39865886)*z.x14+((-22373150)*z.x15+((-60649356)*z.x17+(28294417*z.x18+((-44197473)*z.x19+(8807186*z.x27+((-110002344)*z.x4+((-278252)*z.x5+(200000000*z.x6+((-8807186)*z.x8+((-924898)*z.xr))))))))))))))))))≤0
- norm_num [Line53.total,Line53.offset] at h
- linear_combination (2:ℚ)*h
-theorem uAwk (z:Site74) (pay:∀ (d:Line53),ub6 .p 512 d → 0≤d.total 512 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F528 z:=by
- have h:=pay ⟨100000000,65631913,-100000000,24724354,25392410,-50102753,-15858627,0,2172001,0,0,100000000,-12574688,17064054,582264,935951,1240394⟩ ⟨by decide,by decide,by decide,uDER⟩
- change 29815087947776+((-4344002)*z.cr+(181399490*z.db+((-180465378)*z.dt+(100233528*z.du+((-2480788)*z.sr+((-24724354)*z.x10+((-31717254)*z.x14+(49420686*z.x15+((-50784820)*z.x17+(11369261*z.x18+((-160995453)*z.x19+((-200000000)*z.x4+((-131263826)*z.x5+(200000000*z.x6+((-1871902)*z.xr)))))))))))))))≤0
- norm_num [Line53.total,Line53.offset] at h
- linear_combination (2:ℚ)*h
-theorem uCJT (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .psi 1024 d C → 0≤d.total 1024 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix) (ha:z.x20=z.x8-z.x27):F529 z:=by
- have h:=pay ⟨100000000,64636869,-100000000,21998743,28005033,-50000000,-13674031,11898417,100000000,100000000,0,100000000,-14763228,0,1412294,1295,1012025⟩ (5988) ⟨by decide,by decide,by decide,uDEd⟩
- change 29821519671296+((-200000000)*z.cr+(171353100*z.db+((-171322892)*z.dt+(100007552*z.du+((-200000000)*z.joint+((-11976)*z.mix+((-2024050)*z.sr+((-21998743)*z.x10+((-27348062)*z.x14+(43989934*z.x15+((-56010066)*z.x17+(28437259*z.x18+((-172427193)*z.x19+((-23796834)*z.x20+((-200000000)*z.x4+((-129273738)*z.x5+(200000000*z.x6+((-2590)*z.xr))))))))))))))))))≤0
- rw[ha]
- norm_num [Line53.total,Line53.offset] at h
- linear_combination (2:ℚ)*h
-theorem uCJU (z:Site74) (pay:∀ (d:Line53),ub6 .even 1024 d → 0≤d.total 1024 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr) (ha:z.x20=z.x8-z.x27):F530 z:=by
- have h:=pay ⟨100000000,64695210,-100000000,29327983,20723200,-49948816,-28494094,11893289,6930362,0,0,100000000,51184,0,0,0,0⟩ ⟨by decide,by decide,by decide,⟨by decide,by decide,uDEu⟩⟩
- change 29824552796160+((-13860724)*z.cr+(215746520*z.db+((-215337056)*z.dt+(100102366*z.du+((-29327983)*z.x10+((-56988188)*z.x14+(58451232*z.x15+((-41446400)*z.x17+(28442910*z.x18+((-186791774)*z.x19+((-23786578)*z.x20+((-200000000)*z.x4+((-129390420)*z.x5+(200000000*z.x6))))))))))))))≤0
- rw[ha]
- norm_num [Line53.total,Line53.offset] at h
- linear_combination (2:ℚ)*h
-theorem uCJV (z:Site74) (pay:∀ (d:Line53),ub6 .p 256 d → 0≤d.total 256 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr) (ha:z.x20=z.x8-z.x27):F531 z:=by
- have h:=pay ⟨100000000,65766768,-100000000,24787271,25443272,-50222310,-16042821,107038,2194995,-8234,0,100000000,-12406401,3356467,543210,944681,1241487⟩ ⟨by decide,by decide,by decide,uBC7⟩
- change 29831449531392+((-4389990)*z.cr+(182121270*z.db+((-180276926)*z.dt+(100461086*z.du+(16468*z.joint+((-2482974)*z.sr+((-24787271)*z.x10+((-32085642)*z.x14+(49558076*z.x15+((-50886544)*z.x17+(25092755*z.x18+((-175095451)*z.x19+((-214076)*z.x20+((-200000000)*z.x4+((-131533536)*z.x5+(200000000*z.x6+((-1889362)*z.xr)))))))))))))))))≤0
- rw[ha]
- norm_num [Line53.total,Line53.offset] at h
- linear_combination (2:ℚ)*h
-theorem uCJW (z:Site74) (pay:∀ (d:Line53),ub6 .p 256 d → 0≤d.total 256 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F532 z:=by
- have h:=pay ⟨100000000,65766768,-100000000,24787271,25443272,-50222310,-16042821,107038,2194995,-8234,0,100000000,-12406401,3356467,543210,944681,1241487⟩ ⟨by decide,by decide,by decide,uBC7⟩
- change 29831449531392+((-4389990)*z.cr+(182121270*z.db+((-180276926)*z.dt+(100461086*z.du+(16468*z.joint+((-2482974)*z.sr+((-24787271)*z.x10+((-32085642)*z.x14+(49558076*z.x15+((-50886544)*z.x17+(25092755*z.x18+((-175095451)*z.x19+(214076*z.x27+((-200000000)*z.x4+((-131533536)*z.x5+(200000000*z.x6+((-214076)*z.x8+((-1889362)*z.xr))))))))))))))))))≤0
- norm_num [Line53.total,Line53.offset] at h
- linear_combination (2:ℚ)*h
-theorem uCJX (z:Site74) (pay:∀ (d:Line53),ub6 .p 1024 d → 0≤d.total 1024 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr) (ha:z.x20=z.x8-z.x27):F533 z:=by
- have h:=pay ⟨100000000,64621082,-100000000,24637477,25369596,-50000000,-16244461,16260415,100000000,100000000,0,100000000,-12205767,0,506897,1017983,1194444⟩ ⟨by decide,by decide,by decide,uDEl⟩
- change 29833264400384+((-200000000)*z.cr+(181778022*z.db+((-181721438)*z.dt+(100014146*z.du+((-200000000)*z.joint+((-2388888)*z.sr+((-24637477)*z.x10+((-32488922)*z.x14+(49260808*z.x15+((-50739192)*z.x17+(28450228*z.x18+((-177711036)*z.x19+((-32520830)*z.x20+((-200000000)*z.x4+((-129242164)*z.x5+(200000000*z.x6+((-2035966)*z.xr)))))))))))))))))≤0
- rw[ha]
- norm_num [Line53.total,Line53.offset] at h
- linear_combination (2:ℚ)*h
-theorem uCJY (z:Site74) (pay:∀ (d:Line53),ub6 .a 32 d → 0≤d.total 32 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F534 z:=by
- have h:=pay ⟨76967550,30039549,-100000000,25056110,25056110,-19747986,-4694873,0,14595208,-65,0,100000000,-23760242,7053794,1561498,0,1171625⟩ ⟨by decide,by decide,by decide,uDFU⟩
- change 29837450602112+((-29190416)*z.cr+(159726406*z.db+((-158828646)*z.dt+(100224440*z.du+(130*z.joint+((-2343250)*z.sr+((-25056110)*z.x10+((-9389746)*z.x14+((-10616248)*z.x15+((-50112220)*z.x17+(21401321*z.x18+((-50281045)*z.x19+((-153935100)*z.x4+((-60079098)*z.x5+(200000000*z.x6)))))))))))))))≤0
- norm_num [Line53.total,Line53.offset] at h
- linear_combination (2:ℚ)*h
-theorem uCJZ (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .skip 128 d C → 0≤d.total 128 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix) (ha:z.x20=z.x8-z.x27):F535 z:=by
- have h:=pay ⟨100000000,63763653,-100000000,22675322,27338199,-50009658,-17925868,48290,3411874,59785133,0,100000000,-10536083,3802,0,1428576,698347⟩ (0) ⟨by decide,by decide,by decide,uDCt⟩
- change 29844518731776+((-6823748)*z.cr+(181229422*z.db+((-181121254)*z.dt+(100027042*z.du+((-119570266)*z.joint+((-1396694)*z.sr+((-22675322)*z.x10+((-35851736)*z.x14+(45342918*z.x15+((-54676398)*z.x17+(28458149*z.x18+((-173820383)*z.x19+((-96580)*z.x20+((-200000000)*z.x4+((-127527306)*z.x5+(200000000*z.x6+((-2857152)*z.xr)))))))))))))))))≤0
- rw[ha]
- norm_num [Line53.total,Line53.offset] at h
- linear_combination (2:ℚ)*h
-theorem uCJa (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .aux 512 d C → 0≤d.total 512 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix) (ha:z.x20=z.x8-z.x27):F536 z:=by
- have h:=pay ⟨100000000,68844247,-100000000,25636827,24376631,-50000000,-6309460,6729,11190581,0,0,100000000,-22164739,5815435,1337110,32805,267369⟩ (967562) ⟨by decide,by decide,by decide,uBC9⟩
- change 29858730891264+((-22381162)*z.cr+(163919490*z.db+((-163811826)*z.dt+(100026916*z.du+((-1935124)*z.mix+((-534738)*z.sr+((-25636827)*z.x10+((-12618920)*z.x14+(51246738*z.x15+((-48753262)*z.x17+(22658764*z.x18+((-173905502)*z.x19+((-13458)*z.x20+((-200000000)*z.x4+((-137688494)*z.x5+(200000000*z.x6+((-65610)*z.xr)))))))))))))))))≤0
- rw[ha]
- norm_num [Line53.total,Line53.offset] at h
- linear_combination (2:ℚ)*h
-theorem uCJb (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .aux 512 d C → 0≤d.total 512 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix):F537 z:=by
- have h:=pay ⟨100000000,68844247,-100000000,25636827,24376631,-50000000,-6309460,6729,11190581,0,0,100000000,-22164739,5815435,1337110,32805,267369⟩ (967562) ⟨by decide,by decide,by decide,uBC9⟩
- change 29858730891264+((-22381162)*z.cr+(163919490*z.db+((-163811826)*z.dt+(100026916*z.du+((-1935124)*z.mix+((-534738)*z.sr+((-25636827)*z.x10+((-12618920)*z.x14+(51246738*z.x15+((-48753262)*z.x17+(22658764*z.x18+((-173905502)*z.x19+(13458*z.x27+((-200000000)*z.x4+((-137688494)*z.x5+(200000000*z.x6+((-13458)*z.x8+((-65610)*z.xr))))))))))))))))))≤0
- norm_num [Line53.total,Line53.offset] at h
- linear_combination (2:ℚ)*h
-theorem uAwl (z:Site74) (pay:∀ (d:Line53),ub6 .a 512 d → 0≤d.total 512 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F538 z:=by
- have h:=pay ⟨100000000,63752246,-100000000,25001074,25000687,-50001561,-4708746,0,73577844,0,0,100000000,-23770899,9248818,1343101,0,1226667⟩ ⟨by decide,by decide,by decide,uDEQ⟩
- change 29864447570944+((-147155688)*z.cr+(159423162*z.db+((-159409074)*z.dt+(100003522*z.du+((-2453334)*z.sr+((-25001074)*z.x10+((-9417492)*z.x14+(50001748*z.x15+((-50001374)*z.x17+(19230827*z.x18+((-169235697)*z.x19+((-200000000)*z.x4+((-127504492)*z.x5+(200000000*z.x6))))))))))))))≤0
- norm_num [Line53.total,Line53.offset] at h
- linear_combination (2:ℚ)*h
-theorem uAwm (z:Site74) (pay:∀ (d:Line53),ub6 .a 512 d → 0≤d.total 512 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F539 z:=by
- have h:=pay ⟨100000000,66843544,-100000000,25001897,25001214,-50002755,-4710770,0,15330474,0,0,100000000,-23769088,17613172,1343130,0,1226616⟩ ⟨by decide,by decide,by decide,uDEJ⟩
- change 29864670947328+((-30660948)*z.cr+(159431556*z.db+((-159406668)*z.dt+(100006222*z.du+((-2453232)*z.sr+((-25001897)*z.x10+((-9421540)*z.x14+(50003082*z.x15+((-50002428)*z.x17+(10866686*z.x18+((-160875278)*z.x19+((-200000000)*z.x4+((-133687088)*z.x5+(200000000*z.x6))))))))))))))≤0
- norm_num [Line53.total,Line53.offset] at h
- linear_combination (2:ℚ)*h
-theorem uCJc (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .aux 512 d C → 0≤d.total 512 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix):F540 z:=by
- have h:=pay ⟨100000000,63765313,-100000000,25641287,24370723,-49987990,-6279844,0,11186665,0,0,100000000,-22201646,100000000,1342328,37381,266808⟩ (966605) ⟨by decide,by decide,by decide,uDD3⟩
- change 29866381402112+((-22373330)*z.cr+(163866282*z.db+((-163770202)*z.dt+(100024020*z.du+((-1933210)*z.mix+((-533616)*z.sr+((-25641287)*z.x10+((-12559688)*z.x14+(51234534*z.x15+((-48741446)*z.x17+((-71518510)*z.x18+((-79692004)*z.x19+((-200000000)*z.x4+((-127530626)*z.x5+(200000000*z.x6+((-74762)*z.xr))))))))))))))))≤0
- norm_num [Line53.total,Line53.offset] at h
- linear_combination (2:ℚ)*h
-theorem uCJd (z:Site74) (pay:∀ (d:Line53),ub6 .a 1024 d → 0≤d.total 1024 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr) (ha:z.x20=z.x8-z.x27):F541 z:=by
- have h:=pay ⟨100000000,64723742,-100000000,25056706,25017663,-50064453,-4901061,11890781,15272932,0,0,100000000,-23596550,7438700,1318419,0,1229892⟩ ⟨by decide,by decide,by decide,uBDG⟩
- change 29884611074048+((-30545864)*z.cr+(160064272*z.db+((-159469320)*z.dt+(100148738*z.du+((-2459784)*z.sr+((-25056706)*z.x10+((-9802122)*z.x14+(50093580*z.x15+((-50035326)*z.x17+(21058911*z.x18+((-171281397)*z.x19+((-23781562)*z.x20+((-200000000)*z.x4+((-129447484)*z.x5+(200000000*z.x6)))))))))))))))≤0
- rw[ha]
- norm_num [Line53.total,Line53.offset] at h
- linear_combination (2:ℚ)*h
-theorem uCJe (z:Site74) (pay:∀ (d:Line53),ub6 .a 1024 d → 0≤d.total 1024 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F542 z:=by
- have h:=pay ⟨100000000,64723742,-100000000,25056706,25017663,-50064453,-4901061,11890781,15272932,0,0,100000000,-23596550,7438700,1318419,0,1229892⟩ ⟨by decide,by decide,by decide,uBDG⟩
- change 29884611074048+((-30545864)*z.cr+(160064272*z.db+((-159469320)*z.dt+(100148738*z.du+((-2459784)*z.sr+((-25056706)*z.x10+((-9802122)*z.x14+(50093580*z.x15+((-50035326)*z.x17+(21058911*z.x18+((-171281397)*z.x19+(23781562*z.x27+((-200000000)*z.x4+((-129447484)*z.x5+(200000000*z.x6+((-23781562)*z.x8))))))))))))))))≤0
- norm_num [Line53.total,Line53.offset] at h
- linear_combination (2:ℚ)*h
-theorem uCJf (z:Site74) (pay:∀ (d:Line53),ub6 .f 256 d → 0≤d.total 256 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr) (ha:z.x20=z.x8-z.x27):F543 z:=by
- have h:=pay ⟨100000000,65498871,-100000000,23007573,27000634,-50000000,-8932784,4104,8506466,72083414,0,100000000,-19576527,0,1343993,0,481559⟩ ⟨by decide,by decide,by decide,uBC6⟩
- change 29894867415552+((-17012932)*z.cr+(163897128*z.db+((-163831472)*z.dt+(100016414*z.du+((-144166828)*z.joint+((-963118)*z.sr+((-23007573)*z.x10+((-17865568)*z.x14+(45998732*z.x15+((-54001268)*z.x17+(28509311*z.x18+((-174508043)*z.x19+((-8208)*z.x20+((-200000000)*z.x4+((-130997742)*z.x5+(200000000*z.x6))))))))))))))))≤0
- rw[ha]
- norm_num [Line53.total,Line53.offset] at h
- linear_combination (2:ℚ)*h
-theorem uCJg (z:Site74) (pay:∀ (d:Line53),ub6 .f 256 d → 0≤d.total 256 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F544 z:=by
- have h:=pay ⟨100000000,65498871,-100000000,23007573,27000634,-50000000,-8932784,4104,8506466,72083414,0,100000000,-19576527,0,1343993,0,481559⟩ ⟨by decide,by decide,by decide,uBC6⟩
- change 29894867415552+((-17012932)*z.cr+(163897128*z.db+((-163831472)*z.dt+(100016414*z.du+((-144166828)*z.joint+((-963118)*z.sr+((-23007573)*z.x10+((-17865568)*z.x14+(45998732*z.x15+((-54001268)*z.x17+(28509311*z.x18+((-174508043)*z.x19+(8208*z.x27+((-200000000)*z.x4+((-130997742)*z.x5+(200000000*z.x6+((-8208)*z.x8)))))))))))))))))≤0
- norm_num [Line53.total,Line53.offset] at h
- linear_combination (2:ℚ)*h
-theorem uAfm (z:Site74) (pay:∀ (d:Line53),ub6 .f 1024 d → 0≤d.total 1024 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F545 z:=by
- have h:=pay ⟨100000000,65661442,-100000000,22894090,27246823,-49976515,-8696765,0,8705205,0,0,100000000,-19820218,0,1338196,0,483541⟩ ⟨by decide,by decide,by decide,uDEp⟩
- change 29904964591616+((-17410410)*z.cr+(163463536*z.db+((-162336232)*z.dt+(100281826*z.du+((-967082)*z.sr+((-22894090)*z.x10+((-17393530)*z.x14+(45459384*z.x15+((-54493646)*z.x17+(28516983*z.x18+((-173929397)*z.x19+((-200000000)*z.x4+((-131322884)*z.x5+(200000000*z.x6))))))))))))))≤0
- norm_num [Line53.total,Line53.offset] at h
- linear_combination (2:ℚ)*h
-theorem uCJh (z:Site74) (pay:∀ (d:Line53),ub6 .f 256 d → 0≤d.total 256 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr) (ha:z.x20=z.x8-z.x27):F546 z:=by
- have h:=pay ⟨100000000,63394088,-100000000,23103212,26905034,-50000000,-8882362,4931924,100000000,94079358,0,100000000,-19641515,0,1325365,0,486247⟩ ⟨by decide,by decide,by decide,uDD1⟩
- change 29910131436032+((-200000000)*z.cr+(163987640*z.db+((-163921672)*z.dt+(100016492*z.du+((-188158716)*z.joint+((-972494)*z.sr+((-23103212)*z.x10+((-17764724)*z.x14+(46189932*z.x15+((-53810068)*z.x17+(28523877*z.x18+((-174713809)*z.x19+((-9863848)*z.x20+((-200000000)*z.x4+((-126788176)*z.x5+(200000000*z.x6))))))))))))))))≤0
- rw[ha]
- norm_num [Line53.total,Line53.offset] at h
- linear_combination (2:ℚ)*h
-theorem uCJi (z:Site74) (pay:∀ (d:Line53),ub6 .even 256 d → 0≤d.total 256 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr) (ha:z.x20=z.x8-z.x27):F547 z:=by
- have h:=pay ⟨100000000,64957745,-100000000,28542171,21489489,-21596752,-28638477,10286351,7176841,29,0,100000000,87849,0,0,0,0⟩ ⟨by decide,by decide,by decide,⟨by decide,by decide,uDDw⟩⟩
- change 29937503305728+((-14353682)*z.cr+(214424616*z.db+((-214171336)*z.dt+(100063320*z.du+((-58)*z.joint+((-28542171)*z.x10+((-57276954)*z.x14+(214526*z.x15+((-42978978)*z.x17+(28550628*z.x18+((-71958658)*z.x19+((-20572702)*z.x20+((-200000000)*z.x4+((-129915490)*z.x5+(200000000*z.x6)))))))))))))))≤0
- rw[ha]
- norm_num [Line53.total,Line53.offset] at h
- linear_combination (2:ℚ)*h
-theorem uCJj (z:Site74) (pay:∀ (d:Line53),ub6 .f 16 d → 0≤d.total 16 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F548 z:=by
- have h:=pay ⟨100000000,63750044,-100000000,24449033,25551001,-11308724,-13786817,0,2190331,0,0,100000000,-14764819,0,1163900,1684870,168521⟩ ⟨by decide,by decide,by decide,uDEO⟩
- change 29938597515136+((-4380662)*z.cr+(176471768*z.db+((-176471496)*z.dt+(100000068*z.du+((-337042)*z.sr+((-24449033)*z.x10+((-27573634)*z.x14+((-28484554)*z.x15+((-51102002)*z.x17+(28551636*z.x18+((-22684530)*z.x19+((-200000000)*z.x4+((-127500088)*z.x5+(200000000*z.x6+((-3369740)*z.xr)))))))))))))))≤0
- norm_num [Line53.total,Line53.offset] at h
- linear_combination (2:ℚ)*h
-theorem uAwn (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .aux 256 d C → 0≤d.total 256 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix):F549 z:=by
- have h:=pay ⟨100000000,65586253,-100000000,25338800,24740625,-34792541,-6191317,0,11365501,0,0,100000000,-22371119,5871113,1335907,0,270534⟩ (975682) ⟨by decide,by decide,by decide,uDDV⟩
- change 29950568875520+((-22731002)*z.cr+(163219084*z.db+((-162583684)*z.dt+(100158850*z.du+((-1951364)*z.mix+((-541068)*z.sr+((-25338800)*z.x10+((-12382634)*z.x14+(20103832*z.x15+((-49481250)*z.x17+(22691323*z.x18+((-112380237)*z.x19+((-200000000)*z.x4+((-131172506)*z.x5+(200000000*z.x6)))))))))))))))≤0
- norm_num [Line53.total,Line53.offset] at h
- linear_combination (2:ℚ)*h
-theorem uCJk (z:Site74) (pay:∀ (d:Line53),ub6 .even 256 d → 0≤d.total 256 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr) (ha:z.x20=z.x8-z.x27):F550 z:=by
- have h:=pay ⟨100000000,63541274,-100000000,28635045,21410577,-7177912,-28630165,3592280,7237519,0,0,100000000,45622,0,0,0,0⟩ ⟨by decide,by decide,by decide,⟨by decide,by decide,uDDt⟩⟩
- change 29973065760768+((-14475038)*z.cr+(214621664*z.db+((-214256688)*z.dt+(100091244*z.du+((-28635045)*z.x10+((-57260330)*z.x14+((-28465330)*z.x15+((-42821154)*z.x17+(28584543*z.x18+((-14475037)*z.x19+((-7184560)*z.x20+((-200000000)*z.x4+((-127082548)*z.x5+(200000000*z.x6))))))))))))))≤0
- rw[ha]
- norm_num [Line53.total,Line53.offset] at h
- linear_combination (2:ℚ)*h
-theorem uAwo (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .skip 64 d C → 0≤d.total 64 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix):F551 z:=by
- have h:=pay ⟨100000000,847455,-100000000,23236759,26800499,-49254850,-18804510,0,4046270,100000000,0,100000000,-9806463,3001320,0,784726,865289⟩ (0) ⟨by decide,by decide,by decide,uDFf⟩
- change 30000779624448+((-8092540)*z.cr+(184157054*z.db+((-183858990)*z.dt+(100074516*z.du+((-200000000)*z.joint+((-1730578)*z.sr+((-23236759)*z.x10+((-37609020)*z.x14+(44908702*z.x15+((-53600998)*z.x17+(25609653*z.x18+((-169028055)*z.x19+((-200000000)*z.x4+((-1694910)*z.x5+(200000000*z.x6+((-1569452)*z.xr))))))))))))))))≤0
- norm_num [Line53.total,Line53.offset] at h
- linear_combination (2:ℚ)*h
-theorem uCJl (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .psi 256 d C → 0≤d.total 256 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix):F552 z:=by
- have h:=pay ⟨100000000,100000000,-100000000,11992658,82783612,-94752752,-13300832,0,2621196,-15555810,2901167,4290151,-43921720,0,4378963,0,1622155⟩ (2011823) ⟨by decide,by decide,by decide,uDDy⟩
- change 30002218357504+((-2901167)*z.back+((-2621196)*z.cr+(120069760*z.db+(250455018*z.dt+(94776270*z.du+(15555810*z.joint+((-2011823)*z.mix+((-1622155)*z.sr+((-5996329)*z.x10+((-13300832)*z.x14+(11969140*z.x15+((-82783612)*z.x17+(28611276*z.x18+((-135333168)*z.x19+((-100000000)*z.x4+((-100000000)*z.x5+(100000000*z.x6)))))))))))))))))≤0
- norm_num [Line53.total,Line53.offset] at h
- linear_combination (1:ℚ)*h
-theorem uAfn (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .aux 256 d C → 0≤d.total 256 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix):F553 z:=by
- have h:=pay ⟨100000000,17995,-100000000,26085865,24418004,-19332746,-6883635,0,11183677,0,0,100000000,-21729520,5919568,1256319,2222,270947⟩ (968599) ⟨by decide,by decide,by decide,uDDU⟩
- change 30003710852608+((-22367354)*z.cr+(166946738*z.db+((-162915786)*z.dt+(101007738*z.du+((-1937198)*z.mix+((-541894)*z.sr+((-26085865)*z.x10+((-13767270)*z.x14+((-10170516)*z.x15+((-48836008)*z.x17+(22693587*z.x18+((-51188563)*z.x19+((-200000000)*z.x4+((-35990)*z.x5+(200000000*z.x6+((-4444)*z.xr))))))))))))))))≤0
- norm_num [Line53.total,Line53.offset] at h
- linear_combination (2:ℚ)*h
-theorem uCJm (z:Site74) (pay:∀ (d:Line53),ub6 .p 512 d → 0≤d.total 512 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr) (ha:z.x20=z.x8-z.x27):F554 z:=by
- have h:=pay ⟨100000000,4063,-100000000,24928618,25477651,90812307,-16294021,22817925,2380839,-100000000,0,100000000,-12328216,100000000,531150,932643,1238344⟩ ⟨by decide,by decide,by decide,uBDE⟩
- change 30013134682112+((-4761678)*z.cr+(183257816*z.db+((-180007664)*z.dt+(100812538*z.du+(200000000*z.joint+((-2476688)*z.sr+((-24928618)*z.x10+((-32588042)*z.x14+((-232579916)*z.x15+((-50955302)*z.x17+((-71377763)*z.x18+(485582293*z.x19+((-45635850)*z.x20+((-200000000)*z.x4+((-8126)*z.x5+(200000000*z.x6+((-1865286)*z.xr)))))))))))))))))≤0
- rw[ha]
- norm_num [Line53.total,Line53.offset] at h
- linear_combination (2:ℚ)*h
-theorem uCJn (z:Site74) (pay:∀ (d:Line53),ub6 .p 512 d → 0≤d.total 512 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F555 z:=by
- have h:=pay ⟨100000000,4063,-100000000,24928618,25477651,90812307,-16294021,22817925,2380839,-100000000,0,100000000,-12328216,100000000,531150,932643,1238344⟩ ⟨by decide,by decide,by decide,uBDE⟩
- change 30013134682112+((-4761678)*z.cr+(183257816*z.db+((-180007664)*z.dt+(100812538*z.du+(200000000*z.joint+((-2476688)*z.sr+((-24928618)*z.x10+((-32588042)*z.x14+((-232579916)*z.x15+((-50955302)*z.x17+((-71377763)*z.x18+(485582293*z.x19+(45635850*z.x27+((-200000000)*z.x4+((-8126)*z.x5+(200000000*z.x6+((-45635850)*z.x8+((-1865286)*z.xr))))))))))))))))))≤0
- norm_num [Line53.total,Line53.offset] at h
- linear_combination (2:ℚ)*h
-theorem uAwp (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .aux 256 d C → 0≤d.total 256 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix):F556 z:=by
- have h:=pay ⟨100000000,63923891,-100000000,25400049,24736337,-19641130,-6256331,0,11441071,0,0,100000000,-22375366,5921381,1327177,0,267704⟩ (982026) ⟨by decide,by decide,by decide,uDDm⟩
- change 30023189828096+((-22882142)*z.cr+(163585532*z.db+((-162494444)*z.dt+(100272772*z.du+((-1964052)*z.mix+((-535408)*z.sr+((-25400049)*z.x10+((-12512662)*z.x14+((-10190414)*z.x15+((-49472674)*z.x17+(22710316*z.x18+((-51802162)*z.x19+((-200000000)*z.x4+((-127847782)*z.x5+(200000000*z.x6)))))))))))))))≤0
- norm_num [Line53.total,Line53.offset] at h
- linear_combination (2:ℚ)*h
-theorem uCJo (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .skip 128 d C → 0≤d.total 128 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix) (ha:z.x20=z.x8-z.x27):F557 z:=by
- have h:=pay ⟨100000000,63751310,-100000000,22540872,27460426,-50000927,-18349692,4634,3870753,99999629,0,100000000,-10302822,365,0,1579422,618655⟩ (0) ⟨by decide,by decide,by decide,uDC7⟩
- change 30044338520064+((-7741506)*z.cr+(181783724*z.db+((-181773340)*z.dt+(100002596*z.du+((-199999258)*z.joint+((-1237310)*z.sr+((-22540872)*z.x10+((-36699384)*z.x14+(45081002*z.x15+((-54920852)*z.x17+(28652149*z.x18+((-173735005)*z.x19+((-9268)*z.x20+((-200000000)*z.x4+((-127502620)*z.x5+(200000000*z.x6+((-3158844)*z.xr)))))))))))))))))≤0
- rw[ha]
- norm_num [Line53.total,Line53.offset] at h
- linear_combination (2:ℚ)*h
-theorem uAwq (z:Site74) (pay:∀ (d:Line53) (C:ℤ),udV .skip 64 d C → 0≤d.total 64 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix):F558 z:=by
- have h:=pay ⟨100000000,65490126,-100000000,21680296,28320519,-49983710,-18608439,0,3993819,53712341,0,100000000,-10064943,789,0,1409974,649150⟩ (0) ⟨by decide,by decide,by decide,uDFg⟩
- change 30066220204032+((-7987638)*z.cr+(180579100*z.db+((-180572580)*z.dt+(100001630*z.du+((-107424682)*z.joint+((-1298300)*z.sr+((-21680296)*z.x10+((-37216878)*z.x14+(43326382*z.x15+((-56641038)*z.x17+(28672593*z.x18+((-171966395)*z.x19+((-200000000)*z.x4+((-130980252)*z.x5+(200000000*z.x6+((-2819948)*z.xr))))))))))))))))≤0
- norm_num [Line53.total,Line53.offset] at h
- linear_combination (2:ℚ)*h
-theorem uCJp (z:Site74) (pay:∀ (d:Line53),ub6 .p 64 d → 0≤d.total 64 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr) (ha:z.x20=z.x8-z.x27):F559 z:=by
- have h:=pay ⟨100000000,63423539,-100000000,24146071,25885407,-30142781,-15318750,4934215,2325630,50546391,0,100000000,-13405053,13850,1052964,300659,1409758⟩ ⟨by decide,by decide,by decide,uDFp⟩
- change 30119225233920+((-4651260)*z.cr+(178992598*z.db+((-178740774)*z.dt+(100062956*z.du+((-101092782)*z.joint+((-2819516)*z.sr+((-24146071)*z.x10+((-30637500)*z.x14+(8514748*z.x15+((-51770814)*z.x17+(28709953*z.x18+((-97510263)*z.x19+((-9868430)*z.x20+((-200000000)*z.x4+((-126847078)*z.x5+(200000000*z.x6+((-601318)*z.xr)))))))))))))))))≤0
- rw[ha]
- norm_num [Line53.total,Line53.offset] at h
- linear_combination (2:ℚ)*h
-theorem uAfo (z:Site74) (pay:∀ (d:Line53),ub6 .f 1024 d → 0≤d.total 1024 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr):F560 z:=by
- have h:=pay ⟨100000000,25948,-100000000,23430194,27659621,-49818364,-9586565,0,8106462,-25462333,0,100000000,-19177178,0,1423412,0,474037⟩ ⟨by decide,by decide,by decide,uDEo⟩
- change 30163885727744+((-16212924)*z.cr+(168213148*z.db+((-159494628)*z.dt+(102179630*z.du+(50924666*z.joint+((-948074)*z.sr+((-23430194)*z.x10+((-19173130)*z.x14+(44317486*z.x15+((-55319242)*z.x17+(28763743*z.x18+((-172717957)*z.x19+((-200000000)*z.x4+((-51896)*z.x5+(200000000*z.x6)))))))))))))))≤0
- norm_num [Line53.total,Line53.offset] at h
- linear_combination (2:ℚ)*h
-theorem uCJq (z:Site74) (pay:∀ (d:Line53) (E:ℤ),0≤d.n → 0≤d.p → 0≤d.l → RulesSp73 .p 128 d E → 0≤d.total 128 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+E*z.x23):F561 z:=by
- have h:=pay ⟨100000000,64252219,-100000000,26260695,23741686,-24551319,-16855969,0,3505357,0,0,100000000,-11959879,1049636,216709,1587340,1057551⟩ (7415666) (by decide) (by decide) (by decide) uDDJ
- change 30215662109952+((-7010714)*z.cr+(186238090*z.db+((-186219042)*z.dt+(100004762*z.du+((-2115102)*z.sr+((-26260695)*z.x10+((-33711938)*z.x14+(1619266*z.x15+((-47483372)*z.x17+(27766212*z.x18+((-78488116)*z.x19+((-14831332)*z.x23+((-200000000)*z.x4+((-128504438)*z.x5+(200000000*z.x6+((-3174680)*z.xr))))))))))))))))≤0
- norm_num [Line53.total,Line53.offset] at h
- linear_combination (2:ℚ)*h
-theorem uCJr (z:Site74) (pay:∀ (d:Line53) (C E:ℤ),uiA .psi 128 d C E → 0≤d.total 128 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*z.x23):F562 z:=by
- have h:=pay ⟨100000000,64303508,-100000000,27808729,22235069,-30180713,-11200650,0,749871,0,0,100000000,-17637837,0,1731340,0,1232011⟩ (0) (7406716) ⟨by decide,by decide,by decide,uDDG⟩
- change 30239788567552+((-1499742)*z.cr+(178106354*z.db+((-177755970)*z.dt+(100087596*z.du+((-2464022)*z.sr+((-27808729)*z.x10+((-22401300)*z.x14+(15891288*z.x15+((-44470138)*z.x17+(28838487*z.x18+((-105091201)*z.x19+((-14813432)*z.x23+((-200000000)*z.x4+((-128607016)*z.x5+(200000000*z.x6)))))))))))))))≤0
- norm_num [Line53.total,Line53.offset] at h
- linear_combination (2:ℚ)*h
-theorem uCJs (z:Site74) (pay:∀ (d:Line53) (C E:ℤ),uiA .skip 32 d C E → 0≤d.total 32 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*z.x23) (ha:z.x20=z.x8-z.x27):F563 z:=by
- have h:=pay ⟨100000000,64797764,-100000000,28999931,21084323,-28935377,-13536560,6691481,2147575,0,0,100000000,-15329897,880891,972551,880891,1054959⟩ (0) (7187473) ⟨by decide,by decide,by decide,uDFN⟩
- change 30268736258496+((-4295150)*z.cr+(185241490*z.db+((-184567458)*z.dt+(100168508*z.du+((-2109918)*z.sr+((-28999931)*z.x10+((-27073120)*z.x14+(15702108*z.x15+((-42168646)*z.x17+(27985566*z.x18+((-101558428)*z.x19+((-13382962)*z.x20+((-14374946)*z.x23+((-200000000)*z.x4+((-129595528)*z.x5+(200000000*z.x6+((-1761782)*z.xr)))))))))))))))))≤0
- rw[ha]
- norm_num [Line53.total,Line53.offset] at h
- linear_combination (2:ℚ)*h
-theorem uCJt (z:Site74) (pay:∀ (d:Line53) (C E:ℤ),uiA .skip 128 d C E → 0≤d.total 128 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*z.x23) (ha:z.x20=z.x8-z.x27):F564 z:=by
- have h:=pay ⟨100000000,64537916,-100000000,30473683,19631641,-29111540,-15874503,10637853,3493044,0,0,100000000,-13007299,1140797,179401,1307014,1035174⟩ (0) (7219919) ⟨by decide,by decide,by decide,uDC9⟩
- change 30284810340608+((-6986088)*z.cr+(192907020*z.db+((-192064428)*z.dt+(100210648*z.du+((-2070348)*z.sr+((-30473683)*z.x10+((-31749006)*z.x14+(18959798*z.x15+((-39263282)*z.x17+(27741005*z.x18+((-104923883)*z.x19+((-21275706)*z.x20+((-14439838)*z.x23+((-200000000)*z.x4+((-129075832)*z.x5+(200000000*z.x6+((-2614028)*z.xr)))))))))))))))))≤0
- rw[ha]
- norm_num [Line53.total,Line53.offset] at h
- linear_combination (2:ℚ)*h
-theorem uCJu (z:Site74) (pay:∀ (d:Line53) (C E:ℤ),uiA .aux 32 d C E → 0≤d.total 32 z.db (2*z.dt+z.du) z.back z.dt z.x14 ((z.x18-z.x19)/2) z.x10 (z.x17+z.x15-z.x19) (z.x15-2*z.x19) (z.x4+z.x5) z.x5 z.x6 (z.x8-z.x27) z.joint z.cr z.xr z.sr+C*z.mix+E*z.x23):F565 z:=by
- have h:=pay ⟨100000000,65579662,-100000000,27482723,22842799,-28657195,-10371075,0,534454,0,0,100000000,-18640243,552456,2058407,0,1086738⟩ (65467) (7073102) ⟨by decide,by decide,by decide,uDFB⟩
- change 30420703521216+((-1068908)*z.cr+(176358640*z.db+((-173754464)*z.dt+(100651044*z.du+((-130934)*z.mix+((-2173476)*z.sr+((-27482723)*z.x10+((-20742150)*z.x14+(11628792*z.x15+((-45685598)*z.x17+(28458862*z.x18+((-97402044)*z.x19+((-14146204)*z.x23+((-200000000)*z.x4+((-131159324)*z.x5+(200000000*z.x6))))))))))))))))≤0
+ linear_combination h
+theorem kvX (z:Site74) (pay:_P1 .f 64 z):xEz z:=by
+ have h:=pay ⟨11569623253,784813127,-10210967464,2379629865,2725855767,-5105485232,-986428309,0,884747110,6667260352,0,50000000200,-1923385771,10,112201864,0,49152617⟩ ⟨by decide,by decide,by decide,Kbr⟩
+ change 0xad7072c084400+((-1769494220)*z.cr+(16943087612*z.db+((-176099203356)*z.dt+(10210971264*z.du+((-13334520704)*z.joint+((-98305234)*z.sr+((-2379629865)*z.x10+((-1972856618)*z.x14+(4759258930*z.x15+((-5451711534)*z.x17+(2909814070*z.x18+((-17880043464)*z.x19+((-23139246506)*z.x4+((-1569626254)*z.x5+(20421934928*z.x6)))))))))))))))<=0
  norm_num [Line53.total,Line53.offset] at h
  linear_combination (2:ℚ)*h
 end ProximityPrize.SubmissionBinaryLower.uga.Frame

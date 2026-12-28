@@ -3,21 +3,20 @@ import ProximityPrize.SubmissionBinaryLower.Price72
 import ProximityPrize.SubmissionBinaryLower.Bare69
 set_option Elab.async false
 set_option linter.all false
-set_option maxHeartbeats 4800000
+set_option maxHeartbeats 10500000
 set_option maxRecDepth 9500
 namespace ProximityPrize.SubmissionBinaryLower.T60
 open ucl ube BetaKernel.Table
-theorem uCdz {x:ℕ→ℚ} {z:ℚ}
+theorem jx8 {x:ℕ->ℚ} {z:ℚ}
  (base:BareCore69 x z) (gate:StableGuard63 x z)
- 
- (r0:721*0+373*0 ≤ 443*(x 10/2)+294*uDegree x-115*yDegree x-128*(qDegree x-x 14)-311*qDegree x+ 900*(x 4+x 5)-328*x 5-891*x 6)
- (r1:0 ≤ 1729*(x 10/2)+1271*uDegree x-1226*yDegree x-813*(qDegree x-x 14)-887*qDegree x+ 6000*(x 4+x 5)-2073*x 5-6000*x 6)
- (r2:0 ≤ 1828*(x 10/2)+1172*uDegree x-455*yDegree x-514*(qDegree x-x 14)-1272*qDegree x+ 6000*(x 4+x 5)-2179*x 5-6000*x 6)
- (r3:8700*0+4850*0 ≤ 3002*(x 10/2)+1925*uDegree x-751*yDegree x-847*(qDegree x-x 14)-2088*qDegree x+6000*(x 4+x 5)-956*x 5-5999*x 6)
- (r4:0 ≤ 2125*(x 10/2)+2119*uDegree x-2114*yDegree x-1311*(qDegree x-x 14)-1064*qDegree x+3474*(x 4+x 5)-25*x 5-1509*x 6)
- (r5:0 ≤ 4*(x 10/2)+uDegree x-yDegree x-(qDegree x-x 14)-2*qDegree x+ 12*(x 4+x 5)-4*x 5-8*x 6+2*x 23)
- (r6:106*0+62*0-49*0 ≤ 38*(x 10/2)+24*uDegree x-10*yDegree x-6*(qDegree x-x 14)-32*qDegree x+75*(x 4+x 5)-75*x 6) : FitsBare69 x z := by
- simp only[qDegree,uDegree,yDegree] at r0 r1 r2 r3 r4 r5 r6
+ (r0:721*0+373*0<=443*(x 10/2)+294*x_C x-115*xKB x-128*(x_B x-x 14)-311*x_B x+ 900*(x 4+x 5)-328*x 5-891*x 6)
+ (r1:0<=1729*(x 10/2)+1271*x_C x-1226*xKB x-813*(x_B x-x 14)-887*x_B x+ 6000*(x 4+x 5)-2073*x 5-6000*x 6)
+ (r2:0<=1828*(x 10/2)+1172*x_C x-455*xKB x-514*(x_B x-x 14)-1272*x_B x+ 6000*(x 4+x 5)-2179*x 5-6000*x 6)
+ (r3:8700*0+4850*0<=3002*(x 10/2)+1925*x_C x-751*xKB x-847*(x_B x-x 14)-2088*x_B x+6000*(x 4+x 5)-956*x 5-5999*x 6)
+ (r4:0<=2125*(x 10/2)+2119*x_C x-2114*xKB x-1311*(x_B x-x 14)-1064*x_B x+3474*(x 4+x 5)-25*x 5-1509*x 6)
+ (r5:0<=4*(x 10/2)+x_C x-xKB x-(x_B x-x 14)-2*x_B x+ 12*(x 4+x 5)-4*x 5-8*x 6+2*x 23)
+ (r6:106*0+62*0-49*0<=38*(x 10/2)+24*x_C x-10*xKB x-6*(x_B x-x 14)-32*x_B x+75*(x 4+x 5)-75*x 6):FitsBare69 x z:=by
+ simp only[x_B,x_C,xKB] at r0 r1 r2 r3 r4 r5 r6
  obtain ⟨n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,_,_,_,s⟩:=base.row
  unfold terminalSmall.uhg at n0;unfold terminalSmall.uhV at n1;unfold terminalSmall.uhZ at n3
  unfold terminalSmall.uhN at p8;unfold terminalSmall.uhl at p9;unfold terminalSmall.uhW at p10
@@ -27,21 +26,20 @@ theorem uCdz {x:ℕ→ℚ} {z:ℚ}
  have op1:=base.op1
  have op2:=base.op2
  have op3:=base.op3
- simp only[directObjective,leadingObjective,uhL] at op1 op2 op3
- unfold sRow qDegree at s
+ simp only[J4w,J4o,uhL] at op1 op2 op3
+ unfold Jaq x_B at s
  exfalso;linarith only[n0,n1,n3,p8,p9,p10,p11,p14,p15,p17,s,gate.short41b,r6]
-theorem uCd0 {x:ℕ→ℚ} {z:ℚ}
+theorem jxb {x:ℕ->ℚ} {z:ℚ}
  (base:BareCore69 x z) (gate:StableGuard63 x z)
- 
- (r0:721*0+373*0 ≤ 443*(x 10/2)+294*uDegree x-115*yDegree x-128*(qDegree x-x 14)-311*qDegree x+ 900*(x 4+x 5)-328*x 5-891*x 6)
- (r1:0 ≤ 1729*(x 10/2)+1271*uDegree x-1226*yDegree x-813*(qDegree x-x 14)-887*qDegree x+ 6000*(x 4+x 5)-2073*x 5-6000*x 6)
- (r2:0 ≤ 1828*(x 10/2)+1172*uDegree x-455*yDegree x-514*(qDegree x-x 14)-1272*qDegree x+ 6000*(x 4+x 5)-2179*x 5-6000*x 6)
- (r3:8700*0+4850*0 ≤ 3002*(x 10/2)+1925*uDegree x-751*yDegree x-847*(qDegree x-x 14)-2088*qDegree x+6000*(x 4+x 5)-956*x 5-5999*x 6)
- (r4:0 ≤ 2125*(x 10/2)+2119*uDegree x-2114*yDegree x-1311*(qDegree x-x 14)-1064*qDegree x+3474*(x 4+x 5)-25*x 5-1509*x 6)
- (r5:0 ≤ 4*(x 10/2)+uDegree x-yDegree x-(qDegree x-x 14)-2*qDegree x+ 12*(x 4+x 5)-4*x 5-8*x 6+2*x 23)
- (r7:908*0+481*0+41*0 ≤ 359*(x 10/2)+122*uDegree x-43*yDegree x-68*(qDegree x-x 14)-219*qDegree x+662*(x 4+x 5)-160*x 5-578*x 6)
- (r8:0 ≤ 24*(x 10/2)+18*uDegree x-8*yDegree x-3*(qDegree x-x 14)-23*qDegree x+72*(x 4+x 5)-36*x 6) : FitsBare69 x z := by
- simp only[qDegree,uDegree,yDegree] at r0 r1 r2 r3 r4 r5 r7 r8
+ (r0:721*0+373*0<=443*(x 10/2)+294*x_C x-115*xKB x-128*(x_B x-x 14)-311*x_B x+ 900*(x 4+x 5)-328*x 5-891*x 6)
+ (r1:0<=1729*(x 10/2)+1271*x_C x-1226*xKB x-813*(x_B x-x 14)-887*x_B x+ 6000*(x 4+x 5)-2073*x 5-6000*x 6)
+ (r2:0<=1828*(x 10/2)+1172*x_C x-455*xKB x-514*(x_B x-x 14)-1272*x_B x+ 6000*(x 4+x 5)-2179*x 5-6000*x 6)
+ (r3:8700*0+4850*0<=3002*(x 10/2)+1925*x_C x-751*xKB x-847*(x_B x-x 14)-2088*x_B x+6000*(x 4+x 5)-956*x 5-5999*x 6)
+ (r4:0<=2125*(x 10/2)+2119*x_C x-2114*xKB x-1311*(x_B x-x 14)-1064*x_B x+3474*(x 4+x 5)-25*x 5-1509*x 6)
+ (r5:0<=4*(x 10/2)+x_C x-xKB x-(x_B x-x 14)-2*x_B x+ 12*(x 4+x 5)-4*x 5-8*x 6+2*x 23)
+ (r7:908*0+481*0+41*0<=359*(x 10/2)+122*x_C x-43*xKB x-68*(x_B x-x 14)-219*x_B x+662*(x 4+x 5)-160*x 5-578*x 6)
+ (r8:0<=24*(x 10/2)+18*x_C x-8*xKB x-3*(x_B x-x 14)-23*x_B x+72*(x 4+x 5)-36*x 6):FitsBare69 x z:=by
+ simp only[x_B,x_C,xKB] at r0 r1 r2 r3 r4 r5 r7 r8
  obtain ⟨n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,_,_,_,s⟩:=base.row
  unfold terminalSmall.uhg at n0;unfold terminalSmall.uhV at n1;unfold terminalSmall.uhZ at n3
  unfold terminalSmall.uhN at p8;unfold terminalSmall.uhl at p9;unfold terminalSmall.uhW at p10
@@ -51,21 +49,20 @@ theorem uCd0 {x:ℕ→ℚ} {z:ℚ}
  have op1:=base.op1
  have op2:=base.op2
  have op3:=base.op3
- simp only[directObjective,leadingObjective,uhL] at op1 op2 op3
- unfold sRow qDegree at s
- exfalso;linarith only[n0,p8,p9,p10,p11,p14,p15,p17,s,gate.short41b,r0,r2,r8]
-theorem uCd1 {x:ℕ→ℚ} {z:ℚ}
+ simp only[J4w,J4o,uhL] at op1 op2 op3
+ unfold Jaq x_B at s
+ exfalso;linarith only[n0,p8,p9,p10,p11,p14,p15,p17,gate.short41b,r0,r1,r2,r8]
+theorem jxc {x:ℕ->ℚ} {z:ℚ}
  (base:BareCore69 x z) (gate:StableGuard63 x z)
- 
- (r0:721*0+373*0 ≤ 443*(x 10/2)+294*uDegree x-115*yDegree x-128*(qDegree x-x 14)-311*qDegree x+ 900*(x 4+x 5)-328*x 5-891*x 6)
- (r1:0 ≤ 1729*(x 10/2)+1271*uDegree x-1226*yDegree x-813*(qDegree x-x 14)-887*qDegree x+ 6000*(x 4+x 5)-2073*x 5-6000*x 6)
- (r2:0 ≤ 1828*(x 10/2)+1172*uDegree x-455*yDegree x-514*(qDegree x-x 14)-1272*qDegree x+ 6000*(x 4+x 5)-2179*x 5-6000*x 6)
- (r3:8700*0+4850*0 ≤ 3002*(x 10/2)+1925*uDegree x-751*yDegree x-847*(qDegree x-x 14)-2088*qDegree x+6000*(x 4+x 5)-956*x 5-5999*x 6)
- (r4:0 ≤ 2125*(x 10/2)+2119*uDegree x-2114*yDegree x-1311*(qDegree x-x 14)-1064*qDegree x+3474*(x 4+x 5)-25*x 5-1509*x 6)
- (r5:0 ≤ 4*(x 10/2)+uDegree x-yDegree x-(qDegree x-x 14)-2*qDegree x+ 12*(x 4+x 5)-4*x 5-8*x 6+2*x 23)
- (r7:908*0+481*0+41*0 ≤ 359*(x 10/2)+122*uDegree x-43*yDegree x-68*(qDegree x-x 14)-219*qDegree x+662*(x 4+x 5)-160*x 5-578*x 6)
- (r9:27*0+16*0-32*0≤9*(x 10/2)+7*uDegree x-2*yDegree x-2*(qDegree x-x 14)-9*qDegree x+17*(x 4+x 5)-22*x 6+2*x 9) : FitsBare69 x z := by
- simp only[qDegree,uDegree,yDegree] at r0 r1 r2 r3 r4 r5 r7 r9
+ (r0:721*0+373*0<=443*(x 10/2)+294*x_C x-115*xKB x-128*(x_B x-x 14)-311*x_B x+ 900*(x 4+x 5)-328*x 5-891*x 6)
+ (r1:0<=1729*(x 10/2)+1271*x_C x-1226*xKB x-813*(x_B x-x 14)-887*x_B x+ 6000*(x 4+x 5)-2073*x 5-6000*x 6)
+ (r2:0<=1828*(x 10/2)+1172*x_C x-455*xKB x-514*(x_B x-x 14)-1272*x_B x+ 6000*(x 4+x 5)-2179*x 5-6000*x 6)
+ (r3:8700*0+4850*0<=3002*(x 10/2)+1925*x_C x-751*xKB x-847*(x_B x-x 14)-2088*x_B x+6000*(x 4+x 5)-956*x 5-5999*x 6)
+ (r4:0<=2125*(x 10/2)+2119*x_C x-2114*xKB x-1311*(x_B x-x 14)-1064*x_B x+3474*(x 4+x 5)-25*x 5-1509*x 6)
+ (r5:0<=4*(x 10/2)+x_C x-xKB x-(x_B x-x 14)-2*x_B x+ 12*(x 4+x 5)-4*x 5-8*x 6+2*x 23)
+ (r7:908*0+481*0+41*0<=359*(x 10/2)+122*x_C x-43*xKB x-68*(x_B x-x 14)-219*x_B x+662*(x 4+x 5)-160*x 5-578*x 6)
+ (r9:27*0+16*0-32*0<=9*(x 10/2)+7*x_C x-2*xKB x-2*(x_B x-x 14)-9*x_B x+17*(x 4+x 5)-22*x 6+2*x 9):FitsBare69 x z:=by
+ simp only[x_B,x_C,xKB] at r0 r1 r2 r3 r4 r5 r7 r9
  obtain ⟨n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,_,_,_,s⟩:=base.row
  unfold terminalSmall.uhg at n0;unfold terminalSmall.uhV at n1;unfold terminalSmall.uhZ at n3
  unfold terminalSmall.uhN at p8;unfold terminalSmall.uhl at p9;unfold terminalSmall.uhW at p10
@@ -75,23 +72,21 @@ theorem uCd1 {x:ℕ→ℚ} {z:ℚ}
  have op1:=base.op1
  have op2:=base.op2
  have op3:=base.op3
- simp only[directObjective,leadingObjective,uhL] at op1 op2 op3
- unfold sRow qDegree at s
+ simp only[J4w,J4o,uhL] at op1 op2 op3
+ unfold Jaq x_B at s
  exfalso;linarith only[n0,n1,n3,p8,p9,p10,p11,p14,p15,p17,gate.short41b,r1,r9]
-theorem uCd2 {x:ℕ→ℚ} {z:ℚ}
+theorem jxe {x:ℕ->ℚ} {z:ℚ}
  (base:BareCore69 x z) (gate:StableGuard63 x z)
- 
- (r0:721*0+373*0 ≤ 443*(x 10/2)+294*uDegree x-115*yDegree x-128*(qDegree x-x 14)-311*qDegree x+ 900*(x 4+x 5)-328*x 5-891*x 6)
- (r1:0 ≤ 1729*(x 10/2)+1271*uDegree x-1226*yDegree x-813*(qDegree x-x 14)-887*qDegree x+ 6000*(x 4+x 5)-2073*x 5-6000*x 6)
- (r2:0 ≤ 1828*(x 10/2)+1172*uDegree x-455*yDegree x-514*(qDegree x-x 14)-1272*qDegree x+ 6000*(x 4+x 5)-2179*x 5-6000*x 6)
- (r3:8700*0+4850*0 ≤ 3002*(x 10/2)+1925*uDegree x-751*yDegree x-847*(qDegree x-x 14)-2088*qDegree x+6000*(x 4+x 5)-956*x 5-5999*x 6)
- (r4:0 ≤ 2125*(x 10/2)+2119*uDegree x-2114*yDegree x-1311*(qDegree x-x 14)-1064*qDegree x+3474*(x 4+x 5)-25*x 5-1509*x 6)
- (r5:0 ≤ 4*(x 10/2)+uDegree x-yDegree x-(qDegree x-x 14)-2*qDegree x+ 12*(x 4+x 5)-4*x 5-8*x 6+2*x 23)
- (r7:908*0+481*0+41*0 ≤ 359*(x 10/2)+122*uDegree x-43*yDegree x-68*(qDegree x-x 14)-219*qDegree x+662*(x 4+x 5)-160*x 5-578*x 6)
- (r10:1676*0+985*0-24*0≤522*(x 10/2)+463*uDegree x-140*yDegree x-169*(qDegree x-x 14)-422*qDegree x+1219*(x 4+x 5)-1198*x 6+ 264*(x 16-(x 17-x 19)/2-1)+2229*(8+yDegree x/128+(x 18-x 19)/32))
- (r11:0≤201*(x 10/2)+86*uDegree x-85*yDegree x-68*(qDegree x-x 14)-101*qDegree x+(0)+389*(x 4+x 5)-13*x 5-573*x 6+78*(x 16-(x 17-x 19)/2-1)+(2229*(8+yDegree x/128+(x 18-x 19)/32))+88*x 23)
- (r12:0≤341*(x 10/2)+661*uDegree x-520*yDegree x-325*(qDegree x-x 14)-241*qDegree x+141*(0)+948*(x 4+x 5)-1211*x 6+141*(x 16-(x 17-x 19)/2-1)+(2229*(8+yDegree x/128+(x 18-x 19)/32))-129*((x 18-x 19)/2)) : FitsBare69 x z := by
- simp only[qDegree,uDegree,yDegree] at r0 r1 r2 r3 r4 r5 r7 r10 r11 r12
+ (r0:721*0+373*0<=443*(x 10/2)+294*x_C x-115*xKB x-128*(x_B x-x 14)-311*x_B x+ 900*(x 4+x 5)-328*x 5-891*x 6)
+ (r1:0<=1729*(x 10/2)+1271*x_C x-1226*xKB x-813*(x_B x-x 14)-887*x_B x+ 6000*(x 4+x 5)-2073*x 5-6000*x 6)
+ (r2:0<=1828*(x 10/2)+1172*x_C x-455*xKB x-514*(x_B x-x 14)-1272*x_B x+ 6000*(x 4+x 5)-2179*x 5-6000*x 6)
+ (r3:8700*0+4850*0<=3002*(x 10/2)+1925*x_C x-751*xKB x-847*(x_B x-x 14)-2088*x_B x+6000*(x 4+x 5)-956*x 5-5999*x 6)
+ (r4:0<=2125*(x 10/2)+2119*x_C x-2114*xKB x-1311*(x_B x-x 14)-1064*x_B x+3474*(x 4+x 5)-25*x 5-1509*x 6)
+ (r5:0<=4*(x 10/2)+x_C x-xKB x-(x_B x-x 14)-2*x_B x+ 12*(x 4+x 5)-4*x 5-8*x 6+2*x 23)
+ (r7:908*0+481*0+41*0<=359*(x 10/2)+122*x_C x-43*xKB x-68*(x_B x-x 14)-219*x_B x+662*(x 4+x 5)-160*x 5-578*x 6)
+ (r10:1676*0+985*0-24*0<=522*(x 10/2)+463*x_C x-140*xKB x-169*(x_B x-x 14)-422*x_B x+1219*(x 4+x 5)-1198*x 6+ 264*(x 16-(x 17-x 19)/2-1)+2229*(8+xKB x/128+(x 18-x 19)/32))
+ (r11:0<=404727301*(x 10/2)+499273259*x_C x-195546093*xKB x-247612123*(x_B x-x 14)-221406073*x_B x+38084854*(0)+1000000003*(x 4+x 5)-18302499*x 5-934839091*x 6+1000000003*(8+xKB x/128+(x 18-x 19)/32)+366642438*(0)-132821148*x 9):FitsBare69 x z:=by
+ simp only[x_B,x_C,xKB] at r0 r1 r2 r3 r4 r5 r7 r10 r11
  obtain ⟨n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,_,_,_,s⟩:=base.row
  unfold terminalSmall.uhg at n0;unfold terminalSmall.uhV at n1;unfold terminalSmall.uhZ at n3
  unfold terminalSmall.uhN at p8;unfold terminalSmall.uhl at p9;unfold terminalSmall.uhW at p10
@@ -101,54 +96,20 @@ theorem uCd2 {x:ℕ→ℚ} {z:ℚ}
  have op1:=base.op1
  have op2:=base.op2
  have op3:=base.op3
- simp only[directObjective,leadingObjective,uhL] at op1 op2 op3
- unfold sRow qDegree at s
- rcases uAAX base.row with cc|⟨cc,pp,bb⟩
- ·have mx0:=le_max_left (0:ℚ) (max (x 6) (x 23))
-  have mx1:=(le_max_left (x 6) (x 23)).trans (le_max_right (0:ℚ) _)
-  have mx2:=(le_max_right (x 6) (x 23)).trans (le_max_right (0:ℚ) _)
-  refine ⟨?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ⟩
-  ·linarith only[n0,p8,p9,p10,p11,p14,p15,p17,odd,s,gate.short41b,r0]
-  ·linarith only[base.hz,n0,p8,p9,p10,p11,p14,p15,p17,s,gate.wr72,gate.crossPlus73,r2]
-  ·linarith only[n0,n1,n3,p8,p9,p10,p11,p14,p15,p17,gate.cross13,r0]
-  ·linarith only[n0,p8,p9,p10,p11,p14,p15,p17,gate.short41b,r0,r1,r2]
-  ·linarith only[n0,n1,p8,p9,p10,p11,p14,p15,p17,op3,r0,r1,r2]
-  ·linarith only[n0,n1,p8,p9,p10,p11,p14,p15,p17,odd,s,gate.cross13,r0]
-  ·linarith only[base.hz,n0,n3,p8,p9,p10,p11,p12,p13,p14,p15,p17,s,gate.crossFour73,r10]
-  ·linarith only[n0,p8,p9,p10,p11,p14,p15,p17,gate.short41b,r0,r1,r2]
-  ·linarith only[base.hz,n0,n1,n3,p9,p10,p14,p15,p17,gate.crossPlus73,r0,r1]
-  ·linarith only[n0,n1,n3,p9,p10,p11,p12,p13,p15,p16,p17,gate.short41b,r1,r12,cc]
-  ·linarith only[n0,n1,p8,p9,p10,p11,p12,p13,p14,p15,p17,gate.short41b,r1,r4,r11,mx2]
-  ·by_contra! hd; obtain ⟨d0,d1⟩:=hd; linarith only[n0,n1,n3,p9,p10,p14,p15,p17,gate.short41b,gate.crossFour68,r1,r7,d0]
- ·unfold terminalSmall.umR at cc;unfold terminalSmall.utU at pp
-  have mx0:=le_max_left (0:ℚ) (max (x 6) (x 23))
-  have mx1:=(le_max_left (x 6) (x 23)).trans (le_max_right (0:ℚ) _)
-  have mx2:=(le_max_right (x 6) (x 23)).trans (le_max_right (0:ℚ) _)
-  refine ⟨?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ,?_ ⟩
-  ·linarith only[n0,p8,p9,p10,p11,p14,p15,p17,odd,s,gate.short41b,r0]
-  ·linarith only[base.hz,n0,p8,p9,p10,p11,p14,p15,p17,s,gate.wr72,gate.crossPlus73,r2]
-  ·linarith only[n0,n1,n3,p8,p9,p10,p11,p14,p15,p17,gate.cross13,r0]
-  ·linarith only[n0,p8,p9,p10,p11,p14,p15,p17,s,gate.wr72,r0,r2]
-  ·linarith only[n0,n1,p8,p9,p10,p11,p14,p15,p17,s,gate.crossPlus73,r0,r2]
-  ·linarith only[base.hz,n0,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,op3,r10,pp]
-  ·linarith only[base.hz,n0,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,gate.crossFour68,r10,pp]
-  ·linarith only[n0,p8,p9,p10,p11,p14,p15,p17,s,gate.wr72,r0,r2]
-  ·linarith only[base.hz,n0,n1,p8,p9,p10,p12,p13,p14,p15,p16,p17,op3,r10,cc,pp]
-  ·linarith only[base.hz,n0,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,gate.crossFour73,r10,pp]
-  ·linarith only[n0,n1,n3,p9,p10,p14,p15,p16,p17,gate.wr72,r2,r10,pp,mx0]
-  ·by_contra! hd; obtain ⟨d0,d1⟩:=hd; linarith only[base.hz,n0,p8,p9,p10,p11,p12,p13,p14,p15,p16,op1,gate.highPeak72,r10,cc,pp,d0]
-theorem uCd3 {x:ℕ→ℚ} {z:ℚ}
+ simp only[J4w,J4o,uhL] at op1 op2 op3
+ unfold Jaq x_B at s
+ exfalso;linarith only[n0,n1,n3,p9,p10,p14,p15,p17,s,gate.short41b,r0,r11]
+theorem jyb {x:ℕ->ℚ} {z:ℚ}
  (base:BareCore69 x z) (gate:StableGuard63 x z)
- 
- (r0:721*0+373*0 ≤ 443*(x 10/2)+294*uDegree x-115*yDegree x-128*(qDegree x-x 14)-311*qDegree x+ 900*(x 4+x 5)-328*x 5-891*x 6)
- (r1:0 ≤ 1729*(x 10/2)+1271*uDegree x-1226*yDegree x-813*(qDegree x-x 14)-887*qDegree x+ 6000*(x 4+x 5)-2073*x 5-6000*x 6)
- (r2:0 ≤ 1828*(x 10/2)+1172*uDegree x-455*yDegree x-514*(qDegree x-x 14)-1272*qDegree x+ 6000*(x 4+x 5)-2179*x 5-6000*x 6)
- (r3:8700*0+4850*0 ≤ 3002*(x 10/2)+1925*uDegree x-751*yDegree x-847*(qDegree x-x 14)-2088*qDegree x+6000*(x 4+x 5)-956*x 5-5999*x 6)
- (r4:0 ≤ 2125*(x 10/2)+2119*uDegree x-2114*yDegree x-1311*(qDegree x-x 14)-1064*qDegree x+3474*(x 4+x 5)-25*x 5-1509*x 6)
- (r5:0 ≤ 4*(x 10/2)+uDegree x-yDegree x-(qDegree x-x 14)-2*qDegree x+ 12*(x 4+x 5)-4*x 5-8*x 6+2*x 23)
- (r7:908*0+481*0+41*0 ≤ 359*(x 10/2)+122*uDegree x-43*yDegree x-68*(qDegree x-x 14)-219*qDegree x+662*(x 4+x 5)-160*x 5-578*x 6)
- (r13:404*0+316*0-632*0≤157*(x 10/2)+159*uDegree x-2*yDegree x+69*(qDegree x-x 14)-298*qDegree x+88*(x 4+x 5)) : FitsBare69 x z := by
- simp only[qDegree,uDegree,yDegree] at r0 r1 r2 r3 r4 r5 r7 r13
+ (r0:721*0+373*0<=443*(x 10/2)+294*x_C x-115*xKB x-128*(x_B x-x 14)-311*x_B x+ 900*(x 4+x 5)-328*x 5-891*x 6)
+ (r1:0<=1729*(x 10/2)+1271*x_C x-1226*xKB x-813*(x_B x-x 14)-887*x_B x+ 6000*(x 4+x 5)-2073*x 5-6000*x 6)
+ (r2:0<=1828*(x 10/2)+1172*x_C x-455*xKB x-514*(x_B x-x 14)-1272*x_B x+ 6000*(x 4+x 5)-2179*x 5-6000*x 6)
+ (r3:8700*0+4850*0<=3002*(x 10/2)+1925*x_C x-751*xKB x-847*(x_B x-x 14)-2088*x_B x+6000*(x 4+x 5)-956*x 5-5999*x 6)
+ (r4:0<=2125*(x 10/2)+2119*x_C x-2114*xKB x-1311*(x_B x-x 14)-1064*x_B x+3474*(x 4+x 5)-25*x 5-1509*x 6)
+ (r5:0<=4*(x 10/2)+x_C x-xKB x-(x_B x-x 14)-2*x_B x+ 12*(x 4+x 5)-4*x 5-8*x 6+2*x 23)
+ (r7:908*0+481*0+41*0<=359*(x 10/2)+122*x_C x-43*xKB x-68*(x_B x-x 14)-219*x_B x+662*(x 4+x 5)-160*x 5-578*x 6)
+ (r12:404*0+316*0-632*0<=157*(x 10/2)+159*x_C x-2*xKB x+69*(x_B x-x 14)-298*x_B x+88*(x 4+x 5)):FitsBare69 x z:=by
+ simp only[x_B,x_C,xKB] at r0 r1 r2 r3 r4 r5 r7 r12
  obtain ⟨n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,_,_,_,s⟩:=base.row
  unfold terminalSmall.uhg at n0;unfold terminalSmall.uhV at n1;unfold terminalSmall.uhZ at n3
  unfold terminalSmall.uhN at p8;unfold terminalSmall.uhl at p9;unfold terminalSmall.uhW at p10
@@ -158,22 +119,21 @@ theorem uCd3 {x:ℕ→ℚ} {z:ℚ}
  have op1:=base.op1
  have op2:=base.op2
  have op3:=base.op3
- simp only[directObjective,leadingObjective,uhL] at op1 op2 op3
- unfold sRow qDegree at s
- exfalso;linarith only[n0,n1,p8,p9,p10,p11,p14,p15,p17,odd,gate.short41b,r1,r13]
-theorem uCeT {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
+ simp only[J4w,J4o,uhL] at op1 op2 op3
+ unfold Jaq x_B at s
+ exfalso;linarith only[n0,n1,p8,p9,p10,p11,p14,p15,p17,odd,gate.short41b,r1,r12]
+theorem jyc {x:ℕ->ℚ} {z ee db dt du ix sl back:ℚ}
  (gate:StableGuard63 x z) (fit:FitsBare69 x z)
- (mv:MoveBare69 x z ee db dt du ix sl back) (bound:du≤db)
- 
- (r0:721*db+373*(2*dt+du) ≤ 443*(x 10/2)+294*uDegree x-115*yDegree x-128*(qDegree x-x 14)-311*qDegree x+ 900*(x 4+x 5)-328*x 5-891*x 6)
- (r1:0 ≤ 1729*(x 10/2)+1271*uDegree x-1226*yDegree x-813*(qDegree x-x 14)-887*qDegree x+ 6000*(x 4+x 5)-2073*x 5-6000*x 6)
- (r2:0 ≤ 1828*(x 10/2)+1172*uDegree x-455*yDegree x-514*(qDegree x-x 14)-1272*qDegree x+ 6000*(x 4+x 5)-2179*x 5-6000*x 6)
- (r3:8700*db+4850*(2*dt+du) ≤ 3002*(x 10/2)+1925*uDegree x-751*yDegree x-847*(qDegree x-x 14)-2088*qDegree x+6000*(x 4+x 5)-956*x 5-5999*x 6)
- (r4:0 ≤ 2125*(x 10/2)+2119*uDegree x-2114*yDegree x-1311*(qDegree x-x 14)-1064*qDegree x+3474*(x 4+x 5)-25*x 5-1509*x 6)
- (r5:0 ≤ 4*(x 10/2)+uDegree x-yDegree x-(qDegree x-x 14)-2*qDegree x+ 12*(x 4+x 5)-4*x 5-8*x 6+2*x 23)
- (r6:106*db+62*(2*dt+du)-49*dt ≤ 38*(x 10/2)+24*uDegree x-10*yDegree x-6*(qDegree x-x 14)-32*qDegree x+75*(x 4+x 5)-75*x 6) : Price72 (x 1) (x 4) (x 5) (x 6) db dt du ix back := by
+ (mv:MoveBare69 x z ee db dt du ix sl back) (bound:du<=db)
+ (r0:721*db+373*(2*dt+du)<=443*(x 10/2)+294*x_C x-115*xKB x-128*(x_B x-x 14)-311*x_B x+ 900*(x 4+x 5)-328*x 5-891*x 6)
+ (r1:0<=1729*(x 10/2)+1271*x_C x-1226*xKB x-813*(x_B x-x 14)-887*x_B x+ 6000*(x 4+x 5)-2073*x 5-6000*x 6)
+ (r2:0<=1828*(x 10/2)+1172*x_C x-455*xKB x-514*(x_B x-x 14)-1272*x_B x+ 6000*(x 4+x 5)-2179*x 5-6000*x 6)
+ (r3:8700*db+4850*(2*dt+du)<=3002*(x 10/2)+1925*x_C x-751*xKB x-847*(x_B x-x 14)-2088*x_B x+6000*(x 4+x 5)-956*x 5-5999*x 6)
+ (r4:0<=2125*(x 10/2)+2119*x_C x-2114*xKB x-1311*(x_B x-x 14)-1064*x_B x+3474*(x 4+x 5)-25*x 5-1509*x 6)
+ (r5:0<=4*(x 10/2)+x_C x-xKB x-(x_B x-x 14)-2*x_B x+ 12*(x 4+x 5)-4*x 5-8*x 6+2*x 23)
+ (r6:106*db+62*(2*dt+du)-49*dt<=38*(x 10/2)+24*x_C x-10*xKB x-6*(x_B x-x 14)-32*x_B x+75*(x 4+x 5)-75*x 6):Price72 (x 1) (x 4) (x 5) (x 6) db dt du ix back:=by
  have base:=mv.core
- simp only[qDegree,uDegree,yDegree] at r0 r1 r2 r3 r4 r5 r6
+ simp only[x_B,x_C,xKB] at r0 r1 r2 r3 r4 r5 r6
  obtain ⟨n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,_,_,_,s⟩:=base.row
  unfold terminalSmall.uhg at n0;unfold terminalSmall.uhV at n1;unfold terminalSmall.uhZ at n3
  unfold terminalSmall.uhN at p8;unfold terminalSmall.uhl at p9;unfold terminalSmall.uhW at p10
@@ -183,23 +143,22 @@ theorem uCeT {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
  have op1:=base.op1
  have op2:=base.op2
  have op3:=base.op3
- simp only[directObjective,leadingObjective,uhL] at op1 op2 op3
- unfold sRow qDegree at s
+ simp only[J4w,J4o,uhL] at op1 op2 op3
+ unfold Jaq x_B at s
  exfalso;linarith only[n0,n1,n3,p8,p9,p10,p11,p14,p15,p17,s,gate.short41b,mv.dn,mv.tn,mv.un,r6]
-theorem uCeU {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
+theorem jBo {x:ℕ->ℚ} {z ee db dt du ix sl back:ℚ}
  (gate:StableGuard63 x z) (fit:FitsBare69 x z)
- (mv:MoveBare69 x z ee db dt du ix sl back) (bound:du≤db)
- 
- (r0:721*db+373*(2*dt+du) ≤ 443*(x 10/2)+294*uDegree x-115*yDegree x-128*(qDegree x-x 14)-311*qDegree x+ 900*(x 4+x 5)-328*x 5-891*x 6)
- (r1:0 ≤ 1729*(x 10/2)+1271*uDegree x-1226*yDegree x-813*(qDegree x-x 14)-887*qDegree x+ 6000*(x 4+x 5)-2073*x 5-6000*x 6)
- (r2:0 ≤ 1828*(x 10/2)+1172*uDegree x-455*yDegree x-514*(qDegree x-x 14)-1272*qDegree x+ 6000*(x 4+x 5)-2179*x 5-6000*x 6)
- (r3:8700*db+4850*(2*dt+du) ≤ 3002*(x 10/2)+1925*uDegree x-751*yDegree x-847*(qDegree x-x 14)-2088*qDegree x+6000*(x 4+x 5)-956*x 5-5999*x 6)
- (r4:0 ≤ 2125*(x 10/2)+2119*uDegree x-2114*yDegree x-1311*(qDegree x-x 14)-1064*qDegree x+3474*(x 4+x 5)-25*x 5-1509*x 6)
- (r5:0 ≤ 4*(x 10/2)+uDegree x-yDegree x-(qDegree x-x 14)-2*qDegree x+ 12*(x 4+x 5)-4*x 5-8*x 6+2*x 23)
- (r7:908*db+481*(2*dt+du)+41*dt ≤ 359*(x 10/2)+122*uDegree x-43*yDegree x-68*(qDegree x-x 14)-219*qDegree x+662*(x 4+x 5)-160*x 5-578*x 6)
- (r8:0 ≤ 24*(x 10/2)+18*uDegree x-8*yDegree x-3*(qDegree x-x 14)-23*qDegree x+72*(x 4+x 5)-36*x 6) : Price72 (x 1) (x 4) (x 5) (x 6) db dt du ix back := by
+ (mv:MoveBare69 x z ee db dt du ix sl back) (bound:du<=db)
+ (r0:721*db+373*(2*dt+du)<=443*(x 10/2)+294*x_C x-115*xKB x-128*(x_B x-x 14)-311*x_B x+ 900*(x 4+x 5)-328*x 5-891*x 6)
+ (r1:0<=1729*(x 10/2)+1271*x_C x-1226*xKB x-813*(x_B x-x 14)-887*x_B x+ 6000*(x 4+x 5)-2073*x 5-6000*x 6)
+ (r2:0<=1828*(x 10/2)+1172*x_C x-455*xKB x-514*(x_B x-x 14)-1272*x_B x+ 6000*(x 4+x 5)-2179*x 5-6000*x 6)
+ (r3:8700*db+4850*(2*dt+du)<=3002*(x 10/2)+1925*x_C x-751*xKB x-847*(x_B x-x 14)-2088*x_B x+6000*(x 4+x 5)-956*x 5-5999*x 6)
+ (r4:0<=2125*(x 10/2)+2119*x_C x-2114*xKB x-1311*(x_B x-x 14)-1064*x_B x+3474*(x 4+x 5)-25*x 5-1509*x 6)
+ (r5:0<=4*(x 10/2)+x_C x-xKB x-(x_B x-x 14)-2*x_B x+ 12*(x 4+x 5)-4*x 5-8*x 6+2*x 23)
+ (r7:908*db+481*(2*dt+du)+41*dt<=359*(x 10/2)+122*x_C x-43*xKB x-68*(x_B x-x 14)-219*x_B x+662*(x 4+x 5)-160*x 5-578*x 6)
+ (r8:0<=24*(x 10/2)+18*x_C x-8*xKB x-3*(x_B x-x 14)-23*x_B x+72*(x 4+x 5)-36*x 6):Price72 (x 1) (x 4) (x 5) (x 6) db dt du ix back:=by
  have base:=mv.core
- simp only[qDegree,uDegree,yDegree] at r0 r1 r2 r3 r4 r5 r7 r8
+ simp only[x_B,x_C,xKB] at r0 r1 r2 r3 r4 r5 r7 r8
  obtain ⟨n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,_,_,_,s⟩:=base.row
  unfold terminalSmall.uhg at n0;unfold terminalSmall.uhV at n1;unfold terminalSmall.uhZ at n3
  unfold terminalSmall.uhN at p8;unfold terminalSmall.uhl at p9;unfold terminalSmall.uhW at p10
@@ -209,23 +168,22 @@ theorem uCeU {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
  have op1:=base.op1
  have op2:=base.op2
  have op3:=base.op3
- simp only[directObjective,leadingObjective,uhL] at op1 op2 op3
- unfold sRow qDegree at s
- exfalso;linarith only[n0,p8,p9,p10,p11,p14,p15,p17,gate.short41b,mv.dn,mv.tn,mv.un,r0,r1,r2,r8]
-theorem uCeV {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
+ simp only[J4w,J4o,uhL] at op1 op2 op3
+ unfold Jaq x_B at s
+ exfalso;linarith only[n0,p8,p9,p10,p11,p14,p15,p17,gate.short41b,fit.volume,mv.dn,mv.tn,mv.un,r0,r2,r8]
+theorem jBu {x:ℕ->ℚ} {z ee db dt du ix sl back:ℚ}
  (gate:StableGuard63 x z) (fit:FitsBare69 x z)
- (mv:MoveBare69 x z ee db dt du ix sl back) (bound:du≤db)
- 
- (r0:721*db+373*(2*dt+du) ≤ 443*(x 10/2)+294*uDegree x-115*yDegree x-128*(qDegree x-x 14)-311*qDegree x+ 900*(x 4+x 5)-328*x 5-891*x 6)
- (r1:0 ≤ 1729*(x 10/2)+1271*uDegree x-1226*yDegree x-813*(qDegree x-x 14)-887*qDegree x+ 6000*(x 4+x 5)-2073*x 5-6000*x 6)
- (r2:0 ≤ 1828*(x 10/2)+1172*uDegree x-455*yDegree x-514*(qDegree x-x 14)-1272*qDegree x+ 6000*(x 4+x 5)-2179*x 5-6000*x 6)
- (r3:8700*db+4850*(2*dt+du) ≤ 3002*(x 10/2)+1925*uDegree x-751*yDegree x-847*(qDegree x-x 14)-2088*qDegree x+6000*(x 4+x 5)-956*x 5-5999*x 6)
- (r4:0 ≤ 2125*(x 10/2)+2119*uDegree x-2114*yDegree x-1311*(qDegree x-x 14)-1064*qDegree x+3474*(x 4+x 5)-25*x 5-1509*x 6)
- (r5:0 ≤ 4*(x 10/2)+uDegree x-yDegree x-(qDegree x-x 14)-2*qDegree x+ 12*(x 4+x 5)-4*x 5-8*x 6+2*x 23)
- (r7:908*db+481*(2*dt+du)+41*dt ≤ 359*(x 10/2)+122*uDegree x-43*yDegree x-68*(qDegree x-x 14)-219*qDegree x+662*(x 4+x 5)-160*x 5-578*x 6)
- (r9:27*db+16*(2*dt+du)-32*dt≤9*(x 10/2)+7*uDegree x-2*yDegree x-2*(qDegree x-x 14)-9*qDegree x+17*(x 4+x 5)-22*x 6+2*x 9) : Price72 (x 1) (x 4) (x 5) (x 6) db dt du ix back := by
+ (mv:MoveBare69 x z ee db dt du ix sl back) (bound:du<=db)
+ (r0:721*db+373*(2*dt+du)<=443*(x 10/2)+294*x_C x-115*xKB x-128*(x_B x-x 14)-311*x_B x+ 900*(x 4+x 5)-328*x 5-891*x 6)
+ (r1:0<=1729*(x 10/2)+1271*x_C x-1226*xKB x-813*(x_B x-x 14)-887*x_B x+ 6000*(x 4+x 5)-2073*x 5-6000*x 6)
+ (r2:0<=1828*(x 10/2)+1172*x_C x-455*xKB x-514*(x_B x-x 14)-1272*x_B x+ 6000*(x 4+x 5)-2179*x 5-6000*x 6)
+ (r3:8700*db+4850*(2*dt+du)<=3002*(x 10/2)+1925*x_C x-751*xKB x-847*(x_B x-x 14)-2088*x_B x+6000*(x 4+x 5)-956*x 5-5999*x 6)
+ (r4:0<=2125*(x 10/2)+2119*x_C x-2114*xKB x-1311*(x_B x-x 14)-1064*x_B x+3474*(x 4+x 5)-25*x 5-1509*x 6)
+ (r5:0<=4*(x 10/2)+x_C x-xKB x-(x_B x-x 14)-2*x_B x+ 12*(x 4+x 5)-4*x 5-8*x 6+2*x 23)
+ (r7:908*db+481*(2*dt+du)+41*dt<=359*(x 10/2)+122*x_C x-43*xKB x-68*(x_B x-x 14)-219*x_B x+662*(x 4+x 5)-160*x 5-578*x 6)
+ (r9:27*db+16*(2*dt+du)-32*dt<=9*(x 10/2)+7*x_C x-2*xKB x-2*(x_B x-x 14)-9*x_B x+17*(x 4+x 5)-22*x 6+2*x 9):Price72 (x 1) (x 4) (x 5) (x 6) db dt du ix back:=by
  have base:=mv.core
- simp only[qDegree,uDegree,yDegree] at r0 r1 r2 r3 r4 r5 r7 r9
+ simp only[x_B,x_C,xKB] at r0 r1 r2 r3 r4 r5 r7 r9
  obtain ⟨n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,_,_,_,s⟩:=base.row
  unfold terminalSmall.uhg at n0;unfold terminalSmall.uhV at n1;unfold terminalSmall.uhZ at n3
  unfold terminalSmall.uhN at p8;unfold terminalSmall.uhl at p9;unfold terminalSmall.uhW at p10
@@ -235,25 +193,23 @@ theorem uCeV {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
  have op1:=base.op1
  have op2:=base.op2
  have op3:=base.op3
- simp only[directObjective,leadingObjective,uhL] at op1 op2 op3
- unfold sRow qDegree at s
- exfalso;linarith only[n0,n1,n3,p8,p9,p10,p11,p14,p15,p17,gate.short41b,fit.volume,mv.dn,mv.un,r9]
-theorem uCeW {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
+ simp only[J4w,J4o,uhL] at op1 op2 op3
+ unfold Jaq x_B at s
+ exfalso;linarith only[n0,n1,n3,p8,p9,p10,p11,p14,p15,p17,gate.extra534,fit.volume,mv.dn,mv.un,r9]
+theorem jBv {x:ℕ->ℚ} {z ee db dt du ix sl back:ℚ}
  (gate:StableGuard63 x z) (fit:FitsBare69 x z)
- (mv:MoveBare69 x z ee db dt du ix sl back) (bound:du≤db)
- 
- (r0:721*db+373*(2*dt+du) ≤ 443*(x 10/2)+294*uDegree x-115*yDegree x-128*(qDegree x-x 14)-311*qDegree x+ 900*(x 4+x 5)-328*x 5-891*x 6)
- (r1:0 ≤ 1729*(x 10/2)+1271*uDegree x-1226*yDegree x-813*(qDegree x-x 14)-887*qDegree x+ 6000*(x 4+x 5)-2073*x 5-6000*x 6)
- (r2:0 ≤ 1828*(x 10/2)+1172*uDegree x-455*yDegree x-514*(qDegree x-x 14)-1272*qDegree x+ 6000*(x 4+x 5)-2179*x 5-6000*x 6)
- (r3:8700*db+4850*(2*dt+du) ≤ 3002*(x 10/2)+1925*uDegree x-751*yDegree x-847*(qDegree x-x 14)-2088*qDegree x+6000*(x 4+x 5)-956*x 5-5999*x 6)
- (r4:0 ≤ 2125*(x 10/2)+2119*uDegree x-2114*yDegree x-1311*(qDegree x-x 14)-1064*qDegree x+3474*(x 4+x 5)-25*x 5-1509*x 6)
- (r5:0 ≤ 4*(x 10/2)+uDegree x-yDegree x-(qDegree x-x 14)-2*qDegree x+ 12*(x 4+x 5)-4*x 5-8*x 6+2*x 23)
- (r7:908*db+481*(2*dt+du)+41*dt ≤ 359*(x 10/2)+122*uDegree x-43*yDegree x-68*(qDegree x-x 14)-219*qDegree x+662*(x 4+x 5)-160*x 5-578*x 6)
- (r10:1676*db+985*(2*dt+du)-24*dt≤522*(x 10/2)+463*uDegree x-140*yDegree x-169*(qDegree x-x 14)-422*qDegree x+1219*(x 4+x 5)-1198*x 6+ 264*(x 16-(x 17-x 19)/2-1)+2229*(8+yDegree x/128+(x 18-x 19)/32))
- (r11:0≤201*(x 10/2)+86*uDegree x-85*yDegree x-68*(qDegree x-x 14)-101*qDegree x+(0)+389*(x 4+x 5)-13*x 5-573*x 6+78*(x 16-(x 17-x 19)/2-1)+(2229*(8+yDegree x/128+(x 18-x 19)/32))+88*x 23)
- (r12:0≤341*(x 10/2)+661*uDegree x-520*yDegree x-325*(qDegree x-x 14)-241*qDegree x+141*(0)+948*(x 4+x 5)-1211*x 6+141*(x 16-(x 17-x 19)/2-1)+(2229*(8+yDegree x/128+(x 18-x 19)/32))-129*((x 18-x 19)/2)) : Price72 (x 1) (x 4) (x 5) (x 6) db dt du ix back := by
+ (mv:MoveBare69 x z ee db dt du ix sl back) (bound:du<=db)
+ (r0:721*db+373*(2*dt+du)<=443*(x 10/2)+294*x_C x-115*xKB x-128*(x_B x-x 14)-311*x_B x+ 900*(x 4+x 5)-328*x 5-891*x 6)
+ (r1:0<=1729*(x 10/2)+1271*x_C x-1226*xKB x-813*(x_B x-x 14)-887*x_B x+ 6000*(x 4+x 5)-2073*x 5-6000*x 6)
+ (r2:0<=1828*(x 10/2)+1172*x_C x-455*xKB x-514*(x_B x-x 14)-1272*x_B x+ 6000*(x 4+x 5)-2179*x 5-6000*x 6)
+ (r3:8700*db+4850*(2*dt+du)<=3002*(x 10/2)+1925*x_C x-751*xKB x-847*(x_B x-x 14)-2088*x_B x+6000*(x 4+x 5)-956*x 5-5999*x 6)
+ (r4:0<=2125*(x 10/2)+2119*x_C x-2114*xKB x-1311*(x_B x-x 14)-1064*x_B x+3474*(x 4+x 5)-25*x 5-1509*x 6)
+ (r5:0<=4*(x 10/2)+x_C x-xKB x-(x_B x-x 14)-2*x_B x+ 12*(x 4+x 5)-4*x 5-8*x 6+2*x 23)
+ (r7:908*db+481*(2*dt+du)+41*dt<=359*(x 10/2)+122*x_C x-43*xKB x-68*(x_B x-x 14)-219*x_B x+662*(x 4+x 5)-160*x 5-578*x 6)
+ (r10:1676*db+985*(2*dt+du)-24*dt<=522*(x 10/2)+463*x_C x-140*xKB x-169*(x_B x-x 14)-422*x_B x+1219*(x 4+x 5)-1198*x 6+ 264*(x 16-(x 17-x 19)/2-1)+2229*(8+xKB x/128+(x 18-x 19)/32))
+ (r11:0<=404727301*(x 10/2)+499273259*x_C x-195546093*xKB x-247612123*(x_B x-x 14)-221406073*x_B x+38084854*(0)+1000000003*(x 4+x 5)-18302499*x 5-934839091*x 6+1000000003*(8+xKB x/128+(x 18-x 19)/32)+366642438*(0)-132821148*x 9):Price72 (x 1) (x 4) (x 5) (x 6) db dt du ix back:=by
  have base:=mv.core
- simp only[qDegree,uDegree,yDegree] at r0 r1 r2 r3 r4 r5 r7 r10 r11 r12
+ simp only[x_B,x_C,xKB] at r0 r1 r2 r3 r4 r5 r7 r10 r11
  obtain ⟨n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,_,_,_,s⟩:=base.row
  unfold terminalSmall.uhg at n0;unfold terminalSmall.uhV at n1;unfold terminalSmall.uhZ at n3
  unfold terminalSmall.uhN at p8;unfold terminalSmall.uhl at p9;unfold terminalSmall.uhW at p10
@@ -263,36 +219,22 @@ theorem uCeW {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
  have op1:=base.op1
  have op2:=base.op2
  have op3:=base.op3
- simp only[directObjective,leadingObjective,uhL] at op1 op2 op3
- unfold sRow qDegree at s
- refine ⟨?_,?_,?_,?_⟩
- ·linarith only[base.hz,n0,p8,p10,p11,p12,p13,p14,p15,p17,gate.crossEven73,fit.high,fit.den,fit.volume,mv.dn,mv.tn,mv.un,mv.sn,mv.ha,r10]
- ·linarith only[base.hz,p8,p9,p10,p11,p12,p13,p14,p15,p17,gate.crossEven73,fit.high,fit.den,fit.volume,mv.dn,mv.tn,mv.un,r10]
- ·intro dn tn un inz; apply or_iff_not_imp_left.mpr; intro d0; push Not at d0; refine ⟨?_,?_,?_⟩
-  ·linarith only[n0,p8,p9,p10,p11,p14,p15,p17,gate.short41b,fit.volume,mv.dn,mv.tn,mv.un,r0,r2]
-  ·linarith only[n0,n1,p8,p9,p10,p11,p12,p13,p14,p15,p17,s,fit.high,mv.dn,mv.tn,mv.un,mv.bn,r10,d0]
-  ·linarith only[n0,n1,p8,p9,p10,p11,p14,p15,p17,odd,mv.dn,mv.tn,mv.un,mv.bn,r0,r1,d0]
- ·intro j l g jn jt jm ln lm gn gm target
-  try simp only[add_zero] at target ⊢
-  constructor
-  ·by_contra! h
-   obtain ⟨d0,d1,d2,d3,d4,d5,d6,d7⟩:=h
-   linarith only[n0,n3,p8,p9,p11,p13,p14,p15,p17,gate.short41b,mv.dn,mv.un,mv.sn,mv.ha,mv.hb,mv.floor71,mv.roof.ldeg,r0,r4,r10,jn,lm,target,d5]
-  ·linarith only[n0,p8,p9,p10,p11,p14,p15,p17,gate.short41b,mv.dn,mv.tn,mv.un,mv.sn,mv.ha,mv.floor71,r0,r1,r2,jn]
-theorem uCeX {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
+ simp only[J4w,J4o,uhL] at op1 op2 op3
+ unfold Jaq x_B at s
+ exfalso;linarith only[n0,n1,n3,p8,p9,p10,p12,p13,p14,p15,p17,s,gate.extra534,mv.dn,mv.tn,mv.un,r10,r11]
+theorem jBw {x:ℕ->ℚ} {z ee db dt du ix sl back:ℚ}
  (gate:StableGuard63 x z) (fit:FitsBare69 x z)
- (mv:MoveBare69 x z ee db dt du ix sl back) (bound:du≤db)
- 
- (r0:721*db+373*(2*dt+du) ≤ 443*(x 10/2)+294*uDegree x-115*yDegree x-128*(qDegree x-x 14)-311*qDegree x+ 900*(x 4+x 5)-328*x 5-891*x 6)
- (r1:0 ≤ 1729*(x 10/2)+1271*uDegree x-1226*yDegree x-813*(qDegree x-x 14)-887*qDegree x+ 6000*(x 4+x 5)-2073*x 5-6000*x 6)
- (r2:0 ≤ 1828*(x 10/2)+1172*uDegree x-455*yDegree x-514*(qDegree x-x 14)-1272*qDegree x+ 6000*(x 4+x 5)-2179*x 5-6000*x 6)
- (r3:8700*db+4850*(2*dt+du) ≤ 3002*(x 10/2)+1925*uDegree x-751*yDegree x-847*(qDegree x-x 14)-2088*qDegree x+6000*(x 4+x 5)-956*x 5-5999*x 6)
- (r4:0 ≤ 2125*(x 10/2)+2119*uDegree x-2114*yDegree x-1311*(qDegree x-x 14)-1064*qDegree x+3474*(x 4+x 5)-25*x 5-1509*x 6)
- (r5:0 ≤ 4*(x 10/2)+uDegree x-yDegree x-(qDegree x-x 14)-2*qDegree x+ 12*(x 4+x 5)-4*x 5-8*x 6+2*x 23)
- (r7:908*db+481*(2*dt+du)+41*dt ≤ 359*(x 10/2)+122*uDegree x-43*yDegree x-68*(qDegree x-x 14)-219*qDegree x+662*(x 4+x 5)-160*x 5-578*x 6)
- (r13:404*db+316*(2*dt+du)-632*dt≤157*(x 10/2)+159*uDegree x-2*yDegree x+69*(qDegree x-x 14)-298*qDegree x+88*(x 4+x 5)) : Price72 (x 1) (x 4) (x 5) (x 6) db dt du ix back := by
+ (mv:MoveBare69 x z ee db dt du ix sl back) (bound:du<=db)
+ (r0:721*db+373*(2*dt+du)<=443*(x 10/2)+294*x_C x-115*xKB x-128*(x_B x-x 14)-311*x_B x+ 900*(x 4+x 5)-328*x 5-891*x 6)
+ (r1:0<=1729*(x 10/2)+1271*x_C x-1226*xKB x-813*(x_B x-x 14)-887*x_B x+ 6000*(x 4+x 5)-2073*x 5-6000*x 6)
+ (r2:0<=1828*(x 10/2)+1172*x_C x-455*xKB x-514*(x_B x-x 14)-1272*x_B x+ 6000*(x 4+x 5)-2179*x 5-6000*x 6)
+ (r3:8700*db+4850*(2*dt+du)<=3002*(x 10/2)+1925*x_C x-751*xKB x-847*(x_B x-x 14)-2088*x_B x+6000*(x 4+x 5)-956*x 5-5999*x 6)
+ (r4:0<=2125*(x 10/2)+2119*x_C x-2114*xKB x-1311*(x_B x-x 14)-1064*x_B x+3474*(x 4+x 5)-25*x 5-1509*x 6)
+ (r5:0<=4*(x 10/2)+x_C x-xKB x-(x_B x-x 14)-2*x_B x+ 12*(x 4+x 5)-4*x 5-8*x 6+2*x 23)
+ (r7:908*db+481*(2*dt+du)+41*dt<=359*(x 10/2)+122*x_C x-43*xKB x-68*(x_B x-x 14)-219*x_B x+662*(x 4+x 5)-160*x 5-578*x 6)
+ (r12:404*db+316*(2*dt+du)-632*dt<=157*(x 10/2)+159*x_C x-2*xKB x+69*(x_B x-x 14)-298*x_B x+88*(x 4+x 5)):Price72 (x 1) (x 4) (x 5) (x 6) db dt du ix back:=by
  have base:=mv.core
- simp only[qDegree,uDegree,yDegree] at r0 r1 r2 r3 r4 r5 r7 r13
+ simp only[x_B,x_C,xKB] at r0 r1 r2 r3 r4 r5 r7 r12
  obtain ⟨n0,n1,n3,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,odd,_,_,_,s⟩:=base.row
  unfold terminalSmall.uhg at n0;unfold terminalSmall.uhV at n1;unfold terminalSmall.uhZ at n3
  unfold terminalSmall.uhN at p8;unfold terminalSmall.uhl at p9;unfold terminalSmall.uhW at p10
@@ -302,27 +244,27 @@ theorem uCeX {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
  have op1:=base.op1
  have op2:=base.op2
  have op3:=base.op3
- simp only[directObjective,leadingObjective,uhL] at op1 op2 op3
- unfold sRow qDegree at s
- exfalso;linarith only[n0,n1,p8,p9,p10,p11,p14,p15,p17,gate.short41b,mv.dn,mv.un,r1,r2,r13]
-theorem uBSb {x:ℕ→ℚ} {z:ℚ}
+ simp only[J4w,J4o,uhL] at op1 op2 op3
+ unfold Jaq x_B at s
+ exfalso;linarith only[n0,n1,p8,p9,p10,p11,p14,p15,gate.extra533,fit.high,fit.volume,mv.dn,mv.tn,mv.un,r0,r12]
+theorem uBSb {x:ℕ->ℚ} {z:ℚ}
  (base:BareCore69 x z) (gate:StableGuard63 x z)
- (pay:uARB x z 0 0 0) : FitsBare69 x z := by
- rcases pay with ⟨r0,r1,r2,r3,r4,r5,r6|⟨r7,r8|r9|⟨r10,⟨r11,r12⟩⟩|r13⟩⟩
- ·exact uCdz base gate r0 r1 r2 r3 r4 r5 r6
- ·exact uCd0 base gate r0 r1 r2 r3 r4 r5 r7 r8
- ·exact uCd1 base gate r0 r1 r2 r3 r4 r5 r7 r9
- ·exact uCd2 base gate r0 r1 r2 r3 r4 r5 r7 r10 r11 r12
- ·exact uCd3 base gate r0 r1 r2 r3 r4 r5 r7 r13
-theorem uBSc {x:ℕ→ℚ} {z ee db dt du ix sl back:ℚ}
+ (pay:K7y x z 0 0 0):FitsBare69 x z:=by
+ rcases pay with ⟨r0,r1,r2,r3,r4,r5,r6|⟨r7,r8|r9|⟨r10,r11⟩|r12⟩⟩
+ ·exact jx8 base gate r0 r1 r2 r3 r4 r5 r6
+ ·exact jxb base gate r0 r1 r2 r3 r4 r5 r7 r8
+ ·exact jxc base gate r0 r1 r2 r3 r4 r5 r7 r9
+ ·exact jxe base gate r0 r1 r2 r3 r4 r5 r7 r10 r11
+ ·exact jyb base gate r0 r1 r2 r3 r4 r5 r7 r12
+theorem uBSc {x:ℕ->ℚ} {z ee db dt du ix sl back:ℚ}
  (gate:StableGuard63 x z) (fit:FitsBare69 x z)
- (mv:MoveBare69 x z ee db dt du ix sl back) (bound:du≤db)
- (pay:uARB x z db (2*dt+du) dt) :
- Price72 (x 1) (x 4) (x 5) (x 6) db dt du ix back := by
- rcases pay with ⟨r0,r1,r2,r3,r4,r5,r6|⟨r7,r8|r9|⟨r10,⟨r11,r12⟩⟩|r13⟩⟩
- ·exact uCeT gate fit mv bound r0 r1 r2 r3 r4 r5 r6
- ·exact uCeU gate fit mv bound r0 r1 r2 r3 r4 r5 r7 r8
- ·exact uCeV gate fit mv bound r0 r1 r2 r3 r4 r5 r7 r9
- ·exact uCeW gate fit mv bound r0 r1 r2 r3 r4 r5 r7 r10 r11 r12
- ·exact uCeX gate fit mv bound r0 r1 r2 r3 r4 r5 r7 r13
+ (mv:MoveBare69 x z ee db dt du ix sl back) (bound:du<=db)
+ (pay:K7y x z db (2*dt+du) dt) :
+ Price72 (x 1) (x 4) (x 5) (x 6) db dt du ix back:=by
+ rcases pay with ⟨r0,r1,r2,r3,r4,r5,r6|⟨r7,r8|r9|⟨r10,r11⟩|r12⟩⟩
+ ·exact jyc gate fit mv bound r0 r1 r2 r3 r4 r5 r6
+ ·exact jBo gate fit mv bound r0 r1 r2 r3 r4 r5 r7 r8
+ ·exact jBu gate fit mv bound r0 r1 r2 r3 r4 r5 r7 r9
+ ·exact jBv gate fit mv bound r0 r1 r2 r3 r4 r5 r7 r10 r11
+ ·exact jBw gate fit mv bound r0 r1 r2 r3 r4 r5 r7 r12
 end ProximityPrize.SubmissionBinaryLower.T60

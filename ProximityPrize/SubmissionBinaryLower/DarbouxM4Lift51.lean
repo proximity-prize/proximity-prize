@@ -17,7 +17,7 @@ set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
-local notation (priority := high) "X" => Polynomial.X
+local notation (priority:=high) "X" => Polynomial.X
 variable {D:ubN}
 attribute [local irreducible] Ndom
 open ubr ube
@@ -30,17 +30,17 @@ private theorem uABT (a b c δ R M κ:K[X]) (x y:K)
   (hκ:hasseDeriv 2 M=κ*M.derivative) (flat:δ.derivative=0)
   (dom:M.eval x=0) (lead:(X-C x)∣a) (mid:(X-C x)^2∣b)
   (root:(X-C x)^4∣a*(C y)^4+b*(C y)^2+c):
-  (X-C x)^3∣op a κ (M*(b*R^2+c*δ^2)) ∧
-  (R.eval x=δ.eval x*y→(X-C x)^7∣op a κ (M*(b*R^2+c*δ^2))):=by
+  (X-C x)^3∣op a κ (M*(b*R^2+c*δ^2))/\
+  (R.eval x=δ.eval x*y->(X-C x)^7∣op a κ (M*(b*R^2+c*δ^2))):=by
  let ℓ:=X-C x
  have ln:ℓ≠0:=X_sub_C_ne_zero _
- have mid1:ℓ∣b:=(dvd_pow_self _ (by decide:(2:ℕ)≠0)).trans mid
+ have a7:ℓ∣b:=(dvd_pow_self _ (by decide:(2:ℕ)≠0)).trans mid
  have low:ℓ∣c:=by
   have d:=dvd_sub ((dvd_pow_self ℓ (by decide:(4:ℕ)≠0)).trans root)
-   (dvd_add (dvd_mul_of_dvd_left lead ((C y)^4)) (dvd_mul_of_dvd_left mid1 ((C y)^2)))
+   (dvd_add (dvd_mul_of_dvd_left lead ((C y)^4)) (dvd_mul_of_dvd_left a7 ((C y)^2)))
   rwa [add_sub_cancel_left] at d
  obtain ⟨A,ha⟩: ∃ A,a=ℓ*A:=lead
- obtain ⟨B,hb⟩: ∃ B,b=ℓ*B:=mid1
+ obtain ⟨B,hb⟩: ∃ B,b=ℓ*B:=a7
  obtain ⟨G,hc⟩: ∃ G,c=ℓ*G:=low
  have mb:ℓ∣B:=by
   rw[hb,pow_two] at mid
@@ -55,7 +55,7 @@ private theorem uABT (a b c δ R M κ:K[X]) (x y:K)
  rw[show (7:ℕ)=3+4 by decide,pow_add]
  exact mul_dvd_mul dvd_rfl (u42 A B G δ R M κ hκ flat x y dom on
   (dvd_iff_isRoot.mp mb) rc)
-theorem peaks_E (f:Twin s):loc (peaks D)^3∣f.E:=by
+theorem z59 (f:Twin s):loc (peaks D)^3∣f.E:=by
  let S:=s
  let κ:=f.κ
  have hκ:=f.mh
@@ -66,18 +66,18 @@ theorem peaks_E (f:Twin s):loc (peaks D)^3∣f.E:=by
  let G:=ueL S
  let H:=Ndom*(b*S.R^2+c*δ^2)
  let P:=op a κ H
- let w (i:I):=(if i∈G then 4 else 0)+(if 3≤ D.k i then 3 else 0)
+ let w (i:I):=(if i∈G then 4 else 0)+(if 3<=D.k i then 3 else 0)
  have dv (i:I) (_:i∈(Finset.univ:Finset I)):
    (X-C (BinaryIRSProfile.domain i))^(w i)∣P:=by
-  have rb:=recv47 D i
+  have rb:=YPz D i
   have md:=ujA.ul2 (D:=D) i
-  by_cases three:3≤ D.k i
+  by_cases three:3<=D.k i
   ·have ad:(X-C (BinaryIRSProfile.domain i))∣a:=by
-    simpa only [pow_one] using (pow_dvd_pow _ (by omega:1≤2*D.k i-5)).trans (D.utB i)
+    simpa only [pow_one] using (pow_dvd_pow _ (by omega:1<=2*D.k i-5)).trans (D.utB i)
    have dd:=uABT a b c δ S.R Ndom κ (BinaryIRSProfile.domain i) (D.y i) hκ
     (uif _) (ujw i) ad
-    ((pow_dvd_pow _ (by omega:2≤2*D.k i-3)).trans md)
-    ((pow_dvd_pow _ (by omega:4≤2*D.k i-1)).trans rb)
+    ((pow_dvd_pow _ (by omega:2<=2*D.k i-3)).trans md)
+    ((pow_dvd_pow _ (by omega:4<=2*D.k i-1)).trans rb)
    by_cases good:i∈G
    ·simp only[w,if_pos good,if_pos three]
     exact dd.2 (uvu S (Finset.mem_filter.mp good).1)
@@ -86,11 +86,11 @@ theorem peaks_E (f:Twin s):loc (peaks D)^3∣f.E:=by
   by_cases good:i∈G
   ·obtain ⟨on,high⟩:=Finset.mem_filter.mp good
    have bd:(X-C (BinaryIRSProfile.domain i))∣b:=by
-    simpa only [pow_one] using (pow_dvd_pow _ (by omega:1≤2*D.k i-3)).trans md
+    simpa only [pow_one] using (pow_dvd_pow _ (by omega:1<=2*D.k i-3)).trans md
    simp only[w,if_pos good,if_neg three]
    exact u42 a b c δ S.R Ndom κ hκ (uif _)
     (BinaryIRSProfile.domain i) (D.y i) (ujw i) (uvu S on)
-    (dvd_iff_isRoot.mp bd) ((pow_dvd_pow _ (by omega:3≤2*D.k i-1)).trans rb)
+    (dvd_iff_isRoot.mp bd) ((pow_dvd_pow _ (by omega:3<=2*D.k i-1)).trans rb)
   ·simp[w,good,three]
  have he:(∏ i:I,(X-C (BinaryIRSProfile.domain i))^w i) =
    (loc G)^4*(loc (peaks D))^3:=by
@@ -110,20 +110,20 @@ theorem peaks_E (f:Twin s):loc (peaks D)^3∣f.E:=by
   let x:=BinaryIRSProfile.domain i
   let y:=BinaryIRSProfile.domain j
   have hn:y-x≠0:=sub_ne_zero.mpr (fun h=> hij (BinaryIRSProfile.domain.injective h.symm))
-  refine ⟨C (y-x)⁻¹,-C (y-x)⁻¹, ?_⟩
+  refine ⟨C (y-x)⁻¹,-C (y-x)⁻¹,?_⟩
   change C (y-x)⁻¹*(X-C x)+ -C (y-x)⁻¹*(X-C y)=1
   calc
    _=C (y-x)⁻¹*C (y-x):=by rw[map_sub];ring
    _=1:=by rw[← map_mul,inv_mul_cancel₀ hn,map_one]
  exact dv
-theorem peaks_C (f:Twin s):loc (peaks D)^8∣f.C0^2:=by
+theorem z5a (f:Twin s):loc (peaks D)^8∣f.C0^2:=by
  obtain ⟨ab,ac,bc⟩:=uuj s
  have hh:(f.p^2+f.q*f.r)^2=(delta s)^2*s.Q2.comp (X^2):=by
   rw[add_pow_char _ _ 2,mul_pow,f.p2,f.q2,f.r2,ab,ac,bc]
   unfold delta ubh.Q2
   rw[add_comp,mul_comp,pow_comp]
   ring
- obtain ⟨R,e⟩:=peaks_Q s
+ obtain ⟨R,e⟩:=K6d s
  rw[f.ck,e] at hh
  refine ⟨R,?_⟩
  apply mul_left_cancel₀ (pow_ne_zero 2 (mul_ne_zero
@@ -132,11 +132,11 @@ theorem peaks_C (f:Twin s):loc (peaks D)^8∣f.C0^2:=by
  rw[←mul_pow,hh]
  ring
 theorem peaks_both (f:Twin s):loc (peaks D)^11∣f.E*f.C0^2:=
- by rw[show (11:ℕ)=3+8 by decide,pow_add];exact mul_dvd_mul (peaks_E f) (peaks_C f)
+ by rw[show (11:ℕ)=3+8 by decide,pow_add];exact mul_dvd_mul (z59 f) (z5a f)
 end
 section
 open ucD.uc3
-theorem uCTT (g:K[X]) (A:Finset I) (hn:∀i∈A,g.eval (BinaryIRSProfile.domain i)≠0):
+theorem z5b (g:K[X]) (A:Finset I) (hn:∀i∈A,g.eval (BinaryIRSProfile.domain i)≠0):
   IsCoprime g (loc A):=by
  apply IsCoprime.prod_right
  intro i hi
@@ -201,7 +201,7 @@ section
 open ucD.uc3
 theorem clear_high (tp:uh7 D t):
   IsCoprime t (loc (ugY D)):=
- uCTT t _ (fun i hi=>tp.clear i (Finset.mem_filter.mp hi).2)
+ z5b t _ (fun i hi=>tp.clear i (Finset.mem_filter.mp hi).2)
 theorem clear_peak (a:K[X]) (cp:IsCoprime a (loc (ugY D))):
   IsCoprime a (loc (peaks D)):=by
  apply cp.of_isCoprime_of_dvd_right
@@ -209,7 +209,7 @@ theorem clear_peak (a:K[X]) (cp:IsCoprime a (loc (ugY D))):
  apply umV
  intro i hi
  rw[pow_one]
- exact loc_factor i _ (Finset.mem_filter.mpr ⟨Finset.mem_univ _,le_trans (by decide:2≤3)
+ exact loc_factor i _ (Finset.mem_filter.mpr ⟨Finset.mem_univ _,le_trans (by decide:2<=3)
   (Finset.mem_filter.mp hi).2⟩)
 theorem site_low (f:Twin s) (fc:f.C0.derivative=0):
   op (D.gj 2) f.κ (Ndom*(D.gj 1*mix (D.gj 2) (D.gj 1) (D.gj 0) (Mi D 0) (Mi D 1) (Mi D 2)
@@ -219,7 +219,7 @@ theorem site_low (f:Twin s) (fc:f.C0.derivative=0):
  rw[mix_wit f,base_wit f,←mul_assoc (D.gj 1) (s.R^2),←mul_assoc (D.gj 0) ((delta s)^2),
    ←add_mul,←mul_assoc Ndom,mul_comm _ ((cap s f)^2),
    ukk _ _ _ _ (uc9 _) hh]
- change (cap s f)^2*OpSite s f.κ=_
+ change (cap s f)^2*YPt s f.κ=_
  rw[f.oe]
  unfold cap
  ring
@@ -234,12 +234,12 @@ theorem uw3 {A B H:K[X]} (tn:t≠0) (cp:IsCoprime t H)
   simp only[derivative_mul]
   linear_combination -(t.derivative*H+t*H.derivative)*A*B*CharTwo.two_eq_zero (R:=K[X])]
  exact dvd_add (dvd_mul_of_dvd_right pa _) (dvd_mul_of_dvd_right pb _)
-theorem uA2b {A B F H:K[X]} (tn:t≠0) (cp:IsCoprime t H)
+theorem k_9 {A B F H:K[X]} (tn:t≠0) (cp:IsCoprime t H)
   (pa:t^2∣(t*H*A).derivative) (pb:t^2∣(t*H*B).derivative) (pc:t^2∣(t*H*F).derivative):
   t^2∣base A B F:=by
  exact dvd_add (pow_dvd_pow_of_dvd (uw3 tn cp pa pc) 2)
   (by rw[pow_two];exact mul_dvd_mul (uw3 tn cp pa pb) (uw3 tn cp pb pc))
-theorem uAhc {A B F H L m n:K[X]} (l:K[X]) (cp:IsCoprime t H)
+theorem k_7 {A B F H L m n:K[X]} (l:K[X]) (cp:IsCoprime t H)
   (pm:t∣H*m+L*F) (pn:t∣H*n+L*B) (pz:t∣L*A):
   t^2∣A*mix A B F (t*l) m n:=by
  obtain ⟨U,pu⟩:=pm
@@ -257,7 +257,7 @@ theorem uAhc {A B F H L m n:K[X]} (l:K[X]) (cp:IsCoprime t H)
   Z₀*(F^2*(A*U+B*V+Z₀*F)+B^2*(B*H*l+F*U)),?_⟩
  linear_combination t*(F^2*(A*U+B*V+Z₀*F)+B^2*(B*H*l+F*U))*hz +
   A*F^2*L^2*B^2*CharTwo.two_eq_zero (R:=K[X])
-theorem uCQ7 {A H J:K[X]} (κ:K[X]) (tn:t≠0) (cp:IsCoprime t H)
+theorem k_b {A H J:K[X]} (κ:K[X]) (tn:t≠0) (cp:IsCoprime t H)
   (pa:t^2∣(t*H*A).derivative) (pj:t^2∣A*J):t^2∣op A κ J:=by
  obtain ⟨W,hw⟩:=pa
  obtain ⟨Z₀,hz⟩:=pj
@@ -267,7 +267,7 @@ theorem uCQ7 {A H J:K[X]} (κ:K[X]) (tn:t≠0) (cp:IsCoprime t H)
  have cy:IsCoprime (t^2) (H^2):=cp.pow_left.pow_right
  apply cy.dvd_of_dvd_mul_left
  apply (mul_dvd_mul_iff_left (pow_ne_zero 2 tn)).mp
- rw[udK.Square.op_L47,hz,udK.u4F,sq,uc9,zero_mul,add_zero]
+ rw[udK.Square.kWQ,hz,udK.u4F,sq,uc9,zero_mul,add_zero]
  refine ⟨H^2*A*L κ Z₀+J*W^2+A*H.derivative^2*Z₀,?_⟩
  linear_combination J*h2-A*(t.derivative^2*H^2+t^2*H.derivative^2)*hz-
   t^4*A*H.derivative^2*Z₀*CharTwo.two_eq_zero (R:=K[X])
@@ -288,29 +288,27 @@ set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
-local notation (priority := high) "X" => Polynomial.X
+local notation (priority:=high) "X" => Polynomial.X
 variable {D:ubN}
 open ucD ucD.N47 ucD.uc3
 open ucH.Push
-theorem uBAv (ct:ChartNative47 D) (i:I) (k:D.k i=3):
+theorem k_a (ct:ChartNative47 D) (i:I) (k:D.k i=3):
   (D.gj 2).rootMultiplicity (BinaryIRSProfile.domain i)=1:=by
- have b:D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+ have b:D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0\/
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0:=by
   by_contra! h
   have a:residue (sh D i)=0:=by
-   rw[shMap,u2q,urd,h.2]
+   rw[YSS,u2q,urd,h.2]
    simp
   apply ct.fr i a
-  rw[sfMap,u2q,urd,h.1]
+  rw[YSU,u2q,urd,h.1]
   simp
  exact (ujA.u2c i k b).2.2.2
-/-- The residual quartic needs just three orders at the marked direction.
-The simple locator contributes the fourth order required by the operator. -/
-def uAcr (D:ubN) (i:I) (d:ℕ):Prop:=
-  (X-C (BinaryIRSProfile.domain i))^(d+1)∣D.gj 1 ∧
-  (X-C (BinaryIRSProfile.domain i))^(d+3)∣D.gj 2*C (D.y i)^4+D.gj 1*C (D.y i)^2+D.gj 0
+def k_8 (D:ubN) (i:I) (d:ℕ):Prop:=
+ (X-C (BinaryIRSProfile.domain i))^(d+1)∣D.gj 1/\
+ (X-C (BinaryIRSProfile.domain i))^(d+3)∣D.gj 2*C (D.y i)^4+D.gj 1*C (D.y i)^2+D.gj 0
 namespace Twin
-theorem uD2b (a b c δ R M κ:K[X]) (x y:K) (hκ:hasseDeriv 2 M=κ*M.derivative)
+theorem z5d (a b c δ R M κ:K[X]) (x y:K) (hκ:hasseDeriv 2 M=κ*M.derivative)
   (flat:δ.derivative=0) (dom:M.eval x=0)
   (mid:(X-C x)^2∣b) (root:(X-C x)^4∣a*(C y)^4+b*(C y)^2+c):
   X-C x∣op a κ (M*(b*R^2+c*δ^2)):=by
@@ -321,7 +319,7 @@ theorem uD2b (a b c δ R M κ:K[X]) (x y:K) (hκ:hasseDeriv 2 M=κ*M.derivative)
  have h3:l^3∣J:=by
   rw[show (3:ℕ)=1+2 by decide,pow_add,pow_one]
   exact mul_dvd_mul lod (dvd_add (dvd_mul_of_dvd_left mid _)
-   (dvd_mul_of_dvd_left ((pow_dvd_pow _ (by decide:(2:ℕ)≤4)).trans root) _))
+   (dvd_mul_of_dvd_left ((pow_dvd_pow _ (by decide:(2:ℕ)<=4)).trans root) _))
  have eq:J=M*(b*R^2+c*δ^2)+(δ*C y^2)^2*(a*M):=by
   unfold J d
   rw[add_pow_char _ _ 2]
@@ -329,13 +327,13 @@ theorem uD2b (a b c δ R M κ:K[X]) (x y:K) (hκ:hasseDeriv 2 M=κ*M.derivative)
  have e:op a κ J=op a κ (M*(b*R^2+c*δ^2)):=by
   have d0:(δ*C y^2).derivative=0:=by rw[derivative_mul,flat,uc9];ring
   rw[eq,op_add,ukk a κ _ _ (uc9 _) (by rw[ulk,d0];simp),
-   op_aM _ _ _ hκ,mul_zero,add_zero]
+   kgQ _ _ _ hκ,mul_zero,add_zero]
  obtain ⟨W,hz⟩:=h3
  rw[←e,hz,show l^3*W=l^2*(l*W) by ring,op,unR,ulk,
   uc9,derivative_mul (f:=l^2),uc9]
  apply dvd_iff_isRoot.mpr
  simp[IsRoot,l]
-theorem uCWa (a b c δ R M κ:K[X]) (x y:K) (hκ:hasseDeriv 2 M=κ*M.derivative)
+theorem z5c (a b c δ R M κ:K[X]) (x y:K) (hκ:hasseDeriv 2 M=κ*M.derivative)
   (flat:δ.derivative=0) (dom:M.eval x=0)
   (mid:(X-C x)^3∣b*(R+δ*C y)^2) (root:(X-C x)^3∣a*(C y)^4+b*(C y)^2+c):
   (X-C x)^4∣op a κ (M*(b*R^2+c*δ^2)):=by
@@ -354,78 +352,78 @@ theorem uCWa (a b c δ R M κ:K[X]) (x y:K) (hκ:hasseDeriv 2 M=κ*M.derivative)
  have e:op a κ J=op a κ (M*(b*R^2+c*δ^2)):=by
   have d0:(δ*C y^2).derivative=0:=by rw[derivative_mul,flat,uc9];ring
   rw[eq,op_add,ukk a κ _ _ (uc9 _) (by rw[ulk,d0];simp),
-   op_aM _ _ _ hκ,mul_zero,add_zero]
+   kgQ _ _ _ hκ,mul_zero,add_zero]
  rw[←e]
- exact uAVy _ _ _ _ h3
+ exact kgV _ _ _ _ h3
 variable {s:ubh D} (f:Twin s)
 include f
 theorem paid51 (i:I) (n:ℕ)
   (div:(X-C (BinaryIRSProfile.domain i))^n∣f.E*f.C0^2):
-  n≤(f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain i):=
+  n<=(f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain i):=
  (le_rootMultiplicity_iff (mul_ne_zero f.en (pow_ne_zero _ f.cn))).mpr div
-theorem uAiN (i:I) (hi:2≤ D.k i) (m:utl D i)
+theorem uAiN (i:I) (hi:2<=D.k i) (m:utl D i)
   (lead:(X-C (BinaryIRSProfile.domain i))∣D.gj 2):
-  3≤(f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain i):=by
+  3<=(f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain i):=by
   let x:=BinaryIRSProfile.domain i
   let l:=X-C x
   have xn:Ndom.eval x=0:=ujw i
   have dw:(delta s).derivative=0:=by rw[←f.dd,uc9]
-  have b:=uBP7 (D.gj 2) (D.gj 1) (D.gj 0) (delta s) s.R Ndom f.κ
+  have b:=K2G (D.gj 2) (D.gj 1) (D.gj 0) (delta s) s.R Ndom f.κ
    x (D.y i) f.mh dw xn lead m.1 m.2
   refine f.paid51 i 3 (dvd_mul_of_dvd_left (f.u8i (u:=4) x f.md ?_ xn) _)
   rw[loc_split s,mul_pow,mul_assoc,←f.oe]
-  by_cases good:i∈planeIndices s
+  by_cases good:i∈kEy s
   ·exact dvd_mul_of_dvd_right (b.2 (uvu s good)) _
   have od:l∣loc (off s):=loc_factor _ _ (Finset.mem_filter.mpr ⟨Finset.mem_univ _,hi,good⟩)
   rw[pow_add]
   exact mul_dvd_mul (pow_dvd_pow_of_dvd (dvd_mul_of_dvd_right od _) _) b.1
 theorem m4Tall (i:I) (d:ℕ)
   (div:∀j,(X-C (BinaryIRSProfile.domain i))^d∣D.gj j):
-  3*d≤(f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain i)+4:=by
-  by_cases dd:3*d≤4
+  3*d<=(f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain i)+4:=by
+  by_cases dd:3*d<=4
   ·omega
   let x:=BinaryIRSProfile.domain i
   let l:=X-C x
-  have b:l^(d*3)∣OpSite s f.κ:=by
+  have b:l^(d*3)∣YPt s f.κ:=by
    obtain ⟨A,u⟩:=div 2
    obtain ⟨B,v⟩:=div 1
    obtain ⟨C,w⟩:=div 0
-   unfold OpSite
+   unfold YPt
    rw[u,v,w]
    change _∣op (l^d*A) f.κ (Ndom*(l^d*B*s.R^2+l^d*C*(delta s)^2))
    rw[show Ndom*(l^d*B*s.R^2+l^d*C*(delta s)^2)=l^d*(Ndom*(B*s.R^2+C*(delta s)^2)) by ring,
      ujV.u0w,pow_mul]
    exact dvd_mul_right _ _
-  have u:3*d-4≤(f.E*f.C0^2).rootMultiplicity x:=by
+  have u:3*d-4<=(f.E*f.C0^2).rootMultiplicity x:=by
    refine f.paid51 i _ (dvd_mul_of_dvd_left (f.u8i (u:=4) x f.md ?_ (ujw i)) _)
    rw[loc_split s,mul_pow,mul_assoc,←f.oe,show 4+(3*d-4)=d*3 by omega]
    exact dvd_mul_of_dvd_right b _
   exact Nat.sub_le_iff_le_add.mp u
-theorem uBkN (i:I) (hi:2≤D.k i) (d:ℕ) (deep:uAcr D i d)
+theorem uBkN (i:I) (hi:2<=D.k i) (d:ℕ) (deep:k_8 D i d)
   (div:∀j,(X-C (BinaryIRSProfile.domain i))^d∣D.gj j):
-  3*d≤(f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain i):=by
+  3*d<=(f.E*f.C0^2).rootMultiplicity (BinaryIRSProfile.domain i):=by
   let x:=BinaryIRSProfile.domain i
   let y:=D.y i
   let l:=X-C x
   obtain ⟨A,u⟩:=div 2
   obtain ⟨B,v⟩:=div 1
   obtain ⟨D₀,w⟩:=div 0
-  have b:OpSite s f.κ=l^(3*d)*op A f.κ (Ndom*(B*s.R^2+D₀*(delta s)^2)):=by
-   unfold OpSite
+  have b:YPt s f.κ=l^(3*d)*op A f.κ (Ndom*(B*s.R^2+D₀*(delta s)^2)):=by
+   unfold YPt
    rw[u,v,w]
    change op (l^d*A) f.κ (Ndom*(l^d*B*s.R^2+l^d*D₀*(delta s)^2))=_
    rw[show Ndom*(l^d*B*s.R^2+l^d*D₀*(delta s)^2)=l^d*(Ndom*(B*s.R^2+D₀*(delta s)^2)) by ring,
      ujV.u0w,mul_comm 3 d,pow_mul]
   refine f.paid51 i _ (dvd_mul_of_dvd_left (f.u8i (u:=4) x f.md ?_ (ujw i)) _)
   rw[loc_split s,mul_pow,mul_assoc,←f.oe,b,pow_add]
-  by_cases good:i∈planeIndices s
+  by_cases good:i∈kEy s
   case neg=>
    have od:l∣loc (off s):=loc_factor _ _ (Finset.mem_filter.mpr ⟨Finset.mem_univ _,hi,good⟩)
    exact mul_dvd_mul (pow_dvd_pow_of_dvd (dvd_mul_of_dvd_right od _) _) (dvd_mul_right _ _)
   rw[mul_comm (l^4)]
   refine dvd_mul_of_dvd_right (mul_dvd_mul dvd_rfl ?_) _
   have dw:(delta s).derivative=0:=by rw[←f.dd,uc9]
-  refine uCWa A B D₀ (delta s) s.R Ndom f.κ x y f.mh dw (ujw i) ?_ ?_
+  refine z5c A B D₀ (delta s) s.R Ndom f.κ x y f.mh dw (ujw i) ?_ ?_
   ·have m:l^1∣B:=by
     apply (mul_dvd_mul_iff_left (pow_ne_zero d (X_sub_C_ne_zero x))).mp
     rw[←pow_add,←v]

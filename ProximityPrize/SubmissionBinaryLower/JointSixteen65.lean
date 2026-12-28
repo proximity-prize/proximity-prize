@@ -5,19 +5,18 @@ set_option maxHeartbeats 4000000
 set_option maxRecDepth 6000
 namespace ProximityPrize.SubmissionBinaryLower.ucw
 open Polynomial ubl
-local notation (priority := high) "X" => Polynomial.X
+local notation (priority:=high) "X" => Polynomial.X
 local notation "emb" => (algebraMap BF64 Fld)
 section
-def low4:List BF64:=[elt 15106501456131604877,elt 16495366075478174036,elt 6968005807143142718,elt 6599959795977431681,elt 6318006798845402184,elt 9920348466408400594]
-def high4:List BF64:=[elt 18433010755362860723,elt 8556972696170984457,elt 11821946058436123297,elt 9987272087023918810,elt 17238781532404800204,elt 17990884516848347489,elt 8837484785089110965,elt 10809624825448730369,elt 1068195326101411974,elt 4451690038215092448,elt 9456366901015734698,elt 18254965420506210029,elt 14757212915094548533,elt 6239528568338144328,elt 11631134180490856360,1]
-private theorem uDJq:row21=plus low4 (shift 6 high4):=by decide +kernel
-theorem split4:Ndom=linear emb low4+(linear emb high4)^(2^6):=by
+def qHu:List BF64:=[elt 0xd1a5130963a5418d,elt 0xe4eb500ca8e7e954,elt 0x60b3545d0fa0453e,elt 0x5b97c47763182a81,elt 0x57ae11b595aedc48,elt 0x89ac285eb45d26d2]
+def qHt:List BF64:=[elt 0xffcf359ea65baeb3,elt 0x76c0795493fcf409,elt 0xa40ffd4e06ea1aa1,elt 0x8a99eb0c5e3c1eda,elt 0xef3c7477ff8d5acc,elt 0xf9ac7625f5d22961,elt 0x7aa50d96cb27e3b5,elt 0x96038081c41d8f01,elt 0xed2fdfd5301d886,elt 0x3dc79480f1f4a8e0,elt 0x833bc39830cde9aa,elt 0xfd56aa54bc4fdeed,elt 0xcccc26f58f047035,elt 0x5697422ca9b25c48,elt 0xa16a16e9ab0fc7a8,1]
+private theorem a7:YKR=plus qHu (shift 6 qHt):=by decide +kernel
+theorem split4:Ndom=linear emb qHu+(linear emb qHt)^(2^6):=by
  have t:=tower_eq (φ:=C) 21 le_rfl (X:Fld[X])
- rw[tower_row,uDJq,lplus,lshift,upX] at t
+ rw[tower_row,a7,lplus,lshift,upX] at t
  simpa only [linear,eval₂_C_X] using t.symm
 end
 end ProximityPrize.SubmissionBinaryLower.ucw
-
 namespace ProximityPrize.SubmissionBinaryLower.ucG
 open Polynomial ucw
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
@@ -30,30 +29,28 @@ local notation "E" => FractionRing K[X]
 local notation "emb" => (algebraMap BF64 K)
 attribute [local irreducible] Ndom
 variable {D:ubN} {s:ubh D} {p q:K[X]} {R T:E}
-/-- In the middle degree interval at height sixteen, the first cut leaves
-    space for a second interpolation on the same set of common roots. -/
-theorem uD2d (A:NativeAlphaData s p q R T)
+theorem qHv (A:NativeAlphaData s p q R T)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
   (J e:K[X]) (jn:J≠0) (en:e≠0)
   (gd:A.secondG B=J^(2^4)) (ed:B.den=e^(2^4))
   (num:2^4*J.natDegree=524288+B.den.natDegree)
   (sites:Finset L):
-  let U:=alphaY (C A.eta) B.num B.den
-  (U.natDegree:ℤ)≤18560 ∨ 27000≤(U.natDegree:ℤ) ∨
-   4*Mass (A.secondG B) U sites≤3*(U.natDegree:ℤ):=by
+  let U:=k3t (C A.eta) B.num B.den
+  (U.natDegree:ℤ)<=18560\/27000<=(U.natDegree:ℤ)\/
+   4*kz0 (A.secondG B) U sites<=3*(U.natDegree:ℤ):=by
  intro U
- obtain ⟨S,a,f,dy,sep,_,bound⟩:=urb A B 4 J e jn en gd ed num sites low4 high4 32768
-   (by decide) (udv emb low4 5 (by decide) (by decide +kernel)) ucw.split4
+ obtain ⟨S,a,f,dy,sep,_,bound⟩:=urb A B 4 J e jn en gd ed num sites qHu qHt 32768
+   (by decide) (udv emb qHu 5 (by decide) (by decide +kernel)) ucw.split4
  change S.U.natDegree=U.natDegree at dy
- change ∀ M:ℕ,Witness S M→Mass (A.secondG B) U sites≤(M:ℤ) at bound
- by_cases small:S.U.natDegree≤18560
+ change ∀ M:ℕ,Witness S M->kz0 (A.secondG B) U sites<=(M:ℤ) at bound
+ by_cases small:S.U.natDegree<=18560
  ·left;omega
  right
- by_cases large:27000≤S.U.natDegree
+ by_cases large:27000<=S.U.natDegree
  ·left;omega
  right
  have top:S.U.natDegree=max (64*S.e.natDegree+32) (64*a.natDegree):=f.top
- have hd:(linear emb high4).natDegree=32768:=udv emb high4 15 (by decide) (by decide +kernel)
+ have hd:(linear emb qHt).natDegree=32768:=udv emb qHt 15 (by decide) (by decide +kernel)
  let M:=(34034+S.U.natDegree)/3
  have first:=f.u1E hd 1 422 1266 3 M (by omega) (.inl ⟨by omega,by omega⟩)
     (by decide) (by decide) (by unfold M;omega) (by decide)

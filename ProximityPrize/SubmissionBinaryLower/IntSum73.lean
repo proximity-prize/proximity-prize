@@ -4,32 +4,27 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 set_option Elab.async false
 set_option linter.all false
-/-! Bounded positional representation of integer linear forms. -/
 namespace ProximityPrize.SubmissionBinaryLower.ugQ
 open Int.Internal.Linear
 open Lean (RArray)
-abbrev base67 : ℤ := 4503599627370496
-abbrev Vec := ℕ → ℤ
-abbrev LinearForm := Vec → ℤ
-def tail67 (x : Vec) : Vec := fun i => x (i+1)
-
-inductive Fits : ℤ → ℤ → LinearForm → Prop
- | done {r : ℤ} (h : 0 ≤ r) : Fits 0 r (fun _ => 0)
- | put {p r : ℤ} {f : LinearForm} (a : ℤ) (ha : |a| ≤ r) (h : Fits p r f) :
-   Fits (a + base67*p) r (fun x => a*x 0 + f (tail67 x))
-
-theorem Fits.nonnegative {p r f} (u : Fits p r f) : 0 ≤ r := by
+abbrev zHh:ℤ :=4503599627370496
+abbrev Vec:= ℕ -> ℤ
+abbrev zHF:=Vec-> ℤ
+def qvR (x:Vec):Vec:=fun i => x (i+1)
+inductive Fits:ℤ -> ℤ ->zHF->Prop
+ | done {r:ℤ} (h:0<=r):Fits 0 r (fun _ => 0)
+ | put {p r:ℤ} {f:zHF} (a:ℤ) (ha : |a| <=r) (h:Fits p r f) :
+   Fits (a+zHh*p) r (fun x => a*x 0+f (qvR x))
+theorem Fits.nonnegative {p r f} (u:Fits p r f):0<=r:=by
  cases u with
  | done h => exact h
  | put a ha => exact (abs_nonneg _).trans ha
-
-theorem Fits.weaken {p r s f} (u : Fits p r f) (h : r ≤ s) : Fits p s f := by
+theorem Fits.weaken {p r s f} (u:Fits p r f) (h:r<=s):Fits p s f:=by
  induction u with
  | done hn => exact .done (hn.trans h)
  | put a ha _ ih => exact .put a (ha.trans h) (ih h)
-
-theorem Fits.total {p q r t f g} (u : Fits p r f) (v : Fits q t g) :
- Fits (p+q) (r+t) (fun x => f x + g x) := by
+theorem Fits.total {p q r t f g} (u:Fits p r f) (v:Fits q t g) :
+ Fits (p+q) (r+t) (fun x => f x+g x):=by
  induction u generalizing q g t with
  | done h =>
    simp only [zero_add]
@@ -40,1072 +35,1175 @@ theorem Fits.total {p q r t f g} (u : Fits p r f) (v : Fits q t g) :
      simp only [add_zero]
      exact (Fits.put a ha u).weaken (le_add_of_nonneg_right ht)
    | @put q t g b hb v =>
-     have h := Fits.put (a+b) ((abs_add_le a b).trans (add_le_add ha hb)) (ih v)
-     rw [show a+base67*p+(b+base67*q)=a+b+base67*(p+q) by ring]
+     have h:=Fits.put (a+b) ((abs_add_le a b).trans (add_le_add ha hb)) (ih v)
+     rw [show a+zHh*p+(b+zHh*q)=a+b+zHh*(p+q) by ring]
      convert h using 1
      funext x
      ring
-
-theorem Fits.scale {p r f} (k : ℤ) (u : Fits p r f) :
- Fits (k*p) (|k| *r) (fun x => k*f x) := by
+theorem Fits.scale {p r f} (k:ℤ) (u:Fits p r f) :
+ Fits (k*p) (|k| *r) (fun x => k*f x):=by
  induction u with
  | done h =>
    simp only [mul_zero]
    exact .done (mul_nonneg (abs_nonneg _) h)
  | @put p r f a ha _ ih =>
-   have h := Fits.put (k*a) (by rw [abs_mul];exact mul_le_mul_of_nonneg_left ha (abs_nonneg _)) ih
-   rw [show k*(a+base67*p)=k*a+base67*(k*p) by ring]
+   have h:=Fits.put (k*a) (by rw [abs_mul];exact mul_le_mul_of_nonneg_left ha (abs_nonneg _)) ih
+   rw [show k*(a+zHh*p)=k*a+zHh*(k*p) by ring]
    convert h using 1
    funext x
    ring
-
-theorem Fits.zero {p r f} (u : Fits p r f) (bound : r < base67) (balance : p = 0)
- (x : Vec) : f x = 0 := by
+theorem Fits.zero {p r f} (u:Fits p r f) (bound:r < zHh) (balance:p=0)
+ (x:Vec):f x=0:=by
  induction u generalizing x with
  | done => rfl
  | @put p r f a ha _ ih =>
-   have t := abs_lt.mp (lt_of_le_of_lt ha bound)
-   have z : a = 0 ∧ p = 0 := by unfold base67 at *;omega
-   simp only [z.1, zero_mul, zero_add]
+   have t:=abs_lt.mp (lt_of_le_of_lt ha bound)
+   have z:a=0/\p=0:=by unfold zHh at *;omega
+   simp only [z.1,zero_mul,zero_add]
    exact ih bound z.2 _
-
 structure Code where
- val : ℤ
- rad : ℤ
-
-def coeff (i : ℕ) : Code := ⟨base67 ^ i,1⟩
-def inc (u v : Code) : Code := ⟨u.val + v.val,u.rad + v.rad⟩
-def mul (a : ℤ) (u : Code) : Code := ⟨a * u.val, |a| * u.rad⟩
-def atom (n : ℤ) : Code := ⟨n,|n|⟩
-def diff (u v : Code) : Code := ⟨u.val - v.val,u.rad + v.rad⟩
-
-abbrev HasCode (q : Code) (f : LinearForm) := Fits q.val q.rad f
-
-theorem coeff_ok (i : ℕ) : HasCode (coeff i) (fun x => x i) := by
+ val:ℤ
+ rad:ℤ
+def coeff (i:ℕ):Code:=⟨zHh ^ i,1⟩
+def inc (u v:Code):Code:=⟨u.val+v.val,u.rad+v.rad⟩
+def mul (a:ℤ) (u:Code):Code:=⟨a*u.val,|a| * u.rad⟩
+def atom (n:ℤ):Code:=⟨n,|n|⟩
+def diff (u v:Code):Code:=⟨u.val - v.val,u.rad+v.rad⟩
+abbrev zH7 (q:Code) (f:zHF):=Fits q.val q.rad f
+theorem coeff_ok (i:ℕ):zH7 (coeff i) (fun x => x i):=by
  induction i with
  | zero =>
-   have a := Fits.put 1 (show |(1:ℤ)| ≤ 1 by decide) (.done (by decide))
-   simpa [HasCode,coeff] using a
+   have a:=Fits.put 1 (show |(1:ℤ)| <=1 by decide) (.done (by decide))
+   simpa [zH7,coeff] using a
  | succ i ih =>
-   have a := Fits.put 0 (show |(0:ℤ)| ≤ (coeff i).rad by simp [coeff]) ih
-   simpa [HasCode,coeff,tail67,pow_succ',base67] using a
-
-theorem atom_ok (n : ℤ) : HasCode (atom n) (fun x => n*x 0) := by
- have h := Fits.put n le_rfl (.done (abs_nonneg _))
- simpa [HasCode,atom] using h
-
-theorem diff_ok {u v f g} (a : HasCode u f) (b : HasCode v g) :
- HasCode (diff u v) (fun x => f x - g x) := by
- simpa [diff,HasCode,sub_eq_add_neg] using a.total (b.scale (-1))
-
-def encode : Expr → Code
+   have a:=Fits.put 0 (show |(0:ℤ)| <=(coeff i).rad by simp [coeff]) ih
+   simpa [zH7,coeff,qvR,pow_succ',zHh] using a
+theorem atom_ok (n:ℤ):zH7 (atom n) (fun x => n*x 0):=by
+ have h:=Fits.put n le_rfl (.done (abs_nonneg _))
+ simpa [zH7,atom] using h
+theorem diff_ok {u v f g} (a:zH7 u f) (b:zH7 v g) :
+ zH7 (diff u v) (fun x => f x - g x):=by
+ simpa [diff,zH7,sub_eq_add_neg] using a.total (b.scale (-1))
+def encode:Expr->Code
  | .num k => atom k
  | .var i => coeff (i+1)
  | .add a b => inc (encode a) (encode b)
  | .sub a b => diff (encode a) (encode b)
  | .neg a => mul (-1) (encode a)
  | .mulL k a | .mulR a k => mul k (encode a)
-
-def eval : Expr → LinearForm
- | .num k => fun x => k * x 0
+def eval:Expr->zHF
+ | .num k => fun x => k*x 0
  | .var i => fun x => x (i+1)
- | .add a b => fun x => eval a x + eval b x
+ | .add a b => fun x => eval a x+eval b x
  | .sub a b => fun x => eval a x - eval b x
  | .neg a => fun x => -eval a x
- | .mulL k a | .mulR a k => fun x => k * eval a x
-
-theorem enc_ok (e : Expr) : HasCode (encode e) (eval e) := by
+ | .mulL k a | .mulR a k => fun x => k*eval a x
+theorem enc_ok (e:Expr):zH7 (encode e) (eval e):=by
  induction e with
  | num k => exact atom_ok k
  | var i => exact coeff_ok _
  | add _ _ a b => exact a.total b
  | sub _ _ a b => exact diff_ok a b
- | neg _ a => simpa [HasCode,eval,encode,mul] using a.scale (-1)
- | mulL k _ a | mulR _ k a => exact a.scale k
-
-def inputs (c : Context) : Vec
+ | neg _ a => simpa [zH7,eval,encode,mul] using a.scale (-1)
+ | mulL k _ a|mulR _ k a => exact a.scale k
+def inputs (c:Context):Vec
  | 0 => 1
  | i+1 => c.get i
-
-theorem eval_ok (c : Context) (e : Expr) : eval e (inputs c) = e.denote c := by
+theorem eval_ok (c:Context) (e:Expr):eval e (inputs c)=e.denote c:=by
  induction e <;> simp [eval,inputs,Expr.denote,Var.denote, *,mul_comm]
 inductive Formula where
- | le (a b : Expr)
- | lt (a b : Expr)
- | alt (l r : Formula)
- | both (l r : Formula)
-
-def seen (c : Context) : Formula → Prop
- | .le a b => a.denote c ≤ b.denote c
+ | le (a b:Expr)
+ | lt (a b:Expr)
+ | alt (l r:Formula)
+ | both (l r:Formula)
+def seen (c:Context):Formula->Prop
+ | .le a b => a.denote c<=b.denote c
  | .lt a b => a.denote c < b.denote c
- | .alt p q => seen c p ∨ seen c q
- | .both p q => seen c p ∧ seen c q
-
-def pick (s : Bool) : Formula → Formula
+ | .alt p q => seen c p\/seen c q
+ | .both p q => seen c p/\seen c q
+def pick (s:Bool):Formula->Formula
  | .alt p q => bif s then q else p
  | p => p
-def project (s : Bool) : Formula → Formula
+def project (s:Bool):Formula->Formula
  | .both p q => bif s then q else p
  | p => p
-
-def row : Formula → Code
+def row:Formula->Code
  | .le a b => diff (encode a) (encode b)
  | .lt a b => diff (inc (encode a) (atom 1)) (encode b)
  | _ => atom 0
-
-def Can (c : Context) (q : Code) := ∃ f, HasCode q f ∧ f (inputs c) ≤ 0
-theorem zero_ok (c : Context) : Can c (atom 0) :=
- ⟨_, atom_ok 0, by simp⟩
-
-abbrev Store := Nat → Formula
-def known (c : Context) (g : Store) : Prop := ∀ i, seen c (g i)
-def follow (g : Store) (i : Nat) (s : Bool) : Store :=
+def Can (c:Context) (q:Code):= ∃ f,zH7 q f/\f (inputs c)<=0
+theorem zero_ok (c:Context):Can c (atom 0):=
+ ⟨_,atom_ok 0,by simp⟩
+abbrev Store:=Nat->Formula
+def known (c:Context) (g:Store):Prop:= ∀ i,seen c (g i)
+def follow (g:Store) (i:Nat) (s:Bool):Store:=
  fun j => bif Nat.beq j i then pick s (g i) else g j
-
-theorem choose {c : Context} {g : Store} (h : known c g) (i : Nat) :
-  known c (follow g i false) ∨ known c (follow g i true) := by
- have step (s : Bool) (hs : seen c (pick s (g i))) : known c (follow g i s) := by
+theorem choose {c:Context} {g:Store} (h:known c g) (i:Nat) :
+  known c (follow g i false)\/known c (follow g i true):=by
+ have step (s:Bool) (hs:seen c (pick s (g i))):known c (follow g i s):=by
   intro j
-  by_cases e : j = i
+  by_cases e:j=i
   ·simpa [follow,e] using hs
   ·simpa [follow,e] using h j
- have split : seen c (pick false (g i)) ∨ seen c (pick true (g i)) := by
-  have u := h i
-  cases eq : g i <;> rw [eq] at u <;> simp_all only [pick, seen, Bool.cond_false, Bool.cond_true, or_self]
+ have split:seen c (pick false (g i))\/seen c (pick true (g i)):=by
+  have u:=h i
+  cases eq:g i <;> rw [eq] at u <;> simp_all only [pick,seen,Bool.cond_false,Bool.cond_true,or_self]
   tauto
  exact split.imp (step false) (step true)
-
-theorem extract {c : Context} {u : Formula} (h : seen c u) (s : Bool) :
- Can c (row (project s u)) := by
- have a : seen c (project s u) := by
+theorem extract {c:Context} {u:Formula} (h:seen c u) (s:Bool) :
+ Can c (row (project s u)):=by
+ have a:seen c (project s u):=by
   cases u <;> cases s <;> simp [project,seen] at * <;> tauto
- generalize project s u = v at a ⊢
+ generalize project s u=v at a ⊢
  cases v with
  | le x y =>
    refine ⟨_,diff_ok (enc_ok x) (enc_ok y),?_⟩
    simp only [eval_ok]
    exact sub_nonpos.mpr a
  | lt x y =>
-   have step : HasCode (inc (encode x) (atom 1)) (fun v => eval x v + 1 * v 0) :=
+   have step:zH7 (inc (encode x) (atom 1)) (fun v => eval x v+1*v 0):=
     (enc_ok x).total (atom_ok 1)
    refine ⟨_,diff_ok step (enc_ok y),?_⟩
    simp only [eval_ok,inputs,one_mul]
    exact sub_nonpos.mpr (Int.add_one_le_of_lt a)
- | alt | both => exact zero_ok _
-
-theorem combine {c : Context} {x y : Code} (m : ℕ) (p : Can c x) (q : Can c y) :
- Can c (inc (mul m x) y) := by
- obtain ⟨f,a,u⟩ := p
- obtain ⟨g,b,v⟩ := q
+ | alt|both => exact zero_ok _
+theorem combine {c:Context} {x y:Code} (m:ℕ) (p:Can c x) (q:Can c y) :
+ Can c (inc (mul m x) y):=by
+ obtain ⟨f,a,u⟩:=p
+ obtain ⟨g,b,v⟩:=q
  exact ⟨_,(a.scale (m:ℤ)).total b,
-   add_nonpos (mul_nonpos_of_nonneg_of_nonpos (Int.natCast_nonneg _) u) v⟩
-
-def over (x : Code) : Bool :=
- decide (0 < x.val) && decide (x.rad + x.val < base67)
-
-theorem excess {c : Context} {x : Code} (p : Can c x) (b : over x) : False := by
- obtain ⟨f,a,u⟩ := p
- simp only [over,Bool.and_eq_true, decide_eq_true_eq] at b
- have d := diff_ok a (atom_ok x.val)
- have small : (diff x (atom x.val)).rad < base67 := by
+  add_nonpos (mul_nonpos_of_nonneg_of_nonpos (Int.natCast_nonneg _) u) v⟩
+def over (x:Code):Bool:=
+ decide (0 < x.val) && decide (x.rad+x.val < zHh)
+theorem excess {c:Context} {x:Code} (p:Can c x) (b:over x):False:=by
+ obtain ⟨f,a,u⟩:=p
+ simp only [over,Bool.and_eq_true,decide_eq_true_eq] at b
+ have d:=diff_ok a (atom_ok x.val)
+ have small:(diff x (atom x.val)).rad < zHh:=by
   simpa [diff,atom,abs_of_pos b.1] using b.2
- have eq := d.zero small (sub_self _) (inputs c)
+ have eq:=d.zero small (sub_self _) (inputs c)
  simp only [inputs,mul_one,sub_eq_zero] at eq
  exact b.1.not_ge (eq ▸ u)
-
-
-structure Channels where
- pos : Nat
- neg : Nat
- rad : Nat
-def Channels.read (u : Channels) : Code :=
- ⟨(u.pos:ℤ) - u.neg, Int.ofNat u.rad⟩
-def Channels.zero : Channels := ⟨0,0,0⟩
-def accu (m : Nat) (x : Code) (y : Channels) : Channels :=
- ⟨Nat.add (Nat.mul m x.val.toNat) y.pos, Nat.add (Nat.mul m (Int.neg x.val).toNat) y.neg,
-  Nat.add (Nat.mul m x.rad.toNat) y.rad⟩
-theorem accu_ok {c : Context} {x : Code} {y : Channels} (m : Nat) (p : Can c x)
-    (q : Can c y.read) : Can c (accu m x y).read := by
- have rad : 0 ≤ x.rad := by
-  obtain ⟨f,h,_⟩ := p
-  exact Fits.nonnegative h
- have bal : (x.val.toNat:ℤ) - (-x.val).toNat = x.val := by omega
- have eq : (accu m x y).read = inc (mul m x) y.read := by
-  unfold inc mul Channels.read
-  rw [abs_of_nonneg (Int.natCast_nonneg m)]
-  congr 1
-  ·change (↑(m*x.val.toNat+y.pos):ℤ) - ↑(m*(-x.val).toNat+y.neg) =
-    ↑m*x.val + (↑y.pos-↑y.neg)
-   push_cast
-   rw [show (m:ℤ)*x.val = (m:ℤ)*(↑x.val.toNat-↑(-x.val).toNat) from congrArg ((m:ℤ)*·) bal.symm]
-   ring
-  ·change (↑(m*x.rad.toNat+y.rad):ℤ) = ↑m*x.rad + ↑y.rad
-   rw [Nat.cast_add,Nat.cast_mul,Int.toNat_of_nonneg rad]
- rw [eq]
- exact combine m p q
-/-- The low eleven bits in a slot select a hypothesis and projection.
-The remaining bits give the multiplier. The soundness proof works for
-every packet and does not assume any property of the encoding. -/
-noncomputable def rowAt (g : Store) (i : Nat) : Code :=
- Nat.casesOn (motive := fun _ => Code) i (row (project false (g 0)))
-  (fun j => row (project (Nat.beq (Nat.mod (Nat.succ j) 2) 1) (g (Nat.shiftRight (Nat.succ j) 1))))
-theorem rowAt_ok {c : Context} {g : Store} (h : known c g) (i : Nat) :
-    Can c (rowAt g i) := by
- cases i <;> exact extract (h _) _
-
-noncomputable def payment (g : Store) (bits n packet : Nat) : Channels :=
- Nat.rec (motive := fun _ => Channels) Channels.zero
-  (fun i acc =>
-   let z := Nat.shiftRight packet (Nat.mul i bits)
-   accu (Nat.shiftRight (Nat.mod z (Nat.shiftLeft 1 bits)) 11) (rowAt g (Nat.mod z 2048)) acc) n
-
-theorem nonpos {c : Context} {g : Store} (h : known c g) (b n k : Nat) :
- Can c (payment g b n k).read := by
+def uq0 (g:Store) (bits packet i:Nat):Code:=
+ let z:=packet >>> (i*bits)
+ let a:=(z % (1 <<< bits)) / 2048
+ mul (Int.ofNat a) (row (project (Nat.beq (z % 2) 1) (g (z / 2 % 1024))))
+noncomputable def payment (g:Store) (bits n packet:Nat):Code:=
+ Nat.rec (motive:=fun _ => Code) (atom 0)
+  (fun i acc => inc (uq0 g bits packet i) acc) n
+theorem nonpos {c:Context} {g:Store} (h:known c g) (b n k:Nat) :
+ Can c (payment g b n k):=by
  induction n with
  | zero => exact zero_ok _
  | succ n ih =>
-   let z := Nat.shiftRight k (Nat.mul n b)
-   exact accu_ok (Nat.shiftRight (Nat.mod z (Nat.shiftLeft 1 b)) 11) (rowAt_ok h (Nat.mod z 2048)) ih
+   change Can c (inc (uq0 g b k n) (payment g b n k))
+   unfold uq0
+   exact combine _ (extract (h _) _) ih
 inductive Proof where
- | step (i : Nat) (l r : Proof)
- | sum (bits n k : Nat)
-/-- A proof can also cite an original assumption directly. The first 512
-positions of the initial context have a second address, starting at 512.
-Both contexts contain true formulas, so soundness is independent of the
-choice of address. -/
-def uqs (initial g : Store) : Store :=
+ | step (i:Nat) (l r:Proof)
+ | sum (bits n k:Nat)
+def uqs (initial g:Store):Store:=
  fun i => bif Nat.ble 512 i then initial (i-512) else g i
-
-theorem u1y {c : Context} {initial g : Store}
- (h₀ : known c initial) (h : known c g) :
- known c (uqs initial g) := by
+theorem u1y {c:Context} {initial g:Store}
+ (h₀ : known c initial) (h:known c g) :
+ known c (uqs initial g):=by
  intro i
  unfold uqs
  cases Nat.ble 512 i
  ·exact h i
  ·exact h₀ (i-512)
-
-noncomputable def valid (initial g : Store) : Proof → Bool
- | .sum b n k => over (payment (uqs initial g) b n k).read
+noncomputable def valid (initial g:Store):Proof->Bool
+ | .sum b n k => over (payment (uqs initial g) b n k)
  | .step i p q => valid initial (follow g i false) p && valid initial (follow g i true) q
-
-theorem impossible {c : Context} {initial g : Store} (h₀ : known c initial)
- (t : Proof) (h : known c g) (check : valid initial g t) : False := by
+theorem impossible {c:Context} {initial g:Store} (h₀ : known c initial)
+ (t:Proof) (h:known c g) (check:valid initial g t):False:=by
  induction t generalizing g with
  | sum b n k =>
    exact excess (nonpos (u1y h₀ h) b n k) check
  | step i p q ih jh =>
-   rw [valid, Bool.and_eq_true] at check
+   rw [valid,Bool.and_eq_true] at check
    exact (choose h i).elim (fun l => ih l check.1) (fun r => jh r check.2)
-
-def present (c : Context) : RArray Formula → Prop
+def present (c:Context):RArray Formula->Prop
  | .leaf f => seen c f
- | .branch _ a b => present c a ∧ present c b
-
-theorem load {c : Context} {t : RArray Formula} (h : present c t) :
- known c t.get := by
+ | .branch _ a b => present c a/\present c b
+theorem load {c:Context} {t:RArray Formula} (h:present c t) :
+ known c t.get:=by
  intro i
  induction t with
  | leaf f => exact h
  | branch n a b l r =>
-   change present c a ∧ present c b at h
+   change present c a/\present c b at h
    rw [RArray.get_eq_getImpl]
    simp only [RArray.getImpl]
    split
-   ·rw [← RArray.get_eq_getImpl]; exact l h.1
-   ·rw [← RArray.get_eq_getImpl]; exact r h.2
-
-theorem sumFalse (c : Context) (t : RArray Formula) (p : Proof)
- (h : present c t) (cert : valid t.get t.get p) : False :=
+   ·rw [← RArray.get_eq_getImpl];exact l h.1
+   ·rw [← RArray.get_eq_getImpl];exact r h.2
+theorem qvs (c:Context) (t:RArray Formula) (p:Proof)
+ (h:present c t) (cert:valid t.get t.get p):False:=
  impossible (load h) p (load h) cert
 end ProximityPrize.SubmissionBinaryLower.ugQ
-
+namespace ProximityPrize.SubmissionBinaryLower.FastSum73
+open Int.Internal.Linear
+open Lean (RArray)
+open ugQ (Code Formula Store Proof pick project follow uqs present)
+def iabs:Int->Int
+ | .ofNat n => .ofNat n
+ | .negSucc n => .ofNat (n+1)
+theorem iabs_eq (a:Int):iabs a = |a| :=by
+ cases a with
+ | ofNat n => simp [iabs]
+ | negSucc n =>
+   show Int.ofNat (n+1) = |Int.negSucc n|
+   rw [abs_of_neg (Int.negSucc_lt_zero n),Int.negSucc_eq,Int.ofNat_eq_coe]
+   push_cast;ring
+theorem hadd (a b:Int):Int.add a b=a+b:=rfl
+theorem hsub (a b:Int):Int.sub a b=a - b:=rfl
+theorem hmul (a b:Int):Int.mul a b=a*b:=rfl
+theorem hneg (a:Int):Int.neg a = -a:=rfl
+theorem hbase:ugQ.zHh=4503599627370496:=rfl
+def encode:Expr->Code
+ | .num k => ⟨k,iabs k⟩
+ | .var i => ⟨Int.ofNat (1 <<< (52*(i+1))),1⟩
+ | .add a b => ⟨Int.add (encode a).val (encode b).val,Int.add (encode a).rad (encode b).rad⟩
+ | .sub a b => ⟨Int.sub (encode a).val (encode b).val,Int.add (encode a).rad (encode b).rad⟩
+ | .neg a => ⟨Int.neg (encode a).val,(encode a).rad⟩
+ | .mulL k a | .mulR a k => ⟨Int.mul k (encode a).val,Int.mul (iabs k) (encode a).rad⟩
+theorem encode_eq (e:Expr):encode e=ugQ.encode e:=by
+ induction e with
+ | num k => simp only [encode,ugQ.encode,ugQ.atom,iabs_eq]
+ | var i =>
+   have h:(Int.ofNat (1 <<< (52*(i+1))):Int)=(4503599627370496:Int)^(i+1):=by
+     rw [Nat.shiftLeft_eq,one_mul,Int.ofNat_eq_coe,Nat.cast_pow,pow_mul];norm_num
+   simp only [encode,ugQ.encode,ugQ.coeff,hbase,h]
+ | add a b iha ihb => simp only [encode,ugQ.encode,ugQ.inc,iha,ihb,hadd]
+ | sub a b iha ihb => simp only [encode,ugQ.encode,ugQ.diff,iha,ihb,hsub,hadd]
+ | neg a ih =>
+   simp only [encode,ugQ.encode,ugQ.mul,ih,hneg]
+   congr 1 <;> simp
+ | mulL k a ih => simp only [encode,ugQ.encode,ugQ.mul,ih,iabs_eq,hmul]
+ | mulR a k ih => simp only [encode,ugQ.encode,ugQ.mul,ih,iabs_eq,hmul]
+theorem rad_nonneg (e:Expr):0<=(ugQ.encode e).rad:=by
+ induction e with
+ | num k => simp [ugQ.encode,ugQ.atom]
+ | var i => simp [ugQ.encode,ugQ.coeff]
+ | add a b iha ihb => simp only [ugQ.encode,ugQ.inc];omega
+ | sub a b iha ihb => simp only [ugQ.encode,ugQ.diff];omega
+ | neg a ih => simp only [ugQ.encode,ugQ.mul];simpa using ih
+ | mulL k a ih => simp only [ugQ.encode,ugQ.mul];exact mul_nonneg (abs_nonneg _) ih
+ | mulR a k ih => simp only [ugQ.encode,ugQ.mul];exact mul_nonneg (abs_nonneg _) ih
+structure Acc where
+ p:Nat
+ n:Nat
+ r:Nat
+def zHz (x:Acc):Code:=⟨(x.p:Int) - x.n,x.r⟩
+def qvS (c:Code):Acc:=⟨c.val.toNat,(Int.neg c.val).toNat,c.rad.toNat⟩
+def qvt:Formula->Code
+ | .le a b => ⟨Int.sub (encode a).val (encode b).val,Int.add (encode a).rad (encode b).rad⟩
+ | .lt a b => ⟨Int.sub (Int.add (encode a).val 1) (encode b).val,
+              Int.add (Int.add (encode a).rad 1) (encode b).rad⟩
+ | _ => ⟨0,0⟩
+def qul (f:Formula):Acc:=qvS (qvt f)
+theorem qwy (f:Formula):qvt f=ugQ.row f:=by
+ cases f with
+ | le a b => simp only [qvt,ugQ.row,ugQ.diff,encode_eq,hsub,hadd]
+ | lt a b =>
+   simp only [qvt,ugQ.row,ugQ.diff,ugQ.inc,ugQ.atom,encode_eq,hsub,hadd]
+   simp
+ | alt l r => simp [qvt,ugQ.row,ugQ.atom]
+ | both l r => simp [qvt,ugQ.row,ugQ.atom]
+theorem row_rad (f:Formula):0<=(ugQ.row f).rad:=by
+ cases f with
+ | le a b => simp only [ugQ.row,ugQ.diff];have:=rad_nonneg a;have:=rad_nonneg b;omega
+ | lt a b =>
+   simp only [ugQ.row,ugQ.diff,ugQ.inc,ugQ.atom]
+   have:=rad_nonneg a;have:=rad_nonneg b;simp;omega
+ | alt l r => simp [ugQ.row,ugQ.atom]
+ | both l r => simp [ugQ.row,ugQ.atom]
+theorem qwz (f:Formula):zHz (qul f)=ugQ.row f:=by
+ have h:=row_rad f
+ rw [← qwy] at h ⊢
+ simp only [qul,qvS,zHz]
+ congr 1
+ · exact Int.toNat_sub_toNat_neg _
+ · exact Int.toNat_of_nonneg h
+def qyB (s:Bool):Formula->Acc
+ | .le a b => qul (.le a b)
+ | .lt a b => qul (.lt a b)
+ | .alt _ _ => ⟨0,0,0⟩
+ | .both p q => bif s then qul q else qul p
+theorem qwA (s:Bool) (f:Formula):qyB s f=qul (project s f):=by
+ cases f <;> cases s <;> rfl
+def atN {α : Type} (g:Nat-> α) (a:Nat) : α :=
+ Nat.rec (motive:=fun _ => α) (g 0) (fun m _ => g (Nat.succ m)) a
+theorem qyC {α : Type} (g:Nat-> α) (a:Nat):atN g a=g a:=by
+ cases a <;> rfl
+def qwB (x:Acc) (a:Nat) (c:Acc):Acc:=
+ ⟨Nat.add x.p (Nat.mul a c.p),Nat.add x.n (Nat.mul a c.n),Nat.add x.r (Nat.mul a c.r)⟩
+theorem qwC (x:Acc) (a:Nat) (c:Acc) :
+  zHz (qwB x a c)=ugQ.inc (ugQ.mul (Int.ofNat a) (zHz c)) (zHz x):=by
+ simp only [qwB,zHz,ugQ.inc,ugQ.mul,Int.ofNat_eq_coe,Nat.add_eq,Nat.mul_eq,
+   Nat.abs_cast]
+ congr 1 <;> push_cast <;> ring
+def qvT (x:Acc):Bool:=Nat.blt x.n x.p && Nat.blt (Nat.add x.r x.p) (Nat.add 4503599627370496 x.n)
+theorem quI (x:Acc) (h:qvT x=true):ugQ.over (zHz x)=true:=by
+ simp only [qvT,Bool.and_eq_true,Nat.blt_eq,Nat.add_eq] at h
+ show (decide (0 < ((x.p:Int) - x.n)) && decide ((x.r:Int)+((x.p:Int) - x.n) < ugQ.zHh))=true
+ rw [hbase]
+ simp only [Bool.and_eq_true,decide_eq_true_eq]
+ omega
+def qvq (initial g:Store) (a:Nat) (s:Bool):Acc:=
+ bif Nat.ble 512 a then atN (fun j => qyB s (initial j)) (a - 512) else atN (fun j => qyB s (g j)) a
+def qvr (initial g:Store) (a:Nat) (s:Bool):Acc:=
+ bif s then qvq initial g a true else qvq initial g a false
+theorem qva (initial g:Store) (a:Nat) (s:Bool) :
+  qvr initial g a s=qul (project s (uqs initial g a)):=by
+ have h:qvq initial g a s=qul (project s (uqs initial g a)):=by
+  unfold qvq uqs
+  cases Nat.ble 512 a <;> simp only [cond,qyC,qwA]
+ cases s <;> exact h
+def qwD (initial g:Store) (bits n k:Nat):Acc:=
+ Nat.rec (motive:=fun _ => Acc) ⟨0,0,0⟩ (fun i acc =>
+  let z:=k >>> (i*bits)
+  qwB acc ((z % (1 <<< bits)) / 2048) (qvr initial g (z/2 % 1024) (Nat.beq (z%2) 1))) n
+theorem qwE (initial g:Store) (bits n k:Nat) :
+  zHz (qwD initial g bits n k)=ugQ.payment (uqs initial g) bits n k:=by
+ induction n with
+ | zero => simp [qwD,ugQ.payment,zHz,ugQ.atom]
+ | succ n ih =>
+   change zHz (qwB (qwD initial g bits n k) _ _)=ugQ.inc (ugQ.uq0 (uqs initial g) bits k n) (ugQ.payment (uqs initial g) bits n k)
+   rw [qwC,ih,qva,qwz]
+   rfl
+def qtH (g:Store) (i:Nat) (s:Bool):Store:=
+ fun j => @Bool.rec (fun _ => Formula) (g j) (pick s (g i)) (Nat.beq j i)
+theorem qtJ (g:Store) (i:Nat) (s:Bool):qtH g i s=follow g i s:=by
+ funext j;unfold qtH follow;cases Nat.beq j i <;> rfl
+def zIc (initial g:Store):Proof->Bool
+ | .sum b n k => qvT (qwD initial g b n k)
+ | .step i p q => zIc initial (qtH g i false) p && zIc initial (qtH g i true) q
+theorem qum (initial:Store) (p:Proof) :
+  ∀ g,zIc initial g p=true->ugQ.valid initial g p=true:=by
+ induction p with
+ | sum b n k =>
+   intro g h
+   simp only [zIc] at h
+   simp only [ugQ.valid,← qwE]
+   exact quI _ h
+ | step i p q ihp ihq =>
+   intro g h
+   simp only [zIc,Bool.and_eq_true] at h
+   simp only [ugQ.valid,Bool.and_eq_true]
+   rw [← qtJ g i false,← qtJ g i true]
+   exact ⟨ihp _ h.1,ihq _ h.2⟩
+theorem sumFalse (c:Context) (t:RArray Formula) (p:Proof)
+ (h:present c t) (cert:zIc t.get t.get p=true):False:=
+ ugQ.qvs c t p h (qum _ p _ cert)
+end ProximityPrize.SubmissionBinaryLower.FastSum73
 namespace ProximityPrize.SubmissionBinaryLower.ugQ
-abbrev jI (h k:Nat) : Proof :=
- Proof.sum (11 + (h >>> 17) + 1) (h%128) (uAWu 11 h k)
+theorem sumFalse (c:Int.Internal.Linear.Context) (t:Lean.RArray Formula) (p:Proof)
+ (h:present c t) (cert:FastSum73.zIc t.get t.get p=true):False:=
+ FastSum73.sumFalse c t p h cert
 end ProximityPrize.SubmissionBinaryLower.ugQ
-
+namespace ProximityPrize.SubmissionBinaryLower.ugQ
+abbrev jI (h k:Nat):Proof:=
+ Proof.sum (11+(h >>> 17)+1) (h%128) (kLr 11 h k)
+end ProximityPrize.SubmissionBinaryLower.ugQ
 namespace ProximityPrize.SubmissionBinaryLower.ugQ
 noncomputable section
 open Lean (RArray)
 open Int.Internal.Linear
-private abbrev B {α : Type} := @RArray.branch α
-private abbrev L {α : Type} := @RArray.leaf α
-private abbrev V := Expr.var
-private abbrev K := Expr.num
-private abbrev M := Expr.mulL
-private abbrev A := Expr.add
-private abbrev S := Expr.sub
-private abbrev N := Expr.neg
-private abbrev F := Formula.le
-private abbrev T := Formula.lt
-private abbrev O := Formula.alt
-private abbrev P := Formula.both
-private abbrev Q := Formula.le (.num 0)
+private abbrev B {α : Type}:= @RArray.branch α
+private abbrev L {α : Type}:= @RArray.leaf α
+private abbrev V:=Expr.var
+private abbrev K:=Expr.num
+private abbrev M:=Expr.mulL
+private abbrev A:=Expr.add
+private abbrev S:=Expr.sub
+private abbrev N:=Expr.neg
+private abbrev F:=Formula.le
+private abbrev T:=Formula.lt
+private abbrev O:=Formula.alt
+private abbrev P:=Formula.both
+private abbrev Q:=Formula.le (.num 0)
 private abbrev H (e:Expr):RArray Formula:=.leaf (.le (.num 0) e)
-private abbrev C (t:ℤ) (i:ℕ) := Expr.mulL t (.var i)
-private abbrev D (i:ℕ) := Expr.neg (.var i)
-abbrev jSBx:=(L (Q (V 7)))
-abbrev jSC:=(V 15)
-abbrev jSCy:=(S (K 1) jSC)
-abbrev jSAC:=(L (Q jSCy))
-abbrev jSBL:=(L (Q (V 11)))
-abbrev jSCz:=(S (K 1) (V 7))
-abbrev jSC0:=(L (Q (S jSCz (V 11))))
-abbrev jSg:=(S (V 3) (V 6))
-abbrev jSBi:=(L (Q jSg))
-abbrev jSH:=(V 16)
-abbrev jSAc:=(L (Q jSH))
-abbrev jSk:=(C 2 5)
-abbrev jSC1:=(A jSk (C 4 14))
-abbrev jSEu:=(L (Q (S jSC1 jSH)))
-abbrev jST:=(C 2 7)
-abbrev jSC2:=(A (V 0) jST)
-abbrev jSBj:=(S jSC2 jSH)
-abbrev jSCK:=(L (Q (A (C (-2) 4) (V 5))))
-abbrev jS0:=(C 2 4)
-abbrev jSBk:=(L (Q (S (A (K 1) jS0) (V 5))))
-abbrev jSCL:=(L (Q (A (A (S (D 3) jS0) (C 3 5)) (V 7))))
-abbrev jSL:=(V 14)
-abbrev jSBM:=(L (Q jSL))
-abbrev jSAd:=(L (Q (V 2)))
-abbrev jSh:=(L (Q (V 9)))
-abbrev jSCM:=(L (Q (S (A (D 1) (C 2 2)) (V 5))))
-abbrev jSK:=(V 12)
-abbrev jSBN:=(L (Q (A (A (V 0) (C 3 7)) jSK)))
-abbrev jSr:=(C 4 10)
-abbrev jSN:=(V 17)
-abbrev jSCN:=(A (K 1) (C 4 12))
-abbrev jSC3:=(L (Q (A jSCN jSN)))
-abbrev jSAJ:=(C 4 7)
-abbrev jSCO:=(A (C (-2) 1) jSAJ)
-abbrev jSA7:=(C 3 16)
-abbrev jSc:=(C 2 3)
-abbrev jSCP:=(A (A jSc jST) jSr)
-abbrev jSC4:=(L (Q (A jSCP jSH)))
-abbrev jSl:=(C 2 10)
-abbrev jSEv:=(A (A (S (V 3) (V 5)) (V 7)) jSl)
-abbrev jSAK:=(C 2 14)
-abbrev jSEw:=(S (S (A (D 3) (V 5)) (V 7)) jSl)
-abbrev jSs:=(Q (D 2))
-abbrev jSJ:=(V 10)
-abbrev jSEx:=(S (S (D 2) (V 9)) jSJ)
-abbrev jSEy:=(A (S (A (V 3) (V 4)) (V 5)) jSJ)
-abbrev jSAU:=(C 4 4)
-abbrev jSEz:=(A (A (S (A (A (K 2) jSc) jSAU) jSk) jST) jSr)
-abbrev jS6:=(C 2 15)
-abbrev jSCQ:=(S (A (A (D 0) jSc) jSr) (C 4 11))
-abbrev jSA8:=(C 2 18)
-abbrev jSCR:=(A (S (S (V 0) jSc) jSr) (C 4 11))
-abbrev jSE0:=(A (S (A (V 1) jSc) (V 5)) jSr)
-abbrev jSAu:=(C 2 19)
-abbrev jSE1:=(A (S (A (D 3) (V 5)) jSl) jSK)
-abbrev jSM:=(V 20)
-abbrev jSE2:=(A (S (S (V 3) (V 5)) (V 9)) jSJ)
-abbrev jSS:=(V 21)
-abbrev jSC5:=(O (Q (D 18)) (Q (D 19)))
-abbrev jSE3:=(Q (S jSM jSS))
-abbrev jSE4:=(Q (A (D 19) jSM))
-abbrev jSt:=(C 2 13)
-abbrev jSCS:=(L (Q (S (A (S (A (A (A (S (C 15 0) (C 20 2)) (C 3 3)) (C 6 4)) jSk) (V 6)) (C 50 7)) (C 2 8))))
-abbrev jSU:=(V 22)
-abbrev jSA:=(N (K 1))
-abbrev jSC6:=(O (Q (S jSA (V 4))) (Q (V 4)))
-abbrev jSY:=(N (K 8))
-abbrev jSO:=(V 18)
-abbrev jSF:=(N (K 4))
-abbrev jSCT:=(Q (S (S (A (V 3) jSC) (V 7)) jSH))
-abbrev jSBO:=(Q (D 16))
-abbrev jSHH:=(S (A (A jSBj (V 6)) jSC) (V 7))
-abbrev jSBl:=(A (S (S jSH (V 3)) jSC) (V 7))
-abbrev jSAV:=(Q (D 15))
-abbrev jSC7:=(S (V 5) jS0)
-abbrev jSCU:=(Q (S jSC7 (K 1)))
-abbrev jSP:=(S jSJ jSK)
-abbrev jSA9:=(Q (D 8))
-abbrev jSC8:=(Q (S (V 7) (K 1)))
-abbrev jSAL:=(C 2 16)
-abbrev jSC9:=(O (Q (A (D 10) jSA)) (Q (S jSJ (K 0))))
-abbrev jSCV:=(Q (S jSJ (K 1)))
-abbrev jSCW:=(O (Q (A (D 10) (K 0))) jSCV)
-abbrev jSDA:=(Q (S (V 4) (K 2)))
-abbrev jSE5:=(L (O (Q (A (D 4) (K 1))) jSDA))
-abbrev jSG:=(V 19)
-abbrev jSDB:=(S jSG (K 2))
-abbrev jSDC:=(S (V 8) (K 2))
-abbrev jSE6:=(Q (S jSF jSG))
-abbrev jSDD:=(Q (S jSG (K 0)))
-abbrev jSHI:=(A (S jSJ (C 1 12)) jSU)
-abbrev jSE7:=(Q (S (V 3) (K 2)))
-abbrev jSCX:=(O (Q (D 3)) (O jSE7 (Q (S (V 6) (K 1)))))
-abbrev jSDE:=(O (Q (D 14)) (Q (D 9)))
-abbrev jSBy:=(L (Q (V 6)))
-abbrev jSd:=(C 2 6)
-abbrev jSBP:=(L (Q (S (V 7) (V 8))))
-abbrev jSV:=(L (Q (V 8)))
-abbrev jSAv:=(L (Q (S (K 1) (V 6))))
-abbrev jSE8:=(S (A (S (V 3) (V 5)) jSl) jSK)
-abbrev jSE9:=(S (A (A (D 3) (V 5)) (V 9)) jSJ)
-abbrev jSDF:=(O (Q (S jSO jSG)) (Q jSO))
-abbrev jSDG:=(Q (S jSG jSM))
-abbrev jSDH:=(O jSDG (Q (S jSG jSS)))
-abbrev jSFA:=(L (O jSs (Q (A (A (C (-2) 2) (V 1)) (V 5)))))
-abbrev jSCY:=(A (D 1) jST)
-abbrev jSDI:=(L (Q (S jSC (V 11))))
-abbrev jSCZ:=(L (Q jSU))
-abbrev jSDJ:=(O (Q (S (K 0) (V 4))) (Q (S (V 4) (K 1))))
-abbrev jSHJ:=(O (Q (S jSA (S (V 0) (V 3)))) (Q (S (S (V 0) (V 3)) (K 0))))
-abbrev jSQ:=(V 13)
-abbrev jSDK:=(A (V 0) jSK)
-abbrev jSDL:=(O (Q (S jSA jSDK)) (Q (S jSDK (K 0))))
-abbrev jSDM:=(O (Q (S (K 0) jSDK)) (Q (S jSDK (K 1))))
-abbrev jSAe:=(S (V 0) jSd)
-abbrev jSDN:=(S jSP jSAK)
-abbrev jSHK:=(O (Q (S (K 2) jSg)) (Q (S jSg (K 4))))
-abbrev jSAW:=(L (Q (S (K 1) jSL)))
-abbrev jSW:=(L (Q jSC))
-abbrev jSFB:=(A jSk (C 4 13))
-abbrev jSDO:=(S jSC2 jSC)
-abbrev jSCa:=(L (Q jSQ))
-abbrev jSAw:=(C 2 17)
-abbrev jSHL:=(Q (A (S jSE0 jSt) jSA8))
-abbrev jSHM:=(S (A (S (D 1) jSc) (V 5)) jSr)
-abbrev jSHN:=(Q (S (A jSHM jSt) jSA8))
-abbrev jSDP:=(L (Q (A (S jSE8 jSt) jSG)))
-abbrev jSDQ:=(L (Q (S (A jSE9 jSQ) jSM)))
-abbrev jSHO:=(A (S (S (A (A (S (S (C 9 0) (V 1)) (C 10 2)) jSc) jSAU) (V 5)) (C 3 6)) (C 31 7))
-abbrev jSCb:=(A (D 5) jS0)
-abbrev jSBA:=(S jSQ (V 9))
-abbrev jSa:=(V 23)
-abbrev jSHP:=(A (S jSBA jSa) (M (-2) jSBA))
-abbrev jSHQ:=(A (S jSN (V 24)) (M 2 jSP))
-abbrev jSDR:=(A (S jSU jSQ) (V 9))
-abbrev jSHR:=(Q (A (A jSDR jSM) (V 24)))
-abbrev jSHS:=(A (A (S (A jSDR jSM) jSO) jSN) (V 25))
-abbrev jSBQ:=(M 4 jSP)
-abbrev jSHT:=(A (S (A jSN jSG) jSBQ) (C 8 13))
-abbrev jSHU:=(Q (A (S (A (K 1) jSr) jSL) jSH))
-abbrev jSHV:=(O (Q (S jSFB (C 3 15))) (P (Q (A (S jSEv jSt) jSC)) (Q (S (A jSEw jSt) jSC))))
-abbrev jSHW:=(O (Q (A jSEy jSQ)) (Q (S (S (A jSEz (C 8 13)) jSAK) jSC)))
-abbrev jSHX:=(Q (S (A jSE1 jSt) jSG))
-abbrev jSHY:=(Q (A (S jSE2 jSQ) jSM))
-abbrev jSBm:=(Q (D 17))
-abbrev jSHZ:=(O jSDG (Q (A (D 18) jSG)))
-abbrev jSHa:=(S (S (A (V 3) jSL) (V 7)) jSC)
-abbrev jSHb:=(S (A (A jSDO (V 6)) jSL) (V 7))
-abbrev jSHc:=(O (Q jSHa) (O jSAV (O (Q (S jSHb (K 2))) (Q (S (K 0) jSHb)))))
-abbrev jSHd:=(S (A (S (S jSC (V 3)) jSL) (V 7)) (K 0))
-abbrev jSHe:=(O (Q jSHa) (O jSAV (O (Q (S jSHd (K 2))) (Q (S (K 0) jSHd)))))
-abbrev jSDS:=(Q (S (K 1) (V 8)))
-abbrev jSFC:=(A (A (D 16) (C 3 7)) (V 3))
-abbrev jS3:=(C 4 15)
-abbrev jSHf:=(S (A (A (D 16) jS3) jSAJ) jSL)
-abbrev jSHg:=(O (Q jSFC) (O (Q jSHf) (Q (A (A (A (A (D 16) jS6) (V 3)) jST) (V 7)))))
-abbrev jSHh:=(O (Q (S jSN jSO)) (Q jSN))
-abbrev jSHi:=(O (Q (A (D 17) jSO)) (Q jSO))
-abbrev jSHj:=(O (Q (S jSO jSG)) (Q (S jSO jSM)))
-abbrev jSHk:=(S (S (S jS0 (V 5)) (C 4 12)) (C 4 2))
-abbrev jSHl:=(O jSs (O (Q (S (S jSH (C 4 9)) (C 4 2))) (Q jSHk)))
-abbrev jSHm:=(O (Q jSHf) (Q (A (S (A (A (A (D 16) jS6) jSc) jST) (C 3 5)) jS0)))
-abbrev jSHn:=(A (A (A (S (A (S (S (A (A (S (S (C 15 0) (C 3 1)) (C 13 2)) (C 5 3)) (C 13 4)) (C 7 5)) (C 3 6)) (C 50 7)) (C 24 8)) (C 13 9)) (C 3 10)) (C 23 11))
-abbrev jSHo:=(A (S (A (S (S (A (A (S (S (C 8 0) (C 1 1)) (C 8 2)) (C 3 3)) (C 9 4)) (C 4 5)) (C 5 6)) (C 31 7)) (C 17 8)) jSl)
-abbrev jSHp:=(A (A (S (A (S (S (A (A (S (S (C 17 0) (C 3 1)) (C 16 2)) (C 5 3)) (C 10 4)) (C 5 5)) (C 6 6)) (C 59 7)) (C 16 8)) jSl) (C 7 11))
-abbrev jSAx:=(L (Q jSa))
-abbrev jSBR:=(L (Q (V 24)))
-abbrev jSHq:=(O (Q (S jSA (S jSC (V 2)))) (Q (S (S jSC (V 2)) (K 0))))
-abbrev jSHr:=(O (Q (S jSA (S (V 0) jSC))) (Q (S (S (V 0) jSC) (K 0))))
-abbrev jSDT:=(O (Q (S (K 0) jSg)) (Q (S jSg (K 2))))
-abbrev jSHs:=(O (Q (S jSF (S jSP (C 2 20)))) (Q (S (S jSP (C 2 20)) (K 0))))
-abbrev jSHt:=(O (Q (S jSF jSBA)) (Q (S jSBA (K 0))))
-abbrev jSDU:=(Q (S (V 8) (K 1)))
-abbrev jSAX:=(L (O (Q (S (K 0) (V 8))) jSDU))
-abbrev jSBS:=(A (S jSAU (C 3 0)) jSd)
-abbrev jSI:=(N (K 2))
-abbrev jSDV:=(M 2 (A (S (V 0) (V 3)) (V 6)))
-abbrev jSHu:=(O (Q (S jSF jSDV)) (Q (S jSDV (K 0))))
-abbrev jSHv:=(A (S jSN (C 4 20)) jSG)
-abbrev jSHw:=(O (Q (S jSI (S jSg jSAU))) (Q (S (S jSg jSAU) (K 0))))
-abbrev jSHx:=(S (S (C 4 13) jSN) jSO)
-abbrev jSHy:=(O (Q (S jSF jSHx)) (Q (S jSHx (K 0))))
-abbrev jSHz:=(O (Q (S jSI (S jSAU (C 6 1)))) (Q (S (S jSAU (C 6 1)) (K 0))))
-abbrev jSH0:=(O (Q (S jSF (S jSt jSO))) (Q (S (S jSt jSO) (K 0))))
-abbrev jSH1:=(Q (A (S (V 1) (C 2 2)) (V 5)))
-abbrev jSBT:=(S (V 0) jSk)
-abbrev jSBz:=(A (S (V 4) jSJ) jSK)
-abbrev jSB0:=(S (V 0) jSAU)
-abbrev jSH2:=(O (Q (S jSA jSB0)) (Q (S jSB0 (K 0))))
-abbrev jSDW:=(A (C 3 0) jSr)
-abbrev jSH3:=(S (A (S (V 0) (V 2)) jSK) jSJ)
-abbrev jSDX:=(A (V 0) jSl)
-abbrev jSDY:=(S (C 2 0) (C 4 1))
-abbrev jSDZ:=(S (V 5) (V 1))
-abbrev jSFD:=(L (O (Q (S jSI jSDZ)) (Q (S jSDZ (K 0)))))
-abbrev jSDa:=(S (K 0) jSP)
-abbrev jSFE:=(Q (S jSP (K 8)))
-abbrev jSH4:=(S (S (V 0) (C 4 20)) jSd)
-abbrev jSH5:=(S (S (C 2 20) jSO) jSN)
-abbrev jSAf:=(S (V 0) (C 2 2))
-abbrev jSH6:=(O (Q (S jSA (V 1))) (Q (S (V 1) (K 0))))
-abbrev jS7:=(L (Q (S (K 1) jSH)))
-abbrev jS8:=(L (Q jSN))
-abbrev jSDb:=(A jSk jS3)
-abbrev jSDc:=(S jSC2 jSN)
-abbrev jSH7:=(O (Q (A jSEy jSC)) (Q (S (S (A jSEz (C 8 15)) jSAL) jSN)))
-abbrev jSH8:=(Q (A (S jSE0 jS6) (C 2 20)))
-abbrev jSH9:=(Q (S (A jSHM jS6) (C 2 20)))
-abbrev jSFF:=(A (S jSE8 jS6) jSS)
-abbrev jSIA:=(Q (S (A jSE1 jS6) jSS))
-abbrev jSIB:=(Q (A (S jSE2 jSC) jSU))
-abbrev jSDd:=(L (Q (S (A jSE9 jSC) jSU)))
-abbrev jSIC:=(O jSE3 (Q (S jSM jSU)))
-abbrev jSID:=(S (A (A (K 2) (V 9)) jSQ) jSC)
-abbrev jSIE:=(Q (A (A (A (S (A (S (S (A (A (S (S (C 10 0) (C 2 1)) (C 10 2)) (C 3 3)) (C 6 4)) jSk) (V 6)) (C 34 7)) (C 2 8)) (C 4 9)) (V 11)) jSt))
-abbrev jSIF:=(A (A (S (A (S (A (A (S (S (C 3 0) (V 1)) (C 3 2)) jSc) jS0) (C 3 6)) (C 13 7)) (V 8)) (C 6 9)) (C 3 13))
-abbrev jSIG:=(A (A (S (A (S (A (A (S (C 13 0) (C 20 2)) (C 6 3)) (C 12 4)) (C 4 6)) (C 52 7)) (C 8 8)) (C 16 9)) (C 8 13))
-abbrev jSDe:=(L (Q (S (K 2) jSa)))
-abbrev jSIH:=(A (S (A (V 9) jSQ) jSC) jSa)
-abbrev jSFG:=(Q (S (K 2) (V 24)))
-abbrev jSX:=(V 26)
-abbrev jSDf:=(L (Q (S (K 2) jSX)))
-abbrev jSII:=(O (Q (S (D 0) jSc)) (Q (A (A jSF (V 0)) jSc)))
-abbrev jSIJ:=(A (S (A jSF (V 9)) jSC) jSa)
-abbrev jSIK:=(Q (S (A (D 9) jSC) jSa))
-abbrev jSIL:=(O (Q (D 7)) (Q (A jSA (V 7))))
-abbrev jSIM:=(Q (A (S (V 9) jSC) jSa))
-abbrev jSIN:=(S (A (S jSF (V 9)) jSC) jSa)
-abbrev jSAY:=(N (K 3))
-abbrev jSIO:=(O (Q (S (K 1) (V 4))) (Q (A jSI (V 4))))
-abbrev jSIP:=(A (A (S jSY jSJ) jSK) (C 2 22))
-abbrev jSIQ:=(S (S (A (K 4) jSJ) jSK) (C 2 22))
-abbrev jSFH:=(Q (S (K 5) (V 4)))
-abbrev jSAM:=(N (K 6))
-abbrev jSBU:=(N (K 12))
-abbrev jSDg:=(S (S (A (V 3) jSH) (V 7)) jSN)
-abbrev jSIR:=(S (A (A jSDc (V 6)) jSH) (V 7))
-abbrev jSIS:=(O (Q jSDg) (O jSBm (O (Q (S jSIR (K 2))) (Q (S (K 0) jSIR)))))
-abbrev jSDh:=(S jSG (V 30))
-abbrev jSIT:=(A (S jSU (V 31)) (M (-2) (S jSC (V 9))))
-abbrev jSIU:=(A (S jSS (V 29)) (C (-2) 21))
-abbrev jSDi:=(S (V 30) jSX)
-abbrev jSIV:=(A (S jSG (C 1 24)) (V 29))
-abbrev jSIW:=(Q (A (S (A (K 1) jSr) jSH) jSO))
-abbrev jSIX:=(L (O (Q (D 19)) (Q (D 20))))
-abbrev jSIY:=(O (Q (S jSS jSU)) (Q (A (D 20) jSS)))
-abbrev jSFI:=(A (S (S jSN (V 3)) jSH) (V 7))
-abbrev jSIZ:=(O (Q jSDg) (O jSBm (O (Q (S (S jSFI (K 0)) (K 2))) (Q (S (K 0) (S jSFI (K 0)))))))
-abbrev jSIa:=(L (O jSBO (O jSAV jSCU)))
-abbrev jSFJ:=(A (A (D 18) (C 3 7)) (V 3))
-abbrev jSIb:=(S (A (A (D 18) (C 4 17)) jSAJ) jSH)
-abbrev jSIc:=(O (Q jSFJ) (O (Q jSIb) (Q (A (A (A (A (D 18) jSAw) (V 3)) jST) (V 7)))))
-abbrev jSId:=(O jSs (O (Q (S (S jSO (C 4 9)) (C 4 2))) (Q jSHk)))
-abbrev jSIe:=(O (Q jSIb) (Q (A (S (A (A (A (D 18) jSAw) jSc) jST) (C 3 5)) jS0)))
-abbrev jSDj:=(A (S jSQ jSC) (V 9))
-abbrev jSDk:=(S jSG jS3)
-abbrev jSDl:=(S jSG jSX)
-abbrev jSAy:=(A (A (S (A jSP jSr) jSC) (V 9)) jSa)
-abbrev jSDm:=(S (M 2 jSP) (C 3 22))
-abbrev jSCc:=(S (S jSC (V 9)) jSa)
-abbrev jSDn:=(S jSP (M 3 jSCc))
-abbrev jSBV:=(S jSAe (M 4 (S jSC (V 9))))
-abbrev jSFK:=(Q (S (K 0) jSa))
-abbrev jSDo:=(O jSFK (Q (S jSa (K 2))))
-abbrev jSDp:=(O (Q (S (K 0) jSC7)) jSCU)
-abbrev jSDq:=(S (S jSBQ (C 3 0)) jSd)
-abbrev jSDr:=(S (K 0) jSX)
-abbrev jSFL:=(L (O (Q (S (K 3) (V 4))) (Q (S (V 4) (K 4)))))
-abbrev jSIf:=(O (Q (S (K 4) jSCc)) (Q (S jSCc (K 8))))
-abbrev jSFM:=(Q (S (V 11) (K 1)))
-abbrev jSCd:=(O (Q (S (K 0) (V 11))) jSFM)
-abbrev jSBW:=(L (O (Q (S (K 0) jSH)) (Q (S jSH (K 1)))))
-abbrev jSAF:=(L (O (Q (S (K 0) jSQ)) (Q (S jSQ (K 1)))))
-abbrev jSB1:=(S (A jSG jSS) (V 24))
-abbrev jSIg:=(O (Q (S (K 4) jSB1)) (Q (S jSB1 (K 8))))
-abbrev jSZ:=(K 16)
-abbrev jSIh:=(S (A (A jSP jSG) jSS) (V 25))
-abbrev jSIi:=(O (Q (S (K 1) jSBT)) (Q (S jSBT (K 2))))
-abbrev jSFN:=(Q (S jSC (V 7)))
-abbrev jSIj:=(B 2 (B 1 jSBx (L jSFN)) (B 3 jSAC jSBi))
-abbrev jSFO:=(B 5 jSBy jSAv)
-abbrev jSDs:=(S jSC2 (C 2 28))
-abbrev jSFP:=(Q (A (S (A jSk (K 1)) (V 3)) (V 7)))
-abbrev jSFQ:=(Q (A (S (A jSk jSU) (V 3)) (V 7)))
-abbrev jSFR:=(Q (A (S (S jSN (C 4 16)) jSAJ) jSC))
-abbrev jSFS:=(A (A jSCy jSr) jSN)
-abbrev jSIk:=(S (A (S jSAJ jSC) (C 4 16)) jSN)
-abbrev jSFT:=(O (Q (S (A (A (V 3) (C 3 7)) jSAL) jSN)) (Q jSIk))
-abbrev jSIl:=(O (Q (S (A (V 3) (C 3 7)) jSN)) (O (Q jSIk) (Q (S (S (S (A (A jSAL jSc) jST) jSk) jSU) jSN))))
-abbrev jSFU:=(Q (S (K 1) jSU))
-abbrev jSFV:=(L (O (Q (S (A (A (V 3) jSl) (V 7)) (V 28))) (Q (A (S (S (A (A (V 3) jSl) (V 7)) (V 5)) jSAK) jSH))))
-abbrev jSDt:=(A (V 5) jSAK)
-abbrev jSFW:=(L (O (Q (S (S jSDt jSH) (V 28))) (Q (S (S (S (S jSDt jSH) (V 7)) (V 3)) jSl))))
-abbrev jSFX:=(O jSs (Q (S (A jSN (K 1)) (C 4 2))))
-abbrev jSFY:=(L (O jSs (O (Q (S (S jSN (C 4 24)) (C 4 2))) (Q (S (S jSCb (C 4 12)) (C 4 2))))))
-abbrev jSFZ:=(L (O jSs (O (Q (S (S (D 24) jSJ) (V 2))) (Q (S (S (D 23) jSK) (V 2))))))
-abbrev jSFa:=(O (Q (A (A (S (S (A (V 4) (C 2 23)) (V 5)) jSL) (V 3)) jSJ)) (Q (A (A (S (S (A (A (S (A jS0 (C 4 23)) (V 5)) (V 3)) jSl) (V 28)) jSC) (V 7)) (K 1))))
-abbrev jSFb:=(O (Q (D 14)) (Q (A (S (S (A (A (V 3) jS0) (C 4 23)) jSH) (V 7)) jSC)))
-abbrev jSFc:=(O (Q (S (S (A (A jSCy (V 7)) (V 5)) jS0) (K 1))) (O (Q (S (V 3) jSH)) (Q (S (S (A jSk jSU) (V 3)) jSAL))))
-abbrev jSFd:=(L (O jSCT (Q (S jSBl (K 2)))))
-abbrev jSFe:=(S (S (K 1) (V 11)) (V 7))
-abbrev jSIm:=(S (S (A (V 0) (C 4 11)) jSc) jSr)
-abbrev jSFf:=(P (F jSA8 jSIm) (F jSIm jSA8))
-abbrev jSIn:=(S (S (A jSDt jSK) (V 3)) jSl)
-abbrev jSFg:=(P (F jSM jSIn) (F jSIn jSM))
-abbrev jSIo:=(S (S (S jSDt (V 1)) jSc) jSr)
-abbrev jSFh:=(P (F jSAu jSIo) (F jSIo jSAu))
-abbrev jSIp:=(S (S (A (A (V 5) jSL) (V 9)) (V 3)) jSJ)
-abbrev jSFi:=(P (F jSS jSIp) (F jSIp jSS))
-abbrev jSFj:=(O (Q (S jSG jSO)) (Q jSG))
-abbrev jSFk:=(L (O (Q (S jSS jSM)) (Q (S jSS jSG))))
-abbrev jSFl:=(O jSE3 (Q (S jSM jSG)))
-abbrev jSFm:=(Q (S jSa (K 1)))
-abbrev jSFn:=(L (O jSAV (O jSFm (Q jSCb))))
-abbrev jSFo:=(L (O jSAV (O (Q (S jSL (K 1))) (Q (D 22)))))
-abbrev jSFp:=(O (Q (S jST (V 1))) (Q (S (A (S (S jSAL (V 5)) jSAK) jST) (V 1))))
-abbrev jSFq:=(S (A jSA7 jSAJ) (C 2 1))
-abbrev jSCe:=(S (V 25) (V 4))
-abbrev jSBB:=(A (V 25) (V 4))
-abbrev jSFr:=(O (Q (S jSCe jSAK)) (Q (S jSCe (C 2 23))))
-abbrev jSFs:=(O (Q (A (A (S (V 25) jSL) (V 7)) jSJ)) (Q (A (S (A (A (S (A (S (C 2 25) (V 5)) (V 3)) jSU) (V 7)) jSl) (V 28)) (K 1))))
-abbrev jSIq:=(P (F jSX (S jSP (V 27))) (F (S jSP (V 27)) jSX))
-abbrev jSFt:=(A (S (A (S (S (A (A (S (S (C 6 0) (C 4 1)) (C 2 2)) (V 3)) (C 11 4)) (C 4 5)) (V 6)) (C 28 7)) (C 6 8)) (C 3 25))
-abbrev jSFu:=(A (A (S (A (S (A (S (A (A (S (S (C 12 0) (C 4 1)) (C 10 2)) (V 3)) jSAU) (V 6)) (C 49 7)) (C 8 8)) (C 4 25)) jSl) jSK) (C 2 29))
-abbrev jSFv:=(A (A (S (A (A (A (S (S (S (C 7 0) (C 3 1)) (C 6 2)) (V 4)) jSk) (C 24 7)) (C 3 25)) jSl) (C 2 11)) (C 2 29))
-abbrev jSFw:=(Q (A (V 29) (V 30)))
-abbrev jSFx:=(Q (S (K 1) (V 30)))
-abbrev jSIr:=(A (A (S (V 29) jSS) jSG) (K 1))
-abbrev jSFy:=(O (Q (A (A (V 29) jSG) (K 1))) (Q jSIr))
-abbrev jSFz:=(Q (S (D 10) (K 1)))
-abbrev jSF0:=(O jSFz (Q jSJ))
-abbrev jSDu:=(O (Q (S (K 0) jSO)) (Q (S jSO (K 1))))
-abbrev jSF1:=(L (O (Q (S jSA (V 4))) (Q (S (V 4) (K 0)))))
-abbrev jSF2:=(L (O (Q (S jSA (V 29))) (Q (S (V 29) (K 0)))))
-abbrev jSAN:=(S (A jSO jSM) (V 30))
-abbrev jSAq:=(L (O (Q (S (K 0) (V 6))) (Q (S (V 6) (K 1)))))
-abbrev jSF3:=(Q (S jSP (K 0)))
-abbrev jSIs:=(O (Q (S jSI jSP)) jSF3)
-abbrev jSIt:=(O (Q (S (K 0) jSAN)) (Q (S jSAN (K 2))))
-abbrev jSAO:=(L (O (Q (S (K 0) jSL)) (Q (S jSL (K 1)))))
-abbrev jSf:=(L (O (Q (S (K 0) (V 0))) (Q (S (V 0) (K 1)))))
-abbrev jSB2:=(S jSk (V 3))
-abbrev jSIu:=(O (Q (S (K 0) jSB2)) (Q (S jSB2 (K 1))))
-abbrev jSB3:=(O (Q (S (K 0) (V 3))) (Q (S (V 3) (K 1))))
-abbrev jSAG:=(L (O (Q (S (K 0) jSC)) (Q (S jSC (K 1)))))
-abbrev jSIv:=(O (Q (S (K 0) (V 25))) (Q (S (V 25) (K 1))))
-abbrev jSIw:=(O (Q (S (K 0) jSDX)) (Q (S jSDX (K 1))))
-abbrev jSF4:=(O (Q (S (K 0) jSBj)) (Q (S jSBj (K 1))))
-abbrev jSIx:=(O (Q (S jSA (S (V 0) jSH))) (Q (S (S (V 0) jSH) (K 0))))
-abbrev jSDv:=(A jSr (V 3))
-abbrev jSF5:=(L (O (Q (S (K 0) jSU)) (Q (S jSU (K 1)))))
-abbrev jSi:=(L (O (Q (S (K 0) (V 2))) (Q (S (V 2) (K 1)))))
-abbrev jSBC:=(N jSZ)
-abbrev jSF6:=(O (Q (S jSI (V 0))) (Q (S (V 0) (K 0))))
-abbrev jSBX:=(S jSH (V 2))
-abbrev jSF7:=(L (O (Q (S jSA jSBX)) (Q (S jSBX (K 0)))))
-abbrev jSAP:=(A jSr jSH)
-abbrev jSIy:=(O (Q (S jSA jSAP)) (Q (S jSAP (K 0))))
-abbrev jSIz:=(O (Q (S (K 2) jSa)) (Q (S jSa (K 4))))
-abbrev jSI0:=(O (Q (S (K 0) jSAP)) (Q (S jSAP (K 1))))
-abbrev jSF8:=(L (O (Q (S (K 0) (V 7))) jSC8))
-abbrev jSDw:=(Q (S (V 5) (K 1)))
-abbrev jSm:=(L (O (Q (S (K 0) (V 5))) jSDw))
-abbrev jSB4:=(A (V 2) jSK)
-abbrev jSI1:=(O (Q (S (K 1) jSBX)) (Q (S jSBX (K 2))))
-abbrev jSF9:=(L (O (Q (S (K 1) jSAP)) (Q (S jSAP (K 2)))))
-abbrev jSI2:=(O (Q (S jSA jSB4)) (Q (S jSB4 (K 0))))
-abbrev jSDx:=(O (Q (S (K 3) jSL)) (Q (S jSL (K 4))))
-abbrev jSGA:=(L (O (Q (S jSAY jSJ)) (Q (S jSJ jSI))))
-abbrev jSI3:=(O (Q (S (K 0) (V 0))) (Q (S (V 0) (K 2))))
-abbrev jSI4:=(B 7 jSAc (B 8 jSEu (L (Q jSBj))))
-abbrev jSI5:=(B 11 (B 10 (L (Q jSDs)) (L (Q (S (C 2 28) jSH)))) (B 12 (L (Q jSC7)) jSBk))
-abbrev jSI6:=(S (A (A jSA (V 0)) jST) jSH)
-abbrev jSI7:=(A (S (A (S (A (S (A (A (S (S (C 34 0) (C 10 1)) (C 36 2)) (C 12 3)) (C 12 4)) (C 12 6)) (C 115 7)) (C 12 8)) (C 12 25)) (C 9 10)) (C 10 29))
-abbrev jSDy:=(S (C 4 14) jSA7)
-abbrev jSI8:=(O (Q (S jSA jSDy)) (Q (S jSDy (K 0))))
-abbrev jSI9:=(O (Q (S (K 2) jSAP)) (Q (S jSAP (K 3))))
-abbrev jSBD:=(N (K 10))
-abbrev jSDz:=(S (V 2) jS0)
-abbrev jSJA:=(O (Q (S jSF jSJ)) (Q (S jSJ jSAY)))
-abbrev jSJB:=(O (Q (S (K 4) jSL)) (Q (S jSL (K 5))))
-abbrev jSGB:=(L (O (Q (S (K 2) jSL)) (Q (S jSL (K 3)))))
-abbrev jSB5:=(O (Q (S (K 1) jSL)) (Q (S jSL (K 2))))
-abbrev jSJC:=(O (Q (S (K 5) jSL)) (Q (S jSL (K 6))))
-abbrev jSJD:=(O (Q (S (N (K 5)) jSJ)) (Q (S jSJ jSF)))
-abbrev jSGC:=(Q (S (K 0) jSG))
-abbrev jSD0:=(O jSGC (Q (S jSG (K 1))))
-abbrev jSB6:=(N (K 20))
-abbrev jSD1:=(S jSFI jSk)
-abbrev jSBn:=(L (Q (V 0)))
-abbrev jSBY:=(L (Q (V 1)))
-abbrev jSAQ:=(L (Q (S (S (K 1) (V 0)) (V 2))))
-abbrev jSCf:=(B 1 jSBn (B 2 jSBY jSAQ))
-abbrev jSn:=(L (Q (S (K 1) (V 5))))
-abbrev jSAZ:=(L (Q (V 4)))
-abbrev jSBZ:=(L (Q (A (V 3) (V 0))))
-abbrev jSJE:=(B 4 jSn (B 5 jSAZ jSBZ))
-abbrev jS1:=(S jSc (V 6))
-abbrev jSj:=(L (Q (S (A (S jS1 (C 4 2)) (C 3 0)) (V 1))))
-abbrev jSJF:=(A (S (A (V 9) (V 3)) (V 4)) (V 6))
-abbrev jSb:=(L (P (F jSJ jSJF) (F jSJF jSJ)))
-abbrev jS4:=(L (Q (A jSK jSO)))
-abbrev jS2:=(L (Q (S (K 1) jSO)))
-abbrev jSAg:=(L (Q (S (K 8) jSN)))
-abbrev jSAr:=(L (P (F (V 7) (K 0)) (Q (V 7))))
-abbrev jSGD:=(Q (S (A (V 4) (V 0)) (V 6)))
-abbrev jSAs:=(L jSGD)
-abbrev jSGE:=(O (Q (V 6)) (Q (A (V 3) (V 6))))
-abbrev jSo:=(L (O jSs jSDA))
-abbrev jSJG:=(O (Q (V 6)) (Q (S (A (V 3) (V 6)) (K 1))))
-abbrev jSAh:=(L (O (Q (A (S (A jSK (V 3)) (V 4)) (V 6))) (Q (S (A (S jSK (V 3)) (V 4)) (V 6)))))
-abbrev jSJH:=(A (A (S (S (S (A jSK jSJ) (V 9)) (V 8)) jST) (V 6)) (V 4))
-abbrev jSB7:=(L (Q (A (A jSJH (V 5)) (K 1))))
-abbrev jSAH:=(S (V 7) jSN)
-abbrev jSD2:=(L (Q (S jSA (A (A (S (S (S (A (A (S (C 92000 0) (C 108053 2)) (C 30000 3)) (C 59300 4)) (C 29300 5)) (C 3400 6)) (C 55225 7)) (C 30000 12)) (M 2000 jSAH)))))
-abbrev jSD:=(S (V 4) (V 5))
-abbrev jSp:=(L (O (Q (S jSI jSD)) (Q (S jSD (K 0)))))
-abbrev jSB8:=(O (Q (S (K 0) jSN)) (Q (S jSN (K 8))))
-abbrev jSGF:=(L (O (Q (S jSBC jSAH)) (Q (S jSAH (K 0)))))
-abbrev jS9:=(L (O (Q (S (K 0) jSD)) (Q (S jSD (K 2)))))
-abbrev jSGG:=(B 4 jSn jSj)
-abbrev jSGH:=(B 8 jS4 jS2)
-abbrev jSBE:=(L (Q (S (V 7) (K 8))))
-abbrev jSBF:=(S (V 4) (V 7))
-abbrev jSAi:=(L (Q jSBF))
-abbrev jSJI:=(Q (S (A (V 4) (V 0)) jST))
-abbrev jSD3:=(O (Q (S (A (V 6) (V 4)) jST)) jSJI)
-abbrev jSGI:=(L (Q (S (V 0) (V 1))))
-abbrev jSGJ:=(B 1 jSBn jSGI)
-abbrev jSBa:=(B 2 jSGJ (B 3 jSBY (B 4 jSAd jSAQ)))
-abbrev jSJJ:=(B 8 jSj (B 9 jSV jSh))
-abbrev jSAI:=(L (Q (A jSQ (V 0))))
-abbrev jSBG:=(L (Q (A jSL (V 0))))
-abbrev jSGK:=(B 14 jSAc jS7)
-abbrev jSAR:=(L (P (F (V 4) (A jSL jS6)) (F (A jSL jS6) (V 4))))
-abbrev jSAD:=(L (P (F (A (V 8) jSQ) (A jSAK jSH)) (F (A jSAK jSH) (A (V 8) jSQ))))
-abbrev jSe:=(L (P (F (V 9) (K 0)) (Q (V 9))))
-abbrev jSD4:=(S (V 4) (V 6))
-abbrev jSAj:=(L (P (F (V 3) jSD4) (F jSD4 (V 3))))
-abbrev jSBH:=(L (P (F jSJ (K 0)) (Q jSJ)))
-abbrev jSu:=(S jSQ (V 6))
-abbrev jSB9:=(O (Q (S jSI jSu)) (Q (S jSu (K 0))))
-abbrev jSCg:=(O (Q (S jSF jSu)) (Q (S jSu jSI)))
-abbrev jSBI:=(L (O (Q (S (K 0) jSu)) (Q (S jSu (K 2)))))
-abbrev jSAA:=(L (O (Q (S (K 0) jS1)) (Q (S jS1 (K 1)))))
-abbrev jSBb:=(L (O (Q (S jSA jSg)) (Q (S jSg (K 0)))))
-abbrev jSBo:=(L (O (Q (S (K 2) jSD)) (Q (S jSD (K 4)))))
-abbrev jSCA:=(B 1 jSBn (B 2 jSGI jSBY))
-abbrev jSBp:=(L (Q (V 5)))
-abbrev jSD5:=(B 6 jSBp jSn)
-abbrev jSGL:=(B 8 jSj jSV)
-abbrev jSGM:=(O (Q (S (K 7) (V 7))) (O (Q (S (V 7) (K 9))) (O jSFH (O (Q (S (V 4) (K 7))) (O (Q (S (K 9) (V 6))) (O (Q (S (V 6) (K 11))) (O (Q (S (K 4) (V 3))) (O (Q (S (V 3) (K 6))) (O (Q (S (V 0) (K 1))) (O (Q (S (D 0) (K 1))) (O jSDU (O (Q (S (D 8) (K 1))) (O jSDw (O (Q (S (D 5) (K 1))) (Q (S jSQ (K 3)))))))))))))))))
-abbrev jSv:=(L (O jSs jSDw))
-abbrev jSAk:=(L (P (F (V 6) (S (A jST (V 8)) (V 4))) (F (S (A jST (V 8)) (V 4)) (V 6))))
-abbrev jSAl:=(L (Q (S (S (A jS0 (V 0)) (C 4 2)) (V 6))))
-abbrev jSAm:=(L (Q (S (A (A (S (A jSAJ jSAU) jSk) (C 5 0)) (K 2)) (C 5 6))))
-abbrev jSAn:=(L (O jSs jSDU))
-abbrev jSGN:=(L (O (Q (S (K 0) jSAH)) (Q (S jSAH jSZ))))
-abbrev jSAB:=(S (V 4) (V 3))
-abbrev jSAo:=(L (O (Q (S (K 0) jSAB)) (Q (S jSAB (K 1)))))
-abbrev jSAa:=(L (O (Q (S jSA jSK)) (Q (S jSK (K 0)))))
-abbrev jSAp:=(S jSJ jSO)
-abbrev jSD6:=(O (Q (S (K 8) jSAp)) (Q (S jSAp (K 10))))
-abbrev jSGO:=(L (O (Q (S jSAM jSu)) (Q (S jSu jSF))))
-abbrev jSCh:=(O (Q jSCy) (Q (S jSC (K 2))))
-abbrev jSGP:=(L (O (Q (S (K 4) jSD)) (Q (S jSD (K 6)))))
-abbrev jSAt:=(L (O (Q (S jSA jSAB)) (Q (S jSAB (K 0)))))
-abbrev jSAS:=(L (O (Q (S jSA jS1)) (Q (S jS1 (K 0)))))
-abbrev jSR:=(S (A jSK jSJ) (V 7))
-abbrev jSGQ:=(L (O (Q (S jSI jSR)) (Q (S jSR jSA))))
-abbrev jSAz:=(L (O (Q (S jSA jSR)) (Q (S jSR (K 0)))))
-abbrev jSCB:=(O (Q (S (K 0) jSR)) (Q (S jSR (K 1))))
-abbrev jSBq:=(L (O (Q (S (K 1) jSAB)) (Q (S jSAB (K 2)))))
-abbrev jSBr:=(L (O (Q (S (K 1) jSR)) (Q (S jSR (K 2)))))
-abbrev jSD7:=(O (Q (S jSI jSBF)) (Q (S jSBF jSA)))
-abbrev jSD8:=(O (Q (S (K 10) jSD)) (Q (S jSD (K 12))))
-abbrev jSGR:=(L (O (Q (S (K 30) jSAp)) (Q (S jSAp (K 32)))))
-abbrev jSGS:=(L (O (Q (S jSZ jSAH)) (Q (S jSAH (K 32)))))
-abbrev jSBs:=(L (O (Q (S (K 8) jSD)) (Q (S jSD (K 10)))))
-abbrev jSGT:=(L (O (Q (S (K 14) jSD)) (Q (S jSD jSZ))))
-abbrev jSGU:=(L (O (Q (S (K 9) jSR)) (Q (S jSR (K 10)))))
-abbrev jSGV:=(L (O (Q (S (K 32) jSAH)) (Q (S jSAH (K 48)))))
-abbrev jSJK:=(O (Q (S (K 24) jSD)) (Q (S jSD (K 26))))
-abbrev jSGW:=(L (O (Q (S (K 5) jSR)) (Q (S jSR (K 6)))))
-abbrev jSBc:=(L (O jSs (Q (D 6))))
-abbrev jSA0:=(L (Q (S (K 1) jSM)))
-abbrev jSBd:=(L (Q (A (S jSG jSQ) jSM)))
-abbrev jSD9:=(L (Q (S jSA (A (A (A (S (S (S (A (A (S (C 159500 0) (C 154033 2)) (C 45750 3)) (C 77950 4)) (C 32200 5)) (C 31350 6)) (C 45750 7)) (C 45750 12)) (M 4250 jSAH)) (C 3600 19)))))
-abbrev jSAT:=(S jSu jSM)
-abbrev jSCi:=(O (Q (S jSI jSAT)) (Q (S jSAT (K 0))))
-abbrev jSEA:=(B 1 jSBn jSBY)
-abbrev jSGX:=(B 2 jSEA (B 3 jSAQ jSGG))
-abbrev jSJL:=(B 8 jSb (B 9 jS4 jS2))
-abbrev jSJM:=(O jSGD (Q (S (S (A (V 6) (V 4)) jST) (V 8))))
-abbrev jSBe:=(L (Q (S (A jS0 (V 0)) (V 6))))
-abbrev jSEB:=(O (Q (D 10)) (O jSJI (O (Q (A (S (S jSG jSQ) jSJ) (K 1))) (O (Q (A (A (A (S (S jSAu jSt) jST) (V 4)) (V 0)) (K 2))) (Q (A (A (S jSG jS0) (V 5)) (V 8)))))))
-abbrev jSCC:=(O (Q (S jSI jSAB)) (Q (S jSAB jSA)))
-abbrev jSGY:=(L (O (Q (S (K 6) jSD)) (Q (S jSD (K 8)))))
-abbrev jSA1:=(L (Q (S (A (A (V 4) (V 0)) jSK) (V 7))))
-abbrev jSJN:=(B 6 jSBp (B 7 jSn jSj))
-abbrev jSEC:=(B 10 jSh jSAI)
-abbrev jSJO:=(B 8 jSJN (B 9 jSV jSEC))
-abbrev jSJP:=(B 15 jSAR (B 16 jSAD jSb))
-abbrev jSA2:=(L (O jSs jSDS))
-abbrev jSGZ:=(O (Q (S (K 2) jSC)) (Q (S jSC (K 3))))
-abbrev jSB:=(S (V 3) (V 7))
-abbrev jSJQ:=(O (Q (S jSI jSB)) (Q (S jSB jSA)))
-abbrev jSED:=(O (Q (S jSA jSQ)) (Q (S jSQ (K 0))))
-abbrev jSJR:=(O (Q (S jSA jSB)) (Q (S jSB (K 0))))
-abbrev jSGa:=(O (Q (S (K 3) jSC)) (Q (S jSC (K 4))))
-abbrev jSCD:=(S (V 6) (V 7))
-abbrev jSCj:=(O (Q (S (K 1) jS1)) (Q (S jS1 (K 2))))
-abbrev jSGb:=(O jSDS (Q jSDC))
-abbrev jSJS:=(O (Q (S jSAM jSAT)) (Q (S jSAT jSF)))
-abbrev jSGc:=(L (O (Q (S (K 30) jSD)) (Q (S jSD (K 32)))))
-abbrev jSJT:=(O (Q (S (K 48) jSAH)) (Q (S jSAH (K 64))))
-abbrev jSEE:=(O (Q (S (K 2) jS1)) (Q (S jS1 (K 3))))
-abbrev jSGd:=(O (Q (S (K 5) jSC)) (Q (S jSC (K 6))))
-abbrev jSGe:=(L (O (Q (S (K 4) jS1)) (Q (S jS1 (K 5)))))
-abbrev jSJU:=(O (Q (S (N (K 7)) jSB)) (Q (S jSB jSAM)))
-abbrev jSCk:=(O (Q (S (K 2) jSR)) (Q (S jSR (K 3))))
-abbrev jSJV:=(O (Q (S (K 8) jSC)) (Q (S jSC (K 9))))
-abbrev jSGf:=(B 10 jSj jSV)
-abbrev jSA3:=(L (Q (A (A jSG jSC) (K 1))))
-abbrev jSBJ:=(L (O (Q (A (A (S jSJH jS3) (V 5)) jSH)) (Q (S jSR jSG))))
-abbrev jSBt:=(L (O (Q (S (S (S (S (A (S (S (A (A (V 9) (V 8)) jST) (V 6)) (V 4)) jS3) (V 5)) jSH) jSK) jSJ)) (Q (S (S (S (A (S (S (A (A (V 9) (V 8)) (V 7)) (V 6)) (V 4)) jS3) (V 5)) jSH) jSG))))
-abbrev jSBu:=(L (O (Q (S (S (A jSG (V 7)) jSK) jSJ)) (Q (A (A (S (A (A (S (S (S jSG (V 7)) (V 9)) (V 8)) (V 6)) (V 4)) jS3) (V 5)) jSH))))
-abbrev jSEF:=(L (Q (S jSA (A (S (A (A (S (S (S (A (A (S (C 1485036 0) (C 1406020 2)) (C 374585 3)) (C 846610 4)) (C 353635 5)) (C 334454 6)) (C 374585 7)) (C 374585 12)) (M 55774 jSAH)) (C 59195 13)) (C 4766 19)))))
-abbrev jSJW:=(O (Q (S jSI jSAp)) (Q (S jSAp (K 0))))
-abbrev jSBf:=(L (O (Q (S jSA jSG)) jSDD))
-abbrev jSBv:=(L (O (Q (S jSI jSG)) jSDD))
-abbrev jSGg:=(L (O (Q (S (K 2) jSu)) (Q (S jSu (K 4)))))
-abbrev jSGh:=(B 4 jSAQ jSn)
-abbrev jSJX:=(B 13 (B 12 jSAR jSAD) (B 14 jSb jS4))
-abbrev jSJY:=(B 2 jSEA (B 3 jSAd jSAQ))
-abbrev jSEG:=(B 5 jSAQ jSBp)
-abbrev jSCl:=(B 3 jSCA (B 4 jSAd jSEG))
-abbrev jSEH:=(B 7 jSn jSGL)
-abbrev jSGi:=(B 15 jS7 jSAR)
-abbrev jSJZ:=(O (Q (S jSY jSu)) (Q (S jSu jSAM)))
-abbrev jSEI:=(O jSFN (Q (S (S (D 19) jSC) (K 1))))
-abbrev jSJa:=(O (Q (S (K 2) jSG)) (Q (S jSG (K 4))))
-abbrev jSGj:=(O jSE6 (Q (S jSG jSI)))
-abbrev jSJb:=(O (Q (S jSAM jSG)) (Q (S jSG jSF)))
-abbrev jSGk:=(O (Q (S (K 6) jSC)) (Q (S jSC (K 7))))
-abbrev jSJc:=(O (Q (S jSC (K 8))) (O (Q (S (K 6) jSC)) jSEI))
-abbrev jSJd:=(O (Q (S (K 11) jSC)) (Q (S jSC (K 12))))
-abbrev jSJe:=(O (Q (S (K 7) jSL)) (Q (S jSL (K 8))))
-abbrev jSGl:=(L (O (Q (S jSY jSG)) (Q (S jSG jSAM))))
-abbrev jSJf:=(O (Q (S (K 6) jSL)) (Q (S jSL (K 7))))
-abbrev jSJg:=(O (Q (S (K 4) jSG)) (Q (S jSG (K 6))))
-abbrev jSA4:=(L (O (Q (A (S (S (V 3) (V 8)) jST) jSd)) (Q (A (S jSc (V 4)) jSd))))
-abbrev jSEJ:=(L (Q (S jSA (A (S (S (A (A (S (C 800 0) (C 1452 2)) (C 400 3)) (C 800 4)) (C 400 5)) (C 775 7)) (C 400 12)))))
-abbrev jSw:=(L (Q (S (V 7) jSZ)))
-abbrev jSEK:=(B 2 jSGJ (B 3 jSBY jSAd))
-abbrev jSGm:=(B 7 jSAZ jSGL)
-abbrev jSCm:=(O (Q (S jSA (V 3))) (Q (S (V 3) (K 0))))
-abbrev jSEL:=(Q (S (V 7) (K 32)))
-abbrev jSBK:=(L (O (Q (S jSZ (V 7))) jSEL))
-abbrev jSJh:=(B 7 jSn (B 8 jSAZ jSBZ))
-abbrev jSJi:=(B 14 jSAR (B 15 jSAD jSb))
-abbrev jSCn:=(O jSC8 (O (Q (S (D 7) (K 1))) (O (Q (D 4)) (O jSDA (O (Q (D 6)) (Q (S (V 6) (K 2))))))))
-abbrev jSGn:=(Q (S (K 15) jSS))
-abbrev jSGo:=(Q (S (K 1) jSa))
-abbrev jSEM:=(L (Q (A jSM (K 8))))
-abbrev jSJj:=(O (Q (S jSS (K 8))) (Q (A jSM (K 4))))
-abbrev jSJk:=(A (S (S jSc (K 2)) (V 4)) jSd)
-abbrev jSGp:=(L (O jSs (O (Q (A (S (V 3) (K 1)) jSd)) (Q jSJk))))
-abbrev jSJl:=(O jSs (O (Q (S (S (K 1) jSd) (V 3))) (Q jSJk)))
-abbrev jSEN:=(L (Q (S jSA (A (S (A (S (S (S (A (A (S (C 1294 0) (C 1452 2)) (C 363 3)) (C 888 4)) (C 443 5)) (C 4 6)) (C 726 7)) (C 363 12)) (C 41 13)) (C 363 20)))))
-abbrev jSCo:=(A (V 5) jSJ)
-abbrev jSEO:=(S jSCo (V 9))
-abbrev jSAE:=(S jSEO jSS)
-abbrev jSJm:=(O (Q (S jSBC jSAE)) (Q (S jSAE (K 0))))
-abbrev jSx:=(S (S jSJ (V 9)) jSO)
-abbrev jSJn:=(O (Q (S jSI jSx)) (Q (S jSx (K 0))))
-abbrev jSCE:=(S jSS jSa)
-abbrev jSJo:=(O (Q (S (K 12) jSCE)) (Q (S jSCE jSZ)))
-abbrev jSJp:=(O (Q (S jSA (V 6))) (Q (S (V 6) (K 0))))
-abbrev jSGq:=(Q (S (K 0) jSAE))
-abbrev jSGr:=(Q (S jSAE jSZ))
-abbrev jSGs:=(B 3 jSCA (B 4 jSAQ (B 5 jSBp jSn)))
-abbrev jSEP:=(O (Q (A (A (S (S (V 11) (V 8)) jST) (V 6)) (V 4))) (Q (A (A (S (C 2 11) jST) (V 4)) (V 0))))
-abbrev jSCp:=(L (Q jSS))
-abbrev jSJq:=(A (S (S jSM (V 11)) (V 5)) jSU)
-abbrev jSEQ:=(S (S (V 11) (V 7)) (V 24))
-abbrev jSJr:=(S (S (A (V 11) (V 5)) (V 7)) jSU)
-abbrev jSJs:=(O (Q (S (K 0) jSg)) (Q (S jSg (K 1))))
-abbrev jSq:=(S (M 3 jSD) jST)
-abbrev jSCq:=(O (Q (S jSI jSq)) (Q (S jSq (K 0))))
-abbrev jSBg:=(S (M 3 (S jSCo jSa)) jSAJ)
-abbrev jSER:=(S (S jSEO (V 7)) jSS)
-abbrev jSCr:=(O (Q (S jSF jSq)) (Q (S jSq jSI)))
-abbrev jSCs:=(O (Q (S (K 0) jSq)) (Q (S jSq (K 2))))
-abbrev jSCt:=(O (Q (S (K 2) jSq)) (Q (S jSq (K 4))))
-abbrev jSGt:=(B 9 jSBZ jSj)
-abbrev jSES:=(S (K 1) jSS)
-abbrev jSET:=(L (Q (S jSA (A (A (S (S (S (A (A (S (S (C 2022304 0) (C 605536 1)) (C 1788864 2)) (C 692976 3)) (C 626336 4)) (C 251536 5)) (C 246528 6)) (C 643743 7)) (C 692976 12)) (C 159088 19)))))
-abbrev jSBh:=(S jSAB jSS)
-abbrev jSGu:=(L (O (Q (S (K 0) jSBh)) (Q (S jSBh (K 2)))))
-abbrev jSEU:=(O (Q (S (K 0) jSD4)) (Q (S jSD4 (K 1))))
-abbrev jSEV:=(O (Q (S (K 0) jSK)) (Q (S jSK (K 1))))
-abbrev jSJt:=(O (Q (S (K 6) jSR)) (Q (S jSR (K 7))))
-abbrev jSCF:=(O (Q (S (K 32) (V 7))) (Q (S (V 7) (K 48))))
-abbrev jSGv:=(O (Q (S (K 48) (V 7))) (Q (S (V 7) (K 64))))
-abbrev jSJu:=(O (Q (S (K 40) jSD)) (Q (S jSD (K 42))))
-abbrev jSGw:=(O (Q (S (K 64) (V 7))) (Q (S (V 7) (K 80))))
-abbrev jSJv:=(O (Q (S (K 80) (V 7))) (Q (S (V 7) (K 96))))
-abbrev jSJw:=(O (Q (S (K 20) jSD)) (Q (S jSD (K 22))))
-abbrev jSJx:=(O (Q (S (K 4) jSR)) (Q (S jSR (K 5))))
-abbrev jSJy:=(O (Q (S (K 3) jSR)) (Q (S jSR (K 4))))
-abbrev jSJz:=(O (Q (S (N (K 15)) jSB)) (Q (S jSB (N (K 14)))))
-abbrev jSJ0:=(O (Q (S (K 13) jSR)) (Q (S jSR (K 14))))
-abbrev jSJ1:=(O (Q (S jSA jSL)) (Q (S jSL (K 0))))
-abbrev jSCu:=(O (Q (S jSAY jS1)) (Q (S jS1 jSI)))
-abbrev jSJ2:=(O (Q (S (K 0) (V 1))) (Q (S (V 1) (K 1))))
-abbrev jSEW:=(B 4 jSEK (B 6 jSEG (B 7 jSn jSAZ)))
-abbrev jSA5:=(L (Q (A jSK jSQ)))
-abbrev jSAb:=(L (Q (S (K 1) jSQ)))
-abbrev jSJ3:=(B 19 (B 18 jSAC jSAr) (B 20 jSAs jSo))
-abbrev jSJ4:=(S (S (S (V 9) (V 5)) jSJ) (K 1))
-abbrev jSJ5:=(S (A (A jSO (V 5)) jSJ) (V 9))
-abbrev jSJ6:=(O (Q jSEO) (Q (A (A (S (S jSO (V 5)) jSJ) (V 9)) (K 2))))
-abbrev jSEX:=(L (Q (S jSA (A (A (S (S (S (A (A (S (C 55100 0) (C 54813 2)) (C 24900 3)) (C 20400 4)) (C 9100 5)) (C 4400 6)) (C 23200 7)) (C 11300 12)) (C 13600 18)))))
-abbrev jSE:=(S jSEO jSC)
-abbrev jSGx:=(L (O (Q (S jSF jSE)) (Q (S jSE (K 0)))))
-abbrev jSy:=(S (S jSJ (V 9)) jSQ)
-abbrev jSA6:=(L (O (Q (S (K 0) jSE)) (Q (S jSE (K 4)))))
-abbrev jSGy:=(B 2 jSEA (B 3 jSAQ jSn))
-abbrev jSJ7:=(B 6 (B 5 jSj jSV) (B 7 jSA5 jSAb))
-abbrev jSBw:=(L (O (Q (D 7)) (Q (S (V 7) jSH))))
-abbrev jSGz:=(S jSH (C 8 19))
-abbrev jSCv:=(L (Q (A (A jSO jSG) jSC)))
-abbrev jSJ8:=(B 4 jSJY (B 6 (B 5 jSBp jSn) jSGm))
-abbrev jSEY:=(B 10 jSh jSb)
-abbrev jSJ9:=(O jSFz (O (Q (D 11)) (Q (A (A (S jSO (V 11)) jSG) jSM))))
-abbrev jSEZ:=(S (S (A (V 5) (V 11)) (V 7)) jSM)
-abbrev jSKA:=(O (Q (S jSI jSEZ)) (Q (S jSEZ (K 0))))
-abbrev jSKB:=(B 17 jSW (B 18 jSAC jSw))
-abbrev jSG0:=(Q (S jSH jSZ))
-abbrev jSEa:=(O (Q (S jSH (V 7))) (Q (S (V 7) jSAL)))
-abbrev jSCG:=(S (V 7) jSA7)
-abbrev jSKC:=(O (Q (S (S (S (V 7) (V 5)) jSJ) jSO)) (Q (S (S (A jSCo jSO) (V 7)) jSAu)))
-abbrev jSKD:=(O (Q (S (S (S (A (V 7) jSAu) (V 5)) jSJ) jSO)) (Q (S (S (A jSCo jSO) (V 7)) (C 4 19))))
-abbrev jSG1:=(L (O (Q (S (K 6) jSq)) (Q (S jSq (K 8)))))
-abbrev jSG2:=(L (O (Q (S (K 4) jSq)) (Q (S jSq (K 6)))))
-abbrev jSz:=(S (M 3 (S jSCo jSC)) jSAJ)
-abbrev jSEb:=(O (Q (S jSF jSz)) (Q (S jSz (K 0))))
-abbrev jSEc:=(O (Q (S (K 0) jSz)) (Q (S jSz (K 4))))
-abbrev jSG3:=(L (O (Q (S jSBU jSz)) (Q (S jSz jSY))))
-abbrev jS5:=(S (S (C 3 10) (C 3 13)) jSAJ)
-abbrev jSEd:=(O (Q (S jSF jS5)) (Q (S jS5 jSI)))
-abbrev jSEe:=(O (Q (S (K 0) jS5)) (Q (S jS5 (K 2))))
-abbrev jSEf:=(O (Q (S jSI jS5)) (Q (S jS5 (K 0))))
-abbrev jSEg:=(O (Q (S (K 4) jSz)) (Q (S jSz (K 8))))
-abbrev jSCH:=(S (V 8) jSL)
-abbrev jSCw:=(O (Q (S (K 0) jSCH)) (Q (S jSCH (K 2))))
-abbrev jSKE:=(O (Q (S (K 12) jSE)) (Q (S jSE jSZ)))
-abbrev jSEh:=(O (Q (S jSY jSz)) (Q (S jSz jSF)))
-abbrev jSEi:=(S (C 3 3) jST)
-abbrev jSG4:=(L (O (Q (S jSA jSEi)) (Q (S jSEi (K 0)))))
-abbrev jSEj:=(O (Q (S jSAM jS5)) (Q (S jS5 jSF)))
-abbrev jSKF:=(O (Q (S (K 14) jSy)) (Q (S jSy jSZ)))
-abbrev jSEk:=(S (C 3 6) jSAJ)
-abbrev jSG5:=(L (O (Q (S jSA jSEk)) (Q (S jSEk (K 0)))))
-abbrev jSEl:=(O (Q (S (K 0) jSEk)) (Q (S jSEk (K 1))))
-abbrev jSG6:=(L (O (Q (S (K 10) jSq)) (Q (S jSq (K 12)))))
-abbrev jSG7:=(L (O (Q (S (K 8) jSq)) (Q (S jSq (K 10)))))
-abbrev jSKG:=(O (Q (S (N (K 36)) jSz)) (Q (S jSz (N (K 32)))))
-abbrev jSG8:=(L (O (Q (S (K 12) jSq)) (Q (S jSq (K 14)))))
-abbrev jSKH:=(B 7 jSAZ (B 8 jSBZ jSj))
-abbrev jSKI:=(B 6 jSGs (B 9 jSKH (B 11 (B 10 jSV jSb) (B 12 jSA5 jSAb))))
-abbrev jSEm:=(L (Q (S jSA (A (A (S (A (S (S (S (A (A (S (S (C 18302038941 0) (C 9437893904 1)) (C 15299719616 2)) (C 4718946952 3)) (C 8136035797 4)) (C 3417088845 5)) (C 3172846107 6)) (C 4718946952 7)) (C 241933251 8)) (C 241933251 14)) (C 4718946952 12)) (C 569129893 17)))))
-abbrev jSCI:=(O (Q (S jSI jSCH)) (Q (S jSCH (K 0))))
-abbrev jSG9:=(B 9 jSj jSV)
-abbrev jSKJ:=(B 5 jSBa (B 7 jSD5 jSJJ))
-abbrev jSCx:=(B 11 jSb jSA5)
-abbrev jSKK:=(B 13 jSCa (B 14 jSAb jSBM))
-abbrev jSHA:=(L (O (Q (S jSH (V 7))) (O (Q jSCG) (Q (S jSN (V 7))))))
-abbrev jSHB:=(Q (A (S jSN (V 7)) jSH))
-abbrev jSKL:=(O (Q (S (K 0) (S (C 3 4) jST))) (Q (S (S (C 3 4) jST) (K 1))))
-abbrev jSCJ:=(S (V 3) jSAL)
-abbrev jSKM:=(O (Q (S jSA jSCJ)) (Q (S jSCJ (K 0))))
-abbrev jSKN:=(O (Q (S (K 0) jSCG)) (Q (S jSCG jSZ)))
-abbrev jSKO:=(O (Q (S (K 20) jSE)) (Q (S jSE (K 24))))
-abbrev jSHC:=(L (O (Q (S (K 0) jSEi)) (Q (S jSEi (K 1)))))
-abbrev jSKP:=(O (Q (S jSAY jSB)) (Q (S jSB jSI)))
-abbrev jSEn:=(L (Q (A jSO jSC)))
-abbrev jSEo:=(L (Q (S jSA (A (A (A (S (A (S (S (S (A (A (S (C 5831375680 0) (C 5620137451 2)) (C 2617931920 3)) (C 1993901250 4)) (C 700403130 5)) (C 1517298430 6)) (C 1272229840 7)) (C 357210430 8)) (C 357210430 14)) (C 1293498120 12)) (C 331108450 17)) (C 1324433800 18)))))
-abbrev jSKQ:=(O (Q (S jSA jSO)) (Q (S jSO (K 0))))
-abbrev jSEp:=(L (Q (S (K 3) jSS)))
-abbrev jSHD:=(Q (A jSM jSS))
-abbrev jSEq:=(L (Q (S jSA (A (S (A (S (S (S (A (A (S (C 29200 0) (C 36542 2)) (C 16200 3)) (C 16200 4)) (C 7400 5)) (C 2800 6)) (C 15425 7)) (C 4400 12)) (C 2200 13)) (C 11800 20)))))
-abbrev jSHE:=(L (O (Q (S (K 0) jSx)) (Q (S jSx (K 2)))))
-abbrev jSKR:=(O (Q (S (K 4) jSAE)) (Q (S jSAE (K 8))))
-abbrev jSKS:=(O (Q (S jSA jSCD)) (Q (S jSCD (K 0))))
-abbrev jSHF:=(O jSGq (Q (S jSAE (K 4))))
-abbrev jSKT:=(O (Q (S (K 8) jSAE)) (Q (S jSAE (K 12))))
-abbrev jSEr:=(S (A (V 5) (V 11)) jSU)
-abbrev jSEs:=(L (Q (S jSA (A (A (A (S (S (S (A (A (S (C 88552400 0) (C 99711623 2)) (C 32565225 3)) (C 49841075 4)) (C 20724950 5)) (C 17857075 6)) (C 31702950 7)) (C 29116125 12)) (C 1074725 17)) (C 3449100 18)))))
-abbrev jSHG:=(L (P (F jSH (C 4 19)) (F (C 4 19) jSH)))
-abbrev jSEt:=(L (Q (S jSA (A (S (S (S (A (A (S (C 46176 0) (C 48400 2)) (C 7900 3)) (C 32100 4)) (C 14381 5)) (C 6676 6)) (C 17719 7)) (C 17719 12)))))
-abbrev jNA:=(B 48 (B 24 (B 12 (B 6 (B 3 (B 1 jSBx (B 2 (L (Q (A (D 7) jSC))) jSAC)) (B 4 jSBL (B 5 jSC0 (L (Q (V 3)))))) (B 9 (B 7 jSBi (B 8 jSAc jSEu)) (B 10 (L (Q jSBj)) (B 11 jSCK jSBk)))) (B 18 (B 15 (B 13 jSCL (B 14 jSBM jSAd)) (B 16 jSh (B 17 jSCM jSBN))) (B 21 (B 19 (L (Q (A (S (A (K 1) jSr) jSC) jSN))) (B 20 jSC3 (L (Q (A jSCO jSA7))))) (B 22 jSC4 (B 23 (L (O (Q (S jSC1 jSA7)) (P (Q (A (S jSEv jSAK) jSH)) (Q (S (A jSEw jSAK) jSH))))) (L (O jSs (O (Q jSEx) (Q (S (S (D 2) jSK) jSL)))))))))) (B 36 (B 30 (B 27 (B 25 (L (O (Q (A jSEy jSL)) (Q (S (S (A jSEz (C 8 14)) jS6) jSH)))) (B 26 (L (Q (A jSCQ jSA8))) (L (Q (S jSCR jSA8))))) (B 28 (L (Q (A (S jSE0 jSAK) jSAu))) (B 29 (L (Q (S (A jSE1 jSAK) jSM))) (L (Q (A (S jSE2 jSL) jSS)))))) (B 33 (B 31 (L jSC5) (B 32 (L (O jSE3 jSE4)) (L (Q (A (S (S (K 2) jSJ) jSK) jSt))))) (B 34 jSCS (B 35 (L (Q (A (A (S (S (A (A (S (S (C 27 0) (V 1)) (C 6 2)) (C 9 3)) (C 6 4)) (C 3 5)) (C 5 6)) (C 86 7)) (C 28 13)))) (L (Q (S (K 2) jSU))))))) (B 42 (B 39 (B 37 (L (Q (A (A (S (D 10) jSK) jSt) jSU))) (B 38 (L jSC6) (L (O (Q (A (A (A (S (S jSY (C 3 9)) jSJ) jSK) (C 3 14)) jSU)) (Q (S (S (S (A (A (K 4) (C 3 9)) jSJ) jSK) (C 3 14)) jSU)))))) (B 40 (L (O (Q (S (A (S jSY (C 4 9)) (C 4 14)) jSO)) (Q (A (S (A (K 4) (C 4 9)) (C 4 14)) jSO)))) (B 41 (L (O (Q (A (A (A (S (S jSF (C 3 9)) jSJ) jSK) (C 3 14)) jSU)) (Q (S (S (S (A (C 3 9) jSJ) jSK) (C 3 14)) jSU)))) (L (Q (A (A (A (S (A (A (S (C 2 0) (V 2)) (V 3)) (V 4)) (V 6)) (C 7 7)) (V 9)) jSt)))))) (B 45 (B 43 (L (Q (A (S (A (S (A (A (A (S (A (S (C 253 0) (C 254 2)) (C 260 3)) (C 180 4)) (C 234 5)) (C 180 6)) (C 660 7)) (C 240 8)) (C 50 9)) (C 100 11)) (C 100 13)))) (B 44 (L (Q (A (A (A (S (A (S (C 2 0) (V 2)) (V 3)) (V 4)) (V 5)) (C 6 7)) jSt))) (L (O jSCT (O jSBO (O (Q (S jSHH (K 2))) (Q (S (K 0) jSHH)))))))) (B 46 (L (O jSCT (O jSBO (O (Q (S (S jSBl (K 0)) (K 2))) (Q (S (K 0) (S jSBl (K 0)))))))) (B 47 (L (O jSAV (O (Q (D 14)) jSCU))) (L (O (Q (A (N jSP) (K 2))) (Q (S jSP (K 4))))))))))) (B 72 (B 60 (B 54 (B 51 (B 49 (L (O jSA9 jSC8)) (B 50 (L (O (Q (A (A (D 17) (C 3 7)) (V 3))) (O (Q (S (A (A (D 17) (C 4 16)) jSAJ) jSC)) (Q (A (A (A (A (D 17) jSAL) (V 3)) jST) (V 7)))))) (L (O (Q (D 22)) (Q (S jSU (K 2))))))) (B 52 (L jSC9) (B 53 (L jSCW) jSE5))) (B 57 (B 55 (L (O (Q (A (D 19) (K 0))) (Q jSDB))) (B 56 (L (O (Q jSDC) (O jSA9 (O jSBO (Q (S jSBj (K 1))))))) (L (O jSE6 jSDD)))) (B 58 (L (O (Q (S (K 0) jSHI)) (Q (S jSHI (K 4))))) (B 59 (L (O (Q (S jSF jSO)) (Q (S jSO (K 0))))) (L jSCX))))) (B 66 (B 63 (B 61 (L jSDE) (B 62 jSBy (L (Q (A (A (A (A (A (C 1 0) (C 1 3)) (C 1 4)) (C 1 6)) (C 1 7)) (C 1 13)))))) (B 64 (L (Q (A (A (A (S (C 1 0) (C 1 2)) (C 1 4)) jSd) (C 1 7)))) (B 65 (L (Q (A (S (A (A (A (C 1 0) (C 1 4)) jSd) (C 3 7)) (C 2 8)) (C 1 13)))) (L (Q (A (A (S (A (A (S (A (A (A (S (C 14 0) (C 9 1)) (C 12 2)) (C 10 3)) (C 8 4)) (C 11 5)) (C 24 6)) (C 24 7)) (C 12 8)) (C 12 11)) (C 12 13))))))) (B 69 (B 67 (L (Q (A (S (A (A (A (S (A (C 2 0) jSc) jS0) (C 1 5)) (C 4 6)) (C 6 7)) (C 4 8)) (C 3 13)))) (B 68 (L (Q (A (A (S (A (A (A (S (A (A (S (C 5 0) (C 3 1)) (C 6 2)) (C 3 3)) (C 8 4)) jSk) (C 7 6)) (C 13 7)) (C 4 8)) (C 4 11)) (C 8 13)))) jSBP)) (B 70 jSV (B 71 jSAv (L (Q (A (S jSE8 jSAK) jSM)))))))) (B 84 (B 78 (B 75 (B 73 (L (Q (S (A jSE9 jSL) jSS))) (B 74 (L jSDF) (L (O (Q (A (D 20) jSS)) (Q (A (D 19) jSS)))))) (B 76 (L jSDH) (B 77 jSFA (L (O (Q jSCY) (Q (S (S (S (A jSAL jST) (V 5)) jSAK) (V 1)))))))) (B 81 (B 79 jSDI (B 80 jSCZ (L (O jSA9 (O (Q (D 3)) (O jSE7 (O (Q (A (V 0) (K 1))) (Q jSJ)))))))) (B 82 (L (T (A (S (A (A (A (S (A (A (C 60 0) (C 21 2)) (C 23 3)) (C 52 4)) (C 54 5)) (C 39 6)) (C 749 7)) (C 594 8)) (C 118 13)) (K 0))) (B 83 (L (O (Q (S (K 0) (S jSP jSU))) (Q (S (S jSP jSU) (K 4))))) (L jSDJ))))) (B 90 (B 87 (B 85 (L (O (Q (S jSA (A (V 0) jSt))) (Q (S (A (V 0) jSt) (K 0))))) (B 86 (L jSHJ) (L (O (Q (S jSA (A jSJ jSt))) (Q (S (A jSJ jSt) (K 0))))))) (B 88 (L (O (Q (S jSA (S jSK jSQ))) (Q (S (S jSK jSQ) (K 0))))) (B 89 (L jSDL) (L (O (Q (S (K 0) (S jSL (V 9)))) (Q (S (S jSL (V 9)) (K 4)))))))) (B 93 (B 91 (L jSDM) (B 92 (L (O (Q (S (K 0) jSAe)) (Q (S jSAe (K 4))))) (L (O (Q (S (K 0) jSDN)) (Q (S jSDN (K 1))))))) (B 94 (L (O (Q (S jSA jSDN)) (Q (S jSDN (K 0))))) (B 95 (L jSHK) (L (O (Q (S jSA (A (V 0) jSQ))) (Q (S (A (V 0) jSQ) (K 0))))))))))))
-abbrev jNB:=(B 52 (B 26 (B 13 (B 6 (B 3 (B 1 jSV (B 2 (L (Q (A (D 7) jSL))) jSAW)) (B 4 jSBL (B 5 jSC0 (L (Q (A (D 11) jSL)))))) (B 9 (B 7 jSBi (B 8 jSBy jSAv)) (B 11 (B 10 jSW (L (Q (S jSFB jSC)))) (B 12 (L (Q jSDO)) jSCK)))) (B 19 (B 16 (B 14 jSBk (B 15 jSCL jSCa)) (B 17 jSh (B 18 jSCM jSBN))) (B 22 (B 20 (L (O (Q jSCY) (Q (A (S (A (S (D 1) (V 5)) jST) jSt) jS6)))) (B 21 (L (Q (A jSCP jSC))) (L (Q (A jSCQ jSAw))))) (B 24 (B 23 (L (Q (S jSCR jSAw))) (L jSHL)) (B 25 (L jSHN) jSDP))))) (B 39 (B 32 (B 29 (B 27 jSDQ (B 28 (L (Q (A jSHO (C 3 11)))) (L (O (Q (S (V 9) jSQ)) (Q (A (S jSF (V 9)) jSQ)))))) (B 30 (L (Q (A (A (S (A (S (S (A (A (S (C 10 0) (C 6 1)) (C 3 3)) jSAU) (C 6 5)) (C 11 6)) (C 49 7)) (C 21 8)) jSl) (C 9 11)))) (B 31 (L (O (Q (D 14)) (O (Q jSCb) (Q (S jSQ (K 1)))))) (L (Q (A (A (A (S (S (D 3) jSl) jSG) (V 5)) jSt) jSK)))))) (B 35 (B 33 (L (Q (S (S (S (A (A (V 3) jSJ) jSM) (V 5)) jSQ) (V 9)))) (B 34 (L (Q jSCz)) (L (O (Q (A (S (V 25) jSO) jSY)) (Q (S (S jSO (V 25)) (K 0))))))) (B 37 (B 36 (L (O (Q (S jSY jSHP)) (Q (S jSHP (K 0))))) (L (O (Q (S jSY jSHQ)) (Q (S jSHQ (K 0)))))) (B 38 (L (Q (S (K 4) jSa))) (L (Q (S (K 4) (V 24)))))))) (B 45 (B 42 (B 40 (L (Q (S (K 4) (V 25)))) (B 41 (L (O (Q (D 24)) (Q (S (V 24) (K 4))))) (L (Q (A jSDR jSa))))) (B 43 (L jSHR) (B 44 (L (Q jSHS)) (L (O (Q (S (K 0) (A jSAe jSAJ))) (Q (S (A jSAe jSAJ) (K 4)))))))) (B 48 (B 46 (L (O (Q (S (K 0) jSHT)) (Q (S jSHT (K 8))))) (B 47 (L jSHU) (L (Q (A jSCN jSH))))) (B 50 (B 49 (L (Q (A jSCO (C 3 15)))) (L jSHV)) (B 51 (L (O jSs (O (Q jSEx) (Q (S (S (D 2) jSK) jSQ))))) (L jSHW))))))) (B 78 (B 65 (B 58 (B 55 (B 53 (L jSHX) (B 54 (L jSHY) (L (O jSBm (Q (D 18)))))) (B 56 (L jSHZ) (B 57 jSCS (L jSHc)))) (B 61 (B 59 (L jSHe) (B 60 (L jSDS) (L (O jSA9 jSC8)))) (B 63 (B 62 (L jSHg) (L jSCW)) (B 64 jSE5 (L (O (Q jSDC) (O jSA9 (O jSAV (Q (S jSDO (K 1))))))))))) (B 71 (B 68 (B 66 (L jSCX) (B 67 jSBP jSAv)) (B 69 jSDP (B 70 jSDQ (L jSHh)))) (B 74 (B 72 (L jSHi) (B 73 (L jSHj) jSFA)) (B 76 (B 75 (L jSHl) (L (O (Q jSFC) jSHm))) (B 77 (L (Q (A (S (A (A (S (A (S (A (S (C 2 0) (C 2 1)) (C 1 2)) (C 1 3)) (C 1 4)) (C 1 6)) (C 8 7)) (C 2 9)) (C 1 10)) (C 1 22)))) (L (Q jSHn))))))) (B 91 (B 84 (B 81 (B 79 (L (Q (A jSHo (C 24 11)))) (B 80 (L (Q jSHp)) jSAx)) (B 82 jSBR (B 83 (L (Q (V 25))) (L (Q (S (K 4) (V 25))))))) (B 87 (B 85 (L (Q (A jSDR jSa))) (B 86 (L jSHR) (L (Q jSHS)))) (B 89 (B 88 (L (T (A (A (A (S (A (S (A (S (C 118 0) (C 74 1)) (C 20 3)) (C 54 5)) (C 1392 7)) (C 1180 8)) (C 1888 9)) (C 1888 11)) (C 19 22)) (K 0))) (L jSHq)) (B 90 (L jSHr) (L jSDT))))) (B 98 (B 94 (B 92 (L jSHs) (B 93 (L jSHt) jSAX)) (B 96 (B 95 (L (O (Q (S (K 4) jSBS)) (Q (S jSBS (K 8))))) (L (O (Q (S jSI (S (S (V 1) (V 5)) (V 0)))) (Q (S (S (S (V 1) (V 5)) (V 0)) (K 0)))))) (B 97 (L (O (Q (S jSI (S jSg jSBQ))) (Q (S (S jSg jSBQ) (K 0))))) (L jSHu)))) (B 101 (B 99 (L (O (Q (S jSY jSHv)) (Q (S jSHv (K 0))))) (B 100 (L jSHw) (L (O (Q (S jSI (S (V 0) jSN))) (Q (S (S (V 0) jSN) (K 0))))))) (B 103 (B 102 (L jSHy) (L (O (Q (S jSF (S jSP jSM))) (Q (S (S jSP jSM) (K 0)))))) (B 104 (L jSHz) (L jSH0))))))))
-abbrev jNC:=(B 57 (B 28 (B 14 (B 7 (B 3 (B 1 jSBL (B 2 jSBi jSBy)) (B 5 (B 4 jSAv jSW) (B 6 (L (Q (S jSFB jSC))) (L (Q jSDO))))) (B 10 (B 8 jSBk (B 9 jSCL (L (O (Q (D 13)) (Q (D 9)))))) (B 12 (B 11 (L (O jSs jSH1)) jSBN) (B 13 (L (Q (A jSCP jSC))) (L (Q (A jSCQ jSAw))))))) (B 21 (B 17 (B 15 (L (Q (S jSCR jSAw))) (B 16 (L jSHL) jSDP)) (B 19 (B 18 jSDQ jSCS) (B 20 (L (Q (A jSHO (C 3 11)))) (L (O (Q (S (A (A jSF (V 0)) jSd) jSN)) (Q (A (S (D 0) jSd) jSN))))))) (B 24 (B 22 (L (O (Q (A (S (K 0) jSQ) (V 9))) (Q (S jSBA (K 8))))) (B 23 jSBx (L (Q (A (D 7) jSL))))) (B 26 (B 25 jSAW jSCK) (B 27 jSCa jSh))))) (B 42 (B 35 (B 31 (B 29 jSCM (B 30 (L jSHU) (L (Q (A jSCN jSH))))) (B 33 (B 32 (L (Q (A jSCO (C 3 15)))) (L jSHV)) (B 34 (L jSHW) (L jSHX)))) (B 38 (B 36 (L jSHY) (B 37 (L (O jSBm (Q (D 18)))) (L jSHZ))) (B 40 (B 39 (L jSC6) (L jSHc)) (B 41 (L jSHe) (L (O (Q (D 14)) (O (Q (D 13)) jSCU))))))) (B 49 (B 45 (B 43 (L jSHg) (B 44 (L jSC9) (L jSCW))) (B 47 (B 46 jSE5 (L jSCX)) (B 48 jSBP jSV))) (B 53 (B 51 (B 50 jSAv (L jSHN)) (B 52 jSDP jSDQ)) (B 55 (B 54 (L jSHh) (L jSHi)) (B 56 (L jSHj) (L (O (Q jSCY) (Q (S (S (S (A jS6 jST) (V 5)) jSt) (V 1))))))))))) (B 85 (B 71 (B 64 (B 60 (B 58 (L jSHl) (B 59 (L (Q (S jSL (V 11)))) (L (O (Q jSFC) jSHm)))) (B 62 (B 61 (L (Q (A (A (S (A (S (A (A (S (C 7 0) (C 9 2)) jSc) (C 3 4)) jSd) (C 24 7)) (C 8 8)) (C 1 10)) (C 2 11)))) (L (Q jSHn))) (B 63 (L (Q (A jSHo (C 24 11)))) (L (Q jSHp))))) (B 67 (B 65 (L (T (A (A (S (A (S (A (S (C 9 0) (C 12 2)) jSc) (C 12 4)) (C 8 5)) (C 12 6)) (C 40 7)) (C 144 11)) (K 0))) (B 66 (L (O (Q (S jSA jSBT)) (Q (S jSBT (K 0))))) (L jSHJ))) (B 69 (B 68 (L jSHq) (L (O (Q (S jSA (S (V 2) (V 0)))) (Q (S (S (V 2) (V 0)) (K 0)))))) (B 70 (L (O (Q (S jSA jSBz)) (Q (S jSBz (K 0))))) (L jSHz))))) (B 78 (B 74 (B 72 (L jSHr) (B 73 (L jSHs) (L (O (Q (S jSF (S jSBA jSM))) (Q (S (S jSBA jSM) (K 0))))))) (B 76 (B 75 (L jSDL) (L jSH2)) (B 77 (L (O (Q (S jSA jSDW)) (Q (S jSDW (K 0))))) (L (O (Q (S jSA jSH3)) (Q (S jSH3 (K 0)))))))) (B 81 (B 79 (L jSHw) (B 80 (L (O (Q (S jSA jSDX)) (Q (S jSDX (K 0))))) (L jSHu))) (B 83 (B 82 (L (O (Q (S jSA (S (V 4) jSM))) (Q (S (S (V 4) jSM) (K 0))))) (L (O (Q (S (K 0) jSDV)) (Q (S jSDV (K 4)))))) (B 84 (L jSHt) (L (O jSE6 jSDD))))))) (B 99 (B 92 (B 88 (B 86 (L (O (Q (S (K 0) jSBS)) (Q (S jSBS (K 4))))) (B 87 (L (O (Q (S jSY jSBA)) (Q (S jSBA (K 0))))) (L (O (Q (S (K 0) jSDY)) (Q (S jSDY (K 4))))))) (B 90 (B 89 (L (O (Q (S jSF jSBS)) (Q (S jSBS (K 0))))) jSFD) (B 91 (L (O (Q jSDa) jSFE)) (L (O (Q (S jSF (S jSN jSBQ))) (Q (S (S jSN jSBQ) (K 0)))))))) (B 95 (B 93 (L (O (Q (S jSY (S jSAe jSAU))) (Q (S (S jSAe jSAU) jSF)))) (B 94 (L (O (Q (S (K 0) jSBz)) (Q (S jSBz (K 1))))) (L jSHy))) (B 97 (B 96 (L (O (Q (S (K 0) (S (C 2 0) (C 3 17)))) (Q (S (S (C 2 0) (C 3 17)) (K 4))))) (L (O (Q (S jSI (S jSk (C 3 0)))) (Q (S (S jSk (C 3 0)) (K 0)))))) (B 98 (L (O (Q (S jSF jSH4)) (Q (S jSH4 (K 0))))) (L (O (Q (S (K 0) (S jS0 (C 2 20)))) (Q (S (S jS0 (C 2 20)) (K 2))))))))) (B 106 (B 102 (B 100 (L (O (Q (S jSA (A (V 0) jSr))) (Q (S (A (V 0) jSr) (K 0))))) (B 101 (L (O (Q (S jSF jSH5)) (Q (S jSH5 (K 0))))) (L (O (Q (S jSA jSAf)) (Q (S jSAf (K 0))))))) (B 104 (B 103 (L (O (Q (S jSF jSDY)) (Q (S jSDY (K 0))))) (L (O (Q (S jSF jSAe)) (Q (S jSAe (K 0)))))) (B 105 (L (O (Q (S jSF (A (M 2 jSDZ) jSAw))) (Q (S (A (M 2 jSDZ) jSAw) (K 0))))) (L (O (Q (S jSA (S (V 0) jSc))) (Q (S (S (V 0) jSc) (K 0)))))))) (B 110 (B 108 (B 107 (L (O (Q (S jSY (A jSP jSA8))) (Q (S (A jSP jSA8) (K 0))))) (L (O (Q (S jSA (S (C 2 0) (C 3 3)))) (Q (S (S (C 2 0) (C 3 3)) (K 0)))))) (B 109 (L (O (Q (S jSI jSB0)) (Q (S jSB0 (K 0))))) (L jSH0))) (B 112 (B 111 (L jSH6) (L (O (Q (S jSI jSBz)) (Q (S jSBz jSA))))) (B 113 (L (O (Q (S (K 8) jSBS)) (Q (S jSBS (K 12))))) (L (O (Q (S jSF (A jSDW jSd))) (Q (S (A jSDW jSd) (K 0))))))))))))
-abbrev jND:=(B 80 (B 40 (B 20 (B 10 (B 5 (B 2 (B 1 jSBx (L (Q (A (D 7) jSH)))) (B 3 jS7 (B 4 jSBL jSC0))) (B 7 (B 6 (L (Q (V 3))) jSBi) (B 8 jSBy (B 9 jSAv jS8)))) (B 15 (B 12 (B 11 (L (Q (S jSDb jSN))) (L (Q jSDc))) (B 13 jSCK (B 14 jSBk jSCL))) (B 17 (B 16 jSW jSAd) (B 18 jSh (B 19 jSCM (L (O jSs jSH1))))))) (B 30 (B 25 (B 22 (B 21 jSBN (L (O (Q jSCY) (Q (A (S (A (S (D 1) (V 5)) jST) jS6) jSAw))))) (B 23 (L (Q (A jSCO (C 3 17)))) (B 24 (L (Q (A jSCP jSN))) (L jSH7)))) (B 27 (B 26 (L (Q (A jSCQ jSAu))) (L (Q (S jSCR jSAu)))) (B 28 (L jSH8) (B 29 (L jSH9) (L (Q jSFF)))))) (B 35 (B 32 (B 31 (L jSIA) (L jSIB)) (B 33 jSDd (B 34 (L (O jSDG (Q jSG))) (L jSIC)))) (B 37 (B 36 (L (Q jSID)) jSCS) (B 38 (L jSIE) (B 39 (L (Q (A (A (S (A (S (S (A (A (S (S (C 10 0) (C 7 1)) (V 2)) (C 4 3)) (C 9 4)) (C 7 5)) jSd) (C 39 7)) (C 6 8)) (C 10 9)) (C 5 13)))) (L (Q jSIF)))))))) (B 60 (B 50 (B 45 (B 42 (B 41 (L (Q (A (A (S (A (S (A (A (S (C 11 0) (C 16 2)) (C 4 3)) (C 8 4)) jSd) (C 40 7)) (C 4 8)) (C 8 9)) (C 4 13)))) (L (Q jSIG))) (B 43 jSAx (B 44 jSDe (L (Q jSIH))))) (B 47 (B 46 jSBR (L jSFG)) (B 48 (L (Q jSX)) (B 49 jSDf (L (O (Q (S (V 9) jSC)) (Q (A (S jSI (V 9)) jSC)))))))) (B 55 (B 52 (B 51 (L jSC6) (L (O jSs (Q (A jSA (V 2)))))) (B 53 (L jSII) (B 54 (L (O (Q (D 4)) (Q (A jSA (V 4))))) (L (O (Q (S (S jSF (V 0)) jSd)) (Q (A (V 0) jSd))))))) (B 57 (B 56 (L (O (Q jSIJ) jSIK)) (L jSIL)) (B 58 (L (O jSIM (Q jSIN))) (B 59 (L (O (Q (S (K 2) (V 4))) (Q (A jSAY (V 4))))) (L jSIO)))))) (B 70 (B 65 (B 62 (B 61 (L (O (Q (S (A (S (A (S jSF jSJ) jSK) jSS) (V 24)) jSX)) (Q (A (S (A jSP jSS) (V 24)) jSX)))) (L (O (Q jSIP) (Q jSIQ)))) (B 63 (L (O jSFH (Q (A jSAM (V 4))))) (B 64 (L (O (Q (A (S (K 8) (V 0)) jSd)) (Q (S (A jSBU (V 0)) jSd)))) (L (O (Q (A (S (K 4) (V 0)) jSc)) (Q (S (A jSY (V 0)) jSc))))))) (B 67 (B 66 (L (O (Q (S (A (S (S (A (A (S (C (-4) 9) jSJ) jSK) jS3) jSS) (C 4 23)) (V 24)) jSX)) (Q (A (S (A (A (S (S (A (A jSF (C 4 9)) jSJ) jSK) jS3) jSS) (C 4 23)) (V 24)) jSX)))) (L jSIS)) (B 68 (L (O (Q (A (D 2) (K 1))) (Q (S (V 2) (K 2))))) (B 69 (L (O (Q (A (N jSP) (K 4))) jSFE)) (L (O (Q (A (N (A jSDh (C (-2) 19))) jSF)) (Q (S (A jSDh (C (-2) 19)) (K 0))))))))) (B 75 (B 72 (B 71 (L (O (Q (A (N (A jSDh (C (-2) 22))) jSF)) (Q (S (A jSDh (C (-2) 22)) (K 0))))) (L (O jSBO (O (Q jSCb) (Q (S jSC (K 1))))))) (B 73 (L (O (Q (A (N jSIT) jSF)) (Q (S jSIT (K 0))))) (B 74 (L (O (Q (A (N jSIU) jSF)) (Q (S jSIU (K 0))))) (L (O (Q (A (N jSDi) jSF)) (Q (S jSDi (K 0)))))))) (B 77 (B 76 (L (O (Q (A (N jSDi) (K 0))) (Q (S jSDi (K 4))))) (L (Q jSCz))) (B 78 (L jSDS) (B 79 (L (O (Q jSDC) (O jSA9 (O jSBm (Q (S jSDc (K 1))))))) (L (O (Q (A (S (V 31) jSU) (K 4))) (Q (S (S jSU (V 31)) (K 8)))))))))))) (B 120 (B 100 (B 90 (B 85 (B 82 (B 81 (L (O (Q (S (K 0) jSIV)) (Q (S jSIV (K 4))))) (L (Q (S (K 2) (V 29))))) (B 83 (L (Q (S (K 2) (V 30)))) (B 84 (L (Q (S (K 2) (V 31)))) (L (O (Q (D 31)) (Q (S (V 31) (K 2)))))))) (B 87 (B 86 (L (Q (V 29))) (L (Q (V 30)))) (B 88 (L (Q (V 31))) (B 89 (L jSCX) (L (O (Q (S (K 1) (V 3))) (O (Q (S (V 3) (K 3))) (Q (D 6))))))))) (B 95 (B 92 (B 91 (L (O (Q (S jSDb (C 3 17))) (P (Q (S (S (S (S (A (V 5) jS6) jSN) (V 7)) (V 3)) jSl)) (Q (A (A (A (A (S (D 5) jS6) jSN) (V 7)) (V 3)) jSl))))) (L jSIW)) (B 93 (L (Q (A jSCN jSO))) (B 94 jSIX (L jSIY)))) (B 97 (B 96 (L jSIZ) jSIa) (B 98 (L jSIc) (B 99 (L jSC9) (L jSCW)))))) (B 110 (B 105 (B 102 (B 101 (L (O jSAV (Q (D 9)))) jSBP) (B 103 jSV (B 104 jSAv (L (Q jSFF))))) (B 107 (B 106 jSDd (L (O jSE4 (Q jSM)))) (B 108 (L jSId) (B 109 (L (Q (S jSH (V 11)))) (L (O jSAV (Q (S (A (S (A (A (V 3) jS0) jS3) (V 7)) jSH) jSN)))))))) (B 115 (B 112 (B 111 (L (O (Q jSFJ) jSIe)) (L (Q (A jSDj jSa)))) (B 113 jSAx (B 114 jSDe jSBR))) (B 117 (B 116 (L jSFG) (L (Q (V 25)))) (B 118 (L (Q (S (K 2) (V 25)))) (B 119 (L (Q jSX)) jSDf)))))) (B 140 (B 130 (B 125 (B 122 (B 121 (L (T (A (A (S (A (S (S (A (A (S (C 23 0) (C 17 1)) (C 21 3)) (C 90 4)) (C 51 5)) (C 7 6)) (C 138 7)) (C 72 8)) (C 161 9)) (C 10 13)) (K 0))) (L (O (Q (S jSI (S (V 0) (C 2 22)))) (Q (S (S (V 0) (C 2 22)) (K 0)))))) (B 123 (L (O (Q (S jSI jSDk)) (Q (S jSDk (K 0))))) (B 124 (L (O (Q (S jSF (S jSDl jS3))) (Q (S (S jSDl jS3) (K 0))))) (L (O (Q (S (K 0) jSAy)) (Q (S jSAy (K 4)))))))) (B 127 (B 126 (L (O (Q (S jSI jSDm)) (Q (S jSDm (K 0))))) (L (O (Q (S (K 0) jSDn)) (Q (S jSDn (K 4)))))) (B 128 (L (O (Q (S (K 0) jSBV)) (Q (S jSBV (K 4))))) (B 129 (L jSDo) (L (O (Q (S jSI (S (V 0) jS3))) (Q (S (S (V 0) jS3) (K 0))))))))) (B 135 (B 132 (B 131 (L (O (Q (S jSF jSAy)) (Q (S jSAy (K 0))))) (L jSDp)) (B 133 (L (O (Q (S jSF jSDm)) (Q (S jSDm jSI)))) (B 134 (L (O (Q (S jSF jSDq)) (Q (S jSDq (K 0))))) (L (O (Q (S jSF (A (S jS3 jSG) jSX))) (Q (S (A (S jS3 jSG) jSX) (K 0)))))))) (B 137 (B 136 (L (O (Q (S (K 4) jSDn)) (Q (S jSDn (K 8))))) (L (O (Q jSDr) (Q (S jSX (K 2)))))) (B 138 (L (O (Q (S jSF jSDk)) (Q (S jSDk jSI)))) (B 139 jSFL (L (O (Q (S (K 4) jSBV)) (Q (S jSBV (K 8)))))))))) (B 150 (B 145 (B 142 (B 141 (L (O (Q (S (K 0) jSDq)) (Q (S jSDq (K 4))))) (L (O (Q (S (K 2) (S (V 0) (C 4 13)))) (Q (S (S (V 0) (C 4 13)) (K 4)))))) (B 143 (L (O (Q (S (K 8) jSBV)) (Q (S jSBV (K 12))))) (B 144 (L jSIf) (L (O (Q (S jSI (S (C 2 22) (V 0)))) (Q (S (S (C 2 22) (V 0)) (K 0)))))))) (B 147 (B 146 (L (O (Q (S jSF jSBV)) (Q (S jSBV (K 0))))) (L (O (Q (S (K 0) (S jSBQ (M 3 jSAe)))) (Q (S (S jSBQ (M 3 jSAe)) (K 4)))))) (B 148 (L jSDM) (B 149 (L (O (Q (S jSY jSAy)) (Q (S jSAy jSF)))) (L jSCd))))) (B 155 (B 152 (B 151 jSBW (L (O (Q (S (K 0) (M 2 (S (V 0) jSG)))) (Q (S (M 2 (S (V 0) jSG)) (K 4)))))) (B 153 jSAF (B 154 (L jSIg) (L (O (Q (S jSZ jSIh)) (Q (S jSIh (K 20)))))))) (B 157 (B 156 (L (O (Q (S (K 4) jSAy)) (Q (S jSAy (K 8))))) (L (O (Q (S (K 8) jSCc)) (Q (S jSCc (K 12)))))) (B 158 (L jSIi) (B 159 (L (O (Q (S (K 8) jSAy)) (Q (S jSAy (K 12))))) (L jSDL)))))))))
-abbrev jNE:=(B 70 (B 35 (B 17 (B 8 (B 4 jSIj (B 6 jSFO (B 7 jSAc jSEu))) (B 12 (B 10 (B 9 (L (Q jSBj)) (L (Q jSDs))) (B 11 (L (Q (S (C 2 28) jSH))) (L (Q (S (A jSH (K 1)) (C 2 28)))))) (B 14 (B 13 (L (Q jSC7)) jSBk) (B 15 (L jSFP) (B 16 (L jSFQ) (L jSFR)))))) (B 26 (B 21 (B 19 (B 18 jSBM jSAd) (B 20 jSBN jSC3)) (B 23 (B 22 (L (Q jSFS)) (L jSFT)) (B 24 (L jSIl) (B 25 jSCZ (L jSFU))))) (B 30 (B 28 (B 27 jSFV jSC4) (B 29 jSFW (L jSFX))) (B 32 (B 31 jSFY jSFZ) (B 33 jSBR (B 34 jSAx (L jSFa))))))) (B 52 (B 43 (B 39 (B 37 (B 36 (L jSFb) (L jSFc)) (B 38 jSFd jSBL)) (B 41 (B 40 (L (Q jSFe)) jSDI) (B 42 (L jSFf) (L jSFg)))) (B 47 (B 45 (B 44 (L jSFh) (L jSFi)) (B 46 (L jSC5) (L jSFj))) (B 49 (B 48 (L jSDF) (L jSDH)) (B 50 jSFk (B 51 (L jSFl) jSFn))))) (B 61 (B 56 (B 54 (B 53 jSFo jSh) (B 55 (L jSDE) (L jSFp))) (B 58 (B 57 (L (Q jSFq)) jSV) (B 59 jSBP (B 60 (L (Q jSCe)) (L (Q jSBB)))))) (B 65 (B 63 (B 62 (L jSFr) (L jSFs)) (B 64 (L (Q (S (K 8) (V 27)))) (L (Q (V 27))))) (B 67 (B 66 (L jSIq) (L (Q jSFt))) (B 68 (L (Q jSFu)) (B 69 (L (Q (A (A (A (A (S (A (S (A (S (S (A (A (S (S (C 15 0) (C 8 1)) (C 11 2)) (V 3)) (C 13 4)) (V 5)) (V 6)) (C 66 7)) (C 21 8)) (C 11 25)) (C 6 10)) (C 38 11)) (C 2 12)) (C 7 29)) jSX))) (L (Q jSFv))))))))) (B 105 (B 87 (B 78 (B 74 (B 72 (B 71 (L jSFw) (L (Q (V 30)))) (B 73 (L jSFx) (L jSFy))) (B 76 (B 75 (L (O (Q (A (A (V 29) jSO) (K 1))) (Q jSIr))) (L (Q (S jSA (A (A (A (A (S (A (A (S (A (A (A (S (S (C 98 0) (C 35 1)) (C 113 2)) (C 45 3)) (C 56 4)) (C 25 5)) (C 45 6)) (C 392 7)) (C 106 25)) (C 59 10)) (C 42 11)) (C 28 12)) (C 60 29)) (C 9 26)))))) (B 77 (L (O (Q (S (K 0) (V 27))) (Q (S (V 27) (K 8))))) (L (O (Q jSDa) jSFE))))) (B 82 (B 80 (B 79 (L jSF0) (L jSDo)) (B 81 (L jSDu) (L (O (Q jSDr) (Q (S jSX jSZ)))))) (B 84 (B 83 jSF1 jSF2) (B 85 (L (O (Q (S jSI jSAN)) (Q (S jSAN (K 0))))) (B 86 (L (O (Q (S jSA jSM)) (Q (S jSM (K 0))))) jSAq))))) (B 96 (B 91 (B 89 (B 88 (L jSH6) (L jSIs)) (B 90 (L jSCd) (L jSIt))) (B 93 (B 92 (L jSDM) jSAO) (B 94 jSf (B 95 (L jSIu) (L jSB3))))) (B 100 (B 98 (B 97 (L (O (Q (S (K 0) jSN)) (Q (S jSN (K 1))))) jSAG) (B 99 (L jSIv) (L jSIw))) (B 102 (B 101 (L jSF4) (L (O (Q (S jSA (V 0))) (Q (S (V 0) (K 0)))))) (B 103 (L jSIx) (B 104 (L (O (Q (S (K 0) jSDv)) (Q (S jSDv (K 1))))) jSF5)))))) (B 122 (B 113 (B 109 (B 107 (B 106 (L (O (Q (S (K 0) (A (C 2 12) jSAL))) (Q (S (A (C 2 12) jSAL) (K 1))))) (L (O (Q (S (K 0) (A jSH jSK))) (Q (S (A jSH jSK) (K 1)))))) (B 108 (L (O (Q (S jSY jSP)) jSF3)) jSi)) (B 111 (B 110 (L (O (Q (S jSBC jSX)) (Q (S jSX (K 0))))) (L jSF6)) (B 112 jSF7 (L jSIy)))) (B 117 (B 115 (B 114 (L jSIz) (L jSI0)) (B 116 jSF8 (L (O (Q (S (K 2) jSBB)) (Q (S jSBB (K 4))))))) (B 119 (B 118 (L jSDT) jSm) (B 120 (L (O (Q (S jSF jSAf)) (Q (S jSAf jSI)))) (B 121 (L (O (Q (S jSAY jSB4)) (Q (S jSB4 jSI)))) (L (O (Q (S jSAM jSAf)) (Q (S jSAf jSF))))))))) (B 131 (B 126 (B 124 (B 123 (L jSI1) (L (O (Q (S jSI jSJ)) (Q (S jSJ jSA))))) (B 125 (L jSDp) jSF9)) (B 128 (B 127 (L jSDJ) (L jSI2)) (B 129 (L (O (Q (S (K 1) jSB2)) (Q (S jSB2 (K 2))))) (B 130 (L (O (Q (S (K 1) jSDv)) (Q (S jSDv (K 2))))) (L (O jSCT (O jSBO (O (Q (S (K 2) jSBl)) (Q (S jSBl (K 4))))))))))) (B 135 (B 133 (B 132 (L jSDx) (L (O (Q (S (K 0) jSDs)) (Q (S jSDs (K 2)))))) (B 134 (L (O (Q (S jSI (A jSg jSl))) (Q (S (A jSg jSl) jSA)))) jSGA)) (B 137 (B 136 (L (O (Q (S jSA jSB2)) (Q (S jSB2 (K 0))))) (L (O (Q (S (K 2) jSAN)) (Q (S jSAN (K 4)))))) (B 138 (L (O (Q (S (K 4) jSAN)) (Q (S jSAN (K 6))))) (B 139 (L (O (Q (S (K 4) jSg)) (Q (S jSg (K 6))))) (L jSI3)))))))))
-abbrev jNF:=(B 73 (B 36 (B 18 (B 9 (B 4 jSIj (B 6 jSFO jSI4)) (B 13 jSI5 (B 15 (B 14 (L jSFP) (L jSFQ)) (B 16 (L jSFR) (B 17 jSBM jSAd))))) (B 27 (B 22 (B 20 (B 19 jSBN jSC3) (B 21 (L (Q jSFS)) (L jSFT))) (B 24 (B 23 jSCZ (L jSFU)) (B 25 jSFV (B 26 jSC4 jSFW)))) (B 31 (B 29 (B 28 (L jSFX) jSFY) (B 30 jSFZ jSBR)) (B 33 (B 32 jSAx (L jSFa)) (B 34 (L jSFb) (B 35 (L jSFc) jSFd)))))) (B 54 (B 45 (B 40 (B 38 (B 37 jSBL (L (Q jSFe))) (B 39 jSDI (L jSFf))) (B 42 (B 41 (L jSFg) (L jSFh)) (B 43 (L jSFi) (B 44 (L jSC5) (L jSFj))))) (B 49 (B 47 (B 46 (L jSDF) (L jSDH)) (B 48 jSFk (L jSFl))) (B 51 (B 50 jSFn jSFo) (B 52 jSh (B 53 (L jSDE) (L jSFp)))))) (B 63 (B 58 (B 56 (B 55 (L (Q jSFq)) jSV) (B 57 jSBP (L (O jSA9 (O (Q (A jSA (V 3))) (Q jSI6)))))) (B 60 (B 59 (L (O jSA9 (O jSBO (Q jSI6)))) (L (Q jSCe))) (B 61 (L (Q jSBB)) (B 62 (L jSFr) (L jSFs))))) (B 68 (B 65 (B 64 (L (Q (S jSZ (V 27)))) (L jSIq)) (B 66 (L (Q jSFt)) (B 67 (L (Q jSFu)) (L (O jSA9 (O (Q (D 3)) (O jSE7 (O (Q (A (V 0) (K 1))) (O (Q (S (D 0) (K 3))) (Q jSJ)))))))))) (B 70 (B 69 (L (Q jSI7)) (L (Q jSFv))) (B 71 (L jSFw) (B 72 (L (Q (V 30))) (L jSFx)))))))) (B 109 (B 91 (B 82 (B 77 (B 75 (B 74 (L jSFy) (L (Q (S jSA (A (A (A (S (A (S (A (S (S (A (A (S (S (C 104 0) (C 25 1)) (C 89 2)) (C 25 3)) (C 49 4)) (C 19 5)) (C 25 6)) (C 351 7)) (C 32 8)) (C 11 25)) jSr) (C 8 12)) (C 6 29)) (C 4 26)))))) (B 76 (L (O (Q (S (K 0) (V 27))) (Q (S (V 27) jSZ)))) (L (O (Q (N jSg)) (Q (S jSg (K 2))))))) (B 79 (B 78 (L jSF0) jSAO) (B 80 (L (O jSFK jSFm)) (B 81 (L jSDo) (L (O (Q jSDa) (Q (S jSP jSZ)))))))) (B 86 (B 84 (B 83 (L jSB3) jSm) (B 85 jSF1 (L jSDp))) (B 88 (B 87 (L jSDJ) jSF5) (B 89 (L (O (Q (S (K 0) (V 29))) (Q (S (V 29) (K 1))))) (B 90 (L jSIw) jSF8))))) (B 100 (B 95 (B 93 (B 92 jSAG jSF7) (B 94 (L (O (Q (S (K 0) jSBB)) (Q (S jSBB (K 2))))) (L jSI2))) (B 97 (B 96 (L jSIx) (L jSI8)) (B 98 (L jSF6) (B 99 (L jSIt) (L jSCd))))) (B 104 (B 102 (B 101 jSF2 (L jSIs)) (B 103 (L (O (Q (S (N (K 32)) jSX)) (Q (S jSX (K 0))))) (L jSI9))) (B 106 (B 105 (L (O (Q (S (K 4) jSa)) (Q (S jSa (K 6))))) (L (O (Q jSDr) (Q (S jSX (K 1)))))) (B 107 (L (O (Q (S jSI jSAP)) (Q (S jSAP jSA)))) (B 108 (L (O (Q (S jSBD jSAf)) (Q (S jSAf jSY)))) (L (O jSCT (O jSBO (O (Q (S (K 20) jSBl)) (Q (S jSBl (K 22))))))))))))) (B 127 (B 118 (B 113 (B 111 (B 110 (L (O (Q (S (K 20) jSAN)) (Q (S jSAN (K 22))))) (L (O (Q (S (K 22) jSAN)) (Q (S jSAN (K 24)))))) (B 112 (L jSI0) (L (O (Q jSDr) (Q (S jSX (K 32))))))) (B 115 (B 114 (L (O (Q (S (K 14) jSa)) (Q (S jSa jSZ)))) (L (O (Q (S (K 32) jSX)) (Q (S jSX (K 64)))))) (B 116 (L jSIy) (B 117 (L jSIz) (L (O (Q (S (K 2) jSDz)) (Q (S jSDz (K 3))))))))) (B 122 (B 120 (B 119 (L (O (Q (S jSBU jSAf)) (Q (S jSAf jSBD)))) (L (O (Q (S (K 6) (V 4))) (Q (S (V 4) (K 7)))))) (B 121 jSF9 (L (O (Q (S (K 1) (V 4))) jSDA)))) (B 124 (B 123 jSGA (L (O (Q (S (N (K 5)) jSB4)) (Q (S jSB4 jSF))))) (B 125 (L jSJA) (B 126 (L jSJB) (L (O (Q (S (K 2) (V 4))) (Q (S (V 4) (K 3)))))))))) (B 136 (B 131 (B 129 (B 128 (L jSDx) jSFL) (B 130 jSGB (L (O (Q (S (K 4) (V 4))) (Q (S (V 4) (K 5))))))) (B 133 (B 132 (L jSB5) (L (O jSFH (Q (S (V 4) (K 6)))))) (B 134 (L jSJC) (B 135 (L (O (Q (S jSF jSAP)) (Q (S jSAP jSAY)))) (L (O (Q (S (K 3) jSDz)) (Q (S jSDz (K 4))))))))) (B 141 (B 138 (B 137 (L (O (Q (S (K 3) jSAP)) (Q (S jSAP (K 4))))) (L jSI1)) (B 139 (L (O (Q (S (K 3) jSBX)) (Q (S jSBX (K 4))))) (B 140 (L jSF4) jSAq))) (B 143 (B 142 (L jSHK) jSFD) (B 144 (L (O (Q (S jSZ jSAN)) (Q (S jSAN (K 18))))) (B 145 (L (O (Q (S (N (K 32)) jSP)) (Q (S jSP jSBC)))) (L jSJD)))))))))
-abbrev jNG:=(B 55 (B 27 (B 13 (B 6 (B 3 (B 1 jSBx (B 2 (L jSFN) jSAC)) (B 4 jSBi jSFO)) (B 9 jSI4 jSI5)) (B 20 (B 16 (B 14 (L jSFP) (B 15 (L jSFQ) (L jSFR))) (B 18 (B 17 jSBM jSAd) (B 19 jSBN jSC3))) (B 23 (B 21 (L (Q jSFS)) (B 22 (L jSFT) (L jSIl))) (B 25 (B 24 jSCZ (L jSFU)) (B 26 jSFV jSC4))))) (B 41 (B 34 (B 30 (B 28 jSFW (B 29 (L jSFX) jSFY)) (B 32 (B 31 jSFZ jSBR) (B 33 jSAx (L jSFa)))) (B 37 (B 35 (L jSFb) (B 36 (L jSFc) jSFd)) (B 39 (B 38 jSBL (L (Q jSFe))) (B 40 jSDI (L jSFf))))) (B 48 (B 44 (B 42 (L jSFg) (B 43 (L jSFh) (L jSFi))) (B 46 (B 45 (L jSC5) (L jSFj)) (B 47 (L jSDF) (L jSDH)))) (B 51 (B 49 jSFk (B 50 (L jSFl) jSFn)) (B 53 (B 52 jSFo jSh) (B 54 (L jSDE) (L jSFp))))))) (B 82 (B 68 (B 61 (B 58 (B 56 (L (Q jSFq)) (B 57 jSV jSBP)) (B 59 (L (Q jSCe)) (B 60 (L (Q jSBB)) (L jSFr)))) (B 64 (B 62 (L jSFs) (B 63 (L (Q jSFt)) (L (Q jSFu)))) (B 66 (B 65 (L (Q jSI7)) (L (Q jSFv))) (B 67 (L jSFw) (L jSFx))))) (B 75 (B 71 (B 69 (L jSFy) (B 70 (L (Q (S jSA (A (A (S (A (A (S (A (A (A (S (S (C 14 0) (C 5 1)) (C 19 2)) (C 7 3)) (C 6 4)) (C 3 5)) (C 7 6)) (C 49 7)) (C 12 25)) (C 8 10)) (C 6 11)) (C 8 29))))) (L (O (Q (S (N (K 32)) jSP)) jSF3)))) (B 73 (B 72 (L (O (Q jSDa) (Q (S jSP (K 32))))) (L jSF0)) (B 74 jSF2 (L jSDo)))) (B 78 (B 76 (L (O (Q (S (K 0) (S jSC1 jSA7))) (Q (S (S jSC1 jSA7) (K 1))))) (B 77 (L jSDp) jSAq)) (B 80 (B 79 (L jSI8) jSi) (B 81 (L jSF4) (L jSD0)))))) (B 96 (B 89 (B 85 (B 83 (L (O (Q (S (K 0) jSDy)) (Q (S jSDy (K 1))))) (B 84 jSm jSFD)) (B 87 (B 86 (L jSIv) jSF7) (B 88 (L jSF6) jSAG))) (B 92 (B 90 jSBW (B 91 jSAO (L (O (Q (S (N (K 22)) jSAf)) (Q (S jSAf jSB6)))))) (B 94 (B 93 jSF1 (L (O (Q (S (K 32) jSP)) (Q (S jSP (K 64)))))) (B 95 (L (O (Q (S jSA (V 5))) (Q (S (V 5) (K 0))))) (L (O (Q (S (K 8) jSa)) (Q (S jSa (K 10))))))))) (B 103 (B 99 (B 97 (L jSI9) (B 98 (L (O (Q (S jSBD jSJ)) (Q (S jSJ (N (K 9)))))) (L (O (Q (S (K 9) jSBX)) (Q (S jSBX (K 10))))))) (B 101 (B 100 jSF5 (L (O (Q (S (K 20) jSBB)) (Q (S jSBB (K 22)))))) (B 102 (L jSDT) (L jSIu)))) (B 106 (B 104 (L jSDL) (B 105 jSF8 (L jSDJ))) (B 108 (B 107 jSF9 (L (O (Q (S (K 0) jSJ)) jSCV))) (B 109 (L jSCd) (L jSI3))))))))
-abbrev jNH:=(B 62 (B 31 (B 15 (B 7 (B 3 (B 1 jSBx (B 2 jSV (L (Q (A (D 7) jSH))))) (B 5 (B 4 jS7 jSBL) (B 6 jSC0 (L (Q (V 3)))))) (B 11 (B 9 (B 8 jSBi jSBy) (B 10 jSAv jS8)) (B 13 (B 12 (L (Q (S jSDb jSN))) (L (Q jSDc))) (B 14 jSCK jSBk)))) (B 23 (B 19 (B 17 (B 16 jSCL jSW) (B 18 jSh jSCM)) (B 21 (B 20 jSBN (L (Q (A jSCO (C 3 17))))) (B 22 (L (O (Q (S jSDb (C 3 17))) (P (Q (A (S jSEv jS6) jSN)) (Q (S (A jSEw jS6) jSN))))) (L (O jSs (O (Q jSEx) (Q (S (S (D 2) jSK) jSC)))))))) (B 27 (B 25 (B 24 (L jSH7) (L (Q (A jSCQ jSAu)))) (B 26 (L (Q (S jSCR jSAu))) (L jSH8))) (B 29 (B 28 (L jSH9) (L jSIB)) (B 30 jSDd (L (O jSE4 (Q jSM)))))))) (B 46 (B 38 (B 34 (B 32 (L (Q jSID)) (B 33 jSCS (L jSIE))) (B 36 (B 35 (L (Q jSIF)) (L (Q jSIG))) (B 37 jSDe (L (Q jSIH))))) (B 42 (B 40 (B 39 jSDf (L (Q (S (K 2) (V 27))))) (B 41 (L (O (Q (D 20)) (Q (A jSI jSM)))) (L jSC6))) (B 44 (B 43 (L (O (Q (A (D 19) jSX)) (Q (S (A jSF jSG) jSX)))) (L (O (Q (A (S jSF (V 0)) jSd)) (Q jSAe)))) (B 45 (L jSII) (L (O (Q (D 23)) (Q (A jSI jSa)))))))) (B 54 (B 50 (B 48 (B 47 (L (O (Q jSIJ) jSIK)) (L jSIL)) (B 49 (L (O jSIM (Q jSIN))) (L jSIO))) (B 52 (B 51 (L (O (Q (D 26)) (Q (A jSI jSX)))) (L (O (Q (S jSY jSr)) (Q (A (K 4) jSr))))) (B 53 (L (O (Q (A (A (S jSF jSJ) jSK) (C 2 22))) (Q (S jSP (C 2 22))))) (L (O (Q jSIP) (Q jSIQ)))))) (B 58 (B 56 (B 55 (L (O (Q (A (S (K 4) (C 5 10)) jSK)) (Q (S (A jSY (C 5 10)) jSK)))) (L (O (Q (S (S (K 8) (V 0)) jSd)) (Q (A (A jSBU (V 0)) jSd))))) (B 57 (L (O (Q (A (S (S (A (S (K 4) (C 4 9)) jS3) jSG) (C 4 23)) jSX)) (Q (S (A (A (S (A jSY (C 4 9)) jS3) jSG) (C 4 23)) jSX)))) (L jSIS))) (B 60 (B 59 (L (O (Q jSDg) (O jSBm (O (Q (S jSD1 (K 6))) (Q (S (K 4) jSD1)))))) (L (O (Q jSDg) (O jSBm (O (Q (S jSD1 (K 8))) (Q (S (K 6) jSD1))))))) (B 61 jSIa (L (O (Q jSCb) jSCU)))))))) (B 93 (B 77 (B 69 (B 65 (B 63 (L (Q jSCz)) (B 64 (L (Q (A (S (A jSDj jSU) jSG) jSX))) (L (Q (A (S (A jSDj jSU) jSM) (V 27)))))) (B 67 (B 66 (L jSCX) (L (Q (A (A (A (S (A (S (S (A (A (S (C 2 0) (C 3 2)) jSc) (C 6 4)) jSk) jSd) (C 13 7)) (C 4 8)) (C 2 9)) (C 3 11)) jSQ)))) (B 68 jSAd (L jSIW)))) (B 73 (B 71 (B 70 (L (Q (A jSCN jSO))) (L (Q (A jSCP jSN)))) (B 72 (L jSIA) jSIX)) (B 75 (B 74 (L jSIY) (L jSIZ)) (B 76 (L jSIc) (L jSC9))))) (B 85 (B 81 (B 79 (B 78 (L jSCW) (L (O jSAV (Q (D 9))))) (B 80 jSBP jSV)) (B 83 (B 82 jSAv (L (Q jSFF))) (B 84 jSDd (L (O jSDG (Q jSG)))))) (B 89 (B 87 (B 86 (L jSIC) jSFA) (B 88 (L (O (Q jSCY) (Q (S (S (S (A jSAw jST) (V 5)) jS6) (V 1))))) (L jSId))) (B 91 (B 90 (L (Q (S jSH (V 11)))) (L (O (Q jSFJ) jSIe))) (B 92 (L (Q (A (A (A (S (A (S (A (A (S (S (C 5 0) (C 2 1)) (C 6 2)) (C 4 3)) (C 7 4)) (C 4 6)) (C 21 7)) (C 1 8)) (C 14 9)) (C 6 11)) (C 7 13)))) (L (Q (A (A (S (A (S (S (A (A (S (S (C 59 0) (C 42 1)) (C 15 2)) (C 20 3)) (C 34 4)) (C 17 5)) (C 5 6)) (C 244 7)) (C 42 8)) (C 52 9)) (C 26 13))))))))) (B 109 (B 101 (B 97 (B 95 (B 94 (L (Q (A jSDj jSa))) jSAx) (B 96 jSDe jSBR)) (B 99 (B 98 (L jSFG) (L (Q jSX))) (B 100 jSDf (L (T (A (A (A (S (A (A (A (S (C 25 0) (C 50 2)) (C 23 3)) (C 42 4)) (C 4 5)) (C 23 6)) (C 100 7)) (C 74 9)) (C 37 13)) (K 0)))))) (B 105 (B 103 (B 102 (L (O (Q (S (K 2) jSBT)) (Q (S jSBT (K 3))))) (L jSJA)) (B 104 (L jSIf) (L (O (Q (S (K 32) jSP)) (Q (S jSP (K 36))))))) (B 107 (B 106 jSGA (L (O (Q (S jSZ jSDl)) (Q (S jSDl (K 20)))))) (B 108 (L (O (Q (S (K 20) jSB1)) (Q (S jSB1 (K 24))))) (L (O (Q (S (K 28) jSP)) (Q (S jSP (K 32))))))))) (B 117 (B 113 (B 111 (B 110 (L jSDT) (L jSH2)) (B 112 jSAF (L (O (Q (S (K 8) jSB1)) (Q (S jSB1 (K 12))))))) (B 115 (B 114 (L (O (Q (S (K 0) (V 24))) (Q (S (V 24) (K 2))))) (L jSIg)) (B 116 (L (O (Q (S (K 0) jSB0)) (Q (S jSB0 (K 1))))) jSFL))) (B 121 (B 119 (B 118 (L (O (Q (S (K 0) jSBT)) (Q (S jSBT (K 1))))) (L jSCd)) (B 120 (L jSDM) (L (O (Q (S (K 4) jSQ)) (Q (S jSQ (K 5))))))) (B 123 (B 122 (L jSIi) (L jSJD)) (B 124 (L (O (Q (S (K 24) jSP)) (Q (S jSP (K 28))))) (L (O (Q (S (N (K 7)) jSJ)) (Q (S jSJ jSAM)))))))))))
-abbrev jNI:=(B 12 (B 6 (B 3 jSCf jSJE) (B 9 (B 7 jSj (B 8 jSV jSb)) (B 10 jS4 (B 11 jS2 jSAg)))) (B 18 (B 15 (B 13 jSAr (B 14 jSAs (L jSGE))) (B 16 jSo (B 17 (L (O jSs jSJG)) jSAh))) (B 21 (B 19 jSB7 (B 20 jSD2 jSp)) (B 22 (L jSB8) (B 23 jSGF jS9)))))
-abbrev jNJ:=(B 7 (B 3 jSCf (B 5 jSGG (B 6 jSV jSb))) (B 11 (B 9 jSGH (B 10 jSAg jSBE)) (B 13 (B 12 jSAi (L jSD3)) (B 14 jSB7 jSD2))))
-abbrev jNK:=(B 20 (B 10 (B 5 jSBa (B 7 (B 6 jSn jSAZ) jSJJ)) (B 15 (B 12 (B 11 jSAI jSBG) (B 13 jSW jSGK)) (B 17 (B 16 jSAR jSAD) (B 18 jSb (B 19 jSAg jSBE))))) (B 30 (B 25 (B 22 (B 21 jSe jSAj) (B 23 jSBH (B 24 jSo jSB7))) (B 27 (B 26 jSD2 jS9) (B 28 (L jSB9) (B 29 jSAG (L jSCg))))) (B 35 (B 32 (B 31 jSAF jSp) (B 33 jSAO (B 34 jSBI jSAq))) (B 37 (B 36 jSf jSAA) (B 38 jSBb (B 39 jSi jSBo))))))
-abbrev jNL:=(B 31 (B 15 (B 7 (B 3 jSCA (B 5 (B 4 jSAd jSAQ) jSD5)) (B 11 (B 9 jSGL (B 10 jSh jSW)) (B 13 (B 12 jSAc jS7) (B 14 jSAR jSAD)))) (B 23 (B 19 (B 17 (B 16 jSb jS4) (B 18 jS2 jS8)) (B 21 (B 20 jSAg (L jSGM)) (B 22 jSBE jSe))) (B 27 (B 25 (B 24 jSv jSAk) (B 26 jSAl jSAm)) (B 29 (B 28 jSAn jSD2) (B 30 jSGN jSAo))))) (B 46 (B 38 (B 34 (B 32 jSAa (B 33 jSi (L jSB5))) (B 36 (B 35 (L jSD6) jSGO) (B 37 (L jSCh) (L jSB9)))) (B 42 (B 40 (B 39 jSAG jSAX) (B 41 jSGP jSAA)) (B 44 (B 43 jSf jSm) (B 45 jSAt jSAS)))) (B 54 (B 50 (B 48 (B 47 jSGQ jSAz) (B 49 (L jSCB) jSBq)) (B 52 (B 51 jSBr (L jSD7)) (B 53 (L jSD8) (L jSB8)))) (B 58 (B 56 (B 55 jSGR jSGS) (B 57 jSBs jSGT)) (B 60 (B 59 jSGU jSGV) (B 61 (L jSJK) jSGW))))))
-abbrev jNM:=(B 12 (B 6 (B 3 jSCf jSJE) (B 9 (B 7 jSj (B 8 jSAI jS4)) (B 10 jS2 (B 11 jSAg jSAr)))) (B 18 (B 15 (B 13 jSAs (B 14 (L jSGE) jSo)) (B 16 jSBc (B 17 jSAh jSA0))) (B 21 (B 19 jSBd (B 20 jSD9 jSp)) (B 23 (B 22 (L jSB8) (L jSCi)) (B 24 jSGF jS9)))))
-abbrev jNN:=(B 10 (B 5 jSGX (B 7 (B 6 jSh jSAI) jSJL)) (B 15 (B 12 (B 11 jSAg jSBE) (B 13 jSAi (B 14 (L jSJM) jSBe))) (B 18 (B 16 jSA0 (B 17 jSBd (L jSEB))) (B 19 jSD9 (B 20 (L jSCC) jSGY)))))
-abbrev jNO:=(B 13 (B 6 (B 3 jSCf (B 4 jSn (B 5 jSAZ jSj))) (B 9 (B 7 jSh (B 8 jSAI jSb)) (B 11 (B 10 jSAg jSBE) (B 12 jSe jSv)))) (B 20 (B 16 (B 14 jSAj (B 15 jSA1 jSo)) (B 18 (B 17 jSA0 jSBd) (B 19 jSD9 jSp))) (B 23 (B 21 (L jSCi) (B 22 jSAS jSAz)) (B 25 (B 24 jS9 jSBb) (B 26 (L jSD0) jSAq)))))
-abbrev jNP:=(B 46 (B 23 (B 11 (B 5 jSBa jSJO) (B 17 (B 14 (B 12 jSBG (B 13 jSAc jS7)) jSJP) (B 20 (B 18 jS4 (B 19 jS2 jS8)) (B 21 jSAg (B 22 (L jSGM) jSBE))))) (B 34 (B 28 (B 25 (B 24 jSe jSv) (B 26 jSAk (B 27 jSAl jSAm))) (B 31 (B 29 jSAn (B 30 jSA2 (L (Q jSM)))) (B 32 jSA0 (B 33 jSBd (L jSEB))))) (B 40 (B 37 (B 35 jSD9 (B 36 jSGN (L jSD7))) (B 38 jSAa (B 39 jSAz jSm))) (B 43 (B 41 (L jSGZ) (B 42 (L jSD6) jSf)) (B 44 jSAX (B 45 jSAO jSAo)))))) (B 69 (B 57 (B 51 (B 48 (B 47 jSAA jSGP) (B 49 jSAt (B 50 jSi jSBW))) (B 54 (B 52 (L jSCB) (B 53 (L jSJQ) (L jSCC))) (B 55 (L jSED) (B 56 jSBr (L jSB5))))) (B 63 (B 60 (B 58 (L jSCh) (B 59 (L jSJR) (L jSGa))) (B 61 jSBs (B 62 jSGS (L jSB8)))) (B 66 (B 64 jSGT (B 65 (L (O (Q (S (K 1) jSCD)) (Q (S jSCD (K 2))))) jSBq)) (B 67 jSAS (B 68 (L (O (Q (S (K 3) jSG)) (Q (S jSG (K 4))))) jSAF))))) (B 81 (B 75 (B 72 (B 70 (L jSCj) (B 71 (L jSGb) (L jSJS))) (B 73 (L jSD8) (B 74 jSGR (L (O (Q (S (K 26) jSD)) (Q (S jSD (K 28)))))))) (B 78 (B 76 jSGV (B 77 (L jSJK) jSGU)) (B 79 jSGc (B 80 (L jSJT) (L (O (Q (S (K 17) jSR)) (Q (S jSR (K 18))))))))) (B 87 (B 84 (B 82 (L (O (Q (S (K 46) jSD)) (Q (S jSD (K 48))))) (B 83 (L (O (Q (S (K 64) jSAH)) (Q (S jSAH (K 80))))) (L jSEE))) (B 85 (L jSGd) (B 86 (L (O (Q (S (K 13) jSC)) (Q (S jSC (K 14))))) jSGe))) (B 90 (B 88 (L jSJU) (B 89 (L jSCk) jSGW)) (B 91 (L jSJV) (B 92 (L jSCi) jSAG)))))))
-abbrev jNQ:=(B 22 (B 11 (B 5 jSBa (B 8 (B 6 jSBp (B 7 jSn jSAZ)) (B 9 jSBZ jSGf))) (B 16 (B 13 (B 12 jSh jSAI) (B 14 jSBG (B 15 jSW jS7))) (B 19 (B 17 jSAR (B 18 jSAD jSb)) (B 20 jS4 (B 21 jS2 jSAg))))) (B 33 (B 27 (B 24 (B 23 jSAr jSAs) (B 25 (L jSGE) (B 26 jSo jSBc))) (B 30 (B 28 jSAh (B 29 jSA3 jSBJ)) (B 31 jSBt (B 32 jSBu jSEF)))) (B 38 (B 35 (B 34 (L jSB8) jSGF) (B 36 jSp (B 37 jSBI (L jSJW)))) (B 41 (B 39 jSBf (B 40 jS9 jSBv)) (B 42 (L (O (Q (S (K 0) (V 9))) (Q (S (V 9) (K 8))))) (B 43 jSm jSGg))))))
-abbrev jNR:=(B 15 (B 7 (B 3 jSCA (B 5 jSGh (B 6 jSj jSV))) (B 11 (B 9 (B 8 jSh jSAI) (B 10 jSW jS7)) jSJX)) (B 23 (B 19 (B 17 (B 16 jS2 jSAg) (B 18 jSBE jSe)) (B 21 (B 20 jSAi (L (O jSGD (Q (S (S (A jST (V 8)) (V 6)) (V 4)))))) (B 22 jSBe jSA3))) (B 27 (B 25 (B 24 jSBt jSBu) (B 26 jSEF jSAF)) (B 29 (B 28 jSBv (L (O (Q (S (K 1) jSQ)) (Q (S jSQ (K 2)))))) (B 30 (L jSCh) jSGY)))))
-abbrev jNS:=(B 16 (B 8 (B 4 jSJY (B 6 (B 5 jSn jSAZ) (B 7 jSj jSV))) (B 12 (B 10 (B 9 jSh jSAI) (B 11 jSW jS7)) (B 14 (B 13 jSAR jSAD) (B 15 jSb jSAg)))) (B 24 (B 20 (B 18 (B 17 jSBE jSe) (B 19 jSAj jSA1)) (B 22 (B 21 jSBH jSo) (B 23 jSA3 jSBJ))) (B 28 (B 26 (B 25 jSBu jSEF) (B 27 jSp jSBI)) (B 30 (B 29 jSBf jSBv) (B 31 jSAA (B 32 jS9 jSAq))))))
-abbrev jNT:=(B 53 (B 26 (B 13 (B 6 jSCl (B 9 jSEH (B 11 jSEC (B 12 jSBG jSW)))) (B 19 (B 16 (B 14 jSAc jSGi) (B 17 jSAD (B 18 jSb jS4))) (B 22 (B 20 jS2 (B 21 jS8 jSAg)) (B 24 (B 23 (L jSGM) jSBE) (B 25 jSe jSv))))) (B 39 (B 32 (B 29 (B 27 jSAk (B 28 jSAl jSAm)) (B 30 jSAn (B 31 jSA2 jSA3))) (B 35 (B 33 jSBJ (B 34 jSBt jSBu)) (B 37 (B 36 jSEF jSGN) (B 38 jSAa (L (O jSGC (Q jSDB))))))) (B 46 (B 42 (B 40 (L jSGZ) (B 41 jSAo jSi)) (B 44 (B 43 (L jSJZ) (L (O (Q (S jSC (K 4))) (O (Q (S (K 2) jSC)) jSEI)))) (B 45 jSf jSAX))) (B 49 (B 47 jSAO (B 48 jSAA (L jSJa))) (B 51 (B 50 (L jSD0) jSAt) (B 52 (L jSJQ) jSAF)))))) (B 80 (B 66 (B 59 (B 56 (B 54 jSGP (B 55 (L jSCB) (L jSB5))) (B 57 jSAz (B 58 (L jSD7) jSBf))) (B 62 (B 60 jSBv (B 61 jSm (L jSD6))) (B 64 (B 63 (L jSCh) jSGB) (B 65 jSBq (L jSGb))))) (B 73 (B 69 (B 67 jSBr (B 68 jSAS (L jSCC))) (B 71 (B 70 (L jSJR) jSGO) (B 72 jSBW (L jSCg)))) (B 76 (B 74 (L jSED) (B 75 (L jSB8) jSGT)) (B 78 (B 77 (L jSGj) (L jSGd)) (B 79 (L (O (Q (S jSC (K 6))) (O (Q (S (K 4) jSC)) jSEI))) (L jSJb)))))) (B 93 (B 86 (B 83 (B 81 (L jSJC) (B 82 jSGS (L jSGa))) (B 84 (L jSJB) (B 85 (L jSJV) (L (O (Q (S (K 10) jSL)) (Q (S jSL (K 11)))))))) (B 89 (B 87 (L (O (Q (S jSBD jSG)) (Q (S jSG jSY)))) (B 88 (L (O (Q (S jSC (K 10))) (O (Q (S (K 8) jSC)) jSEI))) jSGV)) (B 91 (B 90 jSGR (L jSGk)) (B 92 (L jSJc) (L jSJd))))) (B 100 (B 96 (B 94 (L jSJT) (B 95 (L (O (Q (S (N (K 14)) jSG)) (Q (S jSG jSBU)))) (L jSJe))) (B 98 (B 97 (L (O (Q (S (K 8) jSL)) (Q (S jSL (K 9))))) (L (O (Q (S (K 13) jSL)) (Q (S jSL (K 14)))))) (B 99 (L (O (Q (S jSBU jSG)) (Q (S jSG jSBD)))) jSGl))) (B 103 (B 101 (L jSJf) (B 102 (L jSDx) (L jSEE))) (B 105 (B 104 (L jSCj) (L jSJU)) (B 106 (L jSJg) jSGW)))))))
-abbrev jNU:=(B 10 (B 5 (B 2 jSEA (B 3 jSAQ (B 4 jSn jSAZ))) (B 7 (B 6 jSBZ jSj) (B 8 jSV (B 9 jSb jS4)))) (B 15 (B 12 (B 11 jS2 jSA4) (B 13 jSAr (B 14 jSAs jSo))) (B 17 (B 16 (L (O jSs jSJG)) jSAh) (B 18 jSB7 (B 19 jSEJ jSp)))))
-abbrev jNV:=(B 6 (B 3 jSCf (B 4 jSn (B 5 jSj jSV))) (B 9 (B 7 jSb jSGH) (B 11 (B 10 jSw jSAi) (B 12 jSB7 jSEJ))))
-abbrev jNW:=(B 19 (B 9 (B 4 jSEK (B 6 (B 5 jSAQ jSn) jSGm)) (B 14 (B 11 jSEC (B 12 jSBG (B 13 jSW jSAc))) (B 16 jSGi (B 17 jSAD (B 18 jSb jSw))))) (B 29 (B 24 (B 21 (B 20 jSAj jSBH) (B 22 jSo (B 23 jSB7 jSEJ))) (B 26 (B 25 jS9 (L jSB9)) (B 27 jSAG (B 28 jSp (L jSCg))))) (B 34 (B 31 (B 30 jSAF jSAO) (B 32 jSBI (B 33 (L jSCm) jSf))) (B 36 (B 35 jSAq jSAA) (B 37 jSBb (B 38 jSi jSBo))))))
-abbrev jNX:=(B 12 (B 6 (B 3 (B 1 jSBn (B 2 jSBY jSAd)) (B 4 jSAQ (B 5 jSn jSj))) (B 9 (B 7 jSV jSGH) (B 10 jSw (B 11 jSAk jSAl)))) (B 18 (B 15 (B 13 jSAm (B 14 jSAn jSEJ)) (B 16 jSBq (B 17 jSm jSAS))) (B 21 (B 19 jSf (B 20 jSBs jSBK)) (B 22 jSAo (B 23 jSAA jSAt)))))
-abbrev jNY:=(B 27 (B 13 (B 6 jSCl (B 9 jSJh (B 11 jSGf (B 12 jSW jS7)))) (B 20 (B 16 jSJi (B 18 (B 17 jS4 (L (Q jSO))) (B 19 jS2 jSA4))) (B 23 (B 21 (L jSCn) (B 22 jSAr jSAs)) (B 25 (B 24 jSo jSBc) (B 26 jSAh (L jSGn)))))) (B 40 (B 33 (B 30 (B 28 jSAx (B 29 (L jSGo) jSEM)) (B 31 (L jSJj) (B 32 (L (O (Q (S jSS (K 4))) (Q jSM))) jSGp))) (B 36 (B 34 (L jSJl) (B 35 jSEN (L jSJm))) (B 38 (B 37 jS9 (L jSJn)) (B 39 (L jSJo) jSBo)))) (B 47 (B 43 (B 41 (L (O (Q (S jSAM jSx)) (Q (S jSx jSF)))) (B 42 jSAq jSi)) (B 45 (B 44 (L jSJp) jSBI) (B 46 jSAO jSf))) (B 50 (B 48 (L jSB3) (B 49 jSGg jSp)) (B 52 (B 51 jSBW (L (O (Q (S (K 6) jSx)) (Q (S jSx (K 8)))))) (B 53 (L (O jSGq jSGr)) (L (O (Q (S (K 2) jSx)) (Q (S jSx (K 4)))))))))))
-abbrev jNZ:=(B 10 (B 5 jSGX (B 7 (B 6 jSV jSW) (B 8 jS7 (B 9 jSAR jSAD)))) (B 15 (B 12 (B 11 jSb jS4) (B 13 jS2 (B 14 (L jSEL) jSe))) (B 17 (B 16 jSAi jSEM) (B 18 jSA3 (B 19 jSBJ jSEN)))))
-abbrev jNa:=(B 27 (B 13 (B 6 jSGs (B 9 jSGm (B 11 jSEC (B 12 jSW jS7)))) (B 20 (B 16 jSJi (B 18 (B 17 (L jSEL) jSe) (B 19 jSv jSAj))) (B 23 (B 21 jSA1 (B 22 (L jSEP) jSBH)) (B 25 (B 24 jSo jSCp) (B 26 (L jSGn) jSCZ))))) (B 41 (B 34 (B 30 (B 28 (L (Q (S (K 15) jSU))) (B 29 jSBR (L (Q (S (K 1) (V 24)))))) (B 32 (B 31 jSAx (L jSGo)) (B 33 jSEM (L (Q jSJq))))) (B 37 (B 35 (L (O (Q (S (K 13) jSU)) (Q (S jSJq (K 12))))) (B 36 (L (Q (A (S jSK (V 11)) (V 24)))) (L (O (Q (D 24)) (Q (S (S (V 11) (K 1)) jSK)))))) (B 39 (B 38 jSA3 jSBJ) (B 40 jSEN (L (O (Q (S jSI jSEQ)) (Q (S jSEQ (K 0))))))))) (B 48 (B 44 (B 42 (L (O (Q (S jSBC jSJr)) (Q (S jSJr (K 0))))) (B 43 (L (O (Q (S jSBC (S (A jSK jSk) (V 7)))) (Q (S (S (A jSK jSk) (V 7)) (K 0))))) (L jSB9))) (B 46 (B 45 (L (O (Q (S jSF jSEQ)) (Q (S jSEQ jSI)))) (L (O jSGq jSGr))) (B 47 (L (O (Q (S (K 0) jSCE)) (Q (S jSCE (K 4))))) (L jSJs)))) (B 51 (B 49 jSf (B 50 jSi jSGY)) (B 53 (B 52 (L jSJm) jS9) (B 54 jSp jSBI))))))
-abbrev jNb:=(B 34 (B 17 (B 8 (B 4 jSEK (B 6 jSEG (B 7 jSn jSj))) (B 12 (B 10 (B 9 jSV jSh) (B 11 jSAI jSW)) (B 14 (B 13 jSAc jS7) jSJP))) (B 25 (B 21 (B 19 (B 18 jS4 jS2) (B 20 (L jSEL) jSe)) (B 23 (B 22 jSv jSAk) (B 24 jSAl jSAm))) (B 29 (B 27 (B 26 jSAn jSA2) (B 28 (L jSGn) jSAx)) (B 31 (B 30 (L jSGo) jSEM) (B 32 (L jSJj) (B 33 jSA3 jSBt)))))) (B 51 (B 42 (B 38 (B 36 (B 35 jSBu jSEN) (B 37 (L jSCq) (L (O (Q (S jSF jSBg)) (Q (S jSBg (K 0))))))) (B 40 (B 39 (L (O (Q (S (K 0) jSER)) (Q (S jSER jSZ)))) jSf) (B 41 jSAo (L (O (Q (S (K 0) jSBg)) (Q (S jSBg (K 4)))))))) (B 46 (B 44 (B 43 jSm (L jSCr)) (B 45 (L (O jSFK jSFm)) jSAX)) (B 48 (B 47 jSAt jSAO) (B 49 (L (O (Q (S (K 8) jSCE)) (Q (S jSCE (K 12))))) (B 50 (L (O (Q (S jSBC jSER)) (Q (S jSER (K 0))))) (L (O (Q (S jSY jSBg)) (Q (S jSBg jSF))))))))) (B 59 (B 55 (B 53 (B 52 jSAA (L jSCs)) (B 54 jSBf jSBv)) (B 57 (B 56 (L jSCt) jSAS) (B 58 (L (O (Q (S (K 7) jSC)) (Q (S jSC (K 8))))) (L jSJc)))) (B 63 (B 61 (B 60 jSGl (L (O (Q (S (K 32) (V 7))) (Q (S (V 7) (K 64)))))) (B 62 jSBq jSi)) (B 65 (B 64 (L jSGj) (L jSJf)) (B 66 (L jSCC) (B 67 (L (O (Q (S (K 4) jSBg)) (Q (S jSBg (K 8))))) (L jSJo))))))))
-abbrev jNc:=(B 20 (B 10 (B 5 jSBa (B 7 jSD5 (B 8 jSAZ jSGt))) (B 15 (B 12 (B 11 jSV jSAI) (B 13 jSBG jSGK)) (B 17 (B 16 jSAR jSAD) (B 18 jS4 (B 19 jS2 jSA4))))) (B 30 (B 25 (B 22 (B 21 (L jSCn) jSCp) (B 23 (L (Q jSES)) (B 24 jSAr jSAs))) (B 27 (B 26 jSo jSBc) (B 28 jSAh (B 29 (L (Q jSM)) jSA0)))) (B 35 (B 32 (B 31 jSBd jSET) (B 33 jSp (B 34 (L jSCi) jSGu))) (B 37 (B 36 jS9 jSAG) (B 38 (L (O (Q (S (K 0) jSAT)) (Q (S jSAT (K 2))))) (B 39 jSAa jSBf))))))
-abbrev jNd:=(B 15 (B 7 (B 3 jSCA (B 5 jSGh (B 6 jSBZ jSj))) (B 11 (B 9 (B 8 jSh jSAI) (B 10 jSAc jS7)) jSJX)) (B 23 (B 19 (B 17 (B 16 jS2 jSw) (B 18 jSe jSAi)) (B 21 (B 20 (L jSD3) (L jSJM)) (B 22 jSBe jSA0))) (B 27 (B 25 (B 24 jSBd (L jSEB)) (B 26 jSET jSAG)) (B 29 (B 28 jSi (L jSEU)) (B 30 (L jSD6) jSBK)))))
-abbrev jNe:=(B 20 (B 10 (B 5 (B 2 jSGJ (B 3 jSBY jSGh)) (B 7 (B 6 jSj jSAI) jSJL)) (B 15 (B 12 (B 11 jSCp (L (Q jSES))) (B 13 jSw (B 14 jSe jSv))) (B 17 (B 16 jSAj jSA1) (B 18 jSBH (B 19 jSo jSA0))))) (B 30 (B 25 (B 22 (B 21 jSBd jSET) (B 23 jSBf (B 24 jSi (L (O (Q (S jSAY jSg)) (Q (S jSg jSI))))))) (B 27 (B 26 (L jSJW) (L (O (Q (S (K 0) jSBF)) (Q (S jSBF (K 1)))))) (B 28 jSBK (B 29 (L jSEV) (L (O (Q (S jSBD jSAT)) (Q (S jSAT jSY)))))))) (B 35 (B 32 (B 31 (L (O (Q (S jSI jSg)) (Q (S jSg jSA)))) (L (O (Q (S (K 6) jSBh)) (Q (S jSBh (K 8)))))) (B 33 (L (O (Q (S jSY jSAT)) (Q (S jSAT jSAM)))) (B 34 jSBb (L jSJS)))) (B 38 (B 36 (L jSJs) (B 37 (L (O (Q (S jSF jSAT)) (Q (S jSAT jSI)))) jSGu)) (B 39 jS9 (B 40 (L jSCi) jSBo))))))
-abbrev jNf:=(B 45 (B 22 (B 11 (B 5 jSBa jSJO) (B 16 (B 13 (B 12 jSBG jSAc) (B 14 jS7 (B 15 jSAR jSAD))) (B 19 (B 17 jSb (B 18 jS4 jS2)) (B 20 jSCp (B 21 (L (Q jSES)) (L (O (Q (D 7)) (O (Q (S (D 5) (K 1))) (O jSDw (O (Q (S (D 8) (K 1))) (O jSDU (O (Q (S (V 4) jST)) (O (Q (S (V 3) (V 4))) (O (Q (D 21)) (Q (S jSQ (K 2))))))))))))))))) (B 33 (B 27 (B 24 (B 23 jSw jSe) (B 25 jSv (B 26 jSAk jSAl))) (B 30 (B 28 jSAm (B 29 jSAn jSA2)) (B 31 (L (Q jSM)) (B 32 jSA0 jSBd)))) (B 39 (B 36 (B 34 (L jSEB) (B 35 jSET (L (O (Q (S (K 2) jSBh)) (Q (S jSBh (K 4))))))) (B 37 jSAz (B 38 (L (O (Q (S (K 0) jSS)) (Q (S jSS (K 1))))) jSAa))) (B 42 (B 40 jSAA (B 41 (L jSD8) jSGu)) (B 43 jSBs (B 44 jSBK (L jSED))))))) (B 67 (B 56 (B 50 (B 47 (B 46 jSAO jSf) (B 48 (L jSJt) (B 49 jSGU (L (O (Q (S jSI jSBh)) (Q (S jSBh (K 0)))))))) (B 53 (B 51 (L jSCF) (B 52 jSGc (L jSGv))) (B 54 (L jSJu) (B 55 (L jSGw) (L (O (Q (S (K 25) jSR)) (Q (S jSR (K 26))))))))) (B 61 (B 58 (B 57 (L jSJv) jSAS) (B 59 jSAX (B 60 (L jSCj) (L jSGd)))) (B 64 (B 62 (L (O (Q (S jSB6 jSAT)) (Q (S jSAT (N (K 18)))))) (B 63 (L (O (Q (S (K 11) jSG)) (Q (S jSG (K 12))))) jSBW)) (B 65 (L jSJw) (B 66 jSAF jSi))))) (B 78 (B 72 (B 69 (B 68 (L jSJx) (L jSJy)) (B 70 jSGe (B 71 (L jSJd) (L jSJz)))) (B 75 (B 73 (L (O (Q (S (K 40) jSAp)) (Q (S jSAp (K 42))))) (B 74 (L jSCk) (L jSJ0))) (B 76 (L (O (Q (S (K 8) jSR)) (Q (S jSR (K 9))))) (B 77 (L jSJ1) (L jSCu))))) (B 84 (B 81 (B 79 (L jSJ2) (B 80 (L (O (Q (S jSI jS1)) (Q (S jS1 jSA)))) (L jSEE))) (B 82 jSBr (B 83 (L jSGk) jSm))) (B 87 (B 85 jSAo (B 86 (L jSDu) (L (O (Q (S (K 62) jSAp)) (Q (S jSAp (K 64))))))) (B 88 (L (O (Q (S (K 42) jSD)) (Q (S jSD (K 44))))) (B 89 (L (O (Q (S jSZ jSAp)) (Q (S jSAp (K 18))))) (L jSB5))))))))
-abbrev jNg:=(B 17 (B 8 jSEW (B 12 (B 10 jSGt (B 11 jSV jSb)) (B 14 (B 13 jSA5 jSAb) (B 15 jSA4 (B 16 (L jSCn) jSW))))) (B 25 (B 21 jSJ3 (B 23 (B 22 jSBc jSAh) (B 24 jSGp (L (O (Q jSJ4) (Q jSJ5)))))) (B 29 (B 27 (B 26 (L jSJ6) jSEX) (B 28 jSGx jSBo)) (B 31 (B 30 (L (O (Q (S jSY jSE)) (Q (S jSE jSF)))) (L (O (Q (S jSAM jSy)) (Q (S jSy jSF))))) (B 32 jSi (B 33 jSA6 jSp))))))
-abbrev jNh:=(B 8 (B 4 jSGy jSJ7) (B 12 (B 10 (B 9 jSA4 jSAC) (B 11 jSw jSAi)) (B 14 (B 13 (L jSD3) jSBw) (B 15 (L (Q jSGz)) (B 16 jSCv jSEX)))))
-abbrev jNi:=(B 19 (B 9 jSJ8 (B 14 (B 11 jSEY (B 12 jSA5 (B 13 jSAb jSW))) (B 16 (B 15 jSAC jSw) (B 17 jSe (B 18 jSv jSAj))))) (B 28 (B 23 (B 21 (B 20 jSA1 (L jSFM)) (B 22 (L jSEP) jSo)) (B 25 (B 24 jSBw jSA0) (B 26 (L (Q jSGz)) (B 27 (L (O jSCV jSJ9)) jSEX)))) (B 33 (B 30 (B 29 jS9 (L jSKA)) (B 31 jSA6 (B 32 jSp jSAz))) (B 35 (B 34 jSm jSf) (B 36 (L jSB3) (B 37 jSBo (L (O (Q (S jSF jSEZ)) (Q (S jSEZ jSI))))))))))
-abbrev jNj:=(B 45 (B 22 (B 11 (B 5 jSBa (B 8 jSJN (B 9 jSV jSEY))) (B 16 (B 13 (B 12 jSA5 jSCa) (B 14 jSAb (B 15 jSBM jSAW))) (B 19 jSKB (B 20 jSe (B 21 jSv jSAk))))) (B 33 (B 27 (B 24 (B 23 jSAl jSAm) (B 25 jSAn (B 26 jSA2 (L jSG0)))) (B 30 (B 28 jSBw (B 29 (L jSEa) (L (O (Q (S jSAL (V 7))) (Q jSCG))))) (B 31 (L (Q (S jSG (K 1)))) (B 32 (L (Q jSGz)) (L (O (Q (S (C 8 19) jSH)) (Q (S jSH (C 16 19))))))))) (B 39 (B 36 (B 34 jSCv (B 35 (L jSKC) (L jSKD))) (B 37 jSEX (B 38 jSG1 jSAa))) (B 42 (B 40 jSAG (B 41 jSG2 jSAS)) (B 43 (L jSCt) (B 44 jSf (L jSEb))))))) (B 68 (B 56 (B 50 (B 47 (B 46 (L jSCr) (L jSEc)) (B 48 jSGQ (B 49 jSm jSG3))) (B 53 (B 51 (L jSEd) (B 52 (L jSEe) (L jSCq))) (B 54 jSAt (B 55 (L jSEf) (L jSEg))))) (B 62 (B 59 (B 57 (L jSCw) (B 58 jSAX (L jSCs))) (B 60 jSAA (B 61 jSBK jSAo))) (B 65 (B 63 (L jSKE) (B 64 (L jSCB) (L jSEh))) (B 66 jSG4 (B 67 (L jSEj) (L (O (Q (S jSBC jSz)) (Q (S jSz jSBU))))))))) (B 79 (B 73 (B 70 (B 69 jSAz (L jSKF)) (B 71 (L jSCk) (B 72 (L jSCj) (L jSCF)))) (B 76 (B 74 jSi (B 75 jSBr (L (O (Q (S (N (K 24)) jSz)) (Q (S jSz jSB6)))))) (B 77 jSG5 (B 78 (L (O (Q (S jSI jSO)) (Q (S jSO jSA)))) (L (O (Q (S (K 1) jSG)) (Q jSDB))))))) (B 85 (B 82 (B 80 (L jSEV) (B 81 jSAF (L jSEl))) (B 83 jSG6 (B 84 jSG7 (L jSJx)))) (B 88 (B 86 (L jSKG) (B 87 (L jSGv) (L (O (Q (S (K 14) jSq)) (Q (S jSq jSZ)))))) (B 89 (L jSJt) (B 90 jSG8 (L jSGw))))))))
-abbrev jNk:=(B 13 jSKI (B 19 (B 16 (B 14 jSA4 (B 15 jSAW jSW)) (B 17 jSAC (B 18 jSAr jSAs))) (B 22 (B 20 jSo (B 21 jSAh jS8)) (B 24 (B 23 jSEm jSA6) (B 25 jSp (L jSCI))))))
-abbrev jNl:=(B 7 (B 3 (B 1 jSBn (B 2 jSGI jSAQ)) (B 5 jSGG (B 6 jSV jSA5))) (B 10 (B 8 jSAb (B 9 jSAW jSw)) (B 12 (B 11 jSAi jSBe) (B 13 jS8 jSEm))))
-abbrev jNm:=(B 16 (B 8 jSEW (B 12 (B 10 jSG9 (B 11 jSh jSb)) (B 14 (B 13 jSAW jSW) (B 15 jSAC jSe)))) (B 24 (B 20 (B 18 (B 17 jSv jSAj) (B 19 jSA1 jSBH)) (B 22 (B 21 jSo jS8) (B 23 jSEm jSA6))) (B 28 (B 26 (B 25 jSp jSAz) (B 27 jS9 jSm)) (B 30 (B 29 (L jSCm) jSBb) (B 31 jSf (L jSCI))))))
-abbrev jNn:=(B 40 (B 20 (B 10 jSKJ (B 15 (B 12 jSCx jSKK) (B 17 (B 16 jSAW jSW) (B 18 jSAC (B 19 jSw jSe))))) (B 30 (B 25 (B 22 (B 21 jSv jSAk) (B 23 jSAl (B 24 jSAm jSAn))) (B 27 (B 26 jSA2 (L jSG0)) (B 28 (L jSEa) (B 29 jSHA jS8)))) (B 35 (B 32 (B 31 (L jSHB) (L (P (F jSH jSZ) (F jSZ jSH)))) (B 33 jSEm (B 34 (L jSCs) (L jSEh)))) (B 37 (B 36 jSAS (L jSJ2)) (B 38 jSAG (B 39 (L jSCq) jSAa)))))) (B 60 (B 50 (B 45 (B 42 (B 41 jSf jSG3) (B 43 jSm (B 44 (L jSCw) jSAX))) (B 47 (B 46 (L jSEb) (L jSEj)) (B 48 (L jSCI) (B 49 (L jSCr) jSAF)))) (B 55 (B 52 (B 51 (L (O (Q (S jSY jS5)) (Q (S jS5 jSAM)))) (L jSKL)) (B 53 (L jSEd) (B 54 jSG5 (L jSEc)))) (B 57 (B 56 jSAo (L jSEe)) (B 58 (L jSEf) (B 59 jSBs (L jSKM)))))) (B 70 (B 65 (B 62 (B 61 (L jSKN) (L (O (Q (S (K 10) jSCJ)) (Q (S jSCJ (K 11)))))) (B 63 (L (O (Q (S jSZ jSCG)) (Q (S jSCG (K 32))))) (B 64 (L jSEg) jSAt))) (B 67 (B 66 (L (O (Q (S (K 4) jS5)) (Q (S jS5 (K 6))))) (L jSCC)) (B 68 (L (O (Q (S (K 8) jSz)) (Q (S jSz (K 12))))) (B 69 jSAA (L jSKO))))) (B 75 (B 72 (B 71 (L (O (Q (S (K 2) jS5)) (Q (S jS5 (K 4))))) jSHC) (B 73 (L (O (Q (S (K 2) jSCH)) (Q (S jSCH (K 4))))) (B 74 jSAO jSi))) (B 78 (B 76 (L jSCt) (B 77 jSBr (L (O (Q (S jSZ jSE)) (Q (S jSE (K 20))))))) (B 79 jSG4 (B 80 (L jSEl) (L jSKP))))))))
-abbrev jNo:=(B 14 (B 7 (B 3 jSCA (B 5 (B 4 jSAQ jSBp) (B 6 jSn jSAZ))) (B 10 (B 8 jSBZ jSG9) (B 12 jSCx (B 13 jSAb jSA4)))) (B 21 (B 17 (B 15 (L jSCn) (B 16 jSAW jSW)) jSJ3) (B 25 (B 23 (B 22 jSAh jS8) (B 24 jSEn jSEo)) (B 27 (B 26 jSA6 jSp) (B 28 jSGx (L jSCI))))))
-abbrev jNp:=(B 8 (B 4 jSGy jSJ7) (B 12 (B 10 (B 9 jSAW jSAC) (B 11 jSw jSAi)) (B 14 (B 13 jSBe jS8) (B 15 jSEn jSEo))))
-abbrev jNq:=(B 16 (B 8 jSEW (B 12 (B 10 jSG9 (B 11 jSb jSAW)) (B 14 (B 13 jSAC jSw) (B 15 jSv jSAj)))) (B 24 (B 20 (B 18 (B 17 jSA1 jSo) (B 19 jS8 jSEn)) (B 22 (B 21 jSEo jSA6) (B 23 jSp jS9))) (B 28 (B 26 (B 25 (L jSKQ) jSGx) (B 27 jSf jSAq)) (B 30 (B 29 (L jSCm) (L jSCI)) (B 31 jSAA (B 32 jSBb jSi))))))
-abbrev jNr:=(B 43 (B 21 (B 10 jSKJ (B 15 (B 12 jSCx jSKK) (B 18 (B 16 jSAW (B 17 jSW jSAC)) (B 19 jSw (B 20 jSe jSv))))) (B 32 (B 26 (B 23 (B 22 jSAk jSAl) (B 24 jSAm (B 25 jSAn jSA2))) (B 29 (B 27 (L jSG0) (B 28 jSBw (L jSEa))) (B 30 jSHA (B 31 jS8 (L jSHB))))) (B 37 (B 34 (B 33 jSEn (L (O (Q (S (S jSH (V 7)) (K 1))) (O (Q (S (S (V 7) jSH) (K 1))) (O (Q (S (S (A jSH (K 1)) (V 5)) jSJ)) (Q (S (A (A jSA8 jSk) jSl) jSA7))))))) (B 35 jSEo (B 36 (L jSCq) (L jSEc)))) (B 40 (B 38 (L jSEd) (B 39 (L jSEb) jSf)) (B 41 (L jSCr) (B 42 jSm (L jSEh))))))) (B 64 (B 53 (B 48 (B 45 (B 44 (L jSCI) (L jSKQ)) (B 46 (L jSCw) (B 47 (L jSEj) jSAa))) (B 50 (B 49 jSAX jSAo) (B 51 jSAG (B 52 (L jSEf) jSAF)))) (B 58 (B 55 (B 54 (L (O (Q (S (K 0) jSCJ)) (Q (S jSCJ (K 1))))) (L jSKN)) (B 56 (L (O (Q (S jSA (S (V 4) jSAL))) (Q (S (S (V 4) jSAL) (K 0))))) (B 57 (L jSEe) (L jSCs)))) (B 61 (B 59 jSAS (B 60 jSG3 (L jSKM))) (B 62 (L jSCt) (B 63 (L jSEl) jSi))))) (B 75 (B 69 (B 66 (B 65 jSAA jSHC) (B 67 jSAt (B 68 jSG4 jSG2))) (B 72 (B 70 (L jSCB) (B 71 jSAz jSBK)) (B 73 (L jSEV) (B 74 jSGQ (L jSCu))))) (B 80 (B 77 (B 76 (L jSKF) jSG1) (B 78 (L jSKE) (B 79 jSG8 (L jSCF)))) (B 83 (B 81 (L (O (Q (S (K 30) jSy)) (Q (S jSy (K 32))))) (B 82 jSG6 jSG7)) (B 84 jSG5 (B 85 (L jSKL) (L jSEg))))))))
-abbrev jNs:=(B 32 (B 16 (B 8 jSEW (B 12 (B 10 jSGt (B 11 jSV jSAI)) (B 14 (B 13 jSBG jSW) (B 15 jSAc jS7)))) (B 24 (B 20 (B 18 (B 17 jSAR jSAD) (B 19 jSb jS4)) (B 22 (B 21 (L (Q jSO)) jS2) (B 23 jSA4 (L jSCn)))) (B 28 (B 26 (B 25 jSAr jSAs) (B 27 jSo jSBc)) (B 30 (B 29 jSAh jSEp) (B 31 (L jSHD) jSGp))))) (B 48 (B 40 (B 36 (B 34 (B 33 (L jSJl) jSBJ) (B 35 jSBt jSBu)) (B 38 (B 37 jSEq (L (O (Q (S jSF jSAE)) (Q (S jSAE (K 0)))))) (B 39 jSBI jS9))) (B 44 (B 42 (B 41 (L jSJn) jSi) (B 43 (L jSJp) (L (O (Q (S jSY jSAE)) (Q (S jSAE jSF)))))) (B 46 (B 45 (L (O (Q (S jSF jSx)) (Q (S jSx jSI)))) (L jSB9)) (B 47 jSAF jSAO)))) (B 56 (B 52 (B 50 (B 49 jSf jSAG) (B 51 (L jSDu) jSAX)) (B 54 (B 53 jSAq (L jSB3)) (B 55 jSp jSHE))) (B 60 (B 58 (B 57 jSAa jSBW) (B 59 jSm (L (O (Q (S (K 6) jSu)) (Q (S jSu (K 8))))))) (B 62 (B 61 (L (O (Q (S (K 4) jSu)) (Q (S jSu (K 6))))) (L jSCm)) (B 63 jSBb (B 64 (L jSEU) jSGg)))))))
-abbrev jNt:=(B 21 (B 10 (B 5 jSBa (B 7 jSD5 (B 8 jSj (B 9 jSV jSW)))) (B 15 (B 12 (B 11 jS7 jSAR) (B 13 jSAD (B 14 jSb jS4))) (B 18 (B 16 jS2 (B 17 jSw jSe)) (B 19 jSv (B 20 jSAi (L jSD3)))))) (B 32 (B 26 (B 23 (B 22 jSBe jSEp) (B 24 (L jSHD) (B 25 jSA3 jSBJ))) (B 29 (B 27 jSBt (B 28 jSEq (L jSKR))) (B 30 (L jSEU) (B 31 jSf jSAa)))) (B 37 (B 34 (B 33 jSm (L jSKS)) (B 35 (L jSHF) (B 36 jSHE jSAA))) (B 40 (B 38 jSi (B 39 (L jSCh) (L (O (Q (S (K 4) jSx)) (Q (S jSx (K 6))))))) (B 41 (L jSKT) (B 42 (L jSGZ) (L (O (Q (S (K 8) jSx)) (Q (S jSx (K 10)))))))))))
-abbrev jNu:=(B 27 (B 13 (B 6 jSCl (B 9 jSJh (B 11 jSGf (B 12 jSh jSAI)))) (B 20 (B 16 (B 14 jSW jSGi) (B 18 (B 17 jSAD jSb) (B 19 jSw jSe))) (B 23 (B 21 jSv (B 22 jSAj jSA1)) (B 25 (B 24 (L jSFM) (L jSEP)) (B 26 jSBH jSo))))) (B 41 (B 34 (B 30 (B 28 jSCp (B 29 jSEp (L (Q (S (K 3) jSU))))) (B 32 (B 31 (L (O jSCV (O jSFz (Q (S (A jSM jSU) (V 11)))))) jSA3) (B 33 jSBJ jSEq))) (B 37 (B 35 jSf (B 36 jSp jSBI)) (B 39 (B 38 (L jSHF) jS9) (B 40 jSAq jSBv)))) (B 48 (B 44 (B 42 (L (O (Q (S (K 12) jSEr)) (Q (S jSEr jSZ)))) (B 43 (L jSB9) jSAO)) (B 46 (B 45 jSAG jSBb) (B 47 jSm jSBo))) (B 51 (B 49 jSBK (B 50 (L (O (Q (S (K 28) jSEr)) (Q (S jSEr (K 32))))) (L jSCF))) (B 53 (B 52 jSBf (L jSCm)) (B 54 (L jSCg) jSAS))))))
-abbrev jNv:=(B 51 (B 25 (B 12 (B 6 jSCl (B 9 jSEH (B 10 jSh (B 11 jSAI jSBG)))) (B 18 (B 15 (B 13 jSW jSGK) (B 16 jSAR (B 17 jSAD jSb))) (B 21 (B 19 jS4 (B 20 jS2 jSw)) (B 23 (B 22 jSe jSv) (B 24 jSAk jSAl))))) (B 38 (B 31 (B 28 (B 26 jSAm (B 27 jSAn jSA2)) (B 29 jSEp (B 30 (L jSHD) jSA3))) (B 34 (B 32 jSBJ (B 33 jSBt jSBu)) (B 36 (B 35 jSEq jSBq) (B 37 jSAa (L jSJa))))) (B 44 (B 41 (B 39 (L (O (Q (S (K 2) jSS)) (Q (S jSS (K 3))))) (B 40 (L (O (Q (S jSAY jSM)) (Q (S jSM jSI)))) jSBs)) (B 42 jSAF (B 43 jSAX jSAA))) (B 47 (B 45 jSm (B 46 jSBK jSAO)) (B 49 (B 48 (L (O (Q (S jSZ jSAE)) (Q (S jSAE (K 20))))) jSAo) (B 50 jSf (L jSB5))))))) (B 76 (B 63 (B 57 (B 54 (B 52 (L jSCk) (B 53 (L jSJg) (L jSEV))) (B 55 (L jSJ1) (B 56 (L (O jSGC (Q jSDB))) (L (O (Q (S (K 12) jSAE)) jSGr))))) (B 60 (B 58 (L (O (Q (S jSAY jSBF)) (Q (S jSBF jSI)))) (B 59 (L jSJZ) (L jSKT))) (B 61 jSBI (B 62 (L jSD7) (L (O (Q (S jSA jSBF)) (Q (S jSBF (K 0))))))))) (B 69 (B 66 (B 64 (L jSKR) (B 65 (L jSKS) (L jSHF))) (B 67 jSHE (B 68 (L jSEU) jSGO))) (B 72 (B 70 (L jSGj) (B 71 (L jSCg) jSBr)) (B 74 (B 73 jSGB jSBW) (B 75 (L jSCB) (L (O (Q (S (K 2) jSAB)) (Q (S jSAB (K 3)))))))))) (B 89 (B 82 (B 79 (B 77 (L jSD8) (B 78 jSAt (L jSED))) (B 80 (L jSCu) (B 81 (L jSDu) (L jSD0)))) (B 85 (B 83 jSBf (B 84 (L jSJy) jSBv)) (B 87 (B 86 (L jSGa) jSGl) (B 88 jSAS (L (O (Q (S jSI jSM)) (Q (S jSM jSA)))))))) (B 95 (B 92 (B 90 (L (O (Q jSES) (Q (S jSS (K 2))))) (B 91 (L jSJb) (L jSGk))) (B 93 (L jSCF) (B 94 (L jSJe) (L jSDx)))) (B 98 (B 96 jSi (B 97 (L (O (Q (S jSBD jSu)) (Q (S jSu jSY)))) (L (O (Q (S (K 40) jSx)) (Q (S jSx (K 42))))))) (B 100 (B 99 (L (O (Q (S (K 2) jSCD)) (Q (S jSCD (K 3))))) (L (O (Q (S jSZ jSx)) (Q (S jSx (K 18)))))) (B 101 (L (O (Q (S jSBU jSu)) (Q (S jSu jSBD)))) (L jSGb))))))))
-abbrev jNw:=(B 13 jSKI (B 20 (B 16 (B 14 jSA4 (B 15 jSW jSAC)) (B 18 (B 17 jSAr jSAs) (B 19 jSo jSBc))) (B 23 (B 21 jSAh (B 22 jS8 (L (O (Q jSJ4) (Q jSJ5))))) (B 25 (B 24 (L jSJ6) jSEs) (B 26 jSA6 jSp)))))
-abbrev jNx:=(B 8 (B 4 jSGy (B 6 (B 5 jSj jSA5) (B 7 jSAb jSAC))) (B 12 (B 10 (B 9 jSw jSAi) (B 11 jSBe jSBw)) (B 14 (B 13 jS8 jSHG) (B 15 jSCv jSEs))))
-abbrev jNy:=(B 18 (B 9 jSJ8 (B 13 (B 11 jSEY (B 12 jSW jSAC)) (B 15 (B 14 jSw jSe) (B 16 jSv (B 17 jSAj jSA1))))) (B 27 (B 22 (B 20 (B 19 (L jSEP) jSBH) (B 21 jSo jSBw)) (B 24 (B 23 jS8 (L (Q (S jSH (K 64))))) (B 25 jSA0 (B 26 jSHG jSCv)))) (B 32 (B 29 (B 28 (L (O jSCV jSJ9)) jSEs) (B 30 (L jSKA) (B 31 jSA6 jSp))) (B 34 (B 33 jSAz jS9) (B 35 jSm (B 36 jSf (L jSB3)))))))
-abbrev jNz:=(B 39 (B 19 (B 9 (B 4 jSEK (B 6 jSEG jSEH)) (B 14 (B 11 jSEY (B 12 jSA5 (B 13 jSCa jSAb))) (B 16 (B 15 jSBM jSAW) jSKB))) (B 29 (B 24 (B 21 (B 20 jSe jSv) (B 22 jSAk (B 23 jSAl jSAm))) (B 26 (B 25 jSAn jSA2) (B 27 jSBw (B 28 (L jSEa) jSHA)))) (B 34 (B 31 (B 30 jS8 (L jSHB)) (B 32 (L (Q (S jSH (K 64)))) (B 33 (L (O (Q (S jSA7 (V 7))) (Q (S (V 7) (C 4 16))))) jSHG))) (B 36 (B 35 jSCv (L jSKC)) (B 37 (L jSKD) (B 38 jSEs jSG2)))))) (B 58 (B 48 (B 43 (B 41 (B 40 jSf jSAG) (B 42 jSAa (L (O (Q (S jSB6 jSz)) (Q (S jSz jSBC)))))) (B 45 (B 44 (L jSCt) jSm) (B 46 (L (O (Q (S jSB6 jS5)) (Q (S jS5 (N (K 18)))))) (B 47 (L jSCw) jSAX)))) (B 53 (B 50 (B 49 (L (O (Q (S (K 64) (V 7))) (Q (S (V 7) (K 128))))) (L jSCs)) (B 51 (L jSCu) (B 52 jSG1 jSG8))) (B 55 (B 54 jSAS jSG6) (B 56 (L (O (Q (S (K 6) jSAB)) (Q (S jSAB (K 7))))) (B 57 (L (O (Q (S (K 128) (V 7))) (Q (S (V 7) (K 192))))) jSAF))))) (B 68 (B 63 (B 60 (B 59 (L jSKG) jSAA) (B 61 jSG7 (B 62 (L (O (Q (S (N (K 36)) jS5)) (Q (S jS5 (N (K 34)))))) (L (O (Q (S jSZ jSq)) (Q (S jSq (K 18)))))))) (B 65 (B 64 jSi (L jSEc)) (B 66 (L jSCq) (B 67 (L jSEd) (L jSEb))))) (B 73 (B 70 (B 69 (L jSEj) (L jSEh)) (B 71 (L jSCr) (B 72 jSAo (L jSEf)))) (B 75 (B 74 jSHC jSAt) (B 76 (L jSEl) (B 77 (L jSEe) (L jSEg))))))))
-abbrev jN0:=(B 12 (B 6 jSGs (B 9 jSKH (B 10 jSV jSCx))) (B 18 (B 15 (B 13 jSAb (B 14 jSA4 jSW)) (B 16 (L jSAV) (B 17 jSAr jSAs))) (B 21 (B 19 jSo (B 20 jSBc jSAh)) (B 22 jSEt (B 23 jSA6 jSp)))))
-abbrev jN1:=(B 5 jSGX (B 8 (B 6 jSA5 (B 7 jSAb jSw)) (B 9 jSAi (B 10 jSBe jSEt))))
-abbrev jN2:=(B 7 (B 3 (B 1 jSBn (B 2 jSBY jSn)) (B 5 (B 4 jSAZ jSj) (B 6 jSb jSW))) (B 11 (B 9 (B 8 (L jSAV) jSe) (B 10 jSv jSAj)) (B 13 (B 12 jSA1 jSBH) (B 14 jSEt jSA6))))
-abbrev jN3:=(B 101 (B 50 (B 25 (B 12 (B 6 jSCl (B 9 jSEH (B 10 jSh jSCx))) (B 18 (B 15 (B 13 jSAb (B 14 jSBM jSAW)) (B 16 jSW (B 17 (L jSAV) jSw))) (B 21 (B 19 jSe (B 20 jSv jSAk)) (B 23 (B 22 jSAl jSAm) (B 24 jSAn jSA2))))) (B 37 (B 31 (B 28 (B 26 jSEt (B 27 jSAo jSm)) (B 29 jSAF (B 30 jSAa (L jSCj)))) (B 34 (B 32 (L jSKO) (B 33 jSf jSAt)) (B 35 jSBK (B 36 (L (O (Q (S (K 40) jSE)) (Q (S jSE (K 44))))) (L jSCF))))) (B 43 (B 40 (B 38 jSAA (B 39 (L (O (Q (S (K 62) jSy)) (Q (S jSy (K 64))))) (L jSGv))) (B 41 (L (O (Q (S (K 84) jSE)) (Q (S jSE (K 88))))) (B 42 (L jSGw) (L (O (Q (S (K 104) jSE)) (Q (S jSE (K 108)))))))) (B 46 (B 44 (L jSJv) (B 45 (L (O (Q (S (K 126) jSy)) (Q (S jSy (K 128))))) (L (O (Q (S (K 96) (V 7))) (Q (S (V 7) (K 112))))))) (B 48 (B 47 (L (O (Q (S (K 148) jSE)) (Q (S jSE (K 152))))) (L (O (Q (S (K 112) (V 7))) (Q (S (V 7) (K 128)))))) (B 49 (L (O (Q (S (K 168) jSE)) (Q (S jSE (K 172))))) (L (O (Q (S (K 128) (V 7))) (Q (S (V 7) (K 144))))))))))) (B 75 (B 62 (B 56 (B 53 (B 51 (L (O (Q (S (K 190) jSy)) (Q (S jSy (K 192))))) (B 52 (L (O (Q (S (K 144) (V 7))) (Q (S (V 7) (K 160))))) (L (O (Q (S (K 212) jSE)) (Q (S jSE (K 216))))))) (B 54 (L (O (Q (S (K 160) (V 7))) (Q (S (V 7) (K 176))))) (B 55 (L (O (Q (S (K 232) jSE)) (Q (S jSE (K 236))))) (L (O (Q (S (K 176) (V 7))) (Q (S (V 7) (K 192)))))))) (B 59 (B 57 (L (O (Q (S (K 254) jSy)) (Q (S jSy (K 256))))) (B 58 (L (O (Q (S (K 192) (V 7))) (Q (S (V 7) (K 208))))) (L (O (Q (S (K 276) jSE)) (Q (S jSE (K 280))))))) (B 60 (L (O (Q (S (K 208) (V 7))) (Q (S (V 7) (K 224))))) (B 61 (L (O (Q (S (K 296) jSE)) (Q (S jSE (K 300))))) (L (O (Q (S (K 224) (V 7))) (Q (S (V 7) (K 240))))))))) (B 68 (B 65 (B 63 (L (O (Q (S (K 318) jSy)) (Q (S jSy (K 320))))) (B 64 (L (O (Q (S (K 240) (V 7))) (Q (S (V 7) (K 256))))) (L (O (Q (S (K 340) jSE)) (Q (S jSE (K 344))))))) (B 66 (L (O (Q (S (K 256) (V 7))) (Q (S (V 7) (K 272))))) (B 67 (L (O (Q (S (K 360) jSE)) (Q (S jSE (K 364))))) (L (O (Q (S (K 272) (V 7))) (Q (S (V 7) (K 288)))))))) (B 71 (B 69 (L (O (Q (S (K 382) jSy)) (Q (S jSy (K 384))))) (B 70 (L (O (Q (S (K 288) (V 7))) (Q (S (V 7) (K 304))))) (L (O (Q (S (K 404) jSE)) (Q (S jSE (K 408))))))) (B 73 (B 72 (L (O (Q (S (K 304) (V 7))) (Q (S (V 7) (K 320))))) (L (O (Q (S (K 424) jSE)) (Q (S jSE (K 428)))))) (B 74 (L (O (Q (S (K 320) (V 7))) (Q (S (V 7) (K 336))))) (L (O (Q (S (K 446) jSy)) (Q (S jSy (K 448)))))))))) (B 88 (B 81 (B 78 (B 76 (L (O (Q (S (K 336) (V 7))) (Q (S (V 7) (K 352))))) (B 77 (L (O (Q (S (K 468) jSE)) (Q (S jSE (K 472))))) (L (O (Q (S (K 352) (V 7))) (Q (S (V 7) (K 368))))))) (B 79 (L (O (Q (S (K 488) jSE)) (Q (S jSE (K 492))))) (B 80 (L (O (Q (S (K 368) (V 7))) (Q (S (V 7) (K 384))))) (L jSEE)))) (B 84 (B 82 (L jSCw) (B 83 jSAX (L (O (Q (S (K 64) jSE)) (Q (S jSE (K 68))))))) (B 86 (B 85 (L (O (Q (S (K 128) jSE)) (Q (S jSE (K 132))))) (L (O (Q (S (K 192) jSE)) (Q (S jSE (K 196)))))) (B 87 (L (O (Q (S (K 256) jSE)) (Q (S jSE (K 260))))) (L jSCC))))) (B 94 (B 91 (B 89 (L (O (Q (S jSF jSB)) (Q (S jSB jSAY)))) (B 90 jSGe (L (O (Q (S (N (K 9)) jSB)) (Q (S jSB jSY)))))) (B 92 jSGc (B 93 (L (O (Q (S (K 62) jSD)) (Q (S jSD (K 64))))) (L (O (Q (S (K 94) jSD)) (Q (S jSD (K 96)))))))) (B 97 (B 95 (L (O (Q (S (K 126) jSD)) (Q (S jSD (K 128))))) (B 96 (L (O (Q (S (K 158) jSD)) (Q (S jSD (K 160))))) (L (O (Q (S (K 190) jSD)) (Q (S jSD (K 192))))))) (B 99 (B 98 (L (O (Q (S (K 222) jSD)) (Q (S jSD (K 224))))) (L (O (Q (S (K 254) jSD)) (Q (S jSD (K 256)))))) (B 100 (L (O (Q (S (K 384) (V 7))) (Q (S (V 7) (K 400))))) (L (O (Q (S (K 532) jSE)) (Q (S jSE (K 536)))))))))))) (B 151 (B 126 (B 113 (B 107 (B 104 (B 102 (L (O (Q (S (K 400) (V 7))) (Q (S (V 7) (K 416))))) (B 103 (L (O (Q (S (K 552) jSE)) (Q (S jSE (K 556))))) (L (O (Q (S (K 416) (V 7))) (Q (S (V 7) (K 432))))))) (B 105 (L (O (Q (S (K 286) jSD)) (Q (S jSD (K 288))))) (B 106 (L (O (Q (S (K 432) (V 7))) (Q (S (V 7) (K 448))))) (L (O (Q (S (K 596) jSE)) (Q (S jSE (K 600)))))))) (B 110 (B 108 (L (O (Q (S (K 448) (V 7))) (Q (S (V 7) (K 464))))) (B 109 (L (O (Q (S (K 616) jSE)) (Q (S jSE (K 620))))) (L (O (Q (S (K 464) (V 7))) (Q (S (V 7) (K 480))))))) (B 111 (L (O (Q (S (K 318) jSD)) (Q (S jSD (K 320))))) (B 112 (L (O (Q (S (K 480) (V 7))) (Q (S (V 7) (K 496))))) (L (O (Q (S (K 660) jSE)) (Q (S jSE (K 664))))))))) (B 119 (B 116 (B 114 (L (O (Q (S (K 496) (V 7))) (Q (S (V 7) (K 512))))) (B 115 (L (O (Q (S (K 680) jSE)) (Q (S jSE (K 684))))) (L (O (Q (S (K 512) (V 7))) (Q (S (V 7) (K 528))))))) (B 117 (L (O (Q (S (K 350) jSD)) (Q (S jSD (K 352))))) (B 118 (L (O (Q (S (K 528) (V 7))) (Q (S (V 7) (K 544))))) (L (O (Q (S (K 724) jSE)) (Q (S jSE (K 728)))))))) (B 122 (B 120 (L (O (Q (S (K 544) (V 7))) (Q (S (V 7) (K 560))))) (B 121 (L (O (Q (S (K 744) jSE)) (Q (S jSE (K 748))))) (L (O (Q (S (K 560) (V 7))) (Q (S (V 7) (K 576))))))) (B 124 (B 123 (L (O (Q (S (K 382) jSD)) (Q (S jSD (K 384))))) (L (O (Q (S (K 576) (V 7))) (Q (S (V 7) (K 592)))))) (B 125 (L (O (Q (S (K 788) jSE)) (Q (S jSE (K 792))))) (L (O (Q (S (K 592) (V 7))) (Q (S (V 7) (K 608)))))))))) (B 138 (B 132 (B 129 (B 127 (L (O (Q (S (K 808) jSE)) (Q (S jSE (K 812))))) (B 128 (L (O (Q (S (K 608) (V 7))) (Q (S (V 7) (K 624))))) (L (O (Q (S (K 414) jSD)) (Q (S jSD (K 416))))))) (B 130 (L (O (Q (S (K 624) (V 7))) (Q (S (V 7) (K 640))))) (B 131 (L (O (Q (S (K 852) jSE)) (Q (S jSE (K 856))))) (L (O (Q (S (K 640) (V 7))) (Q (S (V 7) (K 656)))))))) (B 135 (B 133 (L (O (Q (S (K 872) jSE)) (Q (S jSE (K 876))))) (B 134 (L (O (Q (S (K 656) (V 7))) (Q (S (V 7) (K 672))))) (L (O (Q (S (K 446) jSD)) (Q (S jSD (K 448))))))) (B 136 (L (O (Q (S (K 672) (V 7))) (Q (S (V 7) (K 688))))) (B 137 (L (O (Q (S (K 916) jSE)) (Q (S jSE (K 920))))) (L (O (Q (S (K 688) (V 7))) (Q (S (V 7) (K 704))))))))) (B 144 (B 141 (B 139 jSAS (B 140 jSBs (L (O (Q (S jSBD jSB)) (Q (S jSB (N (K 9)))))))) (B 142 (L jSJu) (B 143 (L (O (Q (S (N (K 26)) jSB)) (Q (S jSB (N (K 25)))))) (L (O (Q (S (K 72) jSD)) (Q (S jSD (K 74)))))))) (B 147 (B 145 (L (O (Q (S (N (K 42)) jSB)) (Q (S jSB (N (K 41)))))) (B 146 (L (O (Q (S (K 104) jSD)) (Q (S jSD (K 106))))) (L (O (Q (S (N (K 58)) jSB)) (Q (S jSB (N (K 57)))))))) (B 149 (B 148 (L (O (Q (S (K 136) jSD)) (Q (S jSD (K 138))))) (L (O (Q (S (N (K 74)) jSB)) (Q (S jSB (N (K 73))))))) (B 150 (L (O (Q (S (K 168) jSD)) (Q (S jSD (K 170))))) (L (O (Q (S (N (K 90)) jSB)) (Q (S jSB (N (K 89)))))))))))) (B 176 (B 163 (B 157 (B 154 (B 152 (L (O (Q (S (K 200) jSD)) (Q (S jSD (K 202))))) (B 153 (L (O (Q (S (N (K 106)) jSB)) (Q (S jSB (N (K 105)))))) (L (O (Q (S (K 232) jSD)) (Q (S jSD (K 234))))))) (B 155 (L (O (Q (S (N (K 122)) jSB)) (Q (S jSB (N (K 121)))))) (B 156 (L (O (Q (S (K 264) jSD)) (Q (S jSD (K 266))))) (L (O (Q (S (N (K 138)) jSB)) (Q (S jSB (N (K 137))))))))) (B 160 (B 158 (L (O (Q (S (K 296) jSD)) (Q (S jSD (K 298))))) (B 159 (L (O (Q (S (N (K 154)) jSB)) (Q (S jSB (N (K 153)))))) (L (O (Q (S (K 328) jSD)) (Q (S jSD (K 330))))))) (B 161 (L (O (Q (S (N (K 170)) jSB)) (Q (S jSB (N (K 169)))))) (B 162 (L (O (Q (S jSB6 jSB)) (Q (S jSB (N (K 19)))))) (L (O (Q (S (N (K 25)) jSB)) (Q (S jSB (N (K 24)))))))))) (B 169 (B 166 (B 164 (L (O (Q (S (N (K 36)) jSB)) (Q (S jSB (N (K 35)))))) (B 165 (L (O (Q (S (N (K 41)) jSB)) (Q (S jSB (N (K 40)))))) (L (O (Q (S (N (K 52)) jSB)) (Q (S jSB (N (K 51)))))))) (B 167 (L (O (Q (S (N (K 57)) jSB)) (Q (S jSB (N (K 56)))))) (B 168 (L (O (Q (S (N (K 68)) jSB)) (Q (S jSB (N (K 67)))))) (L (O (Q (S (N (K 73)) jSB)) (Q (S jSB (N (K 72))))))))) (B 172 (B 170 (L (O (Q (S (N (K 84)) jSB)) (Q (S jSB (N (K 83)))))) (B 171 (L (O (Q (S (N (K 89)) jSB)) (Q (S jSB (N (K 88)))))) (L (O (Q (S (N (K 100)) jSB)) (Q (S jSB (N (K 99)))))))) (B 174 (B 173 (L (O (Q (S (N (K 105)) jSB)) (Q (S jSB (N (K 104)))))) (L (O (Q (S jSAY jSAB)) (Q (S jSAB jSI))))) (B 175 (L (O (Q (S (K 6) jS1)) (Q (S jS1 (K 7))))) (L (O (Q (S (N (K 19)) jSB)) (Q (S jSB (N (K 18))))))))))) (B 189 (B 182 (B 179 (B 177 (L (O (Q (S (N (K 24)) jSB)) (Q (S jSB (N (K 23)))))) (B 178 (L (O (Q (S (N (K 35)) jSB)) (Q (S jSB (N (K 34)))))) (L (O (Q (S (N (K 40)) jSB)) (Q (S jSB (N (K 39)))))))) (B 180 (L (O (Q (S (N (K 51)) jSB)) (Q (S jSB (N (K 50)))))) (B 181 (L (O (Q (S (N (K 56)) jSB)) (Q (S jSB (N (K 55)))))) (L (O (Q (S jSF jSAB)) (Q (S jSAB jSAY))))))) (B 185 (B 183 (L (O (Q (S jSY jSB)) (Q (S jSB (N (K 7)))))) (B 184 (L jSKP) (L (O (Q (S (K 3) jS1)) (Q (S jS1 (K 4))))))) (B 187 (B 186 (L jSJw) (L (O (Q (S (K 52) jSD)) (Q (S jSD (K 54)))))) (B 188 (L (O (Q (S (K 84) jSD)) (Q (S jSD (K 86))))) jSi)))) (B 195 (B 192 (B 190 (L jSJz) (B 191 (L (O (Q (S (N (K 31)) jSB)) (Q (S jSB (N (K 30)))))) (L (O (Q (S (N (K 47)) jSB)) (Q (S jSB (N (K 46)))))))) (B 193 (L (O (Q (S (N (K 63)) jSB)) (Q (S jSB (N (K 62)))))) (B 194 jSBq (L jSCk)))) (B 198 (B 196 (L jSJ0) (B 197 (L (O (Q (S (K 18) jSR)) (Q (S jSR (K 19))))) (L (O (Q (S (K 29) jSR)) (Q (S jSR (K 30))))))) (B 200 (B 199 (L (O (Q (S (K 34) jSR)) (Q (S jSR (K 35))))) (L (O (Q (S (K 45) jSR)) (Q (S jSR (K 46)))))) (B 201 (L (O (Q (S (K 50) jSR)) (Q (S jSR (K 51))))) (L jSCu)))))))))
+private abbrev C (t:ℤ) (i:ℕ):=Expr.mulL t (.var i)
+private abbrev D (i:ℕ):=Expr.neg (.var i)
+private abbrev v0:=V 0
+private abbrev v1:=V 1
+private abbrev v2:=V 2
+private abbrev v3:=V 3
+private abbrev v4:=V 4
+private abbrev v5:=V 5
+private abbrev v6:=V 6
+private abbrev v7:=V 7
+private abbrev v8:=V 8
+private abbrev v9:=V 9
+private abbrev v11:=V 11
+private abbrev v24:=V 24
+private abbrev v25:=V 25
+private abbrev v27:=V 27
+private abbrev v29:=V 29
+private abbrev v30:=V 30
+local infixl:65 " ~ " => A
+abbrev qvu:=L (Q (V 7))
+abbrev jSC:=V 15
+abbrev qwF:=S (K 1) jSC
+abbrev zHV:=L (Q qwF)
+abbrev quJ:=L (Q (V 11))
+abbrev qwG:=S (K 1) (V 7)
+abbrev qwH:=L (Q (S qwG (V 11)))
+abbrev jSg:=S (V 3) (V 6)
+abbrev qvb:=L (Q jSg)
+abbrev jSH:=V 16
+abbrev qts:=L (Q jSH)
+abbrev jSk:=C 2 5
+abbrev qwI:=jSk~C 4 14
+abbrev qyD:=L (Q (S qwI jSH))
+abbrev jST:=C 2 7
+abbrev qwJ:=v0~jST
+abbrev qvc:=S qwJ jSH
+abbrev qvU:=L (Q (C (-2) 4~v5))
+abbrev jS0:=C 2 4
+abbrev qvd:=L (Q (S (K 1~jS0) v5))
+abbrev qvV:=L (Q (S (D 3) jS0~C 3 5~v7))
+abbrev jSL:=V 14
+abbrev quK:=L (Q jSL)
+abbrev qtt:=L (Q (V 2))
+abbrev jSh:=L (Q (V 9))
+abbrev qvW:=L (Q (S (D 1~C 2 2) v5))
+abbrev jSK:=V 12
+abbrev quL:=L (Q (v0~C 3 7~jSK))
+abbrev jSr:=C 4 10
+abbrev jSN:=V 17
+abbrev qvX:=K 1~C 4 12
+abbrev qwK:=L (Q (qvX~jSN))
+abbrev zIx:=C 4 7
+abbrev qvY:=C (-2) 1~zIx
+abbrev qup:=C 3 16
+abbrev jSc:=C 2 3
+abbrev qvZ:=jSc~jST~jSr
+abbrev qwL:=L (Q (qvZ~jSH))
+abbrev jSl:=C 2 10
+abbrev qyE:=S v3 v5~v7~jSl
+abbrev zIA:=C 2 14
+abbrev qyF:=S (S (D 3~v5) v7) jSl
+abbrev jSs:=Q (D 2)
+abbrev jSJ:=V 10
+abbrev qyG:=S (S (D 2) (V 9)) jSJ
+abbrev qyH:=S (v3~v4) v5~jSJ
+abbrev zJ1:=C 4 4
+abbrev qyI:=S (K 2~jSc~zJ1) jSk~jST~jSr
+abbrev jS6:=C 2 15
+abbrev qw0:=S (D 0~jSc~jSr) (C 4 11)
+abbrev quq:=C 2 18
+abbrev qw1:=S (S v0 jSc) jSr~C 4 11
+abbrev qyJ:=S (v1~jSc) v5~jSr
+abbrev qu1:=C 2 19
+abbrev qyK:=S (D 3~v5) jSl~jSK
+abbrev jSM:=V 20
+abbrev qyL:=S (S v3 v5) v9~jSJ
+abbrev jSS:=V 21
+abbrev qwM:=O (Q (D 18)) (Q (D 19))
+abbrev qyM:=Q (S jSM jSS)
+abbrev qyN:=Q (D 19~jSM)
+abbrev jSt:=C 2 13
+abbrev qw2:=L (Q (S (S (S (C 15 0) (C 20 2)~C 3 3~C 6 4~jSk) v6~C 50 7) (C 2 8)))
+abbrev jSU:=V 22
+abbrev jSA:=N (K 1)
+abbrev qwN:=O (Q (S jSA v4)) (Q v4)
+abbrev jSY:=N (K 8)
+abbrev jSO:=V 18
+abbrev jSF:=N (K 4)
+abbrev qw3:=Q (S (S (v3~jSC) v7) jSH)
+abbrev quN:=Q (D 16)
+abbrev qBl:=S (qvc~v6~jSC) v7
+abbrev qve:=S (S jSH v3) jSC~v7
+abbrev zJ2:=Q (D 15)
+abbrev qwO:=S (V 5) jS0
+abbrev qw4:=Q (S qwO (K 1))
+abbrev jSP:=S jSJ jSK
+abbrev qur:=Q (D 8)
+abbrev qwP:=Q (S (V 7) (K 1))
+abbrev zIG:=C 2 16
+abbrev qwQ:=O (Q (D 10~jSA)) (Q (S jSJ (K 0)))
+abbrev qw5:=Q (S jSJ (K 1))
+abbrev qw6:=O (Q (D 10~K 0)) qw5
+abbrev qwR:=Q (S (V 4) (K 2))
+abbrev qyO:=L (O (Q (D 4~K 1)) qwR)
+abbrev jSG:=V 19
+abbrev qwS:=S jSG (K 2)
+abbrev qwT:=S (V 8) (K 2)
+abbrev qyP:=Q (S jSF jSG)
+abbrev qwU:=Q (S jSG (K 0))
+abbrev qBm:=S jSJ (C 1 12)~jSU
+abbrev qyQ:=Q (S (V 3) (K 2))
+abbrev qw7:=O (Q (D 3)) (O qyQ (Q (S (V 6) (K 1))))
+abbrev qwV:=O (Q (D 14)) (Q (D 9))
+abbrev qvv:=L (Q (V 6))
+abbrev jSd:=C 2 6
+abbrev quO:=L (Q (S (V 7) (V 8)))
+abbrev jSV:=L (Q (V 8))
+abbrev qu3:=L (Q (S (K 1) (V 6)))
+abbrev qyR:=S (S v3 v5~jSl) jSK
+abbrev qyS:=S (D 3~v5~v9) jSJ
+abbrev qwW:=O (Q (S jSO jSG)) (Q jSO)
+abbrev qwX:=Q (S jSG jSM)
+abbrev qwY:=O qwX (Q (S jSG jSS))
+abbrev qyT:=L (O jSs (Q (C (-2) 2~v1~v5)))
+abbrev qw8:=D 1~jST
+abbrev qwZ:=L (Q (S jSC (V 11)))
+abbrev qw9:=L (Q jSU)
+abbrev qx0:=O (Q (S (K 0) (V 4))) (Q (S (V 4) (K 1)))
+abbrev qBn:=O (Q (S jSA (S v0 v3))) (Q (S (S v0 v3) (K 0)))
+abbrev jSQ:=V 13
+abbrev qx1:=v0~jSK
+abbrev qx2:=O (Q (S jSA qx1)) (Q (S qx1 (K 0)))
+abbrev qx3:=O (Q (S (K 0) qx1)) (Q (S qx1 (K 1)))
+abbrev qtu:=S (V 0) jSd
+abbrev qx4:=S jSP zIA
+abbrev qBo:=O (Q (S (K 2) jSg)) (Q (S jSg (K 4)))
+abbrev zJ3:=L (Q (S (K 1) jSL))
+abbrev jSW:=L (Q jSC)
+abbrev qyU:=jSk~C 4 13
+abbrev qx5:=S qwJ jSC
+abbrev qwa:=L (Q jSQ)
+abbrev qu4:=C 2 17
+abbrev qBp:=Q (S qyJ jSt~quq)
+abbrev qBq:=S (S (D 1) jSc~v5) jSr
+abbrev qBr:=Q (S (qBq~jSt) quq)
+abbrev qx6:=L (Q (S qyR jSt~jSG))
+abbrev qx7:=L (Q (S (qyS~jSQ) jSM))
+abbrev qBs:=S (S (S (S (C 9 0) v1) (C 10 2)~jSc~zJ1) v5) (C 3 6)~C 31 7
+abbrev qwb:=D 5~jS0
+abbrev qus:=S jSQ (V 9)
+abbrev jSa:=V 23
+abbrev qBt:=S qus jSa~M (-2) qus
+abbrev qBu:=S jSN v24~M 2 jSP
+abbrev qx8:=S jSU jSQ~v9
+abbrev qBv:=Q (qx8~jSM~v24)
+abbrev qBw:=S (qx8~jSM) jSO~jSN~v25
+abbrev quP:=M 4 jSP
+abbrev qBx:=S (jSN~jSG) quP~C 8 13
+abbrev qBy:=Q (S (K 1~jSr) jSL~jSH)
+abbrev qBz:=O (Q (S qyU (C 3 15))) (P (Q (S qyE jSt~jSC)) (Q (S (qyF~jSt) jSC)))
+abbrev qBA:=O (Q (qyH~jSQ)) (Q (S (S (qyI~C 8 13) zIA) jSC))
+abbrev qBB:=Q (S (qyK~jSt) jSG)
+abbrev qBC:=Q (S qyL jSQ~jSM)
+abbrev qvf:=Q (D 17)
+abbrev qBD:=O qwX (Q (D 18~jSG))
+abbrev qBE:=S (S (v3~jSL) v7) jSC
+abbrev qBF:=S (qx5~v6~jSL) v7
+abbrev qBG:=O (Q qBE) (O zJ2 (O (Q (S qBF (K 2))) (Q (S (K 0) qBF))))
+abbrev qBH:=S (S (S jSC v3) jSL~v7) (K 0)
+abbrev qBI:=O (Q qBE) (O zJ2 (O (Q (S qBH (K 2))) (Q (S (K 0) qBH))))
+abbrev qx9:=Q (S (K 1) (V 8))
+abbrev qyV:=D 16~C 3 7~v3
+abbrev jS3:=C 4 15
+abbrev qBJ:=S (D 16~jS3~zIx) jSL
+abbrev qBK:=O (Q qyV) (O (Q qBJ) (Q (D 16~jS6~v3~jST~v7)))
+abbrev qBL:=O (Q (S jSN jSO)) (Q jSN)
+abbrev qBM:=O (Q (D 17~jSO)) (Q jSO)
+abbrev qBN:=O (Q (S jSO jSG)) (Q (S jSO jSM))
+abbrev qBO:=S (S (S jS0 (V 5)) (C 4 12)) (C 4 2)
+abbrev qBP:=O jSs (O (Q (S (S jSH (C 4 9)) (C 4 2))) (Q qBO))
+abbrev qBQ:=O (Q qBJ) (Q (S (D 16~jS6~jSc~jST) (C 3 5)~jS0))
+abbrev qBR:=S (S (S (S (S (C 15 0) (C 3 1)) (C 13 2)~C 5 3~C 13 4) (C 7 5)) (C 3 6)~C 50 7) (C 24 8)~C 13 9~C 3 10~C 23 11
+abbrev qBS:=S (S (S (S (S (C 8 0) (C 1 1)) (C 8 2)~C 3 3~C 9 4) (C 4 5)) (C 5 6)~C 31 7) (C 17 8)~jSl
+abbrev qBT:=S (S (S (S (S (C 17 0) (C 3 1)) (C 16 2)~C 5 3~C 10 4) (C 5 5)) (C 6 6)~C 59 7) (C 16 8)~jSl~C 7 11
+abbrev qu5:=L (Q jSa)
+abbrev quQ:=L (Q (V 24))
+abbrev qBU:=O (Q (S jSA (S jSC v2))) (Q (S (S jSC v2) (K 0)))
+abbrev qBV:=O (Q (S jSA (S v0 jSC))) (Q (S (S v0 jSC) (K 0)))
+abbrev qxa:=O (Q (S (K 0) jSg)) (Q (S jSg (K 2)))
+abbrev qBW:=O (Q (S jSF (S jSP (C 2 20)))) (Q (S (S jSP (C 2 20)) (K 0)))
+abbrev qBX:=O (Q (S jSF qus)) (Q (S qus (K 0)))
+abbrev qxb:=Q (S (V 8) (K 1))
+abbrev zJ4:=L (O (Q (S (K 0) (V 8))) qxb)
+abbrev quR:=S zJ1 (C 3 0)~jSd
+abbrev jSI:=N (K 2)
+abbrev qxc:=M 2 (S v0 v3~v6)
+abbrev qBY:=O (Q (S jSF qxc)) (Q (S qxc (K 0)))
+abbrev qBZ:=S jSN (C 4 20)~jSG
+abbrev qCa:=O (Q (S jSI (S jSg zJ1))) (Q (S (S jSg zJ1) (K 0)))
+abbrev qCb:=S (S (C 4 13) jSN) jSO
+abbrev qCc:=O (Q (S jSF qCb)) (Q (S qCb (K 0)))
+abbrev qCd:=O (Q (S jSI (S zJ1 (C 6 1)))) (Q (S (S zJ1 (C 6 1)) (K 0)))
+abbrev qCe:=O (Q (S jSF (S jSt jSO))) (Q (S (S jSt jSO) (K 0)))
+abbrev qCf:=Q (S v1 (C 2 2)~v5)
+abbrev quS:=S (V 0) jSk
+abbrev qvw:=S v4 jSJ~jSK
+abbrev qvx:=S (V 0) zJ1
+abbrev qCg:=O (Q (S jSA qvx)) (Q (S qvx (K 0)))
+abbrev qxd:=C 3 0~jSr
+abbrev qCh:=S (S v0 v2~jSK) jSJ
+abbrev qxe:=v0~jSl
+abbrev qxf:=S (C 2 0) (C 4 1)
+abbrev qxg:=S (V 5) (V 1)
+abbrev qyW:=L (O (Q (S jSI qxg)) (Q (S qxg (K 0))))
+abbrev qxh:=S (K 0) jSP
+abbrev qyX:=Q (S jSP (K 8))
+abbrev qCi:=S (S (V 0) (C 4 20)) jSd
+abbrev qCj:=S (S (C 2 20) jSO) jSN
+abbrev qtv:=S (V 0) (C 2 2)
+abbrev qCk:=O (Q (S jSA v1)) (Q (S v1 (K 0)))
+abbrev jS7:=L (Q (S (K 1) jSH))
+abbrev jS8:=L (Q jSN)
+abbrev qxi:=A jSk jS3
+abbrev qxj:=S qwJ jSN
+abbrev qCl:=O (Q (qyH~jSC)) (Q (S (S (qyI~C 8 15) zIG) jSN))
+abbrev qCm:=Q (S qyJ jS6~C 2 20)
+abbrev qCn:=Q (S (qBq~jS6) (C 2 20))
+abbrev qyY:=S qyR jS6~jSS
+abbrev qCo:=Q (S (qyK~jS6) jSS)
+abbrev qCp:=Q (S qyL jSC~jSU)
+abbrev qxk:=L (Q (S (qyS~jSC) jSU))
+abbrev qCq:=O qyM (Q (S jSM jSU))
+abbrev qCr:=S (K 2~v9~jSQ) jSC
+abbrev qCs:=Q (S (S (S (S (S (C 10 0) (C 2 1)) (C 10 2)~C 3 3~C 6 4) jSk) v6~C 34 7) (C 2 8)~C 4 9~v11~jSt)
+abbrev qCt:=S (S (S (S (C 3 0) v1) (C 3 2)~jSc~jS0) (C 3 6)~C 13 7) v8~C 6 9~C 3 13
+abbrev qCu:=S (S (S (C 13 0) (C 20 2)~C 6 3~C 12 4) (C 4 6)~C 52 7) (C 8 8)~C 16 9~C 8 13
+abbrev qxl:=L (Q (S (K 2) jSa))
+abbrev qCv:=S (v9~jSQ) jSC~jSa
+abbrev qyZ:=Q (S (K 2) (V 24))
+abbrev jSX:=V 26
+abbrev qxm:=L (Q (S (K 2) jSX))
+abbrev qCw:=O (Q (S (D 0) jSc)) (Q (jSF~v0~jSc))
+abbrev qCx:=S (jSF~v9) jSC~jSa
+abbrev qCy:=Q (S (D 9~jSC) jSa)
+abbrev qCz:=O (Q (D 7)) (Q (jSA~v7))
+abbrev qCA:=Q (S v9 jSC~jSa)
+abbrev qCB:=S (S jSF v9~jSC) jSa
+abbrev zJ6:=N (K 3)
+abbrev qCC:=O (Q (S (K 1) v4)) (Q (jSI~v4))
+abbrev qCD:=S jSY jSJ~jSK~C 2 22
+abbrev qCE:=S (S (K 4~jSJ) jSK) (C 2 22)
+abbrev qz0:=Q (S (K 5) (V 4))
+abbrev zII:=N (K 6)
+abbrev quV:=N (K 12)
+abbrev qxn:=S (S (v3~jSH) v7) jSN
+abbrev qCF:=S (qxj~v6~jSH) v7
+abbrev qCG:=O (Q qxn) (O qvf (O (Q (S qCF (K 2))) (Q (S (K 0) qCF))))
+abbrev qxo:=S jSG (V 30)
+abbrev qCH:=S jSU (V 31)~M (-2) (S jSC v9)
+abbrev qCI:=S jSS v29~C (-2) 21
+abbrev qxp:=S (V 30) jSX
+abbrev qCJ:=S jSG (C 1 24)~v29
+abbrev qCK:=Q (S (K 1~jSr) jSH~jSO)
+abbrev qCL:=L (O (Q (D 19)) (Q (D 20)))
+abbrev qCM:=O (Q (S jSS jSU)) (Q (D 20~jSS))
+abbrev qz1:=S (S jSN v3) jSH~v7
+abbrev qCN:=O (Q qxn) (O qvf (O (Q (S (S qz1 (K 0)) (K 2))) (Q (S (K 0) (S qz1 (K 0))))))
+abbrev qCO:=L (O quN (O zJ2 qw4))
+abbrev qz2:=D 18~C 3 7~v3
+abbrev qCP:=S (D 18~C 4 17~zIx) jSH
+abbrev qCQ:=O (Q qz2) (O (Q qCP) (Q (D 18~qu4~v3~jST~v7)))
+abbrev qCR:=O jSs (O (Q (S (S jSO (C 4 9)) (C 4 2))) (Q qBO))
+abbrev qCS:=O (Q qCP) (Q (S (D 18~qu4~jSc~jST) (C 3 5)~jS0))
+abbrev qxq:=S jSQ jSC~v9
+abbrev qxr:=S jSG jS3
+abbrev qxs:=S jSG jSX
+abbrev qu6:=S (jSP~jSr) jSC~v9~jSa
+abbrev qxt:=S (M 2 jSP) (C 3 22)
+abbrev qwc:=S (S jSC (V 9)) jSa
+abbrev qxu:=S jSP (M 3 qwc)
+abbrev quW:=S qtu (M 4 (S jSC (V 9)))
+abbrev qz3:=Q (S (K 0) jSa)
+abbrev qxv:=O qz3 (Q (S jSa (K 2)))
+abbrev qxw:=O (Q (S (K 0) qwO)) qw4
+abbrev qxx:=S (S quP (C 3 0)) jSd
+abbrev qxy:=S (K 0) jSX
+abbrev qz4:=L (O (Q (S (K 3) (V 4))) (Q (S (V 4) (K 4))))
+abbrev qCT:=O (Q (S (K 4) qwc)) (Q (S qwc (K 8)))
+abbrev qz5:=Q (S (V 11) (K 1))
+abbrev qwd:=O (Q (S (K 0) (V 11))) qz5
+abbrev quX:=L (O (Q (S (K 0) jSH)) (Q (S jSH (K 1))))
+abbrev zIf:=L (O (Q (S (K 0) jSQ)) (Q (S jSQ (K 1))))
+abbrev qvy:=S (jSG~jSS) v24
+abbrev qCU:=O (Q (S (K 4) qvy)) (Q (S qvy (K 8)))
+abbrev jSZ:=K 16
+abbrev qCV:=S (jSP~jSG~jSS) v25
+abbrev qCW:=O (Q (S (K 1) quS)) (Q (S quS (K 2)))
+abbrev qz6:=Q (S jSC (V 7))
+abbrev qCX:=B 2 (B 1 qvu (L qz6)) (B 3 zHV qvb)
+abbrev qz7:=B 5 qvv qu3
+abbrev qxz:=S qwJ (C 2 28)
+abbrev qz8:=Q (S (jSk~K 1) v3~v7)
+abbrev qz9:=Q (S (jSk~jSU) v3~v7)
+abbrev qza:=Q (S (S jSN (C 4 16)) zIx~jSC)
+abbrev qzb:=qwF~jSr~jSN
+abbrev qCY:=S (S zIx jSC~C 4 16) jSN
+abbrev qzc:=O (Q (S (v3~C 3 7~zIG) jSN)) (Q qCY)
+abbrev qCZ:=O (Q (S (v3~C 3 7) jSN)) (O (Q qCY) (Q (S (S (S (zIG~jSc~jST) jSk) jSU) jSN)))
+abbrev qzd:=Q (S (K 1) jSU)
+abbrev qze:=L (O (Q (S (v3~jSl~v7) (V 28))) (Q (S (S (v3~jSl~v7) v5) zIA~jSH)))
+abbrev qxA:=v5~zIA
+abbrev qzf:=L (O (Q (S (S qxA jSH) (V 28))) (Q (S (S (S (S qxA jSH) v7) v3) jSl)))
+abbrev qzg:=O jSs (Q (S (jSN~K 1) (C 4 2)))
+abbrev qzh:=L (O jSs (O (Q (S (S jSN (C 4 24)) (C 4 2))) (Q (S (S qwb (C 4 12)) (C 4 2)))))
+abbrev qzi:=L (O jSs (O (Q (S (S (D 24) jSJ) (V 2))) (Q (S (S (D 23) jSK) (V 2)))))
+abbrev qzj:=O (Q (S (S (v4~C 2 23) v5) jSL~v3~jSJ)) (Q (S (S (S (jS0~C 4 23) v5~v3~jSl) (V 28)) jSC~v7~K 1))
+abbrev qzk:=O (Q (D 14)) (Q (S (S (v3~jS0~C 4 23) jSH) v7~jSC))
+abbrev qzl:=O (Q (S (S (qwF~v7~v5) jS0) (K 1))) (O (Q (S v3 jSH)) (Q (S (S (jSk~jSU) v3) zIG)))
+abbrev qzm:=L (O qw3 (Q (S qve (K 2))))
+abbrev qzn:=S (S (K 1) (V 11)) (V 7)
+abbrev qDa:=S (S (v0~C 4 11) jSc) jSr
+abbrev qzo:=P (F quq qDa) (F qDa quq)
+abbrev qDb:=S (S (qxA~jSK) v3) jSl
+abbrev qzp:=P (F jSM qDb) (F qDb jSM)
+abbrev qDc:=S (S (S qxA v1) jSc) jSr
+abbrev qzq:=P (F qu1 qDc) (F qDc qu1)
+abbrev qDd:=S (S (v5~jSL~v9) v3) jSJ
+abbrev qzr:=P (F jSS qDd) (F qDd jSS)
+abbrev qzs:=O (Q (S jSG jSO)) (Q jSG)
+abbrev qzt:=L (O (Q (S jSS jSM)) (Q (S jSS jSG)))
+abbrev qzu:=O qyM (Q (S jSM jSG))
+abbrev qzv:=Q (S jSa (K 1))
+abbrev qzw:=L (O zJ2 (O qzv (Q qwb)))
+abbrev qzx:=L (O zJ2 (O (Q (S jSL (K 1))) (Q (D 22))))
+abbrev qzy:=O (Q (S jST v1)) (Q (S (S (S zIG v5) zIA~jST) v1))
+abbrev qzz:=S (qup~zIx) (C 2 1)
+abbrev qwe:=S (V 25) (V 4)
+abbrev qut:=v25~v4
+abbrev qzA:=O (Q (S qwe zIA)) (Q (S qwe (C 2 23)))
+abbrev qzB:=O (Q (S v25 jSL~v7~jSJ)) (Q (S (S (S (C 2 25) v5~v3) jSU~v7~jSl) (V 28)~K 1))
+abbrev qDe:=P (F jSX (S jSP (V 27))) (F (S jSP (V 27)) jSX)
+abbrev qzC:=S (S (S (S (S (C 6 0) (C 4 1)) (C 2 2)~v3~C 11 4) (C 4 5)) v6~C 28 7) (C 6 8)~C 3 25
+abbrev qzD:=S (S (S (S (S (C 12 0) (C 4 1)) (C 10 2)~v3~zJ1) v6~C 49 7) (C 8 8)~C 4 25) jSl~jSK~C 2 29
+abbrev qzE:=S (S (S (S (C 7 0) (C 3 1)) (C 6 2)) v4~jSk~C 24 7~C 3 25) jSl~C 2 11~C 2 29
+abbrev qzF:=Q (v29~v30)
+abbrev qzG:=Q (S (K 1) (V 30))
+abbrev qDf:=S v29 jSS~jSG~K 1
+abbrev qzH:=O (Q (v29~jSG~K 1)) (Q qDf)
+abbrev qzI:=Q (S (D 10) (K 1))
+abbrev qzJ:=O qzI (Q jSJ)
+abbrev qxB:=O (Q (S (K 0) jSO)) (Q (S jSO (K 1)))
+abbrev qzK:=L (O (Q (S jSA v4)) (Q (S v4 (K 0))))
+abbrev qzL:=L (O (Q (S jSA v29)) (Q (S v29 (K 0))))
+abbrev zIJ:=S (jSO~jSM) v30
+abbrev qtM:=L (O (Q (S (K 0) (V 6))) (Q (S (V 6) (K 1))))
+abbrev qzM:=Q (S jSP (K 0))
+abbrev qDg:=O (Q (S jSI jSP)) qzM
+abbrev qDh:=O (Q (S (K 0) zIJ)) (Q (S zIJ (K 2)))
+abbrev zIK:=L (O (Q (S (K 0) jSL)) (Q (S jSL (K 1))))
+abbrev jSf:=L (O (Q (S (K 0) (V 0))) (Q (S (V 0) (K 1))))
+abbrev qvz:=S jSk (V 3)
+abbrev qDi:=O (Q (S (K 0) qvz)) (Q (S qvz (K 1)))
+abbrev qvA:=O (Q (S (K 0) (V 3))) (Q (S (V 3) (K 1)))
+abbrev zIh:=L (O (Q (S (K 0) jSC)) (Q (S jSC (K 1))))
+abbrev qDj:=O (Q (S (K 0) (V 25))) (Q (S (V 25) (K 1)))
+abbrev qDk:=O (Q (S (K 0) qxe)) (Q (S qxe (K 1)))
+abbrev qzN:=O (Q (S (K 0) qvc)) (Q (S qvc (K 1)))
+abbrev qDl:=O (Q (S jSA (S v0 jSH))) (Q (S (S v0 jSH) (K 0)))
+abbrev qxC:=jSr~v3
+abbrev qzO:=L (O (Q (S (K 0) jSU)) (Q (S jSU (K 1))))
+abbrev jSi:=L (O (Q (S (K 0) (V 2))) (Q (S (V 2) (K 1))))
+abbrev quu:=N jSZ
+abbrev qzP:=O (Q (S jSI (V 0))) (Q (S (V 0) (K 0)))
+abbrev quY:=S jSH (V 2)
+abbrev qzQ:=L (O (Q (S jSA quY)) (Q (S quY (K 0))))
+abbrev zIM:=A jSr jSH
+abbrev qDm:=O (Q (S jSA zIM)) (Q (S zIM (K 0)))
+abbrev qDn:=O (Q (S (K 2) jSa)) (Q (S jSa (K 4)))
+abbrev qDo:=O (Q (S (K 0) zIM)) (Q (S zIM (K 1)))
+abbrev qzR:=L (O (Q (S (K 0) (V 7))) qwP)
+abbrev qxD:=Q (S (V 5) (K 1))
+abbrev jSm:=L (O (Q (S (K 0) (V 5))) qxD)
+abbrev qvB:=v2~jSK
+abbrev qDp:=O (Q (S (K 1) quY)) (Q (S quY (K 2)))
+abbrev qzS:=L (O (Q (S (K 1) zIM)) (Q (S zIM (K 2))))
+abbrev qDq:=O (Q (S jSA qvB)) (Q (S qvB (K 0)))
+abbrev qxE:=O (Q (S (K 3) jSL)) (Q (S jSL (K 4)))
+abbrev qzT:=L (O (Q (S zJ6 jSJ)) (Q (S jSJ jSI)))
+abbrev qDr:=O (Q (S (K 0) (V 0))) (Q (S (V 0) (K 2)))
+abbrev qDs:=B 7 qts (B 8 qyD (L (Q qvc)))
+abbrev qDt:=B 11 (B 10 (L (Q qxz)) (L (Q (S (C 2 28) jSH)))) (B 12 (L (Q qwO)) qvd)
+abbrev qDu:=S (jSA~v0~jST) jSH
+abbrev qDv:=S (S (S (S (S (C 34 0) (C 10 1)) (C 36 2)~C 12 3~C 12 4) (C 12 6)~C 115 7) (C 12 8)~C 12 25) (C 9 10)~C 10 29
+abbrev qxF:=S (C 4 14) qup
+abbrev qDw:=O (Q (S jSA qxF)) (Q (S qxF (K 0)))
+abbrev qDx:=O (Q (S (K 2) zIM)) (Q (S zIM (K 3)))
+abbrev quv:=N (K 10)
+abbrev qxG:=S (V 2) jS0
+abbrev qDy:=O (Q (S jSF jSJ)) (Q (S jSJ zJ6))
+abbrev qDz:=O (Q (S (K 4) jSL)) (Q (S jSL (K 5)))
+abbrev qzU:=L (O (Q (S (K 2) jSL)) (Q (S jSL (K 3))))
+abbrev qvC:=O (Q (S (K 1) jSL)) (Q (S jSL (K 2)))
+abbrev qDA:=O (Q (S (K 5) jSL)) (Q (S jSL (K 6)))
+abbrev qDB:=O (Q (S (N (K 5)) jSJ)) (Q (S jSJ jSF))
+abbrev qzV:=Q (S (K 0) jSG)
+abbrev qxH:=O qzV (Q (S jSG (K 1)))
+abbrev qvD:=N (K 20)
+abbrev qxI:=S qz1 jSk
+abbrev qvg:=L (Q (V 0))
+abbrev quZ:=L (Q (V 1))
+abbrev zIP:=L (Q (S (S (K 1) (V 0)) (V 2)))
+abbrev qwf:=B 1 qvg (B 2 quZ zIP)
+abbrev jSn:=L (Q (S (K 1) (V 5)))
+abbrev qar:=L (Q (V 4))
+abbrev qv0:=L (Q (v3~v0))
+abbrev qDC:=B 4 jSn (B 5 qar qv0)
+abbrev jS1:=S jSc (V 6)
+abbrev jSj:=L (Q (S (S jS1 (C 4 2)~C 3 0) v1))
+abbrev qDD:=S (v9~v3) v4~v6
+abbrev jSb:=L (P (F jSJ qDD) (F qDD jSJ))
+abbrev jS4:=L (Q (jSK~jSO))
+abbrev jS2:=L (Q (S (K 1) jSO))
+abbrev qtw:=L (Q (S (K 8) jSN))
+abbrev qtP:=L (P (F (V 7) (K 0)) (Q (V 7)))
+abbrev qzW:=Q (S (v4~v0) v6)
+abbrev qtQ:=L qzW
+abbrev qzX:=O (Q v6) (Q (v3~v6))
+abbrev jSo:=L (O jSs qwR)
+abbrev qDE:=O (Q v6) (Q (S (v3~v6) (K 1)))
+abbrev qtx:=L (O (Q (S (jSK~v3) v4~v6)) (Q (S (S jSK v3~v4) v6)))
+abbrev qDF:=S (S (S (jSK~jSJ) v9) v8) jST~v6~v4
+abbrev qvE:=L (Q (qDF~v5~K 1))
+abbrev zIi:=S (V 7) jSN
+abbrev qxJ:=L (Q (S jSA (S (S (S (S (C 92000 0) (C 108053 2)~C 30000 3~C 59300 4) (C 29300 5)) (C 3400 6)) (C 55225 7)~C 30000 12~M 2000 zIi)))
+abbrev jSD:=S (V 4) (V 5)
+abbrev jSp:=L (O (Q (S jSI jSD)) (Q (S jSD (K 0))))
+abbrev qvF:=O (Q (S (K 0) jSN)) (Q (S jSN (K 8)))
+abbrev qzY:=L (O (Q (S quu zIi)) (Q (S zIi (K 0))))
+abbrev jS9:=L (O (Q (S (K 0) jSD)) (Q (S jSD (K 2))))
+abbrev qzZ:=B 4 jSn jSj
+abbrev qAa:=B 8 jS4 jS2
+abbrev quy:=L (Q (S (V 7) (K 8)))
+abbrev quz:=S (V 4) (V 7)
+abbrev qty:=L (Q quz)
+abbrev qDG:=Q (S (v4~v0) jST)
+abbrev qxK:=O (Q (S (v6~v4) jST)) qDG
+abbrev qAb:=L (Q (S (V 0) (V 1)))
+abbrev qAc:=B 1 qvg qAb
+abbrev qv2:=B 2 qAc (B 3 quZ (B 4 qtt zIP))
+abbrev qDH:=B 8 jSj (B 9 jSV jSh)
+abbrev zIj:=L (Q (jSQ~v0))
+abbrev quA:=L (Q (jSL~v0))
+abbrev qAd:=B 14 qts jS7
+abbrev zIQ:=L (P (F v4 (jSL~jS6)) (F (jSL~jS6) v4))
+abbrev zHW:=L (P (F (v8~jSQ) (zIA~jSH)) (F (zIA~jSH) (v8~jSQ)))
+abbrev jSe:=L (P (F (V 9) (K 0)) (Q (V 9)))
+abbrev qxL:=S (V 4) (V 6)
+abbrev qtA:=L (P (F (V 3) qxL) (F qxL (V 3)))
+abbrev quB:=L (P (F jSJ (K 0)) (Q jSJ))
+abbrev jSu:=S jSQ (V 6)
+abbrev qvG:=O (Q (S jSI jSu)) (Q (S jSu (K 0)))
+abbrev qwg:=O (Q (S jSF jSu)) (Q (S jSu jSI))
+abbrev quC:=L (O (Q (S (K 0) jSu)) (Q (S jSu (K 2))))
+abbrev zHR:=L (O (Q (S (K 0) jS1)) (Q (S jS1 (K 1))))
+abbrev qv3:=L (O (Q (S jSA jSg)) (Q (S jSg (K 0))))
+abbrev qvh:=L (O (Q (S (K 2) jSD)) (Q (S jSD (K 4))))
+abbrev qvH:=B 1 qvg (B 2 qAb quZ)
+abbrev qvi:=L (Q (V 5))
+abbrev qxM:=B 6 qvi jSn
+abbrev qAe:=B 8 jSj jSV
+abbrev qAf:=O (Q (S (K 7) (V 7))) (O (Q (S (V 7) (K 9))) (O qz0 (O (Q (S (V 4) (K 7))) (O (Q (S (K 9) (V 6))) (O (Q (S (V 6) (K 11))) (O (Q (S (K 4) (V 3))) (O (Q (S (V 3) (K 6))) (O (Q (S (V 0) (K 1))) (O (Q (S (D 0) (K 1))) (O qxb (O (Q (S (D 8) (K 1))) (O qxD (O (Q (S (D 5) (K 1))) (Q (S jSQ (K 3))))))))))))))))
+abbrev jSv:=L (O jSs qxD)
+abbrev qtB:=L (P (F v6 (S (jST~v8) v4)) (F (S (jST~v8) v4) v6))
+abbrev qtC:=L (Q (S (S (jS0~v0) (C 4 2)) v6))
+abbrev qtD:=L (Q (S (S (zIx~zJ1) jSk~C 5 0~K 2) (C 5 6)))
+abbrev qtE:=L (O jSs qxb)
+abbrev qAg:=L (O (Q (S (K 0) zIi)) (Q (S zIi jSZ)))
+abbrev zHU:=S (V 4) (V 3)
+abbrev qtF:=L (O (Q (S (K 0) zHU)) (Q (S zHU (K 1))))
+abbrev qiL:=L (O (Q (S jSA jSK)) (Q (S jSK (K 0))))
+abbrev qtG:=S jSJ jSO
+abbrev qxN:=O (Q (S (K 8) qtG)) (Q (S qtG (K 10)))
+abbrev qAh:=L (O (Q (S zII jSu)) (Q (S jSu jSF)))
+abbrev qwh:=O (Q qwF) (Q (S jSC (K 2)))
+abbrev qAi:=L (O (Q (S (K 4) jSD)) (Q (S jSD (K 6))))
+abbrev qtR:=L (O (Q (S jSA zHU)) (Q (S zHU (K 0))))
+abbrev zIT:=L (O (Q (S jSA jS1)) (Q (S jS1 (K 0))))
+abbrev jSR:=S (jSK~jSJ) v7
+abbrev qAj:=L (O (Q (S jSI jSR)) (Q (S jSR jSA)))
+abbrev qu9:=L (O (Q (S jSA jSR)) (Q (S jSR (K 0))))
+abbrev qvI:=O (Q (S (K 0) jSR)) (Q (S jSR (K 1)))
+abbrev qvj:=L (O (Q (S (K 1) zHU)) (Q (S zHU (K 2))))
+abbrev qvk:=L (O (Q (S (K 1) jSR)) (Q (S jSR (K 2))))
+abbrev qxO:=O (Q (S jSI quz)) (Q (S quz jSA))
+abbrev qxP:=O (Q (S (K 10) jSD)) (Q (S jSD (K 12)))
+abbrev qAk:=L (O (Q (S (K 30) qtG)) (Q (S qtG (K 32))))
+abbrev qAl:=L (O (Q (S jSZ zIi)) (Q (S zIi (K 32))))
+abbrev qvl:=L (O (Q (S (K 8) jSD)) (Q (S jSD (K 10))))
+abbrev qAm:=L (O (Q (S (K 14) jSD)) (Q (S jSD jSZ)))
+abbrev qAn:=L (O (Q (S (K 9) jSR)) (Q (S jSR (K 10))))
+abbrev qAo:=L (O (Q (S (K 32) zIi)) (Q (S zIi (K 48))))
+abbrev qDI:=O (Q (S (K 24) jSD)) (Q (S jSD (K 26)))
+abbrev qAp:=L (O (Q (S (K 5) jSR)) (Q (S jSR (K 6))))
+abbrev qv4:=L (O jSs (Q (D 6)))
+abbrev qua:=L (Q (S (K 1) jSM))
+abbrev qv5:=L (Q (S jSG jSQ~jSM))
+abbrev qxQ:=L (Q (S jSA (S (S (S (S (C 159500 0) (C 154033 2)~C 45750 3~C 77950 4) (C 32200 5)) (C 31350 6)) (C 45750 7)~C 45750 12~M 4250 zIi~C 3600 19)))
+abbrev zIU:=S jSu jSM
+abbrev qwi:=O (Q (S jSI zIU)) (Q (S zIU (K 0)))
+abbrev qxR:=B 1 qvg quZ
+abbrev qAq:=B 2 qxR (B 3 zIP qzZ)
+abbrev qDJ:=B 8 jSb (B 9 jS4 jS2)
+abbrev qDK:=O qzW (Q (S (S (v6~v4) jST) v8))
+abbrev qv6:=L (Q (S (jS0~v0) v6))
+abbrev qxS:=O (Q (D 10)) (O qDG (O (Q (S (S jSG jSQ) jSJ~K 1)) (O (Q (S (S qu1 jSt) jST~v4~v0~K 2)) (Q (S jSG jS0~v5~v8)))))
+abbrev qvJ:=O (Q (S jSI zHU)) (Q (S zHU jSA))
+abbrev qAr:=L (O (Q (S (K 6) jSD)) (Q (S jSD (K 8))))
+abbrev qub:=L (Q (S (v4~v0~jSK) v7))
+abbrev qDL:=B 6 qvi (B 7 jSn jSj)
+abbrev qxT:=B 10 jSh zIj
+abbrev qDM:=B 8 qDL (B 9 jSV qxT)
+abbrev qDN:=B 15 zIQ (B 16 zHW jSb)
+abbrev quc:=L (O jSs qx9)
+abbrev qAs:=O (Q (S (K 2) jSC)) (Q (S jSC (K 3)))
+abbrev jSB:=S (V 3) (V 7)
+abbrev qDO:=O (Q (S jSI jSB)) (Q (S jSB jSA))
+abbrev qxU:=O (Q (S jSA jSQ)) (Q (S jSQ (K 0)))
+abbrev qDP:=O (Q (S jSA jSB)) (Q (S jSB (K 0)))
+abbrev qAt:=O (Q (S (K 3) jSC)) (Q (S jSC (K 4)))
+abbrev qvK:=S (V 6) (V 7)
+abbrev qwj:=O (Q (S (K 1) jS1)) (Q (S jS1 (K 2)))
+abbrev qAu:=O qx9 (Q qwT)
+abbrev qDQ:=O (Q (S zII zIU)) (Q (S zIU jSF))
+abbrev qAv:=L (O (Q (S (K 30) jSD)) (Q (S jSD (K 32))))
+abbrev qDR:=O (Q (S (K 48) zIi)) (Q (S zIi (K 64)))
+abbrev qxV:=O (Q (S (K 2) jS1)) (Q (S jS1 (K 3)))
+abbrev qAw:=O (Q (S (K 5) jSC)) (Q (S jSC (K 6)))
+abbrev qAx:=L (O (Q (S (K 4) jS1)) (Q (S jS1 (K 5))))
+abbrev qDS:=O (Q (S (N (K 7)) jSB)) (Q (S jSB zII))
+abbrev qwk:=O (Q (S (K 2) jSR)) (Q (S jSR (K 3)))
+abbrev qDT:=O (Q (S (K 8) jSC)) (Q (S jSC (K 9)))
+abbrev qAy:=B 10 jSj jSV
+abbrev qud:=L (Q (jSG~jSC~K 1))
+abbrev quD:=L (O (Q (S qDF jS3~v5~jSH)) (Q (S jSR jSG)))
+abbrev qvm:=L (O (Q (S (S (S (S (S (S (v9~v8~jST) v6) v4~jS3) v5) jSH) jSK) jSJ)) (Q (S (S (S (S (S (v9~v8~v7) v6) v4~jS3) v5) jSH) jSG)))
+abbrev qvn:=L (O (Q (S (S (jSG~v7) jSK) jSJ)) (Q (S (S (S (S jSG v7) v9) v8~v6~v4) jS3~v5~jSH)))
+abbrev qxW:=L (Q (S jSA (S (S (S (S (S (C 1485036 0) (C 1406020 2)~C 374585 3~C 846610 4) (C 353635 5)) (C 334454 6)) (C 374585 7)~C 374585 12~M 55774 zIi) (C 59195 13)~C 4766 19)))
+abbrev qDU:=O (Q (S jSI qtG)) (Q (S qtG (K 0)))
+abbrev qv7:=L (O (Q (S jSA jSG)) qwU)
+abbrev qvo:=L (O (Q (S jSI jSG)) qwU)
+abbrev qAz:=L (O (Q (S (K 2) jSu)) (Q (S jSu (K 4))))
+abbrev qAA:=B 4 zIP jSn
+abbrev qDV:=B 13 (B 12 zIQ zHW) (B 14 jSb jS4)
+abbrev qDW:=B 2 qxR (B 3 qtt zIP)
+abbrev qxX:=B 5 zIP qvi
+abbrev qwl:=B 3 qvH (B 4 qtt qxX)
+abbrev qxY:=B 7 jSn qAe
+abbrev qAB:=B 15 jS7 zIQ
+abbrev qDX:=O (Q (S jSY jSu)) (Q (S jSu zII))
+abbrev qxZ:=O qz6 (Q (S (S (D 19) jSC) (K 1)))
+abbrev qDY:=O (Q (S (K 2) jSG)) (Q (S jSG (K 4)))
+abbrev qAC:=O qyP (Q (S jSG jSI))
+abbrev qDZ:=O (Q (S zII jSG)) (Q (S jSG jSF))
+abbrev qAD:=O (Q (S (K 6) jSC)) (Q (S jSC (K 7)))
+abbrev qE2:=O (Q (S jSC (K 8))) (O (Q (S (K 6) jSC)) qxZ)
+abbrev qEa:=O (Q (S (K 11) jSC)) (Q (S jSC (K 12)))
+abbrev qEb:=O (Q (S (K 7) jSL)) (Q (S jSL (K 8)))
+abbrev qAE:=L (O (Q (S jSY jSG)) (Q (S jSG zII)))
+abbrev qEc:=O (Q (S (K 6) jSL)) (Q (S jSL (K 7)))
+abbrev qEd:=O (Q (S (K 4) jSG)) (Q (S jSG (K 6)))
+abbrev que:=L (O (Q (S (S v3 v8) jST~jSd)) (Q (S jSc v4~jSd)))
+abbrev qy0:=L (Q (S jSA (S (S (S (C 800 0) (C 1452 2)~C 400 3~C 800 4) (C 400 5)) (C 775 7)~C 400 12)))
+abbrev jSw:=L (Q (S (V 7) jSZ))
+abbrev qy1:=B 2 qAc (B 3 quZ qtt)
+abbrev qAF:=B 7 qar qAe
+abbrev qwm:=O (Q (S jSA v3)) (Q (S v3 (K 0)))
+abbrev qy2:=Q (S (V 7) (K 32))
+abbrev quE:=L (O (Q (S jSZ (V 7))) qy2)
+abbrev qEe:=B 7 jSn (B 8 qar qv0)
+abbrev qEf:=B 14 zIQ (B 15 zHW jSb)
+abbrev qwn:=O qwP (O (Q (S (D 7) (K 1))) (O (Q (D 4)) (O qwR (O (Q (D 6)) (Q (S (V 6) (K 2)))))))
+abbrev qAG:=Q (S (K 15) jSS)
+abbrev qAH:=Q (S (K 1) jSa)
+abbrev qy3:=L (Q (jSM~K 8))
+abbrev qEg:=O (Q (S jSS (K 8))) (Q (jSM~K 4))
+abbrev qEh:=S (S jSc (K 2)) v4~jSd
+abbrev qAI:=L (O jSs (O (Q (S v3 (K 1)~jSd)) (Q qEh)))
+abbrev qEi:=O jSs (O (Q (S (S (K 1) jSd) (V 3))) (Q qEh))
+abbrev qy4:=L (Q (S jSA (S (S (S (S (S (C 1294 0) (C 1452 2)~C 363 3~C 888 4) (C 443 5)) (C 4 6)) (C 726 7)~C 363 12) (C 41 13)~C 363 20)))
+abbrev qwo:=v5~jSJ
+abbrev qy5:=S qwo (V 9)
+abbrev zHY:=S qy5 jSS
+abbrev qEj:=O (Q (S quu zHY)) (Q (S zHY (K 0)))
+abbrev jSx:=S (S jSJ (V 9)) jSO
+abbrev qEk:=O (Q (S jSI jSx)) (Q (S jSx (K 0)))
+abbrev qvL:=S jSS jSa
+abbrev qEl:=O (Q (S (K 12) qvL)) (Q (S qvL jSZ))
+abbrev qEm:=O (Q (S jSA v6)) (Q (S v6 (K 0)))
+abbrev qAJ:=Q (S (K 0) zHY)
+abbrev qAK:=Q (S zHY jSZ)
+abbrev qAL:=B 3 qvH (B 4 zIP (B 5 qvi jSn))
+abbrev qy6:=O (Q (S (S v11 v8) jST~v6~v4)) (Q (S (C 2 11) jST~v4~v0))
+abbrev qwp:=L (Q jSS)
+abbrev qEn:=S (S jSM v11) v5~jSU
+abbrev qy7:=S (S (V 11) (V 7)) (V 24)
+abbrev qEo:=S (S (v11~v5) v7) jSU
+abbrev qEp:=O (Q (S (K 0) jSg)) (Q (S jSg (K 1)))
+abbrev jSq:=S (M 3 jSD) jST
+abbrev qwq:=O (Q (S jSI jSq)) (Q (S jSq (K 0)))
+abbrev qv8:=S (M 3 (S qwo jSa)) zIx
+abbrev qy8:=S (S qy5 (V 7)) jSS
+abbrev qwr:=O (Q (S jSF jSq)) (Q (S jSq jSI))
+abbrev qws:=O (Q (S (K 0) jSq)) (Q (S jSq (K 2)))
+abbrev qwt:=O (Q (S (K 2) jSq)) (Q (S jSq (K 4)))
+abbrev qAM:=B 9 qv0 jSj
+abbrev qy9:=S (K 1) jSS
+abbrev qya:=L (Q (S jSA (S (S (S (S (S (C 2022304 0) (C 605536 1)) (C 1788864 2)~C 692976 3~C 626336 4) (C 251536 5)) (C 246528 6)) (C 643743 7)~C 692976 12~C 159088 19)))
+abbrev qv9:=S zHU jSS
+abbrev qAN:=L (O (Q (S (K 0) qv9)) (Q (S qv9 (K 2))))
+abbrev qyb:=O (Q (S (K 0) qxL)) (Q (S qxL (K 1)))
+abbrev qyc:=O (Q (S (K 0) jSK)) (Q (S jSK (K 1)))
+abbrev qEq:=O (Q (S (K 6) jSR)) (Q (S jSR (K 7)))
+abbrev qvM:=O (Q (S (K 32) (V 7))) (Q (S (V 7) (K 48)))
+abbrev qAO:=O (Q (S (K 48) (V 7))) (Q (S (V 7) (K 64)))
+abbrev qEr:=O (Q (S (K 40) jSD)) (Q (S jSD (K 42)))
+abbrev qAP:=O (Q (S (K 64) (V 7))) (Q (S (V 7) (K 80)))
+abbrev qEs:=O (Q (S (K 80) (V 7))) (Q (S (V 7) (K 96)))
+abbrev qEt:=O (Q (S (K 20) jSD)) (Q (S jSD (K 22)))
+abbrev qEu:=O (Q (S (K 4) jSR)) (Q (S jSR (K 5)))
+abbrev qEv:=O (Q (S (K 3) jSR)) (Q (S jSR (K 4)))
+abbrev qEw:=O (Q (S (N (K 15)) jSB)) (Q (S jSB (N (K 14))))
+abbrev qEx:=O (Q (S (K 13) jSR)) (Q (S jSR (K 14)))
+abbrev qEy:=O (Q (S jSA jSL)) (Q (S jSL (K 0)))
+abbrev qwu:=O (Q (S zJ6 jS1)) (Q (S jS1 jSI))
+abbrev qEz:=O (Q (S (K 0) (V 1))) (Q (S (V 1) (K 1)))
+abbrev qyd:=B 4 qy1 (B 6 qxX (B 7 jSn qar))
+abbrev qug:=L (Q (jSK~jSQ))
+abbrev qto:=L (Q (S (K 1) jSQ))
+abbrev qEA:=B 19 (B 18 zHV qtP) (B 20 qtQ jSo)
+abbrev qEB:=S (S (S (V 9) (V 5)) jSJ) (K 1)
+abbrev qEC:=S (jSO~v5~jSJ) v9
+abbrev qED:=O (Q qy5) (Q (S (S jSO v5) jSJ~v9~K 2))
+abbrev qye:=L (Q (S jSA (S (S (S (S (C 55100 0) (C 54813 2)~C 24900 3~C 20400 4) (C 9100 5)) (C 4400 6)) (C 23200 7)~C 11300 12~C 13600 18)))
+abbrev jSE:=S qy5 jSC
+abbrev qAQ:=L (O (Q (S jSF jSE)) (Q (S jSE (K 0))))
+abbrev jSy:=S (S jSJ (V 9)) jSQ
+abbrev quh:=L (O (Q (S (K 0) jSE)) (Q (S jSE (K 4))))
+abbrev qAR:=B 2 qxR (B 3 zIP jSn)
+abbrev qEE:=B 6 (B 5 jSj jSV) (B 7 qug qto)
+abbrev qvp:=L (O (Q (D 7)) (Q (S (V 7) jSH)))
+abbrev qAS:=S jSH (C 8 19)
+abbrev qwv:=L (Q (jSO~jSG~jSC))
+abbrev qEF:=B 4 qDW (B 6 (B 5 qvi jSn) qAF)
+abbrev qyf:=B 10 jSh jSb
+abbrev qEG:=O qzI (O (Q (D 11)) (Q (S jSO v11~jSG~jSM)))
+abbrev qyg:=S (S (v5~v11) v7) jSM
+abbrev qEH:=O (Q (S jSI qyg)) (Q (S qyg (K 0)))
+abbrev qEI:=B 17 jSW (B 18 zHV jSw)
+abbrev qAT:=Q (S jSH jSZ)
+abbrev qyh:=O (Q (S jSH (V 7))) (Q (S (V 7) zIG))
+abbrev qvN:=S (V 7) qup
+abbrev qEJ:=O (Q (S (S (S v7 v5) jSJ) jSO)) (Q (S (S (qwo~jSO) v7) qu1))
+abbrev qEK:=O (Q (S (S (S (v7~qu1) v5) jSJ) jSO)) (Q (S (S (qwo~jSO) v7) (C 4 19)))
+abbrev qAU:=L (O (Q (S (K 6) jSq)) (Q (S jSq (K 8))))
+abbrev qAV:=L (O (Q (S (K 4) jSq)) (Q (S jSq (K 6))))
+abbrev jSz:=S (M 3 (S qwo jSC)) zIx
+abbrev qyi:=O (Q (S jSF jSz)) (Q (S jSz (K 0)))
+abbrev qyj:=O (Q (S (K 0) jSz)) (Q (S jSz (K 4)))
+abbrev qAW:=L (O (Q (S quV jSz)) (Q (S jSz jSY)))
+abbrev jS5:=S (S (C 3 10) (C 3 13)) zIx
+abbrev qyk:=O (Q (S jSF jS5)) (Q (S jS5 jSI))
+abbrev qyl:=O (Q (S (K 0) jS5)) (Q (S jS5 (K 2)))
+abbrev qym:=O (Q (S jSI jS5)) (Q (S jS5 (K 0)))
+abbrev qyn:=O (Q (S (K 4) jSz)) (Q (S jSz (K 8)))
+abbrev qvO:=S (V 8) jSL
+abbrev qww:=O (Q (S (K 0) qvO)) (Q (S qvO (K 2)))
+abbrev qEL:=O (Q (S (K 12) jSE)) (Q (S jSE jSZ))
+abbrev qyo:=O (Q (S jSY jSz)) (Q (S jSz jSF))
+abbrev qyp:=S (C 3 3) jST
+abbrev qAX:=L (O (Q (S jSA qyp)) (Q (S qyp (K 0))))
+abbrev qyq:=O (Q (S zII jS5)) (Q (S jS5 jSF))
+abbrev qEM:=O (Q (S (K 14) jSy)) (Q (S jSy jSZ))
+abbrev qyr:=S (C 3 6) zIx
+abbrev qAY:=L (O (Q (S jSA qyr)) (Q (S qyr (K 0))))
+abbrev qys:=O (Q (S (K 0) qyr)) (Q (S qyr (K 1)))
+abbrev qAZ:=L (O (Q (S (K 10) jSq)) (Q (S jSq (K 12))))
+abbrev qBa:=L (O (Q (S (K 8) jSq)) (Q (S jSq (K 10))))
+abbrev qEN:=O (Q (S (N (K 36)) jSz)) (Q (S jSz (N (K 32))))
+abbrev qBb:=L (O (Q (S (K 12) jSq)) (Q (S jSq (K 14))))
+abbrev qEO:=B 7 qar (B 8 qv0 jSj)
+abbrev qEP:=B 6 qAL (B 9 qEO (B 11 (B 10 jSV jSb) (B 12 qug qto)))
+abbrev qyt:=L (Q (S jSA (S (S (S (S (S (S (C 18302038941 0) (C 9437893904 1)) (C 15299719616 2)~C 4718946952 3~C 8136035797 4) (C 3417088845 5)) (C 3172846107 6)) (C 4718946952 7)~C 241933251 8) (C 241933251 14)~C 4718946952 12~C 569129893 17)))
+abbrev qvP:=O (Q (S jSI qvO)) (Q (S qvO (K 0)))
+abbrev qBc:=B 9 jSj jSV
+abbrev qEQ:=B 5 qv2 (B 7 qxM qDH)
+abbrev qwx:=B 11 jSb qug
+abbrev qER:=B 13 qwa (B 14 qto quK)
+abbrev qBd:=L (O (Q (S jSH (V 7))) (O (Q qvN) (Q (S jSN (V 7)))))
+abbrev qBe:=Q (S jSN v7~jSH)
+abbrev qES:=O (Q (S (K 0) (S (C 3 4) jST))) (Q (S (S (C 3 4) jST) (K 1)))
+abbrev qvQ:=S (V 3) zIG
+abbrev qET:=O (Q (S jSA qvQ)) (Q (S qvQ (K 0)))
+abbrev qEU:=O (Q (S (K 0) qvN)) (Q (S qvN jSZ))
+abbrev qEV:=O (Q (S (K 20) jSE)) (Q (S jSE (K 24)))
+abbrev qBf:=L (O (Q (S (K 0) qyp)) (Q (S qyp (K 1))))
+abbrev qEW:=O (Q (S zJ6 jSB)) (Q (S jSB jSI))
+abbrev qyu:=L (Q (jSO~jSC))
+abbrev qyv:=L (Q (S jSA (S (S (S (S (S (C 5831375680 0) (C 5620137451 2)~C 2617931920 3~C 1993901250 4) (C 700403130 5)) (C 1517298430 6)) (C 1272229840 7)~C 357210430 8) (C 357210430 14)~C 1293498120 12~C 331108450 17~C 1324433800 18)))
+abbrev qEX:=O (Q (S jSA jSO)) (Q (S jSO (K 0)))
+abbrev qyw:=L (Q (S (K 3) jSS))
+abbrev qBg:=Q (jSM~jSS)
+abbrev qyx:=L (Q (S jSA (S (S (S (S (S (C 29200 0) (C 36542 2)~C 16200 3~C 16200 4) (C 7400 5)) (C 2800 6)) (C 15425 7)~C 4400 12) (C 2200 13)~C 11800 20)))
+abbrev qBh:=L (O (Q (S (K 0) jSx)) (Q (S jSx (K 2))))
+abbrev qEY:=O (Q (S (K 4) zHY)) (Q (S zHY (K 8)))
+abbrev qEZ:=O (Q (S jSA qvK)) (Q (S qvK (K 0)))
+abbrev qBi:=O qAJ (Q (S zHY (K 4)))
+abbrev qFa:=O (Q (S (K 8) zHY)) (Q (S zHY (K 12)))
+abbrev qyy:=S (v5~v11) jSU
+abbrev qyz:=L (Q (S jSA (S (S (S (S (C 88552400 0) (C 99711623 2)~C 32565225 3~C 49841075 4) (C 20724950 5)) (C 17857075 6)) (C 31702950 7)~C 29116125 12~C 1074725 17~C 3449100 18)))
+abbrev qBj:=L (P (F jSH (C 4 19)) (F (C 4 19) jSH))
+abbrev qyA:=L (Q (S jSA (S (S (S (S (C 46176 0) (C 48400 2)~C 7900 3~C 32100 4) (C 14381 5)) (C 6676 6)) (C 17719 7)~C 17719 12)))
+abbrev jNA:=B 48 (B 24 (B 12 (B 6 (B 3 (B 1 qvu (B 2 (L (Q (D 7~jSC))) zHV)) (B 4 quJ (B 5 qwH (L (Q v3))))) (B 9 (B 7 qvb (B 8 qts qyD)) (B 10 (L (Q qvc)) (B 11 qvU qvd)))) (B 18 (B 15 (B 13 qvV (B 14 quK qtt)) (B 16 jSh (B 17 qvW quL))) (B 21 (B 19 (L (Q (S (K 1~jSr) jSC~jSN))) (B 20 qwK (L (Q (qvY~qup))))) (B 22 qwL (B 23 (L (O (Q (S qwI qup)) (P (Q (S qyE zIA~jSH)) (Q (S (qyF~zIA) jSH))))) (L (O jSs (O (Q qyG) (Q (S (S (D 2) jSK) jSL)))))))))) (B 36 (B 30 (B 27 (B 25 (L (O (Q (qyH~jSL)) (Q (S (S (qyI~C 8 14) jS6) jSH)))) (B 26 (L (Q (qw0~quq))) (L (Q (S qw1 quq))))) (B 28 (L (Q (S qyJ zIA~qu1))) (B 29 (L (Q (S (qyK~zIA) jSM))) (L (Q (S qyL jSL~jSS)))))) (B 33 (B 31 (L qwM) (B 32 (L (O qyM qyN)) (L (Q (S (S (K 2) jSJ) jSK~jSt))))) (B 34 qw2 (B 35 (L (Q (S (S (S (S (C 27 0) v1) (C 6 2)~C 9 3~C 6 4) (C 3 5)) (C 5 6)~C 86 7~C 28 13))) (L (Q (S (K 2) jSU))))))) (B 42 (B 39 (B 37 (L (Q (S (D 10) jSK~jSt~jSU))) (B 38 (L qwN) (L (O (Q (S (S jSY (C 3 9)) jSJ~jSK~C 3 14~jSU)) (Q (S (S (S (K 4~C 3 9~jSJ) jSK) (C 3 14)) jSU)))))) (B 40 (L (O (Q (S (S jSY (C 4 9)~C 4 14) jSO)) (Q (S (K 4~C 4 9) (C 4 14)~jSO)))) (B 41 (L (O (Q (S (S jSF (C 3 9)) jSJ~jSK~C 3 14~jSU)) (Q (S (S (S (C 3 9~jSJ) jSK) (C 3 14)) jSU)))) (L (Q (S (S (C 2 0) v2~v3~v4) v6~C 7 7~v9~jSt)))))) (B 45 (B 43 (L (Q (S (S (S (S (C 253 0) (C 254 2)~C 260 3) (C 180 4)~C 234 5~C 180 6~C 660 7) (C 240 8)~C 50 9) (C 100 11)~C 100 13))) (B 44 (L (Q (S (S (C 2 0) v2~v3) v4~v5~C 6 7~jSt))) (L (O qw3 (O quN (O (Q (S qBl (K 2))) (Q (S (K 0) qBl)))))))) (B 46 (L (O qw3 (O quN (O (Q (S (S qve (K 0)) (K 2))) (Q (S (K 0) (S qve (K 0)))))))) (B 47 (L (O zJ2 (O (Q (D 14)) qw4))) (L (O (Q (N jSP~K 2)) (Q (S jSP (K 4))))))))))) (B 72 (B 60 (B 54 (B 51 (B 49 (L (O qur qwP)) (B 50 (L (O (Q (D 17~C 3 7~v3)) (O (Q (S (D 17~C 4 16~zIx) jSC)) (Q (D 17~zIG~v3~jST~v7))))) (L (O (Q (D 22)) (Q (S jSU (K 2))))))) (B 52 (L qwQ) (B 53 (L qw6) qyO))) (B 57 (B 55 (L (O (Q (D 19~K 0)) (Q qwS))) (B 56 (L (O (Q qwT) (O qur (O quN (Q (S qvc (K 1))))))) (L (O qyP qwU)))) (B 58 (L (O (Q (S (K 0) qBm)) (Q (S qBm (K 4))))) (B 59 (L (O (Q (S jSF jSO)) (Q (S jSO (K 0))))) (L qw7))))) (B 66 (B 63 (B 61 (L qwV) (B 62 qvv (L (Q (C 1 0~C 1 3~C 1 4~C 1 6~C 1 7~C 1 13))))) (B 64 (L (Q (S (C 1 0) (C 1 2)~C 1 4~jSd~C 1 7))) (B 65 (L (Q (S (C 1 0~C 1 4~jSd~C 3 7) (C 2 8)~C 1 13))) (L (Q (S (S (S (C 14 0) (C 9 1)~C 12 2~C 10 3~C 8 4) (C 11 5)~C 24 6~C 24 7) (C 12 8)~C 12 11~C 12 13)))))) (B 69 (B 67 (L (Q (S (S (C 2 0~jSc) jS0~C 1 5~C 4 6~C 6 7) (C 4 8)~C 3 13))) (B 68 (L (Q (S (S (S (C 5 0) (C 3 1)~C 6 2~C 3 3) (C 8 4)~jSk~C 7 6~C 13 7) (C 4 8)~C 4 11~C 8 13))) quO)) (B 70 jSV (B 71 qu3 (L (Q (S qyR zIA~jSM)))))))) (B 84 (B 78 (B 75 (B 73 (L (Q (S (qyS~jSL) jSS))) (B 74 (L qwW) (L (O (Q (D 20~jSS)) (Q (D 19~jSS)))))) (B 76 (L qwY) (B 77 qyT (L (O (Q qw8) (Q (S (S (S (zIG~jST) v5) zIA) v1))))))) (B 81 (B 79 qwZ (B 80 qw9 (L (O qur (O (Q (D 3)) (O qyQ (O (Q (v0~K 1)) (Q jSJ)))))))) (B 82 (L (T (S (S (C 60 0~C 21 2~C 23 3) (C 52 4)~C 54 5~C 39 6~C 749 7) (C 594 8)~C 118 13) (K 0))) (B 83 (L (O (Q (S (K 0) (S jSP jSU))) (Q (S (S jSP jSU) (K 4))))) (L qx0))))) (B 90 (B 87 (B 85 (L (O (Q (S jSA (v0~jSt))) (Q (S (v0~jSt) (K 0))))) (B 86 (L qBn) (L (O (Q (S jSA (jSJ~jSt))) (Q (S (jSJ~jSt) (K 0))))))) (B 88 (L (O (Q (S jSA (S jSK jSQ))) (Q (S (S jSK jSQ) (K 0))))) (B 89 (L qx2) (L (O (Q (S (K 0) (S jSL v9))) (Q (S (S jSL v9) (K 4)))))))) (B 93 (B 91 (L qx3) (B 92 (L (O (Q (S (K 0) qtu)) (Q (S qtu (K 4))))) (L (O (Q (S (K 0) qx4)) (Q (S qx4 (K 1))))))) (B 94 (L (O (Q (S jSA qx4)) (Q (S qx4 (K 0))))) (B 95 (L qBo) (L (O (Q (S jSA (v0~jSQ))) (Q (S (v0~jSQ) (K 0)))))))))))
+abbrev jNB:=B 52 (B 26 (B 13 (B 6 (B 3 (B 1 jSV (B 2 (L (Q (D 7~jSL))) zJ3)) (B 4 quJ (B 5 qwH (L (Q (D 11~jSL)))))) (B 9 (B 7 qvb (B 8 qvv qu3)) (B 11 (B 10 jSW (L (Q (S qyU jSC)))) (B 12 (L (Q qx5)) qvU)))) (B 19 (B 16 (B 14 qvd (B 15 qvV qwa)) (B 17 jSh (B 18 qvW quL))) (B 22 (B 20 (L (O (Q qw8) (Q (S (S (D 1) v5~jST) jSt~jS6)))) (B 21 (L (Q (qvZ~jSC))) (L (Q (qw0~qu4))))) (B 24 (B 23 (L (Q (S qw1 qu4))) (L qBp)) (B 25 (L qBr) qx6))))) (B 39 (B 32 (B 29 (B 27 qx7 (B 28 (L (Q (qBs~C 3 11))) (L (O (Q (S v9 jSQ)) (Q (S jSF v9~jSQ)))))) (B 30 (L (Q (S (S (S (S (C 10 0) (C 6 1)~C 3 3~zJ1) (C 6 5)) (C 11 6)~C 49 7) (C 21 8)~jSl~C 9 11))) (B 31 (L (O (Q (D 14)) (O (Q qwb) (Q (S jSQ (K 1)))))) (L (Q (S (S (D 3) jSl) jSG~v5~jSt~jSK)))))) (B 35 (B 33 (L (Q (S (S (S (v3~jSJ~jSM) v5) jSQ) v9))) (B 34 (L (Q qwG)) (L (O (Q (S v25 jSO~jSY)) (Q (S (S jSO v25) (K 0))))))) (B 37 (B 36 (L (O (Q (S jSY qBt)) (Q (S qBt (K 0))))) (L (O (Q (S jSY qBu)) (Q (S qBu (K 0)))))) (B 38 (L (Q (S (K 4) jSa))) (L (Q (S (K 4) v24))))))) (B 45 (B 42 (B 40 (L (Q (S (K 4) v25))) (B 41 (L (O (Q (D 24)) (Q (S v24 (K 4))))) (L (Q (qx8~jSa))))) (B 43 (L qBv) (B 44 (L (Q qBw)) (L (O (Q (S (K 0) (qtu~zIx))) (Q (S (qtu~zIx) (K 4)))))))) (B 48 (B 46 (L (O (Q (S (K 0) qBx)) (Q (S qBx (K 8))))) (B 47 (L qBy) (L (Q (qvX~jSH))))) (B 50 (B 49 (L (Q (qvY~C 3 15))) (L qBz)) (B 51 (L (O jSs (O (Q qyG) (Q (S (S (D 2) jSK) jSQ))))) (L qBA))))))) (B 78 (B 65 (B 58 (B 55 (B 53 (L qBB) (B 54 (L qBC) (L (O qvf (Q (D 18)))))) (B 56 (L qBD) (B 57 qw2 (L qBG)))) (B 61 (B 59 (L qBI) (B 60 (L qx9) (L (O qur qwP)))) (B 63 (B 62 (L qBK) (L qw6)) (B 64 qyO (L (O (Q qwT) (O qur (O zJ2 (Q (S qx5 (K 1))))))))))) (B 71 (B 68 (B 66 (L qw7) (B 67 quO qu3)) (B 69 qx6 (B 70 qx7 (L qBL)))) (B 74 (B 72 (L qBM) (B 73 (L qBN) qyT)) (B 76 (B 75 (L qBP) (L (O (Q qyV) qBQ))) (B 77 (L (Q (S (S (S (S (C 2 0) (C 2 1)~C 1 2) (C 1 3)~C 1 4) (C 1 6)~C 8 7~C 2 9) (C 1 10)~C 1 22))) (L (Q qBR))))))) (B 91 (B 84 (B 81 (B 79 (L (Q (qBS~C 24 11))) (B 80 (L (Q qBT)) qu5)) (B 82 quQ (B 83 (L (Q v25)) (L (Q (S (K 4) v25)))))) (B 87 (B 85 (L (Q (qx8~jSa))) (B 86 (L qBv) (L (Q qBw)))) (B 89 (B 88 (L (T (S (S (S (C 118 0) (C 74 1)~C 20 3) (C 54 5)~C 1392 7) (C 1180 8)~C 1888 9~C 1888 11~C 19 22) (K 0))) (L qBU)) (B 90 (L qBV) (L qxa))))) (B 98 (B 94 (B 92 (L qBW) (B 93 (L qBX) zJ4)) (B 96 (B 95 (L (O (Q (S (K 4) quR)) (Q (S quR (K 8))))) (L (O (Q (S jSI (S (S v1 v5) v0))) (Q (S (S (S v1 v5) v0) (K 0)))))) (B 97 (L (O (Q (S jSI (S jSg quP))) (Q (S (S jSg quP) (K 0))))) (L qBY)))) (B 101 (B 99 (L (O (Q (S jSY qBZ)) (Q (S qBZ (K 0))))) (B 100 (L qCa) (L (O (Q (S jSI (S v0 jSN))) (Q (S (S v0 jSN) (K 0))))))) (B 103 (B 102 (L qCc) (L (O (Q (S jSF (S jSP jSM))) (Q (S (S jSP jSM) (K 0)))))) (B 104 (L qCd) (L qCe)))))))
+abbrev jNC:=B 57 (B 28 (B 14 (B 7 (B 3 (B 1 quJ (B 2 qvb qvv)) (B 5 (B 4 qu3 jSW) (B 6 (L (Q (S qyU jSC))) (L (Q qx5))))) (B 10 (B 8 qvd (B 9 qvV (L (O (Q (D 13)) (Q (D 9)))))) (B 12 (B 11 (L (O jSs qCf)) quL) (B 13 (L (Q (qvZ~jSC))) (L (Q (qw0~qu4))))))) (B 21 (B 17 (B 15 (L (Q (S qw1 qu4))) (B 16 (L qBp) qx6)) (B 19 (B 18 qx7 qw2) (B 20 (L (Q (qBs~C 3 11))) (L (O (Q (S (jSF~v0~jSd) jSN)) (Q (S (D 0) jSd~jSN))))))) (B 24 (B 22 (L (O (Q (S (K 0) jSQ~v9)) (Q (S qus (K 8))))) (B 23 qvu (L (Q (D 7~jSL))))) (B 26 (B 25 zJ3 qvU) (B 27 qwa jSh))))) (B 42 (B 35 (B 31 (B 29 qvW (B 30 (L qBy) (L (Q (qvX~jSH))))) (B 33 (B 32 (L (Q (qvY~C 3 15))) (L qBz)) (B 34 (L qBA) (L qBB)))) (B 38 (B 36 (L qBC) (B 37 (L (O qvf (Q (D 18)))) (L qBD))) (B 40 (B 39 (L qwN) (L qBG)) (B 41 (L qBI) (L (O (Q (D 14)) (O (Q (D 13)) qw4))))))) (B 49 (B 45 (B 43 (L qBK) (B 44 (L qwQ) (L qw6))) (B 47 (B 46 qyO (L qw7)) (B 48 quO jSV))) (B 53 (B 51 (B 50 qu3 (L qBr)) (B 52 qx6 qx7)) (B 55 (B 54 (L qBL) (L qBM)) (B 56 (L qBN) (L (O (Q qw8) (Q (S (S (S (jS6~jST) v5) jSt) v1)))))))))) (B 85 (B 71 (B 64 (B 60 (B 58 (L qBP) (B 59 (L (Q (S jSL v11))) (L (O (Q qyV) qBQ)))) (B 62 (B 61 (L (Q (S (S (S (C 7 0) (C 9 2)~jSc~C 3 4) jSd~C 24 7) (C 8 8)~C 1 10~C 2 11))) (L (Q qBR))) (B 63 (L (Q (qBS~C 24 11))) (L (Q qBT))))) (B 67 (B 65 (L (T (S (S (S (C 9 0) (C 12 2)~jSc) (C 12 4)~C 8 5) (C 12 6)~C 40 7~C 144 11) (K 0))) (B 66 (L (O (Q (S jSA quS)) (Q (S quS (K 0))))) (L qBn))) (B 69 (B 68 (L qBU) (L (O (Q (S jSA (S v2 v0))) (Q (S (S v2 v0) (K 0)))))) (B 70 (L (O (Q (S jSA qvw)) (Q (S qvw (K 0))))) (L qCd))))) (B 78 (B 74 (B 72 (L qBV) (B 73 (L qBW) (L (O (Q (S jSF (S qus jSM))) (Q (S (S qus jSM) (K 0))))))) (B 76 (B 75 (L qx2) (L qCg)) (B 77 (L (O (Q (S jSA qxd)) (Q (S qxd (K 0))))) (L (O (Q (S jSA qCh)) (Q (S qCh (K 0)))))))) (B 81 (B 79 (L qCa) (B 80 (L (O (Q (S jSA qxe)) (Q (S qxe (K 0))))) (L qBY))) (B 83 (B 82 (L (O (Q (S jSA (S v4 jSM))) (Q (S (S v4 jSM) (K 0))))) (L (O (Q (S (K 0) qxc)) (Q (S qxc (K 4)))))) (B 84 (L qBX) (L (O qyP qwU))))))) (B 99 (B 92 (B 88 (B 86 (L (O (Q (S (K 0) quR)) (Q (S quR (K 4))))) (B 87 (L (O (Q (S jSY qus)) (Q (S qus (K 0))))) (L (O (Q (S (K 0) qxf)) (Q (S qxf (K 4))))))) (B 90 (B 89 (L (O (Q (S jSF quR)) (Q (S quR (K 0))))) qyW) (B 91 (L (O (Q qxh) qyX)) (L (O (Q (S jSF (S jSN quP))) (Q (S (S jSN quP) (K 0)))))))) (B 95 (B 93 (L (O (Q (S jSY (S qtu zJ1))) (Q (S (S qtu zJ1) jSF)))) (B 94 (L (O (Q (S (K 0) qvw)) (Q (S qvw (K 1))))) (L qCc))) (B 97 (B 96 (L (O (Q (S (K 0) (S (C 2 0) (C 3 17)))) (Q (S (S (C 2 0) (C 3 17)) (K 4))))) (L (O (Q (S jSI (S jSk (C 3 0)))) (Q (S (S jSk (C 3 0)) (K 0)))))) (B 98 (L (O (Q (S jSF qCi)) (Q (S qCi (K 0))))) (L (O (Q (S (K 0) (S jS0 (C 2 20)))) (Q (S (S jS0 (C 2 20)) (K 2))))))))) (B 106 (B 102 (B 100 (L (O (Q (S jSA (v0~jSr))) (Q (S (v0~jSr) (K 0))))) (B 101 (L (O (Q (S jSF qCj)) (Q (S qCj (K 0))))) (L (O (Q (S jSA qtv)) (Q (S qtv (K 0))))))) (B 104 (B 103 (L (O (Q (S jSF qxf)) (Q (S qxf (K 0))))) (L (O (Q (S jSF qtu)) (Q (S qtu (K 0)))))) (B 105 (L (O (Q (S jSF (M 2 qxg~qu4))) (Q (S (M 2 qxg~qu4) (K 0))))) (L (O (Q (S jSA (S v0 jSc))) (Q (S (S v0 jSc) (K 0)))))))) (B 110 (B 108 (B 107 (L (O (Q (S jSY (jSP~quq))) (Q (S (jSP~quq) (K 0))))) (L (O (Q (S jSA (S (C 2 0) (C 3 3)))) (Q (S (S (C 2 0) (C 3 3)) (K 0)))))) (B 109 (L (O (Q (S jSI qvx)) (Q (S qvx (K 0))))) (L qCe))) (B 112 (B 111 (L qCk) (L (O (Q (S jSI qvw)) (Q (S qvw jSA))))) (B 113 (L (O (Q (S (K 8) quR)) (Q (S quR (K 12))))) (L (O (Q (S jSF (qxd~jSd))) (Q (S (qxd~jSd) (K 0)))))))))))
+abbrev jND:=B 80 (B 40 (B 20 (B 10 (B 5 (B 2 (B 1 qvu (L (Q (D 7~jSH)))) (B 3 jS7 (B 4 quJ qwH))) (B 7 (B 6 (L (Q v3)) qvb) (B 8 qvv (B 9 qu3 jS8)))) (B 15 (B 12 (B 11 (L (Q (S qxi jSN))) (L (Q qxj))) (B 13 qvU (B 14 qvd qvV))) (B 17 (B 16 jSW qtt) (B 18 jSh (B 19 qvW (L (O jSs qCf))))))) (B 30 (B 25 (B 22 (B 21 quL (L (O (Q qw8) (Q (S (S (D 1) v5~jST) jS6~qu4))))) (B 23 (L (Q (qvY~C 3 17))) (B 24 (L (Q (qvZ~jSN))) (L qCl)))) (B 27 (B 26 (L (Q (qw0~qu1))) (L (Q (S qw1 qu1)))) (B 28 (L qCm) (B 29 (L qCn) (L (Q qyY)))))) (B 35 (B 32 (B 31 (L qCo) (L qCp)) (B 33 qxk (B 34 (L (O qwX (Q jSG))) (L qCq)))) (B 37 (B 36 (L (Q qCr)) qw2) (B 38 (L qCs) (B 39 (L (Q (S (S (S (S (S (C 10 0) (C 7 1)) v2~C 4 3~C 9 4) (C 7 5)) jSd~C 39 7) (C 6 8)~C 10 9~C 5 13))) (L (Q qCt)))))))) (B 60 (B 50 (B 45 (B 42 (B 41 (L (Q (S (S (S (C 11 0) (C 16 2)~C 4 3~C 8 4) jSd~C 40 7) (C 4 8)~C 8 9~C 4 13))) (L (Q qCu))) (B 43 qu5 (B 44 qxl (L (Q qCv))))) (B 47 (B 46 quQ (L qyZ)) (B 48 (L (Q jSX)) (B 49 qxm (L (O (Q (S v9 jSC)) (Q (S jSI v9~jSC)))))))) (B 55 (B 52 (B 51 (L qwN) (L (O jSs (Q (jSA~v2))))) (B 53 (L qCw) (B 54 (L (O (Q (D 4)) (Q (jSA~v4)))) (L (O (Q (S (S jSF v0) jSd)) (Q (v0~jSd))))))) (B 57 (B 56 (L (O (Q qCx) qCy)) (L qCz)) (B 58 (L (O qCA (Q qCB))) (B 59 (L (O (Q (S (K 2) v4)) (Q (zJ6~v4)))) (L qCC)))))) (B 70 (B 65 (B 62 (B 61 (L (O (Q (S (S (S jSF jSJ~jSK) jSS~v24) jSX)) (Q (S (jSP~jSS) v24~jSX)))) (L (O (Q qCD) (Q qCE)))) (B 63 (L (O qz0 (Q (zII~v4)))) (B 64 (L (O (Q (S (K 8) v0~jSd)) (Q (S (quV~v0) jSd)))) (L (O (Q (S (K 4) v0~jSc)) (Q (S (jSY~v0) jSc))))))) (B 67 (B 66 (L (O (Q (S (S (S (S (C (-4) 9) jSJ~jSK~jS3) jSS) (C 4 23)~v24) jSX)) (Q (S (S (S (jSF~C 4 9~jSJ) jSK) jS3~jSS~C 4 23) v24~jSX)))) (L qCG)) (B 68 (L (O (Q (D 2~K 1)) (Q (S v2 (K 2))))) (B 69 (L (O (Q (N jSP~K 4)) qyX)) (L (O (Q (N (qxo~C (-2) 19)~jSF)) (Q (S (qxo~C (-2) 19) (K 0))))))))) (B 75 (B 72 (B 71 (L (O (Q (N (qxo~C (-2) 22)~jSF)) (Q (S (qxo~C (-2) 22) (K 0))))) (L (O quN (O (Q qwb) (Q (S jSC (K 1))))))) (B 73 (L (O (Q (N qCH~jSF)) (Q (S qCH (K 0))))) (B 74 (L (O (Q (N qCI~jSF)) (Q (S qCI (K 0))))) (L (O (Q (N qxp~jSF)) (Q (S qxp (K 0)))))))) (B 77 (B 76 (L (O (Q (N qxp~K 0)) (Q (S qxp (K 4))))) (L (Q qwG))) (B 78 (L qx9) (B 79 (L (O (Q qwT) (O qur (O qvf (Q (S qxj (K 1))))))) (L (O (Q (S (V 31) jSU~K 4)) (Q (S (S jSU (V 31)) (K 8)))))))))))) (B 120 (B 100 (B 90 (B 85 (B 82 (B 81 (L (O (Q (S (K 0) qCJ)) (Q (S qCJ (K 4))))) (L (Q (S (K 2) v29)))) (B 83 (L (Q (S (K 2) v30))) (B 84 (L (Q (S (K 2) (V 31)))) (L (O (Q (D 31)) (Q (S (V 31) (K 2)))))))) (B 87 (B 86 (L (Q v29)) (L (Q v30))) (B 88 (L (Q (V 31))) (B 89 (L qw7) (L (O (Q (S (K 1) v3)) (O (Q (S v3 (K 3))) (Q (D 6))))))))) (B 95 (B 92 (B 91 (L (O (Q (S qxi (C 3 17))) (P (Q (S (S (S (S (v5~jS6) jSN) v7) v3) jSl)) (Q (S (D 5) jS6~jSN~v7~v3~jSl))))) (L qCK)) (B 93 (L (Q (qvX~jSO))) (B 94 qCL (L qCM)))) (B 97 (B 96 (L qCN) qCO) (B 98 (L qCQ) (B 99 (L qwQ) (L qw6)))))) (B 110 (B 105 (B 102 (B 101 (L (O zJ2 (Q (D 9)))) quO) (B 103 jSV (B 104 qu3 (L (Q qyY))))) (B 107 (B 106 qxk (L (O qyN (Q jSM)))) (B 108 (L qCR) (B 109 (L (Q (S jSH v11))) (L (O zJ2 (Q (S (S (v3~jS0~jS3) v7~jSH) jSN)))))))) (B 115 (B 112 (B 111 (L (O (Q qz2) qCS)) (L (Q (qxq~jSa)))) (B 113 qu5 (B 114 qxl quQ))) (B 117 (B 116 (L qyZ) (L (Q v25))) (B 118 (L (Q (S (K 2) v25))) (B 119 (L (Q jSX)) qxm)))))) (B 140 (B 130 (B 125 (B 122 (B 121 (L (T (S (S (S (S (C 23 0) (C 17 1)~C 21 3~C 90 4) (C 51 5)) (C 7 6)~C 138 7) (C 72 8)~C 161 9~C 10 13) (K 0))) (L (O (Q (S jSI (S v0 (C 2 22)))) (Q (S (S v0 (C 2 22)) (K 0)))))) (B 123 (L (O (Q (S jSI qxr)) (Q (S qxr (K 0))))) (B 124 (L (O (Q (S jSF (S qxs jS3))) (Q (S (S qxs jS3) (K 0))))) (L (O (Q (S (K 0) qu6)) (Q (S qu6 (K 4)))))))) (B 127 (B 126 (L (O (Q (S jSI qxt)) (Q (S qxt (K 0))))) (L (O (Q (S (K 0) qxu)) (Q (S qxu (K 4)))))) (B 128 (L (O (Q (S (K 0) quW)) (Q (S quW (K 4))))) (B 129 (L qxv) (L (O (Q (S jSI (S v0 jS3))) (Q (S (S v0 jS3) (K 0))))))))) (B 135 (B 132 (B 131 (L (O (Q (S jSF qu6)) (Q (S qu6 (K 0))))) (L qxw)) (B 133 (L (O (Q (S jSF qxt)) (Q (S qxt jSI)))) (B 134 (L (O (Q (S jSF qxx)) (Q (S qxx (K 0))))) (L (O (Q (S jSF (S jS3 jSG~jSX))) (Q (S (S jS3 jSG~jSX) (K 0)))))))) (B 137 (B 136 (L (O (Q (S (K 4) qxu)) (Q (S qxu (K 8))))) (L (O (Q qxy) (Q (S jSX (K 2)))))) (B 138 (L (O (Q (S jSF qxr)) (Q (S qxr jSI)))) (B 139 qz4 (L (O (Q (S (K 4) quW)) (Q (S quW (K 8)))))))))) (B 150 (B 145 (B 142 (B 141 (L (O (Q (S (K 0) qxx)) (Q (S qxx (K 4))))) (L (O (Q (S (K 2) (S v0 (C 4 13)))) (Q (S (S v0 (C 4 13)) (K 4)))))) (B 143 (L (O (Q (S (K 8) quW)) (Q (S quW (K 12))))) (B 144 (L qCT) (L (O (Q (S jSI (S (C 2 22) v0))) (Q (S (S (C 2 22) v0) (K 0)))))))) (B 147 (B 146 (L (O (Q (S jSF quW)) (Q (S quW (K 0))))) (L (O (Q (S (K 0) (S quP (M 3 qtu)))) (Q (S (S quP (M 3 qtu)) (K 4)))))) (B 148 (L qx3) (B 149 (L (O (Q (S jSY qu6)) (Q (S qu6 jSF)))) (L qwd))))) (B 155 (B 152 (B 151 quX (L (O (Q (S (K 0) (M 2 (S v0 jSG)))) (Q (S (M 2 (S v0 jSG)) (K 4)))))) (B 153 zIf (B 154 (L qCU) (L (O (Q (S jSZ qCV)) (Q (S qCV (K 20)))))))) (B 157 (B 156 (L (O (Q (S (K 4) qu6)) (Q (S qu6 (K 8))))) (L (O (Q (S (K 8) qwc)) (Q (S qwc (K 12)))))) (B 158 (L qCW) (B 159 (L (O (Q (S (K 8) qu6)) (Q (S qu6 (K 12))))) (L qx2))))))))
+abbrev jNE:=B 70 (B 35 (B 17 (B 8 (B 4 qCX (B 6 qz7 (B 7 qts qyD))) (B 12 (B 10 (B 9 (L (Q qvc)) (L (Q qxz))) (B 11 (L (Q (S (C 2 28) jSH))) (L (Q (S (jSH~K 1) (C 2 28)))))) (B 14 (B 13 (L (Q qwO)) qvd) (B 15 (L qz8) (B 16 (L qz9) (L qza)))))) (B 26 (B 21 (B 19 (B 18 quK qtt) (B 20 quL qwK)) (B 23 (B 22 (L (Q qzb)) (L qzc)) (B 24 (L qCZ) (B 25 qw9 (L qzd))))) (B 30 (B 28 (B 27 qze qwL) (B 29 qzf (L qzg))) (B 32 (B 31 qzh qzi) (B 33 quQ (B 34 qu5 (L qzj))))))) (B 52 (B 43 (B 39 (B 37 (B 36 (L qzk) (L qzl)) (B 38 qzm quJ)) (B 41 (B 40 (L (Q qzn)) qwZ) (B 42 (L qzo) (L qzp)))) (B 47 (B 45 (B 44 (L qzq) (L qzr)) (B 46 (L qwM) (L qzs))) (B 49 (B 48 (L qwW) (L qwY)) (B 50 qzt (B 51 (L qzu) qzw))))) (B 61 (B 56 (B 54 (B 53 qzx jSh) (B 55 (L qwV) (L qzy))) (B 58 (B 57 (L (Q qzz)) jSV) (B 59 quO (B 60 (L (Q qwe)) (L (Q qut)))))) (B 65 (B 63 (B 62 (L qzA) (L qzB)) (B 64 (L (Q (S (K 8) v27))) (L (Q v27)))) (B 67 (B 66 (L qDe) (L (Q qzC))) (B 68 (L (Q qzD)) (B 69 (L (Q (S (S (S (S (S (S (C 15 0) (C 8 1)) (C 11 2)~v3~C 13 4) v5) v6~C 66 7) (C 21 8)~C 11 25) (C 6 10)~C 38 11~C 2 12~C 7 29~jSX))) (L (Q qzE))))))))) (B 105 (B 87 (B 78 (B 74 (B 72 (B 71 (L qzF) (L (Q v30))) (B 73 (L qzG) (L qzH))) (B 76 (B 75 (L (O (Q (v29~jSO~K 1)) (Q qDf))) (L (Q (S jSA (S (S (S (S (C 98 0) (C 35 1)) (C 113 2)~C 45 3~C 56 4~C 25 5) (C 45 6)~C 392 7~C 106 25) (C 59 10)~C 42 11~C 28 12~C 60 29~C 9 26))))) (B 77 (L (O (Q (S (K 0) v27)) (Q (S v27 (K 8))))) (L (O (Q qxh) qyX))))) (B 82 (B 80 (B 79 (L qzJ) (L qxv)) (B 81 (L qxB) (L (O (Q qxy) (Q (S jSX jSZ)))))) (B 84 (B 83 qzK qzL) (B 85 (L (O (Q (S jSI zIJ)) (Q (S zIJ (K 0))))) (B 86 (L (O (Q (S jSA jSM)) (Q (S jSM (K 0))))) qtM))))) (B 96 (B 91 (B 89 (B 88 (L qCk) (L qDg)) (B 90 (L qwd) (L qDh))) (B 93 (B 92 (L qx3) zIK) (B 94 jSf (B 95 (L qDi) (L qvA))))) (B 100 (B 98 (B 97 (L (O (Q (S (K 0) jSN)) (Q (S jSN (K 1))))) zIh) (B 99 (L qDj) (L qDk))) (B 102 (B 101 (L qzN) (L (O (Q (S jSA v0)) (Q (S v0 (K 0)))))) (B 103 (L qDl) (B 104 (L (O (Q (S (K 0) qxC)) (Q (S qxC (K 1))))) qzO)))))) (B 122 (B 113 (B 109 (B 107 (B 106 (L (O (Q (S (K 0) (C 2 12~zIG))) (Q (S (C 2 12~zIG) (K 1))))) (L (O (Q (S (K 0) (jSH~jSK))) (Q (S (jSH~jSK) (K 1)))))) (B 108 (L (O (Q (S jSY jSP)) qzM)) jSi)) (B 111 (B 110 (L (O (Q (S quu jSX)) (Q (S jSX (K 0))))) (L qzP)) (B 112 qzQ (L qDm)))) (B 117 (B 115 (B 114 (L qDn) (L qDo)) (B 116 qzR (L (O (Q (S (K 2) qut)) (Q (S qut (K 4))))))) (B 119 (B 118 (L qxa) jSm) (B 120 (L (O (Q (S jSF qtv)) (Q (S qtv jSI)))) (B 121 (L (O (Q (S zJ6 qvB)) (Q (S qvB jSI)))) (L (O (Q (S zII qtv)) (Q (S qtv jSF))))))))) (B 131 (B 126 (B 124 (B 123 (L qDp) (L (O (Q (S jSI jSJ)) (Q (S jSJ jSA))))) (B 125 (L qxw) qzS)) (B 128 (B 127 (L qx0) (L qDq)) (B 129 (L (O (Q (S (K 1) qvz)) (Q (S qvz (K 2))))) (B 130 (L (O (Q (S (K 1) qxC)) (Q (S qxC (K 2))))) (L (O qw3 (O quN (O (Q (S (K 2) qve)) (Q (S qve (K 4))))))))))) (B 135 (B 133 (B 132 (L qxE) (L (O (Q (S (K 0) qxz)) (Q (S qxz (K 2)))))) (B 134 (L (O (Q (S jSI (jSg~jSl))) (Q (S (jSg~jSl) jSA)))) qzT)) (B 137 (B 136 (L (O (Q (S jSA qvz)) (Q (S qvz (K 0))))) (L (O (Q (S (K 2) zIJ)) (Q (S zIJ (K 4)))))) (B 138 (L (O (Q (S (K 4) zIJ)) (Q (S zIJ (K 6))))) (B 139 (L (O (Q (S (K 4) jSg)) (Q (S jSg (K 6))))) (L qDr))))))))
+abbrev jNF:=B 73 (B 36 (B 18 (B 9 (B 4 qCX (B 6 qz7 qDs)) (B 13 qDt (B 15 (B 14 (L qz8) (L qz9)) (B 16 (L qza) (B 17 quK qtt))))) (B 27 (B 22 (B 20 (B 19 quL qwK) (B 21 (L (Q qzb)) (L qzc))) (B 24 (B 23 qw9 (L qzd)) (B 25 qze (B 26 qwL qzf)))) (B 31 (B 29 (B 28 (L qzg) qzh) (B 30 qzi quQ)) (B 33 (B 32 qu5 (L qzj)) (B 34 (L qzk) (B 35 (L qzl) qzm)))))) (B 54 (B 45 (B 40 (B 38 (B 37 quJ (L (Q qzn))) (B 39 qwZ (L qzo))) (B 42 (B 41 (L qzp) (L qzq)) (B 43 (L qzr) (B 44 (L qwM) (L qzs))))) (B 49 (B 47 (B 46 (L qwW) (L qwY)) (B 48 qzt (L qzu))) (B 51 (B 50 qzw qzx) (B 52 jSh (B 53 (L qwV) (L qzy)))))) (B 63 (B 58 (B 56 (B 55 (L (Q qzz)) jSV) (B 57 quO (L (O qur (O (Q (jSA~v3)) (Q qDu)))))) (B 60 (B 59 (L (O qur (O quN (Q qDu)))) (L (Q qwe))) (B 61 (L (Q qut)) (B 62 (L qzA) (L qzB))))) (B 68 (B 65 (B 64 (L (Q (S jSZ v27))) (L qDe)) (B 66 (L (Q qzC)) (B 67 (L (Q qzD)) (L (O qur (O (Q (D 3)) (O qyQ (O (Q (v0~K 1)) (O (Q (S (D 0) (K 3))) (Q jSJ)))))))))) (B 70 (B 69 (L (Q qDv)) (L (Q qzE))) (B 71 (L qzF) (B 72 (L (Q v30)) (L qzG)))))))) (B 109 (B 91 (B 82 (B 77 (B 75 (B 74 (L qzH) (L (Q (S jSA (S (S (S (S (S (S (C 104 0) (C 25 1)) (C 89 2)~C 25 3~C 49 4) (C 19 5)) (C 25 6)~C 351 7) (C 32 8)~C 11 25) jSr~C 8 12~C 6 29~C 4 26))))) (B 76 (L (O (Q (S (K 0) v27)) (Q (S v27 jSZ)))) (L (O (Q (N jSg)) (Q (S jSg (K 2))))))) (B 79 (B 78 (L qzJ) zIK) (B 80 (L (O qz3 qzv)) (B 81 (L qxv) (L (O (Q qxh) (Q (S jSP jSZ)))))))) (B 86 (B 84 (B 83 (L qvA) jSm) (B 85 qzK (L qxw))) (B 88 (B 87 (L qx0) qzO) (B 89 (L (O (Q (S (K 0) v29)) (Q (S v29 (K 1))))) (B 90 (L qDk) qzR))))) (B 100 (B 95 (B 93 (B 92 zIh qzQ) (B 94 (L (O (Q (S (K 0) qut)) (Q (S qut (K 2))))) (L qDq))) (B 97 (B 96 (L qDl) (L qDw)) (B 98 (L qzP) (B 99 (L qDh) (L qwd))))) (B 104 (B 102 (B 101 qzL (L qDg)) (B 103 (L (O (Q (S (N (K 32)) jSX)) (Q (S jSX (K 0))))) (L qDx))) (B 106 (B 105 (L (O (Q (S (K 4) jSa)) (Q (S jSa (K 6))))) (L (O (Q qxy) (Q (S jSX (K 1)))))) (B 107 (L (O (Q (S jSI zIM)) (Q (S zIM jSA)))) (B 108 (L (O (Q (S quv qtv)) (Q (S qtv jSY)))) (L (O qw3 (O quN (O (Q (S (K 20) qve)) (Q (S qve (K 22))))))))))))) (B 127 (B 118 (B 113 (B 111 (B 110 (L (O (Q (S (K 20) zIJ)) (Q (S zIJ (K 22))))) (L (O (Q (S (K 22) zIJ)) (Q (S zIJ (K 24)))))) (B 112 (L qDo) (L (O (Q qxy) (Q (S jSX (K 32))))))) (B 115 (B 114 (L (O (Q (S (K 14) jSa)) (Q (S jSa jSZ)))) (L (O (Q (S (K 32) jSX)) (Q (S jSX (K 64)))))) (B 116 (L qDm) (B 117 (L qDn) (L (O (Q (S (K 2) qxG)) (Q (S qxG (K 3))))))))) (B 122 (B 120 (B 119 (L (O (Q (S quV qtv)) (Q (S qtv quv)))) (L (O (Q (S (K 6) v4)) (Q (S v4 (K 7)))))) (B 121 qzS (L (O (Q (S (K 1) v4)) qwR)))) (B 124 (B 123 qzT (L (O (Q (S (N (K 5)) qvB)) (Q (S qvB jSF))))) (B 125 (L qDy) (B 126 (L qDz) (L (O (Q (S (K 2) v4)) (Q (S v4 (K 3)))))))))) (B 136 (B 131 (B 129 (B 128 (L qxE) qz4) (B 130 qzU (L (O (Q (S (K 4) v4)) (Q (S v4 (K 5))))))) (B 133 (B 132 (L qvC) (L (O qz0 (Q (S v4 (K 6)))))) (B 134 (L qDA) (B 135 (L (O (Q (S jSF zIM)) (Q (S zIM zJ6)))) (L (O (Q (S (K 3) qxG)) (Q (S qxG (K 4))))))))) (B 141 (B 138 (B 137 (L (O (Q (S (K 3) zIM)) (Q (S zIM (K 4))))) (L qDp)) (B 139 (L (O (Q (S (K 3) quY)) (Q (S quY (K 4))))) (B 140 (L qzN) qtM))) (B 143 (B 142 (L qBo) qyW) (B 144 (L (O (Q (S jSZ zIJ)) (Q (S zIJ (K 18))))) (B 145 (L (O (Q (S (N (K 32)) jSP)) (Q (S jSP quu)))) (L qDB))))))))
+abbrev jNG:=B 55 (B 27 (B 13 (B 6 (B 3 (B 1 qvu (B 2 (L qz6) zHV)) (B 4 qvb qz7)) (B 9 qDs qDt)) (B 20 (B 16 (B 14 (L qz8) (B 15 (L qz9) (L qza))) (B 18 (B 17 quK qtt) (B 19 quL qwK))) (B 23 (B 21 (L (Q qzb)) (B 22 (L qzc) (L qCZ))) (B 25 (B 24 qw9 (L qzd)) (B 26 qze qwL))))) (B 41 (B 34 (B 30 (B 28 qzf (B 29 (L qzg) qzh)) (B 32 (B 31 qzi quQ) (B 33 qu5 (L qzj)))) (B 37 (B 35 (L qzk) (B 36 (L qzl) qzm)) (B 39 (B 38 quJ (L (Q qzn))) (B 40 qwZ (L qzo))))) (B 48 (B 44 (B 42 (L qzp) (B 43 (L qzq) (L qzr))) (B 46 (B 45 (L qwM) (L qzs)) (B 47 (L qwW) (L qwY)))) (B 51 (B 49 qzt (B 50 (L qzu) qzw)) (B 53 (B 52 qzx jSh) (B 54 (L qwV) (L qzy))))))) (B 82 (B 68 (B 61 (B 58 (B 56 (L (Q qzz)) (B 57 jSV quO)) (B 59 (L (Q qwe)) (B 60 (L (Q qut)) (L qzA)))) (B 64 (B 62 (L qzB) (B 63 (L (Q qzC)) (L (Q qzD)))) (B 66 (B 65 (L (Q qDv)) (L (Q qzE))) (B 67 (L qzF) (L qzG))))) (B 75 (B 71 (B 69 (L qzH) (B 70 (L (Q (S jSA (S (S (S (S (C 14 0) (C 5 1)) (C 19 2)~C 7 3~C 6 4~C 3 5) (C 7 6)~C 49 7~C 12 25) (C 8 10)~C 6 11~C 8 29)))) (L (O (Q (S (N (K 32)) jSP)) qzM)))) (B 73 (B 72 (L (O (Q qxh) (Q (S jSP (K 32))))) (L qzJ)) (B 74 qzL (L qxv)))) (B 78 (B 76 (L (O (Q (S (K 0) (S qwI qup))) (Q (S (S qwI qup) (K 1))))) (B 77 (L qxw) qtM)) (B 80 (B 79 (L qDw) jSi) (B 81 (L qzN) (L qxH)))))) (B 96 (B 89 (B 85 (B 83 (L (O (Q (S (K 0) qxF)) (Q (S qxF (K 1))))) (B 84 jSm qyW)) (B 87 (B 86 (L qDj) qzQ) (B 88 (L qzP) zIh))) (B 92 (B 90 quX (B 91 zIK (L (O (Q (S (N (K 22)) qtv)) (Q (S qtv qvD)))))) (B 94 (B 93 qzK (L (O (Q (S (K 32) jSP)) (Q (S jSP (K 64)))))) (B 95 (L (O (Q (S jSA v5)) (Q (S v5 (K 0))))) (L (O (Q (S (K 8) jSa)) (Q (S jSa (K 10))))))))) (B 103 (B 99 (B 97 (L qDx) (B 98 (L (O (Q (S quv jSJ)) (Q (S jSJ (N (K 9)))))) (L (O (Q (S (K 9) quY)) (Q (S quY (K 10))))))) (B 101 (B 100 qzO (L (O (Q (S (K 20) qut)) (Q (S qut (K 22)))))) (B 102 (L qxa) (L qDi)))) (B 106 (B 104 (L qx2) (B 105 qzR (L qx0))) (B 108 (B 107 qzS (L (O (Q (S (K 0) jSJ)) qw5))) (B 109 (L qwd) (L qDr)))))))
+abbrev jNH:=B 62 (B 31 (B 15 (B 7 (B 3 (B 1 qvu (B 2 jSV (L (Q (D 7~jSH))))) (B 5 (B 4 jS7 quJ) (B 6 qwH (L (Q v3))))) (B 11 (B 9 (B 8 qvb qvv) (B 10 qu3 jS8)) (B 13 (B 12 (L (Q (S qxi jSN))) (L (Q qxj))) (B 14 qvU qvd)))) (B 23 (B 19 (B 17 (B 16 qvV jSW) (B 18 jSh qvW)) (B 21 (B 20 quL (L (Q (qvY~C 3 17)))) (B 22 (L (O (Q (S qxi (C 3 17))) (P (Q (S qyE jS6~jSN)) (Q (S (qyF~jS6) jSN))))) (L (O jSs (O (Q qyG) (Q (S (S (D 2) jSK) jSC)))))))) (B 27 (B 25 (B 24 (L qCl) (L (Q (qw0~qu1)))) (B 26 (L (Q (S qw1 qu1))) (L qCm))) (B 29 (B 28 (L qCn) (L qCp)) (B 30 qxk (L (O qyN (Q jSM)))))))) (B 46 (B 38 (B 34 (B 32 (L (Q qCr)) (B 33 qw2 (L qCs))) (B 36 (B 35 (L (Q qCt)) (L (Q qCu))) (B 37 qxl (L (Q qCv))))) (B 42 (B 40 (B 39 qxm (L (Q (S (K 2) v27)))) (B 41 (L (O (Q (D 20)) (Q (jSI~jSM)))) (L qwN))) (B 44 (B 43 (L (O (Q (D 19~jSX)) (Q (S (jSF~jSG) jSX)))) (L (O (Q (S jSF v0~jSd)) (Q qtu)))) (B 45 (L qCw) (L (O (Q (D 23)) (Q (jSI~jSa)))))))) (B 54 (B 50 (B 48 (B 47 (L (O (Q qCx) qCy)) (L qCz)) (B 49 (L (O qCA (Q qCB))) (L qCC))) (B 52 (B 51 (L (O (Q (D 26)) (Q (jSI~jSX)))) (L (O (Q (S jSY jSr)) (Q (K 4~jSr))))) (B 53 (L (O (Q (S jSF jSJ~jSK~C 2 22)) (Q (S jSP (C 2 22))))) (L (O (Q qCD) (Q qCE)))))) (B 58 (B 56 (B 55 (L (O (Q (S (K 4) (C 5 10)~jSK)) (Q (S (jSY~C 5 10) jSK)))) (L (O (Q (S (S (K 8) v0) jSd)) (Q (quV~v0~jSd))))) (B 57 (L (O (Q (S (S (S (K 4) (C 4 9)~jS3) jSG) (C 4 23)~jSX)) (Q (S (S (jSY~C 4 9) jS3~jSG~C 4 23) jSX)))) (L qCG))) (B 60 (B 59 (L (O (Q qxn) (O qvf (O (Q (S qxI (K 6))) (Q (S (K 4) qxI)))))) (L (O (Q qxn) (O qvf (O (Q (S qxI (K 8))) (Q (S (K 6) qxI))))))) (B 61 qCO (L (O (Q qwb) qw4)))))))) (B 93 (B 77 (B 69 (B 65 (B 63 (L (Q qwG)) (B 64 (L (Q (S (qxq~jSU) jSG~jSX))) (L (Q (S (qxq~jSU) jSM~v27))))) (B 67 (B 66 (L qw7) (L (Q (S (S (S (S (C 2 0) (C 3 2)~jSc~C 6 4) jSk) jSd~C 13 7) (C 4 8)~C 2 9~C 3 11~jSQ)))) (B 68 qtt (L qCK)))) (B 73 (B 71 (B 70 (L (Q (qvX~jSO))) (L (Q (qvZ~jSN)))) (B 72 (L qCo) qCL)) (B 75 (B 74 (L qCM) (L qCN)) (B 76 (L qCQ) (L qwQ))))) (B 85 (B 81 (B 79 (B 78 (L qw6) (L (O zJ2 (Q (D 9))))) (B 80 quO jSV)) (B 83 (B 82 qu3 (L (Q qyY))) (B 84 qxk (L (O qwX (Q jSG)))))) (B 89 (B 87 (B 86 (L qCq) qyT) (B 88 (L (O (Q qw8) (Q (S (S (S (qu4~jST) v5) jS6) v1)))) (L qCR))) (B 91 (B 90 (L (Q (S jSH v11))) (L (O (Q qz2) qCS))) (B 92 (L (Q (S (S (S (S (C 5 0) (C 2 1)) (C 6 2)~C 4 3~C 7 4) (C 4 6)~C 21 7) (C 1 8)~C 14 9~C 6 11~C 7 13))) (L (Q (S (S (S (S (S (C 59 0) (C 42 1)) (C 15 2)~C 20 3~C 34 4) (C 17 5)) (C 5 6)~C 244 7) (C 42 8)~C 52 9~C 26 13)))))))) (B 109 (B 101 (B 97 (B 95 (B 94 (L (Q (qxq~jSa))) qu5) (B 96 qxl quQ)) (B 99 (B 98 (L qyZ) (L (Q jSX))) (B 100 qxm (L (T (S (S (C 25 0) (C 50 2)~C 23 3~C 42 4~C 4 5) (C 23 6)~C 100 7~C 74 9~C 37 13) (K 0)))))) (B 105 (B 103 (B 102 (L (O (Q (S (K 2) quS)) (Q (S quS (K 3))))) (L qDy)) (B 104 (L qCT) (L (O (Q (S (K 32) jSP)) (Q (S jSP (K 36))))))) (B 107 (B 106 qzT (L (O (Q (S jSZ qxs)) (Q (S qxs (K 20)))))) (B 108 (L (O (Q (S (K 20) qvy)) (Q (S qvy (K 24))))) (L (O (Q (S (K 28) jSP)) (Q (S jSP (K 32))))))))) (B 117 (B 113 (B 111 (B 110 (L qxa) (L qCg)) (B 112 zIf (L (O (Q (S (K 8) qvy)) (Q (S qvy (K 12))))))) (B 115 (B 114 (L (O (Q (S (K 0) v24)) (Q (S v24 (K 2))))) (L qCU)) (B 116 (L (O (Q (S (K 0) qvx)) (Q (S qvx (K 1))))) qz4))) (B 121 (B 119 (B 118 (L (O (Q (S (K 0) quS)) (Q (S quS (K 1))))) (L qwd)) (B 120 (L qx3) (L (O (Q (S (K 4) jSQ)) (Q (S jSQ (K 5))))))) (B 123 (B 122 (L qCW) (L qDB)) (B 124 (L (O (Q (S (K 24) jSP)) (Q (S jSP (K 28))))) (L (O (Q (S (N (K 7)) jSJ)) (Q (S jSJ zII))))))))))
+abbrev jNI:=B 12 (B 6 (B 3 qwf qDC) (B 9 (B 7 jSj (B 8 jSV jSb)) (B 10 jS4 (B 11 jS2 qtw)))) (B 18 (B 15 (B 13 qtP (B 14 qtQ (L qzX))) (B 16 jSo (B 17 (L (O jSs qDE)) qtx))) (B 21 (B 19 qvE (B 20 qxJ jSp)) (B 22 (L qvF) (B 23 qzY jS9))))
+abbrev jNJ:=B 7 (B 3 qwf (B 5 qzZ (B 6 jSV jSb))) (B 11 (B 9 qAa (B 10 qtw quy)) (B 13 (B 12 qty (L qxK)) (B 14 qvE qxJ)))
+abbrev jNK:=B 20 (B 10 (B 5 qv2 (B 7 (B 6 jSn qar) qDH)) (B 15 (B 12 (B 11 zIj quA) (B 13 jSW qAd)) (B 17 (B 16 zIQ zHW) (B 18 jSb (B 19 qtw quy))))) (B 30 (B 25 (B 22 (B 21 jSe qtA) (B 23 quB (B 24 jSo qvE))) (B 27 (B 26 qxJ jS9) (B 28 (L qvG) (B 29 zIh (L qwg))))) (B 35 (B 32 (B 31 zIf jSp) (B 33 zIK (B 34 quC qtM))) (B 37 (B 36 jSf zHR) (B 38 qv3 (B 39 jSi qvh)))))
+abbrev jNL:=B 31 (B 15 (B 7 (B 3 qvH (B 5 (B 4 qtt zIP) qxM)) (B 11 (B 9 qAe (B 10 jSh jSW)) (B 13 (B 12 qts jS7) (B 14 zIQ zHW)))) (B 23 (B 19 (B 17 (B 16 jSb jS4) (B 18 jS2 jS8)) (B 21 (B 20 qtw (L qAf)) (B 22 quy jSe))) (B 27 (B 25 (B 24 jSv qtB) (B 26 qtC qtD)) (B 29 (B 28 qtE qxJ) (B 30 qAg qtF))))) (B 46 (B 38 (B 34 (B 32 qiL (B 33 jSi (L qvC))) (B 36 (B 35 (L qxN) qAh) (B 37 (L qwh) (L qvG)))) (B 42 (B 40 (B 39 zIh zJ4) (B 41 qAi zHR)) (B 44 (B 43 jSf jSm) (B 45 qtR zIT)))) (B 54 (B 50 (B 48 (B 47 qAj qu9) (B 49 (L qvI) qvj)) (B 52 (B 51 qvk (L qxO)) (B 53 (L qxP) (L qvF)))) (B 58 (B 56 (B 55 qAk qAl) (B 57 qvl qAm)) (B 60 (B 59 qAn qAo) (B 61 (L qDI) qAp)))))
+abbrev jNM:=B 12 (B 6 (B 3 qwf qDC) (B 9 (B 7 jSj (B 8 zIj jS4)) (B 10 jS2 (B 11 qtw qtP)))) (B 18 (B 15 (B 13 qtQ (B 14 (L qzX) jSo)) (B 16 qv4 (B 17 qtx qua))) (B 21 (B 19 qv5 (B 20 qxQ jSp)) (B 23 (B 22 (L qvF) (L qwi)) (B 24 qzY jS9))))
+abbrev jNN:=B 10 (B 5 qAq (B 7 (B 6 jSh zIj) qDJ)) (B 15 (B 12 (B 11 qtw quy) (B 13 qty (B 14 (L qDK) qv6))) (B 18 (B 16 qua (B 17 qv5 (L qxS))) (B 19 qxQ (B 20 (L qvJ) qAr))))
+abbrev jNO:=B 13 (B 6 (B 3 qwf (B 4 jSn (B 5 qar jSj))) (B 9 (B 7 jSh (B 8 zIj jSb)) (B 11 (B 10 qtw quy) (B 12 jSe jSv)))) (B 20 (B 16 (B 14 qtA (B 15 qub jSo)) (B 18 (B 17 qua qv5) (B 19 qxQ jSp))) (B 23 (B 21 (L qwi) (B 22 zIT qu9)) (B 25 (B 24 jS9 qv3) (B 26 (L qxH) qtM))))
+abbrev jNP:=B 46 (B 23 (B 11 (B 5 qv2 qDM) (B 17 (B 14 (B 12 quA (B 13 qts jS7)) qDN) (B 20 (B 18 jS4 (B 19 jS2 jS8)) (B 21 qtw (B 22 (L qAf) quy))))) (B 34 (B 28 (B 25 (B 24 jSe jSv) (B 26 qtB (B 27 qtC qtD))) (B 31 (B 29 qtE (B 30 quc (L (Q jSM)))) (B 32 qua (B 33 qv5 (L qxS))))) (B 40 (B 37 (B 35 qxQ (B 36 qAg (L qxO))) (B 38 qiL (B 39 qu9 jSm))) (B 43 (B 41 (L qAs) (B 42 (L qxN) jSf)) (B 44 zJ4 (B 45 zIK qtF)))))) (B 69 (B 57 (B 51 (B 48 (B 47 zHR qAi) (B 49 qtR (B 50 jSi quX))) (B 54 (B 52 (L qvI) (B 53 (L qDO) (L qvJ))) (B 55 (L qxU) (B 56 qvk (L qvC))))) (B 63 (B 60 (B 58 (L qwh) (B 59 (L qDP) (L qAt))) (B 61 qvl (B 62 qAl (L qvF)))) (B 66 (B 64 qAm (B 65 (L (O (Q (S (K 1) qvK)) (Q (S qvK (K 2))))) qvj)) (B 67 zIT (B 68 (L (O (Q (S (K 3) jSG)) (Q (S jSG (K 4))))) zIf))))) (B 81 (B 75 (B 72 (B 70 (L qwj) (B 71 (L qAu) (L qDQ))) (B 73 (L qxP) (B 74 qAk (L (O (Q (S (K 26) jSD)) (Q (S jSD (K 28)))))))) (B 78 (B 76 qAo (B 77 (L qDI) qAn)) (B 79 qAv (B 80 (L qDR) (L (O (Q (S (K 17) jSR)) (Q (S jSR (K 18))))))))) (B 87 (B 84 (B 82 (L (O (Q (S (K 46) jSD)) (Q (S jSD (K 48))))) (B 83 (L (O (Q (S (K 64) zIi)) (Q (S zIi (K 80))))) (L qxV))) (B 85 (L qAw) (B 86 (L (O (Q (S (K 13) jSC)) (Q (S jSC (K 14))))) qAx))) (B 90 (B 88 (L qDS) (B 89 (L qwk) qAp)) (B 91 (L qDT) (B 92 (L qwi) zIh))))))
+abbrev jNQ:=B 22 (B 11 (B 5 qv2 (B 8 (B 6 qvi (B 7 jSn qar)) (B 9 qv0 qAy))) (B 16 (B 13 (B 12 jSh zIj) (B 14 quA (B 15 jSW jS7))) (B 19 (B 17 zIQ (B 18 zHW jSb)) (B 20 jS4 (B 21 jS2 qtw))))) (B 33 (B 27 (B 24 (B 23 qtP qtQ) (B 25 (L qzX) (B 26 jSo qv4))) (B 30 (B 28 qtx (B 29 qud quD)) (B 31 qvm (B 32 qvn qxW)))) (B 38 (B 35 (B 34 (L qvF) qzY) (B 36 jSp (B 37 quC (L qDU)))) (B 41 (B 39 qv7 (B 40 jS9 qvo)) (B 42 (L (O (Q (S (K 0) v9)) (Q (S v9 (K 8))))) (B 43 jSm qAz)))))
+abbrev jNR:=B 15 (B 7 (B 3 qvH (B 5 qAA (B 6 jSj jSV))) (B 11 (B 9 (B 8 jSh zIj) (B 10 jSW jS7)) qDV)) (B 23 (B 19 (B 17 (B 16 jS2 qtw) (B 18 quy jSe)) (B 21 (B 20 qty (L (O qzW (Q (S (S (jST~v8) v6) v4))))) (B 22 qv6 qud))) (B 27 (B 25 (B 24 qvm qvn) (B 26 qxW zIf)) (B 29 (B 28 qvo (L (O (Q (S (K 1) jSQ)) (Q (S jSQ (K 2)))))) (B 30 (L qwh) qAr))))
+abbrev jNS:=B 16 (B 8 (B 4 qDW (B 6 (B 5 jSn qar) (B 7 jSj jSV))) (B 12 (B 10 (B 9 jSh zIj) (B 11 jSW jS7)) (B 14 (B 13 zIQ zHW) (B 15 jSb qtw)))) (B 24 (B 20 (B 18 (B 17 quy jSe) (B 19 qtA qub)) (B 22 (B 21 quB jSo) (B 23 qud quD))) (B 28 (B 26 (B 25 qvn qxW) (B 27 jSp quC)) (B 30 (B 29 qv7 qvo) (B 31 zHR (B 32 jS9 qtM)))))
+abbrev jNT:=B 53 (B 26 (B 13 (B 6 qwl (B 9 qxY (B 11 qxT (B 12 quA jSW)))) (B 19 (B 16 (B 14 qts qAB) (B 17 zHW (B 18 jSb jS4))) (B 22 (B 20 jS2 (B 21 jS8 qtw)) (B 24 (B 23 (L qAf) quy) (B 25 jSe jSv))))) (B 39 (B 32 (B 29 (B 27 qtB (B 28 qtC qtD)) (B 30 qtE (B 31 quc qud))) (B 35 (B 33 quD (B 34 qvm qvn)) (B 37 (B 36 qxW qAg) (B 38 qiL (L (O qzV (Q qwS))))))) (B 46 (B 42 (B 40 (L qAs) (B 41 qtF jSi)) (B 44 (B 43 (L qDX) (L (O (Q (S jSC (K 4))) (O (Q (S (K 2) jSC)) qxZ)))) (B 45 jSf zJ4))) (B 49 (B 47 zIK (B 48 zHR (L qDY))) (B 51 (B 50 (L qxH) qtR) (B 52 (L qDO) zIf)))))) (B 80 (B 66 (B 59 (B 56 (B 54 qAi (B 55 (L qvI) (L qvC))) (B 57 qu9 (B 58 (L qxO) qv7))) (B 62 (B 60 qvo (B 61 jSm (L qxN))) (B 64 (B 63 (L qwh) qzU) (B 65 qvj (L qAu))))) (B 73 (B 69 (B 67 qvk (B 68 zIT (L qvJ))) (B 71 (B 70 (L qDP) qAh) (B 72 quX (L qwg)))) (B 76 (B 74 (L qxU) (B 75 (L qvF) qAm)) (B 78 (B 77 (L qAC) (L qAw)) (B 79 (L (O (Q (S jSC (K 6))) (O (Q (S (K 4) jSC)) qxZ))) (L qDZ)))))) (B 93 (B 86 (B 83 (B 81 (L qDA) (B 82 qAl (L qAt))) (B 84 (L qDz) (B 85 (L qDT) (L (O (Q (S (K 10) jSL)) (Q (S jSL (K 11)))))))) (B 89 (B 87 (L (O (Q (S quv jSG)) (Q (S jSG jSY)))) (B 88 (L (O (Q (S jSC (K 10))) (O (Q (S (K 8) jSC)) qxZ))) qAo)) (B 91 (B 90 qAk (L qAD)) (B 92 (L qE2) (L qEa))))) (B 100 (B 96 (B 94 (L qDR) (B 95 (L (O (Q (S (N (K 14)) jSG)) (Q (S jSG quV)))) (L qEb))) (B 98 (B 97 (L (O (Q (S (K 8) jSL)) (Q (S jSL (K 9))))) (L (O (Q (S (K 13) jSL)) (Q (S jSL (K 14)))))) (B 99 (L (O (Q (S quV jSG)) (Q (S jSG quv)))) qAE))) (B 103 (B 101 (L qEc) (B 102 (L qxE) (L qxV))) (B 105 (B 104 (L qwj) (L qDS)) (B 106 (L qEd) qAp))))))
+abbrev jNU:=B 10 (B 5 (B 2 qxR (B 3 zIP (B 4 jSn qar))) (B 7 (B 6 qv0 jSj) (B 8 jSV (B 9 jSb jS4)))) (B 15 (B 12 (B 11 jS2 que) (B 13 qtP (B 14 qtQ jSo))) (B 17 (B 16 (L (O jSs qDE)) qtx) (B 18 qvE (B 19 qy0 jSp))))
+abbrev jNV:=B 6 (B 3 qwf (B 4 jSn (B 5 jSj jSV))) (B 9 (B 7 jSb qAa) (B 11 (B 10 jSw qty) (B 12 qvE qy0)))
+abbrev jNW:=B 19 (B 9 (B 4 qy1 (B 6 (B 5 zIP jSn) qAF)) (B 14 (B 11 qxT (B 12 quA (B 13 jSW qts))) (B 16 qAB (B 17 zHW (B 18 jSb jSw))))) (B 29 (B 24 (B 21 (B 20 qtA quB) (B 22 jSo (B 23 qvE qy0))) (B 26 (B 25 jS9 (L qvG)) (B 27 zIh (B 28 jSp (L qwg))))) (B 34 (B 31 (B 30 zIf zIK) (B 32 quC (B 33 (L qwm) jSf))) (B 36 (B 35 qtM zHR) (B 37 qv3 (B 38 jSi qvh)))))
+abbrev jNX:=B 12 (B 6 (B 3 (B 1 qvg (B 2 quZ qtt)) (B 4 zIP (B 5 jSn jSj))) (B 9 (B 7 jSV qAa) (B 10 jSw (B 11 qtB qtC)))) (B 18 (B 15 (B 13 qtD (B 14 qtE qy0)) (B 16 qvj (B 17 jSm zIT))) (B 21 (B 19 jSf (B 20 qvl quE)) (B 22 qtF (B 23 zHR qtR))))
+abbrev jNY:=B 27 (B 13 (B 6 qwl (B 9 qEe (B 11 qAy (B 12 jSW jS7)))) (B 20 (B 16 qEf (B 18 (B 17 jS4 (L (Q jSO))) (B 19 jS2 que))) (B 23 (B 21 (L qwn) (B 22 qtP qtQ)) (B 25 (B 24 jSo qv4) (B 26 qtx (L qAG)))))) (B 40 (B 33 (B 30 (B 28 qu5 (B 29 (L qAH) qy3)) (B 31 (L qEg) (B 32 (L (O (Q (S jSS (K 4))) (Q jSM))) qAI))) (B 36 (B 34 (L qEi) (B 35 qy4 (L qEj))) (B 38 (B 37 jS9 (L qEk)) (B 39 (L qEl) qvh)))) (B 47 (B 43 (B 41 (L (O (Q (S zII jSx)) (Q (S jSx jSF)))) (B 42 qtM jSi)) (B 45 (B 44 (L qEm) quC) (B 46 zIK jSf))) (B 50 (B 48 (L qvA) (B 49 qAz jSp)) (B 52 (B 51 quX (L (O (Q (S (K 6) jSx)) (Q (S jSx (K 8)))))) (B 53 (L (O qAJ qAK)) (L (O (Q (S (K 2) jSx)) (Q (S jSx (K 4))))))))))
+abbrev jNZ:=B 10 (B 5 qAq (B 7 (B 6 jSV jSW) (B 8 jS7 (B 9 zIQ zHW)))) (B 15 (B 12 (B 11 jSb jS4) (B 13 jS2 (B 14 (L qy2) jSe))) (B 17 (B 16 qty qy3) (B 18 qud (B 19 quD qy4))))
+abbrev jNa:=B 27 (B 13 (B 6 qAL (B 9 qAF (B 11 qxT (B 12 jSW jS7)))) (B 20 (B 16 qEf (B 18 (B 17 (L qy2) jSe) (B 19 jSv qtA))) (B 23 (B 21 qub (B 22 (L qy6) quB)) (B 25 (B 24 jSo qwp) (B 26 (L qAG) qw9))))) (B 41 (B 34 (B 30 (B 28 (L (Q (S (K 15) jSU))) (B 29 quQ (L (Q (S (K 1) v24))))) (B 32 (B 31 qu5 (L qAH)) (B 33 qy3 (L (Q qEn))))) (B 37 (B 35 (L (O (Q (S (K 13) jSU)) (Q (S qEn (K 12))))) (B 36 (L (Q (S jSK v11~v24))) (L (O (Q (D 24)) (Q (S (S v11 (K 1)) jSK)))))) (B 39 (B 38 qud quD) (B 40 qy4 (L (O (Q (S jSI qy7)) (Q (S qy7 (K 0))))))))) (B 48 (B 44 (B 42 (L (O (Q (S quu qEo)) (Q (S qEo (K 0))))) (B 43 (L (O (Q (S quu (S (jSK~jSk) v7))) (Q (S (S (jSK~jSk) v7) (K 0))))) (L qvG))) (B 46 (B 45 (L (O (Q (S jSF qy7)) (Q (S qy7 jSI)))) (L (O qAJ qAK))) (B 47 (L (O (Q (S (K 0) qvL)) (Q (S qvL (K 4))))) (L qEp)))) (B 51 (B 49 jSf (B 50 jSi qAr)) (B 53 (B 52 (L qEj) jS9) (B 54 jSp quC)))))
+abbrev jNb:=B 34 (B 17 (B 8 (B 4 qy1 (B 6 qxX (B 7 jSn jSj))) (B 12 (B 10 (B 9 jSV jSh) (B 11 zIj jSW)) (B 14 (B 13 qts jS7) qDN))) (B 25 (B 21 (B 19 (B 18 jS4 jS2) (B 20 (L qy2) jSe)) (B 23 (B 22 jSv qtB) (B 24 qtC qtD))) (B 29 (B 27 (B 26 qtE quc) (B 28 (L qAG) qu5)) (B 31 (B 30 (L qAH) qy3) (B 32 (L qEg) (B 33 qud qvm)))))) (B 51 (B 42 (B 38 (B 36 (B 35 qvn qy4) (B 37 (L qwq) (L (O (Q (S jSF qv8)) (Q (S qv8 (K 0))))))) (B 40 (B 39 (L (O (Q (S (K 0) qy8)) (Q (S qy8 jSZ)))) jSf) (B 41 qtF (L (O (Q (S (K 0) qv8)) (Q (S qv8 (K 4)))))))) (B 46 (B 44 (B 43 jSm (L qwr)) (B 45 (L (O qz3 qzv)) zJ4)) (B 48 (B 47 qtR zIK) (B 49 (L (O (Q (S (K 8) qvL)) (Q (S qvL (K 12))))) (B 50 (L (O (Q (S quu qy8)) (Q (S qy8 (K 0))))) (L (O (Q (S jSY qv8)) (Q (S qv8 jSF))))))))) (B 59 (B 55 (B 53 (B 52 zHR (L qws)) (B 54 qv7 qvo)) (B 57 (B 56 (L qwt) zIT) (B 58 (L (O (Q (S (K 7) jSC)) (Q (S jSC (K 8))))) (L qE2)))) (B 63 (B 61 (B 60 qAE (L (O (Q (S (K 32) (V 7))) (Q (S (V 7) (K 64)))))) (B 62 qvj jSi)) (B 65 (B 64 (L qAC) (L qEc)) (B 66 (L qvJ) (B 67 (L (O (Q (S (K 4) qv8)) (Q (S qv8 (K 8))))) (L qEl)))))))
+abbrev jNc:=B 20 (B 10 (B 5 qv2 (B 7 qxM (B 8 qar qAM))) (B 15 (B 12 (B 11 jSV zIj) (B 13 quA qAd)) (B 17 (B 16 zIQ zHW) (B 18 jS4 (B 19 jS2 que))))) (B 30 (B 25 (B 22 (B 21 (L qwn) qwp) (B 23 (L (Q qy9)) (B 24 qtP qtQ))) (B 27 (B 26 jSo qv4) (B 28 qtx (B 29 (L (Q jSM)) qua)))) (B 35 (B 32 (B 31 qv5 qya) (B 33 jSp (B 34 (L qwi) qAN))) (B 37 (B 36 jS9 zIh) (B 38 (L (O (Q (S (K 0) zIU)) (Q (S zIU (K 2))))) (B 39 qiL qv7)))))
+abbrev jNd:=B 15 (B 7 (B 3 qvH (B 5 qAA (B 6 qv0 jSj))) (B 11 (B 9 (B 8 jSh zIj) (B 10 qts jS7)) qDV)) (B 23 (B 19 (B 17 (B 16 jS2 jSw) (B 18 jSe qty)) (B 21 (B 20 (L qxK) (L qDK)) (B 22 qv6 qua))) (B 27 (B 25 (B 24 qv5 (L qxS)) (B 26 qya zIh)) (B 29 (B 28 jSi (L qyb)) (B 30 (L qxN) quE))))
+abbrev jNe:=B 20 (B 10 (B 5 (B 2 qAc (B 3 quZ qAA)) (B 7 (B 6 jSj zIj) qDJ)) (B 15 (B 12 (B 11 qwp (L (Q qy9))) (B 13 jSw (B 14 jSe jSv))) (B 17 (B 16 qtA qub) (B 18 quB (B 19 jSo qua))))) (B 30 (B 25 (B 22 (B 21 qv5 qya) (B 23 qv7 (B 24 jSi (L (O (Q (S zJ6 jSg)) (Q (S jSg jSI))))))) (B 27 (B 26 (L qDU) (L (O (Q (S (K 0) quz)) (Q (S quz (K 1)))))) (B 28 quE (B 29 (L qyc) (L (O (Q (S quv zIU)) (Q (S zIU jSY)))))))) (B 35 (B 32 (B 31 (L (O (Q (S jSI jSg)) (Q (S jSg jSA)))) (L (O (Q (S (K 6) qv9)) (Q (S qv9 (K 8)))))) (B 33 (L (O (Q (S jSY zIU)) (Q (S zIU zII)))) (B 34 qv3 (L qDQ)))) (B 38 (B 36 (L qEp) (B 37 (L (O (Q (S jSF zIU)) (Q (S zIU jSI)))) qAN)) (B 39 jS9 (B 40 (L qwi) qvh)))))
+abbrev jNf:=B 45 (B 22 (B 11 (B 5 qv2 qDM) (B 16 (B 13 (B 12 quA qts) (B 14 jS7 (B 15 zIQ zHW))) (B 19 (B 17 jSb (B 18 jS4 jS2)) (B 20 qwp (B 21 (L (Q qy9)) (L (O (Q (D 7)) (O (Q (S (D 5) (K 1))) (O qxD (O (Q (S (D 8) (K 1))) (O qxb (O (Q (S v4 jST)) (O (Q (S v3 v4)) (O (Q (D 21)) (Q (S jSQ (K 2))))))))))))))))) (B 33 (B 27 (B 24 (B 23 jSw jSe) (B 25 jSv (B 26 qtB qtC))) (B 30 (B 28 qtD (B 29 qtE quc)) (B 31 (L (Q jSM)) (B 32 qua qv5)))) (B 39 (B 36 (B 34 (L qxS) (B 35 qya (L (O (Q (S (K 2) qv9)) (Q (S qv9 (K 4))))))) (B 37 qu9 (B 38 (L (O (Q (S (K 0) jSS)) (Q (S jSS (K 1))))) qiL))) (B 42 (B 40 zHR (B 41 (L qxP) qAN)) (B 43 qvl (B 44 quE (L qxU))))))) (B 67 (B 56 (B 50 (B 47 (B 46 zIK jSf) (B 48 (L qEq) (B 49 qAn (L (O (Q (S jSI qv9)) (Q (S qv9 (K 0)))))))) (B 53 (B 51 (L qvM) (B 52 qAv (L qAO))) (B 54 (L qEr) (B 55 (L qAP) (L (O (Q (S (K 25) jSR)) (Q (S jSR (K 26))))))))) (B 61 (B 58 (B 57 (L qEs) zIT) (B 59 zJ4 (B 60 (L qwj) (L qAw)))) (B 64 (B 62 (L (O (Q (S qvD zIU)) (Q (S zIU (N (K 18)))))) (B 63 (L (O (Q (S (K 11) jSG)) (Q (S jSG (K 12))))) quX)) (B 65 (L qEt) (B 66 zIf jSi))))) (B 78 (B 72 (B 69 (B 68 (L qEu) (L qEv)) (B 70 qAx (B 71 (L qEa) (L qEw)))) (B 75 (B 73 (L (O (Q (S (K 40) qtG)) (Q (S qtG (K 42))))) (B 74 (L qwk) (L qEx))) (B 76 (L (O (Q (S (K 8) jSR)) (Q (S jSR (K 9))))) (B 77 (L qEy) (L qwu))))) (B 84 (B 81 (B 79 (L qEz) (B 80 (L (O (Q (S jSI jS1)) (Q (S jS1 jSA)))) (L qxV))) (B 82 qvk (B 83 (L qAD) jSm))) (B 87 (B 85 qtF (B 86 (L qxB) (L (O (Q (S (K 62) qtG)) (Q (S qtG (K 64))))))) (B 88 (L (O (Q (S (K 42) jSD)) (Q (S jSD (K 44))))) (B 89 (L (O (Q (S jSZ qtG)) (Q (S qtG (K 18))))) (L qvC)))))))
+abbrev jNg:=B 17 (B 8 qyd (B 12 (B 10 qAM (B 11 jSV jSb)) (B 14 (B 13 qug qto) (B 15 que (B 16 (L qwn) jSW))))) (B 25 (B 21 qEA (B 23 (B 22 qv4 qtx) (B 24 qAI (L (O (Q qEB) (Q qEC)))))) (B 29 (B 27 (B 26 (L qED) qye) (B 28 qAQ qvh)) (B 31 (B 30 (L (O (Q (S jSY jSE)) (Q (S jSE jSF)))) (L (O (Q (S zII jSy)) (Q (S jSy jSF))))) (B 32 jSi (B 33 quh jSp)))))
+abbrev jNh:=B 8 (B 4 qAR qEE) (B 12 (B 10 (B 9 que zHV) (B 11 jSw qty)) (B 14 (B 13 (L qxK) qvp) (B 15 (L (Q qAS)) (B 16 qwv qye))))
+abbrev jNi:=B 19 (B 9 qEF (B 14 (B 11 qyf (B 12 qug (B 13 qto jSW))) (B 16 (B 15 zHV jSw) (B 17 jSe (B 18 jSv qtA))))) (B 28 (B 23 (B 21 (B 20 qub (L qz5)) (B 22 (L qy6) jSo)) (B 25 (B 24 qvp qua) (B 26 (L (Q qAS)) (B 27 (L (O qw5 qEG)) qye)))) (B 33 (B 30 (B 29 jS9 (L qEH)) (B 31 quh (B 32 jSp qu9))) (B 35 (B 34 jSm jSf) (B 36 (L qvA) (B 37 qvh (L (O (Q (S jSF qyg)) (Q (S qyg jSI)))))))))
+abbrev jNj:=B 45 (B 22 (B 11 (B 5 qv2 (B 8 qDL (B 9 jSV qyf))) (B 16 (B 13 (B 12 qug qwa) (B 14 qto (B 15 quK zJ3))) (B 19 qEI (B 20 jSe (B 21 jSv qtB))))) (B 33 (B 27 (B 24 (B 23 qtC qtD) (B 25 qtE (B 26 quc (L qAT)))) (B 30 (B 28 qvp (B 29 (L qyh) (L (O (Q (S zIG (V 7))) (Q qvN))))) (B 31 (L (Q (S jSG (K 1)))) (B 32 (L (Q qAS)) (L (O (Q (S (C 8 19) jSH)) (Q (S jSH (C 16 19))))))))) (B 39 (B 36 (B 34 qwv (B 35 (L qEJ) (L qEK))) (B 37 qye (B 38 qAU qiL))) (B 42 (B 40 zIh (B 41 qAV zIT)) (B 43 (L qwt) (B 44 jSf (L qyi))))))) (B 68 (B 56 (B 50 (B 47 (B 46 (L qwr) (L qyj)) (B 48 qAj (B 49 jSm qAW))) (B 53 (B 51 (L qyk) (B 52 (L qyl) (L qwq))) (B 54 qtR (B 55 (L qym) (L qyn))))) (B 62 (B 59 (B 57 (L qww) (B 58 zJ4 (L qws))) (B 60 zHR (B 61 quE qtF))) (B 65 (B 63 (L qEL) (B 64 (L qvI) (L qyo))) (B 66 qAX (B 67 (L qyq) (L (O (Q (S quu jSz)) (Q (S jSz quV))))))))) (B 79 (B 73 (B 70 (B 69 qu9 (L qEM)) (B 71 (L qwk) (B 72 (L qwj) (L qvM)))) (B 76 (B 74 jSi (B 75 qvk (L (O (Q (S (N (K 24)) jSz)) (Q (S jSz qvD)))))) (B 77 qAY (B 78 (L (O (Q (S jSI jSO)) (Q (S jSO jSA)))) (L (O (Q (S (K 1) jSG)) (Q qwS))))))) (B 85 (B 82 (B 80 (L qyc) (B 81 zIf (L qys))) (B 83 qAZ (B 84 qBa (L qEu)))) (B 88 (B 86 (L qEN) (B 87 (L qAO) (L (O (Q (S (K 14) jSq)) (Q (S jSq jSZ)))))) (B 89 (L qEq) (B 90 qBb (L qAP)))))))
+abbrev jNk:=B 13 qEP (B 19 (B 16 (B 14 que (B 15 zJ3 jSW)) (B 17 zHV (B 18 qtP qtQ))) (B 22 (B 20 jSo (B 21 qtx jS8)) (B 24 (B 23 qyt quh) (B 25 jSp (L qvP)))))
+abbrev jNl:=B 7 (B 3 (B 1 qvg (B 2 qAb zIP)) (B 5 qzZ (B 6 jSV qug))) (B 10 (B 8 qto (B 9 zJ3 jSw)) (B 12 (B 11 qty qv6) (B 13 jS8 qyt)))
+abbrev jNm:=B 16 (B 8 qyd (B 12 (B 10 qBc (B 11 jSh jSb)) (B 14 (B 13 zJ3 jSW) (B 15 zHV jSe)))) (B 24 (B 20 (B 18 (B 17 jSv qtA) (B 19 qub quB)) (B 22 (B 21 jSo jS8) (B 23 qyt quh))) (B 28 (B 26 (B 25 jSp qu9) (B 27 jS9 jSm)) (B 30 (B 29 (L qwm) qv3) (B 31 jSf (L qvP)))))
+abbrev jNn:=B 40 (B 20 (B 10 qEQ (B 15 (B 12 qwx qER) (B 17 (B 16 zJ3 jSW) (B 18 zHV (B 19 jSw jSe))))) (B 30 (B 25 (B 22 (B 21 jSv qtB) (B 23 qtC (B 24 qtD qtE))) (B 27 (B 26 quc (L qAT)) (B 28 (L qyh) (B 29 qBd jS8)))) (B 35 (B 32 (B 31 (L qBe) (L (P (F jSH jSZ) (F jSZ jSH)))) (B 33 qyt (B 34 (L qws) (L qyo)))) (B 37 (B 36 zIT (L qEz)) (B 38 zIh (B 39 (L qwq) qiL)))))) (B 60 (B 50 (B 45 (B 42 (B 41 jSf qAW) (B 43 jSm (B 44 (L qww) zJ4))) (B 47 (B 46 (L qyi) (L qyq)) (B 48 (L qvP) (B 49 (L qwr) zIf)))) (B 55 (B 52 (B 51 (L (O (Q (S jSY jS5)) (Q (S jS5 zII)))) (L qES)) (B 53 (L qyk) (B 54 qAY (L qyj)))) (B 57 (B 56 qtF (L qyl)) (B 58 (L qym) (B 59 qvl (L qET)))))) (B 70 (B 65 (B 62 (B 61 (L qEU) (L (O (Q (S (K 10) qvQ)) (Q (S qvQ (K 11)))))) (B 63 (L (O (Q (S jSZ qvN)) (Q (S qvN (K 32))))) (B 64 (L qyn) qtR))) (B 67 (B 66 (L (O (Q (S (K 4) jS5)) (Q (S jS5 (K 6))))) (L qvJ)) (B 68 (L (O (Q (S (K 8) jSz)) (Q (S jSz (K 12))))) (B 69 zHR (L qEV))))) (B 75 (B 72 (B 71 (L (O (Q (S (K 2) jS5)) (Q (S jS5 (K 4))))) qBf) (B 73 (L (O (Q (S (K 2) qvO)) (Q (S qvO (K 4))))) (B 74 zIK jSi))) (B 78 (B 76 (L qwt) (B 77 qvk (L (O (Q (S jSZ jSE)) (Q (S jSE (K 20))))))) (B 79 qAX (B 80 (L qys) (L qEW)))))))
+abbrev jNo:=B 14 (B 7 (B 3 qvH (B 5 (B 4 zIP qvi) (B 6 jSn qar))) (B 10 (B 8 qv0 qBc) (B 12 qwx (B 13 qto que)))) (B 21 (B 17 (B 15 (L qwn) (B 16 zJ3 jSW)) qEA) (B 25 (B 23 (B 22 qtx jS8) (B 24 qyu qyv)) (B 27 (B 26 quh jSp) (B 28 qAQ (L qvP)))))
+abbrev jNp:=B 8 (B 4 qAR qEE) (B 12 (B 10 (B 9 zJ3 zHV) (B 11 jSw qty)) (B 14 (B 13 qv6 jS8) (B 15 qyu qyv)))
+abbrev jNq:=B 16 (B 8 qyd (B 12 (B 10 qBc (B 11 jSb zJ3)) (B 14 (B 13 zHV jSw) (B 15 jSv qtA)))) (B 24 (B 20 (B 18 (B 17 qub jSo) (B 19 jS8 qyu)) (B 22 (B 21 qyv quh) (B 23 jSp jS9))) (B 28 (B 26 (B 25 (L qEX) qAQ) (B 27 jSf qtM)) (B 30 (B 29 (L qwm) (L qvP)) (B 31 zHR (B 32 qv3 jSi)))))
+abbrev jNr:=B 43 (B 21 (B 10 qEQ (B 15 (B 12 qwx qER) (B 18 (B 16 zJ3 (B 17 jSW zHV)) (B 19 jSw (B 20 jSe jSv))))) (B 32 (B 26 (B 23 (B 22 qtB qtC) (B 24 qtD (B 25 qtE quc))) (B 29 (B 27 (L qAT) (B 28 qvp (L qyh))) (B 30 qBd (B 31 jS8 (L qBe))))) (B 37 (B 34 (B 33 qyu (L (O (Q (S (S jSH v7) (K 1))) (O (Q (S (S v7 jSH) (K 1))) (O (Q (S (S (jSH~K 1) v5) jSJ)) (Q (S (quq~jSk~jSl) qup))))))) (B 35 qyv (B 36 (L qwq) (L qyj)))) (B 40 (B 38 (L qyk) (B 39 (L qyi) jSf)) (B 41 (L qwr) (B 42 jSm (L qyo))))))) (B 64 (B 53 (B 48 (B 45 (B 44 (L qvP) (L qEX)) (B 46 (L qww) (B 47 (L qyq) qiL))) (B 50 (B 49 zJ4 qtF) (B 51 zIh (B 52 (L qym) zIf)))) (B 58 (B 55 (B 54 (L (O (Q (S (K 0) qvQ)) (Q (S qvQ (K 1))))) (L qEU)) (B 56 (L (O (Q (S jSA (S v4 zIG))) (Q (S (S v4 zIG) (K 0))))) (B 57 (L qyl) (L qws)))) (B 61 (B 59 zIT (B 60 qAW (L qET))) (B 62 (L qwt) (B 63 (L qys) jSi))))) (B 75 (B 69 (B 66 (B 65 zHR qBf) (B 67 qtR (B 68 qAX qAV))) (B 72 (B 70 (L qvI) (B 71 qu9 quE)) (B 73 (L qyc) (B 74 qAj (L qwu))))) (B 80 (B 77 (B 76 (L qEM) qAU) (B 78 (L qEL) (B 79 qBb (L qvM)))) (B 83 (B 81 (L (O (Q (S (K 30) jSy)) (Q (S jSy (K 32))))) (B 82 qAZ qBa)) (B 84 qAY (B 85 (L qES) (L qyn)))))))
+abbrev jNs:=B 32 (B 16 (B 8 qyd (B 12 (B 10 qAM (B 11 jSV zIj)) (B 14 (B 13 quA jSW) (B 15 qts jS7)))) (B 24 (B 20 (B 18 (B 17 zIQ zHW) (B 19 jSb jS4)) (B 22 (B 21 (L (Q jSO)) jS2) (B 23 que (L qwn)))) (B 28 (B 26 (B 25 qtP qtQ) (B 27 jSo qv4)) (B 30 (B 29 qtx qyw) (B 31 (L qBg) qAI))))) (B 48 (B 40 (B 36 (B 34 (B 33 (L qEi) quD) (B 35 qvm qvn)) (B 38 (B 37 qyx (L (O (Q (S jSF zHY)) (Q (S zHY (K 0)))))) (B 39 quC jS9))) (B 44 (B 42 (B 41 (L qEk) jSi) (B 43 (L qEm) (L (O (Q (S jSY zHY)) (Q (S zHY jSF)))))) (B 46 (B 45 (L (O (Q (S jSF jSx)) (Q (S jSx jSI)))) (L qvG)) (B 47 zIf zIK)))) (B 56 (B 52 (B 50 (B 49 jSf zIh) (B 51 (L qxB) zJ4)) (B 54 (B 53 qtM (L qvA)) (B 55 jSp qBh))) (B 60 (B 58 (B 57 qiL quX) (B 59 jSm (L (O (Q (S (K 6) jSu)) (Q (S jSu (K 8))))))) (B 62 (B 61 (L (O (Q (S (K 4) jSu)) (Q (S jSu (K 6))))) (L qwm)) (B 63 qv3 (B 64 (L qyb) qAz))))))
+abbrev jNt:=B 21 (B 10 (B 5 qv2 (B 7 qxM (B 8 jSj (B 9 jSV jSW)))) (B 15 (B 12 (B 11 jS7 zIQ) (B 13 zHW (B 14 jSb jS4))) (B 18 (B 16 jS2 (B 17 jSw jSe)) (B 19 jSv (B 20 qty (L qxK)))))) (B 32 (B 26 (B 23 (B 22 qv6 qyw) (B 24 (L qBg) (B 25 qud quD))) (B 29 (B 27 qvm (B 28 qyx (L qEY))) (B 30 (L qyb) (B 31 jSf qiL)))) (B 37 (B 34 (B 33 jSm (L qEZ)) (B 35 (L qBi) (B 36 qBh zHR))) (B 40 (B 38 jSi (B 39 (L qwh) (L (O (Q (S (K 4) jSx)) (Q (S jSx (K 6))))))) (B 41 (L qFa) (B 42 (L qAs) (L (O (Q (S (K 8) jSx)) (Q (S jSx (K 10))))))))))
+abbrev jNu:=B 27 (B 13 (B 6 qwl (B 9 qEe (B 11 qAy (B 12 jSh zIj)))) (B 20 (B 16 (B 14 jSW qAB) (B 18 (B 17 zHW jSb) (B 19 jSw jSe))) (B 23 (B 21 jSv (B 22 qtA qub)) (B 25 (B 24 (L qz5) (L qy6)) (B 26 quB jSo))))) (B 41 (B 34 (B 30 (B 28 qwp (B 29 qyw (L (Q (S (K 3) jSU))))) (B 32 (B 31 (L (O qw5 (O qzI (Q (S (jSM~jSU) v11))))) qud) (B 33 quD qyx))) (B 37 (B 35 jSf (B 36 jSp quC)) (B 39 (B 38 (L qBi) jS9) (B 40 qtM qvo)))) (B 48 (B 44 (B 42 (L (O (Q (S (K 12) qyy)) (Q (S qyy jSZ)))) (B 43 (L qvG) zIK)) (B 46 (B 45 zIh qv3) (B 47 jSm qvh))) (B 51 (B 49 quE (B 50 (L (O (Q (S (K 28) qyy)) (Q (S qyy (K 32))))) (L qvM))) (B 53 (B 52 qv7 (L qwm)) (B 54 (L qwg) zIT)))))
+abbrev jNv:=B 51 (B 25 (B 12 (B 6 qwl (B 9 qxY (B 10 jSh (B 11 zIj quA)))) (B 18 (B 15 (B 13 jSW qAd) (B 16 zIQ (B 17 zHW jSb))) (B 21 (B 19 jS4 (B 20 jS2 jSw)) (B 23 (B 22 jSe jSv) (B 24 qtB qtC))))) (B 38 (B 31 (B 28 (B 26 qtD (B 27 qtE quc)) (B 29 qyw (B 30 (L qBg) qud))) (B 34 (B 32 quD (B 33 qvm qvn)) (B 36 (B 35 qyx qvj) (B 37 qiL (L qDY))))) (B 44 (B 41 (B 39 (L (O (Q (S (K 2) jSS)) (Q (S jSS (K 3))))) (B 40 (L (O (Q (S zJ6 jSM)) (Q (S jSM jSI)))) qvl)) (B 42 zIf (B 43 zJ4 zHR))) (B 47 (B 45 jSm (B 46 quE zIK)) (B 49 (B 48 (L (O (Q (S jSZ zHY)) (Q (S zHY (K 20))))) qtF) (B 50 jSf (L qvC))))))) (B 76 (B 63 (B 57 (B 54 (B 52 (L qwk) (B 53 (L qEd) (L qyc))) (B 55 (L qEy) (B 56 (L (O qzV (Q qwS))) (L (O (Q (S (K 12) zHY)) qAK))))) (B 60 (B 58 (L (O (Q (S zJ6 quz)) (Q (S quz jSI)))) (B 59 (L qDX) (L qFa))) (B 61 quC (B 62 (L qxO) (L (O (Q (S jSA quz)) (Q (S quz (K 0))))))))) (B 69 (B 66 (B 64 (L qEY) (B 65 (L qEZ) (L qBi))) (B 67 qBh (B 68 (L qyb) qAh))) (B 72 (B 70 (L qAC) (B 71 (L qwg) qvk)) (B 74 (B 73 qzU quX) (B 75 (L qvI) (L (O (Q (S (K 2) zHU)) (Q (S zHU (K 3)))))))))) (B 89 (B 82 (B 79 (B 77 (L qxP) (B 78 qtR (L qxU))) (B 80 (L qwu) (B 81 (L qxB) (L qxH)))) (B 85 (B 83 qv7 (B 84 (L qEv) qvo)) (B 87 (B 86 (L qAt) qAE) (B 88 zIT (L (O (Q (S jSI jSM)) (Q (S jSM jSA)))))))) (B 95 (B 92 (B 90 (L (O (Q qy9) (Q (S jSS (K 2))))) (B 91 (L qDZ) (L qAD))) (B 93 (L qvM) (B 94 (L qEb) (L qxE)))) (B 98 (B 96 jSi (B 97 (L (O (Q (S quv jSu)) (Q (S jSu jSY)))) (L (O (Q (S (K 40) jSx)) (Q (S jSx (K 42))))))) (B 100 (B 99 (L (O (Q (S (K 2) qvK)) (Q (S qvK (K 3))))) (L (O (Q (S jSZ jSx)) (Q (S jSx (K 18)))))) (B 101 (L (O (Q (S quV jSu)) (Q (S jSu quv)))) (L qAu)))))))
+abbrev jNw:=B 13 qEP (B 20 (B 16 (B 14 que (B 15 jSW zHV)) (B 18 (B 17 qtP qtQ) (B 19 jSo qv4))) (B 23 (B 21 qtx (B 22 jS8 (L (O (Q qEB) (Q qEC))))) (B 25 (B 24 (L qED) qyz) (B 26 quh jSp))))
+abbrev jNx:=B 8 (B 4 qAR (B 6 (B 5 jSj qug) (B 7 qto zHV))) (B 12 (B 10 (B 9 jSw qty) (B 11 qv6 qvp)) (B 14 (B 13 jS8 qBj) (B 15 qwv qyz)))
+abbrev jNy:=B 18 (B 9 qEF (B 13 (B 11 qyf (B 12 jSW zHV)) (B 15 (B 14 jSw jSe) (B 16 jSv (B 17 qtA qub))))) (B 27 (B 22 (B 20 (B 19 (L qy6) quB) (B 21 jSo qvp)) (B 24 (B 23 jS8 (L (Q (S jSH (K 64))))) (B 25 qua (B 26 qBj qwv)))) (B 32 (B 29 (B 28 (L (O qw5 qEG)) qyz) (B 30 (L qEH) (B 31 quh jSp))) (B 34 (B 33 qu9 jS9) (B 35 jSm (B 36 jSf (L qvA))))))
+abbrev jNz:=B 39 (B 19 (B 9 (B 4 qy1 (B 6 qxX qxY)) (B 14 (B 11 qyf (B 12 qug (B 13 qwa qto))) (B 16 (B 15 quK zJ3) qEI))) (B 29 (B 24 (B 21 (B 20 jSe jSv) (B 22 qtB (B 23 qtC qtD))) (B 26 (B 25 qtE quc) (B 27 qvp (B 28 (L qyh) qBd)))) (B 34 (B 31 (B 30 jS8 (L qBe)) (B 32 (L (Q (S jSH (K 64)))) (B 33 (L (O (Q (S qup (V 7))) (Q (S (V 7) (C 4 16))))) qBj))) (B 36 (B 35 qwv (L qEJ)) (B 37 (L qEK) (B 38 qyz qAV)))))) (B 58 (B 48 (B 43 (B 41 (B 40 jSf zIh) (B 42 qiL (L (O (Q (S qvD jSz)) (Q (S jSz quu)))))) (B 45 (B 44 (L qwt) jSm) (B 46 (L (O (Q (S qvD jS5)) (Q (S jS5 (N (K 18)))))) (B 47 (L qww) zJ4)))) (B 53 (B 50 (B 49 (L (O (Q (S (K 64) (V 7))) (Q (S (V 7) (K 128))))) (L qws)) (B 51 (L qwu) (B 52 qAU qBb))) (B 55 (B 54 zIT qAZ) (B 56 (L (O (Q (S (K 6) zHU)) (Q (S zHU (K 7))))) (B 57 (L (O (Q (S (K 128) (V 7))) (Q (S (V 7) (K 192))))) zIf))))) (B 68 (B 63 (B 60 (B 59 (L qEN) zHR) (B 61 qBa (B 62 (L (O (Q (S (N (K 36)) jS5)) (Q (S jS5 (N (K 34)))))) (L (O (Q (S jSZ jSq)) (Q (S jSq (K 18)))))))) (B 65 (B 64 jSi (L qyj)) (B 66 (L qwq) (B 67 (L qyk) (L qyi))))) (B 73 (B 70 (B 69 (L qyq) (L qyo)) (B 71 (L qwr) (B 72 qtF (L qym)))) (B 75 (B 74 qBf qtR) (B 76 (L qys) (B 77 (L qyl) (L qyn)))))))
+abbrev jN0:=B 12 (B 6 qAL (B 9 qEO (B 10 jSV qwx))) (B 18 (B 15 (B 13 qto (B 14 que jSW)) (B 16 (L zJ2) (B 17 qtP qtQ))) (B 21 (B 19 jSo (B 20 qv4 qtx)) (B 22 qyA (B 23 quh jSp))))
+abbrev jN1:=B 5 qAq (B 8 (B 6 qug (B 7 qto jSw)) (B 9 qty (B 10 qv6 qyA)))
+abbrev jN2:=B 7 (B 3 (B 1 qvg (B 2 quZ jSn)) (B 5 (B 4 qar jSj) (B 6 jSb jSW))) (B 11 (B 9 (B 8 (L zJ2) jSe) (B 10 jSv qtA)) (B 13 (B 12 qub quB) (B 14 qyA quh)))
+abbrev jN3:=B 101 (B 50 (B 25 (B 12 (B 6 qwl (B 9 qxY (B 10 jSh qwx))) (B 18 (B 15 (B 13 qto (B 14 quK zJ3)) (B 16 jSW (B 17 (L zJ2) jSw))) (B 21 (B 19 jSe (B 20 jSv qtB)) (B 23 (B 22 qtC qtD) (B 24 qtE quc))))) (B 37 (B 31 (B 28 (B 26 qyA (B 27 qtF jSm)) (B 29 zIf (B 30 qiL (L qwj)))) (B 34 (B 32 (L qEV) (B 33 jSf qtR)) (B 35 quE (B 36 (L (O (Q (S (K 40) jSE)) (Q (S jSE (K 44))))) (L qvM))))) (B 43 (B 40 (B 38 zHR (B 39 (L (O (Q (S (K 62) jSy)) (Q (S jSy (K 64))))) (L qAO))) (B 41 (L (O (Q (S (K 84) jSE)) (Q (S jSE (K 88))))) (B 42 (L qAP) (L (O (Q (S (K 104) jSE)) (Q (S jSE (K 108)))))))) (B 46 (B 44 (L qEs) (B 45 (L (O (Q (S (K 126) jSy)) (Q (S jSy (K 128))))) (L (O (Q (S (K 96) v7)) (Q (S v7 (K 112))))))) (B 48 (B 47 (L (O (Q (S (K 148) jSE)) (Q (S jSE (K 152))))) (L (O (Q (S (K 112) v7)) (Q (S v7 (K 128)))))) (B 49 (L (O (Q (S (K 168) jSE)) (Q (S jSE (K 172))))) (L (O (Q (S (K 128) v7)) (Q (S v7 (K 144))))))))))) (B 75 (B 62 (B 56 (B 53 (B 51 (L (O (Q (S (K 190) jSy)) (Q (S jSy (K 192))))) (B 52 (L (O (Q (S (K 144) v7)) (Q (S v7 (K 160))))) (L (O (Q (S (K 212) jSE)) (Q (S jSE (K 216))))))) (B 54 (L (O (Q (S (K 160) v7)) (Q (S v7 (K 176))))) (B 55 (L (O (Q (S (K 232) jSE)) (Q (S jSE (K 236))))) (L (O (Q (S (K 176) v7)) (Q (S v7 (K 192)))))))) (B 59 (B 57 (L (O (Q (S (K 254) jSy)) (Q (S jSy (K 256))))) (B 58 (L (O (Q (S (K 192) v7)) (Q (S v7 (K 208))))) (L (O (Q (S (K 276) jSE)) (Q (S jSE (K 280))))))) (B 60 (L (O (Q (S (K 208) v7)) (Q (S v7 (K 224))))) (B 61 (L (O (Q (S (K 296) jSE)) (Q (S jSE (K 300))))) (L (O (Q (S (K 224) v7)) (Q (S v7 (K 240))))))))) (B 68 (B 65 (B 63 (L (O (Q (S (K 318) jSy)) (Q (S jSy (K 320))))) (B 64 (L (O (Q (S (K 240) v7)) (Q (S v7 (K 256))))) (L (O (Q (S (K 340) jSE)) (Q (S jSE (K 344))))))) (B 66 (L (O (Q (S (K 256) v7)) (Q (S v7 (K 272))))) (B 67 (L (O (Q (S (K 360) jSE)) (Q (S jSE (K 364))))) (L (O (Q (S (K 272) v7)) (Q (S v7 (K 288)))))))) (B 71 (B 69 (L (O (Q (S (K 382) jSy)) (Q (S jSy (K 384))))) (B 70 (L (O (Q (S (K 288) v7)) (Q (S v7 (K 304))))) (L (O (Q (S (K 404) jSE)) (Q (S jSE (K 408))))))) (B 73 (B 72 (L (O (Q (S (K 304) v7)) (Q (S v7 (K 320))))) (L (O (Q (S (K 424) jSE)) (Q (S jSE (K 428)))))) (B 74 (L (O (Q (S (K 320) v7)) (Q (S v7 (K 336))))) (L (O (Q (S (K 446) jSy)) (Q (S jSy (K 448)))))))))) (B 88 (B 81 (B 78 (B 76 (L (O (Q (S (K 336) v7)) (Q (S v7 (K 352))))) (B 77 (L (O (Q (S (K 468) jSE)) (Q (S jSE (K 472))))) (L (O (Q (S (K 352) v7)) (Q (S v7 (K 368))))))) (B 79 (L (O (Q (S (K 488) jSE)) (Q (S jSE (K 492))))) (B 80 (L (O (Q (S (K 368) v7)) (Q (S v7 (K 384))))) (L qxV)))) (B 84 (B 82 (L qww) (B 83 zJ4 (L (O (Q (S (K 64) jSE)) (Q (S jSE (K 68))))))) (B 86 (B 85 (L (O (Q (S (K 128) jSE)) (Q (S jSE (K 132))))) (L (O (Q (S (K 192) jSE)) (Q (S jSE (K 196)))))) (B 87 (L (O (Q (S (K 256) jSE)) (Q (S jSE (K 260))))) (L qvJ))))) (B 94 (B 91 (B 89 (L (O (Q (S jSF jSB)) (Q (S jSB zJ6)))) (B 90 qAx (L (O (Q (S (N (K 9)) jSB)) (Q (S jSB jSY)))))) (B 92 qAv (B 93 (L (O (Q (S (K 62) jSD)) (Q (S jSD (K 64))))) (L (O (Q (S (K 94) jSD)) (Q (S jSD (K 96)))))))) (B 97 (B 95 (L (O (Q (S (K 126) jSD)) (Q (S jSD (K 128))))) (B 96 (L (O (Q (S (K 158) jSD)) (Q (S jSD (K 160))))) (L (O (Q (S (K 190) jSD)) (Q (S jSD (K 192))))))) (B 99 (B 98 (L (O (Q (S (K 222) jSD)) (Q (S jSD (K 224))))) (L (O (Q (S (K 254) jSD)) (Q (S jSD (K 256)))))) (B 100 (L (O (Q (S (K 384) v7)) (Q (S v7 (K 400))))) (L (O (Q (S (K 532) jSE)) (Q (S jSE (K 536)))))))))))) (B 151 (B 126 (B 113 (B 107 (B 104 (B 102 (L (O (Q (S (K 400) v7)) (Q (S v7 (K 416))))) (B 103 (L (O (Q (S (K 552) jSE)) (Q (S jSE (K 556))))) (L (O (Q (S (K 416) v7)) (Q (S v7 (K 432))))))) (B 105 (L (O (Q (S (K 286) jSD)) (Q (S jSD (K 288))))) (B 106 (L (O (Q (S (K 432) v7)) (Q (S v7 (K 448))))) (L (O (Q (S (K 596) jSE)) (Q (S jSE (K 600)))))))) (B 110 (B 108 (L (O (Q (S (K 448) v7)) (Q (S v7 (K 464))))) (B 109 (L (O (Q (S (K 616) jSE)) (Q (S jSE (K 620))))) (L (O (Q (S (K 464) v7)) (Q (S v7 (K 480))))))) (B 111 (L (O (Q (S (K 318) jSD)) (Q (S jSD (K 320))))) (B 112 (L (O (Q (S (K 480) v7)) (Q (S v7 (K 496))))) (L (O (Q (S (K 660) jSE)) (Q (S jSE (K 664))))))))) (B 119 (B 116 (B 114 (L (O (Q (S (K 496) v7)) (Q (S v7 (K 512))))) (B 115 (L (O (Q (S (K 680) jSE)) (Q (S jSE (K 684))))) (L (O (Q (S (K 512) v7)) (Q (S v7 (K 528))))))) (B 117 (L (O (Q (S (K 350) jSD)) (Q (S jSD (K 352))))) (B 118 (L (O (Q (S (K 528) v7)) (Q (S v7 (K 544))))) (L (O (Q (S (K 724) jSE)) (Q (S jSE (K 728)))))))) (B 122 (B 120 (L (O (Q (S (K 544) v7)) (Q (S v7 (K 560))))) (B 121 (L (O (Q (S (K 744) jSE)) (Q (S jSE (K 748))))) (L (O (Q (S (K 560) v7)) (Q (S v7 (K 576))))))) (B 124 (B 123 (L (O (Q (S (K 382) jSD)) (Q (S jSD (K 384))))) (L (O (Q (S (K 576) v7)) (Q (S v7 (K 592)))))) (B 125 (L (O (Q (S (K 788) jSE)) (Q (S jSE (K 792))))) (L (O (Q (S (K 592) v7)) (Q (S v7 (K 608)))))))))) (B 138 (B 132 (B 129 (B 127 (L (O (Q (S (K 808) jSE)) (Q (S jSE (K 812))))) (B 128 (L (O (Q (S (K 608) v7)) (Q (S v7 (K 624))))) (L (O (Q (S (K 414) jSD)) (Q (S jSD (K 416))))))) (B 130 (L (O (Q (S (K 624) v7)) (Q (S v7 (K 640))))) (B 131 (L (O (Q (S (K 852) jSE)) (Q (S jSE (K 856))))) (L (O (Q (S (K 640) v7)) (Q (S v7 (K 656)))))))) (B 135 (B 133 (L (O (Q (S (K 872) jSE)) (Q (S jSE (K 876))))) (B 134 (L (O (Q (S (K 656) v7)) (Q (S v7 (K 672))))) (L (O (Q (S (K 446) jSD)) (Q (S jSD (K 448))))))) (B 136 (L (O (Q (S (K 672) v7)) (Q (S v7 (K 688))))) (B 137 (L (O (Q (S (K 916) jSE)) (Q (S jSE (K 920))))) (L (O (Q (S (K 688) v7)) (Q (S v7 (K 704))))))))) (B 144 (B 141 (B 139 zIT (B 140 qvl (L (O (Q (S quv jSB)) (Q (S jSB (N (K 9)))))))) (B 142 (L qEr) (B 143 (L (O (Q (S (N (K 26)) jSB)) (Q (S jSB (N (K 25)))))) (L (O (Q (S (K 72) jSD)) (Q (S jSD (K 74)))))))) (B 147 (B 145 (L (O (Q (S (N (K 42)) jSB)) (Q (S jSB (N (K 41)))))) (B 146 (L (O (Q (S (K 104) jSD)) (Q (S jSD (K 106))))) (L (O (Q (S (N (K 58)) jSB)) (Q (S jSB (N (K 57)))))))) (B 149 (B 148 (L (O (Q (S (K 136) jSD)) (Q (S jSD (K 138))))) (L (O (Q (S (N (K 74)) jSB)) (Q (S jSB (N (K 73))))))) (B 150 (L (O (Q (S (K 168) jSD)) (Q (S jSD (K 170))))) (L (O (Q (S (N (K 90)) jSB)) (Q (S jSB (N (K 89)))))))))))) (B 176 (B 163 (B 157 (B 154 (B 152 (L (O (Q (S (K 200) jSD)) (Q (S jSD (K 202))))) (B 153 (L (O (Q (S (N (K 106)) jSB)) (Q (S jSB (N (K 105)))))) (L (O (Q (S (K 232) jSD)) (Q (S jSD (K 234))))))) (B 155 (L (O (Q (S (N (K 122)) jSB)) (Q (S jSB (N (K 121)))))) (B 156 (L (O (Q (S (K 264) jSD)) (Q (S jSD (K 266))))) (L (O (Q (S (N (K 138)) jSB)) (Q (S jSB (N (K 137))))))))) (B 160 (B 158 (L (O (Q (S (K 296) jSD)) (Q (S jSD (K 298))))) (B 159 (L (O (Q (S (N (K 154)) jSB)) (Q (S jSB (N (K 153)))))) (L (O (Q (S (K 328) jSD)) (Q (S jSD (K 330))))))) (B 161 (L (O (Q (S (N (K 170)) jSB)) (Q (S jSB (N (K 169)))))) (B 162 (L (O (Q (S qvD jSB)) (Q (S jSB (N (K 19)))))) (L (O (Q (S (N (K 25)) jSB)) (Q (S jSB (N (K 24)))))))))) (B 169 (B 166 (B 164 (L (O (Q (S (N (K 36)) jSB)) (Q (S jSB (N (K 35)))))) (B 165 (L (O (Q (S (N (K 41)) jSB)) (Q (S jSB (N (K 40)))))) (L (O (Q (S (N (K 52)) jSB)) (Q (S jSB (N (K 51)))))))) (B 167 (L (O (Q (S (N (K 57)) jSB)) (Q (S jSB (N (K 56)))))) (B 168 (L (O (Q (S (N (K 68)) jSB)) (Q (S jSB (N (K 67)))))) (L (O (Q (S (N (K 73)) jSB)) (Q (S jSB (N (K 72))))))))) (B 172 (B 170 (L (O (Q (S (N (K 84)) jSB)) (Q (S jSB (N (K 83)))))) (B 171 (L (O (Q (S (N (K 89)) jSB)) (Q (S jSB (N (K 88)))))) (L (O (Q (S (N (K 100)) jSB)) (Q (S jSB (N (K 99)))))))) (B 174 (B 173 (L (O (Q (S (N (K 105)) jSB)) (Q (S jSB (N (K 104)))))) (L (O (Q (S zJ6 zHU)) (Q (S zHU jSI))))) (B 175 (L (O (Q (S (K 6) jS1)) (Q (S jS1 (K 7))))) (L (O (Q (S (N (K 19)) jSB)) (Q (S jSB (N (K 18))))))))))) (B 189 (B 182 (B 179 (B 177 (L (O (Q (S (N (K 24)) jSB)) (Q (S jSB (N (K 23)))))) (B 178 (L (O (Q (S (N (K 35)) jSB)) (Q (S jSB (N (K 34)))))) (L (O (Q (S (N (K 40)) jSB)) (Q (S jSB (N (K 39)))))))) (B 180 (L (O (Q (S (N (K 51)) jSB)) (Q (S jSB (N (K 50)))))) (B 181 (L (O (Q (S (N (K 56)) jSB)) (Q (S jSB (N (K 55)))))) (L (O (Q (S jSF zHU)) (Q (S zHU zJ6))))))) (B 185 (B 183 (L (O (Q (S jSY jSB)) (Q (S jSB (N (K 7)))))) (B 184 (L qEW) (L (O (Q (S (K 3) jS1)) (Q (S jS1 (K 4))))))) (B 187 (B 186 (L qEt) (L (O (Q (S (K 52) jSD)) (Q (S jSD (K 54)))))) (B 188 (L (O (Q (S (K 84) jSD)) (Q (S jSD (K 86))))) jSi)))) (B 195 (B 192 (B 190 (L qEw) (B 191 (L (O (Q (S (N (K 31)) jSB)) (Q (S jSB (N (K 30)))))) (L (O (Q (S (N (K 47)) jSB)) (Q (S jSB (N (K 46)))))))) (B 193 (L (O (Q (S (N (K 63)) jSB)) (Q (S jSB (N (K 62)))))) (B 194 qvj (L qwk)))) (B 198 (B 196 (L qEx) (B 197 (L (O (Q (S (K 18) jSR)) (Q (S jSR (K 19))))) (L (O (Q (S (K 29) jSR)) (Q (S jSR (K 30))))))) (B 200 (B 199 (L (O (Q (S (K 34) jSR)) (Q (S jSR (K 35))))) (L (O (Q (S (K 45) jSR)) (Q (S jSR (K 46)))))) (B 201 (L (O (Q (S (K 50) jSR)) (Q (S jSR (K 51))))) (L qwu))))))))
 end
 end ProximityPrize.SubmissionBinaryLower.ugQ
-
 namespace ProximityPrize.SubmissionBinaryLower.ugQ
 abbrev nG:=Proof.sum 12 2
 abbrev nI:=Proof.sum 12 3

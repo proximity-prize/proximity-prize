@@ -7,7 +7,7 @@ namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
 set_option autoImplicit false
 set_option maxHeartbeats 70000000
 set_option maxRecDepth 7200
-theorem uBSd:Rules53 .f 32 ⟨7936,7936,-22912,5516,5940,-11456,-2420,0,818,0,0,1760,-3838,0,358,272,53⟩:=by
+theorem Kf6:Rules53 .f 32 ⟨7936,7936,-22912,5516,5940,-11456,-2420,0,818,0,0,1760,-3838,0,358,272,53⟩:=by
  constructor
  ·intro k r e w a H c b v i p T u z L xT yT h lev hb0 hz cost
   norm_num[ubJ] at lev
@@ -16,11 +16,11 @@ theorem uBSd:Rules53 .f 32 ⟨7936,7936,-22912,5516,5940,-11456,-2420,0,818,0,0,
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
   obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz
   change udL _ _ _ _ _ at cost
-  have cc:4*(k-r+w)≤ -32 ∨ 0≤4*(k-r+w):=by omega
+  have cc:4*(k-r+w)<= -32\/0<=4*(k-r+w):=by omega
   rcases cost with ⟨t0,l0,x0,y0⟩|⟨t0,y0⟩|⟨t0,y0⟩
   ·linarith only[t0,erz,ezr,B,o,l,l0,x0,y0]
   ·linarith only[erz,B,ezr,o,l,C,D,y0,t0]
-  ·have tf:4*(k-r+w)≤ -32:=by omega
+  ·have tf:4*(k-r+w)<= -32:=by omega
    obtain N|N:=h.byR74 3
    ·linarith only[N,n,kwz,ez,tf]
    ·obtain O|O:=ubV hb0 (by decide) (-2)
@@ -34,15 +34,15 @@ theorem uBSd:Rules53 .f 32 ⟨7936,7936,-22912,5516,5940,-11456,-2420,0,818,0,0,
   subst H
   obtain ⟨⟨V,P,W,Q,d,R,g,j,l,m,n,o,s,t⟩,C,_,D,_,_,E,O,F,I,_,J,S,K,_,_,_,_,_,_,U⟩:=h.udq
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  obtain ⟨ef,gr,her,lf⟩:=h.outside hg hw hf
+  obtain ⟨ef,gr,a7,lf⟩:=h.outside hg hw hf
   obtain ⟨cost,more⟩:=cost
-  rcases cost with ⟨N,B⟩|⟨N,B⟩;rcases hf with A|A;linarith only[E,A,F,U,O,C,K,J,Q,D,I,B,hg];linarith only[F,A,U,O,E,C,K,J,R,S,P,D,I,B,hg];rcases hf with A|A;linarith only[O,N,F,E,J,C,K,A,Q,D,I,B,hg];linarith only[her,ef,F,J,E,C,K,R,A,S,P,D,I,B,hg]
+  rcases cost with ⟨N,B⟩|⟨N,B⟩;rcases hf with A|A;linarith only[E,A,F,U,O,C,K,J,Q,D,I,B,hg];linarith only[F,A,U,O,E,C,K,J,R,S,P,D,I,B,hg];rcases hf with A|A;linarith only[O,N,F,E,J,C,K,A,Q,D,I,B,hg];linarith only[a7,ef,F,J,E,C,K,R,A,S,P,D,I,B,hg]
  ·intro k r e w a H G c b v i p T u z L xT yT h lev hg ie hk hs hv hL hX cost
   norm_num[ubJ] at lev
   subst H
   obtain ⟨⟨W,m,um,I,uv,n,uk,ur,ue,yn,ya,ay,g,rb⟩,l,_,_,_,t,R,E,A,_,_,O,o,F,_,_,_,_,_,_,_⟩:=h.udq
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
-  have rv:2*v≤r:=h.twoV73 hv
+  have rv:2*v<=r:=h.twoV73 hv
   obtain ⟨M,nu,lmu,xmu,nuq,rest,eqn⟩:=cost
   obtain P|P:=h.step hg
   ·specialize eqn P
@@ -64,7 +64,7 @@ theorem uBSd:Rules53 .f 32 ⟨7936,7936,-22912,5516,5940,-11456,-2420,0,818,0,0,
    rcases nu with B|B
    ·linarith only[hk,O,E,rv,B,n,F,A,g,o,m,y,xmu,lmu,P]
    ·rcases h.bucket hg with K|⟨K,S⟩|⟨K,S⟩|⟨K,S⟩
-    ·clear * - K P;omega
+    ·clear*- K P;omega
     ·rcases uca nuq with J|⟨J,d⟩
      ·linarith only[E,hk,O,R,B,A,F,S,I,y,J,xmu,lmu,P]
      ·rcases h.vCases with D|⟨D,B0,C0,x,D0,E0⟩
@@ -85,7 +85,7 @@ theorem uBSd:Rules53 .f 32 ⟨7936,7936,-22912,5516,5940,-11456,-2420,0,818,0,0,
   simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
   have hg:=high.hi
   have ie:=high.src
-  have hw:r+1≤w:=high.hw
+  have hw:r+1<=w:=high.hw
   obtain ⟨lm,la,lb⟩:=h.peak high
   obtain ⟨rest,hb2,hb3,one,se⟩:=cost
   rcases h.bucket hg with D|⟨D,W⟩|⟨D,W⟩|⟨D,W⟩

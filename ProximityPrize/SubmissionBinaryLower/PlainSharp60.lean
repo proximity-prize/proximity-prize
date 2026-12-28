@@ -19,20 +19,20 @@ set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
-local notation (priority := high) "X" => Polynomial.X
+local notation (priority:=high) "X" => Polynomial.X
 variable {D:ubN}
 attribute [local irreducible] Ndom
 open ucb ucZ ucK ubw
 open ucD
 namespace ubr
-variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
+variable {S:Finset K} {q:ℕ} {u₀ u₁:I->K} {g:Model u₀ u₁ q} {P:K->K[X]} {Az:K->Finset I}
 variable {f:ubr S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
 noncomputable section
 namespace T47
 open Matrix
 open udl
-theorem uAt7 (A:Finset I) (y:I→ K):
-  ∃Yu:K[X],Yu.derivative=0∧∀i∈A,Yu.eval (BinaryIRSProfile.domain i)=y i:=by
+theorem jcv (A:Finset I) (y:I->K):
+  ∃Yu:K[X],Yu.derivative=0/\∀i∈A,Yu.eval (BinaryIRSProfile.domain i)=y i:=by
  have sq:Function.Surjective (fun z:K=>z^2):=by
   apply Finite.surjective_of_injective
   intro x z eq
@@ -47,15 +47,15 @@ theorem uAt7 (A:Finset I) (y:I→ K):
  have v:Yu.eval (BinaryIRSProfile.domain i)=h i:=
   Lagrange.eval_interpolate_at_node h BinaryIRSProfile.domain.injective.injOn hi
  rw[eval_pow,v];exact he i
-theorem uB7i (u:v.Equiv w) (x:Pin f w g P Az) (hq:q=1∨q=2)
-  {V:Finset K} (sub:V⊆u.V) (rt:∀z∈V,IsCoprime (p.r z) v.t) (sz:7≤ V.card)
+theorem jd3 (u:v.Equiv w) (x:Pin f w g P Az) (hq:q=1\/q=2)
+  {V:Finset K} (sub:V⊆u.V) (rt:∀z∈V,IsCoprime (p.r z) v.t) (sz:7<=V.card)
   (a₀:K):
   let M:=loc (sites g (normalize v.t))
-  ∃Yu W:K[X],Yu.derivative=0∧IsCoprime v.t W ∧
+  ∃Yu W:K[X],Yu.derivative=0/\IsCoprime v.t W/\
   ∀z∈V,∃G:K[X],u.umv a₀ z=(C (a₀^q)+C (z^q))*W+v.t*(p.r z*Yu+M*G):=by
  let A:=sites g (normalize v.t)
- obtain ⟨Yu₀,d₀,h₀⟩:=uAt7 A u₀
- obtain ⟨Yu₁,d₁,h₁⟩:=uAt7 A u₁
+ obtain ⟨Yu₀,d₀,h₀⟩:=jcv A u₀
+ obtain ⟨Yu₁,d₁,h₁⟩:=jcv A u₁
  let Yu:=Yu₀+C (a₀^q)*Yu₁
  let W:=v.V+v.t*(p.r a₀*Yu₁+p.r₁*Yu)
  refine ⟨Yu,W,by simp only[Yu,map_add,derivative_mul,derivative_C,d₀,d₁,mul_zero,zero_mul,zero_add],v.cop.add_mul_left_right _,?_⟩
@@ -86,8 +86,8 @@ end T47
 namespace LinearJet.Pencil.Reduced.Equiv
 variable (u:v.Equiv w)
 open udl uhr
-theorem uB7h (x:Pin f w g P Az) {a₀:K} (h₀:a₀∈u.V) (hq:q=1∨q=2) (rt:IsCoprime (p.r a₀) v.t)
-  {V:Finset K} (sub:V⊆u.V) (rtV:∀z∈V,IsCoprime (p.r z) v.t) (sz:7≤ V.card)
+theorem uB7h (x:Pin f w g P Az) {a₀:K} (h₀:a₀∈u.V) (hq:q=1\/q=2) (rt:IsCoprime (p.r a₀) v.t)
+  {V:Finset K} (sub:V⊆u.V) (rtV:∀z∈V,IsCoprime (p.r z) v.t) (sz:7<=V.card)
   (th:loc (sites g (normalize v.t))∣v.t)
   (xc:loc (sites g (normalize v.t))∣(x.d a₀ (u.good a₀ h₀).mem).D.gj 0)
   (m₀:p.r₀.derivative=0) (m₁:p.r₁.derivative=0):
@@ -111,23 +111,23 @@ theorem uB7h (x:Pin f w g P Az) {a₀:K} (h₀:a₀∈u.V) (hq:q=1∨q=2) (rt:Is
   have dr:=(dvd_mul_right v.t h).trans (tr Q k q)
   rw[derivative_mul] at dr
   exact (dvd_add_left (dvd_mul_right _ _)).mp dr
- obtain ⟨yu,W,d₀,cW,lab⟩:=T47.uB7i u x hq sub rtV sz a₀
+ obtain ⟨yu,W,d₀,cW,lab⟩:=T47.jd3 u x hq sub rtV sz a₀
  let a:Fin 7 ↪ ↥V:=(Fin.castLEEmb sz).trans (Fintype.equivFinOfCardEq (Fintype.card_coe V)).symm.toEmbedding
  let z:=fun l:Fin 7=>(a l).val
  let m:=fun l:Fin 7=>u.umv a₀ (z l)
  let n:=fun l:Fin 7=>p.r (z l)
- have cop (k l:Fin 7) (hkl:k≠l):IsCoprime (v.t^2*h) (m l*n k-m k*n l):=by
-  have e:=u.uAhh a₀ hq rt (a:=z l) (b:=z k) (fun w=>hkl (a.injective (Subtype.ext w.symm)))
+ have cop (k l:Fin 7) (a8:k≠l):IsCoprime (v.t^2*h) (m l*n k-m k*n l):=by
+  have e:=u.uAhh a₀ hq rt (a:=z l) (b:=z k) (fun w=>a8 (a.injective (Subtype.ext w.symm)))
   exact e.pow_left.mul_left (e.of_isCoprime_of_dvd_left th)
  let R:=p.r a₀
  have WC:IsCoprime v.t (R*W):=rt.symm.mul_right cW
- have graph (k:Fin 7):v.t^6*h∣liftC d.D (m k) (n k*v.t):=by
+ have graph (k:Fin 7):v.t^6*h∣YSd d.D (m k) (n k*v.t):=by
   rw[←x.cform p a₀ (u.good a₀ h₀).mem (m k) (n k*v.t)]
   unfold m n z
   change v.t^6*h∣p.con w a₀ (u.umv a₀ (a k).val) (u.denom (a k).val)
   rw[u.uAlq x h₀ (sub (a k).property)]
   exact dvd_zero _
- have ok (k:Fin 7):=T47.uCV2 d.D v.t R W p.r₁ A B M E yu h m n k ea eb pm pe v.tn
+ have ok (k:Fin 7):=T47.kZL d.D v.t R W p.r₁ A B M E yu h m n k ea eb pm pe v.tn
   (graph k) xa xb xc (tr _ xa da) (tr _ xb db) (tr _ xc dc)
   (tr₀ _ xc dc) (tr₀ _ xa da) (tr₀ _ xb db)
   (lab _ (a k).property).choose (C (a₀^q)+C ((z k)^q))
@@ -165,7 +165,7 @@ set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
-local notation (priority := high) "X" => Polynomial.X
+local notation (priority:=high) "X" => Polynomial.X
 variable {D:ubN}
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
@@ -178,7 +178,7 @@ noncomputable section
 section
 set_option maxHeartbeats 1100000
 variable {t:K[X]}
-theorem uB7m {W:Finset I} {P:K[X]} (fl:P.derivative=0) (dv:loc W∣P):
+theorem jd4 {W:Finset I} {P:K[X]} (fl:P.derivative=0) (dv:loc W∣P):
   loc W^2∣P:=by
  apply umV
  intro i hi
@@ -186,12 +186,12 @@ theorem uB7m {W:Finset I} {P:K[X]} (fl:P.derivative=0) (dv:loc W∣P):
  rw[hq,derivative_mul,map_sub,derivative_X,derivative_C,sub_zero,one_mul] at fl
  rw[hq,pow_two]
  exact mul_dvd_mul (dvd_refl _) ⟨-Q.derivative,by rw[mul_neg];exact eq_neg_of_add_eq_zero_left fl⟩
-theorem uAt8 {W:Finset I} {P ZZ:K[X]} (fl:P.derivative=0) (zd:ZZ.derivative=0) (nz:ZZ≠0)
+theorem jcG {W:Finset I} {P ZZ:K[X]} (fl:P.derivative=0) (zd:ZZ.derivative=0) (nz:ZZ≠0)
   (dv:ZZ*loc W∣P):ZZ*loc W^2∣P:=by
  obtain ⟨Q,hq⟩:=(dvd_mul_right _ _).trans dv
  rw[hq,derivative_mul,zd,zero_mul,zero_add] at fl
  rw[hq] at dv ⊢
- exact mul_dvd_mul (dvd_refl _) (uB7m ((mul_eq_zero.mp fl).resolve_left nz)
+ exact mul_dvd_mul (dvd_refl _) (jd4 ((mul_eq_zero.mp fl).resolve_left nz)
   ((mul_dvd_mul_iff_left nz).mp dv))
 structure DuoPoleJet50 (D:ubN) (t E:K[X]) where
  g:K[X]
@@ -210,8 +210,8 @@ structure DuoPoleJet50 (D:ubN) (t E:K[X]) where
  da:t*E^2∣(g*A).derivative-ρ*A
  db:t*E^2∣(g*B).derivative-ρ*B
  dc:t*E^2∣(g*C₀).derivative-ρ*C₀
-theorem uB7l {U:Finset I} (tn:t≠0) (jet:Node50 D t (loc U)) (ln:jet.L0=0) (et:loc U∣t)
-  (simple:∀x:L₀,zmap x t=0→zmap x (D.gj 0)=0→zmap x (D.gj 0).derivative≠0):
+theorem jd5 {U:Finset I} (tn:t≠0) (jet:Node50 D t (loc U)) (ln:jet.L0=0) (et:loc U∣t)
+  (simple:∀x:L₀,zmap x t=0->zmap x (D.gj 0)=0->zmap x (D.gj 0).derivative≠0):
   Nonempty (DuoPoleJet50 D t (loc U)):=by
  obtain ⟨A,B,m,n,H,W,y,ha,hb,hm,hn,cp,_,yd,da,db,dc,pl,pm,pn,pk⟩:=jet
  change W=0 at ln
@@ -262,7 +262,7 @@ theorem uB7l {U:Finset I} (tn:t≠0) (jet:Node50 D t (loc U)) (ln:jet.L0=0) (et:
   exact dvd_add (dvd_mul_of_dvd_right d _) (dvd_mul_right _ _)
  let ρ:=-V*L
  have der (p:K[X]) (dp:t^2*loc U∣(t*H*(g*p)).derivative):t*loc U^2∣(g*p).derivative-ρ*p:=by
-  replace dp:=uAt8 (ukK _) (uc9 _) (pow_ne_zero _ tn) dp
+  replace dp:=jcG (ukK _) (uc9 _) (pow_ne_zero _ tn) dp
   rw[derivative_mul,←mul_assoc (t*H).derivative g,hl,pow_two,add_comm]
    at dp
   rw[mul_assoc t H,mul_assoc t L,←mul_add,mul_assoc t t] at dp
@@ -277,7 +277,7 @@ theorem uB7l {U:Finset I} (tn:t≠0) (jet:Node50 D t (loc U)) (ln:jet.L0=0) (et:
    have fd:derivative ((g*p).derivative*y)=0:=by rw[derivative_mul,ukK,yd];ring
    rw[map_add,m0,derivative_mul,zd,fd]
    ring
-  have e:=uAt8 d zd nz di
+  have e:=jcG d zd nz di
   have eo:loc U^2∣(g*p).derivative-ρ*p:=(dvd_mul_left _ _).trans hp
   convert dvd_sub e (mul_dvd_mul (dvd_refl ZZ) (dvd_mul_of_dvd_left eo y)) using 1
   linear_combination -ZZ*ρ*y*p*CharTwo.two_eq_zero (R:=K[X])
@@ -294,7 +294,7 @@ end
 section
 set_option maxHeartbeats 700000
 variable {t:K[X]}
-theorem uB7k {E:K[X]} (p:DuoPoleJet50 D t E):
+theorem jd6 {E:K[X]} (p:DuoPoleJet50 D t E):
   ∃H,Duo50 t E D.f0 D.f1 H:=by
  obtain ⟨α₀,hα₀⟩:=p.l
  obtain ⟨α₂,hα₂⟩:=p.m
@@ -302,13 +302,13 @@ theorem uB7k {E:K[X]} (p:DuoPoleJet50 D t E):
  obtain ⟨α₅,hα₅⟩:=p.da
  obtain ⟨α₃,hα₃⟩:=p.db
  obtain ⟨α₁,hα₁⟩:=p.dc
- let H:BiPoly K:=C (t^4*p.A)*X^4+C (t^2*p.B)*X^2+C p.C₀
- let A:BiPoly K:=C α₀+C (t^1*α₁)*X^1+C (t^2*α₂)*X^2+C (t^3*α₃)*X^3+
+ let H:Jas K:=C (t^4*p.A)*X^4+C (t^2*p.B)*X^2+C p.C₀
+ let A:Jas K:=C α₀+C (t^1*α₁)*X^1+C (t^2*α₂)*X^2+C (t^3*α₃)*X^3+
   C (t^4*α₄)*X^4+C (t^5*α₅)*X^5
- let W:BiPoly K:=C p.ρ*X^1+C (p.ρ*p.y)
+ let W:Jas K:=C p.ρ*X^1+C (p.ρ*p.y)
  refine ⟨H,?_,?_,?_,⟨p.g,A,W,?_,?_,?_,?_,?_,?_⟩⟩
  ·unfold H
-  exact utF (utF (u83 (dvd_mul_right _ _)) (u83 (dvd_mul_right _ _))) (uAXk _ _)
+  exact utF (utF (u83 (dvd_mul_right _ _)) (u83 (dvd_mul_right _ _))) (kps _ _)
  ·unfold H
   exact (natDegree_add_le _ _).trans (max_le
    ((natDegree_add_le _ _).trans (max_le (uqp _ _ (by decide)) (uqp _ _ (by decide)))) (by simp))
@@ -324,16 +324,16 @@ theorem uB7k {E:K[X]} (p:DuoPoleJet50 D t E):
   unfold H W A
   simp only[map_mul,map_add,map_neg,map_pow]
   ring
- ·exact utF (utF (utF (utF (utF (uAXk α₀ t) (uzb t 1 α₁)) (uzb t 2 α₂)) (uzb t 3 α₃)) (uzb t 4 α₄)) (uzb t 5 α₅)
- ·have plus {u v:BiPoly K}:u.natDegree≤5→v.natDegree≤5→(u+v).natDegree≤5:=fun a b=>(natDegree_add_le _ _).trans (max_le a b)
-  exact plus (plus (plus (plus (plus (show (C α₀:BiPoly K).natDegree≤5 by simp) (uqp 5 (t^1*α₁) (i:=1) (by decide))) (uqp 5 (t^2*α₂) (i:=2) (by decide))) (uqp 5 (t^3*α₃) (i:=3) (by decide))) (uqp 5 (t^4*α₄) (i:=4) (by decide))) (uqp 5 (t^5*α₅) (i:=5) (by decide))
+ ·exact utF (utF (utF (utF (utF (kps α₀ t) (uzb t 1 α₁)) (uzb t 2 α₂)) (uzb t 3 α₃)) (uzb t 4 α₄)) (uzb t 5 α₅)
+ ·have plus {u v:Jas K}:u.natDegree<=5->v.natDegree<=5->(u+v).natDegree<=5:=fun a b=>(natDegree_add_le _ _).trans (max_le a b)
+  exact plus (plus (plus (plus (plus (show (C α₀:Jas K).natDegree<=5 by simp) (uqp 5 (t^1*α₁) (i:=1) (by decide))) (uqp 5 (t^2*α₂) (i:=2) (by decide))) (uqp 5 (t^3*α₃) (i:=3) (by decide))) (uqp 5 (t^4*α₄) (i:=4) (by decide))) (uqp 5 (t^5*α₅) (i:=5) (by decide))
  ·apply Taper.small
   unfold W
   exact (natDegree_add_le _ _).trans (max_le (uqp _ _ (by decide)) (by rw[natDegree_C];decide))
  ·unfold W
   exact (natDegree_add_le _ _).trans (max_le (uqp _ _ (by decide)) (by rw[natDegree_C];decide))
-theorem uB7j {E:K[X]} {F G H:BiPoly K} (h:Duo50 t E F G H) {u:K[X]} (ut:u∣t):Duo50 u E F G H:=by
- have act {q:ℕ} {A:BiPoly K} (v:Taper t A q):Taper u A q:=fun k=>(pow_dvd_pow_of_dvd ut _).trans (v k)
+theorem jd7 {E:K[X]} {F G H:Jas K} (h:Duo50 t E F G H) {u:K[X]} (ut:u∣t):Duo50 u E F G H:=by
+ have act {q:ℕ} {A:Jas K} (v:Taper t A q):Taper u A q:=fun k=>(pow_dvd_pow_of_dvd ut _).trans (v k)
  obtain ⟨g,A,Z₀,hm,fm,at₀,ad,zt,zd⟩:=h.lift
  exact ⟨act h.td,h.hd,h.cop.of_isCoprime_of_dvd_left ut,⟨g,A,Z₀,hm,fm,act at₀,ad,act zt,zd⟩⟩
 end
@@ -354,7 +354,7 @@ set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
-local notation (priority := high) "X" => Polynomial.X
+local notation (priority:=high) "X" => Polynomial.X
 variable {D:ubN}
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
@@ -365,17 +365,17 @@ open ubr ugW ub7
 namespace udl
 noncomputable section
 set_option maxHeartbeats 850000
-variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
+variable {S:Finset K} {q:ℕ} {u₀ u₁:I->K} {g:Model u₀ u₁ q} {P:K->K[X]} {Az:K->Finset I}
 variable {f:ubr S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
 open ubr.LinearJet.Pencil.Reduced.Equiv
 section
-theorem data {V:Finset K} (sz:6≤ V.card) (t:K[X]) (tm:t.Monic)
+theorem data {V:Finset K} (sz:6<=V.card) (t:K[X]) (tm:t.Monic)
   (d:∀z∈V,NativeAt g z (P z) (Az z))
   (ch:∀z h,Charges (d z h).D t) (A:K[X]) (am:A.Monic) (ga:∀z h,GCD t ((d z h).D.gj 0) A)
-  (tight:Bool) (duo:tight=true→∀z hz,loc (sites g t)∣t→loc (sites g t)∣(d z hz).D.gj 0 →
-    Fixed.uADA t (loc (sites g t)) (d z hz).D.F):
+  (tight:Bool) (duo:tight=true->∀z hz,loc (sites g t)∣t->loc (sites g t)∣(d z hz).D.gj 0 →
+    Fixed.kpr t (loc (sites g t)) (d z hz).D.F):
   ∃p:ueX.udl.Data g (sites g t) V P t,
-   p.E.natDegree=(sites g t).card∧p.D.natDegree+p.E.natDegree≤ t.natDegree∧p.tight=tight:=by
+   p.E.natDegree=(sites g t).card/\p.D.natDegree+p.E.natDegree<=t.natDegree/\p.tight=tight:=by
  obtain ⟨z,hz⟩:=Finset.card_pos.mp (show 0< V.card by omega)
  obtain ⟨R,eq,rm,cop⟩:=et (d z hz) (ch z hz) (ga z hz) am V sz
  let E:=loc (sites g t)
@@ -388,7 +388,7 @@ theorem data {V:Finset K} (sz:6≤ V.card) (t:K[X]) (tm:t.Monic)
   obtain ⟨e0,e1⟩:=coords (d y hy)
   rw[←(d y hy).message]
   exact (ch y hy).center e0 e1 (d y hy).contact.symm (ba.trans at₁) (ba.trans (ga y hy).2.1)
- have bd:R.natDegree+E.natDegree≤ t.natDegree:=by
+ have bd:R.natDegree+E.natDegree<=t.natDegree:=by
   have:=natDegree_le_of_dvd at₁ tm.ne_zero
   rwa [eq,natDegree_mul rm.ne_zero em.ne_zero] at this
  refine ⟨⟨R,E,ca g.F,cb g.F,rm,em,tm,ea.trans at₁,cop,coeff_cap g.F q 0,coeff_cap g.F q 1,
@@ -402,7 +402,7 @@ theorem data {V:Finset K} (sz:6≤ V.card) (t:K[X]) (tm:t.Monic)
   have gd:GCD t (D.f1.eval D.P) A:=(ga y hy).dual
    ((dvd_pow_self _ (by decide:2≠0)).trans ((ch y hy).germ D.P))
   rw[←(d y hy).message,←(d y hy).contact,←ubN.f1]
-  change ∃L:K[X],D.f1.eval D.P=R*E*L∧IsCoprime t L
+  change ∃L:K[X],D.f1.eval D.P=R*E*L/\IsCoprime t L
   rw[show R*E=A from eq.symm]
   exact gd.split ((ch y hy).simple_h at₁ (ga y hy).2.1 _)
  ·intro y hy
@@ -422,41 +422,41 @@ theorem data {V:Finset K} (sz:6≤ V.card) (t:K[X]) (tm:t.Monic)
   exact bd
 end
 section
-theorem batch (u:v.Equiv w) (x:Pin f w g P Az) (hq:q=1∨q=2) (win:ResidualWindow g)
+theorem batch (u:v.Equiv w) (x:Pin f w g P Az) (hq:q=1\/q=2) (win:ResidualWindow g)
   {V:Finset K} (sub:V⊆u.V) (rt:∀z∈V,IsCoprime (p.r z) v.t)
-  (td:v.t.natDegree≤5610) (large:100001000000≤ V.card):
-  ∃U⊆V,V.card≤ U.card+471240 ∧
-   ∀W⊆U,6≤ W.card → ∃z:ueX.udl.Data g (sites g (normalize v.t)) W P (normalize v.t),
-   z.E.natDegree=(sites g (normalize v.t)).card∧z.D.natDegree+z.E.natDegree≤(normalize v.t).natDegree ∧
-    (p.r₀.derivative=0→p.r₁.derivative=0→z.tight=true):=by
+  (td:v.t.natDegree<=5900) (large:100001000000<=V.card):
+  ∃U⊆V,V.card<=U.card+495600/\
+   ∀W⊆U,6<=W.card-> ∃z:ueX.udl.Data g (sites g (normalize v.t)) W P (normalize v.t),
+   z.E.natDegree=(sites g (normalize v.t)).card/\z.D.natDegree+z.E.natDegree<=(normalize v.t).natDegree/\
+    (p.r₀.derivative=0->p.r₁.derivative=0->z.tight=true):=by
  let t:=normalize v.t
  have tm:t.Monic:=monic_normalize v.tn
- have tn:t.natDegree≤5610:=by rwa [show t=normalize v.t from rfl,natDegree_normalize]
+ have tn:t.natDegree<=5900:=by rwa [show t=normalize v.t from rfl,natDegree_normalize]
  have subS:V⊆S:=fun z h=>(u.good z (sub h)).mem
  obtain ⟨U,us,b,A,am,gc⟩:=cohort x hq win subS t tm.ne_zero (by omega)
  refine ⟨U,us,by omega,?_⟩
  intro W ws sz
- let tight:=decide (p.r₀.derivative=0∧p.r₁.derivative=0)
+ let tight:=decide (p.r₀.derivative=0/\p.r₁.derivative=0)
  have gd (z:K) (hz:z∈W):GCD t ((x.d z (subS (us (ws hz)))).D.gj 0) A:=by
   rw[←x.c z (subS (us (ws hz)))]
   exact gc z (ws hz)
  have duo (tr:tight=true) (y:K) (hy:y∈W)
    (th:loc (sites g t)∣t) (ec:loc (sites g t)∣(x.d y (subS (us (ws hy)))).D.gj 0):
-   Fixed.uADA t (loc (sites g t)) (x.d y (subS (us (ws hy)))).D.F:=by
+   Fixed.kpr t (loc (sites g t)) (x.d y (subS (us (ws hy)))).D.F:=by
   obtain ⟨d₀,d₁⟩:=of_decide_eq_true tr
   have dt:=(normalize_associated v.t).dvd
   have e:=th.trans dt
   have ht:=us (ws hy)
   obtain ⟨N,ln⟩:=u.uB7h x (sub ht) hq (rt y ht) sub rt (by omega) e ec d₀ d₁
   have c:=(charges u x hq (sub ht) (rt y ht)).simple
-  have sp:∀a:L₀,zmap a v.t=0→zmap a ((x.d y (subS ht)).D.gj 0)=0 →
+  have sp:∀a:L₀,zmap a v.t=0->zmap a ((x.d y (subS ht)).D.gj 0)=0 →
     zmap a ((x.d y (subS ht)).D.gj 0).derivative≠0:=by
    intro a ha
    exact c a (van_dvd ha (normalize_associated v.t).symm.dvd)
-  obtain ⟨r⟩:=uB7l v.tn N ln e sp
-  obtain ⟨H,jh⟩:=uB7k r
+  obtain ⟨r⟩:=jd5 v.tn N ln e sp
+  obtain ⟨H,jh⟩:=jd6 r
   rw[ubN.f0,ubN.f1] at jh
-  exact ⟨H,uB7j jh dt⟩
+  exact ⟨H,jd7 jh dt⟩
  obtain ⟨z,a,b,zt⟩:=data sz t tm (fun y h=>x.d y (subS (us (ws h))))
   (fun z hz=>charges u x hq (sub (us (ws hz))) (rt z (us (ws hz)))) A am gd tight duo
  exact ⟨z,a,b,fun h k=>zt.trans (decide_eq_true ⟨h,k⟩)⟩
@@ -477,7 +477,7 @@ set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
-local notation (priority := high) "X" => Polynomial.X
+local notation (priority:=high) "X" => Polynomial.X
 variable {D:ubN}
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
@@ -488,7 +488,7 @@ open ubr ugW ub7
 namespace udl
 noncomputable section
 set_option maxHeartbeats 850000
-variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
+variable {S:Finset K} {q:ℕ} {u₀ u₁:I->K} {g:Model u₀ u₁ q} {P:K->K[X]} {Az:K->Finset I}
 variable {f:ubr S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
 section
 open ubr.LinearJet.Pencil.Reduced.Equiv ubr.S47
@@ -503,9 +503,9 @@ structure Shift (D R:ubN) (r t c b J j:K[X]):Prop where
  rz:IsCoprime r R.ResY
  ra:IsCoprime r (R.gj 2)
  ct:ChartNative47 D
- h: ∀W:K[X],J*liftH D (W+b) c=j*liftH R W (r*t)
- f: ∀W:K[X],J*(r*t*c)*liftF D (W+b) c=j*(r*t*c)*liftF R W (r*t)+
-   j*liftH R W (r*t)*(u7F (r*t) b c).eval W
+ h: ∀W:K[X],J*YSa D (W+b) c=j*YSa R W (r*t)
+ f: ∀W:K[X],J*(r*t*c)*YSq D (W+b) c=j*(r*t*c)*YSq R W (r*t)+
+   j*YSa R W (r*t)*(u7F (r*t) b c).eval W
 namespace Shift
 variable {R:ubN} {r t c b J j:K[X]} (s:Shift D R r t c b J j)
 def eps (t c b:K[X]) (Y₁:K[X][X]):=
@@ -513,25 +513,25 @@ def eps (t c b:K[X]) (Y₁:K[X][X]):=
 def hstar (R:ubN) (t:K[X]) (B:K[X][X]):=(sc R.f1 t 4).comp B
 def fstar (R:ubN) (t:K[X]) (B:K[X][X]):=(sc R.f0 t 5).comp B
 theorem hscale (D:ubN) (r B t:K[X]):
-  liftH D (r*B) (r*t)=r^4*liftH D B t:=by unfold liftH;ring
+ YSa D (r*B) (r*t)=r^4*YSa D B t:=by unfold YSa;ring
 theorem fscale (D:ubN) (r B t:K[X]):
-  liftF D (r*B) (r*t)=r^5*liftF D B t:=by unfold liftF;ring
+ YSq D (r*B) (r*t)=r^5*YSq D B t:=by unfold YSq;ring
 theorem hstar_eval (R:ubN) {t:K[X]} (tn:t≠0) (B:K[X][X]) (x:K[X]):
-  (hstar R t B).eval x=liftH R (B.eval x) t:=by rw[hstar,eval_comp,hval _ tn]
+ (hstar R t B).eval x=YSa R (B.eval x) t:=by rw[hstar,eval_comp,hval _ tn]
 theorem fstar_eval (R:ubN) {t:K[X]} (tn:t≠0) (B:K[X][X]) (x:K[X]):
-  (fstar R t B).eval x=liftF R (B.eval x) t:=by rw[fstar,eval_comp,fval _ tn]
+ (fstar R t B).eval x=YSq R (B.eval x) t:=by rw[fstar,eval_comp,fval _ tn]
 include s
-theorem herr (w:K[X]):J*c^4*D.f1.eval w=j*liftH R (c*w-b) (r*t):=by
+theorem herr (w:K[X]):J*c^4*D.f1.eval w=j*YSa R (c*w-b) (r*t):=by
  have E:=s.h (c*w-b)
- rw[sub_add_cancel,show liftH D (c*w) c=c^4*D.f1.eval w by
-  rw[←hOne,←hscale,mul_one],←mul_assoc] at E
+ rw[sub_add_cancel,show YSa D (c*w) c=c^4*D.f1.eval w by
+  rw[←YSY,←hscale,mul_one],←mul_assoc] at E
  exact E
 theorem ferr (w:K[X]):
-  J*t*c^6*D.f0.eval w=j*(t*c*liftF R (c*w-b) (r*t)+liftH R (c*w-b) (r*t)*
+  J*t*c^6*D.f0.eval w=j*(t*c*YSq R (c*w-b) (r*t)+YSa R (c*w-b) (r*t)*
   ((t.derivative*c-t*c.derivative)*(c*w-b)-t*(b.derivative*c+b*c.derivative))):=by
  have E:=s.f (c*w-b)
- rw[sub_add_cancel,show liftF D (c*w) c=c^5*D.f0.eval w by
-  rw[←fOne,←fscale,mul_one]] at E
+ rw[sub_add_cancel,show YSq D (c*w) c=c^5*D.f0.eval w by
+  rw[←YT3,←fscale,mul_one]] at E
  have et (W:K[X]):(u7F (r*t) b c).eval W=r*((t.derivative*c-t*c.derivative)*W-
    t*(b.derivative*c+b*c.derivative)):=by
   simp only[u7F,eval_add,eval_sub,eval_mul,eval_C,eval_X,derivative_mul,s.dr]
@@ -609,13 +609,13 @@ theorem carry_f {μ V L M:K[X]} (vm:c*μ-b=r*V)
  simp only[pull,eval_mul,eval_C,eval_X,eval_add,eval_comp,taylor_eval,
   hstar_eval _ s.tn,fstar_eval _ s.tn,eval_sub]
  change J*t*c^6*(D.f0.eval Y₁-L*D.f1.eval Y₁)=
-   r^5*(j*(t*c*liftF R B t+liftH R B t*((t.derivative*c-t*c.derivative)*B+t*M)))
+   r^5*(j*(t*c*YSq R B t+YSa R B t*((t.derivative*c-t*c.derivative)*B+t*M)))
  linear_combination fe-(L*t*c^2)*he
 end
 section
 include s
 theorem carry {μ V:K[X]} (vm:c*μ-b=r*V):
-  ∃H K₀ L:K[X][X],pull μ r D.f1=C r^4*H∧pull μ r D.f0=C r^4*(C r*K₀+H*L):=by
+  ∃H K₀ L:K[X][X],pull μ r D.f1=C r^4*H/\pull μ r D.f0=C r^4*(C r*K₀+H*L):=by
  obtain ⟨A,M,lm⟩:=s.fit_eps
  have req (l:ℕ) (u:K[X]) (cp:IsCoprime r u) (P Q:K[X][X])
    (eq:C u*P=C (r^l)*Q):C r^l∣P:=
@@ -627,7 +627,7 @@ theorem carry {μ V:K[X]} (vm:c*μ-b=r*V):
  rw[he] at ke
  linear_combination ke
 theorem leading {μ:K[X]} {H:K[X][X]} (he:pull μ r D.f1=C r^4*H):
-  H.natDegree=4∧H.leadingCoeff=D.gj 2:=by
+  H.natDegree=4/\H.leadingCoeff=D.gj 2:=by
  have nd:(C r*(X:K[X][X])).natDegree=1:=natDegree_C_mul_X _ s.rn
  have hd:(pull μ r D.f1).natDegree=4:=by
   rw[pull,natDegree_comp,nd,natDegree_taylor,D.uhq,mul_one]
@@ -672,26 +672,26 @@ section
 open ubr.S47
 theorem unramified (R:ubN) {N T:K[X]} (x:L₀)
   (an:zmap x (R.gj 2)≠0) (rn:zmap x R.ResY≠0)
-  (nt:zmap x N≠0∨zmap x T≠0) (ct:liftC R N T=0):
-  zmap x (liftH R N T)≠0:=by
+  (nt:zmap x N≠0\/zmap x T≠0) (ct:YSd R N T=0):
+  zmap x (YSa R N T)≠0:=by
  intro zero
  by_cases tx:zmap x T=0
  ·have ne:=nt.resolve_right (not_not.mpr tx)
   apply mul_ne_zero an (pow_ne_zero 4 ne)
-  simpa [liftH,tx] using zero
+  simpa [YSa,tx] using zero
  have t0:T≠0:=fun e=>tx (by rw[e,map_zero])
- have fz:zmap x (liftF R N T)=0:=by
-  unfold liftC at ct
+ have fz:zmap x (YSq R N T)=0:=by
+  unfold YSd at ct
   have e:=congrArg (zmap x) ct
   rw[map_add,map_mul,map_mul,zero,mul_zero,add_zero,map_zero] at e
   exact (mul_eq_zero.mp e).resolve_left tx
  rw[←fval _ t0,←eval_map_apply] at fz
  rw[←hval _ t0,←eval_map_apply] at zero
- have fd:(sc R.f0 T 5).natDegree≤5:=by
+ have fd:(sc R.f0 T 5).natDegree<=5:=by
   refine natDegree_mul_le.trans ?_
   rw[natDegree_C,zero_add,natDegree_scaleRoots]
   exact R.uj0
- have hd:(sc R.f1 T 4).natDegree≤4:=by
+ have hd:(sc R.f1 T 4).natDegree<=4:=by
   rw[hsc,natDegree_scaleRoots,R.uhq]
  have e:=uoN.u7K
   (natDegree_map_le.trans fd) (natDegree_map_le.trans hd) (by decide) fz zero
@@ -706,11 +706,11 @@ variable {R:ubN} {r t c b J j:K[X]} (s:Shift D R r t c b J j)
 include s
 omit s in
 theorem cscale (R:ubN) (d n t:K[X]):
-  liftC R (d*n) (d*t)=d^6*liftC R n t:=by
- rw[liftC,liftC,hscale,fscale,derivative_mul,derivative_mul]
- linear_combination d^5*n*t*liftH R n t*d.derivative*(CharTwo.two_eq_zero (R:=K[X]))
-theorem hpass {N T:K[X]} (nt:IsCoprime N T) (ct:liftC R N (T*t)=0):
-  IsCoprime r (liftH R N (T*t)):=by
+  YSd R (d*n) (d*t)=d^6*YSd R n t:=by
+ rw[YSd,YSd,hscale,fscale,derivative_mul,derivative_mul]
+ linear_combination d^5*n*t*YSa R n t*d.derivative*(CharTwo.two_eq_zero (R:=K[X]))
+theorem hpass {N T:K[X]} (nt:IsCoprime N T) (ct:YSd R N (T*t)=0):
+  IsCoprime r (YSa R N (T*t)):=by
  apply (zcop _ _).mpr
  intro x
  by_cases h:zmap x r=0
@@ -722,15 +722,15 @@ theorem hpass {N T:K[X]} (nt:IsCoprime N T) (ct:liftC R N (T*t)=0):
   exact mul_ne_zero z (u s.rt)
  exact Or.inl h
 theorem journey {μ V n e d:K[X]} (vm:c*μ-b=r*V) (cp:IsCoprime n e)
-  (re:r=d*e) (de:c*D.P-b=d*n) (ce:liftC R (c*D.P-b) (r*t)=0):
-  d∣D.P-μ∧∃h:K[X],IsCoprime r h∧D.f1.eval D.P=d^4*h:=by
+  (re:r=d*e) (de:c*D.P-b=d*n) (ce:YSd R (c*D.P-b) (r*t)=0):
+  d∣D.P-μ/\∃h:K[X],IsCoprime r h/\D.f1.eval D.P=d^4*h:=by
  have dn:d≠0:=left_ne_zero_of_mul (show d*e≠0 by rw[←re];exact s.rn)
  have strip {P:K[X]} (cq:IsCoprime r P):IsCoprime d P:=by rw[re] at cq;exact cq.of_mul_left_left
  have cop:=strip s.rc
  refine ⟨cop.dvd_of_dvd_mul_left ?_,?_⟩
  ·exact ⟨n-e*V,by linear_combination de-vm-V*re⟩
  rw[de,re,mul_assoc,cscale] at ce
- have cn:liftC R n (e*t)=0:=(mul_eq_zero.mp ce).resolve_left (pow_ne_zero _ dn)
+ have cn:YSd R n (e*t)=0:=(mul_eq_zero.mp ce).resolve_left (pow_ne_zero _ dn)
  have E:=s.herr D.P
  rw[de,re,mul_assoc d e t,hscale] at E
  have dp:IsCoprime (d^4) (J*c^4):=strip (s.rJ.mul_right s.rc.pow_right) |>.pow_left
@@ -745,7 +745,6 @@ end
 end udl
 end ProximityPrize.SubmissionBinaryLower.ubQ.ub2
 end UnitFourthNatPass48
-
 section UnitBlockDarbouxReflectSky51
 section
 namespace ProximityPrize.SubmissionBinaryLower.ubQ.ub2
@@ -761,7 +760,7 @@ set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
-local notation (priority := high) "X" => Polynomial.X
+local notation (priority:=high) "X" => Polynomial.X
 variable {D:ubN}
 attribute [local irreducible] Ndom
 open ucb ucZ ucK ubw
@@ -769,7 +768,7 @@ open ucD
 open ProximityPrize.SubmissionBinaryLower.ucH
 open FifthJet uco Twin.Cool.Link.Root
 namespace ubr
-variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
+variable {S:Finset K} {q:ℕ} {u₀ u₁:I->K} {g:Model u₀ u₁ q} {P:K->K[X]} {Az:K->Finset I}
 variable {f:ubr S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
 noncomputable section
 local notation "φ" => algebraMap K[X] RatK
@@ -777,8 +776,8 @@ local notation "E("y")" => eval₂RingHom φ y
 variable {d:Hasse RatK} (N:Native (F:=K) d)
 section
 include N in
-theorem uDFt (a b:K[X]) (y:RatK) (eq:φ a=φ b*y):
-  (φ b)^2*d.d1 y=φ (a.derivative*b+a*b.derivative) ∧
+theorem jd8 (a b:K[X]) (y:RatK) (eq:φ a=φ b*y):
+  (φ b)^2*d.d1 y=φ (a.derivative*b+a*b.derivative)/\
   (φ b)^3*d.d2 y=φ (hasseDeriv 2 a*b^2+a.derivative*b*b.derivative +
     a*b.derivative^2+a*b*hasseDeriv 2 b):=by
  have d1:=congrArg d.d1 eq
@@ -791,20 +790,20 @@ theorem uDFt (a b:K[X]) (y:RatK) (eq:φ a=φ b*y):
  ·linear_combination -(φ b)^2*d2+φ b*φ b.derivative*d1-
    ((φ b)^2*y*φ (hasseDeriv 2 b)+φ b*φ a.derivative*φ b.derivative)*
     CharTwo.two_eq_zero (R:=RatK)
-theorem hom51 (D:ubN) (a b:K[X]) (y:RatK) (eq:φ a=φ b*y):
-  φ (liftH D a b)=φ b^4*E(y) D.f1∧φ (liftF D a b)=φ b^5*E(y) D.f0:=by
- rw[uAih,u7q,quartic_dx]
- simp only[ucH.quartic,liftH,liftF,map_add,map_mul,map_pow,evC,evX,eq]
+theorem kQp (D:ubN) (a b:K[X]) (y:RatK) (eq:φ a=φ b*y):
+  φ (YSa D a b)=φ b^4*E(y) D.f1/\φ (YSq D a b)=φ b^5*E(y) D.f0:=by
+ rw[K2D,u7q,quartic_dx]
+ simp only[ucH.quartic,YSa,YSq,map_add,map_mul,map_pow,evC,evX,eq]
  constructor<;>ring
 include N in
-theorem uCN2 (D:ubN) {a b:K[X]} (bn:b≠0) (y:RatK)
-  (eq:φ a=φ b*y) (z:liftC D a b=0):
+theorem jd9 (D:ubN) {a b:K[X]} (bn:b≠0) (y:RatK)
+  (eq:φ a=φ b*y) (z:YSd D a b=0):
   E(y) D.f0=E(y) D.f1*d.d1 y:=by
- obtain ⟨eh,ef⟩:=hom51 D a b y eq
+ obtain ⟨eh,ef⟩:=kQp D a b y eq
  have hn:φ b≠0:=(_root_.map_ne_zero_iff φ (IsFractionRing.injective K[X] RatK)).mpr bn
  apply mul_left_cancel₀ (pow_ne_zero 6 hn)
  have f:=congrArg φ z
- rw[liftC,map_add,map_mul,map_mul,eh,ef,←(uDFt N a b y eq).1,map_zero] at f
+ rw[YSd,map_add,map_mul,map_mul,eh,ef,←(jd8 N a b y eq).1,map_zero] at f
  linear_combination f-(φ b^6*E(y) D.f1*d.d1 y)*CharTwo.two_eq_zero (R:=RatK)
 namespace LinearJet.Pencil.Reduced.Equiv
 variable (u:v.Equiv w)
@@ -817,7 +816,7 @@ theorem tagD51 (x:Pin f w g P Az) {y:K} (hy:y∈u.V):
   E(u.tag47 y) D.f0=E(u.tag47 y) D.f1*d.d1 (u.tag47 y):=by
  have e:=u.imagecon x hy
  rw[x.cform p u.z u.hz.mem] at e
- exact uCN2 N _ (u.dn hy) (u.tag47 y) (u.uAXh hy) e
+ exact jd9 N _ (u.dn hy) (u.tag47 y) (u.uAXh hy) e
 end LinearJet.Pencil.Reduced.Equiv
 end
 namespace LinearJet.Pencil.Reduced.Equiv
@@ -841,7 +840,7 @@ set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
-local notation (priority := high) "X" => Polynomial.X
+local notation (priority:=high) "X" => Polynomial.X
 variable {D:ubN}
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
@@ -852,27 +851,27 @@ open ubr ugW ub7
 namespace udl
 noncomputable section
 set_option maxHeartbeats 850000
-variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
+variable {S:Finset K} {q:ℕ} {u₀ u₁:I->K} {g:Model u₀ u₁ q} {P:K->K[X]} {Az:K->Finset I}
 variable {f:ubr S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
 open ubr.S47
-theorem uBlj (R:ubN) {N T:K[X]} (x:L₀)
+theorem jdt (R:ubN) {N T:K[X]} (x:L₀)
   (tx:zmap x T≠0) (rn:zmap x R.ResY≠0)
-  (ct:liftC R N T=0):
-  zmap x (liftH R N T)≠0:=by
+  (ct:YSd R N T=0):
+  zmap x (YSa R N T)≠0:=by
  intro zero
  have t0:T≠0:=fun e=>tx (by rw[e,map_zero])
- have fz:zmap x (liftF R N T)=0:=by
-  unfold liftC at ct
+ have fz:zmap x (YSq R N T)=0:=by
+  unfold YSd at ct
   have e:=congrArg (zmap x) ct
   rw[map_add,map_mul,map_mul,zero,mul_zero,add_zero,map_zero] at e
   exact (mul_eq_zero.mp e).resolve_left tx
  rw[←fval _ t0,←eval_map_apply] at fz
  rw[←hval _ t0,←eval_map_apply] at zero
- have fd:(sc R.f0 T 5).natDegree≤5:=by
+ have fd:(sc R.f0 T 5).natDegree<=5:=by
   refine natDegree_mul_le.trans ?_
   rw[natDegree_C,zero_add,natDegree_scaleRoots]
   exact R.uj0
- have hd:(sc R.f1 T 4).natDegree≤4:=by
+ have hd:(sc R.f1 T 4).natDegree<=4:=by
   rw[hsc,natDegree_scaleRoots,R.uhq]
  have e:=uoN.u7K
   (natDegree_map_le.trans fd) (natDegree_map_le.trans hd) (by decide) fz zero
@@ -895,26 +894,26 @@ set_option maxRecDepth 5600
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "L" => AlgebraicClosure K
-local notation (priority := high) "X" => Polynomial.X
+local notation (priority:=high) "X" => Polynomial.X
 variable {D:ubN}
 open ube ubQ ubQ.ub2 ubQ.ub2.ubr
 attribute [local irreducible] Ndom
 open ubQ.ub2.ugW (zcop zmap zapply)
-variable {U:Finset K} {P S:K→ K[X]} {r t u g:K[X]} {ix loss:ℕ}
+variable {U:Finset K} {P S:K->K[X]} {r t u g:K[X]} {ix loss:ℕ}
 namespace udI
 noncomputable section
 variable (a:udI D U P S r t u g ix loss)
 section
 def unJ (D:ubN) (r t:K[X]):=
-  (Finset.univ.image x ∪ (D.ResY.map ι).roots.toFinset).filter (openAt r t)
-theorem uAbF (σ:L≃ₐ[K]L) (v:L) (p:K[X]):
+ (Finset.univ.image x ∪ (D.ResY.map ι).roots.toFinset).filter (ke4 r t)
+theorem jcu (σ:L≃ₐ[K]L) (v:L) (p:K[X]):
   zmap (σ v) p=σ (zmap v p):=by
   induction p using Polynomial.induction_on' with
   | add p q hp hq=>rw[map_add,map_add,map_add,hp,hq]
   | monomial n a=>
    simp only[zapply,Polynomial.map_monomial,eval_monomial,map_mul,map_pow]
    rw[show σ (ι a)=ι a from σ.commutes _]
-theorem uDgr (D:ubN) (r t:K[X]) (σ:L≃ₐ[K]L) (v:L)
+theorem jdu (D:ubN) (r t:K[X]) (σ:L≃ₐ[K]L) (v:L)
   (hv:v∈unJ D r t):σ v∈unJ D r t:=by
   obtain ⟨e,hr,ht⟩:=Finset.mem_filter.mp hv
   refine Finset.mem_filter.mpr ⟨?_,?_,?_⟩
@@ -924,15 +923,15 @@ theorem uDgr (D:ubN) (r t:K[X]) (σ:L≃ₐ[K]L) (v:L)
     exact Or.inl (Finset.mem_image.mpr ⟨i,hi,(σ.commutes _).symm⟩)
    ·right
     rw[Multiset.mem_toFinset,mem_roots (mapped D.ResY_ne_zero),IsRoot,←zapply] at k ⊢
-    rw[uAbF,k,map_zero]
-  ·rw[uAbF]
+    rw[jcu,k,map_zero]
+  ·rw[jcu]
    exact (_root_.map_ne_zero _).mpr hr
-  ·rw[uAbF]
+  ·rw[jcu]
    exact (_root_.map_ne_zero _).mpr ht
-theorem uApL {p:K[X]} (c:IsCoprime p Ndom) (i:I):zmap (x i) p≠0:=by
-  change (p.map ι).eval (ι (BinaryIRSProfile.domain i))≠0
-  rw[eval_map_apply]
-  exact (_root_.map_ne_zero _).mpr (usH c i)
+theorem jcI {p:K[X]} (c:IsCoprime p Ndom) (i:I):zmap (x i) p≠0:=by
+ change (p.map ι).eval (ι (BinaryIRSProfile.domain i))≠0
+ rw[eval_map_apply]
+ exact (_root_.map_ne_zero _).mpr (usH c i)
 include a in
 theorem uBOc (clean:∀j∈U,IsCoprime (S j) D.ResY)
   {v:L} (hv:v∈unJ D r t) (j:K) (hj:j∈U):zmap v (S j*t)≠0:=by
@@ -941,19 +940,19 @@ theorem uBOc (clean:∀j∈U,IsCoprime (S j) D.ResY)
   refine mul_ne_zero ?_ ht
   rcases Finset.mem_union.mp e with k|k
   ·obtain ⟨i,hi,rfl⟩:=Finset.mem_image.mp k
-   exact uApL (a.base _ hj).2.2.1 i
+   exact jcI (a.base _ hj).2.2.1 i
   ·rw[Multiset.mem_toFinset,mem_roots (mapped D.ResY_ne_zero),IsRoot,←zapply] at k
    exact ((zcop _ _).mp (clean j hj) v).resolve_right (not_not.mpr k)
 end
 section
 theorem Ground.uBOa {M:Finset L} (d:Ground M U D P S r t u g):
-  unJ D r t⊆M:=by
-  intro i hi
-  exact (Finset.union_subset d.grid d.cash) (Finset.mem_filter.mp hi).1
+ unJ D r t⊆M:=by
+ intro i hi
+ exact (Finset.union_subset d.grid d.cash) (Finset.mem_filter.mp hi).1
 include a
 theorem uBOd:
   (∑v∈unJ D r t,rootMultiplicity v (uho D))+
-    (20*r.natDegree+9*u.natDegree+19*t.natDegree+6*g.natDegree)≤ D.ResY.natDegree:=by
+    (20*r.natDegree+9*u.natDegree+19*t.natDegree+6*g.natDegree)<=D.ResY.natDegree:=by
   obtain ⟨M,d⟩:=(ground:∃M,Ground M U D P S r t u g)
   have s:=d.uBOa
   have e:uho D=D.ResY.map ι:=by
@@ -971,7 +970,7 @@ theorem uBOd:
    rw[(a.empty v (Finset.mem_filter.mp hv).2).1,add_zero,e]
    exact le_rfl
   ·rw[zero_add]
-   by_cases op:openAt r t v
+   by_cases op:ke4 r t v
    ·rw[(a.empty v op).1];exact Nat.zero_le _
    ·have h:=(a.covered v op).1
     rw[e] at h;exact h
@@ -989,7 +988,7 @@ theorem uBOb {j:K} (hj:j∈U):
   ·next hv=>rw[(a.empty v (Finset.mem_filter.mp hv).2).2.1,add_zero]
   ·next hv=>
    rw[zero_add]
-   by_cases op:openAt r t v
+   by_cases op:ke4 r t v
    ·rw[(a.empty v op).2.1]
     symm
     by_cases ex:zmap v (S j*t)=0
@@ -1000,14 +999,14 @@ theorem uBOb {j:K} (hj:j∈U):
       refine Finset.mem_filter.mpr ⟨Finset.mem_union.mpr (Or.inr ?_),op⟩
       rw[Multiset.mem_toFinset,mem_roots (mapped D.ResY_ne_zero),IsRoot,←zapply]
       exact e
-     exact ord_zero (udl.uBlj D v ex re (a.graph j hj).1)
+     exact ord_zero (udl.jdt D v ex re (a.graph j hj).1)
    ·exact ((a.covered v op).2 j hj).symm
 end
 section
 open ugI
 open ucH.uco.Grove
-theorem uDgn (s:ubh D) (r t:K[X]):
-  (∑v∈unJ D r t,u1j s v)+495*D.n0+431*D.n1 ≤
+theorem jdv (s:ubh D) (r t:K[X]):
+  (∑v∈unJ D r t,u1j s v)+495*D.n0+431*D.n1<=
     1755*2097152+778*D.n3+97*(off s).card:=by
   let M:=Finset.univ.image x ∪ (D.ResY.map ι).roots.toFinset
   have e:unJ D r t⊆M:=Finset.filter_subset _ _
@@ -1021,22 +1020,22 @@ theorem uDgn (s:ubh D) (r t:K[X]):
    ·contradiction
    ·rfl
   rw[Finset.sum_eq_zero p0,add_zero]
-  have p (i:I):u1j s (x i)+495*zero D i+431*one D i≤1755+778*three D i+97*flag (i∈off s):=by
-   rw[uAp8]
-   unfold area51 zero one three flag
+  have p (i:I):u1j s (x i)+495*zero D i+431*one D i<=1755+778*three D i+97*flag (i∈off s):=by
+   rw[kIA]
+   unfold kIr zero one three flag
    split_ifs<;>omega
   have c:=Finset.sum_le_sum (s:=Finset.univ) fun i _=>p i
-  simp only[Finset.sum_add_distrib,←Finset.mul_sum,sums0,sums1,sums3,flag_sum,
+  simp only[Finset.sum_add_distrib,←Finset.mul_sum,YSZ,YT0,YT1,flag_sum,
    Finset.filter_mem_eq_inter,Finset.univ_inter,Finset.sum_const,
    Finset.card_univ,BinaryIRSProfile.card_index,smul_eq_mul] at c
   exact c
 include a in
 theorem u8u {j:K} (hj:j∈U) {i:I}
   (hi:i∈uff D (P j) (S j*t) t):
-  x i∈unJ D r t∧hit51 D (P j) (S j*t) (x i)=true:=by
+  x i∈unJ D r t/\kIh D (P j) (S j*t) (x i)=true:=by
   obtain ⟨_,ht,e⟩:=Finset.mem_filter.mp hi
   refine ⟨Finset.mem_filter.mpr ⟨Finset.mem_union.mpr
-   (Or.inl (Finset.mem_image_of_mem _ (Finset.mem_univ _))),uApL a.rc i,?_⟩,?_⟩
+   (Or.inl (Finset.mem_image_of_mem _ (Finset.mem_univ _))),jcI a.rc i,?_⟩,?_⟩
   ·change (t.map ι).eval (ι (BinaryIRSProfile.domain i))≠0
    rw[eval_map_apply]
    exact (_root_.map_ne_zero _).mpr ht
@@ -1044,50 +1043,50 @@ theorem u8u {j:K} (hj:j∈U) {i:I}
    exact decide_eq_true e
 include a in
 theorem uDgq {j:K} (hj:j∈U):
-  (uff D (P j) (S j*t) t).card≤(∑v∈unJ D r t,(if hit51 D (P j) (S j*t) v then 1 else 0)):=by
-  let F:=uff D (P j) (S j*t) t
-  have e:F.image x⊆unJ D r t:=by
-   intro z hz
-   obtain ⟨i,hi,rfl⟩:=Finset.mem_image.mp hz
-   exact (a.u8u hj hi).1
-  apply le_trans _ (Finset.sum_le_sum_of_subset e)
-  rw[Finset.sum_image x_inj.injOn]
-  refine le_of_eq ?_
-  have p (i:I) (hi:i∈F):(if hit51 D (P j) (S j*t) (x i) then 1 else 0:ℕ)=1:=
-   if_pos (a.u8u hj hi).2
-  exact ((Finset.sum_congr rfl p).trans (by simp[F])).symm
+ (uff D (P j) (S j*t) t).card<=(∑v∈unJ D r t,(if kIh D (P j) (S j*t) v then 1 else 0)):=by
+ let F:=uff D (P j) (S j*t) t
+ have e:F.image x⊆unJ D r t:=by
+  intro z hz
+  obtain ⟨i,hi,rfl⟩:=Finset.mem_image.mp hz
+  exact (a.u8u hj hi).1
+ apply le_trans _ (Finset.sum_le_sum_of_subset e)
+ rw[Finset.sum_image x_inj.injOn]
+ refine le_of_eq ?_
+ have p (i:I) (hi:i∈F):(if kIh D (P j) (S j*t) (x i) then 1 else 0:ℕ)=1:=
+  if_pos (a.u8u hj hi).2
+ exact ((Finset.sum_congr rfl p).trans (by simp[F])).symm
 include a in
 theorem uDgp {j:K} (hj:j∈U):
-  1479061≤(∑v∈unJ D r t,(if hit51 D (P j) (S j*t) v then 1 else 0))+loss:=by
-  apply (a.many j hj).trans
-  apply Nat.add_le_add_right
-  let F:=uff D (P j) (S j*t) t
-  have e:F.image x⊆unJ D r t:=by
-   intro z hz
-   obtain ⟨i,hi,rfl⟩:=Finset.mem_image.mp hz
-   exact (a.u8u hj hi).1
-  apply le_trans _ (Finset.sum_le_sum_of_subset e)
-  rw[Finset.sum_image x_inj.injOn]
-  refine le_of_eq ?_
-  have p (i:I) (hi:i∈F):(if hit51 D (P j) (S j*t) (x i) then 1 else 0:ℕ)=1:=
-   if_pos (a.u8u hj hi).2
-  exact ((Finset.sum_congr rfl p).trans (by simp[F])).symm
+ 1479061<=(∑v∈unJ D r t,(if kIh D (P j) (S j*t) v then 1 else 0))+loss:=by
+ apply (a.many j hj).trans
+ apply Nat.add_le_add_right
+ let F:=uff D (P j) (S j*t) t
+ have e:F.image x⊆unJ D r t:=by
+  intro z hz
+  obtain ⟨i,hi,rfl⟩:=Finset.mem_image.mp hz
+  exact (a.u8u hj hi).1
+ apply le_trans _ (Finset.sum_le_sum_of_subset e)
+ rw[Finset.sum_image x_inj.injOn]
+ refine le_of_eq ?_
+ have p (i:I) (hi:i∈F):(if kIh D (P j) (S j*t) (x i) then 1 else 0:ℕ)=1:=
+  if_pos (a.u8u hj hi).2
+ exact ((Finset.sum_congr rfl p).trans (by simp[F])).symm
 end
 section
 open ugI
 open ucH.uco.Grove
 include a in
 theorem uDgs {j:K} (hj:j∈U) {B:ℕ}
-  (work:∀v∈unJ D r t,uATC D (P j) (S j*t) B v):
+  (work:∀v∈unJ D r t,kIw D (P j) (S j*t) B v):
   let V:=unJ D r t
   let R:=∑v∈V,r51 D (P j) (S j*t) v
   let T:=∑v∈V,usW D (P j) (S j*t) B v
-  T≤2*R∧R+2*1479061≤ T+2*(loss+D.n0+D.n1):=by
+  T<=2*R/\R+2*1479061<=T+2*(loss+D.n0+D.n1):=by
   intro V R T
   let A:=r51 D (P j) (S j*t)
   let M:=usW D (P j) (S j*t) B
   let F:=uff D (P j) (S j*t) t
-  have p (v:L) (hv:v∈V):A v≤ M v∧M v≤2*A v:=by
+  have p (v:L) (hv:v∈V):A v<=M v/\M v<=2*A v:=by
    obtain ⟨x,y,_⟩:=work v hv
    exact ⟨by unfold A M;omega,y⟩
   constructor
@@ -1098,9 +1097,9 @@ theorem uDgs {j:K} (hj:j∈U) {B:ℕ}
    intro z hz
    obtain ⟨i,hi,rfl⟩:=Finset.mem_image.mp hz
    exact (a.u8u hj (Finset.mem_sdiff.mp hi).1).1
-  have xh (i:I) (hi:i∈F\low D):2≤ M (x i)-A (x i):=by
+  have xh (i:I) (hi:i∈F\low D):2<=M (x i)-A (x i):=by
    obtain ⟨hit,n⟩:=Finset.mem_sdiff.mp hi
-   have k:2≤ D.k i:=by
+   have k:2<=D.k i:=by
     by_contra! h
     exact n (Finset.mem_filter.mpr ⟨Finset.mem_univ _,h⟩)
    obtain ⟨xo,xe⟩:=a.u8u hj hit
@@ -1108,7 +1107,7 @@ theorem uDgs {j:K} (hj:j∈U) {B:ℕ}
    have:=g i rfl k xe
    unfold A M
    omega
-  have gain:2*(F\low D).card≤∑v∈V,(M v-A v):=by
+  have gain:2*(F\low D).card<=∑v∈V,(M v-A v):=by
    apply le_trans _ (Finset.sum_le_sum_of_subset e)
    rw[Finset.sum_image x_inj.injOn]
    have h:=Finset.sum_le_sum xh
@@ -1119,9 +1118,9 @@ theorem uDgs {j:K} (hj:j∈U) {B:ℕ}
    rw[←Finset.sum_add_distrib]
    exact Finset.sum_congr rfl fun v hv=>Nat.add_sub_of_le (p v hv).1
   have co:=a.many j hj
-  have l:F.card≤(F\low D).card+(low D).card:=Finset.card_le_card_sdiff_add_card
+  have l:F.card<=(F\low D).card+(low D).card:=Finset.card_le_card_sdiff_add_card
   rw[low_card] at l
-  change 1479061≤ F.card+loss at co
+  change 1479061<=F.card+loss at co
   omega
 end
 end
@@ -1137,7 +1136,7 @@ set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "L" => AlgebraicClosure K
-local notation (priority := high) "X" => Polynomial.X
+local notation (priority:=high) "X" => Polynomial.X
 noncomputable section
 variable {D:ubN}
 open Jet49
@@ -1153,11 +1152,11 @@ variable {dL:Hasse (FractionRing L[X])} (NL:Native (F:=L) dL)
 variable {d:Hasse (FractionRing K[X])} (N:Native (F:=K) d)
 local notation "EK" => FractionRing K[X]
 local notation "E("y")" => eval₂RingHom φ y
-variable {U:Finset K} {P S:K→ K[X]} {r t u g:K[X]} {ix loss:ℕ}
+variable {U:Finset K} {P S:K->K[X]} {r t u g:K[X]} {ix loss:ℕ}
 variable (a:udI D U P S r t u g ix loss)
-theorem uDjI (D:ubN) (P Q:K[X]) (B:ℕ) (W:Finset L) (plan:Bool):
+theorem jdw (D:ubN) (P Q:K[X]) (B:ℕ) (W:Finset L) (plan:Bool):
   (∑v∈W,utK D P Q B v plan)=
-   (if plan then 21 else 20)*(∑v∈W,if hit51 D P Q v then 1 else 0)+
+   (if plan then 21 else 20)*(∑v∈W,if kIh D P Q v then 1 else 0)+
    (if plan then 6 else 8)*(∑v∈W,r51 D P Q v)+
     (if plan then (∑v∈W,usW D P Q B v) else 0):=by
   cases plan
@@ -1170,37 +1169,37 @@ theorem uDjI (D:ubN) (P Q:K[X]) (B:ℕ) (W:Finset L) (plan:Bool):
    apply Finset.sum_congr rfl
    intro v _
    split<;> simp
-def Base44 (D:ubN) (U:Finset K) (P S:K→ K[X]) (r t u g:K[X])
-  (loss:ℕ) (F:Bool→ u9q) (dL:Hasse EL) (y:K→ EK) (T:K→ℕ):=
-  ∀j∈U,∃A R:ℕ,1479061≤ A+loss ∧ (uff D (P j) (S j*t) t).card≤A ∧
-   R+(4*r.natDegree+u.natDegree+4*t.natDegree+g.natDegree) =
-      (liftH D (P j) (S j*t)).natDegree ∧
-   T j≤2*R∧R+2*1479061≤ T j+2*(loss+D.n0+D.n1) ∧
-   ∀plan:Bool,(F plan).provided D.f1 D.f0 (r*t) dL (y j)
-      ((if plan then 21 else 20)*A+(if plan then 6 else 8)*R+(if plan then T j else 0)) (T j)
+def kQB (D:ubN) (U:Finset K) (P S:K->K[X]) (r t u g:K[X])
+ (loss:ℕ) (F:Bool->u9q) (dL:Hasse EL) (y:K->EK) (T:K->ℕ):=
+ ∀j∈U,∃A R:ℕ,1479061<=A+loss/\(uff D (P j) (S j*t) t).card<=A/\
+  R+(4*r.natDegree+u.natDegree+4*t.natDegree+g.natDegree) =
+   (YSa D (P j) (S j*t)).natDegree/\
+  T j<=2*R/\R+2*1479061<=T j+2*(loss+D.n0+D.n1)/\
+  ∀plan:Bool,(F plan).provided D.f1 D.f0 (r*t) dL (y j)
+   ((if plan then 21 else 20)*A+(if plan then 6 else 8)*R+(if plan then T j else 0)) (T j)
 include a N NL in
-theorem uAuy (ct:ChartNative47 D) (s:ubh D) (k:∀i,D.k i≤3)
+theorem kQE (ct:ChartNative47 D) (s:ubh D) (k:∀i,D.k i<=3)
   (clean:∀j∈U,IsCoprime (S j) D.ResY)
-  (y:K→ EK) (eq:∀j∈U,φ (P j)=φ (S j*t)*y j)
+  (y:K->EK) (eq:∀j∈U,φ (P j)=φ (S j*t)*y j)
   (dy:∀j∈U,E(y j) D.f0=E(y j) D.f1*d.d1 (y j)):
-  ∃ (F:Bool→ u9q) (T:K→ℕ),
+  ∃ (F:Bool->u9q) (T:K->ℕ),
    13*(F false).cost+12*(F true).cost+25*(495*D.n0+431*D.n1)+
-      25*64*(20*r.natDegree+9*u.natDegree+19*t.natDegree+6*g.natDegree) ≤
-    25*(1755*2097152+778*D.n3+97*(off s).card+64*D.ResY.natDegree) ∧
-    Base44 D U P S r t u g loss F dL y T:=by
+      25*64*(20*r.natDegree+9*u.natDegree+19*t.natDegree+6*g.natDegree)<=
+    25*(1755*2097152+778*D.n3+97*(off s).card+64*D.ResY.natDegree)/\
+    kQB D U P S r t u g loss F dL y T:=by
   let W:=udI.unJ D r t
   let Q:=fun j=>S j*t
-  let B:=U.sup (fun j=>(liftH D (P j) (Q j)).natDegree)
-  have cap (v:L) (_:v∈W) (j:K) (hj:j∈U):r51 D (P j) (Q j) v≤ B:=by
-   have p:=udI.upto_ord {v} (liftH D (P j) (Q j))
+  let B:=U.sup (fun j=>(YSa D (P j) (Q j)).natDegree)
+  have cap (v:L) (_:v∈W) (j:K) (hj:j∈U):r51 D (P j) (Q j) v<=B:=by
+   have p:=udI.upto_ord {v} (YSa D (P j) (Q j))
    rw[Finset.sum_singleton] at p
-   exact p.trans (Finset.le_sup (f:=fun i=>(liftH D (P i) (Q i)).natDegree) hj)
+   exact p.trans (Finset.le_sup (f:=fun i=>(YSa D (P i) (Q i)).natDegree) hj)
   have ev (j:K) (hj:j∈U):φ (P j)/φ (Q j)=y j:=by
    have bn:φ (Q j)≠0:=(_root_.map_ne_zero_iff _ (IsFractionRing.injective K[X] EK)).mpr (a.qn hj)
    rw[eq j hj]
    exact mul_div_cancel_left₀ _ bn
   obtain ⟨F,cost,work,paid⟩:=fill NL N ct s k B U P Q (r*t) W
-   (udI.uDgr D r t) (fun v hv=>by
+   (udI.jdu D r t) (fun v hv=>by
     obtain ⟨v₁,v₂⟩:=(Finset.mem_filter.mp hv).2
     rw[Polynomial.map_mul,eval_mul]
     exact mul_ne_zero v₁ v₂)
@@ -1208,7 +1207,7 @@ theorem uAuy (ct:ChartNative47 D) (s:ubh D) (k:∀i,D.k i≤3)
    (fun j hj=>by rw[ev j hj];exact dy j hj) (Scene.load NL)
   refine ⟨F,(fun j=>∑v∈W,usW D (P j) (Q j) B v),?_,?_⟩
   ·rw[Finset.sum_add_distrib,←Finset.mul_sum] at cost
-   have b:=udI.uDgn s r t
+   have b:=udI.jdv s r t
    have p:=a.uBOd
    unfold W at cost
    omega
@@ -1217,12 +1216,12 @@ theorem uAuy (ct:ChartNative47 D) (s:ubh D) (k:∀i,D.k i≤3)
   refine ⟨_,_,a.uDgp hj,a.uDgq hj,a.uBOb hj,b.1,b.2,?_⟩
   intro plan
   have p:=paid j hj plan
-  rw[ev j hj,uDjI] at p
+  rw[ev j hj,jdw] at p
   exact p
 end ugI
 namespace ug1
 variable {W T:ℕ}
-theorem uBV0 (s:At D W T) (j:ℕ):(bot D W T j).derivative=0:=by
+theorem jdx (s:At D W T) (j:ℕ):(bot D W T j).derivative=0:=by
   unfold bot
   by_cases n:(f D).coeff (2*j)=0
   ·rw[n,reflect_zero,map_zero]
@@ -1231,21 +1230,21 @@ theorem uBV0 (s:At D W T) (j:ℕ):(bot D W T j).derivative=0:=by
   apply mul_left_cancel₀ (X_ne_zero (R:=L))
   rw[mul_zero,flip _ _ 0 (by rw[mul_assoc] at b ⊢;omega) (by omega),(native D j).2.1]
   simp
-theorem uBA9 (ct:ChartNative47 D) (s:At D W T):
+theorem jcZ (ct:ChartNative47 D) (s:At D W T):
   Plane51 (curve D W T).h (curve D W T).f:=by
   constructor
-  ·apply ucH.uco.ug1.evenFlat
+  ·apply ucH.uco.ug1.YRK
    intro i hi
    rw[show i=2*(i/2)+1 by omega,coeff_hz]
   ·apply AddMonoidAlgebra.ext;apply Finsupp.ext;intro j
    rw[coeff_dXBi,coeff_zero]
    rcases Nat.even_or_odd j with ⟨k,e⟩|⟨k,e⟩
    ·rw[←two_mul] at e
-    rw[e,(coeff_f ct k).1,uBV0 s]
+    rw[e,(coeff_f ct k).1,jdx s]
    ·rw[e,(coeff_f ct k).2]
     ext i
     rw[coeff_derivative,coeff_derivative,coeff_zero,←Nat.cast_succ,←Nat.cast_succ]
-    rcases (show (i+1)%2=0∨(i+1+1)%2=0 by omega) with u|u
+    rcases (show (i+1)%2=0\/(i+1+1)%2=0 by omega) with u|u
     ·rw[CharTwo.natCast_eq_mod (i+1),u,Nat.cast_zero,mul_zero]
     ·rw[CharTwo.natCast_eq_mod (i+1+1),u,Nat.cast_zero,mul_zero,zero_mul]
   ·apply AddMonoidAlgebra.ext;apply Finsupp.ext;intro j
@@ -1264,22 +1263,22 @@ local notation "EK" => FractionRing K[X]
 local notation "E("y")" => eval₂RingHom φ y
 open ucH.uco.ug1
 include NL in
-theorem uDh6 (v:Curve L) (pl:Plane51 v.h v.f) (prim:v.Prim) (an:v.a≠0)
+theorem jdy (v:Curve L) (pl:Plane51 v.h v.f) (prim:v.Prim) (an:v.a≠0)
   (rn:resultant v.f v.h 5 4≠0)
-  (U:Finset K) (ne:U.Nonempty) (y:K→ EL) (r:K→ℕ)
+  (U:Finset K) (ne:U.Nonempty) (y:K->EL) (r:K->ℕ)
   (reg:∀ j∈U,high 0 (y j))
   (graph:∀j∈U,V(y j) v.f=V(y j) v.h*dL.d1 (y j))
   (hr:∀j∈U,high (r j) (V(y j) v.h))
   (he:∀j∈U,¬high (r j+1) (V(y j) v.h)):
-  ∃ (R:Bool→ _root_.ProximityPrize.SubmissionBinaryLower.ucH.uco.Grove.Rack L) (T:K→ℕ),
-   13*(R false).cost+12*(R true).cost≤25*64*(resultant v.f v.h 5 4).rootMultiplicity 0 ∧
-   ∀j∈U,r j≤ T j∧T j≤2*r j ∧
-    ∀plan:Bool,paidUp (R plan) v.h v.f dL (y j)
+  ∃ (R:Bool->_root_.ProximityPrize.SubmissionBinaryLower.ucH.uco.Grove.Rack L) (T:K->ℕ),
+   13*(R false).cost+12*(R true).cost<=25*64*(resultant v.f v.h 5 4).rootMultiplicity 0/\
+   ∀j∈U,r j<=T j/\T j<=2*r j/\
+    ∀plan:Bool,kmw (R plan) v.h v.f dL (y j)
       ((if plan then 6 else 8)*r j+(if plan then T j else 0)) (T j):=by
   let B:=U.sup r
-  obtain ⟨g,ga,gp,gn,m,f,h,q⟩:=uBDh NL v prim an rn U y r B reg graph hr he
+  obtain ⟨g,ga,gp,gn,m,f,h,q⟩:=kIB NL v prim an rn U y r B reg graph hr he
    (fun j hj=>Finset.le_sup (f:=r) hj)
-  let a:Scene g B v.h v.f:=⟨0,pl,root51,by simpa using f,by simpa using h⟩
+  let a:Scene g B v.h v.f:=⟨0,pl,kJP,by simpa using f,by simpa using h⟩
   obtain ⟨i,hi⟩:=ne
   letI:Nonempty (g.Sect B):=⟨(q i hi).choose⟩
   have q':=q
@@ -1287,12 +1286,12 @@ theorem uDh6 (v:Curve L) (pl:Plane51 v.h v.f) (prim:v.Prim) (an:v.a≠0)
   obtain ⟨R,c,w⟩:=Scene.load NL a false 0 false (U.image s)
    ⟨ga,gp,gn,by intro h;contradiction⟩
   rw[m,bounty] at c
-  let T (j:K):=rate51 false (s j).M (s j).r B
+  let T (j:K):=kmv false (s j).M (s j).r B
   refine ⟨R,T,by simpa only [Bool.false_eq_true,ite_false,zero_add,mul_assoc] using c,?_⟩
   intro j hj
-  have b:=uBDa false (s j) gp
+  have b:=kmz false (s j) gp
   have e:=(eq j hj).1
-  change 3*(s j).r≤2*T j∧T j≤2*(s j).r at b
+  change 3*(s j).r<=2*T j/\T j<=2*(s j).r at b
   refine ⟨by omega,by omega,?_⟩
   intro plan
   by_cases pos:0<(s j).r
@@ -1301,22 +1300,22 @@ theorem uDh6 (v:Curve L) (pl:Plane51 v.h v.f) (prim:v.Prim) (an:v.a≠0)
     simpa [a,Scene.point] using (eq _ hj).2
    have k:=w _ (Finset.mem_image_of_mem s hj) (y j) (graph j hj) g0 (Or.inr pos) plan
    rw[←e]
-   cases plan<;> simpa [Grove.earned,fit51,T] using k
+   cases plan<;> simpa [Grove.earned,kmp,T] using k
   ·exact Or.inr ⟨by split_ifs<;> omega,reg j hj⟩
 end ugI
 namespace ug1
 open ucH.uco.ug1
-theorem uCXX (D:ubN) (ct:ChartNative47 D) (ix:ℕ):
+theorem kQF (D:ubN) (ct:ChartNative47 D) (ix:ℕ):
   let W:=1048575+ix
-  ∃ (δ:ℕ) (v:Curve L),δ≤4*ix+2∧v.a≠0∧v.Prim ∧
-   resultant v.f v.h 5 4≠0 ∧
-   rootMultiplicity 0 (resultant v.f v.h 5 4)+D.ResY.natDegree+16*ix+4≤(20*1048575+9*cost D-4)+9*δ ∧
+  ∃ (δ:ℕ) (v:Curve L),δ<=4*ix+2/\v.a≠0/\v.Prim/\
+   resultant v.f v.h 5 4≠0/\
+   rootMultiplicity 0 (resultant v.f v.h 5 4)+D.ResY.natDegree+16*ix+4<=(20*1048575+9*cost D-4)+9*δ /\
    View W (4*1048575+cost D+δ) (N47.h D) (N47.f D) v.h v.f:=by
   intro W
-  have wt:5242875≤ D.W_F+1:=D.hWF_lo
+  have wt:5242875<=D.W_F+1:=D.hWF_lo
   have hh:H D=4*1048575+cost D:=by unfold N47.H cost;rw[show wY=1048575 from rfl];omega
   have rr:R D=20*1048575+9*cost D-4:=by
-   clear * - wt
+   clear*- wt
    unfold R N47.H cost
    rw[show wY=1048575 from rfl]
    generalize D.W_F=z at wt ⊢
@@ -1335,20 +1334,20 @@ theorem uCXX (D:ubN) (ct:ChartNative47 D) (ix:ℕ):
    have native:=u2T D
    constructor
    ·rw[h,derivative_map,native.hy,Polynomial.map_zero]
-   ·rw[f,←mapDx,native.fx,Polynomial.map_zero]
-   ·rw[f,h,derivative_map,native.fy,mapDx]
+   ·rw[f,←YSp,native.fx,Polynomial.map_zero]
+   ·rw[f,h,derivative_map,native.fy,YSp]
   refine ⟨δ,_,by omega,mirror_a ct _ _,q,n,?_,
-    ⟨by omega,Nat.even_iff.mpr k.1,k.caps.1,k.caps.2,mirror_h ct _ _,mirror_f ct k,pl,uBA9 ct k⟩⟩
+    ⟨by omega,Nat.even_iff.mpr k.1,k.caps.1,k.caps.2,mirror_h ct _ _,mirror_f ct k,pl,jcZ ct k⟩⟩
   unfold R N47.H at *
   omega
-theorem uD0M (ct:ChartNative47 D) (ix:ℕ)
-  (roof:ix=0 ∨ LinearJet.Pencil.Reduced.uez.uj3 D ix):
-  ∃T:ℕ,At D (1048575+ix) T∧T≤ H D+2:=by
+theorem jdz (ct:ChartNative47 D) (ix:ℕ)
+  (roof:ix=0\/LinearJet.Pencil.Reduced.uez.uj3 D ix):
+  ∃T:ℕ,At D (1048575+ix) T/\T<=H D+2:=by
  rcases roof with rfl|roof
  ·simpa using upper ct 0
  let T:=H D+1+(H D+1+(1048575+ix))%2
- have q:H D+1≤ T∧T≤ H D+2:=by unfold T;omega
- have wt:5242875≤ D.W_F+1:=D.hWF_lo
+ have q:H D+1<=T/\T<=H D+2:=by unfold T;omega
+ have wt:5242875<=D.W_F+1:=D.hWF_lo
  refine ⟨T,⟨by unfold T;omega,?_,?_⟩,q.2⟩
  ·intro j n
   have d:=le_natDegree_of_ne_zero n
@@ -1358,8 +1357,8 @@ theorem uD0M (ct:ChartNative47 D) (ix:ℕ)
   have hz:D.f1.coeff (2*j)=D.gj i:=D.ukh i
   rw[h,coeff_map,hz,coe_mapRingHom,natDegree_map]
   rw[Nat.mul_add]
-  change (D.gj i).natDegree+(2*j*wY+wY)+2*j*ix≤D.W_F+1 at s
-  clear * - q s wt; unfold N47.H at q; unfold wY at s
+  change (D.gj i).natDegree+(2*j*wY+wY)+2*j*ix<=D.W_F+1 at s
+  clear*- q s wt;unfold N47.H at q;unfold wY at s
   omega
  intro j n
  have d:=le_natDegree_of_ne_zero n
@@ -1369,36 +1368,36 @@ theorem uD0M (ct:ChartNative47 D) (ix:ℕ)
  have hz:D.f0.coeff (2*j)=Mi D i:=D.uvp i
  rw[f,coeff_map,hz,coe_mapRingHom,natDegree_map]
  rw[Nat.mul_add]
- change (Mi D i).natDegree+2*j*wY+2*j*ix≤D.W_F+ix at s
+ change (Mi D i).natDegree+2*j*wY+2*j*ix<=D.W_F+ix at s
  rw [←Nat.add_assoc (Mi D i).natDegree]
  refine le_trans (Nat.add_le_add_right s 2) ?_
- clear * - q wt
+ clear*- q wt
  unfold N47.H at q
  omega
-theorem uCSI (ct:ChartNative47 D) (ix:ℕ) (roof:ix=0 ∨ LinearJet.Pencil.Reduced.uez.uj3 D ix):
+theorem jdA (ct:ChartNative47 D) (ix:ℕ) (roof:ix=0\/LinearJet.Pencil.Reduced.uez.uj3 D ix):
+ let W:=1048575+ix
+ ∃T:ℕ,At D W T/\T<=H D+2/\(curve D W T).Prim:=by
+ intro W
+ obtain ⟨m,e,k⟩:=jdz ct ix roof
+ have ex:∃T,At D W T:=⟨m,e⟩
+ have u:=Nat.find_spec ex
+ refine ⟨_,u,(Nat.find_min' ex e).trans k,?_⟩
+ by_contra x
+ have q:=Nat.find_min' ex (decrease ct u (by unfold W;omega) x)
+ have b:=u.large ct
+ unfold W at b
+ omega
+theorem jdB (D:ubN) (ct:ChartNative47 D) (ix:ℕ) (roof:ix=0\/LinearJet.Pencil.Reduced.uez.uj3 D ix):
   let W:=1048575+ix
-  ∃T:ℕ,At D W T∧T≤ H D+2∧(curve D W T).Prim:=by
-  intro W
-  obtain ⟨m,e,k⟩:=uD0M ct ix roof
-  have ex:∃T,At D W T:=⟨m,e⟩
-  have u:=Nat.find_spec ex
-  refine ⟨_,u,(Nat.find_min' ex e).trans k,?_⟩
-  by_contra x
-  have q:=Nat.find_min' ex (decrease ct u (by unfold W;omega) x)
-  have b:=u.large ct
-  unfold W at b
-  omega
-theorem uCXY (D:ubN) (ct:ChartNative47 D) (ix:ℕ) (roof:ix=0 ∨ LinearJet.Pencil.Reduced.uez.uj3 D ix):
-  let W:=1048575+ix
-  ∃ (δ:ℕ) (v:Curve L),δ≤2∧v.a≠0∧v.Prim ∧
-   resultant v.f v.h 5 4≠0 ∧
-   rootMultiplicity 0 (resultant v.f v.h 5 4)+D.ResY.natDegree+16*ix+4≤(20*1048575+9*cost D-4)+9*δ ∧
+  ∃ (δ:ℕ) (v:Curve L),δ<=2/\v.a≠0/\v.Prim/\
+   resultant v.f v.h 5 4≠0/\
+   rootMultiplicity 0 (resultant v.f v.h 5 4)+D.ResY.natDegree+16*ix+4<=(20*1048575+9*cost D-4)+9*δ /\
    View W (4*1048575+cost D+δ) (N47.h D) (N47.f D) v.h v.f:=by
   intro W
-  have wt:5242875≤ D.W_F+1:=D.hWF_lo
+  have wt:5242875<=D.W_F+1:=D.hWF_lo
   have hh:H D=4*1048575+cost D:=by unfold N47.H cost;rw[show wY=1048575 from rfl];omega
   have rr:R D=20*1048575+9*cost D-4:=by
-   clear * - wt
+   clear*- wt
    unfold R N47.H cost
    rw[show wY=1048575 from rfl]
    generalize D.W_F=z at wt ⊢
@@ -1409,7 +1408,7 @@ theorem uCXY (D:ubN) (ct:ChartNative47 D) (ix:ℕ) (roof:ix=0 ∨ LinearJet.Penc
    rw[resultant_map_map,coe_mapRingHom,natDegree_map]
    rfl
   rw[←rr,←hh,←deg]
-  obtain ⟨T,k,m,q⟩:=uCSI ct ix roof
+  obtain ⟨T,k,m,q⟩:=jdA ct ix roof
   obtain ⟨n,d⟩:=mirror_res ct k (by omega)
   obtain ⟨δ,e⟩:=Nat.exists_eq_add_of_le (k.floor ct (by omega))
   subst T
@@ -1417,10 +1416,10 @@ theorem uCXY (D:ubN) (ct:ChartNative47 D) (ix:ℕ) (roof:ix=0 ∨ LinearJet.Penc
    have native:=u2T D
    constructor
    ·rw[h,derivative_map,native.hy,Polynomial.map_zero]
-   ·rw[f,←mapDx,native.fx,Polynomial.map_zero]
-   ·rw[f,h,derivative_map,native.fy,mapDx]
+   ·rw[f,←YSp,native.fx,Polynomial.map_zero]
+   ·rw[f,h,derivative_map,native.fy,YSp]
   refine ⟨δ,_,by omega,mirror_a ct _ _,q,n,?_,
-    ⟨by omega,Nat.even_iff.mpr k.1,k.caps.1,k.caps.2,mirror_h ct _ _,mirror_f ct k,pl,uBA9 ct k⟩⟩
+    ⟨by omega,Nat.even_iff.mpr k.1,k.caps.1,k.caps.2,mirror_h ct _ _,mirror_f ct k,pl,jcZ ct k⟩⟩
   unfold R N47.H at *
   omega
 end ug1
@@ -1432,67 +1431,66 @@ variable {d:Hasse (FractionRing K[X])} (N:Native (F:=K) d)
 local notation "EK" => FractionRing K[X]
 local notation "E("y")" => eval₂RingHom φ y
 open ucH.uco.ug1
-local notation "σ" => liftRat K L
-variable {U:Finset K} {P S:K→ K[X]} {r t u g:K[X]} {ix loss:ℕ}
+local notation "σ" => YRS K L
+variable {U:Finset K} {P S:K->K[X]} {r t u g:K[X]} {ix loss:ℕ}
 variable (a:udI D U P S r t u g ix loss)
-def Top44 (D:ubN) (U:Finset K) (P S:K→ K[X]) (t:K[X]) (ix δ:ℕ) (h' f':BiPoly L)
-  (F:Bool→ _root_.ProximityPrize.SubmissionBinaryLower.ucH.uco.Grove.Rack L) (dL:Hasse EL) (y:K→ EK) (T:K→ℕ):=
-  ∀j∈U,∃R:ℕ,
-   R+(liftH D (P j) (S j*t)).natDegree=4*1048575+cost D+δ+4*(S j*t).natDegree ∧
-   R≤ T j∧T j≤2*R ∧
-   ∀plan:Bool,paidUp (F plan) h' f' dL (revTag (1048575+ix) (σ (y j)))
-      ((if plan then 6 else 8)*R+(if plan then T j else 0)) (T j)
+def kQC (D:ubN) (U:Finset K) (P S:K->K[X]) (t:K[X]) (ix δ:ℕ) (h' f':Jas L)
+ (F:Bool->_root_.ProximityPrize.SubmissionBinaryLower.ucH.uco.Grove.Rack L) (dL:Hasse EL) (y:K->EK) (T:K->ℕ):=
+ ∀j∈U,∃R:ℕ,
+  R+(YSa D (P j) (S j*t)).natDegree=4*1048575+cost D+δ+4*(S j*t).natDegree/\
+  R<=T j/\T j<=2*R/\
+  ∀plan:Bool,kmw (F plan) h' f' dL (YRB (1048575+ix) (σ (y j)))
+   ((if plan then 6 else 8)*R+(if plan then T j else 0)) (T j)
 include a N NL in
-theorem sky44 (roof:ix=0 ∨ LinearJet.Pencil.Reduced.uez.uj3 D ix) (ct:ChartNative47 D) (ne:U.Nonempty) (y:K→ EK)
-  (eq:∀j∈U,φ (P j)=φ (S j*t)*y j)
-  (dy:∀j∈U,E(y j) D.f0=E(y j) D.f1*d.d1 (y j)):
-  ∃ (δ:ℕ) (h' f':BiPoly L) (F:Bool→ _root_.ProximityPrize.SubmissionBinaryLower.ucH.uco.Grove.Rack L) (T:K→ℕ),
-   δ≤2 ∧
-   13*(F false).cost+12*(F true).cost+25*64*(D.ResY.natDegree+16*ix+4) ≤
-    25*64*((20*1048575+9*cost D-4)+9*δ) ∧
-   View (1048575+ix) (4*1048575+cost D+δ) (N47.h D) (N47.f D) h' f' ∧
-   Top44 D U P S t ix δ h' f' F dL y T:=by
-  obtain ⟨δ,v,de,an,prim,rn,res,b⟩:=ug1.uCXY D ct ix roof
-  let zeta:=fun j=>revTag (1048575+ix) (σ (y j))
-  let Q:=fun j=>S j*t
-  let A:=fun j=>liftH D (P j) (Q j)
-  let M:=4*1048575+cost D+δ
-  let H:=fun j=>M+4*(Q j).natDegree
-  let s:=fun j=>H j-(A j).natDegree
-  have reg (j:K) (hj:j∈U):high 0 (zeta j):=by
-   have e:ψ ((P j).map ι)=ψ ((Q j).map ι)*σ (y j):=by
-    simpa only [map_mul,unS,coe_mapRingHom,Q,Polynomial.map_mul] using congrArg (σ) (eq j hj)
-   apply uBPo e (udI.mapped (a.qn hj))
-   unfold Q
-   rw[natDegree_map,natDegree_map,natDegree_mul (a.base j hj).1 a.tn]
-   have:=a.deg j hj
-   omega
-  have graph (j:K) (hj:j∈U):V(zeta j) v.f=V(zeta j) v.h*dL.d1 (zeta j):=by
-   apply b.dir NL
-   have e:=congrArg (σ) (dy j hj)
-   rw[map_mul,urU,urU,(uAA6 N NL _).1] at e
-   exact e
-  have p (j:K) (hj:j∈U):(A j).natDegree≤ H j ∧
-    high (s j) (V(zeta j) v.h)∧¬high (s j+1) (V(zeta j) v.h):=by
-   have e:ψ ((A j).map ι)=ψ ((Q j).map ι)^4*V(σ (y j)) (N47.h D):=by
-    simpa only [map_mul,map_pow,unS,urU,coe_mapRingHom,A,Q,Polynomial.map_mul]
-     using congrArg (σ) (hom51 D _ _ _ (eq j hj)).1
-   have z:=uAuY e (udI.mapped (a.qn hj)) (udI.mapped (a.graph j hj).2)
-    (b.hEq _) ((reg j hj).ev v.h)
-   rw[natDegree_map,natDegree_map] at z
-   exact z
-  obtain ⟨F,T,c,pay⟩:=uDh6 NL v b.pl' prim an rn U ne zeta s reg graph
-   (fun j hj=>(p j hj).2.1) (fun j hj=>(p j hj).2.2)
-  refine ⟨δ,v.h,v.f,F,T,de,by omega,b,?_⟩
-  intro j hj
-  exact ⟨s j,Nat.sub_add_cancel (p j hj).1,pay j hj⟩
+theorem kQD (roof:ix=0\/LinearJet.Pencil.Reduced.uez.uj3 D ix) (ct:ChartNative47 D) (ne:U.Nonempty) (y:K->EK)
+ (eq:∀j∈U,φ (P j)=φ (S j*t)*y j)
+ (dy:∀j∈U,E(y j) D.f0=E(y j) D.f1*d.d1 (y j)):
+ ∃ (δ:ℕ) (h' f':Jas L) (F:Bool->_root_.ProximityPrize.SubmissionBinaryLower.ucH.uco.Grove.Rack L) (T:K->ℕ),
+  δ<=2/\
+  13*(F false).cost+12*(F true).cost+25*64*(D.ResY.natDegree+16*ix+4)<=
+   25*64*((20*1048575+9*cost D-4)+9*δ)/\
+  View (1048575+ix) (4*1048575+cost D+δ) (N47.h D) (N47.f D) h' f'/\
+  kQC D U P S t ix δ h' f' F dL y T:=by
+ obtain ⟨δ,v,de,an,prim,rn,res,b⟩:=ug1.jdB D ct ix roof
+ let zeta:=fun j=>YRB (1048575+ix) (σ (y j))
+ let Q:=fun j=>S j*t
+ let A:=fun j=>YSa D (P j) (Q j)
+ let M:=4*1048575+cost D+δ
+ let H:=fun j=>M+4*(Q j).natDegree
+ let s:=fun j=>H j-(A j).natDegree
+ have reg (j:K) (hj:j∈U):high 0 (zeta j):=by
+  have e:ψ ((P j).map ι)=ψ ((Q j).map ι)*σ (y j):=by
+   simpa only [map_mul,unS,coe_mapRingHom,Q,Polynomial.map_mul] using congrArg (σ) (eq j hj)
+  apply kNx e (udI.mapped (a.qn hj))
+  unfold Q
+  rw[natDegree_map,natDegree_map,natDegree_mul (a.base j hj).1 a.tn]
+  have:=a.deg j hj
+  omega
+ have graph (j:K) (hj:j∈U):V(zeta j) v.f=V(zeta j) v.h*dL.d1 (zeta j):=by
+  apply b.dir NL
+  have e:=congrArg (σ) (dy j hj)
+  rw[map_mul,urU,urU,(YSD N NL _).1] at e
+  exact e
+ have p (j:K) (hj:j∈U):(A j).natDegree<=H j/\
+   high (s j) (V(zeta j) v.h)/\¬high (s j+1) (V(zeta j) v.h):=by
+  have e:ψ ((A j).map ι)=ψ ((Q j).map ι)^4*V(σ (y j)) (N47.h D):=by
+   simpa only [map_mul,map_pow,unS,urU,coe_mapRingHom,A,Q,Polynomial.map_mul]
+    using congrArg (σ) (kQp D _ _ _ (eq j hj)).1
+  have z:=kNy e (udI.mapped (a.qn hj)) (udI.mapped (a.graph j hj).2)
+   (b.hEq _) ((reg j hj).ev v.h)
+  rw[natDegree_map,natDegree_map] at z
+  exact z
+ obtain ⟨F,T,c,pay⟩:=jdy NL v b.pl' prim an rn U ne zeta s reg graph
+  (fun j hj=>(p j hj).2.1) (fun j hj=>(p j hj).2.2)
+ refine ⟨δ,v.h,v.f,F,T,de,by omega,b,?_⟩
+ intro j hj
+ exact ⟨s j,Nat.sub_add_cancel (p j hj).1,pay j hj⟩
 end ugI
 end
 end
 end ProximityPrize.SubmissionBinaryLower.ucD.uc3
 end
 end UnitBlockDarbouxReflectSky51
-
 section UnitBlockDarbouxReflectPlans51
 section
 set_option maxHeartbeats 2000000
@@ -1506,7 +1504,7 @@ local notation "E" => FractionRing K[X]
 local notation "φ" => algebraMap K[X] E
 local notation "V("p")" => eval₂RingHom φ p
 variable {d:Hasse (FractionRing K[X])} (N:Native (F:=K) d)
-variable {h f A B g Γ R:BiPoly K}
+variable {h f A B g Γ R:Jas K}
 variable {s:Finset (FractionRing K[X])} {n m k j i l:ℕ}
 variable {M:Type} [AddCommGroup M] [Module K M] [FiniteDimensional K M]
 theorem Recovered.uBjN (z:Recovered d h f B g 1300 s) (big:12000<s.card)
@@ -1514,11 +1512,11 @@ theorem Recovered.uBjN (z:Recovered d h f B g 1300 s) (big:12000<s.card)
   Q.top*B^8+Q.mid*B^4*(g^2)^4=Q.e*(g^2)^8:=by
  obtain ⟨t,tn,td,eq⟩:=z.track
  have y:=z.bn
- have x:(g^2).natDegree≤1300:=by rw[natDegree_pow];exact z.gn
- have x4:((g^2)^4).natDegree≤5200:=by rw[natDegree_pow];omega
- have x8:((g^2)^8).natDegree≤10400:=by rw[natDegree_pow];omega
- have y4:(B^4).natDegree≤5200:=by rw[natDegree_pow];omega
- have y8:(B^8).natDegree≤10400:=by rw[natDegree_pow];omega
+ have x:(g^2).natDegree<=1300:=by rw[natDegree_pow];exact z.gn
+ have x4:((g^2)^4).natDegree<=5200:=by rw[natDegree_pow];omega
+ have x8:((g^2)^8).natDegree<=10400:=by rw[natDegree_pow];omega
+ have y4:(B^4).natDegree<=5200:=by rw[natDegree_pow];omega
+ have y8:(B^8).natDegree<=10400:=by rw[natDegree_pow];omega
  have j0:=dm bc.2.2 y8
  have j1:=dm (dm bc.1 y4) x4
  have cp:=ds (da j0 j1) (dm bc.2.1 x8)
@@ -1534,9 +1532,9 @@ theorem Recovered.uBjN (z:Recovered d h f B g 1300 s) (big:12000<s.card)
  simp only[map_sub,map_add,map_mul,xb,map_pow,q u hu]
  ring
 omit [CharP K 2] in
-theorem ends60 {A B C P Q:BiPoly K} (cp:IsRelPrime P Q) (qn:Q≠0)
+theorem qWr {A B C P Q:Jas K} (cp:IsRelPrime P Q) (qn:Q≠0)
  (e:A*P^2+B*P*Q=C*Q^2):
-  Q∣A∧(A=0→ Q∣B):=by
+  Q∣A/\(A=0->Q∣B):=by
  refine ⟨?_,?_⟩
  ·apply (cp.symm.pow_right (n:=2)).dvd_of_dvd_mul_right
   exact ⟨C*Q-B*P,by linear_combination e⟩
@@ -1548,18 +1546,18 @@ theorem ends60 {A B C P Q:BiPoly K} (cp:IsRelPrime P Q) (qn:Q≠0)
   linear_combination e
 theorem Recovered.uAp7 (z:Recovered d h f B g 1300 s) (big:12000<s.card)
   (Q:Block K) (q:Q.holds h d s) (bc:Q.cap 124)
-  (m:Q.mid.natDegree≤69) (t:Q.top.natDegree≤14)
-  (nz:Q.mid=0→ Q.e=0→ Q.top=0→False):
-  g.natDegree≤8∧B.natDegree≤31:=by
+  (m:Q.mid.natDegree<=69) (t:Q.top.natDegree<=14)
+  (nz:Q.mid=0->Q.e=0->Q.top=0->False):
+  g.natDegree<=8/\B.natDegree<=31:=by
  have e:=z.uBjN big Q q bc
  have gn:=pow_ne_zero 2 z.jet.gn
- have g4n:=pow_ne_zero 4 gn
- have rel4:IsRelPrime (B^4) ((g^2)^4):=z.rel.pow_left.pow_right
+ have ab:=pow_ne_zero 4 gn
+ have a8:IsRelPrime (B^4) ((g^2)^4):=z.rel.pow_left.pow_right
  have e':Q.top*(B^4)^2+Q.mid*(B^4)*((g^2)^4)=Q.e*((g^2)^4)^2:=by
   linear_combination e
  constructor
- ·obtain ⟨w,x⟩:=ends60 rel4 g4n e'
-  have bound (U:BiPoly K) (small:U.natDegree≤69) (dv:(g^2)^4∣U) (un:U≠0):g.natDegree≤8:=by
+ ·obtain ⟨w,x⟩:=qWr a8 ab e'
+  have bound (U:Jas K) (small:U.natDegree<=69) (dv:(g^2)^4∣U) (un:U≠0):g.natDegree<=8:=by
    have h:=natDegree_le_of_dvd dv un
    rw[natDegree_pow,natDegree_pow] at h;omega
   by_cases ht:Q.top=0
@@ -1567,14 +1565,14 @@ theorem Recovered.uAp7 (z:Recovered d h f B g 1300 s) (big:12000<s.card)
   apply bound _ m (x ht)
   intro hm
   rw[ht,hm,zero_mul,zero_mul,zero_mul,zero_add] at e'
-  exact nz hm ((mul_eq_zero.mp e'.symm).resolve_right (pow_ne_zero _ g4n)) ht
+  exact nz hm ((mul_eq_zero.mp e'.symm).resolve_right (pow_ne_zero _ ab)) ht
  by_cases bn:B=0
  ·simp[bn]
- have b4n:=pow_ne_zero 4 bn
+ have a9:=pow_ne_zero 4 bn
  have rev:Q.e*((g^2)^4)^2+Q.mid*((g^2)^4)*(B^4)=Q.top*(B^4)^2:=by
   rw[←e']
-  linear_combination (Q.mid*(B^4)*((g^2)^4))*CharTwo.two_eq_zero (R:=BiPoly K)
- obtain ⟨w,x⟩:=ends60 rel4.symm b4n rev
+  linear_combination (Q.mid*(B^4)*((g^2)^4))*CharTwo.two_eq_zero (R:=Jas K)
+ obtain ⟨w,x⟩:=qWr a8.symm a9 rev
  by_cases ee:Q.e=0
  case neg=>
   have h:=natDegree_le_of_dvd w ee
@@ -1583,7 +1581,7 @@ theorem Recovered.uAp7 (z:Recovered d h f B g 1300 s) (big:12000<s.card)
  have hm:Q.mid≠0:=by
   intro em
   simp only[em,ee,zero_mul,add_zero] at rev
-  exact nz em ee ((mul_eq_zero.mp rev.symm).resolve_right (pow_ne_zero _ b4n))
+  exact nz em ee ((mul_eq_zero.mp rev.symm).resolve_right (pow_ne_zero _ a9))
  have h:=natDegree_le_of_dvd (x ee) hm
  rw[natDegree_pow] at h
  omega
@@ -1596,20 +1594,20 @@ open scoped Classical BigOperators
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 6300
 noncomputable section
-private theorem uDJ1 {dmax:ℕ} {F A:Type} [Field F] (s:Finset F) (f:F→A→F)
-  (S:Finset (A→F)) (cnt:S.card≤dmax) (inc:∀y∈s,f y∈Submodule.span F (↑S:Set (A→F))):
-  ∃t⊆s,t.card≤dmax∧∀u:A,(∀y∈t,f y u=0)→∀y∈s,f y u=0:=by
- let v:s→A→F:=fun y=>f y
- obtain ⟨κ,a,ha,hsp,hli⟩:=exists_linearIndependent' F v
+private theorem a7 {dmax:ℕ} {F A:Type} [Field F] (s:Finset F) (f:F->A->F)
+  (S:Finset (A->F)) (cnt:S.card<=dmax) (inc:∀y∈s,f y∈Submodule.span F (↑S:Set (A->F))):
+  ∃t⊆s,t.card<=dmax/\∀u:A,(∀y∈t,f y u=0)->∀y∈s,f y u=0:=by
+ let v:s->A->F:=fun y=>f y
+ obtain ⟨κ,a,ha,a9,ab⟩:=exists_linearIndependent' F v
  let _ :Fintype κ:=Fintype.ofInjective a ha
- have hcard:=finrank_span_eq_card hli
- rw[hsp] at hcard
- have sub:Submodule.span F (Set.range v)≤Submodule.span F (↑S:Set (A→F)):=by
+ have a8:=finrank_span_eq_card ab
+ rw[a9] at a8
+ have sub:Submodule.span F (Set.range v)<=Submodule.span F (↑S:Set (A->F)):=by
   apply Submodule.span_le.mpr
   rintro _ ⟨y,rfl⟩
   exact inc y y.prop
- have le:Fintype.card κ≤dmax:=by
-  rw[←hcard]
+ have le:Fintype.card κ<=dmax:=by
+  rw[←a8]
   apply le_trans (Submodule.finrank_mono sub)
   exact (finrank_span_le_card _).trans (by simpa using cnt)
  refine ⟨Finset.univ.image (fun i=>(a i).val),?_,Finset.card_image_le.trans (by simpa using le),?_⟩
@@ -1617,9 +1615,9 @@ private theorem uDJ1 {dmax:ℕ} {F A:Type} [Field F] (s:Finset F) (f:F→A→F)
   obtain ⟨i,_,rfl⟩:=Finset.mem_image.mp hy
   exact (a i).prop
  intro u test y hy
- let L:(A→F)→ₗ[F] F:=LinearMap.proj u
- have kill:Submodule.span F (Set.range v)≤LinearMap.ker L:=by
-  rw[←hsp]
+ let L:(A->F)→ₗ[F] F:=LinearMap.proj u
+ have kill:Submodule.span F (Set.range v)<=LinearMap.ker L:=by
+  rw[←a9]
   apply Submodule.span_le.mpr
   rintro _ ⟨i,rfl⟩
   exact LinearMap.mem_ker.mpr (test _ (Finset.mem_image_of_mem _ (Finset.mem_univ i)))
@@ -1629,26 +1627,26 @@ variable {K:Type} [Field K] [CharP K 2]
 local notation "E" => FractionRing K[X]
 local notation "φ" => algebraMap K[X] E
 local notation "V("y")" => eval₂RingHom φ y
-variable (b:Layout) (h f:BiPoly K) (r μ:K[X])
+variable (b:Layout) (h f:Jas K) (r μ:K[X])
 omit [CharP K 2] in
-theorem uArl (pc:b.col 2≤14) (s:Finset E):
-  ∃t⊆s,t.card≤13∧∀u:b.space K,(∀y∈t,V(y) ((b.family h f r μ).top u)=0)→
+theorem uArl (pc:b.col 2<=12) (s:Finset E):
+  ∃t⊆s,t.card<=11/\∀u:b.space K,(∀y∈t,V(y) ((b.family h f r μ).top u)=0)→
    ∀y∈s,V(y) ((b.family h f r μ).top u)=0:=by
  let a (j:Fin 3) (k:Fin 2) (l:ℕ) (u:b.space K):=φ ((b.base j k u).coeff (2*l))
  let marks (j:Fin 3) (k:Fin 2):=(Finset.range (b.n j k+1)).image (a j k)
  let S:=marks 2 0∪marks 2 1
- have bound (j:Fin 3) (k:Fin 2):(marks j k).card≤b.n j k+1:=
+ have bound (j:Fin 3) (k:Fin 2):(marks j k).card<=b.n j k+1:=
   Finset.card_image_le.trans (Finset.card_range _).le
- have count:S.card≤13:=by
+ have count:S.card<=11:=by
   have v:=Finset.card_union_le (marks 2 0) (marks 2 1)
   have t:=bound 2 0
   have w:=bound 2 1
   unfold col at pc
   unfold S
   omega
- refine uDJ1 s (fun y u=>V(y) ((b.family h f r μ).top u)) S count ?_
+ refine a7 s (fun y u=>V(y) ((b.family h f r μ).top u)) S count ?_
  intro y _
- let U:=Submodule.span E (↑S:Set (b.space K→E))
+ let U:=Submodule.span E (↑S:Set (b.space K->E))
  have pay (j:Fin 3) (k:Fin 2) (inc:marks j k⊆S):
    (fun u=>V(y) (b.pol r μ j k u))∈U:=by
   let term (l:ℕ):=φ (r^(2*(b.M-24*j.val-2*k.val-l)))*(y+φ μ)^(2*l)
@@ -1686,7 +1684,7 @@ set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
-local notation (priority := high) "X" => Polynomial.X
+local notation (priority:=high) "X" => Polynomial.X
 variable {D:ubN}
 attribute [local irreducible] Ndom
 open ucb ucZ ucK ubw
@@ -1694,7 +1692,7 @@ open ucD
 open ProximityPrize.SubmissionBinaryLower.ucH
 open FifthJet uco Twin.Cool.Link.Root
 namespace ubr
-variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
+variable {S:Finset K} {q:ℕ} {u₀ u₁:I->K} {g:Model u₀ u₁ q} {P:K->K[X]} {Az:K->Finset I}
 variable {f:ubr S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
 noncomputable section
 local notation "φ" => algebraMap K[X] RatK
@@ -1709,13 +1707,13 @@ theorem tagH51 (x:Pin f w g P Az) {y:K} (hy:y∈u.V):
  let D:=(x.d u.z u.hz.mem).D
  have n:=w.fn y (u.good y hy).mem
  change graph w y≠0 at n
- rw[formGraph p w (u.good y hy).mem] at n
- have h:liftH D (u.numer y) (u.denom y)≠0:=by
+ rw[kUW p w (u.good y hy).mem] at n
+ have h:YSa D (u.numer y) (u.denom y)≠0:=by
   rw[u.hu_four x hy]
   exact mul_ne_zero (j.hn u.z u.hz.mem) (mul_ne_zero
    (mul_ne_zero (pow_ne_zero 4 u.hz.rn) (pow_ne_zero 4 v.tn)) (right_ne_zero_of_mul n))
  have k:=(_root_.map_ne_zero_iff φ (IsFractionRing.injective K[X] RatK)).mpr h
- rw[(hom51 D _ _ _ (u.uAXh hy)).1] at k
+ rw[(kQp D _ _ _ (u.uAXh hy)).1] at k
  exact right_ne_zero_of_mul k
 end
 section
@@ -1725,24 +1723,24 @@ theorem uDhi (x:Pin f w g P Az)
   {M:Type} [AddCommGroup M] [Module K M] [FiniteDimensional K M]
   {k:ℕ} (U:Finset K) (sub:U⊆u.V)
   (many:12000<(U.image u.tag47).card)
-  (V₀:Finset K) (ss:V₀⊆U) (nm:140≤(V₀.image u.tag47).card)
+  (V₀:Finset K) (ss:V₀⊆U) (nm:140<=(V₀.image u.tag47).card)
   (F:uoK K M) (inj:F.faithful)
   (flat:F.flat (x.d u.z u.hz.mem).D.f1 (x.d u.z u.hz.mem).D.f0)
   (tc:let D:=(x.d u.z u.hz.mem).D
     ∀a,(F.shift (S51 D.f1 D.f0) a).cap 124)
-  (mc:∀a,(F.mid a).natDegree≤69)
-  (pc:∀a,(F.top a).natDegree≤14)
+  (mc:∀a,(F.mid a).natDegree<=69)
+  (pc:∀a,(F.top a).natDegree<=14)
   (kp:0< k)
   (ok:let D:=(x.d u.z u.hz.mem).D
     ∀y∈U,let r:=u.tag47 y
        let z:=uiC D.f1 D.f0 d r
-       (∀a,F.out r z a=0)∧(y∈V₀→paid k (F.four r)))
-  (topRows:∀w:Finset RatK,∃t⊆w,t.card≤13∧∀a,(∀y∈t,E(y) (F.top a)=0)→
+       (∀a,F.out r z a=0)/\(y∈V₀->paid k (F.four r)))
+  (topRows:∀w:Finset RatK,∃t⊆w,t.card<=11/\∀a,(∀y∈t,E(y) (F.top a)=0)→
    ∀y∈w,E(y) (F.top a)=0)
-  (room:13*k< finrank K M):
+  (room:11*k< finrank K M):
   let D:=(x.d u.z u.hz.mem).D
-  ∃ T:Finset RatK,T⊆U.image u.tag47∧(U.image u.tag47).card≤T.card ∧
-   ∃A g:BiPoly K,Recovered d D.f1 D.f0 A g 1300 T∧g.natDegree≤8∧A.natDegree≤31:=by
+  ∃ T:Finset RatK,T⊆U.image u.tag47/\(U.image u.tag47).card<=T.card/\
+   ∃A g:Jas K,Recovered d D.f1 D.f0 A g 1300 T/\g.natDegree<=8/\A.natDegree<=31:=by
  let D:=(x.d u.z u.hz.mem).D
  have hn:D.f1≠0:=by
   intro e
@@ -1753,9 +1751,9 @@ theorem uDhi (x:Pin f w g P Az)
   intro a y hy
   obtain ⟨z,hz,rfl⟩:=Finset.mem_image.mp hy
   exact (ok z hz).1 a
- have recov:∃ A g:BiPoly K,Recovered d D.f1 D.f0 A g 1300 (U.image u.tag47):=by
-  refine uAuo N (u2T D) hn (fun a=>(uiP a).mp)
-   (D.uhq.trans_le (by decide:4≤5)) D.uj0 many ?_ ?_
+ have recov:∃ A g:Jas K,Recovered d D.f1 D.f0 A g 1300 (U.image u.tag47):=by
+  refine kTd N (u2T D) hn (fun a=>(uiP a).mp)
+   (D.uhq.trans_le (by decide:4<=5)) D.uj0 many ?_ ?_
    F inj flat qq tc pc kp (V₀.image u.tag47) (Finset.image_mono _ ss) nm ?_ topRows room
   ·intro y hy
    obtain ⟨z,hz,rfl⟩:=Finset.mem_image.mp hy
@@ -1777,22 +1775,22 @@ end
 section
 open ufD
 theorem uDy2 (rt:IsCoprime (p.r u.z) v.t):
-  ∃μ:K[X],μ.natDegree≤(p.r u.z).natDegree ∧
-    ∀ y:K,p.r u.z∣u.numer y+μ*u.denom y:=by
-  have h:IsCoprime (p.r u.z) p.r₁:=p.cop.add_mul_right_left _
-  obtain ⟨μ,md,hd⟩:=remShift (p.r u.z) (p.r₁*v.t) v.V u.hz.rn (h.mul_right rt)
-  refine ⟨μ,md,fun y=>?_⟩
-  have z:u.numer y+μ*u.denom y=
-    p.r u.z*(v.t*(w.P y+μ))+(C (u.z^q)+C (y^q))*(v.V+μ*(p.r₁*v.t)):=by
-   change p.r u.z*v.t*w.P y+(C (u.z^q)+C (y^q))*v.V+μ*(p.r y*v.t)=_
-   unfold LinearJet.Pencil.r LinearJet.x
-   linear_combination -(C (u.z^q)*μ*p.r₁*v.t)*CharTwo.two_eq_zero (R:=K[X])
-  rw[z]
-  exact dvd_add (dvd_mul_right _ _) (dvd_mul_of_dvd_right hd _)
+ ∃μ:K[X],μ.natDegree<=(p.r u.z).natDegree/\
+   ∀ y:K,p.r u.z∣u.numer y+μ*u.denom y:=by
+ have h:IsCoprime (p.r u.z) p.r₁:=p.cop.add_mul_right_left _
+ obtain ⟨μ,md,hd⟩:=kTa (p.r u.z) (p.r₁*v.t) v.V u.hz.rn (h.mul_right rt)
+ refine ⟨μ,md,fun y=>?_⟩
+ have z:u.numer y+μ*u.denom y=
+   p.r u.z*(v.t*(w.P y+μ))+(C (u.z^q)+C (y^q))*(v.V+μ*(p.r₁*v.t)):=by
+  change p.r u.z*v.t*w.P y+(C (u.z^q)+C (y^q))*v.V+μ*(p.r y*v.t)=_
+  unfold LinearJet.Pencil.r LinearJet.x
+  linear_combination -(C (u.z^q)*μ*p.r₁*v.t)*CharTwo.two_eq_zero (R:=K[X])
+ rw[z]
+ exact dvd_add (dvd_mul_right _ _) (dvd_mul_of_dvd_right hd _)
 theorem uBAJ {y:K} (hy:y∈u.V):
-  (u.numer y).natDegree≤1048575+(p.r u.z).natDegree+v.t.natDegree+uez.excess v u.z:=by
- have ud:(v.u u.z y).natDegree≤ v.V.natDegree:=by
-  change ((C (u.z^q)+C (y^q))*v.V).natDegree≤_
+  (u.numer y).natDegree<=1048575+(p.r u.z).natDegree+v.t.natDegree+uez.excess v u.z:=by
+ have ud:(v.u u.z y).natDegree<=v.V.natDegree:=by
+  change ((C (u.z^q)+C (y^q))*v.V).natDegree<=_
   rw[←map_add]
   exact natDegree_C_mul_le _ _
  have pd:=w.pd y (u.good y hy).mem
@@ -1804,8 +1802,8 @@ theorem uBAJ {y:K} (hy:y∈u.V):
 theorem uCSN (x:Pin f w g P Az) (safe:uez.safe v g u.z)
   {y:K} (hy:y∈u.V):
   let D:=(x.d u.z u.hz.mem).D
-  (liftH D (u.numer y) (u.denom y)).natDegree ≤
-     4*1048575+cost D+4*((p.r u.z).natDegree+v.t.natDegree):=by
+  (YSa D (u.numer y) (u.denom y)).natDegree<=
+   4*1048575+cost D+4*((p.r u.z).natDegree+v.t.natDegree):=by
  intro D
  obtain ⟨a,b⟩:=safe
  rw[x.a _ u.hz.mem] at a
@@ -1815,18 +1813,18 @@ theorem uCSN (x:Pin f w g P Az) (safe:uez.safe v g u.z)
   change D.W_F-5242874=D.W_F+1-5242875
   omega
  rw[t] at a b
- have c:=(degABC D).2.2
+ have c:=(YPh D).2.2
  have nd:=u.uBAJ hy
  have bd:=u.u2I hy
- have ea:(D.gj 2).natDegree+4*uez.excess v u.z≤ cost D:=a
- have eb:(D.gj 1).natDegree+2*uez.excess v u.z≤ cost D+2*1048575:=b
- have ec:(D.gj 0).natDegree≤ cost D+4*1048575:=c
+ have ea:(D.gj 2).natDegree+4*uez.excess v u.z<=cost D:=a
+ have eb:(D.gj 1).natDegree+2*uez.excess v u.z<=cost D+2*1048575:=b
+ have ec:(D.gj 0).natDegree<=cost D+4*1048575:=c
  have m1:=natDegree_mul_le (p:=D.gj 2) (q:=u.numer y^4)
  have m2:=natDegree_mul_le (p:=D.gj 1) (q:=u.numer y^2)
  have m3:=natDegree_mul_le (p:=D.gj 1*u.numer y^2) (q:=u.denom y^2)
  have m4:=natDegree_mul_le (p:=D.gj 0) (q:=u.denom y^4)
  rw[natDegree_pow] at m1 m2 m3 m4
- unfold liftH
+ unfold YSa
  exact (natDegree_add_le _ _).trans (max_le
   ((natDegree_add_le _ _).trans (max_le (by omega) (by omega))) (by omega))
 end
@@ -1837,17 +1835,17 @@ theorem uDhg (x:Pin f w g P Az)
   (b:Layout) (μ:K[X]) (V:Submodule K (b.space K))
   {k:ℕ} (U:Finset K) (sub:U⊆u.V)
   (many:12000<(U.image u.tag47).card)
-  (V₀:Finset K) (ss:V₀⊆U) (nm:140≤(V₀.image u.tag47).card)
+  (V₀:Finset K) (ss:V₀⊆U) (nm:140<=(V₀.image u.tag47).card)
   (kp:0< k)
   (ok:let D:=(x.d u.z u.hz.mem).D
     let F:=b.family D.f1 D.f0 (p.r u.z) μ
     ∀y∈U,let r:=u.tag47 y
        let z:=uiC D.f1 D.f0 d r
-       (∀a:V,F.out r z a.val=0)∧(y∈V₀→paid k (fun a:V=>F.four r a.val)))
-  (room:13*k< finrank K V) (nc:b.ceiling≤124) (mc:b.col 1≤69) (pc:b.col 2≤14):
+       (∀a:V,F.out r z a.val=0)/\(y∈V₀->paid k (fun a:V=>F.four r a.val)))
+  (room:11*k< finrank K V) (nc:b.ceiling<=124) (mc:b.col 1<=69) (pc:b.col 2<=12):
   let D:=(x.d u.z u.hz.mem).D
-  ∃ T:Finset RatK,T⊆U.image u.tag47∧(U.image u.tag47).card≤T.card ∧
-   ∃A g:BiPoly K,Recovered d D.f1 D.f0 A g 1300 T∧g.natDegree≤8∧A.natDegree≤31:=by
+  ∃ T:Finset RatK,T⊆U.image u.tag47/\(U.image u.tag47).card<=T.card/\
+   ∃A g:Jas K,Recovered d D.f1 D.f0 A g 1300 T/\g.natDegree<=8/\A.natDegree<=31:=by
  let D:=(x.d u.z u.hz.mem).D
  have hn:D.f1≠0:=by
   intro e
@@ -1868,7 +1866,7 @@ theorem uDhg (x:Pin f w g P Az)
   have m:=b.tc (p.r u.z) μ a.val hd fd
   exact ⟨m.1.trans nc,m.2.1.trans nc,m.2.2.trans nc⟩
  ·exact fun a=>(b.colDeg (p.r u.z) μ a.val hd fd 1).trans mc
- ·exact fun a=>(b.colDeg (p.r u.z) μ a.val hd fd 2).trans pc
+ ·exact fun a=>(b.colDeg (p.r u.z) μ a.val hd fd 2).trans (pc.trans (by decide))
  ·intro s
   obtain ⟨T,sub,size,rows⟩:=b.uArl D.f1 D.f0 (p.r u.z) μ pc s
   exact ⟨T,sub,size,fun a=>rows a.val⟩
@@ -1876,9 +1874,9 @@ end
 section
 open ufD
 def u6P (y:K) (A B:K[X]):=
-  ∃ c:K[X],c≠0∧IsCoprime (p.r u.z) c∧u.numer y=c*A∧u.denom y=c*B
+ ∃ c:K[X],c≠0/\IsCoprime (p.r u.z) c/\u.numer y=c*A/\u.denom y=c*B
 theorem u93 {y:K} {A B:K[X]} (hy:y∈u.V) (a:u.u6P y A B):
-  φ A=φ B*u.tag47 y∧B≠0∧A.natDegree≤1048575+uez.excess v u.z+B.natDegree:=by
+  φ A=φ B*u.tag47 y/\B≠0/\A.natDegree<=1048575+uez.excess v u.z+B.natDegree:=by
  obtain ⟨c,cn,_,e₁,e₂⟩:=a
  have n:φ c≠0:=(_root_.map_ne_zero_iff _ (IsFractionRing.injective K[X] RatK)).mpr cn
  have e:=u.uAXh hy
@@ -1896,14 +1894,14 @@ theorem u93 {y:K} {A B:K[X]} (hy:y∈u.V) (a:u.u6P y A B):
 theorem uDKN (x:Pin f w g P Az) (safe:uez.safe v g u.z)
   {y:K} {A B:K[X]} (hy:y∈u.V) (a:u.u6P y A B):
   let D:=(x.d u.z u.hz.mem).D
-  ∃ H:K[X],H.natDegree≤4*1048575+cost D+4*v.t.natDegree ∧
+  ∃ H:K[X],H.natDegree<=4*1048575+cost D+4*v.t.natDegree/\
     φ (p.r u.z)^4*φ H=φ B^4*E(u.tag47 y) D.f1:=by
   intro D
   have b:=u.u93 hy a
   obtain ⟨c,cn,cp,e₁,e₂⟩:=a
-  have e:liftH D (u.numer y) (u.denom y)=c^4*liftH D A B:=by
-   rw[e₁,e₂];unfold liftH;ring
-  have dv:(p.r u.z)^4∣liftH D A B:=by
+  have e:YSa D (u.numer y) (u.denom y)=c^4*YSa D A B:=by
+   rw[e₁,e₂];unfold YSa;ring
+  have dv:(p.r u.z)^4∣YSa D A B:=by
    apply (show IsCoprime ((p.r u.z)^4) (c^4) from cp.pow).dvd_of_dvd_mul_left
    rw[←e,u.hu_four x hy]
    exact ⟨j.h u.z*v.t^4*p.form y (w.P y) 1,by ring⟩
@@ -1911,24 +1909,24 @@ theorem uDKN (x:Pin f w g P Az) (safe:uez.safe v g u.z)
   refine ⟨H,?_,?_⟩
   ·by_cases hn:H=0
    ·simp[hn]
-   have t:(liftH D (u.numer y) (u.denom y)).natDegree ≤
+   have t:(YSa D (u.numer y) (u.denom y)).natDegree<=
      4*1048575+cost D+4*((p.r u.z).natDegree+v.t.natDegree):=u.uCSN x safe hy
    rw[e,he,natDegree_mul (pow_ne_zero _ cn) (mul_ne_zero (pow_ne_zero _ u.hz.rn) hn),
     natDegree_mul (pow_ne_zero _ u.hz.rn) hn] at t
    simp only[natDegree_pow] at t
    omega
   ·rw[←map_pow,←map_mul,←he]
-   exact (hom51 D _ _ _ b.1).1
+   exact (kQp D _ _ _ b.1).1
 include N in
-theorem uDjg (x:Pin f w g P Az) {B:K→ K[X]} (ch:Chosen u g B) (U:Finset K) (sub:U⊆u.V)
-  (A E₀:K→ K[X]) (divs:∀y∈U,u.u6P y (A y) (E₀ y)):
+theorem uDjg (x:Pin f w g P Az) {B:K->K[X]} (ch:Chosen u g B) (U:Finset K) (sub:U⊆u.V)
+  (A E₀:K->K[X]) (divs:∀y∈U,u.u6P y (A y) (E₀ y)):
   let D:=(x.d u.z u.hz.mem).D
   let b:=(p.r u.z).natDegree
   let t:=v.t.natDegree
   let ws:=1048575+b+2*t+uez.excess v u.z
   let H:=4*1048575+cost D+4*t
-  ∃ μ:K[X],μ.natDegree≤ b∧∀ y∈U,Nonempty (ufD.Travel51 d D.f1 D.f0 (p.r u.z) μ
-    (E₀ y) (u.tag47 y) (b+t) ws (ws+H) (ws+3*H-2)):=by
+  ∃ μ:K[X],μ.natDegree<=b/\∀ y∈U,Nonempty (ufD.Travel51 d D.f1 D.f0 (p.r u.z) μ
+   (E₀ y) (u.tag47 y) (b+t) ws (ws+H) (ws+3*H-2)):=by
  intro D b t ws H
  obtain ⟨μ,md,hd⟩:=u.uDy2 ch.rt
  refine ⟨μ,md,fun y yo=>?_⟩
@@ -1958,7 +1956,7 @@ set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
-local notation (priority := high) "X" => Polynomial.X
+local notation (priority:=high) "X" => Polynomial.X
 variable {D:ubN}
 attribute [local irreducible] Ndom
 open ucb ucZ ucK ubw
@@ -1966,7 +1964,7 @@ open ucD
 open ProximityPrize.SubmissionBinaryLower.ucH
 open FifthJet uco Twin.Cool.Link.Root
 namespace ubr
-variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
+variable {S:Finset K} {q:ℕ} {u₀ u₁:I->K} {g:Model u₀ u₁ q} {P:K->K[X]} {Az:K->Finset I}
 variable {f:ubr S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
 noncomputable section
 local notation "φ" => algebraMap K[X] RatK
@@ -1981,26 +1979,26 @@ variable (N':Native (F:=L) dL)
 variable {I₀ I₁ J₀ J₁:Type}
 section
 include N N' in
-theorem uBO1 {cut bonus:ℕ} (x:Pin f w g P Az) {B:K→ K[X]} (ch:Chosen u g B)
+theorem uBO1 {cut bonus:ℕ} (x:Pin f w g P Az) {B:K->K[X]} (ch:Chosen u g B)
   (U:Finset K) (sub:U⊆u.V) (many:12000<(U.image u.tag47).card)
-  (V₀:Finset K) (ss:V₀⊆U) (nm:140≤(V₀.image u.tag47).card)
-  (A E':K→ K[X]) (divs:∀y∈U,u.u6P y (A y) (E' y))
-  (red:∀y∈U,(E' y).natDegree+cut≤(p.r u.z).natDegree+v.t.natDegree)
-  (δ:ℕ) (h' f':BiPoly L)
+  (V₀:Finset K) (ss:V₀⊆U) (nm:140<=(V₀.image u.tag47).card)
+  (A E':K->K[X]) (divs:∀y∈U,u.u6P y (A y) (E' y))
+  (red:∀y∈U,(E' y).natDegree+cut<=(p.r u.z).natDegree+v.t.natDegree)
+  (δ:ℕ) (h' f':Jas L)
   (view:let D:=(x.d u.z u.hz.mem).D
      let a:=mapRingHom (algebraMap K L)
      View (1048575+uez.excess v u.z) (4*1048575+cost D+δ)
        (D.f1.map a) (D.f0.map a) h' f')
-  (bw:(p.r u.z).natDegree≤1048575+uez.excess v u.z)
-  (F:Planting L I₀ J₀) (R:_root_.ProximityPrize.SubmissionBinaryLower.ucH.uco.Grove.Rack L) (S₀ T:ℕ) (st:48000000≤ S₀)
-  (offer:uADR (cost (x.d u.z u.hz.mem).D) (p.r u.z).natDegree
+  (bw:(p.r u.z).natDegree<=1048575+uez.excess v u.z)
+  (F:Planting L I₀ J₀) (R:_root_.ProximityPrize.SubmissionBinaryLower.ucH.uco.Grove.Rack L) (S₀ T:ℕ) (st:48000000<=S₀)
+  (offer:kTb (cost (x.d u.z u.hz.mem).D) (p.r u.z).natDegree
    v.t.natDegree (uez.excess v u.z) δ S₀ T (F.cost+R.cost) (cut+bonus))
   (ok:let D:=(x.d u.z u.hz.mem).D
-     ∀y∈U,∃T':ℕ,(y∈V₀→T'=T)∧T'≤12000000∧uAEn (cut+bonus) F R D.f1 D.f0 h' f' (p.r u.z) (E' y) v.t dL (u.tag47 y)
+     ∀y∈U,∃T':ℕ,(y∈V₀->T'=T)/\T'<=12000000/\kmy (cut+bonus) F R D.f1 D.f0 h' f' (p.r u.z) (E' y) v.t dL (u.tag47 y)
        (1048575+uez.excess v u.z) ((p.r u.z).natDegree+v.t.natDegree) v.t.natDegree S₀ T'):
   let D:=(x.d u.z u.hz.mem).D
-  ∃ V:Finset RatK,V⊆U.image u.tag47∧(U.image u.tag47).card≤V.card ∧
-   ∃A g:BiPoly K,Recovered d D.f1 D.f0 A g 1300 V∧g.natDegree≤8∧A.natDegree≤31:=by
+  ∃ V:Finset RatK,V⊆U.image u.tag47/\(U.image u.tag47).card<=V.card/\
+   ∃A g:Jas K,Recovered d D.f1 D.f0 A g 1300 V/\g.natDegree<=8/\A.natDegree<=31:=by
   intro D
   obtain ⟨Q,k,ws,dd,rr,ww,mm,ce,mc,pc,kp,p₀,p₁,rk⟩:=offer
   obtain ⟨m,md,tt⟩:=u.uDjg N x ch U sub A E' divs
@@ -2010,13 +2008,13 @@ theorem uBO1 {cut bonus:ℕ} (x:Pin f w g P Az) {B:K→ K[X]} (ch:Chosen u g B)
      (p.r u.z).natDegree v.t.natDegree δ:=
    ⟨by omega,mm,dd,by omega,rr,ww,bw,view.even⟩
   have tn:a v.t≠0:=Polynomial.map_ne_zero v.tn
-  obtain ⟨W,wd,valid⟩:=(uBEl N' span view F R (p.r u.z) m).add (Layout.pad68 Q tn mm ce mc pc)
+  obtain ⟨W,wd,valid⟩:=(kmA N' span view F R (p.r u.z) m).add (Layout.kNv Q tn mm ce mc (pc.trans (by decide)))
   have td:(a v.t).natDegree=v.t.natDegree:=natDegree_map ι
   rw[td] at wd
   let V:Submodule K (Q.space K):=Q.projSub W
-  have le:finrank L W≤ finrank K V:=Q.uBCM W
+  have le:finrank L W<=finrank K V:=Q.uBCM W
   rw[Layout.dim] at wd
-  have rank:13*k< finrank K V:=by omega
+  have rank:11*k< finrank K V:=by omega
   refine u.uDhg N x Q m V U sub many V₀ ss nm kp ?_ rank ce mc pc
   intro _ _ y hy
   obtain ⟨tr⟩:=tt y hy
@@ -2026,54 +2024,51 @@ theorem uBO1 {cut bonus:ℕ} (x:Pin f w g P Az) {B:K→ K[X]} (ch:Chosen u g B)
     by rw[dd,ww,ws];exact tr.gd.trans (by omega),tr.ae,tr.er,tr.gw⟩
   have dy:u7E D.f1 D.f0 (u.tag47 y) dL:=by
    unfold u7E
-   rw[←urU,←urU,←(uAA6 N N' _).1,←map_mul]
-   exact congrArg (liftRat K L) (u.tagD51 N x (sub hy))
+   rw[←urU,←urU,←(YSD N N' _).1,←map_mul]
+   exact congrArg (YRS K L) (u.tagD51 N x (sub hy))
   have hd:=u.u93 (sub hy) (divs y hy)
-  -- Trials with small fourth coefficient charge supply the rank witnesses.
-  -- All other trials only need the first conclusion, so their auxiliary
-  -- fourth coefficient bounds are allowed to be larger.
   obtain ⟨T',same,tu,plan⟩:=ok y hy
   rw[←dd] at plan
   by_cases z:y∈V₀
   ·have eq:=same z
    subst T'
-   have h:=pay73 N N' span view F R kp v.tn rfl trav (md.trans bw) u.hz.rn hd.2.1 rfl dy (by omega:4*T≤S₀)
+   have h:=kmu N N' span view F R kp v.tn rfl trav (md.trans bw) u.hz.rn hd.2.1 rfl dy (by omega:4*T<=S₀)
     p₀ p₁ plan W (fun a ha=>(valid a ha).2) (fun a ha=>(valid a ha).1)
    exact ⟨h.1,fun _=>h.2⟩
-  have h:=pay73 N N' span view F R (show 0<k+4*T' by omega) v.tn rfl trav (md.trans bw) u.hz.rn hd.2.1 rfl dy
-   (by omega:4*T'≤S₀) p₀ (by omega) plan W (fun a ha=>(valid a ha).2) (fun a ha=>(valid a ha).1)
+  have h:=kmu N N' span view F R (show 0<k+4*T' by omega) v.tn rfl trav (md.trans bw) u.hz.rn hd.2.1 rfl dy
+   (by omega:4*T'<=S₀) p₀ (by omega) plan W (fun a ha=>(valid a ha).2) (fun a ha=>(valid a ha).1)
   exact ⟨h.1,fun e=>False.elim (z e)⟩
 end
 section
 include N N' in
-theorem uDhh {cut bonus:ℕ} (x:Pin f w g P Az) {B:K→ K[X]} (ch:Chosen u g B)
+theorem uDhh {cut bonus:ℕ} (x:Pin f w g P Az) {B:K->K[X]} (ch:Chosen u g B)
   (U:Finset K) (sub:U⊆u.V) (many:12000<(U.image u.tag47).card)
-  (V₀:Finset K) (ss:V₀⊆U) (nm:140≤(V₀.image u.tag47).card)
-  (A E':K→ K[X]) (divs:∀y∈U,u.u6P y (A y) (E' y))
-  (red:∀y∈U,(E' y).natDegree+cut≤(p.r u.z).natDegree+v.t.natDegree)
-  (δ:ℕ) (de:δ≤4*uez.excess v u.z+2) (h' f':BiPoly L)
+  (V₀:Finset K) (ss:V₀⊆U) (nm:140<=(V₀.image u.tag47).card)
+  (A E':K->K[X]) (divs:∀y∈U,u.u6P y (A y) (E' y))
+  (red:∀y∈U,(E' y).natDegree+cut<=(p.r u.z).natDegree+v.t.natDegree)
+  (δ:ℕ) (de:δ<=4*uez.excess v u.z+2) (h' f':Jas L)
   (view:let D:=(x.d u.z u.hz.mem).D
      let a:=mapRingHom (algebraMap K L)
      View (1048575+uez.excess v u.z) (4*1048575+cost D+δ)
        (D.f1.map a) (D.f0.map a) h' f')
-  (bw:(p.r u.z).natDegree≤1048575+uez.excess v u.z)
+  (bw:(p.r u.z).natDegree<=1048575+uez.excess v u.z)
   (P₀:Planting L I₀ J₀) (P₁:Planting L I₁ J₁) (R₀ R₁:_root_.ProximityPrize.SubmissionBinaryLower.ucH.uco.Grove.Rack L) (E₀ S₀ T Debt:ℕ)
   (funds:uol (cost (x.d u.z u.hz.mem).D) (p.r u.z).natDegree v.t.natDegree (uez.excess v u.z))
-  (e:E₀+3*1476980=4*1048575+cost (x.d u.z u.hz.mem).D+47640)
-  (s:64606000+8*E₀≤ S₀+Debt) (sd:Debt≤118000)
-  (tr:7289620+2*E₀+Debt≤ T+220000) (tmax:T≤12000000)
-  (tight:13631475+4*(p.r u.z).natDegree+17*v.t.natDegree+uez.excess v u.z+3*cost (x.d u.z u.hz.mem).D+3*δ≤2*T)
-  (tax:uol.uABt (cost (x.d u.z u.hz.mem).D) (p.r u.z).natDegree v.t.natDegree
+  (e:E₀+3*1476900=4*1048575+cost (x.d u.z u.hz.mem).D+52400)
+  (s:64564400+8*E₀<=S₀+Debt) (sd:Debt<=122200)
+  (tr:7279700+2*E₀+Debt<=T+225000) (tmax:T<=12000000)
+  (tight:13631475+4*(p.r u.z).natDegree+17*v.t.natDegree+uez.excess v u.z+3*cost (x.d u.z u.hz.mem).D+3*δ<=2*T)
+  (tax:uol.kSX (cost (x.d u.z u.hz.mem).D) (p.r u.z).natDegree v.t.natDegree
    (uez.excess v u.z) δ S₀ T E₀ cut (P₀.cost+R₀.cost) (P₁.cost+R₁.cost) bonus)
   (pay₀:let D:=(x.d u.z u.hz.mem).D
-     ∀y∈U,∃T':ℕ,(y∈V₀→T'=T)∧T'≤12000000∧uAEn (cut+bonus) P₀ R₀ D.f1 D.f0 h' f' (p.r u.z) (E' y) v.t dL (u.tag47 y)
+     ∀y∈U,∃T':ℕ,(y∈V₀->T'=T)/\T'<=12000000/\kmy (cut+bonus) P₀ R₀ D.f1 D.f0 h' f' (p.r u.z) (E' y) v.t dL (u.tag47 y)
        (1048575+uez.excess v u.z) ((p.r u.z).natDegree+v.t.natDegree) v.t.natDegree S₀ T')
   (pay₁:let D:=(x.d u.z u.hz.mem).D
-     ∀y∈U,∃T':ℕ,(y∈V₀→T'=T)∧T'≤12000000∧uAEn (cut+bonus) P₁ R₁ D.f1 D.f0 h' f' (p.r u.z) (E' y) v.t dL (u.tag47 y)
-       (1048575+uez.excess v u.z) ((p.r u.z).natDegree+v.t.natDegree) v.t.natDegree (S₀+T+8*cut-(7289620+2*E₀)) T'):
+     ∀y∈U,∃T':ℕ,(y∈V₀->T'=T)/\T'<=12000000/\kmy (cut+bonus) P₁ R₁ D.f1 D.f0 h' f' (p.r u.z) (E' y) v.t dL (u.tag47 y)
+       (1048575+uez.excess v u.z) ((p.r u.z).natDegree+v.t.natDegree) v.t.natDegree (S₀+T+8*cut-(7279700+2*E₀)) T'):
   let D:=(x.d u.z u.hz.mem).D
-  ∃ V:Finset RatK,V⊆U.image u.tag47∧(U.image u.tag47).card≤V.card ∧
-   ∃A g:BiPoly K,Recovered d D.f1 D.f0 A g 1300 V∧g.natDegree≤8∧A.natDegree≤31:=by
+  ∃ V:Finset RatK,V⊆U.image u.tag47/\(U.image u.tag47).card<=V.card/\
+   ∃A g:Jas K,Recovered d D.f1 D.f0 A g 1300 V/\g.natDegree<=8/\A.natDegree<=31:=by
   rcases funds.offers de e s sd tr tight tax with a|b
   ·exact u.uBO1 N N' x ch U sub many V₀ ss nm A E' divs red δ h' f' view bw P₀ R₀ _ _ (by omega) a pay₀
   ·exact u.uBO1 N N' x ch U sub many V₀ ss nm A E' divs red δ h' f' view bw P₁ R₁ _ _ (by omega) b pay₁
@@ -2085,7 +2080,6 @@ end
 end ProximityPrize.SubmissionBinaryLower.ubQ.ub2
 end
 end UnitBlockDarbouxReflectPlans51
-
 section UnitPlainSharp60
 namespace ProximityPrize.SubmissionBinaryLower.ubQ.ub2
 open Polynomial ucn ubl ubi ubY ubY.ubN
@@ -2100,7 +2094,7 @@ set_option maxRecDepth 6300
 local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
-local notation (priority := high) "X" => Polynomial.X
+local notation (priority:=high) "X" => Polynomial.X
 variable {D:ubN}
 attribute [local irreducible] Ndom
 open ucb ucZ ucK ubw
@@ -2123,26 +2117,26 @@ local notation "ψ" => algebraMap L[X] Ω
 local notation "V("y")" => eval₂RingHom ψ y
 namespace urt
 include N in
-theorem uDK7 (D:ubN) (tag:K→ RatK)
+theorem jdC (D:ubN) (tag:K->RatK)
   {M:Type} [AddCommGroup M] [Module K M] [FiniteDimensional K M]
-  {k:ℕ} (U:Finset K) (dy:∀y∈U,E(tag y) D.f0=E(tag y) D.f1*d.d1 (tag y)∧E(tag y) D.f1≠0)
+  {k:ℕ} (U:Finset K) (dy:∀y∈U,E(tag y) D.f0=E(tag y) D.f1*d.d1 (tag y)/\E(tag y) D.f1≠0)
   (many:12000<(U.image tag).card)
   (F:uoK K M) (inj:F.faithful)
   (flat:F.flat D.f1 D.f0)
   (tc:
     ∀a,(F.shift (S51 D.f1 D.f0) a).cap 124)
-  (mc:∀a,(F.mid a).natDegree≤69)
-  (pc:∀a,(F.top a).natDegree≤14)
+  (mc:∀a,(F.mid a).natDegree<=69)
+  (pc:∀a,(F.top a).natDegree<=14)
   (kp:0< k)
   (ok:
     ∀y∈U,let r:=tag y
        let z:=uiC D.f1 D.f0 d r
-       (∀a,F.out r z a=0)∧paid k (F.four r))
-  (topRows:∀w:Finset RatK,∃t⊆w,t.card≤13∧∀a,(∀y∈t,E(y) (F.top a)=0)→
+       (∀a,F.out r z a=0)/\paid k (F.four r))
+  (topRows:∀w:Finset RatK,∃t⊆w,t.card<=11/\∀a,(∀y∈t,E(y) (F.top a)=0)→
    ∀y∈w,E(y) (F.top a)=0)
-  (room:13*k< finrank K M):
-  ∃ T:Finset RatK,T⊆U.image tag∧(U.image tag).card≤T.card ∧
-   ∃A g:BiPoly K,Recovered d D.f1 D.f0 A g 1300 T∧g.natDegree≤8∧A.natDegree≤31:=by
+  (room:11*k< finrank K M):
+  ∃ T:Finset RatK,T⊆U.image tag/\(U.image tag).card<=T.card/\
+   ∃A g:Jas K,Recovered d D.f1 D.f0 A g 1300 T/\g.natDegree<=8/\A.natDegree<=31:=by
  have hn:D.f1≠0:=by
   intro e
   have hy:=D.uhq
@@ -2152,9 +2146,9 @@ theorem uDK7 (D:ubN) (tag:K→ RatK)
   intro a y hy
   obtain ⟨z,hz,rfl⟩:=Finset.mem_image.mp hy
   exact (ok z hz).1 a
- have recov:∃ A g:BiPoly K,Recovered d D.f1 D.f0 A g 1300 (U.image tag):=by
-  refine uAuo N (u2T D) hn (fun a=>(uiP a).mp)
-   (D.uhq.trans_le (by decide:4≤5)) D.uj0 many ?_ ?_
+ have recov:∃ A g:Jas K,Recovered d D.f1 D.f0 A g 1300 (U.image tag):=by
+  refine kTd N (u2T D) hn (fun a=>(uiP a).mp)
+   (D.uhq.trans_le (by decide:4<=5)) D.uj0 many ?_ ?_
    F inj flat qq tc pc kp _ (Finset.Subset.refl _) (by omega) ?_ topRows room
   ·intro y hy
    obtain ⟨z,hz,rfl⟩:=Finset.mem_image.mp hy
@@ -2173,19 +2167,19 @@ theorem uDK7 (D:ubN) (tag:K→ RatK)
  exact ⟨_,Finset.Subset.refl _,le_rfl,A,a,recov,recov.uAp7 many Q q (tc v) (mc v) (pc v)
     (fun zm ze zt=>vn (F.shiftInj _ inj v zm ze zt))⟩
 include N in
-theorem uCSA (D:ubN) (tag:K→ RatK)
+theorem kQG (D:ubN) (tag:K->RatK)
   (b:Layout) (μ:K[X]) (V:Submodule K (b.space K))
-  {k:ℕ} (U:Finset K) (dy:∀y∈U,E(tag y) D.f0=E(tag y) D.f1*d.d1 (tag y)∧E(tag y) D.f1≠0)
+  {k:ℕ} (U:Finset K) (dy:∀y∈U,E(tag y) D.f0=E(tag y) D.f1*d.d1 (tag y)/\E(tag y) D.f1≠0)
   (many:12000<(U.image tag).card)
   (kp:0< k)
   (ok:
     let F:=b.family D.f1 D.f0 (1:K[X]) μ
     ∀y∈U,let r:=tag y
        let z:=uiC D.f1 D.f0 d r
-       (∀a:V,F.out r z a.val=0)∧paid k (fun a:V=>F.four r a.val))
-  (room:13*k< finrank K V) (nc:b.ceiling≤124) (mc:b.col 1≤69) (pc:b.col 2≤14):
-  ∃ T:Finset RatK,T⊆U.image tag∧(U.image tag).card≤T.card ∧
-   ∃A g:BiPoly K,Recovered d D.f1 D.f0 A g 1300 T∧g.natDegree≤8∧A.natDegree≤31:=by
+       (∀a:V,F.out r z a.val=0)/\paid k (fun a:V=>F.four r a.val))
+  (room:11*k< finrank K V) (nc:b.ceiling<=124) (mc:b.col 1<=69) (pc:b.col 2<=12):
+  ∃ T:Finset RatK,T⊆U.image tag/\(U.image tag).card<=T.card/\
+   ∃A g:Jas K,Recovered d D.f1 D.f0 A g 1300 T/\g.natDegree<=8/\A.natDegree<=31:=by
  have hn:D.f1≠0:=by
   intro e
   have hy:=D.uhq
@@ -2197,7 +2191,7 @@ theorem uCSA (D:ubN) (tag:K→ RatK)
  have n:=u2T D
  have hd:=D.uhq.le
  have fd:=D.uj0
- refine uDK7 N D tag U dy many Fv ?_ ?_ ?_ ?_ ?_ kp ok ?_ room
+ refine jdC N D tag U dy many Fv ?_ ?_ ?_ ?_ ?_ kp ok ?_ room
  ·intro a hm he ht
   exact Subtype.ext (b.faithful (1:K[X]) μ n hn (one_ne_zero: (1:K[X])≠0) a.val hm he ht)
  ·exact fun a=> b.flat (1:K[X]) μ n a.val
@@ -2205,7 +2199,7 @@ theorem uCSA (D:ubN) (tag:K→ RatK)
   have m:=b.tc (1:K[X]) μ a.val hd fd
   exact ⟨m.1.trans nc,m.2.1.trans nc,m.2.2.trans nc⟩
  ·exact fun a=>(b.colDeg (1:K[X]) μ a.val hd fd 1).trans mc
- ·exact fun a=>(b.colDeg (1:K[X]) μ a.val hd fd 2).trans pc
+ ·exact fun a=>(b.colDeg (1:K[X]) μ a.val hd fd 2).trans (pc.trans (by decide))
  ·intro s
   obtain ⟨T,sub,size,rows⟩:=b.uArl D.f1 D.f0 (1:K[X]) μ pc s
   exact ⟨T,sub,size,fun a=>rows a.val⟩

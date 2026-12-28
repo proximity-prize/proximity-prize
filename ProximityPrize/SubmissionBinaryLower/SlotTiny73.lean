@@ -6,17 +6,17 @@ set_option maxHeartbeats 7000000
 namespace ProximityPrize.SubmissionBinaryLower.ucG.uzx
 open ucw Polynomial
 variable {F:Type} [Field F] [CharP F 2] (η:BF64 →+* F) (x y:F)
-abbrev I := Fin 6 ⊕ Fin 3
-noncomputable def orb (q:F[X]):I → F[X]:=
+abbrev I:=Fin 6 ⊕ Fin 3
+noncomputable def orb (q:F[X]):I->F[X]:=
  orbit 5 2 (linear η low7+q^(2^9)) (linear η high7+q)
 def err (i j:ℕ):F:=
- (if i=j then x^(2^j) else 0) + (if i=j+1 then y^(2^j) else 0)
-theorem extract (q:F[X]) (dq:q.natDegree≤2) (i j:ℕ):
+ (if i=j then x^(2^j) else 0)+(if i=j+1 then y^(2^j) else 0)
+theorem extract (q:F[X]) (dq:q.natDegree<=2) (i j:ℕ):
  ((q^(2^9))^(2^j)).coeff (2^(9+i)) =
  err (q.coeff 1^(2^9)) (q.coeff 2^(2^9)) i j:=by
  unfold err
  rw[←pow_mul,←pow_add]
- have co (n:ℕ): (q^(2^(9+j))).coeff (n*2^(9+j)) = q.coeff n^(2^(9+j)):=by
+ have co (n:ℕ): (q^(2^(9+j))).coeff (n*2^(9+j))=q.coeff n^(2^(9+j)):=by
   rw[←map_iterateFrobenius_expand 2,coeff_map,coeff_expand_mul (by positivity),
    iterateFrobenius_def]
  by_cases h:i=j
@@ -37,23 +37,23 @@ theorem extract (q:F[X]) (dq:q.natDegree≤2) (i j:ℕ):
   omega
  ·apply coeff_eq_zero_of_natDegree_lt
   rw[natDegree_pow]
-  have le:q.natDegree*2^(9+j)≤2*2^(9+j):=Nat.mul_le_mul_right _ dq
+  have le:q.natDegree*2^(9+j)<=2*2^(9+j):=Nat.mul_le_mul_right _ dq
   rw[←pow_succ'] at le
   rw[Nat.mul_comm]
   exact le.trans_lt (Nat.pow_lt_pow_right (by decide:1<(2:ℕ)) (show 9+j+1<9+i by omega))
-theorem quiet (q:F[X]) (dq:q.natDegree≤1) (j:Fin 3) (k:ℕ) (le:3≤k):
+theorem quiet (q:F[X]) (dq:q.natDegree<=1) (j:Fin 3) (k:ℕ) (le:3<=k):
  (q^(2^j.val)).coeff (2^k)=0:=by
  apply coeff_eq_zero_of_natDegree_lt
  rw[natDegree_pow]
- have a:=Nat.pow_le_pow_right (by decide:0<(2:ℕ)) (show j.val≤2 by omega)
+ have a:=Nat.pow_le_pow_right (by decide:0<(2:ℕ)) (show j.val<=2 by omega)
  have b:=Nat.pow_le_pow_right (by decide:0<(2:ℕ)) le
  have:=Nat.mul_le_mul a dq
  omega
-theorem base (q:F[X]) (dq:q.natDegree≤1) (v:I → F)
+theorem base (q:F[X]) (dq:q.natDegree<=1) (v:I->F)
  (hz:(∑ j,C (v j)*orb η q j)=0)
  (w:List BF64) (len:w.length=6):
  ∑ j,v j*η (dot 3 w (labels 5 2 low7 high7 j))=0:=by
- have h:=congrArg (readVec η 3 w) hz
+ have h:=congrArg (YKS η 3 w) hz
  rw[read_zero,read_sum] at h
  refine Eq.trans (Finset.sum_congr rfl ?_) h
  intro j _
@@ -72,12 +72,12 @@ theorem base (q:F[X]) (dq:q.natDegree≤1) (v:I → F)
   have low:=Nat.pow_lt_pow_right (by decide:1<(2:ℕ)) (show k<9 by omega)
   omega
  ·rw[orb,orbit,labels,←ujc,add_pow_char_pow _ _ 2,coeff_add,quiet q dq j k lo,add_zero]
-def offset : I → ℕ → F
+def offset:I-> ℕ ->F
  | .inl j,k => err x y k j.val
  | .inr _,_ => 0
-def fixTerm (k:ℕ) (w:List BF64) (j:I):BF64 :=
- dot 3 w (labels 5 2 low7 high7 j) + atIndex (labels 5 2 low7 high7 j) (9+k)
-theorem late (q:F[X]) (dq:q.natDegree≤1) (v:I → F)
+def fixTerm (k:ℕ) (w:List BF64) (j:I):BF64:=
+ dot 3 w (labels 5 2 low7 high7 j)+YKN (labels 5 2 low7 high7 j) (9+k)
+theorem late (q:F[X]) (dq:q.natDegree<=1) (v:I->F)
  (hz:(∑ j,C (v j)*orb η q j)=0)
  (w:List BF64) (len:w.length=6) (k:ℕ):
  ∑ j,v j*(η (fixTerm k w j)+offset (q.coeff 1^(2^9)) (q.coeff 2^(2^9)) j k)=0:=by
@@ -92,7 +92,7 @@ theorem late (q:F[X]) (dq:q.natDegree≤1) (v:I → F)
  congr 2
  rcases j with j|j
  ·rw[orb,orbit,labels,add_pow_char_pow _ _ 2,coeff_add,ujc,uek,
-    extract q (show q.natDegree≤2 by omega),offset]
+    extract q (show q.natDegree<=2 by omega),offset]
  ·rw[orb,orbit,labels,add_pow_char_pow _ _ 2,coeff_add,ujc,uek,
     quiet q dq j (9+k) (by omega),offset]
 end ProximityPrize.SubmissionBinaryLower.ucG.uzx

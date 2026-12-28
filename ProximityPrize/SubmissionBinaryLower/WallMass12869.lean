@@ -20,18 +20,17 @@ local notation "ext" => extend jK
 local notation "emb" => (algebraMap BF64 K)
 attribute [local irreducible] Ndom
 variable {D:ubN} {s:ubh D} {p q:K[X]} {R T:E}
-theorem uCWw (A:NativeAlphaData s p q R T)
+theorem Kce (A:NativeAlphaData s p q R T)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
   (j:ℕ) (J e:K[X]) (jn:J≠0) (en:e≠0)
   (gd:A.secondG B=J^(2^j)) (ed:B.den=e^(2^j))
   (num:2^j*J.natDegree=524288+B.den.natDegree)
   (sites:Finset L):
-  let U:=alphaY (C A.eta) B.num B.den
-
+  let U:=k3t (C A.eta) B.num B.den
   let y:ℤ:=U.natDegree
-  let m:= Mass (A.secondG B) U sites
+  let m:=kz0 (A.secondG B) U sites
   ((2^j:ℕ):ℤ)=128 →
-   (256≤y ∧ y≤8192 ∧ 5*m≤2*y+400) ∨ 8448≤y:=by
+   (256<=y/\y<=8192/\5*m<=2*y+400)\/8448<=y:=by
  intro U y m hh
  have old:=(usJ A B j J e jn en gd ed num sites).p128 hh
  have hp:j=7:=by
@@ -39,14 +38,14 @@ theorem uCWw (A:NativeAlphaData s p q R T)
   exact Nat.pow_right_injective (by decide:2>(1:ℕ)) e2
  subst j
  obtain ⟨S,a,f,dy,dz,bound⟩:=prepare A B 7 J e jn en gd ed num sites low7 high7 4096
-  (by decide) (udv emb low7 8 (by decide) (by decide +kernel)) split7
+  (by decide) (udv emb low7 8 (by decide) (by decide +kernel)) YMt
  change S.U.natDegree=U.natDegree at dy
- change ∀ M:ℕ,Witness S M→m≤(M:ℤ) at bound
+ change ∀ M:ℕ,Witness S M->m<=(M:ℤ) at bound
  have t:S.U.natDegree=max (512*S.e.natDegree+256) (512*a.natDegree):=f.top
- by_cases small:y≤1536
+ by_cases small:y<=1536
  ·unfold y m U at *
   omega
- by_cases hi:y≤8192
+ by_cases hi:y<=8192
  ·left
   unfold y at *
   have c:=bound _ (f.witness (ut4.across emb f (by omega) (by omega)))
@@ -58,7 +57,6 @@ end
 end ProximityPrize.SubmissionBinaryLower.ucG
 end
 end ProofsWallMass12869
-
 section ProofsWallMass6469
 section
 set_option maxHeartbeats 3300000
@@ -78,20 +76,19 @@ local notation "ext" => extend jK
 local notation "emb" => (algebraMap BF64 K)
 attribute [local irreducible] Ndom
 variable {D:ubN} {s:ubh D} {p q:K[X]} {R T:E}
-theorem uCWy (A:NativeAlphaData s p q R T)
+theorem Kcf (A:NativeAlphaData s p q R T)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
   (j:ℕ) (J e:K[X]) (jn:J≠0) (en:e≠0)
   (gd:A.secondG B=J^(2^j)) (ed:B.den=e^(2^j))
   (num:2^j*J.natDegree=524288+B.den.natDegree)
   (sites:Finset L):
-  let U:=alphaY (C A.eta) B.num B.den
-
+  let U:=k3t (C A.eta) B.num B.den
   let y:ℤ:=U.natDegree
-  let m:= Mass (A.secondG B) U sites
+  let m:=kz0 (A.secondG B) U sites
   ((2^j:ℕ):ℤ)=64 →
-   (y≤2560) ∨ (2560≤y ∧ y≤9344 ∧ 20*m≤11*y) ∨
-   (9472≤y ∧ y≤11904 ∧ 25*m≤13*y) ∨
-   (12032≤y ∧ y≤14208 ∧ 255*m≤13056+128*y) ∨ 14336≤y:=by
+   (y<=2560)\/(2560<=y/\y<=9344/\20*m<=11*y)\/
+   (9472<=y/\y<=11904/\25*m<=13*y)\/
+   (12032<=y/\y<=14208/\255*m<=13056+128*y)\/14336<=y:=by
  intro U y m hh
  have old:=(usJ A B j J e jn en gd ed num sites).ujm hh
  have hp:j=6:=by
@@ -99,14 +96,14 @@ theorem uCWy (A:NativeAlphaData s p q R T)
   exact Nat.pow_right_injective (by decide:2>(1:ℕ)) e2
  subst j
  obtain ⟨S,a,f,dy,sep,dz,bound⟩:=urb A B 6 J e jn en gd ed num sites low6 high6 8192
-  (by decide) (udv emb low6 7 (by decide) (by decide +kernel)) split6
+  (by decide) (udv emb low6 7 (by decide) (by decide +kernel)) kl1
  change S.U.natDegree=U.natDegree at dy
- change ∀ M:ℕ,Witness S M→m≤(M:ℤ) at bound
+ change ∀ M:ℕ,Witness S M->m<=(M:ℤ) at bound
  have t:S.U.natDegree=max (256*S.e.natDegree+128) (256*a.natDegree):=f.top
- by_cases small:y≤11904
+ by_cases small:y<=11904
  ·unfold y m U at *
   omega
- by_cases large:14336≤y
+ by_cases large:14336<=y
  ·exact Or.inr <| Or.inr <| Or.inr <| Or.inr large
  have hd:(linear emb high6).natDegree=8192:=udv emb high6 13 (by decide) (by decide +kernel)
  unfold y at *

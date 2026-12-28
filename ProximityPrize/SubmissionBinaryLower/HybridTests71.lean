@@ -6,22 +6,17 @@ set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower.uom
 open Polynomial ubi ucq
 open scoped BigOperators
-local notation (priority := high) "X" => Polynomial.X
+local notation (priority:=high) "X" => Polynomial.X
 set_option maxHeartbeats 175000
 variable {K:Type} [Field K] [CharP K 2]
-
-
-
-/-- Every additional ordinate degree costs two spatial orders. -/
-def Bound (p:(BiPoly (Polynomial K))) (d:ℕ):Prop:=∀ j:ℕ,(X:(Polynomial K)[X])^(2*(j-d)) ∣ p.coeff j
-
-variable {p q : Polynomial (Polynomial (Polynomial K))} {d e:ℕ}
-theorem Bound.mono (h:Bound p d) (le:d≤e):Bound p e:=by
+def Bound (p:(Jas (Polynomial K))) (d:ℕ):Prop:=∀ j:ℕ,(X:(Polynomial K)[X])^(2*(j-d)) ∣ p.coeff j
+variable {p q:Polynomial (Polynomial (Polynomial K))} {d e:ℕ}
+theorem Bound.mono (h:Bound p d) (le:d<=e):Bound p e:=by
  intro i
- exact dvd_trans (pow_dvd_pow _ (by omega:2*(i-e)≤2*(i-d))) (h i)
-theorem simple (h:p.natDegree≤d):Bound p d:=by
+ exact dvd_trans (pow_dvd_pow _ (by omega:2*(i-e)<=2*(i-d))) (h i)
+theorem simple (h:p.natDegree<=d):Bound p d:=by
  intro i
- by_cases le:i≤d
+ by_cases le:i<=d
  ·simp[Nat.sub_eq_zero_of_le le]
  rw[coeff_eq_zero_of_natDegree_lt (by omega:p.natDegree < i)]
  exact dvd_zero _
@@ -38,34 +33,32 @@ theorem Bound.power (h:Bound p d) (i:ℕ):Bound (p^i) (d*i):=by
  induction i with
  | zero=>rw[pow_zero];apply simple;simp
  | succ i ih=>rw[pow_succ,Nat.mul_succ];exact ih.product h
-theorem Bound.sum {ι:Type} {S:Finset ι} {p:ι→(BiPoly (Polynomial K))} (h:∀ i∈S,Bound (p i) d):
-    Bound (∑i∈S,p i) d:=by
+theorem Bound.sum {ι:Type} {S:Finset ι} {p:ι->(Jas (Polynomial K))} (h:∀ i∈S,Bound (p i) d):
+  Bound (∑i∈S,p i) d:=by
  intro j
  rw[udi]
  exact Finset.dvd_sum fun i hi=>h i hi j
-
-theorem cap (x:K) (y:(Polynomial K)) (h:p.natDegree≤d):Bound (uiq x y p) d:=by
+theorem cap (x:K) (y:(Polynomial K)) (h:p.natDegree<=d):Bound (uiq x y p) d:=by
  apply simple
  unfold uiq
  simp only[RingHom.coe_comp,Function.comp_apply,coe_mapRingHom,coe_compRingHom]
  exact natDegree_map_le.trans (natDegree_comp_le.trans (by simpa using h))
-
-theorem drop (x:K) (y:(Polynomial K)) (h:p.natDegree≤d+1)
+theorem drop (x:K) (y:(Polynomial K)) (h:p.natDegree<=d+1)
  (top:(X:(Polynomial K)[X])^2 ∣ (p.coeff (d+1)).comp (X+C (C x))):
  Bound (uiq x y p) d:=by
  classical
  rw[p.as_sum_range' (d+2) (by omega),map_sum]
  apply Bound.sum
  intro i hi
- rw[←C_mul_X_pow_eq_monomial,map_mul,map_pow,uA28,uAUi]
+ rw[←C_mul_X_pow_eq_monomial,map_mul,map_pow,kdf,kdb]
  rw[Finset.mem_range] at hi
- let Q:(BiPoly (Polynomial K)):=(X+C (C y))^i
- have bd:Q.natDegree ≤ i:=natDegree_pow_le.trans (by simp)
+ let Q:(Jas (Polynomial K)):=(X+C (C y))^i
+ have bd:Q.natDegree<=i:=natDegree_pow_le.trans (by simp)
  intro j
  rw[coeff_C_mul]
- by_cases l:j≤d
+ by_cases l:j<=d
  ·simp[Nat.sub_eq_zero_of_le l]
- by_cases m:j ≤ i
+ by_cases m:j<=i
  ·have e:i=d+1:=by omega
   subst i
   rw[show 2*(j-d)=2 by omega]
@@ -73,11 +66,10 @@ theorem drop (x:K) (y:(Polynomial K)) (h:p.natDegree≤d+1)
  change _ ∣ _*Q.coeff j
  rw[coeff_eq_zero_of_natDegree_lt (by omega:Q.natDegree<j),mul_zero]
  exact dvd_zero _
-
-theorem high (x:K) (y:(Polynomial K)) (F G:ContactPoly (Polynomial K)) (s J:ℕ)
+theorem high (x:K) (y:(Polynomial K)) (F G:Jf9 (Polynomial K)) (s J:ℕ)
  (a:Bound (uiq x y (F.coeff 0)) 4)
  (b:Bound (uiq x y (F.coeff 1)) 3)
- (hg:∀ j≤s,G.coeff j≠0 → (G.coeff j).natDegree+j≤J) :
+ (hg:∀ j≤s,G.coeff j≠0->(G.coeff j).natDegree+j<=J) :
  Bound (uiq x y (resultant F G 1 s)) (J+3*s):=by
  rw[unr,map_sum]
  apply Bound.sum
@@ -89,21 +81,18 @@ theorem high (x:K) (y:(Polynomial K)) (F G:ContactPoly (Polynomial K)) (s J:ℕ)
  have v:=hg i (by omega) z
  exact (((cap x y (le_refl (G.coeff i).natDegree)).product (a.power i)).product
   (b.power (s-i))).mono (by omega)
-
-theorem upper_zero {p:(BiPoly (Polynomial K))} {J s i j:ℕ} (h:Bound p (J+3*s)) (hi:J+3*s+i<j):
-    (p.coeff j).coeff (2*i)=0:=by
+theorem upper_zero {p:(Jas (Polynomial K))} {J s i j:ℕ} (h:Bound p (J+3*s)) (hi:J+3*s+i<j):
+  (p.coeff j).coeff (2*i)=0:=by
  have v:=h j
  rw[X_pow_dvd_iff] at v
  exact v (2*i) (by omega)
 end ProximityPrize.SubmissionBinaryLower.uom
-
 namespace ProximityPrize.SubmissionBinaryLower.uom
 open Polynomial ubi ucq
 open scoped BigOperators
-local notation (priority := high) "X" => Polynomial.X
+local notation (priority:=high) "X" => Polynomial.X
 set_option maxHeartbeats 250000
 variable {K:Type} [Field K] [CharP K 2]
-
 theorem double_at {R:Type} [CommRing R] (v:R[X]) (z:R)
  (h:v.eval z=0) (d:v.derivative.eval z=0):
  X^2 ∣ v.comp (X+C z):=by
@@ -115,70 +104,67 @@ theorem double_at {R:Type} [CommRing R] (v:R[X]) (z:R)
  rw[ha,derivative_mul,derivative_X,one_mul,eval_add,eval_mul,eval_X,zero_mul,add_zero] at t
  rw[ha,sq]
  exact mul_dvd_mul dvd_rfl (by rw[X_dvd_iff,coeff_zero_eq_eval_zero];exact t)
-
-theorem uCSF (F:ContactPoly (Polynomial K)) (x:K) (y:Polynomial K)
- (ha:(F.coeff 0).natDegree≤5) (hb:(F.coeff 1).natDegree≤4)
- (inv:contactDeriv F=0)
+theorem zAj (F:Jf9 (Polynomial K)) (x:K) (y:Polynomial K)
+ (ha:(F.coeff 0).natDegree<=5) (hb:(F.coeff 1).natDegree<=4)
+ (inv:JfU F=0)
  (z5:((F.coeff 0).coeff 5).eval (C x)=0)
  (z4:((F.coeff 1).coeff 4).eval (C x)=0):
- Bound (uiq x y (F.coeff 0)) 4 ∧ Bound (uiq x y (F.coeff 1)) 3:=by
+ Bound (uiq x y (F.coeff 0)) 4/\Bound (uiq x y (F.coeff 1)) 3:=by
  have va:dXBi (F.coeff 0)=0:=by
-  simpa [uhv] using congrArg (fun p:ContactPoly (Polynomial K)=>p.coeff 0) inv
+  simpa [uhv] using congrArg (fun p:Jf9 (Polynomial K)=>p.coeff 0) inv
  have vb:dXBi (F.coeff 1)+(F.coeff 0).derivative=0:=by
-  simpa [uhv] using congrArg (fun p:ContactPoly (Polynomial K)=>p.coeff 1) inv
+  simpa [uhv] using congrArg (fun p:Jf9 (Polynomial K)=>p.coeff 1) inv
  constructor
  ·apply drop x y ha
   apply double_at _ _ z5
-  have e:=congrArg (fun p:BiPoly (Polynomial K)=>p.coeff 5) va
+  have e:=congrArg (fun p:Jas (Polynomial K)=>p.coeff 5) va
   simp only[coeff_dXBi,coeff_zero] at e
   rw[e,eval_zero]
  ·apply drop x y hb
   apply double_at _ _ z4
-  have e:=congrArg (fun p:BiPoly (Polynomial K)=>p.coeff 4) vb
+  have e:=congrArg (fun p:Jas (Polynomial K)=>p.coeff 4) vb
   simp only[coeff_add,coeff_dXBi,coeff_derivative,coeff_zero] at e
   have g:=congrArg (fun p:(Polynomial K)[X]=>p.eval (C x)) e
   simp only[eval_add,eval_mul,eval_zero,show 4+1=5 by rfl,z5,zero_mul,mul_zero,add_zero] at g
   exact g
 end ProximityPrize.SubmissionBinaryLower.uom
-
 namespace ProximityPrize.SubmissionBinaryLower.uom
 open Polynomial ubi ubw ucq
 open ucK uck ucz uf8
 open ufW ucV ubo
 open scoped BigOperators
-local notation (priority := high) "X" => Polynomial.X
+local notation (priority:=high) "X" => Polynomial.X
 set_option maxHeartbeats 450000
 variable {K:Type} [Field K] [CharP K 2]
 def uyh (m s i:ℕ):=2*m+s-2*i
-abbrev OneSlice (m s b J:ℕ):=Σ i:Fin b,Fin (J+3*s+i-uyh m s i+1)
-abbrev OneTests (m s b J cap:ℕ):=OneSlice m s b J × Fin (cap+1)
+abbrev zAi (m s b J:ℕ):=Σ i:Fin b,Fin (J+3*s+i-uyh m s i+1)
+abbrev kNV (m s b J cap:ℕ):=zAi m s b J × Fin (cap+1)
 variable {w W s q T:ℕ}
-noncomputable def one_tests (F:ContactPoly (Polynomial K)) (x:K) (y:K[X])
-  (m b J cap : ℕ) : Global K w W s q T →ₗ[K] (OneTests m s b J cap → K) where
+noncomputable def one_tests (F:Jf9 (Polynomial K)) (x:K) (y:K[X])
+  (m b J cap:ℕ):YMW K w W s q T →ₗ[K] (kNV m s b J cap->K) where
  toFun u r:=c3 (phi F x y u) (2*r.1.1.val) (uyh m s r.1.1+r.1.2.val) r.2.val
- map_add' u v:=by funext r; simp only[phi_add,c3_add,Pi.add_apply]
- map_smul' c u:=by funext r; simp only[phi_smul,u92,Pi.smul_apply,smul_eq_mul,RingHom.id_apply]
-theorem one_zero (F:ContactPoly (Polynomial K)) (x:K) (y:K[X]) (m b J H:ℕ)
-  (hw:0< w) (hy:y.natDegree≤ q) (hf:mixed q F≤ H) (u:Global K w W s q T)
+ map_add' u v:=by funext r;simp only[phi_add,YNw,Pi.add_apply]
+ map_smul' c u:=by funext r;simp only[phi_smul,u92,Pi.smul_apply,smul_eq_mul,RingHom.id_apply]
+theorem one_zero (F:Jf9 (Polynomial K)) (x:K) (y:K[X]) (m b J H:ℕ)
+  (hw:0< w) (hy:y.natDegree<=q) (hf:mixed q F<=H) (u:YMW K w W s q T)
   (hu:one_tests F x y m b J (T+s*H) u=0)
-  (i j:ℕ) (hi:i< b) (low:2*m+s≤2*i+j) (high:j≤ J+3*s+i) :
+  (i j:ℕ) (hi:i< b) (low:2*m+s<=2*i+j) (high:j<=J+3*s+i) :
   ((phi F x y u).coeff j).coeff (2*i)=0:=by
  ext l
- have hlow:uyh m s i≤ j:=by unfold uyh; omega
+ have a7:uyh m s i<=j:=by unfold uyh;omega
  have hj:j-uyh m s i<J+3*s+i-uyh m s i+1:=by omega
  by_cases hl:l< T+s*H+1
- ·have hz:=congrFun hu (⟨⟨⟨i,hi⟩,⟨j-uyh m s i,hj⟩⟩,⟨l,hl⟩⟩:OneTests m s b J (T+s*H))
+ ·have hz:=congrFun hu (⟨⟨⟨i,hi⟩,⟨j-uyh m s i,hj⟩⟩,⟨l,hl⟩⟩:kNV m s b J (T+s*H))
   change (((phi F x y u).coeff (uyh m s i+(j-uyh m s i))).coeff (2*i)).coeff l=0 at hz
-  simpa only [Nat.add_sub_of_le hlow,coeff_zero] using hz
+  simpa only [Nat.add_sub_of_le a7,coeff_zero] using hz
  ·rw[coeff_zero]
   by_contra hn
   have hr:=uv9 F (source q T u) q H T s hf (unI hw u).2.2.2
-  have hwgt:=ut7.uw4 _ x y q (T+s*H) hr hy (2*i) j l hn
-  simp only[zero_mul,zero_add,one_mul] at hwgt
+  have a8:=ut7.uw4 _ x y q (T+s*H) hr hy (2*i) j l hn
+  simp only[zero_mul,zero_add,one_mul] at a8
   omega
-
-theorem count (m s b J cap:ℕ) (hm:2*m≤J+2*s) (hb:b≤m):
- Fintype.card (OneTests m s b J cap)=(b*(J+2*s-2*m+1)+3*(b*(b-1)/2))*(cap+1):=by
+theorem count (m s b J cap:ℕ) (hm:2*m<=J+2*s) (hb:b<=m):
+ Fintype.card (kNV m s b J cap)=(b*(J+2*s-2*m+1)+3*(b*(b-1)/2))*(cap+1):=by
  rw[Fintype.card_prod,Fintype.card_fin,Fintype.card_sigma]
  congr 1
  simp only [Fintype.card_fin]
@@ -189,23 +175,21 @@ theorem count (m s b J cap:ℕ) (hm:2*m≤J+2*s) (hb:b≤m):
   unfold uyh
   omega)]
  rw [Finset.sum_add_distrib,Finset.sum_const,Finset.card_range,smul_eq_mul,←Finset.mul_sum,Finset.sum_range_id]
-
-theorem tested (F:ContactPoly (Polynomial K)) (x:K) (y:K[X]) (m b J H:ℕ)
-  (hw:0<w) (hy:y.natDegree≤q) (hf:mixed q F≤H) (u:Global K w W s q T)
+theorem tested (F:Jf9 (Polynomial K)) (x:K) (y:K[X]) (m b J H:ℕ)
+  (hw:0<w) (hy:y.natDegree<=q) (hf:mixed q F<=H) (u:YMW K w W s q T)
   (hu:one_tests F x y m b J (T+s*H) u=0)
-  (ha:(F.coeff 0).natDegree≤5) (hb:(F.coeff 1).natDegree≤4)
-  (inv:contactDeriv F=0)
+  (ha:(F.coeff 0).natDegree<=5) (hb:(F.coeff 1).natDegree<=4)
+  (inv:JfU F=0)
   (z5:((F.coeff 0).coeff 5).eval (C x)=0)
   (z4:((F.coeff 1).coeff 4).eval (C x)=0)
-  (hg:∀ j≤s,(source q T u).coeff j≠0 → ((source q T u).coeff j).natDegree+j≤J)
-  (i j:ℕ) (hi:i<b) (low:2*m+s≤2*i+j):
+  (hg:∀ j≤s,(source q T u).coeff j≠0->((source q T u).coeff j).natDegree+j<=J)
+  (i j:ℕ) (hi:i<b) (low:2*m+s<=2*i+j):
   ((phi F x y u).coeff j).coeff (2*i)=0:=by
- by_cases small:j≤J+3*s+i
+ by_cases small:j<=J+3*s+i
  ·exact one_zero F x y m b J H hw hy hf u hu i j hi low small
- obtain ⟨h1,h2⟩:=uCSF F x y ha hb inv z5 z4
+ obtain ⟨h1,h2⟩:=zAj F x y ha hb inv z5 z4
  exact upper_zero (high x y F (source q T u) s J h1 h2 hg) (by omega)
 end ProximityPrize.SubmissionBinaryLower.uom
-
 namespace ProximityPrize.SubmissionBinaryLower.uADK
 open Polynomial ubi ubw ucq
 open ujb ucz ucK umH
@@ -214,23 +198,23 @@ open ul7 und
 open scoped BigOperators
 set_option maxHeartbeats 480000
 variable {K:Type} [Field K] [CharP K 2]
-noncomputable def markCoeff (F:ContactPoly (Polynomial K)) (x:K) (k:ℕ):=
+noncomputable def zAh (F:Jf9 (Polynomial K)) (x:K) (k:ℕ):=
  ((F.coeff 1).coeff (2*k)).eval (C x)
-theorem one {w WF:ℕ} (hw:0< w) (x:K) (y:K[X]) (fc:KerDIdx w WF 1→K[X])
-  (F:ContactPoly (Polynomial K)) (he:F=∑ e,cC (fc e)*ucS e.1)
-  (hord:twOrdGE (localized x y fc) 1) (slope:F.natDegree=1) (dF:contactDeriv F=0)
-  (hd4:(F.coeff 1).natDegree≤4) (cut:quartic F x=0):
-  let p:=ordinateHom x y (F.coeff 1)
-  p=monomial 2 (markCoeff F x 1):=by
+theorem one {w WF:ℕ} (hw:0< w) (x:K) (y:K[X]) (fc:Jsx w WF 1->K[X])
+  (F:Jf9 (Polynomial K)) (he:F=∑ e,cC (fc e)*ucS e.1)
+  (a8:JsG (localized x y fc) 1) (slope:F.natDegree=1) (dF:JfU F=0)
+  (a9:(F.coeff 1).natDegree<=4) (cut:quartic F x=0):
+  let p:=kdp x y (F.coeff 1)
+  p=monomial 2 (zAh F x 1):=by
  intro p
- have hf2:F.coeff 2=0:=coeff_eq_zero_of_natDegree_lt (by omega)
- have dz:dXBi (0:BiPoly (Polynomial K))=0:=by apply Polynomial.ext;intro j;simp[coeff_dXBi]
- have hf1:(F.coeff 1).derivative=0:=by
-  have h:=congrArg (fun g:ContactPoly (Polynomial K)=> g.coeff 2) dF
-  simpa [uhv,hf2,dz] using h
+ have ai:F.coeff 2=0:=coeff_eq_zero_of_natDegree_lt (by omega)
+ have dz:dXBi (0:Jas (Polynomial K))=0:=by apply Polynomial.ext;intro j;simp[coeff_dXBi]
+ have ab:(F.coeff 1).derivative=0:=by
+  have h:=congrArg (fun g:Jf9 (Polynomial K)=> g.coeff 2) dF
+  simpa [uhv,ai,dz] using h
  have dp:p.derivative=0:=by
   change (taylor y ((F.coeff 1).map (evalRingHom (C x)))).derivative=0
-  rw[←taylor_derivative,derivative_map,hf1,Polynomial.map_zero,map_zero]
+  rw[←taylor_derivative,derivative_map,ab,Polynomial.map_zero,map_zero]
  have h3:p.coeff 3=0:=by
   have hz:=congrArg (fun h:Polynomial (Polynomial K)=> h.coeff 2) dp
   have three:(3:Polynomial K)=1:=by
@@ -238,73 +222,71 @@ theorem one {w WF:ℕ} (hw:0< w) (x:K) (y:K[X]) (fc:KerDIdx w WF 1→K[X])
    calc
     (3:Polynomial K)=2+1:=by norm_num
     _=_:=by rw[two,zero_add]
-  have hcoef:p.coeff 3*((2:Polynomial K)+1)=0:=by simpa only [coeff_derivative,Nat.cast_ofNat,coeff_zero] using hz
-  rwa [CharTwo.two_eq_zero,zero_add,mul_one] at hcoef
- have hdeg:p.natDegree≤4:=by
-  change (taylor y ((F.coeff 1).map (evalRingHom (C x)))).natDegree≤4
-  rw[natDegree_taylor];exact natDegree_map_le.trans hd4
- have h4:p.coeff 4=0:=(top F x y hd4).trans cut
- have cap:p.natDegree≤2:=by
+  have a7:p.coeff 3*((2:Polynomial K)+1)=0:=by simpa only [coeff_derivative,Nat.cast_ofNat,coeff_zero] using hz
+  rwa [CharTwo.two_eq_zero,zero_add,mul_one] at a7
+ have hdeg:p.natDegree<=4:=by
+  change (taylor y ((F.coeff 1).map (evalRingHom (C x)))).natDegree<=4
+  rw[natDegree_taylor];exact natDegree_map_le.trans a9
+ have h4:p.coeff 4=0:=(top F x y a9).trans cut
+ have cap:p.natDegree<=2:=by
   apply natDegree_le_iff_coeff_eq_zero.mpr
   intro j hj
-  rcases show j=3∨j=4∨4<j by omega with rfl|rfl|hi
+  rcases show j=3\/j=4\/4<j by omega with rfl|rfl|hi
   ·exact h3
   ·exact h4
   exact coeff_eq_zero_of_natDegree_lt (hdeg.trans_lt hi)
  have hz:p.coeff 0=0:=by
-  have a:=uADv hw x y fc hord
-  dsimp only[p];rw[uABU,he]
+  have a:=kd8 hw x y fc a8
+  dsimp only[p];rw[kdy,he]
   exact a.2 0 0 (by decide)
  have h1:p.coeff 1=0:=by
   have b:=congrArg (fun h:Polynomial (Polynomial K)=>h.coeff 0) dp
   simpa[coeff_derivative] using b
- have h2:p.coeff 2=markCoeff F x 1:=by
+ have h2:p.coeff 2=zAh F x 1:=by
   let g:=evalXAt (F.coeff 1) x
-  have gd:g.natDegree≤2:=by change (taylor y g).natDegree≤2 at cap;rwa[natDegree_taylor] at cap
-  have c:g.coeff 2=markCoeff F x 1:=by simp[g,evalXAt,markCoeff]
+  have gd:g.natDegree<=2:=by change (taylor y g).natDegree<=2 at cap;rwa[natDegree_taylor] at cap
+  have c:g.coeff 2=zAh F x 1:=by simp[g,evalXAt,zAh]
   rw[←c]
   change (taylor y g).coeff 2=g.coeff 2
   by_cases gg:g.natDegree=2
   ·rw[←gg,coeff_taylor_natDegree,coeff_natDegree]
-  have hlt:(taylor y g).natDegree<2:=by rw[natDegree_taylor];omega
-  rw[coeff_eq_zero_of_natDegree_lt hlt,coeff_eq_zero_of_natDegree_lt (by omega:g.natDegree<2)]
+  have aj:(taylor y g).natDegree<2:=by rw[natDegree_taylor];omega
+  rw[coeff_eq_zero_of_natDegree_lt aj,coeff_eq_zero_of_natDegree_lt (by omega:g.natDegree<2)]
  apply Polynomial.ext
  intro j
  rw[coeff_monomial,Finsupp.single_apply]
- rcases show j=0∨j=1∨j=2∨2<j by omega with rfl|rfl|rfl|lt
+ rcases show j=0\/j=1\/j=2\/2<j by omega with rfl|rfl|rfl|lt
  ·simpa using hz
  ·simpa using h1
  ·simpa using h2
  rw[if_neg (by omega:¬2=j)]
  exact coeff_eq_zero_of_natDegree_lt (cap.trans_lt lt)
-
-theorem either {w WF k:ℕ} (hw:0<w) (x:K) (y:K[X]) (fc:KerDIdx w WF 1→K[X])
-  (F:ContactPoly (Polynomial K)) (he:F=∑ e,cC (fc e)*ucS e.1)
-  (hord:twOrdGE (localized x y fc) k) (slope:F.natDegree=1) (dF:contactDeriv F=0)
-  (hd4:(F.coeff 1).natDegree≤4) (tr:k=2∨k=1∧quartic F x=0):
-  ordinateHom x y (F.coeff 1)=monomial (2*k) (markCoeff F x k):=by
+theorem either {w WF k:ℕ} (hw:0<w) (x:K) (y:K[X]) (fc:Jsx w WF 1->K[X])
+  (F:Jf9 (Polynomial K)) (he:F=∑ e,cC (fc e)*ucS e.1)
+  (a7:JsG (localized x y fc) k) (slope:F.natDegree=1) (dF:JfU F=0)
+  (a8:(F.coeff 1).natDegree<=4) (tr:k=2\/k=1/\quartic F x=0):
+  kdp x y (F.coeff 1)=monomial (2*k) (zAh F x k):=by
  rcases tr with rfl|⟨rfl,z⟩
  ·change _=monomial 4 (quartic F x)
-  rw[←top F x y hd4]
-  exact u9P.form hw x y fc F he hord slope dF hd4
- exact one hw x y fc F he hord slope dF hd4 z
-
-theorem uCWs {q H:ℕ} (F:ContactPoly (Polynomial K)) (x:K) (k:ℕ) (hf:mixed q F≤ H):
-  (markCoeff F x k).natDegree≤ H:=by
- unfold markCoeff
- apply uoN.uAGa ((F.coeff 1).coeff (2*k)) x H
+  rw[←top F x y a8]
+  exact u9P.form hw x y fc F he a7 slope dF a8
+ exact one hw x y fc F he a7 slope dF a8 z
+theorem zAk {q H:ℕ} (F:Jf9 (Polynomial K)) (x:K) (k:ℕ) (hf:mixed q F<=H):
+  (zAh F x k).natDegree<=H:=by
+ unfold zAh
+ apply uoN.kGm ((F.coeff 1).coeff (2*k)) x H
  intro a;by_cases hz:((F.coeff 1).coeff (2*k)).coeff a=0
  ·simp[hz]
  ·have hi:=(ujW _ _ _).mp hf 1 (2*k) a hz;omega
-theorem miss (F G:ContactPoly (Polynomial K)) (x:K) (y:K[X]) (z:K) (P:K[X]) (s b k:ℕ)
-  (hF:F.natDegree≤1) (hG:G.natDegree≤ s) (onF:evalContact (ubu F z) P=0)
-  (quart:ordinateHom x y (F.coeff 1)=monomial (2*k) (markCoeff F x k))
-  (retained:(markCoeff F x k).eval z≠0) (miss:P.eval x≠y.eval z)
+theorem miss (F G:Jf9 (Polynomial K)) (x:K) (y:K[X]) (z:K) (P:K[X]) (s b k:ℕ)
+  (hF:F.natDegree<=1) (hG:G.natDegree<=s) (onF:Jsy (ubu F z) P=0)
+  (quart:kdp x y (F.coeff 1)=monomial (2*k) (zAh F x k))
+  (retained:(zAh F x k).eval z≠0) (miss:P.eval x≠y.eval z)
   (hd:C ((Polynomial.X:(Polynomial K)[X])-C (C x))^(2*b)∣resultant F G 1 s):
-  (Polynomial.X-C x)^(2*b)∣evalContact (ubu G z) P:=by
+  (Polynomial.X-C x)^(2*b)∣Jsy (ubu G z) P:=by
  let φ:=Polynomial.mapRingHom (Polynomial.mapRingHom (evalRingHom z))
- apply uA88 (ubu F z) (ubu G z) P x s b
-  (natDegree_map_le.trans hF) (natDegree_map_le.trans hG) onF (uBPr F x y z P _ _ quart retained miss)
+ apply YNi (ubu F z) (ubu G z) P x s b
+  (natDegree_map_le.trans hF) (natDegree_map_le.trans hG) onF (kdZ F x y z P _ _ quart retained miss)
  obtain ⟨p,hp⟩:=hd
  refine ⟨φ p,?_⟩
  have he:=congrArg φ hp
@@ -314,31 +296,30 @@ theorem miss (F G:ContactPoly (Polynomial K)) (x:K) (y:K[X]) (z:K) (P:K[X]) (s b
  change Polynomial.resultant (F.map φ) (G.map φ) 1 s=_
  exact (Polynomial.resultant_map_map F G 1 s φ).trans he
 variable {I:Type*}
-theorem nonzero (F:ContactPoly (Polynomial K)) (x:K) (y:K[X]) (k:ℕ)
+theorem nonzero (F:Jf9 (Polynomial K)) (x:K) (y:K[X]) (k:ℕ)
   (reg:evalXAt (F.coeff 1) x≠0)
-  (form:ordinateHom x y (F.coeff 1)=monomial (2*k) (markCoeff F x k)):
-  markCoeff F x k≠0:=by
+  (form:kdp x y (F.coeff 1)=monomial (2*k) (zAh F x k)):
+  zAh F x k≠0:=by
  intro hz
  rw[hz,monomial_zero_right] at form
  change taylor y (evalXAt (F.coeff 1) x)=0 at form
  exact reg ((taylor_eq_zero _ _).mp form)
-theorem excluded (F:ContactPoly (Polynomial K)) (q H:ℕ) (height:mixed q F≤ H)
-  (x:I→K) (k:I→ℕ) (good:Finset I) (nonzero: ∀ i∈good,markCoeff F (x i) (k i)≠0):
-  ∃ E:Finset K,E.card≤ good.card*H∧∀ z∉E,∀ i∈good,(markCoeff F (x i) (k i)).eval z≠0:=by
+theorem excluded (F:Jf9 (Polynomial K)) (q H:ℕ) (height:mixed q F<=H)
+  (x:I->K) (k:I->ℕ) (good:Finset I) (nonzero: ∀ i∈good,zAh F (x i) (k i)≠0):
+  ∃ E:Finset K,E.card<=good.card*H/\∀ z∉E,∀ i∈good,(zAh F (x i) (k i)).eval z≠0:=by
  classical
- let E:=good.biUnion fun i=> (markCoeff F (x i) (k i)).roots.toFinset
+ let E:=good.biUnion fun i=> (zAh F (x i) (k i)).roots.toFinset
  refine ⟨E,?_,?_⟩
  ·calc
-   E.card ≤ ∑ i∈good,(markCoeff F (x i) (k i)).roots.toFinset.card:=Finset.card_biUnion_le
-   _ ≤ ∑ _i∈good,H:=by
+   E.card<= ∑ i∈good,(zAh F (x i) (k i)).roots.toFinset.card:=Finset.card_biUnion_le
+   _<= ∑ _i∈good,H:=by
        apply Finset.sum_le_sum;intro i _
-       exact (Multiset.toFinset_card_le _).trans ((card_roots' _).trans (uCWs F (x i) (k i) height))
+       exact (Multiset.toFinset_card_le _).trans ((card_roots' _).trans (zAk F (x i) (k i) height))
    _=_:=by simp
  ·intro z hz i hi he
   apply hz;apply Finset.mem_biUnion.mpr
   exact ⟨i,hi,Multiset.mem_toFinset.mpr ((mem_roots (nonzero _ hi)).mpr he)⟩
 end ProximityPrize.SubmissionBinaryLower.uADK
-
 namespace ProximityPrize.SubmissionBinaryLower.uda
 open Polynomial ubi ubw ucq
 open ucK uck ucz ubo ujb
@@ -346,7 +327,7 @@ open udC ukL ucV BCHKSSubstitutionVanish
 open scoped BigOperators Classical
 set_option maxHeartbeats 2600000
 set_option maxRecDepth 5500
-local notation (priority := high) "X" => Polynomial.X
+local notation (priority:=high) "X" => Polynomial.X
 variable {K:Type} [Field K] [CharP K 2] {I R E:Type*} [Fintype I] [Fintype R]
 end ProximityPrize.SubmissionBinaryLower.uda
 namespace ProximityPrize.SubmissionBinaryLower.uda
@@ -357,12 +338,11 @@ open udC ukL ucV BCHKSSubstitutionVanish
 open scoped BigOperators Classical
 set_option maxHeartbeats 1950000
 set_option maxRecDepth 5500
-local notation (priority := high) "X" => Polynomial.X
+local notation (priority:=high) "X" => Polynomial.X
 open ucT.Weighted umc up3
 variable {K:Type} [Field K] [CharP K 2] {I R E:Type*} [Fintype I] [DecidableEq I] [Fintype R]
 end
 end ProximityPrize.SubmissionBinaryLower.uda
-
 namespace ProximityPrize.SubmissionBinaryLower.uom
 open Polynomial ubi ubw ucq
 open ucK uck ucz uf8
@@ -370,36 +350,36 @@ open ufW ucV ubo uda
 open scoped BigOperators
 set_option maxHeartbeats 700000
 variable {K:Type} [Field K] [CharP K 2]
-def Sites (k m s b J q cap:ℕ) : Type :=
+def kNR (k m s b J q cap:ℕ):Type:=
  match k with
- | 1 => OneTests m s b J cap
- | _ => TightTests m s b J q cap
-instance (k m s b J q cap:ℕ) : Fintype (Sites k m s b J q cap) := by
+ | 1 => kNV m s b J cap
+ | _ => YMH m s b J q cap
+instance (k m s b J q cap:ℕ):Fintype (kNR k m s b J q cap):=by
  match k with
- | 1 => exact inferInstanceAs (Fintype (OneTests m s b J cap))
- | 0 | _+2 => exact inferInstanceAs (Fintype (TightTests m s b J q cap))
+ | 1 => exact inferInstanceAs (Fintype (kNV m s b J cap))
+ | 0|_+2 => exact inferInstanceAs (Fintype (YMH m s b J q cap))
 theorem sites_one (m s b J q cap:ℕ):
- Fintype.card (Sites 1 m s b J q cap) = Fintype.card (OneTests m s b J cap):=by
+ Fintype.card (kNR 1 m s b J q cap)=Fintype.card (kNV m s b J cap):=by
  rfl
 theorem sites_two (m s b J q cap:ℕ):
- Fintype.card (Sites 2 m s b J q cap) = Fintype.card (TightTests m s b J q cap):=by
+ Fintype.card (kNR 2 m s b J q cap)=Fintype.card (YMH m s b J q cap):=by
  rfl
 variable {w W s q T:ℕ}
-noncomputable def mixed_eq (F:ContactPoly (Polynomial K)) (x:K) (y:K[X])
-  (k m b J cap : ℕ) : Global K w W s q T →ₗ[K] (Sites k m s b J q cap → K) := by
+noncomputable def mixed_eq (F:Jf9 (Polynomial K)) (x:K) (y:K[X])
+  (k m b J cap:ℕ):YMW K w W s q T →ₗ[K] (kNR k m s b J q cap->K):=by
  match k with
  | 1 => exact one_tests F x y m b J cap
- | 0 | _+2 => exact uACT F x y m b J cap
-theorem zero_mixed (F:ContactPoly (Polynomial K)) (x:K) (y:K[X]) (k m b J H:ℕ)
-  (hw:0<w) (hy:y.natDegree≤q) (hf:mixed q F≤H) (u:Global K w W s q T)
+ | 0|_+2 => exact YN6 F x y m b J cap
+theorem zero_mixed (F:Jf9 (Polynomial K)) (x:K) (y:K[X]) (k m b J H:ℕ)
+  (hw:0<w) (hy:y.natDegree<=q) (hf:mixed q F<=H) (u:YMW K w W s q T)
   (hu:mixed_eq F x y k m b J (T+s*H) u=0)
-  (ha:(F.coeff 0).natDegree≤5) (hb:(F.coeff 1).natDegree≤4)
-  (inv:contactDeriv F=0)
-  (kt:k=2∨k=1∧((F.coeff 0).coeff 5).eval (C x)=0∧und.quartic F x=0)
-  (hg:∀ j≤s,(source q T u).coeff j≠0 → ((source q T u).coeff j).natDegree+j≤J)
-  (i j:ℕ) (hi:i<b) (low:resultantOrder m k s≤2*i+j) (high:j≤J+4*s):
+  (ha:(F.coeff 0).natDegree<=5) (hb:(F.coeff 1).natDegree<=4)
+  (inv:JfU F=0)
+  (kt:k=2\/k=1/\((F.coeff 0).coeff 5).eval (C x)=0/\und.quartic F x=0)
+  (hg:∀ j≤s,(source q T u).coeff j≠0->((source q T u).coeff j).natDegree+j<=J)
+  (i j:ℕ) (hi:i<b) (low:resultantOrder m k s<=2*i+j) (high:j<=J+4*s):
   ((phi F x y u).coeff j).coeff (2*i)=0:=by
  rcases kt with rfl|⟨rfl,z5,z4⟩
- · exact uAms F x y m b J H hw hy hf u hu i j hi (by simpa [resultantOrder,mul_comm s 3] using low) high
+ · exact YNg F x y m b J H hw hy hf u hu i j hi (by simpa [resultantOrder,mul_comm s 3] using low) high
  · exact tested F x y m b J H hw hy hf u hu ha hb inv z5 z4 hg i j hi (by simpa [resultantOrder] using low)
 end ProximityPrize.SubmissionBinaryLower.uom
