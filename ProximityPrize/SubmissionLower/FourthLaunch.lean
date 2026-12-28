@@ -2,9 +2,8 @@ import ProximityPrize.SubmissionLower.FourthPrice
 import ProximityPrize.SubmissionLower.FourthSurface
 import ProximityPrize.SubmissionLower.HingePulse
 set_option linter.all false
-
-set_option autoImplicit false
 set_option Elab.async false
+set_option autoImplicit false
 set_option maxHeartbeats 2100000
 set_option maxRecDepth 24000
 set_option backward.isDefEq.respectTransparency false
@@ -60,16 +59,16 @@ theorem price_fast (mini : Supply f.labels y 7619 3284 7619 (brief k f.labels y 
   have hs₁ := h.small
   obtain ⟨κ₀,hι⟩ := g.properties.inclusion
   refine ⟨h.prime,ht.toRoom.toStandard,ho,hw,?_,?_,by positivity,by positivity⟩
-  · have hcharge : (6118932100:ℚ) = (Trace.fastFee 153:ℚ) := by
-      exact_mod_cast (show 6118932100 = Trace.fastFee 153 by decide)
-    rw [hcharge]
-    exact hj.fast_reduced he hι g.properties.deriv g.properties.char g.rates
+  · have hcharge : (Trace.fastFee 153:ℚ) ≤ 6127972100 := by
+      exact_mod_cast (show Trace.fastFee 153 ≤ 6127972100 by decide)
+    have hred := hj.fast_reduced he hι g.properties.deriv g.properties.char g.rates
       (by omega) g.properties.upper g.rates.ceiling ht.scale ht.multiple
       (he.vertical.trans ht.toRoom.flat.le)
       (by decide) (by decide) (by decide) (by decide)
       (h.toTypeCap.model ht.toRoom).law h.active h.small hu h.prime hR hm
       hb hg hG hq (fun z hz => hlaw z (h.inside (hS hz)))
       ⟨V,hV,hdeg.trans (by decide),hfw,hsf,hv⟩
+    exact hred.mono (div_le_div_of_nonneg_right hcharge (by positivity))
   exact (hb.curves hj he (by decide) (by decide) hg
     (fun z hz => hlaw z (h.inside (hS hz))) g.rates (by omega) (by omega)).mono
     (div_le_div_of_nonneg_right (by exact_mod_cast hc) (by positivity))
@@ -168,7 +167,7 @@ def MotionData (g : Concrete k fam jets) : Prop :=
     w ≤ 1100000000 ∧ ∀ z ∈ fam.labels, 24 * eval (jets z) X₀ = eval (jets z) Y₀ * g.d (jets z 3)
 
 set_option maxHeartbeats 3200000 in
-theorem fast_launch (ρ : K →+* k) (fam : Family) (fit : Fits fam 132050) (g : Concrete k fam (fieldJet E ρ fam)) :
+theorem fast_launch (ρ : K →+* k) (fam : Family) (fit : Fits fam 132040) (g : Concrete k fam (fieldJet E ρ fam)) :
     ∃ F, Launch ρ fam F E ∧ ((F.totalDegree ≤ 183 ∧ Raw.index F ≤ 80) ∨ MotionData (ρ:=ρ) g) := by
   obtain ⟨A,Q,h⟩ := exists_equation ρ fam fit
   by_cases hQ : Q = 0
@@ -185,7 +184,7 @@ theorem fast_launch (ρ : K →+* k) (fam : Family) (fit : Fits fam 132050) (g :
   obtain ⟨F,hF⟩ := launch (E:=E) ρ fam fit
   have hQ' : toE Q ≠ 0 := (map_ne_zero_iff _ (MvPolynomial.map_injective _
     (IsFractionRing.injective (Polynomial k) E))).mpr hQ
-  exact ⟨F,hF,Or.inr ⟨toE A,toE Q,136*178363-132050,h.bounds,hQ',
+  exact ⟨F,hF,Or.inr ⟨toE A,toE Q,136*178353-132040,h.bounds,hQ',
     polyBox_map (altitude_iff.mp h.gh.le),by decide,h.law g.properties.deriv⟩⟩
 
 theorem small_window {u : ℕ} (h : 65≤u) (hi : u≤80) :
@@ -196,7 +195,7 @@ theorem small_window {u : ℕ} (h : 65≤u) (hi : u≤80) :
   exact of_decide_eq_true (checked hc (show i < 16 by omega))
 
 theorem Launch.fast_first (h : Launch ρ fam F E) (hc : fam.labels.card = 250590000000000000)
-    (fit : Fits fam 132050) (g : Concrete k fam jets)
+    (fit : Fits fam 132040) (g : Concrete k fam jets)
     (mode : (F.totalDegree ≤ 183 ∧ Raw.index F ≤ 80) ∨ MotionData g) :
     ∃ H, Atom F H ∧ ((Raw.index H ≤ 12 ∧ H.totalDegree ≤ broad.limit (Raw.index H)) ∨
       Edge H.totalDegree (Raw.index H)) ∧
@@ -216,7 +215,7 @@ theorem Launch.fast_first (h : Launch ρ fam F E) (hc : fam.labels.card = 250590
     have hq := fun x hx => (site_mem.mp (show x ∈ sites fam jets 1 H from hx)).1.2
     have hx := (degree_factor h.ne hH.divides).trans h.low
     have hi := (index_factor h.ne hH.divides).trans h.thin
-    have hu : PolyBox k (170*178363) (toE H) :=
+    have hu : PolyBox k (170*178353) (toE H) :=
       polyBox_map (altitude_iff.mp ((altitude_factors _ h.ne hH.divides).trans h.head.le))
     obtain ⟨hf,ha,_⟩ := PassfocusOnly.valid.focus g hg.incidence hd.prior hq hg.positive
       (by change H.totalDegree+0≤229;omega) (by change Raw.index H+0≤98;omega)
@@ -267,4 +266,3 @@ theorem Launch.fast_first (h : Launch ρ fam F E) (hc : fam.labels.card = 250590
 
 end Aster71.Contact
 end
-

@@ -1,9 +1,7 @@
 import ProximityPrize.SubmissionLower.AffineRapid
 import Mathlib.RingTheory.UniqueFactorizationDomain.Multiplicity
-set_option Elab.async false
 set_option linter.all false
-
-
+set_option Elab.async false
 set_option autoImplicit false
 section
 set_option maxHeartbeats 1500000
@@ -314,4 +312,3 @@ theorem Flow.priced_quotients [CharP Φ 2130706433] [CharP E 2130706433]
 end Aster71.Plane
 end
 end
-

@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionLower.DoubleGuard
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 
 section BevelQuartic

@@ -3,9 +3,8 @@ import ProximityPrize.SubmissionLower.Arc019
 import ProximityPrize.SubmissionLower.PlaneCurve
 import ProximityPrize.SubmissionLower.Slateord7_22
 set_option linter.all false
-
-set_option autoImplicit false
 set_option Elab.async false
+set_option autoImplicit false
 set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 900000

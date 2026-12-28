@@ -1,8 +1,7 @@
 import ProximityPrize.SubmissionLower.DoubleTangent
 import ProximityPrize.SubmissionLower.CroppedReserve
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 
 section DoubleBand
@@ -58,7 +57,7 @@ theorem core_poles (h : Clipped.Fits a w z) : poles a w z (w/2)=Clipped.poleC a 
 
 def agg (a w z p : ℕ) (f : Shape → ℕ) := ∑ x ∈ Hinge.pool a w z p,f x
 
-theorem restore (hp : 2*p≤w) (hk : 2*z+2≤p) (hw : w≤2*p+z) (ha : w≤a)
+theorem restore (hp : 2*p≤w) (hk : (3*z≤w ∧ z+2≤p ∧ 2*w≤5*p+4)) (hw : w≤2*p+z) (ha : w≤a)
     (f : Shape → ℕ) :
     agg a w z (w/2) f = agg a w z p f +
       ∑ i ∈ range (w/2-p), Hinge.band a (p+1+i) (w-2*(p+1+i)) f := by
@@ -115,7 +114,7 @@ theorem cross_section (v : ℤ → ℤ) (f : Shape → ℕ) (a p r : ℕ) (M : �
 
 def removed (w p : ℕ) (g : ℤ → ℤ) (M : ℤ) := (Hinge.atEnd w p g / M).toNat
 
-theorem layer_count (hp : 2*p≤w) (hk : 2*z+2≤p) (hw : w≤2*p+z) (ha : w≤a)
+theorem layer_count (hp : 2*p≤w) (hk : (3*z≤w ∧ z+2≤p ∧ 2*w≤5*p+4)) (hw : w≤2*p+z) (ha : w≤a)
     (f : Shape → ℕ) (g : ℤ → ℤ) (M : ℤ) (hM : 0<M)
     (h : ∀ P R : ℕ, w=2*P+R → p<P → M*(Hinge.band a P R f:ℤ)=g R-g ((R:ℤ)-2)) :
     agg a w z p f = agg a w z (w/2) f - removed w p g M := by

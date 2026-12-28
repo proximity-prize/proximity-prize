@@ -1,8 +1,7 @@
 import ProximityPrize.SubmissionLower.Arc009
 set_option linter.all false
-
-set_option autoImplicit false
 set_option Elab.async false
+set_option autoImplicit false
 set_option maxHeartbeats 1700000
 namespace Aster71.Tickets
 variable {a b c s e f k : ℕ}

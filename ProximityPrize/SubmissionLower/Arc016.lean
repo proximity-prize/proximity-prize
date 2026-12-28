@@ -11,11 +11,9 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.BigOperators.Group.Finset.Sigma
 import Mathlib.Data.Finsupp.Basic
 set_option linter.all false
-
 set_option Elab.async false
 section
 set_option autoImplicit false
-set_option Elab.async false
 set_option linter.unusedSectionVars false
 
 /- AsterLoss71 -/

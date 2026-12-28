@@ -1,8 +1,7 @@
 import ProximityPrize.SubmissionLower.LiftStep
 import ProximityPrize.SubmissionLower.SummitChart7101
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 16000

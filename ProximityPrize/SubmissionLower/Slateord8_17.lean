@@ -3,9 +3,8 @@ import ProximityPrize.SubmissionLower.Slateord6_19
 import ProximityPrize.SubmissionLower.BevelShadow
 import ProximityPrize.SubmissionLower.Arc024
 set_option linter.all false
-
-set_option autoImplicit false
 set_option Elab.async false
+set_option autoImplicit false
 set_option maxHeartbeats 2100000
 set_option maxRecDepth 24000
 set_option backward.isDefEq.respectTransparency false
@@ -31,11 +30,11 @@ variable {ι : Type} {pin msg : ι → k}
 variable {μ : ι → ℕ}
 
 def Balance [Fintype ι] (L : ℕ) (μ : ι → ℕ) :=
-  ∀ M, M*178363 ≤ (∑ i, (M-μ i)) + L
+  ∀ M, M*178353 ≤ (∑ i, (M-μ i)) + L
 
 theorem unmarked [CharP k 2130706433] [Fintype ι] (hi : Function.Injective pin)
     {P : Polynomial k} (hp : P.natDegree ≤ d) {J : Finset ι}
-    (hs : ∀ i ∈ J, P.eval (pin i) = msg i) (hc : J.card=178363)
+    (hs : ∀ i ∈ J, P.eval (pin i) = msg i) (hc : J.card=178353)
     (hμ : ∀ i, Precision (pin i) (msg i) H (μ i))
     (hn : eval (state P) H ≠ 0) : Balance (altitude d H) μ := by
   have hr := (roots_bound (J:=J) (μ:=μ) hi hn
@@ -56,31 +55,55 @@ theorem payAt_le (ht : 5*ξ≤e) (m j : ℕ) : payAt m e ξ j ≤ m := by
 
 def quota (χ b M : ℕ) :=
   if 2 ≤ M ∧ M ≤ 7 then
-    if χ = 5 ∧ M = 7 then 1441783 else (M-1)*178363+2*131071
+    if χ = 5 ∧ M = 7 then 1441783 else (M-1)*178353+2*131071
   else if M = 8 then
     if χ = 2 then 1572854
-    else if χ = 3 then 1463391
+    else if χ = 3 then 1463331
     else if b ≤ 10 then 1441783 else 0
   else if M = 9 then
-    if χ = 3 ∨ χ = 5 then 1678245
-    else if χ = 0 then 1594462 else 0
+    if χ = 3 ∨ χ = 5 then 1678195
+    else if χ = 0 then 1594402 else 0
   else 0
 
-def enhanced (χ b M g : ℕ) :=
-  max (if χ<20 then M*178363 else 0)
-  (max (if 2≤M ∧ M≤7 then (M-1)*178363+2*131071 else 0)
-  (max (if M=8 ∧ b≤10 then 1441783 else 0)
-  (max (if 4≤g ∧ M=b-3 ∧ b≤13 then 262144+(b-1)*131071 else 0)
-  (max (if 3≤g ∧ M=9 ∧ b=12 then 1619950 else 0)
-  (max (if M=8 ∧ χ%10=1 then 1572854 else 0)
-  (max (if M=9 ∧ χ%10=3 then 1678245 else 0)
-       (if M=9 ∧ χ%10=0 then 1594462 else 0)))))))
+def enhanced (χ b M g h : ℕ) :=
+  let d := 131071+h
+  max (if χ<20 then M*178353 else 0)
+    (max (if 2≤M ∧ M≤7 then (M-1)*178353+2*d else 0)
+    (max (if M=8 ∧ b≤10 then 262144+9*d else 0)
+    (max (if 4≤g ∧ b-3≤M ∧ b≤13 then 262144+(b-1)*d else 0)
+    (max (if M=9 ∧ b=12 ∧ (3≤g ∨ χ=25) then min (262144+178353+9*d) (178353+11*d) else 0)
+    (max (if M=8 ∧ χ%10=1 then 262144+10*d else 0)
+    (max (if M=9 ∧ χ%10=3 then 2*262144+5*178353+2*d else 0)
+    (max (if M=9 ∧ χ%10=0 then 6*178353+4*d else 0)
+    (max (if 5≤g ∧ b-4≤M then 262144+(b-1)*d else 0)
+    (max (if 6≤g ∧ b-5≤M then 262144+b*d else 0)
+    (max (if 5≤g ∧ b-2≤M ∧ b≤12 then 262144+b*d else 0)
+    (if g=6 ∧ b-1≤M ∧ b≤11 then 2*262144+b*d else 0)))))))))))
 
-def credit (χ b M L₁ x y : ℕ) :=
-  if χ < 10 then quota χ b M else enhanced χ b M (if x < y then L₁-b else 0)
+def spill (χ b M g : ℕ) :=
+  let u := if χ≤31 then 6 else 7
+  max (if χ%2=1 then M*178353 else 0)
+    (max (if u≤g+1 ∧ b<M+g then 262144+(b+g-u)*131071 else 0)
+      (if u=6 ∧ 4≤g ∧ b≤13 ∧ b≤M+3 then 262144+(b-1)*131071 else 0))
+
+def credit (χ b M L₁ x y h : ℕ) :=
+  if χ < 10 then quota χ b M else if 30≤χ then spill χ b M (if x<y then L₁-b else 0) else enhanced χ b M (if x < y then L₁-b else 0) h
+
+theorem credit_up (χ b M L₁ x y h : ℕ) :
+    credit χ b M L₁ x y 0 ≤ credit χ b M L₁ x y h := by
+  unfold credit
+  split
+  · exact le_rfl
+  split
+  · exact le_rfl
+  generalize (if x < y then L₁-b else 0) = g
+  unfold enhanced
+  dsimp only
+  repeat' apply max_le_max
+  all_goals split <;> first | exact le_rfl | gcongr <;> omega
 
 def Savings [Fintype ι] (χ b _u L _h L₁ x y : ℕ) (μ : ι → ℕ) :=
-  ∀ M, credit χ b M L₁ x y ≤ (∑ i,(M-μ i)) + L
+  ∀ M, credit χ b M L₁ x y _h ≤ (∑ i,(M-μ i)) + L
 
 def Pays (χ b u L h L₁ x y M v V r : ℕ) :=
   ∀ {ι : Type} [Fintype ι] {μ : ι → ℕ}, Savings χ b u L h L₁ x y μ →
@@ -141,5 +164,3 @@ theorem reserve_sliding [CharP k 2130706433] (h : Sliding χ ξ H.totalDegree (R
 
 end Aster71.Bevel
 end
-
-

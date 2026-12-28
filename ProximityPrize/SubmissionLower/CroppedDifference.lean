@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionLower.CroppedFee
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 /-! Compare two correction terms before taking an upper bound. -/
 set_option autoImplicit false
 set_option maxHeartbeats 1500000

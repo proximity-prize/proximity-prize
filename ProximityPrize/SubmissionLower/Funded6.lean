@@ -13,9 +13,8 @@ import ProximityPrize.SubmissionLower.DebitExtra
 import ProximityPrize.SubmissionLower.FirmTop
 import ProximityPrize.SubmissionLower.DebitTop
 set_option linter.all false
-
-set_option autoImplicit false
 set_option Elab.async false
+set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 5000000
 noncomputable section
@@ -135,8 +134,8 @@ theorem paid6x9 : Funded 9 6 := by
   decide +kernel
 
 theorem paid6x10 : Funded 10 6 := by
-  refine ⟨165600000000000000, ?_, by decide +kernel⟩
-  refine ⟨firm6x10,175,73,[⟨8,5,5815000000000000,Or.inl Swell.owed6_10_5_8⟩,
+  refine ⟨167100000000000000, ?_, by decide +kernel⟩
+  refine ⟨firm6x10,165,71,[⟨8,5,5815000000000000,Or.inl Swell.owed6_10_5_8⟩,
     ⟨9,5,5815000000000000,Or.inl Swell.owed6_10_5_9⟩,
     ⟨10,5,5815000000000000,Or.inl Swell.owed6_10_5_10⟩,
     ⟨11,5,5815000000000000,Or.inl Swell.owed6_10_5_11⟩,
@@ -147,7 +146,9 @@ theorem paid6x10 : Funded 10 6 := by
     ⟨5,6,6978000000000000,Or.inr Biv.owed6_10_6_5⟩,
     ⟨6,6,6978000000000000,Or.inr Biv.owed6_10_6_6⟩,
     ⟨2,6,6978000000000000,Or.inr Biv.owed6_10_6_2⟩],
-    finalPath [7737125245533626717700096, 3462684446936197496832, 155468864],⟨by decide, by decide, Biv.reduced_6_10⟩, Passfirm6x10.valid, ?_⟩
+    finalPath [7737125245533626717700096, 3462684446936096833536, 155468864],⟨by decide, by decide, Biv.reduced_6_10⟩, ⟨Passfirm6x10.valid.globalCheck,
+      fun i j hi hj ha hv hlim => Passfirm6x10.valid.charge i j hi hj
+        (ha.trans (by decide)) (hv.trans (by decide)) hlim⟩, ?_⟩
   decide +kernel
 
 theorem paid6x11 : Funded 11 6 := by
@@ -167,8 +168,8 @@ theorem paid6x11 : Funded 11 6 := by
   decide +kernel
 
 theorem paid6x12 : Funded 12 6 := by
-  refine ⟨171800000000000000, ?_, by decide +kernel⟩
-  refine ⟨firm6x12,175,73,[⟨7,5,5390000000000000,Or.inl Swell.owed6_12_5_7⟩,
+  refine ⟨177100000000000000, ?_, by decide +kernel⟩
+  refine ⟨firm6x12,165,68,[⟨7,5,5390000000000000,Or.inl Swell.owed6_12_5_7⟩,
     ⟨8,5,5390000000000000,Or.inl Swell.owed6_12_5_8⟩,
     ⟨9,5,5390000000000000,Or.inl Swell.owed6_12_5_9⟩,
     ⟨10,5,5390000000000000,Or.inl Swell.owed6_12_5_10⟩,
@@ -177,7 +178,9 @@ theorem paid6x12 : Funded 12 6 := by
     ⟨3,6,6468000000000000,Or.inr Biv.owed6_12_6_3⟩,
     ⟨4,6,6468000000000000,Or.inr Biv.owed6_12_6_4⟩,
     ⟨5,6,6468000000000000,Or.inr Biv.owed6_12_6_5⟩],
-    finalPath [30223145490365728948224, 13526111120844128256, 4473920],⟨by decide, by decide, Biv.reduced_6_12⟩, Passfirm6x12.valid, ?_⟩
+    finalPath [30223145490365728948224, 13527518495728074752, 9716800],⟨by decide, by decide, Biv.reduced_6_12⟩, ⟨Passfirm6x12.valid.globalCheck,
+      fun i j hi hj ha hv hlim => Passfirm6x12.valid.charge i j hi hj
+        (ha.trans (by decide)) (hv.trans (by decide)) hlim⟩, ?_⟩
   decide +kernel
 
 theorem paid6x13 : Funded 13 6 := by

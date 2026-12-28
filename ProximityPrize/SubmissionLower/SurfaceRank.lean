@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionLower.SurfaceRegular
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 /- AsterScalarRank71 -/
 section SurfaceRankProof
 /-! The scalar coefficient bound at arbitrary dimension, assuming the
@@ -97,4 +96,3 @@ theorem Reconstruction.orbit_rank
 end Aster71
 end
 end SurfaceRankProof
-

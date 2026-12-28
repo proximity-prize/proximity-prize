@@ -4,9 +4,8 @@ import ProximityPrize.SubmissionLower.Gate7101
 import ProximityPrize.SubmissionLower.Arc180
 import ProximityPrize.SubmissionLower.BevelCards
 import ProximityPrize.SubmissionLower.BevelChord
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 3200000
 noncomputable section
@@ -22,14 +21,14 @@ local notation "sitesK" => fieldJet extK embedK
 def Inner : Prop :=
   ∃ (fam : Family) (D : Polynomial baseK) (S : Banner.Axis baseK)
     (R H : Form baseK), Swell.Trace embedK fam D S ∧
-    Source embedK fam R extK ∧ Fits fam 132050 ∧
+    Source embedK fam R extK ∧ Fits fam 132040 ∧
     First fam (sitesK fam) R H ∧ ShortPick fam (sitesK fam) R H ∧
     5 ≤ Raw.index H ∧ Raw.index H ≤ 12 ∧ wideGarden H.totalDegree (Raw.index H)
 
 theorem low (inside : ¬ Inner) :
-    GoalPacket7101.ExcludeAt 250590000000000000 1 979 := by
+    GoalPacket7101.ExcludeAt 250590000000000000 1 969 := by
   intro r g t B V F a w h hn hm lo hi
-  have hd : 131071+B.natDegree-a≤132050 := by omega
+  have hd : 131071+B.natDegree-a≤132040 := by omega
   let fam : Family := ⟨r,g,t,by rw [← hn];decide,hm,fun {_} hz =>
     (h.degree _ hz).trans (hd.trans (by decide)),h.inj⟩
   let k := AlgebraicClosure K
@@ -41,7 +40,7 @@ theorem low (inside : ¬ Inner) :
   let _ : Infinite E := Infinite.of_injective (algebraMap (Polynomial k) E)
     (IsFractionRing.injective ..)
   obtain ⟨D,hD,τ⟩ := Swell.exact_trace (fam:=fam) ρ h lo hi
-  have hs : Fits fam 132050 := fun z hz => (h.degree z hz).trans hd
+  have hs : Fits fam 132040 := fun z hz => (h.degree z hz).trans hd
   obtain ⟨f,R,src,fit,τ',hit⟩ := entryPoint (E:=E) ρ fam hs hn.symm τ
   have inlet : Inlet ρ f R E := ⟨src.seed,fit,src.table⟩
   obtain ⟨q⟩ := src.table
@@ -55,7 +54,7 @@ theorem low (inside : ¬ Inner) :
   · exact rich.reject q src.seed (graph_sound hg)
   exact inlet.grid_reject rich hg le_rfl fit
 
-theorem lower (plans : Swell.Affine.All) : GoalPacket7101.ExcludeAt 250590000000000000 1 979 := by
+theorem lower (plans : Swell.Affine.All) : GoalPacket7101.ExcludeAt 250590000000000000 1 969 := by
   apply low
   rintro ⟨f,D,S,R,H,τ,src,fit,first,pick,lo,hi,hg⟩
   let _ : CharP baseK 2130706433 := charP_of_injective_ringHom (algebraMap K baseK).injective 2130706433
@@ -68,4 +67,3 @@ theorem lower (plans : Swell.Affine.All) : GoalPacket7101.ExcludeAt 250590000000
   exact τ.reject_affine g hh plans
 
 end Affine7111
-

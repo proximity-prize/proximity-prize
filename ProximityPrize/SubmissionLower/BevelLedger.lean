@@ -5,9 +5,8 @@ import ProximityPrize.SubmissionLower.DoubleMomentCount
 import ProximityPrize.SubmissionLower.DoubleMomentDegree
 import ProximityPrize.SubmissionLower.DoubleMomentDepth
 import ProximityPrize.SubmissionLower.DoubleMomentPoles
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 
 section BevelLedger
@@ -54,7 +53,7 @@ theorem poles_full (ha : w≤a) (hp : w≤2*p+1) (hz : w≤z) :
 inductive Model (a w z p : ℕ) : Prop
   | plain (ha : w≤a) (hp : w≤2*p+1) (hz : w≤z)
   | cropped (hp : w≤2*p+1) (hf : Clipped.Fits a w z)
-  | both (hp : 2*p≤w) (hk : 2*z+2≤p) (hw : w≤2*p+z) (hf : Clipped.Fits a w z)
+  | both (hp : 2*p≤w) (hk : (3*z≤w ∧ z+2≤p ∧ 2*w≤5*p+4)) (hw : w≤2*p+z) (hf : Clipped.Fits a w z)
 
 def baseCount (a w z p : ℕ) :=
   if w≤2*p+1 then

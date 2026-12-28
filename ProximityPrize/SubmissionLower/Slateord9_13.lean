@@ -1,8 +1,7 @@
 -- TiltSelect
 import ProximityPrize.SubmissionLower.Slateord8_12
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 
@@ -50,19 +49,19 @@ variable {k₀ : Type} [Field k₀] [Algebra (Polynomial k₀) E]
 local notation "toE" => MvPolynomial.map (σ:=Coord) (algebraMap (Polynomial k₀) E)
 
 theorem fuel_le (hx : floorCash u₁≤fuel b u₁) :
-    1000000*((fuel b u₁:ℚ)+4)+Layers.discard b u₁ ≤ budget b u₁ := by
-  have h : 720*(1000000*(fuel b u₁+4))+Tests.fee b u₁ b u₁≤720*budget b u₁ := by
+    1000000*((fuel b u₁:ℚ)+18)+Layers.discard b u₁ ≤ budget b u₁ := by
+  have h : 720*(1000000*(fuel b u₁+18))+Tests.fee b u₁ b u₁≤720*budget b u₁ := by
     unfold fuel at *
     unfold floorCash at hx
     split at hx <;> omega
-  have h' : 720*(1000000*((fuel b u₁:ℚ)+4))+(Tests.fee b u₁ b u₁:ℚ)≤720*(budget b u₁:ℚ) := by
+  have h' : 720*(1000000*((fuel b u₁:ℚ)+18))+(Tests.fee b u₁ b u₁:ℚ)≤720*(budget b u₁:ℚ) := by
     exact_mod_cast h
   rw [fee_eq] at h'
   unfold Layers.discard
   linarith only [h']
 theorem fuel_price (h : Full family J H b u₁ I₀) (g : Concrete k₀ family J)
     (hn : budget b u₁<I₀.card) (hx : floorCash u₁≤fuel b u₁) :
-    1000000*((fuel b u₁:ℚ)+4) < (clearSet H J I₀).card ∧
+    1000000*((fuel b u₁:ℚ)+18) < (clearSet H J I₀).card ∧
     60000000000000000 ≤ (clearSet H J I₀).card ∧
       (vertical u₁ ≤ 7 ∨ 90000000000000000 ≤ (clearSet H J I₀).card) := by
   have hs := h.singular g.toSetup
@@ -70,10 +69,10 @@ theorem fuel_price (h : Full family J H b u₁ I₀) (g : Concrete k₀ family J
       (clearSet H J I₀).card = I₀.card := by
     exact_mod_cast card_filter_add_card_filter_not (s:=I₀)
       (fun z => eval (J z) (pderiv 3 H)=0)
-  have ht : 1000000*((fuel b u₁:ℚ)+4) < (clearSet H J I₀).card := by
+  have ht : 1000000*((fuel b u₁:ℚ)+18) < (clearSet H J I₀).card := by
     linarith only [hs,hc,fuel_le hx,(Nat.cast_lt.mpr hn : (budget b u₁:ℚ)<I₀.card)]
   refine ⟨ht,?_⟩
-  have h₁ : 1000000*(fuel b u₁+4) < (clearSet H J I₀).card := by exact_mod_cast ht
+  have h₁ : 1000000*(fuel b u₁+18) < (clearSet H J I₀).card := by exact_mod_cast ht
   unfold floorCash at hx
   split at hx
   next he => exact ⟨by omega,Or.inl (by rw [he];decide)⟩
@@ -102,11 +101,11 @@ theorem selectD {z₀ p₀ r₂ : ℕ} (hh : Full family J H b u₁ I₀) (g : C
     (hφ : Banner.principal φ H) (hf : Fractions φ.toRingHom)
     (ρ : K→+*k₀) (h₀ : h≠0) (hroof : h∈DoubleCut.roofC φ l a w z₀ p₀ r₂ (n+1))
     (hM : r₂=2 ∨ r₂=3) (hW : DoubleCut.spanIndex r₂ H = 2*r₂) (h₆ : u₁=6)
-    (hsmall : b*a<2130706433) (hl : l<4000000)
+    (hsmall : b*a<2130706433) (hl : l<18000000)
     (hμ : 0<μ) (hk : (k:ℚ)<τ) (hτ : τ≤l)
     (hu : u₁*n<6*radius u₁*(k+1))
     (hslant : ∀z∈clearSet H J I₀,slanted φ (J z) μ τ (algebraMap E Φ (lifted E (ρ z))) h) :
-    1000000*((fuel b u₁:ℚ)+4) < shared l k μ τ (price b u₁ a w)
+    1000000*((fuel b u₁:ℚ)+18) < shared l k μ τ (price b u₁ a w)
       (price b u₁ (b-1) (u₁-2)) := by
   let _ : CharP Φ 2130706433 := charP_of_injective_ringHom (algebraMap E Φ).injective _
   have hsep : φ (pderiv 3 H)≠0 := fun he =>
@@ -145,11 +144,11 @@ theorem selectDF {z₀ p₀ r₂ : ℕ} (hh : Full family J H b u₁ I₀) (g : 
     (hφ : Banner.principal φ H) (hf : Fractions φ.toRingHom)
     (ρ : K→+*k₀) (h₀ : h≠0) (hroof : h∈DoubleCut.roofC φ l a w z₀ p₀ r₂ (n+1))
     (hM : r₂=2 ∨ r₂=3) (hW : DoubleCut.spanIndex r₂ H = 2*r₂) (h₆ : u₁=6)
-    (hsmall : b*a<2130706433) (hl : l<4000000)
+    (hsmall : b*a<2130706433) (hl : l<18000000)
     (hμ : 0<μ) (hk₀ : 0<k) (hk : (k:ℚ)<τ) (hτ : τ≤l)
     (hu : u₁*n<6*radius u₁*(k+1))
     (hslant : ∀z∈clearSet H J I₀,slanted φ (J z) μ τ (algebraMap E Φ (lifted E (ρ z))) h) :
-    1000000*((fuel b u₁:ℚ)+4) < sharpened l k μ τ (price b u₁ a w)
+    1000000*((fuel b u₁:ℚ)+18) < sharpened l k μ τ (price b u₁ a w)
       (price b u₁ (b-1) (u₁-2)) := by
   let _ : CharP Φ 2130706433 := charP_of_injective_ringHom (algebraMap E Φ).injective _
   have hsep : φ (pderiv 3 H)≠0 := fun he =>
@@ -189,8 +188,8 @@ theorem rejectD {z₀ p₀ r₂ : ℕ} (hh : Full family J H b u₁ I₀) (g : C
     (hW : DoubleCut.spanIndex r₂ H = 2*r₂) (h₆ : u₁=6)
     (page : CardD b u₁ a w z₀ p₀ r₂ l e c)
     (hs : Mixed b u₁ a w l e u₁ n r)
-    (hd : d≤979) (he : e≤m)
-    (ht : ∀z∈clearSet H J I₀,∀ i j : ℕ,47292*j+d*i≤r → hazard u₁*j≤m →
+    (hd : d≤969) (he : e≤m)
+    (ht : ∀z∈clearSet H J I₀,∀ i j : ℕ,47282*j+d*i≤r → hazard u₁*j≤m →
       h∈Sprig.touch φ (J z) (algebraMap E Φ (lifted E (ρ z))) i (j+1)) :
     False := by
   rcases hs with hs | hs
@@ -204,7 +203,7 @@ theorem rejectD {z₀ p₀ r₂ : ℕ} (hh : Full family J H b u₁ I₀) (g : C
     have h₂ : (d:ℚ)≤κ*μ := by rw [←ha];exact_mod_cast hd
     have h₃ : κ*(μ*τ)<r+1 := hb.trans_lt hy
     have h₄ : hazard u₁*(μ*τ)≤m := hc.trans (Nat.cast_le.mpr he)
-    obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47292:ℕ)≤κ)
+    obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47282:ℕ)≤κ)
       h₂ hμ.le h₃ h₄ hij
     exact ht z hz i j h₅ h₆
   · obtain ⟨k,y,hu,hy,ho⟩ := hs
@@ -218,7 +217,7 @@ theorem rejectD {z₀ p₀ r₂ : ℕ} (hh : Full family J H b u₁ I₀) (g : C
     have h₂ : (d:ℚ)≤κ*μ := by rw [←ha];exact_mod_cast hd
     have h₃ : κ*(μ*τ)<r+1 := hb.trans_lt hy
     have h₄ : hazard u₁*(μ*τ)≤m := hc.trans (Nat.cast_le.mpr he)
-    obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47292:ℕ)≤κ)
+    obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47282:ℕ)≤κ)
       h₂ hμ.le h₃ h₄ hij
     exact ht z hz i j h₅ h₆
 

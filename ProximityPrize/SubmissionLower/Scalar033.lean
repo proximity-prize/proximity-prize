@@ -1,9 +1,8 @@
 -- Scalar list estimates adapted from the Koala 71.00, 71.01 and 71.08 proofs.
 import ProximityPrize.SubmissionLower.Scalar032
 set_option linter.all false
-
-set_option autoImplicit false
 set_option Elab.async false
+set_option autoImplicit false
 set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 900000
@@ -35,7 +34,7 @@ theorem premI_ok (hh : 0 < h) (hk : 0 < k) (z n : ℕ) :
   simp only [Nat.cast_mul,Nat.cast_pow,Nat.cast_ofNat]
   exact div_le_div_of_nonneg_right (le_max_right ..) (by positivity)
 
-def budget := 2437399767247699866923
+def budget := 2418560861683195787478
 
 theorem budget_lt : (budget:ℚ) < longSum := by norm_num [budget,longSum]
 
@@ -361,7 +360,7 @@ theorem windowI.sound (h : windowI D u r t z n f) (hu : 3 ≤ u) (hl : D.lo ≤ 
 
 def light (l u r t z : ℕ) :=
   0 < l ∧ 0 < u ∧ z*l ≤ 7619 ∧ z*u ≤ 3284 ∧
-    occI 7619 3284 l u r t z*47292 < 42771464924645059929
+    occI 7619 3284 l u r t z*47282 < 42430793418922533329
 
 instance : Decidable (light l u r t z) := by unfold light;infer_instance
 
@@ -398,7 +397,7 @@ def testI (W : Trial) (foreign : Bool) (u : ℕ) (D : Window) :=
   let n := prize W foreign u
   if foreign = true ∧ D.first=0 then Below D.hi u D.hi u n
   else if foreign = false ∧ light D.lo u W.r W.t W.z then
-    windowI D u W.r W.t W.z n 7655000000
+    windowI D u W.r W.t W.z n 7660000000
   else windowI D u W.r W.t W.z n (117300^2)
 
 instance : Decidable (testI W foreign u D) := by unfold testI;dsimp only;infer_instance

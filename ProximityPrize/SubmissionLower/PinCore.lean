@@ -1,9 +1,8 @@
 import ProximityPrize.SubmissionLower.PoleCore
 set_option linter.all false
-
+set_option Elab.async false
 /- Moved unchanged from the Estuary series at 39db4b51 to shorten the import path. -/
 set_option linter.unusedSectionVars false
-set_option Elab.async false
 /- ScaleAssignPins73 -/
 section
 set_option autoImplicit false

@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionLower.HingeFaces
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 
 section HingeStack
@@ -14,7 +13,7 @@ variable {a w k p m d n R P : ℕ}
 
 def tail (a m P R : ℕ) := ∑ d ∈ range (R+1), tailLoss a m P (R-d)
 
-theorem change_d (hw : w = 2*P+R) (hk : 2*k+2≤P) (hr : R≤k)
+theorem change_d (hw : w = 2*P+R) (hk : (3*k≤w ∧ k+2≤P ∧ 2*R≤P ∧ R+2≤P)) (hr : R≤k)
     (ha : 2*w≤a) (hm : 3*w≤2*m) (hm' : m≤a) (hd : d≤R) :
     6*((face a w k P m d:ℤ) - face a w k (P-1) m d + tailLoss a m P (R-d)) =
       sumPoly m (P-d:ℕ) (R-d:ℕ) ((R-d:ℕ)+1:ℤ) := by
@@ -47,7 +46,7 @@ theorem series_full (hp : R≤P) (m : ℕ) :
   unfold stepPoly
   ring
 
-theorem change_p (hw : w = 2*P+R) (hk : 2*k+2≤P) (hr : R≤k)
+theorem change_p (hw : w = 2*P+R) (hk : (3*k≤w ∧ k+2≤P ∧ 2*R≤P ∧ R+2≤P)) (hr : R≤k)
     (ha : 2*w≤a) (hm : 3*w≤2*m) (hm' : m≤a) :
     12*((bill a w k P m:ℤ)-bill a w k (P-1) m+tail a m P R) = stepPoly m P R := by
   let g := fun d => (face a w k P m d:ℤ) - face a w k (P-1) m d
@@ -74,7 +73,7 @@ structure Scope (a w k p m : ℕ) : Prop where
   size : 2*w≤a
   lo : 3*w≤2*m
   hi : m≤a
-  room : 2*k+2≤p
+  room : (3*(k+1)≤w ∧ k+2≤p ∧ 2*w≤5*p+4)
   cut : 2*p≤w
   depth : w≤2*p+k
 
@@ -88,7 +87,7 @@ theorem bill_run (h : Scope a w k p m) (hn : n≤w/2-p) :
   | succ n ih =>
     specialize ih (by omega)
     have h := change_p (P:=p+1+n) (R:=w-2*(p+1+n)) (k:=k)
-      (by omega : w=_) (by omega) (by omega) ha hm hm'
+      (by omega : w=_) (by exact ⟨by omega,by omega,by omega,by omega⟩) (by omega) ha hm hm'
     rw [show p+1+n-1=p+n by omega] at h
     rw [sum_range_succ,sum_range_succ,show p+n.succ=p+1+n by omega]
     omega
@@ -314,7 +313,7 @@ theorem both (hp : 3≤p) (hw : 2*(p+1)≤w) (hb : b≤a) (hj : j≤m) (hr : r=2
     exact three_shift hp (by omega) hb hj
 
 def allowed (a w k p m : ℕ) : Bool :=
-  decide (2*w≤a ∧ 3*w≤2*m ∧ m≤a ∧ 2*k+2≤p ∧ 2*p≤w ∧ w≤2*p+k)
+  decide (2*w≤a ∧ 3*w≤2*m ∧ m≤a ∧ (3*(k+1)≤w ∧ k+2≤p ∧ 2*w≤5*p+4) ∧ 2*p≤w ∧ w≤2*p+k)
 
 theorem allowed_scope (h : allowed a w k p m=true) : Scope a w k p m := by
   simp only [allowed,decide_eq_true_eq] at h

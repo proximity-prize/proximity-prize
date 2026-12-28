@@ -3,11 +3,9 @@ import ProximityPrize.SubmissionLower.Arc028
 import Mathlib.FieldTheory.RatFunc.IntermediateField
 import Mathlib.Algebra.Polynomial.Degree.SmallDegree
 set_option linter.all false
-
 set_option Elab.async false
 section
 set_option autoImplicit false
-set_option Elab.async false
 set_option linter.unusedSectionVars false
 
 /- AsterPlaneCommute71 -/
@@ -1104,7 +1102,7 @@ variable {f : Family} {y : K → Coord → E} {T S₀ : Finset K}
   {W : Trial} {D : MvPolynomial Coord (Polynomial k)}
   [CharP E 2130706433] [Infinite E]
 
-def target : ℕ := 250500000000000000
+def target : ℕ := 250590000000000000
 def millionBillion (n : ℕ) := n*1000000000000000
 
 theorem Seed.retry (h : Seed f y R) (g : Setup f y) (hd : D ∣ R)

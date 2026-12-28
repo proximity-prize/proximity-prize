@@ -1,9 +1,8 @@
 import ProximityPrize.SubmissionLower.HingeFrame
 import ProximityPrize.SubmissionLower.JointReduce
 import ProximityPrize.SubmissionLower.CroppedDifference
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 800000
 set_option maxRecDepth 12000

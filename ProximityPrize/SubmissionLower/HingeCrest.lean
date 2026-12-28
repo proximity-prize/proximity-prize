@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionLower.HingeStack
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 
 section HingeCrest
@@ -230,7 +229,7 @@ theorem strip_zero (R a P : ℕ) :
   rw [strip_sum le_rfl,Nat.cast_add,Nat.cast_one]
   unfold primitive;ring
 
-theorem high_d (hw : w=2*P+R) (ha : 2*w≤a) (hm : a+2*w≤m) (hr : R≤k) (hk : 2*k+2≤P)
+theorem high_d (hw : w=2*P+R) (ha : 2*w≤a) (hm : a+2*w≤m) (hr : R≤k) (hk : (3*k≤w ∧ k+2≤P ∧ 2*R≤P ∧ R+2≤P))
     (hd : d≤R) :
     6*((face a w k P m d:ℤ)-face a w k (P-1) m d - ridge a m P (R-d)) =
       strip a P (R-d:ℕ) d := by
@@ -242,7 +241,7 @@ theorem high_d (hw : w=2*P+R) (ha : 2*w≤a) (hm : a+2*w≤m) (hr : R≤k) (hk :
   rw [show P-d-1+d=P-1 by omega] at hg
   rw [hf,hg,h]
 
-theorem high_p (hw : w=2*P+R) (ha : 2*w≤a) (hm : a+2*w≤m) (hr : R≤k) (hk : 2*k+2≤P) :
+theorem high_p (hw : w=2*P+R) (ha : 2*w≤a) (hm : a+2*w≤m) (hr : R≤k) (hk : (3*k≤w ∧ k+2≤P ∧ 2*R≤P ∧ R+2≤P)) :
     bill a w k P m = bill a w k (P-1) m + ∑ d ∈ range (R+1),ridge a m P (R-d) := by
   let g := fun d => (face a w k P m d:ℤ) - face a w k (P-1) m d
   have hs : (∑ d ∈ range (R+1),g d) = ∑ d ∈ range (k+1),g d := by
@@ -259,7 +258,7 @@ theorem high_p (hw : w=2*P+R) (ha : 2*w≤a) (hm : a+2*w≤m) (hr : R≤k) (hk :
     exact sum_congr rfl fun d hd => high_d hw ha hm hr hk (Nat.le_of_lt_succ (mem_range.mp hd))
   omega
 
-theorem balanced (ha : 2*w≤a) (hm : a+2*w≤m) (hk : 2*k+2≤p)
+theorem balanced (ha : 2*w≤a) (hm : a+2*w≤m) (hk : (3*k≤w ∧ k+2≤p ∧ 2*w≤5*p+4))
     (hp : 2*p≤w) (hr : w≤2*p+k) (h : cost a w k m ≤ columns a w k 1 m) :
     bill a w k p m ≤ space a w k p 1 m := by
   have aux : ∀ n, p≤n → 2*n≤w →
@@ -270,7 +269,7 @@ theorem balanced (ha : 2*w≤a) (hm : a+2*w≤m) (hk : 2*k+2≤p)
     | succ n hn ih =>
       intro he
       have hw : w=2*(n+1)+(w-2*(n+1)) := by omega
-      have h₁ := high_p (k:=k) hw ha hm (by omega) (by omega)
+      have h₁ := high_p (k:=k) hw ha hm (by omega) (by exact ⟨by omega,by omega,by omega,by omega⟩)
       have h₂ := space_step (a:=a) (k:=k) hw (by omega) (by omega) (by omega) m
       rw [h₁,h₂,Nat.add_le_add_iff_right,Nat.add_sub_cancel]
       exact ih (by omega)

@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionLower.AffineRadical
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 section
 set_option maxHeartbeats 1500000
@@ -186,4 +185,3 @@ theorem full_field (hφ : Fractions φ.toRingHom)
 end Aster71.Plane
 end
 end
-

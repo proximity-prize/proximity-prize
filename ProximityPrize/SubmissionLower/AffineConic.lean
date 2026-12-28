@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionLower.AffineTwist
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 section
 set_option maxHeartbeats 1500000
@@ -424,4 +423,3 @@ theorem conic_minor (ht : Transcendental K z) (hz : D z=0)
 end Aster71.Plane.Conic
 end
 end
-

@@ -2,9 +2,8 @@ import ProximityPrize.SubmissionLower.AffineQuick
 import ProximityPrize.SubmissionLower.LinearFresh
 import ProximityPrize.SubmissionLower.FourthCompare
 import ProximityPrize.SubmissionLower.Slateord5_17
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 set_option maxHeartbeats 2000000
@@ -192,52 +191,75 @@ theorem Sleek.quickClosed (h : Sleek D T b ι (ν Polynomial.X) d j₀ n r B₀ 
 
 variable {steps extra price : ℕ}
 
-theorem reserveUniform (hr : r.Valid b.d) (hb : b₀≤28) (hs : s≤37) :
-    ∃ extra steps, ReserveFresh r b.d b₀ s 88148 extra steps ∧
-      63000 ≤ r.surface+extra := by
-  let e := max 981 (63000-r.surface)
-  have hc := hr.bounds.2.2.2.2.1
-  have hp := hr.charges.2.2.1
-  have hu : (r.c+1)*(r.surface+981) ≤ 88148^2 := by rw [Nat.mul_add];omega
-  have ht : r.wt b.d + 17307369 ≤ (r.x-18735)*(r.surface+981) := by
-    have h₁ := hr.charges.1
-    rw [Nat.mul_comm r.surface] at h₁
-    have h₂ := hr.fresh_cost
-    rw [Nat.mul_add] at h₂ ⊢
-    omega
-  refine ⟨e,17307369,⟨?_,ht.trans (Nat.mul_le_mul_left _ (by unfold e;omega)),by decide,by decide,?_⟩,
-    by unfold e;omega⟩
-  · by_cases hh : 63000 ≤ r.surface+981
-    · rwa [show e=981 by unfold e;omega]
-    rw [show r.surface+e=63000 by unfold e;omega]
-    omega
-  exact (Nat.mul_le_mul hb (Nat.mul_le_mul_left _ hs)).trans (by decide)
+/-- Price the tangent degree at this row's actual weight. -/
+structure RapidReserve (r : Rate) (d b s price extra steps : ℕ) : Prop where
+  upper : (r.c+1)*(r.surface+extra) ≤ price^2
+  room : r.wt d + steps ≤ (r.x-18740)*(r.surface+extra)
+  size : steps < 2130706433
+  positive : 0 < steps
+  tangent : b*(r.wt d*s) ≤ steps*43200
 
-theorem reserveWide (hr : r.Valid b.d) (hb : b₀≤15) (hs : s≤3*b₀-5) :
-    ∃ extra steps, ReserveFresh r b.d (2*b₀) s (if b₀≤14 then 88148 else 88287) extra steps ∧
-      63000 ≤ r.surface+extra := by
-  split
-  · exact reserveUniform hr (by omega) (by omega)
-  let e := max 1190 (63000-r.surface)
+theorem RapidReserve.money (h : RapidReserve r b.d b₀ s price extra steps) :
+    ((r.c+1:ℚ)/l)*((↑(r.surface+extra:ℕ):ℚ)/l) ≤ (price:ℚ)^2/(l:ℚ)^2 := by
+  rw [div_mul_div_comm,pow_two (l:ℚ)]
+  apply div_le_div_of_nonneg_right _ (by positivity)
+  exact_mod_cast h.upper
+
+theorem reserveWide (hr : r.Valid b.d) (hb : b₀≤15) (hs : s≤3*b₀-5)
+    (hw : 7660000000*(43200+b₀*s) ≤ price^2*43200) :
+    ∃ extra steps, RapidReserve r b.d b₀ s price extra steps ∧
+      65000 ≤ r.surface+extra := by
+  let t := b₀*s
+  let a := r.surface*t/43200+1
+  let e := max a (65000-r.surface)
+  let x := r.x-18740
+  have hx : 0<x := by have := hr.bounds;unfold x;omega
+  have hstep : r.surface*t ≤ a*43200 := by unfold a;omega
+  have hcut : a*43200 ≤ r.surface*t+43200 := by unfold a;omega
   have hc := hr.bounds.2.2.2.2.1
-  have hp := hr.charges.2.2.1
-  have hu : (r.c+1)*(r.surface+1190) ≤ 88287^2 := by rw [Nat.mul_add];omega
-  refine ⟨e,21000000,⟨?_,hr.fresh_cost.trans (Nat.mul_le_mul_left _ (by unfold e;omega)),by decide,by decide,?_⟩,
-    by unfold e;omega⟩
-  · by_cases hh : 63000 ≤ r.surface+1190
-    · rwa [show e=1190 by unfold e;omega]
-    rw [show r.surface+e=63000 by unfold e;omega]
+  have hlim := hr.charges.2.2.1
+  have hsize : t ≤ 600 := (Nat.mul_le_mul hb (by omega : s ≤ 40)).trans (by decide)
+  have ha : a ≤ 1042 := by
+    have := Nat.mul_le_mul hr.ceiling hsize
+    unfold a
     omega
-  exact (Nat.mul_le_mul (by omega : 2*b₀ ≤ 30) (Nat.mul_le_mul_left _ (by omega : s≤40))).trans (by decide)
+  have hu : (r.c+1)*(r.surface+a)*43200 ≤ 7660000000*(43200+t) := by
+    have h₀ := Nat.mul_le_mul_left (r.c+1) hcut
+    have h₁ := Nat.mul_le_mul_right (43200+t) hlim.le
+    nlinarith only [h₀,h₁,hc]
+  have hru := hr.charges.1.le
+  rw [Nat.mul_comm r.surface] at hru
+  refine ⟨e,x*a,⟨?_,?_,?_,mul_pos hx (Nat.succ_pos _),?_⟩,by unfold e;omega⟩
+  · apply Nat.le_of_mul_le_mul_right _ (by decide : 0<43200)
+    by_cases hh : 65000 ≤ r.surface+a
+    · rw [show e=a by unfold e;omega]
+      exact hu.trans hw
+    rw [show r.surface+e=65000 by unfold e;omega]
+    calc
+      _ ≤ 117300*65000*43200 := Nat.mul_le_mul_right _ (Nat.mul_le_mul_right _ hc)
+      _ ≤ 7660000000*43200 := by decide
+      _ ≤ 7660000000*(43200+b₀*s) := Nat.mul_le_mul_left _ (Nat.le_add_right ..)
+      _ ≤ price^2*43200 := hw
+  · change r.wt b.d + x*a ≤ x*(r.surface+e)
+    rw [Nat.mul_add x r.surface e]
+    have hxa : x*a ≤ x*e := Nat.mul_le_mul_left x (by unfold e;exact le_max_left ..)
+    exact Nat.add_le_add hru hxa
+  · have hmx : x ≤ 37236 := (Nat.sub_le ..).trans hr.bounds.2.2.1
+    exact lt_of_le_of_lt (Nat.mul_le_mul hmx ha) (by decide)
+  calc
+    _ ≤ b₀*(x*r.surface*s) := Nat.mul_le_mul_left _ (Nat.mul_le_mul_right _ hru)
+    _ = x*(r.surface*t) := by unfold t;ring
+    _ ≤ x*(a*43200) := Nat.mul_le_mul_left _ hstep
+    _ = x*a*43200 := by ring
 
 theorem Heavy.rapidFresh [CharP E 2130706433]
-    (spec : ReserveFresh r b.d (2*b₀) s price extra steps)
+    (spec : RapidReserve r b.d b₀ s price extra steps)
     (hh' : Quick d R F₀ G₀ s v₀) (hmax' : b₀ ≤ 15)
     (h : Heavy B₀ D T j₀ s v₀ l ((r.c+1:ℚ)/l) (r.surface+extra))
     (hr : r.Valid b.d) (hn : 2*r.x ≤ n)
     (hJ : JetData f ι u d j₀ T 3 n)
     (hm : ∀ z ∈ T,(swift d F₀ G₀).Regular d (j₀ z))
-    (hcost : 63000 ≤ r.surface+extra)
+    (hcost : 65000 ≤ r.surface+extra)
     (hs : Speeds B₀ l s v₀) (h₁ : (swift d F₀ G₀).Small B₀.S s)
     (h₂ : (swift d F₀ G₀).Small B₀.T v₀)
     (hv : 2 ≤ v₀) (hs' : v₀ ≤ s) (hmax : s ≤ 54)
@@ -251,9 +273,9 @@ theorem Heavy.rapidFresh [CharP E 2130706433]
   have h' : b.d ≤ r.x := by omega
   have hfee : Tariff B₀ s v₀ Q (r.wt b.d) :=
     ⟨h₁.check _ _ _ _ h' hn,h₂.check _ _ _ _ h' hn⟩
-  have hw : 18735 < r.x := by omega
+  have hw : 18740 < r.x := by omega
   have he := spec.room
-  generalize hδ : (18735:ℕ) = δ₁ at hw he
+  generalize hδ : (18740:ℕ) = δ₁ at hw he
   have hc := Motion.controlled h₁ h₂ hm
   have hQ : Still (M₀.differential d) D steps Q := h.still hfee
     (t:=r.x-δ₁) (by omega) he (hJ.check hm rfl b hδ hw.le hn)
@@ -263,12 +285,12 @@ theorem Heavy.rapidFresh [CharP E 2130706433]
     hh'.invariant
   have hT := hzero.inside ((Ideal.span_singleton_le_iff_mem _).mpr hR)
     (Ideal.mem_span_singleton_self R)
-  by_cases hl : affineDegree D ≤ 41500
+  by_cases hl : affineDegree D ≤ 43200
   · refine Tangent.low h.prime h.dim_eq hq hR hsep (hT 100)
       (p:=2130706433) (by decide) (by omega) ?_
     intro F hF hF'
-    have hh : F.totalDegree ≤ 41500 := by exact_mod_cast hF'.trans hl
-    have ht' : Tariff B₀ s v₀ F 62250 := by
+    have hh : F.totalDegree ≤ 43200 := by exact_mod_cast hF'.trans hl
+    have ht' : Tariff B₀ s v₀ F 64800 := by
       constructor
       · rw [hs.first]
         exact (WeightCap.of_total hh).mono (by omega)
@@ -277,18 +299,12 @@ theorem Heavy.rapidFresh [CharP E 2130706433]
     exact h.still ht' (t:=1) (by decide) (by omega)
       (fun z hz => thick_one.mpr (h.sites z hz _ hF)) hc.samples hc.deriv
   apply Tangent.test h.prime h.dim_eq hq hf (hT steps) hQ (p:=2130706433) spec.size
-  have hd : Q.totalDegree ≤ (37236*37236+2*37236)*s := by
+  have hd : Q.totalDegree ≤ r.wt b.d*s := by
     have ht' := hfee.first
     rw [hs.first] at ht'
-    have ha := hr.bounds.2.2.1
-    have hw' : r.wt b.d ≤ 37236*37236+2*37236 :=
-      (Nat.sub_le _ _).trans (Nat.add_le_add (Nat.mul_le_mul ha ha) (Nat.mul_le_mul_left _ ha))
-    exact (total_of_cap ht').trans (Nat.mul_le_mul_right _ hw')
-  have hq' : (R.totalDegree:ℚ)*Q.totalDegree ≤ steps*41500 := by
-    have hm := Nat.mul_le_mul hdeg hd
-    have hu := spec.tangent
-    rw [mul_assoc] at hu
-    exact_mod_cast (show R.totalDegree*Q.totalDegree ≤ steps*41500 by omega)
+    exact total_of_cap ht'
+  have hq' : (R.totalDegree:ℚ)*Q.totalDegree ≤ steps*43200 := by
+    exact_mod_cast (Nat.mul_le_mul hdeg hd).trans spec.tangent
   change (R.totalDegree:ℚ)*Q.totalDegree < _
   exact lt_of_le_of_lt hq' (mul_lt_mul_of_pos_left (lt_of_not_ge hl) (by exact_mod_cast spec.positive))
 
@@ -301,8 +317,9 @@ theorem JetData.rapid_surface [CharP E 2130706433]
     (hs : Speeds B₀ 6 s v₀)
     (hdeg : Law R 3 b₀ 6) (hq' : Quick d R F₀ G₀ s v₀) (hmax : b₀ ≤ 15)
     (hu' : ∀ z ∈ T,eval (j₀ z) (pderiv 3 (pderiv 3 R)) ≠ 0)
-    (hv₀ : 2 ≤ v₀) (hs' : v₀ ≤ s) (hmax' : s ≤ 3*b₀-5) :
-    RateCap (B₀.chart E) (Ideal.span {R}) T j₀ (fun _ => 1) 2 (((if b₀≤14 then 88148 else 88287:ℕ):ℚ)^2/(6:ℚ)^2) := by
+    (hv₀ : 2 ≤ v₀) (hs' : v₀ ≤ s) (hmax' : s ≤ 3*b₀-5)
+    (hw : 7660000000*(43200+b₀*s) ≤ price^2*43200) :
+    RateCap (B₀.chart E) (Ideal.span {R}) T j₀ (fun _ => 1) 2 (((price:ℕ):ℚ)^2/(6:ℚ)^2) := by
   obtain ⟨κ₀,hι⟩ := hb.inclusion
   have hW : (scalarMotion d R).Small Fin.val 7 := hdeg.second (by decide)
   have hf := h.ambientFresh hb hr ⟨ht,Or.inl (by decide)⟩ hq (hdeg.ordinary.trans (by omega : b₀ ≤ 28))
@@ -321,7 +338,7 @@ theorem JetData.rapid_surface [CharP E 2130706433]
   have hcurve : RateCap (B₀.chart E) (Ideal.span {R}) T j₀ (fun _ => 1) 1 ((r.c:ℚ)/6) := by
     refine hc'.all hr (by omega) (by omega) ?_
     simpa only [Motion.flow,swift,eval_X] using h.values
-  obtain ⟨extra,steps,spec,hcost⟩ := reserveWide (b₀:=b₀) hr hmax hmax'
+  obtain ⟨extra,steps,spec,hcost⟩ := reserveWide (b₀:=b₀) hr hmax hmax' hw
   refine RateCap.mono ?_ (spec.money (l:=6))
   intro D hD hp hd
   rw [←load_incident]
@@ -370,5 +387,3 @@ theorem JetData.rapid_surface [CharP E 2130706433]
 
 end Aster71
 end
-
-

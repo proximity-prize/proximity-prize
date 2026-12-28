@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionLower.CompressedBasis
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 /-!
 Interpolation using a set of decoders of minimum total overlap.
 
@@ -281,4 +280,3 @@ theorem balanced {d t u w : ℕ} (htd : t ≤ d)
   rw [map_mul,hq,hr,←map_mul,mul_assoc]
 
 end Koala7014.ShiftedBasis.Compression
-

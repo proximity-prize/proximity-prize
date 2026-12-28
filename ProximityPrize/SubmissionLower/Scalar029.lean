@@ -3,9 +3,8 @@ import Mathlib.FieldTheory.RatFunc.IntermediateField
 import Mathlib.Algebra.Polynomial.Degree.SmallDegree
 import ProximityPrize.SubmissionLower.Scalar024
 set_option linter.all false
-
-set_option autoImplicit false
 set_option Elab.async false
+set_option autoImplicit false
 set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1000000
@@ -40,9 +39,9 @@ structure GraphStop (b u n : ℕ) (both : Bool) : Prop where
   low : 3 ≤ u
   high : u ≤ 5
   degree : b ≤ 18
-  main : 517500000000000*firstCost (graphSpeed b u) (↑(u-2:ℕ))+discard b u ≤ n
+  main : 517800000000000*firstCost (graphSpeed b u) (↑(u-2:ℕ))+discard b u ≤ n
   mixed : both = true → u=5 →
-     517500000000000*secondCost (graphSpeed b u) (↑(u-2:ℕ))+discard b u ≤ n
+     517800000000000*secondCost (graphSpeed b u) (↑(u-2:ℕ))+discard b u ≤ n
 
 def mixedLead (L : Type) [Field L] [Algebra (Polynomial k) L]
     (H : MvPolynomial Coord (Polynomial k)) :=
@@ -57,7 +56,7 @@ theorem graph {both : Bool} (g : Concrete k f y) (hr : Seed f y R)
     (hb : mixedLead E H → both = true) : (hits f y H).card ≤ n := by
   let u := index H
   let b := H.totalDegree
-  let A := ((n:ℚ)-discard b u)/517500000000000
+  let A := ((n:ℚ)-discard b u)/517800000000000
   have hu : 3 ≤ u := hx.low
   have hu' : u ≤ 5 := hx.high
   have h₀ : b ≤ 18 := hx.degree
@@ -105,7 +104,7 @@ variable {f : Family} {y : K → Coord → E} {T S₀ : Finset K}
   {W : Trial} {D : MvPolynomial Coord (Polynomial k)}
   [CharP E 2130706433] [Infinite E]
 
-def primary : Trial := ⟨6400,0,0,0,[15,11,5]⟩
+def primary : Trial := ⟨6400,0,0,0,[15,11,6]⟩
 
 def possible (W : Trial) (b u : ℕ) :=
   3 ≤ u ∧ u ≤ 38 ∧ u ≤ 3*b ∧ b ≤ W.limit u
@@ -308,11 +307,11 @@ def graphI (b u n : ℕ) (both : Bool) :=
   let s := graphSpeed b u
   let v := u-2
   3 ≤ u ∧ u ≤ 5 ∧ b ≤ 18 ∧
-  517500000000000*180*(6*s*v^2)+fee b u b u ≤
-    720*n + 517500000000000*180*(3*v^3) ∧
+  517800000000000*180*(6*s*v^2)+fee b u b u ≤
+    720*n + 517800000000000*180*(3*v^3) ∧
   (both = true → u = 5 →
-    517500000000000*180*(4*s*v^2+(2*v-1)*(4*s*v))+fee b u b u ≤
-      720*n + 517500000000000*180*((2*v-1)*(3*v^2)))
+    517800000000000*180*(4*s*v^2+(2*v-1)*(4*s*v))+fee b u b u ≤
+      720*n + 517800000000000*180*((2*v-1)*(3*v^2)))
 
 instance {both : Bool} : Decidable (graphI b u n both) := by
   unfold graphI
@@ -320,9 +319,9 @@ instance {both : Bool} : Decidable (graphI b u n both) := by
   infer_instance
 
 theorem graph_cleared {p q : ℕ}
-    (h : 517500000000000*180*p+fee b u b u ≤ 720*n+517500000000000*180*q) :
-    517500000000000*(((p:ℚ)-q)/4)+Layers.discard b u ≤ n := by
-  have he : (517500000000000:ℚ)*180*p+fee b u b u ≤ 720*n+517500000000000*180*q := by
+    (h : 517800000000000*180*p+fee b u b u ≤ 720*n+517800000000000*180*q) :
+    517800000000000*(((p:ℚ)-q)/4)+Layers.discard b u ≤ n := by
+  have he : (517800000000000:ℚ)*180*p+fee b u b u ≤ 720*n+517800000000000*180*q := by
     exact_mod_cast h
   rw [fee_eq] at he
   unfold Layers.discard
@@ -447,7 +446,8 @@ variable {a b u v i j m n l r t z s y w d c : ℕ} {W V : Trial}
 
 def backup : Trial := ⟨1300,2,3,34,[]⟩
 def corner : Trial := ⟨764,9,4,27,[]⟩
-def trials := [primary,backup,corner]
+def sixth : Trial := ⟨39800,0,0,0,[15,11,5]⟩
+def trials := [primary,backup,corner,sixth]
 def Complete := ∀ W ∈ trials,W.Checked
 
 def cascadeI (W V : Trial) (b u n : ℕ) :=
@@ -469,10 +469,10 @@ def reserveFor (b u : ℕ) := if b = 9 ∧ u = 4 then corner else backup
 
 def scalarCap (b u : ℕ) :=
   if u = 3 then 11000000000000000 else if u = 4 then
-    (if b = 9 then 21740000000000000 else 18800000000000000) else 19900000000000000
+    (if b = 9 then 21752200000000000 else 18800000000000000) else 19900000000000000
 
 def doneI (b u : ℕ) :=
-  (b=10 ∧ u=4) ∨ (b=11 ∧ u=4) ∨ (b=5 ∧ u=5) ∨ graphI b u (primary.price u) true ∨
+  (b=10 ∧ u=4) ∨ (b=11 ∧ u=4) ∨ (b=5 ∧ u=5) ∨ (b=6 ∧ u=5) ∨ graphI b u (primary.price u) true ∨
     (cascadeI (reserveFor b u) backup b u (scalarCap b u) ∧ graphI b u (scalarCap b u) true)
 
 instance : Decidable (doneI b u) := by unfold doneI;infer_instance
@@ -516,7 +516,7 @@ theorem scalar_exclusion (hr : Seed f y R) (g : Concrete k f y) (hc : Complete)
     (grid5 : ∀ H, Rich f y R H 14000000000000000 → H.totalDegree=5 → index H=5 → False) :
     False := by
   obtain ⟨H,h⟩ := hr.select g (hc primary (by decide))
-  rcases allocation_done h.cap with ⟨hb,hu⟩ | ⟨hb,hu⟩ | ⟨hb,hu⟩ | h₀ | ⟨h₁,h₂⟩
+  rcases allocation_done h.cap with ⟨hb,hu⟩ | ⟨hb,hu⟩ | ⟨hb,hu⟩ | ⟨hb,hu⟩ | h₀ | ⟨h₁,h₂⟩
   · have test : cascadeI backup backup 10 4 19900000000000000 := by decide +kernel
     obtain ⟨hw,hv,hh⟩ := cascade_sound test hc
     have plan : Cascade backup backup H.totalDegree (index H) 19900000000000000 := by
@@ -535,6 +535,19 @@ theorem scalar_exclusion (hr : Seed f y R) (g : Concrete k f y) (hc : Complete)
       rw [hb,hu]
       exact hh
     exact grid5 H (h.accumulate hr g hw hv plan) hb hu
+  · have test : cascadeI backup backup 6 5 19900000000000000 := by decide +kernel
+    obtain ⟨hw,hv,hh⟩ := cascade_sound test hc
+    have plan : Cascade backup backup H.totalDegree (index H) 19900000000000000 := by
+      rw [hb,hu]
+      exact hh
+    have rich := h.accumulate hr g hw hv plan
+    have hx : Excess f y R 1 H sixth := by
+      refine ⟨rich.toAtom,by simpa using rich.divides,?_⟩
+      rw [sites_one,hu]
+      exact rich.large
+    have small := (hx.focus g hr (hc sixth (by decide)) (Reserve.one f y R rfl rfl)).2
+    rw [hu,hb] at small
+    exact (by decide : ¬ 6 ≤ sixth.limit 5) small
   · exact h.toRich.reject g hr (graph_sound h₀)
   obtain ⟨hw,hv,hh⟩ := cascade_sound h₁ hc
   have hrich := h.accumulate hr g hw hv hh

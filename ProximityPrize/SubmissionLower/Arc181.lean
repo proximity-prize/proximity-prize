@@ -1,13 +1,11 @@
 import ProximityPrize.SubmissionLower.Arc115
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 
 section Arc181
-set_option Elab.async false
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
-set_option Elab.async false
 set_option autoImplicit false
 section
 /-! Start with a factor above the uniform price. Prefer an index at least five so all higher-index exceptions cost at most the uniform price in the remaining case. -/
@@ -87,7 +85,6 @@ end Arc181
 
 section BillAdvance
 set_option autoImplicit false
-set_option Elab.async false
 set_option maxHeartbeats 2100000
 set_option maxRecDepth 24000
 set_option backward.isDefEq.respectTransparency false
@@ -123,7 +120,7 @@ variable {p q : ℕ}
 
 variable {D : Polynomial k} {S : Banner.Axis k}
 
-theorem advance {floor : ℕ} (src : Source ρ fam R E) (fit : Fits fam 132050)
+theorem advance {floor : ℕ} (src : Source ρ fam R E) (fit : Fits fam 132040)
     (τ : Swell.Trace ρ fam D S)
     (h : Rich fam jets R H floor) (pick : ShortPick fam jets R H)
     (early : ∀ {G : Form k} {n : ℕ}, Rich fam jets R G n → Raw.index G ≤ 4 →

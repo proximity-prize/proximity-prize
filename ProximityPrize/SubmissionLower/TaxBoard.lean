@@ -1,8 +1,7 @@
 import ProximityPrize.SubmissionLower.Slateord9_14
 set_option linter.all false
-
-set_option autoImplicit false
 set_option Elab.async false
+set_option autoImplicit false
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 24000
 set_option backward.isDefEq.respectTransparency false
@@ -176,4 +175,3 @@ theorem Excess.focus_tax (h : Excess f y R D H W) (g : Concrete k f y) (hr : See
 
 end Aster71.Raw
 end
-

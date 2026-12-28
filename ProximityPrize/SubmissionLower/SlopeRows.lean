@@ -1,8 +1,7 @@
 import ProximityPrize.SubmissionLower.Arc037
 set_option linter.all false
-
-set_option autoImplicit false
 set_option Elab.async false
+set_option autoImplicit false
 set_option maxHeartbeats 3200000
 set_option maxRecDepth 26000
 set_option backward.isDefEq.respectTransparency false
@@ -30,7 +29,7 @@ def entryFee (d L b u a w y r m e δ : ℕ) :=
   volumeTest b u a w y r d (Contact.limitAt d L m e) L δ
 
 def interval (b u d r n i l a w y m e δ : ℕ) :=
-  decide ((d≤178363 ∧ e*(l+178363-d)+l≤m*178363) ∧ d*a≤Contact.limitAt d l m e ∧ Tests.Below b u (a+b) (w+u) n) &&
+  decide ((d≤178353 ∧ e*(l+178353-d)+l≤m*178353) ∧ d*a≤Contact.limitAt d l m e ∧ Tests.Below b u (a+b) (w+u) n) &&
   meter b u a w y r m e δ &&
   entryFee d i b u a w y r m e δ && entryFee d l b u a w y r m e δ
 

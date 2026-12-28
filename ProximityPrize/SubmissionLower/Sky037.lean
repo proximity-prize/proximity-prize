@@ -1,8 +1,7 @@
 import ProximityPrize.SubmissionLower.Sky036
 set_option linter.all false
-
-set_option autoImplicit false
 set_option Elab.async false
+set_option autoImplicit false
 set_option maxHeartbeats 48000000
 set_option maxRecDepth 32000
 namespace Iris71.Certificate.Data

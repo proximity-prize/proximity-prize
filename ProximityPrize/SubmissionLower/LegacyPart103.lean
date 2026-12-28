@@ -3,13 +3,10 @@ import Mathlib.Algebra.Module.Submodule.Basic
 import Mathlib.Algebra.Polynomial.RingDivision
 import Mathlib.LinearAlgebra.Dimension.Constructions
 set_option linter.all false
-
 set_option Elab.async false
-
 section GroupLegacyPart100
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -40,7 +37,6 @@ end GroupLegacyPart100
 section GroupLegacyPart101
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -105,7 +101,6 @@ end GroupLegacyPart101
 section GroupLegacyPart102
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -134,7 +129,6 @@ end GroupLegacyPart102
 section GroupLegacyPart103
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 
-set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 

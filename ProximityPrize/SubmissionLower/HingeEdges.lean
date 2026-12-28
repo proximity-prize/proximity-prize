@@ -1,12 +1,11 @@
 -- PairReject
 import ProximityPrize.SubmissionLower.HingeBase
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 
 section PairReject
 set_option autoImplicit false
-set_option Elab.async false
 set_option maxHeartbeats 2100000
 set_option maxRecDepth 24000
 set_option backward.isDefEq.respectTransparency false
@@ -79,8 +78,8 @@ theorem Tiers.reject {o : Tiers} (hh : Full family J H b u I₀) (g : Concrete k
     (he : ∀ z∈I₀,eval (J z) (pderiv 3 H)≠0)
     (hφ : Banner.principal φ H) (hf : Fractions φ.toRingHom)
     (ρ : K→+*k₀) (hroof : h∈Banner.roof φ l a w (n+1)) (hn' : n≤w)
-    (hd : d≤979) (hm : e≤m)
-    (ht : ∀z∈I₀,∀ i' j' : ℕ,47292*j'+d*i'≤o.rowFee i j n → hazard u*j'≤m →
+    (hd : d≤969) (hm : e≤m)
+    (ht : ∀z∈I₀,∀ i' j' : ℕ,47282*j'+d*i'≤o.rowFee i j n → hazard u*j'≤m →
       h∈Sprig.touch φ (J z) (algebraMap E Φ (lifted E (ρ z))) i' (j'+1)) :
     h=0 := by
   by_contra h₀
@@ -95,7 +94,7 @@ theorem Tiers.reject {o : Tiers} (hh : Full family J H b u I₀) (g : Concrete k
   have h₂ : (d:ℚ)≤κ*μ := by rw [←ha];exact_mod_cast hd
   have h₃ : κ*(μ*τ)<o.rowFee i j n+1 := hb.trans_lt (by linarith)
   have h₄ : hazard u*(μ*τ)≤m := hc.trans (Nat.cast_le.mpr hm)
-  obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47292:ℕ)≤κ)
+  obtain ⟨h₅,h₆⟩ := Gauge.slant_index h₁ (by exact_mod_cast hκ : (47282:ℕ)≤κ)
     h₂ hμ.le h₃ h₄ hij
   exact ht z hz i' j' h₅ h₆
 
@@ -105,7 +104,6 @@ end PairReject
 
 section PairBound
 set_option autoImplicit false
-set_option Elab.async false
 set_option maxHeartbeats 2100000
 set_option maxRecDepth 24000
 set_option backward.isDefEq.respectTransparency false
@@ -192,7 +190,6 @@ end PairBound
 
 section PairJoint
 set_option autoImplicit false
-set_option Elab.async false
 set_option maxHeartbeats 2100000
 set_option maxRecDepth 24000
 set_option backward.isDefEq.respectTransparency false
@@ -289,7 +286,6 @@ end PairJoint
 
 section PairPlan
 set_option autoImplicit false
-set_option Elab.async false
 set_option maxHeartbeats 2100000
 set_option maxRecDepth 24000
 set_option backward.isDefEq.respectTransparency false
@@ -305,7 +301,7 @@ open Tests
 variable {h L δ : ℕ}
 
 theorem coupon {z : Block} (ht : a≤l) (hx : z.passes b u a w l 0 c i=true)
-    (hh : h≤979) (hl : i≤L) (hr : L≤z.top)
+    (hh : h≤969) (hl : i≤L) (hr : L≤z.top)
     (hd : (131071+h)*b≤L) :
     allowed (131071+h) L z.depth z.scale ∧
     Funding b u L h l a w z.depth z.scale z.charge c := by
@@ -315,7 +311,7 @@ theorem coupon {z : Block} (ht : a≤l) (hx : z.passes b u a w l 0 c i=true)
   change L≤j at hr
   have ha : allowed 131071 j m e := ⟨by decide,(Nat.le_add_right ..).trans hk⟩
   have hw : L+131071*(a-b)≤limitAt (131071+h) L m e := by
-    have hv := Nat.mul_le_mul_left e (show L+178363-(131071+h)≤j+178363-131071 by omega)
+    have hv := Nat.mul_le_mul_left e (show L+178353-(131071+h)≤j+178353-131071 by omega)
     unfold limitAt
     omega
   have hV := hm
@@ -341,7 +337,7 @@ structure Coupon where
   snd : Tiers
 
 def ready (b u : ℕ) : ℕ → List Coupon → Bool
-  | i,[] => decide ((b+u)*178363 ≤ i)
+  | i,[] => decide ((b+u)*178353 ≤ i)
   | i,z::zs => decide (z.a≤z.l) && z.block.passes b u z.a z.w z.l 0 z.c i &&
       ready b u z.block.top zs
 
@@ -354,7 +350,7 @@ def fitsOne (b u c v x y : ℕ) (z : Coupon) :=
 
 theorem available {zs : List Coupon} (hr : ready (b+c) (u+v) i zs=true)
     (hf : zs.all (fitsOne b u c v x y)=true) (hx : Allows b u c v n x) (hy : Allows c v b u p y)
-    (hh : h≤979) (hl : i≤L) (ht : L<(b+c+(u+v))*178363) (hd : (131071+h)*(b+c)≤L) :
+    (hh : h≤969) (hl : i≤L) (ht : L<(b+c+(u+v))*178353) (hd : (131071+h)*(b+c)≤L) :
     Twins b u n c v p L h := by
   induction zs generalizing i with
   | nil => rw [ready,decide_eq_true_eq] at hr;omega
@@ -370,7 +366,7 @@ theorem available {zs : List Coupon} (hr : ready (b+c) (u+v) i zs=true)
 
 def JointPlan (b u n c v p : ℕ) :=
   Below b u (229+b) (98+u) n ∧ Below c v (229+c) (98+v) p ∧
-    ∀ L h : ℕ,h≤979 → (131071+h)*(b+c)≤L → L<(b+c+(u+v))*178363 →
+    ∀ L h : ℕ,h≤969 → (131071+h)*(b+c)≤L → L<(b+c+(u+v))*178353 →
       Twins b u n c v p L h
 
 theorem planned {zs : List Coupon} (hr : ready (b+c) (u+v) (131071*(b+c)) zs=true)

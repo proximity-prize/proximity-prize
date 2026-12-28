@@ -1,8 +1,7 @@
 import ProximityPrize.SubmissionLower.Gate7101
 import ProximityPrize.SubmissionLower.LiftPrereq
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 namespace GoalPacket7101
 open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit

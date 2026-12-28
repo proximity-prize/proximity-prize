@@ -2,9 +2,8 @@
 -- Scalar list estimates adapted from the Koala 71.00, 71.01 and 71.08 proofs.
 import ProximityPrize.SubmissionLower.Arc017
 set_option linter.all false
-
-set_option autoImplicit false
 set_option Elab.async false
+set_option autoImplicit false
 set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1100000
@@ -23,7 +22,7 @@ structure ListFamily where
   g : Decoders
   labels : Finset K
   many : 1 < labels.card
-  mass : ∀ z ∈ labels, 178363 ≤ (marks r (g z)).card
+  mass : ∀ z ∈ labels, 178353 ≤ (marks r (g z)).card
   degree : ∀ {z}, z ∈ labels → (g z).natDegree ≤ 131075
   inj : Set.InjOn g (labels : Set K)
 
@@ -42,8 +41,8 @@ theorem mem_hits : i ∈ f.hits z ↔ eval (P1.node i) (f.g z) = f.r i := by
 theorem mem_misses : i ∈ f.misses z ↔ eval (P1.node i) (f.g z) ≠ f.r i := by
   rw [misses, mem_compl, mem_hits]
 
-theorem size_misses (hz : z ∈ f.labels) : (f.misses z).card ≤ 83781 := by
-  have hh : 178363 ≤ (f.hits z).card := f.mass z hz
+theorem size_misses (hz : z ∈ f.labels) : (f.misses z).card ≤ 83791 := by
+  have hh : 178353 ≤ (f.hits z).card := f.mass z hz
   rw [misses, card_compl, IRSProfile.card_index]
   omega
 
@@ -80,7 +79,7 @@ theorem miss_eval (z : K) (i : I) :
     eval (P1.node i) (f.missLoc z) = 0 ↔ i ∈ f.misses z :=
   locator_eval P1.node _ P1.node.injective i
 
-theorem miss_degree (hz : z ∈ f.labels) : (f.missLoc z).natDegree ≤ 83781 := by
+theorem miss_degree (hz : z ∈ f.labels) : (f.missLoc z).natDegree ≤ 83791 := by
   rw [missLoc, locator_degree]
   exact f.size_misses hz
 
@@ -109,7 +108,7 @@ namespace ListFamily
 variable (f : ListFamily) {z y : K}
 
 theorem fits (hz : z ∈ f.labels) :
-    Fit 131076 214857 (f.g z*f.missLoc z) (f.missLoc z) := by
+    Fit 131076 214867 (f.g z*f.missLoc z) (f.missLoc z) := by
   have h := f.miss_degree hz
   refine ⟨natDegree_mul_le.trans ?_, .inr (by omega)⟩
   have := f.degree hz
@@ -130,7 +129,7 @@ structure Basis extends Duo P1.node f.r univ 131076 where
   d : ℕ
   leftSize : a + d = 196610
   rightSize : b = 196610 + d
-  range : d ≤ 18247
+  range : d ≤ 18257
 
 theorem basis : Nonempty f.Basis := by
   obtain ⟨b,hle⟩ := Duo.ordered P1.node f.r univ 131076
@@ -170,8 +169,8 @@ variable {f : ListFamily} (b : f.Basis) {z : K}
 structure Locator (z : K) where
   L : Polynomial K
   M : Polynomial K
-  smallL : Small b.a 214857 L
-  smallM : Small b.b 214857 M
+  smallL : Small b.a 214867 L
+  smallM : Small b.b 214867 M
   numerator : f.g z * f.missLoc z = L*b.P + M*b.R
   denominator : f.missLoc z = L*b.Q + M*b.S
 
@@ -238,14 +237,14 @@ theorem splitR : b.R - f.g z * b.S = f.hitLoc z * (-l.L) := by
   rw [← mul_assoc,f.cover,← b.det]
   linear_combination b.R * l.denominator - b.S * l.numerator
 
-theorem heightM : l.M.natDegree + b.d ≤ 18247 := by
+theorem heightM : l.M.natDegree + b.d ≤ 18257 := by
   have := b.rightSize
   rcases l.smallM with h|h
   · rw [h,natDegree_zero,zero_add]
     exact b.range
   omega
 
-theorem heightL : l.L.natDegree ≤ 18247 + b.d := by
+theorem heightL : l.L.natDegree ≤ 18257 + b.d := by
   have := b.leftSize
   rcases l.smallL with h|h
   · rw [h,natDegree_zero]
@@ -313,7 +312,7 @@ theorem Sample.present (h : b.Sample ι u D V W n z j) (l : b.Locator z) :
   exact h
 
 theorem Locator.short (l : b.Locator z) (ι : K →+* E) (u : E) (hy : b.d ≤ y) :
-    Short (translate ι u l.M) (translate ι u (-l.L)) (y+b.d) (y-b.d) (y+18247) := by
+    Short (translate ι u l.M) (translate ι u (-l.L)) (y+b.d) (y-b.d) (y+18257) := by
   constructor
   · rw [translate_degree]
     have := l.heightM
@@ -323,7 +322,7 @@ theorem Locator.short (l : b.Locator z) (ι : K →+* E) (u : E) (hy : b.d ≤ y
   omega
 
 theorem Sample.square (h : b.Sample ι u D V W n z j) (hz : z ∈ f.labels)
-    {δ : ℕ} (hδ : 18247=δ) (hy : δ ≤ y) (hn : 2*y ≤ n) :
+    {δ : ℕ} (hδ : 18257=δ) (hy : δ ≤ y) (hn : 2*y ≤ n) :
     (Aster71.square V W (y+b.d) (y-b.d)).det ∈ thick j (y-δ) := by
   let l : b.Locator z := Classical.choice (b.exists_locator hz)
   have hb : b.d ≤ δ := b.range.trans_eq hδ
@@ -419,26 +418,26 @@ variable {E F σ : Type} [Field E] [Field F]
 namespace ListFamily.Basis
 
 def saving (b : f.Basis) (z : K) : ℕ :=
-  min (18247-b.d) (min 5000 ((f.hits z).card-178363))
+  min (18257-b.d) (min 5000 ((f.hits z).card-178353))
 
-def heightDiscount (b : f.Basis) (z : K) := 18247-b.saving z
+def heightDiscount (b : f.Basis) (z : K) := 18257-b.saving z
 
 theorem smallLocator (b : f.Basis) (hz : z ∈ f.labels) (ι : K →+* E) (u : E)
     (hy : b.d ≤ y) :
     ∃ l : b.Locator z, Short (translate ι u l.M) (translate ι u (-l.L))
       (y+b.d) (y-b.d) (y+b.heightDiscount z) := by
-  have hmass : 178363 ≤ (f.hits z).card := f.mass z hz
+  have hmass : 178353 ≤ (f.hits z).card := f.mass z hz
   have hmiss : (f.missLoc z).natDegree + (f.hits z).card = 262144 := by
     rw [ListFamily.missLoc, locator_degree, ListFamily.misses, card_compl, IRSProfile.card_index]
     have h : (f.hits z).card ≤ 262144 := by rw [← IRSProfile.card_index]; exact card_le_univ _
     omega
-  have hfit : Fit 131076 (214857-b.saving z) (f.g z*f.missLoc z) (f.missLoc z) := by
+  have hfit : Fit 131076 (214867-b.saving z) (f.g z*f.missLoc z) (f.missLoc z) := by
     have hd := f.degree hz
     unfold saving
     exact ⟨natDegree_mul_le.trans (by omega),.inr (by omega)⟩
   obtain ⟨L,M,hL,hM,hp,hq⟩ := b.solve P1.node.injective (f.fits_matches z) hfit
-  have hL' : Small b.a 214857 L := hL.imp_right (fun h => h.trans (Nat.sub_le ..))
-  have hM' : Small b.b 214857 M := hM.imp_right (fun h => h.trans (Nat.sub_le ..))
+  have hL' : Small b.a 214867 L := hL.imp_right (fun h => h.trans (Nat.sub_le ..))
+  have hM' : Small b.b 214867 M := hM.imp_right (fun h => h.trans (Nat.sub_le ..))
   let l : b.Locator z := ⟨L,M,hL',hM',hp,hq⟩
   refine ⟨l,?_,?_⟩
   · rw [translate_degree]
@@ -446,7 +445,7 @@ theorem smallLocator (b : f.Basis) (hz : z ∈ f.labels) (ι : K →+* E) (u : E
     have := b.rightSize
     have hr := b.range
     unfold Small at hM
-    have hs : b.saving z ≤ 18247-b.d := min_le_left ..
+    have hs : b.saving z ≤ 18257-b.d := min_le_left ..
     generalize b.saving z = k at hs hM ⊢
     rcases hM with e|e
     · rw [e,natDegree_zero];omega
@@ -455,7 +454,7 @@ theorem smallLocator (b : f.Basis) (hz : z ∈ f.labels) (ι : K →+* E) (u : E
     dsimp only [l,heightDiscount]
     have := b.leftSize
     unfold Small at hL
-    have hs : b.saving z ≤ 18247-b.d := min_le_left ..
+    have hs : b.saving z ≤ 18257-b.d := min_le_left ..
     generalize b.saving z = k at hs hL ⊢
     rcases hL with e|e
     · rw [e,natDegree_zero];omega
@@ -464,7 +463,7 @@ theorem smallLocator (b : f.Basis) (hz : z ∈ f.labels) (ι : K →+* E) (u : E
 theorem rectangular_witness
     (r : (b.shift ι u).Residual (g.shift ι u) ρ A B t)
     (hnz : ∀ i, nodeAt ι u i ≠ 0)
-    (hx : b.d ≤ x) (hxy : x < y) (hy : 18247 ≤ y) (hn : 2*y ≤ n)
+    (hx : b.d ≤ x) (hxy : x < y) (hy : 18257 ≤ y) (hn : 2*y ≤ n)
     (e : (Fin (x+y) ⊕ Fin (y-x)) ≃ Col (y+b.d) (y-b.d))
     (h : Common φ ρ e D V W A B) {i : I} (hi : i ∈ s) :
     ∃ P, φ P ≠ 0 ∧ Cost D V W n (x*x-b.d*b.d+2*x+(y-x)*(t+1)) P ∧

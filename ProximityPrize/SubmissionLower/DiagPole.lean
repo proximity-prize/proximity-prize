@@ -1,8 +1,7 @@
 import ProximityPrize.SubmissionLower.CropPole
 import ProximityPrize.SubmissionLower.DiagWeight
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 2600000
 set_option maxRecDepth 15000

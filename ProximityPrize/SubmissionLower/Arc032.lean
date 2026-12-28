@@ -1,11 +1,9 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.Arc031
 set_option linter.all false
-
 set_option Elab.async false
 section
 set_option autoImplicit false
-set_option Elab.async false
 set_option linter.unusedSectionVars false
 
 /- AsterFloorCount71 -/
@@ -314,7 +312,7 @@ theorem premI_ok (hh : 0 < h) (hk : 0 < k) (z n : ℕ) :
   simp only [Nat.cast_mul,Nat.cast_pow,Nat.cast_ofNat]
   exact div_le_div_of_nonneg_right (le_max_right ..) (by positivity)
 
-def budget := 961792032290436551237
+def budget := 958046336881653099561
 
 theorem budget_lt : (budget:ℚ) < longSum := by norm_num [budget,longSum]
 
@@ -669,7 +667,7 @@ theorem occupancy_unshifted {a w b u z : ℕ}
   rw [if_neg hp]
   simp only [Nat.mul_zero,Nat.zero_add,if_neg hq]
 
-private theorem cheapArc032 (l : ℕ) (hi : l*46307 < 16716185893380249392) : l*46313 < 16808749950497161816 := by
+private theorem cheapArc032 (l : ℕ) (hi : l*46307 < 16716185893380249392) : l*46313 < 16738904776322511996 := by
   have ha : l < 360986155297909 := by
     exact lt_of_not_ge (fun h => hi.not_ge ((show 16716185893380249392 ≤ 360986155297909*46307 by decide).trans (Nat.mul_le_mul_right _ h)))
   exact lt_of_le_of_lt (Nat.mul_le_mul_right _ (show l ≤ 360986155297908 from Nat.le_of_lt_succ ha)) (by decide)

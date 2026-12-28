@@ -2,9 +2,8 @@
 import ProximityPrize.SubmissionLower.Sky051
 import ProximityPrize.SubmissionLower.North055
 set_option linter.all false
-
-set_option autoImplicit false
 set_option Elab.async false
+set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
 /- IrisSlopeSmall -/

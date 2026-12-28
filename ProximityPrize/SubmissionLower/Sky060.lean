@@ -2,9 +2,8 @@
 import ProximityPrize.SubmissionLower.Sky058
 import ProximityPrize.SubmissionLower.JointSources
 set_option linter.all false
-
-set_option autoImplicit false
 set_option Elab.async false
+set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
 /- IrisAxis1080 -/
@@ -123,7 +122,6 @@ end
 end
 
 set_option autoImplicit false
-set_option Elab.async false
 /- AtlasFifthTotal71 -/
 section
 set_option maxHeartbeats 1250000

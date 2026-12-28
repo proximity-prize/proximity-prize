@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionLower.LegacyPart168
 import ProximityPrize.SubmissionLower.CropCover
 set_option linter.all false
-
 set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 3500000

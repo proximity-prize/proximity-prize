@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionLower.LegacyPart171
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 namespace Koala7014.IsolatedJet22J
 
@@ -29,4 +28,3 @@ theorem lam_scale {s : Cap4} (hs : s.2.1 ≤ s.1) {h : ℕ} (hl : 980 ≤ h) (hh
   exact_mod_cast lam_upper hs hl hh
 
 end Koala7014.IsolatedJet22J
-

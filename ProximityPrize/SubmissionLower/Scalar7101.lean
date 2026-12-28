@@ -1,11 +1,11 @@
+import ProximityPrize.SubmissionLower.ScalarPairRate
 -- Scalar list estimates adapted from the Koala 71.00, 71.01 and 71.08 proofs.
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import ProximityPrize.SubmissionLower.Upper7101
 import ProximityPrize.SubmissionLower.ScalarGrid
 set_option linter.all false
-
-set_option autoImplicit false
 set_option Elab.async false
+set_option autoImplicit false
 set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1500000
@@ -101,13 +101,13 @@ theorem OnLine.columns (h : OnLine p q i j l) (a w d : ℕ) :
   exact sum_le_sum fun x _ => h.cut (OnLine.fixed p q (d*x.degree))
 
 def allowed (d L m e : ℕ) :=
-  d≤178363 ∧ e*(L+178363-d)+L≤m*178363
+  d≤178353 ∧ e*(L+178353-d)+L≤m*178353
 
 theorem allowed.mono (h : allowed d L m e) (hi : i≤L) : allowed d i m e := by
   exact ⟨h.1,(Nat.add_le_add (Nat.mul_le_mul_left _ (Nat.sub_le_sub_right
     (Nat.add_le_add_right hi _) _)) hi).trans h.2⟩
 
-theorem allowed.fee (h : allowed d L m e) : e*(L+178363-d)≤m*178363 :=
+theorem allowed.fee (h : allowed d L m e) : e*(L+178353-d)≤m*178353 :=
   (Nat.le_add_right _ _).trans h.2
 
 theorem allowed.limit (h : allowed d L m e) : L≤Contact.limitAt d L m e := by
@@ -118,7 +118,7 @@ theorem allowed.limit (h : allowed d L m e) : L≤Contact.limitAt d L m e := by
 theorem OnLine.limits (h : OnLine p q i j l) (g : OnLine p q a b c)
     (hi : allowed a i m e) (hj : allowed b j m e) (hl : allowed c l m e) :
     OnLine p q (Contact.limitAt a i m e) (Contact.limitAt b j m e) (Contact.limitAt c l m e) := by
-  have he := (h.add (OnLine.fixed p q 178363)).sub g (hi.1.trans (Nat.le_add_left _ _))
+  have he := (h.add (OnLine.fixed p q 178353)).sub g (hi.1.trans (Nat.le_add_left _ _))
     (hj.1.trans (Nat.le_add_left _ _)) (hl.1.trans (Nat.le_add_left _ _))
   exact (OnLine.fixed p q _).sub (he.scale e) hi.fee hj.fee hl.fee
 
@@ -184,7 +184,7 @@ def Step.passes (d b u n i : ℕ) (x : Step) :=
   let e := x.step
   let j := x.high
   let δ := x.toll
-  decide (d≤178363 ∧ e*(j+178363-d)+j ≤ m*178363 ∧ Tests.Below b u (a+b) (w+u) n) &&
+  decide (d≤178353 ∧ e*(j+178353-d)+j ≤ m*178353 ∧ Tests.Below b u (a+b) (w+u) n) &&
     endTest d i b u a w m e δ && endTest d j b u a w m e δ && meterTest b u a w m e δ
 
 def usable (d b u n L : ℕ) :=
@@ -198,11 +198,11 @@ theorem Step.sound {x : Step} (h : x.passes d b u n i=true) (hi : i≤L) (hl : L
   exact ⟨_,_,_,_,_,meter_sound hm,interpolate (end_sound h₁) (end_sound h₂) ⟨hd,he⟩ hi hl,hb⟩
 
 def schedule (d b u n : ℕ) : ℕ → List Step → Bool
-  | i,[] => decide ((b+u)*178363 < i)
+  | i,[] => decide ((b+u)*178353 < i)
   | i,x::xs => x.passes d b u n i && schedule d b u n (x.high+1) xs
 
 theorem schedule_sound {xs : List Step} (h : schedule d b u n i xs=true)
-    (hi : i≤L) (hl : L≤(b+u)*178363) : usable d b u n L := by
+    (hi : i≤L) (hl : L≤(b+u)*178353) : usable d b u n L := by
   induction xs generalizing i with
   | nil =>
     rw [schedule,decide_eq_true_eq] at h
@@ -236,14 +236,15 @@ theorem terminal11 : Contact.GridCertificate 131071 11 4 14000000000000000 :=
     ⟨5525,3063,5506,139,1833699,33019187224620⟩,
     ⟨860,513,876,22,1989041,23581432530⟩,
     ⟨1326,833,1369,33,2144382,156865943823⟩,
-    ⟨772,516,825,18,2675445,23360912554⟩]) (by decide +kernel)
+    ⟨772,516,825,18,2675295,23360912554⟩]) (by decide +kernel)
 
 set_option maxHeartbeats 18000000 in
 set_option maxRecDepth 24000 in
 theorem terminal5 : Contact.GridCertificate 131071 5 5 14000000000000000 :=
   grid_sound (xs:=[
     ⟨12612,4537,10591,278,807625,291487751895443⟩,
-    ⟨7857,2913,6773,178,959896,49077582915551⟩,
+    ⟨7931,2912,6777,176,883761,49302625374620⟩,
+    ⟨7931,2912,6835,178,959896,50166398965174⟩,
     ⟨9149,3472,7927,203,1020571,96008397350343⟩,
     ⟨14245,5415,12371,304,1081245,577491301162811⟩,
     ⟨2739,1061,2397,59,1133586,831305033048⟩,
@@ -256,7 +257,8 @@ theorem terminal5 : Contact.GridCertificate 131071 5 5 14000000000000000 :=
     ⟨1407,600,1291,30,1507698,78856026602⟩,
     ⟨2042,876,1894,44,1575778,361817297398⟩,
     ⟨1328,595,1236,28,1643857,72002452190⟩,
-    ⟨2699,1398,2624,64,1783630,1721919488944⟩]) (by decide +kernel)
+    ⟨2703,1395,2626,64,1713694,1717876564966⟩,
+    ⟨2703,1395,2649,64,1783530,1755005351301⟩]) (by decide +kernel)
 end Scalar7109.Biv
 
 section
@@ -283,7 +285,7 @@ def entryFee (d L b u a w y r m e δ : ℕ) :=
   volumeTest b u a w y r d (Contact.limitAt d L m e) L δ
 
 def interval (b u d r n i l a w y m e δ : ℕ) :=
-  decide ((d≤178363 ∧ e*(l+178363-d)+l≤m*178363) ∧ d*a≤Contact.limitAt d l m e ∧ Tests.Below b u (a+b) (w+u) n) &&
+  decide ((d≤178353 ∧ e*(l+178353-d)+l≤m*178353) ∧ d*a≤Contact.limitAt d l m e ∧ Tests.Below b u (a+b) (w+u) n) &&
   meter b u a w y r m e δ &&
   entryFee d i b u a w y r m e δ && entryFee d l b u a w y r m e δ
 
@@ -309,50 +311,259 @@ theorem interval_sound (h : interval b u d r n i l a w y m e δ=true)
   exact hr.strict (hx.volume_eq (w:=w) (a+w-y) (ht (hi.trans hl)) (ht hl) hd) hp
     (volume_sound h₁) (volume_sound h₂)
 
+variable {zCap P G U f : ℕ}
+theorem OnLine.pairHi (h : OnLine p q i j l) (a w zCap P r d : ℕ) :
+    BelowLine p q (volume a w zCap P r d i) (volume a w zCap P r d j) (volume a w zCap P r d l) := by
+  simp only [volume,BelowLine,mul_sum,←sum_add_distrib]
+  exact sum_le_sum fun t _ => h.cut (OnLine.fixed p q (d*t.degree))
+
+theorem OnLine.pairEq (h : OnLine p q i j l) (zCap P r : ℕ)
+    (hi : d*a ≤ i) (hj : d*a ≤ j) (hl : d*a ≤ l) :
+    OnLine p q (volume a w zCap P r d i) (volume a w zCap P r d j) (volume a w zCap P r d l) := by
+  simp only [volume,OnLine,mul_sum,←sum_add_distrib]
+  refine sum_congr rfl fun t ht => ?_
+  have hd := Nat.mul_le_mul_left d (tile.mp ht).1
+  exact h.sub (OnLine.fixed p q _) (hd.trans hi) (hd.trans hj) (hd.trans hl)
+
+
+def pairTest (G r i l a w zCap P y m e δ f U : ℕ) :=
+  decide ((131071≤178353 ∧ e*(l+178353-131071)+l≤m*178353) ∧
+    131071*a≤Contact.limitAt 131071 l m e ∧ Tests.Below 10 4 (a+10) (w+4) 19900000000000000) &&
+  Four.ticket a w zCap P y G r m e U f l δ &&
+  Four.volumeTest a w zCap P y G r (Contact.limitAt 131071 i m e) i δ &&
+  Four.volumeTest a w zCap P y G r (Contact.limitAt 131071 l m e) l δ
+
+def canPair (G r j : ℕ) := ∃ a w zCap P y m e U f δ,
+    Four.ticket a w zCap P y G r m e U f j δ=true ∧
+    Four.advantage a w zCap P y G r (Contact.limitAt 131071 j m e) j δ ∧
+    Tests.Below 10 4 (a+10) (w+4) 19900000000000000
+
+theorem pair_sound (h : pairTest G r i l a w zCap P y m e δ f U=true)
+    (hi : i≤j) (hl : j≤l) : canPair G r j := by
+  simp only [pairTest,Bool.and_eq_true,decide_eq_true_eq] at h
+  obtain ⟨⟨⟨⟨h₃,hd,hb⟩,hm⟩,h₁⟩,h₂⟩ := h
+  change allowed 131071 l m e at h₃
+  refine ⟨a,w,zCap,P,y,m,e,U,f,δ,?_,?_,hb⟩
+  · rw [Four.ticket,Bool.and_eq_true,decide_eq_true_eq] at hm ⊢
+    refine ⟨hm.1,hm.2.trans (Nat.add_le_add_left (Nat.mul_le_mul_right f ?_) _)⟩
+    split <;> omega
+  obtain ⟨p,q,hp,hg⟩ := weights hi hl
+  have ha := h₃.mono (hi.trans hl)
+  have hj := h₃.mono hl
+  have hx := hg.limits (OnLine.fixed p q 131071) ha hj h₃
+  have he := hx.sub hg ha.limit hj.limit h₃.limit
+  have ht {k : ℕ} (hk : k≤l) : 131071*a≤Contact.limitAt 131071 k m e :=
+    hd.trans (Nat.sub_le_sub_left (Nat.mul_le_mul_left _ (Nat.sub_le_sub_right
+      (Nat.add_le_add_right hk _) _)) _)
+  have hr := (OnLine.fixed p q (262144*δ)).below.add
+    (he.pairHi (a-10) (w-4) (zCap-1) (P-r) (a+w-y-G) 131071)
+  exact hr.strict (hx.pairEq (w:=w) zCap P (a+w-y) (ht (hi.trans hl)) (ht hl) hd) hp
+    (Four.volume_sound h₁) (Four.volume_sound h₂)
+
+set_option maxHeartbeats 18000000 in
+theorem rows12p1n0 (hi : 1310710 ≤ j) (hl : j ≤ 1322709) : canPair 12 1 j := by
+  by_cases hh1313110 : j ≤ 1313109
+  · exact pair_sound (i:=1310710) (l:=1313109) (a:=30894) (w:=13665) (zCap:=3757) (P:=6364) (y:=5136) (m:=28989) (e:=824) (δ:=16502779462671908) (f:=0) (U:=16502779462671908) (by decide +kernel) (by omega) (by omega)
+  by_cases hh1315510 : j ≤ 1315509
+  · exact pair_sound (i:=1313110) (l:=1315509) (a:=33251) (w:=14767) (zCap:=4192) (P:=6889) (y:=5560) (m:=31229) (e:=889) (δ:=22407748221977888) (f:=0) (U:=22407748221977888) (by decide +kernel) (by omega) (by omega)
+  by_cases hh1317910 : j ≤ 1317909
+  · exact pair_sound (i:=1315510) (l:=1317909) (a:=29609) (w:=13163) (zCap:=3568) (P:=6154) (y:=4952) (m:=27822) (e:=792) (δ:=14084796671440508) (f:=0) (U:=14084796671440508) (by decide +kernel) (by omega) (by omega)
+  by_cases hh1320310 : j ≤ 1320309
+  · exact pair_sound (i:=1317910) (l:=1320309) (a:=33790) (w:=15017) (zCap:=4233) (P:=7017) (y:=5625) (m:=31764) (e:=904) (δ:=23969656813359455) (f:=0) (U:=23969656813359455) (by decide +kernel) (by omega) (by omega)
+  exact pair_sound (i:=1320310) (l:=1322709) (a:=34613) (w:=15404) (zCap:=4229) (P:=7196) (y:=5760) (m:=32558) (e:=927) (δ:=26438067516105013) (f:=0) (U:=26438067516105013) (by decide +kernel) (by omega) (by omega)
+
+set_option maxHeartbeats 18000000 in
+theorem rows12p1n5 (hi : 1322710 ≤ j) (hl : j ≤ 1334709) : canPair 12 1 j := by
+  by_cases hh1325110 : j ≤ 1325109
+  · exact pair_sound (i:=1322710) (l:=1325109) (a:=31910) (w:=14189) (zCap:=3873) (P:=6648) (y:=5279) (m:=30022) (e:=854) (δ:=19079620207663935) (f:=0) (U:=19079620207663935) (by decide +kernel) (by omega) (by omega)
+  by_cases hh1327510 : j ≤ 1327509
+  · exact pair_sound (i:=1325110) (l:=1327509) (a:=28675) (w:=12786) (zCap:=3478) (P:=5974) (y:=4759) (m:=27001) (e:=769) (δ:=12516985604410034) (f:=0) (U:=12516985604410034) (by decide +kernel) (by omega) (by omega)
+  by_cases hh1329910 : j ≤ 1329909
+  · exact pair_sound (i:=1327510) (l:=1329909) (a:=30049) (w:=13374) (zCap:=3619) (P:=6256) (y:=4945) (m:=28299) (e:=805) (δ:=15046692113413875) (f:=0) (U:=15046692113413875) (by decide +kernel) (by omega) (by omega)
+  by_cases hh1332310 : j ≤ 1332309
+  · exact pair_sound (i:=1329910) (l:=1332309) (a:=28900) (w:=12928) (zCap:=3716) (P:=6022) (y:=4799) (m:=27249) (e:=777) (δ:=13073692333028758) (f:=0) (U:=13073692333028758) (by decide +kernel) (by omega) (by omega)
+  exact pair_sound (i:=1332310) (l:=1334709) (a:=30651) (w:=13766) (zCap:=3904) (P:=6433) (y:=5121) (m:=28926) (e:=826) (δ:=16685235761638837) (f:=0) (U:=16685235761638837) (by decide +kernel) (by omega) (by omega)
+
+set_option maxHeartbeats 18000000 in
+theorem rows12p1n10 (hi : 1334710 ≤ j) (hl : j ≤ 1346709) : canPair 12 1 j := by
+  by_cases hh1337110 : j ≤ 1337109
+  · exact pair_sound (i:=1334710) (l:=1337109) (a:=27309) (w:=12205) (zCap:=3366) (P:=5697) (y:=4491) (m:=25767) (e:=734) (δ:=10396458147861181) (f:=0) (U:=10396458147861181) (by decide +kernel) (by omega) (by omega)
+  by_cases hh1339510 : j ≤ 1339509
+  · exact pair_sound (i:=1337110) (l:=1339509) (a:=31396) (w:=14121) (zCap:=4215) (P:=6576) (y:=5227) (m:=29659) (e:=847) (δ:=18502400097770064) (f:=0) (U:=18502400097770064) (by decide +kernel) (by omega) (by omega)
+  by_cases hh1341910 : j ≤ 1341909
+  · exact pair_sound (i:=1339510) (l:=1341909) (a:=29466) (w:=13108) (zCap:=3555) (P:=6121) (y:=4752) (m:=27808) (e:=790) (δ:=13965328242221185) (f:=0) (U:=13965328242221185) (by decide +kernel) (by omega) (by omega)
+  by_cases hh1344310 : j ≤ 1344309
+  · exact pair_sound (i:=1341910) (l:=1344309) (a:=27345) (w:=12338) (zCap:=3481) (P:=5798) (y:=4557) (m:=25862) (e:=739) (δ:=10714157167949550) (f:=0) (U:=10714157167949550) (by decide +kernel) (by omega) (by omega)
+  exact pair_sound (i:=1344310) (l:=1346709) (a:=34146) (w:=15244) (zCap:=4142) (P:=7107) (y:=5519) (m:=32269) (e:=918) (δ:=25415767310634047) (f:=0) (U:=25415767310634047) (by decide +kernel) (by omega) (by omega)
+
+set_option maxHeartbeats 18000000 in
+theorem rows12p1n15 (hi : 1346710 ≤ j) (hl : j ≤ 1358709) : canPair 12 1 j := by
+  by_cases hh1349110 : j ≤ 1349109
+  · exact pair_sound (i:=1346710) (l:=1349109) (a:=30344) (w:=13668) (zCap:=3853) (P:=6391) (y:=4998) (m:=28720) (e:=820) (δ:=16210763741764899) (f:=0) (U:=16210763741764899) (by decide +kernel) (by omega) (by omega)
+  by_cases hh1351510 : j ≤ 1351509
+  · exact pair_sound (i:=1349110) (l:=1351509) (a:=33463) (w:=15053) (zCap:=4388) (P:=7007) (y:=5474) (m:=31682) (e:=904) (δ:=23971116536120169) (f:=0) (U:=23971116536120169) (by decide +kernel) (by omega) (by omega)
+  by_cases hh1353910 : j ≤ 1353909
+  · exact pair_sound (i:=1351510) (l:=1353909) (a:=33883) (w:=15295) (zCap:=4293) (P:=7167) (y:=5571) (m:=32105) (e:=917) (δ:=25360835027336435) (f:=0) (U:=25360835027336435) (by decide +kernel) (by omega) (by omega)
+  by_cases hh1356310 : j ≤ 1356309
+  · exact pair_sound (i:=1353910) (l:=1356309) (a:=34693) (w:=15619) (zCap:=4265) (P:=7289) (y:=5646) (m:=32878) (e:=938) (δ:=27676648200196280) (f:=0) (U:=27676648200196280) (by decide +kernel) (by omega) (by omega)
+  exact pair_sound (i:=1356310) (l:=1358709) (a:=34738) (w:=15742) (zCap:=4515) (P:=7343) (y:=5726) (m:=32963) (e:=943) (δ:=28324512109662415) (f:=0) (U:=28324512109662415) (by decide +kernel) (by omega) (by omega)
+
+set_option maxHeartbeats 18000000 in
+theorem rows12p1n20 (hi : 1358710 ≤ j) (hl : j ≤ 1370709) : canPair 12 1 j := by
+  by_cases hh1361110 : j ≤ 1361109
+  · exact pair_sound (i:=1358710) (l:=1361109) (a:=31617) (w:=14297) (zCap:=4075) (P:=6694) (y:=5166) (m:=30003) (e:=857) (δ:=19371011197460569) (f:=0) (U:=19371011197460569) (by decide +kernel) (by omega) (by omega)
+  by_cases hh1363510 : j ≤ 1363509
+  · exact pair_sound (i:=1361110) (l:=1363509) (a:=34595) (w:=15554) (zCap:=4226) (P:=7264) (y:=5554) (m:=32820) (e:=935) (δ:=27359167683838389) (f:=0) (U:=27359167683838389) (by decide +kernel) (by omega) (by omega)
+  by_cases hh1365910 : j ≤ 1365909
+  · exact pair_sound (i:=1363510) (l:=1365909) (a:=35158) (w:=15885) (zCap:=4425) (P:=7436) (y:=5694) (m:=33389) (e:=953) (δ:=29576649819925582) (f:=0) (U:=29576649819925582) (by decide +kernel) (by omega) (by omega)
+  by_cases hh1368310 : j ≤ 1368309
+  · exact pair_sound (i:=1365910) (l:=1368309) (a:=35427) (w:=16009) (zCap:=4447) (P:=7462) (y:=5726) (m:=33663) (e:=961) (δ:=30509626845240957) (f:=0) (U:=30509626845240957) (by decide +kernel) (by omega) (by omega)
+  exact pair_sound (i:=1368310) (l:=1370709) (a:=34999) (w:=15831) (zCap:=4403) (P:=7386) (y:=5646) (m:=33274) (e:=950) (δ:=29154332413484905) (f:=0) (U:=29154332413484905) (by decide +kernel) (by omega) (by omega)
+
+set_option maxHeartbeats 18000000 in
+theorem rows12p1n25 (hi : 1370710 ≤ j) (hl : j ≤ 1382709) : canPair 12 1 j := by
+  by_cases hh1373110 : j ≤ 1373109
+  · exact pair_sound (i:=1370710) (l:=1373109) (a:=34438) (w:=15612) (zCap:=4354) (P:=7296) (y:=5567) (m:=32763) (e:=936) (δ:=27492541868065660) (f:=0) (U:=27492541868065660) (by decide +kernel) (by omega) (by omega)
+  by_cases hh1375510 : j ≤ 1375509
+  · exact pair_sound (i:=1373110) (l:=1375509) (a:=34440) (w:=15661) (zCap:=4383) (P:=7313) (y:=5590) (m:=32793) (e:=938) (δ:=27704773297380158) (f:=0) (U:=27704773297380158) (by decide +kernel) (by omega) (by omega)
+  by_cases hh1377910 : j ≤ 1377909
+  · exact pair_sound (i:=1375510) (l:=1377909) (a:=35577) (w:=16171) (zCap:=4515) (P:=7544) (y:=5749) (m:=33889) (e:=969) (δ:=31541967541026891) (f:=0) (U:=31541967541026891) (by decide +kernel) (by omega) (by omega)
+  by_cases hh1380310 : j ≤ 1380309
+  · exact pair_sound (i:=1377910) (l:=1380309) (a:=35660) (w:=16200) (zCap:=4514) (P:=7567) (y:=5737) (m:=33979) (e:=971) (δ:=31832485436294224) (f:=0) (U:=31832485436294224) (by decide +kernel) (by omega) (by omega)
+  exact pair_sound (i:=1380310) (l:=1382709) (a:=34553) (w:=15732) (zCap:=4390) (P:=7336) (y:=5571) (m:=32489) (e:=885) (δ:=28211316339510062) (f:=0) (U:=28211316339510062) (by decide +kernel) (by omega) (by omega)
+
+set_option maxHeartbeats 18000000 in
+theorem rows12p1n30 (hi : 1382710 ≤ j) (hl : j ≤ 1394709) : canPair 12 1 j := by
+  by_cases hh1385110 : j ≤ 1385109
+  · exact pair_sound (i:=1382710) (l:=1385109) (a:=35351) (w:=16072) (zCap:=4473) (P:=7491) (y:=5661) (m:=33248) (e:=905) (δ:=30837123787207718) (f:=0) (U:=30837123787207718) (by decide +kernel) (by omega) (by omega)
+  by_cases hh1387510 : j ≤ 1387509
+  · exact pair_sound (i:=1385110) (l:=1387509) (a:=35602) (w:=16210) (zCap:=4514) (P:=7585) (y:=5703) (m:=33501) (e:=912) (δ:=31863419610810650) (f:=0) (U:=31863419610810650) (by decide +kernel) (by omega) (by omega)
+  by_cases hh1389910 : j ≤ 1389909
+  · exact pair_sound (i:=1387510) (l:=1389909) (a:=35482) (w:=16192) (zCap:=4514) (P:=7512) (y:=5695) (m:=33417) (e:=911) (δ:=31582430974994332) (f:=0) (U:=31582430974994332) (by decide +kernel) (by omega) (by omega)
+  by_cases hh1392310 : j ≤ 1392309
+  · exact pair_sound (i:=1389910) (l:=1392309) (a:=35316) (w:=16130) (zCap:=4496) (P:=7511) (y:=5661) (m:=33275) (e:=907) (δ:=31092083625332403) (f:=0) (U:=31092083625332403) (by decide +kernel) (by omega) (by omega)
+  exact pair_sound (i:=1392310) (l:=1394709) (a:=31008) (w:=14172) (zCap:=4027) (P:=6577) (y:=4964) (m:=29232) (e:=797) (δ:=18538859586830735) (f:=0) (U:=18538859586830735) (by decide +kernel) (by omega) (by omega)
+
+set_option maxHeartbeats 18000000 in
+theorem rows12p1n35 (hi : 1394710 ≤ j) (hl : j ≤ 1405500) : canPair 12 1 j := by
+  by_cases hh1397110 : j ≤ 1397109
+  · exact pair_sound (i:=1394710) (l:=1397109) (a:=34576) (w:=15810) (zCap:=4549) (P:=7346) (y:=5522) (m:=32610) (e:=889) (δ:=28741034933064714) (f:=0) (U:=28741034933064714) (by decide +kernel) (by omega) (by omega)
+  by_cases hh1399510 : j ≤ 1399509
+  · exact pair_sound (i:=1397110) (l:=1399509) (a:=34989) (w:=16188) (zCap:=4889) (P:=7600) (y:=5726) (m:=33047) (e:=904) (δ:=31015969975591452) (f:=0) (U:=31015969975591452) (by decide +kernel) (by omega) (by omega)
+  by_cases hh1401910 : j ≤ 1401909
+  · exact pair_sound (i:=1399510) (l:=1401909) (a:=34973) (w:=16004) (zCap:=4456) (P:=7445) (y:=5560) (m:=33015) (e:=900) (δ:=30123898173216827) (f:=0) (U:=30123898173216827) (by decide +kernel) (by omega) (by omega)
+  by_cases hh1404310 : j ≤ 1404309
+  · exact pair_sound (i:=1401910) (l:=1404309) (a:=34294) (w:=15814) (zCap:=4809) (P:=7408) (y:=5534) (m:=32406) (e:=885) (δ:=28482091676798417) (f:=0) (U:=28482091676798417) (by decide +kernel) (by omega) (by omega)
+  exact pair_sound (i:=1404310) (l:=1405500) (a:=31909) (w:=14611) (zCap:=4066) (P:=6770) (y:=5056) (m:=30146) (e:=822) (δ:=20919675501637653) (f:=0) (U:=20919675501637653) (by decide +kernel) (by omega) (by omega)
+
+theorem rows12p1 (hi : 1310710 ≤ j) (hl : j ≤ 1405500) : canPair 12 1 j := by
+  by_cases hh1322709 : j ≤ 1322709
+  · exact rows12p1n0 (by omega) (by omega)
+  by_cases hh1334709 : j ≤ 1334709
+  · exact rows12p1n5 (by omega) (by omega)
+  by_cases hh1346709 : j ≤ 1346709
+  · exact rows12p1n10 (by omega) (by omega)
+  by_cases hh1358709 : j ≤ 1358709
+  · exact rows12p1n15 (by omega) (by omega)
+  by_cases hh1370709 : j ≤ 1370709
+  · exact rows12p1n20 (by omega) (by omega)
+  by_cases hh1382709 : j ≤ 1382709
+  · exact rows12p1n25 (by omega) (by omega)
+  by_cases hh1394709 : j ≤ 1394709
+  · exact rows12p1n30 (by omega) (by omega)
+  exact rows12p1n35 (by omega) (by omega)
+
+set_option maxHeartbeats 18000000 in
+theorem rows12p2n0 (hi : 1310710 ≤ j) (hl : j ≤ 1405500) : canPair 12 2 j := by
+  by_cases hh1322711 : j ≤ 1322710
+  · exact pair_sound (i:=1310710) (l:=1322710) (a:=33815) (w:=14987) (zCap:=4117) (P:=5995) (y:=5579) (m:=31641) (e:=884) (δ:=23725184003228982) (f:=0) (U:=23725184003228982) (by decide +kernel) (by omega) (by omega)
+  by_cases hh1347211 : j ≤ 1347210
+  · exact pair_sound (i:=1322711) (l:=1347210) (a:=21706) (w:=9619) (zCap:=2549) (P:=3848) (y:=3446) (m:=20393) (e:=568) (δ:=4052739458008310) (f:=0) (U:=4052739458008310) (by decide +kernel) (by omega) (by omega)
+  by_cases hh1368711 : j ≤ 1368710
+  · exact pair_sound (i:=1347211) (l:=1368710) (a:=32340) (w:=14591) (zCap:=4773) (P:=5837) (y:=5204) (m:=30563) (e:=856) (δ:=21117966360456271) (f:=0) (U:=21117966360456271) (by decide +kernel) (by omega) (by omega)
+  by_cases hh1385711 : j ≤ 1385710
+  · exact pair_sound (i:=1368711) (l:=1385710) (a:=34448) (w:=15647) (zCap:=4243) (P:=6259) (y:=5500) (m:=32692) (e:=918) (δ:=27511300712379876) (f:=0) (U:=27511300712379876) (by decide +kernel) (by omega) (by omega)
+  exact pair_sound (i:=1385711) (l:=1405500) (a:=34090) (w:=15561) (zCap:=4930) (P:=6225) (y:=5368) (m:=32091) (e:=864) (δ:=27070638877450472) (f:=0) (U:=27070638877450472) (by decide +kernel) (by omega) (by omega)
+
+theorem rows12p2 (hi : 1310710 ≤ j) (hl : j ≤ 1405500) : canPair 12 2 j := by
+  exact rows12p2n0 (by omega) (by omega)
+
+set_option maxHeartbeats 18000000 in
+theorem rows13p1n0 (hi : 1310710 ≤ j) (hl : j ≤ 1385710) : canPair 13 1 j := by
+  by_cases hh1322711 : j ≤ 1322710
+  · exact pair_sound (i:=1310710) (l:=1322710) (a:=35820) (w:=15943) (zCap:=4417) (P:=7439) (y:=7439) (m:=33230) (e:=899) (δ:=30323959161566059) (f:=125447573731469) (U:=30380940892778397) (by decide +kernel) (by omega) (by omega)
+  by_cases hh1347211 : j ≤ 1347210
+  · exact pair_sound (i:=1322711) (l:=1347210) (a:=33270) (w:=14912) (zCap:=4138) (P:=6954) (y:=6744) (m:=31018) (e:=840) (δ:=23116091392235507) (f:=96035027131520) (U:=23150737695873619) (by decide +kernel) (by omega) (by omega)
+  by_cases hh1368711 : j ≤ 1368710
+  · exact pair_sound (i:=1347211) (l:=1368710) (a:=30806) (w:=13930) (zCap:=3879) (P:=6501) (y:=5932) (m:=28856) (e:=783) (δ:=17458741911191063) (f:=73360189551973) (U:=17479191164773564) (by decide +kernel) (by omega) (by omega)
+  by_cases hh1377211 : j ≤ 1377210
+  · exact pair_sound (i:=1368711) (l:=1377210) (a:=33343) (w:=15108) (zCap:=4204) (P:=6993) (y:=6104) (m:=31293) (e:=850) (δ:=24119949072419259) (f:=102045900040232) (U:=24145085676359451) (by decide +kernel) (by omega) (by omega)
+  exact pair_sound (i:=1377211) (l:=1385710) (a:=35544) (w:=16157) (zCap:=4498) (P:=7514) (y:=6398) (m:=33417) (e:=908) (δ:=31479930488274306) (f:=133391798215691) (U:=31508463196638214) (by decide +kernel) (by omega) (by omega)
+
+set_option maxHeartbeats 18000000 in
+theorem rows13p1n5 (hi : 1385711 ≤ j) (hl : j ≤ 1405500) : canPair 13 1 j := by
+  exact pair_sound (i:=1385711) (l:=1405500) (a:=28801) (w:=13156) (zCap:=3680) (P:=6117) (y:=5085) (m:=27186) (e:=739) (δ:=13820725820853678) (f:=58505704029075) (U:=13828823517002691) (by decide +kernel) (by omega) (by omega)
+
+theorem rows13p1 (hi : 1310710 ≤ j) (hl : j ≤ 1405500) : canPair 13 1 j := by
+  by_cases hh1385710 : j ≤ 1385710
+  · exact rows13p1n0 (by omega) (by omega)
+  exact rows13p1n5 (by omega) (by omega)
+
+set_option maxHeartbeats 18000000 in
+theorem rows13p2n0 (hi : 1310710 ≤ j) (hl : j ≤ 1385710) : canPair 13 2 j := by
+  by_cases hh1322711 : j ≤ 1322710
+  · exact pair_sound (i:=1310710) (l:=1322710) (a:=35219) (w:=15612) (zCap:=4955) (P:=6245) (y:=6126) (m:=32935) (e:=917) (δ:=28156752661470934) (f:=0) (U:=28156752661470934) (by decide +kernel) (by omega) (by omega)
+  by_cases hh1347211 : j ≤ 1347210
+  · exact pair_sound (i:=1322711) (l:=1347210) (a:=28084) (w:=12511) (zCap:=3405) (P:=5005) (y:=4935) (m:=26386) (e:=735) (δ:=11510805091285822) (f:=0) (U:=11510805091285822) (by decide +kernel) (by omega) (by omega)
+  by_cases hh1368711 : j ≤ 1368710
+  · exact pair_sound (i:=1347211) (l:=1368710) (a:=31972) (w:=14162) (zCap:=3760) (P:=5665) (y:=5410) (m:=30134) (e:=836) (δ:=19226802721829536) (f:=0) (U:=19226802721829536) (by decide +kernel) (by omega) (by omega)
+  by_cases hh1377211 : j ≤ 1377210
+  · exact pair_sound (i:=1368711) (l:=1377210) (a:=31997) (w:=14160) (zCap:=3757) (P:=5665) (y:=5645) (m:=30184) (e:=835) (δ:=19309822861374949) (f:=0) (U:=19309822861374949) (by decide +kernel) (by omega) (by omega)
+  exact pair_sound (i:=1377211) (l:=1385710) (a:=33675) (w:=15197) (zCap:=4147) (P:=6079) (y:=6003) (m:=31899) (e:=890) (δ:=24807901441241230) (f:=0) (U:=24807901441241230) (by decide +kernel) (by omega) (by omega)
+
+set_option maxHeartbeats 18000000 in
+theorem rows13p2n5 (hi : 1385711 ≤ j) (hl : j ≤ 1405500) : canPair 13 2 j := by
+  exact pair_sound (i:=1385711) (l:=1405500) (a:=35010) (w:=15757) (zCap:=4821) (P:=6303) (y:=6049) (m:=32930) (e:=884) (δ:=29230488500556537) (f:=0) (U:=29230488500556537) (by decide +kernel) (by omega) (by omega)
+
+theorem rows13p2 (hi : 1310710 ≤ j) (hl : j ≤ 1405500) : canPair 13 2 j := by
+  by_cases hh1385710 : j ≤ 1385710
+  · exact rows13p2n0 (by omega) (by omega)
+  exact rows13p2n5 (by omega) (by omega)
+
+theorem pairs (hs : G=12 ∨ G=13) (hr : r=1 ∨ r=2)
+    (hi : 1310710 ≤ j) (hl : j ≤ 1405500) : canPair G r j := by
+  rcases hs with rfl|rfl <;> rcases hr with rfl|rfl
+  · exact rows12p1 hi hl
+  · exact rows12p2 hi hl
+  · exact rows13p1 hi hl
+  · exact rows13p2 hi hl
+
 set_option maxHeartbeats 28000000 in
 set_option maxRecDepth 24000 in
 set_option maxHeartbeats 65000000 in
-theorem slopes (hr : 10 ≤ r) (hr' : r ≤ 14) (hi : 1310710 ≤ j) (hl : j ≤ 1405500) :
+theorem slopes (hr : 10 ≤ r) (hr' : r ≤ 14) (hn : ¬ (r=12 ∨ r=13)) (hi : 1310710 ≤ j) (hl : j ≤ 1405500) :
     canCut 10 4 131071 r 19900000000000000 j := by
   interval_cases r
   · by_cases ht1322710 : j ≤ 1322710
-    · exact interval_sound (i:=1310710) (l:=1322710) (a:=33184) (w:=14778) (y:=4687) (m:=31535) (e:=890) (δ:=23180590197443567) (by decide +kernel) (by omega) (by omega)
+    · exact interval_sound (i:=1310710) (l:=1322710) (a:=33184) (w:=14778) (y:=4638) (m:=31386) (e:=888) (δ:=22940117860873681) (by decide +kernel) (by omega) (by omega)
     by_cases ht1347210 : j ≤ 1347210
-    · exact interval_sound (i:=1322711) (l:=1347210) (a:=33184) (w:=14778) (y:=4687) (m:=31535) (e:=890) (δ:=23180590197443567) (by decide +kernel) (by omega) (by omega)
+    · exact interval_sound (i:=1322711) (l:=1347210) (a:=33184) (w:=14778) (y:=4589) (m:=31435) (e:=888) (δ:=23029876313501545) (by decide +kernel) (by omega) (by omega)
     by_cases ht1368710 : j ≤ 1368710
     · exact interval_sound (i:=1347211) (l:=1368710) (a:=33184) (w:=14778) (y:=4687) (m:=31535) (e:=890) (δ:=23180590197443567) (by decide +kernel) (by omega) (by omega)
     by_cases ht1385710 : j ≤ 1385710
-    · exact interval_sound (i:=1368711) (l:=1385710) (a:=35424) (w:=16208) (y:=5337) (m:=33793) (e:=966) (δ:=31824322530618029) (by decide +kernel) (by omega) (by omega)
-    exact interval_sound (i:=1385711) (l:=1405500) (a:=33723) (w:=15682) (y:=5236) (m:=31893) (e:=873) (δ:=27222629393939807) (by decide +kernel) (by omega) (by omega)
+    · exact interval_sound (i:=1368711) (l:=1385710) (a:=35424) (w:=16208) (y:=5337) (m:=33795) (e:=966) (δ:=31828993638216471) (by decide +kernel) (by omega) (by omega)
+    exact interval_sound (i:=1385711) (l:=1405500) (a:=33723) (w:=15682) (y:=5236) (m:=31895) (e:=873) (δ:=27226805768477275) (by decide +kernel) (by omega) (by omega)
   · by_cases ht1322710 : j ≤ 1322710
     · exact interval_sound (i:=1310710) (l:=1322710) (a:=32071) (w:=14486) (y:=5070) (m:=30205) (e:=863) (δ:=20325354386886069) (by decide +kernel) (by omega) (by omega)
     by_cases ht1347210 : j ≤ 1347210
-    · exact interval_sound (i:=1322711) (l:=1347210) (a:=34507) (w:=15382) (y:=4973) (m:=32788) (e:=925) (δ:=27164775808394270) (by decide +kernel) (by omega) (by omega)
+    · exact interval_sound (i:=1322711) (l:=1347210) (a:=34507) (w:=15382) (y:=4924) (m:=32590) (e:=923) (δ:=26794129094409537) (by decide +kernel) (by omega) (by omega)
     by_cases ht1368710 : j ≤ 1368710
-    · exact interval_sound (i:=1347211) (l:=1368710) (a:=34507) (w:=15382) (y:=4973) (m:=32788) (e:=925) (δ:=27164775808394270) (by decide +kernel) (by omega) (by omega)
+    · exact interval_sound (i:=1347211) (l:=1368710) (a:=34507) (w:=15382) (y:=4924) (m:=32688) (e:=923) (δ:=26993564692717753) (by decide +kernel) (by omega) (by omega)
     by_cases ht1385710 : j ≤ 1385710
-    · exact interval_sound (i:=1368711) (l:=1385710) (a:=35211) (w:=15834) (y:=5201) (m:=33500) (e:=949) (δ:=29989602869784478) (by decide +kernel) (by omega) (by omega)
-    exact interval_sound (i:=1385711) (l:=1405500) (a:=34756) (w:=16013) (y:=5380) (m:=32823) (e:=894) (δ:=30143751922137563) (by decide +kernel) (by omega) (by omega)
-  · by_cases ht1322710 : j ≤ 1322710
-    · exact interval_sound (i:=1310710) (l:=1322710) (a:=35951) (w:=16127) (y:=5946) (m:=33905) (e:=963) (δ:=31837994425835054) (by decide +kernel) (by omega) (by omega)
-    by_cases ht1347210 : j ≤ 1347210
-    · exact interval_sound (i:=1322711) (l:=1347210) (a:=28946) (w:=12909) (y:=4664) (m:=27315) (e:=773) (δ:=13263260837722015) (by decide +kernel) (by omega) (by omega)
-    by_cases ht1368710 : j ≤ 1368710
-    · exact interval_sound (i:=1347211) (l:=1368710) (a:=35918) (w:=16020) (y:=5456) (m:=34122) (e:=962) (δ:=31931333306085633) (by decide +kernel) (by omega) (by omega)
-    by_cases ht1385710 : j ≤ 1385710
-    · exact interval_sound (i:=1368711) (l:=1385710) (a:=35903) (w:=16164) (y:=5613) (m:=34153) (e:=967) (δ:=32502021680614329) (by decide +kernel) (by omega) (by omega)
-    exact interval_sound (i:=1385711) (l:=1405500) (a:=35099) (w:=16153) (y:=5634) (m:=33132) (e:=901) (δ:=31288811424759600) (by decide +kernel) (by omega) (by omega)
-  · by_cases ht1322710 : j ≤ 1322710
-    · exact interval_sound (i:=1310710) (l:=1322710) (a:=29319) (w:=13099) (y:=5682) (m:=27546) (e:=780) (δ:=13888331065782890) (by decide +kernel) (by omega) (by omega)
-    by_cases ht1347210 : j ≤ 1347210
-    · exact interval_sound (i:=1322711) (l:=1347210) (a:=36145) (w:=15993) (y:=6740) (m:=34052) (e:=958) (δ:=31729939755241621) (by decide +kernel) (by omega) (by omega)
-    by_cases ht1368710 : j ≤ 1368710
-    · exact interval_sound (i:=1347211) (l:=1368710) (a:=32741) (w:=14527) (y:=5737) (m:=30975) (e:=871) (δ:=21669292131999399) (by decide +kernel) (by omega) (by omega)
-    by_cases ht1377210 : j ≤ 1377210
-    · exact interval_sound (i:=1368711) (l:=1377210) (a:=34829) (w:=15832) (y:=6677) (m:=33102) (e:=940) (δ:=29257177964434523) (by decide +kernel) (by omega) (by omega)
-    by_cases ht1385710 : j ≤ 1385710
-    · exact interval_sound (i:=1377211) (l:=1385710) (a:=34261) (w:=15554) (y:=6286) (m:=32609) (e:=925) (δ:=27419779041079486) (by decide +kernel) (by omega) (by omega)
-    exact interval_sound (i:=1385711) (l:=1405500) (a:=35603) (w:=16142) (y:=6250) (m:=33535) (e:=905) (δ:=32123648760196911) (by decide +kernel) (by omega) (by omega)
+    · exact interval_sound (i:=1368711) (l:=1385710) (a:=35211) (w:=15834) (y:=5201) (m:=33502) (e:=949) (δ:=29994040115449316) (by decide +kernel) (by omega) (by omega)
+    exact interval_sound (i:=1385711) (l:=1405500) (a:=34756) (w:=16013) (y:=5380) (m:=32825) (e:=894) (δ:=30148298512573696) (by decide +kernel) (by omega) (by omega)
+  · omega
+  · omega
   · by_cases ht1322710 : j ≤ 1322710
     · exact interval_sound (i:=1310710) (l:=1322710) (a:=35675) (w:=16131) (y:=7904) (m:=33799) (e:=944) (δ:=31963355504701873) (by decide +kernel) (by omega) (by omega)
     by_cases ht1347210 : j ≤ 1347210
@@ -360,16 +571,17 @@ theorem slopes (hr : 10 ≤ r) (hr' : r ≤ 14) (hi : 1310710 ≤ j) (hl : j ≤
     by_cases ht1368710 : j ≤ 1368710
     · exact interval_sound (i:=1347211) (l:=1368710) (a:=35675) (w:=16131) (y:=7904) (m:=33799) (e:=944) (δ:=31963355504701873) (by decide +kernel) (by omega) (by omega)
     by_cases ht1385710 : j ≤ 1385710
-    · exact interval_sound (i:=1368711) (l:=1385710) (a:=35678) (w:=16130) (y:=7904) (m:=33803) (e:=944) (δ:=31968663952917698) (by decide +kernel) (by omega) (by omega)
-    exact interval_sound (i:=1385711) (l:=1405500) (a:=35457) (w:=16194) (y:=7934) (m:=33387) (e:=900) (δ:=32076382211117010) (by decide +kernel) (by omega) (by omega)
+    · exact interval_sound (i:=1368711) (l:=1385710) (a:=35678) (w:=16130) (y:=7904) (m:=33805) (e:=944) (δ:=31973340872468174) (by decide +kernel) (by omega) (by omega)
+    exact interval_sound (i:=1385711) (l:=1405500) (a:=35457) (w:=16194) (y:=7934) (m:=33389) (e:=900) (δ:=32081137785800101) (by decide +kernel) (by omega) (by omega)
 
 
 set_option maxHeartbeats 18000000 in
-theorem remainder (hi : 1405501 ≤ j) (hl : j ≤ 2497082) :
+theorem remainder (hi : 1405501 ≤ j) (hl : j ≤ 2496942) :
     usable 131071 10 4 19900000000000000 j :=
   schedule_sound (xs:=[
     ⟨16235,7264,15274,410,1408991,1353810769770795⟩,
-    ⟨15671,6988,14808,396,1441617,1179277684788465⟩,
+    ⟨15626,6972,14744,395,1425304,1162834731460009⟩,
+    ⟨15626,6972,14781,395,1441617,1170020734717451⟩,
     ⟨7125,3365,6814,186,1474242,57437407571471⟩,
     ⟨11101,5402,10761,296,1530138,367912359508530⟩,
     ⟨5522,2634,5386,146,1586034,22049790366910⟩,
@@ -379,7 +591,7 @@ theorem remainder (hi : 1405501 ≤ j) (hl : j ≤ 2497082) :
     ⟨1522,931,1565,40,1988219,245203596768⟩,
     ⟨2935,1964,3107,77,2206486,4412035620977⟩,
     ⟨736,485,776,18,2424753,17478698588⟩,
-    ⟨15800,8149,15380,269,2497082,2315570123595080⟩]) (by decide +kernel) hi hl
+    ⟨15800,8149,15380,269,2496942,2315570123595080⟩]) (by decide +kernel) hi hl
 
 end Scalar7109.Biv
 end
@@ -439,9 +651,44 @@ theorem slope_cost (h : Rich fam jets R H n) (g : Source ρ fam R E)
   exact regular_vanish (grid_inj ρ) ((Polynomial.natDegree_map_le ..).trans (hd z hz))
     hs hc hμ he h₁ h₂ hh
 
+theorem pair_reject (h : Rich fam jets R H 19900000000000000) (g : Source ρ fam R E)
+    (hd : Fits fam 131071) (hb : H.totalDegree=10) (hu : Raw.index H=4)
+    (hs : topSlope H=12 ∨ topSlope H=13) (hi : 1310710≤altitude 131071 H)
+    (hl : altitude 131071 H≤1405500) : False := by
+  have hd' : pderiv 3 H ≠ 0 := by
+    intro hzero
+    apply h.full.derivative
+    rw [pderiv_map,hzero,map_zero]
+  have ht : Aster71.Clipped.endWeight H = 1 := by
+    have he := Four.cap_four hu
+    have hh : Aster71.Clipped.endWeight H ≠ 0 := by
+      rw [Aster71.Clipped.endWeight_eq]
+      exact fun hh => hd' (pderiv_eq_zero_of_degreeOf_eq_zero hh)
+    omega
+  obtain ⟨a,w,zCap,P,y,m,e,U,f,δ,hm,hg,hc⟩ := Biv.pairs hs (Four.topPair_cases hu ht) hi hl
+  refine hc.sound.not_ge (le_of_lt ?_)
+  change (19900000000000000:ℚ) < Layers.slice 10 4 (a+10) (w+4)
+  rw [←hu,←hb]
+  choose μ hμ using fun i => precision_exists h.toAtom.native (grid ρ i) (word ρ fam i)
+  have ha : Aster71.Raw.Atom R H := ⟨h.prime,h.divides,h.positive⟩
+  have hprec : ∀ i,Aster71.Contact.Precision (grid ρ i) (word ρ fam i) H (μ i) :=
+    fun i => ⟨(hμ i).divides,(hμ i).next⟩
+  obtain ⟨F,hF,hn,he⟩ := Four.separate ha (grid_inj ρ) hprec IRSProfile.card_index hb hu ht rfl rfl hm hg
+  change F ∈ physical k a w w 131071 (limitAt 131071 (altitude 131071 H) m e) at hF
+  obtain ⟨table⟩ := g.table
+  have hf : F ≠ 0 := fun h => hn (h ▸ dvd_zero H)
+  obtain ⟨x,hx⟩ := support_nonempty.mpr hf
+  have hp := (Nat.zero_le _).trans_lt (phys_mem.mp hF _ hx).2
+  obtain ⟨hb,hh⟩ := (physical_iff hp).mp hF
+  apply regular_section h table.toSetup hb hn
+  intro z hz h₁ h₂
+  obtain ⟨s,hc,hs⟩ := chosen ρ fam hz
+  exact regular_vanish (grid_inj ρ) ((Polynomial.natDegree_map_le ..).trans (hd z hz))
+    hs hc hμ he h₁ h₂ hh
+
 theorem slope_reject (g : Source ρ fam R E) (h : Rich fam jets R H 19900000000000000)
     (hb : H.totalDegree=10) (hu : Raw.index H=4) (hd : Fits fam 131071) : False := by
-  by_cases he : (H.totalDegree+Raw.index H)*178363 ≤ altitude 131071 H
+  by_cases he : (H.totalDegree+Raw.index H)*178353 ≤ altitude 131071 H
   · have h₁ := (tall_cost h g he (le_refl 131071) hd).le
     rw [hb,hu] at h₁
     exact (Tests.Below.sound (b:=10) (u:=4) (a:=92+10) (w:=38+4)
@@ -450,7 +697,9 @@ theorem slope_reject (g : Source ρ fam R E) (h : Rich fam jets R H 199000000000
   by_cases hsmall : altitude 131071 H ≤ 1405500
   · have hs := slope_range H
     change H.totalDegree ≤ topSlope H ∧ topSlope H ≤ H.totalDegree + Raw.index H at hs
-    have hx := Biv.slopes (r:=topSlope H) (by omega) (by omega) (by omega) hsmall
+    by_cases hn : topSlope H=12 ∨ topSlope H=13
+    · exact pair_reject h g hd hb hu hn (by omega) hsmall
+    have hx := Biv.slopes (r:=topSlope H) (by omega) (by omega) hn (by omega) hsmall
     have hx : Biv.canCut H.totalDegree (Raw.index H) 131071 (topSlope H)
         19900000000000000 (altitude 131071 H) := by rw [hb,hu];exact hx
     obtain ⟨a,w,y,m,e,δ,hm,hg,hc⟩ := hx
@@ -575,7 +824,7 @@ theorem scalar_list : CJ0.ScalarList A mereScalarCap := by
     · simp [hz]
     exact Nat.le_of_lt_succ ((natDegree_lt_iff_degree_lt hz).mpr (hs' _ (hg _ hx)).1 :
       (g x).natDegree < 131072)
-  have hm : ∀ x ∈ t, 178363 ≤ (marks w (g x)).card :=
+  have hm : ∀ x ∈ t, 178353 ≤ (marks w (g x)).card :=
     fun x hx => (hs' _ (hg x hx)).2
   let fam : Aster71.Family := ⟨w,g,t,by rw [ht]; decide,hm,
     fun {x} hx => (hd x hx).trans (by decide),hn⟩

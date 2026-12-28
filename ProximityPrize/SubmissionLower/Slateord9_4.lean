@@ -1,12 +1,11 @@
 -- TwinMeter
 import ProximityPrize.SubmissionLower.Arc037
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 
 section TwinMeter
 set_option autoImplicit false
-set_option Elab.async false
 set_option maxHeartbeats 2100000
 set_option maxRecDepth 24000
 set_option backward.isDefEq.respectTransparency false
@@ -100,7 +99,7 @@ structure TwinMeter (b u a w m e A U M r p q δ : ℕ) : Prop where
 def TwinGain (d L b u a w m e A U M r p q δ : ℕ) :=
   let n := limitAt d L m e
   262144*δ + p*columns (a-b) (w-u) (w-u) d (n-L)
-    < p*columns a w w d n + q*columns A U U d (M*178363-r*L)
+    < p*columns a w w d n + q*columns A U U d (M*178353-r*L)
 
 theorem TwinMeter.cover {μ : ι → ℕ}
     (h : TwinMeter H.totalDegree (Raw.index H) a w m e A U M r p q δ)
@@ -109,7 +108,7 @@ theorem TwinMeter.cover {μ : ι → ℕ}
     (hg : TwinGain d (altitude d H) H.totalDegree (Raw.index H) a w m e A U M r p q δ) :
     (∃ F ∈ physical k a w w d (limitAt d (altitude d H) m e),
       ¬ H ∣ F ∧ congruent pin msg (fun i => m-e*μ i) H F) ∨
-    (∃ F ∈ physical k A U U d (M*178363-r*altitude d H),F ≠ 0 ∧
+    (∃ F ∈ physical k A U U d (M*178353-r*altitude d H),F ≠ 0 ∧
       ∀ i,lineX (pin i)^(M-r*μ i) ∣ tube (pin i) (msg i) F) := by
   let n := limitAt d (altitude d H) m e
   let rankCost (i : ι) := leftRank H a w d n (m-e*μ i) (pin i) (msg i)
@@ -126,7 +125,7 @@ theorem TwinMeter.cover {μ : ι → ℕ}
     have hx := (Nat.add_le_add_right (Nat.mul_le_mul_left p hr) (q*rightCost i)).trans hl
     rw [mul_add,add_right_comm] at hx
     exact Nat.le_of_add_le_add_right hx
-  by_cases he : (∑ i,rightCost i) < columns A U U d (M*178363-r*altitude d H)
+  by_cases he : (∑ i,rightCost i) < columns A U U d (M*178353-r*altitude d H)
   · exact Or.inr (split_right (r₀:=fun i => M-r*μ i) he)
   left
   apply split_pick (r₀:=fun i => m-e*μ i)
@@ -141,7 +140,6 @@ end TwinMeter
 
 section TwinSeed
 set_option autoImplicit false
-set_option Elab.async false
 set_option maxHeartbeats 2100000
 set_option maxRecDepth 24000
 set_option backward.isDefEq.respectTransparency false
@@ -181,18 +179,18 @@ variable {A U M L : ℕ}
 def TwinUsable (L b u n A U : ℕ) :=
   ∃ a w m e M r p q δ, 0<r ∧
     TwinMeter b u a w m e A U M r p q δ ∧
-    TwinGain 132050 L b u a w m e A U M r p q δ ∧
+    TwinGain 132040 L b u a w m e A U M r p q δ ∧
     Below b u (a+b) (w+u) n ∧ M≤170
 
 structure TwinPlan (b u n A U : ℕ) : Prop where
   reduced : A+b≤229 ∧ U+u≤98
   tall : Below b u (229+b) (98+u) n
-  care : ∀ L,132050*b≤L → L≤(b+u)*178363 → TwinUsable L b u n A U
+  care : ∀ L,132040*b≤L → L≤(b+u)*178353 → TwinUsable L b u n A U
 
 theorem TwinPlan.seed (src : Source ρ fam R E) (h : Rich fam jets R H n)
-    (fit : Fits fam 132050) (s : TwinPlan H.totalDegree (Raw.index H) n A U) :
+    (fit : Fits fam 132040) (s : TwinPlan H.totalDegree (Raw.index H) n A U) :
     ∃ F : Form k, Seed fam jets (H*F) ∧ F.totalDegree ≤ A ∧ Raw.index F ≤ U := by
-  by_cases ht : (H.totalDegree+Raw.index H)*178363 ≤ altitude 132050 H
+  by_cases ht : (H.totalDegree+Raw.index H)*178353 ≤ altitude 132040 H
   · exact False.elim (s.tall.sound.not_ge (tall_cost h src ht le_rfl fit).le)
   obtain ⟨a,w,m,e,M,r,p,q,δ,hr,hm,hg,hb,hM⟩ :=
     s.care _ (altitude_degree _ h.prime.ne_zero) (le_of_not_ge ht)
@@ -215,19 +213,19 @@ theorem TwinPlan.seed (src : Source ρ fam R E) (h : Rich fam jets R H n)
   obtain ⟨ha,hh⟩ := (physical_iff hp).mp hF
   obtain ⟨ht,hu⟩ := full_box.mp ha
   have hH := h.prime.ne_zero
-  have hx (j : ℕ) : altitude 132050 (H^j*F) = j*altitude 132050 H + altitude 132050 F := by
+  have hx (j : ℕ) : altitude 132040 (H^j*F) = j*altitude 132040 H + altitude 132040 F := by
     induction j with
     | zero => simp
     | succ j ih =>
       rw [pow_succ',mul_assoc,altitude_mul hH (mul_ne_zero (pow_ne_zero _ hH) h0),
         ih, Nat.succ_mul]
       omega
-  have hf : altitude 132050 (H^r*F) < M*178363 := by
+  have hf : altitude 132040 (H^r*F) < M*178353 := by
     rw [hx]
     omega
-  have hk : altitude 132050 (H*F) < M*178363 := by
+  have hk : altitude 132040 (H*F) < M*178353 := by
     rw [altitude_mul hH h0]
-    have := Nat.mul_le_mul_right (altitude 132050 H) (show 1≤r from hr)
+    have := Nat.mul_le_mul_right (altitude 132040 H) (show 1≤r from hr)
     omega
   have had : accepts (grid ρ) (word ρ fam) M (H^r*F) := by
     intro i
@@ -264,4 +262,3 @@ theorem return_factor {S : Form k} (hr : Seed fam jets R) (g : Setup fam jets)
 end Aster71.Contact
 end
 end TwinSeed
-

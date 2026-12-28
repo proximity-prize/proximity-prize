@@ -1,7 +1,6 @@
 -- Local contact construction adapted from LegacyPart165, for unions of nested supports.
 import ProximityPrize.SubmissionLower.LegacyPart165
 set_option linter.all false
-
 set_option Elab.async false
 set_option autoImplicit false
 set_option maxHeartbeats 3000000

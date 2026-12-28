@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionLower.FourthCompare
 import ProximityPrize.SubmissionLower.FourthStable
 set_option linter.all false
-
 set_option Elab.async false
 -- SweepCap
 set_option maxHeartbeats 900000
@@ -45,7 +44,7 @@ theorem Trace.fast_cap [CharP E 2130706433]
     (he : Speeds B₀ l s v₀) (hι : ι = (lifted E).comp κ₀) (hd' : NaturalDeriv k d)
     (hchar : ∀ i : ℕ,i+1 < 2130706433 → (i+1:E) ≠ 0)
     (hr : r.Valid b.d) (hn : 2*r.x+1000000 ≤ n) (hn' : n ≤ 2130706433)
-    (hmax : r.surface ≤ 74950) (hl : l ≤ 49584) (h3 : 3 ∣ l) (ha : l*v₀ ≤ B₀.a)
+    (hmax : r.surface ≤ 74968) (hl : l ≤ 49584) (h3 : 3 ∣ l) (ha : l*v₀ ≤ B₀.a)
     (hs : v₀ ≤ s) (hv : 25 ≤ v₀) (hs' : s ≤ 456)
     (hp : G.IsPrime) (hd : dim G = 2) (hgd : affineDegree G ≤ 1800000)
     (h₀ : M.value = 0)
@@ -156,7 +155,7 @@ theorem Trace.fast_trim [CharP E 2130706433]
     (he : Speeds B₀ l s v₀) (hι : ι = (lifted E).comp κ₀) (hd' : NaturalDeriv k d)
     (hchar : ∀ i : ℕ,i+1 < 2130706433 → (i+1:E) ≠ 0)
     (hr : r.Valid b.d) (hn : 2*r.x+1000000 ≤ n) (hn' : n ≤ 2130706433)
-    (hmax : r.surface ≤ 74950) (hl : l ≤ 49584) (h3 : 3 ∣ l) (ha : l*v₀ ≤ B₀.a)
+    (hmax : r.surface ≤ 74968) (hl : l ≤ 49584) (h3 : 3 ∣ l) (ha : l*v₀ ≤ B₀.a)
     (hs : v₀ ≤ s) (hv : 153 ≤ v₀) (hsm : 364 ≤ s) (hs' : s ≤ 456)
     (hh : Heavy B₀ G T j₀ s v₀ l ((r.c+1:ℚ)/l) 49000)
     (hU : Prime U) (hU' : U ∈ G) (hi : 3 ∈ U.vars)
@@ -233,4 +232,3 @@ theorem Trace.fast_trim [CharP E 2130706433]
 
 end Aster71
 end
-

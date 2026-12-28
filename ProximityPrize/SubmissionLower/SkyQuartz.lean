@@ -2,9 +2,8 @@ import ProximityPrize.SubmissionLower.Sky009
 import ProximityPrize.SubmissionLower.LegacyPart174
 import ProximityPrize.SubmissionLower.Paired7101
 set_option linter.all false
-
-set_option autoImplicit false
 set_option Elab.async false
+set_option autoImplicit false
 set_option linter.unusedSectionVars false
 /- QuartzBase -/
 section

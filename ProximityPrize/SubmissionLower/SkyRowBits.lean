@@ -1,7 +1,6 @@
 import ProximityPrize.SubmissionLower.JointAlign
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 set_option linter.unusedSectionVars false
 set_option maxHeartbeats 1200000

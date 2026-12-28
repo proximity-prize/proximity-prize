@@ -3,10 +3,8 @@ import ProximityPrize.SubmissionLower.BevelInterpolation
 import ProximityPrize.SubmissionLower.CroppedPages
 import ProximityPrize.SubmissionLower.HingeCrest
 import ProximityPrize.SubmissionLower.HingeStack
-set_option Elab.async false
 set_option linter.all false
-
-
+set_option Elab.async false
 set_option linter.unusedSectionVars false
 section
 set_option maxHeartbeats 1200000
@@ -30,7 +28,7 @@ variable {L₀ L₁ t₀ δ Y₀ Y₁ X₀ : ℕ}
 
 def modelTest (a w z p : ℕ) : Bool :=
   if w≤z then decide (w≤a ∧ w≤2*p+1)
-  else fitsTest a w z && decide (w≤2*p+1 ∨ (2*p≤w ∧ 2*z+2≤p ∧ w≤2*p+z))
+  else fitsTest a w z && decide (w≤2*p+1 ∨ (2*p≤w ∧ (3*z≤w ∧ z+2≤p ∧ 2*w≤5*p+4) ∧ w≤2*p+z))
 
 theorem modelTest_sound (hh : modelTest a w z p=true) : Model a w z p := by
   unfold modelTest at hh
@@ -45,7 +43,7 @@ theorem modelTest_sound (hh : modelTest a w z p=true) : Model a w z p := by
 
 def hotTest (a w z p m : ℕ) :=
   if w≤z then decide (w≤a ∧ w≤2*p+1) && hot a w m
-  else decide (m≤a+2*w ∧ (w≤2*p+1 ∨ (2*p≤w ∧ 2*z+2≤p ∧ w≤2*p+z))) &&
+  else decide (m≤a+2*w ∧ (w≤2*p+1 ∨ (2*p≤w ∧ (3*z≤w ∧ z+2≤p ∧ 2*w≤5*p+4) ∧ w≤2*p+z))) &&
     hotC a w z
 
 theorem hotTest_sound (hh : hotTest a w z p m=true) :

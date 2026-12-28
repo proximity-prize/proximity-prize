@@ -2,9 +2,8 @@
 import ProximityPrize.SubmissionLower.Slateord5_15
 import ProximityPrize.SubmissionLower.MixedTotal
 import ProximityPrize.SubmissionLower.BevelMeter
-set_option Elab.async false
 set_option linter.all false
-
+set_option Elab.async false
 set_option autoImplicit false
 
 section SixLinearRows
@@ -61,7 +60,7 @@ theorem line_bound (he : 0<e) (hq : q≤u) (ht : t≤w)
 
 
 def linearPage (b u a w l e z i x : ℕ) (xs : List Node) :=
-  decide (floorCash u≤cash b u ∧ b*a<2130706433 ∧ a≤l ∧ l<4000000 ∧
+  decide (floorCash u≤cash b u ∧ b*a<2130706433 ∧ a≤l ∧ l<18000000 ∧
     0<e ∧ w≤a ∧ w-u≤a-b ∧ LinearPermit b u a w z) && lineChain b u z w l e i x xs
 
 theorem linearPage_basic (h : linearPage b u a w l e z i x xs=true) :
