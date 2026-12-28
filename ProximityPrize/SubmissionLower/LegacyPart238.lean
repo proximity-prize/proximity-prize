@@ -2,8 +2,8 @@
 import ProximityPrize.SubmissionLower.LegacyPart236
 import ProximityPrize.SubmissionLower.LegacyPart237
 set_option linter.all false
-
 set_option Elab.async false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -19,6 +19,34 @@ open MonicChart (ChartField)
 open NormalizedFiber RetainedSurfaceClass LineEuler Polynomial Algebra
 open RetainedRestrictionTorus MarkedEvaluation
 open scoped Lower6960.CollisionMarked Lower6960.RetainedSurfaceClass Polynomial TensorProduct
+
+private abbrev tc_L_f : Field L := inferInstance
+private abbrev tc_L_cr : CommRing L := inferInstance
+private abbrev tc_L_sr : Semiring L := inferInstance
+private abbrev tc_CF_f : Field ChartField := inferInstance
+private abbrev tc_CF_cr : CommRing ChartField := inferInstance
+private abbrev tc_CF_sr : Semiring ChartField := inferInstance
+private abbrev tc_PL_cr : CommRing (Polynomial L) := inferInstance
+private abbrev tc_PL_r : Ring (Polynomial L) := inferInstance
+private abbrev tc_PL_sr : Semiring (Polynomial L) := inferInstance
+private abbrev tc_LL_cr : CommRing (LineEuler.Laurent L) := inferInstance
+private abbrev tc_LL_r : Ring (LineEuler.Laurent L) := inferInstance
+private abbrev tc_LL_sr : Semiring (LineEuler.Laurent L) := inferInstance
+private abbrev tc_Ax_cr (E : Type) [Field E] [Algebra ChartField E] (j : Bool) (z : L) : CommRing (Axis E j z) := inferInstance
+private abbrev tc_Ax_r (E : Type) [Field E] [Algebra ChartField E] (j : Bool) (z : L) : Ring (Axis E j z) := inferInstance
+private abbrev tc_Ax_sr (E : Type) [Field E] [Algebra ChartField E] (j : Bool) (z : L) : Semiring (Axis E j z) := inferInstance
+private abbrev tc_Ax_acg (E : Type) [Field E] [Algebra ChartField E] (j : Bool) (z : L) : AddCommGroup (Axis E j z) := inferInstance
+private abbrev tc_Ax_acm (E : Type) [Field E] [Algebra ChartField E] (j : Bool) (z : L) : AddCommMonoid (Axis E j z) := inferInstance
+private abbrev tc_Ax_algL (E : Type) [Field E] [Algebra ChartField E] (j : Bool) (z : L) : Algebra L (Axis E j z) := inferInstance
+private abbrev tc_Ax_modL (E : Type) [Field E] [Algebra ChartField E] (j : Bool) (z : L) : Module L (Axis E j z) := inferInstance
+private abbrev tc_Tor_cr (E : Type) [Field E] [Algebra ChartField E] : CommRing (Tor E) := inferInstance
+private abbrev tc_Tor_r (E : Type) [Field E] [Algebra ChartField E] : Ring (Tor E) := inferInstance
+private abbrev tc_Tor_sr (E : Type) [Field E] [Algebra ChartField E] : Semiring (Tor E) := inferInstance
+private abbrev tc_Tor_acg (E : Type) [Field E] [Algebra ChartField E] : AddCommGroup (Tor E) := inferInstance
+private abbrev tc_Tor_acm (E : Type) [Field E] [Algebra ChartField E] : AddCommMonoid (Tor E) := inferInstance
+private abbrev tc_Tor_algL (E : Type) [Field E] [Algebra ChartField E] : Algebra L (Tor E) := inferInstance
+private abbrev tc_Tor_modL (E : Type) [Field E] [Algebra ChartField E] : Module L (Tor E) := inferInstance
+attribute [local instance 1500] tc_L_f tc_L_cr tc_L_sr tc_CF_f tc_CF_cr tc_CF_sr tc_PL_cr tc_PL_r tc_PL_sr tc_LL_cr tc_LL_r tc_LL_sr tc_Ax_cr tc_Ax_r tc_Ax_sr tc_Ax_acg tc_Ax_acm tc_Ax_algL tc_Ax_modL tc_Tor_cr tc_Tor_r tc_Tor_sr tc_Tor_acg tc_Tor_acm tc_Tor_algL tc_Tor_modL
 variable {E : Type} [Field E] [Algebra ChartField E]
 local instance multiplesAxisRing (z:L) : CommRing (Axis E true z) :=
   @Ideal.Quotient.commRing (Tor E) inferInstance (axisIdeal E true z)
@@ -113,6 +141,7 @@ open MonicChart (ChartField)
 open NormalizedFiber RetainedSurfaceClass LineEuler Polynomial Algebra Module
 open RetainedRestrictionTorus
 open scoped Lower6960.CollisionMarked Lower6960.RetainedSurfaceClass Polynomial TensorProduct
+attribute [local instance 1500] tc_L_f tc_L_cr tc_L_sr tc_CF_f tc_CF_cr tc_CF_sr tc_PL_cr tc_PL_r tc_PL_sr tc_LL_cr tc_LL_r tc_LL_sr tc_Ax_cr tc_Ax_r tc_Ax_sr tc_Ax_acg tc_Ax_acm tc_Ax_algL tc_Ax_modL tc_Tor_cr tc_Tor_r tc_Tor_sr tc_Tor_acg tc_Tor_acm tc_Tor_algL tc_Tor_modL
 variable {E : Type} [Field E] [Algebra ChartField E]
 local instance wordAxisRing (z:L) : CommRing (Axis E true z) :=
   @Ideal.Quotient.commRing (Tor E) inferInstance (axisIdeal E true z)
@@ -423,6 +452,7 @@ open CollisionMarked NormalizedFiber RetainedRestrictionTorus RetainedSurfaceCla
 open RetainedTwistedRestriction Polynomial Finset Algebra Module Submodule
 open scoped Polynomial BigOperators Lower6960.MarkedEvaluation Lower6960.RetainedSurfaceClass
 open Lower6960.RetainedSurfaceClass (finite_along)
+attribute [local instance 1500] tc_L_f tc_L_cr tc_L_sr tc_CF_f tc_CF_cr tc_CF_sr tc_PL_cr tc_PL_r tc_PL_sr tc_LL_cr tc_LL_r tc_LL_sr tc_Ax_cr tc_Ax_r tc_Ax_sr tc_Ax_acg tc_Ax_acm tc_Ax_algL tc_Ax_modL tc_Tor_cr tc_Tor_r tc_Tor_sr tc_Tor_acg tc_Tor_acm tc_Tor_algL tc_Tor_modL
 variable {E:Type} [Field E] [Algebra ChartField E] [FiniteDimensional ChartField E] [Algebra.IsSeparable ChartField E]
 local notation "aE" => algebraMap ChartField E
 theorem actual_good_count (p:ℕ) [CharP L p] [CharP Scalar p] [DecidableEq L]

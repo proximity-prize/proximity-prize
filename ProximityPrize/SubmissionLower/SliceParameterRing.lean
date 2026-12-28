@@ -28,8 +28,50 @@ import Mathlib.RingTheory.Spectrum.Prime.Homeomorph
 import Mathlib.Topology.Algebra.MvPolynomial
 import ArkLib.ToMathlib.LinearAlgebra.FiniteDimensional
 set_option linter.all false
-
 set_option Elab.async false
+
+namespace FastLocInstances
+noncomputable section
+instance (priority := 2000) fastLocCommSemiring {R : Type*} [CommRing R] (M : Submonoid R) :
+    CommSemiring (Localization M) := (inferInstance : CommRing (Localization M)).toCommSemiring
+instance (priority := 2000) fastLocRing {R : Type*} [CommRing R] (M : Submonoid R) :
+    Ring (Localization M) := (inferInstance : CommRing (Localization M)).toRing
+instance (priority := 2000) fastLocSemiring {R : Type*} [CommRing R] (M : Submonoid R) :
+    Semiring (Localization M) := (inferInstance : CommRing (Localization M)).toCommSemiring.toSemiring
+instance (priority := 2000) fastLocAddCommGroup {R : Type*} [CommRing R] (M : Submonoid R) :
+    AddCommGroup (Localization M) := (inferInstance : CommRing (Localization M)).toAddCommGroup
+instance (priority := 2000) fastLocAddGroup {R : Type*} [CommRing R] (M : Submonoid R) :
+    AddGroup (Localization M) := (inferInstance : CommRing (Localization M)).toAddCommGroup.toAddGroup
+instance (priority := 2000) fastLocAddCommMonoid {R : Type*} [CommRing R] (M : Submonoid R) :
+    AddCommMonoid (Localization M) := (inferInstance : CommRing (Localization M)).toAddCommGroup.toAddCommMonoid
+instance (priority := 2000) fastLocAdd {R : Type*} [CommRing R] (M : Submonoid R) :
+    Add (Localization M) := (inferInstance : CommRing (Localization M)).toAdd
+instance (priority := 2000) fastLocMul {R : Type*} [CommRing R] (M : Submonoid R) :
+    Mul (Localization M) := (inferInstance : CommRing (Localization M)).toMul
+instance (priority := 2000) fastLocSub {R : Type*} [CommRing R] (M : Submonoid R) :
+    Sub (Localization M) := (inferInstance : CommRing (Localization M)).toSub
+instance (priority := 2000) fastLocNeg {R : Type*} [CommRing R] (M : Submonoid R) :
+    Neg (Localization M) := (inferInstance : CommRing (Localization M)).toNeg
+instance (priority := 2100) fastFracCommRing (R : Type*) [CommRing R] :
+    CommRing (FractionRing R) := inferInstance
+instance (priority := 2100) fastFracCommSemiring (R : Type*) [CommRing R] :
+    CommSemiring (FractionRing R) := (inferInstance : CommRing (FractionRing R)).toCommSemiring
+instance (priority := 2100) fastFracRing (R : Type*) [CommRing R] :
+    Ring (FractionRing R) := (inferInstance : CommRing (FractionRing R)).toRing
+instance (priority := 2100) fastFracSemiring (R : Type*) [CommRing R] :
+    Semiring (FractionRing R) := (inferInstance : CommRing (FractionRing R)).toCommSemiring.toSemiring
+instance (priority := 2100) fastFracAddCommGroup (R : Type*) [CommRing R] :
+    AddCommGroup (FractionRing R) := (inferInstance : CommRing (FractionRing R)).toAddCommGroup
+instance (priority := 2100) fastFracAddGroup (R : Type*) [CommRing R] :
+    AddGroup (FractionRing R) := (inferInstance : CommRing (FractionRing R)).toAddCommGroup.toAddGroup
+instance (priority := 2100) fastFracAddCommMonoid (R : Type*) [CommRing R] :
+    AddCommMonoid (FractionRing R) := (inferInstance : CommRing (FractionRing R)).toAddCommGroup.toAddCommMonoid
+instance (priority := 2100) fastFracAdd (R : Type*) [CommRing R] :
+    Add (FractionRing R) := (inferInstance : CommRing (FractionRing R)).toAdd
+instance (priority := 2100) fastFracMul (R : Type*) [CommRing R] :
+    Mul (FractionRing R) := (inferInstance : CommRing (FractionRing R)).toMul
+end
+end FastLocInstances
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 

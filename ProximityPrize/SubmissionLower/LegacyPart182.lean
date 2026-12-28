@@ -222,7 +222,6 @@ import Mathlib.Tactic.Ring
 import Mathlib.Topology.Algebra.MvPolynomial
 import Mathlib.Algebra.Squarefree.Basic
 set_option linter.all false
-
 set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000

@@ -1,11 +1,14 @@
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.LegacyPart104
 import ProximityPrize.SubmissionLower.LegacyPart135
-import ProximityPrize.SubmissionLower.LegacyPart136
+import ProximityPrize.SubmissionLower.SliceBox
+import ProximityPrize.SubmissionLower.ChartFields
+import ProximityPrize.SubmissionLower.SeedValuation
+import ProximityPrize.SubmissionLower.ChartSection
 import ProximityPrize.SubmissionLower.LegacyPart144
 set_option linter.all false
-
 set_option Elab.async false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -1059,13 +1062,19 @@ private theorem chartEquation_degree (A : CoefficientChart R n) :
   rw [← Polynomial.natDegree_map (p := chartEquation A) (seedMap A), chartEquation_map,
     Polynomial.natDegree_C_mul ((A.scale.isUnit.map (insertConstant C₀)).ne_zero),
     rootEquation_degree]
+private def rootOf (R : PrimitiveRoot C₀ J g) : ConstantSeedX C₀ →+* RootField R :=
+  AdjoinRoot.of (rootEquation R)
+private theorem rootOf_degree (R : PrimitiveRoot C₀ J g) : fieldDegree (rootOf R) = g := by
+  unfold rootOf
+  rw [← AdjoinRoot.algebraMap_eq, degree_algebraMap]
+  exact finrank_quotient_span_eq_natDegree.trans (rootEquation_degree R)
 private def rootConstants (A : CoefficientChart R n) :
     SpareField (ImageSeeds A) →+* RootField R :=
-  (AdjoinRoot.of (rootEquation R)).comp (seedMap A)
+  (rootOf R).comp (seedMap A)
 private theorem rootConstants_base (A : CoefficientChart R n) :
     (rootConstants A).comp (mapSpare (imageBase A)) = rootBase R := by
   let : Algebra L (ConstantSeedField C₀) := (constToSeed C₀).toAlgebra
-  change (AdjoinRoot.of (rootEquation R)).comp
+  change (rootOf R).comp
     ((mapSpare (seedImage A).val.toRingHom).comp (mapSpare (imageBase A))) = _
   rw [mapSpare_comp]
   rfl
@@ -1086,10 +1095,10 @@ private theorem rootConstants_mem (A : CoefficientChart R n) (x : SpareField (Im
     change (IntermediateField.adjoin L (Set.range A.coordinate)).toSubfield ≤ _
     rw [IntermediateField.adjoin_toSubfield, Subfield.closure_le]
     rintro _ (⟨a, rfl⟩ | ⟨i, rfl⟩)
-    · change AdjoinRoot.of (rootEquation R) (spareConstant (ConstantSeedField C₀) (constToSeed C₀ a)) ∈ B
+    · change rootOf R (spareConstant (ConstantSeedField C₀) (constToSeed C₀ a)) ∈ B
       have ha := B.algebraMap_mem (spareConstant L a)
       change rootBase R (spareConstant L a) ∈ B at ha
-      change AdjoinRoot.of (rootEquation R) (mapSpare (constToSeed C₀) (spareConstant L a)) ∈ B at ha
+      change rootOf R (mapSpare (constToSeed C₀) (spareConstant L a)) ∈ B at ha
       simpa only [mapSpare_constant] using ha
     · exact IntermediateField.subset_adjoin FX _
         (Set.mem_union_left _ ⟨i, rfl⟩)
@@ -1099,7 +1108,7 @@ private theorem rootConstants_mem (A : CoefficientChart R n) (x : SpareField (Im
     apply polynomial_image_mem B.toSubfield j
     · intro a
       change rootConstants A (spareConstant (ImageSeeds A) a) ∈ B
-      change AdjoinRoot.of (rootEquation R)
+      change rootOf R
         (mapSpare (seedImage A).val.toRingHom (spareConstant (ImageSeeds A) a)) ∈ B
       rw [mapSpare_constant]
       exact hcoef a.property
@@ -1148,7 +1157,7 @@ private theorem coefficient_root_degree (A : CoefficientChart R n) :
     · let x := spareConstant (ImageSeeds A) (chartCoordinate A i)
       refine ⟨AdjoinRoot.of q x, ?_⟩
       rw [hconst]
-      change AdjoinRoot.of (rootEquation R) (mapSpare (seedImage A).val.toRingHom x) = _
+      change rootOf R (mapSpare (seedImage A).val.toRingHom x) = _
       rw [show x = spareConstant (ImageSeeds A) (chartCoordinate A i) from rfl, mapSpare_constant]
       rfl
     · rcases Set.mem_singleton_iff.mp hx with rfl
@@ -1171,11 +1180,9 @@ theorem proof : K1_14_2_4_1_3_3.c3 := by
   let : Algebra L (ConstantSeedField C₀) := (constToSeed C₀).toAlgebra
   have hseed : fieldDegree (seedMap A) = seedDegree A :=
     (degree_mapSpare (seedImage A).val.toRingHom).trans degree_algebraMap
-  have hroot : fieldDegree (AdjoinRoot.of (rootEquation R)) = g := by
-    rw [← AdjoinRoot.algebraMap_eq, degree_algebraMap]
-    exact finrank_quotient_span_eq_natDegree.trans (rootEquation_degree R)
+  have hroot : fieldDegree (rootOf R) = g := rootOf_degree R
   obtain ⟨j, hj, hd⟩ := coefficient_root_degree A
-  have hbig := degree_comp (seedMap A) (AdjoinRoot.of (rootEquation R))
+  have hbig := degree_comp (seedMap A) (rootOf R)
   have hsmall := degree_comp j (coefficientRootInclusion A)
   rw [hroot, hseed] at hbig
   rw [hd, hj] at hsmall
@@ -1314,14 +1321,18 @@ private theorem genericEquation_map :
     RingHom.ext (coeffXToSeedX_apply A), ← Polynomial.map_map,
     equation_map, Polynomial.map_mul, Polynomial.map_C]
   rfl
+private def rootMk1 (R : PrimitiveRoot C₀ J g) : Polynomial (ConstantSeedX C₀) →+* RootField R :=
+  AdjoinRoot.mk (rootEquation R)
+private def rootOf1 (R : PrimitiveRoot C₀ J g) : ConstantSeedX C₀ →+* RootField R :=
+  (rootMk1 R).comp Polynomial.C
 private theorem rawRoot_inclusion :
     (coefficientRootInclusion A).comp (rawRoot A) =
-      (AdjoinRoot.mk (rootEquation R)).comp
+      (rootMk1 R).comp
         (Polynomial.mapRingHom ((insertX C₀).comp (Polynomial.mapRingHom (coeffToSeed A)))) := by
   apply Polynomial.ringHom_ext
   · have h : (coefficientRootInclusion A).comp
         (Polynomial.eval₂RingHom (coeffToRoot A) (coefficientBase A abscissa)) =
-      (AdjoinRoot.of (rootEquation R)).comp
+      (rootOf1 R).comp
         ((insertX C₀).comp (Polynomial.mapRingHom (coeffToSeed A))) := by
       apply Polynomial.ringHom_ext
       · intro a
@@ -1330,10 +1341,10 @@ private theorem rawRoot_inclusion :
         exact RingHom.congr_fun (coeffToRoot_inclusion A) a
       · simp only [RingHom.comp_apply, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_X,
           Polynomial.coe_mapRingHom, Polynomial.map_X]
-        exact congrArg (AdjoinRoot.of (rootEquation R)) (extend_abscissa (C₀ := C₀))
+        exact congrArg (rootOf1 R) (extend_abscissa (C₀ := C₀))
     intro a
     simpa only [rawRoot, RingHom.comp_apply, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_C,
-      Polynomial.coe_mapRingHom, Polynomial.map_C, AdjoinRoot.of] using RingHom.congr_fun h a
+      Polynomial.coe_mapRingHom, Polynomial.map_C, rootOf1] using RingHom.congr_fun h a
   · simp only [rawRoot, RingHom.comp_apply, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_X,
       Polynomial.coe_mapRingHom, Polynomial.map_X, AdjoinRoot.mk_X]
     rfl
@@ -1347,6 +1358,7 @@ theorem rawRoot_eq_zero (q : EquationRing A) :
         rw [Polynomial.map_map]
         congr 1
         exact RingHom.ext (coeffXToSeedX_apply A)]
+  unfold rootMk1
   rw [AdjoinRoot.mk_eq_zero]
   have ha : Associated ((genericEquation A).map (coeffXToSeedX A)) (rootEquation R) := by
     rw [genericEquation_map]

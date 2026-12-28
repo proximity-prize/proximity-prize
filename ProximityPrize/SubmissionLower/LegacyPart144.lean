@@ -1,8 +1,9 @@
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.LegacyPart143
 set_option linter.all false
-
 set_option Elab.async false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
+
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -1316,6 +1317,31 @@ end
 section
 set_option backward.isDefEq.respectTransparency false
 set_option maxSynthPendingDepth 16
+namespace K1_14_1_1
+noncomputable section
+open K1_14 K1_14_1 Module Polynomial
+open scoped Polynomial
+def quotientBasis {R : Type*} [CommRing R] {b : (Polynomial R)} {n : ℕ}
+    (hb : b.Monic) (hd : b.natDegree = n) : Basis (Fin n) R (AdjoinRoot b) :=
+  (AdjoinRoot.powerBasisAux' hb).reindex (finCongr hd)
+def mulMatrix {R : Type*} [CommRing R] {b : (Polynomial R)} {n : ℕ}
+    (hb : b.Monic) (hd : b.natDegree = n) (a : (Polynomial R)) : Matrix (Fin n) (Fin n) R :=
+  Algebra.leftMulMatrix (quotientBasis hb hd) (AdjoinRoot.mk b a)
+theorem mulMatrix_entry {R : Type*} [CommRing R] {b : (Polynomial R)} {n : ℕ}
+    (hb : b.Monic) (hd : b.natDegree = n) (a : (Polynomial R)) (i j : Fin n) :
+    mulMatrix hb hd a i j = ((a * Polynomial.X (R := R) ^ (j : ℕ)) %ₘ b).coeff i := by
+  have hpow (k : Fin b.natDegree) :
+      (AdjoinRoot.powerBasisAux' hb) k = AdjoinRoot.root b ^ (k : ℕ) :=
+    (AdjoinRoot.powerBasis' hb).basis_eq_pow k
+  unfold mulMatrix
+  rw [Algebra.leftMulMatrix_eq_repr_mul]
+  unfold quotientBasis
+  rw [Basis.reindex_apply, hpow, ← AdjoinRoot.mk_X, ← map_pow, ← map_mul,
+    Basis.repr_reindex_apply, AdjoinRoot.powerBasisAux'_repr_apply_to_fun,
+    AdjoinRoot.modByMonicHom_mk]
+  rfl
+end
+end K1_14_1_1
 namespace K1_14_1_7_3
 noncomputable section
 open K1 K1_14 K1_14_1 K1_14_1_7 Polynomial
@@ -1531,25 +1557,7 @@ namespace K1_14_1_7_3
 noncomputable section
 open K1_14 K1_14_1 K1_14_1_7 Module Polynomial
 open scoped Polynomial
-private def quotientBasis {R : Type*} [CommRing R] {b : (Polynomial R)} {n : ℕ}
-    (hb : b.Monic) (hd : b.natDegree = n) : Basis (Fin n) R (AdjoinRoot b) :=
-  (AdjoinRoot.powerBasisAux' hb).reindex (finCongr hd)
-private def mulMatrix {R : Type*} [CommRing R] {b : (Polynomial R)} {n : ℕ}
-    (hb : b.Monic) (hd : b.natDegree = n) (a : (Polynomial R)) : Matrix (Fin n) (Fin n) R :=
-  Algebra.leftMulMatrix (quotientBasis hb hd) (AdjoinRoot.mk b a)
-private theorem mulMatrix_entry {R : Type*} [CommRing R] {b : (Polynomial R)} {n : ℕ}
-    (hb : b.Monic) (hd : b.natDegree = n) (a : (Polynomial R)) (i j : Fin n) :
-    mulMatrix hb hd a i j = ((a * Polynomial.X (R := R) ^ (j : ℕ)) %ₘ b).coeff i := by
-  have hpow (k : Fin b.natDegree) :
-      (AdjoinRoot.powerBasisAux' hb) k = AdjoinRoot.root b ^ (k : ℕ) :=
-    (AdjoinRoot.powerBasis' hb).basis_eq_pow k
-  unfold mulMatrix
-  rw [Algebra.leftMulMatrix_eq_repr_mul]
-  unfold quotientBasis
-  rw [Basis.reindex_apply, hpow, ← AdjoinRoot.mk_X, ← map_pow, ← map_mul,
-    Basis.repr_reindex_apply, AdjoinRoot.powerBasisAux'_repr_apply_to_fun,
-    AdjoinRoot.modByMonicHom_mk]
-  rfl
+open K1_14_1_1 (quotientBasis mulMatrix mulMatrix_entry)
 private theorem regularInverse {R S : Type*} [CommRing R] [Field S]
     (point : R →+* S) {b a : (Polynomial R)} (hb : b.Monic)
     (hcop : IsCoprime (a.map point) (b.map point)) :
@@ -1921,7 +1929,7 @@ theorem cleared_specializes {F : Type} [Field F] (point : Parameter →+* F)
     change (K1_14_1_7.forward (H.map point) N')
       (jetMap (MvPolynomial.map (point.comp (Polynomial.C (R := L)))) (jetConstant q)) = _
     rw [jetMap_constant, forward_constant]
-    congr 1
+    refine congrArg (jetConstant (R := Polynomial (SeedFrac F))) ?_
     apply Polynomial.ext
     intro a
     simp only [Polynomial.coeff_map, f, RingHom.comp_apply, MvPolynomial.map_map]
@@ -2021,8 +2029,10 @@ private theorem crtTerm_fixed {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (i j 
     exact hm _⟩
 private theorem rawBlock_factor {h : ℕ} (D : PoleData h) (i : Fin 2) :
     rawBlock D = basePolynomial (D.block i) * basePolynomial (D.block (otherBlock i)) := by
-  fin_cases i <;> simp [rawBlock, poleProduct, basePolynomial, otherBlock, Polynomial.map_mul,
-    mul_comm]
+  rw [rawBlock, poleProduct, Polynomial.map_mul]
+  fin_cases i
+  · rfl
+  · exact mul_comm (basePolynomial (D.block 0)) (basePolynomial (D.block 1))
 theorem crt_corrections {h : ℕ} {D : PoleData h} (Crt : CRTLift D) (i : Fin 2) :
     let E := basePolynomial (D.block i)
     let H := rawBlock D
@@ -2854,35 +2864,18 @@ abbrev sy : Source := Polynomial.C (Polynomial.X (R := (Polynomial SeedPoly)))
 abbrev sv : Source := Polynomial.X
 abbrev shiftedY : Source := sy + sx * sv
 abbrev seedC : SeedPoly →+* Source := C.comp (C.comp C)
-theorem physical_x (x r : L) : atPhysical x r sx = sx + algebraMap L Source x := by
-  change Polynomial.eval₂ _ _ (Polynomial.C (Polynomial.C (Polynomial.X (R := SeedPoly)))) = _
-  rw [eval₂_C]
-  change Polynomial.eval₂ _ _ (Polynomial.C (Polynomial.X (R := SeedPoly))) = _
-  rw [eval₂_C]
-  change (algebraMap (Polynomial SeedPoly) Source) (Polynomial.eval₂ _ _ (Polynomial.X (R := SeedPoly))) = _
-  rw [eval₂_X, map_add]
-  rfl
+theorem physical_x (x r : L) : atPhysical x r sx = sx + algebraMap L Source x :=
+  K1_14_1_3_1.physical_x x r
 theorem physical_y (x r : L) :
     atPhysical x r sy = shiftedY + algebraMap L Source r := by
-  change Polynomial.eval₂ _ _ (Polynomial.C (Polynomial.X (R := (Polynomial SeedPoly)))) = _
-  rw [eval₂_C]
-  change Polynomial.eval₂ _ _ (Polynomial.X (R := (Polynomial SeedPoly))) = _
-  rw [eval₂_X]
-  change algebraMap L Source r + sx * sv + sy = shiftedY + algebraMap L Source r
-  dsimp only [shiftedY]
+  refine (K1_14_1_3_1.physical_y x r).trans ?_
+  change algebraMap L Source r + sx * sv + sy = sy + sx * sv + algebraMap L Source r
   ac_rfl
-theorem physical_v (x r : L) : atPhysical x r sv = sv := by
-  change Polynomial.eval₂ _ _ (Polynomial.X : Source) = _
-  rw [eval₂_X]
+theorem physical_v (x r : L) : atPhysical x r sv = sv :=
+  K1_14_1_3_1.physical_v x r
 theorem physical_seed (x r : L) (p : SeedPoly) :
-    atPhysical x r (seedC p) = seedC p := by
-  change Polynomial.eval₂ _ _ (C (C (C p))) = _
-  rw [eval₂_C]
-  change Polynomial.eval₂ _ _ (C (C p)) = _
-  rw [eval₂_C]
-  change (algebraMap (Polynomial SeedPoly) Source) (Polynomial.eval₂ _ _ (C p)) = _
-  rw [eval₂_C]
-  rfl
+    atPhysical x r (seedC p) = seedC p :=
+  K1_14_1_3_1.physical_seed x r p
 theorem product_eq_monomial (p : SeedPoly) (a b j : ℕ) :
     seedC p * sx^a * sy^b * sv^j =
       monomial j (monomial b (monomial a p)) := by
@@ -2925,8 +2918,9 @@ theorem mul_add_pow_mem (M : Submodule L Source) (p u v : Source)
   apply M.sum_mem
   intro k hk
   have h := M.smul_mem (n.choose k : L) (H k (by simpa using hk))
-  rw [Algebra.smul_def, map_natCast] at h
-  simpa only [mul_assoc, mul_comm, mul_left_comm] using h
+  rw [Algebra.smul_def, map_natCast, mul_comm (n.choose k : Source),
+      mul_assoc p (u ^ k), mul_assoc p] at h
+  exact h
 theorem mul_shift_pow_mem (M : Submodule L Source) (p u : Source)
     (r : L) (n : ℕ) (H : ∀ k ≤ n, p * u^k ∈ M) :
     p * (u + algebraMap L Source r)^n ∈ M := by
@@ -3348,25 +3342,6 @@ namespace K1_14_1_1
 noncomputable section
 open K1_14 K1_14_1 Module Polynomial
 open scoped Polynomial
-def quotientBasis {R : Type*} [CommRing R] {b : (Polynomial R)} {n : ℕ}
-    (hb : b.Monic) (hd : b.natDegree = n) : Basis (Fin n) R (AdjoinRoot b) :=
-  (AdjoinRoot.powerBasisAux' hb).reindex (finCongr hd)
-def mulMatrix {R : Type*} [CommRing R] {b : (Polynomial R)} {n : ℕ}
-    (hb : b.Monic) (hd : b.natDegree = n) (a : (Polynomial R)) : Matrix (Fin n) (Fin n) R :=
-  Algebra.leftMulMatrix (quotientBasis hb hd) (AdjoinRoot.mk b a)
-theorem mulMatrix_entry {R : Type*} [CommRing R] {b : (Polynomial R)} {n : ℕ}
-    (hb : b.Monic) (hd : b.natDegree = n) (a : (Polynomial R)) (i j : Fin n) :
-    mulMatrix hb hd a i j = ((a * Polynomial.X (R := R) ^ (j : ℕ)) %ₘ b).coeff i := by
-  have hpow (k : Fin b.natDegree) :
-      (AdjoinRoot.powerBasisAux' hb) k = AdjoinRoot.root b ^ (k : ℕ) :=
-    (AdjoinRoot.powerBasis' hb).basis_eq_pow k
-  unfold mulMatrix
-  rw [Algebra.leftMulMatrix_eq_repr_mul]
-  unfold quotientBasis
-  rw [Basis.reindex_apply, hpow, ← AdjoinRoot.mk_X, ← map_pow, ← map_mul,
-    Basis.repr_reindex_apply, AdjoinRoot.powerBasisAux'_repr_apply_to_fun,
-    AdjoinRoot.modByMonicHom_mk]
-  rfl
 theorem mulMatrix_specialize {R S : Type*} [CommRing R] [CommRing S]
     {b a : (Polynomial R)} {b' a' : (Polynomial S)} {n : ℕ} (f : R →+* S)
     (hb : b.Monic) (hd : b.natDegree = n) (hb' : b'.Monic) (hd' : b'.natDegree = n)

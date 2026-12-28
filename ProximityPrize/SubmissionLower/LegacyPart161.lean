@@ -2,7 +2,6 @@
 import ProximityPrize.SubmissionLower.LegacyPart160
 import ProximityPrize.SubmissionLower.LegacyPart182
 set_option linter.all false
-
 set_option Elab.async false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
@@ -1336,21 +1335,81 @@ def triangularCut (omitted : ℕ) : ℕ → ℕ → ℕ → ℕ
       if mid*(mid+1) ≤ 2*omitted then triangularCut omitted fuel mid hi
       else triangularCut omitted fuel lo mid
     else lo
+@[inline] private def minN (x y : ℕ) : ℕ :=
+  match Nat.ble x y with | true => x | false => y
+
+@[inline] private def maxN (x y : ℕ) : ℕ :=
+  match Nat.ble x y with | true => y | false => x
+
+@[inline] private def ps6N (n a b : ℕ) : ℕ :=
+  let nm1 := Nat.sub n 1
+  let n_nm1 := Nat.mul n nm1
+  Nat.add
+    (Nat.add (Nat.mul (Nat.mul (Nat.mul 6 n) a) b) (Nat.mul (Nat.mul 3 (Nat.add a b)) n_nm1))
+    (Nat.mul n_nm1 (Nat.add (Nat.mul 2 nm1) 1))
+
+@[inline] private def rc6N (N a : ℕ) : ℕ :=
+  let n := Nat.sub N a
+  Nat.mul (Nat.mul 3 n) (Nat.add n 1)
+
+@[inline] private def rw6N (N a : ℕ) : ℕ :=
+  ps6N (Nat.sub N a) a 1
+
+@[inline] private def re6N (N k a : ℕ) : ℕ :=
+  let s := maxN (Nat.add k 1) a
+  ps6N (Nat.sub N s) (Nat.sub s k) (Nat.sub (Nat.add s 1) a)
+
 def threshold (B J t : ℕ) : ℕ :=
   let R := pivotRank6 B J t / 6
   let w := width B J t
   let h := high B J t
   if R ≤ w * (B+1-h) then B - (R-1)/w else
     let omitted := columnVolume6 B J t (rampCount6 (B+1)) / 6 - R
-    min B (low J t + triangularCut omitted 16 0 (w+1))
+    let tc := min w ((Nat.sqrt (8 * omitted + 1) - 1) / 2)
+    min B (low J t + tc)
+
 def offsetEstimate (B J t : ℕ) : ℕ :=
   let k := threshold B J t
   (pivotRank6 B J t * k + excess6 B J t k - pivotWeight6 B J t) / 6
+
+@[inline] def offsetEstimateFast (B J t : ℕ) : ℕ :=
+  let N := Nat.add B 1
+  let bj := Nat.add B (Nat.mul 2 J)
+  let a := Nat.sub J t
+  let hi := minN J (Nat.sub (Nat.sub bj 1) t)
+  let w := Nat.sub (Nat.add hi 1) a
+  let e := Nat.sub bj t
+  let e1 := Nat.add e 1
+  let h := minN w (Nat.div (Nat.add (Nat.sub e a) 1) 2)
+  let ah := Nat.add a h
+  let eh := Nat.sub e1 h
+  let aw := Nat.add a w
+  let rcA := rc6N N a
+  let pR := Nat.sub (Nat.add rcA (rc6N N e1)) (Nat.add (rc6N N ah) (rc6N N eh))
+  let R := Nat.div pR 6
+  let k :=
+    match Nat.ble R (Nat.mul w (Nat.sub N hi)) with
+    | true => Nat.sub B (Nat.div (Nat.sub R 1) w)
+    | false =>
+      let cR := Nat.sub rcA (rc6N N aw)
+      let omitted := Nat.sub (Nat.div cR 6) R
+      let tc := minN w (Nat.div (Nat.sub (Nat.sqrt (Nat.add (Nat.mul 8 omitted) 1)) 1) 2)
+      minN B (Nat.add a tc)
+  let pW := Nat.sub (Nat.add (rw6N N a) (rw6N N e1)) (Nat.add (rw6N N ah) (rw6N N eh))
+  let ex := Nat.sub (re6N N k a) (re6N N k aw)
+  Nat.div (Nat.sub (Nat.add (Nat.mul pR k) ex) pW) 6
+
 def evaluate (f : ℕ → ℕ) : ℕ → ℕ
   | 0 => 0
   | n + 1 => evaluate f n + f n
+
+private def blockEstimateAcc (B J : ℕ) : ℕ → ℕ → ℕ → ℕ
+  | _, 0, acc => acc
+  | cur, len + 1, acc => blockEstimateAcc B J (Nat.add cur 1) len (Nat.add acc (offsetEstimateFast B J cur))
+
 def blockEstimate (B J start length : ℕ) : ℕ :=
-  evaluate (fun i => offsetEstimate B J (start+i)) length
+  blockEstimateAcc B J start length 0
+
 def momentEstimate (B J : ℕ) : ℕ := blockEstimate B J J (B+J)
 end P1_7_1_3
 end
@@ -1518,8 +1577,65 @@ private theorem offset_zero (B J t : ℕ) (ht : t < J) : offsetMoment B J t = 0 
     _ = _ := by
       simp only [mul_zero, Nat.sub_zero, zero_add]
       exact sum_congr rfl fun q hq => congrArg (q * ·) (hp q hq).symm
+private theorem minN_eq (x y : ℕ) : minN x y = min x y := by
+  unfold minN
+  cases h : Nat.ble x y
+  · have : ¬ x ≤ y := fun hle => by rw [Nat.ble_eq.mpr hle] at h; contradiction
+    dsimp only; omega
+  · have := Nat.ble_eq.mp h; dsimp only; omega
+
+private theorem maxN_eq (x y : ℕ) : maxN x y = max x y := by
+  unfold maxN
+  cases h : Nat.ble x y
+  · have : ¬ x ≤ y := fun hle => by rw [Nat.ble_eq.mpr hle] at h; contradiction
+    dsimp only; omega
+  · have := Nat.ble_eq.mp h; dsimp only; omega
+
+private theorem ps6N_eq (n a b : ℕ) : ps6N n a b = productSum6 n a b := by
+  unfold ps6N productSum6
+  simp only [Nat.add_eq, Nat.sub_eq, Nat.mul_eq]
+  ring
+
+private theorem rc6N_eq (N a : ℕ) : rc6N N a = rampCount6 N a := rfl
+
+private theorem rw6N_eq (N a : ℕ) : rw6N N a = rampWeight6 N a :=
+  ps6N_eq (N - a) a 1
+
+private theorem re6N_eq (N k a : ℕ) : re6N N k a = rampExcess6 N k a := by
+  unfold re6N rampExcess6
+  simp only [Nat.add_eq, Nat.sub_eq, maxN_eq, ps6N_eq]
+
+private theorem ble_if {α : Type} (x y : ℕ) (a b : α) :
+    (match Nat.ble x y with | true => a | false => b) = if x ≤ y then a else b := by
+  cases h : Nat.ble x y
+  · have : ¬ x ≤ y := fun hle => by rw [Nat.ble_eq.mpr hle] at h; contradiction
+    rw [if_neg this]
+  · rw [if_pos (Nat.ble_eq.mp h)]
+
+theorem offsetEstimateFast_eq (B J t : ℕ) : offsetEstimateFast B J t = offsetEstimate B J t := by
+  unfold offsetEstimateFast offsetEstimate threshold pivotRank6 pivotWeight6 excess6
+    pivotVolume6 columnVolume6 peak width edge high low
+  simp only [Nat.add_eq, Nat.sub_eq, Nat.mul_eq, show ∀ a b, Nat.div a b = a / b from fun _ _ => rfl,
+    minN_eq, rc6N_eq, rw6N_eq, re6N_eq, ble_if]
+
+private theorem blockEstimateAcc_eq (B J start len acc : ℕ) :
+    blockEstimateAcc B J start len acc = acc + ∑ i ∈ range len, offsetEstimate B J (start + i) := by
+  induction len generalizing start acc with
+  | zero => simp [blockEstimateAcc]
+  | succ n ih =>
+    rw [blockEstimateAcc, ih, sum_range_succ']
+    simp only [Nat.add_eq, offsetEstimateFast_eq, Nat.add_zero]
+    have hshift : (∑ i ∈ range n, offsetEstimate B J (start + 1 + i)) =
+        ∑ i ∈ range n, offsetEstimate B J (start + (i + 1)) :=
+      sum_congr rfl fun i _ => by rw [show start + 1 + i = start + (i + 1) by omega]
+    rw [hshift]; omega
+
+theorem blockEstimate_eq_sum (B J start length : ℕ) :
+    blockEstimate B J start length = ∑ i ∈ range length, offsetEstimate B J (start + i) := by
+  rw [blockEstimate, blockEstimateAcc_eq, Nat.zero_add]
+
 theorem grouped_bound (B J : ℕ) : groupedPoleMoment B J ≤ momentEstimate B J := by
-  rw [momentEstimate, blockEstimate, evaluate_eq, groupedPoleMoment,
+  rw [momentEstimate, blockEstimate_eq_sum, groupedPoleMoment,
     show B+2*J = J+(B+J) by omega, sum_range_add,
     sum_eq_zero (fun t ht => offset_zero B J t (mem_range.mp ht)), zero_add]
   exact sum_le_sum fun t _ => offset_bound B J (J+t)
@@ -1534,9 +1650,10 @@ theorem block_append {B J start next a b n x y z : ℕ}
     (ha : blockEstimate B J start a = x) (hb : blockEstimate B J next b = y)
     (hs : start+a = next) (hn : a+b = n) (hz : x+y = z) :
     blockEstimate B J start n = z := by
-  unfold blockEstimate at *
-  rw [← hs] at hb
-  exact evaluate_append ha (by simpa only [Nat.add_assoc] using hb) hn hz
+  rw [blockEstimate_eq_sum] at ha hb ⊢
+  rw [← hn, ← hz, sum_range_add, ha, ← hb, ← hs]
+  congr 1
+  exact sum_congr rfl fun t _ => by rw [Nat.add_assoc]
 end P1_7_1_3
 end
 section

@@ -1,9 +1,2587 @@
--- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
-import ProximityPrize.SubmissionLower.Sky007
+import ProximityPrize.SubmissionLower.Gate7101
+import ProximityPrize.SubmissionLower.LiftPrereq
+import ProximityPrize.SubmissionLower.Sky005
 set_option linter.all false
+set_option Elab.async false
+
+section AgMerge_LiftGate
+set_option autoImplicit false
+namespace GoalPacket7101
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
+
+def ExcludeSea (budget lower upper : ℕ) : Prop :=
+  ∀ {r : I → K} {g : Decoders} {t : Finset K} {B V : Polynomial K}
+    {F : Decoders} {a : ℕ} {w : K},
+    Chord r g t B V F a w →
+    budget = t.card →
+    (∀ z ∈ t, 178363 ≤ (marks r (g z)).card) →
+    a + lower ≤ B.natDegree →
+    B.natDegree ≤ a + upper →
+    Atlas71.Lift.HasLift g w t (B.natDegree-a) (45478+(B.natDegree-a)) (3*(B.natDegree-a)) → False
+
+def ExcludeHill (budget lower upper : ℕ) : Prop :=
+  ∀ {r : I → K} {g : Decoders} {t : Finset K} {B V : Polynomial K}
+    {F : Decoders} {a : ℕ} {w : K},
+    Chord r g t B V F a w →
+    budget = t.card →
+    (∀ z ∈ t, 178363 ≤ (marks r (g z)).card) →
+    a + lower ≤ B.natDegree →
+    B.natDegree ≤ a + upper →
+    Atlas71.Lift.HasLift g w t (B.natDegree-a) (47294+(B.natDegree-a)) (3*((B.natDegree-a)-19)) → False
+
+end GoalPacket7101
+end AgMerge_LiftGate
+
+section AgMerge_Sky006
+set_option autoImplicit false
+set_option synthInstance.maxHeartbeats 100000
+set_option linter.unusedSectionVars false
+/- AtlasDelta71 -/
+section
+set_option maxHeartbeats 1250000
+noncomputable section
+namespace Atlas71
+abbrev Table := ℕ → ℕ → ℤ
+def row (F : Table) : Table := fun i j => F (i+1) j - F i j
+def col (F : Table) : Table := fun i j => F i (j+1) - F i j
+def delta (u v : ℕ) (F : Table) : Table := row^[u] (col^[v] F)
+theorem commute : Function.Commute row col := by
+  intro F
+  funext i j
+  simp only [row,col]
+  omega
+theorem delta_row (u v : ℕ) (F : Table) : delta (u+1) v F = delta u v (row F) := by
+  unfold delta
+  rw [Function.iterate_succ_apply,commute.iterate_right v F]
+theorem delta_col (u v : ℕ) (F : Table) : delta u (v+1) F = delta u v (col F) := rfl
+theorem delta_succ (u v : ℕ) (F : Table) : delta (u+1) v F = row (delta u v F) := by
+  unfold delta
+  rw [Function.iterate_succ_apply']
+theorem delta_zero_succ (v : ℕ) (F : Table) : delta 0 (v+1) F = col (delta 0 v F) := by
+  unfold delta
+  rw [Function.iterate_succ_apply' col]
+  rfl
+theorem delta_shift {F G : Table} {a b c d : ℕ}
+    (h : ∀ i j, a ≤ i → b ≤ j → F i j = G (i+c) (j+d))
+    (u v : ℕ) (i j : ℕ) (hi : a ≤ i) (hj : b ≤ j) :
+    delta u v F i j = delta u v G (i+c) (j+d) := by
+  induction u generalizing i j with
+  | zero =>
+    induction v generalizing j with
+    | zero => exact h i j hi hj
+    | succ v ih =>
+      rw [delta_zero_succ,delta_zero_succ, col,col,ih (j+1) (by omega),ih j hj,
+        show j+1+d = j+d+1 by omega]
+  | succ u ih =>
+    rw [delta_succ,delta_succ,row,row,ih (i+1) j (by omega) hj,ih i j hi hj,
+      show i+1+c = i+c+1 by omega]
+def Degree (F : Table) (u v r : ℕ) : Prop :=
+  ∃ k, ∀ i j : ℕ, k ≤ i+j → (0 < u → k ≤ i) → (0 < v → k ≤ j) → delta u v F i j = r
+variable {F G : Table} {u v r s : ℕ}
+theorem Degree.unique (h : Degree F u v r) (h' : Degree F u v s) : r = s := by
+  obtain ⟨k,h⟩ := h
+  obtain ⟨l,h'⟩ := h'
+  have h1 := h (k+l) (k+l) (by omega) (by omega) (by omega)
+  have h2 := h' (k+l) (k+l) (by omega) (by omega) (by omega)
+  omega
+theorem Degree.up_left {t : ℕ} (h : Degree G u v r)
+    (step : ∀ i j, t ≤ i → row F i j = G (i+1) j) :
+    Degree F (u+1) v r := by
+  obtain ⟨k,h⟩ := h
+  refine ⟨k+t,?_⟩
+  intro i j _ hi hj
+  specialize hi (Nat.succ_pos u)
+  rw [delta_row]
+  exact (delta_shift (a:=t) (b:=0) (c:=1) (d:=0)
+    (fun i j h _ => step i j h) u v i j (by omega) (Nat.zero_le _)).trans
+    (h _ _ (by omega) (by omega) (by omega))
+theorem Degree.up_right {t : ℕ} (h : Degree G u v r)
+    (step : ∀ i j, t ≤ j → col F i j = G i (j+1)) :
+    Degree F u (v+1) r := by
+  obtain ⟨k,h⟩ := h
+  refine ⟨k+t,?_⟩
+  intro i j _ hi hj
+  specialize hj (Nat.succ_pos v)
+  rw [delta_col]
+  exact (delta_shift (a:=0) (b:=t) (c:=0) (d:=1)
+    (fun i j _ h => step i j h) u v i j (Nat.zero_le _) (by omega)).trans
+    (h _ _ (by omega) (by omega) (by omega))
+universe uK
+variable {K L : Type uK} [Field K] [Field L] [Algebra K L]
+def H (A B : Submodule K L) : Table := fun i j => Hilb A B i j
+variable {A B : Submodule K L} [Module.Finite K A] [Module.Finite K B]
+variable {z : L} {t : ℕ}
+theorem SectionAt.left (sec : SectionAt B A z t) (ha : (1:L) ∈ A)
+    (h : Degree (H («over» (IntermediateField.adjoin K {z}) A)
+      («over» (IntermediateField.adjoin K {z}) B)) u v r) :
+    Degree (H A B) (u+1) v r := by
+  apply h.up_left (t:=t)
+  intro i j hi
+  have h' := sec.step ha j i hi
+  rw [hilb_swap,hilb_swap B A j i,hilb_swap B A j (i+1)] at h'
+  simp only [row,H]
+  omega
+theorem SectionAt.right (sec : SectionAt A B z t) (hb : (1:L) ∈ B)
+    (h : Degree (H («over» (IntermediateField.adjoin K {z}) A)
+      («over» (IntermediateField.adjoin K {z}) B)) u v r) :
+    Degree (H A B) u (v+1) r := by
+  apply h.up_right (t:=t)
+  intro i j hj
+  have h' := sec.step hb i j hj
+  simp only [col,H]
+  omega
+theorem degree_exists [Infinite K] (ha : (1:L) ∈ A) (hb : (1:L) ∈ B)
+    (ca : Cover A) (cb : Cover B) (u v : ℕ)
+    (h : Growth (Rk A) (u+v)) : ∃ r, 0 < r ∧ Degree (H A B) u v r := by
+  induction u generalizing K with
+  | zero =>
+    induction v generalizing K with
+    | zero =>
+      obtain ⟨r,k,hr,hs⟩ := constant_cells ha hb ca cb h
+      refine ⟨r,hr,k,fun i j hij _ _ => ?_⟩
+      change (Hilb A B i j : ℤ) = _
+      rw [hs i j hij]
+    | succ v ih =>
+      rw [zero_add] at h
+      have hB := h.transport ha hb ca cb
+      obtain ⟨g,_,t,sec⟩ := has_section A B hB.transcendent
+        (fun i : Empty => nomatch i) (fun i => nomatch i)
+      let E := IntermediateField.adjoin K {g.val}
+      have : Infinite E := Infinite.of_injective (algebraMap K E) (algebraMap K E).injective
+      have h' := (hB.section hb sec).transport (over_mem E hb) (over_mem E ha)
+        (cb.extend E) (ca.extend E)
+      obtain ⟨r,hr,hd⟩ := ih (K:=↥E) (A:=«over» E A) (B:=«over» E B) (over_mem E ha) (over_mem E hb) (ca.extend E) (cb.extend E)
+        (by rw [zero_add]; exact h')
+      exact ⟨r,hr,sec.right hb hd⟩
+  | succ u ih =>
+    rw [Nat.succ_add] at h
+    obtain ⟨g,_,t,sec⟩ := has_section B A h.transcendent
+      (fun i : Empty => nomatch i) (fun i => nomatch i)
+    let E := IntermediateField.adjoin K {g.val}
+    have : Infinite E := Infinite.of_injective (algebraMap K E) (algebraMap K E).injective
+    obtain ⟨r,hr,hd⟩ := ih (K:=↥E) (A:=«over» E A) (B:=«over» E B) (over_mem E ha) (over_mem E hb) (ca.extend E) (cb.extend E)
+      (h.section ha sec)
+    exact ⟨r,hr,sec.left ha hd⟩
+end Atlas71
+end
+end
+
+/- AtlasDegrees71 -/
+section
+set_option maxHeartbeats 1250000
+noncomputable section
+namespace Atlas71
+open Module
+universe uK
+variable {K L : Type uK} [Field K] [Field L] [Algebra K L]
+variable {A B : Submodule K L} {r s t : ℕ}
+theorem degree_curve (p : Degree (H A B) 1 0 s)
+    (q : Degree (H A B) 0 1 t) : Curve A B s t := by
+  obtain ⟨k,h⟩ := p
+  obtain ⟨l,u⟩ := q
+  refine ⟨k+l,?_⟩
+  intro a b ha hb m n
+  have hp (i : ℕ) (hi : k ≤ i) : Hilb A B (i+1) b = Hilb A B i b + s := by
+    have he := h i b (by omega) (by omega) (by omega)
+    change (Hilb A B (i+1) b : ℤ) - Hilb A B i b = _ at he
+    omega
+  have hq (j : ℕ) (hj : l ≤ j) : Hilb A B a (j+1) = Hilb A B a j + t := by
+    have he := u a j (by omega) (by omega) (by omega)
+    change (Hilb A B a (j+1) : ℤ) - Hilb A B a j = _ at he
+    omega
+  have hm : Hilb A B (m+a) b = Hilb A B a b + m*s := by
+    induction m with
+    | zero => simp
+    | succ m ih =>
+      rw [Nat.succ_add,Nat.succ_mul,hp _ (by omega),ih]
+      omega
+  have hn : Hilb A B a (b+n) = Hilb A B a b + n*t := by
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      rw [← Nat.add_assoc, Nat.succ_mul,hq _ (by omega),ih]
+      omega
+  omega
+theorem quadratic_sum (f : ℕ → ℕ) (k r : ℕ) (h0 : f k ≤ f (k+1))
+    (hr : ∀ i ≥ k, (f (i+1+1) : ℤ) - f (i+1) - (f (i+1) - f i) = r) :
+    ∀ m ≥ k, r*m^2 ≤ 2*f m + ((2*k+1)*r)*(m+1) := by
+  have step (x : ℕ) : r*x + f (k+x) ≤ f (k+x+1) := by
+    induction x with
+    | zero => simpa using h0
+    | succ x ih =>
+      have := hr (k+x) (by omega)
+      rw [← Nat.add_assoc k, Nat.mul_succ]
+      omega
+  have sq (x : ℕ) : r*x^2 ≤ 2*f (k+x) + r*x := by
+    induction x with
+    | zero => simp
+    | succ x ih =>
+      rw [← Nat.add_assoc k]
+      nlinarith only [ih,step x]
+  intro m hm
+  obtain ⟨x,rfl⟩ := Nat.exists_eq_add_of_le hm
+  nlinarith [sq x, Nat.zero_le (k*k*r),Nat.zero_le (k*r)]
+theorem degree_quad [Module.Finite K A] (ha : (1:L) ∈ A) (p : Degree (H A B) 2 0 r) :
+    Quadratic A B r := by
+  obtain ⟨k,h⟩ := p
+  refine ⟨(2*k+1)*r,k,quadratic_sum _ k r ?_ ?_⟩
+  · rw [hilb_zero_right,hilb_zero_right]
+    exact rk_inc ha (Nat.le_succ _)
+  · intro i hi
+    exact h i 0 (by omega) (by omega) (by omega)
+variable [Infinite K] [Module.Finite K A] [Module.Finite K B] {z : L} {k u v : ℕ}
+theorem SectionAt.restrict_left (sec : SectionAt B A z k)
+    (ha : (1:L) ∈ A) (hb : (1:L) ∈ B) (ca : Cover A) (cb : Cover B)
+    (h : Growth (Rk A) (u+v+1)) (p : Degree (H A B) (u+1) v r) :
+    Degree (H («over» (IntermediateField.adjoin K {z}) A)
+      («over» (IntermediateField.adjoin K {z}) B)) u v r := by
+  let E := IntermediateField.adjoin K {z}
+  have : Infinite E := Infinite.of_injective (algebraMap K E) (algebraMap K E).injective
+  obtain ⟨m,_,d⟩ := degree_exists (over_mem E ha) (over_mem E hb)
+    (ca.extend E) (cb.extend E) u v (h.section ha sec)
+  rw [p.unique (sec.left ha d)]
+  exact d
+omit [Infinite K] in
+theorem SectionAt.right_growth (sec : SectionAt A B z k)
+    (ha : (1:L) ∈ A) (hb : (1:L) ∈ B) (ca : Cover A) (cb : Cover B)
+    {n : ℕ} (h : Growth (Rk A) (n+1)) :
+    Growth (Rk («over» (IntermediateField.adjoin K {z}) A)) n := by
+  let E := IntermediateField.adjoin K {z}
+  exact ((h.transport ha hb ca cb).section hb sec).transport (over_mem E hb) (over_mem E ha)
+    (cb.extend E) (ca.extend E)
+theorem SectionAt.restrict_right (sec : SectionAt A B z k)
+    (ha : (1:L) ∈ A) (hb : (1:L) ∈ B) (ca : Cover A) (cb : Cover B)
+    (h : Growth (Rk A) (u+v+1)) (p : Degree (H A B) u (v+1) r) :
+    Degree (H («over» (IntermediateField.adjoin K {z}) A)
+      («over» (IntermediateField.adjoin K {z}) B)) u v r := by
+  let E := IntermediateField.adjoin K {z}
+  have : Infinite E := Infinite.of_injective (algebraMap K E) (algebraMap K E).injective
+  obtain ⟨m,_,d⟩ := degree_exists (over_mem E ha) (over_mem E hb)
+    (ca.extend E) (cb.extend E) u v (sec.right_growth ha hb ca cb h)
+  rw [p.unique (sec.right hb d)]
+  exact d
+theorem index_two (ha : (1:L) ∈ A) (hb : (1:L) ∈ B) (ca : Cover A) (cb : Cover B)
+    (h : Growth (Rk A) 2) (p : Degree (H A B) 2 0 r)
+    (q : Degree (H A B) 1 1 s) (w : Degree (H A B) 0 2 t) :
+    r*t ≤ s^2 := by
+  obtain ⟨g,_,k,sec⟩ := has_section A B (h.transport ha hb ca cb).transcendent
+    (fun i : Empty => nomatch i) (fun i => nomatch i)
+  let E := IntermediateField.adjoin K {g.val}
+  have h' := sec.right_growth ha hb ca cb h
+  obtain ⟨e,he⟩ := h'.constants (over_mem E ha) (ca.extend E)
+  exact affine_index ha hb sec he (degree_quad ha p)
+    (degree_curve (sec.restrict_right ha hb ca cb h q) (sec.restrict_right ha hb ca cb h w))
+theorem mixed_index (ha : (1:L) ∈ A) (hb : (1:L) ∈ B) (ca : Cover A) (cb : Cover B)
+    (u v : ℕ) (h : Growth (Rk A) (u+v+2)) (p : Degree (H A B) (u+2) v r)
+    (q : Degree (H A B) (u+1) (v+1) s) (w : Degree (H A B) u (v+2) t) :
+    r*t ≤ s^2 := by
+  induction u generalizing K with
+  | zero =>
+    induction v generalizing K with
+    | zero => exact index_two ha hb ca cb h p q w
+    | succ v ih =>
+      obtain ⟨g,_,k,sec⟩ := has_section A B (h.transport ha hb ca cb).transcendent
+        (fun i : Empty => nomatch i) (fun i => nomatch i)
+      let E := IntermediateField.adjoin K {g.val}
+      have : Infinite E := Infinite.of_injective (algebraMap K E) (algebraMap K E).injective
+      apply ih (K:=↥E) (A:=«over» E A) (B:=«over» E B) (over_mem E ha) (over_mem E hb)
+        (ca.extend E) (cb.extend E) (sec.right_growth ha hb ca cb h)
+      · exact sec.restrict_right ha hb ca cb (by convert h using 1; omega) p
+      · exact sec.restrict_right ha hb ca cb (by convert h using 1; omega) q
+      · exact sec.restrict_right ha hb ca cb h w
+  | succ u ih =>
+    obtain ⟨g,_,k,sec⟩ := has_section B A h.transcendent
+      (fun i : Empty => nomatch i) (fun i => nomatch i)
+    let E := IntermediateField.adjoin K {g.val}
+    have : Infinite E := Infinite.of_injective (algebraMap K E) (algebraMap K E).injective
+    apply ih (K:=↥E) (A:=«over» E A) (B:=«over» E B) (over_mem E ha) (over_mem E hb)
+      (ca.extend E) (cb.extend E) (by simpa only [Nat.succ_add] using h.section ha sec)
+    · exact sec.restrict_left ha hb ca cb (by convert h using 1; omega) p
+    · exact sec.restrict_left ha hb ca cb h q
+    · exact sec.restrict_left ha hb ca cb (by convert h using 1; omega) w
+end Atlas71
+end
+end
+
+/- AtlasContain71 -/
+section
+set_option maxHeartbeats 1250000
+noncomputable section
+namespace Atlas71
+universe uK
+variable {K L : Type uK} [Field K] [Field L] [Algebra K L]
+def Dominates (A B : Submodule K L) : Prop := ∃ c : L, c ≠ 0 ∧ ∀ b ∈ B, c*b ∈ A
+variable {A B : Submodule K L}
+theorem Dominates.extend (h : Dominates A B) (E : Type uK) [Field E] [Algebra E L] :
+    Dominates («over» E A) («over» E B) := by
+  obtain ⟨c,hc,hs⟩ := h
+  refine ⟨c,hc,?_⟩
+  have le : «over» E B ≤ («over» E A).comap (LinearMap.mulLeft E c) := by
+    apply Submodule.span_le.mpr
+    exact fun x hx => over_mem E (hs x hx)
+  exact fun x hx => le hx
+theorem Dominates.rk_le [Module.Finite K A] (h : Dominates A B) (n : ℕ) :
+    Rk B n ≤ Rk A n := by
+  obtain ⟨c,hc,hs⟩ := h
+  have le : (B^n : Submodule K L).map (LinearMap.mulLeft K (c^n)) ≤ A^n := by
+    rintro _ ⟨x,hx,rfl⟩
+    change c^n*x ∈ A^n
+    refine Submodule.pow_induction_on_left' B
+      (C:=fun j y _ => c^j*y ∈ A^j) ?_ ?_ ?_ hx
+    · intro r
+      simp
+    · intro x y i _ _ h1 h2
+      rw [mul_add]
+      exact Submodule.add_mem _ h1 h2
+    · intro x h1 i y _ h2
+      rw [pow_succ' c i,pow_succ' A i,mul_mul_mul_comm]
+      exact Submodule.mul_mem_mul (hs x h1) h2
+  have := finite_pow A n
+  have bound := Submodule.finrank_mono le
+  rw [scale_rank _ (pow_ne_zero _ hc)] at bound
+  exact bound
+def diff (f : ℕ → ℤ) (m : ℕ) := f (m+1)-f m
+def term (A : Submodule K L) (m : ℕ) : ℤ := Rk A m
+def Coeff (f : ℕ → ℤ) (d : ℕ) (c : ℤ) : Prop := ∃ k : ℕ, ∀ m ≥ k, (diff^[d] f) m = c
+theorem Degree.pure_left {d c : ℕ} (h : Degree (H A B) d 0 c) : Coeff (term A) d c := by
+  obtain ⟨k,h⟩ := h
+  have eq (n i : ℕ) : diff^[n] (term A) i = delta n 0 (H A B) i 0 := by
+    induction n generalizing i with
+    | zero => simp [delta,term,H,hilb_zero_right]
+    | succ n ih =>
+      rw [delta_succ,Function.iterate_succ_apply' diff]
+      simp only [row,diff,ih]
+  refine ⟨k,?_⟩
+  intro m hm
+  rw [eq]
+  exact h _ _ (by omega) (by omega) (by omega)
+theorem Degree.pure_right {d c : ℕ} (h : Degree (H A B) 0 d c) : Coeff (term B) d c := by
+  obtain ⟨k,h⟩ := h
+  have eq (n i : ℕ) : diff^[n] (term B) i = delta 0 n (H A B) 0 i := by
+    induction n generalizing i with
+    | zero => simp [delta,term,H,hilb_zero_left]
+    | succ n ih =>
+      rw [delta_zero_succ,Function.iterate_succ_apply' diff]
+      simp only [col,diff,ih]
+  refine ⟨k,?_⟩
+  intro m hm
+  rw [eq]
+  exact h _ _ (by omega) (by omega) (by omega)
+theorem eventually_positive {f : ℕ → ℤ} {d : ℕ} (h : ∃ k : ℕ, ∀ n ≥ k, 0 < diff^[d] f n) :
+    ∃ k : ℕ, ∀ n ≥ k, 0 < f n := by
+  induction d with
+  | zero => exact h
+  | succ d ih =>
+    apply ih
+    obtain ⟨k,h⟩ := h
+    let g := diff^[d] f
+    have aux (n : ℕ) : g k + n ≤ g (k+n) := by
+      induction n with
+      | zero => simp
+      | succ n ih =>
+        have hn := h (k+n) (by omega)
+        rw [Function.iterate_succ_apply'] at hn
+        change 0 < g (k+n+1) - g (k+n) at hn
+        rw [← Nat.add_assoc]
+        omega
+    refine ⟨k+(g k).natAbs+1,?_⟩
+    intro n hn
+    change 0 < g n
+    have h' := aux (n-k)
+    rw [Nat.add_sub_of_le (by omega)] at h'
+    omega
+theorem Coeff.compare {f g : ℕ → ℤ} {d : ℕ} {r s : ℤ}
+    (p : Coeff f d r) (q : Coeff g d s) (h : ∃ k : ℕ, ∀ n ≥ k, f n ≤ g n) : r ≤ s := by
+  by_contra! hn
+  obtain ⟨a,p⟩ := p
+  obtain ⟨b,q⟩ := q
+  obtain ⟨c,h⟩ := h
+  have he (m n : ℕ) : diff^[m] (fun i => f i - g i) n = diff^[m] f n - diff^[m] g n := by
+    induction m generalizing n with
+    | zero => rfl
+    | succ m ih =>
+      simp only [Function.iterate_succ_apply',diff,ih]
+      omega
+  have hp : ∃ k : ℕ, ∀ n ≥ k, 0 < diff^[d] (fun i => f i - g i) n := by
+    refine ⟨a+b,?_⟩
+    intro n hn'
+    rw [he,p _ (by omega),q _ (by omega)]
+    omega
+  obtain ⟨k,hk⟩ := eventually_positive hp
+  specialize hk (k+c) (by omega)
+  specialize h (k+c) (by omega)
+  omega
+theorem degree_step_one [Infinite K] [Module.Finite K A] [Module.Finite K B]
+    (ha : (1:L) ∈ A) (hb : (1:L) ∈ B) (ca : Cover A) (cb : Cover B)
+    (inc : Dominates A B) (n : ℕ) (h : Growth (Rk A) (n+1))
+    {r s : ℕ} (p : Degree (H A B) (n+1) 0 r) (q : Degree (H A B) n 1 s) : s ≤ r := by
+  induction n generalizing K with
+  | zero =>
+    have hn := q.pure_right.compare p.pure_left
+      ⟨0,fun i _ => Int.ofNat_le.mpr (inc.rk_le i)⟩
+    exact Int.ofNat_le.mp hn
+  | succ n ih =>
+    obtain ⟨g,_,k,sec⟩ := has_section B A h.transcendent
+      (fun i : Empty => nomatch i) (fun i => nomatch i)
+    let E := IntermediateField.adjoin K {g.val}
+    have : Infinite E := Infinite.of_injective (algebraMap K E) (algebraMap K E).injective
+    exact ih (K:=↥E) (A:=«over» E A) (B:=«over» E B) (over_mem E ha) (over_mem E hb)
+      (ca.extend E) (cb.extend E) (inc.extend E) (h.section ha sec)
+      (sec.restrict_left ha hb ca cb h p) (sec.restrict_left ha hb ca cb h q)
+end Atlas71
+end
+end
+
+/- AtlasProfile71 -/
+section
+set_option maxHeartbeats 1250000
+noncomputable section
+namespace Atlas71
+open Module
+universe uK
+variable {K L : Type uK} [Field K] [Field L] [Algebra K L]
+structure Systems (A B : Submodule K L) (n : ℕ) : Prop where
+  oneA : (1:L) ∈ A
+  oneB : (1:L) ∈ B
+  covA : Cover A
+  covB : Cover B
+  inc : Dominates A B
+  growth : Growth (Rk A) n
+structure Profile (A B : Submodule K L) (n : ℕ) where
+  sys : Systems A B n
+  d : ℕ → ℕ
+  pos : ∀ i ≤ n, 0 < d i
+  degree : ∀ i j, i+j = n → Degree (H A B) i j (d j)
+variable {A B : Submodule K L} {n : ℕ}
+def Profile.val (p : Profile A B n) (i : ℕ) : ℚ := (p.d i : ℚ) / (p.d 0 : ℚ)
+theorem Profile.val_zero (p : Profile A B n) : p.val 0 = 1 :=
+  div_self (by exact_mod_cast (p.pos 0 (Nat.zero_le _)).ne')
+theorem Profile.val_pos (p : Profile A B n) {i : ℕ} (hi : i ≤ n) : 0 < p.val i :=
+  div_pos (by exact_mod_cast p.pos i hi) (by exact_mod_cast p.pos 0 (Nat.zero_le _))
+theorem Profile.left (p : Profile A B n) : Coeff (term A) n (p.d 0) :=
+  (p.degree n 0 rfl).pure_left
+theorem Profile.right (p : Profile A B n) : Coeff (term B) n (p.d n) :=
+  (p.degree 0 n (Nat.zero_add n)).pure_right
+variable [Infinite K] [Module.Finite K A] [Module.Finite K B]
+def Systems.profile (sys : Systems A B n) : Profile A B n := by
+  classical
+  have ex (i : ℕ) (hi : i ≤ n) : ∃ r, 0 < r ∧ Degree (H A B) (n-i) i r := by
+    exact degree_exists sys.oneA sys.oneB sys.covA sys.covB _ _
+      (by rw [Nat.sub_add_cancel hi]; exact sys.growth)
+  choose! d hd he using ex
+  refine ⟨sys,d,hd,?_⟩
+  intro i j hij
+  simpa only [show n-j = i by omega] using he j (by omega)
+theorem Profile.index (p : Profile A B n) (i : ℕ) (hi : i+2 ≤ n) :
+    p.d i * p.d (i+2) ≤ p.d (i+1)^2 := by
+  let s := p.sys
+  let j := n - (i+2)
+  exact mixed_index s.oneA s.oneB s.covA s.covB j i
+    (by rw [show j+i+2=n by unfold j; omega]; exact s.growth)
+    (p.degree _ _ (by unfold j; omega)) (p.degree _ _ (by unfold j; omega))
+    (p.degree _ _ (by unfold j; omega))
+theorem Profile.norm_index (p : Profile A B n) (i : ℕ) (hi : i+2 ≤ n) :
+    p.val i * p.val (i+2) ≤ p.val (i+1)^2 := by
+  unfold val
+  rw [div_mul_div_comm,div_pow,pow_two (p.d 0 : ℚ)]
+  exact div_le_div_of_nonneg_right (by exact_mod_cast p.index i hi) (by positivity)
+theorem Profile.step (p : Profile A B n) (i : ℕ) (hi : i+1 ≤ n) :
+    p.val (i+1) ≤ p.val i := by
+  induction i with
+  | zero =>
+    let s := p.sys
+    have aux := degree_step_one s.oneA s.oneB s.covA s.covB s.inc (n-1)
+      (by rw [Nat.sub_add_cancel hi]; exact s.growth)
+      (p.degree _ _ (by omega)) (p.degree _ _ (by omega))
+    exact div_le_div_of_nonneg_right (by exact_mod_cast aux) (by positivity)
+  | succ i ih =>
+    have hx := p.norm_index i hi
+    have hy := ih (by omega)
+    apply le_of_mul_le_mul_left _ (p.val_pos (i:=i) (by omega))
+    exact hx.trans (by rw [pow_two]; exact mul_le_mul_of_nonneg_right hy (p.val_pos (by omega)).le)
+def Profile.three (p : Profile A B n) (hn : 3 ≤ n) {R : ℚ}
+    (hR : R ≤ p.val 3) : Iris71.Residual3 R where
+  r₁ := p.val 1
+  r₂ := p.val 2
+  r₃ := p.val 3
+  bound := (p.step 0 (by omega)).trans_eq p.val_zero
+  step₂ := p.step 1 (by omega)
+  step₃ := p.step 2 hn
+  rank := hR
+  hodge₁ := by simpa [p.val_zero] using p.norm_index 0 (by omega)
+  hodge₂ := p.norm_index 1 hn
+def Profile.four (p : Profile A B 4) {R : ℚ} (hR : R ≤ p.val 4) : Iris71.Residual4 R where
+  toResidual3 := p.three (by decide) (hR.trans (p.step 3 le_rfl))
+  r₄ := p.val 4
+  step₄ := p.step 3 le_rfl
+  rank₄ := hR
+  hodge₃ := p.norm_index 2 le_rfl
+omit [Infinite K] [Module.Finite K A] [Module.Finite K B] in
+theorem Profile.rank_bound (p : Profile A B n) {N : ℕ} {f : ℕ → ℤ}
+    (hf : Coeff f n N) (le : ∀ m : ℕ, f m ≤ term B m) :
+    (N : ℚ)/(p.d 0 : ℚ) ≤ p.val n := by
+  apply div_le_div_of_nonneg_right _ (by positivity)
+  exact_mod_cast (Int.ofNat_le.mp (hf.compare p.right ⟨0,fun i _ => le i⟩))
+theorem cubic_monomial (a : ℕ) :
+    Coeff (fun m => (a:ℤ) * m^3) 3 (6*(a:ℤ)) := by
+  refine ⟨0,fun m _ => ?_⟩
+  simp only [Function.iterate_succ_apply',Function.iterate_zero_apply,diff,Nat.cast_add,Nat.cast_one]
+  ring
+theorem quartic_monomial (a : ℕ) :
+    Coeff (fun m => (a:ℤ) * m^4) 4 (24*(a:ℤ)) := by
+  refine ⟨0,fun m _ => ?_⟩
+  simp only [Function.iterate_succ_apply',Function.iterate_zero_apply,diff,Nat.cast_add,Nat.cast_one]
+  ring
+omit [Infinite K] [Module.Finite K A] [Module.Finite K B] in
+theorem Profile.rank_three (p : Profile A B 3) {a : ℕ} (h : ∀ m : ℕ, a*m^3 ≤ Rk B m) :
+    6*(a:ℚ)/p.d 0 ≤ p.val 3 := by
+  have hc : Coeff (fun m => (a:ℤ)*m^3) 3 ((6*a:ℕ):ℤ) := by
+    push_cast
+    exact cubic_monomial a
+  simpa using p.rank_bound hc (fun m => by unfold term; exact_mod_cast h m)
+omit [Infinite K] [Module.Finite K A] [Module.Finite K B] in
+theorem Profile.rank_four (p : Profile A B 4) {a : ℕ} (h : ∀ m : ℕ, a*m^4 ≤ Rk B m) :
+    24*(a:ℚ)/p.d 0 ≤ p.val 4 := by
+  have hc : Coeff (fun m => (a:ℤ)*m^4) 4 ((24*a:ℕ):ℤ) := by
+    push_cast
+    exact quartic_monomial a
+  simpa using p.rank_bound hc (fun m => by unfold term; exact_mod_cast h m)
+end Atlas71
+end
+end
+
+/- AtlasPolynomial71 -/
+section
+set_option maxHeartbeats 1250000
+noncomputable section
+namespace Atlas71
+open Module MvPolynomial
+universe uK
+variable {σ K L : Type uK} [Field K] [Field L] [Algebra K L]
+variable {A B : Submodule K L} {φ : MvPolynomial σ K →ₐ[K] L}
+structure RationalModel (φ : MvPolynomial σ K →ₐ[K] L) : Prop where
+  injective : Function.Injective φ
+  generate : ∀ x : L, ∃ p q, φ q ≠ 0 ∧ φ p / φ q = x
+theorem fraction_model (K σ : Type uK) [Field K] :
+    RationalModel (IsScalarTower.toAlgHom K (MvPolynomial σ K)
+      (FractionRing (MvPolynomial σ K))) := by
+  let R := MvPolynomial σ K
+  constructor
+  · exact IsFractionRing.injective R _
+  · intro x
+    obtain ⟨p,q,hq,he⟩ := IsFractionRing.div_surjective R x
+    exact ⟨p,q,(map_ne_zero_iff _ (IsFractionRing.injective R _)).mpr
+      (mem_nonZeroDivisors_iff_ne_zero.mp hq),he⟩
+theorem RationalModel.cover (h : RationalModel φ)
+    (hA : (1:L) ∈ A) (vars : ∀ i, φ («X» i) ∈ A) : Cover A := by
+  have hp (f : MvPolynomial σ K) : ∃ m : ℕ, φ f ∈ A^m := by
+    induction f using MvPolynomial.induction_on with
+    | C a =>
+      refine ⟨0,?_⟩
+      rw [show C a = algebraMap K (MvPolynomial σ K) a from rfl, φ.commutes]
+      simp
+    | add p q h1 h2 =>
+      obtain ⟨m,hm⟩ := h1
+      obtain ⟨n,hn⟩ := h2
+      refine ⟨max m n,?_⟩
+      rw [map_add]
+      exact Submodule.add_mem _ (pow_inc hA (le_max_left _ _) hm) (pow_inc hA (le_max_right _ _) hn)
+    | mul_X p i h1 =>
+      obtain ⟨m,hm⟩ := h1
+      refine ⟨m+1,?_⟩
+      rw [map_mul,pow_succ]
+      exact Submodule.mul_mem_mul hm (vars i)
+  apply cover_from_ratios
+  intro x
+  obtain ⟨p,q,hq,rfl⟩ := h.generate x
+  obtain ⟨m,hm⟩ := hp p
+  obtain ⟨n,hn⟩ := hp q
+  refine ⟨max m n,φ q,hq,pow_inc hA (le_max_right _ _) hn,?_⟩
+  rw [mul_div_cancel₀ _ hq]
+  exact pow_inc hA (le_max_left _ _) hm
+def scaled (φ : MvPolynomial σ K →ₐ[K] L) (V : Submodule K (MvPolynomial σ K))
+    (c : L) : Submodule K L :=
+  (V.map φ.toLinearMap).map (LinearMap.mulLeft K c)
+theorem scaled_rank (hφ : Function.Injective φ) (V : Submodule K (MvPolynomial σ K))
+    {c : L} (hc : c ≠ 0) :
+    finrank K (scaled φ V c) = finrank K V := by
+  unfold scaled
+  rw [scale_rank _ hc]
+  exact (Submodule.equivMapOfInjective φ.toLinearMap hφ V).symm.finrank_eq
+theorem scaled_mem {V : Submodule K (MvPolynomial σ K)} {f : MvPolynomial σ K}
+    (hf : f ∈ V) (c : L) : c * φ f ∈ scaled φ V c := ⟨_,⟨_,hf,rfl⟩,rfl⟩
+theorem scaled_dominates {M V : Submodule K (MvPolynomial σ K)} {c : L}
+    (hc : c ≠ 0) (h : V ≤ M) : Dominates (M.map φ.toLinearMap) (scaled φ V c) := by
+  refine ⟨c⁻¹,inv_ne_zero hc,?_⟩
+  rintro _ ⟨_,⟨f,hf,rfl⟩,rfl⟩
+  change c⁻¹ * (c * φ f) ∈ _
+  rw [inv_mul_cancel_left₀ hc]
+  exact Submodule.mem_map_of_mem (h hf)
+theorem map_rank (hφ : Function.Injective φ) (V : Submodule K (MvPolynomial σ K)) (m : ℕ) :
+    Rk (V.map φ.toLinearMap) m = finrank K (V^m : Submodule K (MvPolynomial σ K)) := by
+  unfold Rk
+  rw [← Submodule.map_pow]
+  exact (Submodule.equivMapOfInjective φ.toLinearMap hφ _).symm.finrank_eq
+def enlarge (V : Submodule K (MvPolynomial σ K)) : Submodule K (MvPolynomial σ K) :=
+  Submodule.span K {p | ∃ f ∈ V, ∃ e : σ →₀ ℕ, (∀ i, e i ≤ 1) ∧ p = f * monomial e 1}
+theorem enlarged {V : Submodule K (MvPolynomial σ K)} {f : MvPolynomial σ K}
+    (hf : f ∈ V) {e : σ →₀ ℕ} (he : ∀ i, e i ≤ 1) :
+    f * monomial e 1 ∈ enlarge V := Submodule.subset_span ⟨f,hf,e,he,rfl⟩
+theorem enlarge_le {V M : Submodule K (MvPolynomial σ K)}
+    (h : ∀ f ∈ V, ∀ e : σ →₀ ℕ, (∀ i, e i ≤ 1) → f * monomial e 1 ∈ M) :
+    enlarge V ≤ M := by
+  apply Submodule.span_le.mpr
+  rintro _ ⟨f,hf,e,he,rfl⟩
+  exact h f hf e he
+theorem normalized {V : Submodule K (MvPolynomial σ K)}
+    (mod : RationalModel φ) {f : MvPolynomial σ K} (hf : f ∈ V) (hn : f ≠ 0) :
+    1 ∈ scaled φ (enlarge V) (φ f)⁻¹ ∧ Cover (scaled φ (enlarge V) (φ f)⁻¹) := by
+  classical
+  have hφ := (map_ne_zero_iff _ mod.injective).mpr hn
+  have padded (e : σ →₀ ℕ) (he : ∀ i, e i ≤ 1) :
+      φ (monomial e 1) ∈ scaled φ (enlarge V) (φ f)⁻¹ := by
+    have hh := scaled_mem (φ:=φ) (enlarged hf he) (φ f)⁻¹
+    rwa [map_mul, inv_mul_cancel_left₀ hφ] at hh
+  have h0 := padded 0 (by simp)
+  rw [monomial_zero',map_one,map_one] at h0
+  refine ⟨h0,mod.cover h0 ?_⟩
+  intro i
+  apply padded (Finsupp.single i 1)
+  intro j
+  by_cases h : i = j <;> simp [h]
+variable [Infinite K] [Fintype σ]
+theorem polynomial_profile (ord : MonomialOrder σ) (mod : RationalModel φ)
+    (M V : Submodule K (MvPolynomial σ K)) [Module.Finite K M] [Module.Finite K V]
+    (one : (1:MvPolynomial σ K) ∈ M) (vars : ∀ i, «X» i ∈ M)
+    (hv : V ≠ ⊥) (en : enlarge V ≤ M)
+    (growth : Growth (Rk (M.map φ.toLinearMap)) (Fintype.card σ)) :
+    ∃ (c : L) (p : Profile (M.map φ.toLinearMap) (scaled φ (enlarge V) c) (Fintype.card σ)),
+      c ≠ 0 ∧ (∀ q : ℕ, finrank K V * q ^ Fintype.card σ ≤ Rk (scaled φ (enlarge V) c) q) ∧
+      (∀ q : ℕ, Rk (M.map φ.toLinearMap) q = finrank K (M^q : Submodule K (MvPolynomial σ K))) ∧
+      (∀ i ≤ Fintype.card σ, 0 < p.val i) := by
+  obtain ⟨f,hf,hn⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hv
+  let c := (φ f)⁻¹
+  have hc : c ≠ 0 := inv_ne_zero ((map_ne_zero_iff _ mod.injective).mpr hn)
+  have h1 : (1:L) ∈ M.map φ.toLinearMap := ⟨1,one,map_one φ⟩
+  have cv := mod.cover h1 (fun i => Submodule.mem_map_of_mem (vars i))
+  obtain ⟨h2,hc2⟩ := normalized mod hf hn
+  have : Module.Finite K (enlarge V) :=
+    Submodule.finiteDimensional_of_le (K:=K) (V:=MvPolynomial σ K) en
+  have : Module.Finite K (scaled φ (enlarge V) c) := by unfold scaled; infer_instance
+  let s : Systems (M.map φ.toLinearMap) (scaled φ (enlarge V) c) (Fintype.card σ) :=
+    ⟨h1,h2,cv,hc2,scaled_dominates hc en,growth⟩
+  refine ⟨c,s.profile,hc,?_,map_rank mod.injective M,fun _ hi => s.profile.val_pos hi⟩
+  exact rank_padding ord mod.injective hc V
+    (fun _ h e he => scaled_mem (enlarged h he) _)
+end Atlas71
+end
+end
+
+/- AtlasBox71 -/
+section
+set_option maxHeartbeats 1250000
+noncomputable section
+namespace Atlas71
+open Finset MvPolynomial
+open scoped Pointwise
+def Triangle (D m : ℕ) :=
+  Σ z : Fin (m+1), Σ y : Fin (2*(m-z.val)+1), Fin (D-z.val-y.val+1)
+instance (D m : ℕ) : Fintype (Triangle D m) := by unfold Triangle; infer_instance
+theorem triangle_row {D m z : ℕ} (hd : 2*m ≤ D) (hz : z ≤ m) :
+    ∑ y ∈ range (2*(m-z)+1), (D-z-y+1) = (2*(m-z)+1)*(D-m+1) := by
+  let n := 2*(m-z)+1
+  have hsum : ∑ y ∈ range n, (D-z-y+1) + ∑ y ∈ range n, y = n*(D-z+1) := by
+    rw [← sum_add_distrib]
+    calc
+      _ = ∑ _ ∈ range n, (D-z+1) := by
+        apply sum_congr rfl
+        intro y hy
+        have hy' := mem_range.mp hy
+        unfold n at hy'
+        omega
+      _ = _ := by simp
+  have hlast : ∑ y ∈ range n, y = n*(m-z) := by
+    apply Nat.eq_of_mul_eq_mul_right (by decide : 0 < 2)
+    rw [sum_range_id_mul_two,mul_assoc]
+    congr 1
+    unfold n
+    omega
+  rw [hlast,show D-z+1 = D-m+1+(m-z) by omega,mul_add] at hsum
+  exact Nat.add_right_cancel hsum
+theorem triangle_sum (m : ℕ) :
+    ∑ z ∈ range (m+1), (2*(m-z)+1) = (m+1)^2 := by
+  induction m with
+  | zero => simp
+  | succ m ih =>
+    rw [sum_range_succ']
+    simp only [Nat.succ_sub_succ_eq_sub,Nat.sub_zero,ih]
+    ring
+theorem triangle_card {D m : ℕ} (hd : 2*m ≤ D) :
+    Fintype.card (Triangle D m) = (m+1)^2*(D-m+1) := by
+  unfold Triangle
+  simp only [Fintype.card_sigma,Fintype.card_fin]
+  rw [Fin.sum_univ_eq_sum_range (fun z => ∑ y : Fin (2*(m-z)+1), (D-z-y.val+1))]
+  calc
+    _ = ∑ z ∈ range (m+1), (2*(m-z)+1)*(D-m+1) := by
+      apply sum_congr rfl
+      intro z hz
+      rw [Fin.sum_univ_eq_sum_range (fun y => D-z-y+1)]
+      exact triangle_row hd (by simpa using hz)
+    _ = _ := by rw [← sum_mul,triangle_sum]
+variable {σ ι : Type*} [Fintype σ] (E : (Fin 3 ⊕ ι) ≃ σ)
+def xSlot (i : Fin 3) := E (.inl i)
+def seedSlot (i : ι) := E (.inr i)
+def packExp (x y z : ℕ) (a : ι → ℕ) : σ →₀ ℕ :=
+  Finsupp.equivFunOnFinite.symm fun i => Sum.elim ![x,y,z] a (E.symm i)
+@[simp] theorem pack_jet (x y z : ℕ) (a : ι → ℕ) (i : Fin 3) :
+    packExp E x y z a (xSlot E i) = ![x,y,z] i := by
+  change Sum.elim ![x,y,z] a (E.symm (E _)) = _
+  simp
+@[simp] theorem pack_seed (x y z : ℕ) (a : ι → ℕ) (i : ι) :
+    packExp E x y z a (seedSlot E i) = a i := by
+  change Sum.elim ![x,y,z] a (E.symm (E _)) = _
+  simp
+omit [Fintype σ] in
+theorem exp_ext {p q : σ →₀ ℕ} (h : ∀ i, p (xSlot E i) = q (xSlot E i))
+    (k : ∀ i, p (seedSlot E i) = q (seedSlot E i)) : p = q := by
+  ext j
+  obtain ⟨i,rfl⟩ := E.surjective j
+  cases i with
+  | inl i => exact h i
+  | inr i => exact k i
+def box (D w : ℕ) (A : ι → ℕ) : Set (σ →₀ ℕ) :=
+  {e | e (xSlot E 0) + e (xSlot E 1) + e (xSlot E 2) ≤ D ∧
+    e (xSlot E 1) + 2*e (xSlot E 2) ≤ w ∧ ∀ i, e (seedSlot E i) ≤ A i}
+def depack {D m : ℕ} {A : ι → ℕ} (e : box E D (2*m) A) :
+    Triangle D m × (∀ i, Fin (A i+1)) := by
+  let a := e.val (xSlot E 0)
+  let b := e.val (xSlot E 1)
+  let c := e.val (xSlot E 2)
+  have h : a+b+c ≤ D ∧ b+2*c ≤ 2*m := ⟨e.property.1,e.property.2.1⟩
+  exact ⟨⟨⟨c,by omega⟩,⟨b,by dsimp; omega⟩,⟨a,by dsimp; omega⟩⟩,
+    fun i => ⟨_,Nat.lt_succ_of_le (e.property.2.2 i)⟩⟩
+theorem tri_ext {D m : ℕ} {a b : Triangle D m} (hz : a.fst.val = b.fst.val)
+    (hy : a.snd.fst.val = b.snd.fst.val) (hx : a.snd.snd.val = b.snd.snd.val) : a = b := by
+  rcases a with ⟨⟨z,_⟩,⟨y,_⟩,⟨x,_⟩⟩
+  rcases b with ⟨⟨z',_⟩,⟨y',_⟩,⟨x',_⟩⟩
+  dsimp only at hz hy hx
+  subst z' y' x'
+  rfl
+def boxEquiv {D m : ℕ} (hd : 2*m ≤ D) (A : ι → ℕ) :
+    ↥(box E D (2*m) A) ≃ (Triangle D m × (∀ i, Fin (A i+1))) where
+  toFun := depack E
+  invFun := by
+    rintro ⟨⟨z,y,x⟩,a⟩
+    refine ⟨packExp E x.val y.val z.val (fun i => (a i).val),?_⟩
+    have hz := z.isLt
+    have hy := y.isLt
+    have hx := x.isLt
+    simp only [box,Set.mem_ofPred_eq,pack_jet,pack_seed,Matrix.cons_val_zero,Matrix.cons_val_one]
+    change x.val+y.val+z.val ≤ D ∧ y.val+2*z.val ≤ 2*m ∧ ∀ i, (a i).val ≤ A i
+    exact ⟨by omega,by omega,fun i => Nat.le_of_lt_succ (a i).isLt⟩
+  left_inv := by
+    intro e
+    apply Subtype.ext
+    apply exp_ext E
+    · intro i
+      fin_cases i <;> simp [depack]
+    · intro i
+      simp [depack]
+  right_inv := by
+    rintro ⟨⟨⟨z,hz⟩,⟨y,hy⟩,⟨x,hx⟩⟩,a⟩
+    apply Prod.ext
+    · apply tri_ext <;> simp [depack]
+    · funext i
+      simp [depack]
+section
+variable [Fintype ι] [DecidableEq ι]
+theorem box_card {D m : ℕ} (hd : 2*m ≤ D) (A : ι → ℕ)
+    [Fintype (box E D (2*m) A)] :
+    Fintype.card (box E D (2*m) A) = (m+1)^2*(D-m+1) * ∏ i, (A i+1) := by
+  rw [Fintype.card_congr (boxEquiv E hd A),Fintype.card_prod,triangle_card hd,Fintype.card_pi]
+  simp
+end
+omit [Fintype σ] in
+theorem box_zero :
+    box E 0 0 (fun _ => 0) = 0 := by
+  ext p
+  rw [Set.mem_zero]
+  constructor
+  · rintro ⟨h,_,k⟩
+    apply exp_ext E
+    · intro i
+      fin_cases i <;> simp <;> omega
+    · intro i
+      simpa using k i
+  · rintro rfl
+    simp [box]
+theorem split_cap {q x y z m D : ℕ} (hd : 2*m ≤ D)
+    (ht : x+y+z ≤ q*D+D) (hw : y+2*z ≤ 2*(q*m+m)) :
+    ∃ x' y' z' : ℕ, x' ≤ x ∧ y' ≤ y ∧ z' ≤ z ∧
+      x'+y'+z' ≤ D ∧ y'+2*z' ≤ 2*m ∧
+      (x-x')+(y-y')+(z-z') ≤ q*D ∧ y-y'+2*(z-z') ≤ 2*(q*m) := by
+  have hD := Nat.mul_le_mul_left q hd
+  rw [← mul_assoc,mul_comm q 2,mul_assoc] at hD
+  let a := min z m
+  let b := min y (2*(m-a))
+  have ha : a ≤ z ∧ a ≤ m ∧ z-a ≤ q*m := by unfold a; omega
+  have hb : b ≤ y ∧ b+2*a ≤ 2*m ∧ y-b+2*(z-a) ≤ 2*(q*m) := by
+    unfold b a; omega
+  refine ⟨min x (D-b-a),b,a,?_⟩
+  omega
+theorem box_powers {D m : ℕ} (hd : 2*m ≤ D) (A : ι → ℕ) (q : ℕ) :
+    q • box E D (2*m) A = box E (q*D) (2*(q*m)) (fun i => q*A i) := by
+  induction q with
+  | zero => simp [box_zero]
+  | succ q ih =>
+    rw [succ_nsmul,ih]
+    simp only [Nat.succ_mul q]
+    ext e
+    rw [Set.mem_add]
+    constructor
+    · rintro ⟨a,⟨ha,hb,hc⟩,b,⟨hd,he,hf⟩,rfl⟩
+      simp only [box,Set.mem_ofPred_eq,Finsupp.add_apply]
+      exact ⟨by omega,by omega,fun i => Nat.add_le_add (hc i) (hf i)⟩
+    · rintro ⟨ht,hw,hseed⟩
+      obtain ⟨x,y,z,hx,hy,hz,hm,hn,hu,hv⟩ := split_cap hd ht hw
+      let b := packExp E x y z (fun i => min (e (seedSlot E i)) (A i))
+      have hb : b ≤ e := by
+        intro j
+        obtain ⟨i,rfl⟩ := E.surjective j
+        cases i with
+        | inl i =>
+          change b (xSlot E i) ≤ e (xSlot E i)
+          fin_cases i <;> simp [b] <;> assumption
+        | inr i =>
+          change b (seedSlot E i) ≤ e (seedSlot E i)
+          simp [b]
+      refine ⟨e-b,?_,b,?_,tsub_add_cancel_of_le hb⟩
+      · simp only [b,box,Set.mem_ofPred_eq,Finsupp.tsub_apply,pack_jet,pack_seed]
+        refine ⟨hu,hv,?_⟩
+        intro i
+        have : e (seedSlot E i) ≤ q*A i + A i := hseed i
+        omega
+      · simp only [b,box,Set.mem_ofPred_eq,pack_jet,pack_seed]
+        exact ⟨hm,hn,fun i => min_le_right _ _⟩
+def boxSpace (K : Type*) [Field K] (D w : ℕ) (A : ι → ℕ) :=
+  restrictSupport K (box E D w A)
+variable (K : Type*) [Field K] [Fintype ι]
+theorem finite_boxSpace {D m : ℕ} (hd : 2*m ≤ D) (A : ι → ℕ) :
+    Module.Finite K (boxSpace E K D (2*m) A) := by
+  classical
+  letI := Fintype.ofEquiv _ (boxEquiv E hd A).symm
+  exact Module.Finite.of_basis (basisRestrictSupport K _)
+theorem boxSpace_rank {D m : ℕ} (hd : 2*m ≤ D) (A : ι → ℕ) (q : ℕ) :
+    Module.finrank K ((boxSpace E K D (2*m) A)^q : Submodule K (MvPolynomial σ K)) =
+      (q*m+1)^2 * (q*(D-m)+1) * ∏ i, (q*A i+1) := by
+  classical
+  unfold boxSpace
+  rw [← restrictSupport_nsmul,box_powers E hd]
+  have hD := Nat.mul_le_mul_left q hd
+  rw [← mul_assoc,mul_comm q 2,mul_assoc] at hD
+  letI := Fintype.ofEquiv _ (boxEquiv E hD (fun i => q*A i)).symm
+  rw [Module.finrank_eq_card_basis (basisRestrictSupport K _),box_card E hD,Nat.mul_sub]
+end Atlas71
+end
+end
+
+/- AtlasVolume71 -/
+section
+set_option maxHeartbeats 1250000
+noncomputable section
+namespace Atlas71
+open Finset MvPolynomial Module
+theorem diff_mul_linear (f : ℕ → ℤ) (a : ℤ) (d m : ℕ) :
+    (diff^[d+1] fun i : ℕ => ((i:ℤ)*a+1)*f i) m =
+      ((m:ℤ)*a+1)*(diff^[d+1] f m) + (d+1:ℤ)*a*(diff^[d] f (m+1)) := by
+  induction d generalizing m with
+  | zero =>
+    simp only [Function.iterate_succ_apply',Function.iterate_zero_apply,diff,Nat.cast_add,Nat.cast_one]
+    ring
+  | succ d ih =>
+    rw [Function.iterate_succ_apply',diff,ih,ih]
+    simp only [Function.iterate_succ_apply',diff,Nat.cast_succ]
+    ring
+structure VolumeLaw (f : ℕ → ℕ) (d c : ℕ) : Prop where
+  lower : ∀ q, q^d ≤ f q
+  upper : Upper f d
+  lead : Coeff (fun q => (f q:ℤ)) d ((d.factorial*c : ℕ) : ℤ)
+variable {f : ℕ → ℕ} {d c : ℕ}
+theorem VolumeLaw.growth (h : VolumeLaw f d c) : Growth f d := by
+  refine ⟨h.upper,?_⟩
+  rintro j rfl ⟨k,b,hb⟩
+  let n := k+b+1
+  have hn : b < n := by unfold n; omega
+  have hp : 0 < n := by omega
+  have h1 := (h.lower n).trans (hb n (by unfold n; omega))
+  rw [pow_succ,mul_comm (n^j)] at h1
+  exact (Nat.not_le_of_gt hn) (Nat.le_of_mul_le_mul_right h1 (pow_pos hp j))
+theorem VolumeLaw.one : VolumeLaw (fun _ => 1) 0 1 := by
+  exact ⟨by simp,⟨0,1,by simp⟩,⟨0,by simp⟩⟩
+theorem VolumeLaw.mul (h : VolumeLaw f d c) {a : ℕ} (ha : 0 < a) :
+    VolumeLaw (fun q => (q*a+1)*f q) (d+1) (a*c) := by
+  constructor
+  · intro q
+    rw [pow_succ',← one_mul q]
+    apply Nat.mul_le_mul _ (by simpa using h.lower q)
+    simp only [one_mul]
+    exact le_trans (Nat.le_mul_of_pos_right q ha) (Nat.le_succ _)
+  · obtain ⟨k,b,hb⟩ := h.upper
+    refine ⟨k+1,(a+1)*b,?_⟩
+    intro q hq
+    have h0 : q*a+1 ≤ (a+1)*q := by rw [add_mul,one_mul,mul_comm a q]; omega
+    exact (Nat.mul_le_mul h0 (hb _ (by omega))).trans (by rw [pow_succ]; exact le_of_eq (by ring))
+  · obtain ⟨k,hk⟩ := h.lead
+    refine ⟨k,?_⟩
+    intro q hq
+    simp only [Nat.cast_mul,Nat.cast_add,Nat.cast_one,Nat.factorial_succ]
+    rw [diff_mul_linear,Function.iterate_succ_apply',diff,hk _ (by omega),hk q hq]
+    push_cast
+    ring
+theorem VolumeLaw.prod {ι : Type*} (A : ι → ℕ) (ha : ∀ i, 0 < A i) (s : Finset ι) :
+    VolumeLaw (fun q => ∏ i ∈ s, (q*A i+1)) s.card (∏ i ∈ s, A i) := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simpa using VolumeLaw.one
+  | @insert i s hi ih =>
+    simpa only [Finset.prod_insert hi,Finset.card_insert_of_notMem hi] using ih.mul (ha i)
+theorem VolumeLaw.box {ι : Type*} [Fintype ι] {D m : ℕ} (A : ι → ℕ)
+    (ha : ∀ i, 0 < A i) (hd : 2*m ≤ D) (hm : 0 < m) :
+    VolumeLaw (fun q => (q*m+1)^2 * (q*(D-m)+1) * ∏ i, (q*A i+1))
+      (3 + Fintype.card ι) (m^2*(D-m)*∏ i, A i) := by
+  have h : 0 < D-m := by omega
+  have hh := (((VolumeLaw.prod A ha univ).mul h).mul hm).mul hm
+  rw [add_comm 3]
+  simpa only [pow_two,mul_assoc,Finset.card_univ,show 3 = 1+1+1 from rfl,← Nat.add_assoc] using hh
+theorem Coeff.unique {f : ℕ → ℤ} {r s : ℤ} (h : Coeff f d r) (h' : Coeff f d s) : r = s := by
+  obtain ⟨k,hk⟩ := h
+  obtain ⟨l,hl⟩ := h'
+  exact (hk (k+l) (by omega)).symm.trans (hl _ (by omega))
+theorem quintic_monomial (a : ℕ) :
+    Coeff (fun m => (a:ℤ) * m^5) 5 (120*(a:ℤ)) := by
+  refine ⟨0,fun m _ => ?_⟩
+  simp only [Function.iterate_succ_apply',Function.iterate_zero_apply,diff,Nat.cast_add,Nat.cast_one]
+  ring
+universe uK
+variable {σ ι K L : Type uK} [Field K] [Field L] [Algebra K L]
+variable {A B : Submodule K L}
+theorem Profile.rank_five (p : Profile A B 5) {a : ℕ} (h : ∀ m : ℕ, a*m^5 ≤ Rk B m) :
+    120*(a:ℚ)/p.d 0 ≤ p.val 5 := by
+  have hc : Coeff (fun m => (a:ℤ)*m^5) 5 ((120*a:ℕ):ℤ) := by
+    push_cast
+    exact quintic_monomial a
+  simpa using p.rank_bound hc (fun m => by unfold term; exact_mod_cast h m)
+variable [Fintype σ] [Fintype ι] {φ : MvPolynomial σ K →ₐ[K] L}
+theorem box_law (E : (Fin 3 ⊕ ι) ≃ σ)
+    (hp : Function.Injective φ) {D m : ℕ} (A : ι → ℕ)
+    (ha : ∀ i, 0 < A i) (hd : 2*m ≤ D) (hm : 0 < m) :
+    VolumeLaw (Rk ((boxSpace E K D (2*m) A).map φ.toLinearMap))
+      (Fintype.card σ) (m^2*(D-m)*∏ i, A i) := by
+  have he : Fintype.card σ = 3 + Fintype.card ι := by
+    rw [← Fintype.card_congr E,Fintype.card_sum,Fintype.card_fin]
+  rw [he,show Rk ((boxSpace E K D (2*m) A).map φ.toLinearMap) = _ from
+    funext fun q => (map_rank hp _ q).trans (boxSpace_rank E K hd A q)]
+  exact VolumeLaw.box A ha hd hm
+end Atlas71
+end
+end
+
+/- AtlasOrdinary71 -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 12000
+noncomputable section
+namespace Atlas71.Multi
+open AddMonoidAlgebra Module Finset
+open scoped Classical
+variable {K L ι : Type*} [Field K] [CommRing L] [Algebra K L] [Fintype ι]
+variable {V : ι → Submodule K L} {A B : Submodule K L}
+open MvPolynomial Koala73.Geometry
+variable {σ : Type*} [Finite σ]
+local notation "R" => MvPolynomial σ K
+variable {U : ι → Submodule K (MvPolynomial σ K)} {I J : Ideal (MvPolynomial σ K)}
+variable {D E : Submodule K (MvPolynomial σ K)} {l r : List (Submodule K (MvPolynomial σ K))}
+variable {n : ℕ}
+def standard (σ K : Type*) [Field K] := restrictTotalDegree σ K 1
+theorem standard_good (σ K : Type*) [Field K] [Finite σ] : Good (standard σ K) :=
+  ⟨by simp [standard,mem_restrictTotalDegree],by unfold standard;infer_instance⟩
+omit [Finite σ] in
+theorem standard_monomial (d : σ →₀ ℕ) (a : K) (h : d.degree ≤ n) :
+    monomial d a ∈ (standard σ K)^n := by
+  have hu : (1:R) ∈ standard σ K := by simp [standard,mem_restrictTotalDegree]
+  induction n generalizing d with
+  | zero =>
+    have he := (Finsupp.degree_eq_zero_iff d).mp (Nat.eq_zero_of_le_zero h)
+    rw [he,monomial_zero',pow_zero]
+    exact Submodule.mem_one.mpr ⟨a,rfl⟩
+  | succ n ih =>
+    by_cases hx : d = 0
+    · rw [hx,monomial_zero']
+      exact power_inc hu (Nat.zero_le _) (by change C a ∈ standard σ K ^ 0
+                                             rw [pow_zero]
+                                             exact Submodule.mem_one.mpr ⟨a,rfl⟩)
+    obtain ⟨i,hi⟩ := Finsupp.support_nonempty_iff.mpr hx
+    have hl : Finsupp.single i 1 ≤ d := Finsupp.single_le_iff.mpr
+      (Nat.pos_of_ne_zero (Finsupp.mem_support_iff.mp hi))
+    have hg := congrArg Finsupp.degree (tsub_add_cancel_of_le hl)
+    rw [map_add,Finsupp.degree_single] at hg
+    have hp := ih (d-Finsupp.single i 1) (by omega)
+    have hm := Submodule.mul_mem_mul hp
+      (show MvPolynomial.X i ∈ standard σ K by simp [standard,mem_restrictTotalDegree])
+    rw [pow_succ]
+    simpa only [MvPolynomial.X,monomial_mul_monomial,mul_one,tsub_add_cancel_of_le hl] using hm
+omit [Finite σ] in
+theorem standard_pow (σ K : Type*) [Field K] (n : ℕ) :
+    (standard σ K)^n = restrictTotalDegree σ K n := by
+  refine le_antisymm ?_ ?_
+  · simpa using power_cap (A:=standard σ K) (n:=1) le_rfl n
+  · intro p hp
+    rw [mem_restrictTotalDegree] at hp
+    rw [as_sum p]
+    apply Submodule.sum_mem
+    intro d hd
+    exact standard_monomial _ _ ((le_totalDegree hd).trans hp)
+theorem pure_moves (I : Ideal L) (B : Submodule K L) (n m : ℕ) :
+    moves (List.replicate n B) (col I) (B^m) =
+      diff^[n] (fun m : ℕ => col I (B^m)) m := by
+  induction n generalizing m with
+  | zero => rfl
+  | succ n ih =>
+    rw [List.replicate_succ,moves_cons,← pow_succ,ih,ih,Function.iterate_succ_apply',diff]
+variable [Infinite K]
+theorem pure_symbol (I : Ideal R) (hD : Good D) (ha : Ample D) (hd : dim I ≤ n) :
+    Coeff (fun m => col I (D^m)) n (symbol I (List.replicate n D)) := by
+  let V : Unit → Submodule K R := fun _ => D
+  have hv : Valid V := by
+    refine ⟨fun _ => hD,?_⟩
+    simpa [product,piece,V] using ha
+  have he : ∀ A ∈ List.replicate n D, ∃ i, V i = A := by
+    intro A hA
+    exact ⟨(),(List.mem_replicate.mp hA).2.symm⟩
+  obtain ⟨t,ht⟩ := High.uniform (symbol_fixed hv he (I:=I) (by simpa using hd))
+  refine ⟨t,fun m hm => ?_⟩
+  rw [← pure_moves]
+  simpa [piece,V] using ht (fun _ => m) (fun _ => hm)
+end Atlas71.Multi
+end
+end
+
+/- AtlasAgreement71 -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 12000
+noncomputable section
+namespace Atlas71.Multi
+open AddMonoidAlgebra Module Finset
+open scoped Classical
+variable {K L ι : Type*} [Field K] [CommRing L] [Algebra K L] [Fintype ι]
+variable {V : ι → Submodule K L} {A B : Submodule K L}
+open MvPolynomial Koala73.Geometry
+variable {σ : Type*} [Finite σ]
+local notation "R" => MvPolynomial σ K
+variable {U : ι → Submodule K (MvPolynomial σ K)} {I J : Ideal (MvPolynomial σ K)}
+variable {D E : Submodule K (MvPolynomial σ K)} {l r : List (Submodule K (MvPolynomial σ K))}
+variable {n : ℕ}
+open Filter
+theorem difference_coeff {P : Polynomial ℚ} (hd : P.natDegree ≤ n+1) :
+    (Polynomial.backwardDifference 1 P).coeff n = (n+1:ℚ)*P.coeff (n+1) := by
+  rcases hd.lt_or_eq with hl|he
+  · rw [Polynomial.coeff_eq_zero_of_natDegree_lt hl,mul_zero]
+    by_cases hn : n = 0
+    · rw [hn] at hl
+      rw [Polynomial.eq_C_of_natDegree_eq_zero (show P.natDegree = 0 by omega),
+        Polynomial.backwardDifference_C,Polynomial.coeff_zero]
+    exact Polynomial.coeff_eq_zero_of_natDegree_lt
+      ((Polynomial.natDegree_backwardDifference_le _ _).trans_lt (by omega))
+  · have h := Polynomial.coeff_backwardDifference_natDegree_sub_one 1 P
+    rwa [Polynomial.leadingCoeff,he,Nat.add_sub_cancel,Nat.cast_add,Nat.cast_one,one_mul] at h
+theorem coeff_agree {f : ℕ → ℤ} {P : Polynomial ℚ} {v : ℤ} (hd : P.natDegree ≤ n)
+    (he : ∀ᶠ m : ℕ in atTop, P.eval (m:ℚ) = (f m:ℚ)) (hc : Coeff f n v) :
+    (v:ℚ) = n.factorial * P.coeff n := by
+  induction n generalizing P f with
+  | zero =>
+    obtain ⟨t,ht⟩ := hc
+    obtain ⟨m,hm,h⟩ := (he.and (eventually_ge_atTop t)).exists
+    have hx : f m = v := ht _ h
+    rw [Polynomial.eq_C_of_natDegree_eq_zero (Nat.eq_zero_of_le_zero hd),Polynomial.eval_C,hx] at hm
+    simpa using hm.symm
+  | succ n ih =>
+    let Q := Polynomial.backwardDifference 1 P
+    have hq : Q.natDegree ≤ n :=
+      (Polynomial.natDegree_backwardDifference_le _ _).trans (by omega)
+    have hd' : (Polynomial.taylor 1 Q).natDegree ≤ n := by rwa [Polynomial.natDegree_taylor]
+    have he' : ∀ᶠ m : ℕ in atTop, (Polynomial.taylor 1 Q).eval (m:ℚ) = (diff f m:ℚ) := by
+      obtain ⟨s,hs⟩ := eventually_atTop.mp he
+      filter_upwards [eventually_ge_atTop s] with m hm
+      rw [Polynomial.taylor_eval,Polynomial.eval_backwardDifference,add_sub_cancel_right,
+        ← Nat.cast_succ,hs _ (by omega),hs m hm,diff,Int.cast_sub]
+    have hv : Coeff (diff f) n v := by
+      obtain ⟨k,hk⟩ := hc
+      refine ⟨k,fun m hm => ?_⟩
+      exact (Function.iterate_succ_apply diff n f) ▸ hk m hm
+    rw [ih hd' he' hv,Polynomial.coeff_taylor_of_natDegree_le _ hq,
+      show Q.coeff n = _ from difference_coeff hd,Nat.factorial_succ]
+    push_cast
+    ring
+theorem standard_ample (σ K : Type*) [Field K] [Finite σ] :
+    Ample (standard σ K) := ample_coords (standard_good _ _).1
+      (fun i => by simp [standard,mem_restrictTotalDegree])
+variable [Infinite K]
+theorem ordinary (I : Ideal R) (hd : dim I ≤ n) :
+    mixed I (List.replicate n (standard σ K)) = cost I n := by
+  have h := pure_symbol I (standard_good σ K) (standard_ample σ K) hd
+  apply coeff_agree hd _ h
+  filter_upwards [eventually_eval_affineHilbertPolynomial I] with m hm
+  rw [standard_pow,hm]
+  unfold col
+  rw [Int.cast_natCast]
+  rfl
+theorem ordinary_deg (I : Ideal R) : deg I (standard σ K) = affineDegree I :=
+  (ordinary I le_rfl).trans (cost_at_dim I)
+theorem replicate_mono (hl : ProperList l) (hd : dim I ≤ n + l.length)
+    (hD : Good D) (hE : Good E) (hle : D ≤ E) :
+    mixed I (List.replicate n D ++ l) ≤ mixed I (List.replicate n E ++ l) := by
+  induction n generalizing l with
+  | zero => simp
+  | succ n ih =>
+    have hh : ProperList (List.replicate n D ++ l) := by
+      intro «X» h
+      exact (List.mem_append.mp h).elim (ProperList.replicate hD n «X») (hl «X»)
+    simp only [List.replicate_succ,List.cons_append]
+    refine (mixed_mono hh (by simp;omega) hD hE hle).trans ?_
+    have h' : ProperList (List.replicate n E ++ l) := by
+      intro «X» h
+      exact (List.mem_append.mp h).elim (ProperList.replicate hE n «X») (hl «X»)
+    rw [mixed_perm (hh.cons hE) (by simp;omega) List.perm_middle.symm,
+      mixed_perm (h'.cons hE) (by simp;omega) List.perm_middle.symm]
+    exact ih (hl.cons hE) (by simp;omega)
+theorem deg_mono (I : Ideal R) (hD : Good D) (hE : Good E) (hle : D ≤ E) :
+    deg I D ≤ deg I E := by
+  simpa only [deg,List.append_nil] using replicate_mono (l:=[]) (I:=I) (n:=dim I)
+    (by simp [ProperList]) (by simp) hD hE hle
+theorem deg_positive (hI : I ≠ ⊤) (hD : Good D) (ha : Ample D) : 0 < deg I D := by
+  obtain ⟨m,hm⟩ := ha _ (standard_good σ K).2
+  have h := deg_mono I (standard_good σ K) (hD.pow m) hm
+  rw [ordinary_deg,deg_pow hD] at h
+  by_contra! hh
+  exact (not_le_of_gt (affineDegree_pos hI))
+    (h.trans (mul_nonpos_of_nonneg_of_nonpos (by positivity) hh))
+theorem coeff_up {f : ℕ → ℤ} {v : ℤ} {a : ℕ} (h : Coeff f n v) (ha : n < a) :
+    Coeff f a 0 := by
+  obtain ⟨r,hr⟩ := Nat.exists_eq_add_of_le ha
+  rw [hr]
+  clear hr
+  obtain ⟨k,hk⟩ := h
+  refine ⟨k,?_⟩
+  induction r with
+  | zero =>
+    intro m hm
+    rw [Nat.add_zero,Function.iterate_succ_apply',diff,hk m hm,hk _ (by omega),sub_self]
+  | succ r ih =>
+    intro m hm
+    rw [← Nat.add_assoc,Function.iterate_succ_apply',diff,ih m hm,ih _ (by omega),sub_self]
+theorem pure_identify (hI : I ≠ ⊤) (hD : Good D) (ha : Ample D)
+    {r : ℕ} (hr : 0 < r) (hc : Coeff (fun m => col I (D^m)) n r) :
+    dim I = n ∧ deg I D = r := by
+  rcases lt_trichotomy (dim I) n with hl|he|hg
+  · have h := hc.unique (pure_symbol I hD ha hl.le)
+    rw [symbol_drop (ProperList.replicate hD n) (by simpa using hl)] at h
+    omega
+  · refine ⟨he,?_⟩
+    rw [deg,he,mixed,← hc.unique (pure_symbol I hD ha he.le),Int.cast_natCast]
+  · have he := (pure_symbol I hD ha le_rfl).unique (coeff_up hc hg)
+    have hp := deg_positive hI hD ha
+    rw [deg,mixed,he,Int.cast_zero] at hp
+    exact (lt_irrefl _ hp).elim
+end Atlas71.Multi
+end
+end
+
+/- IrisGeo -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 12000
+set_option backward.isDefEq.respectTransparency false
+noncomputable section
+namespace Iris71.Geo
+open Atlas71 Atlas71.Multi Koala73.Geometry
+open MvPolynomial (rename pderiv aeval)
+open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices Koala73.Slices.Orbit
+open K1_14 (L liftPoly)
+abbrev BaseField := FractionRing (Polynomial L)
+abbrev p7000 : ℕ := 2130706433
+abbrev Ω := AlgebraicClosure BaseField
+abbrev R := MvPolynomial (Fin 5) Ω
+abbrev System := Submodule Ω R
+def physicalPoint (g : Decoders) (w z : K) : Fin 5 → BaseField :=
+  let ι := algebraMap (Polynomial L) BaseField
+  let U := liftPoly (g z)
+  let s := ι (Polynomial.C (algebraMap K L (z-w)))
+  ![ι U,ι U.derivative,ι (Polynomial.hasseDeriv 2 U),s,s^p7000]
+def point (g : Decoders) (w z : K) : Fin 5 → Ω :=
+  fun i => algebraMap BaseField Ω (physicalPoint g w z i)
+def On (g : Decoders) (w : K) (P : Ideal R) (U : Finset K) : Prop :=
+  ∀ z ∈ U, ∀ f ∈ P, aeval (point g w z) f = 0
+def Packet (g : Decoders) (w : K) (U : Finset K) (h : ℕ) : Prop :=
+  ∃ (r : I → K) (B V : Polynomial K) (F : Decoders) (a : ℕ),
+    Chord r g U B V F a w ∧ (∀ z ∈ U, 178363 ≤ (marks r (g z)).card) ∧
+    a+h = B.natDegree ∧ 250500000000000000 = U.card ∧
+    Atlas71.Lift.HasLift g w U h (45478+h) (3*h)
+theorem Packet.lift {g : Decoders} {w : K} {U : Finset K} {h : ℕ}
+    (p : Packet g w U h) : Atlas71.Lift.HasLift g w U h (45478+h) (3*h) := by
+  obtain ⟨_,_,_,_,_,_,_,_,_,hl⟩ := p
+  exact hl
+def slots : (Fin 3 ⊕ Fin 2) ≃ Fin 5 := finSumFinEquiv
+abbrev Generic (d : ℕ) := FractionRing (MvPolynomial (Fin d) Ω)
+def slotsT : (Fin 4 ⊕ Fin 1) ≃ Fin 5 := finSumFinEquiv
+def slotsS : (Fin 4 ⊕ Fin 1) ≃ Fin 5 := slotsT.trans (Equiv.swap 3 4)
+def «Y» : System := boxSpace slots Ω 88024 28896 ![0,0]
+def S : System := boxSpace slots Ω 0 0 ![1,0]
+def T : System := boxSpace slots Ω 0 0 ![0,1]
+def jetIdeal (P : Ideal R) : Ideal (MvPolynomial (Fin 3) Ω) :=
+  P.comap (rename (xSlot slots) : MvPolynomial (Fin 3) Ω →ₐ[Ω] R)
+def seedIdeal (P : Ideal R) : Ideal (MvPolynomial (Fin 2) Ω) :=
+  P.comap (rename (seedSlot slots) : MvPolynomial (Fin 2) Ω →ₐ[Ω] R)
+def Nonconstant (P : Ideal R) (i : Fin 5) : Prop := ∀ a : Ω, MvPolynomial.X i - MvPolynomial.C a ∉ P
+def OneLight (P : Ideal R) : Prop :=
+  ∃ f ∈ P, pderiv 3 f ∉ P ∨ pderiv 4 f ∉ P
+def TwoLight (P : Ideal R) : Prop :=
+  ∃ f ∈ P, ∃ g ∈ P, pderiv 3 f*pderiv 4 g-pderiv 4 f*pderiv 3 g ∉ P
+structure Parent (P : Ideal R) (axis : Bool) : Prop where
+  prime : P.IsPrime
+  size : dim P = 3
+  seeds : seedIdeal P = ⊥
+  value : Nonconstant P 0
+  jets : dim (jetIdeal P) = if axis then 3 else 2
+  light : if axis then TwoLight P else OneLight P
+structure Surface (C : Ideal R) : Prop where
+  prime : C.IsPrime
+  size : dim C = 2
+  seeds : seedIdeal C = ⊥
+  value : Nonconstant C 0
+  light : TwoLight C
+structure Line (L : Ideal R) : Prop where
+  prime : L.IsPrime
+  size : dim L = 1
+  value : Nonconstant L 0
+  seed : Nonconstant L 3
+  other : Nonconstant L 4
+  light : TwoLight L
+def degreeG (P : Ideal R) := mixed P [«Y»,S,T] / 88024
+def degreeI (P : Ideal R) := mixed P [«Y»,«Y»,S] / 88024^2
+def degreeJ (P : Ideal R) := mixed P [«Y»,«Y»,T] / 88024^2
+def surfaceN (C : Ideal R) := mixed C [S,T]
+def surfaceH (C : Ideal R) := mixed C [«Y»,S] / 88024
+def surfaceJ (C : Ideal R) := mixed C [«Y»,T] / 88024
+def lineN (L : Ideal R) := mixed L [S]
+def lineR (L : Ideal R) := mixed L [T]
+def lineH (L : Ideal R) := mixed L [«Y»] / 88024
+end Iris71.Geo
+end
+end
+end AgMerge_Sky006
+
+section AgMerge_Sky007
+set_option autoImplicit false
+set_option synthInstance.maxHeartbeats 100000
+set_option linter.unusedSectionVars false
+/- AtlasGeneral71 -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 12000
+noncomputable section
+namespace Atlas71.Multi
+open AddMonoidAlgebra Module Finset
+open scoped Classical
+variable {K L ι : Type*} [Field K] [CommRing L] [Algebra K L] [Fintype ι]
+variable {V : ι → Submodule K L} {A B : Submodule K L}
+variable {W : Type*} [AddCommGroup W] [Module K W]
+def General (K : Type*) [Field K] {W : Type*} [AddCommGroup W] [Module K W] (p : W → Prop) :=
+  ∃ s : Set (Submodule K W), s.Finite ∧ (∀ t ∈ s, t ≠ ⊤) ∧ ∀ x, (∀ t ∈ s, x ∉ t) → p x
+variable {p q : W → Prop}
+theorem General.and (hp : General K p) (hq : General K q) : General K (fun x => p x ∧ q x) := by
+  obtain ⟨s,hs,hu,h⟩ := hp
+  obtain ⟨t,ht,hv,g⟩ := hq
+  refine ⟨s∪t,hs.union ht,fun a ha => ha.elim (hu _) (hv _),fun x hx => ?_⟩
+  exact ⟨h x (fun t ht => hx t (.inl ht)),g x (fun t ht => hx t (.inr ht))⟩
+theorem General.imp (hp : General K p) (h : ∀ x, p x → q x) : General K q := by
+  obtain ⟨s,hs,hu,g⟩ := hp
+  exact ⟨s,hs,hu,fun x hx => h x (g x hx)⟩
+theorem General.choose [Infinite K] (hp : General K p) : ∃ x, p x := by
+  obtain ⟨s,hs,hu,g⟩ := hp
+  have : Finite s := hs.to_subtype
+  obtain ⟨x,hx⟩ := Submodule.exists_forall_notMem_of_forall_ne_top
+    (fun a : s => a.val) (fun a => hu _ a.property)
+  exact ⟨x,g x (fun t ht => hx ⟨t,ht⟩)⟩
+theorem General.avoid (U : Submodule K W) (hu : U ≠ ⊤) :
+    General K (fun x => x ∉ U) :=
+  ⟨{U},Set.finite_singleton _,by simpa,fun x hx => hx _ rfl⟩
+section
+variable {R M : Type*} [CommRing R] [IsNoetherianRing R] [Algebra K R]
+    [AddCommGroup M] [Module R M] [Module.Finite R M]
+theorem general_avoid (ρ : W →ₗ[K] R) (h : ∀ m : M, (∀ b, ρ b • m = 0) → m = 0) :
+    General K (fun b => ∀ m : M, ρ b • m = 0 → m = 0) := by
+  let T := associatedPrimes R M
+  have : Finite T := (associatedPrimes.finite R M).to_subtype
+  let bad : T → Submodule K W := fun P => (P.val.restrictScalars K).comap ρ
+  refine ⟨Set.range bad,Set.finite_range _,?_,?_⟩
+  · rintro _ ⟨P,rfl⟩ hp
+    obtain ⟨prime,x,hx⟩ := isAssociatedPrime_iff.mp P.property
+    have hx0 : x = 0 := by
+      apply h
+      intro b
+      have h1 : ρ b ∈ P.val := show b ∈ bad P by simp [hp]
+      simpa [hx,Submodule.mem_colon_singleton] using h1
+    exact prime.ne_top (by simp [hx,hx0])
+  · intro b hb m hm
+    by_contra hne
+    have h1 : ρ b ∈ ⋃ P ∈ associatedPrimes R M, (P : Set R) := by
+      rw [biUnion_associatedPrimes_eq_zero_divisors]
+      exact ⟨m,hne,hm⟩
+    obtain ⟨P,hP,h'⟩ := Set.mem_iUnion₂.mp h1
+    exact hb _ ⟨⟨P,hP⟩,rfl⟩ h'
+theorem general_sub (ρ : W →ₗ[K] R) (S : Submodule R M)
+    (h : ∀ m : M, (∀ b, ρ b • m ∈ S) → m ∈ S) :
+    General K (fun b => ∀ m : M, ρ b • m ∈ S → m ∈ S) := by
+  have ht : ∀ m : M ⧸ S, (∀ b, ρ b • m = 0) → m = 0 := by
+    intro m hm
+    obtain ⟨f,rfl⟩ := S.mkQ_surjective m
+    simp only [Submodule.mkQ_apply,← Submodule.Quotient.mk_smul,
+      Submodule.Quotient.mk_eq_zero] at hm ⊢
+    exact h f hm
+  apply (general_avoid ρ ht).imp
+  intro b reg m hm
+  have h0 := reg (Submodule.Quotient.mk m)
+  simpa only [Submodule.Quotient.mk_eq_zero] using
+    h0 (by rw [← Submodule.Quotient.mk_smul, Submodule.Quotient.mk_eq_zero]; exact hm)
+theorem general_inside {K R W M : Type*} [Field K]
+    [CommRing R] [IsNoetherianRing R] [Algebra K R]
+    [AddCommGroup W] [Module K W] [AddCommGroup M] [Module R M] [IsNoetherian R M]
+    (ρ : W →ₗ[K] R) (T S : Submodule R M)
+    (h : ∀ m ∈ T, (∀ b, ρ b • m ∈ S) → m ∈ S) :
+    General K (fun b : W => ∀ m ∈ T, ρ b • m ∈ S → m ∈ S) := by
+  let U := S.submoduleOf T
+  have ht : ∀ m : T, (∀ b, ρ b • m ∈ U) → m ∈ U := fun m => h m.val m.property
+  exact (general_sub ρ U ht).imp (fun _ reg m hm => reg ⟨m,hm⟩)
+set_option backward.isDefEq.respectTransparency false in
+theorem Family.general (S : Family V B) [∀ i, Module.Finite K (V i)] [Module.Finite K B] (i : ι) :
+    General K (fun b : V i => ∃ n : ℕ, ∀ d : G ι, n ≤ d i → ∀ x ∈ sheet V B d,
+      b.val*x ∈ S.sub (d+unitAt i) → x ∈ S.sub d) := by
+  have := noetherian_rees V
+  have := moduleM_finite V B
+  have := isNoetherian_of_fg_of_noetherian (moduleM V B) (Submodule.FG.of_finite)
+  obtain ⟨n,hc⟩ := S.saturation i
+  let T := high V B i (n+1)
+  have ht : ∀ m ∈ T, (∀ b, lin V i b • m ∈ S.lift) → m ∈ S.lift := by
+    intro f hf h d
+    by_cases hd : d i < n+1
+    · have hz : f.val.coeff d ∈ tailSpace K L i (n+1) d := hf d
+      simp [tailSpace,hd] at hz
+      rw [hz]
+      exact Submodule.zero_mem _
+    apply hc d (by omega) _ (sheet_coeff f d)
+    intro b hb
+    have H : (lin V i ⟨b,hb⟩ • f).val.coeff (unitAt i+d) ∈ S.sub (unitAt i+d) :=
+      h ⟨b,hb⟩ (unitAt i+d)
+    rw [lin_at,mul_comm,add_comm] at H
+    exact H
+  apply (general_inside (M:=↥(moduleM V B)) (lin V i) T S.lift ht).imp
+  intro b reg
+  refine ⟨n+1,?_⟩
+  intro d hd x hx hbx
+  let f : moduleM V B := ⟨single d x,sheet_mem hx⟩
+  have hf : f ∈ T := by
+    apply single_system (U:=tailSpace K L i (n+1))
+    simp [tailSpace,not_lt_of_ge hd]
+  have h0 : lin V i b • f ∈ S.lift := by
+    change ∀ u, (single (unitAt i) b.val * single d x : RingM ι L).coeff u ∈ S.sub u
+    rw [single_mul_single]
+    apply single_system
+    rwa [add_comm]
+  have h1 := reg f hf h0
+  have h2 : (single d x : RingM ι L).coeff d ∈ S.sub d := h1 d
+  rwa [coeff_single,Finsupp.single_eq_same] at h2
+end
+end Atlas71.Multi
+end
+end
+
+/- AtlasPencil71 -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 12000
+noncomputable section
+namespace Atlas71.Multi
+open AddMonoidAlgebra Module Finset
+open scoped Classical
+variable {K L ι : Type*} [Field K] [CommRing L] [Algebra K L] [Fintype ι]
+variable {V : ι → Submodule K L} {A B : Submodule K L}
+variable {I J H : Ideal L} {x y b : L} {i j m n : ℕ}
+def pencil (A B : Submodule K L) (t : Bool) := if t then B else A
+def pair (i j : ℕ) (t : Bool) := if t then j else i
+def cell (A B : Submodule K L) (i j : ℕ) := A^i * B^j
+instance (A B : Submodule K L) [hA : Module.Finite K A] [hB : Module.Finite K B] (t : Bool) :
+    Module.Finite K (pencil A B t) := by cases t; exact hA; exact hB
+instance (A B : Submodule K L) [hA : Module.Finite K A] [hB : Module.Finite K B] (i j : ℕ) :
+    Module.Finite K (cell A B i j) := by
+  exact Module.Finite.iff_fg.mpr (((Module.Finite.iff_fg.mp hA).pow i).mul
+    ((Module.Finite.iff_fg.mp hB).pow j))
+theorem piece_pair (A B : Submodule K L) (d : G Bool) :
+    piece (pencil A B) d = cell A B (d false) (d true) := by
+  simp [piece,pencil,cell,mul_comm]
+theorem cell_inc (ha : 1 ∈ A) (h : i ≤ n) : cell A B i j ≤ cell A B n j := by
+  apply Submodule.mul_le.mpr
+  exact fun _ hx _ hy => Submodule.mul_mem_mul (power_inc ha h hx) hy
+theorem cell_mul_left (hx : x ∈ A^n) (hy : y ∈ cell A B i j) :
+    x*y ∈ cell A B (n+i) j := by
+  rw [cell,pow_add,mul_assoc]
+  exact Submodule.mul_mem_mul hx hy
+theorem cell_mul_right (hx : x ∈ B) (hy : y ∈ cell A B i j) :
+    x*y ∈ cell A B i (j+1) := by
+  rw [cell,pow_succ,← mul_assoc,mul_comm x]
+  exact Submodule.mul_mem_mul hy hx
+theorem sheet_pair (A B : Submodule K L) (d : G Bool) :
+    sheet (pencil A B) A d = cell A B (d false+1) (d true) := by
+  rw [sheet,piece_pair,cell,cell,pow_succ,mul_right_comm]
+def hull (B : Submodule K L) := Ideal.span (B : Set L)
+theorem hull_prod (A B : Submodule K L) : hull (A*B) = hull A * hull B := by
+  apply le_antisymm
+  · apply Ideal.span_le.mpr
+    change A*B ≤ (hull A * hull B).restrictScalars K
+    exact Submodule.mul_le.mpr fun _ hx _ hy =>
+      Ideal.mul_mem_mul (Ideal.subset_span hx) (Ideal.subset_span hy)
+  · rw [hull,hull,Ideal.span_mul_span]
+    apply Ideal.span_le.mpr
+    rintro _ ⟨x,hx,y,hy,rfl⟩
+    exact Ideal.subset_span (Submodule.mul_mem_mul hx hy : x*y ∈ A*B)
+theorem hull_pow (B : Submodule K L) (j : ℕ) : hull (B^j) = hull B ^ j := by
+  induction j with
+  | zero =>
+    rw [pow_zero,pow_zero,Ideal.one_eq_top,Ideal.eq_top_iff_one]
+    exact Ideal.subset_span (Submodule.one_le.mp (le_refl (1:Submodule K L)))
+  | succ j ih => rw [pow_succ,pow_succ,hull_prod,ih]
+theorem cell_mem (hx : x ∈ cell A B i j) : x ∈ hull B ^ j := by
+  have hs : x ∈ hull (A^i * B^j) := Ideal.subset_span hx
+  rw [hull_prod,hull_pow B] at hs
+  exact Ideal.mul_le_right hs
+theorem Ample.elem (ha : Ample A) (x : L) : ∃ i : ℕ, x ∈ A^i := by
+  obtain ⟨i,hi⟩ := ha (Submodule.span K {x}) (Module.Finite.iff_fg.mpr ⟨{x},by simp⟩)
+  exact ⟨i,hi (Submodule.subset_span rfl)⟩
+theorem cell_all (ha : Ample A) (hu : 1 ∈ A) (hx : x ∈ hull B ^ j) :
+    ∃ i : ℕ, x ∈ cell A B i j := by
+  rw [← hull_pow] at hx
+  induction hx using Submodule.span_induction with
+  | mem x hx => exact ⟨0,by rw [cell,pow_zero,one_mul];exact hx⟩
+  | zero => exact ⟨0,Submodule.zero_mem _⟩
+  | add x y _ _ h g =>
+    obtain ⟨i,hi⟩ := h
+    obtain ⟨k,hk⟩ := g
+    exact ⟨max i k,Submodule.add_mem _ (cell_inc hu (le_max_left _ _) hi)
+      (cell_inc hu (le_max_right _ _) hk)⟩
+  | smul a x _ h =>
+    obtain ⟨i,hi⟩ := h
+    obtain ⟨k,hk⟩ := ha.elem a
+    exact ⟨k+i,cell_mul_left hk hi⟩
+end Atlas71.Multi
+end
+end
+
+/- AtlasSuperficial71 -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 12000
+noncomputable section
+namespace Atlas71.Multi
+open AddMonoidAlgebra Module Finset
+open scoped Classical
+variable {K L ι : Type*} [Field K] [CommRing L] [Algebra K L] [Fintype ι]
+variable {V : ι → Submodule K L} {A B : Submodule K L}
+variable {I J H : Ideal L} {x y b : L} {i j m n : ℕ}
+def NZ (I : Ideal L) (b : L) := ∀ x, b*x ∈ I → x ∈ I
+theorem NZ.colon (hb : NZ I b) : I.colon {b} = I := by
+  refine le_antisymm (fun x hx => hb x ?_) Ideal.le_colon
+  rw [mul_comm]
+  exact Submodule.mem_colon_singleton.mp hx
+theorem NZ.pow (hb : NZ I b) (n : ℕ) : NZ I (b^n) := by
+  induction n with
+  | zero => intro x hx;simpa using hx
+  | succ n ih =>
+    intro x hx
+    rw [pow_succ',mul_assoc] at hx
+    exact ih _ (hb _ hx)
+theorem general_NZ [IsNoetherianRing L] (h : ∃ b ∈ B, NZ I b) :
+    General K (fun b : B => NZ I b.val) := by
+  obtain ⟨x,hx,h⟩ := h
+  exact general_sub B.subtype I (fun m hm => h _ (hm ⟨x,hx⟩))
+def adic (A B : Submodule K L) (I : Ideal L) : Family (pencil A B) 1 where
+  sub := fun d => sheet (pencil A B) 1 d ⊓ (I ⊔ hull B ^ (d true + 1)).restrictScalars K
+  le := fun _ => inf_le_left
+  mul := by
+    intro d e x y hx hy
+    refine ⟨sheet_mul hx hy.1,?_⟩
+    have hh : y ∈ I ⊔ hull B ^ (e true + 1) := hy.2
+    obtain ⟨u,hu,v,hv,rfl⟩ := Submodule.mem_sup.mp hh
+    rw [mul_add]
+    apply Submodule.add_mem_sup (Ideal.mul_mem_left I x hu)
+    rw [piece_pair] at hx
+    rw [Pi.add_apply,add_assoc,pow_add]
+    exact Ideal.mul_mem_mul (cell_mem hx) hv
+def border (A B : Submodule K L) (I : Ideal L) : Family (pencil A B) A where
+  sub := fun d => sheet (pencil A B) A d ⊓ (I.restrictScalars K ⊔ piece (pencil A B) d)
+  le := fun _ => inf_le_left
+  mul := by
+    intro d e x y hx hy
+    refine ⟨sheet_mul hx hy.1,?_⟩
+    obtain ⟨u,hu,v,hv,rfl⟩ := Submodule.mem_sup.mp hy.2
+    rw [mul_add]
+    exact Submodule.add_mem_sup (Ideal.mul_mem_left I x hu) (cell_mul hx hv)
+def TailAdic (I H : Ideal L) (b : L) :=
+  ∃ n : ℕ, ∀ j ≥ n, ∀ x ∈ H ^ j, b*x ∈ I ⊔ H ^ (j+2) → x ∈ I ⊔ H ^ (j+1)
+def TailBorder (A B : Submodule K L) (I : Ideal L) (b : L) :=
+  ∃ n : ℕ, ∀ j ≥ n, ∀ i : ℕ, ∀ x ∈ cell A B (i+1) j,
+    b*x ∈ I.restrictScalars K ⊔ cell A B i (j+1) → x ∈ I.restrictScalars K ⊔ cell A B i j
+theorem pair_succ (i j : ℕ) : pair i j + unitAt true = pair i (j+1) := by
+  funext t;cases t <;> simp [pair,unitAt]
+variable [Module.Finite K A] [Module.Finite K B]
+theorem general_adic (I : Ideal L) (ha : Ample A) (hu : 1 ∈ A) :
+    General K (fun b : B => TailAdic I (hull B) b.val) := by
+  have := (Good.one (K:=K) (L:=L)).2
+  apply ((adic A B I).general true).imp
+  rintro b ⟨n,hn⟩
+  refine ⟨n,?_⟩
+  intro j hj x hx hb
+  obtain ⟨i,hi⟩ := cell_all ha hu hx
+  have hm : x ∈ sheet (pencil A B) 1 (pair i j) := by
+    rw [sheet,mul_one,piece_pair];exact hi
+  have hc : b.val*x ∈ (adic A B I).sub (pair i j + unitAt true) := by
+    rw [pair_succ]
+    constructor
+    · rw [sheet,mul_one,piece_pair]
+      exact cell_mul_right (A:=A) (B:=B) (i:=i) (j:=j) b.property hi
+    · change b.val*x ∈ I ⊔ hull B ^ (j+1+1)
+      exact hb
+  exact (hn (pair i j) hj x hm hc).2
+theorem general_border (I : Ideal L) (A B : Submodule K L)
+    [Module.Finite K A] [Module.Finite K B] :
+    General K (fun b : B => TailBorder A B I b.val) := by
+  apply ((border A B I).general true).imp
+  rintro b ⟨n,hn⟩
+  refine ⟨n,?_⟩
+  intro j hj i x hx hb
+  have hm : x ∈ sheet (pencil A B) A (pair i j) := by rw [sheet_pair];exact hx
+  have hc : b.val*x ∈ (border A B I).sub (pair i j + unitAt true) := by
+    rw [pair_succ]
+    constructor
+    · rw [sheet_pair]
+      exact cell_mul_right (A:=A) (B:=B) (i:=i+1) (j:=j) b.property hx
+    · rw [piece_pair]
+      exact hb
+  have hh := (hn (pair i j) hj x hm hc).2
+  rw [piece_pair] at hh
+  exact hh
+end Atlas71.Multi
+end
+end
+
+/- AtlasAdic71 -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 12000
+noncomputable section
+namespace Atlas71.Multi
+open AddMonoidAlgebra Module Finset
+open scoped Classical
+variable {K L ι : Type*} [Field K] [CommRing L] [Algebra K L] [Fintype ι]
+variable {V : ι → Submodule K L} {A B : Submodule K L}
+variable {I J H : Ideal L} {x y b : L} {i j m n : ℕ}
+theorem NZ.artin [IsNoetherianRing L] (hb : NZ I b) (H : Ideal L) :
+    ∃ c : ℕ, ∀ m ≥ c, ∀ x, b*x ∈ I ⊔ H^m → x ∈ I ⊔ H^(m-c) := by
+  let J := I ⊔ Ideal.span {b}
+  obtain ⟨c,hc⟩ := Ideal.exists_pow_inf_eq_pow_smul H J
+  refine ⟨c,?_⟩
+  intro m hm x hx
+  obtain ⟨u,hu,v,hv,he⟩ := Submodule.mem_sup.mp hx
+  have h₁ : v ∈ J := by
+    rw [show v = b*x-u by rw [← he,add_sub_cancel_left]]
+    exact J.sub_mem (Ideal.mem_sup_right (Ideal.mem_span_singleton'.mpr ⟨x,mul_comm _ _⟩))
+      (Ideal.mem_sup_left hu)
+  have h₂ : v ∈ H^m ⊓ J := ⟨hv,h₁⟩
+  have hc' := hc m hm
+  simp only [Ideal.smul_eq_mul,Ideal.mul_top] at hc'
+  rw [hc'] at h₂
+  have h₃ : v ∈ H^(m-c)*J := by
+    apply (Ideal.mul_le (I:=H^(m-c)) (J:=H^c ⊓ J)).mpr
+      (fun a ha y hy => Ideal.mul_mem_mul ha hy.2)
+    exact h₂
+  rw [show J = I ⊔ Ideal.span {b} from rfl,Ideal.mul_sup] at h₃
+  obtain ⟨w,hw,t,ht,rfl⟩ := Submodule.mem_sup.mp h₃
+  obtain ⟨y,hy,rfl⟩ := Ideal.mem_mul_span_singleton.mp ht
+  have h₄ : b*(x-y) ∈ I := by
+    rw [mul_sub,← he,← add_assoc,mul_comm y b,add_sub_cancel_right]
+    exact I.add_mem hu (Ideal.mul_le_right hw)
+  simpa only [sub_add_cancel] using Submodule.add_mem_sup (hb _ h₄) hy
+theorem NZ.lift_adic [IsNoetherianRing L] (hb : NZ I b) (h : TailAdic I H b) :
+    ∃ n : ℕ, ∀ j ≥ n, ∀ x, b*x ∈ I ⊔ H^(j+1) → x ∈ I ⊔ H^j := by
+  obtain ⟨c,hc⟩ := hb.artin H
+  obtain ⟨n,hn⟩ := h
+  refine ⟨n+c,?_⟩
+  intro j hj x hx
+  have h₀ := hc (j+1) (by omega) x hx
+  suffices ∀ k, n ≤ k → k ≤ j → x ∈ I ⊔ H^k → x ∈ I ⊔ H^j from
+    this n le_rfl (by omega) ((sup_le_sup_left (Ideal.pow_le_pow_right (by omega : n ≤ j+1-c)) I) h₀)
+  intro k hk hkj
+  induction hkj using Nat.decreasingInduction with
+  | self => exact id
+  | of_succ k hkj ih =>
+    intro hh
+    apply ih (by omega)
+    obtain ⟨u,hu,v,hv,rfl⟩ := Submodule.mem_sup.mp hh
+    have h₁ : b*v ∈ I ⊔ H^(k+2) := by
+      rw [mul_add] at hx
+      rw [show b*v = (b*u+b*v) - b*u by rw [add_sub_cancel_left]]
+      exact Submodule.sub_mem _ ((sup_le_sup_left (Ideal.pow_le_pow_right (by omega : k+2 ≤ j+1)) I) hx)
+        (Ideal.mem_sup_left (I.mul_mem_left _ hu))
+    exact Submodule.add_mem _ (Ideal.mem_sup_left hu) (hn k hk v hv h₁)
+def Filtered (A B : Submodule K L) (I : Ideal L) (b : L) :=
+  ∃ n : ℕ, ∀ j ≥ n, ∀ i : ℕ, ∀ x, b*x ∈ I.restrictScalars K ⊔ cell A B i (j+1) →
+    x ∈ I.restrictScalars K ⊔ cell A B i j
+theorem NZ.filtered [IsNoetherianRing L] (ha : Ample A) (hu : 1 ∈ A)
+    (hb : NZ I b) (h : TailAdic I (hull B) b) (ht : TailBorder A B I b) : Filtered A B I b := by
+  obtain ⟨n,hn⟩ := hb.lift_adic h
+  obtain ⟨r,hr⟩ := ht
+  refine ⟨max n r,?_⟩
+  intro j hj i x hx
+  have h₀ : b*x ∈ I ⊔ hull B ^ (j+1) := by
+    obtain ⟨u,hu,v,hv,he⟩ := Submodule.mem_sup.mp hx
+    exact Submodule.mem_sup.mpr ⟨u,hu,v,cell_mem hv,he⟩
+  obtain ⟨u,hui,v,hv,rfl⟩ := Submodule.mem_sup.mp (hn j (by omega) x h₀)
+  obtain ⟨k,hk⟩ := cell_all ha hu hv
+  have hh : u+v ∈ I.restrictScalars K ⊔ cell A B (max i k) j :=
+    Submodule.add_mem_sup hui (cell_inc hu (le_max_right _ _) hk)
+  generalize he : max i k = m at hh
+  have hle : i ≤ m := by omega
+  clear he hk hv
+  induction m,hle using Nat.le_induction with
+  | base => exact hh
+  | succ k hk ih =>
+    apply ih
+    obtain ⟨z,hz,w,hw,he⟩ := Submodule.mem_sup.mp hh
+    rw [← he] at hx ⊢
+    rw [mul_add] at hx
+    have ht' : b*w ∈ I.restrictScalars K ⊔ cell A B k (j+1) := by
+      rw [show b*w = (b*z+b*w) - b*z by rw [add_sub_cancel_left]]
+      exact Submodule.sub_mem _ ((sup_le_sup_left (cell_inc hu hk) (I.restrictScalars K)) hx)
+        (Submodule.mem_sup_left (I.mul_mem_left _ hz))
+    exact Submodule.add_mem _ (Submodule.mem_sup_left hz) (hr j (by omega) k w hw ht')
+theorem general_filtered [IsNoetherianRing L] (ha : Ample A) (hA : Good A)
+    [Module.Finite K B] (h : ∃ b ∈ B, NZ I b) :
+    General K (fun b : B => NZ I b.val ∧ Filtered A B I b.val) := by
+  have := hA.2
+  apply ((general_NZ h).and ((general_adic (B:=B) I ha hA.1).and (general_border I A B))).imp
+  exact fun _ hh => ⟨hh.1,hh.1.filtered ha hA.1 hh.2.1 hh.2.2⟩
+end Atlas71.Multi
+end
+end
+
+/- AtlasResidualRank71 -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 12000
+noncomputable section
+namespace Atlas71.Multi
+open AddMonoidAlgebra Module Finset
+open scoped Classical
+variable {K L ι : Type*} [Field K] [CommRing L] [Algebra K L] [Fintype ι]
+variable {V : ι → Submodule K L} {A B : Submodule K L}
+variable {I J H : Ideal L} {x y b : L} {i j m n : ℕ}
+theorem col_inj [Module.Finite K A] [Module.Finite K B]
+    (hb : NZ I b) (h : ∀ x ∈ A, b*x ∈ B) :
+    col I A ≤ col I B := by
+  let C := B ⊓ I.restrictScalars K
+  let f := LinearMap.mulLeft K b
+  have he : A ⊓ C.comap f = A ⊓ I.restrictScalars K := by
+    ext x
+    exact ⟨fun hh => ⟨hh.1,hb x hh.2.2⟩,fun hh => ⟨hh.1,h _ hh.1,I.mul_mem_left _ hh.2⟩⟩
+  have h0 := add_rank A _ C f he
+  have h1 : C ⊔ A.map f ≤ B := sup_le inf_le_left (by rintro _ ⟨x,hx,rfl⟩;exact h _ hx)
+  have h2 := Submodule.finrank_mono h1
+  rw [col_eq,col_eq]
+  unfold C at *
+  omega
+theorem col_diff [Module.Finite K A] [Module.Finite K B] (hb : NZ I b)
+    (h : ∀ x ∈ A, b*x ∈ B) (hn : ∀ x, b*x ∈ I.restrictScalars K ⊔ B →
+      x ∈ I.restrictScalars K ⊔ A) :
+    col (I ⊔ Ideal.span {b}) B = col I B - col I A := by
+  let C := B ⊓ I.restrictScalars K
+  let f := LinearMap.mulLeft K b
+  have he : A ⊓ C.comap f = A ⊓ I.restrictScalars K := by
+    ext x
+    exact ⟨fun hh => ⟨hh.1,hb x hh.2.2⟩,fun hh => ⟨hh.1,h _ hh.1,I.mul_mem_left _ hh.2⟩⟩
+  have hq : B ⊓ (I ⊔ Ideal.span {b}).restrictScalars K = C ⊔ A.map f := by
+    refine le_antisymm ?_ (sup_le (fun x hx => ⟨hx.1,Ideal.mem_sup_left hx.2⟩) ?_)
+    · intro x hx
+      have ht : x ∈ I ⊔ Ideal.span {b} := hx.2
+      obtain ⟨u,hu,v,hv,eq⟩ := Submodule.mem_sup.mp ht
+      obtain ⟨y,rfl⟩ := Ideal.mem_span_singleton'.mp hv
+      rw [mul_comm] at eq
+      have hy : b*y ∈ I.restrictScalars K ⊔ B :=
+        Submodule.mem_sup.mpr ⟨-u,I.neg_mem hu,x,hx.1,by rw [← eq,neg_add_cancel_left]⟩
+      obtain ⟨w,hw,z,hz,rfl⟩ := Submodule.mem_sup.mp (hn y hy)
+      rw [mul_add,← add_assoc] at eq
+      refine Submodule.mem_sup.mpr ⟨u+b*w,⟨?_,I.add_mem hu (I.mul_mem_left _ hw)⟩,b*z,⟨z,hz,rfl⟩,eq⟩
+      rw [show u+b*w = x-b*z by rw [← eq,add_sub_cancel_right]]
+      exact B.sub_mem hx.1 (h _ hz)
+    · rintro _ ⟨x,hx,rfl⟩
+      exact ⟨h _ hx,Ideal.mem_sup_right (Ideal.mem_span_singleton'.mpr ⟨x,mul_comm x b⟩)⟩
+  have h0 := add_rank A _ C f he
+  rw [col_eq,hq,h0,col_eq,col_eq]
+  unfold C
+  omega
+def RankStep (A B : Submodule K L) (I J : Ideal L) :=
+  ∃ n : ℕ, ∀ j ≥ n, ∀ i, col J (cell A B i (j+1)) =
+    col I (cell A B i (j+1)) - col I (cell A B i j)
+theorem Filtered.rank [Module.Finite K A] [Module.Finite K B]
+    (h : Filtered A B I b) (hb : NZ I b) (hm : b ∈ B) :
+    RankStep A B I (I ⊔ Ideal.span {b}) := by
+  obtain ⟨n,hn⟩ := h
+  exact ⟨n,fun j hj i => col_diff hb (fun _ hx => cell_mul_right hm hx) (hn j hj i)⟩
+end Atlas71.Multi
+end
+end
+
+/- AtlasSaturation71 -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 12000
+noncomputable section
+namespace Atlas71.Multi
+open AddMonoidAlgebra Module Finset
+open scoped Classical
+variable {K L ι : Type*} [Field K] [CommRing L] [Algebra K L] [Fintype ι]
+variable {V : ι → Submodule K L} {A B : Submodule K L}
+variable {I J H : Ideal L} {x y b : L} {i j m n : ℕ}
+def satChain (J : Ideal L) (b : L) : ℕ →o Ideal L where
+  toFun := fun n => J.colon {b^n}
+  monotone' := by
+    rintro n m h x hx
+    obtain ⟨k,rfl⟩ := Nat.exists_eq_add_of_le h
+    change x ∈ J.colon {b^(n+k)}
+    rw [pow_add]
+    apply Submodule.mem_colon_singleton.mpr
+    change x*(b^n*b^k) ∈ J
+    rw [← mul_assoc]
+    exact J.mul_mem_right _ (Submodule.mem_colon_singleton.mp hx : x*b^n ∈ J)
+theorem sat_nz [IsNoetherianRing L] (J : Ideal L) (b : L) :
+    ∃ n : ℕ, NZ (J.colon {b^n}) b := by
+  obtain ⟨n,hn⟩ := monotone_stabilizes_iff_noetherian.mpr
+    (inferInstance : IsNoetherian L L) (satChain J b)
+  refine ⟨n,?_⟩
+  intro x hx
+  change x ∈ satChain J b n
+  rw [hn (n+1) (by omega)]
+  change x ∈ J.colon {b^(n+1)}
+  apply Submodule.mem_colon_singleton.mpr
+  change x*b^(n+1) ∈ J
+  rw [pow_succ',← mul_assoc,mul_comm x]
+  exact Submodule.mem_colon_singleton.mp hx
+def HighAgree (A B : Submodule K L) (J I : Ideal L) : Prop :=
+  ∃ n : ℕ, ∀ j ≥ n, ∀ i, ∀ x ∈ cell A B i j, x ∈ I → x ∈ J
+theorem HighAgree.col_eqn (h : HighAgree A B J I) (hj : J ≤ I)
+    [Module.Finite K A] [Module.Finite K B] :
+    ∃ n : ℕ, ∀ j ≥ n, ∀ i, col I (cell A B i j) = col J (cell A B i j) := by
+  obtain ⟨n,hn⟩ := h
+  refine ⟨n,?_⟩
+  intro j h i
+  have he : cell A B i j ⊓ I.restrictScalars K = cell A B i j ⊓ J.restrictScalars K := by
+    ext x
+    exact ⟨fun hx => ⟨hx.1,hn j h i _ hx.1 hx.2⟩,fun hx => ⟨hx.1,hj hx.2⟩⟩
+  rw [col_eq,col_eq,he]
+theorem HighAgree.avoid (h : HighAgree A B J I) (ha : Ample A)
+    (hJ : J ≤ H) (hp : H.IsPrime) (hb : b ∈ B) (hn : b ∉ H) : I ≤ H := by
+  obtain ⟨n,hr⟩ := h
+  intro x hx
+  obtain ⟨i,hi⟩ := ha.elem x
+  have h₀ := hJ (hr n le_rfl i _ (Submodule.mul_mem_mul hi (B.pow_mem_pow hb n))
+    (I.mul_mem_right _ hx))
+  exact (hp.mem_or_mem h₀).resolve_right (fun h => hn (hp.mem_of_pow_mem n h))
+theorem saturation [Infinite K] [IsNoetherianRing L] (J : Ideal L) (A B : Submodule K L)
+    [Module.Finite K A] [Module.Finite K B] :
+    ∃ b ∈ B, ∃ n : ℕ, NZ (J.colon {b^n}) b ∧ HighAgree A B J (J.colon {b^n}) := by
+  have := (Good.one (K:=K) (L:=L)).2
+  obtain ⟨b,hb,r,hr⟩ := (kernel (pencil A B) 1 J).regular true
+  have hb' : b ∈ B := hb
+  obtain ⟨n,hn⟩ := sat_nz J b
+  refine ⟨b,hb',n,hn,r,?_⟩
+  intro j hj i x hx hh
+  have hm : x*b^n ∈ J := Submodule.mem_colon_singleton.mp hh
+  clear hh hn
+  induction n generalizing x j with
+  | zero => simpa using hm
+  | succ n ih =>
+    have hc : b*x ∈ cell A B i (j+1) := cell_mul_right hb' hx
+    have ht := ih (j+1) (by omega : r ≤ j+1) (b*x) hc (by
+      rw [pow_succ',← mul_assoc,mul_comm x] at hm
+      exact hm)
+    have h₁ : x ∈ sheet (pencil A B) 1 (pair i j) := by
+      rw [sheet,mul_one,piece_pair];exact hx
+    have h₂ : b*x ∈ (kernel (pencil A B) 1 J).sub (pair i j + unitAt true) := by
+      rw [pair_succ]
+      refine ⟨?_,ht⟩
+      rw [sheet,mul_one,piece_pair];exact hc
+    exact (hr (pair i j) hj x h₁ h₂).2
+end Atlas71.Multi
+end
+end
+
+/- AtlasRegularCut71 -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 12000
+noncomputable section
+namespace Atlas71.Multi
+open AddMonoidAlgebra Module Finset
+open scoped Classical
+variable {K L ι : Type*} [Field K] [CommRing L] [Algebra K L] [Fintype ι]
+variable {V : ι → Submodule K L} {A B : Submodule K L}
+open MvPolynomial Koala73.Geometry
+variable {σ : Type*} [Finite σ]
+local notation "R" => MvPolynomial σ K
+variable {U : ι → Submodule K (MvPolynomial σ K)} {I J : Ideal (MvPolynomial σ K)}
+variable {D E : Submodule K (MvPolynomial σ K)} {l r : List (Submodule K (MvPolynomial σ K))}
+variable {n : ℕ}
+variable [Infinite K] {g : MvPolynomial σ K}
+theorem NZ.dim_lt (hg : NZ I g) (hi : I ≤ J) (h : g ∈ J) (hp : J ≠ ⊤) : dim J < dim I := by
+  let A := standard σ K
+  let P := I ⊔ Ideal.span {g}
+  have hj : P ≤ J := sup_le hi (Ideal.span_le.mpr (Set.singleton_subset_iff.mpr h))
+  have hd := dim_anti (show I ≤ P from le_sup_left)
+  suffices dim P < dim I from (dim_anti hj).trans_lt this
+  by_contra! hh
+  have hD : Good A := standard_good σ K
+  have hs := symbol_split (ProperList.replicate hD (dim P)) (I:=I) (by simpa using hh) g
+  rw [hg.colon] at hs
+  have h₀ : symbol P (List.replicate (dim P) A) ≤ 0 := by unfold P at *;omega
+  have hu := deg_positive (ne_top_of_le_ne_top hp hj) hD (standard_ample σ K)
+  unfold deg mixed at hu
+  exact (not_le_of_gt hu) (by exact_mod_cast h₀)
+theorem NZ.cut_dim (hg : NZ I g) (hd : dim I ≤ n+1) : dim (I ⊔ Ideal.span {g}) ≤ n := by
+  by_cases he : I ⊔ Ideal.span {g} = ⊤
+  · rw [he];simp [dim]
+  · have h := hg.dim_lt le_sup_left (Ideal.mem_sup_right (Ideal.mem_span_singleton_self _)) he
+    omega
+theorem NZ.symbol_cut (hl : ProperList l) (hd : dim I ≤ l.length+1)
+    (hD : Good D) (hn : NZ I g) (hg : g ∈ D) :
+    symbol (I ⊔ Ideal.span {g}) l ≤ symbol I (D::l) := by
+  have hv := canon_valid (hl.cons hD)
+  have he : ∀ A ∈ D::l, ∃ i, canon (D::l) i = A := fun _ h => canon_mem h
+  have hf : ∀ A ∈ l, ∃ i, canon (D::l) i = A := fun A h => he A (by simp [h])
+  let J := I ⊔ Ideal.span {g}
+  have hj : I ≤ J := le_sup_left
+  have h₀ := gap_moves hv hf hD hj (Ideal.mem_sup_right (Ideal.mem_span_singleton_self g)) hg
+  have hh : dim J ≤ l.length := hn.cut_dim hd
+  have h₁ := eval_symbol hv hf hh hD
+  have h₂ := symbol_fixed hv he (I:=I) hd
+  obtain ⟨d,ha,hb,hc⟩ := (h₀.both (h₁.both h₂)).use
+  rw [hn.colon,hb] at ha
+  rw [moves_cons] at hc
+  rw [← hc]
+  exact le_sub_iff_add_le.mpr ha
+theorem NZ.mixed_cut (hn : NZ I g) (hl : ProperList l) (hd : dim I ≤ l.length+1)
+    (hD : Good D) (hg : g ∈ D) : mixed (I ⊔ Ideal.span {g}) l ≤ mixed I (D::l) := by
+  simp only [mixed]
+  exact_mod_cast hn.symbol_cut hl hd hD hg
+theorem NZ.mass_zero (hn : NZ I g) (T : JetTest σ K) (hg : g ∈ T.center)
+    (hi : dim I ≤ n) (ht : n ≤ dim T.center) : T.mass n I = 0 :=
+  T.away (fun he => not_le_of_gt (hn.dim_lt he hg T.prime.ne_top) (hi.trans ht))
+end Atlas71.Multi
+end
+end
+
+/- AtlasOrbit71 -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 12000
+noncomputable section
+namespace Atlas71.Multi
+open AddMonoidAlgebra Module Finset
+open scoped Classical
+variable {K L ι : Type*} [Field K] [CommRing L] [Algebra K L] [Fintype ι]
+variable {V : ι → Submodule K L} {A B : Submodule K L}
+open MvPolynomial Koala73.Geometry
+variable {σ : Type*} [Finite σ]
+local notation "R" => MvPolynomial σ K
+variable {U : ι → Submodule K (MvPolynomial σ K)} {I J : Ideal (MvPolynomial σ K)}
+variable {D E : Submodule K (MvPolynomial σ K)} {l r : List (Submodule K (MvPolynomial σ K))}
+variable {n : ℕ}
+variable [Infinite K] {g : MvPolynomial σ K}
+structure OrbitStep (A B : Submodule K R) (I J : Ideal R) (n : ℕ) (S : List (Ideal R)) : Prop where
+  dim_le : dim J ≤ n
+  free : ∃ z ∈ B, NZ J z
+  mono : I ≤ J
+  rank : RankStep A B I J
+  has : ∀ P ∈ S, P.IsPrime ∧ I ≤ P ∧ hull B ≤ P ∧ dim P = n
+  globals : ∀ l : List (Submodule K R), ProperList l → l.length = n →
+    ∀ D : Submodule K R, Good D → B ≤ D →
+    (S.map (fun P => mixed P l)).sum + mixed J l ≤ mixed I (D::l)
+  germs : ∀ (T : JetTest σ K) (t : ℕ), (∀ b ∈ B, T.order b t) →
+    t * T.mass (n+1) I ≤ (S.map (T.mass n)).sum + T.mass n J
+theorem orbit_step (hD : Good D) (ha : Ample D) [Module.Finite K E]
+    (hd : dim I ≤ n+1) (hf : ∃ z ∈ E, NZ I z) :
+    ∃ J S, OrbitStep D E I J n S := by
+  have := hD.2
+  obtain ⟨⟨b,hb⟩,hn,ht⟩ := (general_filtered ha hD hf).choose
+  let P := I ⊔ Ideal.span {b}
+  have hp : dim P ≤ n := hn.cut_dim hd
+  obtain ⟨z,hz,m,hnz,hq⟩ := saturation P D E
+  let J := P.colon {z^m}
+  have hpj : P ≤ J := Ideal.le_colon
+  have hj := (dim_anti hpj).trans hp
+  let Q := P ⊔ Ideal.span {z^m}
+  have hpq : P ≤ Q := le_sup_left
+  obtain ⟨S,hS⟩ := weighted_cycle Q ((dim_anti hpq).trans hp)
+  refine ⟨J,S,hj,⟨z,hz,hnz⟩,le_trans le_sup_left hpj,?_,?_,?_,?_⟩
+  · obtain ⟨u,hu⟩ := ht.rank hn hb
+    obtain ⟨v,hv⟩ := hq.col_eqn hpj
+    refine ⟨u+v,fun j h i => ?_⟩
+    rw [hv (j+1) (by omega),hu j (by omega)]
+  · intro L hL
+    obtain ⟨prime,hle,he⟩ := hS.has L hL
+    have hl := hpq.trans hle
+    refine ⟨prime,le_trans le_sup_left hl,Ideal.span_le.mpr ?_,he⟩
+    intro x hx
+    by_contra h
+    have h₁ := hq.avoid ha hl prime hx h
+    have h₂ : z^m ∈ L := hle (Ideal.mem_sup_right (Ideal.mem_span_singleton_self _))
+    have h₃ := (hnz.pow m).dim_lt h₁ h₂ prime.ne_top
+    exact (not_lt.mpr (hj.trans he.ge)) h₃
+  · intro l hl he A hA hle
+    rw [mixed_list,mixed,mixed,← Int.cast_add]
+    apply Int.cast_le.mpr
+    exact (add_le_add_left (hS.budget l hl he) _).trans
+      ((symbol_split hl (I:=P) (by omega) (z^m)).trans
+        (hn.symbol_cut hl (by omega) hA (hle hb)))
+  · intro T t ho
+    exact (T.cut_mass (ho b hb) hd hp).trans
+      ((T.split_mass (z^m) hp).trans (add_le_add_left (hS.germs T) _))
+theorem OrbitStep.end_germ {S : List (Ideal R)} (h : OrbitStep D E I J n S)
+    (T : JetTest σ K) (he : hull E ≤ T.center) (ht : n ≤ dim T.center) :
+    T.mass n J = 0 := by
+  obtain ⟨b,hb,hn⟩ := h.free
+  exact hn.mass_zero T (he (Ideal.subset_span hb)) h.dim_le ht
+end Atlas71.Multi
+end
+end
+
+/- AtlasMotion71 -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 12000
+noncomputable section
+namespace Atlas71.Multi
+open AddMonoidAlgebra Module Finset
+open scoped Classical
+variable {K L ι : Type*} [Field K] [CommRing L] [Algebra K L] [Fintype ι]
+variable {V : ι → Submodule K L} {A B : Submodule K L}
+variable {I J H : Ideal L} {x y b : L} {i j m n : ℕ}
+def ranks (A B : Submodule K L) (I : Ideal L) : Table := fun i j => col I (cell A B i j)
+def Motion (A B : Submodule K L) (I : Ideal L) (n : ℕ) (d : ℕ → ℕ) : Prop :=
+  ∀ u v : ℕ, u+v=n → ∃ k : ℕ, ∀ i j, k ≤ i → k ≤ j → delta u v (ranks A B I) i j = d v
+variable {d : ℕ → ℕ}
+theorem Motion.step (h : Motion A B I (n+1) d) (s : RankStep A B I J) :
+    Motion A B J n (fun i => d (i+1)) := by
+  intro u v he
+  obtain ⟨k,hk⟩ := h u (v+1) (by omega)
+  obtain ⟨r,hr⟩ := s
+  have hm : ∀ i j, 0 ≤ i → r ≤ j → Atlas71.col (ranks A B I) i j = ranks A B J (i+0) (j+1) :=
+    fun i j _ h => (hr j h i).symm
+  refine ⟨k+r+1,?_⟩
+  intro i j hi hj
+  obtain ⟨t,rfl⟩ := Nat.exists_eq_add_of_le (show 1 ≤ j by omega)
+  rw [Nat.add_comm 1 t]
+  exact (delta_shift hm u v i t (Nat.zero_le _) (by omega)).symm.trans (hk i t (by omega) (by omega))
+theorem Coeff_shift {f : ℕ → ℤ} {c : ℤ} (h : Coeff f n c) (a : ℕ) :
+    Coeff (fun m => f (m+a)) n c := by
+  obtain ⟨k,hk⟩ := h
+  have hh (r m : ℕ) : diff^[r] (fun m => f (m+a)) m = diff^[r] f (m+a) := by
+    induction r generalizing m with
+    | zero => rfl
+    | succ r ih =>
+      rw [Function.iterate_succ_apply',Function.iterate_succ_apply',diff,diff,
+        ih,ih,show m+1+a=m+a+1 by omega]
+  exact ⟨k,fun m hm => (hh n m).trans (hk _ (by omega))⟩
+theorem Motion.pure (h : Motion A B I n d) :
+    ∃ j : ℕ, Coeff (fun m => col I (cell A B m j)) n (d 0) := by
+  obtain ⟨k,hk⟩ := h n 0 rfl
+  have hh (r m : ℕ) : diff^[r] (fun m => col I (cell A B m k)) m =
+      delta r 0 (ranks A B I) m k := by
+    induction r generalizing m with
+    | zero => rfl
+    | succ r ih =>
+      rw [Function.iterate_succ_apply',diff,delta_succ,row,ih,ih]
+  exact ⟨k,k,fun m hm => (hh n m).trans (hk _ _ hm le_rfl)⟩
+theorem Motion.coefficient (h : Motion A B I n d)
+    (hA : Good A) (ha : Ample A) [Module.Finite K B] (hf : ∃ z ∈ B, NZ I z)
+    {r : ℤ} (hc : Coeff (fun m => col I (A^m)) n r) : r = d 0 := by
+  obtain ⟨j,hj⟩ := h.pure
+  obtain ⟨z,hz,hn⟩ := hf
+  have := hA.2
+  refine le_antisymm (hc.compare hj ⟨0,?_⟩) ?_
+  · intro m _
+    have := (hA.pow m).2
+    exact col_inj (hn.pow j) (fun x hx => by rw [mul_comm]; exact Submodule.mul_mem_mul hx (B.pow_mem_pow hz j))
+  · obtain ⟨a,ha'⟩ := ha (B^j) (Module.Finite.iff_fg.mpr ((Submodule.FG.of_finite (N:=B)).pow _))
+    refine hj.compare (Coeff_shift hc a) ⟨0,?_⟩
+    intro m _
+    have := (hA.pow (m+a)).2
+    have ht : cell A B m j ≤ A^(m+a) := by
+      rw [pow_add]
+      exact Submodule.mul_le.mpr fun _ hx _ hy => Submodule.mul_mem_mul hx (ha' hy)
+    unfold col
+    exact_mod_cast Submodule.finrank_mono
+      (Submodule.map_mono (f:=(Ideal.Quotient.mkₐ K I).toLinearMap) ht)
+open MvPolynomial Koala73.Geometry
+variable {σ : Type*} [Finite σ]
+local notation "R" => MvPolynomial σ K
+variable {U : ι → Submodule K (MvPolynomial σ K)} {I J : Ideal (MvPolynomial σ K)}
+variable {D E : Submodule K (MvPolynomial σ K)} {l r : List (Submodule K (MvPolynomial σ K))}
+variable {n : ℕ}
+variable [Infinite K] {g : MvPolynomial σ K}
+theorem Motion.identity (h : Motion D E I n d)
+    (hD : Good D) (ha : Ample D) [Module.Finite K E] (hf : ∃ z ∈ E, NZ I z)
+    (hd : dim I ≤ n) (hp : 0 < d 0) : dim I = n ∧ deg I D = d 0 := by
+  have hc := pure_symbol I hD ha hd
+  have he := h.coefficient hD ha hf hc
+  rw [he] at hc
+  have hi : I ≠ ⊤ := by
+    rintro rfl
+    have he' : Coeff (fun m => col (⊤ : Ideal R) (D^m)) n 0 := by
+      have h0 (m : ℕ) : col (⊤ : Ideal R) (D^m) = 0 := by
+        have := (hD.pow m).2
+        rw [col_eq,Submodule.restrictScalars_top,inf_top_eq,sub_self]
+      have hh (r m : ℕ) : diff^[r] (fun m => col (⊤ : Ideal R) (D^m)) m = 0 := by
+        induction r generalizing m with
+        | zero => exact h0 m
+        | succ r ih => rw [Function.iterate_succ_apply',diff,ih,ih,sub_self]
+      exact ⟨0,fun m _ => hh n m⟩
+    have := hc.unique he'
+    omega
+  exact pure_identify hi hD ha hp hc
+end Atlas71.Multi
+end
+end
+
+/- AtlasInitial71 -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 12000
+noncomputable section
+namespace Atlas71.Multi
+open Module MvPolynomial Koala73.Geometry
+open scoped Classical
+universe uK
+variable {σ K L : Type uK} [Field K] [Field L] [Algebra K L]
+local notation "R" => MvPolynomial σ K
+variable {A B : Submodule K (MvPolynomial σ K)} {φ : MvPolynomial σ K →ₐ[K] L} {c : L} {n : ℕ}
+theorem scaled_prod (A B : Submodule K R) (φ : R →ₐ[K] L) (a b : L) :
+    scaled φ A a * scaled φ B b = scaled φ (A*B) (a*b) := by
+  apply le_antisymm
+  · apply Submodule.mul_le.mpr
+    rintro _ ⟨_,⟨x,hx,rfl⟩,rfl⟩ _ ⟨_,⟨y,hy,rfl⟩,rfl⟩
+    change a*φ x*(b*φ y) ∈ _
+    rw [mul_mul_mul_comm,← map_mul]
+    exact scaled_mem (Submodule.mul_mem_mul hx hy) _
+  · rintro _ ⟨_,⟨x,hx,rfl⟩,rfl⟩
+    apply Submodule.mul_induction_on (C:=fun x => a*b*φ x ∈ scaled φ A a * scaled φ B b) hx
+    · intro x hx y hy
+      change a*b*φ (x*y) ∈ _
+      rw [map_mul,mul_mul_mul_comm]
+      exact Submodule.mul_mem_mul (scaled_mem hx _) (scaled_mem hy _)
+    · intro x y hx hy
+      rw [map_add,mul_add]; exact Submodule.add_mem _ hx hy
+theorem scaled_zero (φ : R →ₐ[K] L) : scaled φ 1 1 = 1 := by
+  refine le_antisymm ?_ (Submodule.one_le.mpr ?_)
+  · rintro _ ⟨_,⟨x,hx,rfl⟩,rfl⟩
+    obtain ⟨a,rfl⟩ := Submodule.mem_one.mp hx
+    change 1*φ (algebraMap K R a) ∈ _
+    rw [one_mul,AlgHom.commutes]
+    exact Submodule.mem_one.mpr ⟨_,rfl⟩
+  · simpa only [map_one,one_mul] using
+      (scaled_mem (φ:=φ) (Submodule.one_le.mp (le_refl (1:Submodule K R))) 1)
+theorem scaled_pow (φ : R →ₐ[K] L) (A : Submodule K R) (c : L) (m : ℕ) :
+    (scaled φ A c)^m = scaled φ (A^m) (c^m) := by
+  induction m with
+  | zero => simp only [pow_zero,scaled_zero]
+  | succ m ih => rw [pow_succ,ih,scaled_prod,pow_succ,pow_succ]
+theorem scaled_plain (φ : R →ₐ[K] L) (A : Submodule K R) :
+    scaled φ A 1 = A.map φ.toLinearMap := by simp [scaled]
+theorem scaled_table (hm : RationalModel φ) (hc : c ≠ 0)
+    (A B : Submodule K R) [Module.Finite K A] [Module.Finite K B] :
+    H (A.map φ.toLinearMap) (scaled φ B c) = ranks A B ⊥ := by
+  funext i j
+  have he : Atlas71.cell (A.map φ.toLinearMap) (scaled φ B c) (i,j) =
+      scaled φ (cell A B i j) (c^j) := by
+    change (A.map φ.toLinearMap)^i * (scaled φ B c)^j = _
+    rw [← scaled_plain,scaled_pow,scaled_pow,scaled_prod,one_pow,one_mul,cell]
+  rw [H,Hilb,he,scaled_rank hm.injective _ (pow_ne_zero _ hc),ranks,col_eq,
+    Submodule.restrictScalars_bot,inf_bot_eq]
+  simp
+theorem scaled_motion (hm : RationalModel φ) (hc : c ≠ 0)
+    [Module.Finite K A] [Module.Finite K B]
+    (p : Atlas71.Profile (A.map φ.toLinearMap) (scaled φ B c) n) : Motion A B ⊥ n p.d := by
+  intro u v h
+  obtain ⟨k,hk⟩ := p.degree u v h
+  rw [scaled_table hm hc A B] at hk
+  exact ⟨k,fun i j hi hj => hk i j (by omega) (fun _ => hi) (fun _ => hj)⟩
+end Atlas71.Multi
+end
+end
+
+/- AtlasPowerCol71 -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 12000
+noncomputable section
+namespace Atlas71.Multi
+open AddMonoidAlgebra Module Finset
+open scoped Classical
+variable {K L ι : Type*} [Field K] [CommRing L] [Algebra K L] [Fintype ι]
+variable {V : ι → Submodule K L} {A B : Submodule K L}
+variable {I J H : Ideal L} {x y b : L} {i j m n : ℕ}
+theorem col_div [Module.Finite K A] [Module.Finite K B]
+    (h : ∀ x ∈ A, b*x ∈ B) (hn : ∀ x, b*x ∈ I.restrictScalars K ⊔ B →
+      x ∈ (I.colon {b}).restrictScalars K ⊔ A) :
+    col (I ⊔ Ideal.span {b}) B = col I B - col (I.colon {b}) A := by
+  let C := B ⊓ I.restrictScalars K
+  let f := LinearMap.mulLeft K b
+  have hiff (x : L) : b*x ∈ I ↔ x ∈ I.colon {b} := by
+    rw [mul_comm,Submodule.mem_colon_singleton];rfl
+  have he : A ⊓ C.comap f = A ⊓ (I.colon {b}).restrictScalars K := by
+    ext x
+    exact ⟨fun hh => ⟨hh.1,(hiff x).mp hh.2.2⟩,fun hh => ⟨hh.1,h _ hh.1,(hiff x).mpr hh.2⟩⟩
+  have hq : B ⊓ (I ⊔ Ideal.span {b}).restrictScalars K = C ⊔ A.map f := by
+    refine le_antisymm ?_ (sup_le (fun x hx => ⟨hx.1,Ideal.mem_sup_left hx.2⟩) ?_)
+    · intro x hx
+      have ht : x ∈ I ⊔ Ideal.span {b} := hx.2
+      obtain ⟨u,hu,v,hv,eq⟩ := Submodule.mem_sup.mp ht
+      obtain ⟨y,rfl⟩ := Ideal.mem_span_singleton'.mp hv
+      rw [mul_comm] at eq
+      have hy : b*y ∈ I.restrictScalars K ⊔ B :=
+        Submodule.mem_sup.mpr ⟨-u,I.neg_mem hu,x,hx.1,by rw [← eq,neg_add_cancel_left]⟩
+      obtain ⟨w,hw,z,hz,rfl⟩ := Submodule.mem_sup.mp (hn y hy)
+      rw [mul_add,← add_assoc] at eq
+      refine Submodule.mem_sup.mpr ⟨u+b*w,⟨?_,I.add_mem hu ((hiff w).mpr hw)⟩,b*z,⟨z,hz,rfl⟩,eq⟩
+      rw [show u+b*w = x-b*z by rw [← eq,add_sub_cancel_right]]
+      exact B.sub_mem hx.1 (h _ hz)
+    · rintro _ ⟨x,hx,rfl⟩
+      exact ⟨h _ hx,Ideal.mem_sup_right (Ideal.mem_span_singleton'.mpr ⟨x,mul_comm x b⟩)⟩
+  have h0 := add_rank A _ C f he
+  rw [col_eq,hq,h0,col_eq,col_eq]
+  unfold C
+  omega
+theorem col_mono [Module.Finite K B] (I : Ideal L) (h : A ≤ B) :
+    col I A ≤ col I B := by
+  unfold col
+  exact_mod_cast Submodule.finrank_mono
+    (Submodule.map_mono (f:=(Ideal.Quotient.mkₐ K I).toLinearMap) h)
+theorem col_le [Module.Finite K A] (h : I ≤ J) : col J A ≤ col I A := by
+  rw [col_eq,col_eq]
+  have hp : A ⊓ I.restrictScalars K ≤ A ⊓ J.restrictScalars K :=
+    inf_le_inf_left _ (fun _ hx => h hx)
+  have := Submodule.finrank_mono hp
+  omega
+theorem col_power [Module.Finite K A] (b : L) (h : ∀ x, b*x ∈ A → x ∈ A) (r : ℕ) :
+    col (Ideal.span {b^r}) A ≤ (r:ℤ) * col (Ideal.span {b}) A := by
+  induction r with
+  | zero =>
+    rw [pow_zero,Ideal.span_singleton_one,col_eq,Submodule.restrictScalars_top,inf_top_eq]
+    simp
+  | succ r ih =>
+    let I := Ideal.span {b^(r+1)}
+    let D := A.comap (LinearMap.mulLeft K b)
+    have hd : D ≤ A := fun x hx => h x hx
+    have : Module.Finite K D := Submodule.finiteDimensional_of_le hd
+    have hl : Ideal.span {b^r} ≤ I.colon {b} := by
+      apply Ideal.span_le.mpr
+      apply Set.singleton_subset_iff.mpr
+      apply Submodule.mem_colon_singleton.mpr
+      change b^r*b ∈ I
+      rw [← pow_succ]
+      exact Ideal.mem_span_singleton_self _
+    have hi : I ≤ Ideal.span {b} := by
+      apply Ideal.span_le.mpr
+      exact Set.singleton_subset_iff.mpr (Ideal.mem_span_singleton'.mpr ⟨b^r,(pow_succ _ _).symm⟩)
+    have hn : ∀ x, b*x ∈ I.restrictScalars K ⊔ A → x ∈ (I.colon {b}).restrictScalars K ⊔ D := by
+      intro x hx
+      obtain ⟨u,hu,v,hv,eq⟩ := Submodule.mem_sup.mp hx
+      obtain ⟨y,hy⟩ := Ideal.mem_span_singleton'.mp (hi hu)
+      refine Submodule.mem_sup.mpr ⟨y,Submodule.mem_colon_singleton.mpr (hy.symm ▸ hu : y*b ∈ I),
+        x-y,?_,add_sub_cancel _ _⟩
+      change b*(x-y) ∈ A
+      rw [mul_sub,mul_comm b y,hy,← eq,add_sub_cancel_left]
+      exact hv
+    have he := col_div (b:=b) (I:=I) (B:=A) (A:=D) (fun _ hx => hx) hn
+    rw [sup_eq_right.mpr hi] at he
+    have hh := ((col_mono (I.colon {b}) hd).trans (col_le hl)).trans ih
+    rw [Nat.cast_succ,add_mul,one_mul]
+    change col I A ≤ _
+    omega
+end Atlas71.Multi
+end
+end
+
+/- AtlasTower71 -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 12000
+noncomputable section
+namespace Atlas71.Multi
+open AddMonoidAlgebra Module Finset
+open scoped Classical
+variable {K L ι : Type*} [Field K] [CommRing L] [Algebra K L] [Fintype ι]
+variable {V : ι → Submodule K L} {A B : Submodule K L}
+variable {I J H : Ideal L} {x y b : L} {i j m n : ℕ}
+theorem Ample.inc (ha : Ample A) (h : A ≤ B) : Ample B := by
+  intro D hd
+  obtain ⟨n,hn⟩ := ha D hd
+  refine ⟨n,hn.trans ?_⟩
+  clear hn
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [pow_succ,pow_succ]
+    exact Submodule.mul_le.mpr fun _ hx _ hy => Submodule.mul_mem_mul (ih hx) (h hy)
+theorem le_prod (hB : 1 ∈ B) : A ≤ A*B := fun _ hx => by
+  simpa only [mul_one] using Submodule.mul_mem_mul hx hB
+theorem pencil_good (ha : Ample A) (hA : Good A) (hB : Good B) : Valid (pencil A B) := by
+  refine ⟨?_,ha.inc ?_⟩
+  · intro t;cases t; exact hA;exact hB
+  · rw [product,piece_pair,cell,pow_one,pow_one]
+    exact le_prod hB.1
+theorem cell_moves (A B : Submodule K L) (I : Ideal L) (u v i j : ℕ) :
+    moves (List.replicate v B ++ List.replicate u A) (col I) (cell A B i j) =
+    delta u v (ranks A B I) i j := by
+  induction v generalizing i j with
+  | zero =>
+    simp only [List.replicate_zero,List.nil_append]
+    induction u generalizing i with
+    | zero => rfl
+    | succ u ih =>
+      rw [List.replicate_succ,moves_cons,show cell A B i j * A = cell A B (i+1) j
+        by rw [cell,cell,pow_succ,mul_right_comm],ih,ih,delta_succ,row]
+  | succ v ih =>
+    rw [List.replicate_succ,List.cons_append,moves_cons,
+      show cell A B i j * B = cell A B i (j+1) by rw [cell,cell,pow_succ,mul_assoc],ih,ih]
+    unfold delta
+    rw [Function.iterate_succ_apply' Atlas71.col,commute.iterate_left u]
+    rfl
+theorem diff_cell (A B : Submodule K L) (I : Ideal L) (n i j : ℕ) :
+    moves (List.replicate n A) (col I) (cell A B i j) =
+    diff^[n] (fun m => col I (cell A B m j)) i := by
+  induction n generalizing i with
+  | zero => rfl
+  | succ n ih =>
+    rw [List.replicate_succ,moves_cons,show cell A B i j * A = cell A B (i+1) j
+      by rw [cell,cell,pow_succ,mul_right_comm],ih,ih,Function.iterate_succ_apply',diff]
+open MvPolynomial Koala73.Geometry
+variable {σ : Type*} [Finite σ]
+local notation "R" => MvPolynomial σ K
+variable {U : ι → Submodule K (MvPolynomial σ K)} {I J : Ideal (MvPolynomial σ K)}
+variable {D E : Submodule K (MvPolynomial σ K)} {l r : List (Submodule K (MvPolynomial σ K))}
+variable {n : ℕ}
+variable [Infinite K] {g : MvPolynomial σ K}
+theorem on_pair (ha : Ample D) (hD : Good D) (hE : Good E)
+    (hl : ∀ A ∈ l, A = D ∨ A = E) (hd : dim I ≤ l.length) :
+    ∃ k : ℕ, ∀ i j, k ≤ i → k ≤ j → moves l (col I) (cell D E i j) = symbol I l := by
+  have he : ∀ A ∈ l, ∃ t, pencil D E t = A := by
+    intro A h
+    exact (hl _ h).elim (fun h' => ⟨false,h'.symm⟩) (fun h' => ⟨true,h'.symm⟩)
+  obtain ⟨k,hk⟩ := High.uniform (symbol_fixed (pencil_good ha hD hE) he hd)
+  refine ⟨k,fun i j hi hj => ?_⟩
+  have hh := hk (pair i j) (by intro t;cases t;exact hi;exact hj)
+  rw [piece_pair] at hh
+  exact hh
+theorem symbol_pair (ha : Ample D) (hD : Good D) (hE : Good E)
+    {u v : ℕ} (hd : dim I ≤ u+v) :
+    ∃ k : ℕ, ∀ i j, k ≤ i → k ≤ j →
+      delta u v (ranks D E I) i j =
+      symbol I (List.replicate v E ++ List.replicate u D) := by
+  simp_rw [← cell_moves]
+  apply on_pair ha hD hE _ (by simp;omega)
+  intro A h
+  rcases List.mem_append.mp h with hl|hr
+  · exact .inr (List.mem_replicate.mp hl).2
+  · exact .inl (List.mem_replicate.mp hr).2
+end Atlas71.Multi
+end
+end
+
+/- AtlasCapSymbol71 -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 12000
+noncomputable section
+namespace Atlas71.Multi
+open AddMonoidAlgebra Module Finset
+open scoped Classical
+variable {K L ι : Type*} [Field K] [CommRing L] [Algebra K L] [Fintype ι]
+variable {V : ι → Submodule K L} {A B : Submodule K L}
+variable {I J H : Ideal L} {x y b : L} {i j m n : ℕ}
+def Sharp (A B : Submodule K L) (b : L) :=
+  b ∈ B ∧ b ≠ 0 ∧ ∀ i j x, b^j*x ∈ cell A B i j → x ∈ A^i
+theorem Sharp.trim (hs : Sharp A B b) (hu : 1 ∈ B) (i : ℕ)
+    (x : L) (hx : b*x ∈ A^i) : x ∈ A^i := by
+  apply hs.2.2 i 1 x
+  rw [pow_one,cell,pow_one]
+  exact le_prod hu hx
+theorem Sharp.cap (hs : Sharp A B b) [IsDomain L] (ha : Ample A) (hA : Good A)
+    (hB : Good B) (j : ℕ) :
+    ∃ c : ℕ, ∀ i, col (⊥ : Ideal L) (cell A B i j) - col ⊥ (A^i) ≤
+      (j:ℤ)*col (Ideal.span {b}) (A^(i+c)) := by
+  have := hA.2
+  have := hB.2
+  obtain ⟨c,hc⟩ := ha _ (hB.pow j).2
+  refine ⟨c,fun i => ?_⟩
+  have := (hA.pow i).2
+  have := (hA.pow (i+c)).2
+  have hn : NZ ⊥ (b^j) := fun x h => (mul_eq_zero.mp h).resolve_left (pow_ne_zero _ hs.2.1)
+  have ht : ∀ x ∈ A^i, b^j*x ∈ cell A B i j := by
+    intro x hx;rw [mul_comm]
+    exact Submodule.mul_mem_mul hx (B.pow_mem_pow hs.1 j)
+  have he := col_diff hn ht (by
+    simp only [Submodule.restrictScalars_bot,bot_sup_eq]
+    exact hs.2.2 i j)
+  rw [bot_sup_eq] at he
+  rw [← he]
+  refine (col_mono _ ?_).trans (col_power b (hs.trim hB.1 (i+c)) j)
+  rw [pow_add]
+  exact Submodule.mul_le.mpr fun _ hx _ hy => Submodule.mul_mem_mul hx (hc hy)
+theorem scale_coeff {f : ℕ → ℤ} {r : ℤ} (h : Coeff f n r) (a : ℤ) :
+    Coeff (fun m => a*f m) n (a*r) := by
+  obtain ⟨k,hk⟩ := h
+  have he (u m : ℕ) : diff^[u] (fun m => a*f m) m = a*diff^[u] f m := by
+    induction u generalizing m with
+    | zero => rfl
+    | succ u ih => rw [Function.iterate_succ_apply',diff,ih,ih,
+        Function.iterate_succ_apply',diff,mul_sub]
+  exact ⟨k,fun m hm => (he _ _).trans (congrArg _ (hk _ hm))⟩
+theorem cell_jump (A B : Submodule K L) (I : Ideal L) (n k r : ℕ) {s : ℤ}
+    (h : ∀ i j, k ≤ i → k ≤ j → moves (B::List.replicate n A) (col I) (cell A B i j) = s) :
+    Coeff (fun m => col I (cell A B m (k+r)) - col I (cell A B m k)) n (r*s) := by
+  have aux (a u i : ℕ) : diff^[u] (fun m => col I (cell A B m a) - col I (cell A B m k)) i =
+      moves (List.replicate u A) (col I) (cell A B i a) -
+      moves (List.replicate u A) (col I) (cell A B i k) := by
+    rw [diff_cell,diff_cell]
+    induction u generalizing i with
+    | zero => rfl
+    | succ u ih => simp only [Function.iterate_succ_apply',diff,ih];omega
+  refine ⟨k,?_⟩
+  intro i hi
+  rw [aux]
+  induction r with
+  | zero => simp
+  | succ r ih =>
+    have hr := h i (k+r) hi (by omega)
+    rw [moves_cons,show cell A B i (k+r) * B = cell A B i (k+r+1)
+      by rw [cell,cell,pow_succ,mul_assoc]] at hr
+    rw [← add_assoc,Nat.cast_succ,add_mul,one_mul]
+    omega
+theorem NZ.bot [IsDomain L] (h : b ≠ 0) : NZ ⊥ b :=
+  fun _ hx => (mul_eq_zero.mp hx).resolve_left h
+open MvPolynomial Koala73.Geometry
+variable {σ : Type*} [Finite σ]
+local notation "R" => MvPolynomial σ K
+variable {U : ι → Submodule K (MvPolynomial σ K)} {I J : Ideal (MvPolynomial σ K)}
+variable {D E : Submodule K (MvPolynomial σ K)} {l r : List (Submodule K (MvPolynomial σ K))}
+variable {n : ℕ}
+variable [Infinite K] {g : MvPolynomial σ K}
+theorem Sharp.symbol (hs : Sharp D E g) (ha : Ample D) (hD : Good D) (hE : Good E)
+    (hd : dim (⊥ : Ideal R) ≤ n+1) :
+    symbol ⊥ (E::List.replicate n D) = symbol (Ideal.span {g}) (List.replicate n D) := by
+  have hz := NZ.bot hs.2.1
+  have hp := hz.cut_dim hd
+  rw [bot_sup_eq] at hp
+  refine le_antisymm ?_ ?_
+  · let s := Multi.symbol (⊥ : Ideal R) (E::List.replicate n D)
+    let t := Multi.symbol (Ideal.span {g}) (List.replicate n D)
+    obtain ⟨k,hk⟩ := on_pair (I:=⊥) (l:=E::List.replicate n D) ha hD hE (by
+      intro A h;rcases List.mem_cons.mp h with h|h
+      · exact .inr h
+      · exact .inl (List.mem_replicate.mp h).2) (by simpa using hd)
+    have h (r : ℕ) : (r:ℤ)*s ≤ ((k+r : ℕ):ℤ)*t := by
+      obtain ⟨a,ha'⟩ := hs.cap ha hD hE (k+r)
+      have h₀ := cell_jump D E ⊥ n k r hk
+      have h₁ := scale_coeff (Coeff_shift (pure_symbol _ hD ha hp) a) ((k+r : ℕ):ℤ)
+      refine h₀.compare h₁ ⟨0,fun i _ => ?_⟩
+      have := hD.2
+      have := hE.2
+      have hi : D^i ≤ cell D E i k := le_prod (hE.pow k).1
+      exact (sub_le_sub_left (col_mono ⊥ hi) _).trans (ha' i)
+    suffices s ≤ t from this
+    have hq := h (((k:ℤ)*t).toNat+1)
+    rw [Nat.cast_add k,add_mul (k:ℤ)] at hq
+    by_contra! ht
+    have h₂ := mul_le_mul_of_nonneg_left (show t+1 ≤ s by omega)
+      (Nat.cast_nonneg (α:=ℤ) (((k:ℤ)*t).toNat+1))
+    rw [mul_add,mul_one] at h₂
+    omega
+  · have hc := hz.symbol_cut (ProperList.replicate hD n) (by simpa using hd) hE hs.1
+    simpa only [bot_sup_eq] using hc
+end Atlas71.Multi
+end
+end
+
+/- AtlasMonge71 -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 12000
+noncomputable section
+namespace Atlas71.Multi
+open Module MvPolynomial Koala73.Geometry
+open scoped Classical
+universe uK
+variable {σ K L : Type uK} [Field K] [Field L] [Algebra K L]
+local notation "R" => MvPolynomial σ K
+variable {A B : Submodule K (MvPolynomial σ K)} {φ : MvPolynomial σ K →ₐ[K] L} {c : L} {n : ℕ}
+variable [Finite σ] [Infinite K]
+theorem pair_degree (hm : RationalModel φ) (ha : Ample A) (hA : Good A)
+    (hB : Good B) (hx : ∀ i, MvPolynomial.X i ∈ A) (hy : ∀ i, MvPolynomial.X i ∈ B)
+    {u v : ℕ} (hg : Growth (Rk (A.map φ.toLinearMap)) (u+v))
+    (hd : dim (⊥ : Ideal R) ≤ u+v) :
+    ∃ r : ℕ, Degree (H (A.map φ.toLinearMap) (B.map φ.toLinearMap)) u v r ∧
+      mixed (⊥ : Ideal R) (List.replicate v B ++ List.replicate u A) = r := by
+  have h₁ : (1:L) ∈ A.map φ.toLinearMap := ⟨1,hA.1,map_one φ⟩
+  have h₂ : (1:L) ∈ B.map φ.toLinearMap := ⟨1,hB.1,map_one φ⟩
+  have := hA.2
+  have := hB.2
+  obtain ⟨r,_,hr⟩ := degree_exists h₁ h₂
+    (hm.cover h₁ (fun i => Submodule.mem_map_of_mem (hx i)))
+    (hm.cover h₂ (fun i => Submodule.mem_map_of_mem (hy i))) u v hg
+  refine ⟨r,hr,?_⟩
+  obtain ⟨k,hk⟩ := symbol_pair ha hA hB hd
+  obtain ⟨t,ht⟩ := hr
+  have he := scaled_table hm one_ne_zero A B
+  rw [scaled_plain] at he
+  rw [he] at ht
+  have h := (hk (t+k) (t+k) (by omega) (by omega)).symm.trans
+    (ht _ _ (by omega) (fun _ => by omega) (fun _ => by omega))
+  rw [mixed,h,Int.cast_natCast]
+theorem mixed_index_gen (hm : RationalModel φ) (hA : Good A) (hB : Good B)
+    (hx : ∀ i, MvPolynomial.X i ∈ A) (hy : ∀ i, MvPolynomial.X i ∈ B)
+    (hg : Growth (Rk (A.map φ.toLinearMap)) (n+2))
+    (hd : dim (⊥ : Ideal R) ≤ n+2) :
+    mixed (⊥ : Ideal R) (List.replicate (n+2) A) *
+      mixed (⊥ : Ideal R) (B::B::List.replicate n A) ≤
+      mixed (⊥ : Ideal R) (B::List.replicate (n+1) A) ^ 2 := by
+  have h₁ : (1:L) ∈ A.map φ.toLinearMap := ⟨1,hA.1,map_one φ⟩
+  have h₂ : (1:L) ∈ B.map φ.toLinearMap := ⟨1,hB.1,map_one φ⟩
+  have := hA.2
+  have := hB.2
+  have hf (u v : ℕ) := pair_degree hm (ample_coords hA.1 hx) hA hB hx hy (u:=u) (v:=v)
+  obtain ⟨r,hr,pr⟩ := hf (u:=n+2) (v:=0) hg hd
+  obtain ⟨s,hs,ps⟩ := hf (u:=n+1) (v:=1) hg hd
+  obtain ⟨t,ht,pt⟩ := hf (u:=n) (v:=2) hg hd
+  have he := mixed_index h₁ h₂
+    (hm.cover h₁ (fun i => Submodule.mem_map_of_mem (hx i)))
+    (hm.cover h₂ (fun i => Submodule.mem_map_of_mem (hy i))) n 0 hg hr hs ht
+  simp only [List.replicate_succ,List.replicate_zero,List.nil_append,List.cons_append] at pr ps pt ⊢
+  rw [pr,pt,ps]
+  exact_mod_cast he
+theorem mixed_index_any (hm : RationalModel φ) (hA : Good A) (hB : Good B)
+    (hx : ∀ i, MvPolynomial.X i ∈ A) (hg : Growth (Rk (A.map φ.toLinearMap)) (n+2))
+    (hd : dim (⊥ : Ideal R) ≤ n+2) :
+    mixed (⊥ : Ideal R) (List.replicate (n+2) A) *
+      mixed (⊥ : Ideal R) (B::B::List.replicate n A) ≤
+      mixed (⊥ : Ideal R) (B::List.replicate (n+1) A) ^ 2 := by
+  have hy : ∀ i, MvPolynomial.X i ∈ A*B := fun i => le_prod hB.1 (hx i)
+  have h := mixed_index_gen hm hA (hA.mul hB) hx hy hg hd
+  have hl := ProperList.replicate hA n
+  have hs : dim (⊥ : Ideal R) ≤ (A::List.replicate n A).length+1 := by simpa using hd
+  have hb : dim (⊥ : Ideal R) ≤ (B::List.replicate n A).length+1 := by simpa using hd
+  have ht : dim (⊥ : Ideal R) ≤ (A*B::List.replicate n A).length+1 := by simpa using hd
+  simp only [List.replicate_succ] at h ⊢
+  rw [mixed_mul (hl.cons (hA.mul hB)) ht hA hB,
+    mixed_perm ((hl.cons (hA.mul hB)).cons hA) (by simpa using hd) (List.Perm.swap _ _ _),
+    mixed_perm ((hl.cons (hA.mul hB)).cons hB) (by simpa using hd) (List.Perm.swap _ _ _),
+    mixed_mul (hl.cons hA) hs hA hB,mixed_mul (hl.cons hB) hb hA hB,
+    mixed_perm ((hl.cons hB).cons hA) (by simpa using hd) (List.Perm.swap _ _ _)] at h
+  linarith only [h]
+end Atlas71.Multi
+end
+end
+
+/- AtlasBill71 -/
+section
+set_option maxHeartbeats 1250000
+set_option maxRecDepth 12000
+noncomputable section
+namespace Atlas71.Multi
+open AddMonoidAlgebra Module Finset
+open scoped Classical
+variable {K L ι : Type*} [Field K] [CommRing L] [Algebra K L] [Fintype ι]
+variable {V : ι → Submodule K L} {A B : Submodule K L}
+open MvPolynomial Koala73.Geometry
+variable {σ : Type*} [Finite σ]
+local notation "R" => MvPolynomial σ K
+variable {U : ι → Submodule K (MvPolynomial σ K)} {I J : Ideal (MvPolynomial σ K)}
+variable {D E : Submodule K (MvPolynomial σ K)} {l r : List (Submodule K (MvPolynomial σ K))}
+variable {n : ℕ}
+variable [Infinite K] {g : MvPolynomial σ K}
+def fee (A : Submodule K R) (S : List (Ideal R)) := (S.map (fun P => deg P A)).sum
+omit [Infinite K] in
+theorem fee_eq {S : List (Ideal R)} (h : ∀ P ∈ S, dim P = n) (D : Submodule K R) :
+    fee D S = (S.map (fun P => mixed P (List.replicate n D))).sum := by
+  unfold fee
+  congr 1
+  apply List.map_congr_left
+  intro P hP
+  rw [deg,h P hP]
+structure Stage (A B : Submodule K R) (I : Ideal R) (n : ℕ) (d : ℕ → ℕ) : Prop where
+  good : Good A
+  ample : Ample A
+  finite : Module.Finite K B
+  free : ∃ z ∈ B, NZ I z
+  dim_le : dim I ≤ n
+  motion : Motion A B I n d
+  positive : ∀ i ≤ n, 0 < d i
+variable {d : ℕ → ℕ}
+theorem Stage.dim_deg (p : Stage D E I n d) : dim I = n ∧ deg I D = d 0 :=
+  have := p.finite
+  p.motion.identity p.good p.ample p.free p.dim_le (p.positive _ (Nat.zero_le _))
+omit [Infinite K] in
+theorem Stage.advance (p : Stage D E I (n+1) d) (hf : ∃ z ∈ E, NZ J z)
+    (hd : dim J ≤ n) (h : RankStep D E I J) :
+    Stage D E J n (fun i => d (i+1)) :=
+  ⟨p.good,p.ample,p.finite,hf,hd,p.motion.step h,fun i hi => p.positive _ (by omega)⟩
+theorem Stage.next (p : Stage D E I (n+1) d) :
+    ∃ J S, OrbitStep D E I J n S ∧ Stage D E J n (fun i => d (i+1)) := by
+  have := p.finite
+  obtain ⟨J,S,h⟩ := orbit_step p.good p.ample p.dim_le p.free
+  exact ⟨J,S,h,p.advance h.free h.dim_le h.rank⟩
+theorem Stage.bill (p : Stage D E I (n+1) d) {S : List (Ideal R)}
+    (q : OrbitStep D E I J n S) {M : Submodule K R} (hM : Good M) (hE : E ≤ M) :
+    fee D S + (d 1:ℚ) ≤ mixed I (M::List.replicate n D) := by
+  have h := q.globals _ (ProperList.replicate p.good n) (by simp) _ hM hE
+  obtain ⟨hd,hj⟩ := (p.advance q.free q.dim_le q.rank).dim_deg
+  rw [deg,hd] at hj
+  rw [fee_eq (fun P hP => (q.has P hP).2.2.2) D,← hj]
+  exact h
+theorem Stage.budget (p : Stage D E I (n+1) d) {S : List (Ideal R)}
+    (q : OrbitStep D E I J n S) (hE : E ≤ D) :
+    fee D S ≤ (d 0:ℚ) - (d 1:ℚ) := by
+  obtain ⟨hd,hu⟩ := p.dim_deg
+  rw [deg,hd,List.replicate_succ] at hu
+  exact le_sub_iff_add_le.mpr ((p.bill q p.good hE).trans_eq hu)
+theorem Stage.initial (hD : Good D) (ha : Ample D) (he : E ≠ ⊥) [Module.Finite K E]
+    (hd : dim (⊥ : Ideal R) ≤ n) (h : Motion D E ⊥ n d)
+    (hp : ∀ i ≤ n, 0 < d i) : Stage D E ⊥ n d := by
+  obtain ⟨b,hb,hn⟩ := Submodule.exists_mem_ne_zero_of_ne_bot he
+  exact ⟨hD,ha,inferInstance,⟨b,hb,NZ.bot hn⟩,hd,h,hp⟩
+end Atlas71.Multi
+end
+end
+end AgMerge_Sky007
 
 set_option autoImplicit false
-set_option Elab.async false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
 /- AtlasTwo71 -/

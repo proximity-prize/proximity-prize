@@ -1,8 +1,10 @@
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
-import ProximityPrize.SubmissionLower.SliceChartBase
+import ProximityPrize.SubmissionLower.SliceRegularity
+import ProximityPrize.SubmissionLower.SliceEmbeddings
+import ProximityPrize.SubmissionLower.SliceMarkLift
 set_option linter.all false
-
 set_option Elab.async false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -14,6 +16,22 @@ namespace K1_14_2_4_1_4
 noncomputable section
 open K1 K1_14 K1_14_2 K1_14_2_4 K1_14_2_4_1
 open scoped Polynomial
+
+private abbrev tc_L_f : Field L := inferInstance
+private abbrev tc_FX_f : Field FX := inferInstance
+private abbrev tc_FX_cr : CommRing FX := inferInstance
+private abbrev tc_CSF_f (C₀ : ConstantSeeds) [Fact (Irreducible C₀)] : Field (ConstantSeedField C₀) := inferInstance
+private abbrev tc_CSX_f (C₀ : ConstantSeeds) [Fact (Irreducible C₀)] : Field (ConstantSeedX C₀) := inferInstance
+private abbrev tc_CSX_cr (C₀ : ConstantSeeds) [Fact (Irreducible C₀)] : CommRing (ConstantSeedX C₀) := inferInstance
+private abbrev tc_RF_f {C₀ : ConstantSeeds} [Fact (Irreducible C₀)] {J : Ideal RootAmbient} {g : ℕ} (R : PrimitiveRoot C₀ J g) : Field (RootField (C₀ := C₀) R) := inferInstance
+private abbrev tc_RF_cr {C₀ : ConstantSeeds} [Fact (Irreducible C₀)] {J : Ideal RootAmbient} {g : ℕ} (R : PrimitiveRoot C₀ J g) : CommRing (RootField (C₀ := C₀) R) := inferInstance
+private abbrev tc_SF_f : Field SeedField := inferInstance
+private abbrev tc_SF_cr : CommRing SeedField := inferInstance
+private abbrev tc_SlF_f (n : ℕ) : Field (SliceField n) := inferInstance
+private abbrev tc_SlF_cr (n : ℕ) : CommRing (SliceField n) := inferInstance
+abbrev tc_CF_f (k ι : Type) [Field k] : Field (CutField k ι) := inferInstance
+abbrev tc_CF_cr (k ι : Type) [Field k] : CommRing (CutField k ι) := inferInstance
+attribute [local instance 1500] tc_L_f tc_FX_f tc_FX_cr tc_CSF_f tc_CSX_f tc_CSX_cr tc_RF_f tc_RF_cr tc_SF_f tc_SF_cr tc_SlF_f tc_SlF_cr tc_CF_f tc_CF_cr
 variable {C₀ : ConstantSeeds} [Fact (Irreducible C₀)] {J : Ideal RootAmbient} {g n : ℕ}
 theorem baseEmbedding_injective {R : PrimitiveRoot C₀ J g} (A : CoefficientChart R n) :
     Function.Injective (baseEmbedding (C₀ := C₀) A) :=
@@ -354,6 +372,7 @@ set_option maxHeartbeats 2000000
 namespace K1_14_2_4_1_4
 noncomputable section
 open K1 K1_14 K1_14_2 K1_14_2_4 K1_14_2_4_1
+attribute [local instance 1500] tc_L_f tc_FX_f tc_FX_cr tc_CSF_f tc_CSX_f tc_CSX_cr tc_RF_f tc_RF_cr tc_SF_f tc_SF_cr tc_SlF_f tc_SlF_cr tc_CF_f tc_CF_cr
 def c1 : Prop :=
   ∀ (k ι σ : Type) [Field k] (offset : ι) (I : Ideal (MvPolynomial σ k))
     (u : MvPolynomial (Other offset) (MvPolynomial σ k)) (d : ℕ),
@@ -580,6 +599,7 @@ namespace K1_14_2_4_1_4_1
 open K1_14_2_4_1_4
 open scoped TensorProduct
 noncomputable section
+attribute [local instance 1500] K1_14_2_4_1_4.tc_CF_f K1_14_2_4_1_4.tc_CF_cr
 variable {k ι σ : Type} [Field k]
 local notation "F" => CutField k ι
 local notation "P" => MvPolynomial ι k
@@ -773,6 +793,7 @@ namespace K1_14_2_4_1_4_3
 open K1_14_2_4_1_4
 open scoped TensorProduct
 noncomputable section
+attribute [local instance 1500] K1_14_2_4_1_4.tc_CF_f K1_14_2_4_1_4.tc_CF_cr
 private abbrev ordinateAlgebra {k A : Type} [Field k] [CommRing A] [Algebra k A]
     (y : A) : Algebra (Polynomial k) A :=
   (Polynomial.aeval y : Polynomial k →ₐ[k] A).toRingHom.toAlgebra
@@ -963,6 +984,7 @@ namespace K1_14_2_4_1_4_2
 open K1_14_2_4_1_4
 open scoped TensorProduct nonZeroDivisors
 noncomputable section
+attribute [local instance 1500] K1_14_2_4_1_4.tc_CF_f K1_14_2_4_1_4.tc_CF_cr
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 1000000
 private theorem units_in_finite_tensor {T F P : Type} [CommRing T] [IsDomain T]

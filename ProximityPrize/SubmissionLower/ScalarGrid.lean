@@ -2,9 +2,8 @@
 import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
 import ProximityPrize.SubmissionLower.ScalarSection
 set_option linter.all false
-
-set_option autoImplicit false
 set_option Elab.async false
+set_option autoImplicit false
 set_option linter.unusedSectionVars false
 set_option backward.isDefEq.respectTransparency false
 set_option maxHeartbeats 2000000
@@ -200,6 +199,192 @@ theorem volume_sound (h : volumeTest b u a w Y₀ l d n i δ=true) :
   unfold advantage
   omega
 
+section FastFlat
+open Aster71.Biv
+
+private theorem fg_add (a b : ℕ) : Nat.add a b = a + b := rfl
+private theorem fg_mul (a b : ℕ) : Nat.mul a b = a * b := rfl
+private theorem fg_sub (a b : ℕ) : Nat.sub a b = a - b := rfl
+private theorem fg_div (a b : ℕ) : Nat.div a b = a / b := rfl
+
+def flatOrderLoop (a w a' w' y l bu twA twB m e δ : ℕ) : ℕ → Bool
+  | 0 => true
+  | k + 1 =>
+    let t := Nat.sub m (Nat.mul e k)
+    let q := Nat.div (Nat.sub twB (Nat.mul 3 t)) 5
+    let z := if Nat.ble y q then y else q
+    let v := Nat.sub (Nat.add z l) bu
+    let tj := Nat.sub t k
+    let out := fastLine a' w' v tj
+    let income := Nat.add (fastLine a w z t) δ
+    (((((((Nat.ble bu (Nat.add l z) &&
+      Nat.ble (Nat.mul 2 z) w) &&
+      Nat.ble (Nat.add (Nat.mul 3 t) (Nat.mul 5 z)) twA) &&
+      Nat.ble (Nat.mul 2 v) w') &&
+      Nat.ble (Nat.add (Nat.mul 3 tj) (Nat.mul 5 v)) twB) &&
+      Nat.ble out income) &&
+      Nat.ble (costFast a w t) (Nat.add (Nat.sub income out) (costFast a' w' tj))) &&
+      flatOrderLoop a w a' w' y l bu twA twB m e δ k)
+
+theorem flatOrderLoop_sound {b u a w y l m e δ n j : ℕ}
+    (h2w : 2 * w ≤ a) (h2w' : 2 * (w - u) ≤ a - b)
+    (h : flatOrderLoop a w (Nat.sub a b) (Nat.sub w u) y l (Nat.add b u)
+      (Nat.add (Nat.mul 3 a) w) (Nat.add (Nat.mul 3 (Nat.sub a b)) (Nat.sub w u)) m e δ n = true)
+    (hj : j < n) :
+    testOrder b u a w y l (m - e * j) j δ = true := by
+  induction n with
+  | zero => omega
+  | succ n ih =>
+    rw [flatOrderLoop] at h
+    simp only [Bool.and_eq_true, Nat.ble_eq, fg_add, fg_mul, fg_sub, fg_div] at h
+    obtain ⟨⟨⟨⟨⟨⟨⟨hbu, h2z⟩, h3z⟩, h2v⟩, h3v⟩, hout⟩, hcost⟩, hrest⟩ := h
+    rcases Nat.eq_or_lt_of_le (Nat.le_of_lt_succ hj) with rfl | he
+    · have hmin : (if y ≤ (3 * (a - b) + (w - u) - 3 * (m - e * j)) / 5 then y
+          else (3 * (a - b) + (w - u) - 3 * (m - e * j)) / 5) =
+          localTrim b u a w y (m - e * j) := by
+        unfold localTrim
+        by_cases hle : y ≤ (3 * (a - b) + (w - u) - 3 * (m - e * j)) / 5
+        · rw [if_pos hle, Nat.min_eq_left hle]
+        · rw [if_neg hle, Nat.min_eq_right (Nat.le_of_not_ge hle)]
+      rw [hmin] at hbu h2z h3z h2v h3v hout hcost
+      unfold testOrder step bulkTest easy
+      dsimp only
+      simp only [Bool.and_eq_true, decide_eq_true_eq]
+      exact ⟨⟨hbu, ⟨h2w, h2z, h3z⟩, ⟨h2w', h2v, h3v⟩⟩, hout, by omega, by omega, hcost⟩
+    · exact ih hrest he
+
+def flatMeterFast (b u a w y l m e δ : ℕ) : Bool :=
+  let a' := Nat.sub a b
+  let w' := Nat.sub w u
+  let bu := Nat.add b u
+  if ((((Nat.ble b a && Nat.ble u w) && Nat.ble l (Nat.sub (Nat.add a w) y)) &&
+      Nat.ble (Nat.mul 2 w) a) && Nat.ble (Nat.mul 2 w') a') then
+    let n := if Nat.ble m (Nat.add a' (Nat.mul 2 w')) then Nat.add a' (Nat.mul 2 w') else m
+    let m0u := momentN 0 w'
+    let m1u := momentN 1 w'
+    let m2u := momentN 2 w'
+    let massU := Nat.sub (Nat.mul (Nat.add a' 1) m0u) m1u
+    let degU := Nat.div (Nat.sub (Nat.add (Nat.mul (Nat.mul a' (Nat.add a' 1)) m0u) m1u) m2u) 2
+    Nat.ble (costFast a' w' n) (Nat.sub (Nat.mul n massU) degU) &&
+    flatOrderLoop a w a' w' y l bu (Nat.add (Nat.mul 3 a) w) (Nat.add (Nat.mul 3 a') w') m e δ (Nat.add bu 1)
+  else false
+
+theorem flatMeterFast_sound {b u a w y l m e δ : ℕ}
+    (h : flatMeterFast b u a w y l m e δ = true) :
+    meter b u a w y l m e δ = true := by
+  unfold flatMeterFast at h
+  dsimp only at h
+  split at h
+  next hpre =>
+    simp only [Bool.and_eq_true, Nat.ble_eq, fg_add, fg_mul, fg_sub, fg_div] at hpre h
+    obtain ⟨⟨⟨⟨hba, huw⟩, hl⟩, h2w⟩, h2w'⟩ := hpre
+    obtain ⟨hhot, hloop⟩ := h
+    unfold meter hotTest
+    dsimp only
+    rw [Bool.and_eq_true, Bool.and_eq_true, decide_eq_true_eq, decide_eq_true_eq]
+    have hmax : (if m ≤ a - b + 2 * (w - u) then a - b + 2 * (w - u) else m) =
+        max m (a - b + 2 * (w - u)) := by
+      by_cases hle : m ≤ a - b + 2 * (w - u)
+      · rw [if_pos hle, Nat.max_eq_right hle]
+      · rw [if_neg hle, Nat.max_eq_left (Nat.le_of_not_ge hle)]
+    rw [hmax] at hhot
+    refine ⟨⟨⟨hba, huw, hl⟩, by omega, hhot⟩, ?_⟩
+    have hchk : ∀ n, (∀ j < n, testOrder b u a w y l (m - e * j) j δ = true) →
+        check (fun j => testOrder b u a w y l (m - e * j) j δ) n = true := by
+      intro n; induction n with
+      | zero => intro _; rfl
+      | succ n ih =>
+        intro hall
+        rw [check, Bool.and_eq_true]
+        exact ⟨hall n (Nat.lt_succ_self n), ih (fun j hj => hall j (Nat.lt_succ_of_lt hj))⟩
+    exact hchk _ (fun j hj => flatOrderLoop_sound h2w h2w' hloop hj)
+  next => exact absurd h Bool.false_ne_true
+
+def entryPairFast (b u a w y r d ni nl i l δ : ℕ) : Bool :=
+  let a' := Nat.sub a b
+  let w' := Nat.sub w u
+  let R := Nat.sub (Nat.add a w) y
+  let R' := Nat.sub R r
+  let yA := Nat.sub (Nat.add a w) R
+  let yB := Nat.sub (Nat.add a' w') R'
+  let da := Nat.mul d a
+  let da' := Nat.mul d a'
+  if (((((((((Nat.ble da ni && Nat.ble da' (Nat.sub ni i)) &&
+      Nat.ble da nl) && Nat.ble da' (Nat.sub nl l)) &&
+      Nat.ble (Nat.mul 2 w) a) && Nat.ble (Nat.mul 2 yA) w) &&
+      Nat.ble (Nat.mul 5 yA) (Nat.add (Nat.mul 3 a) w)) &&
+      Nat.ble (Nat.mul 2 w') a') && Nat.ble (Nat.mul 2 yB) w') &&
+      Nat.ble (Nat.mul 5 yB) (Nat.add (Nat.mul 3 a') w')) then
+    let m0w := momentN 0 w
+    let m1w := momentN 1 w
+    let m2w := momentN 2 w
+    let bcA := Nat.sub (Nat.mul (Nat.add a 1) m0w) m1w
+    let bdA := Nat.div (Nat.sub (Nat.add (Nat.mul (Nat.mul a (Nat.add a 1)) m0w) m1w) m2w) 2
+    let m0u := momentN 0 w'
+    let m1u := momentN 1 w'
+    let m2u := momentN 2 w'
+    let bcB := Nat.sub (Nat.mul (Nat.add a' 1) m0u) m1u
+    let bdB := Nat.div (Nat.sub (Nat.add (Nat.mul (Nat.mul a' (Nat.add a' 1)) m0u) m1u) m2u) 2
+    let vcA := Nat.sub bcA (fastRows a w yA 1 0 0 0)
+    let vdA := Nat.sub bdA (fastRows a w yA 0 1 0 0)
+    let vcB := Nat.sub bcB (fastRows a' w' yB 1 0 0 0)
+    let vdB := Nat.sub bdB (fastRows a' w' yB 0 1 0 0)
+    let fee262 := Nat.mul 262144 δ
+    let dVdA := Nat.mul d vdA
+    let dVdB := Nat.mul d vdB
+    Nat.ble (Nat.add (Nat.add (Nat.add fee262 (Nat.mul (Nat.sub ni i) vcB)) dVdA) 1)
+      (Nat.add (Nat.mul ni vcA) dVdB) &&
+    Nat.ble (Nat.add (Nat.add (Nat.add fee262 (Nat.mul (Nat.sub nl l) vcB)) dVdA) 1)
+      (Nat.add (Nat.mul nl vcA) dVdB)
+  else false
+
+theorem entryPairFast_sound {b u a w y r d ni nl i l δ : ℕ}
+    (h : entryPairFast b u a w y r d ni nl i l δ = true) :
+    advantage b u a w y r d ni i δ ∧ advantage b u a w y r d nl l δ := by
+  unfold entryPairFast at h
+  dsimp only at h
+  split at h
+  next hpre =>
+    simp only [Bool.and_eq_true, Nat.ble_eq, fg_add, fg_mul, fg_sub, fg_div] at hpre h
+    obtain ⟨⟨⟨⟨⟨⟨⟨⟨⟨h1, h2⟩, h3⟩, h4⟩, h5⟩, h6⟩, h7⟩, h8⟩, h9⟩, h10⟩ := hpre
+    obtain ⟨h11, h12⟩ := h
+    have hvcA : valueCount a w w w (a + w - y) =
+        (a + 1) * momentN 0 w - momentN 1 w - fastRows a w (a + w - (a + w - y)) 1 0 0 0 := by
+      unfold valueCount baseCount
+      rw [if_pos (by omega : w ≤ 2 * w + 1), if_pos (le_refl w)]
+      rfl
+    have hvdA : valueDegree a w w w (a + w - y) =
+        (a * (a + 1) * momentN 0 w + momentN 1 w - momentN 2 w) / 2 - fastRows a w (a + w - (a + w - y)) 0 1 0 0 := by
+      unfold valueDegree baseDegree
+      rw [if_pos (by omega : w ≤ 2 * w + 1), if_pos (le_refl w)]
+      rfl
+    have hvcB : valueCount (a - b) (w - u) (w - u) (w - u) (a + w - y - r) =
+        (a - b + 1) * momentN 0 (w - u) - momentN 1 (w - u) -
+          fastRows (a - b) (w - u) (a - b + (w - u) - (a + w - y - r)) 1 0 0 0 := by
+      unfold valueCount baseCount
+      rw [if_pos (by omega : w - u ≤ 2 * (w - u) + 1), if_pos (le_refl (w - u))]
+      rfl
+    have hvdB : valueDegree (a - b) (w - u) (w - u) (w - u) (a + w - y - r) =
+        ((a - b) * (a - b + 1) * momentN 0 (w - u) + momentN 1 (w - u) - momentN 2 (w - u)) / 2 -
+          fastRows (a - b) (w - u) (a - b + (w - u) - (a + w - y - r)) 0 1 0 0 := by
+      unfold valueDegree baseDegree
+      rw [if_pos (by omega : w - u ≤ 2 * (w - u) + 1), if_pos (le_refl (w - u))]
+      rfl
+    have heA : easy a w (a + w - (a + w - y)) 0 := ⟨h5, h6, by omega⟩
+    have heB : easy (a - b) (w - u) (a - b + (w - u) - (a + w - y - r)) 0 := ⟨h8, h9, by omega⟩
+    constructor
+    · apply volume_sound
+      unfold volumeTest; dsimp only; rw [decide_eq_true_eq]
+      rw [hvcA, hvdA, hvcB, hvdB]
+      exact ⟨h1, h2, heA, heB, h11⟩
+    · apply volume_sound
+      unfold volumeTest; dsimp only; rw [decide_eq_true_eq]
+      rw [hvcA, hvdA, hvcB, hvdB]
+      exact ⟨h3, h4, heA, heB, h12⟩
+  next => exact absurd h Bool.false_ne_true
+
+end FastFlat
+
 variable {ι : Type} [Fintype ι] {pin msg : ι → k} {μ : ι → ℕ}
   [CharP k 2130706433]
 
@@ -362,13 +547,13 @@ variable {ι : Type} {pin msg : ι → k}
 
 variable [CharP k 2130706433]
 
-theorem remove_tall (hH : Atom R H) (hh : (H.totalDegree+Raw.index H)*178363 ≤ altitude d H)
-    (hf : F ≠ 0) (ha : altitude d F < m*178363) (hp : accepts pin msg m F)
+theorem remove_tall (hH : Atom R H) (hh : (H.totalDegree+Raw.index H)*178353 ≤ altitude d H)
+    (hf : F ≠ 0) (ha : altitude d F < m*178353) (hp : accepts pin msg m F)
     (hb : F ∈ box k a w w) :
-    ∃ G ∈ box k a w w,¬H ∣ G ∧ ∃ n,altitude d G < n*178363 ∧ accepts pin msg n G := by
+    ∃ G ∈ box k a w w,¬H ∣ G ∧ ∃ n,altitude d G < n*178353 ∧ accepts pin msg n G := by
   suffices ∀ q,∀ F ∈ box k a w w,F.totalDegree < q → F ≠ 0 →
-      ∀ m,altitude d F < m*178363 → accepts pin msg m F →
-      ∃ G ∈ box k a w w,¬H ∣ G ∧ ∃ n,altitude d G < n*178363 ∧ accepts pin msg n G from
+      ∀ m,altitude d F < m*178353 → accepts pin msg m F →
+      ∃ G ∈ box k a w w,¬H ∣ G ∧ ∃ n,altitude d G < n*178353 ∧ accepts pin msg n G from
     this (F.totalDegree+1) F hb (Nat.lt_succ_self _) hf m ha hp
   intro q
   induction q with
@@ -431,7 +616,7 @@ def Fits (fam : Family) (d : ℕ) :=
   ∀ z ∈ fam.labels,(fam.g z).natDegree ≤ d
 
 theorem chosen (ρ : K →+* k) (fam : Family) (hz : z ∈ fam.labels) :
-    ∃ s : Finset I,s.card=178363 ∧
+    ∃ s : Finset I,s.card=178353 ∧
       ∀ i ∈ s,((fam.g z).map ρ).eval (grid ρ i) = word ρ fam i := by
   obtain ⟨s,hs,hc⟩ := fam.choose_hits hz
   refine ⟨s,hc,fun i hi => ?_⟩
@@ -439,7 +624,7 @@ theorem chosen (ρ : K →+* k) (fam : Family) (hz : z ∈ fam.labels) :
   rfl
 
 theorem tall_cost (h : Rich fam jets R H n) (g : Source ρ fam R E)
-    (hh : (H.totalDegree+Raw.index H)*178363 ≤ altitude d H)
+    (hh : (H.totalDegree+Raw.index H)*178353 ≤ altitude d H)
     (hd : d ≤ 131071) (ht : Fits fam d) :
     (n:ℚ) < Layers.slice H.totalDegree (Raw.index H)
       (92+H.totalDegree) (38+Raw.index H) := by
@@ -512,13 +697,13 @@ open Tests
 
 structure GridCertificate (d b u n : ℕ) : Prop where
   tall : Below b u (92+b) (38+u) n
-  supply : ∀ L : ℕ,d*b ≤ L → L ≤ (b+u)*178363 →
+  supply : ∀ L : ℕ,d*b ≤ L → L ≤ (b+u)*178353 →
     ∃ a w m e δ,Meter b u a w m e δ ∧ Gain d L b u a w m e δ ∧ Below b u (a+b) (w+u) n
 
 theorem grid_reject (g : Source ρ fam R E) (h : Rich fam jets R H n)
     (hh : GridCertificate d H.totalDegree (Raw.index H) n)
     (hd : d ≤ 131071) (hf : Fits fam d) : False := by
-  by_cases he : (H.totalDegree+Raw.index H)*178363 ≤ altitude d H
+  by_cases he : (H.totalDegree+Raw.index H)*178353 ≤ altitude d H
   · exact hh.tall.sound.not_ge (tall_cost h g he hd hf).le
   obtain ⟨a,w,m,e,δ,hm,hg,hc⟩ :=
     hh.supply (altitude d H) (altitude_degree d h.prime.ne_zero) (le_of_not_ge he)

@@ -1,15 +1,21 @@
--- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.Arc027
 import Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure
 import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
 import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
 import Mathlib.RingTheory.Derivation.Lie
 set_option linter.all false
-
 set_option Elab.async false
+
+-- Arc028
+section
+-- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
+
+
+
+
+
 section
 set_option autoImplicit false
-set_option Elab.async false
 set_option linter.unusedSectionVars false
 
 /- AsterDeckAsymptotic71 -/
@@ -1272,8 +1278,8 @@ variable {ι : Coord} {ν : Coord →₀ ℕ}
 theorem trans_block {u : Fin l → Φ} (hx : Transcendental K x)
     (hu : LinearIndependent (IntermediateField.adjoin K {x}) u) (r : ℕ) :
     LinearIndependent K (fun p : Fin l × Fin r => u p.1*x^p.2.val) :=
-  tensor hu (trans_powers hx r)
-    (fun i => pow_mem (IntermediateField.mem_adjoin_simple_self K x) i.val)
+  tensor (L:=IntermediateField.adjoin K {x}) (u:=u) (v:=fun i : Fin r => x^i.val) hu (trans_powers hx r)
+    (fun i => (IntermediateField.adjoin K {x}).toSubalgebra.pow_mem (IntermediateField.mem_adjoin_simple_self K x) i.val)
 
 theorem algebraic_block [CharP Φ p] (hx : Transcendental K x)
     (hz : IsAlgebraic K z) (hd : Quiet K δ) (hv : δ z≠0)
@@ -1281,8 +1287,16 @@ theorem algebraic_block [CharP Φ p] (hx : Transcendental K x)
     LinearIndependent K (fun p : Fin l × Fin r => z^p.1.val*x^p.2.val) := by
   have : Algebra.IsAlgebraic K (IntermediateField.adjoin K {z}) :=
     IntermediateField.isAlgebraic_adjoin_simple hz.isIntegral
-  exact tensor_reverse (trans_powers (hx.extendScalars (IntermediateField.adjoin K {z})) r)
-    (hd.powers hv hl) (fun i => pow_mem (IntermediateField.mem_adjoin_simple_self K z) i.val)
+  exact tensor_reverse (L:=IntermediateField.adjoin K {z}) (u:=fun j : Fin r => x^j.val)
+    (v:=fun i : Fin l => z^i.val) (trans_powers (hx.extendScalars (IntermediateField.adjoin K {z})) r)
+    (hd.powers hv hl) (fun i => (IntermediateField.adjoin K {z}).toSubalgebra.pow_mem (IntermediateField.mem_adjoin_simple_self K z) i.val)
+
+theorem trans_fixed_block [CharP Φ p] (ht : Transcendental K z)
+    (hd : Quiet K δ) (hz : δ z=0) (hx : δ x≠0) (r : ℕ) :
+    LinearIndependent K (fun ij : Fin p × Fin r => x^ij.1.val * z^ij.2.val) := by
+  have hv := hd.adjoin (s:={z}) (by rintro _ rfl; exact hz)
+  exact trans_block (K:=K) (u:=fun i : Fin p => x^i.val) ht
+    (Quiet.powers (K:=IntermediateField.adjoin K {z}) hv hx (le_refl p)) r
 
 theorem Cut.fixed [CharP Φ p] (hc : Cut φ ι w₁ q) (hφ : Fractions φ.toRingHom)
     (ht : Transcendental (base φ ι) (axis φ ι)) (hq : q<p)
@@ -1299,10 +1313,8 @@ theorem Cut.algebraic [CharP Φ p] (hc : Cut φ ι w₁ q)
     (hd : Quiet (base φ ι) δ) (hz : δ z=0) (hx : δ x≠0) :
     IsAlgebraic (base φ ι) z := by
   by_contra ht
-  have hv : Quiet (IntermediateField.adjoin (base φ ι) {z}) δ :=
-    hd.adjoin (by rintro _ rfl;exact hz)
   have hh := hc.width_bound hφ hr (u:=fun i : Fin p => x^i.val)
-    (trans_block ht (hv.powers hx le_rfl))
+    (trans_fixed_block (K:=base φ ι) (p:=p) ht hd hz hx)
   exact hq.not_ge ((Nat.le_mul_of_pos_right _ hm).trans
     ((Nat.le_mul_of_pos_right _ (Nat.mul_pos hc.pos₁ hc.pos₂)).trans hh))
 
@@ -1407,4 +1419,5 @@ end Aster71.Plane
 end
 end
 
+end
 end

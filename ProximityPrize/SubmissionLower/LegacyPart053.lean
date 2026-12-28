@@ -1,8 +1,9 @@
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.LegacyPart052
 set_option linter.all false
-
 set_option Elab.async false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
+
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -316,17 +317,17 @@ def twistCoh_O_P2_iso (k m : ℤ) : P2CohIso (twistCoh (O_P2 C k) m) (O_P2 C (k 
           f1 := { toFun := fun x => ⟨mon C m 0 * x.1, hm1 k m x⟩
                   map_add' := fun _ _ => Subtype.ext (mul_add _ _ _)
                   map_smul' := fun r x => Subtype.ext (by
-                    change mon C m 0 * (r.1 * x.1) = r.1 * (mon C m 0 * x.1); ring) }
+                    change mon C m 0 * (r.1 * x.1) = r.1 * (mon C m 0 * x.1); exact mul_left_comm _ _ _) }
           f2 := { toFun := fun x => ⟨mon C 0 m * x.1, hm2 k m x⟩
                   map_add' := fun _ _ => Subtype.ext (mul_add _ _ _)
                   map_smul' := fun r x => Subtype.ext (by
-                    change mon C 0 m * (r.1 * x.1) = r.1 * (mon C 0 m * x.1); ring) }
+                    change mon C 0 m * (r.1 * x.1) = r.1 * (mon C 0 m * x.1); exact mul_left_comm _ _ _) }
           f01 := LinearMap.id
           f02 := LinearMap.id
           f12 := { toFun := fun x => ⟨mon C m 0 * x.1, hm12 k m x⟩
                    map_add' := fun _ _ => Subtype.ext (mul_add _ _ _)
                    map_smul' := fun r x => Subtype.ext (by
-                     change mon C m 0 * (r.1 * x.1) = r.1 * (mon C m 0 * x.1); ring) }
+                     change mon C m 0 * (r.1 * x.1) = r.1 * (mon C m 0 * x.1); exact mul_left_comm _ _ _) }
           f012 := LinearMap.id
           comm0_01 := fun _ => rfl
           comm1_01 := fun x => Subtype.ext (by
@@ -350,17 +351,17 @@ def twistCoh_O_P2_iso (k m : ℤ) : P2CohIso (twistCoh (O_P2 C k) m) (O_P2 C (k 
           f1 := { toFun := fun x => ⟨mon C (-m) 0 * x.1, hmk1_back x⟩
                   map_add' := fun _ _ => Subtype.ext (mul_add _ _ _)
                   map_smul' := fun r x => Subtype.ext (by
-                    change mon C (-m) 0 * (r.1 * x.1) = r.1 * (mon C (-m) 0 * x.1); ring) }
+                    change mon C (-m) 0 * (r.1 * x.1) = r.1 * (mon C (-m) 0 * x.1); exact mul_left_comm _ _ _) }
           f2 := { toFun := fun x => ⟨mon C 0 (-m) * x.1, hmk2_back x⟩
                   map_add' := fun _ _ => Subtype.ext (mul_add _ _ _)
                   map_smul' := fun r x => Subtype.ext (by
-                    change mon C 0 (-m) * (r.1 * x.1) = r.1 * (mon C 0 (-m) * x.1); ring) }
+                    change mon C 0 (-m) * (r.1 * x.1) = r.1 * (mon C 0 (-m) * x.1); exact mul_left_comm _ _ _) }
           f01 := LinearMap.id
           f02 := LinearMap.id
           f12 := { toFun := fun x => ⟨mon C (-m) 0 * x.1, hmk12_back x⟩
                    map_add' := fun _ _ => Subtype.ext (mul_add _ _ _)
                    map_smul' := fun r x => Subtype.ext (by
-                     change mon C (-m) 0 * (r.1 * x.1) = r.1 * (mon C (-m) 0 * x.1); ring) }
+                     change mon C (-m) 0 * (r.1 * x.1) = r.1 * (mon C (-m) 0 * x.1); exact mul_left_comm _ _ _) }
           f012 := LinearMap.id
           comm0_01 := fun _ => rfl
           comm1_01 := fun x => Subtype.ext (by
@@ -557,6 +558,28 @@ theorem exists_serre_vanishing_H1 (F : P2Coh C) :
     (twistCoh_finSumO_iso (C := C) n (-(k : ℤ)) m).H1_equiv.toEquiv.subsingleton_congr.mpr
       (subsingleton_H1_finSumO n (-(k : ℤ) + m))
   rw [hsub1.elim b 0, map_zero]
+
+private theorem chart_sum_basis {S M : Type*} [Semiring S] [AddCommMonoid M]
+    [Module S M] {n : ℕ} (v : M) (w : Fin n → S) (x : Fin n → M)
+    (hw : ∀ i, w i • v = x i) :
+    x = ∑ i, w i • (fun j => if j = i then v else 0) := by
+  funext j
+  rw [Finset.sum_apply, Finset.sum_eq_single j]
+  · simp only [Pi.smul_apply, ↓reduceIte, hw]
+  · intro i _ h
+    simp only [Pi.smul_apply, Ne.symm h, ↓reduceIte, smul_zero]
+  · intro hj
+    exact (hj (Finset.mem_univ _)).elim
+
+private theorem chart_sum_eval {M K : Type*} [AddCommMonoid M] [AddCommMonoid K]
+    {n : ℕ} (f : M → K) (h₀ : f 0 = 0) (h : ∀ x y, f (x+y) = f x + f y)
+    (x : Fin n → M) (y : Fin n → K) (hv : ∀ i, f (x i) = y i) :
+    f (∑ i, x i) = ∑ i, y i := by
+  let F : M →+ K := ⟨⟨f,h₀⟩,h⟩
+  change F _ = _
+  rw [map_sum]
+  exact Finset.sum_congr rfl fun i _ => hv i
+
 theorem exists_global_gen_charts (F : P2Coh C) :
     ∃ k₀ : ℕ, ∀ m : ℕ, k₀ ≤ m →
       ∃ (N : ℕ) (s : Fin N → P2Coh.H0 (twistCoh F (m : ℤ))),
@@ -630,29 +653,9 @@ theorem exists_global_gen_charts (F : P2Coh C) :
     have hx_eq : x = eIso.inv.f0 x' := (eIso.left0 x).symm
     rw [hx_eq]
     have hx'_sum : x' = ∑ i : Fin n, (⟨(x' i).1, (x' i).2⟩ : A0 C) • (singleH0 i g0).1.1 := by
-      have hT : ∀ (T : Finset (Fin n)) (j : Fin n),
-          ((∑ i ∈ T, (⟨(x' i).1, (x' i).2⟩ : A0 C) • (singleH0 i g0).1.1 : (finSumO C n d).M0) j) =
-            if j ∈ T then x' j else 0 := fun T => by
-        induction T using Finset.induction_on with
-        | empty => intro j; simp; rfl
-        | insert a s ha ih =>
-          intro j
-          rw [Finset.sum_insert ha]
-          change ((⟨(x' a).1, (x' a).2⟩ : A0 C) • (singleH0 a g0).1.1) j +
-            (∑ i ∈ s, (⟨(x' i).1, (x' i).2⟩ : A0 C) • (singleH0 i g0).1.1 : (finSumO C n d).M0) j = _
-          rw [ih j]
-          by_cases hja : j = a
-          · subst hja
-            have hnot : j ∉ s := ha
-            simp only [Finset.mem_insert_self, ↓reduceIte, hnot, add_zero]
-            change (⟨(x' j).1, (x' j).2⟩ : A0 C) • (if j = j then g0.1.1 else 0) = x' j
-            simp only [↓reduceIte]
-            apply Subtype.ext; change (x' j).1 * mon C 0 0 = (x' j).1; rw [mon_zero_zero, mul_one]
-          · have h0 : ((⟨(x' a).1, (x' a).2⟩ : A0 C) • (singleH0 a g0).1.1) j = 0 := by
-              change (⟨(x' a).1, (x' a).2⟩ : A0 C) • (if j = a then g0.1.1 else 0) = 0
-              simp only [hja, ↓reduceIte, smul_zero]
-            rw [h0, zero_add]; by_cases hjs : j ∈ s <;> simp [hja, hjs]
-      funext j; simpa using (hT Finset.univ j).symm
+      refine chart_sum_basis (M := (O_P2 C d).M0) g0.1.1 (fun i => (⟨(x' i).1, (x' i).2⟩ : A0 C)) x' ?_
+      intro j
+      apply Subtype.ext; change (x' j).1 * mon C 0 0 = (x' j).1; rw [mon_zero_zero, mul_one]
     change φm.f0 (eIso.inv.f0 x') ∈ _
     rw [hx'_sum, map_sum, map_sum]
     refine Submodule.sum_mem _ fun i _ => ?_
@@ -669,30 +672,10 @@ theorem exists_global_gen_charts (F : P2Coh C) :
       have h1 := Finsupp.mem_support_iff.mp hp; rw [mul_mon_coeff] at h1
       have h2 := (x' i).2 _ (Finsupp.mem_support_iff.mpr h1); dsimp at h2; exact ⟨by omega, by omega⟩⟩
     have hx'_sum : x' = ∑ i : Fin n, c1 i • (singleH0 i g1).1.2.1 := by
-      have hT : ∀ (T : Finset (Fin n)) (j : Fin n),
-          ((∑ i ∈ T, c1 i • (singleH0 i g1).1.2.1 : (finSumO C n d).M1) j) =
-            if j ∈ T then x' j else 0 := fun T => by
-        induction T using Finset.induction_on with
-        | empty => intro j; simp; rfl
-        | insert a s ha ih =>
-          intro j
-          rw [Finset.sum_insert ha]
-          change (c1 a • (singleH0 a g1).1.2.1) j +
-            (∑ i ∈ s, c1 i • (singleH0 i g1).1.2.1 : (finSumO C n d).M1) j = _
-          rw [ih j]
-          by_cases hja : j = a
-          · subst hja
-            have hnot : j ∉ s := ha
-            simp only [Finset.mem_insert_self, ↓reduceIte, hnot, add_zero]
-            change c1 j • (if j = j then g1.1.2.1 else 0) = x' j
-            simp only [↓reduceIte]
-            apply Subtype.ext; change (mon C (-d) 0 * (x' j).1) * mon C d 0 = (x' j).1
-            rw [mul_comm (mon C (-d) 0), mul_assoc, mon_mul]; simp [mon_zero_zero]
-          · have h0 : (c1 a • (singleH0 a g1).1.2.1) j = 0 := by
-              change c1 a • (if j = a then g1.1.2.1 else 0) = 0
-              simp only [hja, ↓reduceIte, smul_zero]
-            rw [h0, zero_add]; by_cases hjs : j ∈ s <;> simp [hja, hjs]
-      funext j; simpa using (hT Finset.univ j).symm
+      refine chart_sum_basis (M := (O_P2 C d).M1) g1.1.2.1 c1 x' ?_
+      intro j
+      apply Subtype.ext; change (mon C (-d) 0 * (x' j).1) * mon C d 0 = (x' j).1
+      rw [mul_comm (mon C (-d) 0), mul_assoc, mon_mul]; simp [mon_zero_zero]
     change φm.f1 (eIso.inv.f1 x') ∈ _
     rw [hx'_sum, map_sum, map_sum]
     refine Submodule.sum_mem _ fun i _ => ?_
@@ -709,30 +692,10 @@ theorem exists_global_gen_charts (F : P2Coh C) :
       have h1 := Finsupp.mem_support_iff.mp hp; rw [mul_mon_coeff] at h1
       have h2 := (x' i).2 _ (Finsupp.mem_support_iff.mpr h1); dsimp at h2; exact ⟨by omega, by omega⟩⟩
     have hx'_sum : x' = ∑ i : Fin n, c2 i • (singleH0 i g2).1.2.2 := by
-      have hT : ∀ (T : Finset (Fin n)) (j : Fin n),
-          ((∑ i ∈ T, c2 i • (singleH0 i g2).1.2.2 : (finSumO C n d).M2) j) =
-            if j ∈ T then x' j else 0 := fun T => by
-        induction T using Finset.induction_on with
-        | empty => intro j; simp; rfl
-        | insert a s ha ih =>
-          intro j
-          rw [Finset.sum_insert ha]
-          change (c2 a • (singleH0 a g2).1.2.2) j +
-            (∑ i ∈ s, c2 i • (singleH0 i g2).1.2.2 : (finSumO C n d).M2) j = _
-          rw [ih j]
-          by_cases hja : j = a
-          · subst hja
-            have hnot : j ∉ s := ha
-            simp only [Finset.mem_insert_self, ↓reduceIte, hnot, add_zero]
-            change c2 j • (if j = j then g2.1.2.2 else 0) = x' j
-            simp only [↓reduceIte]
-            apply Subtype.ext; change (mon C 0 (-d) * (x' j).1) * mon C 0 d = (x' j).1
-            rw [mul_comm (mon C 0 (-d)), mul_assoc, mon_mul]; simp [mon_zero_zero]
-          · have h0 : (c2 a • (singleH0 a g2).1.2.2) j = 0 := by
-              change c2 a • (if j = a then g2.1.2.2 else 0) = 0
-              simp only [hja, ↓reduceIte, smul_zero]
-            rw [h0, zero_add]; by_cases hjs : j ∈ s <;> simp [hja, hjs]
-      funext j; simpa using (hT Finset.univ j).symm
+      refine chart_sum_basis (M := (O_P2 C d).M2) g2.1.2.2 c2 x' ?_
+      intro j
+      apply Subtype.ext; change (mon C 0 (-d) * (x' j).1) * mon C 0 d = (x' j).1
+      rw [mul_comm (mon C 0 (-d)), mul_assoc, mon_mul]; simp [mon_zero_zero]
     change φm.f2 (eIso.inv.f2 x') ∈ _
     rw [hx'_sum, map_sum, map_sum]
     refine Submodule.sum_mem _ fun i _ => ?_
@@ -976,17 +939,17 @@ def mulIsoOSheaf {S : SmoothProjSurface C K} (π : P2Projection S) (E : S.Div)
   refine
     { hom :=
         { f0 := { toFun := fun x => ⟨⟨g * x.1.val⟩, hfwd x.2⟩, map_add' := fun _ _ => Subtype.ext (KOver.ext (mul_add _ _ _)),
-                  map_smul' := fun r x => Subtype.ext (KOver.ext (by change g * (laurEmbed π r.1 * x.1.val) = laurEmbed π r.1 * (g * x.1.val); ring)) }
+                  map_smul' := fun r x => Subtype.ext (KOver.ext (by change g * (laurEmbed π r.1 * x.1.val) = laurEmbed π r.1 * (g * x.1.val); exact mul_left_comm _ _ _)) }
           f1 := { toFun := fun x => ⟨⟨g * x.1.val⟩, hfwd x.2⟩, map_add' := fun _ _ => Subtype.ext (KOver.ext (mul_add _ _ _)),
-                  map_smul' := fun r x => Subtype.ext (KOver.ext (by change g * (laurEmbed π r.1 * x.1.val) = laurEmbed π r.1 * (g * x.1.val); ring)) }
+                  map_smul' := fun r x => Subtype.ext (KOver.ext (by change g * (laurEmbed π r.1 * x.1.val) = laurEmbed π r.1 * (g * x.1.val); exact mul_left_comm _ _ _)) }
           f2 := { toFun := fun x => ⟨⟨g * x.1.val⟩, hfwd x.2⟩, map_add' := fun _ _ => Subtype.ext (KOver.ext (mul_add _ _ _)),
-                  map_smul' := fun r x => Subtype.ext (KOver.ext (by change g * (laurEmbed π r.1 * x.1.val) = laurEmbed π r.1 * (g * x.1.val); ring)) }
+                  map_smul' := fun r x => Subtype.ext (KOver.ext (by change g * (laurEmbed π r.1 * x.1.val) = laurEmbed π r.1 * (g * x.1.val); exact mul_left_comm _ _ _)) }
           f01 := { toFun := fun x => ⟨⟨g * x.1.val⟩, hfwd x.2⟩, map_add' := fun _ _ => Subtype.ext (KOver.ext (mul_add _ _ _)),
-                   map_smul' := fun r x => Subtype.ext (KOver.ext (by change g * (laurEmbed π r.1 * x.1.val) = laurEmbed π r.1 * (g * x.1.val); ring)) }
+                   map_smul' := fun r x => Subtype.ext (KOver.ext (by change g * (laurEmbed π r.1 * x.1.val) = laurEmbed π r.1 * (g * x.1.val); exact mul_left_comm _ _ _)) }
           f02 := { toFun := fun x => ⟨⟨g * x.1.val⟩, hfwd x.2⟩, map_add' := fun _ _ => Subtype.ext (KOver.ext (mul_add _ _ _)),
-                   map_smul' := fun r x => Subtype.ext (KOver.ext (by change g * (laurEmbed π r.1 * x.1.val) = laurEmbed π r.1 * (g * x.1.val); ring)) }
+                   map_smul' := fun r x => Subtype.ext (KOver.ext (by change g * (laurEmbed π r.1 * x.1.val) = laurEmbed π r.1 * (g * x.1.val); exact mul_left_comm _ _ _)) }
           f12 := { toFun := fun x => ⟨⟨g * x.1.val⟩, hfwd x.2⟩, map_add' := fun _ _ => Subtype.ext (KOver.ext (mul_add _ _ _)),
-                   map_smul' := fun r x => Subtype.ext (KOver.ext (by change g * (laurEmbed π r.1 * x.1.val) = laurEmbed π r.1 * (g * x.1.val); ring)) }
+                   map_smul' := fun r x => Subtype.ext (KOver.ext (by change g * (laurEmbed π r.1 * x.1.val) = laurEmbed π r.1 * (g * x.1.val); exact mul_left_comm _ _ _)) }
           f012 := { toFun := fun x => ⟨⟨g * x.1.val⟩, by
                       by_cases hx0 : x.1.val = 0
                       · exact Or.inl (by rw [hx0, mul_zero])
@@ -995,23 +958,23 @@ def mulIsoOSheaf {S : SmoothProjSurface C K} (π : P2Projection S) (E : S.Div)
                         rw [Finsupp.add_apply, S.principalDiv_apply hg] at h
                         rw [ordVal_mul S D hg hx0]; omega⟩,
                     map_add' := fun _ _ => Subtype.ext (KOver.ext (mul_add _ _ _)),
-                    map_smul' := fun r x => Subtype.ext (KOver.ext (by change g * (laurEmbed π r * x.1.val) = laurEmbed π r * (g * x.1.val); ring)) }
+                    map_smul' := fun r x => Subtype.ext (KOver.ext (by change g * (laurEmbed π r * x.1.val) = laurEmbed π r * (g * x.1.val); exact mul_left_comm _ _ _)) }
           comm0_01 := fun _ => rfl, comm1_01 := fun _ => rfl, comm0_02 := fun _ => rfl
           comm2_02 := fun _ => rfl, comm1_12 := fun _ => rfl, comm2_12 := fun _ => rfl
           comm01_012 := fun _ => rfl, comm02_012 := fun _ => rfl, comm12_012 := fun _ => rfl }
       inv :=
         { f0 := { toFun := fun x => ⟨⟨g⁻¹ * x.1.val⟩, hbwd x.2⟩, map_add' := fun _ _ => Subtype.ext (KOver.ext (mul_add _ _ _)),
-                  map_smul' := fun r x => Subtype.ext (KOver.ext (by change g⁻¹ * (laurEmbed π r.1 * x.1.val) = laurEmbed π r.1 * (g⁻¹ * x.1.val); ring)) }
+                  map_smul' := fun r x => Subtype.ext (KOver.ext (by change g⁻¹ * (laurEmbed π r.1 * x.1.val) = laurEmbed π r.1 * (g⁻¹ * x.1.val); exact mul_left_comm _ _ _)) }
           f1 := { toFun := fun x => ⟨⟨g⁻¹ * x.1.val⟩, hbwd x.2⟩, map_add' := fun _ _ => Subtype.ext (KOver.ext (mul_add _ _ _)),
-                  map_smul' := fun r x => Subtype.ext (KOver.ext (by change g⁻¹ * (laurEmbed π r.1 * x.1.val) = laurEmbed π r.1 * (g⁻¹ * x.1.val); ring)) }
+                  map_smul' := fun r x => Subtype.ext (KOver.ext (by change g⁻¹ * (laurEmbed π r.1 * x.1.val) = laurEmbed π r.1 * (g⁻¹ * x.1.val); exact mul_left_comm _ _ _)) }
           f2 := { toFun := fun x => ⟨⟨g⁻¹ * x.1.val⟩, hbwd x.2⟩, map_add' := fun _ _ => Subtype.ext (KOver.ext (mul_add _ _ _)),
-                  map_smul' := fun r x => Subtype.ext (KOver.ext (by change g⁻¹ * (laurEmbed π r.1 * x.1.val) = laurEmbed π r.1 * (g⁻¹ * x.1.val); ring)) }
+                  map_smul' := fun r x => Subtype.ext (KOver.ext (by change g⁻¹ * (laurEmbed π r.1 * x.1.val) = laurEmbed π r.1 * (g⁻¹ * x.1.val); exact mul_left_comm _ _ _)) }
           f01 := { toFun := fun x => ⟨⟨g⁻¹ * x.1.val⟩, hbwd x.2⟩, map_add' := fun _ _ => Subtype.ext (KOver.ext (mul_add _ _ _)),
-                   map_smul' := fun r x => Subtype.ext (KOver.ext (by change g⁻¹ * (laurEmbed π r.1 * x.1.val) = laurEmbed π r.1 * (g⁻¹ * x.1.val); ring)) }
+                   map_smul' := fun r x => Subtype.ext (KOver.ext (by change g⁻¹ * (laurEmbed π r.1 * x.1.val) = laurEmbed π r.1 * (g⁻¹ * x.1.val); exact mul_left_comm _ _ _)) }
           f02 := { toFun := fun x => ⟨⟨g⁻¹ * x.1.val⟩, hbwd x.2⟩, map_add' := fun _ _ => Subtype.ext (KOver.ext (mul_add _ _ _)),
-                   map_smul' := fun r x => Subtype.ext (KOver.ext (by change g⁻¹ * (laurEmbed π r.1 * x.1.val) = laurEmbed π r.1 * (g⁻¹ * x.1.val); ring)) }
+                   map_smul' := fun r x => Subtype.ext (KOver.ext (by change g⁻¹ * (laurEmbed π r.1 * x.1.val) = laurEmbed π r.1 * (g⁻¹ * x.1.val); exact mul_left_comm _ _ _)) }
           f12 := { toFun := fun x => ⟨⟨g⁻¹ * x.1.val⟩, hbwd x.2⟩, map_add' := fun _ _ => Subtype.ext (KOver.ext (mul_add _ _ _)),
-                   map_smul' := fun r x => Subtype.ext (KOver.ext (by change g⁻¹ * (laurEmbed π r.1 * x.1.val) = laurEmbed π r.1 * (g⁻¹ * x.1.val); ring)) }
+                   map_smul' := fun r x => Subtype.ext (KOver.ext (by change g⁻¹ * (laurEmbed π r.1 * x.1.val) = laurEmbed π r.1 * (g⁻¹ * x.1.val); exact mul_left_comm _ _ _)) }
           f012 := { toFun := fun x => ⟨⟨g⁻¹ * x.1.val⟩, by
                       by_cases hx0 : x.1.val = 0
                       · exact Or.inl (by rw [hx0, mul_zero])
@@ -1020,7 +983,7 @@ def mulIsoOSheaf {S : SmoothProjSurface C K} (π : P2Projection S) (E : S.Div)
                         rw [Finsupp.add_apply, S.principalDiv_apply hg, ordVal_mul S D (inv_ne_zero hg) hx0, ordVal_inv S D g]
                         omega⟩,
                     map_add' := fun _ _ => Subtype.ext (KOver.ext (mul_add _ _ _)),
-                    map_smul' := fun r x => Subtype.ext (KOver.ext (by change g⁻¹ * (laurEmbed π r * x.1.val) = laurEmbed π r * (g⁻¹ * x.1.val); ring)) }
+                    map_smul' := fun r x => Subtype.ext (KOver.ext (by change g⁻¹ * (laurEmbed π r * x.1.val) = laurEmbed π r * (g⁻¹ * x.1.val); exact mul_left_comm _ _ _)) }
           comm0_01 := fun _ => rfl, comm1_01 := fun _ => rfl, comm0_02 := fun _ => rfl
           comm2_02 := fun _ => rfl, comm1_12 := fun _ => rfl, comm2_12 := fun _ => rfl
           comm01_012 := fun _ => rfl, comm02_012 := fun _ => rfl, comm12_012 := fun _ => rfl }
@@ -1143,15 +1106,15 @@ def twistCoh_OSheaf_iso {S : SmoothProjSurface C K} (π : P2Projection S) (D : S
         { f0 := { toFun := fun x => ⟨x.1, (hf0 (fun _ h => h)).mp x.2⟩, map_add' := fun _ _ => rfl, map_smul' := fun _ _ => rfl }
           f1 := { toFun := fun x => ⟨⟨π.u ^ m * x.1.val⟩, hf1_fwd (fun _ h => h) x.2⟩,
                   map_add' := fun _ _ => Subtype.ext (KOver.ext (mul_add _ _ _)),
-                  map_smul' := fun r x => Subtype.ext (KOver.ext (by change π.u ^ m * (laurEmbed π r.1 * x.1.val) = laurEmbed π r.1 * (π.u ^ m * x.1.val); ring)) }
+                  map_smul' := fun r x => Subtype.ext (KOver.ext (by change π.u ^ m * (laurEmbed π r.1 * x.1.val) = laurEmbed π r.1 * (π.u ^ m * x.1.val); exact mul_left_comm _ _ _)) }
           f2 := { toFun := fun x => ⟨⟨π.v ^ m * x.1.val⟩, hf2_fwd x.2⟩,
                   map_add' := fun _ _ => Subtype.ext (KOver.ext (mul_add _ _ _)),
-                  map_smul' := fun r x => Subtype.ext (KOver.ext (by change π.v ^ m * (laurEmbed π r.1 * x.1.val) = laurEmbed π r.1 * (π.v ^ m * x.1.val); ring)) }
+                  map_smul' := fun r x => Subtype.ext (KOver.ext (by change π.v ^ m * (laurEmbed π r.1 * x.1.val) = laurEmbed π r.1 * (π.v ^ m * x.1.val); exact mul_left_comm _ _ _)) }
           f01 := { toFun := fun x => ⟨x.1, (hf0 (fun _ h => h.1)).mp x.2⟩, map_add' := fun _ _ => rfl, map_smul' := fun _ _ => rfl }
           f02 := { toFun := fun x => ⟨x.1, (hf0 (fun _ h => h.1)).mp x.2⟩, map_add' := fun _ _ => rfl, map_smul' := fun _ _ => rfl }
           f12 := { toFun := fun x => ⟨⟨π.u ^ m * x.1.val⟩, hf1_fwd (fun _ h => h.1) x.2⟩,
                    map_add' := fun _ _ => Subtype.ext (KOver.ext (mul_add _ _ _)),
-                   map_smul' := fun r x => Subtype.ext (KOver.ext (by change π.u ^ m * (laurEmbed π r.1 * x.1.val) = laurEmbed π r.1 * (π.u ^ m * x.1.val); ring)) }
+                   map_smul' := fun r x => Subtype.ext (KOver.ext (by change π.u ^ m * (laurEmbed π r.1 * x.1.val) = laurEmbed π r.1 * (π.u ^ m * x.1.val); exact mul_left_comm _ _ _)) }
           f012 := { toFun := fun x => ⟨x.1, x.2.imp id fun h D' h0 h1 h2 => by
                       rw [Finsupp.add_apply, Finsupp.smul_apply, hH0_0 D' h0, smul_zero, add_zero]
                       exact h D' h0 h1 h2⟩,
@@ -1177,15 +1140,15 @@ def twistCoh_OSheaf_iso {S : SmoothProjSurface C K} (π : P2Projection S) (D : S
         { f0 := { toFun := fun x => ⟨x.1, (hf0 (fun _ h => h)).mpr x.2⟩, map_add' := fun _ _ => rfl, map_smul' := fun _ _ => rfl }
           f1 := { toFun := fun x => ⟨⟨π.u ^ (-m) * x.1.val⟩, hf1_bwd (fun _ h => h) x.2⟩,
                   map_add' := fun _ _ => Subtype.ext (KOver.ext (mul_add _ _ _)),
-                  map_smul' := fun r x => Subtype.ext (KOver.ext (by change π.u ^ (-m) * (laurEmbed π r.1 * x.1.val) = laurEmbed π r.1 * (π.u ^ (-m) * x.1.val); ring)) }
+                  map_smul' := fun r x => Subtype.ext (KOver.ext (by change π.u ^ (-m) * (laurEmbed π r.1 * x.1.val) = laurEmbed π r.1 * (π.u ^ (-m) * x.1.val); exact mul_left_comm _ _ _)) }
           f2 := { toFun := fun x => ⟨⟨π.v ^ (-m) * x.1.val⟩, hf2_bwd x.2⟩,
                   map_add' := fun _ _ => Subtype.ext (KOver.ext (mul_add _ _ _)),
-                  map_smul' := fun r x => Subtype.ext (KOver.ext (by change π.v ^ (-m) * (laurEmbed π r.1 * x.1.val) = laurEmbed π r.1 * (π.v ^ (-m) * x.1.val); ring)) }
+                  map_smul' := fun r x => Subtype.ext (KOver.ext (by change π.v ^ (-m) * (laurEmbed π r.1 * x.1.val) = laurEmbed π r.1 * (π.v ^ (-m) * x.1.val); exact mul_left_comm _ _ _)) }
           f01 := { toFun := fun x => ⟨x.1, (hf0 (fun _ h => h.1)).mpr x.2⟩, map_add' := fun _ _ => rfl, map_smul' := fun _ _ => rfl }
           f02 := { toFun := fun x => ⟨x.1, (hf0 (fun _ h => h.1)).mpr x.2⟩, map_add' := fun _ _ => rfl, map_smul' := fun _ _ => rfl }
           f12 := { toFun := fun x => ⟨⟨π.u ^ (-m) * x.1.val⟩, hf1_bwd (fun _ h => h.1) x.2⟩,
                    map_add' := fun _ _ => Subtype.ext (KOver.ext (mul_add _ _ _)),
-                   map_smul' := fun r x => Subtype.ext (KOver.ext (by change π.u ^ (-m) * (laurEmbed π r.1 * x.1.val) = laurEmbed π r.1 * (π.u ^ (-m) * x.1.val); ring)) }
+                   map_smul' := fun r x => Subtype.ext (KOver.ext (by change π.u ^ (-m) * (laurEmbed π r.1 * x.1.val) = laurEmbed π r.1 * (π.u ^ (-m) * x.1.val); exact mul_left_comm _ _ _)) }
           f012 := { toFun := fun x => ⟨x.1, x.2.imp id fun h D' h0 h1 h2 => by
                       have h1' := h D' h0 h1 h2
                       rwa [Finsupp.add_apply, Finsupp.smul_apply, hH0_0 D' h0, smul_zero, add_zero] at h1'⟩,
@@ -1307,16 +1270,10 @@ theorem exists_global_gen_divSpace {S : SmoothProjSurface C K} (π : P2Projectio
         _ = ∑ i : Fin N, c i • (sE i).1.1 := by rw [map_sum]; exact Finset.sum_congr rfl fun i _ => map_smul _ _ _)
     change x = _ at hEq
     rw [hEq]
-    have hval_sum : ∀ T : Finset (Fin N),
-        ((∑ i ∈ T, c i • (sE i).1.1 : (OSheaf π E).M0)).1.val =
-          ∑ i ∈ T, (equivP0 π (c i)).1 * (t i).1 := fun T => by
-      induction T using Finset.induction_on with
-      | empty => simp; rfl
-      | insert i T hi ih =>
-        rw [Finset.sum_insert hi, Finset.sum_insert hi]
-        change (c i • (sE i).1.1).1.val + (∑ j ∈ T, c j • (sE j).1.1 : (OSheaf π E).M0).1.val = _
-        rw [ih]; congr 1
-    exact hval_sum Finset.univ
+    refine chart_sum_eval (fun z : (OSheaf π E).M0 => z.1.val) rfl (fun _ _ => rfl)
+      (fun i => c i • (sE i).1.1) (fun i => (equivP0 π (c i)).1 * (t i).1) ?_
+    intro i
+    rfl
   · let y : (OSheaf π E).M1 := ⟨⟨x⟩, hx⟩
     have hy_mem : e.inv.f1 y ∈ Submodule.span (A1 C) (Set.range fun i => (s i).1.2.1) := by rw [hspan1]; trivial
     rw [Finsupp.mem_span_range_iff_exists_finsupp] at hy_mem
@@ -1329,18 +1286,11 @@ theorem exists_global_gen_divSpace {S : SmoothProjSurface C K} (π : P2Projectio
         _ = ∑ i : Fin N, c i • (sE i).1.2.1 := by rw [map_sum]; exact Finset.sum_congr rfl fun i _ => map_smul _ _ _)
     change x = _ at hEq
     rw [hEq]
-    have hval_sum : ∀ T : Finset (Fin N),
-        ((∑ i ∈ T, c i • (sE i).1.2.1 : (OSheaf π E).M1)).1.val =
-          ∑ i ∈ T, (equivP1 π (c i)).1 * (t i).1 := fun T => by
-      induction T using Finset.induction_on with
-      | empty => simp; rfl
-      | insert i T hi ih =>
-        rw [Finset.sum_insert hi, Finset.sum_insert hi]
-        change (c i • (sE i).1.2.1).1.val + (∑ j ∈ T, c j • (sE j).1.2.1 : (OSheaf π E).M1).1.val = _
-        rw [ih]; congr 1
-        change laurEmbed π (c i).1 * ((sE i).1.2.1).1.val = (equivP1 π (c i)).1 * (t i).1
-        rw [ht_chart1]; rfl
-    exact hval_sum Finset.univ
+    refine chart_sum_eval (fun z : (OSheaf π E).M1 => z.1.val) rfl (fun _ _ => rfl)
+      (fun i => c i • (sE i).1.2.1) (fun i => (equivP1 π (c i)).1 * (t i).1) ?_
+    intro i
+    change laurEmbed π (c i).1 * ((sE i).1.2.1).1.val = (equivP1 π (c i)).1 * (t i).1
+    rw [ht_chart1]; rfl
   · let y : (OSheaf π E).M2 := ⟨⟨x⟩, hx⟩
     have hy_mem : e.inv.f2 y ∈ Submodule.span (A2 C) (Set.range fun i => (s i).1.2.2) := by rw [hspan2]; trivial
     rw [Finsupp.mem_span_range_iff_exists_finsupp] at hy_mem
@@ -1353,18 +1303,11 @@ theorem exists_global_gen_divSpace {S : SmoothProjSurface C K} (π : P2Projectio
         _ = ∑ i : Fin N, c i • (sE i).1.2.2 := by rw [map_sum]; exact Finset.sum_congr rfl fun i _ => map_smul _ _ _)
     change x = _ at hEq
     rw [hEq]
-    have hval_sum : ∀ T : Finset (Fin N),
-        ((∑ i ∈ T, c i • (sE i).1.2.2 : (OSheaf π E).M2)).1.val =
-          ∑ i ∈ T, (equivP2 π (c i)).1 * (t i).1 := fun T => by
-      induction T using Finset.induction_on with
-      | empty => simp; rfl
-      | insert i T hi ih =>
-        rw [Finset.sum_insert hi, Finset.sum_insert hi]
-        change (c i • (sE i).1.2.2).1.val + (∑ j ∈ T, c j • (sE j).1.2.2 : (OSheaf π E).M2).1.val = _
-        rw [ih]; congr 1
-        change laurEmbed π (c i).1 * ((sE i).1.2.2).1.val = (equivP2 π (c i)).1 * (t i).1
-        rw [ht_chart2]; rfl
-    exact hval_sum Finset.univ
+    refine chart_sum_eval (fun z : (OSheaf π E).M2 => z.1.val) rfl (fun _ _ => rfl)
+      (fun i => c i • (sE i).1.2.2) (fun i => (equivP2 π (c i)).1 * (t i).1) ?_
+    intro i
+    change laurEmbed π (c i).1 * ((sE i).1.2.2).1.val = (equivP2 π (c i)).1 * (t i).1
+    rw [ht_chart2]; rfl
 end SurfaceSheafTwist
 section SmoothCurveQSheaf
 variable {C K : Type*} [Field C] [IsAlgClosed C] [Field K] [Algebra C K]

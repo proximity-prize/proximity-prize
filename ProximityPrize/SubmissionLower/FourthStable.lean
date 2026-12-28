@@ -1,6 +1,5 @@
 import ProximityPrize.SubmissionLower.Slateord7_19
 set_option linter.all false
-
 set_option Elab.async false
 section SurfaceGuardProof
 set_option maxHeartbeats 1000000
@@ -391,4 +390,3 @@ theorem split_fast [Infinite E] [CharP E 2130706433]
   exact Trace.transfer hp hj hr hjr' ht hjt heq' hg hU hV
 end Aster71.Shadow
 end
-

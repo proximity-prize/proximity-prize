@@ -4,11 +4,9 @@ import Mathlib.FieldTheory.Galois.Infinite
 import Mathlib.Algebra.MvPolynomial.Nilpotent
 import Mathlib.RingTheory.UniqueFactorizationDomain.GCDMonoid
 set_option linter.all false
-
 set_option Elab.async false
 section
 set_option autoImplicit false
-set_option Elab.async false
 set_option linter.unusedSectionVars false
 
 /- AsterCensusModel71 -/
@@ -270,7 +268,7 @@ theorem Rate.Valid.pole_bound (h : r.Valid b.d) :
   exact_mod_cast h.pole_product
 
 theorem Rate.Valid.pole_check (h : r.Valid b.d) :
-    r.wt b.d + 21000000 ≤ (r.x-18735)*(r.surface+1190) := by
+    r.wt b.d + 21000000 ≤ (r.x-18740)*(r.surface+1190) := by
   exact h.fresh_cost
 
 theorem Rate.Valid.pole_deg (h : r.Valid b.d) (hs : s ≤ 38) :
@@ -306,9 +304,9 @@ theorem Heavy.pole [CharP E 2130706433]
   have h' : b.d ≤ r.x := by omega
   have hfee : Tariff B₀ s v₀ Q (r.wt b.d) :=
     ⟨h₁.check _ _ _ _ h' hn,h₂.check _ _ _ _ h' hn⟩
-  have hw : 18735 < r.x := by omega
+  have hw : 18740 < r.x := by omega
   have he := hr.pole_check
-  generalize hδ : (18735:ℕ) = δ₁ at hw he
+  generalize hδ : (18740:ℕ) = δ₁ at hw he
   have hc := Motion.controlled h₁ h₂ hm
   have hQ : Still (M₀.differential d) D 21000000 Q := h.still hfee
     (t:=r.x-δ₁) (by omega) he (hJ.check hm rfl b hδ hw.le hn)
@@ -1175,7 +1173,7 @@ theorem solid (hr : r.Valid b.d)
     (hR : PolyBox k m R) (hm : m ≤ 1100000000)
     (haux : ∃ F, F ∉ Ideal.span {R} ∧ F.totalDegree ≤ 7652 ∧ ShortEq k F ∧
       ∀ z ∈ T, eval (j₀ z) F = 0) :
-    RateCap (B₀.chart E) (Ideal.span {R}) T j₀ (fun _ => 1) 2 (7655000000/(l:ℚ)^2) := by
+    RateCap (B₀.chart E) (Ideal.span {R}) T j₀ (fun _ => 1) 2 (7660000000/(l:ℚ)^2) := by
   obtain ⟨κ₀,hι⟩ := hp.inclusion
   have hn := hp.length
   have hx := hr.bounds.2.2.1

@@ -1,9 +1,8 @@
 -- Adapted from the Koala 71.00 proof for Koala 71.01. This file incorporates selected, revised and regrouped proofs.
 import ProximityPrize.SubmissionLower.Sky012
 set_option linter.all false
-
-set_option autoImplicit false
 set_option Elab.async false
+set_option autoImplicit false
 set_option synthInstance.maxHeartbeats 100000
 set_option linter.unusedSectionVars false
 /- QuartzPrice -/
@@ -584,7 +583,7 @@ end
 section
 set_option maxHeartbeats 1250000
 set_option maxRecDepth 10000
-set_option profiler true
+set_option profiler false
 noncomputable section
 namespace Quartz71
 open ProximityPrize.Benchmark Koala73.Protocol Koala73.Slices.Orbit Koala73.Slices

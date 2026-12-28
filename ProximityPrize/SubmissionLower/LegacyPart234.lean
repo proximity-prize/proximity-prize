@@ -1,11 +1,14 @@
 -- Modified for Koala 71.00. This file incorporates selected, revised and regrouped proofs.
-import ProximityPrize.SubmissionLower.LegacyPart233
+import ProximityPrize.SubmissionLower.CrossingFibre
+import ProximityPrize.SubmissionLower.CrossingDimension
+import ProximityPrize.SubmissionLower.CrossingResidues
 import Mathlib.RingTheory.Localization.BaseChange
 import Mathlib.RingTheory.Localization.LocalizationLocalization
 import Mathlib.RingTheory.UniqueFactorizationDomain.NormalizedFactors
 set_option linter.all false
-
 set_option Elab.async false
+
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -24,6 +27,34 @@ open NormalizedFiber MonicFourChartDescent ChartOverlapTests RetainedRestriction
 open RetainedSurfaceClass Polynomial
 open scoped Polynomial Lower6960.CollisionMarked Lower6960.RetainedSurfaceClass Lower6960.MonicChartProbes
 open Lower6960.RetainedSurfaceClass (oriented_var oriented_const finite_along embedBase)
+
+private abbrev tc_L_f : Field L := inferInstance
+private abbrev tc_L_cr : CommRing L := inferInstance
+private abbrev tc_L_sr : Semiring L := inferInstance
+private abbrev tc_CF_f : Field ChartField := inferInstance
+private abbrev tc_CF_cr : CommRing ChartField := inferInstance
+private abbrev tc_CF_sr : Semiring ChartField := inferInstance
+private abbrev tc_PL_cr : CommRing (Polynomial L) := inferInstance
+private abbrev tc_PL_r : Ring (Polynomial L) := inferInstance
+private abbrev tc_PL_sr : Semiring (Polynomial L) := inferInstance
+private abbrev tc_LL_cr : CommRing (LineEuler.Laurent L) := inferInstance
+private abbrev tc_LL_r : Ring (LineEuler.Laurent L) := inferInstance
+private abbrev tc_LL_sr : Semiring (LineEuler.Laurent L) := inferInstance
+private abbrev tc_Ax_cr (E : Type) [Field E] [Algebra ChartField E] (j : Bool) (z : L) : CommRing (Axis E j z) := inferInstance
+private abbrev tc_Ax_r (E : Type) [Field E] [Algebra ChartField E] (j : Bool) (z : L) : Ring (Axis E j z) := inferInstance
+private abbrev tc_Ax_sr (E : Type) [Field E] [Algebra ChartField E] (j : Bool) (z : L) : Semiring (Axis E j z) := inferInstance
+private abbrev tc_Ax_acg (E : Type) [Field E] [Algebra ChartField E] (j : Bool) (z : L) : AddCommGroup (Axis E j z) := inferInstance
+private abbrev tc_Ax_acm (E : Type) [Field E] [Algebra ChartField E] (j : Bool) (z : L) : AddCommMonoid (Axis E j z) := inferInstance
+private abbrev tc_Ax_algL (E : Type) [Field E] [Algebra ChartField E] (j : Bool) (z : L) : Algebra L (Axis E j z) := inferInstance
+private abbrev tc_Ax_modL (E : Type) [Field E] [Algebra ChartField E] (j : Bool) (z : L) : Module L (Axis E j z) := inferInstance
+private abbrev tc_Tor_cr (E : Type) [Field E] [Algebra ChartField E] : CommRing (Tor E) := inferInstance
+private abbrev tc_Tor_r (E : Type) [Field E] [Algebra ChartField E] : Ring (Tor E) := inferInstance
+private abbrev tc_Tor_sr (E : Type) [Field E] [Algebra ChartField E] : Semiring (Tor E) := inferInstance
+private abbrev tc_Tor_acg (E : Type) [Field E] [Algebra ChartField E] : AddCommGroup (Tor E) := inferInstance
+private abbrev tc_Tor_acm (E : Type) [Field E] [Algebra ChartField E] : AddCommMonoid (Tor E) := inferInstance
+private abbrev tc_Tor_algL (E : Type) [Field E] [Algebra ChartField E] : Algebra L (Tor E) := inferInstance
+private abbrev tc_Tor_modL (E : Type) [Field E] [Algebra ChartField E] : Module L (Tor E) := inferInstance
+attribute [local instance 1500] tc_L_f tc_L_cr tc_L_sr tc_CF_f tc_CF_cr tc_CF_sr tc_PL_cr tc_PL_r tc_PL_sr tc_LL_cr tc_LL_r tc_LL_sr tc_Ax_cr tc_Ax_r tc_Ax_sr tc_Ax_acg tc_Ax_acm tc_Ax_algL tc_Ax_modL tc_Tor_cr tc_Tor_r tc_Tor_sr tc_Tor_acg tc_Tor_acm tc_Tor_algL tc_Tor_modL
 variable {E : Type} [Field E] [Algebra ChartField E]
 @[instance_reducible] def linePlaneAlgebra (j b : Bool) : Algebra (Plane L) E :=
   ((algebraMap (baseChart (reference j b)) E).comp (oriented j b).toRingHom).toAlgebra
@@ -213,6 +244,7 @@ set_option maxHeartbeats 3800000
 set_option synthInstance.maxHeartbeats 95000
 set_option backward.isDefEq.respectTransparency.types false
 namespace Lower6960.CollisionMarked
+attribute [local instance 1500] tc_L_f tc_L_cr tc_L_sr tc_CF_f tc_CF_cr tc_CF_sr tc_PL_cr tc_PL_r tc_PL_sr tc_LL_cr tc_LL_r tc_LL_sr tc_Ax_cr tc_Ax_r tc_Ax_sr tc_Ax_acg tc_Ax_acm tc_Ax_algL tc_Ax_modL tc_Tor_cr tc_Tor_r tc_Tor_sr tc_Tor_acg tc_Tor_acm tc_Tor_algL tc_Tor_modL
 noncomputable section
 open K1_14 (L)
 open MonicChart (ChartField)
@@ -283,6 +315,7 @@ set_option maxRecDepth 18000
 set_option maxHeartbeats 2000000
 set_option backward.isDefEq.respectTransparency.types false
 namespace Lower6960.CollisionMarked
+attribute [local instance 1500] tc_L_f tc_L_cr tc_L_sr tc_CF_f tc_CF_cr tc_CF_sr tc_PL_cr tc_PL_r tc_PL_sr tc_LL_cr tc_LL_r tc_LL_sr tc_Ax_cr tc_Ax_r tc_Ax_sr tc_Ax_acg tc_Ax_acm tc_Ax_algL tc_Ax_modL tc_Tor_cr tc_Tor_r tc_Tor_sr tc_Tor_acg tc_Tor_acm tc_Tor_algL tc_Tor_modL
 noncomputable section
 open Polynomial Module Algebra
 open scoped Polynomial
@@ -390,6 +423,7 @@ set_option maxRecDepth 18000
 set_option maxHeartbeats 2200000
 set_option backward.isDefEq.respectTransparency.types false
 namespace Lower6960.CollisionMarked
+attribute [local instance 1500] tc_L_f tc_L_cr tc_L_sr tc_CF_f tc_CF_cr tc_CF_sr tc_PL_cr tc_PL_r tc_PL_sr tc_LL_cr tc_LL_r tc_LL_sr tc_Ax_cr tc_Ax_r tc_Ax_sr tc_Ax_acg tc_Ax_acm tc_Ax_algL tc_Ax_modL tc_Tor_cr tc_Tor_r tc_Tor_sr tc_Tor_acg tc_Tor_acm tc_Tor_algL tc_Tor_modL
 noncomputable section
 open Algebra Module Matrix Polynomial CollisionTame
 open scoped Matrix Polynomial BigOperators
@@ -684,6 +718,7 @@ set_option maxRecDepth 18000
 set_option maxHeartbeats 2300000
 set_option backward.isDefEq.respectTransparency.types false
 namespace Lower6960.CollisionMarked
+attribute [local instance 1500] tc_L_f tc_L_cr tc_L_sr tc_CF_f tc_CF_cr tc_CF_sr tc_PL_cr tc_PL_r tc_PL_sr tc_LL_cr tc_LL_r tc_LL_sr tc_Ax_cr tc_Ax_r tc_Ax_sr tc_Ax_acg tc_Ax_acm tc_Ax_algL tc_Ax_modL tc_Tor_cr tc_Tor_r tc_Tor_sr tc_Tor_acg tc_Tor_acm tc_Tor_algL tc_Tor_modL
 noncomputable section
 open Algebra TensorProduct Module Matrix Polynomial
 open scoped Matrix Polynomial TensorProduct
@@ -894,6 +929,29 @@ open scoped Polynomial Matrix BigOperators
 variable {k E : Type} [Field k] [DecidableEq k] [Field E] [Algebra (Plane k) E]
   [Algebra (FractionRing (Plane k)) E] [IsScalarTower (Plane k) (FractionRing (Plane k)) E]
   [FiniteDimensional (FractionRing (Plane k)) E] [Algebra.IsSeparable (FractionRing (Plane k)) E]
+
+private theorem frame_divisibility (δ : Plane k)
+    (principal : normalizationDiscriminant (A:=Plane k) (E:=E) (FractionRing (Plane k)) = Ideal.span {δ})
+    (u : Fin (finrank (FractionRing (Plane k)) E) → Order k E)
+    (g : Plane k) (z : k) (one : g.eval (C z) = 1)
+    (patch : ∀ x : Order k E, ∃ t : Fin (finrank (FractionRing (Plane k)) E) → Plane k,
+      (∑ i, t i • u i) = g • x) :
+    let tr := integralTraceForm (A:=Plane k) (E:=E) (FractionRing (Plane k))
+    let D := (tupleGram tr u).det
+    let j := evalRingHom (C z)
+    δ ∣ D ∧ D ∣ g^(2 * finrank (FractionRing (Plane k)) E) * δ ∧ j D ∣ j δ ∧ j δ ∣ j D := by
+  let tr := integralTraceForm (A:=Plane k) (E:=E) (FractionRing (Plane k))
+  let D := (tupleGram tr u).det
+  let j := evalRingHom (C z)
+  have hd : δ ∣ D := Ideal.mem_span_singleton.mp (principal ▸ gramIdeal_mem tr u)
+  have hm : δ ∈ normalizationDiscriminant (A:=Plane k) (E:=E) (FractionRing (Plane k)) := by
+    rw [principal]
+    exact Ideal.subset_span (Set.mem_singleton δ)
+  have hc := gramIdeal_clear tr u g patch δ hm
+  have he := map_dvd j hc
+  rw [map_mul, map_pow, show j g = 1 from one, one_pow, one_mul] at he
+  exact ⟨hd, by simpa only [Fintype.card_fin] using hc, he, map_dvd j hd⟩
+
 theorem simple_frame_corank (δ : Plane k) (nz : δ≠0)
     (principal : normalizationDiscriminant (A:=Plane k) (E:=E) (FractionRing (Plane k))=Ideal.span {δ})
     (z x : k) (good : (branchProduct (Bivariate.swap δ)).map (evalRingHom z)≠0)
@@ -935,15 +993,11 @@ theorem simple_frame_corank (δ : Plane k) (nz : δ≠0)
     rw [one,eval_one,qroot,zero_mul] at eq
     exact one_ne_zero eq
   have core := branch_frame_trace_order P q qp.irreducible rfl p small u f sum inj g qout clear
-  have Dmem : T.det∈normalizationDiscriminant (A:=A) (E:=E) F := gramIdeal_mem tr u
-  have δmem : δ∈normalizationDiscriminant (A:=A) (E:=E) F := by
-    rw [principal]; exact Ideal.subset_span (Set.mem_singleton δ)
-  have trace_divides : T.det∣g^(2*n)*δ := by
-    have h := gramIdeal_clear tr u g (fun w=>by
-      obtain ⟨v,hv⟩ := clear w
-      exact ⟨v,(sum v).symm.trans hv⟩) δ δmem
-    simpa only [Fintype.card_fin] using h
-  have δ_divides : δ∣T.det := Ideal.mem_span_singleton.mp (principal ▸ Dmem)
+  have hd := frame_divisibility (E:=E) δ principal u g z one (fun x => by
+    obtain ⟨v,hv⟩ := clear x
+    exact ⟨v,(sum v).symm.trans hv⟩)
+  have δ_divides : δ ∣ T.det := hd.1
+  have trace_divides : T.det ∣ g^(2*n)*δ := hd.2.1
   have g0 : emultiplicity q g=0 := emultiplicity_eq_zero.mpr fun hv=>qout (Ideal.mem_span_singleton.mpr hv)
   have order_eq : emultiplicity q T.det=emultiplicity q δ := by
     apply le_antisymm _ (emultiplicity_le_emultiplicity_of_dvd_right δ_divides)
@@ -964,11 +1018,8 @@ theorem simple_frame_corank (δ : Plane k) (nz : δ≠0)
     rw [δeval,δorder]
     exact branch_weight_pos _ _
   have δnonzero := (rootMultiplicity_pos'.mp δpositive).1
-  have eval_dvd : evalZ T.det∣evalZ δ := by
-    have d := map_dvd evalZ trace_divides
-    rw [map_mul,map_pow,show evalZ g=1 from one,one_pow,one_mul] at d
-    exact d
-  have eval_dvd' : evalZ δ∣evalZ T.det := map_dvd evalZ δ_divides
+  have eval_dvd : evalZ T.det ∣ evalZ δ := hd.2.2.1
+  have eval_dvd' : evalZ δ ∣ evalZ T.det := hd.2.2.2
   have tn : evalZ T.det≠0 := fun zero=>δnonzero (zero_dvd_iff.mp (zero ▸ eval_dvd))
   have eq : (evalZ T.det).rootMultiplicity x=(evalZ δ).rootMultiplicity x :=
     le_antisymm ((le_rootMultiplicity_iff δnonzero).mpr ((evalZ T.det).pow_rootMultiplicity_dvd x |>.trans eval_dvd))
@@ -1043,6 +1094,7 @@ set_option maxRecDepth 18000
 set_option maxHeartbeats 6500000
 set_option backward.isDefEq.respectTransparency.types false
 namespace Lower6960.CollisionMarked
+attribute [local instance 1500] tc_L_f tc_L_cr tc_L_sr tc_CF_f tc_CF_cr tc_CF_sr tc_PL_cr tc_PL_r tc_PL_sr tc_LL_cr tc_LL_r tc_LL_sr tc_Ax_cr tc_Ax_r tc_Ax_sr tc_Ax_acg tc_Ax_acm tc_Ax_algL tc_Ax_modL tc_Tor_cr tc_Tor_r tc_Tor_sr tc_Tor_acg tc_Tor_acm tc_Tor_algL tc_Tor_modL
 noncomputable section
 open Algebra Polynomial Module Matrix NormalizedFiber CollisionTame
 open scoped Polynomial Matrix TensorProduct Lower6960.CollisionMarked
@@ -1088,14 +1140,10 @@ theorem fibre_index_supported (p : ℕ) [CharP k p] [CharP (FractionRing (Polyno
   have reduce : T.map j=traceMatrix R b := gram_reduces_on_fibre z b bf u g red gen one patch
   have det_red : j T.det=(traceMatrix R b).det :=
     (RingHom.map_det j T).trans (congrArg Matrix.det reduce)
-  have δmem : δ∈normalizationDiscriminant (A:=A) (E:=E) F := by
-    rw [principal]
-    exact Ideal.subset_span (Set.mem_singleton δ)
-  have cleared : T.det∣g^(2*Fintype.card I)*δ := gramIdeal_clear tr u g patch δ δmem
-  have trace_div : (traceMatrix R b).det∣j δ := by
-    have h := map_dvd j cleared
-    rw [map_mul,map_pow,show j g=1 from one,one_pow,one_mul,det_red] at h
-    exact h
+  have divides : j T.det ∣ j δ ∧ j δ ∣ j T.det :=
+    (frame_divisibility (E:=E) δ principal u g z one patch).2.2
+  rw [det_red] at divides
+  have trace_div := divides.1
   have square : D.det^2∣δ.eval (C z) :=
     (trace ▸ BranchIndex.index_square (traceMatrix R n) D).trans trace_div
   let f : (I→A)→ₗ[A]Order k E := ∑ i, (LinearMap.proj i).smulRight (u i)
@@ -1128,9 +1176,7 @@ theorem fibre_index_supported (p : ℕ) [CharP k p] [CharP (FractionRing (Polyno
   have actual_trace_nonzero : (traceMatrix R b).det≠0 := by
     rw [trace,det_mul,det_mul,det_transpose]
     exact mul_ne_zero (mul_ne_zero dn nn) dn
-  have δ_div_T : δ∣T.det := Ideal.mem_span_singleton.mp
-    (principal ▸ gramIdeal_mem tr u)
-  have δ_div_trace : j δ∣(traceMatrix R b).det := det_red ▸ map_dvd j δ_div_T
+  have δ_div_trace := divides.2
   have nzδz : j δ≠0 := fun h=>actual_trace_nonzero (zero_dvd_iff.mp (h ▸ δ_div_trace))
   have good : (branchProduct (Bivariate.swap δ)).map (evalRingHom z)≠0 := by
     let δs := Bivariate.swap δ
@@ -1217,6 +1263,7 @@ set_option maxHeartbeats 4100000
 set_option synthInstance.maxHeartbeats 95000
 set_option backward.isDefEq.respectTransparency.types false
 namespace Lower6960.CollisionMarked
+attribute [local instance 1500] tc_L_f tc_L_cr tc_L_sr tc_CF_f tc_CF_cr tc_CF_sr tc_PL_cr tc_PL_r tc_PL_sr tc_LL_cr tc_LL_r tc_LL_sr tc_Ax_cr tc_Ax_r tc_Ax_sr tc_Ax_acg tc_Ax_acm tc_Ax_algL tc_Ax_modL tc_Tor_cr tc_Tor_r tc_Tor_sr tc_Tor_acg tc_Tor_acm tc_Tor_algL tc_Tor_modL
 noncomputable section
 open K1_14 (L)
 open MonicChart (ChartField)
@@ -1336,6 +1383,7 @@ set_option maxRecDepth 18000
 set_option maxHeartbeats 2100000
 set_option backward.isDefEq.respectTransparency.types false
 namespace Lower6960.CollisionMarked
+attribute [local instance 1500] tc_L_f tc_L_cr tc_L_sr tc_CF_f tc_CF_cr tc_CF_sr tc_PL_cr tc_PL_r tc_PL_sr tc_LL_cr tc_LL_r tc_LL_sr tc_Ax_cr tc_Ax_r tc_Ax_sr tc_Ax_acg tc_Ax_acm tc_Ax_algL tc_Ax_modL tc_Tor_cr tc_Tor_r tc_Tor_sr tc_Tor_acg tc_Tor_acm tc_Tor_algL tc_Tor_modL
 noncomputable section
 open K1_14 (L)
 open MonicChart (ChartField)
@@ -1379,6 +1427,7 @@ set_option maxRecDepth 18000
 set_option maxHeartbeats 3500000
 set_option backward.isDefEq.respectTransparency.types false
 namespace Lower6960.CollisionMarked
+attribute [local instance 1500] tc_L_f tc_L_cr tc_L_sr tc_CF_f tc_CF_cr tc_CF_sr tc_PL_cr tc_PL_r tc_PL_sr tc_LL_cr tc_LL_r tc_LL_sr tc_Ax_cr tc_Ax_r tc_Ax_sr tc_Ax_acg tc_Ax_acm tc_Ax_algL tc_Ax_modL tc_Tor_cr tc_Tor_r tc_Tor_sr tc_Tor_acg tc_Tor_acm tc_Tor_algL tc_Tor_modL
 noncomputable section
 open K1_14 (L)
 open MonicChart (ChartField)
@@ -1457,6 +1506,7 @@ set_option maxRecDepth 18000
 set_option maxHeartbeats 2600000
 set_option backward.isDefEq.respectTransparency.types false
 namespace Lower6960.CollisionMarked
+attribute [local instance 1500] tc_L_f tc_L_cr tc_L_sr tc_CF_f tc_CF_cr tc_CF_sr tc_PL_cr tc_PL_r tc_PL_sr tc_LL_cr tc_LL_r tc_LL_sr tc_Ax_cr tc_Ax_r tc_Ax_sr tc_Ax_acg tc_Ax_acm tc_Ax_algL tc_Ax_modL tc_Tor_cr tc_Tor_r tc_Tor_sr tc_Tor_acg tc_Tor_acm tc_Tor_algL tc_Tor_modL
 noncomputable section
 open K1_14 (L)
 open MonicChart (ChartField)

@@ -99,8 +99,9 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.RingTheory.Noetherian.Basic
 import Mathlib.RingTheory.Noetherian.Defs
 set_option linter.all false
-
 set_option Elab.async false
+set_option backward.isDefEq.respectTransparency.instanceSearchTypes false
+
 set_option maxHeartbeats 1600000
 set_option synthInstance.maxHeartbeats 180000
 
@@ -509,6 +510,27 @@ def kerCoh {F G : P2Coh C} (φ : Hom F G) : P2Coh C where
   M02 := LinearMap.ker φ.f02
   M12 := LinearMap.ker φ.f12
   M012 := LinearMap.ker φ.f012
+  ag0 := (LinearMap.ker φ.f0).addCommGroup
+  ag1 := (LinearMap.ker φ.f1).addCommGroup
+  ag2 := (LinearMap.ker φ.f2).addCommGroup
+  ag01 := (LinearMap.ker φ.f01).addCommGroup
+  ag02 := (LinearMap.ker φ.f02).addCommGroup
+  ag12 := (LinearMap.ker φ.f12).addCommGroup
+  ag012 := (LinearMap.ker φ.f012).addCommGroup
+  modC0 := (LinearMap.ker φ.f0).module'
+  modC1 := (LinearMap.ker φ.f1).module'
+  modC2 := (LinearMap.ker φ.f2).module'
+  modC01 := (LinearMap.ker φ.f01).module'
+  modC02 := (LinearMap.ker φ.f02).module'
+  modC12 := (LinearMap.ker φ.f12).module'
+  modC012 := (LinearMap.ker φ.f012).module'
+  mod0 := (LinearMap.ker φ.f0).module
+  mod1 := (LinearMap.ker φ.f1).module
+  mod2 := (LinearMap.ker φ.f2).module
+  mod01 := (LinearMap.ker φ.f01).module
+  mod02 := (LinearMap.ker φ.f02).module
+  mod12 := (LinearMap.ker φ.f12).module
+  mod012 := (LinearMap.ker φ.f012).module
   fin0 := Module.Finite.iff_fg.mpr (IsNoetherian.noetherian (LinearMap.ker φ.f0))
   fin1 := Module.Finite.iff_fg.mpr (IsNoetherian.noetherian (LinearMap.ker φ.f1))
   fin2 := Module.Finite.iff_fg.mpr (IsNoetherian.noetherian (LinearMap.ker φ.f2))
@@ -1086,6 +1108,24 @@ def O_P2 (C : Type*) [Field C] (m : ℤ) : P2Coh C where
   M02 := O_M02 C
   M12 := O_M12 C m
   M012 := Laur2 C
+  ag0 := (O_M0 C).addCommGroup
+  modC0 := (O_M0 C).module'
+  mod0 := (O_M0 C).module
+  ag1 := (O_M1 C m).addCommGroup
+  modC1 := (O_M1 C m).module'
+  mod1 := (O_M1 C m).module
+  ag2 := (O_M2 C m).addCommGroup
+  modC2 := (O_M2 C m).module'
+  mod2 := (O_M2 C m).module
+  ag01 := (O_M01 C).addCommGroup
+  modC01 := (O_M01 C).module'
+  mod01 := (O_M01 C).module
+  ag02 := (O_M02 C).addCommGroup
+  modC02 := (O_M02 C).module'
+  mod02 := (O_M02 C).module
+  ag12 := (O_M12 C m).addCommGroup
+  modC12 := (O_M12 C m).module'
+  mod12 := (O_M12 C m).module
   fin0 := O_fin0 C
   fin1 := O_fin1 C m
   fin2 := O_fin2 C m

@@ -1,8 +1,343 @@
-import ProximityPrize.SubmissionLower.SliceCost
+import ProximityPrize.SubmissionLower.Arc021
+import ProximityPrize.SubmissionLower.UpperCut
 set_option linter.all false
+set_option Elab.async false
+
+section AgMerge_SliceSum
+set_option autoImplicit false
+set_option maxHeartbeats 1700000
+set_option maxRecDepth 16000
+noncomputable section
+namespace Aster71.Contact.UpperCut
+open Finset
+open scoped Classical
+variable {i j m n r s t y : ℕ}
+
+/-- The integral and its upper endpoint differ by at most one initial height. -/
+theorem wedge_sum (h : r ≤ 4*n) :
+    (r:ℤ)^2 ≤ 8 * ∑ s ∈ range n, ((r-4*s:ℕ):ℤ) ∧
+    8 * ∑ s ∈ range n, ((r-4*s:ℕ):ℤ) ≤ (r:ℤ)^2+8*r := by
+  induction n generalizing r with
+  | zero =>
+    have : r=0 := by omega
+    simp [this]
+  | succ n ih =>
+    rw [sum_range_succ']
+    have hp (s : ℕ) : r-4*(s+1)=r-4-4*s := by omega
+    simp only [hp,mul_zero,tsub_zero]
+    obtain ⟨h₁,h₂⟩ := ih (r:=r-4) (by omega)
+    by_cases hr : 4 ≤ r
+    · rw [Nat.cast_sub hr] at h₁ h₂
+      push_cast at h₁ h₂
+      constructor <;> linarith
+    have hz : r-4=0 := by omega
+    simp only [hz,zero_tsub,Nat.cast_zero,sum_const_zero,zero_add]
+    interval_cases r <;> norm_num
+
+def release (r j s : ℕ) := r-j-4*s
+def reserve (y r j s : ℕ) := if y ≤ s+j then r-y-4*(s+j-y) else 0
+
+theorem reserve_sum (hy : y ≤ 23000) (hj : j < y) :
+    (∑ s ∈ range (30000-j), (reserve y r j s:ℤ)) =
+      ∑ s ∈ range ((30000-j)-(y-j)), ((r-y-4*s:ℕ):ℤ) := by
+  conv_lhs => rw [show (30000-j)=y-j+((30000-j)-(y-j)) by omega,sum_range_add]
+  rw [sum_eq_zero (f:=fun s => (reserve y r j s:ℤ)) (s:=range (y-j)) ?_,zero_add]
+  · refine sum_congr rfl fun s hs => ?_
+    rw [reserve,ite_eq_left (by omega),show y-j+s+j-y=s by omega]
+  intro s hs
+  rw [mem_range] at hs
+  rw [reserve,ite_eq_right (by omega),Nat.cast_zero]
+
+/-- A lower bound for one row, with parity rounded in opposite directions. -/
+def income (y r j : ℤ) := j*(r-j)^2-(j+2)*((r-y)^2+8*(r-y))
+theorem row_lower (hy : y ≤ 23000) (hr : 26030 ≤ r) (hr' : r ≤ 41000) (hj : j < y) :
+    income y r j ≤ 16 * ∑ _d ∈ range (j/2+1), ∑ s ∈ range (30000-j),
+      ((release r j s:ℤ)-(reserve y r j s:ℤ)) := by
+  rw [sum_const,card_range,nsmul_eq_mul,sum_sub_distrib,reserve_sum hy hj]
+  obtain ⟨h₁,_⟩ := wedge_sum (r:=r-j) (n:=(30000-j)) (by omega)
+  obtain ⟨_,h₂⟩ := wedge_sum (r:=r-y) (n:=(30000-j)-(y-j)) (by omega)
+  unfold income release
+  have hh : (j:ℤ) ≤ 2*((j/2+1:ℕ):ℤ) := by omega
+  have hv : 2*((j/2+1:ℕ):ℤ) ≤ (j:ℤ)+2 := by omega
+  have h₃ := mul_le_mul_of_nonneg_left h₁ (show (0:ℤ) ≤ 2*((j/2+1:ℕ):ℤ) by omega)
+  have h₄ := mul_le_mul_of_nonneg_left h₂ (show (0:ℤ) ≤ 2*((j/2+1:ℕ):ℤ) by omega)
+  have h₅ := mul_le_mul_of_nonneg_right hh (sq_nonneg ((r:ℤ)-j))
+  have h₆ := mul_le_mul_of_nonneg_right hv
+    (show 0 ≤ ((r:ℤ)-y)^2+8*((r:ℤ)-y) by
+      have : (0:ℤ) ≤ (r:ℤ)-y := by omega
+      positivity)
+  rw [Nat.cast_sub (show j ≤ r by omega)] at h₃
+  rw [Nat.cast_sub (show y ≤ r by omega)] at h₄
+  linarith only [h₃,h₄,h₅,h₆]
+
+/-- Summing the cubic in the pair weight and then the quadratic in height. -/
+def prefixIncome (y r l : ℤ) :=
+  6*l*(l-1)*r^2-4*r*l*(l-1)*(2*l-1)+3*l^2*(l-1)^2-
+    (6*l*(l-1)+24*l)*((r-y)^2+8*(r-y))
+
+theorem row_sum (y r : ℤ) (l : ℕ) :
+    12*(∑ j ∈ range l, income y r j) = prefixIncome y r l := by
+  induction l with
+  | zero => simp [prefixIncome]
+  | succ l ih =>
+    rw [sum_range_succ,mul_add,ih,Nat.cast_succ]
+    unfold prefixIncome income
+    ring
+
+
+def allIncome (y r n : ℤ) : ℤ :=
+  let f := fun i => prefixIncome y (r+i) y
+  6*n*f 0 + 3*n*(n-1)*(f 1-f 0) + n*(n-1)*(n-2)*(f 2-2*f 1+f 0)
+
+theorem total_sum (r y n : ℕ) :
+    72*(∑ i ∈ range n, ∑ j ∈ range y, income y ((r+i:ℕ):ℤ) j) = allIncome y r n := by
+  induction n with
+  | zero => simp [allIncome]
+  | succ i ih =>
+    rw [sum_range_succ,mul_add,ih,show (72:ℤ)=6*12 by norm_num,mul_assoc,row_sum]
+    unfold allIncome prefixIncome
+    push_cast
+    ring
+
+def notch (i : ℕ) := if i < 4085 then 22368 else if i < 8823 then 17886 else 12415
+
+theorem notch_hi (i : ℕ) : notch i ≤ 23000 := by
+  unfold notch
+  split_ifs <;> decide
+
+theorem notch_mono : Antitone notch := by
+  intro i j hij
+  unfold notch
+  split_ifs <;> omega
+
+def gainRow (i : ℕ) := ∑ j ∈ range (notch i), income (notch i) ((26030+i:ℕ):ℤ) j
+
+theorem credit : 16*28345171074405416078 ≤ ∑ i ∈ range 14833,gainRow i := by
+  rw [show 14833=4085+(4738+6010) by decide,sum_range_add,sum_range_add]
+  have h₀ := total_sum 26030 22368 4085
+  have h₁ := total_sum 30115 17886 4738
+  have h₂ := total_sum 34853 12415 6010
+  have g₀ : ∑ i ∈ range 4085, gainRow i =
+      ∑ i ∈ range 4085, ∑ j ∈ range 22368, income 22368 ((26030+i:ℕ):ℤ) j := by
+    refine sum_congr rfl fun i hi => ?_
+    have hh : notch i = 22368 := ite_eq_left (mem_range.mp hi)
+    rw [gainRow,hh]
+    rfl
+  have g₁ : ∑ i ∈ range 4738, gainRow (4085+i) =
+      ∑ i ∈ range 4738, ∑ j ∈ range 17886, income 17886 ((30115+i:ℕ):ℤ) j := by
+    refine sum_congr rfl fun i hi => ?_
+    have hh : notch (4085+i) = 17886 := by
+      rw [mem_range] at hi
+      unfold notch
+      split_ifs <;> omega
+    rw [gainRow,hh,show 26030+(4085+i)=30115+i by omega]
+    rfl
+  have g₂ : ∑ i ∈ range 6010, gainRow (4085+(4738+i)) =
+      ∑ i ∈ range 6010, ∑ j ∈ range 12415, income 12415 ((34853+i:ℕ):ℤ) j := by
+    refine sum_congr rfl fun i hi => ?_
+    have hh : notch (4085+(4738+i)) = 12415 := by unfold notch;split_ifs <;> omega
+    rw [gainRow,hh,show 26030+(4085+(4738+i))=34853+i by omega]
+    rfl
+  rw [g₀,g₁,g₂]
+  have ht : 72*(16*28345171074405416078:ℤ) ≤
+      allIncome 22368 26030 4085 + allIncome 17886 30115 4738 + allIncome 12415 34853 6010 := by
+    decide +kernel
+  refine le_of_mul_le_mul_left ?_ (by decide : (0:ℤ)<72)
+  norm_num only [Nat.cast_ofNat] at h₀ h₁ h₂
+  rw [mul_add,mul_add,h₀,h₁,h₂,← add_assoc]
+  exact ht
+
+theorem total_bound :
+    (28345171074405416078:ℤ) ≤
+      ∑ i ∈ range 14833, ∑ j ∈ range (notch i), ∑ _d ∈ range (j/2+1), ∑ s ∈ range (30000-j),
+        ((release (26030+i) j s:ℤ)-(reserve (notch i) (26030+i) j s:ℤ)) := by
+  have hh := credit
+  unfold gainRow at hh
+  have h := sum_le_sum (s:=range 14833) (fun i hi =>
+    sum_le_sum (s:=range (notch i)) (fun j hj => row_lower (r:=26030+i) (notch_hi i)
+      (by omega) (by rw [mem_range] at hi;omega) (mem_range.mp hj)))
+  simp only [←Finset.mul_sum] at h
+  exact le_of_mul_le_mul_left (hh.trans h) (by decide : (0:ℤ)<16)
+
+end Aster71.Contact.UpperCut
+end
+end AgMerge_SliceSum
+
+section AgMerge_SliceCost
+set_option autoImplicit false
+set_option backward.isDefEq.respectTransparency false
+set_option maxHeartbeats 1500000
+set_option maxRecDepth 16000
+noncomputable section
+namespace Aster71.Contact.UpperCut
+open MvPolynomial Finset Module Koala73.Geometry Koala73.Loom Koala73.Pivot7101
+open Koala73.Geometry.Halyard71
+open scoped Classical Pointwise
+local notation "Coord" => Fin 4
+variable {k : Type} [Field k] {a b c d h i j l m n p q r s t u v w : ℕ}
+  {F G H Q R : Form k} {x y : Shape} {α β : k}
+local notation "cc" => MvPolynomial.C (σ:=Coord) (R:=Polynomial k)
+local notation "xx" => MvPolynomial.X (R:=Polynomial k) (σ:=Coord)
+
+@[irreducible] def allBox := entries 144500 63000 63000
+def headroom (n g : ℕ) := n ≤ 129667 ∨ g ≤ 63000-notch (144500-n)
+@[irreducible] def kept := allBox.filter fun x => headroom x.degree (x 1+x 2+x 3)
+def old (x : Shape) := loss 63000 63000 107530 x
+def newFee (x : Shape) :=
+  if x.degree ≤ 129667 then old x else
+  max (old x) (107530-(x 0+3*(63000-notch (144500-x.degree)-(x 1+x 2+x 3))))
+def paid (x : Shape) := if x ∈ kept then newFee x else 0
+def diff (x : Shape) : ℤ := (old x:ℤ)-(paid x:ℤ)
+
+theorem full_cost (x : Shape) : 107530-(x 0+3*(63000-ord x)) ≤ old x := by
+  rw [ord_eq,old,loss,Tickets.fee,Tickets.saved,Tickets.gain,Tickets.limit]
+  exact Nat.sub_le_sub_left (Nat.add_le_add_left
+    (le_trans (min_le_right _ _) (le_trans (min_le_left _ _) (le_trans (min_le_left _ _) (min_le_left _ _)))) _) _
+
+abbrev Tag := Σ _i : ℕ, Σ _j : ℕ, ℕ × ℕ
+@[irreducible] def gridSet : Finset Tag :=
+  (range 14833).sigma fun i => (range (notch i)).sigma fun j =>
+    range (j/2+1) ×ˢ range (30000-j)
+
+def point (i j d s : ℕ) : Shape :=
+  vec (81500-i+s+j) (63000-s-2*j+d) (j-2*d) d
+def toPoint (z : Tag) := point z.1 z.2.1 z.2.2.1 z.2.2.2
+def fromPoint (x : Shape) : Tag :=
+  ⟨144500-x.degree,x 2+2*x 3,x 3,63000-ord x⟩
+
+theorem box_iff : ⟨i,j,d,s⟩ ∈ gridSet ↔
+    i < 14833 ∧ j < (notch i) ∧ d < j/2+1 ∧ s < (30000-j) := by
+  unfold gridSet
+  simp only [mem_sigma,mem_product,mem_range]
+
+theorem point_props (hi : i < 14833) (hj : j < (notch i)) (hd : d < j/2+1)
+    (hs : s < (30000-j)) :
+    (point i j d s).degree = 144500-i ∧ ord (point i j d s)=63000-s ∧
+    point i j d s 1+point i j d s 2+point i j d s 3=63000-s-j := by
+  have hn := notch_hi i
+  rw [deg_eq,ord_eq]
+  change 81500-i+s+j+(63000-s-2*j+d)+(j-2*d)+d=144500-i ∧
+    63000-s-2*j+d+2*(j-2*d)+3*d=63000-s ∧
+    63000-s-2*j+d+(j-2*d)+d=63000-s-j
+  omega
+
+theorem grid_inverse {z : Tag} (hz : z ∈ gridSet) : fromPoint (toPoint z) = z := by
+  rcases z with ⟨i,j,d,s⟩
+  obtain ⟨hi,hj,hd,hs⟩ := box_iff.mp hz
+  obtain ⟨ha,hw,_⟩ := point_props hi hj hd hs
+  change fromPoint (point i j d s) = _
+  have hn := notch_hi i
+  rw [fromPoint,ha,hw]
+  change (⟨144500-(144500-i),j-2*d+2*d,d,63000-(63000-s)⟩ : Tag) = _
+  rw [show 144500-(144500-i)=i by omega,show j-2*d+2*d=j by omega,
+    show 63000-(63000-s)=s by omega]
+
+theorem mapped : gridSet.image toPoint ⊆ allBox := by
+  intro x hx
+  obtain ⟨⟨i,j,d,s⟩,hz,rfl⟩ := mem_image.mp hx
+  obtain ⟨hi,hj,hd,hs⟩ := box_iff.mp hz
+  obtain ⟨ha,hw,_⟩ := point_props hi hj hd hs
+  rw [allBox]
+  refine entry.mpr ⟨ha.trans_le (Nat.sub_le ..),hw.trans_le (Nat.sub_le ..),?_⟩
+  have hn := notch_hi i
+  change d ≤ 63000
+  omega
+
+theorem covered (hx : x ∈ allBox) (ht : 129667 < x.degree)
+    (hj : x 2+2*x 3 < notch (144500-x.degree)) (hs : 63000-ord x < 30000-(x 2+2*x 3)) :
+    x ∈ gridSet.image toPoint := by
+  have hn := notch_hi (144500-x.degree)
+  rw [allBox] at hx
+  obtain ⟨ha,hw,_⟩ := entry.mp hx
+  refine mem_image.mpr ⟨fromPoint x,box_iff.mpr (by omega),?_⟩
+  simp only [fromPoint,toPoint,point]
+  rw [deg_eq,ord_eq]
+  rw [deg_eq] at ht ha
+  rw [ord_eq] at hs hw
+
+  have he : vec (x 0) (x 1) (x 2) (x 3) = x := by
+    ext j
+    fin_cases j <;> rfl
+  refine Eq.trans ?_ he
+  congr 1 <;> omega
+
+theorem off_grid (hx : x ∈ allBox) (hz : x ∉ gridSet.image toPoint) :
+    0 ≤ diff x := by
+  have ho := full_cost x
+  have hw := (entry.mp (show x ∈ entries 144500 63000 63000 by rwa [allBox] at hx)).2.1
+  rw [diff,paid]
+  split
+  · rename_i hk
+    rw [kept] at hk
+    obtain ⟨_,hg⟩ := mem_filter.mp hk
+    rw [newFee]
+    split
+    · omega
+    rename_i ht
+    have h := fun h₁ h₂ => hz (covered hx (by omega) h₁ h₂)
+    have hn := notch_hi (144500-x.degree)
+    unfold headroom at hg
+    have he := deg_eq x
+    simp only [ord_eq] at h ho hw
+    by_cases hj : x 2+2*x 3 < notch (144500-x.degree)
+    · have hs : 30000-(x 2+2*x 3) ≤ 63000-(x 1+2*x 2+3*x 3) := le_of_not_gt (h hj)
+      omega
+    omega
+  omega
+
+theorem on_grid (hi : i < 14833) (hj : j < (notch i)) (hd : d < j/2+1)
+    (hs : s < (30000-j)) :
+    (release (26030+i) j s:ℤ)-(reserve (notch i) (26030+i) j s:ℤ) ≤ diff (point i j d s) := by
+  obtain ⟨ha,hw,hg⟩ := point_props hi hj hd hs
+  have ho := full_cost (point i j d s)
+  rw [hw] at ho
+  have hj₀ : point i j d s 0=81500-i+s+j := rfl
+  rw [hj₀] at ho
+  have h₀ : point i j d s ∈ allBox := mapped
+    (mem_image.mpr ⟨⟨i,j,d,s⟩,box_iff.mpr ⟨hi,hj,hd,hs⟩,rfl⟩)
+  have hn := notch_hi i
+  have hi₀ : 144500-(144500-i) = i := by omega
+  have hk : point i j d s ∈ kept ↔ (notch i) ≤ s+j := by
+    rw [kept,mem_filter,headroom,ha,hg,hi₀]
+    exact ⟨fun h => by omega,fun h => ⟨h₀,by omega⟩⟩
+  rw [diff,paid,release,reserve,newFee,hj₀,hg,ha,hi₀,ite_eq_right (by omega : ¬144500-i ≤ 129667)]
+  by_cases h : (notch i) ≤ s+j
+  · rw [ite_eq_left h,ite_eq_left (hk.mpr h)]
+    omega
+  rw [ite_eq_right h,ite_eq_right (mt hk.mp h)]
+  omega
+
+theorem cost_drop :
+    (28345171074405416078:ℤ) ≤ ∑ x ∈ allBox, diff x := by
+  have hh : Set.InjOn toPoint ↑gridSet := fun x hx y hy h =>
+    (grid_inverse hx).symm.trans ((congrArg fromPoint h).trans (grid_inverse hy))
+  refine le_trans ?_ (sum_le_sum_of_subset_of_nonneg (f:=diff)
+    mapped (fun _ hx hn => off_grid hx hn))
+  rw [sum_image hh]
+  refine le_trans ?_ (show (∑ i ∈ range 14833, ∑ j ∈ range (notch i), ∑ d ∈ range (j/2+1), ∑ s ∈ range (30000-j), diff (point i j d s)) ≤ ∑ z ∈ gridSet, diff (toPoint z) from ?_)
+  swap
+  · unfold gridSet
+    simp only [Finset.sum_sigma,Finset.sum_product,toPoint,le_refl]
+  refine total_bound.trans (sum_le_sum fun i hi => sum_le_sum fun j hj =>
+    sum_le_sum fun d hd => sum_le_sum fun s hs => ?_)
+  exact on_grid (mem_range.mp hi) (mem_range.mp hj) (mem_range.mp hd) (mem_range.mp hs)
+
+theorem charge_drop :
+    28345171074405416078 + ∑ x ∈ kept, newFee x ≤ cost 144500 63000 63000 107530 := by
+  have h := cost_drop
+  have hp : ∑ x ∈ allBox, paid x = ∑ x ∈ kept, newFee x := by
+    have hk : kept ⊆ allBox := by rw [kept];exact filter_subset _ _
+    rw [←sum_subset hk (f:=paid) (fun x _ hx => by rw [paid,ite_eq_right hx])]
+    exact sum_congr rfl fun x hx => by rw [paid,ite_eq_left hx]
+  rw [show cost 144500 63000 63000 107530 = ∑ x ∈ allBox, old x from by rw [allBox];rfl,←hp]
+  unfold diff at h
+  rw [sum_sub_distrib,←Nat.cast_sum,←Nat.cast_sum] at h
+  omega
+end Aster71.Contact.UpperCut
+end
+end AgMerge_SliceCost
 
 set_option autoImplicit false
-set_option Elab.async false
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 16000
 noncomputable section
