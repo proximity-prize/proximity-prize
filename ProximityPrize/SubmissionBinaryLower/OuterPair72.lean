@@ -1,12 +1,12 @@
 import ProximityPrize.SubmissionBinaryLower.OuterLoad72
 import ProximityPrize.SubmissionBinaryLower.Binary6407PointSurplus
 import ProximityPrize.SubmissionBinaryLower.B6401KerD2
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option maxHeartbeats 900000
 set_option maxRecDepth 5000
-namespace ProximityPrize.SubmissionBinaryLower.Outer72
-open Polynomial B6401ContactKerD B6402SeedCoordinates B6402MixedDegree
+namespace ProximityPrize.SubmissionBinaryLower.uiU
+open Polynomial ubi uck ucK
 open scoped BigOperators Classical
 noncomputable section
 variable {K:Type} [Field K] [CharP K 2]
@@ -14,29 +14,29 @@ local notation "A" => Polynomial K
 local notation "B" => Polynomial (Polynomial K)
 local notation "P" => ContactPoly (Polynomial K)
 local notation (priority:=high) "X" => Polynomial.X
-open B6407SmallAlg B6407GradedShear
+open u3V udR
 local notation "ι" => algebraMap (Polynomial K) (RatFunc K)
 def Rel (a b:B):Prop:=IsRelPrime (a.map ι) (b.map ι)
 theorem peak.dvd {p r:B} {H:ℕ} (hp:peak p H) (pn:p≠0) (dv:r∣p):peak r H:=by
  obtain ⟨t,rt⟩:=dv
- have h:seedDegree p≤H:=(seedDegree_le ..).mpr hp
+ have h:seedDegree p≤H:=(uur ..).mpr hp
  have m:=rt ▸ pn
- rw[rt,seedDegree_mul (left_ne_zero_of_mul m) (right_ne_zero_of_mul m)] at h
- exact (seedDegree_le ..).mp ((Nat.le_add_right _ _).trans h)
+ rw[rt,uAWx (left_ne_zero_of_mul m) (right_ne_zero_of_mul m)] at h
+ exact (uur ..).mp ((Nat.le_add_right _ _).trans h)
 theorem rel_good {a b:B} {H:ℕ} (an:a≠0) (bn:b≠0) (pa:peak a H) (pb:peak b H)
  (cop:Rel a b):
  ∃ E:Finset K,E.card≤(a.natDegree+b.natDegree+2)*H ∧ ∀ z∉E,
   atSeed a z≠0 ∧ (atSeed a z).natDegree=a.natDegree ∧ IsCoprime (atSeed a z) (atSeed b z):=by
  let r:=resultant a b a.natDegree b.natDegree
  let d:=a.leadingCoeff*b.leadingCoeff*r
- have rn:r≠0:=resultant_ne_zero_of_coprime_ratFunc a b an bn cop
+ have rn:r≠0:=u8Z a b an bn cop
  have dn:d≠0:=mul_ne_zero (mul_ne_zero (leadingCoeff_ne_zero.mpr an) (leadingCoeff_ne_zero.mpr bn)) rn
- have dx (p:B) (hp:peak p H):B6401KerD2.wdegBi 0 p≤H:=by
-  apply (B6401KerD2.wdegBi_le_iff 0 H p).mpr
+ have dx (p:B) (hp:peak p H):ukp.wdegBi 0 p≤H:=by
+  apply (ukp.uoe 0 H p).mpr
   intro j i nz
   simpa only [Nat.mul_zero,Nat.add_zero] using (le_natDegree_of_ne_zero nz).trans (hp j)
  have rh:r.natDegree≤b.natDegree*H+a.natDegree*H:=
-  (B6401KerD2.natDegree_resultant_le_wdegBi 0 H H _ _ a b (dx a pa) (dx b pb) le_rfl le_rfl).trans (Nat.sub_le _ _)
+  (ukp.urX 0 H H _ _ a b (dx a pa) (dx b pb) le_rfl le_rfl).trans (Nat.sub_le _ _)
  have size:d.natDegree≤(a.natDegree+b.natDegree+2)*H:=by
   have p:=pa a.natDegree;have q:=pb b.natDegree
   rw[coeff_natDegree] at p q
@@ -61,7 +61,7 @@ theorem split_rel {a b:B} (an:a≠0):∃g u v:B,g≠0 ∧ a=g*u∧b=g*v∧Rel u 
  have inj:=IsFractionRing.injective K[X] (RatFunc K)
  let c:=EuclideanDomain.gcd (a.map ι) (b.map ι)
  have cn:c≠0:=fun z=>(Polynomial.map_ne_zero_iff inj).mpr an (EuclideanDomain.gcd_eq_zero_iff.mp z).1
- obtain ⟨g,gp,gn,gd,ga⟩:=exists_prim_associated_ratFunc c cn
+ obtain ⟨g,gp,gn,gd,ga⟩:=u4M c cn
  obtain ⟨u,au⟩:=gp.dvd_of_fraction_map_dvd_fraction_map (ga.dvd.trans (EuclideanDomain.gcd_dvd_left _ _))
  obtain ⟨v,bv⟩:=gp.dvd_of_fraction_map_dvd_fraction_map (ga.dvd.trans (EuclideanDomain.gcd_dvd_right _ _))
  refine ⟨g,u,v,gn,au,bv,?_⟩
@@ -116,7 +116,7 @@ theorem leave {g d:B} (gn:g≠0) :
   have tp:0<t.natDegree:=by
    by_contra! bad;apply non
    rw[Polynomial.isUnit_iff_degree_eq_zero,degree_eq_natDegree tn,show t.natDegree=0 by omega];rfl
-  obtain ⟨u,up,un,ud,ua⟩:=exists_prim_associated_ratFunc t tn
+  obtain ⟨u,up,un,ud,ua⟩:=u4M t tn
   obtain ⟨v,e⟩:=up.dvd_of_fraction_map_dvd_fraction_map (ua.dvd.trans tg)
   obtain ⟨w,o⟩:=up.dvd_of_fraction_map_dvd_fraction_map (ua.dvd.trans td)
   have vn:v≠0:=right_ne_zero_of_mul (e ▸ gn)
@@ -130,4 +130,4 @@ theorem leave {g d:B} (gn:g≠0) :
   rw[e,Polynomial.map_mul,map_mul] at he
   exact (mul_eq_zero.mp he).resolve_left (left_ne_zero_of_mul hz)
 end
-end ProximityPrize.SubmissionBinaryLower.Outer72
+end ProximityPrize.SubmissionBinaryLower.uiU

@@ -1,14 +1,15 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionCuts6430
 import Mathlib.Tactic.IntervalCases
-set_option linter.all false
+local macro "om955" xs:ident* : tactic => `(tactic| (clear * - $xs*; omega))
 set_option Elab.async false
+set_option linter.all false
 section
 set_option maxHeartbeats 1100000
 set_option maxRecDepth 6800
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
+namespace ProximityPrize.SubmissionBinaryLower.ubQ.ucs
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b v H Ex U ξ ψ:ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
-theorem near48F (hm:0≤ m) (hi:0≤ i∧i≤ e∧e≤1) (ha:0≤ a)
+theorem uCa6 (hm:0≤ m) (hi:0≤ i∧i≤ e∧e≤1) (ha:0≤ a)
   (hy:0≤ y∧y≤1) (fee:a≤4*d+3*y+i) (bs:0≤ b∧b≤ i) (hz:0≤ zd)
   (hn:0≤ H) (hc:H+i≤1) (even:(k+2*a)%4=0)
   (kd:2*((m+1)/2)-2*i≤k)
@@ -21,11 +22,11 @@ theorem near48F (hm:0≤ m) (hi:0≤ i∧i≤ e∧e≤1) (ha:0≤ a)
   (rate:4*Z≤2*m+a+3*i+1-y∨Z≤ m+i):False:=by
  let D:=k+2*i-m
  let w:= -R-Z-zd
- have H0:0≤ w:=by unfold w;clear * - h;omega
- have cd:0≤ D:=by unfold D;clear * - kd;omega
- have hb:b=1→(a=0∨0< m)→1≤ D:=by unfold D;clear * - boost;omega
- have pd: -i≤ d:=by clear * - fee hi hy ha;omega
- have apt:a%2≤ a:=by clear * - ha;omega
+ have H0:0≤ w:=by unfold w;(om955 h)
+ have cd:0≤ D:=by unfold D;(om955 kd)
+ have hb:b=1→(a=0∨0< m)→1≤ D:=by unfold D;(om955 boost)
+ have pd: -i≤ d:=by (om955 fee hi hy ha)
+ have apt:a%2≤ a:=by (om955 ha)
  have loose:48*(D-b)+15*m+9*i-a+12*d+7*y-15-8*(a%2)+4*zd+4*H<0 ∨
    12*(D-b)+i+a+3*d-2*y-2*(a%2)+5*w+6*zd+H<0:=by
   unfold D w
@@ -37,19 +38,19 @@ theorem near48F (hm:0≤ m) (hi:0≤ i∧i≤ e∧e≤1) (ha:0≤ a)
   by_cases q:b≤ D
   ·exact .inr q
   ·left
-   have bt:b=1:=by clear * - q cd bs hi;omega
-   have mt:m=0:=by clear * - q cd bs hi hm hb bt;omega
+   have bt:b=1:=by (om955 q cd bs hi)
+   have mt:m=0:=by (om955 q cd bs hi hm hb bt)
    unfold D at q cd ⊢
-   clear * - q cd bs hi mt hc hn;omega
+   (om955 q cd bs hi mt hc hn)
  rcases no with ⟨neg,b1,d0,i1,m0,k2,h0⟩|ok
- ·have cr: -a-3≤4*R:=by have v:=root0 m0;clear * - v i1 hi;omega
+ ·have cr: -a-3≤4*R:=by have v:=root0 m0;(om955 v i1 hi)
   have ban:3≤ a:=by
-   clear * - ha i1 m0 k2 even one b1 pos hz h;omega
+   (om955 ha i1 m0 k2 even one b1 pos hz h)
   have mini:3+a+6*d-4*y-4*(a%2)+30*w+32*zd<24:=by
-   unfold w;clear * - cr br m0 k2 i1 b1 h0;omega
+   unfold w;(om955 cr br m0 k2 i1 b1 h0)
   have small:a≤13∧zd=0∧R= -Z:=by
    unfold w at mini H0
-   clear * - mini ban hz H0 hy fee i1;omega
+   (om955 mini ban hz H0 hy fee i1)
   obtain ⟨le,u0,r0⟩:=small
   have forced:a=9∧Z=3:=by
    clear * - br cr k2 h0 r0 u0 b1 i1 ban le fee hy pos angle even
@@ -72,18 +73,18 @@ theorem near48F (hm:0≤ m) (hi:0≤ i∧i≤ e∧e≤1) (ha:0≤ a)
    ·have forced:a=1∧y=1∧Z=1∧R= -1∧zd=0:=by
      clear * - c data hi ha hy fee hn even root0 rl br h pos rate hz
      grind (liaSteps:=1000) -ring
-    clear * - forced eq tilt go ho;omega
+    (om955 forced eq tilt go ho)
    ·clear * - c data hi ha hy fee hn even rl br h pos rate hz
     grind (liaSteps:=1000) -ring
   ·have d0:b=D∧w=0∧zd=0∧a≤5:=by
     clear * - lo hm ok H0 hz ha fee pd hi hy hn apt
     grind (liaSteps:=500) -ring
    have ze:Z= -R∧zd=0∧k=b-2*i+m:=by
-    unfold D w at d0;clear * - d0;omega
+    unfold D w at d0;(om955 d0)
    have bound:m≤3:=by
-    clear * - ze br rl h ha fee hy hn apt hi hz d0;omega
+    (om955 ze br rl h ha fee hy hn apt hi hz d0)
    have tight:2*o+2*Z-2*a=8*((o+Z-a)/4):=by
-    clear * - ze tilt ho eq go;omega
+    (om955 ze tilt ho eq go)
    obtain ⟨_,_,_,small⟩:=d0
    clear * - bound small ze hm hi ha hy fee bs hn hc even kd root0 rl br angle ho pos tight
    by_cases mm:m=0
@@ -92,19 +93,19 @@ theorem near48F (hm:0≤ m) (hi:0≤ i∧i≤ e∧e≤1) (ha:0≤ a)
    ·grind (liaSteps:=900) -ring
    clear * - bound small ze hm hi ha hy fee bs hn even kd rl br pos mm it
    have mi:m=1:=by grind (liaSteps:=800) -ring
-   have a4:a=0∨a=2∨a=4:=by clear * - small ze mi it hi bs kd even ha;omega
+   have a4:a=0∨a=2∨a=4:=by (om955 small ze mi it hi bs kd even ha)
    rcases a4 with u|u|u<;>grind (liaSteps:=800) -ring
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
+end ProximityPrize.SubmissionBinaryLower.ubQ.ucs
 end
 section
 set_option maxHeartbeats 6000000
 set_option maxRecDepth 6800
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
+namespace ProximityPrize.SubmissionBinaryLower.ubQ.ucs
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b v H Ex U ξ ψ:ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
 section
 variable {r s D u:ℤ}
-theorem heavy48F (ha:0≤a) (fee:a≤4*d+3*y+i) (hi:0 ≤ i∧i≤e∧e≤1)
+theorem uCNc (ha:0≤a) (fee:a≤4*d+3*y+i) (hi:0 ≤ i∧i≤e∧e≤1)
   (hy:0≤y∧y≤1) (bs:0≤b∧b ≤ i) (boost:b=1 → 0< D)
   (cut:r≤a-y-i∨3*r≤4*d+2-2*e)
   (se:0 ≤ s∧s≤3) (du:0≤D∧0≤u) (even:(r+D-2*i+2*a)%4=0)
@@ -114,18 +115,18 @@ theorem heavy48F (ha:0≤a) (fee:a≤4*d+3*y+i) (hi:0 ≤ i∧i≤e∧e≤1)
   (hH:0≤H∧H+i≤1) (angle:(3*r+D+4*H-4*d-2*y)%8=0)
   (loss:24*D-9*r+30*u+7*a+12*d-y-4*(a%2)-3*i-24*b+2*s+2*H<0) :
   False:=by
- have blo : -i≤ d:=by clear * - ha fee hy hi; omega
- have ss:s=0∨s=1∨s=2∨s=3:=by clear * - se; omega
- have apr:a%2≤ a:=by clear * - ha; omega
- have db:b≤ D:=by clear * - hi du bs boost; omega
+ have blo : -i≤ d:=by (om955 ha fee hy hi)
+ have ss:s=0∨s=1∨s=2∨s=3:=by (om955 se)
+ have apr:a%2≤ a:=by (om955 ha)
+ have db:b≤ D:=by (om955 hi du bs boost)
  rcases cut with h|h
  ·have cap:d≤1∧a≤8∧u=0∧D=b ∧ -2≤ r∧r≤8:=by
-   clear * - ha fee hi hy bs du h loss blo apr se hH db; omega
+   (om955 ha fee hi hy bs du h loss blo apr se hH db)
   clear * - cap h loss hi hy bs fee ha se hH even flat pm node angle ss blo
   by_cases ii:i=0<;>by_cases yy:y=0 <;>
    first | grind (liaSteps:=1400) -ring | interval_cases d<;>grind (liaSteps:=1900) -ring
  ·have cap:a≤1∧D=b∧u=0 ∧ -2≤4*d-3*r∧4*d-3*r≤2:=by
-   clear * - ha hi hy bs du h loss apr se db hH; omega
+   (om955 ha hi hy bs du h loss apr se db hH)
   have p:(a+e-i-r)%2=0∨r+4*s≤ a+e-i:=by
    by_cases lt:a+e-i< r+4*s
    ·exact Or.inl (pm lt)
@@ -169,26 +170,26 @@ theorem row48F (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
   by_cases pos:0<θ-(m+1)/2-a-e+i
   ·right
    have c:2*((max 0 (θ-(m+1)/2-a-e+i)+1)/2)≤θ-(m+1)/2-a-e+i+1:=by
-    clear * - pos; omega
+    (om955 pos)
    omega
   ·left
-   have c:(max 0 (θ-(m+1)/2-a-e+i)+1)/2=0:=by clear * - pos; omega
+   have c:(max 0 (θ-(m+1)/2-a-e+i)+1)/2=0:=by (om955 pos)
    rw[c] at sharp
    omega
- have fac:a+h=4*d+3*y:=by clear * - hf ho; omega
- have fee:a≤4*d+3*y+i:=by clear * - fac hh; omega
- have dd : -2*i≤2*d:=by clear * - fee ha hi hy; omega
- have kk:m-2*i≤k:=by clear * - kd; omega
+ have fac:a+h=4*d+3*y:=by (om955 hf ho)
+ have fee:a≤4*d+3*y+i:=by (om955 fac hh)
+ have dd : -2*i≤2*d:=by (om955 fee ha hi hy)
+ have kk:m-2*i≤k:=by (om955 kd)
  have pl:=p.polar_lower
- have rl : -m-2*i-2*a≤4*R:=by clear * - pl hu hm; omega
- have low:0≤k+2*i-m:=by clear * - kk; omega
+ have rl : -m-2*i-2*a≤4*R:=by (om955 pl hu hm)
+ have low:0≤k+2*i-m:=by (om955 kk)
  have hz:=p.denominator
- have apr:a%2≤ a:=by clear * - ha; omega
- have cheap : -i≤ o:=by clear * - fee hy ho hi ha; omega
+ have apr:a%2≤ a:=by (om955 ha)
+ have cheap : -i≤ o:=by (om955 fee hy ho hi ha)
  by_contra! bad
  have br:12*k-15*Z+5*a+3*d-2*y-2*(a%2)+39*i-12*b+zd+3*R+H<0:=by
-  clear * - bad rel ho; omega
- have gv:g%4≤ zd:=by clear * - go hz; omega
+  (om955 bad rel ho)
+ have gv:g%4≤ zd:=by (om955 go hz)
  have yi:e=1 → (y=0∧g=0)∨(y=1∧0< g):=by
   intro he
   have:=at_node he
@@ -204,18 +205,18 @@ theorem row48F (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
  have hp:=p.quartic
  have ft:=p.fourth
  obtain ⟨h1,h2⟩:=p.second_companion pos
- have h4:4*Z≤π₀+1-y:=by clear * - h2 ft hz hy; omega
- have cc:π₀≤2*m+a+3*i∨π₀=4*m+4*i-e:=by clear * - hp hm hh; omega
+ have h4:4*Z≤π₀+1-y:=by (om955 h2 ft hz hy)
+ have cc:π₀≤2*m+a+3*i∨π₀=4*m+4*i-e:=by (om955 hp hm hh)
  have root0 (mm:m=0) : -a-3*i-1+e≤4*R:=by
-  clear * - ro hp mm hi hh ha; omega
+  (om955 ro hp mm hi hh ha)
  have parity:=p.parity37
  have eq:=pole pos
  have right:Z+g≤ -T:=by
   rcases le_max_iff.mp h1 with h|h
   ·exfalso
-   have rate:4*Z≤2*m+a+3*i+1-y∨Z≤ m+i:=by clear * - cc h4 hi hy; omega
-   exact near48F hm hi ha hy fee bs hz hn hc even kd root0 rl one boost br angle tilt go ho eq h pos rate
-  ·clear * - h; omega
+   have rate:4*Z≤2*m+a+3*i+1-y∨Z≤ m+i:=by (om955 cc h4 hi hy)
+   exact uCa6 hm hi ha hy fee bs hz hn hc even kd root0 rl one boost br angle tilt go ho eq h pos rate
+  ·(om955 h)
  have small:m=0 → -i≤ T → False:=by
   intro m0 tl
   have hot:i=1∧e=1∧Z=1∧g=0∧y=0∧T= -1:=by
@@ -223,11 +224,11 @@ theorem row48F (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
   clear * - hot br low bs ha fee one even flat boost rl hn hz m0
   grind (liaSteps:=1100) -ring
  rcases cc with aa|mm
- ·have c4:4*Z≤2*m+a+3*i+1-y:=by clear * - h4 aa; omega
-  have full:4*m+4*i-e≤2*m+a+3*i:=by clear * - aa hp; omega
+ ·have c4:4*Z≤2*m+a+3*i+1-y:=by (om955 h4 aa)
+  have full:4*m+4*i-e≤2*m+a+3*i:=by (om955 aa hp)
   have cap:m=0∧k= -2∧i=1:=by
    have weak:48*(k+2*i-m-b)+15*m+9*i-a+12*d+7*y-15-8*(a%2)+4*zd+4*H<0:=by
-    clear * - br c4 rl; omega
+    (om955 br c4 rl)
    have m0:m=0:=by
     by_contra mn
     have db:b≤ k+2*i-m:=by clear * - boost mn hm hi bs low; grind -ring
@@ -235,22 +236,22 @@ theorem row48F (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
     grind (liaSteps:=700) -ring
    have lowr:=root0 m0
    have w:48*k+2*a+12*d+7*y-18+3*e+102*i-48*b-8*(a%2)<0:=by
-    clear * - lowr c4 br m0 hz hn; omega
-   have kc:k≤0:=by clear * - w hi bs fee hy ha; omega
-   have ke:k=0∨k= -2∧i=1:=by clear * - kc hi even kd m0; omega
+    (om955 lowr c4 br m0 hz hn)
+   have kc:k≤0:=by (om955 w hi bs fee hy ha)
+   have ke:k=0∨k= -2∧i=1:=by (om955 kc hi even kd m0)
    rcases ke with ke|ke
-   ·have ae:a%2=0:=by clear * - ke even; omega
-    have i0:i=0:=by clear * - ke ae w hi bs fee hy ha; omega
-    have ad:4≤ a∧1≤ d:=by clear * - i0 m0 ae pos c4 fee hy; omega
-    clear * - i0 ad w ke ae hi bs hy; omega
+   ·have ae:a%2=0:=by (om955 ke even)
+    have i0:i=0:=by (om955 ke ae w hi bs fee hy ha)
+    have ad:4≤ a∧1≤ d:=by (om955 i0 m0 ae pos c4 fee hy)
+    (om955 i0 ad w ke ae hi bs hy)
    ·exact ⟨m0,ke⟩
-  exact small cap.1 (by clear * - tp cap; omega)
- ·have hg0:Z≤ m+i:=by clear * - h4 mm hi hy; omega
-  have tl : -m-i≤T:=by clear * - mm ft hi; omega
-  have hg:Z+g≤ m+i:=by clear * - right tl; omega
+  exact small cap.1 (by om955 tp cap)
+ ·have hg0:Z≤ m+i:=by (om955 h4 mm hi hy)
+  have tl : -m-i≤T:=by (om955 mm ft hi)
+  have hg:Z+g≤ m+i:=by (om955 right tl)
   by_cases heavy:θ-m<(m+1)/2
   ·obtain ⟨pp,cut⟩:=hard heavy
-   have m0:0< m:=by clear * - hu heavy; omega
+   have m0:0< m:=by (om955 hu heavy)
    let r:=m-4*g
    let s:=g%4
    let D:=k+2*i-m
@@ -258,51 +259,51 @@ theorem row48F (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
    have bt:b=1 → 0< D:=by
     intro h
     have h1:=boost h (.inr m0)
-    unfold D; clear * - h1; omega
-   have cu:r≤ a-y-i∨3*r≤4*d+2-2*e:=by unfold r; clear * - cut; omega
-   have se:0≤ s∧s≤3:=by unfold s; clear * - g; omega
-   have du:0≤ D∧0≤ u:=by unfold D u; clear * - low tl; omega
-   have ev:(r+D-2*i+2*a)%4=0:=by unfold r D; clear * - even; omega
+    unfold D; (om955 h1)
+   have cu:r≤ a-y-i∨3*r≤4*d+2-2*e:=by unfold r; (om955 cut)
+   have se:0≤ s∧s≤3:=by unfold s; (om955 g)
+   have du:0≤ D∧0≤ u:=by unfold D u; (om955 low tl)
+   have ev:(r+D-2*i+2*a)%4=0:=by unfold r D; (om955 even)
    have fl:(6*s+r+2*d+y+i-a-2*u)%8=0:=by
-    unfold s r u; clear * - pp flat ho hθ; omega
+    unfold s r u; (om955 pp flat ho hθ)
    have pm:a+e-i< r+4*s → (a+e-i-r)%2=0:=by
-    have sg:4*s≤4*g:=by unfold s; clear * - g0; omega
+    have sg:4*s≤4*g:=by unfold s; (om955 g0)
     intro lt
-    have h:=parity m0 (by unfold r at lt; clear * - sg lt; omega)
-    unfold r; clear * - h; omega
+    have h:=parity m0 (by unfold r at lt; om955 sg lt)
+    unfold r; (om955 h)
    have nd:e=1 → y=0 → s=0∧0< r:=by
     intro ee yy
     have z:g=0:=by have:=at_node ee; clear * - this yy g0; split at this<;>omega
-    unfold r s; clear * - z m0; omega
+    unfold r s; (om955 z m0)
    have an:(3*r+D+4*H-4*d-2*y)%8=0:=by
-    unfold r D; clear * - pp angle hθ ho; omega
-   apply heavy48F ha fee hi hy bs bt cu se du ev fl pm nd ⟨hn,hc⟩ an
-   unfold r s D u; clear * - br gv right pp ho hθ; omega
-  ·have r0:(m+1)/2-i≤ a+2*R:=by clear * - pl heavy; omega
+    unfold r D; (om955 pp angle hθ ho)
+   apply uCNc ha fee hi hy bs bt cu se du ev fl pm nd ⟨hn,hc⟩ an
+   unfold r s D u; (om955 br gv right pp ho hθ)
+  ·have r0:(m+1)/2-i≤ a+2*R:=by (om955 pl heavy)
    have m0:0< m:=by
     by_contra! z
-    exact small (by clear * - z hm; omega) (by clear * - z tl; omega)
+    exact small (by om955 z hm) (by om955 z tl)
    have np:b≤ k+2*i-m:=by clear * - boost hi bs m0 low; by_cases bb:b=1<;>omega
    have nn:24*g+7*a-7*y-4*(a%2)-3*i-24*b+2*zd+24*(k+2*i-m)+2*H<0:=by
-    clear * - hg hθ ho heavy r0 br; omega
+    (om955 hg hθ ho heavy r0 br)
    have cap:g=0∧a≤1∧k+2*i-m=b∧Z=m+i∧T= -m-i:=by
     clear * - nn hg right tl hm hi ha hy ho hθ heavy r0 br g0 pos np hn hz
     omega
    have par:(y+m+i-a)%2=0:=by
-    clear * - cap ho flat tilt eq; omega
+    (om955 cap ho flat tilt eq)
    have forced:y=1∧a=1∧e=0∧i=0∧b=0∧m%2=0:=by
     have pm:=parity m0
     clear * - nn cap hi hy ha bs even par yi hz hn m0 pm
     grind (liaSteps:=700) -ring
-   have contr:=parity m0 (by clear * - forced m0; omega)
-   clear * - forced contr; omega
+   have contr:=parity m0 (by om955 forced m0)
+   (om955 forced contr)
 end
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
+end ProximityPrize.SubmissionBinaryLower.ubQ.ucs
 end
 section
 set_option maxHeartbeats 600000
 set_option maxRecDepth 6800
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
+namespace ProximityPrize.SubmissionBinaryLower.ubQ.ucs
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b v H Ex U ξ ψ:ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
 private theorem low49F (fee:a≤4*d+3*y+i) (hi:0≤ i∧i≤ e∧e≤1)
@@ -311,32 +312,32 @@ private theorem low49F (fee:a≤4*d+3*y+i) (hi:0≤ i∧i≤ e∧e≤1)
   (light:4*Z≤2*m+a+3*i+1-y)
   (ba:9*k-12*Z+2*a+4*d-3*(a%2)+31*i+3*H<0):False:=by
  have cap:3*m+9*(k+2*i-m)<3*(a%2)+3-3*i:=by omega
- have mz:m=0∧k= -2*i:=by clear * - cap kk hi hm even; omega
- have ev:(a+3*i)%2=0:=by clear * - even mz;omega
- have b1:4*Z≤ a+3*i:=by clear * - light ev mz hy;omega
- have aa:a%2=i:=by clear * - ev hi;omega
+ have mz:m=0∧k= -2*i:=by (om955 cap kk hi hm even)
+ have ev:(a+3*i)%2=0:=by (om955 even mz)
+ have b1:4*Z≤ a+3*i:=by (om955 light ev mz hy)
+ have aa:a%2=i:=by (om955 ev hi)
  have tt:(a+3*i)%4=0:=by
   clear * - ba hi fee hy b1 mz aa hn
   by_contra nx
   have:=show 4*Z+1≤ a+3*i by omega
   omega
- have hh:a≤4*d+i:=by clear * - fee hy tt;omega
- clear * - ba b1 aa hh hn mz;omega
-private theorem medium49F (ha:0≤ a) (fee:a≤4*d+3*y+i) (hi:0≤ i∧i≤ e∧e≤1)
+ have hh:a≤4*d+i:=by (om955 fee hy tt)
+ (om955 ba b1 aa hh hn mz)
+private theorem uCXG (ha:0≤ a) (fee:a≤4*d+3*y+i) (hi:0≤ i∧i≤ e∧e≤1)
   (hy:0≤ y∧y≤1) (hm:0≤ m) (hn:0≤ H)
   (kk:m-2*i≤ k) (even:(k+2*a)%4=0)
   (z:Z≤ m+i) (zr:Z≤ -R) (rl : -m-2*i-2*a≤4*R)
   (angle:(k+4*H-2*a-4*R)%8=0)
   (ba:9*k-12*Z+2*a+4*d-3*(a%2)+31*i+3*H<0):False:=by
- have cap:4*d-3*(a%2)+3*i+9*(k+2*i-m)+3*H<0:=by clear * - z zr rl ba;omega
+ have cap:4*d-3*(a%2)+3*i+9*(k+2*i-m)+3*H<0:=by (om955 z zr rl ba)
  have dn:0≤ d:=by
   by_contra! h
-  have:a=0∧i=1:=by clear * - ha fee hy hi h;omega
-  clear * - this fee hm kk hn hy ba zr rl;omega
- have eq:d=0∧a%2=1∧i=0∧H=0∧k=m:=by clear * - cap kk hi hn dn;omega
- have km:m=2∧a=3:=by clear * - eq kk even ba fee hy hm ha zr rl;omega
- clear * - eq km angle ba zr rl;omega
-private theorem upper49F (ha:0≤ a) (fee:a≤4*d+3*y+i) (hi:0≤ i∧i≤ e∧e≤1)
+  have:a=0∧i=1:=by (om955 ha fee hy hi h)
+  (om955 this fee hm kk hn hy ba zr rl)
+ have eq:d=0∧a%2=1∧i=0∧H=0∧k=m:=by (om955 cap kk hi hn dn)
+ have km:m=2∧a=3:=by (om955 eq kk even ba fee hy hm ha zr rl)
+ (om955 eq km angle ba zr rl)
+private theorem uD0J (ha:0≤ a) (fee:a≤4*d+3*y+i) (hi:0≤ i∧i≤ e∧e≤1)
   (hy:0≤ y∧y≤1) (hm:0≤ m) (hn:0≤ H)
   (kk:m-2*i≤ k) (even:(k+2*a)%4=0)
   (pe:0< m → a+e-i< m → (a+e-i-m)%2=0)
@@ -344,19 +345,19 @@ private theorem upper49F (ha:0≤ a) (fee:a≤4*d+3*y+i) (hi:0≤ i∧i≤ e∧e
   (hg:Z+g≤ m+i)
   (cut:((m-4*g≤ a-y-i)∧2*R=2*d+y+2*g-m-i-a)∨3*(m-4*g)≤4*d+2-2*e)
   (ba:9*k-12*Z+2*a+4*d-3*(a%2)+31*i+3*H<0):False:=by
- have nn:9*(k+2*i-m)-3*(m-4*g)+2*a+4*d-3*(a%2)+i+3*H<0:=by clear * - ba hg;omega
+ have nn:9*(k+2*i-m)-3*(m-4*g)+2*a+4*d-3*(a%2)+i+3*H<0:=by (om955 ba hg)
  rcases cut with ⟨le,eq⟩|le
  ·have eq1:i=0∧a%2=1∧H=0∧k=m∧m-4*g=a-y :=
-   by clear * - le nn kk hi fee hn;omega
-  have eq2:y=1∧a=4*d+3:=by clear * - le nn eq1 even fee hy;omega
-  clear * - angle eq1 eq2 eq;omega
+   by (om955 le nn kk hi fee hn)
+  have eq2:y=1∧a=4*d+3:=by (om955 le nn eq1 even fee hy)
+  (om955 angle eq1 eq2 eq)
  ·have eq1:i=0∧H=0∧k=m∧a=1∧e=0∧3*(m-4*g)=4*d+2:=by
    clear * - le nn kk hi ha hn even
    have low:k=m-2*i∧H=0∧a≤1:=by omega
    by_cases z:a=0<;>by_cases q:i=0<;>omega
-  have mm:2≤ m:=by clear * - hm eq1 even;omega
+  have mm:2≤ m:=by (om955 hm eq1 even)
   have:=pe (by omega) (by omega)
-  clear * - this eq1 even;omega
+  (om955 this eq1 even)
 theorem row49F (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
   (bs:0≤b∧b ≤ i) (at_node:e=1 → y=(if 0<g then 1 else 0))
   (rel:l≤2*Z-o) (par:l%2=y) (z0:0≤Z)
@@ -389,46 +390,46 @@ theorem row49F (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
  have bo:=p.leading_odd
  have pc:=p.second_companion
  have pe:=p.parity37
- have hy:0≤ y∧y≤1:=by have:=p.source; clear * - this;omega
- have hi:0≤ i∧i≤ e∧e≤1:=by have:=p.site;clear * - this;omega
- have fac:a+h=4*d+3*y:=by clear * - hf ho; omega
- have fee:a≤4*d+3*y+i:=by clear * - fac hh; omega
- have dd : -i≤ d:=by clear * - fee ha hi hy; omega
- have kk:m-2*i≤ k:=by clear * - kd; omega
- have az:a%2≤ a:=by clear * - ha; omega
- have cheap:a%2≤ d+y+i:=by clear * - fee ha hi hy; omega
- have rl : -m-2*i-2*a≤4*R:=by clear * - pl hu hm; omega
+ have hy:0≤ y∧y≤1:=by have:=p.source; (om955 this)
+ have hi:0≤ i∧i≤ e∧e≤1:=by have:=p.site;(om955 this)
+ have fac:a+h=4*d+3*y:=by (om955 hf ho)
+ have fee:a≤4*d+3*y+i:=by (om955 fac hh)
+ have dd : -i≤ d:=by (om955 fee ha hi hy)
+ have kk:m-2*i≤ k:=by (om955 kd)
+ have az:a%2≤ a:=by (om955 ha)
+ have cheap:a%2≤ d+y+i:=by (om955 fee ha hi hy)
+ have rl : -m-2*i-2*a≤4*R:=by (om955 pl hu hm)
  have h4:0< Z → 4*Z≤π₀+1-y:=by
   intro pos
   have:=(pc pos).2
-  clear * - this ft hz hy; omega
+  (om955 this ft hz hy)
  have tight:4*Z≤π₀+1-y:=by
   by_cases hz:0< Z
   ·exact h4 hz
-  ·clear * - hz hp hy ha hi;omega
+  ·(om955 hz hp hy ha hi)
  by_contra! bad
  have ba:9*k-12*Z+2*a+4*d-3*(a%2)+31*i+3*H<0:=by
-  clear * - bad rel; omega
- have sq:π₀≤2*m+a+3*i∨π₀=4*m+4*i-e:=by clear * - hm hh hp; omega
+  (om955 bad rel)
+ have sq:π₀≤2*m+a+3*i∨π₀=4*m+4*i-e:=by (om955 hm hh hp)
  rcases sq with light|heavy
- ·exact low49F fee hi hy hm hn kk even (by clear * - tight light;omega) ba
- have tt : -m-i≤T:=by clear * - ft heavy hi;omega
- have hz0:Z≤ m+i:=by clear * - tight heavy hi hy;omega
+ ·exact low49F fee hi hy hm hn kk even (by om955 tight light) ba
+ have tt : -m-i≤T:=by (om955 ft heavy hi)
+ have hz0:Z≤ m+i:=by (om955 tight heavy hi hy)
  have pos:0< Z:=by
   clear * - ba kk ha hm hi hn fee hy dd even
   by_cases ii:i=0<;>by_cases aa:a=1<;>omega
  have hg:Z+g≤ m+i:=by
   rcases le_max_iff.mp (pc pos).1 with h|h
-  ·exact (medium49F ha fee hi hy hm hn kk even hz0 (by clear * - h hz;omega) rl angle ba).elim
-  ·clear * - h tt; omega
- apply upper49F ha fee hi hy hm hn kk even pe angle hg _ ba
+  ·exact (uCXG ha fee hi hy hm hn kk even hz0 (by om955 h hz) rl angle ba).elim
+  ·(om955 h tt)
+ apply uD0J ha fee hi hy hm hn kk even pe angle hg _ ba
  by_cases q:θ-m<(m+1)/2
  ·have eq:=po q
   clear * - sharp hq hθ ho eq
   by_cases pos:0<θ-(m+1)/2-a-e+i
   ·right
    have c:2*((max 0 (θ-(m+1)/2-a-e+i)+1)/2)≤θ-(m+1)/2-a-e+i+1:=by
-    clear * - pos; omega
+    (om955 pos)
    omega
   ·left;omega
  ·right
@@ -438,11 +439,11 @@ theorem row49F (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
    clear * - this yy;split at this<;>omega
   clear * - eg hi hy ho hθ g0 q
   by_cases ee:e=1<;>by_cases yy:y=1<;>omega
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
+end ProximityPrize.SubmissionBinaryLower.ubQ.ucs
 end
 set_option maxHeartbeats 1350000
 set_option maxRecDepth 6800
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
+namespace ProximityPrize.SubmissionBinaryLower.ubQ.ucs
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b v H Ex U ξ ψ:ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
 theorem row50F (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
@@ -479,108 +480,108 @@ theorem row50F (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
  have bo:=p.leading_odd
  have pc:=p.second_companion
  have pe:=p.parity37
- have hy:0≤ y∧y≤1:=by have:=p.source; clear * - this;omega
- have hi:0≤ i∧i≤ e∧e≤1:=by have:=p.site; clear * - this;omega
- have fac:a+h=4*d+3*y:=by clear * - hf ho; omega
- have fee:a≤4*d+3*y+i:=by clear * - fac hh; omega
- have dd : -i≤ d:=by clear * - fee ha hi hy; omega
- have kk:m-2*i≤ k:=by clear * - kd; omega
- have az:a%2≤ a:=by clear * - ha; omega
- have rl : -m-2*i-2*a≤4*R:=by clear * - pl hu hm; omega
+ have hy:0≤ y∧y≤1:=by have:=p.source; (om955 this)
+ have hi:0≤ i∧i≤ e∧e≤1:=by have:=p.site; (om955 this)
+ have fac:a+h=4*d+3*y:=by (om955 hf ho)
+ have fee:a≤4*d+3*y+i:=by (om955 fac hh)
+ have dd : -i≤ d:=by (om955 fee ha hi hy)
+ have kk:m-2*i≤ k:=by (om955 kd)
+ have az:a%2≤ a:=by (om955 ha)
+ have rl : -m-2*i-2*a≤4*R:=by (om955 pl hu hm)
  have h4:0< Z → 4*Z≤π₀+1-y:=by
   intro pos
   have:=(pc pos).2
-  clear * - this ft hz hy; omega
+  (om955 this ft hz hy)
  have tight:4*Z≤π₀+1-y:=by
   by_cases hz:0< Z
   ·exact h4 hz
-  ·clear * - hz hp hy ha hi;omega
+  ·(om955 hz hp hy ha hi)
  by_contra! neg
  have bad:17*k-22*Z+5*a+6*d-2*y-3*(a%2)+56*i-8*b+zd+2*R+4*H<0:=by
-  clear * - neg rel ho;omega
+  (om955 neg rel ho)
  have pos:0< Z:=by
   by_contra! z1
   have low:k=m∧m=0∧i=0∧d=0∧a=0∧R=0∧zd≤1∧y=1:=by
-   clear * - z1 z0 bad rl kk bs hy hi hz hn ha az fee hm even;omega
+   (om955 z1 z0 bad rl kk bs hy hi hz hn ha az fee hm even)
   clear * - z1 z0 low go tilt ho neg rel bs hz hn
   omega
  have lz:=pole pos
  have owe:8*k-10*Z+3*a+2*d-2*y+25*i-8*b+zd+2*R+H<0:=by
-  clear * - neg prior ho;omega
+  (om955 neg prior ho)
  have od:a%2≤1:=by omega
- have step:m+b≤k+2*i∨m=0:=by clear * - hm hi bs boost kk;omega
- have sq:π₀≤2*m+a+3*i∨π₀=4*m+4*i-e:=by clear * - hm hh hp;omega
+ have step:m+b≤k+2*i∨m=0:=by (om955 hm hi bs boost kk)
+ have sq:π₀≤2*m+a+3*i∨π₀=4*m+4*i-e:=by (om955 hm hh hp)
  by_cases light:π₀≤2*m+a+3*i
  ·have mz:m=0∧k= -2*i:=by
    have cap:34*(k-m+2*i)+10*m+4*d+6*i-16*b+y+e<18:=by
-    clear * - bad ro tight light fee hz hn od;omega
-   clear * - cap kk step hm bs hi hy dd even;omega
-  have ev:a%2=i∧(a+3*i)%2=0:=by clear * - even mz hi;omega
+    (om955 bad ro tight light fee hz hn od)
+   (om955 cap kk step hm bs hi hy dd even)
+  have ev:a%2=i∧(a+3*i)%2=0:=by (om955 even mz hi)
   have exactz:4*Z=a+3*i:=by
-   have ce:4*Z≤ a+3*i:=by clear * - light tight mz hy ev;omega
+   have ce:4*Z≤ a+3*i:=by (om955 light tight mz hy ev)
    by_contra ne
-   have tiny:4*Z+2≤ a+3*i:=by clear * - ne ce ev;omega
-   have dn:d≥0:=by clear * - pos tiny fee hi hy;omega
-   clear * - tiny dn bad ro light mz ev hz hn bs hi hy fee;omega
-  have rl0 : -Z≤ R ∧ -Z≤ T:=by clear * - exactz light mz ro ft hi;omega
-  have dd0:Z≤ d+i:=by clear * - exactz fee hy;omega
+   have tiny:4*Z+2≤ a+3*i:=by (om955 ne ce ev)
+   have dn:d≥0:=by (om955 pos tiny fee hi hy)
+   (om955 tiny dn bad ro light mz ev hz hn bs hi hy fee)
+  have rl0 : -Z≤ R ∧ -Z≤ T:=by (om955 exactz light mz ro ft hi)
+  have dd0:Z≤ d+i:=by (om955 exactz fee hy)
   have il:i=1∧H=0:=by
-   clear * - exactz pos dd0 mz ev rl0 bad hz hn hi bs hy hc;omega
+   (om955 exactz pos dd0 mz ev rl0 bad hz hn hi bs hy hc)
   have cp:g%4=0∧(R+Z)%4=0:=by
    have:=(pc pos).1
-   clear * - this flat go rl0 g0 hz;omega
+   (om955 this flat go rl0 g0 hz)
   have congr:Z%2=1∧y=0∧(2*d+Z+3)%4=0:=by
-   clear * - exactz il mz cp tilt angle hy ho lz;omega
-  have b1:b=1:=by clear * - congr bad il mz ev exactz dd0 rl0 cp hz pos bs;omega
+   (om955 exactz il mz cp tilt angle hy ho lz)
+  have b1:b=1:=by (om955 congr bad il mz ev exactz dd0 rl0 cp hz pos bs)
   have rr:R= -Z∧d≤3:=by
-   clear * - congr bad il mz ev exactz dd0 rl0 cp hz pos b1;omega
-  have dn:0≤ d:=by clear * - dd0 il pos;omega
+   (om955 congr bad il mz ev exactz dd0 rl0 cp hz pos b1)
+  have dn:0≤ d:=by (om955 dd0 il pos)
   clear * - rr congr il mz ev exactz dd0 pos bad hz old ho lz b1 dn
   have du:=rr.2
   interval_cases d<;>omega
  have heavy:=sq.resolve_left light
- have tt : -m-i≤T:=by clear * - heavy ft hi;omega
- have zz:Z≤ m+i:=by clear * - heavy tight hi hy;omega
- have pm:0< m:=by clear * - light heavy hm hi ha;omega
+ have tt : -m-i≤T:=by (om955 heavy ft hi)
+ have zz:Z≤ m+i:=by (om955 heavy tight hi hy)
+ have pm:0< m:=by (om955 light heavy hm hi ha)
  have sk:=step.resolve_right (ne_of_gt pm)
  have hg:Z+g≤ m+i:=by
   rcases le_max_iff.mp (pc pos).1 with r|r
   ·have br:m+28*(m+i-Z)+6*i+18*b+34*(k-m+2*i-b)+5*(4*R+m+2*i+2*a)+
       12*d+18*zd+8*H<10:=by
-    clear * - bad r od hy;omega
+    (om955 bad r od hy)
    have n:0≤ d:=by
     by_contra! h
-    have a0:a=0:=by clear * - fee ha h hi hy;omega
+    have a0:a=0:=by (om955 fee ha h hi hy)
     clear * - a0 br zz sk dd hz hn rl hi bs pm r pos h
     omega
    have fix:d=0∧Z=m+i∧H=0∧k=m-2*i∧zd=0∧4*R+m+2*i+2*a≤1∧a≤3+i:=by
     clear * - br zz sk hz hn rl hi bs pm n fee hy even
     omega
    have eq:m=2∧R= -m-i∧a=3+i:=by
-    clear * - fix r pm rl even hi;omega
-   clear * - eq fix angle;omega
-  ·clear * - r tt;omega
+    (om955 fix r pm rl even hi)
+   (om955 eq fix angle)
+  ·(om955 r tt)
  let w:=4*R+m+2*i+2*a
- have wn:0≤ w:=by unfold w;clear * - rl;omega
+ have wn:0≤ w:=by unfold w;(om955 rl)
  have pr:(2*m≤ w∧3*m≤4*d+2*y+4*g)∨4*d+2*y+4*g=m+w:=by
   unfold w
   by_cases q:θ-m<(m+1)/2
   ·have eq:=po q
-   right; clear * - eq hθ ho;omega
-  ·left;clear * - q pl ho hθ;omega
+   right; (om955 eq hθ ho)
+  ·left;(om955 q pl ho hθ)
  have sx:4*d+4*y-4*g-2*a-w+m+2*i≤0∨2*y-8*g-w+2*m+2*e-2≤0:=by
   unfold w
   clear * - sharp hq hθ ho
   by_cases pos:0<θ-(m+1)/2-a-e+i
   ·right
    have c:2*((max 0 (θ-(m+1)/2-a-e+i)+1)/2)≤θ-(m+1)/2-a-e+i+1:=by
-    clear * - pos; omega
+    (om955 pos)
    omega
   ·left;omega
  have old2:0≤12*k-15*Z+5*a+3*d-2*y-2*(a%2)+39*i-12*b+zd+3*R+H:=by
-  clear * - lz old ho;omega
+  (om955 lz old ho)
  have pr2:0≤9*k-12*Z+2*a+4*d-3*(a%2)+31*i+3*H:=by
-  clear * - lz prior;omega
+  (om955 lz prior)
  have gap:4+4*d+4*g+2*(a%2) ≤ m+2*a+w:=by
   unfold w
   clear * - pr2 old2 bad hg sk hn bs
@@ -599,14 +600,14 @@ theorem row50F (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
    omega
   have e0:e=0∧i=0:=by
    by_contra x
-   have:=at_node (by clear * - x hi;omega)
+   have:=at_node (by om955 x hi)
    clear * - this y1 eq;split at this<;>omega
   have am:a=1∧m≥2∧m%2=0:=by
-   clear * - eq e0 tilt even ho lz y1 pm ha;omega
-  have:=pe pm (by clear * - e0 am;omega)
-  clear * - this am e0;omega
+   (om955 eq e0 tilt even ho lz y1 pm ha)
+  have:=pe pm (by om955 e0 am)
+  (om955 this am e0)
  rcases sx with small|large
- ·have mg:m-4*g≤ a-y-i:=by clear * - small eqm;omega
+ ·have mg:m-4*g≤ a-y-i:=by (om955 small eqm)
   have lo:y=1∧a=4*d+3+i∧k=m-2*i+b∧Z=m+i-g∧m-4*g=a-y-i∧H=0:=by
    unfold w at eqm
    clear * - owe eqm mg sk hg fee hz hn hy
@@ -615,8 +616,8 @@ theorem row50F (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
    unfold w at eqm
    clear * - lo eqm pr2 bad hz
    omega
-  clear * - lo sharp0 bs hi;omega
+  (om955 lo sharp0 bs hi)
  ·have ea:a≤1:=by
    clear * - cap eqm large hg sk ha g0 bs hi hy od
    omega
-  clear * - ea gap eqm hy ha;omega
+  (om955 ea gap eqm hy ha)

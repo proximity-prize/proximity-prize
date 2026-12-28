@@ -1,10 +1,10 @@
 import ProximityPrize.SubmissionBinaryLower.OuterWidth72
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option maxHeartbeats 900000
 set_option maxRecDepth 5000
-namespace ProximityPrize.SubmissionBinaryLower.Outer72
-open Polynomial B6401ContactKerD B6402SeedCoordinates B6402MixedDegree
+namespace ProximityPrize.SubmissionBinaryLower.uiU
+open Polynomial ubi uck ucK
 open scoped BigOperators Classical
 noncomputable section
 variable {K:Type} [Field K] [CharP K 2]
@@ -21,7 +21,7 @@ def writeRect (M N:ℕ) : Rect K M N→ₗ[K]B where
  toFun:=fun v=>∑ i:Fin M,monomial (2*i.val) (((degreeLTEquiv K N).symm (v i)).val)
  map_add':=by intros;simp[Finset.sum_add_distrib]
  map_smul':=by intros;simp only [RingHom.id_apply,Pi.smul_apply,map_smul,Submodule.coe_smul_of_tower,Finset.smul_sum,smul_monomial]
-theorem coeff_write {M N:ℕ} (v:Rect K M N) (i:Fin M):
+theorem uAr2 {M N:ℕ} (v:Rect K M N) (i:Fin M):
  (writeRect M N v).coeff (2*i.val)=((degreeLTEquiv K N).symm (v i)).val:=by
  simp only[writeRect,LinearMap.coe_mk,AddHom.coe_mk,finsetSum_coeff]
  rw[Finset.sum_eq_single i,coeff_monomial_same]
@@ -35,9 +35,9 @@ theorem no_write {M N:ℕ} (v:Rect K M N) (k:ℕ) (h:∀ i:Fin M,k≠2*i.val):
 theorem read_write {M N:ℕ} (v:Rect K M N):scan M N (writeRect M N v)=v:=by
  ext i j
  change ((writeRect M N v).coeff (2*i.val)).coeff j.val=_
- rw[coeff_write]
+ rw[uAr2]
  exact congrFun ((degreeLTEquiv K N).apply_symm_apply (v i)) j
-theorem derivative_write {M N:ℕ} (v:Rect K M N):derivative (writeRect M N v)=0:=by
+theorem uAc3 {M N:ℕ} (v:Rect K M N):derivative (writeRect M N v)=0:=by
  apply Polynomial.ext;intro k
  rw[coeff_derivative,coeff_zero]
  by_cases e:∃i:Fin M,k+1=2*i.val
@@ -47,7 +47,7 @@ theorem box_write {M N:ℕ} (v:Rect K M N) (i:ℕ) (hi:(writeRect M N v).coeff i
  i<2*M ∧ ((writeRect M N v).coeff i).natDegree<N:=by
  obtain ⟨j,rfl⟩:∃j:Fin M,i=2*j.val:=by
   by_contra! e;exact hi (no_write v _ e)
- rw[coeff_write] at hi ⊢
+ rw[uAr2] at hi ⊢
  exact ⟨by omega,(natDegree_lt_iff_degree_lt hi).mpr (mem_degreeLT.mp ((degreeLTEquiv K N).symm (v j)).property)⟩
 theorem scan_ext {p q:B} {M N:ℕ}
  (hp:∀i,p.coeff i≠0→i<2*M∧(p.coeff i).natDegree<N)
@@ -72,4 +72,4 @@ theorem scan_ext {p q:B} {M N:ℕ}
    exact t.symm
   rw[u p dp,u q dq]
 end
-end ProximityPrize.SubmissionBinaryLower.Outer72
+end ProximityPrize.SubmissionBinaryLower.uiU

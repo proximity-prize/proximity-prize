@@ -1,18 +1,18 @@
 import ProximityPrize.SubmissionBinaryLower.AuxExact64
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 4600
 noncomputable section
-namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push
-open Polynomial B6407Prefix.Jet49
+namespace ProximityPrize.SubmissionBinaryLower.ucH.Push
+open Polynomial ucD.Jet49
 open scoped Classical BigOperators
 local notation (priority:=high) "X" => Polynomial.X
 variable {L:Type} [Field L] [CharP L 2]
 local notation "ι" => emb L
 variable {I:Type} [Fintype I]
 section
-theorem halfDual60 {D:I→I→ℝ} {a p r t:I→ℝ} {V c η e res ρ W:ℝ}
+theorem uCNO {D:I→I→ℝ} {a p r t:I→ℝ} {V c η e res ρ W:ℝ}
  (sym:∀i j,D i j=D j i)
  (vr:∀i,potential D r i=a i) (vt:∀i,potential D t i=1)
  (bill:∑i,(3*a i+V+c*p i)*r i≤res)
@@ -59,10 +59,10 @@ theorem halfDual60 {D:I→I→ℝ} {a p r t:I→ℝ} {V c η e res ρ W:ℝ}
   apply le_trans _ (add_le_add_left (add_le_add_left (add_le_add_left bill _) _) _)
   simp only[Finset.mul_sum,←Finset.sum_add_distrib]
   exact le_of_eq (Finset.sum_congr rfl (fun i _=>by unfold v; ring))
- have h:=tangent54 v sym ve c _ _ η z ρ hit.le pay le cov
+ have h:=u1G v sym ve c _ _ η z ρ hit.le pay le cov
  rw[Finset.sum_add_distrib,Finset.sum_const,Finset.card_univ,nsmul_eq_mul] at h
  linarith only[h]
-theorem upperDual60 {I:Type} [Fintype I] {D:I→I→ℝ} {p:I→ℕ} {r:I→ℝ} {A ρ:ℝ}
+theorem uD0S {I:Type} [Fintype I] {D:I→I→ℝ} {p:I→ℕ} {r:I→ℝ} {A ρ:ℝ}
  (dn:∀i j,0≤D i j) (pp:∀i,p i=0∨p i=1) (rn:∀i,0≤r i)
  (hb:∀i,p i=1→potential D r i≤A) (ap:0<A)
  (cov:∀η:ℝ,∀u:I→ℝ,0≤η^2*(ρ)+2*η*(∑i,u i*p i)+∑i,u i*(∑j,D i j*u j)):
@@ -88,16 +88,16 @@ theorem upperDual60 {I:Type} [Fintype I] {D:I→I→ℝ} {p:I→ℕ} {r:I→ℝ}
  change ∑i,w i≤_
  apply le_of_mul_le_mul_left _ ap
  linarith only[b,est]
-def lowCover60 (p:I→ℕ) (ρ:ℝ) (pair:I→I→ℝ):Prop:=
+def uAGQ (p:I→ℕ) (ρ:ℝ) (pair:I→I→ℝ):Prop:=
  ∀η:ℝ,∀u:I→ℝ,0≤η^2*ρ+2*η*(∑i,u i*p i)+∑i,u i*(∑j,pair i j*u j)
 namespace Inputs
 variable {g B:L[X][X]} {d e:ℕ} {P Q:I→ L[X]} {a p k M:I→ℕ} {w V c:ℕ}
-theorem lowProjectedPair67 [Infinite L] (v:Inputs g B d e P Q a k M) (pos:∀i,0< M i)
+theorem uAiK [Infinite L] (v:Inputs g B d e P Q a k M) (pos:∀i,0< M i)
   (trial:Trial g d P Q p w)
   (ks:∀i,k i=a i+V)
   {f:L[X][X]} {s t₀ b₀:ℕ} (ts:t₀=1∨t₀=3) (vb:b₀≤V) (fd:f.natDegree≤s) (fp:f.map (evalRingHom 0)≠0)
   (pay:∀i,X^(t₀*a i+b₀)∣form f s (P i) (Q i))
-  (η ρ:ℝ) (le:0≤6*η) (cov0:lowCover60 p ρ (kernel P Q M)):
+  (η ρ:ℝ) (le:0≤6*η) (cov0:uAGQ p ρ (kernel P Q M)):
   ∃R T H U:ℝ,0≤R∧0≤T∧0≤H∧0≤U∧H≤R∧H≤w∧
    ((∃u:L[X][X],u.natDegree≤5 ∧ (∀i,X^(a i)∣form u 5 (P i) (Q i)) ∧ Trial u 5 P Q p 2)→H≤2) ∧
    U≤T∧U≤ρ ∧
@@ -105,7 +105,7 @@ theorem lowProjectedPair67 [Infinite L] (v:Inputs g B d e P Q a k M) (pos:∀i,0
    ∀z l:ℝ,6*z*∑i,(a i:ℝ)+6*z*η*∑i,(p i:ℝ)-
     ((resultant g B d e).rootMultiplicity 0:ℝ)-3*z^2*∑i,∑j,kernel P Q M i j≤
      3*η^2*ρ+6*η*H-V*R+6*l*(R-z*Fintype.card I+η*U)+3*l^2*T:=by
- obtain ⟨m,_⟩:=measure_zero_exists L
+ obtain ⟨m,_⟩:=uqR L
  obtain ⟨h,r⟩:=fac_pad m v.gn v.gd
  let R:ℝ:=1+∑i,(M i:ℝ)
  have rp:0< R:=by unfold R;positivity
@@ -137,7 +137,7 @@ theorem lowProjectedPair67 [Infinite L] (v:Inputs g B d e P Q a k M) (pos:∀i,0
   (h.points R rp) (m.val h.z)
   (fun j=>m.val (form (B.map ι) e (h.α j).x (h.α j).y))
   h.nn ex (v.chargeRoot m pos h r rp mr) (v.chargeVert m pos h rp mr)
- obtain ⟨t,tn,tv,tu,tc⟩:=(Point.paths m).absorbZeroPlus (v.tag m pos) bf
+ obtain ⟨t,tn,tv,tu,tc⟩:=(Point.paths m).uARc (v.tag m pos) bf
  have pu (i:I):(p i:ℝ)≤1:=by
   rcases trial with q|⟨T,_,_,q⟩
   ·simp[q]
@@ -150,11 +150,11 @@ theorem lowProjectedPair67 [Infinite L] (v:Inputs g B d e P Q a k M) (pos:∀i,0
   rcases trial with u|⟨_,_,_,u⟩
   ·exact .inl (u _)
   rw[u];split <;>simp
- unfold lowCover60 at cov0
+ unfold uAGQ at cov0
  rw[eq] at cov0 ⊢
  have th:∑i,t i*p i≤ρ:=by
   rw[←mul_one ρ]
-  exact upperDual60 (D:=fun i j=>(Point.paths m).d (v.tag m pos i) (v.tag m pos j))
+  exact uD0S (D:=fun i j=>(Point.paths m).d (v.tag m pos i) (v.tag m pos j))
     (fun _ _=>(Point.paths m).nn _ _) pp tn (fun i _=>(tv i).le) one_pos cov0
  let W:ℝ:=if t₀=1 then 3 else 1
  have bill:(∑i,(3*(a i:ℝ)+(V:ℝ)+0*p i)*l i)≤((resultant g B d e).rootMultiplicity 0:ℝ):=by
@@ -175,7 +175,7 @@ theorem lowProjectedPair67 [Infinite L] (v:Inputs g B d e P Q a k M) (pos:∀i,0
   apply Finset.sum_le_sum
   intro i _
   rcases ts with rfl|rfl<;>norm_num[W]<;>exact le_of_eq (by ring)
- have a0:=halfDual60 (D:=fun i j=>(Point.paths m).d (v.tag m pos i) (v.tag m pos j))
+ have a0:=uCNO (D:=fun i j=>(Point.paths m).d (v.tag m pos i) (v.tag m pos j))
   (a:=fun i=>(a i:ℝ)) (p:=fun i=>(p i:ℝ)) (r:=l) (t:=t) (V:=V) (c:=0)
   (fun _ _=>Point.sym _ _) lv tv bill ect le (cov0 η)
  refine ⟨∑i,l i,∑i,t i,∑i,l i*p i,∑i,t i*p i,
@@ -185,25 +185,25 @@ theorem lowProjectedPair67 [Infinite L] (v:Inputs g B d e P Q a k M) (pos:∀i,0
   bd l ln,lh,?_,bd t tn,th,?_,?_⟩
  ·rintro ⟨u,ud,up,trial2⟩
   have uc (i:I):a i≤M i:=by have:=v.cap i;omega
-  simpa using v.testVia64 m pos rp mr ud up trial2 uc ln lv
+  simpa using v.uAmm m pos rp mr ud up trial2 uc ln lv
  ·have vv:=a0.1
   rcases ts with rfl|rfl<;>norm_num[W] at vv ⊢<;>linarith only[vv]
  simpa only [sub_zero] using a0.2
-theorem lowDual60 [Infinite L] (v:Inputs g B d e P Q a k M) (pos:∀i,0< M i)
+theorem uCV6 [Infinite L] (v:Inputs g B d e P Q a k M) (pos:∀i,0< M i)
   (trial:Trial g d P Q p w)
   (ks:∀i,k i=a i+V)
   {f:L[X][X]} {s t₀ b₀:ℕ} (ts:t₀=1∨t₀=3) (vb:b₀≤V) (fd:f.natDegree≤s) (fp:f.map (evalRingHom 0)≠0)
   (pay:∀i,X^(t₀*a i+b₀)∣form f s (P i) (Q i))
-  (η ρ:ℝ) (le:0≤6*η) (cov0:lowCover60 p ρ (kernel P Q M)):
+  (η ρ:ℝ) (le:0≤6*η) (cov0:uAGQ p ρ (kernel P Q M)):
   ∃R T H U:ℝ,0≤R∧0≤T∧0≤H∧0≤U∧H≤R∧H≤w∧U≤T∧U≤ρ ∧
    t₀*R+b₀*T≤s ∧
    ∀z l:ℝ,6*z*∑i,(a i:ℝ)+6*z*η*∑i,(p i:ℝ)-
     ((resultant g B d e).rootMultiplicity 0:ℝ)-3*z^2*∑i,∑j,kernel P Q M i j≤
      3*η^2*ρ+6*η*H-V*R+6*l*(R-z*Fintype.card I+η*U)+3*l^2*T:=by
  obtain ⟨R,T,H,U,rn,tn,hn,un,hr,hw,_,ut,uo,vb',bill⟩:=
-  v.lowProjectedPair67 pos trial ks ts vb fd fp pay η ρ le cov0
+  v.uAiK pos trial ks ts vb fd fp pay η ρ le cov0
  exact ⟨R,T,H,U,rn,tn,hn,un,hr,hw,ut,uo,vb',bill⟩
 end Inputs
 end
-end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
+end ProximityPrize.SubmissionBinaryLower.ucH.Push
 end

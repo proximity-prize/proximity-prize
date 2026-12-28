@@ -1,9 +1,9 @@
 import ProximityPrize.SubmissionBinaryLower.WallLaw67
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 section
-namespace ProximityPrize.SubmissionBinaryLower.B6430Wall1Hasse2
-open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
+namespace ProximityPrize.SubmissionBinaryLower.ufC
+open Polynomial ubl ubY ucB ubQ
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped BigOperators Classical
 set_option maxHeartbeats 1200000
@@ -11,7 +11,7 @@ set_option maxRecDepth 5500
 local notation (priority := high) "X" => Polynomial.X
 section CharTwoHasse
 variable {F:Type*} [Field F] [CharP F 2]
-theorem hasseD_degree_drop72 (M J E source:F[X]) (j i:ℕ)
+theorem uCNV (M J E source:F[X]) (j i:ℕ)
   (hlin: ∀ n:ℕ,M.coeff n≠0 → ∃ r:ℕ,n=2^r)
   (hloc:J^(2^(j+2))=M*E^(2^(j+2))+source)
   (lower:2*2^j+4*(2^j*E.natDegree)≤source.natDegree):
@@ -25,7 +25,7 @@ theorem hasseD_degree_drop72 (M J E source:F[X]) (j i:ℕ)
   rw[zero,natDegree_zero]
   omega
  have hℓ:ℓ=4*2^j:=by unfold ℓ;rw[pow_add];ring
- have hid:=hasseD_pow_locator_identity M J E source (j+2) i hloc
+ have hid:=uAAy M J E source (j+2) i hloc
  change (hasseD i J E)^ℓ=_ at hid
  have hdeg_lhs:((hasseD i J E)^ℓ).natDegree=ℓ*(hasseD i J E).natDegree:=
   natDegree_pow _ _
@@ -33,7 +33,7 @@ theorem hasseD_degree_drop72 (M J E source:F[X]) (j i:ℕ)
  have hden:2*2^j+ℓ*E.natDegree≤source.natDegree:=by rw[hℓ,mul_assoc];exact lower
  let b:=ℓ*E.natDegree+source.natDegree-2*2^j
  have hdeg1:(E^ℓ*hasseDeriv (i*ℓ) source).natDegree≤b:=by
-  have ub:=natDegree_hasseDeriv_le_sub (i*ℓ) source
+  have ub:=uAGd (i*ℓ) source
   have step:ℓ≤ i*ℓ:=Nat.le_mul_of_pos_left _ (by omega)
   refine natDegree_mul_le.trans ?_
   rw[natDegree_pow]
@@ -43,7 +43,7 @@ theorem hasseD_degree_drop72 (M J E source:F[X]) (j i:ℕ)
   by_cases small:E.natDegree< i
   ·rw[hasseDeriv_eq_zero_of_lt_natDegree _ _ small,zero_pow (by unfold ℓ;positivity),zero_mul,natDegree_zero]
    exact Nat.zero_le _
-  have ub:=natDegree_hasseDeriv_le_sub i E
+  have ub:=uAGd i E
   have step:=Nat.mul_le_mul_left ℓ (show (hasseDeriv i E).natDegree+1≤E.natDegree by omega)
   rw[Nat.mul_add,Nat.mul_one] at step
   refine natDegree_mul_le.trans ?_
@@ -57,7 +57,7 @@ theorem hasseD_degree_drop72 (M J E source:F[X]) (j i:ℕ)
   intro k hk
   have hk1:1≤k:=(Finset.mem_Icc.mp hk).1
   have hpos:0<k*ℓ:=Nat.mul_pos (by omega) (by positivity)
-  have hM0:=hasseDeriv_linearized_natDegree_le_zero M hlin (k*ℓ) hpos
+  have hM0:=u2G M hlin (k*ℓ) hpos
   calc
    (hasseDeriv (k*ℓ) M*(hasseDeriv (i-k) E)^ℓ).natDegree
     ≤ (hasseDeriv (k*ℓ) M).natDegree+((hasseDeriv (i-k) E)^ℓ).natDegree:=natDegree_mul_le
@@ -96,8 +96,8 @@ local notation "EL" => FractionRing L[X]
 local notation "jK" => (algebraMap K L)
 local notation "ext" => extend jK
 attribute [local irreducible] Ndom
-variable {D:KerD45Data} {s:KerD45Syzygy D} {p q:K[X]} {R T:E}
-theorem second_ratio_hasseD_drop72 (A:NativeAlphaData s p q R T)
+variable {D:ubN} {s:ubh D} {p q:K[X]} {R T:E}
+theorem uBFj (A:NativeAlphaData s p q R T)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
   (j:ℕ) (J e:K[X]) (gd:A.secondG B=J^(2^j)) (ed:B.den=e^(2^j))
   (i:ℕ)
@@ -106,7 +106,7 @@ theorem second_ratio_hasseD_drop72 (A:NativeAlphaData s p q R T)
    4*B.den.natDegree+(alphaY (C A.eta) B.num B.den).natDegree:=by
  let Y₁:=alphaY (C A.eta) B.num B.den
  let source:=(C A.gamma)^4*Y₁
- have Y_ne:Y₁≠0:=(alphaY_separable (c:=C A.eta) B.coprime).ne_zero
+ have Y_ne:Y₁≠0:=(uic (c:=C A.eta) B.coprime).ne_zero
  have sd:source.natDegree=Y₁.natDegree:=by
   unfold source
   rw[natDegree_mul (pow_ne_zero 4 (C_ne_zero.mpr A.gamma_ne)) Y_ne,natDegree_pow,natDegree_C]
@@ -117,10 +117,10 @@ theorem second_ratio_hasseD_drop72 (A:NativeAlphaData s p q R T)
   rw[gd,ed,← pow_mul,← pow_mul,← hpowEq] at loc
   linear_combination -loc-source*CharTwo.two_eq_zero (R:=K[X])
  have hlin: ∀ n:ℕ,Ndom.coeff n≠0 → ∃ r:ℕ,n=2^r:=by
-  have ⟨h,_⟩:=subDomPoly_linearized_and_coeff1 21 le_rfl
-  rw[subDomPoly_21] at h
+  have ⟨h,_⟩:=uzT 21 le_rfl
+  rw[upX] at h
   exact h
- have hcap:=hasseD_degree_drop72 Ndom J e source j i hlin hloc
+ have hcap:=uCNV Ndom J e source j i hlin hloc
  have hden:B.den.natDegree=2^j*e.natDegree:=by rw[ed,natDegree_pow]
  rw[hden,← sd]
  apply hcap
@@ -128,5 +128,5 @@ theorem second_ratio_hasseD_drop72 (A:NativeAlphaData s p q R T)
  rw[hden] at lower
  exact lower
 end NativeSpecializations
-end ProximityPrize.SubmissionBinaryLower.B6430Wall1Hasse2
+end ProximityPrize.SubmissionBinaryLower.ufC
 end

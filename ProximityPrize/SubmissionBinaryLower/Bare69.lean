@@ -1,17 +1,17 @@
 import ProximityPrize.SubmissionBinaryLower.EarlyMove69
-set_option linter.all false
 set_option Elab.async false
-namespace ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
-open B6430Wall1R BetaKernel.Table
+set_option linter.all false
+namespace ProximityPrize.SubmissionBinaryLower.ucl
+open ube BetaKernel.Table
 
 structure BareCore69 (x:ℕ→ℚ) (z:ℚ):Prop where
  row:DegreeRows x
  hz:z≤x 8
- short39:1000*x 1+1300*(2*x 4+x 5)≤315865000+1197*x 6
- tight42:1000*x 1+1317*(x 4+x 5)≤319150000+1145*x 6
- op1:evenObjective47 x z<290683
- op2:leadingObjective x z<298360
- op3:directObjective x z<296041
+ short39:1000*x 1+1300*(2*x 4+x 5)≤316483000+1197*x 6
+ tight42:1000*x 1+1317*(x 4+x 5)≤319855000+1145*x 6
+ op1:uhL x z<291484
+ op2:leadingObjective x z<299277
+ op3:directObjective x z<296879
 
 structure FitsBare69 (x:ℕ→ℚ) (z:ℚ):Prop where
  low:x 4+x 5≤19000
@@ -44,9 +44,8 @@ structure MoveBare69 (x:ℕ→ℚ) (z ee db dt du ix sl back:ℚ):Prop where
  bn:0≤ back
  floor71:du+9*dt≤back
 
-theorem Fits60.toBare69 {x:ℕ→ℚ} {z:ℚ} (h:Fits60 x z) : FitsBare69 x z :=
+theorem Fits60.uBPO {x:ℕ→ℚ} {z:ℚ} (h:Fits60 x z) : FitsBare69 x z :=
  ⟨h.low,h.high,h.den,h.area,h.size,h.gap,h.width,h.range,h.spread,
-  h.volume.trans (by norm_num),(h.variation.trans_le (add_le_add (le_refl _) (by
-    linarith only[le_max_left (0:ℚ) (max (x 6) (x 23)),le_max_right (0:ℚ) (max (x 6) (x 23)),le_max_left (x 6) (x 23)]))),h.close67⟩
+  h.volume.trans (by norm_num),h.variation,h.close67⟩
 
-end ProximityPrize.SubmissionBinaryLower.AlphaTerminalLog6430
+end ProximityPrize.SubmissionBinaryLower.ucl

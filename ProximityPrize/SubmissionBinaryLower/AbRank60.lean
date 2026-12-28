@@ -1,13 +1,13 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfFourthLinearEquiv47
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 section
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
-open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
-open B6407HomogeneousShear (reduced_coprime)
-open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B6407P0Profile
-open B6407ProfileTowerMinors
+namespace ProximityPrize.SubmissionBinaryLower.ubQ.ub2
+open Polynomial ucn ubl ubi ubY ubY.ubN
+open ueP ucP udk uef uby
+open ucF (ueT)
+open ubY.ubh uee ucB uea
+open ueD
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 set_option maxHeartbeats 2400000
@@ -16,20 +16,20 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-variable {D:KerD45Data}
+variable {D:ubN}
 attribute [local irreducible] Ndom
 set_option maxHeartbeats 1550000
-namespace Family47
+namespace ubr
 open Matrix
-variable {S:Finset K} {q:ℕ} (f:Family47 S q)
+variable {S:Finset K} {q:ℕ} (f:ubr S q)
 noncomputable section
-namespace Span47
-variable {f} {s:f.Span47}
+namespace udK
+variable {f} {s:f.udK}
 namespace Square
-open B6407NativeLabelAssembly
+open ucb
 variable {r:f.Rich} {F:Type*} [Field F] [CharP F 2] [IsAlgClosed F] {i:K →+* F}
 variable {g:s.Square} {p:Parts (s:=s) r}
-namespace Order60
+namespace uzy
 section
 abbrev Six:=Matrix (Fin 6) (Fin 6) K[X]
 abbrev Col:=Fin 6→K[X]
@@ -65,7 +65,7 @@ theorem col (R:Six) (j:Fin 6) (v:Col):
  (R.updateCol j (R *ᵥ v)).det=v j*R.det:=by
  change (R.updateCol j (fun k=>∑a,R k a*v a)).det=_
  simpa only [smul_eq_mul,mul_comm] using Matrix.det_updateCol_sum R j v
-theorem replace2 (R:Six) {j k:Fin 6} (ne:j≠k) (v w:Col) (zero:w j=0)
+theorem uDHS (R:Six) {j k:Fin 6} (ne:j≠k) (v w:Col) (zero:w j=0)
  (eq:w k=v j):
   ((R.updateCol j (R *ᵥ v)).updateCol k (R *ᵥ w)).det=v j^2*R.det:=by
  have e:(R.updateCol j (R *ᵥ v)) *ᵥ w=R *ᵥ w:=by
@@ -114,7 +114,7 @@ theorem two70 (δ:Fin 6→ℤ) (x:F) (R:Six) (rn:R.det≠0)
   rw[eq,Finset.sum_add_distrib,Finset.sum_add_distrib]
   simp;ring
  unfold T at d
- rw[replace2 R ne v w zero eq,qa,qc] at d
+ rw[uDHS R ne v w zero eq,qa,qc] at d
  have H:=d (mul_ne_zero (pow_ne_zero 2 jn) rn)
  rw[vmul i x (pow_ne_zero 2 jn) rn,vpow i x jn,v0] at H
  norm_num only [Nat.cast_ofNat] at H
@@ -124,7 +124,7 @@ section
 def left6 (w:Fin 4→K[X]):Col:=![w 0,w 1,0,w 2,w 3,0]
 def right6 (w:Fin 4→K[X]):Col:=![0,w 0,w 1,0,w 2,w 3]
 def pt (A b zz:K[X]):Col:= ![A,zz*A,zz^2*A,b,zz*b,zz^2*b]
-theorem pivot70 (δ:Fin 6→ℤ) (x:F) (R:Six) (rn:R.det≠0)
+theorem uBA7 (δ:Fin 6→ℤ) (x:F) (R:Six) (rn:R.det≠0)
   (c:Fin 4→K[X]) (j:Fin 4) (jn:c j≠0)
   {m h y:ℤ} (v0:v4 i x (c j)=m)
   (ok:∀a,At4 i x (R a ⬝ᵥ left6 c) (h+m-δ a) ∧
@@ -144,7 +144,7 @@ theorem pivot (idx:Fin 6) (x:F) (R:Six) (rn:R.det≠0)
    At4 i x (R a ⬝ᵥ right6 c) (h+m-(if a=idx then δ else 0)))
   (entry:∀a b,At4 i x (R a b) (y-(if a=idx then δ else 0))):
   2*h+4*y≤v4 i x R.det+δ:=by
- have hv:=pivot70 (i:=i) (m:=m) (h:=h) (y:=y) (fun a=>if a=idx then δ else 0) x R rn c j jn v0 ok entry
+ have hv:=uBA7 (i:=i) (m:=m) (h:=h) (y:=y) (fun a=>if a=idx then δ else 0) x R rn c j jn v0 ok entry
  simpa only [Finset.sum_ite_eq',Finset.mem_univ,if_true] using hv
 theorem atLR (x:F) (c:Fin 4→K[X]) {m:ℤ} (lo:∀j,At4 i x (c j) m) (v:Col):
  At4 i x (v ⬝ᵥ left6 c) m∧At4 i x (v ⬝ᵥ right6 c) m:=by

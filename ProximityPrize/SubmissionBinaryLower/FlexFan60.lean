@@ -1,17 +1,17 @@
 import ProximityPrize.SubmissionBinaryLower.FlexFanBench68
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option maxHeartbeats 1800000
 noncomputable section
-namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push
+namespace ProximityPrize.SubmissionBinaryLower.ucH.Push
 open Polynomial
-open B6407Prefix.Jet49
+open ucD.Jet49
 open scoped Classical BigOperators
 local notation (priority:=high) "X" => Polynomial.X
 variable {L:Type} [Field L] [CharP L 2]
 local notation "E" => Ext L
 local notation "ι" => emb L
-theorem fanMass60 {I:Type} [Fintype I] {D:I→I→ℝ} {p:I→ℕ} {r:I→ℝ} {A:ℝ}
+theorem uCCr {I:Type} [Fintype I] {D:I→I→ℝ} {p:I→ℕ} {r:I→ℝ} {A:ℝ}
  (dn:∀i j,0≤D i j) (pp:∀i,p i=0∨p i=1) (rn:∀i,0≤r i)
  (hb:∀i,p i=1→potential D r i≤A) (ap:0<A)
  (cov:∀η:ℝ,∀u:I→ℝ,0≤η^2*(5/6)+2*η*(∑i,u i*p i)+∑i,u i*(∑j,D i j*u j)):
@@ -40,7 +40,7 @@ theorem fanMass60 {I:Type} [Fintype I] {D:I→I→ℝ} {p:I→ℕ} {r:I→ℝ} {
 namespace Inputs
 variable {I:Type} [Fintype I] {g B:L[X][X]} {d e:ℕ} {P Q:I→ L[X]}
   {a p k M:I→ℕ} {w V c:ℕ}
-theorem fanPos60 [Infinite L] (v:Inputs g B d e P Q a k M) (pos:∀i,0< M i)
+theorem uCCt [Infinite L] (v:Inputs g B d e P Q a k M) (pos:∀i,0< M i)
   (pm:∀i,2*p i≤ M i) (sh:fan54 P Q p 5) {K:ℕ} (kp:0<K) (bd:∀i,p i=1→a i≤K) (trial:Trial g d P Q p w)
   (ks:∀i,k i=a i+V+c*p i)
   (vert:0< V→ B.map (evalRingHom 0)≠0∧Seal g B d e P Q a k)
@@ -48,7 +48,7 @@ theorem fanPos60 [Infinite L] (v:Inputs g B d e P Q a k M) (pos:∀i,0< M i)
   6*z*∑i,((a i:ℝ)+V/3)+6*z*η*∑i,(p i:ℝ)-3*η^2*(5/6)+((c:ℝ)-6*η)*(5/6*((K:ℝ)+V/3))
   ≤ ((resultant g B d e).rootMultiplicity 0:ℝ)+(V:ℝ)/3*e+
    3*z^2*∑i,∑j,kernel P Q M i j:=by
- obtain ⟨m,_⟩:=measure_zero_exists L
+ obtain ⟨m,_⟩:=uqR L
  obtain ⟨h,r⟩:=fac_pad m v.gn v.gd
  let R:ℝ:=1+∑i,(M i:ℝ)
  have rp:0< R:=by unfold R;positivity
@@ -75,7 +75,7 @@ theorem fanPos60 [Infinite L] (v:Inputs g B d e P Q a k M) (pos:∀i,0< M i)
    ·exact v.chargeExtra m pos (vert vh).2 rp mr (vert vh).1
    have vv:V=0:=Nat.eq_zero_of_not_pos vh
    exact v.chargeVert m pos h rp mr (by simpa [vv] using up))
- have cov0:=cover54 trial v.pq pm sh (.inr (.inl rfl))
+ have cov0:=ux5 trial v.pq pm sh (.inr (.inl rfl))
  norm_num at cov0
  have cov:=cov0 η
  have pp (i:I):p i=0∨p i=1:=by
@@ -84,12 +84,12 @@ theorem fanPos60 [Infinite L] (v:Inputs g B d e P Q a k M) (pos:∀i,0< M i)
   rw[z];split <;>simp
  have db:∑i,l i*(p i:ℝ)≤5/6*((K:ℝ)+(V:ℝ)/3):=by
   rw[eq] at cov0
-  exact fanMass60 (D:=fun i j=>(Point.paths m).d (v.tag m pos i) (v.tag m pos j))
+  exact uCCr (D:=fun i j=>(Point.paths m).d (v.tag m pos i) (v.tag m pos j))
     (fun _ _=>(Point.paths m).nn _ _) pp ln (by
      intro i hp
      exact (lv i).le.trans (add_le_add_left (by exact_mod_cast bd i hp) _)) (by positivity) cov0
  rw[eq] at cov ⊢
- refine tangent54 (D:=fun i j=>(Point.paths m).d (v.tag m pos i) (v.tag m pos j))
+ refine u1G (D:=fun i j=>(Point.paths m).d (v.tag m pos i) (v.tag m pos j))
   (a:=fun i=>(a i:ℝ)+V/3) (p:=fun i=>(p i:ℝ)) l
   (fun _ _=>Point.sym _ _) lv _ _ _ _ _ _ db ?_ le cov
  apply le_trans _ (lc.trans _)
@@ -102,7 +102,7 @@ theorem fanPos60 [Infinite L] (v:Inputs g B d e P Q a k M) (pos:∀i,0< M i)
   rw[Fintype.card_fin] at eq ⊢
   linarith only[eq]
 end Inputs
-theorem fanMass71 {I:Type} [Fintype I] {D:I→I→ℝ} {p:I→ℕ} {r:I→ℝ} {A:ℝ}
+theorem uCCs {I:Type} [Fintype I] {D:I→I→ℝ} {p:I→ℕ} {r:I→ℝ} {A:ℝ}
  (dn:∀i j,0≤D i j) (pp:∀i,p i=0∨p i=1) (rn:∀i,0≤r i)
  (hb:∀i,p i=1→potential D r i≤A) (ap:0<A)
  (cov:∀η:ℝ,∀u:I→ℝ,0≤η^2*(3/4)+2*η*(∑i,u i*p i)+∑i,u i*(∑j,D i j*u j)):
@@ -131,7 +131,7 @@ theorem fanMass71 {I:Type} [Fintype I] {D:I→I→ℝ} {p:I→ℕ} {r:I→ℝ} {
 namespace Inputs
 variable {I:Type} [Fintype I] {g B:L[X][X]} {d e:ℕ} {P Q:I→ L[X]}
   {a p k M:I→ℕ} {w V c:ℕ}
-theorem fanPos71 [Infinite L] (v:Inputs g B d e P Q a k M) (pos:∀i,0< M i)
+theorem uCCu [Infinite L] (v:Inputs g B d e P Q a k M) (pos:∀i,0< M i)
   (pm:∀i,2*p i≤ M i) (sh:fan54 P Q p 3) {K:ℕ} (kp:0<K) (bd:∀i,p i=1→a i≤K) (trial:Trial g d P Q p w)
   (ks:∀i,k i=a i+V+c*p i)
   (vert:0< V→ B.map (evalRingHom 0)≠0∧Seal g B d e P Q a k)
@@ -139,7 +139,7 @@ theorem fanPos71 [Infinite L] (v:Inputs g B d e P Q a k M) (pos:∀i,0< M i)
   6*z*∑i,((a i:ℝ)+V/3)+6*z*η*∑i,(p i:ℝ)-3*η^2*(3/4)+((c:ℝ)-6*η)*(3/4*((K:ℝ)+V/3))
   ≤ ((resultant g B d e).rootMultiplicity 0:ℝ)+(V:ℝ)/3*e+
    3*z^2*∑i,∑j,kernel P Q M i j:=by
- obtain ⟨m,_⟩:=measure_zero_exists L
+ obtain ⟨m,_⟩:=uqR L
  obtain ⟨h,r⟩:=fac_pad m v.gn v.gd
  let R:ℝ:=1+∑i,(M i:ℝ)
  have rp:0< R:=by unfold R;positivity
@@ -166,7 +166,7 @@ theorem fanPos71 [Infinite L] (v:Inputs g B d e P Q a k M) (pos:∀i,0< M i)
    ·exact v.chargeExtra m pos (vert vh).2 rp mr (vert vh).1
    have vv:V=0:=Nat.eq_zero_of_not_pos vh
    exact v.chargeVert m pos h rp mr (by simpa [vv] using up))
- have cov0:=cover54 trial v.pq pm sh (.inr (.inr (.inl rfl)))
+ have cov0:=ux5 trial v.pq pm sh (.inr (.inr (.inl rfl)))
  norm_num at cov0
  have cov:=cov0 η
  have pp (i:I):p i=0∨p i=1:=by
@@ -175,12 +175,12 @@ theorem fanPos71 [Infinite L] (v:Inputs g B d e P Q a k M) (pos:∀i,0< M i)
   rw[z];split <;>simp
  have db:∑i,l i*(p i:ℝ)≤3/4*((K:ℝ)+(V:ℝ)/3):=by
   rw[eq] at cov0
-  exact fanMass71 (D:=fun i j=>(Point.paths m).d (v.tag m pos i) (v.tag m pos j))
+  exact uCCs (D:=fun i j=>(Point.paths m).d (v.tag m pos i) (v.tag m pos j))
     (fun _ _=>(Point.paths m).nn _ _) pp ln (by
      intro i hp
      exact (lv i).le.trans (add_le_add_left (by exact_mod_cast bd i hp) _)) (by positivity) cov0
  rw[eq] at cov ⊢
- refine tangent54 (D:=fun i j=>(Point.paths m).d (v.tag m pos i) (v.tag m pos j))
+ refine u1G (D:=fun i j=>(Point.paths m).d (v.tag m pos i) (v.tag m pos j))
   (a:=fun i=>(a i:ℝ)+V/3) (p:=fun i=>(p i:ℝ)) l
   (fun _ _=>Point.sym _ _) lv _ _ _ _ _ _ db ?_ le cov
  apply le_trans _ (lc.trans _)
@@ -192,7 +192,7 @@ theorem fanPos71 [Infinite L] (v:Inputs g B d e P Q a k M) (pos:∀i,0< M i)
  ·have eq:=(credit h r v.bd v.rn).2
   rw[Fintype.card_fin] at eq ⊢
   linarith only[eq]
-theorem fanZero71 [Infinite L] (v:Inputs g B d e P Q a k M)
+theorem uCCy [Infinite L] (v:Inputs g B d e P Q a k M)
   (pm:∀i,2*p i≤ M i) (sh:fan54 P Q p 3) (bd:∀i,p i=1→a i≤2) (trial:Trial g d P Q p w)
   (ks:∀i,k i=a i+V+c*p i)
   (vert:0< V→ B.map (evalRingHom 0)≠0∧Seal g B d e P Q a k)
@@ -216,14 +216,14 @@ theorem fanZero71 [Infinite L] (v:Inputs g B d e P Q a k M)
   trim r _ (fun j hj=>by simp[kernel,zero j hj])
  rw[trim r _ sm,trim r _ sp,trim r _ sn]
  simp only[se]
- exact (v.restrict r).fanPos71 (fun i=>i.property) (fun i=>pm i) (sh.restrict r) (K:=2) (by decide) (fun i=>bd i) (trial.restrict r)
+ exact (v.restrict r).uCCu (fun i=>i.property) (fun i=>pm i) (sh.restrict r) (K:=2) (by decide) (fun i=>bd i) (trial.restrict r)
   (fun i=>ks i) (fun h=>⟨(vert h).1,(vert h).2.restrict r⟩) η z le
 end Inputs
 namespace Repair
 variable {I:Type} {h B:L[X][X]} {e:ℕ} {P Q:I→ L[X]} {a p k M:I→ℕ} {w V c u:ℕ}
 variable (r:Repair h B e P Q a p w V c u)
 include r
-theorem tariff60 [Fintype I] [Infinite L] (cap:∀i,3*a i+V+c*p i≤ M i) (pm:∀i,2*p i≤ M i) (sh:fan54 P Q p 5) (bd:∀i,p i=1→a i≤4) (pos:∀i,0<M i)
+theorem uDh1 [Fintype I] [Infinite L] (cap:∀i,3*a i+V+c*p i≤ M i) (pm:∀i,2*p i≤ M i) (sh:fan54 P Q p 5) (bd:∀i,p i=1→a i≤4) (pos:∀i,0<M i)
   (η z:ℝ) (le:(c:ℝ)≤6*η):
   6*z*∑i,((a i:ℝ)+V/3)+6*z*η*∑i,(p i:ℝ)-3*η^2*(5/6)+((c:ℝ)-6*η)*(5/6*(4+V/3))
   ≤ ((resultant h B 4 e).rootMultiplicity 0:ℝ)+4*u+(V:ℝ)/3*e+
@@ -236,7 +236,7 @@ theorem tariff60 [Fintype I] [Infinite L] (cap:∀i,3*a i+V+c*p i≤ M i) (pm:�
   intro i
   obtain ⟨A,ad,dv,se,hits⟩:=r.patched i
   exact ⟨A,ad,dv,se hv,fun lt=>False.elim ((not_lt.mpr r.hdeg.ge) lt),hits⟩
- have pay:=v.fanPos60 pos pm sh (K:=4) (by decide) bd r.trial (c:=c) (V:=V) (fun i=>rfl) fr η z le
+ have pay:=v.uCCt pos pm sh (K:=4) (by decide) bd r.trial (c:=c) (V:=V) (fun i=>rfl) fr η z le
  have ct:(resultant h (C (X^u)*B) 4 e).rootMultiplicity 0=
    (resultant h B 4 e).rootMultiplicity 0+4*u:=by
   rw[resultant_C_mul_right,←pow_mul,mul_comm (X^(u*4))]
@@ -247,21 +247,21 @@ theorem tariff60 [Fintype I] [Infinite L] (cap:∀i,3*a i+V+c*p i≤ M i) (pm:�
 end Repair
 variable {I:Type} {h H B:L[X][X]} {e d:ℕ} {P Q:I→ L[X]}
   {a p k M:I→ℕ} {w c u b g:ℕ} {z:ℝ} {x:L}
-theorem discount60 [Infinite L] [Fintype I] [Nonempty I] (r:Repair h B e P Q a p 4 (2*g) 0 0)
+theorem uBlv [Infinite L] [Fintype I] [Nonempty I] (r:Repair h B e P Q a p 4 (2*g) 0 0)
  (bd:∀i,p i=1→a i≤4) (lo:13≤e) (he:e≤15) (le:g≤1) (fan:fan54 P Q p 5):
- scope60 h B e P Q a p g≤6:=by
+ umF h B e P Q a p g≤6:=by
  have cap (i:I):3*a i+2*g+0*p i≤capW a p g 1 i:=by unfold capW capV;omega
  have pm (i:I):2*p i≤capW a p g 1 i:=by unfold capW capV;omega
- have v:=r.tariff60 cap pm fan bd (by intro i;unfold capW;omega)
-   (etaFlex60 e) (zFlex60 e/Fintype.card I) (by unfold etaFlex60;split_ifs<;>norm_num)
+ have v:=r.uDh1 cap pm fan bd (by intro i;unfold capW;omega)
+   (ue3 e) (ueJ e/Fintype.card I) (by unfold ue3;split_ifs<;>norm_num)
  rw[Finset.sum_add_distrib,Finset.sum_const,Finset.card_univ,nsmul_eq_mul] at v
  have n:(Fintype.card I:ℝ)≠0:=by positivity
- have k:=div_mul_cancel₀ (zFlex60 e) n
- unfold scope60
+ have k:=div_mul_cancel₀ (ueJ e) n
+ unfold umF
  rcases show g=0∨g=1 by omega with rfl|rfl
- ·interval_cases e<;>norm_num[zFlex60,etaFlex60,recovery60] at v ⊢<;>linarith only[v]
- rw[mul_add,show 6*(zFlex60 e/(Fintype.card I:ℝ))*((Fintype.card I:ℝ)*(((2*1:ℕ):ℝ)/3))=4*zFlex60 e by
+ ·interval_cases e<;>norm_num[ueJ,ue3,uhc] at v ⊢<;>linarith only[v]
+ rw[mul_add,show 6*(ueJ e/(Fintype.card I:ℝ))*((Fintype.card I:ℝ)*(((2*1:ℕ):ℝ)/3))=4*ueJ e by
    rw[←mul_assoc,mul_assoc 6,k];norm_num;ring] at v
- interval_cases e<;>norm_num[zFlex60,etaFlex60,recovery60] at v ⊢<;>linarith only[v]
-end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
+ interval_cases e<;>norm_num[ueJ,ue3,uhc] at v ⊢<;>linarith only[v]
+end ProximityPrize.SubmissionBinaryLower.ucH.Push
 end

@@ -1,22 +1,34 @@
 import ProximityPrize.SubmissionBinaryLower.BetaLocal9aStep63
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 section ProofsBetaMarkedRate70
-set_option linter.all false
-set_option Elab.async false
-namespace ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
-def marked70:Rate:=⟨9056000,4527000,4506000,445000,116800,0,354000⟩
-end ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
+namespace ProximityPrize.SubmissionBinaryLower.ufn.J60
+def unn:Rate:=⟨8990289,4494195,4447079,441041,121443,0,359824⟩
+def un9:Rate:=⟨8990289,4494195,4447079,441041,242886,0,359824⟩
+def upR:Rate:=⟨8990289,4494195,4447079,441041,0,0,359824⟩
+def paid74 (W n0 n1 v den E i m:ℤ):Prop:=
+ ∀ z:ℤ, i≤2*z → (i≤z ∨ 45000≤z) →
+ Rate.paid un9 4302421 W n0 n1 v den E z m
+theorem paid74.single {W n0 n1 v den E i m:ℤ}
+ (p:Rate.paid unn 4302421 W n0 n1 v den E i m):paid74 W n0 n1 v den E i m:=by
+ intro z h _
+ simp only[Rate.paid,unn,un9] at p ⊢
+ omega
+theorem paid74.pair {W n0 n1 v den E i m:ℤ}
+ (p:Rate.paid un9 4302421 W n0 n1 v den E i m)
+ (q:Rate.paid upR 4260727 W n0 n1 v den E i m):paid74 W n0 n1 v den E i m:=by
+ intro z _ hz
+ simp only[Rate.paid,upR,un9] at p q ⊢
+ rcases hz with h|h <;> omega
+end ProximityPrize.SubmissionBinaryLower.ufn.J60
 end ProofsBetaMarkedRate70
 
 section ProofsBeta9bCosts69
-set_option linter.all false
-set_option Elab.async false
-namespace ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
-open B6407NativePlace.Jet60
+namespace ProximityPrize.SubmissionBinaryLower.ufn.J60
+open ubQ.Jet60
 set_option maxRecDepth 6500
 set_option maxHeartbeats 3800000
-theorem shared9blong_fee68 {l k:ℕ} {a H ρ τ y t φ i m:ℤ}
+theorem u2z {l k:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site k l a H ρ τ y t φ i m) (j:1≤l∧l≤2)
  (dy:8*a+20*ρ-8*τ≥0) (h:0≤H) (lo:0≤y) (hi:y≤1)
  (pl:-1≤φ) (big:8≤τ) :
@@ -25,8 +37,8 @@ theorem shared9blong_fee68 {l k:ℕ} {a H ρ τ y t φ i m:ℤ}
  have tt:=s.intt
  have nt:0≤t:=by omega
  have law:=s.law64 (by omega) big
- have bp:0≤levelBudget64 a ρ τ y t:=by
-  unfold levelBudget64
+ have bp:0≤ufA a ρ τ y t:=by
+  unfold ufA
   clear * - ha dy tt big h lo hi
   omega
  by_cases neg:a+y+ρ-2*τ<0
@@ -41,14 +53,14 @@ theorem shared9blong_fee68 {l k:ℕ} {a H ρ τ y t φ i m:ℤ}
  clear * - pl neg nt
  omega
 
-theorem shared9bfirstFee69 {k l:ℕ} {a H ρ τ y t φ i m:ℤ}
+theorem uAW1 {k l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site k l a H ρ τ y t φ i m) (lev:l=1)
  (lo:-12≤8*a+20*ρ-8*τ) (mh:-1≤H) (yl:0≤y) (yh:y≤1) (pl:-1≤φ)
  (high:8≤τ) : 2*τ-a-y-ρ-t-1≤φ:=by
  have ha:=s.ha
  have tt:=s.intt
- have bp:0≤levelBudget64 a ρ τ y t:=by
-  unfold levelBudget64
+ have bp:0≤ufA a ρ τ y t:=by
+  unfold ufA
   clear * - ha lo high tt mh yl yh
   omega
  by_cases hn:a+y+ρ-2*τ<0
@@ -58,25 +70,23 @@ theorem shared9bfirstFee69 {k l:ℕ} {a H ρ τ y t φ i m:ℤ}
  clear * - pl tt mh ha yl hn
  omega
 
-end ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
+end ProximityPrize.SubmissionBinaryLower.ufn.J60
 end ProofsBeta9bCosts69
 
 section ProofsBetaUniformCore69
-set_option linter.all false
-set_option Elab.async false
 section UnitBetaHigh65
-namespace ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
-open B6407NativePlace.Jet60
+namespace ProximityPrize.SubmissionBinaryLower.ufn.J60
+open ubQ.Jet60
 set_option maxRecDepth 7000
 set_option maxHeartbeats 6000000
 
 def Pole72 (a H ρ τ:ℤ):Prop:=
  Pole65 a ρ τ ∧ (12*(-ρ)≤4*a+9 ∨ 20*(-ρ)+3*H≤7*a+16*τ+10)
-def CheckCut72 (p:Mix) (r:Rate) (h:ℤ) (l:ℕ):Prop:=
+def u9R (p:Mix) (r:Rate) (h:ℤ) (l:ℕ):Prop:=
  ∀ {k:ℕ} {a H ρ τ y t φ i m:ℤ},Site k l a H ρ τ y t φ i m → h∣τ →
  Pole72 a H ρ τ →
  r.den*(a%2)+r.pen k a≤
- p.eval (8*a+20*ρ-8*τ) H a y τ (excess65 h τ) φ+r.node k+(r.i*i+r.m*m)
+ p.eval (8*a+20*ρ-8*τ) H a y τ (ucQ h τ) φ+r.node k+(r.i*i+r.m*m)
 
 /- Keep the middle order in the second alternative of the pole lemma.
    On the fourth branch the jet cap then converts that order into a
@@ -98,16 +108,16 @@ theorem clip72 {k l:ℕ} {a H ρ τ y t φ i m D:ℤ}
  · exact Or.inr (Or.inr (Or.inr (Or.inl ⟨h.1,by omega⟩)))
  · exact Or.inr (Or.inr (Or.inr (Or.inr h)))
 
-def steep69:Rate:=⟨7322287,3640205,3965149,771437,155528,39380,942184⟩
-theorem ample65 {a H τ y D:ℤ}
+def uka:Rate:=⟨7322290,3640208,3965147,771437,155522,39378,942187⟩
+theorem uARj {a H τ y D:ℤ}
  (big:64≤τ) (y1:y≤1) (lo:4≤D) (pol:a≤D∨4*a≤D+4*H+16) (mh:-1≤H)
  (cc:a≤D ∨ 4*a≤D+12*y ∨ 4*a≤2*H+D+14*y+4 ∨
    (14*a≤10*H+3*D+40*y+20-16*τ ∧ 4*a≤3*D+24*τ+45) ∨ (492≤D∧2*a≤5*D+100)):
- 771437*(a%2)+39380≤512100*D+145600*H-242400*a+7200*τ:=by
+ 771437*(a%2)+39378≤512126*D+150392*H-247400*a+2203*τ:=by
  omega
-theorem uniform65_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
+theorem uDzN {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  (s:Site 0 l a H ρ τ y t φ i m) (dv:64∣τ) (jl:l=4) (pole:Pole72 a H ρ τ):
- 771437*(a%2)≤512100*(8*a+20*ρ-8*τ)+145600*H-242400*a+7200*τ+7322287+155528*i+942184*m:=by
+ 771437*(a%2)≤512126*(8*a+20*ρ-8*τ)+150392*H-247400*a+2203*τ+7322290+155522*i+942187*m:=by
  have ha:=s.ha;have ht:=s.ht;have tt:=s.intt;have hn:=s.nn;have mn:=s.mn
  have mh:=s.low (by decide)
  have f:=s.fl (by omega)
@@ -131,10 +141,10 @@ theorem uniform65_0 {l:ℕ} {a H ρ τ y t φ i m:ℤ}
  have pol':a≤8*a+20*ρ-8*τ∨4*a≤8*a+20*ρ-8*τ+4*H+16:=by clear * - pol hy;omega
  have cc:=clip72 s (by omega) (by omega) rfl (by omega) (by omega) pol' pole (by omega)
  by_cases good:4≤8*a+20*ρ-8*τ
- · have h:=ample65 big (by omega) good pol' (by omega) cc
+ · have h:=uARj big (by omega) good pol' (by omega) cc
    clear * - h hn mn;omega
  clear * - big mh d cc hy pol' ha hn mn good
  omega
-end ProximityPrize.SubmissionBinaryLower.BetaDirect6430.J60
+end ProximityPrize.SubmissionBinaryLower.ufn.J60
 end UnitBetaHigh65
 end ProofsBetaUniformCore69

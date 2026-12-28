@@ -1,11 +1,11 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaFirstPayerNative6407
 import ProximityPrize.SubmissionBinaryLower.NativeAlphaFirstThree6407
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 section
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
+namespace ProximityPrize.SubmissionBinaryLower.ubQ
 section
-open Polynomial B6401Params B6407Table4Common B6407TerminalResultant
+open Polynomial ubl ubY ucB
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 set_option maxHeartbeats 3100000
@@ -19,7 +19,7 @@ local notation "ext" => (extend jK)
 local notation (priority := high) "X" => Polynomial.X
 private theorem nz (p:K[X]) (pn:p≠0):planeMap p≠0 :=
  fun z => pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
-theorem NativeAlphaData.shifted_odd_plane_equations {D:KerD45Data} {s:KerD45Syzygy D}
+theorem NativeAlphaData.shifted_odd_plane_equations {D:ubN} {s:ubh D}
   {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T) (qn:q≠0) (y:K) :
   let a:=planeMap (D.gj 2)
   let b:=planeMap (D.gj 1)
@@ -49,9 +49,9 @@ theorem NativeAlphaData.shifted_odd_plane_equations {D:KerD45Data} {s:KerD45Syzy
   rw[←add_div,eq_div_iff Qn] at f
   linear_combination f+(p₀)*CharTwo.two_eq_zero (R:=E)
  have line':Q*(v+yy)+py=planeMap Ndom*a*(g*R)^2:=by
-  rw[pye,(translated_sums Q p₀ 0 v yy).1]
+  rw[pye,(uuy Q p₀ 0 v yy).1]
   exact line
- obtain ⟨e₁,e₂⟩:=A.plane_equations qn
+ obtain ⟨e₁,e₂⟩:=A.uAHD qn
  change rationalOdd (b*v)=rationalOdd (b*(p₀/Q))+g*planeMap Ndom*R/planeMap A.G*A.P at e₁
  change rationalOdd (a*v)=rationalOdd (a*(p₀/Q))+g*a*R/(A.layer.next*planeMap A.G)*A.Q at e₂
  refine ⟨line',?_,?_⟩
@@ -61,7 +61,7 @@ theorem NativeAlphaData.shifted_odd_plane_equations {D:KerD45Data} {s:KerD45Syzy
  ·change rationalOdd (a*(v+yy))=rationalOdd (a*(py/Q))+_
   rw[vo,mul_add,mul_add,odd_add,odd_add,e₂]
   ring
-theorem alpha_high_contact_extension {D:KerD45Data} (s:KerD45Syzygy D)
+theorem uADj {D:ubN} (s:ubh D)
   (i:I) (hi:2≤ D.k i) (cap:D.k i≤3)
   (primitive:D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0)
@@ -93,29 +93,29 @@ theorem alpha_high_contact_extension {D:KerD45Data} (s:KerD45Syzygy D)
   by_cases three:D.k i=3
   ·simpa only [c,three,ite_true,mul_one,show (1:ℤ)+2=3 by decide,show (2:ℤ)+2=4 by decide,
     show (3:ℤ)+4=7 by decide,show (1:ℤ)+4=5 by decide,show (5:ℤ)+4=9 by decide] using
-    native_three_shifted_wronskian_credit s i three primitive bn p q r qn p2 q2 r2
+    uCax s i three primitive bn p q r qn p2 q2 r2
   have P1:P=0∨1≤ ord x₀ P:=by
-   have d:=(native_high_shifted_wronskian_orders i hi p q r p2 q2 r2).1
+   have d:=(uAGg i hi p q r p2 q2 r2).1
    exact d.imp (by intro z; change planeMap (p+q*y)=0; rw[z,map_zero])
     (by intro z; change (1:ℤ)≤ ord x₀ (planeMap (p+q*y)); rw[ord_algebraMap]; exact_mod_cast z)
   have R2:R=0∨2≤ ord x₀ R:=by
-   have d:=native_high_shifted_r_order_two i hi bn p q r p2 q2 r2
+   have d:=uA9k i hi bn p q r p2 q2 r2
    exact d.imp (by intro z; change planeMap (r+q*y^2)=0; rw[z,map_zero])
     (by intro z; change (2:ℤ)≤ ord x₀ (planeMap (r+q*y^2)); rw[ord_algebraMap]; exact_mod_cast z)
   have Q0:0≤ ord x₀ Q:=by change 0≤ ord x₀ (planeMap q); rw[ord_algebraMap]; positivity
   have rest (n:V≠0) :
     (P=0∨3≤2*ord x₀ P+ord x₀ V)∧1≤2*ord x₀ Q+ord x₀ V ∧
      (R=0∨5≤2*ord x₀ R+ord x₀ V) :=
-   native_high_shifted_three_wronskians s i hi cap bn p q r qn p2 q2 r2 n
+   uA9l s i hi cap bn p q r qn p2 q2 r2 n
   simpa only [c,three,ite_false,mul_zero,add_zero] using And.intro P1 (And.intro Q0 (And.intro R2 rest))
  obtain ⟨P0,Q0,R0,mx⟩:=shift
  have P0':ext P=0∨1+2*c≤ ord x (ext P):=by
   rw[ix]
-  exact extended_order_at_least _ _ _ P0
+  exact uqD _ _ _ P0
  have Q0':2*c≤ ord x (ext Q):=by rw[bOrd Q (nz _ qn)]; exact Q0
  have R0':ext R=0∨2+2*c≤ ord x (ext R):=by
   rw[ix]
-  exact extended_order_at_least _ _ _ R0
+  exact uqD _ _ _ R0
  refine ⟨P0',Q0',R0',?_⟩
  intro vn _
  change ext V≠0 at vn
@@ -133,15 +133,15 @@ theorem alpha_high_contact_extension {D:KerD45Data} (s:KerD45Syzygy D)
  ·by_cases rn:R=0
   ·exact Or.inl (by rw[rn,map_zero])
   exact Or.inr (by rw[bOrd R rn,bOrd V vn₀]; exact mr.resolve_left rn)
-noncomputable def alphaThreeSites (D:KerD45Data):Finset L :=
+noncomputable def uil (D:ubN):Finset L :=
  ((Finset.univ:Finset I).filter fun i => D.k i=3).map
   ⟨fun i => jK (BinaryIRSProfile.domain i),fun _ _ h => BinaryIRSProfile.domain.injective ((jK).injective h)⟩
-noncomputable def alphaThreeCredit (D:KerD45Data) (x:L):ℤ :=
- if x∈alphaThreeSites D then 1 else 0
-theorem alphaThreeCredit_at (D:KerD45Data) (i:I) (x:L) (ix:x=jK (BinaryIRSProfile.domain i)) :
-  alphaThreeCredit D x=(if D.k i=3 then 1 else 0):=by
- unfold alphaThreeCredit
- have h:x∈alphaThreeSites D↔D.k i=3:=by
+noncomputable def udQ (D:ubN) (x:L):ℤ :=
+ if x∈uil D then 1 else 0
+theorem upg (D:ubN) (i:I) (x:L) (ix:x=jK (BinaryIRSProfile.domain i)) :
+  udQ D x=(if D.k i=3 then 1 else 0):=by
+ unfold udQ
+ have h:x∈uil D↔D.k i=3:=by
   constructor
   ·intro h
    obtain ⟨k,hk,e⟩:=Finset.mem_map.mp h
@@ -150,19 +150,19 @@ theorem alphaThreeCredit_at (D:KerD45Data) (i:I) (x:L) (ix:x=jK (BinaryIRSProfil
    exact ki ▸ (Finset.mem_filter.mp hk).2
   ·intro h
    exact Finset.mem_map.mpr ⟨i,Finset.mem_filter.mpr ⟨Finset.mem_univ _,h⟩,ix.symm⟩
- by_cases z:x∈alphaThreeSites D
+ by_cases z:x∈uil D
  ·rw[if_pos z,if_pos (h.mp z)]
  ·rw[if_neg z,if_neg (fun e => z (h.mpr e))]
-theorem alphaThreeCredit_exterior (D:KerD45Data) (x:L)
-  (away:¬∃ i:I,x=jK (BinaryIRSProfile.domain i)):alphaThreeCredit D x=0:=by
- unfold alphaThreeCredit
+theorem u6F (D:ubN) (x:L)
+  (away:¬∃ i:I,x=jK (BinaryIRSProfile.domain i)):udQ D x=0:=by
+ unfold udQ
  apply if_neg
  intro h
  obtain ⟨i,_,e⟩:=Finset.mem_map.mp h
  exact away ⟨i,e.symm⟩
-theorem alphaThreeSites_card (D:KerD45Data) (cap:∀ i,D.k i≤3) :
-  (alphaThreeSites D).card=D.n3:=by
- unfold alphaThreeSites KerD45Data.n3
+theorem uBTV (D:ubN) (cap:∀ i,D.k i≤3) :
+  (uil D).card=D.n3:=by
+ unfold uil ubN.n3
  rw[Finset.card_map]
  apply congrArg Finset.card
  ext i
@@ -176,19 +176,19 @@ set_option maxHeartbeats 3200000
 set_option maxRecDepth 6650
 variable {F:Type*} [Field F] [CharP F 2] [PerfectRing F 2]
 local notation "E" => FractionRing F[X]
-private theorem off_square_contact (x:F) {p V:E}
+private theorem uAjC (x:F) {p V:E}
   (p0:0≤ ord x p) (pV:0≤ ord x (p^2*V)) :
   p=0∨(max 0 (-ord x V)+1)/2≤ ord x p:=by
  by_cases z:p=0
  ·exact Or.inl z
  by_cases v:ord x V<0
- ·have vn:V≠0:=fun z => by rw[z,general_ord_zero] at v; omega
+ ·have vn:V≠0:=fun z => by rw[z,uli] at v; omega
   rw[ord_mul x (pow_ne_zero _ z) vn,ord_pow x z] at pV
   rw[max_eq_right (by omega)]
   exact Or.inr (by omega)
  ·rw[max_eq_left (by omega)]
   exact Or.inr (by omega)
-private theorem determinant_even_budget (x:F) {p q r M k:E}
+private theorem uAc6 (x:F) {p q r M k:E}
   (qn:q≠0) (Mn:M≠0) (kn:k≠0)
   (det:M^2*k=p^2+q*r) (s:ℤ)
   (pB:p=0∨s≤2*ord x p) (rB:r=0∨s≤ ord x q+ord x r) :
@@ -203,10 +203,10 @@ private theorem determinant_even_budget (x:F) {p q r M k:E}
   ·exact Or.inl (by rw[z,mul_zero])
   rw[ord_mul x qn z]
   exact Or.inr (rB.resolve_left z)
- have m:=general_ord_add_lower x (det ▸ mul_ne_zero (pow_ne_zero _ Mn) kn) pb qb
+ have m:=uhn x (det ▸ mul_ne_zero (pow_ne_zero _ Mn) kn) pb qb
  rw[min_self,←det,ord_mul x (pow_ne_zero _ Mn) kn,ord_pow x Mn] at m
  omega
-theorem alpha_plane_off_high_full (x:F) {p q r V M k U:E}
+theorem uAZb (x:F) {p q r V M k U:E}
   (qn:q≠0) (Mn:M≠0) (kn:k≠0) (Un:U≠0)
   (det:M^2*k=p^2+q*r) (quot:M^2*U=r+q*V^2)
   (e:ℤ) (me:ord x M=e)
@@ -217,13 +217,13 @@ theorem alpha_plane_off_high_full (x:F) {p q r V M k U:E}
    -m≤ ord x V∧(p=0∨(m+1)/2≤ ord x p) ∧
    (0 < m → V≠0∧ord x V= -m):=by
  let m:=max 0 (-ord x V)
- have pC:p=0∨(m+1)/2≤ ord x p:=off_square_contact x p0 pV
- have qC:(m+1)/2≤ ord x q:=(off_square_contact x q0 qV).resolve_left qn
- have rC:r=0∨(m+1)/2≤ ord x r:=off_square_contact x r0 rV
- have kC:=determinant_even_budget x qn Mn kn det (2*((m+1)/2))
+ have pC:p=0∨(m+1)/2≤ ord x p:=uAjC x p0 pV
+ have qC:(m+1)/2≤ ord x q:=(uAjC x q0 qV).resolve_left qn
+ have rC:r=0∨(m+1)/2≤ ord x r:=uAjC x r0 rV
+ have kC:=uAc6 x qn Mn kn det (2*((m+1)/2))
   (pC.imp_right (by omega)) (rC.imp_right (by omega))
  rw[me] at kC
- have uC:=general_quotient_order x qn Mn Un quot (le_max_right _ _) (Or.inr r0)
+ have uC:=uATm x qn Mn Un quot (le_max_right _ _) (Or.inr r0)
  rw[me] at uC
  change min 0 (ord x q-2*m)-2*e≤ ord x U at uC
  have m0:0≤ m:=le_max_left _ _
@@ -231,7 +231,7 @@ theorem alpha_plane_off_high_full (x:F) {p q r V M k U:E}
   have h:=le_max_right (0:ℤ) (-ord x V)
   omega
  refine ⟨m,m0,by omega,kC,?_,vLower,pC,?_⟩
- ·rcases le_total 0 (ord x q-2*m) with z|z
+ ·obtain z|z:=le_total 0 (ord x q-2*m)
   ·rw[min_eq_left z] at uC
    rw[max_eq_left (by omega)]
    omega
@@ -246,9 +246,9 @@ theorem alpha_plane_off_high_full (x:F) {p q r V M k U:E}
     rw[max_eq_left (by omega)] at mp
     omega
    rw[max_eq_right (by omega),neg_neg]
-  have vn:V≠0:=fun z => by rw[z,general_ord_zero] at vo; omega
+  have vn:V≠0:=fun z => by rw[z,uli] at vo; omega
   exact ⟨vn,vo⟩
-theorem alpha_plane_off_high (x:F) {p q r V M k U:E}
+theorem uBTi (x:F) {p q r V M k U:E}
   (qn:q≠0) (Mn:M≠0) (kn:k≠0) (Un:U≠0)
   (det:M^2*k=p^2+q*r) (quot:M^2*U=r+q*V^2)
   (e:ℤ) (me:ord x M=e)
@@ -258,12 +258,12 @@ theorem alpha_plane_off_high (x:F) {p q r V M k U:E}
    -ord x U≤ max 0 (2*m-ord x q)+2*e ∧
    (ord x q< m → V≠0∧ord x V= -m∧(p=0∨(m+1)/2≤ ord x p)):=by
  obtain ⟨m,m0,mt,kC,uC,_,pC,vC⟩ :=
-  alpha_plane_off_high_full x qn Mn kn Un det quot e me p0 q0 r0 pV qV rV
+  uAZb x qn Mn kn Un det quot e me p0 q0 r0 pV qV rV
  refine ⟨m,m0,by omega,kC,uC,?_⟩
  intro deep
  obtain ⟨vn,vo⟩:=vC (lt_of_le_of_lt q0 deep)
  exact ⟨vn,vo,pC⟩
-theorem alpha_plane_high_full (x:F) {p q r V M k U:E}
+theorem uADn (x:F) {p q r V M k U:E}
   (qn:q≠0) (Mn:M≠0) (kn:k≠0) (Un:U≠0)
   (det:M^2*k=p^2+q*r) (quot:M^2*U=r+q*V^2) (me:ord x M=1)
   (c:ℤ) (c0:0≤ c)
@@ -278,8 +278,8 @@ theorem alpha_plane_high_full (x:F) {p q r V M k U:E}
  have θ0:0≤ ord x q:=by omega
  have r₂:r=0∨2≤ ord x r:=r0.imp_right (by omega)
  by_cases fit:V=0∨1≤ ord x V
- ·have uC:=general_quotient_at_high_fit x qn Mn Un me θ0 r₂ fit quot
-  have kC:=determinant_even_budget x qn Mn kn det (2+4*c) (p0.imp_right (by omega))
+ ·have uC:=uAwJ x qn Mn Un me θ0 r₂ fit quot
+  have kC:=uAc6 x qn Mn kn det (2+4*c) (p0.imp_right (by omega))
    (r0.imp_right (by omega))
   rw[me] at kC
   exact ⟨0,by omega,by omega,by omega,by
@@ -295,15 +295,15 @@ theorem alpha_plane_high_full (x:F) {p q r V M k U:E}
  have qc:(m+1)/2+2*c≤ ord x q:=by omega
  have pC:p=0∨(m+1)/2+1+2*c≤ ord x p:=pb.imp_right (by omega)
  have rC:r=0∨(m+1)/2+2+2*c≤ ord x r:=rb.imp_right (by omega)
- have kC:=determinant_even_budget x qn Mn kn det (2*((m+1)/2)+2+4*c)
+ have kC:=uAc6 x qn Mn kn det (2*((m+1)/2)+2+4*c)
   (pC.imp_right (by omega)) (rC.imp_right (by omega))
  rw[me] at kC
- have uC:=general_quotient_at_high_mismatch x qn vn Mn Un me r₂ quot
+ have uC:=uAwK x qn vn Mn Un me r₂ quot
  rw[vo] at uC
  have u:min 0 (ord x q-2*m)≤ ord x U:=by
   simpa only [show ord x q+2*(1-m)-2=ord x q-2*m by ring] using uC
  refine ⟨m,m0,by omega,by omega,?_,Or.inr vo.ge,pC.imp_right (by omega),fun _ => ⟨vn,vo⟩⟩
- rcases le_total 0 (ord x q-2*m) with z|z
+ obtain z|z:=le_total 0 (ord x q-2*m)
  ·rw[min_eq_left z] at u
   rw[max_eq_left (by omega)]
   omega

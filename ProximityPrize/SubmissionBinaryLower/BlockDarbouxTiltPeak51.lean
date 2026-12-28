@@ -14,12 +14,12 @@ import Mathlib.Tactic.Positivity
 import ProximityPrize.SubmissionBinaryLower.B6401ContactKerD
 import Mathlib.Algebra.Polynomial.HasseDeriv
 import ProximityPrize.SubmissionBinaryLower.JetComplete
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 section UnitBlockDarbouxEven51
 section
 noncomputable section
-namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push
+namespace ProximityPrize.SubmissionBinaryLower.ucH.Push
 open Polynomial
 open scoped Classical BigOperators
 def form {R:Type} [CommRing R] (p:R[X]) (n:ℕ) (u v:R):R:=
@@ -28,9 +28,9 @@ theorem form_map {R S:Type} [CommRing R] [CommRing S] (f:R→+*S)
   (p:R[X]) (n:ℕ) (u v:R):
   f (form p n u v)=form (p.map f) n (f u) (f v):=by
  simp only[form,map_sum,map_mul,map_pow,coeff_map]
-end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
+end ProximityPrize.SubmissionBinaryLower.ucH.Push
 end
-namespace ProximityPrize.SubmissionBinaryLower.Darboux51
+namespace ProximityPrize.SubmissionBinaryLower.ucH
 open Polynomial
 open scoped Classical
 set_option maxHeartbeats 3200000
@@ -46,12 +46,12 @@ namespace System
 variable {N a b c δ p q r s:K[X]}
 end System
 end
-end ProximityPrize.SubmissionBinaryLower.Darboux51
+end ProximityPrize.SubmissionBinaryLower.ucH
 section
 open Finset
 set_option maxHeartbeats 1300000
 noncomputable section
-namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push
+namespace ProximityPrize.SubmissionBinaryLower.ucH.Push
 open scoped Classical BigOperators
 variable {I:Type} [Fintype I]
 def potential (D:I→ I→ℝ) (v:I→ℝ) (i:I):= ∑ j,D i j*v j
@@ -210,13 +210,13 @@ theorem root (a:Γ):
   exact (not_lt.mpr (p.tree u (y i) a)) (lt_min du ra)
  exact ⟨v,vn,fun i=>le_antisymm (ub _) (vl _),ub,mass⟩
 end Paths
-end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
+end ProximityPrize.SubmissionBinaryLower.ucH.Push
 end
 end
 section
 set_option maxHeartbeats 1300000
 noncomputable section
-namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push.Paths
+namespace ProximityPrize.SubmissionBinaryLower.ucH.Push.Paths
 open scoped Classical BigOperators
 variable {I A F Γ:Type} [Fintype I] [Fintype A] [Fintype F]
 variable (p:Paths Γ) (y:I→Γ)
@@ -365,8 +365,8 @@ theorem project (q a:I→ℝ) (α:A→Γ) (u:ℝ) (price:A→ℝ) (un:0≤ u)
   apply add_le_add wt
   rw[Finset.sum_comm]
   exact Finset.sum_le_sum fun j _=>zt j
-end ProximityPrize.SubmissionBinaryLower.Darboux51.Push.Paths
-namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push
+end ProximityPrize.SubmissionBinaryLower.ucH.Push.Paths
+namespace ProximityPrize.SubmissionBinaryLower.ucH.Push
 open scoped Classical BigOperators
 variable {I A F Γ:Type} [Fintype I] [Fintype A] [Fintype F]
 def Cover (D:I→ I→ℝ) (k:I→ℝ) (b:ℝ):Prop:=
@@ -410,8 +410,8 @@ theorem Paths.price (p:Paths Γ) (y:I→Γ) {k a:I→ℝ} {b res:ℝ}
   2*s*(∑i,(4*a i+k i))≤8*res+b+s^2*(∑i,∑j,p.d (y i) (y j)):=by
  obtain ⟨v,_,ve,le⟩:=p.project y _ a α u cost un ae hf vert
  exact bill (fun i j=>p.sym _ _) v ve (le.trans rc) cov s
-end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
-namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push.Paths
+end ProximityPrize.SubmissionBinaryLower.ucH.Push
+namespace ProximityPrize.SubmissionBinaryLower.ucH.Push.Paths
 open scoped Classical BigOperators
 variable {I A F Γ:Type} [Fintype I] [Fintype A] [Fintype F]
 variable (p:Paths Γ) (y:I→Γ)
@@ -441,7 +441,7 @@ theorem absorbPlus {q:I→ℝ} {a:Γ} {price:ℝ} (h:p.hit y q a price F):
    intro l _
    simpa only [run,p.sym (β l)] using ub (β l)
   _≤_:=hr
-theorem absorbZeroPlus {q:I→ℝ} {β:F→Γ} (h:p.basal y q β):
+theorem uARc {q:I→ℝ} {β:F→Γ} (h:p.basal y q β):
   ∃v:I→ℝ,(∀i,0≤ v i)∧(∀i,p.run y v (y i)=1) ∧
     (∀s,p.run y v s≤1) ∧ ∑i,q i*v i≤(Fintype.card F:ℝ):=by
  obtain ⟨v,vn,ve,ub⟩:=p.vertical y
@@ -462,7 +462,7 @@ theorem projectPlus (q a:I→ℝ) (α:A→Γ) (u:ℝ) (price:A→ℝ) (un:0≤ u
   rcases un.eq_or_lt with ue|up
   ·exact ⟨fun _=>0,by simp,by simp[run,←ue],by simp[run,←ue],by simp[←ue]⟩
   obtain ⟨β,hb⟩:=vert up
-  obtain ⟨z,zn,ze,zu,zt⟩:=p.absorbZeroPlus y hb
+  obtain ⟨z,zn,ze,zu,zt⟩:=p.uARc y hb
   refine ⟨fun i=>z i*u,fun i=>mul_nonneg (zn i) un,?_,?_,?_⟩
   ·intro i
    simpa only [run,←mul_assoc,←Finset.sum_mul,one_mul] using
@@ -493,10 +493,10 @@ theorem projectPlus (q a:I→ℝ) (α:A→Γ) (u:ℝ) (price:A→ℝ) (un:0≤ u
   apply add_le_add wt
   rw[Finset.sum_comm]
   exact Finset.sum_le_sum fun j _=>zt j
-end ProximityPrize.SubmissionBinaryLower.Darboux51.Push.Paths
+end ProximityPrize.SubmissionBinaryLower.ucH.Push.Paths
 end
 end
-namespace ProximityPrize.SubmissionBinaryLower.Darboux51
+namespace ProximityPrize.SubmissionBinaryLower.ucH
 open Polynomial
 open scoped Classical
 set_option maxHeartbeats 3200000
@@ -504,7 +504,7 @@ set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
 section
-open B6401ContactKerD
+open ubi
 private theorem dy2 (P:BiPoly K):P.derivative.derivative=0:=by
  apply AddMonoidAlgebra.ext
  apply Finsupp.ext
@@ -546,14 +546,14 @@ private theorem dxzero:dXBi (0:BiPoly K)=0:=by
  rw[coeff_dXBi,coeff_zero,derivative_zero]
 def quartic (a b c:K[X]):BiPoly K:=C a*X^4+C b*X^2+C c
 def line (δ R:K[X]):BiPoly K:=C δ*X+C R
-theorem quartic_derivative (a b c:K[X]):
+theorem uAkn (a b c:K[X]):
   (quartic a b c).derivative=0:=by
  have t (P:BiPoly K):derivative (P^2)=0:=by
   rw[derivative_sq,CharTwo.two_eq_zero (R:=K[X]),map_zero,zero_mul,zero_mul]
  rw[quartic,show (X^4:BiPoly K)=(X^2)^2 by ring,map_add,map_add,
    derivative_C_mul,derivative_C_mul,t,t,derivative_C,mul_zero,mul_zero,zero_add,zero_add]
 omit [CharP K 2] in
-theorem line_derivative (δ R:K[X]):
+theorem uA3C (δ R:K[X]):
   (line δ R).derivative=C δ:=by
  rw[line,map_add,derivative_C_mul,derivative_X,derivative_C,mul_one,add_zero]
 omit [CharP K 2] in
@@ -568,10 +568,10 @@ theorem quartic_dx (a b c:K[X]):
  simp only[quartic,dXBi_add,dXBi_mul,dxC,powdx,mul_zero,add_zero]
 end
 end
-end ProximityPrize.SubmissionBinaryLower.Darboux51
-namespace ProximityPrize.SubmissionBinaryLower.Darboux51
+end ProximityPrize.SubmissionBinaryLower.ucH
+namespace ProximityPrize.SubmissionBinaryLower.ucH
 section
-open Polynomial B6401ContactKerD
+open Polynomial ubi
 open scoped Classical
 set_option maxHeartbeats 3200000
 set_option maxRecDepth 6300
@@ -627,10 +627,10 @@ theorem dxzero:dXBi (0:BiPoly K)=0:=by
  intro k
  rw[coeff_dXBi,coeff_zero,derivative_zero]
 omit [CharP K 2] in
-lemma coeff_Hxx51 (g:BiPoly K) (j:ℕ):
+lemma upm (g:BiPoly K) (j:ℕ):
   (Hxx51 g).coeff j=hasseDeriv 2 (g.coeff j):=by
  unfold Hxx51
- rw[coeff_finset_sum]
+ rw[um8]
  by_cases hj:j∈g.support
  ·rw[Finset.sum_eq_single j]
   ·simp
@@ -653,12 +653,12 @@ omit [CharP K 2] in
 theorem xxmul (P Q:BiPoly K):
   Hxx51 (P*Q)=Hxx51 P*Q+dXBi P*dXBi Q+P*Hxx51 Q:=by
  apply Polynomial.ext;intro j
- simp only[coeff_Hxx51,coeff_add,coeff_mul,coeff_dXBi,map_sum,hmul,Finset.sum_add_distrib]
+ simp only[upm,coeff_add,coeff_mul,coeff_dXBi,map_sum,hmul,Finset.sum_add_distrib]
 omit [CharP K 2] in
 theorem xxadd (P Q:BiPoly K):
   Hxx51 (P+Q)=Hxx51 P+Hxx51 Q:=by
  apply Polynomial.ext;intro j
- rw[coeff_Hxx51,coeff_add,map_add,coeff_add,coeff_Hxx51,coeff_Hxx51]
+ rw[upm,coeff_add,map_add,coeff_add,upm,upm]
 omit [CharP K 2] in
 theorem hcomm {R:Type} [CommRing R] (P:R[X]):
   (hasseDeriv 2 P).derivative=hasseDeriv 2 P.derivative:=by
@@ -668,11 +668,11 @@ theorem hcomm {R:Type} [CommRing R] (P:R[X]):
 omit [CharP K 2] in
 theorem xx_dx (P:BiPoly K):dXBi (Hxx51 P)=Hxx51 (dXBi P):=by
  apply Polynomial.ext;intro j
- rw[coeff_dXBi,coeff_Hxx51,coeff_Hxx51,coeff_dXBi,hcomm]
+ rw[coeff_dXBi,upm,upm,coeff_dXBi,hcomm]
 omit [CharP K 2] in
 theorem xx_dy (P:BiPoly K):(Hxx51 P).derivative=Hxx51 P.derivative:=by
  apply Polynomial.ext;intro j
- rw[coeff_derivative,coeff_Hxx51,coeff_Hxx51,coeff_derivative,←Nat.cast_succ,mul_comm _ (↑j.succ:K[X]),mul_comm (P.coeff _) (↑j.succ:K[X]),←nsmul_eq_mul,←nsmul_eq_mul,map_nsmul]
+ rw[coeff_derivative,upm,upm,coeff_derivative,←Nat.cast_succ,mul_comm _ (↑j.succ:K[X]),mul_comm (P.coeff _) (↑j.succ:K[X]),←nsmul_eq_mul,←nsmul_eq_mul,map_nsmul]
 omit [CharP K 2] in
 theorem yy_dx (P:BiPoly K):dXBi (hasseDeriv 2 P)=hasseDeriv 2 (dXBi P):=by
  apply Polynomial.ext;intro j
@@ -681,11 +681,11 @@ theorem yy_dx (P:BiPoly K):dXBi (hasseDeriv 2 P)=hasseDeriv 2 (dXBi P):=by
 omit [CharP K 2] in
 theorem xx_yy (P:BiPoly K):Hxx51 (hasseDeriv 2 P)=hasseDeriv 2 (Hxx51 P):=by
  apply Polynomial.ext;intro j
- rw[coeff_Hxx51,hasseDeriv_coeff,hasseDeriv_coeff,coeff_Hxx51,←nsmul_eq_mul,←nsmul_eq_mul,map_nsmul]
+ rw[upm,hasseDeriv_coeff,hasseDeriv_coeff,upm,←nsmul_eq_mul,←nsmul_eq_mul,map_nsmul]
 omit [CharP K 2] in
 theorem xx_zero:Hxx51 (0:BiPoly K)=0:=by
  apply Polynomial.ext;intro j
- rw[coeff_Hxx51,coeff_zero,map_zero]
+ rw[upm,coeff_zero,map_zero]
 theorem yy2 {R:Type} [CommRing R] [CharP R 2] (P:R[X]):
   hasseDeriv 2 (hasseDeriv 2 P)=0:=by
  change ((hasseDeriv 2).comp (hasseDeriv 2)) P=0
@@ -693,7 +693,7 @@ theorem yy2 {R:Type} [CommRing R] [CharP R 2] (P:R[X]):
   show Nat.choose (2+2) 2 % 2=0 by decide,Nat.cast_zero,zero_mul]
 theorem xx2 (P:BiPoly K):Hxx51 (Hxx51 P)=0:=by
  apply Polynomial.ext;intro j
- rw[coeff_Hxx51,coeff_Hxx51,coeff_zero,yy2]
+ rw[upm,upm,coeff_zero,yy2]
 theorem sqdx (A:BiPoly K):dXBi (A^2)=0:=by
  rw[pow_two,dXBi_mul,mul_comm _ A]
  exact CharTwo.add_self_eq_zero _
@@ -777,7 +777,7 @@ variable {h f B g:BiPoly K}
 variable (u:Jet51 h f B g)
 include u
 omit u in
-theorem square_of_flat (root: ∀ a:K[X],a.derivative=0 → ∃ z,a=z^2)
+theorem uux (root: ∀ a:K[X],a.derivative=0 → ∃ z,a=z^2)
   (A:BiPoly K) (ay:A.derivative=0) (ax:dXBi A=0): ∃ U,A=U^2:=by
  have term: ∀ n:ℕ,∃ U:BiPoly K,monomial n (A.coeff n)=U^2:=by
   intro n
@@ -815,7 +815,7 @@ set_option maxHeartbeats 3200000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
-open B6401ContactKerD
+open ubi
 section
 def heval (a b c δ R:K[X]):=a*R^4+b*R^2*δ^2+c*δ^4
 structure Witness (N a b c δ R w4 w3 w2 w1 w0 p q r s:K[X]):Prop where
@@ -855,22 +855,22 @@ namespace Draft
 end Draft
 end
 end
-end ProximityPrize.SubmissionBinaryLower.Darboux51
+end ProximityPrize.SubmissionBinaryLower.ucH
 end
 end UnitBlockDarbouxEven51
 
 section UnitBlockDarbouxRank51
 section
-namespace ProximityPrize.SubmissionBinaryLower.Darboux51
+namespace ProximityPrize.SubmissionBinaryLower.ucH
 open Polynomial
 open scoped Classical
 set_option maxHeartbeats 3200000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
-open B6401ContactKerD
+open ubi
 open FifthJet
-namespace Sections51
+namespace uco
 local notation "E" => FractionRing K[X]
 local notation "φ" => algebraMap K[X] E
 variable {d:Hasse (FractionRing K[X])}
@@ -924,7 +924,7 @@ theorem dxC (a:K[X]):dXBi (C a)=C a.derivative:=by
 omit [CharP K 2] in
 theorem xxC (a:K[X]):Hxx51 (C a)=C (hasseDeriv 2 a):=by
  apply AddMonoidAlgebra.ext;apply Finsupp.ext;intro i
- rw[coeff_Hxx51,coeff_C,coeff_C]
+ rw[upm,coeff_C,coeff_C]
  split<;>simp
 omit [CharP K 2] in
 theorem dxX:dXBi (X:BiPoly K)=0:=by
@@ -934,7 +934,7 @@ theorem dxX:dXBi (X:BiPoly K)=0:=by
 omit [CharP K 2] in
 theorem xxX:Hxx51 (X:BiPoly K)=0:=by
  apply AddMonoidAlgebra.ext;apply Finsupp.ext;intro i
- rw[coeff_Hxx51,coeff_X,coeff_zero]
+ rw[upm,coeff_X,coeff_zero]
  split
  ·simpa only [map_one] using (hasseDeriv_C 2 (1:K) (by decide))
  ·exact map_zero _
@@ -1227,7 +1227,7 @@ theorem dr
 theorem aligned (root:∀ a:K[X],a.derivative=0 → ∃ z,a=z^2):Jet51 h f B g:=by
  obtain ⟨Γ,hu,gy,gx,gf,j⟩:=u.gamma
  have y:(h*Γ).derivative=0:=by rw[derivative_mul,u.hy,gy,zero_mul,mul_zero,add_zero]
- obtain ⟨R,rr⟩:=square_of_flat root _ y gx
+ obtain ⟨R,rr⟩:=uux root _ y gx
  obtain ⟨T,ht⟩:=bare u.hn u.hy rr gf (u.dr hu gy j rr)
  refine ⟨u.toPlane51,u.hn,u.gn,⟨T,?_⟩,u.db,u.fit⟩
  rw[hu,ht];ring
@@ -1258,7 +1258,7 @@ theorem primitive (p:Plane51 h f) (hn:h≠0) (an:A≠0) (rel:IsRelPrime A B)
   (di:diffL h f A B=0) (ha:hasseL h f A B=0) :
   ∃ g:BiPoly K,A=g^2∧Jet51 h f B g:=by
  obtain ⟨dy,dx⟩:=denFlat hn an rel di ha
- obtain ⟨g,rfl⟩:=square_of_flat root A dy dx
+ obtain ⟨g,rfl⟩:=uux root A dy dx
  have gn:g≠0:=fun eq=>an (by rw[eq,zero_pow (by decide:(2:ℕ)≠0)])
  exact ⟨g,rfl,(squared p hn gn rel.symm di ha).aligned root⟩
 omit [CharP K 2] in
@@ -1270,7 +1270,7 @@ omit [CharP K 2] in
 theorem degxx (A: BiPoly K):(Hxx51 A).natDegree≤A.natDegree:=by
  refine natDegree_le_iff_coeff_eq_zero.mpr ?_
  intro i hi
- rw[coeff_Hxx51,coeff_eq_zero_of_natDegree_lt hi,map_zero]
+ rw[upm,coeff_eq_zero_of_natDegree_lt hi,map_zero]
 section
 omit [CharP K 2]
 variable {m n:ℕ} (hm:h.natDegree≤ m) (fm:f.natDegree≤ m)
@@ -1436,8 +1436,8 @@ theorem flatRatio {n:ℕ} (an:A≠0)
  have ca:=mul_ne_zero_iff.mp an
  obtain ⟨u,v⟩:=remove c A' B' ca.1 ay ax
  obtain ⟨ya,xa,yb,xb⟩:=flatPair ca.2 rel.symm u v
- obtain ⟨a,rfl⟩:=square_of_flat root A' ya xa
- obtain ⟨b,rfl⟩:=square_of_flat root B' yb xb
+ obtain ⟨a,rfl⟩:=uux root A' ya xa
+ obtain ⟨b,rfl⟩:=uux root B' yb xb
  have aa:a≠0:=fun e=>ca.2 (by rw[e,zero_pow (by decide:(2:ℕ)≠0)])
  refine ⟨c*a,c*b,mul_ne_zero ca.1 aa,?_,?_,?_⟩
  ·rw[natDegree_mul ca.1 ca.2,natDegree_pow] at ac
@@ -1575,24 +1575,24 @@ theorem zero {u:M} (hu:p.obs u=0):p.pull u=0:=by
 end Packet
 end
 end
-end Sections51
+end uco
 end
-end ProximityPrize.SubmissionBinaryLower.Darboux51
+end ProximityPrize.SubmissionBinaryLower.ucH
 end
 end UnitBlockDarbouxRank51
 
 section UnitBlockDarbouxChart51
 section
-namespace ProximityPrize.SubmissionBinaryLower.Darboux51
+namespace ProximityPrize.SubmissionBinaryLower.ucH
 open Polynomial
 open scoped Classical
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
-open B6401ContactKerD
+open ubi
 open FifthJet
-namespace Sections51
+namespace uco
 local notation "E" => FractionRing K[X]
 local notation "φ" => algebraMap K[X] E
 variable {d:Hasse (FractionRing K[X])}
@@ -1629,7 +1629,7 @@ open Module
 variable {M:Type} [AddCommGroup M] [Module K M] [FiniteDimensional K M]
 open Block
 variable {s:Finset (FractionRing K[X])} {n m k j i l:ℕ}
-theorem oneRankWitness (r:Finset E) (q:∀y:E,y∈r→ Packet K M k)
+theorem uCcX (r:Finset E) (q:∀y:E,y∈r→ Packet K M k)
   (room:r.card*k< finrank K M) :
   ∃u:M,u≠0∧∀y:E,∀hy:y∈r,(q y hy).pull u=0:=by
  let R : M→ₗ[K] ((y:r)→ Fin k→ K) := LinearMap.pi (fun y:r=>(q y.val y.prop).obs)
@@ -1642,7 +1642,7 @@ end
 section
 def R51 (h f:BiPoly K):=C X*(f+X*dXBi h)+X*h
 def S51 (h f:BiPoly K):=J51 h f (R51 h f)+(dXBi h)^2*R51 h f
-def value51 (h f:BiPoly K) (d:Hasse E) (y:E):=Z h d y+V(y) (S51 h f)
+def uiC (h f:BiPoly K) (d:Hasse E) (y:E):=Z h d y+V(y) (S51 h f)
 theorem grad (p:Plane51 h f):dXBi (R51 h f)=f∧(R51 h f).derivative=h:=by
  constructor
  ·simp only[R51,dXBi_add,dXBi_mul,dxC,derivative_X,dxX,p.fx,dx2,map_one,
@@ -1659,11 +1659,11 @@ theorem evFirst (p:Plane51 h f) (y:E) (dy:V(y) f=V(y) h*d.d1 y) :
  rw[(chain N y _).1,(grad p).1,(grad p).2,dy,mul_comm,CharTwo.add_self_eq_zero]
 include N in
 theorem evSecond (p:Plane51 h f) (y:E) (dy:V(y) f=V(y) h*d.d1 y) :
-  value51 h f d y =
+  uiC h f d y =
    V(y) h^2*d.d2 (V(y) (R51 h f))+V(y) (dXBi h)^2*V(y) (R51 h f):=by
  have e:=evJ N y dy (R51 h f)
  rw[(grad p).2] at e
- rw[value51,S51,Z,map_add,map_mul,map_pow]
+ rw[uiC,S51,Z,map_add,map_mul,map_pow]
  linear_combination e
 end
 section
@@ -1774,23 +1774,23 @@ variable {M:Type} [AddCommGroup M] [Module K M] [FiniteDimensional K M]
 section
 open Block
 variable {s:Finset (FractionRing K[X])} {n m k j i l:ℕ}
-structure Five60 (K:Type) [Field K] (M:Type) [AddCommGroup M] [Module K M] where
+structure uoK (K:Type) [Field K] (M:Type) [AddCommGroup M] [Module K M] where
  mid : M→ₗ[K] BiPoly K
  e : M→ₗ[K] BiPoly K
  top : M→ₗ[K] BiPoly K
-namespace Five60
-variable (F:Five60 K M)
+namespace uoK
+variable (F:uoK K M)
 def shift (S:BiPoly K) (u:M):Block K :=
  ⟨F.mid u,F.e u+F.mid u*S^4+F.top u*S^8,F.top u⟩
 def out (y X:E) (u:M):=V(y) (F.mid u)*X^4+V(y) (F.e u)+V(y) (F.top u)*X^8
 def four (y:E) (u:M):=V(y) (F.mid u)
 omit [FiniteDimensional K M] in
-theorem ok (u:M) (q:∀y∈s,F.out y (value51 h f d y) u=0) :
+theorem ok (u:M) (q:∀y∈s,F.out y (uiC h f d y) u=0) :
   (F.shift (S51 h f) u).holds h d s:=by
  intro y ys
  have e:=q y ys
  simp only[shift,map_add,map_mul,map_pow]
- unfold out value51 at e
+ unfold out uiC at e
  generalize V(y) (S51 h f)=S at *
  generalize Z h d y=z at *
  generalize V(y) (F.mid u)=m at *
@@ -1807,7 +1807,7 @@ theorem shiftInj (S:BiPoly K) (inj:F.faithful) (u:M)
  change F.top u=0 at t
  simp only[shift,m,t,zero_mul,add_zero] at e
  exact inj u m e t
-end Five60
+end uoK
 end
 namespace Grove
 section
@@ -1915,24 +1915,24 @@ theorem rebase (P Q:K[X]) (k d:ℕ) (A:BiPoly K) (share:X^k∣Q-P) :
 end
 end Grove
 end
-end Sections51
+end uco
 end
-end ProximityPrize.SubmissionBinaryLower.Darboux51
+end ProximityPrize.SubmissionBinaryLower.ucH
 end
 end UnitBlockDarbouxChart51
 
 section UnitBlockDarbouxMotionLayout51
 section
-namespace ProximityPrize.SubmissionBinaryLower.Darboux51
+namespace ProximityPrize.SubmissionBinaryLower.ucH
 open Polynomial
 open scoped Classical
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
-open B6401ContactKerD
+open ubi
 open FifthJet
-namespace Sections51
+namespace uco
 local notation "E" => FractionRing K[X]
 local notation "φ" => algebraMap K[X] E
 variable {d:Hasse (FractionRing K[X])}
@@ -2088,13 +2088,13 @@ omit [FiniteDimensional K M] in
 theorem smooth.center (a:smooth F) (e:∃W:BiPoly K,A=W^2) (f:∃W:BiPoly K,B=W^2):
   smooth (Grove.center F A B):=(a.second f).first e
 omit [CharP K 2] [FiniteDimensional K M] in
-theorem scale_apply (A:BiPoly K) (f:lane K M) (u:M):scale A f u=A*f u:=rfl
+theorem u8k (A:BiPoly K) (f:lane K M) (u:M):scale A f u=A*f u:=rfl
 omit [FiniteDimensional K M] in
 theorem twiceFirst (F:Box K M) (A B:BiPoly K):
   first (first F A) B=first F (A+B):=by
  funext i j
  ext1 u
- fin_cases i<;>simp[first,scale_apply]
+ fin_cases i<;>simp[first,u8k]
  rw[show (A+B)^4=A^4+B^4 by rw[show (4:ℕ)=2^2 by decide,add_pow_char_pow],
     show (A+B)^8=A^8+B^8 by rw[show (8:ℕ)=2^3 by decide,add_pow_char_pow]]
  ring
@@ -2103,14 +2103,14 @@ theorem twiceSecond (F:Box K M) (A B:BiPoly K):
   second (second F A) B=second F (A+B):=by
  funext i j
  ext1 u
- fin_cases j<;>simp[second,scale_apply]
+ fin_cases j<;>simp[second,u8k]
  ring
 omit [CharP K 2] [FiniteDimensional K M] in
 theorem change (F:Box K M) (G W:BiPoly K):
   second (first F G) W=first (second F W) G:=by
  funext i j
  ext1 u
- fin_cases i<;>fin_cases j<;>simp[first,second,scale_apply]<;>ring
+ fin_cases i<;>fin_cases j<;>simp[first,second,u8k]<;>ring
 omit [FiniteDimensional K M] in
 theorem recenter (F:Box K M) (G W G' W':BiPoly K):
   center (center F G W) (G+G') (W+W')=center F G' W':=by
@@ -2220,12 +2220,12 @@ theorem forest {I:Type} (s:Finset I) (p q:I→ Stamp K) (F:Box K M) (sm:smooth F
  exact fun i hi=>recGoal _ i hi le_rfl
 end
 end Grove
-end Sections51
+end uco
 end
-end ProximityPrize.SubmissionBinaryLower.Darboux51
+end ProximityPrize.SubmissionBinaryLower.ucH
 end
 section
-namespace ProximityPrize.SubmissionBinaryLower.Darboux51
+namespace ProximityPrize.SubmissionBinaryLower.ucH
 open Polynomial
 open scoped Classical
 section
@@ -2233,9 +2233,9 @@ set_option maxHeartbeats 250000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
-open B6401ContactKerD
+open ubi
 open FifthJet
-namespace Sections51
+namespace uco
 local notation "E" => FractionRing K[X]
 local notation "φ" => algebraMap K[X] E
 variable {d:Hasse (FractionRing K[X])}
@@ -2285,7 +2285,7 @@ theorem pow (h:high i u) (j:ℕ):high (i*j) (u^j):=by
   by rw[map_pow,←mul_pow,x,←map_pow,mul_pow,←pow_mul]⟩
 end high
 end Grove
-end Sections51
+end uco
 end
 end
 section
@@ -2293,9 +2293,9 @@ set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
-open B6401ContactKerD
+open ubi
 open FifthJet
-namespace Sections51
+namespace uco
 local notation "E" => FractionRing K[X]
 local notation "φ" => algebraMap K[X] E
 variable {d:Hasse (FractionRing K[X])}
@@ -2303,7 +2303,7 @@ variable (N:Native (F:=K) d)
 open Jet51
 section
 local notation "V("y")" => eval₂RingHom φ y
-namespace Move51
+namespace ufD
 variable {h f:BiPoly K} (p:Plane51 h f)
 include p N in
 theorem r_ev (y:E) (dy:V(y) f=V(y) h*d.d1 y):
@@ -2313,7 +2313,7 @@ theorem r_ev (y:E) (dy:V(y) f=V(y) h*d.d1 y):
  ring
 include p N in
 theorem w_ev (y:E) (dy:V(y) f=V(y) h*d.d1 y):
-  d.d2 (V(y) h^2*V(y) (R51 h f))=value51 h f d y:=by
+  d.d2 (V(y) h^2*V(y) (R51 h f))=uiC h f d y:=by
  rw[d.m2,d.sq2,d.sq1,zero_mul,add_zero,(chain N y h).1,p.hy,map_zero,mul_zero,
   add_zero,evSecond N p y dy]
 def rP (a b H:K[X]):=(X *H*b*a).derivative
@@ -2333,7 +2333,7 @@ theorem clear_r (a b r H:K[X]) (y:E) (dy:V(y) f=V(y) h*d.d1 y)
 include p N in
 theorem clear_w (a b r H:K[X]) (y:E) (dy:V(y) f=V(y) h*d.d1 y)
   (yn:φ a=φ b*y) (hh:φ r^4*φ H=φ b^4*V(y) h):
-  φ r^12*φ (wP a b H)=φ b^16*value51 h f d y:=by
+  φ r^12*φ (wP a b H)=φ b^16*uiC h f d y:=by
  have er:=clear_r N p a b r H y dy yn hh
  have eq:φ r^12*φ (b^2*H^2*rP a b H)=φ b^16*(V(y) h^2*V(y) (R51 h f)):=by
   simp only[map_mul,map_pow]
@@ -2346,9 +2346,9 @@ theorem clear_w (a b r H:K[X]) (y:E) (dy:V(y) f=V(y) h*d.d1 y)
    (d.pow4 _).1,(d.pow4 _).2.1,zero_mul,zero_mul,add_zero,add_zero,w_ev N p y dy] at e
  rw[show (φ r)^12=((φ r)^3)^4 by ring,show (φ b)^16=((φ b)^4)^4 by ring]
  exact e
-end Move51
+end ufD
 end
-namespace Move51
+namespace ufD
 omit [CharP K 2] in
 theorem mulScalar (a:K) (B:BiPoly K):a • B=C (C a)*B:=by
  apply AddMonoidAlgebra.ext;apply Finsupp.ext;intro i
@@ -2407,8 +2407,8 @@ theorem turn_inj (rn:r≠0) (ad:A.natDegree≤2*n) (yd:A.derivative=0)
   rw[coeff_derivative,←Nat.cast_succ,show Nat.succ (i-1)=i by omega,CharTwo.natCast_eq_mod,
     show i%2=1 by omega,Nat.cast_one,mul_one,coeff_zero,show i-1+1=i by omega] at h
   exact h
-end Move51
-end Sections51
+end ufD
+end uco
 end
 end
 section
@@ -2416,15 +2416,15 @@ set_option maxHeartbeats 1700000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
-open B6401ContactKerD
+open ubi
 open FifthJet
-namespace Sections51
+namespace uco
 local notation "E" => FractionRing K[X]
 local notation "φ" => algebraMap K[X] E
 variable {d:Hasse (FractionRing K[X])}
 variable (N:Native (F:=K) d)
 open Jet51
-namespace Move51
+namespace ufD
 local notation "V("y")" => eval₂RingHom φ y
 structure Travel51 (d:Hasse E) (h f:BiPoly K) (r μ b:K[X]) (y:E) (D ws R W:ℕ) where
  a:K[X]
@@ -2436,7 +2436,7 @@ structure Travel51 (d:Hasse E) (h f:BiPoly K) (r μ b:K[X]) (y:E) (D ws R W:ℕ)
  gd:g.natDegree≤ W+3*D
  ae:φ r*φ a=φ b*(y+φ μ)
  er:φ r^4*φ e=φ b^6*V(y) (R51 h f)
- gw:φ r^12*φ g=φ b^16*value51 h f d y
+ gw:φ r^12*φ g=φ b^16*uiC h f d y
 variable {h f:BiPoly K} {r μ b:K[X]} {y:FractionRing K[X]} {D ws R W:ℕ}
 variable (u:Travel51 d h f r μ b y D ws R W)
 def price (D ws R W n M j k L:ℕ) (A:BiPoly K):Prop:=
@@ -2449,7 +2449,7 @@ theorem Travel51.clear (n M j k L i:ℕ) (A:BiPoly K) (hi:i≤ j)
   (pay:price D ws R W n M j k L A):
   ∃ G:K[X],t^(2*50)∣G ∧
    φ G*(φ r)^(2*(M-6*i))=(φ b)^(2*(M-8*i))*V(y) (turn r μ n (M-6*j-2*k) A) *
-    V(y) (R51 h f)^k*(value51 h f d y)^(j-i):=by
+    V(y) (R51 h f)^k*(uiC h f d y)^(j-i):=by
  let T:=fun l:ℕ=> A.coeff (2*l)*u.a^(2*l)*b^(2*(M-l-3*k-8*j))*u.e^k*u.g^(j-i)
  refine ⟨∑ l∈Finset.range (n+1),T l,?_,?_⟩
  ·refine Finset.dvd_sum ?_
@@ -2482,8 +2482,8 @@ theorem Travel51.clear (n M j k L i:ℕ) (A:BiPoly K) (hi:i≤ j)
     rw[eqq,eee,eww]
     simp only[mul_pow,←pow_mul]
     ring
-end Move51
-end Sections51
+end ufD
+end uco
 end
 end
 section
@@ -2491,15 +2491,15 @@ set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
-open B6401ContactKerD
+open ubi
 open FifthJet
-namespace Sections51
+namespace uco
 local notation "E" => FractionRing K[X]
 local notation "φ" => algebraMap K[X] E
 variable {d:Hasse (FractionRing K[X])}
 variable (N:Native (F:=K) d)
 open Jet51
-namespace Move51
+namespace ufD
 structure Layout where
  D:ℕ
  ws:ℕ
@@ -2546,7 +2546,7 @@ end Layout
 section
 variable {R:Type} [CommRing R] {n:ℕ}
 def stream (a:Fin n→ R):R[X]:= ∑i,C (a i)*X^(2*i.val)
-theorem stream_coeff (a:Fin n→ R) (i:Fin n):(stream a).coeff (2*i.val)=a i:=by
+theorem uACH (a:Fin n→ R) (i:Fin n):(stream a).coeff (2*i.val)=a i:=by
  rw[stream,finsetSum_coeff,Finset.sum_eq_single_of_mem i (Finset.mem_univ _),
    coeff_C_mul_X_pow,if_pos rfl]
  intro j _ hj
@@ -2561,7 +2561,7 @@ theorem stream_add (a b:Fin n→ R):
 theorem stream_mul (c:R) (a:Fin n→ R):
   stream (fun i=>c*a i)=C c*stream a:=by
  simp only[stream,map_mul,Finset.mul_sum,mul_assoc]
-theorem stream_flat [CharP R 2] (a:Fin n→ R):(stream a).derivative=0:=by
+theorem uBOX [CharP R 2] (a:Fin n→ R):(stream a).derivative=0:=by
  rw[stream,map_sum]
  apply Finset.sum_eq_zero
  intro i _
@@ -2580,7 +2580,7 @@ def base (j:Fin 3) (k:Fin 2):b.space K→ₗ[K] BiPoly K where
   simp only[stream_add]
  map_smul':=by
   intro c u
-  rw[RingHom.id_apply,Move51.mulScalar]
+  rw[RingHom.id_apply,ufD.mulScalar]
   change stream (fun l=>stream (fun i=>c*u j k l i))=_
   simp only[stream_mul]
 variable (j:Fin 3) (k:Fin 2) (u:b.space K)
@@ -2595,12 +2595,12 @@ theorem base_dx:dXBi (b.base j k u)=0:=by
  | @insert l s hl ih=>
   rw[Finset.sum_insert hl,dXBi_add,ih,add_zero]
   unfold A
-  rw[dXBi_mul,dxC,stream_flat,map_zero,pow_mul',sqdx,zero_mul,mul_zero,add_zero]
+  rw[dXBi_mul,dxC,uBOX,map_zero,pow_mul',sqdx,zero_mul,mul_zero,add_zero]
 theorem base_price:price b.D b.ws b.R b.W (b.n j k) b.M (4*j.val) k.val b.L (b.base j k u):=by
  refine ⟨by have:=b.den j k;omega,?_⟩
  intro l hl _
  let a:Fin (b.n j k+1):=⟨l,Nat.lt_succ_of_le hl⟩
- have eq:(b.base j k u).coeff (2*l)=stream (u j k a):=stream_coeff _ a
+ have eq:(b.base j k u).coeff (2*l)=stream (u j k a):=uACH _ a
  rw[eq]
  have deg:=(stream_deg (u j k a))
  have p:=b.pay j k
@@ -2626,13 +2626,13 @@ theorem deg (b:Layout) (r μ:K[X]) (j:Fin 3) (k:Fin 2) (u:b.space K):
  turn_deg _ _ _ _ _
 theorem inject (b:Layout) (r μ:K[X]) (rn:r≠0) (j:Fin 3) (k:Fin 2) (u:b.space K)
   (zero:b.pol r μ j k u=0):u j k=0:=by
- have h:=turn_inj r μ _ _ _ rn (b.base_deg j k u) (stream_flat _) zero
+ have h:=turn_inj r μ _ _ _ rn (b.base_deg j k u) (uBOX _) zero
  funext l i
  have v:stream (u j k l)=0:=by
-  have e:(b.base j k u).coeff (2*l.val)=stream (u j k l):=stream_coeff _ l
+  have e:(b.base j k u).coeff (2*l.val)=stream (u j k l):=uACH _ l
   rw[h,coeff_zero] at e
   exact e.symm
- have e:=stream_coeff (u j k l) i
+ have e:=uACH (u j k l) i
  rw[v,coeff_zero] at e
  exact e.symm
 def combined (b:Layout) (h f:BiPoly K) (r μ:K[X]) (j:Fin 3):
@@ -2641,36 +2641,36 @@ def combined (b:Layout) (h f:BiPoly K) (r μ:K[X]) (j:Fin 3):
  map_add':=by intro a d;rw[map_add,map_add,mul_add];ring
  map_smul':=by
   intro a u
-  rw[RingHom.id_apply,map_smul,map_smul,Move51.mulScalar,Move51.mulScalar,Move51.mulScalar];ring
-def family (b:Layout) (h f:BiPoly K) (r μ:K[X]):Five60 K (b.space K):=
+  rw[RingHom.id_apply,map_smul,map_smul,ufD.mulScalar,ufD.mulScalar,ufD.mulScalar];ring
+def family (b:Layout) (h f:BiPoly K) (r μ:K[X]):uoK K (b.space K):=
  ⟨b.combined h f r μ 1,b.combined h f r μ 0,b.combined h f r μ 2⟩
 end Layout
-end Move51
-end Sections51
+end ufD
+end uco
 end
 end
-end ProximityPrize.SubmissionBinaryLower.Darboux51
+end ProximityPrize.SubmissionBinaryLower.ucH
 end
 end UnitBlockDarbouxMotionLayout51
 
 section UnitBlockDarbouxOrdersValue51
 section
-namespace ProximityPrize.SubmissionBinaryLower.Darboux51
+namespace ProximityPrize.SubmissionBinaryLower.ucH
 open Polynomial
 open scoped Classical
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
-open B6401ContactKerD
+open ubi
 open FifthJet
-namespace Sections51
+namespace uco
 local notation "E" => FractionRing K[X]
 local notation "φ" => algebraMap K[X] E
 variable {d:Hasse (FractionRing K[X])}
 variable (N:Native (F:=K) d)
 open Jet51
-namespace Move51
+namespace ufD
 open Module
 variable {L:Type} [Field L] [Algebra K L]
 namespace Layout
@@ -2680,7 +2680,7 @@ def projSpace (p:L→ₗ[K]K) (a:q.space L):q.space K:=fun j k l i=>p (a j k l i
 def projSub (U:Submodule L (q.space L)):Submodule K (q.space K):=
  Submodule.span K {v | ∃a∈U,∃p:L→ₗ[K]K,v=q.projSpace p a}
 omit [CharP K 2] in
-theorem projSub_bound (U:Submodule L (q.space L)):
+theorem uBCM (U:Submodule L (q.space L)):
   finrank L U≤finrank K (q.projSub (K:=K) U):=by
  let V:=q.projSub (K:=K) U
  let B:=Module.finBasis K V
@@ -2737,14 +2737,14 @@ def liftRat (K L:Type) [Field K] [Field L] [Algebra K L]:FractionRing K[X]→+*F
  IsFractionRing.lift (g:=(algebraMap L[X] (FractionRing L[X])).comp (mapRingHom (algebraMap K L))) (by
    intro a b h;exact Polynomial.map_injective _ (algebraMap K L).injective ((IsFractionRing.injective L[X] (FractionRing L[X])) h))
 omit [CharP K 2] in
-theorem liftRat_map (a:K[X]):liftRat K L (φ a)=ψ (μ a):=
+theorem unS (a:K[X]):liftRat K L (φ a)=ψ (μ a):=
  by
   unfold liftRat
   exact IsFractionRing.lift_algebraMap (K:=FractionRing K[X]) (g:=(ψ).comp μ) (by intro a b h;exact Polynomial.map_injective _ (algebraMap K L).injective ((IsFractionRing.injective L[X] (FractionRing L[X])) h)) a
 def shadow (p:L→ₗ[K]K) (a:L[X]):= ∑i∈a.support,monomial i (p (a.coeff i))
 variable (p:L→ₗ[K]K)
 omit [CharP K 2] in
-theorem shadow_coeff (a:L[X]) (i:ℕ):(shadow p a).coeff i=p (a.coeff i):=by
+theorem u8n (a:L[X]) (i:ℕ):(shadow p a).coeff i=p (a.coeff i):=by
  rw[shadow,finsetSum_coeff,Finset.sum_eq_single i,coeff_monomial,Finsupp.single_eq_same]
  ·intro j _ hj
   rw[coeff_monomial,Finsupp.single_eq_of_ne (Ne.symm hj)]
@@ -2754,17 +2754,17 @@ omit [CharP K 2] in
 theorem shadow_mul (a:K[X]) (b:L[X]):shadow p (μ a*b)=a*shadow p b:=by
   apply Polynomial.ext
   intro i
-  rw[shadow_coeff,coeff_mul,coeff_mul,map_sum]
+  rw[u8n,coeff_mul,coeff_mul,map_sum]
   apply Finset.sum_congr rfl
   intro j hj
-  rw[show μ a=a.map ι from rfl,coeff_map,shadow_coeff,←Algebra.smul_def,map_smul,smul_eq_mul]
+  rw[show μ a=a.map ι from rfl,coeff_map,u8n,←Algebra.smul_def,map_smul,smul_eq_mul]
 omit [CharP K 2] in
 theorem shadow_add (a b:L[X]):shadow p (a+b)=shadow p a+shadow p b:=by
   apply Polynomial.ext
   intro i
-  rw[shadow_coeff,coeff_add,map_add,coeff_add,shadow_coeff,shadow_coeff]
+  rw[u8n,coeff_add,map_add,coeff_add,u8n,u8n]
 omit [CharP K 2] in
-theorem shadow_zero:shadow p 0=0:=by simp[shadow]
+theorem uBFu:shadow p 0=0:=by simp[shadow]
 omit [CharP K 2] in
 theorem shadow_dvd {a:K[X]} {b:L[X]} (dvd:μ a∣b):a∣shadow p b:=by
   obtain ⟨c,rfl⟩:=dvd
@@ -2789,9 +2789,9 @@ theorem Across.scale (a:Across p x y) (t:E):Across p (liftRat K L t*x) (t*y):=by
   have enn:e≠0:=nonZeroDivisors.ne_zero en
   have nn:φ e≠0:=(_root_.map_ne_zero_iff _ (IsFractionRing.injective K[X] E)).mpr enn
   have lnn:ψ (μ e)≠0:=by
-   rw[←liftRat_map];exact (_root_.map_ne_zero _).mpr nn
+   rw[←unS];exact (_root_.map_ne_zero _).mpr nn
   refine ⟨μ w*z,c*e,mul_ne_zero cn enn,?_,?_⟩
-  ·rw[map_mul,map_mul,map_mul,map_div₀,liftRat_map,liftRat_map,h₁]
+  ·rw[map_mul,map_mul,map_mul,map_div₀,unS,unS,h₁]
    field_simp
   ·rw[shadow_mul,map_mul,map_mul,h₂]
    field_simp
@@ -2803,7 +2803,7 @@ theorem Across.sum {I:Type} (s:Finset I) (a:I→ EL) (b:I→ E)
   (h:∀j∈s,Across p (a j) (b j)):
   Across p (∑j∈s,a j) (∑j∈s,b j):=by
  induction s using Finset.induction_on with
- | empty=> simpa [shadow_zero] using Across.pol p 0
+ | empty=> simpa [uBFu] using Across.pol p 0
  | @insert j s hj ih=>
   rw[Finset.sum_insert hj,Finset.sum_insert hj]
   exact (h _ (Finset.mem_insert_self _ _)).add (ih (fun l hl=> h l (Finset.mem_insert_of_mem hl)))
@@ -2818,12 +2818,12 @@ section
 local notation "φ("y")" => eval₂RingHom (algebraMap K[X] E) y
 local notation "ψ("y")" => eval₂RingHom (algebraMap L[X] EL) y
 omit [CharP K 2] in
-theorem liftRat_eval (y:E) (A:BiPoly K):
+theorem urU (y:E) (A:BiPoly K):
   liftRat K L (φ(y) A)=ψ(liftRat K L y) (A.map μ):=by
   induction A using Polynomial.induction_on' with
   | add a b ha hb=> rw[map_add,map_add,ha,hb,Polynomial.map_add,map_add]
   | monomial n a=>
-   rw[←C_mul_X_pow_eq_monomial,map_mul,map_pow,evC,evX,map_mul,map_pow,liftRat_map,
+   rw[←C_mul_X_pow_eq_monomial,map_mul,map_pow,evC,evX,map_mul,map_pow,unS,
      Polynomial.map_mul,Polynomial.map_C,Polynomial.map_pow,Polynomial.map_X,map_mul,map_pow,evC,evX]
 omit [CharP K 2] in
 theorem mapDx (A:BiPoly K):(dXBi A).map μ=dXBi (A.map μ):=by
@@ -2835,7 +2835,7 @@ omit [CharP K 2] in
 theorem mapHxx (A:BiPoly K):(Hxx51 A).map μ=Hxx51 (A.map μ):=by
  apply Polynomial.ext
  intro i
- rw[coeff_map,coeff_Hxx51,coeff_Hxx51,coeff_map]
+ rw[coeff_map,upm,upm,coeff_map]
  exact (hasseDeriv_map ι _ _).symm
 omit [CharP K 2] in
 theorem mapR (h f:BiPoly K):(R51 h f).map μ=R51 (h.map μ) (f.map μ):=by
@@ -2847,7 +2847,7 @@ theorem mapS (h f:BiPoly K):(S51 h f).map μ=S51 (h.map μ) (f.map μ):=by
    mapHxx,←derivative_map,←hasseDeriv_map]
 variable [CharP L 2] {dL:Hasse (FractionRing L[X])} (NL:Native (F:=L) dL)
 include N NL
-theorem liftRat_d12 (y:E):
+theorem uAA6 (y:E):
   liftRat K L (d.d1 y)=dL.d1 (liftRat K L y) ∧
   liftRat K L (d.d2 y)=dL.d2 (liftRat K L y):=by
  obtain ⟨a,b,bn,e⟩:=IsFractionRing.div_surjective K[X] y
@@ -2855,11 +2855,11 @@ theorem liftRat_d12 (y:E):
     (nonZeroDivisors.ne_zero bn)
  have e1:φ b*y=φ a:=by rw[←e,mul_div_cancel₀ _ n]
  have e2:ψ (μ b)*liftRat K L y=ψ (μ a):=by
-  rw[←liftRat_map,←liftRat_map,←map_mul,e1]
- have n':ψ (μ b)≠0:=by rw[←liftRat_map];exact (_root_.map_ne_zero _).mpr n
+  rw[←unS,←unS,←map_mul,e1]
+ have n':ψ (μ b)≠0:=by rw[←unS];exact (_root_.map_ne_zero _).mpr n
  have h1:=congrArg (liftRat K L) (congrArg d.d1 e1)
  have h2:=congrArg dL.d1 e2
- rw[d.m1,N.map1,N.map1,map_add,map_mul,map_mul,liftRat_map,liftRat_map,liftRat_map] at h1
+ rw[d.m1,N.map1,N.map1,map_add,map_mul,map_mul,unS,unS,unS] at h1
  rw[dL.m1,NL.map1,NL.map1] at h2
  simp only[coe_mapRingHom,hasseDeriv_map] at h2
  have s:=mul_left_cancel₀ n' (add_right_cancel (h1.trans h2.symm))
@@ -2867,37 +2867,37 @@ theorem liftRat_d12 (y:E):
  have h3:=congrArg (liftRat K L) (congrArg d.d2 e1)
  have h4:=congrArg dL.d2 e2
  rw[d.m2,N.map2,N.map1,N.map2] at h3
- simp only[map_add,map_mul,liftRat_map,s] at h3
+ simp only[map_add,map_mul,unS,s] at h3
  rw[dL.m2,NL.map2,NL.map1,NL.map2] at h4
  simp only[coe_mapRingHom,hasseDeriv_map] at h4
  exact mul_left_cancel₀ n' (add_right_cancel (add_right_cancel (h3.trans h4.symm)))
-theorem liftRat_value (h f:BiPoly K) (y:E):
-  liftRat K L (value51 h f d y)=value51 (h.map μ) (f.map μ) dL (liftRat K L y):=by
-  simp only[value51,Z,map_add,map_mul,map_pow,liftRat_eval,mapS,(liftRat_d12 N NL y).2]
+theorem uA21 (h f:BiPoly K) (y:E):
+  liftRat K L (uiC h f d y)=uiC (h.map μ) (f.map μ) dL (liftRat K L y):=by
+  simp only[uiC,Z,map_add,map_mul,map_pow,urU,mapS,(uAA6 N NL y).2]
 end
 end
-end Move51
-end Sections51
+end ufD
+end uco
 end
-end ProximityPrize.SubmissionBinaryLower.Darboux51
+end ProximityPrize.SubmissionBinaryLower.ucH
 end
 section
-namespace ProximityPrize.SubmissionBinaryLower.Darboux51
+namespace ProximityPrize.SubmissionBinaryLower.ucH
 open Polynomial
 open scoped Classical
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
-open B6401ContactKerD
+open ubi
 open FifthJet
-namespace Sections51
+namespace uco
 local notation "E" => FractionRing K[X]
 local notation "φ" => algebraMap K[X] E
 variable {d:Hasse (FractionRing K[X])}
 variable (N:Native (F:=K) d)
 open Jet51
-namespace Move51
+namespace ufD
 section
 local notation "V("y")" => eval₂RingHom φ y
 namespace Layout
@@ -2920,7 +2920,7 @@ variable (u:Travel51 d h f r μ b y q.D q.ws q.R q.W)
 variable (a:q.space K) (tb:t∣b) (pd:q.Padded t a)
 include u tb pd in
 theorem mono (j:Fin 3) (k:Fin 2) (hi:i≤ j.val):
-  q.Bounded r b t i (V(y) (q.pol r μ j k a)*V(y) (R51 h f)^k.val*(value51 h f d y)^(4*(j.val-i))):=by
+  q.Bounded r b t i (V(y) (q.pol r μ j k a)*V(y) (R51 h f)^k.val*(uiC h f d y)^(4*(j.val-i))):=by
  unfold Bounded pol
  have h:=u.clear _ _ (4*j.val) k.val _ (4*i) _ (by omega) tb (pd j k) (q.base_price j k a)
  rw[show 6*(4*j.val)=24*j.val by ring,show 6*(4*i)=24*i by ring,show 8*(4*i)=32*i by ring,
@@ -2928,24 +2928,24 @@ theorem mono (j:Fin 3) (k:Fin 2) (hi:i≤ j.val):
  simpa only [LinearMap.comp_apply,mul_assoc] using h
 include u tb pd in
 theorem part (j:Fin 3) (hi:i≤ j.val):
-  q.Bounded r b t i (V(y) (q.combined h f r μ j a)*(value51 h f d y)^(4*(j.val-i))):=by
+  q.Bounded r b t i (V(y) (q.combined h f r μ j a)*(uiC h f d y)^(4*(j.val-i))):=by
   have e:=(mono u a tb pd j 0 hi).add (mono u a tb pd j 1 hi)
   change q.Bounded r b t i
-   (V(y) (q.pol r μ j 0 a+R51 h f*q.pol r μ j 1 a)*(value51 h f d y)^(4*(j.val-i)))
+   (V(y) (q.pol r μ j 0 a+R51 h f*q.pol r μ j 1 a)*(uiC h f d y)^(4*(j.val-i)))
   rw[map_add,map_mul,add_mul,mul_comm (V(y) (R51 h f))]
   simpa only [Fin.val_zero,Fin.val_one,pow_zero,pow_one,mul_one] using e
 theorem out (q:Layout) {h f:BiPoly K} {r μ b:K[X]} {y:E}
   (u:Travel51 d h f r μ b y q.D q.ws q.R q.W) (a:q.space K) (tb:t∣b) (pd:q.Padded t a):
-  q.Bounded r b t 0 ((q.family h f r μ).out y (value51 h f d y) a):=by
+  q.Bounded r b t 0 ((q.family h f r μ).out y (uiC h f d y) a):=by
  have hpart (j:Fin 3):=part (q:=q) u a tb pd j (Nat.zero_le _)
  have e:=((hpart 1).add (hpart 0)).add (hpart 2)
- simpa only [Five60.out,Layout.family,Fin.val_zero,Fin.val_one,show (2:Fin 3).val=2 by rfl,
+ simpa only [uoK.out,Layout.family,Fin.val_zero,Fin.val_one,show (2:Fin 3).val=2 by rfl,
    Nat.sub_zero,mul_zero,mul_one,pow_zero,mul_one] using e
 theorem four (q:Layout) {h f:BiPoly K} {r μ b:K[X]} {y:E}
   (u:Travel51 d h f r μ b y q.D q.ws q.R q.W) (a:q.space K) (tb:t∣b) (pd:q.Padded t a):
   q.Bounded r b t 1 ((q.family h f r μ).four y a):=by
  have e:=part (q:=q) u a tb pd 1 (i:=1) le_rfl
- simpa only [Five60.four,Layout.family,Fin.val_one,Nat.sub_self,mul_zero,pow_zero,mul_one] using e
+ simpa only [uoK.four,Layout.family,Fin.val_one,Nat.sub_self,mul_zero,pow_zero,mul_one] using e
 end Layout
 end
 section
@@ -2973,7 +2973,7 @@ theorem shadowStream (p:L→ₗ[K]K) {n:ℕ} (a:Fin n→ L):
   shadow p (stream a)=stream (fun i=>p (a i)):=by
   apply Polynomial.ext
   intro i
-  rw[shadow_coeff,stream,stream,finsetSum_coeff,finsetSum_coeff,map_sum]
+  rw[u8n,stream,stream,finsetSum_coeff,finsetSum_coeff,map_sum]
   apply Finset.sum_congr rfl
   intro j _
   rw[coeff_C_mul_X_pow,coeff_C_mul_X_pow]
@@ -2989,18 +2989,18 @@ theorem across_pol (j:Fin 3) (k:Fin 2):
   intro i hi
   have lt:i< q.n j k+1:=Finset.mem_range.mp hi
   let x:Fin (q.n j k+1):=⟨i,lt⟩
-  have sl:(q.base j k a).coeff (2*i)=stream (a j k x):=stream_coeff _ x
-  have sk:(q.base j k (q.projSpace p a)).coeff (2*i)=stream (fun t=> p (a j k x t)):=stream_coeff _ x
+  have sl:(q.base j k a).coeff (2*i)=stream (a j k x):=uACH _ x
+  have sk:(q.base j k (q.projSpace p a)).coeff (2*i)=stream (fun t=> p (a j k x t)):=uACH _ x
   rw[sl,sk,←shadowStream]
   have b:=((Across.pol p (stream (a j k x))).times ((φ r)^(2*(q.M-24*j.val-2*k.val-i)))).times
    ((y+φ m)^(2*i))
-  rw[map_pow,map_pow,map_add,liftRat_map,liftRat_map] at b
+  rw[map_pow,map_pow,map_add,unS,unS] at b
   exact b
-theorem across_combined (j:Fin 3):
+theorem uAZV (j:Fin 3):
   Across p (ψ(σ y) (q.combined (h.map μ) (f.map μ) (μ r) (μ m) j a))
     (φ(y) (q.combined h f r m j (q.projSpace p a))):=by
   have b:=(q.across_pol p r m a y j 1).scale (φ(y) (R51 h f))
-  rw[liftRat_eval,mapR] at b
+  rw[urU,mapR] at b
   have s:=(q.across_pol p r m a y j 0).add b
   simpa only [combined,LinearMap.coe_mk,AddHom.coe_mk,map_add,map_mul] using s
 def constraints (q:Layout) (h f:BiPoly K) (r m b T₀ T₁:K[X]) (y z:E) (a:q.space K):=
@@ -3011,13 +3011,13 @@ variable (b T₀ T₁:K[X])
 end Layout
 end
 end
-end Move51
-end Sections51
+end ufD
+end uco
 end
-end ProximityPrize.SubmissionBinaryLower.Darboux51
+end ProximityPrize.SubmissionBinaryLower.ucH
 end
 section
-namespace ProximityPrize.SubmissionBinaryLower.Darboux51
+namespace ProximityPrize.SubmissionBinaryLower.ucH
 open Polynomial
 open scoped Classical
 section
@@ -3025,9 +3025,9 @@ set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
-open B6401ContactKerD
+open ubi
 open FifthJet
-namespace Sections51
+namespace uco
 local notation "E" => FractionRing K[X]
 local notation "φ" => algebraMap K[X] E
 variable {d:Hasse (FractionRing K[X])}
@@ -3047,7 +3047,7 @@ omit [FiniteDimensional K M] in
 theorem rowSecond (F:Box K M) (u:M) (y R:E) (W:BiPoly K) (i:Fin 3):
   row (second F W) u y (R+V(y) W) i=row F u y R i:=by
  simp only[row,second,Matrix.cons_val_zero,Matrix.cons_val_one,
-  LinearMap.add_apply,scale_apply,map_add,map_mul]
+  LinearMap.add_apply,u8k,map_add,map_mul]
  linear_combination (V(y) W*V(y) (F i 1 u))*CharTwo.two_eq_zero (R:=E)
 omit [CharP K 2] [FiniteDimensional K M] in
 theorem rowFirst (F:Box K M) (u:M) (y R:E) (G:BiPoly K):
@@ -3055,7 +3055,7 @@ theorem rowFirst (F:Box K M) (u:M) (y R:E) (G:BiPoly K):
    ![row F u y R 0+row F u y R 1*V(y) G^4+row F u y R 2*V(y) G^8,
     row F u y R 1,row F u y R 2]:=by
  funext i
- fin_cases i<;>simp[first,row,scale_apply]<;>ring
+ fin_cases i<;>simp[first,row,u8k]<;>ring
 omit [FiniteDimensional K M] in
 theorem valsFirst (F:Box K M) (u:M) (y R V₀:E) (G:BiPoly K):
   vals (first F G) u y R (V₀+V(y) G)=vals F u y R V₀:=by
@@ -3098,14 +3098,14 @@ omit [CharP K 2] [FiniteDimensional K M] in
 theorem rowTilt (F:Box K M) (H R:BiPoly K) (u:M) (y:E):
   row (tilt F H R) u y (V(y) R)=row (first F (H*R)) u y (V(y) R):=by
  funext i
- fin_cases i<;>simp[tilt,row,first,scale_apply]<;>ring
+ fin_cases i<;>simp[tilt,row,first,u8k]<;>ring
 omit [FiniteDimensional K M] in
 theorem valsTilt (F:Box K M) (H R:BiPoly K) (u:M) (y w:E):
   vals (tilt F H R) u y (V(y) R) (w+V(y) (H*R))=vals F u y (V(y) R) w:=by
  rw[←valsFirst F u y (V(y) R) w (H*R),vals,vals,rowTilt]
 end
 end Grove
-end Sections51
+end uco
 end
 end
 section
@@ -3113,9 +3113,9 @@ set_option maxHeartbeats 180000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
-open B6401ContactKerD
+open ubi
 open FifthJet
-namespace Sections51
+namespace uco
 local notation "E" => FractionRing K[X]
 local notation "φ" => algebraMap K[X] E
 variable {d:Hasse (FractionRing K[X])}
@@ -3168,7 +3168,7 @@ theorem chartOrder {P:K[X]} (f:order P k i A) (h:high k (u-φ P)):
  exact v
 end high
 end Grove
-end Sections51
+end uco
 end
 end
 section
@@ -3176,9 +3176,9 @@ set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
-open B6401ContactKerD
+open ubi
 open FifthJet
-namespace Sections51
+namespace uco
 local notation "E" => FractionRing K[X]
 local notation "φ" => algebraMap K[X] E
 variable {d:Hasse (FractionRing K[X])}
@@ -3224,16 +3224,16 @@ theorem Stamp.finish (p:Stamp K) (a:p.wants F u)
  rw[←valsCenter F u y U V₀ p.G p.W]
  exact target.done a hy hr ht j
 end Grove
-end Sections51
+end uco
 end
 end
-end ProximityPrize.SubmissionBinaryLower.Darboux51
+end ProximityPrize.SubmissionBinaryLower.ucH
 end
 end UnitBlockDarbouxOrdersValue51
 
 section UnitBlockDarbouxTiltPeak51
 section
-namespace ProximityPrize.SubmissionBinaryLower.Darboux51
+namespace ProximityPrize.SubmissionBinaryLower.ucH
 open Polynomial
 open scoped Classical
 section
@@ -3241,9 +3241,9 @@ set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
-open B6401ContactKerD
+open ubi
 open FifthJet
-namespace Sections51
+namespace uco
 local notation "E" => FractionRing K[X]
 local notation "φ" => algebraMap K[X] E
 variable {d:Hasse (FractionRing K[X])}
@@ -3280,7 +3280,7 @@ theorem reserve (F:Box K M) (sm:smooth F) (R:BiPoly K):
  exact (p.node i).finish (hu i hi) hy hr ht j
 end Garden
 end Grove
-end Sections51
+end uco
 end
 end
 section
@@ -3288,9 +3288,9 @@ set_option maxHeartbeats 90000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
-open B6401ContactKerD
+open ubi
 open FifthJet
-namespace Sections51
+namespace uco
 local notation "E" => FractionRing K[X]
 local notation "φ" => algebraMap K[X] E
 variable {d:Hasse (FractionRing K[X])}
@@ -3368,7 +3368,7 @@ theorem diff2 (h:high i u):high (i-2) (d.d2 u):=by
  exact (a.add b).add c
 end high
 end Grove
-end Sections51
+end uco
 end
 end
 section
@@ -3376,9 +3376,9 @@ set_option maxHeartbeats 250000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
-open B6401ContactKerD
+open ubi
 open FifthJet
-namespace Sections51
+namespace uco
 local notation "E" => FractionRing K[X]
 local notation "φ" => algebraMap K[X] E
 variable {d:Hasse (FractionRing K[X])}
@@ -3434,7 +3434,7 @@ theorem turn (a:high (2*i) u) (f:d.d2 u=0):high (4*((i+1)/2)) u:=by
  exact (fourth N a f).down (by omega)
 end high
 end Grove
-end Sections51
+end uco
 end
 end
 section
@@ -3442,9 +3442,9 @@ set_option maxHeartbeats 280000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
-open B6401ContactKerD
+open ubi
 open FifthJet
-namespace Sections51
+namespace uco
 local notation "E" => FractionRing K[X]
 local notation "φ" => algebraMap K[X] E
 variable {d:Hasse (FractionRing K[X])}
@@ -3474,7 +3474,7 @@ theorem shiftAtSq (mode:Bool) (h f W:BiPoly K): ∃A:BiPoly K,shiftAt mode h f W
  cases mode<;>exact ⟨_,rfl⟩
 include N in
 theorem alignEq (p:Plane51 h f) (dy:V(y) f=V(y) h*d.d1 y) (mode:Bool) (W:BiPoly K):
-  value51 h f d y+V(y) (tiltAt mode h*R51 h f)+V(y) (shiftAt mode h f W)=
+  uiC h f d y+V(y) (tiltAt mode h*R51 h f)+V(y) (shiftAt mode h f W)=
    align d mode (V(y) h) (V(y) (R51 h f)+V(y) (W^2)):=by
  have dh:=(chain N y h).1
  rw[p.hy,map_zero,mul_zero,add_zero] at dh
@@ -3511,12 +3511,12 @@ theorem credits (p:Plane51 h f) (dy:V(y) f=V(y) h*d.d1 y) (mode:Bool) (W:BiPoly 
   (a:high m (V(y) h)) (b:high (m+k) (V(y) (R51 h f)+V(y) (W^2))):
   high (2*rRate k m) (V(y) (R51 h f)+V(y) (W^2)) ∧
   high (2*tRate mode m (rRate k m))
-   (value51 h f d y+V(y) (tiltAt mode h*R51 h f)+V(y) (shiftAt mode h f W)):=by
+   (uiC h f d y+V(y) (tiltAt mode h*R51 h f)+V(y) (shiftAt mode h f W)):=by
  have v:=high.even N b (by rw[map_add,evFirst N p _ dy,map_pow,d.sq1,add_zero])
  rw[alignEq N p dy]
  exact ⟨v,alignHigh N a v mode⟩
 end Grove
-end Sections51
+end uco
 end
 end
 section
@@ -3524,9 +3524,9 @@ set_option maxHeartbeats 2000000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
-open B6401ContactKerD
+open ubi
 open FifthJet
-namespace Sections51
+namespace uco
 local notation "E" => FractionRing K[X]
 local notation "φ" => algebraMap K[X] E
 variable {d:Hasse (FractionRing K[X])}
@@ -3551,7 +3551,7 @@ theorem fix (p:Plane51 h f) (P:K[X])
   (root:∀a:K[X],a.derivative=0→∃z,a=z^2):
   ∃W:BiPoly K,correction h f P=W^2:=by
  have e:(dXBi h).derivative=0:=by rw[←dxy,p.hy,dxzero]
- apply square_of_flat root
+ apply uux root
  ·simp only[correction,foot,drift,map_add,(grad p).2,derivative_mul,derivative_C,
    p.fy,p.hy,e,derivative_X,zero_mul,mul_zero,one_mul,mul_one,add_zero,zero_add]
   linear_combination (h+C X*dXBi h)*CharTwo.two_eq_zero (R:=BiPoly K)
@@ -3672,7 +3672,7 @@ theorem order.dy (a:order P k m A):
  exact kick k m _ (by rw[v];exact dvd_mul_right _ _)
 end
 end Grove
-end Sections51
+end uco
 end
 end
 section
@@ -3680,9 +3680,9 @@ set_option maxHeartbeats 125000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
-open B6401ContactKerD
+open ubi
 open FifthJet
-namespace Sections51
+namespace uco
 local notation "E" => FractionRing K[X]
 local notation "φ" => algebraMap K[X] E
 variable {d:Hasse (FractionRing K[X])}
@@ -3742,7 +3742,7 @@ theorem Gauge.spin (g:Gauge h f P k m) (p:Plane51 h f) (W:BiPoly K)
   dXBi_add,sqdx,add_zero] at dv
  exact dv
 end Grove
-end Sections51
+end uco
 end
 end
 section
@@ -3750,9 +3750,9 @@ set_option maxHeartbeats 210000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
-open B6401ContactKerD
+open ubi
 open FifthJet
-namespace Sections51
+namespace uco
 local notation "E" => FractionRing K[X]
 local notation "φ" => algebraMap K[X] E
 variable {d:Hasse (FractionRing K[X])}
@@ -3788,7 +3788,7 @@ theorem grow {A:BiPoly K} (a:C (X^m)∣A) (d:r≤ m):C (X^r)∣A:=by
  rw[map_pow] at a ⊢
  exact (pow_dvd_pow _ d).trans a
 def evenRate (mode:Bool) (m r:ℕ):=(if mode then r else m+r)%2=0
-theorem rotRateEven (a:C (X^m)∣A) (z:m%2=0):
+theorem uBFB (a:C (X^m)∣A) (z:m%2=0):
   C (X^(m+1))∣rot A:=by
  have v:=rotRate a
  rw[CharTwo.natCast_eq_mod,z,Nat.cast_zero,zero_mul,sub_zero] at v
@@ -3797,8 +3797,8 @@ theorem coeffRate (mode:Bool) (ah:C (X^m)∣h) (aa:C (X^r)∣A):
   C (X^(m+r))∣part mode h A ∧
    (evenRate mode m r→ C (X^(m+r+1))∣part mode h A):=by
  cases mode
- ·exact ⟨rotVal (combine ah aa),fun e=>rotRateEven (combine ah aa) e⟩
- exact ⟨combine ah (rotVal aa),fun e=>combine (m:=m) (r:=r+1) ah (rotRateEven aa e)⟩
+ ·exact ⟨rotVal (combine ah aa),fun e=>uBFB (combine ah aa) e⟩
+ exact ⟨combine ah (rotVal aa),fun e=>combine (m:=m) (r:=r+1) ah (uBFB aa e)⟩
 def tStep (mode:Bool) (k m:ℕ):=
  if (m+k)%2=0 then tRate mode m (rRate k m) else m+rRate k m-1
 theorem Gauge.shield (g:Gauge h f P k m) (p:Plane51 h f) (W:BiPoly K)
@@ -3868,7 +3868,7 @@ theorem marks (p₀:Plane51 h f) (mode:Bool) (y:E)
   (dy:V(y) f=V(y) h*d.d1 y) (hy:high p.depth (y-φ p.P)):
   high (2*rRate p.depth p.height) (V(y) (R51 h f)+V(y) (p.W^2)) ∧
   high (2*tStep mode p.depth p.height)
-   (value51 h f d y+V(y) (tiltAt mode h*R51 h f)+V(y) (shiftAt mode h f p.W)):=by
+   (uiC h f d y+V(y) (tiltAt mode h*R51 h f)+V(y) (shiftAt mode h f p.W)):=by
  have a:=high.chartOrder p.good.a hy
  have b:=high.chartOrder (p.good.samefix p₀ p.W p.fix) hy
  rw[map_add] at b
@@ -3894,7 +3894,7 @@ theorem Patch.root (p:Patch h f) (mode:Bool) (m:ℕ) (step:p.depth=1):
  exact order.zero _ _ _
 end
 end Grove
-end Sections51
+end uco
 end
 end
 section
@@ -3902,9 +3902,9 @@ set_option maxHeartbeats 750000
 set_option maxRecDepth 6300
 variable {K:Type} [Field K] [CharP K 2]
 noncomputable section
-open B6401ContactKerD
+open ubi
 open FifthJet
-namespace Sections51
+namespace uco
 local notation "E" => FractionRing K[X]
 local notation "φ" => algebraMap K[X] E
 variable {d:Hasse (FractionRing K[X])}
@@ -3941,9 +3941,9 @@ theorem seven (u:high 5 (a+φ (X:K[X])*c)) (v:high 6 b) (w:high 3 c):
  linear_combination -(φ (X:K[X])^2*c^2*d.d2 b)*CharTwo.two_eq_zero (R:=E)
 end high
 end Grove
-end Sections51
+end uco
 end
 end
-end ProximityPrize.SubmissionBinaryLower.Darboux51
+end ProximityPrize.SubmissionBinaryLower.ucH
 end
 end UnitBlockDarbouxTiltPeak51

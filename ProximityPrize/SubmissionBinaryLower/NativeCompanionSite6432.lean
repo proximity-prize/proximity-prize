@@ -4,12 +4,9 @@ import ProximityPrize.SubmissionBinaryLower.GroupOfNativeAlphaTerminalPowerOrder
 import ProximityPrize.SubmissionBinaryLower.NativeRatio53
 import ProximityPrize.SubmissionBinaryLower.Frame53Part0
 import ProximityPrize.SubmissionBinaryLower.Frame53Part1
-import ProximityPrize.SubmissionBinaryLower.Frame53Part2
 import ProximityPrize.SubmissionBinaryLower.Frame52Even
 import ProximityPrize.SubmissionBinaryLower.Frame53Part4
 import ProximityPrize.SubmissionBinaryLower.Frame53Part16
-import ProximityPrize.SubmissionBinaryLower.Frame53Part6
-import ProximityPrize.SubmissionBinaryLower.Frame52Root
 import ProximityPrize.SubmissionBinaryLower.Local50F
 import ProximityPrize.SubmissionBinaryLower.BlockLocal50P
 import ProximityPrize.SubmissionBinaryLower.Local49R
@@ -19,12 +16,13 @@ import ProximityPrize.SubmissionBinaryLower.Local47R
 import ProximityPrize.SubmissionBinaryLower.Local47T
 import ProximityPrize.SubmissionBinaryLower.Local47P
 import ProximityPrize.SubmissionBinaryLower.GroupOfCrossZero41
-set_option linter.all false
+local macro "om955" xs:ident* : tactic => `(tactic| (clear * - $xs*; omega))
 set_option Elab.async false
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
+set_option linter.all false
+namespace ProximityPrize.SubmissionBinaryLower.ubQ.ucs
 set_option maxHeartbeats 2500000
 set_option maxRecDepth 6500
-theorem frame510 {o g a y m k l R d pole₀ π₀ zd i e b H:ℤ}
+theorem uAvv {o g a y m k l R d pole₀ π₀ zd i e b H:ℤ}
   (s0:o=2*d+y)
   (s4:i≤e)
   (s6:H≥0)
@@ -47,7 +45,7 @@ theorem frame510 {o g a y m k l R d pole₀ π₀ zd i e b H:ℤ}
   (s61:(a%2)=0∨k = -2∨k=2∨k≥6) :
   0≤17*k-22*pole₀+5*a+6*d-5*(a%2)+58*i-8*b+zd+2*R+5*H:=by
  omega
-theorem frame511 {o g a y m k l R d pole₀ zd i e b v H:ℤ}
+theorem uCGe {o g a y m k l R d pole₀ zd i e b v H:ℤ}
   (s0:o=2*d+y)
   (s4:i≤e)
   (s7:H+i≤1)
@@ -80,94 +78,94 @@ theorem frame511 {o g a y m k l R d pole₀ zd i e b v H:ℤ}
   0≤11*k-16*pole₀+4*a+8*d-2*(a%2)+40*i-4*b+8*zd+4*v:=by
  rcases s42 with s42 | s42
  ·rcases s46 with s46 | s46
-  ·clear * - s18 s20 s31 s42 s44 s46; omega
-  ·clear * - s18 s20 s31 s42 s44 s46; omega
+  ·(om955 s18 s20 s31 s42 s44 s46)
+  ·(om955 s18 s20 s31 s42 s44 s46)
  ·rcases s83 with s83 | s83
   ·rcases s94 with s94 | s94
    ·rcases s79 with s79 | s79
-    ·clear * - s11 s74 s79 s94; omega
+    ·(om955 s11 s74 s79 s94)
     ·rcases s39 with s39 | s39
      ·rcases s46 with s46 | s46
       ·rcases s53 with s53 | s53 | s53
-       ·clear * - s0 s7 s10 s31 s32 s34 s39 s42 s44 s46 s53 s79; omega
-       ·clear * - s0 s7 s10 s31 s32 s34 s39 s42 s44 s46 s53 s79; omega
-       ·clear * - s0 s7 s10 s16 s32 s34 s39 s42 s46 s53 s55 s79; omega
+       ·(om955 s0 s7 s10 s31 s32 s34 s39 s42 s44 s46 s53 s79)
+       ·(om955 s0 s7 s10 s31 s32 s34 s39 s42 s44 s46 s53 s79)
+       ·(om955 s0 s7 s10 s16 s32 s34 s39 s42 s46 s53 s55 s79)
       ·rcases s53 with s53 | s53 | s53
-       ·clear * - s0 s7 s10 s16 s32 s34 s39 s42 s46 s53 s55 s79; omega
-       ·clear * - s0 s7 s10 s16 s32 s34 s39 s42 s46 s53 s55 s79; omega
-       ·clear * - s0 s7 s10 s16 s32 s34 s39 s42 s46 s53 s55 s79; omega
+       ·(om955 s0 s7 s10 s16 s32 s34 s39 s42 s46 s53 s55 s79)
+       ·(om955 s0 s7 s10 s16 s32 s34 s39 s42 s46 s53 s55 s79)
+       ·(om955 s0 s7 s10 s16 s32 s34 s39 s42 s46 s53 s55 s79)
      ·rcases s44 with s44 | s44
       ·rcases s63 with s63 | s63
        ·rcases s46 with s46 | s46
         ·rcases s53 with s53 | s53 | s53
-         ·clear * - s0 s7 s10 s20 s31 s32 s34 s39 s42 s44 s46 s53 s63 s79; omega
-         ·clear * - s0 s7 s10 s20 s31 s32 s34 s39 s42 s44 s46 s53 s63 s79; omega
-         ·clear * - s0 s7 s10 s16 s20 s32 s39 s42 s44 s46 s53 s55 s63 s79; omega
-        ·clear * - s0 s7 s10 s16 s20 s32 s34 s39 s42 s44 s46 s55 s63 s79; omega
+         ·(om955 s0 s7 s10 s20 s31 s32 s34 s39 s42 s44 s46 s53 s63 s79)
+         ·(om955 s0 s7 s10 s20 s31 s32 s34 s39 s42 s44 s46 s53 s63 s79)
+         ·(om955 s0 s7 s10 s16 s20 s32 s39 s42 s44 s46 s53 s55 s63 s79)
+        ·(om955 s0 s7 s10 s16 s20 s32 s34 s39 s42 s44 s46 s55 s63 s79)
        ·rcases s46 with s46 | s46
         ·rcases s74 with s74 | s74
          ·rcases s53 with s53 | s53 | s53
-          ·clear * - s0 s10 s19 s20 s31 s39 s42 s44 s46 s53; omega
-          ·clear * - s0 s19 s20 s31 s34 s39 s42 s43 s44 s46 s53 s63 s74; omega
-          ·clear * - s0 s7 s16 s19 s32 s39 s42 s43 s44 s46 s53 s55 s63 s74; omega
+          ·(om955 s0 s10 s19 s20 s31 s39 s42 s44 s46 s53)
+          ·(om955 s0 s19 s20 s31 s34 s39 s42 s43 s44 s46 s53 s63 s74)
+          ·(om955 s0 s7 s16 s19 s32 s39 s42 s43 s44 s46 s53 s55 s63 s74)
          ·rcases s77 with s77 | s77
-          ·clear * - s20 s34 s39 s42 s44 s46 s74 s77; omega
+          ·(om955 s20 s34 s39 s42 s44 s46 s74 s77)
           ·rcases s55 with s55 | s55
-           ·clear * - s0 s16 s19 s20 s39 s42 s43 s44 s46 s55 s63 s74 s77 s83 s87; omega
-           ·clear * - s0 s16 s19 s20 s39 s42 s43 s44 s46 s55 s63 s74 s77 s81 s83 s94; omega
+           ·(om955 s0 s16 s19 s20 s39 s42 s43 s44 s46 s55 s63 s74 s77 s83 s87)
+           ·(om955 s0 s16 s19 s20 s39 s42 s43 s44 s46 s55 s63 s74 s77 s81 s83 s94)
         ·rcases s74 with s74 | s74
-         ·clear * - s0 s7 s16 s19 s32 s34 s39 s42 s43 s44 s46 s63 s74; omega
+         ·(om955 s0 s7 s16 s19 s32 s34 s39 s42 s43 s44 s46 s63 s74)
          ·rcases s58 with s58 | s58 | s58
-          ·clear * - s4 s46 s58; omega
-          ·clear * - s55 s58 s74 s79; omega
+          ·(om955 s4 s46 s58)
+          ·(om955 s55 s58 s74 s79)
           ·rcases s41 with s41 | s41
            ·rcases s53 with s53 | s53 | s53
-            ·clear * - s0 s7 s10 s19 s32 s34 s39 s42 s44 s46 s53 s74 s94; omega
+            ·(om955 s0 s7 s10 s19 s32 s34 s39 s42 s44 s46 s53 s74 s94)
             ·rcases s55 with s55 | s55
-             ·clear * - s0 s7 s10 s19 s32 s34 s39 s42 s44 s46 s53 s55 s74; omega
-             ·clear * - s0 s7 s32 s39 s41 s42 s43 s44 s46 s53 s55 s58 s63 s74; omega
+             ·(om955 s0 s7 s10 s19 s32 s34 s39 s42 s44 s46 s53 s55 s74)
+             ·(om955 s0 s7 s32 s39 s41 s42 s43 s44 s46 s53 s55 s58 s63 s74)
             ·rcases s43 with s43 | s43
-             ·clear * - s0 s7 s32 s34 s39 s42 s43 s44 s46 s53 s55 s58 s63 s74; omega
+             ·(om955 s0 s7 s32 s34 s39 s42 s43 s44 s46 s53 s55 s58 s63 s74)
              ·rcases s55 with s55 | s55
-              ·clear * - s0 s7 s32 s34 s39 s41 s42 s43 s44 s46 s55 s63 s74 s81; omega
-              ·clear * - s0 s7 s32 s39 s41 s42 s43 s44 s46 s53 s55 s63 s74; omega
-           ·clear * - s0 s7 s16 s19 s32 s34 s39 s41 s42 s43 s44 s46 s63 s74; omega
+              ·(om955 s0 s7 s32 s34 s39 s41 s42 s43 s44 s46 s55 s63 s74 s81)
+              ·(om955 s0 s7 s32 s39 s41 s42 s43 s44 s46 s53 s55 s63 s74)
+           ·(om955 s0 s7 s16 s19 s32 s34 s39 s41 s42 s43 s44 s46 s63 s74)
       ·rcases s63 with s63 | s63
        ·rcases s46 with s46 | s46
-        ·clear * - s0 s7 s10 s16 s20 s32 s34 s39 s42 s44 s46 s55 s63 s79; omega
+        ·(om955 s0 s7 s10 s16 s20 s32 s34 s39 s42 s44 s46 s55 s63 s79)
         ·rcases s55 with s55 | s55
-         ·clear * - s0 s7 s10 s16 s32 s34 s39 s42 s44 s46 s55 s63 s74 s79; omega
-         ·clear * - s0 s7 s10 s16 s32 s34 s39 s42 s44 s46 s55 s63 s74 s79; omega
+         ·(om955 s0 s7 s10 s16 s32 s34 s39 s42 s44 s46 s55 s63 s74 s79)
+         ·(om955 s0 s7 s10 s16 s32 s34 s39 s42 s44 s46 s55 s63 s74 s79)
        ·rcases s46 with s46 | s46
-        ·clear * - s0 s16 s19 s20 s34 s39 s42 s43 s44 s46 s63 s74 s83; omega
+        ·(om955 s0 s16 s19 s20 s34 s39 s42 s43 s44 s46 s63 s74 s83)
         ·rcases s77 with s77 | s77
-         ·clear * - s7 s32 s34 s42 s44 s46 s77; omega
+         ·(om955 s7 s32 s34 s42 s44 s46 s77)
          ·rcases s43 with s43 | s43
-          ·clear * - s0 s7 s19 s32 s39 s42 s43 s44 s46 s63 s74 s77; omega
-          ·clear * - s0 s7 s16 s32 s34 s39 s42 s43 s44 s46 s63 s74 s77; omega
+          ·(om955 s0 s7 s19 s32 s39 s42 s43 s44 s46 s63 s74 s77)
+          ·(om955 s0 s7 s16 s32 s34 s39 s42 s43 s44 s46 s63 s74 s77)
    ·rcases s46 with s46 | s46
-    ·clear * - s7 s31 s32 s42 s44 s46 s83 s94; omega
-    ·clear * - s7 s31 s32 s42 s44 s46 s83 s94; omega
+    ·(om955 s7 s31 s32 s42 s44 s46 s83 s94)
+    ·(om955 s7 s31 s32 s42 s44 s46 s83 s94)
   ·rcases s39 with s39 | s39
    ·rcases s46 with s46 | s46
-    ·clear * - s0 s7 s10 s11 s16 s31 s32 s39 s42 s44 s46 s74 s83; omega
+    ·(om955 s0 s7 s10 s11 s16 s31 s32 s39 s42 s44 s46 s74 s83)
     ·rcases s44 with s44 | s44
-     ·clear * - s0 s7 s10 s11 s16 s31 s32 s39 s42 s44 s46 s74 s83; omega
-     ·clear * - s0 s7 s10 s11 s16 s31 s32 s39 s42 s44 s46 s74 s83; omega
+     ·(om955 s0 s7 s10 s11 s16 s31 s32 s39 s42 s44 s46 s74 s83)
+     ·(om955 s0 s7 s10 s11 s16 s31 s32 s39 s42 s44 s46 s74 s83)
    ·rcases s63 with s63 | s63
     ·rcases s46 with s46 | s46
-     ·clear * - s0 s10 s11 s16 s20 s39 s42 s46 s63 s74 s83; omega
-     ·clear * - s0 s10 s11 s16 s20 s39 s42 s46 s63 s74 s83; omega
+     ·(om955 s0 s10 s11 s16 s20 s39 s42 s46 s63 s74 s83)
+     ·(om955 s0 s10 s11 s16 s20 s39 s42 s46 s63 s74 s83)
     ·rcases s43 with s43 | s43
      ·rcases s46 with s46 | s46
-      ·clear * - s0 s7 s19 s20 s32 s39 s42 s43 s44 s46 s63 s74 s83; omega
+      ·(om955 s0 s7 s19 s20 s32 s39 s42 s43 s44 s46 s63 s74 s83)
       ·rcases s44 with s44 | s44
-       ·clear * - s0 s7 s19 s32 s39 s42 s43 s44 s46 s63 s74 s83; omega
-       ·clear * - s0 s7 s19 s32 s39 s42 s43 s44 s46 s63 s74 s83; omega
+       ·(om955 s0 s7 s19 s32 s39 s42 s43 s44 s46 s63 s74 s83)
+       ·(om955 s0 s7 s19 s32 s39 s42 s43 s44 s46 s63 s74 s83)
      ·rcases s46 with s46 | s46
-      ·clear * - s0 s16 s20 s39 s42 s43 s46 s63 s74 s83; omega
-      ·clear * - s0 s16 s20 s39 s42 s43 s46 s63 s74 s83; omega
-theorem frame512 {o g a y m k l R T d pole₀ zd i b v H:ℤ}
+      ·(om955 s0 s16 s20 s39 s42 s43 s46 s63 s74 s83)
+      ·(om955 s0 s16 s20 s39 s42 s43 s46 s63 s74 s83)
+theorem uCGf {o g a y m k l R T d pole₀ zd i b v H:ℤ}
   (s0:o=2*d+y)
   (s1:i≥0)
   (s3:b≥0)
@@ -189,7 +187,7 @@ theorem frame512 {o g a y m k l R T d pole₀ zd i b v H:ℤ}
   (s39:pole₀≤0∨pole₀ ≤ -zd-R∨pole₀ ≤ -g-T) :
   0≤4*k-2*l+a-(a%2)+14*i+zd+2*v:=by
  omega
-theorem frame513 {o g a y m k R T d pole₀ π₀ i e b v:ℤ}
+theorem uCGg {o g a y m k R T d pole₀ π₀ i e b v:ℤ}
   (s0:o=2*d+y)
   (s1:i≥0)
   (s2:b ≤ i)
@@ -219,83 +217,83 @@ theorem frame513 {o g a y m k R T d pole₀ π₀ i e b v:ℤ}
   0≤6*k-3*pole₀+2*a+d+22*i-4*b+5*v:=by
  rcases s52 with s52 | s52
  ·rcases s62 with s62 | s62 | s62
-  ·clear * - s52 s62; omega
+  ·(om955 s52 s62)
   ·rcases s53 with s53 | s53 | s53
-   ·clear * - s52 s53; omega
+   ·(om955 s52 s53)
    ·rcases s42 with s42 | s42
-    ·clear * - s42 s53; omega
+    ·(om955 s42 s53)
     ·rcases s54 with s54 | s54 | s54
      ·rcases s46 with s46 | s46
-      ·clear * - s0 s4 s5 s21 s46 s53 s54; omega
-      ·clear * - s0 s2 s4 s20 s21 s28 s29 s32 s36 s37 s42 s46 s53 s54 s62 s81; omega
-     ·clear * - s1 s2 s4 s5 s20 s26 s28 s29 s32 s36 s37 s42 s53 s54 s62 s81; omega
-     ·clear * - s1 s2 s4 s20 s26 s28 s29 s32 s36 s37 s42 s53 s54 s62 s81; omega
+      ·(om955 s0 s4 s5 s21 s46 s53 s54)
+      ·(om955 s0 s2 s4 s20 s21 s28 s29 s32 s36 s37 s42 s46 s53 s54 s62 s81)
+     ·(om955 s1 s2 s4 s5 s20 s26 s28 s29 s32 s36 s37 s42 s53 s54 s62 s81)
+     ·(om955 s1 s2 s4 s20 s26 s28 s29 s32 s36 s37 s42 s53 s54 s62 s81)
    ·rcases s54 with s54 | s54 | s54
-    ·clear * - s0 s4 s5 s21 s46 s53 s54; omega
-    ·clear * - s1 s2 s4 s5 s20 s26 s29 s32 s36 s37 s53 s54 s62 s81; omega
-    ·clear * - s1 s2 s4 s5 s20 s26 s29 s32 s36 s37 s53 s54 s62 s81; omega
+    ·(om955 s0 s4 s5 s21 s46 s53 s54)
+    ·(om955 s1 s2 s4 s5 s20 s26 s29 s32 s36 s37 s53 s54 s62 s81)
+    ·(om955 s1 s2 s4 s5 s20 s26 s29 s32 s36 s37 s53 s54 s62 s81)
   ·rcases s53 with s53 | s53 | s53
-   ·clear * - s52 s53; omega
+   ·(om955 s52 s53)
    ·rcases s44 with s44 | s44
     ·rcases s39 with s39 | s39
-     ·clear * - s0 s1 s2 s18 s21 s26 s32 s36 s39 s46 s53 s62; omega
-     ·clear * - s0 s1 s2 s4 s5 s20 s21 s26 s32 s36 s39 s44 s46 s53 s62 s88; omega
+     ·(om955 s0 s1 s2 s18 s21 s26 s32 s36 s39 s46 s53 s62)
+     ·(om955 s0 s1 s2 s4 s5 s20 s21 s26 s32 s36 s39 s44 s46 s53 s62 s88)
     ·rcases s42 with s42 | s42
-     ·clear * - s42 s53; omega
+     ·(om955 s42 s53)
      ·rcases s39 with s39 | s39
-      ·clear * - s0 s1 s2 s18 s21 s26 s32 s36 s39 s46 s53 s62; omega
-      ·clear * - s0 s1 s2 s21 s26 s32 s36 s39 s42 s44 s46 s53 s62 s88; omega
+      ·(om955 s0 s1 s2 s18 s21 s26 s32 s36 s39 s46 s53 s62)
+      ·(om955 s0 s1 s2 s21 s26 s32 s36 s39 s42 s44 s46 s53 s62 s88)
    ·rcases s39 with s39 | s39
-    ·clear * - s0 s1 s2 s18 s21 s26 s32 s36 s39 s46 s53 s62; omega
+    ·(om955 s0 s1 s2 s18 s21 s26 s32 s36 s39 s46 s53 s62)
     ·rcases s46 with s46 | s46
-     ·clear * - s0 s1 s2 s20 s21 s26 s32 s36 s39 s44 s46 s53 s55 s62; omega
+     ·(om955 s0 s1 s2 s20 s21 s26 s32 s36 s39 s44 s46 s53 s55 s62)
      ·rcases s55 with s55 | s55
-      ·clear * - s0 s1 s2 s20 s21 s26 s32 s36 s39 s44 s46 s53 s55 s62; omega
-      ·clear * - s0 s1 s2 s4 s5 s20 s21 s26 s32 s36 s39 s44 s46 s53 s55 s62 s88; omega
+      ·(om955 s0 s1 s2 s20 s21 s26 s32 s36 s39 s44 s46 s53 s55 s62)
+      ·(om955 s0 s1 s2 s4 s5 s20 s21 s26 s32 s36 s39 s44 s46 s53 s55 s62 s88)
  ·rcases s37 with s37 | s37
   ·rcases s54 with s54 | s54 | s54
-   ·clear * - s0 s4 s5 s21 s46 s52 s54; omega
-   ·clear * - s1 s2 s4 s5 s18 s20 s28 s29 s32 s36 s37 s52 s54 s81; omega
-   ·clear * - s1 s2 s4 s5 s18 s20 s26 s28 s29 s32 s36 s37 s52 s54 s81; omega
+   ·(om955 s0 s4 s5 s21 s46 s52 s54)
+   ·(om955 s1 s2 s4 s5 s18 s20 s28 s29 s32 s36 s37 s52 s54 s81)
+   ·(om955 s1 s2 s4 s5 s18 s20 s26 s28 s29 s32 s36 s37 s52 s54 s81)
   ·rcases s88 with s88 | s88
    ·rcases s61 with s61 | s61 | s61 | s61
     ·rcases s53 with s53 | s53 | s53
-     ·clear * - s53 s61; omega
-     ·clear * - s52 s53; omega
+     ·(om955 s53 s61)
+     ·(om955 s52 s53)
      ·rcases s62 with s62 | s62 | s62
-      ·clear * - s61 s62; omega
+      ·(om955 s61 s62)
       ·rcases s54 with s54 | s54 | s54
-       ·clear * - s0 s4 s5 s21 s46 s53 s54; omega
-       ·clear * - s2 s4 s5 s20 s26 s29 s32 s36 s37 s53 s54 s62 s81; omega
-       ·clear * - s2 s4 s5 s20 s26 s29 s32 s36 s37 s53 s54 s62 s81; omega
+       ·(om955 s0 s4 s5 s21 s46 s53 s54)
+       ·(om955 s2 s4 s5 s20 s26 s29 s32 s36 s37 s53 s54 s62 s81)
+       ·(om955 s2 s4 s5 s20 s26 s29 s32 s36 s37 s53 s54 s62 s81)
       ·rcases s39 with s39 | s39
-       ·clear * - s1 s2 s4 s20 s28 s32 s36 s37 s39 s53 s54 s62; omega
+       ·(om955 s1 s2 s4 s20 s28 s32 s36 s37 s39 s53 s54 s62)
        ·rcases s44 with s44 | s44
-        ·clear * - s0 s1 s2 s20 s21 s26 s32 s36 s39 s44 s46 s53 s55 s62 s88; omega
-        ·clear * - s0 s1 s2 s20 s21 s26 s32 s36 s39 s44 s46 s53 s55 s62 s88; omega
+        ·(om955 s0 s1 s2 s20 s21 s26 s32 s36 s39 s44 s46 s53 s55 s62 s88)
+        ·(om955 s0 s1 s2 s20 s21 s26 s32 s36 s39 s44 s46 s53 s55 s62 s88)
     ·rcases s54 with s54 | s54 | s54
-     ·clear * - s2 s4 s5 s20 s26 s29 s32 s36 s37 s52 s54 s61 s81; omega
-     ·clear * - s2 s4 s5 s20 s26 s29 s32 s36 s37 s52 s54 s61 s81; omega
-     ·clear * - s2 s4 s5 s20 s26 s29 s32 s36 s37 s52 s54 s61 s81; omega
+     ·(om955 s2 s4 s5 s20 s26 s29 s32 s36 s37 s52 s54 s61 s81)
+     ·(om955 s2 s4 s5 s20 s26 s29 s32 s36 s37 s52 s54 s61 s81)
+     ·(om955 s2 s4 s5 s20 s26 s29 s32 s36 s37 s52 s54 s61 s81)
     ·rcases s55 with s55 | s55
      ·rcases s81 with s81 | s81
-      ·clear * - s0 s1 s2 s4 s20 s21 s29 s32 s36 s37 s44 s52 s55 s61 s81; omega
+      ·(om955 s0 s1 s2 s4 s20 s21 s29 s32 s36 s37 s44 s52 s55 s61 s81)
       ·rcases s54 with s54 | s54 | s54
-       ·clear * - s0 s4 s5 s21 s46 s52 s54; omega
-       ·clear * - s0 s2 s4 s21 s26 s28 s32 s36 s37 s44 s46 s52 s54 s55 s61 s81 s88; omega
-       ·clear * - s2 s4 s26 s28 s32 s36 s37 s44 s46 s52 s54 s55 s61 s81; omega
+       ·(om955 s0 s4 s5 s21 s46 s52 s54)
+       ·(om955 s0 s2 s4 s21 s26 s28 s32 s36 s37 s44 s46 s52 s54 s55 s61 s81 s88)
+       ·(om955 s2 s4 s26 s28 s32 s36 s37 s44 s46 s52 s54 s55 s61 s81)
      ·rcases s54 with s54 | s54 | s54
-      ·clear * - s0 s4 s5 s21 s46 s52 s54; omega
-      ·clear * - s0 s1 s2 s4 s5 s20 s21 s26 s28 s32 s36 s37 s39 s46 s52 s54 s55 s61 s88; omega
-      ·clear * - s0 s1 s2 s4 s5 s20 s21 s26 s28 s32 s36 s37 s39 s52 s54 s55 s61; omega
+      ·(om955 s0 s4 s5 s21 s46 s52 s54)
+      ·(om955 s0 s1 s2 s4 s5 s20 s21 s26 s28 s32 s36 s37 s39 s46 s52 s54 s55 s61 s88)
+      ·(om955 s0 s1 s2 s4 s5 s20 s21 s26 s28 s32 s36 s37 s39 s52 s54 s55 s61)
     ·rcases s39 with s39 | s39
-     ·clear * - s0 s1 s2 s4 s20 s21 s28 s32 s36 s37 s39 s46 s61 s88; omega
-     ·clear * - s0 s1 s2 s20 s21 s26 s32 s36 s39 s44 s46 s61 s88; omega
+     ·(om955 s0 s1 s2 s4 s20 s21 s28 s32 s36 s37 s39 s46 s61 s88)
+     ·(om955 s0 s1 s2 s20 s21 s26 s32 s36 s39 s44 s46 s61 s88)
    ·rcases s54 with s54 | s54 | s54
-    ·clear * - s0 s2 s4 s5 s20 s21 s26 s28 s32 s36 s37 s39 s44 s52 s54 s88; omega
-    ·clear * - s0 s2 s4 s5 s20 s21 s26 s28 s32 s36 s37 s39 s44 s52 s54 s88; omega
-    ·clear * - s0 s2 s4 s5 s20 s21 s26 s28 s32 s36 s37 s39 s44 s52 s54 s88; omega
-theorem frame514 {o a m k l R T d pole₀ π₀ i e b v:ℤ}
+    ·(om955 s0 s2 s4 s5 s20 s21 s26 s28 s32 s36 s37 s39 s44 s52 s54 s88)
+    ·(om955 s0 s2 s4 s5 s20 s21 s26 s28 s32 s36 s37 s39 s44 s52 s54 s88)
+    ·(om955 s0 s2 s4 s5 s20 s21 s26 s28 s32 s36 s37 s39 s44 s52 s54 s88)
+theorem uCGh {o a m k l R T d pole₀ π₀ i e b v:ℤ}
   (s1:i≥0)
   (s2:b ≤ i)
   (s4:i≤e)
@@ -323,7 +321,7 @@ def score (flag:Bool) (t:Route) (k l pole₀ a d o z i b zd v Ex rho H:ℤ):ℤ 
  | .product => if flag then 12*k-l-6*pole₀+4*a-o-z+40*i-3*b+4*v else 6*k+3*a-z+20*i-2*b+4*v
  | .quotient => if flag then k-2*pole₀+a+2*d-z+6*i-2*b+4*zd+2*v else 7*k-4*l-2*pole₀+2*a+4*d-3*o+25*i-3*b+4*zd+2*v
  | .logarithm => k-l+d+5*i-b+zd+v
-def bonus43 (flag:Bool) (t:Route) (k l pole₀ a d z i b zd v H rho T:ℤ):ℤ :=
+def ufZ (flag:Bool) (t:Route) (k l pole₀ a d z i b zd v H rho T:ℤ):ℤ :=
  match t with
  | .fourth => if flag then 9*k-12*pole₀+2*a+4*d-2*z+30*i+2*H else 17*k-22*pole₀+5*a+6*d-5*z+58*i-8*b+zd+2*rho+5*H
  | .eighth52 => if flag then 7*k-2*l-5*pole₀+2*a-2*z+24*i-8*b+rho else 17*k-22*pole₀+5*a+6*d-5*z+58*i-8*b+zd+2*rho+5*H
@@ -332,7 +330,7 @@ def bonus43 (flag:Bool) (t:Route) (k l pole₀ a d z i b zd v H rho T:ℤ):ℤ :
  | .tilt41 => if flag then 4*k-2*l+a-z+14*i+zd+2*v else 10*k-3*l+6*a+2*d-4*z+36*i-13*b+5*zd+8*v+4*rho
  | .even => if flag then 3*k-4*pole₀+2*a+2*d-4*z+12*i else 6*k-3*pole₀+2*a+d+22*i-4*b+5*v
  | _ => 0
-def extra53 (rootTest:Bool) (route:Route) (k l s a d o oddBit i b t R H v V:ℤ):ℤ:=
+def uey (rootTest:Bool) (route:Route) (k l s a d o oddBit i b t R H v V:ℤ):ℤ:=
  match route with
  | .fourth => 8*k-l-4*s+4*a+4*d-3*o-2*oddBit+26*i-8*b+2*t+2*R+2*v
  | .eighth52 => 22*k-9*l-10*s+9*a+14*d-12*o+69*i-30*b+t+4*R+4*H
@@ -361,7 +359,7 @@ private theorem combine (p:Rows) (bs:0≤b∧b ≤ i)
   0  ≤  15*k-20*pole₀+3*a+6*d+2*o-a%2+50*i-2*b∧a%2≤o-d+i ∧
   ∀ (flag:Bool) (t:Route) (v J W:ℤ),2*J=o-l+2*zd-2*a → 2*W=k+4*H-2*a →
    t.point (g-zd) J W R T v → 0  ≤  score flag t k l pole₀ a d o (a%2) i b zd v Ex R H ∧
-   0≤bonus43 flag t k l pole₀ a d (a%2) i b zd v H R T:=by
+   0≤ufZ flag t k l pole₀ a d (a%2) i b zd v H R T:=by
  have boost:b=1 → a=0 → m+1≤ k+2*i:=fun h u => boost48 h (.inl u)
  have cheap:a%2≤o-d+i:=by
   have hh:=p.middle
@@ -378,9 +376,9 @@ private theorem combine (p:Rows) (bs:0≤b∧b ≤ i)
  ·cases t with
   | even =>
    obtain ⟨we0,rt,go,ju,U,eq,u⟩:=pt
-   have even:(k+2*a)%4=0:=by clear * - we we0; omega
+   have even:(k+2*a)%4=0:=by (om955 we we0)
    have prior:=rowEven p bs g0 gg yy at_node rel par z0 boost tiny even
-   have debt:=noDebt40 p g0 gg yy (fun e => (at_node e).1) prior even sharp
+   have debt:=uCbP p g0 gg yy (fun e => (at_node e).1) prior even sharp
    cases flag
    ·have ha:=p.leading
     have hh:=p.middle
@@ -405,56 +403,56 @@ private theorem combine (p:Rows) (bs:0≤b∧b ≤ i)
     have vb:vn≤v:=u
     suffices cur:0≤6*k-pole₀+2*a+23*i-5*b+7*vn+Ex by
      change 0≤6*k-pole₀+2*a+23*i-5*b+7*v+Ex
-     clear * - cur vb; omega
-    apply frame523 (o:=o) (g:=g) (a:=a) (y:=y) (m:=m) (k:=k) (l:=l) (R:=R) (T:=T) (d:=d) (pole₀:=pole₀) (π₀:=π₀) (zd:=zd) (i:=i) (e:=e) (b:=b) (v:=vn) (H:=H) (Ex:=Ex)
-    ·clear * - ho yy; omega
-    ·clear * - hi; omega
-    ·clear * - bs; omega
-    ·clear * - hi; omega
-    ·clear * - hn; omega
-    ·clear * - hex; omega
-    ·clear * - ha; omega
-    ·clear * - ha; omega
-    ·clear * - hm; omega
-    ·clear * - hu hw; omega
-    ·clear * - kd; omega
-    ·clear * - hf hh; omega
-    ·clear * - hz; omega
-    ·clear * - tp; omega
-    ·clear * - ft; omega
-    ·clear * - ro; omega
-    ·exact row47E2 (U:=U) p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even eq (show T+U-U%2≤vn from le_rfl)
-    ·clear * - de eq; omega
-    ·clear * - hp hm hh; omega
-    ·clear * - pl hw; omega
-    ·clear * - pole; omega
-    ·clear * - bo hw hq gg ho yy; omega
-    ·clear * - hy; omega
-    ·clear * - ha hh hf ho hy hi yy; omega
+     (om955 cur vb)
+    apply uCGj (o:=o) (g:=g) (a:=a) (y:=y) (m:=m) (k:=k) (l:=l) (R:=R) (T:=T) (d:=d) (pole₀:=pole₀) (π₀:=π₀) (zd:=zd) (i:=i) (e:=e) (b:=b) (v:=vn) (H:=H) (Ex:=Ex)
+    ·(om955 ho yy)
+    ·(om955 hi)
+    ·(om955 bs)
+    ·(om955 hi)
+    ·(om955 hn)
+    ·(om955 hex)
+    ·(om955 ha)
+    ·(om955 ha)
+    ·(om955 hm)
+    ·(om955 hu hw)
+    ·(om955 kd)
+    ·(om955 hf hh)
+    ·(om955 hz)
+    ·(om955 tp)
+    ·(om955 ft)
+    ·(om955 ro)
+    ·exact uBFH (U:=U) p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even eq (show T+U-U%2≤vn from le_rfl)
+    ·(om955 de eq)
+    ·(om955 hp hm hh)
+    ·(om955 pl hw)
+    ·(om955 pole)
+    ·(om955 bo hw hq gg ho yy)
+    ·(om955 hy)
+    ·(om955 ha hh hf ho hy hi yy)
     ·have nod:=fun (h:e=1) => (at_node h).1; clear * - nod hi g0; by_cases hg:0<g<;>simp only[hg,ite_true,ite_false] at nod<;>omega
-    ·clear * - even kd hi hm; omega
-    ·clear * - even kd hi hm; omega
-    ·clear * - pc yy; omega
-    ·clear * - site hi ha; omega
-    ·clear * - hm parity; omega
-    ·clear * - bs hi hm boost48; omega
-    ·clear * - hn; omega
-    ·clear * - hn; omega
-    ·clear * - hn; omega
-    ·clear * - de; omega
-    ·clear * - ho yy je ju go; omega
-    ·clear * - de; omega
-    ·clear * - hn; omega
-   ·exact row50E (U:=U) p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost48 tiny hn hc ex hex site tp ro one sharp even eq u (by clear * - je ju; omega) go
+    ·(om955 even kd hi hm)
+    ·(om955 even kd hi hm)
+    ·(om955 pc yy)
+    ·(om955 site hi ha)
+    ·(om955 hm parity)
+    ·(om955 bs hi hm boost48)
+    ·(om955 hn)
+    ·(om955 hn)
+    ·(om955 hn)
+    ·(om955 de)
+    ·(om955 ho yy je ju go)
+    ·(om955 de)
+    ·(om955 hn)
+   ·exact row50E (U:=U) p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost48 tiny hn hc ex hex site tp ro one sharp even eq u (by om955 je ju) go
   | eighth52 =>
    obtain ⟨we0,_,flat,_,go,angle,til⟩:=pt
-   have even:(k+2*a)%4=0:=by clear * - we we0; omega
+   have even:(k+2*a)%4=0:=by (om955 we we0)
    cases flag
-   ·exact row50F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost48 tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; omega) (by clear * - til je; omega) pole
-   ·exact row49F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; omega) (by clear * - til je; omega) pole
+   ·exact row50F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost48 tiny hn hc ex hex site tp ro one sharp even flat go (by om955 angle we) (by om955 til je) pole
+   ·exact row49F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (by om955 angle we) (by om955 til je) pole
   | fourth =>
    obtain ⟨we0,_,flat,deep,go,angle,til⟩:=pt
-   have even:(k+2*a)%4=0:=by clear * - we we0; omega
+   have even:(k+2*a)%4=0:=by (om955 we we0)
    cases flag
    ·have ha:=p.leading
     have hh:=p.middle
@@ -477,50 +475,50 @@ private theorem combine (p:Rows) (bs:0≤b∧b ≤ i)
     have vb:vn≤v:=deep
     suffices cur:0≤10*k-2*l-7*pole₀+3*a+5*d-3*o-2*(a%2)+33*i-4*b+2*zd+vn+R+2*H by
      change 0≤10*k-2*l-7*pole₀+3*a+5*d-3*o-2*(a%2)+33*i-4*b+2*zd+v+R+2*H
-     clear * - cur vb; omega
-    apply frame524 (o:=o) (g:=g) (a:=a) (y:=y) (m:=m) (k:=k) (l:=l) (R:=R) (T:=T) (d:=d) (pole₀:=pole₀) (π₀:=π₀) (zd:=zd) (i:=i) (e:=e) (b:=b) (v:=vn) (H:=H)
-    ·clear * - ho yy; omega
-    ·clear * - hi; omega
-    ·clear * - hn; omega
-    ·clear * - hy; omega
-    ·clear * - hy; omega
-    ·clear * - ha; omega
-    ·clear * - hn; omega
-    ·clear * - ha; omega
-    ·clear * - cheap ho yy; omega
-    ·clear * - hu hw; omega
-    ·clear * - kd; omega
-    ·clear * - rel; omega
-    ·clear * - hz; omega
-    ·clear * - pl hw hu hm; omega
-    ·clear * - tp; omega
+     (om955 cur vb)
+    apply uCGk (o:=o) (g:=g) (a:=a) (y:=y) (m:=m) (k:=k) (l:=l) (R:=R) (T:=T) (d:=d) (pole₀:=pole₀) (π₀:=π₀) (zd:=zd) (i:=i) (e:=e) (b:=b) (v:=vn) (H:=H)
+    ·(om955 ho yy)
+    ·(om955 hi)
+    ·(om955 hn)
+    ·(om955 hy)
+    ·(om955 hy)
+    ·(om955 ha)
+    ·(om955 hn)
+    ·(om955 ha)
+    ·(om955 cheap ho yy)
+    ·(om955 hu hw)
+    ·(om955 kd)
+    ·(om955 rel)
+    ·(om955 hz)
+    ·(om955 pl hw hu hm)
+    ·(om955 tp)
     ·by_cases pos:0<pole₀
-     ·have cap:=(pc pos).2; clear * - cap ft hz yy hy; omega
-     ·clear * - pos hp hi ha hy; omega
-    ·clear * - ft; omega
-    ·clear * - ro; omega
-    ·exact row49F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; omega) (by clear * - til je; omega) pole
-    ·exact row50F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost48 tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; omega) (by clear * - til je; omega) pole
-    ·have c:=row46FC p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; omega) (by clear * - til je; omega) pole
+     ·have cap:=(pc pos).2; (om955 cap ft hz yy hy)
+     ·(om955 pos hp hi ha hy)
+    ·(om955 ft)
+    ·(om955 ro)
+    ·exact row49F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (by om955 angle we) (by om955 til je) pole
+    ·exact row50F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost48 tiny hn hc ex hex site tp ro one sharp even flat go (by om955 angle we) (by om955 til je) pole
+    ·have c:=uBFF p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (by om955 angle we) (by om955 til je) pole
      linarith only[c]
-    ·exact row48F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost48 tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; omega) (by clear * - til je; omega) pole
-    ·clear * - de flat; omega
-    ·clear * - hp hm hh; omega
-    ·clear * - pc gg; omega
-    ·clear * - bo hw hq gg ho yy; omega
-    ·clear * - hi bs; omega
-    ·clear * - even kd hm; omega
-    ·clear * - hn; omega
-    ·clear * - hn; omega
-    ·clear * - hn; omega
-    ·clear * - til je; omega
-    ·clear * - til je go; omega
-    ·clear * - de; omega
-    ·clear * - de; omega
-   ·exact row49F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; omega) (by clear * - til je; omega) pole
+    ·exact row48F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost48 tiny hn hc ex hex site tp ro one sharp even flat go (by om955 angle we) (by om955 til je) pole
+    ·(om955 de flat)
+    ·(om955 hp hm hh)
+    ·(om955 pc gg)
+    ·(om955 bo hw hq gg ho yy)
+    ·(om955 hi bs)
+    ·(om955 even kd hm)
+    ·(om955 hn)
+    ·(om955 hn)
+    ·(om955 hn)
+    ·(om955 til je)
+    ·(om955 til je go)
+    ·(om955 de)
+    ·(om955 de)
+   ·exact row49F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (by om955 angle we) (by om955 til je) pole
   | root41 =>
    obtain ⟨we0,flat,go,pay⟩:=pt
-   have even:(k+2*a)%4=0:=by clear * - we we0; omega
+   have even:(k+2*a)%4=0:=by (om955 we we0)
    cases flag
    ·have ha:=p.leading
     have hh:=p.middle
@@ -545,73 +543,73 @@ private theorem combine (p:Rows) (bs:0≤b∧b ≤ i)
     have vb:vn≤v:=pay
     suffices cur:0≤10*k-7*l-pole₀+4*a+9*d-7*o-2*(a%2)+39*i-6*b+10*zd+5*vn by
      change 0≤10*k-7*l-pole₀+4*a+9*d-7*o-2*(a%2)+39*i-6*b+10*zd+5*v
-     clear * - cur vb; omega
-    apply frame521 (o:=o) (g:=g) (a:=a) (y:=y) (m:=m) (k:=k) (l:=l) (R:=R) (T:=T) (d:=d) (pole₀:=pole₀) (π₀:=π₀) (zd:=zd) (i:=i) (e:=e) (b:=b) (v:=vn) (H:=H)
-    ·clear * - ho yy; omega
-    ·clear * - hi; omega
-    ·clear * - bs; omega
-    ·clear * - hi; omega
-    ·clear * - hn; omega
-    ·clear * - hc; omega
-    ·clear * - g0; omega
-    ·clear * - hf hh; omega
-    ·clear * - rel; omega
-    ·clear * - pl hw hu hm; omega
-    ·clear * - tp; omega
-    ·clear * - ft; omega
+     (om955 cur vb)
+    apply uCGi (o:=o) (g:=g) (a:=a) (y:=y) (m:=m) (k:=k) (l:=l) (R:=R) (T:=T) (d:=d) (pole₀:=pole₀) (π₀:=π₀) (zd:=zd) (i:=i) (e:=e) (b:=b) (v:=vn) (H:=H)
+    ·(om955 ho yy)
+    ·(om955 hi)
+    ·(om955 bs)
+    ·(om955 hi)
+    ·(om955 hn)
+    ·(om955 hc)
+    ·(om955 g0)
+    ·(om955 hf hh)
+    ·(om955 rel)
+    ·(om955 pl hw hu hm)
+    ·(om955 tp)
+    ·(om955 ft)
     ·exact row48R (H:=H) (Ex:=Ex) p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost48 tiny hn hc ex hex site tp ro one sharp even flat go (show g-zd-(g-zd)%4≤vn from le_rfl)
     ·exact row47R (H:=H) (Ex:=Ex) p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (show g-zd-(g-zd)%4≤vn from le_rfl)
-    ·exact row46RB (H:=H) (Ex:=Ex) p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (show g-zd-(g-zd)%4≤vn from le_rfl)
+    ·exact uBFG (H:=H) (Ex:=Ex) p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (show g-zd-(g-zd)%4≤vn from le_rfl)
     ·exact row49R (H:=H) (Ex:=Ex) p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (show g-zd-(g-zd)%4≤vn from le_rfl)
-    ·clear * - hp hm hh; omega
-    ·clear * - pc gg; omega
-    ·clear * - bo hw hq gg ho yy; omega
-    ·clear * - hn; omega
-    ·clear * - hy; omega
-    ·clear * - ha; omega
-    ·clear * - ha hh hf ho hy hi yy; omega
-    ·clear * - hz; omega
-    ·clear * - even kd hi hm; omega
-    ·clear * - po hw; omega
-    ·clear * - kd; omega
-    ·clear * - bs hi hm boost48; omega
-    ·clear * - de go; omega
-    ·clear * - flat de; omega
-    ·clear * - de; omega
-    ·clear * - even; omega
-    ·clear * - hn; omega
+    ·(om955 hp hm hh)
+    ·(om955 pc gg)
+    ·(om955 bo hw hq gg ho yy)
+    ·(om955 hn)
+    ·(om955 hy)
+    ·(om955 ha)
+    ·(om955 ha hh hf ho hy hi yy)
+    ·(om955 hz)
+    ·(om955 even kd hi hm)
+    ·(om955 po hw)
+    ·(om955 kd)
+    ·(om955 bs hi hm boost48)
+    ·(om955 de go)
+    ·(om955 flat de)
+    ·(om955 de)
+    ·(om955 even)
+    ·(om955 hn)
    ·exact row47R p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go pay
   | tilt41 =>
    obtain ⟨we0,flat,go,ξ,ψ,xe,ye,lc,lv⟩:=pt
-   have even:(k+2*a)%4=0:=by clear * - we we0; omega
+   have even:(k+2*a)%4=0:=by (om955 we we0)
    cases flag
    ·exact row50T p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost48 tiny hn hc ex hex site tp ro one sharp even go
-     (row47T (ξ:=ξ) (ψ:=ψ) p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - xe we; omega) (by clear * - ye je; omega) lc lv)
-   ·exact row47T (ξ:=ξ) (ψ:=ψ) p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - xe we; omega) (by clear * - ye je; omega) lc lv
+     (row47T (ξ:=ξ) (ψ:=ψ) p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (by om955 xe we) (by om955 ye je) lc lv)
+   ·exact row47T (ξ:=ξ) (ψ:=ψ) p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (by om955 xe we) (by om955 ye je) lc lv
   | product =>
-   have ke:k%2=0:=by clear * - we; omega
-   have prior:=cutProduct37 p bs g0 gg yy at_node rel par z0 boost tiny ke v pt
+   have ke:k%2=0:=by (om955 we)
+   have prior:=uBkH p bs g0 gg yy at_node rel par z0 boost tiny ke v pt
    cases flag
    ·exact row50P p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost48 tiny hn hc ex hex site tp ro one sharp ke pt
    ·exact row47P p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp ke pt
   | quotient =>
-   have even:k%2=0:=by clear * - we; omega
+   have even:k%2=0:=by (om955 we)
    have b1:=rowQuotient p bs g0 gg yy at_node rel par z0 boost tiny even v pt.1 pt.2
-   have b2:=cutQuotient37 p bs g0 gg yy at_node rel par z0 boost tiny even v pt.1 pt.2
+   have b2:=uBkI p bs g0 gg yy at_node rel par z0 boost tiny even v pt.1 pt.2
    cases flag
    ·exact row49Q p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even pt.1 pt.2
-   ·exact shortBound41 p bs g0 gg yy at_node rel par z0 boost tiny even v pt.1 pt.2
+   ·exact uAly p bs g0 gg yy at_node rel par z0 boost tiny even v pt.1 pt.2
   | logarithm =>
    have dw:W-W%2-J-g+zd≤v:=by
     have h:W-W%2-J-(g-zd)≤v:=pt.2.1
     clear * - h
     omega
    exact rowLog p bs g0 gg yy at_node rel par z0 boost tiny v J W H hn je
-    (by clear * - we; omega) pt.1 dw pt.2.2
+    (by om955 we) pt.1 dw pt.2.2
  cases t with
  | fourth =>
   obtain ⟨we0,_,flat,_,go,angle,til⟩:=pt
-  have even:(k+2*a)%4=0:=by clear * - we we0; omega
+  have even:(k+2*a)%4=0:=by (om955 we we0)
   cases flag
   ·have ha:=p.leading
    have hh:=p.middle
@@ -630,35 +628,35 @@ private theorem combine (p:Rows) (bs:0≤b∧b ≤ i)
    have hq:=p.second_wronskian
    have pc:=p.second_companion
    have hi:=p.site
-   apply frame510 (o:=o) (g:=g) (a:=a) (y:=y) (m:=m) (k:=k) (l:=l) (R:=R) (d:=d) (pole₀:=pole₀) (π₀:=π₀) (zd:=zd) (i:=i) (e:=e) (b:=b) (H:=H)
-   ·clear * - ho yy; omega
-   ·clear * - hi; omega
-   ·clear * - hn; omega
-   ·clear * - hy; omega
-   ·clear * - hn; omega
-   ·clear * - ha; omega
-   ·clear * - hm; omega
-   ·clear * - hu hw; omega
-   ·clear * - kd; omega
-   ·clear * - hi hy ha hf ho hh yy; omega
-   ·clear * - hz; omega
+   apply uAvv (o:=o) (g:=g) (a:=a) (y:=y) (m:=m) (k:=k) (l:=l) (R:=R) (d:=d) (pole₀:=pole₀) (π₀:=π₀) (zd:=zd) (i:=i) (e:=e) (b:=b) (H:=H)
+   ·(om955 ho yy)
+   ·(om955 hi)
+   ·(om955 hn)
+   ·(om955 hy)
+   ·(om955 hn)
+   ·(om955 ha)
+   ·(om955 hm)
+   ·(om955 hu hw)
+   ·(om955 kd)
+   ·(om955 hi hy ha hf ho hh yy)
+   ·(om955 hz)
    ·by_cases pos:0<pole₀
-    ·have cap:=(pc pos).2; clear * - cap ft hz yy hy; omega
-    ·clear * - pos hp hi ha hy; omega
-   ·exact row49F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; omega) (by clear * - til je; omega) pole
-   ·exact row50F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost48 tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; omega) (by clear * - til je; omega) pole
-   ·clear * - hp hm hh; omega
-   ·clear * - pl hw; omega
-   ·clear * - pole; omega
-   ·clear * - bo hw hq gg ho yy; omega
-   ·clear * - hi bs; omega
-   ·clear * - even kd hi hm; omega
-  ·have c:=row46FC p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; omega) (by clear * - til je; omega) pole
+    ·have cap:=(pc pos).2; (om955 cap ft hz yy hy)
+    ·(om955 pos hp hi ha hy)
+   ·exact row49F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (by om955 angle we) (by om955 til je) pole
+   ·exact row50F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost48 tiny hn hc ex hex site tp ro one sharp even flat go (by om955 angle we) (by om955 til je) pole
+   ·(om955 hp hm hh)
+   ·(om955 pl hw)
+   ·(om955 pole)
+   ·(om955 bo hw hq gg ho yy)
+   ·(om955 hi bs)
+   ·(om955 even kd hi hm)
+  ·have c:=uBFF p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (by om955 angle we) (by om955 til je) pole
    change 0≤9*k-12*pole₀+2*a+4*d-2*(a%2)+30*i+2*H
    linarith only[c]
  | eighth52 =>
   obtain ⟨we0,_,flat,deep,go,angle,til⟩:=pt
-  have even:(k+2*a)%4=0:=by clear * - we we0; omega
+  have even:(k+2*a)%4=0:=by (om955 we we0)
   cases flag
   ·have ha:=p.leading
    have hh:=p.middle
@@ -677,29 +675,29 @@ private theorem combine (p:Rows) (bs:0≤b∧b ≤ i)
    have hq:=p.second_wronskian
    have pc:=p.second_companion
    have hi:=p.site
-   apply frame510 (o:=o) (g:=g) (a:=a) (y:=y) (m:=m) (k:=k) (l:=l) (R:=R) (d:=d) (pole₀:=pole₀) (π₀:=π₀) (zd:=zd) (i:=i) (e:=e) (b:=b) (H:=H)
-   ·clear * - ho yy; omega
-   ·clear * - hi; omega
-   ·clear * - hn; omega
-   ·clear * - hy; omega
-   ·clear * - hn; omega
-   ·clear * - ha; omega
-   ·clear * - hm; omega
-   ·clear * - hu hw; omega
-   ·clear * - kd; omega
-   ·clear * - hi hy ha hf ho hh yy; omega
-   ·clear * - hz; omega
+   apply uAvv (o:=o) (g:=g) (a:=a) (y:=y) (m:=m) (k:=k) (l:=l) (R:=R) (d:=d) (pole₀:=pole₀) (π₀:=π₀) (zd:=zd) (i:=i) (e:=e) (b:=b) (H:=H)
+   ·(om955 ho yy)
+   ·(om955 hi)
+   ·(om955 hn)
+   ·(om955 hy)
+   ·(om955 hn)
+   ·(om955 ha)
+   ·(om955 hm)
+   ·(om955 hu hw)
+   ·(om955 kd)
+   ·(om955 hi hy ha hf ho hh yy)
+   ·(om955 hz)
    ·by_cases pos:0<pole₀
-    ·have cap:=(pc pos).2; clear * - cap ft hz yy hy; omega
-    ·clear * - pos hp hi ha hy; omega
-   ·exact row49F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; omega) (by clear * - til je; omega) pole
-   ·exact row50F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost48 tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; omega) (by clear * - til je; omega) pole
-   ·clear * - hp hm hh; omega
-   ·clear * - pl hw; omega
-   ·clear * - pole; omega
-   ·clear * - bo hw hq gg ho yy; omega
-   ·clear * - hi bs; omega
-   ·clear * - even kd hi hm; omega
+    ·have cap:=(pc pos).2; (om955 cap ft hz yy hy)
+    ·(om955 pos hp hi ha hy)
+   ·exact row49F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (by om955 angle we) (by om955 til je) pole
+   ·exact row50F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost48 tiny hn hc ex hex site tp ro one sharp even flat go (by om955 angle we) (by om955 til je) pole
+   ·(om955 hp hm hh)
+   ·(om955 pl hw)
+   ·(om955 pole)
+   ·(om955 bo hw hq gg ho yy)
+   ·(om955 hi bs)
+   ·(om955 even kd hi hm)
   ·have ha:=p.leading
    have hh:=p.middle
    have hm:=p.plane
@@ -719,41 +717,41 @@ private theorem combine (p:Rows) (bs:0≤b∧b ≤ i)
    have pc:=p.second_companion
    have hi:=p.site
    change 0≤7*k-2*l-5*pole₀+2*a-2*(a%2)+24*i-8*b+R
-   apply frame528 (o:=o) (g:=g) (a:=a) (y:=y) (m:=m) (k:=k) (l:=l) (R:=R) (T:=T) (d:=d) (pole₀:=pole₀) (π₀:=π₀) (zd:=zd) (i:=i) (e:=e) (b:=b) (H:=H)
-   ·clear * - ho yy; omega
-   ·clear * - hi; omega
-   ·clear * - hc; omega
-   ·clear * - hy; omega
-   ·clear * - hn; omega
-   ·clear * - ha; omega
-   ·clear * - cheap ho yy; omega
-   ·clear * - hf hh; omega
-   ·clear * - rel; omega
-   ·clear * - hz; omega
-   ·clear * - pl hw hu hm; omega
-   ·clear * - tp; omega
-   ·clear * - ft; omega
-   ·clear * - ro; omega
-   ·exact row50F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost48 tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; omega) (by clear * - til je; omega) pole
-   ·exact cutC45 p g0 gg yy even (fun e => (at_node e).1) sharp bs boost one flat tp ro H hn hc (by clear * - angle we; omega)
-   ·exact row48F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost48 tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - angle we; omega) (by clear * - til je; omega) pole
-   ·clear * - hp hm hh; omega
-   ·clear * - pc gg; omega
-   ·clear * - bs hi boost48 kd hm; omega
-   ·clear * - pole; omega
-   ·clear * - bo hw hq gg ho yy; omega
-   ·clear * - hi bs; omega
-   ·clear * - even kd hm; omega
+   apply uCGl (o:=o) (g:=g) (a:=a) (y:=y) (m:=m) (k:=k) (l:=l) (R:=R) (T:=T) (d:=d) (pole₀:=pole₀) (π₀:=π₀) (zd:=zd) (i:=i) (e:=e) (b:=b) (H:=H)
+   ·(om955 ho yy)
+   ·(om955 hi)
+   ·(om955 hc)
+   ·(om955 hy)
+   ·(om955 hn)
+   ·(om955 ha)
+   ·(om955 cheap ho yy)
+   ·(om955 hf hh)
+   ·(om955 rel)
+   ·(om955 hz)
+   ·(om955 pl hw hu hm)
+   ·(om955 tp)
+   ·(om955 ft)
+   ·(om955 ro)
+   ·exact row50F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost48 tiny hn hc ex hex site tp ro one sharp even flat go (by om955 angle we) (by om955 til je) pole
+   ·exact cutC45 p g0 gg yy even (fun e => (at_node e).1) sharp bs boost one flat tp ro H hn hc (by om955 angle we)
+   ·exact row48F p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost48 tiny hn hc ex hex site tp ro one sharp even flat go (by om955 angle we) (by om955 til je) pole
+   ·(om955 hp hm hh)
+   ·(om955 pc gg)
+   ·(om955 bs hi boost48 kd hm)
+   ·(om955 pole)
+   ·(om955 bo hw hq gg ho yy)
+   ·(om955 hi bs)
+   ·(om955 even kd hm)
    ·have nod:=fun (h:e=1) => (at_node h).1; clear * - nod hi g0; by_cases hg:0<g<;>simp only[hg,ite_true,ite_false] at nod<;>omega
-   ·clear * - even kd hi hm; omega
-   ·clear * - po hw; omega
-   ·clear * - par; omega
-   ·clear * - hn; omega
-   ·clear * - til je; omega
-   ·clear * - deep; omega
+   ·(om955 even kd hi hm)
+   ·(om955 po hw)
+   ·(om955 par)
+   ·(om955 hn)
+   ·(om955 til je)
+   ·(om955 deep)
  | root41 =>
   obtain ⟨we0,flat,go,pay⟩:=pt
-  have even:(k+2*a)%4=0:=by clear * - we we0; omega
+  have even:(k+2*a)%4=0:=by (om955 we we0)
   cases flag
   ·have ha:=p.leading
    have hh:=p.middle
@@ -775,40 +773,40 @@ private theorem combine (p:Rows) (bs:0≤b∧b ≤ i)
    have vb:vn≤v:=pay
    suffices cur:0≤11*k-16*pole₀+4*a+8*d-2*(a%2)+40*i-4*b+8*zd+4*vn by
     change 0≤11*k-16*pole₀+4*a+8*d-2*(a%2)+40*i-4*b+8*zd+4*v
-    clear * - cur vb; omega
-   apply frame511 (o:=o) (g:=g) (a:=a) (y:=y) (m:=m) (k:=k) (l:=l) (R:=R) (d:=d) (pole₀:=pole₀) (zd:=zd) (i:=i) (e:=e) (b:=b) (v:=vn) (H:=H)
-   ·clear * - ho yy; omega
-   ·clear * - hi; omega
-   ·clear * - hc; omega
-   ·clear * - hy; omega
-   ·clear * - g0; omega
-   ·clear * - ha; omega
-   ·clear * - hm; omega
-   ·clear * - hu hw; omega
-   ·clear * - kd; omega
+    (om955 cur vb)
+   apply uCGe (o:=o) (g:=g) (a:=a) (y:=y) (m:=m) (k:=k) (l:=l) (R:=R) (d:=d) (pole₀:=pole₀) (zd:=zd) (i:=i) (e:=e) (b:=b) (v:=vn) (H:=H)
+   ·(om955 ho yy)
+   ·(om955 hi)
+   ·(om955 hc)
+   ·(om955 hy)
+   ·(om955 g0)
+   ·(om955 ha)
+   ·(om955 hm)
+   ·(om955 hu hw)
+   ·(om955 kd)
    ·exact row48R (H:=H) (Ex:=Ex) p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost48 tiny hn hc ex hex site tp ro one sharp even flat go (show g-zd-(g-zd)%4≤vn from le_rfl)
    ·exact row47R p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (show g-zd-(g-zd)%4≤vn from le_rfl)
    ·exact row49R p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (show g-zd-(g-zd)%4≤vn from le_rfl)
-   ·clear * - hl hw; omega
-   ·clear * - ha bs hi boost48 kd; omega
-   ·clear * - pole; omega
-   ·clear * - bo hw hq gg ho yy; omega
-   ·clear * - hn; omega
-   ·clear * - hi bs; omega
-   ·clear * - ha hh hf ho hy hi yy; omega
-   ·clear * - hz; omega
+   ·(om955 hl hw)
+   ·(om955 ha bs hi boost48 kd)
+   ·(om955 pole)
+   ·(om955 bo hw hq gg ho yy)
+   ·(om955 hn)
+   ·(om955 hi bs)
+   ·(om955 ha hh hf ho hy hi yy)
+   ·(om955 hz)
    ·have nod:=fun (h:e=1) => (at_node h).1; clear * - nod hi g0; by_cases hg:0<g<;>simp only[hg,ite_true,ite_false] at nod<;>omega
-   ·clear * - po hw; omega
-   ·clear * - de go; omega
-   ·clear * - de even; omega
-   ·clear * - de; omega
-   ·clear * - hn; omega
-   ·clear * - de even; omega
-   ·clear * - hn; omega
-   ·clear * - hn; omega
-  ·exact row46RB p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go pay
+   ·(om955 po hw)
+   ·(om955 de go)
+   ·(om955 de even)
+   ·(om955 de)
+   ·(om955 hn)
+   ·(om955 de even)
+   ·(om955 hn)
+   ·(om955 hn)
+  ·exact uBFG p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go pay
  | product =>
-  have ke:k%2=0:=by clear * - we; omega
+  have ke:k%2=0:=by (om955 we)
   cases flag
   ·have hh:=p.middle
    have hm:=p.plane
@@ -818,26 +816,26 @@ private theorem combine (p:Rows) (bs:0≤b∧b ≤ i)
    have hp:=p.quartic
    have hi:=p.site
    change R+T-(R+T)%2≤v at pt
-   apply frame514 (o:=o) (a:=a) (m:=m) (k:=k) (l:=l) (R:=R) (T:=T) (d:=d) (pole₀:=pole₀) (π₀:=π₀) (i:=i) (e:=e) (b:=b) (v:=v)
-   ·clear * - hi; omega
-   ·clear * - bs; omega
-   ·clear * - hi; omega
-   ·clear * - hn; omega
-   ·clear * - hm; omega
-   ·clear * - kd; omega
-   ·clear * - pl hu hm; omega
-   ·clear * - tp; omega
-   ·clear * - ro; omega
+   apply uCGh (o:=o) (a:=a) (m:=m) (k:=k) (l:=l) (R:=R) (T:=T) (d:=d) (pole₀:=pole₀) (π₀:=π₀) (i:=i) (e:=e) (b:=b) (v:=v)
+   ·(om955 hi)
+   ·(om955 bs)
+   ·(om955 hi)
+   ·(om955 hn)
+   ·(om955 hm)
+   ·(om955 kd)
+   ·(om955 pl hu hm)
+   ·(om955 tp)
+   ·(om955 ro)
    ·exact row46P p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp ke pt
    ·exact row47P p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp ke pt
    ·exact row50P p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost48 tiny hn hc ex hex site tp ro one sharp ke pt
-   ·clear * - pt; omega
-   ·clear * - hp hm hh; omega
-   ·clear * - pole; omega
-  ·exact product45 p yy bs ke (product41 p yy bs ke tp boost (fun e => (at_node e).1) ro pt)
+   ·(om955 pt)
+   ·(om955 hp hm hh)
+   ·(om955 pole)
+  ·exact uDAF p yy bs ke (uDAE p yy bs ke tp boost (fun e => (at_node e).1) ro pt)
  | even =>
   obtain ⟨we0,rt,go,ju,U,eq,u⟩:=pt
-  have even:(k+2*a)%4=0:=by clear * - we we0; omega
+  have even:(k+2*a)%4=0:=by (om955 we we0)
   cases flag
   ·have ha:=p.leading
    have hh:=p.middle
@@ -858,41 +856,41 @@ private theorem combine (p:Rows) (bs:0≤b∧b ≤ i)
    have vb:vn≤v:=u
    suffices cur:0≤6*k-3*pole₀+2*a+d+22*i-4*b+5*vn by
     change 0≤6*k-3*pole₀+2*a+d+22*i-4*b+5*v
-    clear * - cur vb; omega
-   apply frame513 (o:=o) (g:=g) (a:=a) (y:=y) (m:=m) (k:=k) (R:=R) (T:=T) (d:=d) (pole₀:=pole₀) (π₀:=π₀) (i:=i) (e:=e) (b:=b) (v:=vn)
-   ·clear * - ho yy; omega
-   ·clear * - hi; omega
-   ·clear * - bs; omega
-   ·clear * - hi; omega
-   ·clear * - hi; omega
-   ·clear * - hm; omega
-   ·clear * - kd; omega
-   ·clear * - hf hh; omega
-   ·clear * - tp; omega
-   ·clear * - ft; omega
-   ·clear * - ro; omega
-   ·exact row47E2 (U:=U) p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even eq (show T+U-U%2≤vn from le_rfl)
-   ·clear * - de eq; omega
-   ·clear * - hp hm hh; omega
-   ·clear * - pl hw; omega
-   ·clear * - ha bs hi boost48 kd; omega
-   ·clear * - bo hw hq gg ho yy; omega
-   ·clear * - hy; omega
-   ·clear * - ha; omega
-   ·clear * - ha; omega
-   ·clear * - ha hh hf ho hy hi yy; omega
-   ·clear * - g0; omega
-   ·clear * - even kd hi hm; omega
-   ·clear * - even kd hi hm; omega
-   ·clear * - de; omega
-   ·clear * - de; omega
-  ·exact row47E1 (U:=U) p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even eq u
+    (om955 cur vb)
+   apply uCGg (o:=o) (g:=g) (a:=a) (y:=y) (m:=m) (k:=k) (R:=R) (T:=T) (d:=d) (pole₀:=pole₀) (π₀:=π₀) (i:=i) (e:=e) (b:=b) (v:=vn)
+   ·(om955 ho yy)
+   ·(om955 hi)
+   ·(om955 bs)
+   ·(om955 hi)
+   ·(om955 hi)
+   ·(om955 hm)
+   ·(om955 kd)
+   ·(om955 hf hh)
+   ·(om955 tp)
+   ·(om955 ft)
+   ·(om955 ro)
+   ·exact uBFH (U:=U) p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even eq (show T+U-U%2≤vn from le_rfl)
+   ·(om955 de eq)
+   ·(om955 hp hm hh)
+   ·(om955 pl hw)
+   ·(om955 ha bs hi boost48 kd)
+   ·(om955 bo hw hq gg ho yy)
+   ·(om955 hy)
+   ·(om955 ha)
+   ·(om955 ha)
+   ·(om955 ha hh hf ho hy hi yy)
+   ·(om955 g0)
+   ·(om955 even kd hi hm)
+   ·(om955 even kd hi hm)
+   ·(om955 de)
+   ·(om955 de)
+  ·exact uDIY (U:=U) p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even eq u
  | tilt41 =>
   obtain ⟨we0,flat,go,ξ,ψ,xe,ye,lc,lv⟩:=pt
-  have even:(k+2*a)%4=0:=by clear * - we we0; omega
+  have even:(k+2*a)%4=0:=by (om955 we we0)
   have hθ:=p.wronskian
   cases flag
-  ·exact row46TB (ξ:=ξ) (ψ:=ψ) p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (by clear * - xe we; omega) (by clear * - ye je; omega) lc lv
+  ·exact uDIX (ξ:=ξ) (ψ:=ψ) p g0 gg yy bs (fun e => (at_node e).1) rel par z0 boost tiny hn hc ex hex site tp ro one sharp even flat go (by om955 xe we) (by om955 ye je) lc lv
   ·have ha:=p.leading
    have hh:=p.middle
    have hm:=p.plane
@@ -905,29 +903,29 @@ private theorem combine (p:Rows) (bs:0≤b∧b ≤ i)
    have pl:=p.polar_lower
    have pc:=p.second_companion
    have hi:=p.site
-   apply frame512 (o:=o) (g:=g) (a:=a) (y:=y) (m:=m) (k:=k) (l:=l) (R:=R) (T:=T) (d:=d) (pole₀:=pole₀) (zd:=zd) (i:=i) (b:=b) (v:=v) (H:=H)
-   ·clear * - ho yy; omega
-   ·clear * - hi; omega
-   ·clear * - bs; omega
-   ·clear * - hn; omega
-   ·clear * - hy; omega
-   ·clear * - hn; omega
-   ·clear * - ha; omega
-   ·clear * - cheap ho yy; omega
-   ·clear * - kd; omega
-   ·clear * - hf hh; omega
-   ·clear * - rel; omega
-   ·clear * - hz; omega
-   ·clear * - pl hu hm; omega
+   apply uCGf (o:=o) (g:=g) (a:=a) (y:=y) (m:=m) (k:=k) (l:=l) (R:=R) (T:=T) (d:=d) (pole₀:=pole₀) (zd:=zd) (i:=i) (b:=b) (v:=v) (H:=H)
+   ·(om955 ho yy)
+   ·(om955 hi)
+   ·(om955 bs)
+   ·(om955 hn)
+   ·(om955 hy)
+   ·(om955 hn)
+   ·(om955 ha)
+   ·(om955 cheap ho yy)
+   ·(om955 kd)
+   ·(om955 hf hh)
+   ·(om955 rel)
+   ·(om955 hz)
+   ·(om955 pl hu hm)
    ·exact rowBase p bs g0 gg yy at_node rel par z0 boost tiny
-   ·exact tiltplus45 p yy gg.symm g0 rel par even tp sharp (fun e => (at_node e).1) flat go H ξ ψ hn hc (by clear * - xe we; omega) (by clear * - ye je hθ; omega) lc lv
-   ·exact tilt41 p yy gg.symm g0 rel par even tp sharp (fun e => (at_node e).1) flat go H ξ ψ hn hc (by clear * - xe we; omega) (by clear * - ye je hθ; omega) lc lv
-   ·clear * - lc; omega
-   ·clear * - lv xe we ye je hθ; omega
-   ·clear * - pc gg; omega
+   ·exact uDi8 p yy gg.symm g0 rel par even tp sharp (fun e => (at_node e).1) flat go H ξ ψ hn hc (by om955 xe we) (by om955 ye je hθ) lc lv
+   ·exact tilt41 p yy gg.symm g0 rel par even tp sharp (fun e => (at_node e).1) flat go H ξ ψ hn hc (by om955 xe we) (by om955 ye je hθ) lc lv
+   ·(om955 lc)
+   ·(om955 lv xe we ye je hθ)
+   ·(om955 pc gg)
  | _ => exact le_rfl
 set_option maxHeartbeats 22500000 in
-private theorem combine53 (p:Rows) (bs:0≤b∧b ≤ i)
+private theorem uBgS (p:Rows) (bs:0≤b∧b ≤ i)
   (g0:0≤g) (gg:g=g₂) (yy:y=j)
   (at_node:e=1 → y=(if 0<g then 1 else 0)∧j=(if 0<g₂ then 1 else 0))
   (rel:l≤2*pole₀-o) (par:l%2=y) (z0:0≤pole₀)
@@ -948,9 +946,9 @@ private theorem combine53 (p:Rows) (bs:0≤b∧b ≤ i)
   0  ≤  15*k-20*pole₀+3*a+6*d+2*o-a%2+50*i-2*b∧a%2≤o-d+i ∧
   ∀ (flag:Bool) (t:Route) (v J W:ℤ),2*J=o-l+2*zd-2*a → 2*W=k+4*H-2*a →
    t.point (g-zd) J W R T v → (0  ≤  score flag t k l pole₀ a d o (a%2) i b zd v Ex R H ∧
-   0≤bonus43 flag t k l pole₀ a d (a%2) i b zd v H R T) ∧
-   ∀ (aux:Bool) (ww:ℤ),(t=.quotient→secondPoint53 aux R T ww) →
-   0≤extra53 aux t k l pole₀ a d o (a%2) i b zd R H v ww:=by
+   0≤ufZ flag t k l pole₀ a d (a%2) i b zd v H R T) ∧
+   ∀ (aux:Bool) (ww:ℤ),(t=.quotient→uAlb aux R T ww) →
+   0≤uey aux t k l pole₀ a d o (a%2) i b zd R H v ww:=by
  have old:=combine p bs g0 gg yy at_node rel par z0 boost48 tiny H hn Ex ex site tp ro hc hex one sharp pole
  refine ⟨old.1,old.2.1,?_⟩
  intro flag t v J W je we pt
@@ -976,16 +974,16 @@ private theorem combine53 (p:Rows) (bs:0≤b∧b ≤ i)
  have hp:=p.quartic
  have hl:=p.companion
  have hq:=p.second_wronskian
- have ke:k%2=0:=by clear * - we;omega
+ have ke:k%2=0:=by (om955 we)
  have pe0:m≤a+e-i∨(a+e-i-m)%2=0:=by
   by_cases lim:m≤a+e-i
   ·exact Or.inl lim
-  exact Or.inr (p.parity37 (by clear * - ha hi lim;omega) (by omega))
+  exact Or.inr (p.parity37 (by om955 ha hi lim) (by omega))
  have pol:=or_iff_not_imp_left.mpr (fun nn:¬pole₀≤0=>pole (lt_of_not_ge nn))
  have pol0:2*θ≥3*m∨θ-m-i-a=2*R:=by
   by_cases lim:2*θ≥3*m
   ·exact Or.inl lim
-  exact Or.inr (p.polar (by clear * - lim;omega))
+  exact Or.inr (p.polar (by om955 lim))
  have nd:e≠1∨y=(if 0<g then 1 else 0):=or_iff_not_imp_left.mpr (fun h=>(at_node (not_not.mp h)).1)
  have bo0:b≠1∨a≠0∨m+1≤k+2*i:=by
   by_cases hb:b=1
@@ -1007,696 +1005,696 @@ private theorem combine53 (p:Rows) (bs:0≤b∧b ≤ i)
  | logarithm => exact le_rfl
  | tilt41 =>
   change 0≤3*k-2*l+a+2*d-o-2*(a%2)+11*i
-  apply companionFrame53_3 (k:=k) (l:=l) (s:=pole₀) (a:=a) (d:=d) (o:=o) («Z»:=(a%2)) (i:=i) (b:=b) (e:=e)
-  ·clear * - hi; omega
-  ·clear * - bs; omega
-  ·clear * - hi; omega
-  ·clear * - hi; omega
-  ·clear * - ho hj; omega
-  ·clear * - ho yy hf hh; omega
-  ·clear * - hn; omega
-  ·clear * - ha; omega
-  ·clear * - rel; omega
-  ·clear * - cheap; omega
-  ·clear * - first; omega
-  ·clear * - hi;omega
-  ·clear * - hi;omega
+  apply uBge (k:=k) (l:=l) (s:=pole₀) (a:=a) (d:=d) (o:=o) («Z»:=(a%2)) (i:=i) (b:=b) (e:=e)
+  ·(om955 hi)
+  ·(om955 bs)
+  ·(om955 hi)
+  ·(om955 hi)
+  ·(om955 ho hj)
+  ·(om955 ho yy hf hh)
+  ·(om955 hn)
+  ·(om955 ha)
+  ·(om955 rel)
+  ·(om955 cheap)
+  ·(om955 first)
+  ·(om955 hi)
+  ·(om955 hi)
  | fourth =>
   let vn:ℤ:=R+T-(R-T)%8
   have de:vn=R+T-(R-T)%8:=rfl
   obtain ⟨we0,er,flat,deep,go,angle,til⟩:=pt
   have vb:vn≤v:=deep
   have can:Route.fourth.point (g-zd) J W R T vn:=⟨we0,er,flat,le_rfl,go,angle,til⟩
-  have even:(k+2*a)%4=0:=by clear * - we we0;omega
+  have even:(k+2*a)%4=0:=by (om955 we we0)
   have ar:=old.2.2 true .fourth vn J W je we can
   have br:=old.2.2 false .fourth vn J W je we can
   have u0:=ar.1
   have u1:=ar.2
   have u2:=br.1
   have u3:=br.2
-  simp only[score,bonus43,Bool.false_eq_true,ite_true,ite_false] at u0 u1 u2 u3
+  simp only[score,ufZ,Bool.false_eq_true,ite_true,ite_false] at u0 u1 u2 u3
   change 0≤8*k-l-4*pole₀+4*a+4*d-3*o-2*(a%2)+26*i-8*b+2*zd+2*R+2*v
-  suffices cur:0≤8*k-l-4*pole₀+4*a+4*d-3*o-2*(a%2)+26*i-8*b+2*zd+2*R+2*vn by clear * - cur vb;omega
-  apply companionFrame53_0 (k:=k) (l:=l) (s:=pole₀) (a:=a) (d:=d) (o:=o) («Z»:=(a%2)) (i:=i) (b:=b) (t:=zd) (R:=R) (H:=H) (T:=T) (v:=vn) (g:=g) (e:=e) (m:=m) (C:=π₀) (J:=J) (W:=W)
-  ·clear * - hi; omega
-  ·clear * - bs; omega
-  ·clear * - bs; omega
-  ·clear * - hi; omega
-  ·clear * - hi; omega
-  ·clear * - hn; omega
-  ·clear * - hc; omega
-  ·clear * - ho hj; omega
-  ·clear * - ho hj; omega
-  ·clear * - g0; omega
-  ·clear * - ha; omega
-  ·clear * - ho yy hf hh; omega
-  ·clear * - hn; omega
-  ·clear * - hn; omega
-  ·clear * - ha; omega
-  ·clear * - hm; omega
-  ·clear * - hu hw; omega
-  ·clear * - kd; omega
-  ·clear * - z0; omega
-  ·clear * - hz; omega
-  ·clear * - tp; omega
-  ·clear * - ro; omega
-  ·clear * - ft; omega
-  ·clear * - rel; omega
-  ·clear * - pl hu hm; omega
-  ·clear * - kd hm; omega
-  ·clear * - ho hj hf yy hh ha hi; omega
-  ·clear * - pl hu hm; omega
-  ·clear * - cheap; omega
-  ·clear * - first; omega
-  ·clear * - je; omega
-  ·clear * - je; omega
-  ·clear * - we; omega
-  ·clear * - we; omega
-  ·clear * - u0; omega
-  ·clear * - u3; omega
-  ·clear * - u1; omega
-  ·clear * - u2; omega
-  ·clear * - de flat; omega
-  ·clear * - pol; omega
-  ·clear * - hp hf ho yy; omega
-  ·clear * - hp hm hh; omega
-  ·clear * - hl hw; omega
-  ·clear * - pl hw; omega
-  ·clear * - pol0 hw; omega
-  ·clear * - nd ho yy hi g0; omega
-  ·clear * - bo0 bs hi ha; omega
-  ·clear * - bo1 bs hi hm; omega
-  ·clear * - oo bs hi ha ke kd hm; omega
-  ·clear * - pe0; omega
-  ·clear * - sc gg; omega
-  ·clear * - sc ho; omega
-  ·clear * - sharp hw hq gg ho yy; omega
-  ·clear * - pm0 hq gg; omega
-  ·clear * - pe0 bs hi bo1 ke ha; omega
-  ·clear * - pe0 kd ke hi; omega
-  ·clear * - de flat; omega
-  ·clear * - we0 even angle til go flat; omega
-  ·clear * - we0 even go angle til flat; omega
-  ·clear * - ke we0 even angle til go flat; omega
-  ·clear * - we0 even angle til go flat de; omega
-  ·clear * - ke we0 even angle til go flat; omega
-  ·clear * - ke we0 even angle til go flat; omega
-  ·clear * - we0 even go angle til flat; omega
-  ·clear * - we0 even go angle til flat; omega
-  ·clear * - we0 even angle til go flat; omega
-  ·clear * - we0 even angle til go flat; omega
-  ·clear * - ke we0 even angle til go flat; omega
-  ·clear * - ke we0 even angle til go flat; omega
-  ·clear * - ke we0 even go angle til flat; omega
-  ·clear * - ke we0 even angle til go flat; omega
-  ·clear * - we0 even angle til go flat; omega
-  ·clear * - we0 even angle til go flat; omega
-  ·clear * - ke we0 even angle til go flat; omega
-  ·clear * - we0 even angle til go flat; omega
-  ·clear * - we0 even angle til go flat; omega
-  ·clear * - we0 even angle til go flat; omega
-  ·clear * - ke we0 even angle til go flat; omega
-  ·clear * - we0 even angle til go flat; omega
-  ·clear * - ke we0 even angle til go flat; omega
-  ·clear * - ke we0 even angle til go flat; omega
-  ·clear * - ke we0 even angle til go flat; omega
-  ·clear * - ke we0 even angle til go flat; omega
-  ·clear * - ke we0 even angle til go flat; omega
-  ·clear * - we0 even angle til go flat; omega
-  ·clear * - we0 even angle til go flat; omega
-  ·clear * - we0 even go angle til flat; omega
-  ·clear * - we0 even angle til go flat; omega
-  ·clear * - we0 even angle til go flat; omega
-  ·clear * - ke we0 even go angle til flat; omega
-  ·clear * - par yy ho we0 even angle til go flat; omega
-  ·clear * - we0 even angle til go flat; omega
-  ·clear * - ke we0 even angle til go flat; omega
-  ·clear * - we0 even go angle til flat; omega
-  ·clear * - ke we0 even angle til go flat; omega
-  ·clear * - we0 even angle til go flat; omega
-  ·clear * - we0 even go angle til flat; omega
-  ·clear * - we0 even go angle til flat; omega
-  ·clear * - ke we0 even go angle til flat; omega
-  ·clear * - ke we0 even go angle til flat; omega
-  ·clear * - we0 even go angle til flat; omega
-  ·clear * - we0 even angle til go flat; omega
-  ·clear * - ke we0 even angle til go flat; omega
-  ·clear * - ke we0 even go angle til flat; omega
-  ·clear * - we0 even angle til go flat; omega
-  ·clear * - we0 even angle til go flat; omega
-  ·clear * - we0 even go angle til flat; omega
-  ·clear * - we0 even go angle til flat; omega
-  ·clear * - par yy ho we0 even angle til go flat; omega
-  ·clear * - we0 even angle til go flat; omega
-  ·clear * - pe0 we0 even angle til go flat; omega
-  ·clear * - we0 even angle til go flat; omega
-  ·clear * - ke we0 even go angle til flat; omega
-  ·clear * - ke we0 even angle til go flat; omega
-  ·clear * - we0 even go angle til flat; omega
-  ·clear * - we0 even go angle til flat; omega
-  ·clear * - ke we0 even angle til go flat; omega
-  ·clear * - par yy ho we0 even angle til go flat; omega
-  ·clear * - ke we0 even angle til go flat; omega
-  ·clear * - ke we0 even angle til go flat; omega
-  ·clear * - we0 even go angle til flat; omega
-  ·clear * - we0 even angle til go flat; omega
-  ·clear * - we0 even angle til go flat de; omega
-  ·clear * - pe0 we0 even go angle til flat; omega
-  ·clear * - we0 even angle til go flat de; omega
-  ·clear * - we0 even angle til go flat de; omega
-  ·clear * - ke we0 even angle til go flat; omega
-  ·clear * - we0 even angle til go flat; omega
-  ·clear * - ke we0 even angle til go flat; omega
-  ·clear * - par yy ho we0 even angle til go flat; omega
-  ·clear * - we0 even go angle til flat; omega
-  ·clear * - we0 even go angle til flat; omega
-  ·clear * - we0 even go angle til flat; omega
-  ·clear * - ke we0 even go angle til flat; omega
-  ·clear * - ke we0 even go angle til flat; omega
-  ·clear * - par yy ho we0 even angle til go flat; omega
-  ·clear * - ke we0 even go angle til flat; omega
-  ·clear * - we0 even angle til go flat; omega
-  ·clear * - we0 even angle til go flat; omega
-  ·clear * - pe0 we0 even angle til go flat; omega
-  ·clear * - ke we0 even angle til go flat; omega
-  ·clear * - we0 even angle til go flat; omega
-  ·clear * - we0 even angle til go flat; omega
-  ·clear * - we0 even go angle til flat; omega
-  ·clear * - ke we0 even go angle til flat; omega
-  ·clear * - we0 even go angle til flat; omega
-  ·clear * - ke we0 even angle til go flat de; omega
-  ·clear * - we0 even angle til go flat; omega
-  ·clear * - ke we0 even angle til go flat; omega
-  ·clear * - we0 even angle til go flat; omega
-  ·clear * - we0 even angle til go flat; omega
-  ·clear * - ke we0 even angle til go flat; omega
-  ·clear * - ke we0 even go angle til flat; omega
-  ·clear * - we0 even go angle til flat; omega
-  ·clear * - ke we0 even angle til go flat; omega
-  ·clear * - we0 even angle til go flat; omega
-  ·clear * - ke we0 even go angle til flat; omega
-  ·clear * - we0 even angle til go flat; omega
-  ·clear * - ke we0 even angle til go flat; omega
-  ·clear * - ke we0 even angle til go flat; omega
-  ·clear * - ke we0 even angle til go flat; omega
-  ·clear * - we0 even go angle til flat; omega
-  ·clear * - pe0 we0 even angle til go flat; omega
-  ·clear * - we0 even go angle til flat; omega
-  ·clear * - pe0 we0 even angle til go flat; omega
-  ·clear * - we0 even angle til go flat; omega
-  ·clear * - we0 even angle til go flat de; omega
-  ·clear * - we0 even go angle til flat; omega
-  ·clear * - we0 even angle til go flat; omega
-  ·clear * - we0 even go angle til flat; omega
-  ·clear * - ke we0 even go angle til flat; omega
-  ·clear * - ke we0 even angle til go flat; omega
-  ·clear * - we0 even go angle til flat; omega
-  ·clear * - we0 even angle til go flat; omega
-  ·clear * - we0 even angle til go flat; omega
-  ·clear * - pe0 we0 even angle til go flat; omega
-  ·clear * - we0 even go angle til flat; omega
-  ·clear * - ke we0 even angle til go flat; omega
-  ·clear * - we0 even angle til go flat de; omega
-  ·clear * - pe0 we0 even angle til go flat; omega
-  ·clear * - we0 even go angle til flat; omega
-  ·clear * - we0 even angle til go flat; omega
-  ·clear * - we0 even go angle til flat; omega
+  suffices cur:0≤8*k-l-4*pole₀+4*a+4*d-3*o-2*(a%2)+26*i-8*b+2*zd+2*R+2*vn by (om955 cur vb)
+  apply uBga (k:=k) (l:=l) (s:=pole₀) (a:=a) (d:=d) (o:=o) («Z»:=(a%2)) (i:=i) (b:=b) (t:=zd) (R:=R) (H:=H) (T:=T) (v:=vn) (g:=g) (e:=e) (m:=m) (C:=π₀) (J:=J) (W:=W)
+  ·(om955 hi)
+  ·(om955 bs)
+  ·(om955 bs)
+  ·(om955 hi)
+  ·(om955 hi)
+  ·(om955 hn)
+  ·(om955 hc)
+  ·(om955 ho hj)
+  ·(om955 ho hj)
+  ·(om955 g0)
+  ·(om955 ha)
+  ·(om955 ho yy hf hh)
+  ·(om955 hn)
+  ·(om955 hn)
+  ·(om955 ha)
+  ·(om955 hm)
+  ·(om955 hu hw)
+  ·(om955 kd)
+  ·(om955 z0)
+  ·(om955 hz)
+  ·(om955 tp)
+  ·(om955 ro)
+  ·(om955 ft)
+  ·(om955 rel)
+  ·(om955 pl hu hm)
+  ·(om955 kd hm)
+  ·(om955 ho hj hf yy hh ha hi)
+  ·(om955 pl hu hm)
+  ·(om955 cheap)
+  ·(om955 first)
+  ·(om955 je)
+  ·(om955 je)
+  ·(om955 we)
+  ·(om955 we)
+  ·(om955 u0)
+  ·(om955 u3)
+  ·(om955 u1)
+  ·(om955 u2)
+  ·(om955 de flat)
+  ·(om955 pol)
+  ·(om955 hp hf ho yy)
+  ·(om955 hp hm hh)
+  ·(om955 hl hw)
+  ·(om955 pl hw)
+  ·(om955 pol0 hw)
+  ·(om955 nd ho yy hi g0)
+  ·(om955 bo0 bs hi ha)
+  ·(om955 bo1 bs hi hm)
+  ·(om955 oo bs hi ha ke kd hm)
+  ·(om955 pe0)
+  ·(om955 sc gg)
+  ·(om955 sc ho)
+  ·(om955 sharp hw hq gg ho yy)
+  ·(om955 pm0 hq gg)
+  ·(om955 pe0 bs hi bo1 ke ha)
+  ·(om955 pe0 kd ke hi)
+  ·(om955 de flat)
+  ·(om955 we0 even angle til go flat)
+  ·(om955 we0 even go angle til flat)
+  ·(om955 ke we0 even angle til go flat)
+  ·(om955 we0 even angle til go flat de)
+  ·(om955 ke we0 even angle til go flat)
+  ·(om955 ke we0 even angle til go flat)
+  ·(om955 we0 even go angle til flat)
+  ·(om955 we0 even go angle til flat)
+  ·(om955 we0 even angle til go flat)
+  ·(om955 we0 even angle til go flat)
+  ·(om955 ke we0 even angle til go flat)
+  ·(om955 ke we0 even angle til go flat)
+  ·(om955 ke we0 even go angle til flat)
+  ·(om955 ke we0 even angle til go flat)
+  ·(om955 we0 even angle til go flat)
+  ·(om955 we0 even angle til go flat)
+  ·(om955 ke we0 even angle til go flat)
+  ·(om955 we0 even angle til go flat)
+  ·(om955 we0 even angle til go flat)
+  ·(om955 we0 even angle til go flat)
+  ·(om955 ke we0 even angle til go flat)
+  ·(om955 we0 even angle til go flat)
+  ·(om955 ke we0 even angle til go flat)
+  ·(om955 ke we0 even angle til go flat)
+  ·(om955 ke we0 even angle til go flat)
+  ·(om955 ke we0 even angle til go flat)
+  ·(om955 ke we0 even angle til go flat)
+  ·(om955 we0 even angle til go flat)
+  ·(om955 we0 even angle til go flat)
+  ·(om955 we0 even go angle til flat)
+  ·(om955 we0 even angle til go flat)
+  ·(om955 we0 even angle til go flat)
+  ·(om955 ke we0 even go angle til flat)
+  ·(om955 par yy ho we0 even angle til go flat)
+  ·(om955 we0 even angle til go flat)
+  ·(om955 ke we0 even angle til go flat)
+  ·(om955 we0 even go angle til flat)
+  ·(om955 ke we0 even angle til go flat)
+  ·(om955 we0 even angle til go flat)
+  ·(om955 we0 even go angle til flat)
+  ·(om955 we0 even go angle til flat)
+  ·(om955 ke we0 even go angle til flat)
+  ·(om955 ke we0 even go angle til flat)
+  ·(om955 we0 even go angle til flat)
+  ·(om955 we0 even angle til go flat)
+  ·(om955 ke we0 even angle til go flat)
+  ·(om955 ke we0 even go angle til flat)
+  ·(om955 we0 even angle til go flat)
+  ·(om955 we0 even angle til go flat)
+  ·(om955 we0 even go angle til flat)
+  ·(om955 we0 even go angle til flat)
+  ·(om955 par yy ho we0 even angle til go flat)
+  ·(om955 we0 even angle til go flat)
+  ·(om955 pe0 we0 even angle til go flat)
+  ·(om955 we0 even angle til go flat)
+  ·(om955 ke we0 even go angle til flat)
+  ·(om955 ke we0 even angle til go flat)
+  ·(om955 we0 even go angle til flat)
+  ·(om955 we0 even go angle til flat)
+  ·(om955 ke we0 even angle til go flat)
+  ·(om955 par yy ho we0 even angle til go flat)
+  ·(om955 ke we0 even angle til go flat)
+  ·(om955 ke we0 even angle til go flat)
+  ·(om955 we0 even go angle til flat)
+  ·(om955 we0 even angle til go flat)
+  ·(om955 we0 even angle til go flat de)
+  ·(om955 pe0 we0 even go angle til flat)
+  ·(om955 we0 even angle til go flat de)
+  ·(om955 we0 even angle til go flat de)
+  ·(om955 ke we0 even angle til go flat)
+  ·(om955 we0 even angle til go flat)
+  ·(om955 ke we0 even angle til go flat)
+  ·(om955 par yy ho we0 even angle til go flat)
+  ·(om955 we0 even go angle til flat)
+  ·(om955 we0 even go angle til flat)
+  ·(om955 we0 even go angle til flat)
+  ·(om955 ke we0 even go angle til flat)
+  ·(om955 ke we0 even go angle til flat)
+  ·(om955 par yy ho we0 even angle til go flat)
+  ·(om955 ke we0 even go angle til flat)
+  ·(om955 we0 even angle til go flat)
+  ·(om955 we0 even angle til go flat)
+  ·(om955 pe0 we0 even angle til go flat)
+  ·(om955 ke we0 even angle til go flat)
+  ·(om955 we0 even angle til go flat)
+  ·(om955 we0 even angle til go flat)
+  ·(om955 we0 even go angle til flat)
+  ·(om955 ke we0 even go angle til flat)
+  ·(om955 we0 even go angle til flat)
+  ·(om955 ke we0 even angle til go flat de)
+  ·(om955 we0 even angle til go flat)
+  ·(om955 ke we0 even angle til go flat)
+  ·(om955 we0 even angle til go flat)
+  ·(om955 we0 even angle til go flat)
+  ·(om955 ke we0 even angle til go flat)
+  ·(om955 ke we0 even go angle til flat)
+  ·(om955 we0 even go angle til flat)
+  ·(om955 ke we0 even angle til go flat)
+  ·(om955 we0 even angle til go flat)
+  ·(om955 ke we0 even go angle til flat)
+  ·(om955 we0 even angle til go flat)
+  ·(om955 ke we0 even angle til go flat)
+  ·(om955 ke we0 even angle til go flat)
+  ·(om955 ke we0 even angle til go flat)
+  ·(om955 we0 even go angle til flat)
+  ·(om955 pe0 we0 even angle til go flat)
+  ·(om955 we0 even go angle til flat)
+  ·(om955 pe0 we0 even angle til go flat)
+  ·(om955 we0 even angle til go flat)
+  ·(om955 we0 even angle til go flat de)
+  ·(om955 we0 even go angle til flat)
+  ·(om955 we0 even angle til go flat)
+  ·(om955 we0 even go angle til flat)
+  ·(om955 ke we0 even go angle til flat)
+  ·(om955 ke we0 even angle til go flat)
+  ·(om955 we0 even go angle til flat)
+  ·(om955 we0 even angle til go flat)
+  ·(om955 we0 even angle til go flat)
+  ·(om955 pe0 we0 even angle til go flat)
+  ·(om955 we0 even go angle til flat)
+  ·(om955 ke we0 even angle til go flat)
+  ·(om955 we0 even angle til go flat de)
+  ·(om955 pe0 we0 even angle til go flat)
+  ·(om955 we0 even go angle til flat)
+  ·(om955 we0 even angle til go flat)
+  ·(om955 we0 even go angle til flat)
  | eighth52 =>
   let vn:ℤ:=v
   have de:vn=v:=rfl
   obtain ⟨we0,er,flat,deep,go,angle,til⟩:=pt
   have can:Route.eighth52.point (g-zd) J W R T vn:=⟨we0,er,flat,deep,go,angle,til⟩
-  have even:(k+2*a)%4=0:=by clear * - we we0;omega
+  have even:(k+2*a)%4=0:=by (om955 we we0)
   have ar:=old.2.2 true .eighth52 vn J W je we can
   have br:=old.2.2 false .eighth52 vn J W je we can
   have u0:=ar.1
   have u1:=ar.2
   have u2:=br.1
   have u3:=br.2
-  simp only[score,bonus43,Bool.false_eq_true,ite_true,ite_false] at u0 u1 u2 u3
+  simp only[score,ufZ,Bool.false_eq_true,ite_true,ite_false] at u0 u1 u2 u3
   change 0≤22*k-9*l-10*pole₀+9*a+14*d-12*o+69*i-30*b+zd+4*R+4*H
-  apply companionFrame53_1 (k:=k) (l:=l) (s:=pole₀) (a:=a) (d:=d) (o:=o) («Z»:=(a%2)) (i:=i) (b:=b) (t:=zd) (R:=R) (H:=H) (T:=T) (g:=g) (e:=e) (m:=m) (C:=π₀) (W:=W)
-  ·clear * - bs; omega
-  ·clear * - hi; omega
-  ·clear * - hi; omega
-  ·clear * - hn; omega
-  ·clear * - hc; omega
-  ·clear * - ho hj; omega
-  ·clear * - ho hj; omega
-  ·clear * - g0; omega
-  ·clear * - ha; omega
-  ·clear * - ho yy hf hh; omega
-  ·clear * - hn; omega
-  ·clear * - hn; omega
-  ·clear * - ha; omega
-  ·clear * - hm; omega
-  ·clear * - hu hw; omega
-  ·clear * - kd; omega
-  ·clear * - z0; omega
-  ·clear * - hz; omega
-  ·clear * - tp; omega
-  ·clear * - ro; omega
-  ·clear * - ft; omega
-  ·clear * - rel; omega
-  ·clear * - pl hu hm; omega
-  ·clear * - kd hm; omega
-  ·clear * - ho hj hf yy hh ha hi; omega
-  ·clear * - pl hu hm; omega
-  ·clear * - first; omega
-  ·clear * - we; omega
-  ·clear * - we; omega
-  ·clear * - u0; omega
-  ·clear * - u3; omega
-  ·clear * - u1; omega
-  ·clear * - u2; omega
-  ·clear * - pol; omega
-  ·clear * - hp hf ho yy; omega
-  ·clear * - hp hm hh; omega
-  ·clear * - hl hw; omega
-  ·clear * - pl hw; omega
-  ·clear * - pol0 hw; omega
-  ·clear * - nd ho yy hi g0; omega
-  ·clear * - bo0 bs hi ha; omega
-  ·clear * - bo1 bs hi hm; omega
-  ·clear * - oo bs hi ha ke kd hm; omega
-  ·clear * - pe0; omega
-  ·clear * - sc gg; omega
-  ·clear * - sharp hw hq gg ho yy; omega
-  ·clear * - pe0 bs hi bo1 ke ha; omega
-  ·clear * - tri hw; omega
-  ·clear * - ph0;omega
-  ·clear * - reduced;omega
-  ·clear * - we0 even angle til go flat deep; omega
-  ·clear * - we0 even go angle til flat deep; omega
-  ·clear * - ke we0 even angle til go flat deep; omega
-  ·clear * - ke we0 even angle til go flat deep; omega
-  ·clear * - ke we0 even angle til go flat deep; omega
-  ·clear * - par yy ho we0 even angle til go flat deep; omega
-  ·clear * - we0 even angle til go flat deep; omega
-  ·clear * - we0 even angle til go flat deep; omega
-  ·clear * - we0 even angle til go flat deep; omega
-  ·clear * - we0 even angle til go flat deep; omega
-  ·clear * - we0 even angle til go flat deep; omega
-  ·clear * - ke we0 even angle til go flat deep; omega
-  ·clear * - we0 even angle til go flat deep; omega
-  ·clear * - we0 even angle til go flat deep; omega
-  ·clear * - pe0 we0 even angle til go flat deep; omega
-  ·clear * - we0 even go angle til flat deep; omega
-  ·clear * - ke we0 even angle til go flat deep; omega
-  ·clear * - ke we0 even angle til go flat deep; omega
-  ·clear * - we0 even angle til go flat deep; omega
-  ·clear * - we0 even angle til go flat deep; omega
-  ·clear * - we0 even angle til go flat deep; omega
-  ·clear * - we0 even go angle til flat deep; omega
-  ·clear * - pe0 we0 even angle til go flat deep; omega
-  ·clear * - we0 even angle til go flat deep; omega
-  ·clear * - we0 even angle til go flat deep; omega
-  ·clear * - pe0 we0 even angle til go flat deep; omega
-  ·clear * - ke we0 even angle til go flat deep; omega
-  ·clear * - we0 even angle til go flat deep; omega
-  ·clear * - ke we0 even angle til go flat deep; omega
-  ·clear * - we0 even angle til go flat deep; omega
-  ·clear * - ke we0 even angle til go flat deep; omega
-  ·clear * - we0 even angle til go flat deep; omega
-  ·clear * - ke we0 even angle til go flat deep; omega
-  ·clear * - ke we0 even angle til go flat deep; omega
-  ·clear * - we0 even go angle til flat deep; omega
-  ·clear * - we0 even angle til go flat deep; omega
-  ·clear * - ke we0 even angle til go flat deep; omega
+  apply uBgb (k:=k) (l:=l) (s:=pole₀) (a:=a) (d:=d) (o:=o) («Z»:=(a%2)) (i:=i) (b:=b) (t:=zd) (R:=R) (H:=H) (T:=T) (g:=g) (e:=e) (m:=m) (C:=π₀) (W:=W)
+  ·(om955 bs)
+  ·(om955 hi)
+  ·(om955 hi)
+  ·(om955 hn)
+  ·(om955 hc)
+  ·(om955 ho hj)
+  ·(om955 ho hj)
+  ·(om955 g0)
+  ·(om955 ha)
+  ·(om955 ho yy hf hh)
+  ·(om955 hn)
+  ·(om955 hn)
+  ·(om955 ha)
+  ·(om955 hm)
+  ·(om955 hu hw)
+  ·(om955 kd)
+  ·(om955 z0)
+  ·(om955 hz)
+  ·(om955 tp)
+  ·(om955 ro)
+  ·(om955 ft)
+  ·(om955 rel)
+  ·(om955 pl hu hm)
+  ·(om955 kd hm)
+  ·(om955 ho hj hf yy hh ha hi)
+  ·(om955 pl hu hm)
+  ·(om955 first)
+  ·(om955 we)
+  ·(om955 we)
+  ·(om955 u0)
+  ·(om955 u3)
+  ·(om955 u1)
+  ·(om955 u2)
+  ·(om955 pol)
+  ·(om955 hp hf ho yy)
+  ·(om955 hp hm hh)
+  ·(om955 hl hw)
+  ·(om955 pl hw)
+  ·(om955 pol0 hw)
+  ·(om955 nd ho yy hi g0)
+  ·(om955 bo0 bs hi ha)
+  ·(om955 bo1 bs hi hm)
+  ·(om955 oo bs hi ha ke kd hm)
+  ·(om955 pe0)
+  ·(om955 sc gg)
+  ·(om955 sharp hw hq gg ho yy)
+  ·(om955 pe0 bs hi bo1 ke ha)
+  ·(om955 tri hw)
+  ·(om955 ph0)
+  ·(om955 reduced)
+  ·(om955 we0 even angle til go flat deep)
+  ·(om955 we0 even go angle til flat deep)
+  ·(om955 ke we0 even angle til go flat deep)
+  ·(om955 ke we0 even angle til go flat deep)
+  ·(om955 ke we0 even angle til go flat deep)
+  ·(om955 par yy ho we0 even angle til go flat deep)
+  ·(om955 we0 even angle til go flat deep)
+  ·(om955 we0 even angle til go flat deep)
+  ·(om955 we0 even angle til go flat deep)
+  ·(om955 we0 even angle til go flat deep)
+  ·(om955 we0 even angle til go flat deep)
+  ·(om955 ke we0 even angle til go flat deep)
+  ·(om955 we0 even angle til go flat deep)
+  ·(om955 we0 even angle til go flat deep)
+  ·(om955 pe0 we0 even angle til go flat deep)
+  ·(om955 we0 even go angle til flat deep)
+  ·(om955 ke we0 even angle til go flat deep)
+  ·(om955 ke we0 even angle til go flat deep)
+  ·(om955 we0 even angle til go flat deep)
+  ·(om955 we0 even angle til go flat deep)
+  ·(om955 we0 even angle til go flat deep)
+  ·(om955 we0 even go angle til flat deep)
+  ·(om955 pe0 we0 even angle til go flat deep)
+  ·(om955 we0 even angle til go flat deep)
+  ·(om955 we0 even angle til go flat deep)
+  ·(om955 pe0 we0 even angle til go flat deep)
+  ·(om955 ke we0 even angle til go flat deep)
+  ·(om955 we0 even angle til go flat deep)
+  ·(om955 ke we0 even angle til go flat deep)
+  ·(om955 we0 even angle til go flat deep)
+  ·(om955 ke we0 even angle til go flat deep)
+  ·(om955 we0 even angle til go flat deep)
+  ·(om955 ke we0 even angle til go flat deep)
+  ·(om955 ke we0 even angle til go flat deep)
+  ·(om955 we0 even go angle til flat deep)
+  ·(om955 we0 even angle til go flat deep)
+  ·(om955 ke we0 even angle til go flat deep)
  | root41 =>
   let vn:ℤ:=g-zd-(g-zd)%4
   have de:vn=g-zd-(g-zd)%4:=rfl
   obtain ⟨we0,flat,go,deep⟩:=pt
   have vb:vn≤v:=deep
   have can:Route.root41.point (g-zd) J W R T vn:=⟨we0,flat,go,le_rfl⟩
-  have even:(k+2*a)%4=0:=by clear * - we we0;omega
+  have even:(k+2*a)%4=0:=by (om955 we we0)
   have ar:=old.2.2 true .root41 vn J W je we can
   have br:=old.2.2 false .root41 vn J W je we can
   have u0:=ar.1
   have u1:=ar.2
   have u2:=br.1
   have u3:=br.2
-  simp only[score,bonus43,Bool.false_eq_true,ite_true,ite_false] at u0 u1 u2 u3
+  simp only[score,ufZ,Bool.false_eq_true,ite_true,ite_false] at u0 u1 u2 u3
   change 0≤13*k-20*pole₀+6*a+12*d-4*(a%2)+52*i-8*b+16*zd+8*v
-  suffices cur:0≤13*k-20*pole₀+6*a+12*d-4*(a%2)+52*i-8*b+16*zd+8*vn by clear * - cur vb;omega
-  apply companionFrame53_2 (k:=k) (l:=l) (s:=pole₀) (a:=a) (d:=d) (o:=o) («Z»:=(a%2)) (i:=i) (b:=b) (t:=zd) (R:=R) (H:=H) (T:=T) (v:=vn) (g:=g) (e:=e) (m:=m) (C:=π₀) (J:=J) (W:=W)
-  ·clear * - hi; omega
-  ·clear * - bs; omega
-  ·clear * - bs; omega
-  ·clear * - hi; omega
-  ·clear * - hi; omega
-  ·clear * - hn; omega
-  ·clear * - hc; omega
-  ·clear * - ho hj; omega
-  ·clear * - ho hj; omega
-  ·clear * - g0; omega
-  ·clear * - ha; omega
-  ·clear * - ho yy hf hh; omega
-  ·clear * - hn; omega
-  ·clear * - hn; omega
-  ·clear * - ha; omega
-  ·clear * - hm; omega
-  ·clear * - hu hw; omega
-  ·clear * - kd; omega
-  ·clear * - z0; omega
-  ·clear * - hz; omega
-  ·clear * - tp; omega
-  ·clear * - ft; omega
-  ·clear * - rel; omega
-  ·clear * - pl hu hm; omega
-  ·clear * - kd hm; omega
-  ·clear * - ho hj hf yy hh ha hi; omega
-  ·clear * - hf hh ha hy; omega
-  ·clear * - pl hu hm; omega
-  ·clear * - cheap; omega
-  ·clear * - first; omega
-  ·clear * - je; omega
-  ·clear * - je; omega
-  ·clear * - we; omega
-  ·clear * - we; omega
-  ·clear * - u0; omega
-  ·clear * - u2; omega
-  ·clear * - u1; omega
-  ·clear * - u3; omega
-  ·clear * - de go; omega
-  ·clear * - pol; omega
-  ·clear * - hp hf ho yy; omega
-  ·clear * - hl hw; omega
-  ·clear * - pol0 hw; omega
-  ·clear * - nd ho yy hi g0; omega
-  ·clear * - bo1 bs hi hm; omega
-  ·clear * - pe0; omega
-  ·clear * - sc gg; omega
-  ·clear * - sc ho; omega
-  ·clear * - sharp hw hq gg ho yy; omega
-  ·clear * - pm0 hq gg; omega
-  ·clear * - pe0 bs hi bo1 ke ha; omega
-  ·clear * - pe0 kd ke hi; omega
-  ·clear * - we0 even go flat; omega
-  ·clear * - we0 even flat; omega
-  ·clear * - we0 even flat de; omega
-  ·clear * - ke we0 even flat; omega
-  ·clear * - ke we0 even flat; omega
-  ·clear * - ke we0 even flat; omega
-  ·clear * - we0 even flat; omega
-  ·clear * - we0 even flat; omega
-  ·clear * - ke we0 even flat; omega
-  ·clear * - we0 even flat; omega
-  ·clear * - we0 even flat; omega
-  ·clear * - we0 even flat; omega
-  ·clear * - we0 even flat; omega
-  ·clear * - we0 even flat; omega
-  ·clear * - we0 even flat; omega
-  ·clear * - we0 even flat; omega
-  ·clear * - we0 even flat; omega
-  ·clear * - we0 even flat; omega
-  ·clear * - we0 even flat; omega
-  ·clear * - we0 even flat; omega
-  ·clear * - pe0 we0 even flat; omega
-  ·clear * - ke we0 even go flat; omega
-  ·clear * - ke we0 even flat; omega
-  ·clear * - we0 even flat; omega
-  ·clear * - we0 even go flat de; omega
-  ·clear * - ke we0 even go flat; omega
-  ·clear * - ke par yy ho we0 even flat; omega
-  ·clear * - we0 even flat de; omega
-  ·clear * - we0 even go flat; omega
-  ·clear * - ke we0 even flat; omega
-  ·clear * - ke we0 even flat; omega
-  ·clear * - pe0 we0 even flat; omega
-  ·clear * - ke we0 even go flat; omega
-  ·clear * - we0 even go flat; omega
-  ·clear * - pe0 we0 even flat; omega
-  ·clear * - ke we0 even flat; omega
-  ·clear * - we0 even flat de; omega
-  ·clear * - ke we0 even flat de; omega
-  ·clear * - we0 even flat; omega
-  ·clear * - we0 even flat; omega
-  ·clear * - ke we0 even go flat; omega
-  ·clear * - pe0 we0 even flat; omega
-  ·clear * - we0 even flat; omega
-  ·clear * - we0 even go flat; omega
-  ·clear * - ke we0 even go flat; omega
-  ·clear * - we0 even go flat; omega
-  ·clear * - we0 even go flat; omega
-  ·clear * - pe0 we0 even flat; omega
-  ·clear * - we0 even flat; omega
-  ·clear * - pe0 we0 even flat; omega
-  ·clear * - we0 even flat; omega
-  ·clear * - we0 even flat; omega
-  ·clear * - we0 even flat; omega
-  ·clear * - ke we0 even flat; omega
-  ·clear * - pe0 we0 even flat; omega
-  ·clear * - we0 even flat de; omega
-  ·clear * - ke we0 even flat; omega
-  ·clear * - we0 even flat; omega
-  ·clear * - ke we0 even flat; omega
-  ·clear * - we0 even flat; omega
-  ·clear * - ke we0 even go flat; omega
-  ·clear * - ke we0 even go flat; omega
-  ·clear * - we0 even go flat; omega
-  ·clear * - we0 even go flat; omega
-  ·clear * - pe0 we0 even flat; omega
-  ·clear * - ke we0 even go flat; omega
-  ·clear * - ke we0 even go flat; omega
-  ·clear * - ke we0 even go flat; omega
-  ·clear * - we0 even flat; omega
-  ·clear * - ke we0 even flat; omega
-  ·clear * - we0 even flat; omega
-  ·clear * - ke we0 even go flat; omega
-  ·clear * - we0 even flat de; omega
-  ·clear * - ke we0 even flat; omega
-  ·clear * - we0 even flat; omega
-  ·clear * - we0 even go flat de; omega
-  ·clear * - we0 even flat; omega
-  ·clear * - we0 even flat; omega
-  ·clear * - we0 even flat; omega
-  ·clear * - ke we0 even flat de; omega
-  ·clear * - we0 even flat de; omega
-  ·clear * - we0 even go flat de; omega
-  ·clear * - we0 even flat; omega
-  ·clear * - ke we0 even flat de; omega
-  ·clear * - we0 even go flat; omega
-  ·clear * - we0 even go flat de; omega
-  ·clear * - we0 even go flat de; omega
-  ·clear * - we0 even go flat de; omega
-  ·clear * - we0 even go flat; omega
-  ·clear * - we0 even go flat; omega
-  ·clear * - we0 even flat; omega
-  ·clear * - we0 even flat; omega
-  ·clear * - ke we0 even go flat; omega
-  ·clear * - we0 even flat; omega
-  ·clear * - ke we0 even flat de; omega
-  ·clear * - we0 even flat; omega
-  ·clear * - ke we0 even go flat; omega
-  ·clear * - we0 even flat de; omega
-  ·clear * - we0 even go flat; omega
+  suffices cur:0≤13*k-20*pole₀+6*a+12*d-4*(a%2)+52*i-8*b+16*zd+8*vn by (om955 cur vb)
+  apply uBgd (k:=k) (l:=l) (s:=pole₀) (a:=a) (d:=d) (o:=o) («Z»:=(a%2)) (i:=i) (b:=b) (t:=zd) (R:=R) (H:=H) (T:=T) (v:=vn) (g:=g) (e:=e) (m:=m) (C:=π₀) (J:=J) (W:=W)
+  ·(om955 hi)
+  ·(om955 bs)
+  ·(om955 bs)
+  ·(om955 hi)
+  ·(om955 hi)
+  ·(om955 hn)
+  ·(om955 hc)
+  ·(om955 ho hj)
+  ·(om955 ho hj)
+  ·(om955 g0)
+  ·(om955 ha)
+  ·(om955 ho yy hf hh)
+  ·(om955 hn)
+  ·(om955 hn)
+  ·(om955 ha)
+  ·(om955 hm)
+  ·(om955 hu hw)
+  ·(om955 kd)
+  ·(om955 z0)
+  ·(om955 hz)
+  ·(om955 tp)
+  ·(om955 ft)
+  ·(om955 rel)
+  ·(om955 pl hu hm)
+  ·(om955 kd hm)
+  ·(om955 ho hj hf yy hh ha hi)
+  ·(om955 hf hh ha hy)
+  ·(om955 pl hu hm)
+  ·(om955 cheap)
+  ·(om955 first)
+  ·(om955 je)
+  ·(om955 je)
+  ·(om955 we)
+  ·(om955 we)
+  ·(om955 u0)
+  ·(om955 u2)
+  ·(om955 u1)
+  ·(om955 u3)
+  ·(om955 de go)
+  ·(om955 pol)
+  ·(om955 hp hf ho yy)
+  ·(om955 hl hw)
+  ·(om955 pol0 hw)
+  ·(om955 nd ho yy hi g0)
+  ·(om955 bo1 bs hi hm)
+  ·(om955 pe0)
+  ·(om955 sc gg)
+  ·(om955 sc ho)
+  ·(om955 sharp hw hq gg ho yy)
+  ·(om955 pm0 hq gg)
+  ·(om955 pe0 bs hi bo1 ke ha)
+  ·(om955 pe0 kd ke hi)
+  ·(om955 we0 even go flat)
+  ·(om955 we0 even flat)
+  ·(om955 we0 even flat de)
+  ·(om955 ke we0 even flat)
+  ·(om955 ke we0 even flat)
+  ·(om955 ke we0 even flat)
+  ·(om955 we0 even flat)
+  ·(om955 we0 even flat)
+  ·(om955 ke we0 even flat)
+  ·(om955 we0 even flat)
+  ·(om955 we0 even flat)
+  ·(om955 we0 even flat)
+  ·(om955 we0 even flat)
+  ·(om955 we0 even flat)
+  ·(om955 we0 even flat)
+  ·(om955 we0 even flat)
+  ·(om955 we0 even flat)
+  ·(om955 we0 even flat)
+  ·(om955 we0 even flat)
+  ·(om955 we0 even flat)
+  ·(om955 pe0 we0 even flat)
+  ·(om955 ke we0 even go flat)
+  ·(om955 ke we0 even flat)
+  ·(om955 we0 even flat)
+  ·(om955 we0 even go flat de)
+  ·(om955 ke we0 even go flat)
+  ·(om955 ke par yy ho we0 even flat)
+  ·(om955 we0 even flat de)
+  ·(om955 we0 even go flat)
+  ·(om955 ke we0 even flat)
+  ·(om955 ke we0 even flat)
+  ·(om955 pe0 we0 even flat)
+  ·(om955 ke we0 even go flat)
+  ·(om955 we0 even go flat)
+  ·(om955 pe0 we0 even flat)
+  ·(om955 ke we0 even flat)
+  ·(om955 we0 even flat de)
+  ·(om955 ke we0 even flat de)
+  ·(om955 we0 even flat)
+  ·(om955 we0 even flat)
+  ·(om955 ke we0 even go flat)
+  ·(om955 pe0 we0 even flat)
+  ·(om955 we0 even flat)
+  ·(om955 we0 even go flat)
+  ·(om955 ke we0 even go flat)
+  ·(om955 we0 even go flat)
+  ·(om955 we0 even go flat)
+  ·(om955 pe0 we0 even flat)
+  ·(om955 we0 even flat)
+  ·(om955 pe0 we0 even flat)
+  ·(om955 we0 even flat)
+  ·(om955 we0 even flat)
+  ·(om955 we0 even flat)
+  ·(om955 ke we0 even flat)
+  ·(om955 pe0 we0 even flat)
+  ·(om955 we0 even flat de)
+  ·(om955 ke we0 even flat)
+  ·(om955 we0 even flat)
+  ·(om955 ke we0 even flat)
+  ·(om955 we0 even flat)
+  ·(om955 ke we0 even go flat)
+  ·(om955 ke we0 even go flat)
+  ·(om955 we0 even go flat)
+  ·(om955 we0 even go flat)
+  ·(om955 pe0 we0 even flat)
+  ·(om955 ke we0 even go flat)
+  ·(om955 ke we0 even go flat)
+  ·(om955 ke we0 even go flat)
+  ·(om955 we0 even flat)
+  ·(om955 ke we0 even flat)
+  ·(om955 we0 even flat)
+  ·(om955 ke we0 even go flat)
+  ·(om955 we0 even flat de)
+  ·(om955 ke we0 even flat)
+  ·(om955 we0 even flat)
+  ·(om955 we0 even go flat de)
+  ·(om955 we0 even flat)
+  ·(om955 we0 even flat)
+  ·(om955 we0 even flat)
+  ·(om955 ke we0 even flat de)
+  ·(om955 we0 even flat de)
+  ·(om955 we0 even go flat de)
+  ·(om955 we0 even flat)
+  ·(om955 ke we0 even flat de)
+  ·(om955 we0 even go flat)
+  ·(om955 we0 even go flat de)
+  ·(om955 we0 even go flat de)
+  ·(om955 we0 even go flat de)
+  ·(om955 we0 even go flat)
+  ·(om955 we0 even go flat)
+  ·(om955 we0 even flat)
+  ·(om955 we0 even flat)
+  ·(om955 ke we0 even go flat)
+  ·(om955 we0 even flat)
+  ·(om955 ke we0 even flat de)
+  ·(om955 we0 even flat)
+  ·(om955 ke we0 even go flat)
+  ·(om955 we0 even flat de)
+  ·(om955 we0 even go flat)
  | even =>
   obtain ⟨we0,flat,go,ju,U,eq,deep⟩:=pt
   let vn:ℤ:=T+U-U%2
   have de:vn=T+U-U%2:=rfl
   have vb:vn≤v:=deep
   have can:Route.even.point (g-zd) J W R T vn:=⟨we0,flat,go,ju,U,eq,le_rfl⟩
-  have even:(k+2*a)%4=0:=by clear * - we we0;omega
+  have even:(k+2*a)%4=0:=by (om955 we we0)
   have ar:=old.2.2 true .even vn J W je we can
   have br:=old.2.2 false .even vn J W je we can
   have u0:=ar.1
   have u1:=ar.2
   have u2:=br.1
   have u3:=br.2
-  simp only[score,bonus43,Bool.false_eq_true,ite_true,ite_false] at u0 u1 u2 u3
+  simp only[score,ufZ,Bool.false_eq_true,ite_true,ite_false] at u0 u1 u2 u3
   change 0≤27*k-l-6*pole₀+9*a+6*d-3*o-5*(a%2)+86*i+28*v
-  suffices cur:0≤27*k-l-6*pole₀+9*a+6*d-3*o-5*(a%2)+86*i+28*vn by clear * - cur vb;omega
-  apply companionFrame53_4 (k:=k) (l:=l) (s:=pole₀) (a:=a) (d:=d) (o:=o) («Z»:=(a%2)) (i:=i) (b:=b) (t:=zd) (R:=R) (H:=H) (T:=T) (v:=vn) (g:=g) (e:=e) (m:=m) (C:=π₀) (J:=J) (W:=W)
-  ·clear * - hi; omega
-  ·clear * - bs; omega
-  ·clear * - hi; omega
-  ·clear * - hi; omega
-  ·clear * - hn; omega
-  ·clear * - hc; omega
-  ·clear * - ho hj; omega
-  ·clear * - ho hj; omega
-  ·clear * - g0; omega
-  ·clear * - ha; omega
-  ·clear * - ho yy hf hh; omega
-  ·clear * - hn; omega
-  ·clear * - hn; omega
-  ·clear * - ha; omega
-  ·clear * - hm; omega
-  ·clear * - hu hw; omega
-  ·clear * - kd; omega
-  ·clear * - z0; omega
-  ·clear * - hz; omega
-  ·clear * - tp; omega
-  ·clear * - ro; omega
-  ·clear * - ft; omega
-  ·clear * - rel; omega
-  ·clear * - pl hu hm; omega
-  ·clear * - kd hm; omega
-  ·clear * - ho hj hf yy hh ha hi; omega
-  ·clear * - hf hh ha hy; omega
-  ·clear * - pl hu hm; omega
-  ·clear * - cheap; omega
-  ·clear * - first; omega
-  ·clear * - je; omega
-  ·clear * - je; omega
-  ·clear * - we; omega
-  ·clear * - we; omega
-  ·clear * - u0; omega
-  ·clear * - u1; omega
-  ·clear * - u3; omega
-  ·clear * - de eq; omega
-  ·clear * - pol; omega
-  ·clear * - hp hf ho yy; omega
-  ·clear * - hp hm hh; omega
-  ·clear * - hl hw; omega
-  ·clear * - pl hw; omega
-  ·clear * - pol0 hw; omega
-  ·clear * - nd ho yy hi g0; omega
-  ·clear * - pe0; omega
-  ·clear * - sc gg; omega
-  ·clear * - sc ho; omega
-  ·clear * - sharp hw hq gg ho yy; omega
-  ·clear * - pm0 hq gg; omega
-  ·clear * - pe0 kd ke hi; omega
-  ·clear * - ph2;omega
-  ·clear * - ph1;omega
-  ·clear * - tri hw; omega
-  ·clear * - ph0;omega
-  ·clear * - reduced;omega
-  ·clear * - we0 even go ju flat eq; omega
-  ·clear * - we0 even go ju flat eq; omega
-  ·clear * - we0 even ju flat eq de; omega
-  ·clear * - we0 even go ju flat eq; omega
-  ·clear * - we0 even ju flat eq de; omega
-  ·clear * - we0 even go ju flat eq; omega
-  ·clear * - we0 even go ju flat eq; omega
-  ·clear * - ke we0 even ju flat eq; omega
-  ·clear * - ke we0 even ju flat eq; omega
-  ·clear * - ke we0 even ju flat eq; omega
-  ·clear * - par yy ho we0 even ju flat eq; omega
-  ·clear * - we0 even ju flat eq; omega
-  ·clear * - we0 even ju flat eq; omega
-  ·clear * - we0 even go ju flat eq; omega
-  ·clear * - par yy ho we0 even ju flat eq; omega
-  ·clear * - we0 even ju flat eq; omega
-  ·clear * - we0 even ju flat eq; omega
-  ·clear * - we0 even ju flat eq de; omega
-  ·clear * - pe0 we0 even go ju flat eq; omega
-  ·clear * - we0 even ju flat eq de; omega
-  ·clear * - we0 even go ju flat eq; omega
-  ·clear * - we0 even ju flat eq; omega
-  ·clear * - we0 even ju flat eq; omega
-  ·clear * - ke we0 even ju flat eq; omega
-  ·clear * - ke we0 even ju flat eq; omega
-  ·clear * - we0 even ju flat eq; omega
-  ·clear * - ke we0 even ju flat eq; omega
-  ·clear * - we0 even ju flat eq; omega
-  ·clear * - we0 even ju flat eq; omega
-  ·clear * - we0 even ju flat eq; omega
-  ·clear * - we0 even ju flat eq; omega
-  ·clear * - we0 even ju flat eq; omega
-  ·clear * - ke we0 even ju flat eq de; omega
-  ·clear * - we0 even ju flat eq; omega
-  ·clear * - we0 even go ju flat eq; omega
-  ·clear * - we0 even go ju flat eq; omega
-  ·clear * - we0 even go ju flat eq; omega
-  ·clear * - we0 even ju flat eq; omega
-  ·clear * - we0 even ju flat eq de; omega
-  ·clear * - we0 even ju flat eq; omega
-  ·clear * - we0 even ju flat eq; omega
-  ·clear * - we0 even ju flat eq; omega
-  ·clear * - ke we0 even ju flat eq; omega
-  ·clear * - we0 even go ju flat eq; omega
-  ·clear * - pe0 we0 even ju flat eq; omega
-  ·clear * - we0 even ju flat eq de; omega
-  ·clear * - ke we0 even ju flat eq; omega
-  ·clear * - ke we0 even ju flat eq; omega
-  ·clear * - we0 even ju flat eq; omega
-  ·clear * - ke we0 even ju flat eq; omega
-  ·clear * - ke we0 even ju flat eq; omega
-  ·clear * - we0 even ju flat eq de; omega
-  ·clear * - we0 even ju flat eq; omega
-  ·clear * - par yy ho we0 even ju flat eq; omega
-  ·clear * - ke we0 even ju flat eq; omega
-  ·clear * - ke we0 even ju flat eq; omega
-  ·clear * - ke we0 even ju flat eq; omega
-  ·clear * - ke we0 even ju flat eq; omega
-  ·clear * - par yy ho we0 even go ju flat eq; omega
-  ·clear * - par yy ho we0 even ju flat eq de; omega
-  ·clear * - we0 even go ju flat eq de; omega
-  ·clear * - pe0 we0 even ju flat eq de; omega
-  ·clear * - ke we0 even ju flat eq; omega
-  ·clear * - ke we0 even ju flat eq; omega
-  ·clear * - we0 even ju flat eq; omega
-  ·clear * - ke we0 even ju flat eq; omega
-  ·clear * - ke we0 even ju flat eq; omega
-  ·clear * - ke we0 even ju flat eq; omega
-  ·clear * - ke we0 even go ju flat eq; omega
-  ·clear * - ke we0 even ju flat eq; omega
-  ·clear * - ke we0 even ju flat eq; omega
-  ·clear * - ke we0 even go ju flat eq; omega
-  ·clear * - we0 even ju flat eq; omega
-  ·clear * - ke we0 even ju flat eq; omega
-  ·clear * - ke we0 even go ju flat eq; omega
-  ·clear * - pe0 we0 even go ju flat eq; omega
-  ·clear * - pe0 we0 even ju flat eq; omega
-  ·clear * - pe0 we0 even go ju flat eq; omega
-  ·clear * - we0 even ju flat eq; omega
-  ·clear * - we0 even go ju flat eq; omega
-  ·clear * - ke we0 even ju flat eq; omega
-  ·clear * - ke we0 even ju flat eq; omega
-  ·clear * - ke we0 even ju flat eq; omega
-  ·clear * - we0 even ju flat eq; omega
-  ·clear * - ke we0 even ju flat eq; omega
-  ·clear * - we0 even ju flat eq; omega
-  ·clear * - ke we0 even ju flat eq; omega
-  ·clear * - pe0 we0 even ju flat eq; omega
-  ·clear * - we0 even ju flat eq; omega
-  ·clear * - ke we0 even ju flat eq; omega
-  ·clear * - ke we0 even ju flat eq; omega
-  ·clear * - we0 even ju flat eq; omega
-  ·clear * - ke we0 even ju flat eq; omega
-  ·clear * - ke we0 even ju flat eq; omega
-  ·clear * - pe0 we0 even ju flat eq; omega
-  ·clear * - we0 even ju flat eq; omega
-  ·clear * - pe0 we0 even ju flat eq; omega
-  ·clear * - pe0 we0 even go ju flat eq; omega
-  ·clear * - pe0 we0 even go ju flat eq; omega
-  ·clear * - we0 even go ju flat eq; omega
-  ·clear * - we0 even go ju flat eq; omega
-  ·clear * - ke we0 even go ju flat eq; omega
-  ·clear * - we0 even go ju flat eq; omega
-  ·clear * - we0 even go ju flat eq de; omega
-  ·clear * - we0 even go ju flat eq de; omega
-  ·clear * - ke we0 even ju flat eq de; omega
-  ·clear * - ke we0 even ju flat eq de; omega
-  ·clear * - we0 even go ju flat eq; omega
-  ·clear * - ke we0 even ju flat eq; omega
-  ·clear * - ke we0 even ju flat eq; omega
-  ·clear * - we0 even ju flat eq de; omega
-  ·clear * - we0 even go ju flat eq; omega
-  ·clear * - ke we0 even ju flat eq; omega
-  ·clear * - ke par yy ho we0 even ju flat eq; omega
-  ·clear * - ke we0 even ju flat eq; omega
-  ·clear * - we0 even go ju flat eq; omega
-  ·clear * - ke we0 even go ju flat eq; omega
-  ·clear * - we0 even go ju flat eq; omega
-  ·clear * - pe0 par yy ho we0 even ju flat eq; omega
-  ·clear * - pe0 we0 even go ju flat eq; omega
-  ·clear * - pe0 we0 even go ju flat eq; omega
-  ·clear * - ke we0 even go ju flat eq; omega
-  ·clear * - pe0 we0 even ju flat eq; omega
-  ·clear * - pe0 we0 even go ju flat eq; omega
-  ·clear * - pe0 we0 even go ju flat eq de; omega
-  ·clear * - pe0 we0 even go ju flat eq; omega
-  ·clear * - pe0 we0 even ju flat eq de; omega
-  ·clear * - ke we0 even go ju flat eq; omega
-  ·clear * - we0 even go ju flat eq; omega
-  ·clear * - ke we0 even ju flat eq; omega
-  ·clear * - we0 even ju flat eq de; omega
-  ·clear * - we0 even go ju flat eq; omega
-  ·clear * - we0 even ju flat eq de; omega
+  suffices cur:0≤27*k-l-6*pole₀+9*a+6*d-3*o-5*(a%2)+86*i+28*vn by (om955 cur vb)
+  apply uBgf (k:=k) (l:=l) (s:=pole₀) (a:=a) (d:=d) (o:=o) («Z»:=(a%2)) (i:=i) (b:=b) (t:=zd) (R:=R) (H:=H) (T:=T) (v:=vn) (g:=g) (e:=e) (m:=m) (C:=π₀) (J:=J) (W:=W)
+  ·(om955 hi)
+  ·(om955 bs)
+  ·(om955 hi)
+  ·(om955 hi)
+  ·(om955 hn)
+  ·(om955 hc)
+  ·(om955 ho hj)
+  ·(om955 ho hj)
+  ·(om955 g0)
+  ·(om955 ha)
+  ·(om955 ho yy hf hh)
+  ·(om955 hn)
+  ·(om955 hn)
+  ·(om955 ha)
+  ·(om955 hm)
+  ·(om955 hu hw)
+  ·(om955 kd)
+  ·(om955 z0)
+  ·(om955 hz)
+  ·(om955 tp)
+  ·(om955 ro)
+  ·(om955 ft)
+  ·(om955 rel)
+  ·(om955 pl hu hm)
+  ·(om955 kd hm)
+  ·(om955 ho hj hf yy hh ha hi)
+  ·(om955 hf hh ha hy)
+  ·(om955 pl hu hm)
+  ·(om955 cheap)
+  ·(om955 first)
+  ·(om955 je)
+  ·(om955 je)
+  ·(om955 we)
+  ·(om955 we)
+  ·(om955 u0)
+  ·(om955 u1)
+  ·(om955 u3)
+  ·(om955 de eq)
+  ·(om955 pol)
+  ·(om955 hp hf ho yy)
+  ·(om955 hp hm hh)
+  ·(om955 hl hw)
+  ·(om955 pl hw)
+  ·(om955 pol0 hw)
+  ·(om955 nd ho yy hi g0)
+  ·(om955 pe0)
+  ·(om955 sc gg)
+  ·(om955 sc ho)
+  ·(om955 sharp hw hq gg ho yy)
+  ·(om955 pm0 hq gg)
+  ·(om955 pe0 kd ke hi)
+  ·(om955 ph2)
+  ·(om955 ph1)
+  ·(om955 tri hw)
+  ·(om955 ph0)
+  ·(om955 reduced)
+  ·(om955 we0 even go ju flat eq)
+  ·(om955 we0 even go ju flat eq)
+  ·(om955 we0 even ju flat eq de)
+  ·(om955 we0 even go ju flat eq)
+  ·(om955 we0 even ju flat eq de)
+  ·(om955 we0 even go ju flat eq)
+  ·(om955 we0 even go ju flat eq)
+  ·(om955 ke we0 even ju flat eq)
+  ·(om955 ke we0 even ju flat eq)
+  ·(om955 ke we0 even ju flat eq)
+  ·(om955 par yy ho we0 even ju flat eq)
+  ·(om955 we0 even ju flat eq)
+  ·(om955 we0 even ju flat eq)
+  ·(om955 we0 even go ju flat eq)
+  ·(om955 par yy ho we0 even ju flat eq)
+  ·(om955 we0 even ju flat eq)
+  ·(om955 we0 even ju flat eq)
+  ·(om955 we0 even ju flat eq de)
+  ·(om955 pe0 we0 even go ju flat eq)
+  ·(om955 we0 even ju flat eq de)
+  ·(om955 we0 even go ju flat eq)
+  ·(om955 we0 even ju flat eq)
+  ·(om955 we0 even ju flat eq)
+  ·(om955 ke we0 even ju flat eq)
+  ·(om955 ke we0 even ju flat eq)
+  ·(om955 we0 even ju flat eq)
+  ·(om955 ke we0 even ju flat eq)
+  ·(om955 we0 even ju flat eq)
+  ·(om955 we0 even ju flat eq)
+  ·(om955 we0 even ju flat eq)
+  ·(om955 we0 even ju flat eq)
+  ·(om955 we0 even ju flat eq)
+  ·(om955 ke we0 even ju flat eq de)
+  ·(om955 we0 even ju flat eq)
+  ·(om955 we0 even go ju flat eq)
+  ·(om955 we0 even go ju flat eq)
+  ·(om955 we0 even go ju flat eq)
+  ·(om955 we0 even ju flat eq)
+  ·(om955 we0 even ju flat eq de)
+  ·(om955 we0 even ju flat eq)
+  ·(om955 we0 even ju flat eq)
+  ·(om955 we0 even ju flat eq)
+  ·(om955 ke we0 even ju flat eq)
+  ·(om955 we0 even go ju flat eq)
+  ·(om955 pe0 we0 even ju flat eq)
+  ·(om955 we0 even ju flat eq de)
+  ·(om955 ke we0 even ju flat eq)
+  ·(om955 ke we0 even ju flat eq)
+  ·(om955 we0 even ju flat eq)
+  ·(om955 ke we0 even ju flat eq)
+  ·(om955 ke we0 even ju flat eq)
+  ·(om955 we0 even ju flat eq de)
+  ·(om955 we0 even ju flat eq)
+  ·(om955 par yy ho we0 even ju flat eq)
+  ·(om955 ke we0 even ju flat eq)
+  ·(om955 ke we0 even ju flat eq)
+  ·(om955 ke we0 even ju flat eq)
+  ·(om955 ke we0 even ju flat eq)
+  ·(om955 par yy ho we0 even go ju flat eq)
+  ·(om955 par yy ho we0 even ju flat eq de)
+  ·(om955 we0 even go ju flat eq de)
+  ·(om955 pe0 we0 even ju flat eq de)
+  ·(om955 ke we0 even ju flat eq)
+  ·(om955 ke we0 even ju flat eq)
+  ·(om955 we0 even ju flat eq)
+  ·(om955 ke we0 even ju flat eq)
+  ·(om955 ke we0 even ju flat eq)
+  ·(om955 ke we0 even ju flat eq)
+  ·(om955 ke we0 even go ju flat eq)
+  ·(om955 ke we0 even ju flat eq)
+  ·(om955 ke we0 even ju flat eq)
+  ·(om955 ke we0 even go ju flat eq)
+  ·(om955 we0 even ju flat eq)
+  ·(om955 ke we0 even ju flat eq)
+  ·(om955 ke we0 even go ju flat eq)
+  ·(om955 pe0 we0 even go ju flat eq)
+  ·(om955 pe0 we0 even ju flat eq)
+  ·(om955 pe0 we0 even go ju flat eq)
+  ·(om955 we0 even ju flat eq)
+  ·(om955 we0 even go ju flat eq)
+  ·(om955 ke we0 even ju flat eq)
+  ·(om955 ke we0 even ju flat eq)
+  ·(om955 ke we0 even ju flat eq)
+  ·(om955 we0 even ju flat eq)
+  ·(om955 ke we0 even ju flat eq)
+  ·(om955 we0 even ju flat eq)
+  ·(om955 ke we0 even ju flat eq)
+  ·(om955 pe0 we0 even ju flat eq)
+  ·(om955 we0 even ju flat eq)
+  ·(om955 ke we0 even ju flat eq)
+  ·(om955 ke we0 even ju flat eq)
+  ·(om955 we0 even ju flat eq)
+  ·(om955 ke we0 even ju flat eq)
+  ·(om955 ke we0 even ju flat eq)
+  ·(om955 pe0 we0 even ju flat eq)
+  ·(om955 we0 even ju flat eq)
+  ·(om955 pe0 we0 even ju flat eq)
+  ·(om955 pe0 we0 even go ju flat eq)
+  ·(om955 pe0 we0 even go ju flat eq)
+  ·(om955 we0 even go ju flat eq)
+  ·(om955 we0 even go ju flat eq)
+  ·(om955 ke we0 even go ju flat eq)
+  ·(om955 we0 even go ju flat eq)
+  ·(om955 we0 even go ju flat eq de)
+  ·(om955 we0 even go ju flat eq de)
+  ·(om955 ke we0 even ju flat eq de)
+  ·(om955 ke we0 even ju flat eq de)
+  ·(om955 we0 even go ju flat eq)
+  ·(om955 ke we0 even ju flat eq)
+  ·(om955 ke we0 even ju flat eq)
+  ·(om955 we0 even ju flat eq de)
+  ·(om955 we0 even go ju flat eq)
+  ·(om955 ke we0 even ju flat eq)
+  ·(om955 ke par yy ho we0 even ju flat eq)
+  ·(om955 ke we0 even ju flat eq)
+  ·(om955 we0 even go ju flat eq)
+  ·(om955 ke we0 even go ju flat eq)
+  ·(om955 we0 even go ju flat eq)
+  ·(om955 pe0 par yy ho we0 even ju flat eq)
+  ·(om955 pe0 we0 even go ju flat eq)
+  ·(om955 pe0 we0 even go ju flat eq)
+  ·(om955 ke we0 even go ju flat eq)
+  ·(om955 pe0 we0 even ju flat eq)
+  ·(om955 pe0 we0 even go ju flat eq)
+  ·(om955 pe0 we0 even go ju flat eq de)
+  ·(om955 pe0 we0 even go ju flat eq)
+  ·(om955 pe0 we0 even ju flat eq de)
+  ·(om955 ke we0 even go ju flat eq)
+  ·(om955 we0 even go ju flat eq)
+  ·(om955 ke we0 even ju flat eq)
+  ·(om955 we0 even ju flat eq de)
+  ·(om955 we0 even go ju flat eq)
+  ·(om955 we0 even ju flat eq de)
  | product =>
   let vn:ℤ:=R+T-(R+T)%2
   have de:vn=R+T-(R+T)%2:=rfl
@@ -1708,58 +1706,58 @@ private theorem combine53 (p:Rows) (bs:0≤b∧b ≤ i)
   have u1:=ar.2
   have u2:=br.1
   have u3:=br.2
-  simp only[score,bonus43,Bool.false_eq_true,ite_true,ite_false] at u0 u1 u2 u3
+  simp only[score,ufZ,Bool.false_eq_true,ite_true,ite_false] at u0 u1 u2 u3
   change 0≤6*k+2*a-(a%2)+20*i-b+3*H+4*v
-  suffices cur:0≤6*k+2*a-(a%2)+20*i-b+3*H+4*vn by clear * - cur vb;omega
-  apply companionFrame53_5 (k:=k) (l:=l) (s:=pole₀) (a:=a) (d:=d) (o:=o) («Z»:=(a%2)) (i:=i) (b:=b) (R:=R) (H:=H) (T:=T) (v:=vn) (g:=g) (e:=e) (m:=m) (C:=π₀)
-  ·clear * - hi; omega
-  ·clear * - bs; omega
-  ·clear * - bs; omega
-  ·clear * - hi; omega
-  ·clear * - hi; omega
-  ·clear * - hn; omega
-  ·clear * - hc; omega
-  ·clear * - ho hj; omega
-  ·clear * - ho hj; omega
-  ·clear * - g0; omega
-  ·clear * - ho yy hf hh; omega
-  ·clear * - hn; omega
-  ·clear * - hn; omega
-  ·clear * - ha; omega
-  ·clear * - hm; omega
-  ·clear * - kd; omega
-  ·clear * - tp; omega
-  ·clear * - ro; omega
-  ·clear * - ft; omega
-  ·clear * - rel; omega
-  ·clear * - pl hu hm; omega
-  ·clear * - kd hm; omega
-  ·clear * - cheap; omega
-  ·clear * - first; omega
-  ·clear * - u2; omega
-  ·clear * - u0; omega
-  ·clear * - u1; omega
-  ·clear * - u3; omega
-  ·clear * - de; omega
-  ·clear * - tri hw; omega
-  ·clear * - hp hf ho yy; omega
-  ·clear * - hp hm hh; omega
-  ·clear * - bo1 bs hi hm; omega
-  ·clear * - pe0; omega
-  ·clear * - de; omega
-  ·clear * - hn; omega
-  ·clear * - hn; omega
-  ·clear * - de; omega
-  ·clear * - hn; omega
-  ·clear * - ke; omega
-  ·clear * - ke; omega
-  ·clear * - ke; omega
-  ·clear * - ke; omega
-  ·clear * - de; omega
-  ·clear * - hn; omega
-  ·clear * - ke; omega
-  ·clear * - de; omega
-  ·clear * - hn; omega
+  suffices cur:0≤6*k+2*a-(a%2)+20*i-b+3*H+4*vn by (om955 cur vb)
+  apply uBgg (k:=k) (l:=l) (s:=pole₀) (a:=a) (d:=d) (o:=o) («Z»:=(a%2)) (i:=i) (b:=b) (R:=R) (H:=H) (T:=T) (v:=vn) (g:=g) (e:=e) (m:=m) (C:=π₀)
+  ·(om955 hi)
+  ·(om955 bs)
+  ·(om955 bs)
+  ·(om955 hi)
+  ·(om955 hi)
+  ·(om955 hn)
+  ·(om955 hc)
+  ·(om955 ho hj)
+  ·(om955 ho hj)
+  ·(om955 g0)
+  ·(om955 ho yy hf hh)
+  ·(om955 hn)
+  ·(om955 hn)
+  ·(om955 ha)
+  ·(om955 hm)
+  ·(om955 kd)
+  ·(om955 tp)
+  ·(om955 ro)
+  ·(om955 ft)
+  ·(om955 rel)
+  ·(om955 pl hu hm)
+  ·(om955 kd hm)
+  ·(om955 cheap)
+  ·(om955 first)
+  ·(om955 u2)
+  ·(om955 u0)
+  ·(om955 u1)
+  ·(om955 u3)
+  ·(om955 de)
+  ·(om955 tri hw)
+  ·(om955 hp hf ho yy)
+  ·(om955 hp hm hh)
+  ·(om955 bo1 bs hi hm)
+  ·(om955 pe0)
+  ·(om955 de)
+  ·(om955 hn)
+  ·(om955 hn)
+  ·(om955 de)
+  ·(om955 hn)
+  ·(om955 ke)
+  ·(om955 ke)
+  ·(om955 ke)
+  ·(om955 ke)
+  ·(om955 de)
+  ·(om955 hn)
+  ·(om955 ke)
+  ·(om955 de)
+  ·(om955 hn)
  | quotient =>
   cases aux with
   | false =>
@@ -1775,83 +1773,83 @@ private theorem combine53 (p:Rows) (bs:0≤b∧b ≤ i)
    have u1:=ar.2
    have u2:=br.1
    have u3:=br.2
-   simp only[score,bonus43,Bool.false_eq_true,ite_true,ite_false] at u0 u1 u2 u3
+   simp only[score,ufZ,Bool.false_eq_true,ite_true,ite_false] at u0 u1 u2 u3
    change 0≤41*k-8*l-39*pole₀+8*a+19*d-5*o+6*(a%2)+137*i-14*b+6*zd+3*v
-   suffices cur:0≤41*k-8*l-39*pole₀+8*a+19*d-5*o+6*(a%2)+137*i-14*b+6*zd+3*vn by clear * - cur vb;omega
-   apply companionFrame53_6 (k:=k) (l:=l) (s:=pole₀) (a:=a) (d:=d) (o:=o) («Z»:=(a%2)) (i:=i) (b:=b) (t:=zd) (R:=R) (H:=H) (T:=T) (v:=vn) (g:=g) (e:=e) (m:=m) (C:=π₀) (W:=W)
-   ·clear * - hi; omega
-   ·clear * - bs; omega
-   ·clear * - bs; omega
-   ·clear * - hi; omega
-   ·clear * - hi; omega
-   ·clear * - hn; omega
-   ·clear * - hc; omega
-   ·clear * - ho hj; omega
-   ·clear * - ho hj; omega
-   ·clear * - g0; omega
-   ·clear * - ha; omega
-   ·clear * - ho yy hf hh; omega
-   ·clear * - hn; omega
-   ·clear * - hm; omega
-   ·clear * - hu hw; omega
-   ·clear * - kd; omega
-   ·clear * - hz; omega
-   ·clear * - tp; omega
-   ·clear * - ro; omega
-   ·clear * - ft; omega
-   ·clear * - rel; omega
-   ·clear * - pl hu hm; omega
-   ·clear * - kd hm; omega
-   ·clear * - ho hj hf yy hh ha hi; omega
-   ·clear * - first; omega
-   ·clear * - we; omega
-   ·clear * - we; omega
-   ·clear * - u0; omega
-   ·clear * - u2; omega
-   ·clear * - de; omega
-   ·clear * - pol; omega
-   ·clear * - hp hf ho yy; omega
-   ·clear * - hp hm hh; omega
-   ·clear * - hl hw; omega
-   ·clear * - pol0 hw; omega
-   ·clear * - nd ho yy hi g0; omega
-   ·clear * - bo0 bs hi ha; omega
-   ·clear * - bo1 bs hi hm; omega
-   ·clear * - oo bs hi ha ke kd hm; omega
-   ·clear * - pe0; omega
-   ·clear * - sc gg; omega
-   ·clear * - sc ho; omega
-   ·clear * - sharp hw hq gg ho yy; omega
-   ·clear * - ph2;omega
-   ·clear * - tri hw; omega
-   ·clear * - reduced;omega
-   ·clear * - flat de; omega
-   ·clear * - flat; omega
-   ·clear * - flat de; omega
-   ·clear * - flat; omega
-   ·clear * - flat; omega
-   ·clear * - flat; omega
-   ·clear * - flat; omega
-   ·clear * - flat; omega
-   ·clear * - ke flat; omega
-   ·clear * - flat; omega
-   ·clear * - ke flat; omega
-   ·clear * - flat; omega
-   ·clear * - flat; omega
-   ·clear * - pe0 flat; omega
-   ·clear * - flat; omega
-   ·clear * - ke flat; omega
-   ·clear * - ke flat; omega
-   ·clear * - ke flat; omega
-   ·clear * - flat de; omega
-   ·clear * - flat; omega
-   ·clear * - flat; omega
-   ·clear * - flat; omega
-   ·clear * - ke flat; omega
-   ·clear * - flat; omega
-   ·clear * - pe0 flat; omega
-   ·clear * - flat de; omega
-   ·clear * - flat; omega
+   suffices cur:0≤41*k-8*l-39*pole₀+8*a+19*d-5*o+6*(a%2)+137*i-14*b+6*zd+3*vn by (om955 cur vb)
+   apply uBgh (k:=k) (l:=l) (s:=pole₀) (a:=a) (d:=d) (o:=o) («Z»:=(a%2)) (i:=i) (b:=b) (t:=zd) (R:=R) (H:=H) (T:=T) (v:=vn) (g:=g) (e:=e) (m:=m) (C:=π₀) (W:=W)
+   ·(om955 hi)
+   ·(om955 bs)
+   ·(om955 bs)
+   ·(om955 hi)
+   ·(om955 hi)
+   ·(om955 hn)
+   ·(om955 hc)
+   ·(om955 ho hj)
+   ·(om955 ho hj)
+   ·(om955 g0)
+   ·(om955 ha)
+   ·(om955 ho yy hf hh)
+   ·(om955 hn)
+   ·(om955 hm)
+   ·(om955 hu hw)
+   ·(om955 kd)
+   ·(om955 hz)
+   ·(om955 tp)
+   ·(om955 ro)
+   ·(om955 ft)
+   ·(om955 rel)
+   ·(om955 pl hu hm)
+   ·(om955 kd hm)
+   ·(om955 ho hj hf yy hh ha hi)
+   ·(om955 first)
+   ·(om955 we)
+   ·(om955 we)
+   ·(om955 u0)
+   ·(om955 u2)
+   ·(om955 de)
+   ·(om955 pol)
+   ·(om955 hp hf ho yy)
+   ·(om955 hp hm hh)
+   ·(om955 hl hw)
+   ·(om955 pol0 hw)
+   ·(om955 nd ho yy hi g0)
+   ·(om955 bo0 bs hi ha)
+   ·(om955 bo1 bs hi hm)
+   ·(om955 oo bs hi ha ke kd hm)
+   ·(om955 pe0)
+   ·(om955 sc gg)
+   ·(om955 sc ho)
+   ·(om955 sharp hw hq gg ho yy)
+   ·(om955 ph2)
+   ·(om955 tri hw)
+   ·(om955 reduced)
+   ·(om955 flat de)
+   ·(om955 flat)
+   ·(om955 flat de)
+   ·(om955 flat)
+   ·(om955 flat)
+   ·(om955 flat)
+   ·(om955 flat)
+   ·(om955 flat)
+   ·(om955 ke flat)
+   ·(om955 flat)
+   ·(om955 ke flat)
+   ·(om955 flat)
+   ·(om955 flat)
+   ·(om955 pe0 flat)
+   ·(om955 flat)
+   ·(om955 ke flat)
+   ·(om955 ke flat)
+   ·(om955 ke flat)
+   ·(om955 flat de)
+   ·(om955 flat)
+   ·(om955 flat)
+   ·(om955 flat)
+   ·(om955 ke flat)
+   ·(om955 flat)
+   ·(om955 pe0 flat)
+   ·(om955 flat de)
+   ·(om955 flat)
   | true =>
    have uu: ∃ u:ℤ,2*u=R-T∧T+u-u%2≤ww:=step rfl
    obtain ⟨U,eq,ub⟩:=uu
@@ -1869,57 +1867,57 @@ private theorem combine53 (p:Rows) (bs:0≤b∧b ≤ i)
    have u1:=ar.2
    have u2:=br.1
    have u3:=br.2
-   simp only[score,bonus43,Bool.false_eq_true,ite_true,ite_false] at u0 u1 u2 u3
+   simp only[score,ufZ,Bool.false_eq_true,ite_true,ite_false] at u0 u1 u2 u3
    change 0≤5*k-3*l+a+2*d-2*o+18*i-2*b+2*zd+v+ww
-   suffices cur:0≤5*k-3*l+a+2*d-2*o+18*i-2*b+2*zd+vn+wn by clear * - cur vb wb;omega
-   apply companionFrame53_16 (k:=k) (l:=l) (s:=pole₀) (a:=a) (d:=d) (o:=o) («Z»:=(a%2)) (i:=i) (b:=b) (t:=zd) (R:=R) (H:=H) (T:=T) (v:=vn) (g:=g) (e:=e) (m:=m) (C:=π₀) (V:=wn)
-   ·clear * - hi; omega
-   ·clear * - bs; omega
-   ·clear * - hi; omega
-   ·clear * - hi; omega
-   ·clear * - hn; omega
-   ·clear * - hc; omega
-   ·clear * - ho hj; omega
-   ·clear * - ho hj; omega
-   ·clear * - g0; omega
-   ·clear * - ho yy hf hh; omega
-   ·clear * - hn; omega
-   ·clear * - hu hw; omega
-   ·clear * - kd; omega
-   ·clear * - hz; omega
-   ·clear * - tp; omega
-   ·clear * - ro; omega
-   ·clear * - ft; omega
-   ·clear * - rel; omega
-   ·clear * - pl hu hm; omega
-   ·clear * - kd hm; omega
-   ·clear * - ho hj hf yy hh ha hi; omega
-   ·clear * - pl hu hm; omega
-   ·clear * - first; omega
-   ·clear * - u0; omega
-   ·clear * - u2; omega
-   ·clear * - de; omega
-   ·clear * - de2 eq; omega
-   ·clear * - hp hf ho yy; omega
-   ·clear * - hl hw; omega
-   ·clear * - pol0 hw; omega
-   ·clear * - nd ho yy hi g0; omega
-   ·clear * - bo1 bs hi hm; omega
-   ·clear * - sc gg; omega
-   ·clear * - sharp hw hq gg ho yy; omega
-   ·clear * - er eq de2; omega
-   ·clear * - er eq; omega
-   ·clear * - er eq; omega
-   ·clear * - er eq; omega
-   ·clear * - er eq de; omega
-   ·clear * - er eq; omega
-   ·clear * - er eq; omega
-   ·clear * - er eq; omega
-   ·clear * - er eq de; omega
-   ·clear * - er eq de2; omega
-   ·clear * - er eq; omega
+   suffices cur:0≤5*k-3*l+a+2*d-2*o+18*i-2*b+2*zd+vn+wn by (om955 cur vb wb)
+   apply uBgc (k:=k) (l:=l) (s:=pole₀) (a:=a) (d:=d) (o:=o) («Z»:=(a%2)) (i:=i) (b:=b) (t:=zd) (R:=R) (H:=H) (T:=T) (v:=vn) (g:=g) (e:=e) (m:=m) (C:=π₀) (V:=wn)
+   ·(om955 hi)
+   ·(om955 bs)
+   ·(om955 hi)
+   ·(om955 hi)
+   ·(om955 hn)
+   ·(om955 hc)
+   ·(om955 ho hj)
+   ·(om955 ho hj)
+   ·(om955 g0)
+   ·(om955 ho yy hf hh)
+   ·(om955 hn)
+   ·(om955 hu hw)
+   ·(om955 kd)
+   ·(om955 hz)
+   ·(om955 tp)
+   ·(om955 ro)
+   ·(om955 ft)
+   ·(om955 rel)
+   ·(om955 pl hu hm)
+   ·(om955 kd hm)
+   ·(om955 ho hj hf yy hh ha hi)
+   ·(om955 pl hu hm)
+   ·(om955 first)
+   ·(om955 u0)
+   ·(om955 u2)
+   ·(om955 de)
+   ·(om955 de2 eq)
+   ·(om955 hp hf ho yy)
+   ·(om955 hl hw)
+   ·(om955 pol0 hw)
+   ·(om955 nd ho yy hi g0)
+   ·(om955 bo1 bs hi hm)
+   ·(om955 sc gg)
+   ·(om955 sharp hw hq gg ho yy)
+   ·(om955 er eq de2)
+   ·(om955 er eq)
+   ·(om955 er eq)
+   ·(om955 er eq)
+   ·(om955 er eq de)
+   ·(om955 er eq)
+   ·(om955 er eq)
+   ·(om955 er eq)
+   ·(om955 er eq de)
+   ·(om955 er eq de2)
+   ·(om955 er eq)
 end
-open Polynomial B6401Params B6407Table4Common B6407TerminalResultant
+open Polynomial ubl ubY ucB
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 set_option maxHeartbeats 2800000
@@ -1934,51 +1932,51 @@ local notation "ext" => (extend jK)
 private theorem nz (p:K[X]) (pn:p≠0):planeMap p≠0 :=
  fun z => pn ((IsFractionRing.injective K[X] E) (by simpa [planeMap] using z))
 attribute [local irreducible] Ndom
-noncomputable def exSites37 (D:KerD45Data):Finset L :=
- (nativeExceptionalTwoSites D).map
+noncomputable def uAAd (D:ubN):Finset L :=
+ (ujU D).map
   ⟨fun i => jK (BinaryIRSProfile.domain i),(jK).injective.comp BinaryIRSProfile.domain.injective⟩
-noncomputable def exCredit37 (D:KerD45Data) (x:L):ℤ :=
- if x∈exSites37 D then 1 else 0
-theorem exSum37 (D:KerD45Data) (s:Finset L) :
-  (∑ x∈s,exCredit37 D x)≤(B6407H16Total.nativeExceptional D:ℤ):=by
- unfold exCredit37
+noncomputable def uwp (D:ubN) (x:L):ℤ :=
+ if x∈uAAd D then 1 else 0
+theorem uCBO (D:ubN) (s:Finset L) :
+  (∑ x∈s,uwp D x)≤(ucu.nativeExceptional D:ℤ):=by
+ unfold uwp
  rw[←Finset.sum_filter,Finset.sum_const,nsmul_eq_mul,mul_one]
- have sub:s.filter (·∈exSites37 D) ⊆ exSites37 D:=fun _ h => (Finset.mem_filter.mp h).2
+ have sub:s.filter (·∈uAAd D) ⊆ uAAd D:=fun _ h => (Finset.mem_filter.mp h).2
  have n:=Finset.card_le_card sub
- have sz:(exSites37 D).card=B6407H16Total.nativeExceptional D:=by
-  unfold exSites37 B6407H16Total.nativeExceptional
-  rw[Finset.card_map,nativeExceptionalTwoSites_fibre]
+ have sz:(uAAd D).card=ucu.nativeExceptional D:=by
+  unfold uAAd ucu.nativeExceptional
+  rw[Finset.card_map,urY]
  exact Int.ofNat_le.mpr (le_trans n (le_of_eq sz))
-private theorem highRoot37 {D:KerD45Data} (cap:∀ i,D.k i≤3) (x:L)
-  (me:ord x (ext (planeMap Ndom))=1) (ix:squarePolarAllowance D x=0)
+private theorem uCNo {D:ubN} (cap:∀ i,D.k i≤3) (x:L)
+  (me:ord x (ext (planeMap Ndom))=1) (ix:ucY D x=0)
   (lead:0<ord x (ext (planeMap (D.gj 2)))) :
-  1≤exCredit37 D x+alphaThreeCredit D x:=by
+  1≤uwp D x+udQ D x:=by
  have node:∃ j:I,x=jK (BinaryIRSProfile.domain j):=by
   by_contra h
-  have m:=square_polar_order_locator_exterior x h
+  have m:=usX x h
   exact one_ne_zero (me.symm.trans m)
  obtain ⟨j,hj⟩:=node
  have hi:2≤D.k j:=by
   by_contra! h
-  have e:x∈squarePolarLowNodes D :=
+  have e:x∈uxJ D :=
    Finset.mem_map.mpr ⟨j,Finset.mem_filter.mpr ⟨Finset.mem_univ _,h⟩,hj.symm⟩
-  rw[squarePolarAllowance,if_pos e] at ix
+  rw[ucY,if_pos e] at ix
   exact one_ne_zero ix
- have nz:0≤exCredit37 D x:=by unfold exCredit37; split<;>decide
- rw[alphaThreeCredit_at D j x hj]
+ have nz:0≤uwp D x:=by unfold uwp; split<;>decide
+ rw[upg D j x hj]
  by_cases three:D.k j=3
  ·rw[if_pos three]; omega
  have two:D.k j=2:=by have:=cap j; omega
- rw[hj,extended_polynomial_order,←eq_rootMultiplicity_map (jK).injective] at lead
+ rw[hj,ucj,←eq_rootMultiplicity_map (jK).injective] at lead
  have root:(D.gj 2).eval (BinaryIRSProfile.domain j)=0 :=
-  (rootMultiplicity_pos D.g2_ne_zero).mp (by exact_mod_cast lead)
- have ex:x∈exSites37 D:=Finset.mem_map.mpr
+  (rootMultiplicity_pos D.ucc).mp (by exact_mod_cast lead)
+ have ex:x∈uAAd D:=Finset.mem_map.mpr
   ⟨j,Finset.mem_filter.mpr ⟨Finset.mem_univ _,two,root⟩,hj.symm⟩
- rw[exCredit37,if_pos ex,if_neg three]
+ rw[uwp,if_pos ex,if_neg three]
  decide
-private theorem reduced54 (x:L) (p q:K[X]) (pn:p≠0) (qn:q≠0)
+private theorem uAHd (x:L) (p q:K[X]) (pn:p≠0) (qn:q≠0)
   (h:IsCoprime p q):ord x (ext (planeMap p))=0∨ord x (ext (planeMap q))=0:=by
- rw[extended_polynomial_order,extended_polynomial_order]
+ rw[ucj,ucj]
  by_contra! bad
  have pm:=(Polynomial.map_ne_zero_iff (jK).injective).mpr pn
  have qm:=(Polynomial.map_ne_zero_iff (jK).injective).mpr qn
@@ -1989,7 +1987,7 @@ private theorem reduced54 (x:L) (p q:K[X]) (pn:p≠0) (qn:q≠0)
  simp only[Polynomial.map_mul,Polynomial.map_add,Polynomial.map_one,eval_add,
   eval_mul,eval_one,pr,qr,mul_zero,add_zero] at eq
  exact zero_ne_one eq
-theorem site {D:KerD45Data} {s:KerD45Syzygy D}
+theorem site {D:ubN} {s:ubh D}
   {p q:K[X]} {R T:E} (A:NativeAlphaData s p q R T)
   (B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q)
   (p0:s.P0≠0) (bn:D.gj 1≠0) (qn:q≠0) (r:K[X])
@@ -1998,42 +1996,42 @@ theorem site {D:KerD45Data} {s:KerD45Syzygy D}
   (Rn:R≠0) (Tn:T≠0) (Φn:A.secondPhi B≠0)
   (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<520856)
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<522963)
   (cap:∀ i,D.k i≤3)
   (primitive:∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x:L) :
-  let k:=ord x (ext (nativeDeterminantValue p q r))-4*alphaThreeCredit D x
-  let l := -ord x (ext (nativeShiftedQuotient s q r))
+  let k:=ord x (ext (udG p q r))-4*udQ D x
+  let l := -ord x (ext (ud5 s q r))
   let pole₀:=max 0 (-ord x (ext (A.secondPhi B)))
-  let i:=squarePolarAllowance D x
+  let i:=ucY D x
   let a:=ord x (ext (planeMap (D.gj 2)))
   let d:=ord x (ext B.next)
   let o:=ord x (ext A.layer.next)
-  let b:=orderOneCredit D x
+  let b:=uem D x
   let zd:=ord x (ext (planeMap B.den))
   let g:=ord x (ext (planeMap A.G))
   (A.P≠0 → 0≤6*k-4*l-2*pole₀+a+11*d-4*o-a%2+28*i-6*b+3*ord x (ext A.P)) ∧
   (A.P=0 →
    0≤15*k-20*pole₀+3*a+6*d+2*o-a%2+50*i-2*b∧a%2≤o-d+i ∧
    ∀ (flag:Bool) (t:Route) (v J W:ℤ),2*J=o-l+2*zd-2*a →
-    2*W=ord x (ext (nativeDeterminantValue p q r))-2*a →
+    2*W=ord x (ext (udG p q r))-2*a →
     t.point (g-zd) J W (ord x (ext R)) (ord x (ext T)) v →
-    (0 ≤ score flag t k l pole₀ a d o (a%2) i b zd v (exCredit37 D x+alphaThreeCredit D x) (ord x (ext R)) (alphaThreeCredit D x) ∧
-    0≤bonus43 flag t k l pole₀ a d (a%2) i b zd v (alphaThreeCredit D x) (ord x (ext R)) (ord x (ext T))) ∧
-    ∀ (aux:Bool) (ww:ℤ),(t=.quotient→secondPoint53 aux (ord x (ext R)) (ord x (ext T)) ww) →
-     0≤extra53 aux t k l pole₀ a d o (a%2) i b zd (ord x (ext R)) (alphaThreeCredit D x) v ww):=by
- obtain ⟨e,m,piBound,data,sharp,right41,sharper,me,pay,node,boost⟩:=native_alpha_companion_order_rows40 A B p0 bn qn r p2 q2 r2
+    (0 ≤ score flag t k l pole₀ a d o (a%2) i b zd v (uwp D x+udQ D x) (ord x (ext R)) (udQ D x) ∧
+    0≤ufZ flag t k l pole₀ a d (a%2) i b zd v (udQ D x) (ord x (ext R)) (ord x (ext T))) ∧
+    ∀ (aux:Bool) (ww:ℤ),(t=.quotient→uAlb aux (ord x (ext R)) (ord x (ext T)) ww) →
+     0≤uey aux t k l pole₀ a d o (a%2) i b zd (ord x (ext R)) (udQ D x) v ww):=by
+ obtain ⟨e,m,piBound,data,sharp,right41,sharper,me,pay,node,boost⟩:=uAij A B p0 bn qn r p2 q2 r2
   Rn Tn Φn norm width cap primitive x
  have phin:=(_root_.map_ne_zero ext).mpr (A.phi_ne r p0 p2 q2 r2 norm)
  have ueq:=congrArg ext (A.shifted_eq r p2 q2 r2 norm)
  rw[map_mul,map_pow] at ueq
  have uord:=congrArg (ord x) ueq
  rw[ord_mul x ((_root_.map_ne_zero ext).mpr A.layer.next_ne) (pow_ne_zero 2 phin),ord_pow x phin] at uord
- have bs:=one_allowance6430 D x
+ have bs:=u0v D x
  have fact:=data.second_factor
  have src:=data.second_source
- have g0:0≤ord x (ext (planeMap A.G)):=by rw[extended_polynomial_order]; positivity
- have par:(-ord x (ext (nativeShiftedQuotient s q r)))%2 =
+ have g0:0≤ord x (ext (planeMap A.G)):=by rw[ucj]; positivity
+ have par:(-ord x (ext (ud5 s q r)))%2 =
    ord x (ext (planeMap (alphaY (C A.eta) B.num B.den))):=by
   clear * - fact src uord
   omega
@@ -2050,91 +2048,91 @@ theorem site {D:KerD45Data} {s:KerD45Syzygy D}
    simp only[map_mul,map_pow] at h
    rw[h,ord_mul x ((_root_.map_ne_zero ext).mpr B.next_ne) (pow_ne_zero _ Wn),ord_pow x Wn]
    rfl
-  have pos:0≤ord x (ext (planeMap (A.cross B))):=by rw[extended_polynomial_order]; positivity
+  have pos:0≤ord x (ext (planeMap (A.cross B))):=by rw[ucj]; positivity
   have g1:0≤ord x (ext (planeMap (A.secondG B))):=by
-   rw[extended_polynomial_order]; positivity
+   rw[ucj]; positivity
   exact rowNonzero data bs g0 g1 node par (le_max_left _ _) (fun b z=>boost b (.inl z)) _ _ pos order (pay Pn)
  ·intro Pzero
-  obtain ⟨u,un,_,_,Gprop,Yprop,phiProp⟩:=A.cross_zero_proportional B Pzero
+  obtain ⟨u,un,_,_,Gprop,Yprop,phiProp⟩:=A.u1t B Pzero
   have uN:=(_root_.map_ne_zero ext).mpr (nz _ (C_ne_zero.mpr un))
-  have u0:ord x (ext (planeMap (C u)))=0:=extended_constant_order x u
+  have u0:ord x (ext (planeMap (C u)))=0:=uiZ x u
   have Gn:ext (planeMap A.G)≠0:=(_root_.map_ne_zero ext).mpr (nz _
    (fun z => qn ((IsFractionRing.injective K[X] E) (by
     have h:planeMap q=A.layer.next*(planeMap A.G)^2:=A.layer.wronskian
     rw[h,z,map_zero,zero_pow (by decide:(2:ℕ)≠0),mul_zero]))))
-  have Yn:ext (planeMap A.Y)≠0:=(_root_.map_ne_zero ext).mpr (nz _ (alphaY_separable A.layer.coprime).ne_zero)
+  have Yn:ext (planeMap A.Y)≠0:=(_root_.map_ne_zero ext).mpr (nz _ (uic A.layer.coprime).ne_zero)
   have gEq:ord x (ext (planeMap A.G))=ord x (ext (planeMap (A.secondG B))):=by
    rw[Gprop,map_mul,map_mul,ord_mul x uN Gn,u0,zero_add]
   have yEq:ord x (ext (planeMap A.Y))=ord x (ext (planeMap (alphaY (C A.eta) B.num B.den))):=by
    rw[Yprop,map_mul,map_mul,map_pow,map_pow,ord_mul x (pow_ne_zero _ uN) Yn,ord_pow x uN,u0,mul_zero,zero_add]
   have phiEq:ord x (ext (A.secondPhi B))=ord x (ext A.phi):=by
    rw[phiProp,map_mul,ord_mul x uN phin,u0,zero_add]
-  have rel : -ord x (ext (nativeShiftedQuotient s q r)) ≤
-    2*max 0 (-ord x (ext (A.secondPhi B)))-ord x (ext A.layer.next):=by clear * - uord phiEq; omega
-  have h0:0≤alphaThreeCredit D x:=by unfold alphaThreeCredit; split<;>decide
-  have te:ord x (ext T)+(ord x (ext (nativeDeterminantValue p q r))-4*alphaThreeCredit D x)+
-    3*squarePolarAllowance D x≥0:=by
-   have low:=native_general_T_place_no_a_three s p0 bn p q r qn p2 q2 r2 R T Tn norm cap x
-   change max 0 (-ord x (ext T))+4*alphaThreeCredit D x ≤
-    ord x (ext (nativeDeterminantValue p q r))+3*squarePolarAllowance D x at low
+  have rel : -ord x (ext (ud5 s q r)) ≤
+    2*max 0 (-ord x (ext (A.secondPhi B)))-ord x (ext A.layer.next):=by (om955 uord phiEq)
+  have h0:0≤udQ D x:=by unfold udQ; split<;>decide
+  have te:ord x (ext T)+(ord x (ext (udG p q r))-4*udQ D x)+
+    3*ucY D x≥0:=by
+   have low:=u7t s p0 bn p q r qn p2 q2 r2 R T Tn norm cap x
+   change max 0 (-ord x (ext T))+4*udQ D x ≤
+    ord x (ext (udG p q r))+3*ucY D x at low
    clear * - low
    omega
-  have kn:=(_root_.map_ne_zero ext).mpr (native_determinant_nonzero s p q r p2 q2 r2)
-  have un:=(_root_.map_ne_zero ext).mpr (native_shifted_quotient_nonzero s p0 q r q2 r2)
-  have zn:=(_root_.map_ne_zero ext).mpr (nz _ (C_ne_zero.mpr B6407ExteriorNative.locator_structure.2.1))
-  have an:=(_root_.map_ne_zero ext).mpr (nz _ D.g2_ne_zero)
+  have kn:=(_root_.map_ne_zero ext).mpr (ukF s p q r p2 q2 r2)
+  have un:=(_root_.map_ne_zero ext).mpr (ukT s p0 q r q2 r2)
+  have zn:=(_root_.map_ne_zero ext).mpr (nz _ (C_ne_zero.mpr ucP.ue4.2.1))
+  have an:=(_root_.map_ne_zero ext).mpr (nz _ D.ucc)
   have rn:=(_root_.map_ne_zero ext).mpr Rn
   have qn':=(_root_.map_ne_zero ext).mpr (nz _ qn)
-  have eq:=congrArg ext (native_shifted_main_polar_relation s p q r p2 q2 r2 R T norm)
+  have eq:=congrArg ext (utn s p q r p2 q2 r2 R T norm)
   simp only[map_add,map_mul,map_pow] at eq
-  have h:=(ord_triangle_of_add x kn
+  have h:=(u44 x kn
    (mul_ne_zero (mul_ne_zero zn (pow_ne_zero 2 an)) (pow_ne_zero 4 rn))
    (mul_ne_zero qn' un) eq.symm).2.2
   rw[ord_mul x qn' un,ord_mul x (mul_ne_zero zn (pow_ne_zero 2 an)) (pow_ne_zero 4 rn),
-   ord_mul x zn (pow_ne_zero 2 an),ord_pow x an,ord_pow x rn,extended_constant_order] at h
+   ord_mul x zn (pow_ne_zero 2 an),ord_pow x an,ord_pow x rn,uiZ] at h
   have gn:ext (planeMap (A.secondG B))≠0:=by
    rw[Gprop,map_mul,map_mul]
    exact mul_ne_zero uN Gn
   have denN:=(_root_.map_ne_zero ext).mpr (nz _ B.den_ne)
   have tn:=(_root_.map_ne_zero ext).mpr Tn
   have combN:=(_root_.map_ne_zero ext).mpr Φn
-  have red:=reduced54 x (A.secondG B) B.den (fun hz=>gn (by rw[hz,map_zero,map_zero])) B.den_ne (A.second_G_reduced B)
-  have mix:=ord_triangle_of_add x (mul_ne_zero denN rn) (mul_ne_zero gn tn) combN
+  have red:=uAHd x (A.secondG B) B.den (fun hz=>gn (by rw[hz,map_zero,map_zero])) B.den_ne (A.u8l B)
+  have mix:=u44 x (mul_ne_zero denN rn) (mul_ne_zero gn tn) combN
    (show ext (planeMap B.den)*ext R+ext (planeMap (A.secondG B))*ext T=ext (A.secondPhi B) by
      unfold NativeAlphaData.secondPhi
      rw[map_add,map_mul,map_mul])
   rw[ord_mul x denN rn,ord_mul x gn tn,←gEq,phiEq] at mix
   rw[←gEq] at red
-  have comb:=combine53 data bs g0 gEq yEq node rel (par.trans yEq.symm) (le_max_left _ _) boost
+  have comb:=uBgS data bs g0 gEq yEq node rel (par.trans yEq.symm) (le_max_left _ _) boost
    (by
     intro i0 m0 a3 h1 z1
     have f:=data.factor
     have so:=data.source
     have wr:=data.wronskian
     have pol:=data.polar_lower
-    apply tiny_determinant6430 s p0 p q r qn p2 q2 r2 R T Rn norm primitive x a3 <;>
+    apply uAXp s p0 p q r qn p2 q2 r2 R T Rn norm primitive x a3 <;>
      clear * - g0 i0 m0 a3 h1 z1 rel f so wr pol<;>omega)
-   _ h0 (exCredit37 D x+alphaThreeCredit D x)
-   (add_nonneg (by unfold exCredit37; split<;>decide) h0)
-   (fun he hi ha => highRoot37 cap x (me.trans he) hi ha)
-   (by clear * - te; omega) right41
+   _ h0 (uwp D x+udQ D x)
+   (add_nonneg (by unfold uwp; split<;>decide) h0)
+   (fun he hi ha => uCNo cap x (me.trans he) hi ha)
+   (by om955 te) right41
    (by
-    unfold squarePolarAllowance
+    unfold ucY
     split
     ·rename_i low
      obtain ⟨j,hj,hx⟩:=Finset.mem_map.mp low
      have l:=(Finset.mem_filter.mp hj).2
-     rw[alphaThreeCredit_at D j x hx.symm,if_neg (by omega)]
+     rw[upg D j x hx.symm,if_neg (by omega)]
      decide
-    ·unfold alphaThreeCredit; split<;>decide)
+    ·unfold udQ; split<;>decide)
    (by
-     have z:0≤exCredit37 D x:=by unfold exCredit37; split<;>decide
+     have z:0≤uwp D x:=by unfold uwp; split<;>decide
      exact le_add_of_nonneg_left z)
-   (one_regular39 A qn r p2 q2 r2 Rn x) sharp (by intro hp; clear * - phiEq uord hp; omega)
-   (by clear * - h;omega) sharper red
-   (by clear * - mix uord; omega)
-   (by clear * - mix uord; omega)
-   (by clear * - mix uord; omega)
+   (uAVx A qn r p2 q2 r2 Rn x) sharp (by intro hp; om955 phiEq uord hp)
+   (by om955 h) sharper red
+   (by om955 mix uord)
+   (by om955 mix uord)
+   (by om955 mix uord)
   refine ⟨comb.1,comb.2.1, ?_⟩
   intro flag t v J W je we pt
   exact comb.2.2 flag t v J W je (by rw[sub_add_cancel]; exact we) pt
