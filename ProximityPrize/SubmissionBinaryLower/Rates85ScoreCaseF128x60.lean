@@ -4,6 +4,7 @@ import ProximityPrize.SubmissionBinaryLower.AffineZero68
 import ProximityPrize.SubmissionBinaryLower.Rates85TMoveShape69
 set_option Elab.async false
 set_option linter.all false
+noncomputable section
 open ProximityPrize.SubmissionBinaryLower.uiD
 namespace ProximityPrize.SubmissionBinaryLower.ube.ubf
 set_option autoImplicit false

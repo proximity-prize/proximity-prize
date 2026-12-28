@@ -2,6 +2,7 @@ import ProximityPrize.SubmissionBinaryLower.FourthJetMint49
 import ProximityPrize.SubmissionBinaryLower.PackOfFourthMoveCharge47
 set_option Elab.async false
 set_option linter.all false
+noncomputable section
 section UnitFourthJetChargeValue49
 set_option maxHeartbeats 900000
 set_option maxRecDepth 3600
@@ -22,34 +23,34 @@ def uhB (D:ubN) (r pole:K[X]) (v:L):=
   (34+11*rootMultiplicity v (Ndom.map jK)+31*(ucY D v).toNat+
    20*rootMultiplicity v (r.map jK)+8*rootMultiplicity v (pole.map jK))
   (9*rootMultiplicity v (pole.map jK)))
-  (max (if rootMultiplicity v (r.map jK)=0∧rootMultiplicity v (pole.map jK)=0 ∧
+  (max (if rootMultiplicity v (r.map jK)=0/\rootMultiplicity v (pole.map jK)=0 /\
      rootMultiplicity v (Ndom.map jK)=0 then
    uoT v (rootMultiplicity v (D.ResY.map jK)) ((D.gj 2).map jK)
     ((D.gj 1).map jK) ((D.f0.coeff 2).map jK)
   else u02 (rootMultiplicity v (D.ResY.map jK)) (rootMultiplicity v (r.map jK))
    (rootMultiplicity v (pole.map jK)) (ucY D v).toNat)
-   (if rootMultiplicity v (r.map jK)=0∧rootMultiplicity v (pole.map jK)=0 then
+   (if rootMultiplicity v (r.map jK)=0/\rootMultiplicity v (pole.map jK)=0 then
     uct.cash D v (rootMultiplicity v (D.ResY.map jK))
      (25+20*rootMultiplicity v (Ndom.map jK)+21*(ucY D v).toNat)
     else 0))
 theorem uA84 {d u lead src mode det dir r0 r1 ds:ℤ} {p h a o:ℕ}
-  (dm:det=2*d) (dr:dir=det+u-r0) (ln:0≤lead) (sn:0≤src) (b0:0≤mode)
+  (dm:det=2*d) (dr:dir=det+u-r0) (ln:0<=lead) (sn:0<=src) (b0:0<=mode)
   (ro:(p:ℤ)=11*(h:ℤ)+lead+src+4*dir)
-  (rr:r1=0∨r1=lead) (sel:ds=r0-u) :
-  8*(d-2*(a:ℤ)-(o:ℤ))-4*(ds+(a:ℤ))+r1-34-31*mode ≤
+  (rr:r1=0\/r1=lead) (sel:ds=r0-u) :
+  8*(d-2*(a:ℤ)-(o:ℤ))-4*(ds+(a:ℤ))+r1-34-31*mode <=
   ((p-(34+11*h+31*mode.toNat+20*a+8*o):ℕ):ℤ) :=by
  omega
 def ujD (D:ubN) (r pole:K[X]):=
  ∑v∈(D.ResY.map jK).roots.toFinset,uhB D r pole v
 theorem usT (D:ubN) (r pole:K[X]) (S:Finset L):
-  (∑v∈S,uhB D r pole v)≤ ujD D r pole:=by
+  (∑v∈S,uhB D r pole v)<= ujD D r pole:=by
  let V:=(D.ResY.map jK).roots.toFinset
  have eq:(∑v∈V∪S,uhB D r pole v)=ujD D r pole:=by
   symm
   apply Finset.sum_subset (show V⊆V∪S from Finset.subset_union_left)
   intro z _ h
   have e:rootMultiplicity z (D.ResY.map jK)=0:=by
-   rw[←count_roots]
+   rw[<-count_roots]
    exact Multiset.count_eq_zero.mpr fun m=>h (Multiset.mem_toFinset.mpr m)
   unfold uhB
   rw[e]
@@ -70,35 +71,6 @@ open ucP
 local notation "E" => FractionRing K[X]
 local notation "ext" => (extend jK)
 section
-theorem NativeAlphaData.TerminalData.uD2i {D:ubN} {s:ubh D}
-  {p q:K[X]} {R T:E} {A:NativeAlphaData s p q R T}
-  {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q} {r:K[X]}
-  (data:A.TerminalData B r)
-  (p2:p^2=(D.gj 2*D.gj 0).derivative)
-  (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
-  (cut pole:K[X]) (x:L) {kind:TerminalSiteKind} (atSite:TerminalSiteAt D x kind)
-  {m:ℤ} (pr:TerminalPointRows kind (data.pointNumbers x m)):
-  let n:=data.pointNumbers x m
-  8*(n.determinantRoot-2*ord x (ext (planeMap cut))-ord x (ext (planeMap pole)))-
-   4*(n.secondNumerator-n.firstDirection+ord x (ext (planeMap cut)))+n.leading-34-31*kind.lowAllowance≤
-   (uhB D cut pole x:ℤ):=by
- let n:=data.pointNumbers x m
- have det:n.determinant=2*n.determinantRoot:=pr.det_eq
- have sr:n.resultantDirection=n.determinant+n.firstDirection-n.secondNumerator:=pr.S_eq
- have ln:0≤ n.leading:=pr.leading_nonneg
- have sn:0≤ n.finalSource:=by
-  rcases pr.second_source_simple with h|h<;>change n.finalSource=_ at h<;>omega
- have (k:TerminalSiteKind):0≤ k.lowAllowance:=by cases k<;> decide
- have b0:=this kind
- obtain ⟨node,low,_⟩:=atSite.site_values
- have ro:ord x (ext (planeMap D.ResY))=11*ord x (ext (planeMap Ndom))+n.leading+n.finalSource+
-   4*n.resultantDirection:=data.resultant_order p2 q2 r2 x
- rw[ucj,ucj] at ro
- unfold uhB
- apply le_trans _ (Int.ofNat_le.mpr (le_max_left _ _))
- apply le_trans _ (Int.ofNat_le.mpr ucD.Jet49.uAzh)
- rw[ucj,ucj,low]
- exact uA84 det sr ln sn b0 ro (Or.inr rfl) rfl
 end
 section
 theorem NativeAlphaData.TerminalData.u7y {D:ubN} {s:ubh D}
@@ -111,15 +83,15 @@ theorem NativeAlphaData.TerminalData.u7y {D:ubN} {s:ubh D}
   {m:ℤ} (pr:TerminalPointRows kind (data.pointNumbers x m)):
   let n:=data.pointNumbers x m
   8*(n.determinantRoot-2*ord x (ext (planeMap cut))-ord x (ext (planeMap pole)))-
-   4*(n.secondNumerator-n.firstDirection+ord x (ext (planeMap cut)))-34-31*kind.lowAllowance≤
+   4*(n.secondNumerator-n.firstDirection+ord x (ext (planeMap cut)))-34-31*kind.lowAllowance<=
    (uhB D cut pole x:ℤ):=by
  let n:=data.pointNumbers x m
  have det:n.determinant=2*n.determinantRoot:=pr.det_eq
  have sr:n.resultantDirection=n.determinant+n.firstDirection-n.secondNumerator:=pr.S_eq
- have ln:0≤ n.leading:=pr.leading_nonneg
- have sn:0≤ n.finalSource:=by
+ have ln:0<= n.leading:=pr.leading_nonneg
+ have sn:0<= n.finalSource:=by
   rcases pr.second_source_simple with h|h<;>change n.finalSource=_ at h<;>omega
- have (k:TerminalSiteKind):0≤ k.lowAllowance:=by cases k<;> decide
+ have (k:TerminalSiteKind):0<= k.lowAllowance:=by cases k<;> decide
  have b0:=this kind
  obtain ⟨node,low,_⟩:=atSite.site_values
  have ro:ord x (ext (planeMap D.ResY))=11*ord x (ext (planeMap Ndom))+n.leading+n.finalSource+
@@ -135,7 +107,6 @@ end
 end
 end ProximityPrize.SubmissionBinaryLower.ubQ
 end UnitFourthJetChargeValue49
-
 section UnitPayD53
 section
 set_option maxHeartbeats 2000000
@@ -154,18 +125,18 @@ local notation "ext" => (extend jK)
 open ube ucD.Jet49
 def urP (s p:ℤ):ℤ:=if 0<s+2*p then 66 else 0
 private theorem uAzj {a b R c pole node:ℕ} {n r s:ℤ}
-  (hc:c=0) (hn:0≤ n)
-  (hp:2*(pole:ℤ)≤a) (hr:(pole:ℤ)≤4*r)
-  (hb:(a:ℤ)+b≤2*r+2*pole+node+1)
-  (hh:s+34+31*n+11*node+a+8*pole≤(R:ℤ)) :
-  5*s-40*r+urP s pole≤3*((min ((R-(34+11*node+31*n.toNat+20*c+8*pole))+
-   (if 34+11*node+31*n.toNat+20*c+8*pole≤R then uiW R a b else 0))
+  (hc:c=0) (hn:0<= n)
+  (hp:2*(pole:ℤ)<=a) (hr:(pole:ℤ)<=4*r)
+  (hb:(a:ℤ)+b<=2*r+2*pole+node+1)
+  (hh:s+34+31*n+11*node+a+8*pole<=(R:ℤ)) :
+  5*s-40*r+urP s pole<=3*((min ((R-(34+11*node+31*n.toNat+20*c+8*pole))+
+   (if 34+11*node+31*n.toNat+20*c+8*pole<=R then uiW R a b else 0))
    ((R-(34+11*node+31*n.toNat+20*c+8*pole))+4*(R-(34+11*node+31*n.toNat+20*c+8*pole)+34-9*pole)):ℕ):ℤ):=by
  unfold uiW urP
  split_ifs<;>omega
 private theorem uC7X {n:TerminalPointNumbers} {kind:TerminalSiteKind}
   (pr:TerminalPointRows kind n):
-  0≤2*n.terminalDenominator+n.finalSource∧n.firstCoefficient≤2*n.terminalDenominator+n.finalSource:=by
+  0<=2*n.terminalDenominator+n.finalSource/\n.firstCoefficient<=2*n.terminalDenominator+n.finalSource:=by
  have h:=pr.second_factor
  have u:=pr.D_eq
  have k:=pr.cross_polynomial_nonneg
@@ -173,7 +144,7 @@ private theorem uC7X {n:TerminalPointNumbers} {kind:TerminalSiteKind}
  have z:=pr.cross_nonneg
  have s:=pr.second_source_simple
  have l:=pr.uiX
- have a:kind.lowAllowance≤1:=by cases kind<;>decide
+ have a:kind.lowAllowance<=1:=by cases kind<;>decide
  omega
 private theorem uC7Y {n:TerminalPointNumbers} {kind:TerminalSiteKind}
   {x:L} {A0 B0:Polynomial L} {R c pole node:ℕ}
@@ -187,9 +158,9 @@ private theorem uC7Y {n:TerminalPointNumbers} {kind:TerminalSiteKind}
    4*(n.secondNumerator-n.firstDirection+(c:ℤ))-34-31*kind.lowAllowance)-
   40*(2*n.terminalDenominator+n.finalSource-c-pole)+
   urP (8*(n.determinantRoot-2*(c:ℤ)-(pole:ℤ))-
-   4*(n.secondNumerator-n.firstDirection+(c:ℤ))-34-31*kind.lowAllowance) pole ≤
+   4*(n.secondNumerator-n.firstDirection+(c:ℤ))-34-31*kind.lowAllowance) pole <=
    3*(uqw x A0 B0 R (34+11*node+31*kind.lowAllowance.toNat+20*c+8*pole) (9*pole):ℤ):=by
- have lm:0≤kind.lowAllowance∧kind.lowAllowance≤1:=by cases kind <;>decide
+ have lm:0<=kind.lowAllowance/\kind.lowAllowance<=1:=by cases kind <;>decide
  have det:=pr.det_eq
  have sr:=pr.S_eq
  have sn:=pr.second_source_simple
@@ -221,7 +192,7 @@ theorem NativeAlphaData.TerminalData.uAV5 {D:ubN} {s:ubh D}
    4*(n.secondNumerator-n.firstDirection+ord x (ext (planeMap cut)))-34-31*kind.lowAllowance)-
   40*(2*n.terminalDenominator+n.finalSource-ord x (ext (planeMap cut))-ord x (ext (planeMap pole)))+
   urP (8*(n.determinantRoot-2*ord x (ext (planeMap cut))-ord x (ext (planeMap pole)))-
-   4*(n.secondNumerator-n.firstDirection+ord x (ext (planeMap cut)))-34-31*kind.lowAllowance) (ord x (ext (planeMap pole)))≤
+   4*(n.secondNumerator-n.firstDirection+ord x (ext (planeMap cut)))-34-31*kind.lowAllowance) (ord x (ext (planeMap pole)))<=
    3*(uhB D cut pole x:ℤ):=by
  let n:=data.pointNumbers x m
  have ro:ord x (ext (planeMap D.ResY))=11*ord x (ext (planeMap Ndom))+n.leading+n.finalSource+
@@ -263,12 +234,12 @@ theorem uABY {kind:TerminalSiteKind} {n:TerminalPointNumbers} (pr:TerminalPointR
  have pe:=pr.second_factor
  have ow:=pr.wronskian
  have de:=pr.D_eq
- have node:kind.lowAllowance=1 → kind.isNode=1:=by
+ have node:kind.lowAllowance=1 -> kind.isNode=1:=by
   cases kind<;>decide
  refine ⟨hi,pr.leading_nonneg,pr.middle_lower,pr.uiX,pr.first_source_simple,
   pr.second_source_simple,pr.first_numerator_nonneg,pr.cross_polynomial_nonneg,pr.effective_pole_nonneg,
   pr.first_factor,by omega,by omega,?_,?_,?_,?_,fun i=>pr.originY (node i),?_,src,?_,?_,?_,?_⟩
- ·rw[←ow]; exact pr.effective_pole_cap
+ ·rw[<-ow]; exact pr.effective_pole_cap
  ·have ht:=pr.determinant_lower
   unfold TerminalPointNumbers.halfPole at ht
   have du:=pr.det_eq
@@ -297,7 +268,7 @@ theorem uABY {kind:TerminalSiteKind} {n:TerminalPointNumbers} (pr:TerminalPointR
   | have t:=pr.root_triangle; clear * - x y z t; omega
   | have t:=pr.shift_triangle; clear * - x y z t; omega
 theorem uA80 {i a h u y g G e p m k w r:ℤ} (s:uuC i a h u y g G e p m k w r)
-  (pos:0<G) (up:r+i<w) (bill:r-e<2*(w-G-i)):2*h+w≤2*r∧w≤2*r+i:=by
+  (pos:0<G) (up:r+i<w) (bill:r-e<2*(w-G-i)):2*h+w<=2*r/\w<=2*r+i:=by
  have i0:=s.low
  have rn:=(s.basic pos.le).1
  have pg:p<G:=by
@@ -308,98 +279,17 @@ theorem uA80 {i a h u y g G e p m k w r:ℤ} (s:uuC i a h u y g G e p m k w r)
  have ur:=s.pay
  have sh:=s.shift
  have mp:=s.midpay
- have mw:w-i ≤ m:=by omega
+ have mw:w-i <= m:=by omega
  have mm:=s.wr
  clear * - mp mw gg ur bill i0 mm
  omega
-def uAoB (i k r w a e G σ:ℤ):Prop :=
- 8*k-4*w-34-31*i+a+e≤σ ∧
- (0<G → r+i<w → r-e<2*(w-G-i) → 0≤8*k-4*w-34-31*i+a+e →
-  5*(8*k-4*w-34-31*i)-20*r+10*w-5*a+66≤3*σ)
-private theorem uBX5 {A B R node pole:ℕ} {i a h M e d r w G:ℤ}
-  (ia:0 ≤ i) (iu:i≤1) (aa:0≤a) (ee:0≤e)
-  (eqA:(A:ℤ)=a+4*d-2*(d%2)) (eqB:(B:ℤ)=h+2*d+node)
-  (eqR:(R:ℤ)=11*node+A+e+M+34+31*i+12*d+4*(d%2))
-  (dp:(pole:ℤ)=2*d)
-  (md:0<G → r+i<w → r-e<2*(w-G-i) → 2*h+w≤2*r∧w≤2*r+i) :
-  let due:=34+11*node+31*i.toNat+8*pole
-  let σ:ℤ:=((min ((R-due)+(if due≤R then uiW R A B else 0))
-  ((R-due)+4*(R-due+34-9*pole)):ℕ):ℤ)+8*pole
-  M+a+e≤σ∧(0<G → r+i<w → r-e<2*(w-G-i) → 0≤M+a+e →
-  5*M-20*r+10*w-5*a+66≤3*σ):=by
- intro due σ
- have hd:(due:ℤ)=34+11*node+31*i+8*pole:=by unfold due; omega
- have v:M+a+e≤((R-due:ℕ):ℤ):=by omega
- constructor
- ·unfold σ
-  omega
- intro gp up bill nonneg
- have mh:=md gp up bill
- have rr:due≤R:=by omega
- unfold σ uiW
- rw[if_pos rr]
- omega
-def uAoC (kind:TerminalSiteKind) (n:TerminalPointNumbers) (db dt σ:ℤ):Prop :=
- ∀ d m:ℤ,db=0 → dt=2*d →
-  uuC kind.lowAllowance (n.leading-4*d+2*(d%2)) (n.middle-2*d)
-   (n.firstCoefficient-3*d+d%2) n.initialSource n.firstNumerator n.secondNumerator n.finalSource
-   n.crossPolynomial m (n.determinantRoot-2*d)
-   (n.secondNumerator-n.firstDirection-d+d%2) (2*n.terminalDenominator+n.finalSource-3*d+d%2) →
-  uAoB kind.lowAllowance (n.determinantRoot-2*d) (2*n.terminalDenominator+n.finalSource-3*d+d%2)
-   (n.secondNumerator-n.firstDirection-d+d%2) (n.leading-4*d+2*(d%2)) n.finalSource n.secondNumerator σ
-private theorem uCXK {n:TerminalPointNumbers} {kind:TerminalSiteKind}
-  {x:L} {A B:Polynomial L} {R c p node:ℕ} (bn:B≠0)
-  (pr:TerminalPointRows kind n)
-  (aa:(A.rootMultiplicity x:ℤ)=n.leading) (bb:(B.rootMultiplicity x:ℤ)=n.middle+node)
-  (ro:(R:ℤ)=11*(node:ℤ)+n.leading+n.finalSource+4*n.resultantDirection) :
-  uAoC kind n c p
-   ((uqw x A B R (34+11*node+31*kind.lowAllowance.toNat+20*c+8*p) (9*p):ℤ)+8*p):=by
- intro d m hc hp sh
- have c0:c=0:=by omega
- have ia:=sh.low
- have ee:=pr.second_source_simple
- have de:=pr.det_eq
- have dr:=pr.S_eq
- simp only[uqw,cash51,upW,ite_eq_right bn,c0,mul_zero,add_zero]
- apply uBX5 (h:=n.middle-2*d) (d:=d) (by omega) (by omega) sh.lead (by omega)
-  (by omega) (by omega) (by omega) hp (uA80 sh)
-theorem NativeAlphaData.TerminalData.uD2c {D:ubN} {s:ubh D}
-  {p q:K[X]} {R T:E} {A:NativeAlphaData s p q R T}
-  {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q} {r:K[X]}
-  (data:A.TerminalData B r)
-  (p2:p^2=(D.gj 2*D.gj 0).derivative)
-  (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
-  (cut pole:K[X]) (x:L) {kind:TerminalSiteKind} (atSite:TerminalSiteAt D x kind)
-  {m:ℤ} (pr:TerminalPointRows kind (data.pointNumbers x m))
-  (bn:D.gj 1≠0)
-  : uAoC kind (data.pointNumbers x m) (ord x (ext (planeMap cut))) (ord x (ext (planeMap pole)))
-   ((uhB D cut pole x:ℤ)+8*ord x (ext (planeMap pole))):=by
- let n:=data.pointNumbers x m
- have ro:ord x (ext (planeMap D.ResY))=11*ord x (ext (planeMap Ndom))+n.leading+n.finalSource+
-   4*n.resultantDirection:=data.resultant_order p2 q2 r2 x
- have aa:ord x (ext (planeMap (D.gj 2)))=n.leading:=rfl
- have bb:ord x (ext (planeMap (D.gj 1)))=n.middle+ord x (ext (planeMap Ndom)):=by
-  change _=_-_+_
-  exact (sub_add_cancel _ _).symm
- obtain ⟨_,low,_⟩:=atSite.site_values
- rw[ucj] at aa
- rw[ucj,ucj] at bb ro
- unfold uhB
- rw[ucj,ucj,low]
- have nb:(D.gj 1).map jK≠0:=fun h=>bn ((Polynomial.map_injective jK (jK).injective) (by simpa using h))
- intro d m hc hp sh
- have mid:=uCXK nb pr aa bb ro d m hc hp sh
- unfold uAoB at mid ⊢
- exact ⟨mid.1.trans (add_le_add_left (Int.ofNat_le.mpr (le_max_left _ _)) _),
-  fun g w h a=>(mid.2 g w h a).trans (mul_le_mul_of_nonneg_left
-   (add_le_add_left (Int.ofNat_le.mpr (le_max_left _ _)) _) (by decide))⟩
 end
 section
 local notation (priority := high) "X" => Polynomial.X
 set_option maxHeartbeats 1100000
 private theorem uBWy {x:L} {a b v u:L[X]} {o:ℤ}
-  (nz:a*v+b*u≠0) (le:((a*v+b*u).rootMultiplicity x:ℤ)≤o)
-  (high:o+2≤b.rootMultiplicity x):v≠0∧(a.rootMultiplicity x:ℤ)+v.rootMultiplicity x≤o:= by
+  (nz:a*v+b*u≠0) (le:((a*v+b*u).rootMultiplicity x:ℤ)<=o)
+  (high:o+2<=b.rootMultiplicity x):v≠0/\(a.rootMultiplicity x:ℤ)+v.rootMultiplicity x<=o:= by
  let n:ℕ:=(o+1).toNat
  have small:¬ (X-C x)^n∣a*v+b*u:=by
   intro h
@@ -407,7 +297,7 @@ private theorem uBWy {x:L} {a b v u:L[X]} {o:ℤ}
   unfold n at h'
   omega
  have h:¬ (X-C x)^n∣a*v:=fun d=>small (dvd_add d (dvd_mul_of_dvd_left
-  ((pow_dvd_pow _ (show n≤b.rootMultiplicity x by unfold n; omega)).trans (pow_rootMultiplicity_dvd b x)) _))
+  ((pow_dvd_pow _ (show n<=b.rootMultiplicity x by unfold n; omega)).trans (pow_rootMultiplicity_dvd b x)) _))
  have av:a*v≠0:=fun z=>h (by rw[z];exact dvd_zero _)
  have hv:v≠0:=right_ne_zero_of_mul av
  have bound:=mt (le_rootMultiplicity_iff av).mp h
@@ -416,7 +306,7 @@ private theorem uBWy {x:L} {a b v u:L[X]} {o:ℤ}
  exact ⟨hv,by omega⟩
 private theorem uDLH {s:FractionRing L[X]} {x:L} {c:K} {w:ℤ}
   (pos:0<w) (nz:s+ext (planeMap (C c))≠0)
-  (le:ord x (s+ext (planeMap (C c)))≤ -w): s≠0∧ord x s≤ -w:=by
+  (le:ord x (s+ext (planeMap (C c)))<= -w): s≠0/\ord x s<= -w:=by
  by_cases h:ext (planeMap (C c))=0
  ·rw[h,add_zero] at nz le
   exact ⟨nz,le⟩
@@ -427,28 +317,28 @@ private theorem uDLH {s:FractionRing L[X]} {x:L} {c:K} {w:ℤ}
 private theorem uD1x {D:ubN} {s:ubh D} {q:K[X]}
   (qn:q≠0) (q2:q^2=(D.gj 2*D.gj 1).derivative)
   {x:L} {w r:ℤ} (qnOrd:ord x (ext (planeMap q))=r)
-  (low:ext (planeValue s)≠0∧ord x (ext (planeValue s))≤ -w)
-  (high:2*r-w+2≤(((D.gj 1).map jK).rootMultiplicity x:ℤ)) :
-  (D.f0.coeff 2).map jK≠0∧(((D.gj 2).map jK).rootMultiplicity x:ℤ)+
-  ((D.f0.coeff 2).map jK).rootMultiplicity x≤2*r-w:= by
+  (low:ext (planeValue s)≠0/\ord x (ext (planeValue s))<= -w)
+  (high:2*r-w+2<=(((D.gj 1).map jK).rootMultiplicity x:ℤ)) :
+  (D.f0.coeff 2).map jK≠0/\(((D.gj 2).map jK).rootMultiplicity x:ℤ)+
+  ((D.f0.coeff 2).map jK).rootMultiplicity x<=2*r-w:= by
  have qq:ext (planeMap q)≠0:=(_root_.map_ne_zero ext).mpr
   ((_root_.map_ne_zero_iff _ (IsFractionRing.injective K[X] E)).mpr qn)
  have hh:=uy7 s 2 1
  have eq1:D.f0.coeff 2=(D.Pj 1).comp (X^2):=D.uvp 1
  have eq2:D.f0.coeff 4=(D.Pj 2).comp (X^2):=D.uvp 2
- rw[←q2,←eq1,←eq2] at hh
+ rw[<-q2,<-eq1,<-eq2] at hh
  let U:=D.gj 2*D.f0.coeff 2+D.gj 1*D.f0.coeff 4
  have eq:ext (planeMap U)=(ext (planeMap q))^2*ext (planeValue s):= by
   unfold U
-  rw[←hh,map_mul,map_pow,map_pow]
+  rw[<-hh,map_mul,map_pow,map_pow]
  have rn:U≠0:=by
   intro z
   have zz:=mul_ne_zero (pow_ne_zero 2 qq) low.1
-  rw[←eq,z,map_zero,map_zero] at zz
+  rw[<-eq,z,map_zero,map_zero] at zz
   exact zz rfl
  have nz:U.map jK≠0:=fun z=>rn ((Polynomial.map_injective jK (jK).injective) (by simpa using z))
- have le:((U.map jK).rootMultiplicity x:ℤ)≤2*r-w:=by
-  rw[← ucj,eq,ord_mul x (pow_ne_zero 2 qq) low.1,ord_pow x qq,qnOrd]
+ have le:((U.map jK).rootMultiplicity x:ℤ)<=2*r-w:=by
+  rw[<- ucj,eq,ord_mul x (pow_ne_zero 2 qq) low.1,ord_pow x qq,qnOrd]
   have vl:=low.2
   omega
  unfold U at nz le
@@ -458,11 +348,11 @@ private theorem uCcy {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   (pr:TerminalPointRows kind n) (gp:0<n.secondNumerator)
   (up:2*n.terminalDenominator+n.finalSource+kind.lowAllowance<n.secondNumerator-n.firstDirection)
   (fe:n.finalSource=0) {m:ℤ}
-  (uC:n.shiftedLoss≤max 0 (2*m-n.wronskianOrder)+2*kind.lowAllowance) :
-  kind.isNode=0∧kind.lowAllowance=0∧n.wronskianOrder=2*n.terminalDenominator+n.finalSource ∧
-  0<n.secondNumerator-n.firstDirection∧n.secondNumerator-n.firstDirection≤m:=by
+  (uC:n.shiftedLoss<=max 0 (2*m-n.wronskianOrder)+2*kind.lowAllowance) :
+  kind.isNode=0/\kind.lowAllowance=0/\n.wronskianOrder=2*n.terminalDenominator+n.finalSource /\
+  0<n.secondNumerator-n.firstDirection/\n.secondNumerator-n.firstDirection<=m:=by
  have shape:=uABY pr
- have nn:kind.isNode=0∧kind.lowAllowance=0:= by
+ have nn:kind.isNode=0/\kind.lowAllowance=0:= by
   have o:=pr.originY1
   rw[ite_eq_left gp] at o
   cases kind<;>simp[TerminalSiteKind.isNode,TerminalSiteKind.lowAllowance,fe] at o ⊢
@@ -479,24 +369,24 @@ private theorem uCcy {kind:TerminalSiteKind} {n:TerminalPointNumbers}
  clear * - nn gg r0 ur eq loss phi uC up
  omega
 private theorem uBlt {x:L} {R:ℕ} {a b v:L[X]} {o:ℤ}
-  (bn:b≠0) (big:34≤R)
-  (pay:o+2≤(b.rootMultiplicity x:ℤ)→v≠0∧(a.rootMultiplicity x:ℤ)+v.rootMultiplicity x≤o):
-  5*(R:ℤ)-104-20*o-10*a.rootMultiplicity x≤
+  (bn:b≠0) (big:34<=R)
+  (pay:o+2<=(b.rootMultiplicity x:ℤ)->v≠0/\(a.rootMultiplicity x:ℤ)+v.rootMultiplicity x<=o):
+  5*(R:ℤ)-104-20*o-10*a.rootMultiplicity x<=
    3*(max (uqw x a b R 34 0) (uoT x R a b v):ℕ):= by
- by_cases hi:o+2≤(b.rootMultiplicity x:ℤ)
+ by_cases hi:o+2<=(b.rootMultiplicity x:ℤ)
  ·obtain ⟨vn,lo⟩:=pay hi
-  have ok:25≤R∧v≠0∧v.rootMultiplicity x+2≤b.rootMultiplicity x:=⟨by omega,vn,by omega⟩
+  have ok:25<=R/\v≠0/\v.rootMultiplicity x+2<=b.rootMultiplicity x:=⟨by omega,vn,by omega⟩
   rw[uoT,ite_eq_left ok]
   omega
  simp only[uqw,cash51,upW,ite_eq_left big,ite_eq_right bn,uiW]
  omega
 def uAYh (kind:TerminalSiteKind) (n:TerminalPointNumbers) (c p ρ:ℤ):Prop :=
-  c=0 → p=0 → 0<n.secondNumerator →
-  2*n.terminalDenominator+n.finalSource+kind.lowAllowance<n.secondNumerator-n.firstDirection →
-  n.finalSource=0 →
+  c=0 -> p=0 -> 0<n.secondNumerator ->
+  2*n.terminalDenominator+n.finalSource+kind.lowAllowance<n.secondNumerator-n.firstDirection ->
+  n.finalSource=0 ->
   let xR:=8*n.determinantRoot-4*(n.secondNumerator-n.firstDirection)+n.leading+n.finalSource
-  34≤xR → 5*xR-104-20*(2*(2*n.terminalDenominator+n.finalSource)-
-   (n.secondNumerator-n.firstDirection))-10*n.leading≤3*ρ
+  34<=xR -> 5*xR-104-20*(2*(2*n.terminalDenominator+n.finalSource)-
+   (n.secondNumerator-n.firstDirection))-10*n.leading<=3*ρ
 theorem NativeAlphaData.TerminalData.uso {D:ubN} {s:ubh D}
   {p q:K[X]} {R T:E} {A:NativeAlphaData s p q R T}
   {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q} {r:K[X]}
@@ -505,9 +395,9 @@ theorem NativeAlphaData.TerminalData.uso {D:ubN} {s:ubh D}
   (q2:q^2=(D.gj 2*D.gj 1).derivative) (r2:r^2=(D.gj 1*D.gj 0).derivative)
   (Tn:T≠0) (norm:(D.f1.map planeMap).eval (planeValue s)/planeMap (D.gj 2)=
    (planeMap Ndom)^3*R^4+(planeMap Ndom)^4*T^4)
-  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<525072)
-  (cap: ∀ i,D.k i≤3)
-  (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 ∨
+  (width:D.W_F+1-5*wY+2*(D.n0+D.n1)<527182)
+  (cap: ∀ i,D.k i<=3)
+  (primitive: ∀ i,D.f0.map (evalRingHom (BinaryIRSProfile.domain i))≠0 \/
    D.f1.map (evalRingHom (BinaryIRSProfile.domain i))≠0) (x:L)
   {kind:TerminalSiteKind} (atSite:TerminalSiteAt D x kind)
   (cut pole:K[X]) {m0':ℤ} (pr:TerminalPointRows kind (data.pointNumbers x m0')) :

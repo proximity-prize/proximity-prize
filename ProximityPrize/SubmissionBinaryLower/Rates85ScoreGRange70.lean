@@ -3,6 +3,7 @@ import ProximityPrize.SubmissionBinaryLower.Extra53
 import ProximityPrize.SubmissionBinaryLower.AffineZero68
 set_option Elab.async false
 set_option linter.all false
+noncomputable section
 section ProofsJoinPayG128x72
 section
 

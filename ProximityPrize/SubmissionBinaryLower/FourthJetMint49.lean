@@ -6,26 +6,27 @@ import ProximityPrize.SubmissionBinaryLower.TipBranch60
 import Mathlib.Tactic.ComputeDegree
 set_option Elab.async false
 set_option linter.all false
+noncomputable section
 section UnitFourthFactors49
 noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.ucD.Jet49
 open Polynomial
 local notation (priority := high) "X" => Polynomial.X
 abbrev Ext (L:Type) [Field L]:=AlgebraicClosure (FractionRing L[X])
-def emb (L:Type) [Field L]:L[X] →+* Ext L:=
+noncomputable def emb (L:Type) [Field L]:L[X] →+* Ext L:=
  (algebraMap (FractionRing L[X]) (Ext L)).comp (algebraMap L[X] (FractionRing L[X]))
 structure Measure (L:Type) [Field L] where
- val:Ext L→ℝ
- prod: ∀ {u v:Ext L},u≠0→v≠0→val (u*v)=val u+val v
- add: ∀ {u v:Ext L} {s:ℝ},(u=0∨s≤val u)→(v=0∨s≤val v) →
-  (u+v=0∨s≤val (u+v))
- pol: ∀ {p:L[X]},p≠0→val (emb L p)=(p.rootMultiplicity 0:ℝ)
+ val:Ext L->ℝ
+ prod: ∀ {u v:Ext L},u≠0->v≠0->val (u*v)=val u+val v
+ add: ∀ {u v:Ext L} {s:ℝ},(u=0\/s<=val u)->(v=0\/s<=val v) ->
+  (u+v=0\/s<=val (u+v))
+ pol: ∀ {p:L[X]},p≠0->val (emb L p)=(p.rootMultiplicity 0:ℝ)
 private theorem emb_inj (L:Type) [Field L]:Function.Injective (emb L):=
  (algebraMap (FractionRing L[X]) (Ext L)).injective.comp
   (IsFractionRing.injective L[X] (FractionRing L[X]))
 private theorem uD0q (L:Type) [Field L]:
-  ∃ B:ValuationSubring (Ext L),B.valuation (emb L X)<1 ∧
-   ∀ p:L[X],B.valuation (emb L p)≤1:=by
+  ∃ B:ValuationSubring (Ext L),B.valuation (emb L X)<1 /\
+   ∀ p:L[X],B.valuation (emb L p)<=1:=by
  let f:=(emb L).rangeRestrict
  have hn: ¬ IsUnit (f X):=by
   intro h
@@ -43,7 +44,7 @@ section
 variable {L:Type} [Field L] {Γ:Type*} [LinearOrderedCommGroupWithZero Γ]
 variable (v:Valuation (Ext L) Γ)
 private theorem uAnK (h:v (emb L X)<1)
-  (bd: ∀ p:L[X],v (emb L p)≤1) (p:L[X]) (hp:p≠0):
+  (bd: ∀ p:L[X],v (emb L p)<=1) (p:L[X]) (hp:p≠0):
   v (emb L p)=v (emb L X)^p.rootMultiplicity 0:=by
  obtain ⟨q,e,nd⟩:=p.exists_eq_pow_rootMultiplicity_mul_and_not_dvd hp 0
  rw[map_zero,sub_zero] at e nd
@@ -51,14 +52,14 @@ private theorem uAnK (h:v (emb L X)<1)
  have hc:v (emb L (C (q.coeff 0)))=1:=by
   refine le_antisymm (bd _) ?_
   have f:=mul_le_mul_of_nonneg_left (bd (C (q.coeff 0)⁻¹))
-   (show 0≤v (emb L (C (q.coeff 0))) from zero_le)
-  rw[← map_mul,← map_mul,← map_mul,mul_inv_cancel₀ hn,
+   (show 0<=v (emb L (C (q.coeff 0))) from zero_le)
+  rw[<- map_mul,<- map_mul,<- map_mul,mul_inv_cancel₀ hn,
    map_one,map_one,map_one,mul_one] at f
   exact f
  have hq:v (emb L q)=1:=by
   apply Eq.trans _ hc
   apply v.map_eq_of_sub_lt
-  rw[hc,← map_sub]
+  rw[hc,<- map_sub]
   obtain ⟨r,hr⟩:=X_dvd_sub_C (p:=q)
   rw[hr,map_mul,map_mul]
   exact lt_of_le_of_lt (mul_le_of_le_one_right zero_le (bd r)) h
@@ -68,22 +69,22 @@ private theorem uAnK (h:v (emb L X)<1)
   _=_:=by rw[map_mul,map_pow,map_mul,map_pow,hq,mul_one]
 end
 private def Represents {Γ:Type*} [LinearOrderedCommGroupWithZero Γ] (g u:Γ) (r:ℝ):Prop:=
- ∃ (m:ℕ) (z:ℤ),0 < m∧u^m=g^z∧r*m=z
+ ∃ (m:ℕ) (z:ℤ),0 < m/\u^m=g^z/\r*m=z
 section
 variable {Γ:Type*} [LinearOrderedCommGroupWithZero Γ]
 variable {g u v:Γ} {r s:ℝ}
 private theorem Represents.compare (hg:0<g) (ht:g<1)
-  (hu:Represents g u r) (hv:Represents g v s) (h:u≤v):s≤r:=by
+  (hu:Represents g u r) (hv:Represents g v s) (h:u<=v):s<=r:=by
  obtain ⟨m,z,hm,hu,hr⟩:=hu
  obtain ⟨n,w,hn,hv,hs⟩:=hv
- have hp:g^(z*n)≤g^(w*m):=by
-  rw[zpow_mul,zpow_mul,zpow_natCast,zpow_natCast,← hu,← hv,
-   ← pow_mul,← pow_mul,Nat.mul_comm n m]
+ have hp:g^(z*n)<=g^(w*m):=by
+  rw[zpow_mul,zpow_mul,zpow_natCast,zpow_natCast,<- hu,<- hv,
+   <- pow_mul,<- pow_mul,Nat.mul_comm n m]
   exact pow_le_pow_left₀ zero_le h _
- have hz:(w:ℝ)*m≤(z:ℝ)*n:=by
+ have hz:(w:ℝ)*m<=(z:ℝ)*n:=by
   exact_mod_cast (zpow_le_zpow_iff_right_of_lt_one₀ hg ht).mp hp
  apply le_of_mul_le_mul_right _ (show (0:ℝ) < m*(n:ℝ) by positivity)
- rw[← hs,← hr] at hz
+ rw[<- hs,<- hr] at hz
  linarith
 private theorem Represents.product (hg:0<g)
   (hu:Represents g u r) (hv:Represents g v s):Represents g (u*v) (r+s):=by
@@ -91,16 +92,16 @@ private theorem Represents.product (hg:0<g)
  obtain ⟨n,w,hn,hv,hs⟩:=hv
  refine ⟨m*n,z*n+w*m,Nat.mul_pos hm hn,?_,?_⟩
  ·rw[mul_pow,zpow_add₀ hg.ne',zpow_mul,zpow_mul,zpow_natCast,
-   zpow_natCast,← hu,← hv,← pow_mul,← pow_mul,Nat.mul_comm n m]
+   zpow_natCast,<- hu,<- hv,<- pow_mul,<- pow_mul,Nat.mul_comm n m]
  ·push_cast
-  rw[← hr,← hs]
+  rw[<- hr,<- hs]
   ring
 end
 section
 variable {L:Type} [Field L] {Γ:Type*} [LinearOrderedCommGroupWithZero Γ]
 variable (v:Valuation (Ext L) Γ)
 private theorem uD0p (h:v (emb L X)<1)
-  (bd: ∀ p:L[X],v (emb L p)≤1) (u:Ext L) (hu:u≠0):
+  (bd: ∀ p:L[X],v (emb L p)<=1) (u:Ext L) (hu:u≠0):
   ∃ r:ℝ,Represents (v (emb L X)) (v u) r:=by
  obtain ⟨m,t,hm,_,hv⟩:=v.exists_map_pow_eq_map_algebraMap_of_isAlgebraic
   (Algebra.IsAlgebraic.isAlgebraic (R:=FractionRing L[X]) u)
@@ -129,7 +130,7 @@ theorem uCXF (L:Type) [Field L] [CharP L 2]:Nonempty (Measure L):=by
   refine pos_of_ne_zero ((v.ne_zero_iff).mpr ?_)
   intro hx
   exact X_ne_zero (emb_inj L (hx.trans (map_zero _).symm))
- have spec: ∀ u:Ext L,∃ r:ℝ,u≠0→Represents g (v u) r:=by
+ have spec: ∀ u:Ext L,∃ r:ℝ,u≠0->Represents g (v u) r:=by
   intro u
   by_cases hn:u≠0
   ·obtain ⟨r,hr⟩:=uD0p v h bd u hn
@@ -208,9 +209,9 @@ theorem f_shift (p z:L[X]) (eq:g.f.eval p=g.h.eval p*p.derivative):
   (g.h.eval p).derivative*z+g.D p*z^2+g.b.derivative*z^3+g.E p*z^4+g.a.derivative*z^5:=by
  have two:(p+z)^2=p^2+z^2:=CharTwo.add_sq p z
  have four:(p+z)^4=p^4+z^4:=by
-  rw[show 4=2*2 by decide,pow_mul,two,CharTwo.add_sq,←pow_mul,←pow_mul]
- have third:(p+z)^3=(p^2+z^2)*(p+z):=by rw[←two];ring
- have fifth:(p+z)^5=(p^4+z^4)*(p+z):=by rw[←four];ring
+  rw[show 4=2*2 by decide,pow_mul,two,CharTwo.add_sq,<-pow_mul,<-pow_mul]
+ have third:(p+z)^3=(p^2+z^2)*(p+z):=by rw[<-two];ring
+ have fifth:(p+z)^5=(p^4+z^4)*(p+z):=by rw[<-four];ring
  have pp:(p^2).derivative=0:=by simp[pow_two,CharTwo.add_self_eq_zero,mul_comm]
  have p4:(p^4).derivative=0:=by rw[show 4=2*2 by decide,pow_mul];simp[pow_two,CharTwo.add_self_eq_zero,mul_comm]
  have h0:g.f.eval p+g.h.eval p*p.derivative=0:=by rw[eq,CharTwo.add_self_eq_zero]
@@ -222,18 +223,18 @@ structure Sect (B:ℕ) where
  P:L[X]
  good:g.h.eval P≠0
  eq:g.f.eval P=g.h.eval P*P.derivative
- cap:rootMultiplicity 0 (g.h.eval P)≤ B
+ cap:rootMultiplicity 0 (g.h.eval P)<= B
 end Curve
 def ordB (B:ℕ) (p:L[X]):ℕ:=if p=0 then B else rootMultiplicity 0 p
 def cut (p:L[X]) (k:ℕ):=(X:L[X])^k∣p
-theorem cut_ord {p:L[X]} {n:ℕ} (pn:p≠0):cut p n↔n≤ rootMultiplicity 0 p:=by
+theorem cut_ord {p:L[X]} {n:ℕ} (pn:p≠0):cut p n↔n<= rootMultiplicity 0 p:=by
  rw[le_rootMultiplicity_iff pn,C_0,sub_zero];rfl
-theorem cut.toOrd {p:L[X]} {n B:ℕ} (h:cut p n) (le:n≤ B):n≤ ordB B p:=by
+theorem cut.toOrd {p:L[X]} {n B:ℕ} (h:cut p n) (le:n<= B):n<= ordB B p:=by
  unfold ordB
  split_ifs with z
  ·exact le
  exact (cut_ord z).mp h
-theorem cut.down {p:L[X]} {n m:ℕ} (h:cut p n) (le:m≤ n):cut p m:=
+theorem cut.down {p:L[X]} {n m:ℕ} (h:cut p n) (le:m<= n):cut p m:=
  dvd_trans (pow_dvd_pow _ le) h
 theorem cutB (p:L[X]) (B:ℕ):cut p (ordB B p):=by
  unfold ordB;split_ifs with z
@@ -265,19 +266,19 @@ def M (s:g.Sect B) (j:ℕ):ℕ:=if j=0 then 0 else
 def m (s:g.Sect B) (j:ℕ):ℕ:=s.M (j+1)-s.M j
 variable (s:g.Sect B)
 @[simp] theorem zero:s.M 0=0:=by simp[M]
-theorem rc:s.r≤ B:=s.cap
-theorem leR (j:ℕ):s.M j≤ s.r:=by unfold M;split_ifs<;>omega
-theorem ca (j:ℕ):s.M j≤ a g B+4*j:=by unfold M;split_ifs<;>omega
-theorem cb (j:ℕ):s.M j≤ b g B+2*j:=by unfold M;split_ifs<;>omega
-theorem ce (j:ℕ):s.M j≤ s.e+3*j+1:=by unfold M;split_ifs<;>omega
-theorem cd (j:ℕ):s.M j≤ s.d+j+1:=by unfold M;split_ifs<;>omega
-theorem mono (j:ℕ):s.M j≤ s.M (j+1):=by
+theorem rc:s.r<= B:=s.cap
+theorem leR (j:ℕ):s.M j<= s.r:=by unfold M;split_ifs<;>omega
+theorem ca (j:ℕ):s.M j<= a g B+4*j:=by unfold M;split_ifs<;>omega
+theorem cb (j:ℕ):s.M j<= b g B+2*j:=by unfold M;split_ifs<;>omega
+theorem ce (j:ℕ):s.M j<= s.e+3*j+1:=by unfold M;split_ifs<;>omega
+theorem cd (j:ℕ):s.M j<= s.d+j+1:=by unfold M;split_ifs<;>omega
+theorem mono (j:ℕ):s.M j<= s.M (j+1):=by
  simp only[M,Nat.succ_ne_zero,ite_false]
  split<;>omega
 theorem step (j:ℕ):s.M j+s.m j=s.M (j+1):=Nat.add_sub_of_le (s.mono j)
 theorem full:s.M B=s.r:=by
  have:=s.rc;unfold M;split_ifs<;>omega
-theorem conc (j:ℕ) (jp:0< j):s.m j≤ s.m (j-1):=by
+theorem conc (j:ℕ) (jp:0< j):s.m j<= s.m (j-1):=by
  have h:=s.step j
  have h':=s.step (j-1)
  rw[Nat.sub_add_cancel jp] at h'
@@ -294,7 +295,7 @@ theorem conc (j:ℕ) (jp:0< j):s.m j≤ s.m (j-1):=by
  have h0:s.M j=min s.r (min (Sect.a g B+4*j) (min (Sect.b g B+2*j) (min (s.e+3*j+1) (s.d+j+1)))):=ite_eq_right (by omega)
  omega
 theorem cutR:cut (g.h.eval s.P) s.r:=(cut_ord s.good).mpr le_rfl
-theorem same_le (t:g.Sect B) (j:ℕ) (share:cut (s.P+t.P) j):s.M j≤ t.M j:=by
+theorem same_le (t:g.Sect B) (j:ℕ) (share:cut (s.P+t.P) j):s.M j<= t.M j:=by
  by_cases z:j=0
  ·simp[z]
  have aa:=s.ca j
@@ -307,19 +308,19 @@ theorem same_le (t:g.Sect B) (j:ℕ) (share:cut (s.P+t.P) j):s.M j≤ t.M j:=by
  have b0:cut g.b (b g B):=cutB _ _
  have T:=s.cutR.down rr
  have R:=((T.add ((a0.mul (share.pow 4)).down aa)).add ((b0.mul (share.pow 2)).down bb))
- rw[←g.h_add,←add_assoc,CharTwo.add_self_eq_zero,zero_add] at R
- have R0:s.M j≤ t.r:=(cut_ord t.good).mp R
+ rw[<-g.h_add,<-add_assoc,CharTwo.add_self_eq_zero,zero_add] at R
+ have R0:s.M j<= t.r:=(cut_ord t.good).mp R
  have E:cut (g.E s.P+g.E t.P) (a g B+j-1):=by
   convert (a0.mul share).deriv using 1
-  unfold E;rw[add_add_add_comm,CharTwo.add_self_eq_zero,zero_add,←derivative_add,←mul_add]
+  unfold E;rw[add_add_add_comm,CharTwo.add_self_eq_zero,zero_add,<-derivative_add,<-mul_add]
  have D:cut (g.D s.P+g.D t.P) (b g B+j-1):=by
   convert (b0.mul share).deriv using 1
-  unfold D;rw[add_add_add_comm,CharTwo.add_self_eq_zero,zero_add,←derivative_add,←mul_add]
- have EE:=((cutB _ B).down (show s.M j-(3*j+1)≤ s.e by omega)).add (E.down (by omega))
- have DD:=((cutB _ B).down (show s.M j-(j+1)≤ s.d by omega)).add (D.down (by omega))
- rw[←add_assoc,CharTwo.add_self_eq_zero,zero_add] at EE DD
- have E0:s.M j-(3*j+1)≤ t.e:=EE.toOrd (by omega)
- have D0:s.M j-(j+1)≤ t.d:=DD.toOrd (by omega)
+  unfold D;rw[add_add_add_comm,CharTwo.add_self_eq_zero,zero_add,<-derivative_add,<-mul_add]
+ have EE:=((cutB _ B).down (show s.M j-(3*j+1)<= s.e by omega)).add (E.down (by omega))
+ have DD:=((cutB _ B).down (show s.M j-(j+1)<= s.d by omega)).add (D.down (by omega))
+ rw[<-add_assoc,CharTwo.add_self_eq_zero,zero_add] at EE DD
+ have E0:s.M j-(3*j+1)<= t.e:=EE.toOrd (by omega)
+ have D0:s.M j-(j+1)<= t.d:=DD.toOrd (by omega)
  conv_rhs=> unfold M;rw[ite_eq_right z]
  omega
 theorem same (t:g.Sect B) (j:ℕ) (share:cut (s.P+t.P) j):s.M j=t.M j:=
@@ -342,9 +343,9 @@ private theorem residue_eq (p:BiPoly L) (y:L[X]):
   residue (p.comp (C y+X))=taylor (y.eval 0) (residue p):=by
  simp only[residue,Polynomial.map_comp,Polynomial.map_add,Polynomial.map_X,Polynomial.map_C,
   coe_evalRingHom,taylor_apply,add_comm]
-private theorem at_zero {p:L[X]} {n j r:ℕ} (h:cut p n) (le:r≤ n+j):
+private theorem at_zero {p:L[X]} {n j r:ℕ} (h:cut p n) (le:r<= n+j):
   (X:L[X])^r∣C (p.eval 0)*X^j:=by
- by_cases z:r≤ j
+ by_cases z:r<= j
  ·exact dvd_mul_of_dvd_right (pow_dvd_pow _ z) _
  have q:cut p 1:=h.down (by omega)
  have e:p.eval 0=0:=by
@@ -354,17 +355,17 @@ private theorem at_zero {p:L[X]} {n j r:ℕ} (h:cut p n) (le:r≤ n+j):
 theorem first_h:(X-C (s.P.eval 0))^s.m 0∣residue g.h:=by
  have r:=s.leR 1;have a0:=s.ca 1;have b0:=s.cb 1
  have h0:s.m 0=s.M 1:=by simp[m]
- rw[h0,←uqU,←residue_eq,s.shift_h]
+ rw[h0,<-uqU,<-residue_eq,s.shift_h]
  simp only[residue,Polynomial.map_add,Polynomial.map_mul,Polynomial.map_pow,
   Polynomial.map_X,Polynomial.map_C,coe_evalRingHom]
- refine dvd_add (dvd_add ?_ (at_zero (cutB _ B) (by change s.M 1≤ a g B+4;omega)))
-  (at_zero (cutB _ B) (by change s.M 1≤ b g B+2;omega))
+ refine dvd_add (dvd_add ?_ (at_zero (cutB _ B) (by change s.M 1<= a g B+4;omega)))
+  (at_zero (cutB _ B) (by change s.M 1<= b g B+2;omega))
  simpa using at_zero (j:=0) s.cutR (by simpa using r)
 theorem first_f:(X-C (s.P.eval 0))^s.m 0∣residue g.f:=by
  have r:=s.leR 1;have a0:=s.ca 1;have b0:=s.cb 1;have e0:=s.ce 1;have d0:=s.cd 1
  have h0:s.m 0=s.M 1:=by simp[m]
  have z:=s.first_h
- rw[h0,←uqU,←residue_eq] at z ⊢
+ rw[h0,<-uqU,<-residue_eq] at z ⊢
  suffices v:(X:L[X])^s.M 1∣residue (g.f.comp (C s.P+X)+g.h.comp (C s.P+X)*C s.P.derivative) by
   rw[residue,Polynomial.map_add,Polynomial.map_mul] at v
   exact (dvd_add_left (dvd_mul_of_dvd_left z _)).mp v
@@ -376,10 +377,10 @@ theorem first_f:(X-C (s.P.eval 0))^s.m 0∣residue g.f:=by
   ·apply dvd_add
    ·apply dvd_add
     ·simpa only [pow_one] using at_zero (j:=1) (r:=s.M 1) s.cutR.deriv (by omega)
-    ·exact at_zero (cutB _ B) (by change s.M 1≤ s.d+2;omega)
-   ·exact at_zero (cutB _ B).deriv (by change s.M 1≤ b g B-1+3;omega)
-  ·exact at_zero (cutB _ B) (by change s.M 1≤ s.e+4;omega)
- ·exact at_zero (cutB _ B).deriv (by change s.M 1≤ a g B-1+5;omega)
+    ·exact at_zero (cutB _ B) (by change s.M 1<= s.d+2;omega)
+   ·exact at_zero (cutB _ B).deriv (by change s.M 1<= b g B-1+3;omega)
+  ·exact at_zero (cutB _ B) (by change s.M 1<= s.e+4;omega)
+ ·exact at_zero (cutB _ B).deriv (by change s.M 1<= a g B-1+5;omega)
 end
 end Sect
 end Curve
@@ -390,7 +391,7 @@ section
 theorem cut.flip {p q:L[X]} {n:ℕ} (h:cut (p+q) n):cut p n↔cut q n:=by
  constructor
  ·intro hp
-  simpa [←add_assoc,CharTwo.add_self_eq_zero] using hp.add h
+  simpa [<-add_assoc,CharTwo.add_self_eq_zero] using hp.add h
  ·intro hq
   simpa [add_assoc,CharTwo.add_self_eq_zero] using h.add hq
 structure Exact (p:L[X]) (k:ℕ):Prop where
@@ -403,7 +404,7 @@ theorem Exact.order {p:L[X]} {k:ℕ} (h:Exact p k):rootMultiplicity 0 p=k:=by
  have hi:=mt (cut_ord h.ne).mpr h.strict
  omega
 theorem Exact.lo {p q:L[X]} {j m k B:ℕ} (h:Exact p j) (c:cut (q*p^m) k)
-  (kb:k≤ B+m*j):k≤ ordB B q+m*j:=by
+  (kb:k<= B+m*j):k<= ordB B q+m*j:=by
  by_cases z:q=0
  ·simpa [ordB,z] using kb
  have R:=(cut_ord (mul_ne_zero z (pow_ne_zero m h.ne))).mp c
@@ -414,22 +415,22 @@ theorem Exact.lo {p q:L[X]} {j m k B:ℕ} (h:Exact p j) (c:cut (q*p^m) k)
    rw[pow_succ,rootMultiplicity_mul (mul_ne_zero (pow_ne_zero n h.ne) h.ne),ih,h.order,Nat.succ_mul]
  rw[rootMultiplicity_mul (mul_ne_zero z (pow_ne_zero m h.ne)),pw] at R
  rwa [ordB,ite_eq_right z]
-theorem Exact.crit {p q:L[X]} {j m k B:ℕ} (h:Exact p j) (kb:k≤ B+m*j):
-  cut (q*p^m) k↔k≤ ordB B q+m*j:=
+theorem Exact.crit {p q:L[X]} {j m k B:ℕ} (h:Exact p j) (kb:k<= B+m*j):
+  cut (q*p^m) k↔k<= ordB B q+m*j:=
  ⟨fun c=>h.lo c kb,fun le=>((cutB q B).mul (h.low.pow m)).down le⟩
 theorem Exact.branch {p q u v:L[X]} {j k B:ℕ} (h:Exact u j) (g:Exact v j)
-  (sum:Exact (u+v) j) (kb:k≤ B+2*j)
-  (a:cut (p*u^4+q*u^2) k) (b:cut (p*v^4+q*v^2) k):k≤ ordB B p+4*j:=by
+  (sum:Exact (u+v) j) (kb:k<= B+2*j)
+  (a:cut (p*u^4+q*u^2) k) (b:cut (p*v^4+q*v^2) k):k<= ordB B p+4*j:=by
  have kill:cut (p*(u+v)^2) (k-2*j):=by
   have af:cut ((p*u^2+q)*u^2) k:=by convert a using 1;ring
   have bf:cut ((p*v^2+q)*v^2) k:=by convert b using 1;ring
-  have aa:=(cutB (p*u^2+q) B).down (show k-2*j≤ ordB B (p*u^2+q) by
+  have aa:=(cutB (p*u^2+q) B).down (show k-2*j<= ordB B (p*u^2+q) by
    have:=h.lo af kb;omega)
-  have bb:=(cutB (p*v^2+q) B).down (show k-2*j≤ ordB B (p*v^2+q) by
+  have bb:=(cutB (p*v^2+q) B).down (show k-2*j<= ordB B (p*v^2+q) by
    have:=g.lo bf kb;omega)
   rw[CharTwo.add_sq,mul_add]
   simpa [add_add_add_comm (p*u^2) q _ q,CharTwo.add_self_eq_zero] using aa.add bb
- have:=sum.lo kill (show k-2*j≤ B+2*j by omega)
+ have:=sum.lo kill (show k-2*j<= B+2*j by omega)
  omega
 namespace Curve.Sect
 variable {g:Curve L} {B:ℕ}
@@ -440,8 +441,8 @@ theorem hsquare:cut (g.a*(s.P+t.P)^4+g.b*(s.P+t.P)^2) (s.M j+1):=by
  have H:s.M j=t.M j:=s.same t j same.low
  have s0:=s.step j;have t0:=t.step j;have s1:=s.leR (j+1);have t1:=t.leR (j+1)
  have e:=g.h_add s.P (s.P+t.P)
- rw[←add_assoc s.P,CharTwo.add_self_eq_zero,zero_add,add_assoc] at e
- have D:=s.cutR.down (show s.M j+1≤ s.r by omega)
+ rw[<-add_assoc s.P,CharTwo.add_self_eq_zero,zero_add,add_assoc] at e
+ have D:=s.cutR.down (show s.M j+1<= s.r by omega)
  exact (cut.flip (p:=g.h.eval s.P) (q:=g.a*(s.P+t.P)^4+g.b*(s.P+t.P)^2)
   (n:=s.M j+1) (e ▸ t.cutR.down (by omega))).mp D
 theorem fsquare (ha:s.M j< a g B+4*j) (hb:s.M j< b g B+2*j):
@@ -450,8 +451,8 @@ theorem fsquare (ha:s.M j< a g B+4*j) (hb:s.M j< b g B+2*j):
  have H:s.M j=t.M j:=s.same t j same.low
  have s0:=s.step j;have t0:=t.step j;have s1:=s.leR (j+1);have t1:=t.leR (j+1)
  have e:=g.f_shift s.P (s.P+t.P) s.eq
- rw[←add_assoc s.P,CharTwo.add_self_eq_zero,zero_add,t.eq,←mul_add,add_comm t.P.derivative,
-  ←derivative_add] at e
+ rw[<-add_assoc s.P,CharTwo.add_self_eq_zero,zero_add,t.eq,<-mul_add,add_comm t.P.derivative,
+  <-derivative_add] at e
  have zd:cut (g.h.eval t.P*z.derivative) (s.M j+j):=(t.cutR.mul same.low.deriv).down (by omega)
  have h0:cut ((g.h.eval s.P).derivative*z) (s.M j+j):=(s.cutR.deriv.mul same.low).down (by omega)
  have ac:cut (g.a.derivative*z^5) (s.M j+j):=by
@@ -479,8 +480,8 @@ variable (s t:g.Sect B) {j:ℕ} (jp:0< j)
   (same:Exact (s.P+t.P) j) (hs:0< s.m j) (ht:0< t.m j)
 include jp same hs ht
 theorem active:
-  (s.M j=a g B+4*j∧s.M j=b g B+2*j) ∨
-  (s.M j< a g B+4*j∧s.M j< b g B+2*j∧s.M j=s.e+3*j+1∧s.M j=s.d+j+1):=by
+  (s.M j=a g B+4*j/\s.M j=b g B+2*j) \/
+  (s.M j< a g B+4*j/\s.M j< b g B+2*j/\s.M j=s.e+3*j+1/\s.M j=s.d+j+1):=by
  have r:=s.leR (j+1)
  have st:=s.step j
  have rc:=s.rc
@@ -488,17 +489,17 @@ theorem active:
  have p:=s.hsquare t same hs ht
  have h:=p.flip
  rw[same.crit (B:=B) (by omega),same.crit (B:=B) (by omega)] at h
- change s.M j+1≤ a g B+4*j↔s.M j+1≤ b g B+2*j at h
+ change s.M j+1<= a g B+4*j↔s.M j+1<= b g B+2*j at h
  by_cases aa:s.M j<a g B+4*j
  ·have bb:=h.mp aa
   have pe:=(s.fsquare t same hs ht aa bb).flip
   rw[same.crit (B:=B) (by omega),same.crit (B:=B) (by omega)] at pe
-  change s.M j+j≤ s.e+4*j↔s.M j+j≤ s.d+2*j at pe
+  change s.M j+j<= s.e+4*j↔s.M j+j<= s.d+2*j at pe
   have h0:s.M j=min s.r (min (Sect.a g B+4*j) (min (Sect.b g B+2*j) (min (s.e+3*j+1) (s.d+j+1)))):=
    ite_eq_right jp.ne'
   right;omega
  left;omega
-theorem fork:s.m j+t.m j≤ s.m (j-1):=by
+theorem fork:s.m j+t.m j<= s.m (j-1):=by
  have H:=s.same t j same.low
  have ss:=s.step j;have tt:=t.step j;have low:=s.step (j-1)
  rw[Nat.sub_add_cancel jp] at low
@@ -517,26 +518,26 @@ theorem two (u:g.Sect B) (su:Exact (s.P+u.P) j) (tu:Exact (t.P+u.P) j)
  have rc:=s.rc;have sr:=s.leR j;have st:=s.step j;have sn:=s.leR (j+1)
  rcases s.active t jp same hs ht with ⟨av,bv⟩|⟨av,bv,ev,dv⟩
  ·have r:=same.branch su third (B:=B) (by omega) (s.hsquare t same hs ht) (s.hsquare u su hs hu)
-  change s.M j+1≤ a g B+4*j at r
+  change s.M j+1<= a g B+4*j at r
   omega
  ·have r:=same.branch su third (B:=B) (by omega) (s.fsquare t same hs ht av bv)
    (s.fsquare u su hs hu av bv)
-  change s.M j+j≤ s.e+4*j at r
+  change s.M j+j<= s.e+4*j at r
   omega
 end Curve.Sect
 namespace Curve
 section
 variable {g:Curve L} {B:ℕ}
-def Prim (g:Curve L):=residue g.f≠0∨residue g.h≠0
-theorem small_a (g:Curve L):1<(rootMultiplicity 0 g.a)→g.a.derivative.eval 0=0:=by
+def Prim (g:Curve L):=residue g.f≠0\/residue g.h≠0
+theorem small_a (g:Curve L):1<(rootMultiplicity 0 g.a)->g.a.derivative.eval 0=0:=by
  intro hi
  have an:g.a≠0:=by intro z;simp[z] at hi
- have h:=((cut_ord an).mpr (show 2≤_ from hi)).deriv
+ have h:=((cut_ord an).mpr (show 2<=_ from hi)).deriv
  obtain ⟨q,hq⟩:=h
  rw[hq,eval_mul,eval_pow,eval_X];simp
 def firstCap (g:Curve L):ℕ:=if 1< rootMultiplicity 0 g.a then 4 else 5
 theorem uAzo (g:Curve L) (hp:g.Prim):
-  ∃p:L[X],p≠0∧p.natDegree≤ g.firstCap∧(p=residue g.f∨p=residue g.h)∧∀ {B:ℕ} (s:g.Sect B),(X-C (s.P.eval 0))^s.m 0∣p:=by
+  ∃p:L[X],p≠0/\p.natDegree<= g.firstCap/\(p=residue g.f\/p=residue g.h)/\∀ {B:ℕ} (s:g.Sect B),(X-C (s.P.eval 0))^s.m 0∣p:=by
  rcases hp with h|h
  ·refine ⟨_,h,?_,Or.inl rfl,fun s=>s.first_f⟩
   simp only[firstCap,residue,f,Polynomial.map_mul,Polynomial.map_add,Polynomial.map_pow,
@@ -546,13 +547,13 @@ theorem uAzo (g:Curve L) (hp:g.Prim):
    compute_degree!
   ·compute_degree!
  ·refine ⟨_,h,?_,Or.inr rfl,fun s=>s.first_h⟩
-  have d:(residue g.h).natDegree≤4:=by
+  have d:(residue g.h).natDegree<=4:=by
    simp only[residue,Curve.h,Polynomial.map_mul,Polynomial.map_add,Polynomial.map_pow,
      Polynomial.map_C,Polynomial.map_X,coe_evalRingHom]
    compute_degree!
   exact d.trans (by unfold firstCap;split_ifs<;>decide)
 theorem head_poly (g:Curve L) (hp:g.Prim):
-  ∃p:L[X],p≠0∧p.natDegree≤ g.firstCap∧∀ {B:ℕ} (s:g.Sect B),(X-C (s.P.eval 0))^s.m 0∣p:=by
+  ∃p:L[X],p≠0/\p.natDegree<= g.firstCap/\∀ {B:ℕ} (s:g.Sect B),(X-C (s.P.eval 0))^s.m 0∣p:=by
  obtain ⟨p,h,d,_,s⟩:=g.uAzo hp
  exact ⟨p,h,d,s⟩
 namespace Sect
@@ -561,7 +562,7 @@ def key (s:g.Sect B) (j:ℕ):=List.ofFn (fun k:Fin (j+1)=>s.P.coeff k.val)
 @[simp] theorem key_len (j:ℕ):(s.key j).length=j+1:=by simp[key]
 theorem key0:s.key 0=[s.P.eval 0]:=by simp[key,List.ofFn_succ,coeff_zero_eq_eval_zero]
 theorem keyeq (j:ℕ):s.key j=t.key j↔cut (s.P+t.P) (j+1):=by
- rw[cut,←CharTwo.sub_eq_add,X_pow_dvd_iff]
+ rw[cut,<-CharTwo.sub_eq_add,X_pow_dvd_iff]
  constructor
  ·intro z k hk
   rw[coeff_sub,sub_eq_zero]
@@ -573,7 +574,7 @@ theorem keyeq (j:ℕ):s.key j=t.key j↔cut (s.P+t.P) (j+1):=by
  have e:=h k.val k.isLt
  rwa [coeff_sub,sub_eq_zero] at e
 theorem key_iff (j:ℕ):keyMatches (s.key j) t.P↔t.key j=s.key j:=by
- rw[t.keyeq,cut,←CharTwo.sub_eq_add,X_pow_dvd_iff]
+ rw[t.keyeq,cut,<-CharTwo.sub_eq_add,X_pow_dvd_iff]
  constructor
  ·intro h k hk
   rw[coeff_sub,sub_eq_zero]
@@ -587,7 +588,7 @@ theorem same_m {j:ℕ} (h:s.key j=t.key j):s.m j=t.m j:=by
  rw[m,m,s.same t (j+1) v,s.same t j (v.down (by omega))]
 theorem head_sum (hp:g.Prim) (S:Finset (g.Sect B))
   (inj:Set.InjOn (fun s:g.Sect B=>s.key 0) ↑S):
-  (∑s∈S,s.m 0)≤ g.firstCap:=by
+  (∑s∈S,s.m 0)<= g.firstCap:=by
  obtain ⟨p,hp,hc,h⟩:=g.head_poly hp
  have dvd:(∏s∈S,(X-C (s.P.eval 0))^s.m 0)∣p:=by
   apply Finset.prod_dvd_of_coprime
@@ -600,17 +601,17 @@ theorem head_sum (hp:g.Prim) (S:Finset (g.Sect B))
  have d:=(natDegree_le_of_dvd dvd hp).trans hc
  rw[natDegree_prod _ _ (fun s _=>pow_ne_zero _ (X_sub_C_ne_zero _))] at d
  simpa only [natDegree_pow,natDegree_X_sub_C,mul_one] using d
-theorem le_first (hp:g.Prim):s.m 0 ≤5:=by
+theorem le_first (hp:g.Prim):s.m 0 <=5:=by
  have t:=head_sum hp {s} (by simp)
  simp only[Finset.sum_singleton] at t
  exact t.trans (by unfold firstCap;split_ifs<;>decide)
-theorem growth (hp:g.Prim) (j:ℕ):s.M j≤4*j+1:=by
+theorem growth (hp:g.Prim) (j:ℕ):s.M j<=4*j+1:=by
  induction j with
  | zero=>simp
  | succ j ih=>
   by_cases z:j=0
   ·have h:=s.le_first hp
-   rw[z,←s.step,zero];omega
+   rw[z,<-s.step,zero];omega
   have a:=s.ca (j+1);have b:=s.cb (j+1);have e:=s.ce (j+1)
   have d:=s.cd (j+1);have r:=s.leR (j+1)
   have h0:s.M j=min s.r (min (Sect.a g B+4*j) (min (Sect.b g B+2*j) (min (s.e+3*j+1) (s.d+j+1)))):=
@@ -624,7 +625,7 @@ structure Layer (g:Curve L) (B j:ℕ) where
  S:Finset (g.Sect B)
  pos:∀s∈S,0< s.m j
  inj:Set.InjOn (fun s:g.Sect B=>s.key j) ↑S
- cover:∀s:g.Sect B,0< s.m j→∃t∈S,t.key j=s.key j
+ cover:∀s:g.Sect B,0< s.m j->∃t∈S,t.key j=s.key j
 namespace Layer
 variable (p:Layer g B j)
 def children (j:ℕ) (S:Finset (g.Sect B)) (a:g.Sect B):=S.filter (fun s=>s.key j=a.key j)
@@ -638,14 +639,14 @@ theorem sibling (S:Finset (g.Sect B))
 theorem childBound (S:Finset (g.Sect B))
   (pos:∀s∈S,0< s.m (j+1))
   (inj:Set.InjOn (fun s:g.Sect B=>s.key (j+1)) ↑S) (a:g.Sect B):
-  (∑s∈children j S a,s.m (j+1))≤ a.m j:=by
+  (∑s∈children j S a,s.m (j+1))<= a.m j:=by
  let A:=children j S a
- change (∑s∈A,s.m (j+1))≤_
+ change (∑s∈A,s.m (j+1))<=_
  by_cases q:A.Nonempty
  ·obtain ⟨s,hs⟩:=q
   have act (t:g.Sect B) (ht:t∈A):=pos t (Finset.mem_of_mem_filter t ht)
   have h:s.m j=a.m j:=s.same_m a (Finset.mem_filter.mp hs).2
-  rw[←h]
+  rw[<-h]
   by_cases v:∃t∈A,s≠t
   ·obtain ⟨t,ht,st⟩:=v
    have ex:=sibling S inj a hs ht st
@@ -668,7 +669,7 @@ theorem childBound (S:Finset (g.Sect B))
   simpa using s.conc (j+1) (Nat.succ_pos j)
  simp[Finset.not_nonempty_iff_eq_empty.mp q]
 theorem group {M:Type*} [AddCommMonoid M] (S:Finset (g.Sect B))
-  (pos:∀s∈S,0< s.m (j+1)) (F:g.Sect B→ M):
+  (pos:∀s∈S,0< s.m (j+1)) (F:g.Sect B-> M):
   (∑a∈p.S,∑s∈children j S a,F s)=∑s∈S,F s:=by
  have H:Set.MapsTo (fun s:g.Sect B=>s.key j) ↑S ↑(p.S.image (fun a=>a.key j)):=by
   intro s hs
@@ -680,14 +681,14 @@ theorem group {M:Type*} [AddCommMonoid M] (S:Finset (g.Sect B))
  exact a
 theorem next_bound (S:Finset (g.Sect B)) (pos:∀s∈S,0< s.m (j+1))
   (inj:Set.InjOn (fun s:g.Sect B=>s.key (j+1)) ↑S):
-  (∑s∈S,s.m (j+1))≤∑a∈p.S,a.m j:=by
- rw[←p.group S pos]
+  (∑s∈S,s.m (j+1))<=∑a∈p.S,a.m j:=by
+ rw[<-p.group S pos]
  exact Finset.sum_le_sum (fun a _=>childBound S pos inj a)
-theorem build (cap:∀S:Finset (g.Sect B),(∀s∈S,0< s.m j)→
-  Set.InjOn (fun s:g.Sect B=>s.key j) ↑S→(∑s∈S,s.m j)≤5):
-  ∃p:Layer g B j,(∑s∈p.S,s.m j)≤5:=by
- let A:=(Finset.range 6).filter (fun n=>∃S:Finset (g.Sect B),(∀s∈S,0< s.m j)∧
-  Set.InjOn (fun s:g.Sect B=>s.key j) ↑S∧S.card=n)
+theorem build (cap:∀S:Finset (g.Sect B),(∀s∈S,0< s.m j)->
+  Set.InjOn (fun s:g.Sect B=>s.key j) ↑S->(∑s∈S,s.m j)<=5):
+  ∃p:Layer g B j,(∑s∈p.S,s.m j)<=5:=by
+ let A:=(Finset.range 6).filter (fun n=>∃S:Finset (g.Sect B),(∀s∈S,0< s.m j)/\
+  Set.InjOn (fun s:g.Sect B=>s.key j) ↑S/\S.card=n)
  have ex:A.Nonempty:=by
   refine ⟨0,Finset.mem_filter.mpr ⟨by decide,∅,?_⟩⟩
   simp
@@ -708,16 +709,16 @@ theorem build (cap:∀S:Finset (g.Sect B),(∀s∈S,0< s.m j)→
   ·exact False.elim (h b hb' k.symm)
   ·exact False.elim (h a ha' k)
   ·exact inj ha' hb' k
- have le:(insert s S).card≤5:=by
+ have le:(insert s S).card<=5:=by
   apply le_trans _ (cap _ jp ji)
   simpa using Finset.sum_le_sum (s:=insert s S) (f:=fun _=>1)
    (g:=fun t=>t.m j) (fun t ht=>jp t ht)
- have upper:(insert s S).card≤ S.card:=hi (insert s S).card (Finset.mem_filter.mpr
+ have upper:(insert s S).card<= S.card:=hi (insert s S).card (Finset.mem_filter.mpr
   ⟨Finset.mem_range.mpr (Nat.lt_succ_of_le le),_,jp,ji,rfl⟩)
  rw[Finset.card_insert_of_notMem fresh] at upper
  omega
 theorem uCBl (g:Curve L) (hp:g.Prim) (B j:ℕ):
-  ∃p:Layer g B j,(∑s∈p.S,s.m j)≤5:=by
+  ∃p:Layer g B j,(∑s∈p.S,s.m j)<=5:=by
  induction j with
  | zero=> exact build (fun S _ inj=>(Sect.head_sum hp S inj).trans (by unfold firstCap;split_ifs<;> decide))
  | succ j ih=>
@@ -728,10 +729,10 @@ end
 end Curve
 section
 def frac (j:ℕ) (u:ℝ):ℝ:=min ((j+1:ℕ):ℝ) u-min (j:ℝ) u
-theorem frac_nn (j:ℕ) (u:ℝ):0≤ frac j u:=by
+theorem frac_nn (j:ℕ) (u:ℝ):0<= frac j u:=by
  unfold frac
  exact sub_nonneg.mpr (min_le_min (by norm_num) le_rfl)
-theorem frac_eq {j:ℕ} {u:ℝ} (low:u≤ j):frac j u=0:=by
+theorem frac_eq {j:ℕ} {u:ℝ} (low:u<= j):frac j u=0:=by
  unfold frac
  rw[min_eq_right low,min_eq_right (low.trans (by norm_num)),sub_self]
 namespace Curve.Sect
@@ -739,14 +740,14 @@ variable {g:Curve L} {B:ℕ} (s:g.Sect B)
 def fee (s:g.Sect B) (n:ℕ) (z:ℝ):ℝ:= ∑j∈Finset.range n,(s.m j:ℝ)*frac j z
 theorem fee_step (j:ℕ) (z:ℝ):
   s.fee (j+1) z=s.fee j z+s.m j*frac j z:=Finset.sum_range_succ _ _
-theorem fee_eq {z:ℝ} {j:ℕ} (le:(j:ℝ)≤ z):s.fee j z=s.M j:=by
+theorem fee_eq {z:ℝ} {j:ℕ} (le:(j:ℝ)<= z):s.fee j z=s.M j:=by
  induction j with
  | zero=>simp[fee]
  | succ j ih=>
-  have h:(j:ℝ)≤ z:=le_trans (by norm_num) le
-  rw[s.fee_step,ih h,frac,min_eq_left le,min_eq_left h,←s.step,Nat.cast_succ,Nat.cast_add];ring
-theorem affine (z:ℝ) (zn:0≤ z) {a b:ℝ} (bn:0≤ b) (bound:∀j:ℕ,(s.M j:ℝ)≤ a+b*j)
-  (n:ℕ):s.fee n z≤a+b*min (n:ℝ) z:=by
+  have h:(j:ℝ)<= z:=le_trans (by norm_num) le
+  rw[s.fee_step,ih h,frac,min_eq_left le,min_eq_left h,<-s.step,Nat.cast_succ,Nat.cast_add];ring
+theorem affine (z:ℝ) (zn:0<= z) {a b:ℝ} (bn:0<= b) (bound:∀j:ℕ,(s.M j:ℝ)<= a+b*j)
+  (n:ℕ):s.fee n z<=a+b*min (n:ℝ) z:=by
  induction n with
  | zero=>
   simp only[fee,Finset.range_zero,Finset.sum_empty,Nat.cast_zero,min_eq_left zn,mul_zero,add_zero]
@@ -755,7 +756,7 @@ theorem affine (z:ℝ) (zn:0≤ z) {a b:ℝ} (bn:0≤ b) (bound:∀j:ℕ,(s.M j:
   exact h
  | succ n ih=>
   rcases le_total z (n:ℝ) with lo|hi
-  ·have h:z≤((n+1:ℕ):ℝ):=lo.trans (by norm_num)
+  ·have h:z<=((n+1:ℕ):ℝ):=lo.trans (by norm_num)
    rw[s.fee_step,frac_eq lo,mul_zero,add_zero,min_eq_right h]
    rwa [min_eq_right lo] at ih
   rcases le_total ((n+1:ℕ):ℝ) z with be|mid
@@ -764,27 +765,27 @@ theorem affine (z:ℝ) (zn:0≤ z) {a b:ℝ} (bn:0≤ b) (bound:∀j:ℕ,(s.M j:
   rw[s.fee_step,s.fee_eq hi,frac,min_eq_left hi,min_eq_right mid]
   have first:=bound n
   have second:=bound (n+1)
-  rw[←s.step,Nat.cast_add,Nat.cast_succ] at second
+  rw[<-s.step,Nat.cast_add,Nat.cast_succ] at second
   have i:=mul_le_mul_of_nonneg_right first (sub_nonneg.mpr mid)
   have k:=mul_le_mul_of_nonneg_right second (sub_nonneg.mpr hi)
   rw[Nat.cast_succ] at i
   linarith
-theorem fee_le {z:ℝ} (zn:0≤ z) {a b:ℝ} (bn:0≤ b) (bound:∀j:ℕ,(s.M j:ℝ)≤ a+b*j):
-  s.fee B z≤ a+b*z:=
+theorem fee_le {z:ℝ} (zn:0<= z) {a b:ℝ} (bn:0<= b) (bound:∀j:ℕ,(s.M j:ℝ)<= a+b*j):
+  s.fee B z<= a+b*z:=
  (s.affine z zn bn bound B).trans (add_le_add le_rfl (mul_le_mul_of_nonneg_left (min_le_right _ _) bn))
 theorem fee_zero:s.fee B 0=0:=by
- exact Finset.sum_eq_zero (fun j _=>by rw[frac_eq (show (0:ℝ)≤ j by positivity),mul_zero])
-theorem small (hp:g.Prim) {z:ℝ} (zn:0≤ z):s.fee B z≤1+4*z:=
+ exact Finset.sum_eq_zero (fun j _=>by rw[frac_eq (show (0:ℝ)<= j by positivity),mul_zero])
+theorem small (hp:g.Prim) {z:ℝ} (zn:0<= z):s.fee B z<=1+4*z:=
  s.fee_le zn (by norm_num) (fun j=>by rw[add_comm];exact_mod_cast s.growth hp j)
-theorem fee_r {z:ℝ} (zn:0≤ z):s.fee B z≤ s.r:=by
+theorem fee_r {z:ℝ} (zn:0<= z):s.fee B z<= s.r:=by
  simpa using s.fee_le zn (a:=s.r) (b:=0) le_rfl (fun j=>by simpa using s.leR j)
-theorem fee_a {z:ℝ} (zn:0≤ z):s.fee B z≤ a g B+4*z:=
+theorem fee_a {z:ℝ} (zn:0<= z):s.fee B z<= a g B+4*z:=
  s.fee_le zn (by norm_num) (fun j=>by exact_mod_cast s.ca j)
-theorem fee_b {z:ℝ} (zn:0≤ z):s.fee B z≤ b g B+2*z:=
+theorem fee_b {z:ℝ} (zn:0<= z):s.fee B z<= b g B+2*z:=
  s.fee_le zn (by norm_num) (fun j=>by exact_mod_cast s.cb j)
-theorem fee_e {z:ℝ} (zn:0≤ z):s.fee B z≤ s.e+1+3*z:=
+theorem fee_e {z:ℝ} (zn:0<= z):s.fee B z<= s.e+1+3*z:=
  s.fee_le zn (by norm_num) (fun j=>by rw[add_right_comm];exact_mod_cast s.ce j)
-theorem fee_d {z:ℝ} (zn:0≤ z):s.fee B z≤ s.d+1+1*z:=
+theorem fee_d {z:ℝ} (zn:0<= z):s.fee B z<= s.d+1+1*z:=
  s.fee_le zn (by norm_num) (fun j=>by rw[add_right_comm,one_mul];exact_mod_cast s.cd j)
 end Curve.Sect
 end
@@ -801,15 +802,15 @@ open scoped Classical BigOperators
 local notation (priority := high) "X" => Polynomial.X
 variable {L:Type} [Field L] [CharP L 2]
 structure Factors (g:Curve L) (m:Measure L) where
- θ:Fin 4 → Ext L
+ θ:Fin 4 -> Ext L
  V:ℝ
- zero:0≤V
- cap:V ≤ if g.a=0 then 0 else (g.a.rootMultiplicity 0:ℝ)
+ zero:0<=V
+ cap:V <= if g.a=0 then 0 else (g.a.rootMultiplicity 0:ℝ)
  root:∀ j,(g.h.map (emb L)).eval (θ j)=0
  fn:∀ j,(g.f.map (emb L)).eval (θ j)≠0
  many:((resultant g.f g.h 5 4).rootMultiplicity 0:ℝ) =
   5*V + ∑ j,(m.val ((g.f.map (emb L)).eval (θ j))-5*min 0 (m.val (θ j)))
- val:∀ P:L[X],g.h.eval P≠0 →
+ val:∀ P:L[X],g.h.eval P≠0 ->
   ((g.h.eval P).rootMultiplicity 0:ℝ)=V + ∑ j,max 0 (m.val (emb L P+θ j))
 omit [CharP L 2] in
 private theorem emb_ne {p:L[X]} (hp:p≠0):emb L p≠0:=by
@@ -821,7 +822,7 @@ private theorem emb_ne {p:L[X]} (hp:p≠0):emb L p≠0:=by
  exact e
 theorem uqR (L:Type) [Field L] [CharP L 2]:∃ m:Measure L,m.val 0=0:=by
  obtain ⟨m⟩:=uCXF L
- let v:Ext L → ℝ:=fun u => if u=0 then 0 else m.val u
+ let v:Ext L -> ℝ:=fun u => if u=0 then 0 else m.val u
  have vn {u:Ext L} (h:u≠0):v u=m.val u:=ite_eq_right h
  refine ⟨⟨v, ?_, ?_, ?_⟩,ite_eq_left rfl⟩
  ·intro u z hu hz
@@ -841,14 +842,14 @@ theorem uqR (L:Type) [Field L] [CharP L 2]:∃ m:Measure L,m.val 0=0:=by
   rw[vn (emb_ne hp),m.pol hp]
 private theorem split4 {K:Type} [Field K] [CharP K 2] [IsAlgClosed K]
   (a b c:K) (ha:a≠0) :
-  ∃ x y:K,b=a*(x^2+y^2)∧c=a*x^2*y^2:=by
+  ∃ x y:K,b=a*(x^2+y^2)/\c=a*x^2*y^2:=by
  let q:K[X]:=C a*X^4+(C b*X^2+C c)
  have dn:q.natDegree=4:=by
   have d:(C a*X^4).natDegree=4:=by rw[natDegree_C_mul ha,natDegree_X_pow]
   unfold q
   rw[natDegree_add_eq_left_of_natDegree_lt,d]
   rw[d]
-  exact lt_of_le_of_lt (show (C b*X^2+C c).natDegree≤2 by compute_degree) (by decide)
+  exact lt_of_le_of_lt (show (C b*X^2+C c).natDegree<=2 by compute_degree) (by decide)
  obtain ⟨x,hx⟩:=IsAlgClosed.exists_root q (by
   intro h
   have hz:q.natDegree=0:=natDegree_eq_zero_iff_degree_le_zero.mpr (le_of_eq h)
@@ -859,9 +860,9 @@ private theorem split4 {K:Type} [Field K] [CharP K 2] [IsAlgClosed K]
  refine ⟨x,y,?_,?_⟩
  ·rw[hy,add_left_comm,CharTwo.add_self_eq_zero,add_zero,mul_div_cancel₀ _ ha]
  ·have zz:a*x^4+b*x^2=c:=by
-   rw[← add_assoc] at hx
+   rw[<- add_assoc] at hx
    exact (add_eq_zero_iff_eq_neg.mp hx).trans (CharTwo.neg_eq _)
-  rw[← zz,hy]
+  rw[<- zz,hy]
   calc
    _=a*x^2*x^2+x^2*(a*(b/a)):=by rw[mul_div_cancel₀ _ ha];ring
    _=_:=by ring
@@ -872,7 +873,7 @@ private theorem uCCm {K:Type} [Field K] [CharP K 2] (a b c x y:K)
  simp only[map_mul,map_add,map_pow]
  ring
 private theorem res4 {K:Type} [Field K] (a x y:K)
-  (F:K[X]) (hf:F.natDegree≤5) :
+  (F:K[X]) (hf:F.natDegree<=5) :
   resultant F (C a*((X-C x)^2*(X-C y)^2)) 5 4 =
    a^5*(F.eval x)^2*(F.eval y)^2:=by
  have he:=resultant_mul_right F ((X-C x)^2) ((X-C y)^2) 5 hf
@@ -882,7 +883,7 @@ private theorem res4 {K:Type} [Field K] (a x y:K)
  ring
 omit [CharP L 2] in
 private theorem uATI (m:Measure L) (mz:m.val 0=0) (p:L[X]) :
-  0 ≤ m.val (emb L p):=by
+  0 <= m.val (emb L p):=by
  by_cases z:p=0
  ·rw[z,map_zero,mz]
  rw[m.pol z]
@@ -897,7 +898,7 @@ private theorem five_m (m:Measure L) {x:Ext L} (h:x≠0) :
  ring
 private theorem uBOY (m:Measure L)
   {x y:Ext L} (xn:x≠0) (h:m.val x < m.val y) :
-  x+y≠0∧m.val (x+y)=m.val x:=by
+  x+y≠0/\m.val (x+y)=m.val x:=by
  have hn:x+y≠0:=by
   intro he
   have e:=add_eq_zero_iff_eq_neg.mp he
@@ -924,20 +925,20 @@ private theorem add_order (m:Measure L) (mz:m.val 0=0) (p:L[X])
 private theorem uA9B (m:Measure L) (mz:m.val 0=0)
   {a b:L[X]} {x y:Ext L}
   (ha:a≠0) (hb:emb L b=emb L a*(x^2+y^2))
-  (hx:m.val x<0) (hy:0 ≤ m.val y):0 ≤ m.val (emb L a)+2*m.val x:=by
+  (hx:m.val x<0) (hy:0 <= m.val y):0 <= m.val (emb L a)+2*m.val x:=by
  have xn:x≠0:=by
   intro he
   rw[he,mz] at hx
   exact (lt_irrefl _) hx
  obtain ⟨n,d⟩:=uBOY m xn (hx.trans_le hy)
  have hc:=uATI m mz b
- rw[hb,← CharTwo.add_sq,m.prod (emb_ne ha) (pow_ne_zero _ n),sq_m m n,d] at hc
+ rw[hb,<- CharTwo.add_sq,m.prod (emb_ne ha) (pow_ne_zero _ n),sq_m m n,d] at hc
  exact hc
 private theorem uDKT (m:Measure L) (mz:m.val 0=0)
   {a b c:L[X]} {x y:Ext L}
   (ha:a≠0) (hb:emb L b=emb L a*(x^2+y^2))
   (hc:emb L c=emb L a*x^2*y^2) :
-  0 ≤ m.val (emb L a)+2*min 0 (m.val x)+2*min 0 (m.val y):=by
+  0 <= m.val (emb L a)+2*min 0 (m.val x)+2*min 0 (m.val y):=by
  rcases le_or_gt 0 (m.val x) with hx|hx<;>obtain hy|hy:=le_or_gt 0 (m.val y)
  ·rw[min_eq_left hx,min_eq_left hy,mul_zero,add_zero,add_zero]
   exact uATI m mz a
@@ -969,28 +970,28 @@ theorem uAE7 (g:Curve L) (m:Measure L) (mz:m.val 0=0)
   simp only[Curve.h,Polynomial.map_add,Polynomial.map_mul,Polynomial.map_pow,
    Polynomial.map_C,Polynomial.map_X]
   exact uCCm _ _ _ _ _ hb hc
- have fd:F.natDegree≤5:=by
+ have fd:F.natDegree<=5:=by
   apply natDegree_map_le.trans
   unfold Curve.f
   compute_degree
  have er:emb L (resultant g.f g.h 5 4)=a^5*(F.eval x)^2*(F.eval y)^2:=by
-  rw[← resultant_map_map,hh]
+  rw[<- resultant_map_map,hh]
   exact res4 a x y F fd
  have nn:=emb_ne rn
  rw[er] at nn
  have fx:F.eval x≠0:=by intro e; rw[e,zero_pow (by decide:2≠0),mul_zero,zero_mul] at nn; contradiction
  have fy:F.eval y≠0:=by intro e; rw[e,zero_pow (by decide:2≠0),mul_zero] at nn; contradiction
  let V:=m.val a+2*min 0 (m.val x)+2*min 0 (m.val y)
- let t:Fin 4 → Ext L := ![x,x,y,y]
- have cases' (j:Fin 4):t j=x∨t j=y:=by
+ let t:Fin 4 -> Ext L := ![x,x,y,y]
+ have cases' (j:Fin 4):t j=x\/t j=y:=by
   fin_cases j<;>simp[t]
- have sumt (f:Ext L → ℝ) : ∑ j,f (t j)=2*f x+2*f y:=by
+ have sumt (f:Ext L -> ℝ) : ∑ j,f (t j)=2*f x+2*f y:=by
   rw[Fin.sum_univ_four]
   change f x+f x+f y+f y=_
   ring
  refine ⟨⟨t,V,uDKT m mz ha hb hc,?_,?_,?_,?_,?_⟩⟩
- ·rw[ite_eq_right ha,← m.pol ha]
-  change V ≤ m.val a
+ ·rw[ite_eq_right ha,<- m.pol ha]
+  change V <= m.val a
   unfold V
   linarith [min_le_left (0:ℝ) (m.val x),min_le_left (0:ℝ) (m.val y)]
  ·intro j
@@ -1001,20 +1002,20 @@ theorem uAE7 (g:Curve L) (m:Measure L) (mz:m.val 0=0)
   rcases cases' j with e|e
   ·rwa [e]
   ·rwa [e]
- ·rw[← m.pol rn,er,m.prod (mul_ne_zero (pow_ne_zero _ an) (pow_ne_zero _ fx)) (pow_ne_zero _ fy),
+ ·rw[<- m.pol rn,er,m.prod (mul_ne_zero (pow_ne_zero _ an) (pow_ne_zero _ fx)) (pow_ne_zero _ fy),
    m.prod (pow_ne_zero _ an) (pow_ne_zero _ fx),five_m m an,sq_m m fx,sq_m m fy,
    sumt (fun z => m.val ((g.f.map (emb L)).eval z)-5*min 0 (m.val z))]
   unfold V F
   ring
  ·intro p hp
   have e:emb L (g.h.eval p)=a*((emb L p+x)^2*(emb L p+y)^2):=by
-   rw[← eval_map_apply,hh]
+   rw[<- eval_map_apply,hh]
    simp only[eval_mul,eval_C,eval_pow,eval_add,eval_X,sub_eq_add_neg,CharTwo.neg_eq]
   have hn:=emb_ne hp
   rw[e] at hn
   have nx:emb L p+x≠0:=by intro z; simp[z] at hn
   have ny:emb L p+y≠0:=by intro z; simp[z] at hn
-  rw[← m.pol hp,e,m.prod an (mul_ne_zero (pow_ne_zero _ nx) (pow_ne_zero _ ny)),
+  rw[<- m.pol hp,e,m.prod an (mul_ne_zero (pow_ne_zero _ nx) (pow_ne_zero _ ny)),
    m.prod (pow_ne_zero _ nx) (pow_ne_zero _ ny),sq_m m nx,sq_m m ny,
    sumt (fun z => max 0 (m.val (emb L p+z)))]
   unfold V
@@ -1022,7 +1023,6 @@ theorem uAE7 (g:Curve L) (m:Measure L) (mz:m.val 0=0)
 end ProximityPrize.SubmissionBinaryLower.ucD.Jet49
 end
 end UnitFourthFactors49
-
 section UnitFourthJetMark49
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 5200
@@ -1035,7 +1035,7 @@ variable {L:Type} [Field L] [CharP L 2]
 set_option linter.unusedSectionVars false
 namespace Measure
 variable (m:Measure L)
-def low (m:Measure L) (x:Ext L) (r:ℝ):Prop:=x=0∨r≤ m.val x
+def low (m:Measure L) (x:Ext L) (r:ℝ):Prop:=x=0\/r<= m.val x
 lemma injective:Function.Injective (emb L):=
  (algebraMap (FractionRing L[X]) (Ext L)).injective.comp
   (IsFractionRing.injective L[X] (FractionRing L[X]))
@@ -1046,7 +1046,7 @@ theorem low_poly {p:L[X]} {j:ℕ} (d:cut p j):m.low (emb L p) j:=by
  rw[m.pol z]
  exact_mod_cast (cut_ord z).mp d
 variable {m:Measure L} {x y:Ext L} {a b:ℝ}
-lemma low.weaken (h:m.low x a) (le:b≤ a):m.low x b:=h.imp_right (le.trans ·)
+lemma low.weaken (h:m.low x a) (le:b<= a):m.low x b:=h.imp_right (le.trans ·)
 lemma low.plus (h:m.low x a) (k:m.low y a):m.low (x+y) a:=m.add h k
 lemma low.mul (h:m.low x a) (k:m.low y b):m.low (x*y) (a+b):=by
  by_cases u:x=0
@@ -1062,19 +1062,19 @@ lemma low.pow (h:m.low x a) (j:ℕ):m.low (x^j) (j*a):=by
  | succ j ih=>
   rw[pow_succ,Nat.cast_succ,add_mul,one_mul]
   exact ih.mul h
-lemma low.bound (h:m.low x a) (n:x≠0):a≤ m.val x:=h.resolve_left n
+lemma low.bound (h:m.low x a) (n:x≠0):a<= m.val x:=h.resolve_left n
 variable (m:Measure L)
 def dist (m:Measure L) (p:L[X]) (θ:Ext L):ℝ:=max 0 (m.val (emb L p+θ))
-theorem dist_nn (p:L[X]) (θ:Ext L):0≤ m.dist p θ:=le_max_left _ _
+theorem dist_nn (p:L[X]) (θ:Ext L):0<= m.dist p θ:=le_max_left _ _
 theorem dist_symm {p q:L[X]} {j:ℕ} (d:cut (p+q) j)
   (θ:Ext L) (n:emb L p+θ≠0):
-  min (j:ℝ) (m.dist q θ)≤ m.dist p θ:=by
- by_cases z:m.val (emb L q+θ)≤0
+  min (j:ℝ) (m.dist q θ)<= m.dist p θ:=by
+ by_cases z:m.val (emb L q+θ)<=0
  ·simp only[dist,max_eq_left z]
   exact (min_le_right _ _).trans (le_max_left _ _)
  have h:m.low (emb L q+θ) (m.dist q θ):=Or.inr (max_le (by linarith) le_rfl)
  have l:=((m.low_poly d).weaken (min_le_left _ _)).plus (h.weaken (min_le_right (j:ℝ) _))
- rw[map_add,add_assoc,←add_assoc (emb L q),CharTwo.add_self_eq_zero,zero_add] at l
+ rw[map_add,add_assoc,<-add_assoc (emb L q),CharTwo.add_self_eq_zero,zero_add] at l
  exact (l.bound n).trans (le_max_right _ _)
 lemma dist_share {p q:L[X]} {j:ℕ} {θ:Ext L}
   (a:(j:ℝ)< m.dist p θ) (b:(j:ℝ)< m.dist q θ):cut (p+q) (j+1):=by
@@ -1087,7 +1087,7 @@ lemma dist_share {p q:L[X]} {j:ℕ} {θ:Ext L}
   have v:=(lt_max_iff.mp b).resolve_left (by exact not_lt.mpr (by positivity))
   right;exact (min_le_right _ _).trans (max_le (by exact le_trans (by positivity) v.le) le_rfl)
  have w:=P.plus Q
- rw[add_add_add_comm,CharTwo.add_self_eq_zero,add_zero,←map_add] at w
+ rw[add_add_add_comm,CharTwo.add_self_eq_zero,add_zero,<-map_add] at w
  by_cases z:p+q=0
  ·exact z ▸ dvd_zero _
  have h:=t0.trans_le (w.bound (fun h=>z (injective (by rwa [map_zero]))))
@@ -1097,10 +1097,10 @@ theorem test {c:L} (cn:c≠0) (j:ℕ):
   m.val (emb L (C c*X^j))=j:=by
  have n:C c≠(0:L[X]):=C_ne_zero.mpr cn
  rw[m.pol (mul_ne_zero n (pow_ne_zero _ X_ne_zero))]
- conv_lhs=> rw[←sub_zero (X:L[X]),←C_0]
+ conv_lhs=> rw[<-sub_zero (X:L[X]),<-C_0]
  simp only[rootMultiplicity_mul_X_sub_C_pow n,rootMultiplicity_C,zero_add,add_zero]
-theorem avoid [Infinite L] (p:L[X]) (j:ℕ) (H:BiPoly L) (hn:H≠0) (θ:Fin 4→ Ext L):
-  ∃q:L[X],cut (p+q) j∧H.eval q≠0∧∀i,m.dist q (θ i)≤ j:=by
+theorem avoid [Infinite L] (p:L[X]) (j:ℕ) (H:BiPoly L) (hn:H≠0) (θ:Fin 4-> Ext L):
+  ∃q:L[X],cut (p+q) j/\H.eval q≠0/\∀i,m.dist q (θ i)<= j:=by
  let u:=fun c:L=>p+C c*X^j
  have inj:Function.Injective u:=by
   intro a b h
@@ -1110,10 +1110,10 @@ theorem avoid [Infinite L] (p:L[X]) (j:ℕ) (H:BiPoly L) (hn:H≠0) (θ:Fin 4→
   intro a ha b hb
   have d:=m.dist_share (p:=u a) (q:=u b) (j:=j) (θ:=θ i) ha hb
   by_contra v
-  have h:a+b≠0:=by rwa [←CharTwo.sub_eq_add,sub_ne_zero]
+  have h:a+b≠0:=by rwa [<-CharTwo.sub_eq_add,sub_ne_zero]
   have n:C (a+b)*X^j≠(0:L[X]):=mul_ne_zero (C_ne_zero.mpr h) (pow_ne_zero _ X_ne_zero)
   unfold u at d
-  rw[add_add_add_comm,CharTwo.add_self_eq_zero,zero_add,←add_mul,←map_add] at d
+  rw[add_add_add_comm,CharTwo.add_self_eq_zero,zero_add,<-add_mul,<-map_add] at d
   have low:=(m.low_poly d).bound (fun z=>n (injective (by rwa [map_zero])))
   rw[m.test h j,Nat.cast_succ] at low
   linarith
@@ -1121,7 +1121,7 @@ theorem avoid [Infinite L] (p:L[X]) (j:ℕ) (H:BiPoly L) (hn:H≠0) (θ:Fin 4→
   ((finite_setOfPred_isRoot hn).preimage inj.injOn)
  obtain ⟨a,ok⟩:=bad.exists_notMem
  refine ⟨u a,?_,fun h=>ok (Or.inr h),fun i=>le_of_not_gt (fun h=>ok (Or.inl (Set.mem_iUnion.mpr ⟨i,h⟩)))⟩
- unfold u;rw[←add_assoc,CharTwo.add_self_eq_zero,zero_add];exact dvd_mul_left _ _
+ unfold u;rw[<-add_assoc,CharTwo.add_self_eq_zero,zero_add];exact dvd_mul_left _ _
 end Measure
 namespace Factors
 variable {g:Curve L} {m:Measure L} {B:ℕ} (f:Factors g m) (s:g.Sect B)
@@ -1130,7 +1130,7 @@ theorem away (i:Fin 4):emb L s.P+f.θ i≠0:=by
  have e:=eq_neg_of_add_eq_zero_left z
  rw[CharTwo.neg_eq] at e
  have q:emb L (g.h.eval s.P)=0:=by
-  rw[←eval_map_apply,e,f.root]
+  rw[<-eval_map_apply,e,f.root]
  exact s.good (Measure.injective (by rwa [map_zero]))
 def H (f:Factors g m) (s:g.Sect B) (j:ℕ):ℝ:=
  (if j=0 then 0 else f.V) + ∑i,min (j:ℝ) (m.dist s.P (f.θ i))
@@ -1147,7 +1147,7 @@ theorem same {t:g.Sect B} {j:ℕ} (q:cut (s.P+t.P) j):f.gap s j=f.gap t j:=by
  intro i _
  exact le_antisymm (le_min (min_le_left _ _) (m.dist_symm (by rwa [add_comm]) _ (f.away t i)))
   (le_min (min_le_left _ _) (m.dist_symm q _ (f.away s i)))
-theorem nonneg [Infinite L] (j:ℕ):0≤ f.gap s j:=by
+theorem nonneg [Infinite L] (j:ℕ):0<= f.gap s j:=by
  by_cases z:j=0
  ·rw[z,f.start]
  have hn:g.h≠0:=fun v=>s.good (by rw[v,eval_zero])
@@ -1156,8 +1156,8 @@ theorem nonneg [Infinite L] (j:ℕ):0≤ f.gap s j:=by
  have B':cut g.b (Curve.Sect.b g B):=cutB _ _
  have d:=((s.cutR.down (s.leR j)).add ((A.mul (hp.pow 4)).down (s.ca j))).add
    ((B'.mul (hp.pow 2)).down (s.cb j))
- rw[←g.h_add,←add_assoc,CharTwo.add_self_eq_zero,zero_add] at d
- have top:(s.M j:ℝ)≤((g.h.eval p).rootMultiplicity 0:ℝ):=by exact_mod_cast (cut_ord pn).mp d
+ rw[<-g.h_add,<-add_assoc,CharTwo.add_self_eq_zero,zero_add] at d
+ have top:(s.M j:ℝ)<=((g.h.eval p).rootMultiplicity 0:ℝ):=by exact_mod_cast (cut_ord pn).mp d
  rw[gap,H,if_neg z]
  apply sub_nonneg.mpr
  rw[f.val p pn] at top
@@ -1169,14 +1169,14 @@ theorem nonneg [Infinite L] (j:ℕ):0≤ f.gap s j:=by
  exact w
 theorem plusV (hp:g.Prim) (S:Finset (g.Sect B))
   (inj:Set.InjOn (fun s:g.Sect B=>s.key 0) ↑S):
-  (∑t∈S,(t.m 0:ℝ)*f.V)≤4*f.V+1:=by
- have h:(∑t∈S,(t.m 0:ℝ))≤(g.firstCap:ℝ):=by exact_mod_cast Curve.Sect.head_sum hp S inj
- rw[←Finset.sum_mul]
+  (∑t∈S,(t.m 0:ℝ)*f.V)<=4*f.V+1:=by
+ have h:(∑t∈S,(t.m 0:ℝ))<=(g.firstCap:ℝ):=by exact_mod_cast Curve.Sect.head_sum hp S inj
+ rw[<-Finset.sum_mul]
  apply (mul_le_mul_of_nonneg_right h f.zero).trans
  unfold Curve.firstCap
  split_ifs with high
  ·norm_num
- have upper:f.V≤1:=f.cap.trans (by
+ have upper:f.V<=1:=f.cap.trans (by
   split_ifs
   ·norm_num
   exact_mod_cast le_of_not_gt high)
@@ -1187,16 +1187,16 @@ variable {g:Curve L} {m:Measure L} {B:ℕ}
 lemma Measure.low_deriv (m:Measure L) {p:L[X]} {n:ℕ} (h:cut p n):
   m.low (emb L p.derivative) ((n:ℝ)-1):=by
  apply (m.low_poly h.deriv).weaken
- have e:(n:ℝ)≤((n-1:ℕ):ℝ)+1:=by exact_mod_cast (show n≤ n-1+1 by omega)
+ have e:(n:ℝ)<=((n-1:ℕ):ℝ)+1:=by exact_mod_cast (show n<= n-1+1 by omega)
  linarith
 lemma Measure.any (m:Measure L) (p:L[X]):m.low (emb L p) 0:=by
  simpa using m.low_poly (p:=p) (j:=0) (by simp[cut])
 namespace Factors
 variable (f:Factors g m) (s:g.Sect B)
 def F (f:Factors g m) (i:Fin 4):ℝ:=m.val ((g.f.map (emb L)).eval (f.θ i))-5*min 0 (m.val (f.θ i))
-theorem F_nn (i:Fin 4):0≤ f.F i:=by
+theorem F_nn (i:Fin 4):0<= f.F i:=by
  let t:=min 0 (m.val (f.θ i))
- have neg:t≤0:=min_le_left _ _
+ have neg:t<=0:=min_le_left _ _
  have x:m.low (f.θ i) t:=Or.inr (min_le_right _ _)
  rw[F,sub_nonneg]
  apply Measure.low.bound _ (f.fn i)
@@ -1221,15 +1221,15 @@ theorem shift_eval (i:Fin 4) (z:Ext L) (e:z=emb L s.P+f.θ i):
  have h:=congrArg (fun p:BiPoly L=>(p.map (emb L)).eval z) s.shift_f
  simp only[Polynomial.map_mul,Polynomial.map_add,Polynomial.map_C,Polynomial.map_X,Polynomial.map_pow,
   Polynomial.map_comp,eval_comp,eval_mul,eval_add,eval_C,eval_X,eval_pow] at h
- have k:emb L s.P+z=f.θ i:=by rw[e,←add_assoc,CharTwo.add_self_eq_zero,zero_add]
+ have k:emb L s.P+z=f.θ i:=by rw[e,<-add_assoc,CharTwo.add_self_eq_zero,zero_add]
  rwa [k,f.root,zero_mul,add_zero] at h
 theorem gain (i:Fin 4) (a:0< m.dist s.P (f.θ i)):
-  s.fee B (m.dist s.P (f.θ i))+m.dist s.P (f.θ i)-1≤ f.F i:=by
+  s.fee B (m.dist s.P (f.θ i))+m.dist s.P (f.θ i)-1<= f.F i:=by
  let t:=m.dist s.P (f.θ i)
  let z:=emb L s.P+f.θ i
  have zt:m.low z t:=by
   right;exact max_le ((lt_max_iff.mp a).resolve_left (lt_irrefl _)).le le_rfl
- have tn:0≤ t:=a.le
+ have tn:0<= t:=a.le
  rw[F]
  apply le_trans (b:=m.val ((g.f.map (emb L)).eval (f.θ i))) _ (by linarith [min_le_left (0:ℝ) (m.val (f.θ i))])
  apply Measure.low.bound _ (f.fn i)
@@ -1249,9 +1249,9 @@ theorem gain (i:Fin 4) (a:0< m.dist s.P (f.θ i)):
  ·have d:cut g.a (Curve.Sect.a g B):=cutB _ _
   exact ((m.low_deriv d).mul (zt.pow 5)).weaken (by norm_num;linarith [s.fee_a tn])
 theorem fee_cap (hp:g.Prim) (i:Fin 4):
-  5*s.fee B (m.dist s.P (f.θ i))≤4*f.F i+5:=by
+  5*s.fee B (m.dist s.P (f.θ i))<=4*f.F i+5:=by
  rcases (m.dist_nn s.P (f.θ i)).eq_or_lt with z|pos
- ·rw[←z,s.fee_zero];linarith [f.F_nn i]
+ ·rw[<-z,s.fee_zero];linarith [f.F_nn i]
  linarith [s.small hp pos.le,f.gain s i pos]
 end Factors
 end
@@ -1267,14 +1267,14 @@ def S (p:Forest g B) (j:ℕ):Finset (g.Sect B):=(p.row j).S
 def carry (p:Forest g B) (f:Factors g m) (j:ℕ):ℝ:=
  ∑s∈p.S j,(s.m j:ℝ)*f.gap s j
 theorem carry_next [Infinite L] (j:ℕ):
-  p.carry f (j+1)≤∑s∈p.S j,(s.m j:ℝ)*f.gap s (j+1):=by
+  p.carry f (j+1)<=∑s∈p.S j,(s.m j:ℝ)*f.gap s (j+1):=by
  let a:=p.row j
  let b:=p.row (j+1)
  unfold carry S
- rw[←a.group b.S b.pos]
+ rw[<-a.group b.S b.pos]
  apply Finset.sum_le_sum
  intro t _
- have bound:(∑s∈Layer.children j b.S t,(s.m (j+1):ℝ))≤ t.m j:=by
+ have bound:(∑s∈Layer.children j b.S t,(s.m (j+1):ℝ))<= t.m j:=by
   exact_mod_cast Layer.childBound b.S b.pos b.inj t
  apply le_trans _ (mul_le_mul_of_nonneg_right bound (f.nonneg t _))
  rw[Finset.sum_mul]
@@ -1288,21 +1288,21 @@ def price (p:Forest g B) (f:Factors g m) (j:ℕ):ℝ:=
 theorem local_eq (s:g.Sect B) (j:ℕ):
   (s.m j:ℝ)^2+(s.m j:ℝ)*f.gap s (j+1)=
   (s.m j:ℝ)*(f.H s (j+1)-f.H s j)+(s.m j:ℝ)*f.gap s j:=by
- rw[Factors.gap,Factors.gap,←s.step,Nat.cast_add];ring
-theorem move [Infinite L] (j:ℕ):p.E j+p.carry f (j+1)≤ p.price f j+p.carry f j:=by
+ rw[Factors.gap,Factors.gap,<-s.step,Nat.cast_add];ring
+theorem move [Infinite L] (j:ℕ):p.E j+p.carry f (j+1)<= p.price f j+p.carry f j:=by
  apply le_trans (add_le_add le_rfl (p.carry_next f j))
- rw[E,price,carry,←Finset.sum_add_distrib,←Finset.sum_add_distrib]
+ rw[E,price,carry,<-Finset.sum_add_distrib,<-Finset.sum_add_distrib]
  exact le_of_eq (Finset.sum_congr rfl (fun s _=>local_eq f s j))
 theorem total_le [Infinite L]:
-  (∑j∈Finset.range B,p.E j)≤∑j∈Finset.range B,p.price f j:=by
+  (∑j∈Finset.range B,p.E j)<=∑j∈Finset.range B,p.price f j:=by
  have z:p.carry f 0=0:=by simp[carry]
- have e (n:ℕ):(∑j∈Finset.range n,p.E j)+p.carry f n≤∑j∈Finset.range n,p.price f j:=by
+ have e (n:ℕ):(∑j∈Finset.range n,p.E j)+p.carry f n<=∑j∈Finset.range n,p.price f j:=by
   induction n with
   | zero=>simp[z]
   | succ j ih=>
    rw[Finset.sum_range_succ,Finset.sum_range_succ]
    linarith [p.move f j]
- have q:0≤ p.carry f B:=Finset.sum_nonneg (fun s _=>mul_nonneg (by positivity) (f.nonneg s B))
+ have q:0<= p.carry f B:=Finset.sum_nonneg (fun s _=>mul_nonneg (by positivity) (f.nonneg s B))
  exact le_trans (le_add_of_nonneg_right q) (e B)
 def root (p:Forest g B) (m:Measure L) (θ:Ext L) (j:ℕ):ℝ:=
  ∑s∈p.S j,(s.m j:ℝ)*frac j (m.dist s.P θ)
@@ -1311,7 +1311,7 @@ theorem sum_step (j:ℕ):
    ∑i,p.root m (f.θ i) j:=by
  have loc (s:g.Sect B):(s.m j:ℝ)*(f.H s (j+1)-f.H s j)=
   (if j=0 then (s.m j:ℝ)*f.V else 0)+∑i,(s.m j:ℝ)*frac j (m.dist s.P (f.θ i)):=by
-   simp only[Factors.H,Nat.succ_ne_zero,ite_false,frac,←Finset.mul_sum,Finset.sum_sub_distrib]
+   simp only[Factors.H,Nat.succ_ne_zero,ite_false,frac,<-Finset.mul_sum,Finset.sum_sub_distrib]
    split_ifs<;>ring
  unfold price
  rw[Finset.sum_congr (s₂:=p.S j) rfl (fun s _=>loc s),Finset.sum_add_distrib,Finset.sum_comm
@@ -1324,8 +1324,8 @@ namespace Curve.Forest
 variable {g:Curve L} {m:Measure L} {B:ℕ} (p:Forest g B) (f:Factors g m)
 section
 theorem one (m:Measure L) (θ:Ext L) (t:g.Sect B) (j:ℕ)
-  (best:∀s∈p.S j,m.dist s.P θ≤ m.dist t.P θ):
-  p.root m θ j≤(t.m j:ℝ)*frac j (m.dist t.P θ):=by
+  (best:∀s∈p.S j,m.dist s.P θ<= m.dist t.P θ):
+  p.root m θ j<=(t.m j:ℝ)*frac j (m.dist t.P θ):=by
  by_cases z:∃s∈p.S j,(j:ℝ)< m.dist s.P θ
  ·obtain ⟨s,hs,pos⟩:=z
   have d:s.key j=t.key j:=(s.keyeq t j).mpr (m.dist_share pos (pos.trans_le (best s hs)))
@@ -1337,7 +1337,7 @@ theorem one (m:Measure L) (θ:Ext L) (t:g.Sect B) (j:ℕ)
    rw[min_eq_left pos.le,min_eq_left (pos.le.trans (best s hs))]
    exact sub_le_sub_right (min_le_min le_rfl (best s hs)) _
   intro a ha ne
-  have l:m.dist a.P θ≤ j:=by
+  have l:m.dist a.P θ<= j:=by
    by_contra! h
    exact ne ((p.row j).inj ha hs ((a.keyeq s j).mpr (m.dist_share h pos)))
   rw[frac_eq l,mul_zero]
@@ -1346,7 +1346,7 @@ theorem one (m:Measure L) (θ:Ext L) (t:g.Sect B) (j:ℕ)
  rw[Finset.sum_eq_zero (fun s hs=>by rw[frac_eq (z s hs),mul_zero])]
  exact mul_nonneg (by positivity) (frac_nn _ _)
 theorem root_le (i:Fin 4):
-  5*(∑j∈Finset.range B,p.root m (f.θ i) j)≤4*f.F i+5:=by
+  5*(∑j∈Finset.range B,p.root m (f.θ i) j)<=4*f.F i+5:=by
  let A:=(Finset.range B).biUnion p.S
  by_cases z:A.Nonempty
  ·obtain ⟨t,_,best⟩:=Finset.exists_max_image A (fun s=>m.dist s.P (f.θ i)) z
@@ -1361,16 +1361,16 @@ theorem root_le (i:Fin 4):
  rw[Finset.sum_eq_zero (fun j hj=>by simp[root,empty j hj])]
  linarith [f.F_nn i]
 theorem uDjO:
-  5*(∑j∈Finset.range B,∑i,p.root m (f.θ i) j)≤4*(∑i,f.F i)+20:=by
+  5*(∑j∈Finset.range B,∑i,p.root m (f.θ i) j)<=4*(∑i,f.F i)+20:=by
  rw[Finset.sum_comm,Finset.mul_sum (a:=4)]
  have z:=Finset.sum_le_sum (s:=Finset.univ) (fun i _=>p.root_le f i)
- rw[Finset.sum_add_distrib,←Finset.mul_sum,Finset.sum_const] at z
+ rw[Finset.sum_add_distrib,<-Finset.mul_sum,Finset.sum_const] at z
  norm_num at z
  exact z
 theorem uDjL:
-  5*(∑j∈Finset.range B,p.price f j)≤4*((resultant g.f g.h 5 4).rootMultiplicity 0:ℝ)+25:=by
+  5*(∑j∈Finset.range B,p.price f j)<=4*((resultant g.f g.h 5 4).rootMultiplicity 0:ℝ)+25:=by
  have t:=f.plusV p.hp (p.S 0) (p.row 0).inj
- have h:(∑j∈Finset.range B,if j=0 then (∑s∈p.S 0,(s.m 0:ℝ)*f.V) else 0)≤4*f.V+1:=by
+ have h:(∑j∈Finset.range B,if j=0 then (∑s∈p.S 0,(s.m 0:ℝ)*f.V) else 0)<=4*f.V+1:=by
   rw[Finset.sum_ite_eq']
   split_ifs
   ·exact t
@@ -1381,8 +1381,8 @@ theorem uDjL:
  linarith
 include f in
 theorem budget [Infinite L]:
-  5*(∑j∈Finset.range B,∑s∈p.S j,(s.m j)^2)≤4*(resultant g.f g.h 5 4).rootMultiplicity 0+25:=by
- have h:=(mul_le_mul_of_nonneg_left (p.total_le f) (show (0:ℝ)≤5 by norm_num)).trans (p.uDjL f)
+  5*(∑j∈Finset.range B,∑s∈p.S j,(s.m j)^2)<=4*(resultant g.f g.h 5 4).rootMultiplicity 0+25:=by
+ have h:=(mul_le_mul_of_nonneg_left (p.total_le f) (show (0:ℝ)<=5 by norm_num)).trans (p.uDjL f)
  unfold E at h
  exact_mod_cast h
 end
@@ -1414,7 +1414,7 @@ def deck (p:Forest g B):Deck L where
   rw[p.units_eval _ _ hs]
   have:=(p.row j).pos s hs
   exact ⟨by omega,⟨2000*s.m j,by ring⟩⟩
-theorem sum (F:List L→ℕ):
+theorem sum (F:List L->ℕ):
   (∑k∈p.deck.keys,F k)=∑j∈Finset.range B,∑s∈p.S j,F (s.key j):=by
  have dis:Set.PairwiseDisjoint ↑(Finset.range B) p.keys:=by
   intro i _ j _ ne
@@ -1457,10 +1457,10 @@ theorem reward (t:g.Sect B):p.deck.reward t.P=10000*t.r:=by
   induction n with
   | zero=>simp
   | succ j ih=>rw[Finset.sum_range_succ,ih,t.step]
- rw[Deck.reward,p.sum,←t.full,←total,Finset.mul_sum]
+ rw[Deck.reward,p.sum,<-t.full,<-total,Finset.mul_sum]
  exact Finset.sum_congr rfl (fun j _=>p.reward_at t j)
-theorem count (t:g.Sect B):p.deck.count t.P≤ t.r:=by
- suffices q:10000*p.deck.count t.P≤ p.deck.reward t.P by rw[p.reward t] at q;omega
+theorem count (t:g.Sect B):p.deck.count t.P<= t.r:=by
+ suffices q:10000*p.deck.count t.P<= p.deck.reward t.P by rw[p.reward t] at q;omega
  rw[Deck.count,Deck.reward,Finset.mul_sum]
  apply Finset.sum_le_sum
  intro k hk
@@ -1479,16 +1479,16 @@ lemma bcut.mul {p q:BiPoly L} {n j:ℕ} (a:bcut p n) (b:bcut q j):bcut (p*q) (n+
  unfold bcut;rw[pow_add];exact mul_dvd_mul a b
 lemma bcut.pow {p:BiPoly L} {n:ℕ} (a:bcut p n) (k:ℕ):bcut (p^k) (k*n):=by
  unfold bcut;rw[Nat.mul_comm,pow_mul];exact pow_dvd_pow_of_dvd a k
-lemma bcut.down {p:BiPoly L} {n j:ℕ} (a:bcut p n) (le:j≤ n):bcut p j:=
+lemma bcut.down {p:BiPoly L} {n j:ℕ} (a:bcut p n) (le:j<= n):bcut p j:=
  dvd_trans (pow_dvd_pow _ le) a
 lemma cut.lift {p:L[X]} {n:ℕ} (q:cut p n):bcut (C p) n:=by
- unfold bcut;rw[←map_pow];exact map_dvd C q
+ unfold bcut;rw[<-map_pow];exact map_dvd C q
 lemma bcut.comp {p:BiPoly L} {n:ℕ} (a:bcut p n) (q:BiPoly L):bcut (p.comp q) n:=by
  obtain ⟨r,h⟩:=a
  rw[h,mul_comp,pow_comp,C_comp];exact dvd_mul_right _ _
 lemma bcut.see {p:BiPoly L} {n:ℕ} (a:bcut p n) (j:ℕ):cut (p.coeff j) n:=by
  unfold bcut at a
- rw[←map_pow,C_dvd_iff_dvd_coeff] at a
+ rw[<-map_pow,C_dvd_iff_dvd_coeff] at a
  exact a j
 lemma bcut.ord {p:BiPoly L} {n:ℕ} (a:bcut (blow p) n):OrdinaryOrder p n:=by
  intro i j ij
@@ -1508,7 +1508,7 @@ lemma bcut.offset (p:BiPoly L) (r:L[X]) (n:ℕ):
  have e:=h.comp (X+C r)
  change bcut ((p.comp (C X*X)).comp _) _ at e
  rw[comp_assoc,mul_comp,C_comp,X_comp] at e
- rw[map_mul,←show C (X:L[X])*(X+C r)=C X*C r+C X*X by ring]
+ rw[map_mul,<-show C (X:L[X])*(X+C r)=C X*C r+C X*X by ring]
  exact e
 lemma xcut {P:L[X]} (f:P.eval 0=0):X∣P:=X_dvd_iff.mpr (by rw[coeff_zero_eq_eval_zero];exact f)
 namespace Curve.Sect
@@ -1537,13 +1537,13 @@ theorem f_j (j:ℕ) (Z':BiPoly L) (sz:bcut Z' j):
   ((E.lift.mul (sz.pow 4)).down (by omega))).add
   ((A.deriv.lift.mul (sz.pow 5)).down (by omega))
 theorem head_exact {n:ℕ} (fit:s.P.eval 0=0)
-  (ex:¬OrdinaryOrder g.f (n+1)∨¬OrdinaryOrder g.h (n+1)):s.m 0≤ n:=by
+  (ex:¬OrdinaryOrder g.f (n+1)\/¬OrdinaryOrder g.h (n+1)):s.m 0<= n:=by
  by_contra! h
  have en:s.m 0=s.M 1:=by simp[m]
  let Z':BiPoly L:=C (X:L[X])*X
  have sz:bcut Z' 1:=by simp[bcut,Z']
- have hh:=(s.h_j 1 Z' sz).down (show n+1≤ s.M 1 by omega)
- have f':=(s.f_j 1 Z' sz).down (show n+1≤ s.M 1+1-1 by omega)
+ have hh:=(s.h_j 1 Z' sz).down (show n+1<= s.M 1 by omega)
+ have f':=(s.f_j 1 Z' sz).down (show n+1<= s.M 1+1-1 by omega)
  have ff:bcut (g.f.comp (C s.P+Z')) (n+1):=(dvd_add_left (dvd_mul_of_dvd_left hh _)).mp f'
  unfold Z' at hh ff
  obtain ⟨r,e⟩:=xcut fit
@@ -1564,34 +1564,34 @@ lemma coef_ord {p:BiPoly L} {n:ℕ} (h:OrdinaryOrder p n) (j:ℕ):cut (p.coeff j
  X_pow_dvd_iff.mpr (fun k hk=>h k j (by omega))
 namespace Curve
 theorem h_cuts {g:Curve L} {n:ℕ} (h:OrdinaryOrder g.h n):
-  cut g.a (n-4)∧cut g.b (n-2)∧cut g.c n:=by
+  cut g.a (n-4)/\cut g.b (n-2)/\cut g.c n:=by
  refine ⟨?_,?_,?_⟩
  ·simpa [Curve.h,coeff_add,coeff_C_mul_X_pow,coeff_C] using coef_ord h 4
  ·simpa [Curve.h,coeff_add,coeff_C_mul_X_pow,coeff_C] using coef_ord h 2
  ·simpa [Curve.h,coeff_add,coeff_C_mul_X_pow,coeff_C] using coef_ord h 0
 theorem f_cuts {g:Curve L} {n:ℕ} (h:OrdinaryOrder g.f n):
-  cut g.u (n-4)∧cut g.v (n-2)∧cut g.w n:=by
+  cut g.u (n-4)/\cut g.v (n-2)/\cut g.w n:=by
  refine ⟨?_,?_,?_⟩
  ·simpa [Curve.f,coeff_add,coeff_C_mul_X_pow,coeff_C_mul,coeff_X,coeff_C] using coef_ord h 4
  ·simpa [Curve.f,coeff_add,coeff_C_mul_X_pow,coeff_C_mul,coeff_X,coeff_C] using coef_ord h 2
  ·simpa [Curve.f,coeff_add,coeff_C_mul_X_pow,coeff_C_mul,coeff_X,coeff_C] using coef_ord h 0
 theorem head_low {g:Curve L} {n B:ℕ} (p:OrdinaryOrder g.f n) (h:OrdinaryOrder g.h n)
-  (s:g.Sect B) (fit:s.P.eval 0=0):n≤ s.m 0:=by
- have r:n≤ s.r:=(cut_ord s.good).mp (plain_root h s.P fit)
+  (s:g.Sect B) (fit:s.P.eval 0=0):n<= s.m 0:=by
+ have r:n<= s.r:=(cut_ord s.good).mp (plain_root h s.P fit)
  have c:=s.rc
  have P:cut s.P 1:=by rw[cut,pow_one];exact xcut fit
  obtain ⟨a,b,_⟩:=h_cuts h
  obtain ⟨u,v,_⟩:=f_cuts p
- have A:n-4≤ Sect.a g B:=a.toOrd (by omega)
- have B':n-2≤ Sect.b g B:=b.toOrd (by omega)
- have E:n-4≤ s.e:=(u.add ((a.mul P).deriv.down (by omega))).toOrd (by omega)
- have D:n-2≤ s.d:=(v.add ((b.mul P).deriv.down (by omega))).toOrd (by omega)
+ have A:n-4<= Sect.a g B:=a.toOrd (by omega)
+ have B':n-2<= Sect.b g B:=b.toOrd (by omega)
+ have E:n-4<= s.e:=(u.add ((a.mul P).deriv.down (by omega))).toOrd (by omega)
+ have D:n-2<= s.d:=(v.add ((b.mul P).deriv.down (by omega))).toOrd (by omega)
  rw[Sect.m,s.zero,Nat.sub_zero,Sect.M,ite_eq_right (by decide)]
  omega
-theorem from_pair (p q:BiPoly L) (pc:p.natDegree≤5) (qc:q.natDegree=4)
-  (he:∀j,j%2=1→ q.coeff j=0)
+theorem from_pair (p q:BiPoly L) (pc:p.natDegree<=5) (qc:q.natDegree=4)
+  (he:∀j,j%2=1-> q.coeff j=0)
   (fe:∀j,p.coeff (2*j+1)=(q.coeff (2*j)).derivative):
-  ∃g:Curve L,g.f=p∧g.h=q∧g.a≠0:=by
+  ∃g:Curve L,g.f=p/\g.h=q/\g.a≠0:=by
  let g:Curve L:=⟨q.coeff 4,q.coeff 2,q.coeff 0,p.coeff 4,p.coeff 2,p.coeff 0⟩
  refine ⟨g,?_,?_,?_⟩
  ·unfold g f
@@ -1602,7 +1602,7 @@ theorem from_pair (p q:BiPoly L) (pc:p.natDegree≤5) (qc:q.natDegree=4)
   have f1:p.coeff 1=(q.coeff 0).derivative:=fe 0
   have f3:p.coeff 3=(q.coeff 2).derivative:=fe 1
   have f5:p.coeff 5=(q.coeff 4).derivative:=fe 2
-  by_cases h5:j≤5
+  by_cases h5:j<=5
   ·interval_cases j<;>norm_num[f1,f3,f5]
   rw[coeff_eq_zero_of_natDegree_lt (by omega:p.natDegree< j)]
   simp[show 1≠j by omega,show j≠0 by omega,show j≠2 by omega,show j≠3 by omega,
@@ -1611,19 +1611,19 @@ theorem from_pair (p q:BiPoly L) (pc:p.natDegree≤5) (qc:q.natDegree=4)
   apply Polynomial.ext
   intro j
   rw[coeff_add,coeff_add,coeff_C_mul_X_pow,coeff_C_mul_X_pow,coeff_C]
-  by_cases h4:j≤4
+  by_cases h4:j<=4
   ·interval_cases j<;>norm_num[he 1 (by decide),he 3 (by decide)]
   rw[coeff_eq_zero_of_natDegree_lt (by omega:q.natDegree< j)]
   split_ifs<;>first | omega | simp
  ·change q.coeff 4≠0
-  rw[←qc];exact leadingCoeff_ne_zero.mpr (by intro z;simp[z] at qc)
+  rw[<-qc];exact leadingCoeff_ne_zero.mpr (by intro z;simp[z] at qc)
 end Curve
 end
 namespace Measure
 variable (m:Measure L) (θ:Ext L)
 def depth (m:Measure L) (θ:Ext L):ℝ:=if θ=0 then 1 else min 1 (m.dist 0 θ)
-lemma depth_hi:m.depth θ≤1:=by unfold depth;split_ifs<;>first |exact min_le_left _ _|exact le_rfl
-lemma depth_lo:0≤ m.depth θ:=by unfold depth;split_ifs<;>first |exact le_min (by norm_num) (m.dist_nn _ _)|norm_num
+lemma depth_hi:m.depth θ<=1:=by unfold depth;split_ifs<;>first |exact min_le_left _ _|exact le_rfl
+lemma depth_lo:0<= m.depth θ:=by unfold depth;split_ifs<;>first |exact le_min (by norm_num) (m.dist_nn _ _)|norm_num
 lemma depth_pos (v:0< m.depth θ):m.low θ (m.depth θ):=by
  by_cases z:θ=0
  ·exact Or.inl z
@@ -1631,7 +1631,7 @@ lemma depth_pos (v:0< m.depth θ):m.low θ (m.depth θ):=by
  right
  exact (min_le_right _ _).trans (max_le
   ((lt_max_iff.mp (lt_min_iff.mp v).2).resolve_left (lt_irrefl _)).le le_rfl)
-lemma depth_null (v:0< m.depth θ) (p:L[X]) (h:p.eval 0≠0):m.dist p θ≤0:=by
+lemma depth_null (v:0< m.depth θ) (p:L[X]) (h:p.eval 0≠0):m.dist p θ<=0:=by
  by_contra! a
  let t:=min (m.dist p θ) (m.depth θ)
  have f:m.low (emb L p+θ) t:=by
@@ -1655,26 +1655,26 @@ lemma uAS4 {n:ℕ} (p:BiPoly L) (h:OrdinaryOrder p n) (v:0< m.depth θ):
  intro j hj
  rw[coeff_map]
  apply ((m.low_poly (coef_ord h j)).mul ((m.depth_pos θ v).pow j)).weaken
- have a:(n:ℝ)≤((n-j:ℕ):ℝ)+j:=by exact_mod_cast (show n≤ n-j+j by omega)
+ have a:(n:ℝ)<=((n-j:ℕ):ℝ)+j:=by exact_mod_cast (show n<= n-j+j by omega)
  have b:=mul_le_mul_of_nonneg_right a v.le
- have c:=mul_le_mul_of_nonneg_left (m.depth_hi θ) (show (0:ℝ)≤(n-j:ℕ) by positivity)
+ have c:=mul_le_mul_of_nonneg_left (m.depth_hi θ) (show (0:ℝ)<=(n-j:ℕ) by positivity)
  linarith
 end Measure
 variable {g:Curve L} {m:Measure L} {B n:ℕ}
 namespace Factors
 variable (f:Factors g m)
 theorem h_shadow [Infinite L] (hn:g.h≠0) (h:OrdinaryOrder g.h n):
-  (n:ℝ)≤ f.V+∑i,m.depth (f.θ i):=by
+  (n:ℝ)<= f.V+∑i,m.depth (f.θ i):=by
  obtain ⟨p,hp,pn,hp'⟩:=m.avoid 0 1 g.h hn f.θ
  have d:cut p 1:=by simpa using hp
  have z:p.eval 0=0:=by rw[cut,pow_one,X_dvd_iff,coeff_zero_eq_eval_zero] at d;exact d
- have a:(n:ℝ)≤((g.h.eval p).rootMultiplicity 0:ℝ):=by exact_mod_cast (cut_ord pn).mp (plain_root h p z)
+ have a:(n:ℝ)<=((g.h.eval p).rootMultiplicity 0:ℝ):=by exact_mod_cast (cut_ord pn).mp (plain_root h p z)
  rw[f.val p pn] at a
  apply a.trans
  apply add_le_add le_rfl
  apply Finset.sum_le_sum
  intro i _
- have hi:m.dist p (f.θ i)≤1:=by simpa using hp' i
+ have hi:m.dist p (f.θ i)<=1:=by simpa using hp' i
  rw[Measure.depth]
  split_ifs with b
  ·exact hi
@@ -1682,12 +1682,12 @@ theorem h_shadow [Infinite L] (hn:g.h≠0) (h:OrdinaryOrder g.h n):
  have t:=m.dist_symm hp (f.θ i) (by rwa [map_zero,zero_add])
  rw[Nat.cast_one,min_eq_right hi] at t
  exact t
-theorem f_shadow (p:OrdinaryOrder g.f n) (t:n≤5) (i:Fin 4):
-  5*(n*m.depth (f.θ i))≤4*f.F i+5:=by
+theorem f_shadow (p:OrdinaryOrder g.f n) (t:n<=5) (i:Fin 4):
+  5*(n*m.depth (f.θ i))<=4*f.F i+5:=by
  by_cases z:0< m.depth (f.θ i)
  ·have c:=(m.uAS4 _ _ p z).bound (f.fn i)
-  have u:(n:ℝ)≤5:=by exact_mod_cast t
-  have v:=mul_le_mul_of_nonneg_left (m.depth_hi (f.θ i)) (show (0:ℝ)≤ n by positivity)
+  have u:(n:ℝ)<=5:=by exact_mod_cast t
+  have v:=mul_le_mul_of_nonneg_left (m.depth_hi (f.θ i)) (show (0:ℝ)<= n by positivity)
   rw[F]
   linarith [min_le_left (0:ℝ) (m.val (f.θ i))]
  have e:m.depth (f.θ i)=0:=le_antisymm (le_of_not_gt z) (m.depth_lo _)
@@ -1698,7 +1698,7 @@ namespace Curve.Forest
 variable {g:Curve L} {m:Measure L} {B n:ℕ} (p:Forest g B) (f:Factors g m)
 def Empty (p:Forest g B):= ∀s:g.Sect B,s.P.eval 0≠0
 theorem head_aug (e:p.Empty) (pf:OrdinaryOrder g.f n) (ph:OrdinaryOrder g.h n):
-  (∑s∈p.S 0,s.m 0)+n≤ g.firstCap:=by
+  (∑s∈p.S 0,s.m 0)+n<= g.firstCap:=by
  obtain ⟨q,qn,hc,v,h⟩:=g.uAzo p.hp
  have dvd:(∏s∈p.S 0,(X-C (s.P.eval 0))^s.m 0)∣q:=by
   apply Finset.prod_dvd_of_coprime
@@ -1712,11 +1712,11 @@ theorem head_aug (e:p.Empty) (pf:OrdinaryOrder g.f n) (ph:OrdinaryOrder g.h n):
   rcases v with v|v
   ·rw[v,residue,X_pow_dvd_iff]
    intro j hj
-   rw[coeff_map,coe_evalRingHom,←coeff_zero_eq_eval_zero]
+   rw[coeff_map,coe_evalRingHom,<-coeff_zero_eq_eval_zero]
    exact pf 0 j (by omega)
   rw[v,residue,X_pow_dvd_iff]
   intro j hj
-  rw[coeff_map,coe_evalRingHom,←coeff_zero_eq_eval_zero]
+  rw[coeff_map,coe_evalRingHom,<-coeff_zero_eq_eval_zero]
   exact ph 0 j (by omega)
  have hc':IsCoprime (∏s∈p.S 0,(X-C (s.P.eval 0))^s.m 0) (X^n):=by
   apply IsCoprime.prod_left
@@ -1730,53 +1730,53 @@ theorem head_aug (e:p.Empty) (pf:OrdinaryOrder g.f n) (ph:OrdinaryOrder g.h n):
   (pow_ne_zero _ X_ne_zero),natDegree_prod _ _ (fun s _=>pow_ne_zero _ (X_sub_C_ne_zero _))] at d
  simpa only [natDegree_pow,natDegree_X_sub_C,natDegree_X,mul_one] using d
 theorem aug_vert (e:p.Empty) (pf:OrdinaryOrder g.f n) (ph:OrdinaryOrder g.h n):
-  (∑s∈p.S 0,(s.m 0:ℝ)*f.V)+(n:ℝ)*f.V≤4*f.V+1:=by
- have h:(∑s∈p.S 0,(s.m 0:ℝ))+(n:ℝ)≤(g.firstCap:ℝ):=by exact_mod_cast p.head_aug e pf ph
- rw[←Finset.sum_mul,←add_mul]
+  (∑s∈p.S 0,(s.m 0:ℝ)*f.V)+(n:ℝ)*f.V<=4*f.V+1:=by
+ have h:(∑s∈p.S 0,(s.m 0:ℝ))+(n:ℝ)<=(g.firstCap:ℝ):=by exact_mod_cast p.head_aug e pf ph
+ rw[<-Finset.sum_mul,<-add_mul]
  apply (mul_le_mul_of_nonneg_right h f.zero).trans
  unfold Curve.firstCap
  split_ifs with high
  ·norm_num
- have upper:f.V≤1:=f.cap.trans (by
+ have upper:f.V<=1:=f.cap.trans (by
   split_ifs
   ·norm_num
   exact_mod_cast le_of_not_gt high)
  norm_num;linarith
-theorem aug_one (e:p.Empty) (pf:OrdinaryOrder g.f n) (t:n≤5) (i:Fin 4):
-  5*((∑j∈Finset.range B,p.root m (f.θ i) j)+n*m.depth (f.θ i))≤4*f.F i+5:=by
+theorem aug_one (e:p.Empty) (pf:OrdinaryOrder g.f n) (t:n<=5) (i:Fin 4):
+  5*((∑j∈Finset.range B,p.root m (f.θ i) j)+n*m.depth (f.θ i))<=4*f.F i+5:=by
  rcases (m.depth_lo (f.θ i)).eq_or_lt with z|h
- ·rw[←z,mul_zero,add_zero];exact p.root_le f i
+ ·rw[<-z,mul_zero,add_zero];exact p.root_le f i
  have zero (j:ℕ):p.root m (f.θ i) j=0:=by
   apply Finset.sum_eq_zero
   intro s _
   rw[frac_eq ((m.depth_null _ h _ (e s)).trans (by positivity)),mul_zero]
  simp only[zero,Finset.sum_const_zero,zero_add]
  exact f.f_shadow pf t i
-theorem aug_total (e:p.Empty) (pf:OrdinaryOrder g.f n) (t:n≤5):
-  5*((∑j∈Finset.range B,∑i,p.root m (f.θ i) j)+n*∑i,m.depth (f.θ i))≤4*(∑i,f.F i)+20:=by
- rw[Finset.sum_comm,Finset.mul_sum (a:=4),Finset.mul_sum (a:=(n:ℝ)),←Finset.sum_add_distrib]
+theorem aug_total (e:p.Empty) (pf:OrdinaryOrder g.f n) (t:n<=5):
+  5*((∑j∈Finset.range B,∑i,p.root m (f.θ i) j)+n*∑i,m.depth (f.θ i))<=4*(∑i,f.F i)+20:=by
+ rw[Finset.sum_comm,Finset.mul_sum (a:=4),Finset.mul_sum (a:=(n:ℝ)),<-Finset.sum_add_distrib]
  have z:=Finset.sum_le_sum (s:=Finset.univ) (fun i _=>p.aug_one f e pf t i)
- rw[Finset.sum_add_distrib,←Finset.mul_sum,Finset.sum_const] at z
+ rw[Finset.sum_add_distrib,<-Finset.mul_sum,Finset.sum_const] at z
  norm_num at z
  exact z
 include f in
 theorem uBWB [Infinite L] (e:p.Empty) (hn:g.h≠0) (pf:OrdinaryOrder g.f n)
-  (ph:OrdinaryOrder g.h n) (t:n≤5):
-  5*((∑j∈Finset.range B,∑s∈p.S j,(s.m j)^2)+n^2)≤4*(resultant g.f g.h 5 4).rootMultiplicity 0+25:=by
- have H:(5:ℝ)*((∑j∈Finset.range B,p.E j)+(n:ℝ)^2)≤4*((resultant g.f g.h 5 4).rootMultiplicity 0:ℝ)+25:=by
+  (ph:OrdinaryOrder g.h n) (t:n<=5):
+  5*((∑j∈Finset.range B,∑s∈p.S j,(s.m j)^2)+n^2)<=4*(resultant g.f g.h 5 4).rootMultiplicity 0+25:=by
+ have H:(5:ℝ)*((∑j∈Finset.range B,p.E j)+(n:ℝ)^2)<=4*((resultant g.f g.h 5 4).rootMultiplicity 0:ℝ)+25:=by
   have d:=p.aug_vert f e pf ph
-  have h:(∑j∈Finset.range B,if j=0 then (∑s∈p.S 0,(s.m 0:ℝ)*f.V) else 0)+n*f.V≤4*f.V+1:=by
+  have h:(∑j∈Finset.range B,if j=0 then (∑s∈p.S 0,(s.m 0:ℝ)*f.V) else 0)+n*f.V<=4*f.V+1:=by
    rw[Finset.sum_ite_eq']
    split_ifs
    ·exact d
-   have z:0≤∑s∈p.S 0,(s.m 0:ℝ)*f.V:=Finset.sum_nonneg (fun s _=>mul_nonneg (by positivity) f.zero)
+   have z:0<=∑s∈p.S 0,(s.m 0:ℝ)*f.V:=Finset.sum_nonneg (fun s _=>mul_nonneg (by positivity) f.zero)
    linarith
   have a:=p.total_le f
   rw[Finset.sum_congr (s₂:=Finset.range B) rfl (fun j _=>p.sum_step f j),Finset.sum_add_distrib] at a
   rw[f.many]
   have u:=p.aug_total f e pf t
   unfold Factors.F at u
-  have v:=mul_le_mul_of_nonneg_left (f.h_shadow hn ph) (show (0:ℝ)≤ n by positivity)
+  have v:=mul_le_mul_of_nonneg_left (f.h_shadow hn ph) (show (0:ℝ)<= n by positivity)
   linarith
  unfold E at H
  exact_mod_cast H
@@ -1785,7 +1785,7 @@ namespace Curve
 section
 variable {g:Curve L}
 theorem uBO4 (p:OrdinaryOrder g.f 4) (q:OrdinaryOrder g.h 4)
-  (ex:¬OrdinaryOrder g.f 5∨¬OrdinaryOrder g.h 5): ¬OrdinaryOrder (corrected g.f g.h) 6:=by
+  (ex:¬OrdinaryOrder g.f 5\/¬OrdinaryOrder g.h 5): ¬OrdinaryOrder (corrected g.f g.h) 6:=by
  intro o
  have F0:(g.f.coeff 0).coeff 4=0:=by
   have r:=o 5 0 (by decide)
@@ -1808,7 +1808,7 @@ theorem uBO4 (p:OrdinaryOrder g.f 4) (q:OrdinaryOrder g.h 4)
   by_cases v:i+j<4
   ·exact p i j v
   have s:i+j=4:=by omega
-  have hv:j≤4:=by omega
+  have hv:j<=4:=by omega
   interval_cases j<;>norm_num at s<;>try subst i
   all_goals first|assumption| (have d:i=3:=by omega;rw[d];exact F1) | (have d:i=2:=by omega;rw[d];exact F2) | (have d:i=1:=by omega;rw[d];exact F3)
  have H:OrdinaryOrder g.h 5:=by
@@ -1833,7 +1833,7 @@ theorem uAsS (fit:s.P.eval 0=0):
   interval_cases i
   ·simp[coeff_add,coeff_zero_eq_eval_zero,fit]
   ·rw[coeff_add,coeff_X_mul,coeff_derivative];simp[CharTwo.add_self_eq_zero]
- have e:=((cx.mul f').down (show s.M 2+2≤1+(s.M 2+2-1) by omega)).add (h'.mul (yy.lift.add sz))
+ have e:=((cx.mul f').down (show s.M 2+2<=1+(s.M 2+2-1) by omega)).add (h'.mul (yy.lift.add sz))
  rw[corrected,add_comp,mul_comp,C_comp,mul_comp,X_comp]
  convert e using 1
  unfold Z'
@@ -1860,7 +1860,7 @@ theorem uAB7 (fit:s.P.eval 0=0) (first:s.m 0=4)
   rw[er,map_mul,show C (X:L[X])*C r+C X^2*X=C X*(C r+C X*X) by ring,h,n] at H
   rw[bcut,pow_add] at H
   exact (mul_dvd_mul_iff_left (pow_ne_zero _ (C_ne_zero.mpr X_ne_zero))).mp H
- have eu:r=C (s.P.coeff 1)+X*sectionTail r:=by rw[←c];exact uABv r
+ have eu:r=C (s.P.coeff 1)+X*sectionTail r:=by rw[<-c];exact uABv r
  have t:bcut (blow (shiftBi 0 (s.P.coeff 1) w)) (s.m 1+1):=by
   have a:=u.comp (X-C (sectionTail r))
   rw[comp_assoc,add_comp,C_comp,mul_comp,C_comp,X_comp] at a
@@ -1881,8 +1881,8 @@ section
 structure Core (g:Curve L) (n:ℕ):Prop where
  pf:OrdinaryOrder g.f n
  ph:OrdinaryOrder g.h n
- ex:¬OrdinaryOrder g.f (n+1)∨¬OrdinaryOrder g.h (n+1)
- top:n≤5
+ ex:¬OrdinaryOrder g.f (n+1)\/¬OrdinaryOrder g.h (n+1)
+ top:n<=5
 namespace Core
 variable {g:Curve L} {n B:ℕ} (a:Core g n)
 include a in
@@ -1895,7 +1895,7 @@ theorem key_head (p:Forest g B) (h:[0]∈p.deck.keys):
  have z:j=0:=by simpa using congrArg List.length k
  subst j
  have v:s.P.eval 0=0:=by simpa [Sect.key0] using k
- rw[←k,p.weight _ _ hs,a.first s v]
+ rw[<-k,p.weight _ _ hs,a.first s v]
 include a in
 theorem head_mem (p:Forest g B) (s:g.Sect B) (v:s.P.eval 0=0) (nz:0< n):
   [0]∈p.deck.keys:=by
@@ -1909,14 +1909,14 @@ theorem single (P:L[X]):keyMatches [0] P↔P.eval 0=0:=by
  simp[keyMatches,coeff_zero_eq_eval_zero]
 include a in
 theorem head_count (p:Forest g B) (s:g.Sect B) (v:s.P.eval 0=0) (nz:0< n):
-  p.deck.count s.P+n≤ s.r+1:=by
- have add:10000*p.deck.count s.P+10000*n≤ p.deck.reward s.P+10000:=by
+  p.deck.count s.P+n<= s.r+1:=by
+ have add:10000*p.deck.count s.P+10000*n<= p.deck.reward s.P+10000:=by
   rw[Deck.count,Deck.reward,Finset.mul_sum]
   have h:=a.head_mem p s v nz
-  rw[←Finset.add_sum_erase _ _ h,←Finset.add_sum_erase _ (fun k=>
+  rw[<-Finset.add_sum_erase _ _ h,<-Finset.add_sum_erase _ (fun k=>
    if keyMatches k s.P then p.deck.wt k else 0) h,ite_eq_left ((single _).mpr v),
    ite_eq_left ((single _).mpr v),a.key_head p h]
-  have low:(∑k∈p.deck.keys.erase [0],10000*(if keyMatches k s.P then 1 else 0)) ≤
+  have low:(∑k∈p.deck.keys.erase [0],10000*(if keyMatches k s.P then 1 else 0)) <=
     ∑k∈p.deck.keys.erase [0],if keyMatches k s.P then p.deck.wt k else 0:=by
    apply Finset.sum_le_sum
    intro k hk
@@ -1933,7 +1933,6 @@ end Curve
 end ProximityPrize.SubmissionBinaryLower.ucD.Jet49
 end
 end UnitFourthJetMark49
-
 section UnitFourthJetMint49
 section
 set_option maxHeartbeats 2000000
@@ -1950,27 +1949,27 @@ def uiW (R A B:ℕ):ℕ:=(2*R+20-(20*B+10*A))/3
 def upW (x:L) (R:ℕ) (a b:L[X]):ℕ :=
  if b=0 then 0 else uiW R (a.rootMultiplicity x) (b.rootMultiplicity x)
 def cash51 (x:L) (a b:L[X]) (R due:ℕ):ℕ :=
- (R-due)+(if due≤R then upW x R a b else 0)
-theorem uBYA {x:L} {a b:L[X]} {R due cost:ℕ} (h:cost≤due) :
-  cash51 x a b R due ≤ cash51 x a b R cost:=by
+ (R-due)+(if due<=R then upW x R a b else 0)
+theorem uBYA {x:L} {a b:L[X]} {R due cost:ℕ} (h:cost<=due) :
+  cash51 x a b R due <= cash51 x a b R cost:=by
  unfold cash51
  split_ifs<;>omega
 theorem uBX8 {x:L} {a b:L[X]} {R due:ℕ} :
-  R-due ≤ cash51 x a b R due:=Nat.le_add_right _ _
+  R-due <= cash51 x a b R due:=Nat.le_add_right _ _
 theorem uAD1 {x:L} {a b:L[X]} {R due:ℕ} :
-  cash51 x a b R due≤2*(R-due)+due+7∧(R<due → cash51 x a b R due=0):=by
+  cash51 x a b R due<=2*(R-due)+due+7/\(R<due -> cash51 x a b R due=0):=by
  unfold cash51 upW uiW
  split_ifs<;>omega
 def uqw (x:L) (a b:L[X]) (R due toll:ℕ):ℕ :=
  min (cash51 x a b R due) ((R-due)+4*(R-due+34-toll))
 theorem uAzh {x:L} {a b:L[X]} {R due toll:ℕ} :
-  R-due≤uqw x a b R due toll:=le_min uBX8 (Nat.le_add_right _ _)
-theorem uAzi {x:L} {a b:L[X]} {R due toll cost:ℕ} (h:cost≤due) :
-  uqw x a b R due toll ≤ cash51 x a b R cost :=
+  R-due<=uqw x a b R due toll:=le_min uBX8 (Nat.le_add_right _ _)
+theorem uAzi {x:L} {a b:L[X]} {R due toll cost:ℕ} (h:cost<=due) :
+  uqw x a b R due toll <= cash51 x a b R cost :=
  (min_le_left _ _).trans (uBYA h)
 theorem uCNJ {x:L} {a b:L[X]} {R due toll debit fee:ℕ}
-  (d:debit≤toll) (f:fee+34≤due+debit) (e:fee≤R) :
-  uqw x a b R due toll-debit+5*fee≤5*R:=by
+  (d:debit<=toll) (f:fee+34<=due+debit) (e:fee<=R) :
+  uqw x a b R due toll-debit+5*fee<=5*R:=by
  by_cases h:R<due
  ·rw[uqw,(uAD1).2 h]
   omega
@@ -1984,20 +1983,20 @@ local notation (priority := high) "X" => Polynomial.X
 variable {L:Type} [Field L] [CharP L 2]
 set_option linter.unusedSectionVars false
 section
-theorem uBFs {R A B U:ℕ} (h:5*U≤4*R+25) (u:3*U≤2*R+4*B+2*A+11):
-  5*U+uiW R A B≤4*R+25:=by unfold uiW;omega
+theorem uBFs {R A B U:ℕ} (h:5*U<=4*R+25) (u:3*U<=2*R+4*B+2*A+11):
+  5*U+uiW R A B<=4*R+25:=by unfold uiW;omega
 namespace Curve.Forest
 variable {g:Curve L} {m:Measure L} {B n:ℕ} (p:Forest g B) (f:Factors g m)
 theorem fee51 (s:g.Sect B) (i:Fin 4):
-  3*s.fee B (m.dist s.P (f.θ i))≤2*f.F i+((Sect.b g B:ℝ)+2):=by
+  3*s.fee B (m.dist s.P (f.θ i))<=2*f.F i+((Sect.b g B:ℝ)+2):=by
  rcases (m.dist_nn s.P (f.θ i)).eq_or_lt with z|pos
- ·rw[←z,s.fee_zero];linarith [f.F_nn i,Nat.cast_nonneg (α:=ℝ) (Sect.b g B)]
+ ·rw[<-z,s.fee_zero];linarith [f.F_nn i,Nat.cast_nonneg (α:=ℝ) (Sect.b g B)]
  linarith [s.fee_b pos.le,f.gain s i pos]
-theorem cap51:f.V≤(g.a.rootMultiplicity 0:ℝ):=by
+theorem cap51:f.V<=(g.a.rootMultiplicity 0:ℝ):=by
  apply f.cap.trans
  split_ifs<;>first |exact le_rfl|positivity
 theorem uBE6 (i:Fin 4):
-  3*(∑j∈Finset.range B,p.root m (f.θ i) j)≤2*f.F i+((Sect.b g B:ℝ)+2):=by
+  3*(∑j∈Finset.range B,p.root m (f.θ i) j)<=2*f.F i+((Sect.b g B:ℝ)+2):=by
  let A:=(Finset.range B).biUnion p.S
  by_cases z:A.Nonempty
  ·obtain ⟨t,_,best⟩:=Finset.exists_max_image A (fun s=>m.dist s.P (f.θ i)) z
@@ -2012,16 +2011,16 @@ theorem uBE6 (i:Fin 4):
  rw[Finset.sum_eq_zero (fun j hj=>by simp[root,empty j hj])]
  linarith [f.F_nn i,Nat.cast_nonneg (α:=ℝ) (Sect.b g B)]
 theorem uDjP:
-  3*(∑j∈Finset.range B,∑i,p.root m (f.θ i) j)≤2*(∑i,f.F i)+4*(Sect.b g B:ℝ)+8:=by
+  3*(∑j∈Finset.range B,∑i,p.root m (f.θ i) j)<=2*(∑i,f.F i)+4*(Sect.b g B:ℝ)+8:=by
  rw[Finset.sum_comm,Finset.mul_sum (a:=2)]
  have z:=Finset.sum_le_sum (s:=Finset.univ) (fun i _=>p.uBE6 f i)
- rw[Finset.sum_add_distrib,←Finset.mul_sum,Finset.sum_const] at z
+ rw[Finset.sum_add_distrib,<-Finset.mul_sum,Finset.sum_const] at z
  norm_num at z
  linarith
 theorem uDjM:
-  3*(∑j∈Finset.range B,p.price f j)≤2*((resultant g.f g.h 5 4).rootMultiplicity 0:ℝ)+4*(Sect.b g B:ℝ)+2*(g.a.rootMultiplicity 0:ℝ)+11:=by
+  3*(∑j∈Finset.range B,p.price f j)<=2*((resultant g.f g.h 5 4).rootMultiplicity 0:ℝ)+4*(Sect.b g B:ℝ)+2*(g.a.rootMultiplicity 0:ℝ)+11:=by
  have t:=f.plusV p.hp (p.S 0) (p.row 0).inj
- have h:(∑j∈Finset.range B,if j=0 then (∑s∈p.S 0,(s.m 0:ℝ)*f.V) else 0)≤4*f.V+1:=by
+ have h:(∑j∈Finset.range B,if j=0 then (∑s∈p.S 0,(s.m 0:ℝ)*f.V) else 0)<=4*f.V+1:=by
   rw[Finset.sum_ite_eq']
   split_ifs
   ·exact t
@@ -2032,56 +2031,56 @@ theorem uDjM:
  linarith [cap51 f]
 include f in
 theorem uBV8 [Infinite L]:
-  5*(∑j∈Finset.range B,∑s∈p.S j,(s.m j)^2)+upW 0 ((resultant g.f g.h 5 4).rootMultiplicity 0) g.a g.b≤4*(resultant g.f g.h 5 4).rootMultiplicity 0+25:=by
+  5*(∑j∈Finset.range B,∑s∈p.S j,(s.m j)^2)+upW 0 ((resultant g.f g.h 5 4).rootMultiplicity 0) g.a g.b<=4*(resultant g.f g.h 5 4).rootMultiplicity 0+25:=by
  have old:=p.budget f
  unfold upW
  split_ifs with bn
  ·simpa using old
  apply uBFs old
  have hb:Sect.b g B=g.b.rootMultiplicity 0:=by simp[Sect.b,ordB,bn]
- rw[←hb]
- have h:=(mul_le_mul_of_nonneg_left (p.total_le f) (show (0:ℝ)≤3 by norm_num)).trans (p.uDjM f)
+ rw[<-hb]
+ have h:=(mul_le_mul_of_nonneg_left (p.total_le f) (show (0:ℝ)<=3 by norm_num)).trans (p.uDjM f)
  unfold E at h
  exact_mod_cast h
-theorem uBUF (e:p.Empty) (pf:OrdinaryOrder g.f n) (hn:n≤Sect.b g B+2) (i:Fin 4):
-  3*((∑j∈Finset.range B,p.root m (f.θ i) j)+n*m.depth (f.θ i))≤2*f.F i+((Sect.b g B:ℝ)+2):=by
+theorem uBUF (e:p.Empty) (pf:OrdinaryOrder g.f n) (hn:n<=Sect.b g B+2) (i:Fin 4):
+  3*((∑j∈Finset.range B,p.root m (f.θ i) j)+n*m.depth (f.θ i))<=2*f.F i+((Sect.b g B:ℝ)+2):=by
  rcases (m.depth_lo (f.θ i)).eq_or_lt with z|h
- ·rw[←z,mul_zero,add_zero];exact p.uBE6 f i
+ ·rw[<-z,mul_zero,add_zero];exact p.uBE6 f i
  have zero (j:ℕ):p.root m (f.θ i) j=0:=by
   apply Finset.sum_eq_zero
   intro s _
   rw[frac_eq ((m.depth_null _ h _ (e s)).trans (by positivity)),mul_zero]
  simp only[zero,Finset.sum_const_zero,zero_add]
- have h0:(n:ℝ)*m.depth (f.θ i)≤(Sect.b g B:ℝ)+2:=by
+ have h0:(n:ℝ)*m.depth (f.θ i)<=(Sect.b g B:ℝ)+2:=by
   exact (mul_le_of_le_one_right (by positivity) (m.depth_hi _)).trans (by exact_mod_cast hn)
  have c:=(m.uAS4 _ _ pf h).bound (f.fn i)
  unfold Factors.F
  linarith [min_le_left (0:ℝ) (m.val (f.θ i))]
-theorem uBUH (e:p.Empty) (pf:OrdinaryOrder g.f n) (hn:n≤Sect.b g B+2):
-  3*((∑j∈Finset.range B,∑i,p.root m (f.θ i) j)+n*∑i,m.depth (f.θ i))≤2*(∑i,f.F i)+4*(Sect.b g B:ℝ)+8:=by
- rw[Finset.sum_comm,Finset.mul_sum (a:=2),Finset.mul_sum (a:=(n:ℝ)),←Finset.sum_add_distrib]
+theorem uBUH (e:p.Empty) (pf:OrdinaryOrder g.f n) (hn:n<=Sect.b g B+2):
+  3*((∑j∈Finset.range B,∑i,p.root m (f.θ i) j)+n*∑i,m.depth (f.θ i))<=2*(∑i,f.F i)+4*(Sect.b g B:ℝ)+8:=by
+ rw[Finset.sum_comm,Finset.mul_sum (a:=2),Finset.mul_sum (a:=(n:ℝ)),<-Finset.sum_add_distrib]
  have z:=Finset.sum_le_sum (s:=Finset.univ) (fun i _=>p.uBUF f e pf hn i)
- rw[Finset.sum_add_distrib,←Finset.mul_sum,Finset.sum_const] at z
+ rw[Finset.sum_add_distrib,<-Finset.mul_sum,Finset.sum_const] at z
  norm_num at z
  linarith [cap51 f]
 include f in
 theorem uBWC [Infinite L] (e:p.Empty) (hn:g.h≠0) (pf:OrdinaryOrder g.f n)
-  (ph:OrdinaryOrder g.h n) (t:n≤5):
-  5*((∑j∈Finset.range B,∑s∈p.S j,(s.m j)^2)+n^2)+upW 0 ((resultant g.f g.h 5 4).rootMultiplicity 0) g.a g.b≤4*(resultant g.f g.h 5 4).rootMultiplicity 0+25:=by
+  (ph:OrdinaryOrder g.h n) (t:n<=5):
+  5*((∑j∈Finset.range B,∑s∈p.S j,(s.m j)^2)+n^2)+upW 0 ((resultant g.f g.h 5 4).rootMultiplicity 0) g.a g.b<=4*(resultant g.f g.h 5 4).rootMultiplicity 0+25:=by
  have old:=p.uBWB f e hn pf ph t
  unfold upW
  split_ifs with bn
  ·simpa using old
  apply uBFs old
  have hb:Sect.b g B=g.b.rootMultiplicity 0:=by simp[Sect.b,ordB,bn]
- rw[←hb]
- have H:(3:ℝ)*((∑j∈Finset.range B,p.E j)+(n:ℝ)^2)≤2*((resultant g.f g.h 5 4).rootMultiplicity 0:ℝ)+4*(Sect.b g B:ℝ)+2*(g.a.rootMultiplicity 0:ℝ)+11:=by
+ rw[<-hb]
+ have H:(3:ℝ)*((∑j∈Finset.range B,p.E j)+(n:ℝ)^2)<=2*((resultant g.f g.h 5 4).rootMultiplicity 0:ℝ)+4*(Sect.b g B:ℝ)+2*(g.a.rootMultiplicity 0:ℝ)+11:=by
   have d:=p.aug_vert f e pf ph
-  have h:(∑j∈Finset.range B,if j=0 then (∑s∈p.S 0,(s.m 0:ℝ)*f.V) else 0)+n*f.V≤4*f.V+1:=by
+  have h:(∑j∈Finset.range B,if j=0 then (∑s∈p.S 0,(s.m 0:ℝ)*f.V) else 0)+n*f.V<=4*f.V+1:=by
    rw[Finset.sum_ite_eq']
    split_ifs
    ·exact d
-   have z:0≤∑s∈p.S 0,(s.m 0:ℝ)*f.V:=Finset.sum_nonneg (fun s _=>mul_nonneg (by positivity) f.zero)
+   have z:0<=∑s∈p.S 0,(s.m 0:ℝ)*f.V:=Finset.sum_nonneg (fun s _=>mul_nonneg (by positivity) f.zero)
    linarith
   have a:=p.total_le f
   rw[Finset.sum_congr (s₂:=Finset.range B) rfl (fun j _=>p.sum_step f j),Finset.sum_add_distrib] at a
@@ -2094,21 +2093,21 @@ theorem uBWC [Infinite L] (e:p.Empty) (hn:g.h≠0) (pf:OrdinaryOrder g.f n)
   have bnd:=(cut_ord bn).mp hc
   have u:=p.uBUH f e pf (by omega)
   unfold Factors.F at u
-  have v:=mul_le_mul_of_nonneg_left (f.h_shadow hn ph) (show (0:ℝ)≤ n by positivity)
+  have v:=mul_le_mul_of_nonneg_left (f.h_shadow hn ph) (show (0:ℝ)<= n by positivity)
   linarith [cap51 f]
  unfold E at H
  exact_mod_cast H
 end Curve.Forest
 namespace Curve
 def uct (g:Curve L) (B O:ℕ):Prop:=
- ∀s:g.Sect B,s.r≤O∨s.r+Sect.b g B≤2*O∨s.d<O
+ ∀s:g.Sect B,s.r<=O\/s.r+Sect.b g B<=2*O\/s.d<O
 def uzP (g:Curve L):ℕ:=
  if g.b=0 then g.a.rootMultiplicity 0 else min (g.a.rootMultiplicity 0) (g.b.rootMultiplicity 0)
 def Fit54 (g:Curve L) (n B bon:ℕ):Prop:=
- bon≤upW 0 ((resultant g.f g.h 5 4).rootMultiplicity 0) g.a g.b ∨
- (uct g B 0∧n≤2∧bon≤4*(resultant g.f g.h 5 4).rootMultiplicity 0) ∨
- ∃O:ℕ,n≤O+1∧uct g B O ∧
- 2*bon+20*O+15*uzP g≤3*(resultant g.f g.h 5 4).rootMultiplicity 0+20+(if g.a.rootMultiplicity 0≠1 then 10 else 0)
+ bon<=upW 0 ((resultant g.f g.h 5 4).rootMultiplicity 0) g.a g.b \/
+ (uct g B 0/\n<=2/\bon<=4*(resultant g.f g.h 5 4).rootMultiplicity 0) \/
+ ∃O:ℕ,n<=O+1/\uct g B O /\
+ 2*bon+20*O+15*uzP g<=3*(resultant g.f g.h 5 4).rootMultiplicity 0+20+(if g.a.rootMultiplicity 0≠1 then 10 else 0)
 namespace Forest
 variable {g:Curve L} {m:Measure L} {B n bon O:ℕ} (p:Forest g B) (f:Factors g m)
 variable (lit:uct g B O)
@@ -2125,18 +2124,18 @@ theorem uBAI (s:uct g B 0) :
  have v:t.m j=0:=by unfold Sect.m;omega
  rw[v];decide
 theorem fee54 (s:g.Sect B) (i:Fin 4):
-  2*s.fee B (m.dist s.P (f.θ i))≤f.F i+((O:ℝ)+1):=by
+  2*s.fee B (m.dist s.P (f.θ i))<=f.F i+((O:ℝ)+1):=by
  rcases (m.dist_nn s.P (f.θ i)).eq_or_lt with z|pos
- ·rw[←z,s.fee_zero];linarith [f.F_nn i,Nat.cast_nonneg (α:=ℝ) O]
+ ·rw[<-z,s.fee_zero];linarith [f.F_nn i,Nat.cast_nonneg (α:=ℝ) O]
  have v:=f.gain s i pos
  rcases lit s with h|h|h
  ·linarith [s.fee_r pos.le,Nat.cast_le (α:=ℝ) |>.mpr h]
- ·have k:(s.r:ℝ)+(Sect.b g B:ℝ)≤2*(O:ℝ):=by exact_mod_cast h
+ ·have k:(s.r:ℝ)+(Sect.b g B:ℝ)<=2*(O:ℝ):=by exact_mod_cast h
   linarith [s.fee_r pos.le,s.fee_b pos.le]
- ·have k:(s.d:ℝ)+1≤(O:ℝ):=by exact_mod_cast Nat.succ_le_of_lt h
+ ·have k:(s.d:ℝ)+1<=(O:ℝ):=by exact_mod_cast Nat.succ_le_of_lt h
   linarith [s.fee_d pos.le]
 theorem uBE7 (i:Fin 4):
-  2*(∑j∈Finset.range B,p.root m (f.θ i) j)≤f.F i+((O:ℝ)+1):=by
+  2*(∑j∈Finset.range B,p.root m (f.θ i) j)<=f.F i+((O:ℝ)+1):=by
  let A:=(Finset.range B).biUnion p.S
  by_cases z:A.Nonempty
  ·obtain ⟨t,_,best⟩:=Finset.exists_max_image A (fun s=>m.dist s.P (f.θ i)) z
@@ -2150,34 +2149,32 @@ theorem uBE7 (i:Fin 4):
   exact z ⟨s,Finset.mem_biUnion.mpr ⟨j,hj,hs⟩⟩
  rw[Finset.sum_eq_zero (fun j hj=>by simp[root,empty j hj])]
  linarith [f.F_nn i,Nat.cast_nonneg (α:=ℝ) O]
-theorem uBUG (e:p.Empty) (pf:OrdinaryOrder g.f n) (hn:n≤O+1) (i:Fin 4):
-  2*((∑j∈Finset.range B,p.root m (f.θ i) j)+n*m.depth (f.θ i))≤f.F i+((O:ℝ)+1):=by
+theorem uBUG (e:p.Empty) (pf:OrdinaryOrder g.f n) (hn:n<=O+1) (i:Fin 4):
+  2*((∑j∈Finset.range B,p.root m (f.θ i) j)+n*m.depth (f.θ i))<=f.F i+((O:ℝ)+1):=by
  rcases (m.depth_lo (f.θ i)).eq_or_lt with z|h
- ·rw[←z,mul_zero,add_zero];exact p.uBE7 f lit i
+ ·rw[<-z,mul_zero,add_zero];exact p.uBE7 f lit i
  have zero (j:ℕ):p.root m (f.θ i) j=0:=by
   apply Finset.sum_eq_zero
   intro s _
   rw[frac_eq ((m.depth_null _ h _ (e s)).trans (by positivity)),mul_zero]
  simp only[zero,Finset.sum_const_zero,zero_add]
- have h0:(n:ℝ)*m.depth (f.θ i)≤(O:ℝ)+1:=by
+ have h0:(n:ℝ)*m.depth (f.θ i)<=(O:ℝ)+1:=by
   exact (mul_le_of_le_one_right (by positivity) (m.depth_hi _)).trans (by exact_mod_cast hn)
  have c:=(m.uAS4 _ _ pf h).bound (f.fn i)
  unfold Factors.F
  linarith [min_le_left (0:ℝ) (m.val (f.θ i))]
-theorem uBUI (e:p.Empty) (pf:OrdinaryOrder g.f n) (hn:n≤O+1):
-  2*((∑j∈Finset.range B,∑i,p.root m (f.θ i) j)+n*∑i,m.depth (f.θ i))≤(∑i,f.F i)+4*(O:ℝ)+4:=by
- rw[Finset.sum_comm,Finset.mul_sum (a:=(n:ℝ)),←Finset.sum_add_distrib]
+theorem uBUI (e:p.Empty) (pf:OrdinaryOrder g.f n) (hn:n<=O+1):
+  2*((∑j∈Finset.range B,∑i,p.root m (f.θ i) j)+n*∑i,m.depth (f.θ i))<=(∑i,f.F i)+4*(O:ℝ)+4:=by
+ rw[Finset.sum_comm,Finset.mul_sum (a:=(n:ℝ)),<-Finset.sum_add_distrib]
  have z:=Finset.sum_le_sum (s:=Finset.univ) (fun i _=>p.uBUG f lit e pf hn i)
- rw[Finset.sum_add_distrib,←Finset.mul_sum,Finset.sum_const] at z
+ rw[Finset.sum_add_distrib,<-Finset.mul_sum,Finset.sum_const] at z
  norm_num at z
  linarith [cap51 f]
-/- A leading coefficient vanishing twice leaves at most four
-   initial directions. Only a simple root can use the extra unit. -/
 def uvt (g:Curve L):ℕ:=if g.a.rootMultiplicity 0≠1 then 0 else 1
 include f
 omit lit in
 theorem uAea :
-  (∑t∈p.S 0,(t.m 0:ℝ)*f.V)≤4*f.V+(uvt g:ℝ):=by
+  (∑t∈p.S 0,(t.m 0:ℝ)*f.V)<=4*f.V+(uvt g:ℝ):=by
  unfold uvt
  split_ifs with hnz
  ·by_cases az:g.a.rootMultiplicity 0=0
@@ -2186,15 +2183,15 @@ theorem uAea :
    have vz:=le_antisymm k f.zero
    simp[vz]
   have high:1<g.a.rootMultiplicity 0:=by omega
-  have h:(∑t∈p.S 0,(t.m 0:ℝ))≤(g.firstCap:ℝ):=by
+  have h:(∑t∈p.S 0,(t.m 0:ℝ))<=(g.firstCap:ℝ):=by
    exact_mod_cast Curve.Sect.head_sum p.hp (p.S 0) (p.row 0).inj
-  rw[←Finset.sum_mul]
+  rw[<-Finset.sum_mul]
   apply (mul_le_mul_of_nonneg_right h f.zero).trans
   simp [Curve.firstCap,high]
  simpa using f.plusV p.hp (p.S 0) (p.row 0).inj
 omit lit in
 theorem aug64 (e:p.Empty) (pf:OrdinaryOrder g.f n) (ph:OrdinaryOrder g.h n):
-  (∑s∈p.S 0,(s.m 0:ℝ)*f.V)+(n:ℝ)*f.V≤4*f.V+(uvt g:ℝ):=by
+  (∑s∈p.S 0,(s.m 0:ℝ)*f.V)+(n:ℝ)*f.V<=4*f.V+(uvt g:ℝ):=by
  unfold uvt
  split_ifs with hnz
  ·by_cases az:g.a.rootMultiplicity 0=0
@@ -2203,13 +2200,13 @@ theorem aug64 (e:p.Empty) (pf:OrdinaryOrder g.f n) (ph:OrdinaryOrder g.h n):
    have vz:=le_antisymm k f.zero
    simp[vz]
   have high:1<g.a.rootMultiplicity 0:=by omega
-  have h:(∑s∈p.S 0,(s.m 0:ℝ))+(n:ℝ)≤(g.firstCap:ℝ):=by exact_mod_cast p.head_aug e pf ph
-  rw[←Finset.sum_mul,←add_mul]
+  have h:(∑s∈p.S 0,(s.m 0:ℝ))+(n:ℝ)<=(g.firstCap:ℝ):=by exact_mod_cast p.head_aug e pf ph
+  rw[<-Finset.sum_mul,<-add_mul]
   apply (mul_le_mul_of_nonneg_right h f.zero).trans
   simp [Curve.firstCap,high]
  simpa using p.aug_vert f e pf ph
 omit lit in
-theorem capB72 : f.V≤(uzP g:ℝ):=by
+theorem capB72 : f.V<=(uzP g:ℝ):=by
  have va:=cap51 f
  unfold uzP
  split_ifs with hb
@@ -2240,21 +2237,21 @@ theorem capB72 : f.V≤(uzP g:ℝ):=by
  exact (Nat.not_succ_le_self _) ((cut_ord hb).mp bp)
 omit lit in
 theorem uAp9 [Infinite L] (fit:Fit54 g n B bon) :
-  5*(∑j∈Finset.range B,∑s∈p.S j,(s.m j)^2)+bon≤4*(resultant g.f g.h 5 4).rootMultiplicity 0+25:=by
+  5*(∑j∈Finset.range B,∑s∈p.S j,(s.m j)^2)+bon<=4*(resultant g.f g.h 5 4).rootMultiplicity 0+25:=by
  rcases fit with old|⟨a,b,c⟩|⟨O,no,lit,cost⟩
  ·have:=p.uBV8 f; omega
  ·rw[p.uBAI a];omega
- have total:2*(∑j∈Finset.range B,∑i,p.root m (f.θ i) j)≤(∑i,f.F i)+4*(O:ℝ)+4:=by
+ have total:2*(∑j∈Finset.range B,∑i,p.root m (f.θ i) j)<=(∑i,f.F i)+4*(O:ℝ)+4:=by
   rw[Finset.sum_comm]
   have z:=Finset.sum_le_sum (s:=Finset.univ) (fun i _=>p.uBE7 f lit i)
-  rw[Finset.sum_add_distrib,←Finset.mul_sum,Finset.sum_const] at z
+  rw[Finset.sum_add_distrib,<-Finset.mul_sum,Finset.sum_const] at z
   norm_num at z
   linarith
- have H:(2:ℝ)*(∑j∈Finset.range B,p.E j)≤((resultant g.f g.h 5 4).rootMultiplicity 0:ℝ)+4*(O:ℝ)+3*(uzP g:ℝ)+4+2*(uvt g:ℝ):=by
+ have H:(2:ℝ)*(∑j∈Finset.range B,p.E j)<=((resultant g.f g.h 5 4).rootMultiplicity 0:ℝ)+4*(O:ℝ)+3*(uzP g:ℝ)+4+2*(uvt g:ℝ):=by
   have z:=p.total_le f
   rw[Finset.sum_congr (s₂:=Finset.range B) rfl (fun j _=>p.sum_step f j),Finset.sum_add_distrib] at z
   rw[f.many]
-  have h:(∑j∈Finset.range B,if j=0 then (∑s∈p.S 0,(s.m 0:ℝ)*f.V) else 0)≤4*f.V+(uvt g:ℝ):=by
+  have h:(∑j∈Finset.range B,if j=0 then (∑s∈p.S 0,(s.m 0:ℝ)*f.V) else 0)<=4*f.V+(uvt g:ℝ):=by
    rw[Finset.sum_ite_eq']
    split_ifs
    ·exact p.uAea f
@@ -2262,60 +2259,60 @@ theorem uAp9 [Infinite L] (fit:Fit54 g n B bon) :
   unfold Factors.F at total
   linarith [capB72 f]
  unfold E at H
- have bound:2*(∑j∈Finset.range B,∑s∈p.S j,(s.m j)^2)≤(resultant g.f g.h 5 4).rootMultiplicity 0+4*O+3*uzP g+4+2*uvt g:=by exact_mod_cast H
+ have bound:2*(∑j∈Finset.range B,∑s∈p.S j,(s.m j)^2)<=(resultant g.f g.h 5 4).rootMultiplicity 0+4*O+3*uzP g+4+2*uvt g:=by exact_mod_cast H
  unfold uvt at bound
  split_ifs at bound cost<;>omega
 omit lit in
 theorem uBWD [Infinite L] (e:p.Empty) (hn:g.h≠0) (pf:OrdinaryOrder g.f n)
-  (ph:OrdinaryOrder g.h n) (t:n≤5) (fit:Fit54 g n B bon):
-  5*((∑j∈Finset.range B,∑s∈p.S j,(s.m j)^2)+n^2)+bon≤4*(resultant g.f g.h 5 4).rootMultiplicity 0+25:=by
+  (ph:OrdinaryOrder g.h n) (t:n<=5) (fit:Fit54 g n B bon):
+  5*((∑j∈Finset.range B,∑s∈p.S j,(s.m j)^2)+n^2)+bon<=4*(resultant g.f g.h 5 4).rootMultiplicity 0+25:=by
  rcases fit with old|⟨a,b,c⟩|⟨O,no,lit,cost⟩
  ·have:=p.uBWC f e hn pf ph t; omega
  ·rw[p.uBAI a];have :=Nat.pow_le_pow_left b 2;omega
- have H:(2:ℝ)*((∑j∈Finset.range B,p.E j)+(n:ℝ)^2)≤((resultant g.f g.h 5 4).rootMultiplicity 0:ℝ)+4*(O:ℝ)+3*(uzP g:ℝ)+4+2*(uvt g:ℝ):=by
+ have H:(2:ℝ)*((∑j∈Finset.range B,p.E j)+(n:ℝ)^2)<=((resultant g.f g.h 5 4).rootMultiplicity 0:ℝ)+4*(O:ℝ)+3*(uzP g:ℝ)+4+2*(uvt g:ℝ):=by
   have d:=p.aug64 f e pf ph
-  have h:(∑j∈Finset.range B,if j=0 then (∑s∈p.S 0,(s.m 0:ℝ)*f.V) else 0)+n*f.V≤4*f.V+(uvt g:ℝ):=by
+  have h:(∑j∈Finset.range B,if j=0 then (∑s∈p.S 0,(s.m 0:ℝ)*f.V) else 0)+n*f.V<=4*f.V+(uvt g:ℝ):=by
    rw[Finset.sum_ite_eq']
    split_ifs
    ·exact d
-   have z:0≤∑s∈p.S 0,(s.m 0:ℝ)*f.V:=Finset.sum_nonneg (fun s _=>mul_nonneg (by positivity) f.zero)
+   have z:0<=∑s∈p.S 0,(s.m 0:ℝ)*f.V:=Finset.sum_nonneg (fun s _=>mul_nonneg (by positivity) f.zero)
    linarith
   have a:=p.total_le f
   rw[Finset.sum_congr (s₂:=Finset.range B) rfl (fun j _=>p.sum_step f j),Finset.sum_add_distrib] at a
   rw[f.many]
   have u:=p.uBUI f lit e pf no
   unfold Factors.F at u
-  have v:=mul_le_mul_of_nonneg_left (f.h_shadow hn ph) (show (0:ℝ)≤ n by positivity)
+  have v:=mul_le_mul_of_nonneg_left (f.h_shadow hn ph) (show (0:ℝ)<= n by positivity)
   linarith [capB72 f]
  unfold E at H
- have bound:2*((∑j∈Finset.range B,∑s∈p.S j,(s.m j)^2)+n^2)≤(resultant g.f g.h 5 4).rootMultiplicity 0+4*O+3*uzP g+4+2*uvt g:=by exact_mod_cast H
+ have bound:2*((∑j∈Finset.range B,∑s∈p.S j,(s.m j)^2)+n^2)<=(resultant g.f g.h 5 4).rootMultiplicity 0+4*O+3*uzP g+4+2*uvt g:=by exact_mod_cast H
  unfold uvt at bound
  split_ifs at bound cost<;>omega
 end Forest
 end Curve
 theorem raw51 [Infinite L] (g:Curve L) (hp:g.Prim) (B:ℕ)
   (an:g.a≠0) (rn:resultant g.f g.h 5 4≠0) {bon:ℕ} (fit:Curve.Fit54 g 0 B bon):
-  ∃d:Deck L,5*d.cost+10000^2*bon≤10000^2*(4*(resultant g.f g.h 5 4).rootMultiplicity 0+25) ∧
-   ∀s:g.Sect B,d.reward s.P=10000*s.r∧d.count s.P≤ s.r:=by
+  ∃d:Deck L,5*d.cost+10000^2*bon<=10000^2*(4*(resultant g.f g.h 5 4).rootMultiplicity 0+25) /\
+   ∀s:g.Sect B,d.reward s.P=10000*s.r/\d.count s.P<= s.r:=by
  obtain ⟨m,mz⟩:=uqR L
  obtain ⟨f⟩:=uAE7 g m mz an rn
  let p:=g.plant B hp
  refine ⟨p.deck,?_,fun s=>⟨p.reward s,p.count s⟩⟩
- rw[p.cost,mul_left_comm,←Nat.mul_add]
+ rw[p.cost,mul_left_comm,<-Nat.mul_add]
  exact Nat.mul_le_mul_left _ (p.uAp9 f fit)
 end
 section
 def uoT (x:L) (R:ℕ) (a b v:L[X]):ℕ :=
- if 25≤R∧v≠0∧v.rootMultiplicity x+2≤b.rootMultiplicity x then
+ if 25<=R/\v≠0/\v.rootMultiplicity x+2<=b.rootMultiplicity x then
   (5*R-(20*v.rootMultiplicity x+15*a.rootMultiplicity x+50))/2 else 0
-theorem uBjB (x:L) (R:ℕ) (a b v:L[X]):uoT x R a b v≤5*R:=by
+theorem uBjB (x:L) (R:ℕ) (a b v:L[X]):uoT x R a b v<=5*R:=by
  unfold uoT
  split<;>omega
 namespace Curve.Forest
 variable {g:Curve L} {m:Measure L} {B n:ℕ} (p:Forest g B) (f:Factors g m)
-variable (vn:g.v≠0) (high:g.v.rootMultiplicity 0+2≤g.b.rootMultiplicity 0)
+variable (vn:g.v≠0) (high:g.v.rootMultiplicity 0+2<=g.b.rootMultiplicity 0)
 include vn high
-theorem uC89 (s:g.Sect B):s.d≤g.v.rootMultiplicity 0:=by
+theorem uC89 (s:g.Sect B):s.d<=g.v.rootMultiplicity 0:=by
  let j:=g.v.rootMultiplicity 0
  have good:¬X^(j+1)∣g.v:=by
   simpa only [map_zero,sub_zero] using (rootMultiplicity_le_iff vn 0 j).mp le_rfl
@@ -2337,13 +2334,13 @@ theorem uC89 (s:g.Sect B):s.d≤g.v.rootMultiplicity 0:=by
  apply (rootMultiplicity_le_iff dn 0 j).mpr
  simpa only [map_zero,sub_zero] using nd
 theorem feeD53 (s:g.Sect B) (i:Fin 4):
-  2*s.fee B (m.dist s.P (f.θ i))≤f.F i+((g.v.rootMultiplicity 0:ℝ)+2):=by
+  2*s.fee B (m.dist s.P (f.θ i))<=f.F i+((g.v.rootMultiplicity 0:ℝ)+2):=by
  rcases (m.dist_nn s.P (f.θ i)).eq_or_lt with z|pos
- ·rw[←z,s.fee_zero];linarith [f.F_nn i,Nat.cast_nonneg (α:=ℝ) (g.v.rootMultiplicity 0)]
- have h:(s.d:ℝ)≤g.v.rootMultiplicity 0:=by exact_mod_cast uC89 vn high s
+ ·rw[<-z,s.fee_zero];linarith [f.F_nn i,Nat.cast_nonneg (α:=ℝ) (g.v.rootMultiplicity 0)]
+ have h:(s.d:ℝ)<=g.v.rootMultiplicity 0:=by exact_mod_cast uC89 vn high s
  linarith [s.fee_d pos.le,f.gain s i pos]
 theorem uDH7 (i:Fin 4):
-  2*(∑j∈Finset.range B,p.root m (f.θ i) j)≤f.F i+((g.v.rootMultiplicity 0:ℝ)+2):=by
+  2*(∑j∈Finset.range B,p.root m (f.θ i) j)<=f.F i+((g.v.rootMultiplicity 0:ℝ)+2):=by
  let A:=(Finset.range B).biUnion p.S
  by_cases z:A.Nonempty
  ·obtain ⟨t,_,best⟩:=Finset.exists_max_image A (fun s=>m.dist s.P (f.θ i)) z
@@ -2358,17 +2355,17 @@ theorem uDH7 (i:Fin 4):
  rw[Finset.sum_eq_zero (fun j hj=>by simp[root,empty j hj])]
  linarith [f.F_nn i,Nat.cast_nonneg (α:=ℝ) (g.v.rootMultiplicity 0)]
 theorem uDjK:
-  2*(∑j∈Finset.range B,∑i,p.root m (f.θ i) j)≤(∑i,f.F i)+4*(g.v.rootMultiplicity 0:ℝ)+8:=by
+  2*(∑j∈Finset.range B,∑i,p.root m (f.θ i) j)<=(∑i,f.F i)+4*(g.v.rootMultiplicity 0:ℝ)+8:=by
  rw[Finset.sum_comm]
  have z:=Finset.sum_le_sum (s:=Finset.univ) (fun i _=>p.uDH7 f vn high i)
- rw[Finset.sum_add_distrib,←Finset.mul_sum,Finset.sum_const] at z
+ rw[Finset.sum_add_distrib,<-Finset.mul_sum,Finset.sum_const] at z
  norm_num at z
  linarith
 theorem uDjN:
-  2*(∑j∈Finset.range B,p.price f j)≤((resultant g.f g.h 5 4).rootMultiplicity 0:ℝ)
+  2*(∑j∈Finset.range B,p.price f j)<=((resultant g.f g.h 5 4).rootMultiplicity 0:ℝ)
    +4*(g.v.rootMultiplicity 0:ℝ)+3*(g.a.rootMultiplicity 0:ℝ)+10:=by
  have t:=f.plusV p.hp (p.S 0) (p.row 0).inj
- have h:(∑j∈Finset.range B,if j=0 then (∑s∈p.S 0,(s.m 0:ℝ)*f.V) else 0)≤4*f.V+1:=by
+ have h:(∑j∈Finset.range B,if j=0 then (∑s∈p.S 0,(s.m 0:ℝ)*f.V) else 0)<=4*f.V+1:=by
   rw[Finset.sum_ite_eq']
   split_ifs
   ·exact t
@@ -2379,16 +2376,16 @@ theorem uDjN:
  linarith [cap51 f]
 omit vn high in
 include f in
-theorem uBWA [Infinite L] (big:25≤(resultant g.f g.h 5 4).rootMultiplicity 0):
-  5*(∑j∈Finset.range B,∑s∈p.S j,(s.m j)^2)+uoT 0 ((resultant g.f g.h 5 4).rootMultiplicity 0) g.a g.b g.v≤
+theorem uBWA [Infinite L] (big:25<=(resultant g.f g.h 5 4).rootMultiplicity 0):
+  5*(∑j∈Finset.range B,∑s∈p.S j,(s.m j)^2)+uoT 0 ((resultant g.f g.h 5 4).rootMultiplicity 0) g.a g.b g.v<=
    5*(resultant g.f g.h 5 4).rootMultiplicity 0:=by
  unfold uoT
  split
  ·next valid =>
-  have ht:=(mul_le_mul_of_nonneg_left (p.total_le f) (show (0:ℝ)≤2 by norm_num)).trans
+  have ht:=(mul_le_mul_of_nonneg_left (p.total_le f) (show (0:ℝ)<=2 by norm_num)).trans
    (p.uDjN f valid.2.1 valid.2.2)
   unfold E at ht
-  have h:2*(∑j∈Finset.range B,∑s∈p.S j,(s.m j)^2)≤(resultant g.f g.h 5 4).rootMultiplicity 0+
+  have h:2*(∑j∈Finset.range B,∑s∈p.S j,(s.m j)^2)<=(resultant g.f g.h 5 4).rootMultiplicity 0+
     4*g.v.rootMultiplicity 0+3*g.a.rootMultiplicity 0+10:=by exact_mod_cast ht
   have:=p.budget f
   omega
@@ -2396,10 +2393,10 @@ theorem uBWA [Infinite L] (big:25≤(resultant g.f g.h 5 4).rootMultiplicity 0):
  omega
 end Curve.Forest
 theorem rawD53 [Infinite L] (g:Curve L) (hp:g.Prim) (B:ℕ)
-  (an:g.a≠0) (rn:resultant g.f g.h 5 4≠0) (big:25≤(resultant g.f g.h 5 4).rootMultiplicity 0):
-  ∃d:Deck L,d.cost+20000000*uoT 0 ((resultant g.f g.h 5 4).rootMultiplicity 0) g.a g.b g.v≤
-    10000^2*(resultant g.f g.h 5 4).rootMultiplicity 0 ∧
-   ∀s:g.Sect B,d.reward s.P=10000*s.r∧d.count s.P≤ s.r:=by
+  (an:g.a≠0) (rn:resultant g.f g.h 5 4≠0) (big:25<=(resultant g.f g.h 5 4).rootMultiplicity 0):
+  ∃d:Deck L,d.cost+20000000*uoT 0 ((resultant g.f g.h 5 4).rootMultiplicity 0) g.a g.b g.v<=
+    10000^2*(resultant g.f g.h 5 4).rootMultiplicity 0 /\
+   ∀s:g.Sect B,d.reward s.P=10000*s.r/\d.count s.P<= s.r:=by
  obtain ⟨m,mz⟩:=uqR L
  obtain ⟨f⟩:=uAE7 g m mz an rn
  let p:=g.plant B hp
@@ -2412,16 +2409,16 @@ namespace Curve
 section
 variable {g:Curve L} {n B:ℕ} (a:Core g n) (p:Forest g B)
 def mark (p:Forest g B) (n w:ℕ):ℕ:=if [0]∈p.deck.keys then w else 10000*n+w
-def singleton (L:Type) [Field L] (v:ℕ) (h:10000≤ v∧5∣v):Deck L:=
+def singleton (L:Type) [Field L] (v:ℕ) (h:10000<= v/\5∣v):Deck L:=
  ⟨{[0]},fun _=>v,by simp,fun _ _=>h⟩
-private theorem mark_ok (p:Forest g B) (n w:ℕ) (hw:10000≤ w∧5∣w):10000≤ mark p n w∧5∣mark p n w:=by
+private theorem mark_ok (p:Forest g B) (n w:ℕ) (hw:10000<= w/\5∣w):10000<= mark p n w/\5∣mark p n w:=by
  unfold mark
  split_ifs
  ·exact hw
  ·exact ⟨by omega,dvd_add ⟨2000*n,by ring⟩ hw.2⟩
-def boost (p:Forest g B) (n w:ℕ) (hw:10000≤ w∧5∣w):Deck L:=
+def boost (p:Forest g B) (n w:ℕ) (hw:10000<= w/\5∣w):Deck L:=
  p.deck.overlay (singleton L (mark p n w) (mark_ok p n w hw))
-variable (w:ℕ) (hw:10000≤ w∧5∣w)
+variable (w:ℕ) (hw:10000<= w/\5∣w)
 theorem boost_key:[0]∈(boost p n w hw).keys:=
  Finset.mem_union.mpr (Or.inr (Finset.mem_singleton_self _))
 include a in
@@ -2430,13 +2427,13 @@ theorem boost_wt:(boost p n w hw).wt [0]=10000*n+w:=by
  ·simp[boost,Deck.overlay,singleton,mark,z,a.key_head p z]
  simp[boost,Deck.overlay,singleton,mark,z]
 theorem uBVy (z:L) (v:[0,z]∈(boost p n w hw).keys):
-  [0,z]∈p.deck.keys∧(boost p n w hw).wt [0,z]=p.deck.wt [0,z]:=by
+  [0,z]∈p.deck.keys/\(boost p n w hw).wt [0,z]=p.deck.wt [0,z]:=by
  have h:[0,z]∈p.deck.keys:=by simpa [boost,Deck.overlay,singleton] using v
  exact ⟨h,by simp[boost,Deck.overlay,singleton,h]⟩
 include a in
 theorem boost_earn (s:g.Sect B):
-  (boost p n w hw).reward s.P=10000*s.r+(if s.P.eval 0=0 then w else 0) ∧
-  (boost p n w hw).count s.P+(if s.P.eval 0=0 then n else 0)≤
+  (boost p n w hw).reward s.P=10000*s.r+(if s.P.eval 0=0 then w else 0) /\
+  (boost p n w hw).count s.P+(if s.P.eval 0=0 then n else 0)<=
    s.r+(if s.P.eval 0=0 then 1 else 0):=by
  have k:=p.count s
  constructor
@@ -2465,7 +2462,7 @@ theorem boost_earn (s:g.Sect B):
  exact k
 include a in
 theorem boost_cost [Infinite L] (hn:g.h≠0) (m:Measure L) (f:Factors g m) {bon:ℕ} (permit:Fit54 g n B bon):
-  5*(boost p n w hw).cost+10000^2*bon ≤
+  5*(boost p n w hw).cost+10000^2*bon <=
    10000^2*(4*(resultant g.f g.h 5 4).rootMultiplicity 0+25)+5*(w^2+2*(10000*n*w)):=by
  rw[boost,Deck.u7x,p.cost]
  have z:=p.uAp9 f permit
@@ -2483,8 +2480,8 @@ section
 variable {g:Curve L} {B:ℕ} (a:Core g 4)
 include a in
 theorem slope_poly:
-  ∃q:L[X],q≠0∧q.natDegree≤5 ∧
-   ∀s:g.Sect B,s.P.eval 0=0→(X-C (s.P.coeff 1))^(s.m 1+1)∣q:=by
+  ∃q:L[X],q≠0/\q.natDegree<=5 /\
+   ∀s:g.Sect B,s.P.eval 0=0->(X-C (s.P.coeff 1))^(s.m 1+1)∣q:=by
  have t:OrdinaryOrder (corrected g.f g.h) 5:=by
   intro i j ij
   rw[corrected,coeff_add,coeff_C_mul,coeff_add]
@@ -2504,13 +2501,13 @@ def twig (U:Finset L):Deck L:=⟨U.image (fun z=>[0,z]),fun _=>10000,by
   obtain ⟨z,_,rfl⟩:=Finset.mem_image.mp hk
   simp,fun _ _=>⟨by decide,by decide⟩⟩
 theorem twig_eq (P:L[X]) (U:Finset L):
-  (twig U).reward P=(if P.eval 0=0∧P.coeff 1∈U then 10000 else 0) ∧
-  (twig U).count P=(if P.eval 0=0∧P.coeff 1∈U then 1 else 0):=by
- have H (z:L):keyMatches [0,z] P↔P.eval 0=0∧P.coeff 1=z:=by
+  (twig U).reward P=(if P.eval 0=0/\P.coeff 1∈U then 10000 else 0) /\
+  (twig U).count P=(if P.eval 0=0/\P.coeff 1∈U then 1 else 0):=by
+ have H (z:L):keyMatches [0,z] P↔P.eval 0=0/\P.coeff 1=z:=by
   rw[us6]
   simp only[keyMatches,List.length_singleton,Fin.forall_fin_one,Fin.val_zero,u2w,zero_add]
   simp[eq_comm]
- have F:(twig U).keys.filter (fun k=>keyMatches k P)=if P.eval 0=0∧P.coeff 1∈U then
+ have F:(twig U).keys.filter (fun k=>keyMatches k P)=if P.eval 0=0/\P.coeff 1∈U then
   {[0,P.coeff 1]} else ∅:=by
   ext k
   rw[Finset.mem_filter]
@@ -2525,12 +2522,12 @@ theorem twig_eq (P:L[X]) (U:Finset L):
     obtain rfl:=Finset.mem_singleton.mp hk
     exact ⟨Finset.mem_image_of_mem _ h.2,(H _).mpr ⟨h.1,rfl⟩⟩
    simp
- rw[Deck.reward,Deck.count,←Finset.sum_filter,F,←Finset.sum_filter,F]
+ rw[Deck.reward,Deck.count,<-Finset.sum_filter,F,<-Finset.sum_filter,F]
  split_ifs<;>simp[twig]
-theorem twig_cost (d:Deck L) (U:Finset L) (w:L→ℕ)
+theorem twig_cost (d:Deck L) (U:Finset L) (w:L->ℕ)
   (e:∀z∈U,(if [0,z]∈d.keys then d.wt [0,z] else 0)=10000*w z)
-  (b:(∑z∈U,(w z+1))≤5):
-  (d.overlay (twig U)).cost≤ d.cost+10000^2*9:=by
+  (b:(∑z∈U,(w z+1))<=5):
+  (d.overlay (twig U)).cost<= d.cost+10000^2*9:=by
  have inj:Function.Injective (fun z:L=>[0,z]):=by simp[Function.Injective]
  have first:(twig U).cost=U.card*10000^2:=by
   simp only[Deck.cost,twig]
@@ -2551,23 +2548,23 @@ theorem twig_cost (d:Deck L) (U:Finset L) (w:L→ℕ)
  omega
 variable (p:Forest g B)
 include a in
-theorem slope_add (d:Deck L) (same:∀z:L,[0,z]∈d.keys→
-  [0,z]∈p.deck.keys∧d.wt [0,z]=p.deck.wt [0,z]):
-  ∃U:Finset L,(∀s:g.Sect B,s.P.eval 0=0→ s.P.coeff 1∈U) ∧
-   (d.overlay (twig U)).cost≤ d.cost+10000^2*9:=by
+theorem slope_add (d:Deck L) (same:∀z:L,[0,z]∈d.keys->
+  [0,z]∈p.deck.keys/\d.wt [0,z]=p.deck.wt [0,z]):
+  ∃U:Finset L,(∀s:g.Sect B,s.P.eval 0=0-> s.P.coeff 1∈U) /\
+   (d.overlay (twig U)).cost<= d.cost+10000^2*9:=by
  obtain ⟨q,qn,hq,h⟩:=slope_poly (B:=B) a
  let U:=q.roots.toFinset
- let w:L→ℕ:=fun z=>if [0,z]∈d.keys then p.units [0,z] else 0
+ let w:L->ℕ:=fun z=>if [0,z]∈d.keys then p.units [0,z] else 0
  have dvd (z:L) (v:z∈U):(X-C z)^(w z+1)∣q:=by
   unfold w
   split_ifs with j
   ·obtain ⟨l,s,hs,k⟩:=p.mem (same z j).1
    have u:l=1:=by simpa using congrArg List.length k
    subst l
-   rw[←k,p.units_eval _ _ hs]
-   have m:s.P.eval 0=0∧s.P.coeff 1=z:=by
+   rw[<-k,p.units_eval _ _ hs]
+   have m:s.P.eval 0=0/\s.P.coeff 1=z:=by
     simpa [Sect.key,List.ofFn_succ,coeff_zero_eq_eval_zero] using k
-   rw[←m.2]
+   rw[<-m.2]
    exact h s m.1
   rw[zero_add,pow_one,dvd_iff_isRoot]
   exact (mem_roots qn).mp (Multiset.mem_toFinset.mp v)
@@ -2581,7 +2578,7 @@ theorem slope_add (d:Deck L) (same:∀z:L,[0,z]∈d.keys→
  refine ⟨U,?_,twig_cost d U w ?_ cap⟩
  ·intro s e
   apply Multiset.mem_toFinset.mpr
-  rw[mem_roots qn,←dvd_iff_isRoot]
+  rw[mem_roots qn,<-dvd_iff_isRoot]
   exact dvd_trans (dvd_pow_self _ (by omega)) (h s e)
  intro z _
  unfold w
@@ -2592,7 +2589,7 @@ end
 section
 variable {g:Curve L}
 theorem uDh0 (p:OrdinaryOrder g.f 2) (q:OrdinaryOrder g.h 2)
-  (ex:¬OrdinaryOrder g.f 3∨¬OrdinaryOrder g.h 3): ¬OrdinaryOrder (corrected g.f g.h) 4:=by
+  (ex:¬OrdinaryOrder g.f 3\/¬OrdinaryOrder g.h 3): ¬OrdinaryOrder (corrected g.f g.h) 4:=by
  intro o
  have F0:(g.f.coeff 0).coeff 2=0:=by
   have r:=o 3 0 (by decide)
@@ -2608,7 +2605,7 @@ theorem uDh0 (p:OrdinaryOrder g.f 2) (q:OrdinaryOrder g.h 2)
   by_cases v:i+j<2
   ·exact p i j v
   have s:i+j=2:=by omega
-  have hv:j≤2:=by omega
+  have hv:j<=2:=by omega
   interval_cases j<;>norm_num at s<;>try subst i
   all_goals first|assumption| (have d:i=1:=by omega;rw[d];exact F1)
  have H:OrdinaryOrder g.h 3:=by
@@ -2640,7 +2637,7 @@ theorem uDbB (fit:s.P.eval 0=0) (first:s.m 0=2)
   rw[er,map_mul,show C (X:L[X])*C r+C X^2*X=C X*(C r+C X*X) by ring,h,n] at H
   rw[bcut,pow_add] at H
   exact (mul_dvd_mul_iff_left (pow_ne_zero _ (C_ne_zero.mpr X_ne_zero))).mp H
- have eu:r=C (s.P.coeff 1)+X*sectionTail r:=by rw[←c];exact uABv r
+ have eu:r=C (s.P.coeff 1)+X*sectionTail r:=by rw[<-c];exact uABv r
  have t:bcut (blow (shiftBi 0 (s.P.coeff 1) w)) (s.m 1+1):=by
   have a:=u.comp (X-C (sectionTail r))
   rw[comp_assoc,add_comp,C_comp,mul_comp,C_comp,X_comp] at a
@@ -2659,8 +2656,8 @@ theorem uDbB (fit:s.P.eval 0=0) (first:s.m 0=2)
 variable (a:Core g 2)
 include a in
 theorem uDa5:
-  ∃q:L[X],q≠0∧q.natDegree≤3 ∧
-   ∀s:g.Sect B,s.P.eval 0=0→(X-C (s.P.coeff 1))^(s.m 1+1)∣q:=by
+  ∃q:L[X],q≠0/\q.natDegree<=3 /\
+   ∀s:g.Sect B,s.P.eval 0=0->(X-C (s.P.coeff 1))^(s.m 1+1)∣q:=by
  have t:OrdinaryOrder (corrected g.f g.h) 3:=by
   intro i j ij
   rw[corrected,coeff_add,coeff_C_mul,coeff_add]
@@ -2679,7 +2676,7 @@ theorem uDa5:
 include a in
 theorem uBNy (S:Finset (g.Sect B)) (z:∀s∈S,s.P.eval 0=0)
   (inj:Set.InjOn (fun s:g.Sect B=>s.key 1) ↑S):
-  (∑s∈S,(s.m 1+1))≤3:=by
+  (∑s∈S,(s.m 1+1))<=3:=by
   obtain ⟨q,qn,hq,dvd⟩:=uDa5 (B:=B) a
   have one (s t:g.Sect B) (hs:s∈S) (ht:t∈S) (ne:s≠t):
     s.P.coeff 1≠t.P.coeff 1:=by
@@ -2711,23 +2708,23 @@ local notation (priority := high) "X" => Polynomial.X
 variable {L:Type} [Field L] [CharP L 2]
 set_option linter.unusedSectionVars false
 namespace Curve
-variable {g:Curve L} {B n:ℕ} (a:Core g n) (p:Forest g B) (w:ℕ) (hw:10000≤ w∧5∣w)
+variable {g:Curve L} {B n:ℕ} (a:Core g n) (p:Forest g B) (w:ℕ) (hw:10000<= w/\5∣w)
   (m:Measure L) (f:Factors g m) [Infinite L]
 def Ink (g:Curve L) (n B w bon:ℕ):Prop:=
- ∃d:Deck L,5*d.cost+10000^2*bon≤
-  10000^2*(4*(resultant g.f g.h 5 4).rootMultiplicity 0+25)+5*(w^2+2*(10000*n*w)) ∧
-  [0]∈d.keys∧d.wt [0]=10000*n+w ∧
-  ∀s:g.Sect B,d.reward s.P=10000*s.r+(if s.P.eval 0=0 then w else 0) ∧
-   d.count s.P+(if s.P.eval 0=0 then n else 0)≤ s.r+(if s.P.eval 0=0 then 1 else 0)
+ ∃d:Deck L,5*d.cost+10000^2*bon<=
+  10000^2*(4*(resultant g.f g.h 5 4).rootMultiplicity 0+25)+5*(w^2+2*(10000*n*w)) /\
+  [0]∈d.keys/\d.wt [0]=10000*n+w /\
+  ∀s:g.Sect B,d.reward s.P=10000*s.r+(if s.P.eval 0=0 then w else 0) /\
+   d.count s.P+(if s.P.eval 0=0 then n else 0)<= s.r+(if s.P.eval 0=0 then 1 else 0)
 include a p hw f in
 theorem ink (hn:g.h≠0) {bon:ℕ} (permit:Fit54 g n B bon):Ink g n B w bon:=
  ⟨boost p n w hw,boost_cost a p w hw hn m f permit,boost_key p w hw,boost_wt a p w hw,boost_earn a p w hw⟩
 theorem ink4 (t:Core g 4) (hp:g.Prim) (B:ℕ) (hn:g.h≠0) (m:Measure L) (f:Factors g m) {bon:ℕ} (permit:Fit54 g 4 B bon):
-  ∃d:Deck L,5*d.cost+10000^2*bon≤10000^2*(4*(resultant g.f g.h 5 4).rootMultiplicity 0+25)+
-   5*(30500^2+2*(10000*4*30500))+5*(10000^2*9) ∧
-   [0]∈d.keys∧d.wt [0]=70500 ∧
-   ∀s:g.Sect B,d.reward s.P=10000*s.r+(if s.P.eval 0=0 then 40500 else 0) ∧
-    d.count s.P+(if s.P.eval 0=0 then 2 else 0)≤ s.r:=by
+  ∃d:Deck L,5*d.cost+10000^2*bon<=10000^2*(4*(resultant g.f g.h 5 4).rootMultiplicity 0+25)+
+   5*(30500^2+2*(10000*4*30500))+5*(10000^2*9) /\
+   [0]∈d.keys/\d.wt [0]=70500 /\
+   ∀s:g.Sect B,d.reward s.P=10000*s.r+(if s.P.eval 0=0 then 40500 else 0) /\
+    d.count s.P+(if s.P.eval 0=0 then 2 else 0)<= s.r:=by
  let p:=g.plant B hp
  let d:=boost p 4 30500 ⟨by decide,by decide⟩
  obtain ⟨U,cover,c⟩:=slope_add t p d (fun z hz=>uBVy p _ _ z hz)
@@ -2740,7 +2737,7 @@ theorem ink4 (t:Core g 4) (hp:g.Prim) (B:ℕ) (hn:g.h≠0) (m:Measure L) (f:Fact
  ·simp[Deck.overlay,old,val,twig]
  intro s
  have b:=boost_earn t p 30500 (by decide) s
- change d.reward _=_∧d.count _+_≤_ at b
+ change d.reward _=_/\d.count _+_<=_ at b
  have k:=Deck.u48 d (twig U) s.P
  rw[Deck.u49,b.1,(twig_eq s.P U).1]
  rw[(twig_eq s.P U).2] at k
@@ -2751,43 +2748,43 @@ theorem ink4 (t:Core g 4) (hp:g.Prim) (B:ℕ) (hn:g.h≠0) (m:Measure L) (f:Fact
  exact k.trans b.2
 end Curve
 def Rate (d:Deck L) (n r e:ℕ):Prop:=
- 5*(d.cost+3050000000*(if n=0 then 1 else 0)+1420000000*(if n=1∨n=2 then 1 else 0))+10000^2*(e+(if n=3 then 8 else 0)) ≤
- 10000^2*(4*r+45+21*(if n≤2 then 1 else 0))+5*(3870250000+3229750000*(if n=5 then 1 else 0))
-theorem inkN0 {e:ℕ} (d:Deck L) (n r:ℕ) (nn:n≤3)
-  (b:5*d.cost+10000^2*e≤10000^2*(4*r+25)+5*(40500^2+2*(10000*n*40500))):Rate d n r e:=by
+ 5*(d.cost+3050000000*(if n=0 then 1 else 0)+1420000000*(if n=1\/n=2 then 1 else 0))+10000^2*(e+(if n=3 then 8 else 0)) <=
+ 10000^2*(4*r+45+21*(if n<=2 then 1 else 0))+5*(3870250000+3229750000*(if n=5 then 1 else 0))
+theorem inkN0 {e:ℕ} (d:Deck L) (n r:ℕ) (nn:n<=3)
+  (b:5*d.cost+10000^2*e<=10000^2*(4*r+25)+5*(40500^2+2*(10000*n*40500))):Rate d n r e:=by
  interval_cases n<;>norm_num[Rate] at *<;>omega
 theorem uCOV (b q y r:ℕ) (v:q^2+8*b*q+5*b^2=y):
   b^2*(4*r+25)+5*(q^2+2*(b*4*q))+5*(b^2*9)=
-  b^2*(4*r+45)+5*y:=by rw[←v];ring
+  b^2*(4*r+45)+5*y:=by rw[<-v];ring
 theorem inkN4 {e:ℕ} (d:Deck L) (r:ℕ)
-  (b:5*d.cost+10000^2*e≤10000^2*(4*r+25)+5*(30500^2+2*(10000*4*30500))+5*(10000^2*9)):
+  (b:5*d.cost+10000^2*e<=10000^2*(4*r+25)+5*(30500^2+2*(10000*4*30500))+5*(10000^2*9)):
   Rate d 4 r e:=by
- simp only[Rate,show ¬(4:ℕ)=3 by decide,show ¬(4:ℕ)=0 by decide,show ¬((4:ℕ)=1∨4=2) by decide,show ¬(4:ℕ)≤2 by decide,
+ simp only[Rate,show ¬(4:ℕ)=3 by decide,show ¬(4:ℕ)=0 by decide,show ¬((4:ℕ)=1\/4=2) by decide,show ¬(4:ℕ)<=2 by decide,
   ite_false,mul_zero,add_zero]
  apply le_trans b
  rw[ite_eq_right (by decide:(4:ℕ)≠5),mul_zero,add_zero]
  exact (uCOV 10000 30500 3870250000 r (by decide)).le
 theorem inkN5 {e:ℕ} (d:Deck L) (r:ℕ)
-  (b:5*d.cost+10000^2*e≤10000^2*(4*r+25)+5*(50000^2+2*(10000*5*50000))):
+  (b:5*d.cost+10000^2*e<=10000^2*(4*r+25)+5*(50000^2+2*(10000*5*50000))):
   Rate d 5 r e:=by
- simp only[Rate,show ¬(5:ℕ)=0 by decide,show ¬((5:ℕ)=1∨5=2) by decide,show ¬(5:ℕ)≤2 by decide,
+ simp only[Rate,show ¬(5:ℕ)=0 by decide,show ¬((5:ℕ)=1\/5=2) by decide,show ¬(5:ℕ)<=2 by decide,
   ite_false,mul_zero,add_zero]
  apply le_trans b
  apply le_of_eq
  norm_num
  ring
-theorem inkT (n t r:ℕ) (v:Prop) [Decidable v] (l:n≤3∨n=5)
-  (b:t+(if v then n else 0)≤ r+(if v then 1 else 0)):
-  t+(if v then 2 else 0)≤ r+(if n≤2 then 4 else 0):=by
+theorem inkT (n t r:ℕ) (v:Prop) [Decidable v] (l:n<=3\/n=5)
+  (b:t+(if v then n else 0)<= r+(if v then 1 else 0)):
+  t+(if v then 2 else 0)<= r+(if n<=2 then 4 else 0):=by
  split_ifs at *<;> omega
 theorem Curve.mint [Infinite L] (g:Curve L) (n B:ℕ) (a:g.Core n) (hp:g.Prim) (an:g.a≠0)
   (rn:resultant g.f g.h 5 4≠0) {bon:ℕ} (permit:Curve.Fit54 g n B bon):
-  ∃d:Deck L,Rate d n ((resultant g.f g.h 5 4).rootMultiplicity 0) (bon) ∧
-   (3≤ n→ n≤4→ [0]∈d.keys∧d.wt [0]=70500) ∧
-   (n=5→ [0]∈d.keys∧d.wt [0]=100000) ∧
-   (1≤ n→ n≤2→ [0]∈d.keys∧40500≤d.wt [0]) ∧
-   ∀s:g.Sect B,d.reward s.P=10000*s.r+(if s.P.eval 0=0 then (if n=5 then 50000 else 40500) else 0) ∧
-    d.count s.P+(if s.P.eval 0=0 then 2 else 0)≤ s.r+(if n≤2 then 4 else 0):=by
+  ∃d:Deck L,Rate d n ((resultant g.f g.h 5 4).rootMultiplicity 0) (bon) /\
+   (3<= n-> n<=4-> [0]∈d.keys/\d.wt [0]=70500) /\
+   (n=5-> [0]∈d.keys/\d.wt [0]=100000) /\
+   (1<= n-> n<=2-> [0]∈d.keys/\40500<=d.wt [0]) /\
+   ∀s:g.Sect B,d.reward s.P=10000*s.r+(if s.P.eval 0=0 then (if n=5 then 50000 else 40500) else 0) /\
+    d.count s.P+(if s.P.eval 0=0 then 2 else 0)<= s.r+(if n<=2 then 4 else 0):=by
  obtain ⟨m,mz⟩:=uqR L
  obtain ⟨f⟩:=uAE7 g m mz an rn
  have hn:g.h≠0:=by intro z;apply rn;rw[z,resultant_zero_right];simp
@@ -2795,14 +2792,14 @@ theorem Curve.mint [Infinite L] (g:Curve L) (n B:ℕ) (a:g.Core n) (hp:g.Prim) (
  by_cases e:n=4
  ·subst n
   obtain ⟨d,c,k,w,j⟩:=ink4 a hp B hn m f permit
-  refine ⟨d,?_,fun _ _=>⟨k,w⟩,fun h=>False.elim ((by decide:(4:ℕ)≠5) h),fun _ h=>False.elim ((by decide:¬(4:ℕ)≤2) h),?_⟩
+  refine ⟨d,?_,fun _ _=>⟨k,w⟩,fun h=>False.elim ((by decide:(4:ℕ)≠5) h),fun _ h=>False.elim ((by decide:¬(4:ℕ)<=2) h),?_⟩
   ·exact inkN4 d _ c
   intro s
   simpa using j s
  by_cases h:n=5
  ·subst n
   obtain ⟨d,c,k,w,j⟩:=ink a p 50000 ⟨by decide,by decide⟩ m f hn permit
-  refine ⟨d,?_,fun _ l=>False.elim ((by decide:¬(5:ℕ)≤4) l),fun _=>⟨k,w⟩,fun _ l=>False.elim ((by decide:¬(5:ℕ)≤2) l),?_⟩
+  refine ⟨d,?_,fun _ l=>False.elim ((by decide:¬(5:ℕ)<=4) l),fun _=>⟨k,w⟩,fun _ l=>False.elim ((by decide:¬(5:ℕ)<=2) l),?_⟩
   ·exact inkN5 d _ c
   intro s
   obtain ⟨v,u⟩:=j s

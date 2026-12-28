@@ -3,6 +3,7 @@ import ProximityPrize.SubmissionBinaryLower.Extra53
 import ProximityPrize.SubmissionBinaryLower.AffineZero68
 set_option Elab.async false
 set_option linter.all false
+noncomputable section
 section ProofsPointP6463
 section UnitPriceSiteF32y60
 namespace ProximityPrize.SubmissionBinaryLower.ube.ubf

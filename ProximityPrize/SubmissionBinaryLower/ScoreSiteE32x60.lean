@@ -1,8 +1,8 @@
-import ProximityPrize.SubmissionBinaryLower.Net4964BigK0
 import ProximityPrize.SubmissionBinaryLower.Res53
 import ProximityPrize.SubmissionBinaryLower.GroupOfP45256Two
 set_option Elab.async false
 set_option linter.all false
+noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.ube
 section
 set_option maxHeartbeats 3500000
@@ -11,16 +11,16 @@ open ubf
 open ubl ubY ucB ubQ
 open ufC
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-private theorem upl {H G c:ℤ} (hH:16≤H) (hd:H∣G)
-  (hc:c=G-H*((G/H)%2)) (hg:4*H≤G):4*H≤c:=by
+private theorem upl {H G c:ℤ} (hH:16<=H) (hd:H∣G)
+  (hc:c=G-H*((G/H)%2)) (hg:4*H<=G):4*H<=c:=by
  obtain ⟨m,rfl⟩:=hd
  rw[Int.mul_ediv_cancel_left m (by omega:H≠0)] at hc
- have hp:4≤m:=by by_contra! h;nlinarith only[h,hg,hH]
- have mm:4≤m-m%2:=by omega
+ have hp:4<=m:=by by_contra! h;nlinarith only[h,hg,hH]
+ have mm:4<=m-m%2:=by omega
  nlinarith only[mm,hH,hc]
-private theorem upj {H b t:ℤ} (hH:16≤H) (ht:H*b=4*t)
-  (le:4*t≤15*H):4*t≤14*H∨4*t=15*H:=by
- by_cases hb:b≤14
+private theorem upj {H b t:ℤ} (hH:16<=H) (ht:H*b=4*t)
+  (le:4*t<=15*H):4*t<=14*H\/4*t=15*H:=by
+ by_cases hb:b<=14
  ·left;nlinarith only[hb,hH,ht]
  right
  nlinarith only[le,ht,hH,hb]
@@ -38,8 +38,8 @@ theorem uuB.uC8z {kind:TerminalSiteKind} {n:TerminalPointNumbers} {d B m:ℤ}
   unfold K r w
   linarith only[hb₀]
  let ρ:=cash+4*(d-d%2)+16*d
- have n0:0≤ρ:=by have:=raw.pos;unfold ρ;omega
- have n1:8*K-4*w-34-31*δ≤ρ:=by
+ have n0:0<=ρ:=by have:=raw.pos;unfold ρ;omega
+ have n1:8*K-4*w-34-31*δ<=ρ:=by
   unfold ρ K w
   have:=raw.pos
   omega
@@ -64,12 +64,12 @@ theorem uuB.uC8z {kind:TerminalSiteKind} {n:TerminalPointNumbers} {d B m:ℤ}
   have sc:=pr.second_factor
   have de:=pr.D_eq
   have cr:=pr.cross_polynomial_nonneg
-  have rr:n.firstCoefficient≤r₀:=by unfold r₀;omega
+  have rr:n.firstCoefficient<=r₀:=by unfold r₀;omega
   unfold a r K
-  change _≤K₀+δ at cc
-  change _≤n.middle+δ at bb
+  change _<=K₀+δ at cc
+  change _<=n.middle+δ at bb
   omega
- suffices hh:(P.B-P.C-4*Q)*(d%2)≤P.score K r w G e c Λ (H*h) (H*V) n.secondDenominator v δ bc
+ suffices hh:(P.B-P.C-4*Q)*(d%2)<=P.score K r w G e c Λ (H*h) (H*V) n.secondDenominator v δ bc
    (if 0< G then e else 0) (H*S)+Q*ρ by
   unfold Weight.score K r w ρ at hh
   unfold Weight.score
@@ -86,16 +86,16 @@ theorem uuB.uC8z {kind:TerminalSiteKind} {n:TerminalPointNumbers} {d B m:ℤ}
  obtain ⟨hH,h16,_,_⟩:=H_properties j hj
  obtain ⟨hc0,hGcase,hG2⟩:=unj H G c hH pr.second_numerator_nonneg hGdiv hc
  have ⟨hr0,hK,hs⟩:=sh.basic pr.second_numerator_nonneg
- have he:e=0∨e=1:=pr.second_source_simple
- have hi:δ=0∨δ=1:=sh.low
- have hi':0≤δ:=by omega
- have hz:0≤n.secondDenominator:=pr.second_denominator_nonneg
- have hX: -2*H≤H*h:=by nlinarith only[hH,hh]
- have v1:v=1→False:=by omega
+ have he:e=0\/e=1:=pr.second_source_simple
+ have hi:δ=0\/δ=1:=sh.low
+ have hi':0<=δ:=by omega
+ have hz:0<=n.secondDenominator:=pr.second_denominator_nonneg
+ have hX: -2*H<=H*h:=by nlinarith only[hH,hh]
+ have v1:v=1->False:=by omega
  have q:Point6435 K r w e v δ a H G c Λ (H*h):=
   ⟨hH,hc0,hL,hX,by clear * - he;omega,hi',by clear * - v0 hi;omega,hr0,sh.lead,hK,hs,
    fun h=> (v1 h).elim,fun _=> by have par:=sh.parity;clear * - par he hr0;omega,sh.parity⟩
- have so':4*v-3*δ+bc≤2*K-w:=raw.so pr bc bci bcz
+ have so':4*v-3*δ+bc<=2*K-w:=raw.so pr bc bci bcz
  rcases hGcase with h0|hg
  ·obtain ⟨hw,gap,hn⟩:=sh.atZero h0
   rw[h0] at q fresh ⊢
@@ -106,19 +106,19 @@ theorem uuB.uC8z {kind:TerminalSiteKind} {n:TerminalPointNumbers} {d B m:ℤ}
   exact val.zero q range bc0 bci so' (sh.zero h0) hz hsp mod16 hw gap hn (fun h=> (v1 h).elim) zz (d%2) ρ paid
  have gp:0<G:=by clear * - hH hg;omega
  have zz:n.secondDenominator=0:=by rcases pr.coprime_second with h|h<;>clear * - h gp<;>omega
- have hgh:H≤G:=by clear * - hH hg;omega
- have mg:1≤ G/H:=(Int.le_ediv_iff_mul_le (by omega:0< H)).mpr (by rw[one_mul];exact hgh)
+ have hgh:H<=G:=by clear * - hH hg;omega
+ have mg:1<= G/H:=(Int.le_ediv_iff_mul_le (by omega:0< H)).mpr (by rw[one_mul];exact hgh)
  have hm:=upk hH hGdiv hc hgh
  rw[ite_eq_left gp]
  have he':=sh.pos gp
- have ve44:v=1→e=1:=fun h=> (v1 h).elim
- have far:w≤ r→(2*G-δ≤ r∨2*G+a≤ w+r) →
-   (P.B-P.C-4*Q)*(d%2)≤P.localPrice K r w G e c Λ (H*h) (H*τ) n.secondDenominator v δ bc e+Q*ρ:=by
+ have ve44:v=1->e=1:=fun h=> (v1 h).elim
+ have far:w<= r->(2*G-δ<= r\/2*G+a<= w+r) ->
+   (P.B-P.C-4*Q)*(d%2)<=P.localPrice K r w G e c Λ (H*h) (H*τ) n.secondDenominator v δ bc e+Q*ρ:=by
   intro hw ca
   have py:=uqu (K:=K) (r:=r) (w:=w) hH (by linarith only[hb,zz]) hL0
   exact val.far q range bc0 bci so' he' ve44 hz h16 hgh (by clear * - hH hm;omega) hw ca py
    (far45 hH (by linarith only[hb,zz]) mg fresh) (d%2) ρ paid
- by_cases hcG:n.secondNumerator≤n.crossPolynomial
+ by_cases hcG:n.secondNumerator<=n.crossPolynomial
  ·obtain ⟨h2g,hw⟩:=sh.atFar gp hcG
   exact far hw (Or.inl h2g)
  have hLs:=(ukb pr gp (lt_of_not_ge hcG)).2.2.2.1
@@ -127,10 +127,10 @@ theorem uuB.uC8z {kind:TerminalSiteKind} {n:TerminalPointNumbers} {d B m:ℤ}
   rw[eq] at hnear
   obtain ⟨hb0,ν,hν,hMin,hΛ,hx,hx4,two⟩:=hnear gp hLf hLs
   have hkw:K=r-w:=by rw[hb0,zz] at hb;linarith only[hb]
-  have h3w:3*w≤2*r+3*δ-4*v:=by
+  have h3w:3*w<=2*r+3*δ-4*v:=by
    rw[v0,mul_zero,sub_zero]
    exact sh.atNear gp (lt_of_not_ge hcG) hkw
-  have hwit:4*(a+2*G-w-r)≤H*ν∨4*G-2*(r+δ)≤H*ν:=by
+  have hwit:4*(a+2*G-w-r)<=H*ν\/4*G-2*(r+δ)<=H*ν:=by
    have:=pr.first_denominator_nonneg
    have:=sh.first
    rcases min_cases (a+2*G-w-r) (G+n.firstDenominator-n.crossPolynomial) with h|h
@@ -139,9 +139,9 @@ theorem uuB.uC8z {kind:TerminalSiteKind} {n:TerminalPointNumbers} {d B m:ℤ}
    rw[h.1] at hMin
    right
    linarith only[sh.first,pr.first_denominator_nonneg,sh.pay,hMin]
-  have hhL:0≤Λ:=hL0 (by rw[hb0];decide)
-  have hhX: -H≤H*h:=by nlinarith only[hH,hh4 (by rw[hb0];exact dvd_zero 4)]
-  have haG:G=H∨(G=2*H∧c=G)∨(3*H≤ G∧2*G≤3*c):=by
+  have hhL:0<=Λ:=hL0 (by rw[hb0];decide)
+  have hhX: -H<=H*h:=by nlinarith only[hH,hh4 (by rw[hb0];exact dvd_zero 4)]
+  have haG:G=H\/(G=2*H/\c=G)\/(3*H<= G/\2*G<=3*c):=by
    rcases hm with hs'|hs'|hs'|hs'
    ·exact .inl hs'
    ·exact .inr (.inl hs')
@@ -149,25 +149,25 @@ theorem uuB.uC8z {kind:TerminalSiteKind} {n:TerminalPointNumbers} {d B m:ℤ}
    ·exact .inr (.inr ⟨by clear * - hs' hH;omega,by clear * - hs' hH;omega⟩)
   have nw:=nearCost hH hGdiv hg (uys mg (by omega) hν.le two) hb0 hν hwit hΛ hx hx4
   exact val.near q range bc0 bci so' he' hz haG hkw h3w ⟨h16,fun h=> (v1 h).elim⟩ hhL hhX nw (d%2) ρ paid
- by_cases hw:w≤r
+ by_cases hw:w<=r
  ·exact far hw (Or.inr (by clear * - hLf;omega))
  obtain ⟨hwr,h2r₀,h5⟩:=sh.atMain (hH.trans hgh) (lt_of_not_ge hcG) (le_of_not_gt hLf) (lt_of_not_ge hw)
- have h2r:w≤2*r+δ-4*v:=by rw[v0,mul_zero,sub_zero];exact h2r₀
+ have h2r:w<=2*r+δ-4*v:=by rw[v0,mul_zero,sub_zero];exact h2r₀
  ·have ht:H*b=4*(K-r+w):=by linarith only[zz,hb]
   have hw':r<w:=lt_of_not_ge hw
-  have ht0:0≤K-r+w:=by clear * - hw' hK hi;omega
+  have ht0:0<=K-r+w:=by clear * - hw' hK hi;omega
   have tm:=uve hH ht hL0 hh4
-  have bt:0≤b:=by by_contra! h';nlinarith only[ht,ht0,h',hH]
+  have bt:0<=b:=by by_contra! h';nlinarith only[ht,ht0,h',hH]
   have lp:=uys mg bt (by omega) fresh
   rw[min_eq_left bt] at lp
-  have m2:2*H≤ G→spec.rest*H≤H*τ:=by
+  have m2:2*H<= G->spec.rest*H<=H*τ:=by
    intro mg
-   have mt:2≤G/H:=(Int.le_ediv_iff_mul_le (by clear * - hH;omega:0< H)).mpr mg
+   have mt:2<=G/H:=(Int.le_ediv_iff_mul_le (by clear * - hH;omega:0< H)).mpr mg
    nlinarith only[lp.mult mt bt,hH]
-  have ch:G-H≤c:=by
-   have m0:(G/H)%2≤1:=by clear * - hH;omega
+  have ch:G-H<=c:=by
+   have m0:(G/H)%2<=1:=by clear * - hH;omega
    nlinarith only[hc,hH,m0]
-  have hm':G=H∨(G=2*H∧c=G)∨(G=3*H∧2*G≤3*c)∨(4*H≤ G∧4*H≤ c∧G-H≤ c):=by
+  have hm':G=H\/(G=2*H/\c=G)\/(G=3*H/\2*G<=3*c)\/(4*H<= G/\4*H<= c/\G-H<= c):=by
    rcases hm with hs'|hs'|hs'|hs'
    ·exact .inl hs'
    ·exact .inr (.inl hs')
@@ -177,12 +177,12 @@ theorem uuB.uC8z {kind:TerminalSiteKind} {n:TerminalPointNumbers} {d B m:ℤ}
    (fun _=> tm.2.imp (fun le=> ⟨le,upj hH ht le⟩) id)
    (fun hq=> mainCost hH ht ht0 hL0 hh4 (hh1 hq) lp hq) ?_ (d%2) ρ paid
   intro hq seven
-  have bg:7≤ b:=by by_contra! h';nlinarith only[ht,h',hH,seven]
+  have bg:7<= b:=by by_contra! h';nlinarith only[ht,h',hH,seven]
   rcases eq_or_lt_of_le bg with b7|b8
   ·have hp:G/H=1:=by rw[hq,Int.ediv_self (by omega:H≠0)]
    have py:=(fresh.2.2.1 hp).2.2.2.2.2.2.1 b7.symm
-   exact .inl ⟨by rw[←b7] at ht;omega,by nlinarith only[hH,py]⟩
-  exact .inr (by nlinarith only[ht,hH,show 8≤ b by omega])
+   exact .inl ⟨by rw[<-b7] at ht;omega,by nlinarith only[hH,py]⟩
+  exact .inr (by nlinarith only[ht,hH,show 8<= b by omega])
 end
 section
 open Polynomial ubl ubY ucB ubQ
@@ -203,8 +203,8 @@ variable {D:ubN} {s:ubh D} {p q r:K[X]} {R T:E}
 variable {A:NativeAlphaData s p q R T}
 variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
 def ukf (db dt d:ℤ) (kind:TerminalSiteKind) (n:TerminalPointNumbers):Prop:=
- (db=0∧dt=0∧d=0)∨(dt=n.leading∧d=0∧MoveRaw47 db kind n) ∨
-  (db=0∧dt=2*d∧∃B m:ℤ,uuB d kind n B m)
+ (db=0/\dt=0/\d=0)\/(dt=n.leading/\d=0/\MoveRaw47 db kind n) \/
+  (db=0/\dt=2*d/\∃B m:ℤ,uuB d kind n B m)
 theorem ukf.old {db dt d:ℤ} {kind:TerminalSiteKind} {n:TerminalPointNumbers}
   (a:ukf db dt d kind n):uwW db dt kind n:=by
  rcases a with ⟨h,j,_⟩|⟨h,_,j⟩|⟨h,j,B,m,q⟩
@@ -218,8 +218,8 @@ theorem ukf.charge {db dt d:ℤ} {kind:TerminalSiteKind} {n:TerminalPointNumbers
  ·exact q.uBb4 pr
  ·exact q.uC8z pr
 def um0 (data:A.TerminalData B r) (cut pole T₀:K[X]):Prop:=
- ∀ (x:L) (m:ℤ) (kind:TerminalSiteKind),TerminalSiteAt D x kind →
-  TerminalPointRows kind (data.pointNumbers x m) →
+ ∀ (x:L) (m:ℤ) (kind:TerminalSiteKind),TerminalSiteAt D x kind ->
+  TerminalPointRows kind (data.pointNumbers x m) ->
   ukf (ord x (ext (planeMap cut))) (ord x (ext (planeMap pole))) (ord x (ext (planeMap T₀)))
    kind (data.pointNumbers x m)
 theorem um0.old {data:A.TerminalData B r} {cut pole T₀:K[X]}
@@ -236,7 +236,7 @@ set_option maxRecDepth 5000
 inductive Mode53 where
  | g | f | p | a | even
  deriving DecidableEq
-def Mode53.spec:Mode53 → Spec
+def Mode53.spec:Mode53 -> Spec
  | .g => ubL
  | .f => ubM
  | .p => ⟨-6,1,0,-2,-3,-4,1,6,-6,-6,-6,-3,-2,0,0,-6,-2,false,6,2⟩
@@ -246,19 +246,19 @@ def Mode53.zero (m:Mode53) (H t z L xT yT:ℤ):Prop :=
  match m with
  | .g => Zero45 H t L xT yT
  | .f => udL H t L xT yT
- | .even => t=0∨H≤2*t∨2*t≤ -H
+ | .even => t=0\/H<=2*t\/2*t<= -H
  | _ => Zero m.spec H t z L xT yT
 def Mode53.far (m:Mode53) (H t G a k r w i xT yT:ℤ):Prop :=
  match m with
- | .g => Far45 H t yT∧(G=H → 4*t=H → 0≤xT)∧(t<0 → a+2*G≤k+2*w∨2*G+r-i≤2*k+2*w)
- | .f => FarP45 H t yT∧(t<0 → a+2*G≤k+2*w∨2*G+r-i≤2*k+2*w)
- | _ => m.spec.low*H+m.spec.penalty*min 0 (4*t)≤yT
+ | .g => Far45 H t yT/\(G=H -> 4*t=H -> 0<=xT)/\(t<0 -> a+2*G<=k+2*w\/2*G+r-i<=2*k+2*w)
+ | .f => FarP45 H t yT/\(t<0 -> a+2*G<=k+2*w\/2*G+r-i<=2*k+2*w)
+ | _ => m.spec.low*H+m.spec.penalty*min 0 (4*t)<=yT
 def Mode53.main (m:Mode53) (H t G L xT yT:ℤ): Prop :=
- (2*H≤G → m.spec.rest*H≤ yT) ∧
- (G=2*H → 4*t≤9*H∨(4*t=10*H∧0≤L)∨11*H≤4*t) ∧
- (G=3*H → 4*t≤15*H∨(4*t=16*H∧0≤L ∧ -H≤xT)∨17*H≤4*t) ∧
- (G=H → Main m.spec H t L xT yT) ∧
- (G=H → 7*H≤4*t → (4*t=7*H ∧ -(match m with | .g=>8 | .f=>9 | _=>6)*H≤yT)∨8*H≤4*t)
+ (2*H<=G -> m.spec.rest*H<= yT) /\
+ (G=2*H -> 4*t<=9*H\/(4*t=10*H/\0<=L)\/11*H<=4*t) /\
+ (G=3*H -> 4*t<=15*H\/(4*t=16*H/\0<=L /\ -H<=xT)\/17*H<=4*t) /\
+ (G=H -> Main m.spec H t L xT yT) /\
+ (G=H -> 7*H<=4*t -> (4*t=7*H /\ -(match m with | .g=>8 | .f=>9 | _=>6)*H<=yT)\/8*H<=4*t)
 structure Line53 where
  n:ℤ
  b:ℤ
@@ -282,60 +282,60 @@ def Line53.val (d:Line53) (k r e w a G c b v i p T z L xT yT j:ℤ):ℤ :=
  d.g*G+d.z*z+d.l*L+d.x*xT+d.s*yT
 def Line53.price (d:Line53) (k r e w a G c b v i p T u z L xT yT j:ℤ):ℤ :=
  d.val k (r-u) e (w-u) (a-a%2+2*T-2*u) G c b v i p T z L xT yT j
-def ubJ (P H:ℤ):Prop:=if P=2048 then P≤H else H=P
+def ubJ (P H:ℤ):Prop:=if P=2048 then P<=H else H=P
 structure uba (k r e w a H G c b v i p T u z L xT:ℤ):Prop where
  q:Point6435 k r w e v i a H G c L xT
- b0:0≤b
- bi:b≤ i
- so:4*v-3*i+b≤2*k-w
- cz:0≤z
+ b0:0<=b
+ bi:b<= i
+ so:4*v-3*i+b<=2*k-w
+ cz:0<=z
  hg:H∣G
  hc:c=G-H*((G/H)%2)
  hd:16∣H
  pay:Reserve53 k r w e v i a G p T u
- limit:a≤2*r+i+1
+ limit:a<=2*r+i+1
 theorem uba.oddLimit {k r e w a H G c b v i p T u z L xT:ℤ}
- (h:uba k r e w a H G c b v i p T u z L xT):a-a%2≤2*r+2*i:=by
+ (h:uba k r e w a H G c b v i p T u z L xT):a-a%2<=2*r+2*i:=by
  have :=h.limit
  have :=h.q.hi
  omega
 structure Zero53 (k r e w v i:ℤ):Prop where
- src:i=1 → e=0
- hw:w≤r+i
- gap:e=1 → w<r
- neg:w<0 → -w≤k
- hv:v=1 → e=0∧2≤r∧w≤0∧(w<0 → 1-w≤k)
+ src:i=1 -> e=0
+ hw:w<=r+i
+ gap:e=1 -> w<r
+ neg:w<0 -> -w<=k
+ hv:v=1 -> e=0/\2<=r/\w<=0/\(w<0 -> 1-w<=k)
 structure High53 (k r e w a H G b v i:ℤ):Prop where
- hi:H≤G
- src:i+v≤e
+ hi:H<=G
+ src:i+v<=e
  hw:r<w
  eq:w=2*G+a-r
- w2:w≤2*r+i-4*v
- w5:5*w≤4*G+4*r-2*e+5*i+2
+ w2:w<=2*r+i-4*v
+ w5:5*w<=4*G+4*r-2*e+5*i+2
 structure Rules53 (m:Mode53) (P:ℤ) (d:Line53):Prop where
  zero:∀ {k r e w a H c b v i p T u z L xT yT:ℤ},
-  uba k r e w a H 0 c b v i p T u z L xT → ubJ P H → H∣4*(k-r+w) →
-  Zero53 k r e w v i → m.zero H (k-r+w) z L xT yT →
-  0≤d.price k r e w a 0 c b v i p T u z L xT yT 0
+  uba k r e w a H 0 c b v i p T u z L xT -> ubJ P H -> H∣4*(k-r+w) ->
+  Zero53 k r e w v i -> m.zero H (k-r+w) z L xT yT ->
+  0<=d.price k r e w a 0 c b v i p T u z L xT yT 0
  far:∀ {k r e w a H G c b v i p T u z L xT yT:ℤ},
-  uba k r e w a H G c b v i p T u z L xT → ubJ P H → H∣4*(k-r+w) →
-  H≤G → i+v≤e → w≤r → (2*G-i≤r∨2*G+a≤w+r) →
-  (4*(k-r+w)≤H∨(4*(k-r+w)=2*H∧0≤L)∨3*H≤4*(k-r+w)) →
-  m.far H (k-r+w) G a k r w i xT yT →
-  0≤d.price k r e w a G c b v i p T u z L xT yT e
+  uba k r e w a H G c b v i p T u z L xT -> ubJ P H -> H∣4*(k-r+w) ->
+  H<=G -> i+v<=e -> w<=r -> (2*G-i<=r\/2*G+a<=w+r) ->
+  (4*(k-r+w)<=H\/(4*(k-r+w)=2*H/\0<=L)\/3*H<=4*(k-r+w)) ->
+  m.far H (k-r+w) G a k r w i xT yT ->
+  0<=d.price k r e w a G c b v i p T u z L xT yT e
  near:∀ {k r e w a H G c b v i p T u z L xT yT:ℤ},
-  uba k r e w a H G c b v i p T u z L xT → ubJ P H →
-  H≤G → i+v≤e → k=r-w → 3*w≤2*r+3*i-4*v → (v=1 → 2≤r) → 0≤L → -H≤xT →
-  Near m.spec G H a r w i L xT yT → 0≤d.price k r e w a G c b v i p T u z L xT yT e
+  uba k r e w a H G c b v i p T u z L xT -> ubJ P H ->
+  H<=G -> i+v<=e -> k=r-w -> 3*w<=2*r+3*i-4*v -> (v=1 -> 2<=r) -> 0<=L -> -H<=xT ->
+  Near m.spec G H a r w i L xT yT -> 0<=d.price k r e w a G c b v i p T u z L xT yT e
  main:∀ {k r e w a H G c b v i p T u z L xT yT:ℤ},
-  uba k r e w a H G c b v i p T u z L xT → ubJ P H → H∣4*(k-r+w) →
-  High53 k r e w a H G b v i → m.main H (k-r+w) G L xT yT →
-  0≤d.price k r e w a G c b v i p T u z L xT yT e
+  uba k r e w a H G c b v i p T u z L xT -> ubJ P H -> H∣4*(k-r+w) ->
+  High53 k r e w a H G b v i -> m.main H (k-r+w) G L xT yT ->
+  0<=d.price k r e w a G c b v i p T u z L xT yT e
 structure EvenHigh66 (k r e w a H G b v i T:ℤ) : Prop extends High53 k r e w a H G b v i where
- edge:i=0 → e=0 → T=0 → 4*G+4*r<5*w → a%4=0
+ edge:i=0 -> e=0 -> T=0 -> 4*G+4*r<5*w -> a%4=0
 theorem EvenHigh66.step66 {k r e w a H G b v i T:ℤ}
- (h:EvenHigh66 k r e w a H G b v i T) (z:ℤ) (hi:0≤ i) (he:0≤e) (ht:0≤T):
- 5*w≤4*G+4*r+7*i+2*T ∨ a≤4*z ∨ 4*z+4≤a:=by
+ (h:EvenHigh66 k r e w a H G b v i T) (z:ℤ) (hi:0<= i) (he:0<=e) (ht:0<=T):
+ 5*w<=4*G+4*r+7*i+2*T \/ a<=4*z \/ 4*z+4<=a:=by
  have bound:=h.w5
  by_cases b0:4*G+4*r+7*i+2*T<5*w
  ·have z0:=h.edge (by omega) (by omega) (by omega) (by omega)
@@ -343,15 +343,15 @@ theorem EvenHigh66.step66 {k r e w a H G b v i T:ℤ}
  omega
 structure EvenRules53 (P:ℤ) (d:Line53):Prop where
  zero:∀ {k r e w a H c b v i p T u:ℤ},
-  uba k r e w a H 0 c b v i p T u 0 0 0 → ubJ P H → H∣2*(k-r+w) →
-  Zero53 k r e w v i → Mode53.even.zero H (k-r+w) 0 0 0 0 →
-  0≤d.price k r e w a 0 c b v i p T u 0 0 0 0 0
+  uba k r e w a H 0 c b v i p T u 0 0 0 -> ubJ P H -> H∣2*(k-r+w) ->
+  Zero53 k r e w v i -> Mode53.even.zero H (k-r+w) 0 0 0 0 ->
+  0<=d.price k r e w a 0 c b v i p T u 0 0 0 0 0
  small:∀ {k r e w a H G c b v i p T u:ℤ},
-  uba k r e w a H G c b v i p T u 0 0 0 → ubJ P H → H∣2*(k-r+w) →
-  H≤G → i+v≤e → w≤r+i → 0≤d.price k r e w a G c b v i p T u 0 0 0 0 e
+  uba k r e w a H G c b v i p T u 0 0 0 -> ubJ P H -> H∣2*(k-r+w) ->
+  H<=G -> i+v<=e -> w<=r+i -> 0<=d.price k r e w a G c b v i p T u 0 0 0 0 e
  main:∀ {k r e w a H G c b v i p T u:ℤ},
-  uba k r e w a H G c b v i p T u 0 0 0 → ubJ P H → H∣2*(k-r+w) →
-  EvenHigh66 k r e w a H G b v i T → 0≤d.price k r e w a G c b v i p T u 0 0 0 0 e
+  uba k r e w a H G c b v i p T u 0 0 0 -> ubJ P H -> H∣2*(k-r+w) ->
+  EvenHigh66 k r e w a H G b v i T -> 0<=d.price k r e w a G c b v i p T u 0 0 0 0 e
 end
 section
 set_option maxHeartbeats 1700000
@@ -360,12 +360,12 @@ set_option maxRecDepth 5200
 namespace uba
 variable {k r e w a H G c b v i p T u z L xT:ℤ}
 theorem basics (h:uba k r e w a H G c b v i p T u z L xT):
-  e≤r∧0≤u∧u≤1∧2*u≤T∧v+u≤1∧v+3*u≤a∧u≤k+i∧2*u≤r+i ∧
-  e+u≤r+i∧0≤a-a%2∧a-a%2≤a∧a≤1+(a-a%2)∧G-H≤c ∧
-  5*(8*k-4*w-34-31*i)-40*r≤3*(p+8*T+4*u):=by
+  e<=r/\0<=u/\u<=1/\2*u<=T/\v+u<=1/\v+3*u<=a/\u<=k+i/\2*u<=r+i /\
+  e+u<=r+i/\0<=a-a%2/\a-a%2<=a/\a<=1+(a-a%2)/\G-H<=c /\
+  5*(8*k-4*w-34-31*i)-40*r<=3*(p+8*T+4*u):=by
  have hh:=h.q.hH
- have gi:G-H≤c:=by
-  have m0:(G/H)%2≤1:=by omega
+ have gi:G-H<=c:=by
+  have m0:(G/H)%2<=1:=by omega
   nlinarith only[h.hc,hh,m0]
  have he:=h.q.he
  have hr:=h.q.hr
@@ -374,12 +374,12 @@ theorem basics (h:uba k r e w a H G c b v i p T u z L xT):
  have hi:=h.q.hi
  have hk:=h.q.hK
  have hp:=h.q.hp
- have va:v≤a:=by
+ have va:v<=a:=by
   by_cases y:v=1
   ·have :=(h.q.hv1 y).1;omega
   omega
  obtain ⟨n,_,vz,dis,t1,_⟩:=h.pay.pole
- have uv:v+u≤1:=by
+ have uv:v+u<=1:=by
   rcases dis with z|⟨z,_⟩
   ·omega
   have :=vz (by omega)
@@ -396,20 +396,20 @@ theorem modT (h:uba k r e w a H G c b v i p T u z L xT):(T-2*u)%4=0:=by
  obtain ⟨_,_,_,d,h1,h0⟩:=h.pay.pole
  omega
 theorem fix (h:uba k r e w a H G c b v i p T u z L xT):
-  T≤0∨(2≤T∧v≤0∧5*(8*k-4*w+a+e)-18*T+10*u≤p) :=by
+  T<=0\/(2<=T/\v<=0/\5*(8*k-4*w+a+e)-18*T+10*u<=p) :=by
  obtain ⟨_,even,v0,_⟩:=h.pay.pole
  by_cases z:0<T
  ·exact .inr ⟨by omega,(v0 z).le,h.pay.fixed z⟩
  exact .inl (by omega)
-theorem large (h:uba k r e w a H G c b v i p T u z L xT) (hr:2≤r) :
-  5*(8*k-4*w-34-31*i)-40*r+66≤3*(p+8*T+4*u):=by
+theorem large (h:uba k r e w a H G c b v i p T u z L xT) (hr:2<=r) :
+  5*(8*k-4*w-34-31*i)-40*r+66<=3*(p+8*T+4*u):=by
  by_cases x:0<8*k-4*w-34-31*i
  ·exact h.pay.large x
  have pos:=h.pay.pos
  obtain ⟨tn,_,_,dis,_⟩:=h.pay.pole
  omega
-theorem bucket (h:uba k r e w a H G c b v i p T u z L xT) (hg:H≤G):
-  G=H∨(G=2*H∧c=G)∨(G=3*H∧2*G≤3*c)∨(4*H≤G∧4*H≤c) :=by
+theorem bucket (h:uba k r e w a H G c b v i p T u z L xT) (hg:H<=G):
+  G=H\/(G=2*H/\c=G)\/(G=3*H/\2*G<=3*c)\/(4*H<=G/\4*H<=c) :=by
  have hh:=h.q.hH
  rcases upk hh h.hg h.hc hg with h1|h2|h3|⟨h4,_⟩
  ·exact .inl h1
@@ -419,11 +419,11 @@ theorem bucket (h:uba k r e w a H G c b v i p T u z L xT) (hg:H≤G):
  have hc:=h.hc
  obtain ⟨m,eq⟩:=h.hg
  rw[eq,Int.mul_ediv_cancel_left m (by omega:H≠0)] at hc
- have hp:4≤m:=by by_contra! t; nlinarith only[t,h4,hh,eq]
- have mm:4≤m-m%2:=by omega
+ have hp:4<=m:=by by_contra! t; nlinarith only[t,h4,hh,eq]
+ have mm:4<=m-m%2:=by omega
  nlinarith only[mm,hh,hc]
 theorem noG (h:uba k r e w a H 0 c b v i p T u z L xT) (q:Zero53 k r e w v i):
-  e+i+v≤1∧e+2*v+2*u≤r∧e+2*v≤r-w+i∧2*v≤k+i∧0≤k+w+i∧2*w-2*i≤a∧a≤2*r+1+i:=by
+  e+i+v<=1/\e+2*v+2*u<=r/\e+2*v<=r-w+i/\2*v<=k+i/\0<=k+w+i/\2*w-2*i<=a/\a<=2*r+1+i:=by
  obtain ⟨_,rw,vk,vw⟩:=u7u h.q q.hw q.gap q.neg q.hv
  have he:=h.q.he
  have hr:=h.q.hr
@@ -442,41 +442,41 @@ theorem noG (h:uba k r e w a H 0 c b v i p T u z L xT) (q:Zero53 k r e w v i):
   ·have :=src hi0;omega
   omega
 theorem noGPay (h:uba k r e w a H 0 c b v i p T u z L xT):
-  8*k-4*w+a+e≤34+31*i-1 ∨
-  (2≤T∧5*(8*k-4*w+a+e)-18*T+10*u≤p) ∨
-  5*(8*k-4*w+a+e)-40*r+10*a-2≤3*(p+34+31*i):=by
- by_cases lo:0≤8*k-4*w-34-31*i+a+e
+  8*k-4*w+a+e<=34+31*i-1 \/
+  (2<=T/\5*(8*k-4*w+a+e)-18*T+10*u<=p) \/
+  5*(8*k-4*w+a+e)-40*r+10*a-2<=3*(p+34+31*i):=by
+ by_cases lo:0<=8*k-4*w-34-31*i+a+e
  ·rcases h.fix with t|⟨t,_,g⟩
   ·exact .inr (.inr (h.pay.zero rfl (le_antisymm t h.pay.pole.1) lo))
   exact .inr (.inl ⟨t,g⟩)
  omega
 theorem outside (h:uba k r e w a H G c b v i p T u z L xT)
-  (hg:H≤G) (hw:w≤r) (hc:2*G-i≤r∨2*G+a≤w+r):
-  e≤2*k-w+4*i-4*v-b+r-w∧G≤r∧H+e≤r ∧
-  5*(8*k-4*w-34-31*i)-40*r+66≤3*(p+8*T+4*u) :=by
+  (hg:H<=G) (hw:w<=r) (hc:2*G-i<=r\/2*G+a<=w+r):
+  e<=2*k-w+4*i-4*v-b+r-w/\G<=r/\H+e<=r /\
+  5*(8*k-4*w-34-31*i)-40*r+66<=3*(p+8*T+4*u) :=by
  obtain ⟨_,co,rg,re⟩:=u0t h.q h.b0 h.bi h.so h.hd hg hw hc
  exact ⟨co,rg,re,h.large (by have :=h.q.hH;omega)⟩
 theorem peak (h:uba k r e w a H G c b v i p T u z L xT) (q:High53 k r e w a H G b v i):
-  2*(3*r-2*G)≥3*(a-i)+e∧e+b≤(2*k-w+3*i-4*v-b)+a+i ∧
-  5*(8*k-4*w-34-31*i)-40*r+66≤3*(p+8*T+4*u) :=by
+  2*(3*r-2*G)>=3*(a-i)+e/\e+b<=(2*k-w+3*i-4*v-b)+a+i /\
+  5*(8*k-4*w-34-31*i)-40*r+66<=3*(p+8*T+4*u) :=by
  have hv:=h.q.hv
  have hi:=h.q.hi
  have he:=h.q.he
  have src:=q.src
  obtain ⟨_,_,_,_,t1,t2,_⟩:=u0u h.q h.b0 h.bi h.so (by omega) (by omega) q.eq q.w2 q.w5 _ _ rfl rfl
- have rc:2≤r:=by have :=q.hi;have :=h.q.hH;have :=q.eq;have :=q.w2;have :=h.q.ha;omega
+ have rc:2<=r:=by have :=q.hi;have :=h.q.hH;have :=q.eq;have :=q.w2;have :=h.q.ha;omega
  exact ⟨t1,t2,h.large rc⟩
 theorem udq (h:uba k r e w a H G c b v i p T u z L xT):
-  (e≤r∧0≤u∧u≤1∧2*u≤T∧v+u≤1∧v+3*u≤a∧u≤k+i∧2*u≤r+i ∧
-  e+u≤r+i∧0≤a-a%2∧a-a%2≤a∧a≤1+(a-a%2)∧G-H≤c ∧
-  5*(8*k-4*w-34-31*i)-40*r≤3*(p+8*T+4*u))∧
-  0≤ c∧0≤ z∧-H≤ L∧b≤ i∧0≤ v∧0≤ i∧4*v-3*i+b≤ 2*k-w∧e≤ 1∧-2*H≤ xT∧0≤ e∧i+v≤ 1∧0≤ T∧0≤ b∧0≤ p∧0≤ r∧a≤ 2*r+i+1∧0≤ a∧8*k-4*w-34-31*i+a+e≤ p∧2*w-r-6*i≤ 4*k∧-i≤ k:=
+  (e<=r/\0<=u/\u<=1/\2*u<=T/\v+u<=1/\v+3*u<=a/\u<=k+i/\2*u<=r+i /\
+  e+u<=r+i/\0<=a-a%2/\a-a%2<=a/\a<=1+(a-a%2)/\G-H<=c /\
+  5*(8*k-4*w-34-31*i)-40*r<=3*(p+8*T+4*u))/\
+  0<= c/\0<= z∧-H<= L/\b<= i/\0<= v/\0<= i/\4*v-3*i+b<= 2*k-w/\e<= 1∧-2*H<= xT/\0<= e/\i+v<= 1/\0<= T/\0<= b/\0<= p/\0<= r/\a<= 2*r+i+1/\0<= a/\8*k-4*w-34-31*i+a+e<= p/\2*w-r-6*i<= 4*k∧-i<= k:=
  ⟨h.basics,h.q.hc,h.cz,h.q.hL,h.bi,h.q.hv.1,h.q.hi,h.so,h.q.he.2,h.q.hX,h.q.he.1,h.q.hv.2,h.pay.pole.1,h.b0,h.pay.pos,h.q.hr,h.limit,h.q.ha,h.pay.floor,h.q.hs,h.q.hK⟩
 end uba
-theorem u7H {H s:ℤ} (hp:16≤H) (hd:H∣2*s):
-  4*s≤4*H∨4*s=6*H∨8*H≤4*s:=by
+theorem u7H {H s:ℤ} (hp:16<=H) (hd:H∣2*s):
+  4*s<=4*H\/4*s=6*H\/8*H<=4*s:=by
  obtain ⟨m,hm⟩:=hd
- rcases (show m≤2∨m=3∨4≤m by omega) with l|e|g
+ rcases (show m<=2\/m=3\/4<=m by omega) with l|e|g
  ·left;nlinarith only[l,hp,hm]
  ·right;left;rw[e] at hm;omega
  right;right;nlinarith only[g,hp,hm]
@@ -484,16 +484,15 @@ end
 section
 set_option maxRecDepth 6400
 theorem ubV {t d:ℤ} (div:d∣t) (hd:0<d) (b:ℤ) :
-  t≤d*b∨d*(b+1)≤t:=by
+  t<=d*b\/d*(b+1)<=t:=by
  obtain ⟨j,rfl⟩:=div
  obtain h|h:=le_or_gt j b
  ·exact .inl (mul_le_mul_of_nonneg_left h hd.le)
  exact .inr (mul_le_mul_of_nonneg_left (by omega) hd.le)
-theorem step53 (t n:ℤ):t≤n∨n+1≤t:=by omega
+theorem step53 (t n:ℤ):t<=n\/n+1<=t:=by omega
 theorem ubj (a:ℤ):(a-a%2)%2=0:=by omega
 theorem ubS {t d:ℤ} (div:t%d=0) (hd:0<d) (b:ℤ) :
-  t≤d*b∨d*(b+1)≤t:=ubV (Int.dvd_of_emod_eq_zero div) hd b
-
+  t<=d*b\/d*(b+1)<=t:=ubV (Int.dvd_of_emod_eq_zero div) hd b
 namespace uba
 variable {k r e w a H G c b v i p T u z L xT:ℤ}
 def byR74 (h:uba k r e w a H G c b v i p T u z L xT) :=
@@ -503,17 +502,17 @@ def byT74 (h:uba k r e w a H G c b v i p T u z L xT) :=
 def byH74 (h:uba k r e w a H G c b v i p T u z L xT) :=
  ubV h.hd (by decide)
 end uba
-theorem byA74 (a b:ℤ) : a-a%2≤2*b ∨ 2*(b+1)≤a-a%2 :=
+theorem byA74 (a b:ℤ) : a-a%2<=2*b \/ 2*(b+1)<=a-a%2 :=
  ubS (show (a-a%2)%2=0 by omega) (by decide) b
-theorem uca {G H L M:ℤ} (h:4*G-H<M → 4*G≤L∧4*G≤M) :
-  M≤4*G-H∨(4*G≤L∧4*G≤M):=by
+theorem uca {G H L M:ℤ} (h:4*G-H<M -> 4*G<=L/\4*G<=M) :
+  M<=4*G-H\/(4*G<=L/\4*G<=M):=by
  obtain t|t:=le_or_gt M (4*G-H)
  ·exact .inl t
  exact .inr (h t)
-theorem ucN {t H L d e y:ℤ} (hy:d*H+e*min 0 (4*t)≤y)
-  (hb:4*t≤H∨(4*t=2*H∧0≤L)∨3*H≤4*t):
-  (4*t≤0∧d*H+e*(4*t)≤y)∨(0≤4*t∧4*t≤H∧d*H≤y) ∨
-  (4*t=2*H∧0≤L∧d*H≤y)∨(3*H≤4*t∧d*H≤y):=by
+theorem ucN {t H L d e y:ℤ} (hy:d*H+e*min 0 (4*t)<=y)
+  (hb:4*t<=H\/(4*t=2*H/\0<=L)\/3*H<=4*t):
+  (4*t<=0/\d*H+e*(4*t)<=y)\/(0<=4*t/\4*t<=H/\d*H<=y) \/
+  (4*t=2*H/\0<=L/\d*H<=y)\/(3*H<=4*t/\d*H<=y):=by
  obtain a|a:=le_total (4*t) 0
  ·rw[min_eq_right a] at hy
   exact .inl ⟨a,hy⟩
@@ -521,40 +520,40 @@ theorem ucN {t H L d e y:ℤ} (hy:d*H+e*min 0 (4*t)≤y)
  omega
 namespace uba
 variable {k r e w a H G c b v i p T u z L xT:ℤ}
-theorem far1 (h:uba k r e w a H G c b v i p T u z L xT) (hg:H≤G)
-  (ax:(G=H → 4*(k-r+w)=H → 0≤xT) ∧ (k-r+w<0 → a+2*G≤k+2*w∨2*G+r-i≤2*k+2*w)) (eq:4*(k-r+w)=H) :
-  0≤xT∨2*H≤G:=by
+theorem far1 (h:uba k r e w a H G c b v i p T u z L xT) (hg:H<=G)
+  (ax:(G=H -> 4*(k-r+w)=H -> 0<=xT) /\ (k-r+w<0 -> a+2*G<=k+2*w\/2*G+r-i<=2*k+2*w)) (eq:4*(k-r+w)=H) :
+  0<=xT\/2*H<=G:=by
  have :=h.q.hH
  rcases h.bucket hg with h|h|h|h
  ·exact .inl (ax.1 h eq)
  all_goals right;omega
 theorem vCases (h:uba k r e w a H G c b v i p T u z L xT):
-  v≤0∨(v=1∧a=1∧1≤r∧4≤2*k-w∧T≤0∧u≤0):=by
+  v<=0\/(v=1/\a=1/\1<=r/\4<=2*k-w/\T<=0/\u<=0):=by
  have hv:=h.q.hv
  have hi:=h.q.hi
  have pay:=h.pay.pole
  by_cases vv:v=1
  ·have t:=h.q.hv1 vv
   have nz:=pay.2.2.1
-  have nt:T≤0:=by by_contra! y;have:=nz y;omega
+  have nt:T<=0:=by by_contra! y;have:=nz y;omega
   have hu:=pay.2.2.2
   right
   omega
  omega
 theorem uCases (h:uba k r e w a H G c b v i p T u z L xT):
-  u≤0∨(1≤u∧2≤T∧3≤a∧2≤r+i∧1≤k+i):=by
+  u<=0\/(1<=u/\2<=T/\3<=a/\2<=r+i/\1<=k+i):=by
  have pay:=h.pay.pole
  omega
-theorem twoV73 (h:uba k r e w a H G c b v i p T u z L xT) (hv:v=1 → 2≤r) :
-    2*v≤r := by
+theorem twoV73 (h:uba k r e w a H G c b v i p T u z L xT) (hv:v=1 -> 2<=r) :
+    2*v<=r := by
   have b:=h.q.hv.2
   have hi:=h.q.hi
   have hr:=h.q.hr
   by_cases a:v=1
   ·have hh:=hv a; omega
   ·omega
-theorem step (h:uba k r e w a H G c b v i p T u z L xT) (hg:H≤G):
-  G=H∨2*H≤G:=by
+theorem step (h:uba k r e w a H G c b v i p T u z L xT) (hg:H<=G):
+  G=H\/2*H<=G:=by
  have :=h.q.hH
  have :=h.bucket hg
  omega
@@ -577,7 +576,7 @@ theorem uDNa:EvenRules53 32 ⟨3043779282,1552694167,-4572197481,1390858616,1034
  have F:=h.bi
  have I:=h.so
  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics;norm_num[ubJ] at lev;simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
- obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz;change k-r+w=0∨H≤2*(k-r+w)∨2*(k-r+w)≤ -H at cost;rcases cost with t|t|t;rcases h.vCases with s0|⟨s0,s01,s02,s03,s04,s05⟩;obtain s1|s1:=step53 e 0;obtain s2|s2:=step53 w 0;linarith only[lev,F,h.q.hr,re,I,A,yn,B,ezr,erz,s0,s2];linarith only[lev,F,h.q.hv.1,re,I,A,ut,yn,B,ez,t,s1,s2];linarith only[lev,F,re,I,A,ut,yn,ay,B,ez,erz,az,t,s1]
+ obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz;change k-r+w=0\/H<=2*(k-r+w)\/2*(k-r+w)<= -H at cost;rcases cost with t|t|t;rcases h.vCases with s0|⟨s0,s01,s02,s03,s04,s05⟩;obtain s1|s1:=step53 e 0;obtain s2|s2:=step53 w 0;linarith only[lev,F,h.q.hr,re,I,A,yn,B,ezr,erz,s0,s2];linarith only[lev,F,h.q.hv.1,re,I,A,ut,yn,B,ez,t,s1,s2];linarith only[lev,F,re,I,A,ut,yn,ay,B,ez,erz,az,t,s1]
  obtain ⟨s06,s07,s08,_⟩:=hz.hv s0;linarith only[lev,F,D,I,A,yn,B,ez,ezr,erz,s02,s03,s07];linarith only[lev,F,D,h.q.hr,re,I,A,ut,yn,ay,B,erz,az,t];linarith only[lev,F,D,h.q.hr,re,I,A,yn,ay,B,ezr,erz,az,t]
  intro k r e w a H G c b v i p T u h lev hb0 hg ie hw
  have A:=h.pay.pole.1
@@ -587,7 +586,7 @@ theorem uDNa:EvenRules53 32 ⟨3043779282,1552694167,-4572197481,1390858616,1034
  have I:=h.so
  have J:=h.q.hi
  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics;norm_num[ubJ] at lev;simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add];rcases ubV hb0 (by have:=h.q.hH;omega) (0) with s0|s0;obtain s1|s1:=step53 w (-1);rcases ubV hb0 (by have:=h.q.hH;omega) (-1) with s2|s2;linarith only[lev,J,F,B,I,A,un,ue,yn,D,hg,h.oddLimit,s0,s2];linarith only[lev,J,F,B,I,A,un,ue,yn,D,hg,ie,s1,s2];rcases h.vCases with s2|⟨s2,s21,s22,s23,s24,s25⟩;obtain s3|s3:=step53 w 0;linarith only[lev,F,B,re,I,A,ut,yn,D,hg,ie,s0,s2,s3];obtain s4|s4:=step53 i 0;linarith only[lev,F,B,re,I,A,ut,yn,D,hg,ie,s0,s2,s4];obtain s5|s5:=step53 w 1;linarith only[lev,F,re,I,A,ut,yn,D,hg,ie,s0,s2,s4,s5];linarith only[lev,F,B,re,I,A,ut,yn,D,hg,ie,s0,s2,s5]
- have s26:1≤e:=by have:=J;omega
+ have s26:1<=e:=by have:=J;omega
  obtain s3|s3:=h.byR74 0;linarith only[lev,F,B,h.q.he.2,I,A,ut,yn,D,hg,s0,s1,s23,s3];linarith only[lev,F,B,re,I,A,ue,yn,D,hg,ie,s0,s1,s3];linarith only[lev,J,F,B,h.q.he.2,I,A,un,ue,yn,D,hg,hw,s0]
  intro k r e w a H G c b v i p T u h lev hb0 high
  have A:=h.pay.pole.1
@@ -600,10 +599,10 @@ theorem uDNa:EvenRules53 32 ⟨3043779282,1552694167,-4572197481,1390858616,1034
  have hg:=high.hi
  have ie:=high.src
  obtain ⟨lm,la,lb⟩:=h.peak high.toHigh53
- have hw:r+1≤w:=high.hw;rcases ubV hb0 (by have:=h.q.hH;omega) (2) with s0|s0;obtain s1|s1:=h.byR74 12;linarith only[lev,h.q.hv.1,B,I,F,A,ut,yn,ay,J,hg,high.eq,la,s0,s1];linarith only[lev,h.q.hi,D,F,A,un,uv,ay,J,hg,ie,high.w2,la,s0,s1];rcases h.bucket hg with s1|⟨s1,s11⟩|⟨s1,s11⟩|⟨s1,s11⟩;rcases h.vCases with s2|⟨s2,s21,s22,s23,s24,s25⟩;obtain s3|s3:=byA74 a 1;obtain s4|s4:=h.byR74 10;linarith only[lev,D,B,I,A,ut,yn,cm,high.eq,high.w2,high.w5,lm,s0,s1,s4];linarith only[lev,D,A,ut,ay,cm,ie,high.eq,high.w5,lm,s0,s1,s2,s3,s4];linarith only[lev,D,B,A,ut,ya,cm,ie,high.w2,high.w5,lm,s0,s1,s2,s3]
- have s26:1≤e:=by have:=h.q.hi;omega
+ have hw:r+1<=w:=high.hw;rcases ubV hb0 (by have:=h.q.hH;omega) (2) with s0|s0;obtain s1|s1:=h.byR74 12;linarith only[lev,h.q.hv.1,B,I,F,A,ut,yn,ay,J,hg,high.eq,la,s0,s1];linarith only[lev,h.q.hi,D,F,A,un,uv,ay,J,hg,ie,high.w2,la,s0,s1];rcases h.bucket hg with s1|⟨s1,s11⟩|⟨s1,s11⟩|⟨s1,s11⟩;rcases h.vCases with s2|⟨s2,s21,s22,s23,s24,s25⟩;obtain s3|s3:=byA74 a 1;obtain s4|s4:=h.byR74 10;linarith only[lev,D,B,I,A,ut,yn,cm,high.eq,high.w2,high.w5,lm,s0,s1,s4];linarith only[lev,D,A,ut,ay,cm,ie,high.eq,high.w5,lm,s0,s1,s2,s3,s4];linarith only[lev,D,B,A,ut,ya,cm,ie,high.w2,high.w5,lm,s0,s1,s2,s3]
+ have s26:1<=e:=by have:=h.q.hi;omega
  linarith only[lev,D,B,I,A,ut,ay,cm,high.eq,high.w2,high.w5,s0,s1,s2,s21];linarith only[lev,D,B,F,A,ut,ay,J,ie,high.w2,high.w5,lm,la,s0,s11];rcases ubV hb0 (by have:=h.q.hH;omega) (8) with s2|s2;obtain s3|s3:=h.byR74 31;linarith only[lev,D,B,I,F,A,ut,ay,high.w2,high.w5,lm,la,s1,s11,s3];rcases h.vCases with s4|⟨s4,s41,s42,s43,s44,s45⟩;obtain s5|s5:=byA74 a 0;obtain s6|s6:=step53 e 0;linarith only[lev,D,F,A,ut,yn,ay,ie,high.eq,high.w2,lm,s11,s2,s3,s6];linarith only[lev,D,F,A,ut,ay,ie,high.eq,high.w2,la,s11,s2,s3,s4,s6];linarith only[lev,D,B,F,A,ut,ie,high.w2,high.w5,s11,s2,s3,s4,s5]
- have s46:1≤e:=by have:=h.q.hi;omega
+ have s46:1<=e:=by have:=h.q.hi;omega
  linarith only[lev,D,B,F,A,ut,ay,high.eq,high.w2,high.w5,la,s11,s3,s41,s43];linarith only[lev,D,B,F,A,ut,ay,cm,ie,high.w2,high.w5,lm,la,s11,s2];linarith only[lev,D,B,F,A,ut,ay,J,cm,ie,high.w2,high.w5,lm,la,s11]
 theorem uDNb:EvenRules53 32 ⟨49418186956,29640489420,-29692604089,15451326300,9270795820,-4918366499,-14215220104,0,3708318289,0,0,50000000000,100,0,0,0,0⟩:=by
  constructor
@@ -611,7 +610,7 @@ theorem uDNb:EvenRules53 32 ⟨49418186956,29640489420,-29692604089,15451326300,
  have A:=h.pay.pole.1
  have B:=h.oddLimit
  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics;norm_num[ubJ] at lev;simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
- obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz;change k-r+w=0∨H≤2*(k-r+w)∨2*(k-r+w)≤ -H at cost;rcases cost with t|t|t;linarith only[lev,h.q.hi,h.bi,h.q.hs,h.so,A,un,yn,h.q.hc,erz,t,B];linarith only[lev,h.q.hi,h.bi,h.q.hs,h.so,A,un,yn,ay,h.q.hc,erz,az,t,B];linarith only[lev,h.q.hi,h.bi,h.q.hs,h.so,A,un,yn,ay,h.q.hc,erz,az,t,B]
+ obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz;change k-r+w=0\/H<=2*(k-r+w)\/2*(k-r+w)<= -H at cost;rcases cost with t|t|t;linarith only[lev,h.q.hi,h.bi,h.q.hs,h.so,A,un,yn,h.q.hc,erz,t,B];linarith only[lev,h.q.hi,h.bi,h.q.hs,h.so,A,un,yn,ay,h.q.hc,erz,az,t,B];linarith only[lev,h.q.hi,h.bi,h.q.hs,h.so,A,un,yn,ay,h.q.hc,erz,az,t,B]
  intro k r e w a H G c b v i p T u h lev hb0 hg ie hw
  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics;norm_num[ubJ] at lev;simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add];rcases ubV hb0 (by have:=h.q.hH;omega) (0) with s0|s0;linarith only[lev,h.q.hi,h.bi,h.q.hv.1,h.q.he.2,h.q.hs,h.so,h.pay.pole.1,un,ue,h.q.hc,hg,s0];linarith only[lev,h.q.hi,h.bi,h.q.he.2,h.q.hs,h.so,h.pay.pole.1,un,ue,h.q.hc,hg,hw,s0]
  intro k r e w a H G c b v i p T u h lev hb0 high
@@ -630,18 +629,18 @@ theorem uDNb:EvenRules53 32 ⟨49418186956,29640489420,-29692604089,15451326300,
  have hg:=high.hi
  have ie:=high.src
  obtain ⟨lm,la,lb⟩:=h.peak high.toHigh53
- have hw:r+1≤w:=high.hw;rcases ubV hb0 (by have:=R;omega) (2) with s0|s0;obtain s1|s1:=ubS M (by decide) 12;linarith only[lev,B,h.b0,I,Q,J,A,un,K,hg,high.eq,la,s0,s1];obtain s2|s2:=byA74 a 1;obtain s3|s3:=step53 a 2;rcases h.bucket hg with s4|⟨s4,s41⟩|⟨s4,s41⟩|⟨s4,s41⟩;obtain s5|s5:=step53 e 0;obtain s6|s6:=byA74 a 0;obtain s7|s7:=step53 a 0;rcases ubV hb0 (by have:=R;omega) (1) with s8|s8;linarith only[lev,B,D,N,J,A,un,K,high.w5,lm,la,s1,s7,s8];linarith only[lev,B,D,F,J,A,un,cm,ie,high.eq,s1,s4,s7,s8];obtain s8|s8:=ubS M (by decide) 13;linarith only[lev,D,I,J,A,un,K,hg,ie,high.eq,s0,s5,s7,s8];linarith only[lev,B,D,I,F,N,J,A,un,K,high.eq,s0,s3,s8];obtain s7|s7:=ubS M (by decide) 13;linarith only[lev,B,D,I,J,A,un,ya,K,hg,high.eq,s0,s5,s6,s7];linarith only[lev,B,D,I,F,N,J,A,un,K,high.eq,s0,s3,s7];rcases ubV hb0 (by have:=R;omega) (1) with s6|s6;linarith only[lev,B,D,N,J,A,un,K,high.w5,lm,la,s1,s3,s6];rcases h.vCases with s7|⟨s7,s71,s72,s73,s74,s75⟩;linarith only[lev,B,D,J,A,un,cm,high.eq,s1,s3,s4,s5,s6,s7]
- have s76:1≤e:=by have:=B;omega
+ have hw:r+1<=w:=high.hw;rcases ubV hb0 (by have:=R;omega) (2) with s0|s0;obtain s1|s1:=ubS M (by decide) 12;linarith only[lev,B,h.b0,I,Q,J,A,un,K,hg,high.eq,la,s0,s1];obtain s2|s2:=byA74 a 1;obtain s3|s3:=step53 a 2;rcases h.bucket hg with s4|⟨s4,s41⟩|⟨s4,s41⟩|⟨s4,s41⟩;obtain s5|s5:=step53 e 0;obtain s6|s6:=byA74 a 0;obtain s7|s7:=step53 a 0;rcases ubV hb0 (by have:=R;omega) (1) with s8|s8;linarith only[lev,B,D,N,J,A,un,K,high.w5,lm,la,s1,s7,s8];linarith only[lev,B,D,F,J,A,un,cm,ie,high.eq,s1,s4,s7,s8];obtain s8|s8:=ubS M (by decide) 13;linarith only[lev,D,I,J,A,un,K,hg,ie,high.eq,s0,s5,s7,s8];linarith only[lev,B,D,I,F,N,J,A,un,K,high.eq,s0,s3,s8];obtain s7|s7:=ubS M (by decide) 13;linarith only[lev,B,D,I,J,A,un,ya,K,hg,high.eq,s0,s5,s6,s7];linarith only[lev,B,D,I,F,N,J,A,un,K,high.eq,s0,s3,s7];rcases ubV hb0 (by have:=R;omega) (1) with s6|s6;linarith only[lev,B,D,N,J,A,un,K,high.w5,lm,la,s1,s3,s6];rcases h.vCases with s7|⟨s7,s71,s72,s73,s74,s75⟩;linarith only[lev,B,D,J,A,un,cm,high.eq,s1,s3,s4,s5,s6,s7]
+ have s76:1<=e:=by have:=B;omega
  linarith only[lev,B,D,J,A,un,K,high.w5,lm,la,s0,s1,s5,s73];linarith only[lev,B,D,N,J,A,un,yn,high.w5,lm,la,h.limit,h.oddLimit,s1,s41];linarith only[lev,B,D,F,N,J,A,un,high.w5,lm,la,s0,s4,s41];linarith only[lev,B,D,F,N,J,A,un,K,cm,high.w5,lm,la,s41];obtain s4|s4:=ubS M (by decide) 13;linarith only[lev,B,D,I,Q,J,A,un,K,hg,high.eq,s0,s3,s4];linarith only[lev,B,D,I,F,N,J,A,un,K,high.w5,s0,s4];obtain s3|s3:=ubS M (by decide) 13;linarith only[lev,B,D,I,Q,J,A,un,ya,K,hg,high.eq,s0,s2,s3];linarith only[lev,B,D,I,F,N,J,A,un,K,high.w5,s0,s3];rcases h.bucket hg with s1|⟨s1,s11⟩|⟨s1,s11⟩|⟨s1,s11⟩;rcases h.vCases with s2|⟨s2,s21,s22,s23,s24,s25⟩;obtain s3|s3:=byA74 a 1;obtain s4|s4:=ubS M (by decide) 10;linarith only[lev,D,Q,J,A,un,cm,high.w2,high.w5,lm,la,s0,s1,s4];obtain s5|s5:=ubS M (by decide) 11;linarith only[lev,D,F,A,un,cm,ie,high.eq,high.w5,lm,s0,s1,s2,s5];linarith only[lev,B,D,F,A,un,ay,cm,high.eq,high.w5,s0,s1,s2,s3,s5];obtain s4|s4:=step53 e 0;obtain s5|s5:=ubS M (by decide) 12;obtain s6|s6:=ubS M (by decide) 11;linarith only[lev,D,A,un,ya,cm,ie,high.w2,high.w5,lm,s0,s1,s2,s3,s6];obtain s7|s7:=byA74 a 2;linarith only[lev,B,D,F,A,un,ay,cm,high.eq,high.w5,s0,s1,s2,s6,s7]
  linarith only[lev,D,A,un,ya,cm,ie,high.eq,high.w5,s0,s1,s2,s4,s5,s7];obtain s6|s6:=ubS M (by decide) 22;obtain s7|s7:=byA74 a 20;obtain s8|s8:=ubS M (by decide) 13;obtain s9|s9:=byA74 a 4;obtain s10|s10:=step53 a 8;linarith only[lev,B,D,A,un,cm,ie,high.eq,high.w5,s0,s1,s2,s5,s10];linarith only[lev,D,A,un,K,cm,ie,high.eq,high.w5,s0,s2,s4,s8,s10];linarith only[lev,D,A,un,ya,cm,ie,high.eq,high.w5,lm,s0,s1,s2,s8,s9];obtain s9|s9:=byA74 a 6;obtain s10|s10:=step53 a 12;linarith only[lev,B,D,A,un,cm,ie,high.eq,high.w5,s0,s1,s2,s8,s10];obtain s11|s11:=ubS M (by decide) 14;linarith only[lev,D,F,A,un,cm,ie,high.eq,high.w5,s0,s1,s2,s10,s11];linarith only[lev,D,F,J,A,un,cm,ie,high.w5,s0,s1,s2,s11];obtain s10|s10:=ubS M (by decide) 14;linarith only[lev,D,J,A,un,ya,cm,ie,high.eq,high.w5,s0,s1,s2,s9,s10];linarith only[lev,B,D,J,A,un,cm,ie,high.w5,s0,s1,s2,s10];linarith only[lev,B,D,N,J,A,un,ya,K,cm,high.w5,lm,s0,s4,s7];linarith only[lev,B,D,F,N,J,A,un,cm,high.w5,lm,la,s1,s6];linarith only[lev,D,A,un,ya,cm,ie,high.w2,high.w5,lm,s0,s1,s2,s3,s4]
- have s26:1≤e:=by have:=B;omega
+ have s26:1<=e:=by have:=B;omega
  linarith only[lev,B,D,A,un,cm,high.eq,high.w2,high.w5,s0,s1,s2,s21,s26];linarith only[lev,B,D,N,J,A,un,yn,high.w5,lm,la,h.limit,h.oddLimit,s0,s11];rcases ubV hb0 (by have:=R;omega) (8) with s2|s2;obtain s3|s3:=ubS M (by decide) 31;linarith only[lev,B,D,I,Q,J,A,un,high.w5,lm,la,s1,s11,s3];linarith only[lev,B,D,I,J,A,un,high.eq,high.w5,lm,la,s11,s2,s3];linarith only[lev,B,D,I,F,J,A,un,cm,high.w5,lm,la,s11,s2];linarith only[lev,B,D,F,N,J,A,un,K,cm,high.w5,lm,la,s0,s11]
 theorem uDNc:EvenRules53 32 ⟨3841928214,2115855192,-2345176817,1166506008,786092945,-990726757,-1115400716,246281655,278202680,0,0,50000000000,100,0,0,0,0⟩:=by
  constructor
  intro k r e w a H c b v i p T u h lev hb0 hz cost
  have A:=h.pay.pole.1
  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics;norm_num[ubJ] at lev;simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add]
- obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz;change k-r+w=0∨H≤2*(k-r+w)∨2*(k-r+w)≤ -H at cost;rcases cost with t|t|t;linarith only[lev,h.q.hi,h.bi,h.q.hv.1,h.q.hs,h.so,A,ut,yn,h.q.hc,erz,t];linarith only[lev,h.bi,h.q.hK,h.q.he.2,h.so,A,uk,ue,yn,ay,h.q.hc,erz,az,t];linarith only[lev,h.bi,h.q.hK,h.q.he.2,h.so,A,uk,ue,yn,ay,h.q.hc,erz,az,t]
+ obtain ⟨ez,ezr,erz,kz,kwz,az,ar⟩:=h.noG hz;change k-r+w=0\/H<=2*(k-r+w)\/2*(k-r+w)<= -H at cost;rcases cost with t|t|t;linarith only[lev,h.q.hi,h.bi,h.q.hv.1,h.q.hs,h.so,A,ut,yn,h.q.hc,erz,t];linarith only[lev,h.bi,h.q.hK,h.q.he.2,h.so,A,uk,ue,yn,ay,h.q.hc,erz,az,t];linarith only[lev,h.bi,h.q.hK,h.q.he.2,h.so,A,uk,ue,yn,ay,h.q.hc,erz,az,t]
  intro k r e w a H G c b v i p T u h lev hb0 hg ie hw
  have A:=h.pay.pole.1
  have B:=h.q.he.2
@@ -650,7 +649,7 @@ theorem uDNc:EvenRules53 32 ⟨3841928214,2115855192,-2345176817,1166506008,7860
  have I:=h.bi
  have J:=h.so
  obtain ⟨re,un,um,ut,uv,av,uk,ur,ue,yn,ya,ay,cm,rb⟩:=h.basics;norm_num[ubJ] at lev;simp only[Line53.price,Line53.val,zero_mul,mul_zero,add_zero,zero_add];rcases ubV hb0 (by have:=h.q.hH;omega) (0) with s0|s0;obtain s1|s1:=step53 w (-1);linarith only[lev,F,I,B,J,A,un,ue,yn,D,hg,hw,s0,s1];rcases h.vCases with s2|⟨s2,s21,s22,s23,s24,s25⟩;obtain s3|s3:=step53 w 0;rcases ubV hb0 (by have:=h.q.hH;omega) (-1) with s4|s4;linarith only[lev,F,I,B,h.q.hs,J,A,un,ue,yn,D,hg,hw,s4];linarith only[lev,F,I,B,J,A,un,ue,yn,D,hg,s2,s3,s4];obtain s4|s4:=step53 i 0;obtain s5|s5:=h.byR74 0;linarith only[lev,I,h.q.hv.1,B,J,A,ut,yn,D,hg,s0,s3,s4,s5];linarith only[lev,F,I,B,h.q.hs,J,A,ut,yn,D,hg,hw,s0,s5];linarith only[lev,I,h.q.hv.1,B,re,J,A,ut,yn,D,hg,hw,s0,s4]
- have s26:1≤e:=by have:=F;omega
+ have s26:1<=e:=by have:=F;omega
  linarith only[lev,F,I,B,re,J,A,ue,yn,D,hg,hw,s0,s23];linarith only[lev,F,I,h.q.hv.2,B,J,A,un,ue,yn,D,hg,hw,s0]
  intro k r e w a H G c b v i p T u h lev hb0 high
  have A:=h.pay.pole.1
@@ -667,10 +666,10 @@ theorem uDNc:EvenRules53 32 ⟨3841928214,2115855192,-2345176817,1166506008,7860
  have hg:=high.hi
  have ie:=high.src
  obtain ⟨lm,la,lb⟩:=h.peak high.toHigh53
- have hw:r+1≤w:=high.hw;rcases ubV hb0 (by have:=Q;omega) (2) with s0|s0;obtain s1|s1:=ubS M (by decide) 12;linarith only[lev,h.b0,I,D,J,A,ut,yn,ay,K,hg,high.eq,la,s0,s1];obtain s2|s2:=byA74 a 1;obtain s3|s3:=step53 a 2;rcases h.bucket hg with s4|⟨s4,s41⟩|⟨s4,s41⟩|⟨s4,s41⟩;obtain s5|s5:=step53 e 0;obtain s6|s6:=byA74 a 0;obtain s7|s7:=step53 a 0;linarith only[lev,B,F,I,J,A,ut,yn,cm,high.eq,la,s0,s1,s4,s7];obtain s8|s8:=ubS M (by decide) 13;linarith only[lev,B,F,I,J,A,ut,yn,K,hg,high.eq,s0,s5,s7,s8];linarith only[lev,B,F,I,J,A,ut,ay,K,high.eq,la,s0,s3,s5,s8];linarith only[lev,B,F,I,J,A,ut,ay,K,high.eq,la,s0,s1,s5,s6];rcases ubV hb0 (by have:=Q;omega) (1) with s6|s6;linarith only[lev,B,F,D,h.q.hs,A,ut,ay,K,high.w5,lm,la,s1,s3,s6];rcases N with s7|⟨s7,s71,s72,s73,s74,s75⟩;linarith only[lev,B,F,J,A,ut,ay,cm,high.eq,s1,s3,s4,s5,s6,s7]
- have s76:1≤e:=by have:=B;omega
+ have hw:r+1<=w:=high.hw;rcases ubV hb0 (by have:=Q;omega) (2) with s0|s0;obtain s1|s1:=ubS M (by decide) 12;linarith only[lev,h.b0,I,D,J,A,ut,yn,ay,K,hg,high.eq,la,s0,s1];obtain s2|s2:=byA74 a 1;obtain s3|s3:=step53 a 2;rcases h.bucket hg with s4|⟨s4,s41⟩|⟨s4,s41⟩|⟨s4,s41⟩;obtain s5|s5:=step53 e 0;obtain s6|s6:=byA74 a 0;obtain s7|s7:=step53 a 0;linarith only[lev,B,F,I,J,A,ut,yn,cm,high.eq,la,s0,s1,s4,s7];obtain s8|s8:=ubS M (by decide) 13;linarith only[lev,B,F,I,J,A,ut,yn,K,hg,high.eq,s0,s5,s7,s8];linarith only[lev,B,F,I,J,A,ut,ay,K,high.eq,la,s0,s3,s5,s8];linarith only[lev,B,F,I,J,A,ut,ay,K,high.eq,la,s0,s1,s5,s6];rcases ubV hb0 (by have:=Q;omega) (1) with s6|s6;linarith only[lev,B,F,D,h.q.hs,A,ut,ay,K,high.w5,lm,la,s1,s3,s6];rcases N with s7|⟨s7,s71,s72,s73,s74,s75⟩;linarith only[lev,B,F,J,A,ut,ay,cm,high.eq,s1,s3,s4,s5,s6,s7]
+ have s76:1<=e:=by have:=B;omega
  linarith only[lev,B,F,J,A,ut,ay,K,high.w5,lm,la,s0,s1,s71,s73];linarith only[lev,B,F,D,A,ut,ue,ay,high.w5,lm,la,s0,s1,s3,s41];linarith only[lev,B,F,D,h.q.hs,A,ut,ay,high.w5,lm,la,s0,s3,s4,s41];linarith only[lev,B,F,D,A,ut,ue,ay,cm,high.w5,lm,la,s0,s1,s3,s41];obtain s4|s4:=ubS M (by decide) 13;linarith only[lev,B,F,I,D,J,A,ut,ay,K,hg,high.eq,s0,s3,s4];linarith only[lev,B,F,I,D,h.q.hs,J,A,ut,ay,K,high.eq,la,s0,s4];linarith only[lev,B,F,I,D,J,A,ut,ay,K,high.eq,la,s0,s1,s2];rcases h.bucket hg with s1|⟨s1,s11⟩|⟨s1,s11⟩|⟨s1,s11⟩;rcases N with s2|⟨s2,s21,s22,s23,s24,s25⟩;obtain s3|s3:=byA74 a 1;obtain s4|s4:=ubS M (by decide) 10;linarith only[lev,F,h.q.hv.2,D,A,ut,yn,cm,high.eq,high.w2,high.w5,lm,s0,s1,s4];linarith only[lev,B,F,A,ut,yn,ay,cm,high.eq,high.w5,lm,s0,s1,s2,s4];linarith only[lev,F,h.q.hv.2,D,J,A,ut,cm,high.w2,high.w5,s0,s1,s2,s3]
- have s26:1≤e:=by have:=B;omega
+ have s26:1<=e:=by have:=B;omega
  linarith only[lev,B,F,D,A,ut,ay,cm,high.eq,high.w2,high.w5,s0,s1,s2,s21];linarith only[lev,B,F,D,J,A,ut,uv,ue,ay,high.w5,lm,la,s0,s11];rcases ubV hb0 (by have:=Q;omega) (8) with s2|s2;obtain s3|s3:=ubS M (by decide) 31;linarith only[lev,B,F,D,A,ut,yn,ay,high.w2,high.w5,lm,la,s1,s11,s3];rcases N with s4|⟨s4,s41,s42,s43,s44,s45⟩;obtain s5|s5:=byA74 a 0;obtain s6|s6:=step53 e 0;linarith only[lev,B,F,J,A,ut,yn,high.eq,high.w5,lm,la,s11,s2,s3,s6];rcases ubV hb0 (by have:=Q;omega) (7) with s7|s7;linarith only[lev,B,F,I,D,J,A,ut,ay,high.w5,lm,la,s11,s3,s7];linarith only[lev,B,F,J,A,ut,ay,cm,high.eq,s1,s3,s4,s5,s6,s7];linarith only[lev,B,F,I,D,J,A,ut,ya,high.eq,lm,s1,s11,s2,s5]
- have s46:1≤e:=by have:=B;omega
+ have s46:1<=e:=by have:=B;omega
  linarith only[lev,B,F,A,ut,ay,high.eq,high.w2,high.w5,la,s11,s2,s3,s41,s43];linarith only[lev,B,F,D,J,A,ut,uv,ay,cm,high.w5,lm,la,s11,s2];linarith only[lev,B,F,D,J,A,ut,uv,ue,ay,cm,high.w5,lm,la,s11]

@@ -5,6 +5,7 @@ import ProximityPrize.SubmissionBinaryLower.AffineZero68
 import ProximityPrize.SubmissionBinaryLower.Rates85LocalPay72PriceProofG25663x236
 set_option Elab.async false
 set_option linter.all false
+noncomputable section
 open ProximityPrize.SubmissionBinaryLower.LPR
 section ProofsLocalPay71PriceProofF12863x51gen71s0r0
 namespace ProximityPrize.SubmissionBinaryLower.ube.ubf

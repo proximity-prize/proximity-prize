@@ -4,6 +4,7 @@ import Mathlib.RingTheory.PowerSeries.Order
 import Mathlib.RingTheory.PowerSeries.Inverse
 set_option Elab.async false
 set_option linter.all false
+noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.ucD
 open Polynomial ubi ucn
 open scoped Classical BigOperators
@@ -13,7 +14,7 @@ variable {K:Type*} [Field K] [CharP K 2]
 noncomputable def sectionTail (s:K[X]):K[X]:=s /ₘ X
 theorem uABv (s:K[X]):s=C (s.eval 0)+X*sectionTail s:=by
  simpa [sectionTail,modByMonic_X] using (modByMonic_add_div s X).symm
-noncomputable def JetTree.reward:{h:ℕ}→ JetTree K[X] h→ K[X]→ℕ
+noncomputable def JetTree.reward:{h:ℕ}-> JetTree K[X] h-> K[X]->ℕ
  | 0,t,s=> if t.1.eval 0=s.eval 0 then t.2 else 0
  | _+1,t,s=> if t.1.eval 0=s.eval 0 then
    t.2.1+(t.2.2.map (fun child=> child.reward (sectionTail s))).sum else 0
@@ -32,25 +33,25 @@ structure Extraction (B:ℕ) (p q:BiPoly K) (cap:ℕ) where
  trees:List (JetTree K[X] B)
  admissible: ∀ t∈trees,t.admissible baseRed
  distinct:trees.Pairwise (fun t u=> baseRed t.center≠baseRed u.center)
- mass:(trees.map JetTree.mass).sum≤ cap
+ mass:(trees.map JetTree.mass).sum<= cap
  left: ∀ t∈trees,t.satisfies X p
  right: ∀ t∈trees,t.satisfies X q
- earns: ∀ s:K[X],p.eval s≠0→ulg p q s≤ B →
+ earns: ∀ s:K[X],p.eval s≠0->ulg p q s<= B ->
   (trees.map (fun t=> t.reward s)).sum=ulg p q s
 structure ExtractionRoots (B:ℕ) (p q:BiPoly K) (cap:ℕ) where
  core:Extraction B p q cap
- roots: ∀ y:K,0< B→(residue p).eval y=0→(residue q).eval y=0 →
+ roots: ∀ y:K,0< B->(residue p).eval y=0->(residue q).eval y=0 ->
   ∃ t∈core.trees,t.center=C y
- exactRoots: ∀ t∈core.trees,∃ y:K,t.center=C y ∧
-  OrdinaryOrder (shiftBi 0 y p) t.mass∧OrdinaryOrder (shiftBi 0 y q) t.mass ∧
-  (¬OrdinaryOrder (shiftBi 0 y p) (t.mass+1)∨¬OrdinaryOrder (shiftBi 0 y q) (t.mass+1))
-private theorem uBOk {A:Type*} (T:Finset A) (f:A→ℕ):
+ exactRoots: ∀ t∈core.trees,∃ y:K,t.center=C y /\
+  OrdinaryOrder (shiftBi 0 y p) t.mass/\OrdinaryOrder (shiftBi 0 y q) t.mass /\
+  (¬OrdinaryOrder (shiftBi 0 y p) (t.mass+1)\/¬OrdinaryOrder (shiftBi 0 y q) (t.mass+1))
+private theorem uBOk {A:Type*} (T:Finset A) (f:A->ℕ):
   (T.toList.map f).sum=∑ a∈T,f a:=
  Multiset.sum_map_toList _ _
 noncomputable def uAeK (B:ℕ) (p q:BiPoly K) (cap:ℕ)
   (pn:p≠0) (qn:q≠0)
-  (primitive:(residue p≠0∧(residue p).natDegree≤ cap) ∨
-   (residue q≠0∧(residue q).natDegree≤ cap)):
+  (primitive:(residue p≠0/\(residue p).natDegree<= cap) \/
+   (residue q≠0/\(residue q).natDegree<= cap)):
   ExtractionRoots B p q cap:=by
  classical
  induction B generalizing p q cap with
@@ -65,8 +66,8 @@ noncomputable def uAeK (B:ℕ) (p q:BiPoly K) (cap:ℕ)
    split_ifs with z
    ·exact (primitive.resolve_left (by simp[z])).1
    ·exact z
-  let S:=f.roots.toFinset.filter (fun y=> (residue p).eval y=0∧(residue q).eval y=0)
-  have root (y:K):y∈S↔(residue p).eval y=0∧(residue q).eval y=0:=by
+  let S:=f.roots.toFinset.filter (fun y=> (residue p).eval y=0/\(residue q).eval y=0)
+  have root (y:K):y∈S↔(residue p).eval y=0/\(residue q).eval y=0:=by
    constructor
    ·exact fun h=> (Finset.mem_filter.mp h).2
    ·intro h
@@ -78,8 +79,8 @@ noncomputable def uAeK (B:ℕ) (p q:BiPoly K) (cap:ℕ)
    ((root y.val).mp y.property).1 ((root y.val).mp y.property).2
   choose m v w props using ex
   have normalized (y:S):
-    (residue (v y)≠0∧(residue (v y)).natDegree≤ m y) ∨
-     (residue (w y)≠0∧(residue (w y)).natDegree≤ m y):=by
+    (residue (v y)≠0/\(residue (v y)).natDegree<= m y) \/
+     (residue (w y)≠0/\(residue (w y)).natDegree<= m y):=by
    rcases props y with ⟨_,op,oq,ex,ep,eq,_⟩
    exact ex.elim (fun t=> Or.inl
     ⟨uxE _ _ _ op t ep,uzK _ _ _ ep⟩)
@@ -103,7 +104,7 @@ noncomputable def uAeK (B:ℕ) (p q:BiPoly K) (cap:ℕ)
   ·let M (y:K):=if hy:y∈S then m ⟨y,hy⟩ else 0
    have t:(L.map JetTree.mass).sum=∑ y∈S,M y:=by
     simp only[L,List.map_map,uBOk]
-    rw[←Finset.sum_attach S M]
+    rw[<-Finset.sum_attach S M]
     apply Finset.sum_congr rfl
     intro y _
     change m y=M y.val
@@ -118,13 +119,13 @@ noncomputable def uAeK (B:ℕ) (p q:BiPoly K) (cap:ℕ)
    obtain ⟨y,rfl⟩:=site t ht
    refine ⟨v y,?_,(E y).left⟩
    have z:=(props y).2.2.2.2.1
-   rw[uA9f,←C_pow] at z
+   rw[uA9f,<-C_pow] at z
    exact z
   ·intro t ht
    obtain ⟨y,rfl⟩:=site t ht
    refine ⟨w y,?_,(E y).right⟩
    have z:=(props y).2.2.2.2.2.1
-   rw[uA9f,←C_pow] at z
+   rw[uA9f,<-C_pow] at z
    exact z
   ·intro s sn sc
    have sumL:(L.map (fun t=> t.reward s)).sum=∑ y∈S.attach,(T y).reward s:=by
@@ -170,7 +171,7 @@ open scoped Classical BigOperators
 section
 variable {R S k:Type*} [CommRing R] [IsDomain R]
  [CommRing S] [IsDomain S] [Field k]
-def JetTree.map (φ:R→+*S):{h:ℕ}→ JetTree R h→ JetTree S h
+def JetTree.map (φ:R→+*S):{h:ℕ}-> JetTree R h-> JetTree S h
  | 0,t=> (φ t.1,t.2)
  | _+1,t=> (φ t.1,t.2.1,t.2.2.map (JetTree.map φ))
 @[simp] theorem JetTree.map_center (φ:R→+*S) {h:ℕ} (t:JetTree R h):
@@ -184,7 +185,7 @@ def JetTree.map (φ:R→+*S):{h:ℕ}→ JetTree R h→ JetTree S h
  | succ h ih=>
   change t.2.1^2+((t.2.2.map (JetTree.map φ)).map JetTree.squareMass).sum=_
   rw[List.map_map]
-  have e:(JetTree.squareMass ∘ JetTree.map φ:JetTree R h→ℕ)=JetTree.squareMass:=by
+  have e:(JetTree.squareMass ∘ JetTree.map φ:JetTree R h->ℕ)=JetTree.squareMass:=by
    funext c
    exact ih c
   rw[e]
@@ -194,12 +195,12 @@ theorem JetTree.map_admissible (φ:R→+*S) (r:S→+*k) {h:ℕ} (t:JetTree R h)
  induction h with
  | zero=> exact good
  | succ h ih=>
-  change 0< t.2.1∧((t.2.2.map (JetTree.map φ)).map JetTree.mass).sum≤ t.2.1 ∧
-   (t.2.2.map (JetTree.map φ)).Pairwise (fun a b=> r a.center≠r b.center) ∧
+  change 0< t.2.1/\((t.2.2.map (JetTree.map φ)).map JetTree.mass).sum<= t.2.1 /\
+   (t.2.2.map (JetTree.map φ)).Pairwise (fun a b=> r a.center≠r b.center) /\
    ∀ c∈t.2.2.map (JetTree.map φ),c.admissible r
   refine ⟨good.1,?_,?_,?_⟩
   ·rw[List.map_map]
-   have e:(JetTree.mass ∘ JetTree.map φ:JetTree R h→ℕ)=JetTree.mass:=by
+   have e:(JetTree.mass ∘ JetTree.map φ:JetTree R h->ℕ)=JetTree.mass:=by
     funext c
     exact JetTree.map_mass φ c
    rw[e]
@@ -237,7 +238,7 @@ section
 variable {R k:Type*} [CommRing R] [IsDomain R] [Field k]
 local notation (priority := high) "X" => Polynomial.X
 theorem uBAk (f g:R[X]) (d e:ℕ) (fn:f≠0)
-  (fd:f.natDegree≤ d) (gd:g.natDegree≤ e) (c:R) (l:ℕ):
+  (fd:f.natDegree<= d) (gd:g.natDegree<= e) (c:R) (l:ℕ):
   resultant (f*(X-C c)^l) g (d+l) e =
    resultant f g d e*(g.eval c)^l:=by
  let p:R[X]:=(X-C c)^l
@@ -252,26 +253,26 @@ theorem uBAk (f g:R[X]) (d e:ℕ) (fn:f≠0)
   _=(-1)^(e*k)*(g.coeff e)^k*resultant (f*p) g (f.natDegree+l) e:=
    resultant_add_left_deg _ _ _ _ _ fm.le
   _=(-1)^(e*k)*(g.coeff e)^k*(resultant f g f.natDegree e*(g.eval c)^l):=by
-   rw[←degp,resultant_mul_left _ _ _ _ gd,degp]
+   rw[<-degp,resultant_mul_left _ _ _ _ gd,degp]
    exact congrArg (fun a:R=> (-1)^(e*k)*(g.coeff e)^k*(resultant f g f.natDegree e*a))
     (resultant_X_sub_C_pow_left c g l e gd)
   _=_:=by
-   rw[←d₀,resultant_add_left_deg _ _ _ _ _ le_rfl]
+   rw[<-d₀,resultant_add_left_deg _ _ _ _ _ le_rfl]
    ring
 theorem uCEe (π:R) (pn:π≠0)
-  (red:R→+*k) (redπ:red π=0) (units: ∀ x,red x≠0→ IsUnit x)
-  {h n:ℕ} (F:Fin n→ JetTree R h)
+  (red:R→+*k) (redπ:red π=0) (units: ∀ x,red x≠0-> IsUnit x)
+  {h n:ℕ} (F:Fin n-> JetTree R h)
   (ad: ∀ i,(F i).admissible red)
   (separated:Pairwise fun i j=> red (F i).center≠red (F j).center)
   (f g:R[X]) (d e:ℕ) (dp:0< d) (ep:0< e)
-  (fd:f.natDegree≤ d) (gd:g.natDegree≤ e)
+  (fd:f.natDegree<= d) (gd:g.natDegree<= e)
   (fne:f≠0) (c:R) (reg:IsUnit (g.eval c))
-  (fits_e:(∑ i,(F i).mass)≤ e)
+  (fits_e:(∑ i,(F i).mass)<= e)
   (hf: ∀ i,(F i).satisfies π f) (hg: ∀ i,(F i).satisfies π g):
   π^(∑ i,(F i).squareMass)∣resultant f g d e:=by
  let p:R[X]:=(X-C c)^e
  have pd:p.natDegree=e:=by simp[p,natDegree_pow]
- have le:(f*p).natDegree≤ d+e:=natDegree_mul_le.trans (by rw[pd];omega)
+ have le:(f*p).natDegree<= d+e:=natDegree_mul_le.trans (by rw[pd];omega)
  have H:=uCEd π pn red redπ units F ad separated
   (f*p) g (d+e) e (by omega) ep le gd (by omega) fits_e
   (fun i=> JetTree.mul_right π _ _ p (hf i)) hg
@@ -300,11 +301,11 @@ theorem uAUl {B:ℕ} {p q:BiPoly K} {d e:ℕ}
   (trees:List (JetTree K[X] B))
   (adm: ∀ t∈trees,t.admissible (evalRingHom 0:K[X]→+*K))
   (dist:trees.Pairwise (fun t u=> t.center.eval 0≠u.center.eval 0))
-  (mass:(trees.map JetTree.mass).sum≤ e)
+  (mass:(trees.map JetTree.mass).sum<= e)
   (left: ∀ t∈trees,t.satisfies (X:K[X]) p)
   (right: ∀ t∈trees,t.satisfies (X:K[X]) q)
   (dp:0< d) (ep:0< e)
-  (pd:p.natDegree≤ d) (qd:q.natDegree≤ e) (pn:p≠0)
+  (pd:p.natDegree<= d) (qd:q.natDegree<= e) (pn:p≠0)
   (c:K) (reg:(residue q).eval c≠0):
   (X:K[X])^((trees.map JetTree.squareMass).sum)∣resultant p q d e:=by
  classical
@@ -316,7 +317,7 @@ theorem uAUl {B:ℕ} {p q:BiPoly K} {d e:ℕ}
  have sep:Pairwise fun i j=> red (F i).center≠red (F j).center:=by
   intro i j ne
   have h (i:Fin trees.length):red (F i).center=(trees.get i).center.eval 0:=by
-   rw[JetTree.map_center,←RingHom.comp_apply,red_phi]
+   rw[JetTree.map_center,<-RingHom.comp_apply,red_phi]
    rfl
   rw[h,h]
   rcases lt_or_gt_of_ne ne with l | l
@@ -324,26 +325,26 @@ theorem uAUl {B:ℕ} {p q:BiPoly K} {d e:ℕ}
   ·exact Ne.symm (List.pairwise_iff_get.mp dist _ _ l)
  have ms:(∑ i,(F i).mass)=(trees.map JetTree.mass).sum:=by
   simp only[F,JetTree.map_mass]
-  rw[←List.sum_ofFn]
+  rw[<-List.sum_ofFn]
   congr 1
   exact (List.ofFn_getElem_eq_map trees JetTree.mass)
  have sq:(∑ i,(F i).squareMass)=(trees.map JetTree.squareMass).sum:=by
   simp only[F,JetTree.map_squareMass]
-  rw[←List.sum_ofFn]
+  rw[<-List.sum_ofFn]
   congr 1
   exact (List.ofFn_getElem_eq_map trees JetTree.squareMass)
  have hπ:φ (X:K[X])=PowerSeries.X:=Polynomial.coe_X
  have pF (i:Fin trees.length):(F i).satisfies PowerSeries.X (p.map φ):=by
-  rw[←hπ]
+  rw[<-hπ]
   exact JetTree.map_satisfies φ _ _ _ (left _ (mem i))
  have qF (i:Fin trees.length):(F i).satisfies PowerSeries.X (q.map φ):=by
-  rw[←hπ]
+  rw[<-hπ]
   exact JetTree.map_satisfies φ _ _ _ (right _ (mem i))
  have n:p.map φ≠0:=fun z=> pn ((Polynomial.map_injective φ (Polynomial.coe_injective K))
    (by simpa only [Polynomial.map_zero] using z))
  have eQ:red ((q.map (φ:K[X]→+*PowerSeries K)).eval (PowerSeries.C c)) =
    (residue q).eval c:=by
-  rw[←eval₂_at_apply (p:=q.map (φ:K[X]→+*PowerSeries K)) red,eval₂_map,red_phi,←eval_map]
+  rw[<-eval₂_at_apply (p:=q.map (φ:K[X]→+*PowerSeries K)) red,eval₂_map,red_phi,<-eval_map]
   simp
  have H:=uCEe PowerSeries.X PowerSeries.X_ne_zero red
   (by simp) ps_unit F ad sep _ _ d e dp ep (natDegree_map_le.trans pd)
@@ -356,14 +357,14 @@ theorem uAUl {B:ℕ} {p q:BiPoly K} {d e:ℕ}
   (PowerSeries.X_pow_dvd_iff.mp H) j hj
 theorem Extraction.resultant_budget_left {B:ℕ} {p q:BiPoly K} {d e:ℕ}
   (E:Extraction B p q e) (dp:0< d) (ep:0< e)
-  (pd:p.natDegree≤ d) (qd:q.natDegree≤ e) (pn:p≠0)
+  (pd:p.natDegree<= d) (qd:q.natDegree<= e) (pn:p≠0)
   (c:K) (reg:(residue q).eval c≠0):
   (X:K[X])^((E.trees.map JetTree.squareMass).sum)∣resultant p q d e:=
  uAUl E.trees E.admissible E.distinct E.mass E.left E.right
   dp ep pd qd pn c reg
 theorem Extraction.resultant_budget_right {B:ℕ} {p q:BiPoly K} {d e:ℕ}
   (E:Extraction B p q d) (dp:0< d) (ep:0< e)
-  (pd:p.natDegree≤ d) (qd:q.natDegree≤ e) (qn:q≠0)
+  (pd:p.natDegree<= d) (qd:q.natDegree<= e) (qn:q≠0)
   (c:K) (reg:(residue p).eval c≠0):
   (X:K[X])^((E.trees.map JetTree.squareMass).sum)∣resultant p q d e:=by
  have H:=uAUl E.trees E.admissible E.distinct E.mass E.right E.left
@@ -371,9 +372,9 @@ theorem Extraction.resultant_budget_right {B:ℕ} {p q:BiPoly K} {d e:ℕ}
  rw[resultant_comm q p e d] at H
  exact (IsUnit.dvd_mul_left (isUnit_one.neg.pow _)).mp H
 theorem uAup [Infinite K] (B:ℕ) (p q:BiPoly K) (d e:ℕ)
-  (dp:0< d) (ep:0< e) (pd:p.natDegree≤ d) (qd:q.natDegree≤ e)
-  (pn:p≠0) (qn:q≠0) (prim:residue p≠0∨residue q≠0):
-  ∃ cap,cap≤ max d e∧∃ E:ExtractionRoots B p q cap,
+  (dp:0< d) (ep:0< e) (pd:p.natDegree<= d) (qd:q.natDegree<= e)
+  (pn:p≠0) (qn:q≠0) (prim:residue p≠0\/residue q≠0):
+  ∃ cap,cap<= max d e/\∃ E:ExtractionRoots B p q cap,
    (X:K[X])^((E.core.trees.map JetTree.squareMass).sum)∣resultant p q d e:=by
  have site (s:K[X]) (ne:s≠0): ∃ c,s.eval c≠0:=by
   by_contra! all
@@ -389,7 +390,7 @@ end
 section
 variable {K:Type*} [Field K] [CharP K 2]
 abbrev Event (K:Type*):=List K × ℕ
-noncomputable def JetTree.entries:{h:ℕ}→ JetTree K[X] h→ List (Event K)
+noncomputable def JetTree.entries:{h:ℕ}-> JetTree K[X] h-> List (Event K)
  | 0,t=> [([t.1.eval 0],t.2)]
  | _+1,t=>
   ([t.1.eval 0],t.2.1)::
@@ -401,7 +402,7 @@ theorem u2w (s:K[X]) (i:ℕ):
  conv_rhs=> rw[uABv s]
  simp[coeff_add,coeff_X_mul]
 theorem us6 (y:K) (c:List K) (s:K[X]):
-  keyMatches (y::c) s↔y=s.eval 0∧keyMatches c (sectionTail s):=by
+  keyMatches (y::c) s↔y=s.eval 0/\keyMatches c (sectionTail s):=by
  constructor
  ·intro h
   refine ⟨?_,?_⟩
@@ -413,7 +414,7 @@ theorem us6 (y:K) (c:List K) (s:K[X]):
   induction i using Fin.cases with
   | zero=> simpa [coeff_zero_eq_eval_zero] using hy.symm
   | succ i=> simpa [u2w] using h i
-private theorem uAGB {A B:Type*} (f:A→ List B) (g:B→ℕ) (L:List A):
+private theorem uAGB {A B:Type*} (f:A-> List B) (g:B->ℕ) (L:List A):
   ((L.flatMap f).map g).sum=(L.map (fun a=> ((f a).map g).sum)).sum:=by
  induction L with
  | nil=> rfl
@@ -505,8 +506,8 @@ theorem JetTree.entries_pos {h:ℕ} (t:JetTree K[X] h)
   ·obtain ⟨c,ct,hc⟩:=List.mem_flatMap.mp he
    obtain ⟨v,vc,rfl⟩:=List.mem_map.mp hc
    exact ih c (good.2.2.2 _ ct) v vc
-private theorem uBAr {A B:Type*} (rel:B→ B→ Prop)
-  (L:List A) (f:A→ List B) (inner: ∀ a∈L,(f a).Pairwise rel)
+private theorem uBAr {A B:Type*} (rel:B-> B-> Prop)
+  (L:List A) (f:A-> List B) (inner: ∀ a∈L,(f a).Pairwise rel)
   (cross:L.Pairwise (fun a b=> ∀ x∈f a,∀ y∈f b,rel x y)):
   (L.flatMap f).Pairwise rel:=by
  induction L with

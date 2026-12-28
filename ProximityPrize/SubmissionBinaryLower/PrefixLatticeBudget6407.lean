@@ -2,6 +2,7 @@ import Mathlib.RingTheory.Polynomial.Resultant.Basic
 import Mathlib.Data.Nat.Choose.Basic
 set_option Elab.async false
 set_option linter.all false
+noncomputable section
 namespace ProximityPrize.SubmissionBinaryLower.ucD
 open Polynomial
 open scoped Classical BigOperators
