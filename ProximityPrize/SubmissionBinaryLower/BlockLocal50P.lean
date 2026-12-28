@@ -1,12 +1,12 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativeCompanionCuts6430
 import Mathlib.Tactic.IntervalCases
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 section
 section
 set_option maxHeartbeats 1350000
 set_option maxRecDepth 6800
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
+namespace ProximityPrize.SubmissionBinaryLower.ubQ.ucs
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b v H Ex U ξ ψ:ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
 theorem row50T (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
@@ -86,12 +86,12 @@ theorem row50T (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
  have eq:=po low
  clear * - low eq sharp hθ hq ho gm hm ha e1 i1 y1 opos high
  by_cases pos:0≤θ-(m+1)/2-a-e+i<;>omega
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
+end ProximityPrize.SubmissionBinaryLower.ubQ.ucs
 end
 section
 set_option maxHeartbeats 3500000
 set_option maxRecDepth 6800
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
+namespace ProximityPrize.SubmissionBinaryLower.ubQ.ucs
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b v H Ex U ξ ψ:ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
 theorem row50E (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
@@ -278,12 +278,12 @@ theorem row50E (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
   have ey:y=0:=by clear * - edge sm hy ea;omega
   have d2:2≤ d:=by clear * - em sm pr ey;omega
   clear * - em sm ey ea d2 je go hz ho rel zz endcost;omega
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
+end ProximityPrize.SubmissionBinaryLower.ubQ.ucs
 end
 section
 set_option maxHeartbeats 1350000
 set_option maxRecDepth 6800
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
+namespace ProximityPrize.SubmissionBinaryLower.ubQ.ucs
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b v H Ex U ξ ψ:ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
 theorem row50P (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
@@ -346,7 +346,7 @@ theorem row50P (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
  by_contra! neg
  have cut:m≤3:=by clear * - vv neg kk bs ha az;omega
  have par2:m=0∨m=2:=by clear * - vv neg kd bs ha az cut hm; omega
- rcases par2 with mm|mm
+ obtain mm|mm:=par2
  ·have aa:a=0:=by clear * - hp heavy mm hi ha; omega
   clear * - tt pay aa mm rl hi kk bs neg boost
   rcases (show i=0∨i=1 by omega) with x|x<;>omega

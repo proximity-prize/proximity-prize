@@ -1,10 +1,10 @@
 import Mathlib.Algebra.Order.Ring.Abs
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 /-! Bounded positional representation of integer linear forms. -/
-namespace ProximityPrize.SubmissionBinaryLower.IntSum69
+namespace ProximityPrize.SubmissionBinaryLower.uAYu
 open Int.Internal.Linear
 open Lean (RArray)
 abbrev base67 : ℤ := 536870912
@@ -215,22 +215,22 @@ theorem excess {c : Context} {x : Code} (p : Can c x) (b : over x) : False := by
 /-- The low eleven bits in a slot select a hypothesis and projection.
 The remaining bits give the multiplier. The soundness proof works for
 every packet and does not assume any property of the encoding. -/
-def packetTerm68 (g : Store) (bits packet i : Nat) : Code :=
+def uq0 (g : Store) (bits packet i : Nat) : Code :=
  let z := packet >>> (i * bits)
  let a := (z % (1 <<< bits)) / 2048
  mul (Int.ofNat a) (row (project (Nat.beq (z % 2) 1) (g (z / 2 % 1024))))
 
 noncomputable def payment (g : Store) (bits n packet : Nat) : Code :=
  Nat.rec (motive := fun _ => Code) (atom 0)
-  (fun i acc => inc (packetTerm68 g bits packet i) acc) n
+  (fun i acc => inc (uq0 g bits packet i) acc) n
 
 theorem nonpos {c : Context} {g : Store} (h : known c g) (b n k : Nat) :
  Can c (payment g b n k) := by
  induction n with
  | zero => exact zero_ok _
  | succ n ih =>
-   change Can c (inc (packetTerm68 g b k n) (payment g b n k))
-   unfold packetTerm68
+   change Can c (inc (uq0 g b k n) (payment g b n k))
+   unfold uq0
    exact combine _ (extract (h _) _) ih
 inductive Proof where
  | step (i : Nat) (l r : Proof)
@@ -239,27 +239,27 @@ inductive Proof where
 positions of the initial context have a second address, starting at 512.
 Both contexts contain true formulas, so soundness is independent of the
 choice of address. -/
-def direct68 (initial g : Store) : Store :=
+def uqs (initial g : Store) : Store :=
  fun i => bif Nat.ble 512 i then initial (i-512) else g i
 
-theorem direct68_known {c : Context} {initial g : Store}
+theorem u1y {c : Context} {initial g : Store}
  (h₀ : known c initial) (h : known c g) :
- known c (direct68 initial g) := by
+ known c (uqs initial g) := by
  intro i
- unfold direct68
+ unfold uqs
  cases Nat.ble 512 i
  ·exact h i
  ·exact h₀ (i-512)
 
 noncomputable def valid (initial g : Store) : Proof → Bool
- | .sum b n k => over (payment (direct68 initial g) b n k)
+ | .sum b n k => over (payment (uqs initial g) b n k)
  | .step i p q => valid initial (follow g i false) p && valid initial (follow g i true) q
 
 theorem impossible {c : Context} {initial g : Store} (h₀ : known c initial)
  (t : Proof) (h : known c g) (check : valid initial g t) : False := by
  induction t generalizing g with
  | sum b n k =>
-   exact excess (nonpos (direct68_known h₀ h) b n k) check
+   exact excess (nonpos (u1y h₀ h) b n k) check
  | step i p q ih jh =>
    rw [valid, Bool.and_eq_true] at check
    exact (choose h i).elim (fun l => ih l check.1) (fun r => jh r check.2)
@@ -284,260 +284,4 @@ theorem load {c : Context} {t : RArray Formula} (h : present c t) :
 theorem sumFalse (c : Context) (t : RArray Formula) (p : Proof)
  (h : present c t) (cert : valid t.get t.get p) : False :=
  impossible (load h) p (load h) cert
-end ProximityPrize.SubmissionBinaryLower.IntSum69
-
-namespace ProximityPrize.SubmissionBinaryLower.ContextRows69
-open ProximityPrize.SubmissionBinaryLower.IntSum69
-private abbrev E := Int.Internal.Linear.Expr
-private abbrev F := Formula
-private abbrev A := Lean.RArray Formula
-abbrev Xa:E:=(.num 0)
-abbrev Xb:E:=(.var 7)
-abbrev Xo:E:=(.var 8)
-abbrev XE:E:=(.var 16)
-abbrev Xl:E:=(.num 1)
-abbrev XA:E:=(.var 11)
-abbrev Xg:E:=(.var 3)
-abbrev Xn:E:=(.var 6)
-abbrev Xm:E:=(.var 17)
-abbrev Xf:E:=(.var 5)
-abbrev XF:E:=(.mulL 2 Xf)
-abbrev Xd:E:=(.var 15)
-abbrev Xp:E:=(.mulL 4 Xd)
-abbrev Xe:E:=(.var 0)
-abbrev XM:E:=(.sub (.add Xe (.mulL 2 Xb)) Xm)
-abbrev Xu:E:=(.var 4)
-abbrev XH:E:=(.mulL 2 Xu)
-abbrev Xc:E:=(.var 9)
-abbrev Xr:E:=(.var 1)
-abbrev Xt:E:=(.var 2)
-abbrev XB:E:=(.var 12)
-abbrev Xs:E:=(.var 10)
-abbrev Xq:E:=(.num 2)
-abbrev Xw:E:=(.mulL 2 Xg)
-abbrev XL:E:=(.mulL 4 Xs)
-abbrev Xi:E:=(.var 19)
-abbrev XK:E:=(.mulL 2 Xd)
-abbrev XG:E:=(.var 22)
-abbrev XN:E:=(.mulL 2 Xs)
-abbrev Xv:E:=(.var 13)
-abbrev XO:E:=(.mulL 6 Xu)
-abbrev Xz:E:=(.mulL 4 Xc)
-abbrev Xx:E:=(.mulL 2 Xn)
-abbrev Xk:E:=(.var 23)
-abbrev Xj:E:=(.var 26)
-abbrev XD:E:=(.num 4)
-abbrev XC:E:=(.neg XD)
-abbrev Xy:E:=(.mulL 4 Xk)
-abbrev XI:E:=(.neg (.num 8))
-abbrev XQ:E:=(.sub Xu (.mulL 1 Xd))
-abbrev XJ:E:=(.add (.sub (.mulL 4 Xu) (.mulL 1 Xs)) XB)
-abbrev XP:E:=(.sub Xi (.mulL 1 XG))
-abbrev Ya(x y:E):E:=.sub x y
-abbrev Yb(x y:E):E:=.add x y
-abbrev Yc(x y:E):F:=.le x y
-abbrev Yd(x:F):A:=.leaf x
-abbrev Ye(x y:F):F:=.alt x y
-end ProximityPrize.SubmissionBinaryLower.ContextRows69
-
-namespace ProximityPrize.SubmissionBinaryLower.IntSum69.Proof
-/-- A weighted sum uses seven bits each for the slot width and the count. -/
-instance (u:Nat) : OfNat ProximityPrize.SubmissionBinaryLower.IntSum69.Proof u where
- ofNat := .sum ((u / 128) % 128) (u % 128) (u / 16384)
-abbrev d := ProximityPrize.SubmissionBinaryLower.IntSum69.Proof.step
-end ProximityPrize.SubmissionBinaryLower.IntSum69.Proof
-
-/- Natural-number evaluation for this positional base. The soundness
-proof transports every successful check to the original certificate. -/
-namespace ProximityPrize.SubmissionBinaryLower.FastIntSum69
-open Int.Internal.Linear
-open Lean (RArray)
-open IntSum69 (Code Formula Store Proof pick project follow direct68 present)
-
-/-- `|a|` computed without type classes. -/
-def iabs : Int → Int
- | .ofNat n => .ofNat n
- | .negSucc n => .ofNat (n+1)
-
-theorem iabs_eq (a : Int) : iabs a = |a| := by
- cases a with
- | ofNat n => simp [iabs]
- | negSucc n =>
-   show Int.ofNat (n+1) = |Int.negSucc n|
-   rw [abs_of_neg (Int.negSucc_lt_zero n), Int.negSucc_eq, Int.ofNat_eq_coe]
-   push_cast; ring
-
-theorem hadd (a b : Int) : Int.add a b = a + b := rfl
-theorem hsub (a b : Int) : Int.sub a b = a - b := rfl
-theorem hmul (a b : Int) : Int.mul a b = a * b := rfl
-theorem hneg (a : Int) : Int.neg a = -a := rfl
-theorem hbase : IntSum69.base67 = 536870912 := rfl
-
-/-- `IntSum69.encode` with core arithmetic only. -/
-def encode : Expr → Code
- | .num k => ⟨k, iabs k⟩
- | .var i => ⟨Int.ofNat (1 <<< (29*(i+1))), 1⟩
- | .add a b => ⟨Int.add (encode a).val (encode b).val, Int.add (encode a).rad (encode b).rad⟩
- | .sub a b => ⟨Int.sub (encode a).val (encode b).val, Int.add (encode a).rad (encode b).rad⟩
- | .neg a => ⟨Int.neg (encode a).val, (encode a).rad⟩
- | .mulL k a | .mulR a k => ⟨Int.mul k (encode a).val, Int.mul (iabs k) (encode a).rad⟩
-
-theorem encode_eq (e : Expr) : encode e = IntSum69.encode e := by
- induction e with
- | num k => simp only [encode, IntSum69.encode, IntSum69.atom, iabs_eq]
- | var i =>
-   have h : (Int.ofNat (1 <<< (29*(i+1))) : Int) = (536870912:Int)^(i+1) := by
-     rw [Nat.shiftLeft_eq, one_mul, Int.ofNat_eq_coe, Nat.cast_pow, pow_mul]; norm_num
-   simp only [encode, IntSum69.encode, IntSum69.coeff, hbase, h]
- | add a b iha ihb => simp only [encode, IntSum69.encode, IntSum69.inc, iha, ihb, hadd]
- | sub a b iha ihb => simp only [encode, IntSum69.encode, IntSum69.diff, iha, ihb, hsub, hadd]
- | neg a ih =>
-   simp only [encode, IntSum69.encode, IntSum69.mul, ih, hneg]
-   congr 1 <;> simp
- | mulL k a ih => simp only [encode, IntSum69.encode, IntSum69.mul, ih, iabs_eq, hmul]
- | mulR a k ih => simp only [encode, IntSum69.encode, IntSum69.mul, ih, iabs_eq, hmul]
-
-theorem rad_nonneg (e : Expr) : 0 ≤ (IntSum69.encode e).rad := by
- induction e with
- | num k => simp [IntSum69.encode, IntSum69.atom]
- | var i => simp [IntSum69.encode, IntSum69.coeff]
- | add a b iha ihb => simp only [IntSum69.encode, IntSum69.inc]; omega
- | sub a b iha ihb => simp only [IntSum69.encode, IntSum69.diff]; omega
- | neg a ih => simp only [IntSum69.encode, IntSum69.mul]; simpa using ih
- | mulL k a ih => simp only [IntSum69.encode, IntSum69.mul]; exact mul_nonneg (abs_nonneg _) ih
- | mulR a k ih => simp only [IntSum69.encode, IntSum69.mul]; exact mul_nonneg (abs_nonneg _) ih
-
-/-- Codes as natural-number triples: value `p - n`, radius `r`. -/
-structure Acc where
- p : Nat
- n : Nat
- r : Nat
-
-def toCode (x : Acc) : Code := ⟨(x.p : Int) - x.n, x.r⟩
-
-def ofCode (c : Code) : Acc := ⟨c.val.toNat, (Int.neg c.val).toNat, c.rad.toNat⟩
-
-def rowF : Formula → Code
- | .le a b => ⟨Int.sub (encode a).val (encode b).val, Int.add (encode a).rad (encode b).rad⟩
- | .lt a b => ⟨Int.sub (Int.add (encode a).val 1) (encode b).val,
-              Int.add (Int.add (encode a).rad 1) (encode b).rad⟩
- | _ => ⟨0, 0⟩
-
-def rowN (f : Formula) : Acc := ofCode (rowF f)
-
-theorem rowF_eq (f : Formula) : rowF f = IntSum69.row f := by
- cases f with
- | le a b => simp only [rowF, IntSum69.row, IntSum69.diff, encode_eq, hsub, hadd]
- | lt a b =>
-   simp only [rowF, IntSum69.row, IntSum69.diff, IntSum69.inc, IntSum69.atom, encode_eq, hsub, hadd]
-   simp
- | alt l r => simp [rowF, IntSum69.row, IntSum69.atom]
- | both l r => simp [rowF, IntSum69.row, IntSum69.atom]
-
-theorem row_rad (f : Formula) : 0 ≤ (IntSum69.row f).rad := by
- cases f with
- | le a b => simp only [IntSum69.row, IntSum69.diff]; have := rad_nonneg a; have := rad_nonneg b; omega
- | lt a b =>
-   simp only [IntSum69.row, IntSum69.diff, IntSum69.inc, IntSum69.atom]
-   have := rad_nonneg a; have := rad_nonneg b; simp; omega
- | alt l r => simp [IntSum69.row, IntSum69.atom]
- | both l r => simp [IntSum69.row, IntSum69.atom]
-
-theorem rowN_eq (f : Formula) : toCode (rowN f) = IntSum69.row f := by
- have h := row_rad f
- rw [← rowF_eq] at h ⊢
- simp only [rowN, ofCode, toCode]
- congr 1
- · exact Int.toNat_sub_toNat_neg _
- · exact Int.toNat_of_nonneg h
-
-/-- Row of a projected fact.  The match exposes the evaluated fact, so the
-kernel meets the same closed term `rowN f` for every packet citing `f`. -/
-def rowS (s : Bool) : Formula → Acc
- | .le a b => rowN (.le a b)
- | .lt a b => rowN (.lt a b)
- | .alt _ _ => ⟨0,0,0⟩
- | .both p q => bif s then rowN q else rowN p
-
-theorem rowS_eq (s : Bool) (f : Formula) : rowS s f = rowN (project s f) := by
- cases f <;> cases s <;> rfl
-
-/-- `g a`, but the kernel first turns `a` into a numeral (the `Nat.rec` step
-exposes it), so every packet citing the same fact meets the same closed term
-and the kernel's cache answers it. -/
-def atN {α : Type} (g : Nat → α) (a : Nat) : α :=
- Nat.rec (motive := fun _ => α) (g 0) (fun m _ => g (Nat.succ m)) a
-
-theorem atN_eq {α : Type} (g : Nat → α) (a : Nat) : atN g a = g a := by
- cases a <;> rfl
-
-/-- One packet: add `a` times the row `c`. -/
-def addN (x : Acc) (a : Nat) (c : Acc) : Acc :=
- ⟨Nat.add x.p (Nat.mul a c.p), Nat.add x.n (Nat.mul a c.n), Nat.add x.r (Nat.mul a c.r)⟩
-
-theorem addN_eq (x : Acc) (a : Nat) (c : Acc) :
-  toCode (addN x a c) = IntSum69.inc (IntSum69.mul (Int.ofNat a) (toCode c)) (toCode x) := by
- simp only [addN, toCode, IntSum69.inc, IntSum69.mul, Int.ofNat_eq_coe, Nat.add_eq, Nat.mul_eq,
-   Nat.abs_cast]
- congr 1 <;> push_cast <;> ring
-
-def overN (x : Acc) : Bool := Nat.blt x.n x.p && Nat.blt (Nat.add x.r x.p) (Nat.add 536870912 x.n)
-
-theorem overN_sound (x : Acc) (h : overN x = true) : IntSum69.over (toCode x) = true := by
- simp only [overN, Bool.and_eq_true, Nat.blt_eq, Nat.add_eq] at h
- show (decide (0 < ((x.p:Int) - x.n)) && decide ((x.r:Int) + ((x.p:Int) - x.n) < IntSum69.base67)) = true
- rw [hbase]
- simp only [Bool.and_eq_true, decide_eq_true_eq]
- omega
-
-/-! ### The original checker -/
-
-def rowAt (initial g : Store) (a : Nat) (s : Bool) : Acc :=
- bif Nat.ble 512 a then atN (fun j => rowS s (initial j)) (a - 512) else atN (fun j => rowS s (g j)) a
-
-def pickRow (initial g : Store) (a : Nat) (s : Bool) : Acc :=
- bif s then rowAt initial g a true else rowAt initial g a false
-
-theorem pickRow_eq (initial g : Store) (a : Nat) (s : Bool) :
-  pickRow initial g a s = rowN (project s (direct68 initial g a)) := by
- have h : rowAt initial g a s = rowN (project s (direct68 initial g a)) := by
-  unfold rowAt direct68
-  cases Nat.ble 512 a <;> simp only [cond, atN_eq, rowS_eq]
- cases s <;> exact h
-
-def payN (initial g : Store) (bits n k : Nat) : Acc :=
- Nat.rec (motive := fun _ => Acc) ⟨0,0,0⟩ (fun i acc =>
-   let z := k >>> (i*bits)
-   addN acc ((z % (1 <<< bits)) / 2048) (pickRow initial g (z/2 % 1024) (Nat.beq (z%2) 1))) n
-
-theorem payN_eq (initial g : Store) (bits n k : Nat) :
-  toCode (payN initial g bits n k) = IntSum69.payment (direct68 initial g) bits n k := by
- induction n with
- | zero => simp [payN, IntSum69.payment, toCode, IntSum69.atom]
- | succ n ih =>
-   change toCode (addN (payN initial g bits n k) _ _) = IntSum69.inc (IntSum69.packetTerm68 (direct68 initial g) bits k n) (IntSum69.payment (direct68 initial g) bits n k)
-   rw [addN_eq, ih, pickRow_eq, rowN_eq]
-   rfl
-
-def validN (initial g : Store) : Proof → Bool
- | .sum b n k => overN (payN initial g b n k)
- | .step i p q => validN initial (follow g i false) p && validN initial (follow g i true) q
-
-theorem validN_sound (initial : Store) (p : Proof) :
-  ∀ g, validN initial g p = true → IntSum69.valid initial g p = true := by
- induction p with
- | sum b n k =>
-   intro g h
-   simp only [validN] at h
-   simp only [IntSum69.valid, ← payN_eq]
-   exact overN_sound _ h
- | step i p q ihp ihq =>
-   intro g h
-   simp only [validN, Bool.and_eq_true] at h
-   simp only [IntSum69.valid, Bool.and_eq_true]
-   exact ⟨ihp _ h.1, ihq _ h.2⟩
-
-theorem sumFalse (c : Context) (t : RArray Formula) (p : Proof)
- (h : present c t) (cert : validN t.get t.get p = true) : False :=
- IntSum69.sumFalse c t p h (validN_sound _ p _ cert)
-end ProximityPrize.SubmissionBinaryLower.FastIntSum69
+end ProximityPrize.SubmissionBinaryLower.uAYu

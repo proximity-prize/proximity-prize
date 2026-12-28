@@ -1,7 +1,7 @@
 import ProximityPrize.SubmissionBinaryLower.GroupOfP64StripOrders41
 import ProximityPrize.SubmissionBinaryLower.GroupOfHardScalarResidual6407
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 section UnitGroupOfBinary6407T4Rows
 section
 section
@@ -11,17 +11,17 @@ set_option maxRecDepth 8192
 # Fast Pure-`Int` Kernel-Decidable Certificate Verifiers & Soundness Theorems (Binary 64.01)
 Provides zero-`Nat.gcd`, pure-`Int` boolean checkers (`decide`-compatible, ZERO `native_decide`)
 and 100% formal soundness proofs connecting directly to:
-- `B6401ContactKerD.varsKerDUpperQ` & `B6407FarkasVerifier.vquotLbQ`,
-- `B6407HybridP64.card_le_of_biPoly_pow` & `B6407HybridP64.hybrid_p64_card_le`,
+- `ubi.uqX` & `usf.vquotLbQ`,
+- `ubx.un4` & `ubx.uAz3`,
 - Sparse integer Farkas duality for ALL 116 Table 4 branches (both infeasibility and single-`(m, s)` surplus),
 - Compact integer-weight dual certificates for Tables 1,2,and 3!
 -/
 namespace ProximityPrize.SubmissionBinaryLower
-namespace B6407IntFarkas
-open B6401Params B6401ContactKerD B6401ResultantOrd B6407FarkasVerifier B6407HybridP64
-open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary BCHKSSubstitutionVanish P64Cofactor P64LineOrder
+namespace udo
+open ubl ubi umb usf ubx
+open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary BCHKSSubstitutionVanish uiw ucV
 open scoped BigOperators
-def varsKerDUpperNum (wY s:ℕ) (Wnum Wden:ℤ):ℤ:=
+def uAP9 (wY s:ℕ) (Wnum Wden:ℤ):ℤ:=
  (List.range (s+1)).foldl (fun acc k=>
   (List.range 2).foldl (fun acc2 r=>
    if k+r≤s then
@@ -30,23 +30,23 @@ def varsKerDUpperNum (wY s:ℕ) (Wnum Wden:ℤ):ℤ:=
     let u0N:ℤ:=max 0 uN
     acc2+(u1N*u1N+4*Wden*u0N+8*(wY:ℤ)*Wden*Wden)
    else acc2) acc) 0
-private lemma list_foldl_add {α:Type*} (l:List α) (f:α→ℤ) (init:ℤ):
+private lemma uA3O {α:Type*} (l:List α) (f:α→ℤ) (init:ℤ):
   l.foldl (fun acc x=> acc+f x) init=init+(l.map f).sum:=by
  induction l generalizing init with
  | nil=> simp
  | cons a t ih=>
    simp only[List.foldl_cons,List.map_cons,List.sum_cons,ih]
    ring
-private lemma list_sum_range_eq_finset_sum (n:ℕ) (f:ℕ→ℤ):
+private lemma uA3Q (n:ℕ) (f:ℕ→ℤ):
   ((List.range n).map f).sum = ∑ i∈Finset.range n,f i:=by
  induction n with
  | zero=> simp
  | succ k ih=>
    rw[List.range_succ,List.map_append,List.sum_append,ih,Finset.sum_range_succ]
    simp
-lemma varsKerDUpperNum_eq (wY s:ℕ) (hwY:0<wY) (Wnum Wden:ℤ) (hden:0<Wden):
-  (varsKerDUpperNum wY s Wnum Wden:ℚ)/((8*(wY:ℤ)*Wden*Wden:ℤ):ℚ) =
-   varsKerDUpperQ wY ((Wnum:ℚ)/(Wden:ℚ)) s:=by
+lemma uBP4 (wY s:ℕ) (hwY:0<wY) (Wnum Wden:ℤ) (hden:0<Wden):
+  (uAP9 wY s Wnum Wden:ℚ)/((8*(wY:ℤ)*Wden*Wden:ℤ):ℚ) =
+   uqX wY ((Wnum:ℚ)/(Wden:ℚ)) s:=by
  have hwQ:(0:ℚ)<(wY:ℚ):=by exact_mod_cast hwY
  have hdQ:(0:ℚ)<(Wden:ℚ):=by exact_mod_cast hden
  let term (k r:ℕ):ℤ:=
@@ -56,9 +56,9 @@ lemma varsKerDUpperNum_eq (wY s:ℕ) (hwY:0<wY) (Wnum Wden:ℤ) (hden:0<Wden):
    let u0N:ℤ:=max 0 uN
    u1N*u1N+4*Wden*u0N+8*(wY:ℤ)*Wden*Wden
   else 0
- have hfold:varsKerDUpperNum wY s Wnum Wden =
+ have hfold:uAP9 wY s Wnum Wden =
    ∑ k∈Finset.range (s+1), ∑ r∈Finset.range 2,term k r:=by
-  unfold varsKerDUpperNum
+  unfold uAP9
   have hinner: ∀ (acc:ℤ) (k:ℕ),
     (List.range 2).foldl (fun acc2 r=>
      if k+r≤s then
@@ -77,11 +77,11 @@ lemma varsKerDUpperNum_eq (wY s:ℕ) (hwY:0<wY) (Wnum Wden:ℤ) (hden:0<Wden):
       acc2+(u1N*u1N+4*Wden*u0N+8*(wY:ℤ)*Wden*Wden)
      else acc2)=acc2+term k r:=fun acc2 r=> by dsimp[term];split_ifs<;>ring
    simp_rw[hite]
-   rw[list_foldl_add,list_sum_range_eq_finset_sum]
+   rw[uA3O,uA3Q]
   simp_rw[hinner]
-  rw[list_foldl_add,list_sum_range_eq_finset_sum,zero_add]
+  rw[uA3O,uA3Q,zero_add]
  rw[hfold,Int.cast_sum,Finset.sum_div]
- unfold varsKerDUpperQ
+ unfold uqX
  apply Finset.sum_congr rfl;intro k _
  rw[Int.cast_sum,Finset.sum_div]
  apply Finset.sum_congr rfl;intro r _
@@ -135,27 +135,27 @@ structure CapWitness where
  c1Bkt:ℕ
  c0Bkt:ℕ
  deriving Repr
-def checkSideP64 (d m B W_Phi DeltaMax q₀:ℕ) (w:CapWitness):Bool:=
+def uASY (d m B W_Phi DeltaMax q₀:ℕ) (w:CapWitness):Bool:=
  let M_W:ℕ:=(4*W_Phi)/wY
  let mb:ℕ:=max M_W (4*B)
- let N_eff:ℕ:=(B6407HybridP64.A-wY)+DeltaMax
+ let N_eff:ℕ:=(ubx.A-wY)+DeltaMax
  let tNum:ℕ:=N-wY
- let tDen:ℕ:=B6407HybridP64.A-wY
+ let tDen:ℕ:=ubx.A-wY
  let psi0:ℕ:=1+(2*wY-1)*(2*w.h0-1)+2*(w.h0-(2*wY+1))
  (d == 1) && (q₀ == 1 || q₀ == 2) &&
  (2*B*W_Phi<2^64) &&
  ((M_W+B)*(4*W_Phi)<2^64) &&
  (1≤w.h0) && (1≤w.q_aux) && (0<w.M0) &&
  (B≤2*m*(w.h0+1)) &&
- (B6407HybridP64.A+4*DeltaMax+1≤4*(w.h0+1)*wY) &&
+ (ubx.A+4*DeltaMax+1≤4*(w.h0+1)*wY) &&
  (4*B≤w.q_aux) &&
  (M_W*(8*N)≤w.q_aux*w.slack) &&
  (8*wY*w.slack*(w.h0+1)^2 +
-  16*wY*(B6407HybridP64.A-wY+10000)*(w.h0+1)+(wY+2)^2 ≤
+  16*wY*(ubx.A-wY+10000)*(w.h0+1)+(wY+2)^2 ≤
   64*wY*w.P0*(w.h0+1)^2) &&
- (w.M0+w.P0 == B6407HybridP64.A-wY) &&
+ (w.M0+w.P0 == ubx.A-wY) &&
  ((2*N_eff≤w.M0*(w.h0+1)) ||
-  ((2*(B6407HybridP64.A-wY)≤w.M0*(w.h0+1)) &&
+  ((2*(ubx.A-wY)≤w.M0*(w.h0+1)) &&
    ((2*w.h0-1)*tDen+tNum*psi0+mb*tDen≤w.Cd*tDen) &&
    (1+mb≤w.Cd) &&
    (2*N_eff*N*4+(N+mb)*w.M0≤w.Cd*w.M0) &&
@@ -176,29 +176,29 @@ structure SparseRow where
  deriving Repr
 def rankDiffQ (d m s k:ℕ):ℚ:=
  ((rankKerD m s-rankKerD (m-k) (s-d):ℕ):ℚ)/((m:ℚ)*(m:ℚ))
-end B6407IntFarkas
+end udo
 end ProximityPrize.SubmissionBinaryLower
 end
 section
-open ProximityPrize.SubmissionBinaryLower B6407IntFarkas
-namespace Binary6407NativeCaps
+open ProximityPrize.SubmissionBinaryLower udo
+namespace uhe
 def allowance (m B W D q H cap:ℕ) (c:CapWitness):Bool:=
  if c.useP64 then
   let mb:=max (4*W/1048575) (4*B)
-  checkSideP64 1 m B W D q c &&
+  uASY 1 m B W D q c &&
   decide ((c.Cd+mb+B+1)*H+(c.Cd+mb+B)*q*B+c.Ch*B≤ cap)
  else
-  let den:=1477060-1048575
+  let den:=1476980-1048575
   let num:=2097152-1048575
   let psi:=1+(2*1048575-1)*(2*B-1)+2*(B-(2*1048575+1))
   decide (1≤ B∧(((2*B-1)*den+num*psi)*H+num*q*B+q*(2097152-1048575-1)*B*den≤cap*den))
-end Binary6407NativeCaps
+end uhe
 end
 namespace ProximityPrize.SubmissionBinaryLower
-namespace B6407T4Rows
-open B6401Params
-open B6407HybridP64 (A)
-open B6407IntFarkas
+namespace u3W
+open ubl
+open ubx (A)
+open udo
 inductive T4ABranch where
  | det
  | p0Zero
@@ -211,7 +211,7 @@ structure T4BBranch where
  q1Case:Nat
  odeCase:Nat
  deriving Repr,DecidableEq
-end B6407T4Rows
+end u3W
 end ProximityPrize.SubmissionBinaryLower
 end
 end UnitGroupOfBinary6407T4Rows

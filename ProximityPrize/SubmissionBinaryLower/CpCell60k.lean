@@ -1,11 +1,11 @@
 import ProximityPrize.SubmissionBinaryLower.CpTree60l
 import ProximityPrize.SubmissionBinaryLower.CpPrior60
-set_option linter.all false
 set_option Elab.async false
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Cp60
+set_option linter.all false
+namespace ProximityPrize.SubmissionBinaryLower.ubQ.Cp60
 set_option maxRecDepth 9200
 set_option maxHeartbeats 7266000
-open Companion32
+open ucs
 variable {o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w:ℤ}
 theorem row_k (r:Cell .four o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H yy P v w) (pr:Prior .four k l s a d o i b yy P R H T v):
  0≤grade .four k l s a d o (a%2) i b yy P R H T v w:=by
@@ -56,9 +56,9 @@ theorem row_k (r:Cell .four o g a h y m k Q l R T θ g₁ f d s π₀ zd i e b H
  obtain ⟨previous,Ext,old₁,old₂⟩:=pr.2 rfl
  obtain ⟨pa,pc⟩:=old₁ true
  obtain ⟨pb,pd⟩:=old₁ false
- simp only[Tag.route,score,bonus43,ite_true,ite_false,Bool.false_eq_true] at pa pb pc pd
+ simp only[Tag.route,score,ufZ,ite_true,ite_false,Bool.false_eq_true] at pa pb pc pd
  have pe:=old₂ (by simp[Tag.route])
- simp only[Tag.route,extra53] at pe
+ simp only[Tag.route,uey] at pe
  obtain ⟨xr,yr,uu,zz,ex,ey,eu,ez,⟨tx,ty,tz⟩,⟨tu,tv,tw⟩,spec⟩:=r.raw.atPlace
  have he:=spec.new
  simp only[Tag.extra] at he

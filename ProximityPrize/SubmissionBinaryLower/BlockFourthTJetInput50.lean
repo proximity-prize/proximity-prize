@@ -1,13 +1,13 @@
 import ProximityPrize.SubmissionBinaryLower.PackOfFourthTVal47
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 section
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Fourth47
-open Polynomial B6401KerDOrders B6401Params B6401ContactKerD B6407Table4Common B6407Table4Common.KerD45Data
-open B6407MixedRegular B6407ExteriorNative B6407ExteriorHasse B6407P0Resultant B6407ScaledShearPullback
-open B6407HomogeneousShear (reduced_coprime)
-open B6407Table4Common.KerD45Syzygy B6407HasseEliminant B6407TerminalResultant B6407P0Profile
-open B6407ProfileTowerMinors
+namespace ProximityPrize.SubmissionBinaryLower.ubQ.ub2
+open Polynomial ucn ubl ubi ubY ubY.ubN
+open ueP ucP udk uef uby
+open ucF (ueT)
+open ubY.ubh uee ucB uea
+open ueD
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 set_option maxHeartbeats 2400000
@@ -16,13 +16,13 @@ local notation "K" => BinaryIRSProfile.Field
 local notation "I" => BinaryIRSProfile.Index
 local notation "RatK" => FractionRing BinaryIRSProfile.Field[X]
 local notation (priority := high) "X" => Polynomial.X
-variable {D:KerD45Data}
+variable {D:ubN}
 attribute [local irreducible] Ndom
-open B6407NativeLabelAssembly B6402HardFactor B6402MixedDegree B6401QuotInterp
-open B6407Prefix
-namespace Family47
+open ucb ucZ ucK ubw
+open ucD
+namespace ubr
 variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
-variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
+variable {f:ubr S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
 noncomputable section
 namespace T47
 open Matrix
@@ -51,14 +51,14 @@ theorem elim50 (t R V S W xx u n:K[X])
  linear_combination t*V*u*en+t*R*n*eu+t*u*(R*S.derivative+R.derivative*S)*dn-
   t*n*u*(R.derivative*V+R*V.derivative)*CharTwo.two_eq_zero (R:=K[X])
 def ph50 (A B c u n:K[X]):=A*u^4+B*u^2*n^2+c*n^4
-theorem raw50 (D:KerD45Data) (t A B m e u n:K[X])
+theorem raw50 (D:ubN) (t A B m e u n:K[X])
   (pa:D.gj 2=t^4*A) (pb:D.gj 1=t^2*B) (pm:Mi D 1=t*m) (pe:Mi D 2=t^3*e)
   (tn:t≠0) (graph:liftC D u (n*t)=0):
   Mi D 0*t^2*n^6+t*n^4*m*u^2+t*n^2*e*u^4+
   t*n*u*(ph50 A.derivative B.derivative (D.gj 0).derivative u n)+
    (t.derivative*n*u+t*(n.derivative*u+n*u.derivative))*ph50 A B (D.gj 0) u n=0:=by
  apply mul_left_cancel₀ (pow_ne_zero 4 tn)
- simp only[liftC,liftF,liftH,pa,pb,pm,pe,derivative_mul,derivative_fourth,derivative_square] at graph
+ simp only[liftC,liftF,liftH,pa,pb,pm,pe,derivative_mul,ufG,uc9] at graph
  unfold ph50
  linear_combination graph
 theorem row50 (t R V S A B c m e:K[X]) (a b:Fin 7→ K[X]) (i:Fin 7):
@@ -71,7 +71,7 @@ theorem row50 (t R V S A B c m e:K[X]) (a b:Fin 7→ K[X]) (i:Fin 7):
    ((t*H).derivative*n*u+t*L*u^2)*ph50 A B c u n:=by
  norm_num[tail50,dotProduct,Fin.sum_univ_succ,projVandermonde_apply,Fin.rev,ph50,derivative_mul]
  <;> ring
-theorem divis50 (D:KerD45Data) (t R V S A B m e:K[X]) (a b:Fin 7→ K[X]) (i:Fin 7)
+theorem uAtZ (D:ubN) (t R V S A B m e:K[X]) (a b:Fin 7→ K[X]) (i:Fin 7)
   (pa:D.gj 2=t^4*A) (pb:D.gj 1=t^2*B) (pm:Mi D 1=t*m) (pe:Mi D 2=t^3*e)
   (tn:t≠0) (graph:liftC D (a i) (b i*t)=0)
   (da:t∣t.derivative*A) (db:t∣t.derivative*B) (dc:t∣t.derivative*D.gj 0)
@@ -94,22 +94,22 @@ theorem divis50 (D:KerD45Data) (t R V S A B m e:K[X]) (a b:Fin 7→ K[X]) (i:Fin
  linear_combination R*V*fk-(ph50 A B (D.gj 0) (a i) (b i))*H-t*R*(b i)*V*W*h₀
 end T47
 end
-end Family47
+end ubr
 section
-def Jet50 (D:KerD45Data) (t:K[X]):Prop:=
- ∃A B m n H L:K[X],D.gj 2=t^4*A∧D.gj 1=t^2*B∧Family47.Mi D 1=t*m∧Family47.Mi D 2=t^3*n ∧
+def Jet50 (D:ubN) (t:K[X]):Prop:=
+ ∃A B m n H L:K[X],D.gj 2=t^4*A∧D.gj 1=t^2*B∧ubr.Mi D 1=t*m∧ubr.Mi D 2=t^3*n ∧
  IsCoprime t H∧t^2∣(t*H*A).derivative∧t^2∣(t*H*B).derivative∧t^2∣(t*H*D.gj 0).derivative ∧
  t∣H*m+L*D.gj 0∧t∣H*n+L*B∧t∣L*A
-namespace Family47
+namespace ubr
 variable {S:Finset K} {q:ℕ} {u₀ u₁:I→ K} {g:Model u₀ u₁ q} {P:K→ K[X]} {Az:K→ Finset I}
-variable {f:Family47 S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
+variable {f:ubr S q} {w:f.Rich} {j:f.LinearJet} {p:j.Pencil} {v:p.Reduced}
 noncomputable section
 namespace LinearJet.Pencil.Reduced.Equiv
 variable (u:v.Equiv w)
 theorem jet50 (x:Pin f w g P Az) (hq:q=1∨q=2) (rt:IsCoprime (p.r u.z) v.t):
   Jet50 (x.d u.z u.hz.mem).D v.t:=by
  let d:=x.d u.z u.hz.mem
- obtain ⟨⟨E,pe⟩,⟨M,pm⟩,A,B,pa,pb,da,db,dc⟩:=u.tcharges47 x hq rt
+ obtain ⟨⟨E,pe⟩,⟨M,pm⟩,A,B,pa,pb,da,db,dc⟩:=u.uAXl x hq rt
  rw[x.m2 _ u.hz.mem] at pe
  rw[x.m1 _ u.hz.mem] at pm
  rw[x.c _ u.hz.mem] at dc
@@ -120,7 +120,7 @@ theorem jet50 (x:Pin f w g P Az) (hq:q=1∨q=2) (rt:IsCoprime (p.r u.z) v.t):
  let n:=fun l:Fin 7=>p.r (z l)
  have cop (i l:Fin 7) (h:i≠l):IsCoprime (v.t^2) (m l*n i-m i*n l):=by
   exact (u.ncomp hq rt (fun w=>h (e.injective (Subtype.ext w.symm)))).pow_left
- have ok (i:Fin 7):=T47.divis50 d.D v.t (p.r u.z) v.V p.r₁ A B M E m n i
+ have ok (i:Fin 7):=T47.uAtZ d.D v.t (p.r u.z) v.V p.r₁ A B M E m n i
   ((x.a u.z u.hz.mem).symm.trans pa) ((x.b u.z u.hz.mem).symm.trans pb) pm pe v.tn
   ((x.cform p u.z u.hz.mem _ _).symm.trans (u.imagecon x (e i).property)) da db dc
   (p.r u.z*w.P (z i)) (C (u.z^q)+C ((z i)^q)) (by simp only[map_add,derivative_C,zero_add]) (by unfold m numer Reduced.u LinearJet.x;ring)

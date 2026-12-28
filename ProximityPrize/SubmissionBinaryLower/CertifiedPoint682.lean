@@ -1,24 +1,24 @@
 import ProximityPrize.SubmissionBinaryLower.Binary6410PointSurplus
-set_option linter.all false
 set_option Elab.async false
-namespace ProximityPrize.SubmissionBinaryLower.B6410PointSurplus
-open Polynomial B6401ContactKerD B6401QuotInterp B6401ResultantOrd B6401ResLineOrd
-open B6401Params
-open B6410WeightedQuadratic (A)
-open B6407SharpQuotient (enabled upper upperSafe upperSafeNum upperSafe_convex upper_sound upperSafeNum_eq)
-open B6407FarkasVerifier
-open B6407IntFarkas
-open B6407IntSmallCerts
-open B6407QuotBridge
-open B6407HybridP64 (linePow BadOn6407)
+set_option linter.all false
+namespace ProximityPrize.SubmissionBinaryLower.ukI
+open Polynomial ubi ubw umb ucq
+open ubl
+open ukM (A)
+open u1Q (enabled upper upperSafe u5v uACb uACc uACa)
+open usf
+open udo
+open uke
+open u1P
+open ubx (linePow ufs)
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open BCHKSSubstitutionVanish P64Cofactor P64LineOrder
+open BCHKSSubstitutionVanish uiw ucV
 open scoped BigOperators
 local notation "Fld" => BinaryIRSProfile.Field
 local notation "Idx" => BinaryIRSProfile.Index
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 4000
-theorem checkT2Cert_sound (c:T2Cert) (hchk:checkT2Cert c=true)
+theorem uBcz (c:T2Cert) (hchk:uAD5 c=true)
   (cVal:ℚ) (hlo:(c.cLoNum:ℚ)/(c.cLoDen:ℚ)≤cVal)
   (hhi:cVal≤(c.cHiNum:ℚ)/(c.cHiDen:ℚ))
   (Az:Finset Idx) (hAz:A≤Az.card)
@@ -28,7 +28,7 @@ theorem checkT2Cert_sound (c:T2Cert) (hchk:checkT2Cert c=true)
   (hlc1:(∑ i:Idx,((2*k i-1-c.d1:ℕ):ℚ))≤(cVal-1-(c.d1:ℚ))*(wY:ℚ)+1)
   (hlc2:(∑ i:Idx,((2*k i-2-c.d2:ℕ):ℚ))≤(cVal-2-(c.d2:ℚ))*(wY:ℚ)+2)
   (hres:1≤c.d1∧2≤c.d2 →
-   (∑ i:Idx,(resOrdExact c.d1 (2*k i-1) c.d2 (2*k i-2):ℚ)) ≤
+   (∑ i:Idx,(ug0 c.d1 (2*k i-1) c.d2 (2*k i-2):ℚ)) ≤
     ((c.d2:ℚ)*(cVal-1)+(c.d1:ℚ)*(cVal-2)-(c.d1:ℚ)*(c.d2:ℚ))*(wY:ℚ) +
      ((c.d2:ℚ)+2*(c.d1:ℚ))):
   (c.m=0→False) ∧
@@ -36,7 +36,7 @@ theorem checkT2Cert_sound (c:T2Cert) (hchk:checkT2Cert c=true)
    (c.δNum:ℚ)/(c.δDen:ℚ) <
     vquotLbQ 2 c.m c.s cVal-(∑ i:Idx,rankDiffQ 2 c.m c.s (k i))/(N:ℚ) ∧
    checkPrice 2 c.m c.s c.cHiNum c.cHiDen c.δNum c.δDen 1=true):=by
- unfold checkT2Cert at hchk
+ unfold uAD5 at hchk
  dsimp only at hchk
  by_cases h1:(c.cLoDen == 0 || c.cHiDen == 0)=true
  ·rw[if_pos h1] at hchk;cases hchk
@@ -75,7 +75,7 @@ theorem checkT2Cert_sound (c:T2Cert) (hchk:checkT2Cert c=true)
  have hcardIdx:(Fintype.card Idx:ℚ)=(N:ℚ):=by
   have:Fintype.card Idx=N:=by rw[BinaryIRSProfile.card_index];rfl
   exact_mod_cast this
- have hrk_eq: ∀ k0:ℕ,(c.vx:ℚ)*((rankDiffNum 2 c.m c.s k0:ℚ)/(mDen:ℚ)) =
+ have hrk_eq: ∀ k0:ℕ,(c.vx:ℚ)*((ujd 2 c.m c.s k0:ℚ)/(mDen:ℚ)) =
    (c.vx:ℚ)*rankDiffQ 2 c.m c.s k0:=by
   intro k0
   by_cases hm0:c.m=0
@@ -84,7 +84,7 @@ theorem checkT2Cert_sound (c:T2Cert) (hchk:checkT2Cert c=true)
   ·have hmpos:0<c.m:=Nat.pos_of_ne_zero hm0
    have hmne:(c.m == 0)=false:=beq_false_of_ne hm0
    have hmDen_eq:(mDen:ℚ)=(c.m:ℚ)*(c.m:ℚ):=by dsimp[mDen];simp[hmne]
-   rw[hmDen_eq,rankDiffNum_div_eq 2 c.m c.s k0 hmpos]
+   rw[hmDen_eq,uAkv 2 c.m c.s k0 hmpos]
  have hpt_all: ∀ (k0:ℕ) (α:ℚ),(α=0∨α=1) →
    (c.vx:ℚ)*rankDiffQ 2 c.m c.s k0+(c.ua:ℚ)*α ≤
    (c.unNum:ℚ)/(mDen:ℚ) +
@@ -92,34 +92,34 @@ theorem checkT2Cert_sound (c:T2Cert) (hchk:checkT2Cert c=true)
    (c.vf2:ℚ)*(α*((2*k0-2:ℕ):ℚ)) +
    (c.vlc1:ℚ)*((2*k0-1-c.d1:ℕ):ℚ) +
    (c.vlc2:ℚ)*((2*k0-2-c.d2:ℕ):ℚ) +
-   (if 1≤c.d1∧2≤c.d2 then (c.vres:ℚ)*(resOrdExact c.d1 (2*k0-1) c.d2 (2*k0-2):ℚ) else 0):=by
+   (if 1≤c.d1∧2≤c.d2 then (c.vres:ℚ)*(ug0 c.d1 (2*k0-1) c.d2 (2*k0-2):ℚ) else 0):=by
   have hpt_le: ∀ k0≤K0,
     (c.vx:ℚ)*rankDiffQ 2 c.m c.s k0 +
     max (0:ℚ) ((c.ua:ℚ)-(c.vf1:ℚ)*((2*k0-1:ℕ):ℚ)-(c.vf2:ℚ)*((2*k0-2:ℕ):ℚ)) ≤
     (c.unNum:ℚ)/(mDen:ℚ) +
     (c.vlc1:ℚ)*((2*k0-1-c.d1:ℕ):ℚ) +
     (c.vlc2:ℚ)*((2*k0-2-c.d2:ℕ):ℚ) +
-    (if 1≤c.d1∧2≤c.d2 then (c.vres:ℚ)*(resOrdExact c.d1 (2*k0-1) c.d2 (2*k0-2):ℚ) else 0):=by
+    (if 1≤c.d1∧2≤c.d2 then (c.vres:ℚ)*(ug0 c.d1 (2*k0-1) c.d2 (2*k0-2):ℚ) else 0):=by
    intro k0 hk0
-   have hb:=decide_eq_true_eq.mp ((allNat_eq_true_iff _ _).mp hpt k0 (by omega))
-   have hQ:((c.vx:ℚ)*(rankDiffNum 2 c.m c.s k0:ℚ) +
+   have hb:=decide_eq_true_eq.mp ((uARf _ _).mp hpt k0 (by omega))
+   have hQ:((c.vx:ℚ)*(ujd 2 c.m c.s k0:ℚ) +
      (max (0:ℚ) ((c.ua:ℚ)-(c.vf1:ℚ)*((2*k0-1:ℕ):ℚ)-(c.vf2:ℚ)*((2*k0-2:ℕ):ℚ)) -
       (c.vlc1:ℚ)*((2*k0-1-c.d1:ℕ):ℚ) -
       (c.vlc2:ℚ)*((2*k0-2-c.d2:ℕ):ℚ) -
-      (if 1≤c.d1∧2≤c.d2 then (c.vres:ℚ)*(resOrdExact c.d1 (2*k0-1) c.d2 (2*k0-2):ℚ) else 0))*(mDen:ℚ)) ≤
+      (if 1≤c.d1∧2≤c.d2 then (c.vres:ℚ)*(ug0 c.d1 (2*k0-1) c.d2 (2*k0-2):ℚ) else 0))*(mDen:ℚ)) ≤
      (c.unNum:ℚ):=by
-    have hZ:((c.vx:ℤ)*rankDiffNum 2 c.m c.s k0 +
+    have hZ:((c.vx:ℤ)*ujd 2 c.m c.s k0 +
       (max (0:ℤ) ((c.ua:ℤ)-(c.vf1:ℤ)*((2*k0-1:ℕ):ℤ)-(c.vf2:ℤ)*((2*k0-2:ℕ):ℤ)) -
        (c.vlc1:ℤ)*((2*k0-1-c.d1:ℕ):ℤ) -
        (c.vlc2:ℤ)*((2*k0-2-c.d2:ℕ):ℤ) -
-       (if 1≤c.d1∧2≤c.d2 then (c.vres:ℤ)*(resOrdExact c.d1 (2*k0-1) c.d2 (2*k0-2):ℤ) else 0))*mDen:ℚ) ≤
+       (if 1≤c.d1∧2≤c.d2 then (c.vres:ℤ)*(ug0 c.d1 (2*k0-1) c.d2 (2*k0-2):ℤ) else 0))*mDen:ℚ) ≤
       (c.unNum:ℚ):=by
      exact_mod_cast (by simpa [decide_eq_true_eq] using hb:
-      (c.vx:ℤ)*rankDiffNum 2 c.m c.s k0 +
+      (c.vx:ℤ)*ujd 2 c.m c.s k0 +
       (max (0:ℤ) ((c.ua:ℤ)-(c.vf1:ℤ)*((2*k0-1:ℕ):ℤ)-(c.vf2:ℤ)*((2*k0-2:ℕ):ℤ)) -
        (c.vlc1:ℤ)*((2*k0-1-c.d1:ℕ):ℤ) -
        (c.vlc2:ℤ)*((2*k0-2-c.d2:ℕ):ℤ) -
-       (if 1≤c.d1∧2≤c.d2 then (c.vres:ℤ)*(resOrdExact c.d1 (2*k0-1) c.d2 (2*k0-2):ℤ) else 0))*mDen≤c.unNum)
+       (if 1≤c.d1∧2≤c.d2 then (c.vres:ℤ)*(ug0 c.d1 (2*k0-1) c.d2 (2*k0-2):ℤ) else 0))*mDen≤c.unNum)
     push_cast [Int.cast_max] at hZ
     split_ifs at hZ ⊢<;>linarith
    rw[← hrk_eq k0]
@@ -145,15 +145,15 @@ theorem checkT2Cert_sound (c:T2Cert) (hchk:checkT2Cert c=true)
     have hm1:=mul_le_mul_of_nonneg_left h1 (show (0:ℚ)≤(c.vf1:ℚ) by positivity)
     have hm2:=mul_le_mul_of_nonneg_left h2 (show (0:ℚ)≤(c.vf2:ℚ) by positivity)
     linarith only[hm1,hm2]
-   have htail_rk:=rankDiffQ_le_linear_tail 2 c.m c.s K0 k0 (by dsimp[K0];omega) hgt
+   have htail_rk:=uAkw 2 c.m c.s K0 k0 (by dsimp[K0];omega) hgt
    have hslZ:=decide_eq_true_eq.mp hslope
    have hslQ:(c.vx:ℚ)*(rankDiffQ 2 c.m c.s K0-rankDiffQ 2 c.m c.s (K0-1)) ≤
      2*(c.vlc1:ℚ)+2*(c.vlc2:ℚ) +
      (if 1≤c.d1∧2≤c.d2 then 2*((c.d1:ℚ)+(c.d2:ℚ))*(c.vres:ℚ) else 0):=by
-    have h1:((c.vx:ℚ)*((rankDiffNum 2 c.m c.s K0:ℚ)-(rankDiffNum 2 c.m c.s (K0-1):ℚ))) ≤
+    have h1:((c.vx:ℚ)*((ujd 2 c.m c.s K0:ℚ)-(ujd 2 c.m c.s (K0-1):ℚ))) ≤
       (2*(c.vlc1:ℚ)+2*(c.vlc2:ℚ) +
        (if 1≤c.d1∧2≤c.d2 then 2*((c.d1:ℚ)+(c.d2:ℚ))*(c.vres:ℚ) else 0))*(mDen:ℚ):=by
-     have hZ:((c.vx:ℤ)*(rankDiffNum 2 c.m c.s K0-rankDiffNum 2 c.m c.s (K0-1)):ℚ) ≤
+     have hZ:((c.vx:ℤ)*(ujd 2 c.m c.s K0-ujd 2 c.m c.s (K0-1)):ℚ) ≤
        ((2*(c.vlc1:ℤ)+2*(c.vlc2:ℤ) +
         if 1≤c.d1∧2≤c.d2 then 2*((c.d1:ℤ)+(c.d2:ℤ))*(c.vres:ℤ) else 0)*mDen:ℚ):=by
       exact_mod_cast (by simpa [decide_eq_true_eq] using hslZ)
@@ -161,7 +161,7 @@ theorem checkT2Cert_sound (c:T2Cert) (hchk:checkT2Cert c=true)
      split_ifs at hZ ⊢<;>linarith
     have h2:=div_le_div_of_nonneg_right h1 hmDenQ.le
     rw[mul_div_cancel_right₀ _ hmDenQ.ne'] at h2
-    have h3:(c.vx:ℚ)*((rankDiffNum 2 c.m c.s K0:ℚ)-(rankDiffNum 2 c.m c.s (K0-1):ℚ))/(mDen:ℚ) =
+    have h3:(c.vx:ℚ)*((ujd 2 c.m c.s K0:ℚ)-(ujd 2 c.m c.s (K0-1):ℚ))/(mDen:ℚ) =
       (c.vx:ℚ)*(rankDiffQ 2 c.m c.s K0-rankDiffQ 2 c.m c.s (K0-1)):=by
      rw[mul_sub,sub_div,mul_div_assoc,mul_div_assoc,hrk_eq K0,hrk_eq (K0-1),← mul_sub]
     linarith
@@ -170,13 +170,13 @@ theorem checkT2Cert_sound (c:T2Cert) (hchk:checkT2Cert c=true)
    have hlc2_t:((2*K0-2-c.d2:ℕ):ℚ)+2*((k0-K0:ℕ):ℚ)≤((2*k0-2-c.d2:ℕ):ℚ):=by
     exact_mod_cast (by dsimp[K0] at *;omega:(2*K0-2-c.d2)+2*(k0-K0)≤2*k0-2-c.d2)
    have hres_t:(if 1≤c.d1∧2≤c.d2 then
-     (c.vres:ℚ)*(resOrdExact c.d1 (2*K0-1) c.d2 (2*K0-2):ℚ) +
+     (c.vres:ℚ)*(ug0 c.d1 (2*K0-1) c.d2 (2*K0-2):ℚ) +
      2*((c.d1:ℚ)+(c.d2:ℚ))*(c.vres:ℚ)*((k0-K0:ℕ):ℚ) else 0) ≤
-     (if 1≤c.d1∧2≤c.d2 then (c.vres:ℚ)*(resOrdExact c.d1 (2*k0-1) c.d2 (2*k0-2):ℚ) else 0):=by
+     (if 1≤c.d1∧2≤c.d2 then (c.vres:ℚ)*(ug0 c.d1 (2*k0-1) c.d2 (2*k0-2):ℚ) else 0):=by
     split_ifs with hr
-    ·have hre:resOrdExact c.d1 (2*K0-1) c.d2 (2*K0-2)+2*(c.d1+c.d2)*(k0-K0) ≤
-       resOrdExact c.d1 (2*k0-1) c.d2 (2*k0-2):=by
-      unfold resOrdExact
+    ·have hre:ug0 c.d1 (2*K0-1) c.d2 (2*K0-2)+2*(c.d1+c.d2)*(k0-K0) ≤
+       ug0 c.d1 (2*k0-1) c.d2 (2*k0-2):=by
+      unfold ug0
       have hd1ne:c.d1≠0:=by omega
       have hd2ne:c.d2≠0:=by omega
       simp only[hd1ne,hd2ne, ↓reduceIte]
@@ -196,9 +196,9 @@ theorem checkT2Cert_sound (c:T2Cert) (hchk:checkT2Cert c=true)
        show 1≤2*k0 by dsimp[K0] at hgt;omega,
        show 2≤2*K0 by dsimp[K0];omega,show 2≤2*k0 by dsimp[K0] at hgt;omega]
       ring_nf;linarith
-     have hreQ:(resOrdExact c.d1 (2*K0-1) c.d2 (2*K0-2):ℚ) +
+     have hreQ:(ug0 c.d1 (2*K0-1) c.d2 (2*K0-2):ℚ) +
        2*((c.d1:ℚ)+(c.d2:ℚ))*((k0-K0:ℕ):ℚ) ≤
-       (resOrdExact c.d1 (2*k0-1) c.d2 (2*k0-2):ℚ):=by exact_mod_cast hre
+       (ug0 c.d1 (2*k0-1) c.d2 (2*k0-2):ℚ):=by exact_mod_cast hre
      have hm:=mul_le_mul_of_nonneg_left hreQ (show (0:ℚ)≤(c.vres:ℚ) by positivity)
      linarith only[hm]
     ·exact le_rfl
@@ -229,7 +229,7 @@ theorem checkT2Cert_sound (c:T2Cert) (hchk:checkT2Cert c=true)
     (c.vf1:ℚ)*((if i∈Az then (1:ℚ) else 0)*((2*k i-1:ℕ):ℚ)) +
     (c.vf2:ℚ)*((if i∈Az then (1:ℚ) else 0)*((2*k i-2:ℕ):ℚ)) +
     (c.vlc1:ℚ)*((2*k i-1-c.d1:ℕ):ℚ)+(c.vlc2:ℚ)*((2*k i-2-c.d2:ℕ):ℚ) +
-    (if 1≤c.d1∧2≤c.d2 then (c.vres:ℚ)*(resOrdExact c.d1 (2*k i-1) c.d2 (2*k i-2):ℚ) else 0):=
+    (if 1≤c.d1∧2≤c.d2 then (c.vres:ℚ)*(ug0 c.d1 (2*k i-1) c.d2 (2*k i-2):ℚ) else 0):=
    fun i=> hpt_all (k i) (if i∈Az then 1 else 0) (by split_ifs<;>simp)
   have hsum:=Finset.sum_le_sum fun i (_:i∈Finset.univ)=> hpt_i i
   simp only[Finset.sum_add_distrib,← Finset.mul_sum,Finset.sum_const,Finset.card_univ,
@@ -244,7 +244,7 @@ theorem checkT2Cert_sound (c:T2Cert) (hchk:checkT2Cert c=true)
   rw[hAz_sum,hf1_sum,hf2_sum] at hsum
   have hAzQ:(A:ℚ)≤(Az.card:ℚ):=by exact_mod_cast hAz
   have hres_sum:(∑ i:Idx,if 1≤c.d1∧2≤c.d2 then
-     (c.vres:ℚ)*(resOrdExact c.d1 (2*k i-1) c.d2 (2*k i-2):ℚ) else 0) ≤
+     (c.vres:ℚ)*(ug0 c.d1 (2*k i-1) c.d2 (2*k i-2):ℚ) else 0) ≤
     (if 1≤c.d1∧2≤c.d2 then
      (c.vres:ℚ)*(((c.d2:ℚ)*(cVal-1)+(c.d1:ℚ)*(cVal-2)-(c.d1:ℚ)*(c.d2:ℚ))*(wY:ℚ) +
       ((c.d2:ℚ)+2*(c.d1:ℚ))) else 0):=by
@@ -278,15 +278,15 @@ theorem checkT2Cert_sound (c:T2Cert) (hchk:checkT2Cert c=true)
  have ht0:0≤t:=div_nonneg (sub_nonneg.mpr hlo) (sub_pos.mpr hcltQ).le
  have ht1:t≤1:=(div_le_one (sub_pos.mpr hcltQ)).mpr (sub_le_sub_right hhi _)
  have hcVal_eq:cVal=(1-t)*((c.cLoNum:ℚ)/(c.cLoDen:ℚ))+t*((c.cHiNum:ℚ)/(c.cHiDen:ℚ)):=
-  linear_interp_eq hcltQ
- have hL_ep: ∀ (cNum cDen:ℕ) (hcD:0<cDen),checkT2Endpoint c cNum cDen=true →
+  uA3J hcltQ
+ have hL_ep: ∀ (cNum cDen:ℕ) (hcD:0<cDen),uASa c cNum cDen=true →
    (c.m=0→L ((cNum:ℚ)/(cDen:ℚ))<0) ∧
    (0<c.m→L ((cNum:ℚ)/(cDen:ℚ))-(c.vx:ℚ)*vquotLbQ 2 c.m c.s ((cNum:ℚ)/(cDen:ℚ)) <
     -(c.vx:ℚ)*((c.δNum:ℚ)/(c.δDen:ℚ))):=by
   intro cNum cDen hcD hep
   have hcDQ:(0:ℚ)<(cDen:ℚ):=by exact_mod_cast hcD
   have hwYQ:(0:ℚ)<(wY:ℚ):=by norm_num[wY]
-  unfold checkT2Endpoint at hep;dsimp only at hep
+  unfold uASa at hep;dsimp only at hep
   set linZ:ℤ:=
    -(c.ua:ℤ)*(A:ℤ)*(cDen:ℤ) +
    (c.vf1:ℤ)*(((cNum:ℤ)-(cDen:ℤ))*(wY:ℤ)+(cDen:ℤ)) +
@@ -316,7 +316,7 @@ theorem checkT2Cert_sound (c:T2Cert) (hchk:checkT2Cert c=true)
    have hδD:0<c.δDen:=by by_contra h;simp[Nat.ne_of_gt hmpos,show c.δDen=0 by omega] at h4
    have hδDQ:(0:ℚ)<(c.δDen:ℚ):=by exact_mod_cast hδD
    have hZ:=decide_eq_true_eq.mp hep
-   have hv:=vquotNum_div_eq 2 c.m c.s hmpos cNum cDen (by exact_mod_cast hcD)
+   have hv:=uAnP 2 c.m c.s hmpos cNum cDen (by exact_mod_cast hcD)
    simp only[Int.cast_natCast] at hv
    have hmDen_eq:(mDen:ℚ)=(c.m:ℚ)*(c.m:ℚ):=by dsimp[mDen];simp[hm0b]
    have hvD_eq:(vquotDen c.m cDen:ℚ)=(N:ℚ)*(mDen:ℚ)*(8*(wY:ℚ)*(cDen:ℚ))*(cDen:ℚ):=by
@@ -344,19 +344,19 @@ theorem checkT2Cert_sound (c:T2Cert) (hchk:checkT2Cert c=true)
  constructor
  ·intro hm0
   have hvx0:c.vx=0:=by by_contra hne;simp[hm0,hne] at h3
-  have hL_lt:L cVal<0:=by rw[hcVal_eq,hL_affine];exact convex_comb_lt ht0 ht1 (hLo.1 hm0) (hHi.1 hm0)
+  have hL_lt:L cVal<0:=by rw[hcVal_eq,hL_affine];exact u0C ht0 ht1 (hLo.1 hm0) (hHi.1 hm0)
   have h0le:(0:ℚ)≤L cVal:=by simpa [hvx0] using hsum_all
   linarith
  ·intro hmpos
   have hm0b:(c.m == 0)=false:=beq_false_of_ne (Nat.ne_of_gt hmpos)
   have hvxpos:0<c.vx:=by by_contra h;simp[Nat.ne_of_gt hmpos,show c.vx=0 by omega] at h4
   have hvxQ:(0:ℚ)<(c.vx:ℚ):=by exact_mod_cast hvxpos
-  have hsec:=vquotLbQ_ge_secant 2 c.m c.s hmpos hlo hhi hcltQ
+  have hsec:=u9G 2 c.m c.s hmpos hlo hhi hcltQ
   have hL_lt:L cVal-(c.vx:ℚ)*vquotLbQ 2 c.m c.s cVal < -(c.vx:ℚ)*((c.δNum:ℚ)/(c.δDen:ℚ)):=by
    have hlin:(1-t)*(L ((c.cLoNum:ℚ)/(c.cLoDen:ℚ))-(c.vx:ℚ)*vquotLbQ 2 c.m c.s ((c.cLoNum:ℚ)/(c.cLoDen:ℚ))) +
      t*(L ((c.cHiNum:ℚ)/(c.cHiDen:ℚ))-(c.vx:ℚ)*vquotLbQ 2 c.m c.s ((c.cHiNum:ℚ)/(c.cHiDen:ℚ))) <
      -(c.vx:ℚ)*((c.δNum:ℚ)/(c.δDen:ℚ)):=
-    convex_comb_lt ht0 ht1 (hLo.2 hmpos) (hHi.2 hmpos)
+    u0C ht0 ht1 (hLo.2 hmpos) (hHi.2 hmpos)
    have hL_c:L cVal=(1-t)*L ((c.cLoNum:ℚ)/(c.cLoDen:ℚ))+t*L ((c.cHiNum:ℚ)/(c.cHiDen:ℚ)):=by
     rw[← hL_affine,← hcVal_eq]
    have hsec_m:=mul_le_mul_of_nonneg_left hsec hvxQ.le

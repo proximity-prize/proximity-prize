@@ -1,23 +1,23 @@
 import ProximityPrize.SubmissionBinaryLower.ProbeMove72
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 5800
-namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.Probe72
-open B6444Field Pole53
+namespace ProximityPrize.SubmissionBinaryLower.ucG.umB
+open ucw uk4
 open Polynomial hiding leval
 open scoped Classical BigOperators
 noncomputable section
 variable {F:Type} [Field F] [CharP F 2]
-theorem isolate72 (η:BF64 →+* F) (xs:List BF64) (n:ℕ) (hn:n=3 ∨ n=4)
+theorem uCPe (η:BF64 →+* F) (xs:List BF64) (n:ℕ) (hn:n=3 ∨ n=4)
  (j t:Fin 4): (linear η xs).coeff (2^n+j.val-t.val)=
   if t=j then η (atIndex xs n) else 0:=by
  split
  ·subst t
-  rw[Nat.add_sub_cancel,coeff_linear]
+  rw[Nat.add_sub_cancel,uek]
  by_contra ne
- obtain ⟨k,hk⟩:=linear_shape η xs _ ne
- rcases lt_or_ge k 5 with h|h
+ obtain ⟨k,hk⟩:=usv η xs _ ne
+ obtain h|h:=lt_or_ge k 5
  ·interval_cases k <;> rcases hn with rfl|rfl <;> simp at hk <;> omega
  ·have big:2^5≤(2:ℕ)^k:=Nat.pow_le_pow_right (by decide) h
   rcases hn with rfl|rfl <;> norm_num at hk big <;> omega
@@ -34,9 +34,9 @@ theorem row72 (η:BF64 →+* F) (xs:List BF64) (a b:F) (w:Ix→F) (n:ℕ) (hn:n=
   have tt:m-t.val≠0:=by have:=big t;omega
   simp only[W,Fin.sum_univ_three,shape,Fin.val_zero,Fin.val_one,show (2:Fin 3).val=2 from rfl,
    Nat.sub_zero,show 2-1=1 by decide,show 2-2=0 by decide,pow_zero,pow_one,mul_one,one_mul,
-   sub_pow_char,mul_pow,←map_pow C,show (linear η xs)^2=linear η (shift 1 xs) from linear_shift η 1 xs,
+   sub_pow_char,mul_pow,←map_pow C,show (linear η xs)^2=linear η (shift 1 xs) from ujc η 1 xs,
    coeff_add,coeff_C_mul,coeff_mul_X_pow',if_pos (big t).le,coeff_sub,coeff_C,if_neg tt]
-  simp only [m,isolate72 η _ _ hn]
+  simp only [m,uCPe η _ _ hn]
   split <;> subst_vars <;> ring
  rw[Fintype.sum_prod_type,Finset.sum_comm] at z
  change (∑t:Fin 4,W t).coeff m=0 at z
@@ -77,4 +77,4 @@ theorem rank72 (η:BF64 →+* F) (a b:F) (an:a≠0):
  ·exact (sol j).1
  ·exact (sol j).2
 end
-end ProximityPrize.SubmissionBinaryLower.B6444Jet.Probe72
+end ProximityPrize.SubmissionBinaryLower.ucG.umB

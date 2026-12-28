@@ -1,15 +1,15 @@
-import ProximityPrize.SubmissionBinaryLower.AlphaFrame68
+import ProximityPrize.SubmissionBinaryLower.AlphaScalar684
 import Mathlib.Tactic.IntervalCases
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 section
 section
 set_option maxHeartbeats 420000
 set_option maxRecDepth 6800
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
+namespace ProximityPrize.SubmissionBinaryLower.ubQ.ucs
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b v H Ex U ξ ψ:ℤ}
 local notation "Rows" => AlphaCompanionOrderRows o g a h y m k Q l R T θ G j d Z π₀ zd i e
-private theorem tiltB_heavy46 {D u:ℤ}
+private theorem uDi3 {D u:ℤ}
   (ha:0≤a) (fee:a≤4*d+3*y+i) (hi:0 ≤ i∧i≤e∧e≤1)
   (hy:0≤y∧y≤1) (bs:0≤b∧b ≤ i) (boost:b=1 → a=0 → 0< D)
   (cut:m-4*g≤a-y-i∨3*(m-4*g)≤4*d+2-2*e)
@@ -55,7 +55,7 @@ private theorem tiltB_heavy46 {D u:ℤ}
  obtain ⟨dh,aa,gg,uz⟩:=sm
  clear * - dh aa gg uz blo i1 y1 e1 cut he D1 dd even flat bad bs fee hz go boost
  rcases aa with a0|a0|a0<;>rcases gg with g1|g1<;>omega
-private theorem tiltB_midCore46 {z t D u:ℤ}
+private theorem uDi4 {z t D u:ℤ}
   (ha:0≤ a) (dd:0≤ D) (tt:4*ξ≤ D) (ul:0≤ u)
   (hi:0≤ i∧i≤1) (hy:0≤ y∧y≤1) (bs:0≤ b∧b≤ i)
   (bt:b=1 → a=0 → 0< D)
@@ -79,7 +79,7 @@ private theorem tiltB_midCore46 {z t D u:ℤ}
    omega
   clear * - hu hi hy bs ah dd ul; omega
  interval_cases z<;>interval_cases a<;>grind (liaSteps:=900) -ring
-private theorem tiltB_middle46 {D u t:ℤ}
+private theorem uDi5 {D u t:ℤ}
   (ha:0≤a) (fee:a≤4*d+3*y+i) (hi:0 ≤ i∧i≤1)
   (hy:0≤y∧y≤1) (bs:0≤b∧b ≤ i) (boost:b=1 → a=0 → 0< D)
   (hm:2≤ m) (hz:0≤ zd) (go:(g-zd)%4=0)
@@ -100,7 +100,7 @@ private theorem tiltB_middle46 {D u t:ℤ}
   omega
  have pe:(m-y+i+a)%2=(D+y+i+a)%2:=by clear * - flat xe; omega
  rw[pe] at bad
- refine tiltB_midCore46 (z:=z) (t:=s) (ξ:=ξ) (u:=u) ha dd (by clear * - tt xe; omega) ul hi hy bs boost ?_ ?_ ?_ ?_
+ refine uDi4 (z:=z) (t:=s) (ξ:=ξ) (u:=u) ha dd (by clear * - tt xe; omega) ul hi hy bs boost ?_ ?_ ?_ ?_
  ·clear * - hm mz; omega
  ·have dg:d+1≤ m-g:=by clear * - he hy; omega
   clear * - dg gs fee hz; omega
@@ -109,7 +109,7 @@ private theorem tiltB_middle46 {D u t:ℤ}
   have gz:g=0:=by clear * - g0 nd yt; split at nd<;>omega
   clear * - gs hz gz mz; omega
  ·clear * - bad mz gs xe hz; omega
-private theorem tiltB_shallowCore46 {x r n D u h q':ℤ}
+private theorem uDi7 {x r n D u h q':ℤ}
   (ha:0≤ a) (hz:0≤ zd) (dd:0≤ D) (ul:0≤ u) (hh:0≤ h)
   (hi:0≤ i∧i≤1) (hy:0≤ y∧y≤1) (bs:0≤ b∧b≤ i)
   (bt:b=1 → a=0 → 0< D)
@@ -142,7 +142,7 @@ private theorem tiltB_shallowCore46 {x r n D u h q':ℤ}
  interval_cases r<;>interval_cases x <;>
   first | grind (liaSteps:=1200) -ring |
    by_cases it:i=0<;>by_cases b0:b=0<;>grind (liaSteps:=1800) -ring
-private theorem tiltB_shallow46
+private theorem uDi6
   (ha:0≤ a) (fee:a≤4*d+3*y+i) (hi:0≤ i∧i≤1)
   (hy:0≤ y∧y≤1) (bs:0≤ b∧b≤ i)
   (boost:b=1 → a=0 → m+1≤ k+2*i)
@@ -180,7 +180,7 @@ private theorem tiltB_shallow46
  have D0:0≤ D:=by clear * - km kD; omega
  have u0:0≤ u:=by clear * - Tu kx tp; omega
  have h0:0≤ h:=by clear * - ll ly lh; omega
- refine tiltB_shallowCore46 (x:=x) (r:=r) (n:=n) (q':=q') ha hz D0 u0 h0 hi hy bs ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
+ refine uDi7 (x:=x) (r:=r) (n:=n) (q':=q') ha hz D0 u0 h0 hi hy bs ?_ ?_ ?_ ?_ ?_ ?_ ?_ ?_
  ·intro b1 a0
   have:=boost b1 a0
   clear * - this kD; omega
@@ -201,7 +201,7 @@ private theorem tiltB_shallow46
  ·rw[pe] at bad
   clear * - bad kx Tu lh Rr de
   omega
-theorem row46TB (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
+theorem uDIX (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
   (bs:0≤b∧b ≤ i) (at_node:e=1 → y=(if 0<g then 1 else 0))
   (rel:l≤2*Z-o) (par:l%2=y) (z0:0≤Z)
   (boost:b=1 → a=0 → m+1≤k+2*i)
@@ -245,7 +245,7 @@ theorem row46TB (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
   have ro':m-2*i-2*a≤4*R:=by clear * - hm shallow pl; omega
   have ye':4*ψ=2*d+y+2*g-l-2*a-4*R:=by clear * - ye ho; omega
   have rel':l+2*d+y≤2*Z:=by clear * - rel ho; omega
-  apply tiltB_shallow46 ha fee hi' hy bs boost hm hz g0 go km tp sh ll par even flat ro' ye' one ft rel'
+  apply uDi6 ha fee hi' hy bs boost hm hz g0 go km tp sh ll par even flat ro' ye' one ft rel'
    (fun z => (p.second_companion z).1)
   clear * - bad lc
   omega
@@ -280,7 +280,7 @@ theorem row46TB (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
   have ev:(m+D-2*i+2*a)%4=0:=by rw[← kD]; exact even
   have fl:(m+2*g+2*d+y+i-a-2*u)%8=0:=by
    clear * - flat Tu pol th; omega
-  apply tiltB_heavy46 ha fee hi hy bs bt cut m1 g0 hz go D0 he pc ev fl nd
+  apply uDi3 ha fee hi hy bs bt cut m1 g0 hz go D0 he pc ev fl nd
   clear * - v0 ll kD Tu pol th hn
   omega
  ·obtain ⟨u,Tu⟩:∃u:ℤ,T=u-k-3*i:=⟨T+k+3*i,by clear * - T k i; omega⟩
@@ -297,8 +297,8 @@ theorem row46TB (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
    clear * - hh ll
    omega
   have vl:ξ%2-H≤(ξ-H)%2:=by clear * - hn; by_cases h0:H=0<;>omega
-  apply tiltB_middle46 ha fee hi' hy bs bt m2 hz go D0 t0 u0 he xi0 fl nd g0
+  apply uDi5 ha fee hi' hy bs bt m2 hz go D0 t0 u0 he xi0 fl nd g0
   clear * - v0 le vl Rt Tu kD th
   omega
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
+end ProximityPrize.SubmissionBinaryLower.ubQ.ucs
 end

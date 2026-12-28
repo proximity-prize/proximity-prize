@@ -1,11 +1,11 @@
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option maxHeartbeats 4500000
 set_option maxRecDepth 5500
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
-theorem alpha_companion_high_nonzero (o g a h yy m k P Q loss R T th ep pb pa g1 zz e2 wp Z Pi zd:ℤ)
+namespace ProximityPrize.SubmissionBinaryLower.ubQ
+theorem uBTY (o g a h yy m k P Q loss R T th ep pb pa g1 zz e2 wp Z Pi zd:ℤ)
   (h0:(a≥0))
   (h1:(h≥0))
   (h2:((a+h)=((2*o)+yy)))

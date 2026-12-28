@@ -1,13 +1,13 @@
 import ProximityPrize.SubmissionBinaryLower.PlainSharp60
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 section UnitBlendLink60
 section EarlierProof
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 6700
 noncomputable section
-namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
-open Polynomial B6401ContactKerD B6401KerDOrders
+namespace ProximityPrize.SubmissionBinaryLower.ucD.Jet49
+open Polynomial ubi ucn
 open scoped Classical BigOperators
 variable {L:Type} [Field L] [CharP L 2]
 variable {g:Curve L} {m:Measure L} {B:ℕ}
@@ -16,7 +16,7 @@ open Forest
 variable (s:g.Sect B)
 /-- After a double value the increments along the same section are all at most two.
 This keeps three units of the distance past the first level available. -/
-theorem weightedDouble63 (two:s.m 0=2) (k n:ℕ) (z:ℝ):
+theorem uD1P (two:s.m 0=2) (k n:ℕ) (z:ℝ):
   s.wfee51 k n z≤5*s.fee n z+2*max 0 (min (n:ℝ) z-k):=by
  induction n with
  | zero=>simp[wfee51,fee]
@@ -54,13 +54,13 @@ end Curve.Sect
 namespace Curve.Forest
 variable (p:Forest g B) (f:Factors g m) (s:g.Sect B)
 /-- Repetition at the first slope forces equality at the value layer. -/
-theorem doubleMass63 [Infinite L] (two:s.m 0=2) (slope:2≤s.m 1):
+theorem uB7b [Infinite L] (two:s.m 0=2) (slope:2≤s.m 1):
   2≤∑i,frac 1 (m.dist s.P (f.θ i)):=by
  have eq:f.gap s 1=0:=by
   apply (f.nonneg s 1).eq_or_lt.elim Eq.symm
   intro pos
-  have bound:=Layer.extra51 f (j:=0) {s}
-    (by simp;omega) (by simp) s (fun u _=>u.early51) pos
+  have bound:=Layer.uiW f (j:=0) {s}
+    (by simp;omega) (by simp) s (fun u _=>u.uAuB) pos
   simp only [Nat.zero_add] at bound
   have mem:s∈Layer.children 0 ({s}:Finset (g.Sect B)) s:=Finset.mem_filter.mpr ⟨Finset.mem_singleton_self _,rfl⟩
   have low:=Finset.single_le_sum (f:=fun v:g.Sect B=>v.m 1) (fun _ _=>Nat.zero_le _) mem
@@ -74,19 +74,19 @@ theorem doubleMass63 [Infinite L] (two:s.m 0=2) (slope:2≤s.m 1):
  unfold frac
  norm_num at h ⊢
  linarith
-theorem partDouble63 (hp:g.Prim) (two:s.m 0=2) (sas:s∈p.all51) (i:Fin 4):
+theorem uCe9 (hp:g.Prim) (two:s.m 0=2) (sas:s∈p.all51) (i:Fin 4):
  (∑j∈Finset.range B,pay51 1 j*p.root m (f.θ i) j)+3*frac 1 (m.dist s.P (f.θ i))≤5*f.F i:=by
  obtain ⟨t,_,best,bnd⟩:=p.best51 f 1 i ⟨s,sas⟩
  let z:=m.dist t.P (f.θ i)
  have ord:m.dist s.P (f.θ i)≤z:=best s sas
  by_cases lo:m.dist s.P (f.θ i)≤1
  ·rw[frac_eq (by simpa using lo : m.dist s.P (f.θ i)≤((1:ℕ):ℝ)),mul_zero,add_zero]
-  exact bnd.trans (f.basic51 t hp i)
+  exact bnd.trans (f.uASC t hp i)
  have pos:1<z:=(lt_of_not_ge lo).trans_le ord
  have key:s.key 0=t.key 0:=(s.keyeq t 0).mpr
    (m.dist_share (θ:=f.θ i) (j:=0) (by norm_num;linarith) (by norm_num;change 0<z;linarith))
  have t2:t.m 0=2:=(s.same_m t key).symm.trans two
- have h:=t.weightedDouble63 t2 1 B z
+ have h:=t.uD1P t2 1 B z
  have v:max 0 (min (B:ℝ) z-1)≤z-1:=max_le (by linarith) (sub_le_sub_right (min_le_right _ _) _)
  have q:t.fee B z+z-1≤ f.F i:=f.gain t i (by change 0<z;linarith)
  have ff:frac 1 (m.dist s.P (f.θ i))≤z-1:=by
@@ -98,19 +98,19 @@ theorem partDouble63 (hp:g.Prim) (two:s.m 0=2) (sas:s∈p.all51) (i:Fin 4):
  change _≤ t.wfee51 1 B z at bnd
  linarith
 include f in
-theorem double63 [Infinite L] (two:s.m 0=2) (slope:2≤s.m 1) (sas:s∈p.all51) (bn:0<B):
+theorem umi [Infinite L] (two:s.m 0=2) (slope:2≤s.m 1) (sas:s∈p.all51) (bn:0<B):
   6+(∑j∈Finset.range B,pay51 1 j*∑u∈p.S j,(u.m j)^2)≤5*(resultant g.f g.h 5 4).rootMultiplicity 0:=by
  have vert:(∑u∈p.S 0,(u.m 0:ℝ))≤5:=by
   have h:(∑u∈p.S 0,u.m 0)≤5:=by
    have u:=Sect.head_sum p.hp (p.S 0) (p.row 0).inj
    unfold firstCap at u;split_ifs at u<;>omega
   exact_mod_cast h
- have h:=p.flow51 f 1 p.unmarked51
+ have h:=p.flow51 f 1 p.uAP7
  rw[p.base51 f 1 (by decide),ite_eq_left bn,←Finset.sum_mul] at h
  have v:=mul_le_mul_of_nonneg_right vert f.zero
- have q:=Finset.sum_le_sum (s:=Finset.univ) (fun i _=>p.partDouble63 f s p.hp two sas i)
+ have q:=Finset.sum_le_sum (s:=Finset.univ) (fun i _=>p.uCe9 f s p.hp two sas i)
  rw[Finset.sum_add_distrib,←Finset.mul_sum,←Finset.mul_sum] at q
- have extra:=doubleMass63 f s two slope
+ have extra:=uB7b f s two slope
  have t:6+(∑j∈Finset.range B,pay51 1 j*p.E j)≤5*((resultant g.f g.h 5 4).rootMultiplicity 0:ℝ):=by
   rw[f.many]
   unfold Factors.F at q
@@ -118,15 +118,15 @@ theorem double63 [Infinite L] (two:s.m 0=2) (slope:2≤s.m 1) (sas:s∈p.all51) 
  unfold E at t
  exact_mod_cast t
 end Curve.Forest
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Jet49
+end ProximityPrize.SubmissionBinaryLower.ucD.Jet49
 end
 end EarlierProof
 
 set_option maxHeartbeats 1120000
 set_option maxRecDepth 6800
 noncomputable section
-namespace ProximityPrize.SubmissionBinaryLower.Darboux51.Push
-open Polynomial B6401ContactKerD B6407Prefix B6407Prefix.Jet49 FifthJet Sections51 Sections51.Grove
+namespace ProximityPrize.SubmissionBinaryLower.ucH.Push
+open Polynomial ubi ucD ucD.Jet49 FifthJet uco uco.Grove
 open scoped Classical BigOperators
 local notation (priority:=high) "X" => Polynomial.X
 variable {L:Type} [Field L] [CharP L 2] {I:Type}
@@ -146,7 +146,7 @@ theorem rowK60 (P Q:I→ L[X]) (M:I→ ℕ) (c:I→ ℝ) (b:ℕ) (bi:∀i,M i≤
   rfl
  rw[Finset.sum_congr rfl fun i _=>eq i,Finset.sum_comm]
  rfl
-theorem rowSquare60 {A:Type} (S:Finset A) (r:I→ I→ Prop) [DecidableRel r]
+theorem uBFL {A:Type} (S:Finset A) (r:I→ I→ Prop) [DecidableRel r]
  (sy:∀{i j},r i j→ r j i) (tr:∀{i j k},r i j→ r j k→ r i k)
  (c a:I→ ℝ) (u:A→ ℝ) (set0:Finset I) (cl:∀i∈set0,∀j,r i j→ j∈set0)
  (R:I→ A→ Prop)
@@ -245,7 +245,7 @@ theorem priced [Fintype I] (s:I→ g.Sect B) (P Q:I→ L[X]) (M k:I→ℕ) (w:�
    have h:=cap i
    rw[ke] at h
    exact ⟨q,by omega⟩
-  refine rowSquare60 (p.S j) (tie P Q M j) (swap P Q M j) (merge P Q M j pq) c
+  refine uBFL (p.S j) (tie P Q M j) (swap P Q M j) (merge P Q M j pq) c
     (fun i=>(prize w j (s i):ℝ)) (fun t=>(prize w j t:ℝ)) _ (fun _ _ _ _=>Finset.mem_univ _)
     (fun i t=>(s i).key j=t.key j) ?_ ?_
   ·intro i _ z
@@ -302,7 +302,7 @@ variable {m:Measure L} (F:Factors g m)
 include F in
 theorem basic [Infinite L]:core p≤(resultant g.f g.h 5 4).rootMultiplicity 0:=by
  apply (Nat.mul_le_mul_left_iff (show 0<5 by decide)).mp
- apply le_trans _ (p.simple51 F)
+ apply le_trans _ (p.uAXE F)
  rw[core,Finset.mul_sum]
  apply Finset.sum_le_sum
  intro j _
@@ -315,9 +315,9 @@ theorem reduced [Infinite L] (s:g.Sect B) (hs:s∈p.S 0) (fit:s.P.eval 0=0)
  have A:fit51 true s.P=true:=by simp[fit51,fit]
  have st:=gridMarked u s A (markedLevel u s A)
  have co:=(u.2.2.2 rfl).1
- have z:=p.correct51 F s st hs fit co.pf co.ph
+ have z:=p.uAsQ F s st hs fit co.pf co.ph
  have bn:1<B:=by have:=st.bds.1;have:=s.rc;omega
- have zz:(∑t∈p.cohort51 s,(t.m 1)^2)≤∑t∈p.S 1,(t.m 1)^2:=
+ have zz:(∑t∈p.uwh s,(t.m 1)^2)≤∑t∈p.S 1,(t.m 1)^2:=
   Finset.sum_le_sum_of_subset (Finset.filter_subset _ _)
  have extra:5*core p+(∑t∈p.S 1,(t.m 1)^2) ≤
     ∑j∈Finset.range B,pay51 1 j*(∑t∈p.S j,(t.m j)^2):=by
@@ -425,7 +425,7 @@ theorem doubleSurcharge (j:ℕ) (hj:j∈Finset.range B):
    intro t ht h
    exact (h (inj ht hs (by simp [Curve.Sect.key0,z _ hs,z _ ht]))).elim
   simp [Finset.not_nonempty_iff_eq_empty.mp ne]
- ·have slope:=Curve.slopeSum60 (w.u.2.2.2 rfl).1 (w.hitSet 1) z inj
+ ·have slope:=Curve.uBNy (w.u.2.2.2 rfl).1 (w.hitSet 1) z inj
   simp only[Finset.sum_add_distrib,Finset.sum_const,smul_eq_mul,mul_one] at slope
   simp only[le_refl,ite_true,one_ne_zero,ite_false,zero_add,Finset.sum_add_distrib,
    ←Finset.mul_sum,Finset.sum_const,smul_eq_mul,mul_one]
@@ -467,7 +467,7 @@ theorem doubleCost [Infinite L] {m:Measure L} (F:Factors g m):
   change 5*a j+_≤_*a j
   unfold pay51
   split_ifs<;>omega
- have b:=hbase.trans (w.p.simple51 F)
+ have b:=hbase.trans (w.p.uAXE F)
  have k:core w.p+secondSlack w≤R:=by
   change 5*core w.p+(if 1<B then a 1 else 0)≤5*R at b
   unfold secondSlack
@@ -482,7 +482,7 @@ theorem doubleCost [Infinite L] {m:Measure L} (F:Factors g m):
     have fit:s.P.eval 0=0:=by simpa[fit51] using (Finset.mem_filter.mp hs).2
     have two:s.m 0=2:=(w.u.2.2.2 rfl).1.first s fit
     have sa:s∈w.p.all51:=Finset.mem_biUnion.mpr ⟨1,Finset.mem_range.mpr test.1,hp⟩
-    have ds:=w.p.double63 F s two sl sa (by omega)
+    have ds:=w.p.umi F s two sl sa (by omega)
     have hl:4≤a 1:=by
      have v:=Finset.single_le_sum (f:=fun u:g.Sect B=>(u.m 1)^2) (fun _ _=>Nat.zero_le _) hp
      exact le_trans (show 4≤(s.m 1)^2 by simpa using Nat.pow_le_pow_left sl 2) v
@@ -535,7 +535,7 @@ theorem doublePriced [Fintype I] (s:I→ g.Sect B) (P Q:I→ L[X]) (M k:I→ℕ)
      j (by omega) key (.inr ⟨jl,.inr rfl⟩)
    rw[if_pos ok.2] at h
    exact ⟨⟨t,Finset.mem_union_right _ ht,eq⟩,by omega⟩
-  refine rowSquare60 (w.all j) (tie P Q M j) (swap P Q M j) (merge P Q M j pq) c
+  refine uBFL (w.all j) (tie P Q M j) (swap P Q M j) (merge P Q M j pq) c
     (fun i=>(doublePrize j (s i):ℝ)) (fun t=>(doublePrize j t:ℝ)) _ (fun _ _ _ _=>Finset.mem_univ _)
     (fun i t=>(s i).key j=t.key j) ?_ ?_
   ·intro i _ z
@@ -599,8 +599,8 @@ theorem span [Fintype I] [Infinite L] {grid off:Bool} {n:ℕ}
  (top:4*((resultant g.f g.h 5 4).rootMultiplicity 0:ℝ)+allowance grid n≤b):
  Cover (kernel P Q M) (fun i=>(k i:ℝ)) b:=by
  have ⟨an,hp,rn,_⟩:=u
- obtain ⟨m,mz⟩:=measure_zero_exists L
- obtain ⟨F⟩:=factors_exists g m mz an rn
+ obtain ⟨m,mz⟩:=uqR L
+ obtain ⟨F⟩:=uAE7 g m mz an rn
  let p:=g.plant B hp
  by_cases dbl:grid=true∧n=2
  ·obtain ⟨rfl,rfl⟩:=dbl
@@ -619,16 +619,16 @@ theorem span [Fintype I] [Infinite L] {grid off:Bool} {n:ℕ}
   (compat s P Q y z qn rep apx) ke cap c) ?_
  exact add_le_add_left (add_le_add_left (l.trans top) _) _
 end Blend
-end ProximityPrize.SubmissionBinaryLower.Darboux51.Push
+end ProximityPrize.SubmissionBinaryLower.ucH.Push
 end
 end UnitBlendLink60
 
 section UnitBlendStamp60
 section
-namespace ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
-open Polynomial B6401KerDOrders B6401ContactKerD B6407Table4Common B6401Params
+namespace ProximityPrize.SubmissionBinaryLower.ucD.uc3
+open Polynomial ucn ubi ubY ubl
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
-open N47 B6407NativePlace.Fourth47 B6407NativePlace.Fourth47.Family47
+open N47 ubQ.ub2 ubQ.ub2.ubr
 open scoped Classical BigOperators
 set_option maxHeartbeats 1850000
 set_option maxRecDepth 6300
@@ -637,41 +637,41 @@ local notation "I" => BinaryIRSProfile.Index
 local notation "L" => AlgebraicClosure K
 local notation (priority := high) "X" => Polynomial.X
 noncomputable section
-variable {D:KerD45Data}
+variable {D:ubN}
 open Jet49
-open Darboux51.Sections51.Grove Darboux51.Sections51.Move51
+open ucH.uco.Grove ucH.uco.ufD
 local notation "φ" => algebraMap K[X] (FractionRing K[X])
 local notation "ψ" => algebraMap L[X] (FractionRing L[X])
-open B6407NativePlace Darboux51 FifthJet Darboux51.Sections51
+open ubQ ucH FifthJet ucH.uco
 open Twin.Cool.Link.Root
-namespace Crop51
+namespace ugI
 local notation "EL" => FractionRing L[X]
 local notation "V("y")" => eval₂RingHom ψ y
 variable {dL:Hasse (FractionRing L[X])} (NL:Native (F:=L) dL)
 variable {d:Hasse (FractionRing K[X])} (N:Native (F:=K) d)
 local notation "EK" => FractionRing K[X]
 local notation "E("y")" => eval₂RingHom φ y
-open Darboux51.Sections51.Mirror51
-open Darboux51.Push
-open Darboux51.Push.Blend
-def unitFee60 (D:KerD45Data) (i:I):ℕ:=if D.k i=0 then 0 else if D.k i=1 then 2 else 4
-def unitCap60 (D:KerD45Data) (i:I):ℕ:=if D.k i=0 then 0 else if D.k i=1 then 12 else
-  if D.k i=3 then 96 else if markFour51 D i then 80 else 56
-def feeAt60 (D:KerD45Data):L→ℕ:=Function.extend x (unitFee60 D) (fun _=>0)
-def capAt60 (D:KerD45Data):L→ℕ:=Function.extend x (unitCap60 D) (fun _=>0)
-def centre60 (D:KerD45Data):L→L:=Function.extend x (y D) (fun _=>0)
+open ucH.uco.ug1
+open ucH.Push
+open ucH.Push.Blend
+def uma (D:ubN) (i:I):ℕ:=if D.k i=0 then 0 else if D.k i=1 then 2 else 4
+def u5u (D:ubN) (i:I):ℕ:=if D.k i=0 then 0 else if D.k i=1 then 12 else
+  if D.k i=3 then 96 else if utl D i then 80 else 56
+def uvq (D:ubN):L→ℕ:=Function.extend x (uma D) (fun _=>0)
+def ur3 (D:ubN):L→ℕ:=Function.extend x (u5u D) (fun _=>0)
+def u3w (D:ubN):L→L:=Function.extend x (y D) (fun _=>0)
 def tr60 (v:L):K[X]→+*L[X]:=(shifted v).comp (mapRingHom ι)
-theorem tr_dvd60 (j:I) (m:ℕ) (u:K[X]):
+theorem uAmz (j:I) (m:ℕ) (u:K[X]):
   X^m∣tr60 (x j) u↔(X-C (BinaryIRSProfile.domain j))^m∣u:=by
  change X^m∣taylor (ι (BinaryIRSProfile.domain j)) (u.map ι)↔_
- rw[taylor_power_dvd,←Polynomial.map_dvd_map' ι (x:=(X-C (BinaryIRSProfile.domain j))^m)]
+ rw[uqU,←Polynomial.map_dvd_map' ι (x:=(X-C (BinaryIRSProfile.domain j))^m)]
  simp only[Polynomial.map_pow,Polynomial.map_sub,map_X,map_C]
-theorem tr_src60 (D:KerD45Data) (v:L):
+theorem uBPT (D:ubN) (v:L):
   (h D).map (shifted v)=C (tr60 v (D.gj 2))*X^4+C (tr60 v (D.gj 1))*X^2+C (tr60 v (D.gj 0)):=by
-  rw[N47.h,Projective47.h0]
+  rw[N47.h,ugW.h0]
   simp only[Polynomial.map_add,Polynomial.map_mul,map_C,Polynomial.map_pow,map_X,tr60,
    RingHom.comp_apply]
-theorem mark60 (j:I) (ord:OrdinaryOrder (sh D j) 4):markFour51 D j:=by
+theorem mark60 (j:I) (ord:OrdinaryOrder (sh D j) 4):utl D j:=by
  let v:=x j
  let z:=y D j
  let c:=D.gj 2*C (D.y j)^4+D.gj 1*C (D.y j)^2+D.gj 0
@@ -679,7 +679,7 @@ theorem mark60 (j:I) (ord:OrdinaryOrder (sh D j) 4):markFour51 D j:=by
   change taylor _ ((C (D.y j)).map ι)=_
   rw[map_C,taylor_C]
  have q:sh D j=C (tr60 v (D.gj 2))*X^4+C (tr60 v (D.gj 1))*X^2+C (tr60 v c):=by
-  rw[sh,shift51,tr_src60]
+  rw[sh,uBF2,uBPT]
   simp only[add_comp,mul_comp,pow_comp,X_comp,C_comp]
   change C (tr60 v (D.gj 2))*(C (C z)+X)^4+C (tr60 v (D.gj 1))*(C (C z)+X)^2+C (tr60 v (D.gj 0))=_
   unfold c
@@ -689,22 +689,22 @@ theorem mark60 (j:I) (ord:OrdinaryOrder (sh D j) 4):markFour51 D j:=by
  have q2:(sh D j).coeff 2=tr60 v (D.gj 1):=by rw[q];simp[coeff_C_mul_X_pow,coeff_C]
  have q0:(sh D j).coeff 0=tr60 v c:=by rw[q];simp[coeff_C_mul_X_pow]
  constructor
- ·rw[←tr_dvd60,←q2,X_pow_dvd_iff];intro i hi;exact ord i 2 (by omega)
+ ·rw[←uAmz,←q2,X_pow_dvd_iff];intro i hi;exact ord i 2 (by omega)
  ·change (X-C (BinaryIRSProfile.domain j))^4∣c
-  rw[←tr_dvd60,←q0,X_pow_dvd_iff];intro i hi;exact ord i 0 (by omega)
-theorem stamp60 (ct:ChartNative47 D) (S:KerD45Syzygy D) (k:∀i,D.k i≤3) (v:L)
+  rw[←uAmz,←q0,X_pow_dvd_iff];intro i hi;exact ord i 0 (by omega)
+theorem uDd7 (ct:ChartNative47 D) (S:ubh D) (k:∀i,D.k i≤3) (v:L)
   (g:Curve L) (an:g.a≠0) (hp:g.Prim) (rn:resultant g.f g.h 5 4≠0)
-  (gf:Near47 g.f (shiftBi v (centre60 D v) (f D))) (gh:Near47 g.h (shiftBi v (centre60 D v) (h D))):
+  (gf:Near47 g.f (shiftBi v (u3w D v) (f D))) (gh:Near47 g.h (shiftBi v (u3w D v) (h D))):
   ∃(grid:Bool) (n:ℕ) (o:Bool),Scene.inputs g grid n o ∧
-     feeAt60 D v=fee0 grid n∧allowance grid n≤capAt60 D v ∧
-     (feeAt60 D v=0∨feeAt60 D v=2∨feeAt60 D v=4∧X∣tr60 v (D.gj 1)) ∧
-     (0<feeAt60 D v→grid=true∧feeAt60 D v≤n+1):=by
+     uvq D v=fee0 grid n∧allowance grid n≤ur3 D v ∧
+     (uvq D v=0∨uvq D v=2∨uvq D v=4∧X∣tr60 v (D.gj 1)) ∧
+     (0<uvq D v→grid=true∧uvq D v≤n+1):=by
  by_cases e:∃i:I,x i=v
  ·obtain ⟨i,rfl⟩:=e
-  have u:centre60 D (x i)=y D i:=x_inj.extend_apply _ _ _
+  have u:u3w D (x i)=y D i:=x_inj.extend_apply _ _ _
   rw[u] at gf gh
-  rw[show feeAt60 D (x i)=unitFee60 D i from x_inj.extend_apply _ _ _,
-      show capAt60 D (x i)=unitCap60 D i from x_inj.extend_apply _ _ _]
+  rw[show uvq D (x i)=uma D i from x_inj.extend_apply _ _ _,
+      show ur3 D (x i)=u5u D i from x_inj.extend_apply _ _ _]
   obtain ⟨n,a,b,c,l,w⟩:=on_stamp ct S i (k i) g gf gh
   refine ⟨true,n,decide (i∈off S),⟨an,hp,rn,fun _=>⟨a,b,c⟩⟩,?_⟩
   have top:=a.top
@@ -717,15 +717,15 @@ theorem stamp60 (ct:ChartNative47 D) (S:KerD45Syzygy D) (k:∀i,D.k i≤3) (v:L)
        (fun e=>e ((gh.ord (by omega:n+1≤8)).mpr fun i j ij=>q i j (by omega)))
     exact d.elim (fun e=>e ((gf.ord (by omega:m+1≤8)).mp fun i j ij=>a.pf i j (by omega)))
      (fun e=>e ((gh.ord (by omega:m+1≤8)).mp fun i j ij=>a.ph i j (by omega)))
-   simp only[unitFee60,unitCap60,fee0,allowance];split_ifs<;>simp_all<;>omega
+   simp only[uma,u5u,fee0,allowance];split_ifs<;>simp_all<;>omega
   have nz:=w (by omega)
   have dv:X∣tr60 (x i) (D.gj 1):=by
-   rw[←pow_one (X:L[X]),tr_dvd60]
-   exact (pow_dvd_pow _ (by omega:1≤2*D.k i-3)).trans (B6407HighThreeProfile.native_middle_contact (D:=D) i)
-  have eq:unitFee60 D i=4:=by unfold unitFee60;split_ifs <;>omega
+   rw[←pow_one (X:L[X]),uAmz]
+   exact (pow_dvd_pow _ (by omega:1≤2*D.k i-3)).trans (ujA.ul2 (D:=D) i)
+  have eq:uma D i=4:=by unfold uma;split_ifs <;>omega
   rw[eq]
   refine ⟨by simp[fee0,show n≠0 by omega,show ¬n≤2 by omega],?_,.inr (.inr ⟨rfl,dv⟩),fun _=>⟨rfl,by omega⟩⟩
-  have mark:n≥4→markFour51 D i:=by
+  have mark:n≥4→utl D i:=by
    intro a4
    exact mark60 i ((gh.ord (by decide:4≤8)).mp fun i j ij=>a.ph i j (by omega))
   have nt:n=5→D.k i=3:=by
@@ -734,12 +734,12 @@ theorem stamp60 (ct:ChartNative47 D) (S:KerD45Syzygy D) (k:∀i,D.k i≤3) (v:L)
    obtain ⟨_,_,_,_,ex⟩:=ct.two i (by have:=k i;omega)
    subst n
    exact ex.elim (fun h=>h ((gf.ord (by decide:5≤8)).mp a.pf)) (fun h=>h ((gh.ord (by decide:5≤8)).mp a.ph))
-  simp only[unitCap60,allowance]
-  split_ifs<;>first |omega| exact False.elim ((by assumption:¬markFour51 D i) (mark (by omega)))
+  simp only[u5u,allowance]
+  split_ifs<;>first |omega| exact False.elim ((by assumption:¬utl D i) (mark (by omega)))
  refine ⟨false,0,false,⟨an,hp,rn,by intro h;contradiction⟩,?_⟩
- simp[feeAt60,capAt60,Function.extend_apply' _ _ _ e,fee0,allowance]
-end Crop51
+ simp[uvq,ur3,Function.extend_apply' _ _ _ e,fee0,allowance]
+end ugI
 end
-end ProximityPrize.SubmissionBinaryLower.B6407Prefix.Sphere47
+end ProximityPrize.SubmissionBinaryLower.ucD.uc3
 end
 end UnitBlendStamp60

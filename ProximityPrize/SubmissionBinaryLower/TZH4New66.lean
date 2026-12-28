@@ -1,72 +1,18 @@
-import ProximityPrize.SubmissionBinaryLower.TMoveShape69
 import ProximityPrize.SubmissionBinaryLower.FarkasCore
 import ProximityPrize.SubmissionBinaryLower.GroupOfThirdGlobal6438
-open ProximityPrize.SubmissionBinaryLower.JCells73
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 namespace ProximityPrize.SubmissionBinaryLower
 set_option maxRecDepth 8000
-private def Yl:FQ.R:=.le Qn (.neg (.sub QE9 Qcr))
-private def YV:FQ.R:=.le Qn (.sub QE9 Qcr)
-private def Y2:FQ.R:=.le Qn (.add XjG XI)
-private def Y6:FQ.R:=.le Qn (.add (.sub Wx Q8) QI)
-private def Yv:FQ.R:=.le Qn (.sub QZ7 QQ)
-private def Ya:FQ.R:=.le Qn (.sub Z3 (.add (.sub (.add (.sub (.sub (.sub (.add (.mul 1 Q5) Qfn) VE) (.mul 1 QH)) Z9) (.mul 6 Q3)) QPU) VS))
-private def Yy:FQ.R:=.lt (.sub QwT QW) Z3
-private def Yz:FQ.R:=.lt (.sub QS QI) Qn
-private def YA:FQ.R:=.ge (.sub Q4 QI) Qn
-private def Yc:FQ.R:=.le Qn (.add (.sub Wx QQ) QI)
-private def Yd:FQ.R:=.le Qn (.neg (.sub Qhe XL))
-private def YB:FQ.R:=.le Qn (.sub (.add Q9 Q3b) Vj)
-private def Yg:FQ.R:=.lt (.sub Qut QW) Z3
-private def YC:FQ.R:=.ge (.sub QhR QW) Z3
-private def YD:FQ.R:=.le Qn (.add XjG V5)
-private def Yh:FQ.R:=.le Qn (.sub QE9 Qcz)
-private def YE:FQ.R:=.le Qn (.sub Qhe XT)
-private def YF:FQ.R:=.lt (.sub XMd QJ) Qn
-private def YG:FQ.R:=.lt WHm Qn
-private def YH:FQ.R:=.ge Q7o Q1
-private def YI:FQ.R:=.lt (.sub XK Q5) Q1
-private def YJ:FQ.R:=.ge (.sub Vc QI) Q1
-private def YK:FQ.R:=.ge (.sub XMd QJ) Qn
-private def YL:FQ.R:=.le Qn (.sub QE9 QfM)
-private def YM:FQ.R:=.lt WN Zn
-private def YN:FQ.R:=.ge WN Zn
-
-
-
-
-private abbrev Jo:List FQ.C:=[⟨[YH,Qjg,Zc,YI],[2,1,1,1]⟩]
-private theorem Jx:FQ.allOk 4 Jo=true:=by decide +kernel
-private abbrev Jp:List FQ.C:=[⟨[QiE,Yl,Qnn,WGc],[1,1,1,4]⟩,⟨[Zuv,Qga,YV,WV],[4,1,1,1]⟩]
-private theorem Jf:FQ.allOk 5 Jp=true:=by decide +kernel
-
-
-
-
-private abbrev Js:List FQ.C:=[⟨[YC,YD,Yh,YE,YF,YG],[2,2,2,3,1,4]⟩]
-private theorem Jy:FQ.allOk 8 Js=true:=by decide +kernel
-private abbrev Jt:List FQ.C:=[⟨[YJ,YK,Qf5,QdJ,YL,WV,Ya,Qyi,YM],[100,28,20,9,50,24,10,15,40]⟩]
-private theorem Jz:FQ.allOk 9 Jt=true:=by decide +kernel
-private abbrev Jg:List FQ.C:=[⟨[YN,Yc,Qf5,Yd,WV,Ya,Qyi,Qo,Qc,Yg],[1,5,2,12,14,1,6,18,5,8]⟩]
-private theorem Ju:FQ.allOk 10 Jg=true:=by decide +kernel
-private abbrev Jh:List FQ.C:=[⟨[YA,Yc,Qf5,Yd,YB,WV,Ya,Qyi,Qo,Qc,Yg],[2,4,1,9,1,11,1,6,18,4,6]⟩]
-private theorem Jv:FQ.allOk 11 Jh=true:=by decide +kernel
-private abbrev Ji:List FQ.C:=[⟨[Y2,Y6,Qf5,Xea,Yv,WV,Ya,Qo,Qc,Qg,Yy,Yz],[3,4,2,9,2,11,1,2,2,4,6,6]⟩]
-private theorem Jw:FQ.allOk 12 Ji=true:=by decide +kernel
-
-
-
-
 end ProximityPrize.SubmissionBinaryLower
 
 
 section UnitTShape60
 namespace ProximityPrize.SubmissionBinaryLower.T60
-open AlphaTerminalLog6430
-open Polynomial B6401Params B6407Table4Common B6407TerminalResultant B6407NativePlace
+open ucl
+open Polynomial ubl ubY ucB ubQ
 structure EFrame (strong:Bool) (j l:ℕ) (i b v k r e w g a z u n D:ℤ):Prop where
- st:AstraLog6430.Site i b v k r e w
+ st:ugh.Site i b v k r e w
  an:0≤a
  zn:0≤z
  gd:(2:ℤ)^j∣g
@@ -86,7 +32,7 @@ structure EFrame (strong:Bool) (j l:ℕ) (i b v k r e w g a z u n D:ℤ):Prop wh
     (w=2*g+a-r∧w≤2*r+i-4*v∧5*w≤4*g+4*r-2*e+5*i+2∧(v=1 → a=1))))
 abbrev Frame:=EFrame true
 section
-open B6430Wall1R
+open ube
 open ProximityPrize.Benchmark ProximityPrize.Benchmark.Binary
 open scoped Classical BigOperators
 attribute [local irreducible] Ndom
@@ -97,18 +43,18 @@ local notation "L" => AlgebraicClosure K
 local notation "E" => FractionRing K[X]
 local notation "EL" => FractionRing L[X]
 local notation "ext" => extend (algebraMap K L)
-variable {D:KerD45Data} {s:KerD45Syzygy D} {p q r:K[X]} {R T:E}
+variable {D:ubN} {s:ubh D} {p q r:K[X]} {R T:E}
 variable {A:NativeAlphaData s p q R T}
 variable {B:AlphaLayer (C A.eta) (C A.gamma) A.nu Ndom A.layer.next A.Q}
-private theorem log_near_even {F:Type*} [Field F] [CharP F 2] [PerfectRing F 2]
+private theorem uCTx {F:Type*} [Field F] [CharP F 2] [PerfectRing F 2]
   (x:F) {B:FractionRing F[X]} (Bn:B≠0) (dB:rationalDerivative B≠0)
   (ne:B+1≠0) (unit:ord x B=0) :
   ord x (B+1)-ord x (B+1) % 2≤ord x (rationalDerivative B/B):=by
  have d:rationalDerivative (B+1)=rationalDerivative B:=by
-  rw[rationalDerivative_add,← map_one (algebraMap F[X] (FractionRing F[X])),
-   rationalDerivative_algebraMap,derivative_one,map_zero,add_zero]
+  rw[ufR,← map_one (algebraMap F[X] (FractionRing F[X])),
+   ufU,derivative_one,map_zero,add_zero]
  rw[ord_div x dB Bn,unit,sub_zero,← d]
- have lo:=rational_derivative_lower_order x ne (d.symm ▸ dB)
+ have lo:=ugV x ne (d.symm ▸ dB)
  omega
 private theorem rho_near (data:A.TerminalData B r) (x:L) {f:EL}
   (df:rationalDerivative f≠0) {l:ℕ} (hf:rho data=f^(2^l))
@@ -128,21 +74,21 @@ private theorem rho_near (data:A.TerminalData B r) (x:L) {f:EL}
   intro h
   have e:f=1:=(eq_neg_of_add_eq_zero_left h).trans (CharTwo.neg_eq _)
   apply df
-  rw[e,← map_one (algebraMap L[X] EL),rationalDerivative_algebraMap,derivative_one,map_zero]
+  rw[e,← map_one (algebraMap L[X] EL),ufU,derivative_one,map_zero]
  have hp:rho data+1=(f+1)^(2^l):=by rw[hf,add_pow_char_pow _ _ 2 l,one_pow]
  have ea:ext (rhoErrorA data)≠0:=extend_ne
   (div_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero (plane_ne B.den_ne)
-   (mul_ne_zero (pow_ne_zero _ (plane_ne (C_ne_zero.mpr A.gamma_ne))) (plane_ne D.g2_ne_zero)))
+   (mul_ne_zero (pow_ne_zero _ (plane_ne (C_ne_zero.mpr A.gamma_ne))) (plane_ne D.ucc)))
    (pow_ne_zero _ data.terminalZ_ne)) data.S_ne)
-   (mul_ne_zero (pow_ne_zero _ data.terminalV_ne) (A.terminalY_ne B)))
+   (mul_ne_zero (pow_ne_zero _ data.terminalV_ne) (A.ulL B)))
  have eb:ext (rhoErrorB A B)≠0:=extend_ne
   (div_ne_zero (mul_ne_zero (plane_ne data.secondG_ne) (plane_ne A.layer.den_ne)) data.terminalCross_ne)
  have es:ext (rhoErrorA data)+ext (rhoErrorB A B)≠0:=by
-  rw[← rho_add_one data,hp]
+  rw[← uwA data,hp]
   exact pow_ne_zero _ h1
- have hm:=min_le_ord_add x ea eb es
- rw[← rho_add_one data,hp,ord_pow x h1] at hm
- have ⟨oa,ob⟩:=rho_error_orders data x
+ have hm:=ulG x ea eb es
+ rw[← uwA data,hp,ord_pow x h1] at hm
+ have ⟨oa,ob⟩:=u2r data x
  change ord x (ext (rhoErrorA data))=n.secondDenominator+n.leading+
   2*(n.secondNumerator-3*n.terminalDenominator)+n.resultantDirection-2*n.terminalVOrder-n.finalSource at oa
  change ord x (ext (rhoErrorB A B))=n.logSecond at ob
@@ -157,7 +103,7 @@ private theorem rho_near (data:A.TerminalData B r) (x:L) {f:EL}
   exact (not_le_of_gt hmin) (hm.trans (mul_nonpos_of_nonneg_of_nonpos hpos.le he))
  have eq:(1:EL)+(f+1)=f:=by
   rw[add_comm 1,add_assoc,CharTwo.add_self_eq_zero,add_zero]
- have hunit:=ord_add_of_lt x (one_ne_zero:(1:EL)≠0) h1 (by simpa only [ord_one] using hn)
+ have hunit:=uiJ x (one_ne_zero:(1:EL)≠0) h1 (by simpa only [ord_one] using hn)
  rw[eq,ord_one] at hunit
  exact ⟨hunit.2,h1,hm⟩
 theorem flex_frame (strong:Bool) (data:A.TerminalData B r) (input:NativeInputs A r)
@@ -165,12 +111,12 @@ theorem flex_frame (strong:Bool) (data:A.TerminalData B r) (input:NativeInputs A
   (J e:K[X]) (Jn:J≠0) (en:e≠0)
   (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j))
   (f:EL) (df:rationalDerivative f≠0) (hf:rho data=f^(2^l)) (x:L) :
-  EFrame strong j l (squarePolarAllowance D x) (orderOneCredit D x) (alphaThreeCredit D x)
+  EFrame strong j l (ucY D x) (uem D x) (udQ D x)
    (ord x (ext A.terminalK)) (2*ord x (ext (A.terminalD B))+ord x (ext (A.terminalY B)))
    (ord x (ext (A.terminalY B))) (ord x (ext (planeMap (A.secondG B)))-ord x (ext R))
    (ord x (ext (planeMap (A.secondG B)))) (ord x (ext (planeMap (D.gj 2))))
    (ord x (ext (planeMap B.den))) (ord x f) (ord x (f+1)) (ord x (rationalDerivative f/f)):=by
- obtain ⟨kind,atSite⟩:=exists_terminalSiteAt D input.cap x
+ obtain ⟨kind,atSite⟩:=ujT D input.cap x
  obtain ⟨m,pr⟩:=data.point_rows input.p0 input.bn input.qn input.p2 input.q2 input.r2
   input.Tn input.norm input.width input.cap input.primitive x atSite
  obtain ⟨_,ai,av⟩:=atSite.site_values
@@ -191,9 +137,9 @@ theorem flex_frame (strong:Bool) (data:A.TerminalData B r) (input:NativeInputs A
  have hord:=rho_order data x m pr
  rw[hf,ord_pow x fn] at hord
  change h*ord x f=n.secondDenominator+Kx-rX+w at hord
- have lo : -(ord x f % 2)≤d:=terminal_log_lower x fn df
- have hoG:=terminal_power_order j J Jn x
- have hoD:=terminal_power_order j e en x
+ have lo : -(ord x f % 2)≤d:=uAPy x fn df
+ have hoG:=uk9 j J Jn x
+ have hoD:=uk9 j e en x
  dsimp only at hoG hoD
  rw[← gPow] at hoG
  rw[← dPow] at hoD
@@ -203,18 +149,18 @@ theorem flex_frame (strong:Bool) (data:A.TerminalData B r) (input:NativeInputs A
  have h2:2*h∣H:=by
   rw[he,hH,show (2:ℤ)*2^l=2^(l+1) by rw[pow_succ];ring]
   exact pow_dvd_pow _ j1
- have sI:=arithmetic_site data input atSite pr
+ have sI:=u6G data input atSite pr
  have hS:=sI.so
  rw[ai,av]
- change EFrame strong j l kind.lowAllowance (orderOneCredit D x) kind.threeCredit Kx rX
+ change EFrame strong j l kind.lowAllowance (uem D x) kind.threeCredit Kx rX
    n.finalSource w n.secondNumerator n.leading n.secondDenominator (ord x f) (ord x (f+1)) d
  refine ⟨sI,pr.leading_nonneg,pr.second_denominator_nonneg,gdivInt,by rw[←hH];exact zdiv,
   by rw[←he];exact hord,lo,?_⟩
  dsimp only
  rw[←he]
  by_cases g0:n.secondNumerator=0
- ·obtain ⟨_,_,_,hw,hneg,hthree⟩:=wall1_caseA_bounds pr g0
-  exact Or.inl ⟨g0,hw,hneg,hthree,AstraLog6430.away_log_bound hh (h2.trans zdiv)
+ ·obtain ⟨_,_,_,hw,hneg,hthree⟩:=ul6 pr g0
+  exact Or.inl ⟨g0,hw,hneg,hthree,ugh.uAR7 hh (h2.trans zdiv)
     (by linarith only[hord]) lo⟩
  have gpos:0<n.secondNumerator:=lt_of_le_of_ne pr.second_numerator_nonneg (Ne.symm g0)
  have ve (hv:kind.threeCredit=1):n.finalSource=1:=by
@@ -222,7 +168,9 @@ theorem flex_frame (strong:Bool) (data:A.TerminalData B r) (input:NativeInputs A
    intro k; cases k<;>decide
   rw[pr.originY1 (nd kind hv),ite_eq_left gpos]
  have hz:n.secondDenominator=0:=by
-  rcases pr.coprime_second with a | a;exact (g0 a).elim;exact a
+  rcases pr.coprime_second with a | a
+  ·exact (g0 a).elim
+  ·exact a
  have hG4 (st:strong=true):4*h≤n.secondNumerator:=by
   have h4:4*h∣H:=by
    rw[he,hH,show (4:ℤ)=2^2 by decide,←pow_add,add_comm]
@@ -238,7 +186,7 @@ theorem flex_frame (strong:Bool) (data:A.TerminalData B r) (input:NativeInputs A
    by_cases wr:w ≤ rX
    ·have:=sI.ii
     omega
-   obtain ⟨_,_,_,_,main | corner⟩:=wall1_caseC_dichotomy4 pr G8 (lt_of_not_ge wr)
+   obtain ⟨_,_,_,_,main | corner⟩:=uAnQ pr G8 (lt_of_not_ge wr)
    ·obtain ⟨_,_,cap,_⟩:=main
     have:=sI.vn
     unfold w rX at *
@@ -256,7 +204,7 @@ theorem flex_frame (strong:Bool) (data:A.TerminalData B r) (input:NativeInputs A
    by_cases lt:w≤rX+kind.lowAllowance
    ·exact Or.inl lt
    have wr:rX<w:=by have:=sI.ii; omega
-   obtain ⟨_,_,_,_,main | corner⟩:=wall1_caseC_dichotomy4 pr G8 wr
+   obtain ⟨_,_,_,_,main | corner⟩:=uAnQ pr G8 wr
    ·exact Or.inr main.1
    ·obtain ⟨one,_,eq,_⟩:=corner
     unfold w rX at *
@@ -278,13 +226,13 @@ theorem flex_frame (strong:Bool) (data:A.TerminalData B r) (input:NativeInputs A
     (kind.threeCredit=1 → 2≤rX)∧ord x f=0∧0<ord x (f+1) ∧
     (n.leading+2*n.secondNumerator-w-rX≤h*ord x (f+1) ∨
      2*n.secondNumerator-rX-kind.lowAllowance≤2*(h*ord x (f+1))):=by
-  obtain ⟨_,_,_,hLS,hthree⟩:=wall1_caseB_lt pr gpos hC
+  obtain ⟨_,_,_,hLS,hthree⟩:=ukb pr gpos hC
   obtain ⟨unit,h1,hn⟩:=rho_near data x df hf pr hz hF hLS
   have hK:Kx=rX-w:=by rw[unit,hz,mul_zero,zero_add] at hord; omega
-  have hlog:=log_near_even x fn df h1 unit
+  have hlog:=uCTx x fn df h1 unit
   have hc:2*n.crossPolynomial ≤ rX+kind.lowAllowance:=by
-   have hp:=(wall1_basic pr).1
-   have hl:=pr.source_lower
+   have hp:=(uod pr).1
+   have hl:=pr.uiX
    linarith only[hp,hl]
   have hlog':=mul_le_mul_of_nonneg_left hlog hh.le
   refine ⟨hK,?_,hthree,unit,?_,?_⟩
@@ -294,7 +242,7 @@ theorem flex_frame (strong:Bool) (data:A.TerminalData B r) (input:NativeInputs A
    ·have nonneg:0≤d:=by rw[unit] at lo;omega
     have :=mul_nonneg hh.le nonneg
     exact (sub_le_self _ this).trans easy
-   exact AstraLog6430.near_log_bound hh (h2.trans gdiv) hc pr.cross_polynomial_nonneg
+   exact ugh.uAVj hh (h2.trans gdiv) hc pr.cross_polynomial_nonneg
      pr.first_denominator_nonneg pr.leading_nonneg (wBound st hK (lt_of_not_ge easy)) hlog' hn
   ·by_contra! hp
    exact (not_le_of_gt (lt_min hF hLS)) (hn.trans (mul_nonpos_of_nonneg_of_nonpos hh.le hp))
@@ -307,16 +255,16 @@ theorem flex_frame (strong:Bool) (data:A.TerminalData B r) (input:NativeInputs A
  by_cases hwr:w ≤ rX
  ·have hC:n.crossPolynomial<n.secondNumerator:=by
    by_contra! hc
-   have hb:=(wall1_caseB_ge pr gpos hc).2.1
+   have hb:=(unb pr gpos hc).2.1
    linarith only[hb,far0,sI.iv,sI.vn,G8]
   left
   apply near hC
   ·linarith only[pr.leading_nonneg,far1 hwr]
   ·intro st hK small
    linarith only[hS,hK,sI.vn,sI.bn,sI.ii,hG4 st,small,hh]
- ·obtain ⟨hC,_,_,_,main | corner⟩:=wall1_caseC_dichotomy4 pr G8 (lt_of_not_ge hwr)
+ ·obtain ⟨hC,_,_,_,main | corner⟩:=uAnQ pr G8 (lt_of_not_ge hwr)
   ·obtain ⟨we,_,wu,_,pay,_⟩:=main
-   exact Or.inr ⟨we,wu,pay,fun v => ((wall1_basic pr).2.2.2.2.2.2.2.2.1 v).2.1⟩
+   exact Or.inr ⟨we,wu,pay,fun v => ((uod pr).2.2.2.2.2.2.2.2.1 v).2.1⟩
   ·obtain ⟨i1,_,ww,_,rr,hF,_⟩:=corner
    left
    exact near hC hF (by intro st _ _; linarith only[ww,rr,hG4 st,G8,i1])
@@ -325,7 +273,7 @@ theorem at_frame (data:A.TerminalData B r) (input:NativeInputs A r)
   (J e:K[X]) (Jn:J≠0) (en:e≠0)
   (gPow:A.secondG B=J^(2^j)) (dPow:B.den=e^(2^j))
   (f:EL) (df:rationalDerivative f≠0) (hf:rho data=f^(2^l)) (x:L) :
-  Frame j l (squarePolarAllowance D x) (orderOneCredit D x) (alphaThreeCredit D x)
+  Frame j l (ucY D x) (uem D x) (udQ D x)
    (ord x (ext A.terminalK)) (2*ord x (ext (A.terminalD B))+ord x (ext (A.terminalY B)))
    (ord x (ext (A.terminalY B))) (ord x (ext (planeMap (A.secondG B)))-ord x (ext R))
    (ord x (ext (planeMap (A.secondG B)))) (ord x (ext (planeMap (D.gj 2))))
@@ -338,7 +286,7 @@ end UnitTShape60
 
 section UnitTThird60
 namespace ProximityPrize.SubmissionBinaryLower.T60
-open Polynomial B6407NativePlace B6430Wall1Hasse2
+open Polynomial ubQ ufC
 open scoped BigOperators Classical
 section
 set_option maxHeartbeats 360000
@@ -363,17 +311,17 @@ lemma tw_add (a:F) (p q:F[X]):twist a (p+q)=twist a p+twist a q:=by
 lemma tw_four (a:F) (p q:F[X]):twist a (p^4*q)=p^4*twist a q:=by
  have h1:(p^4).derivative=0:=by
   rw[←hasseDeriv_one]
-  exact hasseDeriv_pow_two_pow_of_not_dvd 2 1 (by decide) p
- have h2:hasseDeriv 2 (p^4)=0:=hasseDeriv_pow_two_pow_of_not_dvd 2 2 (by decide) p
+  exact unl 2 1 (by decide) p
+ have h2:hasseDeriv 2 (p^4)=0:=unl 2 2 (by decide) p
  rw[tw_mul]
  simp only[twist,h1,h2,zero_mul,mul_zero,add_zero]
 lemma tw_sq (a x:F) (p:F[X]) :
   twist a ((X-C x)^2*p)=(X-C x)^2*twist a p+p:=by
  have h1:((X-C x)^2).derivative=0:=by
   rw[← hasseDeriv_one]
-  exact hasseDeriv_pow_two_pow_of_not_dvd 1 1 (by decide) _
+  exact unl 1 1 (by decide) _
  have h2:hasseDeriv 2 ((X-C x)^2)=1:=by
-  have hh:=hasseDeriv_sq_even 1 (X-C x:F[X])
+  have hh:=uw0 1 (X-C x:F[X])
   simpa only [mul_one,hasseDeriv_one,derivative_X_sub_C,one_pow] using hh
  rw[tw_mul]
  simp only[twist,h1,h2,zero_mul,mul_zero,add_zero,one_mul]
@@ -382,16 +330,16 @@ lemma tw_Y (a:F) (p q:F[X]):twist (a^2) (alphaY (C a) p q)=0:=by
   unfold twist
   have h1:(p^4).derivative=0:=by
    rw[← hasseDeriv_one]
-   exact hasseDeriv_pow_two_pow_of_not_dvd 2 1 (by decide) p
-  have h2:hasseDeriv 2 (p^4)=0:=hasseDeriv_pow_two_pow_of_not_dvd 2 2 (by decide) p
+   exact unl 2 1 (by decide) p
+  have h2:hasseDeriv 2 (p^4)=0:=unl 2 2 (by decide) p
   rw[h1,h2,mul_zero,add_zero]
  have h1:hasseDeriv 2 (X:F[X])=0 :=
   hasseDeriv_eq_zero_of_lt_natDegree _ _ (by rw[natDegree_X];decide)
  have h2:twist (a^2) (X^2)=1:=by
   have hd:((X:F[X])^2).derivative=0:=by
    rw[←hasseDeriv_one]
-   exact hasseDeriv_pow_two_pow_of_not_dvd 1 1 (by decide) _
-  have hh:=hasseDeriv_sq_even 1 (X:F[X])
+   exact unl 1 1 (by decide) _
+  have hh:=uw0 1 (X:F[X])
   rw[twist,hd,mul_zero,add_zero]
   simpa only [mul_one,hasseDeriv_one,derivative_X,one_pow] using hh
  have h3:twist (a^2) (C (a^2))=0:=by
@@ -446,8 +394,8 @@ lemma tw_sum [IsAlgClosed F] (a:F) (p:F[X]) (S:Finset F)
   (sub:p.roots.toFinset ⊆ S) :
   ∑ x∈S,(((twist a p).rootMultiplicity x:ℤ)-p.rootMultiplicity x)≤0:=by
  rw[Finset.sum_sub_distrib,←Nat.cast_sum,←Nat.cast_sum,
-  sum_multiplicities_eq_degree p S sub,sub_nonpos,Int.ofNat_le]
- apply (sum_multiplicities_le_degree _ S).trans
+  ujo p S sub,sub_nonpos,Int.ofNat_le]
+ apply (uj9 _ S).trans
  apply (natDegree_add_le _ _).trans
  refine max_le (natDegree_hasseDeriv_le _ _) ?_
  apply (natDegree_mul_le.trans ?_)
@@ -526,7 +474,7 @@ lemma tw_near {y:F[X]} {f:E} (yn:y≠0) (fn:f≠0) (fp:f+1≠0)
   rw[hr,rootMultiplicity_mul (by exact mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero yn nn) qn) qn) qn),
    rootMultiplicity_mul (mul_ne_zero (mul_ne_zero (mul_ne_zero yn nn) qn) qn),
    rootMultiplicity_mul (mul_ne_zero (mul_ne_zero yn nn) qn),rootMultiplicity_mul (mul_ne_zero yn nn),
-   eq,ord_fraction x nn qn]
+   eq,uo4 x nn qn]
   omega
  unfold twcost
  have ho:=mpol_ord yn fn x
@@ -550,7 +498,7 @@ lemma add_one {f:E} (df:rationalDerivative f≠0):f+1≠0:=by
  intro h
  have e:f=1:=(eq_neg_of_add_eq_zero_left h).trans (CharTwo.neg_eq _)
  apply df
- rw[e,← map_one (algebraMap F[X] E),rationalDerivative_algebraMap,derivative_one,map_zero]
+ rw[e,← map_one (algebraMap F[X] E),ufU,derivative_one,map_zero]
 theorem hpass (x:F) (J e:F[X]) (Jn:J≠0) (en:e≠0)
    (f:E) (fn:f≠0) (df:rationalDerivative f≠0)
    (g z:ℤ) (gm:g=8*(J.rootMultiplicity x:ℤ)) (zm:z=8*(e.rootMultiplicity x:ℤ)) :
@@ -558,26 +506,26 @@ theorem hpass (x:F) (J e:F[X]) (Jn:J≠0) (en:e≠0)
   (m≠0 → HPass g (ord x f) (ord x (f+1)) (ord x m - |ord x f|)) ∧
   (m=0 → HFlat g z (ord x f) (ord x (f+1)) (2*ord x (rationalDerivative f/f))):=by
  intro m
- obtain ⟨pn,qn,cop,ofr,lr,_,nu⟩:=ratModel_root_relations f fn
+ obtain ⟨pn,qn,cop,ofr,lr,_,nu⟩:=utr f fn
  have no:=nu (add_one df) x
  constructor
  ·intro nz
   refine ⟨?_,?_,?_,?_,?_⟩
-  ·exact hasse_h_always x Jn pn qn cop nz
+  ·exact uAFp x Jn pn qn cop nz
   ·intro g0 h
-   exact (hasse_h_four_dvd x Jn pn qn cop nz (Int.dvd_iff_emod_eq_zero.mpr h)).2 (by omega)
+   exact (u0Q x Jn pn qn cop nz (Int.dvd_iff_emod_eq_zero.mpr h)).2 (by omega)
   ·intro h
-   exact (hasse_h_four_dvd x Jn pn qn cop nz (Int.dvd_iff_emod_eq_zero.mpr h)).1
+   exact (u0Q x Jn pn qn cop nz (Int.dvd_iff_emod_eq_zero.mpr h)).1
   ·intro g8 hp h
-   exact hasse_h_simple_J_mod1 x Jn pn qn cop nz (by omega) hp h
+   exact uAFq x Jn pn qn cop nz (by omega) hp h
   ·intro u0 np
-   have hn:=hasse_h_near_nu x Jn pn qn cop nz u0
+   have hn:=u2H x Jn pn qn cop nz u0
    rw[u0,abs_zero,sub_zero,no u0]
    rw[no u0] at np
    exact ⟨hn.1 (by omega),fun ge => hn.2 (by omega)⟩
  ·intro hz u0 np z0 g8
   obtain ⟨wn,wo⟩:=lr df
-  have hn:=hasse_zero_R_simple_J_near x Jn en pn qn cop wn hz (by omega) (by omega) u0
+  have hn:=uAzn x Jn en pn qn cop wn hz (by omega) (by omega) u0
   rw[wo x,u0,abs_zero,sub_zero,no u0]
   rw[no u0] at np
   have h2:=hn.1 (by omega)
@@ -586,470 +534,29 @@ theorem hpass (x:F) (J e:F[X]) (Jn:J≠0) (en:e≠0)
 end
 end ProximityPrize.SubmissionBinaryLower.T60
 namespace ProximityPrize.SubmissionBinaryLower.T60
-open AstraLog6430
+open ugh
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 5000
 variable {i b v k r e w g a d u z n y c:ℤ}
 section
-lemma puh0 (st:Site i b v k r e w) (g0:g=0) (wi:w≤r+i) (zero:w<0 → -w≤k)
-  (z3:v=1 → 2≤r∧w≤0∧(w<0 → 1-w≤k)) (zl : -(k-r+w)≤d∨k-r+w≤d) (hl : -2≤y)
-  (tw : -((k-r+w+e)%4)≤y) (sep : -1≤d) :
-  0≤11*k+11*r-5*e-3*w-10*g+6*d+25*i+3*b-26*v+4*y:=by
- rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
- have re:e≤r:=by omega
- have ia:i≤1:=by omega
- grind -ring
-lemma puh1 (st:Site i b v k r e w) (ge:4≤g) (dv16:g%16=0) (sep : -1≤d) (ve:v=1 → e=1)
-  (gr:g≤r) (hl : -2≤y) (far:2*g≤w+r∨2*g-i≤r) (fd:5*g≤4*r∨2*g≤w+r) :
-  0≤11*k+11*r-5*e-3*w-10*g+6*d+25*i+3*b-26*v+4*y:=by
- rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
- have re:e≤r:=by omega
- have ia:i≤1:=by omega
- have g16:16≤g:=by omega
- by_contra! bad
- have lim:g=16∨g=32:=by omega
- rcases lim with rfl|rfl<;>omega
-lemma puh2 (st:Site i b v k r e w) (an:0≤a) (ge:4≤g) (dv16:g%16=0) (ve:v=1 → e=1)
-  (vr:v=1 → 2≤r) (kn:k=r-w) (lg:g-d≤r+i)
-  (tn:4*((e+a+2*g-w-r)/4)≤e+y∨4*((2*e+2*g-r-i+1)/8)≤e+y) (dn:0≤d) :
-  0≤11*k+11*r-5*e-3*w-10*g+6*d+25*i+3*b-26*v+4*y:=by
- rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
- have re:e≤r:=by omega
- have ia:i≤1:=by omega
- have g16:16≤g:=by omega
- by_contra! bad
- have rr:r≤5:=by omega
- interval_cases r<;>first | omega | (by_cases hv:v=1<;>omega)
-lemma puh3 (st:Site i b v k r e w) (an:0≤a) (ge:4≤g) (dv16:g%16=0) (sep : -1≤d)
-  (va:v=1 → a=1) (wm:w=2*g+a-r) (wp:5*w≤4*g+4*r-2*e+5*i+2) (hl : -2≤y)
-  (tw : -((k-r+w+e)%4)≤y) (wv:w≤2*r+i-4*v) :
-  0≤11*k+11*r-5*e-3*w-10*g+6*d+25*i+3*b-26*v+4*y:=by
- rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
- have re:e≤r:=by omega
- have ia:i≤1:=by omega
- have g16:16≤g:=by omega
- by_contra! bad
- have gz:g=16:=by omega
- subst g
- have lim:11≤r∧r≤12∧a≤1:=by omega
- obtain ⟨rlo,rhi,ahi⟩:=lim
- interval_cases r<;>interval_cases a<;>first | omega | (by_cases kn:k≤10<;>omega)
 end
 section
-lemma pll0 (st:Site i b v k r e w)
-  (dp:(-2≤d∧(d<0 → (k-r+w)%4=2))∨(32∣g∧(k-r+w)%4=0∧(0<g → -g≤8*d))) (g0:g=0)
-  (wi:w≤r+i) (zero:w<0 → -w≤k) (z3:v=1 → 2≤r∧w≤0∧(w<0 → 1-w≤k))
-  (zl : -(k-r+w)≤d∨k-r+w≤d) :
-  0≤44*k+44*r-24*e-9*w-43*g+44*d+120*i-6*b-106*v:=by
- rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
- grind -ring
-lemma pll1 (st:Site i b v k r e w) (ge:4≤g) (dv16:g%16=0)
-  (dp:(-2≤d∧(d<0 → (k-r+w)%4=2))∨(32∣g∧(k-r+w)%4=0∧(0<g → -g≤8*d))) (gr:g≤r)
-  (fd:5*g≤4*r∨2*g≤w+r) :
-  0≤44*k+44*r-24*e-9*w-43*g+44*d+120*i-6*b-106*v:=by
- rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
- grind -ring
-lemma pll2 (st:Site i b v k r e w) (ge:4≤g) (dv16:g%16=0) (ve:v=1 → e=1)
-  (vr:v=1 → 2≤r) (kn:k=r-w) (lg:g-d≤r+i) :
-  0≤44*k+44*r-24*e-9*w-43*g+44*d+120*i-6*b-106*v:=by
- rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
- grind -ring
-lemma pll3 (st:Site i b v k r e w) (an:0≤a) (ge:4≤g) (dv16:g%16=0) (wm:w=2*g+a-r)
-  (wv:w≤2*r+i-4*v) (wp:5*w≤4*g+4*r-2*e+5*i+2)
-  (bl:24*d < -g → (8*d = -g∧g%3≠0∧(8*(k-r+w)≤9*g∨11*g≤8*(k-r+w))) ∨
-   (16*d = -g∧g%3≠0∧(16*(k-r+w)≤21*g∨23*g≤16*(k-r+w))) ∨
-   (d = -2∧g≤40∧(k-r+w)%4=2)) :
-  0≤44*k+44*r-24*e-9*w-43*g+44*d+120*i-6*b-106*v:=by
- rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
- have ere:e≤r:=by omega
- have ia:i≤1:=by omega
- have ex0:0≤a-a%2:=by omega
- have ex1:16≤g:=by omega
- by_contra! bad
- have bc0:11≤r:=by omega
- have bc1:5≤(g)/3:=by omega
- by_cases bc2:3*r-2*g-e≤-2
- ·by_cases bc3:(g)/16≤1<;>omega
- by_cases bc3:(k-r+w)/4≤4
- ·have bc4:6≤(r-e)/2:=by omega
-  by_cases bc5:(g)/16≤1<;>omega
- by_cases bc4:(g)/16≤1
- ·have bc5:v≤0:=by omega
-  have bc6:k≤11:=by omega
-  by_cases bc7:(r-e)/2≤5<;>omega
- have bc5:v≤0:=by omega
- have bc6:1≤a:=by omega
- by_cases bc7:3*r-2*g-e≤0<;>omega
 end
 section
-lemma pf30 (st:Site i b v k r e w) (g0:g=0) (wi:w≤r+i) (zero:w<0 → -w≤k)
-  (z3:v=1 → 2≤r∧w≤0∧(w<0 → 1-w≤k)) (zl : -(k-r+w)≤d∨k-r+w≤d) :
-  0≤29*k+48*r-20*e-18*w-28*g+28*d+114*i-13*b-87*v+3*(g-g%16):=by
- rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
- grind -ring
-lemma pf31 (st:Site i b v k r e w) (ge:4≤g) (dv8:g%8=0) (sep : -1≤d) (gr:g≤r)
-  (wc:w≤2*r+i) :
-  0≤29*k+48*r-20*e-18*w-28*g+28*d+114*i-13*b-87*v+3*(g-g%16):=by
- rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
- grind -ring
-lemma pf32 (st:Site i b v k r e w) (ge:4≤g) (dv8:g%8=0) (vr:v=1 → 2≤r) (kn:k=r-w)
-  (lg:g-d≤r+i) :
-  0≤29*k+48*r-20*e-18*w-28*g+28*d+114*i-13*b-87*v+3*(g-g%16):=by
- rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
- grind -ring
-lemma pf33 (st:Site i b v k r e w) (an:0≤a) (ge:4≤g) (dv8:g%8=0) (sep : -1≤d)
-  (wm:w=2*g+a-r) (wv:w≤2*r+i-4*v) (wp:5*w≤4*g+4*r-2*e+5*i+2) :
-  0≤29*k+48*r-20*e-18*w-28*g+28*d+114*i-13*b-87*v+3*(g-g%16):=by
- rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
- have ere:e≤r:=by omega
- have ia:i≤1:=by omega
- have ex0:0≤a-a%2:=by omega
- have ex1:8≤g:=by omega
- have ex2:g%16≤8:=by omega
- by_contra! bad
- have bc0:0≤3*r-2*g-e:=by omega
- have bc1:3≤(r-e)/2:=by omega
- by_cases bc2:(g)/16≤0
- ·by_cases bc3:v≤0
-  ·by_cases bc4:k≤5<;>omega
-  by_cases bc4:e≤0<;>omega
- by_cases bc3:v≤0<;>omega
 end
 section
-lemma pzh0 (st:Site i b v k r e w) (g0:g=0) (wi:w≤r+i) (zero:w<0 → -w≤k)
-  (z3:v=1 → 2≤r∧w≤0∧(w<0 → 1-w≤k)) (zl : -(k-r+w)≤d∨k-r+w≤d) :
-  0≤30*k+51*r-21*e-18*w-30*g+30*d+100*i-100*v:=by
- rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
- grind -ring
-lemma pzh1 (st:Site i b v k r e w) (ge:4≤g) (dv8:g%8=0) (sep : -1≤d) (gr:g≤r)
-  (wc:w≤2*r+i) :
-  0≤30*k+51*r-21*e-18*w-30*g+30*d+100*i-100*v:=by
- rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
- grind -ring
-lemma pzh2 (st:Site i b v k r e w) (vr:v=1 → 2≤r) (kn:k=r-w) (lg:g-d≤r+i) :
-  0≤30*k+51*r-21*e-18*w-30*g+30*d+100*i-100*v:=by
- rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
- grind -ring
-lemma pzh3 (st:Site i b v k r e w) (an:0≤a) (sep : -1≤d) (wm:w=2*g+a-r)
-  (wv:w≤2*r+i-4*v) (wp:5*w≤4*g+4*r-2*e+5*i+2) (odd:d<0 → (k-r+w)%2=1)
-  (t0:(k-r+w+e)%4≤1) :
-  0≤30*k+51*r-21*e-18*w-30*g+30*d+100*i-100*v:=by
- rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
- have ere:e≤r:=by omega
- have ia:i≤1:=by omega
- have ex0:0≤a-a%2:=by omega
- by_contra! bad
- by_cases bc0:(k-r+w+e)/4-(r-e)/2≤0
- ·by_cases bc1:(k-r+w)/2-(r-e)≤-1
-  ·by_cases bc2:v≤0
-   ·by_cases bc3:3*r-2*g-e≤0<;>omega
-   have bc3:(k-r+w+e)/4-(r-e)/2≤-1:=by omega
-   by_cases bc4:e≤0<;>omega
-  by_cases bc2:3*((k-r+w+e)/4)-g≤-1<;>omega
- by_cases bc1:3*r-2*g-e≤-2<;>omega
 end
 section
-lemma pf20 (st:Site i b v k r e w) (an:0≤a) (g0:g=0) (wi:w≤r+i)
-  (zl : -(k-r+w)≤d∨k-r+w≤d) :
-  0≤66*k+22*r-4*e-40*w-12*g+12*d+150*i-36*b-106*v+7*(a-a%2)+12*(g-g%8):=by
- rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
- grind -ring
-lemma pf21 (st:Site i b v k r e w) (an:0≤a) (sep : -1≤d) (wf:w≤r+i∨w=2*g+a-r)
-  (gr:g≤r) (ge:4≤g) (dv4:g%4=0) :
-  0≤66*k+22*r-4*e-40*w-12*g+12*d+150*i-36*b-106*v+7*(a-a%2)+12*(g-g%8):=by
- rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
- grind -ring
-lemma pf22 (st:Site i b v k r e w) (an:0≤a) (kn:k=r-w) (lg:g-d≤r+i) (ge:4≤g) :
-  0≤66*k+22*r-4*e-40*w-12*g+12*d+150*i-36*b-106*v+7*(a-a%2)+12*(g-g%8):=by
- rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
- grind -ring
-lemma pf23 (st:Site i b v k r e w) (an:0≤a) (sep : -1≤d) (wm:w=2*g+a-r)
-  (wv:w≤2*r+i-4*v) (wp:5*w≤4*g+4*r-2*e+5*i+2) (ge:4≤g) (dv4:g%4=0) :
-  0≤66*k+22*r-4*e-40*w-12*g+12*d+150*i-36*b-106*v+7*(a-a%2)+12*(g-g%8):=by
- rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
- have re:e≤r:=by omega
- have ia:i≤1:=by omega
- have az:0≤a-a%2:=by omega
- have cut:g=4∨g=8∨g=12∨g=16∨20≤g:=by omega
- rcases cut with rfl|rfl|rfl|rfl|large<;>first | omega | grind -ring
 end
 section
 variable {D:ℤ} {j l:ℕ}
-theorem frf2 (ft:Frame 2 0 i b v k r e w g a z u n D) :
-  0≤66*k+22*r-4*e-40*w-12*g+12*D+150*i-36*b-106*v+7*(a-a%2)+12*(g-g%8):=by
- obtain ⟨st,an,zn,gd,zd,ord,lo,cs⟩:=ft
- simp only[pow_zero,pow_one,one_mul] at ord cs
- have dv4:g%4=0:=Int.dvd_iff_emod_eq_zero.mp gd
- have sep : -1≤D:=by omega
- rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,ht⟩
- ·exact pf20 st an g0 wi zl
- rcases ht with ⟨gr,far,fd,wf,wc⟩|⟨kn,lg,vr,un,np,nv0⟩|⟨wm,wv,wp,va⟩
- ·exact pf21 st an sep wf gr ge dv4
- ·exact pf22 st an kn lg ge
- exact pf23 st an sep wm wv wp ge dv4
-theorem frf3 (ft:Frame 3 0 i b v k r e w g a z u n D) :
-  0≤29*k+48*r-20*e-18*w-28*g+28*D+114*i-13*b-87*v+3*(g-g%16):=by
- obtain ⟨st,an,zn,gd,zd,ord,lo,cs⟩:=ft
- simp only[pow_zero,pow_one,one_mul] at ord cs
- have dv8:g%8=0:=Int.dvd_iff_emod_eq_zero.mp gd
- have sep : -1≤D:=by omega
- rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,ht⟩
- ·exact pf30 st g0 wi zero z3 zl
- rcases ht with ⟨gr,far,fd,wf,wc⟩|⟨kn,lg,vr,un,np,nv0⟩|⟨wm,wv,wp,va⟩
- ·exact pf31 st ge dv8 sep gr wc
- ·exact pf32 st ge dv8 vr kn lg
- exact pf33 st an ge dv8 sep wm wv wp
-theorem fruh (ft:Frame j 0 i b v k r e w g a z u n D) (hj:4≤j) (hl : -2≤y) (t : -((e+u)%4)≤y)
-  (near:u=0 → 4*((e+n)/4)≤e+y) :
-  0≤11*k+11*r-5*e-3*w-10*g+6*D+25*i+3*b-26*v+4*y:=by
- obtain ⟨st,an,zn,gd,zd,ord,lo,cs⟩:=ft
- have dv16:16∣g:=dvd_trans (show (2:ℤ)^4∣2^j from pow_dvd_pow _ hj) gd
- have dv8:g%8=0:=by omega
- have dv16:=Int.dvd_iff_emod_eq_zero.mp dv16
- have z4:4∣z:=dvd_trans (show (2:ℤ)^2∣2^j from pow_dvd_pow _ (by omega)) zd
- simp only[pow_zero,pow_one,one_mul] at ord cs
- have sep : -1≤D:=by omega
- have tw : -((k-r+w+e)%4)≤y:=by omega
- rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,ht⟩
- ·exact puh0 st g0 wi zero z3 zl hl tw sep
- rcases ht with ⟨gr,far,fd,wf,wc⟩|⟨kn,lg,vr,un,np,nv0⟩|⟨wm,wv,wp,va⟩
- ·exact puh1 st ge dv16 sep ve gr hl far fd
- ·have tn:4*((e+a+2*g-w-r)/4)≤e+y∨4*((2*e+2*g-r-i+1)/8)≤e+y:=by
-   have h:=near un
-   omega
-  exact puh2 st an ge dv16 ve vr kn lg tn (by omega)
- exact puh3 st an ge dv16 sep va wm wp hl tw wv
-theorem frzh (ft:Frame j 0 i b v k r e w g a z u n D) (hj:4≤j) (t:(e+u)%4≤1) :
-  0≤30*k+51*r-21*e-18*w-30*g+30*D+100*i-100*v:=by
- obtain ⟨st,an,zn,gd,zd,ord,lo,cs⟩:=ft
- have dv16:16∣g:=dvd_trans (show (2:ℤ)^4∣2^j from pow_dvd_pow _ hj) gd
- have dv8:g%8=0:=by omega
- have dv16:=Int.dvd_iff_emod_eq_zero.mp dv16
- have z4:4∣z:=dvd_trans (show (2:ℤ)^2∣2^j from pow_dvd_pow _ (by omega)) zd
- simp only[pow_zero,pow_one,one_mul] at ord cs
- have sep : -1≤D:=by omega
- have t0:(k-r+w+e)%4≤1:=by omega
- have odd:D<0 → (k-r+w)%2=1:=by omega
- rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,ht⟩
- ·exact pzh0 st g0 wi zero z3 zl
- rcases ht with ⟨gr,far,fd,wf,wc⟩|⟨kn,lg,vr,un,np,nv0⟩|⟨wm,wv,wp,va⟩
- ·exact pzh1 st ge dv8 sep gr wc
- ·exact pzh2 st vr kn lg
- exact pzh3 st an sep wm wv wp odd t0
-theorem frll (ft:Frame j l i b v k r e w g a z u n D) (hj:4≤j) (hl:1≤l) (lj:l+3≤j) :
-  0≤44*k+44*r-24*e-9*w-43*g+44*((2:ℤ)^l*D)+120*i-6*b-106*v:=by
- obtain ⟨st,an,zn,gd,zd,ord,lo,cs⟩:=ft
- have dv16:16∣g:=dvd_trans (show (2:ℤ)^4∣2^j from pow_dvd_pow _ hj) gd
- have dv8:g%8=0:=by omega
- have dv16:=Int.dvd_iff_emod_eq_zero.mp dv16
- have z4:4∣z:=dvd_trans (show (2:ℤ)^2∣2^j from pow_dvd_pow _ (by omega)) zd
- have de:=depth_of_log j l g (2^l) u D z (k-r+w) (.inl lj) rfl gd zd (by linarith only[ord]) lo
- have dp:(-2≤((2:ℤ)^l*D)∧(((2:ℤ)^l*D)<0 → (k-r+w)%4=2))∨(32∣g∧(k-r+w)%4=0∧(0<g → -g≤8*((2:ℤ)^l*D))):=by
-  by_cases h:l=1
-  ·exact .inl (de.1 h)
-  ·exact .inr (de.2 (by omega))
- rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,ht⟩
- ·exact pll0 st dp g0 wi zero z3 zl
- rcases ht with ⟨gr,far,fd,wf,wc⟩|⟨kn,lg,vr,un,np,nv0⟩|⟨wm,wv,wp,va⟩
- ·exact pll1 st ge dv16 dp gr fd
- ·exact pll2 st ge dv16 ve vr kn lg
- have bl:24*((2:ℤ)^l*D) < -g → (8*((2:ℤ)^l*D) = -g∧g%3≠0∧(8*(k-r+w)≤9*g∨11*g≤8*(k-r+w))) ∨
-   (16*((2:ℤ)^l*D) = -g∧g%3≠0∧(16*(k-r+w)≤21*g∨23*g≤16*(k-r+w))) ∨
-   (((2:ℤ)^l*D) = -2∧g≤40∧(k-r+w)%4=2):=by
-  intro bad
-  have hb:=bad_log_of_powers j l g (2^l) u D (by omega) (.inl lj) rfl gd (by omega) lo bad
-  rw[zz,zero_add] at ord
-  rw[ord] at hb
-  rcases hb with h|h|⟨h1,hg,h2⟩
-  ·exact Or.inl h
-  ·exact Or.inr (Or.inl h)
-  ·exact Or.inr (Or.inr ⟨h1,by omega,h2⟩)
- exact pll3 st an ge dv16 wm wv wp bl
 end
 section
-lemma pu30 (st:Site i b v k r e w) (an:0≤a) (ll : -2≤d∧(d<0 → (k-r+w)%4=2)) (g0:g=0)
-  (wi:w≤r+i) (zero:w<0 → -w≤k) (z3:v=1 → 2≤r∧w≤0∧(w<0 → 1-w≤k)) (zd:z%8=0)
-  (ord:2*u=z+k-r+w) (hl : -2≤y) (h0:u%4=0 → 0≤y) :
-  0≤55*k+53*r-21*e-36*w-28*g+13*d+182*i-41*b-125*v+2*(a-a%2)+9*(g-g%16)+40*y:=by
- rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
- have re:e≤r:=by omega
- have ia:i≤1:=by omega
- have az:0≤a-a%2:=by omega
- grind -ring
-lemma pu31 (st:Site i b v k r e w) (an:0≤a) (ge:4≤g) (dv8:g%8=0)
-  (dl : -2≤d ∧ -((k-r+w)%4)≤d) (wf:w≤r+i∨w=2*g+a-r) (gr:g≤r) (wc:w≤2*r+i) (zz:z=0)
-  (ord:2*u=z+k-r+w) (hl : -2≤y) (hs:g=8 → 0<u → u%4=1 → 0≤y) (ve:v=1 → e=1) (h1:u%4=0 → -1≤y) :
-  0≤55*k+53*r-21*e-36*w-28*g+13*d+182*i-41*b-125*v+2*(a-a%2)+9*(g-g%16)+40*y:=by
- rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
- have re:e≤r:=by omega
- have ia:i≤1:=by omega
- have az:0≤a-a%2:=by omega
- have g8:8≤g:=by omega
- have cg:g%16≤8:=by omega
- have lb:=dl.1
- by_contra! bad
- have gz:g=8:=by
-  clear * - bad g8 cg dv8 az lb an eu en ii iv bi bn vn so rn gr wf wc hl;omega
- subst g
- have rhi:r≤9:=by
-  clear * - bad az lb an eu en ii iv bi bn vn so rn gr wf wc hl;omega
- subst z
- have ub:0≤u∧u≤12:=by omega
- obtain ⟨ulo,uhi⟩:=ub
- interval_cases r<;>interval_cases u<;>omega
-lemma pu32 (st:Site i b v k r e w) (an:0≤a) (ge:4≤g) (dv8:g%8=0) (kn:k=r-w)
-  (lg:g-d≤r+i) (nv:a+2*g-w-r≤2*n∨2*g-r-i≤4*n) (hn:n-2≤y∧(4≤n → 3≤y)) (dn:0≤d) (np:0<n) (vr:v=1 → 2≤r) (ve:v=1 → e=1) :
-  0≤55*k+53*r-21*e-36*w-28*g+13*d+182*i-41*b-125*v+2*(a-a%2)+9*(g-g%16)+40*y:=by
- rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
- have re:e≤r:=by omega
- have ia:i≤1:=by omega
- have az:0≤a-a%2:=by omega
- have g8:8≤g:=by omega
- have cg:g%16≤8:=by omega
- by_contra! bad
- have lim:g=8∧r≤2:=by omega
- obtain ⟨rfl,rhi⟩:=lim
- have nn:4≤n:=by omega
- have yy:=hn.2 nn
- interval_cases r<;>first | omega | (by_cases hv:v=1<;>omega)
-lemma pu33 (st:Site i b v k r e w) (an:0≤a) (ge:4≤g) (dv8:g%8=0)
-  (dl : -2≤d ∧ -((k-r+w)%4)≤d) (wm:w=2*g+a-r) (wv:w≤2*r+i-4*v)
-  (wp:5*w≤4*g+4*r-2*e+5*i+2) (zz:z=0) (ord:2*u=z+k-r+w) (hl : -2≤y)
-  (h1:u%4=0 → -1≤y) (hs:g=8 → 0<u → u%4=1 → 0≤y) (va:v=1 → a=1) (ve:v=1 → e=1) :
-  0≤55*k+53*r-21*e-36*w-28*g+13*d+182*i-41*b-125*v+2*(a-a%2)+9*(g-g%16)+40*y:=by
- rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
- have re:e≤r:=by omega
- have ia:i≤1:=by omega
- have az:0≤a-a%2:=by omega
- have g8:8≤g:=by omega
- have cg:g%16≤8:=by omega
- have lb:=dl.1
- by_contra! bad
- have ms:g=8∨g=16∨g=24∨g=32:=by
-  clear * - bad az lb an eu en ii iv bi bn vn so rn wm wv wp hl g8 dv8 cg;omega
- have vu:v≤1:=by omega
- subst z
- rcases ms with rfl|rfl|rfl|rfl
- ·have rr:5≤r∧r≤8∧a≤6:=by
-   clear * - bad az lb an eu en ii iv bi bn vn so rn wm wv wp hl;omega
-  obtain ⟨rlo,rhi,ahi⟩:=rr
-  interval_cases r<;>first | omega | (interval_cases a<;>first | omega | (interval_cases i<;>first | omega | (interval_cases v<;>first | omega | (by_cases uu:u≤4<;>first | omega | (by_cases h5:u≤5<;>omega)))))
- ·have rr:10≤r∧r≤13∧a≤4:=by
-   clear * - bad az lb an eu en ii iv bi bn vn so rn wm wv wp hl;omega
-  obtain ⟨rlo,rhi,ahi⟩:=rr
-  interval_cases r<;>first | omega | (interval_cases a<;>first | omega | (interval_cases i<;>omega))
- ·have rr:15≤r∧r≤17∧a≤3:=by
-   clear * - bad az lb an eu en ii iv bi bn vn so rn wm wv wp hl;omega
-  obtain ⟨rlo,rhi,ahi⟩:=rr
-  interval_cases r<;>first | omega | (interval_cases a<;>first | omega | (interval_cases i<;>omega))
- ·have rr:21≤r∧r≤22∧a≤1:=by
-   clear * - bad az lb an eu en ii iv bi bn vn so rn wm wv wp hl;omega
-  obtain ⟨rlo,rhi,ahi⟩:=rr
-  interval_cases r<;>first | omega | (interval_cases a<;>first | omega | (interval_cases i<;>omega))
 end
 section
-lemma pz30 (st:Site i b v k r e w) (an:0≤a) (ll : -2≤d∧(d<0 → (k-r+w)%4=2)) (g0:g=0)
-  (wi:w≤r+i) (zero:w<0 → -w≤k) :
-  0≤146*k+52*r-18*e-50*w-72*g+48*d+396*i-124*b-196*v+4*(a-a%2)+36*(g-g%16):=by
- rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
- grind -ring
-lemma pz31 (st:Site i b v k r e w) (an:0≤a) (ge:4≤g) (dv8:g%8=0)
-  (dl : -2≤d ∧ -((k-r+w)%4)≤d) (gr:g≤r) (far:2*g≤w+r∨2*g-i≤r) (ev:(k-r+w)%2=0) :
-  0≤146*k+52*r-18*e-50*w-72*g+48*d+396*i-124*b-196*v+4*(a-a%2)+36*(g-g%16):=by
- rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
- have g8:8≤g:=by clear * - ge dv8;omega
- have cg:g%16≤8:=by clear * - dv8;omega
- have az:0≤a-a%2:=by clear * - an;omega
- have re:e≤r:=by clear * - er rn eu;omega
- have lb:=dl.1
- by_contra! bad
- have one:g=8:=by
-  clear * - bad ge g8 dv8 cg az lb ii iv vn bi bn so k0 rn re eu en gr far;omega
- subst g
- have reg:i=0∧v=0∧d<0∧8≤r∧r≤11∧3≤k∧k≤5:=by
-  clear * - bad az lb ii iv vn bi bn so k0 rn eu en gr far
-  omega
- obtain ⟨rfl,rfl,dd,r0,r1,k3,k5⟩:=reg
- have t:k-r+w = -2∨k-r+w=2∨k-r+w=6:=by
-  clear * - bad az lb bi bn so k0 rn eu en gr far ev k3 k5 r0 r1 dl dd;omega
- clear dl ev
- rcases t with ht|ht|ht<;>first | omega | interval_cases k<;>omega
-lemma pz32 (st:Site i b v k r e w) (an:0≤a) (ge:4≤g) (dv8:g%8=0) (kn:k=r-w)
-  (lg:g-d≤r+i) (nv:a+2*g-w-r≤2*n∨2*g-r-i≤4*n) (hz:g=8 → 4≤d∧(4≤n → 12≤d)) :
-  0≤146*k+52*r-18*e-50*w-72*g+48*d+396*i-124*b-196*v+4*(a-a%2)+36*(g-g%16):=by
- rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
- have ere:e≤r:=by omega
- have ia:i≤1:=by omega
- have ex0:0≤a-a%2:=by omega
- have ex1:8≤g:=by omega
- have ex2:g%16≤8:=by omega
- by_contra! bad
- have bc0:(g)/16≤0:=by omega
- by_cases bc1:w≤2
- ·have bc2:2≤(r-e)/2:=by omega
-  have bc3:1≤v:=by omega
-  by_cases bc4:k≤2<;>omega
- have bc2:2≤(r-e)/2:=by omega
- by_cases bc3:k≤1
- ·by_cases bc4:i≤0<;>omega
- by_cases bc4:v≤0<;>omega
-lemma pz33 (st:Site i b v k r e w) (an:0≤a) (ge:4≤g) (dv8:g%8=0)
-  (dl : -2≤d ∧ -((k-r+w)%4)≤d) (wm:w=2*g+a-r) (wv:w≤2*r+i-4*v) (ev:(k-r+w)%2=0) :
-  0≤146*k+52*r-18*e-50*w-72*g+48*d+396*i-124*b-196*v+4*(a-a%2)+36*(g-g%16):=by
- rcases st with ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩
- have g8:8≤g:=by clear * - ge dv8;omega
- have cg:g%16≤8:=by clear * - dv8;omega
- have az:0≤a-a%2:=by clear * - an;omega
- have re:e≤r:=by clear * - er rn eu;omega
- have lb:=dl.1
- by_contra! bad
- have one:g=8:=by
-  clear * - bad ge g8 dv8 cg az lb ii iv vn bi bn so k0 rn re eu en wm wv an;omega
- subst g
- by_cases gr:8≤r
- ·have far:2*8≤w+r∨2*8-i≤r:=Or.inl (by omega)
-  exact (not_le.mpr bad) (pz31 ⟨ii,bi,bn,vn,iv,en,eu,er,rn,k0,so⟩ an ge dv8 dl gr far ev)
- have r0:5≤r:=by clear * - wm wv an ii iv vn;omega
- interval_cases r<;>first | omega | grind -ring
 end
 section
 variable {D:ℤ} {j l:ℕ}
-theorem fru3 (ft:Frame 3 1 i b v k r e w g a z u n D) (hp:HPass g u n y) :
-  0≤55*k+53*r-21*e-36*w-28*g+13*(2*D)+182*i-41*b-125*v+2*(a-a%2)+9*(g-g%16)+40*y:=by
- obtain ⟨st,an,zn,gd,zd,ord,lo,cs⟩:=ft
- simp only[pow_zero,pow_one,one_mul] at ord cs
- have dv8:g%8=0:=Int.dvd_iff_emod_eq_zero.mp gd
- have zd:z%8=0:=Int.dvd_iff_emod_eq_zero.mp zd
- have ll : -2≤2*D∧(2*D<0 → (k-r+w)%4=2):=by omega
- have dl : -2≤2*D ∧ -((k-r+w)%4)≤2*D:=by omega
- have ev:(k-r+w)%2=0:=by omega
- obtain ⟨hl,h0z,h1,hs,hnu⟩:=hp
- rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,ht⟩
- ·have h0:=h0z g0
-  exact pu30 st an ll g0 wi zero z3 zd ord hl h0
- rcases ht with ⟨gr,far,fd,wf,wc⟩|⟨kn,lg,vr,un,np,nv0⟩|⟨wm,wv,wp,va⟩
- ·exact pu31 st an ge dv8 dl wf gr wc zz ord hl hs ve h1
- ·have nv:a+2*g-w-r≤2*n∨2*g-r-i≤4*n:=by omega
-  have hn:=hnu un np
-  exact pu32 st an ge dv8 kn lg nv hn (by omega) np vr ve
- exact pu33 st an ge dv8 dl wm wv wp zz ord hl h1 hs va ve
-theorem frz3 (ft:Frame 3 1 i b v k r e w g a z u n D) (hf:HFlat g z u n (2*D)) :
-  0≤146*k+52*r-18*e-50*w-72*g+48*(2*D)+396*i-124*b-196*v+4*(a-a%2)+36*(g-g%16):=by
- obtain ⟨st,an,zn,gd,zd,ord,lo,cs⟩:=ft
- simp only[pow_zero,pow_one,one_mul] at ord cs
- have dv8:g%8=0:=Int.dvd_iff_emod_eq_zero.mp gd
- have zd:z%8=0:=Int.dvd_iff_emod_eq_zero.mp zd
- have ll : -2≤2*D∧(2*D<0 → (k-r+w)%4=2):=by omega
- have dl : -2≤2*D ∧ -((k-r+w)%4)≤2*D:=by omega
- have ev:(k-r+w)%2=0:=by omega
- rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,ht⟩
- ·exact pz30 st an ll g0 wi zero
- rcases ht with ⟨gr,far,fd,wf,wc⟩|⟨kn,lg,vr,un,np,nv0⟩|⟨wm,wv,wp,va⟩
- ·exact pz31 st an ge dv8 dl gr far ev
- ·have nv:a+2*g-w-r≤2*n∨2*g-r-i≤4*n:=by omega
-  have hz:=hf un np zz
-  exact pz32 st an ge dv8 kn lg nv hz
- exact pz33 st an ge dv8 dl wm wv ev
 end
 end ProximityPrize.SubmissionBinaryLower.T60
 end UnitTThird60
@@ -1057,84 +564,10 @@ end UnitTThird60
 section UnitTZHNilNew66
 set_option autoImplicit false
 namespace ProximityPrize.SubmissionBinaryLower.T60
-open AstraLog6430
+open ugh
 set_option maxHeartbeats 12500000
 set_option maxRecDepth 7000
 variable {i b v k r e w g a z u n D c y h d:ℤ} {j:ℕ}
-theorem frzhnilnew66 (ft:Frame j 0 i b v k r e w g a z u n D)
-  (hj:5 ≤ j) (tw:(e+u)%4=0) :
-  0 ≤ 1*k+4*r-2*e-1*w-2*g+6*i-6*v+2*D:=by
- obtain ⟨st,an,zn,gd,zd,ord,lo,cs⟩:=ft
- obtain ⟨ii,bi,bn,vn,iv,en,eu,er,rn,ki,so⟩:=st
- have g16:16∣g:=dvd_trans (show (2:ℤ)^4∣2^j from pow_dvd_pow _ (by omega)) gd
- have z4:4∣z:=dvd_trans (show (2:ℤ)^2∣2^j from pow_dvd_pow _ (by omega)) zd
- simp only[pow_zero,one_mul] at ord cs
- clear gd zd
- rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,ht⟩
- ·have h0 : 0 ≤ i := by clear * - ii;omega
-  have h2 : 0 ≤ b := by clear * - bn;omega
-  have h4 : 0 ≤ 1-i-v := by clear * - iv;omega
-  have h6 : 0 ≤ 1-e := by clear * - eu;omega
-  have h7 : 0 ≤ r := by clear * - rn;omega
-  have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by clear * - so;omega
-  have h11 : 0 ≤ r-e := by clear * - rn er en eu;omega
-  have h15 : 0 ≤ (k-r+w)-k+r-w ∧ 0 ≤ -((k-r+w)-k+r-w) := by omega
-  have h18 : 0 ≤ D+1 := by clear * - lo;omega
-  have h19 : 0 ≤ (k-r+w)+e-4*((k-r+w+e)/4) ∧ 0 ≤ -((k-r+w)+e-4*((k-r+w+e)/4)) := by clear * - tw ord z4;omega
-  have h20 : 0 ≤ g ∧ 0 ≤ -(g) := by omega
-  have h21 : 0 ≤ r+i-w := by omega
-  have h22 : 0 ≤ w ∨ 0 ≤ w+k := by omega
-  have h23 : 0 ≤ -v ∨ 0 ≤ r-2 ∧ 0 ≤ -w := by omega
-  have h25 : 0 ≤ D+(k-r+w) ∨ 0 ≤ D-(k-r+w) := by omega
-  by_contra! bad64
-  have bad : 0 ≤ -1-(1*k+4*r-2*e-1*w-2*g+6*i-6*v+2*D) := by clear * - bad64;omega
-  rcases h23 with h23|h23;rcases lt_or_ge ((k-r+w+e)/4) (1) with hh2|hh2;rcases h25 with h25|h25;linarith only[bad,h0,h11,h15,h19,h20,h21,h23,h25,h7,hh2];rcases h22 with h22|h22;linarith only[bad,h0,h11,h15,h2,h20,h22,h25,h9];linarith only[bad,h0,h11,h15,h2,h20,h22,h23,h25,h9];linarith only[bad,h0,h11,h15,h18,h19,h20,h21,h23,hh2];linarith only[bad,h0,h18,h2,h20,h23,h4,h6,h9]
- rcases ht with ⟨gr,far,fd,wf,wc⟩|⟨kn,lg,vr,un,np,nv0⟩|⟨wm,wv,wp,va⟩
- ·have h0 : 0 ≤ i := by clear * - ii;omega
-  have h2 : 0 ≤ b := by clear * - bn;omega
-  have h4 : 0 ≤ 1-i-v := by clear * - iv;omega
-  have h6 : 0 ≤ 1-e := by clear * - eu;omega
-  have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by clear * - so;omega
-  have h18 : 0 ≤ D+1 := by clear * - lo;omega
-  have h20 : 0 ≤ g-16 := by omega
-  have h22 : 0 ≤ r-g := by omega
-  have h26 : 0 ≤ 2*r+i-w := by omega
-  by_contra! bad64
-  have bad : 0 ≤ -1-(1*k+4*r-2*e-1*w-2*g+6*i-6*v+2*D) := by clear * - bad64;omega
-  linarith only[bad,h0,h18,h2,h20,h22,h26,h4,h6,h9]
- ·have h0 : 0 ≤ i := by clear * - ii;omega
-  have h2 : 0 ≤ b := by clear * - bn;omega
-  have h6 : 0 ≤ 1-e := by clear * - eu;omega
-  have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by clear * - so;omega
-  have h11 : 0 ≤ r-e := by clear * - rn er en eu;omega
-  have h15 : 0 ≤ (k-r+w)-k+r-w ∧ 0 ≤ -((k-r+w)-k+r-w) := by omega
-  have h19 : 0 ≤ (k-r+w)+e-4*((k-r+w+e)/4) ∧ 0 ≤ -((k-r+w)+e-4*((k-r+w+e)/4)) := by clear * - tw ord z4;omega
-  have h21 : 0 ≤ -v ∨ 0 ≤ e-1 := by omega
-  have h22 : 0 ≤ k-r+w ∧ 0 ≤ -(k-r+w) := by omega
-  have h26 : 0 ≤ r+i-g+D := by change g-D ≤ r+i at lg;omega
-  by_contra! bad64
-  have bad : 0 ≤ -1-(1*k+4*r-2*e-1*w-2*g+6*i-6*v+2*D) := by clear * - bad64;omega
-  rcases lt_or_ge ((k-r+w+e)/4) (1) with hh2|hh2;rcases h21 with h21|h21;linarith only[bad,h0,h11,h15,h19,h2,h21,h26,h9,hh2];exact FQ.f5 Jf 0 h22.1 h19.2 h21 hh2;exact FQ.f5 Jf 1 hh2 h22.2 h19.1 h6
- ·have h0 : 0 ≤ i := by clear * - ii;omega
-  have h2 : 0 ≤ b := by clear * - bn;omega
-  have h3 : 0 ≤ v := by clear * - vn;omega
-  have h4 : 0 ≤ 1-i-v := by clear * - iv;omega
-  have h6 : 0 ≤ 1-e := by clear * - eu;omega
-  have h9 : 0 ≤ 2*k-w-4*v+3*i-b := by clear * - so;omega
-  have h10 : 0 ≤ a := by clear * - an;omega
-  have h12 : 0 ≤ r-e-2*((r-e)/2) ∧ 0 ≤ -(r-e-2*((r-e)/2)) := by clear * - er;omega
-  have h15 : 0 ≤ (k-r+w)-k+r-w ∧ 0 ≤ -((k-r+w)-k+r-w) := by omega
-  have h16 : 0 ≤ D+(k-r+w)-2*((k-r+w)/2) := by clear * - lo ord z4;omega
-  have h17 : 0 ≤ (k-r+w)-2*((k-r+w)/2) ∧ 0 ≤ 1-(k-r+w)+2*((k-r+w)/2) := by omega
-  have h18 : 0 ≤ D+1 := by clear * - lo;omega
-  have h19 : 0 ≤ (k-r+w)+e-4*((k-r+w+e)/4) ∧ 0 ≤ -((k-r+w)+e-4*((k-r+w+e)/4)) := by clear * - tw ord z4;omega
-  have h22 : 0 ≤ w-2*g-a+r ∧ 0 ≤ -(w-2*g-a+r) := by omega
-  have h23 : 0 ≤ 2*r+i-4*v-w := by omega
-  have h24 : 0 ≤ 4*g+4*r-2*e+5*i+2-5*w := by omega
-  have h25 : 0 ≤ -v ∨ 0 ≤ a-1 ∧ 0 ≤ 1-a := by omega
-  by_contra! bad64
-  have bad : 0 ≤ -1-(1*k+4*r-2*e-1*w-2*g+6*i-6*v+2*D) := by clear * - bad64;omega
-  rcases lt_or_ge (((k-r+w)/2)-2*((k-r+w+e)/4)) (0) with hh2|hh2;rcases lt_or_ge (k-r) (2) with hh4|hh4;rcases lt_or_ge (3*r-2*g-e) (0) with hh5|hh5;rcases lt_or_ge (3*((r-e)/2)-g) (-1) with hh7|hh7;rcases lt_or_ge (((k-r+w)/2)-r) (0) with hh8|hh8;exact FQ.f12 Jw 0 h17.2 h22.1 h18 h12.2 h9 h6 bad h3 h2 h10 hh7 hh8;exact FQ.f11 Jv 0 hh8 h22.1 h18 h12.2 h16 h6 bad h23 h3 h10 hh7;exact FQ.f8 Jy 0 hh7 h17.2 h19.1 h12.1 hh5 hh2;rcases lt_or_ge (2*((k-r+w+e)/4)-r) (1) with hh6|hh6;rcases lt_or_ge (((k-r+w+e)/4)-((r-e)/2)) (1) with hh7|hh7;rcases lt_or_ge (3*((k-r+w+e)/4)-g) (0) with hh9|hh9;linarith only[bad,h0,h10,h15,h18,h19,h2,h22,h4,h6,h9,hh9];rcases h25 with h25|h25;linarith only[bad,h0,h12,h15,h17,h18,h19,h2,h25,h9,hh2,hh7,hh9];rcases lt_or_ge (3*((k-r+w+e)/4)-g) (1) with hh11|hh11;linarith only[bad,h0,h15,h18,h19,h2,h22,h25,h4,h6,h9,hh11];linarith only[bad,h0,h12,h15,h18,h19,h22,h23,h25,h6,hh11,hh7];exact FQ.f4 Jx 0 hh7 h12.2 h6 hh6;exact FQ.f9 Jz 0 hh6 hh5 h18 h24 h19.1 h6 bad h23 hh4;rcases h25 with h25|h25;rcases lt_or_ge (3*((r-e)/2)-g) (-1) with hh6|hh6;exact FQ.f10 Ju 0 hh4 h22.1 h18 h12.2 h6 bad h23 h3 h10 hh6;linarith only[bad,h0,h12,h17,h18,h19,h24,h25,hh2,hh4,hh6];linarith only[bad,h0,h18,h22,h23,h24,h25,h6,hh4];linarith only[bad,h0,h10,h16,h19,h2,h22,h23,h3,h9,hh2]
 
 end ProximityPrize.SubmissionBinaryLower.T60
 end UnitTZHNilNew66
@@ -1142,107 +575,17 @@ end UnitTZHNilNew66
 section UnitTZH4New66
 set_option autoImplicit false
 namespace ProximityPrize.SubmissionBinaryLower.T60
-open AstraLog6430
+open ugh
 set_option maxHeartbeats 12500000
 set_option maxRecDepth 7000
 variable {i b v k r e w g a z u n D c y h d:ℤ} {j:ℕ}
-theorem frzh4new66 (ft:Frame 4 0 i b v k r e w g a z u n D)
-  (tw:(e+u)%4≤1) (hc:c=g-g%32) :
-  0≤ 5*k+10*r-5*e-4*w-5*g+19*i-10*b-20*v+5*D+4*c:=by
- obtain ⟨st,an,zn,gd,zd,ord,lo,cs⟩:=ft
- obtain ⟨ii,bi,bn,vn,iv,en,eu,er,rn,ki,so⟩:=st
- norm_num at ord cs gd zd
- rcases cs with ⟨g0,wi,zero,z3,zl⟩|⟨ge,zz,ve,ht⟩
- ·have h0 : 0≤ i := by clear * - ii;omega
-  have h1 : 0≤ i-b := by clear * - bi;omega
-  have h4 : 0≤ 1-i-v := by clear * - iv;omega
-  have h6 : 0≤ 1-e := by clear * - eu;omega
-  have h7 : 0≤ r := by clear * - rn;omega
-  have h8 : 0≤ k+i := by clear * - ki;omega
-  have h9 : 0≤ 2*k-w-4*v+3*i-b := by clear * - so;omega
-  have h11 : 0≤ r-e := by clear * - rn er en eu;omega
-  have h15 : 0≤ (k-r+w)-k+r-w ∧ 0≤ -((k-r+w)-k+r-w) := by omega
-  have h18 : 0≤ D+1 := by clear * - lo;omega
-  have h19 : 0≤ (k-r+w)+e-4*((k-r+w+e)/4) ∧ 0≤ 1-(k-r+w)-e+4*((k-r+w+e)/4) := by clear * - tw ord zd;omega
-  have h20 : 0≤ c-32*(g/32) ∧ 0≤ -(c-32*(g/32)) := by omega
-  have h21 : 0≤ g-32*(g/32) ∧ 0≤ 31+32*(g/32)-g := by omega
-  have h22 : 0≤ g ∧ 0≤ -(g) := by omega
-  have h23 : 0≤ r+i-w := by omega
-  have h25 : 0≤ -v ∨ 0≤ r-2 ∧ 0≤ -w := by omega
-  have h27 : 0≤ D+(k-r+w) ∨ 0≤ D-(k-r+w) := by omega
-  by_contra! bad64
-  have bad : 0≤ -1-(5*k+10*r-5*e-4*w-5*g+19*i-10*b-20*v+5*D+4*c) := by clear * - bad64;omega
-  rcases lt_or_ge (g/32) (0) with hh1|hh1;linarith only[h21,h22,hh1];rcases h25 with h25|h25;rcases h27 with h27|h27;linarith only[bad,h1,h11,h15,h20,h22,h23,h25,h27,h7,hh1];rcases lt_or_ge ((k-r+w+e)/4) (0) with hh4|hh4;linarith only[bad,h1,h11,h15,h18,h19,h20,h22,h25,h7,h8,hh1,hh4];linarith only[bad,h0,h1,h11,h15,h19,h20,h22,h25,h27,h9,hh1,hh4];linarith only[bad,h0,h1,h18,h20,h22,h25,h4,h6,h9,hh1]
- rcases ht with ⟨gr,far,fd,wf,wc⟩|⟨kn,lg,vr,un,np,nv0⟩|⟨wm,wv,wp,va⟩
- ·have h0 : 0≤ i := by clear * - ii;omega
-  have h1 : 0≤ i-b := by clear * - bi;omega
-  have h4 : 0≤ 1-i-v := by clear * - iv;omega
-  have h6 : 0≤ 1-e := by clear * - eu;omega
-  have h9 : 0≤ 2*k-w-4*v+3*i-b := by clear * - so;omega
-  have h18 : 0≤ D+1 := by clear * - lo;omega
-  have h20 : 0≤ c-32*(g/32) ∧ 0≤ -(c-32*(g/32)) := by omega
-  have h21 : 0≤ g-32*(g/32) ∧ 0≤ 31+32*(g/32)-g := by omega
-  have h22 : 0≤ g-16 := by omega
-  have h24 : 0≤ r-g := by omega
-  have h28 : 0≤ 2*r+i-w := by omega
-  by_contra! bad64
-  have bad : 0≤ -1-(5*k+10*r-5*e-4*w-5*g+19*i-10*b-20*v+5*D+4*c) := by clear * - bad64;omega
-  rcases lt_or_ge (g/32) (0) with hh0|hh0;linarith only[h21,h22,hh0];linarith only[bad,h0,h1,h18,h20,h22,h24,h28,h4,h6,h9,hh0]
- ·have h0 : 0≤ i := by clear * - ii;omega
-  have h1 : 0≤ i-b := by clear * - bi;omega
-  have h2 : 0≤ b := by clear * - bn;omega
-  have h3 : 0≤ v := by clear * - vn;omega
-  have h4 : 0≤ 1-i-v := by clear * - iv;omega
-  have h6 : 0≤ 1-e := by clear * - eu;omega
-  have h7 : 0≤ r := by clear * - rn;omega
-  have h9 : 0≤ 2*k-w-4*v+3*i-b := by clear * - so;omega
-  have h11 : 0≤ r-e := by clear * - rn er en eu;omega
-  have h12 : 0≤ r-e-2*((r-e)/2) ∧ 0≤ -(r-e-2*((r-e)/2)) := by clear * - er;omega
-  have h20 : 0≤ c-32*(g/32) ∧ 0≤ -(c-32*(g/32)) := by omega
-  have h21 : 0≤ g-32*(g/32) ∧ 0≤ 31+32*(g/32)-g := by omega
-  have h22 : 0≤ g-16 := by omega
-  have h23 : 0≤ -v ∨ 0≤ e-1 := by omega
-  have h24 : 0≤ k-r+w ∧ 0≤ -(k-r+w) := by omega
-  have h26 : 0≤ -v ∨ 0≤ r-2 := by omega
-  have h28 : 0≤ r+i-g+D := by omega
-  by_contra! bad64
-  have bad : 0≤ -1-(5*k+10*r-5*e-4*w-5*g+19*i-10*b-20*v+5*D+4*c) := by clear * - bad64;omega
-  rcases lt_or_ge (g/32) (0) with hh1|hh1;linarith only[h21,h22,hh1];rcases h23 with h23|h23;rcases lt_or_ge w (1) with hh4|hh4;linarith only[bad,h1,h11,h20,h23,h24,h28,h7,h9,hh1,hh4];rcases lt_or_ge i (1) with hh6|hh6;linarith only[bad,h1,h20,h24,h28,h6,h9,hh1,hh4,hh6];rcases lt_or_ge k (0) with hh7|hh7;linarith only[bad,h11,h20,h28,h3,h4,h9,hh1,hh4,hh7];linarith only[bad,h1,h11,h20,h23,h24,h28,h6,hh1,hh6,hh7];rcases lt_or_ge k (1) with hh6|hh6;rcases lt_or_ge i (1) with hh7|hh7;linarith only[h11,h2,h23,h24,h3,h9,hh6,hh7];rcases lt_or_ge k (0) with hh8|hh8;linarith only[h11,h2,h23,h24,h3,h4,h9,hh8];linarith only[bad,h1,h11,h20,h24,h28,h4,h6,hh1,hh7,hh8];rcases h26 with h26|h26;linarith only[bad,h0,h1,h11,h20,h24,h26,h28,h6,hh1,hh6];rcases lt_or_ge ((r-e)/2) (1) with hh8|hh8;linarith only[h12,h26,h6,hh8];rcases lt_or_ge w (1) with hh9|hh9;linarith only[bad,h0,h1,h12,h20,h23,h24,h28,h4,hh1,hh8,hh9];linarith only[bad,h1,h12,h20,h24,h28,h4,h6,h9,hh1,hh8,hh9]
- ·have h0 : 0≤ i := by clear * - ii;omega
-  have h1 : 0≤ i-b := by clear * - bi;omega
-  have h2 : 0≤ b := by clear * - bn;omega
-  have h3 : 0≤ v := by clear * - vn;omega
-  have h4 : 0≤ 1-i-v := by clear * - iv;omega
-  have h5 : 0≤ e := by clear * - en;omega
-  have h6 : 0≤ 1-e := by clear * - eu;omega
-  have h9 : 0≤ 2*k-w-4*v+3*i-b := by clear * - so;omega
-  have h10 : 0≤ a := by clear * - an;omega
-  have h12 : 0≤ r-e-2*((r-e)/2) ∧ 0≤ -(r-e-2*((r-e)/2)) := by clear * - er;omega
-  have h13 : 0≤ g-16*(g/16) ∧ 0≤ -(g-16*(g/16)) := by clear * - gd;omega
-  have h14 : 0≤ a-2*(a/2) ∧ 0≤ 1+2*(a/2)-a := by omega
-  have h15 : 0≤ (k-r+w)-k+r-w ∧ 0≤ -((k-r+w)-k+r-w) := by omega
-  have h16 : 0≤ D+(k-r+w)-2*((k-r+w)/2) := by clear * - lo ord zd;omega
-  have h17 : 0≤ (k-r+w)-2*((k-r+w)/2) ∧ 0≤ 1-(k-r+w)+2*((k-r+w)/2) := by omega
-  have h18 : 0≤ D+1 := by clear * - lo;omega
-  have h19 : 0≤ (k-r+w)+e-4*((k-r+w+e)/4) ∧ 0≤ 1-(k-r+w)-e+4*((k-r+w+e)/4) := by clear * - tw ord zd;omega
-  have h20 : 0≤ c-32*(g/32) ∧ 0≤ -(c-32*(g/32)) := by omega
-  have h21 : 0≤ g-32*(g/32) ∧ 0≤ 31+32*(g/32)-g := by omega
-  have h22 : 0≤ g-16 := by omega
-  have h23 : 0≤ -v ∨ 0≤ e-1 := by omega
-  have h24 : 0≤ w-2*g-a+r ∧ 0≤ -(w-2*g-a+r) := by omega
-  have h25 : 0≤ 2*r+i-4*v-w := by omega
-  have h26 : 0≤ 4*g+4*r-2*e+5*i+2-5*w := by omega
-  have h27 : 0≤ -v ∨ 0≤ a-1 ∧ 0≤ 1-a := by omega
-  by_contra! bad64
-  have bad : 0≤ -1-(5*k+10*r-5*e-4*w-5*g+19*i-10*b-20*v+5*D+4*c) := by clear * - bad64;omega
-  rcases lt_or_ge (g/32) (0) with hh1|hh1;linarith only[h21,h22,hh1];rcases lt_or_ge ((k-r+w)/2) (10) with hh3|hh3;rcases lt_or_ge r (12) with hh4|hh4;linarith only[bad,h10,h15,h17,h18,h20,h22,h24,h3,h4,h6,h9,hh1,hh3,hh4];rcases lt_or_ge ((r-e)/2) (6) with hh5|hh5;linarith only[h12,h6,hh4,hh5];rcases h27 with h27|h27;linarith only[bad,h0,h1,h10,h12,h15,h17,h18,h20,h24,h27,h6,h9,hh1,hh3,hh5];linarith only[bad,h0,h1,h12,h15,h17,h18,h20,h24,h27,h4,h6,h9,hh1,hh3,hh5];rcases lt_or_ge k (11) with hh4|hh4;rcases lt_or_ge r (11) with hh5|hh5;linarith only[h10,h22,h24,h25,h3,h4,hh5];rcases lt_or_ge i (1) with hh6|hh6;linarith only[h10,h15,h17,h2,h22,h24,h3,h9,hh3,hh4,hh6];rcases lt_or_ge ((k-r+w+e)/4) (6) with hh7|hh7;rcases lt_or_ge k (10) with hh8|hh8;linarith only[h15,h17,h2,h3,h4,h9,hh3,hh5,hh8];rcases lt_or_ge ((r-e)/2) (6) with hh9|hh9;linarith only[bad,h1,h10,h12,h15,h16,h19,h20,h24,h4,hh1,hh3,hh5,hh6,hh7,hh8,hh9];linarith only[bad,h10,h12,h15,h16,h18,h20,h24,h3,h4,h5,h9,hh1,hh3,hh4,hh9];linarith only[h15,h19,h2,h25,h3,h4,h6,h9,hh4,hh7];rcases lt_or_ge ((r-e)/2) (6) with hh5|hh5;rcases lt_or_ge ((k-r+w+e)/4) (6) with hh6|hh6;linarith only[h10,h12,h15,h19,h22,h24,h6,hh4,hh5,hh6];rcases lt_or_ge r (11) with hh7|hh7;linarith only[h10,h22,h24,h25,h3,h4,hh7];rcases lt_or_ge (g/16) (2) with hh8|hh8;rcases lt_or_ge (a/2) (1) with hh9|hh9;rcases lt_or_ge v (1) with hh10|hh10;rcases lt_or_ge w (22) with hh11|hh11;linarith only[bad,h0,h1,h10,h15,h18,h19,h20,h24,h6,hh1,hh10,hh11,hh6,hh7];rcases lt_or_ge i (1) with hh12|hh12;linarith only[h12,h13,h26,h6,hh11,hh12,hh5,hh8];linarith only[bad,h1,h13,h14,h15,h18,h19,h20,h24,h6,hh1,hh10,hh12,hh6,hh7,hh8,hh9];linarith only[h10,h12,h22,h24,h25,h4,h6,hh10,hh5];linarith only[h12,h14,h22,h24,h26,h3,h4,h6,hh5,hh9];linarith only[h10,h12,h13,h24,h26,h3,h4,h6,hh5,hh8];rcases lt_or_ge (k-r+w) (21) with hh6|hh6;linarith only[bad,h0,h1,h10,h12,h15,h16,h20,h24,h4,h6,h9,hh1,hh3,hh5,hh6];rcases lt_or_ge ((k-r+w+e)/4) (6) with hh7|hh7;rcases lt_or_ge (g/16) (2) with hh8|hh8;rcases h23 with h23|h23;linarith only[bad,h0,h1,h12,h13,h15,h18,h19,h20,h23,h5,h9,hh1,hh5,hh7,hh8];linarith only[h19,h23,hh6,hh7];linarith only[bad,h0,h1,h10,h13,h15,h18,h19,h20,h21,h24,h4,h6,h9,hh7,hh8];rcases lt_or_ge ((k-r+w)/2) (12) with hh8|hh8;rcases lt_or_ge (g/16) (2) with hh9|hh9;rcases h27 with h27|h27;linarith only[bad,h1,h12,h13,h15,h17,h18,h19,h20,h26,h27,hh1,hh5,hh7,hh8,hh9];linarith only[bad,h0,h1,h12,h13,h15,h17,h18,h19,h20,h24,h27,h4,hh1,hh5,hh7,hh8,hh9];linarith only[bad,h0,h1,h10,h13,h15,h17,h18,h20,h21,h24,h4,h6,h9,hh8,hh9];rcases lt_or_ge (g/16) (2) with hh9|hh9;linarith only[bad,h1,h12,h13,h15,h16,h20,h25,h26,h6,hh1,hh5,hh8,hh9];rcases lt_or_ge (g/32) (1) with hh11|hh11;linarith only[h13,h21,hh11,hh9];linarith only[bad,h1,h10,h18,h20,h21,h24,h25,h26,h4,h6,h9,hh11]
 end ProximityPrize.SubmissionBinaryLower.T60
 end UnitTZH4New66
 
 section UnitTDeep66
 set_option autoImplicit false
-namespace ProximityPrize.SubmissionBinaryLower.T60.Deep66
-open Polynomial B6407NativePlace
+namespace ProximityPrize.SubmissionBinaryLower.T60.u3X
+open Polynomial ubQ
 open scoped BigOperators Classical
 set_option maxHeartbeats 900000
 section
@@ -1251,14 +594,14 @@ local notation "E" => FractionRing F[X]
 lemma nz {a:E} (da:rationalDerivative a≠0) : a≠0 := by
  intro eq
  apply da
- exact (rational_derivative_eq_zero_iff_square a).mpr ⟨0,by rw[eq,zero_pow (by decide)]⟩
-lemma derivative_bound (x:F) {A R:E} (An:A≠0) (dA:rationalDerivative A≠0)
+ exact (uh9 a).mpr ⟨0,by rw[eq,zero_pow (by decide)]⟩
+lemma uAcw (x:F) {A R:E} (An:A≠0) (dA:rationalDerivative A≠0)
     (dR:rationalDerivative R≠0) (l:ℕ) (form:rationalDerivative A=R^(2^l)) :
     ord x A-ord x A%2-(2:ℤ)^l ≤
       (2:ℤ)^l*ord x (rationalDerivative R) := by
- have h:=rational_derivative_lower_order x An dA
+ have h:=ugV x An dA
  rw[form,ord_pow x (nz dR),Nat.cast_pow,Nat.cast_ofNat] at h
- have p:=rational_derivative_lower_order x (nz dR) dR
+ have p:=ugV x (nz dR) dR
  have q:=mul_le_mul_of_nonneg_left (show ord x R-1≤ord x (rationalDerivative R) by omega)
     (show 0≤(2:ℤ)^l by positivity)
  rw[mul_sub,mul_one] at q
@@ -1269,12 +612,12 @@ lemma near_bound (x:F) {y₀ f R U:E} (Yn:y₀≠0) (df:rationalDerivative f≠0
     ord x y₀+ord x (f+1)-(ord x y₀+ord x (f+1))%2-(2:ℤ)^l ≤
       (2:ℤ)^l*ord x (rationalDerivative R) := by
  have dx:rationalDerivative (R+U^2)=rationalDerivative R:=by
-  rw[rationalDerivative_add,(rational_derivative_eq_zero_iff_square (U^2)).mpr ⟨U,rfl⟩,add_zero]
+  rw[ufR,(uh9 (U^2)).mpr ⟨U,rfl⟩,add_zero]
  have dxn:rationalDerivative (R+U^2)≠0:=by rw[dx];exact dR
  have eq:rationalDerivative (y₀*(f+1))=(R+U^2)^(2^l):=by
-  rw[mul_add,mul_one,rationalDerivative_add,form,dy,add_pow_char_pow _ _ 2 l]
+  rw[mul_add,mul_one,ufR,form,dy,add_pow_char_pow _ _ 2 l]
  have de:rationalDerivative (y₀*(f+1))≠0:=by rw[eq]; exact pow_ne_zero _ (nz dxn)
- have h:=derivative_bound x (mul_ne_zero Yn (add_one df)) de dxn l eq
+ have h:=uAcw x (mul_ne_zero Yn (add_one df)) de dxn l eq
  rw[ord_mul x Yn (add_one df),dx] at h
  exact h
 
@@ -1297,7 +640,7 @@ lemma small_zero (x:F) {A R:E} (An:A≠0) (dA:rationalDerivative A≠0)
     let y:=(2:ℤ)^l*ord x (rationalDerivative R)-ord x A
     (0≤m → -m≤y) ∧ (m<0 → m-2≤y) := by
  dsimp only
- have d0:=derivative_bound x An dA dR l form
+ have d0:=uAcw x An dA dR l form
  have even:2∣z:=dvd_trans (dvd_mul_right _ _) zd
  have parity:(ord x A-z)%2=ord x A%2:=by omega
  have ds:2∣ord x (rationalDerivative R):=by
@@ -1313,11 +656,11 @@ lemma sum_power [IsAlgClosed F] {A R:E} (An:A≠0) (dA:rationalDerivative A≠0)
     (S:Finset F) (cover:terminalSupport (rationalDerivative R) ⊆ S)
     (cover':terminalSupport A ⊆ S) :
     (∑x∈S,((2:ℤ)^l*ord x (rationalDerivative R)-ord x A))≤0 := by
- rw[Finset.sum_sub_distrib,←Finset.mul_sum,terminal_sum_degree _ _ cover,terminal_sum_degree _ _ cover']
- have h:=terminal_log_degree An dA
- have h':=terminal_log_degree (nz dR) dR
- rw[spatialDegree_div dA An,form,spatialDegree_pow (nz dR),Nat.cast_pow,Nat.cast_ofNat] at h
- rw[spatialDegree_div dR (nz dR)] at h'
+ rw[Finset.sum_sub_distrib,←Finset.mul_sum,ucW _ _ cover,ucW _ _ cover']
+ have h:=utG An dA
+ have h':=utG (nz dR) dR
+ rw[ufz dA An,form,udA (nz dR),Nat.cast_pow,Nat.cast_ofNat] at h
+ rw[ufz dR (nz dR)] at h'
  have k:=mul_le_mul_of_nonneg_left (show spatialDegree (rationalDerivative R)≤spatialDegree R by omega)
   (show 0≤(2:ℤ)^l by positivity)
  omega
@@ -1326,10 +669,10 @@ lemma sum_first [IsAlgClosed F] {A:E} (An:A≠0) (dA:rationalDerivative A≠0)
     (S:Finset F) (cover:terminalSupport (rationalDerivative A) ⊆ S)
     (cover':terminalSupport A ⊆ S) :
     (∑x∈S,(ord x (rationalDerivative A)-ord x A))≤0:=by
- rw[Finset.sum_sub_distrib,terminal_sum_degree _ _ cover,terminal_sum_degree _ _ cover']
- have h:=terminal_log_degree An dA
- rw[spatialDegree_div dA An] at h
+ rw[Finset.sum_sub_distrib,ucW _ _ cover,ucW _ _ cover']
+ have h:=utG An dA
+ rw[ufz dA An] at h
  omega
 end
-end ProximityPrize.SubmissionBinaryLower.T60.Deep66
+end ProximityPrize.SubmissionBinaryLower.T60.u3X
 end UnitTDeep66

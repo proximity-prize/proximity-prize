@@ -1,16 +1,16 @@
 import ProximityPrize.SubmissionBinaryLower.WeightedDegree67
 import Mathlib.FieldTheory.SplittingField.Construction
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option maxHeartbeats 4000000
 namespace ProximityPrize.SubmissionBinaryLower
-namespace B6401KerD2
-open Polynomial B6401ContactKerD B6401QuotInterp B6401ResultantOrd B6401KerDOrders
+namespace ukp
+open Polynomial ubi ubw umb ucn
 open scoped BigOperators
 local notation (priority := high) "X" => Polynomial.X
 section GlobalBounds
 variable {F:Type*} [Field F]
-theorem pow_dvd_leadingCoeff_of_biMultGE (x0 y0:F) (f:BiPoly F) (df m:ℕ)
+theorem u8C (x0 y0:F) (f:BiPoly F) (df m:ℕ)
   (hd:f.natDegree=df) (hm:biMultGE x0 y0 f m) :
   (X-C x0) ^ (m-df)∣f.leadingCoeff:=by
  have hcoeff:(shiftBi x0 y0 f).coeff df=f.leadingCoeff.comp (C x0+X):=by
@@ -21,9 +21,9 @@ theorem pow_dvd_leadingCoeff_of_biMultGE (x0 y0:F) (f:BiPoly F) (df m:ℕ)
     (p.comp (C (C y0)+X)).coeff n=p.coeff n:=by
    intro p n hpn
    conv_lhs => rw[p.as_sum_range' (n+1) (by omega)]
-   rw[Polynomial.sum_comp,finset_sum_coeff]
+   rw[Polynomial.sum_comp,udi]
    rw[Finset.sum_eq_single n]
-   ·rw[monomial_comp,coeff_C_mul,add_comm,add_pow,finset_sum_coeff,Finset.sum_eq_single n]
+   ·rw[monomial_comp,coeff_C_mul,add_comm,add_pow,udi,Finset.sum_eq_single n]
     ·simp[coeff_X_pow,Nat.choose_self]
     ·intro l hl hne
      have:X ^ l*(C (C y0):BiPoly F) ^ (n-l)*(Nat.choose n l:BiPoly F) =
@@ -61,7 +61,7 @@ lemma X_sub_C_pow_dvd_of_comp_shift (x0:F) (p:Polynomial F) (m:ℕ)
   Polynomial.mul_comp,Polynomial.pow_comp] at hc
  rw[show C x0+(X-C x0)=X by ring,Polynomial.comp_X] at hc
  exact hc
-theorem natDegree_resultant_le_wdegBi (wY W_f W_g df dg:ℕ) (f g:BiPoly F)
+theorem urX (wY W_f W_g df dg:ℕ) (f g:BiPoly F)
   (hWf:wdegBi wY f≤W_f) (hWg:wdegBi wY g≤W_g)
   (hdf:f.natDegree≤df) (hdg:g.natDegree≤dg) :
   (Polynomial.resultant f g df dg).natDegree≤dg*W_f+df*W_g-df*dg*wY:=by
@@ -115,11 +115,11 @@ theorem natDegree_resultant_le_wdegBi (wY W_f W_g df dg:ℕ) (f g:BiPoly F)
   have hdeg_g:∀ r':Fin df,(g.coeff (jr r')).natDegree+jr r' * wY≤W_g:=fun r' => by
    have hne:g.coeff (jr r')≠0:=by rw[← (hbounds.1 r').2.2]; exact hzero (Fin.castAdd dg r')
    have hnz:=Polynomial.leadingCoeff_ne_zero.mpr hne
-   exact (wdegBi_le_iff wY W_g g).mp hWg (jr r') _ hnz
+   exact (uoe wY W_g g).mp hWg (jr r') _ hnz
   have hdeg_f:∀ r:Fin dg,(f.coeff (ir r)).natDegree+ir r*wY≤W_f:=fun r => by
    have hne:f.coeff (ir r)≠0:=by rw[← (hbounds.2 r).2.2]; exact hzero (Fin.natAdd df r)
    have hnz:=Polynomial.leadingCoeff_ne_zero.mpr hne
-   exact (wdegBi_le_iff wY W_f f).mp hWf (ir r) _ hnz
+   exact (uoe wY W_f f).mp hWf (ir r) _ hnz
   refine (Polynomial.natDegree_prod_le _ _).trans ?_
   rw[Fin.sum_univ_add]
   have hs1:(∑ r':Fin df,(Polynomial.sylvester f g df dg (σ (Fin.castAdd dg r')) (Fin.castAdd dg r')).natDegree) +
@@ -139,7 +139,7 @@ theorem natDegree_resultant_le_wdegBi (wY W_f W_g df dg:ℕ) (f g:BiPoly F)
   have hsumW:(∑ r:Fin dg,ir r)*wY+(∑ r':Fin df,jr r')*wY=df*dg*wY:=by
    rw[← add_mul,hsum]
   omega
-theorem sum_ord_univariate_le {ι:Type*} [DecidableEq ι] (x:ι ↪ F) (S:Finset ι)
+theorem uxL {ι:Type*} [DecidableEq ι] (x:ι ↪ F) (S:Finset ι)
   (R:Polynomial F) (hR:R≠0) (m:ι → ℕ)
   (hdvd:∀ i∈S,(X-C (x i)) ^ m i∣R) :
   ∑ i∈S,m i≤R.natDegree:=by
@@ -159,7 +159,7 @@ theorem sum_ord_univariate_le {ι:Type*} [DecidableEq ι] (x:ι ↪ F) (S:Finset
   simp[Polynomial.natDegree_pow,Polynomial.natDegree_X_sub_C]
  rw[← hdeg]
  exact Polynomial.natDegree_le_of_dvd hprod hR
-theorem sum_biMultGE_eval_le {ι:Type*} [DecidableEq ι] (x:ι ↪ F) (Az:Finset ι)
+theorem u8v {ι:Type*} [DecidableEq ι] (x:ι ↪ F) (Az:Finset ι)
   (wY W_h:ℕ) (h:BiPoly F) (P:Polynomial F) (m:ι → ℕ)
   (hP:P.natDegree≤wY) (hWh:wdegBi wY h≤W_h)
   (hne:h.eval P≠0)
@@ -182,7 +182,7 @@ theorem sum_biMultGE_eval_le {ι:Type*} [DecidableEq ι] (x:ι ↪ F) (Az:Finset
   rw[heval_eq,Polynomial.eval_eq_sum_range]
   apply Finset.dvd_sum; intro j _
   have h1:X ^ (m i-j)∣(shiftBi (x i) (P.eval (x i)) h).coeff j:=by
-   simpa only [one_mul] using (biMultGE_iff_weightedOrdGE_one (x i) (P.eval (x i)) h (m i)).mp (hm i hi) j
+   simpa only [one_mul] using (u6K (x i) (P.eval (x i)) h (m i)).mp (hm i hi) j
   have h2:X ^ j∣Q ^ j:=pow_dvd_pow_of_dvd hXQ j
   have h3:X ^ ((m i-j)+j)∣(shiftBi (x i) (P.eval (x i)) h).coeff j*Q ^ j:=by
    rw[pow_add]; exact mul_dvd_mul h1 h2
@@ -194,7 +194,7 @@ theorem sum_biMultGE_eval_le {ι:Type*} [DecidableEq ι] (x:ι ↪ F) (Az:Finset
   ·simp[hc]
   ·refine Polynomial.natDegree_mul_le.trans ?_
    have hnz:=Polynomial.leadingCoeff_ne_zero.mpr hc
-   have hle:=(wdegBi_le_iff wY W_h h).mp hWh j _ hnz
+   have hle:=(uoe wY W_h h).mp hWh j _ hnz
    have hpj:(P ^ j).natDegree≤j*wY:=Polynomial.natDegree_pow_le.trans (Nat.mul_le_mul_left j hP)
    omega
- exact (sum_ord_univariate_le x Az (h.eval P) hne m hdvd).trans hdeg
+ exact (uxL x Az (h.eval P) hne m hdvd).trans hdeg

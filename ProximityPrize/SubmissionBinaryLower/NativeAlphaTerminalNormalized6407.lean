@@ -1,13 +1,13 @@
 import ProximityPrize.SubmissionBinaryLower.TerminalCompanion6407
 import ProximityPrize.SubmissionBinaryLower.GroupOfNativePlaceOddLocal6407
-set_option linter.all false
 set_option Elab.async false
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace
+set_option linter.all false
+namespace ProximityPrize.SubmissionBinaryLower.ubQ
 open Polynomial
 set_option maxHeartbeats 500000
 variable {F:Type*} [Field F] [CharP F 2]
 local notation "E" => FractionRing F[X]
-theorem terminal_normalized_fourth (D V S Y zd z a Z G yd f W C₄:E)
+theorem uDiF (D V S Y zd z a Z G yd f W C₄:E)
   (Vn:V≠0) (Sn:S≠0) (Yn:Y≠0) (fn:f≠0) (Wn:W≠0)
   (zp:z^4=zd) (cp:C₄^4=V*S*Y) (dw:D=f*W)
   (rel:V*S*Y+zd*(D*V)^4=zd*a*Z^2*S^2/V+(G/D)*S*Y*yd*f*V):
@@ -24,7 +24,7 @@ theorem terminal_normalized_fourth (D V S Y zd z a Z G yd f W C₄:E)
    field_simp
    <;> ring
 omit [CharP F 2] in
-theorem terminal_normalized_order (x:F) (D V S Y zd z C₄:E)
+theorem uBPB (x:F) (D V S Y zd z C₄:E)
   (Dn:D≠0) (Vn:V≠0) (Sn:S≠0) (Yn:Y≠0) (zn:z≠0) (cn:C₄≠0)
   (zp:z^4=zd) (cp:C₄^4=V*S*Y):
   4*ord x (z*(D*V)/C₄)=ord x zd+4*ord x D+3*ord x V-ord x S-ord x Y:=by

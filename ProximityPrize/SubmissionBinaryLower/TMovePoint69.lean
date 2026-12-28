@@ -1,12 +1,12 @@
 import ProximityPrize.SubmissionBinaryLower.Res53
 import ProximityPrize.SubmissionBinaryLower.TFrame70
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option maxHeartbeats 1500000
 namespace ProximityPrize.SubmissionBinaryLower.T60
-open AstraLog6430 B6430Wall1R B6407NativePlace
-theorem moving_point69 {kind:TerminalSiteKind} {s:TerminalPointNumbers} {j:ℕ} {db dp dt b u n D:ℤ}
-  (pr:TerminalPointRows kind s) (mv:TMove51 db dp dt kind s)
+open ugh ube ubQ
+theorem uCYo {kind:TerminalSiteKind} {s:TerminalPointNumbers} {j:ℕ} {db dp dt b u n D:ℤ}
+  (pr:TerminalPointRows kind s) (mv:ukf db dp dt kind s)
   (fj:9≤j) (ft:Frame j 6 kind.lowAllowance b kind.threeCredit s.determinantRoot
     (2*s.terminalDenominator+s.finalSource) s.finalSource (s.secondNumerator-s.firstDirection)
     s.secondNumerator s.leading s.secondDenominator u n D)
@@ -26,7 +26,7 @@ theorem moving_point69 {kind:TerminalSiteKind} {s:TerminalPointNumbers} {j:ℕ} 
  have ord:64*u=s.secondDenominator+s.determinantRoot-(2*s.terminalDenominator+s.finalSource)+
     (s.secondNumerator-s.firstDirection):=ft.ord
  rcases mv with ⟨rfl,rfl,_⟩|⟨rfl,_,raw⟩|⟨rfl,rfl,B,m,raw⟩
- ·have p:=frllnarrow68 node sharp ft (by omega) (by decide) fj (by decide) rfl
+ ·have p:=uAvy node sharp ft (by omega) (by decide) fj (by decide) rfl
   norm_num at p ⊢
   exact p
  ·obtain ⟨k,r,w,e⟩:=raw.paid pr
@@ -42,7 +42,7 @@ theorem moving_point69 {kind:TerminalSiteKind} {s:TerminalPointNumbers} {j:ℕ} 
   exact pr.coprime_second.resolve_left (by omega)
  have so:=raw.so pr 0 (by cases kind <;>decide) (by simp)
  have cc:0≤kind.lowAllowance:=by cases kind <;>decide
- have hp:=moving_shape69 (b:=0) (u:=u) (n:=n) ss ⟨le_rfl,cc⟩
+ have hp:=uCYq (b:=0) (u:=u) (n:=n) ss ⟨le_rfl,cc⟩
    (by clear * - so raw; have :=raw.three; omega) gd zd
    pr.second_numerator_nonneg pr.second_denominator_nonneg cop pr.first_denominator_nonneg
    (by clear * - ord;omega) ft.lo
@@ -56,9 +56,9 @@ theorem moving_point69 {kind:TerminalSiteKind} {s:TerminalPointNumbers} {j:ℕ} 
  have pos:=raw.pos
  clear * - h pos
  omega
-theorem moving_point71 {kind:TerminalSiteKind} {s:TerminalPointNumbers} {j:ℕ} {db dp dt b u n D:ℤ}
-  (pr:TerminalPointRows kind s) (mv:TMove51 db dp dt kind s)
-  {cash:ℤ} (posCash:0≤cash) (ticket:Ticket53 kind s db dp cash)
+theorem uCYp {kind:TerminalSiteKind} {s:TerminalPointNumbers} {j:ℕ} {db dp dt b u n D:ℤ}
+  (pr:TerminalPointRows kind s) (mv:ukf db dp dt kind s)
+  {cash:ℤ} (posCash:0≤cash) (ticket:up7 kind s db dp cash)
   (fj:9≤j) (ft:Frame j 6 kind.lowAllowance b kind.threeCredit s.determinantRoot
     (2*s.terminalDenominator+s.finalSource) s.finalSource (s.secondNumerator-s.firstDirection)
     s.secondNumerator s.leading s.secondDenominator u n D)
@@ -78,7 +78,7 @@ theorem moving_point71 {kind:TerminalSiteKind} {s:TerminalPointNumbers} {j:ℕ} 
  have ord:64*u=s.secondDenominator+s.determinantRoot-(2*s.terminalDenominator+s.finalSource)+
     (s.secondNumerator-s.firstDirection):=ft.ord
  rcases mv with ⟨rfl,rfl,_⟩|⟨rfl,_,raw⟩|⟨rfl,rfl,B,m,raw⟩
- ·have p:=frllreserve71 node sharp ft (by omega) (by decide) fj (by decide) rfl posCash (Ticket53.free pr ticket).floor
+ ·have p:=uAvz node sharp ft (by omega) (by decide) fj (by decide) rfl posCash (up7.free pr ticket).floor
   norm_num at p ⊢
   exact p
  ·obtain ⟨k,r,w,e⟩:=raw.paid pr
@@ -94,7 +94,7 @@ theorem moving_point71 {kind:TerminalSiteKind} {s:TerminalPointNumbers} {j:ℕ} 
   exact pr.coprime_second.resolve_left (by omega)
  have so:=raw.so pr 0 (by cases kind <;>decide) (by simp)
  have cc:0≤kind.lowAllowance:=by cases kind <;>decide
- have hp:=moving_shape71 (b:=0) (u:=u) (n:=n) ss ⟨le_rfl,cc⟩
+ have hp:=uCYr (b:=0) (u:=u) (n:=n) ss ⟨le_rfl,cc⟩
    (by clear * - so raw; have :=raw.three; omega) gd zd
    pr.second_numerator_nonneg pr.second_denominator_nonneg cop pr.first_denominator_nonneg
    (by clear * - ord;omega) ft.lo
@@ -103,7 +103,7 @@ theorem moving_point71 {kind:TerminalSiteKind} {s:TerminalPointNumbers} {j:ℕ} 
    have hn:=near gp cg (by clear * - lf;omega)
    unfold TerminalPointNumbers.logSecond at hn
    clear * - hn
-   omega) posCash (Ticket53.fixed pr raw ticket).floor
+   omega) posCash (up7.fixed pr raw ticket).floor
  rw[raw.three]
  have pos:=raw.pos
  clear * - h pos

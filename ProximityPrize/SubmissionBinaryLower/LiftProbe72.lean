@@ -1,9 +1,9 @@
 import ProximityPrize.SubmissionBinaryLower.LevelBalance71
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 5800
-namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.Probe72
+namespace ProximityPrize.SubmissionBinaryLower.ucG.umB
 open Polynomial
 open scoped Classical BigOperators
 noncomputable section
@@ -73,4 +73,4 @@ theorem probe (no:¬Cut S B) (W:F[X][X]) (wd:W.natDegree≤B)
   simpa [T,finsetSum_coeff,coeff_C_mul_X_pow,Finset.mem_range,e] using t
  rw[coeff_eq_zero_of_natDegree_lt (show W.natDegree < i by omega),coeff_zero]
 end
-end ProximityPrize.SubmissionBinaryLower.B6444Jet.Probe72
+end ProximityPrize.SubmissionBinaryLower.ucG.umB

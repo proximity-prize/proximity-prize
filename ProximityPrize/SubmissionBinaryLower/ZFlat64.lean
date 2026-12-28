@@ -1,10 +1,10 @@
 import ProximityPrize.SubmissionBinaryLower.MassSeedG69
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 5500
-namespace ProximityPrize.SubmissionBinaryLower.B6444Jet.Flat64
-open Polynomial B6444Field B6407SeedResidue
+namespace ProximityPrize.SubmissionBinaryLower.ucG.uAYn
+open Polynomial ucw uoI
 open scoped BigOperators Classical
 noncomputable section
 variable {F:Type} [Field F] [CharP F 2]
@@ -17,9 +17,9 @@ private def vec:List BF64:=[elt 13236086554595669924,elt 16074664927088864708,
 
 /-- Detect the high term independently of the four Frobenius powers of the lower one. -/
 private theorem readHigh:readVec η 3 vec Hi=1:=by
- rw[read_linear,show dot 3 vec high6=1 by decide +kernel,map_one]
+ rw[ui0,show dot 3 vec high6=1 by decide +kernel,map_one]
 private theorem readLow (k:ℕ) (hk:k≤3):readVec η 3 vec (Lo^(2^k))=0:=by
- rw[linear_shift,read_linear]
+ rw[ujc,ui0]
  have z:dot 3 vec (shift k low6)=0:=by interval_cases k<;>decide +kernel
  rw[z,map_zero]
 
@@ -50,7 +50,7 @@ private theorem Clean.multiple {q:F[X]} (c:Clean q) (hi:128<q.natDegree):
 private theorem cleanLinear (xs:List BF64):Clean (linear η xs):=by
  intro i hi ni
  by_contra ne
- obtain ⟨j,rfl⟩:=linear_shape η xs i ne
+ obtain ⟨j,rfl⟩:=usv η xs i ne
  have j8:8≤j:=by
   by_contra! lo
   interval_cases j <;> norm_num at hi
@@ -87,7 +87,7 @@ private theorem basis (f:Frame S 256 8192 Hi Lo p) (ed:S.e.natDegree=0)
    rw[form]
    constructor
    ·intro i hi ni
-    rw[coeff_add,coeff_C_mul,pure_coeff _ 8 i ni,linear_shift,cleanLinear η _ i hi ni,mul_zero,add_zero]
+    rw[coeff_add,coeff_C_mul,pure_coeff _ 8 i ni,ujc,cleanLinear η _ i hi ni,mul_zero,add_zero]
    ·rw[read_add,read_scale,readLow η k hk,mul_zero,zero_add,←read_zero η 3 vec]
     apply read_agree
     intro j lo hi
@@ -127,7 +127,7 @@ private theorem cube (f:Frame S 256 8192 Hi Lo p) (ed:S.e.natDegree=0) (dy:S.U.n
  obtain ⟨z,nz,dz⟩:=cutTop x (S.U^3) 3072 dx (by rw[natDegree_pow,dy]) (by decide)
  let y:=Lo*S.e^256
  have yl:y.natDegree=128:=by
-  have dl:(Lo).natDegree=128:=linear_degree η low6 7 degreeCheck67low6.1 degreeCheck67low6.2
+  have dl:(Lo).natDegree=128:=udv η low6 7 ujt.1 ujt.2
   have ln:Lo≠0:=by intro h;rw[h,natDegree_zero] at dl;omega
   unfold y
   rw[natDegree_mul ln (pow_ne_zero _ f.en),natDegree_pow,ed,dl]
@@ -200,7 +200,7 @@ private theorem priceAxis (u:Axis S 0 0 0 0 1024) (len:S.ℓ=256)
 private theorem dyadic (xs:List BF64) (i:ℕ) (big:1024< i) (miss:¬2048∣i):
  (linear η xs).coeff i=0:=by
  by_contra ne
- obtain ⟨j,rfl⟩:=linear_shape η xs i ne
+ obtain ⟨j,rfl⟩:=usv η xs i ne
  have b:11≤j:=by
   by_contra! hj
   interval_cases j <;>norm_num at big
@@ -216,7 +216,7 @@ private theorem topSplit (f:Frame S 256 8192 Hi Lo p) (ed:S.e.natDegree=0)
  have d:p.natDegree< i:=by have:=f.top;omega
  have hd:(Lo*S.e^256).natDegree≤128:=by
   apply natDegree_mul_le.trans
-  have ld:(Lo).natDegree=128:=linear_degree η low6 7 degreeCheck67low6.1 degreeCheck67low6.2
+  have ld:(Lo).natDegree=128:=udv η low6 7 ujt.1 ujt.2
   rw[ld,natDegree_pow,ed]
  have dy8:((Lo*S.e^256)^8).natDegree< i:=by rw[natDegree_pow];omega
  change x.coeff i=0
@@ -237,7 +237,7 @@ private theorem diagonal (u z w:F) (un:u≠0) (zn:z≠0) :
  let y:=C u*Lo
  have yd:y.natDegree=128:=by
   rw[show y=C u*Lo from rfl,natDegree_C_mul un]
-  exact linear_degree η low6 7 degreeCheck67low6.1 degreeCheck67low6.2
+  exact udv η low6 7 ujt.1 ujt.2
  have d:(C z*y^2+C w*y).natDegree=256:=by
   have l:(C z*y^2).natDegree=256:=by rw[natDegree_C_mul zn,natDegree_pow,yd]
   have r:(C w*y).natDegree≤128:=(natDegree_C_mul_le ..).trans yd.le
@@ -245,9 +245,9 @@ private theorem diagonal (u z w:F) (un:u≠0) (zn:z≠0) :
  obtain ⟨l,_,e⟩:=cutTop _ (X^256) 256 d (natDegree_X_pow _) (by decide)
  refine ⟨l,?_,e⟩
  have a:readVec η 6 pivot Lo=0:=by
-  rw[read_linear,show dot 6 pivot low6=0 by decide +kernel,map_zero]
+  rw[ui0,show dot 6 pivot low6=0 by decide +kernel,map_zero]
  have b:readVec η 6 pivot (Lo^2)=1:=by
-  rw[show Lo^2=Lo^(2^1) from rfl,linear_shift,read_linear,
+  rw[show Lo^2=Lo^(2^1) from rfl,ujc,ui0,
     show dot 6 pivot (shift 1 low6)=1 by decide +kernel,map_one]
  have c:readVec η 6 pivot (X^256)=0:=by
   rw[←read_zero η 6 pivot]
@@ -279,7 +279,7 @@ private theorem sixth (f:Frame S 256 8192 Hi Lo p) (ed:S.e.natDegree=0)
  have pn:p≠0:=by intro n;rw[n,natDegree_zero] at d;omega
  have yd:y.natDegree=128:=by
   rw[show y=C u*Lo from rfl,natDegree_C_mul un]
-  exact linear_degree η low6 7 degreeCheck67low6.1 degreeCheck67low6.2
+  exact udv η low6 7 ujt.1 ujt.2
  have he:S.U=y+p^256:=by
   rw[f.eu,f.len,eq_C_of_natDegree_eq_zero ed,←map_pow,mul_comm Lo]
  have u4:S.U^4=y^4+p^1024:=by
@@ -422,4 +422,4 @@ theorem price (f:Frame S 256 8192 Hi Lo p) (ed:S.e.natDegree=0) (dy:S.U.natDegre
   exact endcase v pv cv rv (by norm_num at dv;omega) (by norm_num at dv;omega)
  exact endcase z pz cz rz iz hit
 end
-end ProximityPrize.SubmissionBinaryLower.B6444Jet.Flat64
+end ProximityPrize.SubmissionBinaryLower.ucG.uAYn

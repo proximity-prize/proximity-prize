@@ -1,9 +1,9 @@
-import ProximityPrize.SubmissionBinaryLower.AlphaFrame68
+import ProximityPrize.SubmissionBinaryLower.AlphaScalar684
 import Mathlib.Tactic.IntervalCases
-set_option linter.all false
 set_option Elab.async false
+set_option linter.all false
 section
-namespace ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
+namespace ProximityPrize.SubmissionBinaryLower.ubQ.ucs
 set_option maxHeartbeats 2500000
 set_option maxRecDepth 6500
 variable {o g a h y m k Q l R T θ G j d Z π₀ zd i e b:ℤ}
@@ -92,7 +92,7 @@ theorem rowEven (p:Rows) (bs:0≤ b∧b≤ i)
    omega
  ·clear * - pos hm kk ha dd hi even ho hy; omega
 set_option maxHeartbeats 3200000 in
-theorem cutEven38 (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
+theorem uBkG (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
   (prior:0≤18*k-24*Z+4*a+6*d+o-a%2+57*i)
   (even:(k+2*a)%4=0) (Ex:ℤ) (ex:0≤Ex)
   (site:e=1 → i=0 → 0< a → 1≤Ex) :
@@ -142,7 +142,7 @@ theorem cutEven38 (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
  clear * - heavy pol odd ht ho yy yv iv av
  omega
 set_option maxHeartbeats 1300000 in
-theorem noDebt40 (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
+theorem uCbP (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
   (node:e=1 → y=(if 0< g then 1 else 0))
   (prior:0≤18*k-24*Z+4*a+6*d+o-a%2+57*i)
   (even:(k+2*a)%4=0)
@@ -151,7 +151,7 @@ theorem noDebt40 (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
  by_contra! bad
  have en:e=1:=by
   by_contra miss
-  have low:=cutEven38 p g0 gg yy prior even 0 le_rfl (by intro eq; exact False.elim (miss eq))
+  have low:=uBkG p g0 gg yy prior even 0 le_rfl (by intro eq; exact False.elim (miss eq))
   clear * - bad low; omega
  have sy:=p.site
  have hh:=p.middle
@@ -194,4 +194,4 @@ theorem noDebt40 (p:Rows) (g0:0≤g) (gg:g=G) (yy:y=j)
   by_cases pos:0<θ-(m+1)/2-a-e+i<;>omega
  clear * - hg zm km zk dv
  omega
-end ProximityPrize.SubmissionBinaryLower.B6407NativePlace.Companion32
+end ProximityPrize.SubmissionBinaryLower.ubQ.ucs
